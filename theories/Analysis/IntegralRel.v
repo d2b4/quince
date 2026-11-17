@@ -14,8 +14,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle.
-From Quince.Hierarchy Require Import FinSets Operations Notations.
-From Quince.Reals Require Import Axioms Ring.
+From Quince.Hierarchy Require Import FinSets Operations Notations CRingTactic.
+From Quince.Reals Require Import Axioms.
 From Quince.Numbers Require Import Linarith.
 From Quince.Combinatorics Require Import ListSum.
 From Quince.Analysis Require Import Integral IntegralLinear ImproperShift.
@@ -70,7 +70,7 @@ Section IntegralRel.
     induction n as [| n IH].
     - pose proof (Riemann_integrable_const 0 a b ab) as p. refine (p, _).
       refine (transport (is_integral _ a b) _ (RiemannInt_is_integral _ a b p)).
-      refine (RiemannInt_const 0 a b p @ _). change (0 * (b - a) = 0). ring_paths.
+      refine (RiemannInt_const 0 a b p @ _). change (0 * (b - a) = 0). cring_paths.
     - destruct (IH (fun l => f (inl l)) (fun l => I (inl l)) (fun l => pf (inl l))
                   (fun l => hf (inl l))) as [p q].
       exact (Riemann_integrable_plus _ _ a b p (pf (inr tt)),
@@ -99,5 +99,5 @@ Proof.
   assert (h01 : (0 : R) ≤ 1) by linarith.
   pose proof (Riemann_integrable_const 0 0 1 h01) as p.
   refine (transport (is_integral _ 0 1) _ (RiemannInt_is_integral _ 0 1 p)).
-  refine (RiemannInt_const 0 0 1 p @ _). change (0 * (1 - 0) = 0 :> R). ring_paths.
+  refine (RiemannInt_const 0 0 1 p @ _). change (0 * (1 - 0) = 0 :> R). cring_paths.
 Qed.

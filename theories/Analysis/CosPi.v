@@ -15,8 +15,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities AbsTriangle.
+From Quince.Hierarchy Require Import Operations Notations CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities AbsTriangle.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Continuity TrigSeries TrigIdentities TrigDerivative CosZero
   ExtremeValue IntermediateValue Pi Tan TrigBounds.
@@ -34,7 +34,7 @@ Section CosPi.
     change (pi - x) with (pi + - x).
     rewrite (snd (sin_cos_plus pi (- x))), (fst (sin_cos_neg x)), (snd (sin_cos_neg x)),
       cos_pi, sin_pi.
-    ring_paths.
+    cring_paths.
   Qed.
 
   Lemma cos_decreasing_pi (x y : R) : 0 ≤ x -> x < y -> y ≤ pi -> cos y < cos x.

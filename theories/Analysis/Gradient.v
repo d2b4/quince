@@ -26,7 +26,7 @@
 
 From HoTT Require Import Basics Types Truncations.Core.
 From Quince.Hierarchy Require Import FinSets Operations Notations Orders
-  OrderedSquares.
+  OrderedSquares CRingTactic.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Dist MinMax.
 From Quince.Algebra Require Import Module ModuleHom FreeModule Matrix MatrixRing.
 From Quince.LinearAlgebra Require Import DotProduct EuclideanNorm.
@@ -63,7 +63,7 @@ Example hasgradientat_at {n : nat} (f : fvec (R := R) n -> R) (x g : fvec n)
 
 (** On [fvec 1] the dot product is the product of the coordinates. *)
 Lemma dot_vec1 (u v : fvec (R := R) 1) : dot u v = u fin_last * v fin_last.
-Proof. change (0 + u fin_last * v fin_last = u fin_last * v fin_last). ring_paths. Qed.
+Proof. change (0 + u fin_last * v fin_last = u fin_last * v fin_last). cring_paths. Qed.
 
 Section Gradient.
 
@@ -107,7 +107,7 @@ Section Gradient.
     : HasGradientAt (fun _ => c) x 0.
   Proof.
     refine (_, small_of_vanishing _ _ _ (fun h => _)).
-    apply path_vec1. change (c - c - dot 0 h = 0). rewrite dot_zero_l. ring_paths.
+    apply path_vec1. change (c - c - dot 0 h = 0). rewrite dot_zero_l. cring_paths.
   Qed.
 
   Theorem grad_dot {n : nat} (a x : fvec (R := R) n)
@@ -115,7 +115,7 @@ Section Gradient.
   Proof.
     refine (_, small_of_vanishing _ _ _ (fun h => _)).
     apply path_vec1. change (dot a (x + h) - dot a x - dot a h = 0).
-    rewrite dot_plus_r. ring_paths.
+    rewrite dot_plus_r. cring_paths.
   Qed.
 
   Theorem grad_sq {n : nat} (x : fvec (R := R) n)
@@ -126,7 +126,7 @@ Section Gradient.
                 = fun _ => dot h h).
     { apply path_vec1.
       change (dot (x + h) (x + h) - dot x x - dot (scalar 2 x) h = dot h h).
-      rewrite dot_plus_l, dot_plus_r, dot_plus_r, dot_scalar_l, (dot_comm h x). ring_paths. }
+      rewrite dot_plus_l, dot_plus_r, dot_plus_r, dot_scalar_l, (dot_comm h x). cring_paths. }
     rewrite e, dot_vec1.
     exact (Rmult_le_compat_r _ _ _ (dot_self_nonneg h) (Rlt_le_incl _ _ hh)).
   Qed.
@@ -170,9 +170,9 @@ Section Gradient.
   Proof.
     constructor.
     - intros u v. apply path_forall; intro i.
-      change (l * (u i + v i) = l * u i + l * v i). ring_paths.
+      change (l * (u i + v i) = l * u i + l * v i). cring_paths.
     - intros r v. apply path_forall; intro i.
-      change (l * (r * v i) = r * (l * v i)). ring_paths.
+      change (l * (r * v i) = r * (l * v i)). cring_paths.
   Qed.
 
   Theorem deriv_lift1 (phi : R -> R) (a l : R) (hp : derivable_pt_lim phi a l)
@@ -208,7 +208,7 @@ Section Gradient.
       assert (sq : (q - l) * (q - l) ≤ eps).
       { assert (s1 : 0 < (e - (q - l)) * (e + (q - l))).
         { refine (Rmult_lt_0_compat _ _ _ _); linarith. }
-        assert (s2 : (e - (q - l)) * (e + (q - l)) = e * e - (q - l) * (q - l)) by ring_paths.
+        assert (s2 : (e - (q - l)) * (e + (q - l)) = e * e - (q - l) * (q - l)) by cring_paths.
         rewrite s2 in s1.
         pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ pe0) (Rmin_l 1 eps)) as s3.
         change (e * e ≤ e * 1) in s3. rewrite Rmult_1_r in s3.
@@ -220,7 +220,7 @@ Section Gradient.
       rewrite eq. exact (Rmult_le_compat_r _ _ _ (Rle_0_sqr t) sq). }
     destruct (R_decidable_paths t 0) as [t0 | nt]; [| exact (key nt)].
     rewrite t0, Rplus_0_r.
-    right. ring_paths.
+    right. cring_paths.
   Qed.
 
   (** The gradient of [φ ∘ f] is [φ'(f x) ∇f(x)]. *)

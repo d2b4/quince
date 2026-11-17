@@ -32,7 +32,7 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics ExcludedMiddle.
-From Quince.Hierarchy Require Import Notations.
+From Quince.Hierarchy Require Import Notations CRingTactic.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
 From Quince.Analysis Require Import Exp Ln Rpower Sqrt Continuity LnDerivative Sequences LimitAlgebra LimitOrder GammaReal BohrMollerup RisingProduct GammaChordBounds
   GaussFormula StirlingSequence Stirling LnBounds LnRatioBounds Pi.
@@ -50,7 +50,7 @@ Definition stirling_mu (s : R) : R := ln (gamma_ext (s + 1)) - (s + / 2) * ln s 
 
 Example stirling_mu_one : stirling_mu 1 = 1.
 Proof.
-  unfold stirling_mu. rewrite gamma_ext_two, ln_1. ring_paths.
+  unfold stirling_mu. rewrite gamma_ext_two, ln_1. cring_paths.
 Qed.
 
 Lemma stirling_mu_step (x : R) (hx : 0 < x) : stirling_mu x - stirling_mu (x + 1) = stirling_step x.
@@ -60,7 +60,7 @@ Proof.
   unfold stirling_mu, stirling_step.
   rewrite (gamma_ext_succ (x + 1) hx1), (ln_mult _ _ hx1 hg).
   assert (e : 1 + / x = (x + 1) * / x) by (field_paths; exact (Rlt_Req_neq' _ hx)).
-  rewrite e, (ln_div _ _ hx1 hx). ring_paths.
+  rewrite e, (ln_div _ _ hx1 hx). cring_paths.
 Qed.
 
 Lemma stirling_mu_nat (n : nat) : stirling_mu (INR (S n)) = stirling_log n.
@@ -75,12 +75,12 @@ Lemma stirling_mu_partial (s : R) (hs : 0 < s) (n : nat)
        ≤ stirling_step s + / (12 * (s + 1)) - / (12 * (s + INR (S n)))).
 Proof.
   induction n as [| n IH].
-  - assert (e : s + INR 1 = s + 1) by (cbn; ring_paths).
+  - assert (e : s + INR 1 = s + 1) by (cbn; cring_paths).
     rewrite e, (stirling_mu_step s hs). split; [exact (Rle_refl _) | linarith].
   - pose proof (INR_S_pos n) as hn.
     set (x := s + INR (S n)) in *.
     assert (hx : 0 < x) by (unfold x; linarith).
-    assert (e : s + INR (S (S n)) = x + 1) by (unfold x; cbn; ring_paths).
+    assert (e : s + INR (S (S n)) = x + 1) by (unfold x; cbn; cring_paths).
     rewrite e.
     pose proof (stirling_mu_step x hx) as k. destruct (stirling_step_bounds x hx) as [g0 g1].
     destruct IH as [i0 i1].
@@ -102,7 +102,7 @@ Lemma stirling_ln_ratio_cv (s : R) (hs : 0 < s)
   : Un_cv (fun n => (s + INR (S n) + / 2) * (ln (s + INR (S n)) - ln (INR (S n))) - s) 0.
 Proof.
   pose proof (CV_scal (s * (s + / 2)) _ _ Un_cv_inv_INR) as hw.
-  assert (e0 : s * (s + / 2) * 0 = 0) by ring_paths. rewrite e0 in hw.
+  assert (e0 : s * (s + / 2) * 0 = 0) by cring_paths. rewrite e0 in hw.
   refine (Un_cv_squeeze (fun _ => 0) _ _ 0 (Un_cv_const 0) hw (fun n => _) (fun n => _)); cbn beta.
   all: pose proof (INR_S_pos n) as hN; set (N := INR (S n)) in *.
   all: assert (hsN : 0 < s + N) by linarith.
@@ -141,29 +141,29 @@ Proof.
   rewrite <- (gamma_ext_eq s hs) in hc.
   pose proof (CV_minus _ _ _ _ (Un_cv_const (ln (gamma_ext s)))
                 (continuity_seq ln _ _ (continuity_ln _ hG) hc)) as hm.
-  assert (e0 : ln (gamma_ext s) - ln (gamma_ext s) = 0) by ring_paths. rewrite e0 in hm.
+  assert (e0 : ln (gamma_ext s) - ln (gamma_ext s) = 0) by cring_paths. rewrite e0 in hm.
   refine (Un_cv_ext _ _ _ (fun n => _) hm). cbn beta.
   pose proof (INR_S_pos n) as hN.
   pose proof (rising_pos s hs (S (S n))) as hr.
   pose proof (gamma_ext_pos (INR (S n) + 1) ltac:(linarith)) as hf.
   (* [Γ (s + n + 1) = rising s (n + 1) Γ s]. *)
   pose proof (gamma_ext_rising s hs (S (S n))) as er.
-  assert (ea : s + INR (S (S n)) = s + INR (S n) + 1) by (cbn; ring_paths).
+  assert (ea : s + INR (S (S n)) = s + INR (S n) + 1) by (cbn; cring_paths).
   rewrite ea in er.
   pose proof (ap ln er) as el. rewrite (ln_mult _ _ hr hG) in el.
   unfold gauss_seq. rewrite <- (gamma_ext_nat_succ (S n)).
   rewrite (ln_div _ _ (Rmult_lt_0_compat _ _ (Rpower_pos _ _) hf) hr),
     (ln_mult _ _ (Rpower_pos _ _) hf), ln_Rpower.
-  rewrite el. ring_paths.
+  rewrite el. cring_paths.
 Qed.
 
 Lemma stirling_mu_gap_cv (s : R) (hs : 0 < s)
   : Un_cv (fun n => stirling_mu (s + INR (S n)) - stirling_mu (INR (S n))) 0.
 Proof.
   pose proof (CV_minus _ _ _ _ (stirling_gauss_cv s hs) (stirling_ln_ratio_cv s hs)) as k.
-  assert (e0 : 0 - 0 = (0 : R)) by ring_paths. rewrite e0 in k.
+  assert (e0 : 0 - 0 = (0 : R)) by cring_paths. rewrite e0 in k.
   refine (Un_cv_ext _ _ _ (fun n => _) k). cbn beta.
-  unfold stirling_mu. ring_paths.
+  unfold stirling_mu. cring_paths.
 Qed.
 
 Lemma stirling_mu_cv (s : R) (hs : 0 < s)
@@ -171,8 +171,8 @@ Lemma stirling_mu_cv (s : R) (hs : 0 < s)
 Proof.
   pose proof (CV_plus _ _ _ _ (stirling_mu_gap_cv s hs)
                 (Un_cv_ext _ _ _ (fun n => (stirling_mu_nat n)^) stirling_log_limit)) as k.
-  assert (e0 : 0 + ln (sqrt (2 * pi)) = ln (sqrt (2 * pi))) by ring_paths. rewrite e0 in k.
-  refine (Un_cv_ext _ _ _ (fun n => _) k). cbn beta. ring_paths.
+  assert (e0 : 0 + ln (sqrt (2 * pi)) = ln (sqrt (2 * pi))) by cring_paths. rewrite e0 in k.
+  refine (Un_cv_ext _ _ _ (fun n => _) k). cbn beta. cring_paths.
 Qed.
 
 (** * 3. The theorem *)
@@ -210,7 +210,7 @@ Proof.
   - pose proof (Rmult_lt_compat_l _ _ _ h12 b1) as k.
     rewrite (Rinv_l _ hn) in k. exact k.
   - assert (e : 12 * s * d / (12 * s) = d).
-    { transitivity (12 * s / (12 * s) * d); [ring_paths |]. rewrite (Rinv_l _ hn). ring_paths. }
+    { transitivity (12 * s / (12 * s) * d); [cring_paths |]. rewrite (Rinv_l _ hn). cring_paths. }
     rewrite e, <- (gamma_ext_eq (s + 1) hs1).
     (* Both sides are positive; compare their logarithms. *)
     pose proof (gamma_ext_pos (s + 1) hs1) as hg.

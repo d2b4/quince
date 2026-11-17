@@ -18,7 +18,7 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Universes.TruncType.
-From Quince.Hierarchy Require Import Operations Notations HPropLattice Subsets OrderedSquares.
+From Quince.Hierarchy Require Import Operations Notations HPropLattice Subsets OrderedSquares CRingTactic.
 From Quince.Reals Require Import Axioms Derived Ring Inequalities Abs AbsTriangle.
 From Quince.Algebra Require Import Module Convex.
 
@@ -38,7 +38,7 @@ Example isconvexon_at (C : R -> HProp) (f : R -> R)
   := idpath.
 
 (** Convexity introduced from, and used as, the inequality stated with
-    the reals' product, so that [ring_paths] and [field_paths] read
+    the reals' product, so that [cring_paths] and [field_paths] read
     it. *)
 Definition convex_on_intro {C : R -> HProp} {f : R -> R}
   (h : forall x y t, C x -> C y -> 0 ≤ t -> t ≤ 1
@@ -66,14 +66,14 @@ Section Operations.
   Proof.
     intros x y t cx cy p q.
     refine (Rle_rewrite_r _ (Rplus_le_compat _ _ _ _ (hf x y t cx cy p q) (hg x y t cx cy p q))).
-    ring_paths.
+    cring_paths.
   Qed.
 
   Lemma convex_scal (c : R) (pc : 0 ≤ c) (f : R -> R) (hf : IsConvexOn C f)
     : IsConvexOn C (fun x => c * f x).
   Proof.
     intros x y t cx cy p q.
-    refine (Rle_rewrite_r _ (Rmult_le_compat_l _ _ _ pc (hf x y t cx cy p q))). ring_paths.
+    refine (Rle_rewrite_r _ (Rmult_le_compat_l _ _ _ pc (hf x y t cx cy p q))). cring_paths.
   Qed.
 
 End Operations.
@@ -81,14 +81,14 @@ End Operations.
 (** * 3. Examples *)
 
 Lemma convex_affine (a b : R) : IsConvexOn ⊤ (fun x => a * x + b).
-Proof. apply convex_on_intro; intros x y t _ _ _ _. right. ring_paths. Qed.
+Proof. apply convex_on_intro; intros x y t _ _ _ _. right. cring_paths. Qed.
 
 Lemma convex_square : IsConvexOn ⊤ (fun x => x * x).
 Proof.
   apply convex_on_intro; intros x y t _ _ p q.
   refine (Rle_rewrite_r _ (Rle_plus_nonneg _ ((t * (1 - t)) * ((x - y) * (x - y)))
             (Rmult_le_pos _ _ (Rmult_le_pos _ _ p (sub_nonneg_of_le _ _ q)) (Rle_0_sqr _)))).
-  ring_paths.
+  cring_paths.
 Qed.
 
 Lemma convex_abs : IsConvexOn ⊤ Rabs.

@@ -27,7 +27,7 @@
 
 From HoTT Require Import Basics Types Truncations.Core.
 From Quince.Hierarchy Require Import FinSets Operations Notations Orders
-  OrderedSquares.
+  OrderedSquares CRingTactic.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities MinMax.
 From Quince.Algebra Require Import Module ModuleHom FreeModule Matrix MatrixRing.
 From Quince.LinearAlgebra Require Import DotProduct EuclideanNorm.
@@ -91,15 +91,15 @@ Section Derivative.
     : IsModuleHom (R := R) (fun _ : fvec (R := R) n => (0 : fvec (R := R) m)).
   Proof.
     constructor.
-    - intros u v. apply path_forall; intro i. change (0 = 0 + 0 :> R). ring_paths.
-    - intros r v. apply path_forall; intro i. change (0 = r * 0 :> R). ring_paths.
+    - intros u v. apply path_forall; intro i. change (0 = 0 + 0 :> R). cring_paths.
+    - intros r v. apply path_forall; intro i. change (0 = r * 0 :> R). cring_paths.
   Qed.
 
   Theorem deriv_const {n m : nat} (c : fvec (R := R) m) (x : fvec (R := R) n)
     : HasDerivativeAt (fun _ => c) x (fun _ => 0).
   Proof.
     refine (_, small_of_vanishing _ _ _ (fun h => _)).
-    apply path_forall; intro i. change (c i - c i - 0 = 0 :> R). ring_paths.
+    apply path_forall; intro i. change (c i - c i - 0 = 0 :> R). cring_paths.
   Qed.
 
   Theorem deriv_linear {n m : nat} (L : fvec (R := R) n -> fvec (R := R) m)
@@ -108,7 +108,7 @@ Section Derivative.
   Proof.
     refine (_, small_of_vanishing _ _ _ (fun h => _)).
     unfold remainder. rewrite (modulehom_plus L).
-    apply path_forall; intro i. change (L x i + L h i - L x i - L h i = 0 :> R). ring_paths.
+    apply path_forall; intro i. change (L x i + L h i - L x i - L h i = 0 :> R). cring_paths.
   Qed.
 
   (** * 3. Sums and scalars *)
@@ -121,10 +121,10 @@ Section Derivative.
     - intros u v. rewrite (modulehom_plus L), (modulehom_plus L').
       apply path_forall; intro i.
       change (L u i + L v i + (L' u i + L' v i) = L u i + L' u i + (L v i + L' v i) :> R).
-      ring_paths.
+      cring_paths.
     - intros r v. rewrite (modulehom_scalar L), (modulehom_scalar L').
       apply path_forall; intro i.
-      change (r * L v i + r * L' v i = r * (L v i + L' v i) :> R). ring_paths.
+      change (r * L v i + r * L' v i = r * (L v i + L' v i) :> R). cring_paths.
   Defined. (* data: an instance whose fields are computed with *)
 
   Global Instance ismodulehom_scalar_map {n m : nat} (c : R)
@@ -134,10 +134,10 @@ Section Derivative.
     constructor.
     - intros u v. rewrite (modulehom_plus L).
       apply path_forall; intro i.
-      change (c * (L u i + L v i) = c * L u i + c * L v i :> R). ring_paths.
+      change (c * (L u i + L v i) = c * L u i + c * L v i :> R). cring_paths.
     - intros r v. rewrite (modulehom_scalar L).
       apply path_forall; intro i.
-      change (c * (r * L v i) = r * (c * L v i) :> R). ring_paths.
+      change (c * (r * L v i) = r * (c * L v i) :> R). cring_paths.
   Defined. (* data: an instance whose fields are computed with *)
 
   Theorem deriv_plus {n m : nat} (f g : fvec (R := R) n -> fvec (R := R) m) (x : fvec n)
@@ -155,12 +155,12 @@ Section Derivative.
     { apply path_forall; intro i.
       change (f (x + h) i + g (x + h) i - (f x i + g x i) - (L h i + L' h i)
               = f (x + h) i - f x i - L h i + (g (x + h) i - g x i - L' h i) :> R).
-      ring_paths. }
+      cring_paths. }
     rewrite e.
     pose proof (dot_plus_le (remainder f x L h) (remainder g x L' h)) as hp.
     pose proof (h1 h (Rlt_le_trans _ _ _ hh (Rmin_l _ _))) as b1.
     pose proof (h2 h (Rlt_le_trans _ _ _ hh (Rmin_r _ _))) as b2.
-    assert (q : eps / 4 * dot h h = eps * dot h h / 4) by ring_paths.
+    assert (q : eps / 4 * dot h h = eps * dot h h / 4) by cring_paths.
     rewrite q in b1, b2. linarith.
   Qed.
 
@@ -180,14 +180,14 @@ Section Derivative.
     { apply path_forall; intro i.
       change (c * f (x + h) i - c * f x i - c * L h i
               = c * (f (x + h) i - f x i - L h i) :> R).
-      ring_paths. }
+      cring_paths. }
     rewrite e, dot_scalar_l, dot_scalar_r.
     pose proof (Rmult_le_compat_l _ _ _ pc (h1 h hh)) as b.
     pose proof (Rmult_le_pos _ _ (Rlt_le_incl _ _ pe') (dot_self_nonneg h)) as b0.
     set (r := remainder f x L h) in *. set (q := eps / (c * c + 1)) in *.
     assert (k : c * c * (q * dot h h) + q * dot h h = eps * dot h h).
     { unfold q. field_paths. exact (Rlt_Req_neq' _ pk). }
-    refine (Rle_rewrite_l _ (_ : c * c * dot r r ≤ eps * dot h h)); [ring_paths |].
+    refine (Rle_rewrite_l _ (_ : c * c * dot r r ≤ eps * dot h h)); [cring_paths |].
     rewrite <- k. linarith.
   Qed.
 
@@ -212,7 +212,7 @@ Section Derivative.
     exists (Rmin d (eps / (2 * K + 3))). refine (Rmin_pos _ _ pd pq, fun h hh => _).
     assert (e : f (x + h) - f x = remainder f x L h + L h).
     { apply path_forall; intro i.
-      change (f (x + h) i - f x i = f (x + h) i - f x i - L h i + L h i :> R). ring_paths. }
+      change (f (x + h) i - f x i = f (x + h) i - f x i - L h i + L h i :> R). cring_paths. }
     rewrite e.
     pose proof (dot_plus_le (remainder f x L h) (L h)) as hp.
     pose proof (h1 h (Rlt_le_trans _ _ _ hh (Rmin_l _ _))) as b1.
@@ -221,7 +221,7 @@ Section Derivative.
     pose proof (Rmult_lt_compat_l _ _ _ pk (Rlt_le_trans _ _ _ hh (Rmin_r _ _))) as b3.
     assert (k : (2 * K + 3) * (eps / (2 * K + 3)) = eps).
     { field_paths. exact (Rlt_Req_neq' _ pk). }
-    assert (k' : (2 * K + 3) * dot h h = 2 * (K * dot h h) + 3 * dot h h) by ring_paths.
+    assert (k' : (2 * K + 3) * dot h h = 2 * (K * dot h h) + 3 * dot h h) by cring_paths.
     rewrite k, k' in b3. rewrite Rmult_1_l in b1. linarith.
   Qed.
 

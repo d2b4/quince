@@ -18,7 +18,7 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations OrderedSquares.
+From Quince.Hierarchy Require Import Operations Notations OrderedSquares CRingTactic.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Dist Pow Archimedean.
 From Quince.Analysis Require Import Sequences LimitAlgebra LimitOrder.
 From Stdlib Require Import Setoid Morphisms Ring Field.
@@ -55,10 +55,10 @@ Proof.
   assert (Hh : 0 < h).
   { apply Rlt_minus_pos. refine (Rlt_rewrite_l _ (Rinv_lt_contravar a 1 Ha Ha1)). field_lra. }
   assert (E : a * (1 + h) = 1).
-  { unfold h. refine (_ @ Rinv_l a (Rlt_neq a Ha)). ring_paths. }
+  { unfold h. refine (_ @ Rinv_l a (Rlt_neq a Ha)). cring_paths. }
   apply Un_cv_unshift_S.
   refine (Un_cv_squeeze (fun _ => 0) _ (fun n => / h * / INR (S n)) 0 (Un_cv_const 0) _ _ _).
-  - refine (transport (fun w => Un_cv _ w) _ (CV_scal (/ h) _ 0 Un_cv_inv_INR)). ring_paths.
+  - refine (transport (fun w => Un_cv _ w) _ (CV_scal (/ h) _ 0 Un_cv_inv_INR)). cring_paths.
   - intro n. exact (pow_le a (S n) (Rlt_le_incl _ _ Ha)).
   - intro n. pose proof (INR_S_pos n) as Hn.
     refine (Rle_rewrite_r _ (le_div_of_mult (pow a (S n)) 1 (INR (S n) * h)
@@ -84,5 +84,5 @@ Proof.
   - exact (pow_lt_1_zero_pos (Rabs x) Hpos Hx).
   - apply Un_cv_unshift_S.
     refine (Un_cv_ext (fun _ => 0) _ _ _ (Un_cv_const 0)). intro n.
-    refine (_ @ ap (fun w => w * pow (Rabs x) n) Hzero). ring_paths.
+    refine (_ @ ap (fun w => w * pow (Rabs x) n) Hzero). cring_paths.
 Qed.

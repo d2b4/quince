@@ -28,7 +28,7 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations Orders.
+From Quince.Hierarchy Require Import Operations Notations Orders CRingTactic.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
 From Quince.Analysis Require Import Ln Rpower Sqrt Pi ConvexSet ConvexFunction GammaReal
   GammaConvex GammaHalf LogConvexUnique BohrMollerup.
@@ -75,7 +75,7 @@ Section Duplication.
                (Rinv_pos _ sqrt_pi_pos_dup)).
     rewrite (ln_mult _ _ (Rmult_lt_0_compat _ _ (Rpower_pos _ _) h1) h2).
     rewrite (ln_mult _ _ (Rpower_pos _ _) h1).
-    rewrite ln_Rpower, (ln_Rinv _ sqrt_pi_pos_dup). ring_paths.
+    rewrite ln_Rpower, (ln_Rinv _ sqrt_pi_pos_dup). cring_paths.
   Qed.
 
   Lemma ln_dup_convex : IsConvexOn (fun x => Build_HProp (0 < x)) (fun x => ln (dup x)).
@@ -90,10 +90,10 @@ Section Duplication.
     pose proof (convex_on_at G (/ 2 * (x + 1)) (/ 2 * (y + 1)) t
                   (half_mul_pos (x + 1) ltac:(linarith)) (half_mul_pos (y + 1) ltac:(linarith)) h0 h1) as g2.
     assert (e1 : t * (/ 2 * x) + (1 - t) * (/ 2 * y) = / 2 * (t * x + (1 - t) * y))
-      by ring_paths.
+      by cring_paths.
     assert (e2 : t * (/ 2 * (x + 1)) + (1 - t) * (/ 2 * (y + 1))
                  = / 2 * (t * x + (1 - t) * y + 1))
-      by ring_paths.
+      by cring_paths.
     rewrite e1 in g1. rewrite e2 in g2.
     change (Module.scalar t x + Module.scalar (1 - t) y) with (t * x + (1 - t) * y).
     linarith.
@@ -107,7 +107,7 @@ Section Duplication.
   Lemma dup_succ (x : R) (hx : 0 < x) : dup (x + 1) = x * dup x.
   Proof.
     unfold dup.
-    assert (e : x + 1 - 1 = (x - 1) + 1) by ring_paths.
+    assert (e : x + 1 - 1 = (x - 1) + 1) by cring_paths.
     rewrite e, Rpower_plus, (Rpower_1 _ Rlt_0_2), half_two, (gamma_ext_succ _ (half_mul_pos x hx)).
     field_paths. exact (Logic.conj (Rlt_Req_neq' _ sqrt_pi_pos_dup) (Rlt_Req_neq' _ Rlt_0_2)).
   Qed.
@@ -115,8 +115,8 @@ Section Duplication.
   Example dup_one : dup 1 = 1.
   Proof.
     unfold dup.
-    assert (e0 : (1 : R) - 1 = 0) by ring_paths.
-    assert (e1 : / 2 * (1 : R) = / 2) by ring_paths.
+    assert (e0 : (1 : R) - 1 = 0) by cring_paths.
+    assert (e1 : / 2 * (1 : R) = / 2) by cring_paths.
     assert (e2 : / 2 * ((1 : R) + 1) = 1)
       by (field_paths; exact (Rlt_Req_neq' _ Rlt_0_2)).
     pose proof (Rinv_pos _ Rlt_0_2) as hh.
@@ -154,8 +154,8 @@ Section Duplication.
   Proof.
     assert (h2 : 0 < 2 * (1 : R)) by linarith.
     pose proof (gamma_duplication 1 Rlt_0_1 h h2) as e.
-    assert (a : 2 * (1 : R) - 1 = 1) by ring_paths.
-    assert (b : 2 * (1 : R) = 1 + 1) by ring_paths.
+    assert (a : 2 * (1 : R) - 1 = 1) by cring_paths.
+    assert (b : 2 * (1 : R) = 1 + 1) by cring_paths.
     rewrite a, (Rpower_1 _ Rlt_0_2), <- (gamma_ext_eq _ Rlt_0_1), <- (gamma_ext_eq _ h2), b,
       (gamma_ext_succ _ Rlt_0_1), gamma_ext_one in e.
     refine ((_ : gamma (1 + / 2) h = / 2 * (2 * 1 * gamma (1 + / 2) h))

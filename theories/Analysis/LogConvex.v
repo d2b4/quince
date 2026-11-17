@@ -29,8 +29,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Subsets.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
+From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Subsets CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities.
 From Quince.Algebra Require Import Module Convex.
 From Quince.Analysis Require Import Exp Ln LnDerivative Sequences LimitAlgebra LimitOrder Continuity
   ConvexFunction.
@@ -77,7 +77,7 @@ Theorem log_convex_shift (C : R -> HProp) (f : R -> R) (c : R) (hf : IsLogConvex
   : IsLogConvexOn (fun x => C (x + c)) (fun x => f (x + c)).
 Proof.
   refine (fun x h => fst hf (x + c) h, convex_on_intro (fun x y t hx hy h0 h1 => _)).
-  assert (e : t * x + (1 - t) * y + c = t * (x + c) + (1 - t) * (y + c)) by ring_paths.
+  assert (e : t * x + (1 - t) * y + c = t * (x + c) + (1 - t) * (y + c)) by cring_paths.
   rewrite e. exact (convex_on_at (snd hf) _ _ t hx hy h0 h1).
 Qed.
 
@@ -86,7 +86,7 @@ Theorem log_convex_scale (C : R -> HProp) (f : R -> R) (c : R) (hf : IsLogConvex
   : IsLogConvexOn (fun x => C (c * x)) (fun x => f (c * x)).
 Proof.
   refine (fun x h => fst hf (c * x) h, convex_on_intro (fun x y t hx hy h0 h1 => _)).
-  assert (e : c * (t * x + (1 - t) * y) = t * (c * x) + (1 - t) * (c * y)) by ring_paths.
+  assert (e : c * (t * x + (1 - t) * y) = t * (c * x) + (1 - t) * (c * y)) by cring_paths.
   rewrite e. exact (convex_on_at (snd hf) _ _ t hx hy h0 h1).
 Qed.
 

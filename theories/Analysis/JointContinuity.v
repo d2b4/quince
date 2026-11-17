@@ -21,8 +21,8 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Truncations.Core.
-From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities MinMax Abs AbsTriangle Dist.
+From Quince.Hierarchy Require Import Operations Notations CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities MinMax Abs AbsTriangle Dist.
 From Quince.Analysis Require Import Sequences LimitAlgebra FunctionLimits Continuity
   ParamContinuity.
 Local Open Scope hierarchy_scope.
@@ -85,7 +85,7 @@ Proof.
   refine (near2_mono _ _ _ _ (fun t x H => _) (hf 1 Rlt_0_1)).
   apply Rlt_le_incl.
   refine (Rlt_rewrite_l _ (Rlt_rewrite_r _ (Rplus_lt_compat_r _ _ (Rabs (f t0 x0))
-            (Rle_lt_trans _ _ _ (Rabs_triang_inv (f t x) (f t0 x0)) H)))); ring_paths.
+            (Rle_lt_trans _ _ _ (Rabs_triang_inv (f t x) (f t0 x0)) H)))); cring_paths.
 Qed.
 
 Lemma cont2_mult (f g : R -> R -> R) (t0 x0 : R)

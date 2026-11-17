@@ -26,7 +26,7 @@
 
 From HoTT Require Import Basics ExcludedMiddle.
 From HoTT.Spaces.Nat Require Import Core.
-From Quince.Hierarchy Require Import Notations.
+From Quince.Hierarchy Require Import Notations CRingTactic.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
 From Quince.Analysis Require Import Rpower GammaReal BohrMollerup RisingProduct GammaChordBounds
   NatRound.
@@ -47,7 +47,7 @@ Section GammaNegative.
     : gamma_shift x (S m) = gamma_shift x m.
   Proof.
     unfold gamma_shift.
-    assert (e : x + INR (S m) = (x + INR m) + 1) by (cbn [INR]; ring_paths).
+    assert (e : x + INR (S m) = (x + INR m) + 1) by (cbn [INR]; cring_paths).
     rewrite e, (gamma_ext_succ _ hm). cbn [rising].
     field_paths. split.
     - exact (neq_not_Req _ _ (rising_neq x h m)).
@@ -118,7 +118,7 @@ Section GammaNegative.
     rewrite (gamma_all_eq (x + 1) (gamma_regular_succ x h) m ltac:(linarith)).
     rewrite (gamma_all_eq x h (S m) ltac:(cbn [INR]; linarith)).
     rewrite (rising_shift x m).
-    assert (e : x + INR (S m) = x + 1 + INR m) by (cbn [INR]; ring_paths).
+    assert (e : x + INR (S m) = x + 1 + INR m) by (cbn [INR]; cring_paths).
     rewrite e. field_paths. split.
     - exact (neq_not_Req _ _ (rising_neq (x + 1) (gamma_regular_succ x h) m)).
     - pose proof (gamma_regular_neq x h 0) as hx. cbn [INR] in hx. rewrite Rplus_0_r in hx.

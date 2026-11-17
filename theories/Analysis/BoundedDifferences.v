@@ -28,8 +28,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations RangeSum.
-From Quince.Reals Require Import Axioms Derived Ring Order Abs AbsTriangle.
+From Quince.Hierarchy Require Import Operations Notations RangeSum CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Abs AbsTriangle.
 From Quince.Numbers Require Import Linarith.
 
 Local Open Scope hierarchy_scope.
@@ -82,13 +82,13 @@ Section BoundedDifferences.
     : Rabs (g (splice y y' m) - g y') ≤ sum_range c m.
   Proof.
     induction m as [| m IH].
-    - rewrite (splice_zero y y'). assert (e : g y' - g y' = 0) by ring_paths.
+    - rewrite (splice_zero y y'). assert (e : g y' - g y' = 0) by cring_paths.
       rewrite e, Rabs_R0. exact (Rle_refl _).
     - pose proof (gc m _ _ (splice_succ_ne y y' m)) as h.
       pose proof (Rabs_triang (g (splice y y' (S m)) - g (splice y y' m))
                     (g (splice y y' m) - g y')) as t.
       assert (e : g (splice y y' (S m)) - g (splice y y' m) + (g (splice y y' m) - g y')
-                  = g (splice y y' (S m)) - g y') by ring_paths.
+                  = g (splice y y' (S m)) - g y') by cring_paths.
       rewrite e in t. change (sum_range c (S m)) with (sum_range c m + c m). linarith.
   Qed.
 
@@ -103,7 +103,7 @@ Section BoundedDifferences.
   Proof.
     pose proof (bounded_diff y (fun _ => z0)) as d.
     pose proof (Rabs_triang (g y - g (fun _ => z0)) (g (fun _ => z0))) as t.
-    assert (e : g y - g (fun _ => z0) + g (fun _ => z0) = g y) by ring_paths.
+    assert (e : g y - g (fun _ => z0) + g (fun _ => z0) = g y) by cring_paths.
     rewrite e in t. linarith.
   Qed.
 

@@ -20,7 +20,7 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders RangeSum.
+From Quince.Hierarchy Require Import Operations Notations Orders RangeSum CRingTactic.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Exp Ln.
@@ -153,7 +153,7 @@ Proof.
     pose proof (hx k (leq_refl _)) as b.
     assert (a0 : 0 ≤ iter_ln_prod k x) by linarith.
     pose proof (Rmult_le_compat_l _ _ _ a0 b) as m.
-    assert (e : iter_ln_prod k x * 1 = iter_ln_prod k x) by ring_paths.
+    assert (e : iter_ln_prod k x * 1 = iter_ln_prod k x) by cring_paths.
     rewrite e in m. linarith.
 Qed.
 
@@ -168,7 +168,7 @@ Proof.
     pose proof (iter_ln_mono M x (x + 1) hx ltac:(linarith) r hr). linarith. }
   induction k as [|k IH].
   - change (/ 1 ≤ (x + 1) - x).
-    apply Rle_of_eq. rewrite DecField.decfield_inv_one. ring_paths.
+    apply Rle_of_eq. rewrite DecField.decfield_inv_one. cring_paths.
   - assert (hk' : (k <= M)%nat) by exact (leq_pred' hk).
     pose proof (IH (leq_succ_r hk')) as d.
     pose proof (hx k hk') as a1. pose proof (hy k hk') as b1.

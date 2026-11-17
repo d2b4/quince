@@ -33,8 +33,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import FinSets Operations Notations Orders Subsets.
-From Quince.Reals Require Import Axioms Derived Ring Order MinMax.
+From Quince.Hierarchy Require Import FinSets Operations Notations Orders Subsets CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order MinMax.
 From Quince.Combinatorics Require Import ListSum.
 From Quince.Algebra Require Import Module FreeModule Matrix MatrixRing.
 From Quince.LinearAlgebra Require Import DotProduct.
@@ -94,7 +94,7 @@ Section OpenSubsets.
       + exact (hr k (Rlt_le_trans _ _ _ hk (Rmin_l r d))).
       + assert (e : f y + (f (y + k) - f y) = f (y + k)).
         { apply path_forall; intro i.
-          change (f y i + (f (y + k) i - f y i) = f (y + k) i :> R). ring_paths. }
+          change (f y i + (f (y + k) i - f y i) = f (y + k) i :> R). cring_paths. }
         change (V (f (y + k))). rewrite <- e.
         exact (hs _ (hd k (Rlt_le_trans _ _ _ hk (Rmin_r r d)))).
   Qed.
@@ -111,7 +111,7 @@ Section OpenSubsets.
     intros [hL hf]. split; [exact hL|].
     assert (e0 : f x = g x).
     { assert (z : x + 0 = x)
-        by (apply path_forall; intro i; change (x i + 0 = x i :> R); ring_paths).
+        by (apply path_forall; intro i; change (x i + 0 = x i :> R); cring_paths).
       rewrite <- z. apply h. rewrite (dot_zero_l 0). exact pr. }
     intros eps pe. pose proof (hf eps pe) as hd. strip_truncations.
     destruct hd as [d [pd hd]].

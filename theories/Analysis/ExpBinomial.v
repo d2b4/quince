@@ -18,7 +18,7 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations.
+From Quince.Hierarchy Require Import Operations Notations CRingTactic.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Pow Sum.
 From Quince.Analysis Require Import TaylorPoly CauchyProduct ExpSeries.
 Local Open Scope hierarchy_scope.
@@ -43,7 +43,7 @@ Section Binomial.
     refine (decomp_sum _ (S n) (leq_succ (leq_zero_l n)) @ _).
     change (nat_pred (S n)) with n. change (INR O) with (0 : R).
     refine (ap (fun w => w + _) (_ : 0 * (exp_term x O * exp_term y (S n - O)%nat) = 0)
-            @ Rplus_0_l _ @ _); [ring_paths |].
+            @ Rplus_0_l _ @ _); [cring_paths |].
     unfold exp_cc, cauchy_coef. rewrite <- sum_f_R0_scal.
     apply sum_eq. intros j _. change (S n - S j)%nat with (n - j)%nat.
     rewrite exp_term_S. pose proof (INR_S_pos j) as q.
@@ -59,7 +59,7 @@ Section Binomial.
             = y * exp_cc n).
     rewrite nat_sub_cancel. change (INR O) with (0 : R).
     refine (ap (fun w => _ + w) (_ : 0 * (exp_term x (S n) * exp_term y O) = 0)
-            @ Rplus_0_r _ @ _); [ring_paths |].
+            @ Rplus_0_r _ @ _); [cring_paths |].
     unfold exp_cc, cauchy_coef. rewrite <- sum_f_R0_scal.
     apply sum_eq. intros k p. rewrite (nat_sub_succ_l n k p).
     rewrite exp_term_S. pose proof (INR_S_pos (n - k)%nat) as q.
@@ -75,8 +75,8 @@ Section Binomial.
                        + INR (S n - k)%nat * (exp_term x k * exp_term y (S n - k)%nat)).
     { intros k p.
       refine (ap (fun w => w * (exp_term x k * exp_term y (S n - k)%nat)) (INR_split (S n) k p)
-              @ _). ring_paths. }
-    rewrite (sum_eq _ _ (S n) e), plus_sum, exp_cc_part_x, exp_cc_part_y. ring_paths.
+              @ _). cring_paths. }
+    rewrite (sum_eq _ _ (S n) e), plus_sum, exp_cc_part_x, exp_cc_part_y. cring_paths.
   Qed.
 
   (** * 3. The identity *)

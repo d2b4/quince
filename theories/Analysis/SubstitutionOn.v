@@ -25,8 +25,8 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities MinMax.
+From Quince.Hierarchy Require Import Operations Notations CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities MinMax.
 From Quince.Analysis Require Import Continuity Derivatives ChainRule ExtremeValue Integral.
 From Quince.Analysis Require Import Primitive FTC ImproperShift.
 Local Open Scope hierarchy_scope.
@@ -68,7 +68,7 @@ Section SubstitutionOn.
                    (derivable_pt_lim_primitive g hg (phi a) (phi t)))).
       exact (ap (fun z => f z * phi' t) (clamp_id c d (phi t) (hc t h1 h2) (hd t h1 h2))
              @ (hh t h1 h2)^).
-    - rewrite (primitive_a g hg (phi a)). ring_paths.
+    - rewrite (primitive_a g hg (phi a)). cring_paths.
   Qed.
 
   (** [g] and [f] agree on [[c, d]], so on any interval inside it. *)
@@ -106,7 +106,7 @@ Section SubstitutionOn.
     rewrite (primitive_a g hg (phi a)) in e.
     rewrite (RiemannInt_subst_primitive p), <- (RiemannInt_clamped _ _ le
                (hc b ab (Rle_refl b)) (hd a (Rle_refl a) ab) q), <- e.
-    ring_paths.
+    cring_paths.
   Qed.
 
 End SubstitutionOn.

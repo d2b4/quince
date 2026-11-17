@@ -17,10 +17,9 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Pow.
+From Quince.Hierarchy Require Import Operations Notations CRingTactic.
+From Quince.Reals Require Import Axioms Order Inequalities Pow.
 From Quince.Analysis Require Import ExpSeries LnModel Exp.
-From Stdlib Require Import Setoid Morphisms Ring Field.
 Local Open Scope hierarchy_scope.
 
 (** * The definition and its law *)
@@ -80,9 +79,9 @@ Qed.
 Lemma ln_pow (x : R) (n : nat) : 0 < x -> ln (pow x n) = INR n * ln x.
 Proof.
   intro Hx. induction n as [| n IH].
-  - refine (ln_1 @ _). cbn. ring_paths.
+  - refine (ln_1 @ _). cbn. cring_paths.
   - refine (ln_mult x _ Hx (pow_lt x n Hx) @ ap (plus (ln x)) IH @ _).
-    cbn. ring_paths.
+    cbn. cring_paths.
 Qed.
 
 (** * Monotonicity and injectivity *)
@@ -126,7 +125,7 @@ Proof.
   intro Hx. apply exp_le_inv.
   pose proof (exp_ineq1_le (x - 1)) as H.
   assert (p : 1 + (x - 1) = exp (ln x)).
-  { refine (_ @ (exp_ln x Hx)^). ring_paths. }
+  { refine (_ @ (exp_ln x Hx)^). cring_paths. }
   exact (transport (fun w => w ≤ exp (x - 1)) p H).
 Qed.
 

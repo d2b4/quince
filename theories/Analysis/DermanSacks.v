@@ -28,7 +28,7 @@
     docs/sources/licenses/FormalML.md. *)
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations Ring RangeSum OrderedSquares.
+From Quince.Hierarchy Require Import Operations Notations Ring RangeSum OrderedSquares CRingTactic.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Dist MinMax Sum
   Archimedean.
 From Quince.Numbers Require Import Linarith.
@@ -54,7 +54,7 @@ Section Divide.
     induction n as [| n IH]; [exact (Rle_refl _) |].
     assert (q : 1 ≤ 1 + b n) by (pose proof (hb0 n); linarith).
     pose proof (Rlt_le_incl _ _ Rlt_0_1) as z.
-    refine (Rle_rewrite_l _ (mult_le_both _ _ _ _ z z IH q)). ring_paths.
+    refine (Rle_rewrite_l _ (mult_le_both _ _ _ _ z z IH q)). cring_paths.
   Qed.
 
   Lemma prod_pos (n : nat) : 0 < P n.
@@ -64,7 +64,7 @@ Section Divide.
   Proof.
     change (P n ≤ P n * (1 + b n)). pose proof (hb0 n).
     refine (Rle_rewrite_l _ (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ (prod_pos n)) (_ : 1 ≤ 1 + b n))).
-    - ring_paths.
+    - cring_paths.
     - linarith.
   Qed.
 
@@ -101,7 +101,7 @@ Section Divide.
               _ _ _ divided_rec).
     - refine (Un_cv_squeeze (fun _ => 0) _ a 0 (Un_cv_const 0) ha
                 (fun n => Rmult_le_pos _ _ (ha0 n) (weight_nonneg n)) (fun n => _)).
-      refine (Rle_rewrite_r _ (Rmult_le_compat_l _ _ _ (ha0 n) (weight_le_1 n))). ring_paths.
+      refine (Rle_rewrite_r _ (Rmult_le_compat_l _ _ _ (ha0 n) (weight_le_1 n))). cring_paths.
     - refine (weighted_cauchy delta (fun n => w n) weight_nonneg
                 (fun n => Rinv_le_contravar _ _ (prod_pos _) (prod_incr _)) weight_le_1 _).
       exact (cv_cauchy _ _ (Un_cv_unshift_S _ _ hdl)).
@@ -112,7 +112,7 @@ Section Divide.
 
   Theorem derman_sacks_0 : Un_cv zeta 0.
   Proof.
-    assert (e : exp lb * 0 = 0) by ring_paths.
+    assert (e : exp lb * 0 = 0) by cring_paths.
     refine (Un_cv_squeeze (fun _ => 0) _ (fun n => exp lb * (zeta n / P n)) 0 (Un_cv_const 0)
               (transport (Un_cv _) e (CV_scal _ _ _ divided_lim_0)) hz0 (fun n => _)).
     pose proof (Rmult_le_pos _ _ (hz0 n) (Rlt_le_incl _ _ (Rinv_pos _ (prod_pos n)))) as q.
@@ -141,4 +141,4 @@ Qed.
 (** * 3. Examples *)
 
 Example prod_two_twos : prod_range (fun k => 1 + (fun _ => 1) k) 2 = 4.
-Proof. cbn. ring_paths. Qed.
+Proof. cbn. cring_paths. Qed.

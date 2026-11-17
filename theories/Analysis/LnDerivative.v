@@ -21,7 +21,7 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import Operations Notations.
+From Quince.Hierarchy Require Import Operations Notations CRingTactic.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle.
 From Quince.Analysis Require Import Exp Ln Continuity Derivatives ChainRule ExpDerivative.
 From Stdlib Require Import Setoid Morphisms Ring Field.
@@ -34,14 +34,14 @@ Proof.
   intro Hy.
   pose proof (Ropp_le_contravar _ _ (ln_le_sub1 (/ y) (Rinv_pos y Hy))) as H.
   rewrite (ln_Rinv y Hy), Ropp_involutive in H.
-  refine (Rle_rewrite_l _ H). ring_paths.
+  refine (Rle_rewrite_l _ H). cring_paths.
 Qed.
 
 Lemma ln_sub_lin_nonneg (t : R) : 0 < 1 + t -> 0 ≤ t - ln (1 + t).
 Proof.
   intro Ht.
-  refine (Rle_rewrite_l (x := ln (1 + t) + - ln (1 + t)) _ _); [ring_paths |].
-  refine (Rle_rewrite_r (y := (1 + t - 1) + - ln (1 + t)) _ _); [ring_paths |].
+  refine (Rle_rewrite_l (x := ln (1 + t) + - ln (1 + t)) _ _); [cring_paths |].
+  refine (Rle_rewrite_r (y := (1 + t - 1) + - ln (1 + t)) _ _); [cring_paths |].
   exact (Rplus_le_compat_r _ _ _ (ln_le_sub1 (1 + t) Ht)).
 Qed.
 
@@ -51,8 +51,8 @@ Proof.
   pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ Ht) (ln_ineq_lower (1 + t) Ht)) as H.
   assert (p : (1 + t) * (1 - / (1 + t)) = t) by field_lra.
   rewrite p in H.
-  refine (Rle_rewrite_l (x := (t + t * t) + - ((1 + t) * ln (1 + t))) _ _); [ring_paths |].
-  refine (Rle_rewrite_r (y := (t + t * t) + - t) _ _); [ring_paths |].
+  refine (Rle_rewrite_l (x := (t + t * t) + - ((1 + t) * ln (1 + t))) _ _); [cring_paths |].
+  refine (Rle_rewrite_r (y := (t + t * t) + - t) _ _); [cring_paths |].
   exact (Rplus_le_compat_l _ _ _ (Ropp_le_contravar _ _ H)).
 Qed.
 
@@ -61,7 +61,7 @@ Lemma ln_sub_lin_bound (t : R) : Rabs t < / 2 -> 0 < 1 + t
 Proof.
   intros H Ht.
   assert (Hc : / 2 ≤ 1 + t).
-  { refine (Rle_rewrite_r (y := 1 - - t) _ _); [ring_paths |].
+  { refine (Rle_rewrite_r (y := 1 - - t) _ _); [cring_paths |].
     exact (half_le_1_sub (- t) (Rlt_rewrite_l (Rabs_Ropp t)^ H)). }
   exact (Rle_double_of_half _ _ _ (ln_sub_lin_nonneg t Ht) Hc (ln_ineq_quadratic t Ht)).
 Qed.
@@ -71,7 +71,7 @@ Lemma one_plus_pos (t : R) : Rabs t < / 2 -> 0 < 1 + t.
 Proof.
   intro H.
   refine (Rlt_le_trans _ _ _ (Rinv_pos 2 Rlt_0_2) _).
-  refine (Rle_rewrite_r (y := 1 - - t) _ _); [ring_paths |].
+  refine (Rle_rewrite_r (y := 1 - - t) _ _); [cring_paths |].
   exact (half_le_1_sub (- t) (Rlt_rewrite_l (Rabs_Ropp t)^ H)).
 Qed.
 
@@ -89,7 +89,7 @@ Lemma ln_increment (x k : R) : 0 < x -> 0 < 1 + k / x
 Proof.
   intros Hx Ht.
   assert (p : x + k = x * (1 + k / x)) by field_lra.
-  rewrite p, (ln_mult x _ Hx Ht). ring_paths.
+  rewrite p, (ln_mult x _ Hx Ht). cring_paths.
 Qed.
 
 Lemma derivable_pt_lim_ln (x : R) : 0 < x -> derivable_pt_lim ln x (/ x).
@@ -104,9 +104,9 @@ Proof.
     exact (Rmult_lt_compat_r _ _ _ Hix Hk). }
   pose proof (one_plus_pos _ Ht) as Ht1.
   assert (p : ln (x + k) - ln x - / x * k = - (k / x - ln (1 + k / x))).
-  { rewrite (ln_increment x k Hx Ht1). ring_paths. }
+  { rewrite (ln_increment x k Hx Ht1). cring_paths. }
   rewrite p, Rabs_Ropp, (Rabs_pos_eq _ (ln_sub_lin_nonneg _ Ht1)).
-  refine (Rle_rewrite_r _ (ln_sub_lin_bound _ Ht Ht1)). ring_paths.
+  refine (Rle_rewrite_r _ (ln_sub_lin_bound _ Ht Ht1)). cring_paths.
 Qed.
 
 Example derivable_pt_lim_ln_1 : derivable_pt_lim ln 1 1.

@@ -22,8 +22,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core.
-From Quince.Hierarchy Require Import FinSets Operations Notations.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Dist.
+From Quince.Hierarchy Require Import FinSets Operations Notations CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle Dist.
 From Quince.Combinatorics Require Import ListSum.
 From Quince.Algebra Require Import Module FreeModule.
 From Quince.LinearAlgebra Require Import DotProduct.
@@ -74,12 +74,12 @@ Section ComposeVec.
     { apply cont2_sum_fin; intro i.
       apply cont2_mult; apply cont2_plus; try exact (hPhi i); exact (cont2_const _ s0 t0). }
     refine (near2_mono _ _ _ _ _ (cD d pd)). intros s t hst.
-    assert (D0 : D s0 t0 = 0) by (apply sum_fin_vanish; intro i; ring_paths).
+    assert (D0 : D s0 t0 = 0) by (apply sum_fin_vanish; intro i; cring_paths).
     rewrite D0, Rdist_0_r in hst.
     set (v := Phi s t - Phi s0 t0).
     assert (ev : Phi s t = Phi s0 t0 + v)
       by (apply path_forall; intro i;
-          change (Phi s t i = Phi s0 t0 i + (Phi s t i - Phi s0 t0 i)); ring_paths).
+          change (Phi s t i = Phi s0 t0 i + (Phi s t i - Phi s0 t0 i)); cring_paths).
     pose proof (hd v (Rle_lt_trans _ _ _ (Rle_abs _) hst)) as hv.
     change (dot (fun _ : Fin 1 => h (Phi s0 t0 + v) - h (Phi s0 t0))
               (fun _ => h (Phi s0 t0 + v) - h (Phi s0 t0)) < eps * eps) in hv.

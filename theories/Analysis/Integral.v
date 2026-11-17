@@ -26,8 +26,8 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Truncations.Core.
-From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Dist Completeness.
+From Quince.Hierarchy Require Import Operations Notations CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Dist Completeness.
 From Quince.Analysis Require Import Sequences DarbouxSums.
 Local Open Scope hierarchy_scope.
 
@@ -94,7 +94,7 @@ Lemma Rdist_within (s S I J eps : R) : s ≤ I -> I ≤ S -> s ≤ J -> J ≤ S 
 Proof.
   intros h1 h2 h3 h4 he. unfold Rdist. apply Rabs_def1.
   - exact (Rle_lt_trans _ _ _ (Rplus_le_compat _ _ _ _ h2 (Ropp_le_contravar _ _ h3)) he).
-  - refine (Rlt_rewrite_r (x := - eps) (y := - (J - I)) _ _); [ring_paths |].
+  - refine (Rlt_rewrite_r (x := - eps) (y := - (J - I)) _ _); [cring_paths |].
     apply Ropp_lt_contravar.
     exact (Rle_lt_trans _ _ _ (Rplus_le_compat _ _ _ _ h4 (Ropp_le_contravar _ _ h1)) he).
 Qed.
@@ -125,7 +125,7 @@ Proof.
   refine (Empty_rec (Trunc_rec _ (pr _ (Rlt_minus_pos _ _ p)))). intros [s [S [[hs hS] d]]].
   refine (Rlt_not_le _ _ _ (hJ S hS)).
   refine (Rlt_rewrite_l (x := S - s + s) _ (Rlt_rewrite_r (y := J - I + I) _ _));
-    [ring_paths | ring_paths |].
+    [cring_paths | cring_paths |].
   exact (Rlt_le_trans _ _ _ (Rplus_lt_compat_r _ _ s d) (Rplus_le_compat_l _ _ _ (h1 s hs))).
 Qed.
 
@@ -149,4 +149,4 @@ Qed.
 
 Example RiemannInt_one_01 (pr : Riemann_integrable (fun _ => 1) 0 1)
   : RiemannInt (fun _ => 1) 0 1 pr = 1.
-Proof. refine (RiemannInt_const _ _ _ pr @ _). ring_paths. Qed.
+Proof. refine (RiemannInt_const _ _ _ pr @ _). cring_paths. Qed.

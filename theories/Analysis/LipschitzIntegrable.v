@@ -18,7 +18,7 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Truncations.Core.
-From Quince.Hierarchy Require Import Operations Notations.
+From Quince.Hierarchy Require Import Operations Notations CRingTactic.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Dist.
 From Quince.Analysis Require Import Sequences UniformContinuity DarbouxSums Integral
   IntegralContinuous.
@@ -31,7 +31,7 @@ Theorem uniform_continuity_integrable (f : R -> R) (a b : R) (hab : a ≤ b)
 Proof.
   intros eps he.
   assert (hL : 0 ≤ b - a).
-  { refine (Rle_rewrite_l (x := a - a) _ (Rplus_le_compat_r _ _ _ hab)). ring_paths. }
+  { refine (Rle_rewrite_l (x := a - a) _ (Rplus_le_compat_r _ _ _ hab)). cring_paths. }
   destruct (eps_split eps (b - a) he hL) as [he' hlt].
   pose proof (two_L_plus_1_pos _ hL) as hK.
   refine (Trunc_rec _ (hu _ he')). intros [d [hd hmod]].

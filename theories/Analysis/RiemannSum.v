@@ -21,8 +21,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
+From Quince.Hierarchy Require Import Operations Notations CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import DarbouxSums.
 
@@ -54,8 +54,8 @@ Lemma riemann_sum_one_minus (g : R -> R) (a h : R) (n : nat)
   : riemann_sum (fun t => 1 - g t) a h n = INR n * h - riemann_sum g a h n.
 Proof.
   revert a. induction n as [| n IH]; intro a.
-  - change (INR 0) with (0 : R). cbn. ring_paths.
-  - rewrite !riemann_sum_S, IH. change (INR (S n)) with (1 + INR n). ring_paths.
+  - change (INR 0) with (0 : R). cbn. cring_paths.
+  - rewrite !riemann_sum_S, IH. change (INR (S n)) with (1 + INR n). cring_paths.
 Qed.
 
 (** * 2. Upper and lower sums *)
@@ -68,19 +68,19 @@ Lemma riemann_upper (f : R -> R) (e h hi : R) (hh : 0 ≤ h)
     -> upper_sum f a b (riemann_sum f a h n + INR n * h * e).
 Proof.
   intro n. induction n as [| n IH]; intros a b p bh.
-  - assert (q : b = a) by (rewrite p; change (INR 0) with (0 : R); ring_paths).
+  - assert (q : b = a) by (rewrite p; change (INR 0) with (0 : R); cring_paths).
     destruct q^. refine (upper_sum_eq f a a 0 _ _ (upper_nil a)).
-    change (INR 0) with (0 : R). cbn. ring_paths.
+    change (INR 0) with (0 : R). cbn. cring_paths.
   - change (INR (S n)) with (1 + INR n) in p.
     assert (ha : a ≤ a + h) by exact (Rle_plus_nonneg _ _ hh).
     assert (hb : a + h ≤ b).
-    { refine (Rle_rewrite_r p^ (Rle_rewrite_r (y := a + h + INR n * h) _ _)); [ring_paths |].
+    { refine (Rle_rewrite_r p^ (Rle_rewrite_r (y := a + h + INR n * h) _ _)); [cring_paths |].
       exact (Rle_plus_nonneg _ _ (Rmult_le_pos _ _ (INR_nonneg n) hh)). }
     refine (upper_sum_eq f a b _ _ _
               (upper_cons a (a + h) b (f a + e) _ ha
                  (fun y h1 h2 => hf y a h1 h2 (Rle_trans _ _ _ hb bh))
-                 (IH (a + h) b ltac:(rewrite p; ring_paths) bh))).
-    rewrite riemann_sum_S. change (INR (S n)) with (1 + INR n). ring_paths.
+                 (IH (a + h) b ltac:(rewrite p; cring_paths) bh))).
+    rewrite riemann_sum_S. change (INR (S n)) with (1 + INR n). cring_paths.
 Qed.
 
 (** If [f] falls by at most [e] across a piece, the Riemann sum less
@@ -91,23 +91,23 @@ Lemma riemann_lower (f : R -> R) (e h hi : R) (hh : 0 ≤ h)
     -> lower_sum f a b (riemann_sum f a h n - INR n * h * e).
 Proof.
   intro n. induction n as [| n IH]; intros a b p bh.
-  - assert (q : b = a) by (rewrite p; change (INR 0) with (0 : R); ring_paths).
+  - assert (q : b = a) by (rewrite p; change (INR 0) with (0 : R); cring_paths).
     destruct q^. refine (lower_sum_eq f a a 0 _ _ (lower_nil a)).
-    change (INR 0) with (0 : R). cbn. ring_paths.
+    change (INR 0) with (0 : R). cbn. cring_paths.
   - change (INR (S n)) with (1 + INR n) in p.
     assert (ha : a ≤ a + h) by exact (Rle_plus_nonneg _ _ hh).
     assert (hb : a + h ≤ b).
-    { refine (Rle_rewrite_r p^ (Rle_rewrite_r (y := a + h + INR n * h) _ _)); [ring_paths |].
+    { refine (Rle_rewrite_r p^ (Rle_rewrite_r (y := a + h + INR n * h) _ _)); [cring_paths |].
       exact (Rle_plus_nonneg _ _ (Rmult_le_pos _ _ (INR_nonneg n) hh)). }
     refine (lower_sum_eq f a b _ _ _
               (lower_cons a (a + h) b (f a - e) _ ha
                  (fun y h1 h2 => hf y a h1 h2 (Rle_trans _ _ _ hb bh))
-                 (IH (a + h) b ltac:(rewrite p; ring_paths) bh))).
-    rewrite riemann_sum_S. change (INR (S n)) with (1 + INR n). ring_paths.
+                 (IH (a + h) b ltac:(rewrite p; cring_paths) bh))).
+    rewrite riemann_sum_S. change (INR (S n)) with (1 + INR n). cring_paths.
 Qed.
 
 (** * 3. Examples *)
 
 (** [0 · 1 + 1 · 1 = 1]: the left sum of [t] on two unit pieces from [0]. *)
 Example riemann_sum_id : riemann_sum (fun t => t) 0 1 2 = 1.
-Proof. cbn. ring_paths. Qed.
+Proof. cbn. cring_paths. Qed.

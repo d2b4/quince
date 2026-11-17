@@ -22,9 +22,9 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
-From Quince.Hierarchy Require Import FinSets Operations Notations RangeSum.
+From Quince.Hierarchy Require Import FinSets Operations Notations RangeSum CRingTactic.
 From Quince.Combinatorics Require Import ListSum.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Dist Pow
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle Dist Pow
   Sum.
 From Quince.Analysis Require Import Sequences LimitAlgebra LimitOrder CauchyComplete Series
   GeometricSeries.
@@ -86,7 +86,7 @@ Proof.
   { intros p k. unfold Rdist. rewrite !sum_f_R0_block.
     rewrite (Rabs_minus_sym (sum_f_R0 f p)), (Rabs_minus_sym (sum_f_R0 g p)).
     assert (e : forall (F : nat -> R), sum_f_R0 F p + block_sum F p k - sum_f_R0 F p
-                                       = block_sum F p k) by (intro F; ring_paths).
+                                       = block_sum F p k) by (intro F; cring_paths).
     rewrite !e.
     pose proof (fun i => Rle_trans _ _ _ (Rabs_pos _) (h i)) as g0.
     rewrite (Rabs_pos_eq (block_sum g p k) (sum_range_nonneg _ k (fun i _ => g0 _))).
@@ -150,7 +150,7 @@ Proof.
   refine (Un_cv_ext (fun m => sum_f_R0 a (m + N) - sum_range a N) _ _ (fun m => _)
             (CV_minus _ _ _ _ (Un_cv_shift _ _ N hs) (Un_cv_const _))).
   change (sum_range a (S m + N) - sum_range a N = sum_range (fun k => a (k + N)%nat) (S m)).
-  rewrite sum_range_add_tail. ring_paths.
+  rewrite sum_range_add_tail. cring_paths.
 Qed.
 
 (** Partial sums of non-negative terms are at most the sum. *)
@@ -165,4 +165,4 @@ Qed.
 
 Example sum_range_add_tail_two (a : nat -> R)
   : sum_range a (2 + 1) = sum_range a 1 + (a 1%nat + a 2%nat).
-Proof. rewrite sum_range_add_tail. cbn. ring_paths. Qed.
+Proof. rewrite sum_range_add_tail. cbn. cring_paths. Qed.

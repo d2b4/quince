@@ -22,7 +22,7 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders Field.
+From Quince.Hierarchy Require Import Operations Notations Orders Field CRingTactic.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Pow.
 From Quince.Analysis Require Import Exp Sqrt Pi TaylorPoly Sequences LimitAlgebra LimitOrder
   StirlingSequence GammaHalfInt.
@@ -66,7 +66,7 @@ Section Stirling.
   Proof.
     unfold wallis_ratio. rewrite gamma_three_halves.
     assert (f : Rfact 1 = 1)
-      by (rewrite Rfact_S, Rfact_O; change (INR 1) with (1 + 0 : R); ring_paths).
+      by (rewrite Rfact_S, Rfact_O; change (INR 1) with (1 + 0 : R); cring_paths).
     rewrite f. change (INR 1) with (1 + 0 : R).
     pose proof (Rlt_Req_neq' _ (Rmult_lt_0_compat _ _ Rlt_0_2 Rlt_0_2)) as h4.
     pose proof (Rlt_Req_neq' _ Rlt_0_1) as h1. pose proof (Rlt_Req_neq' _ Rlt_0_2) as h2.
@@ -88,12 +88,12 @@ Section Stirling.
     pose proof (Rfact_pos (S n)) as ha.
     set (m := INR (S n)) in *. set (a := Rfact (S n)) in *.
     set (b := Rfact (S n + S n)%nat) in *. set (G := gamma_half_int (S n)) in *.
-    assert (e2 : m + m = 2 * m) by ring_paths. rewrite e2, (pow_mult_distrib 2 m (S n)).
+    assert (e2 : m + m = 2 * m) by cring_paths. rewrite e2, (pow_mult_distrib 2 m (S n)).
     assert (e4 : pow 4 (S n) = pow 2 (S n) * pow 2 (S n))
-      by (rewrite <- pow_mult_distrib; apply (ap (fun x => pow x (S n))); ring_paths).
+      by (rewrite <- pow_mult_distrib; apply (ap (fun x => pow x (S n))); cring_paths).
     rewrite e4 in c.
     assert (eE : exp (- (2 * m)) = exp (- m) * exp (- m))
-      by (rewrite <- exp_plus; apply ap; ring_paths).
+      by (rewrite <- exp_plus; apply ap; cring_paths).
     rewrite eE.
     pose proof (Rlt_Req_neq' _ (pow_lt _ (S n) hm)) as hP.
     pose proof (Rlt_Req_neq' _ (exp_pos (- m))) as hE.
@@ -154,7 +154,7 @@ Section Stirling.
   Lemma wallis_ratio_cv : Un_cv wallis_ratio 1.
   Proof.
     pose proof (CV_minus _ _ _ _ (Un_cv_const 1) Un_cv_inv_INR) as c.
-    assert (e : 1 - 0 = (1 : R)) by ring_paths. rewrite e in c.
+    assert (e : 1 - 0 = (1 : R)) by cring_paths. rewrite e in c.
     exact (Un_cv_squeeze _ _ _ 1 c (Un_cv_const 1) wallis_ratio_lower wallis_ratio_le_1).
   Qed.
 

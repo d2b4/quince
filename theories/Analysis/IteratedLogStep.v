@@ -30,7 +30,7 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders DecField.
+From Quince.Hierarchy Require Import Operations Notations Orders DecField CRingTactic.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Archimedean.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Ln IteratedLog.
@@ -52,7 +52,7 @@ Lemma iter_ln_prod_ge_x (k : nat) (x : R) (hx : forall r, (r <= k)%nat -> 1 ≤ 
   : x ≤ iter_ln_prod (S k) x.
 Proof.
   induction k as [|k IH].
-  - change (x ≤ 1 * x). apply Rle_of_eq. ring_paths.
+  - change (x ≤ 1 * x). apply Rle_of_eq. cring_paths.
   - change (x ≤ iter_ln_prod (S k) x * iter_ln (S k) x).
     assert (a : x ≤ iter_ln_prod (S k) x)
       by (apply IH; intros r hr; apply hx; exact (leq_succ_r hr)).
@@ -99,7 +99,7 @@ Lemma iter_ln_step_upper (M : nat) (x : R) (hx : forall r, (r <= M)%nat -> 1 ≤
 Proof.
   induction k as [|k IH].
   - change ((x + 1) - x ≤ / 1).
-    apply Rle_of_eq. rewrite decfield_inv_one. ring_paths.
+    apply Rle_of_eq. rewrite decfield_inv_one. cring_paths.
   - assert (hk' : (k <= M)%nat) by exact (leq_pred' hk).
     pose proof (IH (leq_succ_r hk')) as d.
     pose proof (hx k hk') as a1. pose proof (levels_succ M x hx k hk') as b1.
@@ -132,7 +132,7 @@ Proof.
   pose proof (hx 1%nat (leq_trans (leq_succ (leq_zero_l i)) hM)) as l1.
   change (1 ≤ ln x) in l1.
   change (1 * x * ln x ≤ iter_ln_prod (2 + i) x) in p.
-  assert (e : 1 * x * ln x = x * ln x) by ring_paths. rewrite e in p.
+  assert (e : 1 * x * ln x = x * ln x) by cring_paths. rewrite e in p.
   assert (q : 0 < x * ln x) by (apply Rmult_lt_0_compat; linarith).
   pose proof (Rinv_le_contravar _ _ q p). linarith.
 Qed.
@@ -165,7 +165,7 @@ Proof.
   pose proof (hx 0%nat (leq_zero_l _)) as x1. change (1 ≤ x) in x1.
   assert (x0 : 0 < x) by linarith.
   induction k as [|k IH].
-  - change (1 - 1 ≤ 0 * 1 / x). apply Rle_of_eq. ring_paths.
+  - change (1 - 1 ≤ 0 * 1 / x). apply Rle_of_eq. cring_paths.
   - assert (hk' : (k <= M)%nat) by exact (leq_pred' hk).
     pose proof (IH (leq_succ_r hk')) as d.
     pose proof (iter_ln_step_upper M x hx k (leq_succ_r hk')) as u.
@@ -194,8 +194,8 @@ Proof.
     assert (s4 : x * / x ≤ P * a * / x)
       by (apply Rmult_le_compat_r; [exact (Rlt_le_incl _ _ (Rinv_pos _ x0)) | exact Px]).
     assert (e4 : x * / x = 1) by (field_paths; exact (Rlt_Req_neq' _ x0)).
-    assert (e1 : Q * b - P * a = (Q - P) * b + P * (b - a)) by ring_paths.
+    assert (e1 : Q * b - P * a = (Q - P) * b + P * (b - a)) by cring_paths.
     assert (e2 : (2 * c + 1) * (P * a) / x = (c * P / x) * (2 * a) + P * a * / x)
-      by ring_paths.
+      by cring_paths.
     rewrite e1, e2. linarith.
 Qed.

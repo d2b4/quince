@@ -20,8 +20,8 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities MinMax Dist Completeness.
+From Quince.Hierarchy Require Import Operations Notations CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities MinMax Dist Completeness.
 From Quince.Analysis Require Import Sequences.
 Local Open Scope hierarchy_scope.
 
@@ -37,7 +37,7 @@ Section Cover.
     intros [ub least] he.
     destruct (LEM (merely {x : R & prod (E x) (l - eps < x)}) _) as [y | n]; [exact y |].
     assert (le : l - eps < l).
-    { refine (Rlt_rewrite_r _ (Rlt_plus_pos (l - eps) eps he)). ring_paths. }
+    { refine (Rlt_rewrite_r _ (Rlt_plus_pos (l - eps) eps he)). cring_paths. }
     refine (Empty_rec (Rlt_not_le _ _ le (least (l - eps) _))).
     intros x ex. destruct (Rle_lt_dec x (l - eps)) as [h | h]; [exact h |].
     exact (Empty_rec (n (tr (x; (ex, h))))).
@@ -88,7 +88,7 @@ Section Cover.
         + exact (Rlt_trans _ _ _ cx xy).
         + refine (Rle_lt_trans _ _ _ (Rle_trans _ _ _ h2 (Rmin_r _ _)) _).
           refine (Rlt_rewrite_r _ (Rplus_lt_compat_l c _ _ (Rlt_rewrite_r (Rhalf_sum d)
-                    (Rlt_plus_pos (d / 2) _ pd2)))). ring_paths. }
+                    (Rlt_plus_pos (d / 2) _ pd2)))). cring_paths. }
     pose proof (ub t St) as tc.
     destruct (Rle_lt_dec b (c + d / 2)) as [h | h].
     - exact (snd (transport S (Rmin_left b _ h) St)).

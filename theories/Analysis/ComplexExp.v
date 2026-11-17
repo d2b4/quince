@@ -25,12 +25,11 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations Monoid Ring Power.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Abs Pow.
+From Quince.Hierarchy Require Import Operations Notations Monoid Ring Power CRingTactic.
+From Quince.Reals Require Import Axioms Order Inequalities Abs Pow.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Series Radius ExpSeries TrigSeries Pi Tan
   Complex ComplexModulus ComplexSeries ComplexPowerSeries.
-From Stdlib Require Import Setoid Morphisms Ring Field.
 Local Open Scope hierarchy_scope.
 
 (** * 1. The series *)
@@ -71,9 +70,9 @@ Proof.
   apply Cexp_unique, C_infinite_sum_of_parts.
   - refine (infinite_sum_ext _ _ _ _ (exps_sum x)). intro k.
     unfold Cexp_term, C_ps_term, Cexp_coef. rewrite npow_C_of_R. cbn.
-    unfold exp_term. ring_paths.
+    unfold exp_term. cring_paths.
   - refine (infinite_sum_ext _ _ _ _ infinite_sum_zero). intro k.
-    unfold Cexp_term, C_ps_term, Cexp_coef. rewrite npow_C_of_R. cbn. ring_paths.
+    unfold Cexp_term, C_ps_term, Cexp_coef. rewrite npow_C_of_R. cbn. cring_paths.
 Qed.
 
 Example Cexp_0 : Cexp 0 = 1.
@@ -86,7 +85,7 @@ Lemma npow_Ci (k : nat) : npow Ci k = Build_C (cos_sign k) (sin_sign k).
 Proof.
   induction k as [| k IH]; [reflexivity |].
   change (npow Ci (S k)) with (Ci * npow Ci k). rewrite IH.
-  apply path_C; [refine (_ @ (cos_sign_S k)^) | refine (_ @ (sin_sign_S k)^)]; cbn; ring_paths.
+  apply path_C; [refine (_ @ (cos_sign_S k)^) | refine (_ @ (sin_sign_S k)^)]; cbn; cring_paths.
 Qed.
 
 Local Instance C_mult_commonoid : IsCommutativeMonoid (A := C) mult one
@@ -97,10 +96,10 @@ Proof.
   apply Cexp_unique, C_infinite_sum_of_parts.
   - refine (infinite_sum_ext _ _ _ _ (cos_sum t)). intro k.
     unfold Cexp_term, C_ps_term, Cexp_coef.
-    rewrite npow_mult_distrib, npow_Ci, npow_C_of_R. cbn. unfold cos_coef. ring_paths.
+    rewrite npow_mult_distrib, npow_Ci, npow_C_of_R. cbn. unfold cos_coef. cring_paths.
   - refine (infinite_sum_ext _ _ _ _ (sin_sum t)). intro k.
     unfold Cexp_term, C_ps_term, Cexp_coef.
-    rewrite npow_mult_distrib, npow_Ci, npow_C_of_R. cbn. unfold sin_coef. ring_paths.
+    rewrite npow_mult_distrib, npow_Ci, npow_C_of_R. cbn. unfold sin_coef. cring_paths.
 Qed.
 
 (** * 4. [exp (i π) = -1] *)
@@ -110,6 +109,6 @@ Section EulerIdentity.
   Context `{ExcludedMiddle}.
 
   Theorem Cexp_Ci_pi : Cexp (Ci * C_of_R pi) = - (1 : C).
-  Proof. rewrite Cexp_Ci, cos_pi, sin_pi. apply path_C; cbn; ring_paths. Qed.
+  Proof. rewrite Cexp_Ci, cos_pi, sin_pi. apply path_C; cbn; cring_paths. Qed.
 
 End EulerIdentity.

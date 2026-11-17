@@ -21,7 +21,7 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders RangeSum.
+From Quince.Hierarchy Require Import Operations Notations Orders RangeSum CRingTactic.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Exp Ln Rpower IteratedLog IteratedLogSeries.
@@ -101,8 +101,8 @@ Proof.
     pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ (Rinv_pos _ hd))
       (Rlt_le_incl _ _ Rlt_0_1)) as q.
     assert (e2 : / delta * (Rpower G delta - 1) = / delta * Rpower G delta - / delta * 1)
-      by ring_paths.
-    rewrite e2 in m. assert (e3 : / delta * 0 = 0) by ring_paths. rewrite e3 in q. linarith. }
+      by cring_paths.
+    rewrite e2 in m. assert (e3 : / delta * 0 = 0) by cring_paths. rewrite e3 in q. linarith. }
   pose proof (Rpower_le_base _ _ _ hn hG k) as m.
   rewrite (Rpower_mult_base _ _ _ (Rinv_pos _ hd) (Rpower_pos _ _)), Rpower_mult in m.
   exact m.
@@ -131,7 +131,7 @@ Proof.
   { assert (e : eps / 2 = delta * (s + 1))
       by (unfold delta; field_paths; split; apply Rlt_Req_neq';
           [change (0 < s + 1); linarith | exact Rlt_0_2]).
-    rewrite e. assert (e2 : delta * (s + 1) = delta * s + delta) by ring_paths.
+    rewrite e. assert (e2 : delta * (s + 1) = delta * s + delta) by cring_paths.
     rewrite e2. linarith. }
   assert (G1 : 1 ≤ iter_ln m0 x) by exact (hx m0 (leq_add_r _ _)).
   assert (hlt : forall r, (r < m0)%nat -> (r <= m0 + L)%nat)
@@ -176,7 +176,7 @@ Proof.
                  * (Rpower (/ delta) s * Rpower (iter_ln m0 x) (eps / 2))
                = Rpower (/ delta) s * (/ iter_ln_prod m0 x
                    * (Rpower (iter_ln m0 x) (- nu m0) * Rpower (iter_ln m0 x) (eps / 2))))
-    by ring_paths.
+    by cring_paths.
   rewrite e2 in m. exact m.
 Qed.
 

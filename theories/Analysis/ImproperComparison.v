@@ -22,8 +22,8 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Dist MinMax Completeness.
+From Quince.Hierarchy Require Import Operations Notations CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Dist MinMax Completeness.
 From Quince.Analysis Require Import Sequences IntervalCover DarbouxSums Integral IntegralLinear.
 From Quince.Analysis Require Import IntegralAdditive.
 From Quince.Analysis Require Import Improper.
@@ -39,7 +39,7 @@ Proof.
   rewrite <- (RiemannInt_Chasles g a b b' pr p2 pr').
   pose proof (fst (RiemannInt_is_integral g b b' p2) _ (lower_sum_one g b b' 0 bb' hg)) as h.
   refine (Rle_rewrite_l (Rplus_0_r _) (Rplus_le_compat_l _ _ _ (Rle_rewrite_l _ h))).
-  ring_paths.
+  cring_paths.
 Qed.
 
 Lemma integral_le_improper (g : R -> R) (a L b : R) (hg : forall y, a ≤ y -> 0 ≤ g y)

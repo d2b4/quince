@@ -18,7 +18,7 @@
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
 From Quince.Combinatorics Require Import NatDivision.
-From Quince.Hierarchy Require Import Operations Notations Orders RangeSum.
+From Quince.Hierarchy Require Import Operations Notations Orders RangeSum CRingTactic.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Archimedean.
 From Quince.Numbers Require Import Linarith.
 
@@ -41,7 +41,7 @@ Proof.
       + intro q. change (0 + b 0%nat ≤ B). pose proof (hB _ q). linarith.
     - change (sum_range c M.+1) with (sum_range c M + c M). split.
       + intro nq. assert (nq0 : ~ Q M) by (intro q; exact (nq (up _ q))).
-        rewrite (IH1 nq0), (c0 _ nq0). ring_paths.
+        rewrite (IH1 nq0), (c0 _ nq0). cring_paths.
       + intro q. destruct (dQ M) as [q0 | nq0].
         * pose proof (IH2 q0). pose proof (hc _ q0). linarith.
         * rewrite (IH1 nq0), (c0 _ nq0). pose proof (hB _ q). linarith. }
@@ -152,7 +152,7 @@ Proof.
   assert (pbe : 0 < be) by (pose proof Rlt_0_1; linarith).
   assert (bb : 1 < be * be).
   { pose proof (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ pbe) (Rlt_le_incl _ _ b1)) as t.
-    assert (z : 1 * be = be) by ring_paths. rewrite z in t. linarith. }
+    assert (z : 1 * be = be) by cring_paths. rewrite z in t. linarith. }
   pose proof (Rinv_lt_contravar _ _ Rlt_0_1 bb) as t.
   assert (z : / 1 = 1) by (field_paths; exact (Rlt_Req_neq' _ Rlt_0_1)).
   rewrite z in t. exact t.
@@ -179,7 +179,7 @@ Proof.
   - intros n l. exact (leq_trans l (index_mono j _ _ (leq_succ_r (leq_refl n)))).
   - intros n nl. unfold above. destruct (dec (m < index j n)%nat) as [l | _].
     + destruct (nl l).
-    + ring_paths.
+    + cring_paths.
   - (* [1/k(n)² ≤ C (1/k(n)² - 1/k(n + 1)²)], as [k(n + 1) ≥ β k(n)] *)
     intros n l. unfold above.
     destruct (dec (m < index j n)%nat) as [_ | nl]; [| destruct (nl l)].
@@ -199,7 +199,7 @@ Proof.
     { unfold C, tail_constant. change (ratio j) with be. set (v := / (be * be)) in *.
       clearbody v. field_paths. exact (Rlt_Req_neq' _ pd). }
     set (w := / (a * a)) in *. set (v := / (be * be)) in *.
-    assert (e3 : C * w - C * (v * w) = (C * (1 - v)) * w) by ring_paths.
+    assert (e3 : C * w - C * (v * w) = (C * (1 - v)) * w) by cring_paths.
     rewrite e2 in e3.
     assert (e4 : 1 * w ≤ C * w - C * (v * w)) by (rewrite e3; exact (Rle_refl _)).
     linarith.

@@ -21,7 +21,7 @@
 
 From HoTT Require Import Basics Types Truncations.Core.
 From Quince.Hierarchy Require Import FinSets Operations Notations Orders
-  OrderedSquares.
+  OrderedSquares CRingTactic.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities MinMax.
 From Quince.Algebra Require Import Module ModuleHom FreeModule MatrixRing.
 From Quince.LinearAlgebra Require Import DotProduct EuclideanNorm.
@@ -41,7 +41,7 @@ Section ChainRule.
     : f (x + h) - f x = remainder f x L h + L h.
   Proof.
     apply path_forall; intro i.
-    change (f (x + h) i - f x i = f (x + h) i - f x i - L h i + L h i :> R). ring_paths.
+    change (f (x + h) i - f x i = f (x + h) i - f x i - L h i + L h i :> R). cring_paths.
   Qed.
 
   Theorem deriv_increment {n m : nat} (f : fvec (R := R) n -> fvec (R := R) m) (x : fvec n)
@@ -58,7 +58,7 @@ Section ChainRule.
     pose proof (dot_plus_le (remainder f x L h) (L h)) as hp.
     pose proof (h1 h hh) as b1. rewrite Rmult_1_l in b1.
     pose proof (linear_bound L h) as b2. change (dot (L h) (L h) ≤ K * dot h h) in b2.
-    assert (k' : (2 + 2 * K) * dot h h = 2 * dot h h + 2 * (K * dot h h)) by ring_paths.
+    assert (k' : (2 + 2 * K) * dot h h = 2 * dot h h + 2 * (K * dot h h)) by cring_paths.
     rewrite k'. linarith.
   Qed.
 
@@ -93,13 +93,13 @@ Section ChainRule.
     unfold remainder.
     assert (e : f x + (f (x + h) - f x) = f (x + h)).
     { apply path_forall; intro i.
-      change (f x i + (f (x + h) i - f x i) = f (x + h) i :> R). ring_paths. }
+      change (f x i + (f (x + h) i - f x i) = f (x + h) i :> R). cring_paths. }
     rewrite e, (modulehom_plus M (f (x + h) - f x) (- L h)), (modulehom_neg M (L h)).
     apply path_forall; intro i.
     change (g (f (x + h)) i - g (f x) i - M (L h) i
             = g (f (x + h)) i - g (f x) i - M (f (x + h) - f x) i
               + (M (f (x + h) - f x) i + - M (L h) i) :> R).
-    ring_paths.
+    cring_paths.
   Qed.
 
   Theorem deriv_compose {n m k : nat} (f : fvec (R := R) n -> fvec (R := R) m)
@@ -118,7 +118,7 @@ Section ChainRule.
     assert (pKM1 : 0 < KM + 1) by linarith.
     pose proof (Rmult_lt_0_compat _ _ Rlt_0_2 Rlt_0_2) as p22.
     assert (p4 : 0 < 4).
-    { assert (e4 : 2 * 2 = 4) by ring_paths. rewrite <- e4. exact p22. }
+    { assert (e4 : 2 * 2 = 4) by cring_paths. rewrite <- e4. exact p22. }
     pose proof (Rdiv_pos _ _ pe (Rmult_lt_0_compat _ _ p4 pC1)) as pe1.
     pose proof (Rdiv_pos _ _ pe (Rmult_lt_0_compat _ _ p4 pKM1)) as pe2.
     set (e1 := eps / (4 * (C + 1))) in *. set (e2 := eps / (4 * (KM + 1))) in *.
@@ -138,7 +138,7 @@ Section ChainRule.
     { pose proof (Rmult_lt_compat_l _ _ _ pC1 hh2) as q.
       assert (q1 : (C + 1) * (d2 / (C + 1)) = d2).
       { field_paths. exact (Rlt_Req_neq' _ pC1). }
-      assert (q2 : (C + 1) * dot h h = C * dot h h + dot h h) by ring_paths.
+      assert (q2 : (C + 1) * dot h h = C * dot h h + dot h h) by cring_paths.
       rewrite q1, q2 in q. linarith. }
     pose proof (Rle_trans _ _ _ (h2 kk kd) (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ pe1) b1))
       as b2.

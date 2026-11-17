@@ -28,8 +28,8 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Truncations.Core.
-From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Dist MinMax.
+From Quince.Hierarchy Require Import Operations Notations CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle Dist MinMax.
 From Quince.Analysis Require Import LimitAlgebra FunctionLimits Continuity.
 Local Open Scope hierarchy_scope.
 
@@ -74,8 +74,8 @@ Lemma near_shift (x : R) (P : R -> Type) : near x P -> near 0 (fun k => P (x + k
 Proof.
   intro HP. refine (Trunc_rec _ HP). intros [d [Hd H]].
   apply tr. exists d. refine (Hd, fun k n Hk => H (x + k) _ _).
-  - intro e. apply n. refine (_ @ ap (fun w => w - x) e @ _); ring_paths.
-  - refine (Rlt_rewrite_l _ Hk). unfold Rdist. apply ap. ring_paths.
+  - intro e. apply n. refine (_ @ ap (fun w => w - x) e @ _); cring_paths.
+  - refine (Rlt_rewrite_l _ Hk). unfold Rdist. apply ap. cring_paths.
 Qed.
 
 (** Maps equal near [x], and at [x], have the same derivatives there. *)
@@ -104,7 +104,7 @@ Qed.
 (** * 3. Constants, identity, sums, opposites, differences, scalars *)
 
 Lemma derivable_pt_lim_const (c x : R) : derivable_pt_lim (fun _ => c) x 0.
-Proof. refine (limit_ext _ _ 0 0 (fun h => _) (limit_const 0 0)). ring_paths. Qed.
+Proof. refine (limit_ext _ _ 0 0 (fun h => _) (limit_const 0 0)). cring_paths. Qed.
 
 Example derivable_pt_lim_const_example : derivable_pt_lim (fun _ => 1) 0 0
   := derivable_pt_lim_const 1 0.
@@ -112,7 +112,7 @@ Example derivable_pt_lim_const_example : derivable_pt_lim (fun _ => 1) 0 0
 Lemma derivable_pt_lim_id (x : R) : derivable_pt_lim (fun y => y) x 1.
 Proof.
   refine (limit_ext_off (fun _ => 1) _ 0 1 (fun h n => _) (limit_const 1 0)).
-  refine ((Rinv_l h n)^ @ _). ring_paths.
+  refine ((Rinv_l h n)^ @ _). cring_paths.
 Qed.
 
 Lemma derivable_pt_lim_plus (f g : R -> R) (x l m : R)
@@ -120,13 +120,13 @@ Lemma derivable_pt_lim_plus (f g : R -> R) (x l m : R)
     -> derivable_pt_lim (fun y => f y + g y) x (l + m).
 Proof.
   intros Hf Hg. refine (limit_ext _ _ 0 _ (fun h => _) (limit_plus _ _ 0 l m Hf Hg)).
-  ring_paths.
+  cring_paths.
 Qed.
 
 Lemma derivable_pt_lim_opp (f : R -> R) (x l : R)
   : derivable_pt_lim f x l -> derivable_pt_lim (fun y => - f y) x (- l).
 Proof.
-  intro Hf. refine (limit_ext _ _ 0 _ (fun h => _) (limit_opp _ 0 l Hf)). ring_paths.
+  intro Hf. refine (limit_ext _ _ 0 _ (fun h => _) (limit_opp _ 0 l Hf)). cring_paths.
 Qed.
 
 Lemma derivable_pt_lim_minus (f g : R -> R) (x l m : R)
@@ -134,13 +134,13 @@ Lemma derivable_pt_lim_minus (f g : R -> R) (x l m : R)
     -> derivable_pt_lim (fun y => f y - g y) x (l - m).
 Proof.
   intros Hf Hg. refine (limit_ext _ _ 0 _ (fun h => _) (limit_minus _ _ 0 l m Hf Hg)).
-  ring_paths.
+  cring_paths.
 Qed.
 
 Lemma derivable_pt_lim_scal (c : R) (f : R -> R) (x l : R)
   : derivable_pt_lim f x l -> derivable_pt_lim (fun y => c * f y) x (c * l).
 Proof.
-  intro Hf. refine (limit_ext _ _ 0 _ (fun h => _) (limit_scal c _ 0 l Hf)). ring_paths.
+  intro Hf. refine (limit_ext _ _ 0 _ (fun h => _) (limit_scal c _ 0 l Hf)). cring_paths.
 Qed.
 
 (** * 4. Continuity and products *)
@@ -150,11 +150,11 @@ Lemma derivable_limit_shift (f : R -> R) (x l : R)
   : derivable_pt_lim f x l -> limit_pt (fun h => f (x + h)) 0 (f x).
 Proof.
   intro Hf.
-  refine (limit_value _ _ (f x + 0 * l) _ _ _); [ring_paths |].
+  refine (limit_value _ _ (f x + 0 * l) _ _ _); [cring_paths |].
   refine (limit_ext_off (fun h => f x + h * ((f (x + h) - f x) / h)) _ 0 _ (fun h n => _)
             (limit_plus _ _ 0 _ _ (limit_const (f x) 0) (limit_mult _ _ 0 0 l (limit_id 0) Hf))).
-  transitivity (f x + (f (x + h) - f x) * (h / h)); [ring_paths |].
-  rewrite (Rinv_l h n). ring_paths.
+  transitivity (f x + (f (x + h) - f x) * (h / h)); [cring_paths |].
+  rewrite (Rinv_l h n). cring_paths.
 Qed.
 
 (** Moving the point of a limit. *)
@@ -163,10 +163,10 @@ Lemma limit_shift (f : R -> R) (x l : R)
 Proof.
   intros Hf eps Heps. refine (Trunc_rec _ (Hf eps Heps)). intros [d [Hd H]].
   apply tr. exists d. refine (Hd, fun y n Hy => _).
-  assert (p : x + (y - x) = y) by ring_paths.
+  assert (p : x + (y - x) = y) by cring_paths.
   refine (Rlt_rewrite_l (ap (fun w => Rdist (f w) l) p) (H (y - x) _ _)).
-  - intro e. apply n. refine (p^ @ _). rewrite e. ring_paths.
-  - refine (Rlt_rewrite_l _ Hy). unfold Rdist. apply ap. ring_paths.
+  - intro e. apply n. refine (p^ @ _). rewrite e. cring_paths.
+  - refine (Rlt_rewrite_l _ Hy). unfold Rdist. apply ap. cring_paths.
 Qed.
 
 Lemma derivable_continuous_pt (f : R -> R) (x l : R)
@@ -182,7 +182,7 @@ Proof.
             _ 0 _ (fun h => _)
             (limit_plus _ _ 0 _ _ (limit_mult _ _ 0 _ _ Hf (derivable_limit_shift g x m Hg))
                (limit_scal (f x) _ 0 m Hg))).
-  ring_paths.
+  cring_paths.
 Qed.
 
 (** * 5. Derivatives from a quadratic error bound *)
@@ -193,8 +193,8 @@ Lemma quotient_error (f : R -> R) (x l k : R) (n : k <> 0)
   : Rabs ((f (x + k) - f x) / k - l) * Rabs k = Rabs (f (x + k) - f x - l * k).
 Proof.
   refine ((Rabs_mult _ _)^ @ ap Rabs _).
-  transitivity ((f (x + k) - f x) * (k / k) - l * k); [ring_paths |].
-  rewrite (Rinv_l k n). ring_paths.
+  transitivity ((f (x + k) - f x) * (k / k) - l * k); [cring_paths |].
+  rewrite (Rinv_l k n). cring_paths.
 Qed.
 
 Lemma derivable_pt_lim_quadratic (f : R -> R) (x l r K : R) (hr : 0 < r) (hK : 0 ≤ K)
@@ -211,7 +211,7 @@ Proof.
   { refine (Rmult_le_reg_r _ _ _ (Rabs_pos_lt k n) _).
     refine (Rle_rewrite_l (quotient_error f x l k n)^ _).
     refine (Rle_rewrite_r _ (h k n (Rlt_le_trans _ _ _ Hk' (Rmin_l _ _)))).
-    transitivity (K * (Rabs k * Rabs k)); [| ring_paths].
+    transitivity (K * (Rabs k * Rabs k)); [| cring_paths].
     rewrite <- (Rabs_mult k k), (Rabs_pos_eq _ (Rle_0_sqr k)). reflexivity. }
   exact (Rle_lt_trans _ _ _ Hq (Rmult_bound_lt _ _ _ _ HK1' (Rlt_le_incl _ _ HK1) (Rabs_pos k)
            (Rlt_le_trans _ _ _ Hk' (Rmin_r _ _)))).
@@ -220,5 +220,5 @@ Qed.
 Example derivable_pt_lim_quadratic_id (x : R) : derivable_pt_lim (fun y => y) x 1.
 Proof.
   refine (derivable_pt_lim_quadratic _ x 1 1 0 Rlt_0_1 (Rle_refl 0) (fun k _ _ => _)).
-  right. refine (ap Rabs _ @ Rabs_R0 @ _); ring_paths.
+  right. refine (ap Rabs _ @ Rabs_R0 @ _); cring_paths.
 Qed.

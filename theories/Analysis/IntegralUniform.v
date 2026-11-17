@@ -11,7 +11,7 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Truncations.Core.
-From Quince.Hierarchy Require Import Operations Notations.
+From Quince.Hierarchy Require Import Operations Notations CRingTactic.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Dist.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences Integral IntegralLinear ParamContinuity
@@ -40,7 +40,7 @@ Proof.
               (fun y y1 y2 => fst (B y y1 y2)) (fun y y1 y2 => snd (B y y1 y2))) as [L1 L2].
   unfold Rdist. rewrite <- eM.
   assert (L3 : - (eps / (b - a + 1) * (b - a)) ≤ RiemannInt _ a b pm).
-  { refine (Rle_rewrite_l _ L1). ring_paths. }
+  { refine (Rle_rewrite_l _ L1). cring_paths. }
   pose proof (Rabs_le _ _ L3 L2) as K.
   refine (Rle_lt_trans _ _ _ K _).
   assert (Lt : b - a < b - a + 1) by (pose proof Rlt_0_1; linarith).

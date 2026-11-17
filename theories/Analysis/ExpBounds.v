@@ -20,7 +20,7 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import Operations Notations.
+From Quince.Hierarchy Require Import Operations Notations CRingTactic.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Exp ExpPolyDecay.
@@ -36,14 +36,14 @@ Proof.
   destruct (Rle_lt_dec 0 x) as [hx | hx].
   - rewrite (Rabs_right _ hx). pose proof (exp_pos (- (lam * x))). linarith.
   - rewrite (Rabs_left1 _ (Rlt_le_incl _ _ hx)).
-    assert (e : lam * - x = - (lam * x)) by ring_paths. rewrite e.
+    assert (e : lam * - x = - (lam * x)) by cring_paths. rewrite e.
     pose proof (exp_pos (lam * x)). linarith.
 Qed.
 
 (** [e^{2|y|} ≤ e^{2y} + e^{-2y}]: [exp_abs_le] at [λ = 2]. *)
 Lemma exp_two_abs_le (y : R) : exp (Rabs y) * exp (Rabs y) ≤ exp (2 * y) + exp (- (2 * y)).
 Proof.
-  rewrite <- exp_plus. assert (q : Rabs y + Rabs y = 2 * Rabs y) by ring_paths. rewrite q.
+  rewrite <- exp_plus. assert (q : Rabs y + Rabs y = 2 * Rabs y) by cring_paths. rewrite q.
   exact (exp_abs_le 2 y (Rlt_le_incl _ _ Rlt_0_2)).
 Qed.
 
@@ -62,7 +62,7 @@ Proof.
   destruct (Rle_lt_dec 0 t) as [ht | ht].
   - pose proof (k t ht). linarith.
   - assert (ht' : 0 ≤ - t) by linarith. pose proof (k (- t) ht') as kk.
-    assert (q : - t * - t = t * t) by ring_paths. rewrite q in kk. linarith.
+    assert (q : - t * - t = t * t) by cring_paths. rewrite q in kk. linarith.
 Qed.
 
 (** * 2. Increments of the exponential *)
@@ -91,7 +91,7 @@ Proof.
   assert (k : Rabs d * Rabs y ≤ Rabs y).
   { pose proof (Rmult_le_compat_l (Rabs y) _ _ y0 hd). rewrite (Rmult_comm (Rabs d)). linarith. }
   pose proof (Rmult_le_compat_l (Rabs d * Rabs y) _ _ (Rmult_le_pos _ _ d0 y0) (exp_le _ _ k)) as e.
-  assert (q : Rabs d * Rabs y * exp (Rabs y) = Rabs d * (Rabs y * exp (Rabs y))) by ring_paths.
+  assert (q : Rabs d * Rabs y * exp (Rabs y) = Rabs d * (Rabs y * exp (Rabs y))) by cring_paths.
   rewrite q in e. exact e.
 Qed.
 
@@ -101,7 +101,7 @@ Lemma exp_shift_bound (mu d y : R) (hd : Rabs d ≤ 1)
     ≤ Rabs d * (exp ((mu + 2) * y) + exp ((mu - 2) * y)).
 Proof.
   assert (q : exp ((mu + d) * y) - exp (mu * y) = exp (mu * y) * (exp (d * y) - 1)).
-  { assert (r : (mu + d) * y = mu * y + d * y) by ring_paths. rewrite r, exp_plus. ring_paths. }
+  { assert (r : (mu + d) * y = mu * y + d * y) by cring_paths. rewrite r, exp_plus. cring_paths. }
   rewrite q, Rabs_mult, (Rabs_pos_eq _ (Rlt_le_incl _ _ (exp_pos _))).
   pose proof (exp_pos (mu * y)) as m0.
   pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ m0) (exp_scaled_minus_one d y hd)) as e1.
@@ -113,14 +113,14 @@ Proof.
   pose proof (Rmult_le_compat_l _ _ _ (Rmult_le_pos _ _ (Rlt_le_incl _ _ m0) (Rabs_pos d)) k) as e2.
   assert (q2 : exp (mu * y) * (exp (2 * y) + exp (- (2 * y)))
                = exp ((mu + 2) * y) + exp ((mu - 2) * y)).
-  { assert (r1 : (mu + 2) * y = mu * y + 2 * y) by ring_paths.
-    assert (r2 : (mu - 2) * y = mu * y + - (2 * y)) by ring_paths.
-    rewrite r1, r2, !exp_plus. ring_paths. }
+  { assert (r1 : (mu + 2) * y = mu * y + 2 * y) by cring_paths.
+    assert (r2 : (mu - 2) * y = mu * y + - (2 * y)) by cring_paths.
+    rewrite r1, r2, !exp_plus. cring_paths. }
   assert (q3 : exp (mu * y) * (Rabs d * (Rabs y * exp (Rabs y)))
-               = exp (mu * y) * Rabs d * (Rabs y * exp (Rabs y))) by ring_paths.
+               = exp (mu * y) * Rabs d * (Rabs y * exp (Rabs y))) by cring_paths.
   assert (q4 : Rabs d * (exp ((mu + 2) * y) + exp ((mu - 2) * y))
                = exp (mu * y) * Rabs d * (exp (2 * y) + exp (- (2 * y)))).
-  { rewrite <- q2. ring_paths. }
+  { rewrite <- q2. cring_paths. }
   rewrite q3, q4. exact e2.
 Qed.
 
@@ -130,7 +130,7 @@ Lemma mul_exp_shift_bound (mu d y : R) (hd : Rabs d ≤ 1)
     ≤ 8 * Rabs d * (exp ((mu + 2) * y) + exp ((mu - 2) * y)).
 Proof.
   assert (q : y * exp ((mu + d) * y) - y * exp (mu * y) = exp (mu * y) * y * (exp (d * y) - 1)).
-  { assert (r : (mu + d) * y = mu * y + d * y) by ring_paths. rewrite r, exp_plus. ring_paths. }
+  { assert (r : (mu + d) * y = mu * y + d * y) by cring_paths. rewrite r, exp_plus. cring_paths. }
   rewrite q, !Rabs_mult, (Rabs_pos_eq (exp (mu * y)) (Rlt_le_incl _ _ (exp_pos _))).
   pose proof (exp_pos (mu * y)) as m0.
   pose proof (Rmult_le_compat_l _ _ _ (Rmult_le_pos _ _ (Rlt_le_incl _ _ m0) (Rabs_pos y))
@@ -143,20 +143,20 @@ Proof.
   assert (k : Rabs y * (Rabs y * exp (Rabs y)) ≤ 8 * (exp (2 * y) + exp (- (2 * y)))).
   { pose proof (Rmult_le_compat_r (exp (Rabs y)) _ _ (Rlt_le_incl _ _ (exp_pos _)) yy) as w.
     pose proof (exp_two_abs_le y). pose proof (exp_pos (Rabs y)).
-    assert (q1 : Rabs y * (Rabs y * exp (Rabs y)) = Rabs y * Rabs y * exp (Rabs y)) by ring_paths.
-    assert (q2 : 8 * exp (Rabs y) * exp (Rabs y) = 8 * (exp (Rabs y) * exp (Rabs y))) by ring_paths.
+    assert (q1 : Rabs y * (Rabs y * exp (Rabs y)) = Rabs y * Rabs y * exp (Rabs y)) by cring_paths.
+    assert (q2 : 8 * exp (Rabs y) * exp (Rabs y) = 8 * (exp (Rabs y) * exp (Rabs y))) by cring_paths.
     rewrite q1. rewrite q2 in w. linarith. }
   pose proof (Rmult_le_compat_l _ _ _ (Rmult_le_pos _ _ (Rlt_le_incl _ _ m0) (Rabs_pos d)) k) as e2.
   assert (q2 : exp (mu * y) * (exp (2 * y) + exp (- (2 * y)))
                = exp ((mu + 2) * y) + exp ((mu - 2) * y)).
-  { assert (r1 : (mu + 2) * y = mu * y + 2 * y) by ring_paths.
-    assert (r2 : (mu - 2) * y = mu * y + - (2 * y)) by ring_paths.
-    rewrite r1, r2, !exp_plus. ring_paths. }
+  { assert (r1 : (mu + 2) * y = mu * y + 2 * y) by cring_paths.
+    assert (r2 : (mu - 2) * y = mu * y + - (2 * y)) by cring_paths.
+    rewrite r1, r2, !exp_plus. cring_paths. }
   assert (q3 : exp (mu * y) * Rabs y * (Rabs d * (Rabs y * exp (Rabs y)))
-               = exp (mu * y) * Rabs d * (Rabs y * (Rabs y * exp (Rabs y)))) by ring_paths.
+               = exp (mu * y) * Rabs d * (Rabs y * (Rabs y * exp (Rabs y)))) by cring_paths.
   assert (q4 : 8 * Rabs d * (exp ((mu + 2) * y) + exp ((mu - 2) * y))
                = exp (mu * y) * Rabs d * (8 * (exp (2 * y) + exp (- (2 * y))))).
-  { rewrite <- q2. ring_paths. }
+  { rewrite <- q2. cring_paths. }
   rewrite q3, q4. exact e2.
 Qed.
 
@@ -170,7 +170,7 @@ Proof.
   pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ il) w) as w3.
   assert (q : / lam * (- (lam * h) * exp (lam * h)) = - (h * exp (lam * h))).
   { field_paths. exact (Rlt_Req_neq' _ hl). }
-  assert (r : / lam * 1 = / lam) by ring_paths.
+  assert (r : / lam * 1 = / lam) by cring_paths.
   rewrite q, r in w3. linarith.
 Qed.
 

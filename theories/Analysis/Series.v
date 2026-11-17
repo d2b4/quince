@@ -22,10 +22,9 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations Ring RangeSum.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Dist Sum.
+From Quince.Hierarchy Require Import Operations Notations Ring RangeSum CRingTactic.
+From Quince.Reals Require Import Axioms Order Inequalities Dist Sum.
 From Quince.Analysis Require Import Sequences LimitAlgebra LimitOrder.
-From Stdlib Require Import Setoid Morphisms Ring Field.
 Local Open Scope hierarchy_scope.
 
 (** * 1. [infinite_sum]; uniqueness and linearity *)
@@ -35,7 +34,7 @@ Definition infinite_sum (f : nat -> R) (l : R) : Type := Un_cv (fun n => sum_f_R
 Example infinite_sum_zero : infinite_sum (fun _ => 0) 0.
 Proof.
   refine (Un_cv_ext (fun _ => 0) _ _ _ (Un_cv_const 0)). intro n.
-  refine (_ @ (sum_cte zero n)^). ring_paths.
+  refine (_ @ (sum_cte zero n)^). cring_paths.
 Qed.
 
 Lemma infinite_sum_unique (f : nat -> R) (l1 l2 : R)
@@ -88,7 +87,7 @@ Lemma infinite_sum_cv_0 (f : nat -> R) (l : R) : infinite_sum f l -> Un_cv f 0.
 Proof.
   intro Hf. apply Un_cv_unshift_S.
   refine (Un_cv_ext (fun n => sum_f_R0 f (S n) - sum_f_R0 f n) _ _ _ _).
-  - intro n. rewrite (tech5 f n). ring_paths.
+  - intro n. rewrite (tech5 f n). cring_paths.
   - refine (transport (fun w => Un_cv _ w) _ (CV_minus _ _ l l (Un_cv_shift_S _ l Hf) Hf)).
-    ring_paths.
+    cring_paths.
 Qed.

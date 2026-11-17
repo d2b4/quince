@@ -18,7 +18,7 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations.
+From Quince.Hierarchy Require Import Operations Notations CRingTactic.
 From Quince.Reals Require Import Axioms Ring Order Inequalities.
 From Quince.Analysis Require Import Series Radius TaylorPoly ExpSeries PowerSeriesTerms
   PowerSeries Derivatives Continuity TrigSeries.
@@ -37,12 +37,12 @@ Qed.
 
 Lemma cos_ps_deriv (k : nat) : ps_deriv cos_coef k = - sin_coef k.
 Proof.
-  unfold ps_deriv, cos_coef, sin_coef. rewrite cos_sign_S, <- (exp_coef_deriv k). ring_paths.
+  unfold ps_deriv, cos_coef, sin_coef. rewrite cos_sign_S, <- (exp_coef_deriv k). cring_paths.
 Qed.
 
 Lemma sin_ps_deriv (k : nat) : ps_deriv sin_coef k = cos_coef k.
 Proof.
-  unfold ps_deriv, sin_coef, cos_coef. rewrite sin_sign_S, <- (exp_coef_deriv k). ring_paths.
+  unfold ps_deriv, sin_coef, cos_coef. rewrite sin_sign_S, <- (exp_coef_deriv k). cring_paths.
 Qed.
 
 (** * 2. Continuity *)
@@ -78,7 +78,7 @@ Section Derivatives.
     refine (ps_derivative cos_coef _ (cos_bounded _ (fst (exp_radius x))) cos
               (fun y _ => cos_sum y) (fun y => - sin y) _ x (snd (exp_radius x))).
     intros y _. refine (infinite_sum_ext _ _ _ _ (infinite_sum_opp _ _ (sin_sum y))).
-    intro k. rewrite cos_ps_deriv. ring_paths.
+    intro k. rewrite cos_ps_deriv. cring_paths.
   Qed.
 
 End Derivatives.

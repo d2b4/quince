@@ -18,7 +18,7 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations.
+From Quince.Hierarchy Require Import Operations Notations CRingTactic.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Pow Sum
   Archimedean.
 From Quince.Numbers Require Import Linarith.
@@ -35,7 +35,7 @@ Proof.
   - rewrite Rfact_S, Rfact_S, Rfact_O. cbn. linarith.
   - rewrite (Rfact_S (S (S k))), pow_S.
     assert (i : 3 ≤ INR k.+3) by (pose proof (INR_nonneg k); cbn; linarith).
-    assert (e : 2 * (3 * pow 3 k) = 3 * (2 * pow 3 k)) by ring_paths. rewrite e.
+    assert (e : 2 * (3 * pow 3 k) = 3 * (2 * pow 3 k)) by cring_paths. rewrite e.
     refine (Rle_trans _ _ _ (Rmult_le_compat_l _ _ _ _ IH) (Rmult_le_compat_r _ _ _ _ i)).
     + linarith.
     + exact (Rlt_le_incl _ _ (Rfact_pos _)).
@@ -49,7 +49,7 @@ Proof.
   induction i as [| i IH].
   - cbn. field_paths. exact (Rlt_Req_neq' _ Rlt_0_2).
   - rewrite pow_S, pow_S.
-    transitivity (/ 3 * / (2 * pow 3 i)); [| rewrite IH; ring_paths].
+    transitivity (/ 3 * / (2 * pow 3 i)); [| rewrite IH; cring_paths].
     assert (q : 0 < pow 3 i) by (apply pow_lt; exact p3).
     field_paths. repeat split; apply Rlt_Req_neq'; first [exact q | exact Rlt_0_2 | exact p3].
 Qed.
@@ -72,9 +72,9 @@ Proof.
   rewrite inv_two_pow3 in f.
   pose proof (pow_le (Rabs z) i (Rabs_pos z)) as a.
   assert (e : / Rfact i.+2 * (Rabs z * (Rabs z * pow (Rabs z) i))
-              = (z * z * pow (Rabs z) i) * / Rfact i.+2) by (rewrite <- zz; ring_paths).
+              = (z * z * pow (Rabs z) i) * / Rfact i.+2) by (rewrite <- zz; cring_paths).
   assert (e' : z * z / 2 * (pow (Rabs z) i * pow (/ 3) i)
-               = (z * z * pow (Rabs z) i) * (/ 2 * pow (/ 3) i)) by ring_paths.
+               = (z * z * pow (Rabs z) i) * (/ 2 * pow (/ 3) i)) by cring_paths.
   rewrite e, e'. exact (Rmult_le_compat_l _ _ _ (Rmult_le_pos _ _ (Rle_0_sqr z) a) f).
 Qed.
 

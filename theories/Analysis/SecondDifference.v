@@ -24,8 +24,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle.
-From Quince.Hierarchy Require Import FinSets Operations Notations.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs.
+From Quince.Hierarchy Require Import FinSets Operations Notations CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs.
 From Quince.Algebra Require Import Module FreeModule Matrix.
 From Quince.Analysis Require Import Derivatives DirectionalDerivative PartialIncrement.
 
@@ -54,7 +54,7 @@ Section SecondDifference.
     apply path_forall; intro k.
     change (x k + s * kronecker n k i + t * kronecker n k j + a * kronecker n k i
             = x k + (s + a) * kronecker n k i + t * kronecker n k j).
-    ring_paths.
+    cring_paths.
   Qed.
 
   Lemma deriv_plane_t {n : nat} (F : fvec (R := R) n -> R) (x : fvec n) (i j : Fin n)
@@ -66,7 +66,7 @@ Section SecondDifference.
     apply path_forall; intro k.
     change (x k + s * kronecker n k i + t * kronecker n k j + b * kronecker n k j
             = x k + s * kronecker n k i + (t + b) * kronecker n k j).
-    ring_paths.
+    cring_paths.
   Qed.
 
   Lemma plane_point_swap {n : nat} (x : fvec (R := R) n) (i j : Fin n) (s t : R)
@@ -75,7 +75,7 @@ Section SecondDifference.
     apply path_forall; intro k.
     change (x k + t * kronecker n k j + s * kronecker n k i
             = x k + s * kronecker n k i + t * kronecker n k j).
-    ring_paths.
+    cring_paths.
   Qed.
 
   (** * 2. The second difference *)
@@ -99,7 +99,7 @@ Section SecondDifference.
     unfold second_difference.
     rewrite (plane_point_swap x i j s t), (plane_point_swap x i j 0 t),
       (plane_point_swap x i j s 0), (plane_point_swap x i j 0 0).
-    ring_paths.
+    cring_paths.
   Qed.
 
   Theorem second_difference_bound {n : nat} (f : fvec (R := R) n -> R) (x : fvec n)
@@ -131,7 +131,7 @@ Section SecondDifference.
                                    (deriv_plane_s _ x i j a t _ (hD a t ha (Rle_refl _)))
                                    (deriv_plane_s _ x i j a 0 _ (hD a 0 ha (z t))),
                                  inner a ha)))) as b.
-    refine (Rle_rewrite_l (ap Rabs _) b). unfold second_difference. ring_paths.
+    refine (Rle_rewrite_l (ap Rabs _) b). unfold second_difference. cring_paths.
   Qed.
 
 End SecondDifference.

@@ -24,7 +24,7 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import FinSets Operations Notations Orders
-  OrderedSquares.
+  OrderedSquares CRingTactic.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Dist MinMax.
 From Quince.Algebra Require Import Module ModuleHom FreeModule Matrix MatrixRing MatrixTranspose.
 From Quince.LinearAlgebra Require Import DotProduct EuclideanNorm Symmetric.
@@ -46,7 +46,7 @@ Section SecondPartials.
     apply path_forall; intro k.
     change (x k + a * kronecker n k i + b * kronecker n k j
             = x k + (a * kronecker n k i + b * kronecker n k j)).
-    ring_paths.
+    cring_paths.
   Qed.
 
   Lemma plane_offset_small {n : nat} (i j : Fin n) (a b rho : R)
@@ -142,7 +142,7 @@ Section SecondPartials.
     pose proof (Rabs_triang (A - rho * (rho * H x i j)) (- (A - rho * (rho * H x j i)))) as tr.
     rewrite Rabs_Ropp in tr.
     assert (e : A - rho * (rho * H x i j) + - (A - rho * (rho * H x j i))
-                = (H x j i - H x i j) * (rho * rho)) by ring_paths.
+                = (H x j i - H x i j) * (rho * rho)) by cring_paths.
     rewrite e, Rabs_mult,
       (Rabs_pos_eq (rho * rho) (Rlt_le_incl _ _ (Rmult_lt_0_compat _ _ prho prho))) in tr.
     assert (k : Rdist (H x j i) (H x i j) ≤ eps / 2).

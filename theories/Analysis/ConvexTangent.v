@@ -26,7 +26,7 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core Universes.TruncType.
-From Quince.Hierarchy Require Import Operations Notations HPropLattice Subsets OrderedSquares.
+From Quince.Hierarchy Require Import Operations Notations HPropLattice Subsets OrderedSquares CRingTactic.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Dist MinMax.
 From Quince.Algebra Require Import Module Convex.
 From Quince.Analysis Require Import Sequences FunctionLimits Derivatives ChainRule.
@@ -52,7 +52,7 @@ Proof.
   refine (Rle_rewrite_l _ (Rplus_le_compat _ _ _ _
             (Rmult_le_compat_l _ _ _ p (hs _ x cz cx))
             (Rmult_le_compat_l _ _ _ (sub_nonneg_of_le _ _ q) (hs _ y cz cy)))).
-  ring_paths.
+  cring_paths.
 Qed.
 
 (** The square is supported by its derivative [2 * x]. *)
@@ -60,7 +60,7 @@ Lemma supported_square : IsSupportedOn ⊤ (fun x => x * x) (fun x => 2 * x).
 Proof.
   intros x y _ _.
   refine (Rle_rewrite_r _ (Rle_plus_nonneg _ ((y - x) * (y - x)) (Rle_0_sqr _))).
-  ring_paths.
+  cring_paths.
 Qed.
 
 (** * 2. A one-sided bound on a limit *)
@@ -80,7 +80,7 @@ Proof.
     exact (Rle_lt_trans _ _ _ (Rmin_r _ _) (Rlt_rewrite_r (Rhalf_sum d) (Rlt_plus_pos _ _ (Rhalf_pos d pd)))). }
   destruct (Rdist_lt_bounds _ _ _ (H t (Rlt_neq _ pt) dt)) as [lo _].
   refine (Empty_rec (Rlt_not_le _ _ (Rlt_rewrite_l _ lo) (hM t pt (Rmin_l _ _)))).
-  ring_paths.
+  cring_paths.
 Qed.
 
 (** * 3. The tangent inequality *)
@@ -90,17 +90,17 @@ Theorem tangent_of_convex (C : R -> HProp) (f : R -> R) (hf : IsConvexOn C f)
   : f x + l * (y - x) ≤ f y.
 Proof.
   assert (hd0 : derivable_pt_lim f (x + 0 * (y - x)) l).
-  { refine (transport (fun z => derivable_pt_lim f z l) _ hd). ring_paths. }
+  { refine (transport (fun z => derivable_pt_lim f z l) _ hd). cring_paths. }
   pose proof (limit_le_right _ _ (f y - f x) (derivable_pt_lim_affine f x (y - x) 0 l hd0)) as h.
   refine (Rle_rewrite_l _ (Rle_rewrite_r _ (Rplus_le_compat_l (f x) _ _ (h _))));
-    [ring_paths | ring_paths |].
+    [cring_paths | cring_paths |].
   intros t pt t1.
   refine (Rmult_le_reg_r _ _ t pt (Rle_rewrite_l _ (Rle_rewrite_r _
             (Rplus_le_compat_r _ _ (- f x) (convex_on_at hf y x t cy cx (Rlt_le_incl _ _ pt) t1))))).
-  - assert (e1 : x + (0 + t) * (y - x) = t * y + (1 - t) * x) by ring_paths.
-    assert (e0 : x + 0 * (y - x) = x) by ring_paths.
+  - assert (e1 : x + (0 + t) * (y - x) = t * y + (1 - t) * x) by cring_paths.
+    assert (e0 : x + 0 * (y - x) = x) by cring_paths.
     rewrite e1, e0. field_paths. exact (Rlt_Req_neq' _ pt).
-  - ring_paths.
+  - cring_paths.
 Qed.
 
 Corollary supported_of_convex (C : R -> HProp) (f g : R -> R) (hf : IsConvexOn C f)
@@ -114,7 +114,7 @@ Corollary convex_stationary_min (C : R -> HProp) (f : R -> R) (hf : IsConvexOn C
   (x : R) (cx : C x) (hd : derivable_pt_lim f x 0)
   : forall y, C y -> f x ≤ f y.
 Proof.
-  intros y cy. refine (Rle_rewrite_l _ (tangent_of_convex C f hf x y 0 cx cy hd)). ring_paths.
+  intros y cy. refine (Rle_rewrite_l _ (tangent_of_convex C f hf x y 0 cx cy hd)). cring_paths.
 Qed.
 
 Theorem deriv_monotone_of_supported (C : R -> HProp) (f g : R -> R)
@@ -124,7 +124,7 @@ Proof.
   intros x y cx cy [lt | e]; [| destruct e; exact (Rle_refl _)].
   refine (Rmult_le_reg_r _ _ (y - x) (Rlt_minus_pos _ _ lt) _).
   refine (Rle_rewrite_l _ (Rle_rewrite_r _ (Rplus_le_compat_r _ _ (g y * (y - x) - f x - f y)
-            (Rplus_le_compat _ _ _ _ (hs x y cx cy) (hs y x cy cx))))); ring_paths.
+            (Rplus_le_compat _ _ _ _ (hs x y cx cy) (hs y x cy cx))))); cring_paths.
 Qed.
 
 Corollary deriv_monotone_of_convex (C : R -> HProp) (f g : R -> R) (hf : IsConvexOn C f)

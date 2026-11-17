@@ -25,7 +25,7 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations Orders.
+From Quince.Hierarchy Require Import Operations Notations Orders CRingTactic.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Dist MinMax.
 From Quince.Analysis Require Import Rpower Continuity Derivatives Integral IntegralContinuous
   ImproperLeft ImproperShift ImproperPower BetaReal.
@@ -44,8 +44,8 @@ Proof.
             (derivable_pt_lim_mult _ _ t _ _ (derivable_pt_lim_Rpower x t h0)
                (derivable_pt_lim_Rpower_one_minus y t h1))).
   unfold beta_integrand.
-  assert (ex : x + 1 - 1 = x) by ring_paths. assert (ey : y + 1 - 1 = y) by ring_paths.
-  rewrite ex, ey. ring_paths.
+  assert (ex : x + 1 - 1 = x) by cring_paths. assert (ey : y + 1 - 1 = y) by cring_paths.
+  rewrite ex, ey. cring_paths.
 Qed.
 
 Lemma continuity_beta_parts (x y t : R) (h0 : 0 < t) (h1 : t < 1)
@@ -71,7 +71,7 @@ Section Recurrence.
                  (fun c hc cb => continuity_implies_RiemannInt _ c (/ 2) cb (fun t h1 h2 => _))
                  (fun t h1 h2 => derivable_pt_lim_beta_parts x y t h1 ltac:(linarith))
                  (fun eps he => _))).
-    - rewrite one_minus_half. ring_paths.
+    - rewrite one_minus_half. cring_paths.
     - exact (continuity_beta_parts x y t ltac:(linarith) ltac:(linarith)).
     - refine (Trunc_functor (-1) _ (Rpower_small x hx eps he)). intros [d [hd h]].
       refine (Rmin d (/ 2); (Rmin_pos _ _ hd (Rinv_pos 2 Rlt_0_2), fun c hc cd => _)).
@@ -111,7 +111,7 @@ Section Recurrence.
                      (improper_left_plus _ _ 0 (/ 2) _ _
                         (improper_left_scal x _ 0 (/ 2) _ (beta_head x (y + 1) hx).2)
                         (improper_left_scal (- y) _ 0 (/ 2) _ (beta_head (x + 1) y hx1).2)))
-                  (beta_head_parts x y hx hy)); ring_paths.
+                  (beta_head_parts x y hx hy)); cring_paths.
   Qed.
 
   (** * 3. The functional equation *)
@@ -140,7 +140,7 @@ Section Recurrence.
     pose proof (beta_parts x y hx hy hx1 hy1) as e.
     rewrite (beta_split x y hx hy hx1 hy1).
     set (b1 := beta (x + 1) y hx1 hy) in *. set (b2 := beta x (y + 1) hx hy1) in *.
-    assert (s : x / (x + y) * (b1 + b2) = (x * b1 + x * b2) / (x + y)) by ring_paths.
+    assert (s : x / (x + y) * (b1 + b2) = (x * b1 + x * b2) / (x + y)) by cring_paths.
     assert (hxy : 0 < x + y) by linarith.
     rewrite s, e. field_paths. exact (Rlt_Req_neq' _ hxy).
   Qed.
@@ -161,11 +161,11 @@ Section Recurrence.
                 (derivable_pt_lim_opp _ t _
                    (derivable_pt_lim_scal (/ y) _ t _
                       (derivable_pt_lim_Rpower_one_minus y t ltac:(linarith))))).
-      unfold beta_integrand. assert (e : 1 - 1 = 0) by ring_paths. rewrite e, Rpower_O.
+      unfold beta_integrand. assert (e : 1 - 1 = 0) by cring_paths. rewrite e, Rpower_O.
       field_paths. exact (Rlt_Req_neq' _ hy).
-    - unfold beta_integrand. assert (e : 1 - 1 = 0) by ring_paths. rewrite e, Rpower_O.
-      ring_paths.
-    - assert (e : 1 - 0 = 1) by ring_paths. rewrite e, Rpower_base_1, one_minus_half.
+    - unfold beta_integrand. assert (e : 1 - 1 = 0) by cring_paths. rewrite e, Rpower_O.
+      cring_paths.
+    - assert (e : 1 - 0 = 1) by cring_paths. rewrite e, Rpower_base_1, one_minus_half.
       field_paths. exact (Rlt_Req_neq' _ hy).
   Qed.
 

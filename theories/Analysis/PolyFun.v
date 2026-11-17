@@ -25,8 +25,8 @@
 
 From HoTT Require Import Basics Types Truncations.Core Colimits.Quotient.
 From Quince.Hierarchy Require Import List Operations Notations Monoid Ring
-  Field OrderedRing OrderedField.
-From Quince.Reals Require Import Axioms Ring Pow Sum.
+  Field OrderedRing OrderedField CRingTactic.
+From Quince.Reals Require Import Axioms Pow Sum.
 From Quince.Algebra Require Import RingHom Polynomial PolyRing PolyEval.
 From Quince.Analysis Require Import Continuity.
 
@@ -57,7 +57,7 @@ Section Closure.
 
   Lemma polyfun_opp (f : R -> R) : IsPolyFun f -> IsPolyFun (fun x => - f x).
   Proof.
-    intros hf. refine (polyfun_ext _ _ _ (polyfun_scal (- (1 : R)) f hf)). intros x. ring_paths.
+    intros hf. refine (polyfun_ext _ _ _ (polyfun_scal (- (1 : R)) f hf)). intros x. cring_paths.
   Qed.
 
   Lemma polyfun_minus (f g : R -> R) : IsPolyFun f -> IsPolyFun g -> IsPolyFun (fun x => f x - g x).
@@ -75,7 +75,7 @@ Section Closure.
   Proof.
     induction N as [| N IH].
     - refine (polyfun_ext _ _ _ (hg 0%nat)). intros x. change (g 0%nat x = 0 + g 0%nat x).
-      ring_paths.
+      cring_paths.
     - refine (polyfun_ext _ _ _ (polyfun_plus _ _ IH (hg (S N)))). intros x.
       exact (tech5 (fun i => g i x) N)^.
   Qed.

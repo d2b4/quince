@@ -27,7 +27,7 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import FinSets Operations Notations Orders
-  OrderedSquares.
+  OrderedSquares CRingTactic.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle MinMax.
 From Quince.Combinatorics Require Import ListSum FiniteSumRing.
 From Quince.Algebra Require Import Module ModuleHom FreeModule Matrix MatrixRing.
@@ -92,7 +92,7 @@ Section ContinuousPartials.
     assert (near : forall y, in_box x h y -> dot (y - x) (y - x) < Rmin r d).
     { intros y hy. exact (Rle_lt_trans _ _ _ (box_dot_le x h y hy) hh). }
     assert (yx : forall y, x + (y - x) = y).
-    { intro y. apply path_forall; intro i. change (x i + (y i - x i) = y i). ring_paths. }
+    { intro y. apply path_forall; intro i. change (x i + (y i - x i) = y i). cring_paths. }
     assert (hD' : forall y, in_box x h y -> forall j, rpartial f y j (D y j)).
     { intros y hy j.
       exact (transport (fun w => rpartial f w j (D w j)) (yx y)
@@ -113,7 +113,7 @@ Section ContinuousPartials.
     pose proof (sq_le_of_abs_le _ _ inc) as s1.
     pose proof (abs_sum_sq h) as s2. change (S * S ≤ N * dot h h) in s2.
     pose proof (Rmult_le_compat_l _ _ _ (Rle_0_sqr eta) s2) as s3.
-    assert (e3 : eta * S * (eta * S) = eta * eta * (S * S)) by ring_paths.
+    assert (e3 : eta * S * (eta * S) = eta * eta * (S * S)) by cring_paths.
     rewrite e3 in s1.
     pose proof (Rle_trans _ _ _ s1 s3) as s4.
     (* [η² N ≤ η N ≤ η (N + 1) ≤ ε] *)
@@ -134,7 +134,7 @@ Section ContinuousPartials.
       rewrite k5 in k4.
       exact (Rle_trans _ _ _ k2 (Rle_trans _ _ _ k3 k4)). }
     pose proof (Rmult_le_compat_r _ _ _ (dot_self_nonneg h) k) as s5.
-    refine (Rle_trans _ _ _ s4 (Rle_rewrite_l _ s5)). ring_paths.
+    refine (Rle_trans _ _ _ s4 (Rle_rewrite_l _ s5)). cring_paths.
   Qed.
 
   (** * 4. Maps into [Rᵐ], coordinate by coordinate *)
@@ -183,7 +183,7 @@ Section ContinuousPartials.
     set (rr := remainder f x (matrix_apply J) h).
     assert (ci : forall i, rr i * rr i ≤ e' * dot h h * (1 * 1)).
     { intro i. pose proof (hd i h hh) as q. rewrite dot_vec1 in q.
-      refine (Rle_rewrite_r _ q). ring_paths. }
+      refine (Rle_rewrite_r _ q). cring_paths. }
     pose proof (sum_fin_le m _ _ ci) as s.
     rewrite <- (sum_fin_mult_l (e' * dot h h) m (fun _ => 1 * 1)) in s.
     change (dot rr rr ≤ e' * dot h h * M) in s.
@@ -197,7 +197,7 @@ Section ContinuousPartials.
     { unfold e'. field_paths. exact (Rlt_Req_neq' _ pM1). }
     rewrite k2 in k1.
     pose proof (Rmult_le_compat_r _ _ _ (dot_self_nonneg h) k1) as k3.
-    refine (Rle_rewrite_l _ k3). ring_paths.
+    refine (Rle_rewrite_l _ k3). cring_paths.
   Qed.
 
   (** Spivak's theorem 2-8: partials that exist near [x] and are

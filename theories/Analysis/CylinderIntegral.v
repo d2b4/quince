@@ -18,8 +18,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import FinSets FinSnoc Operations Notations.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Dist MinMax.
+From Quince.Hierarchy Require Import FinSets FinSnoc Operations Notations CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle Dist MinMax.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import FreeModule.
 From Quince.LinearAlgebra Require Import DotProduct.
@@ -135,7 +135,7 @@ Section Cylinder.
       assert (near : forall k t, dot k k < d -> Rdist t t1 < d
                      -> Rdist (c (cyl_point (x + k) t)) (c q) < e / 2).
       { intros k t hk ht.
-        assert (es : t = t1 + (t - t1)) by ring_paths.
+        assert (es : t = t1 + (t - t1)) by cring_paths.
         rewrite es, cyl_point_plus. apply heta.
         change (dot k k + (t - t1) * (t - t1) < eta).
         unfold Rdist in ht.
@@ -143,11 +143,11 @@ Section Cylinder.
         pose proof (Rle_abs ((t - t1) * (t - t1))) as a1. rewrite Rabs_mult in a1.
         assert (a2 : Rabs (t - t1) * Rabs (t - t1) ≤ 1 * Rabs (t - t1))
           by (apply Rmult_le_compat_r; [exact a0 | linarith]).
-        assert (a3 : 1 * Rabs (t - t1) = Rabs (t - t1)) by ring_paths.
+        assert (a3 : 1 * Rabs (t - t1) = Rabs (t - t1)) by cring_paths.
         pose proof (Rhalf_sum eta) as a4.
         linarith. }
       assert (x00 : x + 0 = x)
-        by (apply path_forall; intro i; change (x i + 0 = x i); ring_paths).
+        by (apply path_forall; intro i; change (x i + 0 = x i); cring_paths).
       assert (dk0 : dot (0 : fvec (R := R) n) 0 < d) by (rewrite dot_zero_l; exact pd).
       refine (d / 2; (Rhalf_pos _ pd, (d / 2; (Rhalf_pos _ pd, _)))).
       intros t1' ht1' k t hk k0 k1 ht.
@@ -184,7 +184,7 @@ Section Cylinder.
     rewrite <- (RiemannInt_minus _ _ 0 1 p1 p0 (Riemann_integrable_minus _ _ 0 1 p1 p0)).
     set (D := RiemannInt _ 0 1 _).
     assert (bD : Rabs D ≤ e).
-    { refine (Rle_rewrite_r _ (RiemannInt_abs_bound _ 0 1 e _ _)); [ring_paths |].
+    { refine (Rle_rewrite_r _ (RiemannInt_abs_bound _ 0 1 e _ _)); [cring_paths |].
       intros t h0 h1.
       pose proof (hd k t (Rlt_le_trans _ _ _ hk (Rmin_r r d)) h0 h1) as a. unfold Rdist in a.
       exact (Rlt_le_incl _ _ a). }

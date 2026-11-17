@@ -23,7 +23,7 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core.
-From Quince.Hierarchy Require Import Operations Notations RangeSum.
+From Quince.Hierarchy Require Import Operations Notations RangeSum CRingTactic.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Pow.
 From Quince.Analysis Require Import Sequences.
 From Quince.Numbers Require Import Linarith.
@@ -43,7 +43,7 @@ Proof. induction n as [| n IH]; [exact Rlt_0_1 | cbn; linarith]. Qed.
 Lemma half_pow_INR (n : nat) : ((half_pow n * INR (S n) ≤ 1) * (half_pow n ≤ 1))%type.
 Proof.
   induction n as [| n [IH1 IH2]].
-  - cbn. split; [assert (e : 1 * (1 + 0) = 1) by ring_paths; rewrite e |]; exact (Rle_refl _).
+  - cbn. split; [assert (e : 1 * (1 + 0) = 1) by cring_paths; rewrite e |]; exact (Rle_refl _).
   - assert (e : half_pow (S n) * INR (S (S n)) = (half_pow n + half_pow n * INR (S n)) / 2)
       by (cbn; field_paths; exact (Rlt_Req_neq' _ Rlt_0_2)).
     rewrite e. cbn. split; linarith.
@@ -78,11 +78,11 @@ Qed.
 
 Lemma half_pow_sum (n : nat) : sum_range (fun k => half_pow (S k)) n + half_pow n = 1.
 Proof.
-  induction n as [| n IH]; [cbn; ring_paths |].
+  induction n as [| n IH]; [cbn; cring_paths |].
   refine (_ @ IH). rewrite <- (half_pow_halves n).
   change (sum_range (fun k => half_pow (S k)) n + half_pow (S n) + half_pow (S n)
           = sum_range (fun k => half_pow (S k)) n + (half_pow (S n) + half_pow (S n))).
-  ring_paths.
+  cring_paths.
 Qed.
 
 Lemma half_pow_sum_le (n : nat) : sum_range (fun k => half_pow (S k)) n ≤ 1.
@@ -100,8 +100,8 @@ Lemma sum_halves (eps : R) (n : nat)
   : sum_range (halves eps) n + (halves eps n + halves eps n) = eps.
 Proof.
   unfold halves. rewrite <- (sum_range_mult_l eps (fun k => half_pow (S k)) n).
-  refine (_ @ ap (fun s => eps * s) (half_pow_sum n) @ _); [| ring_paths].
-  rewrite <- (half_pow_halves n). ring_paths.
+  refine (_ @ ap (fun s => eps * s) (half_pow_sum n) @ _); [| cring_paths].
+  rewrite <- (half_pow_halves n). cring_paths.
 Qed.
 
 Lemma sum_halves_le (eps : R) (pe : 0 < eps) (n : nat) : sum_range (halves eps) n ≤ eps.

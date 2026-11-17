@@ -19,7 +19,7 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core.
-From Quince.Hierarchy Require Import Operations Notations.
+From Quince.Hierarchy Require Import Operations Notations CRingTactic.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Dist MinMax.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences FunctionLimits Continuity Derivatives.
@@ -59,7 +59,7 @@ Proof.
                 (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ hm) (Rlt_le_incl _ _ hb))) as k.
   rewrite (Rdist_inv_mult _ _ hgx hl) in k.
   refine (Rmult_lt_reg_l (Rabs l / 2 * Rabs l) _ _ (Rmult_lt_0_compat _ _ (Rhalf_pos _ hm) hm) _).
-  assert (e : Rabs l / 2 * Rabs l * eps = eps * (Rabs l * Rabs l) / 2) by ring_paths.
+  assert (e : Rabs l / 2 * Rabs l * eps = eps * (Rabs l * Rabs l) / 2) by cring_paths.
   rewrite e, (Rmult_comm (Rabs l / 2 * Rabs l)). linarith.
 Qed.
 

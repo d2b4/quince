@@ -19,7 +19,7 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders Field OrderedSquares.
+From Quince.Hierarchy Require Import Operations Notations Orders Field OrderedSquares CRingTactic.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Pow.
 From Quince.Analysis Require Import Rpower Sqrt Pi TaylorPoly GammaReal GammaConvex
   GammaRecurrence GammaHalf.
@@ -49,18 +49,18 @@ Section HalfIntegers.
     unfold gamma_half_int.
     assert (hs1 : 0 < INR n + / 2 + 1) by (pose proof (INR_half_pos n); linarith).
     refine (gamma_path _ _ _ hs1 _ @ gamma_succ _ _ hs1).
-    change (INR (S n)) with (1 + INR n). ring_paths.
+    change (INR (S n)) with (1 + INR n). cring_paths.
   Qed.
 
   Lemma gamma_half_int_0 : gamma_half_int 0 = sqrt pi.
   Proof.
     unfold gamma_half_int. refine (gamma_path _ _ _ (Rinv_pos 2 Rlt_0_2) _ @ gamma_half _).
-    change (INR 0) with (0 : R). ring_paths.
+    change (INR 0) with (0 : R). cring_paths.
   Qed.
 
   Example gamma_three_halves : gamma_half_int 1 = / 2 * sqrt pi.
   Proof.
-    rewrite gamma_half_int_succ, gamma_half_int_0. change (INR 0) with (0 : R). ring_paths.
+    rewrite gamma_half_int_succ, gamma_half_int_0. change (INR 0) with (0 : R). cring_paths.
   Qed.
 
   (** [Γ (n + 1 / 2) 4ⁿ n! = (2n)! √π]. *)
@@ -69,7 +69,7 @@ Section HalfIntegers.
   Proof.
     induction n as [| n IH].
     - rewrite gamma_half_int_0. change (pow 4 0) with (1 : R).
-      change (Rfact (0 + 0)%nat) with (Rfact 0). rewrite Rfact_O. ring_paths.
+      change (Rfact (0 + 0)%nat) with (Rfact 0). rewrite Rfact_O. cring_paths.
     - rewrite gamma_half_int_succ. change (S n + S n)%nat with (S (n + S n)).
       rewrite (nat_add_succ_r n n), (Rfact_S (S (n + n))), (Rfact_S (n + n)), (Rfact_S n).
       change (INR (S (S (n + n)))) with (1 + (1 + INR (n + n))).
@@ -78,7 +78,7 @@ Section HalfIntegers.
       transitivity ((1 + (1 + INR (n + n))) * (1 + INR (n + n))
                     * (gamma_half_int n * (pow 4 n * Rfact n))).
       { rewrite INR_add. field_paths. exact (Rlt_Req_neq' _ Rlt_0_2). }
-      rewrite IH. ring_paths.
+      rewrite IH. cring_paths.
   Qed.
 
   (** * 2. The bounds *)
@@ -95,7 +95,7 @@ Section HalfIntegers.
     refine (Rle_trans _ _ _ (square_le _ _ (Rlt_le_incl _ _ (gamma_pos _ hz)) c) _).
     apply Rle_of_eq.
     refine (_ @ ap011 mult (Rpower_half_sq _ (gamma_pos x hx)) (Rpower_half_sq _ (gamma_pos y hy))).
-    ring_paths.
+    cring_paths.
   Qed.
 
   (** [m Γ (m + 1 / 2)² ≤ (m!)²] for [m = n + 1], from [m] and [m + 1]. *)
@@ -113,7 +113,7 @@ Section HalfIntegers.
       field_paths. exact (Rlt_Req_neq' _ Rlt_0_2). }
     rewrite e in c. rewrite (Rfact_S n) in *.
     refine (Rle_trans _ _ _ (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ (INR_S_pos n)) c) _).
-    apply Rle_of_eq. ring_paths.
+    apply Rle_of_eq. cring_paths.
   Qed.
 
   (** [(m!)² ≤ (m + 1 / 2) Γ (m + 1 / 2)²] for [m = n + 1], from
@@ -132,7 +132,7 @@ Section HalfIntegers.
     rewrite e in c. change (gamma _ (INR_half_pos (S n))) with (gamma_half_int (S n)) in c.
     change (gamma _ (INR_half_pos (S (S n)))) with (gamma_half_int (S (S n))) in c.
     rewrite (gamma_half_int_succ (S n)) in c.
-    refine (Rle_trans _ _ _ c _). apply Rle_of_eq. ring_paths.
+    refine (Rle_trans _ _ _ c _). apply Rle_of_eq. cring_paths.
   Qed.
 
 End HalfIntegers.

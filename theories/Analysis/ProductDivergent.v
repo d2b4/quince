@@ -32,7 +32,7 @@
     docs/sources/licenses/FormalML.md. *)
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations RangeSum OrderedSquares.
+From Quince.Hierarchy Require Import Operations Notations RangeSum OrderedSquares CRingTactic.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Dist
   Archimedean.
 From Quince.Numbers Require Import Linarith.
@@ -61,10 +61,10 @@ Lemma prod_one_minus_le_exp (a : nat -> R) (h1 : forall k, a k ≤ 1) (n : nat)
   : prod_range (fun k => 1 - a k) n ≤ exp (- sum_range a n).
 Proof.
   induction n as [| n IH].
-  - change (1 ≤ exp (- 0)). assert (e : - 0 = 0) by ring_paths. rewrite e, exp_0.
+  - change (1 ≤ exp (- 0)). assert (e : - 0 = 0) by cring_paths. rewrite e, exp_0.
     exact (Rle_refl _).
   - rewrite prod_range_S. change (sum_range a (S n)) with (sum_range a n + a n).
-    assert (e : - (sum_range a n + a n) = - sum_range a n + - a n) by ring_paths.
+    assert (e : - (sum_range a n + a n) = - sum_range a n + - a n) by cring_paths.
     rewrite e, exp_plus.
     refine (mult_le_both _ _ _ _ _ _ IH (one_minus_le_exp (a n))).
     + apply prod_range_nonneg. intros k. pose proof (h1 k). linarith.

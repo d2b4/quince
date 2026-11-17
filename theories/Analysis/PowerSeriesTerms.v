@@ -18,7 +18,7 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations.
+From Quince.Hierarchy Require Import Operations Notations CRingTactic.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Dist Pow
   Sum.
 From Quince.Analysis Require Import Sequences LimitAlgebra LimitOrder Series FunctionLimits
@@ -61,8 +61,8 @@ Proof.
   refine (transport (derivable_pt_lim _ x) _ (derivable_pt_lim_ps_partial_dpow a (S n) x)).
   refine (decomp_sum _ (S n) (leq_succ (leq_zero_l n)) @ _).
   refine (ap (fun w => w + _) (_ : a O * dpow O x = 0) @ Rplus_0_l _ @ _).
-  - change (a O * 0 = 0). ring_paths.
-  - apply sum_eq. intros i _. unfold ps_deriv, dpow. ring_paths.
+  - change (a O * 0 = 0). cring_paths.
+  - apply sum_eq. intros i _. unfold ps_deriv, dpow. cring_paths.
 Qed.
 
 (** * 2. The series of [(k + 1) q^k] *)
@@ -87,7 +87,7 @@ Proof.
   - refine (transport (Un_cv _) (_ : q * (1 + 0) = q)
               (Un_cv_ext _ _ _ (fun n => (ratio_n_geometric q q0 n)^)
                  (CV_scal q _ _ (CV_plus _ _ _ _ (Un_cv_const 1) Un_cv_inv_INR)))).
-    ring_paths.
+    cring_paths.
 Qed.
 
 (** * 3. Termwise bounds *)

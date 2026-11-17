@@ -18,7 +18,7 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types ExcludedMiddle.
-From Quince.Hierarchy Require Import List Operations Notations.
+From Quince.Hierarchy Require Import List Operations Notations CRingTactic.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
 From Quince.Analysis Require Import TrigSeries TrigIdentities PolyFun.
 
@@ -38,8 +38,8 @@ Lemma cosine_sum_app (l1 l2 : list (R * R)) (y : R)
   : cosine_sum (l1 ++ l2) y = cosine_sum l1 y + cosine_sum l2 y.
 Proof.
   induction l1 as [|[a k] l1 IH]; cbn.
-  - ring_paths.
-  - rewrite IH. ring_paths.
+  - cring_paths.
+  - rewrite IH. cring_paths.
 Qed.
 
 (** Each term of [l] multiplied by [a cos (k y)], as two terms. *)
@@ -73,22 +73,22 @@ Section Products.
     : cosine_sum (cos_scale a k l) y = a * cos (k * y) * cosine_sum l y.
   Proof.
     induction l as [|[a' k'] l IH]; cbn.
-    - ring_paths.
+    - cring_paths.
     - rewrite IH.
-      assert (e1 : (k + k') * y = k * y + k' * y) by ring_paths.
-      assert (e2 : (k - k') * y = k * y - k' * y) by ring_paths.
+      assert (e1 : (k + k') * y = k * y + k' * y) by cring_paths.
+      assert (e2 : (k - k') * y = k * y - k' * y) by cring_paths.
       rewrite e1, e2.
       transitivity (a * a' * (cos (k * y) * cos (k' * y)) + a * cos (k * y) * cosine_sum l y).
-      + rewrite cos_mult_cos. ring_paths.
-      + ring_paths.
+      + rewrite cos_mult_cos. cring_paths.
+      + cring_paths.
   Qed.
 
   Lemma cosine_sum_mult (l1 l2 : list (R * R)) (y : R)
     : cosine_sum l1 y * cosine_sum l2 y = cosine_sum (cos_pairs l1 l2) y.
   Proof.
     induction l1 as [|[a k] l1 IH]; cbn.
-    - ring_paths.
-    - rewrite cosine_sum_app, cosine_sum_scale, <- IH. ring_paths.
+    - cring_paths.
+    - rewrite cosine_sum_app, cosine_sum_scale, <- IH. cring_paths.
   Qed.
 
   (** A polynomial in [cos y] is a cosine sum. *)
@@ -96,10 +96,10 @@ Section Products.
     : {l : list (R * R) & forall y, q (cos y) = cosine_sum l y}.
   Proof.
     induction hq as [c | | f g _ [l1 e1] _ [l2 e2] | f g _ [l1 e1] _ [l2 e2]].
-    - exists ((c, 0) :: nil). intro y. cbn. assert (z : 0 * y = 0) by ring_paths.
-      rewrite z, cos_0. ring_paths.
-    - exists ((1, 1) :: nil). intro y. cbn. assert (z : 1 * y = y) by ring_paths.
-      rewrite z. ring_paths.
+    - exists ((c, 0) :: nil). intro y. cbn. assert (z : 0 * y = 0) by cring_paths.
+      rewrite z, cos_0. cring_paths.
+    - exists ((1, 1) :: nil). intro y. cbn. assert (z : 1 * y = y) by cring_paths.
+      rewrite z. cring_paths.
     - exists (l1 ++ l2). intro y. rewrite cosine_sum_app, e1, e2. reflexivity.
     - exists (cos_pairs l1 l2). intro y. rewrite <- cosine_sum_mult, e1, e2. reflexivity.
   Qed.

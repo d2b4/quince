@@ -35,7 +35,7 @@
     docs/sources/licenses/FormalML.md. *)
 
 From HoTT Require Import Basics.
-From Quince.Hierarchy Require Import Operations Notations.
+From Quince.Hierarchy Require Import Operations Notations CRingTactic.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle MinMax.
 From Quince.Numbers Require Import Linarith.
 From Stdlib Require Import Setoid Morphisms Ring Field.
@@ -60,7 +60,7 @@ Section Factor.
   Lemma rm_step_bound (r q : R) (hq1 : A ≤ q) (hq2 : q ≤ B)
     : Rabs (r - a * (q * r)) ≤ Rabs r * Rmax (1 - A * a) (B * a - 1).
   Proof.
-    assert (e : r - a * (q * r) = r * (1 - a * q)) by ring_paths.
+    assert (e : r - a * (q * r) = r * (1 - a * q)) by cring_paths.
     rewrite e, Rabs_mult. exact (Rmult_le_compat_l _ _ _ (Rabs_pos r) (rm_factor_bound q hq1 hq2)).
   Qed.
 
@@ -91,7 +91,7 @@ Section Optimal.
   Lemma rm_denom_pos : 0 < s * s + A * A * (V * V).
   Proof.
     pose proof (Rmult_lt_0_compat _ _ hs hs). pose proof (Rle_0_sqr (A * V)) as k.
-    assert (e : A * V * (A * V) = A * A * (V * V)) by ring_paths. rewrite e in k. linarith.
+    assert (e : A * V * (A * V) = A * A * (V * V)) by cring_paths. rewrite e in k. linarith.
   Qed.
 
   (** The derivative [2 (1 - A a) (- A) V² + 2 a σ²] vanishes at [a₀]. *)
@@ -113,7 +113,7 @@ Section Optimal.
 
   Theorem rm_cost_opt : rm_cost rm_opt_step = s * s * (V * V) / (s * s + A * V * (A * V)).
   Proof.
-    unfold rm_cost, rm_opt_step. assert (e : A * V * (A * V) = A * A * (V * V)) by ring_paths.
+    unfold rm_cost, rm_opt_step. assert (e : A * V * (A * V) = A * A * (V * V)) by cring_paths.
     rewrite e. field_paths. exact (Rlt_Req_neq' _ rm_denom_pos).
   Qed.
 End Optimal.
@@ -121,7 +121,7 @@ End Optimal.
 (** * 3. Examples *)
 
 Example rm_cost_zero (A s V : R) : rm_cost A s V 0 = V * V.
-Proof. unfold rm_cost. ring_paths. Qed.
+Proof. unfold rm_cost. cring_paths. Qed.
 
 Example rm_opt_step_zero (A s : R) : rm_opt_step A s 0 = 0.
-Proof. unfold rm_opt_step. ring_paths. Qed.
+Proof. unfold rm_opt_step. cring_paths. Qed.

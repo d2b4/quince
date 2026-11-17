@@ -20,7 +20,7 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Truncations.Core.
-From Quince.Hierarchy Require Import Operations Notations.
+From Quince.Hierarchy Require Import Operations Notations CRingTactic.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities MinMax Abs AbsTriangle.
 From Quince.Analysis Require Import Sequences IntermediateValue DarbouxSums DarbouxAlgebra Integral
   IntegralLinear.
@@ -74,13 +74,13 @@ Section Vanish.
     assert (d1 : u + d < v).
     { refine (Rle_lt_trans _ _ _ (Rplus_le_compat_l u _ _ (Rmin_l _ _)) _).
       refine (Rlt_rewrite_r _ (Rplus_lt_compat_l u _ _ (Rhalf_lt_self _ (Rlt_minus_pos _ _ uv)))).
-      ring_paths. }
+      cring_paths. }
     assert (d2 : u < v - d).
     { refine (Rlt_le_trans _ (v - (v - u) / 2) _ _
                 (Rplus_le_compat_l v _ _ (Ropp_le_contravar _ _ (Rmin_l _ _)))).
       refine (Rlt_rewrite_l _ (Rplus_lt_compat_l v _ _ (Ropp_lt_contravar _ _
                 (Rhalf_lt_self _ (Rlt_minus_pos _ _ uv))))).
-      ring_paths. }
+      cring_paths. }
     assert (d3 : u + d ≤ v - d).
     { refine (Rle_trans _ (u + (v - u) / 2) _ (Rplus_le_compat_l u _ _ (Rmin_l _ _)) _).
       refine (Rle_rewrite_l (x := v - (v - u) / 2) _
@@ -116,10 +116,10 @@ Section Vanish.
                    (upper_sum_one f _ _ _ m3 (fun y k1 k2 => snd (b3 y k1 k2)))))), _).
     pose proof (Rmult_le_pos _ _ k0 (Rlt_le_incl _ _ (Rplus_lt_0_compat _ _ pd pd))) as kd.
     refine ((_, _), _).
-    - refine (Rle_rewrite_l (x := - (K * (d + d))) _ _); [ring_paths |].
+    - refine (Rle_rewrite_l (x := - (K * (d + d))) _ _); [cring_paths |].
       exact (Rle_rewrite_r Ropp_0 (Ropp_le_contravar _ _ kd)).
-    - refine (Rle_rewrite_r (y := K * (d + d)) _ kd). ring_paths.
-    - refine (Rlt_rewrite_l (x := 2 * 2 * K * d) _ _); [ring_paths |].
+    - refine (Rle_rewrite_r (y := K * (d + d)) _ kd). cring_paths.
+    - refine (Rlt_rewrite_l (x := 2 * 2 * K * d) _ _); [cring_paths |].
       refine (Rlt_le_trans _ (2 * 2 * (K + 1) * d) _ _ _).
       + exact (Rmult_lt_compat_r _ _ _ pd (Rmult_lt_compat_l _ _ _ p4 (Rlt_plus_pos K 1 Rlt_0_1))).
       + pose proof (Rmult_lt_0_compat _ _ p4 k1) as pk.
@@ -135,7 +135,7 @@ Lemma squeezed_degenerate (f : R -> R) (u : R) : squeezed f u u 0.
 Proof.
   intros eps he. apply tr. exists 0, 0.
   refine ((lower_nil u, upper_nil u), ((Rle_refl 0, Rle_refl 0), _)).
-  refine (Rlt_rewrite_l _ he). ring_paths.
+  refine (Rlt_rewrite_l _ he). cring_paths.
 Qed.
 
 Lemma squeezed_zero_open_le (f : R -> R) (u v : R) (uv : u ≤ v)
@@ -155,7 +155,7 @@ Proof.
     rewrite (h x h1 h2). exact (Rplus_opp_r _). }
   pose proof (squeezed_plus _ _ u v _ _ z (integrable_squeezed g u v pg)) as s.
   refine (squeezed_ext _ f u v _ (fun y => _) (transport (squeezed _ u v) (Rplus_0_l _) s)).
-  ring_paths.
+  cring_paths.
 Qed.
 
 Corollary Riemann_integrable_agree_open (f g : R -> R) (u v : R) (uv : u ≤ v)

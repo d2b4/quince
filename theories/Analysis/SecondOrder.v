@@ -28,7 +28,7 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import FinSets Operations Notations Orders
-  OrderedSquares.
+  OrderedSquares CRingTactic.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Dist MinMax.
 From Quince.Combinatorics Require Import ListSum FiniteSumRing.
 From Quince.Algebra Require Import Module FreeModule Matrix MatrixRing.
@@ -67,7 +67,7 @@ Proof.
   pose proof (Rmult_le_compat_l _ _ _ (Rle_0_sqr t)
                 (Rle_rewrite_l (Rplus_0_r V)
                    (Rplus_le_compat _ _ _ _ (Rle_refl V) (Rlt_le_incl _ _ Rlt_0_1)))) as q2.
-  refine (Rle_lt_trans _ _ _ (Rle_rewrite_l _ q2) q1). ring_paths.
+  refine (Rle_lt_trans _ _ _ (Rle_rewrite_l _ q2) q1). cring_paths.
 Qed.
 
 Lemma nonneg_of_approx (q V : R) (pV : 0 ≤ V) (h : forall eps, 0 < eps -> 0 ≤ q / 2 + eps * V)
@@ -108,7 +108,7 @@ Proof.
   refine (Rmult_le_reg_r _ _ (t * t) pT _).
   assert (e1 : (q / 2 + e * V) * (t * t) = t * (t * q) / 2 + e * (t * (t * V))).
   { field_paths. exact (Rlt_Req_neq' _ Rlt_0_2). }
-  assert (e0 : 0 * (t * t) = 0) by ring_paths.
+  assert (e0 : 0 * (t * t) = 0) by cring_paths.
   rewrite e1, e0. clear e1 e0 pT pt.
   set (P := t * (t * q) / 2) in *. set (Q := e * (t * (t * V))) in *.
   clearbody P Q. linarith.
@@ -125,7 +125,7 @@ Section SecondOrder.
     assert (e : matrix_apply A (scalar t v) = scalar t (matrix_apply A v)).
     { apply path_forall; intro i.
       change (sum_fin n (fun l => A i l * (t * v l)) = t * sum_fin n (fun l => A i l * v l)).
-      rewrite sum_fin_mult_l. apply sum_fin_ext; intro l. ring_paths. }
+      rewrite sum_fin_mult_l. apply sum_fin_ext; intro l. cring_paths. }
     rewrite e, dot_scalar_l, dot_scalar_r. reflexivity.
   Qed.
 
@@ -140,7 +140,7 @@ Section SecondOrder.
     refine (deriv_local_min (fun t => f (x + scalar t (fbasis n j))) 0 (g j) (Rmin 1 r)
               (grad_partial f x g hg j) (Rmin_pos _ _ Rlt_0_1 pr) (fun y hy => _)).
     cbv beta. rewrite add_scalar_zero. apply hr. rewrite dot_scalar_basis.
-    unfold Rdist in hy. assert (e : y - 0 = y) by ring_paths. rewrite e in hy.
+    unfold Rdist in hy. assert (e : y - 0 = y) by cring_paths. rewrite e in hy.
     exact (sq_lt_of_abs_lt _ _ pr hy).
   Qed.
 
@@ -160,7 +160,7 @@ Section SecondOrder.
             fun v => _).
     (* the gradient vanishes at [x] *)
     assert (x0 : x + 0 = x).
-    { apply path_forall; intro i. change (x i + 0 = x i). ring_paths. }
+    { apply path_forall; intro i. change (x i + 0 = x i). cring_paths. }
     assert (d0 : dot (0 : fvec n) 0 < r) by (rewrite dot_zero_l; exact pr).
     pose proof (local_min_gradient f x (D x) hm
                   (transport (fun w => HasGradientAt f w (D w)) x0 (hD 0 d0))) as g0.

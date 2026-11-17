@@ -110,3 +110,9 @@ is written and when to add one.
   `apply` it, or close with `exact (Rmult_comm _ _)`; `linarith` has the same
   trouble with two elaborations of one `sum_fin`, where
   `refine (Rle_trans _ _ _ X _)` and a `change` to the `set` name help (2026-11-16).
+- "The term \"1\" has type `Hierarchy.List.cons …` while it is expected to have type …"
+  from `ltac:(cring_paths)` passed as the pointwise hypothesis of a lemma such as
+  `sum_eq`, `RiemannInt_ext` or `derivable_pt_lim_ext`: the goal is
+  `(fun i => …) i = (fun i => …) i`, which Stdlib's `ring` beta-reduced and
+  `cring_paths` reads as two atoms. Write `ltac:(cbv beta; cring_paths)`
+  (`Analysis/CauchyProduct`, `Taylor`, `IntegralReflect`, 2026-11-17).

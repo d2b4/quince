@@ -22,7 +22,7 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Truncations.Core.
-From Quince.Hierarchy Require Import Operations Notations OrderedSquares.
+From Quince.Hierarchy Require Import Operations Notations OrderedSquares CRingTactic.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Archimedean Abs AbsTriangle
   Dist.
 From Quince.Analysis Require Import FunctionLimits Continuity Integral IntegralLinear
@@ -67,9 +67,9 @@ Proof.
   assert (s0' : 0 ≤ z + y).
   { exact (Rle_rewrite_l (Rplus_0_l 0) (Rplus_le_compat _ _ _ _ h3 h1)). }
   assert (s2 : z + y ≤ 2).
-  { refine (Rle_rewrite_r _ (Rplus_le_compat _ _ _ _ h4 h2)). ring_paths. }
+  { refine (Rle_rewrite_r _ (Rplus_le_compat _ _ _ _ h4 h2)). cring_paths. }
   rewrite (Rabs_pos_eq (z + y) s0'), (Rabs_minus_sym z y).
-  refine (Rle_rewrite_r (y := Rabs (y - z) * 2 * 1) _ _); [ring_paths |].
+  refine (Rle_rewrite_r (y := Rabs (y - z) * 2 * 1) _ _); [cring_paths |].
   refine (mult_le_both _ _ _ _ (Rmult_le_pos _ _ (Rabs_pos _) s0') (Rlt_le_incl _ _ p) _ _).
   - exact (Rmult_le_compat_l _ _ _ (Rabs_pos _) s2).
   - exact (Rle_rewrite_r (Rmult_1_l 1) (mult_le_both _ _ _ _ (Rlt_le_incl _ _ (atan_density_pos y))
@@ -103,7 +103,7 @@ Lemma atan_density_ge_half (x : R) (h1 : 0 ≤ x) (h2 : x ≤ 1) : / 2 ≤ atan_
 Proof.
   refine (Rinv_le_contravar _ _ (one_plus_sqr_pos x) _).
   refine (Rle_rewrite_r _ (Rplus_le_compat_l 1 _ _ (mult_le_both _ _ _ _ h1 h1 h2 h2))).
-  ring_paths.
+  cring_paths.
 Qed.
 
 Theorem pi_bounds : prod (2 ≤ pi) (pi ≤ 4).
@@ -115,7 +115,7 @@ Proof.
     + field_paths. exact (Rlt_Req_neq' _ Rlt_0_2).
     + exact (Rlt_le_incl _ _ Rlt_0_4).
   - refine (Rle_rewrite_r _ (Rmult_le_compat_l 4 _ _ _ u)).
-    + ring_paths.
+    + cring_paths.
     + exact (Rlt_le_incl _ _ Rlt_0_4).
 Qed.
 

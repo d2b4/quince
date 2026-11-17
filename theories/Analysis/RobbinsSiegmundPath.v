@@ -22,7 +22,7 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders RangeSum.
+From Quince.Hierarchy Require Import Operations Notations Orders RangeSum CRingTactic.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Completeness Sum.
 From Quince.Analysis Require Import Sequences Series LimitAlgebra LimitOrder MonotoneConvergence
   ProductDivergent.
@@ -58,7 +58,7 @@ Section Path.
   Proof.
     destruct (growing_bounded_cv (sum_range c) (fun t => sum_range_le_length c hc t (S t) (leq_succ_r (leq_refl t))) C hC) as [lc hlc].
     assert (hp : Un_cv (fun t => v t + sum_range z t) (lc - w)).
-    { refine (Un_cv_ext _ _ _ _ (CV_minus _ _ _ _ hlc hw)). intros t. ring_paths. }
+    { refine (Un_cv_ext _ _ _ _ (CV_minus _ _ _ _ hlc hw)). intros t. cring_paths. }
     assert (hbz : bound (EUn (sum_range z))).
     { pose proof (Un_cv_bounded _ _ hp) as hb. strip_truncations. destruct hb as [M [_ hM]].
       refine (tr (M; _)). intros x hx. strip_truncations. destruct hx as [t e]. rewrite e.
@@ -66,7 +66,7 @@ Section Path.
     destruct (growing_cv (sum_range z) (fun t => sum_range_le_length z hz t (S t) (leq_succ_r (leq_refl t))) hbz) as [lz hlz].
     split.
     - exists (lc - w - lz). refine (Un_cv_ext _ _ _ _ (CV_minus _ _ _ _ hp hlz)). intros t.
-      ring_paths.
+      cring_paths.
     - exists lz. exact (Un_cv_shift_S _ _ hlz).
   Qed.
 
@@ -97,7 +97,7 @@ Section Path.
         { pose proof (Rhalf_sum l). unfold q in *. linarith. }
         pose proof (Rmult_le_compat_l _ _ _ (hpos (d + N)%nat) b').
         assert (e : q * (sum_range a (d + N)%nat + a (d + N)%nat)
-                    = q * sum_range a (d + N)%nat + a (d + N)%nat * q) by ring_paths.
+                    = q * sum_range a (d + N)%nat + a (d + N)%nat * q) by cring_paths.
         rewrite e. linarith. }
     pose proof (low K) as lK. pose proof (hK (K + N)%nat (leq_add_r K N)) as hK'.
     pose proof (Rmult_lt_compat_l _ _ _ hq hK') as hq'.

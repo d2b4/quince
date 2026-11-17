@@ -25,8 +25,8 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Truncations.Core.
-From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
+From Quince.Hierarchy Require Import Operations Notations CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities.
 From Quince.Analysis Require Import Sequences LimitAlgebra DarbouxSums DarbouxAlgebra DarbouxPlus Integral.
 Local Open Scope hierarchy_scope.
 
@@ -79,7 +79,7 @@ Lemma approx_gap (f : R -> R) (a b s S : R) : lower_sum f a b s -> upper_sum f a
 Proof.
   intros hs hS.
   refine (Rle_rewrite_l (x := s - s) _ (Rplus_le_compat_r _ _ _ (lower_le_upper f a b s S hs hS))).
-  ring_paths.
+  cring_paths.
 Qed.
 
 (** * 2. Sums *)
@@ -93,7 +93,7 @@ Proof.
   intros [s2 [S2 [[l2 u2] [[a2 b2] d2]]]].
   refine (s1 + s2; (S1 + S2; (lower_sum_plus f g a b _ _ l1 l2, upper_sum_plus f g a b _ _ u1 u2,
                               ((Rplus_le_compat _ _ _ _ a1 a2, Rplus_le_compat _ _ _ _ b1 b2), _)))).
-  refine (Rlt_rewrite_l (x := (S1 - s1) + (S2 - s2)) _ _); [ring_paths |].
+  refine (Rlt_rewrite_l (x := (S1 - s1) + (S2 - s2)) _ _); [cring_paths |].
   exact (Rlt_rewrite_r (Rhalf_sum eps) (Rplus_lt_compat _ _ _ _ d1 d2)).
 Qed.
 
@@ -121,7 +121,7 @@ Proof.
   intros h eps he. refine (Trunc_functor (-1) _ (h eps he)). intros [s [S [[hs hS] [[sJ JS] d]]]].
   refine (- S; (- s; (upper_sum_opp f a b S hS, lower_sum_opp f a b s hs,
                        ((Ropp_le_contravar _ _ JS, Ropp_le_contravar _ _ sJ), _)))).
-  refine (Rlt_rewrite_l _ d). ring_paths.
+  refine (Rlt_rewrite_l _ d). cring_paths.
 Qed.
 
 Lemma squeezed_scal_nonneg (k : R) (f : R -> R) (a b J : R) : 0 ≤ k
@@ -132,7 +132,7 @@ Proof.
   refine (Trunc_functor (-1) _ (h _ (Rdiv_pos eps _ he hk1'))). intros [s [S [[hs hS] [[sJ JS] d]]]].
   refine (k * s; (k * S; (lower_sum_scal k f a b s hk hs, upper_sum_scal k f a b S hk hS,
             ((Rmult_le_compat_l _ _ _ hk sJ, Rmult_le_compat_l _ _ _ hk JS), _)))).
-  refine (Rlt_rewrite_l (x := k * (S - s)) _ _); [ring_paths |].
+  refine (Rlt_rewrite_l (x := k * (S - s)) _ _); [cring_paths |].
   exact (Rmult_bound_lt _ _ _ _ hk1' (Rlt_le_incl _ _ hk1) (approx_gap f a b s S hs hS) d).
 Qed.
 
@@ -142,7 +142,7 @@ Proof.
   intro h. destruct (Rle_lt_dec 0 k) as [hk | hk]; [exact (squeezed_scal_nonneg k f a b J hk h) |].
   pose proof (squeezed_opp _ a b _ (squeezed_scal_nonneg (- k) f a b J
                 (Rlt_le_incl _ _ (Ropp_lt_0 k hk)) h)) as h'.
-  refine (transport (squeezed _ a b) _ (squeezed_ext _ _ a b _ (fun y => _) h')); ring_paths.
+  refine (transport (squeezed _ a b) _ (squeezed_ext _ _ a b _ (fun y => _) h')); cring_paths.
 Qed.
 
 Lemma Riemann_integrable_scal (k : R) (f : R -> R) (a b : R)
@@ -195,5 +195,5 @@ Example RiemannInt_scal_const (pr : Riemann_integrable (fun y => 2 * (fun _ => 1
 Proof.
   pose proof (RiemannInt_scal 2 _ 0 1 (Riemann_integrable_const 1 0 1 (Rlt_le_incl _ _ Rlt_0_1)) pr)
     as p.
-  rewrite p, RiemannInt_const. ring_paths.
+  rewrite p, RiemannInt_const. cring_paths.
 Qed.

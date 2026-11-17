@@ -22,7 +22,7 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations.
+From Quince.Hierarchy Require Import Operations Notations CRingTactic.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities MinMax Abs Dist.
 From Quince.Analysis Require Import Sequences FunctionLimits Derivatives Rolle IntermediateValue
   Integral IntegralLinear UniformDerivative ParamContinuity DerivativeBound.
@@ -54,8 +54,8 @@ Section Leibniz.
     refine (Rle_rewrite_l (ap Rabs _) (quotient_dist_le p (fun s => k * s) t0 h e hh
               (Rle_rewrite_r (ap (fun w => e * Rabs w) _) (Rle_rewrite_l (ap Rabs _) b)))).
     - unfold quotient. field_paths. exact (neq_not_Req _ _ hh).
-    - ring_paths.
-    - ring_paths.
+    - cring_paths.
+    - cring_paths.
   Qed.
 
   (** * 2. The difference quotient of the integral *)
@@ -70,7 +70,7 @@ Section Leibniz.
     pose (ps := Riemann_integrable_scal (/ h) _ c d pd).
     exists (Riemann_integrable_minus _ _ c d ps pg).
     rewrite (RiemannInt_minus _ g0 c d ps pg), (RiemannInt_scal (/ h) _ c d pd ps).
-    rewrite (RiemannInt_minus (f (t0 + h)) (f t0) c d (pf (t0 + h)) (pf t0) pd). ring_paths.
+    rewrite (RiemannInt_minus (f (t0 + h)) (f t0) c d (pf (t0 + h)) (pf t0) pd). cring_paths.
   Qed.
 
   (** * 3. Leibniz's rule *)

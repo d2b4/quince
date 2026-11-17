@@ -23,7 +23,7 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations.
+From Quince.Hierarchy Require Import Operations Notations CRingTactic.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
 From Quince.Analysis Require Import Continuity Derivatives Exp ExpDerivative Integral
   IntegralLinear IntegralContinuous Primitive IntegrationRules ParamContinuity ParamDerivative
@@ -106,8 +106,8 @@ Lemma gauss_dt_split (t x : R) : gauss_dt t x = - (2 * gauss t) * (gauss (t * x)
 Proof.
   unfold gauss_dt, gauss.
   assert (e : exp (- (t * t * (1 + x * x))) = exp (- (t * t)) * exp (- ((t * x) * (t * x)))).
-  { refine (ap exp _ @ exp_plus _ _). ring_paths. }
-  rewrite e. ring_paths.
+  { refine (ap exp _ @ exp_plus _ _). cring_paths. }
+  rewrite e. cring_paths.
 Qed.
 
 (** * 3. The two functions *)
@@ -150,7 +150,7 @@ Section Gaussian.
                         (derivable_pt_lim_scal t (fun x => x) s 1 (derivable_pt_lim_id s))). }
     refine (RiemannInt_substitution gauss continuity_gauss (fun x => t * x) (fun _ => t) 0 _
               (fun s _ _ => dphi s) q @ _).
-    unfold gauss_G. refine (ap011 (primitive gauss continuity_gauss) _ (Rmult_1_r t)). ring_paths.
+    unfold gauss_G. refine (ap011 (primitive gauss continuity_gauss) _ (Rmult_1_r t)). cring_paths.
   Qed.
 
   (** * 4. The derivative of [G² + B] *)
@@ -173,7 +173,7 @@ Section Gaussian.
     pose proof (derivable_pt_lim_plus _ _ t _ _ (derivable_pt_lim_mult _ _ t _ _ dG dG)
                   (derivable_gauss_B t)) as d.
     refine (transport (derivable_pt_lim _ t) _ d).
-    rewrite RiemannInt_gauss_dt. unfold gauss_G. ring_paths.
+    rewrite RiemannInt_gauss_dt. unfold gauss_G. cring_paths.
   Qed.
 
 End Gaussian.

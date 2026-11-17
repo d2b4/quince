@@ -26,7 +26,7 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core.
-From Quince.Hierarchy Require Import List Operations Notations.
+From Quince.Hierarchy Require Import List Operations Notations CRingTactic.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Archimedean Pow Abs
   Dist.
 From Quince.Numbers Require Import Linarith.
@@ -83,7 +83,7 @@ Qed.
 Lemma smooth_step_deriv (t : R) : smooth_step t = step_deriv 0 t.
 Proof.
   unfold smooth_step, step_deriv. destruct (Rle_lt_dec t 0); [reflexivity|].
-  cbn. ring_paths.
+  cbn. cring_paths.
 Qed.
 
 (** * 2. Away from zero *)
@@ -115,14 +115,14 @@ Proof.
   apply tr. exists (/ B). refine (Rinv_pos B b, fun h hn hd => _).
   rewrite Rdist_0_r in hd. rewrite Rdist_0_r.
   rewrite (step_deriv_nonpos k 0 (Rle_refl 0)).
-  assert (h0 : 0 + h = h) by ring_paths. rewrite h0.
+  assert (h0 : 0 + h = h) by cring_paths. rewrite h0.
   destruct (Rle_lt_dec h 0) as [hle | hpos].
   - rewrite (step_deriv_nonpos k h hle).
-    assert (z : (0 + - 0) * / h = 0) by ring_paths. rewrite z, Rabs_R0. exact he.
+    assert (z : (0 + - 0) * / h = 0) by cring_paths. rewrite z, Rabs_R0. exact he.
   - rewrite (step_deriv_pos k h hpos).
     assert (q : (rpoly_eval (step_poly k) (/ h) * exp (- / h) + - 0) * / h
                 = pow (/ h) 1 * rpoly_eval (step_poly k) (/ h) * exp (- / h)).
-    { rewrite pow_1. ring_paths. }
+    { rewrite pow_1. cring_paths. }
     rewrite q. apply hB.
     rewrite (Rabs_pos_eq h (Rlt_le_incl _ _ hpos)) in hd.
     pose proof (Rinv_lt_contravar h (/ B) hpos hd) as hu.

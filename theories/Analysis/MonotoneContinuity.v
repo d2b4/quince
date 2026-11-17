@@ -23,8 +23,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities MinMax Dist Pow
+From Quince.Hierarchy Require Import Operations Notations Orders CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities MinMax Dist Pow
   Completeness.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences Continuity MonotoneConvergence LimitAlgebra
@@ -89,7 +89,7 @@ Section Monotone.
       - rewrite pow_0. simpl. linarith.
       - pose proof (snd (halve_step_spec _ (nested_lt k))).
         rewrite pow_S. generalize dependent (pow (/ 2) k). intros q IH.
-        assert (e : (f b - f a) * (/ 2 * q) = (f b - f a) * q / 2) by ring_paths.
+        assert (e : (f b - f a) * (/ 2 * q) = (f b - f a) * q / 2) by cring_paths.
         rewrite e. change (nested a b (S k)) with (halve_step (nested a b k)). linarith.
     Qed.
 

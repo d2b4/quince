@@ -18,7 +18,7 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders RangeSum.
+From Quince.Hierarchy Require Import Operations Notations Orders RangeSum CRingTactic.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Exp Ln Rpower IteratedLog.
@@ -31,13 +31,13 @@ Lemma rpower_neg_sub (eps s y : R)
 Proof.
   unfold Rpower.
   assert (e : exp (- eps * ln s) = exp (- eps * ln y) * exp (eps * (ln y - ln s)))
-    by (rewrite <- exp_plus; apply ap; ring_paths).
+    by (rewrite <- exp_plus; apply ap; cring_paths).
   rewrite e.
   pose proof (exp_ineq1_le (eps * (ln y - ln s))) as k.
   pose proof (exp_pos (- eps * ln y)) as p.
   pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ p) k) as m.
   assert (e2 : exp (- eps * ln y) * (1 + eps * (ln y - ln s))
-               = exp (- eps * ln y) + eps * exp (- eps * ln y) * (ln y - ln s)) by ring_paths.
+               = exp (- eps * ln y) + eps * exp (- eps * ln y) * (ln y - ln s)) by cring_paths.
   rewrite e2 in m. linarith.
 Qed.
 
@@ -60,7 +60,7 @@ Proof.
   set (P := iter_ln_prod k (x + 1)) in *.
   assert (P0 : 0 < P) by linarith.
   assert (e : Rpower b (- (1 + eps)) = Rpower b (- eps) * / b)
-    by (rewrite <- (Rpower_neg_one b b0), <- Rpower_plus; apply ap; ring_paths).
+    by (rewrite <- (Rpower_neg_one b b0), <- Rpower_plus; apply ap; cring_paths).
   rewrite e.
   assert (e2 : / (P * b) = / P * / b)
     by (field_paths; split; [exact (Rlt_Req_neq' _ b0) | exact (Rlt_Req_neq' _ P0)]).
@@ -68,7 +68,7 @@ Proof.
   pose proof (rpower_neg_sub eps a b) as s.
   pose proof (Rpower_pos b (- eps)) as q.
   pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ q) d) as m.
-  assert (e3 : / P * (Rpower b (- eps) * / b) = Rpower b (- eps) * (/ P * / b)) by ring_paths.
+  assert (e3 : / P * (Rpower b (- eps) * / b) = Rpower b (- eps) * (/ P * / b)) by cring_paths.
   rewrite e3.
   pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ (Rinv_pos _ he)) s) as m2.
   assert (e5 : / eps * (eps * Rpower b (- eps) * (ln b - ln a))
@@ -93,20 +93,20 @@ Proof.
            ≤ / eps * (Rpower (iter_ln k a) (- eps) - Rpower (iter_ln k (a + INR T)) (- eps))).
   { intro n. induction n as [|n IH].
     - change (0 ≤ / eps * (Rpower (iter_ln k a) (- eps) - Rpower (iter_ln k (a + 0)) (- eps))).
-      assert (e : a + 0 = a) by ring_paths. rewrite e.
-      apply Rle_of_eq. ring_paths.
+      assert (e : a + 0 = a) by cring_paths. rewrite e.
+      apply Rle_of_eq. cring_paths.
     - rewrite sum_range_succ.
       assert (e : a + INR (S n) = (a + INR n) + 1)
-        by (change (a + (1 + INR n) = a + INR n + 1); ring_paths).
+        by (change (a + (1 + INR n) = a + INR n + 1); cring_paths).
       rewrite e.
       pose proof (iter_ln_step k eps he (a + INR n) (lv n)). linarith. }
   pose proof (st T) as s.
   pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ (Rinv_pos _ he))
     (Rlt_le_incl _ _ (Rpower_pos (iter_ln k (a + INR T)) (- eps)))) as q.
-  assert (e : / eps * 0 = 0) by ring_paths. rewrite e in q.
+  assert (e : / eps * 0 = 0) by cring_paths. rewrite e in q.
   assert (e2 : / eps * (Rpower (iter_ln k a) (- eps) - Rpower (iter_ln k (a + INR T)) (- eps))
                = / eps * Rpower (iter_ln k a) (- eps)
-                 - / eps * Rpower (iter_ln k (a + INR T)) (- eps)) by ring_paths.
+                 - / eps * Rpower (iter_ln k (a + INR T)) (- eps)) by cring_paths.
   rewrite e2 in s. linarith.
 Qed.
 

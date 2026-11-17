@@ -21,8 +21,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core.
-From Quince.Hierarchy Require Import FinSets Operations Notations.
-From Quince.Reals Require Import Axioms Ring.
+From Quince.Hierarchy Require Import FinSets Operations Notations CRingTactic.
+From Quince.Reals Require Import Axioms.
 From Quince.Combinatorics Require Import ListSum FiniteTypes FiniteSum.
 From Quince.Algebra Require Import Module FreeModule Matrix MatrixRing.
 From Quince.LinearAlgebra Require Import DotProduct Semidefinite.
@@ -48,7 +48,7 @@ Section LineDerivative.
     : line_point x h t + scalar s h = line_point x h (t + s).
   Proof.
     apply path_forall; intro k.
-    change (x k + t * h k + s * h k = x k + (t + s) * h k). ring_paths.
+    change (x k + t * h k + s * h k = x k + (t + s) * h k). cring_paths.
   Qed.
 
   Theorem line_deriv {n : nat} (f : fvec (R := R) n -> R) (x h g : fvec n) (t : R)

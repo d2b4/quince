@@ -19,7 +19,7 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations OrderedSquares.
+From Quince.Hierarchy Require Import Operations Notations OrderedSquares CRingTactic.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Continuity Derivatives ExtremeValue MeanValue TaylorPoly
@@ -36,8 +36,8 @@ Section CosZero.
   Proof.
     pose proof (sin2_cos2 x) as e. pose proof (square_nonneg (sin x)).
     refine (le_of_square_le _ _ (Rlt_le_incl _ _ Rlt_0_1) _).
-    assert (e1 : (1 : R) * 1 = 1) by ring_paths.
-    assert (e2 : cos x * cos x = 1 - sin x * sin x) by (rewrite <- e; ring_paths).
+    assert (e1 : (1 : R) * 1 = 1) by cring_paths.
+    assert (e2 : cos x * cos x = 1 - sin x * sin x) by (rewrite <- e; cring_paths).
     rewrite e1, e2. linarith.
   Qed.
 
@@ -45,7 +45,7 @@ Section CosZero.
   Proof.
     refine (derivable_pt_lim_value _ _ _ _ _
               (derivable_pt_lim_mult _ _ x _ _ (derivable_pt_lim_id x) (derivable_pt_lim_id x))).
-    ring_paths.
+    cring_paths.
   Qed.
 
   Lemma derivable_pt_lim_cos_lower (x : R) : derivable_pt_lim (fun t => 1 - t * t / 2) x (- x).
@@ -144,7 +144,7 @@ Section CosZero.
     assert (hd : forall t, derivable_pt_lim (fun u => - cos u) t (sin t)).
     { intro t. refine (derivable_pt_lim_value _ _ _ _ _
                          (derivable_pt_lim_opp _ t _ (derivable_pt_lim_cos t))).
-      ring_paths. }
+      cring_paths. }
     pose proof (strict_incr_of_deriv _ _ 0 2
                   (fun t _ _ => continuity_pt_opp _ t (continuity_pt_cos t)) (fun t _ _ => hd t)
                   (fun t a b => sin_pos_02 t a (Rlt_le_incl _ _ b)) x y p q r) as k.
@@ -162,7 +162,7 @@ Section CosZero.
                 (fun x _ _ => continuity_pt_opp _ x (continuity_pt_cos x)) fa fb)
       as [z [[p q] e]].
     cbn beta in e.
-    assert (e' : cos z = 0) by (rewrite <- (Ropp_involutive (cos z)), e; ring_paths).
+    assert (e' : cos z = 0) by (rewrite <- (Ropp_involutive (cos z)), e; cring_paths).
     exists z. refine (_, _, e', fun x a b => _).
     - destruct (Rle_lt_dec z 0) as [k | k]; [| exact k].
       assert (z0 : z = 0) by (apply Rle_antisym; assumption).

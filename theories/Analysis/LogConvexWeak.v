@@ -32,7 +32,7 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Subsets.
+From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Subsets CRingTactic.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
 From Quince.Algebra Require Import Module Convex.
 From Quince.Analysis Require Import Exp ExpDerivative Ln LnDerivative Sequences LimitAlgebra
@@ -133,7 +133,7 @@ Proof.
   pose proof (midpoint_convex_plus C _ _ (snd hf) (snd hg) x y hx hy) as h. cbn beta in h.
   rewrite (ln_mult _ _ (fst hf _ hm) (fst hg _ hm)), (ln_mult _ _ (fst hf _ hx) (fst hg _ hx)),
     (ln_mult _ _ (fst hf _ hy) (fst hg _ hy)).
-  refine (Rle_rewrite_r _ h). apply ap. ring_paths.
+  refine (Rle_rewrite_r _ h). apply ap. cring_paths.
 Qed.
 
 (** * 3. Limits *)

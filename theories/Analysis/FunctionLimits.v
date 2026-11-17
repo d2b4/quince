@@ -24,10 +24,9 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Truncations.Core.
-From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Dist MinMax.
+From Quince.Hierarchy Require Import Operations Notations CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle Dist MinMax.
 From Quince.Analysis Require Import Sequences LimitAlgebra.
-From Stdlib Require Import Setoid Morphisms Ring Field.
 Local Open Scope hierarchy_scope.
 
 (** * 1. Punctured neighbourhoods *)
@@ -121,7 +120,7 @@ Proof.
   intro Hf. refine (near_mono _ _ _ (fun x H => _) (Hf 1 Rlt_0_1)).
   apply Rlt_le_incl.
   refine (Rlt_rewrite_l _ (Rlt_rewrite_r _ (Rplus_lt_compat_r _ _ (Rabs l)
-            (Rle_lt_trans _ _ _ (Rabs_triang_inv (f x) l) H)))); ring_paths.
+            (Rle_lt_trans _ _ _ (Rabs_triang_inv (f x) l) H)))); cring_paths.
 Qed.
 
 Lemma limit_mult (f g : R -> R) (x0 l m : R)
@@ -151,11 +150,11 @@ Proof.
   pose proof (Rhalf_pos d Hd) as Hd2.
   apply tr. exists (x0 + d / 2). refine (H _ _ _).
   - intro e. refine (Rlt_neq _ Hd2 _).
-    transitivity (x0 + d / 2 - x0); [ring_paths |].
-    rewrite e. ring_paths.
+    transitivity (x0 + d / 2 - x0); [cring_paths |].
+    rewrite e. cring_paths.
   - unfold Rdist.
     refine (Rlt_rewrite_l ((Rabs_pos_eq _ (Rlt_le_incl _ _ Hd2))^ @ ap Rabs _) _);
-      [ring_paths |].
+      [cring_paths |].
     refine (Rlt_rewrite_r (Rhalf_sum d) (Rlt_plus_pos _ _ Hd2)).
 Qed.
 

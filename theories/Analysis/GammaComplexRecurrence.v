@@ -32,7 +32,7 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations Orders.
+From Quince.Hierarchy Require Import Operations Notations Orders CRingTactic.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Dist MinMax Pow.
 From Quince.Analysis Require Import Exp Ln LnDerivative Rpower Derivatives ChainRule
   TrigSeries TrigDerivative Integral IntegralLinear Improper ImproperLeft ImproperShift
@@ -50,15 +50,15 @@ Section Recurrence.
   Lemma Rpower_pred_mult (x a : R) (hx : 0 < x) : Rpower x a = Rpower x (a - 1) * x.
   Proof.
     refine (concat _ (ap (fun y => Rpower x (a - 1) * y) (Rpower_1 x hx))).
-    refine (concat _ (Rpower_plus _ _ x)). apply (ap (Rpower x)). ring_paths.
+    refine (concat _ (Rpower_plus _ _ x)). apply (ap (Rpower x)). cring_paths.
   Qed.
 
   Lemma euler_re_succ_deriv (s : C) (x : R) (hx : 0 < x)
     : derivable_pt_lim (euler_re (s + 1)) x
         (Re s * euler_re s x + -1 * Im s * euler_im s x + -1 * euler_re (s + 1) x).
   Proof.
-    assert (e1 : Re (s + 1) - 1 = Re s) by (cbn; ring_paths).
-    assert (e2 : Im (s + 1) = Im s) by (cbn; ring_paths).
+    assert (e1 : Re (s + 1) - 1 = Re s) by (cbn; cring_paths).
+    assert (e2 : Im (s + 1) = Im s) by (cbn; cring_paths).
     unfold euler_re, euler_im. rewrite e1, e2.
     pose proof (derivable_pt_lim_Rpower (Re s) x hx) as d1.
     pose proof (derivable_pt_lim_comp (fun t => Im s * ln t) cos x _ _
@@ -74,8 +74,8 @@ Section Recurrence.
     : derivable_pt_lim (euler_im (s + 1)) x
         (Re s * euler_im s x + Im s * euler_re s x + -1 * euler_im (s + 1) x).
   Proof.
-    assert (e1 : Re (s + 1) - 1 = Re s) by (cbn; ring_paths).
-    assert (e2 : Im (s + 1) = Im s) by (cbn; ring_paths).
+    assert (e1 : Re (s + 1) - 1 = Re s) by (cbn; cring_paths).
+    assert (e2 : Im (s + 1) = Im s) by (cbn; cring_paths).
     unfold euler_re, euler_im. rewrite e1, e2.
     pose proof (derivable_pt_lim_Rpower (Re s) x hx) as d1.
     pose proof (derivable_pt_lim_comp (fun t => Im s * ln t) sin x _ _
@@ -91,14 +91,14 @@ Section Recurrence.
 
   Lemma euler_re_succ_le (s : C) (t : R) : Rabs (euler_re (s + 1) t) ≤ Rpower t (Re s) * exp_decay 1 t.
   Proof.
-    assert (e1 : Re (s + 1) - 1 = Re s) by (cbn; ring_paths).
+    assert (e1 : Re (s + 1) - 1 = Re s) by (cbn; cring_paths).
     pose proof (euler_re_abs_le (s + 1) t) as h. unfold euler_integrand in h.
     rewrite e1 in h. exact h.
   Qed.
 
   Lemma euler_im_succ_le (s : C) (t : R) : Rabs (euler_im (s + 1) t) ≤ Rpower t (Re s) * exp_decay 1 t.
   Proof.
-    assert (e1 : Re (s + 1) - 1 = Re s) by (cbn; ring_paths).
+    assert (e1 : Re (s + 1) - 1 = Re s) by (cbn; cring_paths).
     pose proof (euler_im_abs_le (s + 1) t) as h. unfold euler_integrand in h.
     rewrite e1 in h. exact h.
   Qed.
@@ -158,7 +158,7 @@ Section Recurrence.
               (improper_left_plus _ _ 0 1 _ _ (improper_left_scal p f 0 1 _ hf)
                  (improper_left_plus _ _ 0 1 _ _ (improper_left_scal q g 0 1 _ hg)
                     (improper_left_scal (-1) _ 0 1 _ hw)))).
-    cbn beta. ring_paths.
+    cbn beta. cring_paths.
   Qed.
 
   Lemma primitive_tail (F f g : R -> R) (p q a mf mg : R)
@@ -180,7 +180,7 @@ Section Recurrence.
               (improper_from_plus _ _ 1 _ _ (improper_from_scal p f 1 _ hf)
                  (improper_from_plus _ _ 1 _ _ (improper_from_scal q g 1 _ hg)
                     (improper_from_scal (-1) _ 1 _ hw)))).
-    cbn beta. ring_paths.
+    cbn beta. cring_paths.
   Qed.
 
   (** * 4. The functional equation *)
@@ -200,7 +200,7 @@ Section Recurrence.
                   (euler_im_succ_deriv s) (euler_im_succ_le s) hi hr)
                (primitive_tail _ _ _ _ _ _ _ _ (euler_im_integrable (s + 1))
                   (euler_im_succ_deriv s) (euler_im_succ_le s) ti tr)).
-    apply path_C; cbn [Re Im gamma_C mult C_mult]; ring_paths.
+    apply path_C; cbn [Re Im gamma_C mult C_mult]; cring_paths.
   Qed.
 
 End Recurrence.

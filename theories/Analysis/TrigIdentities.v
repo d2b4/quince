@@ -22,12 +22,11 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations OrderedSquares.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
+From Quince.Hierarchy Require Import Operations Notations OrderedSquares CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Derivatives ChainRule ExtremeValue MeanValue TaylorPoly
   TrigSeries TrigDerivative.
-From Stdlib Require Import Setoid Morphisms Ring Field.
 
 Local Open Scope hierarchy_scope.
 
@@ -48,13 +47,13 @@ Section Identities.
       refine (derivable_pt_lim_value _ _ _ _ _
                 (derivable_pt_lim_plus _ _ _ _ _ (derivable_pt_lim_mult _ _ _ _ _ (hf y) (hf y))
                    (derivable_pt_lim_mult _ _ _ _ _ (hh y) (hh y)))).
-      ring_paths.
+      cring_paths.
     Qed.
 
     Lemma harmonic_zero (f0 : f 0 = 0) (h0 : h 0 = 0) (x : R) : (f x = 0) * (h x = 0).
     Proof.
       pose proof (harmonic_sq_const x) as e. rewrite f0, h0 in e.
-      assert (e' : f x * f x + h x * h x = 0) by (refine (e @ _); ring_paths).
+      assert (e' : f x * f x + h x * h x = 0) by (refine (e @ _); cring_paths).
       pose proof (Rle_0_sqr (f x)) as p. pose proof (Rle_0_sqr (h x)) as q.
       pose proof (Rle_rewrite_l e'^ (Rle_refl 0)) as le.
       assert (ef : f x * f x = 0) by (apply Rle_antisym; [linarith | exact p]).
@@ -69,7 +68,7 @@ Section Identities.
   Theorem sin2_cos2 (x : R) : sin x * sin x + cos x * cos x = 1.
   Proof.
     refine (harmonic_sq_const sin cos derivable_pt_lim_sin derivable_pt_lim_cos x @ _).
-    rewrite sin_0, cos_0. ring_paths.
+    rewrite sin_0, cos_0. cring_paths.
   Qed.
 
   Theorem sin_cos_neg (x : R) : (sin (- x) = - sin x) * (cos (- x) = cos x).
@@ -80,18 +79,18 @@ Section Identities.
                          (derivable_pt_lim_plus _ _ _ _ _
                             (derivable_pt_lim_reflect sin t _ (derivable_pt_lim_sin (- t)))
                             (derivable_pt_lim_sin t))).
-      unfold G. ring_paths. }
+      unfold G. cring_paths. }
     assert (hG : forall t, derivable_pt_lim G t (- F t)).
     { intro t. refine (derivable_pt_lim_value _ _ _ _ _
                          (derivable_pt_lim_minus _ _ _ _ _ (derivable_pt_lim_cos t)
                             (derivable_pt_lim_reflect cos t _ (derivable_pt_lim_cos (- t))))).
-      unfold F. ring_paths. }
-    assert (F0 : F 0 = 0) by (unfold F; rewrite Ropp_0, sin_0; ring_paths).
-    assert (G0 : G 0 = 0) by (unfold G; rewrite Ropp_0; ring_paths).
+      unfold F. cring_paths. }
+    assert (F0 : F 0 = 0) by (unfold F; rewrite Ropp_0, sin_0; cring_paths).
+    assert (G0 : G 0 = 0) by (unfold G; rewrite Ropp_0; cring_paths).
     destruct (harmonic_zero F G hF hG F0 G0 x) as [e1 e2]. unfold F, G in e1, e2.
     split.
-    - refine (_ @ ap (fun z => z - sin x) e1 @ _); ring_paths.
-    - refine (_ @ ap (fun z => cos (- x) + z) e2^ @ _); ring_paths.
+    - refine (_ @ ap (fun z => z - sin x) e1 @ _); cring_paths.
+    - refine (_ @ ap (fun z => cos (- x) + z) e2^ @ _); cring_paths.
   Qed.
 
   Theorem sin_cos_plus (x y : R)
@@ -108,7 +107,7 @@ Section Identities.
                                   (derivable_pt_lim_const (cos y) t))
                                (derivable_pt_lim_mult _ _ _ _ _ (derivable_pt_lim_cos t)
                                   (derivable_pt_lim_const (sin y) t))))).
-      unfold G. ring_paths. }
+      unfold G. cring_paths. }
     assert (hG : forall t, derivable_pt_lim G t (- F t)).
     { intro t. refine (derivable_pt_lim_value _ _ _ _ _
                          (derivable_pt_lim_minus _ _ _ _ _
@@ -118,14 +117,14 @@ Section Identities.
                                   (derivable_pt_lim_const (cos y) t))
                                (derivable_pt_lim_mult _ _ _ _ _ (derivable_pt_lim_sin t)
                                   (derivable_pt_lim_const (sin y) t))))).
-      unfold F. ring_paths. }
-    assert (F0 : F 0 = 0) by (unfold F; rewrite Rplus_0_r, sin_0, cos_0; ring_paths).
-    assert (G0 : G 0 = 0) by (unfold G; rewrite Rplus_0_r, sin_0, cos_0; ring_paths).
+      unfold F. cring_paths. }
+    assert (F0 : F 0 = 0) by (unfold F; rewrite Rplus_0_r, sin_0, cos_0; cring_paths).
+    assert (G0 : G 0 = 0) by (unfold G; rewrite Rplus_0_r, sin_0, cos_0; cring_paths).
     destruct (harmonic_zero F G hF hG F0 G0 x) as [e1 e2]. unfold F, G in e1, e2.
     rewrite (Rplus_comm x y).
     split.
-    - refine (_ @ ap (fun z => z + (sin x * cos y + cos x * sin y)) e1 @ _); ring_paths.
-    - refine (_ @ ap (fun z => z + (cos x * cos y - sin x * sin y)) e2 @ _); ring_paths.
+    - refine (_ @ ap (fun z => z + (sin x * cos y + cos x * sin y)) e1 @ _); cring_paths.
+    - refine (_ @ ap (fun z => z + (cos x * cos y - sin x * sin y)) e2 @ _); cring_paths.
   Qed.
 
 End Identities.

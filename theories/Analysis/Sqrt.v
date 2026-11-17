@@ -19,7 +19,7 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import Operations Notations.
+From Quince.Hierarchy Require Import Operations Notations CRingTactic.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Exp Ln.
@@ -53,7 +53,7 @@ Proof.
   intro Hx. unfold sqrt. destruct (Rlt_trichotomy 0 x) as [[H | H] | H].
   - refine ((exp_plus _ _)^ @ ap exp _ @ exp_ln x H).
     pose proof Rlt_0_2. field_lra.
-  - destruct H. ring_paths.
+  - destruct H. cring_paths.
   - exact (Empty_rec (Rlt_not_le x 0 H Hx)).
 Qed.
 
@@ -68,7 +68,7 @@ Qed.
 Lemma sqrt_1 : sqrt 1 = 1.
 Proof.
   unfold sqrt. destruct (Rlt_trichotomy 0 1) as [[H | H] | H].
-  - refine (ap exp _ @ exp_0). rewrite ln_1. ring_paths.
+  - refine (ap exp _ @ exp_0). rewrite ln_1. cring_paths.
   - exact (Empty_rec (R1_neq_R0 H^)).
   - exact (Empty_rec (Rlt_asym _ _ H Rlt_0_1)).
 Qed.
@@ -150,7 +150,7 @@ Lemma sqrt_mult_nonneg (x y : R) (hx : 0 ≤ x) (hy : 0 ≤ y) : sqrt (x * y) = 
 Proof.
   apply sqrt_unique.
   - exact (Rmult_le_pos _ _ (sqrt_pos x) (sqrt_pos y)).
-  - refine (_ @ ap011 mult (sqrt_sqrt x hx) (sqrt_sqrt y hy)). ring_paths.
+  - refine (_ @ ap011 mult (sqrt_sqrt x hx) (sqrt_sqrt y hy)). cring_paths.
 Qed.
 
 Example sqrt_one : sqrt 1 = 1 := sqrt_1.

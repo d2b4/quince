@@ -17,7 +17,7 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import Operations Notations.
+From Quince.Hierarchy Require Import Operations Notations CRingTactic.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Archimedean Abs.
 From Quince.Analysis Require Import ExpSeries ExpModel.
 From Stdlib Require Import Setoid Morphisms Ring Field.
@@ -46,14 +46,14 @@ Example exp_double (x : R) : exp (x + x) = exp x * exp x := exp_plus x x.
 
 Lemma exp_mult_opp (x : R) : exp x * exp (- x) = 1.
 Proof.
-  assert (p : x + - x = 0) by ring_paths.
+  assert (p : x + - x = 0) by cring_paths.
   exact ((exp_plus x (- x))^ @ ap exp p @ exp_0).
 Qed.
 
 Lemma exp_ne_0 (x : R) : exp x <> 0.
 Proof.
   intro H.
-  assert (p : exp x * exp (- x) = 0) by (rewrite H; ring_paths).
+  assert (p : exp x * exp (- x) = 0) by (rewrite H; cring_paths).
   exact (R1_neq_R0 ((exp_mult_opp x)^ @ p)).
 Qed.
 
@@ -87,7 +87,7 @@ Lemma exp_increasing (x y : R) : x < y -> exp x < exp y.
 Proof.
   intro H.
   assert (p : exp y = exp x * exp (y - x)).
-  { assert (q : y = x + (y - x)) by ring_paths.
+  { assert (q : y = x + (y - x)) by cring_paths.
     exact (ap exp q @ exp_plus _ _). }
   refine (Rlt_rewrite_r p^ _).
   refine (Rlt_rewrite_l (Rmult_1_r (exp x)) _).
@@ -138,7 +138,7 @@ Qed.
 Lemma exp_tangent (m x : R) : exp m * (1 + (x - m)) ≤ exp x.
 Proof.
   assert (e : exp x = exp m * exp (x - m)).
-  { rewrite <- exp_plus. refine (ap exp _). ring_paths. }
+  { rewrite <- exp_plus. refine (ap exp _). cring_paths. }
   rewrite e. apply Rmult_le_compat_l.
   - exact (Rlt_le_incl _ _ (exp_pos m)).
   - exact (exp_ineq1_le _).

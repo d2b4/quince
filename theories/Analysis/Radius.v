@@ -20,7 +20,7 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations.
+From Quince.Hierarchy Require Import Operations Notations CRingTactic.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Pow Sum
   Completeness.
 From Quince.Analysis Require Import Sequences LimitAlgebra CauchyComplete Series GeometricSeries
@@ -57,7 +57,7 @@ Proof.
   rewrite Rabs_Rabsolu, Rabs_ps_term.
   assert (e : Rabs x = r * q) by (unfold q; field_paths; exact (Rlt_Req_neq' _ r0)).
   rewrite e, pow_mult_distrib.
-  refine (Rle_rewrite_l _ (Rmult_le_compat_r _ _ _ (pow_le q n q0) (hM n))). ring_paths.
+  refine (Rle_rewrite_l _ (Rmult_le_compat_r _ _ _ (pow_le q n q0) (hM n))). cring_paths.
 Qed.
 
 (** Abel's lemma. *)
@@ -82,8 +82,8 @@ Lemma radius_set_0 (a : nat -> R) : radius_set a 0.
 Proof.
   refine (Rle_refl 0, tr (Rabs (a O); fun n => _)).
   destruct n as [| n].
-  - right. rewrite pow_0. ring_paths.
-  - rewrite pow_S. refine (Rle_rewrite_l _ (Rabs_pos (a O))). ring_paths.
+  - right. rewrite pow_0. cring_paths.
+  - rewrite pow_S. refine (Rle_rewrite_l _ (Rabs_pos (a O))). cring_paths.
 Qed.
 
 (** * 3. The radius *)
@@ -109,5 +109,5 @@ Proof.
   apply R_complete, cauchy_merely.
   refine (Trunc_functor (-1) _ (lub_approx _ rho (rho - Rabs x) h (Rlt_minus_pos _ _ hx))).
   intros [r [[_ hb] hr]].
-  refine (abel_cauchy a r x hb (Rlt_rewrite_l _ hr)). ring_paths.
+  refine (abel_cauchy a r x hb (Rlt_rewrite_l _ hr)). cring_paths.
 Qed.

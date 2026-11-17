@@ -20,8 +20,8 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs.
+From Quince.Hierarchy Require Import Operations Notations CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Continuity Sqrt TrigSeries TrigIdentities TrigDerivative
   DerivativeBound.
@@ -90,7 +90,7 @@ Section Examples.
   Example sin_abs_le_abs (t : R) : Rabs (sin t) ≤ Rabs t.
   Proof.
     pose proof (sin_lipschitz t 0) as k. rewrite sin_0 in k.
-    assert (e : forall u : R, u - 0 = u) by (intro u; ring_paths).
+    assert (e : forall u : R, u - 0 = u) by (intro u; cring_paths).
     rewrite !e in k. exact k.
   Qed.
 

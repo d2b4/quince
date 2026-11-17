@@ -15,7 +15,7 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders.
+From Quince.Hierarchy Require Import Operations Notations Orders CRingTactic.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Archimedean Dist.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences SquareSums GeometricIndices.
@@ -34,8 +34,8 @@ Proof.
     rewrite <- e. refine (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ pq) (INR_le _ _ _)).
     exact (leq_trans (leq_succ hn) (index_ge j n)). }
   set (k := INR (index j n)) in *. set (q := / INR (S j)) in *.
-  assert (e1 : (1 + q) * k + 1 = k + k * q + 1) by ring_paths.
-  assert (e2 : (1 + 2 * q) * k = k + k * q + k * q) by ring_paths.
+  assert (e1 : (1 + q) * k + 1 = k + k * q + 1) by cring_paths.
+  assert (e2 : (1 + 2 * q) * k = k + k * q + k * q) by cring_paths.
   rewrite e1 in u. rewrite e2. set (p := k * q) in *. clearbody p. linarith.
 Qed.
 
@@ -105,7 +105,7 @@ Proof.
   { refine (Rle_trans _ _ _ (Rmult_le_compat_l _ _ _ a0 sk1)
               (Rle_trans _ _ _ (Rmult_le_compat_l _ _ _ a0 k1k0) _)).
     refine (transport (fun z => z ≤ _) _ (Rmult_le_compat_l _ _ _ g0 t0)).
-    rewrite ea. ring_paths. }
+    rewrite ea. cring_paths. }
   set (y := T (S m) / INR (S m)).
   assert (yup : y ≤ b * (1 + 2 * q)).
   { refine (Rle_trans _ _ _ (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ (Rinv_pos _ ps)) up)
@@ -125,20 +125,20 @@ Proof.
     assert (e : q * INR (S j) = 1) by (unfold q; field_paths; exact (Rlt_Req_neq' _ pj)).
     assert (j1 : 1 ≤ INR (S j)) by (change (1 ≤ 1 + INR j); pose proof (INR_nonneg j); linarith).
     pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ pq) j1) as w. rewrite e in w.
-    assert (z : q * 1 = q) by ring_paths. rewrite z in w. exact w. }
+    assert (z : q * 1 = q) by cring_paths. rewrite z in w. exact w. }
   assert (Q3 : q * mu < d).
   { pose proof (Rmult_lt_compat_r _ _ _ p1 hj) as w.
     assert (z : d / (mu + 1) * (mu + 1) = d) by (field_paths; exact (Rlt_Req_neq' _ p1)).
-    rewrite z in w. assert (z' : q * (mu + 1) = q * mu + q) by ring_paths. rewrite z' in w.
+    rewrite z in w. assert (z' : q * (mu + 1) = q * mu + q) by cring_paths. rewrite z' in w.
     linarith. }
   assert (Q1 : q * b ≤ q * mu + q * d).
-  { assert (z : q * (mu + d) = q * mu + q * d) by ring_paths. rewrite <- z.
+  { assert (z : q * (mu + d) = q * mu + q * d) by cring_paths. rewrite <- z.
     refine (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ pq) _). linarith. }
   assert (Q4 : q * d ≤ d).
   { pose proof (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ pd) q1) as w.
-    assert (z : 1 * d = d) by ring_paths. rewrite z in w. exact w. }
-  assert (e1 : b * (1 + 2 * q) = b + 2 * (q * b)) by ring_paths. rewrite e1 in yup.
-  assert (e2 : (1 + 2 * q) * y = y + 2 * (q * y)) by ring_paths. rewrite e2 in ylow.
+    assert (z : 1 * d = d) by cring_paths. rewrite z in w. exact w. }
+  assert (e1 : b * (1 + 2 * q) = b + 2 * (q * b)) by cring_paths. rewrite e1 in yup.
+  assert (e2 : (1 + 2 * q) * y = y + 2 * (q * y)) by cring_paths. rewrite e2 in ylow.
   assert (lowb : mu - y < eps).
   { destruct (Rle_lt_dec mu y) as [l | l]; [linarith |].
     assert (Q2 : q * y ≤ q * mu)

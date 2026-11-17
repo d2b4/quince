@@ -24,7 +24,7 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations OrderedSquares.
+From Quince.Hierarchy Require Import Operations Notations OrderedSquares CRingTactic.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities MinMax Abs AbsTriangle Dist.
 From Quince.Analysis Require Import Continuity ExtremeValue Derivatives Exp Sqrt Integral IntegralLinear
   IntegralContinuous Primitive IntegrationRules MeanValue Improper ImproperLine ImproperExp Pi
@@ -41,10 +41,10 @@ Section Gaussian.
   Proof.
     assert (e : forall x, gauss_param 0 x = atan_density x).
     { intro x. unfold gauss_param. refine (ap (fun w => w * _) (ap exp _ @ exp_0) @ Rmult_1_l _).
-      ring_paths. }
+      cring_paths. }
     unfold gauss_sum, gauss_B. rewrite gauss_G_0.
     rewrite (RiemannInt_ext _ atan_density 0 1 _ atan_density_integrable e).
-    rewrite RiemannInt_atan_density. ring_paths.
+    rewrite RiemannInt_atan_density. cring_paths.
   Qed.
 
   Theorem gauss_sum_const (T : R) : gauss_sum T = pi / 4.
@@ -78,8 +78,8 @@ Section Gaussian.
                 (fun y h1 h2 => fst (gauss_param_bounds T y h1 h2))
                 (fun y h1 h2 => snd (gauss_param_bounds T y h1 h2))) as [l u].
     split.
-    - refine (Rle_rewrite_l _ l). ring_paths.
-    - refine (Rle_rewrite_r _ u). ring_paths.
+    - refine (Rle_rewrite_l _ l). cring_paths.
+    - refine (Rle_rewrite_r _ u). cring_paths.
   Qed.
 
   Lemma gauss_integrable (a b : R) (ab : a ≤ b) : Riemann_integrable gauss a b.
@@ -90,7 +90,7 @@ Section Gaussian.
     unfold gauss_G. rewrite (primitive_le gauss continuity_gauss 0 T hT (gauss_integrable 0 T hT)).
     refine (Rle_rewrite_l _ (fst (RiemannInt_bounds gauss 0 T 0 1 (gauss_integrable 0 T hT)
               (fun y _ _ => Rlt_le_incl _ _ (exp_pos _)) (fun y _ _ => _)))).
-    - ring_paths.
+    - cring_paths.
     - refine (Rle_rewrite_r exp_0 (exp_le _ _ _)).
       exact (Rle_rewrite_r Ropp_0 (Ropp_le_contravar _ _ (Rle_0_sqr y))).
   Qed.
@@ -114,7 +114,7 @@ Section Gaussian.
   Lemma dist_sq_bound (g s : R) (hg : 0 ≤ g) (hs : 0 < s)
     : s * Rdist g s ≤ Rdist (g * g) (s * s).
   Proof.
-    assert (e : g * g - s * s = (g + s) * (g - s)) by ring_paths.
+    assert (e : g * g - s * s = (g + s) * (g - s)) by cring_paths.
     unfold Rdist. rewrite e.
     rewrite Rabs_mult, (Rabs_pos_eq (g + s) (Rle_trans _ _ _ (Rlt_le_incl _ _ hs)
                                                 (Rle_rewrite_r (Rplus_comm _ _) (Rle_plus_nonneg s g hg)))).
@@ -140,10 +140,10 @@ Section Gaussian.
     apply (Rmult_lt_reg_l _ _ _ hs).
     refine (Rle_lt_trans _ _ _ (dist_sq_bound _ _ (gauss_G_nonneg T T0) hs) _).
     assert (e : gauss_G T * gauss_G T = pi / 4 - gauss_B T).
-    { refine (_ @ ap (fun w => w - gauss_B T) (gauss_sum_const T)). unfold gauss_sum. ring_paths. }
+    { refine (_ @ ap (fun w => w - gauss_B T) (gauss_sum_const T)). unfold gauss_sum. cring_paths. }
     destruct (gauss_B_bounds T) as [b0 b1].
     unfold Rdist. rewrite e, gauss_half_sq.
-    assert (e' : pi / 4 - gauss_B T - pi / 4 = - gauss_B T) by ring_paths.
+    assert (e' : pi / 4 - gauss_B T - pi / 4 = - gauss_B T) by cring_paths.
     rewrite e'.
     rewrite Rabs_Ropp, (Rabs_pos_eq _ b0).
     exact (Rle_lt_trans _ _ _ b1 (exp_sqr_small _ T hd hT)).
@@ -172,13 +172,13 @@ Section Gaussian.
                   (fun s _ _ => derivable_pt_lim_opp _ s _ (derivable_pt_lim_id s)) q) as e1.
     pose (q2 := Riemann_integrable_scal (neg 1) gauss 0 (- A) (gauss_integrable 0 (- A) hA')).
     assert (ev : forall x, gauss (- x) * neg 1 = neg 1 * gauss x).
-    { intro x. unfold gauss. refine (ap (fun w => exp w * _) _ @ Rmult_comm _ _). ring_paths. }
+    { intro x. unfold gauss. refine (ap (fun w => exp w * _) _ @ Rmult_comm _ _). cring_paths. }
     rewrite (RiemannInt_ext _ _ 0 (- A) q q2 ev) in e1.
     rewrite (RiemannInt_scal _ _ 0 (- A) (gauss_integrable 0 (- A) hA') q2) in e1.
     rewrite <- (primitive_le gauss continuity_gauss 0 (- A) hA') in e1.
     rewrite (ap011 (primitive gauss continuity_gauss) (Ropp_0 : - 0 = 0) (Ropp_involutive A)) in e1.
     rewrite <- (primitive_increment gauss continuity_gauss 0 A 0 hA pr), primitive_a.
-    rewrite <- e1. unfold gauss_G. ring_paths.
+    rewrite <- e1. unfold gauss_G. cring_paths.
   Qed.
 
   Theorem improper_gauss_to : is_improper_to gauss 0 gauss_half.

@@ -21,8 +21,8 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities MinMax Abs Dist Completeness.
+From Quince.Hierarchy Require Import Operations Notations CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities MinMax Abs Dist Completeness.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences FunctionLimits Continuity IntervalCover.
 Local Open Scope hierarchy_scope.
@@ -80,7 +80,7 @@ Section Extreme.
         refine (Trunc_functor (-1) _ (continuity_pt_full f c (hc c h1 h2) _ pe)).
         intros [d [pd hd]]. exists d. refine (pd, (f c + (M - f c) / 2; (_, fun y hy => _))).
         * refine (Rlt_rewrite_l (Rhalf_mid M (f c))^ _).
-          refine (Rlt_rewrite_r _ (Rlt_plus_pos (M - (M - f c) / 2) _ pe)). ring_paths.
+          refine (Rlt_rewrite_r _ (Rlt_plus_pos (M - (M - f c) / 2) _ pe)). cring_paths.
         * exact (Rlt_le_incl _ _ (snd (Rdist_lt_bounds _ _ _ (hd y hy)))).
   Qed.
 

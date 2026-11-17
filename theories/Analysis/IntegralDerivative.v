@@ -18,8 +18,8 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Truncations.Core.
-From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs MinMax Dist.
+From Quince.Hierarchy Require Import Operations Notations CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs MinMax Dist.
 From Quince.Analysis Require Import Sequences FunctionLimits Continuity Derivatives.
 From Quince.Analysis Require Import Integral IntegralLinear IntegralContinuous.
 Local Open Scope hierarchy_scope.
@@ -30,15 +30,15 @@ Lemma bounds_to_abs (D c e k : R) : (c - e) * k ≤ D -> D ≤ (c + e) * k
   -> Rabs (D - c * k) ≤ e * k.
 Proof.
   intros h1 h2. apply Rabs_le.
-  - refine (Rle_rewrite_l (x := (c - e) * k - c * k) _ (Rplus_le_compat_r _ _ _ h1)). ring_paths.
-  - refine (Rle_rewrite_r (y := (c + e) * k - c * k) _ (Rplus_le_compat_r _ _ _ h2)). ring_paths.
+  - refine (Rle_rewrite_l (x := (c - e) * k - c * k) _ (Rplus_le_compat_r _ _ _ h1)). cring_paths.
+  - refine (Rle_rewrite_r (y := (c + e) * k - c * k) _ (Rplus_le_compat_r _ _ _ h2)). cring_paths.
 Qed.
 
 Lemma interval_dist (u v x y : R) : u ≤ y -> y ≤ v -> u ≤ x -> x ≤ v -> Rdist y x ≤ v - u.
 Proof.
   intros h1 h2 h3 h4. apply Rabs_le.
   - refine (Rle_rewrite_l (x := u + - v) _ (Rplus_le_compat _ _ _ _ h1 (Ropp_le_contravar _ _ h4))).
-    ring_paths.
+    cring_paths.
   - exact (Rplus_le_compat _ _ _ _ h2 (Ropp_le_contravar _ _ h3)).
 Qed.
 
@@ -72,23 +72,23 @@ Proof.
   assert (rx : x < x + r) by exact (Rlt_plus_pos x r hr).
   destruct (Rle_lt_dec 0 k) as [k0 | k0].
   - destruct (hF x (x + k) xr (Rle_plus_nonneg _ _ k0) (Rplus_lt_compat_l x k r kr1)) as [pr p].
-    assert (q : x + k - x = Rabs k) by (rewrite (Rabs_pos_eq k k0); ring_paths).
+    assert (q : x + k - x = Rabs k) by (rewrite (Rabs_pos_eq k k0); cring_paths).
     pose proof (integral_near_const f x (x + k) (f x) e pr (fun y h1 h2 => hd y
                   (Rle_lt_trans _ _ _ (interval_dist _ _ x y h1 h2 (Rle_refl x) (Rle_plus_nonneg _ _ k0))
                      (Rlt_rewrite_l q^ kd)))) as h.
     rewrite q in h. rewrite p. refine (Rle_rewrite_l (ap Rabs _) h).
-    rewrite <- q. ring_paths.
+    rewrite <- q. cring_paths.
   - pose proof (Rlt_le_incl _ _ k0) as k0'.
     assert (xk : x + k ≤ x).
     { refine (Rle_rewrite_r (Rplus_0_r x) (Rplus_le_compat_l x _ _ k0')). }
     destruct (hF (x + k) x (Rplus_lt_compat_l x _ _ kr2) xk rx) as [pr p].
-    assert (q : x - (x + k) = Rabs k) by (rewrite (Rabs_left k k0); ring_paths).
+    assert (q : x - (x + k) = Rabs k) by (rewrite (Rabs_left k k0); cring_paths).
     pose proof (integral_near_const f (x + k) x (f x) e pr (fun y h1 h2 => hd y
                   (Rle_lt_trans _ _ _ (interval_dist _ _ x y h1 h2 xk (Rle_refl x))
                      (Rlt_rewrite_l q^ kd)))) as h.
     rewrite q in h.
     assert (r' : F (x + k) - F x - f x * k = - (RiemannInt f (x + k) x pr - f x * Rabs k)).
-    { rewrite <- q, <- p. ring_paths. }
+    { rewrite <- q, <- p. cring_paths. }
     rewrite r', Rabs_Ropp. exact h.
 Qed.
 
@@ -113,5 +113,5 @@ Example increments_integral_const (c x : R)
   : increments_integral (fun y => c * y) (fun _ => c) x 1.
 Proof.
   intros u v _ uv _. exists (Riemann_integrable_const c u v uv).
-  refine (_ @ (RiemannInt_const c u v _)^). ring_paths.
+  refine (_ @ (RiemannInt_const c u v _)^). cring_paths.
 Qed.

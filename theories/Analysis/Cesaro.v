@@ -12,7 +12,7 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders RangeSum.
+From Quince.Hierarchy Require Import Operations Notations Orders RangeSum CRingTactic.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Archimedean
   Dist.
 From Quince.Numbers Require Import Linarith.
@@ -62,7 +62,7 @@ Proof.
   assert (pq : 0 < q) by exact (Rinv_pos _ pn).
   assert (f1 : X * q ≤ (A + INR d * e') * q)
     by (refine (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ pq) _); linarith).
-  assert (eqn : (A + INR d * e') * q = A * q + e' * (INR d * q)) by ring_paths.
+  assert (eqn : (A + INR d * e') * q = A * q + e' * (INR d * q)) by cring_paths.
   assert (f2 : INR d * q ≤ 1).
   { assert (one : INR (S n) * q = 1) by (unfold q; field_paths; exact (Rlt_Req_neq' _ pn)).
     rewrite <- one. exact (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ pq) rd). }
@@ -80,6 +80,6 @@ Proof.
   assert (f6 : 0 < e' * / (A + 1)) by exact (Rmult_lt_0_compat _ _ e2 (Rinv_pos _ pA1)).
   assert (ee : eps = e' + e') by (unfold e'; field_paths; exact (Rlt_Req_neq' _ two)).
   rewrite eqn in f1. rewrite f5 in f4.
-  assert (z : e' * 1 = e') by ring_paths. rewrite z in f3.
+  assert (z : e' * 1 = e') by cring_paths. rewrite z in f3.
   rewrite ee. linarith.
 Qed.

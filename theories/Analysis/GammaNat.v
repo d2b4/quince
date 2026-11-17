@@ -26,7 +26,7 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations Orders.
+From Quince.Hierarchy Require Import Operations Notations Orders CRingTactic.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Dist Pow.
 From Quince.Analysis Require Import Exp ExpDerivative Continuity Derivatives ChainRule Sequences
   Integral IntegralLinear IntegralContinuous IntegrationRules ExtremeValue Improper ImproperExp
@@ -65,7 +65,7 @@ Lemma derivable_pt_lim_neg_exp_decay (x : R)
 Proof.
   refine (transport (derivable_pt_lim _ x) _
             (derivable_pt_lim_opp _ x _ (derivable_pt_lim_exp_decay 1 x))).
-  ring_paths.
+  cring_paths.
 Qed.
 
 Section Gamma.
@@ -98,10 +98,10 @@ Section Gamma.
     pose proof (Riemann_integrable_scal (- INR (S n)) _ 0 b pr') as q.
     assert (et : forall t, INR (S n) * pow t n * - exp_decay 1 t
                            = - INR (S n) * gamma_integrand n t).
-    { intro t. unfold gamma_integrand. ring_paths. }
+    { intro t. unfold gamma_integrand. cring_paths. }
     refine (RiemannInt_P_indep _ _ _ pr p1 @ e @ _).
     rewrite (RiemannInt_ext _ _ 0 b p2 q et).
-    rewrite (RiemannInt_scal _ _ 0 b pr' q), (pow_S 0 n). unfold gamma_integrand. ring_paths.
+    rewrite (RiemannInt_scal _ _ 0 b pr' q), (pow_S 0 n). unfold gamma_integrand. cring_paths.
   Qed.
 
   (** * 3. The integral at the integers *)

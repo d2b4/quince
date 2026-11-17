@@ -24,8 +24,8 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
+From Quince.Hierarchy Require Import Operations Notations CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities.
 From Quince.Analysis Require Import Exp ExpDerivative Continuity Derivatives ExtremeValue MeanValue.
 From Quince.Analysis Require Import DarbouxSums Integral IntegralContinuous IncrementBound.
 Local Open Scope hierarchy_scope.
@@ -38,10 +38,10 @@ Section FTC.
     : (forall x, a ≤ x -> x ≤ b -> derivable_pt_lim F x (f x)) -> s ≤ F b - F a.
   Proof.
     induction h as [a | a c b m s ac hm h IH]; intro hF.
-    - right. ring_paths.
+    - right. cring_paths.
     - pose proof (lower_sum_le _ _ _ _ h) as cb.
       refine (Rle_rewrite_r (x := m * (c - a) + s) (y := (F c - F a) + (F b - F c)) _ _);
-        [ring_paths |].
+        [cring_paths |].
       refine (Rplus_le_compat _ _ _ _ _ (IH (fun x h1 h2 => hF x (Rle_trans _ _ _ ac h1) h2))).
       exact (increment_ge_const F f a c m ac (fun x h1 h2 => hF x h1 (Rle_trans _ _ _ h2 cb)) hm).
   Qed.
@@ -50,9 +50,9 @@ Section FTC.
     : (forall x, a ≤ x -> x ≤ b -> derivable_pt_lim F x (f x)) -> F b - F a ≤ S.
   Proof.
     induction h as [a | a c b M S ac hM h IH]; intro hF.
-    - right. ring_paths.
+    - right. cring_paths.
     - pose proof (upper_sum_le _ _ _ _ h) as cb.
-      refine (Rle_rewrite_l (x := (F c - F a) + (F b - F c)) _ _); [ring_paths |].
+      refine (Rle_rewrite_l (x := (F c - F a) + (F b - F c)) _ _); [cring_paths |].
       refine (Rplus_le_compat _ _ _ _ _ (IH (fun x h1 h2 => hF x (Rle_trans _ _ _ ac h1) h2))).
       exact (increment_le_const F f a c M ac (fun x h1 h2 => hF x h1 (Rle_trans _ _ _ h2 cb)) hM).
   Qed.

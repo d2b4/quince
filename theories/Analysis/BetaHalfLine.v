@@ -28,7 +28,7 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations Orders.
+From Quince.Hierarchy Require Import Operations Notations Orders CRingTactic.
 From Quince.Hierarchy Require DecField.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities MinMax Archimedean.
 From Quince.Analysis Require Import Exp Ln Rpower Continuity Derivatives Reciprocal
@@ -45,7 +45,7 @@ Definition beta_line (p q y : R) : R := Rpower y (p - 1) * Rpower (1 + y) (- (p 
 Example beta_line_one (p q : R) : beta_line p q 1 = Rpower 2 (- (p + q)).
 Proof.
   unfold beta_line. rewrite (Rpower_base_1 (p - 1)).
-  refine (Rmult_1_l _ @ ap (fun z => Rpower z _) _). ring_paths.
+  refine (Rmult_1_l _ @ ap (fun z => Rpower z _) _). cring_paths.
 Qed.
 
 Lemma continuity_beta_line (p q y : R) (hy : 0 < y) : continuity_pt (beta_line p q) y.
@@ -94,7 +94,7 @@ Proof.
   unfold beta_integrand, beta_line. rewrite e1, e2.
   rewrite (Rpower_mult_base y (/ (1 + y)) (p - 1) hy (Rinv_pos _ hu)).
   rewrite !(Rpower_inv_base (1 + y) _ hu), <- !Rpower_neg, <- (Rpower_neg_one (1 + y) hu).
-  unfold Rpower. rewrite <- !exp_plus. apply ap. ring_paths.
+  unfold Rpower. rewrite <- !exp_plus. apply ap. cring_paths.
 Qed.
 
 (** [y = 1 / u] carries [beta_line q p] to [beta_line p q]. *)
@@ -108,9 +108,9 @@ Proof.
   { field_paths. exact (Rlt_Req_neq' _ hy). }
   unfold beta_line. rewrite e1, (Rpower_mult_base (1 + y) (/ y) _ hu (Rinv_pos _ hy)).
   transitivity (Rpower (/ y) (q - 1) * (Rpower (1 + y) (- (q + p)) * Rpower (/ y) (- (q + p)))
-                * (- (- 1 / (y * y)))); [| ring_paths].
+                * (- (- 1 / (y * y)))); [| cring_paths].
   rewrite e2, !(Rpower_inv_base y _ hy), <- !Rpower_neg, <- (Rpower_neg_one y hy).
-  unfold Rpower. rewrite <- !exp_plus. apply ap. ring_paths.
+  unfold Rpower. rewrite <- !exp_plus. apply ap. cring_paths.
 Qed.
 
 (** * 2. The piece at 0 *)
@@ -201,7 +201,7 @@ Proof.
   { intros t h1 h2. exact (Rle_rewrite_r DecField.decfield_inv_one (Rinv_le_contravar 1 t h01 h1)). }
   assert (hh : forall t, 1 ≤ t -> t ≤ b
                  -> - beta_line p q t = beta_line q p (/ t) * (- 1 / (t * t))).
-  { intros t h1 h2. rewrite (beta_line_inv p q t ltac:(linarith)). ring_paths. }
+  { intros t h1 h2. rewrite (beta_line_inv p q t ltac:(linarith)). cring_paths. }
   pose proof (RiemannInt_subst_on_rev (beta_line q p) (fun y => / y) (fun y => - 1 / (y * y))
                 (fun y => - beta_line p q y) 1 b (/ b) 1 hib
                 (fun t h1 h2 => continuity_beta_line q p t (Rlt_le_trans _ _ _ (Rinv_pos _ hb0) h1))

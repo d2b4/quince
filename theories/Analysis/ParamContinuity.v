@@ -23,7 +23,7 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations.
+From Quince.Hierarchy Require Import Operations Notations CRingTactic.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Dist.
 From Quince.Analysis Require Import Sequences FunctionLimits Continuity UniformContinuity
   IntermediateValue Integral IntegralLinear ParamCover.
@@ -136,7 +136,7 @@ Section Param.
     destruct (RiemannInt_bounds p a b (- M) M pr
                 (fun y h1 h2 => Rle_trans _ _ _ (Ropp_le_contravar _ _ (hM y h1 h2)) (Rabs_opp_le _))
                 (fun y h1 h2 => Rle_trans _ _ _ (Rle_abs _) (hM y h1 h2))) as [l u].
-    apply Rabs_le; [| exact u]. refine (Rle_rewrite_l _ l). ring_paths.
+    apply Rabs_le; [| exact u]. refine (Rle_rewrite_l _ l). cring_paths.
   Qed.
 
   Lemma Rlength_pos (c d : R) (cd : c ≤ d) : 0 < d - c + 1.

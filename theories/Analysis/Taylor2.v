@@ -27,7 +27,7 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import FinSets Operations Notations Orders
-  OrderedSquares.
+  OrderedSquares CRingTactic.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle MinMax.
 From Quince.Combinatorics Require Import ListSum FiniteSumRing.
 From Quince.Algebra Require Import Module FreeModule Matrix MatrixRing.
@@ -60,8 +60,8 @@ Section Taylor2.
     assert (e : sum_fin n (fun l => A i l * h l) - sum_fin n (fun l => B i l * h l)
                 = sum_fin n (fun l => (A i - B i) l * h l)).
     { rewrite sum_fin_minus. apply sum_fin_ext; intro l.
-      change (A i l * h l - B i l * h l = (A i l - B i l) * h l). ring_paths. }
-    rewrite <- e. ring_paths.
+      change (A i l * h l - B i l * h l = (A i l - B i l) * h l). cring_paths. }
+    rewrite <- e. cring_paths.
   Qed.
 
   Lemma quad_form_bound {n : nat} (M : matrix (R := R) n n) (h : fvec n) (e : R) (pe : 0 ≤ e)
@@ -75,7 +75,7 @@ Section Taylor2.
     pose proof (Rmult_le_compat_r _ _ _ pN hM) as k1.
     pose proof (Rmult_le_compat_l _ _ _ pN (Rle_trans _ _ _ mb k1)) as k2.
     apply abs_le_of_sq_le. { exact (Rmult_le_pos _ _ pe pN). }
-    refine (Rle_rewrite_r _ (Rle_trans _ _ _ cs k2)). ring_paths.
+    refine (Rle_rewrite_r _ (Rle_trans _ _ _ cs k2)). cring_paths.
   Qed.
 
   (** * 2. Along a line *)
@@ -91,7 +91,7 @@ Section Taylor2.
     assert (r1 : Rabs 1 = 1) by exact (Rabs_pos_eq _ (Rlt_le_incl _ _ Rlt_0_1)).
     assert (l0 : line_point x h 0 = x) by exact (add_scalar_zero x h).
     assert (l1 : line_point x h 1 = x + h).
-    { apply path_forall; intro k. change (x k + 1 * h k = x k + h k). ring_paths. }
+    { apply path_forall; intro k. change (x k + 1 * h k = x k + h k). cring_paths. }
     assert (z1 : Rabs 0 ≤ 1).
     { rewrite (Rabs_pos_eq 0 (Rle_refl 0)). exact (Rlt_le_incl _ _ Rlt_0_1). }
     pose proof (Rle_trans _ _ _ (Rabs_pos _) (hb 0 z1)) as pη.
@@ -158,7 +158,7 @@ Section Taylor2.
     { intros t ht. rewrite dot_scalar_l, dot_scalar_r.
       pose proof (sq_le_of_abs_le _ _ ht) as q. rewrite Rmult_1_r in q.
       pose proof (Rmult_le_compat_r _ _ _ (dot_self_nonneg h) q) as q'. rewrite Rmult_1_l in q'.
-      refine (Rle_lt_trans _ _ _ (Rle_rewrite_l _ q') hh). ring_paths. }
+      refine (Rle_lt_trans _ _ _ (Rle_rewrite_l _ q') hh). cring_paths. }
     assert (nr : forall t, Rabs t ≤ 1 -> dot (scalar t h) (scalar t h) < r)
       by exact (fun t ht => Rlt_le_trans _ _ _ (near t ht) (Rmin_l r d0)).
     assert (nd : forall t, Rabs t ≤ 1 -> dot (scalar t h) (scalar t h) < d0)
@@ -176,7 +176,7 @@ Section Taylor2.
     rewrite quad_form_minus. refine (quad_form_bound _ h eps (Rlt_le_incl _ _ pe) _).
     assert (ci : forall i, dot (H (line_point x h t) i - H x i) (H (line_point x h t) i - H x i)
                            ≤ e' * (1 * 1)).
-    { intro i. refine (Rle_rewrite_r _ (Rlt_le_incl _ _ (hd0 i _ (nd t ht)))). ring_paths. }
+    { intro i. refine (Rle_rewrite_r _ (Rlt_le_incl _ _ (hd0 i _ (nd t ht)))). cring_paths. }
     pose proof (sum_fin_le n _ _ ci) as s.
     rewrite <- (sum_fin_mult_l e' n (fun _ => 1 * 1)) in s.
     exact (Rle_trans _ _ _ s k1).

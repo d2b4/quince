@@ -28,7 +28,7 @@
 
 From HoTT Require Import Basics Types Truncations.Core.
 From Quince.Hierarchy Require Import FinSets Operations Notations Orders
-  OrderedSquares.
+  OrderedSquares CRingTactic.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Dist MinMax.
 From Quince.Algebra Require Import Module ModuleHom FreeModule Matrix MatrixRing.
 From Quince.LinearAlgebra Require Import DotProduct EuclideanNorm.
@@ -85,7 +85,7 @@ Section Directional.
   Context `{Funext}.
 
   Lemma add_scalar_zero {n : nat} (x v : fvec (R := R) n) : x + scalar 0 v = x.
-  Proof. apply path_forall; intro i. change (x i + 0 * v i = x i). ring_paths. Qed.
+  Proof. apply path_forall; intro i. change (x i + 0 * v i = x i). cring_paths. Qed.
 
   Theorem deriv_directional {n m : nat} (f : fvec (R := R) n -> fvec (R := R) m) (x : fvec n)
     (L : fvec n -> fvec m) (hf : HasDerivativeAt f x L) (v : fvec n) (i : Fin m)
@@ -109,7 +109,7 @@ Section Directional.
       pose proof (Rmult_lt_compat_r _ _ _ pV1 tt1) as q.
       assert (q1 : d / (V + 1) * (V + 1) = d).
       { field_paths. exact (Rlt_Req_neq' _ pV1). }
-      assert (q2 : t * t * (V + 1) = t * (t * V) + t * t) by ring_paths.
+      assert (q2 : t * t * (V + 1) = t * (t * V) + t * t) by cring_paths.
       rewrite q1, q2 in q. pose proof (Rle_0_sqr t). linarith. }
     pose proof (hd h hh) as b.
     set (r := remainder f x L h) in b.
@@ -126,7 +126,7 @@ Section Directional.
     pose proof (coord_sq_le r i) as ci.
     assert (dh : dot h h = t * t * V).
     { unfold h. rewrite dot_scalar_l, dot_scalar_r. change (t * (t * V) = t * t * V).
-      ring_paths. }
+      cring_paths. }
     rewrite dh in b.
     pose proof (Rsqr_pos t nt) as pt.
     assert (sq : (r i / t) * (r i / t) ≤ (eta / 2) * (eta / 2)).

@@ -16,7 +16,7 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core.
-From Quince.Hierarchy Require Import FinSets Operations Notations Orders.
+From Quince.Hierarchy Require Import FinSets Operations Notations Orders CRingTactic.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities MinMax.
 From Quince.Numbers Require Import Linarith.
 From Quince.Combinatorics Require Import ListSum.
@@ -40,7 +40,7 @@ Section ContinuityVec.
     intros cF.
     assert (e0 : F x = G x).
     { assert (z : x + 0 = x)
-        by (apply path_forall; intro i; change (x i + 0 = x i :> R); ring_paths).
+        by (apply path_forall; intro i; change (x i + 0 = x i :> R); cring_paths).
       rewrite <- z. apply h. rewrite (dot_zero_l 0). exact pr. }
     intros eps pe. pose proof (cF eps pe) as hd. strip_truncations.
     destruct hd as [d [pd hd]].
@@ -57,7 +57,7 @@ Section ContinuityVec.
   Proof.
     intros eps pe. apply tr; exists 1; split; [exact Rlt_0_1|]. intros h _.
     assert (e : c - c = 0)
-      by (apply path_forall; intro i; change (c i - c i = 0 :> R); ring_paths).
+      by (apply path_forall; intro i; change (c i - c i = 0 :> R); cring_paths).
     rewrite e, (dot_zero_l 0). exact pe.
   Qed.
 
@@ -79,14 +79,14 @@ Section ContinuityVec.
     { apply path_forall; intro i.
       change (F (x + h) i + G (x + h) i - (F x i + G x i)
               = (F (x + h) i - F x i) + (G (x + h) i - G x i) :> R).
-      ring_paths. }
+      cring_paths. }
     rewrite e. pose proof (dot_plus_le (F (x + h) - F x) (G (x + h) - G x)) as q.
     linarith.
   Qed.
 
   (** The squared length of a vector in [R¹]. *)
   Lemma dot_fin1 (c : R) : dot (fun _ : Fin 1 => c) (fun _ => c) = c * c.
-  Proof. unfold dot. cbn. ring_paths. Qed.
+  Proof. unfold dot. cbn. cring_paths. Qed.
 
   (** A coordinate of a map continuous at [x], as a map into [R¹], is
       continuous at [x], by [vᵢ² ≤ dot v v]. *)
@@ -116,7 +116,7 @@ Section ContinuityVec.
     apply tr; exists d2; split; [exact p2|]. intros h hh.
     assert (e : F x + (F (x + h) - F x) = F (x + h)).
     { apply path_forall; intro i.
-      change (F x i + (F (x + h) i - F x i) = F (x + h) i :> R). ring_paths. }
+      change (F x i + (F (x + h) i - F x i) = F (x + h) i :> R). cring_paths. }
     pose proof (h1 _ (h2 h hh)) as q. rewrite e in q. exact q.
   Qed.
 
@@ -164,7 +164,7 @@ Section ContinuityVec.
     { apply path_forall; intro i.
       change (a (x + h) * V (x + h) i - c * V x i
               = (t * (V (x + h) i - V x i) + c * (V (x + h) i - V x i)) + t * V x i :> R).
-      unfold t. ring_paths. }
+      unfold t. cring_paths. }
     rewrite e.
     pose proof (dot_plus_le (scalar t W + scalar c W) (scalar t (V x))) as s1.
     pose proof (dot_plus_le (scalar t W) (scalar c W)) as s2.
@@ -181,11 +181,11 @@ Section ContinuityVec.
       by (apply Rmult_le_compat_l; linarith).
     rewrite cancel in u4 by exact pV.
     pose proof (Rmult_le_pos _ _ pc pdW) as u6.
-    assert (r1 : t * (t * dW) = t * t * dW) by ring_paths.
-    assert (r2 : c * (c * dW) = c * c * dW) by ring_paths.
-    assert (r3 : t * (t * dV) = t * t * dV) by ring_paths.
-    assert (r4 : (c * c + 1) * dW = c * c * dW + dW) by ring_paths.
-    assert (r5 : (dV + 1) * (t * t) = t * t * dV + t * t) by ring_paths.
+    assert (r1 : t * (t * dW) = t * t * dW) by cring_paths.
+    assert (r2 : c * (c * dW) = c * c * dW) by cring_paths.
+    assert (r3 : t * (t * dV) = t * t * dV) by cring_paths.
+    assert (r4 : (c * c + 1) * dW = c * c * dW + dW) by cring_paths.
+    assert (r5 : (dV + 1) * (t * t) = t * t * dV + t * t) by cring_paths.
     rewrite r1, r2 in s2. rewrite r3 in s1. rewrite r4 in u2. rewrite r5 in u4.
     linarith.
   Qed.

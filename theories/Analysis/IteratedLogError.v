@@ -25,7 +25,7 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders DecField.
+From Quince.Hierarchy Require Import Operations Notations Orders DecField CRingTactic.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Archimedean.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import IteratedLog IteratedLogStep.
@@ -46,7 +46,7 @@ Proof.
   assert (x0 : 0 < x) by linarith.
   destruct k as [|k].
   - change (/ 1 - ((x + 1) - x) ≤ 0 / (x * x)). rewrite decfield_inv_one.
-    apply Rle_of_eq. ring_paths.
+    apply Rle_of_eq. cring_paths.
   - assert (hk' : (k <= M)%nat) by exact (leq_pred' hk).
     pose proof (iter_ln_prod_step M x hx (S k) hk) as d.
     pose proof (iter_ln_prod_ge_1 (S k) x (fun r hr => hx r (leq_trans (leq_pred' hr) hk'))) as P1.

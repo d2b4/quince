@@ -26,7 +26,7 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations OrderedSquares.
+From Quince.Hierarchy Require Import Operations Notations OrderedSquares CRingTactic.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Continuity Derivatives Integral IntegralLinear Primitive
@@ -38,7 +38,7 @@ Local Open Scope hierarchy_scope.
 Definition tan (x : R) : R := sin x / cos x.
 
 Example tan_0 : tan 0 = 0.
-Proof. unfold tan. rewrite sin_0, cos_0. ring_paths. Qed.
+Proof. unfold tan. rewrite sin_0, cos_0. cring_paths. Qed.
 
 Section Tan.
 
@@ -70,7 +70,7 @@ Section Tan.
     pose proof (squeeze_integrable _ a b _ sq') as p.
     refine ((RiemannInt_substitution atan_density continuity_atan_density tan _ a b
                (fun t h1 h2 => derivable_pt_lim_tan t (hc t h1 h2)) p)^ @ _).
-    refine (RiemannInt_squeeze _ a b _ p sq' @ _). ring_paths.
+    refine (RiemannInt_squeeze _ a b _ p sq' @ _). cring_paths.
   Qed.
 
   (** * 3. The zero of [cos] is [π / 2] *)
@@ -82,7 +82,7 @@ Section Tan.
   Proof.
     rewrite (snd (sin_cos_plus h h)) in e.
     assert (e2 : cos h * cos h = sin h * sin h).
-    { refine (_ @ ap (fun w => w + sin h * sin h) e @ _); ring_paths. }
+    { refine (_ @ ap (fun w => w + sin h * sin h) e @ _); cring_paths. }
     pose proof (square_inj_nonneg _ _ (Rlt_le_incl _ _ hc) (Rlt_le_incl _ _ hs) e2) as e3.
     unfold tan. rewrite e3. field_paths. exact (Rlt_Req_neq' _ hs).
   Qed.
@@ -137,7 +137,7 @@ Section Tan.
     destruct pi_half_bounds as [p q].
     pose proof (sin_pos_02 _ p (Rlt_le_incl _ _ q)) as s.
     refine (square_inj_nonneg _ _ (Rlt_le_incl _ _ s) (Rlt_le_incl _ _ Rlt_0_1) _).
-    refine (_ @ e @ _); ring_paths.
+    refine (_ @ e @ _); cring_paths.
   Qed.
 
   Lemma pi_half_double : pi / 2 + pi / 2 = pi.
@@ -145,12 +145,12 @@ Section Tan.
 
   Theorem cos_pi : cos pi = - (1 : R).
   Proof.
-    rewrite <- pi_half_double, (snd (sin_cos_plus _ _)), cos_pi_half, sin_pi_half. ring_paths.
+    rewrite <- pi_half_double, (snd (sin_cos_plus _ _)), cos_pi_half, sin_pi_half. cring_paths.
   Qed.
 
   Theorem sin_pi : sin pi = 0.
   Proof.
-    rewrite <- pi_half_double, (fst (sin_cos_plus _ _)), cos_pi_half, sin_pi_half. ring_paths.
+    rewrite <- pi_half_double, (fst (sin_cos_plus _ _)), cos_pi_half, sin_pi_half. cring_paths.
   Qed.
 
   (** * 4. The quarter turn *)
@@ -177,7 +177,7 @@ Section Tan.
     destruct (sin_cos_pos _ p' q') as [s c].
     refine (tan_half_of_cos_double _ c s _).
     assert (e2 : pi / 4 + pi / 4 = pi / 2)
-      by (refine (ap (fun w => w + pi / 4) d^ @ _); ring_paths).
+      by (refine (ap (fun w => w + pi / 4) d^ @ _); cring_paths).
     rewrite e2. exact cos_pi_half.
   Qed.
 

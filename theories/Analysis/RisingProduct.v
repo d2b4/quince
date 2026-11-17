@@ -21,7 +21,7 @@
 
 From HoTT Require Import Basics.
 From HoTT.Spaces.Nat Require Import Core.
-From Quince.Hierarchy Require Import Notations.
+From Quince.Hierarchy Require Import Notations CRingTactic.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
 From Quince.Numbers Require Import Linarith.
 
@@ -39,7 +39,7 @@ Fixpoint rising (x : R) (n : nat) : R :=
 
 (** [1 · 2 = 2]. *)
 Example rising_example : rising 1 2 = 1 + 1.
-Proof. cbn. ring_paths. Qed.
+Proof. cbn. cring_paths. Qed.
 
 Lemma rising_pos (x : R) (hx : 0 < x) (n : nat) : 0 < rising x n.
 Proof.
@@ -51,9 +51,9 @@ Qed.
 Lemma rising_shift (x : R) (n : nat) : rising x (S n) = x * rising (x + 1) n.
 Proof.
   induction n as [| k IH].
-  - cbn. ring_paths.
+  - cbn. cring_paths.
   - change (rising x (S k) * (x + INR (S k)) = x * (rising (x + 1) k * (x + 1 + INR k))).
-    rewrite IH. cbn [INR]. ring_paths.
+    rewrite IH. cbn [INR]. cring_paths.
 Qed.
 
 (** * 2. Regular points *)
@@ -73,7 +73,7 @@ Example gamma_regular_example : gamma_regular (- / 2).
 Proof.
   intros k e. pose proof (INR_nonneg k).
   assert (h : 0 < / 2) by exact (Rinv_pos _ Rlt_0_2).
-  assert (e' : INR k = / 2) by (refine (_ @ ap (fun t => - t) e^ @ _); ring_paths).
+  assert (e' : INR k = / 2) by (refine (_ @ ap (fun t => - t) e^ @ _); cring_paths).
   assert (e2 : / 2 + / 2 = 1) by (field_paths; exact (Rlt_Req_neq' _ Rlt_0_2)).
   destruct k as [| k].
   - cbn in e'. rewrite <- e' in h. exact (Rlt_irrefl 0 h).
@@ -82,12 +82,12 @@ Proof.
 Qed.
 
 Lemma gamma_regular_neq (x : R) (h : gamma_regular x) (k : nat) : x + INR k <> 0.
-Proof. intro e. apply (h k). refine (_ @ ap (fun t => t - INR k) e @ _); ring_paths. Qed.
+Proof. intro e. apply (h k). refine (_ @ ap (fun t => t - INR k) e @ _); cring_paths. Qed.
 
 Lemma gamma_regular_succ (x : R) (h : gamma_regular x) : gamma_regular (x + 1).
 Proof.
   intros k e. apply (h (S k)). cbn [INR].
-  refine (_ @ ap (fun t => t - 1) e @ _); ring_paths.
+  refine (_ @ ap (fun t => t - 1) e @ _); cring_paths.
 Qed.
 
 Lemma rising_neq (x : R) (h : gamma_regular x) (n : nat) : rising x n <> 0.
@@ -95,7 +95,7 @@ Proof.
   induction n as [| k IH]; cbn [rising].
   - exact (Rlt_neq _ Rlt_0_1).
   - intro e. assert (p : rising x k * (x + INR k) / (x + INR k) = 0)
-      by (rewrite e; ring_paths).
+      by (rewrite e; cring_paths).
     assert (q : rising x k * (x + INR k) / (x + INR k) = rising x k)
       by (field_paths; exact (neq_not_Req _ _ (gamma_regular_neq x h k))).
     exact (IH (q^ @ p)).
@@ -113,12 +113,12 @@ Proof.
   assert (hP : forall k, P (x + INR k)).
   { intro k. induction k as [| k IHk].
     - cbn [INR]. rewrite Rplus_0_r. exact h.
-    - assert (e : x + INR k + 1 = x + INR (S k)) by (cbn [INR]; ring_paths).
+    - assert (e : x + INR k + 1 = x + INR (S k)) by (cbn [INR]; cring_paths).
       exact (transport P e (Psucc _ IHk)). }
   induction n as [| k IH].
-  - cbn [rising INR]. rewrite Rplus_0_r. ring_paths.
-  - assert (e : x + INR (S k) = (x + INR k) + 1) by (cbn [INR]; ring_paths).
-    rewrite e, (frec _ (hP k)), IH. cbn [rising]. ring_paths.
+  - cbn [rising INR]. rewrite Rplus_0_r. cring_paths.
+  - assert (e : x + INR (S k) = (x + INR k) + 1) by (cbn [INR]; cring_paths).
+    rewrite e, (frec _ (hP k)), IH. cbn [rising]. cring_paths.
 Qed.
 
 (** A function with the recurrence at every regular point:

@@ -31,7 +31,7 @@
     docs/sources/licenses/FormalML.md. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import Operations Notations RangeSum.
+From Quince.Hierarchy Require Import Operations Notations RangeSum CRingTactic.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Pow.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Exp InfiniteProduct ProductDivergent ProductBounds.
@@ -49,8 +49,8 @@ Proof.
                   (fun k => ltac:(pose proof (h0 k); linarith)) n) as p1.
     pose proof (Rmult_le_compat_r _ _ _ (h0 n) p1) as p2.
     assert (e : prod_range (fun k => 1 - a k) n * (1 - a n)
-                = prod_range (fun k => 1 - a k) n - prod_range (fun k => 1 - a k) n * a n) by ring_paths.
-    assert (e1 : 1 * a n = a n) by ring_paths. rewrite e1 in p2. rewrite e. linarith.
+                = prod_range (fun k => 1 - a k) n - prod_range (fun k => 1 - a k) n * a n) by cring_paths.
+    assert (e1 : 1 * a n = a n) by cring_paths. rewrite e1 in p2. rewrite e. linarith.
 Qed.
 
 (** * 2. Products of [1 - yᵏ⁺¹] *)
@@ -62,19 +62,19 @@ Section Powers.
   Proof.
     refine (pow_le _ _ hy0, _). rewrite pow_S.
     pose proof (pow_le_one y k hy0 (ltac:(linarith))) as p.
-    pose proof (Rmult_le_compat_l _ _ _ hy0 p) as q. assert (e : y * 1 = y) by ring_paths. rewrite e in q. exact q.
+    pose proof (Rmult_le_compat_l _ _ _ hy0 p) as q. assert (e : y * 1 = y) by cring_paths. rewrite e in q. exact q.
   Qed.
 
   (** [Σₖ₍ₙ yᵏ⁺¹ (1 - y) = y - yⁿ⁺¹]. *)
   Lemma sum_pow_succ_closed (n : nat) : sum_range (fun k => pow y (S k)) n * (1 - y) = y - pow y (S n).
   Proof.
     induction n as [| n IH].
-    - change (0 * (1 - y) = y - pow y 1). rewrite pow_1. ring_paths.
+    - change (0 * (1 - y) = y - pow y 1). rewrite pow_1. cring_paths.
     - change ((sum_range (fun k => pow y (S k)) n + pow y (S n)) * (1 - y) = y - pow y (S (S n))).
       rewrite (pow_S y (S n)).
       assert (e : (sum_range (fun k => pow y (S k)) n + pow y (S n)) * (1 - y)
-                  = sum_range (fun k => pow y (S k)) n * (1 - y) + pow y (S n) * (1 - y)) by ring_paths.
-      rewrite e, IH. ring_paths.
+                  = sum_range (fun k => pow y (S k)) n * (1 - y) + pow y (S n) * (1 - y)) by cring_paths.
+      rewrite e, IH. cring_paths.
   Qed.
 
   Lemma sum_pow_succ_le (n : nat) : sum_range (fun k => pow y (S k)) n ≤ y / (1 - y).
@@ -84,7 +84,7 @@ Section Powers.
                 = sum_range (fun k => pow y (S k)) n * (1 - y) * / (1 - y))
       by (field_paths; exact (Rlt_Req_neq' _ q)).
     rewrite e, sum_pow_succ_closed.
-    assert (e2 : (y - pow y (S n)) * / (1 - y) = y / (1 - y) - pow y (S n) * / (1 - y)) by ring_paths.
+    assert (e2 : (y - pow y (S n)) * / (1 - y) = y / (1 - y) - pow y (S n) * / (1 - y)) by cring_paths.
     rewrite e2.
     pose proof (Rmult_le_pos _ _ (fst (pow_succ_bounds n)) (Rlt_le_incl _ _ (Rinv_pos _ q))). linarith.
   Qed.
@@ -122,7 +122,7 @@ Qed.
 Example prod_pow_two_half : prod_range (fun k => 1 - pow (/ 2) (S k)) 2 = (1 - / 2) * (1 - / 2 * / 2).
 Proof.
   change (1 * (1 - pow (/ 2) 1) * (1 - pow (/ 2) 2) = (1 - / 2) * (1 - / 2 * / 2)).
-  rewrite !pow_S, pow_0. ring_paths.
+  rewrite !pow_S, pow_0. cring_paths.
 Qed.
 
 (** * 3. Exponential bounds *)
@@ -139,10 +139,10 @@ Proof.
   assert (h1 : forall k, pow y (S k) ≤ 1) by (intros k; pose proof (hh k); linarith).
   split.
   - assert (e : forall m, sum_range (fun k => - (2 * pow y (S k))) m = - (2 * sum_range (fun k => pow y (S k)) m)).
-    { intros m. induction m as [| m IH]; [change (0 = - (2 * 0)); ring_paths |].
+    { intros m. induction m as [| m IH]; [change (0 = - (2 * 0)); cring_paths |].
       change (sum_range (fun k => - (2 * pow y (S k))) m + - (2 * pow y (S m))
               = - (2 * (sum_range (fun k => pow y (S k)) m + pow y (S m)))).
-      rewrite IH. ring_paths. }
+      rewrite IH. cring_paths. }
     rewrite <- e, exp_sum_range.
     refine (prod_range_le _ _ (fun k => Rlt_le_incl _ _ (exp_pos _)) _ n). intros k.
     exact (exp_neg_two_le _ (h0 k) (hh k)).

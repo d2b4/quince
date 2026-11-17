@@ -20,7 +20,7 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations.
+From Quince.Hierarchy Require Import Operations Notations CRingTactic.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Dist.
 From Quince.Analysis Require Import Sequences ExtremeValue UniformContinuity DarbouxSums Integral.
 From Quince.Numbers Require Import Linarith.
@@ -33,8 +33,8 @@ Lemma piece_dist (a h y : R) : 0 ≤ h -> a ≤ y -> y ≤ a + h -> Rdist y a �
 Proof.
   intros hh h1 h2. apply Rabs_le.
   - refine (Rle_trans _ 0 _ (Ropp_le_0 _ hh) _).
-    refine (Rle_rewrite_l (x := a - a) _ (Rplus_le_compat_r _ _ _ h1)). ring_paths.
-  - refine (Rle_rewrite_r (y := a + h - a) _ (Rplus_le_compat_r _ _ _ h2)). ring_paths.
+    refine (Rle_rewrite_l (x := a - a) _ (Rplus_le_compat_r _ _ _ h1)). cring_paths.
+  - refine (Rle_rewrite_r (y := a + h - a) _ (Rplus_le_compat_r _ _ _ h2)). cring_paths.
 Qed.
 
 (** [n] pieces of length [h] from [a] to [b], with [f] within [e] of
@@ -47,19 +47,19 @@ Lemma equal_pieces (f : R -> R) (e h lo hi : R) (hh : 0 ≤ h)
                                  (S - s = 2 * e * (INR n * h))}}.
 Proof.
   intro n. induction n as [| n IH]; intros a b la bh p.
-  - assert (q : b = a) by (rewrite p; change (INR 0) with (0 : R); ring_paths).
+  - assert (q : b = a) by (rewrite p; change (INR 0) with (0 : R); cring_paths).
     destruct q^. exists 0, 0. refine (lower_nil a, upper_nil a, _).
-    change (INR 0) with (0 : R). ring_paths.
+    change (INR 0) with (0 : R). cring_paths.
   - change (INR (S n)) with (1 + INR n) in p.
     assert (hb : a + h ≤ b).
-    { refine (Rle_rewrite_r p^ (Rle_rewrite_r (y := a + h + INR n * h) _ _)); [ring_paths |].
+    { refine (Rle_rewrite_r p^ (Rle_rewrite_r (y := a + h + INR n * h) _ _)); [cring_paths |].
       exact (Rle_plus_nonneg _ _ (Rmult_le_pos _ _ (INR_nonneg n) hh)). }
     assert (ha : a ≤ a + h) by exact (Rle_plus_nonneg _ _ hh).
     assert (near : forall y, a ≤ y -> y ≤ a + h -> Rdist (f y) (f a) < e).
     { intros y h1 h2.
       refine (hf y a (Rle_trans _ _ _ la h1) (Rle_trans _ _ _ h2 (Rle_trans _ _ _ hb bh)) la
                 (Rle_trans _ _ _ ha (Rle_trans _ _ _ hb bh)) (piece_dist a h y hh h1 h2)). }
-    destruct (IH (a + h) b (Rle_trans _ _ _ la ha) bh ltac:(rewrite p; ring_paths))
+    destruct (IH (a + h) b (Rle_trans _ _ _ la ha) bh ltac:(rewrite p; cring_paths))
       as [s [T [[hs hT] d]]].
     exists ((f a - e) * (a + h - a) + s), ((f a + e) * (a + h - a) + T).
     refine (lower_cons a (a + h) b (f a - e) s ha
@@ -67,7 +67,7 @@ Proof.
             upper_cons a (a + h) b (f a + e) T ha
               (fun y h1 h2 => Rlt_le_incl _ _ (snd (Rdist_lt_bounds _ _ _ (near y h1 h2)))) hT, _).
     change (INR (S n)) with (1 + INR n).
-    transitivity (2 * e * h + (T - s)); [ring_paths |]. rewrite d. ring_paths.
+    transitivity (2 * e * h + (T - s)); [cring_paths |]. rewrite d. cring_paths.
 Qed.
 
 (** * 2. Continuous functions are integrable *)
@@ -94,7 +94,7 @@ Proof.
   intros he hL. pose proof Rlt_0_2 as H2.
   pose proof (two_L_plus_1_pos L hL) as hK.
   pose proof (Rdiv_pos _ _ he hK) as he'. refine (he', _).
-  refine (Rlt_rewrite_l (x := eps / (2 * L + 1) * (2 * L)) _ _); [ring_paths |].
+  refine (Rlt_rewrite_l (x := eps / (2 * L + 1) * (2 * L)) _ _); [cring_paths |].
   refine (Rlt_rewrite_r (y := eps / (2 * L + 1) * (2 * L + 1)) _ _); [field_lra |].
   exact (Rmult_lt_compat_l _ _ _ he' (Rlt_plus_pos _ _ Rlt_0_1)).
 Qed.
@@ -108,7 +108,7 @@ Section Continuous.
   Proof.
     intros eps he.
     assert (hL : 0 ≤ b - a).
-    { refine (Rle_rewrite_l (x := a - a) _ (Rplus_le_compat_r _ _ _ hab)). ring_paths. }
+    { refine (Rle_rewrite_l (x := a - a) _ (Rplus_le_compat_r _ _ _ hab)). cring_paths. }
     destruct (eps_split eps (b - a) he hL) as [he' hlt].
     pose proof (two_L_plus_1_pos _ hL) as hK.
     refine (Trunc_rec _ (Heine_cor2 f a b hc _ he')). intros [d [hd hmod]].
@@ -130,5 +130,5 @@ Proof.
   refine (equal_pieces (fun _ => c) 1 0 0 0 (Rle_refl 0) (fun y z _ _ _ _ _ => _)
             0 0 0 (Rle_refl 0) (Rle_refl 0) _).
   - exact (Rlt_rewrite_l (Rdist_eq c)^ Rlt_0_1).
-  - change (INR 0) with (0 : R). ring_paths.
+  - change (INR 0) with (0 : R). cring_paths.
 Qed.

@@ -23,8 +23,8 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Ring Order Inequalities.
+From Quince.Hierarchy Require Import Operations Notations CRingTactic.
+From Quince.Reals Require Import Axioms Order Inequalities.
 From Quince.Analysis Require Import Continuity Derivatives ChainRule ExtremeValue Integral.
 From Quince.Analysis Require Import IntegralContinuous IntegralLinear Primitive FTC.
 Local Open Scope hierarchy_scope.
@@ -48,7 +48,7 @@ Section Rules.
                   (fun x h1 h2 => derivable_pt_lim_mult u v x _ _ (hu x h1 h2) (hv x h1 h2)))
       as e.
     rewrite (RiemannInt_plus _ _ a b p2 p1 p) in e.
-    refine (_ @ ap (fun w => w - RiemannInt (fun x => u' x * v x) a b p2) e). ring_paths.
+    refine (_ @ ap (fun w => w - RiemannInt (fun x => u' x * v x) a b p2) e). cring_paths.
   Qed.
 
   (** With continuous derivatives on [[a, b]]. *)
@@ -82,7 +82,7 @@ Section Rules.
                   (fun t h1 h2 => derivable_pt_lim_comp phi (primitive f hc (phi a)) t _ _
                      (hphi t h1 h2) (derivable_pt_lim_primitive f hc (phi a) (phi t))))
       as e.
-    refine (e @ _). rewrite (primitive_a f hc (phi a)). ring_paths.
+    refine (e @ _). rewrite (primitive_a f hc (phi a)). cring_paths.
   Qed.
 
   (** When [phi a ≤ phi b] the right side is the integral over

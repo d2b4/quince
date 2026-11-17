@@ -30,8 +30,8 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Truncations.Core.
-From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities MinMax Abs Dist Completeness.
+From Quince.Hierarchy Require Import Operations Notations CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities MinMax Abs Dist Completeness.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences Derivatives.
 Local Open Scope hierarchy_scope.
@@ -50,29 +50,29 @@ Proof.
   assert (err : forall k, k <> 0 -> Rabs k < d
                 -> Rabs (F (x + k) - F x - l * k) ≤ eps * Rabs k).
   { intros k nk hk.
-    assert (e0 : k - 0 = k) by ring_paths.
+    assert (e0 : k - 0 = k) by cring_paths.
     pose proof (hr k nk ltac:(unfold Rdist; rewrite e0; exact hk)) as q.
     unfold Rdist in q.
     rewrite <- (quotient_error F x l k nk).
     exact (Rmult_le_compat_r _ _ _ (Rabs_pos k) (Rlt_le_incl _ _ q)). }
   refine (d; (pd, (fun s xs sd => _, fun s sx sd => _))).
-  - assert (ks : x + (s - x) = s) by ring_paths.
+  - assert (ks : x + (s - x) = s) by cring_paths.
     assert (ka : Rabs (s - x) = s - x) by (apply Rabs_pos_eq; linarith).
     assert (nz : s - x <> 0) by (intro z; linarith).
     pose proof (err (s - x) nz ltac:(rewrite ka; exact sd)) as b.
     rewrite ks, ka in b.
     pose proof (Rle_abs (- (F s - F x - l * (s - x)))) as a.
     rewrite Rabs_Ropp in a.
-    assert (k : (l - eps) * (s - x) = l * (s - x) - eps * (s - x)) by ring_paths.
+    assert (k : (l - eps) * (s - x) = l * (s - x) - eps * (s - x)) by cring_paths.
     rewrite k. linarith.
-  - assert (ks : x + (s - x) = s) by ring_paths.
+  - assert (ks : x + (s - x) = s) by cring_paths.
     assert (ka : Rabs (s - x) = x - s)
       by (rewrite Rabs_minus_sym; apply Rabs_pos_eq; linarith).
     assert (nz : s - x <> 0) by (intro z; linarith).
     pose proof (err (s - x) nz ltac:(rewrite ka; exact sd)) as b.
     rewrite ks, ka in b.
     pose proof (Rle_abs (F s - F x - l * (s - x))) as a.
-    assert (k : (l - eps) * (x - s) = - (l * (s - x)) - eps * (x - s)) by ring_paths.
+    assert (k : (l - eps) * (x - s) = - (l * (s - x)) - eps * (x - s)) by cring_paths.
     rewrite k. linarith.
 Qed.
 
@@ -93,7 +93,7 @@ Section Induction.
   Lemma increment_start (s : R) (s0 : u ≤ s) (s1 : s ≤ u) : P s.
   Proof.
     unfold P. rewrite (Rle_antisym _ _ s1 s0).
-    assert (e : (m - eps) * (u - u) = F u - F u) by ring_paths.
+    assert (e : (m - eps) * (u - u) = F u - F u) by cring_paths.
     rewrite e. exact (Rle_refl _).
   Qed.
 
@@ -137,12 +137,12 @@ Section Induction.
       pose proof (Rlt_le_trans _ _ _ hdc (Rmin_r _ _)) as hc1.
       pose proof (increment_below_lub b hb (b - h) ltac:(linarith) ltac:(linarith)) as Ps.
       pose proof (left (b - h) ltac:(linarith) ltac:(linarith)) as inc.
-      assert (e : b - (b - h) = h) by ring_paths. rewrite e in inc.
+      assert (e : b - (b - h) = h) by cring_paths. rewrite e in inc.
       pose proof (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ h0)
                     (Rplus_le_compat_r _ _ (- eps) mb)) as q.
       unfold P in Ps |- *.
       assert (k : (m - eps) * (b - u) = (m - eps) * (b - h - u) + (m - eps) * h)
-        by ring_paths.
+        by cring_paths.
       rewrite k. linarith. }
     (** Every point up to [b + d]. *)
     assert (fwd : forall s, u ≤ s -> s < b + d -> P s).
@@ -155,7 +155,7 @@ Section Induction.
       pose proof (Rmult_le_compat_r _ _ _ sb0 (Rplus_le_compat_r _ _ (- eps) mb)) as q.
       unfold P in Pb |- *.
       assert (k : (m - eps) * (s - u) = (m - eps) * (b - u) + (m - eps) * (s - b))
-        by ring_paths.
+        by cring_paths.
       rewrite k. linarith. }
     destruct (Rle_lt_dec (b + d) c) as [far | near]; [| exact (fwd c ltac:(linarith) near)].
     apply Empty_rec.
@@ -182,11 +182,11 @@ Proof.
     pose proof (increment_ge_eps F f u c m uc hF hm (e / (c - u + 1)) pe') as h.
     cbn beta in h.
     assert (ey : e / (c - u + 1) * (c - u + 1) = e).
-    { transitivity (e * ((c - u + 1) / (c - u + 1))); [ring_paths |].
-      rewrite (Rinv_l _ yn). ring_paths. }
+    { transitivity (e * ((c - u + 1) / (c - u + 1))); [cring_paths |].
+      rewrite (Rinv_l _ yn). cring_paths. }
     assert (k : (m - e / (c - u + 1)) * (c - u)
                 = m * (c - u) - e / (c - u + 1) * (c - u + 1) + e / (c - u + 1))
-      by ring_paths.
+      by cring_paths.
     rewrite k, ey in h. linarith. }
   linarith.
 Qed.
@@ -200,7 +200,7 @@ Proof.
                 (fun x h1 h2 => derivable_pt_lim_opp F x _ (hF x h1 h2))
                 (fun y h1 h2 => Ropp_le_contravar _ _ (hM y h1 h2))) as h.
   pose proof (Ropp_le_contravar _ _ h) as h'.
-  refine (Rle_rewrite_l _ (Rle_rewrite_r _ h')); ring_paths.
+  refine (Rle_rewrite_l _ (Rle_rewrite_r _ h')); cring_paths.
 Qed.
 
 (** * 4. Example *)
@@ -214,6 +214,6 @@ Proof.
             (fun x _ _ => derivable_pt_lim_mult _ _ x 1 1
                             (derivable_pt_lim_id x) (derivable_pt_lim_id x))
             (fun y _ yc => _)).
-  assert (k : 1 * y + y * 1 = y + y) by ring_paths.
+  assert (k : 1 * y + y * 1 = y + y) by cring_paths.
   rewrite k. linarith.
 Qed.

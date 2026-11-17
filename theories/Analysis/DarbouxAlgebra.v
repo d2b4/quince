@@ -18,8 +18,8 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
+From Quince.Hierarchy Require Import Operations Notations CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities.
 From Quince.Analysis Require Import DarbouxSums.
 Local Open Scope hierarchy_scope.
 
@@ -64,7 +64,7 @@ Proof.
   - exact (upper_sum_eq _ _ _ _ _ Ropp_0^ (upper_nil a)).
   - refine (upper_sum_eq _ _ _ _ _ _ (upper_cons a c b (- m) (- s) ac
               (fun y h1 h2 => Ropp_le_contravar _ _ (hm y h1 h2)) IH)).
-    ring_paths.
+    cring_paths.
 Qed.
 
 Lemma upper_sum_opp (f : R -> R) (a b S : R)
@@ -74,27 +74,27 @@ Proof.
   - exact (lower_sum_eq _ _ _ _ _ Ropp_0^ (lower_nil a)).
   - refine (lower_sum_eq _ _ _ _ _ _ (lower_cons a c b (- M) (- S) ac
               (fun y h1 h2 => Ropp_le_contravar _ _ (hM y h1 h2)) IH)).
-    ring_paths.
+    cring_paths.
 Qed.
 
 Lemma lower_sum_scal (k : R) (f : R -> R) (a b s : R) : 0 ≤ k
   -> lower_sum f a b s -> lower_sum (fun y => k * f y) a b (k * s).
 Proof.
   intros hk h. induction h as [a | a c b m s ac hm h IH].
-  - refine (lower_sum_eq _ _ _ 0 _ _ (lower_nil a)). ring_paths.
+  - refine (lower_sum_eq _ _ _ 0 _ _ (lower_nil a)). cring_paths.
   - refine (lower_sum_eq _ _ _ _ _ _ (lower_cons a c b (k * m) (k * s) ac
               (fun y h1 h2 => Rmult_le_compat_l _ _ _ hk (hm y h1 h2)) IH)).
-    ring_paths.
+    cring_paths.
 Qed.
 
 Lemma upper_sum_scal (k : R) (f : R -> R) (a b S : R) : 0 ≤ k
   -> upper_sum f a b S -> upper_sum (fun y => k * f y) a b (k * S).
 Proof.
   intros hk h. induction h as [a | a c b M S ac hM h IH].
-  - refine (upper_sum_eq _ _ _ 0 _ _ (upper_nil a)). ring_paths.
+  - refine (upper_sum_eq _ _ _ 0 _ _ (upper_nil a)). cring_paths.
   - refine (upper_sum_eq _ _ _ _ _ _ (upper_cons a c b (k * M) (k * S) ac
               (fun y h1 h2 => Rmult_le_compat_l _ _ _ hk (hM y h1 h2)) IH)).
-    ring_paths.
+    cring_paths.
 Qed.
 
 (** * 3. Concatenation and splitting *)
@@ -104,7 +104,7 @@ Lemma lower_sum_concat (f : R -> R) (a c b s t : R)
 Proof.
   intros h1 h2. revert h2. induction h1 as [a | a v c m s av hm h IH]; intro h2.
   - exact (lower_sum_eq _ _ _ _ _ (Rplus_0_l t)^ h2).
-  - refine (lower_sum_eq _ _ _ _ _ _ (lower_cons a v b m (s + t) av hm (IH h2))). ring_paths.
+  - refine (lower_sum_eq _ _ _ _ _ _ (lower_cons a v b m (s + t) av hm (IH h2))). cring_paths.
 Qed.
 
 Lemma upper_sum_concat (f : R -> R) (a c b S T : R)
@@ -112,7 +112,7 @@ Lemma upper_sum_concat (f : R -> R) (a c b S T : R)
 Proof.
   intros h1 h2. revert h2. induction h1 as [a | a v c M S av hM h IH]; intro h2.
   - exact (upper_sum_eq _ _ _ _ _ (Rplus_0_l T)^ h2).
-  - refine (upper_sum_eq _ _ _ _ _ _ (upper_cons a v b M (S + T) av hM (IH h2))). ring_paths.
+  - refine (upper_sum_eq _ _ _ _ _ _ (upper_cons a v b M (S + T) av hM (IH h2))). cring_paths.
 Qed.
 
 Lemma lower_sum_split (f : R -> R) (a b s c : R) : lower_sum f a b s -> a ≤ c -> c ≤ b
@@ -120,16 +120,16 @@ Lemma lower_sum_split (f : R -> R) (a b s c : R) : lower_sum f a b s -> a ≤ c 
 Proof.
   intro h. induction h as [a | a v b m s av hm h IH]; intros ac cb.
   - exists 0, 0. rewrite (Rle_antisym _ _ ac cb).
-    refine (lower_nil c, lower_nil c, _). ring_paths.
+    refine (lower_nil c, lower_nil c, _). cring_paths.
   - destruct (Rle_lt_dec c v) as [cv | vc].
     + exists (m * (c - a)), (m * (v - c) + s).
       refine (lower_sum_one f a c m ac (fun y h1 h2 => hm y h1 (Rle_trans _ _ _ h2 cv)),
               lower_cons c v b m s cv (fun y h1 h2 => hm y (Rle_trans _ _ _ ac h1) h2) h, _).
-      ring_paths.
+      cring_paths.
     + destruct (IH (Rlt_le_incl _ _ vc) cb) as [s1 [s2 [[h1 h2] p]]].
       exists (m * (v - a) + s1), s2.
       refine (lower_cons a v c m s1 av hm h1, h2, _).
-      rewrite p. ring_paths.
+      rewrite p. cring_paths.
 Qed.
 
 Example lower_sum_concat_const (c : R)

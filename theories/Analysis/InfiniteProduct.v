@@ -45,7 +45,7 @@
     docs/sources/licenses/FormalML.md. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations RangeSum OrderedSquares.
+From Quince.Hierarchy Require Import Operations Notations RangeSum OrderedSquares CRingTactic.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
 From Quince.Analysis Require Import Exp Ln Sequences LimitAlgebra.
 Local Open Scope hierarchy_scope.
@@ -71,8 +71,8 @@ Lemma prod_range_zero (a : nat -> R) (j n : nat) (hj : (j < n)%nat) (h0 : a j = 
 Proof.
   induction n as [|m IH]; [destruct (not_lt_zero_r _ hj) |].
   rewrite prod_range_S. destruct (leq_succ_dichotomy hj) as [e | l].
-  - pose proof (path_nat_succ _ _ e) as e'. destruct e'. rewrite h0. ring_paths.
-  - rewrite (IH l). ring_paths.
+  - pose proof (path_nat_succ _ _ e) as e'. destruct e'. rewrite h0. cring_paths.
+  - rewrite (IH l). cring_paths.
 Qed.
 
 Lemma prod_range_le (a b : nat -> R) (h0 : forall k, 0 ≤ a k) (h : forall k, a k ≤ b k) (n : nat)
@@ -126,14 +126,14 @@ Proof.
   - exact (Rmult_1_r _)^.
   - change (prod_range a (k + m) * a (k + m)%nat
             = prod_range a m * (prod_range (fun i => a (i + m)%nat) k * a (k + m)%nat)).
-    rewrite IH. ring_paths.
+    rewrite IH. cring_paths.
 Qed.
 
 (** [Π_{i<n} (a i c i) = Π_{i<n} a i Π_{i<n} c i]. *)
 Lemma prod_range_mult (a c : nat -> R) (n : nat)
   : prod_range (fun i => a i * c i) n = prod_range a n * prod_range c n.
 Proof.
-  induction n as [|n IH]; [cbn; ring_paths | rewrite !prod_range_S, IH; ring_paths].
+  induction n as [|n IH]; [cbn; cring_paths | rewrite !prod_range_S, IH; cring_paths].
 Qed.
 
 Lemma prod_range_sqr (a : nat -> R) (n : nat)
@@ -155,12 +155,12 @@ Proof.
     { apply fold_range_ext. intros k l. apply h1. intros q. destruct q. exact (lt_irrefl _ l). }
     assert (q2 : prod_range p2 n = prod_range p n).
     { apply fold_range_ext. intros k l. apply h2. intros q. destruct q. exact (lt_irrefl _ l). }
-    rewrite q1, q2, hn. ring_paths.
+    rewrite q1, q2, hn. cring_paths.
   - assert (l : (n < N)%nat).
     { pose proof (leq_pred' lt) as l. destruct (dec (n < N)%nat) as [q | q]; [exact q |].
       destruct (ne (leq_antisym l (fst leq_iff_not_gt q))). }
     assert (ne' : N <> n) by (intros q; exact (ne q^)).
-    rewrite (IH l), (h1 N ne'), (h2 N ne'). ring_paths.
+    rewrite (IH l), (h1 N ne'), (h2 N ne'). cring_paths.
 Qed.
 
 (** * 3. Exponentials and logarithms *)
@@ -182,7 +182,7 @@ Lemma prod_lim_sqr (a : nat -> R) (l : Un_cv (prod_range a) 0)
   : Un_cv (prod_range (fun k => a k * a k)) 0.
 Proof.
   refine (Un_cv_ext _ _ _ (fun n => (prod_range_sqr a n)^) _).
-  assert (e : 0 * 0 = 0) by ring_paths.
+  assert (e : 0 * 0 = 0) by cring_paths.
   exact (transport (Un_cv _) e (CV_mult _ _ _ _ l l)).
 Qed.
 
@@ -192,7 +192,7 @@ Proof.
   pose proof (prod_range_pos a h m) as p.
   refine (Un_cv_ext (fun k => / prod_range a m * prod_range a (k + m)) _ _ (fun k => _) _).
   - rewrite prod_range_split, Rmult_assoc, (Rinv_l_left _ (Rlt_neq _ p)). exact (Rmult_1_l _).
-  - assert (e : / prod_range a m * 0 = 0) by ring_paths.
+  - assert (e : / prod_range a m * 0 = 0) by cring_paths.
     exact (transport (Un_cv _) e (CV_scal _ _ _ (Un_cv_shift _ _ m l))).
 Qed.
 
@@ -210,7 +210,7 @@ Qed.
 
 Example prod_range_two (x y : R)
   : prod_range (fun k => match k with O => x | _ => y end) 2 = x * y.
-Proof. cbn. ring_paths. Qed.
+Proof. cbn. cring_paths. Qed.
 
 Example exp_sum_range_zero : exp (sum_range (fun _ => 0) 0) = 1.
 Proof. exact exp_0. Qed.
@@ -221,7 +221,7 @@ Example prod_range_linear_two (a b c : R)
       + 1 * prod_range (fun k => match k with O => b | _ => c end) 2.
 Proof.
   refine (prod_range_linear _ _ _ 1 1 0 _ _ _ 2 _).
-  - cbn. ring_paths.
+  - cbn. cring_paths.
   - intros [| k] ne; [destruct (ne idpath) | reflexivity].
   - intros [| k] ne; [destruct (ne idpath) | reflexivity].
 Qed.

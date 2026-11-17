@@ -18,7 +18,7 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics ExcludedMiddle.
-From Quince.Hierarchy Require Import Notations.
+From Quince.Hierarchy Require Import Notations CRingTactic.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
 From Quince.Analysis Require Import Rpower GammaReal RisingProduct GaussFormula GammaNegative
   Sequences LimitAlgebra LimitOrder.
@@ -56,7 +56,7 @@ Section GaussFormulaAll.
   Proof.
     refine (Un_cv_ext (fun k => 1 + (x + 1) * / INR (S k)) _ _ _ _).
     - intro k. pose proof (INR_S_pos k) as hN. field_paths. exact (Rlt_Req_neq' _ hN).
-    - assert (e : (1 : R) = 1 + (x + 1) * 0) by ring_paths.
+    - assert (e : (1 : R) = 1 + (x + 1) * 0) by cring_paths.
       refine (transport (Un_cv _) e^ _).
       exact (CV_plus (fun _ => 1) _ 1 _ (Un_cv_const 1) (CV_scal _ _ _ Un_cv_inv_INR)).
   Qed.

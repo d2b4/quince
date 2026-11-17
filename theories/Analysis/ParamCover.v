@@ -19,8 +19,8 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities MinMax Dist Completeness.
+From Quince.Hierarchy Require Import Operations Notations CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities MinMax Dist Completeness.
 From Quince.Analysis Require Import Sequences IntervalCover.
 Local Open Scope hierarchy_scope.
 
@@ -70,7 +70,7 @@ Section Tube.
         + exact (Rlt_trans _ _ _ cx xy).
         + refine (Rle_lt_trans _ _ _ (Rle_trans _ _ _ h2 (Rmin_r _ _)) _).
           refine (Rlt_rewrite_r _ (Rplus_lt_compat_l c _ _ (Rlt_rewrite_r (Rhalf_sum r)
-                    (Rlt_plus_pos (r / 2) _ pr2)))). ring_paths. }
+                    (Rlt_plus_pos (r / 2) _ pr2)))). cring_paths. }
     pose proof (ub t St) as tc.
     destruct (Rle_lt_dec b (c + r / 2)) as [h | h].
     - exact (snd (transport S (Rmin_left b _ h) St)).

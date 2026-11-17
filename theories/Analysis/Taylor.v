@@ -21,7 +21,7 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations.
+From Quince.Hierarchy Require Import Operations Notations CRingTactic.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Pow.
 From Quince.Analysis Require Import FunctionLimits Continuity Derivatives ExtremeValue Rolle
   TaylorPoly.
@@ -48,7 +48,7 @@ Section Auxiliary.
 
   Lemma taylor_aux_x : taylor_aux x = 0.
   Proof.
-    unfold taylor_aux. rewrite taylor_centre, pow_S, (Rplus_opp_r x). ring_paths.
+    unfold taylor_aux. rewrite taylor_centre, pow_S, (Rplus_opp_r x). cring_paths.
   Qed.
 
   Lemma derivable_pt_lim_taylor_aux (t : R)
@@ -63,9 +63,9 @@ Section Auxiliary.
                     (derivable_pt_lim_taylor D n x t hD))
                  (derivable_pt_lim_ext (fun s => (taylor_K / Rfact (S n)) * pow (x - s) (S n))
                     (fun s => taylor_K * pow (x - s) (S n) / Rfact (S n)) t _
-                    (fun s => ltac:(ring_paths))
+                    (fun s => ltac:(cbv beta; cring_paths))
                     (derivable_pt_lim_scal _ _ t _ (derivable_pt_lim_pow_sub x t n))))).
-    ring_paths.
+    cring_paths.
   Qed.
 
 End Auxiliary.
@@ -98,7 +98,7 @@ Proof.
         split; [exact (Rlt_Req_neq' _ pp) |
                 split; [exact (Rlt_Req_neq' _ pf) | exact (Rlt_Req_neq' _ (INR_S_pos n))]].
       - field_paths. exact (Rlt_Req_neq' _ pp). }
-    refine (_ @ ap (fun w => w + D (S n) c) e1 @ _); ring_paths. }
+    refine (_ @ ap (fun w => w + D (S n) c) e1 @ _); cring_paths. }
   rewrite <- eK. unfold taylor_K.
   field_paths. split; [exact (Rlt_Req_neq' _ (Rfact_pos _)) | exact (Rlt_Req_neq' _ pp')].
 Qed.

@@ -24,7 +24,7 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations Orders.
+From Quince.Hierarchy Require Import Operations Notations Orders CRingTactic.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Dist MinMax.
 From Quince.Analysis Require Import Exp Ln Rpower Sqrt Continuity Derivatives Integral
   IntegralLinear IntegralContinuous Primitive IntegrationRules Improper ImproperLeft ImproperExp
@@ -56,8 +56,8 @@ Lemma euler_half_subst (t : R) (ht : 0 < t)
   : gauss (Rpower t (/ 2)) * (/ 2 * Rpower t (/ 2 - 1)) = / 2 * euler_integrand (/ 2) t.
 Proof.
   unfold gauss, euler_integrand, exp_decay. rewrite (Rpower_half_sq t ht).
-  assert (e : - (1 * t) = - t) by ring_paths.
-  rewrite e. ring_paths.
+  assert (e : - (1 * t) = - t) by cring_paths.
+  rewrite e. cring_paths.
 Qed.
 
 Section GammaHalf.

@@ -28,7 +28,7 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations Orders.
+From Quince.Hierarchy Require Import Operations Notations Orders CRingTactic.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
 From Quince.Analysis Require Import Exp Ln Rpower Sqrt ImproperLeft GammaReal GammaConvex
   GammaHalf ConvexSet BohrMollerup BetaReal BetaRecurrence Pi.
@@ -40,11 +40,11 @@ Local Open Scope hierarchy_scope.
 
 Lemma beta_integrand_exp_l (x y t : R)
   : beta_integrand x y t = exp (x * ln t + ((y - 1) * ln (1 - t) - ln t)).
-Proof. unfold beta_integrand, Rpower. rewrite <- exp_plus. apply ap. ring_paths. Qed.
+Proof. unfold beta_integrand, Rpower. rewrite <- exp_plus. apply ap. cring_paths. Qed.
 
 Lemma beta_integrand_exp_r (x y t : R)
   : beta_integrand y x t = exp (x * ln (1 - t) + ((y - 1) * ln t - ln (1 - t))).
-Proof. unfold beta_integrand, Rpower. rewrite <- exp_plus. apply ap. ring_paths. Qed.
+Proof. unfold beta_integrand, Rpower. rewrite <- exp_plus. apply ap. cring_paths. Qed.
 
 Section BetaGamma.
 
@@ -87,7 +87,7 @@ Section BetaGamma.
                   (beta_head y z hy).2 gr) as ir.
     assert (e : C * (a * (beta_head x1 y hx1).1 + b * (beta_head x2 y hx2).1)
                 + C * (a * (beta_head y x1 hy).1 + b * (beta_head y x2 hy).1) = C * (a * A + b * B))
-      by (unfold A, B, beta; ring_paths).
+      by (unfold A, B, beta; cring_paths).
     assert (e' : C * (a * A + b * B) = C).
     { unfold a, b. field_paths. split; apply Rlt_Req_neq'; assumption. }
     unfold beta at 1. rewrite <- e', <- e. clearbody A B C a b z. clear e e'.
@@ -133,7 +133,7 @@ Section BetaGamma.
     assert (hx1 : 0 < x + 1) by linarith.
     rewrite (beta_gamma_ratio_eq y hy _ hx1), (beta_gamma_ratio_eq y hy x hx).
     rewrite (beta_succ x y hx hy hx1).
-    assert (e : x + 1 + y = (x + y) + 1) by ring_paths.
+    assert (e : x + 1 + y = (x + y) + 1) by cring_paths.
     rewrite e.
     rewrite (gamma_ext_succ (x + y) ltac:(linarith)).
     field_paths. split; apply Rlt_Req_neq'; [exact (gamma_pos y hy) | linarith].
@@ -142,7 +142,7 @@ Section BetaGamma.
   Lemma beta_gamma_ratio_one (y : R) (hy : 0 < y) : beta_gamma_ratio y hy 1 = 1.
   Proof.
     rewrite (beta_gamma_ratio_eq y hy 1 Rlt_0_1), (beta_one y Rlt_0_1 hy).
-    assert (e : 1 + y = y + 1) by ring_paths.
+    assert (e : 1 + y = y + 1) by cring_paths.
     rewrite e.
     rewrite (gamma_ext_succ y hy), (gamma_ext_eq y hy).
     field_paths. split; apply Rlt_Req_neq'; [exact (gamma_pos y hy) | exact hy].
@@ -158,7 +158,7 @@ Section BetaGamma.
     assert (hzy : 0 < lam * x1 + (1 - lam) * x2 + y) by linarith.
     pose proof (gamma_ext_log_convex _ _ lam hy1 hy2 h0 h1) as gc.
     assert (ez : lam * (x1 + y) + (1 - lam) * (x2 + y) = lam * x1 + (1 - lam) * x2 + y)
-      by ring_paths.
+      by cring_paths.
     rewrite ez in gc.
     pose proof (beta_log_convex x1 x2 lam y hx1 hx2 hy h0 h1 hz) as bc.
     rewrite (beta_gamma_ratio_eq y hy _ hz), (beta_gamma_ratio_eq y hy x1 hx1),
@@ -174,12 +174,12 @@ Section BetaGamma.
     rewrite (Rpower_mult_base _ _ (1 - lam) (Rmult_lt_0_compat _ _ hB2 hG2) hG).
     rewrite (Rpower_mult_base _ _ _ hB1 hG1), (Rpower_mult_base _ _ _ hB2 hG2).
     assert (eg : Rpower G lam * Rpower G (1 - lam) = G).
-    { rewrite <- Rpower_plus. assert (e1 : lam + (1 - lam) = 1) by ring_paths.
+    { rewrite <- Rpower_plus. assert (e1 : lam + (1 - lam) = 1) by cring_paths.
       rewrite e1. exact (Rpower_1 _ hG). }
     assert (er : Rpower B1 lam * Rpower G1 lam * Rpower G lam
                  * (Rpower B2 (1 - lam) * Rpower G2 (1 - lam) * Rpower G (1 - lam))
                  = Rpower B1 lam * Rpower B2 (1 - lam) * (Rpower G1 lam * Rpower G2 (1 - lam))
-                   * (Rpower G lam * Rpower G (1 - lam))) by ring_paths.
+                   * (Rpower G lam * Rpower G (1 - lam))) by cring_paths.
     rewrite er, eg.
     refine (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ hG) _).
     refine (Rle_trans _ _ _ (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ hGz) bc) _).

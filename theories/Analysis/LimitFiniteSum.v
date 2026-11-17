@@ -21,8 +21,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core.
-From Quince.Hierarchy Require Import List FinSets Operations Notations Monoid.
-From Quince.Reals Require Import Axioms Derived Ring Order Abs Dist.
+From Quince.Hierarchy Require Import List FinSets Operations Notations Monoid CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Abs Dist.
 From Quince.Combinatorics Require Import FiniteTypes ListSum FiniteSum.
 From Quince.Analysis Require Import Sequences LimitAlgebra FunctionLimits Derivatives.
 Local Open Scope hierarchy_scope.
@@ -34,7 +34,7 @@ Lemma limit_squeeze_zero (f g : R -> R) (x0 : R) (h : forall x, Rabs (f x) ≤ g
   : limit_pt f x0 0.
 Proof.
   intros eps he. refine (near_mono _ _ _ _ (hg eps he)). intros x q.
-  unfold Rdist in *. assert (e : forall z : R, z - 0 = z) by (intros; ring_paths).
+  unfold Rdist in *. assert (e : forall z : R, z - 0 = z) by (intros; cring_paths).
   rewrite e in *. exact (Rle_lt_trans _ _ _ (Rle_trans _ _ _ (h x) (Rle_abs _)) q).
 Qed.
 
@@ -42,7 +42,7 @@ Lemma limit_abs_zero (f : R -> R) (x0 : R) (h : limit_pt f x0 0)
   : limit_pt (fun y => Rabs (f y)) x0 0.
 Proof.
   intros eps he. refine (near_mono _ _ _ _ (h eps he)). intros y q.
-  unfold Rdist in *. assert (e : forall z : R, z - 0 = z) by (intros; ring_paths).
+  unfold Rdist in *. assert (e : forall z : R, z - 0 = z) by (intros; cring_paths).
   rewrite e in *. rewrite Rabs_Rabsolu. exact q.
 Qed.
 

@@ -27,7 +27,7 @@
     docs/sources/licenses/FormalML.md. *)
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations Ring RangeSum.
+From Quince.Hierarchy Require Import Operations Notations Ring RangeSum CRingTactic.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Dist MinMax Sum
   Archimedean.
 From Quince.Numbers Require Import Linarith.
@@ -43,7 +43,7 @@ Proof.
   intros eps he. pose proof (hu (eps * eps) (Rmult_lt_0_compat _ _ he he)) as w.
   strip_truncations. destruct w as [N hN]. apply tr. exists N. intros n hn.
   specialize (hN n hn). unfold Rdist in *.
-  assert (e1 : u n - 0 = u n) by ring_paths. assert (e2 : sqrt (u n) - 0 = sqrt (u n)) by ring_paths.
+  assert (e1 : u n - 0 = u n) by cring_paths. assert (e2 : sqrt (u n) - 0 = sqrt (u n)) by cring_paths.
   rewrite e1, (Rabs_pos_eq _ (hu0 n)) in hN. rewrite e2, (Rabs_pos_eq _ (sqrt_pos _)).
   destruct (Rle_lt_dec eps (sqrt (u n))) as [c | c]; [| exact c].
   pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ he) c) as c1.
@@ -59,14 +59,14 @@ Section Thresholds.
   Definition series_rest (n : nat) : R := l - sum_range p n.
 
   Lemma series_rest_step (n : nat) : series_rest n = p n + series_rest (S n).
-  Proof. unfold series_rest. change (sum_range p (S n)) with (sum_range p n + p n). ring_paths. Qed.
+  Proof. unfold series_rest. change (sum_range p (S n)) with (sum_range p n + p n). cring_paths. Qed.
 
   Lemma series_rest_nonneg (n : nat) : 0 ≤ series_rest n.
   Proof. exact (infinite_sum_nonneg _ _ (fun k => hp _) (infinite_sum_tail p l hs n)). Qed.
 
   Lemma series_rest_lim : Un_cv series_rest 0.
   Proof.
-    assert (e : l - l = 0) by ring_paths. rewrite <- e.
+    assert (e : l - l = 0) by cring_paths. rewrite <- e.
     exact (CV_minus _ _ _ _ (Un_cv_const l) (Un_cv_unshift_S _ _ hs)).
   Qed.
 
@@ -89,7 +89,7 @@ Section Thresholds.
   Theorem threshold_lim : Un_cv threshold 0.
   Proof.
     refine (sqrt_lim_0 _ (fun n => Rlt_le_incl _ _ (threshold_sq_pos n)) _).
-    assert (e : 0 + 0 = 0) by ring_paths. rewrite <- e.
+    assert (e : 0 + 0 = 0) by cring_paths. rewrite <- e.
     exact (CV_plus _ _ _ _ (sqrt_lim_0 _ series_rest_nonneg series_rest_lim) Un_cv_inv_INR).
   Qed.
 
@@ -110,7 +110,7 @@ Section Thresholds.
     (* [pₙ = a² - b² = (a - b) (a + b) ≤ 2 (a - b) qₙ] *)
     assert (e : p n = (a - b) * (a + b)).
     { rewrite st in ea. rewrite <- eb in ea.
-      assert (e' : p n = a * a - b * b) by (rewrite ea; ring_paths). rewrite e'. ring_paths. }
+      assert (e' : p n = a * a - b * b) by (rewrite ea; cring_paths). rewrite e'. cring_paths. }
     assert (d0 : 0 ≤ a - b) by linarith.
     assert (k : p n ≤ (a - b) * (2 * threshold_sq n)).
     { rewrite e. apply Rmult_le_compat_l; [exact d0 | linarith]. }
@@ -126,13 +126,13 @@ Section Thresholds.
                           ≤ 2 * (sqrt (series_rest 0) - sqrt (series_rest M))).
     { induction M as [| M IH].
       - change (0 ≤ 2 * (sqrt (series_rest 0) - sqrt (series_rest 0))).
-        assert (z : 2 * (sqrt (series_rest 0) - sqrt (series_rest 0)) = 0) by ring_paths.
+        assert (z : 2 * (sqrt (series_rest 0) - sqrt (series_rest 0)) = 0) by cring_paths.
         rewrite z. exact (Rle_refl 0).
       - change (sum_range (fun n => p n / (threshold n * threshold n)) M
                 + p M / (threshold M * threshold M)
                 ≤ 2 * (sqrt (series_rest 0) - sqrt (series_rest (S M)))).
         pose proof (threshold_term M). linarith. }
-    assert (e : series_rest 0 = l) by (unfold series_rest; change (l - 0 = l); ring_paths).
+    assert (e : series_rest 0 = l) by (unfold series_rest; change (l - 0 = l); cring_paths).
     pose proof (t N) as tN. rewrite e in tN. pose proof (sqrt_pos (series_rest N)). linarith.
   Qed.
 End Thresholds.
@@ -140,12 +140,12 @@ End Thresholds.
 (** * 3. Examples *)
 
 Example series_rest_zero : series_rest (fun _ => 0) 0 2 = 0.
-Proof. unfold series_rest. change (0 - ((0 + 0) + 0) = 0). ring_paths. Qed.
+Proof. unfold series_rest. change (0 - ((0 + 0) + 0) = 0). cring_paths. Qed.
 
 Example threshold_sq_zero : threshold_sq (fun _ => 0) 0 0 = 1.
 Proof.
   unfold threshold_sq, series_rest. change (sqrt (0 - 0) + / INR 1 = 1).
-  assert (e : 0 - 0 = 0) by ring_paths. rewrite e, sqrt_0. change (0 + / (1 + 0) = 1).
+  assert (e : 0 - 0 = 0) by cring_paths. rewrite e, sqrt_0. change (0 + / (1 + 0) = 1).
   field_paths. exact (Rlt_Req_neq' _ Rlt_0_1).
 Qed.
 

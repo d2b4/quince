@@ -25,7 +25,7 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import FinSets FinSnoc Operations Notations.
+From Quince.Hierarchy Require Import FinSets FinSnoc Operations Notations CRingTactic.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Dist MinMax.
 From Quince.Combinatorics Require Import ListSum.
 From Quince.Algebra Require Import Module FreeModule.
@@ -104,8 +104,8 @@ Section Increment.
       rewrite key, Rabs_mult, (Rabs_left b bn).
       exact (Rle_rewrite_r (Rmult_comm _ _)
                (Rmult_le_compat_l _ _ _ (Ropp_0_le _ (Rlt_le_incl _ _ bn)) bd)).
-    - rewrite b0. assert (z : phi 0 - phi 0 - 0 * c = 0) by ring_paths.
-      rewrite z, Rabs_R0. right. ring_paths.
+    - rewrite b0. assert (z : phi 0 - phi 0 - 0 * c = 0) by cring_paths.
+      rewrite z, Rabs_R0. right. cring_paths.
     - pose proof (Rlt_le_incl _ _ bp) as bp'.
       pose proof (mvt_bound phi 0 b c eta bp (fun t h0 h1 => hd t (Rle_rewrite_r
         (Rabs_pos_eq b bp')^ (Rle_rewrite_l (Rabs_pos_eq t h0)^ h1)))) as bd.
@@ -131,7 +131,7 @@ Section Increment.
     := fin_snoc y 0.
 
   Lemma embed_plus {n : nat} (u v : fvec (R := R) n) : embed (u + v) = embed u + embed v.
-  Proof. apply path_forall; intros [j | []]; [reflexivity | change (0 = 0 + 0 :> R); ring_paths]. Qed.
+  Proof. apply path_forall; intros [j | []]; [reflexivity | change (0 = 0 + 0 :> R); cring_paths]. Qed.
 
   Lemma embed_zero {n : nat} : embed (0 : fvec (R := R) n) = 0.
   Proof. apply path_forall; intros [j | []]; reflexivity. Qed.
@@ -143,7 +143,7 @@ Section Increment.
     - change (t * kronecker n i j = t * kronecker (R := R) n.+1 (inl i) (inl j)).
       rewrite kronecker_inl_inl. reflexivity.
     - change (0 = t * kronecker (R := R) n.+1 (inr tt) (inl j)).
-      rewrite kronecker_inr_inl. ring_paths.
+      rewrite kronecker_inr_inl. cring_paths.
   Qed.
 
   (** The point [x + h' + t e_n] in coordinates. *)
@@ -151,14 +151,14 @@ Section Increment.
     : (x + embed h' + scalar t (fbasis n.+1 (inr tt))) (inl j) = x (inl j) + h' j.
   Proof.
     change (x (inl j) + h' j + t * kronecker (R := R) n.+1 (inl j) (inr tt) = x (inl j) + h' j).
-    rewrite kronecker_inl_inr. ring_paths.
+    rewrite kronecker_inl_inr. cring_paths.
   Qed.
 
   Lemma last_step_inr {n : nat} (x : fvec (R := R) n.+1) (h' : fvec n) (t : R)
     : (x + embed h' + scalar t (fbasis n.+1 (inr tt))) (inr tt) = x (inr tt) + t.
   Proof.
     change (x (inr tt) + 0 + t * kronecker (R := R) n.+1 (inr tt) (inr tt) = x (inr tt) + t).
-    rewrite kronecker_refl. ring_paths.
+    rewrite kronecker_refl. cring_paths.
   Qed.
 
   Lemma split_last {n : nat} (x h : fvec (R := R) n.+1)
@@ -178,7 +178,7 @@ Section Increment.
     revert f x h c D hD hb. induction n as [| n IH]; intros f x h c D hD hb.
     - assert (e : x + h = x) by (apply path_forall; intros []).
       rewrite e. change (Rabs (f x - f x - 0) ≤ eta * 0).
-      assert (z : f x - f x - 0 = 0) by ring_paths. rewrite z, Rabs_R0. right. ring_paths.
+      assert (z : f x - f x - 0 = 0) by cring_paths. rewrite z, Rabs_R0. right. cring_paths.
     - set (h' := fun j => h (inl j)). set (c' := fun j => c (inl j)).
       set (z := x + embed h').
       set (e := fbasis n.+1 (inr tt)).
@@ -187,16 +187,16 @@ Section Increment.
       { intros y' hy [j | []].
         - pose proof (hy j) as q. change (Rabs (y' j - 0) ≤ Rabs (h (inl j))) in q.
           change (Rabs (x (inl j) + y' j - x (inl j)) ≤ Rabs (h (inl j))).
-          refine (Rle_rewrite_l (ap Rabs _) q). ring_paths.
+          refine (Rle_rewrite_l (ap Rabs _) q). cring_paths.
         - change (Rabs (x (inr tt) + 0 - x (inr tt)) ≤ Rabs (h (inr tt))).
-          refine (Rle_rewrite_l (ap Rabs _ @ Rabs_R0)^ (Rabs_pos _)). ring_paths. }
+          refine (Rle_rewrite_l (ap Rabs _ @ Rabs_R0)^ (Rabs_pos _)). cring_paths. }
       assert (b1 : Rabs (f z - f x - dot c' h') ≤ eta * sum_fin n (fun j => Rabs (h' j))).
       { pose proof (IH (fun y' => f (x + embed y')) 0 h' c'
                       (fun y' j => D (x + embed y') (inl j))) as ih.
         assert (e0 : (0 : fvec n) + h' = h').
-        { apply path_forall; intro i. change (0 + h' i = h' i). ring_paths. }
+        { apply path_forall; intro i. change (0 + h' i = h' i). cring_paths. }
         assert (e1 : x + embed (0 : fvec n) = x).
-        { rewrite embed_zero. apply path_forall; intro i. change (x i + 0 = x i). ring_paths. }
+        { rewrite embed_zero. apply path_forall; intro i. change (x i + 0 = x i). cring_paths. }
         simpl in ih. rewrite e0, e1 in ih. refine (ih _ _).
         - intros y' hy j.
           pose proof (hD _ (box1 y' hy) (inl j)) as d. unfold rpartial in d.
@@ -205,7 +205,7 @@ Section Increment.
           apply path_forall; intro i.
           change (x i + embed y' i + scalar t (fbasis n.+1 (inl j)) i
                   = x i + (embed y' i + scalar t (fbasis n.+1 (inl j)) i)).
-          ring_paths.
+          cring_paths.
         - intros y' hy j. exact (hb _ (box1 y' hy) (inl j)). }
       (* from [z] to [x + h], along the last coordinate *)
       set (phi := fun t => f (z + scalar t e)).
@@ -213,10 +213,10 @@ Section Increment.
       { intros t ht [j | []].
         - unfold z, e. rewrite last_step_inl.
           refine (Rle_rewrite_l (ap Rabs _) (Rle_refl _)).
-          change (h (inl j) = x (inl j) + h (inl j) - x (inl j)). ring_paths.
+          change (h (inl j) = x (inl j) + h (inl j) - x (inl j)). cring_paths.
         - unfold z, e. rewrite last_step_inr.
           refine (Rle_rewrite_l (ap Rabs _) ht).
-          change (t = x (inr tt) + t - x (inr tt) :> R). ring_paths. }
+          change (t = x (inr tt) + t - x (inr tt) :> R). cring_paths. }
       assert (b2 : Rabs (phi (h (inr tt)) - phi 0 - h (inr tt) * c (inr tt))
                    ≤ eta * Rabs (h (inr tt))).
       { refine (segment_increment phi _ _ _
@@ -224,7 +224,7 @@ Section Increment.
         pose proof (hD _ (box2 t ht) (inr tt)) as d. unfold rpartial in d.
         refine (derivable_unshift phi t _ (derivable_pt_lim_ext _ _ 0 _ (fun s => ap f _) d)).
         apply path_forall; intro i.
-        change (z i + t * e i + s * e i = z i + (t + s) * e i). ring_paths. }
+        change (z i + t * e i + s * e i = z i + (t + s) * e i). cring_paths. }
       assert (p0 : phi 0 = f z) by (unfold phi; rewrite add_scalar_zero; reflexivity).
       assert (ph : phi (h (inr tt)) = f (x + h)).
       { unfold phi, z, e. rewrite (split_last x h). reflexivity. }
@@ -233,9 +233,9 @@ Section Increment.
       rewrite <- ph. rewrite <- p0 in b1.
       assert (sp : phi (h (inr tt)) - f x - (dot c' h' + c (inr tt) * h (inr tt))
                    = (phi (h (inr tt)) - phi 0 - h (inr tt) * c (inr tt))
-                     + (phi 0 - f x - dot c' h')) by ring_paths.
+                     + (phi 0 - f x - dot c' h')) by cring_paths.
       rewrite sp. refine (Rle_trans _ _ _ (Rabs_triang _ _) _).
-      refine (Rle_rewrite_r _ (Rplus_le_compat _ _ _ _ b2 b1)). ring_paths.
+      refine (Rle_rewrite_r _ (Rplus_le_compat _ _ _ _ b2 b1)). cring_paths.
   Qed.
 
 End Increment.

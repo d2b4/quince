@@ -21,7 +21,7 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations.
+From Quince.Hierarchy Require Import Operations Notations CRingTactic.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities MinMax Abs AbsTriangle Dist.
 From Quince.Analysis Require Import Sequences LimitAlgebra LimitOrder FunctionLimits Continuity
   Derivatives ExtremeValue Rolle IntermediateValue UniformConvergence DerivativeBound.
@@ -80,8 +80,8 @@ Section UniformDerivative.
                   (fun y h1 h2 => derivable_pt_lim_minus _ _ y _ _ (hd m y h1 h2) (hd N y h1 h2))
                   (fun y h1 h2 => _) (Rlt_le_incl _ _ lx) (Rlt_le_incl _ _ xh)
                   (Rlt_le_incl _ _ l1) (Rlt_le_incl _ _ l2)))).
-      - ring_paths.
-      - ring_paths.
+      - cring_paths.
+      - cring_paths.
       - refine (Rlt_le_incl _ _ (Rle_lt_trans _ _ _ (Rdist_tri _ _ (g y)) _)).
         refine (Rlt_rewrite_r (Rhalf_sum (eps / 2 / 2)) (Rplus_lt_compat _ _ _ _ _ _)).
         + exact (hN m y hm h1 h2).
@@ -93,9 +93,9 @@ Section UniformDerivative.
     assert (q3 : Rabs (/ h * (f (x + h) - f x) - quotient (fn N) x h) ≤ eps / 2 / 2).
     { refine (Un_cv_le_const _ _ _ (Un_cv_shift _ _ N q2) (fun m => _)). cbn beta.
       refine (Rle_rewrite_l (ap Rabs _) (close (m + N)%nat (leq_add_l N m))).
-      unfold quotient. ring_paths. }
+      unfold quotient. cring_paths. }
     assert (lim : Rdist (quotient f x h) (quotient (fn N) x h) ≤ eps / 2 / 2).
-    { refine (Rle_rewrite_l (ap Rabs _) q3). unfold quotient. ring_paths. }
+    { refine (Rle_rewrite_l (ap Rabs _) q3). unfold quotient. cring_paths. }
     refine (Rle_lt_trans _ _ _ (Rdist_tri _ _ (quotient (fn N) x h)) _).
     refine (Rlt_rewrite_r (Rquarter_sum eps) (Rplus_le_lt_compat _ _ _ _ lim _)).
     refine (Rle_lt_trans _ _ _ (Rdist_tri _ _ (fn' N x)) (Rplus_lt_compat _ _ _ _ _ _)).

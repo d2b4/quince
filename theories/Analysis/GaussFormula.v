@@ -27,7 +27,7 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Notations.
+From Quince.Hierarchy Require Import Notations CRingTactic.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Archimedean.
 From Quince.Analysis Require Import Exp Ln Rpower TaylorPoly GammaReal LogConvexUnique
   ConvexFunction BohrMollerup RisingProduct GammaChordBounds Sequences LimitAlgebra LimitOrder.
@@ -57,7 +57,7 @@ Proof.
   pose proof (ln_le N (N + 1) hN ltac:(linarith)) as l.
   pose proof (Rmult_le_pos (1 - x) (ln (N + 1) - ln N) ltac:(linarith) ltac:(linarith)) as p.
   assert (e : (1 - x) * (ln (N + 1) - ln N) = ln (N + 1) - ln N - (x * ln (N + 1) - x * ln N))
-    by ring_paths.
+    by cring_paths.
   rewrite e in p. linarith.
 Qed.
 
@@ -72,7 +72,7 @@ Section Gauss.
       = Rpower (INR (S k)) x * gamma_ext (INR (S k) + 1) * gamma_ext x
         / gamma_ext (INR (S k) + 1 + x).
   Proof.
-    assert (e : INR (S k) + 1 + x = x + INR (S (S k))) by (cbn [INR]; ring_paths).
+    assert (e : INR (S k) + 1 + x = x + INR (S (S k))) by (cbn [INR]; cring_paths).
     rewrite e, (gamma_ext_rising x hx), gamma_ext_nat_succ. unfold gauss_seq.
     field_paths. split.
     - exact (Rlt_Req_neq' _ (gamma_ext_pos x hx)).
@@ -91,7 +91,7 @@ Section Gauss.
                   (Rlt_le_incl _ _ (Rmult_lt_0_compat _ _ hG (Rinv_pos _ hB))) l) as m.
     assert (e1 : Rpower (INR (S k)) x * gamma_ext (INR (S k) + 1) * (gamma_ext x / B)
                  = Rpower (INR (S k)) x * gamma_ext (INR (S k) + 1) * gamma_ext x / B)
-      by ring_paths.
+      by cring_paths.
     assert (e2 : B * (gamma_ext x / B) = gamma_ext x)
       by (field_paths; exact (Rlt_Req_neq' _ hB)).
     rewrite e1, e2 in m. exact m.
@@ -103,7 +103,7 @@ Section Gauss.
     rewrite (gauss_seq_gamma x hx k).
     pose proof (INR_S_pos k) as hN.
     set (N := INR (S k)).
-    assert (eN : INR (S (S k)) = N + 1) by (unfold N; cbn [INR]; ring_paths).
+    assert (eN : INR (S (S k)) = N + 1) by (unfold N; cbn [INR]; cring_paths).
     rewrite eN.
     set (B := gamma_ext (N + 1 + x)).
     set (F := gamma_ext (N + 1)).
@@ -130,9 +130,9 @@ Section Gauss.
                   (Rlt_le_incl _ _ (Rmult_lt_0_compat _ _ (Rmult_lt_0_compat _ _ hF hG)
                                  (Rinv_pos _ hB))) r) as m2.
     assert (e1 : G * (N / (N + 1)) * (Rpower (N + 1) x * F / B)
-                 = N / (N + 1) * Rpower (N + 1) x * (F * G / B)) by ring_paths.
-    assert (e2 : Rpower N x * (F * G / B) = Rpower N x * F * G / B) by ring_paths.
-    assert (e3 : G * (N / (N + 1)) * 1 = G * (N / (N + 1))) by ring_paths.
+                 = N / (N + 1) * Rpower (N + 1) x * (F * G / B)) by cring_paths.
+    assert (e2 : Rpower N x * (F * G / B) = Rpower N x * F * G / B) by cring_paths.
+    assert (e3 : G * (N / (N + 1)) * 1 = G * (N / (N + 1))) by cring_paths.
     rewrite e1, e3 in m1. rewrite e2 in m2. exact (Rle_trans _ _ _ m1 m2).
   Qed.
 
@@ -145,7 +145,7 @@ Section Gauss.
     refine (Un_cv_squeeze (fun k => gamma_ext x * (1 - / INR (S (S k)))) _
               (fun _ => gamma_ext x) _ _ (Un_cv_const _)
               (gauss_seq_ge x hx hx1) (gauss_seq_le x hx)).
-    assert (e : gamma_ext x = gamma_ext x * (1 - 0)) by ring_paths.
+    assert (e : gamma_ext x = gamma_ext x * (1 - 0)) by cring_paths.
     refine (transport (Un_cv _) e^ _).
     apply CV_scal, (CV_minus (fun _ => 1) _ 1 0 (Un_cv_const 1)).
     exact (Un_cv_shift_S _ _ Un_cv_inv_INR).
@@ -171,7 +171,7 @@ Section Gauss.
   Proof.
     refine (Un_cv_squeeze (fun k => 1 - (x + 1) * / INR (S k)) _ (fun _ => 1) _ _
               (Un_cv_const 1) _ _).
-    - assert (e : (1 : R) = 1 - (x + 1) * 0) by ring_paths.
+    - assert (e : (1 : R) = 1 - (x + 1) * 0) by cring_paths.
       refine (transport (Un_cv _) e^ _).
       exact (CV_minus (fun _ => 1) _ 1 _ (Un_cv_const 1) (CV_scal _ _ _ Un_cv_inv_INR)).
     - intro k. pose proof (INR_S_pos k) as hN.
@@ -196,7 +196,7 @@ Section Gauss.
     apply Un_cv_unshift_S.
     refine (Un_cv_ext _ _ _ (fun k => (gauss_seq_succ x hx k)^) _).
     rewrite (gamma_ext_succ x hx).
-    assert (e : x * gamma_ext x = x * gamma_ext x * 1) by ring_paths.
+    assert (e : x * gamma_ext x = x * gamma_ext x * 1) by cring_paths.
     refine (transport (Un_cv _) e^ _).
     exact (CV_mult _ _ _ _ (CV_scal x _ _ (Un_cv_shift_S _ _ c)) (cv_ratio x hx)).
   Qed.
@@ -208,7 +208,7 @@ Section Gauss.
     - cbn [INR] in hm. exact (gauss_formula_unit x hx ltac:(linarith)).
     - destruct (Rle_lt_dec x 1) as [l | g].
       + exact (gauss_formula_unit x hx l).
-      + assert (e : x = (x - 1) + 1) by ring_paths.
+      + assert (e : x = (x - 1) + 1) by cring_paths.
         rewrite e. apply (gauss_formula_succ (x - 1) ltac:(linarith)).
         apply IH; [linarith |]. cbn [INR] in hm. linarith.
   Qed.

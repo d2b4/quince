@@ -21,11 +21,10 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Dist.
+From Quince.Hierarchy Require Import Operations Notations CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Dist.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences CauchyComplete Complex ComplexModulus.
-From Stdlib Require Import Setoid Morphisms Ring Field.
 Local Open Scope hierarchy_scope.
 
 (** * 1. Convergence, through the parts *)
@@ -41,7 +40,7 @@ Example C_cv_const (c : C) : C_cv (fun _ => c) c.
 Proof.
   intros eps he. apply tr. exists 0%nat. intros n _.
   refine (Rle_lt_trans _ _ _ _ he). right.
-  refine (ap Cmod (path_C _ 0 _ _) @ Cmod_0); cbn; ring_paths.
+  refine (ap Cmod (path_C _ 0 _ _) @ Cmod_0); cbn; cring_paths.
 Qed.
 
 Lemma C_cv_Re (u : nat -> C) (l : C) (h : C_cv u l) : Un_cv (fun n => Re (u n)) (Re l).
@@ -92,7 +91,7 @@ Example C_Cauchy_crit_const (c : C) : C_Cauchy_crit (fun _ => c).
 Proof.
   intros eps he. apply tr. exists 0%nat. intros n m _ _.
   refine (Rle_lt_trans _ _ _ _ he). right.
-  refine (ap Cmod (path_C _ 0 _ _) @ Cmod_0); cbn; ring_paths.
+  refine (ap Cmod (path_C _ 0 _ _) @ Cmod_0); cbn; cring_paths.
 Qed.
 
 Lemma C_Cauchy_Re (u : nat -> C) (h : C_Cauchy_crit u) : Cauchy_crit (fun n => Re (u n)).
@@ -117,7 +116,7 @@ Proof.
   exists N. intros n m hn hm.
   pose proof (hN n hn) as k1. pose proof (hN m hm) as k2.
   assert (e : u n - u m = (u n - l) + - (u m - l)).
-  { apply path_C; cbn; ring_paths. }
+  { apply path_C; cbn; cring_paths. }
   pose proof (Cmod_triangle (u n - l) (- (u m - l))) as t.
   rewrite <- e, Cmod_neg in t. linarith.
 Qed.

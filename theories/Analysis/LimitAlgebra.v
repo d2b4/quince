@@ -17,7 +17,7 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations RangeSum.
+From Quince.Hierarchy Require Import Operations Notations RangeSum CRingTactic.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Dist MinMax.
 From Quince.Analysis Require Import Sequences.
 From Stdlib Require Import Setoid Morphisms Ring Field.
@@ -93,7 +93,7 @@ Proof.
   - intro n. destruct (leq_dichotomy N n) as [Hn | Hn].
     + refine (Rle_trans _ (Rabs l + 1) _ _ (Rmax_r _ _)). apply Rlt_le_incl.
       refine (Rlt_rewrite_l _ (Rlt_rewrite_r _ (Rplus_lt_compat_r _ _ (Rabs l)
-                (Rle_lt_trans _ _ _ (Rabs_triang_inv (u n) l) (HN n Hn))))); ring_paths.
+                (Rle_lt_trans _ _ _ (Rabs_triang_inv (u n) l) (HN n Hn))))); cring_paths.
     + exact (Rle_trans _ _ _ (fold_range_Rmax_le (fun k => Rabs (u k)) N n Hn) (Rmax_l _ _)).
 Qed.
 

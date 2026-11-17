@@ -23,8 +23,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations RangeSum.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Dist.
+From Quince.Hierarchy Require Import Operations Notations RangeSum CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle Dist.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences CauchyComplete AbsoluteSeries.
 Local Open Scope hierarchy_scope.
@@ -36,20 +36,20 @@ Lemma sum_by_parts (d w : nat -> R) (n : nat)
     = sum_range d n * w n + sum_range (fun j => sum_range d (S j) * (w j - w (S j))) n.
 Proof.
   induction n as [| n IH].
-  - change (0 = 0 * w 0%nat + 0). ring_paths.
+  - change (0 = 0 * w 0%nat + 0). cring_paths.
   - change (sum_range (fun j => d j * w j) n + d n * w n
             = (sum_range d n + d n) * w (S n)
               + (sum_range (fun j => sum_range d (S j) * (w j - w (S j))) n
                  + (sum_range d n + d n) * (w n - w (S n)))).
-    rewrite IH. ring_paths.
+    rewrite IH. cring_paths.
 Qed.
 
 Lemma sum_range_telescope (w : nat -> R) (n : nat)
   : sum_range (fun j => w j - w (S j)) n = w 0%nat - w n.
 Proof.
-  induction n as [| n IH]; [change (0 = w 0%nat - w 0%nat); ring_paths |].
+  induction n as [| n IH]; [change (0 = w 0%nat - w 0%nat); cring_paths |].
   change (sum_range (fun j => w j - w (S j)) n + (w n - w (S n)) = w 0%nat - w (S n)).
-  rewrite IH. ring_paths.
+  rewrite IH. cring_paths.
 Qed.
 
 (** * 2. Abel's inequality *)
@@ -67,7 +67,7 @@ Proof.
     rewrite <- sum_range_telescope, sum_range_mult_l. refine (sum_range_le _ _ n (fun j _ => _)).
     assert (q : 0 ≤ w j - w (S j)) by (pose proof (hw j); linarith).
     rewrite Rabs_mult, (Rabs_pos_eq _ q). exact (Rmult_le_compat_r _ _ _ q (hS (S j))). }
-  assert (e : eta * w n + eta * (w 0%nat - w n) = eta * w 0%nat) by ring_paths.
+  assert (e : eta * w n + eta * (w 0%nat - w n) = eta * w 0%nat) by cring_paths.
   rewrite <- e. exact (Rplus_le_compat _ _ _ _ h1 h2).
 Qed.
 
@@ -86,18 +86,18 @@ Section Weighted.
     unfold Rdist. rewrite sum_range_add_tail.
     assert (e : sum_range (fun j => d j * w j) m + sum_range (fun j => d (j + m)%nat * w (j + m)%nat) i
                 - sum_range (fun j => d j * w j) m
-                = sum_range (fun j => d (j + m)%nat * w (j + m)%nat) i) by ring_paths.
+                = sum_range (fun j => d (j + m)%nat * w (j + m)%nat) i) by cring_paths.
     rewrite e.
     refine (Rle_trans _ _ _ (abel_ineq (fun j => d (j + m)%nat) (fun j => w (j + m)%nat) eta
                                (fun j => hw0 _) (fun j => hw _) (fun i' => _) i) _).
     - pose proof (h i') as k. rewrite sum_range_add_tail in k.
       assert (e' : sum_range d m + sum_range (fun j => d (j + m)%nat) i' - sum_range d m
-                   = sum_range (fun j => d (j + m)%nat) i') by ring_paths.
+                   = sum_range (fun j => d (j + m)%nat) i') by cring_paths.
       rewrite e' in k. exact k.
     - pose proof (h 0%nat) as k. pose proof (Rabs_pos (sum_range d (0 + m) - sum_range d m)).
       pose proof (hw1 m). pose proof (hw0 m).
       refine (Rle_trans _ (eta * 1) _ (Rmult_le_compat_l _ _ _ _ (hw1 m)) _); [linarith |].
-      refine (Rle_rewrite_l _ (Rle_refl eta)). ring_paths.
+      refine (Rle_rewrite_l _ (Rle_refl eta)). cring_paths.
   Qed.
 
   Theorem weighted_cauchy : Cauchy_crit (sum_range (fun j => d j * w j)).
@@ -119,4 +119,4 @@ End Weighted.
 
 Example sum_by_parts_one (d w : nat -> R)
   : sum_range (fun j => d j * w j) 1 = d 0%nat * w 1%nat + d 0%nat * (w 0%nat - w 1%nat).
-Proof. rewrite sum_by_parts. cbn. ring_paths. Qed.
+Proof. rewrite sum_by_parts. cbn. cring_paths. Qed.

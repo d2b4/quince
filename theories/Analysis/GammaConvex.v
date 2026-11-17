@@ -29,7 +29,7 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations Orders.
+From Quince.Hierarchy Require Import Operations Notations Orders CRingTactic.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs.
 From Quince.Analysis Require Import Exp Ln Rpower Young Continuity Integral IntegralLinear
   IntegralContinuous Primitive Improper ImproperLeft ImproperComparison ImproperExp GammaReal.
@@ -41,7 +41,7 @@ Local Open Scope hierarchy_scope.
 
 Lemma euler_integrand_exp (s t : R) : euler_integrand s t = exp ((s - 1) * ln t - t).
 Proof.
-  unfold euler_integrand, exp_decay, Rpower. rewrite <- exp_plus. apply ap. ring_paths.
+  unfold euler_integrand, exp_decay, Rpower. rewrite <- exp_plus. apply ap. cring_paths.
 Qed.
 
 Lemma euler_integrand_lower (s t : R) (h1 : 1 ≤ t) (h2 : t ≤ 2)
@@ -55,8 +55,8 @@ Proof.
   assert (q1 : 0 ≤ Rabs (s - 1) + (s - 1)) by linarith.
   assert (q2 : 0 ≤ 1 - ln t) by linarith.
   pose proof (Rmult_le_pos _ _ q1 l0) as m1. pose proof (Rmult_le_pos _ _ (Rabs_pos (s - 1)) q2) as m2.
-  assert (E1 : (Rabs (s - 1) + (s - 1)) * ln t = Rabs (s - 1) * ln t + (s - 1) * ln t) by ring_paths.
-  assert (E2 : Rabs (s - 1) * (1 - ln t) = Rabs (s - 1) - Rabs (s - 1) * ln t) by ring_paths.
+  assert (E1 : (Rabs (s - 1) + (s - 1)) * ln t = Rabs (s - 1) * ln t + (s - 1) * ln t) by cring_paths.
+  assert (E2 : Rabs (s - 1) * (1 - ln t) = Rabs (s - 1) - Rabs (s - 1) * ln t) by cring_paths.
   rewrite E1 in m1. rewrite E2 in m2. clear E1 E2.
   linarith.
 Qed.
@@ -87,7 +87,7 @@ Section GammaConvex.
 
   Lemma exp_minus_ln (a A : R) (hA : 0 < A) : exp (a - ln A) = / A * exp a.
   Proof.
-    assert (e : a - ln A = - ln A + a) by ring_paths.
+    assert (e : a - ln A = - ln A + a) by cring_paths.
     rewrite e, exp_plus, exp_Ropp, (exp_ln A hA). reflexivity.
   Qed.
 
@@ -103,12 +103,12 @@ Section GammaConvex.
     set (u := x1 * g + h - ln A). set (v := x2 * g + h - ln B).
     assert (e1 : exp ((lam * x1 + (1 - lam) * x2) * g + h)
                  = Rpower A lam * Rpower B (1 - lam) * exp (lam * u + (1 - lam) * v)).
-    { unfold Rpower. rewrite <- !exp_plus. apply ap. unfold u, v. ring_paths. }
+    { unfold Rpower. rewrite <- !exp_plus. apply ap. unfold u, v. cring_paths. }
     rewrite e1.
     refine (Rmult_le_compat_l _ _ _ _ _).
     - exact (Rlt_le_incl _ _ (Rmult_lt_0_compat _ _ (Rpower_pos _ _) (Rpower_pos _ _))).
     - refine (Rle_rewrite_r _ (convex_exp u v lam tt tt h0 h1)).
-      unfold u, v. rewrite (exp_minus_ln _ A hA), (exp_minus_ln _ B hB). ring_paths.
+      unfold u, v. rewrite (exp_minus_ln _ A hA), (exp_minus_ln _ B hB). cring_paths.
   Qed.
 
   (** The case [g = ln t], [h = - ln t - t]:
@@ -120,7 +120,7 @@ Section GammaConvex.
         * (lam * / A * euler_integrand x t + (1 - lam) * / B * euler_integrand y t).
   Proof.
     assert (e : forall s, euler_integrand s t = exp (s * ln t + (- ln t - t)))
-      by (intro s; rewrite euler_integrand_exp; apply ap; ring_paths).
+      by (intro s; rewrite euler_integrand_exp; apply ap; cring_paths).
     rewrite !e. exact (exp_affine_convex _ _ x y lam A B h0 h1 hA hB).
   Qed.
 
@@ -151,7 +151,7 @@ Section GammaConvex.
                   (euler_tail z).2 gt) as it.
     assert (e : C * (a * (euler_head x hx).1 + b * (euler_head y hy).1)
                 + C * (a * (euler_tail x).1 + b * (euler_tail y).1) = C * (a * A + b * B))
-      by (unfold A, B, gamma; ring_paths).
+      by (unfold A, B, gamma; cring_paths).
     assert (e' : C * (a * A + b * B) = C).
     { unfold a, b. field_paths. split; apply Rlt_Req_neq'; assumption. }
     unfold gamma at 1. rewrite <- e', <- e. clearbody A B C a b z. clear e e'.

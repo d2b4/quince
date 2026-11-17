@@ -34,7 +34,7 @@
     docs/sources/licenses/FormalML.md. *)
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations Ring RangeSum.
+From Quince.Hierarchy Require Import Operations Notations Ring RangeSum CRingTactic.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Dist MinMax Archimedean.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences LimitAlgebra LimitOrder Series ProductDivergent.
@@ -58,7 +58,7 @@ Section Scale.
   Proof.
     intros eps he. pose proof (hg (/ eps)) as w. strip_truncations. destruct w as [N hN].
     apply tr. exists N. intros n hn. specialize (hN (S n) (leq_succ_r hn)).
-    unfold Rdist. assert (e : scale n - 0 = scale n) by ring_paths.
+    unfold Rdist. assert (e : scale n - 0 = scale n) by cring_paths.
     rewrite e, (Rabs_pos_eq _ (Rlt_le_incl _ _ (scale_pos n))).
     pose proof (Rinv_pos _ he) as ie. pose proof (sum_range_nonneg g (S n) (fun i _ => hg0 i)).
     assert (c : / eps < 1 + G (S n)) by linarith.
@@ -75,9 +75,9 @@ Section Scale.
     pose proof (sum_range_nonneg g n0 (fun i _ => hg0 i)) as q0.
     assert (qp : 0 < 1 + G n0) by linarith. pose proof (Rlt_le_incl _ _ (Rinv_pos _ qp)) as iq.
     revert hn. induction hm as [| n hm IH]; intros hn.
-    - assert (e : (G m - G m) * / (1 + G n0) = 0) by ring_paths. rewrite e.
+    - assert (e : (G m - G m) * / (1 + G n0) = 0) by cring_paths. rewrite e.
       assert (e' : sum_range (fun k => scale k * g k) m - sum_range (fun k => scale k * g k) m = 0)
-        by ring_paths.
+        by cring_paths.
       rewrite e'. exact (Rle_refl 0).
     - specialize (IH (leq_trans (leq_succ_r (leq_refl n)) hn)).
       pose proof (sum_range_le_length g hg0 (S n) n0 hn) as gm.
@@ -88,8 +88,8 @@ Section Scale.
         with (sum_range (fun k => scale k * g k) n + scale n * g n).
       change (G (S n)) with (G n + g n).
       assert (e : (G n + g n - G m) * / (1 + G n0)
-                  = (G n - G m) * / (1 + G n0) + g n * / (1 + G n0)) by ring_paths.
-      rewrite e. assert (e2 : g n * scale n = scale n * g n) by ring_paths. rewrite e2 in k. linarith.
+                  = (G n - G m) * / (1 + G n0) + g n * / (1 + G n0)) by cring_paths.
+      rewrite e. assert (e2 : g n * scale n = scale n * g n) by cring_paths. rewrite e2 in k. linarith.
   Qed.
 
   Theorem scale_diverge : cv_infty (sum_range (fun n => scale n * g n)).
@@ -134,13 +134,13 @@ Proof.
   pose proof (Rmax_l (Rmax al ((1 + b) * r)) ((1 + b) * xa - r * gm)) as m1.
   pose proof (Rmax_r (Rmax al ((1 + b) * r)) ((1 + b) * xa - r * gm)) as m2.
   pose proof (Rmax_l al ((1 + b) * r)) as m3. pose proof (Rmax_r al ((1 + b) * r)) as m4.
-  assert (e : (1 + b - gm) * xa = (1 + b) * xa - gm * xa) by ring_paths.
+  assert (e : (1 + b - gm) * xa = (1 + b) * xa - gm * xa) by cring_paths.
   pose proof (Rmult_le_pos _ _ hgm hxa) as gx.
   destruct h' as [h1 | h1]; [linarith |]. rewrite e in h1.
   (* below [r] the bound is [(1 + b) r], above it [gm xa ≥ r gm] *)
   destruct (Rle_lt_dec r xa) as [c | c].
   - pose proof (Rmult_le_compat_l _ _ _ hgm c) as k.
-    assert (e2 : gm * r = r * gm) by ring_paths. rewrite e2 in k. linarith.
+    assert (e2 : gm * r = r * gm) by cring_paths. rewrite e2 in k. linarith.
   - assert (b1 : 0 ≤ 1 + b) by linarith.
     pose proof (Rmult_le_compat_l _ _ _ b1 (Rlt_le_incl _ _ c)) as k. linarith.
 Qed.
@@ -165,9 +165,9 @@ Section Scaled.
     assert (c1 : Un_cv (fun n => (1 + b n) * scale g n) 0).
     { pose proof (CV_mult _ _ _ _ (CV_plus _ _ _ _ (Un_cv_const 1) (infinite_sum_cv_0 b lb hb))
                     (scale_lim g hg0 hg)) as c.
-      assert (e : (1 + 0) * (0 : R) = 0) by ring_paths. rewrite e in c. exact c. }
+      assert (e : (1 + 0) * (0 : R) = 0) by cring_paths. rewrite e in c. exact c. }
     assert (c2 : Un_cv (fun n => al n + (1 + b n) * scale g n) 0).
-    { pose proof (CV_plus _ _ _ _ hal c1) as c. assert (e : (0 : R) + 0 = 0) by ring_paths.
+    { pose proof (CV_plus _ _ _ _ hal c1) as c. assert (e : (0 : R) + 0 = 0) by cring_paths.
       rewrite e in c. exact c. }
     refine (Un_cv_squeeze (fun _ => 0) _ _ _ (Un_cv_const 0) c2 scaled_alpha_nonneg (fun n => _)).
     pose proof (Rmult_le_pos _ _ (ltac:(pose proof (hb0 n); linarith) : 0 ≤ 1 + b n)

@@ -20,7 +20,7 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations.
+From Quince.Hierarchy Require Import Operations Notations CRingTactic.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Continuity Derivatives MeanValue Integral Primitive Pi
@@ -34,7 +34,7 @@ Section Arctan.
   (** * 1. [tan] on [(- π / 2, π / 2)] *)
 
   Lemma tan_opp (x : R) : tan (- x) = - tan x.
-  Proof. unfold tan. rewrite (fst (sin_cos_neg x)), (snd (sin_cos_neg x)). ring_paths. Qed.
+  Proof. unfold tan. rewrite (fst (sin_cos_neg x)), (snd (sin_cos_neg x)). cring_paths. Qed.
 
   Lemma tan_strict_incr (x y : R) : - (pi / 2) < x -> x < y -> y < pi / 2 -> tan x < tan y.
   Proof.
@@ -85,7 +85,7 @@ Section Arctan.
     { destruct r as [r | r]; [exact r |]. rewrite <- r, e in fb. exact (Empty_rec (Rlt_irrefl _ fb)). }
     refine (q', r', _). pose proof (cos_pos_pi_half x q' r') as c.
     assert (e' : sin x = y * cos x)
-      by (refine (_ @ ap (fun w => w + y * cos x) e @ _); ring_paths).
+      by (refine (_ @ ap (fun w => w + y * cos x) e @ _); cring_paths).
     unfold tan. rewrite e'. field_paths. exact (Rlt_Req_neq' _ c).
   Defined. (* data: the point, which [arctan] reads *)
 
@@ -137,7 +137,7 @@ Section Arctan.
     destruct (Rle_lt_dec 0 (arctan y)) as [k | k].
     - pose proof (primitive_atan_density_tan 0 _ k
                     (fun t u v => hcos t ltac:(linarith) ltac:(linarith))) as e.
-      rewrite tan_0, tan_arctan in e. rewrite e. ring_paths.
+      rewrite tan_0, tan_arctan in e. rewrite e. cring_paths.
     - pose proof (primitive_atan_density_tan _ 0 (Rlt_le_incl _ _ k)
                     (fun t u v => hcos t ltac:(linarith) ltac:(linarith))) as e.
       pose proof (tan_strict_incr _ _ a k p) as hy.
@@ -146,7 +146,7 @@ Section Arctan.
         as pr.
       rewrite (primitive_lt _ _ 0 y hy pr).
       rewrite (primitive_le _ _ y 0 (Rlt_le_incl _ _ hy) pr) in e.
-      rewrite e. ring_paths.
+      rewrite e. cring_paths.
   Qed.
 
   (** For [y ≥ 0], [arctan y] is the integral of [1 / (1 + x²)] over

@@ -23,7 +23,7 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import Operations Notations Ring Field.
+From Quince.Hierarchy Require Import Operations Notations Ring Field CRingTactic.
 From Quince.Reals Require Import Axioms Ring Order Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Stdlib Require Import Setoid Morphisms Ring Field.
@@ -75,7 +75,7 @@ Proof. reflexivity. Qed.
 (** * 3. The commutative ring *)
 
 (** Each law of [C] is two laws of [R], one per part. *)
-Local Ltac C_parts := intros; apply path_C; cbn; ring_paths.
+Local Ltac C_parts := intros; apply path_C; cbn; cring_paths.
 
 Definition C_cring : IsCommutativeRing C.
 Proof.
@@ -114,7 +114,7 @@ Proof.
   constructor.
   - exact _.
   - intro e. exact (R1_neq_R0 (ap Re e)).
-  - apply path_C; cbn; ring_paths.
+  - apply path_C; cbn; cring_paths.
   - intros z ne. pose proof (C_norm_sq_pos z ne) as p. apply path_C; cbn.
     + unfold C_norm_sq in *. field_lra.
     + unfold C_norm_sq in *. field_lra.
@@ -135,16 +135,16 @@ Example Im_Ci : Im Ci = 1.
 Proof. reflexivity. Qed.
 
 Lemma C_of_R_plus (x y : R) : C_of_R (x + y) = C_of_R x + C_of_R y.
-Proof. apply path_C; cbn; ring_paths. Qed.
+Proof. apply path_C; cbn; cring_paths. Qed.
 
 Lemma C_of_R_mult (x y : R) : C_of_R (x * y) = C_of_R x * C_of_R y.
-Proof. apply path_C; cbn; ring_paths. Qed.
+Proof. apply path_C; cbn; cring_paths. Qed.
 
 Lemma C_of_R_neg (x : R) : C_of_R (- x) = - C_of_R x.
-Proof. apply path_C; cbn; ring_paths. Qed.
+Proof. apply path_C; cbn; cring_paths. Qed.
 
 Lemma Ci_sq : Ci * Ci = - (1 : C).
-Proof. apply path_C; cbn; ring_paths. Qed.
+Proof. apply path_C; cbn; cring_paths. Qed.
 
 Lemma C_parts (z : C) : z = C_of_R (Re z) + Ci * C_of_R (Im z).
-Proof. apply path_C; cbn; ring_paths. Qed.
+Proof. apply path_C; cbn; cring_paths. Qed.

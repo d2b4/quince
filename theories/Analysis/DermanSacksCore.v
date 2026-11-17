@@ -30,8 +30,8 @@
     docs/sources/licenses/FormalML.md. *)
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations RangeSum.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Dist MinMax.
+From Quince.Hierarchy Require Import Operations Notations RangeSum CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Dist MinMax.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences CauchyComplete ProductDivergent.
 Local Open Scope hierarchy_scope.
@@ -69,7 +69,7 @@ Section Core.
   Proof.
     induction j as [| j IH].
     - change (xi k - (Sd k - Sd k) ≤ Rmax p (xi k - (Se k - Se k))).
-      refine (Rle_trans _ _ _ _ (Rmax_r _ _)). refine (Rle_rewrite_l _ (Rle_refl _)). ring_paths.
+      refine (Rle_trans _ _ _ _ (Rmax_r _ _)). refine (Rle_rewrite_l _ (Rle_refl _)). cring_paths.
     - change (xi (S (j + k)) - (Sd (j + k) + d (j + k)%nat - Sd k)
               ≤ Rmax p (xi k - (Se (j + k) + e (j + k)%nat - Se k))).
       pose proof (Rmax_sub_le (alpha (j + k)%nat) (xi (j + k)%nat + d (j + k)%nat - e (j + k)%nat)
@@ -85,7 +85,7 @@ Section Core.
                    ≤ Rmax p (xi k - (Se (j + k) + e (j + k)%nat - Se k))).
       { refine (Rmax_lub _ _ _ (Rmax_l _ _) (Rle_trans _ _ _ m2 (Rle_rewrite_r _ (Rle_refl _)))).
         assert (q : xi k - (Se (j + k) - Se k) - e (j + k)%nat = xi k - (Se (j + k) + e (j + k)%nat - Se k))
-          by ring_paths.
+          by cring_paths.
         rewrite q. reflexivity. }
       linarith.
   Qed.

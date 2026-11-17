@@ -46,8 +46,8 @@
     docs/sources/licenses/FormalML.md. *)
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations RangeSum OrderedSquares.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Dist.
+From Quince.Hierarchy Require Import Operations Notations RangeSum OrderedSquares CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle Dist.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences LimitAlgebra Series AbsoluteSeries
   InfiniteProduct Sqrt.
@@ -62,11 +62,11 @@ Lemma prod_seg_S_front (a : nat -> R) (m k : nat)
   : prod_seg a m (S k) = a m * prod_seg a (S m) k.
 Proof.
   induction k as [| k IH].
-  - change (1 * a m = a m * 1). ring_paths.
+  - change (1 * a m = a m * 1). cring_paths.
   - change (prod_seg a m (S k) * a (S k + m)%nat = a m * (prod_seg a (S m) k * a (k + S m)%nat)).
     rewrite IH, nat_add_succ_r.
     change (a m * prod_seg a (S m) k * a (S (k + m)) = a m * (prod_seg a (S m) k * a (S (k + m)))).
-    ring_paths.
+    cring_paths.
 Qed.
 
 Lemma prod_seg_nonneg (a : nat -> R) (h : forall k, 0 ≤ a k) (m k : nat) : 0 ≤ prod_seg a m k.
@@ -93,13 +93,13 @@ Section Unroll.
   Lemma recursion_unroll (k m : nat) : V (k + m)%nat ≤ prod_seg G m k * V m + noise_sum G s m k.
   Proof.
     induction k as [| k IH] in m |- *.
-    - change (V m ≤ 1 * V m + 0). refine (Rle_rewrite_r _ (Rle_refl _)). ring_paths.
+    - change (V m ≤ 1 * V m + 0). refine (Rle_rewrite_r _ (Rle_refl _)). cring_paths.
     - pose proof (IH (S m)) as h. rewrite nat_add_succ_r in h.
       pose proof (prod_seg_nonneg G hG (S m) k) as p.
       refine (Rle_trans _ _ _ h _). rewrite prod_seg_S_front.
       refine (Rle_rewrite_r _ (Rplus_le_compat_r _ _ _ (Rmult_le_compat_l _ _ _ p (hV m)))).
       change (noise_sum G s m (S k)) with (s m * prod_seg G (S m) k + noise_sum G s (S m) k).
-      ring_paths.
+      cring_paths.
   Qed.
 End Unroll.
 
@@ -111,14 +111,14 @@ Lemma noise_sum_le (G s : nat -> R) (A : R) (hs : forall n, 0 ≤ s n)
 Proof.
   induction k as [| k IH] in m |- *.
   - change (0 ≤ A * (sum_range s m - sum_range s m)).
-    refine (Rle_rewrite_r _ (Rle_refl 0)). ring_paths.
+    refine (Rle_rewrite_r _ (Rle_refl 0)). cring_paths.
   - change (s m * prod_seg G (S m) k + noise_sum G s (S m) k
             ≤ A * (sum_range s (S (k + m)) - sum_range s m)).
     pose proof (IH (S m)) as h. rewrite nat_add_succ_r in h.
     pose proof (Rmult_le_compat_l _ _ _ (hs m) (hA (S m) k)) as q.
     change (sum_range s (S m)) with (sum_range s m + s m) in h.
     change (sum_range s (S (k + m))) with (sum_range s (k + m) + s (k + m)%nat) in h |- *.
-    refine (Rle_rewrite_r _ (Rplus_le_compat _ _ _ _ q h)). ring_paths.
+    refine (Rle_rewrite_r _ (Rplus_le_compat _ _ _ _ q h)). cring_paths.
 Qed.
 
 (** * 3. The limit *)
@@ -210,7 +210,7 @@ Section Squares.
     refine (recursion_lim_0_le_1 (fun n => F n * F n) _ _ l (fun n => Rmult_lt_0_compat _ _ (hF n) (hF n))
               (fun n => _) (fun n => Rle_0_sqr _) (fun n => Rle_0_sqr _) hV (prod_lim_sqr F hP) hsum).
     pose proof (Rlt_le_incl _ _ (hF n)) as h0.
-    refine (Rle_rewrite_r _ (mult_le_both _ _ _ _ h0 h0 (hF1 n) (hF1 n))). ring_paths.
+    refine (Rle_rewrite_r _ (mult_le_both _ _ _ _ h0 h0 (hF1 n) (hF1 n))). cring_paths.
   Qed.
 
   Theorem recursion_sqr_root_lim_0 : Un_cv V 0.
@@ -220,10 +220,10 @@ End Squares.
 (** * 5. Examples *)
 
 Example prod_seg_two (a : nat -> R) : prod_seg a 1 2 = a 1%nat * a 2%nat.
-Proof. cbn. ring_paths. Qed.
+Proof. cbn. cring_paths. Qed.
 
 Example noise_sum_one (G s : nat -> R) : noise_sum G s 3 1 = s 3%nat.
-Proof. cbn. ring_paths. Qed.
+Proof. cbn. cring_paths. Qed.
 
 Example noise_sum_two (G s : nat -> R) : noise_sum G s 0 2 = s 0%nat * G 1%nat + s 1%nat.
-Proof. cbn. ring_paths. Qed.
+Proof. cbn. cring_paths. Qed.

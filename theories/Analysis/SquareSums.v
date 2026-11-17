@@ -13,8 +13,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders OrderedRing RangeSum.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle.
+From Quince.Hierarchy Require Import Operations Notations Orders OrderedRing RangeSum CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle.
 From Quince.Numbers Require Import Linarith.
 
 Local Open Scope hierarchy_scope.
@@ -39,16 +39,16 @@ Lemma cross_le (a : nat -> R) (b : R) (m : nat)
 Proof.
   induction m as [| m IH].
   - change (2 * b * 0 ≤ 0 + 0 * (b * b)).
-    assert (z : 2 * b * 0 = 0 + 0 * (b * b)) by ring_paths. rewrite z. exact (Rle_refl _).
+    assert (z : 2 * b * 0 = 0 + 0 * (b * b)) by cring_paths. rewrite z. exact (Rle_refl _).
   - change (2 * b * (sum_range a m + a m)
             ≤ sum_range (fun i => a i * a i) m + a m * a m + (1 + INR m) * (b * b)).
     (* [2 b aₘ ≤ aₘ² + b²], as [(aₘ - b)² ≥ 0] *)
     pose proof (Rle_0_sqr (a m - b)) as s.
-    assert (e : (a m - b) * (a m - b) = a m * a m + b * b - 2 * b * a m) by ring_paths.
+    assert (e : (a m - b) * (a m - b) = a m * a m + b * b - 2 * b * a m) by cring_paths.
     rewrite e in s.
     assert (e1 : 2 * b * (sum_range a m + a m) = 2 * b * sum_range a m + 2 * b * a m)
-      by ring_paths.
-    assert (e3 : (1 + INR m) * (b * b) = b * b + INR m * (b * b)) by ring_paths.
+      by cring_paths.
+    assert (e3 : (1 + INR m) * (b * b) = b * b + INR m * (b * b)) by cring_paths.
     rewrite e1, e3. linarith.
 Qed.
 
@@ -62,11 +62,11 @@ Proof.
     pose proof (cross_le a (a m) m) as c.
     assert (e1 : (sum_range a m + a m) * (sum_range a m + a m)
                  = sum_range a m * sum_range a m + 2 * a m * sum_range a m + a m * a m)
-      by ring_paths.
+      by cring_paths.
     assert (e2 : (1 + INR m) * (sum_range (fun i => a i * a i) m + a m * a m)
                  = INR m * sum_range (fun i => a i * a i) m
                    + (sum_range (fun i => a i * a i) m + INR m * (a m * a m)) + a m * a m)
-      by ring_paths.
+      by cring_paths.
     rewrite e1, e2. linarith.
 Qed.
 
@@ -74,9 +74,9 @@ Lemma sum_range_le_const (v : nat -> R) (B : R) (h : forall i, v i ≤ B) (n : n
   : sum_range v n ≤ INR n * B.
 Proof.
   induction n as [| n IH].
-  - change (0 ≤ 0 * B). assert (z : 0 * B = 0) by ring_paths. rewrite z. exact (Rle_refl 0).
+  - change (0 ≤ 0 * B). assert (z : 0 * B = 0) by cring_paths. rewrite z. exact (Rle_refl 0).
   - change (sum_range v n + v n ≤ (1 + INR n) * B).
-    assert (e : (1 + INR n) * B = INR n * B + B) by ring_paths. rewrite e.
+    assert (e : (1 + INR n) * B = INR n * B + B) by cring_paths. rewrite e.
     pose proof (h n). linarith.
 Qed.
 
@@ -89,10 +89,10 @@ Proof.
   set (F := fun m => match dec (m < a)%nat with inl _ => 1 | inr _ => 0 end * g m).
   assert (e1 : sum_range F a = sum_range g a).
   { refine (fold_range_ext _ _ _ _ a _). intros i hi. unfold F.
-    destruct (dec (i < a)%nat) as [l | l]; [ring_paths | destruct (l hi)]. }
+    destruct (dec (i < a)%nat) as [l | l]; [cring_paths | destruct (l hi)]. }
   assert (e2 : sum_range (fun i => F (a + i)%nat) (M - a) = sum_range (fun _ => 0) (M - a)).
   { refine (fold_range_ext _ _ _ _ _ _). intros i _. unfold F.
-    destruct (dec (a + i < a)%nat) as [l | l]; [| ring_paths].
+    destruct (dec (a + i < a)%nat) as [l | l]; [| cring_paths].
     destruct (lt_irrefl _ (leq_trans (leq_succ (leq_add_r a i)) l)). }
-  rewrite e1, e2, sum_range_const. ring_paths.
+  rewrite e1, e2, sum_range_const. cring_paths.
 Qed.

@@ -21,8 +21,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle.
+From Quince.Hierarchy Require Import Operations Notations CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle.
 From Quince.Analysis Require Import Derivatives ChainRule PartialIncrement.
 From Quince.Numbers Require Import Linarith.
 Local Open Scope hierarchy_scope.
@@ -39,33 +39,33 @@ Section TaylorLocal.
   (** The derivative moves by at most [M |s|] from [a] to [a + s]. *)
   Lemma derivative_local (s : R) (hs : Rabs s < delta) : Rabs (l' (a + s) - l' a) ≤ M * Rabs s.
   Proof.
-    assert (e : forall u, a + u - a = u) by (intro u; ring_paths).
+    assert (e : forall u, a + u - a = u) by (intro u; cring_paths).
     pose proof (segment_increment (fun u => l' (a + u)) s 0 M) as k. cbv beta in k.
     assert (e2 : l' (a + s) - l' (a + 0) - s * 0 = l' (a + s) - l' a)
-      by (rewrite Rplus_0_r; ring_paths).
+      by (rewrite Rplus_0_r; cring_paths).
     rewrite e2 in k. apply k.
     intros u hu. exists (l'' (a + u)). split.
     - apply derivable_pt_lim_shift. apply hd2. rewrite e. exact (Rle_lt_trans _ _ _ hu hs).
-    - assert (z : l'' (a + u) - 0 = l'' (a + u)) by ring_paths. rewrite z.
+    - assert (z : l'' (a + u) - 0 = l'' (a + u)) by cring_paths. rewrite z.
       apply hb. rewrite e. exact (Rle_lt_trans _ _ _ hu hs).
   Qed.
 
   Theorem taylor_local (t : R) (ht : Rabs (t - a) < delta)
     : Rabs (l t - l a - (t - a) * l' a) ≤ M * ((t - a) * (t - a)).
   Proof.
-    assert (e : forall u, a + u - a = u) by (intro u; ring_paths).
+    assert (e : forall u, a + u - a = u) by (intro u; cring_paths).
     assert (hM : 0 ≤ M).
     { refine (Rle_trans _ _ _ (Rabs_pos (l'' a)) (hb a _)).
-      assert (z : a - a = 0) by ring_paths. rewrite z, Rabs_R0.
+      assert (z : a - a = 0) by cring_paths. rewrite z, Rabs_R0.
       exact (Rle_lt_trans _ _ _ (Rabs_pos _) ht). }
     set (b := t - a).
     pose proof (segment_increment (fun u => l (a + u)) b (l' a) (M * Rabs b)) as k. cbv beta in k.
-    assert (et : a + b = t) by (unfold b; ring_paths).
+    assert (et : a + b = t) by (unfold b; cring_paths).
     rewrite et, Rplus_0_r in k.
     assert (sq : M * Rabs b * Rabs b = M * (b * b)).
     { assert (q : Rabs b * Rabs b = b * b).
       { rewrite <- Rabs_mult. apply Rabs_pos_eq. exact (Rle_0_sqr b). }
-      rewrite <- q. ring_paths. }
+      rewrite <- q. cring_paths. }
     rewrite <- sq. apply k.
     intros u hu. exists (l' (a + u)). split.
     - apply derivable_pt_lim_shift. apply hd1. rewrite e. exact (Rle_lt_trans _ _ _ hu ht).

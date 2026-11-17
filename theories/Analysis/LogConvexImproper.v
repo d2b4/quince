@@ -33,8 +33,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Subsets.
-From Quince.Reals Require Import Axioms Derived Ring Order.
+From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Subsets CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order.
 From Quince.Algebra Require Import Module Convex.
 From Quince.Analysis Require Import Rpower ImproperLeft ImproperRight
   LogConvex LogConvexIntegral.
@@ -120,7 +120,7 @@ Section Improper.
     pose proof (holder_weights K A B t hA hB) as e.
     assert (e' : K * (p * L x + q * L y) + K * (p * M x + q * M y)
                  = K * (t * / A * A + (1 - t) * / B * B))
-      by (unfold p, q, A, B; ring_paths).
+      by (unfold p, q, A, B; cring_paths).
     clearbody K p q A B. linarith.
   Qed.
 

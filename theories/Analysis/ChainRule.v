@@ -26,7 +26,7 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations.
+From Quince.Hierarchy Require Import Operations Notations CRingTactic.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Pow.
 From Quince.Analysis Require Import FunctionLimits Continuity Derivatives.
 Local Open Scope hierarchy_scope.
@@ -77,12 +77,12 @@ Lemma slope_factor (f g : R -> R) (x l h : R)
 Proof.
   unfold slope. destruct (R_decidable_paths (f (x + h) - f x) 0) as [e | n].
   - assert (p : f (x + h) = f x).
-    { transitivity ((f (x + h) - f x) + f x); [ring_paths |]. rewrite e. ring_paths. }
-    rewrite e, p. ring_paths.
-  - assert (p : f x + (f (x + h) - f x) = f (x + h)) by ring_paths.
+    { transitivity ((f (x + h) - f x) + f x); [cring_paths |]. rewrite e. cring_paths. }
+    rewrite e, p. cring_paths.
+  - assert (p : f x + (f (x + h) - f x) = f (x + h)) by cring_paths.
     rewrite p.
     transitivity ((g (f (x + h)) - g (f x)) / h * ((f (x + h) - f x) / (f (x + h) - f x)));
-      [rewrite (Rinv_l _ n); ring_paths | ring_paths].
+      [rewrite (Rinv_l _ n); cring_paths | cring_paths].
 Qed.
 
 (** * 3. The chain rule *)
@@ -93,7 +93,7 @@ Lemma derivable_pt_lim_comp (f g : R -> R) (x l m : R)
 Proof.
   intros Hf Hg.
   assert (Hk : limit_pt (fun h => f (x + h) - f x) 0 0).
-  { refine (limit_value _ _ (f x - f x) _ _ _); [ring_paths |].
+  { refine (limit_value _ _ (f x - f x) _ _ _); [cring_paths |].
     exact (limit_minus _ _ 0 _ _ (derivable_limit_shift f x l Hf) (limit_const (f x) 0)). }
   pose proof (limit_comp_cont _ _ 0 0 Hk (slope_continuous g (f x) m Hg)) as Hs.
   rewrite slope_0 in Hs.
@@ -107,10 +107,10 @@ Lemma derivable_pt_lim_pow (x : R) (n : nat)
 Proof.
   induction n as [| n IH].
   - refine (limit_value _ _ 1 _ _ _).
-    { rewrite pow_0. change (INR 1) with (1 + 0 : R). ring_paths. }
+    { rewrite pow_0. change (INR 1) with (1 + 0 : R). cring_paths. }
     exact (derivable_pt_lim_ext (fun y => y) _ x 1 (fun y => (pow_1 y)^) (derivable_pt_lim_id x)).
   - refine (limit_value _ _ (1 * pow x (S n) + x * (INR (S n) * pow x n)) _ _ _).
-    { rewrite (pow_S x n). change (INR (S (S n))) with (1 + INR (S n)). ring_paths. }
+    { rewrite (pow_S x n). change (INR (S (S n))) with (1 + INR (S n)). cring_paths. }
     exact (derivable_pt_lim_ext (fun y => y * pow y (S n)) _ x _ (fun y => (pow_S y (S n))^)
              (derivable_pt_lim_mult _ _ x 1 _ (derivable_pt_lim_id x) IH)).
 Qed.
@@ -123,7 +123,7 @@ Proof.
   intro hf. refine (derivable_pt_lim_comp (fun t => a + t * d) f x d l _ hf).
   refine (limit_value _ _ _ _ _ (derivable_pt_lim_plus _ _ x _ _ (derivable_pt_lim_const a x)
             (derivable_pt_lim_mult _ _ x _ _ (derivable_pt_lim_id x) (derivable_pt_lim_const d x)))).
-  ring_paths.
+  cring_paths.
 Qed.
 
 Lemma derivable_pt_lim_shift (f : R -> R) (a x l : R)
@@ -140,8 +140,8 @@ Lemma derivable_pt_lim_reflect (f : R -> R) (x l : R)
 Proof.
   intro hf.
   refine (derivable_pt_lim_ext (fun t => f (0 + t * - (1))) _ x _ (fun t => ap f _)
-            (limit_value _ _ _ _ _ (derivable_pt_lim_affine f 0 (- (1)) x l _))); [ring_paths | ring_paths |].
-  refine (transport (fun z => derivable_pt_lim f z l) _ hf). ring_paths.
+            (limit_value _ _ _ _ _ (derivable_pt_lim_affine f 0 (- (1)) x l _))); [cring_paths | cring_paths |].
+  refine (transport (fun z => derivable_pt_lim f z l) _ hf). cring_paths.
 Qed.
 
 Example derivable_pt_lim_affine_id (a d x : R)

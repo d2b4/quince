@@ -23,7 +23,7 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import Operations Notations.
+From Quince.Hierarchy Require Import Operations Notations CRingTactic.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Archimedean.
 From Quince.Analysis Require Import Continuity ExtremeValue IntermediateValue Radius PowerSeries
   ExpSeries ExpModel.
@@ -33,13 +33,13 @@ Local Open Scope hierarchy_scope.
 
 Lemma exps_mult_opp (x : R) : exps x * exps (- x) = 1.
 Proof.
-  refine ((exps_plus x (- x))^ @ ap exps _ @ exps_0). ring_paths.
+  refine ((exps_plus x (- x))^ @ ap exps _ @ exps_0). cring_paths.
 Qed.
 
 Lemma exps_ne_0 (x : R) : exps x <> 0.
 Proof.
   intro h. apply R1_neq_R0. refine ((exps_mult_opp x)^ @ _).
-  rewrite h. ring_paths.
+  rewrite h. cring_paths.
 Qed.
 
 Lemma exps_pos (x : R) : 0 < exps x.
@@ -58,7 +58,7 @@ Lemma exps_increasing (x y : R) : x < y -> exps x < exps y.
 Proof.
   intro h.
   assert (p : exps y = exps x * exps (y - x)).
-  { refine (ap exps _ @ exps_plus _ _). ring_paths. }
+  { refine (ap exps _ @ exps_plus _ _). cring_paths. }
   refine (Rlt_rewrite_r p^ (Rlt_rewrite_l (Rmult_1_r (exps x)) _)).
   apply (Rmult_lt_compat_l _ _ _ (exps_pos x)).
   exact (Rlt_le_trans _ _ _ (Rlt_plus_pos 1 (y - x) (Rlt_minus_pos x y h))

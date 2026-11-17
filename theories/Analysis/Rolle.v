@@ -21,7 +21,7 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations.
+From Quince.Hierarchy Require Import Operations Notations CRingTactic.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities MinMax Abs Dist.
 From Quince.Analysis Require Import Sequences FunctionLimits Continuity Derivatives IntervalCover
   ExtremeValue.
@@ -36,9 +36,9 @@ Proof.
   intro h. destruct (Rdist_lt_bounds _ _ _ h) as [l u]. split.
   - refine (Rle_lt_trans _ _ _ _ l).
     refine (Rle_rewrite_l _ (Rplus_le_compat_l x _ _ (Ropp_le_contravar _ _ (Rmin_l _ _)))).
-    ring_paths.
+    cring_paths.
   - refine (Rlt_le_trans _ _ _ u _).
-    refine (Rle_rewrite_r _ (Rplus_le_compat_l x _ _ (Rmin_r _ _))). ring_paths.
+    refine (Rle_rewrite_r _ (Rplus_le_compat_l x _ _ (Rmin_r _ _))). cring_paths.
 Qed.
 
 (** * 2. Local extrema *)
@@ -56,10 +56,10 @@ Proof.
       as [q _].
     pose proof (hm (c + m / 2) (Rlt_rewrite_l (Rdist_shift c _)^ (Rlt_le_trans _ _ _ km' (Rmin_r _ _))))
       as fm.
-    refine (Empty_rec (Rlt_not_le _ _ (Rlt_rewrite_l (_ : l - l = 0) q) _)); [ring_paths |].
+    refine (Empty_rec (Rlt_not_le _ _ (Rlt_rewrite_l (_ : l - l = 0) q) _)); [cring_paths |].
     refine (Rle_rewrite_r (_ : 0 * / (m / 2) = 0)
-              (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ (Rinv_pos _ pk)) _)); [ring_paths |].
-    refine (Rle_rewrite_r _ (Rplus_le_compat_r _ _ (- f c) fm)). ring_paths.
+              (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ (Rinv_pos _ pk)) _)); [cring_paths |].
+    refine (Rle_rewrite_r _ (Rplus_le_compat_r _ _ (- f c) fm)). cring_paths.
   - destruct (Rle_lt_dec 0 l) as [h | h]; [exact h |].
     pose proof (Rlt_rewrite_l Ropp_0 (Ropp_lt_contravar _ _ h)) as nl.
     refine (Trunc_rec _ (Hd (- l) nl)). intros [d1 [pd1 H1]].
@@ -73,13 +73,13 @@ Proof.
       as [_ q].
     pose proof (hm (c + - (m / 2)) (Rlt_rewrite_l (Rdist_shift c _)^ (Rlt_le_trans _ _ _ km' (Rmin_r _ _))))
       as fm.
-    refine (Empty_rec (Rlt_not_le _ _ (Rlt_rewrite_r (_ : l + - l = 0) q) _)); [ring_paths |].
+    refine (Empty_rec (Rlt_not_le _ _ (Rlt_rewrite_r (_ : l + - l = 0) q) _)); [cring_paths |].
     assert (e : (f (c + - (m / 2)) - f c) / - (m / 2) = (f c - f (c + - (m / 2))) * / (m / 2)).
     { field_paths. split; [exact (Rlt_Req_neq' _ Rlt_0_2) | split].
       - exact (Rlt_Req_neq' _ pm).
       - intro k. apply (Rlt_Req_neq' _ pm). apply paths_Req. exact (Ropp_eq_0 _ (Req_paths _ _ k)). }
     rewrite e. refine (Rmult_le_pos _ _ _ (Rlt_le_incl _ _ (Rinv_pos _ pk))).
-    refine (Rle_rewrite_l _ (Rplus_le_compat_r _ _ (- f (c + - (m / 2))) fm)). ring_paths.
+    refine (Rle_rewrite_l _ (Rplus_le_compat_r _ _ (- f (c + - (m / 2))) fm)). cring_paths.
 Qed.
 
 Lemma deriv_local_min (f : R -> R) (c l d : R) (Hd : derivable_pt_lim f c l) (pd : 0 < d)
@@ -95,7 +95,7 @@ Lemma deriv_locally_const (f : R -> R) (c d : R) (pd : 0 < d)
 Proof.
   intros eps he. apply tr. exists d. refine (pd, fun h _ hh => _).
   rewrite (hk (c + h) (Rlt_rewrite_l (Rdist_shift c h)^ hh)).
-  refine (Rlt_rewrite_l ((Rdist_eq 0)^ @ ap (fun w => Rdist w 0) _) he). ring_paths.
+  refine (Rlt_rewrite_l ((Rdist_eq 0)^ @ ap (fun w => Rdist w 0) _) he). cring_paths.
 Qed.
 
 (** * 3. Rolle's theorem *)
@@ -140,7 +140,7 @@ Proof.
   assert (ac : a < c) by exact (Rlt_plus_pos a _ ph).
   assert (cb : c < b).
   { refine (Rlt_rewrite_l (Rhalf_mid b a)^ _).
-    refine (Rlt_rewrite_r _ (Rlt_plus_pos (b - (b - a) / 2) _ ph)). ring_paths. }
+    refine (Rlt_rewrite_r _ (Rlt_plus_pos (b - (b - a) / 2) _ ph)). cring_paths. }
   destruct (local c ac cb) as [pd hy].
   apply tr. exists c. refine ((ac, cb), deriv_locally_const f c _ pd (fun y d => _)).
   exact (const y (fst (hy y d)) (snd (hy y d)) @ (const c (Rlt_le_incl _ _ ac) (Rlt_le_incl _ _ cb))^).

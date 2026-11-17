@@ -17,7 +17,7 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations.
+From Quince.Hierarchy Require Import Operations Notations CRingTactic.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Dist Archimedean.
 From Quince.Analysis Require Import Exp ExpDerivative Continuity Derivatives ExtremeValue.
 From Quince.Analysis Require Import Integral IntegralContinuous FTC Improper.
@@ -44,7 +44,7 @@ Proof.
 Qed.
 
 Example exp_decay_0 (lam : R) : exp_decay lam 0 = 1.
-Proof. unfold exp_decay. refine (ap exp _ @ exp_0). ring_paths. Qed.
+Proof. unfold exp_decay. refine (ap exp _ @ exp_0). cring_paths. Qed.
 
 Section ExpDecay.
 
@@ -60,7 +60,7 @@ Section ExpDecay.
     : RiemannInt (exp_decay lam) 0 b pr = / lam * (1 - exp_decay lam b).
   Proof.
     rewrite (FTC_Riemann _ _ 0 b pr (fun x _ _ => derivable_pt_lim_exp_decay_primitive lam x hl)).
-    rewrite exp_decay_0. ring_paths.
+    rewrite exp_decay_0. cring_paths.
   Qed.
 
   (** * 2. The tail *)
@@ -94,7 +94,7 @@ Section ExpDecay.
     assert (p : Rdist (/ lam * (1 - exp_decay lam b)) (/ lam) = / lam * exp_decay lam b).
     { unfold Rdist.
       refine (ap Rabs (_ : _ = - (/ lam * exp_decay lam b)) @ Rabs_Ropp _ @ Rabs_pos_eq _ _).
-      - ring_paths.
+      - cring_paths.
       - exact (Rlt_le_incl _ _ (Rmult_lt_0_compat _ _ hil hpos)). }
     rewrite p.
     refine (Rlt_rewrite_r (x := / lam * exp_decay lam b) (y := / lam * (eps * lam)) _ _); [field_lra |].

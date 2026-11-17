@@ -19,7 +19,7 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core.
-From Quince.Hierarchy Require Import Operations Notations.
+From Quince.Hierarchy Require Import Operations Notations CRingTactic.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Pow Sum.
 From Quince.Analysis Require Import Sequences Series Radius TaylorPoly ExpSeries.
 From Stdlib Require Import Setoid Morphisms Ring Field.
@@ -111,11 +111,11 @@ Lemma ps_sum_at_0 (a : nat -> R) : infinite_sum (fun k => a k * pow 0 k) (a 0%na
 Proof.
   apply (Un_cv_ext (fun _ => a 0%nat)); [| exact (Un_cv_const _)].
   intro n. induction n as [| n IH].
-  - cbn. ring_paths.
+  - cbn. cring_paths.
   - refine (IH @ _).
     change (sum_f_R0 (fun k => a k * pow 0 k) n
             = sum_f_R0 (fun k => a k * pow 0 k) n + a (S n) * (0 * pow 0 n)).
-    ring_paths.
+    cring_paths.
 Qed.
 
 Theorem cos_0 : cos 0 = 1.
@@ -127,5 +127,5 @@ Qed.
 Theorem sin_0 : sin 0 = 0.
 Proof.
   refine (infinite_sum_unique _ _ _ (sin_sum 0) (ps_sum_at_0 sin_coef) @ _).
-  unfold sin_coef. cbn. ring_paths.
+  unfold sin_coef. cbn. cring_paths.
 Qed.

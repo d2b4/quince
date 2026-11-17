@@ -23,7 +23,7 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations Orders.
+From Quince.Hierarchy Require Import Operations Notations Orders CRingTactic.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Dist.
 From Quince.Analysis Require Import Exp ExpDerivative Ln LnDerivative Rpower RealPower
   PowerContinuity Continuity Derivatives Integral IntegralContinuous ExtremeValue FTC
@@ -115,7 +115,7 @@ Section Integral.
     refine (pf, fun eps he => Trunc_functor (-1) _ (lim eps he)). intros [d [hd h]].
     refine (d; (hd, fun c pr hc cd => _)).
     rewrite (FTC_Riemann F f c b pr (fun x h1 h2 => hF x (Rlt_le_trans _ _ _ hc h1) h2)).
-    assert (e : F b - F c - (F b - L) = - (F c - L)) by ring_paths.
+    assert (e : F b - F c - (F b - L) = - (F c - L)) by cring_paths.
     unfold Rdist. rewrite e, Rabs_Ropp. exact (h c hc cd).
   Qed.
 
@@ -139,7 +139,7 @@ Section Integral.
     refine (transport (is_improper_left _ 0 b) (_ : / s * Rpower b s - 0 = Rpower b s / s)
               (improper_left_primitive _ (fun t => / s * Rpower t s) 0 b 0
                  (fun c hc cb => Rpower_integrable s c b hc cb) (fun x hx _ => _) (fun eps he => _))).
-    - ring_paths.
+    - cring_paths.
     - refine (transport (derivable_pt_lim _ x) _
                 (derivable_pt_lim_scal (/ s) _ x _ (derivable_pt_lim_Rpower s x hx))).
       field_paths. exact (Rlt_Req_neq' _ hs).

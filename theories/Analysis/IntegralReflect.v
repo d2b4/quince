@@ -10,8 +10,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Derived Ring Order.
+From Quince.Hierarchy Require Import Operations Notations CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Continuity Derivatives Integral IntegralContinuous
   IntegralLinear Primitive IntegrationRules.
@@ -38,7 +38,7 @@ Proof.
   pose proof (RiemannInt_substitution f hc (fun t => 1 - t) (fun _ => 0 - 1) a b hd pm) as e.
   cbn beta in e.
   rewrite (primitive_lt f hc (1 - a) (1 - b) ltac:(linarith) q),
-    (RiemannInt_ext _ (fun t => - f (1 - t)) a b pm pn (fun t => ltac:(ring_paths))),
+    (RiemannInt_ext _ (fun t => - f (1 - t)) a b pm pn (fun t => ltac:(cbv beta; cring_paths))),
     (RiemannInt_opp _ a b p pn) in e.
   linarith.
 Qed.

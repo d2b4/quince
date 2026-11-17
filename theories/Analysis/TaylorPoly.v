@@ -22,7 +22,7 @@
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
 From Quince.Combinatorics Require Import Factorial.
-From Quince.Hierarchy Require Import Operations Notations OrderedRing.
+From Quince.Hierarchy Require Import Operations Notations OrderedRing CRingTactic.
 From Quince.Hierarchy Require Ring.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Pow Sum.
 From Quince.Analysis Require Import FunctionLimits Derivatives ChainRule.
@@ -78,10 +78,10 @@ Qed.
 Lemma taylor_centre (D : nat -> R -> R) (n : nat) (x : R) : taylor D n x x = D O x.
 Proof.
   induction n as [| n IH].
-  - refine (ap (plus 0) (taylor_term_O D x x) @ _). ring_paths.
+  - refine (ap (plus 0) (taylor_term_O D x x) @ _). cring_paths.
   - refine (ap011 plus IH _ @ _).
     + unfold taylor_term. rewrite pow_S, (Rplus_opp_r x). exact idpath.
-    + ring_paths.
+    + cring_paths.
 Qed.
 
 (** * 4. The derivative in the centre *)
@@ -99,7 +99,7 @@ Proof.
                (derivable_pt_lim_minus _ _ t _ _ (derivable_pt_lim_const x t)
                   (derivable_pt_lim_id t))
                (derivable_pt_lim_pow (x - t) n))).
-  ring_paths.
+  cring_paths.
 Qed.
 
 Theorem derivable_pt_lim_taylor (D : nat -> R -> R) (n : nat) (x t : R)
@@ -125,5 +125,5 @@ Proof.
     + rewrite Rfact_S. pose proof (Rfact_pos n) as pn.
       field_paths; split; [exact (Rlt_Req_neq' _ pn) | exact (Rlt_Req_neq' _ (INR_S_pos n))].
     + intro s. unfold taylor at 2. rewrite tech5. unfold taylor_term at 2.
-      apply ap. ring_paths.
+      apply ap. cring_paths.
 Qed.

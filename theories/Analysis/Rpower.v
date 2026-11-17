@@ -10,10 +10,9 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Ring Inequalities Pow.
+From Quince.Hierarchy Require Import Operations Notations CRingTactic.
+From Quince.Reals Require Import Axioms Inequalities Pow.
 From Quince.Analysis Require Import Exp Ln.
-From Stdlib Require Import Setoid Morphisms Ring Field.
 Local Open Scope hierarchy_scope.
 
 Definition Rpower (x y : R) : R := exp (y * ln x).
@@ -25,22 +24,22 @@ Proof. exact (exp_pos _). Qed.
 
 Lemma Rpower_plus (x y z : R) : Rpower z (x + y) = Rpower z x * Rpower z y.
 Proof.
-  unfold Rpower. refine (ap exp _ @ exp_plus _ _). ring_paths.
+  unfold Rpower. refine (ap exp _ @ exp_plus _ _). cring_paths.
 Qed.
 
 Lemma Rpower_mult (x y z : R) : Rpower (Rpower x y) z = Rpower x (y * z).
 Proof.
-  unfold Rpower. refine (ap exp _). rewrite ln_exp. ring_paths.
+  unfold Rpower. refine (ap exp _). rewrite ln_exp. cring_paths.
 Qed.
 
 Lemma Rpower_O (x : R) : Rpower x 0 = 1.
 Proof.
-  unfold Rpower. refine (ap exp _ @ exp_0). ring_paths.
+  unfold Rpower. refine (ap exp _ @ exp_0). cring_paths.
 Qed.
 
 Lemma Rpower_1 (x : R) : 0 < x -> Rpower x 1 = x.
 Proof.
-  intro Hx. unfold Rpower. refine (ap exp _ @ exp_ln x Hx). ring_paths.
+  intro Hx. unfold Rpower. refine (ap exp _ @ exp_ln x Hx). cring_paths.
 Qed.
 
 Lemma Rpower_pow (n : nat) (x : R) : 0 < x -> Rpower x (INR n) = pow x n.
@@ -57,31 +56,31 @@ Lemma ln_Rpower (a b : R) : ln (Rpower a b) = b * ln a.
 Proof. exact (ln_exp _). Qed.
 
 Lemma Rpower_base_1 (s : R) : Rpower 1 s = 1.
-Proof. unfold Rpower. rewrite ln_1. refine (ap exp _ @ exp_0). ring_paths. Qed.
+Proof. unfold Rpower. rewrite ln_1. refine (ap exp _ @ exp_0). cring_paths. Qed.
 
 Lemma Rpower_mult_base (a b z : R) (ha : 0 < a) (hb : 0 < b)
   : Rpower (a * b) z = Rpower a z * Rpower b z.
 Proof.
-  unfold Rpower. rewrite (ln_mult a b ha hb), <- exp_plus. apply ap. ring_paths.
+  unfold Rpower. rewrite (ln_mult a b ha hb), <- exp_plus. apply ap. cring_paths.
 Qed.
 
 Lemma Rpower_pred (x s : R) (hx : 0 < x) : Rpower x s = Rpower x (s - 1) * x.
 Proof.
   refine (_ @ ap (fun z => Rpower x (s - 1) * z) (Rpower_1 x hx)).
-  rewrite <- Rpower_plus. apply (ap (Rpower x)). ring_paths.
+  rewrite <- Rpower_plus. apply (ap (Rpower x)). cring_paths.
 Qed.
 
 (** A negative exponent, and a power of a reciprocal. *)
 
 Lemma Rpower_neg (x s : R) : Rpower x (- s) = / Rpower x s.
-Proof. unfold Rpower. refine (ap exp _ @ exp_Ropp _). ring_paths. Qed.
+Proof. unfold Rpower. refine (ap exp _ @ exp_Ropp _). cring_paths. Qed.
 
 Lemma Rpower_neg_one (x : R) (hx : 0 < x) : Rpower x (- 1) = / x.
 Proof. rewrite Rpower_neg. exact (ap inv (Rpower_1 x hx)). Qed.
 
 Lemma Rpower_inv_base (x s : R) (hx : 0 < x) : Rpower (/ x) s = / Rpower x s.
 Proof.
-  unfold Rpower. rewrite (ln_Rinv x hx). refine (ap exp _ @ exp_Ropp _). ring_paths.
+  unfold Rpower. rewrite (ln_Rinv x hx). refine (ap exp _ @ exp_Ropp _). cring_paths.
 Qed.
 
 Lemma Rpower_le_exponent (t u v : R) (ht : 1 ≤ t) (uv : u ≤ v) : Rpower t u ≤ Rpower t v.

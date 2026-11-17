@@ -129,8 +129,10 @@ may import; the eight files of `Reals/` that called `ring_paths`,
 `field_paths` or `field_lra` call `cring_paths`, `cfield_paths` and
 `cfield_lra`; the 33 files of `Numbers/` and `Algebra/` that called
 `q_ring`, `q_field` or `int_ring` call `cring_paths` and `cfield_paths`,
-so those three have no user outside their own files; the layers above
-`Reals/` remain);
+so those three have no user outside their own files; every
+`ring_paths` call of `Analysis/` (180 files) calls `cring_paths`, and 66
+of them no longer import `Reals/Ring`; `Analysis/`'s `field_paths` and
+`field_lra` calls and the layers above it remain);
 (4) delete the
 `Prop` parts of `Reals/Ring`, `Reals/Order`, `Numbers/RationalsTactic`,
 `Numbers/IntRing` and `Numbers/DecFieldTactic` once nothing uses them;

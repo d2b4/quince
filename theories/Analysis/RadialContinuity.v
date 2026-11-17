@@ -27,7 +27,7 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import FinSets Operations Notations.
+From Quince.Hierarchy Require Import FinSets Operations Notations CRingTactic.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Dist MinMax
   Pow.
 From Quince.Numbers Require Import Linarith.
@@ -52,7 +52,7 @@ Section Shift.
     apply path_forall; intro i.
     change (x0 i + t * ((x i + k i) - x0 i)
             = (x0 i + t1 * (x i - x0 i)) + (t * k i + (t - t1) * (x i - x0 i))).
-    ring_paths.
+    cring_paths.
   Qed.
 
   Example radial_point_shift_zero (x0 x : fvec (R := R) n) (t : R)
@@ -71,18 +71,18 @@ Section Shift.
     { pose proof (Rmult_le_compat_l t t 1 h0 h1). linarith. }
     assert (tk : t * (t * dot k k) ≤ dot k k).
     { pose proof (Rmult_le_compat_r (dot k k) (t * t) 1 pk tt) as a.
-      refine (Rle_rewrite_l _ (Rle_rewrite_r _ a)); ring_paths. }
+      refine (Rle_rewrite_l _ (Rle_rewrite_r _ a)); cring_paths. }
     assert (ds : Rdist t t1 ≤ 1) by (unfold Rdist; apply Rabs_le; linarith).
     assert (ss : (t - t1) * (t - t1) ≤ Rdist t t1).
     { pose proof (Rabs_pos (t - t1)) as a0.
       pose proof (Rmult_le_compat_l (Rdist t t1) _ 1 a0 ds) as a.
       unfold Rdist in a |- *. rewrite <- Rabs_mult in a.
       pose proof (Rle_abs ((t - t1) * (t - t1))) as b.
-      refine (Rle_trans _ _ _ b (Rle_rewrite_r _ a)). ring_paths. }
+      refine (Rle_trans _ _ _ b (Rle_rewrite_r _ a)). cring_paths. }
     assert (sw : (t - t1) * ((t - t1) * dot (x - x0) (x - x0))
                  ≤ Rdist t t1 * dot (x - x0) (x - x0)).
     { pose proof (Rmult_le_compat_r _ _ _ pw ss) as a.
-      refine (Rle_rewrite_l _ a); ring_paths. }
+      refine (Rle_rewrite_l _ a); cring_paths. }
     linarith.
   Qed.
 
@@ -146,7 +146,7 @@ Section Radial.
         pose proof (Rmult_le_compat_r W _ _ pW (Rlt_le_incl _ _ ht)) as a.
         change (dot (x - x0) (x - x0)) with W in b. linarith. }
       assert (x00 : x + 0 = x)
-        by (apply path_forall; intro i; change (x i + 0 = x i); ring_paths).
+        by (apply path_forall; intro i; change (x i + 0 = x i); cring_paths).
       assert (dk0 : dot (0 : fvec (R := R) n) 0 < d) by (rewrite dot_zero_l; exact pd).
       refine (d / 2; (Rhalf_pos _ pd, (d / 2; (Rhalf_pos _ pd, _)))).
       intros t1' ht1' k t hk k0 k1 ht.
@@ -185,11 +185,11 @@ Section Radial.
     rewrite <- (RiemannInt_minus _ _ 0 1 p1 p0 (Riemann_integrable_minus _ _ 0 1 p1 p0)).
     set (D := RiemannInt _ 0 1 _).
     assert (bD : Rabs D ≤ e).
-    { refine (Rle_rewrite_r _ (RiemannInt_abs_bound _ 0 1 e _ _)); [ring_paths |].
+    { refine (Rle_rewrite_r _ (RiemannInt_abs_bound _ 0 1 e _ _)); [cring_paths |].
       intros t h0 h1.
       pose proof (hd k t (Rlt_le_trans _ _ _ hk (Rmin_r r d)) h0 h1) as a. unfold Rdist in a.
       set (a1 := c (radial_point x0 (x + k) t)) in *. set (a0 := c (radial_point x0 x t)) in *.
-      assert (et : pow t m * a1 - pow t m * a0 = pow t m * (a1 - a0)) by ring_paths.
+      assert (et : pow t m * a1 - pow t m * a0 = pow t m * (a1 - a0)) by cring_paths.
       cbn beta. rewrite et, Rabs_mult, (Rabs_pos_eq _ (pow_le t m h0)).
       pose proof (pow_le_one t m h0 h1) as p. pose proof (Rabs_pos (a1 - a0)) as q.
       pose proof (Rmult_le_compat_r _ _ _ q p) as b. linarith. }

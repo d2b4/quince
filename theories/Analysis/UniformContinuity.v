@@ -24,8 +24,8 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs MinMax Dist
+From Quince.Hierarchy Require Import Operations Notations CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs MinMax Dist
   Completeness.
 From Quince.Analysis Require Import Sequences Continuity IntervalCover ExtremeValue.
 Local Open Scope hierarchy_scope.
@@ -53,9 +53,9 @@ Proof.
   intros Hx Hw Ht Htc. apply Rabs_le.
   - apply Rlt_le_incl.
     refine (Rlt_rewrite_l (x := c - d / 2 - c) _ (Rplus_lt_compat_r _ _ _ (Rlt_trans _ _ _ Hx Hw)));
-      ring_paths.
+      cring_paths.
   - refine (Rle_rewrite_r (y := c + d / 2 - c) _ (Rplus_le_compat_r _ _ _ (Rle_trans _ _ _ Ht Htc)));
-      ring_paths.
+      cring_paths.
 Qed.
 
 (** Two points closer than [d / 2], one within [d / 2] of [c], are both

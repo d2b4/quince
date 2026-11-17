@@ -21,7 +21,7 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations.
+From Quince.Hierarchy Require Import Operations Notations CRingTactic.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Exp Ln Continuity Derivatives ExpDerivative LnDerivative
@@ -46,9 +46,9 @@ Section TwoPoint.
   Proof.
     unfold hb_den. pose proof (exp_pos h) as e. destruct (Rle_lt_dec 1 (exp h)) as [l | l].
     - assert (m : 0 ≤ p * (exp h - 1)) by (apply Rmult_le_pos; linarith).
-      assert (z : p * (exp h - 1) = p * exp h - p) by ring_paths. rewrite z in m. linarith.
+      assert (z : p * (exp h - 1) = p * exp h - p) by cring_paths. rewrite z in m. linarith.
     - assert (m : 0 ≤ (1 - p) * (1 - exp h)) by (apply Rmult_le_pos; linarith).
-      assert (z : (1 - p) * (1 - exp h) = 1 - p - exp h + p * exp h) by ring_paths.
+      assert (z : (1 - p) * (1 - exp h) = 1 - p - exp h + p * exp h) by cring_paths.
       rewrite z in m. linarith.
   Qed.
 
@@ -61,7 +61,7 @@ Section TwoPoint.
   Lemma hb_q_val (h : R) : hb_q h = / hb_den h * (p * exp h).
   Proof.
     unfold hb_q. rewrite (exp_plus h (- ln (hb_den h))), exp_Ropp, (exp_ln _ (hb_den_pos h)).
-    ring_paths.
+    cring_paths.
   Qed.
 
   Lemma deriv_hb_den (h : R) : derivable_pt_lim hb_den h (p * exp h).
@@ -69,7 +69,7 @@ Section TwoPoint.
     refine (transport (derivable_pt_lim hb_den h) _
               (derivable_pt_lim_plus (fun _ => 1 - p) (fun y => p * exp y) h 0 _
                  (derivable_pt_lim_const _ h) (derivable_pt_lim_scal p exp h _ (derivable_pt_lim_exp h)))).
-    ring_paths.
+    cring_paths.
   Qed.
 
   Lemma deriv_hb_g (h : R) : derivable_pt_lim hb_g h (hb_g' h).
@@ -81,7 +81,7 @@ Section TwoPoint.
     pose proof (derivable_pt_lim_ln_comp hb_den h _ (hb_den_pos h) (deriv_hb_den h)) as d3.
     pose proof (derivable_pt_lim_minus _ _ h _ _ (derivable_pt_lim_plus _ _ h _ _ d1 d2) d3) as d.
     refine (derivable_pt_lim_ext _ hb_g h _ (fun y => _) (transport (derivable_pt_lim _ h) _ d)).
-    - unfold hb_g. ring_paths.
+    - unfold hb_g. cring_paths.
     - unfold hb_g'. rewrite hb_q_val. field_paths.
       repeat split; first [exact (Rlt_Req_neq' _ (hb_den_pos h)) | hb_nonzero].
   Qed.
@@ -93,7 +93,7 @@ Section TwoPoint.
                   (derivable_pt_lim_exp_comp _ h _
                      (derivable_pt_lim_minus (fun y => y) _ h _ _ (derivable_pt_lim_id h) d3))) as d.
     refine (transport (derivable_pt_lim hb_q h) _ d).
-    rewrite <- (hb_q_val h). unfold hb_q. ring_paths.
+    rewrite <- (hb_q_val h). unfold hb_q. cring_paths.
   Qed.
 
   Lemma deriv_hb_g' (h : R)
@@ -105,20 +105,20 @@ Section TwoPoint.
                      (derivable_pt_lim_const p h))
                   (deriv_hb_q h)) as d.
     refine (derivable_pt_lim_ext _ hb_g' h _ (fun y => _) (transport (derivable_pt_lim _ h) _ d)).
-    - unfold hb_g'. ring_paths.
+    - unfold hb_g'. cring_paths.
     - field_paths. hb_nonzero.
   Qed.
 
   Lemma hb_den_0 : hb_den 0 = 1.
-  Proof. unfold hb_den. rewrite exp_0. ring_paths. Qed.
+  Proof. unfold hb_den. rewrite exp_0. cring_paths. Qed.
 
   Lemma hb_g_0 : hb_g 0 = 0.
-  Proof. unfold hb_g. rewrite hb_den_0, ln_1. ring_paths. Qed.
+  Proof. unfold hb_g. rewrite hb_den_0, ln_1. cring_paths. Qed.
 
   Lemma hb_g'_0 : hb_g' 0 = 0.
   Proof.
     unfold hb_g', hb_q. rewrite hb_den_0, ln_1.
-    assert (z : 0 - 0 = 0) by ring_paths. rewrite z, exp_0. ring_paths.
+    assert (z : 0 - 0 = 0) by cring_paths. rewrite z, exp_0. cring_paths.
   Qed.
 
 End TwoPoint.
@@ -154,10 +154,10 @@ Section Inequality.
     pose proof (exp_le _ _ l) as e. rewrite (exp_ln _ (hb_den_pos p p0 p1 h)) in e.
     assert (eq1 : (1 - p) * exp (- (p * h)) + p * exp ((1 - p) * h)
                   = exp (- (p * h)) * hb_den p h).
-    { unfold hb_den. assert (z : (1 - p) * h = - (p * h) + h) by ring_paths.
-      rewrite z, exp_plus. ring_paths. }
+    { unfold hb_den. assert (z : (1 - p) * h = - (p * h) + h) by cring_paths.
+      rewrite z, exp_plus. cring_paths. }
     assert (eq2 : exp (h * h / (2 * 4)) = exp (- (p * h)) * exp (h * h / (2 * 4) + p * h)).
-    { rewrite <- exp_plus. apply ap. ring_paths. }
+    { rewrite <- exp_plus. apply ap. cring_paths. }
     rewrite eq1, eq2. exact (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ (exp_pos _)) e).
   Qed.
 
@@ -169,14 +169,14 @@ Section Inequality.
   Proof.
     assert (tan : forall s t, exp s * (1 + (t - s)) ≤ exp t).
     { intros s t. assert (z : exp t = exp s * exp (t - s))
-        by (rewrite <- exp_plus; apply ap; ring_paths).
+        by (rewrite <- exp_plus; apply ap; cring_paths).
       rewrite z. exact (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ (exp_pos _)) (exp_ineq1_le _)). }
     assert (t1 := Rmult_le_compat_l (b - x) _ _ ltac:(linarith) (tan (lam * x) (lam * a))).
     assert (t2 := Rmult_le_compat_l (x - a) _ _ ltac:(linarith) (tan (lam * x) (lam * b))).
     assert (key : (b - a) * exp (lam * x) ≤ (b - x) * exp (lam * a) + (x - a) * exp (lam * b)).
     { assert (z : (b - a) * exp (lam * x)
                   = (b - x) * (exp (lam * x) * (1 + (lam * a - lam * x)))
-                    + (x - a) * (exp (lam * x) * (1 + (lam * b - lam * x)))) by ring_paths.
+                    + (x - a) * (exp (lam * x) * (1 + (lam * b - lam * x)))) by cring_paths.
       rewrite z. exact (Rplus_le_compat _ _ _ _ t1 t2). }
     assert (ba : 0 < b - a) by linarith.
     assert (z : exp (lam * x) = (b - a) * exp (lam * x) * / (b - a))
@@ -193,8 +193,8 @@ Section Inequality.
     - pose proof (exp_le _ _ (Rmult_le_compat_l _ _ _ s yb)). linarith.
     - assert (nl : 0 ≤ - lam) by linarith.
       assert (m : - lam * a ≤ - lam * y) by exact (Rmult_le_compat_l _ _ _ nl ay).
-      assert (z1 : - lam * a = - (lam * a)) by ring_paths.
-      assert (z2 : - lam * y = - (lam * y)) by ring_paths.
+      assert (z1 : - lam * a = - (lam * a)) by cring_paths.
+      assert (z2 : - lam * y = - (lam * y)) by cring_paths.
       rewrite z1, z2 in m. assert (m' : lam * y ≤ lam * a) by linarith.
       pose proof (exp_le _ _ m'). linarith.
   Qed.
@@ -217,7 +217,7 @@ Section Inequality.
     assert (e3 : (1 - - a / (b - a)) * (lam * (b - a)) = lam * b)
       by (field_paths; exact (Rlt_Req_neq' _ ba)).
     assert (e4 : lam * (b - a) * (lam * (b - a)) / (2 * 4)
-                 = lam * lam * ((b - a) * (b - a)) / (2 * 4)) by ring_paths.
+                 = lam * lam * ((b - a) * (b - a)) / (2 * 4)) by cring_paths.
     rewrite e2, e3, e4, e1 in hr.
     assert (z : (b * exp (lam * a) - a * exp (lam * b)) / (b - a)
                 = b / (b - a) * exp (lam * a) + - a / (b - a) * exp (lam * b))

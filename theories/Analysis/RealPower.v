@@ -31,7 +31,7 @@
     docs/sources/licenses/FormalML.md. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import Operations Notations Orders.
+From Quince.Hierarchy Require Import Operations Notations Orders CRingTactic.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Exp Ln Rpower.
@@ -111,16 +111,16 @@ Proof.
   intros ha hb. destruct (Rle_lt_dec a 0) as [la | la].
   - assert (a0 : a = 0) by exact (Rle_antisym _ _ la ha). destruct a0^.
     rewrite (power_nonpos_base 0 e (Rle_refl 0)).
-    assert (z : 0 * b = 0) by ring_paths. rewrite z, (power_nonpos_base 0 e (Rle_refl 0)).
-    ring_paths.
+    assert (z : 0 * b = 0) by cring_paths. rewrite z, (power_nonpos_base 0 e (Rle_refl 0)).
+    cring_paths.
   - destruct (Rle_lt_dec b 0) as [lb | lb].
     + assert (b0 : b = 0) by exact (Rle_antisym _ _ lb hb). destruct b0^.
       rewrite (power_nonpos_base 0 e (Rle_refl 0)).
-      assert (z : a * 0 = 0) by ring_paths. rewrite z, (power_nonpos_base 0 e (Rle_refl 0)).
-      ring_paths.
+      assert (z : a * 0 = 0) by cring_paths. rewrite z, (power_nonpos_base 0 e (Rle_refl 0)).
+      cring_paths.
     + rewrite (power_pos_base _ e (Rmult_lt_0_compat a b la lb)), (power_pos_base a e la),
         (power_pos_base b e lb).
-      unfold Rpower. rewrite (ln_mult a b la lb). refine (ap exp _ @ exp_plus _ _). ring_paths.
+      unfold Rpower. rewrite (ln_mult a b la lb). refine (ap exp _ @ exp_plus _ _). cring_paths.
 Qed.
 
 Lemma power_inv_base (c e : R) : 0 < c -> power (/ c) e = / power c e.
@@ -199,8 +199,8 @@ Proof.
   apply exp_le. assert (hl : 0 ≤ - ln b).
   { pose proof (ln_le_0 b hb hb1). linarith. }
   pose proof (Rmult_le_compat_l (- ln b) x y hl hxy) as H.
-  assert (e1 : - ln b * x = - (x * ln b)) by ring_paths.
-  assert (e2 : - ln b * y = - (y * ln b)) by ring_paths.
+  assert (e1 : - ln b * x = - (x * ln b)) by cring_paths.
+  assert (e2 : - ln b * y = - (y * ln b)) by cring_paths.
   rewrite e1, e2 in H. linarith.
 Qed.
 

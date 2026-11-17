@@ -21,7 +21,7 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Universes.TruncType Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations HPropLattice Subsets OrderedSquares.
+From Quince.Hierarchy Require Import Operations Notations HPropLattice Subsets OrderedSquares CRingTactic.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Sum.
 From Quince.Algebra Require Import Module Convex.
 From Quince.Numbers Require Import Linarith.
@@ -38,7 +38,7 @@ Example isconvex_real (C : R -> HProp)
   := idpath.
 
 (** A convex subset of the reals at a combination, stated with the
-    reals' product, so that [ring_paths] and [field_paths] read it. *)
+    reals' product, so that [cring_paths] and [field_paths] read it. *)
 Definition convex_real {C : R -> HProp} (hC : IsConvex R C) (x y t : R)
   : C x -> C y -> 0 ≤ t -> t ≤ 1 -> C (t * x + (1 - t) * y)
   := hC x y t.
@@ -50,7 +50,7 @@ Lemma combination_le (x y t b : R) (p : 0 ≤ t) (q : t ≤ 1) (hx : x ≤ b) (h
 Proof.
   refine (Rle_rewrite_r _ (Rplus_le_compat _ _ _ _ (Rmult_le_compat_l _ _ _ p hx)
             (Rmult_le_compat_l _ _ _ (sub_nonneg_of_le _ _ q) hy))).
-  ring_paths.
+  cring_paths.
 Qed.
 
 Lemma le_combination (x y t a : R) (p : 0 ≤ t) (q : t ≤ 1) (hx : a ≤ x) (hy : a ≤ y)
@@ -58,7 +58,7 @@ Lemma le_combination (x y t a : R) (p : 0 ≤ t) (q : t ≤ 1) (hx : a ≤ x) (h
 Proof.
   refine (Rle_rewrite_l _ (Rplus_le_compat _ _ _ _ (Rmult_le_compat_l _ _ _ p hx)
             (Rmult_le_compat_l _ _ _ (sub_nonneg_of_le _ _ q) hy))).
-  ring_paths.
+  cring_paths.
 Qed.
 
 (** The closed interval [[a, b]], written out because its named form,
@@ -79,10 +79,10 @@ Proof.
   intros x y t cx cy p q. cbn in cx, cy |- *.
   destruct (Rle_lt_dec x y) as [l | g].
   - pose proof (Rmult_le_pos (1 - t) (y - x) ltac:(linarith) ltac:(linarith)).
-    assert (e : t * x + (1 - t) * y = x + (1 - t) * (y - x)) by ring_paths.
+    assert (e : t * x + (1 - t) * y = x + (1 - t) * (y - x)) by cring_paths.
     rewrite e. linarith.
   - pose proof (Rmult_le_pos t (x - y) p ltac:(linarith)).
-    assert (e : t * x + (1 - t) * y = y + t * (x - y)) by ring_paths.
+    assert (e : t * x + (1 - t) * y = y + t * (x - y)) by cring_paths.
     rewrite e. linarith.
 Qed.
 
@@ -93,8 +93,8 @@ Lemma sum_zero_weights (w g : nat -> R) (hw : forall i, 0 ≤ w i) (n : nat)
   : sum_f_R0 (fun i => w i * g i) n = 0.
 Proof.
   refine (sum_eq _ (fun _ => 0) n _ @ sum_cte 0 n @ _).
-  - intros i p. rewrite (sum_nonneg_zero_le w n (fun j _ => hw j) z i p). ring_paths.
-  - ring_paths.
+  - intros i p. rewrite (sum_nonneg_zero_le w n (fun j _ => hw j) z i p). cring_paths.
+  - cring_paths.
 Qed.
 
 (** Rescaling the weights by a non-zero [s]. *)
@@ -102,7 +102,7 @@ Lemma sum_rescale (w g : nat -> R) (n : nat) (s : R) (ps : s <> 0)
   : sum_f_R0 (fun i => w i * g i) n = s * sum_f_R0 (fun i => (/ s * w i) * g i) n.
 Proof.
   refine (_ @ sum_f_R0_scal _ n s). apply sum_eq. intros i _.
-  refine (_ @ (ap (fun u => u * (w i * g i)) (Rinv_l s ps))^ @ _); ring_paths.
+  refine (_ @ (ap (fun u => u * (w i * g i)) (Rinv_l s ps))^ @ _); cring_paths.
 Qed.
 
 Lemma sum_rescale_one (w : nat -> R) (n : nat) (ps : 0 < sum_f_R0 w n)
@@ -117,9 +117,9 @@ Theorem convex_combination (C : R -> HProp) (hC : IsConvex R C) (n : nat) (w x :
 Proof.
   revert w hw s1 hx. induction n as [| n IH]; intros w hw s1 hx.
   - change (C (0 + w 0%nat * x 0%nat)).
-    rewrite ((Rplus_0_l _)^ @ s1). refine (transport C _ (hx 0%nat (leq_refl _))). ring_paths.
+    rewrite ((Rplus_0_l _)^ @ s1). refine (transport C _ (hx 0%nat (leq_refl _))). cring_paths.
   - pose (s := sum_f_R0 w n). change (s + w (S n) = 1) in s1.
-    assert (t1 : w (S n) = 1 - s) by (rewrite <- s1; ring_paths).
+    assert (t1 : w (S n) = 1 - s) by (rewrite <- s1; cring_paths).
     change (C (sum_f_R0 (fun i => w i * x i) n + w (S n) * x (S n))).
     rewrite t1. destruct (cond_pos_sum w n hw) as [pos | z].
     + pose (v := fun i => / s * w i).
@@ -130,6 +130,6 @@ Proof.
       refine (convex_real hC _ _ s y (hx (S n) (leq_refl _)) (Rlt_le_incl _ _ pos) _).
       exact (Rle_rewrite_r s1 (Rle_plus_nonneg _ _ (hw (S n)))).
     + rewrite (sum_zero_weights w x hw n z^). change (C (0 + (1 - s) * x (S n))).
-      assert (e1 : 1 - s = 1) by (unfold s; rewrite <- z; ring_paths). rewrite e1.
-      refine (transport C _ (hx (S n) (leq_refl _))). ring_paths.
+      assert (e1 : 1 - s = 1) by (unfold s; rewrite <- z; cring_paths). rewrite e1.
+      refine (transport C _ (hx (S n) (leq_refl _))). cring_paths.
 Qed.

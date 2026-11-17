@@ -21,8 +21,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics ExcludedMiddle.
-From Quince.Hierarchy Require Import Notations.
-From Quince.Reals Require Import Axioms Derived Ring Inequalities.
+From Quince.Hierarchy Require Import Notations CRingTactic.
+From Quince.Reals Require Import Axioms Derived Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Exp Continuity Derivatives MeanValue Primitive
   ImproperExp.
@@ -56,12 +56,12 @@ Section Gronwall.
       { refine (Rmult_le_pos _ _ (Rlt_le_incl _ _ (exp_pos _)) (Rmult_le_pos _ _ beta0 _)).
         cbn beta. linarith. }
       assert (e : - g' s = exp_decay beta s * (beta * (psi s - phi s))).
-      { unfold g'. cbn beta. ring_paths. }
+      { unfold g'. cbn beta. cring_paths. }
       rewrite e. exact q. }
     pose proof (increasing_of_deriv_on (fun s => - (exp_decay beta s * psi s)) (fun s => - g' s)
                   a t (fun s _ _ => derivable_pt_lim_opp _ s _ (hd s)) hn t1) as k.
     cbn beta in k. rewrite (primitive_a phi cphi a) in k.
-    assert (e : alpha + beta * 0 = alpha) by ring_paths. rewrite e in k. linarith.
+    assert (e : alpha + beta * 0 = alpha) by cring_paths. rewrite e in k. linarith.
   Qed.
 
   (** * 2. Gronwall's inequality *)
@@ -72,12 +72,12 @@ Section Gronwall.
                   (gronwall_weighted t t1 t2)) as w.
     assert (l : exp (beta * t) * (exp_decay beta t * psi t)
                 = (exp (beta * t) * exp (- (beta * t))) * psi t).
-    { unfold exp_decay. ring_paths. }
+    { unfold exp_decay. cring_paths. }
     rewrite (exp_mult_opp (beta * t)) in l.
     assert (r : exp (beta * t) * (exp_decay beta a * alpha)
                 = alpha * exp (beta * t + - (beta * a))).
-    { unfold exp_decay. rewrite exp_plus. ring_paths. }
-    assert (r' : beta * t + - (beta * a) = beta * (t - a)) by ring_paths.
+    { unfold exp_decay. rewrite exp_plus. cring_paths. }
+    assert (r' : beta * t + - (beta * a) = beta * (t - a)) by cring_paths.
     rewrite r' in r. rewrite l, r in w.
     pose proof (h t t1 t2) as ht. cbn beta in w. linarith.
   Qed.
@@ -92,5 +92,5 @@ Example gronwall_zero `{ExcludedMiddle} (phi : R -> R) (cphi : forall x, continu
   : phi t ≤ 0.
 Proof.
   pose proof (gronwall phi cphi a b 0 beta beta0 h t t1 t2) as k.
-  assert (e : 0 * exp (beta * (t - a)) = 0) by ring_paths. rewrite e in k. exact k.
+  assert (e : 0 * exp (beta * (t - a)) = 0) by cring_paths. rewrite e in k. exact k.
 Qed.

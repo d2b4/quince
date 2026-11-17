@@ -22,8 +22,8 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Dist Completeness.
+From Quince.Hierarchy Require Import Operations Notations CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Dist Completeness.
 From Quince.Analysis Require Import Sequences.
 Local Open Scope hierarchy_scope.
 
@@ -83,7 +83,7 @@ Proof.
   destruct (completeness (EUn u) hb (tr (u 0%nat; tr (0%nat; idpath)))) as [l [ub least]].
   exists l. intros eps Heps.
   assert (le : l - eps < l).
-  { refine (Rlt_rewrite_r _ (Rlt_plus_pos (l - eps) eps Heps)). ring_paths. }
+  { refine (Rlt_rewrite_r _ (Rlt_plus_pos (l - eps) eps Heps)). cring_paths. }
   destruct (LEM (merely {n : nat & l - eps < u n}) _) as [y | n].
   - refine (Trunc_functor (-1) _ y). intros [N hN]. exists N. intros m hm.
     apply Rdist_lt_of_bounds.

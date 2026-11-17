@@ -22,7 +22,7 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import Operations Notations.
+From Quince.Hierarchy Require Import Operations Notations CRingTactic.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Exp Continuity Derivatives ChainRule.
@@ -57,8 +57,8 @@ Qed.
 
 Lemma exp_ineq_quadratic (h : R) : (1 - h) * (exp h - 1 - h) ≤ h * h.
 Proof.
-  refine (Rle_rewrite_l (x := exp h * (1 - h) + (h * h - 1)) _ _); [ring_paths |].
-  refine (Rle_rewrite_r (y := 1 + (h * h - 1)) _ _); [ring_paths |].
+  refine (Rle_rewrite_l (x := exp h * (1 - h) + (h * h - 1)) _ _); [cring_paths |].
+  refine (Rle_rewrite_r (y := 1 + (h * h - 1)) _ _); [cring_paths |].
   exact (Rplus_le_compat_r _ _ _ (exp_mult_1_sub_le h)).
 Qed.
 
@@ -84,11 +84,11 @@ Proof.
             (Rinv_pos 2 Rlt_0_2) (Rmult_le_pos _ _ (Rlt_le_incl _ _ Hx)
                                     (Rlt_le_incl _ _ Rlt_0_2)) (fun k _ Hk => _)).
   assert (p : exp (x + k) - exp x - exp x * k = exp x * (exp k - 1 - k)).
-  { rewrite exp_plus. ring_paths. }
+  { rewrite exp_plus. cring_paths. }
   assert (q : 0 ≤ exp k - 1 - k) by (pose proof (exp_ineq1_le k); linarith).
   rewrite p, Rabs_mult, (Rabs_pos_eq _ (Rlt_le_incl _ _ Hx)),
     (Rabs_pos_eq _ q).
-  refine (Rle_rewrite_r (y := exp x * (2 * (k * k))) _ _); [ring_paths |].
+  refine (Rle_rewrite_r (y := exp x * (2 * (k * k))) _ _); [cring_paths |].
   exact (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ Hx) (exp_sub_lin_bound k Hk)).
 Qed.
 

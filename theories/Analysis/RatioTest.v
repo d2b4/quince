@@ -19,7 +19,7 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations.
+From Quince.Hierarchy Require Import Operations Notations CRingTactic.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Dist Pow
   Sum.
 From Quince.Analysis Require Import Sequences LimitOrder CauchyComplete Series GeometricSeries
@@ -59,11 +59,11 @@ Section Bound.
   Lemma ratio_iter (i : nat) : Rabs (f (N + i)%nat) ≤ Rabs (f N) * pow k i.
   Proof.
     induction i as [| i IH].
-    - rewrite nat_add_zero_r, pow_0. right. ring_paths.
+    - rewrite nat_add_zero_r, pow_0. right. cring_paths.
     - rewrite nat_add_succ_r, pow_S.
       refine (Rle_trans _ _ _ (h _ (leq_add_r N i)) _).
       refine (Rle_rewrite_r _ (Rmult_le_compat_l k _ _ (Rlt_le_incl _ _ k0) IH)).
-      ring_paths.
+      cring_paths.
   Qed.
 
   Definition ratio_const : R := sum_f_R0 (fun i => Rabs (f i) / pow k i) N.
@@ -130,7 +130,7 @@ Proof.
   refine (Rlt_le_incl _ _ (Rlt_rewrite_l _ (Rmult_lt_compat_r _ _ _ (pa n)
             (Rlt_rewrite_r (y := L + (k - L)) _ r)))).
   - field_paths. exact (Rlt_Req_neq' _ (pa n)).
-  - ring_paths.
+  - cring_paths.
 Qed.
 
 Example ratio_const_unfold (f : nat -> R) (N : nat) (k : R)

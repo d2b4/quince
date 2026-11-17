@@ -30,7 +30,7 @@
     docs/sources/licenses/FormalML.md. *)
 
 From HoTT Require Import Basics Truncations.Core Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations RangeSum.
+From Quince.Hierarchy Require Import Operations Notations RangeSum CRingTactic.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Dist MinMax.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences LimitAlgebra LimitOrder Series ProductDivergent
@@ -64,13 +64,13 @@ Section Step.
         { rewrite <- ia. apply (Rmult_le_compat_l _ _ _ ia0). linarith. }
         rewrite (clamp_above (- (1 : R)) 1 _ ltac:(linarith) k),
           (Rabs_pos_eq (t + y) ltac:(linarith)).
-        assert (e : y * 1 = y) by ring_paths. rewrite e. linarith.
+        assert (e : y * 1 = y) by cring_paths. rewrite e. linarith.
       + rewrite (Rabs_left _ s) in c, w.
         assert (k : / a * t ≤ - (1 : R)).
         { assert (e : - (1 : R) = / a * - a) by (field_paths; exact (Rlt_Req_neq' _ ha)).
           rewrite e. apply (Rmult_le_compat_l _ _ _ ia0). linarith. }
         rewrite (clamp_below _ _ _ k), (Rabs_left (t + y) ltac:(linarith)).
-        assert (e : y * - (1 : R) = - y) by ring_paths. rewrite e. linarith.
+        assert (e : y * - (1 : R) = - y) by cring_paths. rewrite e. linarith.
   Qed.
 End Step.
 
@@ -92,10 +92,10 @@ Proof.
   assert (m0 : forall n, 0 ≤ Rmax (a n) (al n))
     by (intro n; pose proof (ha n); pose proof (Rmax_l (a n) (al n)); linarith).
   assert (pc : Un_cv (fun n => a n + al n) 0).
-  { pose proof (CV_plus _ _ _ _ hacv halcv) as c. assert (e' : (0:R) + 0 = 0) by ring_paths.
+  { pose proof (CV_plus _ _ _ _ hacv halcv) as c. assert (e' : (0:R) + 0 = 0) by cring_paths.
     rewrite e' in c. exact c. }
   assert (mcv : Un_cv (fun n => 2 * Rmax (a n) (al n)) 0).
-  { assert (e : 2 * (0 : R) = 0) by ring_paths. rewrite <- e. apply CV_scal.
+  { assert (e : 2 * (0 : R) = 0) by cring_paths. rewrite <- e. apply CV_scal.
     refine (Un_cv_squeeze (fun _ => 0) _ (fun n => a n + al n) _ (Un_cv_const _) pc m0 (fun n => _)).
     pose proof (ha n). pose proof (hal0 n). apply Rmax_lub; linarith. }
   (* [|xₙ|] follows the recursion of Derman and Sacks from [N] on *)

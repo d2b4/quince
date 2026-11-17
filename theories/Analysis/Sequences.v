@@ -21,10 +21,9 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Dist.
+From Quince.Hierarchy Require Import Operations Notations CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle Dist.
 From Quince.Numbers Require Import Linarith.
-From Stdlib Require Import Setoid Morphisms Ring Field.
 Local Open Scope hierarchy_scope.
 
 (** * 1. Halves *)
@@ -34,15 +33,15 @@ Proof. intro. linarith. Qed.
 
 Lemma Rhalf_sum (eps : R) : eps / 2 + eps / 2 = eps.
 Proof.
-  refine (_ @ ap (mult eps) (Rinv_l 2 (Rlt_neq 2 Rlt_0_2)) @ Rmult_1_r eps). ring_paths.
+  refine (_ @ ap (mult eps) (Rinv_l 2 (Rlt_neq 2 Rlt_0_2)) @ Rmult_1_r eps). cring_paths.
 Qed.
 
 (** The midpoint of [m] and [l], seen from either end. *)
 Lemma Rhalf_mid (l m : R) : m + (l - m) / 2 = l - (l - m) / 2.
 Proof.
   transitivity (m + ((l - m) / 2 + (l - m) / 2) - (l - m) / 2).
-  - ring_paths.
-  - rewrite (Rhalf_sum (l - m)). ring_paths.
+  - cring_paths.
+  - rewrite (Rhalf_sum (l - m)). cring_paths.
 Qed.
 
 (** * 2. [Un_cv]; constants, extensionality, shifts *)

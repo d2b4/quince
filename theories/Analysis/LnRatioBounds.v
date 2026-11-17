@@ -25,7 +25,7 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics ExcludedMiddle.
-From Quince.Hierarchy Require Import Notations.
+From Quince.Hierarchy Require Import Notations CRingTactic.
 From Quince.Hierarchy Require DecField.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
 From Quince.Analysis Require Import Ln Derivatives ChainRule LnDerivative Reciprocal TaylorPoly
@@ -45,15 +45,15 @@ Definition ln_ratio_upper_gap (t : R) : R
 Example ln_ratio_lower_gap_0 : ln_ratio_lower_gap 0 = 0.
 Proof.
   unfold ln_ratio_lower_gap.
-  assert (e1 : 1 + 0 = (1 : R)) by ring_paths. assert (e2 : 1 - 0 = (1 : R)) by ring_paths.
-  rewrite e1, e2, ln_1. ring_paths.
+  assert (e1 : 1 + 0 = (1 : R)) by cring_paths. assert (e2 : 1 - 0 = (1 : R)) by cring_paths.
+  rewrite e1, e2, ln_1. cring_paths.
 Qed.
 
 Example ln_ratio_upper_gap_0 : ln_ratio_upper_gap 0 = 0.
 Proof.
   unfold ln_ratio_upper_gap.
-  assert (e1 : 1 + 0 = (1 : R)) by ring_paths. assert (e2 : 1 - 0 = (1 : R)) by ring_paths.
-  rewrite e1, e2, ln_1. ring_paths.
+  assert (e1 : 1 + 0 = (1 : R)) by cring_paths. assert (e2 : 1 - 0 = (1 : R)) by cring_paths.
+  rewrite e1, e2, ln_1. cring_paths.
 Qed.
 
 Lemma derivable_ln_ratio_lower_gap (t : R) (h0 : - (1 : R) < t) (h1 : t < 1)
@@ -80,7 +80,7 @@ Lemma derivable_ln_ratio_upper_gap (t : R) (h0 : - (1 : R) < t) (h1 : t < 1)
       (4 * (t * t * (t * t)) / (3 * ((1 + t) * (1 - t) * ((1 + t) * (1 - t))))).
 Proof.
   assert (hp : 0 < 1 + t) by linarith. assert (hm : 0 < 1 - t) by linarith.
-  assert (e : 1 - t * t = (1 + t) * (1 - t)) by ring_paths.
+  assert (e : 1 - t * t = (1 + t) * (1 - t)) by cring_paths.
   assert (h3 : (0 : R) < 3) by linarith.
   assert (hne : 3 * (1 - t * t) <> 0).
   { intro e'. pose proof (Rmult_lt_0_compat _ _ h3 (Rmult_lt_0_compat _ _ hp hm)) as k.

@@ -42,7 +42,7 @@
     docs/sources/licenses/FormalML.md. *)
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations Ring RangeSum OrderedSquares.
+From Quince.Hierarchy Require Import Operations Notations Ring RangeSum OrderedSquares CRingTactic.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Archimedean Sum.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Exp Ln Sequences LimitAlgebra LimitOrder Series
@@ -190,7 +190,7 @@ Section General.
 
   Theorem genharmonic_lim_0 : Un_cv (fun k => / (b + c * INR (S k))) 0.
   Proof.
-    assert (e : / c * 0 = 0) by ring_paths.
+    assert (e : / c * 0 = 0) by cring_paths.
     refine (Un_cv_squeeze (fun _ => 0) _ _ 0 (Un_cv_const 0)
               (transport (Un_cv _) e (CV_scal (/ c) _ _ Un_cv_inv_INR)) (fun k => _) genharmonic_upper).
     pose proof (Rmult_lt_0_compat _ _ hc (INR_S_pos k)).
@@ -207,4 +207,4 @@ Proof.
 Qed.
 
 Example genharmonic_one (b c : R) : sum_range (fun k => / (b + c * INR (S k))) 1 = / (b + c * 1).
-Proof. change (0 + / (b + c * (1 + 0)) = / (b + c * 1)). rewrite Rplus_0_r. ring_paths. Qed.
+Proof. change (0 + / (b + c * (1 + 0)) = / (b + c * 1)). rewrite Rplus_0_r. cring_paths. Qed.

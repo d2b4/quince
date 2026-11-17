@@ -21,7 +21,7 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders.
+From Quince.Hierarchy Require Import Operations Notations Orders CRingTactic.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Dist MinMax.
 From Quince.Analysis Require Import Integral IntegralLinear IntegralAdditive Improper ImproperLeft.
 From Quince.Numbers Require Import Linarith.
@@ -100,9 +100,9 @@ Proof.
   assert (ca : c - a < eps / (M + 1)) by linarith.
   pose proof (Rmult_lt_compat_l (M + 1) (c - a) _ p ca) as k.
   assert (e : (M + 1) * (eps / (M + 1)) = eps) by (field_paths; exact (Rlt_Req_neq' _ p)).
-  assert (e2 : (M + 1) * (c - a) = M * (c - a) + (c - a)) by ring_paths.
+  assert (e2 : (M + 1) * (c - a) = M * (c - a) + (c - a)) by cring_paths.
   rewrite e, e2 in k. clear e e2.
-  assert (e : - M * (c - a) = - (M * (c - a))) by ring_paths.
+  assert (e : - M * (c - a) = - (M * (c - a))) by cring_paths.
   rewrite e in lo. clear e. generalize dependent (M * (c - a)). intros y lo hi k.
   apply Rdist_lt_of_bounds; linarith.
 Qed.

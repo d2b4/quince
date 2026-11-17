@@ -35,7 +35,7 @@
     docs/sources/licenses/FormalML.md. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Subsets.
+From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Subsets CRingTactic.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import Module Convex.
@@ -50,7 +50,7 @@ Local Open Scope hierarchy_scope.
 Theorem convex_exp : IsConvexOn ⊤ exp.
 Proof.
   refine (convex_of_supported ⊤ (convex_top R) exp exp (fun x y _ _ => Rle_rewrite_l _ (exp_tangent x y))).
-  ring_paths.
+  cring_paths.
 Qed.
 
 (** * 2. Weighted means and Young's inequality *)
@@ -62,10 +62,10 @@ Proof.
   pose proof (Rmult_le_pos t a h0 ha). pose proof (Rmult_le_pos (1 - t) b h1' hb).
   destruct (Rle_lt_dec a 0) as [la | la].
   - rewrite (power_nonpos_base a t la).
-    assert (z : 0 * power b (1 - t) = 0) by ring_paths. rewrite z. linarith.
+    assert (z : 0 * power b (1 - t) = 0) by cring_paths. rewrite z. linarith.
   - destruct (Rle_lt_dec b 0) as [lb | lb].
     + rewrite (power_nonpos_base b _ lb).
-      assert (z : power a t * 0 = 0) by ring_paths. rewrite z. linarith.
+      assert (z : power a t * 0 = 0) by cring_paths. rewrite z. linarith.
     + rewrite (power_pos_base a t la), (power_pos_base b _ lb). unfold Rpower.
       refine (Rle_rewrite_l _ (Rle_rewrite_r _ (convex_exp (ln a) (ln b) t tt tt h0 h1))).
       * exact (exp_plus _ _).
@@ -86,12 +86,12 @@ Proof.
   pose proof (Rinv_pos p hp). pose proof (Rinv_pos q hq).
   assert (ht0 : 0 ≤ / p) by linarith.
   assert (ht1 : / p ≤ 1).
-  { assert (e0 : / p = 1 - / q) by (rewrite <- hpq; ring_paths). rewrite e0. linarith. }
+  { assert (e0 : / p = 1 - / q) by (rewrite <- hpq; cring_paths). rewrite e0. linarith. }
   pose proof (power_amgm (power a p) (power b q) (/ p) (power_nonneg _ _) (power_nonneg _ _)
                 ht0 ht1) as H.
-  assert (e1 : 1 - / p = / q) by (rewrite <- hpq; ring_paths).
+  assert (e1 : 1 - / p = / q) by (rewrite <- hpq; cring_paths).
   rewrite e1, (power_inv_cancel a p ha hp), (power_inv_cancel b q hb hq) in H.
-  refine (Rle_rewrite_r _ H). ring_paths.
+  refine (Rle_rewrite_r _ H). cring_paths.
 Qed.
 
 (** * 3. Bernoulli's inequality and convexity of powers *)
@@ -103,16 +103,16 @@ Proof.
   assert (ht0 : 0 ≤ / e) by linarith.
   assert (ht1 : / e ≤ 1).
   { pose proof (Rmult_le_compat_l (/ e) 1 e ht0 he) as H.
-    assert (q1 : / e * 1 = / e) by ring_paths. assert (q2 : / e * e = 1) by field_lra.
+    assert (q1 : / e * 1 = / e) by cring_paths. assert (q2 : / e * e = 1) by field_lra.
     rewrite q1, q2 in H. exact H. }
   pose proof (power_amgm (power r e) 1 (/ e) (power_nonneg _ _) (Rlt_le_incl _ _ Rlt_0_1)
                 ht0 ht1) as H.
   rewrite (power_inv_cancel r e hr he0), power_base_one in H.
   pose proof (Rmult_le_compat_l e _ _ (Rlt_le_incl _ _ he0) H) as H'.
-  assert (q1 : e * (r * 1) = e * r) by ring_paths.
+  assert (q1 : e * (r * 1) = e * r) by cring_paths.
   assert (q2 : e * (/ e * power r e + (1 - / e) * 1) = power r e + e - 1) by field_lra.
   rewrite q1, q2 in H'.
-  assert (q3 : 1 + e * (r - 1) = 1 + e * r - e) by ring_paths.
+  assert (q3 : 1 + e * (r - 1) = 1 + e * r - e) by cring_paths.
   rewrite q3. linarith.
 Qed.
 
@@ -140,7 +140,7 @@ Proof.
   intros m x hm hx. cbn in hm, hx |- *.
   destruct (Rle_lt_dec m 0) as [l | l].
   - rewrite (power_nonpos_base m e l).
-    assert (z : 0 + e * 0 / m * (x - m) = 0) by ring_paths.
+    assert (z : 0 + e * 0 / m * (x - m) = 0) by cring_paths.
     rewrite z. exact (power_nonneg x e).
   - refine (Rle_rewrite_l _ (power_tangent m x e l hx he)).
     pose proof (power_pos m e l). field_lra.

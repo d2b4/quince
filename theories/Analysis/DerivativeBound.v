@@ -24,7 +24,7 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations Orders.
+From Quince.Hierarchy Require Import Operations Notations Orders CRingTactic.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle.
 From Quince.Analysis Require Import FunctionLimits Continuity Derivatives ChainRule MeanValue.
 From Quince.Numbers Require Import Linarith.
@@ -50,8 +50,8 @@ Section DerivativeBound.
     assert (r : f b - f a = l * (b - a)).
     { rewrite <- e.
       assert (i : / (b - a) * (b - a) = 1) by exact (Rinv_l_left _ (Rlt_neq _ pba)).
-      assert (k : forall u v : R, u / v * v = (/ v * v) * u) by (intros; ring_paths).
-      rewrite k, i. ring_paths. }
+      assert (k : forall u v : R, u / v * v = (/ v * v) * u) by (intros; cring_paths).
+      rewrite k, i. cring_paths. }
     rewrite r, Rabs_mult, (Rabs_pos_eq _ (Rlt_le_incl _ _ pba)).
     exact (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ pba) bl).
   Qed.
@@ -81,7 +81,7 @@ Section DerivativeBound.
                 (fun y h1 h2 => hb y _ _)); solve [exact (Rle_trans _ _ _ lu h1)
                                                  | exact (Rle_trans _ _ _ h2 vh)].
     - destruct e. rewrite (Rplus_opp_r (p u)), (Rplus_opp_r u), Rabs_R0.
-      right. ring_paths.
+      right. cring_paths.
     - rewrite Rabs_minus_sym, (Rabs_minus_sym v u).
       rewrite (Rabs_pos_eq (u - v) (Rlt_le_incl _ _ (Rlt_minus_pos _ _ vu))).
       refine (increment_bound_lt p p' v u c vu (fun y h1 h2 => hd y _ _)
@@ -147,12 +147,12 @@ Section DerivativeBound.
     Qed.
 
     Lemma g_zero (c : R) : g c 0 = 0.
-    Proof. unfold g. rewrite Rplus_0_r. ring_paths. Qed.
+    Proof. unfold g. rewrite Rplus_0_r. cring_paths. Qed.
 
     Lemma tangent_slope (s : R) : Rabs (f' (x + s) - f' x) ≤ B * Rabs s.
     Proof.
       refine (Rle_rewrite_r (ap (fun z => B * Rabs z) _) (abs_increment_le f' f'' B hd' hb x (x + s))).
-      ring_paths.
+      cring_paths.
     Qed.
 
     (** On each side of [0], [g' c s] has the sign of [c s] or its opposite. *)
@@ -163,12 +163,12 @@ Section DerivativeBound.
       pose proof (tangent_slope s) as ts. unfold g'.
       pose proof (Rle_abs (f' (x + s) - f' x)) as a1.
       pose proof (Rabs_opp_le (f' (x + s) - f' x)) as a2.
-      assert (e1 : 1 * B * s = B * s) by ring_paths.
-      assert (e2 : - (1) * B * s = - (B * s)) by ring_paths.
+      assert (e1 : 1 * B * s = B * s) by cring_paths.
+      assert (e2 : - (1) * B * s = - (B * s)) by cring_paths.
       rewrite e1, e2. split; intro hs.
       - rewrite (Rabs_pos_eq s hs) in ts. split; linarith.
       - rewrite (Rabs_left1 s hs) in ts.
-        assert (e3 : B * - s = - (B * s)) by ring_paths. rewrite e3 in ts. split; linarith.
+        assert (e3 : B * - s = - (B * s)) by cring_paths. rewrite e3 in ts. split; linarith.
     Qed.
 
     Theorem taylor1_bound (t : R) : Rabs (f (x + t) - f x - f' x * t) ≤ B * (t * t) / 2.

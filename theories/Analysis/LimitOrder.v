@@ -20,12 +20,11 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Dist
+From Quince.Hierarchy Require Import Operations Notations CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle Dist
   Archimedean.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences LimitAlgebra.
-From Stdlib Require Import Setoid Morphisms Ring Field.
 Local Open Scope hierarchy_scope.
 
 (** * 1. Limits respect the order *)
@@ -97,7 +96,7 @@ Qed.
 Lemma Un_cv_inv_INR_mult (c : R) : Un_cv (fun n => / INR (S n) * c) 0.
 Proof.
   pose proof (CV_mult _ _ _ _ Un_cv_inv_INR (Un_cv_const c)) as t.
-  assert (q : 0 * c = 0) by ring_paths.
+  assert (q : 0 * c = 0) by cring_paths.
   rewrite q in t. exact t.
 Qed.
 

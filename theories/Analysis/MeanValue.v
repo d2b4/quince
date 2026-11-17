@@ -25,7 +25,7 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations.
+From Quince.Hierarchy Require Import Operations Notations CRingTactic.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle.
 From Quince.Analysis Require Import FunctionLimits Continuity Derivatives ExtremeValue Rolle
   MonotoneInverse.
@@ -63,7 +63,7 @@ Section MeanValue.
     exists c. refine ((p, q), _). destruct (pr c p q) as [l Hd].
     pose proof (uniqueness_limite g c _ _ (derivable_pt_lim_minus f _ c l _ Hd (dchord c)) H0) as e.
     refine (transport (derivable_pt_lim f c) _ Hd).
-    transitivity (l - k * (1 - 0) + k); [ring_paths |]. rewrite e. ring_paths.
+    transitivity (l - k * (1 - 0) + k); [cring_paths |]. rewrite e. cring_paths.
   Qed.
 
   (** * 2. Monotonicity from the sign of the derivative *)
@@ -86,7 +86,7 @@ Section MeanValue.
     assert (e' : (f y - f x) / (y - x) * (y - x) = f y - f x).
     { field_paths. exact (Rlt_Req_neq' _ pyx). }
     refine (Rle_rewrite_l _ (Rle_rewrite_r _ (Rplus_le_compat_r _ _ (f x) (Rle_rewrite_r e' h))));
-      ring_paths.
+      cring_paths.
   Qed.
 
   (** A function with a derivative everywhere, non-negative on [[a, b]],
@@ -190,7 +190,7 @@ Section MeanValue.
                              (derivable_pt_lim_scal B _ s 1 (derivable_pt_lim_id s)) (hd s))
                  x y (fun s _ _ => _) xy)).
     - cbv beta. intro h.
-      assert (e : B * (y - x) = B * y - B * x) by ring_paths. rewrite e. linarith.
+      assert (e : B * (y - x) = B * y - B * x) by cring_paths. rewrite e. linarith.
     - pose proof (hb s). cbv beta. linarith.
   Qed.
 

@@ -21,8 +21,8 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
+From Quince.Hierarchy Require Import Operations Notations CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities.
 Local Open Scope hierarchy_scope.
 
 (** * 1. Lower and upper sums *)
@@ -67,14 +67,14 @@ Lemma lower_sum_one (f : R -> R) (a b m : R) : a ≤ b -> (forall y, a ≤ y -> 
   -> lower_sum f a b (m * (b - a)).
 Proof.
   intros hab hm. refine (lower_sum_eq _ _ _ _ _ _ (lower_cons a b b m 0 hab hm (lower_nil b))).
-  ring_paths.
+  cring_paths.
 Qed.
 
 Lemma upper_sum_one (f : R -> R) (a b M : R) : a ≤ b -> (forall y, a ≤ y -> y ≤ b -> f y ≤ M)
   -> upper_sum f a b (M * (b - a)).
 Proof.
   intros hab hM. refine (upper_sum_eq _ _ _ _ _ _ (upper_cons a b b M 0 hab hM (upper_nil b))).
-  ring_paths.
+  cring_paths.
 Qed.
 
 Example lower_sum_const (c a b : R) (hab : a ≤ b) : lower_sum (fun _ => c) a b (c * (b - a))
@@ -85,13 +85,13 @@ Lemma upper_sum_ge_const (f : R -> R) (a c S m : R) : upper_sum f a c S
   -> (forall y, a ≤ y -> y ≤ c -> m ≤ f y) -> m * (c - a) ≤ S.
 Proof.
   intro h. induction h as [a | a v c M S av hM h IH]; intro hm.
-  - right. ring_paths.
+  - right. cring_paths.
   - pose proof (upper_sum_le _ _ _ _ h) as vc.
     pose proof (Rle_trans _ _ _ (hm a (Rle_refl a) (Rle_trans _ _ _ av vc))
                   (hM a (Rle_refl a) av)) as mM.
     assert (va : 0 ≤ v - a).
-    { refine (Rle_rewrite_l (x := a - a) _ (Rplus_le_compat_r _ _ _ av)). ring_paths. }
-    refine (Rle_rewrite_l (x := m * (v - a) + m * (c - v)) _ _); [ring_paths |].
+    { refine (Rle_rewrite_l (x := a - a) _ (Rplus_le_compat_r _ _ _ av)). cring_paths. }
+    refine (Rle_rewrite_l (x := m * (v - a) + m * (c - v)) _ _); [cring_paths |].
     refine (Rplus_le_compat _ _ _ _ (Rmult_le_compat_r _ _ _ va mM) _).
     exact (IH (fun y h1 h2 => hm y (Rle_trans _ _ _ av h1) h2)).
 Qed.
@@ -99,7 +99,7 @@ Qed.
 Lemma upper_sum_nonneg_degenerate (f : R -> R) (a S : R) : upper_sum f a a S -> 0 ≤ S.
 Proof.
   intro h. refine (Rle_rewrite_l (x := f a * (a - a)) _ (upper_sum_ge_const f a a S (f a) h _)).
-  - ring_paths.
+  - cring_paths.
   - intros y h1 h2. rewrite (Rle_antisym _ _ h2 h1). exact (Rle_refl _).
 Qed.
 
@@ -138,16 +138,16 @@ Lemma upper_sum_split (f : R -> R) (a b S c : R) : upper_sum f a b S -> a ≤ c 
 Proof.
   intro h. induction h as [a | a v b M S av hM h IH]; intros ac cb.
   - exists 0, 0. rewrite (Rle_antisym _ _ ac cb).
-    refine (upper_nil c, upper_nil c, _). ring_paths.
+    refine (upper_nil c, upper_nil c, _). cring_paths.
   - destruct (Rle_lt_dec c v) as [cv | vc].
     + exists (M * (c - a)), (M * (v - c) + S).
       refine (upper_sum_one f a c M ac (fun y h1 h2 => hM y h1 (Rle_trans _ _ _ h2 cv)),
               upper_cons c v b M S cv (fun y h1 h2 => hM y (Rle_trans _ _ _ ac h1) h2) h, _).
-      ring_paths.
+      cring_paths.
     + destruct (IH (Rlt_le_incl _ _ vc) cb) as [S1 [S2 [[h1 h2] p]]].
       exists (M * (v - a) + S1), S2.
       refine (upper_cons a v c M S1 av hM h1, h2, _).
-      rewrite p. ring_paths.
+      rewrite p. cring_paths.
 Qed.
 
 (** * 4. Lower sums are below upper sums *)

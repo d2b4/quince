@@ -25,7 +25,7 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations Orders.
+From Quince.Hierarchy Require Import Operations Notations Orders CRingTactic.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Dist MinMax Pow.
 From Quince.Analysis Require Import Exp Rpower Continuity Derivatives Sequences Integral
   IntegralLinear IntegrationRules Improper ImproperLeft ImproperExp ImproperPower ExpPolyDecay
@@ -38,7 +38,7 @@ Local Open Scope hierarchy_scope.
 
 Lemma euler_integrand_succ (s t : R) : euler_integrand (s + 1) t = Rpower t s * exp_decay 1 t.
 Proof.
-  unfold euler_integrand. assert (e : s + 1 - 1 = s) by ring_paths. rewrite e. reflexivity.
+  unfold euler_integrand. assert (e : s + 1 - 1 = s) by cring_paths. rewrite e. reflexivity.
 Qed.
 
 (** [k + g + s I] is within [e] of [k + s l] when [|g| < e / 2] and
@@ -79,9 +79,9 @@ Section Recurrence.
       as [p1 [p2 e]].
     pose proof (Riemann_integrable_scal (- s) _ c b pr') as q.
     assert (et : forall t, s * Rpower t (s - 1) * - exp_decay 1 t = - s * euler_integrand s t).
-    { intro t. unfold euler_integrand. ring_paths. }
+    { intro t. unfold euler_integrand. cring_paths. }
     refine (concat (RiemannInt_ext _ _ c b pr p1 (euler_integrand_succ s)) (concat e _)).
-    rewrite (RiemannInt_ext _ _ c b p2 q et), (RiemannInt_scal _ _ c b pr' q). ring_paths.
+    rewrite (RiemannInt_ext _ _ c b p2 q et), (RiemannInt_scal _ _ c b pr' q). cring_paths.
   Qed.
 
   (** * 2. The two halves *)
@@ -106,7 +106,7 @@ Section Recurrence.
     assert (cd1 : c < 0 + d1) by linarith.
     assert (eq : Rpower c s * exp_decay 1 c - 1 * exp_decay 1 1 + s * RiemannInt _ c 1 pr'
                  = - exp_decay 1 1 + Rpower c s * exp_decay 1 c + s * RiemannInt _ c 1 pr')
-      by ring_paths.
+      by cring_paths.
     rewrite eq. apply Rdist_scaled_step; [exact hs | linarith | linarith | exact (t1 c pr' ac cd1)].
   Qed.
 
@@ -133,7 +133,7 @@ Section Recurrence.
     change (pow b n * exp_decay 1 b < eps / 2) in g2.
     assert (eq : 1 * exp_decay 1 1 - Rpower b s * exp_decay 1 b + s * RiemannInt _ 1 b pr'
                  = exp_decay 1 1 + - (Rpower b s * exp_decay 1 b) + s * RiemannInt _ 1 b pr')
-      by ring_paths.
+      by cring_paths.
     rewrite eq. apply Rdist_scaled_step; [exact hs | linarith | linarith |].
     exact (t1 b pr' (Rle_trans _ _ _ (past_1 1 B1 B2) hb)).
   Qed.
@@ -145,7 +145,7 @@ Section Recurrence.
   Proof.
     rewrite (gamma_eq (s + 1) hs1 _ _ (euler_head_succ s hs _ (euler_head s hs).2)
                (euler_tail_succ s hs _ (euler_tail s).2)).
-    unfold gamma. ring_paths.
+    unfold gamma. cring_paths.
   Qed.
 
 End Recurrence.

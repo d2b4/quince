@@ -23,8 +23,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations Orders.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle.
+From Quince.Hierarchy Require Import Operations Notations Orders CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle.
 From Quince.Analysis Require Import Exp Ln Rpower Continuity Derivatives ChainRule Integral
   IntegralContinuous ImproperLeft ImproperPower.
 From Quince.Numbers Require Import Linarith.
@@ -44,7 +44,7 @@ Proof. exact (Rmult_lt_0_compat _ _ (Rpower_pos t (x - 1)) (Rpower_pos (1 - t) (
 
 Lemma beta_integrand_flip (x y t : R) : beta_integrand y x (1 - t) = beta_integrand x y t.
 Proof.
-  unfold beta_integrand. assert (e : 1 - (1 - t) = t) by ring_paths. rewrite e. ring_paths.
+  unfold beta_integrand. assert (e : 1 - (1 - t) = t) by cring_paths. rewrite e. cring_paths.
 Qed.
 
 (** [t + (1 - t) = 1] splits the integrand. *)
@@ -52,8 +52,8 @@ Lemma beta_integrand_split (x y t : R) (h0 : 0 < t) (h1 : t < 1)
   : beta_integrand x y t = beta_integrand (x + 1) y t + beta_integrand x (y + 1) t.
 Proof.
   unfold beta_integrand.
-  assert (ex : x + 1 - 1 = x) by ring_paths. assert (ey : y + 1 - 1 = y) by ring_paths.
-  rewrite ex, ey, (Rpower_pred t x h0), (Rpower_pred (1 - t) y ltac:(linarith)). ring_paths.
+  assert (ex : x + 1 - 1 = x) by cring_paths. assert (ey : y + 1 - 1 = y) by cring_paths.
+  rewrite ex, ey, (Rpower_pred t x h0), (Rpower_pred (1 - t) y ltac:(linarith)). cring_paths.
 Qed.
 
 Lemma derivable_pt_lim_Rpower_one_minus (s t : R) (ht : t < 1)
@@ -63,7 +63,7 @@ Proof.
             (derivable_pt_lim_comp (fun u => 1 - u) (fun u => Rpower u s) t _ _
                (derivable_pt_lim_minus _ _ t _ _ (derivable_pt_lim_const 1 t) (derivable_pt_lim_id t))
                (derivable_pt_lim_Rpower s (1 - t) ltac:(linarith)))).
-  ring_paths.
+  cring_paths.
 Qed.
 
 Lemma continuity_beta_integrand (x y t : R) (h0 : 0 < t) (h1 : t < 1)
@@ -153,7 +153,7 @@ Section Beta.
   Qed.
 
   Theorem beta_sym (x y : R) (hx : 0 < x) (hy : 0 < y) : beta x y hx hy = beta y x hy hx.
-  Proof. unfold beta. ring_paths. Qed.
+  Proof. unfold beta. cring_paths. Qed.
 
   Lemma beta_head_pos (x y : R) (hx : 0 < x) : 0 < (beta_head x y hx).1.
   Proof.

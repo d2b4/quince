@@ -29,8 +29,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations Orders.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle.
+From Quince.Hierarchy Require Import Operations Notations Orders CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle.
 From Quince.Analysis Require Import Exp Ln LnDerivative Rpower Continuity Derivatives TrigSeries
   TrigBounds Integral IntegralContinuous Improper ImproperLeft ImproperShift
   ImproperExp ImproperPower ImproperAbsolute GammaReal Complex.
@@ -49,8 +49,8 @@ Definition Rpower_C (t : R) (s : C) : C
 Example Rpower_C_real (t x : R) : Rpower_C t (C_of_R x) = C_of_R (Rpower t x).
 Proof.
   apply path_C; cbn.
-  - assert (e : 0 * ln t = 0) by ring_paths. rewrite e, cos_0. ring_paths.
-  - assert (e : 0 * ln t = 0) by ring_paths. rewrite e, sin_0. ring_paths.
+  - assert (e : 0 * ln t = 0) by cring_paths. rewrite e, cos_0. cring_paths.
+  - assert (e : 0 * ln t = 0) by cring_paths. rewrite e, sin_0. cring_paths.
 Qed.
 
 (** * 2. The integrand *)
@@ -70,7 +70,7 @@ Example euler_im_unfold (s : C) (t : R)
 Lemma euler_parts (s : C) (t : R)
   : Build_C (euler_re s t) (euler_im s t)
     = Rpower_C t (Build_C (Re s - 1) (Im s)) * C_of_R (exp_decay 1 t).
-Proof. apply path_C; cbn; unfold euler_re, euler_im; ring_paths. Qed.
+Proof. apply path_C; cbn; unfold euler_re, euler_im; cring_paths. Qed.
 
 Section Integrand.
 
@@ -202,13 +202,13 @@ Section Integrand.
   Lemma euler_re_real (x t : R) : euler_re (C_of_R x) t = euler_integrand x t.
   Proof.
     unfold euler_re, euler_integrand. cbn.
-    assert (e : 0 * ln t = 0) by ring_paths. rewrite e, cos_0. ring_paths.
+    assert (e : 0 * ln t = 0) by cring_paths. rewrite e, cos_0. cring_paths.
   Qed.
 
   Lemma euler_im_real (x t : R) : euler_im (C_of_R x) t = 0 * euler_integrand x t.
   Proof.
     unfold euler_im, euler_integrand. cbn.
-    assert (e : 0 * ln t = 0) by ring_paths. rewrite e, sin_0. ring_paths.
+    assert (e : 0 * ln t = 0) by cring_paths. rewrite e, sin_0. cring_paths.
   Qed.
 
   (** At real [x > 0], [Γ x] is GammaReal's. *)
@@ -226,7 +226,7 @@ Section Integrand.
                          (fun y _ _ => (euler_im_real x y)^) (improper_left_scal 0 _ 0 1 _ hh))
                       (improper_from_ext_on _ _ 1 _ (fun b h => euler_im_integrable _ 1 b Rlt_0_1 h)
                          (fun y _ => (euler_im_real x y)^) (improper_from_scal 0 _ 1 _ ht))) _).
-    apply path_C; cbn [Re Im C_of_R]; unfold gamma; ring_paths.
+    apply path_C; cbn [Re Im C_of_R]; unfold gamma; cring_paths.
   Qed.
 
 End Integrand.

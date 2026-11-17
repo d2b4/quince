@@ -26,8 +26,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders DecField RangeSum.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Archimedean.
+From Quince.Hierarchy Require Import Operations Notations Orders DecField RangeSum CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Archimedean.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Ln IteratedLog IteratedLogStep.
 
@@ -45,11 +45,11 @@ Lemma iter_ln_prod_seg (k n : nat) (x : R)
   : iter_ln_prod k x * iter_ln_seg k n x = iter_ln_prod (k + n) x.
 Proof.
   induction n as [|n IH].
-  - rewrite nat_add_zero_r. change (iter_ln_prod k x * 1 = iter_ln_prod k x). ring_paths.
+  - rewrite nat_add_zero_r. change (iter_ln_prod k x * 1 = iter_ln_prod k x). cring_paths.
   - rewrite nat_add_succ_r.
     change (iter_ln_prod k x * (iter_ln_seg k n x * iter_ln (k + n) x)
             = iter_ln_prod (k + n) x * iter_ln (k + n) x).
-    rewrite <- IH. ring_paths.
+    rewrite <- IH. cring_paths.
 Qed.
 
 (** The segment product is at least [1] while its levels are. *)
@@ -124,7 +124,7 @@ Proof.
     pose proof (iter_ln_mono M x (x + 1) hx ltac:(linarith) r hr). linarith. }
   induction n as [|n IH].
   - change (ln 1 - ln 1 ≤ 0 / iter_ln_prod (S k) x). rewrite ln_1.
-    apply Rle_of_eq. ring_paths.
+    apply Rle_of_eq. cring_paths.
   - rewrite nat_add_succ_r in hn.
     assert (hn' : (k + n <= M)%nat) by exact (leq_pred' hn).
     pose proof (IH (leq_succ_r hn')) as d.
@@ -148,6 +148,6 @@ Proof.
     change (ln (iter_ln (k + n) (x + 1))) with (iter_ln (S (k + n)) (x + 1)).
     change (ln (iter_ln (k + n) x)) with (iter_ln (S (k + n)) x).
     assert (e : (1 + INR n) / iter_ln_prod (S k) x
-                = / iter_ln_prod (S k) x + INR n / iter_ln_prod (S k) x) by ring_paths.
+                = / iter_ln_prod (S k) x + INR n / iter_ln_prod (S k) x) by cring_paths.
     rewrite e. linarith.
 Qed.

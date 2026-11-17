@@ -21,7 +21,7 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations RangeSum.
+From Quince.Hierarchy Require Import Operations Notations RangeSum CRingTactic.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Dist Sum.
 From Quince.Analysis Require Import Sequences LimitAlgebra CauchyComplete Series
   AbsoluteSeries.
@@ -40,7 +40,7 @@ Section Product.
     : sum_f_R0 cauchy_coef N = sum_f_R0 (fun i => a i * sum_f_R0 b (N - i)%nat) N.
   Proof.
     induction N as [| N IH].
-    - unfold cauchy_coef. cbn. ring_paths.
+    - unfold cauchy_coef. cbn. cring_paths.
     - change (sum_f_R0 cauchy_coef N + cauchy_coef (S N)
               = sum_f_R0 (fun i => a i * sum_f_R0 b (S N - i)%nat) N
                 + a (S N) * sum_f_R0 b (S N - S N)%nat).
@@ -48,12 +48,12 @@ Section Product.
                     = a i * sum_f_R0 b (N - i)%nat + a i * b (S N - i)%nat).
       { intros i p. rewrite (nat_sub_succ_l N i p).
         change (sum_f_R0 b (S (N - i))) with (sum_f_R0 b (N - i) + b (S (N - i))).
-        rewrite <- (nat_sub_succ_l N i p). ring_paths. }
+        rewrite <- (nat_sub_succ_l N i p). cring_paths. }
       rewrite (sum_eq _ _ N e), plus_sum, IH, nat_sub_cancel.
       unfold cauchy_coef.
       change (sum_f_R0 (fun k => a k * b (S N - k)%nat) (S N))
         with (sum_f_R0 (fun k => a k * b (S N - k)%nat) N + a (S N) * b (S N - S N)%nat).
-      rewrite nat_sub_cancel. change (sum_f_R0 b O) with (0 + b O). ring_paths.
+      rewrite nat_sub_cancel. change (sum_f_R0 b O) with (0 + b O). cring_paths.
   Qed.
 
   (** * 2. The defect *)
@@ -68,8 +68,8 @@ Section Product.
     unfold cauchy_defect. rewrite cauchy_reindex.
     rewrite (sum_eq (fun i => a i * (sum_f_R0 b N - sum_f_R0 b (N - i)%nat))
                (fun i => a i * sum_f_R0 b N - a i * sum_f_R0 b (N - i)%nat) N
-               (fun i _ => ltac:(ring_paths))).
-    rewrite minus_sum, <- (scal_sum a N (sum_f_R0 b N)). ring_paths.
+               (fun i _ => ltac:(cbv beta; cring_paths))).
+    rewrite minus_sum, <- (scal_sum a N (sum_f_R0 b N)). cring_paths.
   Qed.
 
   (** * 3. Mertens' theorem *)
@@ -81,10 +81,10 @@ Section Product.
     : block_sum (fun i => f i * c) M k = block_sum f M k * c.
   Proof.
     induction k as [| k IH].
-    - change (0 = 0 * c). ring_paths.
+    - change (0 = 0 * c). cring_paths.
     - change (block_sum (fun i => f i * c) M k + f (S (M + k)) * c
               = (block_sum f M k + f (S (M + k))) * c).
-      rewrite IH. ring_paths.
+      rewrite IH. cring_paths.
   Qed.
 
   Context (A' A B : R) (ha : infinite_sum (fun i => Rabs (a i)) A')
@@ -122,7 +122,7 @@ Section Product.
                                     (n - M)%nat (fun i _ => _)) _).
       + rewrite Rabs_mult. refine (Rmult_le_compat_l _ _ _ (Rabs_pos _) _).
         refine (Rle_trans _ _ _ (Rabs_minus_le _ _) _).
-        refine (Rle_rewrite_r _ (Rplus_le_compat _ _ _ _ (hK n) (hK _))). ring_paths.
+        refine (Rle_rewrite_r _ (Rplus_le_compat _ _ _ _ (hK n) (hK _))). cring_paths.
       + change (sum_range (fun i => Rabs (a (S (M + i))) * (2 * K)) (n - M)%nat)
           with (block_sum (fun i => Rabs (a i) * (2 * K)) M (n - M)%nat).
         rewrite block_sum_scal.
@@ -132,7 +132,7 @@ Section Product.
         assert (bl : block_sum (fun i => Rabs (a i)) M (n - M)%nat < e2 / (2 * K)).
         { refine (Rle_lt_trans _ _ _ _ dM). unfold Rdist. rewrite eb.
           refine (Rle_rewrite_r _ (Rle_abs (block_sum (fun i => Rabs (a i)) M (n - M)%nat))).
-          apply ap. ring_paths. }
+          apply ap. cring_paths. }
         refine (Rlt_rewrite_r _ (Rmult_lt_compat_r _ _ _ K2 bl)).
         unfold e2. field_paths. split; [exact (Rlt_Req_neq' _ Rlt_0_2) | exact (Rlt_Req_neq' _ K0)].
   Qed.
@@ -140,9 +140,9 @@ Section Product.
   Theorem cauchy_product : infinite_sum cauchy_coef (A * B).
   Proof.
     pose proof (CV_minus _ _ _ _ (CV_mult _ _ _ _ ha2 hb) cauchy_defect_cv) as h.
-    refine (transport (Un_cv _) (ltac:(ring_paths) : A * B - 0 = A * B)
+    refine (transport (Un_cv _) (ltac:(cring_paths) : A * B - 0 = A * B)
               (Un_cv_ext _ _ _ (fun N => _) h)).
-    unfold cauchy_defect. ring_paths.
+    unfold cauchy_defect. cring_paths.
   Qed.
 
 End Product.

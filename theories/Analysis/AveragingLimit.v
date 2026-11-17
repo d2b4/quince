@@ -26,7 +26,7 @@
     docs/sources/licenses/FormalML.md. *)
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations RangeSum.
+From Quince.Hierarchy Require Import Operations Notations RangeSum CRingTactic.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Abs Dist Pow.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences LimitAlgebra PowLimit InfiniteProduct ProductDivergent.
@@ -41,10 +41,10 @@ Section Averaging.
   Lemma averaging_closed (n : nat) : f n - C = (f 0%nat - C) * prod_range (fun k => 1 - alpha k) n.
   Proof.
     induction n as [| n IH].
-    - change (f 0%nat - C = (f 0%nat - C) * 1). ring_paths.
+    - change (f 0%nat - C = (f 0%nat - C) * 1). cring_paths.
     - rewrite prod_range_S, hf.
-      assert (e : (1 - alpha n) * f n + alpha n * C - C = (1 - alpha n) * (f n - C)) by ring_paths.
-      rewrite e, IH. ring_paths.
+      assert (e : (1 - alpha n) * f n + alpha n * C - C = (1 - alpha n) * (f n - C)) by cring_paths.
+      rewrite e, IH. cring_paths.
   Qed.
 
   Theorem averaging_cv (h0 : forall n, 0 ≤ alpha n) (h1 : forall n, alpha n ≤ 1)
@@ -53,7 +53,7 @@ Section Averaging.
     pose proof (CV_scal (f 0%nat - C) _ _ (prod_one_minus_lim_0 alpha h0 h1 d)) as q.
     intros eps he. refine (Trunc_functor (-1) _ (q eps he)). intros [N hN]. exists N. intros k hk.
     pose proof (hN k hk) as dk. unfold Rdist in *. rewrite (averaging_closed k).
-    assert (e : forall a, a - (f 0%nat - C) * 0 = a) by (intros a; ring_paths).
+    assert (e : forall a, a - (f 0%nat - C) * 0 = a) by (intros a; cring_paths).
     rewrite e in dk. exact dk.
   Qed.
 End Averaging.
@@ -115,5 +115,5 @@ Proof.
   { assert (e : / (1 + eps) = 1 - eps / (1 + eps)) by (field_paths; exact (Rlt_Req_neq' _ p)).
     pose proof (Rdiv_pos _ _ he p). rewrite e. linarith. }
   pose proof (CV_scal C _ _ (pow_lt_1_zero_pos _ (Rinv_pos _ p) hl)) as q.
-  assert (e : C * 0 = 0) by ring_paths. rewrite e in q. exact q.
+  assert (e : C * 0 = 0) by cring_paths. rewrite e in q. exact q.
 Qed.

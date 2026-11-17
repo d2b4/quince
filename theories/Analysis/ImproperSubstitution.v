@@ -20,7 +20,7 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations.
+From Quince.Hierarchy Require Import Operations Notations CRingTactic.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Dist MinMax.
 From Quince.Analysis Require Import Sequences LimitAlgebra UniformContinuity Continuity Derivatives
   Integral IntegralContinuous FTC IntegrationRules ImproperLine.
@@ -56,7 +56,7 @@ Proof.
   pose proof (Rinv_pos _ hs) as is.
   rewrite Rabs_mult, (Rabs_pos_eq (/ s) (Rlt_le_incl _ _ is)).
   pose proof (Rle_trans _ _ _ (Rplus_le_compat_r _ _ (- Rabs m) hx) (Rabs_triang_inv x m)) as h.
-  assert (e : s * K + Rabs m + - Rabs m = s * K) by ring_paths.
+  assert (e : s * K + Rabs m + - Rabs m = s * K) by cring_paths.
   rewrite e in h.
   refine (Rle_rewrite_l (x := s * K * / s) _ (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ is) h)).
   field_paths. exact (Rlt_Req_neq' _ hs).
@@ -81,7 +81,7 @@ Section Substitution.
     refine (transport (derivable_pt_lim _ x) _ (derivable_pt_lim_mult _ _ x _ _
               (derivable_pt_lim_minus _ _ x _ _ (derivable_pt_lim_id x) (derivable_pt_lim_const m x))
               (derivable_pt_lim_const (/ s) x))).
-    ring_paths.
+    cring_paths.
   Qed.
 
   Lemma affine_le (m s x y : R) (hs : 0 < s) : x ≤ y * s + m -> (x - m) / s ≤ y.
@@ -121,8 +121,8 @@ Section Substitution.
     refine (hK _ _ _ (affine_le m s A (- K) hs _) (affine_ge m s B K hs _)).
     - refine (Rle_trans _ _ _ hA (Rle_rewrite_r (y := - (s * K - m)) _
                 (Ropp_le_contravar _ _ (Rmax_r _ _)))).
-      ring_paths.
-    - refine (Rle_trans _ _ _ (Rle_rewrite_l (x := s * K + m) _ (Rmax_l _ _)) hB). ring_paths.
+      cring_paths.
+    - refine (Rle_trans _ _ _ (Rle_rewrite_l (x := s * K + m) _ (Rmax_l _ _)) hB). cring_paths.
   Qed.
 
   (** * 3. Derivatives of vanishing functions *)

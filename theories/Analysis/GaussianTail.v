@@ -14,7 +14,7 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Truncations.Core.
-From Quince.Hierarchy Require Import Operations Notations.
+From Quince.Hierarchy Require Import Operations Notations CRingTactic.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle MinMax
   Archimedean.
 From Quince.Analysis Require Import Exp IntermediateValue GaussianDerivative ImproperSubstitution.
@@ -29,7 +29,7 @@ Lemma gauss_mul_le (y : R) : gauss y * (1 + y * y) ≤ 1.
 Proof.
   pose proof (Rlt_le_incl _ _ (gauss_pos y)) as g0.
   refine (Rle_trans _ (gauss y * exp (y * y)) _ (Rmult_le_compat_l _ _ _ g0 (exp_ineq1_le _)) _).
-  right. unfold gauss. refine ((exp_plus _ _)^ @ ap exp _ @ exp_0). ring_paths.
+  right. unfold gauss. refine ((exp_plus _ _)^ @ ap exp _ @ exp_0). cring_paths.
 Qed.
 
 Lemma abs_gauss_bound (y : R) (hy : 0 < Rabs y) : Rabs y * gauss y ≤ / Rabs y.
@@ -39,7 +39,7 @@ Proof.
   { exact ((Rabs_mult y y)^ @ Rabs_pos_eq _ (Rle_0_sqr y)). }
   assert (h : Rabs y * gauss y * Rabs y ≤ 1).
   { refine (Rle_trans _ _ _ _ (gauss_mul_le y)).
-    refine (Rle_rewrite_l (x := gauss y * (Rabs y * Rabs y)) _ _); [ring_paths |].
+    refine (Rle_rewrite_l (x := gauss y * (Rabs y * Rabs y)) _ _); [cring_paths |].
     rewrite sq. refine (Rmult_le_compat_l _ _ _ g0 _).
     exact (Rle_rewrite_r (Rplus_comm _ _) (Rle_plus_nonneg _ _ (Rlt_le_incl _ _ Rlt_0_1))). }
   refine (Rle_rewrite_l (x := Rabs y * gauss y * Rabs y * / Rabs y) _
@@ -79,4 +79,4 @@ Proof.
 Qed.
 
 Example gauss_0 : gauss 0 = 1.
-Proof. unfold gauss. refine (ap exp _ @ exp_0). ring_paths. Qed.
+Proof. unfold gauss. refine (ap exp _ @ exp_0). cring_paths. Qed.

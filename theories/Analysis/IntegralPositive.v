@@ -10,8 +10,8 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Truncations.Core.
-From Quince.Hierarchy Require Import Notations.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Dist MinMax.
+From Quince.Hierarchy Require Import Notations CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Dist MinMax.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences Continuity ExtremeValue Integral IntegralLinear
   IntegralAdditive.
@@ -61,8 +61,8 @@ Proof.
   pose proof (RiemannInt_ge_const g _ u v uv0 p3 Lo) as B2.
   assert (Q : 0 < g t / 2 * (v - u)).
   { refine (Rmult_lt_0_compat _ _ (Rhalf_pos _ p) _). linarith. }
-  assert (e1 : (0 : R) * (u - a) = 0) by ring_paths.
-  assert (e3 : (0 : R) * (b - v) = 0) by ring_paths.
+  assert (e1 : (0 : R) * (u - a) = 0) by cring_paths.
+  assert (e3 : (0 : R) * (b - v) = 0) by cring_paths.
   rewrite e1 in B1. rewrite e3 in B3.
   linarith.
 Qed.

@@ -21,7 +21,7 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import FinSets Operations Notations.
+From Quince.Hierarchy Require Import FinSets Operations Notations CRingTactic.
 From Quince.Reals Require Import Axioms Ring Order Inequalities.
 From Quince.Combinatorics Require Import ListSum.
 From Quince.Algebra Require Import Module FreeModule.
@@ -63,7 +63,7 @@ Section GradientProduct.
     pose proof (derivable_pt_lim_mult (fun t => t) (fun t => t) (f x) 1 1
                   (derivable_pt_lim_id (f x)) (derivable_pt_lim_id (f x))) as hp.
     refine (grad_gradient_ext _ x _ _ (fun i => _) (grad_compose (fun t => t * t) f x g _ hf hp)).
-    change ((1 * f x + f x * 1) * g i = (2 * f x) * g i). ring_paths.
+    change ((1 * f x + f x * 1) * g i = (2 * f x) * g i). cring_paths.
   Qed.
 
   (** Leibniz's rule: [∇(f g)(x) = f(x) ∇g(x) + g(x) ∇f(x)]. *)

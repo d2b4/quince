@@ -24,7 +24,7 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import List Operations Notations.
+From Quince.Hierarchy Require Import List Operations Notations CRingTactic.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Pow MinMax Abs
   AbsTriangle.
 From Quince.Numbers Require Import Linarith.
@@ -66,16 +66,16 @@ Example rpoly_scale_at (c a : R) : rpoly_scale c (a :: nil) = (c * a) :: nil
 Lemma rpoly_eval_add (p q : list R) (u : R)
   : rpoly_eval (rpoly_add p q) u = rpoly_eval p u + rpoly_eval q u.
 Proof.
-  revert q. induction p as [| a p ih]; intro q; [cbn; ring_paths|].
-  destruct q as [| b q]; cbn; [ring_paths|].
-  rewrite ih. ring_paths.
+  revert q. induction p as [| a p ih]; intro q; [cbn; cring_paths|].
+  destruct q as [| b q]; cbn; [cring_paths|].
+  rewrite ih. cring_paths.
 Qed.
 
 Lemma rpoly_eval_scale (c : R) (p : list R) (u : R)
   : rpoly_eval (rpoly_scale c p) u = c * rpoly_eval p u.
 Proof.
-  induction p as [| a p ih]; cbn; [ring_paths|].
-  rewrite ih. ring_paths.
+  induction p as [| a p ih]; cbn; [cring_paths|].
+  rewrite ih. cring_paths.
 Qed.
 
 (** * 2. The derivative *)
@@ -100,7 +100,7 @@ Proof.
                (derivable_pt_lim_const a u)
                (derivable_pt_lim_mult (fun v => v) (rpoly_eval p) u _ _
                   (derivable_pt_lim_id u) ih))).
-  cbn. rewrite rpoly_eval_add. cbn. ring_paths.
+  cbn. rewrite rpoly_eval_add. cbn. cring_paths.
 Qed.
 
 (** * 3. Decay against the exponential *)
@@ -114,7 +114,7 @@ Theorem rpoly_exp_decay (q : list R) (k : nat) (eps : R) (he : 0 < eps)
 Proof.
   revert k eps he. induction q as [| a q ih]; intros k eps he.
   - exists 1. refine (Rlt_0_1, fun u _ => _). cbn.
-    assert (z : pow u k * 0 * exp (- u) = 0) by ring_paths. rewrite z, Rabs_R0. exact he.
+    assert (z : pow u k * 0 * exp (- u) = 0) by cring_paths. rewrite z, Rabs_R0. exact he.
   - pose proof (Rabs_pos a) as a0.
     pose proof (Rlt_plus_pos (Rabs a) 1 Rlt_0_1) as a2.
     assert (a1 : 0 < 2 * (Rabs a + 1)) by linarith.
@@ -129,7 +129,7 @@ Proof.
     pose proof (Rlt_le_trans _ _ _ b1 u1) as u0.
     assert (split : pow u k * rpoly_eval (a :: q) u * exp (- u)
                     = a * (pow u k * exp (- (1 * u))) + pow u (S k) * rpoly_eval q u * exp (- u)).
-    { cbn. assert (h1u : 1 * u = u) by ring_paths. rewrite h1u. ring_paths. }
+    { cbn. assert (h1u : 1 * u = u) by cring_paths. rewrite h1u. cring_paths. }
     rewrite split.
     pose proof (h1 u u1) as x1. pose proof (h2 u u2) as x2.
     set (X := pow u k * exp (- (1 * u))) in *.

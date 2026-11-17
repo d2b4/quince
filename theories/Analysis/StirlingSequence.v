@@ -24,7 +24,7 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations Orders Field.
+From Quince.Hierarchy Require Import Operations Notations Orders Field CRingTactic.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Pow Completeness.
 From Quince.Analysis Require Import Exp Ln Sqrt TaylorPoly Sequences LimitAlgebra LimitOrder
   MonotoneConvergence Continuity ExpDerivative LnRatioBounds.
@@ -44,9 +44,9 @@ Definition stirling_ratio (n : nat) : R
 
 Example stirling_log_0 : stirling_log 0 = 1.
 Proof.
-  unfold stirling_log. assert (e : INR 1 = 1) by (simpl; ring_paths).
-  assert (f : Rfact 1 = 1) by (rewrite Rfact_S, Rfact_O, e; ring_paths).
-  rewrite f, e, ln_1. ring_paths.
+  unfold stirling_log. assert (e : INR 1 = 1) by (simpl; cring_paths).
+  assert (f : Rfact 1 = 1) by (rewrite Rfact_S, Rfact_O, e; cring_paths).
+  rewrite f, e, ln_1. cring_paths.
 Qed.
 
 Lemma stirling_log_step (n : nat)

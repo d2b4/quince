@@ -24,8 +24,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import FinSets Operations Notations.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Dist MinMax
+From Quince.Hierarchy Require Import FinSets Operations Notations CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle Dist MinMax
   Pow.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import Module FreeModule.
@@ -121,7 +121,7 @@ Section Radial.
       pose proof (Rle_abs (s * s)) as e0. rewrite Rabs_mult in e0. unfold rho in hs.
       assert (e1 : Rabs s * Rabs s ≤ Rabs s * 1)
         by (apply Rmult_le_compat_l; [exact h0 | linarith]).
-      assert (e2 : Rabs s * 1 = Rabs s) by ring_paths. linarith. }
+      assert (e2 : Rabs s * 1 = Rabs s) by cring_paths. linarith. }
     (** Clamping the parameter makes every slice integrable, as
         [param_derivative] asks; near [0] the clamp is the identity. *)
     assert (ph : 0 < rho / 2) by (apply Rdiv_pos; [exact prho | linarith]).
@@ -148,24 +148,24 @@ Section Radial.
       { intro s'. apply path_forall; intro i.
         change (x0 i + t * ((x i + s' * fbasis n j i) - x0 i)
                 = (x0 i + t * ((x i + s * fbasis n j i) - x0 i)) + ((s' - s) * t) * fbasis n j i).
-        ring_paths. }
+        cring_paths. }
       assert (hf : derivable_pt_lim (fun s' => (s' - s) * t) s t).
       { pose proof (derivable_pt_lim_mult _ _ s _ _
                       (derivable_pt_lim_minus _ _ s _ _ (derivable_pt_lim_id s)
                          (derivable_pt_lim_const s s))
                       (derivable_pt_lim_const t s)) as e.
-        refine (transport (derivable_pt_lim _ s) _ e). ring_paths. }
+        refine (transport (derivable_pt_lim _ s) _ e). cring_paths. }
       assert (hg : derivable_pt_lim (fun u => c (q + scalar u (fbasis n j))) ((s - s) * t) (Dc q j)).
-      { refine (transport (fun z => derivable_pt_lim _ z _) _ (hD q uq j)). ring_paths. }
+      { refine (transport (fun z => derivable_pt_lim _ z _) _ (hD q uq j)). cring_paths. }
       pose proof (derivable_pt_lim_scal (pow t m) _ s _ (derivable_pt_lim_comp _ _ s _ _ hf hg)) as e.
       assert (pd : 0 < rho / 2 - Rabs s) by linarith.
       refine (derivable_pt_lim_local _ _ s _ _ pd _ (transport (derivable_pt_lim _ s) _ e)).
       - intros s' hs2. unfold F. rewrite hcl'.
         + cbn beta. rewrite key. reflexivity.
         + pose proof (Rabs_triang (s' - s) s) as tr.
-          assert (es : s' - s + s = s') by ring_paths. rewrite es in tr.
+          assert (es : s' - s + s = s') by cring_paths. rewrite es in tr.
           change (Rabs (s' - s) < rho / 2 - Rabs s) in hs2. linarith.
-      - unfold g. fold q. change (pow t m * (Dc q j * t) = t * pow t m * Dc q j). ring_paths. }
+      - unfold g. fold q. change (pow t m * (Dc q j * t) = t * pow t m * Dc q j). cring_paths. }
     (** The derivative is jointly continuous. *)
     assert (hg2 : forall t, 0 ≤ t -> t ≤ 1 -> cont2_at g 0 t).
     { intros t h0 h1. unfold g.
@@ -186,7 +186,7 @@ Section Radial.
     assert (cd : (0 : R) ≤ 1) by linarith.
     pose proof (param_derivative F g 0 1 0 (rho / 2) cd ph hd hg2 pf pg) as hp.
     assert (x00 : x + scalar 0 (fbasis n j) = x)
-      by (apply path_forall; intro i; change (x i + 0 * fbasis n j i = x i); ring_paths).
+      by (apply path_forall; intro i; change (x i + 0 * fbasis n j i = x i); cring_paths).
     assert (eI : RiemannInt (g 0) 0 1 pg = I).
     { refine (RiemannInt_unique _ 0 1 I pg (is_integral_ext _ _ 0 1 I _ hI)).
       intro t. unfold g. rewrite x00. reflexivity. }

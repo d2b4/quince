@@ -19,8 +19,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders RangeSum.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
+From Quince.Hierarchy Require Import Operations Notations Orders RangeSum CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Exp.
 
@@ -37,15 +37,15 @@ Section Gronwall.
     : phi (S t) * phi (S t) ≤ (z t + h t) + (1 + h t) * (phi t * phi t).
   Proof.
     pose proof (Rle_0_sqr (phi t - 1)) as q.
-    assert (e : (phi t - 1) * (phi t - 1) = phi t * phi t - 2 * phi t + 1) by ring_paths.
+    assert (e : (phi t - 1) * (phi t - 1) = phi t * phi t - 2 * phi t + 1) by cring_paths.
     rewrite e in q.
     assert (k : phi t ≤ 1 + phi t * phi t) by (pose proof (Rle_0_sqr (phi t)); linarith).
     pose proof (Rmult_le_compat_l _ _ _ (hh t) k) as m.
-    assert (e2 : h t * (1 + phi t * phi t) = h t + h t * (phi t * phi t)) by ring_paths.
+    assert (e2 : h t * (1 + phi t * phi t) = h t + h t * (phi t * phi t)) by cring_paths.
     rewrite e2 in m.
     pose proof (hstep t).
     assert (e3 : (1 + h t) * (phi t * phi t) = phi t * phi t + h t * (phi t * phi t))
-      by ring_paths.
+      by cring_paths.
     rewrite e3. linarith.
   Qed.
 
@@ -57,7 +57,7 @@ Section Gronwall.
     induction T as [|T IH].
     - change (phi 0%nat * phi 0%nat ≤ exp 0 * (phi 0%nat * phi 0%nat + 0)).
       rewrite exp_0.
-      assert (e : 1 * (phi 0%nat * phi 0%nat + 0) = phi 0%nat * phi 0%nat) by ring_paths.
+      assert (e : 1 * (phi 0%nat * phi 0%nat + 0) = phi 0%nat * phi 0%nat) by cring_paths.
       rewrite e. apply Rle_refl.
     - rewrite !sum_range_succ.
       rewrite exp_plus.
@@ -83,12 +83,12 @@ Section Gronwall.
       { apply Rmult_le_pos.
         - assert (E0 : 0 ≤ E) by linarith.
           pose proof (Rmult_le_compat_l _ _ _ E0 F1).
-          assert (E * 1 = E) by ring_paths. linarith.
+          assert (E * 1 = E) by cring_paths. linarith.
         - pose proof (hz T); pose proof (hh T); linarith. }
       assert (e2 : E * F * (phi 0%nat * phi 0%nat
                              + (sum_range (fun t => z t + h t) T + (z T + h T)))
                    = F * (E * B) + (E * F - 1) * (z T + h T) + (z T + h T))
-        by (unfold B; ring_paths).
+        by (unfold B; cring_paths).
       rewrite e2. linarith.
   Qed.
 
@@ -122,6 +122,6 @@ Example discrete_gronwall_const (T : nat)
 Proof.
   refine (discrete_gronwall (fun _ => 1) (fun _ => 0) (fun _ => 0)
             (fun _ => Rle_refl _) (fun _ => Rle_refl _) _ 0 _ T).
-  - intro t. apply Rle_of_eq. ring_paths.
+  - intro t. apply Rle_of_eq. cring_paths.
   - intro n. rewrite (sum_range_zeros _ n (fun _ _ => idpath)). apply Rle_refl.
 Qed.

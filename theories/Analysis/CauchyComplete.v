@@ -18,8 +18,8 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Truncations.Core Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Notations.
-From Quince.Reals Require Import Axioms Derived Ring Inequalities Dist Completeness.
+From Quince.Hierarchy Require Import Notations CRingTactic.
+From Quince.Reals Require Import Axioms Derived Inequalities Dist Completeness.
 From Quince.Analysis Require Import Sequences.
 Local Open Scope hierarchy_scope.
 
@@ -72,8 +72,8 @@ Proof.
   apply Rdist_lt_of_bounds.
   - refine (Rle_lt_trans _ _ _ _ h1).
     refine (Rle_rewrite_r _ (Rplus_le_compat _ _ (- eps) (- eps) high (Rle_refl _))).
-    refine (ap (fun w => u N + eps / 2 + - w) (Rhalf_sum eps)^ @ _). ring_paths.
+    refine (ap (fun w => u N + eps / 2 + - w) (Rhalf_sum eps)^ @ _). cring_paths.
   - refine (Rlt_le_trans _ _ _ h2 _).
     refine (Rle_rewrite_l _ (Rplus_le_compat _ _ eps eps low (Rle_refl _))).
-    refine (ap (fun w => u N - eps / 2 + w) (Rhalf_sum eps)^ @ _). ring_paths.
+    refine (ap (fun w => u N - eps / 2 + w) (Rhalf_sum eps)^ @ _). cring_paths.
 Qed.

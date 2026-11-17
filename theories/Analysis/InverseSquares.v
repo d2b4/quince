@@ -11,7 +11,7 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders.
+From Quince.Hierarchy Require Import Operations Notations Orders CRingTactic.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Sum.
 From Quince.Analysis Require Import Sequences LimitAlgebra LimitOrder Series AbsoluteSeries.
 From Quince.Numbers Require Import Linarith.
@@ -23,11 +23,11 @@ Lemma telescope_sum (n : nat)
 Proof.
   induction n as [| n IH].
   - change (0 + (/ INR 1 - / INR 2) = 1 - / INR 2).
-    assert (e : INR 1 = 1) by (cbn; ring_paths). rewrite e. field_paths.
+    assert (e : INR 1 = 1) by (cbn; cring_paths). rewrite e. field_paths.
     split; [exact (Rlt_Req_neq' _ (INR_S_pos 1)) | exact (Rlt_Req_neq' _ Rlt_0_1)].
   - change (sum_f_R0 (fun k => / INR k.+1 - / INR k.+2) n + (/ INR n.+2 - / INR n.+3)
             = 1 - / INR n.+3).
-    rewrite IH. ring_paths.
+    rewrite IH. cring_paths.
 Qed.
 
 Lemma inverse_square_le (k : nat)
@@ -53,7 +53,7 @@ Proof.
   refine (Un_cv_ext _ _ _ (fun n => (telescope_sum n)^) _).
   refine (transport (Un_cv _) _ (CV_minus _ _ _ _ (Un_cv_const 1)
                                    (Un_cv_shift_S _ _ Un_cv_inv_INR))).
-  ring_paths.
+  cring_paths.
 Qed.
 
 Theorem inverse_squares_summable

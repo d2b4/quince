@@ -31,7 +31,7 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Notations OrderedSquares.
+From Quince.Hierarchy Require Import Notations OrderedSquares CRingTactic.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities MinMax Abs.
 From Quince.Analysis Require Import Rpower Continuity Derivatives Integral IntegralContinuous
   IntegralLinear ImproperLeft ImproperRight ImproperPower BetaReal SubstitutionOn TrigSeries
@@ -80,15 +80,15 @@ Lemma wallis_sin_sq (p q t : R) (h0 : 0 < t) (h1 : t < pi / 2)
 Proof.
   destruct (sin_cos_pos t h0 h1) as [s c].
   assert (e1 : 1 - sin t * sin t = cos t * cos t).
-  { pose proof (sin2_cos2 t) as k. rewrite <- k. ring_paths. }
+  { pose proof (sin2_cos2 t) as k. rewrite <- k. cring_paths. }
   unfold beta_integrand, wallis. rewrite e1, !Rpower_mult_base by assumption.
   transitivity (Rpower (cos t) (p - 1 + (p - 1) + 1) * Rpower (sin t) (q - 1 + (q - 1) + 1)
                 * (/ 2 * 2)).
   { assert (e2 : / 2 * 2 = (1 : R)) by (field_paths; exact (Rlt_Req_neq' _ Rlt_0_2)).
-    assert (ea : 2 * p - 1 = p - 1 + (p - 1) + 1) by ring_paths.
-    assert (eb : 2 * q - 1 = q - 1 + (q - 1) + 1) by ring_paths.
-    rewrite e2, ea, eb. ring_paths. }
-  rewrite !Rpower_plus, !Rpower_1 by assumption. ring_paths.
+    assert (ea : 2 * p - 1 = p - 1 + (p - 1) + 1) by cring_paths.
+    assert (eb : 2 * q - 1 = q - 1 + (q - 1) + 1) by cring_paths.
+    rewrite e2, ea, eb. cring_paths. }
+  rewrite !Rpower_plus, !Rpower_1 by assumption. cring_paths.
 Qed.
 
 (** [x = cos² θ] carries half the Beta integrand at [p, q] to [- wallis p q]. *)
@@ -98,15 +98,15 @@ Lemma wallis_cos_sq (p q t : R) (h0 : 0 < t) (h1 : t < pi / 2)
 Proof.
   destruct (sin_cos_pos t h0 h1) as [s c].
   assert (e1 : 1 - cos t * cos t = sin t * sin t).
-  { pose proof (sin2_cos2 t) as k. rewrite <- k. ring_paths. }
+  { pose proof (sin2_cos2 t) as k. rewrite <- k. cring_paths. }
   unfold beta_integrand, wallis. rewrite e1, !Rpower_mult_base by assumption.
   transitivity (- (Rpower (cos t) (p - 1 + (p - 1) + 1) * Rpower (sin t) (q - 1 + (q - 1) + 1)
                    * (/ 2 * 2))).
   { assert (e2 : / 2 * 2 = (1 : R)) by (field_paths; exact (Rlt_Req_neq' _ Rlt_0_2)).
-    assert (ea : 2 * p - 1 = p - 1 + (p - 1) + 1) by ring_paths.
-    assert (eb : 2 * q - 1 = q - 1 + (q - 1) + 1) by ring_paths.
-    rewrite e2, ea, eb. ring_paths. }
-  rewrite !Rpower_plus, !Rpower_1 by assumption. ring_paths.
+    assert (ea : 2 * p - 1 = p - 1 + (p - 1) + 1) by cring_paths.
+    assert (eb : 2 * q - 1 = q - 1 + (q - 1) + 1) by cring_paths.
+    rewrite e2, ea, eb. cring_paths. }
+  rewrite !Rpower_plus, !Rpower_1 by assumption. cring_paths.
 Qed.
 
 (** Where the substitutions land: [sin² θ] in [(0, 1/2]] on [(0, π/4]],
@@ -239,7 +239,7 @@ Proof.
     destruct (cos_sq_range c c4 h1) as [c2 hhalf].
     (* [cos² c ≤ (π/2 - c)² ≤ π/2 - c < d], as [cos] is 1-Lipschitz. *)
     pose proof (cos_lipschitz c (pi / 2)) as k.
-    assert (e0 : cos c - cos (pi / 2) = cos c) by (rewrite cos_pi_half; ring_paths).
+    assert (e0 : cos c - cos (pi / 2) = cos c) by (rewrite cos_pi_half; cring_paths).
     rewrite e0, (Rabs_left1 (c - pi / 2) ltac:(linarith)) in k.
     pose proof (Rle_trans _ _ _ (Rle_abs _) k) as k2.
     pose proof (square_le _ _ (Rlt_le_incl _ _ (snd (sin_cos_pos c ltac:(linarith) h1))) k2)

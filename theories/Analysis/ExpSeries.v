@@ -17,7 +17,7 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations.
+From Quince.Hierarchy Require Import Operations Notations CRingTactic.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Pow Sum.
 From Quince.Analysis Require Import Sequences LimitAlgebra LimitOrder Series AbsoluteSeries
   RatioTest Radius TaylorPoly.
@@ -59,7 +59,7 @@ Proof.
   assert (hnz : forall k, exp_term r k <> 0).
   { intro k. exact (Rlt_neq _ (Rmult_lt_0_compat _ _ (exp_coef_pos k) (pow_lt r k r0))). }
   destruct (ratio_test (exp_term r) hnz 0
-              (transport (Un_cv _) (ltac:(ring_paths) : r * 0 = 0)
+              (transport (Un_cv _) (ltac:(cring_paths) : r * 0 = 0)
                  (Un_cv_ext _ _ _ (fun k => (exp_term_ratio r r0 k)^)
                     (CV_scal r _ _ Un_cv_inv_INR))) Rlt_0_1) as [s hs].
   refine (Trunc_functor (-1) _ (Un_cv_bounded _ _ (infinite_sum_cv_0 _ _ hs))).
@@ -94,7 +94,7 @@ Proof.
   - change (0 + exp_coef O * pow 0 O = 1). unfold exp_coef. rewrite Rfact_O, pow_0.
     field_paths. exact (Rlt_Req_neq' _ Rlt_0_1).
   - change (sum_f_R0 (exp_term 0) n + exp_coef (S n) * pow 0 (S n) = 1).
-    rewrite IH, pow_S. ring_paths.
+    rewrite IH, pow_S. cring_paths.
 Qed.
 
 Theorem exps_0 : exps 0 = 1.

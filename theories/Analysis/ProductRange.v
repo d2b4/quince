@@ -15,8 +15,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations RangeSum.
-From Quince.Reals Require Import Axioms Derived Ring Order.
+From Quince.Hierarchy Require Import Operations Notations RangeSum CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order.
 From Quince.Analysis Require Import InfiniteProduct.
 
 Local Open Scope hierarchy_scope.
@@ -25,7 +25,7 @@ Lemma prod_range_all_one (a : nat -> R) (n : nat) (h1 : forall i, (i < n)%nat ->
   : prod_range a n = 1.
 Proof.
   induction n as [|m IH]; [reflexivity |].
-  rewrite prod_range_S, IH, h1; [ring_paths | exact (leq_refl _) |].
+  rewrite prod_range_S, IH, h1; [cring_paths | exact (leq_refl _) |].
   intros i hi. exact (h1 i (lt_succ_r hi)).
 Qed.
 
@@ -37,10 +37,10 @@ Proof.
   rewrite prod_range_S. destruct (leq_succ_dichotomy hj) as [e | l].
   - pose proof (path_nat_succ _ _ e) as e'. destruct e'.
     rewrite prod_range_all_one.
-    + destruct (dec (j = j)) as [_ | ne]; [ring_paths | destruct (ne idpath)].
+    + destruct (dec (j = j)) as [_ | ne]; [cring_paths | destruct (ne idpath)].
     + intros i hi. destruct (dec (i = j)) as [p | _]; [| reflexivity].
       destruct p. destruct (lt_irrefl _ hi).
-  - rewrite (IH l). destruct (dec (m = j)) as [p | _]; [| ring_paths].
+  - rewrite (IH l). destruct (dec (m = j)) as [p | _]; [| cring_paths].
     destruct p. destruct (lt_irrefl _ l).
 Qed.
 
@@ -59,12 +59,12 @@ Proof.
   rewrite !prod_range_S. destruct (leq_succ_dichotomy hj) as [e | l].
   - pose proof (path_nat_succ _ _ e) as e'. destruct e'.
     rewrite (prod_range_off u v j j (leq_refl _)).
-    destruct (dec (j = j)) as [_ | ne]; [ring_paths | destruct (ne idpath)].
+    destruct (dec (j = j)) as [_ | ne]; [cring_paths | destruct (ne idpath)].
   - destruct (dec (m = j)) as [p | _].
     + destruct p. destruct (lt_irrefl _ l).
     + transitivity ((prod_range (fun i => if dec (i = j) then u else v) m * v) * v);
-        [ring_paths |].
-      rewrite (IH l). ring_paths.
+        [cring_paths |].
+      rewrite (IH l). cring_paths.
 Qed.
 
 Lemma sum_range_pick (u : R) (j n : nat) (hj : (j < n)%nat)
@@ -79,8 +79,8 @@ Proof.
     { transitivity (sum_range (fun _ => 0) j).
       - apply fold_range_ext. intros i hi. destruct (dec (i = j)) as [p | _]; [| reflexivity].
         destruct p. destruct (lt_irrefl _ hi).
-      - rewrite sum_range_const. ring_paths. }
-    rewrite z. destruct (dec (j = j)) as [_ | ne]; [ring_paths | destruct (ne idpath)].
-  - rewrite (IH l). destruct (dec (m = j)) as [p | _]; [| ring_paths].
+      - rewrite sum_range_const. cring_paths. }
+    rewrite z. destruct (dec (j = j)) as [_ | ne]; [cring_paths | destruct (ne idpath)].
+  - rewrite (IH l). destruct (dec (m = j)) as [p | _]; [| cring_paths].
     destruct p. destruct (lt_irrefl _ l).
 Qed.

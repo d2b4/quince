@@ -28,8 +28,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations Orders.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
+From Quince.Hierarchy Require Import Operations Notations Orders CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities.
 From Quince.Analysis Require Import Exp Ln Rpower TaylorPoly GammaReal GammaRecurrence GammaConvex
   LogConvexUnique ConvexSet ConvexFunction.
 From Quince.Numbers Require Import Linarith.
@@ -76,7 +76,7 @@ Section BohrMollerup.
   Lemma gamma_ext_one : gamma_ext 1 = 1.
   Proof.
     assert (h : 0 < INR 0 + 1) by (cbn; linarith).
-    assert (e : (1 : R) = INR 0 + 1) by (cbn; ring_paths).
+    assert (e : (1 : R) = INR 0 + 1) by (cbn; cring_paths).
     exact (ap gamma_ext e @ gamma_ext_eq _ h @ gamma_nat_succ 0 h @ Rfact_O).
   Qed.
 
@@ -88,7 +88,7 @@ Section BohrMollerup.
 
   Example gamma_ext_two : gamma_ext (1 + 1) = 1.
   Proof.
-    rewrite (gamma_ext_succ 1 Rlt_0_1), gamma_ext_one. ring_paths.
+    rewrite (gamma_ext_succ 1 Rlt_0_1), gamma_ext_one. cring_paths.
   Qed.
 
   Lemma gamma_ext_log_convex (x y lam : R) (hx : 0 < x) (hy : 0 < y) (h0 : 0 ≤ lam)

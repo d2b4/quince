@@ -20,7 +20,7 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics ExcludedMiddle.
-From Quince.Hierarchy Require Import Notations.
+From Quince.Hierarchy Require Import Notations CRingTactic.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
 From Quince.Analysis Require Import Exp Ln Rpower TaylorPoly GammaReal LogConvexUnique
   ConvexFunction BohrMollerup RisingProduct.
@@ -75,12 +75,12 @@ Section ChordBounds.
     assert (hy : 0 < y) by exact (Rinv_pos _ hx1).
     assert (hl0 : 0 ≤ x * y) by exact (Rmult_le_pos x y (Rlt_le_incl _ _ hx) (Rlt_le_incl _ _ hy)).
     assert (hl1 : x * y ≤ 1)
-      by (assert (e : x * y = 1 - y) by (rewrite <- ey; ring_paths); linarith).
+      by (assert (e : x * y = 1 - y) by (rewrite <- ey; cring_paths); linarith).
     pose proof (conv N (N + 1 + x) (x * y) hN hb hl0 hl1) as c.
     assert (e1 : x * y * N + (1 - x * y) * (N + 1 + x) = N + 1)
       by (assert (e : x * y * N + (1 - x * y) * (N + 1 + x)
-                       = N + 1 + x - (1 + x) * y * x) by ring_paths;
-          rewrite e, ey; ring_paths).
+                       = N + 1 + x - (1 + x) * y * x) by cring_paths;
+          rewrite e, ey; cring_paths).
     cbn in c. rewrite e1 in c. change (lg (N + 1) ≤ x * y * lg N + (1 - x * y) * lg (N + 1 + x)) in c.
     rewrite (rec N hN) in c.
     pose proof (Rmult_le_compat_l (1 + x) _ _ ltac:(linarith) c) as c'.
@@ -88,10 +88,10 @@ Section ChordBounds.
                  = x * lg N + lg (N + 1 + x))
       by (assert (e : (1 + x) * (x * y * lg N + (1 - x * y) * lg (N + 1 + x))
                       = ((1 + x) * y) * (x * lg N - x * lg (N + 1 + x)) + (1 + x) * lg (N + 1 + x))
-            by ring_paths;
-          rewrite e, ey; ring_paths).
+            by cring_paths;
+          rewrite e, ey; cring_paths).
     rewrite e2 in c'.
-    assert (e3 : (1 + x) * (ln N + lg N) = ln N + lg N + x * ln N + x * lg N) by ring_paths.
+    assert (e3 : (1 + x) * (ln N + lg N) = ln N + lg N + x * ln N + x * lg N) by cring_paths.
     rewrite e3 in c'. pose proof (rec N hN) as r. unfold lg in c', r. rewrite r. linarith.
   Qed.
 

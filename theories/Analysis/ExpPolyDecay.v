@@ -17,7 +17,7 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import Operations Notations.
+From Quince.Hierarchy Require Import Operations Notations CRingTactic.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Archimedean Pow MinMax.
 From Quince.Analysis Require Import Exp.
 Local Open Scope hierarchy_scope.
@@ -27,9 +27,9 @@ Local Open Scope hierarchy_scope.
 Lemma exp_nat_mult (n : nat) (x : R) : exp (INR n * x) = pow (exp x) n.
 Proof.
   induction n as [| n IH].
-  - rewrite pow_0. refine (ap exp _ @ exp_0). change (0 * x = 0 :> R). ring_paths.
+  - rewrite pow_0. refine (ap exp _ @ exp_0). change (0 * x = 0 :> R). cring_paths.
   - rewrite pow_S, <- IH. refine (ap exp _ @ exp_plus _ _).
-    change ((1 + INR n) * x = x + INR n * x). ring_paths.
+    change ((1 + INR n) * x = x + INR n * x). cring_paths.
 Qed.
 
 Lemma exp_ge_pow (y : R) (k : nat) (hy : 0 ≤ y) : pow (y / INR (S k)) (S k) ≤ exp y.
@@ -64,7 +64,7 @@ Section Decay.
     assert (e : pow ((lam * x) / INR (S k)) (S k) = decay_rate * x * pow x k).
     { assert (e0 : lam * x / INR (S k) = lam / INR (S k) * x).
       { field_paths. exact (Rlt_Req_neq' _ p). }
-      rewrite e0, pow_mult_distrib, (pow_S x k). unfold decay_rate. ring_paths. }
+      rewrite e0, pow_mult_distrib, (pow_S x k). unfold decay_rate. cring_paths. }
     pose proof (exp_ge_pow (lam * x) k (Rlt_le_incl _ _ (Rmult_lt_0_compat _ _ hl hx))) as g.
     rewrite e in g.
     pose proof (Rmult_lt_0_compat _ _ (Rmult_lt_0_compat _ _ dp hx) pk) as dp'.
@@ -100,7 +100,7 @@ Section Decay.
     pose proof (pow_R1_Rle x k (Rle_trans _ _ _ (Rmax_r _ _) hx)) as p1.
     pose proof (Rlt_le_incl _ _ (exp_pos (- (lam * x)))) as e0.
     refine (Rle_lt_trans _ ((1 + c) * (pow x k * exp (- (lam * x)))) _ _ _).
-    - refine (Rle_rewrite_r (y := (pow x k + c * pow x k) * exp (- (lam * x))) _ _); [ring_paths |].
+    - refine (Rle_rewrite_r (y := (pow x k + c * pow x k) * exp (- (lam * x))) _ _); [cring_paths |].
       refine (Rmult_le_compat_r _ _ _ e0 (Rplus_le_compat_l _ _ _ _)).
       exact (Rle_rewrite_l (Rmult_1_r c) (Rmult_le_compat_l _ _ _ hc p1)).
     - refine (Rlt_rewrite_r _ (Rmult_lt_compat_l _ _ _ c1 (hB0 x (Rle_trans _ _ _ (Rmax_l _ _) hx)))).

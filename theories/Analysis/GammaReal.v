@@ -26,8 +26,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations Orders.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Pow.
+From Quince.Hierarchy Require Import Operations Notations Orders CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Pow.
 From Quince.Analysis Require Import Exp Ln Rpower Continuity Derivatives TaylorPoly Integral
   IntegralLinear
   IntegralContinuous Improper ImproperComparison ImproperLeft ImproperShift ImproperExp
@@ -62,7 +62,7 @@ Lemma euler_integrand_le_Rpower (s t : R) (ht : 0 ≤ t)
 Proof.
   refine (Rle_rewrite_r _ (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ (Rpower_pos t (s - 1)))
                              (exp_decay_le_1 t ht))).
-  ring_paths.
+  cring_paths.
 Qed.
 
 Lemma euler_integrand_le_gamma (s t : R) (n : nat) (hn : s - 1 ≤ INR n) (ht : 1 ≤ t)
@@ -77,7 +77,7 @@ Lemma euler_integrand_nat (n : nat) (t : R) (ht : 0 < t)
   : gamma_integrand n t = euler_integrand (INR n + 1) t.
 Proof.
   unfold euler_integrand, gamma_integrand. rewrite <- (Rpower_pow n t ht).
-  assert (e : INR n + 1 - 1 = INR n) by ring_paths. rewrite e. reflexivity.
+  assert (e : INR n + 1 - 1 = INR n) by cring_paths. rewrite e. reflexivity.
 Qed.
 
 Section Gamma.
@@ -152,7 +152,7 @@ Section Gamma.
     - refine (improper_from_ext_on _ _ 1 _ (fun b h => euler_integrable _ 1 b Rlt_0_1 h)
                 (fun y h => euler_integrand_nat n y ltac:(linarith)) _).
       exact (improper_from_shift _ 0 1 _ (Rlt_le_incl _ _ Rlt_0_1) p01 (gamma_nat n)).
-    - ring_paths.
+    - cring_paths.
   Qed.
 
 End Gamma.

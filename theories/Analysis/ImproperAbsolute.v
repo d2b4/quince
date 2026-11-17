@@ -21,8 +21,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations Orders.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs.
+From Quince.Hierarchy Require Import Operations Notations Orders CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs.
 From Quince.Analysis Require Import Integral IntegralLinear Improper ImproperComparison ImproperLeft
   ImproperShift.
 From Quince.Numbers Require Import Linarith.
@@ -47,7 +47,7 @@ Qed.
 
 (** [f] is [g] less the gap. *)
 Lemma abs_gap_back (f g : R -> R) (y : R) : g y + -1 * abs_gap f g y = f y.
-Proof. unfold abs_gap. ring_paths. Qed.
+Proof. unfold abs_gap. cring_paths. Qed.
 
 Lemma Rabs_le_neg (x L : R) (h : Rabs x ≤ L) : -1 * L ≤ x.
 Proof. pose proof (Rle_abs (- x)) as h'. rewrite Rabs_Ropp in h'. linarith. Qed.
@@ -81,7 +81,7 @@ Section Absolute.
     : Rabs l ≤ L.
   Proof.
     apply Rabs_le.
-    - assert (e : - L = -1 * L) by ring_paths. rewrite e.
+    - assert (e : - L = -1 * L) by cring_paths. rewrite e.
       exact (improper_from_le (fun y => -1 * g y) f a _ l
                (fun y hy => Rabs_le_neg _ _ (hfg y hy)) (improper_from_scal (-1) g a L hg) hl).
     - exact (improper_from_le f g a l L
@@ -114,7 +114,7 @@ Section Absolute.
     : Rabs l ≤ L.
   Proof.
     apply Rabs_le.
-    - assert (e : - L = -1 * L) by ring_paths. rewrite e.
+    - assert (e : - L = -1 * L) by cring_paths. rewrite e.
       exact (improper_left_le (fun y => -1 * g y) f a b _ l ab
                (fun y h1 h2 => Rabs_le_neg _ _ (hfg y h1 h2))
                (improper_left_scal (-1) g a b L hg) hl).

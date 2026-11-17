@@ -22,8 +22,8 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
+From Quince.Hierarchy Require Import Operations Notations CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities.
 From Quince.Analysis Require Import Continuity Derivatives ExtremeValue DarbouxSums Integral.
 From Quince.Analysis Require Import IntegralContinuous IntegralAdditive IntegralDerivative.
 Local Open Scope hierarchy_scope.
@@ -83,17 +83,17 @@ Section Primitive.
       rewrite (primitive_le a v av (cont_integrable a v av)),
         (primitive_le a u au (cont_integrable a u au)).
       rewrite <- (RiemannInt_Chasles f a u v (cont_integrable a u au) pr).
-      ring_paths.
+      cring_paths.
     - pose proof (Rlt_le_incl _ _ ua) as ua'.
       rewrite (primitive_lt a u ua (cont_integrable u a ua')).
       destruct (Rle_lt_dec a v) as [av | va].
       + rewrite (primitive_le a v av (cont_integrable a v av)),
           <- (RiemannInt_Chasles f u a v (cont_integrable u a ua') (cont_integrable a v av) pr).
-        ring_paths.
+        cring_paths.
       + pose proof (Rlt_le_incl _ _ va) as va'.
         rewrite (primitive_lt a v va (cont_integrable v a va')),
           <- (RiemannInt_Chasles f u v a pr (cont_integrable v a va') (cont_integrable u a ua')).
-        ring_paths.
+        cring_paths.
   Qed.
 
   (** * 3. The derivative of the primitive *)

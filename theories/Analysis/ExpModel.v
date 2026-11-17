@@ -24,7 +24,7 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations.
+From Quince.Hierarchy Require Import Operations Notations CRingTactic.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Pow Sum.
 From Quince.Analysis Require Import Sequences LimitOrder Series TaylorPoly RatioTest
   CauchyProduct ExpSeries ExpBinomial.
@@ -59,12 +59,12 @@ Lemma exp_partial_pairs (x : R) (m : nat)
 Proof.
   induction m as [| m IH].
   - unfold exp_pair. change (0 + exp_term x O + exp_term x 1%nat
-                             = 0 + (exp_term x O + exp_term x 1%nat)). ring_paths.
+                             = 0 + (exp_term x O + exp_term x 1%nat)). cring_paths.
   - change (sum_f_R0 (exp_term x) (m + S m) + exp_term x (S (m + S m))
             + exp_term x (S (S (m + S m)))
             = sum_f_R0 (exp_pair x) m + exp_pair x (S m)).
     unfold exp_pair at 2. change (S m + S m)%nat with (S (m + S m)).
-    rewrite nat_add_succ_r, <- IH. ring_paths.
+    rewrite nat_add_succ_r, <- IH. cring_paths.
 Qed.
 
 Lemma exp_pair_0 (x : R) : exp_pair x O = 1 + x.
