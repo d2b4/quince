@@ -37,10 +37,10 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations.
+From Quince.Hierarchy Require Import Operations Notations CRingTactic CFieldTactic.
 From Quince.Combinatorics Require Import FiniteTypes FiniteSum FiniteSumRing
   FiniteSumTypes.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities MinMax.
+From Quince.Reals Require Import Axioms Derived Order Inequalities MinMax.
 From Quince.Analysis Require Import Exp.
 From Quince.Probability Require Import FiniteSpace Conditional.
 Local Open Scope hierarchy_scope.
@@ -92,7 +92,7 @@ Section Model.
     unfold fiber_sum. refine (_ @ (fsum_mult_l _ _)^). apply fsum_ext. intro x.
     unfold fiber. destruct (dec (T x = y)) as [e | _]; cbn.
     - rewrite (hf x), e. reflexivity.
-    - ring_paths.
+    - cring_paths.
   Qed.
 
   Example fiber_sum_unfold (T : X -> Y) (f : X -> R) (y : Y)
@@ -123,8 +123,8 @@ Section Model.
     destruct (Rle_lt_dec (fiber_sum T h (T x)) 0) as [h0 | hpos].
     - assert (e : fiber_sum T h (T x) = 0)
         by exact (Rle_antisym _ _ h0 (fiber_sum_nonneg T h hh (T x))).
-      rewrite (hf th x), (fiber_sum_zero T h hh x e). ring_paths.
-    - rewrite (hf th x). field_paths. exact (Rlt_Req_neq' _ hpos).
+      rewrite (hf th x), (fiber_sum_zero T h hh x e). cring_paths.
+    - rewrite (hf th x). cfield_paths. exact (Rlt_neq _ hpos).
   Defined. (* data: its [q] is read off *)
 
   (** * 3. Exponential families *)
@@ -182,7 +182,7 @@ Section Model.
   Proof.
     unfold cond_prob. rewrite (prob_point_fiber T th x), (s.2 th x).
     change (s.1 x * fiber_mass T th (T x) / fiber_mass T th (T x) = s.1 x).
-    field_paths. exact (Rlt_Req_neq' _ hpos).
+    cfield_paths. exact (Rlt_neq _ hpos).
   Qed.
 
   (** Gentle's Definition 3.3: the conditional law of the outcome given
@@ -202,7 +202,7 @@ Section Model.
         rewrite e. refine (Rle_antisym _ _ _ _ @ _).
         * exact (Rle_rewrite_r e (mass_le_fiber_mass T th x)).
         * exact (fin_mass_nonneg (Ω := X) x).
-        * ring_paths.
+        * cring_paths.
       + refine ((prob_point_fiber T th x)^ @ _ @ ap (fun c => c * _) (hq th x hpos)).
         exact (cond_prob_mult (model_space th) _ _ hpos).
   Qed.
@@ -224,13 +224,13 @@ Section Model.
       destruct (Rle_lt_dec (fiber_mass T th (T x)) 0) as [h0 | hpos].
       + assert (e : fiber_mass T th (T x) = 0)
           by exact (Rle_antisym _ _ h0 (fiber_mass_nonneg T th (T x))).
-        rewrite (hq th x), e. ring_paths.
+        rewrite (hq th x), e. cring_paths.
       + assert (hqx : 0 ≤ q x).
         { assert (e : q x = p th x * / fiber_mass T th (T x)).
-          { rewrite (hq th x). field_paths. exact (Rlt_Req_neq' _ hpos). }
+          { rewrite (hq th x). cfield_paths. exact (Rlt_neq _ hpos). }
           rewrite e. exact (Rmult_le_pos _ _ (fin_mass_nonneg (Ω := X) x)
                               (Rlt_le_incl _ _ (Rinv_pos _ hpos))). }
-        rewrite (Rmax_right _ _ hqx), (hq th x). ring_paths.
+        rewrite (Rmax_right _ _ hqx), (hq th x). cring_paths.
     - intros [g [h [[_ hh] hf]]]. exact (sufficient_of_factor T g h hh hf).
   Qed.
 

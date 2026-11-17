@@ -18,8 +18,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations DecField.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Completeness Archimedean.
+From Quince.Hierarchy Require Import Operations Notations DecField CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Completeness Archimedean.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences LimitOrder.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal Measure
@@ -45,8 +45,8 @@ Section Level.
     unfold np_size, np_tie_mass. rewrite <- integral_plus; try exact _. rewrite <- tot0.
     apply ap. apply path_forall. intro x.
     assert (g : 0 ≤ np_gap p0 p1 0 x).
-    { unfold np_gap. assert (e : p1 x - 0 * p0 x = p1 x) by ring_paths. rewrite e. exact (hp1 x). }
-    refine (_ @ ap (fun w => w * p0 x) (np_cover p0 p1 0 x g) @ _); ring_paths.
+    { unfold np_gap. assert (e : p1 x - 0 * p0 x = p1 x) by cring_paths. rewrite e. exact (hp1 x). }
+    refine (_ @ ap (fun w => w * p0 x) (np_cover p0 p1 0 x g) @ _); cring_paths.
   Qed.
 
   Theorem np_level_exists (alpha : R) (ha : 0 < alpha) (ha1 : alpha < 1)
@@ -59,13 +59,13 @@ Section Level.
     assert (bT : bound T).
     { apply tr. exists 0. intros y [s _]. linarith. }
     assert (nT : merely {y : R & T y}).
-    { apply tr. exists (- c0). assert (e : - - c0 = c0) by ring_paths.
+    { apply tr. exists (- c0). assert (e : - - c0 = c0) by cring_paths.
       change (prod (0 ≤ - - c0) (G (- - c0) ≤ alpha)). rewrite e. exact (hc0, s0). }
     destruct (completeness T bT nT) as [m [ub lub]].
     assert (hcs : 0 ≤ - m).
     { assert (k : m ≤ 0) by (apply lub; intros y [s _]; linarith). linarith. }
     assert (below : forall c, 0 ≤ c -> G c ≤ alpha -> - m ≤ c).
-    { intros c h0 h1. assert (e : - - c = c) by ring_paths.
+    { intros c h0 h1. assert (e : - - c = c) by cring_paths.
       assert (k : - c ≤ m).
       { apply ub. change (prod (0 ≤ - - c) (G (- - c) ≤ alpha)). rewrite e. exact (h0, h1). }
       linarith. }
@@ -93,7 +93,7 @@ Section Level.
         pose proof (Rinv_le_contravar _ _ Rlt_0_1 i1) as i2. rewrite decfield_inv_one in i2.
         pose proof (Rmult_le_compat_l _ _ _ hcs i2) as i3.
         pose proof (Rmult_lt_0_compat _ _ z (Rinv_pos _ (INR_S_pos (S n)))) as i4.
-        assert (e : - m * 1 = - m) by ring_paths. rewrite e in i3.
+        assert (e : - m * 1 = - m) by cring_paths. rewrite e in i3.
         assert (h0 : 0 ≤ - m - - m * / INR (S (S n))) by linarith.
         pose proof (below _ h0 l). linarith. }
     (* [γ] fills the gap. *)
@@ -103,7 +103,7 @@ Section Level.
     destruct (Rle_lt_dec (E (- m)) 0) as [z | z].
     - exists (- m), 0. refine ((hcs, (Rle_refl 0, Rlt_le_incl _ _ Rlt_0_1)), _).
       rewrite (np_test_level mu p0 p1).
-      assert (e : G (- m) + 0 * E (- m) = G (- m)) by ring_paths.
+      assert (e : G (- m) + 0 * E (- m) = G (- m)) by cring_paths.
       rewrite e. apply Rle_antisym; [exact right | linarith].
     - exists (- m), ((alpha - G (- m)) / E (- m)).
       refine ((hcs, (_, _)), _).
@@ -111,9 +111,9 @@ Section Level.
       + assert (k : alpha - G (- m) ≤ E (- m)) by linarith.
         pose proof (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ (Rinv_pos _ z)) k) as k'.
         assert (e : E (- m) * / E (- m) = 1).
-        { field_paths. exact (Rlt_Req_neq' _ z). }
+        { cfield_paths. exact (Rlt_neq _ z). }
         rewrite e in k'. exact k'.
-      + rewrite (np_test_level mu p0 p1). field_paths. exact (Rlt_Req_neq' _ z).
+      + rewrite (np_test_level mu p0 p1). cfield_paths. exact (Rlt_neq _ z).
   Qed.
 
 End Level.

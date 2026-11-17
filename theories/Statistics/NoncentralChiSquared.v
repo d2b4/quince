@@ -32,8 +32,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle.
-From Quince.Hierarchy Require Import Fin Operations Notations Subsets Projective.
-From Quince.Reals Require Import Axioms Derived Order Ring Inequalities Abs AbsTriangle.
+From Quince.Hierarchy Require Import Fin Operations Notations Subsets Projective CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle.
 From Quince.Analysis Require Import Sqrt.
 From Quince.Combinatorics Require Import ListSum FiniteSumRing.
 From Quince.Algebra Require Import Module FreeModule Matrix MatrixRing MatrixTranspose.
@@ -101,7 +101,7 @@ Section NoncentralChiSquared.
     : matrix_apply Q (vec_shift m y) = vec_shift (matrix_apply Q m) (matrix_apply Q y).
   Proof.
     apply path_forall. intros i. unfold vec_shift, matrix_apply.
-    rewrite (sum_fin_minus _). apply sum_fin_ext. intros k. ring_paths.
+    rewrite (sum_fin_minus _). apply sum_fin_ext. intros k. cring_paths.
   Qed.
 
   (** A Householder reflection, or the identity, takes [m] to [m'] when
@@ -115,7 +115,7 @@ Section NoncentralChiSquared.
       rewrite matrix_apply_identity.
       apply path_forall. intros i. pose proof (apD10 z i) as zi.
       change (m' i + - m i = 0) in zi.
-      refine ((Rplus_0_l _)^ @ ap (fun t => t + m i) zi^ @ _). ring_paths.
+      refine ((Rplus_0_l _)^ @ ap (fun t => t + m i) zi^ @ _). cring_paths.
     - exists (householder w). split.
       + exact (householder_orthogonal _ (dot_self_pos _ nz)).
       + exact (householder_swap m' m e^ (dot_self_pos _ nz)).

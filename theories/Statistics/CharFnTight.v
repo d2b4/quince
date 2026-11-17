@@ -34,8 +34,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations Projective.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle MinMax
+From Quince.Hierarchy Require Import Operations Notations Projective CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle MinMax
   Dist.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences LimitAlgebra Continuity Complex ComplexModulus
@@ -93,7 +93,7 @@ Section Tight.
   Proof.
     pose proof (Rle_trans _ _ _ (Rabs_Re_le _) (char_fn_bound P t)) as k.
     refine (Rle_trans _ _ _ (Rabs_triang _ _) _). rewrite Rabs_Ropp, Rabs_R1.
-    assert (two : (1 : R) + 1 = 2) by ring_paths. linarith.
+    assert (two : (1 : R) + 1 = 2) by cring_paths. linarith.
   Qed.
 
   Lemma continuity_one_minus_re (P : (R -> HProp) -> R) `{!IsProbabilityMeasure P} (t : R)
@@ -109,7 +109,7 @@ Section Tight.
     : tight Q.
   Proof.
     intros eps he.
-    assert (f4 : (0 : R) < 2 * 2) by exact (Rmult_lt_0_compat _ _ Rlt_0_2 Rlt_0_2).
+    assert (f4 : (0 : R) < 4) by (pose proof Rlt_0_1; linarith).
     assert (e4 : 0 < eps / 4)
       by (assert (f4' : (0 : R) < 4) by (pose proof Rlt_0_1; linarith); exact (Rdiv_pos _ _ he f4')).
     (* [u] with [1 - Re φ₀ ≤ ε/4] on [[-u, u]]. *)
@@ -118,16 +118,16 @@ Section Tight.
     assert (u0 : 0 < u) by exact (Rdiv_pos _ _ d0 Rlt_0_2).
     assert (ud : u < d)
       by (unfold u; assert (dd : d = d / 2 + d / 2)
-            by (field_paths; exact (Rlt_Req_neq' _ Rlt_0_2)); linarith).
+            by (cfield_paths; exact (Rlt_neq _ Rlt_0_2)); linarith).
     assert (huu : - u ≤ u) by linarith.
     assert (r0 : Re (char_fn Q0 0) = 1) by exact (ap Re (char_fn_0 Q0)).
     set (g := fun s => 1 - Re (char_fn Q0 s)).
     assert (hg : forall y, - u ≤ y -> y ≤ u -> g y ≤ eps / 4).
     { intros y h1 h2. unfold g. destruct (LEM (y = 0) _) as [p | p].
-      - rewrite p, r0. assert (z : (1 : R) - 1 = 0) by ring_paths. rewrite z.
+      - rewrite p, r0. assert (z : (1 : R) - 1 = 0) by cring_paths. rewrite z.
         exact (Rlt_le_incl _ _ e4).
       - assert (yd : Rdist y 0 < d).
-        { unfold Rdist. assert (y0 : y - 0 = y) by ring_paths. rewrite y0.
+        { unfold Rdist. assert (y0 : y - 0 = y) by cring_paths. rewrite y0.
           refine (Rle_lt_trans _ _ _ _ ud). apply Rabs_le; linarith. }
         pose proof (hd y p yd) as k. rewrite r0 in k. unfold Rdist in k.
         pose proof (Rle_abs (- (Re (char_fn Q0 y) - 1))) as a. rewrite Rabs_Ropp in a.
@@ -158,13 +158,13 @@ Section Tight.
               (Rle_lt_trans _ _ _ tb _)).
     set (J := RiemannInt (f n) (- u) u (pf n)) in *.
     set (J0 := RiemannInt g (- u) u pg) in *.
-    assert (q1 : eps / 4 * (u - - u) = 2 * (u * (eps / 4))) by ring_paths. rewrite q1 in I0.
+    assert (q1 : eps / 4 * (u - - u) = 2 * (u * (eps / 4))) by cring_paths. rewrite q1 in I0.
     assert (Jb : J < 3 * (u * (eps / 4))) by linarith.
     pose proof (Rmult_lt_compat_l _ _ _ (Rinv_pos _ u0) Jb) as m.
     assert (q2 : / u * (3 * (u * (eps / 4))) = 3 * (eps / 4))
-      by (field_paths; split; [exact (Rlt_Req_neq' _ f4) | exact (Rlt_Req_neq' _ u0)]).
+      by (cfield_paths; split; [exact (Rlt_neq _ u0) | exact (Rlt_neq _ f4)]).
     rewrite q2 in m.
-    assert (q3 : eps = 4 * (eps / 4)) by (field_paths; exact (Rlt_Req_neq' _ f4)).
+    assert (q3 : eps = 4 * (eps / 4)) by (cfield_paths; exact (Rlt_neq _ f4)).
     linarith.
   Qed.
 

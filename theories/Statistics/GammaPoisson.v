@@ -32,8 +32,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations RangeSum Projective.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Pow.
+From Quince.Hierarchy Require Import Operations Notations RangeSum Projective CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Pow.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Exp Rpower TaylorPoly GammaReal GammaRecurrence GammaConvex.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel LebesgueBorel Integrable.
@@ -77,12 +77,12 @@ Theorem poisson_lik_closed (n : nat) (x : nat -> nat) (th : R)
   : poisson_lik n x th = sample_const n x * (exp (- (INR n * th)) * pow th (sample_total n x)).
 Proof.
   induction n as [| n IH].
-  - cbn. assert (e : - (0 * th) = 0) by ring_paths. rewrite e, exp_0. ring_paths.
+  - cbn. assert (e : - (0 * th) = 0) by cring_paths. rewrite e, exp_0. cring_paths.
   - unfold poisson_lik, sample_const, sample_total in *.
     change (prod_range ?f (S n)) with (prod_range f n * f n).
     rewrite fold_range_succ, IH, pow_plus.
-    assert (e : - (INR (S n) * th) = - (INR n * th) + - th) by (cbn [INR]; ring_paths).
-    rewrite e, exp_plus. unfold poisson_mass. ring_paths.
+    assert (e : - (INR (S n) * th) = - (INR n * th) + - th) by (cbn [INR]; cring_paths).
+    rewrite e, exp_plus. unfold poisson_mass. cring_paths.
 Qed.
 
 (** * 2. The gamma density times the likelihood *)
@@ -127,11 +127,11 @@ Section GammaPoisson.
   Proof.
     destruct (Rle_lt_dec th 0) as [le | p].
     - rewrite (gamma_dens_nonpos a b ha hb th le), (gamma_dens_nonpos _ _ ha' hb' th le).
-      ring_paths.
+      cring_paths.
     - rewrite (gamma_dens_formula a b ha hb th p), (gamma_dens_formula _ _ ha' hb' th p),
         poisson_lik_closed.
-      assert (e1 : a + INR t - 1 = (a - 1) + INR t) by ring_paths.
-      assert (e2 : - ((b + INR n) * th) = - (b * th) + - (INR n * th)) by ring_paths.
+      assert (e1 : a + INR t - 1 = (a - 1) + INR t) by cring_paths.
+      assert (e2 : - ((b + INR n) * th) = - (b * th) + - (INR n * th)) by cring_paths.
       rewrite e1, e2, (Rpower_plus (a - 1) (INR t) th), (Rpower_pow t th p), exp_plus.
       unfold gamma_poisson_const.
       pose proof (gamma_pos _ ha') as g1. pose proof (Rpower_pos (b + INR n) (a + INR t)) as r1.
@@ -142,8 +142,8 @@ Section GammaPoisson.
                     * (Rpower th (a - 1) * pow th t * exp (- (b * th)) * exp (- (INR n * th)))
                     * (gamma _ ha' * / gamma _ ha')
                     * (Rpower (b + INR n) (a + INR t) * / Rpower (b + INR n) (a + INR t))).
-      + rewrite (Rinv_l _ gn), (Rinv_l _ rn). ring_paths.
-      + ring_paths.
+      + rewrite (Rinv_l _ gn), (Rinv_l _ rn). cring_paths.
+      + cring_paths.
   Qed.
 
   Context `{Univalence} `{HasTrChoice 0 nat}.

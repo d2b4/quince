@@ -19,8 +19,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Dist.
+From Quince.Hierarchy Require Import Operations Notations CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Dist.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Continuity TrigSeries TrigDerivative PolyFun Pi
   CosPi.
@@ -61,7 +61,7 @@ Section Interval.
   Lemma ucos_scale_turn : ucos_scale * (M + 1) + ucos_scale * (M + 1) = pi.
   Proof.
     pose proof Rlt_0_1. assert (h : 0 < (M + 1) + (M + 1)) by linarith.
-    unfold ucos_scale. field_paths. exact (Rlt_Req_neq' _ h).
+    unfold ucos_scale. cfield_paths. exact (Rlt_neq _ h).
   Qed.
 
   Lemma ucos_decreasing (x y : R)
@@ -71,7 +71,7 @@ Section Interval.
     unfold ucos. apply cos_decreasing_pi.
     - pose proof (Rmult_le_pos _ _ (Rlt_le_incl _ _ c0) (ltac:(linarith) : 0 ≤ x + (M + 1))).
       assert (e : ucos_scale * (x + (M + 1)) = ucos_scale * x + ucos_scale * (M + 1))
-        by ring_paths.
+        by cring_paths.
       linarith.
     - pose proof (Rmult_lt_compat_l _ _ _ c0 xy). linarith.
     - pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ c0) hy). linarith.
@@ -84,17 +84,17 @@ Section Interval.
     destruct (cos_value_pi (ucos_scale * t + ucos_scale * (M + 1))) as [s [[s0 s1] e]].
     exists (s / ucos_scale - (M + 1)).
     assert (k : ucos_scale * (s / ucos_scale - (M + 1)) + ucos_scale * (M + 1) = s)
-      by (field_paths; exact (Rlt_Req_neq' _ c0)).
+      by (cfield_paths; exact (Rlt_neq _ c0)).
     refine (_, _).
     - assert (k' : ucos_scale * (s / ucos_scale) = s)
-        by (field_paths; exact (Rlt_Req_neq' _ c0)).
+        by (cfield_paths; exact (Rlt_neq _ c0)).
       split.
       + assert (l : ucos_scale * 0 ≤ ucos_scale * (s / ucos_scale)).
-        { assert (z0 : ucos_scale * 0 = 0) by ring_paths. rewrite z0, k'. exact s0. }
+        { assert (z0 : ucos_scale * 0 = 0) by cring_paths. rewrite z0, k'. exact s0. }
         pose proof (Rmult_le_reg_l _ _ _ c0 l). cbn. linarith.
       + assert (l : ucos_scale * (s / ucos_scale) ≤ ucos_scale * ((M + 1) + (M + 1))).
         { assert (z0 : ucos_scale * ((M + 1) + (M + 1)) = pi)
-            by (rewrite <- ct; ring_paths).
+            by (rewrite <- ct; cring_paths).
           rewrite z0, k'. exact s1. }
         pose proof (Rmult_le_reg_l _ _ _ c0 l). cbn. linarith.
     - unfold ucos. rewrite k. exact e.
@@ -116,7 +116,7 @@ Section Interval.
               (continuity_pt_cos _)).
     refine (polyfun_continuous _
               (polyfun_ext _ _ _ (polyfun_affine (ucos_scale * (M + 1)) ucos_scale)) y).
-    intro x. ring_paths.
+    intro x. cring_paths.
   Qed.
 
   (** The polynomials in [u], on the interval. *)
@@ -202,7 +202,7 @@ Section Examples.
   (** At [M = 0], [u (-1) = cos 0 = 1]. *)
   Example ucos_left_end : ucos 0 (- 1) = 1.
   Proof.
-    unfold ucos. assert (e : ucos_scale 0 * - 1 + ucos_scale 0 * (0 + 1) = 0) by ring_paths.
+    unfold ucos. assert (e : ucos_scale 0 * - 1 + ucos_scale 0 * (0 + 1) = 0) by cring_paths.
     rewrite e. exact cos_0.
   Qed.
 

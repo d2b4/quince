@@ -32,8 +32,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import FinSets Operations Notations Monoid Group Ring OrderedRing.
-From Quince.Reals Require Import Axioms Derived Ring Order.
+From Quince.Hierarchy Require Import FinSets Operations Notations Monoid Group Ring OrderedRing CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order.
 From Quince.Numbers Require Import Linarith.
 From Quince.Combinatorics Require Import ListSum FiniteSum FiniteSumRing.
 From Quince.Algebra Require Import Module FreeModule Matrix MatrixRing MatrixTranspose.
@@ -55,10 +55,10 @@ Section Cochran.
     pose (g := fun l => f l - f j * kronecker k j l).
     assert (hg : forall l, 0 ≤ g l).
     { intros l. unfold g. destruct (dec (l = j)) as [e | ne].
-      - destruct e. rewrite kronecker_refl. assert (e : f l - f l * 1 = 0) by ring_paths.
+      - destruct e. rewrite kronecker_refl. assert (e : f l - f l * 1 = 0) by cring_paths.
         rewrite e. exact (Rle_refl 0).
       - rewrite (kronecker_neq k j l (fun e => ne e^)).
-        assert (e : f l - f j * 0 = f l) by ring_paths. rewrite e. exact (hf l). }
+        assert (e : f l - f j * 0 = f l) by cring_paths. rewrite e. exact (hf l). }
     assert (s : sum_fin k g = sum_fin k f - f j).
     { unfold g. rewrite <- sum_fin_minus. apply ap.
       exact (ap neg (sum_kronecker k (fun _ => f j) j)). }
@@ -66,7 +66,7 @@ Section Cochran.
     assert (z : sum_fin k g = 0) by (rewrite s in s0 |- *; linarith).
     pose proof (sum_fin_nonneg_zero k g hg z i) as gi. unfold g in gi.
     rewrite (kronecker_neq k j i (fun e => hij e^)) in gi.
-    assert (e : f i - f j * 0 = f i) by ring_paths. rewrite e in gi. exact gi.
+    assert (e : f i - f j * 0 = f i) by cring_paths. rewrite e in gi. exact gi.
   Qed.
 
   Context {k n : nat} (A : Fin k -> matrix (R := R) n n) (M : matrix (R := R) n n)

@@ -31,8 +31,8 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Fin FinNat Operations Notations Monoid Ring Subsets
-  Projective.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
+  Projective CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities.
 From Quince.Combinatorics Require Import ListSum FiniteSum.
 From Quince.Algebra Require Import FreeModule Matrix MatrixRing MatrixTranspose PairSums.
 From Quince.LinearAlgebra Require Import DotProduct Symmetric Semidefinite Householder RankNullity.
@@ -194,8 +194,8 @@ Section Independent.
     - destruct (fin_of_lt k l lt) as [i p]. destruct p.
       rewrite fin_extend_at, (hA i), cochran_form_block; [| exact hQ].
       apply sum_fin_ext. intros j. destruct (dec (fin_to_nat (b j) = fin_to_nat i)) as [p | np].
-      + rewrite (fin_to_nat_inj _ _ p), kronecker_refl. unfold nu. ring_paths.
-      + rewrite (kronecker_neq k (b j) i (fun q => np (ap fin_to_nat q))). unfold nu. ring_paths.
+      + rewrite (fin_to_nat_inj _ _ p), kronecker_refl. unfold nu. cring_paths.
+      + rewrite (kronecker_neq k (b j) i (fun q => np (ap fin_to_nat q))). unfold nu. cring_paths.
     - rewrite (fin_extend_ge _ k _ l (fst geq_iff_not_lt nl)).
       refine (_ @ (sum_fin_ext d _ _ (fun j => _))).
       + exact (sum_fin_zero d)^.

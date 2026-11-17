@@ -30,10 +30,10 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations Subsets RangeSum FinSets Projective.
+From Quince.Hierarchy Require Import Operations Notations Subsets RangeSum FinSets Projective CRingTactic.
 From Quince.Combinatorics Require Import FiniteType FiniteDecidable ListSum FiniteSum
   FiniteSumRing.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
+From Quince.Reals Require Import Axioms Derived Order Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Exp Ln Sequences LimitAlgebra Continuity Reciprocal
   InfiniteProduct.
@@ -106,25 +106,25 @@ Section PosteriorFinite.
   Lemma lik_ratio (th : Th) (n : nat) (w : Om) : lik th n w = lik th0 n w * exp (s th n w).
   Proof.
     unfold lik, llr_sum. generalize (S n). intro m. induction m as [| m IH].
-    - cbn. rewrite exp_0. ring_paths.
+    - cbn. rewrite exp_0. cring_paths.
     - change (prod_range ?f (S m)) with (prod_range f m * f m).
       change (sum_range ?f (S m)) with (sum_range f m + f m).
       rewrite IH, exp_plus. unfold llr.
       assert (e : exp (ln (p th (Y m w)) - ln (p th0 (Y m w))) * p th0 (Y m w) = p th (Y m w)).
       { transitivity (exp (ln (p th (Y m w)) - ln (p th0 (Y m w))) * exp (ln (p th0 (Y m w)))).
         - rewrite (exp_ln _ (hpos th0 _)). reflexivity.
-        - rewrite <- exp_plus. transitivity (exp (ln (p th (Y m w)))); [apply ap; ring_paths |].
+        - rewrite <- exp_plus. transitivity (exp (ln (p th (Y m w)))); [apply ap; cring_paths |].
           exact (exp_ln _ (hpos th _)). }
       transitivity (prod_range (fun k => p th0 (Y k w)) m
                     * exp (sum_range (fun k => llr p th0 th (Y k w)) m)
                     * (exp (ln (p th (Y m w)) - ln (p th0 (Y m w))) * p th0 (Y m w)));
-        [rewrite e; reflexivity | unfold llr; ring_paths].
+        [rewrite e; reflexivity | unfold llr; cring_paths].
   Qed.
 
   Lemma llr_sum_self (n : nat) (w : Om) : s th0 n w = 0.
   Proof.
     unfold llr_sum. generalize (S n). intro m. induction m as [| m IH]; [reflexivity |].
-    change (sum_range ?f (S m)) with (sum_range f m + f m). rewrite IH. unfold llr. ring_paths.
+    change (sum_range ?f (S m)) with (sum_range f m + f m). rewrite IH. unfold llr. cring_paths.
   Qed.
 
   (** The denominator, divided by [Lₙ θ₀]. *)
@@ -134,7 +134,7 @@ Section PosteriorFinite.
   Proof.
     unfold posterior_fin.
     assert (d : fsum (fun th => prior th * lik th n w) = lik th0 n w * F n w).
-    { rewrite fsum_mult_l. apply fsum_ext. intro th. rewrite lik_ratio. ring_paths. }
+    { rewrite fsum_mult_l. apply fsum_ext. intro th. rewrite lik_ratio. cring_paths. }
     rewrite d.
     pose proof (lik_pos th0 n w) as hl.
     assert (hf : 0 < F n w).
@@ -147,10 +147,10 @@ Section PosteriorFinite.
       by (intro e; rewrite e in hlf; exact (Rlt_irrefl _ hlf)).
     assert (f0 : F n w <> 0) by (intro e; rewrite e in hf; exact (Rlt_irrefl _ hf)).
     transitivity (prior th0 * lik th0 n w * / (lik th0 n w * F n w) * (F n w * / F n w)).
-    - rewrite (Rinv_l _ f0). ring_paths.
+    - rewrite (Rinv_l _ f0). cring_paths.
     - transitivity (prior th0 * / F n w * ((lik th0 n w * F n w) * / (lik th0 n w * F n w)));
-        [ring_paths |].
-      rewrite (Rinv_l _ lf0). ring_paths.
+        [cring_paths |].
+      rewrite (Rinv_l _ lf0). cring_paths.
   Qed.
 
   (** * 3. Consistency *)
@@ -172,10 +172,10 @@ Section PosteriorFinite.
     assert (cv : forall th, Un_cv (fun n => prior th * exp (s th n w)) (l th)).
     { intro th. unfold l. destruct (dec_paths th th0) as [e | ne].
       - rewrite e. assert (c : (fun n => prior th0 * exp (s th0 n w)) = (fun _ => prior th0)).
-        { apply path_forall. intro n. rewrite llr_sum_self, exp_0. ring_paths. }
+        { apply path_forall. intro n. rewrite llr_sum_self, exp_0. cring_paths. }
         rewrite c. exact (Un_cv_const _).
       - pose proof (CV_scal (prior th) _ _ (h th ne)) as c.
-        assert (z : prior th * 0 = 0) by ring_paths. rewrite z in c. exact c. }
+        assert (z : prior th * 0 = 0) by cring_paths. rewrite z in c. exact c. }
     pose proof (fsum_cv _ l cv) as cF.
     assert (lF : fsum l = prior th0).
     { rewrite (fsum_single l th0).

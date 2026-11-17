@@ -41,8 +41,8 @@
 From HoTT Require Import Basics Types Truncations.Core Universes.TruncType ExcludedMiddle
   Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Subsets Projective
-  DiagonalSum.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Completeness Archimedean.
+  DiagonalSum CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Completeness Archimedean.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import IntervalCover.
 From Quince.Measure Require Import ExtendedArith SigmaAlgebra MeasurableMap Borel ExtendedReal
@@ -125,9 +125,9 @@ Section Carried.
       refine (ap (lintegral nu) (path_forall _ (fun _ => 0) (fun x => _)) @ lintegral_zero nu).
       destruct (LEM (preimage f (ray_le 0) x) _) as [l | l].
       + assert (e : f x = 0) by (pose proof (f0 x); change (f x ≤ 0) in l; linarith).
-        rewrite e. refine (_ @ of_real_zero). apply ap. ring_paths.
+        rewrite e. refine (_ @ of_real_zero). apply ap. cring_paths.
       + rewrite (rind_out (complement S) x (fun c => c l)). refine (_ @ of_real_zero).
-        apply ap. ring_paths.
+        apply ap. cring_paths.
   Qed.
 
 End Carried.

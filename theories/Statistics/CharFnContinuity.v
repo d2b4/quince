@@ -22,8 +22,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Dist.
+From Quince.Hierarchy Require Import Operations Notations CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle Dist.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Continuity Complex TrigSeries TrigDerivative Derivatives
   TrigBounds.
@@ -54,7 +54,7 @@ Section CharFnContinuity.
     apply tr. exists (hi - lo). split; [linarith|].
     pose proof (prob_abs_gt_le Q idmap _ (hi - lo) lo hi ltac:(linarith) ltac:(linarith)) as k.
     unfold distribution_function, ray_le in flo, fhi.
-    assert (e : eps / 2 + eps / 2 = eps) by (field_paths; exact (Rlt_Req_neq' _ Rlt_0_2)).
+    assert (e : eps / 2 + eps / 2 = eps) by (cfield_paths; exact (Rlt_neq _ Rlt_0_2)).
     cbn in k |- *. linarith.
   Qed.
 
@@ -97,7 +97,7 @@ Section CharFnContinuity.
     refine (Rle_lt_trans _ _ _ (expectation_dist_le Q _ _ (fun x => c + 2 * rind A x) _) _).
     { intro x. pose proof (Rabs_pos (s - t)) as p0.
       pose proof (Rmult_le_compat_l _ _ _ p0 M0) as c0.
-      assert (z : Rabs (s - t) * 0 = 0) by ring_paths. rewrite z in c0.
+      assert (z : Rabs (s - t) * 0 = 0) by cring_paths. rewrite z in c0.
       destruct (LEM (A x) _) as [a | n].
       - rewrite (rind_in A x a).
         pose proof (Rabs_triang (g (s * x)) (- g (t * x))) as k. rewrite Rabs_Ropp in k.
@@ -106,17 +106,17 @@ Section CharFnContinuity.
         assert (xM : Rabs x ≤ M).
         { destruct (Rle_lt_dec (Rabs x) M) as [l | l]; [exact l | destruct (n l)]. }
         refine (Rle_trans _ _ _ (gl _ _) _).
-        assert (e : s * x - t * x = (s - t) * x) by ring_paths. rewrite e, Rabs_mult.
+        assert (e : s * x - t * x = (s - t) * x) by cring_paths. rewrite e, Rabs_mult.
         pose proof (Rmult_le_compat_l _ _ _ p0 xM).
-        assert (z2 : (2 : R) * 0 = 0) by ring_paths. rewrite z2. unfold c. linarith. }
+        assert (z2 : (2 : R) * 0 = 0) by cring_paths. rewrite z2. unfold c. linarith. }
     rewrite (expectation_plus Q (fun _ => c) (fun x => 2 * rind A x)), expectation_const,
       expectation_scal, (expectation_rind Q A mA).
     2-4: exact _.
     pose proof (scaled_small M (Rabs (s - t)) (eps / 2) M0 (Rabs_pos _) hs) as k.
     assert (e : eps / 2 / 2 + eps / 2 / 2 = eps / 2)
-      by (field_paths; exact (Rlt_Req_neq' _ Rlt_0_2)).
-    assert (e2 : eps / 2 + eps / 2 = eps) by (field_paths; exact (Rlt_Req_neq' _ Rlt_0_2)).
-    assert (k2 : Rabs (s - t) * M = M * Rabs (s - t)) by ring_paths.
+      by (cfield_paths; exact (Rlt_neq _ Rlt_0_2)).
+    assert (e2 : eps / 2 + eps / 2 = eps) by (cfield_paths; exact (Rlt_neq _ Rlt_0_2)).
+    assert (k2 : Rabs (s - t) * M = M * Rabs (s - t)) by cring_paths.
     unfold c. rewrite k2. linarith.
   Qed.
 

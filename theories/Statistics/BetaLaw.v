@@ -28,8 +28,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations HPropLattice Subsets Projective.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs.
+From Quince.Hierarchy Require Import Operations Notations HPropLattice Subsets Projective CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Rpower ImproperLeft BetaReal BetaRecurrence.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal ExtendedSeries
@@ -101,11 +101,11 @@ Section BetaLaw.
     : beta_dens a b ha hb x = Rpower x (a - 1) * Rpower (1 - x) (b - 1) / beta a b ha hb.
   Proof.
     unfold beta_dens, unit_cut. rewrite (rind_in unit_open x (h0, h1)). unfold beta_integrand.
-    ring_paths.
+    cring_paths.
   Qed.
 
   Lemma beta_dens_out (x : R) (no : unit_open x -> Empty) : beta_dens a b ha hb x = 0.
-  Proof. unfold beta_dens, unit_cut. rewrite (rind_out unit_open x no). ring_paths. Qed.
+  Proof. unfold beta_dens, unit_cut. rewrite (rind_out unit_open x no). cring_paths. Qed.
 
   Lemma beta_dens_nonneg (x : R) : 0 ≤ beta_dens a b ha hb x.
   Proof.
@@ -148,7 +148,7 @@ Section BetaLaw.
   Proof.
     unfold beta_law. rewrite with_density_at. rewrite <- lintegral_beta_dens.
     apply lintegral_ext. intro x. apply ap.
-    rewrite (rind_in ⊤ x tt). ring_paths.
+    rewrite (rind_in ⊤ x tt). cring_paths.
   Qed.
 
   (** [x] times the density of [beta(a, b)] is [a / (a + b)] times that of [beta(a + 1, b)]. *)
@@ -160,9 +160,9 @@ Section BetaLaw.
     assert (bn : beta a b ha hb <> 0) by (intro e; rewrite e in hB; exact (Rlt_irrefl _ hB)).
     assert (sh : beta_unit (a + 1) b x = x * beta_unit a b x).
     { unfold unit_cut, beta_integrand. destruct (LEM (unit_open x) _) as [[p q] | p].
-      - rewrite !(rind_in unit_open x (p, q)). assert (e : a + 1 - 1 = a) by ring_paths.
-        rewrite e, (Rpower_pred x a p). ring_paths.
-      - rewrite !(rind_out unit_open x p). ring_paths. }
+      - rewrite !(rind_in unit_open x (p, q)). assert (e : a + 1 - 1 = a) by cring_paths.
+        rewrite e, (Rpower_pred x a p). cring_paths.
+      - rewrite !(rind_out unit_open x p). cring_paths. }
     rewrite sh.
     pose proof (Rmult_lt_0_compat _ _ (Rdiv_pos _ _ ha hab) hB) as hcB.
     assert (cn : a / (a + b) * beta a b ha hb <> 0)
@@ -170,12 +170,12 @@ Section BetaLaw.
     assert (k : a / (a + b) * / (a / (a + b) * beta a b ha hb) = / beta a b ha hb).
     { transitivity (a / (a + b) * / (a / (a + b) * beta a b ha hb)
                     * (beta a b ha hb * / beta a b ha hb)).
-      - rewrite (Rinv_l _ bn). ring_paths.
+      - rewrite (Rinv_l _ bn). cring_paths.
       - transitivity ((a / (a + b) * beta a b ha hb) * / (a / (a + b) * beta a b ha hb)
-                      * / beta a b ha hb); [ring_paths |].
-        rewrite (Rinv_l _ cn). ring_paths. }
+                      * / beta a b ha hb); [cring_paths |].
+        rewrite (Rinv_l _ cn). cring_paths. }
     transitivity (a / (a + b) * / (a / (a + b) * beta a b ha hb) * (x * beta_unit a b x));
-      [rewrite k; ring_paths | ring_paths].
+      [rewrite k; cring_paths | cring_paths].
   Qed.
 
   End BetaDensity.
@@ -188,7 +188,7 @@ Section BetaLaw.
     pose proof (measurable_beta_dens (a + 1) b ha1 hb).
     rewrite (integral_scal lebesgue (a / (a + b)) (beta_dens (a + 1) b ha1 hb)),
       (integral_beta_dens (a + 1) b ha1 hb).
-    ring_paths.
+    cring_paths.
   Qed.
 
 End BetaLaw.

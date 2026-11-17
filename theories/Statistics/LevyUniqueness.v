@@ -27,8 +27,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle.
+From Quince.Hierarchy Require Import Operations Notations CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences Continuity LimitOrder.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel MeasurableReal Integrable
@@ -71,19 +71,19 @@ Section Plateau.
     assert (b1 : 1 - ramp (- (M + 1)) (- M) y ≤ 1) by linarith.
     split; [exact (Rmult_le_pos _ _ a0 b0)|].
     pose proof (Rmult_le_compat_l _ _ _ a0 b1).
-    assert (e : ramp x (x + h) y * 1 = ramp x (x + h) y) by ring_paths.
+    assert (e : ramp x (x + h) y * 1 = ramp x (x + h) y) by cring_paths.
     linarith.
   Qed.
 
   Lemma plateau_zero_right (y : R) (p : x + h ≤ y) : plateau M x h y = 0.
-  Proof. unfold plateau. rewrite (ramp_right x (x + h) hx y p). ring_paths. Qed.
+  Proof. unfold plateau. rewrite (ramp_right x (x + h) hx y p). cring_paths. Qed.
 
   Lemma plateau_zero_left (y : R) (p : y ≤ - (M + 1)) : plateau M x h y = 0.
-  Proof. unfold plateau. rewrite (ramp_left _ _ hM y p). ring_paths. Qed.
+  Proof. unfold plateau. rewrite (ramp_left _ _ hM y p). cring_paths. Qed.
 
   Lemma plateau_one (y : R) (p : - M ≤ y) (q : y ≤ x) : plateau M x h y = 1.
   Proof.
-    unfold plateau. rewrite (ramp_left x (x + h) hx y q), (ramp_right _ _ hM y p). ring_paths.
+    unfold plateau. rewrite (ramp_left x (x + h) hx y q), (ramp_right _ _ hM y p). cring_paths.
   Qed.
 
   (** Vanishing outside [[-L, L]], for [L = |M + 1| + |x + h|]. *)
@@ -206,7 +206,7 @@ Section Examples.
   Example plateau_at_1 : plateau 0 0 1 1 = 0.
   Proof.
     apply plateau_zero_right; [exact Rlt_0_1|].
-    assert (e : (0 : R) + 1 = 1) by ring_paths. rewrite e. apply Rle_refl.
+    assert (e : (0 : R) + 1 = 1) by cring_paths. rewrite e. apply Rle_refl.
   Qed.
 
 End Examples.

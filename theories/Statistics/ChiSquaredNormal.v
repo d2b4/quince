@@ -29,8 +29,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations Projective OrderedSquares.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Dist.
+From Quince.Hierarchy Require Import Operations Notations Projective OrderedSquares CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Dist.
 From Quince.Numbers Require Import Linarith.
 From Quince.Topology Require Import CompactInterval.
 From Quince.Analysis Require Import Exp Ln Rpower Sqrt Pi Continuity Derivatives ChainRule
@@ -96,7 +96,7 @@ Section ChiSquaredNormal.
     pose proof (derivable_pt_lim_comp _ std_Phi x _ _ (derivable_pt_lim_opp _ x _ d)
                   (derivable_std_Phi _)) as b.
     refine (transport (derivable_pt_lim sq_cdf x) _ (derivable_pt_lim_minus _ _ x _ _ a b)).
-    unfold sq_dens. rewrite std_normal_opp. field_paths. apply Rlt_Req_neq'; exact Rlt_0_2.
+    unfold sq_dens. rewrite std_normal_opp. cfield_paths. apply Rlt_neq; exact Rlt_0_2.
   Qed.
 
   (** [∫_{-√t}^{√t} φ = H t]. *)
@@ -140,25 +140,25 @@ Section ChiSquaredNormal.
       assert (l' : / 2 * x ≤ 0).
       { pose proof (Rinv_pos 2 Rlt_0_2) as p. assert (m : 0 ≤ - x) by linarith.
         pose proof (Rmult_le_pos _ _ (Rlt_le_incl _ _ p) m).
-        assert (e : / 2 * - x = - (/ 2 * x)) by ring_paths. linarith. }
+        assert (e : / 2 * - x = - (/ 2 * x)) by cring_paths. linarith. }
       rewrite (rind_out (level_gt (fun y => y) 0) (/ 2 * x) (fun r => Rlt_not_le _ _ r l')),
         (rind_out (level_gt (fun y => y) 0) x (fun r => Rlt_not_le _ _ r l)).
-      ring_paths.
+      cring_paths.
     - unfold half_line. rewrite (rind_in (level_gt (fun y => y) 0) x l), Rmult_1_l.
       rewrite (chi2_formula 1 hk x l).
-      assert (e1 : INR 1 / 2 = / 2) by (cbn [INR]; ring_paths).
+      assert (e1 : INR 1 / 2 = / 2) by (cbn [INR]; cring_paths).
       rewrite (gamma_path _ _ hk (Rinv_pos 2 Rlt_0_2) e1), gamma_half, e1.
       unfold sq_dens, std_normal. rewrite (normal_formula 0 1 Rlt_0_1).
       assert (e2 : (root x - 0) * (root x - 0) = x)
-        by (refine (_ @ Rpower_half_sq x l); ring_paths).
+        by (refine (_ @ Rpower_half_sq x l); cring_paths).
       rewrite e2.
       assert (e3 : root 2 = sqrt 2).
-      { rewrite (sqrt_exp_ln 2 Rlt_0_2). unfold Rpower. apply ap. ring_paths. }
+      { rewrite (sqrt_exp_ln 2 Rlt_0_2). unfold Rpower. apply ap. cring_paths. }
       rewrite e3, (sqrt_mult 2 pi Rlt_0_2 pi_pos).
       pose proof (sqrt_lt_pos 2 Rlt_0_2). pose proof sqrt_pi_pos.
       assert (e4 : - x / (2 * (1 * 1)) = - (x / 2))
-        by (field_paths; apply Rlt_Req_neq'; exact Rlt_0_2).
-      rewrite e4. field_paths; split; apply Rlt_Req_neq'; assumption.
+        by (cfield_paths; apply Rlt_neq; exact Rlt_0_2).
+      rewrite e4. cfield_paths; split; apply Rlt_neq; assumption.
   Qed.
 
   (** * 3. Both distribution functions *)
@@ -182,16 +182,16 @@ Section ChiSquaredNormal.
       - assert (q : z * z ≤ t).
         { rewrite <- (Rpower_half_sq t ht).
           assert (s : 0 ≤ (root t - z) * (root t + z)) by (apply Rmult_le_pos; linarith).
-          assert (s' : (root t - z) * (root t + z) = root t * root t - z * z) by ring_paths.
+          assert (s' : (root t - z) * (root t + z) = root t * root t - z * z) by cring_paths.
           rewrite s' in s. linarith. }
-        rewrite (rind_in (closed_interval _ _) z (l, u)), (rind_in _ z q). ring_paths.
+        rewrite (rind_in (closed_interval _ _) z (l, u)), (rind_in _ z q). cring_paths.
       - assert (q : z * z ≤ t -> Empty).
         { intros q. apply no. pose proof (abs_le_sqrt z t q) as a.
           assert (r : sqrt t = root t)
-            by (rewrite (sqrt_exp_ln t ht); unfold Rpower; apply ap; ring_paths).
+            by (rewrite (sqrt_exp_ln t ht); unfold Rpower; apply ap; cring_paths).
           rewrite r in a. pose proof (Rle_abs z). pose proof (Rle_abs (- z)) as a2.
           rewrite Rabs_Ropp in a2. split; linarith. }
-        rewrite (rind_out (closed_interval _ _) z no), (rind_out _ z q). ring_paths. }
+        rewrite (rind_out (closed_interval _ _) z no), (rind_out _ z q). cring_paths. }
     unfold dprob, dmeasure. rewrite with_density_at, (lintegral_ext lebesgue _ _ e).
     rewrite <- (integral_nonneg_eq lebesgue _ (fun z => Rmult_le_pos _ _ (rind_nonneg _ _)
                                                     (Rlt_le_incl _ _ (std_normal_pos z)))),
@@ -218,8 +218,8 @@ Section ChiSquaredNormal.
         destruct (Rle_lt_dec x t) as [u | u].
         - rewrite (rind_out (level_gt (fun y => y) 0) x
                      (fun r => Rlt_not_le _ _ r (Rle_trans _ _ _ u l))).
-          ring_paths.
-        - rewrite (rind_out (fun y => Build_HProp (y ≤ t)) x (Rlt_not_le _ _ u)). ring_paths. }
+          cring_paths.
+        - rewrite (rind_out (fun y => Build_HProp (y ≤ t)) x (Rlt_not_le _ _ u)). cring_paths. }
       rewrite (lintegral_ext lebesgue _ _ r), (lintegral_zero lebesgue), to_real_zero.
       (** [z² ≤ t ≤ 0] only at [z = 0], a Lebesgue-null point. *)
       assert (z0 : forall z, z * z ≤ t -> z = 0).

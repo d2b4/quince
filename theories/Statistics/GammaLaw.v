@@ -28,8 +28,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations HPropLattice Subsets Projective.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs.
+From Quince.Hierarchy Require Import Operations Notations HPropLattice Subsets Projective CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Exp Rpower ImproperExp GammaReal GammaRecurrence GammaConvex.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal ExtendedSeries
@@ -99,7 +99,7 @@ Section GammaLaw.
     unfold gamma_dens, half_line, euler_integrand, exp_decay.
     rewrite (rind_in (level_gt (fun y => y) 0) (b * x) hbx), (Rpower_mult_base _ _ _ hb hx),
       (Rpower_pred b a hb).
-    assert (e : (1 : R) * (b * x) = b * x) by ring_paths. rewrite e. ring_paths.
+    assert (e : (1 : R) * (b * x) = b * x) by cring_paths. rewrite e. cring_paths.
   Qed.
 
   (** At [x ≤ 0] the density vanishes. *)
@@ -108,9 +108,9 @@ Section GammaLaw.
     unfold gamma_dens, half_line.
     assert (n : ~ (level_gt (fun y => y) 0 (b * x))).
     { intros p. cbn in p. pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ hb) hx) as q.
-      assert (e : b * 0 = 0) by ring_paths. rewrite e in q.
+      assert (e : b * 0 = 0) by cring_paths. rewrite e in q.
       exact (Rlt_irrefl _ (Rlt_le_trans _ _ _ p q)). }
-    rewrite (rind_out _ _ n). ring_paths.
+    rewrite (rind_out _ _ n). cring_paths.
   Qed.
 
   Lemma gamma_dens_nonneg (x : R) : 0 ≤ gamma_dens a b ha x.
@@ -147,8 +147,8 @@ Section GammaLaw.
       (Rabs_pos_eq _ (Rlt_le_incl _ _ hb)).
     pose proof (gamma_pos a ha) as hg.
     assert (gn : gamma a ha <> 0) by (intro e; rewrite e in hg; exact (Rlt_irrefl _ hg)).
-    transitivity ((b * / b) * (gamma a ha * / gamma a ha)); [ring_paths |].
-    rewrite (Rinv_l _ b_neq_0), (Rinv_l _ gn). ring_paths.
+    transitivity ((b * / b) * (gamma a ha * / gamma a ha)); [cring_paths |].
+    rewrite (Rinv_l _ b_neq_0), (Rinv_l _ gn). cring_paths.
   Qed.
 
   Theorem lintegral_gamma_dens
@@ -169,7 +169,7 @@ Section GammaLaw.
   Proof.
     unfold gamma_law. rewrite with_density_at. rewrite <- lintegral_gamma_dens.
     apply lintegral_ext. intro x. apply ap.
-    rewrite (rind_in ⊤ x tt). ring_paths.
+    rewrite (rind_in ⊤ x tt). cring_paths.
   Qed.
 
   (** [x] times the density of [Γ(a, b)] is [a / b] times that of [Γ(a + 1, b)]. *)
@@ -185,21 +185,21 @@ Section GammaLaw.
       exact (Rlt_irrefl _ q). }
     assert (inv_mult : / (a * gamma a ha) = / a * / gamma a ha).
     { transitivity (/ (a * gamma a ha) * ((a * / a) * (gamma a ha * / gamma a ha))).
-      - rewrite (Rinv_l _ an), (Rinv_l _ gn). ring_paths.
+      - rewrite (Rinv_l _ an), (Rinv_l _ gn). cring_paths.
       - transitivity (((a * gamma a ha) * / (a * gamma a ha)) * (/ a * / gamma a ha));
-          [ring_paths |].
-        rewrite (Rinv_l _ agn). ring_paths. }
+          [cring_paths |].
+        rewrite (Rinv_l _ agn). cring_paths. }
     assert (sh : euler_pos (a + 1) (b * x) = (b * x) * euler_pos a (b * x)).
     { unfold half_line, euler_integrand.
       destruct (LEM (level_gt (fun y => y) 0 (b * x)) _) as [p | p].
       - rewrite !(rind_in _ _ p).
-        assert (e : a + 1 - 1 = a) by ring_paths. rewrite e.
-        rewrite (Rpower_pred (b * x) a p). ring_paths.
-      - rewrite !(rind_out _ _ p). ring_paths. }
+        assert (e : a + 1 - 1 = a) by cring_paths. rewrite e.
+        rewrite (Rpower_pred (b * x) a p). cring_paths.
+      - rewrite !(rind_out _ _ p). cring_paths. }
     rewrite sh, inv_mult.
     transitivity (x * (b / gamma a ha * euler_pos a (b * x)) * ((a * / a) * (b * / b))).
-    - rewrite (Rinv_l _ an), (Rinv_l _ b_neq_0). ring_paths.
-    - ring_paths.
+    - rewrite (Rinv_l _ an), (Rinv_l _ b_neq_0). cring_paths.
+    - cring_paths.
   Qed.
 
   End GammaDensity.
@@ -212,7 +212,7 @@ Section GammaLaw.
     pose proof (measurable_gamma_dens (a + 1) b ha1).
     rewrite (integral_scal lebesgue (a / b) (gamma_dens (a + 1) b ha1)),
       (integral_gamma_dens (a + 1) b ha1 hb).
-    ring_paths.
+    cring_paths.
   Qed.
 
 End GammaLaw.

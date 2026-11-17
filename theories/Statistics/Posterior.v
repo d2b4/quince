@@ -28,8 +28,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations Projective.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
+From Quince.Hierarchy Require Import Operations Notations Projective CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel LebesgueBorel Integral
   Integrable IntegralLinear LebesgueRiemann.
 
@@ -60,7 +60,7 @@ Section Posterior.
     : marginal prior lik = c.
   Proof.
     unfold marginal. rewrite (integral_ext _ _ e), (integral_scal lebesgue c q), hq.
-    ring_paths.
+    cring_paths.
   Qed.
 
   (** And then, for [c ≠ 0], the posterior is [q]. *)
@@ -70,7 +70,7 @@ Section Posterior.
   Proof.
     apply path_forall. intro t. unfold posterior.
     rewrite (marginal_of_kernel prior lik q c hq e), (e t).
-    transitivity (q t * (c * / c)); [ring_paths |]. rewrite (Rinv_l _ hc). ring_paths.
+    transitivity (q t * (c * / c)); [cring_paths |]. rewrite (Rinv_l _ hc). cring_paths.
   Qed.
 
   (** * 2. Conjugate families *)
@@ -90,7 +90,7 @@ Section Posterior.
     intros p x _. exists p.
     refine (posterior_of_kernel (fam p) _ (fam p) 1 (hfam p) _ (fun t => _)).
     - intro e. pose proof Rlt_0_1 as q. rewrite e in q. exact (Rlt_irrefl _ q).
-    - ring_paths.
+    - cring_paths.
   Defined. (* data: the posterior's parameter *)
 
 End Posterior.

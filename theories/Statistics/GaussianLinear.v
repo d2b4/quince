@@ -31,8 +31,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations RangeSum Projective.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
+From Quince.Hierarchy Require Import Operations Notations RangeSum Projective CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities.
 From Quince.Analysis Require Import Exp Complex TrigSeries.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel MeasurableReal.
 From Quince.Probability Require Import ProbabilityMeasure RandomVariable LebesgueExpectation
@@ -79,7 +79,7 @@ Section GaussianLinear.
                   (fun k => measurable_real_scal (a k) idmap) idmap (fun y => a n * y)
                   measurable_idmap (IsMeasurableMap0 := measurable_real_scal (a n) idmap)) as ind.
     assert (cancel : forall u v w : R, u + w = v + w -> v = u).
-    { intros u v w p. refine ((_ : v = v + w - w) @ ap (fun r => r - w) p^ @ _); ring_paths. }
+    { intros u v w p. refine ((_ : v = v + w - w) @ ap (fun r => r - w) p^ @ _); cring_paths. }
     assert (e : (fun x => idmap (leave_out_hsum Z (S n) n (fun k y => a k * y) x))
                 = linear_form a Z n).
     { apply path_forall; intro x. unfold leave_out_hsum, linear_form.
@@ -94,7 +94,7 @@ Section GaussianLinear.
     : char_fn (law P (fun x => c * Z k x)) t = Build_C (normal_damp c t) 0.
   Proof.
     rewrite (char_fn_scale P (Z k) c t), (hZ k), (char_fn_normal (t * c)).
-    unfold normal_damp. apply path_C; cbn [Re Im]; [apply ap; ring_paths | reflexivity].
+    unfold normal_damp. apply path_C; cbn [Re Im]; [apply ap; cring_paths | reflexivity].
   Qed.
 
   (** [φ(t) = e^{-(Σ aₖ²) t²/2}] for [Σ_{k<n} aₖ Zₖ]. *)
@@ -106,9 +106,9 @@ Section GaussianLinear.
     - (** The empty form is [0 Z₀]. *)
       pose proof (char_fn_scale P (Z 0) 0 t) as e0.
       assert (z : (fun x => 0 * Z 0%nat x) = linear_form a Z 0)
-        by (apply path_forall; intro x; cbn; ring_paths).
+        by (apply path_forall; intro x; cbn; cring_paths).
       rewrite z in e0. rewrite e0, (hZ 0%nat), (char_fn_normal (t * 0)).
-      apply path_C; cbn [Re Im]; [apply ap; cbn; ring_paths | reflexivity].
+      apply path_C; cbn [Re Im]; [apply ap; cbn; cring_paths | reflexivity].
     - change (linear_form a Z (S n)) with (fun x => linear_form a Z n x + a n * Z n x).
       pose proof (linear_form_measurable a n).
       rewrite (char_fn_add P (linear_form a Z n) (fun x => a n * Z n x)
@@ -119,9 +119,9 @@ Section GaussianLinear.
           with (sum_range (fun k => a k * a k) n + a n * a n).
         assert (ex : - ((sum_range (fun k => a k * a k) n + a n * a n) * (t * t) / 2)
                      = - (sum_range (fun k => a k * a k) n * (t * t) / 2)
-                       + - (a n * t * (a n * t) / 2)) by ring_paths.
-        rewrite ex, exp_plus. ring_paths.
-      + ring_paths.
+                       + - (a n * t * (a n * t) / 2)) by cring_paths.
+        rewrite ex, exp_plus. cring_paths.
+      + cring_paths.
   Qed.
 
   (** * 3. Linear forms are normal *)
@@ -140,9 +140,9 @@ Section GaussianLinear.
     intro u.
     rewrite (char_fn_shift P (linear_form a Z n) m u), char_fn_linear_form, char_fn_normal_affine.
     unfold phase, normal_damp.
-    assert (ex : s * u * (s * u) = s * s * (u * u)) by ring_paths.
+    assert (ex : s * u * (s * u) = s * s * (u * u)) by cring_paths.
     rewrite ex, hs2.
-    apply path_C; cbn [Re Im mult C_mult]; ring_paths.
+    apply path_C; cbn [Re Im mult C_mult]; cring_paths.
   Qed.
 
 End GaussianLinear.

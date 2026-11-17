@@ -44,8 +44,8 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Subsets RangeSum Projective
-  OrderedSquares.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Dist MinMax.
+  OrderedSquares CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle Dist MinMax.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences LimitAlgebra LimitOrder Derivatives Sqrt.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal Measure Integrable
@@ -130,16 +130,16 @@ Section MLENormal.
       assert (e : c n * c n = I * INR (S n)).
       { unfold c. assert (e1 : sqrt I * sqrt (INR (S n)) * (sqrt I * sqrt (INR (S n)))
                                = (sqrt I * sqrt I) * (sqrt (INR (S n)) * sqrt (INR (S n))))
-          by ring_paths.
+          by cring_paths.
         rewrite e1, (sqrt_sqrt _ (Rlt_le_incl _ _ hI)), (sqrt_sqrt _ (Rlt_le_incl _ _ (INR_S_pos n))).
         reflexivity. }
       assert (inz : I * INR (S n) <> 0) by (rewrite <- e; intro z; exact (cnz n (square_zero _ z))).
       rewrite e.
       assert (e2 : / (I * INR (S n)) = (I / I) * (INR (S n) / INR (S n)) * / (I * INR (S n)))
-        by (rewrite (Rinv_l I Inz), (Rinv_l _ mnz); ring_paths).
+        by (rewrite (Rinv_l I Inz), (Rinv_l _ mnz); cring_paths).
       assert (e3 : (I / I) * (INR (S n) / INR (S n)) * / (I * INR (S n))
-                   = / I * / INR (S n) * ((I * INR (S n)) / (I * INR (S n)))) by ring_paths.
-      rewrite e2, e3, (Rinv_l _ inz). ring_paths. }
+                   = / I * / INR (S n) * ((I * INR (S n)) / (I * INR (S n)))) by cring_paths.
+      rewrite e2, e3, (Rinv_l _ inz). cring_paths. }
     (* The strong law for [ℓ''] and for [M]. *)
     pose proof (fun x => Rlt_le_incl _ _ (regular_pos mu th0 x)) as hq.
     pose proof (pairwise_of_independent_seq P Y hind) as hpw.
@@ -151,8 +151,8 @@ Section MLENormal.
       pose proof (CV_mult _ _ _ _ cw (Un_cv_const (- / I))) as k. cbv beta in k.
       change (Un_cv (fun n => D n w * / INR (S n) * - / I) (model_expect mu p th0 (l2 th0) * - / I)) in k.
       rewrite hinfo in k.
-      assert (e : - I * - / I = I / I) by ring_paths. rewrite (Rinv_l I Inz) in e. rewrite e in k.
-      refine (Un_cv_ext _ _ _ _ k). intro n. rewrite icc. ring_paths. }
+      assert (e : - I * - / I = I / I) by cring_paths. rewrite (Rinv_l I Inz) in e. rewrite e in k.
+      refine (Un_cv_ext _ _ _ _ k). intro n. rewrite icc. cring_paths. }
     assert (cR : converges_in_probability P (fun n w => Rs n w * / (c n * c n))
                    (fun _ => integral mu (fun x => M x * p th0 x) * / I)).
     { pose proof (sample_average_cv mu (p th0) hq P Y hpw hident hlaw M) as cv.
@@ -160,7 +160,7 @@ Section MLENormal.
         by (intro n; exact (measurable_real_mult (Rs n) (fun _ => / (c n * c n)))).
       refine (converges_in_probability_of_as P _ _ (ae_mono _ _ _ _ cv)). intros w cw.
       pose proof (CV_mult _ _ _ _ cw (Un_cv_const (/ I))) as k. cbv beta in k.
-      refine (Un_cv_ext _ _ _ _ k). intro n. rewrite icc. unfold Rs. ring_paths. }
+      refine (Un_cv_ext _ _ _ _ k). intro n. rewrite icc. unfold Rs. cring_paths. }
     (* The factor tends to [1]. *)
     assert (hh : converges_in_probability P h (fun _ => 1)).
     { assert (hdh : 0 < delta / 2) by exact (Rhalf_pos _ hdelta).
@@ -183,7 +183,7 @@ Section MLENormal.
       assert (mf : forall n, IsMeasurableMap
                      (fun w => Rdist (- D n w * / (c n * c n)) 1 + Rabs (dl n w) * (Rs n w * / (c n * c n))))
         by (intro n; exact (measurable_real_plus _ _)).
-      assert (z0 : forall u : R, u - 0 = u) by (intro u; ring_paths).
+      assert (z0 : forall u : R, u - 0 = u) by (intro u; cring_paths).
       assert (cA1 : converges_in_probability P (fun n w => Rdist (- D n w * / (c n * c n)) 1) (fun _ => 0)).
       { refine (close_in_probability_le P _ _ _ _ _ cA). intros n w.
         unfold Rdist at 1. rewrite z0, (Rabs_pos_eq _ (Rabs_pos _)). exact (Rle_refl _). }
@@ -204,11 +204,11 @@ Section MLENormal.
       assert (hr : 0 ≤ Rs n w).
       { refine (sum_range_nonneg _ _ _). intros k _.
         refine (Rle_trans _ _ _ (Rabs_pos _) (hM th0 _ _)).
-        assert (z : th0 - th0 = 0) by ring_paths. rewrite z, Rabs_R0. exact hdelta. }
+        assert (z : th0 - th0 = 0) by cring_paths. rewrite z, Rabs_R0. exact hdelta. }
       assert (ht : Rabs (S0 n w + dl n w * D n w) ≤ dl n w * dl n w * Rs n w).
       { pose proof (score_sum_taylor p p' th0 l2 l3 M delta hd1 hd2 hM Y n (that n w) near w) as k. rewrite (hroot n w ew) in k.
         assert (e : 0 - S0 n w - (that n w - th0) * D n w = - (S0 n w + dl n w * D n w))
-          by (unfold dl; ring_paths).
+          by (unfold dl; cring_paths).
         change (Rabs (0 - S0 n w - (that n w - th0) * D n w) ≤ dl n w * dl n w * Rs n w) in k.
         rewrite e, Rabs_Ropp in k. exact k. }
       refine (Rle_trans _ _ _ (mle_factor_dist _ _ _ _ _ hr ht) _).
@@ -232,8 +232,8 @@ Section MLENormal.
       { destruct (LEM (E n w) _) as [e | e]; [exact e | exact (Empty_rec (nb e))]. }
       unfold h. refine (_ @ (mle_factor_mult _ _ _ _ (cnz n) _)^); [reflexivity |].
       intro z. assert (t : that n w = th0).
-      { unfold dl in z. assert (e : that n w = that n w - th0 + th0) by ring_paths.
-        rewrite e, z. ring_paths. }
+      { unfold dl in z. assert (e : that n w = that n w - th0 + th0) by cring_paths.
+        rewrite e, z. cring_paths. }
       pose proof (hroot n w ew) as r. rewrite t in r. exact r. }
     change (weak_conv (fun n => law P (fun w => S0 n w * / c n)) (dprob (normal_density 0 1 Rlt_0_1)))
       in wz.
@@ -253,13 +253,13 @@ Section MLENormal.
     { destruct (Rle_lt_dec (Rdist (h n w) 1) (/ 2)) as [l | l]; [exact l | exact (Empty_rec (nb l))]. }
     assert (hl : / 2 ≤ h n w).
     { unfold Rdist in l. pose proof (Rle_abs (1 - h n w)) as k.
-      assert (e : Rabs (1 - h n w) = Rabs (h n w - 1)) by (rewrite <- Rabs_Ropp; apply ap; ring_paths).
+      assert (e : Rabs (1 - h n w) = Rabs (h n w - 1)) by (rewrite <- Rabs_Ropp; apply ap; cring_paths).
       rewrite e in k. pose proof (Rhalf_sum 1). linarith. }
     assert (hz : h n w <> 0).
     { intro z. rewrite z in hl. pose proof (Rinv_pos _ Rlt_0_2). linarith. }
     unfold inv_clip. rewrite (Rmax_left _ _ hl).
-    assert (e : c n * dl n w * h n w * / h n w = c n * dl n w * (h n w / h n w)) by ring_paths.
-    rewrite e, (Rinv_l _ hz). ring_paths.
+    assert (e : c n * dl n w * h n w * / h n w = c n * dl n w * (h n w / h n w)) by cring_paths.
+    rewrite e, (Rinv_l _ hz). cring_paths.
   Qed.
 
 End MLENormal.

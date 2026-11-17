@@ -33,8 +33,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle MinMax Dist.
+From Quince.Hierarchy Require Import Operations Notations CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle MinMax Dist.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Exp ExpBounds Continuity Reciprocal ExtremeValue IntermediateValue.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel MeasurableReal Integrable
@@ -65,8 +65,8 @@ Section Tilted.
     unfold tilted_mean. rewrite mgf_zero; [| exact _].
     transitivity (expectation P g / 1).
     - apply (ap (fun t => t / 1)). apply ap. apply path_forall. intros x.
-      assert (q : 0 * g x = 0) by ring_paths. rewrite q, exp_0. ring_paths.
-    - field_paths. exact (Rlt_Req_neq' _ Rlt_0_1).
+      assert (q : 0 * g x = 0) by cring_paths. rewrite q, exp_0. cring_paths.
+    - cfield_paths.
   Qed.
 
   Context (g : X -> R) `{!IsMeasurableMap g}
@@ -84,9 +84,9 @@ Section Tilted.
     pose proof (exp_pos (lam * y)) as l0. pose proof (abs_le_exp_plus_exp_neg y) as a.
     pose proof (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ l0) a) as w.
     assert (q : (exp y + exp (- y)) * exp (lam * y) = exp ((lam + 1) * y) + exp ((lam - 1) * y)).
-    { assert (r1 : (lam + 1) * y = y + lam * y) by ring_paths.
-      assert (r2 : (lam - 1) * y = - y + lam * y) by ring_paths.
-      rewrite r1, r2, !exp_plus. ring_paths. }
+    { assert (r1 : (lam + 1) * y = y + lam * y) by cring_paths.
+      assert (r2 : (lam - 1) * y = - y + lam * y) by cring_paths.
+      rewrite r1, r2, !exp_plus. cring_paths. }
     rewrite q in w. pose proof (exp_pos ((lam + 1) * y)). pose proof (exp_pos ((lam - 1) * y)).
     rewrite Rabs_mult, (Rabs_pos_eq (exp (lam * y)) (Rlt_le_incl _ _ l0)).
     rewrite (Rabs_pos_eq (exp ((lam + 1) * y) + exp ((lam - 1) * y))); [exact w | linarith].
@@ -102,7 +102,7 @@ Section Tilted.
     pose proof (integrable_scal (pmeasure P) (Rabs (lam - mu)) B) as iD.
     pose proof (hexp lam). pose proof (hexp mu).
     assert (pw : forall x, Rabs (exp (lam * g x) - exp (mu * g x)) ≤ Rabs (lam - mu) * B x).
-    { intros x. assert (r : lam = mu + (lam - mu)) by ring_paths.
+    { intros x. assert (r : lam = mu + (lam - mu)) by cring_paths.
       pose proof (exp_shift_bound mu (lam - mu) (g x) h) as w. rewrite <- r in w. exact w. }
     pose proof (expectation_dist_le P _ _ _ pw) as e.
     rewrite (expectation_scal P _ B) in e. unfold B in e.
@@ -122,12 +122,12 @@ Section Tilted.
     pose proof (integrable_mul_exp lam). pose proof (integrable_mul_exp mu).
     assert (pw : forall x, Rabs (g x * exp (lam * g x) - g x * exp (mu * g x))
                            ≤ 8 * Rabs (lam - mu) * B x).
-    { intros x. assert (r : lam = mu + (lam - mu)) by ring_paths.
+    { intros x. assert (r : lam = mu + (lam - mu)) by cring_paths.
       pose proof (mul_exp_shift_bound mu (lam - mu) (g x) h) as w. rewrite <- r in w. exact w. }
     pose proof (expectation_dist_le P _ _ _ pw) as e.
     rewrite (expectation_scal P _ B) in e. unfold B in e.
     rewrite (expectation_plus P (fun x => exp ((mu + 2) * g x)) (fun x => exp ((mu - 2) * g x))) in e.
-    unfold mgf. assert (q : forall u v : R, 8 * u * v = 8 * v * u) by (intros; ring_paths).
+    unfold mgf. assert (q : forall u v : R, 8 * u * v = 8 * v * u) by (intros; cring_paths).
     rewrite q. exact e.
   Qed.
 
@@ -157,18 +157,18 @@ Section Tilted.
     pose proof (integrable_mul_exp lam). pose proof (hexp lam).
     pose proof (integrable_scal (pmeasure P) (- b) (fun x => exp (lam * g x))).
     transitivity (expectation P (fun x => g x * exp (lam * g x) + (- b) * exp (lam * g x))).
-    { apply ap. apply path_forall. intros x. ring_paths. }
+    { apply ap. apply path_forall. intros x. cring_paths. }
     rewrite (expectation_plus P (fun x => g x * exp (lam * g x)) (fun x => (- b) * exp (lam * g x))).
     rewrite (expectation_scal P (- b) (fun x => exp (lam * g x))).
     unfold tilted_mean. change (expectation P (fun x => exp (lam * g x))) with (mgf P g lam).
-    field_paths. exact (Rlt_Req_neq' _ (mgf_pos P g hexp lam)).
+    cfield_paths. exact (Rlt_neq _ (mgf_pos P g hexp lam)).
   Qed.
 
   (** At its own tilted mean, the tilted moment vanishes. *)
   Lemma tilted_moment_zero (lam : R)
     : expectation P (fun x => exp (lam * g x) * (g x - tilted_mean P g lam)) = 0.
   Proof.
-    rewrite tilted_moment_eq. ring_paths.
+    rewrite tilted_moment_eq. cring_paths.
   Qed.
 
   Lemma tilted_mean_above (b c : R) (hbc : b < c) (hp : 0 < P (ge_event g c))
@@ -184,21 +184,21 @@ Section Tilted.
     pose proof (Rinv_pos _ lp) as il.
     exists lam. refine (Rlt_le_incl _ _ lp, _).
     (* [λA = A + 1 > 1] and [λ ≥ 1], so [λA > 1/λ]. *)
-    assert (lA : lam * A = A + 1) by (unfold lam; field_paths; exact (Rlt_Req_neq' _ Ap)).
+    assert (lA : lam * A = A + 1) by (unfold lam; cfield_paths; exact (Rlt_neq _ Ap)).
     assert (gap : / lam < lam * A).
     { assert (w : 1 < lam * (lam * A)).
       { rewrite lA. pose proof (Rmult_le_compat_r (A + 1) 1 lam ltac:(linarith) l1). linarith. }
       pose proof (Rmult_lt_compat_l _ _ _ il w) as w2.
-      assert (q : / lam * (lam * (lam * A)) = lam * A) by (field_paths; exact (Rlt_Req_neq' _ lp)).
-      rewrite q in w2. assert (q2 : / lam * 1 = / lam) by ring_paths. rewrite q2 in w2. exact w2. }
+      assert (q : / lam * (lam * (lam * A)) = lam * A) by (cfield_paths; exact (Rlt_neq _ lp)).
+      rewrite q in w2. assert (q2 : / lam * 1 = / lam) by cring_paths. rewrite q2 in w2. exact w2. }
     (* Pointwise, [e^{λg}(g - b) ≥ e^{λb}(λd² 1_E - 1/λ)]. *)
     pose (L := fun x => exp (lam * b) * (lam * (d * d)) * rind E x + exp (lam * b) * (- / lam)).
     assert (pw : forall x, L x ≤ exp (lam * g x) * (g x - b)).
     { intros x. unfold L. pose proof (exp_pos (lam * b)) as eb.
       assert (q : exp (lam * g x) * (g x - b)
                   = exp (lam * b) * ((g x - b) * exp (lam * (g x - b)))).
-      { assert (r : lam * g x = lam * b + lam * (g x - b)) by ring_paths.
-        rewrite r, exp_plus. ring_paths. }
+      { assert (r : lam * g x = lam * b + lam * (g x - b)) by cring_paths.
+        rewrite r, exp_plus. cring_paths. }
       rewrite q.
       assert (k : lam * (d * d) * rind E x + (- / lam) ≤ (g x - b) * exp (lam * (g x - b))).
       { destruct (Rle_lt_dec c (g x)) as [inE | outE].
@@ -210,7 +210,7 @@ Section Tilted.
           pose proof (mul_exp_ge_neg_inv lam (g x - b) lp). linarith. }
       pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ eb) k) as k2.
       assert (q2 : exp (lam * b) * (lam * (d * d)) * rind E x + exp (lam * b) * - / lam
-                   = exp (lam * b) * (lam * (d * d) * rind E x - / lam)) by ring_paths.
+                   = exp (lam * b) * (lam * (d * d) * rind E x - / lam)) by cring_paths.
       rewrite q2. exact k2. }
     pose proof (integrable_prind P E mE).
     pose proof (integrable_scal (pmeasure P) (exp (lam * b) * (lam * (d * d))) (rind E)).
@@ -221,7 +221,7 @@ Section Tilted.
       pose proof (integrable_scal (pmeasure P) (- b) (fun x => exp (lam * g x))).
       assert (q : (fun x => exp (lam * g x) * (g x - b))
                   = (fun x => g x * exp (lam * g x) + (- b) * exp (lam * g x)))
-        by (apply path_forall; intros x; ring_paths).
+        by (apply path_forall; intros x; cring_paths).
       rewrite q. exact (integrable_plus _ _ _). }
     pose proof (expectation_mono P _ _ pw) as m. unfold L in m.
     rewrite (expectation_plus P (fun x => exp (lam * b) * (lam * (d * d)) * rind E x)
@@ -231,13 +231,13 @@ Section Tilted.
     pose proof (exp_pos (lam * b)) as eb. pose proof (mgf_pos P g hexp lam) as m0.
     assert (pos : 0 < exp (lam * b) * (lam * (d * d)) * P E + exp (lam * b) * - / lam).
     { assert (q : exp (lam * b) * (lam * (d * d)) * P E + exp (lam * b) * - / lam
-                  = exp (lam * b) * (lam * A - / lam)) by (unfold A; ring_paths).
+                  = exp (lam * b) * (lam * A - / lam)) by (unfold A; cring_paths).
       rewrite q. apply Rmult_lt_0_compat; [exact eb | linarith]. }
     destruct (Rle_lt_dec (tilted_mean P g lam) b) as [no | yes]; [| exact yes].
     assert (z : (tilted_mean P g lam - b) * mgf P g lam ≤ 0).
     { pose proof (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ m0) no) as w.
       assert (q : (tilted_mean P g lam - b) * mgf P g lam
-                  = tilted_mean P g lam * mgf P g lam - b * mgf P g lam) by ring_paths.
+                  = tilted_mean P g lam * mgf P g lam - b * mgf P g lam) by cring_paths.
       rewrite q. linarith. }
     destruct (Rlt_not_le _ _ (Rlt_le_trans _ _ _ pos m) z).
   Qed.

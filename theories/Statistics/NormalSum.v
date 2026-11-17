@@ -30,8 +30,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations Projective.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
+From Quince.Hierarchy Require Import Operations Notations Projective CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities.
 From Quince.Analysis Require Import Exp Sqrt Complex TrigSeries TrigIdentities TrigBounds.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel MeasurableReal MeasurableTrig.
 From Quince.Probability Require Import ProbabilityMeasure RandomVariable LebesgueExpectation
@@ -73,16 +73,16 @@ Section NormalSum.
     pose proof (integrable_scal_bounded N (cos (t * m)) (fun x => sin (s * t * x))
                   (fun x => sin_abs_le _)) as is'.
     (** [t (m + s y) = t m + (s t) y]. *)
-    assert (z : forall y, t * (m + s * y) = t * m + s * t * y) by (intro y; ring_paths).
+    assert (z : forall y, t * (m + s * y) = t * m + s * t * y) by (intro y; cring_paths).
     unfold char_fn. apply path_C; cbn [Re Im].
     - rewrite (expectation_normal_affine m s hs (fun x => cos (t * x))
                  (IsMeasurableMap0 := measurable_cos_scale t)).
       assert (e : (fun y => cos (t * (m + s * y)))
                   = (fun y => cos (t * m) * cos (s * t * y) + - sin (t * m) * sin (s * t * y))).
-      { apply path_forall; intro y. rewrite z, (snd (sin_cos_plus _ _)). ring_paths. }
+      { apply path_forall; intro y. rewrite z, (snd (sin_cos_plus _ _)). cring_paths. }
       rewrite e, (expectation_plus N _ _ (IsIntegrable0 := ic) (IsIntegrable1 := is)),
         (expectation_scal N (cos (t * m)) _), (expectation_scal N (- sin (t * m)) _), c1, s1.
-      ring_paths.
+      cring_paths.
     - rewrite (expectation_normal_affine m s hs (fun x => sin (t * x))
                  (IsMeasurableMap0 := measurable_sin_scale t)).
       assert (e : (fun y => sin (t * (m + s * y)))
@@ -90,7 +90,7 @@ Section NormalSum.
       { apply path_forall; intro y. rewrite z. exact (fst (sin_cos_plus _ _)). }
       rewrite e, (expectation_plus N _ _ (IsIntegrable0 := ic') (IsIntegrable1 := is')),
         (expectation_scal N (sin (t * m)) _), (expectation_scal N (cos (t * m)) _), c1, s1.
-      ring_paths.
+      cring_paths.
   Qed.
 
   (** [e^{-s₁²t²/2} e^{-s₂²t²/2} = e^{-(s₁² + s₂²)t²/2}]. *)
@@ -100,8 +100,8 @@ Section NormalSum.
     unfold normal_damp. rewrite <- exp_plus. apply ap.
     assert (q : 0 ≤ s1 * s1 + s2 * s2) by exact (Rplus_le_0_compat _ _ (Rle_0_sqr s1) (Rle_0_sqr s2)).
     assert (e : sqrt (s1 * s1 + s2 * s2) * t * (sqrt (s1 * s1 + s2 * s2) * t)
-                = sqrt (s1 * s1 + s2 * s2) * sqrt (s1 * s1 + s2 * s2) * (t * t)) by ring_paths.
-    rewrite e, (sqrt_sqrt _ q). ring_paths.
+                = sqrt (s1 * s1 + s2 * s2) * sqrt (s1 * s1 + s2 * s2) * (t * t)) by cring_paths.
+    rewrite e, (sqrt_sqrt _ q). cring_paths.
   Qed.
 
   (** * 2. Sums of independent normals *)
@@ -120,10 +120,10 @@ Section NormalSum.
     1: exact _.
     intro u. rewrite (char_fn_add P Z1 Z2 hi u), l1, l2, !char_fn_normal_affine.
     rewrite <- (normal_damp_mult s1 s2 u).
-    assert (z : u * (m1 + m2) = u * m1 + u * m2) by ring_paths.
+    assert (z : u * (m1 + m2) = u * m1 + u * m2) by cring_paths.
     apply path_C; cbn; rewrite z.
-    - rewrite (snd (sin_cos_plus _ _)). ring_paths.
-    - rewrite (fst (sin_cos_plus _ _)). ring_paths.
+    - rewrite (snd (sin_cos_plus _ _)). cring_paths.
+    - rewrite (fst (sin_cos_plus _ _)). cring_paths.
   Qed.
 
   (** * 3. Examples *)
@@ -131,7 +131,7 @@ Section NormalSum.
   (** At [t = 0] the damping factor is [1], as [φ(0) = 1]. *)
   Example normal_damp_0 (s : R) : normal_damp s 0 = 1.
   Proof.
-    unfold normal_damp. assert (e : - (s * 0 * (s * 0) / 2) = 0) by ring_paths.
+    unfold normal_damp. assert (e : - (s * 0 * (s * 0) / 2) = 0) by cring_paths.
     rewrite e. exact exp_0.
   Qed.
 

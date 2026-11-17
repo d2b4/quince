@@ -26,8 +26,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Fin Operations Notations Monoid Subsets Projective.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs.
+From Quince.Hierarchy Require Import Fin Operations Notations Monoid Subsets Projective CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs.
 From Quince.Combinatorics Require Import ListSum FiniteSum.
 From Quince.Algebra Require Import FreeModule.
 From Quince.LinearAlgebra Require Import DotProduct.
@@ -47,7 +47,7 @@ Lemma sum_fin_one (r : nat) : sum_fin r (fun _ => 1) = INR r.
 Proof.
   induction r as [| r IH].
   - rewrite INR_of_nat. reflexivity.
-  - cbn [sum_fin]. rewrite IH, !INR_of_nat. cbn. ring_paths.
+  - cbn [sum_fin]. rewrite IH, !INR_of_nat. cbn. cring_paths.
 Qed.
 
 Example sum_fin_one_two : sum_fin 2 (fun _ => 1) = INR 2 := sum_fin_one 2.
@@ -68,7 +68,7 @@ Section Moments.
   Proof.
     pose proof (integrable_normal_mult (fun _ => 1)
                   (fun _ => transport (fun r => r ≤ 1) Rabs_R1^ (Rle_refl 1))) as h.
-    assert (e : (fun x : R => x * 1) = idmap) by (apply path_forall; intro x; ring_paths).
+    assert (e : (fun x : R => x * 1) = idmap) by (apply path_forall; intro x; cring_paths).
     rewrite e in h. exact h.
   Qed.
 
@@ -81,16 +81,16 @@ Section Moments.
   Proof.
     pose proof (snd (normal_variance 0 1 Rlt_0_1)) as v.
     assert (e : (fun x : R => (x + - 0) * (x + - 0)) = (fun x => x * x)).
-    { apply path_forall. intro x. ring_paths. }
+    { apply path_forall. intro x. cring_paths. }
     rewrite e in v.
     refine (expectation_density _ (fun x => x * x) (gi := integrable_normal_sq) _ v @ _).
-    ring_paths.
+    cring_paths.
   Qed.
 
   Lemma integrable_normal_shift_sq (c : R) : IsIntegrable (pmeasure N) (fun x => (x + c) * (x + c)).
   Proof.
     assert (e : (fun x : R => (x + c) * (x + c)) = (fun x => x * x + ((c + c) * x + c * c))).
-    { apply path_forall. intro x. ring_paths. }
+    { apply path_forall. intro x. cring_paths. }
     rewrite e. pose proof integrable_normal_sq. pose proof integrable_normal_id.
     pose proof (integrable_bounded N (fun _ => c * c) (Rabs (c * c)) (fun _ => Rle_refl _)).
     exact (integrable_plus _ (fun x => x * x) (fun x => (c + c) * x + c * c)
@@ -102,7 +102,7 @@ Section Moments.
     : expectation N (fun x => (x + c) * (x + c)) = 1 + c * c.
   Proof.
     assert (e : (fun x : R => (x + c) * (x + c)) = (fun x => x * x + ((c + c) * idmap x + c * c))).
-    { apply path_forall. intro x. ring_paths. }
+    { apply path_forall. intro x. cring_paths. }
     rewrite e. pose proof integrable_normal_sq. pose proof integrable_normal_id.
     pose proof (integrable_bounded N (fun _ => c * c) (Rabs (c * c)) (fun _ => Rle_refl _)).
     pose proof (integrable_scal (pmeasure N) (c + c) idmap).
@@ -110,7 +110,7 @@ Section Moments.
     rewrite (expectation_plus N (fun x => (c + c) * idmap x) (fun _ => c * c)).
     rewrite (expectation_scal N (c + c) idmap), expectation_const, normal_expectation_id,
       normal_expectation_sq.
-    - ring_paths.
+    - cring_paths.
     - exact _.
   Qed.
 

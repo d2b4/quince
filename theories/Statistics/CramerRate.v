@@ -36,8 +36,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations RangeSum.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs MinMax Completeness
+From Quince.Hierarchy Require Import Operations Notations RangeSum CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs MinMax Completeness
   Archimedean.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Exp Ln.
@@ -69,13 +69,13 @@ Section Cramer.
            ≤ P (ge_event (fun x => sum_range (fun k => f k x) n) (INR n * a))}.
   Proof.
     assert (cancel : forall K u : R, 0 < K -> K * (u / K) = u)
-      by (intros K u hK; field_paths; exact (Rlt_Req_neq' _ hK)).
+      by (intros K u hK; cfield_paths; exact (Rlt_neq _ hK)).
     pose (g := f 0%nat). pose proof (hm 0%nat) as mg.
     (* A tilt [λ₀] with tilted mean above [a], and [b ∈ (a, m(λ₀)]] with [2 λ₀ (b - a) ≤ ε/2]. *)
     destruct (tilted_mean_above P g hexp a c hac hp) as [lam0 [l0 gt]].
     pose (e2 := eps / 2).
     assert (e2p : 0 < e2) by (unfold e2; exact (Rmult_lt_0_compat _ _ he (Rinv_pos _ Rlt_0_2))).
-    assert (eq2 : eps = 2 * e2) by (unfold e2; field_paths; exact (Rlt_Req_neq' _ Rlt_0_2)).
+    assert (eq2 : eps = 2 * e2) by (unfold e2; cfield_paths; exact (Rlt_neq _ Rlt_0_2)).
     assert (L1 : 0 < 2 * (lam0 + 1)) by (apply Rmult_lt_0_compat; [exact Rlt_0_2 | linarith]).
     pose (d := Rmin (tilted_mean P g lam0 - a) (e2 / (2 * (lam0 + 1)))).
     assert (dp : 0 < d).
@@ -98,7 +98,7 @@ Section Cramer.
       rewrite (cancel _ _ L1) in w2. linarith. }
     assert (rate : lam * (2 * b - a) - ln (mgf P (f 0%nat) lam) ≤ I + e2).
     { assert (q : lam * (2 * b - a) - ln (mgf P (f 0%nat) lam)
-                  = (a * lam - ln (mgf P (f 0%nat) lam)) + 2 * lam * d) by (unfold b; ring_paths).
+                  = (a * lam - ln (mgf P (f 0%nat) lam)) + 2 * lam * d) by (unfold b; cring_paths).
       rewrite q. linarith. }
     (* Large [n]: [n (b - a)² > 2 |V|] and [n ε/2 > 1]. *)
     pose (V := tilted_spread P (f 0%nat) lam b).
@@ -113,30 +113,30 @@ Section Cramer.
     pose proof (INR_lt n0 n hn) as w. pose proof (INR_pos n hn') as np.
     assert (ne : 1 < INR n * e2).
     { pose proof (Rmult_lt_compat_r e2 (/ e2) (INR n) e2p ltac:(linarith)) as k.
-      assert (q : / e2 * e2 = 1) by (field_paths; exact (Rlt_Req_neq' _ e2p)).
+      assert (q : / e2 * e2 = 1) by (cfield_paths; exact (Rlt_neq _ e2p)).
       rewrite q in k. exact k. }
     assert (nV : 2 * V < INR n * (d * d)).
     { pose proof (Rmult_lt_compat_r (d * d) (2 * Rabs V / (d * d)) (INR n) ddp ltac:(linarith)) as k.
       assert (q : 2 * Rabs V / (d * d) * (d * d) = 2 * Rabs V)
-        by (field_paths; exact (Rlt_Req_neq' _ dp)).
+        by (cfield_paths; exact (Rlt_neq _ dp)).
       rewrite q in k. pose proof (Rle_abs V). linarith. }
-    assert (bd : b - a = d) by (unfold b; ring_paths).
+    assert (bd : b - a = d) by (unfold b; cring_paths).
     pose (F := 1 - V / (INR n * ((b - a) * (b - a)))).
     assert (F2 : 1 ≤ 2 * F).
     { unfold F. rewrite bd.
       assert (kp : 0 < INR n * (d * d)) by exact (Rmult_lt_0_compat _ _ np ddp).
       pose proof (Rmult_lt_compat_l _ _ _ (Rinv_pos _ kp) nV) as k.
       assert (q : / (INR n * (d * d)) * (INR n * (d * d)) = 1)
-        by (field_paths; split; apply Rlt_Req_neq'; [exact dp | exact np]).
+        by (cfield_paths; split; apply Rlt_neq; [exact np | exact dp]).
       rewrite q in k.
-      assert (q2 : V / (INR n * (d * d)) * 2 = / (INR n * (d * d)) * (2 * V)) by ring_paths.
+      assert (q2 : V / (INR n * (d * d)) * 2 = / (INR n * (d * d)) * (2 * V)) by cring_paths.
       linarith. }
     assert (B2 : exp (- (INR n * e2)) * 2 ≤ 1).
     { pose proof (exp_tangent 0 (INR n * e2)) as t. rewrite exp_0 in t.
       pose proof (Rmult_le_compat_l _ 2 (exp (INR n * e2)) (Rlt_le_incl _ _ (exp_pos (- (INR n * e2))))
                     ltac:(linarith)) as k.
       rewrite <- exp_plus in k.
-      assert (z : - (INR n * e2) + INR n * e2 = 0) by ring_paths. rewrite z, exp_0 in k. exact k. }
+      assert (z : - (INR n * e2) + INR n * e2 = 0) by cring_paths. rewrite z, exp_0 in k. exact k. }
     pose proof (exp_pos (- (INR n * e2))) as B0.
     assert (BF : exp (- (INR n * e2)) ≤ F) by linarith.
     pose proof (cramer_lower_tilted P f hm hi hlaw hexp a b lam ab lb0 hb n hn') as lower.
@@ -145,7 +145,7 @@ Section Cramer.
                  ≤ exp (- (INR n * (lam * (2 * b - a) - ln (mgf P (f 0%nat) lam))))).
     { apply exp_le. pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ np) rate). linarith. }
     assert (split : exp (- (INR n * (I + eps))) = exp (- (INR n * (I + e2))) * exp (- (INR n * e2))).
-    { rewrite <- exp_plus. apply ap. rewrite eq2. ring_paths. }
+    { rewrite <- exp_plus. apply ap. rewrite eq2. cring_paths. }
     rewrite split. refine (Rle_trans _ _ _ _ lower).
     refine (Rle_trans _ _ _ (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ B0) AC) _).
     exact (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ (exp_pos _)) BF).

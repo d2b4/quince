@@ -29,8 +29,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations RangeSum.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Completeness.
+From Quince.Hierarchy Require Import Operations Notations RangeSum CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Completeness.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Exp Ln InfiniteProduct.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel MeasurableReal Integrable
@@ -67,13 +67,13 @@ Section Cramer.
   Proof.
     unfold mgf. transitivity (expectation P (fun _ : X => 1)).
     - apply ap. apply path_forall. intros x.
-      assert (q : 0 * g x = 0) by ring_paths. rewrite q. exact exp_0.
+      assert (q : 0 * g x = 0) by cring_paths. rewrite q. exact exp_0.
     - exact (expectation_const P 1).
   Qed.
 
   Example rate_set_zero (g : X -> R) (a : R) : rate_set P g a 0.
   Proof.
-    apply tr. exists 0. rewrite mgf_zero, ln_1. ring_paths.
+    apply tr. exists 0. rewrite mgf_zero, ln_1. cring_paths.
   Qed.
 
   (** * 2. Integrability and Jensen's bound *)
@@ -90,7 +90,7 @@ Section Cramer.
     intros x. pose proof (exp_pos (1 * g x)). pose proof (exp_pos ((-1) * g x)).
     assert (e : Rabs (exp (1 * g x) + exp ((-1) * g x)) = exp (1 * g x) + exp ((-1) * g x))
       by (apply Rabs_pos_eq; linarith).
-    assert (q1 : 1 * g x = g x) by ring_paths. assert (q2 : (-1) * g x = - g x) by ring_paths.
+    assert (q1 : 1 * g x = g x) by cring_paths. assert (q2 : (-1) * g x = - g x) by cring_paths.
     rewrite e, q1, q2. exact (abs_le_exp_plus_exp_neg (g x)).
   Qed.
 
@@ -105,10 +105,10 @@ Section Cramer.
     { unfold u. pose proof (integrable_scal (pmeasure P) (exp c * lam) g). exact _. }
     assert (eu : expectation P u = exp c).
     { unfold u. rewrite (expectation_plus P (fun _ => exp c * (1 - c)) (fun x => exp c * lam * g x)).
-      rewrite (expectation_const P), (expectation_scal P); [| exact _]. unfold c. ring_paths. }
+      rewrite (expectation_const P), (expectation_scal P); [| exact _]. unfold c. cring_paths. }
     rewrite <- eu. unfold mgf. refine (expectation_mono P _ _ _). intros x.
     pose proof (exp_tangent c (lam * g x)) as t. unfold u. refine (Rle_trans _ _ _ _ t).
-    assert (q : exp c * (1 - c) + exp c * lam * g x = exp c * (1 + (lam * g x - c))) by ring_paths.
+    assert (q : exp c * (1 - c) + exp c * lam * g x = exp c * (1 + (lam * g x - c))) by cring_paths.
     rewrite q. exact (Rle_refl _).
   Qed.
 
@@ -176,15 +176,15 @@ Section Cramer.
                   = exp (- (lam * (INR n * a)))
                     * (exp (lam * (INR n * a)) * P (ge_event S (INR n * a)))).
       { transitivity ((exp (- (lam * (INR n * a))) * exp (lam * (INR n * a)))
-                      * P (ge_event S (INR n * a))); [| ring_paths].
+                      * P (ge_event S (INR n * a))); [| cring_paths].
         rewrite <- exp_plus.
-        assert (z : - (lam * (INR n * a)) + lam * (INR n * a) = 0) by ring_paths.
-        rewrite z, exp_0. ring_paths. }
+        assert (z : - (lam * (INR n * a)) + lam * (INR n * a) = 0) by cring_paths.
+        rewrite z, exp_0. cring_paths. }
       rewrite q.
       refine (Rle_trans _ _ _ (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ (exp_pos _)) c) _).
       rewrite <- exp_plus. apply exp_le.
       assert (z : - (lam * (INR n * a)) + INR n * ln (mgf P (f 0%nat) lam)
-                  = - (INR n * (a * lam - ln (mgf P (f 0%nat) lam)))) by ring_paths.
+                  = - (INR n * (a * lam - ln (mgf P (f 0%nat) lam)))) by cring_paths.
       rewrite z. exact (Rle_refl _).
     Qed.
 
@@ -217,19 +217,19 @@ Section Cramer.
       { exact (Rle_trans _ _ _ z (Rlt_le_incl _ _ (exp_pos _))). }
       destruct (Rle_lt_dec (INR n) 0) as [z | np].
       { assert (e0 : INR n = 0) by exact (Rle_antisym _ _ z hn). rewrite e0.
-        assert (e1 : - (0 * I) = 0) by ring_paths. rewrite e1, exp_0. exact p1. }
+        assert (e1 : - (0 * I) = 0) by cring_paths. rewrite e1, exp_0. exact p1. }
       (* Otherwise [-ln P(E) / n] bounds the rate set, so it bounds [I]. *)
       pose (b := - ln (P E) * / INR n).
       assert (ub : forall s, rate_set P (f 0%nat) a s -> s ≤ b).
       { intros s h. pose proof (ln_le _ _ pp (hs s h)) as l. rewrite ln_exp in l.
         assert (l2 : INR n * s ≤ - ln (P E)) by linarith.
         pose proof (Rmult_le_compat_l (/ INR n) _ _ (Rlt_le_incl _ _ (Rinv_pos _ np)) l2) as l3.
-        assert (e : / INR n * (INR n * s) = s) by (field_paths; exact (Rlt_Req_neq' _ np)).
+        assert (e : / INR n * (INR n * s) = s) by (cfield_paths; exact (Rlt_neq _ np)).
         rewrite e in l3. unfold b.
-        assert (e2 : - ln (P E) * / INR n = / INR n * - ln (P E)) by ring_paths.
+        assert (e2 : - ln (P E) * / INR n = / INR n * - ln (P E)) by cring_paths.
         rewrite e2. exact l3. }
       pose proof (Rmult_le_compat_l (INR n) _ _ hn (snd hI b ub)) as l.
-      assert (e : INR n * b = - ln (P E)) by (unfold b; field_paths; exact (Rlt_Req_neq' _ np)).
+      assert (e : INR n * b = - ln (P E)) by (unfold b; cfield_paths; exact (Rlt_neq _ np)).
       rewrite e in l. refine (Rle_trans _ (exp (ln (P E))) _ _ _).
       - rewrite (exp_ln (P E) pp). exact (Rle_refl _).
       - apply exp_le. linarith.

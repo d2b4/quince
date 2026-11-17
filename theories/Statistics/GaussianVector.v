@@ -26,8 +26,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle.
-From Quince.Hierarchy Require Import Fin Operations Notations Subsets Projective.
-From Quince.Reals Require Import Axioms Derived Ring Inequalities Abs.
+From Quince.Hierarchy Require Import Fin Operations Notations Subsets Projective CRingTactic.
+From Quince.Reals Require Import Axioms Derived Inequalities Abs.
 From Quince.Algebra Require Import Matrix MatrixRing.
 From Quince.LinearAlgebra Require Import Determinant LinearMap.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel MeasurableReal MeasurableConst
@@ -130,7 +130,7 @@ Section GaussianVector.
     rewrite (of_real_mult_nonneg _ _ (Rabs_pos _)). apply ap.
     rewrite Rmult_assoc. apply ap.
     refine (_ @ ap (rind E) (_ : t (vec_shift mu x) = x)); [reflexivity |].
-    apply path_forall. intros i. unfold t, vec_shift. ring_paths.
+    apply path_forall. intros i. unfold t, vec_shift. cring_paths.
   Qed.
 
 End GaussianVector.

@@ -30,8 +30,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
+From Quince.Hierarchy Require Import Operations Notations CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal Measure
   MeasurableReal Integrable IntegralLinear AlmostEverywhere IntegralAE.
@@ -58,7 +58,7 @@ Section NeymanPearsonUnique.
     : (fun x => (np_test c gam x - phi x) * np_gap c x)
       = fun x => np_test c gam x * p1 x + (- (phi x * p1 x)
           + (- c) * (np_test c gam x * p0 x + - (phi x * p0 x))).
-  Proof. apply path_forall. intro x. unfold NeymanPearson.np_gap. ring_paths. Qed.
+  Proof. apply path_forall. intro x. unfold NeymanPearson.np_gap. cring_paths. Qed.
 
   Lemma integrable_np_product (c gam : R) (hg : 0 ≤ gam) (hg1 : gam ≤ 1)
     (phi : X -> R) (tphi : IsTest phi)
@@ -83,7 +83,7 @@ Section NeymanPearsonUnique.
     rewrite np_product_split.
     rewrite integral_plus, integral_plus, integral_opp, integral_scal, integral_plus,
       integral_opp; try exact _.
-    ring_paths.
+    cring_paths.
   Qed.
 
   (** * 2. Uniqueness off the tie set *)
@@ -120,9 +120,9 @@ Section NeymanPearsonUnique.
       assert (d : np_test c gam x - phi x = 0).
       { transitivity (((np_test c gam x - phi x) * np_gap c x) * / np_gap c x).
         - transitivity ((np_test c gam x - phi x) * (np_gap c x * / np_gap c x));
-            [| ring_paths].
-          rewrite (Rinv_l (np_gap c x) ne). ring_paths.
-        - rewrite e. ring_paths. }
+            [| cring_paths].
+          rewrite (Rinv_l (np_gap c x) ne). cring_paths.
+        - rewrite e. cring_paths. }
       linarith.
     Qed.
 

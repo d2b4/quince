@@ -33,8 +33,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations Projective.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Pow.
+From Quince.Hierarchy Require Import Operations Notations Projective CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Pow.
 From Quince.Numbers Require Import Linarith.
 From Quince.Combinatorics Require Import BinomialCoefficient Ramsey.
 From Quince.Analysis Require Import Rpower BetaReal BetaRecurrence.
@@ -57,12 +57,12 @@ Proof.
   induction n as [| n IH]; intros k m e.
   - destruct k as [| k]; [| elim (neq_nat_zero_succ _ e^)].
     destruct m as [| m]; [| elim (neq_nat_zero_succ _ e^)].
-    cbn. rewrite nat_choose_zero_r. cbn [INR]. ring_paths.
+    cbn. rewrite nat_choose_zero_r. cbn [INR]. cring_paths.
   - destruct k as [| k].
     + destruct m as [| m]; [elim (neq_nat_zero_succ _ e) |].
       cbn [binp]. rewrite (IH 0%nat m (path_nat_succ _ _ e)), !nat_choose_zero_r.
       change (pow (1 - p) (S m)) with ((1 - p) * pow (1 - p) m). change (pow p 0) with 1.
-      ring_paths.
+      cring_paths.
     + cbn [binp]. rewrite (nat_choose_succ n k), INR_add, (IH k m (path_nat_succ _ _ e)).
       change (pow p (S k)) with (p * pow p k).
       destruct m as [| m].
@@ -70,11 +70,11 @@ Proof.
         assert (e' : (k + 0)%nat = n) by exact (path_nat_succ _ _ e).
         rewrite nat_add_zero_r in e'. destruct e'.
         rewrite (binp_support p k (S k) (leq_refl _)), (nat_choose_lt k (S k) (leq_refl _)).
-        cbn [INR]. ring_paths.
+        cbn [INR]. cring_paths.
       * assert (e' : (S k + m)%nat = n)
           by exact ((nat_add_succ_r k m)^ @ path_nat_succ _ _ e).
         rewrite (IH (S k) m e'). change (pow p (S k)) with (p * pow p k).
-        change (pow (1 - p) (S m)) with ((1 - p) * pow (1 - p) m). ring_paths.
+        change (pow (1 - p) (S m)) with ((1 - p) * pow (1 - p) m). cring_paths.
 Qed.
 
 (** [k] successes and [m] failures in [k + m] trials. *)
@@ -95,9 +95,9 @@ Lemma beta_integrand_binomial (a b th : R) (k m : nat) (h0 : 0 < th) (h1 : th < 
     = beta_integrand (a + INR k) (b + INR m) th.
 Proof.
   unfold beta_integrand. assert (h1' : 0 < 1 - th) by linarith.
-  assert (e1 : a + INR k - 1 = (a - 1) + INR k) by ring_paths.
-  assert (e2 : b + INR m - 1 = (b - 1) + INR m) by ring_paths.
-  rewrite e1, e2, !Rpower_plus, (Rpower_pow k th h0), (Rpower_pow m (1 - th) h1'). ring_paths.
+  assert (e1 : a + INR k - 1 = (a - 1) + INR k) by cring_paths.
+  assert (e2 : b + INR m - 1 = (b - 1) + INR m) by cring_paths.
+  rewrite e1, e2, !Rpower_plus, (Rpower_pow k th h0), (Rpower_pow m (1 - th) h1'). cring_paths.
 Qed.
 
 Section BetaBinomial.
@@ -145,9 +145,9 @@ Section BetaBinomial.
       transitivity (INR (nat_choose (k + m) k) * / beta a b ha hb
                     * (beta_integrand a b th * (pow th k * pow (1 - th) m))
                     * (beta _ _ ha' hb' * / beta _ _ ha' hb')).
-      + rewrite (Rinv_l _ bn). ring_paths.
-      + ring_paths.
-    - rewrite !(rind_out unit_open th no). ring_paths.
+      + rewrite (Rinv_l _ bn). cring_paths.
+      + cring_paths.
+    - rewrite !(rind_out unit_open th no). cring_paths.
   Qed.
 
   (** Gentle's (4.27): the marginal is the beta-binomial mass. *)
@@ -176,7 +176,7 @@ Section BetaBinomial.
       = (a + INR k) / (a + b + INR (k + m)).
   Proof.
     rewrite posterior_beta_binomial, (beta_dens_mean _ _ ha' hb'), INR_add.
-    apply (ap (fun z => (a + INR k) / z)). ring_paths.
+    apply (ap (fun z => (a + INR k) / z)). cring_paths.
   Qed.
 
 End BetaBinomial.

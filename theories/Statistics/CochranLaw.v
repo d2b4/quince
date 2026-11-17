@@ -35,8 +35,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Fin FinNat Operations Notations Subsets Projective.
-From Quince.Reals Require Import Axioms Derived Order Ring Inequalities.
+From Quince.Hierarchy Require Import Fin FinNat Operations Notations Subsets Projective CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities.
 From Quince.Combinatorics Require Import ListSum FinSubsets FinSubsetEnum.
 From Quince.Algebra Require Import FreeModule Matrix MatrixRing MatrixTranspose PairSums.
 From Quince.LinearAlgebra Require Import DotProduct Symmetric Semidefinite Householder RankNullity.
@@ -88,7 +88,7 @@ Qed.
 Lemma kronecker_fibre {k d : nat} (b : Fin d -> Fin k) (i : Fin k) (g : Fin d -> R) (j : Fin d)
   : kronecker k (b j) i * g j = if cochran_fibre b i j then g j else 0.
 Proof.
-  unfold cochran_fibre, kronecker. destruct (dec_paths (b j) i); ring_paths.
+  unfold cochran_fibre, kronecker. destruct (dec_paths (b j) i); cring_paths.
 Qed.
 
 (** [μᵀAᵢμ = Σ_t ν_{e t}²], [ν = Qᵀμ]. *)

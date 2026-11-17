@@ -43,8 +43,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Subsets Projective.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle.
+From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Subsets Projective CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle.
 From Quince.Numbers Require Import Linarith.
 From Quince.Measure Require Import ExtendedArith SigmaAlgebra MeasurableMap Borel ExtendedReal
   ExtendedSeries ExtendedSup Measure MeasurableReal MeasurableExtended Integral Integrable
@@ -123,7 +123,7 @@ Section Sufficient.
     unfold with_density at 1.
     rewrite (lintegral_with_density mu h h0 (fun x => of_real (g th x * rind U x))).
     unfold with_density. apply (ap (lintegral mu)). apply path_forall. intros x.
-    rewrite (of_real_mult_nonneg _ _ (h0 x)). apply ap. ring_paths.
+    rewrite (of_real_mult_nonneg _ _ (h0 x)). apply ap. cring_paths.
   Qed.
 
 End Sufficient.
@@ -205,7 +205,7 @@ Section Converse.
     pose proof (integral_factor_of_sets (mu th0) G sG sub _
                   (cond_exp_of_diff (mu th0) G sub (rind B) k (sk th0)) f mfG) as zero.
     assert (d : integral (mu th0) (fun x => rind B x * f x - k x * f x) = 0).
-    { refine (_ @ zero). apply ap. apply path_forall. intro x. ring_paths. }
+    { refine (_ @ zero). apply ap. apply path_forall. intro x. cring_paths. }
     rewrite (integral_minus (mu th0) _ _) in d.
     assert (fin : with_density (mu th0) f B <> infty).
     { refine (finite_le _ _ _ (integrable_finite (mu th0) (f := f))).

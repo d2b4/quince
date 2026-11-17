@@ -30,8 +30,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Dist.
+From Quince.Hierarchy Require Import Operations Notations CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle Dist.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences LimitAlgebra LimitOrder.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal Measure
@@ -83,7 +83,7 @@ Section Size.
     pose proof (integrable_size c). pose proof (integrable_tie_mass c).
     assert (e : (fun x => np_test p0 p1 c gam x * p0 x)
       = fun x => rind (np_reject p0 p1 c) x * p0 x + gam * (rind (np_tie p0 p1 c) x * p0 x)).
-    { apply path_forall. intro x. unfold np_test. ring_paths. }
+    { apply path_forall. intro x. unfold np_test. cring_paths. }
     rewrite e, integral_plus, integral_scal; try exact _. reflexivity.
   Qed.
 
@@ -94,7 +94,7 @@ Section Size.
     apply (Rmult_le_compat_r _ _ _ (hp0 x)). apply rind_mono. intros r.
     change (0 < np_gap p0 p1 c' x) in r. change (0 < np_gap p0 p1 c x). unfold np_gap in *.
     assert (q : 0 ≤ (c' - c) * p0 x) by (apply Rmult_le_pos; [linarith | exact (hp0 x)]).
-    assert (e : (c' - c) * p0 x = c' * p0 x - c * p0 x) by ring_paths. rewrite e in q. linarith.
+    assert (e : (c' - c) * p0 x = c' * p0 x - c * p0 x) by cring_paths. rewrite e in q. linarith.
   Qed.
 
   Lemma np_size_small (alpha : R) (ha : 0 < alpha)
@@ -114,15 +114,15 @@ Section Size.
         assert (k : alpha / K * (K / alpha * p0 x) ≤ alpha / K * p1 x).
         { apply (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ hq)). linarith. }
         assert (e : alpha / K * (K / alpha * p0 x) = 1 * p0 x).
-        { field_paths. split; apply Rlt_Req_neq'; assumption. }
+        { cfield_paths. split; apply Rlt_neq; assumption. }
         rewrite e in k. exact k.
-      - rewrite (rind_out _ x r). assert (e : 0 * p0 x = 0) by ring_paths. rewrite e.
+      - rewrite (rind_out _ x r). assert (e : 0 * p0 x = 0) by cring_paths. rewrite e.
         exact (Rmult_le_pos _ _ (Rlt_le_incl _ _ hq) (hp1 x)). }
     rewrite integral_scal in b; try exact _.
     refine (Rle_trans _ _ _ b _).
     assert (k : alpha / K * integral mu p1 ≤ alpha / K * K).
     { apply (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ hq)). unfold K. pose proof Rlt_0_1. linarith. }
-    assert (e : alpha / K * K = alpha) by (field_paths; apply Rlt_Req_neq'; exact hK).
+    assert (e : alpha / K * K = alpha) by (cfield_paths; apply Rlt_neq; exact hK).
     rewrite e in k. exact k.
   Qed.
 
@@ -136,12 +136,12 @@ Section Size.
     - rewrite (rind_in _ x t), (rind_out (np_tie p0 p1 c) x).
       2:{ intro q. change (np_gap p0 p1 c x = 0) in q. change (0 < np_gap p0 p1 c x) in t.
           rewrite q in t. exact (Rlt_irrefl _ t). }
-      ring_paths.
+      cring_paths.
     - rewrite (rind_out _ x t), (rind_in (np_tie p0 p1 c) x).
       2:{ change (np_gap p0 p1 c x = 0).
           destruct (Rle_lt_dec (np_gap p0 p1 c x) 0) as [l | l];
             [exact (Rle_antisym _ _ l g) | elim (t l)]. }
-      ring_paths.
+      cring_paths.
   Qed.
 
   (** [p₀] dominates the integrands of [np_size]. *)
@@ -165,19 +165,19 @@ Section Size.
       rewrite (rind_out (np_reject p0 p1 c) x (fun t => Rlt_not_le _ _ t r)).
       refine (ap (fun w => w * p0 x) (rind_out _ x _)). intros t.
       change (0 < np_gap p0 p1 (c + / INR (S n)) x) in t. unfold np_gap in r, t.
-      assert (e : (c + / INR (S n)) * p0 x = c * p0 x + / INR (S n) * p0 x) by ring_paths.
+      assert (e : (c + / INR (S n)) * p0 x = c * p0 x + / INR (S n) * p0 x) by cring_paths.
       rewrite e in t. linarith.
     - (* Rejected at [c], so eventually at [c + 1 / (n + 1)]. *)
       pose proof (CV_minus _ _ _ _ (Un_cv_const (np_gap p0 p1 c x))
                     (CV_scal (p0 x) _ _ Un_cv_inv_INR)) as k.
-      assert (e : np_gap p0 p1 c x - p0 x * 0 = np_gap p0 p1 c x) by ring_paths. rewrite e in k.
+      assert (e : np_gap p0 p1 c x - p0 x * 0 = np_gap p0 p1 c x) by cring_paths. rewrite e in k.
       pose proof (cv_eventually_pos _ _ k r) as k'. strip_truncations. destruct k' as [N k'].
       apply cv_eventually, tr. exists N. intros n hn.
       rewrite (rind_in (np_reject p0 p1 c) x r).
       refine (ap (fun w => w * p0 x) (rind_in _ x _)).
       change (0 < np_gap p0 p1 (c + / INR (S n)) x).
       assert (e' : np_gap p0 p1 (c + / INR (S n)) x = np_gap p0 p1 c x - p0 x * / INR (S n)).
-      { unfold np_gap. ring_paths. }
+      { unfold np_gap. cring_paths. }
       rewrite e'. exact (k' n hn).
   Qed.
 
@@ -193,10 +193,10 @@ Section Size.
     intros x.
     assert (gn : forall n : nat, np_gap p0 p1 (c - c * / INR (S (S n))) x
                  = np_gap p0 p1 c x + c * p0 x * / INR (S (S n))).
-    { intros n. unfold np_gap. ring_paths. }
+    { intros n. unfold np_gap. cring_paths. }
     destruct (Rle_lt_dec (p0 x) 0) as [z | z].
     - assert (e0 : p0 x = 0) by exact (Rle_antisym _ _ z (hp0 x)).
-      apply cv_eventually, tr. exists 0%nat. intros n _. rewrite e0. ring_paths.
+      apply cv_eventually, tr. exists 0%nat. intros n _. rewrite e0. cring_paths.
     - destruct (Rle_lt_dec 0 (np_gap p0 p1 c x)) as [r | r].
       + (* [p₁ ≥ c p₀] and [p₀ > 0]: rejected at every [c' < c]. *)
         apply cv_eventually, tr. exists 0%nat. intros n _.
@@ -205,11 +205,11 @@ Section Size.
             pose proof (Rmult_lt_0_compat _ _ (Rmult_lt_0_compat _ _ hc z)
                           (Rinv_pos _ (INR_S_pos (S n)))).
             linarith. }
-        refine (_ @ ap (fun w => w * p0 x) (np_cover c x r)^ @ _); ring_paths.
+        refine (_ @ ap (fun w => w * p0 x) (np_cover c x r)^ @ _); cring_paths.
       + (* [p₁ < c p₀]: eventually not rejected. *)
         pose proof (CV_opp _ _ (CV_plus _ _ _ _ (Un_cv_const (np_gap p0 p1 c x))
                       (CV_scal (c * p0 x) _ _ (Un_cv_shift_S _ _ Un_cv_inv_INR)))) as k.
-        assert (e : - (np_gap p0 p1 c x + c * p0 x * 0) = - np_gap p0 p1 c x) by ring_paths.
+        assert (e : - (np_gap p0 p1 c x + c * p0 x * 0) = - np_gap p0 p1 c x) by cring_paths.
         rewrite e in k. assert (r' : 0 < - np_gap p0 p1 c x) by linarith.
         pose proof (cv_eventually_pos _ _ k r') as k'. strip_truncations. destruct k' as [N k'].
         apply cv_eventually, tr. exists N. intros n hn.
@@ -219,7 +219,7 @@ Section Size.
         rewrite (rind_out (np_reject p0 p1 _) x).
         2:{ intro t. change (0 < np_gap p0 p1 (c - c * / INR (S (S n))) x) in t. rewrite gn in t.
             pose proof (k' n hn). linarith. }
-        ring_paths.
+        cring_paths.
   Qed.
 
 End Size.

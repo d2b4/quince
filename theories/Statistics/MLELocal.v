@@ -27,8 +27,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations Subsets RangeSum OrderedSquares.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Dist.
+From Quince.Hierarchy Require Import Operations Notations Subsets RangeSum OrderedSquares CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle Dist.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Derivatives TaylorLocal AbsoluteSeries.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel MeasurableReal MeasurableInverse.
@@ -49,15 +49,15 @@ Lemma mle_factor_mult `{ExcludedMiddle} (s0 d dl c : R) (hc : c <> 0) (h0 : dl =
   : c * dl * mle_factor s0 d dl c = s0 * / c.
 Proof.
   unfold mle_factor. destruct (dec (dl = 0)) as [z | z].
-  - rewrite (h0 z), z. ring_paths.
+  - rewrite (h0 z), z. cring_paths.
   - assert (cc : c * c <> 0) by (intro e; exact (hc (square_zero c e))).
     assert (e1 : dl * (- d + (s0 + dl * d) * / dl) = s0 + (dl / dl - 1) * (s0 + dl * d))
-      by ring_paths.
+      by cring_paths.
     assert (e2 : c * dl * ((- d + (s0 + dl * d) * / dl) * / (c * c))
-                 = (dl * (- d + (s0 + dl * d) * / dl)) * (c * / (c * c))) by ring_paths.
-    assert (e3 : c * / (c * c) = (c / c) * (c * / (c * c))) by (rewrite (Rinv_l c hc); ring_paths).
-    assert (e4 : (c / c) * (c * / (c * c)) = / c * ((c * c) / (c * c))) by ring_paths.
-    rewrite e2, e1, (Rinv_l dl z), e3, e4, (Rinv_l _ cc). ring_paths.
+                 = (dl * (- d + (s0 + dl * d) * / dl)) * (c * / (c * c))) by cring_paths.
+    assert (e3 : c * / (c * c) = (c / c) * (c * / (c * c))) by (rewrite (Rinv_l c hc); cring_paths).
+    assert (e4 : (c / c) * (c * / (c * c)) = / c * ((c * c) / (c * c))) by cring_paths.
+    rewrite e2, e1, (Rinv_l dl z), e3, e4, (Rinv_l _ cc). cring_paths.
 Qed.
 
 Lemma mle_factor_dist `{ExcludedMiddle} (s0 d dl c r : R) (hr : 0 ≤ r)
@@ -67,8 +67,8 @@ Proof.
   set (q := (s0 + dl * d) * / dl).
   assert (hq : Rabs q ≤ Rabs dl * r).
   { unfold q. destruct (dec (dl = 0)) as [z | z].
-    - rewrite z, Rinv_0. assert (e : (s0 + 0 * d) * 0 = 0) by ring_paths. rewrite e, Rabs_R0.
-      assert (e2 : 0 * r = 0) by ring_paths. rewrite e2. exact (Rle_refl 0).
+    - rewrite z, Rinv_0. assert (e : (s0 + 0 * d) * 0 = 0) by cring_paths. rewrite e, Rabs_R0.
+      assert (e2 : 0 * r = 0) by cring_paths. rewrite e2. exact (Rle_refl 0).
     - rewrite Rabs_mult, (Rabs_inv _ z).
       assert (pz : 0 < Rabs dl) by exact (Rabs_pos_lt _ z).
       assert (sq : dl * dl * r = Rabs dl * Rabs dl * r).
@@ -77,19 +77,19 @@ Proof.
       assert (az : Rabs dl <> 0) by (intro e; rewrite e in pz; exact (Rlt_irrefl 0 pz)).
       assert (e : Rabs dl * r = (Rabs dl * Rabs dl * r) * / Rabs dl).
       { assert (e1 : Rabs dl * Rabs dl * r * / Rabs dl = (Rabs dl / Rabs dl) * (Rabs dl * r))
-          by ring_paths.
-        rewrite e1, (Rinv_l _ az). ring_paths. }
+          by cring_paths.
+        rewrite e1, (Rinv_l _ az). cring_paths. }
       rewrite e. exact (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ (Rinv_pos _ pz)) ht). }
   assert (ic : 0 ≤ / (c * c)).
   { destruct (dec (c * c = 0)) as [z | z].
     - rewrite z, Rinv_0. exact (Rle_refl 0).
-    - apply Rlt_le_incl, Rinv_pos. apply Rsqr_pos. intro e. apply z. rewrite e. ring_paths. }
+    - apply Rlt_le_incl, Rinv_pos. apply Rsqr_pos. intro e. apply z. rewrite e. cring_paths. }
   assert (e : mle_factor s0 d dl c - 1 = (- d * / (c * c) - 1) + q * / (c * c))
-    by (unfold mle_factor, q; ring_paths).
+    by (unfold mle_factor, q; cring_paths).
   unfold Rdist. rewrite e.
   refine (Rle_trans _ _ _ (Rabs_triang _ _) _).
   apply Rplus_le_compat_l. rewrite Rabs_mult, (Rabs_pos_eq _ ic).
-  assert (e3 : Rabs dl * (r * / (c * c)) = Rabs dl * r * / (c * c)) by ring_paths. rewrite e3.
+  assert (e3 : Rabs dl * (r * / (c * c)) = Rabs dl * r * / (c * c)) by cring_paths. rewrite e3.
   exact (Rmult_le_compat_r _ _ _ ic hq).
 Qed.
 
@@ -162,4 +162,4 @@ End ScoreTaylor.
 
 (** At [Δ = 0] the factor is [- d / c²]. *)
 Example mle_factor_zero (s0 d c : R) : mle_factor s0 d 0 c = - d * / (c * c).
-Proof. unfold mle_factor. rewrite Rinv_0. ring_paths. Qed.
+Proof. unfold mle_factor. rewrite Rinv_0. cring_paths. Qed.

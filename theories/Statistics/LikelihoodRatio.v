@@ -26,8 +26,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations Subsets RangeSum.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Dist MinMax
+From Quince.Hierarchy Require Import Operations Notations Subsets RangeSum CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Dist MinMax
   Archimedean.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Exp Ln Sequences ProductDivergent.
@@ -99,11 +99,11 @@ Section LikelihoodRatio.
     pose proof (INR_S_pos n) as ip.
     assert (inz : INR (S n) <> 0) by (intro e; rewrite e in ip; exact (Rlt_irrefl _ ip)).
     assert (es : s / INR (S n) * INR (S n) = s).
-    { transitivity (s * (INR (S n) * / INR (S n))); [ring_paths |].
-      rewrite (Rinv_l _ inz). ring_paths. }
+    { transitivity (s * (INR (S n) * / INR (S n))); [cring_paths |].
+      rewrite (Rinv_l _ inz). cring_paths. }
     pose proof (Rmult_lt_compat_r _ _ _ ip u) as u2. rewrite es in u2.
     assert (mh : m + h = - h) by (pose proof (Rhalf_sum (- m)); unfold h; linarith).
-    assert (e4 : (m + h) * INR (S n) = - (h * INR (S n))) by (rewrite mh; ring_paths).
+    assert (e4 : (m + h) * INR (S n) = - (h * INR (S n))) by (rewrite mh; cring_paths).
     rewrite e4 in u2.
     assert (ls : llr_sum th n w ≤ s).
     { unfold llr_sum, s. apply sum_range_le. intros i _. exact (Rmax_r _ _). }
@@ -112,7 +112,7 @@ Section LikelihoodRatio.
     pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ hh) iM) as k1.
     pose proof (Rmult_lt_compat_l _ _ _ hh h2) as k2.
     assert (e3 : h * (/ eps / h) = / eps).
-    { transitivity ((h * / h) * / eps); [ring_paths |]. rewrite (Rinv_l _ hn0). ring_paths. }
+    { transitivity ((h * / h) * / eps); [cring_paths |]. rewrite (Rinv_l _ hn0). cring_paths. }
     rewrite e3 in k2.
     assert (key : / eps < - llr_sum th n w) by linarith.
     pose proof (exp_opp_small _ _ pe key) as k. rewrite Ropp_involutive in k.

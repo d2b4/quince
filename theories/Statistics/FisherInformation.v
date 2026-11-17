@@ -35,8 +35,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations Projective.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle.
+From Quince.Hierarchy Require Import Operations Notations Projective CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle.
 From Quince.Analysis Require Import Derivatives.
 From Quince.Numbers Require Import Linarith.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal Measure
@@ -53,24 +53,24 @@ Lemma quadratic_cauchy_schwarz (A B C : R) (hB : 0 ≤ B)
 Proof.
   destruct (Rle_lt_dec B 0) as [b | b].
   - assert (e : B = 0) by exact (Rle_antisym _ _ b hB). rewrite e.
-    assert (z : A * 0 = 0) by ring_paths. rewrite z.
+    assert (z : A * 0 = 0) by cring_paths. rewrite z.
     destruct (Rle_lt_dec (C * C) 0) as [c | c]; [exact c |].
     assert (cn : C <> 0).
-    { intro q. rewrite q in c. assert (z' : (0 : R) * 0 = 0) by ring_paths. rewrite z' in c.
+    { intro q. rewrite q in c. assert (z' : (0 : R) * 0 = 0) by cring_paths. rewrite z' in c.
       exact (Rlt_irrefl _ c). }
     pose proof (h ((A + 1) / (2 * C))) as k. rewrite e in k.
     assert (q : A - 2 * ((A + 1) / (2 * C)) * C + (A + 1) / (2 * C) * ((A + 1) / (2 * C)) * 0
                 = - 1).
-    { field_paths. split; [exact (neq_not_Req _ _ cn) | apply Rlt_Req_neq'; exact Rlt_0_2]. }
+    { cfield_paths. split; [apply Rlt_neq; exact Rlt_0_2 | exact cn]. }
     rewrite q in k. pose proof Rlt_0_1. linarith.
   - pose proof (h (C / B)) as k.
     assert (q : A - 2 * (C / B) * C + C / B * (C / B) * B = (A * B - C * C) / B).
-    { field_paths. exact (Rlt_Req_neq' _ b). }
+    { cfield_paths. exact (Rlt_neq _ b). }
     rewrite q in k.
     pose proof (Rmult_le_compat_r B _ _ (Rlt_le_incl _ _ b) k) as k'.
     assert (q' : (A * B - C * C) / B * B = A * B - C * C).
-    { field_paths. exact (Rlt_Req_neq' _ b). }
-    assert (z : 0 * B = 0) by ring_paths.
+    { cfield_paths. exact (Rlt_neq _ b). }
+    assert (z : 0 * B = 0) by cring_paths.
     rewrite q', z in k'. linarith.
 Qed.
 
@@ -124,7 +124,7 @@ Section Fisher.
       assert (d : u x * u x * w x + v x * v x * w x - Rabs (u x) * Rabs (v x) * w x
                   = ((Rabs (u x) - Rabs (v x)) * (Rabs (u x) - Rabs (v x))) * w x
                     + Rabs (u x) * Rabs (v x) * w x).
-      { rewrite <- s, <- t. ring_paths. }
+      { rewrite <- s, <- t. cring_paths. }
       pose proof (Rmult_le_pos _ _ q (hw x)). linarith.
     Qed.
 
@@ -143,7 +143,7 @@ Section Fisher.
       assert (ef : (fun x => (u x - l * v x) * (u x - l * v x) * w x)
                    = (fun x => u x * u x * w x + ((- (2 * l)) * (u x * v x * w x)
                                                   + (l * l) * (v x * v x * w x)))).
-      { apply path_forall. intro x. ring_paths. }
+      { apply path_forall. intro x. cring_paths. }
       rewrite ef.
       rewrite (integral_plus mu (fun x => u x * u x * w x)
                  (fun x => - (2 * l) * (u x * v x * w x) + l * l * (v x * v x * w x))).
@@ -151,7 +151,7 @@ Section Fisher.
                  (fun x => l * l * (v x * v x * w x))).
       rewrite (integral_scal mu (- (2 * l)) (fun x => u x * v x * w x)),
         (integral_scal mu (l * l) (fun x => v x * v x * w x)).
-      ring_paths.
+      cring_paths.
     Qed.
 
   End CauchySchwarz.
@@ -161,7 +161,7 @@ Section Fisher.
   Context `{HasTrChoice 0 nat} (p p' : R -> X -> R) `{!IsRegularModel p p'}.
 
   Lemma score_times (th : R) (x : X) : score p p' th x * p th x = p' th x.
-  Proof. unfold score. field_paths. exact (Rlt_Req_neq' _ (regular_pos th x)). Qed.
+  Proof. unfold score. cfield_paths. exact (Rlt_neq _ (regular_pos th x)). Qed.
 
   (** [∫ p' θ = 0], differentiating [∫ p s = 1]. *)
   Lemma integral_derivative_zero (th : R) (g : X -> R) `{!IsIntegrable mu g} (delta : R)
@@ -202,11 +202,11 @@ Section Fisher.
     set (m := model_expect p th T). unfold model_expect.
     assert (ef : (fun x => (T x - m) * score p p' th x * p th x)
                  = (fun x => T x * p' th x + (- m) * p' th x)).
-    { apply path_forall. intro x. unfold score. field_paths.
-      exact (Rlt_Req_neq' _ (regular_pos th x)). }
+    { apply path_forall. intro x. unfold score. cfield_paths.
+      exact (Rlt_neq _ (regular_pos th x)). }
     rewrite ef, (integral_plus mu (fun x => T x * p' th x) (fun x => - m * p' th x)),
       (integral_scal mu (- m) (p' th)), z.
-    ring_paths.
+    cring_paths.
   Qed.
 
   (** * 4. The Cramér–Rao bound *)
@@ -232,7 +232,7 @@ Section Fisher.
     assert (mc : IsMeasurableMap (fun x => (T x - m) * score p p' th x * p th x)).
     { refine (transport IsMeasurableMap
                 (path_forall (fun x => (T x - m) * p' th x) _ (fun x => _)) _).
-      unfold score. field_paths. exact (Rlt_Req_neq' _ (regular_pos th x)). }
+      unfold score. cfield_paths. exact (Rlt_neq _ (regular_pos th x)). }
     assert (iu : IsIntegrable mu (fun x => (T x - m) * (T x - m) * p th x)).
     { refine (integrable_dominated mu _ (fun x => 2 * (T x * T x * p th x) + (2 * (m * m)) * p th x)
                 _).
@@ -240,7 +240,7 @@ Section Fisher.
       pose proof (Rmult_le_pos _ _ (Rle_0_sqr (T x + m)) (hw x)) as b.
       rewrite (Rabs_pos_eq _ a). refine (Rle_trans _ _ _ _ (Rle_abs _)).
       assert (d : 2 * (T x * T x * p th x) + 2 * (m * m) * p th x - (T x - m) * (T x - m) * p th x
-                  = (T x + m) * (T x + m) * p th x) by ring_paths.
+                  = (T x + m) * (T x + m) * p th x) by cring_paths.
       linarith. }
     exact (weighted_cauchy_schwarz (fun x => T x - m) (score p p' th) (p th) hw).
   Qed.

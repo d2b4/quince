@@ -44,8 +44,8 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Subsets RangeSum
-  Projective.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs MinMax.
+  Projective CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs MinMax.
 From Quince.Numbers Require Import Linarith.
 From Quince.Measure Require Import ExtendedArith SigmaAlgebra MeasurableMap Borel ExtendedReal
   ExtendedSeries Measure MeasurableReal MeasurableExtended AlmostEverywhere Integral Integrable
@@ -92,7 +92,7 @@ Section Clamp.
       pose proof (integrable_mult_rind mu (rind B) A (sub A gA)).
       assert (e : integral mu (fun x => (1 - k x) * rind A x)
                   = integral mu (rind A) - integral mu (fun x => k x * rind A x)).
-      { rewrite <- (integral_minus mu _ _). apply ap. apply path_forall. intros x. ring_paths. }
+      { rewrite <- (integral_minus mu _ _). apply ap. apply path_forall. intros x. cring_paths. }
       rewrite e, <- (ek A gA).
       assert (le : integral mu (fun x => rind B x * rind A x) ≤ integral mu (rind A)).
       { refine (integral_mono mu _ _ (fun x => _)).
@@ -287,7 +287,7 @@ Section Converse.
     { intros U mU z. unfold hs_measure, measure_sum. refine (_ @ esum_zero). apply ap.
       apply path_forall. intros i. rewrite (hs_term_eq mu hfin ths i U mU), (dom (ths i) U mU z),
         to_real_zero.
-      refine (ap of_real _ @ of_real_zero). ring_paths. }
+      refine (ap of_real _ @ of_real_zero). cring_paths. }
     pose proof (radon_nikodym nu (hs_measure mu ths) em (hs_measure_finite mu hfin ths ⊤) ac) as r.
     strip_truncations. destruct r as [h [[mh h0] eh]].
     apply tr. exists h. refine (mh, h0, fun th => _).
@@ -300,7 +300,7 @@ Section Converse.
     rewrite (lintegral_agree _ _ eh (fun x => of_real (f x * rind B x))),
       (lintegral_with_density nu h h0 (fun x => of_real (f x * rind B x))).
     unfold with_density. apply (ap (lintegral nu)). apply path_forall. intros x.
-    rewrite (of_real_mult_nonneg _ _ (h0 x)). apply ap. ring_paths.
+    rewrite (of_real_mult_nonneg _ _ (h0 x)). apply ap. cring_paths.
   Qed.
 
 End Converse.

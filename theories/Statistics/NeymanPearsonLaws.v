@@ -30,8 +30,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations HPropLattice Subsets Projective.
-From Quince.Reals Require Import Axioms Derived Ring.
+From Quince.Hierarchy Require Import Operations Notations HPropLattice Subsets Projective CRingTactic.
+From Quince.Reals Require Import Axioms Derived .
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal ExtendedSeries
   ExtendedArith Measure Integrable AlmostEverywhere SigmaFinite WithDensity MeasureAgree MeasurePlus
   RadonNikodym.
@@ -116,7 +116,7 @@ Section NeymanPearsonLaws.
       destruct hp as [[m n] e].
       pose proof (integrable_agree _ _ e (fun _ => 1)) as i.
       pose proof (integrable_of_with_density np_dominating p n (fun _ => 1)) as j.
-      assert (q : (fun x => 1 * p x) = p) by (apply path_forall; intro x; ring_paths).
+      assert (q : (fun x => 1 * p x) = p) by (apply path_forall; intro x; cring_paths).
       rewrite q in j. exact j.
     Qed.
 

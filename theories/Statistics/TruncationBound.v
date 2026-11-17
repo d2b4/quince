@@ -40,8 +40,8 @@
 
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle.
+From Quince.Hierarchy Require Import Operations Notations CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Continuity Complex TrigSeries TrigBounds DarbouxSums Integral
   RiemannSum.
@@ -70,8 +70,8 @@ Section Truncation.
     set (h := 2 * u / N).
     assert (h0 : 0 ≤ h)
       by exact (Rlt_le_incl _ _ (Rdiv_pos _ _ (Rmult_lt_0_compat _ _ Rlt_0_2 hu) N0)).
-    assert (Nh : N * h = 2 * u) by (unfold h; field_paths; exact (Rlt_Req_neq' _ N0)).
-    assert (pb : u = - u + N * h) by (rewrite Nh; ring_paths).
+    assert (Nh : N * h = 2 * u) by (unfold h; cfield_paths; exact (Rlt_neq _ N0)).
+    assert (pb : u = - u + N * h) by (rewrite Nh; cring_paths).
     set (A := level_gt (fun x : R => Rabs x) (2 / u)).
     set (B := level_gt (fun x : R => Rabs x) M).
     set (e := h * M + 2 * Q B).
@@ -115,12 +115,12 @@ Section Truncation.
         pose proof (one_minus_cos_upper u x _ hu a up) as k.
         rewrite riemann_sum_one_minus in k. fold N r in k. rewrite Nh in k.
         assert (q : 2 * u - r + 2 * u * (h * M + 2 * rind B x)
-                    = (2 * u + 2 * u * (h * M)) + (- r + (2 * u * 2) * rind B x)) by ring_paths.
-        rewrite q in k. assert (q1 : u * 1 = u) by ring_paths. rewrite q1. exact k.
+                    = (2 * u + 2 * u * (h * M)) + (- r + (2 * u * 2) * rind B x)) by cring_paths.
+        rewrite q in k. assert (q1 : u * 1 = u) by cring_paths. rewrite q1. exact k.
       - rewrite (rind_out A x na).
         pose proof (Rmult_le_pos _ _ (Rlt_le_incl _ _ hu) hM0).
         pose proof (Rmult_le_pos _ _ (Rlt_le_incl _ _ (Rmult_lt_0_compat _ _ hu Rlt_0_2)) rB).
-        assert (q1 : u * 0 = 0) by ring_paths. rewrite q1. linarith. }
+        assert (q1 : u * 0 = 0) by cring_paths. rewrite q1. linarith. }
     (* Take expectations. *)
     pose proof (measurable_abs_gt idmap _ (2 / u) : is_measurable A) as mA.
     pose proof (measurable_abs_gt idmap _ M : is_measurable B) as mB.
@@ -148,7 +148,7 @@ Section Truncation.
     rewrite (expectation_opp Q), (expectation_riemann_cos Q),
       (expectation_scal Q (2 * u * 2) (rind B)), (expectation_rind Q B mB) in m.
     assert (q : 4 * u * e = 2 * u * e + (2 * u * (h * M) + 2 * u * 2 * Q B))
-      by (unfold e; ring_paths).
+      by (unfold e; cring_paths).
     rewrite q. linarith.
   Qed.
 
@@ -173,19 +173,19 @@ Section Truncation.
       assert (pd : p < d).
       { refine (Rmult_lt_reg_l _ _ _ N0 _).
         assert (q1 : N * p = 2 * u * M / d * d)
-          by (unfold p; field_paths; repeat split;
-              first [exact (Rlt_Req_neq' _ N0) | exact (Rlt_Req_neq' _ d0)]).
+          by (unfold p; cfield_paths; repeat split;
+              first [exact (Rlt_neq _ N0) | exact (Rlt_neq _ d0)]).
         rewrite q1. refine (Rlt_le_trans _ _ _ (Rmult_lt_compat_r _ _ _ d0 hN) _).
-        right. ring_paths. }
+        right. cring_paths. }
       assert (q2 : 12 * u * d = eps).
-      { unfold d. generalize (12 * u) u12. intros w w0. field_paths. exact (Rlt_Req_neq' _ w0). }
+      { unfold d. generalize (12 * u) u12. intros w w0. cfield_paths. exact (Rlt_neq _ w0). }
       assert (four : (0 : R) < 4 * u) by (pose proof Rlt_0_1; linarith).
       assert (s3 : p + 2 * Q (level_gt (fun x : R => Rabs x) M) < 3 * d) by linarith.
       pose proof (Rmult_lt_compat_l _ _ _ four s3) as m.
-      assert (q3 : 4 * u * (3 * d) = 12 * u * d) by ring_paths. rewrite q3, q2 in m.
+      assert (q3 : 4 * u * (3 * d) = 12 * u * d) by cring_paths. rewrite q3, q2 in m.
       linarith. }
     pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ (Rinv_pos _ hu)) k) as m.
-    assert (q : / u * (u * Q A) = Q A) by (field_paths; exact (Rlt_Req_neq' _ hu)).
+    assert (q : / u * (u * Q A) = Q A) by (cfield_paths; exact (Rlt_neq _ hu)).
     rewrite q in m. exact m.
   Qed.
 

@@ -25,8 +25,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Subsets.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Archimedean.
+From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Subsets CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle Archimedean.
 From Quince.Numbers Require Import Linarith.
 From Quince.Measure Require Import ExtendedArith SigmaAlgebra MeasurableMap Borel ExtendedReal
   ExtendedSeries ExtendedSup Measure MeasurableReal MeasurableExtended Integral Integrable
@@ -92,11 +92,11 @@ Section Density.
   Lemma sgn_abs (x : X) : k x * sgn x = Rabs (k x).
   Proof.
     unfold sgn. destruct (LEM (preimage k (ray_le 0) x) _) as [a | n].
-    - rewrite (rind_in _ x a), (Rabs_left1 _ a). ring_paths.
+    - rewrite (rind_in _ x a), (Rabs_left1 _ a). cring_paths.
     - rewrite (rind_out _ x n). assert (p : 0 ≤ k x).
       { destruct (Rle_lt_dec (k x) 0) as [l | l];
           [exact (Empty_rec (n l)) | exact (Rlt_le_incl _ _ l)]. }
-      rewrite (Rabs_pos_eq _ p). ring_paths.
+      rewrite (Rabs_pos_eq _ p). cring_paths.
   Qed.
 
   Lemma sgn_bound (x : X) : Rabs (sgn x) ≤ 1.
@@ -131,8 +131,8 @@ Section Density.
     assert (e : integral nu (fun x => Rabs (k x) * t x) = integral nu (fun x => T0 x * w x)).
     { refine (ap (integral nu) (path_forall _ (fun x => T0 x * w x - (T0 x - k x) * w x)
                 (fun x => _)) @ _).
-      - unfold w. rewrite <- (sgn_abs x). ring_paths.
-      - rewrite (integral_minus nu _ _), zero. ring_paths. }
+      - unfold w. rewrite <- (sgn_abs x). cring_paths.
+      - rewrite (integral_minus nu _ _), zero. cring_paths. }
     rewrite e. refine (integral_mono nu _ _ (fun x => _)).
     refine (Rle_trans _ _ _ (Rle_abs _) _). unfold w, t, trunc.
     rewrite !Rabs_mult, (Rabs_pos_eq (rind _ x) (rind_nonneg _ x)).
@@ -169,7 +169,7 @@ Section Density.
     { intro x. rewrite Rabs_mult, (Rabs_pos_eq _ (g0 x)). apply (antisymmetry (≤)).
       - pose proof (archimedes (Rabs (g x))) as a. strip_truncations. destruct a as [N hN].
         assert (e : Rabs (k x) * g x = Rabs (k x) * trunc g N x).
-        { unfold trunc. rewrite (rind_in _ x (Rlt_le_incl _ _ hN)). ring_paths. }
+        { unfold trunc. rewrite (rind_in _ x (Rlt_le_incl _ _ hN)). cring_paths. }
         rewrite e. exact (le_sup_seq (fun n => u n x) N).
       - apply sup_seq_le. intro n. apply of_real_le.
         exact (Rmult_le_compat_l _ _ _ (Rabs_pos _) (tle n x)). }
@@ -206,7 +206,7 @@ Section Density.
       rewrite Rmult_1_r in q. exact q. }
     pose proof (dom T0 _ _). pose proof (dom k _ _).
     assert (d : integral nu (fun x => T0 x * rind A x * g x - k x * rind A x * g x) = 0).
-    { refine (_ @ zero). apply ap. apply path_forall. intro x. ring_paths. }
+    { refine (_ @ zero). apply ap. apply path_forall. intro x. cring_paths. }
     rewrite (integral_minus nu _ _) in d. linarith.
   Qed.
 

@@ -22,8 +22,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations HPropLattice Subsets Projective.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Archimedean.
+From Quince.Hierarchy Require Import Operations Notations HPropLattice Subsets Projective CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Archimedean.
 From Quince.Analysis Require Import Exp Ln Rpower GammaReal.
 From Quince.Measure Require Import SigmaAlgebra Borel ExtendedReal ExtendedSeries LebesgueBorel
   Integrable.
@@ -60,7 +60,7 @@ Section ChiSquared.
   Proof.
     unfold chi2_dens.
     rewrite (gamma_dens_formula _ _ hk inv_two_pos x hx), (Rpower_inv_base 2 _ Rlt_0_2).
-    assert (e : / 2 * x = x / 2) by ring_paths. rewrite e. ring_paths.
+    assert (e : / 2 * x = x / 2) by cring_paths. rewrite e. cring_paths.
   Qed.
 
   Theorem chi2_total (k : nat) (hk : 0 < INR k / 2) : integral lebesgue (chi2_dens k hk) = 1.
@@ -74,10 +74,10 @@ Section ChiSquared.
     : integral lebesgue (fun x => x * chi2_dens k hk x) = INR k.
   Proof.
     unfold chi2_dens. rewrite (gamma_dens_mean _ _ hk inv_two_pos).
-    transitivity (INR k * / 2 * / / 2); [ring_paths |].
+    transitivity (INR k * / 2 * / / 2); [cring_paths |].
     rewrite (Rinv_involutive_pos 2 Rlt_0_2).
-    transitivity (INR k * (2 * / 2)); [ring_paths |].
-    rewrite (Rinv_l 2 (Rlt_neq 2 Rlt_0_2)). ring_paths.
+    transitivity (INR k * (2 * / 2)); [cring_paths |].
+    rewrite (Rinv_l 2 (Rlt_neq 2 Rlt_0_2)). cring_paths.
   Qed.
 
 End ChiSquared.

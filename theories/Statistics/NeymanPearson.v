@@ -33,8 +33,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle.
+From Quince.Hierarchy Require Import Operations Notations CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle.
 From Quince.Numbers Require Import Linarith.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal Measure
   MeasurableReal Integrable IntegralLinear IndicatorReal SimpleStandard.
@@ -103,10 +103,10 @@ Section NeymanPearson.
     - rewrite (rind_out (np_reject c) x (fun t => Rlt_not_le _ _ t r)).
       destruct (LEM (np_tie c x) _) as [t | t].
       + change (np_gap c x = 0) in t. rewrite t.
-        assert (e : forall w : R, w * 0 = 0) by (intro; ring_paths). rewrite e.
+        assert (e : forall w : R, w * 0 = 0) by (intro; cring_paths). rewrite e.
         exact (Rle_refl 0).
       + rewrite (rind_out _ x t).
-        assert (e : (0 + gam * 0 - phi x) * np_gap c x = phi x * (- np_gap c x)) by ring_paths.
+        assert (e : (0 + gam * 0 - phi x) * np_gap c x = phi x * (- np_gap c x)) by cring_paths.
         rewrite e. apply Rmult_le_pos; linarith.
     - rewrite (rind_in (np_reject c) x r),
         (rind_out (np_tie c) x (fun t => Rlt_irrefl _ (transport (fun w => 0 < w) t r))).
@@ -138,7 +138,7 @@ Section NeymanPearson.
     assert (e : (fun x => (np_test c gam x - phi x) * np_gap c x)
       = fun x => np_test c gam x * p1 x + (- (phi x * p1 x)
           + (- c) * (np_test c gam x * p0 x + - (phi x * p0 x)))).
-    { apply path_forall. intro x. unfold np_gap. ring_paths. }
+    { apply path_forall. intro x. unfold np_gap. cring_paths. }
     rewrite e in k. clear e.
     rewrite integral_plus, integral_plus, integral_opp, integral_scal, integral_plus,
       integral_opp in k; try exact _.

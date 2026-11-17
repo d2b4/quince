@@ -25,8 +25,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle.
+From Quince.Hierarchy Require Import Operations Notations CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Continuity Complex TrigSeries TrigDerivative TrigIdentities
   TrigBounds Derivatives ChainRule DarbouxSums FTC RiemannSum.
@@ -94,10 +94,10 @@ Section CharFnRiemann.
       assert (xM : Rabs x ≤ M).
       { destruct (Rle_lt_dec (Rabs x) M) as [l | l]; [exact l | destruct (n l)]. }
       refine (Rle_trans _ _ _ (cos_lipschitz _ _) _).
-      assert (e : s * x - t * x = (s - t) * x) by ring_paths. rewrite e, Rabs_mult.
+      assert (e : s * x - t * x = (s - t) * x) by cring_paths. rewrite e, Rabs_mult.
       pose proof (Rmult_le_compat_r _ _ _ (Rabs_pos x) hst).
       pose proof (Rmult_le_compat_l _ _ _ (Rle_trans _ _ _ p0 hst) xM).
-      assert (z2 : (2 : R) * 0 = 0) by ring_paths. rewrite z2. linarith.
+      assert (z2 : (2 : R) * 0 = 0) by cring_paths. rewrite z2. linarith.
   Qed.
 
   Lemma re_char_fn_dist (M h s t : R) (M0 : 0 ≤ M) (hst : Rabs (s - t) ≤ h)
@@ -146,24 +146,24 @@ Section CharFnRiemann.
                     (derivable_pt_lim_scal (/ x) _ t _
                        (derivable_pt_lim_comp (fun y => y * x) sin t _ _ (hlin t)
                           (derivable_pt_lim_sin _)))) as k.
-      refine (transport (derivable_pt_lim _ t) _ k). field_paths. exact (neq_not_Req _ _ x0). }
+      refine (transport (derivable_pt_lim _ t) _ k). cfield_paths. exact x0. }
     pose proof (upper_ge_increment _ _ _ _ _ hS hF) as k. cbn beta in k.
-    assert (e : - u * x = - (u * x)) by ring_paths. rewrite e, (fst (sin_cos_neg _)) in k.
+    assert (e : - u * x = - (u * x)) by cring_paths. rewrite e, (fst (sin_cos_neg _)) in k.
     set (w := / x * sin (u * x)) in k.
-    assert (q4 : / x * - sin (u * x) = - w) by (unfold w; ring_paths). rewrite q4 in k.
+    assert (q4 : / x * - sin (u * x) = - w) by (unfold w; cring_paths). rewrite q4 in k.
     (* [2 |w| ≤ u |w| |x| = u |sin (u x)| ≤ u]. *)
-    assert (wx : w * x = sin (u * x)) by (unfold w; field_paths; exact (neq_not_Req _ _ x0)).
+    assert (wx : w * x = sin (u * x)) by (unfold w; cfield_paths; exact x0).
     assert (w1 : Rabs w * Rabs x ≤ 1) by (rewrite <- Rabs_mult, wx; exact (sin_abs_le _)).
     assert (ux : 2 < u * Rabs x).
     { pose proof (Rmult_lt_compat_l _ _ _ hu hx) as m.
-      assert (q : u * (2 / u) = 2) by (field_paths; exact (Rlt_Req_neq' _ hu)).
+      assert (q : u * (2 / u) = 2) by (cfield_paths; exact (Rlt_neq _ hu)).
       rewrite q in m. exact m. }
     pose proof (Rmult_le_compat_l _ _ _ (Rabs_pos w) (Rlt_le_incl _ _ ux)) as m.
     pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ hu) w1) as m2.
     pose proof (Rle_abs w).
-    assert (q1 : Rabs w * (u * Rabs x) = u * (Rabs w * Rabs x)) by ring_paths.
-    assert (q2 : u * 1 = u) by ring_paths.
-    assert (q3 : Rabs w * 2 = 2 * Rabs w) by ring_paths.
+    assert (q1 : Rabs w * (u * Rabs x) = u * (Rabs w * Rabs x)) by cring_paths.
+    assert (q2 : u * 1 = u) by cring_paths.
+    assert (q3 : Rabs w * 2 = 2 * Rabs w) by cring_paths.
     rewrite q1, q3 in m. rewrite q2 in m2.
     linarith.
   Qed.

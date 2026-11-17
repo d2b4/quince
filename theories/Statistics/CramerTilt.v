@@ -19,8 +19,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations RangeSum.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle.
+From Quince.Hierarchy Require Import Operations Notations RangeSum CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Exp ExpBounds InfiniteProduct.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel MeasurableReal Integrable.
@@ -69,8 +69,8 @@ Section Cramer.
     unfold tilted_spread. rewrite mgf_zero; [| exact _].
     transitivity (expectation P (fun x => (g x - b) * (g x - b)) / 1).
     - apply (ap (fun t => t / 1)). apply ap. apply path_forall. intros x.
-      assert (q : 0 * g x = 0) by ring_paths. rewrite q, exp_0. ring_paths.
-    - field_paths. exact (Rlt_Req_neq' _ Rlt_0_1).
+      assert (q : 0 * g x = 0) by cring_paths. rewrite q, exp_0. cring_paths.
+    - cfield_paths.
   Qed.
 
   Lemma integrable_exp_square (g : X -> R) `{!IsMeasurableMap g}
@@ -90,15 +90,15 @@ Section Cramer.
     assert (e1 : exp (lam * g x) * (4 * (exp (g x - b) + exp (- (g x - b))))
                  = 4 * exp (- b) * exp ((lam + 1) * g x) + 4 * exp b * exp ((lam - 1) * g x)).
     { assert (u : exp (lam * g x) * exp (g x - b) = exp (- b) * exp ((lam + 1) * g x))
-        by (rewrite <- !exp_plus; apply ap; ring_paths).
+        by (rewrite <- !exp_plus; apply ap; cring_paths).
       assert (v : exp (lam * g x) * exp (- (g x - b)) = exp b * exp ((lam - 1) * g x))
-        by (rewrite <- !exp_plus; apply ap; ring_paths).
+        by (rewrite <- !exp_plus; apply ap; cring_paths).
       transitivity (4 * (exp (lam * g x) * exp (g x - b))
-                    + 4 * (exp (lam * g x) * exp (- (g x - b)))); [ring_paths |].
-      rewrite u, v. ring_paths. }
+                    + 4 * (exp (lam * g x) * exp (- (g x - b)))); [cring_paths |].
+      rewrite u, v. cring_paths. }
     rewrite e1 in sq.
     pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ p0) (Rle_0_sqr (g x - b))) as q0.
-    assert (z : exp (lam * g x) * 0 = 0) by ring_paths. rewrite z in q0.
+    assert (z : exp (lam * g x) * 0 = 0) by cring_paths. rewrite z in q0.
     rewrite (Rabs_pos_eq _ q0), Rabs_pos_eq; [exact sq |].
     exact (Rle_trans _ _ _ q0 sq).
   Qed.

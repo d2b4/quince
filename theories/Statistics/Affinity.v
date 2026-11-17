@@ -31,8 +31,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations OrderedSquares.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs MinMax.
+From Quince.Hierarchy Require Import Operations Notations OrderedSquares CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs MinMax.
 From Quince.Analysis Require Import Exp Ln Sqrt ExpDerivative.
 From Quince.Numbers Require Import Linarith.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal ExtendedSeries
@@ -67,7 +67,7 @@ Proof.
   pose proof (sqrt_sqrt a ha) as ea. pose proof (sqrt_sqrt b hb) as eb.
   set (sa := sqrt a) in *. set (sb := sqrt b) in *.
   assert (d : (a + b) / 2 - sa * sb = (sa - sb) * (sa - sb) / 2).
-  { rewrite <- ea, <- eb. field_paths. apply Rlt_Req_neq'; exact Rlt_0_2. }
+  { rewrite <- ea, <- eb. cfield_paths. apply Rlt_neq; exact Rlt_0_2. }
   assert (z : 0 ≤ (sa - sb) * (sa - sb) / 2).
   { apply Rmult_le_pos; [exact (Rle_0_sqr _) | apply Rlt_le_incl, Rinv_pos, Rlt_0_2]. }
   rewrite <- d in z. linarith.
@@ -77,7 +77,7 @@ Qed.
 Lemma ln_le_sqrt (w : R) (hw : 0 < w) : ln w ≤ 2 * (sqrt w - 1).
 Proof.
   pose proof (ln_le_sub1 _ (sqrt_lt_pos _ hw)) as h. rewrite (ln_sqrt _ hw) in h.
-  assert (e : ln w = 2 * (ln w / 2)). { field_paths. apply Rlt_Req_neq'; exact Rlt_0_2. }
+  assert (e : ln w = 2 * (ln w / 2)). { cfield_paths. apply Rlt_neq; exact Rlt_0_2. }
   rewrite e. apply Rmult_le_compat_l; [apply Rlt_le_incl, Rlt_0_2 | exact h].
 Qed.
 
@@ -129,14 +129,14 @@ Section Affinity.
   Proof.
     rewrite (integral_scal mu (/ 2) (fun x => q x + q0 x)).
     rewrite (integral_plus mu q q0), tq, tq0.
-    field_paths. apply Rlt_Req_neq'; exact Rlt_0_2.
+    cfield_paths. apply Rlt_neq; exact Rlt_0_2.
   Qed.
 
   Lemma affinity_le_one : hellinger_affinity q q0 ≤ 1.
   Proof.
     rewrite <- integral_mean. refine (integral_mono mu _ _ _).
     intro x. pose proof (sqrt_le_mean _ _ (Rlt_le_incl _ _ (hq x)) (Rlt_le_incl _ _ (hq0 x))).
-    assert (e : (q x + q0 x) / 2 = / 2 * (q x + q0 x)) by ring_paths. rewrite <- e. assumption.
+    assert (e : (q x + q0 x) / 2 = / 2 * (q x + q0 x)) by cring_paths. rewrite <- e. assumption.
   Qed.
 
   (** An affinity of [1] forces [q = q₀] almost everywhere. *)
@@ -149,7 +149,7 @@ Section Affinity.
     assert (hi : integral mu h = 0).
     { unfold h.
       rewrite (integral_plus mu (fun x => / 2 * (q x + q0 x)) (fun x => - sqrt (q x * q0 x))).
-      rewrite integral_mean, integral_opp. unfold hellinger_affinity in h1. rewrite h1. ring_paths. }
+      rewrite integral_mean, integral_opp. unfold hellinger_affinity in h1. rewrite h1. cring_paths. }
     assert (hm : IsMeasurableMap h) by (unfold h; exact _).
     assert (hl : lintegral mu (fun x => of_real (h x)) = 0).
     { apply to_real_le_zero.
@@ -168,8 +168,8 @@ Section Affinity.
     assert (d : (sa - sb) * (sa - sb) = 0).
     { rewrite <- ea, <- eb in z.
       transitivity (2 * (/ 2 * (sa * sa + sb * sb) - sa * sb)).
-      { field_paths. apply Rlt_Req_neq'; exact Rlt_0_2. }
-      rewrite z. ring_paths. }
+      { cfield_paths. apply Rlt_neq; exact Rlt_0_2. }
+      rewrite z. cring_paths. }
     pose proof (square_zero _ d) as w.
     assert (s : sa = sb) by (pose proof w; linarith).
     rewrite <- ea, <- eb, s. reflexivity.
@@ -190,11 +190,11 @@ Section Affinity.
     { transitivity (sqrt (q x / q0 x) * sqrt (q0 x * q0 x)).
       { rewrite (sqrt_square (q0 x) (Rlt_le_incl _ _ b)). reflexivity. }
       rewrite <- (sqrt_mult_nonneg _ _ (Rlt_le_incl _ _ r) (Rle_0_sqr _)). apply ap.
-      field_paths. exact (Rlt_Req_neq' _ b). }
+      cfield_paths. exact (Rlt_neq _ b). }
     pose proof (Rmult_le_compat_r (q0 x) _ _ (Rlt_le_incl _ _ b) (ln_trunc_le _ _ r hc)) as k.
     assert (t : 2 * (sqrt (q x / q0 x) + sqrt c - 1) * q0 x
                 = 2 * sqrt (q x * q0 x) + 2 * sqrt c * q0 x - 2 * q0 x).
-    { rewrite <- s. ring_paths. }
+    { rewrite <- s. cring_paths. }
     rewrite t in k. exact k.
   Qed.
 
@@ -216,7 +216,7 @@ Section Affinity.
                           | exact (Rlt_le_incl _ _ b)]. }
     pose proof (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ b) (Rle_abs (- ln c))) as k.
     rewrite Rabs_Ropp in k.
-    assert (e : - ln c * q0 x = - (ln c * q0 x)) by ring_paths. rewrite e in k.
+    assert (e : - ln c * q0 x = - (ln c * q0 x)) by cring_paths. rewrite e in k.
     rewrite (Rabs_pos_eq (Rabs (ln c) * q0 x + 2 * sqrt (q x * q0 x) + 2 * sqrt c * q0 x
                           + 2 * q0 x)) by linarith.
     apply Rabs_le; linarith.
@@ -254,7 +254,7 @@ Section Affinity.
     pose proof (truncated_gibbs (s * s) (Rmult_lt_0_compat _ _ sp sp)) as k.
     rewrite (sqrt_square _ (Rlt_le_incl _ _ sp)) in k.
     assert (e : 2 * (hellinger_affinity q q0 - 1 + s) = hellinger_affinity q q0 - 1).
-    { unfold s; field_paths. apply Rlt_Req_neq'; exact Rlt_0_2. }
+    { unfold s; cfield_paths. apply Rlt_neq; exact Rlt_0_2. }
     rewrite e in k. linarith.
   Qed.
 

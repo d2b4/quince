@@ -21,8 +21,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Derived Ring.
+From Quince.Hierarchy Require Import Operations Notations CRingTactic.
+From Quince.Reals Require Import Axioms Derived .
 From Quince.Analysis Require Import Complex TrigSeries TrigIdentities TrigBounds.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel MeasurableReal MeasurableTrig
   Integrable.
@@ -45,7 +45,7 @@ Section Affine.
   Theorem char_fn_scale (a t : R)
     : char_fn (law P (fun x => a * f x)) t = char_fn (law P f) (t * a).
   Proof.
-    assert (e : forall x, t * (a * f x) = t * a * f x) by (intro x; ring_paths).
+    assert (e : forall x, t * (a * f x) = t * a * f x) by (intro x; cring_paths).
     unfold char_fn.
     rewrite (expectation_law P (fun x => a * f x) (fun y => cos (t * y))
                (IsMeasurableMap1 := measurable_cos_scale t)),
@@ -78,7 +78,7 @@ Section Affine.
     assert (bs : forall c, IsIntegrable (pmeasure P) (fun x => c * sin (t * f x)))
       by (intro c; exact (integrable_scal_bounded P c (fun x => sin (t * f x))
                             (fun x => sin_abs_le _))).
-    assert (z : forall x, t * (b + f x) = t * b + t * f x) by (intro x; ring_paths).
+    assert (z : forall x, t * (b + f x) = t * b + t * f x) by (intro x; cring_paths).
     unfold char_fn, phase.
     rewrite (expectation_law P (fun x => b + f x) (fun y => cos (t * y))),
       (expectation_law P (fun x => b + f x) (fun y => sin (t * y))),
@@ -86,18 +86,18 @@ Section Affine.
     apply path_C; cbn [Re Im mult C_mult].
     - assert (e : (fun x => cos (t * (b + f x)))
                   = (fun x => cos (t * b) * cos (t * f x) + - sin (t * b) * sin (t * f x))).
-      { apply path_forall; intro x. rewrite z, (snd (sin_cos_plus _ _)). ring_paths. }
+      { apply path_forall; intro x. rewrite z, (snd (sin_cos_plus _ _)). cring_paths. }
       rewrite e, (expectation_plus P _ _ (IsIntegrable0 := bc _) (IsIntegrable1 := bs _)),
         (expectation_scal P (cos (t * b)) _ (IsMeasurableMap0 := mc')),
         (expectation_scal P (- sin (t * b)) _ (IsMeasurableMap0 := ms')).
-      ring_paths.
+      cring_paths.
     - assert (e : (fun x => sin (t * (b + f x)))
                   = (fun x => sin (t * b) * cos (t * f x) + cos (t * b) * sin (t * f x))).
       { apply path_forall; intro x. rewrite z. exact (fst (sin_cos_plus _ _)). }
       rewrite e, (expectation_plus P _ _ (IsIntegrable0 := bc _) (IsIntegrable1 := bs _)),
         (expectation_scal P (sin (t * b)) _ (IsMeasurableMap0 := mc')),
         (expectation_scal P (cos (t * b)) _ (IsMeasurableMap0 := ms')).
-      ring_paths.
+      cring_paths.
   Qed.
 
 End Affine.

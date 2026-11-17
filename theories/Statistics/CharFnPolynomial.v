@@ -26,8 +26,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import List Operations Notations.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
+From Quince.Hierarchy Require Import List Operations Notations CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Continuity Complex TrigSeries TrigIdentities TrigDerivative
   TrigBounds PolyFun CosineSum.
@@ -78,8 +78,8 @@ Section Expectations.
                 = (fun x => cos (k * b) * cos ((k * w) * x)
                             + - (sin (k * b) * sin ((k * w) * x)))).
     { apply path_forall; intro x.
-      assert (z : k * (w * x + b) = (k * w) * x + k * b) by ring_paths.
-      rewrite z, (snd (sin_cos_plus _ _)). ring_paths. }
+      assert (z : k * (w * x + b) = (k * w) * x + k * b) by cring_paths.
+      rewrite z, (snd (sin_cos_plus _ _)). cring_paths. }
     rewrite e.
     pose proof (measurable_cos_scale (k * w)). pose proof (measurable_sin_scale (k * w)).
     pose proof (integrable_scal_bounded Q (cos (k * b)) (fun x => cos ((k * w) * x))

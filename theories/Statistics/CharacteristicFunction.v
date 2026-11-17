@@ -31,8 +31,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle.
+From Quince.Hierarchy Require Import Operations Notations CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences Continuity Sqrt Complex ComplexModulus TrigSeries
   TrigIdentities TrigDerivative TrigBounds.
@@ -61,7 +61,7 @@ Section CharFn.
     refine (integrable_bounded P _ (IsMeasurableMap0 := measurable_real_scal c g) (Rabs c) _).
     intro x. rewrite Rabs_mult.
     pose proof (Rmult_le_compat_l _ _ _ (Rabs_pos c) (hg x)) as k.
-    assert (e : Rabs c * 1 = Rabs c) by ring_paths. rewrite e in k. exact k.
+    assert (e : Rabs c * 1 = Rabs c) by cring_paths. rewrite e in k. exact k.
   Qed.
 
   (** * 2. The characteristic function *)
@@ -74,9 +74,9 @@ Section CharFn.
   Proof.
     unfold char_fn.
     assert (ec : (fun x : R => cos (0 * x)) = (fun _ => 1)).
-    { apply path_forall; intro x. assert (z : 0 * x = 0) by ring_paths. rewrite z. exact cos_0. }
+    { apply path_forall; intro x. assert (z : 0 * x = 0) by cring_paths. rewrite z. exact cos_0. }
     assert (es : (fun x : R => sin (0 * x)) = (fun _ => 0)).
-    { apply path_forall; intro x. assert (z : 0 * x = 0) by ring_paths. rewrite z. exact sin_0. }
+    { apply path_forall; intro x. assert (z : 0 * x = 0) by cring_paths. rewrite z. exact sin_0. }
     rewrite ec, es, !expectation_const.
     1: reflexivity. all: exact _.
   Qed.
@@ -102,8 +102,8 @@ Section CharFn.
       assert (q : (a * cos (t * x) + b * sin (t * x)) * (a * cos (t * x) + b * sin (t * x))
                   + (a * sin (t * x) - b * cos (t * x)) * (a * sin (t * x) - b * cos (t * x))
                   = s * (sin (t * x) * sin (t * x) + cos (t * x) * cos (t * x)))
-        by (unfold s; ring_paths).
-      rewrite p in q. assert (s1 : s * 1 = s) by ring_paths. linarith. }
+        by (unfold s; cring_paths).
+      rewrite p in q. assert (s1 : s * 1 = s) by cring_paths. linarith. }
     pose proof (integrable_plus (pmeasure Q) (fun x => a * cos (t * x))
                   (fun x => b * sin (t * x))) as isum.
     pose proof (integrable_bounded Q (fun _ : R => sqrt s)
@@ -116,7 +116,7 @@ Section CharFn.
     set (r := sqrt s) in *.
     destruct (Rle_lt_dec r 1) as [l | l]; [exact l|].
     pose proof (Rmult_lt_compat_l _ _ _ (Rlt_trans _ _ _ Rlt_0_1 l) l) as k.
-    assert (r1 : r * 1 = r) by ring_paths. linarith.
+    assert (r1 : r * 1 = r) by cring_paths. linarith.
   Qed.
 
   (** * 3. Independent sums *)
@@ -134,12 +134,12 @@ Section CharFn.
       assert (ec : (fun x => cos (t * (f x + g x)))
                    = (fun x => cos (t * f x) * cos (t * g x) + - (sin (t * f x) * sin (t * g x)))).
       { apply path_forall; intro x.
-        assert (z : t * (f x + g x) = t * f x + t * g x) by ring_paths.
+        assert (z : t * (f x + g x) = t * f x + t * g x) by cring_paths.
         rewrite z. exact (snd (sin_cos_plus _ _)). }
       assert (es : (fun x => sin (t * (f x + g x)))
                    = (fun x => sin (t * f x) * cos (t * g x) + cos (t * f x) * sin (t * g x))).
       { apply path_forall; intro x.
-        assert (z : t * (f x + g x) = t * f x + t * g x) by ring_paths.
+        assert (z : t * (f x + g x) = t * f x + t * g x) by cring_paths.
         rewrite z. exact (fst (sin_cos_plus _ _)). }
       (* Each measurability proof is built where it is used: one shared
          between an independence and an integrability fixes universes
@@ -182,7 +182,7 @@ Section CharFn.
       rewrite (expectation_plus P _ _ (IsIntegrable0 := i1) (IsIntegrable1 := i2')).
       rewrite (expectation_plus P _ _ (IsIntegrable0 := i3) (IsIntegrable1 := i4)).
       rewrite expectation_opp, e1, e2, e3, e4.
-      refine (ap011 Build_C _ _ : _ = C_mult _ _); cbn [Re Im]; ring_paths.
+      refine (ap011 Build_C _ _ : _ = C_mult _ _); cbn [Re Im]; cring_paths.
     Qed.
 
   End Sum.

@@ -30,8 +30,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations Subsets RangeSum.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
+From Quince.Hierarchy Require Import Operations Notations Subsets RangeSum CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel IndicatorReal AlmostEverywhere.
@@ -124,7 +124,7 @@ Section Bounds.
     rewrite sum_range_const, Rmult_1_r, <- INR_of_nat in s.
     pose proof (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ (Rinv_pos _ (INR_S_pos n))) s) as m.
     unfold sample_freq. refine (Rle_trans _ _ _ m (Rle_of_eq _ _ _)).
-    field_paths. exact (Rlt_Req_neq' _ (INR_S_pos n)).
+    cfield_paths. exact (Rlt_neq _ (INR_S_pos n)).
   Qed.
 
   Lemma ecdf_mono (s t : R) (p : s ≤ t) : ecdf f n s x ≤ ecdf f n t x.

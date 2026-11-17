@@ -37,8 +37,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Subsets.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Archimedean.
+From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Subsets CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle Archimedean.
 From Quince.Numbers Require Import Linarith.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal ExtendedSeries
   ExtendedSup Measure MeasurableReal MeasurableExtended Integral Integrable IntegralLinear
@@ -74,7 +74,7 @@ Section Version.
   Proof.
     pose proof (integrable_rind mu ⊤ measurable_top (hfin ⊤)).
     refine (integrable_ext mu (fun x => c * rind ⊤ x) _ (fun x => _)).
-    rewrite (rind_in ⊤ x tt). ring_paths.
+    rewrite (rind_in ⊤ x tt). cring_paths.
   Qed.
 
   Context (T0 k : X -> R) `{!IsIntegrable mu T0} (s : IsCondExpOf T0 k).
@@ -85,7 +85,7 @@ Section Version.
   Theorem cond_exp_of_mean : integral mu k = integral mu T0.
   Proof.
     assert (e : forall f : X -> R, integral mu (fun x => f x * rind ⊤ x) = integral mu f).
-    { intro f. apply ap. apply path_forall. intro x. rewrite (rind_in ⊤ x tt). ring_paths. }
+    { intro f. apply ap. apply path_forall. intro x. rewrite (rind_in ⊤ x tt). cring_paths. }
     exact ((e k)^ @ (snd s ⊤ (@measurable_top X G sG))^ @ e T0).
   Qed.
 
@@ -97,8 +97,8 @@ Section Version.
     pose proof (integrable_mult_rind mu k A (sub A hA)).
     refine (ap (integral mu) (path_forall _ (fun x => T0 x * rind A x - k x * rind A x)
               (fun x => _)) @ _).
-    - ring_paths.
-    - rewrite (integral_minus mu _ _), (snd s A hA). ring_paths.
+    - cring_paths.
+    - rewrite (integral_minus mu _ _), (snd s A hA). cring_paths.
   Qed.
 
 End Version.
@@ -176,8 +176,8 @@ Section Risk.
     { refine (ap (integral mu) (path_forall _ (fun x => (T0 x - c) * w x - (T0 x - k x) * w x)
                 (fun x => _)) @ _).
       - unfold w, trunc. pose proof (rind_square (trunc_set (fun x => k x - c) n) x) as e.
-        refine (_ @ ap (fun r => (k x - c) * (k x - c) * r) e @ _); ring_paths.
-      - rewrite (integral_minus mu _ _), zero. ring_paths. }
+        refine (_ @ ap (fun r => (k x - c) * (k x - c) * r) e @ _); cring_paths.
+      - rewrite (integral_minus mu _ _), zero. cring_paths. }
     assert (amgm : integral mu (fun x => (T0 x - c) * w x + (T0 x - c) * w x)
                    ≤ integral mu (fun x => (T0 x - c) * (T0 x - c) + w x * w x)).
     { refine (integral_mono mu _ _ (fun x => _)).
@@ -190,7 +190,7 @@ Section Risk.
     : trunc f n x * trunc f n x = f x * f x * rind (trunc_set f n) x.
   Proof.
     unfold trunc. pose proof (rind_square (trunc_set f n) x) as e.
-    refine (_ @ ap (fun r => f x * f x * r) e); ring_paths.
+    refine (_ @ ap (fun r => f x * f x * r) e); cring_paths.
   Qed.
 
   (** Monotone convergence: [uₙ² ↑ u²], so
@@ -212,7 +212,7 @@ Section Risk.
     { intro x. apply (antisymmetry (≤)).
       - pose proof (archimedes (Rabs (k x - c))) as a. strip_truncations. destruct a as [N hN].
         assert (e : (k x - c) * (k x - c) = w N x * w N x).
-        { unfold w. rewrite trunc_square, (rind_in _ x (Rlt_le_incl _ _ hN)). ring_paths. }
+        { unfold w. rewrite trunc_square, (rind_in _ x (Rlt_le_incl _ _ hN)). cring_paths. }
         rewrite e. exact (le_sup_seq (fun n => of_real (w n x * w n x)) N).
       - apply sup_seq_le. intro n. apply of_real_le. unfold w. rewrite trunc_square.
         refine (Rle_trans _ _ _ (Rmult_le_compat_l _ _ _ (Rle_0_sqr _) (rind_le_one _ x)) _).

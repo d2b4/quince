@@ -32,7 +32,7 @@
 From HoTT Require Import Basics Types Spaces.Nat.Core.
 From Quince.Hierarchy Require Import FinSets Operations Notations Monoid Group
   Ring Field DecField OrderedRing OrderedField CRingTactic.
-From Quince.Reals Require Import Axioms Derived Ring Order.
+From Quince.Reals Require Import Axioms Derived Order.
 From Quince.Analysis Require Import Sqrt.
 From Quince.Combinatorics Require Import ListSum FiniteSum FiniteSumRing FinSearch.
 From Quince.Algebra Require Import Module FreeModule Matrix MatrixRing

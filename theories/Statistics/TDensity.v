@@ -29,8 +29,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations HPropLattice Subsets Projective.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
+From Quince.Hierarchy Require Import Operations Notations HPropLattice Subsets Projective CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Exp Ln Sqrt Rpower Pi GammaReal GammaConvex Gaussian.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal ExtendedSeries
@@ -56,7 +56,7 @@ Section TDensity.
   Context `{Univalence} `{ExcludedMiddle} (nu : nat) (hnu : 0 < INR nu / 2).
 
   Lemma t_shape_pos : 0 < (INR nu + 1) / 2.
-  Proof. pose proof Rlt_0_1. assert (e : (INR nu + 1) / 2 = INR nu / 2 + / 2) by ring_paths.
+  Proof. pose proof Rlt_0_1. assert (e : (INR nu + 1) / 2 = INR nu / 2 + / 2) by cring_paths.
     rewrite e. pose proof inv_two_pos. linarith. Qed.
 
   (** Table A.3's [Γ((ν+1)/2) / (Γ(ν/2) √(νπ)) · (1 + w²/ν)^{-(ν+1)/2}]. *)
@@ -92,13 +92,13 @@ Section TDensity.
     pose proof (t_rate_pos w) as hr.
     destruct (Rle_lt_dec v 0) as [hv | hv].
     { unfold chi2_dens. rewrite (gamma_dens_nonpos _ _ hnu inv_two_pos v hv),
-        (gamma_dens_nonpos _ _ t_shape_pos hr v hv). ring_paths. }
+        (gamma_dens_nonpos _ _ t_shape_pos hr v hv). cring_paths. }
     pose proof (sqrt_lt_pos _ pn) as sn. pose proof (sqrt_lt_pos _ hv) as sv.
     pose proof (sqrt_lt_pos _ Rlt_0_2) as s2. pose proof sqrt_pi_pos as sp.
     assert (es : sqrt (v / INR nu) = sqrt v / sqrt (INR nu)).
     { apply sqrt_unique; [exact (Rlt_le_incl _ _ (Rdiv_pos _ _ sv sn)) |].
       transitivity (sqrt v * sqrt v / (sqrt (INR nu) * sqrt (INR nu))).
-      { field_paths. apply Rlt_Req_neq'; assumption. }
+      { cfield_paths. apply Rlt_neq; assumption. }
       rewrite (sqrt_sqrt v (Rlt_le_incl _ _ hv)), (sqrt_sqrt _ (Rlt_le_incl _ _ pn)). reflexivity. }
     rewrite es. unfold std_normal. rewrite (normal_formula 0 1 Rlt_0_1).
     unfold chi2_dens. rewrite (gamma_dens_formula _ _ hnu inv_two_pos v hv),
@@ -107,14 +107,14 @@ Section TDensity.
     assert (ex : (w * (sqrt v / sqrt (INR nu)) - 0) * (w * (sqrt v / sqrt (INR nu)) - 0)
                  = w * w * v / INR nu).
     { transitivity (w * w * (sqrt v * sqrt v) / (sqrt (INR nu) * sqrt (INR nu))).
-      { field_paths. apply Rlt_Req_neq'; assumption. }
+      { cfield_paths. apply Rlt_neq; assumption. }
       rewrite (sqrt_sqrt v (Rlt_le_incl _ _ hv)), (sqrt_sqrt _ (Rlt_le_incl _ _ pn)). reflexivity. }
     rewrite ex.
     (* The rate splits the exponential and the power of [(1 + w²/ν)/2]. *)
     assert (e1 : exp (- (t_rate w * v))
                  = exp (- (w * w * v / INR nu) / (2 * (1 * 1))) * exp (- (/ 2 * v))).
-    { rewrite <- exp_plus. apply ap. unfold t_rate. field_paths.
-      split; apply Rlt_Req_neq'; [exact Rlt_0_2 | exact pn]. }
+    { rewrite <- exp_plus. apply ap. unfold t_rate. cfield_paths.
+      split; apply Rlt_neq; [exact Rlt_0_2 | exact pn]. }
     assert (hz : 0 < 1 + w * w / INR nu).
     { pose proof (Rmult_le_pos _ _ (Rle_0_sqr w) (Rlt_le_incl _ _ (Rinv_pos _ pn))).
       pose proof Rlt_0_1. linarith. }
@@ -122,13 +122,13 @@ Section TDensity.
                  = Rpower (/ 2) (INR nu / 2) * Rpower (/ 2) (/ 2)
                    * Rpower (1 + w * w / INR nu) ((INR nu + 1) / 2)).
     { unfold t_rate. rewrite (Rpower_mult_base _ _ _ inv_two_pos hz), <- Rpower_plus.
-      apply (ap (fun t => Rpower (/ 2) t * _)). ring_paths. }
+      apply (ap (fun t => Rpower (/ 2) t * _)). cring_paths. }
     assert (e4 : Rpower v ((INR nu + 1) / 2 - 1) = Rpower v (INR nu / 2 - 1) * sqrt v).
     { rewrite (sqrt_exp_ln v hv).
-      assert (e : exp (ln v / 2) = Rpower v (/ 2)) by (unfold Rpower; apply ap; ring_paths).
-      rewrite e, <- Rpower_plus. apply ap. ring_paths. }
+      assert (e : exp (ln v / 2) = Rpower v (/ 2)) by (unfold Rpower; apply ap; cring_paths).
+      rewrite e, <- Rpower_plus. apply ap. cring_paths. }
     assert (e5 : Rpower (/ 2) (/ 2) = / sqrt 2).
-    { rewrite (Rpower_inv_base 2 _ Rlt_0_2), (sqrt_exp_ln 2 Rlt_0_2). apply ap. unfold Rpower. apply ap. ring_paths. }
+    { rewrite (Rpower_inv_base 2 _ Rlt_0_2), (sqrt_exp_ln 2 Rlt_0_2). apply ap. unfold Rpower. apply ap. cring_paths. }
     rewrite e1, e2, e4, e5, (sqrt_mult 2 pi Rlt_0_2 pi_pos), (sqrt_mult _ pi pn pi_pos).
     pose proof (Rpower_pos (1 + w * w / INR nu) ((INR nu + 1) / 2)) as pB.
     assert (eA : Rpower (1 + w * w / INR nu) (- ((INR nu + 1) / 2))
@@ -136,13 +136,13 @@ Section TDensity.
     { transitivity (Rpower (1 + w * w / INR nu) (- ((INR nu + 1) / 2))
                     * Rpower (1 + w * w / INR nu) ((INR nu + 1) / 2)
                     * / Rpower (1 + w * w / INR nu) ((INR nu + 1) / 2)).
-      { field_paths. apply Rlt_Req_neq'; exact pB. }
+      { cfield_paths. apply Rlt_neq; exact pB. }
       rewrite <- Rpower_plus.
-      assert (e : - ((INR nu + 1) / 2) + (INR nu + 1) / 2 = 0) by ring_paths.
-      rewrite e, Rpower_O. ring_paths. }
+      assert (e : - ((INR nu + 1) / 2) + (INR nu + 1) / 2 = 0) by cring_paths.
+      rewrite e, Rpower_O. cring_paths. }
     rewrite eA.
     pose proof (gamma_pos _ t_shape_pos). pose proof (gamma_pos _ hnu).
-    field_paths. repeat split; apply Rlt_Req_neq'; assumption.
+    cfield_paths. repeat split; apply Rlt_neq; assumption.
   Qed.
 
   (** QuotientMap's inner integral at [g(v) = √(v/ν)] is the t density. *)
@@ -161,7 +161,7 @@ Section TDensity.
                   (IsMeasurableMap0 := measurable_gamma_dens _ (t_rate w) t_shape_pos)).
     refine (lintegral_scale lebesgue (t_dens w; hK) _ (IsMeasurableMap0 := mg) @ _).
     rewrite (lintegral_gamma_dens _ _ t_shape_pos (t_rate_pos w)), <- of_real_scale.
-    apply ap. cbn. ring_paths.
+    apply ap. cbn. cring_paths.
   Qed.
 
 End TDensity.

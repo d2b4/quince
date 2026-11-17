@@ -39,8 +39,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations HPropLattice Subsets Projective.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
+From Quince.Hierarchy Require Import Operations Notations HPropLattice Subsets Projective CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Exp Rpower GammaReal GammaConvex.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal ExtendedSeries
@@ -69,7 +69,7 @@ Section GammaFacts.
     : gamma_dens a b ha (c * x) * c = gamma_dens a (b * c) ha x.
   Proof.
     unfold gamma_dens.
-    assert (e : b * (c * x) = b * c * x) by ring_paths. rewrite e. ring_paths.
+    assert (e : b * (c * x) = b * c * x) by cring_paths. rewrite e. cring_paths.
   Qed.
 
 End GammaFacts.
@@ -100,7 +100,7 @@ Section GammaDiv.
     rewrite <- of_real_rind, (of_real_mult_nonneg _ _
       (Rmult_le_pos _ _ (gamma_dens_nonneg a b ha hb _)
          (Rmult_le_pos _ _ (Rlt_le_incl _ _ Rlt_0_1) (Rlt_le_incl _ _ hc)))).
-    apply ap. rewrite <- (gamma_dens_dilate a b c ha w). ring_paths.
+    apply ap. rewrite <- (gamma_dens_dilate a b c ha w). cring_paths.
   Qed.
 
 End GammaDiv.
@@ -128,20 +128,20 @@ Section GammaRatio.
     assert (hc : 0 < b1 * w + b2) by (pose proof (Rmult_lt_0_compat _ _ hb1 hw); linarith).
     destruct (Rle_lt_dec v 0) as [hv | hv].
     { rewrite (gamma_dens_nonpos a2 b2 ha2 hb2 v hv), (gamma_dens_nonpos (a1 + a2) _ ha hc v hv).
-      ring_paths. }
+      cring_paths. }
     pose proof (Rmult_lt_0_compat _ _ hw hv) as hwv.
     rewrite (gamma_dens_formula a1 b1 ha1 hb1 _ hwv), (gamma_dens_formula a2 b2 ha2 hb2 _ hv),
       (gamma_dens_formula (a1 + a2) _ ha hc _ hv).
     unfold gamma_ratio_const. rewrite (Rpower_mult_base _ _ _ hw hv).
     assert (e2 : Rpower v (a1 + a2 - 1) = Rpower v (a1 - 1) * Rpower v (a2 - 1) * v).
     { refine (_ @ ap (fun t => Rpower v (a1 - 1) * Rpower v (a2 - 1) * t) (Rpower_1 v hv)).
-      rewrite <- !Rpower_plus. apply ap. ring_paths. }
+      rewrite <- !Rpower_plus. apply ap. cring_paths. }
     assert (e3 : exp (- ((b1 * w + b2) * v)) = exp (- (b1 * (w * v))) * exp (- (b2 * v))).
-    { rewrite <- exp_plus. apply ap. ring_paths. }
+    { rewrite <- exp_plus. apply ap. cring_paths. }
     rewrite e2, e3.
     pose proof (gamma_pos a1 ha1). pose proof (gamma_pos a2 ha2). pose proof (gamma_pos _ ha).
     pose proof (Rpower_pos (b1 * w + b2) (a1 + a2)).
-    field_paths. repeat split; apply Rlt_Req_neq'; assumption.
+    cfield_paths. repeat split; apply Rlt_neq; assumption.
   Qed.
 
   Lemma gamma_ratio_const_pos (w : R) : 0 < gamma_ratio_const w.
@@ -171,15 +171,15 @@ Section GammaRatio.
     - assert (n : ~ (level_gt (fun y => y) 0 w)).
       { intros p. cbn in p. exact (Rlt_irrefl _ (Rlt_le_trans _ _ _ p hw)). }
       assert (e0 : rind (level_gt (fun y => y) 0) w * gamma_ratio_const w = 0)
-        by (rewrite (rind_out _ _ n); ring_paths).
+        by (rewrite (rind_out _ _ n); cring_paths).
       rewrite e0, of_real_zero.
       refine (_ @ lintegral_zero lebesgue). apply lintegral_ext. intros v.
       destruct (Rle_lt_dec v 0) as [hv | hv].
-      + rewrite (gamma_dens_nonpos a2 b2 ha2 hb2 v hv), <- of_real_zero. apply ap. ring_paths.
+      + rewrite (gamma_dens_nonpos a2 b2 ha2 hb2 v hv), <- of_real_zero. apply ap. cring_paths.
       + assert (hwv : w * v ≤ 0).
         { pose proof (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ hv) hw) as q.
-          assert (e : 0 * v = 0) by ring_paths. rewrite e in q. exact q. }
-        rewrite (gamma_dens_nonpos a1 b1 ha1 hb1 _ hwv), <- of_real_zero. apply ap. ring_paths.
+          assert (e : 0 * v = 0) by cring_paths. rewrite e in q. exact q. }
+        rewrite (gamma_dens_nonpos a1 b1 ha1 hb1 _ hwv), <- of_real_zero. apply ap. cring_paths.
     - assert (hc : 0 < b1 * w + b2) by (pose proof (Rmult_lt_0_compat _ _ hb1 hw); linarith).
       pose proof (Rlt_le_incl _ _ (gamma_ratio_const_pos w)) as hK.
       rewrite (rind_in (level_gt (fun y => y) 0) w hw).
@@ -192,7 +192,7 @@ Section GammaRatio.
                     (IsMeasurableMap0 := measurable_gamma_dens (a1 + a2) (b1 * w + b2) ha)).
       refine (lintegral_scale lebesgue (gamma_ratio_const w; hK) _ (IsMeasurableMap0 := mg) @ _).
       rewrite (lintegral_gamma_dens (a1 + a2) (b1 * w + b2) ha hc), <- of_real_scale.
-      apply ap. cbn. ring_paths.
+      apply ap. cbn. cring_paths.
   Qed.
 
 End GammaRatio.
@@ -261,9 +261,9 @@ Proof.
   assert (e : (fun x => (Y1 x / INR m) / (Y2 x / INR n)) = (fun x => (Y1 x / (INR m / INR n)) / Y2 x)).
   { apply path_forall; intros x.
     destruct (LEM (Y2 x = 0) _) as [z | z].
-    - rewrite z. assert (e0 : 0 / INR n = 0) by ring_paths. rewrite e0, Rinv_0. ring_paths.
-    - field_paths.
-      repeat split; first [exact (neq_not_Req _ _ z) | apply Rlt_Req_neq'; assumption]. }
+    - rewrite z. assert (e0 : 0 / INR n = 0) by cring_paths. rewrite e0, Rinv_0. cring_paths.
+    - cfield_paths.
+      repeat split; first [exact z | apply Rlt_neq; assumption]. }
   rewrite e.
   pose proof (measurable_real_mult Y1 (fun _ => / (INR m / INR n))).
   assert (hi' : IndependentRV P (fun x => Y1 x / (INR m / INR n)) Y2).
@@ -295,21 +295,21 @@ Proof.
   (* Factor [k = 1/(2n)] out of each base. *)
   assert (r1 : Rpower (/ 2 * (INR m / INR n)) (INR m / 2)
                = Rpower (/ 2 * / INR n) (INR m / 2) * Rpower (INR m) (INR m / 2)).
-  { rewrite <- (Rpower_mult_base _ _ _ pk pm). apply (ap (fun t => Rpower t _)). ring_paths. }
+  { rewrite <- (Rpower_mult_base _ _ _ pk pm). apply (ap (fun t => Rpower t _)). cring_paths. }
   assert (r2 : Rpower (/ 2) (INR n / 2)
                = Rpower (/ 2 * / INR n) (INR n / 2) * Rpower (INR n) (INR n / 2)).
   { rewrite <- (Rpower_mult_base _ _ _ pk pn). apply (ap (fun t => Rpower t _)).
-    field_paths. repeat split; apply Rlt_Req_neq'; assumption. }
+    cfield_paths. repeat split; apply Rlt_neq; assumption. }
   assert (r3 : Rpower (/ 2 * (INR m / INR n) * f + / 2) (INR m / 2 + INR n / 2)
                = Rpower (/ 2 * / INR n) (INR m / 2) * Rpower (/ 2 * / INR n) (INR n / 2)
                  * Rpower (INR n + INR m * f) (INR m / 2 + INR n / 2)).
   { rewrite <- Rpower_plus, <- (Rpower_mult_base _ _ _ pk pnf). apply (ap (fun t => Rpower t _)).
-    field_paths. repeat split; apply Rlt_Req_neq'; assumption. }
+    cfield_paths. repeat split; apply Rlt_neq; assumption. }
   rewrite r1, r2, r3.
   pose proof (gamma_pos _ hm). pose proof (gamma_pos _ hn).
   pose proof (Rpower_pos (/ 2 / INR n) (INR m / 2)). pose proof (Rpower_pos (/ 2 / INR n) (INR n / 2)).
   pose proof (Rpower_pos (INR n + INR m * f) (INR m / 2 + INR n / 2)).
-  field_paths. repeat split; apply Rlt_Req_neq'; assumption.
+  cfield_paths. repeat split; apply Rlt_neq; assumption.
 Qed.
 
 (** * 5. Examples *)

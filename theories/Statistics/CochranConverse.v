@@ -27,8 +27,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Fin Operations Notations Subsets Projective.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Archimedean.
+From Quince.Hierarchy Require Import Fin Operations Notations Subsets Projective CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Archimedean.
 From Quince.Combinatorics Require Import ListSum FiniteSum FiniteSumRing.
 From Quince.Algebra Require Import FreeModule Matrix MatrixRing.
 From Quince.LinearAlgebra Require Import DotProduct Semidefinite.
@@ -74,7 +74,7 @@ Proof.
 Qed.
 
 Example INR_sum_fin_two : INR (sum_fin 2 (fun _ => 3%nat)) = INR 3 + INR 3.
-Proof. rewrite INR_sum_fin. cbn [sum_fin]. ring_paths. Qed.
+Proof. rewrite INR_sum_fin. cbn [sum_fin]. cring_paths. Qed.
 
 (** * 3. The converse *)
 
@@ -124,7 +124,7 @@ Section Converse.
       quad_form_identity in e1.
     apply INR_inj. rewrite INR_sum_fin.
     pose proof (ap (fun t => t + - dot mu mu) e1) as e2. cbn beta in e2.
-    refine (_ @ e2^ @ _); ring_paths.
+    refine (_ @ e2^ @ _); cring_paths.
   Qed.
 
 End Converse.

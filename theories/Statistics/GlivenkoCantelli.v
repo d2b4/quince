@@ -31,8 +31,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations HPropLattice Subsets.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Archimedean.
+From Quince.Hierarchy Require Import Operations Notations HPropLattice Subsets CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Archimedean.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel AlmostEverywhere.
@@ -66,12 +66,12 @@ Section Sandwich.
   Local Notation e := (/ INR (S m)).
 
   Local Lemma level_succ (k : nat) : INR (S k) * e = INR k * e + e.
-  Proof. change ((1 + INR k) * e = INR k * e + e). ring_paths. Qed.
+  Proof. change ((1 + INR k) * e = INR k * e + e). cring_paths. Qed.
 
   Local Lemma level_top : INR m * e + e = 1.
   Proof.
     pose proof (INR_S_pos m) as p. change (INR m * / (1 + INR m) + / (1 + INR m) = 1) .
-    change (0 < 1 + INR m) in p. field_paths. exact (Rlt_Req_neq' _ p).
+    change (0 < 1 + INR m) in p. cfield_paths. exact (Rlt_neq _ p).
   Qed.
 
   (** Either [G t ≤ F t + e + D], or [F t] has reached the level [k]. *)
@@ -79,7 +79,7 @@ Section Sandwich.
     : (G t ≤ F t + e + D) + (INR k * e ≤ F t).
   Proof.
     induction k as [|k IH].
-    - right. pose proof (hF0 t). assert (z : INR 0 * e = 0) by (change (0 * e = 0); ring_paths). rewrite z. assumption.
+    - right. pose proof (hF0 t). assert (z : INR 0 * e = 0) by (change (0 * e = 0); cring_paths). rewrite z. assumption.
     - destruct (IH (leq_succ_l hk)) as [l | r]; [left; exact l |].
       destruct (hs (S k) (leq_succ (leq_zero_l _)) hk) as [sL sF].
       destruct (hD (S k) (leq_succ (leq_zero_l _)) hk) as [_ dK].
@@ -95,7 +95,7 @@ Section Sandwich.
     : (F t ≤ G t + e + D) + (INR k * e ≤ G t + D).
   Proof.
     induction k as [|k IH].
-    - right. pose proof (hG0 t). assert (z : INR 0 * e = 0) by (change (0 * e = 0); ring_paths). rewrite z. linarith.
+    - right. pose proof (hG0 t). assert (z : INR 0 * e = 0) by (change (0 * e = 0); cring_paths). rewrite z. linarith.
     - destruct (IH (leq_succ_l hk)) as [l | r]; [left; exact l |].
       destruct (hs (S k) (leq_succ (leq_zero_l _)) hk) as [sL sF].
       destruct (hD (S k) (leq_succ (leq_zero_l _)) hk) as [dG _].
@@ -170,7 +170,7 @@ Section GlivenkoCantelli.
                (ae_pmeasure_null P _ (cA m j)) (ae_pmeasure_null P _ (cB m j))). }
     intros x nx eps he.
     assert (he2 : 0 < eps / 2) by (apply Rmult_lt_0_compat; [exact he | exact (Rinv_pos _ Rlt_0_2)]).
-    assert (h2 : eps / 2 + eps / 2 = eps) by (field_paths; exact (Rlt_Req_neq' _ Rlt_0_2)).
+    assert (h2 : eps / 2 + eps / 2 = eps) by (cfield_paths; exact (Rlt_neq _ Rlt_0_2)).
     pose proof (archimedes_inv _ he2) as am. strip_truncations. destruct am as [m am].
     assert (nA : forall j, ~ ae_null (cA m j) x) by (intros j a; exact (nx (tr (m; tr (j; tr (inl a)))))).
     assert (nB : forall j, ~ ae_null (cB m j) x) by (intros j b; exact (nx (tr (m; tr (j; tr (inr b)))))).
@@ -189,7 +189,7 @@ Section GlivenkoCantelli.
     { intros j h0 hj. apply ((quantile_total Q (INR j * / INR (S m))).2).
       - exact (Rmult_lt_0_compat _ _ (INR_pos j h0) (Rinv_pos _ (INR_S_pos m))).
       - pose proof (INR_le _ _ hj) as l. pose proof (INR_S_pos m) as p.
-        assert (e : INR (S m) * / INR (S m) = 1) by (field_paths; exact (Rlt_Req_neq' _ p)).
+        assert (e : INR (S m) * / INR (S m) = 1) by (cfield_paths; exact (Rlt_neq _ p)).
         rewrite <- e. apply Rmult_lt_compat_r; [exact (Rinv_pos _ p) |].
         change (INR j < 1 + INR m). linarith. }
     assert (hD : forall j, (0 < j)%nat -> (j <= m)%nat

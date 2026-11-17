@@ -27,8 +27,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle.
+From Quince.Hierarchy Require Import Operations Notations CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences Continuity PolyFun.
 From Quince.Topology Require Import CompactInterval.
@@ -76,7 +76,7 @@ Section Tails.
     { intro t. destruct (ucos_value M M0 t) as [y [hy e]]. rewrite <- e.
       pose proof (hq y hy). pose proof (gB y).
       pose proof (Rabs_triang (q (ucos M y) - g y) (g y)) as k.
-      assert (e2 : q (ucos M y) - g y + g y = q (ucos M y)) by ring_paths.
+      assert (e2 : q (ucos M y) - g y + g y = q (ucos M y)) by cring_paths.
       rewrite e2 in k. linarith. }
     assert (cq : forall y, continuity_pt (fun x => q (ucos M x)) y)
       by (intro y; exact (continuity_pt_comp _ q y (ucos_continuity M y)
@@ -112,7 +112,7 @@ Section Tails.
         pose proof Rlt_0_1. assert (hx : cos_interval M x) by (split; cbn; linarith).
         pose proof (hq x hx) as k.
         rewrite Rabs_minus_sym in k.
-        assert (z : (2 * B + eps) * 0 = 0) by ring_paths. rewrite z. cbn. linarith. }
+        assert (z : (2 * B + eps) * 0 = 0) by cring_paths. rewrite z. cbn. linarith. }
     rewrite (expectation_plus Q (fun _ => eps) (fun x => (2 * B + eps) * rind A x)),
       expectation_const, expectation_scal, (expectation_rind Q A mA).
     2-4: exact _.
@@ -153,7 +153,7 @@ Section Uniqueness.
                   (expectation Q2 (fun x => q (ucos M x)) - expectation Q2 g)) as k.
     assert (r : expectation Q1 g - expectation Q2 (fun x => q (ucos M x))
                 + (expectation Q2 (fun x => q (ucos M x)) - expectation Q2 g)
-                = expectation Q1 g - expectation Q2 g) by ring_paths.
+                = expectation Q1 g - expectation Q2 g) by cring_paths.
     rewrite r in k.
     assert (c : 0 ≤ 2 * B + eps) by linarith.
     pose proof (Rmult_le_compat_l _ _ _ c (Rlt_le_incl _ _ h1)).
@@ -177,15 +177,15 @@ Section Uniqueness.
       assert (hc : 0 < C + delta) by linarith.
       assert (he : 0 < eps) by exact (Rdiv_pos _ _ hd hc).
       assert (ee : eps * (C + delta) = delta)
-        by (unfold eps; field_paths; exact (Rlt_Req_neq' _ hc)).
+        by (unfold eps; cfield_paths; exact (Rlt_neq _ hc)).
       assert (e1 : eps ≤ 1).
       { apply (Rmult_le_reg_l delta); [exact hd|].
         pose proof (Rmult_le_pos _ _ (Rlt_le_incl _ _ he) (Rlt_le_incl _ _ C0)).
-        assert (r : delta * 1 = delta) by ring_paths. rewrite r. linarith. }
+        assert (r : delta * 1 = delta) by cring_paths. rewrite r. linarith. }
       pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ he) e1) as e2.
       pose proof (Rmult_lt_0_compat _ _ hd he) as e3.
       refine (Trunc_rec _ (char_fn_compact_near g cg L gz B B0 gB eps he)). intro k.
-      assert (r : eps * 1 = eps) by ring_paths. rewrite r in e2.
+      assert (r : eps * 1 = eps) by cring_paths. rewrite r in e2.
       unfold C in ee. unfold d. linarith. }
     pose proof (Rle_0_epsilon _ small) as k.
     pose proof (Rabs_eq_0 _ (Rle_antisym _ _ k (Rabs_pos _))) as z.

@@ -45,8 +45,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Dist
+From Quince.Hierarchy Require Import Operations Notations CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle Dist
   MinMax Archimedean.
 From Quince.Analysis Require Import Ln LnDerivative Continuity FunctionLimits Sequences
   LimitAlgebra.
@@ -130,7 +130,7 @@ Section WaldLocal.
       apply Rabs_le; [linarith | apply Rmax_lub; linarith]. }
     pose proof (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ b) m) as k.
     assert (e : (Rabs (F x) + Rabs (ln c)) * p th0 x
-                = Rabs (F x) * p th0 x + Rabs (ln c) * p th0 x) by ring_paths.
+                = Rabs (F x) * p th0 x + Rabs (ln c) * p th0 x) by cring_paths.
     rewrite e in k. exact k.
   Qed.
 
@@ -181,14 +181,14 @@ End WaldLocal.
 
 (** The log-likelihood ratio vanishes at the true parameter. *)
 Example llr_self {X Th : Type} (p : Th -> X -> R) (th0 : Th) (x : X) : llr p th0 th0 x = 0.
-Proof. unfold llr. ring_paths. Qed.
+Proof. unfold llr. cring_paths. Qed.
 
 (** In a model that does not depend on [θ], [0] is every local supremum. *)
 Example local_sup_const {X Th : Type} (dTh : Th -> Th -> R) (q : X -> R) (th0 th : Th)
   (rho : R) (hr : 0 < rho) (hself : dTh th th = 0)
   : IsLocalSup dTh (fun _ => q) th0 th rho (fun _ => 0).
 Proof.
-  assert (z : forall th' x, llr (fun _ => q) th0 th' x = 0) by (intros; unfold llr; ring_paths).
+  assert (z : forall th' x, llr (fun _ => q) th0 th' x = 0) by (intros; unfold llr; cring_paths).
   split.
   - intros x th' _. rewrite z. exact (Rle_refl 0).
   - intros x b hb. rewrite <- (z th x). apply hb. rewrite hself. exact hr.

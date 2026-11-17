@@ -29,8 +29,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations RangeSum.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle.
+From Quince.Hierarchy Require Import Operations Notations RangeSum CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Exp Ln InfiniteProduct ProductRange.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel MeasurableReal Integrable
@@ -91,12 +91,12 @@ Section Cramer.
         refine (integrable_dominated _ _ _ _). intros x. unfold h.
         set (y := f 0%nat x). pose proof (exp_pos (lam * y)) as p0.
         pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ p0) (Rle_0_sqr (y - b))) as q0.
-        assert (z : exp (lam * y) * 0 = 0) by ring_paths. rewrite z in q0.
+        assert (z : exp (lam * y) * 0 = 0) by cring_paths. rewrite z in q0.
         assert (s : 0 ≤ exp (lam * y) + exp (lam * y) * ((y - b) * (y - b))) by linarith.
         rewrite Rabs_mult, (Rabs_pos_eq (exp (lam * y))), (Rabs_pos_eq _ s);
           [| exact (Rlt_le_incl _ _ p0)].
         assert (q : exp (lam * y) + exp (lam * y) * ((y - b) * (y - b))
-                    = exp (lam * y) * (1 + (y - b) * (y - b))) by ring_paths.
+                    = exp (lam * y) * (1 + (y - b) * (y - b))) by cring_paths.
         rewrite q. exact (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ p0) (pick_pair_bound b y j k i)). }
       assert (hint : forall j k i, IsIntegrable (pmeasure P) (fun x => h j k i (f i x))).
       { intros j k i. refine (@integrable_of_law _ _ _ _ _ P _ (f i) _ (h j k i) _). rewrite hlaw.
@@ -125,7 +125,7 @@ Section Cramer.
         rewrite (sum_range_mult_r (sum_range Y n) Y n), (sum_range_mult_l E).
         apply fold_range_ext. intros j hj.
         rewrite (sum_range_mult_l (Y j) Y n), (sum_range_mult_l E).
-        apply fold_range_ext. intros k hk. rewrite (hblock j k x hj hk). unfold E, Y. ring_paths. }
+        apply fold_range_ext. intros k hk. rewrite (hblock j k x hj hk). unfold E, Y. cring_paths. }
       rewrite hsum.
       (* Each factor's expectation: [W] at [i = j = k], [0] at exactly one
          of them by [hb], and [M] elsewhere. *)
@@ -134,9 +134,9 @@ Section Cramer.
           else (if dec (i = k) then 0 else M)).
       { intros j k i. unfold h, pick. destruct (dec (i = j)), (dec (i = k)).
         - reflexivity.
-        - rewrite <- hb. apply ap. apply path_forall. intros x. ring_paths.
-        - rewrite <- hb. apply ap. apply path_forall. intros x. ring_paths.
-        - unfold M, mgf. apply ap. apply path_forall. intros x. ring_paths. }
+        - rewrite <- hb. apply ap. apply path_forall. intros x. cring_paths.
+        - rewrite <- hb. apply ap. apply path_forall. intros x. cring_paths.
+        - unfold M, mgf. apply ap. apply path_forall. intros x. cring_paths. }
       assert (bp : forall j k, IsIntegrable (pmeasure P) (block_prod f (h j k) n)
         * (expectation P (block_prod f (h j k) n)
            = prod_range (fun i => expectation P (fun x => h j k i (f 0%nat x))) n)).
@@ -152,7 +152,7 @@ Section Cramer.
         - apply fold_range_ext. intros i _. symmetry. exact (exp_ln _ Mpos).
         - rewrite <- exp_sum_range, sum_range_const, INR_of_nat. reflexivity. }
       transitivity (sum_range (fun _ => tilted_spread P (f 0%nat) lam b * exp (INR n * ln M)) n).
-      2: { rewrite sum_range_const, INR_of_nat. unfold M. ring_paths. }
+      2: { rewrite sum_range_const, INR_of_nat. unfold M. cring_paths. }
       apply fold_range_ext. intros j hj.
       rewrite (expectation_sum_range P (fun k => block_prod f (h j k) n) (fun k => fst (bp j k)) n).
       transitivity (sum_range (fun k => if dec (k = j)
@@ -169,8 +169,8 @@ Section Cramer.
         rewrite q. pose proof (prod_range_swap W M j n hj) as s. rewrite pM in s.
         unfold tilted_spread.
         transitivity ((prod_range (fun i => if dec (i = j) then W else M) n * M) / M).
-        + field_paths. exact (Rlt_Req_neq' _ Mpos).
-        + rewrite s. unfold W, M in *. field_paths. exact (Rlt_Req_neq' _ Mpos).
+        + cfield_paths. exact (Rlt_neq _ Mpos).
+        + rewrite s. unfold W, M in *. cfield_paths. exact (Rlt_neq _ Mpos).
     Qed.
 
     (** [E[e^{λSₙ}(Sₙ - nb)²] = n V M(λ)ⁿ] when the tilted mean is [b]. *)
@@ -217,7 +217,7 @@ Section Cramer.
           exact (Rmult_le_pos _ _ (Rlt_le_incl _ _ up) T2). }
         assert (rp : 0 ≤ exp c * rind E x) by exact (Rmult_le_pos _ _ (Rlt_le_incl _ _ cp) r0).
         assert (q : exp (lam * s) + - / (D * D) * (exp (lam * s) * (T * T))
-                    = exp (lam * s) - / (D * D) * (exp (lam * s) * (T * T))) by ring_paths.
+                    = exp (lam * s) - / (D * D) * (exp (lam * s) * (T * T))) by cring_paths.
         rewrite q. destruct (Rle_lt_dec D (Rabs T)) as [far | near].
         - assert (TT : D * D ≤ T * T).
           { assert (q' : T * T = Rabs T * Rabs T).
@@ -228,23 +228,23 @@ Section Cramer.
           assert (big : exp (lam * s) ≤ / (D * D) * (exp (lam * s) * (T * T))).
           { pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ (Rmult_lt_0_compat _ _ iD up)) TT) as w.
             assert (q1 : / (D * D) * exp (lam * s) * (D * D) = exp (lam * s)).
-            { field_paths. exact (Rlt_Req_neq' _ Dp). }
+            { cfield_paths. exact (Rlt_neq _ Dp). }
             assert (q2 : / (D * D) * exp (lam * s) * (T * T)
-                         = / (D * D) * (exp (lam * s) * (T * T))) by ring_paths.
+                         = / (D * D) * (exp (lam * s) * (T * T))) by cring_paths.
             rewrite q1, q2 in w. exact w. }
           linarith.
         - pose proof (Rabs_opp_le T) as l1. pose proof (Rle_abs T) as l2.
           assert (inE : E x).
           { unfold E, ge_event. change (INR n * a ≤ s). unfold T, D in *.
-            assert (q' : INR n * (b - a) = INR n * b - INR n * a) by ring_paths.
+            assert (q' : INR n * (b - a) = INR n * b - INR n * a) by cring_paths.
             rewrite q' in near. linarith. }
           rewrite (rind_in E x inE).
           assert (sl : lam * s ≤ c).
           { unfold c. apply Rmult_le_compat_l; [exact hl |]. unfold T, D in *.
-            assert (q' : INR n * (2 * b - a) = INR n * b + INR n * (b - a)) by ring_paths.
+            assert (q' : INR n * (2 * b - a) = INR n * b + INR n * (b - a)) by cring_paths.
             rewrite q'. linarith. }
           pose proof (exp_le _ _ sl).
-          assert (q1 : exp c * 1 = exp c) by ring_paths. rewrite q1. linarith. }
+          assert (q1 : exp c * 1 = exp c) by cring_paths. rewrite q1. linarith. }
       destruct (exp_sum_moment P f hm hi hlaw hexp n lam) as [iu eu].
       destruct (exp_sum_square lam b n hb) as [iv ev].
       change (IsIntegrable (pmeasure P) u) in iu.
@@ -268,17 +268,17 @@ Section Cramer.
       rewrite (expectation_scal P _ (rind E)), (expectation_rind P E mE) in m.
       set (K := exp (INR n * ln (mgf P (f 0%nat) lam))) in m.
       assert (e1 : exp (- (INR n * (lam * (2 * b - a) - ln (mgf P (f 0%nat) lam)))) = exp (- c) * K).
-      { unfold K, c. rewrite <- exp_plus. apply ap. ring_paths. }
+      { unfold K, c. rewrite <- exp_plus. apply ap. cring_paths. }
       rewrite e1.
       assert (e2 : exp (- c) * K * (1 - tilted_spread P (f 0%nat) lam b / (INR n * ((b - a) * (b - a))))
         = exp (- c) * (K + - / (D * D) * (INR n * tilted_spread P (f 0%nat) lam b * K))).
-      { unfold D. field_paths. split; apply Rlt_Req_neq'; [linarith | exact np]. }
+      { unfold D. cfield_paths. split; apply Rlt_neq; [exact np | linarith]. }
       rewrite e2.
       pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ (exp_pos (- c))) m) as m2.
       refine (Rle_trans _ _ _ m2 _).
       assert (e3 : exp (- c) * (exp c * P E) = P E).
-      { transitivity ((exp (- c) * exp c) * P E); [ring_paths |]. rewrite <- exp_plus.
-        assert (z : - c + c = 0) by ring_paths. rewrite z, exp_0. ring_paths. }
+      { transitivity ((exp (- c) * exp c) * P E); [cring_paths |]. rewrite <- exp_plus.
+        assert (z : - c + c = 0) by cring_paths. rewrite z, exp_0. cring_paths. }
       rewrite e3. exact (Rle_refl _).
     Qed.
 

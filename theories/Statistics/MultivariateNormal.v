@@ -32,8 +32,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle.
-From Quince.Hierarchy Require Import Fin Operations Notations Subsets Projective.
-From Quince.Reals Require Import Axioms Derived Ring Inequalities Abs AbsTriangle Pow.
+From Quince.Hierarchy Require Import Fin Operations Notations Subsets Projective CRingTactic.
+From Quince.Reals Require Import Axioms Derived Inequalities Abs AbsTriangle Pow.
 From Quince.Analysis Require Import Sqrt Exp Pi.
 From Quince.Combinatorics Require Import ListSum.
 From Quince.Algebra Require Import Matrix MatrixRing MatrixTranspose.
@@ -71,7 +71,7 @@ Section MultivariateNormal.
   Lemma normal_std_formula (t : R) : normal 0 1 t = / sqrt (2 * pi) * exp (- (t * t) / 2).
   Proof.
     rewrite (normal_formula 0 1 Rlt_0_1 t), !Rmult_1_l, !Rmult_1_r.
-    apply ap011; [reflexivity | apply ap; ring_paths].
+    apply ap011; [reflexivity | apply ap; cring_paths].
   Qed.
 
   (** [φ_d(y) = (2π)^{-d/2} e^{-|y|²/2}]. *)
@@ -81,8 +81,8 @@ Section MultivariateNormal.
     induction d as [|d IH].
     - change (1 = / sqrt (pow (2 * pi) 0) * exp (- 0 / 2)).
       rewrite pow_0, sqrt_1.
-      assert (e : - 0 / 2 = (0 : R)) by ring_paths.
-      rewrite e, exp_0, DecField.decfield_inv_one. ring_paths.
+      assert (e : - 0 / 2 = (0 : R)) by cring_paths.
+      rewrite e, exp_0, DecField.decfield_inv_one. cring_paths.
     - change (std_normal_vec d (fun i => y (inl i)) * normal 0 1 (y (inr tt))
               = / sqrt (pow (2 * pi) d.+1)
                 * exp (- (dot (fun i => y (inl i)) (fun i => y (inl i))
@@ -92,8 +92,8 @@ Section MultivariateNormal.
       rewrite (sqrt_mult _ _ hc (pow_lt _ d hc)).
       rewrite (Quince.Hierarchy.DecField.decfield_inv_mult _ _ (Order.Rlt_neq _ (sqrt_lt_pos _ hc))
                  (Order.Rlt_neq _ (sqrt_lt_pos _ (pow_lt _ d hc)))).
-      assert (e : forall a b : R, - (a + b) / 2 = - a / 2 + - b / 2) by (intros; ring_paths).
-      rewrite e, exp_plus. ring_paths.
+      assert (e : forall a b : R, - (a + b) / 2 = - a / 2 + - b / 2) by (intros; cring_paths).
+      rewrite e, exp_plus. cring_paths.
   Qed.
 
   (** * 3. The covariance's inverse and determinant *)
@@ -161,7 +161,7 @@ Section MultivariateNormal.
     rewrite (sqrt_mult _ _ (pow_lt _ d hc) hD).
     rewrite (Quince.Hierarchy.DecField.decfield_inv_mult _ _ (Order.Rlt_neq _ (sqrt_lt_pos _ (pow_lt _ d hc)))
                (Order.Rlt_neq _ (sqrt_lt_pos _ hD))).
-    ring_paths.
+    cring_paths.
   Qed.
 
 End MultivariateNormal.
@@ -206,5 +206,5 @@ Proof.
   assert (e : gauss_cov (identity_matrix d) = identity_matrix (R := R) d).
   { unfold gauss_cov. rewrite matrix_transpose_identity. exact (matrix_mult_identity_l _). }
   rewrite <- (affine_density_mvn _ _ _ inv (transport (fun M => matrix_inverse M _) e^ inv)).
-  unfold affine_density. rewrite det_identity, Rabs_R1, matrix_apply_identity. ring_paths.
+  unfold affine_density. rewrite det_identity, Rabs_R1, matrix_apply_identity. cring_paths.
 Qed.

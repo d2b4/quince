@@ -24,8 +24,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
-From Quince.Hierarchy Require Import FinSets Operations Notations Monoid Group Ring Field DecField.
-From Quince.Reals Require Import Axioms Derived Ring Order.
+From Quince.Hierarchy Require Import FinSets Operations Notations Monoid Group Ring Field DecField CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order.
 From Quince.Combinatorics Require Import ListSum FiniteSum FiniteSumRing FinSubsets.
 From Quince.Algebra Require Import Module FreeModule Matrix MatrixRing.
 From Quince.LinearAlgebra Require Import Symmetric SymmetricIdempotent RankNullity RankSum.
@@ -78,8 +78,8 @@ Section CochranRank.
     { intros u v. unfold C. rewrite <- hsum.
       refine (sum_fin_ext k _ (fun i => A i u v - A j u v * kronecker k j i) _ @ _).
       - intro i. unfold M. destruct (dec (i = j)) as [e | ne].
-        + destruct e. rewrite kronecker_refl. ring_paths.
-        + rewrite (kronecker_neq k j i (fun e => ne e^)). ring_paths.
+        + destruct e. rewrite kronecker_refl. cring_paths.
+        + rewrite (kronecker_neq k j i (fun e => ne e^)). cring_paths.
       - refine ((sum_fin_minus k _ _)^ @ _).
         exact (ap (fun t => _ - t) (sum_kronecker k (fun _ => A j u v) j)). }
     assert (h0 : matrix_rank (M j) = 0%nat).
@@ -91,7 +91,7 @@ Section CochranRank.
     { intros i ne. unfold M.
       destruct (dec (i = j)) as [e | _]; [destruct (ne e) | exact (leq_refl _)]. }
     apply (idempotent_of_rank (A j) C).
-    - intros u v. unfold C. ring_paths.
+    - intros u v. unfold C. cring_paths.
     - refine (leq_trans (nat_add_r_monotone _ (rank_sum_le C M hM)) _).
       rewrite <- hr. exact (sum_fin_drop_nat _ _ j h0 hle).
   Qed.

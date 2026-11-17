@@ -28,8 +28,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Fin Operations Notations Projective.
-From Quince.Reals Require Import Axioms Derived Ring Inequalities.
+From Quince.Hierarchy Require Import Fin Operations Notations Projective CRingTactic.
+From Quince.Reals Require Import Axioms Derived Inequalities.
 From Quince.LinearAlgebra Require Import PermSum.
 From Quince.Topology Require Import CompactInterval CompactBox.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel MeasurableReal MeasurableConst
@@ -109,7 +109,7 @@ Section ProductDensity.
       rewrite (lintegral_ext _ _ (fun p => of_real (c (fst p) * k (snd p)))).
       2:{ intros [y t]. apply ap. cbn [fst snd]. rewrite rind_box_snoc.
           change (vec_density f n.+1 (vec_snoc (y, t))) with (vec_density f n y * f n t).
-          unfold c, k, I, f. ring_paths. }
+          unfold c, k, I, f. cring_paths. }
       pose proof (hd n).
       pose proof (measurable_rind I (borel_closed_interval (a (inr tt)) (b (inr tt)))).
       pose proof (measurable_real_mult (f n) (rind I)).

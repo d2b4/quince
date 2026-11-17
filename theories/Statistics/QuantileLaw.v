@@ -27,7 +27,7 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Subsets Projective CompleteField.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Dist Completeness.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Dist Completeness.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences LimitOrder IntervalCover.
 From Quince.Measure Require Import SigmaAlgebra Borel MeasurableMap MeasurableReal IntervalLength
