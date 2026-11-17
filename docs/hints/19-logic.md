@@ -1785,6 +1785,1406 @@ inverse, the pairing, computes on concrete sequences. A soundness theorem
 for the sorted first-order calculus in this fibration would read a
 context as (c3b) does; no row asks for it yet.
 
+## Subobjects and regular logic (a3)
+
+Continues (a), (b2a2b1) (`Logic/SubobjectFibration`) and (c2)
+(`Logic/FinitePowers`). Ready.
+
+**Statements.**
+
+- F1. Jacobs (1999), Lemma 1.7.5, p. 74: for categories `A`, `B` with
+  pullbacks and a pullback-preserving functor `K : A → B`, `K` extends
+  to morphisms of fibrations from the subobject fibration of `A` to
+  that of `B`, and from the codomain fibration of `A` to that of `B`.
+- F2. Jacobs (1999), Example 1.8.3 (iii), p. 81: for a finite-limit
+  preserving functor `F : A → B` between categories with finite limits,
+  the induced morphisms of codomain and subobject fibrations preserve
+  fibred finite limits. Fibrewise, this is: (F2a) each
+  `Sub(I) → Sub(F I)` preserves `⊤` and `∧`; (F2b) each
+  `A/I → B/F I` preserves the terminal object `id_I` and pullbacks.
+- F3. Jacobs (1999), p. 184 (unnumbered paragraph on conditional
+  equations): in a model `M` in `B` with finite limits,
+  `Eq(M(M_1), M(M'_1)) ∧ ⋯ ∧ Eq(M(M_n), M(M'_n))` in `Sub(M(Γ))` is
+  isomorphic to the single equaliser of the two context morphisms
+  `M(⟨M_1, …, M_n⟩), M(⟨M'_1, …, M'_n⟩) : M(Γ) ⇉ M(σ_1 × ⋯ × σ_n)`.
+
+Butz (BRICS LS-98-2), pp. 10-11, gives F2a for a regular functor, by the
+same remark that a functor preserving pullbacks preserves monos.
+
+Departures. Quince states "preserves finite limits" as preserving the
+terminal object and pullback squares (`PreservesPullbacks` below);
+`Categories/Continuity` has `PreservesLimits` for all small limits,
+which is more than the row needs. `Eq(u, v)` is the pullback of the
+diagonal along `⟨u, v⟩` (`sub_equalizer`), since Quince's subobjects do
+not carry a chosen equaliser. Quince's `fpow` is one-sorted, so F3 is
+given twice: for two equations into different objects (lemma 18) and
+for `n` equations into one object `X` (lemma 20). Jacobs's many-sorted
+form follows from lemma 18 by induction on `n`.
+
+**Route.**
+
+1. A morphism `m` is monic iff the square with `m` on two sides and
+   identities on the others is a pullback (Butz p. 10). So a
+   pullback-preserving functor preserves monos.
+2. `sub_fmap S := F(S)`; monotone by functoriality; `⊤` since
+   `F id = id`.
+3. `F` carries the chosen pullback of `S` along `u` to a pullback
+   square in `B`, which compares both ways with `B`'s chosen pullback of
+   `F S` along `F u`. Meets: `sub_meet S T` is the chosen pullback of
+   `T` along `S`, composed with `S` (`Logic/Subobject`), so step 3
+   gives `sub_fmap_meet`.
+4. The total functor on `sub_total`: objects `(c, S) ↦ (F c, F S)`,
+   morphisms by `fmor`. Cartesian maps are those with
+   `sub_pull f T ≤ S` (`iscartesian_sub_iff`), and step 3 carries this
+   inequality across.
+5. The codomain part: `arrow_fmap` on `arrow_category`; cartesian maps
+   are the pullback squares (`iscartesian_pullback`,
+   `pullback_iscartesian`), preserved by hypothesis.
+6. The fibres of the codomain fibration are slices. A square in `A/I`
+   is a pullback there iff it is one in `A` (lemma 2 of (b2b4)), so
+   `slice_fmap` preserves pullbacks; it sends `id_I` to `F id_I = id`,
+   terminal by lemma 1 of (b2b4).
+7. Equalisers: `h` factors through `sub_equalizer u v` iff
+   `h · u = h · v` (`factors_diag` and the pullback's universal
+   property). Both sides of F3 then have the same generalised elements:
+   `h` factors through each equaliser iff `h` factors through the
+   equaliser of the tuples, by `pbpair_pr1`, `pbpair_pr2` and
+   `ftuple_proj`. For lemma 20, induct on `n`, matching `sub_meets` with
+   `ftuple` (both recurse on the last coordinate).
+
+Test: for `n = 0` both sides of lemma 20 are `⊤`, since any two maps
+into `X^0 = 1` agree (`sub_meets_zero` below; the right side by hand).
+
+**Lemmas in build order.**
+
+1. `F` preserves pullback squares.
+
+```coq
+Definition PreservesPullbacks {C D : PreCategory} (F : Functor C D) : Type
+  := forall (a b c P : C) (f : hom a c) (g : hom b c) (p1 : hom P a) (p2 : hom P b),
+       IsPullback f g p1 p2 -> IsPullback (fmor F f) (fmor F g) (fmor F p1) (fmor F p2).
+```
+
+2. `m` monic iff its kernel square of identities is a pullback.
+
+```coq
+Lemma ismonic_iff_ispullback_id {C : PreCategory} {a c : C} (m : hom a c)
+  : IsMonic m <-> IsPullback m m (cat_id a) (cat_id a).
+```
+
+Lemmas 3-10 are in a section with
+`Context {C D : PreCategory} (F : Functor C D) (pres : PreservesPullbacks F).`,
+and from lemma 6 on also `(PB : Pullbacks C) (PB' : Pullbacks D)`.
+
+3. `F` preserves monos.
+
+```coq
+Lemma ismonic_fmor {a c : C} {m : hom a c} : IsMonic m -> IsMonic (fmor F m).
+```
+
+4. The map on subobjects, and 5. its monotonicity (proved in the
+   scratch file as shown).
+
+```coq
+Definition sub_fmap {c : C} (S : Subobject c) : Subobject (F c)
+  := Build_Subobject (F (sub_dom S)) (fmor F (sub_mor S)) (ismonic_fmor (sub_monic S)).
+
+Lemma sub_fmap_mono {c : C} {S T : Subobject c} : S ≤ T -> sub_fmap S ≤ sub_fmap T.
+Proof.
+  intros [k p]. exists (fmor F k). exact ((fmor_comp F k (sub_mor T))^ @ ap (fmor F) p).
+Defined.
+```
+
+6. `F ⊤ = ⊤`, one direction (the other is `sub_le_top`).
+
+```coq
+Lemma sub_fmap_top (c : C) : sub_top (F c) ≤ sub_fmap (sub_top c).
+```
+
+7. `F(u^* T) = (F u)^* (F T)`, and 8. `F(S ∧ T) = F S ∧ F T`.
+
+```coq
+Lemma sub_fmap_pull {c' c : C} (u : hom c' c) (T : Subobject c)
+  : (sub_fmap (sub_pull PB u T) ≤ sub_pull PB' (fmor F u) (sub_fmap T))
+    * (sub_pull PB' (fmor F u) (sub_fmap T) ≤ sub_fmap (sub_pull PB u T)).
+
+Lemma sub_fmap_meet {c : C} (S T : Subobject c)
+  : (sub_fmap (sub_meet PB S T) ≤ sub_meet PB' (sub_fmap S) (sub_fmap T))
+    * (sub_meet PB' (sub_fmap S) (sub_fmap T) ≤ sub_fmap (sub_meet PB S T)).
+```
+
+9. The functor between total categories, over `F`; its identity and
+   composition laws are proved in a scratch file by
+   `path_sub_total_hom` and `fmor_id`, `fmor_comp`.
+
+```coq
+Definition sub_total_fmap_ob (X : sub_total C) : sub_total D := (F X.1; sub_fmap X.2).
+
+Definition sub_total_fmap_mor {X Y : sub_total C} (m : hom X Y)
+  : hom (sub_total_fmap_ob X) (sub_total_fmap_ob Y)
+  := (fmor F m.1; (fmor F m.2.1;
+       (fmor_comp F _ _)^ @ ap (fmor F) m.2.2 @ fmor_comp F _ _)).
+
+Definition sub_total_fmap : Functor (sub_total C) (sub_total D)
+  := Build_Functor _ _ sub_total_fmap_ob (@sub_total_fmap_mor)
+       sub_total_fmap_id (@sub_total_fmap_comp).
+
+Example sub_total_fmap_over (X Y : sub_total C) (m : hom X Y)
+  : (fmor sub_total_fmap m).1 = fmor F m.1 := idpath.
+```
+
+10. It preserves cartesian morphisms (F1, subobject part).
+
+```coq
+Lemma iscartesian_sub_total_fmap {X Y : sub_total C} (m : hom X Y)
+  : IsCartesian (sub_proj C) m -> IsCartesian (sub_proj D) (fmor sub_total_fmap m).
+```
+
+11. The functor on arrow categories, and 12. it preserves cartesian
+    morphisms (F1, codomain part). Same section, without `PB`, `PB'`.
+
+```coq
+Definition arrow_fmap : Functor (arrow_category C) (arrow_category D).
+
+Lemma iscartesian_arrow_fmap {X Y : arrow_category C} (m : hom X Y)
+  : IsCartesian codomain_functor m -> IsCartesian codomain_functor (fmor arrow_fmap m).
+```
+
+13. The fibre functor `A/I → B/F I`, 14. preserving the terminal object
+    and 15. pullbacks (F2b). Section
+    `` Context `{Funext} {A B : PreCategory} (F : Functor A B) (pres : PreservesPullbacks F) (I : A). ``
+
+```coq
+Definition slice_fmap_ob (f : slice A I) : slice B (F I) := (F f.1; fmor F f.2).
+
+Definition slice_fmap_mor {f g : slice A I} (s : hom f g)
+  : hom (slice_fmap_ob f) (slice_fmap_ob g)
+  := (fmor F s.1; ap (fmor F) s.2 @ fmor_comp F s.1 g.2).
+
+Definition slice_fmap : Functor (slice A I) (slice B (F I)).
+
+Lemma slice_fmap_terminal
+  : IsTerminal (C := slice B (F I)) (slice_fmap_ob (exist (fun a : A => hom a I) I (cat_id I))).
+
+Lemma slice_fmap_ispullback {a b c P : slice A I} (f : hom a c) (g : hom b c)
+  (p1 : hom P a) (p2 : hom P b)
+  : IsPullback f g p1 p2
+    -> IsPullback (slice_fmap_mor f) (slice_fmap_mor g) (slice_fmap_mor p1) (slice_fmap_mor p2).
+
+Example slice_fmap_mor_over `{Funext} {A B : PreCategory} (F : Functor A B) (I : A)
+  {f g : slice A I} (s : hom f g) : (slice_fmap_mor F I s).1 = fmor F s.1 := idpath.
+```
+
+Lemmas 16-20 are in a section with
+`Context {C : PreCategory} {z : C} (tz : IsTerminal z) (PB : Pullbacks C).`
+
+16. `Eq(u, v)`, and 17. its generalised elements.
+
+```coq
+Definition sub_equalizer {a b : C} (u v : hom a b) : Subobject a
+  := sub_pull PB (pbpair tz PB u v) (sub_diag tz PB b).
+
+Lemma factors_sub_equalizer {a b x : C} (u v : hom a b) (h : hom x a)
+  : FactorsThrough h (sub_equalizer u v) <-> cat_comp h u = cat_comp h v.
+```
+
+18. F3 for two equations: `Eq(u_1, v_1) ∧ Eq(u_2, v_2) = Eq(⟨u_1, u_2⟩, ⟨v_1, v_2⟩)`.
+
+```coq
+Lemma sub_equalizer_meet {a b1 b2 : C} (u1 v1 : hom a b1) (u2 v2 : hom a b2)
+  : (sub_meet PB (sub_equalizer u1 v1) (sub_equalizer u2 v2)
+     ≤ sub_equalizer (pbpair tz PB u1 u2) (pbpair tz PB v1 v2))
+    * (sub_equalizer (pbpair tz PB u1 u2) (pbpair tz PB v1 v2)
+       ≤ sub_meet PB (sub_equalizer u1 v1) (sub_equalizer u2 v2)).
+```
+
+19. Finite meets over `Fin n`, recursing on the last coordinate as
+    `ftuple` does, and 20. F3 for `n` equations into one object.
+
+```coq
+Fixpoint sub_meets {a : C} (n : nat) : (Fin n -> Subobject a) -> Subobject a
+  := match n return (Fin n -> Subobject a) -> Subobject a with
+     | 0%nat => fun _ => sub_top a
+     | S n => fun S => sub_meet PB (sub_meets n (fun i => S (inl i))) (S (inr tt))
+     end.
+
+Lemma sub_equalizer_ftuple {a X : C} {n : nat} (u v : Fin n -> hom a X)
+  : (sub_meets n (fun i => sub_equalizer (u i) (v i))
+     ≤ sub_equalizer (ftuple tz PB X u) (ftuple tz PB X v))
+    * (sub_equalizer (ftuple tz PB X u) (ftuple tz PB X v)
+       ≤ sub_meets n (fun i => sub_equalizer (u i) (v i))).
+
+Example sub_meets_zero {a : C} (S : Fin 0 -> Subobject a) : sub_meets 0 S = sub_top a
+  := idpath.
+```
+
+**Already in Quince.** `Logic/Subobject` (`Subobject`, `sub_meet`,
+`sub_top`, `Pullbacks`); `Logic/SubobjectPullback` (`sub_pull`);
+`Logic/SubobjectImage` (`FactorsThrough`, `factors_top`,
+`factors_le`); `Logic/SubobjectStable` (`factors_meet`);
+`Logic/SubobjectFibration` (`sub_total`, `sub_proj`,
+`path_sub_total_hom`, `iscartesian_sub_iff`); `Categories/Comma`
+(`arrow_category`); `Categories/CodomainFibration` (`codomain_functor`,
+`iscartesian_pullback`, `pullback_iscartesian`);
+`Categories/CartesianMorphism` (`IsCartesian`); `Categories/Slice`
+(`slice`); `Categories/Equalizer` (`IsPullback`); `Logic/FinitePowers`
+(`pbpair`, `pbpair_pr1`, `pbpair_pr2`, `sub_diag`, `factors_diag`,
+`fpow`, `ftuple`, `ftuple_proj`). For the semantic special case,
+`Logic/RegularSoundness` has `factors_req` and `factors_reqs`
+(`h` factors through the interpretation of `⋀ s_i = t_i` iff
+`h · s_i = h · t_i` for each `i`), which a session can cite for F3 on
+interpreted terms. Quince lacks: preservation of pullbacks, the maps of
+fibrations induced by a functor, the slice's finite limits (lemmas 1-3
+of (b2b4)), and a named equaliser subobject.
+
+**Obstacles.** None classical. `IsPullback` is a property, but
+`sub_fmap_pull` compares two pullbacks, so prove it with the chosen
+`pb_lift` and `pb_hom_unique`, not by transport. The functor laws of
+`sub_total_fmap` need `sub_total_fmap` transparent (a `Defined`
+functor), or `sub_total_fmap_over` fails. (`pitfalls.md`, Other tactics:
+cbn, rewrite, change and apply) applies to the `fmor_comp` chains.
+
+**Split.**
+
+- (a3x1) Lemmas 1-12 and 16-20: subobject and codomain morphisms of
+  fibrations, the equaliser form of F3. Jacobs Lemma 1.7.5, p. 74;
+  Example 1.8.3 (iii), p. 81 (subobject part); p. 184; Butz pp. 10-11. One
+  or two files.
+- (a3x2) Lemmas 13-15: the codomain fibres. Needs (b2b4x1) for the
+  slice's terminal object and pullbacks. Jacobs Example 1.8.3 (iii),
+  p. 81 (codomain part).
+
+**Faults in the source.** Jacobs's Example 1.8.3 (iii), p. 81, cites
+"Proposition 1.7.5"; the result is Lemma 1.7.5 on p. 74. Checked on both
+rendered pages.
+
+**Checked against.** Jacobs, *Categorical Logic and Type Theory*, pp. 74,
+81, 184 (rendered pages); Butz, BRICS LS-98-2, pp. 10–11 (rendered pages).
+Jacobs's printed pages are PDF − 19; Butz's (BRICS LS-98-2) are PDF − 10.
+UniMath is cited at commit `5ed6c6b7` by file and line. The Quince
+declarations named were found by `git grep` at `a2c0a23c`; the statements
+typecheck at `f34319d0`, with their proofs `Admitted` unless a proof is
+shown, in a scratch file outside the repository.
+
+## Subobjects and regular logic (b2b3)
+
+Continues (b2b2) (`Logic/KernelPair`, `Logic/KernelPairImage`). Ready.
+A short hint: Butz gives a complete proof.
+
+**Statements.** Butz (BRICS LS-98-2), Lemma 2.3, p. 3, in a regular
+category in the sense of Definition 2.2, p. 3 (finite limits,
+coequalisers of kernel pairs, regular epis stable under pullback):
+
+- F1. (i) a regular epi is the coequaliser of its kernel pair;
+- F2. (ii) a regular epi that is mono is an isomorphism;
+- F3. (iii) the composite of two regular epis is a regular epi;
+- F4. (iv) if `g ∘ f` and `f` are regular epis, so is `g`.
+
+**Proof.** Butz, pp. 3-5, follow it. The proof of (i) goes through a
+second coequaliser `e'` of the kernel pair and an inverse pair of
+comparison maps; in Quince it is shorter to check the coequaliser
+property of `e` against the kernel pair directly: a map that
+coequalises the kernel pair coequalises `g1, g2` (they factor through
+the kernel pair by its universal property), so it factors through
+`e`. Parts (i), (ii) and (iv) need only pullbacks, (ii) none at all;
+(iii) needs stability, where Butz's step that the canonical map
+`e ×_{E'} e` is epi is Quince's `isepi_kernel_pair_map`. Gaps: in (iii) and (iv) Butz leaves the
+uniqueness of the factor implicit; it holds because `e' e`, respectively
+`f`, is epi (`isepi_regular_epi`). The proof of (iv) uses only that `f`
+is epi. Quince's `IsRegularEpi` is a mere proposition, so start each
+proof with `strip_truncations` on the hypotheses; the goal is a mere
+proposition (`pitfalls.md`, Other tactics: truncations, destruct and
+induction).
+
+**Lemmas.** Section `` Context `{Funext} {C : PreCategory}. ``;
+none of the statements uses `Funext`, so drop it unless a proof needs
+it.
+
+```coq
+Lemma iscoequalizer_kernel_pair (PB : Pullbacks C) {a b : C} {e : hom a b}
+  (R : IsRegularEpi e)
+  : IsCoequalizer (pb_pr1 (PB _ _ _ e e)) (pb_pr2 (PB _ _ _ e e)) e.
+
+Lemma isiso_regular_epi_monic {a b : C} {e : hom a b}
+  (R : IsRegularEpi e) (m : IsMonic e) : IsIso e.
+
+Lemma isregularepi_comp (PB : Pullbacks C) (st : RegularEpiPullbackStable PB)
+  {a b c : C} {e : hom a b} {e' : hom b c}
+  (R : IsRegularEpi e) (R' : IsRegularEpi e') : IsRegularEpi (cat_comp e e').
+
+Lemma isregularepi_cancel (PB : Pullbacks C) {x y z : C} {f : hom x y} {g : hom y z}
+  (Rfg : IsRegularEpi (cat_comp f g)) (Rf : IsRegularEpi f) : IsRegularEpi g.
+```
+
+One more lemma, used by (b2b4): a regular epi followed by an iso is a
+regular epi.
+
+```coq
+Lemma isregularepi_comp_iso {a b c : C} {e : hom a b} {i : hom b c}
+  (R : IsRegularEpi e) (I : IsIso i) : IsRegularEpi (cat_comp e i).
+```
+
+Test, proved in a scratch file:
+
+```coq
+Example isregularepi_id_example {C : PreCategory} (a : C)
+  : IsRegularEpi (cat_id a).
+Proof.
+  apply (isregularepi_coequalizer (g1 := cat_id a) (g2 := cat_id a)).
+  split; [reflexivity|].
+  intros c h _. apply (Build_Contr {k : hom a c & cat_comp (cat_id a) k = h} (h; id_left h)).
+  intros [k p]. srapply path_sigma_hprop. exact (p^ @ id_left k).
+Defined.
+```
+
+**Already in Quince.** `Logic/RegularEpi` (`IsRegularEpi`,
+`isregularepi_coequalizer`, `isepi_regular_epi`,
+`RegularEpiPullbackStable`); `Categories/Coequalizer`
+(`IsCoequalizer`); `Logic/KernelPair` (`kernel_pair_map`,
+`isepi_kernel_pair_map`, `pullback_square_epi`);
+`Categories/MonicEpi` (`isepi_comp`).
+
+**Checked against.** Butz, BRICS LS-98-2, p. 3 (rendered pages), pp. 3–5
+(page text). Jacobs's printed pages are PDF − 19; Butz's (BRICS LS-98-2) are
+PDF − 10. UniMath is cited at commit `5ed6c6b7` by file and line. The Quince
+declarations named were found by `git grep` at `a2c0a23c`; the statements
+typecheck at `f34319d0`, with their proofs `Admitted` unless a proof is
+shown, in a scratch file outside the repository.
+
+## Subobjects and regular logic (b2b4)
+
+Continues (b2b2). Ready; part x2 needs (b2b3).
+
+**Statements.**
+
+- F1. Butz (BRICS LS-98-2), Exercise E.9, p. 33: for a regular category
+  `C`, the slice `C/C'` is regular for each object `C'`.
+- F2. Butz, Exercise E.8, p. 33: for a (small) regular category `C` and
+  a (small) category `D`, the functor category `[D, C]` is regular.
+
+Butz gives no proof. Regularity here is Butz's Definition 2.2, p. 3,
+which Quince's `regular_of_kernel_pairs` turns into `IsRegular`. The
+smallness in E.8 is not needed: Quince's `functor_precategory` exists
+for any `D` and `C` (with `Funext`).
+
+**Route.**
+
+1. Slice. The terminal object is `id_X`. A square in `C/X` is a
+   pullback there iff its underlying square is a pullback in `C`
+   (a cone in `C/X` is a cone in `C` with its map to `X`, and the
+   mediating map inherits it). So `C`'s chosen pullbacks give
+   `slice_pullbacks`.
+2. A morphism `h` of `C/X` is a regular epi there iff `h.1` is one in
+   `C`. Forward: a coequaliser in `C/X` is one in `C`, because a map
+   `k : b.1 → c` in `C` coequalising the pair becomes a slice map into
+   `c` paired with `X` by `pbpair k (b.2)`, and the product projection
+   recovers the factor. Backward: by (b2b3) F1 `h.1` coequalises its
+   kernel pair, which lies over `X`.
+3. With step 2, stability and kernel-pair coequalisers transfer from
+   `C`, and `regular_of_kernel_pairs` gives F1.
+4. Functor category. Constant terminal functor; pointwise chosen
+   pullbacks, made functorial by `pb_lift`; a pointwise pullback square
+   is a pullback, and a pointwise coequaliser is a coequaliser.
+5. A natural transformation is a regular epi iff each component is.
+   Backward: the pointwise kernel-pair coequalisers from `KC` form a
+   coequaliser in `[D, C]` (step 4). Forward: by (b2b3) F1 in `[D, C]`,
+   `α` is the coequaliser of its pointwise kernel pair; so is the
+   pointwise coequaliser `q` of step 4; the comparison iso `i` gives
+   `α = q · i`, and each component `q_d · i_d` is a regular epi by
+   `isregularepi_comp_iso`.
+6. Stability and kernel-pair coequalisers are then pointwise, and
+   `regular_of_kernel_pairs` gives F2.
+
+**Lemmas in build order.** Slice part in a section
+`` Context `{Funext} {C : PreCategory} (X : C). `` with
+`Local Notation CX := (slice C X).`
+
+```coq
+Lemma slice_terminal : IsTerminal (C := CX) (exist (fun a : C => hom a X) X (cat_id X)).
+
+Lemma slice_ispullback_iff {a b c P : CX} (f : hom a c) (g : hom b c)
+  (p1 : hom P a) (p2 : hom P b)
+  : IsPullback f g p1 p2 <-> IsPullback f.1 g.1 p1.1 p2.1.
+
+Definition slice_pullbacks (PB : Pullbacks C) : Pullbacks CX.
+
+Lemma isregularepi_slice_iff {z : C} (tz : IsTerminal z) (PB : Pullbacks C)
+  {a b : CX} (h : hom a b)
+  : IsRegularEpi h <-> IsRegularEpi h.1.
+
+Lemma slice_regular_epi_stable {z : C} (tz : IsTerminal z) (PB : Pullbacks C)
+  (st : RegularEpiPullbackStable PB)
+  : RegularEpiPullbackStable (slice_pullbacks PB).
+
+Definition slice_kernel_pair_coequalizers (PB : Pullbacks C)
+  (KC : KernelPairCoequalizers PB)
+  : KernelPairCoequalizers (slice_pullbacks PB).
+
+Definition slice_regular {z : C} (tz : IsTerminal z) (PB : Pullbacks C)
+  (KC : KernelPairCoequalizers PB) (st : RegularEpiPullbackStable PB)
+  : IsRegular CX
+  := regular_of_kernel_pairs slice_terminal (slice_pullbacks PB)
+       (slice_kernel_pair_coequalizers PB KC) (slice_regular_epi_stable tz PB st).
+```
+
+These are lemmas 1-7. Functor part, lemmas 8-17, in a section
+`` Context `{Funext} (D C : PreCategory). `` with
+`Local Notation DC := (functor_precategory D C).`
+
+```coq
+Definition functor_const (z : C) : Functor D C
+  := Build_Functor D C (fun _ => z) (fun _ _ _ => cat_id z) (fun _ => idpath)
+       (fun _ _ _ _ _ => (id_left _)^).
+
+Lemma functor_terminal {z : C} (tz : IsTerminal z) : IsTerminal (C := DC) (functor_const z).
+
+Definition functor_pullbacks (PB : Pullbacks C) : Pullbacks DC.
+
+Lemma functor_ispullback_pointwise {F G K P : DC} (f : hom F K) (g : hom G K)
+  (p1 : hom P F) (p2 : hom P G)
+  : (forall d : D, IsPullback (f d) (g d) (p1 d) (p2 d)) -> IsPullback f g p1 p2.
+
+Lemma functor_iscoequalizer_pointwise {F G Q : DC} (s t : hom F G) (q : hom G Q)
+  : (forall d : D, IsCoequalizer (s d) (t d) (q d)) -> IsCoequalizer s t q.
+
+Lemma isregularepi_functor_pointwise (PB : Pullbacks C) {F G : DC} (a : hom F G)
+  : (forall d : D, IsRegularEpi (a d)) -> IsRegularEpi a.
+
+Lemma pointwise_isregularepi_functor (PB : Pullbacks C) (KC : KernelPairCoequalizers PB)
+  {F G : DC} (a : hom F G) (R : IsRegularEpi a) (d : D) : IsRegularEpi (a d).
+
+Definition functor_kernel_pair_coequalizers (PB : Pullbacks C)
+  (KC : KernelPairCoequalizers PB) : KernelPairCoequalizers (functor_pullbacks PB).
+
+Lemma functor_regular_epi_stable (PB : Pullbacks C) (KC : KernelPairCoequalizers PB)
+  (st : RegularEpiPullbackStable PB) : RegularEpiPullbackStable (functor_pullbacks PB).
+
+Definition functor_regular {z : C} (tz : IsTerminal z) (PB : Pullbacks C)
+  (KC : KernelPairCoequalizers PB) (st : RegularEpiPullbackStable PB)
+  : IsRegular DC
+  := regular_of_kernel_pairs (functor_terminal tz) (functor_pullbacks PB)
+       (functor_kernel_pair_coequalizers PB KC) (functor_regular_epi_stable PB KC st).
+
+Example functor_const_fmor `{Funext} (D C : PreCategory) (z : C) {d d' : D} (f : hom d d')
+  : fmor (functor_const D C z) f = cat_id z := idpath.
+```
+
+**Already in Quince.** `Categories/Slice` (`slice`);
+`Categories/FunctorCategory` (`functor_precategory`, with `Funext`);
+`Categories/Functor` (`Functor`); `Logic/KernelPairImage`
+(`KernelPairCoequalizers`, `CoequalizerOf`, `regular_of_kernel_pairs`,
+`iscoequalizer_compare`); `Logic/RegularEpi` (`IsRegularEpi`,
+`RegularEpiPullbackStable`); `Logic/FinitePowers` (`pbpair`). Quince
+lacks limits in slices and pointwise limits and colimits in functor
+categories.
+
+**Obstacles.** Both results take Butz's data (`tz`, `PB`, `KC`, `st`)
+for `C`, not a bare `IsRegular C`: Jacobs's form has chosen images, and
+recovering coequalisers of kernel pairs from it is a separate step that
+Quince does not have. A session that wants `IsRegular C` as the
+hypothesis should state that converse first. `functor_pullbacks` must
+pick the pullback at each `d` and build the functor's action by
+`pb_lift`; naturality then follows from `pb_hom_unique`. Keep the
+section variable `Funext` named, or name it `fe` if a later binder is
+called `H` (`pitfalls.md`, Other tactics: arguments, names and
+unification).
+
+**Split.**
+
+- (b2b4x1) Lemmas 1-3: slice terminal object and pullbacks. Butz E.9,
+  p. 33. Also used by (a3x2).
+- (b2b4x2) Lemmas 4-7: slice regular. Needs (b2b3). Butz E.9, p. 33.
+- (b2b4x3) Lemmas 8-17: functor category regular. Needs (b2b3). Butz
+  E.8, p. 33.
+
+**Checked against.** Butz, BRICS LS-98-2, pp. 3, 33 (rendered pages).
+Jacobs's printed pages are PDF − 19; Butz's (BRICS LS-98-2) are PDF − 10.
+UniMath is cited at commit `5ed6c6b7` by file and line. The Quince
+declarations named were found by `git grep` at `a2c0a23c`; the statements
+typecheck at `f34319d0`, with their proofs `Admitted` unless a proof is
+shown, in a scratch file outside the repository.
+
+## Subobjects and regular logic (c2b)
+
+Continues (c2) (`Logic/RegularSemantics`). Ready.
+
+**Statements.** Butz (BRICS LS-98-2), p. 19 (the paragraph on
+subscripts), for an interpretation `M` in a regular category:
+
+- F1. For a closed regular formula `p`, `{· | p}^(M) ↣ 1` pulled back
+  along `!` is `{x̄ | p}^(M)`; conversely, if `!_{X^(M)}` is a regular
+  epi, `{· | p}^(M) = ∃_{!} {x̄ | p}^(M)`.
+- F2. `X^(M)` has global support (`!_{X^(M)}` a regular epi) iff
+  `M ⊨ ∃x. x = x`.
+
+Departures. Global support is stated as: the image of `!` is `⊤`
+(`IsCover`), which makes sense in any `IsRegular`; under Butz's data
+(`regular_of_kernel_pairs`) it is equivalent to `!` being a regular epi
+(lemmas 1 and 6). Butz's `x̄` ranges over the product `X̄^(M)` of the
+sorts; Quince is one-sorted, so `x̄` is `n` variables and `X̄^(M)` is
+`X^n`, whose global support follows from that of `X` (lemma 7). The
+first half of F1 is `rinterp_rsubst` and needs no new lemma.
+
+**Route.**
+
+1. A regular epi covers. Let `u` be the coequaliser of `g1, g2` and
+   factor it as `e` followed by the image's monic `m` (`im_factor`).
+   Then `e` coequalises `g1, g2` too, since `m` is monic, so `e = u`
+   followed by some `k`; `k` followed by `m` is the identity because
+   `u` is epi, and `m` followed by `k` is the identity because `m` is
+   monic. So `m` is an iso and the image is `⊤`.
+2. `∃_u u^* S = S` when `u` covers: `≤` is the counit of `∃_u ⊣ u^*`
+   (`sub_exists_adj`); `≥` is Frobenius (`regular_frobenius` with its
+   `S := ⊤_a` and its `T := S`): `∃_u ⊤ ∧ S ≤ ∃_u (⊤ ∧ u^* S)`, and
+   `∃_u ⊤ = ⊤`.
+3. Covers are stable under the chosen pullbacks (`reg_stable`) and
+   compose (`sub_exists_comp`). So `X^n → 1` covers by induction on
+   `n`, since `fpow (S n)` is the pullback of `X → 1` along
+   `fpow n → 1`.
+4. F1: apply step 2 to `u = !_{X^n}` and `S = {· | p}`, rewriting
+   `u^* S` as `{x̄ | p}` by `rinterp_rsubst` with the empty substitution
+   `rclose`.
+5. F2: `∃x. x = x` at `n = 0` is `∃_{pbpr1}` of the diagonal on
+   `X^1 = pbprod_ob 1 X` (`rinterp_inhabited_unfold`), and the
+   interpretation of `x = x` is `⊤` (`factors_req`). `pbpr2` is an iso,
+   so `∃_{pbpr1} ⊤ = ⊤` iff `X → 1` covers.
+
+Test, by hand in sets: `X = ∅`, `p = ⊤`, `n = 1`. Then `{x | ⊤} = ∅`
+and `∃_! ∅ = ∅ ≠ {·} = {· | ⊤}`, so the global support hypothesis of F1
+cannot be dropped; and `M ⊭ ∃x. x = x`, as F2 says.
+
+**Lemmas in build order.**
+
+1. Covers.
+
+```coq
+Definition IsCover {C : PreCategory} (IM : Images C) {a c : C} (u : hom a c) : Type
+  := sub_top c ≤ sub_exists IM u (sub_top a).
+```
+
+Lemmas 2-5 are in a section with `Context {C : PreCategory} (R : IsRegular C).`,
+`PB := reg_pullbacks R` and `IM := reg_images R`.
+
+2. A regular epi covers. 3. `∃_u u^* S = S` along a cover. 4. Covers
+   are stable under the chosen pullbacks, and 5. compose.
+
+```coq
+Lemma iscover_regular_epi {a c : C} {u : hom a c} : IsRegularEpi u -> IsCover IM u.
+
+Lemma sub_exists_pull_cover {a c : C} (u : hom a c) (cu : IsCover IM u) (S : Subobject c)
+  : (S ≤ sub_exists IM u (sub_pull PB u S)) * (sub_exists IM u (sub_pull PB u S) ≤ S).
+
+Lemma iscover_pull {l i j : C} (w : hom l j) (u : hom i j)
+  : IsCover IM u -> IsCover IM (pb_pr1 (PB _ _ _ w u)).
+
+Lemma iscover_comp {a b c : C} (g : hom a b) (h : hom b c)
+  : IsCover IM g -> IsCover IM h -> IsCover IM (cat_comp g h).
+```
+
+6. Under Butz's data a cover is a regular epi.
+
+```coq
+Lemma isregularepi_cover_kp {C : PreCategory} {z : C} (tz : IsTerminal z) (PB : Pullbacks C)
+  (KC : KernelPairCoequalizers PB) (st : RegularEpiPullbackStable PB) {a c : C} (u : hom a c)
+  : IsCover (reg_images (regular_of_kernel_pairs tz PB KC st)) u -> IsRegularEpi u.
+```
+
+Lemmas 7-10 are in a section with
+`Context {C : PreCategory} {R : IsRegular C} {Sg : FolSig} (M : RegStructure R Sg).`,
+`tz := reg_isterminal R`, `X := rs_carrier M`, `pw := fpow tz PB X`.
+
+7. The empty substitution, and global support of the powers.
+
+```coq
+Definition rclose {n : nat} : Fin 0 -> term Sg n := Empty_rec.
+
+Lemma iscover_fpow (cX : IsCover IM (term_mor tz X)) (n : nat)
+  : IsCover IM (term_mor tz (pw n)).
+```
+
+8. F1: `{· | p} = ∃_! {x̄ | p}` along a cover. Here
+   `rinterp_sub M rclose : pw n → pw 0` is the map `!`.
+
+```coq
+Theorem rinterp_closed_exists (cX : IsCover IM (term_mor tz X)) (n : nat) (p : rform Sg 0)
+  : (rinterp M p ≤ sub_exists IM (rinterp_sub M (@rclose n)) (rinterp M (rsubst p rclose)))
+    * (sub_exists IM (rinterp_sub M (@rclose n)) (rinterp M (rsubst p rclose)) ≤ rinterp M p).
+```
+
+9. F2.
+
+```coq
+Theorem iscover_iff_models_inhabited
+  : IsCover IM (term_mor tz X)
+    <-> sub_top (pw 0) ≤ rinterp M (rex (req (tvar (inr tt : Fin 1)) (tvar (inr tt : Fin 1)))).
+```
+
+10. Tests, both `idpath`: the bound variable of `rex` is the last
+    coordinate, and `rclose` at `n = 0`.
+
+```coq
+Example rinterp_inhabited_unfold {C : PreCategory} {R : IsRegular C} {Sg : FolSig}
+  (M : RegStructure R Sg)
+  : rinterp M (rex (req (tvar (inr tt : Fin 1)) (tvar (inr tt : Fin 1))))
+    = sub_exists (reg_images R) (pbpr1 (reg_isterminal R) (reg_pullbacks R))
+        (rinterp M (req (tvar (inr tt : Fin 1)) (tvar (inr tt : Fin 1)))) := idpath.
+
+Example rclose_zero {Sg : FolSig} : @rclose Sg 0 = Empty_rec := idpath.
+```
+
+**Already in Quince.** `Logic/RegularCategory` (`IsRegular`,
+`regular_frobenius`); `Logic/SubobjectExists` (`sub_exists`,
+`sub_exists_adj`, `sub_exists_comp`); `Logic/SubobjectImage`
+(`ImageOf`, `Images`); `Logic/SubobjectStable` (`StableImages`);
+`Logic/RegularSemantics` (`RegStructure`, `rinterp`, `rinterp_sub`,
+`rinterp_rsubst`); `Logic/RegularSoundness` (`factors_req`);
+`Logic/RegularSyntax` (`rex`, `req`); `Logic/FinitePowers` (`fpow`,
+`term_mor`, `pbpr1`); `Logic/KernelPairImage`
+(`regular_of_kernel_pairs`); `Logic/RegularCoproducts`
+(`factors_iff_top_le_pull`). Quince lacks a notion of cover.
+
+**Obstacles.** None classical. Write `(inr tt : Fin 1)`: a bare
+`inr tt` does not elaborate as a `Fin`. The pairs of inequalities
+above typecheck with `*`; inside a Σ-type under `hierarchy_scope`
+(as in (c3c)'s `RegStructureHom`) `*` was read as `Operations.mult`, and
+`prod` fixed it (`pitfalls.md`, Notations, "Scopes and numerals").
+
+**Split.** One session: lemmas 1-10, Butz p. 19. If it runs long,
+(c2bx1) lemmas 1-6, (c2bx2) lemmas 7-10.
+
+**Checked against.** Butz, BRICS LS-98-2, p. 19 (rendered pages). Jacobs's
+printed pages are PDF − 19; Butz's (BRICS LS-98-2) are PDF − 10. UniMath is
+cited at commit `5ed6c6b7` by file and line. The Quince declarations named
+were found by `git grep` at `a2c0a23c`; the statements typecheck at
+`f34319d0`, with their proofs `Admitted` unless a proof is shown, in a
+scratch file outside the repository.
+
+## Subobjects and regular logic (c3c)
+
+Continues (c3) (`Logic/RegularSoundness`). Ready.
+
+**Statements.** Butz (BRICS LS-98-2), pp. 16-17:
+
+- F1. p. 16, continued on p. 17 (definition): a morphism `h : M → N`
+  of models of `T` in `C` is a family `h_X : X^(M) → X^(N)` such that
+  `h_X ∘ c^(M) = c^(N)` for each constant `c : X`,
+  `h_Y ∘ f^(M) = f^(N) ∘ (h_{X_1} × ⋯ × h_{X_n})` for each function
+  symbol `f : X̄ → Y`, and `(h_{X_1} × ⋯ × h_{X_n}) ∘ i^(M)` factors
+  through `R^(N) ↪ X̄^(N)` for each relation symbol `R ↣ X̄`. With these
+  morphisms the models form a category `Mod(T, C)`.
+- F2. p. 17, "By induction": for each term `t(z̄)` of type `Y`,
+  `h_Y ∘ t^(M) = t^(N) ∘ h_{Z̄}`; for each regular formula `φ(z̄)`, the
+  composite `{z̄ | φ}^(M) ↪ Z̄^(M) → Z̄^(N)` factors through
+  `{z̄ | φ}^(N)`.
+
+Departures. One-sorted, to match `RegStructure` and R(T) in Quince:
+one map `h : X^(M) → X^(N)`, and `h × ⋯ × h` is `fpow_map h n`.
+Constants are function symbols of arity 0, so the first condition is
+the second at `n = 0` (`fpow_map_zero`). `Mod(T, C)` is the full
+subcategory of the structures on the models of `T`. F2 is not needed
+for the category, but (d5d2) needs it.
+
+**Route.**
+
+1. `fpow_map h n := ftuple (fun i => π_i · h)`; it commutes with the
+   projections (proved), so it is functorial by `ftuple`'s uniqueness.
+2. Structure morphisms as a Σ-type over `h` of a path family and a
+   `FactorsThrough` family, both mere propositions (hom-sets are sets;
+   `FactorsThrough` into a mono is an hprop), so equal when their maps
+   are (`path_regstructurehom`, proved).
+3. Identity and composition; the category of structures; `Mod(T, C)`
+   by `full_subcategory`.
+4. F2 for terms by induction on `t`: a variable is a projection
+   (lemma 1), an application is the function-symbol square after
+   `ftuple`.
+5. F2 for formulas by induction on `φ`: `⊤` trivially; `s = t` by
+   `factors_req` and step 4; `∧` by `factors_meet`; atoms by the
+   relation condition after step 4; `∃` by `sub_exists_adj`: the image
+   of `{z̄ x | φ}^(M)` under the projection lies below the pullback
+   along `h^n` of `{z̄ | ∃x φ}^(N)`, because `h^{n+1}` commutes with the
+   projection `pbpr1`.
+
+**Lemmas in build order.** Section
+`Context {C : PreCategory} {z : C} (tz : IsTerminal z) (PB : Pullbacks C).`
+
+1. `h × ⋯ × h`, its projections (proved), identity and composition.
+
+```coq
+Definition fpow_map {X Y : C} (h : hom X Y) (n : nat) : hom (fpow tz PB X n) (fpow tz PB Y n)
+  := ftuple tz PB Y (fun i => cat_comp (fpow_proj tz PB X i) h).
+
+Lemma fpow_map_proj {X Y : C} (h : hom X Y) {n : nat} (i : Fin n)
+  : cat_comp (fpow_map h n) (fpow_proj tz PB Y i) = cat_comp (fpow_proj tz PB X i) h.
+Proof. exact (ftuple_proj tz PB Y _ i). Defined.
+
+Lemma fpow_map_id (X : C) (n : nat) : fpow_map (cat_id X) n = cat_id (fpow tz PB X n).
+
+Lemma fpow_map_comp {X Y Z : C} (h : hom X Y) (k : hom Y Z) (n : nat)
+  : fpow_map (cat_comp h k) n = cat_comp (fpow_map h n) (fpow_map k n).
+
+Example fpow_map_zero {C : PreCategory} {z : C} (tz : IsTerminal z) (PB : Pullbacks C)
+  {X Y : C} (h : hom X Y) : fpow_map tz PB h 0 = term_mor tz z := idpath.
+```
+
+Lemmas 2-6 in a section
+`` Context `{Funext} {C : PreCategory} {R : IsRegular C} {Sg : FolSig}. ``
+with `tz := reg_isterminal R` and `PB := reg_pullbacks R`
+(lemma 4 was typechecked with `R` explicit).
+
+2. F1, the morphisms; they form a set and are equal when their maps
+   are (proved).
+
+```coq
+Definition RegStructureHom (M N : RegStructure R Sg) : Type
+  := {h : hom (rs_carrier M) (rs_carrier N)
+      & prod (forall f : fol_func Sg,
+           cat_comp (rs_func M f) h
+           = cat_comp (fpow_map tz PB h (fol_func_arity f)) (rs_func N f))
+        (forall P : fol_pred Sg,
+             FactorsThrough (cat_comp (sub_mor (rs_pred M P)) (fpow_map tz PB h _))
+               (rs_pred N P))}.
+
+Global Instance ishset_regstructurehom (M N : RegStructure R Sg) : IsHSet (RegStructureHom M N).
+
+Lemma path_regstructurehom {M N : RegStructure R Sg} (h k : RegStructureHom M N)
+  : h.1 = k.1 -> h = k.
+Proof. exact (path_sigma_hprop h k). Defined.
+```
+
+3. Identity and composition, and 4. the category of structures, with
+   `Mod(T, C)` the full subcategory on the models. (Typechecked with the full
+   subcategory named `reg_model_full`, beside an earlier opaque
+   `reg_model_cat`. A session should use the name `reg_model_cat` for
+   the full subcategory.)
+
+```coq
+Definition regstructurehom_id (M : RegStructure R Sg) : RegStructureHom M M.
+
+Definition regstructurehom_comp {M N K : RegStructure R Sg}
+  (h : RegStructureHom M N) (k : RegStructureHom N K) : RegStructureHom M K.
+
+#[local] Instance hom_regstructure : Hom (RegStructure R Sg) := RegStructureHom.
+#[local] Instance catid_regstructure : CatId (RegStructure R Sg) := regstructurehom_id.
+#[local] Instance catcomp_regstructure : CatComp (RegStructure R Sg)
+  := fun M N K h k => regstructurehom_comp h k.
+#[local] Instance isprecategory_regstructure : IsPreCategory (RegStructure R Sg).
+
+Definition reg_structure_cat : PreCategory
+  := Build_PreCategory (RegStructure R Sg) _ _ _ _.
+
+Example reg_structure_cat_hom (M N : reg_structure_cat)
+  : hom M N = RegStructureHom M N := idpath.
+
+Definition reg_model_full (T : RegTheory Sg) : PreCategory
+  := full_subcategory reg_structure_cat (fun M => RegModel (R := R) (Sg := Sg) M T).
+
+Definition RegModelOb (T : RegTheory Sg) : Type
+  := {M : RegStructure R Sg & RegModel M T}.
+```
+
+`RegModelOb T` is the object type of `reg_model_full T`
+(`full_subcategory` takes the Σ-type over `Pobj`).
+
+5. F2 for terms, and 6. for formulas.
+
+```coq
+Lemma rinterp_term_hom {M N : RegStructure R Sg} (h : RegStructureHom M N) {n : nat}
+  (t : term Sg n)
+  : cat_comp (rinterp_term M t) h.1 = cat_comp (fpow_map tz PB h.1 n) (rinterp_term N t).
+
+Lemma rinterp_hom {M N : RegStructure R Sg} (h : RegStructureHom M N) {n : nat}
+  (φ : rform Sg n)
+  : FactorsThrough (cat_comp (sub_mor (rinterp M φ)) (fpow_map tz PB h.1 n)) (rinterp N φ).
+```
+
+**Already in Quince.** `Logic/RegularSemantics` (`RegStructure`,
+`rs_carrier`, `rs_func`, `rs_pred`, `rinterp`, `rinterp_term`);
+`Logic/RegularSoundness` (`RegModel`, `factors_req`);
+`Logic/RegularCalculus` (`RegTheory`); `Logic/FinitePowers` (`fpow`,
+`fpow_proj`, `ftuple`, `ftuple_proj`, `term_mor`);
+`Logic/SubobjectImage` (`FactorsThrough`); `Logic/SubobjectStable`
+(`factors_meet`); `Logic/SubobjectExists` (`sub_exists_adj`);
+`Categories/SigmaCategory` (`full_subcategory`). Quince lacks maps of
+structures.
+
+**Obstacles.** None classical. `ishset_regstructurehom` needs `Funext`
+(the fields are dependent functions). The instance names
+`hom_regstructure` and friends follow `hom_slice` in
+`Categories/Slice`.
+
+**Split.** (c3cx1) lemmas 1-4, Butz pp. 16-17; (c3cx2) lemmas 5-6,
+Butz p. 17.
+
+**Checked against.** Butz, BRICS LS-98-2, pp. 16–17 (rendered pages).
+Jacobs's printed pages are PDF − 19; Butz's (BRICS LS-98-2) are PDF − 10.
+UniMath is cited at commit `5ed6c6b7` by file and line. The Quince
+declarations named were found by `git grep` at `a2c0a23c`; the statements
+typecheck at `f34319d0`, with their proofs `Admitted` unless a proof is
+shown, in a scratch file outside the repository.
+
+## Subobjects and regular logic (d5d2)
+
+Continues (d5d) (`Logic/RegularCompleteness`). Blocked on (c3c) and
+(a3x1); the equivalence itself (x5) is a far target.
+
+**Statements.** Butz (BRICS LS-98-2):
+
+- F1. p. 10 (definition): a functor between regular categories is
+  regular if it preserves finite limits and coequalisers of kernel
+  pairs.
+- F2. Lemma 2.10, p. 11: a regular functor preserves inverse images and
+  images.
+- F3. p. 17 and Lemma 3.5, p. 18: a regular functor `F : C → D` sends a
+  model `M` of `T` to the model `F(M)`, with `X^(F(M)) = F(X^(M))` and
+  `{x̄ | φ}^(F(M)) = F({x̄ | φ}^(M))`, and induces a functor
+  `F_T : Mod(T, C) → Mod(T, D)`. Footnote 5, p. 17: `F` need not
+  preserve the chosen terminal object, products and equalisers; the
+  equalities hold up to the canonical isomorphisms.
+- F4. Lemma 2.8, p. 8: for each total and functional relation
+  `R ↣ X × Y` there is a unique arrow `f : X → Y` with
+  `R = graph(f)`.
+- F5. p. 30: the functors `𝔐_C : RegCat(R(T), C) → Mod(T, C)`,
+  `F ↦ F_T(U)`, and `𝔉_C : Mod(T, C) → RegCat(R(T), C)`, sending `M`
+  to `{x̄ | p} ↦ {x̄ | p}^(M)` and `{γ}` to the unique `f` with
+  `graph(f) = {(x̄, ȳ) | γ}^(M)` (by F4).
+- F6. Theorem 6.5, p. 31: `𝔐_C` and `𝔉_C` induce an equivalence
+  `Mod(T, C) ≅ RegCat(R(T), C)`, natural in `C`.
+
+Butz's proof of F6 is one line ("straightforward from the explicit
+definition"); the content is in F3-F5.
+
+Departures. Quince's R(T) (`rtc_cat`, `rtc_regular`) is one-sorted and
+needs `Univalence`. `IsRegularFunctor` below asks for preservation of
+the terminal object, pullback squares and regular epis; given
+pullbacks, preserving regular epis is equivalent to preserving
+coequalisers of kernel pairs ((b2b3) F1 in both categories). F6 is
+stated for fixed `C`; naturality in `C` is Lemma 3.5's square and is
+left out of the lemmas.
+
+**Route.**
+
+1. Regular functors (F1), and the comparison isomorphisms
+   `G(X)^n ≅ G(X^n)` of footnote 5, by induction on `n` from the
+   preserved terminal object and pullbacks.
+2. F2 by (a3x1)'s `sub_fmap_pull` and, for images, by the regular epi
+   of the image factorisation being preserved.
+3. F3: `reg_structure_fmap` transports carrier, functions (composed
+   with the comparison isos) and predicates (`sub_fmap`, pulled back
+   along the comparison). Its interpretation commutes with `G` by
+   induction on formulas, using step 2 for `∃` and `sub_fmap_meet` for
+   `∧`; models go to models (`regmodel_fmap`, proved).
+4. F4 in a regular category: the graph's first projection is an iso
+   (total: a cover; functional: monic), and `f` is its inverse
+   followed by the second projection. `Logic/RegularCoproducts` has
+   `graph_mor u : a → c × a` (`⟨u, id⟩`) and `Logic/LogosConverse` has
+   `sub_graph` and `graph_pr1`, over chosen binary products; reuse them.
+5. `𝔐_C` on objects is `G ↦ G(U)` with `U` the generic model
+   (`rt_generic`, `rt_generic_model`). `𝔉_C` sends `M` to the functor
+   of F5; it is regular by soundness (`reg_soundness`) and step 3.
+6. F6: both composites are isomorphic to the identity: `𝔐_C(𝔉_C(M))`
+   is `M` up to the comparisons, and `𝔉_C(G(U)) ≅ G` because every
+   object of R(T) is `{x̄ | p}` and `G` preserves the structure.
+
+**Lemmas in build order.**
+
+1. Regular functors, at top level over (a3x1)'s `PreservesPullbacks`.
+
+```coq
+Record IsRegularFunctor {C D : PreCategory} (G : Functor C D) := {
+  rf_terminal : forall t : C, IsTerminal t -> IsTerminal (G t) ;
+  rf_pullbacks : PreservesPullbacks G ;
+  rf_regular_epi : forall (a b : C) (e : hom a b), IsRegularEpi e -> IsRegularEpi (fmor G e) }.
+```
+
+2. The comparisons of footnote 5. Section
+   `Context {C D : PreCategory} (G : Functor C D) (RG : IsRegularFunctor G) {z : C} (tz : IsTerminal z) (PB : Pullbacks C) {z' : D} (tz' : IsTerminal z') (PB' : Pullbacks D).`
+
+```coq
+Definition fpow_fmap_compare (X : C) (n : nat)
+  : hom (fpow tz' PB' (G X) n) (G (fpow tz PB X n)).
+
+Lemma fpow_fmap_compare_proj (X : C) {n : nat} (i : Fin n)
+  : cat_comp (fpow_fmap_compare X n) (fmor G (fpow_proj tz PB X i))
+    = fpow_proj tz' PB' (G X) i.
+
+Lemma isiso_fpow_fmap_compare (X : C) (n : nat) : IsIso (fpow_fmap_compare X n).
+```
+
+3. F3. Section
+   `` Context `{Funext} {C D : PreCategory} (RC : IsRegular C) (RD : IsRegular D) (G : Functor C D) (RG : IsRegularFunctor G) {Sg : FolSig}. ``
+   `regmodel_fmap` is proved from `rinterp_fmap_le` as shown.
+   `reg_model_fmap` was typechecked against an opaque placeholder
+   `reg_model_cat`; with (c3c)'s full
+   subcategory in its place the statement is unchanged.
+
+```coq
+Definition reg_structure_fmap (M : RegStructure RC Sg) : RegStructure RD Sg.
+
+Lemma rinterp_fmap_le (M : RegStructure RC Sg) {n : nat} (φ : rform Sg n) (ψ : rform Sg n)
+  : rinterp M φ ≤ rinterp M ψ
+    -> rinterp (reg_structure_fmap M) φ ≤ rinterp (reg_structure_fmap M) ψ.
+
+Lemma regmodel_fmap (M : RegStructure RC Sg) (T : RegTheory Sg)
+  : RegModel M T -> RegModel (reg_structure_fmap M) T.
+Proof. intros mT n φ ψ t. exact (rinterp_fmap_le M φ ψ (mT n φ ψ t)). Defined.
+
+Definition reg_model_fmap (T : RegTheory Sg)
+  : Functor (reg_model_cat (R := RC) T) (reg_model_cat (R := RD) T).
+```
+
+4. F4 is not typechecked here (not attempted): for `R ↣ X × Y` with
+   `∃_{π_X} R = ⊤` and `R ×_X R ≤ X × Δ_Y`, a unique `f : X → Y` with
+   `R` equivalent to `sub_graph f`.
+
+5. `𝔐_C` and `𝔉_C` on objects, and `𝔉_C(M)` regular. Section
+   `` Context `{Univalence} {Sg : FolSig} (T : RegTheory Sg) {C : PreCategory} (RC : IsRegular C). ``
+   with `U := rt_generic T (rtc_regular T) (rtc_ffonto T)`.
+
+```coq
+Definition generic_model_fmap (G : Functor (rtc_cat T) C) (RG : IsRegularFunctor G)
+  : RegModelOb (R := RC) T
+  := (reg_structure_fmap (rtc_regular T) RC G RG U;
+      regmodel_fmap (rtc_regular T) RC G RG U T (rt_generic_model T (rtc_regular T) (rtc_ffonto T))).
+
+Definition model_functor (M : RegModelOb (R := RC) T) : Functor (rtc_cat T) C.
+
+Lemma isregularfunctor_model_functor (M : RegModelOb (R := RC) T)
+  : IsRegularFunctor (model_functor M).
+```
+
+6. `RegCat(D, C)` and F6 for fixed `C`.
+
+```coq
+Definition regcat `{Funext} (D C : PreCategory) : PreCategory
+  := full_subcategory (functor_precategory D C) (fun G => IsRegularFunctor G).
+
+Example regcat_hom `{Funext} (D C : PreCategory) (F G : regcat D C)
+  : hom F G = @hom (functor_precategory D C) _ F.1 G.1 := idpath.
+
+Definition model_to_regcat : Functor (reg_model_full RC T) (regcat (rtc_cat T) C).
+
+Theorem model_to_regcat_equivalence : AdjEquivalence model_to_regcat.
+```
+
+**Already in Quince.** `Logic/RegularClassCat` (`rtc_cat`);
+`Logic/RegularClassRegular` (`rtc_regular`); `Logic/RegularCompleteness`
+(`rtc_ffonto`, `rt_generic_model`); `Logic/RegularGeneric`
+(`rt_generic`); `Logic/RegularSoundness` (`RegModel`);
+`Logic/RegularCoproducts` (`graph_mor`); `Logic/LogosConverse`
+(`sub_graph`, `graph_pr1`);
+`Categories/FunctorCategory` (`functor_precategory`);
+`Categories/SigmaCategory` (`full_subcategory`);
+`Categories/Equivalence` (`AdjEquivalence`). Quince lacks regular
+functors, Butz's Lemmas 2.8 and 2.10, Lemma 3.5, and the comparisons of
+footnote 5.
+
+**Obstacles.** Footnote 5 is the main cost: `G (fpow X n)` and
+`fpow (G X) n` differ, so every transported interpretation carries
+`fpow_fmap_compare`; state F3 as mutual `≤` after pulling back along it,
+not as an equality of subobjects. `Univalence` enters only through
+R(T). The scratch file states F6 with `C` fixed in the section; if a
+universe error appears when `C` varies, see (`pitfalls.md`, Universes:
+diagnosis and sections).
+
+**Split.**
+
+- (d5d2x1) Lemmas 1-2 and F2: regular functors. Needs (a3x1). Butz
+  p. 10, Lemma 2.10, p. 11, footnote 5, p. 17.
+- (d5d2x2) Lemma 3: transport of models, `F_T`. Needs (c3c), x1. Butz
+  p. 17, Lemma 3.5, p. 18.
+- (d5d2x3) Lemma 4: Butz Lemma 2.8, p. 8.
+- (d5d2x4) Lemma 5: `𝔐_C` and `𝔉_C`. Needs x2, x3. Butz p. 30.
+- (d5d2x5) Lemma 6: Theorem 6.5, p. 31, for fixed `C`; far target.
+
+**Checked against.** Butz, BRICS LS-98-2, pp. 8, 10, 17–18, 30–31 (rendered
+pages), p. 11 (page text). Jacobs's printed pages are PDF − 19; Butz's
+(BRICS LS-98-2) are PDF − 10. UniMath is cited at commit `5ed6c6b7` by file
+and line. The Quince declarations named were found by `git grep` at
+`a2c0a23c`; the statements typecheck at `f34319d0`, with their proofs
+`Admitted` unless a proof is shown, in a scratch file outside the
+repository.
+
+## Subobjects and regular logic (e3b2)
+
+Continues (e3b) (`Logic/HSetHeyting`) and (e3f)
+(`Logic/LogosConverse`). Part (i) is present; `Fam(A)` (x1, x2) is
+ready; `PER` (x3) is blocked on Kleene application; the topos part
+(x4) is blocked on Elementary toposes (c2b).
+
+**Statements.** Jacobs (1999), Example 4.5.6, pp. 268-270:
+
+- F1. (i), p. 268: `Sets` is a logos. Present as `hset_heyting`.
+- F2. (ii), pp. 268-269: `PER` is regular (monos are the maps injective
+  on quotients; the image of `f : R → S` is the PER
+  `Im(f) = {(n, n') ∈ |R| × |R| | f([n]_R) = f([n']_R)}` with
+  `m(f) : Im(f) ↣ S`, `[n]_Im(f) ↦ f([n]_R)`), coherent (universal finite coproducts,
+  with `0 = ∅` and `R + S` the tagged union, by Lemma 4.5.2, p. 266),
+  and a logos (locally cartesian closed, Exercise 1.2.7 (ii), p. 39).
+  `PER` is defined in Definition 1.2.5, p. 35, and the category on
+  p. 36, with Kleene application `e · n` from p. 33.
+- F3. (iii), pp. 269-270: for a frame `A`, the total category `Fam(A)`
+  (objects `(x_i)_{i ∈ I}`; a morphism `u : I → J` with
+  `x_i ≤ y_{u(i)}`, the poset case of `Fam(C)`, p. 31) is a logos:
+  terminal `(⊤)_{* ∈ 1}`; pullbacks `(x_i ∧ y_j)` over `I ×_K J`;
+  `u` monic iff injective; images `(⋁_{i ∈ u^{-1}(j)} x_i)_{j ∈ J'}`
+  with `J' = {j | ∃i. u(i) = j}`; the empty family strict initial;
+  joins of subfamilies; and `Π_u` with
+  `∀_u(U) = {j ∈ J | ∀i ∈ I. u(i) = j ⇒ i ∈ U}`.
+- F4. "every topos" (row): Jacobs Corollary 5.4.9, p. 345, with a topos
+  as in Definition 5.3.5, p. 334: the subobject fibration of a topos is
+  a higher order fibration; its proof gets `⊥`, `∨`, `∃` from `Ω`, `∀`
+  and `⊃` as in Example 5.1.4, p. 315. Then (e3f) `heyting_of_fo`, or
+  directly `coherent_of_fibred`, makes it a logos.
+
+Departures. In F3 the joins are restated constructively. Jacobs splits
+`U ∪ V` into `U\V`, `V\U` and `U ∩ V`, which needs decidable membership.
+Instead index the join by `{i | ‖i ∈ U + i ∈ V‖}` and take
+`⋁_{w : (i ∈ U) + (i ∈ V)} [y_i, z_i](w)`, a sup over a proposition
+pair; it agrees with Jacobs's three cases where they are decided. The
+pullback along `u` and `Π_u` are corrected (see Faults). F4 builds `∀`
+along any `u` from the power object (`name_true`), not from
+`Π_u` in a locally cartesian closed category as Jacobs does through
+Proposition 5.4.7, p. 343; Quince has no slices of a topos.
+
+**Route.**
+
+1. `Fam(A)`: the category, with `A` a complete Heyting algebra
+   (`IsHeytingAlgebra`, `IsCompleteLattice`); morphisms equal when their
+   index maps are (the inequality part is a proposition).
+2. Monos are the injective index maps: for the converse, test against
+   two maps out of the one-point family `(⊥)`, which exist for any
+   `i`, `i'` since `⊥ ≤ x_i`.
+3. Images and stability: the formulas of F3, with `∃` truncated;
+   stability is frame distributivity `z ∧ ⋁ x_i = ⋁ (z ∧ x_i)`, which
+   holds in any Heyting algebra (meet is a left adjoint).
+4. Coherent: the empty family is initial and strict (a map into it has
+   empty domain); joins as in Departures, stable by distributivity;
+   `coherent_of_fibred`.
+5. `∀_u`: the corrected `Π_u` of Faults, right adjoint to the corrected
+   pullback by the Heyting adjunction; `Build_IsHeytingCategory`.
+6. Topos: `topos_regular` and `topos_bottoms` from Elementary toposes
+   (c2b); joins classified by `∀p. (χ_S ⇒ p) ⇒ (χ_T ⇒ p) ⇒ p`;
+   `∀_u S = {y | ∀x. u x = y ⇒ x ∈ S}` by `sc_forall`, `sc_imp` and
+   `kronecker_delta`; each checked by Kripke-Joyal (`sc_holds_*_iff`).
+7. `PER`: needs Kleene application `e · n` on codes, which Quince
+   lacks. Not routed further.
+
+**Lemmas in build order.** `Fam(A)` in a section
+`` Context `{fe : Funext} {H : Type} `{Meet H, Join H, Top H, Bot H, Sup H} `{!IsHeytingAlgebra H, !IsCompleteLattice H}. ``
+(name the `Funext` binder `fe`, since `H` is the carrier).
+
+1. Objects and morphisms, and 2. the category.
+
+```coq
+Definition fam_ob : Type := {I : HSet & I -> H}.
+
+Definition fam_hom (X Y : fam_ob) : Type
+  := {u : X.1 -> Y.1 & forall i : X.1, X.2 i ≤ Y.2 (u i)}.
+
+#[local] Instance hom_fam : Hom fam_ob := fam_hom.
+
+#[local] Instance catid_fam : CatId fam_ob
+  := fun X => (idmap; fun i => hpo_refl (A := H) (imp := himp) (X.2 i)).
+
+#[local] Instance catcomp_fam : CatComp fam_ob
+  := fun X Y Z u v => (fun i => v.1 (u.1 i);
+                       fun i => hpo_trans (A := H) (imp := himp) (u.2 i) (v.2 (u.1 i))).
+
+#[local] Instance isprecategory_fam : IsPreCategory fam_ob.
+
+Definition fam_cat : PreCategory := Build_PreCategory fam_ob _ _ _ _.
+```
+
+3. Monos (Jacobs p. 269).
+
+```coq
+Lemma ismonic_fam_iff (X Y : fam_cat) (u : hom X Y)
+  : IsMonic u <-> (forall i i' : X.1, u.1 i = u.1 i' -> i = i').
+```
+
+4. Regular (F3 up to images), and 5. a logos.
+
+```coq
+Definition fam_regular : IsRegular fam_cat.
+
+Definition fam_heyting : IsHeytingCategory fam_cat.
+```
+
+Topos part, x4, in a section
+`Context {C : PreCategory} {z : C} {tz : IsTerminal z} {P : BinProducts C} {O : SubobjectClassifier tz} (Pw : ClassifierPowers P O) (PB : Pullbacks C).`,
+over Elementary toposes (c2b)'s `topos_regular` and `topos_bottoms`.
+
+6. Joins and `∀`, and 7. coherent and Heyting. The test is proved by
+   `idpath`.
+
+```coq
+Definition topos_subjoins : SubJoins PB.
+
+Definition topos_subforalls : SubForalls PB.
+
+Definition topos_coherent : IsCoherentCategory C
+  := coherent_of_fibred (topos_regular Pw PB) topos_subjoins (topos_bottoms Pw PB).
+
+Definition topos_heyting : IsHeytingCategory C
+  := Build_IsHeytingCategory topos_coherent topos_subforalls.
+
+Example topos_coherent_initial {C : PreCategory} {z : C} {tz : IsTerminal z}
+  {P : BinProducts C} {O : SubobjectClassifier tz} (Pw : ClassifierPowers P O) (PB : Pullbacks C)
+  : coh_initial (topos_coherent Pw PB) = topos_zero Pw PB := idpath.
+```
+
+**Already in Quince.** `Logic/HSetHeyting` (`hset_heyting`);
+`Logic/HSetCoherent` (`hset_coherent`); `Logic/HeytingPreorder`
+(`hpo_refl`, `hpo_trans`); `Logic/FamilyHyperdoctrine` (`fam_ex`,
+`fam_all`, `fam_hyperdoctrine`: the fibration `Fam(A) → Sets` of
+Jacobs's Example 4.2.5, p. 239, whose fibres a session reuses for the
+subfamily order); `Logic/CoherentConverse` (`SubBottoms`,
+`coherent_of_fibred`); `Logic/CoherentCategory` (`SubJoins`,
+`IsCoherentCategory`); `Logic/HeytingCategory` (`SubForalls`,
+`IsHeytingCategory`); `Logic/LogosConverse` (`heyting_of_fo`);
+`Logic/CoproductJoins` (`coherent_of_coproducts`,
+`UniversalBinCoproducts`, for Jacobs's coproduct route to coherence in
+`PER`); `Logic/OmegaImplication` (`sc_imp`, `sc_holds_imp_iff`);
+`Logic/SingletonMap` (`kronecker_delta`, `kronecker_delta_iff`). Quince
+lacks `Fam(A)` as a category, Kleene application and `PER`.
+
+**Obstacles.** `Fam(A)` is constructive with the restated joins.
+`PER`'s logos structure (F2) is stated with codes only; Jacobs's
+Proposition 4.5.7, p. 270, which follows it, is about regular
+subobjects with classical logic and is not part of the row. `IsHeytingAlgebra H` and `IsCompleteLattice H` both bring orders;
+pin `(A := H) (imp := himp)` as in lemma 1 (`pitfalls.md`, Instance
+search: missing or wrong instances).
+
+**Split.**
+
+- (e3b2x1) Lemmas 1-4: `Fam(A)` regular. Jacobs pp. 31, 269-270.
+- (e3b2x2) Lemma 5: `Fam(A)` coherent and a logos. Jacobs p. 270.
+- (e3b2x3) `PER` regular, coherent, a logos. Blocked on Kleene
+  application (a partial combinatory algebra of codes), which no row
+  of this section has; Hyperdoctrines (f3) is the nearest. Jacobs
+  pp. 33-36, 39, 268-269, 271.
+- (e3b2x4) Lemmas 6-7: every topos a logos. Needs Elementary toposes
+  (c2b). Jacobs pp. 315, 334, 345.
+
+**Faults in the source.** Jacobs p. 270, `Fam(A)`: the pullback of a
+subfamily `(w_j)_{j ∈ V}` of `(y_j)_{j ∈ J}` along `u : (x_i)_{i ∈ I} →
+(y_j)_{j ∈ J}` is printed as `(w_{u(i)})_{i ∈ u^*(V)}`, which need not be
+a subfamily of `(x_i)` (it can fail `w_{u(i)} ≤ x_i`). By Jacobs's own
+pullback formula on p. 269 it is `(x_i ∧ w_{u(i)})_{i ∈ u^*(V)}`. The
+printed `Π_u((y_i)_{i ∈ U}) = (⋀_{i ∈ u^{-1}(j)} y_i)_{j ∈ ∀_u(U)}` is
+then not right adjoint to pullback; with `(c_j)_{j ∈ J}` the codomain
+family, the right adjoint is
+`(c_j ∧ ⋀_{i ∈ u^{-1}(j)} (x_i ⇒ y_i))_{j ∈ ∀_u(U)}`. Test by hand in the
+two-element frame `{⊥ < ⊤}`: `I = ∅`, `J = 1`, `c_* = ⊥`, `U = ∅`; then
+`∀_u(U) = {*}` and the printed `Π_u` is `(⊤)` at `*`, not below
+`c_* = ⊥`. And with `I = J = 1`, `u = id`, `x_* = y_* = ⊥`, `c_* = ⊤`:
+the subfamily `(⊤)` of `(c_j)` pulls back to `(⊥)`, which is below
+`(y_i) = (⊥)`, so it must lie below `Π_u(y)`; the corrected formula
+gives `⊤ ∧ (⊥ ⇒ ⊥) = ⊤`, the printed one `⊥`. Checked on the rendered
+pages 269 and 270.
+
+**Checked against.** Jacobs, *Categorical Logic and Type Theory*, pp. 36,
+268–270, 315, 345 (rendered pages), pp. 31, 33, 35, 39, 239, 266, 271, 334,
+343 (page text). Jacobs's printed pages are PDF − 19; Butz's (BRICS LS-98-2)
+are PDF − 10. UniMath is cited at commit `5ed6c6b7` by file and line. The
+Quince declarations named were found by `git grep` at `a2c0a23c`; the
+statements typecheck at `f34319d0`, with their proofs `Admitted` unless a
+proof is shown, in a scratch file outside the repository.
+
+## Elementary toposes (c2b)
+
+Starts the section; nothing in `docs/hints/19-logic.md` covers
+Elementary toposes. Continues the rows (a)-(c1) (`Logic/SubobjectClassifier`,
+`PowerObject`, `ToposExponential`, `OmegaConjunction`,
+`OmegaImplication`) and (e1d) (`Logic/CoherentConverse`). Ready for the
+strict initial object and regularity; the coproduct `Ω + Ω` is blocked.
+
+**Statements.** UniMath at `5ed6c6b7`,
+`CategoryTheory/SubobjectClassifier/Operations.v`, header comment:
+
+- F1. Lines 14-15: every topos has a strict initial object, because
+  toposes have finite colimits and initial objects in a cartesian
+  closed category are strict.
+- F2. Line 15 (the second reason alone): an initial object of a
+  cartesian closed category is strict.
+- F3. Line 25: every topos is regular, so the map `Ω + Ω → Ω × Ω` of
+  lines 22-23 has an epi-mono factorisation, whose image's
+  characteristic map is disjunction.
+
+The comment cites Goldblatt, p. 139 (line 9), for the constructions;
+that work is not stored. Jacobs (1999) gives a second source: Corollary
+5.4.9, p. 345, whose proof defines `⊥` and `∃` from `Ω`, `∀` and `⊃`
+"as in Example 5.1.4" (p. 315: `⊥ = ∀α:Prop. α`,
+`∃x:σ. φ = ∀α:Prop. (∀x:σ. (φ ⊃ α)) ⊃ α`).
+
+Departures. The route proves F1 without finite colimits, following
+Jacobs's Corollary 5.4.9: `⊥` from `∀`, then (e1d). F3's regularity is
+proved by impredicative `∃`, not by colimits. F2 is stated on its own,
+as UniMath has it. The `Ω + Ω` part of F3 needs binary coproducts in a
+topos, which Quince's `Topos` record does not provide; Paré's theorem
+(finite colimits in a topos) is the usual source and is not stored. The
+disjunction on `Ω` can instead be defined impredicatively, as
+`∀p. (φ ⇒ p) ⇒ (ψ ⇒ p) ⇒ p` (Jacobs p. 315); that belongs to (c2).
+
+**Route.**
+
+1. `∀` over the last factor: `∀_a : P a → Ω` is the characteristic
+   map of the point `name_true a : 1 → P a` (monic, as every map out
+   of `1`), and `∀φ := Λφ · ∀_a`. Kripke-Joyal: `∀φ` holds at `x` iff
+   `φ` holds at every `(x · y, w)`, by `cp_lam_inj` and
+   `bang_name_true`.
+2. `false := ∀p:Ω. p`. If `false` holds at some `x : d → 1`, then
+   every `φ` holds at every `y : d → c` (instantiate `p := φ · y`).
+3. `⊥_c := sc_sub (! · false)`. It is least: its mono `m` satisfies
+   `false` at `!`, so `χ_S` holds at `m`, so `m` factors through `S`
+   (`sc_holds_char_iff`). It is stable: the pullback along `h` is
+   classified by `h · ! · false = ! · false`. This is `SubBottoms`.
+4. (e1d) turns `SubBottoms` into a strict initial object
+   (`bottom_zero`, `bottom_strict`, `bottom_initial`); no regularity
+   is used.
+5. `∃` over the last factor: `∃φ := ∀p. (∀x. (φ ⇒ p)) ⇒ p`, with
+   `sc_imp` and step 1. Its Kripke-Joyal elimination: if `∃φ` holds at
+   `y` and `∀x. φ ⇒ ψ` holds at `y` for a `ψ` not depending on `x`,
+   then `ψ` holds at `y`.
+6. Images: `Im u := sc_sub (y ↦ ∃x. δ(u x, y))`. `u` factors through
+   it (witness `x := id`), and it is least: if `u` factors through `S`,
+   eliminate with `ψ := χ_S`. Stability: for `w : l → c`, eliminate
+   `∃x. u x = w z` into `χ` of the image of the pulled-back map, using
+   the pullback's universal property at generalised elements.
+7. `topos_regular := Build_IsRegular z tz PB topos_images topos_stable_images`.
+8. F2 separately: in a cartesian closed category `0 × a` is initial,
+   since `Hom(0 × a, b) ≅ Hom(0, b^a)` is a singleton, and so is
+   `a × 0`. For `f : a → 0`, `⟨id, f⟩ : a → a × 0` followed by `π_1` is
+   the identity, and `π_1` followed by `⟨id, f⟩` is the identity because
+   `a × 0` is initial. So `a` is initial, and `f`, a map between initial
+   objects, is an iso.
+
+**Lemmas in build order.**
+
+1. F2.
+
+```coq
+Lemma ccc_initial_strict {C : PreCategory} (X : CartesianClosed C) {i : C} (I : IsInitial i)
+  {a : C} (f : hom a i) : IsIso f.
+```
+
+Lemmas 2-12 are in a section
+`Context {C : PreCategory} {z : C} {tz : IsTerminal z} {P : BinProducts C} {O : SubobjectClassifier tz} (Pw : ClassifierPowers P O) (PB : Pullbacks C).`
+with `Ω := sc_ob O`, `holds := sc_holds O`.
+
+2. Points are monic, and the name of `true` as a subobject.
+
+```coq
+Lemma ismonic_point {a : C} (x : hom z a) : IsMonic x.
+
+Definition name_true_sub (a : C) : Subobject (cp_ob Pw a)
+  := Build_Subobject z (name_true Pw a) (ismonic_point _).
+```
+
+3. `∀`, and 4. its Kripke-Joyal clause.
+
+```coq
+Definition omega_forall (a : C) : hom (cp_ob Pw a) Ω := sc_char O (name_true_sub a).
+
+Definition sc_forall {c a : C} (φ : hom (prod_ob P c a) Ω) : hom c Ω
+  := cat_comp (cp_lam Pw φ) (omega_forall a).
+
+Theorem sc_holds_forall_iff {c a d : C} (φ : hom (prod_ob P c a) Ω) (x : hom d c)
+  : holds (sc_forall φ) x
+    <-> forall (e : C) (y : hom e d) (w : hom e a),
+          holds φ (bp_pair (P c a) (cat_comp y x) w).
+```
+
+5. `false`, and 6. ex falso.
+
+```coq
+Definition omega_false : hom z Ω
+  := sc_forall (cat_comp (bp_pr2 (P z Ω)) (cat_id Ω)).
+
+Lemma sc_holds_false {d : C} (x : hom d z) (c : C) (φ : hom c Ω) (y : hom d c)
+  : holds omega_false x -> holds φ y.
+```
+
+7. Bottoms, and 8. the strict initial object (F1), by (e1d).
+
+```coq
+Definition topos_bottoms : SubBottoms PB.
+
+Definition topos_zero : C := bottom_zero PB (one := z) topos_bottoms.
+
+Definition topos_strict (a : C) (f : hom a topos_zero) : IsIso f
+  := bottom_strict PB tz topos_bottoms a f.
+
+Definition topos_initial : IsInitial topos_zero := bottom_initial PB tz topos_bottoms.
+```
+
+9. `∃`, 10. images, 11. stability, and 12. regularity (F3's first
+   half). The test is proved by `idpath`.
+
+```coq
+Definition sc_exists {c a : C} (φ : hom (prod_ob P c a) Ω) : hom c Ω.
+
+Definition topos_image {a c : C} (u : hom a c) : ImageOf u.
+
+Definition topos_images : Images C := fun a c u => topos_image u.
+
+Lemma topos_stable_images : StableImages PB topos_images.
+
+Definition topos_regular : IsRegular C
+  := Build_IsRegular z tz PB topos_images topos_stable_images.
+
+Example topos_regular_terminal {C : PreCategory} {z : C} {tz : IsTerminal z}
+  {P : BinProducts C} {O : SubobjectClassifier tz} (Pw : ClassifierPowers P O) (PB : Pullbacks C)
+  : reg_terminal (topos_regular Pw PB) = z := idpath.
+```
+
+The `Ω + Ω` factorisation is not stated: Quince has no binary
+coproducts in a topos to state it over.
+
+**Already in Quince.** `Logic/ElementaryTopos` (`Topos`, `make_topos`,
+`hset_topos` for tests); `Logic/SubobjectClassifier`
+(`SubobjectClassifier`, `sc_char`, `sc_sub`, `sc_char_sub`,
+`sc_true_sub`); `Logic/OmegaConjunction` (`sc_holds`,
+`sc_holds_comp`, `sc_holds_char_iff`, `sc_holds_sub_iff`,
+`sc_holds_ext`); `Logic/OmegaImplication` (`sc_imp`,
+`sc_holds_imp_iff`); `Logic/PowerObject` (`ClassifierPowers`,
+`cp_ob`, `cp_lam`, `cp_name`); `Logic/ToposExponential`
+(`name_true`, `bang_name_true`, `topos_cartesian_closed`, for applying
+F2 to a topos); `Logic/SingletonMap` (`cp_lam_inj`,
+`kronecker_delta`, `kronecker_delta_iff`); `Logic/CoherentConverse`
+(`SubBottoms`, `bottom_zero`, `bottom_strict`, `bottom_initial`);
+`Logic/RegularCategory` (`IsRegular`); `Logic/SubobjectImage`
+(`ImageOf`, `Images`); `Logic/SubobjectStable` (`StableImages`);
+`Categories/Terminal` (`IsInitial`); `Categories/CartesianClosed`
+(`CartesianClosed`). Quince lacks `∀`, `∃` and `false` on `Ω`, and
+finite colimits in a topos.
+
+**Obstacles.** None classical: the impredicativity is internal to `Ω`,
+so no `PropResizing` enters beyond what a topos instance such as
+`hset_topos` already assumes. `bottom_zero` takes the terminal object
+as the implicit `one`, so pass `(one := z)`. The (c2) row says it needs
+"an initial object and images in a topos, which no row holds"; this
+row provides both, yet its Sources cell says "over (c2)". Build this
+row before (c2).
+
+**Split.**
+
+- (c2bx1) Lemmas 2-8: `∀`, `false`, bottoms, the strict initial object.
+  Jacobs Corollary 5.4.9, p. 345, Example 5.1.4, p. 315; UniMath
+  `Operations.v`, lines 12-15.
+- (c2bx2) Lemmas 9-12: `∃`, images, regular. Jacobs p. 315; UniMath
+  `Operations.v`, line 25.
+- (c2bx3) Lemma 1: F2, UniMath `Operations.v`, line 15. Independent.
+
+**Checked against.** UniMath, `Operations.v`; Jacobs, *Categorical Logic and
+Type Theory*, pp. 315, 345 (rendered pages). Not read: UniMath,
+`Operations.v`, header comment, line 9. Jacobs's printed pages are PDF − 19;
+Butz's (BRICS LS-98-2) are PDF − 10. UniMath is cited at commit `5ed6c6b7`
+by file and line. The Quince declarations named were found by `git grep` at
+`a2c0a23c`; the statements typecheck at `f34319d0`, with their proofs
+`Admitted` unless a proof is shown, in a scratch file outside the
+repository.
+
 ## Incompleteness and ordinal analysis
 
 **Statements.** Kirst and Peters, "Gödel's theorem without tears:
