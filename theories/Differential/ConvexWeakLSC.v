@@ -30,8 +30,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations Projective Subsets.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Dist.
+From Quince.Hierarchy Require Import Operations Notations Projective Subsets CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities Dist.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import Module Convex.
 From Quince.LinearAlgebra Require Import InnerProduct.
@@ -59,7 +59,7 @@ Section ConvexWeakLSC.
     pose proof (Rmult_le_compat_l _ _ _ ht cx) as hx.
     pose proof (Rmult_le_compat_l _ _ _ h1 cy) as hy.
     refine (Rle_trans _ _ _ (Rplus_le_compat _ _ _ _ hx hy) _).
-    apply Rle_of_eq; ring_paths.
+    apply Rle_of_eq; cring_paths.
   Qed.
 
   (** * 2. Weak lower semicontinuity, and the direct method for convex
@@ -101,7 +101,7 @@ Section ConvexWeakLSC.
     apply tr; exists N; intros n hn. apply out; intro cn.
     pose proof (sep _ cn) as s1.
     destruct (Rdist_lt_bounds _ _ _ (hN n hn)) as [b1 b2].
-    assert (e2 : δ / 2 + δ / 2 = δ) by (field_paths; exact (Rlt_Req_neq' _ Rlt_0_2)).
+    assert (e2 : δ / 2 + δ / 2 = δ) by (cfield_paths; repeat split; positivity).
     linarith.
   Qed.
 

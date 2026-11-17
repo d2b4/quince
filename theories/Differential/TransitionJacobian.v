@@ -20,8 +20,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import FinSets Operations Notations Subsets.
-From Quince.Reals Require Import Axioms Ring Inequalities.
+From Quince.Hierarchy Require Import FinSets Operations Notations Subsets CRingTactic.
+From Quince.Reals Require Import Axioms Inequalities.
 From Quince.Algebra Require Import FreeModule Matrix MatrixTranspose.
 From Quince.LinearAlgebra Require Import Determinant DetMult.
 From Quince.Topology Require Import Space.
@@ -138,7 +138,7 @@ Section TransitionJacobian.
     : det (transition_jacobian i j y) <> 0.
   Proof.
     intro e. pose proof (det_transition_inverse i j y hy) as h.
-    rewrite e in h. apply R1_neq_R0. refine (h^ @ _). ring_paths.
+    rewrite e in h. apply R1_neq_R0. refine (h^ @ _). cring_paths.
   Qed.
 
   (** The two directions of a transition have one sign. *)
@@ -150,9 +150,9 @@ Section TransitionJacobian.
     destruct (Rlt_trichotomy 0 (det (transition_jacobian j i (transition_map i j y))))
       as [[a | a] | a].
     - exact a.
-    - rewrite <- a in h. destruct R1_neq_R0. refine (h^ @ _). ring_paths.
+    - rewrite <- a in h. destruct R1_neq_R0. refine (h^ @ _). cring_paths.
     - pose proof (Rmult_lt_compat_r _ _ _ p a) as b. rewrite h in b.
-      assert (e : 0 * det (transition_jacobian i j y) = 0) by ring_paths.
+      assert (e : 0 * det (transition_jacobian i j y) = 0) by cring_paths.
       rewrite e in b. destruct (Rlt_asym _ _ b Rlt_0_1).
   Qed.
 

@@ -20,8 +20,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core.
-From Quince.Hierarchy Require Import FinSets Operations Notations Monoid Ring Update.
-From Quince.Reals Require Import Axioms Ring.
+From Quince.Hierarchy Require Import FinSets Operations Notations Monoid Ring Update CRingTactic.
+From Quince.Reals Require Import Axioms.
 From Quince.Numbers Require Import Linarith.
 From Quince.Combinatorics Require Import ListSum FiniteTypes FiniteSum FiniteSumRing
   FiniteSumTypes.
@@ -131,7 +131,7 @@ Section Sums.
     assert (e : fsum G = - fsum G).
     { refine ((fsum_equiv (equiv_perm_op_r (swap a b)) G)^ @ _). rewrite <- fsum_neg.
       apply fsum_ext. intro s. unfold G. cbn.
-      rewrite (sign_ring_swap_r a b nab s), (hF (fun i => u (s i))). ring_paths. }
+      rewrite (sign_ring_swap_r a b nab s), (hF (fun i => u (s i))). cring_paths. }
     linarith.
   Qed.
 
@@ -144,7 +144,7 @@ Section Sums.
   Proof.
     unfold wedge_alt. rewrite <- sum_fin_mult_l. apply ap.
     rewrite <- fsum_fin, fsum_swap. apply fsum_ext. intro s.
-    rewrite fsum_fin, sum_fin_mult_r, sum_fin_mult_l. apply sum_fin_ext. intro j. ring_paths.
+    rewrite fsum_fin, sum_fin_mult_r, sum_fin_mult_l. apply sum_fin_ext. intro j. cring_paths.
   Qed.
 
   (** [d] is additive in [D]. *)
@@ -165,11 +165,11 @@ Section Sums.
     { refine (_ @ ext_deriv_plus (fun _ _ _ => 0) (fun _ _ _ => 0) x v).
       refine (ap (fun D => ext_deriv D x v) _).
       apply path_forall; intro j. apply path_forall; intro z. apply path_forall; intro u.
-      change (0 = 0 + 0 :> R). ring_paths. }
+      change (0 = 0 + 0 :> R). cring_paths. }
     set (d := ext_deriv (n := n) (k := k) (fun _ _ _ => 0) x v) in *.
     refine (_ @ ap (fun t => t - d) e^ @ _).
-    - change (d = (d + d) - d). ring_paths.
-    - change (d - d = 0). ring_paths.
+    - change (d = (d + d) - d). cring_paths.
+    - change (d - d = 0). cring_paths.
   Qed.
 
   (** [d] of a difference. *)
@@ -182,10 +182,10 @@ Section Sums.
     { refine (_ @ ext_deriv_plus (fun j y u => D j y u - D' j y u) D' x v).
       refine (ap (fun E => ext_deriv E x v) _).
       apply path_forall; intro j. apply path_forall; intro z. apply path_forall; intro u.
-      change (D j z u = (D j z u - D' j z u) + D' j z u). ring_paths. }
+      change (D j z u = (D j z u - D' j z u) + D' j z u). cring_paths. }
     rewrite e.
     set (d := ext_deriv (fun j y u => D j y u - D' j y u) x v).
-    change (d = (d + ext_deriv D' x v) - ext_deriv D' x v). ring_paths.
+    change (d = (d + ext_deriv D' x v) - ext_deriv D' x v). cring_paths.
   Qed.
 
 End Sums.

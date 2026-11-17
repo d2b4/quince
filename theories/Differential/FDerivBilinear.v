@@ -27,8 +27,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Truncations.Core.
-From Quince.Hierarchy Require Import Operations Notations Monoid Group.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities MinMax Abs AbsTriangle.
+From Quince.Hierarchy Require Import Operations Notations Monoid Group CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities MinMax Abs AbsTriangle.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import Module Bilinear ProductRing ProductModule.
 From Quince.Functional Require Import Normed NormedInstances BoundedLinear ProductNorm.
@@ -85,7 +85,7 @@ Section Bilinear.
     refine (Build_IsBoundedLinear _ _ _ _ _ _ _ _ _ _ _ _).
     refine (Trunc_functor (-1) _ bB). intros [c [pc hc]].
     refine (c * nE u; (Rmult_le_pos _ _ pc (normed_nonneg (abs := Rabs) u), fun w => _)).
-    refine (Rle_rewrite_r _ (hc u w)). ring_paths.
+    refine (Rle_rewrite_r _ (hc u w)). cring_paths.
   Qed.
 
   Lemma isboundedlinear_bilinear_l (w : F) : IsBoundedLinear (K := R) nE nG (fun u => B u w).
@@ -93,7 +93,7 @@ Section Bilinear.
     refine (Build_IsBoundedLinear _ _ _ _ _ _ _ _ _ _ _ _).
     refine (Trunc_functor (-1) _ bB). intros [c [pc hc]].
     refine (c * nF w; (Rmult_le_pos _ _ pc (normed_nonneg (abs := Rabs) w), fun u => _)).
-    refine (Rle_rewrite_r _ (hc u w)). ring_paths.
+    refine (Rle_rewrite_r _ (hc u w)). cring_paths.
   Qed.
 
   (** * 3. The derivative of a bilinear map *)
@@ -139,17 +139,17 @@ Section Bilinear.
     assert (q1 : nE (fst h) * nF (snd h) ≤ n * n).
     { pose proof (Rmult_le_compat_l _ _ _ p1 b2) as r1.
       pose proof (Rmult_le_compat_l _ _ _ n0 b1) as r2.
-      assert (e : n * nE (fst h) = nE (fst h) * n) by ring_paths.
+      assert (e : n * nE (fst h) = nE (fst h) * n) by cring_paths.
       rewrite e in r2. exact (Rle_trans _ _ _ r1 r2). }
     pose proof (Rle_trans _ _ _ (hc (fst h) (snd h)) (Rmult_le_compat_l _ _ _ pc q1)) as q2.
     assert (q3 : (c + 1) * n ≤ eps).
     { pose proof (Rmult_lt_compat_l _ _ _ pc1 hh) as r.
       assert (r1 : (c + 1) * (eps / (c + 1)) = eps).
-      { field_paths. exact (Rlt_Req_neq' _ pc1). }
+      { cfield_paths. repeat split; positivity. }
       rewrite r1 in r. exact (Rlt_le_incl _ _ r). }
     pose proof (Rmult_le_compat_l _ _ _ n0 q3) as q4.
-    assert (e1 : n * ((c + 1) * n) = c * (n * n) + n * n) by ring_paths.
-    assert (e2 : n * eps = eps * n) by ring_paths.
+    assert (e1 : n * ((c + 1) * n) = c * (n * n) + n * n) by cring_paths.
+    assert (e2 : n * eps = eps * n) by cring_paths.
     rewrite e1, e2 in q4.
     pose proof (Rmult_le_pos _ _ n0 n0).
     linarith.

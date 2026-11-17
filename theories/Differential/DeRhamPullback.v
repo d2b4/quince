@@ -20,8 +20,8 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core
   Colimits.Quotient.
-From Quince.Hierarchy Require Import FinSets Operations Notations.
-From Quince.Reals Require Import Axioms Ring.
+From Quince.Hierarchy Require Import FinSets Operations Notations CRingTactic.
+From Quince.Reals Require Import Axioms.
 From Quince.Algebra Require Import Module FreeModule Matrix MatrixRing MatrixTranspose.
 From Quince.Analysis Require Import Derivatives OpenVec OpenSubsets PartialIncrement.
 From Quince.Differential Require Import CkOn SmoothOn SmoothSum ChartJacobian Forms
@@ -128,7 +128,7 @@ Section Classes.
                (hJ y uy l j) (hJ' y uy l j)). }
     change (0 = a.1 (phi y) (fun i => matrix_apply (J y) (v i))
                 - a.1 (phi' y) (fun i => matrix_apply (J' y) (v i))).
-    rewrite (e y uy), eJ. ring_paths.
+    rewrite (e y uy), eJ. cring_paths.
   Qed.
 
 End Classes.
@@ -155,7 +155,7 @@ Section Functor.
              @ kronecker_symm n j l). }
     change (0 = a.1 y (fun i => matrix_apply (J y) (v i)) - a.1 y v).
     rewrite eJ.
-    rewrite (path_forall _ _ (fun i => matrix_apply_identity (v i))). ring_paths.
+    rewrite (path_forall _ _ (fun i => matrix_apply_identity (v i))). cring_paths.
   Qed.
 
   (** Contravariant: for any Jacobian of the composite, by the chain rule. *)
@@ -182,7 +182,7 @@ Section Functor.
                (L (phi y) l) (hL (phi y) (hphi y uy) l) (fun i => J y i j)
                (fun i => hJ y uy i j) (Jc y l j) (hJc y uy l j))^. }
     change (0 = pullback phi J (pullback psi L a.1) y v - pullback (fun z => psi (phi z)) Jc a.1 y v).
-    rewrite (pullback_compose phi J psi L a.1). unfold pullback. rewrite eJ. ring_paths.
+    rewrite (pullback_compose phi J psi L a.1). unfold pullback. rewrite eJ. cring_paths.
   Qed.
 
 End Functor.

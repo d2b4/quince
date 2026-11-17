@@ -38,8 +38,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import List FinSets FinNat Operations Notations Projective.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Dist Pow.
+From Quince.Hierarchy Require Import List FinSets FinNat Operations Notations Projective CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Dist Pow.
 From Quince.Combinatorics Require Import ListSum FiniteSumRing.
 From Quince.Algebra Require Import Module FreeModule.
 From Quince.Analysis Require Import FunctionLimits Derivatives OpenVec
@@ -68,8 +68,8 @@ Lemma derivable_pt_lim_unshift `{Funext} (G : R -> R) (s l : R)
   (h : derivable_pt_lim (fun u => G (s + u)) 0 l) : derivable_pt_lim G s l.
 Proof.
   refine (transport (fun F => limit_pt F 0 l) (path_forall _ _ (fun u => _)) h).
-  cbn beta. assert (p1 : s + (0 + u) = s + u) by ring_paths.
-  assert (p2 : s + 0 = s) by ring_paths.
+  cbn beta. assert (p1 : s + (0 + u) = s + u) by cring_paths.
+  assert (p2 : s + 0 = s) by cring_paths.
   rewrite p1, p2. reflexivity.
 Qed.
 
@@ -154,7 +154,7 @@ Section Stokes.
                     (fun x => sum_fin k.+1 (fun i => pow (- 1) (fin_to_nat i)
                        * (rind (unit_cube k.+1) x * P (i :: nil) x (v i))))).
     { apply ap, path_forall. intro x. rewrite (ext_deriv_basis _ _ hD x tt).
-      rewrite sum_fin_mult_l. apply sum_fin_ext. intro i. unfold v. ring_paths. }
+      rewrite sum_fin_mult_l. apply sum_fin_ext. intro i. unfold v. cring_paths. }
     rewrite (integral_sum_fin _ k.+1 _ (fun i => integrable_unit_cube_scal k.+1 _ _)).
     apply sum_fin_ext. intro i.
     pose proof (measurable_vec_continuous k.+1 (fun y => P (i :: nil) y (v i))).
@@ -189,11 +189,11 @@ Section Cases.
     transitivity (integral (lebesgue_vec n.+1)
                     (fun x => sum_fin n.+1 (fun i => 1 * (rind (unit_cube n.+1) x * DF i x)))).
     { apply ap, path_forall. intro x. rewrite sum_fin_mult_l. apply sum_fin_ext. intro i.
-      ring_paths. }
+      cring_paths. }
     rewrite (integral_sum_fin _ n.+1 _ (fun i => integrable_unit_cube_scal n.+1 1 (DF i))).
     apply sum_fin_ext. intro i.
     refine (_ @ integral_unit_cube_partial n i (F i) (DF i) (hF i)).
-    apply ap, path_forall. intro x. ring_paths.
+    apply ap, path_forall. intro x. cring_paths.
   Qed.
 
   (** Green's theorem on the unit square, for [ω = f dx + g dy]:
@@ -217,13 +217,13 @@ Section Cases.
     transitivity (integral (lebesgue_vec 2)
                     (fun z => 1 * (rind (unit_cube 2) z * gx z)
                               + (- 1) * (rind (unit_cube 2) z * fy z))).
-    { apply ap, path_forall. intro z. ring_paths. }
+    { apply ap, path_forall. intro z. cring_paths. }
     rewrite (integral_plus (lebesgue_vec 2) _ _).
     rewrite <- (integral_unit_cube_partial 1 (inl (inr tt)) g gx hg),
       <- (integral_unit_cube_partial 1 (inr tt) f fy hf).
     pose proof (measurable_vec_continuous 2 gx). pose proof (measurable_vec_continuous 2 fy).
     pose proof (measurable_rind (unit_cube 2) (measurable_vec_box 2 _ _)).
-    rewrite !integral_scal; [ring_paths | exact _ | exact _ | exact _ | exact _].
+    rewrite !integral_scal; [cring_paths | exact _ | exact _ | exact _ | exact _].
   Qed.
 
 End Cases.

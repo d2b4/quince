@@ -19,9 +19,9 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Universes.TruncType
   Spaces.Nat.Core.
-From Quince.Hierarchy Require Import FinSets Operations Notations Subsets Projective RangeSum List.
+From Quince.Hierarchy Require Import FinSets Operations Notations Subsets Projective RangeSum List CRingTactic.
 From Quince.Combinatorics Require Import ListSum.
-From Quince.Reals Require Import Axioms Derived Ring Order.
+From Quince.Reals Require Import Axioms Derived Order.
 From Quince.Algebra Require Import FreeModule.
 From Quince.Topology Require Import Space FilterLimit Compact Interior.
 From Quince.Measure Require Import Borel MeasurableReal IndicatorReal Integrable
@@ -113,10 +113,10 @@ Section Exists.
                         | inr b => cons (b.1, rho N) (bump_list rho hb N)
                         end)) = sum_range (fun m => rho m p) N + rho N p).
       destruct (hb N) as [z | b].
-      + rewrite IH, (z p). ring_paths.
+      + rewrite IH, (z p). cring_paths.
       + change (rho N p + list_sum (list_map (fun e => snd e p) (bump_list rho hb N))
                 = sum_range (fun m => rho m p) N + rho N p).
-        rewrite IH. ring_paths.
+        rewrite IH. cring_paths.
   Qed.
 
   (** On a compact set, finitely many bumps in charts sum to [1]. *)
@@ -152,8 +152,8 @@ Section Exists.
   Proof.
     refine (hb, fun p v => _).
     destruct (LEM (K p) _) as [kp | nk].
-    - rewrite (h1 p kp). ring_paths.
-    - rewrite (hw p nk v). ring_paths.
+    - rewrite (h1 p kp). cring_paths.
+    - rewrite (hw p nk v). cring_paths.
   Qed.
 
   Theorem exists_partition (w : manifold_form psi Vc n) (hc : IsCS w)

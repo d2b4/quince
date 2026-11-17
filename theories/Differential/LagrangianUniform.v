@@ -25,8 +25,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Notations.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Dist
+From Quince.Hierarchy Require Import Notations CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities Abs AbsTriangle Dist
   MinMax.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences Continuity Derivatives MeanValue.
@@ -92,7 +92,7 @@ Section Uniform.
       pose proof (Rdist_tri (q x + k) (q x0) (q x)) as tq.
       rewrite Rdist_add_r in tp, tq.
       assert (half : d0 / 2 + d0 / 2 = d0)
-        by (field_paths; exact (Rlt_Req_neq' _ Rlt_0_2)).
+        by (cfield_paths; repeat split; positivity).
       pose proof (h0 x (p x + h) (q x + k) x0d ltac:(linarith) ltac:(linarith)) as A.
       pose proof (h0 x (p x) (q x) x0d ltac:(linarith) ltac:(linarith)) as B.
       rewrite Rdist_sym in B.
@@ -120,11 +120,11 @@ Proof.
   { intros s s0 s1.
     assert (E : g' s - c = (Fu (u + s * h) (z + s * k) - Fu u z) * h
                           + (Fz (u + s * h) (z + s * k) - Fz u z) * k)
-      by (unfold g', c; ring_paths).
+      by (unfold g', c; cring_paths).
     rewrite E. refine (Rle_trans _ _ _ (Rabs_triang _ _) _). rewrite !Rabs_mult.
     pose proof (Rmult_le_compat_r _ _ _ (Rabs_pos h) (hu s s0 s1)).
     pose proof (Rmult_le_compat_r _ _ _ (Rabs_pos k) (hz s s0 s1)).
-    assert (E2 : B = e * Rabs h + e * Rabs k) by (unfold B; ring_paths).
+    assert (E2 : B = e * Rabs h + e * Rabs k) by (unfold B; cring_paths).
     rewrite E2. linarith. }
   assert (D : forall sg s, derivable_pt_lim (fun t => B * t + sg * (g t - c * t)) s
                              (B * 1 + sg * (g' s - c * 1))).
@@ -138,7 +138,7 @@ Proof.
   { intros sg hs s s0 s1. pose proof (bd s (Rlt_le_incl _ _ s0) (Rlt_le_incl _ _ s1)) as b.
     pose proof (Rle_abs (- (sg * (g' s - c)))) as r.
     rewrite Rabs_Ropp, Rabs_mult, hs in r.
-    assert (E : B * 1 + sg * (g' s - c * 1) = B - - (sg * (g' s - c))) by ring_paths.
+    assert (E : B * 1 + sg * (g' s - c * 1) = B - - (sg * (g' s - c))) by cring_paths.
     rewrite E. linarith. }
   assert (o1 : Rabs (-1) = 1)
     by (rewrite Rabs_Ropp; exact (Rabs_pos_eq 1 (Rlt_le_incl _ _ Rlt_0_1))).
@@ -148,18 +148,18 @@ Proof.
                 (n 1 (Rabs_pos_eq 1 (Rlt_le_incl _ _ Rlt_0_1))) (Rlt_le_incl _ _ Rlt_0_1)) as dn.
   cbv beta in up, dn.
   assert (g1 : g 1 = F (u + h) (z + k)).
-  { unfold g. assert (e1 : u + 1 * h = u + h) by ring_paths.
-    assert (e2 : z + 1 * k = z + k) by ring_paths. rewrite e1, e2. reflexivity. }
+  { unfold g. assert (e1 : u + 1 * h = u + h) by cring_paths.
+    assert (e2 : z + 1 * k = z + k) by cring_paths. rewrite e1, e2. reflexivity. }
   assert (g0 : g 0 = F u z).
-  { unfold g. assert (e1 : u + 0 * h = u) by ring_paths.
-    assert (e2 : z + 0 * k = z) by ring_paths. rewrite e1, e2. reflexivity. }
+  { unfold g. assert (e1 : u + 0 * h = u) by cring_paths.
+    assert (e2 : z + 0 * k = z) by cring_paths. rewrite e1, e2. reflexivity. }
   rewrite g1, g0 in up, dn.
   assert (E1 : B * 1 + -1 * (F (u + h) (z + k) - c * 1) = B - (F (u + h) (z + k) - c))
-    by ring_paths.
+    by cring_paths.
   assert (E2 : B * 1 + 1 * (F (u + h) (z + k) - c * 1) = B + (F (u + h) (z + k) - c))
-    by ring_paths.
-  assert (E3 : B * 0 + -1 * (F u z - c * 0) = - F u z) by ring_paths.
-  assert (E4 : B * 0 + 1 * (F u z - c * 0) = F u z) by ring_paths.
+    by cring_paths.
+  assert (E3 : B * 0 + -1 * (F u z - c * 0) = - F u z) by cring_paths.
+  assert (E4 : B * 0 + 1 * (F u z - c * 0) = F u z) by cring_paths.
   rewrite E1, E3 in up. rewrite E2, E4 in dn.
   apply Rabs_le; linarith.
 Qed.

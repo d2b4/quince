@@ -21,8 +21,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Universes.TruncType.
-From Quince.Hierarchy Require Import FinSets Operations Notations Subsets.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
+From Quince.Hierarchy Require Import FinSets Operations Notations Subsets CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import FreeModule.
 From Quince.LinearAlgebra Require Import DotProduct.
@@ -51,7 +51,7 @@ Section HalfBallCompact.
     pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ px) l) as q1.
     assert (l0 : 0 ≤ - k fin_zero) by linarith.
     pose proof (Rmult_le_compat_r _ _ _ l0 l) as q2.
-    assert (e : (- k fin_zero) * (- k fin_zero) = k fin_zero * k fin_zero) by ring_paths.
+    assert (e : (- k fin_zero) * (- k fin_zero) = k fin_zero * k fin_zero) by cring_paths.
     rewrite e in q2.
     pose proof (Rle_lt_trans _ _ _ c hk) as q3.
     apply (Rlt_irrefl (x fin_zero * x fin_zero)).

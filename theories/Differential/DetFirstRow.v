@@ -17,8 +17,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import FinSets Operations Notations Update.
-From Quince.Reals Require Import Axioms Ring.
+From Quince.Hierarchy Require Import FinSets Operations Notations Update CRingTactic.
+From Quince.Reals Require Import Axioms.
 From Quince.Combinatorics Require Import ListSum FiniteSum.
 From Quince.Algebra Require Import Module FreeModule Matrix MatrixTranspose.
 From Quince.LinearAlgebra Require Import Determinant.
@@ -97,9 +97,9 @@ Section DetFirstRow.
                                      (fun r => fbasis n.+1 (fskip n fin_zero r)))
                  fin_zero (fskip n fin_zero q) (fun e => fskip_neq n fin_zero q e^)
                  (fprepend_zero _ _ @ (fprepend_skip _ _ q)^)).
-      ring_paths. }
+      cring_paths. }
     rewrite (sum_fin_ext _ _ (fun _ => 0) z), sum_fin_zero.
-    ring_paths.
+    cring_paths.
   Qed.
 
   (** Rows after the first of the form [(0, B q)]. *)

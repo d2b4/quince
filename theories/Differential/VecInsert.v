@@ -23,8 +23,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import FinSets Operations Notations.
-From Quince.Reals Require Import Axioms Ring.
+From Quince.Hierarchy Require Import FinSets Operations Notations CRingTactic.
+From Quince.Reals Require Import Axioms.
 From Quince.Algebra Require Import Module FreeModule.
 From Quince.Topology Require Import CompactBox.
 From Quince.Tensor Require Import WedgeOne.
@@ -134,8 +134,8 @@ Proof.
   apply path_forall. intro j. change (vec_insert k i s t j + u * kronecker k.+1 j i
                                       = vec_insert k i (s + u) t j).
   revert j. refine (fskip_cases k i _ _ _).
-  - rewrite !vec_insert_at, kronecker_refl. ring_paths.
-  - intro q. rewrite !vec_insert_skip, (kronecker_neq _ _ _ (fskip_neq k i q)). ring_paths.
+  - rewrite !vec_insert_at, kronecker_refl. cring_paths.
+  - intro q. rewrite !vec_insert_skip, (kronecker_neq _ _ _ (fskip_neq k i q)). cring_paths.
 Qed.
 
 (** * 3. Examples *)

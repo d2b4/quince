@@ -23,7 +23,7 @@
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
 From Quince.Hierarchy Require Import FinSets Operations Notations Monoid Ring.
-From Quince.Reals Require Import Axioms Ring Pow.
+From Quince.Reals Require Import Axioms Pow.
 From Quince.Combinatorics Require Import ListSum FiniteTypes FiniteSum FiniteSumRing.
 From Quince.Algebra Require Import Module FreeModule.
 From Quince.Tensor Require Import Multilinear Alternating WedgeOne.

@@ -23,8 +23,8 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core
   Colimits.Quotient.
-From Quince.Hierarchy Require Import FinSets Operations Notations.
-From Quince.Reals Require Import Axioms Ring.
+From Quince.Hierarchy Require Import FinSets Operations Notations CRingTactic.
+From Quince.Reals Require Import Axioms.
 From Quince.Algebra Require Import Module FreeModule.
 From Quince.Analysis Require Import Derivatives OpenVec.
 From Quince.Differential Require Import SmoothOn Forms FormSums ClosedForms.
@@ -61,14 +61,14 @@ Section Relation.
   Lemma cohomologous_refl (k : nat) (a : closed_form U k) : cohomologous U k a a.
   Proof.
     refine (isexacton_ext U _ _ (fun y v _ => _) (isexacton_zero U oU)).
-    change (0 = a.1 y v - a.1 y v). ring_paths.
+    change (0 = a.1 y v - a.1 y v). cring_paths.
   Qed.
 
   Lemma cohomologous_sym (k : nat) (a b : closed_form U k) (h : cohomologous U k a b)
     : cohomologous U k b a.
   Proof.
     refine (isexacton_ext U _ _ (fun y v _ => _) (isexacton_sub U oU _ _ (isexacton_zero U oU) h)).
-    change (0 - (a.1 y v - b.1 y v) = b.1 y v - a.1 y v). ring_paths.
+    change (0 - (a.1 y v - b.1 y v) = b.1 y v - a.1 y v). cring_paths.
   Qed.
 
   Lemma cohomologous_trans (k : nat) (a b c : closed_form U k) (h : cohomologous U k a b)
@@ -76,7 +76,7 @@ Section Relation.
   Proof.
     refine (isexacton_ext U _ _ (fun y v _ => _)
               (isexacton_sub U oU _ _ h (isexacton_sub U oU _ _ (isexacton_zero U oU) h'))).
-    change ((a.1 y v - b.1 y v) - (0 - (b.1 y v - c.1 y v)) = a.1 y v - c.1 y v). ring_paths.
+    change ((a.1 y v - b.1 y v) - (0 - (b.1 y v - c.1 y v)) = a.1 y v - c.1 y v). cring_paths.
   Qed.
 
   (** The zero class. *)
@@ -94,7 +94,7 @@ Section Relation.
     : class_of (cohomologous U k) a = derham_zero k.
   Proof.
     refine (qglue _). refine (isexacton_ext U _ _ (fun y v _ => _) he).
-    change (a.1 y v = a.1 y v - 0). ring_paths.
+    change (a.1 y v = a.1 y v - 0). cring_paths.
   Qed.
 
 End Relation.
@@ -145,6 +145,6 @@ Proof.
   pose proof (ap10 ((path_derham U oU 0%nat _ _)^-1 h x ux) (fun i : Fin 0 => Empty_rec i)) as e.
   change (c - d = 0) in e.
   refine (_ @ ap (fun t => t + d) e @ _).
-  - ring_paths.
-  - change (0 + d = d). ring_paths.
+  - cring_paths.
+  - change (0 + d = d). cring_paths.
 Qed.

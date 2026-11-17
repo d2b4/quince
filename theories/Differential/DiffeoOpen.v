@@ -29,8 +29,8 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Fin Operations Notations Orders OrderedRing OrderedField
-  Subsets HPropLattice CompleteLattice Projective.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Pow MinMax.
+  Subsets HPropLattice CompleteLattice Projective CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities Abs Pow MinMax.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import FreeModule Matrix.
 From Quince.LinearAlgebra Require Import Determinant.
@@ -49,7 +49,7 @@ Lemma pow_one_plus_le (x : R) (p0 : 0 ≤ x) (p1 : x ≤ 1) (k : nat)
   : pow (1 + x) k ≤ 1 + x * pow (1 + 1 + 1) k.
 Proof.
   induction k as [| k IH].
-  - change (1 ≤ 1 + x * 1). assert (e : x * 1 = x) by ring_paths. rewrite e. linarith.
+  - change (1 ≤ 1 + x * 1). assert (e : x * 1 = x) by cring_paths. rewrite e. linarith.
   - change (pow (1 + x) (S k)) with ((1 + x) * pow (1 + x) k).
     change (pow (1 + 1 + 1) (S k)) with ((1 + 1 + 1) * pow (1 + 1 + 1) k).
     pose proof (pow_R1_Rle (1 + 1 + 1) k ltac:(pose proof Rlt_0_1; linarith)) as t1.
@@ -59,8 +59,8 @@ Proof.
     assert (b : x * (x * T) ≤ 1 * (x * T))
       by exact (Rmult_le_compat_r _ _ _ (Rmult_le_pos _ _ p0 pT) p1).
     assert (c : x * 1 ≤ x * T) by exact (Rmult_le_compat_l _ _ _ p0 t1).
-    assert (e1 : (1 + x) * (1 + x * T) = 1 + x * 1 + x * T + x * (x * T)) by ring_paths.
-    assert (e2 : 1 + x * ((1 + 1 + 1) * T) = 1 + x * T + x * T + 1 * (x * T)) by ring_paths.
+    assert (e1 : (1 + x) * (1 + x * T) = 1 + x * 1 + x * T + x * (x * T)) by cring_paths.
+    assert (e2 : 1 + x * ((1 + 1 + 1) * T) = 1 + x * T + x * T + 1 * (x * T)) by cring_paths.
     rewrite e1 in a. rewrite e2. linarith.
 Qed.
 
@@ -84,8 +84,8 @@ Proof.
   assert (xd : x * (C * B + 1) ≤ d / (C * B + 1) * (C * B + 1))
     by exact (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ pCB) (Rmin_r _ _)).
   assert (e1 : d / (C * B + 1) * (C * B + 1) = d)
-    by (field_paths; exact (Rlt_Req_neq' _ pCB)).
-  assert (e2 : (1 + x * C) * B = B + (x * (C * B + 1) - x)) by ring_paths.
+    by (cfield_paths; repeat split; positivity).
+  assert (e2 : (1 + x * C) * B = B + (x * (C * B + 1) - x)) by cring_paths.
   rewrite e2. linarith.
 Qed.
 
@@ -174,7 +174,7 @@ Section Open.
     refine (transitivity (open_image_le_factor W oW hW eta x pe px) _).
     apply ennreal_mult_le_compat_r. apply of_real_le.
     assert (en : eta * of_nat n ≤ x).
-    { assert (e : x - eta * of_nat n = eta) by (unfold eta; field_paths; exact (Rlt_Req_neq' _ pn1)).
+    { assert (e : x - eta * of_nat n = eta) by (unfold eta; cfield_paths; repeat split; positivity).
       pose proof (Rlt_le_incl _ _ pe). linarith. }
     assert (q0 : 0 ≤ 1 + eta * of_nat n)
       by (pose proof (Rmult_le_pos _ _ (Rlt_le_incl _ _ pe) pn); linarith).
@@ -183,7 +183,7 @@ Section Open.
     change (pow (1 + x) (S n)) with ((1 + x) * pow (1 + x) n) in b.
     assert (q1 : 0 ≤ 1 + x) by (pose proof (Rlt_le_incl _ _ px); linarith).
     pose proof (Rmult_le_compat_r _ _ _ q1 a) as c.
-    assert (e : pow (1 + x) n * (1 + x) = (1 + x) * pow (1 + x) n) by ring_paths.
+    assert (e : pow (1 + x) n * (1 + x) = (1 + x) * pow (1 + x) n) by cring_paths.
     linarith.
   Qed.
 

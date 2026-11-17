@@ -24,8 +24,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import FinSets Operations Notations Subsets Projective.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle MinMax.
+From Quince.Hierarchy Require Import FinSets Operations Notations Subsets Projective CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle MinMax.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import FreeModule.
 From Quince.Topology Require Import Space.
@@ -77,24 +77,24 @@ Section MeasurableOn.
     - refine (measurable_ext _ _ _ _ mS).
       + intros x [w q]. change (t < f x) in q.
         change (t < rind W x * f x). rewrite (rind_in W x w).
-        assert (e : 1 * f x = f x) by ring_paths. rewrite e. exact q.
+        assert (e : 1 * f x = f x) by cring_paths. rewrite e. exact q.
       + intros x q. change (t < rind W x * f x) in q.
         destruct (LEM (W x) _) as [w | nw].
         * split; [exact w |]. change (t < f x). rewrite (rind_in W x w) in q.
-          assert (e : 1 * f x = f x) by ring_paths. rewrite e in q. exact q.
+          assert (e : 1 * f x = f x) by cring_paths. rewrite e in q. exact q.
         * rewrite (rind_out W x nw) in q.
-          assert (e : 0 * f x = 0) by ring_paths. rewrite e in q.
+          assert (e : 0 * f x = 0) by cring_paths. rewrite e in q.
           apply Empty_rec. linarith.
     - refine (measurable_ext _ _ _ _ (measurable_join _ _ (measurable_compl W mW) mS)).
       + intros x h. strip_truncations. change (t < rind W x * f x). destruct h as [nw | [w q]].
         * rewrite (rind_out W x nw).
-          assert (e : 0 * f x = 0) by ring_paths. rewrite e. exact l.
+          assert (e : 0 * f x = 0) by cring_paths. rewrite e. exact l.
         * change (t < f x) in q. rewrite (rind_in W x w).
-          assert (e : 1 * f x = f x) by ring_paths. rewrite e. exact q.
+          assert (e : 1 * f x = f x) by cring_paths. rewrite e. exact q.
       + intros x q. change (t < rind W x * f x) in q.
         destruct (LEM (W x) _) as [w | nw].
         * apply tr, inr. split; [exact w |]. change (t < f x). rewrite (rind_in W x w) in q.
-          assert (e : 1 * f x = f x) by ring_paths. rewrite e in q. exact q.
+          assert (e : 1 * f x = f x) by cring_paths. rewrite e in q. exact q.
         * apply tr, inl. exact nw.
   Qed.
 
@@ -178,15 +178,15 @@ Section ChartIntegral.
   Proof.
     apply path_forall; intro y. cbn.
     destruct (LEM (dom j i y) _) as [d | nd].
-    - rewrite (rind_in (dom j i) y d). ring_paths.
+    - rewrite (rind_in (dom j i) y d). cring_paths.
     - rewrite (rind_out (dom j i) y nd).
       destruct (LEM (Vc j y) _) as [v | nv].
-      + rewrite (chart_top_off_i y v nd). ring_paths.
-      + rewrite (rind_out (Vc j) y nv). ring_paths.
+      + rewrite (chart_top_off_i y v nd). cring_paths.
+      + rewrite (rind_out (Vc j) y nv). cring_paths.
   Qed.
 
   Local Lemma top_arith (a D c : R) (e : a = D * c) : 1 * a = 1 * (1 * c * D).
-  Proof. rewrite e. ring_paths. Qed.
+  Proof. rewrite e. cring_paths. Qed.
 
   (** Over [i], the reading is the integrand of the change of variables, for any
       positive [D] relating the two readings. *)
@@ -204,8 +204,8 @@ Section ChartIntegral.
       exact (top_arith _ _ _ (hD x d)).
     - rewrite (rind_out (dom i j) x nd).
       destruct (LEM (Vc i x) _) as [v | nv].
-      + rewrite (chart_top_off_j x v nd). ring_paths.
-      + rewrite (rind_out (Vc i) x nv). ring_paths.
+      + rewrite (chart_top_off_j x v nd). cring_paths.
+      + rewrite (rind_out (Vc i) x nv). cring_paths.
   Qed.
 
   Local Lemma integrand_i_det (ho : IsOrientedAtlas Uc phi psi Vc)

@@ -26,8 +26,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import FinSets Operations Notations Subsets.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Dist MinMax.
+From Quince.Hierarchy Require Import FinSets Operations Notations Subsets CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Dist MinMax.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import Module FreeModule Matrix.
 From Quince.LinearAlgebra Require Import Determinant.
@@ -87,7 +87,7 @@ Section BoundaryOrientation.
     { intros s hs.
       assert (h0 : fprepend (0 : R) t fin_zero + s * fbasis n.+1 (fskip n fin_zero k) fin_zero ≤ 0).
       { rewrite fprepend_zero, fskip_basis_zero.
-        assert (e0 : (0 : R) + s * 0 = 0) by ring_paths. rewrite e0. exact (Rle_refl 0). }
+        assert (e0 : (0 : R) + s * 0 = 0) by cring_paths. rewrite e0. exact (Rle_refl 0). }
       destruct (hl s hs h0) as [az eq].
       rewrite eq. rewrite (prepend_line t s k) in az |- *.
       unfold half_transition_map, transition_map, read_map. cbn.
@@ -101,11 +101,11 @@ Section BoundaryOrientation.
     assert (p2 : 0 < b / 2) by linarith.
     assert (b1 : b ≤ e) by exact (Rmin_l e a). assert (b2 : b ≤ a) by exact (Rmin_r e a).
     apply tr. exists (b / 2). refine (Rlt_neq _ p2, (_, _)).
-    - unfold Rdist. assert (e0 : b / 2 - 0 = b / 2) by ring_paths. rewrite e0.
+    - unfold Rdist. assert (e0 : b / 2 - 0 = b / 2) by cring_paths. rewrite e0.
       rewrite (Rabs_pos_eq _ (Rlt_le_incl _ _ p2)). linarith.
     - assert (a0 : Rabs 0 < a) by (rewrite Rabs_R0; exact pa).
       assert (a1 : Rabs (0 + b / 2) < a).
-      { assert (e1 : (0 : R) + b / 2 = b / 2) by ring_paths. rewrite e1.
+      { assert (e1 : (0 : R) + b / 2 = b / 2) by cring_paths. rewrite e1.
         rewrite (Rabs_pos_eq _ (Rlt_le_incl _ _ p2)). linarith. }
       cbn beta. rewrite (val _ a1), (val 0 a0). reflexivity.
   Qed.

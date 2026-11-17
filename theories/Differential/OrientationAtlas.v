@@ -26,9 +26,9 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import FinSets Operations Notations Subsets.
+From Quince.Hierarchy Require Import FinSets Operations Notations Subsets CRingTactic.
 From Quince.Combinatorics Require Import ListSum.
-From Quince.Reals Require Import Axioms Ring Order Inequalities.
+From Quince.Reals Require Import Axioms Order Inequalities.
 From Quince.Algebra Require Import FreeModule Matrix.
 From Quince.LinearAlgebra Require Import Determinant.
 From Quince.Topology Require Import Space.
@@ -80,7 +80,7 @@ Section OrientationAtlas.
                 (atlas_smooth (fst p) (fst q) l)).
     - refine (sum_fin_ext _ _ (fun a => (fl (snd q) l * jac (fst p) (fst q) (refl (snd p) y) l a
                                          * fl (snd p) a) * kronecker n k a) _ @ sum_kronecker n _ k).
-      intro a. ring_paths.
+      intro a. cring_paths.
   Qed.
 
   Theorem det_reflected_jacobian (p q : I * Bool) (y : fvec (R := R) n) (hy : rdom p q y)

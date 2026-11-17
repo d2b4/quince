@@ -27,8 +27,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations Orders Subsets HPropLattice Projective.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle.
+From Quince.Hierarchy Require Import Operations Notations Orders Subsets HPropLattice Projective CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import FreeModule Matrix.
 From Quince.LinearAlgebra Require Import Determinant.
@@ -82,15 +82,15 @@ Section OpenEq.
                 (isopenvec_diffeo_preimage U V g h Dg Dh _ (isopenvec_det_gt U V g h Dg Dh W oW hW t))).
       + intros y [v [w q]]. refine (v, _). change (t < image_density W y). unfold image_density.
         rewrite (rind_in _ y (v, w)). change (t < Rabs (det (Dg (h y)))) in q.
-        assert (e : 1 * Rabs (det (Dg (h y))) = Rabs (det (Dg (h y)))) by ring_paths.
+        assert (e : 1 * Rabs (det (Dg (h y))) = Rabs (det (Dg (h y)))) by cring_paths.
         rewrite e. exact q.
       + intros y [v q]. change (t < image_density W y) in q. unfold image_density in q.
         destruct (LEM (W (h y)) _) as [w | nw].
         * refine (v, (w, _)). change (t < Rabs (det (Dg (h y)))). rewrite (rind_in _ y (v, w)) in q.
-          assert (e : 1 * Rabs (det (Dg (h y))) = Rabs (det (Dg (h y)))) by ring_paths.
+          assert (e : 1 * Rabs (det (Dg (h y))) = Rabs (det (Dg (h y)))) by cring_paths.
           rewrite e in q. exact q.
         * rewrite (rind_out _ y (fun s => nw (snd s))) in q.
-          assert (e : 0 * Rabs (det (Dg (h y))) = 0) by ring_paths. rewrite e in q.
+          assert (e : 0 * Rabs (det (Dg (h y))) = 0) by cring_paths. rewrite e in q.
           apply Empty_rec. linarith.
     - refine (transport IsOpenVec (path_subset V _ _ _) diffeo_open_cod).
       + intros y v. refine (v, _). change (t < image_density W y).
@@ -115,7 +115,7 @@ Section OpenEq.
         rewrite (indicator_in W x w), (indicator_in U x u), !ennreal_mult_one_l.
         apply of_real_le. unfold image_density. rewrite (diffeo_hg x u).
         rewrite (rind_in _ (g x) (diffeo_maps_to x u, transport W (diffeo_hg x u)^ w)).
-        assert (e : 1 * Rabs (det (Dg x)) = Rabs (det (Dg x))) by ring_paths.
+        assert (e : 1 * Rabs (det (Dg x)) = Rabs (det (Dg x))) by cring_paths.
         rewrite e. exact (Rle_refl _).
       + rewrite (indicator_out W x nw), ennreal_mult_zero_l. exact (zero_le _).
     - rewrite <- (lintegral_indicator_one (lebesgue_vec n) _
@@ -129,10 +129,10 @@ Section OpenEq.
         pose proof (det_jacobian_inverse U V g h Dg Dh (h y) (diffeo_maps_from y v)) as d.
         rewrite (diffeo_gh y v) in d.
         assert (e : 1 * Rabs (det (Dg (h y))) * Rabs (det (Dh y))
-                    = Rabs (det (Dg (h y)) * det (Dh y))) by (rewrite Rabs_mult; ring_paths).
+                    = Rabs (det (Dg (h y)) * det (Dh y))) by (rewrite Rabs_mult; cring_paths).
         rewrite e, d, (Rabs_pos_eq 1 (Rlt_le_incl _ _ Rlt_0_1)). exact (Rle_refl 1).
       + rewrite (rind_out _ y (fun s => nw (snd s))).
-        assert (e : 0 * Rabs (det (Dg (h y))) * Rabs (det (Dh y)) = 0) by ring_paths.
+        assert (e : 0 * Rabs (det (Dg (h y))) * Rabs (det (Dh y)) = 0) by cring_paths.
         rewrite e, of_real_zero. exact (zero_le _).
   Qed.
 

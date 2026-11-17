@@ -29,8 +29,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics.
-From Quince.Hierarchy Require Import Operations Notations Monoid Group.
-From Quince.Reals Require Import Axioms Derived Ring Inequalities Abs.
+From Quince.Hierarchy Require Import Operations Notations Monoid Group CRingTactic.
+From Quince.Reals Require Import Axioms Derived Inequalities Abs.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import Module ModuleHom.
 From Quince.Functional Require Import Normed NormedInstances BoundedLinear Neumann.
@@ -83,9 +83,9 @@ Section Inverse.
     rewrite (normed_minus_sym Rabs nF (A u) (C u)) in t.
     unfold u in t at 2. rewrite (snd (snd hC) w) in t. fold u in t.
     pose proof (Rmult_le_compat_l _ _ _ hK0 (Rle_trans _ _ _ t (hc u))) as kt.
-    assert (E1 : KB * (nF (A u) - nF w) = KB * nF (A u) - KB * nF w) by ring_paths.
-    assert (E2 : KB * (c * nE u) = c * KB * nE u) by ring_paths.
-    assert (E3 : (1 - c * KB) * nE u = nE u - c * KB * nE u) by ring_paths.
+    assert (E1 : KB * (nF (A u) - nF w) = KB * nF (A u) - KB * nF w) by cring_paths.
+    assert (E2 : KB * (c * nE u) = c * KB * nE u) by cring_paths.
+    assert (E3 : (1 - c * KB) * nE u = nE u - c * KB * nE u) by cring_paths.
     rewrite E1, E2 in kt. rewrite E3. linarith.
   Qed.
 
@@ -108,7 +108,7 @@ Section Inverse.
       unfold perturb_step.
       pose proof (hc v) as h. rewrite (normed_minus_sym Rabs nF) in h.
       pose proof (Rle_trans _ _ _ (hK _) (Rmult_le_compat_l _ _ _ hK0 h)) as b.
-      assert (E1 : KB * (c * nE v) = c * KB * nE v) by ring_paths.
+      assert (E1 : KB * (c * nE v) = c * KB * nE v) by cring_paths.
       rewrite E1 in b. exact b.
     Qed.
 

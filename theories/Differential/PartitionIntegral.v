@@ -21,9 +21,9 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Universes.TruncType
   Spaces.Nat.Core.
-From Quince.Hierarchy Require Import FinSets Operations Notations Subsets Projective List.
+From Quince.Hierarchy Require Import FinSets Operations Notations Subsets Projective List CRingTactic.
 From Quince.Combinatorics Require Import ListSum ListSumMap.
-From Quince.Reals Require Import Axioms Derived Ring Order.
+From Quince.Reals Require Import Axioms Derived Order.
 From Quince.Algebra Require Import FreeModule.
 From Quince.Topology Require Import Space Compact.
 From Quince.Measure Require Import Borel MeasurableReal IndicatorReal Integrable
@@ -65,7 +65,7 @@ Section PartitionIntegral.
 
   Example ispartitionof_nil : IsPartitionOf (fun _ _ => 0) nil.
   Proof.
-    refine (fun _ e => Empty_rec e, fun _ _ => _). change (0 * 0 = 0). ring_paths.
+    refine (fun _ e => Empty_rec e, fun _ _ => _). change (0 * 0 = 0). cring_paths.
   Qed.
 
   Example partition_integral_nil (w : manifold_form psi Vc n) : partition_integral w nil = 0
@@ -87,8 +87,8 @@ Section PartitionIntegral.
               (K ⊓ C) (compact_meet_closed K C cK cC) (fun x kc => sC x (snd kc)) _).
     intros p np v. change (f p * w p v = 0).
     destruct (LEM (K p) _) as [kp | nk].
-    - assert (nc : ~ C p) by exact (fun cp => np (kp, cp)). rewrite (hC p nc). ring_paths.
-    - rewrite (hK p nk v). ring_paths.
+    - assert (nc : ~ C p) by exact (fun cp => np (kp, cp)). rewrite (hC p nc). cring_paths.
+    - rewrite (hK p nk v). cring_paths.
   Qed.
 
   (** * 2. One value through two partitions *)
@@ -104,7 +104,7 @@ Section PartitionIntegral.
     assert (e : mult (fun p => list_sum (list_map (fun b => s b p) l)) (mult f w) = mult f w).
     { apply path_forall; intro p. apply path_forall; intro v.
       change (list_sum (list_map (fun b => s b p) l) * (f p * w p v) = f p * w p v).
-      refine (_ @ ap (fun r => f p * r) (h1 p v)). ring_paths. }
+      refine (_ @ ap (fun r => f p * r) (h1 p v)). cring_paths. }
     refine ((ap (fun u => cint u i) e)^ @ snd (chart_integral_sum Uc phi psi Vc s (mult f w) i l (fun b ib => _))).
     rewrite (mform_mult_comm psi Vc (s b) f w).
     refine (integrable_bump f _ i (issmoothform_mult Uc phi psi Vc _ (hf b ib) w hs) hb _).
@@ -139,8 +139,8 @@ Section PartitionIntegral.
     destruct (LEM (Uc i p) _) as [ui | ni].
     - destruct (LEM (Uc j p) _) as [uj | nj].
       + destruct (np (ui, uj)).
-      + rewrite (hD p (fun dp => nj (sD p dp))). ring_paths.
-    - rewrite (hC p (fun cp => ni (sC p cp))). ring_paths.
+      + rewrite (hD p (fun dp => nj (sD p dp))). cring_paths.
+    - rewrite (hC p (fun cp => ni (sC p cp))). cring_paths.
   Qed.
 
   (** Michor's double sum. *)
@@ -174,8 +174,8 @@ Section PartitionIntegral.
       intros p np v. change (snd b p * w p v = 0).
       destruct (LEM (K p) _) as [kp | nk].
       + assert (nc : ~ C p) by exact (fun cp => np (sC p cp, sK p kp)).
-        rewrite (hC p nc). ring_paths.
-      + rewrite (hK p nk v). ring_paths.
+        rewrite (hC p nc). cring_paths.
+      + rewrite (hK p nk v). cring_paths.
     - exact (integrable_chart_top Uc phi psi Vc _
                (issmoothform_mult Uc phi psi Vc _ (fst (fst (fst ht b ib))) w hs) i K cK sK
                (issupportedin_mult_l psi Vc _ w K hK)).

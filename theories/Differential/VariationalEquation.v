@@ -23,8 +23,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics ExcludedMiddle.
-From Quince.Hierarchy Require Import Notations Monoid OrderedRing.
-From Quince.Reals Require Import Axioms Ring.
+From Quince.Hierarchy Require Import Notations Monoid OrderedRing CRingTactic.
+From Quince.Reals Require Import Axioms.
 From Quince.Algebra Require Import Module FreeModule ModuleHom GroupHom.
 From Quince.LinearAlgebra Require Import DotProduct.
 From Quince.Analysis Require Import Exp Derivatives.
@@ -95,11 +95,11 @@ Section VariationalEquation.
     assert (z : Psi 0 t = 0).
     { pose proof (@modulehom_scalar _ _ _ _ _ _ _ _ (variational_hom t t1 t2) 0 0) as e. cbn beta in e.
       assert (s0 : forall u : V, scalar (R := R) 0 u = 0).
-      { intro u. apply path_forall. intro i. change (0 * u i = 0). ring_paths. }
+      { intro u. apply path_forall. intro i. change (0 * u i = 0). cring_paths. }
       rewrite !s0 in e. exact e. }
     rewrite z in k.
     assert (e0 : forall u : V, u - 0 = u).
-    { intro u. apply path_forall. intro i. change (u i + - 0 = u i). ring_paths. }
+    { intro u. apply path_forall. intro i. change (u i + - 0 = u i). cring_paths. }
     rewrite !e0 in k. exact k.
   Qed.
 

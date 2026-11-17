@@ -17,8 +17,8 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Universes.TruncType
   Spaces.Nat.Core.
-From Quince.Hierarchy Require Import FinSets Operations Notations Subsets Projective List.
-From Quince.Reals Require Import Axioms Derived Ring Order.
+From Quince.Hierarchy Require Import FinSets Operations Notations Subsets Projective List CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order.
 From Quince.Algebra Require Import FreeModule.
 From Quince.Topology Require Import Space FilterLimit Compact.
 From Quince.Measure Require Import Borel MeasurableReal IndicatorReal Integrable
@@ -84,7 +84,7 @@ Section ManifoldIntegral.
     : manifold_integral w hw hs hc ho = 0.
   Proof.
     refine (manifold_integral_eq w hw hs hc ho nil (fun _ e => Empty_rec e, fun p v => _)).
-    rewrite (hz p v). ring_paths.
+    rewrite (hz p v). cring_paths.
   Qed.
 
   (** A form supported in one chart has the integral through that chart. *)
@@ -109,8 +109,8 @@ Section ManifoldIntegral.
     destruct (LEM (Vc i y) _) as [hy | ny].
     - rewrite !(rind_in (Vc i) y hy).
       unfold chart_top. rewrite !(chart_form_mult Uc phi psi Vc f _ i y hy),
-        (chart_form_plus Uc phi psi Vc a b i y hy). ring_paths.
-    - rewrite !(rind_out (Vc i) y ny). ring_paths.
+        (chart_form_plus Uc phi psi Vc a b i y hy). cring_paths.
+    - rewrite !(rind_out (Vc i) y ny). cring_paths.
   Qed.
 
   Theorem manifold_integral_plus (a b : manifold_form psi Vc n) (hwa : IsManifoldForm psi Vc a)
@@ -131,7 +131,7 @@ Section ManifoldIntegral.
     assert (sb : IsSupportedIn psi Vc b (join K L)).
     { intros p np v. exact (hL p (fun k => np (tr (inr k))) v). }
     assert (sp : IsSupportedIn psi Vc (mform_plus psi Vc a b) (join K L)).
-    { intros p np v. change (a p v + b p v = 0). rewrite (sa p np v), (sb p np v). ring_paths. }
+    { intros p np v. change (a p v + b p v = 0). rewrite (sa p np v), (sb p np v). cring_paths. }
     rewrite (manifold_integral_eq _ hw hs hc ho t (ispartitionof_on Uc psi Vc _ t hb h1 _ sp)),
       (manifold_integral_eq a hwa hsa hca ho t (ispartitionof_on Uc psi Vc _ t hb h1 _ sa)),
       (manifold_integral_eq b hwb hsb hcb ho t (ispartitionof_on Uc psi Vc _ t hb h1 _ sb)).

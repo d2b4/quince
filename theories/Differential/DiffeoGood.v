@@ -24,8 +24,8 @@
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Fin Operations Notations Orders OrderedRing OrderedField Subsets
-  HPropLattice.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle
+  HPropLattice CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities Abs AbsTriangle
   Archimedean MinMax.
 From Quince.Numbers Require Import Linarith.
 From Quince.Combinatorics Require Import ListSum FiniteSumRing.
@@ -62,9 +62,9 @@ Section Near.
     assert (s2' : N * (d * d) ≤ N * (d * 1)) by exact (Rmult_le_compat_l _ _ _ pN s2).
     assert (s3 : N * (d * 1) ≤ N * (eps / (N + 1))).
     { refine (Rmult_le_compat_l _ _ _ pN _).
-      refine (Rle_rewrite_l _ (Rmin_r 1 (eps / (N + 1)))). unfold d. ring_paths. }
+      refine (Rle_rewrite_l _ (Rmin_r 1 (eps / (N + 1)))). unfold d. cring_paths. }
     assert (s4 : eps - N * (eps / (N + 1)) = eps / (N + 1))
-      by (field_paths; exact (Rlt_Req_neq' _ pN1)).
+      by (cfield_paths; repeat split; positivity).
     linarith.
   Qed.
 
@@ -80,7 +80,7 @@ Section Near.
     destruct (dot_lt_of_coord_le (n := n) e pe) as [d [pd hd]].
     apply tr. exists d. refine (pd, _). intros z hz j.
     assert (p : x + (z - x) = z)
-      by (apply path_forall; intro i; change (x i + (z i - x i) = z i); ring_paths).
+      by (apply path_forall; intro i; change (x i + (z i - x i) = z i); cring_paths).
     pose proof (he (z - x) (hd (z - x) hz)) as q. rewrite p in q.
     pose proof (coord_sq_le (F z - F x) j) as r.
     apply abs_lt_of_sqr_lt; [exact ps|]. change (F z j - F x j) with ((F z - F x) j). linarith.
@@ -173,7 +173,7 @@ Section Diffeo.
     assert (inW : subset (grid_cube m k) W).
     { intros z hz.
       assert (p : x + (z - x) = z)
-        by (apply path_forall; intro i; change (x i + (z i - x i) = z i); ring_paths).
+        by (apply path_forall; intro i; change (x i + (z i - x i) = z i); cring_paths).
       rewrite <- p. apply h4. apply h4'. intros i. exact (Rle_trans _ _ _ (near z hz i) l4). }
     pose proof (hW _ (inW c (grid_centre_cube m k))) as uc.
     refine ((inW, _), _).
@@ -182,31 +182,31 @@ Section Diffeo.
       assert (e : matrix_mult (Dh (g c)) (Dg y) i j - matrix_mult (Dh (g c)) (Dg c) i j
                   = sum_fin n (fun l => Dh (g c) i l * (Dg y l j - Dg c l j))).
       { unfold matrix_mult. rewrite sum_fin_minus. apply ap. apply path_forall; intro l.
-        ring_paths. }
+        cring_paths. }
       rewrite e. refine (Rle_trans _ _ _ (Rabs_sum_fin_le _ _) _).
       assert (b : forall l, Rabs (Dh (g c) i l * (Dg y l j - Dg c l j))
                             ≤ (Rabs (Bx i l) + 1) * (s + s)).
       { intros l. apply Rabs_mult_le.
         - pose proof (h1 i c (fun q => Rle_trans _ _ _ (nc q) l1) l) as q.
           pose proof (Rabs_triang (Dh (g c) i l - Bx i l) (Bx i l)) as tr.
-          assert (ee : Dh (g c) i l - Bx i l + Bx i l = Dh (g c) i l) by ring_paths.
+          assert (ee : Dh (g c) i l - Bx i l + Bx i l = Dh (g c) i l) by cring_paths.
           rewrite ee in tr. linarith.
         - pose proof (h2 l y (fun q => Rle_trans _ _ _ (near y hy q) l2) j) as q1.
           pose proof (h2 l c (fun q => Rle_trans _ _ _ (nc q) l2) j) as q2.
           rewrite Rabs_minus_sym in q2.
           pose proof (Rabs_triang (Dg y l j - Dg x l j) (Dg x l j - Dg c l j)) as tr.
           assert (ee : Dg y l j - Dg x l j + (Dg x l j - Dg c l j) = Dg y l j - Dg c l j)
-            by ring_paths.
+            by cring_paths.
           rewrite ee in tr. linarith. }
       refine (Rle_trans _ _ _ (sum_fin_le _ _ _ b) _).
       rewrite <- (sum_fin_mult_r (s + s)).
       refine (Rle_trans _ _ _ (Rmult_le_compat_r _ _ _ _ (sum_fin_term_le _ _ pr i)) _).
       + pose proof (Rlt_le_incl _ _ ps). linarith.
       + assert (ee : (N + 1) * (s + s) = eta)
-          by (unfold s; field_paths; exact (Rlt_Req_neq' _ pN1)).
+          by (unfold s; cfield_paths; repeat split; positivity).
         assert (ff : N * (s + s) ≤ (N + 1) * (s + s)).
         { pose proof (Rlt_le_incl _ _ ps). assert (gg : (N + 1) * (s + s) = N * (s + s) + (s + s))
-            by ring_paths. linarith. }
+            by cring_paths. linarith. }
         fold N. linarith.
     - intros y hy. fold c.
       pose proof (h3 c (fun q => Rle_trans _ _ _ (nc q) l3) (inr tt)) as qc.
@@ -228,8 +228,8 @@ Section Diffeo.
         - apply Rmult_le_compat_l; [pose proof (Rlt_le_incl _ _ pe); pose proof Rlt_0_1; linarith|].
           exact lo. }
       assert (m2 : t * s' ≤ 1 * s') by exact (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ ps') t1).
-      assert (ee : (1 + t) * (D - s') = D - s' + t * D - t * s') by ring_paths.
-      assert (e1 : 1 * s' = s') by ring_paths.
+      assert (ee : (1 + t) * (D - s') = D - s' + t * D - t * s') by cring_paths.
+      assert (e1 : 1 * s' = s') by cring_paths.
       linarith.
   Qed.
 

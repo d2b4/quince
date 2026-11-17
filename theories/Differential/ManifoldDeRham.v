@@ -21,8 +21,8 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core
   Colimits.Quotient.
-From Quince.Hierarchy Require Import FinSets Operations Notations Subsets.
-From Quince.Reals Require Import Axioms Ring.
+From Quince.Hierarchy Require Import FinSets Operations Notations Subsets CRingTactic.
+From Quince.Reals Require Import Axioms.
 From Quince.Algebra Require Import Module FreeModule.
 From Quince.Topology Require Import Space FilterLimit.
 From Quince.Analysis Require Import Derivatives.
@@ -65,21 +65,21 @@ Section MDeRham.
   Lemma mcohomologous_refl (k : nat) (a : mclosed_form k) : mcohomologous k a a.
   Proof.
     refine (ex_ext _ _ (fun p v => _) ex_zero).
-    change (0 = a.1 p v - a.1 p v). ring_paths.
+    change (0 = a.1 p v - a.1 p v). cring_paths.
   Qed.
 
   Lemma mcohomologous_sym (k : nat) (a b : mclosed_form k) (h : mcohomologous k a b)
     : mcohomologous k b a.
   Proof.
     refine (ex_ext _ _ (fun p v => _) (ex_sub _ _ ex_zero h)).
-    change (0 - (a.1 p v - b.1 p v) = b.1 p v - a.1 p v). ring_paths.
+    change (0 - (a.1 p v - b.1 p v) = b.1 p v - a.1 p v). cring_paths.
   Qed.
 
   Lemma mcohomologous_trans (k : nat) (a b c : mclosed_form k) (h : mcohomologous k a b)
     (h' : mcohomologous k b c) : mcohomologous k a c.
   Proof.
     refine (ex_ext _ _ (fun p v => _) (ex_sub _ _ h (ex_sub _ _ ex_zero h'))).
-    change ((a.1 p v - b.1 p v) - (0 - (b.1 p v - c.1 p v)) = a.1 p v - c.1 p v). ring_paths.
+    change ((a.1 p v - b.1 p v) - (0 - (b.1 p v - c.1 p v)) = a.1 p v - c.1 p v). cring_paths.
   Qed.
 
   (** The zero class. *)
@@ -98,7 +98,7 @@ Section MDeRham.
     : class_of (mcohomologous k) a = mderham_zero k.
   Proof.
     refine (qglue _). refine (ex_ext _ _ (fun p v => _) he).
-    change (a.1 p v = a.1 p v - 0). ring_paths.
+    change (a.1 p v = a.1 p v - 0). cring_paths.
   Qed.
 
   (** * 2. Its equality *)
@@ -153,8 +153,8 @@ Section MDeRham.
     pose proof ((path_mderham 0%nat _ _)^-1 h p (fun i : Fin 0 => Empty_rec i)) as e.
     change (c - d = 0) in e.
     refine (_ @ ap (fun t => t + d) e @ _).
-    - ring_paths.
-    - change (0 + d = d). ring_paths.
+    - cring_paths.
+    - change (0 + d = d). cring_paths.
   Qed.
 
 End MDeRham.

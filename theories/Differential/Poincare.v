@@ -47,8 +47,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import List FinSets Operations Notations.
-From Quince.Reals Require Import Axioms Ring Pow.
+From Quince.Hierarchy Require Import List FinSets Operations Notations CRingTactic.
+From Quince.Reals Require Import Axioms Pow.
 From Quince.Numbers Require Import Linarith.
 From Quince.Combinatorics Require Import ListSum FiniteSum FiniteSumRing.
 From Quince.Algebra Require Import Module FreeModule.
@@ -91,8 +91,8 @@ Section Prepend.
       assert (e : (fun l => fprepend a v (fskip k.+1 (fskip k.+1 fin_zero i) l))
                   = fprepend a (fun q => v (fskip k i q)))
         by (apply path_forall; intro l; apply fprepend_skip_skip).
-      rewrite e, pow_S. ring_paths. }
-    rewrite (sum_fin_ext _ _ _ e1), sum_fin_neg. change (pow (-1) 0) with (1 : R). ring_paths.
+      rewrite e, pow_S. cring_paths. }
+    rewrite (sum_fin_ext _ _ _ e1), sum_fin_neg. change (pow (-1) 0) with (1 : R). cring_paths.
   Qed.
 
   (** [Σᵢ (-1)ⁱ Σⱼ vᵢⱼ b (eⱼ, v without i) = (k + 1) b v]. *)
@@ -135,7 +135,7 @@ Section Homotopy.
     pose proof (derivable_pt_lim_mult _ _ t _ _ (derivable_pt_lim_pow t k) d) as e.
     refine (transport (derivable_pt_lim _ t) _ e).
     unfold dot. cbn beta. change (line_point x0 (x - x0) t) with (radial_point x0 x t).
-    apply ap. apply ap. apply sum_fin_ext; intro j. ring_paths.
+    apply ap. apply ap. apply sum_fin_ext; intro j. cring_paths.
   Qed.
 
   (** * 3. The homotopy formula *)
@@ -176,8 +176,8 @@ Section Homotopy.
     refine (transport (is_integral _ 0 1) _ (RiemannInt_is_integral _ 0 1 pS)).
     rewrite (FTC_Riemann (fun s => pow s k.+1 * w (radial_point x0 x s) v) _ 0 1 pS).
     1: { assert (e1 : radial_point x0 x 1 = x)
-           by (apply path_forall; intro i; change (x0 i + 1 * (x i + - x0 i) = x i); ring_paths).
-         rewrite e1, pow_1_l, pow_S. ring_paths. }
+           by (apply path_forall; intro i; change (x0 i + 1 * (x i + - x0 i) = x i); cring_paths).
+         rewrite e1, pow_1_l, pow_S. cring_paths. }
     clear hS pS hA pA pB inner pI hK hKd.
     intros t h0 h1.
     refine (transport (derivable_pt_lim _ t) _ (radial_power_deriv x ux v t h0 h1)).
@@ -199,10 +199,10 @@ Section Homotopy.
       transitivity (pow (-1) (fin_to_nat l)
         * (pow t k.+1 * sum_fin n (fun j => v l j * P [j] y (fprepend (x - x0) (fun q => v (fskip k l q))))
            + pow t k * sum_fin n (fun j => v l j * w y (fprepend (fbasis n j) (fun q => v (fskip k l q))))));
-        [| ring_paths].
+        [| cring_paths].
       apply ap. rewrite !sum_fin_mult_l, <- sum_fin_plus. apply sum_fin_ext; intro j.
-      rewrite pow_S. change (radial_point x0 x t) with y. ring_paths. }
-    rewrite eA. unfold W. rewrite (prepend_basis_sum (w y) v). ring_paths.
+      rewrite pow_S. change (radial_point x0 x t) with y. cring_paths. }
+    rewrite eA. unfold W. rewrite (prepend_basis_sum (w y) v). cring_paths.
   Qed.
 
   (** * 4. The Poincaré lemma *)
@@ -230,10 +230,10 @@ Section Homotopy.
                         (fun j u => continuous_at_form_partial_on U w P hP j u y uy)) x ux) as pB.
       refine (is_integral_ext_on _ _ 0 1 _ (Riemann_integrable_const 0 0 1 h01) pB _
                 is_integral_zero).
-      intros t h0 h1. cbn beta. rewrite (closed _ (snd sU x ux t h0 h1)). ring_paths. }
+      intros t h0 h1. cbn beta. rewrite (closed _ (snd sU x ux t h0 h1)). cring_paths. }
     intros x ux. apply path_forall; intro v.
     pose proof (homotopy_formula Kw hK Q dK (fun _ _ => 0) hKd x ux v) as e.
-    rewrite <- e. ring_paths.
+    rewrite <- e. cring_paths.
   Qed.
 
 End Homotopy.

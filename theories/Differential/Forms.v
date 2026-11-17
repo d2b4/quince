@@ -32,8 +32,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
-From Quince.Hierarchy Require Import List FinSets Operations Notations.
-From Quince.Reals Require Import Axioms Ring Pow.
+From Quince.Hierarchy Require Import List FinSets Operations Notations CRingTactic.
+From Quince.Reals Require Import Axioms Pow.
 From Quince.Algebra Require Import Module FreeModule.
 From Quince.Tensor Require Import Multilinear Alternating IteratedPartialsOpen Wedge
   WedgeComm WedgeAssoc.
@@ -144,6 +144,6 @@ Section Examples.
   Example wedge_dx_anticomm (x : fvec (R := R) 2) (v : Fin 2 -> fvec (R := R) 2)
     : wedge (dx fin_last) (dx fin_zero) x (fun i => v (transport Fin (nat_add_comm 1 1) i))
       = - wedge (dx fin_zero) (dx fin_last) x v.
-  Proof. rewrite wedge_comm. cbn. ring_paths. Qed.
+  Proof. rewrite wedge_comm. cbn. cring_paths. Qed.
 
 End Examples.

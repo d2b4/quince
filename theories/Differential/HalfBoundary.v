@@ -23,8 +23,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import FinSets Operations Notations Subsets.
-From Quince.Reals Require Import Axioms Derived Ring Inequalities Abs Dist MinMax.
+From Quince.Hierarchy Require Import FinSets Operations Notations Subsets CRingTactic.
+From Quince.Reals Require Import Axioms Derived Inequalities Abs Dist MinMax.
 From Quince.Numbers Require Import Linarith.
 From Quince.Combinatorics Require Import ListSum FiniteSum.
 From Quince.Algebra Require Import Module FreeModule Matrix MatrixRing.
@@ -91,10 +91,10 @@ Section Boundary.
                 (Rmin_pos _ _ Rlt_0_1 pa) _).
       intros t ht.
       assert (ha : Rabs t < Rmin 1 (Rmin r s)).
-      { unfold Rdist in ht. assert (e0 : t - 0 = t) by ring_paths. rewrite e0 in ht. exact ht. }
+      { unfold Rdist in ht. assert (e0 : t - 0 = t) by cring_paths. rewrite e0 in ht. exact ht. }
       pose proof (val t (sq_lt_of_abs_lt t _ pa ha)) as [v1 v2].
       assert (m0 : 0 * 0 < Rmin r s).
-      { assert (e0 : 0 * 0 = 0 :> R) by ring_paths. rewrite e0. exact pa. }
+      { assert (e0 : 0 * 0 = 0 :> R) by cring_paths. rewrite e0. exact pa. }
       pose proof (val 0 m0) as [v3 v4].
       assert (z : h x + scalar 0 (fbasis n.+1 j) = h x) by exact (add_scalar_zero (h x) _).
       cbn beta. rewrite v1, v3, z, (e x ax), x0.
@@ -103,7 +103,7 @@ Section Boundary.
     assert (e0 : matrix_mult K J fin_zero fin_zero = 0).
     { unfold matrix_mult.
       refine (sum_fin_ext _ _ (fun _ => 0) (fun l => _) @ sum_fin_zero _).
-      rewrite (row l). ring_paths. }
+      rewrite (row l). cring_paths. }
     assert (e1 : identity_matrix (R := R) n.+1 fin_zero fin_zero = 1)
       by exact (kronecker_refl n.+1 fin_zero).
     rewrite e0, e1 in q0.

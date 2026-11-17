@@ -29,8 +29,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Universes.TruncType.
-From Quince.Hierarchy Require Import FinSets Operations Notations Monoid.
-From Quince.Reals Require Import Axioms Ring.
+From Quince.Hierarchy Require Import FinSets Operations Notations Monoid CRingTactic.
+From Quince.Reals Require Import Axioms.
 From Quince.Combinatorics Require Import ListSum.
 From Quince.Algebra Require Import Module FreeModule.
 From Quince.Topology Require Import Space FilterLimit.
@@ -116,16 +116,16 @@ Section VectorField.
   Definition vector_field_zero : vector_field.
   Proof.
     exists (fun _ => smooth_const Uc phi psi Vc 0). split.
-    - intros f g a b hfg x. change (0 = a * 0 + b * 0 :> R). ring_paths.
-    - intros f g hfg x. change (0 = f.1 x * 0 + g.1 x * 0 :> R). ring_paths.
+    - intros f g a b hfg x. change (0 = a * 0 + b * 0 :> R). cring_paths.
+    - intros f g hfg x. change (0 = f.1 x * 0 + g.1 x * 0 :> R). cring_paths.
   Defined. (* computes: the Example vector_field_zero_at *)
 
   Definition vector_field_plus (X Y : vector_field) : vector_field.
   Proof.
     exists (fun f => (fun x => (X.1 f).1 x + (Y.1 f).1 x;
                       issmoothfunction_plus Uc phi psi Vc _ _ (X.1 f).2 (Y.1 f).2)). split.
-    - intros f g a b hfg x. cbn. rewrite (fst X.2), (fst Y.2). ring_paths.
-    - intros f g hfg x. cbn. rewrite (snd X.2), (snd Y.2). ring_paths.
+    - intros f g a b hfg x. cbn. rewrite (fst X.2), (fst Y.2). cring_paths.
+    - intros f g hfg x. cbn. rewrite (snd X.2), (snd Y.2). cring_paths.
   Defined. (* computes: the Example vector_field_plus_at *)
 
   (** A smooth function times a field. *)
@@ -133,8 +133,8 @@ Section VectorField.
   Proof.
     exists (fun f => (fun x => h.1 x * (X.1 f).1 x;
                       issmoothfunction_mult Uc phi psi Vc _ _ h.2 (X.1 f).2)). split.
-    - intros f g a b hfg x. cbn. rewrite (fst X.2). ring_paths.
-    - intros f g hfg x. cbn. rewrite (snd X.2). ring_paths.
+    - intros f g a b hfg x. cbn. rewrite (fst X.2). cring_paths.
+    - intros f g hfg x. cbn. rewrite (snd X.2). cring_paths.
   Defined. (* computes: the Example vector_field_mult_at *)
 
   Definition vector_field_scale (c : R) (X : vector_field) : vector_field
@@ -177,7 +177,7 @@ Section VectorField.
       (Build_IsAbGroup _ _ _ _ (Build_IsGroup _ _ _ _
          (Build_IsMonoid _ _ _ (Build_IsSemiGroup _ _ _ _) _ _) _ _) _) _ _ _ _).
     1: exact _.
-    all: intros; apply path_vector_field; intros f0 x0; cbn; ring_paths.
+    all: intros; apply path_vector_field; intros f0 x0; cbn; cring_paths.
   Qed.
 
   (** * 4. Locality and the chart *)

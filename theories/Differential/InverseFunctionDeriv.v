@@ -32,8 +32,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Truncations.Core.
-From Quince.Hierarchy Require Import Operations Notations Monoid Group.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities MinMax Abs.
+From Quince.Hierarchy Require Import Operations Notations Monoid Group CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities MinMax Abs.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import Module.
 From Quince.Functional Require Import Normed NormedInstances BoundedLinear.
@@ -114,11 +114,11 @@ Section InverseFunctionDeriv.
     refine (_, fun eps pe => _).
     assert (pc : 0 < 2 * (KB * KB) + 1).
     { pose proof (Rmult_le_compat_l _ _ _ hK0 hK0) as q.
-      assert (e0 : KB * 0 = 0) by ring_paths. rewrite e0 in q. linarith. }
+      assert (e0 : KB * 0 = 0) by cring_paths. rewrite e0 in q. linarith. }
     pose proof (Rdiv_pos _ _ pe pc) as pe'.
     set (eps' := eps / (2 * (KB * KB) + 1)) in *.
     assert (e : (2 * (KB * KB)) * eps' = eps - eps').
-    { unfold eps'. field_paths. exact (Rlt_Req_neq' _ pc). }
+    { unfold eps'. cfield_paths. repeat split; positivity. }
     refine (Trunc_functor (-1) _ (hs eps' pe')). intros [d [pd hd]].
     assert (pK : 0 < 2 * KB + 1) by linarith.
     pose proof (Rdiv_pos _ _ pd pK) as pdK.
@@ -150,7 +150,7 @@ Section InverseFunctionDeriv.
     { pose proof (Rlt_le_trans _ _ _ hk (Rmin_r _ _)) as q.
       pose proof (Rmult_lt_compat_l _ _ _ pK q) as q2.
       assert (e2 : (2 * KB + 1) * (d / (2 * KB + 1)) = d).
-      { field_paths. exact (Rlt_Req_neq' _ pK). }
+      { cfield_paths. repeat split; positivity. }
       rewrite e2 in q2. pose proof (normed_nonneg (abs := Rabs) (nrm := nF) k). linarith. }
     assert (hx0 : nE (x0 - x0) < d).
     { rewrite (group_inv_r (op := plus) x0), (normed_norm_zero Rabs nE). exact pd. }
@@ -159,11 +159,11 @@ Section InverseFunctionDeriv.
     pose proof (Rmult_le_compat_l _ _ _ hK0 b2) as m1.
     pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ pe') lip) as m2.
     pose proof (Rmult_le_compat_l _ _ _ hK0 m2) as m3.
-    assert (m4 : KB * (eps' * (2 * KB * nF k)) = (2 * (KB * KB)) * eps' * nF k) by ring_paths.
+    assert (m4 : KB * (eps' * (2 * KB * nF k)) = (2 * (KB * KB)) * eps' * nF k) by cring_paths.
     rewrite m4, e in m3.
     pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ pe')
                   (normed_nonneg (abs := Rabs) (nrm := nF) k)) as m6.
-    assert (m7 : (eps - eps') * nF k = eps * nF k - eps' * nF k) by ring_paths.
+    assert (m7 : (eps - eps') * nF k = eps * nF k - eps' * nF k) by cring_paths.
     rewrite m7 in m3. linarith.
   Qed.
 

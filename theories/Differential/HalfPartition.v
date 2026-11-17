@@ -23,9 +23,9 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Universes.TruncType.
-From Quince.Hierarchy Require Import FinSets Operations Notations Subsets List.
+From Quince.Hierarchy Require Import FinSets Operations Notations Subsets List CRingTactic.
 From Quince.Combinatorics Require Import ListSum.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
+From Quince.Reals Require Import Axioms Derived Order Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import FreeModule.
 From Quince.LinearAlgebra Require Import DotProduct.
@@ -59,8 +59,8 @@ Section Sweep.
     - change (h z * g j z + list_sum (list_map (fun e => snd e z)
                 (half_sweep (fun z => h z * (1 - g j z)) m)) = 0).
       rewrite (IH (fun z => h z * (1 - g j z))).
-      + rewrite hz. ring_paths.
-      + cbn beta. rewrite hz. ring_paths.
+      + rewrite hz. cring_paths.
+      + cbn beta. rewrite hz. cring_paths.
   Qed.
 
   (** Where one [g] of the list is [1], the sum is all of [h]. *)
@@ -74,9 +74,9 @@ Section Sweep.
                 (half_sweep (fun z => h z * (1 - g k z)) m)) = h z).
       destruct ij as [p | ij].
       + destruct p. rewrite h1, (half_sweep_zero (fun z => h z * (1 - g k z)) m z).
-        * ring_paths.
-        * cbn beta. rewrite h1. ring_paths.
-      + rewrite (IH (fun z => h z * (1 - g k z)) ij). cbn beta. ring_paths.
+        * cring_paths.
+        * cbn beta. rewrite h1. cring_paths.
+      + rewrite (IH (fun z => h z * (1 - g k z)) ij). cbn beta. cring_paths.
   Qed.
 
   (** Each term is a factor [h'] times one [g]. *)
@@ -152,7 +152,7 @@ Section Partition.
       refine ((i; (phi i x; (r; ((pr, sB), hS)))); (u, _)).
       change (dot (phi i x - phi i x) (phi i x - phi i x) < r * r / 2).
       assert (e : phi i x - phi i x = 0).
-      { apply path_forall; intro k. change (phi i x k + - phi i x k = 0). ring_paths. }
+      { apply path_forall; intro k. change (phi i x k + - phi i x k = 0). cring_paths. }
       rewrite e, dot_zero_l. exact (Rdiv_pos _ _ (Rmult_lt_0_compat _ _ pr pr) Rlt_0_2). }
     pose proof (cK _ _ oS cov) as f. strip_truncations. destruct f as [l hl].
     pose (P := fun h : M -> R => prod (IsHalfSmoothFunction psi Vc h) (forall z, 0 ≤ h z)).
@@ -178,9 +178,9 @@ Section Partition.
                 tr (image d.1 d.2.1 d.2.2.1;
                     (half_ball_image_closed Uc phi psi Vc _ _ _ sB,
                      half_ball_image_sub Uc phi psi Vc _ _ _ sB, fun z nz => _))).
-        unfold sel_g. rewrite (half_plateau_zero Uc phi psi Vc _ _ _ _ z nz). ring_paths.
+        unfold sel_g. rewrite (half_plateau_zero Uc phi psi Vc _ _ _ _ z nz). cring_paths.
       + refine (tr (d.2.1; (d.2.2.1; ((fst (fst d.2.2.2), sB), (snd d.2.2.2, fun z nz => _))))).
-        unfold sel_g. rewrite (half_plateau_zero Uc phi psi Vc _ _ _ _ z nz). ring_paths.
+        unfold sel_g. rewrite (half_plateau_zero Uc phi psi Vc _ _ _ _ z nz). cring_paths.
     - intros p kp. pose proof (hl p kp) as q. strip_truncations. destruct q as [d [id [u hd]]].
       refine (half_sweep_sum _ sel_g (fun _ => 1) l p d id _).
       exact (half_plateau_one Uc phi d.1 d.2.1 _ _ (sel_a_lt d) p u (Rlt_le_incl _ _ hd)).

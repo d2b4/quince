@@ -19,8 +19,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import List FinSets Operations Notations.
-From Quince.Reals Require Import Axioms Derived Ring Inequalities.
+From Quince.Hierarchy Require Import List FinSets Operations Notations CRingTactic.
+From Quince.Reals Require Import Axioms Derived Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import FreeModule Matrix MatrixTranspose.
 From Quince.LinearAlgebra Require Import DotProduct.
@@ -68,18 +68,18 @@ Example unit_ramp_at (t : R) : unit_ramp t = ball_plateau (n := 1) (fun _ => 1) 
 
 Lemma unit_ramp_dot (t : R)
   : dot (n := 1) ((fun _ => t) - (fun _ => 1)) ((fun _ => t) - (fun _ => 1)) = (t - 1) * (t - 1).
-Proof. change (0 + (t - 1) * (t - 1) = (t - 1) * (t - 1)). ring_paths. Qed.
+Proof. change (0 + (t - 1) * (t - 1) = (t - 1) * (t - 1)). cring_paths. Qed.
 
 Lemma unit_ramp_one : unit_ramp 1 = 1.
 Proof.
   unfold unit_ramp. apply ball_plateau_one; [linarith|]. rewrite unit_ramp_dot.
-  assert (e : (1 - 1) * (1 - 1) = (0 : R)) by ring_paths. rewrite e. linarith.
+  assert (e : (1 - 1) * (1 - 1) = (0 : R)) by cring_paths. rewrite e. linarith.
 Qed.
 
 Lemma unit_ramp_zero : unit_ramp 0 = 0.
 Proof.
   unfold unit_ramp. apply ball_plateau_zero. rewrite unit_ramp_dot.
-  assert (e : (0 - 1) * (0 - 1) = (1 : R)) by ring_paths. rewrite e. linarith.
+  assert (e : (0 - 1) * (0 - 1) = (1 : R)) by cring_paths. rewrite e. linarith.
 Qed.
 
 Lemma unit_ramp_nonneg (t : R) : 0 ≤ unit_ramp t.
@@ -127,13 +127,13 @@ Section Star.
   Lemma star_end_one (x : fvec (R := R) n) : star_homotopy (cyl_point x 1) = x.
   Proof.
     apply path_forall; intro l. change (x0 l + unit_ramp 1 * (x l - x0 l) = x l).
-    rewrite unit_ramp_one. ring_paths.
+    rewrite unit_ramp_one. cring_paths.
   Qed.
 
   Lemma star_end_zero (x : fvec (R := R) n) : star_homotopy (cyl_point x 0) = x0.
   Proof.
     apply path_forall; intro l. change (x0 l + unit_ramp 0 * (x l - x0 l) = x0 l).
-    rewrite unit_ramp_zero. ring_paths.
+    rewrite unit_ramp_zero. cring_paths.
   Qed.
 
   Lemma star_jacobian_one (y : fvec (R := R) n) (l j : Fin n)

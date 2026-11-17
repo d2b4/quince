@@ -24,8 +24,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Universes.TruncType.
-From Quince.Hierarchy Require Import Operations Notations Orders Subsets.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
+From Quince.Hierarchy Require Import Operations Notations Orders Subsets CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import FreeModule.
 From Quince.LinearAlgebra Require Import DotProduct.
@@ -72,7 +72,7 @@ Section ChartExtend.
     : chart_extend i c r h z = 0.
   Proof.
     unfold chart_extend. destruct (LEM (Uc i z) _) as [u | _]; [|reflexivity].
-    rewrite ball_bump_zero; [ring_paths|].
+    rewrite ball_bump_zero; [cring_paths|].
     destruct (Rle_lt_dec (dot (phi i z - c) (phi i z - c)) (r * r)) as [k | k];
       [|exact (Rlt_le_incl _ _ k)].
     destruct (hz (tr (phi i z; (k, chart_left (IsChart := atlas_chart i) z u)))).

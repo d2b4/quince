@@ -31,8 +31,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import List FinSets Operations Notations.
-From Quince.Reals Require Import Axioms Ring Pow.
+From Quince.Hierarchy Require Import List FinSets Operations Notations CRingTactic.
+From Quince.Reals Require Import Axioms Pow.
 From Quince.Numbers Require Import Linarith.
 From Quince.Combinatorics Require Import ListSum.
 From Quince.Algebra Require Import Module FreeModule.
@@ -138,16 +138,16 @@ Section Hadamard.
       unfold dot. apply sum_fin_ext; intro j.
       change (Q [j] (radial_point c x t) * (x j - c j)
               = (x j - c j) * (1 * Q [j] (radial_point c x t))).
-      ring_paths. }
+      cring_paths. }
     pose proof (FTC_Riemann _ _ 0 1 pS hd) as e.
     assert (e1 : radial_point c x 1 = x)
-      by (apply path_forall; intro i; change (c i + 1 * (x i - c i) = x i); ring_paths).
+      by (apply path_forall; intro i; change (c i + 1 * (x i - c i) = x i); cring_paths).
     assert (e0 : radial_point c x 0 = c)
-      by (apply path_forall; intro i; change (c i + 0 * (x i - c i) = c i); ring_paths).
+      by (apply path_forall; intro i; change (c i + 0 * (x i - c i) = c i); cring_paths).
     cbn beta in e. rewrite e1, e0, (fst (fst (hQ 0)) x ux), (fst (fst (hQ 0)) c (fst sU)) in e.
     rewrite (is_integral_unique _ 0 1 _ _ pS hS (transport (is_integral _ 0 1) e
                                                     (RiemannInt_is_integral _ 0 1 pS))).
-    ring_paths.
+    cring_paths.
   Qed.
 
   (** [gⱼ(c) = ∂ⱼf(c)]. *)
@@ -156,14 +156,14 @@ Section Hadamard.
     assert (h01 : (0 : R) ≤ 1) by linarith.
     assert (ec : forall t, pow t 0 * Q [j] (radial_point c c t) = Q [j] c).
     { intro t. assert (e : radial_point c c t = c)
-        by (apply path_forall; intro i; change (c i + t * (c i - c i) = c i); ring_paths).
-      rewrite e. change (1 * Q [j] c = Q [j] c). ring_paths. }
+        by (apply path_forall; intro i; change (c i + t * (c i - c i) = c i); cring_paths).
+      rewrite e. change (1 * Q [j] c = Q [j] c). cring_paths. }
     pose proof (Riemann_integrable_const (Q [j] c) 0 1 h01) as pc.
     pose proof (is_integral_unique _ 0 1 _ _ pc
                   (is_integral_ext _ _ 0 1 _ ec (hadamard_family_integral j nil c (fst sU)))
                   (transport (is_integral _ 0 1) (RiemannInt_const _ 0 1 pc)
                      (RiemannInt_is_integral _ 0 1 pc))) as e.
-    assert (e' : hadamard_family j nil c = Q [j] c) by (rewrite e; ring_paths).
+    assert (e' : hadamard_family j nil c = Q [j] c) by (rewrite e; cring_paths).
     rewrite e'.
     exact (rpartial_eq_on U oU (Q nil) f c (fst sU) j _ (fun z uz => fst (fst (hQ 1)) z uz)
              (snd (fst (hQ 1)) nil (leq_refl _) c (fst sU) j)).

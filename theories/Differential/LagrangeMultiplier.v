@@ -36,8 +36,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations Monoid Group.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs.
+From Quince.Hierarchy Require Import Operations Notations Monoid Group CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities Abs.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import Module ModuleHom.
 From Quince.Analysis Require Import Sequences Continuity Derivatives ChainRule.
@@ -89,7 +89,7 @@ Section Plane.
     assert (p2N : 0 < 2 * N) by linarith.
     refine (Trunc_functor (-1) _ (s (eps / N) (Rdiv_pos _ _ pe pN))). intros [d [pd hd]].
     exists (d / (2 * N)). refine (Rdiv_pos _ _ pd p2N, fun al be ha hb => _).
-    assert (e1 : 0 + al = al) by ring_paths. assert (e2 : 0 + be = be) by ring_paths.
+    assert (e1 : 0 + al = al) by cring_paths. assert (e2 : 0 + be = be) by cring_paths.
     rewrite e1, e2, plane_zero. unfold plane.
     pose proof (plane_norm h h0 al be) as nk.
     set (k := scalar al h + scalar be h0) in *.
@@ -99,23 +99,23 @@ Section Plane.
         by (apply Rmult_le_compat_l; [exact a0 | unfold N; linarith]).
       assert (X2 : Rabs be * nE h0 ≤ Rabs be * N)
         by (apply Rmult_le_compat_l; [exact b0 | unfold N; linarith]).
-      assert (X3 : (Rabs al + Rabs be) * N = Rabs al * N + Rabs be * N) by ring_paths.
+      assert (X3 : (Rabs al + Rabs be) * N = Rabs al * N + Rabs be * N) by cring_paths.
       linarith. }
     assert (kd : nE k < d).
     { assert (q : d / (2 * N) * N = d / 2)
-        by (field_paths; split; [exact (Rlt_Req_neq' _ Rlt_0_2) | exact (Rlt_Req_neq' _ pN)]).
+        by (cfield_paths; repeat split; positivity).
       pose proof (Rmult_lt_compat_r _ _ _ pN ha) as qa. rewrite q in qa.
       pose proof (Rmult_lt_compat_r _ _ _ pN hb) as qb. rewrite q in qb.
-      assert (X3 : (Rabs al + Rabs be) * N = Rabs al * N + Rabs be * N) by ring_paths.
+      assert (X3 : (Rabs al + Rabs be) * N = Rabs al * N + Rabs be * N) by cring_paths.
       pose proof (Rhalf_sum d). linarith. }
     pose proof (hd k kd) as Rm. unfold fremainder in Rm.
     unfold k in Rm. rewrite (modulehom_plus L), !(modulehom_scalar L) in Rm. fold k in Rm.
     change (scalar al (L h)) with (al * L h) in Rm.
     change (scalar be (L h0)) with (be * L h0) in Rm.
-    assert (E3 : L h * al + L h0 * be = al * L h + be * L h0) by ring_paths.
+    assert (E3 : L h * al + L h0 * be = al * L h + be * L h0) by cring_paths.
     rewrite E3. refine (Rle_trans _ _ _ Rm _).
     assert (E4 : eps * (Rabs al + Rabs be) = eps / N * ((Rabs al + Rabs be) * N))
-      by (field_paths; exact (Rlt_Req_neq' _ pN)).
+      by (cfield_paths; repeat split; positivity).
     rewrite E4. refine (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ (Rdiv_pos _ _ pe pN)) _).
     exact (Rle_trans _ _ _ nk B).
   Qed.
@@ -132,11 +132,11 @@ Section Plane.
       rewrite plane_shift. reflexivity. }
     pose proof (derivable_pt_lim_shift _ (- be0) be0 _
                   (transport (fun p => derivable_pt_lim _ p _)
-                     (ltac:(ring_paths) : 0 = - be0 + be0) D1)) as D2.
+                     (ltac:(cring_paths) : 0 = - be0 + be0) D1)) as D2.
     cbn beta in D2.
     refine (derivable_continuous_pt _ be0 _
               (derivable_pt_lim_ext _ _ be0 _ (fun t => ap (fun s => C (plane y h h0 al s)) _) D2)).
-    ring_paths.
+    cring_paths.
   Qed.
 
   (** * 2. The multiplier in a normed space *)
@@ -158,8 +158,8 @@ Section Plane.
                   (fun al be => fderiv_plane_cont C dC hC y h h0 al be) hmin') as P.
     assert (E1 : L h + (- L h0 / dC y h0) * dC y h
                  = (L h * dC y h0 - L h0 * dC y h) / dC y h0)
-      by (field_paths; exact (neq_not_Req _ _ hreg)).
-    rewrite E1, P. field_paths. exact (neq_not_Req _ _ hreg).
+      by (cfield_paths; exact hreg).
+    rewrite E1, P. cfield_paths. exact hreg.
   Qed.
 
 End Plane.
@@ -208,7 +208,7 @@ Section Constraint.
       unfold plane. rewrite (abgroup_comm y), (group_op_inv_cancel_r _ y).
       pose proof (plane_norm nrm eta eta0 al be) as nk.
       assert (q : d / (2 * N) * N = d / 2)
-        by (field_paths; split; [exact (Rlt_Req_neq' _ Rlt_0_2) | exact (Rlt_Req_neq' _ pN)]).
+        by (cfield_paths; repeat split; positivity).
       pose proof (Rmult_lt_compat_r _ _ _ pN ha) as qa. rewrite q in qa.
       pose proof (Rmult_lt_compat_r _ _ _ pN hb) as qb. rewrite q in qb.
       assert (X1 : Rabs al * nrm eta ≤ Rabs al * N)
@@ -218,9 +218,9 @@ Section Constraint.
       pose proof (Rhalf_sum d). linarith.
     - (* the endpoints are kept *)
       change (c1_fun y a + (al * c1_fun eta a + be * c1_fun eta0 a) = c1_fun y a).
-      rewrite ea, e0a. ring_paths.
+      rewrite ea, e0a. cring_paths.
     - change (c1_fun y b + (al * c1_fun eta b + be * c1_fun eta0 b) = c1_fun y b).
-      rewrite eb, e0b. ring_paths.
+      rewrite eb, e0b. cring_paths.
   Qed.
 
 End Constraint.

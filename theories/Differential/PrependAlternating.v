@@ -25,8 +25,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
-From Quince.Hierarchy Require Import FinSets FinNat FinTranspose Operations Notations Update.
-From Quince.Reals Require Import Axioms Ring Pow.
+From Quince.Hierarchy Require Import FinSets FinNat FinTranspose Operations Notations Update CRingTactic.
+From Quince.Reals Require Import Axioms Pow.
 From Quince.Combinatorics Require Import ListSum FiniteSumRing.
 From Quince.Algebra Require Import Module.
 From Quince.LinearAlgebra Require Import PermSum.
@@ -56,11 +56,11 @@ Lemma sum_fin_first (k : nat) (f : Fin k.+1 -> R)
   : sum_fin k.+1 f = f fin_zero + sum_fin k (fun q => f (fskip k fin_zero q)).
 Proof.
   induction k as [| k IH].
-  - cbn. ring_paths.
+  - cbn. cring_paths.
   - change (sum_fin k.+1 (fun q => f (inl q)) + f (inr tt)
             = f fin_zero + (sum_fin k (fun q => f (fskip k.+1 fin_zero (inl q)))
                             + f (fskip k.+1 fin_zero (inr tt)))).
-    rewrite (IH (fun q => f (inl q))). cbn. ring_paths.
+    rewrite (IH (fun q => f (inl q))). cbn. cring_paths.
 Qed.
 
 Lemma fskip_succ_zero (k : nat) (i : Fin k.+1)
@@ -152,10 +152,10 @@ Section Prepend.
     set (B := b (fun y : Fin k.+1 => match y with inl j => v (fskip k i j) | inr _ => v i end)) in *.
     set (p := pow (-1) (k - fin_to_nat i)) in *.
     (** [h] is [sign t * (sign t * b v) = p * B], and both signs square to [1]. *)
-    transitivity ((p * p) * B); [unfold p; rewrite pow_neg_one_sq; ring_paths |].
-    transitivity (p * (p * B)); [ring_paths |].
-    rewrite <- h. transitivity (p * ((sign_ring (R := R) t * sign_ring t) * b v)); [ring_paths |].
-    rewrite sign_ring_sq. ring_paths.
+    transitivity ((p * p) * B); [unfold p; rewrite pow_neg_one_sq; cring_paths |].
+    transitivity (p * (p * B)); [cring_paths |].
+    rewrite <- h. transitivity (p * ((sign_ring (R := R) t * sign_ring t) * b v)); [cring_paths |].
+    rewrite sign_ring_sq. cring_paths.
   Qed.
 
   Lemma alternating_prepend_skip {k : nat} (b : (Fin k.+1 -> V) -> R)
@@ -178,11 +178,11 @@ Section Prepend.
     assert (ek : pow (-1) k = p * pow (-1) (fin_to_nat i))
       by (unfold p; rewrite <- pow_plus, hk; reflexivity).
     rewrite ek in h0.
-    transitivity ((pow (-1) k * pow (-1) k) * b u); [rewrite pow_neg_one_sq; ring_paths |].
+    transitivity ((pow (-1) k * pow (-1) k) * b u); [rewrite pow_neg_one_sq; cring_paths |].
     rewrite ek.
-    transitivity (p * pow (-1) (fin_to_nat i) * (p * pow (-1) (fin_to_nat i) * b u)); [ring_paths |].
-    rewrite <- h0. transitivity ((p * p) * pow (-1) (fin_to_nat i) * b v); [ring_paths |].
-    unfold p; rewrite pow_neg_one_sq; ring_paths.
+    transitivity (p * pow (-1) (fin_to_nat i) * (p * pow (-1) (fin_to_nat i) * b u)); [cring_paths |].
+    rewrite <- h0. transitivity ((p * p) * pow (-1) (fin_to_nat i) * b v); [cring_paths |].
+    unfold p; rewrite pow_neg_one_sq; cring_paths.
   Qed.
 
   (** With the signs, each of the [k + 1] terms is [b v]. *)
@@ -193,8 +193,8 @@ Section Prepend.
   Proof.
     rewrite INR_of_nat, <- sum_fin_const.
     apply sum_fin_ext; intro i. rewrite (alternating_prepend_skip b v i).
-    transitivity ((pow (- 1) (fin_to_nat i) * pow (- 1) (fin_to_nat i)) * b v); [ring_paths |].
-    rewrite pow_neg_one_sq. ring_paths.
+    transitivity ((pow (- 1) (fin_to_nat i) * pow (- 1) (fin_to_nat i)) * b v); [cring_paths |].
+    rewrite pow_neg_one_sq. cring_paths.
   Qed.
 
 End Prepend.

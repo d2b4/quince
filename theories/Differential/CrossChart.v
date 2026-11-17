@@ -20,8 +20,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import FinSets Operations Notations Subsets Projective.
-From Quince.Reals Require Import Axioms Derived Ring Order Abs.
+From Quince.Hierarchy Require Import FinSets Operations Notations Subsets Projective CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Abs.
 From Quince.Algebra Require Import Module FreeModule MatrixRing.
 From Quince.LinearAlgebra Require Import Determinant Dual.
 From Quince.Topology Require Import Space.
@@ -175,7 +175,7 @@ Section Cross.
   (** * 4. One value through two charts *)
 
   Local Lemma cross_arith (a D c : R) (e : a = D * c) : 1 * a = 1 * (1 * c * D).
-  Proof. rewrite e. ring_paths. Qed.
+  Proof. rewrite e. cring_paths. Qed.
 
   (** Michor's step through [|det d(u_α ∘ v_β⁻¹)|], between two atlases: [w] is supported where
       both charts reach. *)
@@ -190,12 +190,12 @@ Section Cross.
                  = fun y => rind (dom' j i) y * f y).
     { apply path_forall; intro y. unfold f.
       destruct (LEM (dom' j i y) _) as [d | nd].
-      - rewrite (rind_in (dom' j i) y d). ring_paths.
+      - rewrite (rind_in (dom' j i) y d). cring_paths.
       - rewrite (rind_out (dom' j i) y nd).
         destruct (LEM (Vc' j y) _) as [v | nv].
         + rewrite (chart_top_out Uc' phi' psi' Vc' w _ hO j y
-                     (fun ou => nd (v, fst ou))). ring_paths.
-        + rewrite (rind_out (Vc' j) y nv). ring_paths. }
+                     (fun ou => nd (v, fst ou))). cring_paths.
+        + rewrite (rind_out (Vc' j) y nv). cring_paths. }
     assert (sp : IsSupportedIn psi Vc (pb w) (fun p => Uc' j (F p))).
     { intros p np v. exact (hO (F p) (fun ou => np (snd ou)) _). }
     assert (ei : (fun x => rind (Vc i) x * chart_top Uc phi psi Vc (pb w) i x)
@@ -208,8 +208,8 @@ Section Cross.
         exact (cross_arith _ _ _ (chart_top_pullback w hw i j x d)).
       - rewrite (rind_out (dom i j) x nd).
         destruct (LEM (Vc i x) _) as [v | nv].
-        + rewrite (chart_top_out Uc phi psi Vc (pb w) _ sp i x (fun u => nd (v, u))). ring_paths.
-        + rewrite (rind_out (Vc i) x nv). ring_paths. }
+        + rewrite (chart_top_out Uc phi psi Vc (pb w) _ sp i x (fun u => nd (v, u))). cring_paths.
+        + rewrite (rind_out (Vc i) x nv). cring_paths. }
     unfold chart_integral. rewrite ei, ej.
     exact (integral_diffeo (dom i j) (dom' j i) (tau i j) (tau' j i) (jac i j) (jac' j i) f
              (IsMeasurableMap0 := measurable_chart_top Uc' phi' psi' Vc' w hs j))^.

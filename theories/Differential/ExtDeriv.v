@@ -36,8 +36,8 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import List ListSnoc FinSets Operations Notations Orders
-  Monoid Ring.
-From Quince.Reals Require Import Axioms Ring Pow.
+  Monoid Ring CRingTactic.
+From Quince.Reals Require Import Axioms Pow.
 From Quince.Numbers Require Import Linarith.
 From Quince.Combinatorics Require Import ListSum FiniteTypes FiniteSum FiniteSumRing.
 From Quince.Algebra Require Import Module FreeModule SymmetricGroup Sign.
@@ -47,7 +47,6 @@ From Quince.Analysis Require Import Derivatives FrechetDerivative OpenVec Partia
 From Quince.Tensor Require Import Multilinear Alternating IteratedPartialsOpen Wedge
   WedgeComm WedgeAssoc WedgeLinear.
 From Quince.Differential Require Import Forms FormPartials.
-From Stdlib Require Import Setoid Morphisms Ring Field.
 
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
@@ -166,7 +165,7 @@ Section ExtDerivExtDeriv.
                   (fun b : Fin 1 -> fvec (R := R) n => b fin_zero l) u) as e.
     assert (q : (fun i => u (transport Fin (nat_add_comm 1 1) i)) = u)
       by (apply path_forall; intro i; exact (ap u (transport_fin_path _ idpath i))).
-    rewrite q in e. rewrite e. cbn. ring_paths.
+    rewrite q in e. rewrite e. cbn. cring_paths.
   Qed.
 
   (** Sjamaar's Proposition 2.6 at a point of [U], for the second
@@ -245,8 +244,8 @@ Section Examples.
                 = fun i => Empty_rec i)
       by (apply path_forall; intros []).
     rewrite e. unfold dx. rewrite (path_contr (transport Fin (nat_add_comm 0 1) _) fin_zero).
-    assert (f1 : INR 1 * 1 * 1 = 1) by (cbn; ring_paths). rewrite f1.
-    pose proof (Rinv_l 1 R1_neq_R0) as e1. rewrite Rmult_1_l in e1. rewrite e1. ring_paths.
+    assert (f1 : INR 1 * 1 * 1 = 1) by (cbn; cring_paths). rewrite f1.
+    pose proof (Rinv_l 1 R1_neq_R0) as e1. rewrite Rmult_1_l in e1. rewrite e1. cring_paths.
   Qed.
 
 End Examples.

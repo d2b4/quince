@@ -27,8 +27,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import FinSets Operations Notations.
-From Quince.Reals Require Import Axioms Ring.
+From Quince.Hierarchy Require Import FinSets Operations Notations CRingTactic.
+From Quince.Reals Require Import Axioms.
 From Quince.Combinatorics Require Import ListSum FiniteTypes FiniteDecidable.
 From Quince.Algebra Require Import Module FreeModule.
 From Quince.Analysis Require Import Derivatives FrechetDerivative OpenVec PartialIncrement
@@ -50,7 +50,7 @@ Section Leibniz.
   Proof.
     pose proof (derivable_pt_lim_mult _ _ 0 l m hf hg) as hp.
     assert (e : y + scalar 0 (fbasis n j) = y).
-    { apply path_forall; intro i. change (y i + 0 * fbasis n j i = y i :> R). ring_paths. }
+    { apply path_forall; intro i. change (y i + 0 * fbasis n j i = y i :> R). cring_paths. }
     cbn beta in hp. rewrite e in hp. exact hp.
   Qed.
 
@@ -106,7 +106,7 @@ Section CkOnLEM.
                    (continuous_at_vec_scale g _ y (cg0 y u) (cf y u))
                    (continuous_at_vec_scale f _ y (cf0 y u) (cg y u)))).
       apply path_forall; intro z; apply path_forall; intro j.
-      change (g z * Df j z + f z * Dg j z = Df j z * g z + f z * Dg j z :> R). ring_paths.
+      change (g z * Df j z + f z * Dg j z = Df j z * g z + f z * Dg j z :> R). cring_paths.
     - intro j.
       exact (isckon_plus U oU K _ _
                (IH _ _ (partials_isckon U oU K f (tr hf) Df hDf j) (isckon_le U K g (tr hg)))

@@ -23,8 +23,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Fin Operations Notations Orders Subsets.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle MinMax.
+From Quince.Hierarchy Require Import Fin Operations Notations Orders Subsets CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle MinMax.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import FreeModule Matrix.
 From Quince.LinearAlgebra Require Import DotProduct Determinant.
@@ -69,7 +69,7 @@ Section DetMeasurable.
       pose proof (abs_lt_of_sqr_lt _ _ ps q) as a.
       change (t < Rabs (det (Dg (x + k)))).
       pose proof (Rabs_triang (det (Dg x) - det (Dg (x + k))) (det (Dg (x + k)))) as tr'.
-      assert (e : det (Dg x) - det (Dg (x + k)) + det (Dg (x + k)) = det (Dg x)) by ring_paths.
+      assert (e : det (Dg x) - det (Dg (x + k)) + det (Dg (x + k)) = det (Dg x)) by cring_paths.
       rewrite e, Rabs_minus_sym in tr'. unfold s in a. linarith.
   Qed.
 
@@ -95,7 +95,7 @@ Section DetMeasurable.
       change (Rabs (det (Dg (x + k))) < t).
       pose proof (Rabs_triang (det (Dg (x + k)) - det (Dg x)) (det (Dg x))) as tr'.
       assert (e : det (Dg (x + k)) - det (Dg x) + det (Dg x) = det (Dg (x + k)))
-        by ring_paths.
+        by cring_paths.
       rewrite e in tr'. unfold s in a. linarith.
   Qed.
 
@@ -112,14 +112,14 @@ Section DetMeasurable.
     - refine (measurable_ext _ _ _ _ (measurable_vec_isopen _ (isopenvec_det_gt W oW hW t))).
       + intros x [w q]. change (t < Rabs (det (Dg x))) in q.
         change (t < rind W x * Rabs (det (Dg x))). rewrite (rind_in W x w).
-        assert (e : 1 * Rabs (det (Dg x)) = Rabs (det (Dg x))) by ring_paths. rewrite e. exact q.
+        assert (e : 1 * Rabs (det (Dg x)) = Rabs (det (Dg x))) by cring_paths. rewrite e. exact q.
       + intros x q. change (t < rind W x * Rabs (det (Dg x))) in q.
         destruct (LEM (W x) _) as [w | nw].
         * split; [exact w |]. change (t < Rabs (det (Dg x))). rewrite (rind_in W x w) in q.
-          assert (e : 1 * Rabs (det (Dg x)) = Rabs (det (Dg x))) by ring_paths.
+          assert (e : 1 * Rabs (det (Dg x)) = Rabs (det (Dg x))) by cring_paths.
           rewrite e in q. exact q.
         * rewrite (rind_out W x nw) in q.
-          assert (e : 0 * Rabs (det (Dg x)) = 0) by ring_paths. rewrite e in q.
+          assert (e : 0 * Rabs (det (Dg x)) = 0) by cring_paths. rewrite e in q.
           apply Empty_rec. linarith.
     - refine (measurable_ext ⊤ _ _ _ measurable_top).
       + intros x _. change (t < rind W x * Rabs (det (Dg x))).
@@ -144,6 +144,6 @@ End DetMeasurable.
 Example abs_lt_of_sqr_lt_one : Rabs 0 < 1.
 Proof.
   refine (abs_lt_of_sqr_lt 0 1 Rlt_0_1 _).
-  assert (e : (0 : R) * 0 = 0) by ring_paths. assert (e' : (1 : R) * 1 = 1) by ring_paths.
+  assert (e : (0 : R) * 0 = 0) by cring_paths. assert (e' : (1 : R) * 1 = 1) by cring_paths.
   rewrite e, e'. exact Rlt_0_1.
 Qed.

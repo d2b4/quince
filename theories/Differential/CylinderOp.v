@@ -20,8 +20,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import List FinSets Operations Notations.
-From Quince.Reals Require Import Axioms Ring.
+From Quince.Hierarchy Require Import List FinSets Operations Notations CRingTactic.
+From Quince.Reals Require Import Axioms.
 From Quince.Numbers Require Import Linarith.
 From Quince.Combinatorics Require Import ListSum FiniteSum.
 From Quince.Algebra Require Import Module FreeModule Matrix MatrixRing MatrixTranspose.
@@ -49,9 +49,9 @@ Section Inclusion.
   Proof.
     apply path_forall; intros [q | []].
     - change (sum_fin n (fun j => kronecker n q j * u j) = u q).
-      refine (_ @ sum_kronecker n u q). apply sum_fin_ext; intro j. ring_paths.
+      refine (_ @ sum_kronecker n u q). apply sum_fin_ext; intro j. cring_paths.
     - change (sum_fin n (fun j => 0 * u j) = 0).
-      refine (_ @ sum_fin_zero n). apply sum_fin_ext; intro j. ring_paths.
+      refine (_ @ sum_fin_zero n). apply sum_fin_ext; intro j. cring_paths.
   Qed.
 
   Lemma rpartial_cyl_point (e : R) (y : fvec (R := R) n) (l : Fin n.+1) (j : Fin n)
@@ -69,8 +69,8 @@ Section Inclusion.
     rewrite fbasis_cyl_last.
     change (sum_fin n (fun q => 0 * X (inl q)) + 1 * X (inr tt) = X (inr tt)).
     assert (e : sum_fin n (fun q => 0 * X (inl q)) = 0).
-    { refine (_ @ sum_fin_zero n). apply sum_fin_ext; intro j. ring_paths. }
-    rewrite e. ring_paths.
+    { refine (_ @ sum_fin_zero n). apply sum_fin_ext; intro j. cring_paths. }
+    rewrite e. cring_paths.
   Qed.
 
   (** A vector of [Rⁿ] in [Rⁿ⁺¹] has no last coordinate. *)
@@ -81,7 +81,7 @@ Section Inclusion.
     rewrite matrix_apply_cyl_jacobian.
     change (sum_fin n (fun q => a q * X (inl q)) + 0 * X (inr tt)
             = sum_fin n (fun q => a q * X (inl q))).
-    ring_paths.
+    cring_paths.
   Qed.
 
 End Inclusion.

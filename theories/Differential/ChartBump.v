@@ -28,8 +28,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Universes.TruncType.
-From Quince.Hierarchy Require Import Operations Notations Orders Subsets.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
+From Quince.Hierarchy Require Import Operations Notations Orders Subsets CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import FreeModule.
 From Quince.LinearAlgebra Require Import DotProduct.
@@ -131,7 +131,7 @@ Section ChartBump.
   Proof.
     rewrite (chart_bump_on i _ r p u). apply ball_bump_pos.
     assert (e : phi i p - phi i p = 0).
-    { apply path_forall; intro k. change (phi i p k + - phi i p k = 0). ring_paths. }
+    { apply path_forall; intro k. change (phi i p k + - phi i p k = 0). cring_paths. }
     rewrite e, dot_zero_l. exact (Rmult_lt_0_compat _ _ pr pr).
   Qed.
 

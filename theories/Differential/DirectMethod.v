@@ -37,8 +37,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations Projective.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Archimedean.
+From Quince.Hierarchy Require Import Operations Notations Projective CFieldTactic.
+From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities Abs Archimedean.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import Module.
 From Quince.Analysis Require Import MonotoneSubsequence.
@@ -163,7 +163,7 @@ Section DirectMethod.
     assert (heps : 0 < (J x - m) / 2)
       by exact (Rdiv_pos _ _ (Rlt_minus_pos _ _ bad) Rlt_0_2).
     assert (e2 : (J x - m) / 2 + (J x - m) / 2 = J x - m)
-      by (field_paths; exact (Rlt_Req_neq' _ Rlt_0_2)).
+      by (cfield_paths; repeat split; positivity).
     pose proof (hx _ heps) as hN; strip_truncations; destruct hN as [N hN].
     pose proof (archimedes_inv _ heps) as hK; strip_truncations; destruct hK as [K hK].
     pose proof (hN (N + K)%nat (leq_add_r _ _)) as h1.

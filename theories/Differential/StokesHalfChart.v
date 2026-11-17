@@ -31,8 +31,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import List FinSets Notations Projective.
-From Quince.Reals Require Import Axioms Derived Ring.
+From Quince.Hierarchy Require Import List FinSets Notations Projective CRingTactic.
+From Quince.Reals Require Import Axioms Derived.
 From Quince.Numbers Require Import Linarith.
 From Quince.Combinatorics Require Import ListSum FiniteSum.
 From Quince.Algebra Require Import FreeModule.
@@ -77,7 +77,7 @@ Section Chart.
   Proof.
     rewrite (ext_deriv_basis _ _ hD x ux).
     refine (sum_fin_ext _ _ (fun _ => 0) (fun i => _) @ sum_fin_zero _).
-    rewrite (h i). ring_paths.
+    rewrite (h i). cring_paths.
   Qed.
 
   (** Past [s], every extension's partials vanish at a point of [Vc]. *)
@@ -142,7 +142,7 @@ Section Chart.
       + change (Q (j :: nil) x * F x v + ball_plateau c a0 b0 x * P (j :: nil) x v = 0).
         rewrite (hFa x v wx vx), (hsupp x v vx hs),
           (extension_partial_zero x vx hs W F P ((oW, wx), ((hF, hP), hFa)) j v).
-        ring_paths.
+        cring_paths.
       + exact (cut_partials_far c a0 b0 F P Q hQ x fx j nil v).
     - assert (wx : W x) by (apply hW; linarith).
       rewrite (ishalfextderiv_value Vc oV a Da hDa x vx W F P ((oW, wx), ((hF, hP), hFa))).
@@ -157,8 +157,8 @@ Section Chart.
     - rewrite (rind_in _ x vx), (rind_in _ x (fst oV x vx)), (d_on_chart hDa x vx). reflexivity.
     - rewrite (rind_out _ x nvx).
       destruct (Rle_lt_dec r (u x)) as [h | h].
-      + rewrite (d_far x (far_of_r x h)). ring_paths.
-      + rewrite (rind_out (halfspace n) x (fun hx => nvx (hV x h hx))). ring_paths.
+      + rewrite (d_far x (far_of_r x h)). cring_paths.
+      + rewrite (rind_out (halfspace n) x (fun hx => nvx (hV x h hx))). cring_paths.
   Qed.
 
   Lemma integrand_boundary (t : fvec (R := R) n)
@@ -169,7 +169,7 @@ Section Chart.
     set (y := fprepend 0 t). set (v := fun q => fbasis n.+1 (fskip n fin_zero q)).
     destruct (LEM (Vc y) _) as [vy | nvy].
     - rewrite (rind_in (fun t' => Vc (fprepend 0 t')) t vy).
-      assert (e1 : 1 * a y v = a y v) by ring_paths. rewrite e1.
+      assert (e1 : 1 * a y v = a y v) by cring_paths. rewrite e1.
       destruct (Rle_lt_dec (u y) s) as [h | h].
       + assert (hn : near_set c a0 y) by exact (Rle_lt_trans _ _ _ h hsa).
         rewrite (cut_form_near c a0 b0 hab F y hn v).
@@ -177,10 +177,10 @@ Section Chart.
         exact (Rlt_trans _ _ _ hn (Rlt_trans _ _ _ hab hbr)).
       + rewrite (hsupp y v vy h).
         destruct (in_domain_or_far c b0 r hbr W hW y) as [wy | fy].
-        * unfold cut_form. rewrite (hFa y v wy vy), (hsupp y v vy h). ring_paths.
+        * unfold cut_form. rewrite (hFa y v wy vy), (hsupp y v vy h). cring_paths.
         * exact (cut_form_far c a0 b0 F y fy v).
     - rewrite (rind_out (fun t' => Vc (fprepend 0 t')) t nvy).
-      assert (e1 : 0 * a y v = 0) by ring_paths. rewrite e1.
+      assert (e1 : 0 * a y v = 0) by cring_paths. rewrite e1.
       destruct (Rle_lt_dec r (u y)) as [h | h].
       + exact (cut_form_far c a0 b0 F y (far_of_r y h) v).
       + apply Empty_rec, nvy. apply (hV y h). change (fprepend (0 : R) t fin_zero ≤ 0).

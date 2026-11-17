@@ -30,8 +30,8 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Fin Operations Notations Orders Subsets
-  Projective.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs MinMax Dist
+  Projective CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs MinMax Dist
   Archimedean.
 From Quince.Numbers Require Import Linarith.
 From Quince.Combinatorics Require Import FiniteTypes.
@@ -101,7 +101,7 @@ Section MeasurableEq.
     : of_real (det_density x * rind E x) = indicator (E ⊓ U) x * of_real (Rabs (det (Dg x))).
   Proof.
     rewrite <- of_real_rind, (of_real_mult_nonneg _ _ (rind_nonneg _ x)).
-    apply ap. unfold det_density. rewrite <- rind_meet. ring_paths.
+    apply ap. unfold det_density. rewrite <- rind_meet. cring_paths.
   Qed.
 
   Lemma image_measure_meet_dom (E : fvec (R := R) n -> HProp)

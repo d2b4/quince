@@ -32,8 +32,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Universes.TruncType.
-From Quince.Hierarchy Require Import FinSets Operations Notations Orders Subsets.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
+From Quince.Hierarchy Require Import FinSets Operations Notations Orders Subsets CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.Combinatorics Require Import ListSum FiniteSumRing.
 From Quince.Algebra Require Import FreeModule.
@@ -73,7 +73,7 @@ Section TangentChart.
     : (chart_coord i (phi i p) r sB j).1 p = 0.
   Proof.
     change (chart_extend Uc phi i (phi i p) r (fun y => y j - phi i p j) p = 0).
-    rewrite (chart_extend_on Uc phi i _ r _ p u). ring_paths.
+    rewrite (chart_extend_on Uc phi i _ r _ p u). cring_paths.
   Qed.
 
   (** * 2. The identity on [M] *)
@@ -106,11 +106,11 @@ Section TangentChart.
                    = ball_bump c rho (phi i z) * ball_bump c rho (phi i z)
                      * sum_fin n (fun j => (phi i z j - c j) * g j (phi i z))).
       { rewrite sum_fin_mult_l. apply sum_fin_ext; intro j.
-        rewrite !(chart_extend_on Uc phi i c rho _ z uz). ring_paths. }
-      rewrite es, d, (chart_bump_on Uc phi i c rho z uz). ring_paths.
+        rewrite !(chart_extend_on Uc phi i c rho _ z uz). cring_paths. }
+      rewrite es, d, (chart_bump_on Uc phi i c rho z uz). cring_paths.
     - rewrite (chart_bump_zero Uc phi psi Vc i c rho z nb).
       rewrite (sum_fin_ext n _ (fun j => 0 * chart_extend Uc phi i c rho (g j) z)).
-      + rewrite <- sum_fin_mult_l. ring_paths.
+      + rewrite <- sum_fin_mult_l. cring_paths.
       + intro j. rewrite (chart_extend_zero Uc phi psi Vc i c rho _ z nb). reflexivity.
   Qed.
 
@@ -185,10 +185,10 @@ Section TangentChart.
       change ((G j).1 p) with (chart_extend Uc phi i c rho (g j) p).
       rewrite (chart_extend_on Uc phi i c rho _ p u).
       rewrite (chart_partial_eq Uc phi psi Vc f i c _ j (g j c) (hc j)).
-      change (phi i p) with c. change (ball_bump c rho c) with B. ring_paths. }
+      change (phi i p) with c. change (ball_bump c rho c) with B. cring_paths. }
     assert (pB : 0 < B).
     { apply ball_bump_pos.
-      assert (e : c - c = 0) by (apply path_forall; intro k; change (c k - c k = 0); ring_paths).
+      assert (e : c - c = 0) by (apply path_forall; intro k; change (c k - c k = 0); cring_paths).
       rewrite e, dot_zero_l. exact (Rmult_lt_0_compat _ _ prho prho). }
     rewrite eL, ebf, eRt, eR1, ebK, eK, eS, (sum_fin_ext n _ _ eYG) in eLR.
     change (bf.1 p) with (bb.1 p * f.1 p) in eLR. change (bK.1 p) with (bb.1 p * f.1 p) in eLR.
@@ -196,14 +196,14 @@ Section TangentChart.
     assert (k : B * (B * X.1 f)
                 = B * sum_fin n (fun j => chart_partial Uc phi psi Vc f i c vp j * X.1 (Y j))).
     { transitivity (B * (B * X.1 f + f.1 p * X.1 bb) + B * f.1 p * X.1 bb
-                    - (B * (B * 0 + f.1 p * X.1 bb) + B * f.1 p * X.1 bb)); [ring_paths|].
+                    - (B * (B * 0 + f.1 p * X.1 bb) + B * f.1 p * X.1 bb)); [cring_paths|].
       rewrite eLR, sum_fin_mult_l.
       transitivity (sum_fin n (fun j => B * chart_partial Uc phi psi Vc f i c vp j * X.1 (Y j)));
-        [ring_paths|].
-      apply sum_fin_ext; intro j. ring_paths. }
+        [cring_paths|].
+      apply sum_fin_ext; intro j. cring_paths. }
     transitivity ((B * (B * X.1 f)) / B).
-    - field_paths. exact (Rlt_Req_neq' _ pB).
-    - rewrite k. field_paths. exact (Rlt_Req_neq' _ pB).
+    - cfield_paths. repeat split; positivity.
+    - rewrite k. cfield_paths. repeat split; positivity.
   Qed.
 
 End TangentChart.

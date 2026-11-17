@@ -30,8 +30,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Truncations.Core.
-From Quince.Hierarchy Require Import Operations Notations Monoid CompleteField.
-From Quince.Reals Require Import Axioms Derived Ring Inequalities MinMax Abs
+From Quince.Hierarchy Require Import Operations Notations Monoid CompleteField CRingTactic.
+From Quince.Reals Require Import Axioms Derived Inequalities MinMax Abs
   Completeness.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import Module ModuleHom.
@@ -63,7 +63,7 @@ Section MeanValueCurve.
       refine (d; (pd, fun s hs => _)).
       pose proof (hr (s - c) hs) as b.
       pose proof (fremainder_split nF g c (D c) (s - c)) as e.
-      assert (es : c + (s - c) = s) by ring_paths.
+      assert (es : c + (s - c) = s) by cring_paths.
       rewrite es in e. rewrite e.
       assert (eD : D c (s - c) = scalar (s - c) (D c 1)).
       { rewrite <- (modulehom_scalar (D c)). apply ap. exact (Rmult_1_r _)^. }
@@ -72,7 +72,7 @@ Section MeanValueCurve.
       rewrite eD, (normed_scalar (abs := Rabs) (nrm := nF)) in t.
       pose proof (Rmult_le_compat_l _ _ _ (Rabs_pos (s - c)) (hM c c0 c1)) as bM.
       assert (k : (M + eps) * Rabs (s - c) = Rabs (s - c) * M + eps * Rabs (s - c))
-        by ring_paths.
+        by cring_paths.
       rewrite k, eD. linarith.
     Qed.
 
@@ -126,14 +126,14 @@ Section MeanValueCurve.
           pose proof (Rlt_le_trans _ _ _ hdc (Rmin_l _ _)) as hd1.
           pose proof (Rlt_le_trans _ _ _ hdc (Rmin_r _ _)) as hc1.
           assert (sh : Rabs ((c - h) - c) = h).
-          { assert (e : (c - h) - c = - h) by ring_paths.
+          { assert (e : (c - h) - c = - h) by cring_paths.
             rewrite e, Rabs_Ropp. exact (Rabs_pos_eq _ (Rlt_le_incl _ _ h0)). }
           pose proof (below_lub c hc (c - h) ltac:(linarith) ltac:(linarith)) as Ps.
           pose proof (hd' (c - h) ltac:(rewrite sh; exact hd1)) as inc. rewrite sh in inc.
           pose proof (normed_minus_split Rabs nF (g c) (g (c - h)) (g 0)) as tri.
           rewrite (normed_minus_sym Rabs nF (g c) (g (c - h))) in tri.
           unfold P in Ps |- *.
-          assert (k : (M + eps) * c = (M + eps) * (c - h) + (M + eps) * h) by ring_paths.
+          assert (k : (M + eps) * c = (M + eps) * (c - h) + (M + eps) * h) by cring_paths.
           rewrite k. linarith. }
         assert (fwd : forall s, 0 ≤ s -> s < c + d -> P s).
         { intros s s0 sd. destruct (Rle_lt_dec c s) as [cs | sc]; [| exact (below_lub c hc s s0 sc)].
@@ -141,7 +141,7 @@ Section MeanValueCurve.
           pose proof (hd' s ltac:(rewrite sh; linarith)) as inc. rewrite sh in inc.
           pose proof (normed_minus_split Rabs nF (g s) (g c) (g 0)) as tri.
           unfold P in Pc |- *.
-          assert (k : (M + eps) * s = (M + eps) * (s - c) + (M + eps) * c) by ring_paths.
+          assert (k : (M + eps) * s = (M + eps) * (s - c) + (M + eps) * c) by cring_paths.
           rewrite k. linarith. }
         destruct (Rle_lt_dec (c + d) t) as [far | near]; [| exact (fwd t t0 near)].
         apply Empty_rec.
@@ -160,7 +160,7 @@ Section MeanValueCurve.
         assert (pe2 : 0 < e / 2) by linarith.
         pose proof (mvi_curve_eps (e / 2) pe2 t t0 t1) as b.
         pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ pe2) t1) as q.
-        assert (k : (M + e / 2) * t = M * t + e / 2 * t) by ring_paths.
+        assert (k : (M + e / 2) * t = M * t + e / 2 * t) by cring_paths.
         cbn beta in b. rewrite k in b. linarith. }
       linarith.
     Qed.

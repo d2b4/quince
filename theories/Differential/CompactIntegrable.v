@@ -20,8 +20,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import FinSets Operations Notations Subsets Projective.
-From Quince.Reals Require Import Axioms Derived Ring Order Abs.
+From Quince.Hierarchy Require Import FinSets Operations Notations Subsets Projective CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Abs.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import FreeModule.
 From Quince.LinearAlgebra Require Import DotProduct.
@@ -73,15 +73,15 @@ Section CompactSupport.
     destruct (LEM (W x) _) as [wx | nw].
     - pose proof (oW x wx) as b. strip_truncations. destruct b as [r [pr hr]].
       refine (continuous_at_vec_local _ _ x r pr (fun k hk => _) (hf x wx)).
-      apply path_forall; intro a. rewrite (rind_in W _ (hr k hk)). ring_paths.
+      apply path_forall; intro a. rewrite (rind_in W _ (hr k hk)). cring_paths.
     - pose proof (fst (fst (heine_borel_euclid n K) (compact_euclid K cK))) as cl.
       pose proof (snd (isopenvec_iff_open _) cl x (fun k => nw (sK x k))) as b.
       strip_truncations. destruct b as [r [pr hr]].
       refine (continuous_at_vec_local _ _ x r pr (fun k hk => _) (continuous_at_vec_const (fun _ => 0) x)).
       apply path_forall; intro a.
       destruct (LEM (W (x + k)) _) as [wk | nk].
-      + rewrite (hz _ wk (hr k hk)). cbn. ring_paths.
-      + rewrite (rind_out W _ nk). cbn. ring_paths.
+      + rewrite (hz _ wk (hr k hk)). cbn. cring_paths.
+      + rewrite (rind_out W _ nk). cbn. cring_paths.
   Qed.
 
   Theorem integrable_rind_compact
@@ -95,12 +95,12 @@ Section CompactSupport.
     refine (transport (IsIntegrable (lebesgue_vec n)) (path_forall _ _ (fun x => _)) i).
     change (rind (vec_box (fun _ => - r) (fun _ => r)) x * F x = F x).
     destruct (LEM (K x) _) as [kx | nk].
-    - rewrite (rind_in _ x (hr x kx)). ring_paths.
+    - rewrite (rind_in _ x (hr x kx)). cring_paths.
     - assert (z : F x = 0).
       { unfold F. destruct (LEM (W x) _) as [wx | nw].
-        - rewrite (hz x wx nk). ring_paths.
-        - rewrite (rind_out W x nw). ring_paths. }
-      rewrite z. ring_paths.
+        - rewrite (hz x wx nk). cring_paths.
+        - rewrite (rind_out W x nw). cring_paths. }
+      rewrite z. cring_paths.
   Qed.
 
 End CompactSupport.

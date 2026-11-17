@@ -26,7 +26,7 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import List FinSets Operations Notations Update Subsets.
-From Quince.Reals Require Import Axioms Ring.
+From Quince.Reals Require Import Axioms.
 From Quince.Algebra Require Import Module FreeModule MatrixRing.
 From Quince.Topology Require Import Space FilterLimit.
 From Quince.Tensor Require Import Multilinear Alternating.

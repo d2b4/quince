@@ -23,8 +23,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import FinSets Operations Notations Subsets.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
+From Quince.Hierarchy Require Import FinSets Operations Notations Subsets CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import FreeModule.
 From Quince.LinearAlgebra Require Import DotProduct.
@@ -61,7 +61,7 @@ Section HalfHull.
     pose proof (snd oA x ax) as h. strip_truncations. destruct h as [r [pr hr]].
     refine (tr (x; (r; ((ax, pr), (hr, _))))).
     assert (e : x - x = 0).
-    { apply path_forall; intro k. change (x k + - x k = 0). ring_paths. }
+    { apply path_forall; intro k. change (x k + - x k = 0). cring_paths. }
     rewrite e, dot_zero_l. exact pr.
   Qed.
 
@@ -70,7 +70,7 @@ Section HalfHull.
   Proof.
     strip_truncations. destruct hx as [y [r [[_ _] [hb hd]]]].
     assert (e : y + (x - y) = x).
-    { apply path_forall; intro k. change (y k + (x k + - y k) = x k). ring_paths. }
+    { apply path_forall; intro k. change (y k + (x k + - y k) = x k). cring_paths. }
     pose proof (hb (x - y) hd) as h. rewrite e in h. exact (h hs).
   Qed.
 
@@ -113,7 +113,7 @@ Section HalfHull.
     refine (tr (W; (fun z => 1 + (- 1) * G z; ((oW, wy), (_, _))))).
     - exact (issmoothon_plus _ oW _ _ (issmoothon_const _ oW 1)
                (issmoothon_mult _ oW _ _ (issmoothon_const _ oW (- 1)) sG)).
-    - intros z wz az. rewrite (eG z wz az). ring_paths.
+    - intros z wz az. rewrite (eG z wz az). cring_paths.
   Qed.
 
   (** A smooth function of [Rᵐ] after a smooth map. *)
@@ -160,7 +160,7 @@ Section HalfHull.
     destruct (small_radius e pe) as [r [pr rr]].
     refine (tr (r; (pr, fun x hx => _))).
     assert (s : y + (x - y) = x).
-    { apply path_forall; intro k. change (y k + (x k + - y k) = x k). ring_paths. }
+    { apply path_forall; intro k. change (y k + (x k + - y k) = x k). cring_paths. }
     pose proof (he (x - y) (Rle_lt_trans _ _ _ (fst hx) rr)) as q. rewrite s in q.
     exact (q (snd hx)).
   Qed.

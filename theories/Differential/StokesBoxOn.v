@@ -23,8 +23,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import List FinSets FinNat Operations Notations Projective.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs MinMax Dist Pow.
+From Quince.Hierarchy Require Import List FinSets FinNat Operations Notations Projective CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs MinMax Dist Pow.
 From Quince.Combinatorics Require Import ListSum FiniteSumRing.
 From Quince.Algebra Require Import FreeModule.
 From Quince.Analysis Require Import Derivatives FTC OpenVec
@@ -69,7 +69,7 @@ Section Clamp.
     apply sum_fin_le. intro i.
     apply sq_le_of_abs_le_abs.
     refine (transport (fun r => _ ≤ Rabs r) _ (clamp_dist 0 1 (x i + h i) (x i))).
-    change (x i + h i - x i = h i). ring_paths.
+    change (x i + h i - x i = h i). cring_paths.
   Qed.
 
   (** A map continuous at each point of the cube, composed with the
@@ -103,7 +103,7 @@ Section Clamp.
   Proof.
     destruct (LEM (unit_cube n x) _) as [p | p].
     - rewrite (cube_clamp_id n x p). reflexivity.
-    - rewrite (rind_out _ _ p). ring_paths.
+    - rewrite (rind_out _ _ p). cring_paths.
   Qed.
 
 End Clamp.
@@ -134,7 +134,7 @@ Section Box.
     refine (integral_box_continuous_S k (fun x => h (fun j => x (e j))) (IsContinuous0 := ch)
               (fun _ => 0) (fun _ => 1%hierarchy) (fun _ => Rlt_le_incl _ _ Rlt_0_1) @ _).
     apply (ap (integral (lebesgue_vec k))). apply path_forall. intro t.
-    destruct (LEM (unit_cube k t) _) as [ct | ct]; [| rewrite !(rind_out _ _ ct); ring_paths].
+    destruct (LEM (unit_cube k t) _) as [ct | ct]; [| rewrite !(rind_out _ _ ct); cring_paths].
     apply ap.
     refine (FTC_Riemann (fun s => g (vec_insert k i s t)) _ _ _ _ _).
     intros s s0 s1. apply derivable_pt_lim_unshift.
@@ -181,11 +181,11 @@ Section Stokes.
       destruct (LEM (unit_cube k.+1 x) _) as [cx | cx].
       - rewrite (ext_deriv_basis _ _ hD x (hW x cx)).
         rewrite sum_fin_mult_l. apply sum_fin_ext. intro i. unfold F, v.
-        rewrite (cube_clamp_id _ x cx). ring_paths.
+        rewrite (cube_clamp_id _ x cx). cring_paths.
       - rewrite (rind_out _ _ cx).
         transitivity (0 * sum_fin k.+1 (fun i => pow (- 1) (fin_to_nat i) * F i x));
-          [ring_paths |].
-        rewrite sum_fin_mult_l. apply sum_fin_ext. intro i. ring_paths. }
+          [cring_paths |].
+        rewrite sum_fin_mult_l. apply sum_fin_ext. intro i. cring_paths. }
     rewrite (integral_sum_fin _ k.+1 _ (fun i => integrable_unit_cube_scal k.+1 _ (F i))).
     apply sum_fin_ext. intro i.
     pose proof (measurable_vec_continuous k.+1 (F i)).

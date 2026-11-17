@@ -33,8 +33,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Notations.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle
+From Quince.Hierarchy Require Import Notations CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities Abs AbsTriangle
   MinMax.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import Module ModuleHom.
@@ -110,13 +110,13 @@ Section Action.
     split.
     - intros u v. unfold first_var.
       assert (X : forall x, var_integrand y (u + v) x = var_integrand y u x + var_integrand y v x)
-        by (intro x; unfold var_integrand; cbn; ring_paths).
+        by (intro x; unfold var_integrand; cbn; cring_paths).
       rewrite (RiemannInt_ext _ _ a b _
                  (Riemann_integrable_plus _ _ a b (var_integrable y u) (var_integrable y v)) X).
       exact (RiemannInt_plus _ _ a b _ _ _).
     - intros r u. unfold first_var.
       assert (X : forall x, var_integrand y (scalar r u) x = r * var_integrand y u x)
-        by (intro x; unfold var_integrand; cbn; ring_paths).
+        by (intro x; unfold var_integrand; cbn; cring_paths).
       rewrite (RiemannInt_ext _ _ a b _ (Riemann_integrable_scal r _ a b (var_integrable y u)) X).
       exact (RiemannInt_scal r _ a b _ _).
   Qed.
@@ -135,7 +135,7 @@ Section Action.
     apply tr. exists ((M1 + M2) * (b - a)).
     refine (Rmult_le_pos (M1 + M2) (b - a) ltac:(linarith) ltac:(linarith), fun v => _).
     pose proof (normed_nonneg (abs := Rabs) (nrm := nrm) v) as nv.
-    assert (E : (M1 + M2) * nrm v * (b - a) = (M1 + M2) * (b - a) * nrm v) by ring_paths.
+    assert (E : (M1 + M2) * nrm v * (b - a) = (M1 + M2) * (b - a) * nrm v) by cring_paths.
     refine (Rle_trans _ _ _ (RiemannInt_abs_bound _ a b ((M1 + M2) * nrm v) _ (fun x x1 x2 => _))
               (Rle_of_eq _ _ E)).
     unfold var_integrand.
@@ -146,7 +146,7 @@ Section Action.
     pose proof (Rmult_le_compat_r _ _ _ (Rabs_pos (c1_fun v x)) l1).
     pose proof (Rmult_le_compat_r _ _ _ (Rabs_pos (c1_der v x)) l2).
     pose proof (Rmult_le_compat_l _ _ _ n1 v1). pose proof (Rmult_le_compat_l _ _ _ n2 v2).
-    assert (E' : (M1 + M2) * nrm v = M1 * nrm v + M2 * nrm v) by ring_paths.
+    assert (E' : (M1 + M2) * nrm v = M1 * nrm v + M2 * nrm v) by cring_paths.
     rewrite E'. linarith.
   Qed.
 
@@ -192,9 +192,9 @@ Section Action.
                                   (th d1 ltac:(assumption) t t0 t1 _ _))); linarith.
       + refine (Rlt_le_incl _ _ (h2 x x1 x2 _ _ (th d2 ltac:(assumption) t t0 t1 _ _)
                                   (th d2 ltac:(assumption) t t0 t1 _ _))); linarith.
-    - assert (E1 : e * nrm eta * (b - a) = (e * (b - a)) * nrm eta) by ring_paths.
-      assert (E2 : e * (b - a + 1) = eps) by (unfold e; field_paths; exact (Rlt_Req_neq' _ pl)).
-      assert (E3 : e * (b - a + 1) = e * (b - a) + e) by ring_paths.
+    - assert (E1 : e * nrm eta * (b - a) = (e * (b - a)) * nrm eta) by cring_paths.
+      assert (E2 : e * (b - a + 1) = eps) by (unfold e; cfield_paths; repeat split; positivity).
+      assert (E3 : e * (b - a + 1) = e * (b - a) + e) by cring_paths.
       rewrite E1. refine (Rmult_le_compat_r _ _ _ nv _). linarith.
   Qed.
 
@@ -218,8 +218,8 @@ Example first_var_zero `{Funext} `{ExcludedMiddle} (a b : R) (hab : a ≤ b)
 Proof.
   unfold first_var.
   assert (X : forall x, var_integrand a b (fun _ _ _ => 0) (fun _ _ _ => 0) y eta x = 0)
-    by (intro x; unfold var_integrand; ring_paths).
+    by (intro x; unfold var_integrand; cring_paths).
   rewrite (RiemannInt_ext _ _ a b _ (continuity_implies_RiemannInt _ a b hab
              (fun x _ _ => continuity_pt_const 0 x)) X).
-  rewrite RiemannInt_const. ring_paths.
+  rewrite RiemannInt_const. cring_paths.
 Qed.

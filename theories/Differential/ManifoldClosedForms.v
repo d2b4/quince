@@ -24,8 +24,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import List FinSets Operations Notations Subsets.
-From Quince.Reals Require Import Axioms Ring.
+From Quince.Hierarchy Require Import List FinSets Operations Notations Subsets CRingTactic.
+From Quince.Reals Require Import Axioms.
 From Quince.Algebra Require Import Module FreeModule.
 From Quince.Topology Require Import Space FilterLimit.
 From Quince.Analysis Require Import Derivatives.
@@ -65,7 +65,7 @@ Section Closed.
     : mform_sub a b = mform_plus psi Vc a (mform_mult psi Vc (fun _ => - 1) b).
   Proof.
     apply path_forall; intro p. apply path_forall; intro v.
-    change (a p v - b p v = a p v + - 1 * b p v). ring_paths.
+    change (a p v - b p v = a p v + - 1 * b p v). cring_paths.
   Qed.
 
   Lemma issmoothmform_sub {k : nat} (a b : mform k) (ha : IsSmoothMForm a) (hb : IsSmoothMForm b)
@@ -90,7 +90,7 @@ Section Closed.
   Proof.
     split.
     - intro p. split.
-      + constructor; intros; cbn beta; [ring_paths | change (0 = r * 0 :> R); ring_paths].
+      + constructor; intros; cbn beta; [cring_paths | change (0 = r * 0 :> R); cring_paths].
       + intros v a b q e. reflexivity.
     - intros i v.
       refine (issmoothon_ext (Vc i) (fun _ => 0) _ (fun y hy => _)
@@ -222,7 +222,7 @@ Section Closed.
     : IsMExact (mform_sub a b).
   Proof.
     destruct k as [|k].
-    - intros p v. unfold mform_sub. rewrite (ha p v), (hb p v). change (0 - 0 = 0 :> R). ring_paths.
+    - intros p v. unfold mform_sub. rewrite (ha p v), (hb p v). change (0 - 0 = 0 :> R). cring_paths.
     - cbn in ha, hb. strip_truncations. destruct ha as [p [hp ep]], hb as [q [hq eq]].
       refine (tr (mform_sub p q; (issmoothmform_sub p q hp hq; fun r X => _))).
       refine (mform_d_sub p q hp hq _ r X @ _).

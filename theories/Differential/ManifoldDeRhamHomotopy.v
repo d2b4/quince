@@ -23,7 +23,7 @@
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core
   Colimits.Quotient.
 From Quince.Hierarchy Require Import FinSets Operations Notations.
-From Quince.Reals Require Import Axioms Ring.
+From Quince.Reals Require Import Axioms.
 From Quince.Algebra Require Import FreeModule.
 From Quince.Topology Require Import Space FilterLimit.
 From Quince.Analysis Require Import CylinderIntegral.

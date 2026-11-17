@@ -26,8 +26,8 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core
   Colimits.Quotient.
-From Quince.Hierarchy Require Import FinSets Operations Notations.
-From Quince.Reals Require Import Axioms Ring.
+From Quince.Hierarchy Require Import FinSets Operations Notations CRingTactic.
+From Quince.Reals Require Import Axioms.
 From Quince.Algebra Require Import Module FreeModule Matrix MatrixRing.
 From Quince.Tensor Require Import Multilinear.
 From Quince.Analysis Require Import OpenVec CylinderIntegral RadialIntegral.
@@ -78,7 +78,7 @@ Section Star.
     rewrite (star_end_zero x0).
     pose proof (fst (hw x0 (fst sU))).
     refine (multilinear_zero (R := R) (w x0) _ (inr tt) _).
-    apply path_forall; intro l. refine (sum_fin_vanish _ _ (fun q => _)). ring_paths.
+    apply path_forall; intro l. refine (sum_fin_vanish _ _ (fun q => _)). cring_paths.
   Qed.
 
   (** Sjamaar, Theorem 10.17. *)
@@ -86,7 +86,7 @@ Section Star.
     : IsExactOn U w.
   Proof.
     refine (isexacton_ext U _ _ (fun y v _ => _) (star_ends_exact w hw cw)).
-    unfold form_sub. rewrite star_pullback_one, (star_pullback_zero w (fst hw)). ring_paths.
+    unfold form_sub. rewrite star_pullback_one, (star_pullback_zero w (fst hw)). cring_paths.
   Qed.
 
   (** A closed [0]-form is constant on [U]. *)
@@ -105,8 +105,8 @@ Section Star.
     { apply path_forall; intros []. }
     rewrite ev in e.
     refine (_ @ ap (fun t => t + w x0 v) e @ _).
-    - ring_paths.
-    - change (0 + w x0 v = w x0 v). ring_paths.
+    - cring_paths.
+    - change (0 + w x0 v = w x0 v). cring_paths.
   Qed.
 
   (** * 2. The cohomology *)
@@ -128,9 +128,9 @@ Section Star.
     pose proof (ap10 (h x0 (fst sU)) (fun i : Fin 0 => Empty_rec i)) as e.
     change (a.1 x0 (fun i : Fin 0 => Empty_rec i) - b.1 x0 (fun i : Fin 0 => Empty_rec i) = 0) in e.
     refine (_ @ ap (fun t => t + b.1 x0 (fun i : Fin 0 => Empty_rec i)) e @ _).
-    - ring_paths.
+    - cring_paths.
     - change (0 + b.1 x0 (fun i : Fin 0 => Empty_rec i) = b.1 x0 (fun i : Fin 0 => Empty_rec i)).
-      ring_paths.
+      cring_paths.
   Defined. (* computes: the Example derham_star_value_const *)
 
   Example derham_star_value_const (c : R)
@@ -148,7 +148,7 @@ Section Star.
     rewrite (star_closed_const a.1 (fst a.2) (snd a.2) x ux v).
     assert (ev : (fun i : Fin 0 => Empty_rec i) = v).
     { apply path_forall; intros []. }
-    rewrite ev. ring_paths.
+    rewrite ev. cring_paths.
   Qed.
 
 End Star.

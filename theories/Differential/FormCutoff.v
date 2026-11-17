@@ -20,8 +20,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle Truncations.Core Spaces.Nat.Core.
-From Quince.Hierarchy Require Import List FinSets Operations Notations Update.
-From Quince.Reals Require Import Axioms Derived Ring Inequalities.
+From Quince.Hierarchy Require Import List FinSets Operations Notations Update CRingTactic.
+From Quince.Reals Require Import Axioms Derived Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import Module FreeModule.
 From Quince.LinearAlgebra Require Import DotProduct.
@@ -96,12 +96,12 @@ Section Cutoff.
   Lemma cut_partials_far (x : fvec (R := R) n) (hx : (far_set c b) x) (i : Fin n)
     (w : list (Fin n)) (v : Fin k -> fvec (R := R) n) : cut_partials (i :: w) x v = 0.
   Proof.
-    cbn. rewrite (Q_far x hx i), (chi_far x hx). ring_paths.
+    cbn. rewrite (Q_far x hx i), (chi_far x hx). cring_paths.
   Qed.
 
   Lemma cut_form_far (x : fvec (R := R) n) (hx : (far_set c b) x) (v : Fin k -> fvec (R := R) n)
     : cut_form x v = 0.
-  Proof. unfold cut_form. rewrite (chi_far x hx). ring_paths. Qed.
+  Proof. unfold cut_form. rewrite (chi_far x hx). cring_paths. Qed.
 
   Lemma rpartial_form (y : fvec (R := R) n) (hy : W y) (i : Fin n)
     (v : Fin k -> fvec (R := R) n)
@@ -127,13 +127,13 @@ Section Cutoff.
 
   Lemma cut_form_near (x : fvec (R := R) n) (hx : (near_set c a) x) (v : Fin k -> fvec (R := R) n)
     : cut_form x v = F x v.
-  Proof. unfold cut_form. rewrite (chi_near x hx). ring_paths. Qed.
+  Proof. unfold cut_form. rewrite (chi_near x hx). cring_paths. Qed.
 
   Lemma cut_partials_near (x : fvec (R := R) n) (hx : (near_set c a) x) (i : Fin n)
     (w : list (Fin n)) (v : Fin k -> fvec (R := R) n)
     : cut_partials (i :: w) x v = P (i :: nil) x v.
   Proof.
-    cbn. rewrite (Q_near x hx i), (chi_near x hx). ring_paths.
+    cbn. rewrite (Q_near x hx i), (chi_near x hx). cring_paths.
   Qed.
 
   (** * 4. A form on all of Rⁿ *)
@@ -145,17 +145,17 @@ Section Cutoff.
       + constructor.
         * intros v i y z.
           refine (ap (mult (chi x)) (multilinear_plus (f := F x) v i y z) @ _).
-          unfold cut_form. ring_paths.
+          unfold cut_form. cring_paths.
         * intros v i t y.
           refine (ap (mult (chi x)) (multilinear_scalar (f := F x) v i t y) @ _).
           change (chi x * (t * F x (update v i y)) = t * (chi x * F x (update v i y))).
-          ring_paths.
+          cring_paths.
       + intros v i j q e. unfold cut_form.
-        rewrite (alternating_eq (F x) v i j q e). ring_paths.
+        rewrite (alternating_eq (F x) v i j q e). cring_paths.
     - assert (e0 : cut_form x = fun _ => 0).
       { apply path_forall; intro v. exact (cut_form_far x h v). }
       rewrite e0. split.
-      + constructor; intros; cbn beta; [ring_paths | change (0 = r0 * 0 :> R); ring_paths].
+      + constructor; intros; cbn beta; [cring_paths | change (0 = r0 * 0 :> R); cring_paths].
       + intros v i j q e. reflexivity.
   Qed.
 
@@ -187,7 +187,7 @@ Section Cutoff.
                      (continuous_at_vec_scale _ _ y cchi cPv))).
         change (F (y + k') v * Q (i :: nil) (y + k') + chi (y + k') * P (i :: nil) (y + k') v
                 = Q (i :: nil) (y + k') * F (y + k') v + chi (y + k') * P (i :: nil) (y + k') v).
-        ring_paths.
+        cring_paths.
       + refine (Trunc_rec _ ((far_open c b) y h)). intros [s [ps hs]].
         refine (continuous_at_vec_local (fun _ _ => 0) _ y s ps _ (continuous_at_vec_const _ y)).
         intros k' hk'. apply path_forall; intro i.
@@ -198,7 +198,7 @@ Section Cutoff.
   Lemma le_one_plus_sq (t : R) : t ≤ 1 + t * t.
   Proof.
     pose proof (Rle_0_sqr (t - 1)) as h. pose proof (Rle_0_sqr t) as h'.
-    assert (e : (t - 1) * (t - 1) = t * t - 2 * t + 1) by ring_paths.
+    assert (e : (t - 1) * (t - 1) = t * t - 2 * t + 1) by cring_paths.
     rewrite e in h. linarith.
   Qed.
 
@@ -215,8 +215,8 @@ Section Cutoff.
     pose proof (le_one_plus_sq (c j)) as t3.
     pose proof (le_one_plus_sq (- c j)) as t4.
     change ((x - c) j) with (x j - c j) in h1.
-    assert (e1 : (c j - x j) * (c j - x j) = (x j - c j) * (x j - c j)) by ring_paths.
-    assert (e2 : - c j * - c j = c j * c j) by ring_paths.
+    assert (e1 : (c j - x j) * (c j - x j) = (x j - c j) * (x j - c j)) by cring_paths.
+    assert (e2 : - c j * - c j = c j * c j) by cring_paths.
     rewrite e1 in t2. rewrite e2 in t4.
     split; cbn beta; linarith.
   Qed.

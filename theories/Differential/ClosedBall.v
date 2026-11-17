@@ -27,8 +27,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import FinSets Operations Notations Orders Subsets.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Dist MinMax.
+From Quince.Hierarchy Require Import FinSets Operations Notations Orders Subsets CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Dist MinMax.
 From Quince.Numbers Require Import Linarith.
 From Quince.Combinatorics Require Import FiniteTypes.
 From Quince.Algebra Require Import Module FreeModule.
@@ -78,8 +78,8 @@ Section ClosedBall.
   Lemma abs_le_one_plus_sq (a : R) : (a ≤ 1 + a * a) * (- (1 + a * a) ≤ a).
   Proof.
     pose proof (Rle_0_sqr (a - 1)) as h1. pose proof (Rle_0_sqr (a + 1)) as h2.
-    assert (e1 : (a - 1) * (a - 1) = a * a - 2 * a + 1) by ring_paths.
-    assert (e2 : (a + 1) * (a + 1) = a * a + 2 * a + 1) by ring_paths.
+    assert (e1 : (a - 1) * (a - 1) = a * a - 2 * a + 1) by cring_paths.
+    assert (e2 : (a + 1) * (a + 1) = a * a + 2 * a + 1) by cring_paths.
     rewrite e1 in h1. rewrite e2 in h2. split; linarith.
   Qed.
 
@@ -140,20 +140,20 @@ Section OpenBall.
   Proof.
     split.
     - assert (e : c - c = 0)
-        by (apply path_forall; intro i; change (c i - c i = 0); ring_paths).
+        by (apply path_forall; intro i; change (c i - c i = 0); cring_paths).
       change (dot (c - c) (c - c) < r * r). rewrite e, dot_zero_l.
       exact (Rmult_lt_0_compat _ _ pr pr).
     - intros y hy t h0 h1.
       assert (e : radial_point c y t - c = scalar t (y - c)).
       { apply path_forall; intro i.
-        change (c i + t * (y i - c i) - c i = t * (y i - c i)). ring_paths. }
+        change (c i + t * (y i - c i) - c i = t * (y i - c i)). cring_paths. }
       change (dot (radial_point c y t - c) (radial_point c y t - c) < r * r).
       change (dot (y - c) (y - c) < r * r) in hy.
       rewrite e, dot_scalar_l, dot_scalar_r.
       pose proof (dot_self_nonneg (y - c)) as pk.
       assert (tt : t * t ≤ 1) by (pose proof (Rmult_le_compat_l t t 1 h0 h1); linarith).
       pose proof (Rmult_le_compat_r _ (t * t) 1 pk tt) as a.
-      refine (Rle_lt_trans _ _ _ (Rle_rewrite_l _ (Rle_rewrite_r _ a)) hy); ring_paths.
+      refine (Rle_lt_trans _ _ _ (Rle_rewrite_l _ (Rle_rewrite_r _ a)) hy); cring_paths.
   Qed.
 
   Lemma closed_ball_sub_open_ball {n : nat} (c : fvec (R := R) n) (r s : R) (h : r * r < s * s)
@@ -170,7 +170,7 @@ Section OpenBall.
     pose proof (Rmin_pos _ _ Rlt_0_1 p2) as pr.
     exists (Rmin 1 (s / 2)). refine (pr, fun y hy => _).
     assert (e : c + (y - c) = y)
-      by (apply path_forall; intro i; change (c i + (y i - c i) = y i); ring_paths).
+      by (apply path_forall; intro i; change (c i + (y i - c i) = y i); cring_paths).
     rewrite <- e. apply hs. change (dot (y - c) (y - c) < Rmin 1 (s / 2) * Rmin 1 (s / 2)) in hy.
     pose proof (Rmin_l 1 (s / 2)). pose proof (Rmin_r 1 (s / 2)). pose proof (Rhalf_lt_self _ ps).
     pose proof (Rmult_le_compat_l (Rmin 1 (s / 2)) (Rmin 1 (s / 2)) 1 (Rlt_le_incl _ _ pr)

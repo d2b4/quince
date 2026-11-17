@@ -21,8 +21,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import List FinSets Operations Notations Projective.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Dist Pow.
+From Quince.Hierarchy Require Import List FinSets Operations Notations Projective CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Dist Pow.
 From Quince.Numbers Require Import Linarith.
 From Quince.Combinatorics Require Import ListSum FiniteSum.
 From Quince.Algebra Require Import Module FreeModule.
@@ -69,16 +69,16 @@ Section Stokes.
                   * ext_deriv (fun j => P (j :: nil)) x (fun i => fbasis n.+1 i))).
     { apply ap, path_forall. intro x.
       destruct (LEM (vec_box (fun _ => - s) (fun _ => s) x) _) as [p | p].
-      - rewrite (rind_in _ _ p). ring_paths.
-      - rewrite (rind_out _ _ p), (ext_deriv_vanishes x p). ring_paths. }
+      - rewrite (rind_in _ _ p). cring_paths.
+      - rewrite (rind_out _ _ p), (ext_deriv_vanishes x p). cring_paths. }
     rewrite (stokes_box w P hw hP _ _ hab).
     refine (sum_fin_ext _ _ (fun _ => 0) (fun i => _) @ sum_fin_zero _).
     assert (e : (fun t => rind (vec_box (fun q : Fin n => - s) (fun q : Fin n => s)) t
                   * (w (vec_insert n i s t) (fun l => fbasis n.+1 (fskip n i l))
                      - w (vec_insert n i (- s) t) (fun l => fbasis n.+1 (fskip n i l))))
                 = fun _ => 0).
-    { apply path_forall. intro t. rewrite (face_hi _ t), (face_lo _ t). ring_paths. }
-    cbn beta. rewrite e, integral_zero; [| exact _]. ring_paths.
+    { apply path_forall. intro t. rewrite (face_hi _ t), (face_lo _ t). cring_paths. }
+    cbn beta. rewrite e, integral_zero; [| exact _]. cring_paths.
   Qed.
 
   (** The box [[-s, 0] × [-s, s]ⁿ]; only its face [x₀ = 0] carries [w]. *)
@@ -106,7 +106,7 @@ Section Stokes.
         rewrite (rind_in _ _ p), (rind_in _ _ hx). reflexivity.
       - rewrite (rind_out _ _ p).
         destruct (LEM (halfspace n x) _) as [hx | hx].
-        + refine (ap _ (ext_deriv_vanishes x (fun hb => p _)) @ _ @ _); [| reflexivity | ring_paths].
+        + refine (ap _ (ext_deriv_vanishes x (fun hb => p _)) @ _ @ _); [| reflexivity | cring_paths].
           refine (fskip_cases n fin_zero _ _ _).
           * refine (fst (hb fin_zero), _). rewrite b0. exact hx.
           * intro q. refine (fst (hb _), _). rewrite bq. exact (snd (hb _)).
@@ -124,8 +124,8 @@ Section Stokes.
                          (fun l => fbasis n.+1 (fskip n (fskip n fin_zero q) l))
                        - w (vec_insert n (fskip n fin_zero q) (- s) t)
                          (fun l => fbasis n.+1 (fskip n (fskip n fin_zero q) l))) = 0).
-      { intro t. rewrite (face_hi _ t), (face_lo _ t). ring_paths. }
-      rewrite (path_forall _ _ e), integral_zero; [ring_paths | exact _]. }
+      { intro t. rewrite (face_hi _ t), (face_lo _ t). cring_paths. }
+      rewrite (path_forall _ _ e), integral_zero; [cring_paths | exact _]. }
     rewrite (stokes_box w P hw hP _ _ hab), sum_fin_first.
     rewrite (sum_fin_ext _ _ (fun _ => 0) z), sum_fin_zero.
     rewrite Fin.path_nat_fin_zero, pow_0.
@@ -137,9 +137,9 @@ Section Stokes.
                 = w (fprepend 0 t) (fun q => fbasis n.+1 (fskip n fin_zero q))).
     { intro t. rewrite (face_lo _ t), vec_insert_first.
       destruct (LEM (vec_box (fun q : Fin n => - s) (fun _ => s) t) _) as [p | p].
-      - rewrite (rind_in _ _ p). ring_paths.
-      - rewrite (rind_out _ _ p), (slice_vanishes t p). ring_paths. }
-    rewrite (path_forall _ _ e). ring_paths.
+      - rewrite (rind_in _ _ p). cring_paths.
+      - rewrite (rind_out _ _ p), (slice_vanishes t p). cring_paths. }
+    rewrite (path_forall _ _ e). cring_paths.
   Qed.
 
 End Stokes.

@@ -39,8 +39,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core.
-From Quince.Hierarchy Require Import Operations Notations Monoid Group.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs.
+From Quince.Hierarchy Require Import Operations Notations Monoid Group CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities Abs.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import Module ModuleHom.
 From Quince.Topology Require Import Contraction CompactSubspace.
@@ -101,7 +101,7 @@ Section InverseFunction.
   Proof.
     assert (p1 : 0 < KB + 1) by linarith.
     assert (e : 1 / 2 - KB * (1 / (2 * (KB + 1))) = 1 / (2 * (KB + 1))).
-    { field_paths. split; [exact (Rlt_Req_neq' _ p1) | exact (Rlt_Req_neq' _ Rlt_0_2)]. }
+    { cfield_paths. repeat split; positivity. }
     pose proof (Rdiv_pos _ _ Rlt_0_1 (Rmult_lt_0_compat _ _ Rlt_0_2 p1)). linarith.
   Qed.
 
@@ -119,7 +119,7 @@ Section InverseFunction.
                   half_bound) as h.
     pose proof (hK ((f w - A w) - (f u - A u))) as k.
     assert (e : KB * (1 / (2 * (KB + 1)) * nE (u - w))
-                = KB * (1 / (2 * (KB + 1))) * nE (u - w)) by ring_paths.
+                = KB * (1 / (2 * (KB + 1))) * nE (u - w)) by cring_paths.
     rewrite e in b. linarith.
   Qed.
 
@@ -143,8 +143,7 @@ Section InverseFunction.
     pose proof (normed_minus_split Rabs nE (ift_step y x) (ift_step y x0) x0) as tri.
     pose proof (Rmult_le_compat_l _ _ _ hK0 hy) as b3.
     assert (e : KB * ift_radius = KB * (1 / (2 * (KB + 1))) * r).
-    { unfold ift_radius. field_paths.
-      split; [exact (Rlt_Req_neq' _ p1) | exact (Rlt_Req_neq' _ Rlt_0_2)]. }
+    { unfold ift_radius. cfield_paths. repeat split; positivity. }
     pose proof (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ pr) half_bound) as b4.
     pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ (Rdiv_pos _ _ Rlt_0_1 Rlt_0_2)) hx) as b5.
     rewrite e in b3. linarith.
@@ -161,7 +160,7 @@ Section InverseFunction.
     constructor.
     - pose proof Rlt_0_2. pose proof (Rdiv_pos _ _ Rlt_0_1 Rlt_0_2). linarith.
     - assert (e : 1 / 2 = (1 : R) - 1 / 2).
-      { field_paths. exact (Rlt_Req_neq' _ Rlt_0_2). }
+      { cfield_paths. repeat split; positivity. }
       pose proof (Rdiv_pos _ _ Rlt_0_1 Rlt_0_2). linarith.
     - intros p q.
       exact (ift_step_half y p.1 q.1 (fst (cball_pred_iff nE x0 r _) p.2)

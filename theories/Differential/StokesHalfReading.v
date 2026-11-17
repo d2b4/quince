@@ -23,9 +23,9 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import FinSets Operations Notations Subsets List Projective.
+From Quince.Hierarchy Require Import FinSets Operations Notations Subsets List Projective CRingTactic.
 From Quince.Combinatorics Require Import ListSum.
-From Quince.Reals Require Import Axioms Ring Derived Order Inequalities MinMax.
+From Quince.Reals Require Import Axioms Derived Order Inequalities MinMax.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import FreeModule.
 From Quince.LinearAlgebra Require Import DotProduct.
@@ -140,9 +140,9 @@ Section StokesReading.
         pose proof (coord_sq_le_dot k fin_zero) as q.
         change (x fin_zero + k fin_zero = 0) in e.
         assert (ek : k fin_zero = - x fin_zero).
-        { refine (_ @ ap (fun s => s - x fin_zero) e @ _); ring_paths. }
+        { refine (_ @ ap (fun s => s - x fin_zero) e @ _); cring_paths. }
         rewrite ek in q.
-        assert (e2 : - x fin_zero * - x fin_zero = x fin_zero * x fin_zero) by ring_paths.
+        assert (e2 : - x fin_zero * - x fin_zero = x fin_zero * x fin_zero) by cring_paths.
         rewrite e2 in q. exact (Rlt_irrefl _ (Rle_lt_trans _ _ _ q hk)). }
       intros J U oU c.
       refine (Trunc_functor (-1) _ (compact_meet_closed C _ cC ch J
@@ -193,12 +193,12 @@ Section StokesReading.
               @ (integral_plus (lebesgue_vec n) _ _)^ @ _).
     - apply ap. apply path_forall; intro x.
       destruct (LEM (half_interior A x) _) as [ix | nx].
-      + rewrite (half_ext_deriv_plus A oA a b c ha hb hc e x (fst ix) etop). ring_paths.
-      + rewrite !(rind_out (half_interior A) x nx). ring_paths.
+      + rewrite (half_ext_deriv_plus A oA a b c ha hb hc e x (fst ix) etop). cring_paths.
+      + rewrite !(rind_out (half_interior A) x nx). cring_paths.
     - apply ap. apply path_forall; intro t.
       destruct (LEM (A (fprepend 0 t)) _) as [st | nt].
-      + rewrite (e _ ebdy st). ring_paths.
-      + rewrite !(rind_out (fun t' : fvec (R := R) n => A (fprepend 0 t')) t nt). ring_paths.
+      + rewrite (e _ ebdy st). cring_paths.
+      + rewrite !(rind_out (fun t' : fvec (R := R) n => A (fprepend 0 t')) t nt). cring_paths.
   Qed.
 
   (** A reading that vanishes on [A] has both sides [0]. *)
@@ -209,12 +209,12 @@ Section StokesReading.
     assert (e1 : (fun x => rind (half_interior A) x * half_ext_deriv A oA a ha x etop) = fun _ => 0).
     { apply path_forall; intro x. destruct (LEM (half_interior A x) _) as [ix | nx].
       - rewrite (half_ext_deriv_vanish A oA a ha x (fst ix) 1 Rlt_0_1
-                   (fun h u _ ah => hz _ u ah) etop). ring_paths.
-      - rewrite (rind_out (half_interior A) x nx). ring_paths. }
+                   (fun h u _ ah => hz _ u ah) etop). cring_paths.
+      - rewrite (rind_out (half_interior A) x nx). cring_paths. }
     assert (e2 : (fun t => rind slice t * a (fprepend 0 t) ebdy) = fun _ => 0).
     { apply path_forall; intro t. destruct (LEM (A (fprepend 0 t)) _) as [st | nt].
-      - rewrite (hz _ _ st). ring_paths.
-      - rewrite (rind_out (fun t' : fvec (R := R) n => A (fprepend 0 t')) t nt). ring_paths. }
+      - rewrite (hz _ _ st). cring_paths.
+      - rewrite (rind_out (fun t' : fvec (R := R) n => A (fprepend 0 t')) t nt). cring_paths. }
     rewrite e1, e2. exact (integral_zero (lebesgue_vec n.+1) @ (integral_zero (lebesgue_vec n))^).
   Qed.
 
@@ -228,7 +228,7 @@ Section StokesReading.
     assert (h0 : IsSmoothHalfReading (k := n) A (fun _ _ => 0)) by exact (issmoothhalfreading_zero A).
     refine (stokes_reading_plus C cC sC b (fun _ _ => 0) a hb h0 ha zb (fun _ _ _ _ => idpath)
               (fun y v ay => e y v ay @ _) sb (stokes_reading_zero _ h0 (fun _ _ _ => idpath))).
-    ring_paths.
+    cring_paths.
   Qed.
 
   (** * 5. One ball *)
@@ -326,7 +326,7 @@ Section StokesReading.
     assert (pr : 0 < r) by exact (Rmin_pos _ _ p1 p2).
     assert (b1 : r ≤ r1) by exact (Rmin_l r1 r2). assert (b2 : r ≤ r2) by exact (Rmin_r r1 r2).
     assert (ex : forall y : vec, x + (y - x) = y).
-    { intro y. apply path_forall; intro q. change (x q + (y q + - x q) = y q). ring_paths. }
+    { intro y. apply path_forall; intro q. change (x q + (y q + - x q) = y q). cring_paths. }
     assert (hW : forall y, dot (y - x) (y - x) < r -> W y).
     { intros y hy. exact (transport (fun z => W z) (ex y) (h2 (y - x) ltac:(linarith))). }
     assert (hV : forall y, dot (y - x) (y - x) < r -> halfspace n y -> A y).
@@ -334,7 +334,7 @@ Section StokesReading.
       exact (transport (fun z => A z) (ex y)
                (h1 (y - x) ltac:(linarith) (transport (fun z => halfspace n z) (ex y)^ hs))). }
     assert (e : x - x = 0).
-    { apply path_forall; intro q. change (x q + - x q = 0). ring_paths. }
+    { apply path_forall; intro q. change (x q + - x q = 0). cring_paths. }
     apply tr. exists (x, r). unfold ball_set.
     destruct (LEM (merely (BallData a (x, r))) _) as [_ | np].
     - change (dot (x - x) (x - x) < r / 4). rewrite e, dot_zero_l. linarith.
@@ -360,14 +360,14 @@ Section StokesReading.
     - intros z v wz az. rewrite (eF z v wz az). reflexivity.
     - intros x v _ hx.
       change (h x * ball_plateau c (r / 4) (r / 2) x * a x v = 0).
-      rewrite (ball_plateau_zero c (r / 4) (r / 2) x (Rlt_le_incl _ _ hx)). ring_paths.
+      rewrite (ball_plateau_zero c (r / 4) (r / 2) x (Rlt_le_incl _ _ hx)). cring_paths.
   Qed.
 
   Local Lemma ball_g_one_minus (a : form n.+1 n) (d : vec * R)
     : IsSmoothOn full (fun z => 1 - ball_g a d z).
   Proof.
     refine (issmoothon_ext _ (fun z => 1 + (- 1) * ball_g a d z) _ (fun z _ => _) _).
-    - ring_paths.
+    - cring_paths.
     - exact (issmoothon_plus _ isopenvec_full _ _ (issmoothon_const _ isopenvec_full 1)
                (issmoothon_mult _ isopenvec_full _ _ (issmoothon_const _ isopenvec_full (- 1))
                   (ball_g_smooth a d))).
@@ -391,15 +391,15 @@ Section StokesReading.
       pose proof (issmoothhalfreading_scale A f sf a ha) as hb1.
       pose proof (issmoothhalfreading_scale A g sg a ha) as hb2.
       refine (stokes_reading_plus C cC sC _ _ _ hb1 hb2 hm _ _ _ (mf hb1) (mg hb2)).
-      - intros x v ax nc. rewrite (hz x v ax nc). ring_paths.
-      - intros x v ax nc. rewrite (hz x v ax nc). ring_paths.
-      - intros y v _. change ((f y + g y) * a y v = f y * a y v + g y * a y v). ring_paths.
+      - intros x v ax nc. rewrite (hz x v ax nc). cring_paths.
+      - intros x v ax nc. rewrite (hz x v ax nc). cring_paths.
+      - intros y v _. change ((f y + g y) * a y v = f y * a y v + g y * a y v). cring_paths.
     Qed.
 
     Local Lemma multiple_zero : Multiple (fun _ => 0).
     Proof.
       intro hm. refine (stokes_reading_zero _ hm _).
-      intros x v _. change (0 * a x v = 0). ring_paths.
+      intros x v _. change (0 * a x v = 0). cring_paths.
     Qed.
 
     Local Lemma multiple_factor (d : vec * R) (h : vec -> R) (hh : IsSmoothOn full h)
@@ -414,10 +414,10 @@ Section StokesReading.
         assert (st : StokesReading _ hm').
         { exact (@Trunc_rec (-1) _ _ _ (fun q => stokes_reading_factor a ha d q h hh hm') p). }
         refine (stokes_reading_ext C cC sC _ _ hm hm' _ _ st).
-        + intros x v ax nc. rewrite (hz x v ax nc). ring_paths.
+        + intros x v ax nc. rewrite (hz x v ax nc). cring_paths.
         + intros y v _. rewrite (ball_g_has a d p). reflexivity.
       - refine (stokes_reading_zero _ hm _). intros x v _.
-        rewrite (ball_g_hasnot a d np). ring_paths.
+        rewrite (ball_g_hasnot a d np). cring_paths.
     Qed.
 
     (** [a] is the multiple by [f] where [f] is [1] on [C]. *)
@@ -426,10 +426,10 @@ Section StokesReading.
     Proof.
       pose proof (issmoothhalfreading_scale A f sf a ha) as hm.
       refine (stokes_reading_ext C cC sC a _ ha hm _ _ (mf hm)).
-      - intros x v ax nc. rewrite (hz x v ax nc). ring_paths.
+      - intros x v ax nc. rewrite (hz x v ax nc). cring_paths.
       - intros y v ay. destruct (LEM (C y) _) as [ky | ny].
-        + rewrite (h1 y ky). ring_paths.
-        + rewrite (hz y v ay ny). ring_paths.
+        + rewrite (h1 y ky). cring_paths.
+        + rewrite (hz y v ay ny). cring_paths.
     Qed.
 
   End Multiples.

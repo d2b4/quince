@@ -34,8 +34,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import List FinSets FinNat Operations Notations Projective.
-From Quince.Reals Require Import Axioms Derived Ring Inequalities Dist Pow.
+From Quince.Hierarchy Require Import List FinSets FinNat Operations Notations Projective CRingTactic.
+From Quince.Reals Require Import Axioms Derived Inequalities Dist Pow.
 From Quince.Combinatorics Require Import ListSum.
 From Quince.Algebra Require Import FreeModule Matrix.
 From Quince.Analysis Require Import OpenVec PartialIncrement.
@@ -136,7 +136,7 @@ Section Cube.
                   (fun _ => 0) (fun _ => 1) (fun _ => Rlt_le_incl _ _ Rlt_0_1)) as I0.
     pose proof (integrable_opp _ _ (IsIntegrable0 := I0)).
     rewrite <- (integral_opp (lebesgue_vec k)), <- (integral_plus (lebesgue_vec k) _ _).
-    apply ap, path_forall. intro t. ring_paths.
+    apply ap, path_forall. intro t. cring_paths.
   Qed.
 
   (** Sjamaar's Theorem 5.11 for one cube [c] of class [C²] on all of

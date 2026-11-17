@@ -22,8 +22,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import List FinSets FinNat Operations Notations Projective.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Dist Pow.
+From Quince.Hierarchy Require Import List FinSets FinNat Operations Notations Projective CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Dist Pow.
 From Quince.Combinatorics Require Import ListSum FiniteSumRing.
 From Quince.Algebra Require Import Module FreeModule.
 From Quince.Analysis Require Import Derivatives OpenVec
@@ -122,7 +122,7 @@ Section Box.
                     (fun x => sum_fin k.+1 (fun i => pow (- 1) (fin_to_nat i)
                        * (rind (vec_box a b) x * P (i :: nil) x (v i))))).
     { apply ap, path_forall. intro x. rewrite (ext_deriv_basis _ _ hD x tt).
-      rewrite sum_fin_mult_l. apply sum_fin_ext. intro i. unfold v. ring_paths. }
+      rewrite sum_fin_mult_l. apply sum_fin_ext. intro i. unfold v. cring_paths. }
     rewrite (integral_sum_fin _ k.+1 _ (fun i => integrable_box_scal k.+1 a b hab _ _)).
     apply sum_fin_ext. intro i.
     pose proof (measurable_vec_continuous k.+1 (fun y => P (i :: nil) y (v i))).

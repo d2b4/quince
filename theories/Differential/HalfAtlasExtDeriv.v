@@ -18,8 +18,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import List FinSets Notations Subsets.
-From Quince.Reals Require Import Axioms Ring.
+From Quince.Hierarchy Require Import List FinSets Notations Subsets CRingTactic.
+From Quince.Reals Require Import Axioms.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import FreeModule Matrix MatrixRing.
 From Quince.Tensor Require Import IteratedPartialsOpen.
@@ -137,7 +137,7 @@ Section HalfD.
         - change (W1 (G y)). rewrite Gy. exact w1.
         - change (dot (y - y) (y - y) < r).
           assert (e : y - y = 0).
-          { apply path_forall; intro q. change (y q + - y q = 0). ring_paths. }
+          { apply path_forall; intro q. change (y q + - y q = 0). cring_paths. }
           rewrite e, dot_zero_l. exact pr. }
       assert (sU : IsSmoothMapOn U G).
       { intro l. exact (issmoothon_subset W0 U (fun z uz => fst (fst uz)) _ (sG l)). }
@@ -154,7 +154,7 @@ Section HalfD.
         intros z u uz vz.
         assert (dz : dom i j z).
         { assert (e : y + (z - y) = z).
-          { apply path_forall; intro q. change (y q + (z q + - y q) = z q). ring_paths. }
+          { apply path_forall; intro q. change (y q + (z q + - y q) = z q). cring_paths. }
           exact (transport (fun x => dom i j x) e
                    (hr (z - y) (snd uz)
                       (transport (fun x => halfspace n x) e^ (fst (oV i) z vz)))). }

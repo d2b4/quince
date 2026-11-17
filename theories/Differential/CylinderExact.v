@@ -19,8 +19,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import List FinSets Operations Notations.
-From Quince.Reals Require Import Axioms Ring Pow.
+From Quince.Hierarchy Require Import List FinSets Operations Notations CRingTactic.
+From Quince.Reals Require Import Axioms Pow.
 From Quince.Numbers Require Import Linarith.
 From Quince.Combinatorics Require Import ListSum.
 From Quince.Algebra Require Import Module FreeModule MatrixRing.
@@ -51,20 +51,20 @@ Section Segment.
                   (inr tt)) as r.
     assert (key : forall s, cyl_point x s = q + scalar (s - t) (fbasis n.+1 (inr tt))).
     { intro s. rewrite fbasis_cyl_last. apply path_forall; intros [l | []].
-      - change (x l = x l + (s - t) * 0). ring_paths.
-      - change (s = t + (s - t) * 1). ring_paths. }
+      - change (x l = x l + (s - t) * 0). cring_paths.
+      - change (s = t + (s - t) * 1). cring_paths. }
     assert (hf : derivable_pt_lim (fun s => s - t) t 1).
     { pose proof (derivable_pt_lim_minus _ _ t _ _ (derivable_pt_lim_id t)
                     (derivable_pt_lim_const t t)) as e.
-      refine (transport (derivable_pt_lim _ t) _ e). ring_paths. }
+      refine (transport (derivable_pt_lim _ t) _ e). cring_paths. }
     assert (hg : derivable_pt_lim (fun s => eta (q + scalar s (fbasis n.+1 (inr tt))) u) (t - t)
                    (D (inr tt) q u)).
-    { refine (transport (fun z => derivable_pt_lim _ z _) _ r). ring_paths. }
+    { refine (transport (fun z => derivable_pt_lim _ z _) _ r). cring_paths. }
     pose proof (derivable_pt_lim_comp _ _ t _ _ hf hg) as e.
     refine (transport (fun F => derivable_pt_lim F t _) (path_forall _ _ (fun s => _))
               (transport (derivable_pt_lim _ t) _ e)).
     - cbn beta. rewrite <- key. reflexivity.
-    - change (D (inr tt) q u * 1 = D (inr tt) q u). ring_paths.
+    - change (D (inr tt) q u * 1 = D (inr tt) q u). cring_paths.
   Qed.
 
   Lemma cyl_last_integrable (x : fvec (R := R) n) (ux : U x) (u : Fin k -> fvec (R := R) n.+1)
@@ -126,8 +126,8 @@ Section Exact.
     set (S := P [inr tt] z v') in *.
     set (T := sum_fin k.+1 _) in *.
     refine (_ @ ap (fun a => a + T) e0 @ _).
-    - change (S = (S + - T) + T). ring_paths.
-    - change (0 + T = T). ring_paths.
+    - change (S = (S + - T) + T). cring_paths.
+    - change (0 + T = T). cring_paths.
   Qed.
 
   (** [d (κ η) = ins₁* η - ins₀* η] for a closed [η], whichever [κ η] and whichever

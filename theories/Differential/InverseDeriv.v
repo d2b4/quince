@@ -32,8 +32,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Truncations.Core.
-From Quince.Hierarchy Require Import Operations Notations Group.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs MinMax.
+From Quince.Hierarchy Require Import Operations Notations Group CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities Abs MinMax.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import Module ModuleHom.
 From Quince.Functional Require Import Normed NormedInstances BoundedLinear
@@ -66,16 +66,16 @@ Section InverseDeriv.
     pose proof (inverse_bound nE nF A B hBA KB hK0 hK C B' hC c hc w) as ib. fold u in ib.
     pose proof (normed_nonneg (abs := Rabs) u) as nu.
     pose proof (normed_nonneg (abs := Rabs) w) as nw.
-    assert (half : 1 / 2 + 1 / 2 = 1) by (field_paths; exact (Rlt_Req_neq' _ Rlt_0_2)).
+    assert (half : 1 / 2 + 1 / 2 = 1) by (cfield_paths; repeat split; positivity).
     assert (ub : nE u ≤ 2 * KB * nF w).
-    { assert (E1 : (1 - c * KB) * nE u = nE u - c * KB * nE u) by ring_paths.
+    { assert (E1 : (1 - c * KB) * nE u = nE u - c * KB * nE u) by cring_paths.
       pose proof (Rmult_le_compat_r _ _ _ nu (Rlt_le_incl _ _ hcK)) as m.
       assert (E2 : 2 * (1 / 2 * nE u) = nE u)
-        by (field_paths; exact (Rlt_Req_neq' _ Rlt_0_2)).
+        by (cfield_paths; repeat split; positivity).
       rewrite E1 in ib. linarith. }
     pose proof (Rmult_le_compat_l _ _ _ (Rmult_le_pos _ _ hK0 hc0) ub) as m.
-    assert (E1 : KB * (c * nE u) = KB * c * nE u) by ring_paths.
-    assert (E2 : KB * c * (2 * KB * nF w) = 2 * KB * KB * c * nF w) by ring_paths.
+    assert (E1 : KB * (c * nE u) = KB * c * nE u) by cring_paths.
+    assert (E2 : KB * c * (2 * KB * nF w) = 2 * KB * KB * c * nF w) by cring_paths.
     rewrite E1 in b. rewrite E2 in m. linarith.
   Qed.
 
@@ -101,15 +101,15 @@ Section InverseDeriv.
     { pose proof (Rmult_lt_compat_r _ _ _ pP c1) as m.
       assert (pK1 : 0 < KB + 1) by linarith.
       assert (E1 : 1 / (2 * (KB + 1)) * (2 * (KB + 1)) = 1)
-        by (field_paths; split; [exact (Rlt_Req_neq' _ pK1) | exact (Rlt_Req_neq' _ Rlt_0_2)]).
-      assert (E2 : 1 / 2 + 1 / 2 = 1) by (field_paths; exact (Rlt_Req_neq' _ Rlt_0_2)).
-      assert (E3 : c * (2 * (KB + 1)) = 2 * (c * KB) + 2 * c) by ring_paths.
-      assert (E4 : 2 * (1 / 2) = 1) by (field_paths; exact (Rlt_Req_neq' _ Rlt_0_2)).
+        by (cfield_paths; repeat split; positivity).
+      assert (E2 : 1 / 2 + 1 / 2 = 1) by (cfield_paths; repeat split; positivity).
+      assert (E3 : c * (2 * (KB + 1)) = 2 * (c * KB) + 2 * c) by cring_paths.
+      assert (E4 : 2 * (1 / 2) = 1) by (cfield_paths; repeat split; positivity).
       rewrite E1, E3 in m. linarith. }
     assert (hQ : Q * c ≤ eps).
     { pose proof (Rmult_lt_compat_r _ _ _ pQ c2) as m.
-      assert (E1 : eps / (Q + 1) * (Q + 1) = eps) by (field_paths; exact (Rlt_Req_neq' _ pQ)).
-      assert (E2 : c * (Q + 1) = Q * c + c) by ring_paths.
+      assert (E1 : eps / (Q + 1) * (Q + 1) = eps) by (cfield_paths; repeat split; positivity).
+      assert (E2 : c * (Q + 1) = Q * c + c) by cring_paths.
       rewrite E1, E2 in m. linarith. }
     (* the identity *)
     pose proof (fst (fst hC)) as iC.
@@ -131,10 +131,10 @@ Section InverseDeriv.
     pose proof (Rmult_le_compat_l _ _ _ (Rmult_le_pos _ _ hK0 hc0) ic) as m.
     pose proof (normed_nonneg (abs := Rabs) w) as nw.
     pose proof (Rmult_le_compat_r _ _ _ (Rmult_le_pos _ _ hc0 nw) hQ) as m2.
-    assert (E1 : KB * (c * nE (B' w - B w)) = KB * c * nE (B' w - B w)) by ring_paths.
+    assert (E1 : KB * (c * nE (B' w - B w)) = KB * c * nE (B' w - B w)) by cring_paths.
     assert (E2 : KB * c * (2 * KB * KB * c * nF w) = Q * c * (c * nF w))
-      by (unfold Q; ring_paths).
-    assert (E3 : eps * (c * nF w) = eps * c * nF w) by ring_paths.
+      by (unfold Q; cring_paths).
+    assert (E3 : eps * (c * nF w) = eps * c * nF w) by cring_paths.
     rewrite E1 in b. rewrite E2 in m. rewrite E3 in m2. linarith.
   Qed.
 

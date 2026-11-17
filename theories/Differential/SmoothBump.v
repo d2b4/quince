@@ -23,8 +23,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import FinSets Operations Notations Orders.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
+From Quince.Hierarchy Require Import FinSets Operations Notations Orders CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import FreeModule.
 From Quince.LinearAlgebra Require Import DotProduct.
@@ -106,7 +106,7 @@ Section Bump.
     refine (issmoothon_ext _ _ _ (fun y _ => _)
               (issmoothon_mult _ isopenvec_full _ _
                  (issmoothon_const _ isopenvec_full (- 1)) (issmoothon_dot_sub c))).
-    cbn beta. ring_paths.
+    cbn beta. cring_paths.
   Qed.
 
 End Bump.

@@ -35,8 +35,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Notations OrderedRing OrderedField.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
+From Quince.Hierarchy Require Import Notations OrderedRing OrderedField CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import FreeModule ModuleHom.
 From Quince.LinearAlgebra Require Import DotProduct.
@@ -89,7 +89,7 @@ Section DifferentiableDependence.
     { pose proof (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ (exp_pos (of_nat n * L * (b - a))))
                     (Rlt_le_incl _ _ hh)) as k.
       assert (z : r * exp (- (of_nat n * L * (b - a))) * E = r * (E * exp (- (of_nat n * L * (b - a)))))
-        by ring_paths.
+        by cring_paths.
       rewrite z, eo in k. linarith. }
     pose proof (dep_remainder_le a b hab f cf L L0 hL A hA cA K K0 hK phi hphi x0 Psi hPsi
                   _ r (Rlt_le_incl _ _ pe') hr h hh' t t1 t2) as k.
@@ -107,11 +107,11 @@ Section DifferentiableDependence.
     assert (z1 : of_nat n * (eps / (Q + 1) * (nV h * E)) * (b - a)
                    * exp (of_nat n * K * (t - a))
                  = B * (of_nat n * (b - a) * E) * exp (of_nat n * K * (t - a)))
-      by (unfold B; ring_paths).
+      by (unfold B; cring_paths).
     assert (z2 : B * (of_nat n * (b - a) * E) * E2 = eps / (Q + 1) * Q * nV h)
-      by (unfold B, Q; ring_paths).
+      by (unfold B, Q; cring_paths).
     assert (z3 : eps / (Q + 1) * Q = eps - eps / (Q + 1)).
-    { field_paths. exact (Rlt_Req_neq' _ (ltac:(linarith) : 0 < Q + 1)). }
+    { cfield_paths. repeat split; positivity. }
     rewrite z1 in k. rewrite z2, z3 in k'.
     pose proof (Rmult_le_compat_r _ _ _ (inner_norm_nonneg dot h)
                   (ltac:(linarith) : eps - eps / (Q + 1) ≤ eps)) as k''.
@@ -143,7 +143,7 @@ Example differentiable_dependence_zero `{Funext} `{ExcludedMiddle} {n : nat} (t 
   : HasDerivativeAt (fun y : fvec (R := R) n => y) 0 (fun h => h).
 Proof.
   assert (m0 : (0 : fvec (R := R) n) - 0 = 0).
-  { apply path_forall. intro i. change (0 + - 0 = 0 :> R). ring_paths. }
+  { apply path_forall. intro i. change (0 + - 0 = 0 :> R). cring_paths. }
   pose proof (inner_norm_zero (V := fvec (R := R) n) dot) as n0.
   refine (differentiable_dependence 0 1 (Rlt_le_incl _ _ Rlt_0_1) (fun _ _ => 0)
             iscontinuousfield_zero 0 (Rle_refl 0) _ (fun _ _ => 0) (fun _ => ismodulehom_zero_map)
@@ -151,9 +151,9 @@ Proof.
             (fun y => variational_zero_const 0 1 y) 0 (fun v _ => v)
             (fun v => variational_zero_const 0 1 v) _ t t1 t2).
   - intros s y w _ _. rewrite m0, n0.
-    assert (q : 0 * inner_norm dot (y - w) = 0) by ring_paths. rewrite q. exact (Rle_refl 0).
+    assert (q : 0 * inner_norm dot (y - w) = 0) by cring_paths. rewrite q. exact (Rle_refl 0).
   - intros s v _ _. rewrite n0.
-    assert (q : 0 * inner_norm dot v = 0) by ring_paths. rewrite q. exact (Rle_refl 0).
+    assert (q : 0 * inner_norm dot v = 0) by cring_paths. rewrite q. exact (Rle_refl 0).
   - intros e pe. refine (tr (1; (Rlt_0_1, fun s u _ _ _ => _))). rewrite !m0, n0.
     exact (Rmult_le_pos _ _ (Rlt_le_incl _ _ pe) (inner_norm_nonneg dot _)).
 Qed.

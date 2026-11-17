@@ -31,8 +31,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Truncations.Core.
-From Quince.Hierarchy Require Import Operations Notations Monoid Group.
-From Quince.Reals Require Import Axioms Derived Ring Inequalities MinMax Abs.
+From Quince.Hierarchy Require Import Operations Notations Monoid Group CRingTactic.
+From Quince.Reals Require Import Axioms Derived Inequalities MinMax Abs.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import Module.
 From Quince.Functional Require Import Normed NormedInstances BoundedLinear.
@@ -99,7 +99,7 @@ Section MeanValueIneq.
     pose proof (Rmult_le_compat_l _ _ _ t0 (Rmax_r (nE a) (nE b))) as p2.
     assert (m : Rmax (nE a) (nE b) < r) by (apply Rmax_lub_lt; assumption).
     assert (k : (1 - t) * Rmax (nE a) (nE b) + t * Rmax (nE a) (nE b) = Rmax (nE a) (nE b))
-      by ring_paths.
+      by cring_paths.
     linarith.
   Qed.
 

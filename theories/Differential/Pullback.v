@@ -27,8 +27,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
-From Quince.Hierarchy Require Import List FinSets Operations Notations Update.
-From Quince.Reals Require Import Axioms Ring.
+From Quince.Hierarchy Require Import List FinSets Operations Notations Update CRingTactic.
+From Quince.Reals Require Import Axioms.
 From Quince.Combinatorics Require Import ListSum.
 From Quince.Algebra Require Import Module ModuleHom FreeModule Matrix MatrixRing.
 From Quince.Analysis Require Import OpenVec PartialIncrement.
@@ -129,7 +129,7 @@ Section Forms.
   Proof.
     apply path_forall. intro x. apply path_forall. intro v.
     refine (_ @ (ext_deriv_zero_form _ x v)^).
-    unfold pullback, dx, matrix_apply. apply sum_fin_ext. intro j. ring_paths.
+    unfold pullback, dx, matrix_apply. apply sum_fin_ext. intro j. cring_paths.
   Qed.
 
   (** When [J]'s rows are [φ]'s partials on [U], [φ* (dyᵢ) = dφᵢ] on [U],

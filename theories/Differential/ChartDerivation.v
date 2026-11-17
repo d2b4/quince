@@ -23,8 +23,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import List FinSets Operations Notations.
-From Quince.Reals Require Import Axioms Ring.
+From Quince.Hierarchy Require Import List FinSets Operations Notations CRingTactic.
+From Quince.Reals Require Import Axioms.
 From Quince.Algebra Require Import FreeModule.
 From Quince.Topology Require Import Space.
 From Quince.Analysis Require Import Derivatives PartialIncrement OpenVec.
@@ -96,7 +96,7 @@ Section ChartDerivation.
       pose proof (rpartial_mult _ _ _ j _ _ (chart_partial_spec f i (phi i p) v j)
                     (chart_partial_spec g i (phi i p) v j)) as h.
       cbn beta in h. rewrite (chart_left (IsChart := atlas_chart i) p u) in h.
-      refine (transport (rpartial _ _ j) _ h). ring_paths.
+      refine (transport (rpartial _ _ j) _ h). cring_paths.
   Defined. (* computes: the Example chart_derivation_at *)
 
   Example chart_derivation_at (i : I) (p : M) (u : Uc i p) (j : Fin n)

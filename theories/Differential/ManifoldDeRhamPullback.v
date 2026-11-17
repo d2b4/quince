@@ -22,8 +22,8 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core
   Colimits.Quotient.
-From Quince.Hierarchy Require Import FinSets Operations Notations.
-From Quince.Reals Require Import Axioms Ring.
+From Quince.Hierarchy Require Import FinSets Operations Notations CRingTactic.
+From Quince.Reals Require Import Axioms.
 From Quince.Algebra Require Import FreeModule.
 From Quince.Topology Require Import Space FilterLimit.
 From Quince.Differential Require Import Chart Atlas SmoothMap Tangent ManifoldForm
@@ -99,7 +99,7 @@ Section PullbackMap.
     : mderham_pullback 0 (class_of _ (mclosed_const Uc' phi' psi' Vc' c))
       = class_of _ (mclosed_const Uc phi psi Vc c).
   Proof.
-    refine (qglue _). intros p v. change (c - c = 0). ring_paths.
+    refine (qglue _). intros p v. change (c - c = 0). cring_paths.
   Qed.
 
 End PullbackMap.
@@ -128,7 +128,7 @@ Section Functor.
     refine (ismexact_ext Uc phi psi Vc _ _ (fun p v => _) (ismexact_zero Uc phi psi Vc)).
     unfold mform_sub.
     change (0 = mform_pullback Uc phi psi Vc Uc phi psi Vc idmap hid a.1 p v - a.1 p v).
-    rewrite (mform_pullback_idmap Uc phi psi Vc hid a.1 p v). ring_paths.
+    rewrite (mform_pullback_idmap Uc phi psi Vc hid a.1 p v). cring_paths.
   Qed.
 
   (** Contravariant: [(G ∘ F)* = F* ∘ G*]. *)
@@ -147,7 +147,7 @@ Section Functor.
                     (mform_pullback Uc' phi' psi' Vc' Uc'' phi'' psi'' Vc'' G hG a.1) p v).
     rewrite (mform_pullback_compose Uc phi psi Vc Uc' phi' psi' Vc' Uc'' phi'' psi'' Vc'' F G
                hF hG hGF a.1 p v).
-    ring_paths.
+    cring_paths.
   Qed.
 
 End Functor.

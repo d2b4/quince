@@ -34,8 +34,8 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Fin Operations Notations Orders OrderedRing OrderedField
-  Subsets HPropLattice Projective.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Pow Archimedean.
+  Subsets HPropLattice Projective CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Pow Archimedean.
 From Quince.Numbers Require Import Linarith.
 From Quince.Reals Require Import Positivity.
 From Quince.Algebra Require Import ModuleHom FreeModule Matrix MatrixRing.
@@ -91,13 +91,13 @@ Section Grid.
     assert (t0 : 0 ≤ t) by (apply Rmult_le_pos; [pose proof (hy i); linarith | exact (Rlt_le_incl _ _ (INR_S_pos m))]).
     pose proof (floor_nat_le t t0) as l. pose proof (floor_nat_lt t) as u.
     assert (tw : t * w = y i + INR m)
-      by (unfold t, w; refine (_ @ ap (fun s => (y i + INR m) * s) sw @ _); ring_paths).
+      by (unfold t, w; refine (_ @ ap (fun s => (y i + INR m) * s) sw @ _); cring_paths).
     pose proof (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ pw) l) as l'.
     pose proof (Rmult_lt_compat_r _ _ _ pw u) as u'.
     rewrite tw in l', u'. unfold grid_hi, grid_lo. change (floor_nat t) with (cell_index m y i).
     fold w. split.
     - linarith.
-    - assert (e : (INR (cell_index m y i) + 1) * w = INR (cell_index m y i) * w + w) by ring_paths.
+    - assert (e : (INR (cell_index m y i) + 1) * w = INR (cell_index m y i) * w + w) by cring_paths.
       rewrite e in u'. linarith.
   Qed.
 
@@ -112,11 +112,11 @@ Section Grid.
     pose proof (INR_S_pos m) as ps.
     assert (kt : INR (k i) ≤ t).
     { assert (e : INR (k i) = INR (k i) * w * INR (S m))
-        by (refine (_ @ ap (fun s => INR (k i) * s) sw^ @ _); ring_paths).
+        by (refine (_ @ ap (fun s => INR (k i) * s) sw^ @ _); cring_paths).
       rewrite e. unfold t. apply Rmult_le_compat_r; [exact (Rlt_le_incl _ _ ps) | linarith]. }
     assert (tk : t < INR (k i) + 1).
     { assert (e : INR (k i) + 1 = (INR (k i) * w + w) * INR (S m))
-        by (refine (_ @ ap (fun s => INR (k i) * s + s) sw^ @ _); ring_paths).
+        by (refine (_ @ ap (fun s => INR (k i) * s + s) sw^ @ _); cring_paths).
       rewrite e. unfold t. apply Rmult_lt_compat_r; [exact ps | linarith]. }
     apply leq_antisym.
     - exact (floor_nat_least t (k i) tk).
@@ -222,8 +222,8 @@ Section Diffeo.
     assert (p1 : 0 < 1 + eps) by (pose proof Rlt_0_1; linarith).
     apply (Rmult_le_reg_r _ _ _ p1).
     refine (Rle_rewrite_l _ (Rle_rewrite_r _ q)).
-    - field_paths. exact (Rlt_Req_neq' _ p1).
-    - ring_paths.
+    - cfield_paths. repeat split; positivity.
+    - cring_paths.
   Qed.
 
   (** Lebl's estimate on a good cell [P]:
@@ -256,7 +256,7 @@ Section Diffeo.
                (Rmult_le_pos _ _ (pow_le _ n hp) (Rlt_le_incl _ _ p1))).
     assert (e : Rabs (det (Dg c)) * pow (1 + eta * of_nat n) n
                 = pow (1 + eta * of_nat n) n * (1 + eps) * (Rabs (det (Dg c)) / (1 + eps)))
-      by (field_paths; exact (Rlt_Req_neq' _ p1)).
+      by (cfield_paths; repeat split; positivity).
     rewrite e. reflexivity.
   Qed.
 

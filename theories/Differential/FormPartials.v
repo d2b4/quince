@@ -22,7 +22,7 @@
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
 From Quince.Hierarchy Require Import List FinSets Operations Notations Orders Monoid Ring
   Update.
-From Quince.Reals Require Import Axioms Ring.
+From Quince.Reals Require Import Axioms.
 From Quince.Combinatorics Require Import ListSum FiniteTypes FiniteSum.
 From Quince.Algebra Require Import Module FreeModule.
 From Quince.Analysis Require Import Derivatives FrechetDerivative OpenVec PartialIncrement

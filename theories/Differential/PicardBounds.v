@@ -31,8 +31,8 @@
 
 From HoTT Require Import Basics ExcludedMiddle.
 From Quince.Hierarchy Require Import FinSets Operations Notations Monoid Group
-  OrderedRing OrderedField.
-From Quince.Reals Require Import Axioms Derived Ring Inequalities Abs Dist.
+  OrderedRing OrderedField CRingTactic.
+From Quince.Reals Require Import Axioms Derived Inequalities Abs Dist.
 From Quince.Numbers Require Import Linarith.
 From Quince.Combinatorics Require Import FiniteSumRing.
 From Quince.Algebra Require Import Module FreeModule.
@@ -101,7 +101,7 @@ Section PicardBounds.
     destruct t as [t [t1 t2]].
     assert (e : K x (t; (t1, t2)) - x0 = P x t - P x a).
     { rewrite (picard_int_a a b hab f cf x). change (x0 + P x t - x0 = P x t - 0).
-      apply path_forall. intro i. change (x0 i + P x t i + - x0 i = P x t i + - 0). ring_paths. }
+      apply path_forall. intro i. change (x0 i + P x t i + - x0 i = P x t i + - 0). cring_paths. }
     rewrite e.
     refine (Rle_trans _ _ _ (picard_int_norm_le a b hab f cf x M
               (fun s h1 h2 => hM s _ h1 h2 (hx _)) a t (Rle_refl a) hab t1 t2) _).
@@ -156,7 +156,7 @@ Section PicardBounds.
     refine (Rle_trans _ _ _ (picard_lipschitz x y hx hy t) _).
     destruct t as [t [t1 t2]]. cbn.
     assert (q : forall N S : R, N * (L * S * (b - a)) = N * (L * (b - a)) * S)
-      by (intros; ring_paths).
+      by (intros; cring_paths).
     rewrite <- q.
     refine (Rmult_le_compat_l _ _ _ (of_nat_nonneg n)
               (Rmult_le_compat_l _ _ _ (Rmult_le_pos _ _ L0 S0) _)).

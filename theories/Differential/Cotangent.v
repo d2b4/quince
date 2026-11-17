@@ -25,8 +25,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Universes.TruncType.
-From Quince.Hierarchy Require Import FinSets Operations Notations Monoid.
-From Quince.Reals Require Import Axioms Ring.
+From Quince.Hierarchy Require Import FinSets Operations Notations Monoid CRingTactic.
+From Quince.Reals Require Import Axioms.
 From Quince.Combinatorics Require Import ListSum.
 From Quince.Algebra Require Import Module ModuleHom FreeModule.
 From Quince.LinearAlgebra Require Import DotProduct.
@@ -64,22 +64,22 @@ Section Cotangent.
   Definition cotangent_zero : cotangent_space.
   Proof.
     exists (fun _ => 0). split.
-    - intros X Y. ring_paths.
-    - intros c X. ring_paths.
+    - intros X Y. cring_paths.
+    - intros c X. cring_paths.
   Defined. (* computes: the Example cotangent_zero_at *)
 
   Definition cotangent_plus (v w : cotangent_space) : cotangent_space.
   Proof.
     exists (fun X => v.1 X + w.1 X). split.
-    - intros X Y. rewrite (fst v.2), (fst w.2). ring_paths.
-    - intros c X. rewrite (snd v.2), (snd w.2). ring_paths.
+    - intros X Y. rewrite (fst v.2), (fst w.2). cring_paths.
+    - intros c X. rewrite (snd v.2), (snd w.2). cring_paths.
   Defined. (* computes: the Example cotangent_plus_at *)
 
   Definition cotangent_scale (c : R) (w : cotangent_space) : cotangent_space.
   Proof.
     exists (fun X => c * w.1 X). split.
-    - intros X Y. rewrite (fst w.2). ring_paths.
-    - intros d X. rewrite (snd w.2). ring_paths.
+    - intros X Y. rewrite (fst w.2). cring_paths.
+    - intros d X. rewrite (snd w.2). cring_paths.
   Defined. (* computes: the Example cotangent_scale_at *)
 
   Definition cotangent_neg (w : cotangent_space) : cotangent_space := cotangent_scale (- 1) w.
@@ -112,7 +112,7 @@ Section Cotangent.
       (Build_IsAbGroup _ _ _ _ (Build_IsGroup _ _ _ _
          (Build_IsMonoid _ _ _ (Build_IsSemiGroup _ _ _ _) _ _) _ _) _) _ _ _ _).
     1: exact _.
-    all: intros; apply path_cotangent_space; intro X; cbn; ring_paths.
+    all: intros; apply path_cotangent_space; intro X; cbn; cring_paths.
   Qed.
 
   (** A covector takes a finite combination to the same combination of
@@ -124,8 +124,8 @@ Section Cotangent.
     induction m as [| m IH].
     - assert (e : tangent_combination psi Vc p 0 v D = tangent_scale psi Vc p 0 (tangent_zero psi Vc p)).
       { apply path_tangent_space; intro f.
-        change (sum_fin 0 (fun j => v j * (D j).1 f) = 0 * 0 :> R). cbn. ring_paths. }
-      rewrite e, (snd w.2). change (0 * w.1 (tangent_zero psi Vc p) = 0 :> R). ring_paths.
+        change (sum_fin 0 (fun j => v j * (D j).1 f) = 0 * 0 :> R). cbn. cring_paths. }
+      rewrite e, (snd w.2). change (0 * w.1 (tangent_zero psi Vc p) = 0 :> R). cring_paths.
     - assert (e : tangent_combination psi Vc p m.+1 v D
                   = tangent_plus psi Vc p
                       (tangent_combination psi Vc p m (fun j => v (inl j)) (fun j => D (inl j)))

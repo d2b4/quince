@@ -23,8 +23,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import FinSets Operations Notations Update Subsets.
-From Quince.Reals Require Import Axioms Ring.
+From Quince.Hierarchy Require Import FinSets Operations Notations Update Subsets CRingTactic.
+From Quince.Reals Require Import Axioms.
 From Quince.Algebra Require Import Module FreeModule MatrixRing.
 From Quince.Analysis Require Import OpenVec OpenSubsets.
 From Quince.Topology Require Import Space Compact.
@@ -43,11 +43,11 @@ Proof.
   intros y uy. destruct (hw y uy) as [hm ha]. split.
   - constructor.
     + intros v i a b.
-      refine (ap (mult (c y)) (multilinear_plus (f := w y) v i a b) @ _). ring_paths.
+      refine (ap (mult (c y)) (multilinear_plus (f := w y) v i a b) @ _). cring_paths.
     + intros v i t a.
       refine (ap (mult (c y)) (multilinear_scalar (f := w y) v i t a) @ _).
-      change (c y * (t * w y (update v i a)) = t * (c y * w y (update v i a))). ring_paths.
-  - intros v a b q e. cbn beta. rewrite (alternating_eq (w y) v a b q e). ring_paths.
+      change (c y * (t * w y (update v i a)) = t * (c y * w y (update v i a))). cring_paths.
+  - intros v a b q e. cbn beta. rewrite (alternating_eq (w y) v a b q e). cring_paths.
 Qed.
 
 Lemma isformon_sum `{Funext} {n k : nat} (U : fvec (R := R) n -> HProp) (a b : form n k)
@@ -57,15 +57,15 @@ Proof.
   - constructor.
     + intros v i s t.
       refine (ap011 plus (multilinear_plus (f := a y) v i s t)
-                (multilinear_plus (f := b y) v i s t) @ _). ring_paths.
+                (multilinear_plus (f := b y) v i s t) @ _). cring_paths.
     + intros v i c s.
       refine (ap011 plus (multilinear_scalar (f := a y) v i c s)
                 (multilinear_scalar (f := b y) v i c s) @ _).
       change (c * a y (update v i s) + c * b y (update v i s)
               = c * (a y (update v i s) + b y (update v i s))).
-      ring_paths.
+      cring_paths.
   - intros v s t q e. cbn beta.
-    rewrite (alternating_eq (a y) v s t q e), (alternating_eq (b y) v s t q e). ring_paths.
+    rewrite (alternating_eq (a y) v s t q e), (alternating_eq (b y) v s t q e). cring_paths.
 Qed.
 
 Section HalfForm.
@@ -91,7 +91,7 @@ Section HalfForm.
   Example ishalfform_zero {k : nat} : IsHalfForm (k := k) (fun _ _ _ => 0).
   Proof.
     refine (fun i y _ => _, fun _ _ _ _ _ _ _ => idpath). split.
-    - constructor; intros; cbn beta; [ring_paths | change (0 = r * 0 :> R); ring_paths].
+    - constructor; intros; cbn beta; [cring_paths | change (0 = r * 0 :> R); cring_paths].
     - intros v a b q e. reflexivity.
   Qed.
 
@@ -128,7 +128,7 @@ Section HalfForm.
     intros i y _. refine (tr ((fun _ => Build_HProp Unit); ((fun _ _ => 0); ((isopenvec_full, tt), _)))).
     refine ((fun _ _ => _, fun v => issmoothon_const _ isopenvec_full 0), fun _ _ _ _ => idpath).
     split.
-    - constructor; intros; cbn beta; [ring_paths | change (0 = r * 0 :> R); ring_paths].
+    - constructor; intros; cbn beta; [cring_paths | change (0 = r * 0 :> R); cring_paths].
     - intros v a b q e. reflexivity.
   Qed.
 
@@ -215,7 +215,7 @@ Section HalfForm.
   Lemma ishalfsupportedin_mult {k : nat} (f : M -> R) (w : half_form k) (O : M -> HProp)
     (hf : forall z, ~ O z -> f z = 0) : IsHalfSupportedIn (hform_mult f w) O.
   Proof.
-    intros i y _ ny v. unfold hform_mult. rewrite (hf _ ny). ring_paths.
+    intros i y _ ny v. unfold hform_mult. rewrite (hf _ ny). cring_paths.
   Qed.
 
 End HalfForm.

@@ -22,8 +22,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import FinSets Operations Notations Subsets Update.
-From Quince.Reals Require Import Axioms Derived Ring Order.
+From Quince.Hierarchy Require Import FinSets Operations Notations Subsets Update CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order.
 From Quince.Combinatorics Require Import ListSum.
 From Quince.Algebra Require Import Module ModuleHom FreeModule Matrix MatrixRing.
 From Quince.Tensor Require Import Multilinear Alternating WedgeOne.
@@ -102,8 +102,8 @@ Section Reading.
                                       * fprepend (0 : R) v (fskip n fin_zero q)) = 0).
       { refine (sum_fin_vanish n _ _). intro q.
         rewrite (half_transition_top_zero Uc phi psi Vc c.1 d.1 _ hy
-                   (fprepend_zero (0 : R) t) J hJ q). ring_paths. }
-      rewrite e. ring_paths.
+                   (fprepend_zero (0 : R) t) J hJ q). cring_paths. }
+      rewrite e. cring_paths.
     - intro q. rewrite fprepend_skip.
       change (sum_fin n.+1 (fun l => J (fskip n fin_zero q) l * fprepend (0 : R) v l)
               = sum_fin n (fun l => J (fskip n fin_zero q) (fskip n fin_zero l) * v l)).
@@ -112,7 +112,7 @@ Section Reading.
                               * fprepend (0 : R) v (fskip n fin_zero l)
                             = J (fskip n fin_zero q) (fskip n fin_zero l) * v l).
       { intro l. rewrite fprepend_skip. reflexivity. }
-      rewrite (sum_fin_ext _ _ _ e). ring_paths.
+      rewrite (sum_fin_ext _ _ _ e). cring_paths.
   Qed.
 
   (** [τ] at [(0, t)] is [(0, τ' t)], for the transition [τ'] of the boundary. *)

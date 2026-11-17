@@ -28,8 +28,8 @@
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Universes.TruncType
   Spaces.Nat.Core.
 From Quince.Hierarchy Require Import FinSets Operations Notations Orders Subsets RangeSum
-  Projective.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
+  Projective CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities.
 From Quince.Algebra Require Import FreeModule.
 From Quince.Topology Require Import Space FilterLimit Base.
 From Quince.Differential Require Import Atlas BumpCover SmoothInv LocalSum BumpSum.
@@ -57,7 +57,7 @@ Section Partition.
   Proof.
     intro x. refine (tr (⊤; (1%nat; (open_top, tt, _, fun _ _ => _)))).
     - intros [| m] y _ hm; [destruct (not_lt_zero_r _ hm) | reflexivity].
-    - change (0 + 1 = 1). ring_paths.
+    - change (0 + 1 = 1). cring_paths.
   Qed.
 
   (** * 2. From functions whose positive sets cover [M] *)
@@ -85,14 +85,14 @@ Section Partition.
 
   Lemma partition_fun_off (hlf : IsLocallyFinite (michor_g f)) (k : nat) (z : M) (h : f k z ≤ 0)
     : partition_fun hlf k z = 0.
-  Proof. unfold partition_fun. rewrite (michor_g_off f k z h). ring_paths. Qed.
+  Proof. unfold partition_fun. rewrite (michor_g_off f k z h). cring_paths. Qed.
 
   Theorem partition_fun_sum (hlf : IsLocallyFinite (michor_g f))
     : IsLocallySumOne (partition_fun hlf).
   Proof.
     intro x. pose proof (hlf x) as h. strip_truncations. destruct h as [O [N [[oO ox] hz]]].
     refine (tr (O; (N; (oO, ox, _, _)))).
-    - intros m y oy hm. unfold partition_fun. rewrite (hz m y oy hm). ring_paths.
+    - intros m y oy hm. unfold partition_fun. rewrite (hz m y oy hm). cring_paths.
     - intros y oy. unfold partition_fun.
       rewrite <- (sum_range_mult_r _ (fun m => michor_g f m y) N).
       rewrite <- (lf_sum_eq (michor_g f) hlf O N hz y oy).

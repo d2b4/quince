@@ -34,8 +34,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import List FinSets Operations Notations.
-From Quince.Reals Require Import Axioms Ring Pow.
+From Quince.Hierarchy Require Import List FinSets Operations Notations CRingTactic.
+From Quince.Reals Require Import Axioms Pow.
 From Quince.Numbers Require Import Linarith.
 From Quince.Combinatorics Require Import ListSum FiniteSum FiniteSumRing.
 From Quince.Algebra Require Import Module FreeModule.
@@ -98,7 +98,7 @@ Section Operator.
             + pow t k * w (radial_point x0 x t) (fprepend (fbasis n j) v)
             = pow t k * (t * P [j] (radial_point x0 x t) (fprepend (x - x0) v)
                          + w (radial_point x0 x t) (fprepend (fbasis n j) v))).
-    ring_paths.
+    cring_paths.
   Qed.
 
   (** The integrals that give [K w]'s partials exist. *)
@@ -168,10 +168,10 @@ Section Operator.
       intros t h0 h1. cbn beta.
       destruct (hw _ (snd sU y uy t h0 h1)) as [mw aw].
       rewrite (multilinear_fprepend (w (radial_point x0 y t)) (y - x0) v), sum_fin_mult_l.
-      apply sum_fin_ext; intro l. unfold u. ring_paths. }
+      apply sum_fin_ext; intro l. unfold u. cring_paths. }
     (** The product rule, term by term. *)
     assert (x00 : x + scalar 0 (fbasis n j) = x)
-      by (apply path_forall; intro i; change (x i + 0 * fbasis n j i = x i); ring_paths).
+      by (apply path_forall; intro i; change (x i + 0 * fbasis n j i = x i); cring_paths).
     assert (hS : rpartial (fun y => sum_fin n (fun l => (y - x0) l * Kc (l, y))) x j
                    (sum_fin n (fun l => fbasis n j l * Kc (l, x) + (x - x0) l * J l))).
     { refine (derivable_pt_lim_sum_fin n
@@ -185,7 +185,7 @@ Section Operator.
                          (derivable_pt_lim_mult _ _ 0 _ _ (derivable_pt_lim_id 0)
                             (derivable_pt_lim_const (fbasis n j l) 0)))
                       (derivable_pt_lim_const (- x0 l) 0)) as e.
-        refine (transport (derivable_pt_lim _ 0) _ e). ring_paths. }
+        refine (transport (derivable_pt_lim _ 0) _ e). cring_paths. }
       pose proof (derivable_pt_lim_mult _ _ 0 _ _ hf (dKc l)) as e.
       refine (transport (derivable_pt_lim _ 0) _ e). cbn beta. rewrite x00. reflexivity. }
     refine (rpartial_eq_on U oU _ _ x ux j _ (fun z uz => (eK z uz)^)
@@ -212,7 +212,7 @@ Section Operator.
     rewrite (multilinear_fprepend (P [j] (radial_point x0 x t)) (x - x0) v).
     rewrite (multilinear_fprepend (w (radial_point x0 x t)) (fbasis n j) v).
     rewrite !sum_fin_mult_l, <- sum_fin_plus, sum_fin_mult_l.
-    apply sum_fin_ext; intro l. unfold u. change (pow t k.+1) with (t * pow t k). ring_paths.
+    apply sum_fin_ext; intro l. unfold u. change (pow t k.+1) with (t * pow t k). cring_paths.
   Qed.
 
 End Operator.
@@ -235,6 +235,6 @@ Proof.
   pose proof (Riemann_integrable_const 0 0 1 h01) as p.
   refine (is_integral_ext (fun _ => 0) _ 0 1 0 _
             (transport (is_integral _ 0 1) _ (RiemannInt_is_integral _ 0 1 p))).
-  - intro t. ring_paths.
-  - refine (RiemannInt_const 0 0 1 p @ _). change (0 * (1 - 0) = 0 :> R). ring_paths.
+  - intro t. cring_paths.
+  - refine (RiemannInt_const 0 0 1 p @ _). change (0 * (1 - 0) = 0 :> R). cring_paths.
 Qed.

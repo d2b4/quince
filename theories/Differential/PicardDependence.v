@@ -27,8 +27,8 @@
 
 From HoTT Require Import Basics Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Monoid OrderedRing
-  OrderedField.
-From Quince.Reals Require Import Axioms Derived Ring Inequalities Abs Dist.
+  OrderedField CRingTactic.
+From Quince.Reals Require Import Axioms Derived Inequalities Abs Dist.
 From Quince.Numbers Require Import Linarith.
 From Quince.Combinatorics Require Import ListSum FiniteSumRing.
 From Quince.Algebra Require Import Module FreeModule.
@@ -89,7 +89,7 @@ Section PicardDependence.
     rewrite (primitive_le _ _ a t t1 pd).
     assert (q : of_nat n * L * RiemannInt _ a t pd
                 = sum_fin n (fun _ => L * RiemannInt (ext_dist x y) a t pd)).
-    { rewrite sum_fin_const. ring_paths. }
+    { rewrite sum_fin_const. cring_paths. }
     rewrite q. apply sum_fin_le. intro i.
     change (Rabs (P x t i - P y t i) ≤ L * RiemannInt (ext_dist x y) a t pd).
     pose proof (cont_integrable _ (integrand_coord_continuous a b hab f cf x i) a t t1) as px.
@@ -129,7 +129,7 @@ Section PicardDependence.
     assert (e : x0 + P xX t - (y0 + P xY t) = (x0 - y0) + (P xX t - P xY t)).
     { apply path_forall. intro i.
       change (x0 i + P xX t i + - (y0 i + P xY t i) = x0 i + - y0 i + (P xX t i + - P xY t i)).
-      ring_paths. }
+      cring_paths. }
     rewrite e. refine (Rle_trans _ _ _ (inner_norm_triangle dot _ _) _).
     pose proof (picard_int_diff_le xX xY t t1 t2). linarith.
   Qed.
@@ -160,7 +160,7 @@ Corollary ivp_unique_lipschitz `{Funext} `{ExcludedMiddle} {n : nat} (a b : R) (
 Proof.
   pose proof (lipschitz_dependence a b hab f cf L L0 hL x0 x0 X Y hX hY t t1 t2) as k.
   assert (z : inner_norm dot (x0 - x0) * exp (of_nat n * L * (t - a)) = 0).
-  { rewrite (group_inv_r (op := plus) x0), (inner_norm_zero dot). ring_paths. }
+  { rewrite (group_inv_r (op := plus) x0), (inner_norm_zero dot). cring_paths. }
   rewrite z in k.
   pose proof (inner_norm_zero_eq dot _ (Rle_antisym _ _ k (inner_norm_nonneg dot (X t - Y t))))
     as e.

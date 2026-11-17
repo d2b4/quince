@@ -20,8 +20,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle Truncations.Core.
-From Quince.Hierarchy Require Import FinSets Notations.
-From Quince.Reals Require Import Axioms Derived Ring Inequalities.
+From Quince.Hierarchy Require Import FinSets Notations CRingTactic.
+From Quince.Reals Require Import Axioms Derived Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import FreeModule.
 From Quince.LinearAlgebra Require Import DotProduct.
@@ -70,7 +70,7 @@ Lemma ball_plateau_zero {n : nat} (c : fvec (R := R) n) (a b : R)
   (x : fvec (R := R) n) (hx : b ≤ dot (x - c) (x - c)) : ball_plateau c a b x = 0.
 Proof.
   assert (e : b - dot (x - c) (x - c) ≤ 0) by linarith.
-  unfold ball_plateau. rewrite (smooth_step_nonpos _ e). ring_paths.
+  unfold ball_plateau. rewrite (smooth_step_nonpos _ e). cring_paths.
 Qed.
 
 Lemma ball_plateau_nonneg {n : nat} (c : fvec (R := R) n) (a b : R) (hab : a < b)
@@ -122,7 +122,7 @@ Section Smooth.
       refine (issmoothon_ext _ _ _ (fun y _ => _)
                 (issmoothon_mult _ isopenvec_full _ _
                    (issmoothon_const _ isopenvec_full (- 1)) hd)).
-      cbn beta. ring_paths. }
+      cbn beta. cring_paths. }
     assert (h2 : IsSmoothOn full (fun x : fvec (R := R) n => smooth_step (dot (x - c) (x - c) - a))).
     { apply issmoothon_step_of. apply (issmoothon_plus _ isopenvec_full);
         [exact hd | exact (issmoothon_const _ isopenvec_full _)]. }

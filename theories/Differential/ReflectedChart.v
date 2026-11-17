@@ -18,8 +18,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Universes.TruncType.
-From Quince.Hierarchy Require Import FinSets Operations Notations Subsets.
-From Quince.Reals Require Import Axioms Ring Order Inequalities MinMax Derived.
+From Quince.Hierarchy Require Import FinSets Operations Notations Subsets CRingTactic.
+From Quince.Reals Require Import Axioms Order Inequalities MinMax Derived.
 From Quince.Algebra Require Import FreeModule.
 From Quince.LinearAlgebra Require Import DotProduct.
 From Quince.Topology Require Import Space.
@@ -92,7 +92,7 @@ Section ReflectedAtlas.
     refine (sign_near _ _ (fst hs i _ v') (fst hs i y vy) _).
     assert (e1 : dot (fun _ : Fin 1 => s i (y + k) - s i y) (fun _ : Fin 1 => s i (y + k) - s i y)
                  = (s i (y + k) - s i y) * (s i (y + k) - s i y)).
-    { cbn. ring_paths. }
+    { cbn. cring_paths. }
     rewrite <- e1. exact q.
   Qed.
 

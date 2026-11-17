@@ -30,8 +30,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations Monoid.
-From Quince.Reals Require Import Axioms Derived Ring Inequalities Abs.
+From Quince.Hierarchy Require Import Operations Notations Monoid CRingTactic.
+From Quince.Reals Require Import Axioms Derived Inequalities Abs.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import Module FreeModule ModuleHom GroupHom.
 From Quince.LinearAlgebra Require Import DotProduct.
@@ -87,7 +87,7 @@ Section LinearizeAlong.
       apply path_forall. intro i.
       change (f t u i + - D t (X t) u i + - (f t (X t) i + - D t (X t) (X t) i)
               = f t u i + - f t (X t) i + - (D t (X t) u i + - D t (X t) (X t) i)).
-      ring_paths. }
+      cring_paths. }
     rewrite q in k. exact k.
   Qed.
 

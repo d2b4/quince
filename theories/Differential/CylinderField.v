@@ -21,8 +21,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import FinSets Operations Notations.
-From Quince.Reals Require Import Axioms Ring.
+From Quince.Hierarchy Require Import FinSets Operations Notations CRingTactic.
+From Quince.Reals Require Import Axioms.
 From Quince.Algebra Require Import Module FreeModule MatrixRing.
 From Quince.Topology Require Import Space FilterLimit.
 From Quince.Analysis Require Import Derivatives CylinderIntegral.
@@ -58,8 +58,8 @@ Section Field.
     refine (path_prod' _ _).
     - refine (_ @ chart_left (IsChart := atlas_chart i) p u). apply ap.
       apply path_forall; intro q.
-      rewrite fbasis_cyl_last. change (phi i p q + s * 0 = phi i p q). ring_paths.
-    - rewrite fbasis_cyl_last. change (t + s * 1 = t + s). ring_paths.
+      rewrite fbasis_cyl_last. change (phi i p q + s * 0 = phi i p q). cring_paths.
+    - rewrite fbasis_cyl_last. change (t + s * 1 = t + s). cring_paths.
   Qed.
 
   (** The last partial in any chart is the derivative along the line. *)

@@ -37,8 +37,8 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Fin Operations Notations Orders Subsets
-  Projective.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle MinMax
+  Projective CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle MinMax
   Dist Archimedean.
 From Quince.Numbers Require Import Linarith.
 From Quince.Combinatorics Require Import FiniteTypes.
@@ -195,9 +195,9 @@ Section DiffeoIntegral.
   Proof.
     unfold integral.
     rewrite (lintegral_diffeo_real f).
-    assert (e1 : forall y, - (rind V y * f y) = rind V y * (- f y)) by (intros; ring_paths).
+    assert (e1 : forall y, - (rind V y * f y) = rind V y * (- f y)) by (intros; cring_paths).
     assert (e2 : forall x, - (rind U x * (f (g x) * Rabs (det (Dg x))))
-                           = rind U x * (- f (g x) * Rabs (det (Dg x)))) by (intros; ring_paths).
+                           = rind U x * (- f (g x) * Rabs (det (Dg x)))) by (intros; cring_paths).
     rewrite (path_forall _ _ (fun y => ap of_real (e1 y))),
       (path_forall _ _ (fun x => ap of_real (e2 x))).
     rewrite (lintegral_diffeo_real (fun y => - f y) (IsMeasurableMap0 := measurable_real_opp f)).
@@ -216,8 +216,8 @@ Section DiffeoIntegral.
                 = (fun x => rind U x * (f (g x) * Rabs (det (Dg x))))).
     { apply path_forall; intros x. unfold diffeo_ext, det_density.
       destruct (LEM (U x) _) as [u | nu].
-      - ring_paths.
-      - rewrite (rind_out U x nu). ring_paths. }
+      - cring_paths.
+      - rewrite (rind_out U x nu). cring_paths. }
     rewrite <- e. exact (measurable_real_mult _ _).
   Qed.
 

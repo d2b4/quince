@@ -21,8 +21,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import FinSets Operations Notations Subsets.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Dist MinMax.
+From Quince.Hierarchy Require Import FinSets Operations Notations Subsets CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle Dist MinMax.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import Module FreeModule Matrix MatrixRing.
 From Quince.LinearAlgebra Require Import DotProduct.
@@ -108,7 +108,7 @@ Section HalfJacobian.
                     = (g (y + scalar (0 + t) (fbasis n.+1 j))
                        - g (y + scalar 0 (fbasis n.+1 j))) / t))}).
     { intros t nt ht hh. apply tr. exists t. refine (nt, (_, _)).
-      - unfold Rdist. assert (e0 : t - 0 = t) by ring_paths. rewrite e0.
+      - unfold Rdist. assert (e0 : t - 0 = t) by cring_paths. rewrite e0.
         exact (Rlt_le_trans _ _ _ ht (Rmin_l _ _)).
       - assert (h0 : forall u : R, u * u < a -> y fin_zero + u * fbasis n.+1 j fin_zero ≤ 0
                   -> f (y + scalar u (fbasis n.+1 j)) = g (y + scalar u (fbasis n.+1 j))).
@@ -123,14 +123,14 @@ Section HalfJacobian.
           exact (e _ u2 (hs _ u1 hu')). }
         assert (ht' : t * t < a).
         { refine (sq_lt_of_abs_lt t a pa (Rlt_le_trans _ _ _ ht (Rmin_r _ _))). }
-        assert (z0 : (0 + t) = t :> R) by ring_paths.
+        assert (z0 : (0 + t) = t :> R) by cring_paths.
         rewrite z0.
         assert (m0 : 0 * 0 < a).
-        { assert (e0 : 0 * 0 = 0 :> R) by ring_paths. rewrite e0. exact pa. }
+        { assert (e0 : 0 * 0 = 0 :> R) by cring_paths. rewrite e0. exact pa. }
         rewrite (h0 t ht' hh).
         assert (hy0 : y fin_zero + 0 * fbasis n.+1 j fin_zero ≤ 0).
         { pose proof (fst oA y ay) as hy. change (y fin_zero ≤ 0) in hy.
-          assert (e0 : y fin_zero + 0 * fbasis n.+1 j fin_zero = y fin_zero) by ring_paths.
+          assert (e0 : y fin_zero + 0 * fbasis n.+1 j fin_zero = y fin_zero) by cring_paths.
           rewrite e0. exact hy. }
         rewrite (h0 0 m0 hy0). reflexivity. }
     pose proof (fst oA y ay) as hy. change (y fin_zero ≤ 0) in hy.
@@ -148,7 +148,7 @@ Section HalfJacobian.
       + rewrite (Rabs_pos_eq (b / 2) ltac:(linarith)). exact l2.
       + assert (e1 : fbasis n.+1 j fin_zero = 0 :> R)
           by exact (kronecker_neq n.+1 fin_zero j (fun p => ne p^)).
-        rewrite e1. assert (e0 : y fin_zero + b / 2 * 0 = y fin_zero) by ring_paths.
+        rewrite e1. assert (e0 : y fin_zero + b / 2 * 0 = y fin_zero) by cring_paths.
         rewrite e0. exact hy.
   Qed.
 
@@ -189,7 +189,7 @@ Section HalfJacobian.
     : F y = f y.
   Proof.
     assert (z : y + 0 = y)
-      by (apply path_forall; intro i; change (y i + 0 = y i :> R); ring_paths).
+      by (apply path_forall; intro i; change (y i + 0 = y i :> R); cring_paths).
     assert (h0 : dot (0 : fvec (R := R) n.+1) 0 < r) by (rewrite (dot_zero_l 0); exact pr).
     pose proof (e 0 h0 (transport A z^ ay)) as h. rewrite z in h. exact h.
   Qed.
@@ -214,7 +214,7 @@ Section HalfJacobian.
       rewrite (eF v (Rlt_le_trans _ _ _ hv (Rmin_l _ _)) av).
       assert (z : f y + (f (y + v) - f y) = f (y + v)).
       { apply path_forall; intro i. change (f y i + (f (y + v) i - f y i) = f (y + v) i :> R).
-        ring_paths. }
+        cring_paths. }
       pose proof (eG (f (y + v) - f y) hd (transport B z^ (hAB _ av))) as h.
       rewrite z in h. exact h.
     - assert (e1 : (fun v => matrix_apply K (matrix_apply J v)) = matrix_apply (matrix_mult K J)).

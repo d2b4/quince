@@ -18,8 +18,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import FinSets Operations Notations Subsets.
-From Quince.Reals Require Import Axioms Derived Ring Inequalities.
+From Quince.Hierarchy Require Import FinSets Operations Notations Subsets CRingTactic.
+From Quince.Reals Require Import Axioms Derived Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import FreeModule.
 From Quince.LinearAlgebra Require Import DotProduct.
@@ -73,7 +73,7 @@ Section Surgery.
     : dot (fprepend 0 t) (fprepend 0 t) = dot t t.
   Proof.
     rewrite (dot_self_split (fprepend 0 t)), (fprepend_zero (0 : R) t), (fdrop_prepend 0 t).
-    ring_paths.
+    cring_paths.
   Qed.
 
   Lemma isopenvec_fdrop {k : nat} (W : fvec (R := R) k -> HProp) (oW : IsOpenVec W)

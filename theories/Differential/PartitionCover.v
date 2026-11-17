@@ -26,9 +26,9 @@
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Universes.TruncType
   Spaces.Nat.Core.
 From Quince.Hierarchy Require Import FinSets Operations Notations Orders Subsets RangeSum
-  Projective List.
+  Projective List CRingTactic.
 From Quince.Combinatorics Require Import ListSum.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
+From Quince.Reals Require Import Axioms Derived Order Inequalities.
 From Quince.Algebra Require Import FreeModule.
 From Quince.Topology Require Import Space FilterLimit Base Compact Interior.
 From Quince.Differential Require Import Atlas BumpCover LocalSum Partition LabelSum.
@@ -55,7 +55,7 @@ Section Cover.
   Proof.
     intro x. refine (tr (⊤; (cons tt nil; (open_top, tt, fun j _ _ nl => _, fun _ _ => _)))).
     - destruct j. destruct (nl (inl idpath)).
-    - change (1 + 0 = 1). ring_paths.
+    - change (1 + 0 = 1). cring_paths.
   Qed.
 
   (** Finitely many open neighbourhoods of [x] meet in one. *)
@@ -88,7 +88,7 @@ Section Cover.
   Proof.
     intro x. pose proof (hr x) as h. strip_truncations. destruct h as [O [N [[[oO ox] hz] _]]].
     refine (tr (O; (N; (oO, ox, fun m y oy hm => _)))).
-    rewrite (hz m y oy hm). ring_paths.
+    rewrite (hz m y oy hm). cring_paths.
   Qed.
 
   (** Michor's [φ_j = Σ_{k : α k = j} ρₖ]. *)
@@ -101,7 +101,7 @@ Section Cover.
     : cover_fun j y = sum_range (fun k => label_mask a j k * rho k y) N.
   Proof.
     refine (lf_sum_eq _ _ O N (fun m z oz hm => _) y oy).
-    rewrite (hz m z oz hm). ring_paths.
+    rewrite (hz m z oz hm). cring_paths.
   Qed.
 
   Lemma cover_fun_smooth (j : J) : IsSmoothFunction psi Vc (cover_fun j).
@@ -139,16 +139,16 @@ Section Cover.
         - destruct (LEM (i = j) _) as [p | np].
           + destruct p. pose proof (snd hk) as c. strip_truncations. destruct c as [C [[cC sC] hC]].
             refine (tr (complement C; (cC, fun cx => nw (sC x cx), fun z cz => _))).
-            rewrite (hC z cz). ring_paths.
+            rewrite (hC z cz). cring_paths.
           + refine (tr (⊤; (open_top, tt, fun z _ => _))).
-            rewrite (label_delta_neq i j np). ring_paths.
-        - refine (tr (⊤; (open_top, tt, fun z _ => _))). ring_paths. }
+            rewrite (label_delta_neq i j np). cring_paths.
+        - refine (tr (⊤; (open_top, tt, fun z _ => _))). cring_paths. }
       strip_truncations. destruct u as [U [[oU ux] hU]].
       refine (tr (U ⊓ O; (open_meet U O oU oO, (ux, ox), fun z uoz => _))).
       change (cover_fun j z = 0).
       refine (lf_sum_eq _ _ (U ⊓ O) 0 (fun m y uoy _ => _) z uoz).
       destruct (leq_dichotomy N m) as [hm | hm].
-      + rewrite (hz m y (snd uoy) hm). ring_paths.
+      + rewrite (hz m y (snd uoy) hm). cring_paths.
       + exact (hU m y hm (fst uoy)).
   Qed.
 
@@ -160,12 +160,12 @@ Section Cover.
     destruct (label_list_spec a N) as [_ hl].
     refine (tr (O; (label_list a N; (oO, ox, fun j y oy nl => _, fun y oy => _)))).
     - refine (lf_sum_eq _ _ O 0 (fun m z oz _ => _) y oy).
-      destruct (leq_dichotomy N m) as [hm | hm]; [rewrite (hz m z oz hm); ring_paths |].
+      destruct (leq_dichotomy N m) as [hm | hm]; [rewrite (hz m z oz hm); cring_paths |].
       pose proof (hl m hm) as c. unfold label_mask. revert c.
-      destruct (a m) as [i |]; intro c; [| ring_paths].
+      destruct (a m) as [i |]; intro c; [| cring_paths].
       destruct (LEM (i = j) _) as [p | np].
       + destruct p. destruct (R1_neq_R0 (c^ @ label_count_not_in _ i nl)).
-      + rewrite (label_delta_neq i j np). ring_paths.
+      + rewrite (label_delta_neq i j np). cring_paths.
     - refine (_ @ h1 y oy).
       refine (ap (fun g => list_sum (list_map g (label_list a N)))
                 (path_forall _ _ (fun j => cover_fun_eq j O N hz y oy)) @ _).
@@ -183,7 +183,7 @@ Example cover_fun_first `{ExcludedMiddle} `{PropResizing} `{Univalence} {M : Typ
 Proof.
   refine (cover_fun_eq _ islocallysumone_first _ j ⊤ 1 (fun m y _ hm => _) z tt @ _).
   - destruct m as [| m]; [destruct (not_lt_zero_r _ hm) | reflexivity].
-  - change (0 + label_delta j j * 1 = 1). rewrite label_delta_eq. ring_paths.
+  - change (0 + label_delta j j * 1 = 1). rewrite label_delta_eq. cring_paths.
 Qed.
 
 (** Michor's Theorem 1.5: an open cover of a Hausdorff manifold with a

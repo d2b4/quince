@@ -16,8 +16,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import FinSets Operations Notations Subsets Orders Projective.
-From Quince.Reals Require Import Axioms Ring Order Derived Inequalities.
+From Quince.Hierarchy Require Import FinSets Operations Notations Subsets Orders Projective CRingTactic.
+From Quince.Reals Require Import Axioms Order Derived Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import FreeModule.
 From Quince.LinearAlgebra Require Import PermSum DotProduct.
@@ -60,7 +60,7 @@ Section HalfNull.
     rewrite (lebesgue_vec_box n.+1 _ _ (low_high m)).
     rewrite (prod_fin_zero n.+1 _ fin_zero).
     - exact of_real_zero.
-    - unfold low, high. rewrite !fprepend_zero. ring_paths.
+    - unfold low, high. rewrite !fprepend_zero. cring_paths.
   Qed.
 
   Local Lemma hyperplane_in_box (x : vec) (hx : hyperplane x)
@@ -75,8 +75,8 @@ Section HalfNull.
       assert (hc : t * t ≤ dot x x) by exact (coord_sq_le_dot x (fskip n fin_zero q)).
       assert (s0 : 0 ≤ (t - 1) * (t - 1)) by exact (Rle_0_sqr (t - 1)).
       assert (s1 : 0 ≤ (t + 1) * (t + 1)) by exact (Rle_0_sqr (t + 1)).
-      assert (e0 : (t - 1) * (t - 1) = t * t - 2 * t + 1) by ring_paths.
-      assert (e1 : (t + 1) * (t + 1) = t * t + 2 * t + 1) by ring_paths.
+      assert (e0 : (t - 1) * (t - 1) = t * t - 2 * t + 1) by cring_paths.
+      assert (e1 : (t + 1) * (t + 1) = t * t + 2 * t + 1) by cring_paths.
       rewrite e0 in s0. rewrite e1 in s1. unfold c in hm.
       split; linarith.
   Qed.

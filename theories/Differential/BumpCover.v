@@ -30,8 +30,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Universes.TruncType.
-From Quince.Hierarchy Require Import FinSets Operations Notations Orders Subsets Projective.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
+From Quince.Hierarchy Require Import FinSets Operations Notations Orders Subsets Projective CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import FreeModule.
 From Quince.Analysis Require Import OpenSubsets.
@@ -114,7 +114,7 @@ Section BumpCover.
     destruct (small_radius r0 pr0) as [r [pr rr]].
     assert (sB : forall y, vec_closed_ball (phi i x) r y -> (Vc i ⊓ preimage (psi i) O) y).
     { intros y hy. assert (e : phi i x + (y - phi i x) = y).
-      { apply path_forall; intro k. change (phi i x k + (y k + - phi i x k) = y k). ring_paths. }
+      { apply path_forall; intro k. change (phi i x k + (y k + - phi i x k) = y k). cring_paths. }
       rewrite <- e. apply hr0. exact (Rle_lt_trans _ _ _ hy rr). }
     refine (tr (chart_bump Uc phi i (phi i x) r; ((_, chart_bump_nonneg Uc phi i _ r, _),
                                                   chart_bump_pos Uc phi i x u r pr))).

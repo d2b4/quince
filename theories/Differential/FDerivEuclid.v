@@ -21,8 +21,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Truncations.Core.
-From Quince.Hierarchy Require Import Notations OrderedSquares.
-From Quince.Reals Require Import Axioms Derived Ring Inequalities Abs AbsTriangle.
+From Quince.Hierarchy Require Import Notations OrderedSquares CRingTactic.
+From Quince.Reals Require Import Axioms Derived Inequalities Abs AbsTriangle.
 From Quince.Algebra Require Import ModuleHom FreeModule MatrixRing.
 From Quince.LinearAlgebra Require Import DotProduct EuclideanNorm.
 From Quince.Analysis Require Import Sqrt VectorBounds FrechetDerivative.
@@ -62,7 +62,7 @@ Section Agreement.
     apply le_of_square_le.
     - exact (Rmult_le_pos _ _ ps nv).
     - assert (e : sqrt K * inner_norm dot v * (sqrt K * inner_norm dot v)
-                  = (sqrt K * sqrt K) * (inner_norm dot v * inner_norm dot v)) by ring_paths.
+                  = (sqrt K * sqrt K) * (inner_norm dot v * inner_norm dot v)) by cring_paths.
       rewrite e, (sqrt_sqrt K pK), !dot_norm_square.
       exact (linear_bound L v).
   Qed.
@@ -85,7 +85,7 @@ Section Agreement.
       change (inner_norm dot (remainder f x L h) * inner_norm dot (remainder f x L h)
               ≤ sqrt eps * inner_norm dot h * (sqrt eps * inner_norm dot h)) in b.
       assert (e : sqrt eps * inner_norm dot h * (sqrt eps * inner_norm dot h)
-                  = (sqrt eps * sqrt eps) * (inner_norm dot h * inner_norm dot h)) by ring_paths.
+                  = (sqrt eps * sqrt eps) * (inner_norm dot h * inner_norm dot h)) by cring_paths.
       rewrite e, (sqrt_sqrt eps (Rlt_le_incl _ _ pe)), !dot_norm_square in b.
       exact b.
     - intros [hom s]. refine (isboundedlinear_hom L, fun eps pe => _).
@@ -99,7 +99,7 @@ Section Agreement.
       apply le_of_square_le.
       + exact (Rmult_le_pos _ _ (Rlt_le_incl _ _ pe) (inner_norm_nonneg dot h)).
       + assert (e : eps * inner_norm dot h * (eps * inner_norm dot h)
-                    = (eps * eps) * (inner_norm dot h * inner_norm dot h)) by ring_paths.
+                    = (eps * eps) * (inner_norm dot h * inner_norm dot h)) by cring_paths.
         rewrite e, !dot_norm_square. exact b.
   Qed.
 

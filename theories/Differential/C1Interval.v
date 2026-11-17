@@ -28,8 +28,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations Monoid.
-From Quince.Reals Require Import Axioms Derived Ring Inequalities Abs.
+From Quince.Hierarchy Require Import Operations Notations Monoid CRingTactic.
+From Quince.Reals Require Import Axioms Derived Inequalities Abs.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import Module.
 From Quince.Analysis Require Import FunctionLimits Continuity Derivatives MeanValue.
@@ -129,7 +129,7 @@ Section C1Interval.
       (Build_IsAbGroup _ _ _ _ (Build_IsGroup _ _ _ _
          (Build_IsMonoid _ _ _ (Build_IsSemiGroup _ _ _ _) _ _) _ _) _) _ _ _ _).
     1: exact _.
-    all: intros; apply path_c1ab; intro; cbn; ring_paths.
+    all: intros; apply path_c1ab; intro; cbn; cring_paths.
   Qed.
 
   (** * 3. The norm *)
@@ -183,7 +183,7 @@ Section C1Interval.
       rewrite (sup_abs_scal c (c1_fun u) a b hab
                  (fun x _ _ => derivable_continuous_pt _ x _ (fst (fst u.2) x))).
       rewrite (sup_abs_scal c (c1_der u) a b hab (fun x _ _ => snd (fst u.2) x)).
-      ring_paths.
+      cring_paths.
     - intros u v. unfold c1_norm.
       refine (Rle_trans _ _ _ (Rplus_le_compat _ _ _ _
                 (sup_abs_plus (c1_fun u) (c1_fun v) a b hab

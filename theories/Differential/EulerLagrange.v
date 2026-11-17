@@ -37,8 +37,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Notations.
-From Quince.Reals Require Import Axioms Derived Ring Inequalities Abs Dist.
+From Quince.Hierarchy Require Import Notations CRingTactic.
+From Quince.Reals Require Import Axioms Derived Inequalities Abs Dist.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Continuity Derivatives ExtremeValue Integral
   IntegralLinear IntegralContinuous IntegrationRules Primitive Rolle ParamContinuity
@@ -90,8 +90,8 @@ Section EulerLagrange.
                   hg pr pg) as D.
     refine (transport _ _ D). unfold g.
     apply RiemannInt_ext. intro x.
-    assert (e1 : y x + 0 * eta x = y x) by ring_paths.
-    assert (e2 : dy x + 0 * deta x = dy x) by ring_paths.
+    assert (e1 : y x + 0 * eta x = y x) by cring_paths.
+    assert (e2 : dy x + 0 * deta x = dy x) by cring_paths.
     rewrite e1, e2. reflexivity.
   Qed.
 
@@ -131,8 +131,8 @@ Section EulerLagrange.
                     (fun x _ _ => continuity_along Lag hLc y dy x (cy x) (hdy x))).
       refine (Rle_rewrite_l _ (hd s (Rlt_rewrite_l (Rdist_0_r s) hs) p0 (pr s))).
       unfold action. apply RiemannInt_ext. intro x.
-      assert (e1 : y x + 0 * eta x = y x) by ring_paths.
-      assert (e2 : dy x + 0 * deta x = dy x) by ring_paths.
+      assert (e1 : y x + 0 * eta x = y x) by cring_paths.
+      assert (e2 : dy x + 0 * deta x = dy x) by cring_paths.
       rewrite e1, e2. reflexivity. }
     pose (P := primitive _ cLy a).
     pose proof (derivable_pt_lim_primitive _ cLy a) as hP.
@@ -161,12 +161,12 @@ Section EulerLagrange.
                      (fun x => (Ly x (y x) (dy x) * eta x + Lz x (y x) (dy x) * deta x)
                                - (P x * deta x + Ly x (y x) (dy x) * eta x)) a b)
         by (intros x x1 x2; exact (continuity_pt_minus _ _ x (c3 x x1 x2) (c4 x x1 x2))).
-      rewrite (RiemannInt_ext _ _ a b pr (cint _ c5) (fun x => ltac:(ring_paths))).
+      rewrite (RiemannInt_ext _ _ a b pr (cint _ c5) (fun x => ltac:(cbv beta; cring_paths))).
       rewrite (RiemannInt_minus _ _ a b (cint _ c3) (cint _ c4)).
       rewrite (RiemannInt_plus _ _ a b (cint _ c1) (cint _ c2)).
       rewrite (RiemannInt_by_parts P _ eta deta a b (fun x _ _ => hP x)
                  (fun x _ _ => fst (fst hv) x) (cint _ c1) (cint _ c2)).
-      rewrite (V0 eta deta hv), (fst (snd hv)), (snd (snd hv)). ring_paths. }
+      rewrite (V0 eta deta hv), (fst (snd hv)), (snd (snd hv)). cring_paths. }
     intros x x1 x2 p.
     pose proof (hD x x1 x2) as Ex.
     assert (Pa : P a = 0) by exact (primitive_a _ cLy a).

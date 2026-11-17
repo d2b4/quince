@@ -24,7 +24,7 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import FinSets Operations Notations Subsets.
-From Quince.Reals Require Import Axioms Derived Ring Inequalities.
+From Quince.Reals Require Import Axioms Derived Inequalities.
 From Quince.Algebra Require Import FreeModule.
 From Quince.Analysis Require Import OpenVec.
 From Quince.Topology Require Import Space Subspace.

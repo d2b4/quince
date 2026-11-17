@@ -19,8 +19,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import List FinSets Operations Notations.
-From Quince.Reals Require Import Axioms Ring Pow.
+From Quince.Hierarchy Require Import List FinSets Operations Notations CRingTactic.
+From Quince.Reals Require Import Axioms Pow.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import Module FreeModule.
 From Quince.Analysis Require Import Derivatives Integral IntegralLinear IntegralRel RadialIntegral OpenVec
@@ -102,17 +102,17 @@ Section Partials.
                     (P [j] (radial_point x0 x t)) (x - x0)) u i a b) as e1.
       pose proof (multilinear_plus (IsMultilinear := multilinear_fprepend_fixed
                     (w (radial_point x0 x t)) (fbasis n j)) u i a b) as e2.
-      cbn beta in e1, e2. rewrite e1, e2. ring_paths.
+      cbn beta in e1, e2. rewrite e1, e2. cring_paths.
     - intros u i r a.
       pose proof (multilinear_scalar (IsMultilinear := multilinear_fprepend_fixed
                     (P [j] (radial_point x0 x t)) (x - x0)) u i r a) as e1.
       pose proof (multilinear_scalar (IsMultilinear := multilinear_fprepend_fixed
                     (w (radial_point x0 x t)) (fbasis n j)) u i r a) as e2.
-      cbn beta in e1, e2. rewrite e1, e2. change (scalar r ?y) with (r * y). ring_paths.
+      cbn beta in e1, e2. rewrite e1, e2. change (scalar r ?y) with (r * y). cring_paths.
     - intros u a b nab e.
       rewrite (alternating_fprepend_fixed (P [j] (radial_point x0 x t)) (x - x0) u a b nab e),
         (alternating_fprepend_fixed (w (radial_point x0 x t)) (fbasis n j) u a b nab e).
-      ring_paths.
+      cring_paths.
   Qed.
 
   (** A [Q] that gives [K w]'s partials on [U] has the integrals as values. *)

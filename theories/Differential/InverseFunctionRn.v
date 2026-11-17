@@ -32,8 +32,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Truncations.Core.
-From Quince.Hierarchy Require Import Notations Monoid OrderedSquares.
-From Quince.Reals Require Import Axioms Derived Ring Inequalities Abs AbsTriangle.
+From Quince.Hierarchy Require Import Notations Monoid OrderedSquares CRingTactic.
+From Quince.Reals Require Import Axioms Derived Inequalities Abs AbsTriangle.
 From Quince.Algebra Require Import Module ModuleHom FreeModule.
 From Quince.LinearAlgebra Require Import DotProduct EuclideanNorm.
 From Quince.Analysis Require Import Sqrt FrechetDerivative.
@@ -100,7 +100,7 @@ Section Rn.
     apply norm_le_of_dot_le.
     - exact (Rmult_le_pos _ _ (Rlt_le_incl _ _ pe) (inner_norm_nonneg dot v)).
     - assert (e : eps * inner_norm dot v * (eps * inner_norm dot v)
-                  = (eps * eps) * (inner_norm dot v * inner_norm dot v)) by ring_paths.
+                  = (eps * eps) * (inner_norm dot v * inner_norm dot v)) by cring_paths.
       rewrite e, dot_norm_square. exact b.
   Qed.
 

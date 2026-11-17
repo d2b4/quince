@@ -20,8 +20,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core.
-From Quince.Hierarchy Require Import FinSets Operations Notations Subsets.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Dist MinMax.
+From Quince.Hierarchy Require Import FinSets Operations Notations Subsets CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Dist MinMax.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import Module FreeModule Matrix.
 From Quince.LinearAlgebra Require Import DotProduct Determinant.
@@ -54,13 +54,11 @@ Section TopRow.
     pose proof (Rlt_rewrite_l (Rdist_0_r (- (m / 2)))^ km) as km'.
     destruct (Rdist_lt_bounds _ _ _ (H1 (- (m / 2)) nz (Rlt_le_trans _ _ _ km' (Rmin_l _ _))))
       as [_ q].
-    refine (Empty_rec (Rlt_not_le _ _ (Rlt_rewrite_r (_ : l + - l = 0) q) _)); [ring_paths |].
+    refine (Empty_rec (Rlt_not_le _ _ (Rlt_rewrite_r (_ : l + - l = 0) q) _)); [cring_paths |].
     assert (e : (f (c + - (m / 2)) - f c) / - (m / 2) = (f c - f (c + - (m / 2))) * / (m / 2)).
-    { field_paths. split; [exact (Rlt_Req_neq' _ Rlt_0_2) | split].
-      - exact (Rlt_Req_neq' _ pm).
-      - intro k. apply (Rlt_Req_neq' _ pm). apply paths_Req. exact (Ropp_eq_0 _ (Req_paths _ _ k)). }
+    { cfield_paths. repeat split; apply Rlt_neq; first [assumption | linarith]. }
     rewrite e. refine (Rmult_le_pos _ _ _ (Rlt_le_incl _ _ (Rinv_pos _ pk))).
-    refine (Rle_rewrite_l _ (Rplus_le_compat_r _ _ (- f (c + - (m / 2))) fm)). ring_paths.
+    refine (Rle_rewrite_l _ (Rplus_le_compat_r _ _ (- f (c + - (m / 2))) fm)). cring_paths.
   Qed.
 
   (** * 2. The Jacobian at a boundary point *)
@@ -113,14 +111,14 @@ Section TopRow.
               -> F (y + scalar t (fbasis n.+1 (fskip n fin_zero q))) fin_zero = 0).
     { intros t ht.
       assert (e0 : y fin_zero + t * fbasis n.+1 (fskip n fin_zero q) fin_zero = 0).
-      { rewrite y0, fskip_basis_zero. ring_paths. }
+      { rewrite y0, fskip_basis_zero. cring_paths. }
       destruct (hl t ht (transport (fun c => c ≤ 0) e0^ (Rle_refl 0))) as [az eq].
       rewrite eq. exact (hb _ az e0). }
     refine (deriv_local_max (fun t => F (y + scalar t (fbasis n.+1 (fskip n fin_zero q))) fin_zero)
               0 _ d (rpartial_of_deriv F J y dF fin_zero (fskip n fin_zero q)) pd _).
     intros t ht.
     assert (ha : Rabs t < d).
-    { unfold Rdist in ht. assert (e0 : t - 0 = t) by ring_paths. rewrite e0 in ht. exact ht. }
+    { unfold Rdist in ht. assert (e0 : t - 0 = t) by cring_paths. rewrite e0 in ht. exact ht. }
     assert (a0 : Rabs 0 < d) by (rewrite Rabs_R0; exact pd).
     cbn beta. rewrite (val t ha), (val 0 a0). exact (Rle_refl 0).
   Qed.
@@ -137,18 +135,18 @@ Section TopRow.
     intros t pt td.
     assert (a0 : Rabs 0 < d) by (rewrite Rabs_R0; exact pd).
     assert (h0 : y fin_zero + 0 * fbasis n.+1 fin_zero fin_zero ≤ 0).
-    { rewrite y0. assert (e0 : (0 : R) + 0 * fbasis n.+1 fin_zero fin_zero = 0) by ring_paths.
+    { rewrite y0. assert (e0 : (0 : R) + 0 * fbasis n.+1 fin_zero fin_zero = 0) by cring_paths.
       rewrite e0. exact (Rle_refl 0). }
     destruct (hl 0 a0 h0) as [_ e0].
     assert (z0 : y + scalar 0 (fbasis n.+1 fin_zero) = y) by exact (add_scalar_zero y _).
     assert (at0 : (fun t => F (y + scalar t (fbasis n.+1 fin_zero)) fin_zero) 0 = 0).
     { cbn beta. rewrite e0, z0. exact (hb y ay y0). }
-    assert (ez : (0 : R) + - t = - t) by ring_paths.
+    assert (ez : (0 : R) + - t = - t) by cring_paths.
     assert (ha : Rabs (- t) < d).
     { rewrite Rabs_Ropp, (Rabs_pos_eq _ (Rlt_le_incl _ _ pt)).
       exact (Rlt_le_trans _ _ _ td (Rmin_r _ _)). }
     assert (h1 : y fin_zero + - t * fbasis n.+1 fin_zero fin_zero ≤ 0).
-    { rewrite y0, b0. assert (e1 : (0 : R) + - t * 1 = - t) by ring_paths. rewrite e1. linarith. }
+    { rewrite y0, b0. assert (e1 : (0 : R) + - t * 1 = - t) by cring_paths. rewrite e1. linarith. }
     destruct (hl (- t) ha h1) as [az e1].
     refine (transport (fun c => _ ≤ c) at0^ _). cbn beta. rewrite ez, e1. exact (hA _ az).
   Qed.
@@ -167,12 +165,12 @@ Section TopRow.
     set (D := det (fun l k => J (fskip n fin_zero l) (fskip n fin_zero k))) in *.
     destruct (Rle_lt_dec D 0) as [a | a].
     { pose proof (Rmult_le_compat_l _ _ _ h a) as b.
-      assert (e0 : J fin_zero fin_zero * 0 = 0) by ring_paths. rewrite e0 in b.
+      assert (e0 : J fin_zero fin_zero * 0 = 0) by cring_paths. rewrite e0 in b.
       exact (Empty_rec (Rlt_not_le _ _ p b)). }
     refine (_, a).
     destruct (Rle_lt_dec (J fin_zero fin_zero) 0) as [b | b]; [| exact b].
     pose proof (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ a) b) as c.
-    assert (e0 : 0 * D = 0) by ring_paths. rewrite e0 in c.
+    assert (e0 : 0 * D = 0) by cring_paths. rewrite e0 in c.
     exact (Empty_rec (Rlt_not_le _ _ p c)).
   Qed.
 

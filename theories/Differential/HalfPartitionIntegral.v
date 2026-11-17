@@ -26,9 +26,9 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import FinSets Operations Notations Subsets Projective List.
+From Quince.Hierarchy Require Import FinSets Operations Notations Subsets Projective List CRingTactic.
 From Quince.Combinatorics Require Import ListSum ListSumMap.
-From Quince.Reals Require Import Axioms Ring.
+From Quince.Reals Require Import Axioms.
 From Quince.Algebra Require Import FreeModule.
 From Quince.Topology Require Import Space Compact.
 From Quince.Measure Require Import SigmaAlgebra Borel IndicatorReal Integrable IntegralLinear VecSigma
@@ -97,8 +97,8 @@ Section HalfPartitionIntegral.
               (K ⊓ C) (compact_meet_closed K C cK cC) (fun x kc => sC x (snd kc)) _).
     intros k y vy np v. unfold hform_mult.
     destruct (LEM (K (psi k y)) _) as [kp | nk].
-    - assert (nc : ~ C (psi k y)) by exact (fun cp => np (kp, cp)). rewrite (hC _ nc). ring_paths.
-    - rewrite (hK k y vy nk v). ring_paths.
+    - assert (nc : ~ C (psi k y)) by exact (fun cp => np (kp, cp)). rewrite (hC _ nc). cring_paths.
+    - rewrite (hK k y vy nk v). cring_paths.
   Qed.
 
   (** * 2. Sums of multiples through one chart *)
@@ -110,7 +110,7 @@ Section HalfPartitionIntegral.
     unfold half_chart_integral. apply ap. apply path_forall; intro y.
     destruct (LEM (half_interior (Vc i) y) _) as [hy | ny].
     - rewrite (e y (fst hy)). reflexivity.
-    - rewrite (rind_out _ y ny). ring_paths.
+    - rewrite (rind_out _ y ny). cring_paths.
   Qed.
 
   Lemma hform_mult_comm {k : nat} (f g : M -> R) (a : half_form k)
@@ -118,7 +118,7 @@ Section HalfPartitionIntegral.
   Proof.
     apply path_forall; intro i. apply path_forall; intro y. apply path_forall; intro v.
     change (f (psi i y) * (g (psi i y) * a i y v) = g (psi i y) * (f (psi i y) * a i y v)).
-    ring_paths.
+    cring_paths.
   Qed.
 
   (** In one chart, the integral of a sum of multiples is the sum of their integrals. *)
@@ -132,7 +132,7 @@ Section HalfPartitionIntegral.
     - assert (e : (fun y => rind (half_interior (Vc i)) y * top (mult (fun _ => 0) a) i y)
                   = fun _ => 0).
       { apply path_forall; intro y. change (rind (half_interior (Vc i)) y * (0 * top a i y) = 0).
-        ring_paths. }
+        cring_paths. }
       split.
       + change (IsIntegrable (lebesgue_vec n.+1)
                   (fun y => rind (half_interior (Vc i)) y * top (mult (fun _ => 0) a) i y)).
@@ -153,7 +153,7 @@ Section HalfPartitionIntegral.
                 = rind (half_interior (Vc i)) y * (s j (psi i y) * top a i y)
                   + rind (half_interior (Vc i)) y
                     * (list_sum (list_map (fun b => s b (psi i y)) l) * top a i y)).
-        ring_paths. }
+        cring_paths. }
       split.
       + change (IsIntegrable (lebesgue_vec n.+1) (fun y => rind (half_interior (Vc i)) y
                      * top (mult (fun p => s j p + list_sum (list_map (fun b => s b p) l)) a) i y)).
@@ -175,7 +175,7 @@ Section HalfPartitionIntegral.
 
   Example ishalfpartitionof_nil : IsHalfPartitionOf (fun _ _ _ => 0) nil.
   Proof.
-    refine (fun _ e => Empty_rec e, fun _ _ _ _ => _). change (0 * 0 = 0 :> R). ring_paths.
+    refine (fun _ e => Empty_rec e, fun _ _ _ _ => _). change (0 * 0 = 0 :> R). cring_paths.
   Qed.
 
   Example half_partition_integral_nil (w : hform) : half_partition_integral w nil = 0
@@ -193,12 +193,12 @@ Section HalfPartitionIntegral.
       refine ((ap (fun r => f (psi i y) * r) (snd ht i y _ vy))^ @ _).
       change (f (psi i y) * (list_sum (list_map (fun e => snd e (psi i y)) t) * top w i y)
               = list_sum (list_map (fun e => snd e (psi i y)) t) * (f (psi i y) * top w i y)).
-      ring_paths.
+      cring_paths.
     - rewrite (hform_mult_comm (snd b) f w).
       refine (integrable_half_bump f _ i
                 (issmoothhalfform_mult psi Vc _ (fst (fst (fst ht b ib))) w hs) hb _).
       refine (Trunc_functor (-1) (fun c => (c.1; (fst c.2, _))) hc).
-      refine (fun k y vy ny v => _). unfold hform_mult. rewrite (snd c.2 k y vy ny v). ring_paths.
+      refine (fun k y vy ny v => _). unfold hform_mult. rewrite (snd c.2 k y vy ny v). cring_paths.
   Qed.
 
   (** Over the overlap of two bumps, one value through both charts. *)
@@ -218,8 +218,8 @@ Section HalfPartitionIntegral.
     destruct (LEM (Uc i (psi k y)) _) as [ui | ni].
     - destruct (LEM (Uc j (psi k y)) _) as [uj | nj].
       + destruct (np (ui, uj)).
-      + rewrite (hD _ (fun d => nj (sD _ d))). ring_paths.
-    - rewrite (hC _ (fun c => ni (sC _ c))). ring_paths.
+      + rewrite (hD _ (fun d => nj (sD _ d))). cring_paths.
+    - rewrite (hC _ (fun c => ni (sC _ c))). cring_paths.
   Qed.
 
   (** * 4. One value through two partitions *)
@@ -254,11 +254,11 @@ Section HalfPartitionIntegral.
       destruct (LEM (Uc (fst b) (psi k y)) _) as [ub | nb].
       + destruct (LEM (K (psi k y)) _) as [kp | nk].
         * destruct (np (ub, sK _ kp)).
-        * rewrite (hK k y vy nk v). ring_paths.
-      + rewrite (hC _ (fun c => nb (sC _ c))). ring_paths.
+        * rewrite (hK k y vy nk v). cring_paths.
+      + rewrite (hC _ (fun c => nb (sC _ c))). cring_paths.
     - refine (integrable_half_supported _
                 (issmoothhalfform_mult psi Vc _ (fst (fst (fst ht b ib))) w hs) i K cK sK _).
-      intros k y vy ny v. unfold hform_mult. rewrite (hK k y vy ny v). ring_paths.
+      intros k y vy ny v. unfold hform_mult. rewrite (hK k y vy ny v). cring_paths.
   Qed.
 
 End HalfPartitionIntegral.

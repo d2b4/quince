@@ -31,8 +31,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import FinSets Operations Notations Monoid.
-From Quince.Reals Require Import Axioms Ring.
+From Quince.Hierarchy Require Import FinSets Operations Notations Monoid CRingTactic.
+From Quince.Reals Require Import Axioms.
 From Quince.Combinatorics Require Import ListSum FiniteSum FiniteSumRing.
 From Quince.Algebra Require Import Module FreeModule.
 From Quince.Topology Require Import Space.
@@ -96,9 +96,9 @@ Section Tangent.
       as e.
     assert (q : forall hfg, ((fun x : M => (smooth_const 1).1 x * (smooth_const 1).1 x); hfg)
                             = smooth_const 1).
-    { intro hfg. apply path_smooth_function. intro x. cbn. ring_paths. }
+    { intro hfg. apply path_smooth_function. intro x. cbn. cring_paths. }
     rewrite q in e. cbn in e. set (v := X.1 (smooth_const 1)) in *. clearbody v.
-    transitivity ((1 * v + 1 * v) - v); [ring_paths|]. rewrite <- e. ring_paths.
+    transitivity ((1 * v + 1 * v) - v); [cring_paths|]. rewrite <- e. cring_paths.
   Qed.
 
   (** A derivation kills the constants (Michor, 1.7). *)
@@ -113,8 +113,8 @@ Section Tangent.
     assert (q : forall hfg,
                ((fun x : M => c * (smooth_const 1).1 x + 0 * (smooth_const 1).1 x); hfg)
                = smooth_const c).
-    { intro hfg. apply path_smooth_function. intro x. cbn. ring_paths. }
-    rewrite q in e. rewrite e. ring_paths.
+    { intro hfg. apply path_smooth_function. intro x. cbn. cring_paths. }
+    rewrite q in e. rewrite e. cring_paths.
   Qed.
 
   (** [X] sees a smooth function, not how it was proved smooth. *)
@@ -168,22 +168,22 @@ Section Tangent.
   Definition tangent_zero : tangent_space p.
   Proof.
     exists (fun _ => 0). split.
-    - intros f g a b hfg. ring_paths.
-    - intros f g hfg. ring_paths.
+    - intros f g a b hfg. cring_paths.
+    - intros f g hfg. cring_paths.
   Defined. (* computes: the Example tangent_zero_at *)
 
   Definition tangent_plus (X Y : tangent_space p) : tangent_space p.
   Proof.
     exists (fun f => X.1 f + Y.1 f). split.
-    - intros f g a b hfg. rewrite (fst X.2), (fst Y.2). ring_paths.
-    - intros f g hfg. rewrite (snd X.2), (snd Y.2). ring_paths.
+    - intros f g a b hfg. rewrite (fst X.2), (fst Y.2). cring_paths.
+    - intros f g hfg. rewrite (snd X.2), (snd Y.2). cring_paths.
   Defined. (* computes: the Example tangent_plus_at *)
 
   Definition tangent_scale (c : R) (X : tangent_space p) : tangent_space p.
   Proof.
     exists (fun f => c * X.1 f). split.
-    - intros f g a b hfg. rewrite (fst X.2). ring_paths.
-    - intros f g hfg. rewrite (snd X.2). ring_paths.
+    - intros f g a b hfg. rewrite (fst X.2). cring_paths.
+    - intros f g hfg. rewrite (snd X.2). cring_paths.
   Defined. (* computes: the Example tangent_scale_at *)
 
   Definition tangent_neg (X : tangent_space p) : tangent_space p := tangent_scale (- 1) X.
@@ -196,11 +196,11 @@ Section Tangent.
     - intros f g a b hfg.
       rewrite (sum_fin_ext m _ (fun j => a * (v j * (D j).1 f) + b * (v j * (D j).1 g))).
       + rewrite sum_fin_plus, <- !sum_fin_mult_l. reflexivity.
-      + intro j. rewrite (fst (D j).2). ring_paths.
+      + intro j. rewrite (fst (D j).2). cring_paths.
     - intros f g hfg.
       rewrite (sum_fin_ext m _ (fun j => f.1 p * (v j * (D j).1 g) + g.1 p * (v j * (D j).1 f))).
       + rewrite sum_fin_plus, <- !sum_fin_mult_l. reflexivity.
-      + intro j. rewrite (snd (D j).2). ring_paths.
+      + intro j. rewrite (snd (D j).2). cring_paths.
   Defined. (* computes: the Example tangent_combination_at *)
 
   (** The zero map is a derivation at every point. *)
@@ -239,7 +239,7 @@ Section Tangent.
       (Build_IsAbGroup _ _ _ _ (Build_IsGroup _ _ _ _
          (Build_IsMonoid _ _ _ (Build_IsSemiGroup _ _ _ _) _ _) _ _) _) _ _ _ _).
     1: exact _.
-    all: intros; apply path_tangent_space; intro f; cbn; ring_paths.
+    all: intros; apply path_tangent_space; intro f; cbn; cring_paths.
   Qed.
 
 End Tangent.

@@ -89,6 +89,9 @@ is written and when to add one.
   `rewrite (ltac:(unfold d; cring_paths) : ...)` for a `set` variable `d`
   failed to typecheck in `MDP/ReturnVariance`, and `assert (e : ...) by
   (unfold d; cring_paths). rewrite e.` closes it (2026-11-17).
+  A path hypothesis `h : x <> 0` closes `cfield_paths`' side goal as it
+  stands; `exact (neq_not_Req _ _ h)`, written for `field_paths`, fails
+  (`Differential/LagrangeMultiplier`, 2026-11-17).
   Numerals stay as written, so `4` is
   `1 + (1 + (1 + 1))` and `0 < 2 * 2` does not prove it; `pose proof Rlt_0_1.
   repeat split; apply Rlt_neq; linarith.` covers numerals and sums such as `1

@@ -41,8 +41,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Notations.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Dist MinMax.
+From Quince.Hierarchy Require Import Notations CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities Abs Dist MinMax.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences Continuity Derivatives ExtremeValue
   Integral IntegralLinear IntegralContinuous Rolle MeanValue ParamContinuity
@@ -62,7 +62,7 @@ Definition second_var_integrand (Lyy Lyz Lzz : R -> R -> R -> R) (y dy eta deta 
 Example second_var_integrand_sq (y dy eta deta : R -> R) (x : R)
   : second_var_integrand (fun _ _ _ => 0) (fun _ _ _ => 0) (fun _ _ _ => 2) y dy eta deta x
     = 2 * (deta x * deta x).
-Proof. unfold second_var_integrand. ring_paths. Qed.
+Proof. unfold second_var_integrand. cring_paths. Qed.
 
 (** * 2. A second-derivative test *)
 
@@ -84,11 +84,11 @@ Proof.
     assert (dh : Rdist h 0 < e)
       by (rewrite Rdist_0_r, (Rabs_pos_eq _ (Rlt_le_incl _ _ h0)); exact he').
     pose proof (he h nh dh) as E. cbn beta in E.
-    assert (e0 : 0 + h = h) by ring_paths. rewrite e0, z in E.
+    assert (e0 : 0 + h = h) by cring_paths. rewrite e0, z in E.
     unfold Rdist in E. pose proof (fst (Rabs_def2 _ _ E)) as E1.
     assert (E2 : (df h - 0) / h < 0) by linarith.
     assert (E3 : df h = - ((- ((df h - 0) / h)) * h))
-      by (field_paths; exact (Rlt_Req_neq' _ h0)).
+      by (cfield_paths; repeat split; positivity).
     rewrite E3. assert (P : 0 < (- ((df h - 0) / h)) * h)
       by (refine (Rmult_lt_0_compat _ _ _ h0); linarith).
     linarith. }
@@ -103,7 +103,7 @@ Proof.
   intros [c [[c0 cs] hc]].
   pose proof (uniqueness_limite f c _ _ (hf c) hc) as U.
   pose proof (N c c0 ltac:(linarith)) as Nc. rewrite U in Nc.
-  assert (F : f s - f 0 = ((f s - f 0) * / (s - 0)) * (s - 0)) by (field_paths; exact (Rlt_Req_neq' _ s0)).
+  assert (F : f s - f 0 = ((f s - f 0) * / (s - 0)) * (s - 0)) by (cfield_paths; repeat split; first [positivity | apply Rlt_neq; assumption | apply Rlt_neq; linarith]).
   assert (P : 0 < (- ((f s - f 0) * / (s - 0))) * (s - 0))
     by (refine (Rmult_lt_0_compat _ _ _ _); linarith).
   pose proof (hmin s ltac:(rewrite (Rabs_pos_eq _ (Rlt_le_incl _ _ s0)); linarith)) as Ms.
@@ -118,11 +118,11 @@ Proof.
   - intro s. refine (transport (derivable_pt_lim _ s) _
                        (derivable_pt_lim_mult _ _ s 1 1 (derivable_pt_lim_id s)
                           (derivable_pt_lim_id s))).
-    ring_paths.
+    cring_paths.
   - refine (transport (derivable_pt_lim _ 0) _ (derivable_pt_lim_scal 2 _ 0 1
                                                    (derivable_pt_lim_id 0))).
-    ring_paths.
-  - intros s _. assert (e : (0 : R) * 0 = 0) by ring_paths. rewrite e.
+    cring_paths.
+  - intros s _. assert (e : (0 : R) * 0 = 0) by cring_paths. rewrite e.
     exact (Rle_0_sqr s).
 Qed.
 
@@ -217,7 +217,7 @@ Section SecondVariation.
                       (deriv2_line (Lz x) (y x) (dy x) (eta x) (deta x) t _ _ (hLz x _ _))
                       (derivable_pt_lim_const (deta x) t)) as D2.
         refine (transport (derivable_pt_lim _ t) _ (derivable_pt_lim_plus _ _ t _ _ D1 D2)).
-        unfold fv'. ring_paths. }
+        unfold fv'. cring_paths. }
       pose (pg := continuity_implies_RiemannInt (fv' 0) a b (Rlt_le_incl _ _ hab)
                     (fun x x1 x2 => cont2_slice _ 0 x (cont2_fv' 0 x x1 x2))).
       pose proof (param_derivative fv fv' a b 0 1 (Rlt_le_incl _ _ hab) Rlt_0_1
@@ -225,9 +225,9 @@ Section SecondVariation.
                     fv_integrable pg) as D.
       refine (transport _ _ D).
       apply RiemannInt_ext. intro x. unfold fv', second_var_integrand.
-      assert (e1 : y x + 0 * eta x = y x) by ring_paths.
-      assert (e2 : dy x + 0 * deta x = dy x) by ring_paths.
-      rewrite e1, e2. ring_paths.
+      assert (e1 : y x + 0 * eta x = y x) by cring_paths.
+      assert (e2 : dy x + 0 * deta x = dy x) by cring_paths.
+      rewrite e1, e2. cring_paths.
     Qed.
 
   End Along.
@@ -256,8 +256,8 @@ Section SecondVariation.
                   (fun x x1 x2 => continuity_along Lag cL y dy x (cyx x) (hdy x x1 x2))).
     refine (Rle_rewrite_l _ (hd s hs p0 (pr s))).
     unfold action. apply RiemannInt_ext. intro x.
-    assert (e1 : y x + 0 * eta x = y x) by ring_paths.
-    assert (e2 : dy x + 0 * deta x = dy x) by ring_paths.
+    assert (e1 : y x + 0 * eta x = y x) by cring_paths.
+    assert (e2 : dy x + 0 * deta x = dy x) by cring_paths.
     rewrite e1, e2. reflexivity.
   Qed.
 

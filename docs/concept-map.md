@@ -168,7 +168,12 @@ Stdlib module), keeping `Reals/Ring` in 6 files of `Fourier/` for
 `Rinv_l_left`; the other 80 files of `MDP/` likewise (2026-11-17: 552
 calls of `ring_paths` or `field_paths`, none `field_lra` or a Stdlib
 module), keeping `Reals/Ring` in 8 files for `Rinv_l_left` and
-`R_decidable_paths`, so `MDP/` calls neither; `Differential/` remains);
+`R_decidable_paths`, so `MDP/` calls neither; `Differential/` likewise
+(2026-11-17: 136 files had called `ring_paths`, `field_paths` or
+`field_lra`, and `ExtDeriv` imported Stdlib's `Setoid`, `Morphisms`,
+`Ring` and `Field`), keeping `Reals/Ring` in 1 file for `Rinv_l_left`;
+with that, step (3) is done: no file outside `Reals/` and `Numbers/`
+calls `ring_paths`, `field_paths` or `field_lra`);
 (4) delete the
 `Prop` parts of `Reals/Ring`, `Reals/Order`, `Numbers/RationalsTactic`,
 `Numbers/IntRing` and `Numbers/DecFieldTactic` once nothing uses them;

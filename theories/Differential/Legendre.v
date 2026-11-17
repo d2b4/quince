@@ -27,8 +27,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Notations.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Dist
+From Quince.Hierarchy Require Import Notations CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities Abs AbsTriangle Dist
   MinMax.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences Continuity Derivatives ExtremeValue
@@ -47,7 +47,7 @@ Proof.
   assert (E : 2 / dl * ((B * Rabs u - dl / 2 * Rabs v) * (B * Rabs u - dl / 2 * Rabs v))
               = 2 * (B * B) / dl * (Rabs u * Rabs u) + dl / 2 * (Rabs v * Rabs v)
                 - 2 * (B * (Rabs u * Rabs v)))
-    by (field_paths; split; [exact (Rlt_Req_neq' _ Rlt_0_2) | exact (Rlt_Req_neq' _ pd)]).
+    by (cfield_paths; repeat split; positivity).
   rewrite E in P. linarith.
 Qed.
 
@@ -178,14 +178,14 @@ Section Legendre.
           + refine (Rmult_le_compat_r _ _ _ v0 (Rlt_le_incl _ _ (Fneg x (hc x cx xd)))).
           + assert (v = 0) as -> by exact (plateau_deriv_out c d e pe hcd x
                                              (inr (Rlt_le_incl _ _ dx))).
-            assert (z : C * (0 * 0) = - dl * (0 * 0)) by ring_paths. rewrite z. exact (Rle_refl _).
+            assert (z : C * (0 * 0) = - dl * (0 * 0)) by cring_paths. rewrite z. exact (Rle_refl _).
         - assert (v = 0) as -> by exact (plateau_deriv_out c d e pe hcd x
                                            (inl (Rlt_le_incl _ _ xc))).
-          assert (z : C * (0 * 0) = - dl * (0 * 0)) by ring_paths. rewrite z. exact (Rle_refl _). }
+          assert (z : C * (0 * 0) = - dl * (0 * 0)) by cring_paths. rewrite z. exact (Rle_refl _). }
       assert (iU : K * (u * u) ≤ K * M4)
         by exact (Rmult_le_compat_l _ _ _ K0 (sq_le_of_abs_le _ _ (plateau_abs c d e pe x))).
       assert (EK : K * (u * u) = B1 * (u * u) + 2 * (B2 * B2) / dl * (u * u))
-        by (unfold K; ring_paths).
+        by (unfold K; cring_paths).
       linarith. }
     (* the integral of [T] *)
     assert (IT : RiemannInt T a b pT
@@ -207,7 +207,7 @@ Section Legendre.
       { intros u v uv.
         pose proof (RiemannInt_le (fun _ => 0) _ u v (Riemann_integrable_const 0 u v uv)
                       (pDD u v uv) (fun x _ _ => Rle_0_sqr (deta x))) as L.
-        rewrite RiemannInt_const in L. assert (z : 0 * (v - u) = 0) by ring_paths.
+        rewrite RiemannInt_const in L. assert (z : 0 * (v - u) = 0) by cring_paths.
         rewrite z in L. exact L. }
       pose proof (NN a c ac) as P1. pose proof (NN (c + e) b ceb) as P2.
       change (M4 / e ≤ RiemannInt (fun x => deta x * deta x) c (c + e) (pDD c (c + e) ce)) in P.
@@ -215,18 +215,18 @@ Section Legendre.
     (* [K m⁴ (b - a) < (δ / 2) (m⁴ / ε)] *)
     assert (eJ : e * J ≤ dl).
     { refine (Rle_trans _ _ _ (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ J0) e2) _).
-      refine (Rle_rewrite_l _ (Rle_refl dl)). field_paths. exact (Rlt_Req_neq' _ J0). }
+      refine (Rle_rewrite_l _ (Rle_refl dl)). cfield_paths. repeat split; positivity. }
     assert (G1 : M4 / e * (e * J) ≤ M4 / e * dl)
       by exact (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ (Rdiv_pos _ _ M40 pe)) eJ).
     assert (G2 : M4 / e * (e * J) = 4 * (M4 * (K * (b - a))) + 4 * M4)
-      by (unfold J; field_paths; exact (Rlt_Req_neq' _ pe)).
+      by (unfold J; cfield_paths; repeat split; positivity).
     assert (G3 : 0 ≤ M4 * (K * (b - a)))
       by exact (Rmult_le_pos _ _ (Rlt_le_incl _ _ M40) (Rmult_le_pos _ _ K0 (Rlt_le_incl _ _ ba))).
     assert (G4 : dl / 2 * (M4 / e) ≤ dl / 2 * RiemannInt _ a b (pDD a b ab))
       by exact (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ (Rhalf_pos dl pdl)) ID).
-    assert (G5 : K * M4 * (b - a) = M4 * (K * (b - a))) by ring_paths.
+    assert (G5 : K * M4 * (b - a) = M4 * (K * (b - a))) by cring_paths.
     assert (G6 : dl / 2 * (M4 / e) * 2 = M4 / e * dl)
-      by (field_paths; split; [exact (Rlt_Req_neq' _ pe) | exact (Rlt_Req_neq' _ Rlt_0_2)]).
+      by (cfield_paths; repeat split; positivity).
     rewrite IT in ST. linarith.
   Qed.
 

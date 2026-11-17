@@ -33,8 +33,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Notations OrderedSquares.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Dist
+From Quince.Hierarchy Require Import Notations OrderedSquares CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities Abs Dist
   MinMax.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences Continuity Derivatives ExtremeValue
@@ -86,7 +86,7 @@ Proof.
   destruct K as [k [[nk dk] [k1 k2]]].
   pose proof (Hd k nk (Rlt_rewrite_l (Rdist_0_r k)^ dk)) as H.
   rewrite (hz _ k1 k2) in H.
-  assert (e : (F x - F x) / k = 0) by ring_paths. rewrite e in H.
+  assert (e : (F x - F x) / k = 0) by cring_paths. rewrite e in H.
   rewrite Rdist_sym, Rdist_0_r in H. exact (Rlt_irrefl _ H).
 Qed.
 
@@ -122,7 +122,7 @@ Section Variations.
     assert (I0 : RiemannInt (fun t => xi t - C) a b (cint _ hm) = 0).
     { rewrite (RiemannInt_minus xi (fun _ => C) a b (cint xi hxi) (Riemann_integrable_const C a b ab)).
       rewrite RiemannInt_const. unfold C.
-      assert (ba : 0 < b - a) by linarith. field_paths. exact (Rlt_Req_neq' _ ba). }
+      assert (ba : 0 < b - a) by linarith. cfield_paths. repeat split; positivity. }
     assert (pg : forall u v, u ≤ v -> Riemann_integrable g u v)
       by (intros u v uv; exact (continuity_implies_RiemannInt g u v uv (fun t _ _ => hg t))).
     assert (gab : forall t, a ≤ t -> t ≤ b -> g t = xi t - C)
@@ -144,11 +144,11 @@ Section Variations.
     assert (I1 : RiemannInt (fun t => (xi t - C) * (xi t - C)) a b (cint _ hsq) = 0).
     { assert (E : forall t, a ≤ t -> t ≤ b
                   -> (xi t - C) * (xi t - C) = xi t * g t - C * (xi t - C)).
-      { intros t t1 t2. rewrite (gab t t1 t2). ring_paths. }
+      { intros t t1 t2. rewrite (gab t t1 t2). cring_paths. }
       rewrite (RiemannInt_ext_on _ _ a b _ (cint _ hd) E).
       rewrite (RiemannInt_minus _ _ a b (cint _ hxg) (cint _ hcm)).
       rewrite (RiemannInt_scal C _ a b (cint _ hm)), I0.
-      rewrite (h0 _ _ hv). ring_paths. }
+      rewrite (h0 _ _ hv). cring_paths. }
     intros x x1 x2.
     pose proof (square_zero _ (RiemannInt_nonneg_zero _ a b hab hsq (fun t _ _ => Rle_0_sqr _)
                                 _ I1 x x1 x2)) as ex.
@@ -182,7 +182,7 @@ Section Variations.
                  (fun x _ _ => fst (fst hv) x) pr (cint _ c1)).
       rewrite (RiemannInt_ext_on _ (fun t => xi t * eta t) a b _ (cint _ c2)
                  (fun t t1 t2 => ap (fun w => xi w * eta t) (clamp_id a b t t1 t2))).
-      rewrite (h0 eta deta hv), (fst (snd hv)), (snd (snd hv)). ring_paths. }
+      rewrite (h0 eta deta hv), (fst (snd hv)), (snd (snd hv)). cring_paths. }
     intros x x1 x2.
     rewrite <- (ap xi (clamp_id a b x x1 x2)).
     exact (deriv_flat F a b x _ hab x1 x2 (fun y y1 y2 => hD y y1 y2 @ (hD x x1 x2)^) (hF x)).

@@ -30,8 +30,8 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Fin Operations Notations Orders OrderedRing OrderedField
-  Subsets HPropLattice Projective.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Dist Pow.
+  Subsets HPropLattice Projective CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle Dist Pow.
 From Quince.Numbers Require Import Linarith.
 From Quince.Combinatorics Require Import ListSum FiniteSumRing.
 From Quince.Algebra Require Import ModuleHom FreeModule Matrix MatrixRing.
@@ -99,7 +99,7 @@ Section Diffeo.
                   (fun z hz j => rpartial_linear_compose B z (hQ z (inQ z hz)) i j)
                   (fun z hz j => hb z (inQ z hz) i j)) as e.
     assert (p1 : c + (y - c) = y)
-      by (apply path_forall; intro j; change (c j + (y j - c j) = y j); ring_paths).
+      by (apply path_forall; intro j; change (c j + (y j - c j) = y j); cring_paths).
     assert (p2 : dot (identity_matrix n i) (y - c) = y i - c i)
       by exact (ap10 (matrix_apply_identity (y - c)) i).
     rewrite p1, p2 in e. cbn beta in e.
@@ -111,7 +111,7 @@ Section Diffeo.
                   (y i - c i)) as t.
     pose proof (fst (centred_cube_iff c y r) hy i) as hi.
     assert (q : matrix_apply B (g y) i - matrix_apply B (g c) i - (y i - c i) + (y i - c i)
-                = matrix_apply B (g y) i - matrix_apply B (g c) i) by ring_paths.
+                = matrix_apply B (g y) i - matrix_apply B (g c) i) by cring_paths.
     rewrite q in t. linarith.
   Qed.
 
@@ -151,8 +151,8 @@ Section Diffeo.
       rewrite (of_real_mult_nonneg _ _ (Rmult_le_pos _ _ (Rabs_pos _) (pow_le _ n hp))).
       apply ap.
       assert (e : forall i, c' i + r' - (c' i - r') = (1 + eta * of_nat n) * (c i + r - (c i - r)))
-        by (intros i; unfold r'; ring_paths).
-      rewrite (prod_fin_ext n _ _ e), prod_fin_scale. unfold pow. ring_paths.
+        by (intros i; unfold r'; cring_paths).
+      rewrite (prod_fin_ext n _ _ e), prod_fin_scale. unfold pow. cring_paths.
     - intros i. linarith.
     - intros i. linarith.
   Qed.

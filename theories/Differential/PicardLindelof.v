@@ -33,8 +33,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Notations OrderedRing OrderedField.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Dist MinMax.
+From Quince.Hierarchy Require Import Notations OrderedRing OrderedField CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities Abs Dist MinMax.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import FreeModule.
 From Quince.LinearAlgebra Require Import DotProduct.
@@ -158,7 +158,7 @@ Section PicardTime.
   Proof.
     assert (k1 : N * picard_time ≤ N * (c / (N + 1))) by exact (Rmult_le_compat_l _ _ _ N0 h).
     assert (k2 : (N + 1) * (c / (N + 1)) = c).
-    { field_paths. exact (Rlt_Req_neq' _ (ltac:(linarith) : 0 < N + 1)). }
+    { cfield_paths. repeat split; positivity. }
     assert (k3 : N * (c / (N + 1)) < (N + 1) * (c / (N + 1))).
     { refine (Rmult_lt_compat_r _ _ _ (Rdiv_pos _ _ c0 (ltac:(linarith) : 0 < N + 1)) _). linarith. }
     linarith.
@@ -203,7 +203,7 @@ Proof.
   pose proof (picard_time_pos (n := n) T delta M L T0 delta0 M0 L0) as p0.
   pose proof (picard_time_le (n := n) T delta M L) as p1.
   assert (e : t0 + picard_time (n := n) T delta M L - t0 = picard_time (n := n) T delta M L)
-    by ring_paths.
+    by cring_paths.
   assert (hab : t0 ≤ t0 + picard_time (n := n) T delta M L) by linarith.
   refine (picard_lindelof_ball t0 _ hab f cf x0 delta (Rlt_le_incl _ _ delta0) M L M0 L0
             (fun t y t1 t2 => hM t y t1 _) (fun t y z t1 t2 => hL t y z t1 _) _ _).

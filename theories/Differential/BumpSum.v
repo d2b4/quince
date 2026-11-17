@@ -29,8 +29,8 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Universes.TruncType
   Spaces.Nat.Core.
-From Quince.Hierarchy Require Import FinSets Operations Notations Orders Subsets RangeSum.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Archimedean.
+From Quince.Hierarchy Require Import FinSets Operations Notations Orders Subsets RangeSum CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Archimedean.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import FreeModule.
 From Quince.Topology Require Import Space RealContinuous.
@@ -78,7 +78,7 @@ Section BumpSum.
               (issmoothfunction_plus Uc phi psi Vc _ _ (issmoothfunction_const Uc phi psi Vc c)
                  (issmoothfunction_mult Uc phi psi Vc _ _
                     (issmoothfunction_const Uc phi psi Vc (-1)) hf))).
-    cbn. ring_paths.
+    cbn. cring_paths.
   Qed.
 
   Lemma michor_g_smooth (f : nat -> M -> R) (hf : forall k, IsSmoothFunction psi Vc (f k))
@@ -100,18 +100,18 @@ Section BumpSum.
   Proof.
     refine (Rmult_lt_0_compat _ _ (smooth_step_pos _ hk) (prod_range_pos_lt _ k _)).
     intros i hi. apply smooth_step_pos. rewrite (h0 i hi).
-    refine (transport (fun w => 0 < w) _ (Rinv_pos _ (INR_S_pos k))). ring_paths.
+    refine (transport (fun w => 0 < w) _ (Rinv_pos _ (INR_S_pos k))). cring_paths.
   Qed.
 
   Lemma michor_g_off (f : nat -> M -> R) (k : nat) (z : M) (h : f k z ≤ 0)
     : michor_g f k z = 0.
-  Proof. unfold michor_g. rewrite (smooth_step_nonpos _ h). ring_paths. Qed.
+  Proof. unfold michor_g. rewrite (smooth_step_nonpos _ h). cring_paths. Qed.
 
   Lemma michor_g_late (f : nat -> M -> R) (k : nat) (z : M) (i : nat) (hi : (i < k)%nat)
     (hle : / INR (S k) ≤ f i z) : michor_g f k z = 0.
   Proof.
     assert (hn : / INR (S k) - f i z ≤ 0) by linarith.
-    unfold michor_g. rewrite (prod_range_zero _ i k hi (smooth_step_nonpos _ hn)). ring_paths.
+    unfold michor_g. rewrite (prod_range_zero _ i k hi (smooth_step_nonpos _ hn)). cring_paths.
   Qed.
 
   Example michor_g_zero (k : nat) (z : M) : michor_g (fun _ _ => 0) k z = 0.

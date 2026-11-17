@@ -28,8 +28,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import FinSets Operations Notations Subsets.
-From Quince.Reals Require Import Axioms Derived Dist Abs AbsTriangle Inequalities Order Ring.
+From Quince.Hierarchy Require Import FinSets Operations Notations Subsets CRingTactic.
+From Quince.Reals Require Import Axioms Derived Dist Abs AbsTriangle Inequalities Order.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import FreeModule.
 From Quince.LinearAlgebra Require Import DotProduct EuclideanNorm.
@@ -87,7 +87,7 @@ Section Open.
             (Rmult_lt_0_compat _ _ pd pd, fun k hk => s _ _)).
     refine (ball_inside Rdist c (z (inr tt)) e _ _).
     change (Rabs (z (inr tt) - (z (inr tt) + k (inr tt))) < e - Rdist c (z (inr tt))).
-    assert (ek : z (inr tt) - (z (inr tt) + k (inr tt)) = - k (inr tt)) by ring_paths.
+    assert (ek : z (inr tt) - (z (inr tt) + k (inr tt)) = - k (inr tt)) by cring_paths.
     rewrite ek, Rabs_Ropp.
     refine (abs_lt_of_sqr_lt _ _ pd _).
     exact (Rle_lt_trans _ _ _ (last_sqr_le_dot k) hk).
@@ -134,16 +134,16 @@ Section Atlas.
     - refine ((up, _), ball_center Rdist t d pd).
       change (dot (phi i p - phi i p) (phi i p - phi i p) < d * d).
       assert (e0 : phi i p - phi i p = 0).
-      { apply path_forall; intro q. change (phi i p q - phi i p q = 0). ring_paths. }
+      { apply path_forall; intro q. change (phi i p q - phi i p q = 0). cring_paths. }
       rewrite e0, dot_zero_l. exact (Rmult_lt_0_compat _ _ pd pd).
     - intros [p' t'] [[up' bp'] bt]. refine (up', s _ _).
       change (dot (phi i p' - phi i p) (phi i p' - phi i p) < d * d) in bp'.
       change (Rabs (t - t') < d) in bt.
       pose proof (sqr_lt_of_abs_lt _ _ bt) as bt'.
       change (dot (phi i p' - phi i p) (phi i p' - phi i p) + (t' - t) * (t' - t) < r * r).
-      assert (et : (t' - t) * (t' - t) = (t - t') * (t - t')) by ring_paths.
+      assert (et : (t' - t) * (t' - t) = (t - t') * (t - t')) by cring_paths.
       assert (er : forall a b : R, a + a = b -> b * b = a * a + a * a + a * a + a * a).
-      { intros a b h. destruct h. ring_paths. }
+      { intros a b h. destruct h. cring_paths. }
       pose proof (Rmult_lt_0_compat _ _ pd pd) as pdd.
       rewrite et, (er d r (Rhalf_sum r)). linarith.
   Qed.

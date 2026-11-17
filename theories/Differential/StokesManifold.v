@@ -27,9 +27,9 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import FinSets Operations Notations Subsets Projective List RangeSum.
+From Quince.Hierarchy Require Import FinSets Operations Notations Subsets Projective List RangeSum CRingTactic.
 From Quince.Combinatorics Require Import ListSum ListSumMap.
-From Quince.Reals Require Import Axioms Ring Inequalities.
+From Quince.Reals Require Import Axioms Inequalities.
 From Quince.Algebra Require Import FreeModule.
 From Quince.Tensor Require Import WedgeOne.
 From Quince.Topology Require Import Space Subspace FilterLimit Hausdorff Compact.
@@ -93,7 +93,7 @@ Section StokesManifold.
     unfold half_chart_integral. apply ap. apply path_forall; intro y.
     destruct (LEM (half_interior (Vc i) y) _) as [iy | ny].
     - unfold half_top, hform_mult. rewrite (e i y _ (fst iy)). reflexivity.
-    - rewrite !(rind_out (half_interior (Vc i)) y ny). ring_paths.
+    - rewrite !(rind_out (half_interior (Vc i)) y ny). cring_paths.
   Qed.
 
   Theorem half_integral_ext (a b : tform) (ha : IsHF a) (sa : IsSHF a) (ca : IsCS a) (hb : IsHF b)
@@ -165,7 +165,7 @@ Section StokesManifold.
       { apply path_forall; intro q. exact (fprepend_basis q). }
       rewrite e. reflexivity.
     - rewrite (rind_out (cod c) t nt).
-      rewrite (rind_out (fun t' : fvec (R := R) n => Vc c.1 (fprepend 0 t')) t nt). ring_paths.
+      rewrite (rind_out (fun t' : fvec (R := R) n => Vc c.1 (fprepend 0 t')) t nt). cring_paths.
   Qed.
 
   Theorem stokes_one_chart (w : hform) (i : I) (K : M -> HProp) (cK : IsCompact K)
@@ -203,12 +203,12 @@ Section StokesManifold.
       { apply path_forall; intro t. destruct (LEM (Vc i (fprepend 0 t)) _) as [vt | nt].
         - destruct (np (tr ((psi i (fprepend 0 t); slice_boundary_point Uc phi psi Vc i t vt);
                             hchart_maps_from (IsHalfChart := hatlas_chart i) _ vt))).
-        - rewrite (rind_out (fun t' : fvec (R := R) n => Vc i (fprepend 0 t')) t nt). ring_paths. }
+        - rewrite (rind_out (fun t' : fvec (R := R) n => Vc i (fprepend 0 t')) t nt). cring_paths. }
       rewrite e1, (integral_zero (lebesgue_vec n)).
       refine ((manifold_integral_eq bdom chi theta cod _ _ _ _ _ nil
                  (fun _ e => Empty_rec e, fun p v => _))^).
       pose proof (issupportedin_boundary_form Uc phi psi Vc w hw K sw p (nb p) v) as z.
-      rewrite z. change (0 * 0 = 0 :> R). ring_paths.
+      rewrite z. change (0 * 0 = 0 :> R). cring_paths.
   Qed.
 
   (** A form that is [0] on every chart: both sides are [0]. *)
@@ -225,7 +225,7 @@ Section StokesManifold.
     assert (z : bform w hw p v = 0).
     { exact (boundary_form_chart Uc phi psi Vc w hw c p u v
              @ hz c.1 _ _ (chart_maps_to (IsChart := ischart_boundary Uc phi psi Vc c) p u)). }
-    rewrite z. change (0 * 0 = 0 :> R). ring_paths.
+    rewrite z. change (0 * 0 = 0 :> R). cring_paths.
   Qed.
 
   (** * 3. Sums *)
@@ -290,10 +290,10 @@ Section StokesManifold.
     : partial_sum w L i y v = list_sum (list_map (fun e => snd e (psi i y)) L) * w i y v.
   Proof.
     induction L as [|e L' IH].
-    - change (0 = 0 * w i y v :> R). ring_paths.
+    - change (0 = 0 * w i y v :> R). cring_paths.
     - change (snd e (psi i y) * w i y v + partial_sum w L' i y v
               = (snd e (psi i y) + list_sum (list_map (fun e => snd e (psi i y)) L')) * w i y v).
-      rewrite IH. ring_paths.
+      rewrite IH. cring_paths.
   Qed.
 
   Lemma ishalfform_partial_sum (w : hform) (hw : IsHF w) (L : list (I * (M -> R)))
@@ -318,13 +318,13 @@ Section StokesManifold.
   Lemma issupp_mult (f : M -> R) (w : hform) (K : M -> HProp) (sw : IsSupp w K)
     : IsSupp (mult f w) K.
   Proof.
-    intros i y vy nk v. unfold hform_mult. rewrite (sw i y vy nk v). ring_paths.
+    intros i y vy nk v. unfold hform_mult. rewrite (sw i y vy nk v). cring_paths.
   Qed.
 
   Lemma issupp_partial_sum (w : hform) (K : M -> HProp) (sw : IsSupp w K) (L : list (I * (M -> R)))
     : IsSupp (partial_sum w L) K.
   Proof.
-    intros i y vy nk v. rewrite partial_sum_value, (sw i y vy nk v). ring_paths.
+    intros i y vy nk v. rewrite partial_sum_value, (sw i y vy nk v). cring_paths.
   Qed.
 
   (** The multiple of [w] by a bump is supported in one chart. *)
@@ -339,8 +339,8 @@ Section StokesManifold.
               (fun x kc => sC x (snd kc)) _ hw hs hc ho).
     intros k y vy np v. unfold hform_mult.
     destruct (LEM (K (psi k y)) _) as [kp | nk].
-    - assert (nc : ~ C (psi k y)) by exact (fun cp => np (kp, cp)). rewrite (hC _ nc). ring_paths.
-    - rewrite (sw k y vy nk v). ring_paths.
+    - assert (nc : ~ C (psi k y)) by exact (fun cp => np (kp, cp)). rewrite (hC _ nc). cring_paths.
+    - rewrite (sw k y vy nk v). cring_paths.
   Qed.
 
   Theorem stokes_partial_sum (w : hform) (hw : IsHF w) (hs : IsSHF w) (K : M -> HProp)
@@ -372,8 +372,8 @@ Section StokesManifold.
     assert (e : forall i y v, Vc i y -> p i y v = w i y v).
     { intros i y v vy. unfold p. rewrite partial_sum_value.
       destruct (LEM (K (psi i y)) _) as [kp | nk].
-      - rewrite (h1 _ kp). ring_paths.
-      - rewrite (sw i y vy nk v). ring_paths. }
+      - rewrite (h1 _ kp). cring_paths.
+      - rewrite (sw i y vy nk v). cring_paths. }
     set (hp := ishalfform_partial_sum w hw t).
     set (sp := issmoothhalfform_partial_sum w hs t hb).
     set (cp := iscs_ext _ _ (fun i y v vy => (e i y v vy)^) hc).

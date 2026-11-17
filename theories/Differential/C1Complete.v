@@ -27,8 +27,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Truncations.Core ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Notations.
-From Quince.Reals Require Import Axioms Derived Ring Inequalities Abs AbsTriangle Dist.
+From Quince.Hierarchy Require Import Notations CRingTactic.
+From Quince.Reals Require Import Axioms Derived Inequalities Abs AbsTriangle Dist.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences CauchyComplete Continuity Derivatives
   UniformConvergence UniformDerivative DerivativeBound.
@@ -78,10 +78,10 @@ Section C1Complete.
                   ltac:(linarith) ltac:(linarith) ltac:(linarith) ltac:(linarith)) as h.
     pose proof (c1_fun_le_norm u a (Rle_refl a) hab) as ha.
     pose proof (Rabs_triang (c1_fun u x - c1_fun u a) (c1_fun u a)) as t.
-    assert (e : c1_fun u x - c1_fun u a + c1_fun u a = c1_fun u x) by ring_paths.
+    assert (e : c1_fun u x - c1_fun u a + c1_fun u a = c1_fun u x) by cring_paths.
     rewrite e in t.
     refine (Rle_trans _ _ _ t _).
-    refine (Rle_rewrite_r (_ : nrm u * Rabs (x - a) + nrm u = _) _); [ring_paths | linarith].
+    refine (Rle_rewrite_r (_ : nrm u * Rabs (x - a) + nrm u = _) _); [cring_paths | linarith].
   Qed.
 
   (** * 2. The limit of a Cauchy sequence *)

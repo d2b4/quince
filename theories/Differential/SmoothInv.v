@@ -26,8 +26,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Universes.TruncType.
-From Quince.Hierarchy Require Import FinSets Operations Notations Field DecField.
-From Quince.Reals Require Import Axioms Derived Ring Pow Order.
+From Quince.Hierarchy Require Import FinSets Operations Notations Field DecField CRingTactic.
+From Quince.Reals Require Import Axioms Derived Pow Order.
 From Quince.Algebra Require Import FreeModule.
 From Quince.Analysis Require Import OpenVec Derivatives ChainRule Reciprocal SmoothStep.
 From Quince.Topology Require Import Space RealContinuous EuclideanCompact.
@@ -59,7 +59,7 @@ Proof.
   refine (transport (derivable_pt_lim (rinv_deriv k) t) _ h).
   change (rinv_coef k * (INR k.+1 * pow (/ t) k * (-1 * / (t * t)))
           = (- INR k.+1 * rinv_coef k) * (/ t * (/ t * pow (/ t) k))).
-  rewrite (decfield_inv_mult t t ht ht). ring_paths.
+  rewrite (decfield_inv_mult t t ht ht). cring_paths.
 Qed.
 
 (** * 2. The reciprocal is smooth on the positive half line *)
@@ -81,7 +81,7 @@ Section Smooth.
     refine (issmoothon_ext _ _ _ (fun y _ => _)
               (issmoothon_tower_on rinv_deriv pos_line
                  (fun k y hy => rinv_deriv_derivable k _ (Rlt_neq _ hy)))).
-    change (1 * (/ y fin_last * 1) = / y fin_last). ring_paths.
+    change (1 * (/ y fin_last * 1) = / y fin_last). cring_paths.
   Qed.
 
   (** * 3. On a manifold *)

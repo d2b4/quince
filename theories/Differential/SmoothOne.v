@@ -22,8 +22,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core.
-From Quince.Hierarchy Require Import List Fin FinSets Operations Notations.
-From Quince.Reals Require Import Axioms Ring.
+From Quince.Hierarchy Require Import List Fin FinSets Operations Notations CRingTactic.
+From Quince.Reals Require Import Axioms.
 From Quince.Algebra Require Import FreeModule.
 From Quince.Analysis Require Import Derivatives ChainRule FrechetDerivative
   Gradient SmoothStep.
@@ -52,8 +52,8 @@ Section Tower.
     - intros w _ y uy i. rewrite (fin_one_last i).
       refine (derivable_pt_lim_ext (fun t => D (length w) (y fin_last + t)) _ 0 _ _
                 (derivable_pt_lim_shift _ _ 0 _ _)).
-      2:{ assert (e : y fin_last + 0 = y fin_last) by ring_paths. rewrite e. exact (hD _ _ uy). }
-      intro t. apply ap. change (y fin_last + t = y fin_last + t * 1). ring_paths.
+      2:{ assert (e : y fin_last + 0 = y fin_last) by cring_paths. rewrite e. exact (hD _ _ uy). }
+      intro t. apply ap. change (y fin_last + t = y fin_last + t * 1). cring_paths.
     - intros w _ y uy.
       assert (ey : (fun _ : Fin 1 => y fin_last) = y).
       { apply path_forall; intro i. rewrite (fin_one_last i). reflexivity. }

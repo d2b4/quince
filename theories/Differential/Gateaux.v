@@ -28,8 +28,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Truncations.Core.
-From Quince.Hierarchy Require Import Operations Notations Monoid Group.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Abs Dist.
+From Quince.Hierarchy Require Import Operations Notations Monoid Group CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Positivity Order Inequalities Abs Dist.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import Module ModuleHom.
 From Quince.Analysis Require Import Derivatives Rolle.
@@ -78,7 +78,7 @@ Section Gateaux.
     pose proof (Rabs_pos t) as at0.
     assert (sh : nE (scalar t h) < d).
     { rewrite ns. assert (q : d / (nE h + 1) * (nE h + 1) = d).
-      { field_paths. exact (Rlt_Req_neq' _ pm). }
+      { cfield_paths. repeat split; positivity. }
       pose proof (Rmult_lt_compat_r _ _ _ pm ht) as q2. rewrite q in q2.
       assert (Rabs t * nE h ≤ Rabs t * (nE h + 1)).
       { apply Rmult_le_compat_l; [exact at0 | linarith]. }
@@ -89,7 +89,7 @@ Section Gateaux.
     assert (r : J (y + scalar (0 + t) h) - J (y + scalar 0 h) - L h * t
                 = fremainder J y L (scalar t h)).
     { unfold fremainder. rewrite (Rplus_0_l t), plus_scalar_zero.
-      rewrite (modulehom_scalar L). change (scalar t (L h)) with (t * L h). ring_paths. }
+      rewrite (modulehom_scalar L). change (scalar t (L h)) with (t * L h). cring_paths. }
     rewrite r in qe. rewrite ns in b.
     pose proof (Rabs_pos_lt t nt) as pt.
     unfold Rdist.
@@ -97,10 +97,10 @@ Section Gateaux.
     assert (qb : q ≤ eps / (nE h + 1) * nE h).
     { refine (Rmult_le_reg_r _ _ _ pt _). rewrite qe.
       assert (k : eps / (nE h + 1) * nE h * Rabs t = eps / (nE h + 1) * (Rabs t * nE h))
-        by ring_paths.
+        by cring_paths.
       rewrite k. exact b. }
     assert (k : eps / (nE h + 1) * (nE h + 1) = eps).
-    { field_paths. exact (Rlt_Req_neq' _ pm). }
+    { cfield_paths. repeat split; positivity. }
     assert (k2 : eps / (nE h + 1) * nE h < eps / (nE h + 1) * (nE h + 1)).
     { apply Rmult_lt_compat_l; [exact pe' | linarith]. }
     rewrite k in k2. linarith.
@@ -135,7 +135,7 @@ Section Gateaux.
     rewrite (abgroup_comm y), (group_op_inv_cancel_r (scalar a h) y), (normed_scalar (abs := Rabs)).
     pose proof (Rabs_pos a) as a0.
     assert (q : d / (nE h + 1) * (nE h + 1) = d).
-    { field_paths. exact (Rlt_Req_neq' _ pm). }
+    { cfield_paths. repeat split; positivity. }
     pose proof (Rmult_lt_compat_r _ _ _ pm ha) as q2. rewrite q in q2.
     assert (Rabs a * nE h ≤ Rabs a * (nE h + 1)).
     { apply Rmult_le_compat_l; [exact a0 | linarith]. }

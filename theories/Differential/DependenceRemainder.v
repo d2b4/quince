@@ -32,8 +32,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import FinSets Notations OrderedRing OrderedField.
-From Quince.Reals Require Import Axioms Derived Ring Inequalities Abs AbsTriangle.
+From Quince.Hierarchy Require Import FinSets Notations OrderedRing OrderedField CRingTactic.
+From Quince.Reals Require Import Axioms Derived Inequalities Abs AbsTriangle.
 From Quince.Numbers Require Import Linarith.
 From Quince.Combinatorics Require Import ListSum FiniteSumRing.
 From Quince.Algebra Require Import FreeModule ModuleHom.
@@ -97,7 +97,7 @@ Section DependenceRemainder.
       pose proof (lipschitz_dependence a b hab f cf L L0 hL (x0 + h) x0 Y X (hphi _) (hphi _)
                     s s1 s2) as k.
       assert (e1 : (x0 + h) - x0 = h).
-      { apply path_forall. intro i. change (x0 i + h i + - x0 i = h i). ring_paths. }
+      { apply path_forall. intro i. change (x0 i + h i + - x0 i = h i). cring_paths. }
       rewrite e1 in k.
       assert (q : of_nat n * L * (s - a) ≤ of_nat n * L * (b - a)).
       { refine (Rmult_le_compat_l _ _ _ (Rmult_le_pos _ _ (of_nat_nonneg n) L0) _). linarith. }
@@ -120,7 +120,7 @@ Section DependenceRemainder.
         change (f s (Y s) i + - f s (X s) i + - A s (Psi h s) i
                 = f s (Y s) i + - f s (X s) i + - (A s (Y s) i + - A s (X s) i)
                   + (A s (Y s) i + - A s (X s) i + - A s (Psi h s) i)).
-        ring_paths. }
+        cring_paths. }
       rewrite q. refine (Rle_trans _ _ _ (inner_norm_triangle dot _ _) _).
       pose proof (dep_close s s1 s2) as c.
       pose proof (hr s (Y s) s1 s2 (Rle_trans _ _ _ c hh)) as k1.
@@ -193,7 +193,7 @@ Section DependenceRemainder.
       assert (q : x0 + h + PY - (x0 + PX) - (h + PP) = PY - PX - PP).
       { apply path_forall. intro i.
         change (x0 i + h i + PY i + - (x0 i + PX i) + - (h i + PP i) = PY i + - PX i + - PP i).
-        ring_paths. }
+        cring_paths. }
       rewrite q. refine (Rle_trans _ _ _ (norm_le_sum_coord _) _).
       assert (sc : sum_fin n (fun i => Rabs ((PY - PX - PP) i))
                    ≤ sum_fin n (fun _ => e * (nV h * E) * (t - a) + K * primitive th cth a t)).
@@ -207,7 +207,7 @@ Section DependenceRemainder.
                     (ltac:(linarith) : t - a ≤ b - a)) as k.
       assert (z : of_nat n * (e * (nV h * E) * (t - a) + K * primitive th cth a t)
                   = of_nat n * (e * (nV h * E)) * (t - a) + of_nat n * K * primitive th cth a t)
-        by ring_paths.
+        by cring_paths.
       rewrite z. linarith.
     Qed.
 

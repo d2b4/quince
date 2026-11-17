@@ -28,7 +28,7 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import FinSets Operations Notations Subsets Monoid.
-From Quince.Reals Require Import Axioms Ring.
+From Quince.Reals Require Import Axioms.
 From Quince.Algebra Require Import Module FreeModule.
 From Quince.Combinatorics Require Import ListSum FiniteTypes FiniteSum.
 From Quince.LinearAlgebra Require Import PermSum.

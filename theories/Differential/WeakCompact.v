@@ -30,8 +30,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations Projective.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs
+From Quince.Hierarchy Require Import Operations Notations Projective CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities Abs
   AbsTriangle Dist.
 From Quince.Algebra Require Import Module ModuleHom.
 From Quince.Analysis Require Import Sequences CauchyComplete AbsoluteSeries
@@ -54,7 +54,7 @@ Proof.
   refine (Rle_lt_trans _ _ _ (Rplus_le_compat _ _ _ _ (Rle_refl _) (Rdist_tri p' q q')) _).
   refine (Rlt_rewrite_r (y := eps / 2 / 2 + (eps / 2 + eps / 2 / 2)) _
             (Rplus_lt_compat _ _ _ _ h1 (Rplus_lt_compat _ _ _ _ h2 h3))).
-  field_lra; exact (Rlt_Req_neq' _ Rlt_0_2).
+  cfield_lra; exact (Rlt_neq _ Rlt_0_2).
 Qed.
 
 Section WeakCompact.
@@ -79,7 +79,7 @@ Section WeakCompact.
   Example inner_scaled_mult (k n : nat)
     : ((inner_norm ip (e k) + 1) * inner_scaled k n)%hierarchy = ip (e k) (u n).
   Proof.
-    unfold inner_scaled; field_paths; exact (Rlt_Req_neq' _ (norm_plus_one_pos (e k))).
+    unfold inner_scaled; cfield_paths; exact (Rlt_neq _ (norm_plus_one_pos (e k))).
   Qed.
 
   Lemma inner_scaled_bound (k n : nat) : Rabs (inner_scaled k n) ≤ M.
@@ -91,13 +91,13 @@ Section WeakCompact.
     rewrite Rabs_mult, (Rabs_pos_eq (/ _) (Rlt_le_incl _ _ (Rinv_pos _ hc))).
     apply (Rmult_le_reg_r _ _ _ hc).
     refine (Rle_rewrite_l (x := Rabs (ip (e k) (u n))) _ _).
-    { field_paths; exact (Rlt_Req_neq' _ hc). }
+    { cfield_paths; repeat split; positivity. }
     refine (Rle_trans _ _ _ (inner_abs_le_norm ip (e k) (u n)) _).
     refine (Rle_trans _ _ _ (Rmult_le_compat_l _ _ _ (inner_norm_nonneg ip (e k)) (hb n)) _).
-    refine (Rle_rewrite_r (y := inner_norm ip (e k) * M + M) _ _); [ring_paths|].
+    refine (Rle_rewrite_r (y := inner_norm ip (e k) * M + M) _ _); [cring_paths|].
     refine (Rle_rewrite_l (x := inner_norm ip (e k) * M + 0) _
               (Rplus_le_compat _ _ _ _ (Rle_refl _) hM)).
-    ring_paths.
+    cring_paths.
   Qed.
 
   Definition weak_index : nat -> nat
@@ -150,7 +150,7 @@ Section WeakCompact.
                 (Rle_trans _ _ _ hw (Rlt_le_incl _ _ (Rlt_plus_pos _ _ Rlt_0_1)))) _).
       refine (Rlt_rewrite_r (y := eps / 2 / 2 / (M + 1) * (M + 1)) _
                 (Rmult_lt_compat_r _ _ _ hM1 hk)).
-      field_lra; first [exact (Rlt_Req_neq' _ hM1) | exact (Rlt_Req_neq' _ Rlt_0_2)]. }
+      cfield_lra; first [exact (Rlt_neq _ hM1) | exact (Rlt_neq _ Rlt_0_2)]. }
     apply (Rdist_quarters _ _ _ _ eps (hout _ (hb _)) (hN n m hn hm)).
     rewrite Rdist_sym; exact (hout _ (hb _)).
   Qed.

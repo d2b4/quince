@@ -20,7 +20,7 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations Orders Subsets.
+From Quince.Hierarchy Require Import Operations Notations Orders Subsets CRingTactic.
 From Quince.Reals Require Import Axioms Ring Order.
 From Quince.Algebra Require Import FreeModule.
 From Quince.Topology Require Import Space FilterLimit.
@@ -49,14 +49,14 @@ Section Local.
     assert (q : ((fun x => (b; sb).1 x * f.1 x); issmoothfunction_mult Uc phi psi Vc _ _ sb f.2)
                 = smooth_const Uc phi psi Vc 0).
     { apply path_smooth_function. intro x. cbn. destruct (LEM (K x) _) as [k | nk].
-      - rewrite (hf x (sK x k)). ring_paths.
-      - rewrite (zK x nk). ring_paths. }
+      - rewrite (hf x (sK x k)). cring_paths.
+      - rewrite (zK x nk). cring_paths. }
     rewrite q, derivation_const, (hf p op) in e. cbn in e.
     assert (e' : b p * X.1 f = 0).
-    { transitivity (b p * X.1 f + 0 * X.1 (b; sb)); [ring_paths|]. exact e^. }
+    { transitivity (b p * X.1 f + 0 * X.1 (b; sb)); [cring_paths|]. exact e^. }
     transitivity ((inv (b p) * b p) * X.1 f).
-    { rewrite (Rinv_l_left _ (Rlt_neq _ pb)). ring_paths. }
-    transitivity (inv (b p) * (b p * X.1 f)); [ring_paths|]. rewrite e'. ring_paths.
+    { rewrite (Rinv_l_left _ (Rlt_neq _ pb)). cring_paths. }
+    transitivity (inv (b p) * (b p * X.1 f)); [cring_paths|]. rewrite e'. cring_paths.
   Qed.
 
   (** Equal near [p] gives equal values of [X]. *)
@@ -71,8 +71,8 @@ Section Local.
       as hd.
     pose proof (fst X.2 f g 1 (- 1) hd) as e.
     rewrite (derivation_zero_near p X (_; hd) O oO op) in e.
-    - transitivity (X.1 g + (1 * X.1 f + - 1 * X.1 g)); [ring_paths | rewrite <- e; ring_paths].
-    - intros z oz. cbn. rewrite (h z oz). ring_paths.
+    - transitivity (X.1 g + (1 * X.1 f + - 1 * X.1 g)); [cring_paths | rewrite <- e; cring_paths].
+    - intros z oz. cbn. rewrite (h z oz). cring_paths.
   Qed.
 
 End Local.

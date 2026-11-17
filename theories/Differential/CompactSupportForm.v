@@ -17,8 +17,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import List FinSets Operations Notations Projective.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Dist.
+From Quince.Hierarchy Require Import List FinSets Operations Notations Projective CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Dist.
 From Quince.Numbers Require Import Linarith.
 From Quince.Combinatorics Require Import ListSum FiniteSum.
 From Quince.Algebra Require Import Module FreeModule.
@@ -114,7 +114,7 @@ Section CompactSupport.
     pose proof (out_of_box s x nb) as hj. strip_truncations. destruct hj as [j out].
     rewrite (ext_deriv_basis _ _ hD x tt).
     refine (sum_fin_ext _ _ (fun _ => 0) (fun i => _) @ sum_fin_zero _).
-    rewrite (partial_vanishes x j out i). ring_paths.
+    rewrite (partial_vanishes x j out i). cring_paths.
   Qed.
 
   (** * 3. The faces of the larger box *)

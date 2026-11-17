@@ -30,8 +30,8 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import List FinSets Operations Notations Orders Monoid Ring
-  Update.
-From Quince.Reals Require Import Axioms Ring.
+  Update CRingTactic.
+From Quince.Reals Require Import Axioms.
 From Quince.Combinatorics Require Import ListSum FiniteTypes FiniteSum FiniteSumRing
   FinArith.
 From Quince.Algebra Require Import Module FreeModule Matrix MatrixRing SymmetricGroup.
@@ -107,7 +107,7 @@ Section PullbackPartials.
         exact (snd (fst (hPw (eb g))) nil _ p vp l).
       - intros p vp. exact (snd (hPw (eb g)) nil _ p vp). }
     assert (e0 : y + scalar 0 (fbasis n j) = y).
-    { apply path_forall; intro i. change (y i + 0 * fbasis n j i = y i :> R). ring_paths. }
+    { apply path_forall; intro i. change (y i + 0 * fbasis n j i = y i :> R). cring_paths. }
     assert (hprod : forall (f : Fin k -> fvec n -> R) (d : Fin k -> R),
                (forall a, rpartial (f a) y j (d a))
                -> rpartial (fun z => prod_fin k (fun a => f a z)) y j
@@ -125,7 +125,7 @@ Section PullbackPartials.
     { intros g a. refine (derivable_pt_lim_sum_fin n (fun c t => _) _ 0 _). intro c.
       pose proof (derivable_pt_lim_mult _ (fun _ => v a c) 0 _ 0 (hd2 (g a) c)
                     (derivable_pt_lim_const _ _)) as hm.
-      refine (transport (derivable_pt_lim _ 0) _ hm). ring_paths. }
+      refine (transport (derivable_pt_lim _ 0) _ hm). cring_paths. }
     assert (dE : rpartial E y j
               (fsum (fun g => sum_fin k (fun a => prod_fin k
                        (update (X := fun _ => R) (fun b => matrix_apply (Jac y) (v b) (g b)) a
@@ -155,7 +155,7 @@ Section PullbackPartials.
       fsum_instance. reflexivity. }
     rewrite fsum_plus.
     match goal with |- ?A + ?B = ?C + ?D =>
-      assert (eA : A = D); [| assert (eB : B = C); [| rewrite eA, eB; ring_paths]] end.
+      assert (eA : A = D); [| assert (eB : B = C); [| rewrite eA, eB; cring_paths]] end.
     - rewrite (sum_fin_ext k _ _ exW), <- !fsum_fin, fsum_swap. apply fsum_ext. intro g.
       rewrite fsum_fin. apply sum_fin_mult_r.
     - rewrite (sum_fin_ext m _ _ (fun l => ap (fun x => Pphi l [j] y * x) (exP l))), <- !fsum_fin.
@@ -164,7 +164,7 @@ Section PullbackPartials.
         by (intro l; apply fsum_mult_l).
       rewrite fsum_swap. apply fsum_ext. intro g.
       rewrite fsum_fin, sum_fin_mult_l. apply sum_fin_ext. intro l.
-      change (Jac y l j) with (Pphi l [j] y). ring_paths.
+      change (Jac y l j) with (Pphi l [j] y). cring_paths.
   Qed.
 
   (** So any partial of [φ* w] along [j] at [y] is that sum. *)
@@ -229,10 +229,10 @@ Section PullbackPartials.
            transitivity (sum_fin n (fun j => sum_fin n (fun c =>
                            x (L a) j * Pphi i [c, j] y * x e c))).
            { apply sum_fin_ext. intro j. rewrite sum_fin_mult_l. apply sum_fin_ext. intro c.
-             rewrite (sym j c). ring_paths. }
+             rewrite (sym j c). cring_paths. }
            rewrite sum_fin_swap. apply sum_fin_ext. intro c.
-           rewrite sum_fin_mult_l. apply sum_fin_ext. intro j. ring_paths. }
-    rewrite fsum_zero. ring_paths.
+           rewrite sum_fin_mult_l. apply sum_fin_ext. intro j. cring_paths. }
+    rewrite fsum_zero. cring_paths.
   Qed.
 
   (** * 3. [d] commutes with the pullback *)
@@ -252,7 +252,7 @@ Section PullbackPartials.
     2: { intro j. apply path_forall. intro u. exact (rpartial_pullback y uy j u _ (hQ u j)). }
     apply path_forall. intro v.
     rewrite ext_deriv_plus, (ext_deriv_hess y uy). cbv beta.
-    transitivity (ext_deriv Q1 y v); [ring_paths |].
+    transitivity (ext_deriv Q1 y v); [cring_paths |].
     unfold ext_deriv at 1, wedge, Q1.
     rewrite (sum_fin_ext n _ (fun j => sum_fin m (fun l =>
                wedge_alt (dx j y) (fun u => Pphi l [j] y * pullback phi Jac (Pw [l]) y u)

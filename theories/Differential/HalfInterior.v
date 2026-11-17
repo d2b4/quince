@@ -23,8 +23,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import FinSets Operations Notations Subsets Projective List.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle MinMax.
+From Quince.Hierarchy Require Import FinSets Operations Notations Subsets Projective List CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle MinMax.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import FreeModule Matrix MatrixRing.
 From Quince.LinearAlgebra Require Import DotProduct.
@@ -102,11 +102,11 @@ Section HalfInterior.
     refine (tr (W ⊓ near_set y d; (Rabs (G y) + 1; ((oO, (wy, _)), fun z hz az => _)))).
     - change (dot (y - y) (y - y) < d).
       assert (e : y - y = 0).
-      { apply path_forall; intro k. change (y k + - y k = 0). ring_paths. }
+      { apply path_forall; intro k. change (y k + - y k = 0). cring_paths. }
       rewrite e, dot_zero_l. exact pd.
     - destruct hz as [wz nz]. rewrite <- (eG z wz az).
       assert (s : y + (z - y) = z).
-      { apply path_forall; intro k. change (y k + (z k + - y k) = z k). ring_paths. }
+      { apply path_forall; intro k. change (y k + (z k + - y k) = z k). cring_paths. }
       pose proof (hd (z - y) nz) as q. rewrite s in q.
       change (dot (fun _ : Fin 1 => G z - G y) (fun _ => G z - G y) < 1 * 1) in q.
       rewrite dot_fin1 in q.
@@ -136,10 +136,10 @@ Section HalfInterior.
       pose proof (oO y oy) as q. strip_truncations. destruct q as [r [pr hr]].
       refine (tr (c; tr (y; (r; (_, fun z hz kz => _))))).
       - assert (e : y - y = 0).
-        { apply path_forall; intro k. change (y k + - y k = 0). ring_paths. }
+        { apply path_forall; intro k. change (y k + - y k = 0). cring_paths. }
         rewrite e, dot_zero_l. exact pr.
       - assert (s : y + (z - y) = z).
-        { apply path_forall; intro k. change (y k + (z k + - y k) = z k). ring_paths. }
+        { apply path_forall; intro k. change (y k + (z k + - y k) = z k). cring_paths. }
         pose proof (hr (z - y) hz) as q. rewrite s in q. exact (b z q kz). }
     pose proof (cK R V oV cov) as f.
     strip_truncations. destruct f as [l hl].
@@ -197,14 +197,14 @@ Section Integrable.
     destruct (LEM (half_interior A x) _) as [ix | nx].
     - destruct (LEM (K x) _) as [kx | nk].
       + rewrite (rind_in _ x ix), (rind_in _ x (hr x kx)).
-        assert (e : 1 * g x = g x) by ring_paths. rewrite e.
-        assert (e' : 1 * c = c) by ring_paths. rewrite e'.
+        assert (e : 1 * g x = g x) by cring_paths. rewrite e.
+        assert (e' : 1 * c = c) by cring_paths. rewrite e'.
         exact (Rle_trans _ _ _ (hc x kx) (Rle_abs c)).
       + rewrite (hz x (fst ix) nk).
-        assert (e : rind (half_interior A) x * 0 = 0) by ring_paths. rewrite e, Rabs_R0.
+        assert (e : rind (half_interior A) x * 0 = 0) by cring_paths. rewrite e, Rabs_R0.
         exact (Rabs_pos _).
     - rewrite (rind_out _ x nx).
-      assert (e : 0 * g x = 0) by ring_paths. rewrite e, Rabs_R0. exact (Rabs_pos _).
+      assert (e : 0 * g x = 0) by cring_paths. rewrite e, Rabs_R0. exact (Rabs_pos _).
   Qed.
 
 End Integrable.

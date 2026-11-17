@@ -20,9 +20,9 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Universes.TruncType.
-From Quince.Hierarchy Require Import FinSets Operations Notations Subsets Projective List.
+From Quince.Hierarchy Require Import FinSets Operations Notations Subsets Projective List CRingTactic.
 From Quince.Combinatorics Require Import ListSum ListSumMap.
-From Quince.Reals Require Import Axioms Derived Ring Order.
+From Quince.Reals Require Import Axioms Derived Order.
 From Quince.Algebra Require Import FreeModule.
 From Quince.Topology Require Import Space FilterLimit Compact.
 From Quince.Differential Require Import Chart Atlas SmoothMap ManifoldForm ManifoldFormPullback
@@ -79,8 +79,8 @@ Section TwoPartitions.
     destruct (LEM (Uc i (G q)) _) as [ui | ni].
     - destruct (LEM (Uc' j q) _) as [uj | nj].
       + destruct (nq (ui, uj)).
-      + rewrite (hD q (fun dq => nj (sD q dq))). ring_paths.
-    - rewrite (hC (G q) (fun cq => ni (sC _ cq))). ring_paths.
+      + rewrite (hD q (fun dq => nj (sD q dq))). cring_paths.
+    - rewrite (hC (G q) (fun cq => ni (sC _ cq))). cring_paths.
   Qed.
 
   (** Michor's double sum between two atlases. On [t], [ρ ∘ G] sums to [1] on [w]. *)
@@ -170,8 +170,8 @@ Section Invariance.
     refine (partition_integral_pullback Uc phi psi Vc Uc' phi' psi' Vc' F G hF hG hGF hFG w hw hs hc hcp
               ho t u ht (fun q v => _) (ispartitionof_on Uc' psi' Vc' K u hu hu1 w hK)).
     destruct (LEM (K q) _) as [kq | nk].
-    - rewrite (ht1 (G q) (tr (q; (kq, idpath)))). ring_paths.
-    - rewrite (hK q nk v). ring_paths.
+    - rewrite (ht1 (G q) (tr (q; (kq, idpath)))). cring_paths.
+    - rewrite (hK q nk v). cring_paths.
   Qed.
 
 End Invariance.

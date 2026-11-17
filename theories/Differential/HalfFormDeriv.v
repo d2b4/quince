@@ -19,8 +19,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import List FinSets Notations.
-From Quince.Reals Require Import Axioms Ring MinMax.
+From Quince.Hierarchy Require Import List FinSets Notations CRingTactic.
+From Quince.Reals Require Import Axioms MinMax.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import FreeModule.
 From Quince.Tensor Require Import Multilinear Alternating.
@@ -49,7 +49,7 @@ Section Reading.
     intros y _. refine (tr ((fun _ => Build_HProp Unit); ((fun _ _ => 0); ((isopenvec_full, tt), _)))).
     refine ((fun _ _ => _, fun v => issmoothon_const _ isopenvec_full 0), fun _ _ _ _ => idpath).
     split.
-    - constructor; intros; cbn beta; [ring_paths | change (0 = r * 0 :> R); ring_paths].
+    - constructor; intros; cbn beta; [cring_paths | change (0 = r * 0 :> R); cring_paths].
     - intros v a b q e. reflexivity.
   Qed.
 

@@ -14,9 +14,9 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Universes.TruncType
   Spaces.Nat.Core.
-From Quince.Hierarchy Require Import FinSets Operations Notations Subsets Projective List.
+From Quince.Hierarchy Require Import FinSets Operations Notations Subsets Projective List CRingTactic.
 From Quince.Combinatorics Require Import ListSum.
-From Quince.Reals Require Import Axioms Derived Ring Order.
+From Quince.Reals Require Import Axioms Derived Order.
 From Quince.Algebra Require Import FreeModule.
 From Quince.Topology Require Import Space.
 From Quince.Measure Require Import Borel MeasurableReal IndicatorReal Integrable
@@ -46,20 +46,20 @@ Section ChartSum.
   Lemma issupportedin_mult_l {k : nat} (f : M -> R) (a : manifold_form psi Vc k) (K : M -> HProp)
     (h : IsSupportedIn psi Vc a K) : IsSupportedIn psi Vc (mult f a) K.
   Proof.
-    intros p np v. change (f p * a p v = 0). rewrite (h p np v). ring_paths.
+    intros p np v. change (f p * a p v = 0). rewrite (h p np v). cring_paths.
   Qed.
 
   Lemma issupportedin_mult_r {k : nat} (f : M -> R) (a : manifold_form psi Vc k) (K : M -> HProp)
     (h : forall z, ~ K z -> f z = 0) : IsSupportedIn psi Vc (mult f a) K.
   Proof.
-    intros p np v. change (f p * a p v = 0). rewrite (h p np). ring_paths.
+    intros p np v. change (f p * a p v = 0). rewrite (h p np). cring_paths.
   Qed.
 
   Lemma mform_mult_comm {k : nat} (f g : M -> R) (a : manifold_form psi Vc k)
     : mult f (mult g a) = mult g (mult f a).
   Proof.
     apply path_forall; intro p. apply path_forall; intro v.
-    change (f p * (g p * a p v) = g p * (f p * a p v)). ring_paths.
+    change (f p * (g p * a p v) = g p * (f p * a p v)). cring_paths.
   Qed.
 
   Lemma top_mult (f : M -> R) (a : manifold_form psi Vc n) (i : I) (y : fvec (R := R) n)
@@ -72,16 +72,16 @@ Section ChartSum.
       = rind (Vc i) y * top (mult f a) i y + rind (Vc i) y * top (mult g a) i y.
   Proof.
     destruct (LEM (Vc i y) _) as [hy | ny].
-    - rewrite !(top_mult _ a i y hy). ring_paths.
-    - rewrite (rind_out (Vc i) y ny). ring_paths.
+    - rewrite !(top_mult _ a i y hy). cring_paths.
+    - rewrite (rind_out (Vc i) y ny). cring_paths.
   Qed.
 
   Lemma integrand_zero (a : manifold_form psi Vc n) (i : I) (y : fvec (R := R) n)
     : rind (Vc i) y * top (mult (fun _ => 0) a) i y = 0.
   Proof.
     destruct (LEM (Vc i y) _) as [hy | ny].
-    - rewrite (top_mult _ a i y hy). ring_paths.
-    - rewrite (rind_out (Vc i) y ny). ring_paths.
+    - rewrite (top_mult _ a i y hy). cring_paths.
+    - rewrite (rind_out (Vc i) y ny). cring_paths.
   Qed.
 
   (** In one chart, the integral of a sum of multiples is the sum of their integrals. *)

@@ -29,8 +29,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import FinSets Notations OrderedRing.
-From Quince.Reals Require Import Axioms Derived Ring Inequalities Abs AbsTriangle MinMax.
+From Quince.Hierarchy Require Import FinSets Notations OrderedRing CRingTactic.
+From Quince.Reals Require Import Axioms Derived Inequalities Abs AbsTriangle MinMax.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import Module FreeModule.
 From Quince.LinearAlgebra Require Import DotProduct.
@@ -92,7 +92,7 @@ Section DependenceSine.
     change (Rabs (cos (z fin_last) * v fin_last - cos (X t fin_last) * v fin_last)
             ≤ k * Rabs (v fin_last)).
     assert (q : cos (z fin_last) * v fin_last - cos (X t fin_last) * v fin_last
-                = (cos (z fin_last) - cos (X t fin_last)) * v fin_last) by ring_paths.
+                = (cos (z fin_last) - cos (X t fin_last)) * v fin_last) by cring_paths.
     rewrite q, Rabs_mult. refine (Rmult_le_compat_r _ _ _ (Rabs_pos _) _).
     pose proof (cos_lipschitz (z fin_last) (X t fin_last)).
     change ((z - X t) fin_last) with (z fin_last - X t fin_last) in hz. linarith.
@@ -144,7 +144,7 @@ Section DependenceSine.
   Proof.
     assert (eA : (fun s => sine_deriv s (sine_sol 0 s)) = fun _ v => v).
     { rewrite sine_sol_zero. apply path_forall; intro s; apply path_forall; intro v.
-      apply path_forall; intro i. change (cos 0 * v i = v i). rewrite cos_0. ring_paths. }
+      apply path_forall; intro i. change (cos 0 * v i = v i). rewrite cos_0. cring_paths. }
     pose proof (picard_time_pos (n := 1) 1 1 1 1 Rlt_0_1 Rlt_0_1 (Rlt_le_incl _ _ Rlt_0_1)
                   (Rlt_le_incl _ _ Rlt_0_1)) as p0.
     refine (differentiable_dependence_deriv 0 sine_time sine_field sine_deriv sine_hasfderiv
@@ -155,11 +155,11 @@ Section DependenceSine.
     - rewrite eA. intros s y e pe. exact (tr (e; (pe, fun _ z _ hz => hz))).
     - intros s v _ _. rewrite (ap10 (ap10 eA s) v), Rmult_1_l. exact (Rle_refl _).
     - rewrite eA. intro v. split.
-      + apply path_forall; intro i. change (exp 0 * v i = v i). rewrite exp_0. ring_paths.
+      + apply path_forall; intro i. change (exp 0 * v i = v i). rewrite exp_0. cring_paths.
       + intros s i _ _. change (derivable_pt_lim (fun r => exp r * v i) s (exp s * v i)).
         pose proof (derivable_pt_lim_scal (v i) exp s _ (derivable_pt_lim_exp s)) as k.
         assert (q : (fun y => v i * exp y) = (fun r => exp r * v i))
-          by (apply path_forall; intro r; ring_paths).
+          by (apply path_forall; intro r; cring_paths).
         rewrite q, (Rmult_comm (v i)) in k. exact k.
   Qed.
 

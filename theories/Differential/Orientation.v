@@ -28,8 +28,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import FinSets Operations Notations Subsets.
-From Quince.Reals Require Import Axioms Ring Order Inequalities.
+From Quince.Hierarchy Require Import FinSets Operations Notations Subsets CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Positivity Order Inequalities.
 From Quince.Algebra Require Import Module FreeModule MatrixRing.
 From Quince.LinearAlgebra Require Import Determinant Dual.
 From Quince.Topology Require Import Space.
@@ -77,12 +77,12 @@ Section Orientation.
   Proof.
     split.
     - intro h. refine ((fun _ _ _ => _), ((fun _ _ _ => _), fun i j y hy => _)).
-      + ring_paths.
+      + cring_paths.
       + exact (continuous_at_vec_const _ _).
-      + assert (e : 1 * det (jac i j y) * 1 = det (jac i j y)) by ring_paths.
+      + assert (e : 1 * det (jac i j y) * 1 = det (jac i j y)) by cring_paths.
         rewrite e. exact (h i j y hy).
     - intros h i j y hy. pose proof (snd (snd h) i j y hy) as p.
-      assert (e : 1 * det (jac i j y) * 1 = det (jac i j y)) by ring_paths.
+      assert (e : 1 * det (jac i j y) * 1 = det (jac i j y)) by cring_paths.
       rewrite e in p. exact p.
   Qed.
 
@@ -92,14 +92,14 @@ Section Orientation.
   Proof.
     destruct hs as [h1 [hc hp]].
     refine ((fun i y hy => _), ((fun i y hy => _), fun i j y hy => _)).
-    - refine (_ @ h1 i y hy). ring_paths.
+    - refine (_ @ h1 i y hy). cring_paths.
     - assert (e : (fun z (_ : Fin 1) => - s i z) = fun z (_ : Fin 1) => (-1) * s i z).
-      { apply path_forall; intro z. apply path_forall; intro a. ring_paths. }
+      { apply path_forall; intro z. apply path_forall; intro a. cring_paths. }
       rewrite e.
       exact (continuous_at_vec_scale (fun _ => -1) (fun z (_ : Fin 1) => s i z) y
                (continuous_at_vec_const (fun _ => -1) y) (hc i y hy)).
     - assert (e : - s j (tau i j y) * det (jac i j y) * - s i y
-                  = s j (tau i j y) * det (jac i j y) * s i y) by ring_paths.
+                  = s j (tau i j y) * det (jac i j y) * s i y) by cring_paths.
       rewrite e. exact (hp i j y hy).
   Qed.
 
@@ -108,15 +108,15 @@ Section Orientation.
   Proof.
     (** [(a b - 1) (a b + 1) = 0], and [a b + 1] is positive. *)
     assert (e : (a * b - 1) * (a * b + 1) = 0).
-    { transitivity ((a * a) * (b * b) - 1); [ring_paths |]. rewrite ha, hb. ring_paths. }
+    { transitivity ((a * a) * (b * b) - 1); [cring_paths |]. rewrite ha, hb. cring_paths. }
     assert (q : 0 < a * b + 1) by exact (Rplus_lt_0_compat _ _ p Rlt_0_1).
     assert (e1 : a * b - 1 = 0).
     { refine (_ @ ap (fun x => x * / (a * b + 1)) e @ _).
-      - field_paths. exact (Rlt_Req_neq' _ q).
-      - ring_paths. }
-    transitivity (a * (b * b)); [rewrite hb; ring_paths |].
-    transitivity ((a * b - 1) * b + b); [ring_paths |].
-    rewrite e1. ring_paths.
+      - cfield_paths. repeat split; positivity.
+      - cring_paths. }
+    transitivity (a * (b * b)); [rewrite hb; cring_paths |].
+    transitivity ((a * b - 1) * b + b); [cring_paths |].
+    rewrite e1. cring_paths.
   Qed.
 
   (** Over a transition of positive determinant the sign does not change. *)
@@ -129,9 +129,9 @@ Section Orientation.
     assert (hj : Vc j (tau i j y)) by exact (fst (transition_dom_next Uc phi psi Vc i j j y hy hy)).
     refine (sign_eq _ _ (h1 j _ hj) (h1 i y (fst hy)) _).
     refine (Rmult_lt_reg_l (det (jac i j y)) 0 _ p _).
-    assert (e : det (jac i j y) * 0 = 0) by ring_paths. rewrite e.
+    assert (e : det (jac i j y) * 0 = 0) by cring_paths. rewrite e.
     assert (e' : det (jac i j y) * (s j (tau i j y) * s i y)
-                 = s j (tau i j y) * det (jac i j y) * s i y) by ring_paths.
+                 = s j (tau i j y) * det (jac i j y) * s i y) by cring_paths.
     rewrite e'. exact q.
   Qed.
 
@@ -144,11 +144,11 @@ Section Orientation.
     pose proof (hp i j y hy) as q.
     assert (hj : Vc j (tau i j y)) by exact (fst (transition_dom_next Uc phi psi Vc i j j y hy hy)).
     refine (sign_eq _ _ (h1 j _ hj) _ _).
-    - refine (_ @ h1 i y (fst hy)). ring_paths.
+    - refine (_ @ h1 i y (fst hy)). cring_paths.
     - refine (Rmult_lt_reg_l (- det (jac i j y)) 0 _ (Ropp_lt_0 _ p) _).
-      assert (e : - det (jac i j y) * 0 = 0) by ring_paths. rewrite e.
+      assert (e : - det (jac i j y) * 0 = 0) by cring_paths. rewrite e.
       assert (e' : - det (jac i j y) * (s j (tau i j y) * - s i y)
-                   = s j (tau i j y) * det (jac i j y) * s i y) by ring_paths.
+                   = s j (tau i j y) * det (jac i j y) * s i y) by cring_paths.
       rewrite e'. exact q.
   Qed.
 

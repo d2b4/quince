@@ -25,8 +25,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Truncations.Core.
-From Quince.Hierarchy Require Import Notations.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle
+From Quince.Hierarchy Require Import Notations CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities Abs AbsTriangle
   Dist.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Continuity Derivatives Integral ParamContinuity
@@ -43,7 +43,7 @@ Definition HasDeriv2 (F : R -> R -> R) (u z p q : R) : Type
 Example hasderiv2_linear (c e u z : R) : HasDeriv2 (fun u z => c * u + e * z) u z c e.
 Proof.
   intros eps he. apply tr. exists 1. refine (Rlt_0_1, fun h k _ _ => _).
-  assert (E : c * (u + h) + e * (z + k) - (c * u + e * z) - (c * h + e * k) = 0) by ring_paths.
+  assert (E : c * (u + h) + e * (z + k) - (c * u + e * z) - (c * h + e * k) = 0) by cring_paths.
   rewrite E, Rabs_R0. pose proof (Rabs_pos h). pose proof (Rabs_pos k).
   refine (Rmult_le_pos _ _ (Rlt_le_incl _ _ he) _). linarith.
 Qed.
@@ -79,9 +79,9 @@ Proof.
   pose proof (Rabs_pos al) as A. pose proof (Rabs_pos be) as B.
   assert (pK : 0 < Rabs al + Rabs be + 1) by linarith.
   set (K := Rabs al + Rabs be + 1) in *.
-  assert (eK : eps / K * K = eps) by (field_paths; exact (Rlt_Req_neq' _ pK)).
+  assert (eK : eps / K * K = eps) by (cfield_paths; repeat split; positivity).
   refine (Trunc_functor (-1) _ (hF (eps / K) (Rdiv_pos _ _ he pK))). intros [d [pd hd]].
-  assert (dK : d / K * K = d) by (field_paths; exact (Rlt_Req_neq' _ pK)).
+  assert (dK : d / K * K = d) by (cfield_paths; repeat split; positivity).
   exists (d / K). refine (Rdiv_pos _ _ pd pK, fun k nk hk => _).
   pose proof (Rlt_rewrite_l (Rdist_0_r k) hk) as hk'.
   pose proof (Rabs_pos k) as k0.
@@ -96,9 +96,9 @@ Proof.
   pose proof (hd _ _ ka kb) as E.
   pose proof (quotient_error (fun s => F (u + s * al) (z + s * be)) t (p * al + q * be) k nk) as Q.
   cbn beta in Q.
-  assert (e1 : u + (t + k) * al = u + t * al + k * al) by ring_paths.
-  assert (e2 : z + (t + k) * be = z + t * be + k * be) by ring_paths.
-  assert (e3 : (p * al + q * be) * k = p * (k * al) + q * (k * be)) by ring_paths.
+  assert (e1 : u + (t + k) * al = u + t * al + k * al) by cring_paths.
+  assert (e2 : z + (t + k) * be = z + t * be + k * be) by cring_paths.
+  assert (e3 : (p * al + q * be) * k = p * (k * al) + q * (k * be)) by cring_paths.
   rewrite e1, e2 in Q |- *. rewrite e3 in Q.
   rewrite !Rabs_mult in E.
   set (M := eps / K) in *.
@@ -106,9 +106,9 @@ Proof.
   assert (R1 : Rabs ((F (u + t * al + k * al) (z + t * be + k * be) - F (u + t * al) (z + t * be))
                      / k - (p * al + q * be)) * Rabs k
                ≤ (M * (Rabs al + Rabs be)) * Rabs k).
-  { rewrite Q. refine (Rle_trans _ _ _ E _). refine (Rle_rewrite_r _ (Rle_refl _)). ring_paths. }
+  { rewrite Q. refine (Rle_trans _ _ _ E _). refine (Rle_rewrite_r _ (Rle_refl _)). cring_paths. }
   pose proof (Rmult_le_reg_r _ _ _ (Rabs_pos_lt k nk) R1) as R2.
-  assert (MK : M * K = M * (Rabs al + Rabs be) + M) by (unfold K; ring_paths).
+  assert (MK : M * K = M * (Rabs al + Rabs be) + M) by (unfold K; cring_paths).
   assert (M0 : 0 < M) by exact (Rdiv_pos _ _ he pK).
   unfold Rdist. linarith.
 Qed.

@@ -17,9 +17,9 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders RangeSum List.
+From Quince.Hierarchy Require Import Operations Notations Orders RangeSum List CRingTactic.
 From Quince.Combinatorics Require Import ListSum ListSumMap.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
+From Quince.Reals Require Import Axioms Derived Order Inequalities.
 
 Local Open Scope hierarchy_scope.
 
@@ -60,7 +60,7 @@ Section Labels.
   Proof.
     induction l as [| j l IH]; [reflexivity |].
     change (label_delta i j + label_count l i = 0).
-    rewrite (label_delta_neq i j (fun p => n (inl p^))), (IH (fun h => n (inr h))). ring_paths.
+    rewrite (label_delta_neq i j (fun p => n (inl p^))), (IH (fun h => n (inr h))). cring_paths.
   Qed.
 
   (** The labels of [0, ..., N - 1], each once. *)
@@ -93,20 +93,20 @@ Section Labels.
         change ((label_delta i i0 + label_count (label_list a N) i = 0)
                 + (label_delta i i0 + label_count (label_list a N) i = 1)).
         destruct (LEM (i = i0) _) as [p | np].
-        * destruct p. rewrite label_delta_eq, z. right. ring_paths.
+        * destruct p. rewrite label_delta_eq, z. right. cring_paths.
         * rewrite (label_delta_neq i i0 np).
-          destruct (h01 i) as [q | q]; rewrite q; [left | right]; ring_paths.
+          destruct (h01 i) as [q | q]; rewrite q; [left | right]; cring_paths.
       + intros k hk. destruct (leq_succ_dichotomy hk) as [p | p].
         * destruct (path_nat_succ _ _ p). destruct (a k) as [i0 |]; [| exact tt].
           destruct (LEM (label_count (label_list a k) i0 = 0) _) as [z | nz].
           -- change (label_delta i0 i0 + label_count (label_list a k) i0 = 1).
-             rewrite label_delta_eq, z. ring_paths.
+             rewrite label_delta_eq, z. cring_paths.
           -- destruct (h01 i0) as [q | q]; [destruct (nz q) | exact q].
         * pose proof (hlt k p) as hk'. revert hk'. destruct (a k) as [i |]; [| intros; exact tt].
           intro hk'. destruct (a N) as [i0 |]; [| exact hk'].
           destruct (LEM (label_count (label_list a N) i0 = 0) _) as [z | nz]; [| exact hk'].
           change (label_delta i i0 + label_count (label_list a N) i = 1).
-          rewrite (label_delta_neq i i0); [rewrite hk'; ring_paths |].
+          rewrite (label_delta_neq i i0); [rewrite hk'; cring_paths |].
           intro e. destruct e. destruct (R1_neq_R0 (hk'^ @ z)).
   Qed.
 
@@ -125,8 +125,8 @@ Section Labels.
     pose proof (hc N (leq_refl _)) as h. unfold label_mask. revert h.
     destruct (a N) as [i |]; intro h.
     - change (sum_range c N + label_count l i * c N = sum_range c N + c N).
-      rewrite h. ring_paths.
-    - rewrite h, list_sum_map_zero. ring_paths.
+      rewrite h. cring_paths.
+    - rewrite h, list_sum_map_zero. cring_paths.
   Qed.
 
 End Labels.

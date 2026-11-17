@@ -21,8 +21,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import FinSets Operations Notations Subsets.
-From Quince.Reals Require Import Axioms Ring.
+From Quince.Hierarchy Require Import FinSets Operations Notations Subsets CRingTactic.
+From Quince.Reals Require Import Axioms.
 From Quince.Combinatorics Require Import ListSum FiniteSum FiniteSumRing FiniteTypes FiniteDecidable.
 From Quince.Algebra Require Import Module FreeModule Matrix MatrixRing.
 From Quince.Topology Require Import Space.
@@ -166,7 +166,7 @@ Section ChartJacobian.
                         (chart_maps_to (IsChart := atlas_chart j) (F p) u') l))).
     - apply sum_fin_ext; intro k.
       rewrite (chart_partial_after g i j p u u' k), sum_fin_mult_l.
-      apply sum_fin_ext; intro l. ring_paths.
+      apply sum_fin_ext; intro l. cring_paths.
     - refine (sum_fin_swap _ _ _ @ _). apply sum_fin_ext; intro l.
       rewrite sum_fin_mult_r. reflexivity.
   Qed.

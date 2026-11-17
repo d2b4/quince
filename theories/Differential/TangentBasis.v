@@ -30,8 +30,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Universes.TruncType.
-From Quince.Hierarchy Require Import FinSets Operations Notations Orders Subsets.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
+From Quince.Hierarchy Require Import FinSets Operations Notations Orders Subsets CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.Combinatorics Require Import ListSum FiniteSum FiniteSumRing.
 From Quince.Algebra Require Import FreeModule.
@@ -72,7 +72,7 @@ Section TangentBasis.
       * (chart_derivation Uc phi psi Vc i p u j).1 f)
       = sum_fin n (fun j => v j * (chart_derivation Uc phi psi Vc i p u j).1 f)
         + sum_fin n (fun j => w j * (chart_derivation Uc phi psi Vc i p u j).1 f)).
-    rewrite <- sum_fin_plus. apply sum_fin_ext; intro j. ring_paths.
+    rewrite <- sum_fin_plus. apply sum_fin_ext; intro j. cring_paths.
   Qed.
 
   Lemma chart_vector_scale (i : I) (p : M) (u : Uc i p) (a : R) (v : fvec (R := R) n)
@@ -82,7 +82,7 @@ Section TangentBasis.
     apply path_tangent_space; intro f. change (sum_fin n (fun j => a * v j
       * (chart_derivation Uc phi psi Vc i p u j).1 f)
       = a * sum_fin n (fun j => v j * (chart_derivation Uc phi psi Vc i p u j).1 f)).
-    rewrite sum_fin_mult_l. apply sum_fin_ext; intro j. ring_paths.
+    rewrite sum_fin_mult_l. apply sum_fin_ext; intro j. cring_paths.
   Qed.
 
   (** The standard basis goes to the chart derivations. *)
@@ -93,7 +93,7 @@ Section TangentBasis.
     refine (_ @ dot_fbasis_r (fun j => (chart_derivation Uc phi psi Vc i p u j).1 f) k).
     change (sum_fin n (fun j => fbasis n k j * (chart_derivation Uc phi psi Vc i p u j).1 f)
             = sum_fin n (fun j => (chart_derivation Uc phi psi Vc i p u j).1 f * fbasis n k j)).
-    apply sum_fin_ext; intro j. ring_paths.
+    apply sum_fin_ext; intro j. cring_paths.
   Qed.
 
   (** * 2. The cut-off coordinates under the chart derivations *)
@@ -113,7 +113,7 @@ Section TangentBasis.
     { refine (transport (rpartial _ c k) _
                 (derivable_pt_lim_plus _ _ _ _ _ (rpartial_coord j c k)
                    (derivable_pt_lim_const (- c j) _))).
-      ring_paths. }
+      cring_paths. }
     apply chart_partial_eq.
     pose proof (rpartial_mult _ _ c k _ _ (chart_partial_spec Uc phi psi Vc bb i c vp k) hcoord) as h.
     cbn beta in h. rewrite lp in h.
@@ -122,7 +122,7 @@ Section TangentBasis.
     - intros q hq.
       assert (bq : vec_closed_ball c rho (c + q)).
       { assert (e : (c + q) - c = q)
-          by (apply path_forall; intro l; change (c l + q l - c l = q l); ring_paths).
+          by (apply path_forall; intro l; change (c l + q l - c l = q l); cring_paths).
         change (dot ((c + q) - c) ((c + q) - c) ≤ rho * rho). rewrite e.
         exact (Rlt_le_incl _ _ hq). }
       pose proof (sB _ bq) as vq.
@@ -133,7 +133,7 @@ Section TangentBasis.
       rewrite (chart_right (IsChart := atlas_chart i) _ vq). reflexivity.
     - change (chart_partial Uc phi psi Vc bb i c vp k * (c j - c j)
               + chart_bump Uc phi i c rho p * fbasis n j k = ball_bump c rho c * fbasis n j k).
-      rewrite (chart_bump_on Uc phi i c rho p u). change (phi i p) with c. ring_paths.
+      rewrite (chart_bump_on Uc phi i c rho p u). change (phi i p) with c. cring_paths.
   Qed.
 
   (** * 3. The equivalence *)
@@ -156,7 +156,7 @@ Section TangentBasis.
     assert (pB : 0 < B).
     { apply ball_bump_pos.
       assert (e : phi i p - phi i p = 0)
-        by (apply path_forall; intro k; change (phi i p k - phi i p k = 0); ring_paths).
+        by (apply path_forall; intro k; change (phi i p k - phi i p k = 0); cring_paths).
       rewrite e, dot_zero_l. exact (Rmult_lt_0_compat _ _ prho prho). }
     refine (isequiv_adjointify (chart_vector i p u)
               (fun X j => X.1 (chart_coord Uc phi psi Vc i (phi i p) rho sB j) / B) _ _).
@@ -168,18 +168,17 @@ Section TangentBasis.
       transitivity (/ B * sum_fin n (fun j => chart_partial Uc phi psi Vc f i (phi i p)
                     (chart_maps_to (IsChart := atlas_chart i) p u) j
                     * X.1 (chart_coord Uc phi psi Vc i (phi i p) rho sB j))).
-      + rewrite sum_fin_mult_l. apply sum_fin_ext; intro j. field_paths.
-        exact (Rlt_Req_neq' _ pB).
+      + rewrite sum_fin_mult_l. apply sum_fin_ext; intro j. cfield_paths. repeat split; positivity.
       + refine (ap (fun s => / B * s) e^ @ _). change (/ B * (B * X.1 f) = X.1 f).
-        field_paths. exact (Rlt_Req_neq' _ pB).
+        cfield_paths. repeat split; positivity.
     - intro v. apply path_forall; intro j.
       change (sum_fin n (fun k => v k * (chart_derivation Uc phi psi Vc i p u k).1
                                      (chart_coord Uc phi psi Vc i (phi i p) rho sB j)) / B = v j).
       rewrite (sum_fin_ext n _ (fun k => B * (v k * fbasis n j k))).
       + rewrite <- sum_fin_mult_l. change (B * dot v (fbasis n j) / B = v j).
-        rewrite dot_fbasis_r. field_paths. exact (Rlt_Req_neq' _ pB).
+        rewrite dot_fbasis_r. cfield_paths. repeat split; positivity.
       + intro k. rewrite (chart_coord_partial i p u rho prho sB j k). change (ball_bump _ _ _) with B.
-        ring_paths.
+        cring_paths.
   Qed.
 
   (** A chart at [p] gives the tangent space as [Rⁿ]. *)

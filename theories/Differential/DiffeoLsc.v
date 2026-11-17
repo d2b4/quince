@@ -26,8 +26,8 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Fin Operations Notations Orders OrderedRing Subsets
-  RangeSum Projective.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle MinMax.
+  RangeSum Projective CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle MinMax.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import FreeModule Matrix.
 From Quince.LinearAlgebra Require Import Determinant.
@@ -124,7 +124,7 @@ Section Lsc.
         rewrite <- of_real_fin, (of_real_mult_nonneg _ _ (step_weight m).2).
         apply ap. change ((half_pow m) * (level_step (dyadic (S k) m) (F x) * Rabs (det (Dg x)))
                 = half_pow m * level_step (dyadic (S k) m) (F x) * Rabs (det (Dg x))).
-        ring_paths. }
+        cring_paths. }
       rewrite e. apply of_real_le.
       exact (Rmult_le_compat_r _ _ _ (Rabs_pos _) (dyadic_step_le m (F x) (F0 x))).
     - rewrite (indicator_out U x nu), ennreal_mult_zero_l.

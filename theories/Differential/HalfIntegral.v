@@ -22,9 +22,9 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import FinSets Operations Notations Subsets Projective List.
+From Quince.Hierarchy Require Import FinSets Operations Notations Subsets Projective List CRingTactic.
 From Quince.Combinatorics Require Import ListSum.
-From Quince.Reals Require Import Axioms Ring.
+From Quince.Reals Require Import Axioms.
 From Quince.Algebra Require Import FreeModule.
 From Quince.Topology Require Import Space FilterLimit Compact.
 From Quince.Measure Require Import Borel IndicatorReal Integrable IntegralLinear VecSigma
@@ -65,8 +65,8 @@ Section HalfIntegral.
   Proof.
     refine (hb, fun i y v vy => _).
     destruct (LEM (K (psi i y)) _) as [kp | nk].
-    - rewrite (h1 _ kp). ring_paths.
-    - rewrite (hw i y vy nk v). ring_paths.
+    - rewrite (h1 _ kp). cring_paths.
+    - rewrite (hw i y vy nk v). cring_paths.
   Qed.
 
   Theorem exists_half_partition (w : hform) (hc : IsCS w)
@@ -110,7 +110,7 @@ Section HalfIntegral.
     : half_integral w hw hs hc ho = 0.
   Proof.
     refine (half_integral_eq w hw hs hc ho nil (fun _ e => Empty_rec e, fun i y v vy => _)).
-    rewrite (hz i y v vy). ring_paths.
+    rewrite (hz i y v vy). cring_paths.
   Qed.
 
   (** * 3. One chart, and sums *)
@@ -138,7 +138,7 @@ Section HalfIntegral.
               * (f (psi i y) * (half_top a i y + half_top b i y))
             = rind (half_interior (Vc i)) y * (f (psi i y) * half_top a i y)
               + rind (half_interior (Vc i)) y * (f (psi i y) * half_top b i y)).
-    ring_paths.
+    cring_paths.
   Qed.
 
   Theorem half_integral_plus (a b : hform) (hwa : IsHF a) (hwb : IsHF b) (hsa : IsSHF a)
@@ -157,7 +157,7 @@ Section HalfIntegral.
     { intros i y vy np v. exact (hL i y vy (fun k => np (tr (inr k))) v). }
     assert (sp : IsSupp (hform_plus a b) (join K L)).
     { intros i y vy np v. unfold hform_plus.
-      rewrite (sa i y vy np v), (sb i y vy np v). ring_paths. }
+      rewrite (sa i y vy np v), (sb i y vy np v). cring_paths. }
     rewrite (half_integral_eq _ hw hs hc ho t (ishalfpartitionof_on _ t hb h1 _ sp)),
       (half_integral_eq a hwa hsa hca ho t (ishalfpartitionof_on _ t hb h1 _ sa)),
       (half_integral_eq b hwb hsb hcb ho t (ishalfpartitionof_on _ t hb h1 _ sb)).

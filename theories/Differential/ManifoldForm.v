@@ -25,8 +25,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
-From Quince.Hierarchy Require Import FinSets Operations Notations Update.
-From Quince.Reals Require Import Axioms Ring Pow.
+From Quince.Hierarchy Require Import FinSets Operations Notations Update CRingTactic.
+From Quince.Reals Require Import Axioms Pow.
 From Quince.Algebra Require Import Module FreeModule.
 From Quince.Topology Require Import Space.
 From Quince.Tensor Require Import Multilinear Alternating Wedge WedgeComm WedgeAssoc.
@@ -78,15 +78,15 @@ Section ManifoldForm.
       + intros v i x y.
         refine (ap011 plus (multilinear_plus (f := a p) v i x y)
                   (multilinear_plus (f := b p) v i x y) @ _).
-        unfold mform_plus. ring_paths.
+        unfold mform_plus. cring_paths.
       + intros v i r x.
         refine (ap011 plus (multilinear_scalar (f := a p) v i r x)
                   (multilinear_scalar (f := b p) v i r x) @ _).
         change (r * a p (update v i x) + r * b p (update v i x)
                 = r * (a p (update v i x) + b p (update v i x))).
-        ring_paths.
+        cring_paths.
     - intros v x y q e. unfold mform_plus.
-      rewrite (alternating_eq (a p) v x y q e), (alternating_eq (b p) v x y q e). ring_paths.
+      rewrite (alternating_eq (a p) v x y q e), (alternating_eq (b p) v x y q e). cring_paths.
   Qed.
 
   Lemma ismanifoldform_mult {k : nat} (f : M -> R) (a : manifold_form k)
@@ -96,13 +96,13 @@ Section ManifoldForm.
     - constructor.
       + intros v i x y.
         refine (ap (mult (f p)) (multilinear_plus (f := a p) v i x y) @ _).
-        unfold mform_mult. ring_paths.
+        unfold mform_mult. cring_paths.
       + intros v i r x.
         refine (ap (mult (f p)) (multilinear_scalar (f := a p) v i r x) @ _).
         change (f p * (r * a p (update v i x)) = r * (f p * a p (update v i x))).
-        ring_paths.
+        cring_paths.
     - intros v x y q e. unfold mform_mult.
-      rewrite (alternating_eq (a p) v x y q e). ring_paths.
+      rewrite (alternating_eq (a p) v x y q e). cring_paths.
   Qed.
 
   (** * 3. The wedge *)

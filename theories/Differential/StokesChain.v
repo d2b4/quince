@@ -36,8 +36,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle.
-From Quince.Hierarchy Require Import List ListPairs FinSets FinNat Operations Notations Projective.
-From Quince.Reals Require Import Axioms Ring Pow.
+From Quince.Hierarchy Require Import List ListPairs FinSets FinNat Operations Notations Projective CRingTactic.
+From Quince.Reals Require Import Axioms Pow.
 From Quince.Combinatorics Require Import ListSum FiniteSum.
 From Quince.Algebra Require Import FreeModule Matrix.
 From Quince.Tensor Require Import IteratedPartialsOpen.
@@ -65,8 +65,8 @@ Section Integral.
     : chain_integral (s ++ s') w = chain_integral s w + chain_integral s' w.
   Proof.
     induction s as [| a s IH]; cbn.
-    - unfold chain_integral. ring_paths.
-    - unfold chain_integral in *. rewrite IH. ring_paths.
+    - unfold chain_integral. cring_paths.
+    - unfold chain_integral in *. rewrite IH. cring_paths.
   Qed.
 
   Lemma chain_integral_fin_list {n k : nat} (m : nat) (f : Fin m -> R * singular_cube n k)
@@ -76,7 +76,7 @@ Section Integral.
   Proof.
     induction m as [| m IH]; cbn.
     - reflexivity.
-    - unfold chain_integral in *. rewrite IH. ring_paths.
+    - unfold chain_integral in *. rewrite IH. cring_paths.
   Qed.
 
 End Integral.
@@ -105,8 +105,8 @@ Section Boundary.
     : chain_integral (chain_scale a s) w = a * chain_integral s w.
   Proof.
     induction s as [| b s IH]; cbn.
-    - unfold chain_integral. ring_paths.
-    - unfold chain_integral, chain_scale in *. rewrite IH. ring_paths.
+    - unfold chain_integral. cring_paths.
+    - unfold chain_integral, chain_scale in *. rewrite IH. cring_paths.
   Qed.
 
   Lemma chain_integral_cube_boundary {n k : nat} (c : singular_cube n k.+1) (w : form n k)
@@ -116,7 +116,7 @@ Section Boundary.
              - cube_integral (face c.1 i 0) (face_jacobian c.2 i 0) w)).
   Proof.
     unfold cube_boundary. rewrite chain_integral_app, !chain_integral_fin_list.
-    rewrite <- sum_fin_plus. apply sum_fin_ext. intro i. cbn. ring_paths.
+    rewrite <- sum_fin_plus. apply sum_fin_ext. intro i. cbn. cring_paths.
   Qed.
 
 End Boundary.

@@ -24,8 +24,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import FinSets Operations Notations Subsets Projective.
-From Quince.Reals Require Import Axioms Derived Ring Abs Inequalities.
+From Quince.Hierarchy Require Import FinSets Operations Notations Subsets Projective CRingTactic.
+From Quince.Reals Require Import Axioms Derived Abs Inequalities.
 From Quince.Algebra Require Import Module FreeModule Matrix MatrixRing.
 From Quince.LinearAlgebra Require Import Determinant Dual.
 From Quince.Tensor Require Import Multilinear Alternating AlternatingDet.
@@ -121,18 +121,18 @@ Section HalfChartIntegral.
   Proof.
     apply path_forall; intro y. cbn.
     destruct (LEM (half_interior (dom j i) y) _) as [d | nd].
-    - rewrite (rind_in (half_interior (dom j i)) y d). ring_paths.
+    - rewrite (rind_in (half_interior (dom j i)) y d). cring_paths.
     - rewrite (rind_out (half_interior (dom j i)) y nd).
       destruct (LEM (half_interior (Vc j) y) _) as [v | nv].
       + assert (z : half_top w j y = 0).
         { refine (half_top_out w _ hO j y (fst v) _). intros [ui _].
           exact (nd ((fst v, ui), snd v)). }
-        rewrite z. ring_paths.
-      + rewrite (rind_out (half_interior (Vc j)) y nv). ring_paths.
+        rewrite z. cring_paths.
+      + rewrite (rind_out (half_interior (Vc j)) y nv). cring_paths.
   Qed.
 
   Local Lemma top_arith (a D c : R) (e : a = D * c) : 1 * a = 1 * (1 * c * D).
-  Proof. rewrite e. ring_paths. Qed.
+  Proof. rewrite e. cring_paths. Qed.
 
   (** Over [i], the reading is the integrand of the change of variables. *)
   Local Lemma integrand_i (ho : IsOrientedHalfAtlas Uc phi psi Vc)
@@ -155,8 +155,8 @@ Section HalfChartIntegral.
       + assert (z : half_top w i x = 0).
         { refine (half_top_out w _ hO i x (fst v) _). intros [_ uj].
           exact (nd ((fst v, uj), snd v)). }
-        rewrite z. ring_paths.
-      + rewrite (rind_out (half_interior (Vc i)) x nv). ring_paths.
+        rewrite z. cring_paths.
+      + rewrite (rind_out (half_interior (Vc i)) x nv). cring_paths.
   Qed.
 
   Theorem half_chart_integral_transition (ho : IsOrientedHalfAtlas Uc phi psi Vc)

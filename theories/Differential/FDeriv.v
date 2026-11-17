@@ -34,8 +34,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Truncations.Core.
-From Quince.Hierarchy Require Import Operations Notations Monoid Group.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities MinMax Abs.
+From Quince.Hierarchy Require Import Operations Notations Monoid Group CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities MinMax Abs.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import Module ModuleHom.
 From Quince.Analysis Require Import Sequences.
@@ -88,8 +88,8 @@ Section FDeriv.
       exact (ap (fun a => a * nE v) (Rabs_pos_eq _ (Rlt_le_incl _ _ pt))). }
     assert (small : t * nE v < d).
     { assert (e1 : t * (nE v + 1) = d).
-      { unfold t. field_paths. exact (Rlt_Req_neq' _ pm). }
-      assert (e2 : t * (nE v + 1) = t * nE v + t) by ring_paths.
+      { unfold t. cfield_paths. repeat split; positivity. }
+      assert (e2 : t * (nE v + 1) = t * nE v + t) by cring_paths.
       rewrite e2 in e1. linarith. }
     assert (s1 : nE (scalar t v) < d1).
     { rewrite nh. exact (Rlt_le_trans _ _ _ small (Rmin_l _ _)). }
@@ -106,7 +106,7 @@ Section FDeriv.
     rewrite e3, (normed_scalar (abs := Rabs) (nrm := nF)),
       (Rabs_pos_eq _ (Rlt_le_incl _ _ pt)) in tri.
     apply (Rmult_le_reg_l _ _ _ pt).
-    assert (e4 : t * ((eps + eps) * nE v) = eps * (t * nE v) + eps * (t * nE v)) by ring_paths.
+    assert (e4 : t * ((eps + eps) * nE v) = eps * (t * nE v) + eps * (t * nE v)) by cring_paths.
     rewrite e4. linarith.
   Qed.
 
@@ -122,8 +122,8 @@ Section FDeriv.
       set (q := e / (2 * (nE v + 1))) in *.
       pose proof (fsmall_diff_bound f x L L' s s' v q pq) as b.
       assert (e1 : (q + q) * (nE v + 1) = e).
-      { unfold q. field_paths. split; [exact (Rlt_Req_neq' _ pm) | exact (Rlt_Req_neq' _ Rlt_0_2)]. }
-      assert (e2 : (q + q) * (nE v + 1) = (q + q) * nE v + (q + q)) by ring_paths.
+      { unfold q. cfield_paths. repeat split; positivity. }
+      assert (e2 : (q + q) * (nE v + 1) = (q + q) * nE v + (q + q)) by cring_paths.
       rewrite e2 in e1. linarith. }
     pose proof (Rle_0_epsilon _ key) as z.
     pose proof (Rle_antisym _ _ z (normed_nonneg (abs := Rabs) (nrm := nF) _)) as e0.
@@ -187,7 +187,7 @@ Section FDeriv.
     pose proof (normed_triangle (abs := Rabs) (nrm := nF) (fremainder f x L h)
                   (fremainder g x L' h)) as t.
     assert (k : eps / 2 * nE h + eps / 2 * nE h = eps * nE h).
-    { field_paths. exact (Rlt_Req_neq' _ Rlt_0_2). }
+    { cfield_paths. repeat split; positivity. }
     linarith.
   Qed.
 
@@ -210,9 +210,9 @@ Section FDeriv.
     pose proof (Rmult_le_pos _ _ (Rlt_le_incl _ _ pq) (normed_nonneg (abs := Rabs) (nrm := nE) h))
       as b0.
     assert (e1 : (Rabs c + 1) * q = eps).
-    { unfold q. field_paths. exact (Rlt_Req_neq' _ pc1). }
+    { unfold q. cfield_paths. repeat split; positivity. }
     assert (k : Rabs c * (q * nE h) + q * nE h = eps * nE h).
-    { rewrite <- e1. ring_paths. }
+    { rewrite <- e1. cring_paths. }
     linarith.
   Qed.
 
@@ -223,7 +223,7 @@ End FDeriv.
 Example fremainder_mult (a x h : R)
   : fremainder (fun y => a * y) x (fun v => a * v) h = 0.
 Proof.
-  unfold fremainder. ring_paths.
+  unfold fremainder. cring_paths.
 Qed.
 
 Example fsmall_const (c x : R) : fsmall Rabs Rabs (fun _ => c) x (fun _ => 0).

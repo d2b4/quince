@@ -27,8 +27,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Truncations.Core.
-From Quince.Hierarchy Require Import Operations Notations Monoid Group.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities MinMax Abs.
+From Quince.Hierarchy Require Import Operations Notations Monoid Group CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities MinMax Abs.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import Module ModuleHom.
 From Quince.Functional Require Import Normed NormedInstances BoundedLinear.
@@ -63,7 +63,7 @@ Section FDerivChain.
     pose proof (normed_triangle (abs := Rabs) (nrm := nF) (fremainder f x L h) (L h)) as t.
     pose proof (h1 h hh) as b1. rewrite Rmult_1_l in b1.
     pose proof (hc h) as b2.
-    assert (k : (1 + c) * nE h = nE h + c * nE h) by ring_paths.
+    assert (k : (1 + c) * nE h = nE h + c * nE h) by cring_paths.
     rewrite k. linarith.
   Qed.
 
@@ -79,8 +79,8 @@ Section FDerivChain.
     pose proof (b h (Rlt_le_trans _ _ _ hh (Rmin_l _ _))) as b1.
     pose proof (Rmult_lt_compat_l _ _ _ pC1 (Rlt_le_trans _ _ _ hh (Rmin_r _ _))) as b2.
     assert (e1 : (C + 1) * (eps / (C + 1)) = eps).
-    { field_paths. exact (Rlt_Req_neq' _ pC1). }
-    assert (e2 : (C + 1) * nE h = C * nE h + nE h) by ring_paths.
+    { cfield_paths. repeat split; positivity. }
+    assert (e2 : (C + 1) * nE h = C * nE h + nE h) by cring_paths.
     rewrite e1, e2 in b2.
     pose proof (normed_nonneg (abs := Rabs) (nrm := nE) h).
     linarith.
@@ -130,11 +130,11 @@ Section FDerivChain.
     set (k := f (x + h) - f x).
     pose proof (normed_nonneg (abs := Rabs) (nrm := nE) h) as n0.
     pose proof (h1 h hh1) as b1. change (nF k ≤ C * nE h) in b1.
-    assert (e3 : (C + 1) * nE h = C * nE h + nE h) by ring_paths.
+    assert (e3 : (C + 1) * nE h = C * nE h + nE h) by cring_paths.
     assert (kd : nF k < d2).
     { pose proof (Rmult_lt_compat_l _ _ _ pC1 hh2) as q.
       assert (q1 : (C + 1) * (d2 / (C + 1)) = d2).
-      { field_paths. exact (Rlt_Req_neq' _ pC1). }
+      { cfield_paths. repeat split; positivity. }
       rewrite q1, e3 in q. linarith. }
     assert (b1' : nF k ≤ (C + 1) * nE h).
     { rewrite e3. linarith. }
@@ -143,13 +143,11 @@ Section FDerivChain.
     pose proof (Rmult_le_pos _ _ (Rlt_le_incl _ _ pe2) n0) as b0.
     pose proof (Rle_trans _ _ _ (hM (fremainder f x L h)) (Rmult_le_compat_l _ _ _ pM (h3 h hh3))) as b3.
     assert (k1 : e1 * ((C + 1) * nE h) = eps / 2 * nE h).
-    { unfold e1. field_paths.
-      split; [exact (Rlt_Req_neq' _ Rlt_0_2) | exact (Rlt_Req_neq' _ pC1)]. }
+    { unfold e1. cfield_paths. repeat split; positivity. }
     assert (k2 : cM * (e2 * nE h) + e2 * nE h = eps / 2 * nE h).
-    { unfold e2. field_paths.
-      split; [exact (Rlt_Req_neq' _ Rlt_0_2) | exact (Rlt_Req_neq' _ pM1)]. }
+    { unfold e2. cfield_paths. repeat split; positivity. }
     assert (k3 : eps / 2 * nE h + eps / 2 * nE h = eps * nE h).
-    { field_paths. exact (Rlt_Req_neq' _ Rlt_0_2). }
+    { cfield_paths. repeat split; positivity. }
     pose proof (normed_triangle (abs := Rabs) (nrm := nG) (fremainder g (f x) M k)
                   (M (fremainder f x L h))) as t.
     rewrite k1 in b2'.

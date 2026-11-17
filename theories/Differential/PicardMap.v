@@ -28,8 +28,8 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import FinSets Operations Notations Monoid Group
-  OrderedRing OrderedField.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Dist MinMax.
+  OrderedRing OrderedField CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities Abs Dist MinMax.
 From Quince.Numbers Require Import Linarith.
 From Quince.Combinatorics Require Import FiniteSumRing.
 From Quince.Algebra Require Import Module FreeModule.
@@ -195,10 +195,10 @@ Section PicardMap.
     rewrite picard_fun_minus. cbn.
     refine (Rle_lt_trans _ _ _ (picard_int_norm_le x B hB u t u1 u2 t1 t2) _).
     assert (k1 : of_nat n * (B * Rabs (t - u)) ≤ K * (e / (K + 1))).
-    { refine (Rle_rewrite_l (_ : K * Rabs (t - u) = _) _); [unfold K; ring_paths | ].
+    { refine (Rle_rewrite_l (_ : K * Rabs (t - u) = _) _); [unfold K; cring_paths | ].
       exact (Rmult_le_compat_l _ _ _ K0 (Rlt_le_incl _ _ hu)). }
     assert (k2 : (K + 1) * (e / (K + 1)) = e).
-    { field_paths. exact (Rlt_Req_neq' _ (ltac:(linarith) : 0 < K + 1)). }
+    { cfield_paths. repeat split; positivity. }
     assert (k3 : K * (e / (K + 1)) < (K + 1) * (e / (K + 1))).
     { refine (Rmult_lt_compat_r _ _ _ hr _). linarith. }
     linarith.

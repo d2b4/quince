@@ -29,8 +29,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics ExcludedMiddle.
-From Quince.Hierarchy Require Import Notations.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs.
+From Quince.Hierarchy Require Import Notations CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities Abs.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences Continuity Derivatives ChainRule Integral
   IntegralLinear IntegralAdditive IntegralContinuous IntegralPositive ImproperShift
@@ -74,7 +74,7 @@ Section Rise.
       rewrite (RiemannInt_ext_on _ (fun _ => 0) x c _
                  (Riemann_integrable_const 0 x c (Rlt_le_incl _ _ xc))
                  (fun t _ t2 => tent_left t t2)).
-      rewrite RiemannInt_const. ring_paths.
+      rewrite RiemannInt_const. cring_paths.
   Qed.
 
   Lemma rise_mid (x : R) (hx : c ≤ x) : rise c e x = RiemannInt _ c x (ti c x hx).
@@ -88,7 +88,7 @@ Section Rise.
       pose proof (fst (RiemannInt_bounds _ c x 0 1 (ti c x (Rlt_le_incl _ _ cx))
                          (fun t _ _ => tent_nonneg _ _ _ t) (fun t _ _ => tent_le_one _ _ _ t)))
         as B.
-      assert (z : 0 * (x - c) = 0) by ring_paths. rewrite z in B. exact B.
+      assert (z : 0 * (x - c) = 0) by cring_paths. rewrite z in B. exact B.
   Qed.
 
   Lemma rise_right (x : R) (hx : c + e ≤ x) : rise c e x = rise c e (c + e).
@@ -98,7 +98,7 @@ Section Rise.
     rewrite <- (RiemannInt_Chasles _ c (c + e) x (ti c (c + e) ce) (ti (c + e) x hx)).
     rewrite (RiemannInt_ext_on _ (fun _ => 0) (c + e) x _ (Riemann_integrable_const 0 _ x hx)
                (fun t t1 _ => tent_right t t1)).
-    rewrite RiemannInt_const. ring_paths.
+    rewrite RiemannInt_const. cring_paths.
   Qed.
 
   Lemma rise_le (x : R) : rise c e x ≤ rise c e (c + e).
@@ -114,7 +114,7 @@ Section Rise.
     pose proof (fst (RiemannInt_bounds _ x (c + e) 0 1 (ti x (c + e) (Rlt_le_incl _ _ xe))
                        (fun t _ _ => tent_nonneg _ _ _ t) (fun t _ _ => tent_le_one _ _ _ t)))
       as B.
-    assert (z : 0 * (c + e - x) = 0) by ring_paths. rewrite z in B. linarith.
+    assert (z : 0 * (c + e - x) = 0) by cring_paths. rewrite z in B. linarith.
   Qed.
 
   Lemma rise_top_pos : 0 < rise c e (c + e).
@@ -148,12 +148,12 @@ Definition var_plateau_deriv `{ExcludedMiddle} (c d e x : R) : R
      - rise c e x * tent c (c + e) (e / 2) (c + d - x).
 
 Example plateau_at_start `{ExcludedMiddle} (c d e : R) : var_plateau c d e c = 0.
-Proof. unfold var_plateau. rewrite rise_at_start. ring_paths. Qed.
+Proof. unfold var_plateau. rewrite rise_at_start. cring_paths. Qed.
 
 Example plateau_deriv_at_start `{ExcludedMiddle} (c d e : R) (pe : 0 < e)
   : var_plateau_deriv c d e c = 0.
 Proof.
-  unfold var_plateau_deriv. rewrite rise_at_start, (tent_left c e pe c (Rle_refl c)). ring_paths.
+  unfold var_plateau_deriv. rewrite rise_at_start, (tent_left c e pe c (Rle_refl c)). cring_paths.
 Qed.
 
 Section Plateau.
@@ -167,18 +167,18 @@ Section Plateau.
     : derivable_pt_lim (fun t => rise c e (c + d - t)) x (- tent c (c + e) (e / 2) (c + d - x)).
   Proof.
     pose proof (derivable_pt_lim_affine (rise c e) (c + d) (- 1) x _ (derivable_rise c e _)) as D.
-    assert (ex : c + d + x * - 1 = c + d - x) by ring_paths. rewrite ex in D.
+    assert (ex : c + d + x * - 1 = c + d - x) by cring_paths. rewrite ex in D.
     refine (derivable_pt_lim_ext _ _ x _ (fun t => ap (rise c e) _)
               (transport (derivable_pt_lim _ x) _ D)).
-    - ring_paths.
-    - ring_paths.
+    - cring_paths.
+    - cring_paths.
   Qed.
 
   Lemma derivable_plateau (x : R) : derivable_pt_lim (var_plateau c d e) x (var_plateau_deriv c d e x).
   Proof.
     refine (transport (derivable_pt_lim _ x) _
               (derivable_pt_lim_mult _ _ x _ _ (derivable_rise c e x) (derivable_rise_reflect x))).
-    unfold var_plateau_deriv. ring_paths.
+    unfold var_plateau_deriv. cring_paths.
   Qed.
 
   Lemma continuity_plateau_deriv (x : R) : continuity_pt (var_plateau_deriv c d e) x.
@@ -196,17 +196,17 @@ Section Plateau.
   Lemma plateau_out (x : R) (h : (x ≤ c) + (d ≤ x)) : var_plateau c d e x = 0.
   Proof.
     unfold var_plateau. destruct h as [xc | dx].
-    - rewrite (rise_left c e pe x xc). ring_paths.
-    - assert (r : c + d - x ≤ c) by linarith. rewrite (rise_left c e pe _ r). ring_paths.
+    - rewrite (rise_left c e pe x xc). cring_paths.
+    - assert (r : c + d - x ≤ c) by linarith. rewrite (rise_left c e pe _ r). cring_paths.
   Qed.
 
   Lemma plateau_deriv_out (x : R) (h : (x ≤ c) + (d ≤ x)) : var_plateau_deriv c d e x = 0.
   Proof.
     unfold var_plateau_deriv. destruct h as [xc | dx].
     - assert (r : c + e ≤ c + d - x) by linarith.
-      rewrite (tent_left c e pe x xc), (tent_right c e pe _ r). ring_paths.
+      rewrite (tent_left c e pe x xc), (tent_right c e pe _ r). cring_paths.
     - assert (l : c + e ≤ x) by linarith. assert (r : c + d - x ≤ c) by linarith.
-      rewrite (tent_right c e pe x l), (tent_left c e pe _ r). ring_paths.
+      rewrite (tent_right c e pe x l), (tent_left c e pe _ r). cring_paths.
   Qed.
 
   Lemma plateau_abs (x : R) : Rabs (var_plateau c d e x) ≤ m * m.
@@ -247,7 +247,7 @@ Section Plateau.
                 (derivable_pt_lim_minus _ _ x _ _
                    (derivable_pt_lim_scal (2 * k) _ x _ (derivable_plateau x))
                    (derivable_pt_lim_scal (k * k) _ x _ (derivable_pt_lim_id x)))).
-      unfold f. ring_paths. }
+      unfold f. cring_paths. }
     pose (pf := continuity_implies_RiemannInt f c (c + e) ce
                   (fun x _ _ => continuity_pt_minus _ _ x
                                   (continuity_pt_scal _ _ x (continuity_plateau_deriv x))
@@ -261,11 +261,11 @@ Section Plateau.
       unfold f. pose proof (Rle_0_sqr (var_plateau_deriv c d e x - k)) as S.
       assert (E : (var_plateau_deriv c d e x - k) * (var_plateau_deriv c d e x - k)
                   = var_plateau_deriv c d e x * var_plateau_deriv c d e x
-                    - (2 * k * var_plateau_deriv c d e x - k * k)) by ring_paths.
+                    - (2 * k * var_plateau_deriv c d e x - k * k)) by cring_paths.
       rewrite E in S. linarith. }
     assert (V : 2 * k * (m * m) - k * k * (c + e) - (2 * k * (0 * m) - k * k * c)
                 = m * m * (m * m) / e)
-      by (unfold k; field_paths; exact (Rlt_Req_neq' _ pe)).
+      by (unfold k; cfield_paths; repeat split; positivity).
     rewrite I, V in L. exact L.
   Qed.
 

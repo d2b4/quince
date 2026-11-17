@@ -23,8 +23,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import List FinSets Operations Notations Update.
-From Quince.Reals Require Import Axioms Ring.
+From Quince.Hierarchy Require Import List FinSets Operations Notations Update CRingTactic.
+From Quince.Reals Require Import Axioms.
 From Quince.Algebra Require Import Module FreeModule.
 From Quince.Tensor Require Import Multilinear Alternating.
 From Quince.Analysis Require Import Derivatives OpenVec PartialIncrement.
@@ -111,7 +111,7 @@ Section Deriv.
   Lemma isformon_form_zero {k : nat} : IsFormOn (n := n) (k := k) U (fun _ _ => 0).
   Proof.
     intros _ _. split.
-    - constructor; intros; cbn beta; [ring_paths | change (0 = r * 0 :> R); ring_paths].
+    - constructor; intros; cbn beta; [cring_paths | change (0 = r * 0 :> R); cring_paths].
     - intros v a b q e. reflexivity.
   Qed.
 
@@ -125,15 +125,15 @@ Section Deriv.
     - constructor.
       + intros v i s t. unfold form_sub.
         refine (ap011 (fun p q => p - q) (multilinear_plus (f := a y) v i s t)
-                  (multilinear_plus (f := b y) v i s t) @ _). ring_paths.
+                  (multilinear_plus (f := b y) v i s t) @ _). cring_paths.
       + intros v i c s. unfold form_sub.
         refine (ap011 (fun p q => p - q) (multilinear_scalar (f := a y) v i c s)
                   (multilinear_scalar (f := b y) v i c s) @ _).
         change (c * a y (update v i s) - c * b y (update v i s)
                 = c * (a y (update v i s) - b y (update v i s))).
-        ring_paths.
+        cring_paths.
     - intros v s t q e. unfold form_sub.
-      rewrite (alternating_eq (a y) v s t q e), (alternating_eq (b y) v s t q e). ring_paths.
+      rewrite (alternating_eq (a y) v s t q e), (alternating_eq (b y) v s t q e). cring_paths.
   Qed.
 
   Lemma issmoothon_sub (f g : fvec (R := R) n -> R) (hf : IsSmoothOn U f) (hg : IsSmoothOn U g)
@@ -142,7 +142,7 @@ Section Deriv.
     refine (issmoothon_ext U (fun y => f y + (- (1)) * g y) _ (fun y _ => _)
               (issmoothon_plus U oU _ _ hf
                  (issmoothon_mult U oU _ _ (issmoothon_const U oU _) hg))).
-    ring_paths.
+    cring_paths.
   Qed.
 
   Lemma issmoothformon_sub {k : nat} (a b : form n k) (ha : IsSmoothFormOn U a)
@@ -197,7 +197,7 @@ Section Deriv.
   Proof.
     destruct k as [|k].
     - intros x ux. apply path_forall; intro v. unfold form_sub.
-      rewrite (ap10 (ha x ux) v), (ap10 (hb x ux) v). change (0 - 0 = 0 :> R). ring_paths.
+      rewrite (ap10 (ha x ux) v), (ap10 (hb x ux) v). change (0 - 0 = 0 :> R). cring_paths.
     - cbn in ha, hb. strip_truncations. destruct ha as [p [hp ep]], hb as [q [hq eq]].
       refine (tr (form_sub p q; (issmoothformon_sub p q hp hq, fun D hD x ux => _))).
       set (Dp := fun j => form_family U oU p (snd hp) [j]).

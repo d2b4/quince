@@ -23,8 +23,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle.
-From Quince.Hierarchy Require Import List FinSets FinNat Operations Notations Projective.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Pow.
+From Quince.Hierarchy Require Import List FinSets FinNat Operations Notations Projective CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Pow.
 From Quince.Combinatorics Require Import ListSum.
 From Quince.Algebra Require Import FreeModule.
 From Quince.Analysis Require Import OpenVec OpenSubsets.
@@ -72,7 +72,7 @@ Section Cube.
                               * ext_deriv (fun j => P [j]) t (fun q => fbasis k.+1 q))).
     { apply ap, path_forall. intro t.
       destruct (LEM (unit_cube k.+1 t) _) as [ct | ct];
-        [| rewrite (rind_out _ _ ct); ring_paths].
+        [| rewrite (rind_out _ _ ct); cring_paths].
       apply ap.
       exact (ap10 (pullback_ext_deriv_on W oW U oU c hc Pc hPc w Pw hw hPw P hP t (hW t ct))^ _). }
     rewrite (stokes_unit_cube_on W oW hW (pullback c J w) P (isformon_pullback W U c J hc w hw) hP).
@@ -88,13 +88,13 @@ Section Cube.
                               * pullback (face c i s) (face_jacobian J i s) w t
                                   (fun q => fbasis k q))).
     { intros s s0 s1. apply path_forall. intro t.
-      destruct (LEM (unit_cube k t) _) as [ct | ct]; [| rewrite (rind_out _ _ ct); ring_paths].
+      destruct (LEM (unit_cube k t) _) as [ct | ct]; [| rewrite (rind_out _ _ ct); cring_paths].
       rewrite (cube_clamp_id _ _ (unit_cube_vec_insert k i s t ct s0 s1)).
       exact (ap (fun r => _ * r) (pullback_face c J w i s t)^). }
     refine (_ @ integral_face_minus (fun y => f (cube_clamp k.+1 y)) (IsContinuous0 := cf) i
               @ _).
     - apply ap, path_forall. intro t.
-      destruct (LEM (unit_cube k t) _) as [ct | ct]; [| rewrite (rind_out _ _ ct); ring_paths].
+      destruct (LEM (unit_cube k t) _) as [ct | ct]; [| rewrite (rind_out _ _ ct); cring_paths].
       rewrite (cube_clamp_id _ _ (unit_cube_vec_insert k i 1 t ct p01 (Rle_refl _))),
         (cube_clamp_id _ _ (unit_cube_vec_insert k i 0 t ct (Rle_refl _) p01)).
       reflexivity.

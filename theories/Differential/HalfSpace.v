@@ -21,8 +21,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import FinSets Operations Notations Subsets.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Dist MinMax.
+From Quince.Hierarchy Require Import FinSets Operations Notations Subsets CRingTactic.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle Dist MinMax.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import FreeModule.
 From Quince.LinearAlgebra Require Import DotProduct EuclideanNorm.
@@ -84,7 +84,7 @@ Section HalfSpace.
     pose proof (cauchy_schwarz k (fbasis n j)) as h.
     rewrite (dot_fbasis_r k j), (dot_fbasis_r (fbasis n j) j) in h.
     assert (e : fbasis n j j = 1 :> R) by exact (kronecker_refl n j).
-    assert (e1 : dot k k * 1 = dot k k) by ring_paths.
+    assert (e1 : dot k k * 1 = dot k k) by cring_paths.
     rewrite e, e1 in h. exact h.
   Qed.
 
@@ -101,7 +101,7 @@ Section HalfSpace.
     pose proof (coord_sq_le_dot k fin_zero) as hc.
     pose proof (Rlt_le_trans _ _ _ hk (Rmin_r _ _)) as hm.
     assert (hs : k fin_zero * k fin_zero ≤ (- y fin_zero) * (- y fin_zero)).
-    { assert (e : (- y fin_zero) * (- y fin_zero) = y fin_zero * y fin_zero) by ring_paths.
+    { assert (e : (- y fin_zero) * (- y fin_zero) = y fin_zero * y fin_zero) by cring_paths.
       rewrite e. linarith. }
     pose proof (Rle_abs (k fin_zero)) as ha.
     pose proof (abs_le_of_sq_le (k fin_zero) (- y fin_zero) ltac:(linarith) hs) as hb.

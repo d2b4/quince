@@ -31,8 +31,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import FinSets Notations OrderedRing OrderedField.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Dist MinMax.
+From Quince.Hierarchy Require Import FinSets Notations OrderedRing OrderedField CRingTactic CFieldTactic.
+From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities Abs Dist MinMax.
 From Quince.Numbers Require Import Linarith.
 From Quince.Combinatorics Require Import FiniteSumRing FiniteTypes.
 From Quince.Algebra Require Import FreeModule.
@@ -91,7 +91,7 @@ Section PicardUnique.
       pose proof (snd (h i).2 s (Rlt_le_trans _ _ _ hs (hr i))) as q.
       unfold Rdist in q. rewrite Rabs_minus_sym in q. exact (Rlt_le_incl _ _ q). }
     assert (k2 : (of_nat n + 1) * e' = e).
-    { unfold e'. field_paths. exact (Rlt_Req_neq' _ (ltac:(linarith) : 0 < of_nat n + 1)). }
+    { unfold e'. cfield_paths. repeat split; positivity. }
     assert (k3 : of_nat n * e' < (of_nat n + 1) * e').
     { refine (Rmult_lt_compat_r _ _ _ he' _). linarith. }
     linarith.
@@ -144,7 +144,7 @@ Section PicardUnique.
       { intros s h1 h2. rewrite (sol_integrand s h1 (Rle_trans _ _ _ h2 t2)).
         exact (snd hX s i h1 (Rle_trans _ _ _ h2 t2)). }
       rewrite (picard_int_riemann a b hab f cf sol_cmap i t t1 pr).
-      rewrite (FTC_Riemann (fun s => X s i) _ a t pr hd), (fst hX). ring_paths.
+      rewrite (FTC_Riemann (fun s => X s i) _ a t pr hd), (fst hX). cring_paths.
     Qed.
 
   End Solution.
@@ -227,7 +227,7 @@ Proof.
   pose proof (picard_time_pos (n := n) T delta M L T0 delta0 M0 L0) as p0.
   pose proof (picard_time_le (n := n) T delta M L) as p1.
   assert (e : t0 + picard_time (n := n) T delta M L - t0 = picard_time (n := n) T delta M L)
-    by ring_paths.
+    by cring_paths.
   assert (hab : t0 ≤ t0 + picard_time (n := n) T delta M L) by linarith.
   refine (ivp_unique t0 _ hab f cf x0 delta (Rlt_le_incl _ _ delta0) M L M0 L0
             (fun s y s1 s2 => hM s y s1 _) (fun s y z s1 s2 => hL s y z s1 _) _ _

@@ -20,9 +20,9 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import FinSets Operations Notations Subsets.
+From Quince.Hierarchy Require Import FinSets Operations Notations Subsets CRingTactic.
 From Quince.Combinatorics Require Import ListSum.
-From Quince.Reals Require Import Axioms Ring Order Inequalities.
+From Quince.Reals Require Import Axioms Order Inequalities.
 From Quince.Algebra Require Import FreeModule Matrix.
 From Quince.LinearAlgebra Require Import DotProduct Determinant.
 From Quince.Analysis Require Import Derivatives PartialIncrement OpenVec.
@@ -37,7 +37,7 @@ Definition bool_sign (b : Bool) : R := if b then 1 else - (1).
 Example bool_sign_false : bool_sign false = - (1) := idpath.
 
 Lemma bool_sign_sq (b : Bool) : bool_sign b * bool_sign b = 1.
-Proof. destruct b; cbn; ring_paths. Qed.
+Proof. destruct b; cbn; cring_paths. Qed.
 
 Section Reflect.
 
@@ -57,28 +57,28 @@ Section Reflect.
   Proof. unfold flip_coord. destruct (dec_paths a r) as [p | _]; [destruct (q p) | reflexivity]. Qed.
 
   Example reflect_coord_false_at (v : fvec (R := R) n) : reflect_coord false v r = - v r.
-  Proof. unfold reflect_coord. rewrite flip_coord_here. cbn. ring_paths. Qed.
+  Proof. unfold reflect_coord. rewrite flip_coord_here. cbn. cring_paths. Qed.
 
   Lemma flip_coord_sq (b : Bool) (a : Fin n) : flip_coord b a * flip_coord b a = 1.
-  Proof. unfold flip_coord. destruct (dec_paths a r); [exact (bool_sign_sq b) | ring_paths]. Qed.
+  Proof. unfold flip_coord. destruct (dec_paths a r); [exact (bool_sign_sq b) | cring_paths]. Qed.
 
   Lemma reflect_coord_reflect_coord (b : Bool) (v : fvec (R := R) n) : reflect_coord b (reflect_coord b v) = v.
   Proof.
     apply path_forall; intro a. unfold reflect_coord.
-    refine (_ @ ap (fun x => x * v a) (flip_coord_sq b a) @ _); ring_paths.
+    refine (_ @ ap (fun x => x * v a) (flip_coord_sq b a) @ _); cring_paths.
   Qed.
 
   Lemma reflect_coord_plus (b : Bool) (y k : fvec (R := R) n)
     : reflect_coord b (y + k) = reflect_coord b y + reflect_coord b k.
   Proof.
     apply path_forall; intro a.
-    change (flip_coord b a * (y a + k a) = flip_coord b a * y a + flip_coord b a * k a). ring_paths.
+    change (flip_coord b a * (y a + k a) = flip_coord b a * y a + flip_coord b a * k a). cring_paths.
   Qed.
 
   Lemma dot_reflect_coord (b : Bool) (k : fvec (R := R) n) : dot (reflect_coord b k) (reflect_coord b k) = dot k k.
   Proof.
     apply sum_fin_ext; intro a. unfold reflect_coord.
-    refine (_ @ ap (fun x => x * (k a * k a)) (flip_coord_sq b a) @ _); ring_paths.
+    refine (_ @ ap (fun x => x * (k a * k a)) (flip_coord_sq b a) @ _); cring_paths.
   Qed.
 
   Lemma isopenvec_reflect_coord (b : Bool) (W : fvec (R := R) n -> HProp) (oW : IsOpenVec W)
@@ -102,14 +102,14 @@ Section Reflect.
     : det (fun l k => flip_coord c l * A l k * flip_coord b k) = bool_sign c * det A * bool_sign b.
   Proof.
     refine (det_row_scale _ (fun l k => A l k * flip_coord b k) r (bool_sign c) _ _ @ _).
-    - intro k. rewrite flip_coord_here. ring_paths.
-    - intros l q. apply path_forall; intro k. rewrite (flip_coord_there c l q). ring_paths.
+    - intro k. rewrite flip_coord_here. cring_paths.
+    - intros l q. apply path_forall; intro k. rewrite (flip_coord_there c l q). cring_paths.
     - refine (ap (fun x => bool_sign c * x)
                 ((det_transpose _)^ @ det_row_scale _ (fun k l => A l k) r (bool_sign b) _ _
                  @ ap (fun x => bool_sign b * x) (det_transpose A)) @ _).
-      + intro l. rewrite flip_coord_here. ring_paths.
-      + intros k q. apply path_forall; intro l. rewrite (flip_coord_there b k q). ring_paths.
-      + ring_paths.
+      + intro l. rewrite flip_coord_here. cring_paths.
+      + intros k q. apply path_forall; intro l. rewrite (flip_coord_there b k q). cring_paths.
+      + cring_paths.
   Qed.
 
   Lemma rpartial_scale (c : R) (f : fvec (R := R) n -> R) (y : fvec (R := R) n) (j : Fin n) (l : R)
@@ -125,10 +125,10 @@ Lemma sign_of_square `{ExcludedMiddle} (a : R) (ha : a * a = 1) : {b : Bool & a 
 Proof.
   destruct (Rlt_trichotomy 0 a) as [[p | p] | p].
   - exists true. refine (sign_eq a 1 ha (bool_sign_sq true) _).
-    assert (e : a * 1 = a) by ring_paths. rewrite e. exact p.
-  - destruct R1_neq_R0. refine (ha^ @ _). rewrite <- p. ring_paths.
+    assert (e : a * 1 = a) by cring_paths. rewrite e. exact p.
+  - destruct R1_neq_R0. refine (ha^ @ _). rewrite <- p. cring_paths.
   - exists false. refine (sign_eq a (- (1)) ha (bool_sign_sq false) _).
-    assert (e : a * - (1) = - a) by ring_paths. rewrite e. exact (Ropp_lt_0 _ p).
+    assert (e : a * - (1) = - a) by cring_paths. rewrite e. exact (Ropp_lt_0 _ p).
 Qed.
 
 (** Two signs less than [1] apart in square have a positive product. *)
@@ -137,9 +137,9 @@ Lemma sign_near (a c : R) (ha : a * a = 1) (hc : c * c = 1) (q : (a - c) * (a - 
 Proof.
   refine (sign_eq a c ha hc _).
   refine (Rmult_lt_reg_l 2 0 _ Rlt_0_2 _).
-  assert (e0 : 2 * 0 = 0) by ring_paths. rewrite e0.
+  assert (e0 : 2 * 0 = 0) by cring_paths. rewrite e0.
   assert (e : 2 * (a * c) = 1 + (1 - (a - c) * (a - c))).
-  { transitivity ((a * a) + (c * c) - (a - c) * (a - c)); [ring_paths |].
-    rewrite ha, hc. ring_paths. }
+  { transitivity ((a * a) + (c * c) - (a - c) * (a - c)); [cring_paths |].
+    rewrite ha, hc. cring_paths. }
   rewrite e. exact (Rplus_lt_0_compat _ _ Rlt_0_1 (Rlt_minus_pos _ _ q)).
 Qed.
