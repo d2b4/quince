@@ -161,7 +161,7 @@ says so.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-S6-40, found by the review of section 6 (2026-11-16): five of the ten
+S6-40, found by the review of section 6 (2026-11-16): four of the ten
 files added to section 6 since its last review import modules they
 compile without (each removed alone from a scratch copy compiled against
 the built tree, then all of a file's together): `Probability/LevyUpward`
@@ -170,8 +170,7 @@ the built tree, then all of a file's together): `Probability/LevyUpward`
 and `Measure.IntegralLinear`; `Probability/UniformIntegrableL1` HoTT's
 `Spaces.Nat.Core`, `Hierarchy.Operations`, `HPropLattice` and
 `Measure.Integral`; `Probability/UniformIntegrable`
-`Hierarchy.Operations` and `Orders`; `StatsBook/EntZero` HoTT's `Types`
-and `Hierarchy.Operations`; `StatsBook/SlrOls`
+`Hierarchy.Operations` and `Orders`; `StatsBook/SlrOls`
 `StatsBook.StatsLibList`; and, found by the S6-37 fix (2026-11-16),
 `StatsBook/StatsLibEntropy` HoTT's `Types`, `Hierarchy.Operations` and
 `Analysis.Exp`, and `StatsBook/DuniEnt` `Types`, `Spaces.Nat.Core`,
@@ -181,7 +180,7 @@ and `Hierarchy.Operations`; `StatsBook/SlrOls`
 gains a dependency graph that says what each file uses, and drops
 `Reals/Ring`, which step (4) of the foundation gap "No proof through Rocq
 Stdlib's `Prop`" deletes, from `LevyUpward`. Built on: nothing imports
-`LevyUpward`, `EntZero` or `SlrOls`; `StatsLibEntropy` and `DuniEnt`
+`LevyUpward` or `SlrOls`; `StatsLibEntropy` and `DuniEnt`
 are imported by the entropy files of `StatsBook/`; `UniformIntegrable` and
 `UniformIntegrableL1` are imported by `LevyUpward`, so the fix rebuilds
 it after theirs. Fix, one batch: remove them, and compare the main
