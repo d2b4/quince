@@ -7,7 +7,7 @@ is written and when to add one.
   declared in two files, even if they never meet; a `Local` or
   `#[local]` declaration is not checked. Search each new name with the
   rocq-search skill and grep `theories/` first; a general lemma may
-  already exist under that name, as `integral_agree` did. A comment line
+  already exist under that name. A comment line
   that begins with a declaration keyword, such as `Corollary B.4, p. 35:38`,
   counts as a declaration of `B`: rewrap so that a citation of a numbered
   result does not start a line (2026-11-08).
