@@ -14,13 +14,18 @@
     its A counterpart through the commuting triangle; transport is what
     makes the move uniform in the property.
 
+    The reals here are the Dedekind cuts of Reals/Dedekind, the first
+    file moved onto them (2026-11-18): the ring identities take
+    excluded middle and univalence as section hypotheses, and the
+    definitions and the path of layers take none and univalence alone.
+
     Layer: Experiments.
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types.
+From HoTT Require Import Basics Types ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations CRingTactic.
-From Quince.Reals Require Import Axioms.
+From Quince.Reals Require Import Dedekind.
 Local Open Scope hierarchy_scope.
 
 (** * The two specifications *)
@@ -90,6 +95,11 @@ Proof. destruct s. reflexivity. Qed.
 
 (** * Theorems about A *)
 
+(** The ring laws of [R] take excluded middle and univalence
+    (Reals/Dedekind); a statement that uses them takes both. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 (** An identity layer has weight 1 and bias 0. *)
 Definition is_identity (s : SpecA) : Type :=
   (specA_weight s = 1) * (specA_bias s = 0).
@@ -140,9 +150,6 @@ Qed.
 
 (** * Every property moved along a path of layers *)
 
-Section Transport.
-Context `{Univalence}.
-
 (** A layer: a carrier of parameters with a forward map. *)
 Definition Layer : Type := { T : Type & T -> R -> R }.
 
@@ -187,4 +194,4 @@ Lemma fixes_zero_one_B : forall s : SpecB,
   forwardB s 0 = 0 -> forwardB s 1 = 1 -> forall x, forwardB s x = x.
 Proof. exact (transfer FixesZeroOne fixes_zero_one_A). Qed.
 
-End Transport.
+End Classical.

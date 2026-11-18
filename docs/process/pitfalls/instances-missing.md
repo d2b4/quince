@@ -163,3 +163,8 @@ is written and when to add one.
   proofs are not convertible. Move along `ap (fun r => @det _ R _ _ _ _ _ r n T)` and
   `path_ishprop` (with `Hierarchy/Ring` imported for `ishprop_iscommutativering`), as
   `Measure/LinearSingular`'s `singular_hyperplane` does (2026-11-14).
+- `/ 0 = 0` with `Hierarchy/CompleteField` imported elaborates at
+  `reals_carrier ?r`, through the projection `reals_inv` of `RealsModel`,
+  and then fails against the intended type ("has type ... `@inv R` ...
+  while it is expected to have type ... `reals_carrier ?r`"). Annotate a
+  numeral, `/ (0 : R) = 0` (2026-11-18).

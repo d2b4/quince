@@ -123,3 +123,11 @@ is written and when to add one.
   repository to find the sentence. State the lemma for any path of the
   types (they form a set), as a binder of the lemma, and pass the
   particular path where the lemma is used (2026-11-15).
+- `Monomorphic Definition R : Type := Cut.`, then "Cannot enforce Set =
+  R.u19" (or `R.u15`) at `mult_cut`, `cuts_model` or `complete_field_lub`:
+  the fresh universes of a monomorphic definition are strictly above
+  `Set`, and the cuts' structure and least upper bound need their
+  predicates' universes to be `Set`. Give the instance explicitly,
+  `Cut@{Set ... Set}` with all 26 levels `Set`, as Reals/Dedekind does;
+  `Print Cut` under `Set Printing Universes` lists the levels, but never
+  `About cuts_model` there, which prints over 1,500 (2026-11-18).

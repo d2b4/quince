@@ -92,7 +92,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Numbers/LinarithAtoms.v` | original [151] |
 | `theories/Numbers/Linarith.v` | original [45] |
 | `theories/Numbers/LinarithTests.v` | original [46] |
-| `theories/Experiments/SpecEquiv.v` | original |
+| `theories/Experiments/SpecEquiv.v` | original (on the cuts of `Reals/Dedekind` since 2026-11-18) |
 | `theories/Reals/Axioms.v` | original [47] |
 | `theories/Reals/Derived.v` | original (the derived ring and order laws, `Rle` a proposition; split from `Reals/Axioms` on 2026-10-23, known defect S2-11) |
 | `theories/Reals/Order.v` | original (decidable paths and non-zero from order are the ordered-field lemmas at `R`; its `Req` lemmas and tactics deleted 2026-11-17) |
@@ -536,6 +536,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Hierarchy/CompleteField.v` | original [141] |
 | `theories/Reals/Model.v` | original [142] |
 | `theories/Numbers/CutsModel.v` | original [143] |
+| `theories/Reals/Dedekind.v` | original over `Numbers/CutsModel`: the names of `Reals/Axioms` and `Reals/Completeness` at `R := Cut` (every universe `Set`), the inverse, the structure and `completeness` under `ExcludedMiddle` and `Univalence` as instance arguments; step (1) of the foundation gap "The Dedekind cuts as the reals", 2026-11-18 |
 | `theories/Numbers/OfQConstructive.v` | original over `Numbers/OfQ` [144] |
 | `theories/Numbers/ConstructiveReals.v` | original over `Numbers/OfQConstructive` [145] |
 | `theories/Numbers/ApproxIVTSteps.v` | original [146] |

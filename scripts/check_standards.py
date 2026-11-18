@@ -38,7 +38,7 @@ LICENSE_ALLOWED = r"MIT|CC BY-SA 4\.0|UniMath license|BSD 2-clause|Apache-2\.0"
 # not checked here. A layer that may import Analysis may also import
 # Numbers/Linarith, and no other file of Numbers (since 2026-10-18).
 LAYER_IMPORTS = {
-    "Hierarchy": "", "Reals": "", "Combinatorics": "", "OrderTheory": "", "Categories": "Combinatorics",
+    "Hierarchy": "", "Reals": "Combinatorics Numbers", "Combinatorics": "", "OrderTheory": "", "Categories": "Combinatorics",
     "Numbers": "Combinatorics",
     "Analysis": "Combinatorics Reals Algebra LinearAlgebra",
     "Algebra": "Combinatorics Numbers OrderTheory Categories",

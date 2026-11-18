@@ -108,10 +108,19 @@ does not; no global instance of it, and no module sealing `R` behind
 today's signature (the owner rejected that). Present already:
 `isconstructivereals_cut` (`Numbers/CutsConstructiveReals`) and
 `cuts_model` (`Numbers/CutsModel`, under `ExcludedMiddle` and
-`Univalence`). Suggested first batch: one file giving today's classical
-names from `cuts_model`, and one small file ported onto it, checking
-universes (`Cut` lies above the rationals) and the instances and
-`Hint Cut` list of `Reals/Axioms`. Done when the audit lists no axiom
+`Univalence`). Step (1), 2026-11-18: `Reals/Dedekind` gives every name
+of `Reals/Axioms` and `Reals/Completeness` at `R := Cut`, with the
+instance of `Cut` at which every universe is `Set` (the cuts' structure
+needs it; `R` lies just above `Set`), `R` opaque to instance search, and
+the inverse, the structure, its parts with the same `Hint Cut` list,
+and `completeness` taking both hypotheses as instance arguments;
+`Experiments/SpecEquiv` moved onto it with a section `Context`, and
+`cring_paths`, `cfield_paths` and `linarith` work there. The layer
+table lets `Reals/` import `Numbers/`. Left: two `R`s cannot meet in
+one file, so the files on `Reals/Axioms` (about 1,400) move together,
+not one by one: `Reals/Axioms` and `Reals/Completeness` re-export
+`Reals/Dedekind`, and each file states the hypotheses where its
+theorems use the structure. Done when the audit lists no axiom
 of the reals and the Axioms paragraph of `docs/standards/proofs.md`
 says so.
 
