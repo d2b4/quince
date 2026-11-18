@@ -33,7 +33,6 @@ From HoTT Require Import Basics Types Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations RangeSum OrderedRing Lattice
   LatticeOfOrder DecidablePseudoOrder CRingTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Dist.
-From Stdlib Require Import Setoid Morphisms Ring Field.
 Local Open Scope hierarchy_scope.
 
 (** * 1. The lattice order of [R] *)

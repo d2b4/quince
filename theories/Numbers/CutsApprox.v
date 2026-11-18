@@ -21,10 +21,9 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Truncations.Core.
-From Quince.Hierarchy Require Import Operations Notations OrderedRing CRingTactic.
+From Quince.Hierarchy Require Import Operations Notations OrderedRing CRingTactic CFieldTactic.
 From Quince.Numbers Require Import Rationals
  RationalsOrderedField RationalsTactic RationalsMinMax RationalsArchimedean Linarith Cuts.
-From Stdlib Require Import Setoid Morphisms Ring Field.
 Local Open Scope hierarchy_scope.
 
 (** * 1. Halves *)
@@ -33,7 +32,7 @@ Lemma Q_half_of_pos (e : Q) : 0 < e -> 0 < e / Q_two.
 Proof. intro p. unfold Q_two. linarith. Qed.
 
 Lemma Q_halves (e : Q) : e / Q_two + e / Q_two = e.
-Proof. unfold Q_two. apply Qeq_paths. field. exact Q_two_Qneq. Qed.
+Proof. unfold Q_two. cfield_paths. exact Q_two_neq. Qed.
 
 (** * 2. Stepping along a cut *)
 

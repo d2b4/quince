@@ -35,9 +35,9 @@ For one file from an already-selected source.
    | Upstream | Quince |
    | --- | --- |
    | Stdlib `R`, `Rplus`, ... | `Quince.Reals.Axioms` `R`, `+` in `hierarchy_scope` |
-   | `ring`, `field` | `ring_paths`, `field_paths` |
+   | `ring`, `field` | `cring_paths`, `cfield_paths` (`Quince.Hierarchy.CRingTactic`, `CFieldTactic`) |
    | Stdlib `sum_f_R0` and the `PartSum` lemmas | `Quince.Reals.Sum`, same names, over `sum_range` |
-   | `field; split; lra` | `field_lra` |
+   | `field; split; lra` | `cfield_lra` |
    | `lra` on an inequality | lemmas in `Quince.Reals.Order` |
    | UniMath `∑`, `×`, `∥ ∥` | `sig`/`{x : A & B}`, `*`, `merely` |
    | UniMath `isaprop`, `isaset` | `IsHProp`, `IsHSet` |

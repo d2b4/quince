@@ -143,7 +143,7 @@ The HoTT Book, first edition, p. 424, read for `ApproxIVTUnit` (batch 191):
 | `theories/Reals/Inequalities.v` | matches | Rocq Stdlib 9.1.0, `Reals/RIneq.v`, the 24 names shared, 2026-11-11 | each shared name has Stdlib's statement up to binders and `Empty` for `False` |
 | `theories/Reals/Model.v` | matches | none | original; cites no work |
 | `theories/Reals/Order.v` | matches | none | original; cites no work |
-| `theories/Reals/Ring.v` | matches | none | uses Stdlib's ring and field tactic modules; cites no result |
+| `theories/Reals/Ring.v` | matches | none | cites no result |
 | `theories/Numbers/Cuts.v` | matches | HoTT Book, first edition (current online build), library PDF, Definition 11.2.1, pp. 377-378, rendered 2026-11-12 | clauses (i)-(iv); the universe bump is the Book's option (i), p. 377 |
 | `theories/Numbers/CutsAdd.v` | differs, says so | HoTT Book, first edition (current online build), library PDF, section 11.2.1, p. 378, rendered 2026-11-12 | negation as `U_x(-q)`, equivalent to the Book's, now named; page added |
 | `theories/Numbers/CutsAddLaws.v` | matches | HoTT Book, first edition (current online build), library PDF, section 11.2.1, p. 378, rendered 2026-11-12 | the Book's abelian group, stated without proof |
@@ -186,7 +186,6 @@ The HoTT Book, first edition, p. 424, read for `ApproxIVTUnit` (batch 191):
 | `theories/Numbers/Int.v` | wrong result or page | Coq-HoTT at `fd312335`, `Classes.implementations.natpair_integers` (`Z_ring`, `Z_zero_product`), `Classes.theory.integers` (`int_integral_domain`, line 181), 2026-11-12 | the integral domain is upstream's `Classes.theory.integers`, not `natpair_integers`; header and ledger row now say so, with the proof by signs |
 | `theories/Numbers/IntOrder.v` | overstated, reworded | Coq-HoTT at `fd312335`, `natpair_integers`, lines 494-856 (`Zle`, `Zlt`, `Zapart`, `Z_full_psorder`, `Z_full_pseudo_srorder`, `Zle_cast_embedding`), 2026-11-12 | the apartness and three unstated upstream instances are now named |
 | `theories/Numbers/IntAbs.v` | wrong result or page | Rocq Stdlib 9.1.0, `ZArith/Znat.v` (`Zabs2Nat`), `BinIntDef.v`, `Numbers/Integer/Abstract/ZSgnAbs.v`, 2026-11-12 | cited `Zabs_nat_opp`, which Stdlib 9.1.0 lacks; now `Zabs2Nat.id` and `Z.abs_opp` |
-| `theories/Numbers/IntRing.v` | matches | none | original; cites no work |
 | `theories/Numbers/IntSign.v` | matches | none | original; cites no work |
 | `theories/Numbers/Nat.v` | wrong result or page | Coq-HoTT at `fd312335`, `Classes.implementations.peano_naturals` (712 lines), `Classes.theory.naturals`, `Classes.interfaces.naturals` (`NatDistance`, line 20), `Classes.theory.nat_distance` (`natdistance_cut_minus`, line 39), 2026-11-12 | the distance was cited from `peano_naturals`, which has none; header and ledger row now name its modules |
 | `theories/Numbers/NatTree.v` | differs, says so | UniMath at `5ed6c6b7`, `Combinatorics/MetricTree.v` (`nat_tree`, lines 68-102), `MoreFoundations/Nat.v` (`nat_dist`), 2026-11-12 | the distance and the step are named |
@@ -219,7 +218,6 @@ The HoTT Book, first edition, p. 424, read for `ApproxIVTUnit` (batch 191):
 | `theories/Numbers/LinearTerm.v` | wrong result or page | Rocq Stdlib 9.1.0, `micromega/EnvRing.v` (`PExpr` 24, `Pol` 65, `norm_aux_spec` 1093), 2026-11-12 | called `Pol` coefficient lists; it is sparse Horner form; header corrected |
 | `theories/Numbers/Monomial.v` | matches | none | original; cites no work |
 | `theories/Numbers/FourierMotzkin.v` | wrong result or page | Rocq Stdlib 9.1.0, `micromega/RingMicromega.v`, `micromega/Fourier.v`, 2026-11-12 | the same `checker` and `Fourier` citation as `LinearConstraint`, corrected |
-| `theories/Numbers/DecFieldTactic.v` | matches | none | original; cites no work |
 | `theories/Numbers/ApproxIVTUnit.v` | differs, says so | HoTT Book, first edition (current online build), library PDF, Exercise 11.13, p. 424, rendered 2026-11-13 | the Book's statement for `f` on `[0, 1]`, over any Archimedean constructive ordered field and at the Dedekind cuts, as named (§11.5 lets `R` be either reals); the modulus of uniform continuity is merely given, where Definition 11.5.5 gives a `Σ`, a weaker hypothesis; no remainder |
 | `theories/Numbers/BookOrderedField.v` | matches | the same, Definition 11.2.7 and Remark 11.2.5, p. 380, rendered 2026-11-13 | the clauses (i)-(vi) one field each, with the three readings the header names; the instance from `IsConstructiveOrderedField` is the file's own, as it says |
 | `theories/Numbers/BookOrderedFieldConverse.v` | matches | the same | the converse is the file's own, as it says; Remark 11.2.5 holds "in any ring", as cited |

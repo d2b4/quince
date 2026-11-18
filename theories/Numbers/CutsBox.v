@@ -25,7 +25,6 @@ From HoTT Require Import Basics Types Truncations.Core.
 From Quince.Hierarchy Require Import Operations Notations.
 From Quince.Numbers Require Import Rationals
  RationalsOrderedField RationalsTactic RationalsMinMax Linarith QIntervals Cuts CutsApprox.
-From Stdlib Require Import Setoid Morphisms Ring Field.
 Local Open Scope hierarchy_scope.
 
 (** * 1. Boxes and corners *)

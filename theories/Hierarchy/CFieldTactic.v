@@ -8,7 +8,7 @@
     distinct factors [t] of the inverted subterms of [x] and [y] (a
     factor [1] is discharged). Unlike Rocq's [field] it needs no Prop-valued equality.
     [cfield_lra] then discharges each [t <> 0] from a hypothesis [0 < t]
-    or [t <> 0], as [field_lra] does over [Req].
+    or [t <> 0].
 
     Original. The method of fractions with nonzero conditions is that of
     Rocq Stdlib's [field] (Field_theory, rocq-stdlib 9.1.0), whose

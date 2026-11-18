@@ -10,13 +10,13 @@ Import Basics`; a file must not reset them, with one exception: the
 files of a concrete number type and its ring or field registration set
 `Local Set Universe Minimization ToSet.` (Coq-HoTT unsets it), so that
 each declaration there is universe-free at `Set` (`Numbers/Int`,
-`IntRing`, `IntOrder`, `IntSign`, and `Rationals`, `RationalsRing`,
+`IntOrder`, `IntSign`, and `Rationals`, `RationalsRing`,
 `RationalsField`, `RationalsOrder`, `RationalsOrderedField`,
 `RationalsTactic` for `Q`) instead of fixing a universe of its own when
-the tactic registers it. Minimization does not lower a `Type` written
+a tactic uses it. Minimization does not lower a `Type` written
 in a declared type, so such a file writes `Type0` there (`int_pos`,
-`Frac`, `Q`), and registers its theory at `Set` explicitly where a
-universe survives in a body (`Add Ring Q_ring :
+`Frac`, `Q`), and names `Set` explicitly where a universe survives in
+a body (until 2026-11-17, Stdlib's `Add Ring Q_ring :
 Q_ring_theory@{Set Set Set}`).
 Minimization fixes a class instance at `Set`, and a structure record
 such as `IsAbGroup` is not cumulative, so an instance needed in every
@@ -39,18 +39,18 @@ needs no `make clean` first. No `.vo` file may sit next to a source:
 build single files with `dune build theories/<path>.vo`.
 
 **Equality is a path.** Theorems state `x = y` as Coq-HoTT's path type,
-never Stdlib's `eq`. Where a Stdlib tactic needs a `Prop`-valued
-relation, the bridge is `Req` in `theories/Reals/Ring.v`, and the result
-is carried back to a path with `Req_paths`.
+never Stdlib's `eq`, and no proof goes through a `Prop`-valued
+relation: `cring_paths` and `cfield_paths` (`Hierarchy/CRingTactic`,
+`Hierarchy/CFieldTactic`) prove ring and field identities as paths, for
+any commutative ring or decidable field. Until 2026-11-17 the bridge
+for Stdlib's `ring` and `field` was `Req` in `theories/Reals/Ring.v`.
 
-**No fixed universe in a generic section.** `Add Ring` and `Add Field`
-register a theory only in a monomorphic section, and that section's
-universe then bounds every type its lemmas are used at. A ring or field
-identity over a generic carrier is proved by hand from the hierarchy's
-laws in a polymorphic section (`Numbers/OfQ`'s `FractionIdentities`);
-the tactics are registered only for one concrete type (`R`, `Q`,
-`Int`). A concrete type the library means to be one type, such as the
-axiom `R`, is declared `Monomorphic`: a polymorphic axiom is a
+**No fixed universe in a generic section.** A monomorphic section's
+universe bounds every type its lemmas are used at, so a generic section
+stays polymorphic (`Numbers/OfQ`'s `FractionIdentities`); Stdlib's `Add
+Ring` and `Add Field`, used until 2026-11-17, worked only in a
+monomorphic one. A concrete type the library means to be one type, such
+as the axiom `R`, is declared `Monomorphic`: a polymorphic axiom is a
 different type at each universe.
 
 **A hypothesis that names a large polymorphic definition belongs to

@@ -112,7 +112,7 @@ Definition R_mult_monoid : IsMonoid (A := R) mult one := ring_mult_monoid.
     The additive monoid is the abelian group's, the form the ring lemmas
     of Combinatorics/FiniteSumRing are stated through, and ahead of the
     search through [R] as a module over itself, so that a sum of reals
-    is one atom to [ring_paths]. *)
+    is one atom to [cring_paths]. *)
 #[export] Instance issemiring_R : IsSemiRing R := issemiring_isring.
 #[export] Hint Cut [ _* semiring_plus_monoid issemiring_R ] : typeclass_instances.
 #[export] Hint Cut [ _* semiring_mult_monoid issemiring_R ] : typeclass_instances.

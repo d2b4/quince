@@ -18,11 +18,10 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Truncations.Core.
-From Quince.Hierarchy Require Import Operations Notations OrderedRing CRingTactic.
+From Quince.Hierarchy Require Import Operations Notations OrderedRing CRingTactic CFieldTactic.
 From Quince.Numbers Require Import Rationals RationalsOrder
  RationalsOrderedField RationalsTactic RationalsMinMax Linarith QIntervals Cuts CutsApprox
  CutsBox.
-From Stdlib Require Import Setoid Morphisms Ring Field.
 Local Open Scope hierarchy_scope.
 
 (** * 1. Corner products of a narrow box are close *)
@@ -62,8 +61,7 @@ Proof.
   pose proof (strict_ordered_ring_mult_pos δ (/ K) pδ (Q_inv_pos K pK)) as pe.
   assert (he : e * My + Mx * e < δ).
   { assert (eK : e * K = δ).
-    { unfold e. apply Qeq_paths. field. intro h.
-      exact (match Q_pos_ne_zero K pK (Qeq_paths _ _ h) with end). }
+    { unfold e. cfield_paths. exact (Q_pos_ne_zero K pK). }
     assert (eM : e * My + Mx * e = e * (Mx + My)) by cring_paths.
     rewrite eM, <- eK. apply (Q_mult_lt_l e _ _ pe). unfold K. linarith. }
   refine (Trunc_rec _ (cut_approx x e pe)). intros [a1 [la1 ua1]].

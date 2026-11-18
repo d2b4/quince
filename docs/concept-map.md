@@ -176,7 +176,16 @@ with that, step (3) is done: no file outside `Reals/` and `Numbers/`
 calls `ring_paths`, `field_paths` or `field_lra`);
 (4) delete the
 `Prop` parts of `Reals/Ring`, `Reals/Order`, `Numbers/RationalsTactic`,
-`Numbers/IntRing` and `Numbers/DecFieldTactic` once nothing uses them;
+`Numbers/IntRing` and `Numbers/DecFieldTactic` once nothing uses them
+(done 2026-11-17: the last 9 calls `apply Qeq_paths; field`, in
+`Numbers/CutsApprox`, `CutsBoxDecide`, `CutsInv`, `RationalsArchimedean`
+and `RationalsTactic` itself, call `cfield_paths`; `Numbers/IntRing` and
+`Numbers/DecFieldTactic`, which no file imported, are deleted;
+`Numbers/RationalsTactic` keeps `Q_two`, `Q_mid` and their lemmas,
+`Reals/Ring` keeps `R_decidable_paths`, `Rmult_plus_distr_r` and
+`Rinv_l_left`, and `Reals/Order` its order lemmas and `R_decpaths`, each
+under its old name so that no importer changes; no file under
+`theories/` imports `Stdlib`);
 (5) a check under `scripts/` fails on any `Stdlib` import under
 `theories/`, and `docs/standards/imports-and-layers.md` drops its
 exception for the ring and field modules.

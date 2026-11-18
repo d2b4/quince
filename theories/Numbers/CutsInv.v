@@ -25,19 +25,15 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Truncations.Core.
-From Quince.Hierarchy Require Import Operations Notations OrderedRing.
+From Quince.Hierarchy Require Import Operations Notations OrderedRing CFieldTactic.
 From Quince.Numbers Require Import Rationals RationalsRing RationalsOrder
  RationalsOrderedField RationalsTactic RationalsMinMax Linarith Cuts CutsAdd CutsOrder.
-From Stdlib Require Import Setoid Morphisms Ring Field.
 Local Open Scope hierarchy_scope.
 
 (** * 1. Reciprocals on the rationals *)
 
-Lemma Q_Qneq_of_pos (b : Q) : 0 < b -> Logic.not (Qeq b 0).
-Proof. intros p h. exact (match Q_pos_ne_zero b p (Qeq_paths _ _ h) with end). Qed.
-
 Lemma Q_inv_mult_cancel (b : Q) : 0 < b -> / b * b = 1.
-Proof. intro p. apply Qeq_paths. field. exact (Q_Qneq_of_pos b p). Qed.
+Proof. intro p. cfield_paths. exact (Q_pos_ne_zero b p). Qed.
 
 Lemma Q_mult_lt_one_of_inv (q b : Q) : 0 < b -> q < / b -> q * b < 1.
 Proof. intros p h. exact (Q_lt_rewrite_r (Q_inv_mult_cancel b p) (Q_mult_lt_r b q (/ b) p h)). Qed.
@@ -46,7 +42,7 @@ Lemma Q_lt_inv_of_mult (q b : Q) : 0 < b -> q * b < 1 -> q < / b.
 Proof.
   intros p h. pose proof (Q_mult_lt_r (/ b) _ _ (Q_inv_pos b p) h) as h'.
   refine (Q_lt_rewrite_l _ (Q_lt_rewrite_r (Q_mult_1_l (/ b)) h')).
-  apply Qeq_paths. field. exact (Q_Qneq_of_pos b p).
+  cfield_paths. exact (Q_pos_ne_zero b p).
 Qed.
 
 Lemma Q_gt_one_of_inv (r a : Q) : 0 < a -> / a < r -> 1 < r * a.
@@ -56,7 +52,7 @@ Lemma Q_inv_lt_of_gt_one (r a : Q) : 0 < a -> 1 < r * a -> / a < r.
 Proof.
   intros p h. pose proof (Q_mult_lt_r (/ a) _ _ (Q_inv_pos a p) h) as h'.
   refine (Q_lt_rewrite_l (Q_mult_1_l (/ a)) (Q_lt_rewrite_r _ h')).
-  apply Qeq_paths. field. exact (Q_Qneq_of_pos a p).
+  cfield_paths. exact (Q_pos_ne_zero a p).
 Qed.
 
 Lemma Q_inv_lt_inv (q r : Q) : 0 < q -> q < r -> / r < / q.
@@ -64,7 +60,7 @@ Proof.
   intros pq h. pose proof (Q_lt_trans _ _ _ pq h) as pr.
   pose proof (strict_ordered_ring_mult_pos _ _ (Q_inv_pos q pq) (Q_inv_pos r pr)) as pqr.
   refine (Q_lt_rewrite_l _ (Q_lt_rewrite_r _ (Q_mult_lt_r _ q r pqr h)));
-    apply Qeq_paths; field; split; apply Q_Qneq_of_pos; assumption.
+    cfield_paths; split; apply Q_pos_ne_zero; assumption.
 Qed.
 
 (** * 2. Bounds of a positive cut *)
@@ -141,7 +137,7 @@ Section Positive.
           right. exact (tr (pr, (a; ((la, pa), Q_lt_rewrite_r (Q_mult_comm a r) (Q_gt_one_of_inv a r pr ra))))).
         * refine (Trunc_functor (-1) _ (fst (cut_upper_rounded x (/ q)) u)). intros [b [bq ub]].
           left. refine (tr (inr (b; (ub, Q_lt_rewrite_r _ (Q_mult_lt_l q b (/ q) pq bq))))).
-          apply Qeq_paths. field. exact (Q_Qneq_of_pos q pq).
+          cfield_paths. exact (Q_pos_ne_zero q pq).
   Defined. (* data: its value is computed with *)
 
   Example cut_inv_pos_lower_zero : lower cut_inv_pos 0 := tr (inl (Q_le_refl 0)).

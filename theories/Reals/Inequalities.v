@@ -19,7 +19,6 @@ From HoTT Require Import Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations OrderedRing OrderedField OrderedSquares
   CRingTactic.
 From Quince.Reals Require Import Axioms Derived Ring Order.
-From Stdlib Require Import Setoid Morphisms Ring Field.
 Local Open Scope hierarchy_scope.
 
 (** * Rewriting with the order *)

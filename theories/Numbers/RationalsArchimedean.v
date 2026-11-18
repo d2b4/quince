@@ -17,9 +17,8 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Truncations.Core Colimits.Quotient Spaces.Int.
-From Quince.Hierarchy Require Import Operations Notations Ring OrderedRing CRingTactic.
+From Quince.Hierarchy Require Import Operations Notations Ring OrderedRing CRingTactic CFieldTactic.
 From Quince.Numbers Require Import Int IntOrder IntSign Rationals RationalsOrderedField RationalsTactic.
-From Stdlib Require Import Setoid Morphisms Ring Field.
 Local Open Scope hierarchy_scope.
 
 #[local] Instance issemiring_int : IsSemiRing Int := issemiring_isring.
@@ -88,8 +87,7 @@ Proof.
   intro pe. refine (Trunc_rec _ (Q_archimedean (d / e))). intros [m H].
   apply tr. exists m.
   refine (transport (fun w => w < of_nat m * e) (_ : d / e * e = d) (Q_mult_lt_r _ _ _ pe H)).
-  apply Qeq_paths. field. intro h.
-  exact (match Q_lt_irrefl 0 (transport (lt 0) (Qeq_paths _ _ h) pe) with end).
+  cfield_paths. exact (fun h => Q_lt_irrefl 0 (transport (lt 0) h pe)).
 Qed.
 
 Example Q_archimedean_example : merely {m : nat & (1 : Q) < of_nat m}

@@ -26,8 +26,10 @@ a `Defined` into `Qed`, build the Examples downstream that compute; the
 re-proof of Coq-HoTT's `Spaces/Nat/Division` (2026-10-23, ledger
 [329]) kept eleven of them transparent for that reason.
 
-**Equality goals over the reals** use `ring_paths` and `field_paths`
-from `theories/Reals/Ring.v`; inequalities use the lemmas in
+**Equality goals over the reals** use `cring_paths` and `cfield_paths`
+from `theories/Hierarchy/CRingTactic.v` and `CFieldTactic.v` (Stdlib's
+`ring` and `field`, through a `Prop`-valued equality, until 2026-11-17);
+inequalities use the lemmas in
 `theories/Reals/Order.v` and `theories/Reals/Inequalities.v`. Do not
 call Stdlib's `lra`; it cannot see the axiomatic `R`.
 

@@ -39,7 +39,6 @@ Their history is in `Original.md`; the conventions are in
 | `theories/OrderTheory/GaloisConnection.v` | original [16] |
 | `theories/OrderTheory/ClosureOperator.v` | original [17] |
 | `theories/OrderTheory/CompleteLatticeDCPO.v` | original [18] |
-| `theories/Numbers/IntRing.v` | original (Stdlib `ring` for `Int` through a decidable Prop-valued equality; axiom-free) |
 | `theories/Numbers/IntSign.v` | original (Boolean sign tests on `Int`, invariant under a positive factor; cancellation, antisymmetry) |
 | `theories/Numbers/RationalsOrder.v` | original [19] |
 | `theories/Numbers/RationalsOrderedField.v` | original (strict order, strictly ordered ring, decidable trichotomy, `isorderedfield_Q`, apartness) |
@@ -78,7 +77,6 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Numbers/LocatorTimes.v` | original (`locator_times_pos` by tight bounds of a width fixed by upper bounds, `locator_times` by shifting both factors to positive ones; Coq-HoTT `Analysis/Locator.v` at `fd312335`, statement only) |
 | `theories/Hierarchy/OrderedField.v` | original [33] |
 | `theories/Hierarchy/OrderedSquares.v` | original [34] |
-| `theories/Numbers/DecFieldTactic.v` | original [35] |
 | `theories/Numbers/OfInt.v` | original [36] |
 | `theories/Numbers/OfQ.v` | original [37] |
 | `theories/Numbers/OfQOrder.v` | original [38] |
@@ -97,7 +95,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Experiments/SpecEquiv.v` | original |
 | `theories/Reals/Axioms.v` | original [47] |
 | `theories/Reals/Derived.v` | original (the derived ring and order laws, `Rle` a proposition; split from `Reals/Axioms` on 2026-10-23, known defect S2-11) |
-| `theories/Reals/Order.v` | original (decidable paths and non-zero from order are the ordered-field lemmas at `R`) |
+| `theories/Reals/Order.v` | original (decidable paths and non-zero from order are the ordered-field lemmas at `R`; its `Req` lemmas and tactics deleted 2026-11-17) |
 | `theories/Reals/Inequalities.v` | original [48] |
 | `theories/Reals/Pow.v` | original [49] |
 | `theories/Reals/MinMax.v` | original [50] |
@@ -107,7 +105,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Reals/Dist.v` | original (`Rdist x y := Rabs (x - y)`; Stdlib `Rfunctions` names; two half steps, `Rdist_halves`, since S5-7) |
 | `theories/Reals/Completeness.v` | original [51] |
 | `theories/Reals/Archimedean.v` | original (the terms `/ INR (S n)` eventually below any positive `eps`; Stdlib `RIneq`, `Rlimit` names; `INR_le_inv`, `INR_mul_nat` and `INR_nat_pow` moved in by the fix of S18-3, 2026-10-30; `INR_lt_inv` moved in from `Analysis/NatRound` by the fix of S5-20, 2026-10-31) |
-| `theories/Reals/Ring.v` | original (axiom-free since 2026-10-17: `Req` by decidable cases) |
+| `theories/Reals/Ring.v` | original (decidable paths, right distributivity and the left inverse; until 2026-11-17 Stdlib `ring` and `field` for `R` through `Req`, axiom-free since 2026-10-17 by decidable cases) |
 | `theories/Reals/Positivity.v` | original; the tactic `positivity`, after Mathlib's (owner request 2026-11-17, `docs/process/decisions.md`) |
 | `theories/Numbers/IntAbs.v` | original (`int_abs : Int -> nat` and its laws; statement list from Stdlib `Z.abs_nat`, `Zabs2Nat`) |
 | `theories/NumberTheory/IntDivides.v` | original [52] |
@@ -654,7 +652,7 @@ Notes:
 18. (the `sup` of a complete lattice is a least upper bound in `LeastUpperBounds`' sense, so a complete lattice is a DCPO; 2026-10-20)
 19. (comparison tests on fractions descended to `Q` by `Quotient_rec2`; the orders decidable by computation; total order, ordered ring)
 20. (the rationals as an `IsConstructiveOrderedField`, Hierarchy's class for HoTT Book Definition 11.2.7, not shown to agree with its clauses, through `isconstructiveorderedfield_decidable`, with the meet and join of `RationalsMinMax`)
-21. (Stdlib `ring` and `field` for `Q` through a decidable Prop equality, after `Numbers/IntRing` and `Reals/Ring`; the midpoint and density)
+21. (the midpoint and density; until 2026-11-17 also Stdlib `ring` and `field` for `Q` through a decidable Prop equality, after `Numbers/IntRing` and `Reals/Ring`, deleted then by step (4) of the gap "No proof through Rocq Stdlib's `Prop`")
 22. (two-sided Dedekind cuts after the HoTT Book's definition 11.2.1, statements only; paths of cuts under Univalence, the cuts a set, the rational cuts)
 23. (approximation of a cut to any width, the library's own statement: the HoTT Book, first edition, states no such lemma, only the remark on intervals as approximations, section 11.2.1, p. 379; locatedness stepped by induction and the Archimedean property)
 24. (commutativity and associativity through sums of predicates, unit by roundedness, inverses by approximation, each a `path_cut`)
@@ -668,7 +666,7 @@ Notes:
 32. (under `ExcludedMiddle`: the least upper bound property in the shape of `Reals/Completeness`, not a HoTT Book result; the Book's Dedekind completeness is Corollary 11.2.16, p. 383, a different statement; the bound's predicates decided to `Unit` or `Empty`, after the Book's remark (iii), p. 377, to stay in the cuts' universe without resizing)
 33. (mixed transitivity, the sign of a difference, sums of positive elements, decidable paths from trichotomy, positivity of inverses; Mathlib's `lt_of_lt_of_le`, `sub_pos`, `inv_pos` for the statement list, at `56a00585` in `Order/Defs/PartialOrder`, `Algebra/Order/Group/Unbundled/Basic` and `Algebra/Order/GroupWithZero/Basic`, not the modules the header named before 2026-11-11; `sub_pos` and `inv_pos` are equivalences there, implications here)
 34. (differences, monotone multiplication, the product of two non-negative increasing pairs (since S5-7), squares in an ordered field; Mathlib's `sub_nonneg`, `mul_self_nonneg`, `mul_self_eq_zero`, `abs_le_of_sq_le_sq`, `mul_le_mul` for the statement list), added 2026-10-18 for section 11's inner products
-35. (Stdlib `ring` and `field` for any commutative ring or decidable field with decidable paths, generic in the carrier after `Numbers/IntRing` and `Reals/Ring`; a registering section unsets universe polymorphism)
+35. (`Numbers/DecFieldTactic`, deleted 2026-11-17 by step (4) of the gap "No proof through Rocq Stdlib's `Prop`", with `Numbers/IntRing`, neither having an importer: Stdlib `ring` and `field` for any commutative ring or decidable field with decidable paths, generic in the carrier after `Numbers/IntRing` and `Reals/Ring`; a registering section unsets universe polymorphism)
 36. (`of_int` into any ring by the sign, the ring-map laws by the kernel's `Int_ind`, monotone and injective into a strictly ordered ring; statement list of Coq-HoTT `Classes.interfaces.integers` and Mathlib's `Int.cast`)
 37. (fraction identities as chains of the field laws in a polymorphic section (by `dec_field` in a monomorphic one until 2026-10-21); `of_Q` into any ordered field by `Quotient_rec` with the ring-map laws and inverses, the latter by uniqueness of inverses; statement list of Coq-HoTT `Classes.interfaces.rationals` and Mathlib's `Rat.cast`)
 38. (`of_Q` strictly monotone, reflecting both orders and injective; statement list of Mathlib's `Rat.cast_strictMono`, `Rat.cast_le`, `Rat.cast_lt`, `Rat.cast_injective`; Coq-HoTT states no order embedding of `Q`)

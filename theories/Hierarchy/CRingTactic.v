@@ -11,7 +11,7 @@
     nothing more: in [hierarchy_scope] they are sums of [1] and
     negations. [cring_resolve] solves the operation instances that a
     cast [(ltac:(cring_paths) : T)] leaves as evars, and [cring_hyp]
-    first rewrites with a path hypothesis, as [lra_ring] does.
+    first rewrites with a path hypothesis.
 
     Original. The reflective method is that of Rocq Stdlib's [ring]
     (Ring_polynom, rocq-stdlib 9.1.0), whose correctness lemma
