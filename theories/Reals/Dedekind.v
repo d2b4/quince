@@ -336,3 +336,9 @@ Arguments Rplus : simpl never.
 Arguments Rmult : simpl never.
 Arguments Ropp : simpl never.
 Arguments Rinv {lem ua} _ : simpl never.
+
+(** The kernel unfolds them last, as it could not unfold the axioms: in
+    [1 + INR j] against [INR (S j)] it unfolds [INR], where unfolding
+    [Rplus] first ran a [Qed] of Analysis/GeometricInterpolation out of
+    memory. Unification keeps unfolding them when it must. *)
+Strategy 1000 [R0 R1 Rplus Rmult Ropp Rinv].

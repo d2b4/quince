@@ -644,8 +644,8 @@ maintain status columns. Pitfalls met while proving are in
   map, "Open foundation gaps"). On the cuts, an elaboration over `R`
   whose first unification fails goes on unfolding the cut operations
   and can run out of memory, where the axioms failed at once; in the
-  trial of step (3), `Analysis/PowLimit` hit it twice and
-  `Analysis/GeometricInterpolation` still does. Either each such step
+  trials of steps (3) and (4), `Analysis/PowLimit` hit it twice (the
+  kernel's case, at a `Qed`, `Strategy 1000` now meets). Either each such step
   gets its unknowns given by hand, directory by directory (about 1,400
   files), or `R0` … `Rinv` become opaque constants with paths to the
   cuts' operations and the structure is carried along them, as `Rlt`

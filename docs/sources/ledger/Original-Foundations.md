@@ -536,7 +536,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Hierarchy/CompleteField.v` | original [141] |
 | `theories/Reals/Model.v` | original [142] |
 | `theories/Numbers/CutsModel.v` | original [143] |
-| `theories/Reals/Dedekind.v` | original over `Numbers/CutsModel`: the names of `Reals/Axioms` and `Reals/Completeness` at `R := Cut` (every universe `Set`; monomorphic, the operations read off the structure since step (2); since step (3) the strict order a record around the cuts' order, the structure carried to it by univalence and opaque), the inverse, the structure and `completeness` under `ExcludedMiddle` and `Univalence` as instance arguments; step (1) of the foundation gap "The Dedekind cuts as the reals", 2026-11-18 |
+| `theories/Reals/Dedekind.v` | original over `Numbers/CutsModel`: the names of `Reals/Axioms` and `Reals/Completeness` at `R := Cut` (every universe `Set`; monomorphic, the operations read off the structure since step (2); since step (3) the strict order a record around the cuts' order, the structure carried to it by univalence and opaque; since step (4) the operations unfolded last by the kernel, `Strategy 1000`), the inverse, the structure and `completeness` under `ExcludedMiddle` and `Univalence` as instance arguments; step (1) of the foundation gap "The Dedekind cuts as the reals", 2026-11-18 |
 | `theories/Numbers/OfQConstructive.v` | original over `Numbers/OfQ` [144] |
 | `theories/Numbers/ConstructiveReals.v` | original over `Numbers/OfQConstructive` [145] |
 | `theories/Numbers/ApproxIVTSteps.v` | original [146] |

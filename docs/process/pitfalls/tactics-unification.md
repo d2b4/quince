@@ -206,3 +206,12 @@ is written and when to add one.
   statements sit in a section with `` Context `{lem : ExcludedMiddle}
   `{ua : Univalence} ``: the section's names are taken; rename the
   pattern variable (Analysis/Primitive, 2026-11-18).
+- A file over the cuts of Reals/Dedekind whose tactics all run but whose
+  `Qed` runs out of memory: the kernel's conversion unfolded a cut
+  operation before the definition that would have closed it (`Rplus`
+  before `INR` in `1 + INR j` against `INR (S j)`). Reals/Dedekind's
+  `Strategy 1000` on the operations makes them unfold last. To find
+  such a `Qed`, compile copies cut at a step and ended with
+  `all: admit. Admitted.`, which skip the kernel: when every one passes,
+  the `Qed` is the culprit (Analysis/GeometricInterpolation,
+  2026-11-18).

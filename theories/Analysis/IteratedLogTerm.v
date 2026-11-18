@@ -162,8 +162,8 @@ Proof.
       rewrite Rpower_O in q. linarith.
     - assert (lg : 1 ≤ iter_ln (S m0) x)
         by (apply hx; rewrite nat_add_succ_r; exact (leq_succ (leq_add_r m0 L'))).
-      pose proof (ln_le_rpower (iter_ln m0 x) delta s
-        ltac:(change (0 < iter_ln (S m0) x); linarith) d0 s0) as k.
+      assert (lg0 : 0 < ln (iter_ln m0 x)) by (change (0 < iter_ln (S m0) x); linarith).
+      pose proof (ln_le_rpower (iter_ln m0 x) delta s lg0 d0 s0) as k.
       change (Rpower (ln (iter_ln m0 x)) s) with (Rpower (iter_ln (S m0) x) s) in k.
       pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ (Rpower_pos (/ delta) s)) Gs).
       change (sum_range (fun i : nat => Rabs (nu (S m0 + i)%nat)) (S L')) with s in tl0.

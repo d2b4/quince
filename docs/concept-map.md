@@ -127,23 +127,23 @@ reduced to `Require Export Dedekind` compiled all of them. Step (3),
 on `Reals/` hold their statements in the same section (a lemma's own
 `` `{ExcludedMiddle} `` dropped for the section's, two instances of it
 failing to unify; `Analysis/Complex`'s instances defined in the section
-and declared after it). The trial showed three things the axioms had
-hidden, and `Reals/Dedekind` now meets two: `strip_truncations`
+and declared after it). The trial showed what the axioms had hidden,
+and `Reals/Dedekind` now meets it: `strip_truncations`
 stripped a hypothesis `0 < e`, the cuts' order being `merely`, so `Rlt`
 is a record around it (primitive projections) with the structure carried
 to it by univalence; the structure is opaque, as the axiom was; and
 `cbn` unfolded `x / 2` before `linarith` (`Arguments ... : simpl never`).
-The third is open: an elaboration whose first unification fails goes on
-unfolding the transparent cut operations, and may run out of memory
-where the axioms failed at once (`Opaque` does not stop it). Each such
-step needs its unknown given explicitly (pitfall in
-`tactics-unification.md`); `Analysis/PowLimit` had two. With these the
-trial compiles all of `LinearAlgebra/` and 114 of the 233 files of
-`Analysis/`; `GeometricInterpolation` still runs out of memory there,
-and `CauchyProduct`, `Cesaro` and `UniformConvergence` were not reached.
-Making the operations opaque constants equal to the cuts' by a path
-would end such hunts, at the cost of their computing: an owner's call,
-since sealing was rejected for `R` (backlog). Left: two
+An elaboration whose first unification fails can go on unfolding the
+transparent cut operations and run out of memory where the axioms failed
+at once (`Opaque` does not stop it); such a step gets its unknowns
+given explicitly (pitfall in `tactics-unification.md`; `Analysis/PowLimit`
+had two). Step (4), 2026-11-18: the kernel too unfolded them first, at a
+`Qed` of `Analysis/GeometricInterpolation`, and `Strategy 1000` in
+`Reals/Dedekind` makes it unfold them last; with two more steps fixed
+(`ExpBounds`, `IteratedLogTerm`) the trial compiles all 242 files of
+`LinearAlgebra/` and `Analysis/` on `Reals/`. Opaque operations, equal to
+the cuts' by a path, would end the hunt for such steps at the cost of
+their computing: an owner's call (backlog). Left: two
 `R`s cannot meet in one file, so the switch moves every file on
 `Reals/Axioms` (about 1,400) at once. Before it, each directory is made
 ready the same way and checked by the same trial: `#[export] Hint`,

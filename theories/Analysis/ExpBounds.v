@@ -113,7 +113,7 @@ Proof.
   refine (Rle_trans _ _ _ e1 _).
   pose proof (exp_tangent 0 (Rabs y)) as s0. rewrite exp_0 in s0.
   assert (k : Rabs y * exp (Rabs y) ≤ exp (2 * y) + exp (- (2 * y))).
-  { refine (Rle_trans _ _ _ _ (exp_two_abs_le y)). rewrite (Rmult_comm (exp (Rabs y))).
+  { refine (Rle_trans _ _ _ _ (exp_two_abs_le y)).
     apply Rmult_le_compat_r; [exact (Rlt_le_incl _ _ (exp_pos _)) | linarith]. }
   pose proof (Rmult_le_compat_l _ _ _ (Rmult_le_pos _ _ (Rlt_le_incl _ _ m0) (Rabs_pos d)) k) as e2.
   assert (q2 : exp (mu * y) * (exp (2 * y) + exp (- (2 * y)))
