@@ -18,12 +18,18 @@
 
     License: MIT (this repository's LICENSE). *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core.
 From Quince.Hierarchy Require Import Operations Notations.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Dist MinMax Archimedean.
 From Quince.Analysis Require Import Sequences UniformContinuity Integral IntegralAdditive Improper.
 From Quince.Numbers Require Import Linarith.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. The left half-line and the whole line *)
 
@@ -112,3 +118,5 @@ Example is_improper_unfold (f : R -> R) (l : R)
            (forall eps, 0 < eps -> merely {K : R & forall A B (pr : Riemann_integrable f A B),
                                             A ≤ - K -> K ≤ B -> Rdist (RiemannInt f A B pr) l < eps})
   := idpath.
+
+End Classical.

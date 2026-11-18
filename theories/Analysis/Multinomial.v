@@ -20,6 +20,7 @@
 
     License: MIT (this repository's LICENSE). *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations FinSets FinSnoc Ring.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Pow Sum Archimedean.
@@ -28,6 +29,11 @@ From Quince.Hierarchy Require Import CRingTactic.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import MultiIndex.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. The coefficient *)
 
@@ -109,3 +115,5 @@ Proof.
   pose proof (mnom_ge_1 n a). pose proof (mpow_nonneg y a hy).
   refine (Rle_trans _ (1 * mpow y a) _ _ _); [linarith | apply Rmult_le_compat_r; assumption].
 Qed.
+
+End Classical.

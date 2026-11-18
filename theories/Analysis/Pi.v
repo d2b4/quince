@@ -21,6 +21,7 @@
 
     License: MIT (this repository's LICENSE). *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core.
 From Quince.Hierarchy Require Import Operations Notations OrderedSquares CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Archimedean Abs AbsTriangle
@@ -30,6 +31,11 @@ From Quince.Analysis Require Import FunctionLimits Continuity Integral IntegralL
 From Quince.Numbers Require Import Linarith.
 From Quince.Reals Require Import Positivity.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. The integrand *)
 
@@ -122,7 +128,15 @@ Qed.
 Corollary pi_pos : 0 < pi.
 Proof. exact (Rlt_le_trans _ _ _ Rlt_0_2 (fst pi_bounds)). Qed.
 
-#[export] Hint Resolve pi_pos : positivity.
+End Classical.
+
+(** As [Hint Extern], not [Hint Resolve]: on the cuts of Reals/Dedekind
+    [pi_pos] takes excluded middle and univalence, which its conclusion
+    does not determine. *)
+#[export] Hint Extern 1 (lt zero pi) => simple apply pi_pos : positivity.
+
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 Example positivity_pi (x : R) (hx : 0 < x) : 0 < pi * x / (2 * pi).
 Proof. positivity. Qed.
@@ -155,3 +169,5 @@ Proof.
   exists d. refine (pd, fun x hx => Rle_lt_trans _ _ _ _ (hd x hx)).
   exact (inv_dist_le _ _ (one_plus_sqr_ge_1 x) (one_plus_sqr_ge_1 x0)).
 Qed.
+
+End Classical.

@@ -16,12 +16,18 @@
 
     License: MIT (this repository's LICENSE). *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Dist Archimedean.
 From Quince.Analysis Require Import Exp ExpDerivative Continuity Derivatives ExtremeValue.
 From Quince.Analysis Require Import Integral IntegralContinuous FTC Improper.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. The derivative and the integral over [[0, b]] *)
 
@@ -46,8 +52,6 @@ Example exp_decay_0 (lam : R) : exp_decay lam 0 = 1.
 Proof. unfold exp_decay. refine (ap exp _ @ exp_0). cring_paths. Qed.
 
 Section ExpDecay.
-
-  Context `{ExcludedMiddle}.
 
   Lemma exp_decay_integrable (lam a b : R) (ab : a ≤ b) : Riemann_integrable (exp_decay lam) a b.
   Proof.
@@ -101,3 +105,5 @@ Section ExpDecay.
   Qed.
 
 End ExpDecay.
+
+End Classical.

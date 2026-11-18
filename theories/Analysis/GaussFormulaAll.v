@@ -17,6 +17,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics ExcludedMiddle.
 From Quince.Hierarchy Require Import Notations CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities.
@@ -26,9 +27,13 @@ From Quince.Numbers Require Import Linarith.
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 Section GaussFormulaAll.
 
-  Context `{ExcludedMiddle}.
 
   (** * 1. Gauss's formula at every regular point *)
 
@@ -84,3 +89,5 @@ Section GaussFormulaAll.
   Proof. exact (gauss_formula_shift (gamma_index x) x h (gamma_index_pos x)). Qed.
 
 End GaussFormulaAll.
+
+End Classical.

@@ -10,6 +10,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import FinSets Operations Notations CRingTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle Dist MinMax.
@@ -22,9 +23,14 @@ From Quince.Analysis Require Import Derivatives ChainRule Integral IntegralRel
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 Section Partial.
 
-  Context `{ExcludedMiddle} `{Funext} {n : nat} (U : fvec (R := R) n -> HProp).
+  Context `{Funext} {n : nat} (U : fvec (R := R) n -> HProp).
 
   (** For [c] with continuous partials [Dc] on the cylinder, and [Kc] its
       integral over the segment at each point of [U], the partial of [Kc] along
@@ -128,3 +134,5 @@ Section Partial.
   Qed.
 
 End Partial.
+
+End Classical.

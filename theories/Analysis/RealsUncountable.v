@@ -23,6 +23,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core Truncations.Connectedness
   Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders.
@@ -32,6 +33,11 @@ From Quince.Combinatorics Require Import KFiniteTypes Countable Uncountable.
 From Quince.Analysis Require Import MonotoneConvergence.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Cutting an interval to miss a point *)
 
@@ -145,3 +151,5 @@ Proof.
   intro c. pose proof (surjection_countable 0 c) as h. strip_truncations.
   destruct h as [g sg]. exact (not_surjection_nat_R g sg).
 Qed.
+
+End Classical.

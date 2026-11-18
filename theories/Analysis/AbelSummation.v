@@ -22,12 +22,18 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations RangeSum CRingTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle Dist.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences CauchyComplete AbsoluteSeries.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Summation by parts *)
 
@@ -120,3 +126,5 @@ End Weighted.
 Example sum_by_parts_one (d w : nat -> R)
   : sum_range (fun j => d j * w j) 1 = d 0%nat * w 1%nat + d 0%nat * (w 0%nat - w 1%nat).
 Proof. rewrite sum_by_parts. cbn. cring_paths. Qed.
+
+End Classical.

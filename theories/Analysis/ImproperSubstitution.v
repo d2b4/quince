@@ -19,12 +19,18 @@
 
     License: MIT (this repository's LICENSE). *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle Dist MinMax.
 From Quince.Analysis Require Import Sequences LimitAlgebra UniformContinuity Continuity Derivatives
   Integral IntegralContinuous FTC IntegrationRules ImproperLine.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Vanishing at infinity *)
 
@@ -70,8 +76,6 @@ Proof.
 Qed.
 
 Section Substitution.
-
-  Context `{ExcludedMiddle}.
 
   (** * 2. The affine change of variables *)
 
@@ -143,3 +147,5 @@ Section Substitution.
   Qed.
 
 End Substitution.
+
+End Classical.

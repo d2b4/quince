@@ -17,6 +17,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle Pow Sum
@@ -25,6 +26,11 @@ From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Series GeometricSeries AbsoluteSeries TaylorPoly
   ExpSeries Exp.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Factorials against powers of [3] *)
 
@@ -98,3 +104,5 @@ Proof.
   { rewrite exp_term_unfold, Rfact_S, Rfact_O. cbn. cfield_paths. pose proof Rlt_0_1. repeat split; apply Rlt_neq; linarith. }
   rewrite e0, e1 in l. linarith.
 Qed.
+
+End Classical.

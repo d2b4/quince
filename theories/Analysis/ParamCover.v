@@ -18,17 +18,23 @@
 
     License: MIT (this repository's LICENSE). *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations CRingTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities MinMax Dist Completeness.
 From Quince.Analysis Require Import Sequences IntervalCover.
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 (** * 1. The tube lemma *)
 
 Section Tube.
 
-  Context `{ExcludedMiddle} (G : R -> R -> Type)
+  Context (G : R -> R -> Type)
     (Gmono : forall y d e, 0 < e -> e ≤ d -> G y d -> G y e).
 
   (** One radius serves on [a, x]. *)
@@ -87,3 +93,5 @@ Example radius_upto_unfold (G : R -> R -> Type) (a x : R)
 Example tube_upto_unfold (G : R -> R -> Type) (a b x : R)
   : tube_upto G a b x = Build_HProp (prod (prod (a ≤ x) (x ≤ b)) (radius_upto G a x))
   := idpath.
+
+End Classical.

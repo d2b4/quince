@@ -26,6 +26,7 @@
 
     License: MIT (this repository's LICENSE). *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations FinSets FinSnoc.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle Pow Sum.
@@ -37,6 +38,11 @@ From Quince.Analysis Require Import Sequences Series LimitAlgebra LimitOrder Abs
   MultiIndex MultiPowerSeries MultiPolydisc MultiCauchyProduct MultiSubst MultiSumExchange TriSeries
   MultiBinomial.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. The recentred coefficients *)
 
@@ -218,3 +224,5 @@ Proof.
                 (transport (infinite_sum _) (Rmult_comm _ _) (infinite_sum_scal _ _ _ (hb β)))). }
   exact (tri_series_swap T hT K hK _ col L (infinite_sum_ext _ _ _ (fun d => (row d)^) hL)).
 Qed.
+
+End Classical.

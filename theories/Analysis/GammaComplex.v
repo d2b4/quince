@@ -38,6 +38,11 @@ From Quince.Numbers Require Import Linarith.
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 (** * 1. The complex power of a positive real *)
 
 (** [tˢ = e^(s ln t)] for [t > 0], by its parts: [tᵃ cos (b ln t)] and
@@ -73,8 +78,6 @@ Lemma euler_parts (s : C) (t : R)
 Proof. apply path_C; cbn; unfold euler_re, euler_im; cring_paths. Qed.
 
 Section Integrand.
-
-  Context `{ExcludedMiddle}.
 
   (** A product [P c E] with [|c| ≤ 1] and [P, E > 0] is at most [P E]
       in modulus. *)
@@ -230,3 +233,5 @@ Section Integrand.
   Qed.
 
 End Integrand.
+
+End Classical.

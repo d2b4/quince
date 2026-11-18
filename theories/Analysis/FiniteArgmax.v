@@ -22,6 +22,7 @@
 
     License: MIT (this repository's LICENSE). *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
 From Quince.Hierarchy Require Import FinSets Operations Notations Orders
   MerelyRecHSet.
@@ -29,6 +30,11 @@ From Quince.Combinatorics Require Import FiniteTypes FinArgmax.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Dist MinMax.
 From Quince.Numbers Require Import Linarith.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Argmax along an enumeration *)
 
@@ -126,3 +132,5 @@ Qed.
 
 Example fin_argmax_one (g : Fin 1 -> R) : (fin_argmax 0 g).1 = inr tt.
 Proof. reflexivity. Qed.
+
+End Classical.

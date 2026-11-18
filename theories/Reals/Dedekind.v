@@ -1,7 +1,9 @@
 (** The real numbers as the Dedekind cuts, under the names of
     Reals/Axioms and Reals/Completeness. [R] is the type [Cut] of
     Numbers/Cuts, a definition, not an axiom; its zero, one, sum,
-    product, negation and strict order are the cuts', and need nothing.
+    product and negation are the cuts', and need nothing. Its strict
+    order [Rlt] is the cuts' order wrapped in a record (section 1), so
+    that [x < y] is not a truncation that [strip_truncations] strips.
     The inverse, the structure [R_archimedean_field] and [completeness]
     are the cuts' under excluded middle and univalence, which each of
     them takes as instance arguments, with no global instance of either:
@@ -19,7 +21,8 @@
     above [Set], not a fresh universe (section 1); [R_ishset] needs
     only univalence; [Rlt_ishprop] needs nothing. [R] is opaque to
     instance search, so the cuts' own order [le_cut] is not found at
-    [R].
+    [R]. The structure [R_structure] is opaque, as the axiom was: a
+    failed unification over [R] does not reduce its decisions.
 
     Original. The construction is the HoTT Book's (first edition,
     section 11.2), cited for its statements by Numbers/Cuts and
@@ -65,7 +68,7 @@ Bind Scope hierarchy_scope with R.
     cuts, and the operations are read off its type, so that they are
     that instance: an operation elaborated apart gets universes of its
     own, which the structure does not accept. *)
-Definition R_structure `{ExcludedMiddle} `{Univalence}
+Definition R_cut_structure `{ExcludedMiddle} `{Univalence}
   : @IsArchimedeanField R _ _ _ _ _ _ lt_or_eq _
   := isarchimedeanfield_cut_lt_or_eq.
 
@@ -73,7 +76,7 @@ Definition R_structure `{ExcludedMiddle} `{Univalence}
     parameters (carrier, sum, product, zero, one, negation, inverse,
     order, strict order). *)
 Local Ltac structure_operation n :=
-  let t := type of @R_structure in
+  let t := type of @R_cut_structure in
   lazymatch n with
   | 1 => lazymatch t with context [@IsArchimedeanField _ ?x1] => exact x1 end
   | 2 => lazymatch t with context [@IsArchimedeanField _ _ ?x2] => exact x2 end
@@ -88,7 +91,47 @@ Definition R1 : R := ltac:(structure_operation 4).
 Definition Rplus : R -> R -> R := ltac:(structure_operation 1).
 Definition Rmult : R -> R -> R := ltac:(structure_operation 2).
 Definition Ropp : R -> R := ltac:(structure_operation 5).
-Definition Rlt : R -> R -> Type := ltac:(structure_operation 8).
+
+(** The strict order of [R] is the cuts' order [R_cut_lt] wrapped in a
+    record, and the structure is carried to it along univalence. The
+    cuts' order is a truncation, [merely {q & ...}], which unification
+    reaches through any definition: [strip_truncations] would strip a
+    hypothesis [0 < e], as it never could strip one of the axioms of
+    Reals/Axioms. A record is not unfolded; with primitive projections
+    it is the cuts' order up to definitional eta. *)
+Definition R_cut_lt : R -> R -> Type := ltac:(structure_operation 8).
+
+#[local] Set Primitive Projections.
+Record Rlt (x y : R) : Type := Build_Rlt { Rlt_cut : R_cut_lt x y }.
+#[local] Unset Primitive Projections.
+
+Arguments Build_Rlt {x y} _.
+Arguments Rlt_cut {x y} _.
+
+Definition equiv_Rlt (x y : R) : R_cut_lt x y <~> Rlt x y
+  := Build_Equiv _ _ Build_Rlt
+       (Build_IsEquiv _ _ Build_Rlt Rlt_cut (fun _ => idpath) (fun _ => idpath)
+          (fun _ => idpath)).
+
+Definition path_Rlt `{Univalence} : R_cut_lt = Rlt
+  := path_forall _ _ (fun x => path_forall _ _ (fun y =>
+       path_universe_uncurried (equiv_Rlt x y))).
+
+Definition R_structure_open `{ExcludedMiddle} `{Univalence}
+  : @IsArchimedeanField R _ _ _ _ _ _ (@lt_or_eq R Rlt) Rlt
+  := transport (fun L : R -> R -> Type =>
+                  @IsArchimedeanField R _ _ _ _ _ _ (@lt_or_eq R L) L)
+       path_Rlt R_cut_structure.
+
+(** The same structure, opaque, as the axiom it replaces was: the
+    operations are read off its type and compute, while its proofs and
+    decisions do not unfold, so a unification that fails over [R] fails
+    at once instead of reducing a decision of the order through the
+    cuts. *)
+Lemma R_structure `{lem : ExcludedMiddle} `{ua : Univalence}
+  : ltac:(let t := type of (@R_structure_open lem ua) in exact t).
+Proof. exact R_structure_open. Qed.
+
 
 (** The inverse, with [Rinv 0 = 0], decides the order: it takes
     excluded middle. *)
@@ -174,7 +217,8 @@ End Parts.
 
 #[export] Instance R_ishset `{Univalence} : IsHSet R := ishset_cut.
 
-#[export] Instance Rlt_ishprop : forall x y, IsHProp (Rlt x y) := _.
+#[export] Instance Rlt_ishprop : forall x y, IsHProp (Rlt x y)
+  := fun x y => istrunc_equiv_istrunc _ (equiv_Rlt x y).
 
 Section Laws.
 
@@ -265,7 +309,11 @@ Definition bound (E : R -> HProp) : Type := merely {m : R & is_upper_bound E m}.
     upper bound of [cuts_model]. *)
 Definition completeness `{ExcludedMiddle} `{Univalence}
   : forall E : R -> HProp, bound E -> merely {x : R & E x} -> {m : R & is_lub E m}
-  := complete_field_lub (IsCompleteField := reals_complete cuts_model).
+  := transport (fun L : R -> R -> Type =>
+                  forall E : R -> HProp,
+                  merely {m : R & @is_upper_bound_pred R (@lt_or_eq R L) E m}
+                  -> merely {x : R & E x} -> {m : R & @is_lub_pred R (@lt_or_eq R L) E m})
+       path_Rlt (complete_field_lub (IsCompleteField := reals_complete cuts_model)).
 
 (** The predicate of being [0], and its least upper bound. *)
 Definition is_zero `{Univalence} (x : R) : HProp := Build_HProp (x = 0).
@@ -276,3 +324,15 @@ Proof.
   - intros x p. exact (inr p).
   - intros b Hb. exact (Hb 0 idpath).
 Qed.
+
+(** [cbn] and [simpl] do not unfold the operations to the cuts, as
+    they could not unfold the axioms of Reals/Axioms: [half_pow n / 2]
+    stays a quotient, which [linarith] reads. Not [Opaque], which would
+    let unification expand [1] to its cut where [cfield_paths] matches
+    [one]. *)
+Arguments R0 : simpl never.
+Arguments R1 : simpl never.
+Arguments Rplus : simpl never.
+Arguments Rmult : simpl never.
+Arguments Ropp : simpl never.
+Arguments Rinv {lem ua} _ : simpl never.

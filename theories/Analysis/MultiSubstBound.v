@@ -16,6 +16,7 @@
 
     License: MIT (this repository's LICENSE). *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations FinSets.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Pow Sum.
@@ -23,6 +24,11 @@ From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Series LimitOrder MultiIndex MultiPowerSeries MultiMajorant
   MultiSubst MultiSumExchange MultiSubstSum.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. The composite is bounded *)
 
@@ -79,3 +85,5 @@ Section Bounded.
   Proof. exact (tr (SA; mps_subst_coef_le)). Qed.
 
 End Bounded.
+
+End Classical.

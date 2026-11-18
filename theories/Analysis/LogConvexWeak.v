@@ -31,7 +31,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types.
+From HoTT Require Import Basics Types ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Subsets CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities.
 From Quince.Algebra Require Import Module Convex.
@@ -40,6 +40,11 @@ From Quince.Analysis Require Import Exp ExpDerivative Ln LnDerivative Sequences 
 From Quince.Numbers Require Import Linarith.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Midpoint convexity *)
 
@@ -203,3 +208,5 @@ Proof.
          midpoint_convex_limit C (fun n x => ln (fs n x)) _ (fun n => snd (hfs n))
            (fun x hx => snd (h x hx)) (convex_mid C hC)).
 Qed.
+
+End Classical.

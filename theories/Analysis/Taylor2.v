@@ -25,6 +25,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import FinSets Operations Notations Orders
   OrderedSquares CRingTactic CFieldTactic.
@@ -36,6 +37,11 @@ From Quince.Analysis Require Import Derivatives VectorBounds FrechetDerivative
   DirectionalDerivative Gradient PartialIncrement ContinuousPartials LineDerivative.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** The second-order remainder [f (x + h) - f x - g · h - ½ hᵀ A h]. *)
 Definition taylor2_remainder {n : nat} (f : fvec (R := R) n -> R) (x g : fvec n)
@@ -51,7 +57,7 @@ Example taylor2_remainder_at `{Funext} {n : nat} (f : fvec (R := R) n -> R) (x g
 
 Section Taylor2.
 
-  Context `{em : ExcludedMiddle} `{fe : Funext}.
+  Context `{fe : Funext}.
 
   Lemma quad_form_minus {n : nat} (A B : matrix (R := R) n n) (h : fvec n)
     : quad_form A h - quad_form B h = quad_form (fun i => A i - B i) h.
@@ -183,3 +189,5 @@ Section Taylor2.
   Qed.
 
 End Taylor2.
+
+End Classical.

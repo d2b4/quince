@@ -23,11 +23,14 @@ From Quince.Analysis Require Import Continuity TrigSeries TrigIdentities TrigDer
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 (** * 1. [cos] on [[0, π]] *)
 
 Section CosPi.
-
-  Context `{ExcludedMiddle}.
 
   Lemma cos_pi_minus (x : R) : cos (pi - x) = - cos x.
   Proof.
@@ -72,8 +75,6 @@ End CosPi.
 
 Section Examples.
 
-  Context `{ExcludedMiddle}.
-
   (** [cos (π - π / 2) = - cos (π / 2)], both [0]. *)
   Example cos_pi_minus_half : cos (pi - pi / 2) = - cos (pi / 2) := cos_pi_minus (pi / 2).
 
@@ -81,3 +82,5 @@ Section Examples.
     := cos_decreasing_pi 0 pi (Rle_refl _) pi_pos (Rle_refl _).
 
 End Examples.
+
+End Classical.

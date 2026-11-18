@@ -25,11 +25,17 @@
 
     License: MIT (this repository's LICENSE). *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core.
 From Quince.Hierarchy Require Import Operations Notations CRingTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Dist Completeness.
 From Quince.Analysis Require Import Sequences DarbouxSums.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Integrability and the lower sums *)
 
@@ -150,3 +156,5 @@ Qed.
 Example RiemannInt_one_01 (pr : Riemann_integrable (fun _ => 1) 0 1)
   : RiemannInt (fun _ => 1) 0 1 pr = 1.
 Proof. refine (RiemannInt_const _ _ _ pr @ _). cring_paths. Qed.
+
+End Classical.

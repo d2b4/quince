@@ -25,6 +25,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core Universes.TruncType.
 From Quince.Hierarchy Require Import Operations Notations HPropLattice Subsets OrderedSquares CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Dist MinMax.
@@ -33,6 +34,11 @@ From Quince.Analysis Require Import Sequences FunctionLimits Derivatives ChainRu
 From Quince.Analysis Require Import ConvexSet ConvexFunction.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Supporting lines give convexity *)
 
@@ -131,3 +137,5 @@ Corollary deriv_monotone_of_convex (C : R -> HProp) (f g : R -> R) (hf : IsConve
   (hd : forall x, C x -> derivable_pt_lim f x (g x))
   : forall x y, C x -> C y -> x ≤ y -> g x ≤ g y.
 Proof. exact (deriv_monotone_of_supported C f g (supported_of_convex C f g hf hd)). Qed.
+
+End Classical.

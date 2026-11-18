@@ -21,11 +21,17 @@
 
     License: MIT (this repository's LICENSE). *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations CRingTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Dist Completeness.
 From Quince.Analysis Require Import Sequences.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Growing and shrinking sequences and their terms *)
 
@@ -76,7 +82,7 @@ Qed.
 
 (** * 2. Monotone convergence *)
 
-Theorem growing_cv `{ExcludedMiddle} (u : nat -> R)
+Theorem growing_cv (u : nat -> R)
   : Un_growing u -> bound (EUn u) -> {l : R & Un_cv u l}.
 Proof.
   intros g hb.
@@ -94,3 +100,5 @@ Proof.
     destruct (Rle_lt_dec (u k) (l - eps)) as [h | h]; [exact h |].
     exact (Empty_rec (n (tr (k; h)))).
 Qed.
+
+End Classical.

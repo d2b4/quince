@@ -20,13 +20,18 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types.
+From HoTT Require Import Basics Types ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations CRingTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import DarbouxSums.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Riemann sums *)
 
@@ -111,3 +116,5 @@ Qed.
 (** [0 · 1 + 1 · 1 = 1]: the left sum of [t] on two unit pieces from [0]. *)
 Example riemann_sum_id : riemann_sum (fun t => t) 0 1 2 = 1.
 Proof. cbn. cring_paths. Qed.
+
+End Classical.

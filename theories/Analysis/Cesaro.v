@@ -11,6 +11,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders RangeSum CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle Archimedean
@@ -19,6 +20,11 @@ From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences SquareSums AbsoluteSeries.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** The average of the first [n + 1] terms. *)
 Definition average (u : nat -> R) (n : nat) : R := sum_range u (S n) * / INR (S n).
@@ -83,3 +89,5 @@ Proof.
   assert (z : e' * 1 = e') by cring_paths. rewrite z in f3.
   rewrite ee. linarith.
 Qed.
+
+End Classical.

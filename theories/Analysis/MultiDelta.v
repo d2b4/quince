@@ -18,6 +18,7 @@
 
     License: MIT (this repository's LICENSE). *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations FinSets FinSnoc.
 From Quince.Reals Require Import Axioms Derived Sum.
@@ -25,6 +26,11 @@ From Quince.Combinatorics Require Import ListSum NatNormalize.
 From Quince.Hierarchy Require Import CRingTactic.
 From Quince.Analysis Require Import MultiIndex MultiCauchyProduct MultiPower MultiSubst.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Sums with one nonzero term *)
 
@@ -67,6 +73,8 @@ Qed.
 
 (** * 2. Monomial families *)
 
+End Classical.
+
 (** [mdelta β γ] is [1] when [β = γ] and [0] otherwise, decided one
     coordinate at a time. *)
 Fixpoint mdelta (n : nat) : (Fin n -> nat) -> (Fin n -> nat) -> R
@@ -76,6 +84,9 @@ Fixpoint mdelta (n : nat) : (Fin n -> nat) -> (Fin n -> nat) -> R
                          then mdelta n (fun i => β (inl i)) (fun i => γ (inl i)) else 0
      end.
 Arguments mdelta {n} β γ.
+
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 Example mdelta_same : mdelta (fun _ : Fin 2 => 3%nat) (fun _ => 3%nat) = 1 := idpath.
 
@@ -192,3 +203,5 @@ Proof.
 Qed.
 
 (** Substituting the coordinates: [a ∘ (x_1, …, x_n) = a]. *)
+
+End Classical.

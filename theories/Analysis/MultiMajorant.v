@@ -30,6 +30,7 @@
 
     License: MIT (this repository's LICENSE). *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations FinSets FinSnoc CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle Pow Sum Archimedean.
@@ -39,6 +40,11 @@ From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences Series AbsoluteSeries GeometricSeries PowLimit
   MultiIndex Multinomial MultiPowerSeries MultiCauchyProduct.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Majorants *)
 
@@ -246,3 +252,5 @@ Proof.
   change (pow (sum_fin n (fun i => lam i * x i)) d) with (pow L d).
   cfield_paths. intros p. pose proof (pow_lt r d hr) as X. rewrite p in X. linarith.
 Qed.
+
+End Classical.

@@ -191,3 +191,18 @@ is written and when to add one.
   is elaborated before `g` is known, or with `g` the series `0`. Name `g`
   in the application, or write `rewrite (lemma f 0); [| reflexivity]`
   (`AnalyticCombinatorics/FpsExpLaws`, 2026-11-17).
+- A compile killed with status 137, or a `Timeout`, at a `refine` over
+  `R` once `R` is the cuts of Reals/Dedekind, where the axioms of
+  Reals/Axioms gave an instant answer: an elaboration whose first
+  unification fails goes on unfolding the cut operations, which the
+  axioms could not. `refine (transport (fun w => Un_cv _ w) _
+  (CV_scal (/ h) _ 0 Un_cv_inv_INR))` in Analysis/PowLimit did; it
+  passes with the path's type given, `(_ : / h * 0 = 0)`, or with the
+  argument first named by `pose proof ... as W`. Likewise give a
+  function that `refine` would infer (`Un_cv_squeeze ... (fun n => pow a
+  (S n)) ...`). Find the step with truncated copies under a memory cap
+  (2026-11-18).
+- "ua is already used" at `destruct ... as [au | ua]` in a file whose
+  statements sit in a section with `` Context `{lem : ExcludedMiddle}
+  `{ua : Univalence} ``: the section's names are taken; rename the
+  pattern variable (Analysis/Primitive, 2026-11-18).

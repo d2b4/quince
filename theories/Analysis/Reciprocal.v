@@ -18,12 +18,18 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core.
 From Quince.Hierarchy Require Import Operations Notations CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle Dist MinMax.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences FunctionLimits Continuity Derivatives.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. The reciprocal of a limit *)
 
@@ -108,3 +114,5 @@ Qed.
 Example derivable_pt_lim_inv_2 : derivable_pt_lim (fun y => / y) 2 (- (1 : R) / (2 * 2))
   := derivable_pt_lim_inv (fun y => y) 2 1 (fun e => Rlt_irrefl 0 (transport (Rlt 0) e Rlt_0_2))
        (derivable_pt_lim_id 2).
+
+End Classical.

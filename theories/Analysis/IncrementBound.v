@@ -29,12 +29,18 @@
 
     License: MIT (this repository's LICENSE). *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core.
 From Quince.Hierarchy Require Import Operations Notations CRingTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities MinMax Abs Dist Completeness.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences Derivatives.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. The increment near a point *)
 
@@ -217,3 +223,5 @@ Proof.
   assert (k : 1 * y + y * 1 = y + y) by cring_paths.
   rewrite k. linarith.
 Qed.
+
+End Classical.

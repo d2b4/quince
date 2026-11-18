@@ -26,6 +26,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Notations CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Archimedean.
@@ -34,6 +35,11 @@ From Quince.Analysis Require Import Exp Ln Rpower TaylorPoly GammaReal LogConvex
 From Quince.Numbers Require Import Linarith.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** The term of Gauss's limit, [nˣ n! / (x (x + 1) ⋯ (x + n))]. *)
 Definition gauss_seq (x : R) (n : nat) : R := Rpower (INR n) x * Rfact n / rising x (S n).
@@ -62,8 +68,6 @@ Proof.
 Qed.
 
 Section Gauss.
-
-  Context `{ExcludedMiddle}.
 
   (** * 1. Gauss's sequence between the bounds *)
 
@@ -222,3 +226,5 @@ Section Gauss.
   Qed.
 
 End Gauss.
+
+End Classical.

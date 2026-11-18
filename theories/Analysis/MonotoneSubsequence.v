@@ -22,6 +22,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations.
 From Quince.Reals Require Import Axioms Derived Order.
@@ -30,6 +31,11 @@ From Quince.Analysis Require Import MonotoneConvergence.
 
 Local Open Scope hierarchy_scope.
 Local Open Scope type_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Strictly increasing indices *)
 
@@ -78,7 +84,7 @@ Proof. unfold is_peak. exact _. Qed.
 
 Section Monotone.
 
-  Context `{Funext} `{ExcludedMiddle} (u : nat -> R).
+  Context `{Funext} (u : nat -> R).
 
   (** With peaks beyond every [N], the peaks in order decrease. *)
   Section ManyPeaks.
@@ -186,3 +192,5 @@ Section Monotone.
   Qed.
 
 End Monotone.
+
+End Classical.

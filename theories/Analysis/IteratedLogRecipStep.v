@@ -29,6 +29,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders DecField RangeSum CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Archimedean.
@@ -37,6 +38,11 @@ From Quince.Analysis Require Import Ln Rpower IteratedLog IteratedLogSeries
   IteratedLogRecip.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. The reciprocal's increment *)
 
@@ -176,3 +182,5 @@ Proof.
   rewrite sum_range_mult_l in m.
   rewrite nat_add_succ_r. exact m.
 Qed.
+
+End Classical.

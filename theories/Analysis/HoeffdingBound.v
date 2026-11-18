@@ -33,6 +33,11 @@ Local Open Scope hierarchy_scope.
 Ltac hb_nonzero :=
   pose proof Rlt_0_1; repeat split; apply Rlt_neq; linarith.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 (** * 1. The logarithm of the two-point moment generating function *)
 
 Section TwoPoint.
@@ -125,8 +130,6 @@ End TwoPoint.
 (** * 2. Hoeffding's real inequality *)
 
 Section Inequality.
-
-  Context `{ExcludedMiddle}.
 
   Theorem hb_g_nonneg (p : R) (p0 : 0 ≤ p) (p1 : p ≤ 1) (h : R) : 0 ≤ hb_g p h.
   Proof.
@@ -227,3 +230,5 @@ Section Inequality.
 End Inequality.
 
 Example hb_den_at_0 (p : R) : hb_den p 0 = 1 - p + p * exp 0 := idpath.
+
+End Classical.

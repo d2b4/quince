@@ -12,12 +12,18 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders OrderedRing RangeSum CRingTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle.
 From Quince.Numbers Require Import Linarith.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 Lemma square_decomposition (n : nat)
   : {K : nat & {d : nat & prod (n = K * K + d)%nat (d <= K + K)%nat}}.
@@ -96,3 +102,5 @@ Proof.
     destruct (lt_irrefl _ (leq_trans (leq_succ (leq_add_r a i)) l)). }
   rewrite e1, e2, sum_range_const. cring_paths.
 Qed.
+
+End Classical.

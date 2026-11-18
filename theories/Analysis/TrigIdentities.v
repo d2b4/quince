@@ -30,9 +30,12 @@ From Quince.Analysis Require Import Derivatives ChainRule ExtremeValue MeanValue
 
 Local Open Scope hierarchy_scope.
 
-Section Identities.
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
-  Context `{ExcludedMiddle}.
+Section Identities.
 
   (** * 1. Solutions of [f' = h], [h' = - f] *)
 
@@ -128,3 +131,5 @@ Section Identities.
   Qed.
 
 End Identities.
+
+End Classical.

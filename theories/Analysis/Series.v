@@ -21,11 +21,17 @@
 
     License: MIT (this repository's LICENSE). *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Ring RangeSum CRingTactic.
 From Quince.Reals Require Import Axioms Order Inequalities Dist Sum.
 From Quince.Analysis Require Import Sequences LimitAlgebra LimitOrder.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. [infinite_sum]; uniqueness and linearity *)
 
@@ -91,3 +97,5 @@ Proof.
   - refine (transport (fun w => Un_cv _ w) _ (CV_minus _ _ l l (Un_cv_shift_S _ l Hf) Hf)).
     cring_paths.
 Qed.
+
+End Classical.

@@ -28,9 +28,12 @@ From Quince.Analysis Require Import Continuity Sqrt TrigSeries TrigIdentities Tr
 
 Local Open Scope hierarchy_scope.
 
-Section TrigBounds.
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
-  Context `{ExcludedMiddle}.
+Section TrigBounds.
 
   (** * 1. Bounds *)
 
@@ -84,8 +87,6 @@ End TrigBounds.
 
 Section Examples.
 
-  Context `{ExcludedMiddle}.
-
   (** [|sin t| ≤ |t|], as [sin 0 = 0]. *)
   Example sin_abs_le_abs (t : R) : Rabs (sin t) ≤ Rabs t.
   Proof.
@@ -95,3 +96,5 @@ Section Examples.
   Qed.
 
 End Examples.
+
+End Classical.

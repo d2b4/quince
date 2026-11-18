@@ -24,6 +24,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Orders CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Dist MinMax.
@@ -32,6 +33,11 @@ From Quince.Analysis Require Import Rpower Continuity Derivatives Integral Integ
 From Quince.Numbers Require Import Linarith.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. The primitive by parts *)
 
@@ -59,8 +65,6 @@ Lemma one_minus_half : 1 - / 2 = / 2.
 Proof. cfield_paths. exact (Rlt_neq _ Rlt_0_2). Qed.
 
 Section Recurrence.
-
-  Context `{ExcludedMiddle}.
 
   Lemma beta_head_parts (x y : R) (hx : 0 < x) (hy : 0 < y)
     : is_improper_left (fun t => x * beta_integrand x (y + 1) t - y * beta_integrand (x + 1) y t)
@@ -170,3 +174,5 @@ Section Recurrence.
   Qed.
 
 End Recurrence.
+
+End Classical.

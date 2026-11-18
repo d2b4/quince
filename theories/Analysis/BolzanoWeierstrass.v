@@ -23,6 +23,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core
   ExcludedMiddle.
 From Quince.Hierarchy Require Import FinSets FinSnoc Operations Notations.
@@ -33,6 +34,11 @@ From Quince.Analysis Require Import Sequences LimitAlgebra MonotoneConvergence
 
 Local Open Scope hierarchy_scope.
 Local Open Scope type_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Bounds *)
 
@@ -47,7 +53,7 @@ Qed.
 
 Section Line.
 
-  Context `{Funext} `{ExcludedMiddle}.
+  Context `{Funext}.
 
   Theorem bolzano_weierstrass (u : nat -> R) (M : R) (hb : forall n, Rabs (u n) ≤ M)
     : {φ : nat -> nat & increasing_index φ * {l : R & Un_cv (fun k => u (φ k)) l}}.
@@ -66,7 +72,7 @@ End Line.
 
 (** * 3. In [R]ⁿ, coordinatewise *)
 
-Theorem bolzano_weierstrass_fvec `{Funext} `{ExcludedMiddle} (n : nat)
+Theorem bolzano_weierstrass_fvec `{Funext} (n : nat)
   (w : nat -> fvec (R := R) n) (M : R) (hb : forall k i, Rabs (w k i) ≤ M)
   : {φ : nat -> nat & increasing_index φ
                       * {l : fvec (R := R) n & forall i, Un_cv (fun k => w (φ k) i) (l i)}}.
@@ -81,3 +87,5 @@ Proof.
     + exact (Un_cv_subseq _ _ ψ (increasing_index_ge ψ hψ) (hl i)).
     + exact ha.
 Qed.
+
+End Classical.

@@ -21,6 +21,7 @@
 
     License: MIT (this repository's LICENSE). *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations RangeSum Power.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Pow Sum.
@@ -28,6 +29,11 @@ From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences LimitAlgebra Series AbsoluteSeries
   Complex ComplexModulus ComplexCauchy.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Partial sums and their parts *)
 
@@ -104,3 +110,5 @@ Proof.
   intro e. pose proof (Cmod_npow z k) as M. rewrite e, Cmod_0 in M.
   pose proof (pow_lt _ k (Cmod_pos z n)) as P. rewrite <- M in P. exact (Rlt_irrefl _ P).
 Qed.
+
+End Classical.

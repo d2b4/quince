@@ -27,6 +27,7 @@
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Ring RangeSum OrderedSquares CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Dist MinMax Sum
@@ -36,6 +37,11 @@ From Quince.Analysis Require Import Exp Sequences LimitAlgebra LimitOrder Series
   AbsoluteSeries InfiniteProduct ProductDivergent HarmonicSeries ProductBounds AbelSummation
   DermanSacksCore.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Dividing by the products *)
 
@@ -141,3 +147,5 @@ Qed.
 
 Example prod_two_twos : prod_range (fun k => 1 + (fun _ => 1) k) 2 = 4.
 Proof. cbn. cring_paths. Qed.
+
+End Classical.

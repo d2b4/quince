@@ -29,9 +29,12 @@ From Quince.Analysis Require Import Continuity Derivatives ChainRule ExtremeValu
 From Quince.Analysis Require Import IntegralContinuous IntegralLinear Primitive FTC.
 Local Open Scope hierarchy_scope.
 
-Section Rules.
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
-  Context `{ExcludedMiddle}.
+Section Rules.
 
   (** * 1. Integration by parts *)
 
@@ -117,3 +120,5 @@ Section Rules.
          (fun t _ _ => derivable_pt_lim_id t) p.
 
 End Rules.
+
+End Classical.

@@ -23,6 +23,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Truncations.Core Spaces.Nat.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Notations.
 From Quince.Reals Require Import Axioms Abs.
@@ -31,10 +32,15 @@ From Quince.Analysis Require Import Sequences MonotoneSubsequence BolzanoWeierst
 Local Open Scope hierarchy_scope.
 Local Open Scope type_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 (** * 1. The stages *)
 
 Section Diagonal.
-  Context `{Funext} `{ExcludedMiddle}.
+  Context `{Funext}.
   Variables (u : nat -> nat -> R) (M : R) (hb : forall j n, Rabs (u j n) ≤ M).
 
   (** The extraction that makes [u j] converge along [ψ]. *)
@@ -101,7 +107,7 @@ Section Diagonal.
 
 End Diagonal.
 
-Theorem diagonal_subsequence `{Funext} `{ExcludedMiddle} (u : nat -> nat -> R) (M : R)
+Theorem diagonal_subsequence `{Funext} (u : nat -> nat -> R) (M : R)
   (hb : forall j n, Rabs (u j n) ≤ M)
   : {φ : nat -> nat & increasing_index φ
       * {l : nat -> R & forall j, Un_cv (fun k => u j (φ k)) (l j)}}.
@@ -113,12 +119,14 @@ Qed.
 (** * 3. Examples *)
 
 (** Stage [0] is the whole sequence. *)
-Example diagonal_stage_zero `{Funext} `{ExcludedMiddle} (u : nat -> nat -> R) (M : R)
+Example diagonal_stage_zero `{Funext} (u : nat -> nat -> R) (M : R)
   (hb : forall j n, Rabs (u j n) ≤ M) : diagonal_stage u M hb 0 5 = 5%nat.
 Proof. reflexivity. Qed.
 
 (** For sequences constant in [n], the limit at [j] is the constant. *)
-Example diagonal_limit_const `{Funext} `{ExcludedMiddle} (c : nat -> R) (M : R)
+Example diagonal_limit_const `{Funext} (c : nat -> R) (M : R)
   (hb : forall j (n : nat), Rabs (c j) ≤ M) (j : nat)
   : diagonal_limit (fun j _ => c j) M hb j = c j.
 Proof. exact (UL_sequence _ _ _ (diagonal_stage_converges _ M hb j) (Un_cv_const (c j))). Qed.
+
+End Classical.

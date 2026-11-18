@@ -29,6 +29,7 @@
 
     License: MIT (this repository's LICENSE). *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations FinSets FinSnoc.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle Pow Sum.
@@ -38,6 +39,11 @@ From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences Series AbsoluteSeries GeometricSeries
   MultiIndex Multinomial.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Finite sums over the variables *)
 
@@ -210,3 +216,5 @@ End MultiPowerSeries.
 Example mhom_one_variable (a : (Fin 1 -> nat) -> R) (x : Fin 1 -> R)
   : mhom a 1 x = 0 + 0 + a (fin_snoc (fun i : Fin 0 => Empty_rec i) 1%nat) * (1 * pow (x (inr tt)) 1)
   := idpath.
+
+End Classical.

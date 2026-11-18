@@ -22,12 +22,17 @@
 
     License: MIT (this repository's LICENSE). *)
 
-From HoTT Require Import Basics Types.
+From HoTT Require Import Basics Types ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Archimedean.
 From Quince.Analysis Require Import Continuity ExtremeValue IntermediateValue Radius PowerSeries
   ExpSeries ExpModel.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Positivity and monotonicity of the series exponential *)
 
@@ -134,3 +139,5 @@ Definition ln_series_model : LnModel exp_series_model
   := Build_LnModel exp_series_model lns exps_lns.
 
 Example ln_series_model_ln : lm_ln _ ln_series_model = lns := idpath.
+
+End Classical.

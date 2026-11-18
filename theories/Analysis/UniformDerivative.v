@@ -20,6 +20,7 @@
 
     License: MIT (this repository's LICENSE). *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities MinMax Abs AbsTriangle Dist.
@@ -28,9 +29,12 @@ From Quince.Analysis Require Import Sequences LimitAlgebra LimitOrder FunctionLi
 From Quince.Numbers Require Import Linarith.
 Local Open Scope hierarchy_scope.
 
-Section UniformDerivative.
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
-  Context `{ExcludedMiddle}.
+Section UniformDerivative.
 
   (** * 1. Difference quotients *)
 
@@ -108,3 +112,5 @@ End UniformDerivative.
 
 Example quotient_unfold (f : R -> R) (x h : R) : quotient f x h = (f (x + h) - f x) / h
   := idpath.
+
+End Classical.

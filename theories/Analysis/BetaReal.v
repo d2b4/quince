@@ -22,6 +22,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Orders CRingTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle.
@@ -30,6 +31,11 @@ From Quince.Analysis Require Import Exp Ln Rpower Continuity Derivatives ChainRu
 From Quince.Numbers Require Import Linarith.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. The integrand *)
 
@@ -112,8 +118,6 @@ Qed.
 
 Section Beta.
 
-  Context `{ExcludedMiddle}.
-
   Lemma beta_integrable (x y c b : R) (hc : 0 < c) (cb : c ≤ b) (b1 : b < 1)
     : Riemann_integrable (beta_integrand x y) c b.
   Proof.
@@ -171,3 +175,5 @@ Section Beta.
   Qed.
 
 End Beta.
+
+End Classical.

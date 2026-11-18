@@ -16,11 +16,16 @@
 
     License: MIT (this repository's LICENSE). *)
 
-From HoTT Require Import Basics Types.
+From HoTT Require Import Basics Types ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Archimedean Abs.
 From Quince.Analysis Require Import ExpSeries ExpModel.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * The definition and its three laws *)
 
@@ -187,3 +192,5 @@ Proof.
 Qed.
 
 Example abs_le_exp_plus_exp_neg_0 : Rabs 0 ≤ exp 0 + exp (- 0) := abs_le_exp_plus_exp_neg 0.
+
+End Classical.

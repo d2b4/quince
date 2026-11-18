@@ -22,6 +22,7 @@
 
     License: MIT (this repository's LICENSE). *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations FinSets FinSnoc.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle Pow Sum.
@@ -30,6 +31,11 @@ From Quince.LinearAlgebra Require Import PermSum.
 From Quince.Hierarchy Require Import CRingTactic.
 From Quince.Numbers Require Import Linarith.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Degree and monomials *)
 
@@ -242,3 +248,5 @@ Proof.
   rewrite <- (sum_rev (fun j => f j (k - j)%nat) k).
   apply sum_eq; intros i hi. rewrite (nat_sub_sub_cancel_r hi). reflexivity.
 Qed.
+
+End Classical.

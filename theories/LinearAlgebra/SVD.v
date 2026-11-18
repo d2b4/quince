@@ -31,7 +31,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types.
+From HoTT Require Import Basics Types ExcludedMiddle.
 From Quince.Hierarchy Require Import FinSets Operations Notations Monoid Ring
   Field OrderedRing OrderedField CRingTactic.
 From Quince.Combinatorics Require Import ListSum.
@@ -42,6 +42,11 @@ From Quince.LinearAlgebra Require Import VectorSpace Dual Symmetric Semidefinite
   EuclideanNorm Invertible LeastSquares Householder SpectralSymmetric.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Orthonormal expansions *)
 
@@ -213,3 +218,5 @@ Section SVD.
   Qed.
 
 End SVD.
+
+End Classical.

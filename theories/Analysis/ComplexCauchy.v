@@ -20,12 +20,18 @@
 
     License: MIT (this repository's LICENSE). *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations CRingTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Dist.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences CauchyComplete Complex ComplexModulus.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Convergence, through the parts *)
 
@@ -129,3 +135,5 @@ Proof.
   destruct (R_complete _ (C_Cauchy_Im u h)) as [b hb].
   exists (Build_C a b). exact (C_cv_of_parts u (Build_C a b) ha hb).
 Qed.
+
+End Classical.

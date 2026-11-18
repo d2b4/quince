@@ -24,6 +24,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics ExcludedMiddle.
 From Quince.Hierarchy Require Import Notations CRingTactic CFieldTactic.
 From Quince.Hierarchy Require DecField.
@@ -32,6 +33,11 @@ From Quince.Analysis Require Import Ln Derivatives ChainRule LnDerivative Recipr
   MeanValue.
 From Quince.Numbers Require Import Linarith.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. The two gaps and their derivatives *)
 
@@ -115,8 +121,6 @@ Qed.
 
 Section Bounds.
 
-  Context `{ExcludedMiddle}.
-
   Theorem ln_ratio_lower (t : R) (h0 : 0 < t) (h1 : t < 1) : 2 * t < ln (1 + t) - ln (1 - t).
   Proof.
     assert (hpos : forall x, 0 < x -> x < t -> 0 < 2 * (x * x) / ((1 + x) * (1 - x))).
@@ -163,8 +167,6 @@ Qed.
 
 Section Step.
 
-  Context `{ExcludedMiddle}.
-
 (** At [t = 1 / (2s + 1)], [1 + 1/s = (1 + t) / (1 - t)] and
     [s + 1/2 = 1 / (2t)]. *)
 Theorem stirling_step_bounds (s : R) (hs : 0 < s)
@@ -207,3 +209,5 @@ Proof.
 Qed.
 
 End Step.
+
+End Classical.

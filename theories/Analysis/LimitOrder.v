@@ -19,6 +19,7 @@
 
     License: MIT (this repository's LICENSE). *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations CRingTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle Dist
@@ -26,6 +27,11 @@ From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriang
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences LimitAlgebra.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Limits respect the order *)
 
@@ -118,3 +124,5 @@ Proof.
   intros n hn. pose proof (h n hn) as k. unfold Rdist in k.
   pose proof (Rabs_opp_le (u n - l)). linarith.
 Qed.
+
+End Classical.

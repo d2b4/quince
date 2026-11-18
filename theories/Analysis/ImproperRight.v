@@ -18,6 +18,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Dist MinMax.
@@ -25,6 +26,11 @@ From Quince.Analysis Require Import Integral ImproperLimit.
 From Quince.Numbers Require Import Linarith.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. The improper integral over [[a, b)] *)
 
@@ -133,3 +139,5 @@ Proof.
   intros h. exact (tends_improper_right _ _ _ _ (tends_integral_scal (right_near_in a b) k f l
                                                    (improper_right_tends _ _ _ _ h))).
 Qed.
+
+End Classical.

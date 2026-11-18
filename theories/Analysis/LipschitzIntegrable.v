@@ -17,12 +17,18 @@
 
     License: MIT (this repository's LICENSE). *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core.
 From Quince.Hierarchy Require Import Operations Notations CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Dist.
 From Quince.Analysis Require Import Sequences UniformContinuity DarbouxSums Integral
   IntegralContinuous.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. A uniform modulus gives integrability *)
 
@@ -68,3 +74,5 @@ Qed.
 Corollary lipschitz_integrable (f : R -> R) (a b L : R) (hab : a ≤ b) (hL : 0 ≤ L)
   (h : lipschitz_on f a b L) : Riemann_integrable f a b.
 Proof. exact (uniform_continuity_integrable f a b hab (lipschitz_uniform f a b L hL h)). Qed.
+
+End Classical.

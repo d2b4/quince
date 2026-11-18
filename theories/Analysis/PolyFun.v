@@ -23,6 +23,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core Colimits.Quotient.
 From Quince.Hierarchy Require Import List Operations Notations Monoid Ring
   Field OrderedRing OrderedField CRingTactic.
@@ -31,6 +32,11 @@ From Quince.Algebra Require Import RingHom Polynomial PolyRing PolyEval.
 From Quince.Analysis Require Import Continuity.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. The class of polynomial functions *)
 
@@ -147,3 +153,5 @@ Qed.
 
 Corollary eval_class_continuous (p : list R) (x : R) : continuity_pt (eval (pclass p)) x.
 Proof. exact (polyfun_continuous _ (polyfun_eval_class p) x). Qed.
+
+End Classical.

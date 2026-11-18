@@ -14,12 +14,18 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations RangeSum CRingTactic.
 From Quince.Reals Require Import Axioms Derived Order.
 From Quince.Analysis Require Import InfiniteProduct.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 Lemma prod_range_all_one (a : nat -> R) (n : nat) (h1 : forall i, (i < n)%nat -> a i = 1)
   : prod_range a n = 1.
@@ -84,3 +90,5 @@ Proof.
   - rewrite (IH l). destruct (dec (m = j)) as [p | _]; [| cring_paths].
     destruct p. destruct (lt_irrefl _ l).
 Qed.
+
+End Classical.

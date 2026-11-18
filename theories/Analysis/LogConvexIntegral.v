@@ -43,6 +43,11 @@ From Quince.Numbers Require Import Linarith.
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 (** * 1. The integrand *)
 
 (** [φ(t) tˣ⁻¹]. *)
@@ -54,8 +59,6 @@ Example artin_integrand_gamma (x t : R)
 Proof. unfold artin_integrand, euler_integrand. cring_paths. Qed.
 
 Section Integrals.
-
-  Context `{ExcludedMiddle}.
 
   (** With [z = λ x + (1 - λ) y], [A, B > 0] and [K = A^λ B^(1-λ)]:
       [φ(t) t^(z-1) ≤ K (λ φ(t) t^(x-1) / A + (1 - λ) φ(t) t^(y-1) / B)]. *)
@@ -185,3 +188,5 @@ Section Integrals.
   Qed.
 
 End Integrals.
+
+End Classical.

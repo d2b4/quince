@@ -20,12 +20,18 @@
 
     License: MIT (this repository's LICENSE). *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core.
 From Quince.Hierarchy Require Import Operations Notations Monoid Group Ring OrderedRing.
 From Quince.Reals Require Import Axioms Derived Order Inequalities MinMax Dist Completeness.
 From Quince.Analysis Require Import Sequences FunctionLimits Continuity ExtremeValue.
 From Quince.Numbers Require Import Linarith.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Inequalities near a point *)
 
@@ -116,3 +122,5 @@ Example ivt_zero_identity
        (fun x _ _ => continuity_pt_id x)
        (Rlt_le_incl _ _ (Ropp_0_lt _ Rlt_0_1)) (Rlt_le_incl _ _ Rlt_0_1)).1 = 0 :> R.
 Proof. lazymatch goal with |- (?r).1 = _ => exact (snd r.2) end. Qed.
+
+End Classical.

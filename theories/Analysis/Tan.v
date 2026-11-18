@@ -33,6 +33,11 @@ From Quince.Analysis Require Import Continuity Derivatives Integral IntegralLine
   IntegrationRules Pi Reciprocal TaylorPoly TrigSeries TrigDerivative TrigIdentities CosZero.
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 (** * 1. The tangent and its derivative *)
 
 Definition tan (x : R) : R := sin x / cos x.
@@ -41,8 +46,6 @@ Example tan_0 : tan 0 = 0.
 Proof. unfold tan. rewrite sin_0, cos_0. cring_paths. Qed.
 
 Section Tan.
-
-  Context `{ExcludedMiddle}.
 
   Lemma derivable_pt_lim_tan (x : R) (hx : cos x <> 0)
     : derivable_pt_lim tan x (1 + tan x * tan x).
@@ -223,3 +226,5 @@ Section Tan.
   Qed.
 
 End Tan.
+
+End Classical.

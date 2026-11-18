@@ -18,6 +18,7 @@
 
     License: MIT (this repository's LICENSE). *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Notations.
 From Quince.Reals Require Import Axioms Derived Inequalities Archimedean.
@@ -25,6 +26,11 @@ From Quince.Numbers Require Import Linarith.
 From Quince.Combinatorics Require Import BoundedSearch.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. The ceiling *)
 
@@ -131,3 +137,5 @@ Qed.
 Lemma floor_nat_near (x : R) (hx : 0 ≤ x)
   : prod (x - 1 < INR (floor_nat x)) (INR (floor_nat x) < x + 1).
 Proof. pose proof (floor_nat_lt x). pose proof (floor_nat_le x hx). split; linarith. Qed.
+
+End Classical.

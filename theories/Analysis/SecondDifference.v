@@ -31,6 +31,11 @@ From Quince.Analysis Require Import Derivatives DirectionalDerivative PartialInc
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 (** * 1. Derivatives along coordinate lines *)
 
 (** The point [x + s eᵢ + t eⱼ]. *)
@@ -43,7 +48,7 @@ Example plane_point_at {n : nat} (x : fvec (R := R) n) (i j : Fin n) (s t : R) (
 
 Section SecondDifference.
 
-  Context `{em : ExcludedMiddle} `{fe : Funext}.
+  Context `{fe : Funext}.
 
   Lemma deriv_plane_s {n : nat} (F : fvec (R := R) n -> R) (x : fvec n) (i j : Fin n)
     (s t l : R) (h : rpartial F (plane_point x i j s t) i l)
@@ -135,3 +140,5 @@ Section SecondDifference.
   Qed.
 
 End SecondDifference.
+
+End Classical.

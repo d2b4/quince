@@ -20,6 +20,7 @@
 
     License: MIT (this repository's LICENSE). *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities MinMax Abs Dist.
@@ -27,6 +28,11 @@ From Quince.Analysis Require Import Sequences FunctionLimits Continuity Derivati
   ExtremeValue.
 From Quince.Numbers Require Import Linarith.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Points near an interior point *)
 
@@ -104,7 +110,7 @@ Proof.
   exact (inl (l, g)).
 Qed.
 
-Theorem Rolle `{ExcludedMiddle} (f : R -> R) (a b : R) (hab : a < b) (hc : continuous_on f a b)
+Theorem Rolle (f : R -> R) (a b : R) (hab : a < b) (hc : continuous_on f a b)
   (pr : forall x, a < x -> x < b -> {l : R & derivable_pt_lim f x l}) (e : f a = f b)
   : merely {c : R & prod (prod (a < c) (c < b)) (derivable_pt_lim f c 0)}.
 Proof.
@@ -142,3 +148,5 @@ Proof.
   apply tr. exists c. refine ((ac, cb), deriv_locally_const f c _ pd (fun y d => _)).
   exact (const y (fst (hy y d)) (snd (hy y d)) @ (const c (Rlt_le_incl _ _ ac) (Rlt_le_incl _ _ cb))^).
 Qed.
+
+End Classical.

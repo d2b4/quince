@@ -28,6 +28,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Orders CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs.
@@ -36,6 +37,11 @@ From Quince.Analysis Require Import Exp Ln Rpower Young Continuity Integral Inte
 From Quince.Numbers Require Import Linarith.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. The integrand as one exponential; [Γ] is positive *)
 
@@ -62,8 +68,6 @@ Proof.
 Qed.
 
 Section GammaConvex.
-
-  Context `{ExcludedMiddle}.
 
   Theorem gamma_pos (s : R) (hs : 0 < s) : 0 < gamma s hs.
   Proof.
@@ -168,3 +172,5 @@ Section GammaConvex.
   Qed.
 
 End GammaConvex.
+
+End Classical.

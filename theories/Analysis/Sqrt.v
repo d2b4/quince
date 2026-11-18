@@ -18,12 +18,17 @@
 
     License: MIT (this repository's LICENSE). *)
 
-From HoTT Require Import Basics Types.
+From HoTT Require Import Basics Types ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Exp Ln.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 Definition sqrt (x : R) : R :=
   match Rlt_trichotomy 0 x with
@@ -153,3 +158,5 @@ Proof.
 Qed.
 
 Example sqrt_one : sqrt 1 = 1 := sqrt_1.
+
+End Classical.

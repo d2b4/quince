@@ -25,6 +25,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Orders CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Dist Pow.
@@ -34,6 +35,11 @@ From Quince.Analysis Require Import Exp ExpDerivative Continuity Derivatives Cha
 From Quince.Numbers Require Import Linarith.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. The integrand *)
 
@@ -69,8 +75,6 @@ Proof.
 Qed.
 
 Section Gamma.
-
-  Context `{ExcludedMiddle}.
 
   Lemma gamma_integrable (n : nat) (a b : R) (ab : a ≤ b)
     : Riemann_integrable (gamma_integrand n) a b.
@@ -154,3 +158,5 @@ Section Gamma.
   Proof. exact (improper_from_unique _ 0 _ _ h (gamma_nat n)). Qed.
 
 End Gamma.
+
+End Classical.

@@ -20,7 +20,7 @@
 
     License: MIT (this repository's LICENSE). *)
 
-From HoTT Require Import Basics Types.
+From HoTT Require Import Basics Types ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations CRingTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities.
 Local Open Scope hierarchy_scope.
@@ -41,6 +41,11 @@ Arguments lower_nil {f} a.
 Arguments lower_cons {f} a c b m s _ _ _.
 Arguments upper_nil {f} a.
 Arguments upper_cons {f} a c b M S _ _ _.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 Lemma lower_sum_eq (f : R -> R) (a b s s' : R) : s = s' -> lower_sum f a b s -> lower_sum f a b s'.
 Proof. intro p. exact (transport (lower_sum f a b) p). Qed.
@@ -165,3 +170,5 @@ Qed.
 Example lower_le_upper_const (c a b : R) (hab : a ≤ b) : c * (b - a) ≤ c * (b - a)
   := lower_le_upper (fun _ => c) a b _ _ (lower_sum_const c a b hab)
        (upper_sum_one _ a b c hab (fun _ _ _ => Rle_refl c)).
+
+End Classical.

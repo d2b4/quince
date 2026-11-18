@@ -14,6 +14,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders RangeSum CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities.
@@ -21,6 +22,11 @@ From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Exp Ln Rpower HarmonicSeries.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** [(n+2)^(-s) ≤ ((n+1)^(1-s) - (n+2)^(1-s)) / (s - 1)]. *)
 Lemma rpower_step_le (s : R) (hs : 1 < s) (n : nat)
@@ -85,3 +91,5 @@ Proof.
                 = / (s - 1) - / (s - 1) * Rpower (INR (S n)) (1 - s)) by cring_paths.
     rewrite e in k. linarith.
 Qed.
+
+End Classical.

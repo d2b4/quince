@@ -17,7 +17,7 @@
 
     License: MIT (this repository's LICENSE). *)
 
-From HoTT Require Import Basics Types.
+From HoTT Require Import Basics Types ExcludedMiddle.
 From Quince.Hierarchy Require Import Fin Operations Notations RangeSum.
 From Quince.Combinatorics Require Import ListSum FiniteSum FiniteSumRing.
 From Quince.Reals Require Import Axioms Derived Order Inequalities.
@@ -28,7 +28,12 @@ Local Open Scope hierarchy_scope.
 
 (** * 1. The hints *)
 
-#[export] Hint Resolve exp_pos sqrt_pos Rpower_pos : positivity.
+(** As [Hint Extern], not [Hint Resolve]: on the cuts of Reals/Dedekind
+    the lemmas take excluded middle and univalence, which their
+    conclusions do not determine. *)
+#[export] Hint Extern 1 (lt zero (exp _)) => simple apply exp_pos : positivity.
+#[export] Hint Extern 1 (le zero (sqrt _)) => simple apply sqrt_pos : positivity.
+#[export] Hint Extern 1 (lt zero (Rpower _ _)) => simple apply Rpower_pos : positivity.
 
 (** [apply], not [simple apply]: the sum of a goal may reach its
     monoid by another chain of instances than the lemma's, and only
@@ -53,6 +58,11 @@ Ltac positivity_linarith :=
 #[export] Hint Extern 1 (le _ _) => positivity_linarith : positivity_last.
 
 (** * 2. Examples *)
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 Section Examples.
 
@@ -81,3 +91,5 @@ Section Examples.
   Proof. positivity. Qed.
 
 End Examples.
+
+End Classical.

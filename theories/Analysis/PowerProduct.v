@@ -30,12 +30,17 @@
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 
-From HoTT Require Import Basics Types.
+From HoTT Require Import Basics Types ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations RangeSum CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Pow.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Exp InfiniteProduct ProductDivergent ProductBounds.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. The Weierstrass product inequality *)
 
@@ -148,3 +153,5 @@ Proof.
     exact (exp_neg_two_le _ (h0 k) (hh k)).
   - exact (prod_one_minus_le_exp (fun k => pow y (S k)) h1 n).
 Qed.
+
+End Classical.

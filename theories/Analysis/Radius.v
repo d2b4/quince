@@ -19,6 +19,7 @@
 
     License: MIT (this repository's LICENSE). *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle Pow Sum
@@ -26,6 +27,11 @@ From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriang
 From Quince.Analysis Require Import Sequences LimitAlgebra CauchyComplete Series GeometricSeries
   IntervalCover AbsoluteSeries.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Bounded terms; Abel's lemma *)
 
@@ -103,7 +109,7 @@ Proof.
   intro hs. exact (Rlt_not_le _ _ hx (fst h _ (Rabs_pos x, ps_cv_bounded a x s hs))).
 Qed.
 
-Theorem radius_inside `{ExcludedMiddle} (a : nat -> R) (rho : R) (h : is_radius a rho) (x : R)
+Theorem radius_inside (a : nat -> R) (rho : R) (h : is_radius a rho) (x : R)
   (hx : Rabs x < rho) : {s : R & infinite_sum (fun i => Rabs (a i * pow x i)) s}.
 Proof.
   apply R_complete, cauchy_merely.
@@ -111,3 +117,5 @@ Proof.
   intros [r [[_ hb] hr]].
   refine (abel_cauchy a r x hb (Rlt_rewrite_l _ hr)). cring_paths.
 Qed.
+
+End Classical.

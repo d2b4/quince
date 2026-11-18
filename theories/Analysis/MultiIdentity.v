@@ -37,6 +37,7 @@
 
     License: MIT (this repository's LICENSE). *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations FinSets FinSnoc.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle Pow Sum Dist.
@@ -45,6 +46,11 @@ From Quince.Combinatorics Require Import ListSum.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Series MultiIndex MultiPowerSeries PsIdentity.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. A degree part split at the last variable *)
 
@@ -171,3 +177,5 @@ Proof.
   assert (e : a α = (a α + -1 * b α) + b α) by cring_paths.
   rewrite e, K. cring_paths.
 Qed.
+
+End Classical.

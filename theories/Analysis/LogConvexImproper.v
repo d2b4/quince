@@ -42,9 +42,12 @@ From Quince.Numbers Require Import Linarith.
 
 Local Open Scope hierarchy_scope.
 
-Section Improper.
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
-  Context `{ExcludedMiddle}.
+Section Improper.
 
   (** * 1. A finite left end *)
 
@@ -125,3 +128,5 @@ Section Improper.
   Qed.
 
 End Improper.
+
+End Classical.

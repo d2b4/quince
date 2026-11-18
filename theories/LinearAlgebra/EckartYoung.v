@@ -29,6 +29,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
 From Quince.Hierarchy Require Import FinSets FinNat FinOffset Operations
   Notations Monoid Ring Field OrderedRing OrderedField OrderedSquares
@@ -42,6 +43,11 @@ From Quince.LinearAlgebra Require Import VectorSpace DotProduct
   Rayleigh SVD SVDNorm.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 Section EckartYoung.
 
@@ -163,3 +169,5 @@ Section EckartYoung.
   Qed.
 
 End EckartYoung.
+
+End Classical.

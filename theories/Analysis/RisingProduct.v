@@ -19,6 +19,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics.
 From HoTT.Spaces.Nat Require Import Core.
 From Quince.Hierarchy Require Import Notations CRingTactic CFieldTactic.
@@ -26,6 +27,11 @@ From Quince.Reals Require Import Axioms Derived Order Inequalities.
 From Quince.Numbers Require Import Linarith.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. The rising product *)
 
@@ -128,3 +134,5 @@ Lemma recurrence_rising (f : R -> R)
   (x : R) (h : gamma_regular x) (n : nat)
   : f (x + INR n) = rising x n * f x.
 Proof. exact (rising_recurrence_on gamma_regular gamma_regular_succ f frec x h n). Qed.
+
+End Classical.

@@ -29,6 +29,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Truncations.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders Monoid Ring
   Field OrderedRing OrderedField OrderedSquares CRingTactic.
@@ -39,6 +40,11 @@ From Quince.LinearAlgebra Require Import Symmetric DotProduct
   EuclideanNorm Semidefinite TraceBounds KernelNonzero Eigenvalues.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. The Rayleigh supremum
 
@@ -216,3 +222,5 @@ Section Identity.
   Qed.
 
 End Identity.
+
+End Classical.

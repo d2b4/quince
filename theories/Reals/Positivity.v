@@ -20,9 +20,10 @@
       [linarith], which proves [0 < 1 - g] from [g < 1].
 
     To register a function, add a hint where its sign lemma is proved:
-    [Hint Resolve exp_pos : positivity] for a lemma with no premise,
-    and for one with sign premises a [Hint Extern] that applies it and
-    calls [positivity] again, as the [pow] hints below do.
+    [Hint Extern 1 (lt zero (exp _)) => simple apply exp_pos : positivity]
+    for a lemma with no premise (not [Hint Resolve], section 3 says
+    why), and for one with sign premises a [Hint Extern] that applies it
+    and calls [positivity] again, as the [pow] hints below do.
 
     Cost. The last resort is the only slow step, so it runs on a part
     once, after everything else has failed there. A sum is first split

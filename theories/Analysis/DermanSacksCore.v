@@ -29,12 +29,18 @@
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations RangeSum CRingTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Dist MinMax.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences CauchyComplete ProductDivergent.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Maxima *)
 
@@ -129,3 +135,5 @@ End Core.
 
 Example Rmax_sub_two : Rmax 3 1 - 2 ≤ Rmax 3 (1 - 2).
 Proof. exact (Rmax_sub_nonneg 3 1 2 (Rlt_le_incl _ _ Rlt_0_2)). Qed.
+
+End Classical.

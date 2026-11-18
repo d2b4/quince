@@ -25,6 +25,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core.
 From Quince.Hierarchy Require Import List Operations Notations CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Archimedean Pow Abs
@@ -35,6 +36,11 @@ From Quince.Analysis Require Import Exp ExpDerivative Derivatives ChainRule
 
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. The step and its derivatives *)
 
@@ -153,3 +159,5 @@ Proof.
     intros y hy. destruct (Rdist_lt_bounds _ _ _ hy) as [lo _].
     symmetry. apply step_deriv_pos. linarith.
 Qed.
+
+End Classical.

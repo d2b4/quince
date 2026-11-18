@@ -22,6 +22,11 @@ From Quince.Analysis Require Import Integral IntegralLinear ImproperShift.
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 Section IntegralRel.
 
   Context `{Funext}.
@@ -79,7 +84,7 @@ Section IntegralRel.
 
   (** A family of integrals, each existing where [P] holds, is one
       function: excluded middle decides [P] at each point. *)
-  Lemma integral_choice `{ExcludedMiddle} {X : Type} (P : X -> HProp) (f : X -> R -> R)
+  Lemma integral_choice {X : Type} (P : X -> HProp) (f : X -> R -> R)
     (a b : R) (pf : forall y, P y -> Riemann_integrable (f y) a b)
     : {I : X -> R & forall y, P y -> is_integral (f y) a b (I y)}.
   Proof.
@@ -101,3 +106,5 @@ Proof.
   refine (transport (is_integral _ 0 1) _ (RiemannInt_is_integral _ 0 1 p)).
   refine (RiemannInt_const 0 0 1 p @ _). change (0 * (1 - 0) = 0 :> R). cring_paths.
 Qed.
+
+End Classical.

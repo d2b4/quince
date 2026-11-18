@@ -26,6 +26,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import FinSets Operations Notations Orders
   OrderedSquares CRingTactic CFieldTactic.
@@ -38,6 +39,11 @@ From Quince.Analysis Require Import Derivatives Rolle FrechetDerivative Directio
 From Quince.Numbers Require Import Linarith.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Local minima *)
 
@@ -116,7 +122,7 @@ Qed.
 
 Section SecondOrder.
 
-  Context `{em : ExcludedMiddle} `{fe : Funext}.
+  Context `{fe : Funext}.
 
   Lemma quad_form_scalar {n : nat} (A : matrix (R := R) n n) (t : R) (v : fvec n)
     : quad_form A (scalar t v) = t * (t * quad_form A v).
@@ -211,3 +217,5 @@ Section SecondOrder.
   Qed.
 
 End SecondOrder.
+
+End Classical.

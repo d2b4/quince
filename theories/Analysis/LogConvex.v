@@ -38,6 +38,11 @@ From Quince.Numbers Require Import Linarith.
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 (** * 1. The definition *)
 
 Definition IsLogConvexOn (C : R -> HProp) (f : R -> R) : Type
@@ -94,8 +99,6 @@ Qed.
 
 Section Limits.
 
-  Context `{ExcludedMiddle}.
-
   (** Artin's Theorem 1.6, second part: a pointwise limit of
       log-convex functions, positive on [C], is log-convex. *)
   Theorem log_convex_limit (C : R -> HProp) (hC : IsConvex R C) (fs : nat -> R -> R) (f : R -> R)
@@ -115,3 +118,5 @@ Section Limits.
   Qed.
 
 End Limits.
+
+End Classical.

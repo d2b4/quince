@@ -26,6 +26,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Spaces.Nat.Core.
 From Quince.Hierarchy Require Import FinSets Operations Notations Monoid Ring
   OrderedRing OrderedField OrderedSquares CRingTactic.
@@ -37,6 +38,11 @@ From Quince.LinearAlgebra Require Import VectorSpace Symmetric
   Semidefinite DotProduct LeastSquares Householder Rayleigh SVD.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 Section SVDNorm.
 
@@ -237,3 +243,5 @@ Section SVDNorm.
   Qed.
 
 End SVDNorm.
+
+End Classical.

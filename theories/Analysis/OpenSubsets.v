@@ -32,6 +32,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import FinSets Operations Notations Orders Subsets CRingTactic.
 From Quince.Reals Require Import Axioms Derived Order MinMax.
@@ -42,6 +43,11 @@ From Quince.Analysis Require Import FrechetDerivative VecChainRule
   DirectionalDerivative Gradient PartialIncrement ContinuousPartials OpenVec.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** [f] sends the points of [U] into [V]. *)
 Definition MapsInto {n m : nat} (U : fvec (R := R) n -> HProp) (V : fvec (R := R) m -> HProp)
@@ -128,7 +134,7 @@ End OpenSubsets.
 
 Section PartialsOn.
 
-  Context `{ExcludedMiddle} `{Funext}.
+  Context `{Funext}.
 
   (** * 3. Continuous partials on an open set *)
 
@@ -204,3 +210,5 @@ Section PartialsOn.
   Qed.
 
 End PartialsOn.
+
+End Classical.

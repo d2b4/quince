@@ -18,6 +18,7 @@
 
     License: MIT (this repository's LICENSE). *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle Dist Pow
@@ -26,6 +27,11 @@ From Quince.Analysis Require Import Sequences LimitOrder CauchyComplete Series G
   AbsoluteSeries.
 From Quince.Numbers Require Import Linarith.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. A term below a sum of non-negative terms; midpoints *)
 
@@ -135,3 +141,5 @@ Qed.
 
 Example ratio_const_unfold (f : nat -> R) (N : nat) (k : R)
   : ratio_const f N k = sum_f_R0 (fun i => Rabs (f i) / pow k i) N := idpath.
+
+End Classical.

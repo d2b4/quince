@@ -178,3 +178,10 @@ is written and when to add one.
   since its conclusion does not determine them: write
   `Hint Extern 1 (<conclusion pattern>) => simple apply <lemma>`, as
   Reals/Positivity does (2026-11-18).
+- `clear - h1 h2` before `linarith` over `R` in a section over
+  `ExcludedMiddle` and `Univalence` clears the two hypotheses, and
+  `linarith` then finds no `IsOrderedField R`. Keep them, `clear - lem ua
+  h1 h2` (Analysis/GeometricInterpolation): a lemma takes a section
+  variable only if its proof term uses it, so before the switch it
+  still takes neither. Dropping the clear instead ran out of memory
+  (2026-11-18).

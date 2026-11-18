@@ -24,6 +24,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import FinSets FinSnoc Operations Notations CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle Dist MinMax.
@@ -35,6 +36,11 @@ From Quince.Analysis Require Import FunctionLimits Continuity Derivatives Extrem
 From Quince.Numbers Require Import Linarith.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Partial derivatives of real-valued maps; the box *)
 
@@ -72,7 +78,7 @@ Example in_box_at {n : nat} (x h y : fvec (R := R) n)
 
 Section Increment.
 
-  Context `{ExcludedMiddle} `{Funext}.
+  Context `{Funext}.
 
   (** * 2. One variable *)
 
@@ -239,3 +245,5 @@ Section Increment.
   Qed.
 
 End Increment.
+
+End Classical.

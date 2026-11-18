@@ -22,6 +22,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Dist.
@@ -30,6 +31,11 @@ From Quince.Analysis Require Import Sequences MonotoneSubsequence.
 
 Local Open Scope hierarchy_scope.
 Local Open Scope type_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. An index from a choice of later terms *)
 
@@ -52,7 +58,7 @@ Proof. destruct k; apply hP. Qed.
 
 (** * 2. The subsequence principle *)
 
-Theorem Un_cv_of_subseq `{ExcludedMiddle} (u : nat -> R) (l : R)
+Theorem Un_cv_of_subseq (u : nat -> R) (l : R)
   (h : forall φ, increasing_index φ
        -> merely {ψ : nat -> nat & increasing_index ψ * Un_cv (fun k => u (φ (ψ k))) l})
   : Un_cv u l.
@@ -86,3 +92,5 @@ Proof. reflexivity. Qed.
 
 Example iterate_index_identity (k : nat) : iterate_index (fun n => n) k = k.
 Proof. destruct k; [reflexivity |]. induction k; [reflexivity |]. exact (ap S IHk). Qed.
+
+End Classical.

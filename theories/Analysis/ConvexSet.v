@@ -20,6 +20,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Universes.TruncType Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations HPropLattice Subsets OrderedSquares CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Sum.
@@ -27,6 +28,11 @@ From Quince.Algebra Require Import Module Convex.
 From Quince.Numbers Require Import Linarith.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Convex subsets
 
@@ -133,3 +139,5 @@ Proof.
       assert (e1 : 1 - s = 1) by (unfold s; rewrite <- z; cring_paths). rewrite e1.
       refine (transport C _ (hx (S n) (leq_refl _))). cring_paths.
 Qed.
+
+End Classical.

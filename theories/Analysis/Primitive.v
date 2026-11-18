@@ -28,6 +28,11 @@ From Quince.Analysis Require Import Continuity Derivatives ExtremeValue DarbouxS
 From Quince.Analysis Require Import IntegralContinuous IntegralAdditive IntegralDerivative.
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 (** * 1. The integral over a point *)
 
 Lemma RiemannInt_degenerate (f : R -> R) (a : R) (pr : Riemann_integrable f a a)
@@ -40,7 +45,7 @@ Qed.
 
 Section Primitive.
 
-  Context `{ExcludedMiddle} (f : R -> R) (hc : forall x, continuity_pt f x).
+  Context (f : R -> R) (hc : forall x, continuity_pt f x).
 
   (** * 2. The primitive and its increments *)
 
@@ -78,21 +83,21 @@ Section Primitive.
   Lemma primitive_increment (a u v : R) (uv : u ≤ v) (pr : Riemann_integrable f u v)
     : primitive a v - primitive a u = RiemannInt f u v pr.
   Proof.
-    destruct (Rle_lt_dec a u) as [au | ua].
+    destruct (Rle_lt_dec a u) as [au | hua].
     - pose proof (Rle_trans _ _ _ au uv) as av.
       rewrite (primitive_le a v av (cont_integrable a v av)),
         (primitive_le a u au (cont_integrable a u au)).
       rewrite <- (RiemannInt_Chasles f a u v (cont_integrable a u au) pr).
       cring_paths.
-    - pose proof (Rlt_le_incl _ _ ua) as ua'.
-      rewrite (primitive_lt a u ua (cont_integrable u a ua')).
+    - pose proof (Rlt_le_incl _ _ hua) as hua'.
+      rewrite (primitive_lt a u hua (cont_integrable u a hua')).
       destruct (Rle_lt_dec a v) as [av | va].
       + rewrite (primitive_le a v av (cont_integrable a v av)),
-          <- (RiemannInt_Chasles f u a v (cont_integrable u a ua') (cont_integrable a v av) pr).
+          <- (RiemannInt_Chasles f u a v (cont_integrable u a hua') (cont_integrable a v av) pr).
         cring_paths.
       + pose proof (Rlt_le_incl _ _ va) as va'.
         rewrite (primitive_lt a v va (cont_integrable v a va')),
-          <- (RiemannInt_Chasles f u v a pr (cont_integrable v a va') (cont_integrable u a ua')).
+          <- (RiemannInt_Chasles f u v a pr (cont_integrable v a va') (cont_integrable u a hua')).
         cring_paths.
   Qed.
 
@@ -107,6 +112,8 @@ Section Primitive.
 
 End Primitive.
 
-Example primitive_const_a `{ExcludedMiddle} (c a : R)
+Example primitive_const_a (c a : R)
   : primitive (fun _ => c) (fun x => continuity_pt_const c x) a a = 0
   := primitive_a _ _ a.
+
+End Classical.

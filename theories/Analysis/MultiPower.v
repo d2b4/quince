@@ -30,6 +30,7 @@
 
     License: MIT (this repository's LICENSE). *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations FinSets FinSnoc.
 From Quince.Reals Require Import Axioms Derived Inequalities Abs Sum.
@@ -37,6 +38,11 @@ From Quince.Combinatorics Require Import NatNormalize.
 From Quince.Hierarchy Require Import CRingTactic.
 From Quince.Analysis Require Import MultiIndex MultiCauchyProduct.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Indices below an index *)
 
@@ -242,3 +248,5 @@ Proof.
     + exact (IH _ _ (fun i => h (inl i)) _ ε (mle_trans _ _ _ hε hδ)).
     + exact (mps_pow_le _ _ γ (h (inr tt)) _ ε (mle_trans _ _ _ hε hδ)).
 Qed.
+
+End Classical.

@@ -24,6 +24,7 @@
 
     License: MIT (this repository's LICENSE). *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Monoid Ring Power CRingTactic.
 From Quince.Reals Require Import Axioms Order Inequalities Abs Pow.
@@ -31,6 +32,11 @@ From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Series Radius ExpSeries TrigSeries Pi Tan
   Complex ComplexModulus ComplexSeries ComplexPowerSeries.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. The series *)
 
@@ -106,9 +112,9 @@ Qed.
 
 Section EulerIdentity.
 
-  Context `{ExcludedMiddle}.
-
   Theorem Cexp_Ci_pi : Cexp (Ci * C_of_R pi) = - (1 : C).
   Proof. rewrite Cexp_Ci, cos_pi, sin_pi. apply path_C; cbn; cring_paths. Qed.
 
 End EulerIdentity.
+
+End Classical.

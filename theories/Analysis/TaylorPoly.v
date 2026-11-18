@@ -20,6 +20,7 @@
 
     License: MIT (this repository's LICENSE). *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Spaces.Nat.Core.
 From Quince.Combinatorics Require Import Factorial.
 From Quince.Hierarchy Require Import Operations Notations OrderedRing CRingTactic CFieldTactic.
@@ -27,6 +28,11 @@ From Quince.Hierarchy Require Ring.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Pow Sum.
 From Quince.Analysis Require Import FunctionLimits Derivatives ChainRule.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. The factorial in [R] *)
 
@@ -127,3 +133,5 @@ Proof.
     + intro s. unfold taylor at 2. rewrite tech5. unfold taylor_term at 2.
       apply ap. cring_paths.
 Qed.
+
+End Classical.

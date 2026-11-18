@@ -20,11 +20,17 @@
 
     License: MIT (this repository's LICENSE). *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
 From Quince.Hierarchy Require Import FinSets Operations Notations Monoid.
 From Quince.Combinatorics Require Import FiniteTypes ListSum FiniteSum.
 From Quince.Reals Require Import Axioms Derived Order Inequalities MinMax.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. The monoid of non-negative reals under the maximum *)
 
@@ -139,3 +145,5 @@ Example fmax_const (c : R) (hc : 0 ≤ c) : fmax (fun _ : Fin 1 => c) = c.
 Proof.
   exact (Rle_antisym _ _ (fmax_le _ c hc (fun _ => Rle_refl c)) (fmax_ge _ (inr tt))).
 Qed.
+
+End Classical.

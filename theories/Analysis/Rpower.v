@@ -9,11 +9,16 @@
 
     License: MIT (this repository's LICENSE). *)
 
-From HoTT Require Import Basics Types.
+From HoTT Require Import Basics Types ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations CRingTactic.
 From Quince.Reals Require Import Axioms Inequalities Pow.
 From Quince.Analysis Require Import Exp Ln.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 Definition Rpower (x y : R) : R := exp (y * ln x).
 
@@ -94,3 +99,5 @@ Lemma Rpower_le_base (a b e : R) (he : 0 ≤ e) (ha : 0 < a) (ab : a ≤ b)
 Proof. exact (exp_le _ _ (Rmult_le_compat_l _ _ _ he (ln_le a b ha ab))). Qed.
 
 Example Rpower_base_1_at_2 : Rpower 1 2 = 1 := Rpower_base_1 2.
+
+End Classical.

@@ -20,11 +20,17 @@
 
     License: MIT (this repository's LICENSE). *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations CRingTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle Dist.
 From Quince.Numbers Require Import Linarith.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Halves *)
 
@@ -131,3 +137,5 @@ Proof.
   - exact (Rlt_rewrite_l (Rdist_sym _ _) (HN1 _ (leq_nat_max_l N1 N2))).
   - exact (HN2 _ (leq_nat_max_r N1 N2)).
 Qed.
+
+End Classical.

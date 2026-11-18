@@ -24,12 +24,17 @@
 
     License: MIT (this repository's LICENSE). *)
 
-From HoTT Require Import Basics Types.
+From HoTT Require Import Basics Types ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Field CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sqrt Complex.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Conjugation *)
 
@@ -196,3 +201,5 @@ Proof.
   assert (e : z = (z - l) + l) by (apply path_C; cbn; cring_paths).
   refine (Rle_rewrite_l (ap Cmod e^) (Cmod_triangle (z - l) l)).
 Qed.
+
+End Classical.

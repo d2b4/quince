@@ -30,6 +30,11 @@ From Quince.Analysis Require Import Continuity Derivatives Exp ExpDerivative Int
   JointContinuity Pi.
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 (** * 1. The integrands *)
 
 Definition gauss (x : R) : R := exp (- (x * x)).
@@ -114,8 +119,6 @@ Qed.
 
 Section Gaussian.
 
-  Context `{ExcludedMiddle}.
-
   Definition gauss_param_integrable (t : R) : Riemann_integrable (gauss_param t) 0 1
     := continuity_implies_RiemannInt _ 0 1 (Rlt_le_incl _ _ Rlt_0_1)
          (fun x _ _ => continuity_gauss_param t x).
@@ -177,3 +180,5 @@ Section Gaussian.
   Qed.
 
 End Gaussian.
+
+End Classical.

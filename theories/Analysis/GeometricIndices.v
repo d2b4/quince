@@ -16,6 +16,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Spaces.Nat.Core.
 From Quince.Combinatorics Require Import NatDivision.
 From Quince.Hierarchy Require Import Operations Notations Orders RangeSum CRingTactic CFieldTactic.
@@ -23,6 +24,11 @@ From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Archimede
 From Quince.Numbers Require Import Linarith.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Telescoping over an up-closed set *)
 
@@ -213,3 +219,5 @@ Proof.
     exact (Rle_trans _ _ _ (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ pm) le)
              (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ (index_pos j n)) le)).
 Qed.
+
+End Classical.

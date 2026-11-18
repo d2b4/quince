@@ -25,12 +25,18 @@
 
     License: MIT (this repository's LICENSE). *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations RangeSum CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Dist MinMax.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences FunctionLimits.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. [continuity_pt] and its full-neighbourhood form *)
 
@@ -161,3 +167,5 @@ Proof.
   refine (continuity_pt_of_lipschitz (fun x => x) 1 _ x0).
   intros u v. exact (Rle_rewrite_r (Rmult_1_l _)^ (Rle_refl _)).
 Qed.
+
+End Classical.

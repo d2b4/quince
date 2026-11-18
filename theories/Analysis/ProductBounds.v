@@ -34,6 +34,7 @@
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations RangeSum CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Dist Sum.
@@ -41,6 +42,11 @@ From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Exp Ln LnDerivative Sequences LimitAlgebra
   LimitOrder Series AbsoluteSeries SquareSums InfiniteProduct ProductLogSum.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. The exponential below [1 - y] *)
 
@@ -118,3 +124,5 @@ End OneMinus.
 (** [exp (-2y) ≤ 1 - y] at [y = 0]. *)
 Example exp_neg_two_le_zero : exp (- (2 * 0)) ≤ 1 - 0 :=
   exp_neg_two_le 0 (Rle_refl 0) (Rlt_le_incl _ _ (Rinv_pos 2 Rlt_0_2)).
+
+End Classical.

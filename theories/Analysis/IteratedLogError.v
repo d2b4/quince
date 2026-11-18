@@ -24,6 +24,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders DecField CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Archimedean.
@@ -31,6 +32,11 @@ From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import IteratedLog IteratedLogStep.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. The error of the first-order increment *)
 
@@ -88,3 +94,5 @@ Proof.
         exact (Rlt_le_incl _ _ (Rinv_pos _ (Rmult_lt_0_compat _ _ x0 x0)))]).
   apply Rabs_le; linarith.
 Qed.
+
+End Classical.

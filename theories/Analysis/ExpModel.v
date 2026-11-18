@@ -23,12 +23,18 @@
 
     License: MIT (this repository's LICENSE). *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Pow Sum.
 From Quince.Analysis Require Import Sequences LimitOrder Series TaylorPoly RatioTest
   CauchyProduct ExpSeries ExpBinomial.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. The functional equation *)
 
@@ -114,3 +120,5 @@ Definition exp_series_model : ExpModel
   := Build_ExpModel exps exps_0 exps_plus exps_ineq1_le.
 
 Example exp_series_model_exp : em_exp exp_series_model = exps := idpath.
+
+End Classical.

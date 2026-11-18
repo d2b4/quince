@@ -25,12 +25,18 @@
 
     License: MIT (this repository's LICENSE). *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations FinSets.
 From Quince.Reals Require Import Axioms Derived Inequalities Abs AbsTriangle Sum.
 From Quince.Hierarchy Require Import CRingTactic.
 From Quince.Analysis Require Import MultiIndex MultiMajorant MultiPower.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. The composite family *)
 
@@ -96,3 +102,5 @@ Proof.
   - apply Rmult_le_compat_r; [apply Rabs_pos | exact (hA β)].
   - apply Rmult_le_compat_l; [exact (mps_majorises_nonneg A a hA β) | exact P].
 Qed.
+
+End Classical.

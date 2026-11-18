@@ -21,6 +21,7 @@
 
     License: MIT (this repository's LICENSE). *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core.
 From Quince.Hierarchy Require Import Operations Notations.
 From Quince.Reals Require Import Axioms Derived Order Inequalities MinMax Dist.
@@ -28,6 +29,11 @@ From Quince.Analysis Require Import Sequences FunctionLimits Continuity ExtremeV
   IntermediateValue.
 From Quince.Numbers Require Import Linarith.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Strictly increasing functions *)
 
@@ -153,3 +159,5 @@ End Increasing.
 Example finv_identity (a b : R) (hab : a ≤ b) (x : R) (ax : a ≤ x) (xb : x ≤ b)
   : finv (fun x => x) a b (strict_incr_on_id a b) hab (fun x _ _ => continuity_pt_id x) x = x
   := finv_f _ _ _ _ hab _ x ax xb.
+
+End Classical.

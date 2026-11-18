@@ -34,13 +34,18 @@
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 
-From HoTT Require Import Basics Types.
+From HoTT Require Import Basics Types ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Subsets CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import Module Convex.
 From Quince.Analysis Require Import Exp Ln Rpower RealPower ConvexSet ConvexFunction ConvexTangent.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. The exponential is convex *)
 
@@ -196,3 +201,5 @@ Proof.
   refine (Rle_rewrite_r _ C).
   pose proof (power_pos α e hα). pose proof (power_pos β e hβ). cfield_lra.
 Qed.
+
+End Classical.

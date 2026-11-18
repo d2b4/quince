@@ -17,12 +17,18 @@
 
     License: MIT (this repository's LICENSE). *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core.
 From Quince.Hierarchy Require Import Operations Notations CRingTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs MinMax Dist.
 From Quince.Analysis Require Import Sequences FunctionLimits Continuity Derivatives.
 From Quince.Analysis Require Import Integral IntegralLinear IntegralContinuous.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Bounds to absolute values *)
 
@@ -115,3 +121,5 @@ Proof.
   intros u v _ uv _. exists (Riemann_integrable_const c u v uv).
   refine (_ @ (RiemannInt_const c u v _)^). cring_paths.
 Qed.
+
+End Classical.

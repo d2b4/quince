@@ -13,12 +13,18 @@
 
     License: MIT (this repository's LICENSE). *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core.
 From Quince.Hierarchy Require Import Operations Notations CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle MinMax
   Archimedean.
 From Quince.Analysis Require Import Exp IntermediateValue GaussianDerivative ImproperSubstitution.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. The bound *)
 
@@ -80,3 +86,5 @@ Qed.
 
 Example gauss_0 : gauss 0 = 1.
 Proof. unfold gauss. refine (ap exp _ @ exp_0). cring_paths. Qed.
+
+End Classical.

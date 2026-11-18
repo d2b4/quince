@@ -31,6 +31,11 @@ From Quince.Analysis Require Import Continuity Derivatives ChainRule ExtremeValu
 From Quince.Analysis Require Import Primitive FTC ImproperShift.
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 (** * 1. The clamped integrand *)
 
 (** A map continuous on [[a, b]], read through the clamp onto [[a, b]], is continuous
@@ -43,8 +48,6 @@ Proof.
 Qed.
 
 Section SubstitutionOn.
-
-  Context `{ExcludedMiddle}.
 
   Context (f phi phi' h : R -> R) (a b c d : R) (cd : c ≤ d)
     (hf : forall t, c ≤ t -> t ≤ d -> continuity_pt f t)
@@ -116,3 +119,5 @@ End SubstitutionOn.
 (** The clamp itself, as [f ∘ clamp 0 1] with [f] the identity. *)
 Example continuity_clamp_01 (x : R) : continuity_pt (fun t => clamp 0 1 t) x
   := continuity_pt_clamped (fun t => t) 0 1 (Rlt_le_incl _ _ Rlt_0_1) (fun t _ _ => continuity_pt_id t) x.
+
+End Classical.

@@ -28,12 +28,18 @@
 
     License: MIT (this repository's LICENSE). *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Power.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Pow Completeness.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Series Radius Complex ComplexModulus ComplexSeries.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Terms *)
 
@@ -83,7 +89,7 @@ Proof.
   intro hs. exact (Rlt_not_le _ _ hz (fst h _ (Cmod_nonneg z, C_ps_cv_bounded a z l hs))).
 Qed.
 
-Theorem C_radius_inside `{ExcludedMiddle} (a : nat -> C) (rho : R)
+Theorem C_radius_inside (a : nat -> C) (rho : R)
   (h : is_radius (fun k => Cmod (a k)) rho) (z : C) (hz : Cmod z < rho)
   : {s : R & infinite_sum (fun k => Cmod (C_ps_term a z k)) s}.
 Proof.
@@ -91,3 +97,5 @@ Proof.
   destruct (radius_inside _ rho h _ hz) as [s hs].
   exists s. exact (infinite_sum_ext _ _ _ (fun k => (Cmod_ps_term a z k)^) hs).
 Qed.
+
+End Classical.

@@ -20,6 +20,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders RangeSum CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle.
@@ -27,6 +28,11 @@ From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Exp Ln Rpower IteratedLog IteratedLogSeries.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** [f(x) = ∏_{r<n} (ln∘ʳ x)^(-ν_r)]. *)
 Definition iter_log_term (nu : nat -> R) (n : nat) (x : R) : R :=
@@ -217,3 +223,5 @@ Proof.
     destruct (not_lt_zero_r _ (leq_pred' hr)).
   - change (1 < 1 + 1). pose proof Rlt_0_1. linarith.
 Qed.
+
+End Classical.

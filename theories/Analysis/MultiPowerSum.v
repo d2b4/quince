@@ -20,6 +20,7 @@
 
     License: MIT (this repository's LICENSE). *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations FinSets FinSnoc.
 From Quince.Reals Require Import Axioms Derived Abs Pow Sum.
@@ -28,6 +29,11 @@ From Quince.Hierarchy Require Import CRingTactic.
 From Quince.Analysis Require Import Sequences Series MultiIndex MultiPowerSeries
   MultiCauchyProduct MultiPower MultiDelta.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Monomials and the unit family *)
 
@@ -145,3 +151,5 @@ Qed.
 Example mhom_mpower_sum_zero {n : nat} (g : Fin 1 -> (Fin n -> nat) -> R) (x : Fin n -> R)
   : mps_sum (mps_mpower 0 (fun i => g (inl i)) (fun _ => 0%nat)) x 1
   := mps_sum_mone x.
+
+End Classical.

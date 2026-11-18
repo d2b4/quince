@@ -31,6 +31,7 @@
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations RangeSum OrderedSquares CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle Dist
@@ -38,6 +39,11 @@ From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriang
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Exp Sequences Series InfiniteProduct Sqrt.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Divergence to infinity *)
 
@@ -109,3 +115,5 @@ Proof.
   intros M. refine (Trunc_functor (-1) _ (archimedes M)). intros [N hN]. exists N.
   intros n hn. rewrite sum_range_const, Rmult_1_r, <- INR_of_nat. exact (Rlt_le_trans _ _ _ hN (INR_le N n hn)).
 Qed.
+
+End Classical.

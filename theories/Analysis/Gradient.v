@@ -24,6 +24,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core.
 From Quince.Hierarchy Require Import FinSets Operations Notations Orders
   OrderedSquares CRingTactic CFieldTactic.
@@ -35,6 +36,11 @@ From Quince.Analysis Require Import Sequences Derivatives VectorBounds FrechetDe
 From Quince.Numbers Require Import Linarith.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Real-valued maps and the gradient *)
 
@@ -237,3 +243,5 @@ Section Gradient.
   Qed.
 
 End Gradient.
+
+End Classical.

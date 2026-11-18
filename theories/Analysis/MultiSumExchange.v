@@ -15,6 +15,7 @@
 
     License: MIT (this repository's LICENSE). *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations FinSets FinSnoc RangeSum.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Pow Sum.
@@ -23,6 +24,11 @@ From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences Series LimitAlgebra LimitOrder AbsoluteSeries
   MultiIndex MultiCauchyProduct MultiSubst.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Exchanging finite sums *)
 
@@ -85,3 +91,5 @@ Proof.
     apply (Rle_trans _ _ _ h). apply Rle_of_path. cring_paths.
   - apply Rmult_le_compat_l; [exact t0 | linarith].
 Qed.
+
+End Classical.

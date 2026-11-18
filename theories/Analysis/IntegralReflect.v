@@ -9,6 +9,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations CRingTactic.
 From Quince.Reals Require Import Axioms Derived Order.
@@ -18,8 +19,13 @@ From Quince.Analysis Require Import Continuity Derivatives Integral IntegralCont
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 (** The substitution [t ↦ 1 - t] for an everywhere continuous [f]. *)
-Lemma riemann_reflect_continuous `{ExcludedMiddle} (f : R -> R)
+Lemma riemann_reflect_continuous (f : R -> R)
   (hc : forall x, continuity_pt f x) (a b : R) (ab : a < b)
   (p : Riemann_integrable (fun t => f (1 - t)) a b) (q : Riemann_integrable f (1 - b) (1 - a))
   : RiemannInt (fun t => f (1 - t)) a b p = RiemannInt f (1 - b) (1 - a) q.
@@ -43,3 +49,4 @@ Proof.
   linarith.
 Qed.
 
+End Classical.

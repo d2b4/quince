@@ -31,6 +31,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics ExcludedMiddle.
 From Quince.Hierarchy Require Import Notations CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities.
@@ -39,11 +40,14 @@ From Quince.Analysis Require Import Exp Ln Rpower Sqrt Continuity LnDerivative S
 From Quince.Numbers Require Import Linarith.
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 (** * 1. The function μ and its step *)
 
 Section StirlingError.
-
-  Context `{ExcludedMiddle}.
 
 (** [μ s = ln Γ (s + 1) - (s + 1/2) ln s + s]. *)
 Definition stirling_mu (s : R) : R := ln (gamma_ext (s + 1)) - (s + / 2) * ln s + s.
@@ -228,3 +232,5 @@ Proof.
 Qed.
 
 End StirlingError.
+
+End Classical.

@@ -22,6 +22,7 @@
 
     License: MIT (this repository's LICENSE). *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle Dist.
@@ -29,6 +30,11 @@ From Quince.Analysis Require Import Sequences FunctionLimits Continuity UniformC
   IntermediateValue Integral IntegralLinear ParamCover.
 From Quince.Numbers Require Import Linarith.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Joint continuity and closeness on a box *)
 
@@ -61,8 +67,6 @@ Proof.
 Qed.
 
 Section Param.
-
-  Context `{ExcludedMiddle}.
 
   (** * 2. Uniform closeness along a segment *)
 
@@ -170,3 +174,5 @@ Section Param.
   Qed.
 
 End Param.
+
+End Classical.

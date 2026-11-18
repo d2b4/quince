@@ -20,6 +20,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Dist MinMax.
@@ -27,6 +28,11 @@ From Quince.Analysis Require Import Integral IntegralLinear IntegralAdditive Imp
 From Quince.Numbers Require Import Linarith.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Agreement on an interval *)
 
@@ -106,3 +112,5 @@ Proof.
   rewrite e in lo. clear e. generalize dependent (M * (c - a)). intros y lo hi k.
   apply Rdist_lt_of_bounds; linarith.
 Qed.
+
+End Classical.

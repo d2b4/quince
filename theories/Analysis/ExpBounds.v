@@ -19,13 +19,18 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types.
+From HoTT Require Import Basics Types ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Exp ExpPolyDecay.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. The exponential of an absolute value *)
 
@@ -187,3 +192,5 @@ Proof.
   pose proof (Rmult_le_compat_l _ _ _ hl dd) as w2.
   pose proof (Rmult_le_pos _ _ hl (Rle_0_sqr h)). linarith.
 Qed.
+
+End Classical.

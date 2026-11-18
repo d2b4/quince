@@ -24,6 +24,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics ExcludedMiddle.
 From HoTT.Spaces.Nat Require Import Core.
 From Quince.Hierarchy Require Import Notations CRingTactic CFieldTactic.
@@ -34,9 +35,12 @@ From Quince.Numbers Require Import Linarith.
 
 Local Open Scope hierarchy_scope.
 
-Section GammaNegative.
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
-  Context `{ExcludedMiddle}.
+Section GammaNegative.
 
   (** * 1. [Γ] by (2.4) *)
 
@@ -144,3 +148,5 @@ Section GammaNegative.
   Qed.
 
 End GammaNegative.
+
+End Classical.

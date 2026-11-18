@@ -16,11 +16,16 @@
 
     License: MIT (this repository's LICENSE). *)
 
-From HoTT Require Import Basics Types.
+From HoTT Require Import Basics Types ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations CRingTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities.
 From Quince.Analysis Require Import DarbouxSums DarbouxAlgebra.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Adding a constant bound on one piece *)
 
@@ -65,3 +70,5 @@ Example lower_sum_plus_const (c d : R)
   : lower_sum (fun y => (fun _ => c) y + (fun _ => d) y) 0 1 (c * (1 - 0) + d * (1 - 0))
   := lower_sum_plus _ _ 0 1 _ _ (lower_sum_const c 0 1 (Rlt_le_incl _ _ Rlt_0_1))
        (lower_sum_const d 0 1 (Rlt_le_incl _ _ Rlt_0_1)).
+
+End Classical.

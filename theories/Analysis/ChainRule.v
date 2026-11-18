@@ -25,11 +25,17 @@
 
     License: MIT (this repository's LICENSE). *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations CRingTactic.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Pow.
 From Quince.Analysis Require Import FunctionLimits Continuity Derivatives.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Limits through a continuous function *)
 
@@ -147,3 +153,5 @@ Qed.
 Example derivable_pt_lim_affine_id (a d x : R)
   : derivable_pt_lim (fun t => a + t * d) x (1 * d)
   := derivable_pt_lim_affine (fun y => y) a d x 1 (derivable_pt_lim_id _).
+
+End Classical.

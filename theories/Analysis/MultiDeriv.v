@@ -24,6 +24,7 @@
 
     License: MIT (this repository's LICENSE). *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations FinSets FinSnoc CRingTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle Pow Sum Archimedean.
@@ -33,6 +34,11 @@ From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Derivatives ChainRule PowerSeriesTerms TaylorPoly MultiIndex MultiPowerSeries
   MultiPolydisc MultiCauchyProduct.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. The coordinate line *)
 
@@ -201,3 +207,5 @@ Proof.
   rewrite e0. transitivity (sum_f_R0 (fun k => pow (y (inr tt)) k * D k) d); [cring_paths |].
   apply sum_eq; intros k hk. unfold D. rewrite (nat_sub_succ_l d k hk). reflexivity.
 Qed.
+
+End Classical.

@@ -23,6 +23,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Orders Field CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Pow Completeness.
@@ -30,6 +31,11 @@ From Quince.Analysis Require Import Exp Ln Sqrt TaylorPoly Sequences LimitAlgebr
   MonotoneConvergence Continuity ExpDerivative LnRatioBounds.
 From Quince.Numbers Require Import Linarith.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. The sequence and its step *)
 
@@ -79,8 +85,6 @@ Qed.
 (** * 2. Monotone and bounded *)
 
 Section Bounds.
-
-  Context `{ExcludedMiddle}.
 
   (** The step is [LnRatioBounds.stirling_step] at [m], which lies
       between [0] and [1 / (12 m) - 1 / (12 (m + 1))]. *)
@@ -160,3 +164,5 @@ Section Bounds.
   Qed.
 
 End Bounds.
+
+End Classical.

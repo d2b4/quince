@@ -22,6 +22,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core.
 From Quince.Hierarchy Require Import Operations Notations RangeSum CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Pow.
@@ -29,6 +30,11 @@ From Quince.Analysis Require Import Sequences.
 From Quince.Numbers Require Import Linarith.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. The halving sequence *)
 
@@ -114,3 +120,5 @@ Qed.
 Example half_pow_two : half_pow 2 = 1 / 2 / 2 := idpath.
 
 Example halves_one (eps : R) : halves eps 1 = eps * (1 / 2 / 2) := idpath.
+
+End Classical.

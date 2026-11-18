@@ -19,12 +19,18 @@
 
     License: MIT (this repository's LICENSE). *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core.
 From Quince.Hierarchy Require Import Operations Notations CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities MinMax Abs AbsTriangle.
 From Quince.Analysis Require Import Sequences IntermediateValue DarbouxSums DarbouxAlgebra Integral
   IntegralLinear.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Vanishing on an open interval *)
 
@@ -168,3 +174,5 @@ Corollary RiemannInt_agree_open (f g : R -> R) (u v : R) (uv : u ≤ v)
   (pg : Riemann_integrable g u v)
   : RiemannInt f u v pf = RiemannInt g u v pg.
 Proof. exact (RiemannInt_squeeze f u v _ pf (squeezed_agree_open f g u v uv h pg)). Qed.
+
+End Classical.

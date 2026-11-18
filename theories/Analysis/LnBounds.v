@@ -18,6 +18,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Orders Field CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities.
@@ -25,6 +26,11 @@ From Quince.Analysis Require Import Exp Ln Continuity Derivatives ChainRule LnDe
   Reciprocal ExtremeValue MeanValue.
 From Quince.Numbers Require Import Linarith.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. The derivatives *)
 
@@ -85,8 +91,6 @@ Qed.
 
 Section Bounds.
 
-  Context `{ExcludedMiddle}.
-
   Theorem ln_one_plus_lower (t : R) (ht : 0 ≤ t) : 2 * t / (2 + t) ≤ ln (1 + t).
   Proof.
     assert (hn : forall x, 0 ≤ x -> 0 ≤ x * x * / ((1 + x) * ((2 + x) * (2 + x)))).
@@ -116,3 +120,5 @@ Section Bounds.
   Qed.
 
 End Bounds.
+
+End Classical.

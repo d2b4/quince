@@ -27,11 +27,16 @@ From Quince.Analysis Require Import Derivatives ChainRule PartialIncrement.
 From Quince.Numbers Require Import Linarith.
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 (** * 1. The local bound *)
 
 Section TaylorLocal.
 
-  Context `{ExcludedMiddle} (l l' l'' : R -> R) (a delta M : R)
+  Context (l l' l'' : R -> R) (a delta M : R)
     (hd1 : forall t, Rabs (t - a) < delta -> derivable_pt_lim l t (l' t))
     (hd2 : forall t, Rabs (t - a) < delta -> derivable_pt_lim l' t (l'' t))
     (hb : forall t, Rabs (t - a) < delta -> Rabs (l'' t) ≤ M).
@@ -78,9 +83,11 @@ End TaylorLocal.
 (** * 2. Examples *)
 
 (** At the centre the bound reads [|l a - l a - 0 · l' a| ≤ M · 0]. *)
-Example taylor_local_centre `{ExcludedMiddle} (l l' l'' : R -> R) (a delta M : R)
+Example taylor_local_centre (l l' l'' : R -> R) (a delta M : R)
   (hd1 : forall t, Rabs (t - a) < delta -> derivable_pt_lim l t (l' t))
   (hd2 : forall t, Rabs (t - a) < delta -> derivable_pt_lim l' t (l'' t))
   (hb : forall t, Rabs (t - a) < delta -> Rabs (l'' t) ≤ M) (ha : Rabs (a - a) < delta)
   : Rabs (l a - l a - (a - a) * l' a) ≤ M * ((a - a) * (a - a))
   := taylor_local l l' l'' a delta M hd1 hd2 hb a ha.
+
+End Classical.

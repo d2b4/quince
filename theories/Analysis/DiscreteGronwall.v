@@ -18,6 +18,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders RangeSum CRingTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities.
@@ -25,6 +26,11 @@ From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Exp.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 Section Gronwall.
 
@@ -125,3 +131,5 @@ Proof.
   - intro t. apply Rle_of_eq. cring_paths.
   - intro n. rewrite (sum_range_zeros _ n (fun _ _ => idpath)). apply Rle_refl.
 Qed.
+
+End Classical.

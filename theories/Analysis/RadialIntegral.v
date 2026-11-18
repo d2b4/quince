@@ -23,6 +23,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import FinSets Operations Notations CRingTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle Dist MinMax
@@ -35,6 +36,11 @@ From Quince.Analysis Require Import Continuity Derivatives ChainRule Integral
   JointContinuityVec FrechetDerivative ContinuityVec OpenVec OpenSubsets PartialIncrement.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Star-shaped sets and radial integrals *)
 
@@ -63,7 +69,7 @@ Example isstarshaped_full {n : nat} (x0 : fvec (R := R) n)
 
 Section Radial.
 
-  Context `{ExcludedMiddle} `{Funext} {n : nat} (U : fvec (R := R) n -> HProp)
+  Context `{Funext} {n : nat} (U : fvec (R := R) n -> HProp)
     (x0 : fvec (R := R) n) (sU : IsStarShaped U x0).
 
   Lemma continuity_pt_radial_point (x : fvec (R := R) n) (i : Fin n) (t0 : R)
@@ -200,3 +206,5 @@ Section Radial.
   Qed.
 
 End Radial.
+
+End Classical.

@@ -20,12 +20,18 @@
 
     License: MIT (this repository's LICENSE). *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations CRingTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities MinMax Abs Dist Completeness.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences FunctionLimits Continuity IntervalCover.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Continuity on an interval *)
 
@@ -36,8 +42,6 @@ Example continuous_on_const (c a b : R) : continuous_on (fun _ => c) a b
   := fun x _ _ => continuity_pt_const c x.
 
 Section Extreme.
-
-  Context `{ExcludedMiddle}.
 
   (** * 2. Boundedness *)
 
@@ -108,3 +112,5 @@ Section Extreme.
   Qed.
 
 End Extreme.
+
+End Classical.

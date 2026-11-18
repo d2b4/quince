@@ -19,6 +19,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders RangeSum CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities.
@@ -26,6 +27,11 @@ From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Exp Ln.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** [ln∘ᵏ x], with [ln∘⁰ x = x]. *)
 Definition iter_ln (k : nat) (x : R) : R := nat_iter k ln x.
@@ -186,3 +192,5 @@ Proof.
     pose proof (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ (Rinv_pos _ b0)) d) as m.
     change (/ P * / b ≤ ln b - ln a). change ((b - a) * / b ≤ ln b - ln a) in l. linarith.
 Qed.
+
+End Classical.

@@ -20,12 +20,18 @@
 
     License: MIT (this repository's LICENSE). *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core.
 From Quince.Hierarchy Require Import Operations Notations CRingTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities MinMax Abs AbsTriangle Dist.
 From Quince.Analysis Require Import Sequences LimitAlgebra FunctionLimits Continuity
   ParamContinuity.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Squares around a point *)
 
@@ -124,3 +130,5 @@ Lemma cont2_opp (f : R -> R -> R) (t0 x0 : R)
 Proof.
   intro hf. exact (cont2_comp (fun y => - y) f t0 x0 hf (continuity_pt_opp _ _ (continuity_pt_id _))).
 Qed.
+
+End Classical.

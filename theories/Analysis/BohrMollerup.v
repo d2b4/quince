@@ -27,6 +27,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Orders CRingTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities.
@@ -35,6 +36,11 @@ From Quince.Analysis Require Import Exp Ln Rpower TaylorPoly GammaReal GammaRecu
 From Quince.Numbers Require Import Linarith.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. The logarithm of a log-convex function *)
 
@@ -55,8 +61,6 @@ Lemma ln_recurrence (f : R -> R) (fpos : forall x, 0 < x -> 0 < f x)
 Proof. rewrite (frec x hx). exact (ln_mult _ _ hx (fpos x hx)). Qed.
 
 Section BohrMollerup.
-
-  Context `{ExcludedMiddle}.
 
   (** * 2. [Γ] on all of [R] *)
 
@@ -120,3 +124,5 @@ Section BohrMollerup.
   Qed.
 
 End BohrMollerup.
+
+End Classical.

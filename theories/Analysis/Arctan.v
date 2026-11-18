@@ -27,9 +27,12 @@ From Quince.Analysis Require Import Continuity Derivatives MeanValue Integral Pr
   IntermediateValue TrigSeries TrigDerivative TrigIdentities CosZero Tan.
 Local Open Scope hierarchy_scope.
 
-Section Arctan.
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
-  Context `{ExcludedMiddle}.
+Section Arctan.
 
   (** * 1. [tan] on [(- π / 2, π / 2)] *)
 
@@ -162,3 +165,5 @@ Section Arctan.
   Qed.
 
 End Arctan.
+
+End Classical.

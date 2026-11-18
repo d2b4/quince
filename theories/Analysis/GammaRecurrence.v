@@ -24,6 +24,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Orders CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Dist MinMax Pow.
@@ -33,6 +34,11 @@ From Quince.Analysis Require Import Exp Rpower Continuity Derivatives Sequences 
 From Quince.Numbers Require Import Linarith.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. One step by parts *)
 
@@ -59,8 +65,6 @@ Proof.
 Qed.
 
 Section Recurrence.
-
-  Context `{ExcludedMiddle}.
 
   Lemma RiemannInt_euler_succ (s c b : R) (hc : 0 < c) (cb : c ≤ b)
     (pr : Riemann_integrable (euler_integrand (s + 1)) c b)
@@ -149,3 +153,5 @@ Section Recurrence.
   Qed.
 
 End Recurrence.
+
+End Classical.

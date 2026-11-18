@@ -25,6 +25,11 @@ From Quince.Analysis Require Import TrigSeries TrigIdentities PolyFun.
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 (** * 1. Cosine sums *)
 
 (** [(a, k) :: l] stands for [a cos (k y) + Σ l]. *)
@@ -58,8 +63,6 @@ Fixpoint cos_pairs (l1 l2 : list (R * R)) : list (R * R)
 (** * 2. Products of cosine sums *)
 
 Section Products.
-
-  Context `{ExcludedMiddle}.
 
   Lemma cos_mult_cos (u v : R) : cos u * cos v = / 2 * cos (u + v) + / 2 * cos (u - v).
   Proof.
@@ -120,3 +123,5 @@ Example cos_scale_one (a k a' k' : R)
   := idpath.
 
 Example cos_pairs_nil (l : list (R * R)) : cos_pairs nil l = nil := idpath.
+
+End Classical.

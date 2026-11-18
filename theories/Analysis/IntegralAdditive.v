@@ -20,12 +20,18 @@
 
     License: MIT (this repository's LICENSE). *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core.
 From Quince.Hierarchy Require Import Operations Notations CRingTactic.
 From Quince.Reals Require Import Axioms Order Inequalities.
 From Quince.Analysis Require Import Sequences DarbouxSums DarbouxAlgebra Integral IntegralLinear.
 From Quince.Numbers Require Import Linarith.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Integrability on adjacent intervals *)
 
@@ -105,3 +111,5 @@ Proof.
     (RiemannInt_const k 1 2 p2).
   reflexivity.
 Qed.
+
+End Classical.

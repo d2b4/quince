@@ -17,6 +17,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import FinSets FinSnoc Operations Notations CRingTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle Dist MinMax.
@@ -29,6 +30,11 @@ From Quince.Analysis Require Import Sequences Continuity Integral IntegralLinear
   RadialContinuity.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. The cylinder *)
 
@@ -83,7 +89,7 @@ End Basis.
 
 Section Cylinder.
 
-  Context `{ExcludedMiddle} `{Funext} {n : nat} (U : fvec (R := R) n -> HProp).
+  Context `{Funext} {n : nat} (U : fvec (R := R) n -> HProp).
 
   Lemma continuity_pt_cyl_point (x : fvec (R := R) n) (i : Fin n.+1) (t0 : R)
     : continuity_pt (fun t => cyl_point x t i) t0.
@@ -196,3 +202,5 @@ Section Cylinder.
   Qed.
 
 End Cylinder.
+
+End Classical.

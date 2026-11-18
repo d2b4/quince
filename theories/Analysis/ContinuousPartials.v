@@ -25,6 +25,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import FinSets Operations Notations Orders
   OrderedSquares CRingTactic CFieldTactic.
@@ -36,6 +37,11 @@ From Quince.Analysis Require Import VectorBounds FrechetDerivative
   DirectionalDerivative Gradient PartialIncrement.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Squares and boxes *)
 
@@ -68,7 +74,7 @@ Qed.
 
 Section ContinuousPartials.
 
-  Context `{ExcludedMiddle} `{Funext}.
+  Context `{Funext}.
 
   Theorem continuous_partials_gradient {n : nat} (f : fvec (R := R) n -> R) (x : fvec n)
     (D : fvec n -> fvec n) (r : R) (pr : 0 < r)
@@ -216,3 +222,5 @@ Section ContinuousPartials.
   Qed.
 
 End ContinuousPartials.
+
+End Classical.

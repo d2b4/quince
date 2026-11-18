@@ -21,6 +21,7 @@
 
     License: MIT (this repository's LICENSE). *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
 From Quince.Hierarchy Require Import FinSets Operations Notations RangeSum CRingTactic.
 From Quince.Combinatorics Require Import ListSum.
@@ -29,6 +30,11 @@ From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriang
 From Quince.Analysis Require Import Sequences LimitAlgebra LimitOrder CauchyComplete Series
   GeometricSeries.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Convergent sequences are Cauchy *)
 
@@ -166,3 +172,5 @@ Qed.
 Example sum_range_add_tail_two (a : nat -> R)
   : sum_range a (2 + 1) = sum_range a 1 + (a 1%nat + a 2%nat).
 Proof. rewrite sum_range_add_tail. cbn. cring_paths. Qed.
+
+End Classical.

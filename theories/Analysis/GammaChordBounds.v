@@ -19,6 +19,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics ExcludedMiddle.
 From Quince.Hierarchy Require Import Notations CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities.
@@ -28,9 +29,12 @@ From Quince.Numbers Require Import Linarith.
 
 Local Open Scope hierarchy_scope.
 
-Section ChordBounds.
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
-  Context `{ExcludedMiddle}.
+Section ChordBounds.
 
   (** * 1. Artin's (2.3) for [Γ] *)
 
@@ -107,3 +111,5 @@ Section ChordBounds.
     pose proof (log_convex_upper lg conv rec N x hN hx hx1) as u. unfold lg in u. linarith.
   Qed.
 End ChordBounds.
+
+End Classical.

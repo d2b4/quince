@@ -22,7 +22,7 @@
 
     License: MIT (this repository's LICENSE). *)
 
-From HoTT Require Import Basics Types.
+From HoTT Require Import Basics Types ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Ring Field CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Order Inequalities.
 From Quince.Numbers Require Import Linarith.
@@ -32,6 +32,12 @@ Local Open Scope hierarchy_scope.
 
 Record C := Build_C { Re : R ; Im : R }.
 Bind Scope hierarchy_scope with C.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them.
+    The instances are defined in the section and declared after it. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 Definition path_C (z w : C) (p : Re z = Re w) (q : Im z = Im w) : z = w.
 Proof. destruct z as [a b], w as [c d]. cbn in p, q. destruct p, q. reflexivity. Defined. (* computes: path_C_refl *)
@@ -48,24 +54,29 @@ Proof.
   - exact (inr (fun e => np (ap Re e))).
 Defined. (* computes: the decision is by cases on the two real decisions *)
 
-#[export] Existing Instance C_decpaths.
-
-#[export] Instance C_ishset : IsHSet C := hset_decpaths C.
+Definition C_ishset : IsHSet C := @hset_decpaths C C_decpaths.
 
 (** * 2. The operations *)
 
-#[export] Instance C_zero : Zero C := Build_C 0 0.
-#[export] Instance C_one : One C := Build_C 1 0.
-#[export] Instance C_plus : Plus C := fun z w => Build_C (Re z + Re w) (Im z + Im w).
-#[export] Instance C_neg : Neg C := fun z => Build_C (- Re z) (- Im z).
-#[export] Instance C_mult : Mult C
+Definition C_zero : Zero C := Build_C 0 0.
+Definition C_one : One C := Build_C 1 0.
+Definition C_plus : Plus C := fun z w => Build_C (Re z + Re w) (Im z + Im w).
+Definition C_neg : Neg C := fun z => Build_C (- Re z) (- Im z).
+Definition C_mult : Mult C
   := fun z w => Build_C (Re z * Re w - Im z * Im w) (Re z * Im w + Im z * Re w).
 
 (** The squared modulus, [Re z² + Im z²]; ComplexModulus takes its root. *)
 Definition C_norm_sq (z : C) : R := Re z * Re z + Im z * Im z.
 
-#[export] Instance C_inv : Inv C
+Definition C_inv : Inv C
   := fun z => Build_C (Re z / C_norm_sq z) (- Im z / C_norm_sq z).
+
+End Classical.
+
+#[export] Existing Instances C_decpaths C_ishset C_zero C_one C_plus C_neg C_mult C_inv.
+
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 Example C_mult_parts (a b c d : R)
   : Build_C a b * Build_C c d = Build_C (a * c - b * d) (a * d + b * c).
@@ -81,7 +92,12 @@ Proof.
   repeat constructor; try exact _; C_parts.
 Qed.
 
+End Classical.
+
 #[export] Existing Instance C_cring.
+
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 4. The decidable field *)
 
@@ -119,7 +135,12 @@ Proof.
     + unfold C_norm_sq in *. cfield_lra.
 Qed.
 
+End Classical.
+
 #[export] Existing Instance C_decfield.
+
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 5. The reals and [Ci] *)
 
@@ -147,3 +168,5 @@ Proof. apply path_C; cbn; cring_paths. Qed.
 
 Lemma C_parts (z : C) : z = C_of_R (Re z) + Ci * C_of_R (Im z).
 Proof. apply path_C; cbn; cring_paths. Qed.
+
+End Classical.

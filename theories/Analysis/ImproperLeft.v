@@ -23,6 +23,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Orders CRingTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Dist MinMax
@@ -32,6 +33,11 @@ From Quince.Analysis Require Import Sequences LimitAlgebra IntervalCover Darboux
 From Quince.Numbers Require Import Linarith.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. The improper integral over [(a, b]] *)
 
@@ -174,8 +180,6 @@ Qed.
 
 Section Comparison.
 
-  Context `{ExcludedMiddle}.
-
   Definition integrals_left (f : R -> R) (a b y : R) : HProp
     := Build_HProp (merely {c : R & prod (a < c)
                                       {pr : Riemann_integrable f c b & RiemannInt f c b pr = y}}).
@@ -213,8 +217,10 @@ Section Comparison.
 
 End Comparison.
 
-Example integrals_left_unfold `{ExcludedMiddle} (f : R -> R) (a b y : R)
+Example integrals_left_unfold (f : R -> R) (a b y : R)
   : integrals_left f a b y
     = Build_HProp (merely {c : R & prod (a < c)
                                      {pr : Riemann_integrable f c b & RiemannInt f c b pr = y}})
   := idpath.
+
+End Classical.

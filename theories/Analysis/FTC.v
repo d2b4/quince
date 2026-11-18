@@ -30,6 +30,11 @@ From Quince.Analysis Require Import Exp ExpDerivative Continuity Derivatives Ext
 From Quince.Analysis Require Import DarbouxSums Integral IntegralContinuous IncrementBound.
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 Section FTC.
 
   (** * 1. Darboux sums and increments *)
@@ -78,7 +83,9 @@ End FTC.
 
 (** The integrability of [exp] here is that of a continuous function,
     which Analysis/IntegralContinuous proves under [ExcludedMiddle]. *)
-Example RiemannInt_exp_01 `{ExcludedMiddle} : RiemannInt exp 0 1
+Example RiemannInt_exp_01 : RiemannInt exp 0 1
     (continuity_implies_RiemannInt exp 0 1 (Rlt_le_incl _ _ Rlt_0_1) (fun x _ _ => continuity_exp x))
   = exp 1 - 1.
 Proof. rewrite RiemannInt_exp, exp_0. reflexivity. Qed.
+
+End Classical.

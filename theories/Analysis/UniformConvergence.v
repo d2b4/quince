@@ -19,12 +19,18 @@
 
     License: MIT (this repository's LICENSE). *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations RangeSum CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities MinMax Abs Dist Sum.
 From Quince.Analysis Require Import Sequences LimitAlgebra LimitOrder Series FunctionLimits
   Continuity Rolle AbsoluteSeries.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Uniform convergence *)
 
@@ -107,3 +113,5 @@ Proof.
                                 (hf x h1 h2) n) _).
   exact (Rle_lt_trans _ _ _ (Rle_abs _) (Rlt_rewrite_l (Rdist_sym _ _) (hN n hn))).
 Qed.
+
+End Classical.

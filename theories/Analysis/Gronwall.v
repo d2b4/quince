@@ -20,6 +20,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics ExcludedMiddle.
 From Quince.Hierarchy Require Import Notations CRingTactic.
 From Quince.Reals Require Import Axioms Derived Inequalities.
@@ -29,9 +30,14 @@ From Quince.Analysis Require Import Exp Continuity Derivatives MeanValue Primiti
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 Section Gronwall.
 
-  Context `{ExcludedMiddle} (phi : R -> R) (cphi : forall x, continuity_pt phi x)
+  Context (phi : R -> R) (cphi : forall x, continuity_pt phi x)
     (a b alpha beta : R) (beta0 : 0 ≤ beta)
     (h : forall t, a ≤ t -> t ≤ b -> phi t ≤ alpha + beta * primitive phi cphi a t).
 
@@ -85,7 +91,7 @@ Section Gronwall.
 End Gronwall.
 
 (** The case [α = 0]: [φ ≤ β ∫ₐᵗ φ] forces [φ ≤ 0] on [[a, b]]. *)
-Example gronwall_zero `{ExcludedMiddle} (phi : R -> R) (cphi : forall x, continuity_pt phi x)
+Example gronwall_zero (phi : R -> R) (cphi : forall x, continuity_pt phi x)
   (a b beta : R) (beta0 : 0 ≤ beta)
   (h : forall t, a ≤ t -> t ≤ b -> phi t ≤ 0 + beta * primitive phi cphi a t)
   (t : R) (t1 : a ≤ t) (t2 : t ≤ b)
@@ -94,3 +100,5 @@ Proof.
   pose proof (gronwall phi cphi a b 0 beta beta0 h t t1 t2) as k.
   assert (e : 0 * exp (beta * (t - a)) = 0) by cring_paths. rewrite e in k. exact k.
 Qed.
+
+End Classical.

@@ -21,6 +21,7 @@
 
     License: MIT (this repository's LICENSE). *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations CRingTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Dist MinMax Completeness.
@@ -28,6 +29,11 @@ From Quince.Analysis Require Import Sequences IntervalCover DarbouxSums Integral
 From Quince.Analysis Require Import IntegralAdditive.
 From Quince.Analysis Require Import Improper.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Non-negative functions *)
 
@@ -59,8 +65,6 @@ Qed.
 (** * 2. Comparison *)
 
 Section Comparison.
-
-  Context `{ExcludedMiddle}.
 
   Definition integrals_from (f : R -> R) (a y : R) : HProp
     := Build_HProp (merely {b : R & {pr : Riemann_integrable f a b & RiemannInt f a b pr = y}}).
@@ -108,3 +112,5 @@ Example integrals_from_unfold (f : R -> R) (a y : R)
   : integrals_from f a y
     = Build_HProp (merely {b : R & {pr : Riemann_integrable f a b & RiemannInt f a b pr = y}})
   := idpath.
+
+End Classical.

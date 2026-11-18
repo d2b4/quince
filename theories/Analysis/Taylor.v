@@ -20,12 +20,18 @@
 
     License: MIT (this repository's LICENSE). *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Pow.
 From Quince.Analysis Require Import FunctionLimits Continuity Derivatives ExtremeValue Rolle
   TaylorPoly.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. The auxiliary function *)
 
@@ -72,7 +78,7 @@ End Auxiliary.
 
 (** * 2. Taylor's theorem *)
 
-Theorem taylor_lagrange `{ExcludedMiddle} (D : nat -> R -> R) (n : nat) (a x : R)
+Theorem taylor_lagrange (D : nat -> R -> R) (n : nat) (a x : R)
   (hax : a < x) (hD : derivs_upto D n a x)
   : merely {c : R & prod (prod (a < c) (c < x))
       (D O x - taylor D n a x = D (S n) c * pow (x - a) (S n) / Rfact (S n))}.
@@ -112,3 +118,5 @@ Example taylor_aux_unfold (D : nat -> R -> R) (n : nat) (a x t : R)
   : taylor_aux D n a x t
     = D O x - taylor D n t x - taylor_K D n a x * pow (x - t) (S n) / Rfact (S n)
   := idpath.
+
+End Classical.

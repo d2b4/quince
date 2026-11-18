@@ -22,12 +22,18 @@
 
     License: MIT (this repository's LICENSE). *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Dist MinMax.
 From Quince.Analysis Require Import Sequences UniformContinuity Continuity Derivatives Integral IntegralAdditive IntegralLinear
   IntegralPiecewise IntegralContinuous FTC Improper ImproperLine.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Vanishing pieces *)
 
@@ -115,8 +121,6 @@ Qed.
 
 Section Primitive.
 
-  Context `{ExcludedMiddle}.
-
   Theorem improper_from_primitive (g P : R -> R) (a L : R)
     (pg : forall b, a ≤ b -> Riemann_integrable g a b)
     (hP : forall x, a ≤ x -> derivable_pt_lim P x (g x))
@@ -144,8 +148,6 @@ Qed.
 
 Section CompactPrimitive.
 
-  Context `{ExcludedMiddle}.
-
   Corollary improper_compact_primitive (f h P : R -> R) (a b : R) (ab : a ≤ b)
     (hlo : forall x, x < a -> f x = 0) (hhi : forall x, b < x -> f x = 0)
     (e : forall x, a < x -> x < b -> f x = h x) (hc : forall x, continuity_pt h x)
@@ -162,3 +164,5 @@ End CompactPrimitive.
 
 Example zero_integrable_const (u v : R) (uv : u ≤ v) : Riemann_integrable (fun _ => 0) u v
   := zero_integrable (fun _ => 0) u v uv (fun _ _ _ => idpath).
+
+End Classical.

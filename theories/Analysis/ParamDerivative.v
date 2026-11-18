@@ -21,6 +21,7 @@
 
     License: MIT (this repository's LICENSE). *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities MinMax Abs Dist.
@@ -28,9 +29,12 @@ From Quince.Analysis Require Import Sequences FunctionLimits Derivatives Rolle I
   Integral IntegralLinear UniformDerivative ParamContinuity DerivativeBound.
 Local Open Scope hierarchy_scope.
 
-Section Leibniz.
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
-  Context `{ExcludedMiddle}.
+Section Leibniz.
 
   (** * 1. The difference quotient of one slice *)
 
@@ -109,3 +113,5 @@ Section Leibniz.
   Qed.
 
 End Leibniz.
+
+End Classical.

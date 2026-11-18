@@ -30,6 +30,7 @@
 
     License: MIT (this repository's LICENSE). *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations FinSets FinSnoc CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle Pow Sum Archimedean.
@@ -40,6 +41,11 @@ From Quince.Analysis Require Import Sequences Series AbsoluteSeries GeometricSer
   ChainRule UniformConvergence UniformDerivative PartialIncrement MultiIndex MultiPowerSeries
   MultiMajorant MultiDeriv.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. The coefficients of the derivative *)
 
@@ -154,7 +160,7 @@ Qed.
 
 Section Partial.
 
-  Context `{ExcludedMiddle} `{Funext}.
+  Context `{Funext}.
 
   Theorem mps_partial {n : nat} (a : (Fin n -> nat) -> R) (r M : R) (hr : 0 < r)
     (hM : forall α, Rabs (a α) * pow r (mdeg α) ≤ M) (i : Fin n)
@@ -231,3 +237,5 @@ Section Partial.
   Qed.
 
 End Partial.
+
+End Classical.

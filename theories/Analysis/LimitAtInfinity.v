@@ -17,12 +17,18 @@
 
     License: MIT (this repository's LICENSE). *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Dist MinMax Archimedean.
 From Quince.Analysis Require Import Sequences CauchyComplete ImproperComparison.
 From Quince.Numbers Require Import Linarith.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Limits at infinity *)
 
@@ -97,3 +103,5 @@ Example limit_top_const (c : R) : limit_top (fun _ => c) c
   := fun eps he => tr (0; fun y _ => Rlt_rewrite_l (Rdist_eq c)^ he).
 
 Example limit_bot_const (c : R) : limit_bot (fun _ => c) c := limit_top_const c.
+
+End Classical.

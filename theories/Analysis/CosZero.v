@@ -26,9 +26,12 @@ From Quince.Analysis Require Import Continuity Derivatives ExtremeValue MeanValu
   IntermediateValue MonotoneInverse TrigSeries TrigDerivative TrigIdentities.
 Local Open Scope hierarchy_scope.
 
-Section CosZero.
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
-  Context `{ExcludedMiddle}.
+Section CosZero.
 
   (** * 1. Polynomial bounds *)
 
@@ -173,3 +176,5 @@ Section CosZero.
   Defined. (* data: the zero, which [Analysis/Tan] shows is [π / 2] *)
 
 End CosZero.
+
+End Classical.

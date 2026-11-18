@@ -16,11 +16,16 @@
 
     License: MIT (this repository's LICENSE). *)
 
-From HoTT Require Import Basics Types.
+From HoTT Require Import Basics Types ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations CRingTactic.
 From Quince.Reals Require Import Axioms Order Inequalities Pow.
 From Quince.Analysis Require Import ExpSeries LnModel Exp.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * The definition and its law *)
 
@@ -140,3 +145,5 @@ Proof.
   intros Hx H.
   exact (transport (fun w => ln x < w) ln_1 (ln_increasing x 1 Hx H)).
 Qed.
+
+End Classical.

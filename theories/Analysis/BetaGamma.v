@@ -27,6 +27,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Orders CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities.
@@ -35,6 +36,11 @@ From Quince.Analysis Require Import Exp Ln Rpower Sqrt ImproperLeft GammaReal Ga
 From Quince.Numbers Require Import Linarith.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. The integrand as one exponential *)
 
@@ -47,8 +53,6 @@ Lemma beta_integrand_exp_r (x y t : R)
 Proof. unfold beta_integrand, Rpower. rewrite <- exp_plus. apply ap. cring_paths. Qed.
 
 Section BetaGamma.
-
-  Context `{ExcludedMiddle}.
 
   (** * 2. [B] is log-convex in [x] *)
 
@@ -212,3 +216,5 @@ Section BetaGamma.
   Qed.
 
 End BetaGamma.
+
+End Classical.

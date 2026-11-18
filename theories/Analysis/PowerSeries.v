@@ -21,6 +21,7 @@
 
     License: MIT (this repository's LICENSE). *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle Pow Sum.
@@ -28,6 +29,11 @@ From Quince.Analysis Require Import Sequences Series FunctionLimits Continuity D
   CauchyComplete AbsoluteSeries RatioTest Radius UniformConvergence UniformDerivative
   PowerSeriesTerms.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 Section PowerSeries.
 
@@ -94,7 +100,7 @@ Section PowerSeries.
                                      (Rlt_le_incl _ _ hxr)) s hs).
   Qed.
 
-  Theorem ps_derivative `{ExcludedMiddle} (g : R -> R)
+  Theorem ps_derivative (g : R -> R)
     (hg : forall x, Rabs x < r -> infinite_sum (fun k => ps_deriv a k * pow x k) (g x))
     (x : R) (hx : Rabs x < r)
     : derivable_pt_lim f x (g x).
@@ -114,3 +120,5 @@ Section PowerSeries.
   Qed.
 
 End PowerSeries.
+
+End Classical.

@@ -18,6 +18,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
 From Quince.Hierarchy Require Import FinSets Operations Notations Monoid Ring
   CRingTactic.
@@ -29,6 +30,11 @@ From Quince.LinearAlgebra Require Import VectorSpace DotProduct Householder Inve
   Semidefinite PivotedBases RankNullity Dimension RankSum.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** Natural numbers as a commutative monoid under addition, here only;
     Numbers registers the same operations globally, one layer up. *)
@@ -175,3 +181,5 @@ Section Conjugates.
   Qed.
 
 End Conjugates.
+
+End Classical.

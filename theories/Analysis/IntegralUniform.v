@@ -10,6 +10,7 @@
 
     License: MIT (this repository's LICENSE). *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core.
 From Quince.Hierarchy Require Import Operations Notations CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Dist.
@@ -17,6 +18,11 @@ From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences Integral IntegralLinear ParamContinuity
   UniformConvergence.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 Lemma RiemannInt_cvu (fn : nat -> R -> R) (f : R -> R) (a b : R) (hab : a ≤ b)
   (h : cvu fn f a b) (pn : forall n, Riemann_integrable (fn n) a b)
@@ -55,3 +61,5 @@ Example RiemannInt_cvu_const (f : R -> R) (a b : R) (hab : a ≤ b)
 Proof.
   exact (RiemannInt_cvu (fun _ => f) f a b hab (cvu_const f a b) (fun _ => pf) pf).
 Qed.
+
+End Classical.

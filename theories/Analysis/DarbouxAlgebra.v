@@ -17,11 +17,16 @@
 
     License: MIT (this repository's LICENSE). *)
 
-From HoTT Require Import Basics Types.
+From HoTT Require Import Basics Types ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations CRingTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities.
 From Quince.Analysis Require Import DarbouxSums.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Pointwise order *)
 
@@ -139,3 +144,5 @@ Proof.
   refine (lower_sum_concat _ 0 1 2 _ _ (lower_sum_const c 0 1 h01) (lower_sum_const c 1 2 _)).
   exact (Rle_plus_nonneg 1 1 h01).
 Qed.
+
+End Classical.

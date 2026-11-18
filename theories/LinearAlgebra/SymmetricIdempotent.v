@@ -20,6 +20,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics.
 From Quince.Hierarchy Require Import FinSets Notations OrderedSquares CRingTactic.
 From Quince.Reals Require Import Axioms.
@@ -27,6 +28,11 @@ From Quince.Algebra Require Import FreeModule Matrix MatrixRing.
 From Quince.LinearAlgebra Require Import Symmetric DotProduct EuclideanNorm.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 Section SymmetricIdempotent.
 
@@ -112,3 +118,5 @@ Section Cube.
   Qed.
 
 End Cube.
+
+End Classical.

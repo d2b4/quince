@@ -28,12 +28,18 @@
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations RangeSum.
 From Quince.Reals Require Import Axioms Derived Order Inequalities.
 From Quince.Analysis Require Import Exp ExpDerivative Ln LnDerivative Continuity Sequences
   LimitOrder InfiniteProduct.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 Section LogSum.
 
@@ -87,3 +93,5 @@ Proof.
   rewrite <- (ln_prod_range (fun _ => 1) (fun _ => Rlt_0_1)). refine (_ @ ln_1). apply ap.
   induction n as [| n IH]; [reflexivity |]. rewrite prod_range_S, IH. exact (Rmult_1_r _).
 Qed.
+
+End Classical.

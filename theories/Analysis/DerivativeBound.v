@@ -23,6 +23,7 @@
 
     License: MIT (this repository's LICENSE). *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Orders CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle.
@@ -30,9 +31,12 @@ From Quince.Analysis Require Import FunctionLimits Continuity Derivatives ChainR
 From Quince.Numbers Require Import Linarith.
 Local Open Scope hierarchy_scope.
 
-Section DerivativeBound.
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
-  Context `{ExcludedMiddle}.
+Section DerivativeBound.
 
   (** * 1. A bounded derivative *)
 
@@ -211,3 +215,5 @@ Section DerivativeBound.
          (fun _ => Rle_rewrite_l Rabs_R1^ (Rle_refl 1)) x y.
 
 End DerivativeBound.
+
+End Classical.

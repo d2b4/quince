@@ -24,11 +24,17 @@
 
     License: MIT (this repository's LICENSE). *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core.
 From Quince.Hierarchy Require Import Operations Notations CRingTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities.
 From Quince.Analysis Require Import Sequences LimitAlgebra DarbouxSums DarbouxAlgebra DarbouxPlus Integral.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Squeezing between lower and upper sums *)
 
@@ -197,3 +203,5 @@ Proof.
     as p.
   rewrite p, RiemannInt_const. cring_paths.
 Qed.
+
+End Classical.

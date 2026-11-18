@@ -25,6 +25,11 @@ From Quince.Analysis Require Import Series Radius TaylorPoly ExpSeries PowerSeri
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 (** * 1. The derived coefficients *)
 
 Lemma exp_coef_deriv (k : nat) : INR (S k) * exp_coef (S k) = exp_coef k.
@@ -62,8 +67,6 @@ Qed.
 
 Section Derivatives.
 
-  Context `{ExcludedMiddle}.
-
   Theorem derivable_pt_lim_sin (x : R) : derivable_pt_lim sin x (cos x).
   Proof.
     refine (ps_derivative sin_coef _ (sin_bounded _ (fst (exp_radius x))) sin
@@ -81,3 +84,5 @@ Section Derivatives.
   Qed.
 
 End Derivatives.
+
+End Classical.

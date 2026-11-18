@@ -20,12 +20,18 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core.
 From Quince.Hierarchy Require Import List FinSets Operations Notations Monoid CRingTactic.
 From Quince.Reals Require Import Axioms Derived Order Abs Dist.
 From Quince.Combinatorics Require Import FiniteTypes ListSum FiniteSum.
 From Quince.Analysis Require Import Sequences LimitAlgebra FunctionLimits Derivatives.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. A squeeze to zero *)
 
@@ -108,3 +114,5 @@ Example limit_list_sum_two (x0 : R)
   : limit_pt (fun x => list_sum (list_map (fun _ : Unit => x) (tt :: tt :: nil))) x0
       (list_sum (list_map (fun _ : Unit => x0) (tt :: tt :: nil))).
 Proof. exact (limit_list_sum _ (fun _ x => x) (fun _ => x0) x0 (fun _ => limit_id x0)). Qed.
+
+End Classical.

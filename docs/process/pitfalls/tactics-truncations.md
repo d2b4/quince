@@ -69,3 +69,9 @@ is written and when to add one.
   `ps_class_path_le` does. Where it is `Type`-valued, prove uniqueness
   through an η-equation on classes and an equation from one derivation, as
   `rt_pair_eta` and `rt_eq_of_deriv` do (2026-10-31).
+- `strip_truncations` strips every hypothesis whose type unification
+  can reduce to a truncation, through any definition: with `R` the cuts
+  and `Rlt` the cuts' order, `merely {q & ...}`, a hypothesis `0 < e`
+  came out as `{q : Q & ...}` and no longer matched `0 < ?x`.
+  Reals/Dedekind therefore wraps the order in a record; `Opaque` does
+  not stop unification (2026-11-18).

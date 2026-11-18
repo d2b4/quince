@@ -35,6 +35,7 @@
 
     License: MIT (this repository's LICENSE). *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core.
 From Quince.Hierarchy Require Import Notations FinSets.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Pow MinMax Completeness.
@@ -43,6 +44,11 @@ From Quince.Hierarchy Require Import CRingTactic CFieldTactic.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Series LimitOrder MultiPowerSeries PsIdentity RealAnalytic.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Series whose coefficients vanish *)
 
@@ -209,3 +215,5 @@ Theorem analytic_identity_convex `{Funext} {n : nat} (U : (Fin n -> R) -> Type)
 Proof.
   exact (analytic_identity_segment U f hf b x (hU b x hb hx) ρ hρ hz).
 Qed.
+
+End Classical.

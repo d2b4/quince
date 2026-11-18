@@ -41,6 +41,7 @@
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Ring RangeSum OrderedSquares CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Archimedean Sum.
@@ -48,6 +49,11 @@ From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Exp Ln Sequences LimitAlgebra LimitOrder Series
   AbsoluteSeries SquareSums InverseSquares InfiniteProduct ProductDivergent.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. The harmonic series *)
 
@@ -207,3 +213,5 @@ Qed.
 
 Example genharmonic_one (b c : R) : sum_range (fun k => / (b + c * INR (S k))) 1 = / (b + c * 1).
 Proof. change (0 + / (b + c * (1 + 0)) = / (b + c * 1)). rewrite Rplus_0_r. cring_paths. Qed.
+
+End Classical.

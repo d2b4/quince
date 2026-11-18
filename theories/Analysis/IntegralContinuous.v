@@ -19,12 +19,18 @@
 
     License: MIT (this repository's LICENSE). *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Dist.
 From Quince.Analysis Require Import Sequences ExtremeValue UniformContinuity DarbouxSums Integral.
 From Quince.Numbers Require Import Linarith.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Equally spaced partitions *)
 
@@ -100,8 +106,6 @@ Qed.
 
 Section Continuous.
 
-  Context `{ExcludedMiddle}.
-
   Theorem continuity_implies_RiemannInt (f : R -> R) (a b : R) (hab : a ≤ b)
     (hc : continuous_on f a b) : Riemann_integrable f a b.
   Proof.
@@ -131,3 +135,5 @@ Proof.
   - exact (Rlt_rewrite_l (Rdist_eq c)^ Rlt_0_1).
   - change (INR 0) with (0 : R). cring_paths.
 Qed.
+
+End Classical.

@@ -17,6 +17,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders RangeSum CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities.
@@ -24,6 +25,11 @@ From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Exp Ln Rpower IteratedLog.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** [ε y^(-ε) (ln y - ln s) ≤ s^(-ε) - y^(-ε)]. *)
 Lemma rpower_neg_sub (eps s y : R)
@@ -116,3 +122,5 @@ Example iter_ln_series_one_term (eps a : R)
                         * Rpower (iter_ln 0 (a + INR (S t))) (- (1 + eps))) 1
     = 0 + / 1 * Rpower (a + INR 1) (- (1 + eps))
   := idpath.
+
+End Classical.

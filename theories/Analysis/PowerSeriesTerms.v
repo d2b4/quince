@@ -17,6 +17,7 @@
 
     License: MIT (this repository's LICENSE). *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle Dist Pow
@@ -24,6 +25,11 @@ From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriang
 From Quince.Analysis Require Import Sequences LimitAlgebra LimitOrder Series FunctionLimits
   Derivatives ChainRule AbsoluteSeries RatioTest.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Partial sums and their derivatives *)
 
@@ -127,3 +133,5 @@ Proof.
   right. rewrite pow_mult_distrib, pow_inv, pow_S by exact r0.
   cfield_paths; repeat split; apply Rlt_neq; assumption.
 Qed.
+
+End Classical.

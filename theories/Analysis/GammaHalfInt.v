@@ -18,6 +18,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders Field OrderedSquares CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Pow.
@@ -26,12 +27,15 @@ From Quince.Analysis Require Import Rpower Sqrt Pi TaylorPoly GammaReal GammaCon
 From Quince.Numbers Require Import Linarith.
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 Lemma INR_half_pos (n : nat) : 0 < INR n + / 2.
 Proof. pose proof (INR_nonneg n). pose proof (Rinv_pos 2 Rlt_0_2). linarith. Qed.
 
 Section HalfIntegers.
-
-  Context `{ExcludedMiddle}.
 
   (** * 1. The half-integers *)
 
@@ -135,3 +139,5 @@ Section HalfIntegers.
   Qed.
 
 End HalfIntegers.
+
+End Classical.

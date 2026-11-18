@@ -11,11 +11,17 @@
 
     License: MIT (this repository's LICENSE). *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations CRingTactic.
 From Quince.Reals Require Import Axioms Order Inequalities Abs Pow Sum.
 From Quince.Analysis Require Import Sequences LimitAlgebra Series PowLimit.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 Lemma GP_finite (x : R) (n : nat)
   : sum_f_R0 (fun i => pow x i) n * (x - 1) = pow x (S n) - 1.
@@ -54,3 +60,5 @@ Proof.
                (Un_cv_shift_S _ 0 (pow_lt_1_zero x Hx))))).
   cring_paths.
 Qed.
+
+End Classical.

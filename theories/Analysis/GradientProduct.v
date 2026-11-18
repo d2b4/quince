@@ -20,7 +20,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types.
+From HoTT Require Import Basics Types ExcludedMiddle.
 From Quince.Hierarchy Require Import FinSets Operations Notations CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Order Inequalities.
 From Quince.Combinatorics Require Import ListSum.
@@ -29,6 +29,11 @@ From Quince.LinearAlgebra Require Import DotProduct.
 From Quince.Analysis Require Import Derivatives FrechetDerivative Gradient.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 Section GradientProduct.
 
@@ -96,3 +101,5 @@ Section GradientProduct.
   Qed.
 
 End GradientProduct.
+
+End Classical.

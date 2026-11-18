@@ -23,12 +23,18 @@
 
     License: MIT (this repository's LICENSE). *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations CRingTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs MinMax Dist
   Completeness.
 From Quince.Analysis Require Import Sequences Continuity IntervalCover ExtremeValue.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Uniform continuity on [a, b] *)
 
@@ -92,8 +98,6 @@ Qed.
 
 Section Heine.
 
-  Context `{ExcludedMiddle}.
-
   Definition uc_upto (f : R -> R) (a b eps : R) (x : R) : HProp
     := Build_HProp (prod (prod (a ≤ x) (x ≤ b))
                      (merely {d : R & prod (0 < d) (modulus_upto f a x eps d)})).
@@ -136,3 +140,5 @@ Section Heine.
   Qed.
 
 End Heine.
+
+End Classical.

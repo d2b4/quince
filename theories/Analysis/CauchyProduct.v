@@ -20,6 +20,7 @@
 
     License: MIT (this repository's LICENSE). *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations RangeSum CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle Dist Sum.
@@ -27,6 +28,11 @@ From Quince.Analysis Require Import Sequences LimitAlgebra CauchyComplete Series
   AbsoluteSeries.
 From Quince.Numbers Require Import Linarith.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 Section Product.
 
@@ -149,3 +155,5 @@ End Product.
 
 Example cauchy_coef_1 (a b : nat -> R)
   : cauchy_coef a b 1%nat = 0 + a O * b 1%nat + a 1%nat * b O := idpath.
+
+End Classical.

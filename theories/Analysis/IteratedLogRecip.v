@@ -25,6 +25,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders DecField RangeSum CRingTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Archimedean.
@@ -32,6 +33,11 @@ From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Ln IteratedLog IteratedLogStep.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Segment products *)
 
@@ -151,3 +157,5 @@ Proof.
                 = / iter_ln_prod (S k) x + INR n / iter_ln_prod (S k) x) by cring_paths.
     rewrite e. linarith.
 Qed.
+
+End Classical.

@@ -17,11 +17,17 @@
 
     License: MIT (this repository's LICENSE). *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Truncations.Core Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Notations CRingTactic.
 From Quince.Reals Require Import Axioms Derived Inequalities Dist Completeness.
 From Quince.Analysis Require Import Sequences.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Cauchy sequences and the reals eventually below a sequence *)
 
@@ -77,3 +83,5 @@ Proof.
     refine (Rle_rewrite_l _ (Rplus_le_compat _ _ eps eps low (Rle_refl _))).
     refine (ap (fun w => u N - eps / 2 + w) (Rhalf_sum eps)^ @ _). cring_paths.
 Qed.
+
+End Classical.

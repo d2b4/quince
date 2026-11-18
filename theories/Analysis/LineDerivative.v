@@ -20,6 +20,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core.
 From Quince.Hierarchy Require Import FinSets Operations Notations CRingTactic.
 From Quince.Reals Require Import Axioms.
@@ -30,6 +31,11 @@ From Quince.Analysis Require Import Derivatives FrechetDerivative DirectionalDer
   PartialIncrement.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** The point [x + t h] of the line through [x] along [h]. *)
 Definition line_point {n : nat} (x h : fvec (R := R) n) (t : R) : fvec n := x + scalar t h.
@@ -102,3 +108,5 @@ Section LineDerivative.
   Qed.
 
 End LineDerivative.
+
+End Classical.

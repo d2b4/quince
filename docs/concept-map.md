@@ -122,7 +122,28 @@ table lets `Reals/` import `Numbers/`. Step (2), 2026-11-18:
 `R`), and the 13 other files of `Reals/` hold their statements in a
 `Section Classical` over `ExcludedMiddle` and `Univalence`, unused while
 `R` is the axioms; a trial with `Reals/Axioms` and `Reals/Completeness`
-reduced to `Require Export Dedekind` compiled all of them. Left: two
+reduced to `Require Export Dedekind` compiled all of them. Step (3),
+2026-11-18: the 9 files of `LinearAlgebra/` and the 233 of `Analysis/`
+on `Reals/` hold their statements in the same section (a lemma's own
+`` `{ExcludedMiddle} `` dropped for the section's, two instances of it
+failing to unify; `Analysis/Complex`'s instances defined in the section
+and declared after it). The trial showed three things the axioms had
+hidden, and `Reals/Dedekind` now meets two: `strip_truncations`
+stripped a hypothesis `0 < e`, the cuts' order being `merely`, so `Rlt`
+is a record around it (primitive projections) with the structure carried
+to it by univalence; the structure is opaque, as the axiom was; and
+`cbn` unfolded `x / 2` before `linarith` (`Arguments ... : simpl never`).
+The third is open: an elaboration whose first unification fails goes on
+unfolding the transparent cut operations, and may run out of memory
+where the axioms failed at once (`Opaque` does not stop it). Each such
+step needs its unknown given explicitly (pitfall in
+`tactics-unification.md`); `Analysis/PowLimit` had two. With these the
+trial compiles all of `LinearAlgebra/` and 114 of the 233 files of
+`Analysis/`; `GeometricInterpolation` still runs out of memory there,
+and `CauchyProduct`, `Cesaro` and `UniformConvergence` were not reached.
+Making the operations opaque constants equal to the cuts' by a path
+would end such hunts, at the cost of their computing: an owner's call,
+since sealing was rejected for `R` (backlog). Left: two
 `R`s cannot meet in one file, so the switch moves every file on
 `Reals/Axioms` (about 1,400) at once. Before it, each directory is made
 ready the same way and checked by the same trial: `#[export] Hint`,

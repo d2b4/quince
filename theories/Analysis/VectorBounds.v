@@ -25,7 +25,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types.
+From HoTT Require Import Basics Types ExcludedMiddle.
 From Quince.Hierarchy Require Import FinSets Operations Notations Orders
   OrderedSquares CRingTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities.
@@ -36,6 +36,11 @@ From Quince.LinearAlgebra Require Import DotProduct EuclideanNorm.
 From Quince.Numbers Require Import Linarith.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. The parallelogram bound *)
 
@@ -88,3 +93,5 @@ Corollary linear_bound `{Funext} {m n : nat} (L : fvec (R := R) n -> fvec (R := 
   `{!IsModuleHom (R := R) L} (h : fvec n)
   : dot (L h) (L h) ≤ matrix_bound (matrix_of_hom L) * dot h h.
 Proof. rewrite (matrix_of_hom_apply L h). exact (matrix_apply_bound _ h). Qed.
+
+End Classical.

@@ -29,6 +29,11 @@ From Quince.Numbers Require Import Linarith.
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 (** * 1. The gap [g - f] *)
 
 (** [g - f], written with the operations [Riemann_integrable_plus] and
@@ -53,8 +58,6 @@ Lemma Rabs_le_neg (x L : R) (h : Rabs x ≤ L) : -1 * L ≤ x.
 Proof. pose proof (Rle_abs (- x)) as h'. rewrite Rabs_Ropp in h'. linarith. Qed.
 
 Section Absolute.
-
-  Context `{ExcludedMiddle}.
 
   (** * 2. Over [[a, ∞)] *)
 
@@ -123,3 +126,5 @@ Section Absolute.
   Qed.
 
 End Absolute.
+
+End Classical.

@@ -30,6 +30,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Notations OrderedSquares CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities MinMax Abs.
@@ -38,6 +39,11 @@ From Quince.Analysis Require Import Rpower Continuity Derivatives Integral Integ
   TrigDerivative TrigIdentities CosZero TrigBounds Pi Tan.
 From Quince.Numbers Require Import Linarith.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. The integrand *)
 
@@ -52,8 +58,6 @@ Proof.
 Qed.
 
 Section Wallis.
-
-  Context `{ExcludedMiddle}.
 
 Lemma continuity_wallis (p q t : R) (h0 : 0 < t) (h1 : t < pi / 2)
   : continuity_pt (wallis p q) t.
@@ -267,3 +271,5 @@ Proof.
 Qed.
 
 End Wallis.
+
+End Classical.

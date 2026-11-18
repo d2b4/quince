@@ -26,6 +26,7 @@
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Ring RangeSum CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Dist MinMax Sum
@@ -33,6 +34,11 @@ From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Dist MinM
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Exp Sqrt Sequences LimitAlgebra LimitOrder Series HarmonicSeries AbsoluteSeries.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. The square root, continuous at zero *)
 
@@ -150,3 +156,5 @@ Qed.
 
 Example threshold_zero : threshold (fun _ => 0) 0 0 = 1.
 Proof. unfold threshold. rewrite threshold_sq_zero. exact sqrt_1. Qed.
+
+End Classical.

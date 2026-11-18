@@ -21,12 +21,17 @@
 
     License: MIT (this repository's LICENSE). *)
 
-From HoTT Require Import Basics Types.
+From HoTT Require Import Basics Types ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Exp Continuity Derivatives ChainRule.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Bounds near zero *)
 
@@ -100,3 +105,5 @@ Proof. exact (derivable_continuous_pt exp x _ (derivable_pt_lim_exp x)). Qed.
 Lemma derivable_pt_lim_exp_comp (f : R -> R) (x l : R)
   : derivable_pt_lim f x l -> derivable_pt_lim (fun y => exp (f y)) x (exp (f x) * l).
 Proof. intro Hf. exact (derivable_pt_lim_comp f exp x l _ Hf (derivable_pt_lim_exp (f x))). Qed.
+
+End Classical.

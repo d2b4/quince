@@ -14,6 +14,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Archimedean Dist.
@@ -21,6 +22,11 @@ From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences SquareSums GeometricIndices.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** Past [n = j], consecutive indices differ by a factor at most [γ]. *)
 Lemma index_step_le (j n : nat) (hn : (j <= n)%nat)
@@ -144,8 +150,10 @@ Proof.
     assert (Q2 : q * y ≤ q * mu)
       by exact (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ pq) (Rlt_le_incl _ _ l)).
     clear e1 e2. set (u := q * y) in *. set (v := q * mu) in *. clearbody u v.
-    rewrite ed. clear - ylow ha2 Q2 Q3 pd. linarith. }
-  unfold Rdist. rewrite ed. apply Rabs_def1; [| clear - lowb ed; rewrite ed in lowb; linarith].
+    rewrite ed. clear - lem ua ylow ha2 Q2 Q3 pd. linarith. }
+  unfold Rdist. rewrite ed. apply Rabs_def1; [| clear - lem ua lowb ed; rewrite ed in lowb; linarith].
   clear e1 e2. set (u := q * b) in *. set (v := q * mu) in *. set (w := q * d) in *.
-  clearbody u v w. clear - yup hb1 Q1 Q3 Q4 pd. linarith.
+  clearbody u v w. clear - lem ua yup hb1 Q1 Q3 Q4 pd. linarith.
 Qed.
+
+End Classical.

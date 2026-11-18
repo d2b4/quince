@@ -23,6 +23,7 @@
 
     License: MIT (this repository's LICENSE). *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations OrderedSquares CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities MinMax Abs AbsTriangle Dist.
@@ -31,9 +32,12 @@ From Quince.Analysis Require Import Continuity ExtremeValue Derivatives Exp Sqrt
   GaussianDerivative.
 Local Open Scope hierarchy_scope.
 
-Section Gaussian.
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
-  Context `{ExcludedMiddle}.
+Section Gaussian.
 
   (** * 1. [G² + B] is constant *)
 
@@ -197,3 +201,5 @@ Section Gaussian.
   Qed.
 
 End Gaussian.
+
+End Classical.

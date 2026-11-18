@@ -17,11 +17,17 @@
 
     License: MIT (this repository's LICENSE). *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations OrderedSquares CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Dist Pow Archimedean.
 From Quince.Analysis Require Import Sequences LimitAlgebra LimitOrder.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Bounds from Bernoulli's inequality *)
 
@@ -56,8 +62,10 @@ Proof.
   assert (E : a * (1 + h) = 1).
   { unfold h. refine (_ @ Rinv_l a (Rlt_neq a Ha)). cring_paths. }
   apply Un_cv_unshift_S.
-  refine (Un_cv_squeeze (fun _ => 0) _ (fun n => / h * / INR (S n)) 0 (Un_cv_const 0) _ _ _).
-  - refine (transport (fun w => Un_cv _ w) _ (CV_scal (/ h) _ 0 Un_cv_inv_INR)). cring_paths.
+  refine (Un_cv_squeeze (fun _ => 0) (fun n => pow a (S n)) (fun n => / h * / INR (S n)) 0
+            (Un_cv_const 0) _ _ _).
+  - pose proof (CV_scal (/ h) (fun n => / INR (S n)) 0 Un_cv_inv_INR) as W.
+    refine (transport (fun w => Un_cv _ w) _ W). cring_paths.
   - intro n. exact (pow_le a (S n) (Rlt_le_incl _ _ Ha)).
   - intro n. pose proof (INR_S_pos n) as Hn.
     refine (Rle_rewrite_r _ (le_div_of_mult (pow a (S n)) 1 (INR (S n) * h)
@@ -85,3 +93,5 @@ Proof.
     refine (Un_cv_ext (fun _ => 0) _ _ _ (Un_cv_const 0)). intro n.
     refine (_ @ ap (fun w => w * pow (Rabs x) n) Hzero). cring_paths.
 Qed.
+
+End Classical.

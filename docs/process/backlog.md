@@ -640,3 +640,14 @@ maintain status columns. Pitfalls met while proving are in
   use (Facts 20, 25, Theorem 34, pp. 11-13), was not read: both its
   publisher and the Saarland repository refused the download behind a bot
   check. Read it, check those numbers and pages, and cite it in the header.
+- 2026-11-18: decision for the owner on the Dedekind-cut reals (concept
+  map, "Open foundation gaps"). On the cuts, an elaboration over `R`
+  whose first unification fails goes on unfolding the cut operations
+  and can run out of memory, where the axioms failed at once; in the
+  trial of step (3), `Analysis/PowLimit` hit it twice and
+  `Analysis/GeometricInterpolation` still does. Either each such step
+  gets its unknowns given by hand, directory by directory (about 1,400
+  files), or `R0` … `Rinv` become opaque constants with paths to the
+  cuts' operations and the structure is carried along them, as `Rlt`
+  already is, so that they stop computing. The second is close to the
+  sealing the owner rejected for `R`; `R` itself would stay `Cut`.

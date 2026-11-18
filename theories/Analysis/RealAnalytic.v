@@ -36,6 +36,7 @@
 
     License: MIT (this repository's LICENSE). *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Truncations.Core.
 From Quince.Hierarchy Require Import Notations FinSets.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle Pow MinMax.
@@ -45,6 +46,11 @@ From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Series MultiIndex MultiPowerSeries MultiPower
   MultiPowerSum MultiRecentre.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Finite sums of absolute values *)
 
@@ -290,3 +296,5 @@ Proof.
   refine (tr ((fun d => mhom a d x); (s; (hs, _)))).
   intros t ht. exact (expansion_at_line f p a r e x t (hst t ht)).
 Qed.
+
+End Classical.

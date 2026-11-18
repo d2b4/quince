@@ -28,6 +28,7 @@
 
     License: MIT (this repository's LICENSE). *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle Pow Dist
@@ -37,6 +38,11 @@ From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences Series AbsoluteSeries GeometricSeries Radius
   PowerSeriesTerms PowLimit LimitAlgebra.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. A series divided by its variable *)
 
@@ -216,3 +222,5 @@ Proof.
   assert (e : a k = (a k - b k) + b k) by cring_paths.
   rewrite e, h. cring_paths.
 Qed.
+
+End Classical.

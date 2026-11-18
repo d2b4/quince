@@ -39,6 +39,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
 From Quince.Hierarchy Require Import FinSets FinNat FinOffset Notations Ring
   OrderedSquares CRingTactic.
@@ -50,6 +51,11 @@ From Quince.LinearAlgebra Require Import VectorSpace DotProduct Dimension Semide
   Eigenvalues Householder Invertible SVD SVDNorm EckartYoung.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 Section CourantFischer.
 
@@ -241,3 +247,5 @@ Section CourantFischer.
   End Minimax.
 
 End CourantFischer.
+
+End Classical.

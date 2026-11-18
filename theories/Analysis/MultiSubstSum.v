@@ -33,6 +33,7 @@
     License: MIT (this repository's LICENSE). *)
 
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations FinSets.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle Pow Sum.
@@ -43,6 +44,11 @@ From Quince.Analysis Require Import Sequences Series LimitAlgebra LimitOrder Pow
   AbsoluteSeries MultiIndex MultiPowerSeries MultiCauchyProduct MultiMajorant MultiPower
   MultiSubst MultiPowerSum MultiSumExchange.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. The inner series *)
 
@@ -243,3 +249,5 @@ Section Substitution.
   Qed.
 
 End Substitution.
+
+End Classical.
