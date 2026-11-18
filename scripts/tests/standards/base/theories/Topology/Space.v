@@ -4,4 +4,3 @@
 
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Limits.
-From Stdlib Require Import Setoid Ring.

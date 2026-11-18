@@ -28,8 +28,9 @@ AXIOM_FILES = [
 ]
 # License names a file header may declare (standards: licensing.md).
 LICENSE_ALLOWED = r"MIT|CC BY-SA 4\.0|UniMath license|BSD 2-clause|Apache-2\.0"
-# Stdlib modules that may be imported under -noinit (standards: imports-and-layers.md).
-STDLIB_ALLOWED = "Setoid|Morphisms|Ring_theory|Field_theory|Ring|Field|InitialRing"
+# No file imports from Rocq's standard library (standards:
+# imports-and-layers.md; the allow-list of ring and field modules went
+# 2026-11-18, when no file used it).
 
 # Layer rule (standards: imports-and-layers.md): every layer may import
 # HoTT, Hierarchy and its own directory; LAYER_IMPORTS lists the other
@@ -128,8 +129,9 @@ APACHE_RE = re.compile(r"^ *License: Apache-2\.0")
 NOTICE_RE = re.compile(r"docs/sources/licenses/[A-Za-z0-9._-]+")
 CHANGES_RE = re.compile(r"^ *Changes:")
 CC_RE = re.compile(r"License: CC BY-SA 4.0")
-STDLIB_RE = re.compile(r"^(" + STDLIB_ALLOWED + r")$")
-FIELDS_RE = re.compile(r"[ \t\n]+")
+STDLIB_RE = re.compile(
+    r"^\s*(From\s+(Stdlib|Coq|Corelib)\s+Require\b"
+    r"|Require\s+((Import|Export)\s+)?(Stdlib|Coq|Corelib)\.)")
 
 
 def strip_comments(text):
@@ -317,14 +319,10 @@ class Checker:
         # No pre-Quince locations in headers or imports (stale provenance).
         if any(PRE_QUINCE_RE.search(l) for l in lines):
             self.report(f"{f} names a pre-Quince location")
-        # Stdlib imports restricted to tactic-support modules.
+        # No Stdlib import, in either form.
         for line in lines:
-            if line.startswith("From Stdlib Require"):
-                mods = re.sub(r"^From Stdlib Require (Import|Export) ", "", line, count=1)
-                mods = re.sub(r"\.$", "", mods)
-                for m in FIELDS_RE.split(mods):
-                    if m and not STDLIB_RE.search(m):
-                        self.report(f"{f} imports Stdlib module {m} (not in allow-list)")
+            if STDLIB_RE.search(line):
+                self.report(f"{f} imports from Rocq's standard library: {line.strip()}")
         # Axioms only in allow-listed files.
         if any(AXIOM_RE.search(l) for l in lines) and f not in AXIOM_FILES:
             self.report(f"{f} declares an Axiom but is not in the axiom allow-list")

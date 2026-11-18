@@ -29,8 +29,10 @@ Take the highest item in this order that is not blocked:
    map lists the open ones under "Open foundation gaps". The operation
    classes, the rationals' order, finite sums and the transcendental
    stubs all landed on 2026-10-17.
-   Since 2026-11-16, by the owner's request of that day, the gap "No
-   proof through Rocq Stdlib's `Prop`" is taken here though it blocks
+   The gap "No proof through Rocq Stdlib's `Prop`", taken here by the
+   owner's request of 2026-11-16, closed on 2026-11-18. The owner's
+   gap "The Dedekind cuts as the reals", of the same day, was to be
+   taken once it closed, and is taken here likewise though it blocks
    no node; remove this sentence when it closes.
 4. **The next unfilled node of the map in its listed order**, where
    the node's prerequisites are present.

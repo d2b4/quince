@@ -1,6 +1,6 @@
-standards: theories/Numbers/Bad.v imports Stdlib module Lia (not in allow-list)
-standards: theories/Numbers/Bad.v imports Stdlib module Psatz (not in allow-list)
-standards: theories/Numbers/Bad.v imports Stdlib module From (not in allow-list)
-standards: theories/Numbers/Bad.v imports Stdlib module Stdlib (not in allow-list)
-standards: theories/Numbers/Bad.v imports Stdlib module Require (not in allow-list)
+standards: theories/Numbers/Bad.v imports from Rocq's standard library: From Stdlib Require Import Setoid Ring.
+standards: theories/Numbers/Bad.v imports from Rocq's standard library: From Stdlib Require Ring.
+standards: theories/Numbers/Bad.v imports from Rocq's standard library: From Coq Require Import Lia.
+standards: theories/Numbers/Bad.v imports from Rocq's standard library: Require Import Stdlib.Psatz.
+standards: theories/Numbers/Bad.v imports from Rocq's standard library: From Corelib Require Export Init.
 exit 1

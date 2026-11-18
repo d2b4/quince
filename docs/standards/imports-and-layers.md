@@ -7,8 +7,7 @@
    kernel directories of [kernel.md](kernel.md) only.
 2. `From Quince.<Subject> Require Import ...` lines, in dependency
    order (`Hierarchy` first, the file's own layer last).
-3. Stdlib tactic-support imports, only from the allow-list below.
-4. `Import`, `Open Scope`, `Local Set` lines. A file that uses the
+3. `Import`, `Open Scope`, `Local Set` lines. A file that uses the
    operation notations writes `Local Open Scope hierarchy_scope.` here.
 
 Always `From X Require Import Y`, never a bare `Require Import Y`: the
@@ -35,19 +34,19 @@ through another file's unneeded import breaks when that import goes.
 - After removing an import, build the whole library, not only the edited
   file. Where a file further up breaks, add the import to that file.
 
-## Stdlib allow-list
+## No Stdlib
 
 The library is compiled with `-noinit`, so Rocq's `Init` prelude is not
 loaded and Stdlib's notions of `eq`, `nat`, and `list` conflict with
-Coq-HoTT's. The only Stdlib modules a file may import are the ones the
-`ring` and `field` tactics need:
-
-```
-Setoid Morphisms Ring_theory Field_theory Ring Field InitialRing
-```
-
-The script rejects any other `From Stdlib Require`. To use another
-Stdlib module, first add it here with the reason, then to the script.
+Coq-HoTT's. No file imports from Rocq's standard library (`Stdlib`,
+`Coq` or `Corelib`), in the `From ... Require` form or the qualified
+`Require Import Stdlib.X` form. Until 2026-11-18 the files of the
+`ring` and `field` tactics over `Prop` equalities could import `Setoid
+Morphisms Ring_theory Field_theory Ring Field InitialRing`; the foundation
+gap "No proof through Rocq Stdlib's `Prop`" replaced them with
+`cring_paths` and `cfield_paths` (`Hierarchy/CRingTactic`,
+`Hierarchy/CFieldTactic`), which work on paths, and removed the list.
+The script rejects every Stdlib import.
 
 ## Layer order
 
@@ -57,34 +56,34 @@ except `StatsBook/`.
 | Layer (directory) | May import from |
 | --- | --- |
 | `Hierarchy/` | HoTT |
-| `Reals/` | HoTT, Stdlib allow-list, `Hierarchy/`, `Reals/` |
+| `Reals/` | HoTT, `Hierarchy/`, `Reals/` |
 | `Combinatorics/` | HoTT, `Hierarchy/`, `Combinatorics/` |
-| `Numbers/` | HoTT, Stdlib allow-list, `Hierarchy/`, `Combinatorics/`, `Numbers/` |
+| `Numbers/` | HoTT, `Hierarchy/`, `Combinatorics/`, `Numbers/` |
 | `OrderTheory/` | HoTT, `Hierarchy/`, `OrderTheory/` |
-| `Analysis/` | HoTT, Stdlib allow-list, `Hierarchy/`, `Combinatorics/`, `Reals/`, `Algebra/`, `LinearAlgebra/`, `Analysis/` |
+| `Analysis/` | HoTT, `Hierarchy/`, `Combinatorics/`, `Reals/`, `Algebra/`, `LinearAlgebra/`, `Analysis/` |
 | `StatsBook/` | HoTT, `Hierarchy/`, `Reals/`, `Combinatorics/`, `Analysis/`, `StatsBook/` |
 | `Categories/` | HoTT, `Hierarchy/`, `Combinatorics/`, `Categories/` |
 | `Algebra/` | HoTT, `Hierarchy/`, `Combinatorics/`, `Numbers/`, `OrderTheory/`, `Categories/`, `Algebra/` |
 | `NumberTheory/` | HoTT, `Hierarchy/`, `Combinatorics/`, `Numbers/`, `Algebra/`, `NumberTheory/` |
-| `LinearAlgebra/` | HoTT, Stdlib allow-list, `Hierarchy/`, `Combinatorics/`, `Reals/`, `Algebra/`, `LinearAlgebra/` |
+| `LinearAlgebra/` | HoTT, `Hierarchy/`, `Combinatorics/`, `Reals/`, `Algebra/`, `LinearAlgebra/` |
 | `Topology/` | HoTT, `Hierarchy/`, `Combinatorics/`, `Reals/`, `Analysis/`, `Algebra/`, `LinearAlgebra/`, `Categories/`, `Topology/` |
 | `Measure/` | HoTT, `Hierarchy/`, `Combinatorics/`, `Reals/`, `Analysis/`, `Algebra/`, `LinearAlgebra/`, `Topology/`, `Measure/` |
-| `Probability/` | HoTT, Stdlib allow-list, `Hierarchy/`, `Combinatorics/`, `Reals/`, `Analysis/`, `Topology/`, `Measure/`, `Probability/` |
-| `Statistics/` | HoTT, Stdlib allow-list, `Hierarchy/`, `Combinatorics/`, `Reals/`, `Analysis/`, `Algebra/`, `LinearAlgebra/`, `Topology/`, `Measure/`, `Probability/`, `Optimization/`, `Complex/`, `Fourier/`, `Statistics/` |
-| `Optimization/` | HoTT, Stdlib allow-list, `Hierarchy/`, `Reals/`, `Analysis/`, `Algebra/`, `LinearAlgebra/`, `Topology/`, `Measure/`, `Probability/`, `Optimization/` |
-| `MDP/` | HoTT, Stdlib allow-list, `Hierarchy/`, `Combinatorics/`, `Reals/`, `Analysis/`, `LinearAlgebra/`, `Topology/`, `Measure/`, `Probability/`, `Optimization/`, `MDP/` |
-| `Learning/` | HoTT, Stdlib allow-list, `Hierarchy/`, `Combinatorics/`, `Reals/`, `Analysis/`, `Algebra/`, `LinearAlgebra/`, `Topology/`, `Measure/`, `Probability/`, `Optimization/`, `Learning/` |
-| `Tensor/` | HoTT, Stdlib allow-list, `Hierarchy/`, `Combinatorics/`, `Reals/`, `Analysis/`, `Algebra/`, `LinearAlgebra/`, `Tensor/` |
-| `DeepLearning/` | HoTT, Stdlib allow-list, `Hierarchy/`, `Combinatorics/`, `Reals/`, `Analysis/`, `Algebra/`, `LinearAlgebra/`, `Topology/`, `Measure/`, `Probability/`, `Optimization/`, `Learning/`, `Tensor/`, `DeepLearning/` |
+| `Probability/` | HoTT, `Hierarchy/`, `Combinatorics/`, `Reals/`, `Analysis/`, `Topology/`, `Measure/`, `Probability/` |
+| `Statistics/` | HoTT, `Hierarchy/`, `Combinatorics/`, `Reals/`, `Analysis/`, `Algebra/`, `LinearAlgebra/`, `Topology/`, `Measure/`, `Probability/`, `Optimization/`, `Complex/`, `Fourier/`, `Statistics/` |
+| `Optimization/` | HoTT, `Hierarchy/`, `Reals/`, `Analysis/`, `Algebra/`, `LinearAlgebra/`, `Topology/`, `Measure/`, `Probability/`, `Optimization/` |
+| `MDP/` | HoTT, `Hierarchy/`, `Combinatorics/`, `Reals/`, `Analysis/`, `LinearAlgebra/`, `Topology/`, `Measure/`, `Probability/`, `Optimization/`, `MDP/` |
+| `Learning/` | HoTT, `Hierarchy/`, `Combinatorics/`, `Reals/`, `Analysis/`, `Algebra/`, `LinearAlgebra/`, `Topology/`, `Measure/`, `Probability/`, `Optimization/`, `Learning/` |
+| `Tensor/` | HoTT, `Hierarchy/`, `Combinatorics/`, `Reals/`, `Analysis/`, `Algebra/`, `LinearAlgebra/`, `Tensor/` |
+| `DeepLearning/` | HoTT, `Hierarchy/`, `Combinatorics/`, `Reals/`, `Analysis/`, `Algebra/`, `LinearAlgebra/`, `Topology/`, `Measure/`, `Probability/`, `Optimization/`, `Learning/`, `Tensor/`, `DeepLearning/` |
 | `TypeTheory/` | HoTT, `Hierarchy/`, `Combinatorics/`, `OrderTheory/`, `Categories/`, `TypeTheory/` |
-| `Complex/` | HoTT, Stdlib allow-list, `Hierarchy/`, `Combinatorics/`, `Reals/`, `Analysis/`, `Algebra/`, `LinearAlgebra/`, `Topology/`, `Complex/` |
-| `Functional/` | HoTT, Stdlib allow-list, `Hierarchy/`, `Combinatorics/`, `Reals/`, `Analysis/`, `Algebra/`, `LinearAlgebra/`, `Topology/`, `Measure/`, `Probability/`, `Tensor/`, `Complex/`, `Functional/` |
-| `Differential/` | HoTT, Stdlib allow-list, `Hierarchy/`, `Combinatorics/`, `Reals/`, `Analysis/`, `Algebra/`, `LinearAlgebra/`, `Categories/`, `Topology/`, `Measure/`, `Tensor/`, `Functional/`, `Differential/` |
-| `Fourier/` | HoTT, Stdlib allow-list, `Hierarchy/`, `Combinatorics/`, `Reals/`, `Analysis/`, `Algebra/`, `LinearAlgebra/`, `Topology/`, `Measure/`, `Probability/`, `Complex/`, `Functional/`, `Fourier/` |
-| `PDE/` | HoTT, Stdlib allow-list, `Hierarchy/`, `Combinatorics/`, `Reals/`, `Analysis/`, `Algebra/`, `LinearAlgebra/`, `Topology/`, `Measure/`, `Probability/`, `Complex/`, `Functional/`, `Differential/`, `Fourier/`, `PDE/` |
+| `Complex/` | HoTT, `Hierarchy/`, `Combinatorics/`, `Reals/`, `Analysis/`, `Algebra/`, `LinearAlgebra/`, `Topology/`, `Complex/` |
+| `Functional/` | HoTT, `Hierarchy/`, `Combinatorics/`, `Reals/`, `Analysis/`, `Algebra/`, `LinearAlgebra/`, `Topology/`, `Measure/`, `Probability/`, `Tensor/`, `Complex/`, `Functional/` |
+| `Differential/` | HoTT, `Hierarchy/`, `Combinatorics/`, `Reals/`, `Analysis/`, `Algebra/`, `LinearAlgebra/`, `Categories/`, `Topology/`, `Measure/`, `Tensor/`, `Functional/`, `Differential/` |
+| `Fourier/` | HoTT, `Hierarchy/`, `Combinatorics/`, `Reals/`, `Analysis/`, `Algebra/`, `LinearAlgebra/`, `Topology/`, `Measure/`, `Probability/`, `Complex/`, `Functional/`, `Fourier/` |
+| `PDE/` | HoTT, `Hierarchy/`, `Combinatorics/`, `Reals/`, `Analysis/`, `Algebra/`, `LinearAlgebra/`, `Topology/`, `Measure/`, `Probability/`, `Complex/`, `Functional/`, `Differential/`, `Fourier/`, `PDE/` |
 | `Synthetic/` | HoTT, `Hierarchy/`, `Combinatorics/`, `Numbers/`, `Algebra/`, `Categories/`, `Synthetic/` |
 | `SyntheticHomotopy/` | HoTT, `Hierarchy/`, `Combinatorics/`, `Numbers/`, `Algebra/`, `Categories/`, `SyntheticHomotopy/` |
-| `AnalyticCombinatorics/` | HoTT, Stdlib allow-list, `Hierarchy/`, `Combinatorics/`, `Numbers/`, `Algebra/`, `NumberTheory/`, `Reals/`, `Analysis/`, `LinearAlgebra/`, `Topology/`, `Measure/`, `Probability/`, `Complex/`, `Statistics/`, `AnalyticCombinatorics/` |
+| `AnalyticCombinatorics/` | HoTT, `Hierarchy/`, `Combinatorics/`, `Numbers/`, `Algebra/`, `NumberTheory/`, `Reals/`, `Analysis/`, `LinearAlgebra/`, `Topology/`, `Measure/`, `Probability/`, `Complex/`, `Statistics/`, `AnalyticCombinatorics/` |
 | `Complexity/` | HoTT, `Hierarchy/`, `Combinatorics/`, `Numbers/`, `Reals/`, `Analysis/`, `Algebra/`, `Topology/`, `Categories/`, `TypeTheory/`, `Complexity/` |
 | `Logic/` | HoTT, `Hierarchy/`, `Combinatorics/`, `OrderTheory/`, `Categories/`, `TypeTheory/`, `Logic/` |
 | `Experiments/` | anything; nothing imports `Experiments/` |

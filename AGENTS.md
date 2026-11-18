@@ -45,9 +45,9 @@ coding-agent sessions from the mathematical literature. The library is
 
 ## Rules that apply everywhere
 
-- Never import from `Stdlib` except the ring/field tactic modules listed
-  in `docs/standards/imports-and-layers.md`. The library is built with
-  `-noinit`; Stdlib's `Init` is not loaded.
+- Never import from Rocq's `Stdlib` (`docs/standards/imports-and-layers.md`).
+  The library is built with `-noinit`; Stdlib's `Init` is not loaded. For
+  ring and field identities use `cring_paths` and `cfield_paths`.
 - Never commit `Admitted` to `main` without the `TODO: stuck` marker, and
   never add an `Axiom` outside the files listed in
   `scripts/check_standards.py`.

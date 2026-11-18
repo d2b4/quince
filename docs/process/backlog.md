@@ -44,9 +44,9 @@ maintain status columns. Pitfalls met while proving are in
   ends).
 - 2026-10-22: Coq-HoTT's `WildCat/SetoidRewrite` (rewriting with
   2-cells through `Proper` instances) needs `CMorphisms` and
-  `CRelationClasses`, which are not on the Stdlib allow-list of
-  `docs/standards/imports-and-layers.md`; port it once the owner adds
-  `CMorphisms` there, or rewrite it on the kernel's own classes.
+  `CRelationClasses`, Stdlib modules, and no file may import Stdlib
+  (`docs/standards/imports-and-layers.md`, since 2026-11-18): rewrite
+  it on the kernel's own classes.
 - 2026-10-21: measure and probability universes, two traps still
   worked around (known defect S6-16, fixed 2026-10-21, left them). The
   product σ-algebra's `swap_pair` puts the source's σ-algebra a
