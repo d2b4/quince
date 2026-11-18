@@ -16,10 +16,15 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types.
+From HoTT Require Import Basics Types ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Orders OrderedRing OrderedField.
 From Quince.Reals Require Import Axioms.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Derived ring properties *)
 
@@ -112,3 +117,5 @@ Qed.
 
 Lemma Rplus_le_0_compat : forall x y : R, 0 ≤ x -> 0 ≤ y -> 0 ≤ x + y.
 Proof. exact ordered_ring_plus_nonneg. Qed.
+
+End Classical.

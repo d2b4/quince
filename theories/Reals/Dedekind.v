@@ -42,34 +42,63 @@ From Quince.Hierarchy Require Import Operations Notations Orders Monoid Ring Fie
 From Quince.Numbers Require Import Cuts CutsRing CutsField CutsModel.
 Local Open Scope hierarchy_scope.
 
-(** * 1. The type and its operations *)
+(** Every constant of this file is monomorphic, as the axioms of
+    Reals/Axioms are. A universe parameter of an operation would be
+    fixed by a section [Context] over [R] above [Set], where a lemma
+    proved with the structure asks for [Set]. *)
+Local Unset Universe Polymorphism.
+
+(** * 1. The type, the structure, and the operations *)
 
 (** One type, not one per universe instance: the instance of [Cut] at
     which every universe is [Set]. Its predicates are propositions in
     [Set], which excluded middle allows (a proposition is equivalent to
-    one of [Unit] and [Empty]), and which [cuts_model] requires, so
-    [R] lives in the universe just above
-    [Set]. *)
-Monomorphic Definition R : Type
+    one of [Unit] and [Empty]), and which [cuts_model] requires, so [R]
+    lives in the universe just above [Set]. *)
+Definition R : Type
   := Cut@{Set Set Set Set Set Set Set Set Set Set Set Set Set
           Set Set Set Set Set Set Set Set Set Set Set Set Set}.
+
+Bind Scope hierarchy_scope with R.
+
+(** The structure comes first, at one instance of each operation of the
+    cuts, and the operations are read off its type, so that they are
+    that instance: an operation elaborated apart gets universes of its
+    own, which the structure does not accept. *)
+Definition R_structure `{ExcludedMiddle} `{Univalence}
+  : @IsArchimedeanField R _ _ _ _ _ _ lt_or_eq _
+  := isarchimedeanfield_cut_lt_or_eq.
+
+(** The operation in position [n] of [IsArchimedeanField]'s
+    parameters (carrier, sum, product, zero, one, negation, inverse,
+    order, strict order). *)
+Local Ltac structure_operation n :=
+  let t := type of @R_structure in
+  lazymatch n with
+  | 1 => lazymatch t with context [@IsArchimedeanField _ ?x1] => exact x1 end
+  | 2 => lazymatch t with context [@IsArchimedeanField _ _ ?x2] => exact x2 end
+  | 3 => lazymatch t with context [@IsArchimedeanField _ _ _ ?x3] => exact x3 end
+  | 4 => lazymatch t with context [@IsArchimedeanField _ _ _ _ ?x4] => exact x4 end
+  | 5 => lazymatch t with context [@IsArchimedeanField _ _ _ _ _ ?x5] => exact x5 end
+  | 8 => lazymatch t with context [@IsArchimedeanField _ _ _ _ _ _ _ _ ?x8] => exact x8 end
+  end.
+
+Definition R0 : R := ltac:(structure_operation 3).
+Definition R1 : R := ltac:(structure_operation 4).
+Definition Rplus : R -> R -> R := ltac:(structure_operation 1).
+Definition Rmult : R -> R -> R := ltac:(structure_operation 2).
+Definition Ropp : R -> R := ltac:(structure_operation 5).
+Definition Rlt : R -> R -> Type := ltac:(structure_operation 8).
+
+(** The inverse, with [Rinv 0 = 0], decides the order: it takes
+    excluded middle. *)
+Definition Rinv `{lem : ExcludedMiddle} `{ua : Univalence} : R -> R
+  := ltac:(let t := type of (@R_structure lem ua) in
+           lazymatch t with @IsArchimedeanField _ _ _ _ _ _ ?i _ _ => exact i end).
 
 (** The cuts' own instances, among them the order [le_cut], are not
     instances at [R]. *)
 #[export] Typeclasses Opaque R.
-
-Bind Scope hierarchy_scope with R.
-
-Definition R0 : R := zero (A := Cut).
-Definition R1 : R := one (A := Cut).
-Definition Rplus : R -> R -> R := plus (A := Cut).
-Definition Rmult : R -> R -> R := mult (A := Cut).
-Definition Ropp : R -> R := neg (A := Cut).
-Definition Rlt : R -> R -> Type := lt (A := Cut).
-
-(** The inverse, with [Rinv 0 = 0], decides the order: it takes
-    excluded middle. *)
-Definition Rinv `{ExcludedMiddle} `{Univalence} : R -> R := cut_inv.
 
 #[export] Instance R_zero : Zero R := R0.
 #[export] Instance R_one : One R := R1.
@@ -91,7 +120,7 @@ Example Rle_refl_zero : (0 : R) ≤ 0 := inr idpath.
 
 #[export] Instance R_archimedean_field `{ExcludedMiddle} `{Univalence}
   : IsArchimedeanField R
-  := isarchimedeanfield_cut_lt_or_eq.
+  := R_structure.
 
 (** The substructures, as in Reals/Axioms: named once, at low priority,
     and reached by search only directly, not through a projection of

@@ -130,4 +130,11 @@ is written and when to add one.
   predicates' universes to be `Set`. Give the instance explicitly,
   `Cut@{Set ... Set}` with all 26 levels `Set`, as Reals/Dedekind does;
   `Print Cut` under `Set Printing Universes` lists the levels, but never
-  `About cuts_model` there, which prints over 1,500 (2026-11-18).
+  `About cuts_model` there, which prints over 1,500. The operations
+  then have hundreds of universe parameters each (`plus_cut` 455,
+  `cut_inv` 1,789); polymorphic, they fail under a section `Context`
+  over `R` ("Cannot enforce Set = ..." between two `R_le@{...}`), and
+  defined apart as monomorphic they fail against the structure ("cannot
+  unify mult_cut and R_mult"). Define the structure first, monomorphic,
+  and read each operation off its type with `context [...]`, as
+  Reals/Dedekind's `structure_operation` does (2026-11-18).

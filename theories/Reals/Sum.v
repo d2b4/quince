@@ -19,11 +19,16 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Spaces.Nat.Core.
+From HoTT Require Import Basics Types Spaces.Nat.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Orders Monoid Ring OrderedRing
   RangeSum.
 From Quince.Reals Require Import Axioms.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. The sum and its recursion *)
 
@@ -87,3 +92,5 @@ Definition sum_nonneg_zero_le (f : nat -> R) (n : nat)
 Definition sum_Rle (f g : nat -> R) (N : nat) (h : forall n, (n <= N)%nat -> f n ≤ g n)
   : sum_f_R0 f N ≤ sum_f_R0 g N
   := sum_range_le f g (S N) (fun i p => h i (leq_pred' p)).
+
+End Classical.

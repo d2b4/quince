@@ -18,10 +18,15 @@
 
     License: MIT (this repository's LICENSE). *)
 
-From HoTT Require Import Basics Types.
+From HoTT Require Import Basics Types ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations CRingTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. [Rabs] and its value on each sign *)
 
@@ -134,3 +139,5 @@ Proof. exact (Rabs_pos_eq (Rabs x) (Rabs_pos x)). Qed.
 (** * 4. Example *)
 
 Example Rabs_example : Rabs (- (1 : R)) = 1 := Rabs_Ropp one @ Rabs_R1.
+
+End Classical.

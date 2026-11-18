@@ -168,3 +168,13 @@ is written and when to add one.
   and then fails against the intended type ("has type ... `@inv R` ...
   while it is expected to have type ... `reals_carrier ?r`"). Annotate a
   numeral, `/ (0 : R) = 0` (2026-11-18).
+- A file's statements put in a section over `` `{ExcludedMiddle} `{Univalence} ``
+  (the Dedekind-cut reals, Reals/Dedekind): `#[export] Hint` there fails
+  with "This command does not support the export attribute in sections",
+  and an `Ltac` defined there is gone after `End`, so a later use fails
+  with "The reference ... was not found". Close the section around them.
+  A `Hint Resolve` of a lemma that takes the two hypotheses is dropped by
+  `auto` ("No applicable tactic" from the tactic using the database),
+  since its conclusion does not determine them: write
+  `Hint Extern 1 (<conclusion pattern>) => simple apply <lemma>`, as
+  Reals/Positivity does (2026-11-18).

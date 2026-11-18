@@ -13,10 +13,15 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types.
+From HoTT Require Import Basics Types ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations.
 From Quince.Reals Require Import Axioms Derived.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** Paths in [R] are decidable, by trichotomy. *)
 Definition R_decidable_paths (x y : R) : Decidable (x = y).
@@ -38,3 +43,5 @@ Lemma Rinv_l_left : forall x : R, x <> 0 -> (/ x) * x = 1.
 Proof. intros x H. exact (Rmult_comm (/ x) x @ Rinv_l x H). Qed.
 
 Example Rinv_l_left_one : (/ 1) * 1 = 1 := Rinv_l_left 1 R1_neq_R0.
+
+End Classical.

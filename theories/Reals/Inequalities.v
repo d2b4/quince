@@ -14,12 +14,17 @@
 
     License: MIT (this repository's LICENSE). *)
 
-From HoTT Require Import Basics Types.
+From HoTT Require Import Basics Types ExcludedMiddle.
 From HoTT Require Import Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations OrderedRing OrderedField OrderedSquares
   CRingTactic.
 From Quince.Reals Require Import Axioms Derived Ring Order.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * Rewriting with the order *)
 
@@ -246,3 +251,5 @@ Proof.
   exact (Rle_lt_trans _ _ _ (h _ (Rdiv_pos eps 2 he Rlt_0_2))
            (Rplus_lt_compat_l y _ _ (Rhalf_lt_self eps he))).
 Qed.
+
+End Classical.

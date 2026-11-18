@@ -27,12 +27,17 @@
 
     License: MIT (this repository's LICENSE). *)
 
-From HoTT Require Import Basics Types.
+From HoTT Require Import Basics Types ExcludedMiddle.
 From HoTT Require Import Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Monoid Ring Field OrderedRing Power
   CRingTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. The facade over [npow] *)
 
@@ -117,3 +122,5 @@ Proof.
               (Rmult_le_pos _ _ (INR_nonneg n) (Rmult_le_pos h h Hh Hh)))).
     cbn. cring_paths.
 Qed.
+
+End Classical.

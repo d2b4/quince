@@ -14,11 +14,16 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics.
+From HoTT Require Import Basics Types ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs MinMax.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. The two parts *)
 
@@ -73,3 +78,5 @@ Proof.
     rewrite (Rabs_left _ l), (pos_part_of_nonneg _ (Ropp_0_le y l')).
     cfield_paths. exact (Rlt_neq _ Rlt_0_2).
 Qed.
+
+End Classical.

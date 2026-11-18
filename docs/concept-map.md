@@ -116,11 +116,19 @@ the inverse, the structure, its parts with the same `Hint Cut` list,
 and `completeness` taking both hypotheses as instance arguments;
 `Experiments/SpecEquiv` moved onto it with a section `Context`, and
 `cring_paths`, `cfield_paths` and `linarith` work there. The layer
-table lets `Reals/` import `Numbers/`. Left: two `R`s cannot meet in
-one file, so the files on `Reals/Axioms` (about 1,400) move together,
-not one by one: `Reals/Axioms` and `Reals/Completeness` re-export
-`Reals/Dedekind`, and each file states the hypotheses where its
-theorems use the structure. Done when the audit lists no axiom
+table lets `Reals/` import `Numbers/`. Step (2), 2026-11-18:
+`Reals/Dedekind` is monomorphic, its operations read off the type of
+`R_structure` (polymorphic ones failed under a section `Context` over
+`R`), and the 13 other files of `Reals/` hold their statements in a
+`Section Classical` over `ExcludedMiddle` and `Univalence`, unused while
+`R` is the axioms; a trial with `Reals/Axioms` and `Reals/Completeness`
+reduced to `Require Export Dedekind` compiled all of them. Left: two
+`R`s cannot meet in one file, so the switch moves every file on
+`Reals/Axioms` (about 1,400) at once. Before it, each directory is made
+ready the same way and checked by the same trial: `#[export] Hint`,
+`Ltac` and `Module` stay outside the section, and a `Hint Resolve` of a
+lemma that takes the hypotheses becomes `Hint Extern ... simple apply`
+(`auto` drops it otherwise). Done when the audit lists no axiom
 of the reals and the Axioms paragraph of `docs/standards/proofs.md`
 says so.
 

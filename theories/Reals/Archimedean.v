@@ -18,11 +18,16 @@
 
     License: MIT (this repository's LICENSE). *)
 
-From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
+From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations OrderedRing
   CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Pow.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. [INR] is monotone, reflects order, and keeps products and powers *)
 
@@ -125,3 +130,5 @@ Proof.
   refine (Rle_lt_trans _ _ _ _ HN).
   exact (Rinv_le_contravar _ _ (INR_S_pos N) (INR_le (S N) (S n) (leq_succ Hn))).
 Qed.
+
+End Classical.

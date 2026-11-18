@@ -29,11 +29,16 @@
 
     License: MIT (this repository's LICENSE). *)
 
-From HoTT Require Import Basics Types Spaces.Nat.Core.
+From HoTT Require Import Basics Types Spaces.Nat.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations RangeSum OrderedRing Lattice
   LatticeOfOrder DecidablePseudoOrder CRingTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Dist.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. The lattice order of [R] *)
 
@@ -263,3 +268,5 @@ Example Rmin_example : Rmin 0 1 = 0 := Rmin_left 0 1 (Rlt_le_incl 0 1 Rlt_0_1).
 Example Rmax_Rmin_absorb : Rmax 1 (Rmin 1 0) = 1 := lo_join_absorb 1 0.
 
 Example clamp_inside : clamp 0 1 0 = 0 := clamp_id 0 1 0 (Rle_refl 0) (Rlt_le_incl 0 1 Rlt_0_1).
+
+End Classical.

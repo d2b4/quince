@@ -52,12 +52,18 @@
 
     License: MIT (this repository's LICENSE). *)
 
-From HoTT Require Import Basics Types.
+From HoTT Require Import Basics Types ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations OrderedRing OrderedField.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs MinMax Pow.
 Local Open Scope hierarchy_scope.
 
 (** * 1. Lemmas the tactic applies *)
+
+(** On the cuts of Reals/Dedekind the lemmas take excluded middle
+    and univalence; the tactics and hints stay outside the sections, which
+    would close over them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 Lemma Rplus_lt_le_0_compat (x y : R) : 0 < x -> 0 ≤ y -> 0 < x + y.
 Proof. exact (plus_pos_nonneg x y). Qed.
@@ -75,6 +81,8 @@ Proof.
   exact (Rmult_le_pos _ _ h (Rle_0_sqr b)).
 Qed.
 
+End Classical.
+
 (** * 2. The tactic *)
 
 Create HintDb positivity discriminated.
@@ -82,6 +90,7 @@ Create HintDb positivity_last discriminated.
 
 (** The goal from the context: a hypothesis, a component of a pair, or
     a hypothesis applied to arguments whose premises are hypotheses. *)
+
 Ltac positivity_hyp :=
   first
     [ assumption
@@ -91,9 +100,11 @@ Ltac positivity_hyp :=
       end ].
 
 (** The goal from one hint of the database. *)
+
 Ltac positivity_hint := solve [auto 1 with positivity nocore].
 
 (** The last resort, when [b] allows it. *)
+
 Ltac positivity_last b :=
   lazymatch b with
   | true => solve [auto 1 with positivity_last nocore]
@@ -102,6 +113,7 @@ Ltac positivity_last b :=
 
 (** [positivity_lt b] proves [0 < e] and [positivity_le b] proves
     [0 ≤ e]; [b] says whether the last resort may run. *)
+
 Ltac positivity_lt b :=
   lazymatch goal with
   | |- lt zero one => exact Rlt_0_1
@@ -181,7 +193,13 @@ Ltac positivity :=
 
 (** * 3. Hints for the functions of Reals *)
 
-#[export] Hint Resolve Rabs_pos INR_nonneg INR_S_pos : positivity.
+(** As [Hint Extern], not [Hint Resolve]: on the cuts of Reals/Dedekind
+    these lemmas take excluded middle and univalence, arguments their
+    conclusions do not determine, and [auto] drops such a [Resolve] hint;
+    [simple apply] finds them by instance search. *)
+#[export] Hint Extern 1 (le zero (Rabs _)) => simple apply Rabs_pos : positivity.
+#[export] Hint Extern 1 (le zero (INR _)) => simple apply INR_nonneg : positivity.
+#[export] Hint Extern 1 (lt zero (INR (S _))) => simple apply INR_S_pos : positivity.
 #[export] Hint Extern 1 (lt zero (pow _ _)) =>
   simple apply pow_lt; positivity : positivity.
 #[export] Hint Extern 1 (le zero (pow _ _)) =>
@@ -190,6 +208,9 @@ Ltac positivity :=
   simple apply Rmin_pos; positivity : positivity.
 
 (** * 4. Examples *)
+
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 Section Examples.
 
@@ -229,3 +250,5 @@ Section Examples.
   Proof. intros _. assert_fails (assert (0 < w) by positivity). exact tt. Qed.
 
 End Examples.
+
+End Classical.
