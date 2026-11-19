@@ -1249,6 +1249,487 @@ policies, with the reindexing lemma. Four batches; (b4) may wait.
 pp. 62, 65, 77–78, 92, 105 (text, and the rendered pp. 78, 92, 105);
 the statements typechecked at `05b6a89`.
 
+## Online learning and bandits (b1b)
+
+**Statements.** Lattimore and Szepesvári (2020), free online edition.
+`X` is `σ`-subgaussian when `E[exp(λX)] ≤ exp(λ²σ²/2)` for all `λ ∈ ℝ`
+(Definition 5.2, p. 77); Quince's `SubGaussian P f s2` is this with the
+proxy `s2 = σ²` and the integrability of every `exp(λ f)` made explicit.
+
+- F1 (Lemma 5.4 (a), p. 78). If `X` is `σ`-subgaussian, `E[X] = 0`.
+- F2 (Lemma 5.4 (a), p. 78). `V[X] ≤ σ²`.
+
+The book leaves the proof as Exercise 5.7 (p. 82), with the hint to use
+Taylor series. (b) is `SubGaussian.subgaussian_scal` and (c) is
+`Hoeffding.subgaussian_sum` (two variables as the first two terms of an
+independent sequence padded with `0`), as the row says.
+
+**Route.** No Taylor series: two pointwise inequalities and a choice of
+`λ` do it.
+
+1. Pointwise: `1 + y ≤ e^y` (`exp_ineq1_le`), `e^u - 1 ≤ u e^u`
+   (`exp_tangent` at `m = u`, `x = 0`), and
+   `2 + y² ≤ e^y + e^{-y}` (L1). For L1 at `y ≥ 0`, apply
+   `MeanValue.deriv_compare` twice: `2y ≤ e^y - e^{-y}` from
+   `2 ≤ e^y + e^{-y}` (sum of `exp_ineq1_le` at `y` and `-y`), then
+   `2 + y² ≤ e^y + e^{-y}`; for `y < 0` use evenness.
+2. The proxy is non-negative (L3): at `λ = ±1`,
+   `2 ≤ E e^f + E e^{-f} ≤ 2 e^{σ²/2}`, so `exp 0 ≤ exp (σ²/2)`.
+3. Integrability (L4): `|f| ≤ e^f + e^{-f}`
+   (`abs_le_exp_plus_exp_neg`) and `f² ≤ e^f + e^{-f}` (L1) dominate `f`
+   and `f²` by an integrable function (`integrable_dominated`).
+4. Mean (L5, L6): integrate `1 + λf ≤ e^{λf}` to get
+   `λ E f ≤ e^u - 1 ≤ u e^u` with `u = λ²σ²/2`, so for `λ > 0`,
+   `E f ≤ (λσ²/2) e^{λ²σ²/2}` (L5). If `m = E f > 0`, take
+   `λ = t/(1 + σ²)` with `t = min(1, m)`: then `λ²σ² ≤ 1`,
+   `e^{λ²σ²/2} ≤ e^{1/2} ≤ 2` (`exp_mult_1_sub_le` at `1/2`), and L5 gives
+   `m ≤ λσ² = tσ²/(1 + σ²) < t ≤ m`. The case `m < 0` is the same for
+   `-f` (`subgaussian_opp`). Decide the sign with `Rle_lt_dec`.
+5. Variance (L7, L8): integrate L1 at `λf` and use step 2's bound on both
+   tails: `2 + λ² E f² ≤ 2 e^u`, so `E f² ≤ σ² e^u` (L7). If
+   `v = E f² > σ²`, take `λ = min(1, (v - σ²)/(v(1 + σ²)))`; then
+   `u ≤ λσ²/2 < (v - σ²)/v`, and with `e^u ≤ 1/(1 - u)` this gives
+   `σ² e^u < v`. Finally `variance P f = E f² - (E f)² = E f²` by
+   `variance_formula` and F1.
+
+Tests, by hand. A Rademacher sign (`±1`, each with probability `1/2`)
+is 1-subgaussian (L-S Example 5.6 (b), pp. 78-79), has mean 0 and variance 1,
+so F2 holds with equality. L1 at `y = 1` and `y = 2`: `3 ≤ 3.086…` and
+`6 ≤ 7.524…`. Step 4 at `m = 1/2`, `σ² = 1`: `λ = 1/4`, and L5's bound
+is `0.125 e^{1/32} ≈ 0.129 < 1/2`, the contradiction. Step 5 at `v = 2`,
+`σ² = 1`: `λ = 1/4`, `σ² e^u = e^{1/32} ≈ 1.032 < 2`.
+
+**Lemmas in build order.**
+
+L1, L2. Two exponential inequalities, for `Analysis/ExpBounds.v`.
+
+```coq
+Lemma cosh_ge_quadratic (y : R) : 2 + y * y ≤ exp y + exp (- y).
+Lemma exp_sub_one_le (u : R) : exp u - 1 ≤ u * exp u.
+```
+
+L3-L8, in a new `Probability/SubGaussianMoments.v`, over
+`` `{Univalence} `{ExcludedMiddle} {X : Type} `{IsSigmaAlgebra X} (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P} ``.
+
+```coq
+Lemma subgaussian_proxy_nonneg (f : X -> R) (s2 : R) (h : SubGaussian P f s2) : 0 ≤ s2.
+
+Lemma subgaussian_integrable (f : X -> R) `{!IsMeasurableMap f} (s2 : R)
+  (h : SubGaussian P f s2)
+  : IsIntegrable (pmeasure P) f * IsIntegrable (pmeasure P) (fun x => f x * f x).
+
+Lemma subgaussian_mean_le (f : X -> R) `{!IsMeasurableMap f} (s2 : R)
+  (h : SubGaussian P f s2) (lam : R) (hl : 0 < lam)
+  : expectation P f ≤ lam * s2 / 2 * exp (lam * lam * s2 / 2).
+
+Theorem subgaussian_mean (f : X -> R) `{!IsMeasurableMap f} (s2 : R)
+  (h : SubGaussian P f s2)
+  : expectation P f = 0.
+
+Lemma subgaussian_square_le (f : X -> R) `{!IsMeasurableMap f} (s2 : R)
+  (h : SubGaussian P f s2) (lam : R) (hl : 0 < lam)
+  : expectation P (fun x => f x * f x) ≤ s2 * exp (lam * lam * s2 / 2).
+
+Theorem subgaussian_variance (f : X -> R) `{!IsMeasurableMap f} (s2 : R)
+  (h : SubGaussian P f s2)
+  : variance P f ≤ s2.
+```
+
+**Already in Quince.**
+
+- `Probability/SubGaussian.v`: `SubGaussian`, `subgaussian_opp`,
+  `subgaussian_scal` (Lemma 5.4 (b)). The file header says a
+  sub-Gaussian `f` "has mean zero", but no declaration proves it; F1 is
+  new.
+- `Probability/Hoeffding.v`: `subgaussian_sum` (Lemma 5.4 (c)).
+- `Probability/MarkovIntegral.v`: `variance`, `variance_formula`.
+- `Probability/LebesgueExpectation.v`: `expectation_plus`,
+  `expectation_scal`, `expectation_mono`, `expectation_const`,
+  `expectation_nonneg`. `Measure/Integrable.v`: `integrable_dominated`.
+- `Analysis/Exp.v`: `exp_0`, `exp_ineq1_le`, `exp_tangent`,
+  `exp_le_inv`, `abs_le_exp_plus_exp_neg`. `Analysis/ExpDerivative.v`:
+  `exp_mult_1_sub_le`, `derivable_pt_lim_exp`. `Analysis/MeanValue.v`:
+  `deriv_compare`.
+- `Learning/SignAverage.v`: `cosh_le_exp`, the upper bound
+  `(e^x + e^{-x})/2 ≤ e^{x²/2}`; L1 is the matching lower bound.
+
+The row's prerequisite (b1) is present. Not blocked.
+
+**Obstacles.**
+
+- `SubGaussian` does not ask `f` measurable; the statements take
+  `` `{!IsMeasurableMap f} `` (needed for `integrable_dominated`).
+- The conclusions need no limit: steps 4 and 5 pick an explicit `λ`, so
+  `ExcludedMiddle` enters only through `expectation`, which already asks
+  for it, and the sign split is `Rle_lt_dec`.
+- L5 and L7 divide by `λ > 0` or `λ²`; keep them as products until the
+  end (`cfield_paths` with `Rlt_neq`).
+
+**Split.** None: one session, two files.
+
+**Faults in the source.** None found. The book gives no proof to check.
+
+**Checked against.** Lattimore and Szepesvári, PDF pp. 86-88, 91 (text)
+and the rendered PDF p. 87; the statements typechecked at `f34319d0`.
+
+**Checked against.** Lattimore and Szepesvári, *Bandit Algorithms* (2020),
+authors' free online edition, pp. 77, 79, 82 (page text), p. 78 (rendered
+pages). The Quince declarations named were found by `git grep` at
+`5b0ed38c`; the statements typecheck at `f34319d0`, with their proofs
+`Admitted` unless a proof is shown, in a scratch file outside the
+repository.
+
+## Online learning and bandits (b4d)
+
+**Statements.** Lattimore and Szepesvári (2020), free online edition.
+
+- The regret `R_n = n μ* - E[Σ_{t=1}^n X_t]` ((4.1), p. 60), with
+  `μ* = max_a μ_a` attained (the standing assumption on p. 60), and
+  `Δ_a = μ* - μ_a` (p. 62).
+- `G(U) = E[Σ_{t=1}^n 1{A_t ∈ U}]` on a measurable action space
+  `(A, 𝒢)` (p. 63).
+- F1, F2 (Lemma 4.6, p. 63). "Provided that everything is well defined
+  and appropriately measurable", `R_n = E[Σ_{t=1}^n Δ_{A_t}]` (F1)
+  `= ∫_A Δ_a dG(a)` (F2).
+- What makes it well defined is Section 4.7 (p. 66): `ν` a probability
+  kernel from `(A, 𝒢)` to `(ℝ, 𝔅(ℝ))`, each `π_t` a kernel from
+  `(Ω_{t-1}, ℱ_{t-1})` to `(A, 𝒢)`, the canonical measure by
+  Ionescu-Tulcea (Theorem 3.3); Exercise 4.6 (p. 70) asks for (a) the
+  well-definedness, (b) the proof of Lemma 4.6, (c) Proposition 4.8 in
+  this setting.
+
+**Block.** The row is listed over (b4c), which is absent, and F1 as the
+canonical model gives it needs probability kernels, which Quince does
+not have (no file in `theories/`, no row in `docs/concept-map`). F2
+and F1 from the conditional mean are not blocked: the proof of Lemma 4.5
+(p. 63) uses only that the expected reward in round `t`, given `A_t`, is
+`μ_{A_t}`, and so can (b4d1) below. Report: (b4d1) can go now; (b4d2) is
+blocked on kernels and on the canonical model of (b4c) or (b4e1).
+
+**Route** (for (b4d1)).
+
+1. `G` as a measure: the countable sum (`MeasureSum.measure_sum`) of the
+   image measures `epushforward (act t) (pmeasure P)` for `t < n` and
+   `0` after; `ismeasure_sum` and `ismeasure_epushforward` give L1.
+2. L2: for measurable `g ≥ 0`, `lintegral_measure_sum` and
+   `lintegral_pushforward` give `∫ g dG = Σ_{t<n} E g(A_t)` in
+   `[0, ∞]`; with each `g ∘ A_t` integrable, read it back in `ℝ`
+   (`integral_nonneg_eq`, `integral_sum_fin`-style linearity).
+3. F1 (L3): linearity and the hypothesis `E X_t = E μ(A_t)`, which is the
+   step the book takes from the conditional expectation.
+4. F2 (L4): L2 at `g = Δ`, which is non-negative because `best` attains
+   the maximum.
+
+**Lemmas in build order** (b4d1), over
+`` `{Univalence} `{ExcludedMiddle} {Om : Type} `{IsSigmaAlgebra Om} (P : (Om -> HProp) -> R) `{!IsProbabilityMeasure P} {A : Type} `{Measurable A} `{!IsSigmaAlgebra A} (act : nat -> Om -> A) (mact : forall t, IsMeasurableMap (act t)) (n : nat) ``.
+
+L1. The measure `G` (departure: rounds are `0, …, n-1`, as in
+`StackRun`, where the book counts `1, …, n`).
+
+```coq
+Definition action_measure : (A -> HProp) -> ennreal
+  := measure_sum (fun t U => if dec (t < n)%nat then epushforward (act t) (pmeasure P) U
+                             else 0).
+Global Instance ismeasure_action_measure : IsMeasure action_measure.
+```
+
+L2. Integrals against `G`.
+
+```coq
+Lemma integral_action_measure (g : A -> R) `{!IsMeasurableMap g} (hg : forall a, 0 ≤ g a)
+  (ig : forall t, IsIntegrable (pmeasure P) (fun w => g (act t w)))
+  : integral action_measure g
+    = expectation P (fun w => sum_range (fun t => g (act t w)) n).
+```
+
+L3, L4. F1 and F2, with the context extended by
+`(rew : nat -> Om -> R) (irew : forall t, IsIntegrable (pmeasure P) (rew t)) (mu : A -> R) `{!IsMeasurableMap mu} (best : A) (hbest : forall a, mu a ≤ mu best) (imu : forall t, IsIntegrable (pmeasure P) (fun w => mu (act t w))) (hcond : forall t, expectation P (rew t) = expectation P (fun w => mu (act t w)))`.
+`hcond` is a departure: the book's hypothesis is the canonical model's
+condition (b); (b4d2) derives `hcond` from it.
+
+```coq
+Theorem regret_action_sum
+  : INR n * mu best - expectation P (fun w => sum_range (fun t => rew t w) n)
+    = expectation P (fun w => sum_range (fun t => mu best - mu (act t w)) n).
+Theorem regret_action_integral
+  : expectation P (fun w => sum_range (fun t => mu best - mu (act t w)) n)
+    = integral action_measure (fun a => mu best - mu a).
+```
+
+(b4d2), not typechecked, no kernel type to state it against: for a
+probability kernel `ν` from `(A, 𝒢)` to `ℝ` with `∫ |x| ν_a(dx)` finite
+and `a ↦ μ_a = ∫ x ν_a(dx)` measurable, and an outcome satisfying the
+book's condition (b) in Section 4.7's sense, `E[X_t] = E[μ_{A_t}]` for
+each `t ≤ n` (Exercise 4.6 (a), p. 70). With L3 this is Lemma 4.6 as
+stated.
+
+**Already in Quince.** `Measure/ChangeOfVariables.v`: `epushforward`,
+`ismeasure_epushforward`, `lintegral_pushforward`,
+`integral_pushforward`. `Measure/MeasureSum.v`: `measure_sum`,
+`ismeasure_sum`, `lintegral_measure_sum`. `Measure/Pushforward.v`:
+`pushforward`. `Learning/ExploreCommit.v`: `gap` (`mu best - mu i` on
+`Fin (S k)`). Missing: probability kernels, the canonical model for a
+measurable action space, Ionescu-Tulcea.
+
+**Obstacles.**
+
+- `μ* = sup_a μ_a` need not be attained on an uncountable `A`; the book
+  assumes it is (p. 60), and the statements take `best` with `hbest`.
+- Measurability of `a ↦ μ_a` for a kernel needs the kernel integral of a
+  measurable function to be measurable, by simple approximation
+  (`Measure/SimpleApproximation`); that is (b4d2)'s work.
+- Universes for the countable sum and the image measures:
+  `pitfalls.md`, Universes: measures and σ-algebras.
+
+**Split.**
+
+- (b4d1): L1-L4: Lemma 4.6 (p. 63) from the conditional mean, the
+  definition of `G` (p. 63). File `Learning/ActionMeasure.v`. Not
+  blocked.
+- (b4d2): probability kernels (a record over explicit carriers in
+  `Probability/`), the kernel mean, and `hcond` from the canonical
+  model's condition (b) (Section 4.7, p. 66; Exercise 4.6 (a), (b),
+  p. 70). Blocked on (b4c) or (b4e1) for the canonical model.
+
+**Faults in the source.** None found in Lemma 4.6; it is stated under
+an unspecified proviso, which the hypotheses above make precise.
+
+**Checked against.** Lattimore and Szepesvári, PDF pp. 69-75, 78-79
+(text), the rendered PDF pp. 72, 75 and 79; the (b4d1) statements typechecked
+at `f34319d0`.
+
+**Checked against.** Lattimore and Szepesvári, *Bandit Algorithms* (2020),
+authors' free online edition, pp. 48, 60, 62 (page text), pp. 63, 66, 70
+(rendered pages). The Quince declarations named were found by `git grep` at
+`5b0ed38c`; the statements typecheck at `f34319d0`, with their proofs
+`Admitted` unless a proof is shown, in a scratch file outside the
+repository.
+
+## Online learning and bandits (b4e)
+
+**Statements.** Lattimore and Szepesvári (2020), free online edition,
+section 4.6 (pp. 63-65).
+
+- Histories: `Ω_t = ([k] × ℝ)^t`, `ℱ_t = 𝔅(Ω_t)`, `A_t`, `X_t` the
+  coordinates (p. 64).
+- Definition 4.7 (p. 64): a policy is `(π_t)_{t=1}^n`, `π_t` a
+  probability kernel from `(Ω_{t-1}, ℱ_{t-1})` to `([k], 2^{[k]})`.
+- Conditions (p. 64): (a) the conditional distribution of `A_t` given
+  `A_1, X_1, …, A_{t-1}, X_{t-1}` is `π_t(· | A_1, …, X_{t-1})` almost
+  surely; (b) the conditional distribution of `X_t` given
+  `A_1, X_1, …, A_t` is `P_{A_t}` almost surely.
+- F1 (Proposition 4.8, p. 64). If two probability measures `ℙ`, `ℚ` on
+  any `(Ω, ℱ)` both satisfy (a) and (b) for random variables
+  `A_1, X_1, …, A_n, X_n` (`A_t ∈ [k]`, `X_t ∈ ℝ`), the laws of the
+  outcome under `ℙ` and `ℚ` agree (Exercise 4.2, p. 69).
+- F2 ((4.7), p. 65). For `λ` `σ`-finite with every `P_i ≪ λ` and
+  `p_i = dP_i/dλ`, the density
+  `p_{νπ}(a_1, x_1, …, a_n, x_n) = Π_{t=1}^n π(a_t | a_1, x_1, …, a_{t-1}, x_{t-1}) p_{a_t}(x_t)`
+  against `(ρ × λ)^n`, `ρ` counting measure, defines `ℙ_{νπ}`, which
+  satisfies (a) and (b) (Exercise 4.3, p. 69).
+- F3 (p. 65 and Exercise 4.4, p. 69). The random table model
+  (`X_t = X_{t,A_t}`) and the reward-stack model
+  (`X_t = X_{T_{A_t}(t), A_t}`), with `(X_{si})` independent and `X_{si}`
+  of law `P_i`, satisfy (b), so by F1 they give the outcome the canonical
+  law.
+
+**Block.** The row is listed over (b4c), which is absent. F1 does not
+use Lemma 4.5; it needs only the history space, the policies and
+conditions (a) and (b), which (b4c) is also to define. Report: (b4e1) is
+not blocked mathematically; whichever of (b4c) and (b4e1) lands first
+defines them and the other imports them. (b4e2) and (b4e3) need (b4e1).
+
+**Route** (short, for (b4e1)).
+
+1. For `[k]` finite, a kernel to `[k]` is a family `π(i | h)` of
+   measurable functions, non-negative, summing to 1 over `i`. Restate
+   (a) and (b) without regular conditional distributions, on purpose:
+   (a) `ℙ(H_{t-1} ∈ C, A_t = i) = E_ℙ[1_C(H_{t-1}) π_t(i | H_{t-1})]`;
+   (b) `ℙ(H_{t-1} ∈ C, A_t = i, X_t ∈ B) = P_i(B) ℙ(H_{t-1} ∈ C, A_t = i)`,
+   for all measurable `C`, `B`. For a finite action set these say what
+   the book's (a) and (b) say, since `σ(H_{t-1})` consists of the sets
+   `H_{t-1}^{-1}(C)`.
+2. Induction on `t`: if `H_{t-1}` has one law under `ℙ` and `ℚ`, the two
+   laws of `(H_{t-1}, (A_t, X_t))` agree on the rectangles
+   `C × ({i} × B)`, by (a), (b) and the change of variables of
+   `E[1_C(H) π(i | H)]` to the law of `H`. Any measurable `E` of
+   `[k] × ℝ` is the finite union of `{i} × E_i` with measurable sections
+   (`ProductSigma`), so the laws agree on the π-system of rectangles,
+   then everywhere by `measure_unique`.
+
+**Lemmas** (b4e1). The one-round step typechecks, over
+`` `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} {Om : Type} `{IsSigmaAlgebra Om} (P Q : (Om -> HProp) -> R) `{!IsProbabilityMeasure P} `{!IsProbabilityMeasure Q} {Hs : Type} `{Measurable Hs} `{!IsSigmaAlgebra Hs} (k : nat) (h : Om -> Hs) `{!IsMeasurableMap h} (a : Om -> Fin (S k)) (x : Om -> R) `{!IsMeasurableMap x} (pol : Fin (S k) -> Hs -> R) (mpol : forall i, IsMeasurableMap (pol i)) (nu : Fin (S k) -> (R -> HProp) -> R) (pnu : forall i, IsProbabilityMeasure (nu i)) ``,
+with `Fin (S k)` given `measurable_discrete` locally:
+
+```coq
+Definition protocol_action (M : (Om -> HProp) -> R) : Type
+  := forall (i : Fin (S k)) (C : Hs -> HProp), is_measurable C ->
+       M (fun w => Build_HProp (C (h w) * (a w = i))%type)
+       = integral (pmeasure M) (fun w => rind (preimage h C) w * pol i (h w)).
+
+Definition protocol_reward (M : (Om -> HProp) -> R) : Type
+  := forall (i : Fin (S k)) (C : Hs -> HProp) (B : R -> HProp), is_measurable C ->
+       is_measurable B ->
+       M (fun w => Build_HProp (C (h w) * (a w = i) * B (x w))%type)
+       = nu i B * M (fun w => Build_HProp (C (h w) * (a w = i))%type).
+
+Lemma protocol_law_step
+  (hP : forall C, is_measurable C -> pushforward h P C = pushforward h Q C)
+  (aP : protocol_action P) (aQ : protocol_action Q)
+  (bP : protocol_reward P) (bQ : protocol_reward Q)
+  (E : Hs * (Fin (S k) * R) -> HProp)
+  (mE : @is_measurable _ (@measurable_prod Hs (Fin (S k) * R) _
+                            (@measurable_prod (Fin (S k)) R _ _)) E)
+  : P (fun w => E (h w, (a w, x w))) = Q (fun w => E (h w, (a w, x w))).
+```
+
+Not typechecked, for want of the history type: the history space
+`hist 0 = Unit`, `hist (S t) = hist t * (Fin (S k) * R)` with its
+product σ-algebra by recursion (the "built from the left" shape of
+`Probability/BernoulliHistory`'s `hist`), the policy record, and F1 as
+the iteration of `protocol_law_step`. The policy's laws (`0 ≤ π`,
+`Σ_i π(i | h) = 1`) are not used by the step.
+
+**Already in Quince.** `Measure/ProductSigma.v`: `measurable_prod`,
+`ispisystem_rectangle`, the sections' measurability.
+`Measure/MeasureUnique.v`: `measure_unique` (under `HasTrChoice 0 nat`).
+`Measure/Pushforward.v`: `pushforward`; `Measure/ChangeOfVariables.v`:
+`integral_pushforward`. `Measure/SigmaAlgebra.v`: `measurable_discrete`.
+`Measure/IndicatorReal.v`: `rind`. For F2: `Measure/ProductMeasure.v`
+(`prod_measure`), `Measure/RadonNikodym.v` (`radon_nikodym`, under
+`HasTrChoice 0 nat`), `Measure/Tonelli.v`. For F3:
+`Probability/OptionalStopping.v` (`optional_stopping`, the book's hint
+for the stack model) and `Learning/UCBEntry.v`'s
+`gt_ind_independent`, which already proves the independence F3 needs
+for UCB's stack. Missing: the history type, policies, conditions (a)
+and (b), and an `n`-fold product of `ρ × λ`.
+
+**Obstacles.**
+
+- `HasTrChoice 0 nat` in a section `Context` is rigid; give each lemma
+  its own binder (`pitfalls.md`, Universes: measures and σ-algebras,
+  "Integrals and choice on `R`"), and expect the generated σ-algebra's
+  level issues there ("Generated σ-algebras").
+- The random table model as the book builds it, `Ω = ℝ^{nk}` with `A_t`
+  `ℱ_{t-1}`-measurable (p. 65), carries no randomness for the policy, so
+  it realises only deterministic policies. F3 therefore holds for a
+  policy that is a function of the history; a randomised `π` needs an
+  extra independent coordinate. State F3 for deterministic policies, as
+  Quince's UCB and ETC are, and say so.
+- F2's density needs every `P_i ≪ λ`; the book's choice `λ = Σ_i P_i`
+  (p. 65) always works.
+
+**Split.**
+
+- (b4e1): the history space, policies (Definition 4.7, p. 64), conditions
+  (a) and (b) in the form of route step 1, Proposition 4.8 (p. 64).
+  Files `Learning/BanditHistory.v`, `Learning/BanditLaw.v`. Shared with
+  (b4c).
+- (b4e2): (4.7) (p. 65): the `n`-fold product `(ρ × λ)^n`, the density,
+  and that `ℙ_{νπ}` satisfies (a) and (b) (Exercise 4.3, p. 69). Needs
+  (b4e1).
+- (b4e3): the random table and reward-stack models (p. 65) satisfy (a)
+  and (b) for a deterministic policy, so give the canonical law
+  (Exercise 4.4, p. 69). Needs (b4e1).
+
+**Faults in the source.**
+
+- (4.7) and the Bernoulli display above it (pp. 64-65) write
+  `π(a_t | …)` for `π_t(a_t | …)`; the policy is a sequence (Definition
+  4.7). Read on the rendered PDF pp. 73-74.
+- Exercise 4.4 asks only for condition (b); F1 needs (a) as well, and
+  (a) holds for the table model only for deterministic policies (see
+  Obstacles). Read on PDF p. 78 (text) and the rendered PDF p. 74.
+
+**Checked against.** Lattimore and Szepesvári, PDF pp. 72-75, 78-79
+(text), the rendered PDF pp. 72-75; the step typechecked at `f34319d0`.
+
+**Checked against.** Lattimore and Szepesvári, *Bandit Algorithms* (2020),
+authors' free online edition, pp. 64–65 (rendered pages), p. 69 (page text).
+The Quince declarations named were found by `git grep` at `5b0ed38c`; the
+statements typecheck at `f34319d0`, with their proofs `Admitted` unless a
+proof is shown, in a scratch file outside the repository.
+
+## Online learning and bandits (b5b)
+
+**Skip rule.** The proof of Theorem 7.2 (p. 108) is complete except at
+`n = 1`, and Quince has every piece: `UCBGapFree.ucb_regret_gap_free`
+(Theorem 7.2 for the pseudo-regret, `n ≥ 2`) and
+`UCBDecomposition.ucb_regret_decomposition` (Lemma 4.5 for UCB). A
+session composes them as `ucb_regret_bound` composes Theorem 7.1.
+
+**Statement.** F1 (Theorem 7.2, p. 108). UCB with `δ = 1/n²` on a
+1-subgaussian `k`-armed bandit has
+`R_n ≤ 8 √(n k log n) + 3 Σ_{i=1}^k Δ_i`. In Quince `K = S k` arms and
+the regret is `n μ* - E[Σ_{t<n} X_t]` on the reward-stack model.
+
+**Notes.**
+
+1. `n ≥ 2`: rewrite with `ucb_regret_decomposition` and apply
+   `ucb_regret_gap_free`; each arm's stack is independent by
+   `independent_seq_inj`. The scratch file proves this (shown below).
+2. `n = 1`: the right-hand side is `3 Σ_i Δ_i`, since `ln 1 = 0` and
+   `√0 = 0` (`ln_1`, `sqrt_0`; `INR 1` is `1 + 0` up to `change`, so
+   rewrite it to `1` before `ln_1`). The pseudo-regret is at most
+   `Σ_i Δ_i`, since `T_i(1) ≤ 1` (`ucb_counts_le`) and `Δ_i ≥ 0`. Then
+   the decomposition at `n = 1`.
+3. Test by hand at `n = 1`, two arms with means `1` and `0`: UCB plays
+   an unplayed arm (`ucb_choice`, through `fin_argmax` of `unplayed`), so
+   `R_1` is `0` or `1`, and either is at most `3 Σ_i Δ_i = 3`.
+
+**Lemmas** (proposed file `Learning/UCBGapFreeRegret.v`, context that of
+`UCBDecomposition`'s section `Bound`; `regret n` abbreviates
+`INR n * mu best - expectation P (fun x => sum_range (ucb_reward (/ (INR n * INR n)) (table k (stack_rw k Z enc) x)) n)`).
+
+```coq
+Lemma ucb_regret_gap_free_ge_two (n : nat) (hn : (1 < n)%nat)
+  : regret n
+    ≤ 8 * sqrt (INR n * INR (S k) * ln (INR n)) + 3 * sum_fin (S k) (gap mu best).
+Proof.
+  rewrite (ucb_regret_decomposition P k Z mZ hZ enc henc mu iZ hmu _ best n).
+  refine (ucb_regret_gap_free P k mu best hbest (stack_rw k Z enc) (fun i s => mZ _) _ hsg n hn).
+  intro i. exact (independent_seq_inj P Z hZ (enc i) (fun s s' e => snd (henc _ _ _ _ e))).
+Qed.
+
+Lemma ucb_gap_free_rhs_one
+  : 8 * sqrt (INR 1 * INR (S k) * ln (INR 1)) + 3 * sum_fin (S k) (gap mu best)
+    = 3 * sum_fin (S k) (gap mu best).
+
+Lemma ucb_pseudo_regret_one
+  : sum_fin (S k) (fun i => gap mu best i
+      * expectation P (fun x => INR (ucb_counts (/ (INR 1 * INR 1))
+                                       (table k (stack_rw k Z enc) x) 1 i)))
+    ≤ sum_fin (S k) (gap mu best).
+
+Theorem ucb_regret_gap_free_bound (n : nat) (hn : (0 < n)%nat)
+  : regret n
+    ≤ 8 * sqrt (INR n * INR (S k) * ln (INR n)) + 3 * sum_fin (S k) (gap mu best).
+```
+
+**Already in Quince.** `Learning/UCBGapFree.v`: `ucb_regret_gap_free`,
+`expect_counts_sum`. `Learning/UCBDecomposition.v`:
+`ucb_regret_decomposition`, `ucb_regret_bound` (the model to copy).
+`Learning/UCB.v`: `ucb_counts_le`, `ucb_counts_sum`.
+`Probability/IndependentReindex.v`: `independent_seq_inj`.
+`Analysis/Ln.v`: `ln_1`; `Analysis/Sqrt.v`: `sqrt_0`. Prerequisites
+(b4a) and (b5) are present. Not blocked.
+
+**Faults in the source.** Proof of Theorem 7.2 (p. 108, rendered PDF
+p. 117): it fixes `Δ > 0` and then takes `Δ = √(16 k log(n)/n)`, which
+is `0` at `n = 1`, where the middle term `16 k log(n)/Δ` is `0/0`. The
+theorem still holds at `n = 1`, by note 2; that is why the row names
+`n = 1`.
+
+**Checked against.** Lattimore and Szepesvári, PDF p. 117 (rendered);
+the statements typechecked at `f34319d0`, the `n ≥ 2` lemma with its
+proof.
+
+**Checked against.** Lattimore and Szepesvári, *Bandit Algorithms* (2020),
+authors' free online edition, p. 108 (rendered pages). The Quince
+declarations named were found by `git grep` at `5b0ed38c`; the statements
+typecheck at `f34319d0`, with their proofs `Admitted` unless a proof is
+shown, in a scratch file outside the repository.
+
 ## Online convex optimisation (a)
 
 **Statements.** Orabona, *Online Learning: A Modern Introduction Using
