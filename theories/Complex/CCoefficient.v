@@ -30,14 +30,10 @@ From Quince.Complex Require Import CLimit CLimitAlgebra CDerivative CDerivativeR
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The integral exists *)
 
-Lemma Cinv_npow_sub_continuous (c z0 : C) (k : nat) (n : z0 - c <> 0)
+Lemma Cinv_npow_sub_continuous `{lem : ExcludedMiddle} `{ua : Univalence}
+  (c z0 : C) (k : nat) (n : z0 - c <> 0)
   : C_continuous_at (fun z => / npow (z - c) (S k)) z0.
 Proof.
   pose proof (C_derivable_pt_lim_minus _ _ _ _ _ (C_derivable_pt_lim_id z0)
@@ -49,7 +45,7 @@ Qed.
 
 Section Coefficient.
 
-  Lemma two_pi_i_neq_0 : C_of_R (2 * pi) * Ci <> 0.
+  Lemma two_pi_i_neq_0 `{lem : ExcludedMiddle} `{ua : Univalence} : C_of_R (2 * pi) * Ci <> 0.
   Proof.
     intro e. pose proof (ap Im e) as K. cbn in K.
     pose proof pi_pos as Pp. pose proof Rlt_0_2 as P2.
@@ -58,7 +54,8 @@ Section Coefficient.
     rewrite k in Q. exact (Rlt_irrefl _ Q).
   Qed.
 
-  Theorem Ccircle_coef (f : C -> C) (c : C) (r : R) (hr : 0 < r)
+  Theorem Ccircle_coef `{lem : ExcludedMiddle} `{ua : Univalence}
+    (f : C -> C) (c : C) (r : R) (hr : 0 < r)
     (hf : forall t, 0 ≤ t -> t ≤ 2 * pi -> C_continuous_at f (Ccircle c r t)) (k : nat)
     : {a : C & has_path_integral (fun z => f z / npow (z - c) (S k)) (Ccircle c r) (Ccircle' r)
                  0 (2 * pi) (C_of_R (2 * pi) * Ci * a)}.
@@ -75,7 +72,8 @@ Section Coefficient.
 
   (** * 2. Cauchy's estimate *)
 
-  Theorem cauchy_estimate (f : C -> C) (c : C) (r M : R) (hr : 0 < r) (k : nat) (a : C)
+  Theorem cauchy_estimate `{lem : ExcludedMiddle} `{ua : Univalence}
+    (f : C -> C) (c : C) (r M : R) (hr : 0 < r) (k : nat) (a : C)
     (ha : has_path_integral (fun z => f z / npow (z - c) (S k)) (Ccircle c r) (Ccircle' r)
             0 (2 * pi) (C_of_R (2 * pi) * Ci * a))
     (hM : forall t, 0 ≤ t -> t ≤ 2 * pi -> Cmod (f (Ccircle c r t)) ≤ M)
@@ -101,7 +99,8 @@ Section Coefficient.
   Qed.
 End Coefficient.
 
-Example cauchy_estimate_zero (c : C) (r : R) (hr : 0 < r) (k : nat)
+Example cauchy_estimate_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+  (c : C) (r : R) (hr : 0 < r) (k : nat)
   (ha : has_path_integral (fun z => (fun _ => 0) z / npow (z - c) (S k)) (Ccircle c r) (Ccircle' r)
           0 (2 * pi) (C_of_R (2 * pi) * Ci * 0))
   : Cmod (0 : C) ≤ 0 / pow r k.
@@ -109,5 +108,3 @@ Proof.
   refine (cauchy_estimate (fun _ => 0) c r 0 hr k 0 ha (fun _ _ _ => _)).
   rewrite Cmod_0. exact (Rle_refl 0).
 Qed.
-
-End Classical.

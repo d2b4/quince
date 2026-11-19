@@ -28,24 +28,21 @@ From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences FunctionLimits Continuity IntervalCover.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Continuity on an interval *)
 
-Definition continuous_on (f : R -> R) (a b : R) : Type
+Definition continuous_on `{lem : ExcludedMiddle} `{ua : Univalence} (f : R -> R) (a b : R) : Type
   := forall x, a ≤ x -> x ≤ b -> continuity_pt f x.
 
-Example continuous_on_const (c a b : R) : continuous_on (fun _ => c) a b
+Example continuous_on_const `{lem : ExcludedMiddle} `{ua : Univalence}
+  (c a b : R) : continuous_on (fun _ => c) a b
   := fun x _ _ => continuity_pt_const c x.
 
 Section Extreme.
 
   (** * 2. Boundedness *)
 
-  Theorem continuity_ab_bound (f : R -> R) (a b : R) (hab : a ≤ b) (hc : continuous_on f a b)
+  Theorem continuity_ab_bound `{lem : ExcludedMiddle} `{ua : Univalence}
+    (f : R -> R) (a b : R) (hab : a ≤ b) (hc : continuous_on f a b)
     : merely {B : R & forall y, a ≤ y -> y ≤ b -> f y ≤ B}.
   Proof.
     refine (Trunc_functor (-1) (fun h => (h.1; snd h.2))
@@ -58,7 +55,8 @@ Section Extreme.
 
   (** * 3. The maximum and the minimum *)
 
-  Theorem continuity_ab_maj (f : R -> R) (a b : R) (hab : a ≤ b) (hc : continuous_on f a b)
+  Theorem continuity_ab_maj `{lem : ExcludedMiddle} `{ua : Univalence}
+    (f : R -> R) (a b : R) (hab : a ≤ b) (hc : continuous_on f a b)
     : merely {x : R & prod (prod (a ≤ x) (x ≤ b)) (forall y, a ≤ y -> y ≤ b -> f y ≤ f x)}.
   Proof.
     set (Im := fun z => Build_HProp (merely {x : R & prod (prod (a ≤ x) (x ≤ b)) (z = f x)})).
@@ -88,7 +86,8 @@ Section Extreme.
         * exact (Rlt_le_incl _ _ (snd (Rdist_lt_bounds _ _ _ (hd y hy)))).
   Qed.
 
-  Theorem continuity_ab_min (f : R -> R) (a b : R) (hab : a ≤ b) (hc : continuous_on f a b)
+  Theorem continuity_ab_min `{lem : ExcludedMiddle} `{ua : Univalence}
+    (f : R -> R) (a b : R) (hab : a ≤ b) (hc : continuous_on f a b)
     : merely {x : R & prod (prod (a ≤ x) (x ≤ b)) (forall y, a ≤ y -> y ≤ b -> f x ≤ f y)}.
   Proof.
     refine (Trunc_functor (-1) _ (continuity_ab_maj (fun x => - f x) a b hab
@@ -98,7 +97,8 @@ Section Extreme.
              (Ropp_le_contravar _ _ (h y h1 h2)))).
   Qed.
 
-  Lemma continuous_on_Rabs_bound (g : R -> R) (a b : R) (hab : a ≤ b) (hc : continuous_on g a b)
+  Lemma continuous_on_Rabs_bound `{lem : ExcludedMiddle} `{ua : Univalence}
+    (g : R -> R) (a b : R) (hab : a ≤ b) (hc : continuous_on g a b)
     : merely {B : R & forall y, a ≤ y -> y ≤ b -> Rabs (g y) ≤ B}.
   Proof.
     refine (Trunc_rec _ (continuity_ab_bound g a b hab hc)). intros [B HB].
@@ -112,5 +112,3 @@ Section Extreme.
   Qed.
 
 End Extreme.
-
-End Classical.

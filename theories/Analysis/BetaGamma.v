@@ -37,18 +37,13 @@ From Quince.Numbers Require Import Linarith.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The integrand as one exponential *)
 
-Lemma beta_integrand_exp_l (x y t : R)
+Lemma beta_integrand_exp_l `{lem : ExcludedMiddle} `{ua : Univalence} (x y t : R)
   : beta_integrand x y t = exp (x * ln t + ((y - 1) * ln (1 - t) - ln t)).
 Proof. unfold beta_integrand, Rpower. rewrite <- exp_plus. apply ap. cring_paths. Qed.
 
-Lemma beta_integrand_exp_r (x y t : R)
+Lemma beta_integrand_exp_r `{lem : ExcludedMiddle} `{ua : Univalence} (x y t : R)
   : beta_integrand y x t = exp (x * ln (1 - t) + ((y - 1) * ln t - ln (1 - t))).
 Proof. unfold beta_integrand, Rpower. rewrite <- exp_plus. apply ap. cring_paths. Qed.
 
@@ -56,7 +51,8 @@ Section BetaGamma.
 
   (** * 2. [B] is log-convex in [x] *)
 
-  Theorem beta_log_convex (x1 x2 lam y : R) (hx1 : 0 < x1) (hx2 : 0 < x2) (hy : 0 < y)
+  Theorem beta_log_convex `{lem : ExcludedMiddle} `{ua : Univalence}
+    (x1 x2 lam y : R) (hx1 : 0 < x1) (hx2 : 0 < x2) (hy : 0 < y)
     (h0 : 0 ≤ lam) (h1 : lam ≤ 1) (hz : 0 < lam * x1 + (1 - lam) * x2)
     : beta (lam * x1 + (1 - lam) * x2) y hz hy
       ≤ Rpower (beta x1 y hx1 hy) lam * Rpower (beta x2 y hx2 hy) (1 - lam).
@@ -101,13 +97,15 @@ Section BetaGamma.
   (** * 3. The ratio [B (x, y) Γ (x + y) / Γ y] *)
 
   (** Made total by [1] at [x ≤ 0], as [gamma_ext] is. *)
-  Definition beta_gamma_ratio (y : R) (hy : 0 < y) (x : R) : R
+  Definition beta_gamma_ratio `{lem : ExcludedMiddle} `{ua : Univalence}
+    (y : R) (hy : 0 < y) (x : R) : R
     := match Rle_lt_dec x 0 with
        | inl _ => 1
        | inr hx => beta x y hx hy * gamma_ext (x + y) / gamma y hy
        end.
 
-  Lemma beta_gamma_ratio_eq (y : R) (hy : 0 < y) (x : R) (hx : 0 < x)
+  Lemma beta_gamma_ratio_eq `{lem : ExcludedMiddle} `{ua : Univalence}
+    (y : R) (hy : 0 < y) (x : R) (hx : 0 < x)
     : beta_gamma_ratio y hy x = beta x y hx hy * gamma_ext (x + y) / gamma y hy.
   Proof.
     unfold beta_gamma_ratio. destruct (Rle_lt_dec x 0) as [l | h].
@@ -115,14 +113,16 @@ Section BetaGamma.
     - exact (ap (fun p => beta x y p hy * gamma_ext (x + y) / gamma y hy) (path_ishprop h hx)).
   Qed.
 
-  Example beta_gamma_ratio_zero (y : R) (hy : 0 < y) : beta_gamma_ratio y hy 0 = 1.
+  Example beta_gamma_ratio_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+    (y : R) (hy : 0 < y) : beta_gamma_ratio y hy 0 = 1.
   Proof.
     unfold beta_gamma_ratio. destruct (Rle_lt_dec 0 0) as [l | h].
     - reflexivity.
     - exact (Empty_rec (Rlt_irrefl 0 h)).
   Qed.
 
-  Lemma beta_gamma_ratio_pos (y : R) (hy : 0 < y) (x : R) (hx : 0 < x)
+  Lemma beta_gamma_ratio_pos `{lem : ExcludedMiddle} `{ua : Univalence}
+    (y : R) (hy : 0 < y) (x : R) (hx : 0 < x)
     : 0 < beta_gamma_ratio y hy x.
   Proof.
     assert (hxy : 0 < x + y) by linarith.
@@ -131,7 +131,8 @@ Section BetaGamma.
              (gamma_pos y hy)).
   Qed.
 
-  Lemma beta_gamma_ratio_succ (y : R) (hy : 0 < y) (x : R) (hx : 0 < x)
+  Lemma beta_gamma_ratio_succ `{lem : ExcludedMiddle} `{ua : Univalence}
+    (y : R) (hy : 0 < y) (x : R) (hx : 0 < x)
     : beta_gamma_ratio y hy (x + 1) = x * beta_gamma_ratio y hy x.
   Proof.
     assert (hx1 : 0 < x + 1) by linarith.
@@ -143,7 +144,8 @@ Section BetaGamma.
     cfield_paths. split; apply Rlt_neq; [linarith | exact (gamma_pos y hy)].
   Qed.
 
-  Lemma beta_gamma_ratio_one (y : R) (hy : 0 < y) : beta_gamma_ratio y hy 1 = 1.
+  Lemma beta_gamma_ratio_one `{lem : ExcludedMiddle} `{ua : Univalence}
+    (y : R) (hy : 0 < y) : beta_gamma_ratio y hy 1 = 1.
   Proof.
     rewrite (beta_gamma_ratio_eq y hy 1 Rlt_0_1), (beta_one y Rlt_0_1 hy).
     assert (e : 1 + y = y + 1) by cring_paths.
@@ -152,7 +154,8 @@ Section BetaGamma.
     cfield_paths. split; apply Rlt_neq; [exact hy | exact (gamma_pos y hy)].
   Qed.
 
-  Lemma beta_gamma_ratio_log_convex (y : R) (hy : 0 < y) (x1 x2 lam : R) (hx1 : 0 < x1)
+  Lemma beta_gamma_ratio_log_convex `{lem : ExcludedMiddle} `{ua : Univalence}
+    (y : R) (hy : 0 < y) (x1 x2 lam : R) (hx1 : 0 < x1)
     (hx2 : 0 < x2) (h0 : 0 ≤ lam) (h1 : lam ≤ 1)
     : beta_gamma_ratio y hy (lam * x1 + (1 - lam) * x2)
       ≤ Rpower (beta_gamma_ratio y hy x1) lam * Rpower (beta_gamma_ratio y hy x2) (1 - lam).
@@ -193,7 +196,8 @@ Section BetaGamma.
 
   (** * 4. The formula *)
 
-  Theorem beta_gamma (x y : R) (hx : 0 < x) (hy : 0 < y) (hxy : 0 < x + y)
+  Theorem beta_gamma `{lem : ExcludedMiddle} `{ua : Univalence}
+    (x y : R) (hx : 0 < x) (hy : 0 < y) (hxy : 0 < x + y)
     : beta x y hx hy = gamma x hx * gamma y hy / gamma (x + y) hxy.
   Proof.
     pose proof (bohr_mollerup (beta_gamma_ratio y hy) (beta_gamma_ratio_pos y hy)
@@ -206,7 +210,8 @@ Section BetaGamma.
   Qed.
 
   (** [B (1/2, 1/2) = Γ (1/2)² / Γ 1 = π]. *)
-  Corollary beta_half_half (h : 0 < / 2) : beta (/ 2) (/ 2) h h = pi.
+  Corollary beta_half_half `{lem : ExcludedMiddle} `{ua : Univalence}
+    (h : 0 < / 2) : beta (/ 2) (/ 2) h h = pi.
   Proof.
     assert (h1 : 0 < / 2 + / 2) by linarith.
     rewrite (beta_gamma _ _ h h h1), (gamma_half h).
@@ -216,5 +221,3 @@ Section BetaGamma.
   Qed.
 
 End BetaGamma.
-
-End Classical.

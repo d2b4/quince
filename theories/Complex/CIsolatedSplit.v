@@ -33,18 +33,13 @@ From Quince.Complex Require Import CLimit CDerivative CIntegral CPathIntegral CC
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section Isolated.
-
 
   (** * 1. The Laurent coefficients *)
 
   (** A map continuous on a circle has an integral there, written as [2πi b]. *)
-  Lemma Ccircle_integral_coef (F : C -> C) (c : C) (r : R)
+  Lemma Ccircle_integral_coef `{lem : ExcludedMiddle} `{ua : Univalence}
+    (F : C -> C) (c : C) (r : R)
     (hF : forall t, 0 ≤ t -> t ≤ 2 * pi -> C_continuous_at F (Ccircle c r t))
     : {b : C & has_path_integral F (Ccircle c r) (Ccircle' r) 0 (2 * pi) (C_of_R (2 * pi) * Ci * b)}.
   Proof.
@@ -57,7 +52,7 @@ Section Isolated.
   Qed.
 
   (** A derivative at every point off [p] gives a map of derivatives. *)
-  Lemma punctured_deriv (f : C -> C) (p : C) (rho : R)
+  Lemma punctured_deriv `{lem : ExcludedMiddle} `{ua : Univalence} (f : C -> C) (p : C) (rho : R)
     (hf : forall z, Cdisc p rho z -> z <> p -> {l : C & C_derivable_pt_lim f z l})
     : {f' : C -> C & holomorphic_on (Cannulus p 0 rho) f f'}.
   Proof.
@@ -76,7 +71,8 @@ Section Isolated.
 
   (** * 2. The split *)
 
-  Theorem isolated_split (f : C -> C) (p : C) (rho : R) (prho : 0 < rho)
+  Theorem isolated_split `{lem : ExcludedMiddle} `{ua : Univalence}
+    (f : C -> C) (p : C) (rho : R) (prho : 0 < rho)
     (hf : forall z, Cdisc p rho z -> z <> p -> {l : C & C_derivable_pt_lim f z l})
     : {P : C -> C & {a : C & {h : C -> C & {s : R & ((0 < s)
         * IsPrincipalPart p P a
@@ -140,7 +136,8 @@ Section Isolated.
 
   (** * 3. The residue *)
 
-  Lemma split_residue (f P h : C -> C) (p a : C) (s : R) (ps : 0 < s)
+  Lemma split_residue `{lem : ExcludedMiddle} `{ua : Univalence}
+    (f P h : C -> C) (p a : C) (s : R) (ps : 0 < s)
     (hP : IsPrincipalPart p P a)
     (hh : forall z, Cdisc p s z -> {l : C & C_derivable_pt_lim h z l})
     (he : forall z, Cdisc p s z -> z <> p -> f z = P z + h z)
@@ -158,7 +155,8 @@ Section Isolated.
     rewrite (he _ (Cdisc_circle p s t u q ts) (Ccircle_center_neq p t u t0)). cring_paths.
   Qed.
 
-  Theorem isolated_has_residue (f : C -> C) (p : C) (rho : R) (prho : 0 < rho)
+  Theorem isolated_has_residue `{lem : ExcludedMiddle} `{ua : Univalence}
+    (f : C -> C) (p : C) (rho : R) (prho : 0 < rho)
     (hf : forall z, Cdisc p rho z -> z <> p -> {l : C & C_derivable_pt_lim f z l})
     : {res : C & IsResidue f p res}.
   Proof.
@@ -168,26 +166,27 @@ Section Isolated.
 
   (** * 4. The example of [exp (1 / (z - p))] *)
 
-  Lemma ps_entire_exp : ps_entire Cexp_coef.
+  Lemma ps_entire_exp `{lem : ExcludedMiddle} `{ua : Univalence} : ps_entire Cexp_coef.
   Proof.
     intros r hr.
     pose proof (C_ps_cv_bounded Cexp_coef _ _ (Cexp_sum (C_of_R r))) as B.
     rewrite Cmod_C_of_R, (Rabs_pos_eq _ (Rlt_le_incl _ _ hr)) in B. exact B.
   Qed.
 
-  Lemma Cexp_coef_0 : Cexp_coef 0 = 1.
+  Lemma Cexp_coef_0 `{lem : ExcludedMiddle} `{ua : Univalence} : Cexp_coef 0 = 1.
   Proof.
     exact ((C_ps_center _ _ (Cexp_sum 0))^ @ Cexp_0).
   Qed.
 
-  Lemma Cexp_coef_1 : Cexp_coef 1 = 1.
+  Lemma Cexp_coef_1 `{lem : ExcludedMiddle} `{ua : Univalence} : Cexp_coef 1 = 1.
   Proof.
     pose proof (Cexp_deriv_coef 0) as e.
     rewrite C_ps_deriv_coef_0, Cexp_coef_0, C_of_R_INR_1 in e.
     refine (_ @ e). cring_paths.
   Qed.
 
-  Example isresidue_exp_inv (p : C) : IsResidue (fun z => Cexp (/ (z - p))) p 1.
+  Example isresidue_exp_inv `{lem : ExcludedMiddle} `{ua : Univalence}
+    (p : C) : IsResidue (fun z => Cexp (/ (z - p))) p 1.
   Proof.
     pose proof (ps_entire_shift _ ps_entire_exp) as hb.
     destruct (principal_series _ hb p) as [P [hP he]].
@@ -200,5 +199,3 @@ Section Isolated.
   Qed.
 
 End Isolated.
-
-End Classical.

@@ -27,30 +27,27 @@ From Quince.Analysis Require Import Exp Ln Continuity Derivatives ChainRule LnDe
 From Quince.Numbers Require Import Linarith.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The derivatives *)
 
-Definition ln_lower_gap (x : R) : R := ln (1 + x) + 4 * / (2 + x).
+Definition ln_lower_gap `{lem : ExcludedMiddle} `{ua : Univalence}
+  (x : R) : R := ln (1 + x) + 4 * / (2 + x).
 
-Definition ln_upper_gap (x : R) : R := x - x * x / 2 + x * x * x / 3 - ln (1 + x).
+Definition ln_upper_gap `{lem : ExcludedMiddle} `{ua : Univalence}
+  (x : R) : R := x - x * x / 2 + x * x * x / 3 - ln (1 + x).
 
-Example ln_lower_gap_0 : ln_lower_gap 0 = 2.
+Example ln_lower_gap_0 `{lem : ExcludedMiddle} `{ua : Univalence} : ln_lower_gap 0 = 2.
 Proof.
   unfold ln_lower_gap. rewrite Rplus_0_r, ln_1. cfield_paths.
   pose proof Rlt_0_1. repeat split; apply Rlt_neq; linarith.
 Qed.
 
-Example ln_upper_gap_0 : ln_upper_gap 0 = 0.
+Example ln_upper_gap_0 `{lem : ExcludedMiddle} `{ua : Univalence} : ln_upper_gap 0 = 0.
 Proof.
   unfold ln_upper_gap. rewrite Rplus_0_r, ln_1. assert (h3 : (0 : R) < 3) by linarith.
   cfield_paths. split; [exact (Rlt_neq _ Rlt_0_2) | exact (Rlt_neq _ h3)].
 Qed.
 
-Lemma derivable_ln_lower_gap (x : R) (hx : 0 ≤ x)
+Lemma derivable_ln_lower_gap `{lem : ExcludedMiddle} `{ua : Univalence} (x : R) (hx : 0 ≤ x)
   : derivable_pt_lim ln_lower_gap x (x * x * / ((1 + x) * ((2 + x) * (2 + x)))).
 Proof.
   assert (h1 : 0 < 1 + x) by linarith.
@@ -66,7 +63,7 @@ Proof.
   cfield_paths. split; [exact (Rlt_neq _ h1) | exact (Rlt_neq _ h2)].
 Qed.
 
-Lemma derivable_ln_upper_gap (x : R) (hx : 0 ≤ x)
+Lemma derivable_ln_upper_gap `{lem : ExcludedMiddle} `{ua : Univalence} (x : R) (hx : 0 ≤ x)
   : derivable_pt_lim ln_upper_gap x (x * x * x * / (1 + x)).
 Proof.
   assert (h1 : 0 < 1 + x) by linarith.
@@ -91,7 +88,8 @@ Qed.
 
 Section Bounds.
 
-  Theorem ln_one_plus_lower (t : R) (ht : 0 ≤ t) : 2 * t / (2 + t) ≤ ln (1 + t).
+  Theorem ln_one_plus_lower `{lem : ExcludedMiddle} `{ua : Univalence}
+    (t : R) (ht : 0 ≤ t) : 2 * t / (2 + t) ≤ ln (1 + t).
   Proof.
     assert (hn : forall x, 0 ≤ x -> 0 ≤ x * x * / ((1 + x) * ((2 + x) * (2 + x)))).
     { intros x hx. assert (h1 : 0 < 1 + x) by linarith. assert (h2 : 0 < 2 + x) by linarith.
@@ -106,7 +104,7 @@ Section Bounds.
     rewrite e. linarith.
   Qed.
 
-  Theorem ln_one_plus_upper (t : R) (ht : 0 ≤ t)
+  Theorem ln_one_plus_upper `{lem : ExcludedMiddle} `{ua : Univalence} (t : R) (ht : 0 ≤ t)
     : ln (1 + t) ≤ t - t * t / 2 + t * t * t / 3.
   Proof.
     assert (hn : forall x, 0 ≤ x -> 0 ≤ x * x * x * / (1 + x)).
@@ -120,5 +118,3 @@ Section Bounds.
   Qed.
 
 End Bounds.
-
-End Classical.

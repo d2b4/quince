@@ -29,16 +29,12 @@ From Quince.Analysis Require Import Continuity Derivatives ChainRule ExtremeValu
 From Quince.Analysis Require Import IntegralContinuous IntegralLinear Primitive FTC.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section Rules.
 
   (** * 1. Integration by parts *)
 
-  Theorem RiemannInt_by_parts (u u' v v' : R -> R) (a b : R)
+  Theorem RiemannInt_by_parts `{lem : ExcludedMiddle} `{ua : Univalence}
+    (u u' v v' : R -> R) (a b : R)
     (hu : forall x, a ≤ x -> x ≤ b -> derivable_pt_lim u x (u' x))
     (hv : forall x, a ≤ x -> x ≤ b -> derivable_pt_lim v x (v' x))
     (p1 : Riemann_integrable (fun x => u x * v' x) a b)
@@ -55,7 +51,8 @@ Section Rules.
   Qed.
 
   (** With continuous derivatives on [[a, b]]. *)
-  Corollary RiemannInt_by_parts_continuous (u u' v v' : R -> R) (a b : R) (hab : a ≤ b)
+  Corollary RiemannInt_by_parts_continuous `{lem : ExcludedMiddle} `{ua : Univalence}
+    (u u' v v' : R -> R) (a b : R) (hab : a ≤ b)
     (hu : forall x, a ≤ x -> x ≤ b -> derivable_pt_lim u x (u' x))
     (hv : forall x, a ≤ x -> x ≤ b -> derivable_pt_lim v x (v' x))
     (cu : continuous_on u' a b) (cv : continuous_on v' a b)
@@ -75,7 +72,8 @@ Section Rules.
 
   (** * 2. Integration by substitution *)
 
-  Theorem RiemannInt_substitution (f : R -> R) (hc : forall x, continuity_pt f x)
+  Theorem RiemannInt_substitution `{lem : ExcludedMiddle} `{ua : Univalence}
+    (f : R -> R) (hc : forall x, continuity_pt f x)
     (phi phi' : R -> R) (a b : R)
     (hphi : forall t, a ≤ t -> t ≤ b -> derivable_pt_lim phi t (phi' t))
     (p : Riemann_integrable (fun t => f (phi t) * phi' t) a b)
@@ -90,7 +88,8 @@ Section Rules.
 
   (** When [phi a ≤ phi b] the right side is the integral over
       [[phi a, phi b]]. *)
-  Corollary RiemannInt_substitution_le (f : R -> R) (hc : forall x, continuity_pt f x)
+  Corollary RiemannInt_substitution_le `{lem : ExcludedMiddle} `{ua : Univalence}
+    (f : R -> R) (hc : forall x, continuity_pt f x)
     (phi phi' : R -> R) (a b : R)
     (hphi : forall t, a ≤ t -> t ≤ b -> derivable_pt_lim phi t (phi' t))
     (p : Riemann_integrable (fun t => f (phi t) * phi' t) a b)
@@ -105,7 +104,7 @@ Section Rules.
 
   (** By parts with [u = v = id]: the integral of [x] over [[0, 1]]
       is [1] minus itself. *)
-  Example RiemannInt_id_by_parts
+  Example RiemannInt_id_by_parts `{lem : ExcludedMiddle} `{ua : Univalence}
     (p1 : Riemann_integrable (fun x => x * 1) 0 1)
     (p2 : Riemann_integrable (fun x => 1 * x) 0 1)
     : RiemannInt (fun x => x * 1) 0 1 p1 = 1 * 1 - 0 * 0 - RiemannInt (fun x => 1 * x) 0 1 p2
@@ -113,12 +112,11 @@ Section Rules.
          (fun x _ _ => derivable_pt_lim_id x) (fun x _ _ => derivable_pt_lim_id x) p1 p2.
 
   (** Substitution along the identity is the primitive. *)
-  Example RiemannInt_substitution_id (f : R -> R) (hc : forall x, continuity_pt f x)
+  Example RiemannInt_substitution_id `{lem : ExcludedMiddle} `{ua : Univalence}
+    (f : R -> R) (hc : forall x, continuity_pt f x)
     (a b : R) (p : Riemann_integrable (fun t => f t * 1) a b)
     : RiemannInt (fun t => f t * 1) a b p = primitive f hc a b
     := RiemannInt_substitution f hc (fun t => t) (fun _ => 1) a b
          (fun t _ _ => derivable_pt_lim_id t) p.
 
 End Rules.
-
-End Classical.

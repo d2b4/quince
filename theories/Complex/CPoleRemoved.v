@@ -19,38 +19,36 @@ From Quince.Complex Require Import CDerivative CIntegral CPathIntegral CCircle C
   CPrincipalPart CResidue.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section Removed.
-
 
   (** [f] with the principal part at [p] taken away, and the value at [p] from
       the holomorphic rest. *)
-  Definition pole_removed (f P h : C -> C) (p z : C) : C
+  Definition pole_removed `{lem : ExcludedMiddle} `{ua : Univalence} (f P h : C -> C) (p z : C) : C
     := match C_decpaths z p with
        | inl _ => h p
        | inr _ => f z - P z
        end.
 
-  Example pole_removed_at (f P h : C -> C) (p : C) : pole_removed f P h p p = h p.
+  Example pole_removed_at `{lem : ExcludedMiddle} `{ua : Univalence}
+    (f P h : C -> C) (p : C) : pole_removed f P h p p = h p.
   Proof.
     unfold pole_removed. destruct (C_decpaths p p) as [_ | n]; [reflexivity | destruct (n idpath)].
   Qed.
 
-  Lemma pole_removed_off (f P h : C -> C) (p z : C) (n : z <> p)
+  Lemma pole_removed_off `{lem : ExcludedMiddle} `{ua : Univalence}
+    (f P h : C -> C) (p z : C) (n : z <> p)
     : pole_removed f P h p z = f z - P z.
   Proof.
     unfold pole_removed. destruct (C_decpaths z p) as [q | _]; [destruct (n q) | reflexivity].
   Qed.
 
-  Lemma Cdist_pos (z p : C) (n : z <> p) : 0 < Cmod (z - p).
+  Lemma Cdist_pos `{lem : ExcludedMiddle} `{ua : Univalence}
+    (z p : C) (n : z <> p) : 0 < Cmod (z - p).
   Proof. exact (Cmod_pos _ (C_sub_neq z p n)). Qed.
 
   (** A point within [|z - p|] of [z] is not [p]. *)
-  Lemma Cball_neq (z p u : C) (hu : Cmod (u - z) < Cmod (z - p)) : u <> p.
+  Lemma Cball_neq `{lem : ExcludedMiddle} `{ua : Univalence}
+    (z p u : C) (hu : Cmod (u - z) < Cmod (z - p)) : u <> p.
   Proof.
     intro e. rewrite e in hu.
     assert (e1 : p - z = - (z - p)) by cring_paths.
@@ -58,7 +56,8 @@ Section Removed.
   Qed.
 
   (** The map with [p] removed has a derivative at [p]. *)
-  Lemma pole_removed_at_deriv (f P h : C -> C) (p : C) (rho : R) (prho : 0 < rho)
+  Lemma pole_removed_at_deriv `{lem : ExcludedMiddle} `{ua : Univalence}
+    (f P h : C -> C) (p : C) (rho : R) (prho : 0 < rho)
     (hh : forall z, Cdisc p rho z -> {l : C & C_derivable_pt_lim h z l})
     (he : forall z, Cdisc p rho z -> z <> p -> f z = P z + h z)
     : {l : C & C_derivable_pt_lim (pole_removed f P h p) p l}.
@@ -71,7 +70,8 @@ Section Removed.
   Qed.
 
   (** Off [p], it has a derivative where [f] has. *)
-  Lemma pole_removed_off_deriv (f P h : C -> C) (p a z l : C) (hP : IsPrincipalPart p P a)
+  Lemma pole_removed_off_deriv `{lem : ExcludedMiddle} `{ua : Univalence}
+    (f P h : C -> C) (p a z l : C) (hP : IsPrincipalPart p P a)
     (n : z <> p) (hf : C_derivable_pt_lim f z l)
     : {m : C & C_derivable_pt_lim (pole_removed f P h p) z m}.
   Proof.
@@ -82,7 +82,8 @@ Section Removed.
   Qed.
 
   (** Another residue is unchanged. *)
-  Lemma pole_removed_residue (f P h : C -> C) (p q a res : C) (hP : IsPrincipalPart p P a)
+  Lemma pole_removed_residue `{lem : ExcludedMiddle} `{ua : Univalence}
+    (f P h : C -> C) (p q a res : C) (hP : IsPrincipalPart p P a)
     (n : q <> p) (hres : IsResidue f q res)
     : IsResidue (pole_removed f P h p) q res.
   Proof.
@@ -111,5 +112,3 @@ Section Removed.
   (** Another pole stays a pole. *)
 
 End Removed.
-
-End Classical.

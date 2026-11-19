@@ -25,39 +25,37 @@ From Quince.Analysis Require Import Series Radius TaylorPoly ExpSeries PowerSeri
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The derived coefficients *)
 
-Lemma exp_coef_deriv (k : nat) : INR (S k) * exp_coef (S k) = exp_coef k.
+Lemma exp_coef_deriv `{lem : ExcludedMiddle} `{ua : Univalence}
+  (k : nat) : INR (S k) * exp_coef (S k) = exp_coef k.
 Proof.
   unfold exp_coef. rewrite Rfact_S.
   pose proof (Rfact_pos k) as p. pose proof (INR_S_pos k) as q.
   cfield_paths; repeat split; apply Rlt_neq; assumption.
 Qed.
 
-Lemma cos_ps_deriv (k : nat) : ps_deriv cos_coef k = - sin_coef k.
+Lemma cos_ps_deriv `{lem : ExcludedMiddle} `{ua : Univalence}
+  (k : nat) : ps_deriv cos_coef k = - sin_coef k.
 Proof.
   unfold ps_deriv, cos_coef, sin_coef. rewrite cos_sign_S, <- (exp_coef_deriv k). cring_paths.
 Qed.
 
-Lemma sin_ps_deriv (k : nat) : ps_deriv sin_coef k = cos_coef k.
+Lemma sin_ps_deriv `{lem : ExcludedMiddle} `{ua : Univalence}
+  (k : nat) : ps_deriv sin_coef k = cos_coef k.
 Proof.
   unfold ps_deriv, sin_coef, cos_coef. rewrite sin_sign_S, <- (exp_coef_deriv k). cring_paths.
 Qed.
 
 (** * 2. Continuity *)
 
-Theorem continuity_pt_cos (x : R) : continuity_pt cos x.
+Theorem continuity_pt_cos `{lem : ExcludedMiddle} `{ua : Univalence} (x : R) : continuity_pt cos x.
 Proof.
   exact (ps_continuity cos_coef _ (cos_bounded _ (fst (exp_radius x))) cos (fun y _ => cos_sum y)
            x (snd (exp_radius x))).
 Qed.
 
-Theorem continuity_pt_sin (x : R) : continuity_pt sin x.
+Theorem continuity_pt_sin `{lem : ExcludedMiddle} `{ua : Univalence} (x : R) : continuity_pt sin x.
 Proof.
   exact (ps_continuity sin_coef _ (sin_bounded _ (fst (exp_radius x))) sin (fun y _ => sin_sum y)
            x (snd (exp_radius x))).
@@ -67,7 +65,8 @@ Qed.
 
 Section Derivatives.
 
-  Theorem derivable_pt_lim_sin (x : R) : derivable_pt_lim sin x (cos x).
+  Theorem derivable_pt_lim_sin `{lem : ExcludedMiddle} `{ua : Univalence}
+    (x : R) : derivable_pt_lim sin x (cos x).
   Proof.
     refine (ps_derivative sin_coef _ (sin_bounded _ (fst (exp_radius x))) sin
               (fun y _ => sin_sum y) cos _ x (snd (exp_radius x))).
@@ -75,7 +74,8 @@ Section Derivatives.
     intro k. exact (ap (fun c => c * _) (sin_ps_deriv k)^).
   Qed.
 
-  Theorem derivable_pt_lim_cos (x : R) : derivable_pt_lim cos x (- sin x).
+  Theorem derivable_pt_lim_cos `{lem : ExcludedMiddle} `{ua : Univalence}
+    (x : R) : derivable_pt_lim cos x (- sin x).
   Proof.
     refine (ps_derivative cos_coef _ (cos_bounded _ (fst (exp_radius x))) cos
               (fun y _ => cos_sum y) (fun y => - sin y) _ x (snd (exp_radius x))).
@@ -84,5 +84,3 @@ Section Derivatives.
   Qed.
 
 End Derivatives.
-
-End Classical.

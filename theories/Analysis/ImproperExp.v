@@ -24,23 +24,20 @@ From Quince.Analysis Require Import Exp ExpDerivative Continuity Derivatives Ext
 From Quince.Analysis Require Import Integral IntegralContinuous FTC Improper.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The derivative and the integral over [[0, b]] *)
 
-Definition exp_decay (lam : R) (x : R) : R := exp (- (lam * x)).
+Definition exp_decay `{lem : ExcludedMiddle} `{ua : Univalence}
+  (lam : R) (x : R) : R := exp (- (lam * x)).
 
-Lemma derivable_pt_lim_exp_decay (lam x : R)
+Lemma derivable_pt_lim_exp_decay `{lem : ExcludedMiddle} `{ua : Univalence} (lam x : R)
   : derivable_pt_lim (exp_decay lam) x (exp_decay lam x * - (lam * 1)).
 Proof.
   exact (derivable_pt_lim_exp_comp _ x _ (derivable_pt_lim_opp _ x _
            (derivable_pt_lim_scal lam _ x 1 (derivable_pt_lim_id x)))).
 Qed.
 
-Lemma derivable_pt_lim_exp_decay_primitive (lam x : R) (hl : 0 < lam)
+Lemma derivable_pt_lim_exp_decay_primitive `{lem : ExcludedMiddle} `{ua : Univalence}
+  (lam x : R) (hl : 0 < lam)
   : derivable_pt_lim (fun y => - / lam * exp_decay lam y) x (exp_decay lam x).
 Proof.
   refine (transport (derivable_pt_lim _ x) _
@@ -48,18 +45,20 @@ Proof.
   cfield_lra.
 Qed.
 
-Example exp_decay_0 (lam : R) : exp_decay lam 0 = 1.
+Example exp_decay_0 `{lem : ExcludedMiddle} `{ua : Univalence} (lam : R) : exp_decay lam 0 = 1.
 Proof. unfold exp_decay. refine (ap exp _ @ exp_0). cring_paths. Qed.
 
 Section ExpDecay.
 
-  Lemma exp_decay_integrable (lam a b : R) (ab : a ≤ b) : Riemann_integrable (exp_decay lam) a b.
+  Lemma exp_decay_integrable `{lem : ExcludedMiddle} `{ua : Univalence}
+    (lam a b : R) (ab : a ≤ b) : Riemann_integrable (exp_decay lam) a b.
   Proof.
     exact (continuity_implies_RiemannInt _ a b ab
              (fun x _ _ => derivable_continuous_pt _ x _ (derivable_pt_lim_exp_decay lam x))).
   Qed.
 
-  Lemma RiemannInt_exp_decay (lam b : R) (hl : 0 < lam) (pr : Riemann_integrable (exp_decay lam) 0 b)
+  Lemma RiemannInt_exp_decay `{lem : ExcludedMiddle} `{ua : Univalence}
+    (lam b : R) (hl : 0 < lam) (pr : Riemann_integrable (exp_decay lam) 0 b)
     : RiemannInt (exp_decay lam) 0 b pr = / lam * (1 - exp_decay lam b).
   Proof.
     rewrite (FTC_Riemann _ _ 0 b pr (fun x _ _ => derivable_pt_lim_exp_decay_primitive lam x hl)).
@@ -68,7 +67,8 @@ Section ExpDecay.
 
   (** * 2. The tail *)
 
-  Lemma exp_decay_small (lam d b : R) (hl : 0 < lam) (hd : 0 < d)
+  Lemma exp_decay_small `{lem : ExcludedMiddle} `{ua : Univalence}
+    (lam d b : R) (hl : 0 < lam) (hd : 0 < d)
     : / d / lam ≤ b -> exp_decay lam b < d.
   Proof.
     intro hb. pose proof Rlt_0_1 as h01.
@@ -85,7 +85,7 @@ Section ExpDecay.
 
   (** * 3. The improper integral *)
 
-  Theorem improper_exp_decay (lam : R) (hl : 0 < lam)
+  Theorem improper_exp_decay `{lem : ExcludedMiddle} `{ua : Univalence} (lam : R) (hl : 0 < lam)
     : is_improper_from (exp_decay lam) 0 (/ lam).
   Proof.
     refine (exp_decay_integrable lam 0, fun eps he => _).
@@ -105,5 +105,3 @@ Section ExpDecay.
   Qed.
 
 End ExpDecay.
-
-End Classical.

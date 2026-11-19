@@ -29,18 +29,14 @@ From Quince.Complex Require Import CLimit CIntegral CPath.
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The integral along a path *)
 
 (** The one integral [∫ₐᵇ f (g t) g' t dt], which need not exist. *)
-Definition has_path_integral (f : C -> C) (g g' : R -> C) (a b : R) (I : C) : Type
+Definition has_path_integral `{lem : ExcludedMiddle} `{ua : Univalence}
+  (f : C -> C) (g g' : R -> C) (a b : R) (I : C) : Type
   := C_has_integral (fun t => f (g t) * g' t) a b I.
 
-Example has_path_integral_one
+Example has_path_integral_one `{lem : ExcludedMiddle} `{ua : Univalence}
   : has_path_integral (fun _ => 1) C_of_R (fun _ => 1) 0 1 1.
 Proof.
   pose proof (C_has_integral_const 1 0 1 (Rlt_le_incl _ _ Rlt_0_1)) as H.
@@ -49,7 +45,8 @@ Proof.
   refine (C_has_integral_ext _ _ 0 1 1 (fun t => _) H). cring_paths.
 Qed.
 
-Lemma path_integral_linear (f k : C -> C) (c : C) (g g' : R -> C) (a b : R) (I J : C)
+Lemma path_integral_linear `{lem : ExcludedMiddle} `{ua : Univalence}
+  (f k : C -> C) (c : C) (g g' : R -> C) (a b : R) (I J : C)
   (hf : has_path_integral f g g' a b I) (hk : has_path_integral k g g' a b J)
   : has_path_integral (fun z => f z + c * k z) g g' a b (I + c * J).
 Proof.
@@ -57,7 +54,8 @@ Proof.
   cring_paths.
 Qed.
 
-Lemma path_integral_concat (f : C -> C) (g g' : R -> C) (a c b : R) (I J : C)
+Lemma path_integral_concat `{lem : ExcludedMiddle} `{ua : Univalence}
+  (f : C -> C) (g g' : R -> C) (a c b : R) (I J : C)
   (h1 : has_path_integral f g g' a c I) (h2 : has_path_integral f g g' c b J)
   : has_path_integral f g g' a b (I + J).
 Proof. exact (C_has_integral_Chasles _ a c b I J h1 h2). Qed.
@@ -68,7 +66,8 @@ Section Exists.
 
   (** On a C¹ path the integrand is continuous, since [f] is at each point of
       the path. *)
-  Lemma path_integrand_continuous (f : C -> C) (g g' : R -> C) (a b : R) (hg : IsC1On g g' a b)
+  Lemma path_integrand_continuous `{lem : ExcludedMiddle} `{ua : Univalence}
+    (f : C -> C) (g g' : R -> C) (a b : R) (hg : IsC1On g g' a b)
     (hf : forall t, a ≤ t -> t ≤ b -> C_continuous_at f (g t))
     : C_continuous_on (fun t => f (g t) * g' t) a b.
   Proof.
@@ -82,7 +81,8 @@ Section Exists.
                (continuity_pt_mult _ _ t fi (cr t t1 t2))).
   Qed.
 
-  Lemma path_comp_continuous (f : C -> C) (g g' : R -> C) (a b : R) (hg : IsC1On g g' a b)
+  Lemma path_comp_continuous `{lem : ExcludedMiddle} `{ua : Univalence}
+    (f : C -> C) (g g' : R -> C) (a b : R) (hg : IsC1On g g' a b)
     (hf : forall t, a ≤ t -> t ≤ b -> C_continuous_at f (g t))
     : C_continuous_on (fun t => f (g t)) a b.
   Proof.
@@ -95,7 +95,8 @@ Section Exists.
 
   (** A piece's integrand is its C¹ extension's off the ends. Integrability
       is a [forall] of truncations, so it leaves the truncated extension. *)
-  Lemma piece_integrable (f : C -> C) (g g' : R -> C) (a b : R) (hg : IsC1Piece g g' a b)
+  Lemma piece_integrable `{lem : ExcludedMiddle} `{ua : Univalence}
+    (f : C -> C) (g g' : R -> C) (a b : R) (hg : IsC1Piece g g' a b)
     (hf : forall t, a ≤ t -> t ≤ b -> C_continuous_at f (g t))
     : C_integrable (fun t => f (g t) * g' t) a b.
   Proof.
@@ -116,7 +117,8 @@ Section Exists.
     - exact (snd (ext h h' c1 e e') eps heps).
   Qed.
 
-  Lemma path_integrable (f : C -> C) (g g' : R -> C) (ts : list R)
+  Lemma path_integrable `{lem : ExcludedMiddle} `{ua : Univalence}
+    (f : C -> C) (g g' : R -> C) (ts : list R)
     : forall a b, IsPiecewiseC1 g g' a ts b
       -> (forall t, a ≤ t -> t ≤ b -> C_continuous_at f (g t))
       -> C_integrable (fun t => f (g t) * g' t) a b.
@@ -132,7 +134,8 @@ Section Exists.
              Riemann_integrable_concat _ a c b (snd P) (snd Q)).
   Qed.
 
-  Lemma path_integral_exists (f : C -> C) (g g' : R -> C) (a b : R) (ts : list R)
+  Lemma path_integral_exists `{lem : ExcludedMiddle} `{ua : Univalence}
+    (f : C -> C) (g g' : R -> C) (a b : R) (ts : list R)
     (hg : IsPiecewiseC1 g g' a ts b) (hf : forall t, a ≤ t -> t ≤ b -> C_continuous_at f (g t))
     : {I : C & has_path_integral f g g' a b I}.
   Proof.
@@ -140,5 +143,3 @@ Section Exists.
     exact (C_RiemannInt _ a b pr; (pr; idpath)).
   Qed.
 End Exists.
-
-End Classical.

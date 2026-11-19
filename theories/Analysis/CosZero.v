@@ -26,16 +26,11 @@ From Quince.Analysis Require Import Continuity Derivatives ExtremeValue MeanValu
   IntermediateValue MonotoneInverse TrigSeries TrigDerivative TrigIdentities.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section CosZero.
 
   (** * 1. Polynomial bounds *)
 
-  Lemma cos_le_1 (x : R) : cos x ≤ 1.
+  Lemma cos_le_1 `{lem : ExcludedMiddle} `{ua : Univalence} (x : R) : cos x ≤ 1.
   Proof.
     pose proof (sin2_cos2 x) as e. pose proof (square_nonneg (sin x)).
     refine (le_of_square_le _ _ (Rlt_le_incl _ _ Rlt_0_1) _).
@@ -44,14 +39,16 @@ Section CosZero.
     rewrite e1, e2. linarith.
   Qed.
 
-  Lemma derivable_pt_lim_sqr (x : R) : derivable_pt_lim (fun t => t * t) x (2 * x).
+  Lemma derivable_pt_lim_sqr `{lem : ExcludedMiddle} `{ua : Univalence}
+    (x : R) : derivable_pt_lim (fun t => t * t) x (2 * x).
   Proof.
     refine (derivable_pt_lim_value _ _ _ _ _
               (derivable_pt_lim_mult _ _ x _ _ (derivable_pt_lim_id x) (derivable_pt_lim_id x))).
     cring_paths.
   Qed.
 
-  Lemma derivable_pt_lim_cos_lower (x : R) : derivable_pt_lim (fun t => 1 - t * t / 2) x (- x).
+  Lemma derivable_pt_lim_cos_lower `{lem : ExcludedMiddle} `{ua : Univalence}
+    (x : R) : derivable_pt_lim (fun t => 1 - t * t / 2) x (- x).
   Proof.
     refine (derivable_pt_lim_value _ _ _ _ _
               (derivable_pt_lim_minus (fun _ => 1) (fun t => t * t / 2) x _ _
@@ -61,7 +58,7 @@ Section CosZero.
     cfield_paths. exact (Rlt_neq _ Rlt_0_2).
   Qed.
 
-  Lemma derivable_pt_lim_sin_lower (x : R)
+  Lemma derivable_pt_lim_sin_lower `{lem : ExcludedMiddle} `{ua : Univalence} (x : R)
     : derivable_pt_lim (fun t => t - t * t * t / (2 * 3)) x (1 - x * x / 2).
   Proof.
     refine (derivable_pt_lim_value _ _ _ _ _
@@ -75,7 +72,7 @@ Section CosZero.
     cfield_paths. exact (Rlt_neq _ Rlt_0_2, Rlt_neq _ p3).
   Qed.
 
-  Lemma derivable_pt_lim_cos_upper (x : R)
+  Lemma derivable_pt_lim_cos_upper `{lem : ExcludedMiddle} `{ua : Univalence} (x : R)
     : derivable_pt_lim (fun t => 1 - t * t / 2 + t * t * t * t / (2 * 3 * 4)) x
         (- x + x * x * x / (2 * 3)).
   Proof.
@@ -91,7 +88,7 @@ Section CosZero.
     cfield_paths. pose proof Rlt_0_1. repeat split; apply Rlt_neq; linarith.
   Qed.
 
-  Lemma sin_le_id (x : R) : 0 ≤ x -> sin x ≤ x.
+  Lemma sin_le_id `{lem : ExcludedMiddle} `{ua : Univalence} (x : R) : 0 ≤ x -> sin x ≤ x.
   Proof.
     intro hx.
     refine (deriv_compare sin cos (fun t => t) (fun _ => 1) derivable_pt_lim_sin
@@ -99,7 +96,8 @@ Section CosZero.
     rewrite sin_0. exact (Rle_refl 0).
   Qed.
 
-  Lemma cos_ge_quadratic (x : R) : 0 ≤ x -> 1 - x * x / 2 ≤ cos x.
+  Lemma cos_ge_quadratic `{lem : ExcludedMiddle} `{ua : Univalence}
+    (x : R) : 0 ≤ x -> 1 - x * x / 2 ≤ cos x.
   Proof.
     intro hx.
     refine (deriv_compare _ _ cos (fun t => - sin t) derivable_pt_lim_cos_lower
@@ -108,7 +106,8 @@ Section CosZero.
     - pose proof (sin_le_id t (Rlt_le_incl _ _ p)). linarith.
   Qed.
 
-  Lemma sin_ge_cubic (x : R) : 0 ≤ x -> x - x * x * x / (2 * 3) ≤ sin x.
+  Lemma sin_ge_cubic `{lem : ExcludedMiddle} `{ua : Univalence}
+    (x : R) : 0 ≤ x -> x - x * x * x / (2 * 3) ≤ sin x.
   Proof.
     intro hx.
     refine (deriv_compare _ _ sin cos derivable_pt_lim_sin_lower derivable_pt_lim_sin _
@@ -116,7 +115,8 @@ Section CosZero.
     rewrite sin_0. linarith.
   Qed.
 
-  Lemma cos_le_quartic (x : R) : 0 ≤ x -> cos x ≤ 1 - x * x / 2 + x * x * x * x / (2 * 3 * 4).
+  Lemma cos_le_quartic `{lem : ExcludedMiddle} `{ua : Univalence}
+    (x : R) : 0 ≤ x -> cos x ≤ 1 - x * x / 2 + x * x * x * x / (2 * 3 * 4).
   Proof.
     intro hx.
     refine (deriv_compare cos (fun t => - sin t) _ _ derivable_pt_lim_cos
@@ -127,10 +127,10 @@ Section CosZero.
 
   (** * 2. The first zero *)
 
-  Lemma cos_2_neg : cos 2 < 0.
+  Lemma cos_2_neg `{lem : ExcludedMiddle} `{ua : Univalence} : cos 2 < 0.
   Proof. pose proof (cos_le_quartic 2 (Rlt_le_incl _ _ Rlt_0_2)). linarith. Qed.
 
-  Lemma sin_pos_02 (x : R) : 0 < x -> x ≤ 2 -> 0 < sin x.
+  Lemma sin_pos_02 `{lem : ExcludedMiddle} `{ua : Univalence} (x : R) : 0 < x -> x ≤ 2 -> 0 < sin x.
   Proof.
     intros p q. pose proof (sin_ge_cubic x (Rlt_le_incl _ _ p)).
     pose proof (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ p) q).
@@ -139,7 +139,8 @@ Section CosZero.
     pose proof (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ p) k). linarith.
   Qed.
 
-  Lemma cos_decreasing_02 (x y : R) : 0 ≤ x -> x < y -> y ≤ 2 -> cos y < cos x.
+  Lemma cos_decreasing_02 `{lem : ExcludedMiddle} `{ua : Univalence}
+    (x y : R) : 0 ≤ x -> x < y -> y ≤ 2 -> cos y < cos x.
   Proof.
     intros p q r.
     assert (hd : forall t, derivable_pt_lim (fun u => - cos u) t (sin t)).
@@ -153,7 +154,7 @@ Section CosZero.
   Qed.
 
   (** [cos] has a zero in [(0, 2)], positive before it. *)
-  Theorem cos_first_zero
+  Theorem cos_first_zero `{lem : ExcludedMiddle} `{ua : Univalence}
     : {z : R & ((0 < z) * (z < 2) * (cos z = 0) * (forall x, 0 ≤ x -> x < z -> 0 < cos x))%type}.
   Proof.
     pose proof cos_2_neg as c2.
@@ -176,5 +177,3 @@ Section CosZero.
   Defined. (* data: the zero, which [Analysis/Tan] shows is [π / 2] *)
 
 End CosZero.
-
-End Classical.

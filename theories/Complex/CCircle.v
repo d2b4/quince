@@ -36,23 +36,22 @@ From Quince.Complex Require Import CLimit CDerivative CDerivativeRational CInteg
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The circle *)
 
-Definition Ccircle (c : C) (r : R) (t : R) : C := c + C_of_R r * Build_C (cos t) (sin t).
+Definition Ccircle `{lem : ExcludedMiddle} `{ua : Univalence}
+  (c : C) (r : R) (t : R) : C := c + C_of_R r * Build_C (cos t) (sin t).
 
-Definition Ccircle' (r : R) (t : R) : C := C_of_R r * Build_C (- sin t) (cos t).
+Definition Ccircle' `{lem : ExcludedMiddle} `{ua : Univalence}
+  (r : R) (t : R) : C := C_of_R r * Build_C (- sin t) (cos t).
 
-Example Ccircle_at_0 (c : C) (r : R) : Ccircle c r 0 = c + C_of_R r.
+Example Ccircle_at_0 `{lem : ExcludedMiddle} `{ua : Univalence}
+  (c : C) (r : R) : Ccircle c r 0 = c + C_of_R r.
 Proof.
   unfold Ccircle. rewrite cos_0, sin_0. apply ap. apply path_C; cbn; cring_paths.
 Qed.
 
-Example Ccircle'_at_0 (r : R) : Ccircle' r 0 = C_of_R r * Ci.
+Example Ccircle'_at_0 `{lem : ExcludedMiddle} `{ua : Univalence}
+  (r : R) : Ccircle' r 0 = C_of_R r * Ci.
 Proof.
   unfold Ccircle'. rewrite cos_0, sin_0. apply ap. apply path_C; cbn; cring_paths.
 Qed.
@@ -61,7 +60,8 @@ Section Circle.
 
   (** * 2. C¹ and closed *)
 
-  Lemma Ccircle_deriv (c : C) (r t : R) : path_deriv (Ccircle c r) t (Ccircle' r t).
+  Lemma Ccircle_deriv `{lem : ExcludedMiddle} `{ua : Univalence}
+    (c : C) (r t : R) : path_deriv (Ccircle c r) t (Ccircle' r t).
   Proof.
     split.
     - assert (ev : Re (Ccircle' r t) = 0 + r * - sin t) by (cbn; cring_paths).
@@ -78,7 +78,8 @@ Section Circle.
       cbn. cring_paths.
   Qed.
 
-  Lemma Ccircle_C1 (c : C) (r : R) : IsC1On (Ccircle c r) (Ccircle' r) 0 (2 * pi).
+  Lemma Ccircle_C1 `{lem : ExcludedMiddle} `{ua : Univalence}
+    (c : C) (r : R) : IsC1On (Ccircle c r) (Ccircle' r) 0 (2 * pi).
   Proof.
     refine ((fun t _ _ => Ccircle_deriv c r t), _).
     pose proof (fun t => derivable_continuous_pt _ _ _ (derivable_pt_lim_sin t)) as cs.
@@ -92,14 +93,15 @@ Section Circle.
                (continuity_pt_mult _ _ t (continuity_pt_const 0 t) (continuity_pt_opp _ t (cs t)))).
   Qed.
 
-  Lemma two_pi_nonneg : 0 ≤ 2 * pi.
+  Lemma two_pi_nonneg `{lem : ExcludedMiddle} `{ua : Univalence} : 0 ≤ 2 * pi.
   Proof. pose proof pi_pos. pose proof Rlt_0_1. apply Rlt_le_incl. linarith. Qed.
 
-  Lemma Ccircle_piecewise (c : C) (r : R)
+  Lemma Ccircle_piecewise `{lem : ExcludedMiddle} `{ua : Univalence} (c : C) (r : R)
     : IsPiecewiseC1 (Ccircle c r) (Ccircle' r) 0 nil (2 * pi).
   Proof. exact (IsC1On_piece _ _ 0 (2 * pi) two_pi_nonneg (Ccircle_C1 c r)). Qed.
 
-  Lemma Ccircle_closed (c : C) (r : R) : Ccircle c r (2 * pi) = Ccircle c r 0.
+  Lemma Ccircle_closed `{lem : ExcludedMiddle} `{ua : Univalence}
+    (c : C) (r : R) : Ccircle c r (2 * pi) = Ccircle c r 0.
   Proof.
     assert (e2 : 2 * pi = pi + pi) by cring_paths.
     destruct (sin_cos_plus pi pi) as [es ec].
@@ -112,7 +114,8 @@ Section Circle.
 
   (** * 3. Its length, and the bound *)
 
-  Lemma Ccircle'_Cmod (r t : R) (hr : 0 ≤ r) : Cmod (Ccircle' r t) = r.
+  Lemma Ccircle'_Cmod `{lem : ExcludedMiddle} `{ua : Univalence}
+    (r t : R) (hr : 0 ≤ r) : Cmod (Ccircle' r t) = r.
   Proof.
     unfold Ccircle'. rewrite Cmod_mult, Cmod_C_of_R, (Rabs_right r hr).
     assert (e : - sin t * - sin t + cos t * cos t = 1).
@@ -120,7 +123,8 @@ Section Circle.
     rewrite (Cmod_unit _ _ e). cring_paths.
   Qed.
 
-  Lemma Ccircle_length (r : R) (hr : 0 ≤ r) : path_length (Ccircle' r) 0 (2 * pi) (r * (2 * pi)).
+  Lemma Ccircle_length `{lem : ExcludedMiddle} `{ua : Univalence}
+    (r : R) (hr : 0 ≤ r) : path_length (Ccircle' r) 0 (2 * pi) (r * (2 * pi)).
   Proof.
     pose proof (Riemann_integrable_const r 0 (2 * pi) two_pi_nonneg) as p.
     assert (e : forall t, r = Cmod (Ccircle' r t)) by (intro t; exact (Ccircle'_Cmod r t hr)^).
@@ -131,7 +135,8 @@ Section Circle.
       refine (RiemannInt_const r 0 (2 * pi) p @ _). cring_paths.
   Qed.
 
-  Theorem Ccircle_integral_bound (f : C -> C) (c : C) (r M : R) (hr : 0 ≤ r) (I : C)
+  Theorem Ccircle_integral_bound `{lem : ExcludedMiddle} `{ua : Univalence}
+    (f : C -> C) (c : C) (r M : R) (hr : 0 ≤ r) (I : C)
     (h : has_path_integral f (Ccircle c r) (Ccircle' r) 0 (2 * pi) I)
     (hM : forall t, 0 ≤ t -> t ≤ 2 * pi -> Cmod (f (Ccircle c r t)) ≤ M)
     : Cmod I ≤ M * (r * (2 * pi)).
@@ -141,7 +146,8 @@ Section Circle.
 
   (** * 4. The integral of [1 / (z - c)] *)
 
-  Lemma Cunit_neq_0 (t : R) : Build_C (cos t) (sin t) <> 0.
+  Lemma Cunit_neq_0 `{lem : ExcludedMiddle} `{ua : Univalence}
+    (t : R) : Build_C (cos t) (sin t) <> 0.
   Proof.
     intro e. pose proof (sin2_cos2 t) as S.
     pose proof (ap Re e) as er. pose proof (ap Im e) as ei. cbn in er, ei.
@@ -150,17 +156,19 @@ Section Circle.
     right. rewrite <- S. cring_paths.
   Qed.
 
-  Lemma Ccircle_sub (c : C) (r t : R) : Ccircle c r t - c = C_of_R r * Build_C (cos t) (sin t).
+  Lemma Ccircle_sub `{lem : ExcludedMiddle} `{ua : Univalence}
+    (c : C) (r t : R) : Ccircle c r t - c = C_of_R r * Build_C (cos t) (sin t).
   Proof. unfold Ccircle. cring_paths. Qed.
 
-  Lemma Ccircle_scale_neq_0 (r t : R) (hr : 0 < r) : C_of_R r * Build_C (cos t) (sin t) <> 0.
+  Lemma Ccircle_scale_neq_0 `{lem : ExcludedMiddle} `{ua : Univalence}
+    (r t : R) (hr : 0 < r) : C_of_R r * Build_C (cos t) (sin t) <> 0.
   Proof.
     refine (decfield_mult_nonzero _ _ _ (Cunit_neq_0 t)).
     intro e. pose proof (ap Re e) as e'. cbn in e'. rewrite e' in hr. exact (Rlt_irrefl _ hr).
   Qed.
 
   (** The integrand is [i] at every [t]. *)
-  Lemma Ccircle_integrand (c : C) (r t : R) (hr : 0 < r)
+  Lemma Ccircle_integrand `{lem : ExcludedMiddle} `{ua : Univalence} (c : C) (r t : R) (hr : 0 < r)
     : / (Ccircle c r t - c) * Ccircle' r t = Ci.
   Proof.
     pose proof (Ccircle_scale_neq_0 r t hr) as nw.
@@ -172,7 +180,8 @@ Section Circle.
     transitivity ((w * / w) * Ci); [cring_paths | rewrite ew; cring_paths].
   Qed.
 
-  Theorem Ccircle_integral_inv (c : C) (r : R) (hr : 0 < r)
+  Theorem Ccircle_integral_inv `{lem : ExcludedMiddle} `{ua : Univalence}
+    (c : C) (r : R) (hr : 0 < r)
     : has_path_integral (fun z => / (z - c)) (Ccircle c r) (Ccircle' r) 0 (2 * pi)
         (C_of_R (2 * pi) * Ci).
   Proof.
@@ -185,14 +194,16 @@ Section Circle.
 
   (** * 5. No primitive *)
 
-  Lemma Cinv_sub_continuous (c z : C) (n : z - c <> 0) : C_continuous_at (fun w => / (w - c)) z.
+  Lemma Cinv_sub_continuous `{lem : ExcludedMiddle} `{ua : Univalence}
+    (c z : C) (n : z - c <> 0) : C_continuous_at (fun w => / (w - c)) z.
   Proof.
     pose proof (C_derivable_pt_lim_minus _ _ z _ _ (C_derivable_pt_lim_id z)
                   (C_derivable_pt_lim_const c z)) as d.
     exact (C_derivable_continuous _ z _ (C_derivable_pt_lim_inv _ z _ n d)).
   Qed.
 
-  Theorem Ccircle_inv_no_primitive (c : C) (r : R) (hr : 0 < r) (F : C -> C)
+  Theorem Ccircle_inv_no_primitive `{lem : ExcludedMiddle} `{ua : Univalence}
+    (c : C) (r : R) (hr : 0 < r) (F : C -> C)
     (hF : forall t, 0 ≤ t -> t ≤ 2 * pi
           -> C_derivable_pt_lim F (Ccircle c r t) (/ (Ccircle c r t - c)))
     : Empty.
@@ -210,5 +221,3 @@ Section Circle.
     rewrite <- e' in p2. exact (Rlt_irrefl _ p2).
   Qed.
 End Circle.
-
-End Classical.

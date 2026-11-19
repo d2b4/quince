@@ -27,14 +27,10 @@ From Quince.Analysis Require Import Sequences ExtremeValue UniformContinuity Dar
 From Quince.Numbers Require Import Linarith.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Equally spaced partitions *)
 
-Lemma piece_dist (a h y : R) : 0 ≤ h -> a ≤ y -> y ≤ a + h -> Rdist y a ≤ h.
+Lemma piece_dist `{lem : ExcludedMiddle} `{ua : Univalence}
+  (a h y : R) : 0 ≤ h -> a ≤ y -> y ≤ a + h -> Rdist y a ≤ h.
 Proof.
   intros hh h1 h2. apply Rabs_le.
   - refine (Rle_trans _ 0 _ (Ropp_le_0 _ hh) _).
@@ -44,7 +40,8 @@ Qed.
 
 (** [n] pieces of length [h] from [a] to [b], with [f] within [e] of
     its value at the left end of each piece. *)
-Lemma equal_pieces (f : R -> R) (e h lo hi : R) (hh : 0 ≤ h)
+Lemma equal_pieces `{lem : ExcludedMiddle} `{ua : Univalence}
+  (f : R -> R) (e h lo hi : R) (hh : 0 ≤ h)
   (hf : forall y z, lo ≤ y -> y ≤ hi -> lo ≤ z -> z ≤ hi -> Rdist y z ≤ h
         -> Rdist (f y) (f z) < e)
   : forall (n : nat) (a b : R), lo ≤ a -> b ≤ hi -> b = a + INR n * h
@@ -78,7 +75,7 @@ Qed.
 (** * 2. Continuous functions are integrable *)
 
 (** A number of equal pieces making each shorter than [d]. *)
-Lemma pieces_shorter (a b d : R) : a ≤ b -> 0 < d
+Lemma pieces_shorter `{lem : ExcludedMiddle} `{ua : Univalence} (a b d : R) : a ≤ b -> 0 < d
   -> merely {N : nat & prod (0 < INR N) ((b - a) / INR N < d)}.
 Proof.
   intros hab hd. refine (Trunc_functor (-1) _ (archimedes ((b - a) / d))). intros [n hn].
@@ -90,10 +87,10 @@ Proof.
   refine (Rlt_rewrite_l _ (Rlt_rewrite_r _ H)); cfield_lra.
 Qed.
 
-Lemma two_L_plus_1_pos (L : R) : 0 ≤ L -> 0 < 2 * L + 1.
+Lemma two_L_plus_1_pos `{lem : ExcludedMiddle} `{ua : Univalence} (L : R) : 0 ≤ L -> 0 < 2 * L + 1.
 Proof. intro. linarith. Qed.
 
-Lemma eps_split (eps L : R) : 0 < eps -> 0 ≤ L
+Lemma eps_split `{lem : ExcludedMiddle} `{ua : Univalence} (eps L : R) : 0 < eps -> 0 ≤ L
   -> prod (0 < eps / (2 * L + 1)) (2 * (eps / (2 * L + 1)) * L < eps).
 Proof.
   intros he hL. pose proof Rlt_0_2 as H2.
@@ -106,7 +103,8 @@ Qed.
 
 Section Continuous.
 
-  Theorem continuity_implies_RiemannInt (f : R -> R) (a b : R) (hab : a ≤ b)
+  Theorem continuity_implies_RiemannInt `{lem : ExcludedMiddle} `{ua : Univalence}
+    (f : R -> R) (a b : R) (hab : a ≤ b)
     (hc : continuous_on f a b) : Riemann_integrable f a b.
   Proof.
     intros eps he.
@@ -126,7 +124,7 @@ Section Continuous.
 
 End Continuous.
 
-Example equal_pieces_const (c : R)
+Example equal_pieces_const `{lem : ExcludedMiddle} `{ua : Univalence} (c : R)
   : {s : R & {S : R & prod (prod (lower_sum (fun _ => c) 0 0 s) (upper_sum (fun _ => c) 0 0 S))
                            (S - s = 2 * 1 * (INR 0 * 0))}}.
 Proof.
@@ -135,5 +133,3 @@ Proof.
   - exact (Rlt_rewrite_l (Rdist_eq c)^ Rlt_0_1).
   - change (INR 0) with (0 : R). cring_paths.
 Qed.
-
-End Classical.

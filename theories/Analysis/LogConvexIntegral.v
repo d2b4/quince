@@ -43,18 +43,14 @@ From Quince.Numbers Require Import Linarith.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The integrand *)
 
 (** [φ(t) tˣ⁻¹]. *)
-Definition artin_integrand (φ : R -> R) (x t : R) : R := φ t * Rpower t (x - 1).
+Definition artin_integrand `{lem : ExcludedMiddle} `{ua : Univalence}
+  (φ : R -> R) (x t : R) : R := φ t * Rpower t (x - 1).
 
 (** At [φ t = e⁻ᵗ], the integrand of [Γ]. *)
-Example artin_integrand_gamma (x t : R)
+Example artin_integrand_gamma `{lem : ExcludedMiddle} `{ua : Univalence} (x t : R)
   : artin_integrand (exp_decay 1) x t = euler_integrand x t.
 Proof. unfold artin_integrand, euler_integrand. cring_paths. Qed.
 
@@ -62,7 +58,8 @@ Section Integrals.
 
   (** With [z = λ x + (1 - λ) y], [A, B > 0] and [K = A^λ B^(1-λ)]:
       [φ(t) t^(z-1) ≤ K (λ φ(t) t^(x-1) / A + (1 - λ) φ(t) t^(y-1) / B)]. *)
-  Lemma artin_integrand_convex (φ : R -> R) (x y lam A B t : R) (hφ : 0 < φ t)
+  Lemma artin_integrand_convex `{lem : ExcludedMiddle} `{ua : Univalence}
+    (φ : R -> R) (x y lam A B t : R) (hφ : 0 < φ t)
     (h0 : 0 ≤ lam) (h1 : lam ≤ 1) (hA : 0 < A) (hB : 0 < B)
     : artin_integrand φ (lam * x + (1 - lam) * y) t
       ≤ Rpower A lam * Rpower B (1 - lam)
@@ -77,7 +74,8 @@ Section Integrals.
 
   (** * 2. A bound gives log-convexity *)
 
-  Lemma log_convex_of_bound (C : R -> HProp) (hC : IsConvex R C) (F : R -> R)
+  Lemma log_convex_of_bound `{lem : ExcludedMiddle} `{ua : Univalence}
+    (C : R -> HProp) (hC : IsConvex R C) (F : R -> R)
     (hpos : forall x, C x -> 0 < F x)
     (hb : forall x y t, C x -> C y -> 0 ≤ t -> t ≤ 1
           -> F (t * x + (1 - t) * y) ≤ Rpower (F x) t * Rpower (F y) (1 - t))
@@ -90,13 +88,15 @@ Section Integrals.
   Qed.
 
   (** [K (λ / A · A + (1 - λ) / B · B) = K]. *)
-  Lemma holder_weights (K A B t : R) (hA : 0 < A) (hB : 0 < B)
+  Lemma holder_weights `{lem : ExcludedMiddle} `{ua : Univalence}
+    (K A B t : R) (hA : 0 < A) (hB : 0 < B)
     : K * (t * / A * A + (1 - t) * / B * B) = K.
   Proof. cfield_paths. split; apply Rlt_neq; assumption. Qed.
 
   (** * 3. Over [[a, b]] *)
 
-  Theorem artin_log_convex (φ : R -> R) (a b : R) (ha : 0 < a)
+  Theorem artin_log_convex `{lem : ExcludedMiddle} `{ua : Univalence}
+    (φ : R -> R) (a b : R) (ha : 0 < a)
     (hφ : forall t, a ≤ t -> t ≤ b -> 0 < φ t) (C : R -> HProp) (hC : IsConvex R C) (F : R -> R)
     (hF : forall x, C x
           -> {pr : Riemann_integrable (artin_integrand φ x) a b & RiemannInt _ a b pr = F x})
@@ -118,7 +118,8 @@ Section Integrals.
 
   (** * 4. Improper integrals *)
 
-  Theorem artin_log_convex_from (φ : R -> R) (a : R) (ha : 0 < a)
+  Theorem artin_log_convex_from `{lem : ExcludedMiddle} `{ua : Univalence}
+    (φ : R -> R) (a : R) (ha : 0 < a)
     (hφ : forall t, a ≤ t -> 0 < φ t) (C : R -> HProp) (hC : IsConvex R C) (F : R -> R)
     (hF : forall x, C x -> is_improper_from (artin_integrand φ x) a (F x))
     (hpos : forall x, C x -> 0 < F x)
@@ -136,7 +137,8 @@ Section Integrals.
     rewrite holder_weights in le; assumption.
   Qed.
 
-  Theorem artin_log_convex_left (φ : R -> R) (b : R) (hb : 0 < b)
+  Theorem artin_log_convex_left `{lem : ExcludedMiddle} `{ua : Univalence}
+    (φ : R -> R) (b : R) (hb : 0 < b)
     (hφ : forall t, 0 < t -> t ≤ b -> 0 < φ t) (C : R -> HProp) (hC : IsConvex R C) (F : R -> R)
     (hF : forall x, C x -> is_improper_left (artin_integrand φ x) 0 b (F x))
     (hpos : forall x, C x -> 0 < F x)
@@ -157,7 +159,8 @@ Section Integrals.
 
   (** Over [(0, ∞)], as [Γ] is taken: the head [L x] over [(0, 1]] plus
       the tail [M x] over [[1, ∞)]. *)
-  Theorem artin_log_convex_line (φ : R -> R) (hφ : forall t, 0 < t -> 0 < φ t)
+  Theorem artin_log_convex_line `{lem : ExcludedMiddle} `{ua : Univalence}
+    (φ : R -> R) (hφ : forall t, 0 < t -> 0 < φ t)
     (C : R -> HProp) (hC : IsConvex R C) (L M : R -> R)
     (hL : forall x, C x -> is_improper_left (artin_integrand φ x) 0 1 (L x))
     (hM : forall x, C x -> is_improper_from (artin_integrand φ x) 1 (M x))
@@ -188,5 +191,3 @@ Section Integrals.
   Qed.
 
 End Integrals.
-
-End Classical.

@@ -23,13 +23,9 @@ From Quince.Complex Require Import CLimit CDerivative CDerivativeRational CInteg
   CPathPrimitive CCircle CDiscPrimitive CAnalyticDeriv CResidue CArgument.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** The derivative of [Log (1 + v / u)], with [i = / u] and [j = / (u + v)]. *)
-Lemma rouche_algebra_inv (u v du dv i j : C) (hi : u * i = 1) (hj : (u + v) * j = 1)
+Lemma rouche_algebra_inv `{lem : ExcludedMiddle} `{ua : Univalence}
+  (u v du dv i j : C) (hi : u * i = 1) (hj : (u + v) * j = 1)
   : (dv * u - v * du) * (i * i) = (1 + v * i) * ((du + dv) * j - du * i).
 Proof.
   transitivity (dv * (u * i) * i - v * du * (i * i)); [cring_paths |].
@@ -39,7 +35,8 @@ Proof.
   rewrite hi, hj. cring_paths.
 Qed.
 
-Lemma rouche_algebra (u v du dv : C) (nu : u <> 0) (nuv : u + v <> 0)
+Lemma rouche_algebra `{lem : ExcludedMiddle} `{ua : Univalence}
+  (u v du dv : C) (nu : u <> 0) (nuv : u + v <> 0)
   : / (1 + v / u) * ((dv * u - v * du) / (u * u)) = (du + dv) / (u + v) - du / u.
 Proof.
   pose proof (rouche_algebra_inv u v du dv (/ u) (/ (u + v)) (decfield_mult_inv u nu)
@@ -58,8 +55,8 @@ Qed.
 
 Section Rouche.
 
-
-  Lemma Cdisc_one_neq (w : C) (hw : Cdisc 1 1 w) : w <> 0.
+  Lemma Cdisc_one_neq `{lem : ExcludedMiddle} `{ua : Univalence}
+    (w : C) (hw : Cdisc 1 1 w) : w <> 0.
   Proof.
     intro e. rewrite e in hw. unfold Cdisc in hw.
     assert (e1 : (0 : C) - 1 = - 1) by cring_paths.
@@ -67,7 +64,8 @@ Section Rouche.
   Qed.
 
   (** A primitive of [1 / w] on the disc about [1]; it stands for [Log]. *)
-  Lemma log_primitive : {L : C -> C & forall w, Cdisc 1 1 w -> C_derivable_pt_lim L w (/ w)}.
+  Lemma log_primitive `{lem : ExcludedMiddle} `{ua : Univalence}
+    : {L : C -> C & forall w, Cdisc 1 1 w -> C_derivable_pt_lim L w (/ w)}.
   Proof.
     assert (n1 : (1 : C) <> 0) by exact (fun e => R1_neq_R0 (ap Re e)).
     exact (disc_primitive (fun w => / w) (fun w => - (/ w * / w)) 1 1 1
@@ -75,7 +73,8 @@ Section Rouche.
              (C_derivable_continuous _ _ _ (C_derivable_pt_lim_inv_id 1 n1))).
   Qed.
 
-  Lemma rouche_ratio (u v : C) (hlt : Cmod v < Cmod u) (nu : u <> 0)
+  Lemma rouche_ratio `{lem : ExcludedMiddle} `{ua : Univalence}
+    (u v : C) (hlt : Cmod v < Cmod u) (nu : u <> 0)
     : Cdisc 1 1 (1 + v / u).
   Proof.
     unfold Cdisc.
@@ -86,7 +85,8 @@ Section Rouche.
     refine (Rlt_rewrite_r _ Q). cfield_lra.
   Qed.
 
-  Lemma rouche_nonzero (u v : C) (hlt : Cmod v < Cmod u) : (u <> 0) * (u + v <> 0).
+  Lemma rouche_nonzero `{lem : ExcludedMiddle} `{ua : Univalence}
+    (u v : C) (hlt : Cmod v < Cmod u) : (u <> 0) * (u + v <> 0).
   Proof.
     split.
     - intro e. pose proof (Cmod_nonneg v) as N.
@@ -98,7 +98,8 @@ Section Rouche.
   Qed.
 
   (** At a point where [|g| < |f|], the composite has the derivative wanted. *)
-  Lemma rouche_point (L f g : C -> C) (hL : forall w, Cdisc 1 1 w -> C_derivable_pt_lim L w (/ w))
+  Lemma rouche_point `{lem : ExcludedMiddle} `{ua : Univalence}
+    (L f g : C -> C) (hL : forall w, Cdisc 1 1 w -> C_derivable_pt_lim L w (/ w))
     (z a b : C) (hf : C_derivable_pt_lim f z a) (hg : C_derivable_pt_lim g z b)
     (hlt : Cmod (g z) < Cmod (f z))
     : C_derivable_pt_lim (fun w => L (1 + g w / f w)) z ((a + b) / (f z + g z) - a / f z).
@@ -113,7 +114,8 @@ Section Rouche.
   Qed.
 
   (** Beck, Theorem 9.3.3, as an equality of integrals. *)
-  Theorem rouche_integral (f f' g g' : C -> C) (c : C) (R0 r : R) (hr : 0 < r) (hrR : r < R0)
+  Theorem rouche_integral `{lem : ExcludedMiddle} `{ua : Univalence}
+    (f f' g g' : C -> C) (c : C) (R0 r : R) (hr : 0 < r) (hrR : r < R0)
     (hf : holomorphic_on (Cdisc c R0) f f') (hg : holomorphic_on (Cdisc c R0) g g')
     (hlt : forall t, Cmod (g (Ccircle c r t)) < Cmod (f (Ccircle c r t))) (I : C)
     (hI : has_path_integral (fun z => f' z / f z) (Ccircle c r) (Ccircle' r) 0 (2 * pi) I)
@@ -148,7 +150,8 @@ Section Rouche.
   Qed.
 
   (** Beck, Theorem 9.3.3, as an equality of counts, for given factorizations. *)
-  Theorem rouche_count (f f' g g' : C -> C) (c : C) (R0 r : R) (hr : 0 < r) (hrR : r < R0)
+  Theorem rouche_count `{lem : ExcludedMiddle} `{ua : Univalence}
+    (f f' g g' : C -> C) (c : C) (R0 r : R) (hr : 0 < r) (hrR : r < R0)
     (hf : holomorphic_on (Cdisc c R0) f f') (hg : holomorphic_on (Cdisc c R0) g g')
     (hlt : forall t, Cmod (g (Ccircle c r t)) < Cmod (f (Ccircle c r t)))
     (zf zh : list C) (gf gf' gh gh' : C -> C)
@@ -170,5 +173,3 @@ Section Rouche.
   Qed.
 
 End Rouche.
-
-End Classical.

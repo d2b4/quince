@@ -30,14 +30,10 @@ From Quince.Analysis Require Import IntegralAdditive.
 From Quince.Analysis Require Import Improper.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Non-negative functions *)
 
-Lemma RiemannInt_grows (g : R -> R) (a b b' : R) (hg : forall y, b ≤ y -> y ≤ b' -> 0 ≤ g y)
+Lemma RiemannInt_grows `{lem : ExcludedMiddle} `{ua : Univalence}
+  (g : R -> R) (a b b' : R) (hg : forall y, b ≤ y -> y ≤ b' -> 0 ≤ g y)
   (bb' : b ≤ b') (pr : Riemann_integrable g a b) (pr' : Riemann_integrable g a b')
   : RiemannInt g a b pr ≤ RiemannInt g a b' pr'.
 Proof.
@@ -48,7 +44,8 @@ Proof.
   cring_paths.
 Qed.
 
-Lemma integral_le_improper (g : R -> R) (a L b : R) (hg : forall y, a ≤ y -> 0 ≤ g y)
+Lemma integral_le_improper `{lem : ExcludedMiddle} `{ua : Univalence}
+  (g : R -> R) (a L b : R) (hg : forall y, a ≤ y -> 0 ≤ g y)
   (h : is_improper_from g a L) (pr : Riemann_integrable g a b)
   : RiemannInt g a b pr ≤ L.
 Proof.
@@ -66,10 +63,12 @@ Qed.
 
 Section Comparison.
 
-  Definition integrals_from (f : R -> R) (a y : R) : HProp
+  Definition integrals_from `{lem : ExcludedMiddle} `{ua : Univalence}
+    (f : R -> R) (a y : R) : HProp
     := Build_HProp (merely {b : R & {pr : Riemann_integrable f a b & RiemannInt f a b pr = y}}).
 
-  Theorem improper_from_bounded (f : R -> R) (a : R) (hf0 : forall y, a ≤ y -> 0 ≤ f y)
+  Theorem improper_from_bounded `{lem : ExcludedMiddle} `{ua : Univalence}
+    (f : R -> R) (a : R) (hf0 : forall y, a ≤ y -> 0 ≤ f y)
     (pf : forall b, a ≤ b -> Riemann_integrable f a b)
     (hL : merely {L : R & forall b (pr : Riemann_integrable f a b), RiemannInt f a b pr ≤ L})
     : {l : R & is_improper_from f a l}.
@@ -89,7 +88,8 @@ Section Comparison.
     - exact (Rle_lt_trans _ _ _ (ub _ (tr (b; (pr; idpath)))) (Rlt_plus_pos _ _ he)).
   Qed.
 
-  Theorem improper_from_comparison (f g : R -> R) (a L : R)
+  Theorem improper_from_comparison `{lem : ExcludedMiddle} `{ua : Univalence}
+    (f g : R -> R) (a L : R)
     (hf0 : forall y, a ≤ y -> 0 ≤ f y) (hfg : forall y, a ≤ y -> f y ≤ g y)
     (pf : forall b, a ≤ b -> Riemann_integrable f a b) (hg : is_improper_from g a L)
     : {l : R & is_improper_from f a l}.
@@ -100,7 +100,8 @@ Section Comparison.
     exact (integral_le_improper g a L b (fun y h => Rle_trans _ _ _ (hf0 y h) (hfg y h)) hg _).
   Qed.
 
-  Lemma improper_from_comparison_le (f g : R -> R) (a L : R)
+  Lemma improper_from_comparison_le `{lem : ExcludedMiddle} `{ua : Univalence}
+    (f g : R -> R) (a L : R)
     (hf0 : forall y, a ≤ y -> 0 ≤ f y) (hfg : forall y, a ≤ y -> f y ≤ g y)
     (pf : forall b, a ≤ b -> Riemann_integrable f a b) (hg : is_improper_from g a L)
     : (improper_from_comparison f g a L hf0 hfg pf hg).1 ≤ L.
@@ -108,9 +109,7 @@ Section Comparison.
 
 End Comparison.
 
-Example integrals_from_unfold (f : R -> R) (a y : R)
+Example integrals_from_unfold `{lem : ExcludedMiddle} `{ua : Univalence} (f : R -> R) (a y : R)
   : integrals_from f a y
     = Build_HProp (merely {b : R & {pr : Riemann_integrable f a b & RiemannInt f a b pr = y}})
   := idpath.
-
-End Classical.

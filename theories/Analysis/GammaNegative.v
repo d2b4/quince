@@ -35,19 +35,16 @@ From Quince.Numbers Require Import Linarith.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section GammaNegative.
 
   (** * 1. [Γ] by (2.4) *)
 
   (** [Γ (x + m) / (x (x + 1) ⋯ (x + m - 1))]. *)
-  Definition gamma_shift (x : R) (m : nat) : R := gamma_ext (x + INR m) / rising x m.
+  Definition gamma_shift `{lem : ExcludedMiddle} `{ua : Univalence}
+    (x : R) (m : nat) : R := gamma_ext (x + INR m) / rising x m.
 
-  Lemma gamma_shift_succ (x : R) (h : gamma_regular x) (m : nat) (hm : 0 < x + INR m)
+  Lemma gamma_shift_succ `{lem : ExcludedMiddle} `{ua : Univalence}
+    (x : R) (h : gamma_regular x) (m : nat) (hm : 0 < x + INR m)
     : gamma_shift x (S m) = gamma_shift x m.
   Proof.
     unfold gamma_shift.
@@ -58,7 +55,8 @@ Section GammaNegative.
     - exact (Rlt_neq _ hm).
   Qed.
 
-  Lemma gamma_shift_add (x : R) (h : gamma_regular x) (m d : nat) (hm : 0 < x + INR m)
+  Lemma gamma_shift_add `{lem : ExcludedMiddle} `{ua : Univalence}
+    (x : R) (h : gamma_regular x) (m d : nat) (hm : 0 < x + INR m)
     : gamma_shift x (d + m) = gamma_shift x m.
   Proof.
     induction d as [| d IH]; [reflexivity |].
@@ -66,7 +64,8 @@ Section GammaNegative.
     rewrite INR_add. pose proof (INR_nonneg d). linarith.
   Qed.
 
-  Lemma gamma_shift_indep (x : R) (h : gamma_regular x) (m m' : nat)
+  Lemma gamma_shift_indep `{lem : ExcludedMiddle} `{ua : Univalence}
+    (x : R) (h : gamma_regular x) (m m' : nat)
     (hm : 0 < x + INR m) (hm' : 0 < x + INR m')
     : gamma_shift x m = gamma_shift x m'.
   Proof.
@@ -75,23 +74,28 @@ Section GammaNegative.
   Qed.
 
   (** The shift [⌈-x⌉ + 1], with [x + ⌈-x⌉ + 1 > 0]. *)
-  Definition gamma_index (x : R) : nat := S (ceil_nat (- x)).
+  Definition gamma_index `{lem : ExcludedMiddle} `{ua : Univalence}
+    (x : R) : nat := S (ceil_nat (- x)).
 
-  Lemma gamma_index_pos (x : R) : 0 < x + INR (gamma_index x).
+  Lemma gamma_index_pos `{lem : ExcludedMiddle} `{ua : Univalence}
+    (x : R) : 0 < x + INR (gamma_index x).
   Proof.
     pose proof (ceil_nat_ge (- x)). unfold gamma_index. cbn [INR]. linarith.
   Qed.
 
   (** [Γ] on all of [R]: Artin's (2.4) at regular points; at
       [0, -1, -2, ...] its value means nothing. *)
-  Definition gamma_all (x : R) : R := gamma_shift x (gamma_index x).
+  Definition gamma_all `{lem : ExcludedMiddle} `{ua : Univalence}
+    (x : R) : R := gamma_shift x (gamma_index x).
 
   (** Artin's (2.4), for any shift [m] with [x + m > 0]. *)
-  Theorem gamma_all_eq (x : R) (h : gamma_regular x) (m : nat) (hm : 0 < x + INR m)
+  Theorem gamma_all_eq `{lem : ExcludedMiddle} `{ua : Univalence}
+    (x : R) (h : gamma_regular x) (m : nat) (hm : 0 < x + INR m)
     : gamma_all x = gamma_ext (x + INR m) / rising x m.
   Proof. exact (gamma_shift_indep x h _ m (gamma_index_pos x) hm). Qed.
 
-  Lemma gamma_all_pos (x : R) (hx : 0 < x) : gamma_all x = gamma x hx.
+  Lemma gamma_all_pos `{lem : ExcludedMiddle} `{ua : Univalence}
+    (x : R) (hx : 0 < x) : gamma_all x = gamma x hx.
   Proof.
     refine (gamma_all_eq x (gamma_regular_pos x hx) 0 ltac:(cbn [INR]; linarith) @ _).
     cbn [rising INR]. rewrite Rplus_0_r, (gamma_ext_eq x hx).
@@ -99,7 +103,7 @@ Section GammaNegative.
   Qed.
 
   (** [Γ (-1/2) = -2 Γ (1/2)]. *)
-  Example gamma_all_example (h : 0 < / 2)
+  Example gamma_all_example `{lem : ExcludedMiddle} `{ua : Univalence} (h : 0 < / 2)
     : gamma_all (- / 2) = - (1 + 1) * gamma (/ 2) h.
   Proof.
     refine (gamma_all_eq _ gamma_regular_example 1 _ @ _).
@@ -113,7 +117,7 @@ Section GammaNegative.
 
   (** * 2. The recurrence, and Theorem 2.1 on the whole domain *)
 
-  Theorem gamma_all_succ (x : R) (h : gamma_regular x)
+  Theorem gamma_all_succ `{lem : ExcludedMiddle} `{ua : Univalence} (x : R) (h : gamma_regular x)
     : gamma_all (x + 1) = x * gamma_all x.
   Proof.
     set (m := gamma_index x).
@@ -131,7 +135,8 @@ Section GammaNegative.
   (** Artin's Theorem 2.1: a function with the recurrence at every
       regular point, positive and log-convex on [(0, ∞)], with
       [f 1 = 1], is [Γ] at every regular point. *)
-  Theorem gamma_all_unique (f : R -> R) (fpos : forall x, 0 < x -> 0 < f x)
+  Theorem gamma_all_unique `{lem : ExcludedMiddle} `{ua : Univalence}
+    (f : R -> R) (fpos : forall x, 0 < x -> 0 < f x)
     (fconv : forall x y lam : R, 0 < x -> 0 < y -> 0 ≤ lam -> lam ≤ 1 ->
        f (lam * x + (1 - lam) * y) ≤ Rpower (f x) lam * Rpower (f y) (1 - lam))
     (frec : forall x, gamma_regular x -> f (x + 1) = x * f x) (f1 : f 1 = 1)
@@ -148,5 +153,3 @@ Section GammaNegative.
   Qed.
 
 End GammaNegative.
-
-End Classical.

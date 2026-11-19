@@ -33,16 +33,12 @@ From Quince.Analysis Require Import FunctionLimits Continuity Derivatives Extrem
 From Quince.Numbers Require Import Linarith.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section MeanValue.
 
   (** * 1. The mean value theorem *)
 
-  Theorem MVT (f : R -> R) (a b : R) (hab : a < b) (hc : continuous_on f a b)
+  Theorem MVT `{lem : ExcludedMiddle} `{ua : Univalence}
+    (f : R -> R) (a b : R) (hab : a < b) (hc : continuous_on f a b)
     (pr : forall x, a < x -> x < b -> {l : R & derivable_pt_lim f x l})
     : merely {c : R & prod (prod (a < c) (c < b)) (derivable_pt_lim f c ((f b - f a) / (b - a)))}.
   Proof.
@@ -71,7 +67,8 @@ Section MeanValue.
 
   (** * 2. Monotonicity from the sign of the derivative *)
 
-  Theorem derive_increasing_interv (f : R -> R) (a b : R) (hc : continuous_on f a b)
+  Theorem derive_increasing_interv `{lem : ExcludedMiddle} `{ua : Univalence}
+    (f : R -> R) (a b : R) (hc : continuous_on f a b)
     (pr : forall x, a < x -> x < b -> {l : R & prod (derivable_pt_lim f x l) (0 ≤ l)})
     : forall x y, a ≤ x -> y ≤ b -> x ≤ y -> f x ≤ f y.
   Proof.
@@ -94,7 +91,8 @@ Section MeanValue.
 
   (** A function with a derivative everywhere, non-negative on [[a, b]],
       increases on [[a, b]]. *)
-  Lemma increasing_of_deriv (f f' : R -> R) (hd : forall x, derivable_pt_lim f x (f' x))
+  Lemma increasing_of_deriv `{lem : ExcludedMiddle} `{ua : Univalence}
+    (f f' : R -> R) (hd : forall x, derivable_pt_lim f x (f' x))
     (a b : R) (hn : forall x, a < x -> x < b -> 0 ≤ f' x) (hab : a ≤ b)
     : f a ≤ f b.
   Proof.
@@ -102,7 +100,8 @@ Section MeanValue.
              (fun x p q => (f' x; (hd x, hn x p q))) a b (Rle_refl a) (Rle_refl b) hab).
   Qed.
 
-  Theorem null_derivative_loc (f : R -> R) (a b : R) (hc : continuous_on f a b)
+  Theorem null_derivative_loc `{lem : ExcludedMiddle} `{ua : Univalence}
+    (f : R -> R) (a b : R) (hc : continuous_on f a b)
     (pr : forall x, a < x -> x < b -> derivable_pt_lim f x 0)
     : forall x y, a ≤ x -> y ≤ b -> x ≤ y -> f x = f y.
   Proof.
@@ -121,7 +120,8 @@ Section MeanValue.
   (** * 3. Comparison, strict monotonicity and bounded derivatives *)
 
   (** A function whose derivative is [0] everywhere is constant. *)
-  Lemma deriv_zero_const (f : R -> R) (hf : forall x, derivable_pt_lim f x 0) (x : R)
+  Lemma deriv_zero_const `{lem : ExcludedMiddle} `{ua : Univalence}
+    (f : R -> R) (hf : forall x, derivable_pt_lim f x 0) (x : R)
     : f x = f 0.
   Proof.
     pose proof (Rle_abs x) as h1. pose proof (Rabs_opp_le x) as h2.
@@ -136,7 +136,7 @@ Section MeanValue.
 
   (** A function derivable on [[a, b]] with a non-negative derivative
       inside it is at least [f a] at [b]. *)
-  Lemma increasing_of_deriv_on (f f' : R -> R) (a b : R)
+  Lemma increasing_of_deriv_on `{lem : ExcludedMiddle} `{ua : Univalence} (f f' : R -> R) (a b : R)
     (hd : forall x, a ≤ x -> x ≤ b -> derivable_pt_lim f x (f' x))
     (hn : forall x, a < x -> x < b -> 0 ≤ f' x) (hab : a ≤ b)
     : f a ≤ f b.
@@ -147,7 +147,8 @@ Section MeanValue.
   Qed.
 
   (** If [f 0 ≤ g 0] and [f' ≤ g'] on [(0, ∞)] then [f ≤ g] on [[0, ∞)]. *)
-  Lemma deriv_compare (f f' g g' : R -> R) (hf : forall t, derivable_pt_lim f t (f' t))
+  Lemma deriv_compare `{lem : ExcludedMiddle} `{ua : Univalence}
+    (f f' g g' : R -> R) (hf : forall t, derivable_pt_lim f t (f' t))
     (hg : forall t, derivable_pt_lim g t (g' t)) (h0 : f 0 ≤ g 0)
     (h : forall t, 0 < t -> f' t ≤ g' t) (x : R) (hx : 0 ≤ x)
     : f x ≤ g x.
@@ -161,7 +162,8 @@ Section MeanValue.
 
   (** A function continuous on [[a, b]] whose derivative is positive on
       [(a, b)] is strictly increasing on [[a, b]]. *)
-  Lemma strict_incr_of_deriv (f f' : R -> R) (a b : R) (hc : continuous_on f a b)
+  Lemma strict_incr_of_deriv `{lem : ExcludedMiddle} `{ua : Univalence}
+    (f f' : R -> R) (a b : R) (hc : continuous_on f a b)
     (hd : forall x, a < x -> x < b -> derivable_pt_lim f x (f' x))
     (hp : forall x, a < x -> x < b -> 0 < f' x)
     : strict_incr_on f a b.
@@ -183,7 +185,7 @@ Section MeanValue.
 
   (** A derivative at most [B] everywhere bounds the increment over
       [[x, y]] by [B (y - x)]. *)
-  Lemma increment_le_of_deriv (f f' : R -> R) (B : R)
+  Lemma increment_le_of_deriv `{lem : ExcludedMiddle} `{ua : Univalence} (f f' : R -> R) (B : R)
     (hd : forall x, derivable_pt_lim f x (f' x)) (hb : forall x, f' x ≤ B)
     (x y : R) (xy : x ≤ y)
     : f y - f x ≤ B * (y - x).
@@ -198,5 +200,3 @@ Section MeanValue.
   Qed.
 
 End MeanValue.
-
-End Classical.

@@ -36,26 +36,22 @@ From Quince.Complex Require Import CLimit CLimitAlgebra CDerivative CIntegral CP
   CCircle CWinding CCoefficient CIntegralFormula CPsIdentity CIdentityDisc.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Algebra of the modulus *)
 
-Lemma max_mod_identity (a w : C)
+Lemma max_mod_identity `{ua : Univalence} (a w : C)
   : Re (a * Cconj a + - Cconj a * w) + Re (a * Cconj a + - Cconj a * w)
     = C_norm_sq (w - a) + (C_norm_sq a - C_norm_sq w).
 Proof. unfold C_norm_sq. cbn. cring_paths. Qed.
 
-Lemma max_mod_sq (a w : C) (h : Cmod w ≤ Cmod a) : C_norm_sq w ≤ C_norm_sq a.
+Lemma max_mod_sq `{lem : ExcludedMiddle} `{ua : Univalence}
+  (a w : C) (h : Cmod w ≤ Cmod a) : C_norm_sq w ≤ C_norm_sq a.
 Proof.
   rewrite <- !Cmod_sq.
   exact (Rle_trans _ _ _ (Rmult_le_compat_l _ _ _ (Cmod_nonneg w) h)
            (Rmult_le_compat_r _ _ _ (Cmod_nonneg a) h)).
 Qed.
 
-Lemma max_mod_nonneg (a w : C) (h : Cmod w ≤ Cmod a)
+Lemma max_mod_nonneg `{lem : ExcludedMiddle} `{ua : Univalence} (a w : C) (h : Cmod w ≤ Cmod a)
   : 0 ≤ Re (a * Cconj a + - Cconj a * w).
 Proof.
   pose proof (max_mod_identity a w) as E.
@@ -65,7 +61,8 @@ Proof.
   linarith.
 Qed.
 
-Lemma max_mod_eq (a w : C) (h : Cmod w ≤ Cmod a) (hz : Re (a * Cconj a + - Cconj a * w) = 0)
+Lemma max_mod_eq `{lem : ExcludedMiddle} `{ua : Univalence}
+  (a w : C) (h : Cmod w ≤ Cmod a) (hz : Re (a * Cconj a + - Cconj a * w) = 0)
   : w = a.
 Proof.
   pose proof (max_mod_identity a w) as E.
@@ -81,14 +78,16 @@ Qed.
 
 (** * 2. The mean value *)
 
-Lemma Ccircle'_eq (c : C) (r t : R) : Ccircle' r t = Ci * (Ccircle c r t - c).
+Lemma Ccircle'_eq `{lem : ExcludedMiddle} `{ua : Univalence}
+  (c : C) (r t : R) : Ccircle' r t = Ci * (Ccircle c r t - c).
 Proof. unfold Ccircle, Ccircle'. apply path_C; cbn; cring_paths. Qed.
 
 Section MaxModulus.
 
   (** Beck, Corollary 4.4.2's equation for [f], with the factor [2π] on the right;
       those for [Re f] and [Im f] are not stated. *)
-  Theorem mean_value_circle (f f' : C -> C) (c : C) (R0 r : R) (hr : 0 < r) (hrR : r < R0)
+  Theorem mean_value_circle `{lem : ExcludedMiddle} `{ua : Univalence}
+    (f f' : C -> C) (c : C) (R0 r : R) (hr : 0 < r) (hrR : r < R0)
     (hf : holomorphic_on (Cdisc c R0) f f')
     : C_has_integral (fun t => f (Ccircle c r t)) 0 (2 * pi) (C_of_R (2 * pi) * f c).
   Proof.
@@ -109,7 +108,8 @@ Section MaxModulus.
 
   (** * 3. Constant on a circle *)
 
-  Lemma max_mod_circle (f f' : C -> C) (c : C) (R0 r : R) (hr : 0 < r) (hrR : r < R0)
+  Lemma max_mod_circle `{lem : ExcludedMiddle} `{ua : Univalence}
+    (f f' : C -> C) (c : C) (R0 r : R) (hr : 0 < r) (hrR : r < R0)
     (hf : holomorphic_on (Cdisc c R0) f f')
     (hmax : forall z, Cdisc c R0 z -> Cmod (f z) ≤ Cmod (f c))
     (t : R) (t1 : 0 ≤ t) (t2 : t ≤ 2 * pi)
@@ -144,7 +144,8 @@ Section MaxModulus.
   (** * 4. The maximum modulus principle *)
 
   (** Beck, Theorem 8.2.4, on a disc about the maximum. *)
-  Theorem max_modulus_disc (f f' : C -> C) (c : C) (R0 : R) (hf : holomorphic_on (Cdisc c R0) f f')
+  Theorem max_modulus_disc `{lem : ExcludedMiddle} `{ua : Univalence}
+    (f f' : C -> C) (c : C) (R0 : R) (hf : holomorphic_on (Cdisc c R0) f f')
     (hmax : forall z, Cdisc c R0 z -> Cmod (f z) ≤ Cmod (f c))
     (z : C) (hz : Cdisc c R0 z)
     : f z = f c.
@@ -169,11 +170,10 @@ Section MaxModulus.
   Qed.
 End MaxModulus.
 
-Example max_modulus_const (a c z : C) (R0 : R) (hz : Cdisc c R0 z)
+Example max_modulus_const `{lem : ExcludedMiddle} `{ua : Univalence}
+  (a c z : C) (R0 : R) (hz : Cdisc c R0 z)
   : (fun _ : C => a) z = (fun _ : C => a) c.
 Proof.
   exact (max_modulus_disc _ (fun _ => 0) c R0 (fun w _ => C_derivable_pt_lim_const a w)
            (fun _ _ => Rle_refl _) z hz).
 Qed.
-
-End Classical.

@@ -28,20 +28,14 @@ From Quince.Measure Require Import ExtendedArith SigmaAlgebra Borel MeasurableMa
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance measurable_ennreal.
 
 Section Supremum.
 
-
   (** * 1. The supremum of the approximants *)
 
-  Lemma approx_above (a : ennreal) (z : nonneg_real)
+  Lemma approx_above `{lem : ExcludedMiddle} `{ua : Univalence} (a : ennreal) (z : nonneg_real)
     (hs : forall n, of_real (approx a n) ≤ inl z) (i : nat) (pz : z.1 < grid_point i)
     (pa : of_real (grid_point i) ≤ a) : Empty.
   Proof.
@@ -53,7 +47,8 @@ Section Supremum.
     exact (Rlt_not_le _ _ pz (Rle_trans _ _ _ sa az)).
   Qed.
 
-  Theorem sup_seq_approx (a : ennreal) : sup_seq (fun n => of_real (approx a n)) = a.
+  Theorem sup_seq_approx `{lem : ExcludedMiddle} `{ua : Univalence}
+    (a : ennreal) : sup_seq (fun n => of_real (approx a n)) = a.
   Proof.
     apply (antisymmetry (≤)); [exact (sup_seq_le _ _ (approx_le a)) |].
     pose proof (le_sup_seq (fun n => of_real (approx a n))) as hs.
@@ -69,7 +64,8 @@ Section Supremum.
 
   (** * 2. Sums of [[0, ∞]]-valued functions *)
 
-  Theorem measurable_ennreal_plus {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
+  Theorem measurable_ennreal_plus `{lem : ExcludedMiddle} `{ua : Univalence}
+    {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
     (f g : X -> ennreal) `{!IsMeasurableMap f} `{!IsMeasurableMap g}
     : IsMeasurableMap (fun x => f x + g x).
   Proof.
@@ -83,7 +79,4 @@ Section Supremum.
     rewrite <- e. apply measurable_sup_seq. intros n. exact _.
   Qed.
 
-
 End Supremum.
-
-End Classical.

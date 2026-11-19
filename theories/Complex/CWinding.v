@@ -30,16 +30,12 @@ From Quince.Complex Require Import CLimit CLimitAlgebra CDerivative CDerivativeR
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section Winding.
 
   (** * 1. Points of the circle are away from the points inside *)
 
-  Lemma Ccircle_dist (c : C) (r t : R) (hr : 0 ≤ r) : Cmod (Ccircle c r t - c) = r.
+  Lemma Ccircle_dist `{lem : ExcludedMiddle} `{ua : Univalence}
+    (c : C) (r t : R) (hr : 0 ≤ r) : Cmod (Ccircle c r t - c) = r.
   Proof.
     rewrite Ccircle_sub, Cmod_mult, Cmod_C_of_R, (Rabs_right r hr).
     assert (e : cos t * cos t + sin t * sin t = 1).
@@ -49,19 +45,22 @@ Section Winding.
 
   (** The circle misses a point at another distance from its centre; the centre,
       the points inside and the points outside are its cases. *)
-  Lemma Ccircle_misses (c p : C) (r t : R) (hr : 0 ≤ r) (hp : Cmod (p - c) <> r)
+  Lemma Ccircle_misses `{lem : ExcludedMiddle} `{ua : Univalence}
+    (c p : C) (r t : R) (hr : 0 ≤ r) (hp : Cmod (p - c) <> r)
     : Ccircle c r t <> p.
   Proof.
     intro e. apply hp. rewrite <- e. exact (Ccircle_dist c r t hr).
   Qed.
 
-  Lemma Ccircle_center_neq (p : C) (s t : R) (hs : 0 < s) : Ccircle p s t <> p.
+  Lemma Ccircle_center_neq `{lem : ExcludedMiddle} `{ua : Univalence}
+    (p : C) (s t : R) (hs : 0 < s) : Ccircle p s t <> p.
   Proof.
     refine (Ccircle_misses p p s t (Rlt_le_incl _ _ hs) _). rewrite Cmod_sub_self.
     intro e. rewrite e in hs. exact (Rlt_irrefl _ hs).
   Qed.
 
-  Lemma Ccircle_away (c w : C) (r rho t : R) (hr : 0 ≤ r) (hw : Cmod (w - c) ≤ rho)
+  Lemma Ccircle_away `{lem : ExcludedMiddle} `{ua : Univalence}
+    (c w : C) (r rho t : R) (hr : 0 ≤ r) (hw : Cmod (w - c) ≤ rho)
     : r - rho ≤ Cmod (Ccircle c r t - w).
   Proof.
     pose proof (Cmod_triangle (Ccircle c r t - w) (w - c)) as T.
@@ -69,13 +68,15 @@ Section Winding.
     rewrite e, (Ccircle_dist c r t hr) in T. linarith.
   Qed.
 
-  Lemma Ccircle_sub_neq (c w : C) (r t : R) (hw : Cmod (w - c) < r) : Ccircle c r t - w <> 0.
+  Lemma Ccircle_sub_neq `{lem : ExcludedMiddle} `{ua : Univalence}
+    (c w : C) (r t : R) (hw : Cmod (w - c) < r) : Ccircle c r t - w <> 0.
   Proof.
     pose proof (Cmod_nonneg (w - c)) as N. apply C_sub_neq.
     refine (Ccircle_misses c w r t _ _); [linarith | intro e; rewrite e in hw; exact (Rlt_irrefl _ hw)].
   Qed.
 
-  Lemma Ccircle_outside_neq (c z : C) (r t : R) (hr : 0 ≤ r) (hz : r < Cmod (z - c))
+  Lemma Ccircle_outside_neq `{lem : ExcludedMiddle} `{ua : Univalence}
+    (c z : C) (r t : R) (hr : 0 ≤ r) (hz : r < Cmod (z - c))
     : Ccircle c r t - z <> 0.
   Proof.
     apply C_sub_neq.
@@ -84,7 +85,8 @@ Section Winding.
 
   (** * 2. The integrals exist, and that of the square is zero *)
 
-  Lemma winding_exists (c w : C) (r : R) (hw : Cmod (w - c) < r)
+  Lemma winding_exists `{lem : ExcludedMiddle} `{ua : Univalence}
+    (c w : C) (r : R) (hw : Cmod (w - c) < r)
     : {I : C & has_path_integral (fun z => / (z - w)) (Ccircle c r) (Ccircle' r) 0 (2 * pi) I}.
   Proof.
     pose proof (path_integrable (fun z => / (z - w)) (Ccircle c r) (Ccircle' r) nil 0 (2 * pi)
@@ -93,7 +95,8 @@ Section Winding.
     exact (C_RiemannInt _ 0 (2 * pi) pr; (pr; idpath)).
   Qed.
 
-  Lemma Ccircle_integral_inv_square (c w : C) (r : R) (hw : Cmod (w - c) < r)
+  Lemma Ccircle_integral_inv_square `{lem : ExcludedMiddle} `{ua : Univalence}
+    (c w : C) (r : R) (hw : Cmod (w - c) < r)
     : has_path_integral (fun z => / (z - w) * / (z - w)) (Ccircle c r) (Ccircle' r) 0 (2 * pi) 0.
   Proof.
     refine (path_integral_primitive_closed (fun z => - / (z - w)) _ _ _ 0 (2 * pi) nil
@@ -114,14 +117,15 @@ Section Winding.
 
   (** With [x = 1 / (z - w₁)] and [y = 1 / (z - w₂)], the difference of the two
       integrands less its first-order term in [w₁ - w₂]. *)
-  Lemma winding_algebra (x y d : C) (e : x - y = d * (x * y))
+  Lemma winding_algebra `{lem : ExcludedMiddle} `{ua : Univalence}
+    (x y d : C) (e : x - y = d * (x * y))
     : x + -1 * y + - d * (y * y) = d * d * (x * y * y).
   Proof.
     transitivity (d * (x * y) + - d * (y * y)); [rewrite <- e; cring_paths |].
     transitivity (d * y * (x - y)); [cring_paths | rewrite e; cring_paths].
   Qed.
 
-  Lemma Rmult3_le (u v w e : R) (hu : 0 ≤ u) (hv : 0 ≤ v) (hw : 0 ≤ w)
+  Lemma Rmult3_le `{ua : Univalence} (u v w e : R) (hu : 0 ≤ u) (hv : 0 ≤ v) (hw : 0 ≤ w)
     (he1 : u ≤ e) (he2 : v ≤ e) (he3 : w ≤ e) : u * v * w ≤ e * e * e.
   Proof.
     pose proof (Rle_trans _ _ _ hu he1) as he.
@@ -131,7 +135,8 @@ Section Winding.
     exact (Rmult_le_compat_l _ _ _ he he2).
   Qed.
 
-  Lemma winding_quadratic (c w1 w2 : C) (r rho : R) (I1 I2 : C) (hrho : rho < r)
+  Lemma winding_quadratic `{lem : ExcludedMiddle} `{ua : Univalence}
+    (c w1 w2 : C) (r rho : R) (I1 I2 : C) (hrho : rho < r)
     (h1 : Cmod (w1 - c) ≤ rho) (h2 : Cmod (w2 - c) ≤ rho)
     (H1 : has_path_integral (fun z => / (z - w1)) (Ccircle c r) (Ccircle' r) 0 (2 * pi) I1)
     (H2 : has_path_integral (fun z => / (z - w2)) (Ccircle c r) (Ccircle' r) 0 (2 * pi) I2)
@@ -176,7 +181,8 @@ Section Winding.
 
   (** * 4. Halving the constant, and the winding number *)
 
-  Lemma winding_halve (c : C) (r rho K : R) (hrho : rho < r)
+  Lemma winding_halve `{lem : ExcludedMiddle} `{ua : Univalence}
+    (c : C) (r rho K : R) (hrho : rho < r)
     (hq : forall w1 w2 I1 I2, Cmod (w1 - c) ≤ rho -> Cmod (w2 - c) ≤ rho
       -> has_path_integral (fun z => / (z - w1)) (Ccircle c r) (Ccircle' r) 0 (2 * pi) I1
       -> has_path_integral (fun z => / (z - w2)) (Ccircle c r) (Ccircle' r) 0 (2 * pi) I2
@@ -223,7 +229,8 @@ Section Winding.
     cbn [halve]. cfield_lra.
   Qed.
 
-  Theorem winding_circle (c w : C) (r : R) (hw : Cmod (w - c) < r)
+  Theorem winding_circle `{lem : ExcludedMiddle} `{ua : Univalence}
+    (c w : C) (r : R) (hw : Cmod (w - c) < r)
     : has_path_integral (fun z => / (z - w)) (Ccircle c r) (Ccircle' r) 0 (2 * pi)
         (C_of_R (2 * pi) * Ci).
   Proof.
@@ -265,11 +272,10 @@ Section Winding.
   Qed.
 End Winding.
 
-Example winding_circle_at_center (c : C) (r : R) (hr : 0 < r)
+Example winding_circle_at_center `{lem : ExcludedMiddle} `{ua : Univalence}
+  (c : C) (r : R) (hr : 0 < r)
   : has_path_integral (fun z => / (z - c)) (Ccircle c r) (Ccircle' r) 0 (2 * pi)
       (C_of_R (2 * pi) * Ci).
 Proof.
   refine (winding_circle c c r _). rewrite Cmod_sub_self. exact hr.
 Qed.
-
-End Classical.

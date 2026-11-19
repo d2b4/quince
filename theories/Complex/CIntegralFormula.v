@@ -32,25 +32,22 @@ From Quince.Complex Require Import CLimit CDerivative CDerivativeRational CInteg
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The slope is differentiable off the point *)
 
 (** The derivative of the quotient, which is the slope's derivative off [w]. *)
-Definition C_slope' (f f' : C -> C) (w z : C) : C
+Definition C_slope' `{lem : ExcludedMiddle} `{ua : Univalence} (f f' : C -> C) (w z : C) : C
   := (f' z * (z - w) - (f z - f w)) * / ((z - w) * (z - w)).
 
-Example C_slope'_id (w z : C) : C_slope' (fun u => u) (fun _ => 1) w z = 0.
+Example C_slope'_id `{lem : ExcludedMiddle} `{ua : Univalence}
+  (w z : C) : C_slope' (fun u => u) (fun _ => 1) w z = 0.
 Proof.
   unfold C_slope'.
   assert (e : 1 * (z - w) - (z - w) = 0) by cring_paths.
   rewrite e. cring_paths.
 Qed.
 
-Lemma C_slope_derivable (f : C -> C) (w m z l : C) (n : z <> w)
+Lemma C_slope_derivable `{lem : ExcludedMiddle} `{ua : Univalence}
+  (f : C -> C) (w m z l : C) (n : z <> w)
   (hf : C_derivable_pt_lim f z l)
   : C_derivable_pt_lim (C_slope f w m) z
       ((l * (z - w) - (f z - f w)) * / ((z - w) * (z - w))).
@@ -75,7 +72,8 @@ Qed.
 
 Section Formula.
 
-  Theorem cauchy_integral_formula (f f' : C -> C) (c : C) (R0 r : R) (hrR : r < R0)
+  Theorem cauchy_integral_formula `{lem : ExcludedMiddle} `{ua : Univalence}
+    (f f' : C -> C) (c : C) (R0 r : R) (hrR : r < R0)
     (hf : holomorphic_on (Cdisc c R0) f f') (w : C) (hw : Cmod (w - c) < r)
     : has_path_integral (fun z => f z / (z - w)) (Ccircle c r) (Ccircle' r) 0 (2 * pi)
         (C_of_R (2 * pi) * Ci * f w).
@@ -100,7 +98,8 @@ Section Formula.
   Qed.
 
   (** Beck's Theorem 4.4.1, at the centre. *)
-  Corollary cauchy_integral_formula_center (f f' : C -> C) (c : C) (R0 r : R) (hr : 0 < r)
+  Corollary cauchy_integral_formula_center `{lem : ExcludedMiddle} `{ua : Univalence}
+    (f f' : C -> C) (c : C) (R0 r : R) (hr : 0 < r)
     (hrR : r < R0) (hf : holomorphic_on (Cdisc c R0) f f')
     : has_path_integral (fun z => f z / (z - c)) (Ccircle c r) (Ccircle' r) 0 (2 * pi)
         (C_of_R (2 * pi) * Ci * f c).
@@ -109,5 +108,3 @@ Section Formula.
     rewrite Cmod_sub_self. exact hr.
   Qed.
 End Formula.
-
-End Classical.

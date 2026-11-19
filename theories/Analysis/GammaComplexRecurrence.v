@@ -42,22 +42,18 @@ From Quince.Numbers Require Import Linarith.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section Recurrence.
 
   (** * 1. The derivatives of the parts *)
 
-  Lemma Rpower_pred_mult (x a : R) (hx : 0 < x) : Rpower x a = Rpower x (a - 1) * x.
+  Lemma Rpower_pred_mult `{lem : ExcludedMiddle} `{ua : Univalence}
+    (x a : R) (hx : 0 < x) : Rpower x a = Rpower x (a - 1) * x.
   Proof.
     refine (concat _ (ap (fun y => Rpower x (a - 1) * y) (Rpower_1 x hx))).
     refine (concat _ (Rpower_plus _ _ x)). apply (ap (Rpower x)). cring_paths.
   Qed.
 
-  Lemma euler_re_succ_deriv (s : C) (x : R) (hx : 0 < x)
+  Lemma euler_re_succ_deriv `{lem : ExcludedMiddle} `{ua : Univalence} (s : C) (x : R) (hx : 0 < x)
     : derivable_pt_lim (euler_re (s + 1)) x
         (Re s * euler_re s x + -1 * Im s * euler_im s x + -1 * euler_re (s + 1) x).
   Proof.
@@ -74,7 +70,7 @@ Section Recurrence.
     rewrite (Rpower_pred_mult x (Re s) hx). cfield_paths. exact (Rlt_neq _ hx).
   Qed.
 
-  Lemma euler_im_succ_deriv (s : C) (x : R) (hx : 0 < x)
+  Lemma euler_im_succ_deriv `{lem : ExcludedMiddle} `{ua : Univalence} (s : C) (x : R) (hx : 0 < x)
     : derivable_pt_lim (euler_im (s + 1)) x
         (Re s * euler_im s x + Im s * euler_re s x + -1 * euler_im (s + 1) x).
   Proof.
@@ -93,14 +89,16 @@ Section Recurrence.
 
   (** * 2. The parts vanish at both ends *)
 
-  Lemma euler_re_succ_le (s : C) (t : R) : Rabs (euler_re (s + 1) t) ≤ Rpower t (Re s) * exp_decay 1 t.
+  Lemma euler_re_succ_le `{lem : ExcludedMiddle} `{ua : Univalence}
+    (s : C) (t : R) : Rabs (euler_re (s + 1) t) ≤ Rpower t (Re s) * exp_decay 1 t.
   Proof.
     assert (e1 : Re (s + 1) - 1 = Re s) by (cbn; cring_paths).
     pose proof (euler_re_abs_le (s + 1) t) as h. unfold euler_integrand in h.
     rewrite e1 in h. exact h.
   Qed.
 
-  Lemma euler_im_succ_le (s : C) (t : R) : Rabs (euler_im (s + 1) t) ≤ Rpower t (Re s) * exp_decay 1 t.
+  Lemma euler_im_succ_le `{lem : ExcludedMiddle} `{ua : Univalence}
+    (s : C) (t : R) : Rabs (euler_im (s + 1) t) ≤ Rpower t (Re s) * exp_decay 1 t.
   Proof.
     assert (e1 : Re (s + 1) - 1 = Re s) by (cbn; cring_paths).
     pose proof (euler_im_abs_le (s + 1) t) as h. unfold euler_integrand in h.
@@ -108,7 +106,8 @@ Section Recurrence.
   Qed.
 
   (** A function at most [tᵃ e⁻ᵗ] in modulus, [a > 0], vanishes at [0]. *)
-  Lemma power_decay_vanishes_right (F : R -> R) (a : R) (ha : 0 < a)
+  Lemma power_decay_vanishes_right `{lem : ExcludedMiddle} `{ua : Univalence}
+    (F : R -> R) (a : R) (ha : 0 < a)
     (hF : forall t, Rabs (F t) ≤ Rpower t a * exp_decay 1 t) (eps : R) (he : 0 < eps)
     : merely {d : R & prod (0 < d) (forall c, 0 < c -> c < 0 + d -> Rdist (F c) 0 < eps)}.
   Proof.
@@ -122,7 +121,8 @@ Section Recurrence.
   Qed.
 
   (** And at infinity. *)
-  Lemma power_decay_vanishes_infinity (F : R -> R) (a : R)
+  Lemma power_decay_vanishes_infinity `{lem : ExcludedMiddle} `{ua : Univalence}
+    (F : R -> R) (a : R)
     (hF : forall t, Rabs (F t) ≤ Rpower t a * exp_decay 1 t) (eps : R) (he : 0 < eps)
     : merely {B : R & forall b, B ≤ b -> Rdist (F b) 0 < eps}.
   Proof.
@@ -144,7 +144,8 @@ Section Recurrence.
   (** When [F' = p f + q g - F] on [t > 0] and [|F t| ≤ tᵃ e⁻ᵗ], the
       improper integrals of [F] over [(0, 1]] and [[1, ∞)] are [p] and
       [q] times those of [f] and [g], less [F 1] and plus [F 1]. *)
-  Lemma primitive_head (F f g : R -> R) (p q a lf lg : R) (ha : 0 < a)
+  Lemma primitive_head `{lem : ExcludedMiddle} `{ua : Univalence}
+    (F f g : R -> R) (p q a lf lg : R) (ha : 0 < a)
     (pF : forall c b, 0 < c -> c ≤ b -> Riemann_integrable F c b)
     (hd : forall x, 0 < x -> derivable_pt_lim F x (p * f x + q * g x + -1 * F x))
     (hb : forall t, Rabs (F t) ≤ Rpower t a * exp_decay 1 t)
@@ -165,7 +166,7 @@ Section Recurrence.
     cbn beta. cring_paths.
   Qed.
 
-  Lemma primitive_tail (F f g : R -> R) (p q a mf mg : R)
+  Lemma primitive_tail `{lem : ExcludedMiddle} `{ua : Univalence} (F f g : R -> R) (p q a mf mg : R)
     (pF : forall c b, 0 < c -> c ≤ b -> Riemann_integrable F c b)
     (hd : forall x, 0 < x -> derivable_pt_lim F x (p * f x + q * g x + -1 * F x))
     (hb : forall t, Rabs (F t) ≤ Rpower t a * exp_decay 1 t)
@@ -190,7 +191,8 @@ Section Recurrence.
   (** * 4. The functional equation *)
 
   (** [Γ (s + 1) = s Γ s] for [Re s > 0]. *)
-  Theorem gamma_C_succ (s : C) (hs : 0 < Re s) (hs1 : 0 < Re (s + 1))
+  Theorem gamma_C_succ `{lem : ExcludedMiddle} `{ua : Univalence}
+    (s : C) (hs : 0 < Re s) (hs1 : 0 < Re (s + 1))
     : gamma_C (s + 1) hs1 = s * gamma_C s hs.
   Proof.
     pose proof (euler_re_head s hs).2 as hr. pose proof (euler_im_head s hs).2 as hi.
@@ -208,5 +210,3 @@ Section Recurrence.
   Qed.
 
 End Recurrence.
-
-End Classical.

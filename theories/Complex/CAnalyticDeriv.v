@@ -31,16 +31,11 @@ From Quince.Complex Require Import CLimit CDerivative CPath CPathIntegral CCircl
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. A choice of value on a disc *)
 
 (** The order of [R] is decided, so values given at the points of a disc form one
     map, with any value off the disc. *)
-Lemma C_disc_values (c : C) (r : R) (P : C -> C -> Type)
+Lemma C_disc_values `{lem : ExcludedMiddle} `{ua : Univalence} (c : C) (r : R) (P : C -> C -> Type)
   (h : forall z, Cmod (z - c) < r -> {l : C & P z l})
   : {D : C -> C & forall z, Cmod (z - c) < r -> P z (D z)}.
 Proof.
@@ -56,7 +51,8 @@ Qed.
 
 (** * 2. The derived series has a sum *)
 
-Lemma C_ps_deriv_sum (a : nat -> C) (r : R) (hb : ps_bounded (fun k => Cmod (a k)) r) (c : C)
+Lemma C_ps_deriv_sum `{lem : ExcludedMiddle} `{ua : Univalence}
+  (a : nat -> C) (r : R) (hb : ps_bounded (fun k => Cmod (a k)) r) (c : C)
   : {D : C -> C & forall z, Cmod (z - c) < r
        -> C_infinite_sum (C_ps_term (C_ps_deriv_coef a) (z - c)) (D z)}.
 Proof.
@@ -75,7 +71,8 @@ Qed.
 Section Deriv.
 
   (** The coefficients on a circle are bounded at its radius, by Cauchy's estimate. *)
-  Lemma analytic_coef_bounded (f : C -> C) (c : C) (r : R) (hr : 0 < r) (a : nat -> C)
+  Lemma analytic_coef_bounded `{lem : ExcludedMiddle} `{ua : Univalence}
+    (f : C -> C) (c : C) (r : R) (hr : 0 < r) (a : nat -> C)
     (hf : forall t, 0 ≤ t -> t ≤ 2 * pi -> C_continuous_at f (Ccircle c r t))
     (ha : forall k, has_path_integral (fun z => f z / npow (z - c) (S k)) (Ccircle c r)
             (Ccircle' r) 0 (2 * pi) (C_of_R (2 * pi) * Ci * a k))
@@ -90,7 +87,8 @@ Section Deriv.
     refine (Rle_rewrite_r _ Q). cfield_lra.
   Qed.
 
-  Lemma holomorphic_deriv_at (f f' : C -> C) (c : C) (R0 : R)
+  Lemma holomorphic_deriv_at `{lem : ExcludedMiddle} `{ua : Univalence}
+    (f f' : C -> C) (c : C) (R0 : R)
     (hf : holomorphic_on (Cdisc c R0) f f') (z0 : C) (hz0 : Cmod (z0 - c) < R0)
     : {l : C & C_derivable_pt_lim f' z0 l}.
   Proof.
@@ -125,7 +123,8 @@ Section Deriv.
     exact (C_derivable_pt_lim_unique f u _ _ (HD u Lu) (hf u (Rlt_trans _ _ _ Lu r2))).
   Qed.
 
-  Corollary holomorphic_deriv_holomorphic (f f' : C -> C) (c : C) (R0 : R)
+  Corollary holomorphic_deriv_holomorphic `{lem : ExcludedMiddle} `{ua : Univalence}
+    (f f' : C -> C) (c : C) (R0 : R)
     (hf : holomorphic_on (Cdisc c R0) f f')
     : {f'' : C -> C & holomorphic_on (Cdisc c R0) f' f''}.
   Proof.
@@ -134,10 +133,8 @@ Section Deriv.
   Qed.
 End Deriv.
 
-Example holomorphic_deriv_id (c : C) (R0 : R)
+Example holomorphic_deriv_id `{lem : ExcludedMiddle} `{ua : Univalence} (c : C) (R0 : R)
   : {f'' : C -> C & holomorphic_on (Cdisc c R0) (fun _ => 1) f''}.
 Proof.
   exact (holomorphic_deriv_holomorphic _ _ c R0 (fun z _ => C_derivable_pt_lim_id z)).
 Qed.
-
-End Classical.

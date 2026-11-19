@@ -46,15 +46,11 @@ From Quince.Measure Require Import SigmaAlgebra SigmaGenerated MeasurableMap Bor
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance open_R.
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
-#[local] Instance open_vec (n : nat) : Open (Fin n -> R) := open_metric sup_dist.
+#[local] Instance open_vec `{lem : ExcludedMiddle} `{ua : Univalence}
+  (n : nat) : Open (Fin n -> R) := open_metric sup_dist.
 
 (** * 1. Listing index vectors *)
 
@@ -79,13 +75,14 @@ Qed.
 
 Section VecGrid.
 
-
   (** * 2. Grid boxes *)
 
-  Definition vec_grid_box {n : nat} (j : Fin n -> nat) : (Fin n -> R) -> HProp
+  Definition vec_grid_box `{lem : ExcludedMiddle} `{ua : Univalence}
+    {n : nat} (j : Fin n -> nat) : (Fin n -> R) -> HProp
     := fun x => Build_HProp (forall i, grid_interval (j i) (x i)).
 
-  Lemma measurable_vec_grid_box (n : nat) (j : Fin n -> nat) : is_measurable (vec_grid_box j).
+  Lemma measurable_vec_grid_box `{lem : ExcludedMiddle} `{ua : Univalence}
+    (n : nat) (j : Fin n -> nat) : is_measurable (vec_grid_box j).
   Proof.
     pose proof (istopology_metric Rdist).
     exact (measurable_fin_meet n (fun i x => grid_interval (j i) (x i))
@@ -93,12 +90,14 @@ Section VecGrid.
   Qed.
 
   (** The [m]-th grid box when it lies inside [U], else empty. *)
-  Definition vec_grid_piece {n : nat} (U : (Fin n -> R) -> HProp) (m : nat)
+  Definition vec_grid_piece `{lem : ExcludedMiddle} `{ua : Univalence}
+    {n : nat} (U : (Fin n -> R) -> HProp) (m : nat)
     : (Fin n -> R) -> HProp
     := fun x => Build_HProp (vec_grid_box (vec_index n m) x
                              * subset (vec_grid_box (vec_index n m)) U)%type.
 
-  Lemma measurable_vec_grid_piece (n : nat) (U : (Fin n -> R) -> HProp) (m : nat)
+  Lemma measurable_vec_grid_piece `{lem : ExcludedMiddle} `{ua : Univalence}
+    (n : nat) (U : (Fin n -> R) -> HProp) (m : nat)
     : is_measurable (vec_grid_piece U m).
   Proof.
     destruct (LEM (subset (vec_grid_box (vec_index n m)) U) _) as [s | ns].
@@ -109,11 +108,13 @@ Section VecGrid.
 
   (** * 3. Open subsets *)
 
-  Lemma subset_sup_vec_grid_piece (n : nat) (U : (Fin n -> R) -> HProp)
+  Lemma subset_sup_vec_grid_piece `{lem : ExcludedMiddle} `{ua : Univalence}
+    (n : nat) (U : (Fin n -> R) -> HProp)
     : subset (sup (vec_grid_piece U)) U.
   Proof. intros x w. strip_truncations. destruct w as [m [g s]]. exact (s x g). Qed.
 
-  Theorem open_sup_vec_grid_piece (n : nat) (U : (Fin n -> R) -> HProp) (oU : is_open U)
+  Theorem open_sup_vec_grid_piece `{lem : ExcludedMiddle} `{ua : Univalence}
+    (n : nat) (U : (Fin n -> R) -> HProp) (oU : is_open U)
     : subset U (sup (vec_grid_piece U)).
   Proof.
     intros x u. pose proof (fst (open_metric_iff sup_dist U) oU x u) as b.
@@ -134,7 +135,8 @@ Section VecGrid.
       change (sup_dist x y < eps). linarith.
   Qed.
 
-  Theorem measurable_vec_open (n : nat) (U : (Fin n -> R) -> HProp) (oU : is_open U)
+  Theorem measurable_vec_open `{lem : ExcludedMiddle} `{ua : Univalence}
+    (n : nat) (U : (Fin n -> R) -> HProp) (oU : is_open U)
     : is_measurable U.
   Proof.
     exact (measurable_ext _ _ (subset_sup_vec_grid_piece n U) (open_sup_vec_grid_piece n U oU)
@@ -143,7 +145,8 @@ Section VecGrid.
 
   (** The same for Analysis/OpenVec's open sets, through
       Topology/EuclideanCompact's comparison. *)
-  Lemma measurable_vec_isopen {n : nat} (W : fvec (R := R) n -> HProp) (oW : IsOpenVec W)
+  Lemma measurable_vec_isopen `{lem : ExcludedMiddle} `{ua : Univalence}
+    {n : nat} (W : fvec (R := R) n -> HProp) (oW : IsOpenVec W)
     : is_measurable W.
   Proof.
     exact (measurable_vec_open n W (snd (open_sup_iff_inner W) (fst (isopenvec_iff_open W) oW))).
@@ -151,7 +154,8 @@ Section VecGrid.
 
   (** * 4. Continuous maps *)
 
-  Theorem measurable_vec_continuous (n : nat) (f : (Fin n -> R) -> R) `{!IsContinuous f}
+  Theorem measurable_vec_continuous `{lem : ExcludedMiddle} `{ua : Univalence}
+    (n : nat) (f : (Fin n -> R) -> R) `{!IsContinuous f}
     : IsMeasurableMap f.
   Proof.
     refine (measurable_into_generated _ _ _). intros V oV.
@@ -164,7 +168,6 @@ End VecGrid.
 
 Example vec_index_last (n m : nat) : vec_index n.+1 m (inr tt) = snd (diag_pair m) := idpath.
 
-Example vec_grid_box_at (n : nat) (j : Fin n -> nat) (x : Fin n -> R)
+Example vec_grid_box_at `{lem : ExcludedMiddle} `{ua : Univalence}
+  (n : nat) (j : Fin n -> nat) (x : Fin n -> R)
   : vec_grid_box j x = Build_HProp (forall i, grid_interval (j i) (x i)) := idpath.
-
-End Classical.

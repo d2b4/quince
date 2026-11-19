@@ -42,16 +42,12 @@ From Quince.Numbers Require Import Linarith.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section Improper.
 
   (** * 1. A finite left end *)
 
-  Theorem artin_log_convex_left_at (φ : R -> R) (a b : R) (ab : a < b)
+  Theorem artin_log_convex_left_at `{lem : ExcludedMiddle} `{ua : Univalence}
+    (φ : R -> R) (a b : R) (ab : a < b)
     (hφ : forall t, a < t -> t ≤ b -> 0 < φ t) (C : R -> HProp) (hC : IsConvex R C) (F : R -> R)
     (hF : forall x, C x -> is_improper_left (artin_integrand φ x) a b (F x))
     (hpos : forall x, C x -> 0 < F x)
@@ -72,7 +68,8 @@ Section Improper.
 
   (** * 2. A finite right end *)
 
-  Theorem artin_log_convex_right (φ : R -> R) (a b : R) (ab : a < b)
+  Theorem artin_log_convex_right `{lem : ExcludedMiddle} `{ua : Univalence}
+    (φ : R -> R) (a b : R) (ab : a < b)
     (hφ : forall t, a ≤ t -> t < b -> 0 < φ t) (C : R -> HProp) (hC : IsConvex R C) (F : R -> R)
     (hF : forall x, C x -> is_improper_right (artin_integrand φ x) a b (F x))
     (hpos : forall x, C x -> 0 < F x)
@@ -95,7 +92,8 @@ Section Improper.
 
   (** Over [(a, b)]: the head [L x] over [(a, m]] plus the tail [M x]
       over [[m, b)], for any [m] between. *)
-  Theorem artin_log_convex_open (φ : R -> R) (a m b : R) (am : a < m) (mb : m < b)
+  Theorem artin_log_convex_open `{lem : ExcludedMiddle} `{ua : Univalence}
+    (φ : R -> R) (a m b : R) (am : a < m) (mb : m < b)
     (hφ : forall t, a < t -> t < b -> 0 < φ t)
     (C : R -> HProp) (hC : IsConvex R C) (L M : R -> R)
     (hL : forall x, C x -> is_improper_left (artin_integrand φ x) a m (L x))
@@ -128,5 +126,3 @@ Section Improper.
   Qed.
 
 End Improper.
-
-End Classical.

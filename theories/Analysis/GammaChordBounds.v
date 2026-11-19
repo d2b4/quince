@@ -29,24 +29,21 @@ From Quince.Numbers Require Import Linarith.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section ChordBounds.
 
   (** * 1. Artin's (2.3) for [Γ] *)
 
   (** Artin's (2.3): [Γ (x + n) = x (x + 1) ⋯ (x + n - 1) Γ x]. *)
-  Lemma gamma_ext_rising (x : R) (hx : 0 < x) (n : nat)
+  Lemma gamma_ext_rising `{lem : ExcludedMiddle} `{ua : Univalence}
+    (x : R) (hx : 0 < x) (n : nat)
     : gamma_ext (x + INR n) = rising x n * gamma_ext x.
   Proof.
     refine (rising_recurrence_on (fun y => 0 < y) _ gamma_ext gamma_ext_succ x hx n).
     intros y hy. cbn in hy |- *. linarith.
   Qed.
 
-  Lemma gamma_ext_nat_succ (n : nat) : gamma_ext (INR n + 1) = Rfact n.
+  Lemma gamma_ext_nat_succ `{lem : ExcludedMiddle} `{ua : Univalence}
+    (n : nat) : gamma_ext (INR n + 1) = Rfact n.
   Proof.
     pose proof (INR_nonneg n) as h.
     assert (hs : 0 < INR n + 1) by linarith.
@@ -55,18 +52,16 @@ Section ChordBounds.
 
   (** * 2. Two bounds from log-convexity *)
 
-  Let lg := fun y => ln (gamma_ext y).
-
-  Let conv : IsConvexOn (fun x => Build_HProp (0 < x)) lg
-    := ln_log_convex gamma_ext gamma_ext_pos gamma_ext_log_convex.
-
-  Let rec : forall x : R, 0 < x -> lg (x + 1) = ln x + lg x
-    := ln_recurrence gamma_ext gamma_ext_pos gamma_ext_succ.
-
   (** The chord on [[N, N + 1 + x]] lies above [N + 1]. *)
-  Lemma gamma_ext_lower (N x : R) (hN : 0 < N) (hx : 0 < x)
+  Lemma gamma_ext_lower `{lem : ExcludedMiddle} `{ua : Univalence}
+    (N x : R) (hN : 0 < N) (hx : 0 < x)
     : Rpower N x * gamma_ext (N + 1) ≤ gamma_ext (N + 1 + x).
   Proof.
+    pose (lg := fun y => ln (gamma_ext y)).
+    assert (conv : IsConvexOn (fun x => Build_HProp (0 < x)) lg)
+      by exact (ln_log_convex gamma_ext gamma_ext_pos gamma_ext_log_convex).
+    assert (rec : forall x : R, 0 < x -> lg (x + 1) = ln x + lg x)
+      by exact (ln_recurrence gamma_ext gamma_ext_pos gamma_ext_succ).
     assert (hx1 : 0 < 1 + x) by linarith.
     assert (hb : 0 < N + 1 + x) by linarith.
     assert (ha : 0 < N + 1) by linarith.
@@ -100,9 +95,15 @@ Section ChordBounds.
   Qed.
 
   (** The chord on [[N, N + 1]] lies above [N + x]. *)
-  Lemma gamma_ext_upper (N x : R) (hN : 0 < N) (hx : 0 < x) (hx1 : x ≤ 1)
+  Lemma gamma_ext_upper `{lem : ExcludedMiddle} `{ua : Univalence}
+    (N x : R) (hN : 0 < N) (hx : 0 < x) (hx1 : x ≤ 1)
     : gamma_ext (N + x) ≤ Rpower N x * gamma_ext N.
   Proof.
+    pose (lg := fun y => ln (gamma_ext y)).
+    assert (conv : IsConvexOn (fun x => Build_HProp (0 < x)) lg)
+      by exact (ln_log_convex gamma_ext gamma_ext_pos gamma_ext_log_convex).
+    assert (rec : forall x : R, 0 < x -> lg (x + 1) = ln x + lg x)
+      by exact (ln_recurrence gamma_ext gamma_ext_pos gamma_ext_succ).
     assert (ha : 0 < N + x) by linarith.
     apply ln_le_inv;
       [exact (gamma_ext_pos _ ha)
@@ -111,5 +112,3 @@ Section ChordBounds.
     pose proof (log_convex_upper lg conv rec N x hN hx hx1) as u. unfold lg in u. linarith.
   Qed.
 End ChordBounds.
-
-End Classical.

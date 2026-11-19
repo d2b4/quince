@@ -34,30 +34,28 @@ From Quince.Analysis Require Import Sequences FunctionLimits Continuity ExtremeV
 From Quince.Complex Require Import CLimit.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The integral *)
 
 Definition C_integrable (g : R -> C) (a b : R) : Type
   := Riemann_integrable (fun t => Re (g t)) a b * Riemann_integrable (fun t => Im (g t)) a b.
 
 (** The value of the integral, from a proof that it exists. *)
-Definition C_RiemannInt (g : R -> C) (a b : R) (pr : C_integrable g a b) : C
+Definition C_RiemannInt `{lem : ExcludedMiddle} `{ua : Univalence}
+  (g : R -> C) (a b : R) (pr : C_integrable g a b) : C
   := Build_C (RiemannInt _ a b (fst pr)) (RiemannInt _ a b (snd pr)).
 
-Definition C_has_integral (g : R -> C) (a b : R) (I : C) : Type
+Definition C_has_integral `{lem : ExcludedMiddle} `{ua : Univalence}
+  (g : R -> C) (a b : R) (I : C) : Type
   := {pr : C_integrable g a b & C_RiemannInt g a b pr = I}.
 
-Definition C_continuous_on (g : R -> C) (a b : R) : Type
+Definition C_continuous_on `{lem : ExcludedMiddle} `{ua : Univalence} (g : R -> C) (a b : R) : Type
   := continuous_on (fun t => Re (g t)) a b * continuous_on (fun t => Im (g t)) a b.
 
 (** Each part squeezed gives the integral, and the integral gives each part
     squeezed. The rules below work on the squeezed form, which carries no
     choice of integrability proof. *)
-Lemma C_has_integral_of_squeezed (g : R -> C) (a b : R) (I : C)
+Lemma C_has_integral_of_squeezed `{lem : ExcludedMiddle} `{ua : Univalence}
+  (g : R -> C) (a b : R) (I : C)
   (hr : squeezed (fun t => Re (g t)) a b (Re I)) (hi : squeezed (fun t => Im (g t)) a b (Im I))
   : C_has_integral g a b I.
 Proof.
@@ -66,14 +64,16 @@ Proof.
   - apply path_C; apply RiemannInt_squeeze; assumption.
 Qed.
 
-Lemma C_has_integral_squeezed (g : R -> C) (a b : R) (I : C) (h : C_has_integral g a b I)
+Lemma C_has_integral_squeezed `{lem : ExcludedMiddle} `{ua : Univalence}
+  (g : R -> C) (a b : R) (I : C) (h : C_has_integral g a b I)
   : squeezed (fun t => Re (g t)) a b (Re I) * squeezed (fun t => Im (g t)) a b (Im I).
 Proof.
   destruct h as [[p q] E]. destruct E. exact (integrable_squeezed _ a b p, integrable_squeezed _ a b q).
 Qed.
 
 (** The integral of a constant, by parts. *)
-Lemma C_has_integral_const (c : C) (a b : R) (hab : a ≤ b)
+Lemma C_has_integral_const `{lem : ExcludedMiddle} `{ua : Univalence}
+  (c : C) (a b : R) (hab : a ≤ b)
   : C_has_integral (fun _ => c) a b (c * C_of_R (b - a)).
 Proof.
   unshelve eexists.
@@ -81,12 +81,14 @@ Proof.
   - apply path_C; cbn; rewrite RiemannInt_const; cring_paths.
 Qed.
 
-Example C_has_integral_Ci : C_has_integral (fun _ => Ci) 0 1 (Ci * C_of_R (1 - 0)).
+Example C_has_integral_Ci `{lem : ExcludedMiddle} `{ua : Univalence}
+  : C_has_integral (fun _ => Ci) 0 1 (Ci * C_of_R (1 - 0)).
 Proof. exact (C_has_integral_const Ci 0 1 (Rlt_le_incl _ _ Rlt_0_1)). Qed.
 
 (** * 2. Uniqueness and linearity *)
 
-Lemma C_has_integral_unique (g : R -> C) (a b : R) (I J : C)
+Lemma C_has_integral_unique `{lem : ExcludedMiddle} `{ua : Univalence}
+  (g : R -> C) (a b : R) (I J : C)
   (hI : C_has_integral g a b I) (hJ : C_has_integral g a b J) : I = J.
 Proof.
   destruct hI as [p ep], hJ as [q eq]. rewrite <- ep, <- eq.
@@ -94,7 +96,8 @@ Proof.
 Qed.
 
 (** Pointwise equal maps have the same integral. *)
-Lemma C_has_integral_ext (g h : R -> C) (a b : R) (I : C) (e : forall t, g t = h t)
+Lemma C_has_integral_ext `{lem : ExcludedMiddle} `{ua : Univalence}
+  (g h : R -> C) (a b : R) (I : C) (e : forall t, g t = h t)
   (hg : C_has_integral g a b I) : C_has_integral h a b I.
 Proof.
   destruct (C_has_integral_squeezed _ a b I hg) as [r i].
@@ -104,7 +107,8 @@ Proof.
 Qed.
 
 (** Maps that agree off the ends have the same integral. *)
-Lemma C_has_integral_agree_open (g h : R -> C) (a b : R) (I : C) (hab : a ≤ b)
+Lemma C_has_integral_agree_open `{lem : ExcludedMiddle} `{ua : Univalence}
+  (g h : R -> C) (a b : R) (I : C) (hab : a ≤ b)
   (e : forall t, a < t -> t < b -> g t = h t)
   (hh : C_has_integral h a b I) : C_has_integral g a b I.
 Proof.
@@ -119,7 +123,8 @@ Proof.
   - rewrite <- E. apply path_C; apply RiemannInt_agree_open; assumption.
 Qed.
 
-Lemma C_has_integral_plus (g h : R -> C) (a b : R) (I J : C)
+Lemma C_has_integral_plus `{lem : ExcludedMiddle} `{ua : Univalence}
+  (g h : R -> C) (a b : R) (I J : C)
   (hg : C_has_integral g a b I) (hh : C_has_integral h a b J)
   : C_has_integral (fun t => g t + h t) a b (I + J).
 Proof.
@@ -131,7 +136,8 @@ Proof.
 Qed.
 
 (** Multiplication by a constant mixes the two parts. *)
-Lemma C_has_integral_scal (k : C) (g : R -> C) (a b : R) (I : C)
+Lemma C_has_integral_scal `{lem : ExcludedMiddle} `{ua : Univalence}
+  (k : C) (g : R -> C) (a b : R) (I : C)
   (hg : C_has_integral g a b I) : C_has_integral (fun t => k * g t) a b (k * I).
 Proof.
   destruct (C_has_integral_squeezed _ a b I hg) as [r i].
@@ -150,14 +156,16 @@ Proof.
     cbn. cring_paths.
 Qed.
 
-Lemma C_has_integral_linear (g h : R -> C) (k : C) (a b : R) (I J : C)
+Lemma C_has_integral_linear `{lem : ExcludedMiddle} `{ua : Univalence}
+  (g h : R -> C) (k : C) (a b : R) (I J : C)
   (hg : C_has_integral g a b I) (hh : C_has_integral h a b J)
   : C_has_integral (fun t => g t + k * h t) a b (I + k * J).
 Proof. exact (C_has_integral_plus _ _ a b _ _ hg (C_has_integral_scal k h a b J hh)). Qed.
 
 (** * 3. Adjacent intervals *)
 
-Lemma C_has_integral_Chasles (g : R -> C) (a c b : R) (I J : C)
+Lemma C_has_integral_Chasles `{lem : ExcludedMiddle} `{ua : Univalence}
+  (g : R -> C) (a c b : R) (I J : C)
   (h1 : C_has_integral g a c I) (h2 : C_has_integral g c b J)
   : C_has_integral g a b (I + J).
 Proof.
@@ -172,14 +180,16 @@ Qed.
 
 Section Continuous.
 
-  Lemma C_continuous_integrable (g : R -> C) (a b : R) (hab : a ≤ b)
+  Lemma C_continuous_integrable `{lem : ExcludedMiddle} `{ua : Univalence}
+    (g : R -> C) (a b : R) (hab : a ≤ b)
     (hc : C_continuous_on g a b) : C_integrable g a b.
   Proof.
     exact (continuity_implies_RiemannInt _ a b hab (fst hc),
            continuity_implies_RiemannInt _ a b hab (snd hc)).
   Qed.
 
-  Lemma C_continuous_integral (g : R -> C) (a b : R) (hab : a ≤ b)
+  Lemma C_continuous_integral `{lem : ExcludedMiddle} `{ua : Univalence}
+    (g : R -> C) (a b : R) (hab : a ≤ b)
     (hc : C_continuous_on g a b) : {I : C & C_has_integral g a b I}.
   Proof.
     pose proof (C_continuous_integrable g a b hab hc) as pr.
@@ -190,7 +200,7 @@ End Continuous.
 (** * 5. The bound *)
 
 (** A nonzero complex number rotated onto its modulus. *)
-Lemma C_rotate (I : C) (n : I <> 0)
+Lemma C_rotate `{lem : ExcludedMiddle} `{ua : Univalence} (I : C) (n : I <> 0)
   : {u : C & prod (Cmod u = 1) (u * I = C_of_R (Cmod I))}.
 Proof.
   pose proof (Cmod_pos I n) as P.
@@ -203,7 +213,8 @@ Proof.
 Qed.
 
 (** The modulus of an integral is at most the integral of a bound of [|g|]. *)
-Theorem C_has_integral_mod_le (g : R -> C) (a b : R) (I : C) (hg : C_has_integral g a b I)
+Theorem C_has_integral_mod_le `{lem : ExcludedMiddle} `{ua : Univalence}
+  (g : R -> C) (a b : R) (I : C) (hg : C_has_integral g a b I)
   (w : R -> R) (pw : Riemann_integrable w a b) (hab : a ≤ b)
   (hw : forall t, a ≤ t -> t ≤ b -> Cmod (g t) ≤ w t)
   : Cmod I ≤ RiemannInt w a b pw.
@@ -224,7 +235,8 @@ Proof.
     rewrite Cmod_mult, mu. refine (Rle_rewrite_l _ (hw t h1 h2)). cring_paths.
 Qed.
 
-Theorem C_has_integral_bound (g : R -> C) (a b M : R) (hab : a ≤ b) (I : C)
+Theorem C_has_integral_bound `{lem : ExcludedMiddle} `{ua : Univalence}
+  (g : R -> C) (a b M : R) (hab : a ≤ b) (I : C)
   (h : C_has_integral g a b I) (hM : forall t, a ≤ t -> t ≤ b -> Cmod (g t) ≤ M)
   : Cmod I ≤ M * (b - a).
 Proof.
@@ -232,5 +244,3 @@ Proof.
   refine (Rle_rewrite_r (RiemannInt_const M a b pM) _).
   exact (C_has_integral_mod_le g a b I h _ pM hab hM).
 Qed.
-
-End Classical.

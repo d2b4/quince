@@ -27,12 +27,7 @@ From Quince.Analysis Require Import Rpower Sqrt Pi TaylorPoly GammaReal GammaCon
 From Quince.Numbers Require Import Linarith.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
-Lemma INR_half_pos (n : nat) : 0 < INR n + / 2.
+Lemma INR_half_pos `{lem : ExcludedMiddle} `{ua : Univalence} (n : nat) : 0 < INR n + / 2.
 Proof. pose proof (INR_nonneg n). pose proof (Rinv_pos 2 Rlt_0_2). linarith. Qed.
 
 Section HalfIntegers.
@@ -40,13 +35,15 @@ Section HalfIntegers.
   (** * 1. The half-integers *)
 
   (** [Γ s] depends on [s] alone, not on the proof that [s > 0]. *)
-  Lemma gamma_path (s t : R) (hs : 0 < s) (ht : 0 < t) (e : s = t) : gamma s hs = gamma t ht.
+  Lemma gamma_path `{lem : ExcludedMiddle} `{ua : Univalence}
+    (s t : R) (hs : 0 < s) (ht : 0 < t) (e : s = t) : gamma s hs = gamma t ht.
   Proof. destruct e. exact (ap (gamma s) (path_ishprop hs ht)). Qed.
 
   (** [Γ (n + 1 / 2)]. *)
-  Definition gamma_half_int (n : nat) : R := gamma (INR n + / 2) (INR_half_pos n).
+  Definition gamma_half_int `{lem : ExcludedMiddle} `{ua : Univalence}
+    (n : nat) : R := gamma (INR n + / 2) (INR_half_pos n).
 
-  Lemma gamma_half_int_succ (n : nat)
+  Lemma gamma_half_int_succ `{lem : ExcludedMiddle} `{ua : Univalence} (n : nat)
     : gamma_half_int (S n) = (INR n + / 2) * gamma_half_int n.
   Proof.
     unfold gamma_half_int.
@@ -55,19 +52,20 @@ Section HalfIntegers.
     change (INR (S n)) with (1 + INR n). cring_paths.
   Qed.
 
-  Lemma gamma_half_int_0 : gamma_half_int 0 = sqrt pi.
+  Lemma gamma_half_int_0 `{lem : ExcludedMiddle} `{ua : Univalence} : gamma_half_int 0 = sqrt pi.
   Proof.
     unfold gamma_half_int. refine (gamma_path _ _ _ (Rinv_pos 2 Rlt_0_2) _ @ gamma_half _).
     change (INR 0) with (0 : R). cring_paths.
   Qed.
 
-  Example gamma_three_halves : gamma_half_int 1 = / 2 * sqrt pi.
+  Example gamma_three_halves `{lem : ExcludedMiddle} `{ua : Univalence}
+    : gamma_half_int 1 = / 2 * sqrt pi.
   Proof.
     rewrite gamma_half_int_succ, gamma_half_int_0. change (INR 0) with (0 : R). cring_paths.
   Qed.
 
   (** [Γ (n + 1 / 2) 4ⁿ n! = (2n)! √π]. *)
-  Lemma gamma_half_int_closed (n : nat)
+  Lemma gamma_half_int_closed `{lem : ExcludedMiddle} `{ua : Univalence} (n : nat)
     : gamma_half_int n * (pow 4 n * Rfact n) = Rfact (n + n)%nat * sqrt pi.
   Proof.
     induction n as [| n IH].
@@ -87,7 +85,8 @@ Section HalfIntegers.
   (** * 2. The bounds *)
 
   (** Log-convexity at weight [1 / 2], squared. *)
-  Lemma gamma_mid_sq (x y : R) (hx : 0 < x) (hy : 0 < y) (hz : 0 < / 2 * x + (1 - / 2) * y)
+  Lemma gamma_mid_sq `{lem : ExcludedMiddle} `{ua : Univalence}
+    (x y : R) (hx : 0 < x) (hy : 0 < y) (hz : 0 < / 2 * x + (1 - / 2) * y)
     : gamma _ hz * gamma _ hz ≤ gamma x hx * gamma y hy.
   Proof.
     pose proof (gamma_log_convex x y (/ 2) hx hy (Rlt_le_incl _ _ (Rinv_pos 2 Rlt_0_2))) as c.
@@ -102,7 +101,7 @@ Section HalfIntegers.
   Qed.
 
   (** [m Γ (m + 1 / 2)² ≤ (m!)²] for [m = n + 1], from [m] and [m + 1]. *)
-  Lemma gamma_half_int_upper (n : nat)
+  Lemma gamma_half_int_upper `{lem : ExcludedMiddle} `{ua : Univalence} (n : nat)
     : INR (S n) * (gamma_half_int (S n) * gamma_half_int (S n)) ≤ Rfact (S n) * Rfact (S n).
   Proof.
     assert (hx : 0 < INR n + 1) by (pose proof (INR_nonneg n); linarith).
@@ -121,7 +120,7 @@ Section HalfIntegers.
 
   (** [(m!)² ≤ (m + 1 / 2) Γ (m + 1 / 2)²] for [m = n + 1], from
       [m + 1 / 2] and [m + 3 / 2]. *)
-  Lemma gamma_half_int_lower (n : nat)
+  Lemma gamma_half_int_lower `{lem : ExcludedMiddle} `{ua : Univalence} (n : nat)
     : Rfact (S n) * Rfact (S n)
       ≤ (INR (S n) + / 2) * (gamma_half_int (S n) * gamma_half_int (S n)).
   Proof.
@@ -139,5 +138,3 @@ Section HalfIntegers.
   Qed.
 
 End HalfIntegers.
-
-End Classical.

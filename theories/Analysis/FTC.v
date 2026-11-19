@@ -30,16 +30,12 @@ From Quince.Analysis Require Import Exp ExpDerivative Continuity Derivatives Ext
 From Quince.Analysis Require Import DarbouxSums Integral IntegralContinuous IncrementBound.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section FTC.
 
   (** * 1. Darboux sums and increments *)
 
-  Lemma lower_le_increment (F f : R -> R) (a b s : R) (h : lower_sum f a b s)
+  Lemma lower_le_increment `{lem : ExcludedMiddle} `{ua : Univalence}
+    (F f : R -> R) (a b s : R) (h : lower_sum f a b s)
     : (forall x, a ≤ x -> x ≤ b -> derivable_pt_lim F x (f x)) -> s ≤ F b - F a.
   Proof.
     induction h as [a | a c b m s ac hm h IH]; intro hF.
@@ -51,7 +47,8 @@ Section FTC.
       exact (increment_ge_const F f a c m ac (fun x h1 h2 => hF x h1 (Rle_trans _ _ _ h2 cb)) hm).
   Qed.
 
-  Lemma upper_ge_increment (F f : R -> R) (a b S : R) (h : upper_sum f a b S)
+  Lemma upper_ge_increment `{lem : ExcludedMiddle} `{ua : Univalence}
+    (F f : R -> R) (a b S : R) (h : upper_sum f a b S)
     : (forall x, a ≤ x -> x ≤ b -> derivable_pt_lim F x (f x)) -> F b - F a ≤ S.
   Proof.
     induction h as [a | a c b M S ac hM h IH]; intro hF.
@@ -64,7 +61,8 @@ Section FTC.
 
   (** * 2. The fundamental theorem *)
 
-  Theorem FTC_Riemann (F f : R -> R) (a b : R) (pr : Riemann_integrable f a b)
+  Theorem FTC_Riemann `{lem : ExcludedMiddle} `{ua : Univalence}
+    (F f : R -> R) (a b : R) (pr : Riemann_integrable f a b)
     (hF : forall x, a ≤ x -> x ≤ b -> derivable_pt_lim F x (f x))
     : RiemannInt f a b pr = F b - F a.
   Proof.
@@ -73,7 +71,8 @@ Section FTC.
     - intros S hS. exact (upper_ge_increment F f a b S hS hF).
   Qed.
 
-  Lemma RiemannInt_exp (a b : R) (pr : Riemann_integrable exp a b)
+  Lemma RiemannInt_exp `{lem : ExcludedMiddle} `{ua : Univalence}
+    (a b : R) (pr : Riemann_integrable exp a b)
     : RiemannInt exp a b pr = exp b - exp a.
   Proof. exact (FTC_Riemann exp exp a b pr (fun x _ _ => derivable_pt_lim_exp x)). Qed.
 
@@ -83,9 +82,7 @@ End FTC.
 
 (** The integrability of [exp] here is that of a continuous function,
     which Analysis/IntegralContinuous proves under [ExcludedMiddle]. *)
-Example RiemannInt_exp_01 : RiemannInt exp 0 1
+Example RiemannInt_exp_01 `{lem : ExcludedMiddle} `{ua : Univalence} : RiemannInt exp 0 1
     (continuity_implies_RiemannInt exp 0 1 (Rlt_le_incl _ _ Rlt_0_1) (fun x _ _ => continuity_exp x))
   = exp 1 - 1.
 Proof. rewrite RiemannInt_exp, exp_0. reflexivity. Qed.
-
-End Classical.

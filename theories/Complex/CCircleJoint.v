@@ -18,22 +18,18 @@ From Quince.Analysis Require Import Sequences Derivatives ParamContinuity JointC
 From Quince.Complex Require Import CLimit CPath CSegment CCircle.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
-Lemma Ccircle_radius_deriv (c : C) (s t : R)
+Lemma Ccircle_radius_deriv `{lem : ExcludedMiddle} `{ua : Univalence} (c : C) (s t : R)
   : path_deriv (fun r => Ccircle c r t) s (Build_C (cos t) (sin t)).
 Proof. exact (path_deriv_line c _ s). Qed.
 
-Lemma Ccircle'_unit (r t : R)
+Lemma Ccircle'_unit `{lem : ExcludedMiddle} `{ua : Univalence} (r t : R)
   : Ccircle' r t = C_of_R r * Ci * Build_C (cos t) (sin t).
 Proof. apply path_C; cbn; cring_paths. Qed.
 
 (** A map continuous at the value of a jointly continuous [k] is jointly
     continuous after it. *)
-Lemma cont2_C_comp (H : C -> C) (k : R -> R -> C) (t0 x0 : R)
+Lemma cont2_C_comp `{lem : ExcludedMiddle} `{ua : Univalence}
+  (H : C -> C) (k : R -> R -> C) (t0 x0 : R)
   (hre : cont2_at (fun t x => Re (k t x)) t0 x0)
   (him : cont2_at (fun t x => Im (k t x)) t0 x0)
   (hH : C_continuous_at H (k t0 x0)) (eps : R) (he : 0 < eps)
@@ -64,20 +60,21 @@ Qed.
 
 Section Joint.
 
-
-  Lemma cont2_sin (t0 x0 : R) : cont2_at (fun _ x => sin x) t0 x0.
+  Lemma cont2_sin `{lem : ExcludedMiddle} `{ua : Univalence}
+    (t0 x0 : R) : cont2_at (fun _ x => sin x) t0 x0.
   Proof.
     refine (cont2_comp sin (fun _ x => x) t0 x0 (cont2_snd t0 x0) _).
     exact (derivable_continuous_pt _ _ _ (derivable_pt_lim_sin x0)).
   Qed.
 
-  Lemma cont2_cos (t0 x0 : R) : cont2_at (fun _ x => cos x) t0 x0.
+  Lemma cont2_cos `{lem : ExcludedMiddle} `{ua : Univalence}
+    (t0 x0 : R) : cont2_at (fun _ x => cos x) t0 x0.
   Proof.
     refine (cont2_comp cos (fun _ x => x) t0 x0 (cont2_snd t0 x0) _).
     exact (derivable_continuous_pt _ _ _ (derivable_pt_lim_cos x0)).
   Qed.
 
-  Lemma cont2_Ccircle_Re (c : C) (t0 x0 : R)
+  Lemma cont2_Ccircle_Re `{lem : ExcludedMiddle} `{ua : Univalence} (c : C) (t0 x0 : R)
     : cont2_at (fun s x => Re (Ccircle c s x)) t0 x0.
   Proof.
     refine (cont2_plus _ _ t0 x0 (cont2_const _ t0 x0) _).
@@ -85,7 +82,7 @@ Section Joint.
     refine (cont2_opp _ t0 x0 (cont2_mult _ _ t0 x0 (cont2_const _ t0 x0) (cont2_sin t0 x0))).
   Qed.
 
-  Lemma cont2_Ccircle_Im (c : C) (t0 x0 : R)
+  Lemma cont2_Ccircle_Im `{lem : ExcludedMiddle} `{ua : Univalence} (c : C) (t0 x0 : R)
     : cont2_at (fun s x => Im (Ccircle c s x)) t0 x0.
   Proof.
     refine (cont2_plus _ _ t0 x0 (cont2_const _ t0 x0) _).
@@ -94,7 +91,7 @@ Section Joint.
   Qed.
 
   (** The real part of [K (c + s u x) * u x] is jointly continuous. *)
-  Lemma cont2_radial_Re (K : C -> C) (c : C) (s0 x0 : R)
+  Lemma cont2_radial_Re `{lem : ExcludedMiddle} `{ua : Univalence} (K : C -> C) (c : C) (s0 x0 : R)
     (hK : C_continuous_at K (Ccircle c s0 x0))
     : cont2_at (fun s x => Re (K (Ccircle c s x) * Build_C (cos x) (sin x))) s0 x0.
   Proof.
@@ -115,5 +112,3 @@ Section Joint.
   Qed.
 
 End Joint.
-
-End Classical.

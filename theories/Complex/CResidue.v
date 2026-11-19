@@ -25,38 +25,34 @@ From Quince.Complex Require Import CDerivative CIntegral CPathIntegral CCircle C
   CDiscPrimitive CCoefficient CAnalyticDeriv CPrincipalPart.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section Residue.
-
 
   (** * 1. Poles and residues *)
 
   (** [res] is the residue of [f] at [p]: the integral of [f] around every small
       circle about [p] is [2πi res]. *)
-  Definition IsResidue (f : C -> C) (p res : C) : Type
+  Definition IsResidue `{lem : ExcludedMiddle} `{ua : Univalence} (f : C -> C) (p res : C) : Type
     := merely {rho : R & ((0 < rho) * (forall s, 0 < s -> s ≤ rho
          -> has_path_integral f (Ccircle p s) (Ccircle' s) 0 (2 * pi)%hierarchy
               (C_of_R (2 * pi) * Ci * res)%hierarchy))%type}.
 
   (** Near [p], [f] is [g / (z - p)ᵐ] with [g] holomorphic. *)
-  Definition IsPole (f : C -> C) (p : C) : Type
+  Definition IsPole `{lem : ExcludedMiddle} `{ua : Univalence} (f : C -> C) (p : C) : Type
     := {m : nat & {g : C -> C & {g' : C -> C & {rho : R & ((0 < rho)
          * holomorphic_on (Cdisc p rho) g g'
          * (forall z, Cdisc p rho z -> z <> p -> f z = g z / npow (z - p) m))%type}}}}.
 
   (** [1 / (z - p)] has residue [1] at [p], and a pole there of order one. *)
-  Example isresidue_inv (p : C) : IsResidue (fun z => / (z - p)) p 1.
+  Example isresidue_inv `{lem : ExcludedMiddle} `{ua : Univalence}
+    (p : C) : IsResidue (fun z => / (z - p)) p 1.
   Proof.
     apply tr. exists 1. refine (Rlt_0_1, fun s hs _ => _).
     assert (e : C_of_R (2 * pi) * Ci * 1 = C_of_R (2 * pi) * Ci) by cring_paths.
     rewrite e. exact (Ccircle_integral_inv p s hs).
   Qed.
 
-  Example ispole_inv (p : C) : IsPole (fun z => / (z - p)) p.
+  Example ispole_inv `{lem : ExcludedMiddle} `{ua : Univalence}
+    (p : C) : IsPole (fun z => / (z - p)) p.
   Proof.
     refine (1%nat; (fun _ => 1; (fun _ => 0; (1; ((Rlt_0_1, fun z _ => _), fun z _ _ => _))))).
     - exact (C_derivable_pt_lim_const 1 z).
@@ -65,12 +61,14 @@ Section Residue.
 
   (** * 2. The residue is the principal part's coefficient *)
 
-  Lemma Ccircle_center_dist (p : C) (s : R) (hs : 0 < s) : Cmod (p - p) < s.
+  Lemma Ccircle_center_dist `{lem : ExcludedMiddle} `{ua : Univalence}
+    (p : C) (s : R) (hs : 0 < s) : Cmod (p - p) < s.
   Proof.
     assert (e : p - p = 0) by cring_paths. rewrite e, Cmod_0. exact hs.
   Qed.
 
-  Lemma Cdisc_circle (p : C) (rho s t : R) (hs : 0 ≤ s) (hl : s < rho)
+  Lemma Cdisc_circle `{lem : ExcludedMiddle} `{ua : Univalence}
+    (p : C) (rho s t : R) (hs : 0 ≤ s) (hl : s < rho)
     : Cdisc p rho (Ccircle p s t).
   Proof.
     unfold Cdisc. rewrite (Ccircle_dist p s t hs). exact hl.
@@ -78,7 +76,8 @@ Section Residue.
 
   (** On a disc, a map with a derivative at every point integrates to [0] around
       a circle in it. *)
-  Lemma Ccircle_integral_disc (h : C -> C) (c : C) (rho r : R) (hr : 0 ≤ r) (hl : r < rho)
+  Lemma Ccircle_integral_disc `{lem : ExcludedMiddle} `{ua : Univalence}
+    (h : C -> C) (c : C) (rho r : R) (hr : 0 ≤ r) (hl : r < rho)
     (hh : forall z, Cdisc c rho z -> {l : C & C_derivable_pt_lim h z l})
     : has_path_integral h (Ccircle c r) (Ccircle' r) 0 (2 * pi) 0.
   Proof.
@@ -92,7 +91,8 @@ Section Residue.
              (fun t _ _ => Cdisc_circle c rho r t hr hl)).
   Qed.
 
-  Lemma residue_coefficient (f P h : C -> C) (p a res : C) (rho : R) (prho : 0 < rho)
+  Lemma residue_coefficient `{lem : ExcludedMiddle} `{ua : Univalence}
+    (f P h : C -> C) (p a res : C) (rho : R) (prho : 0 < rho)
     (hP : IsPrincipalPart p P a)
     (hh : forall z, Cdisc p rho z -> {l : C & C_derivable_pt_lim h z l})
     (he : forall z, Cdisc p rho z -> z <> p -> f z = P z + h z)
@@ -130,5 +130,3 @@ Section Residue.
   Qed.
 
 End Residue.
-
-End Classical.

@@ -32,16 +32,11 @@ From Quince.Analysis Require Import Continuity ExtremeValue Derivatives Exp Sqrt
   GaussianDerivative.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section Gaussian.
 
   (** * 1. [G² + B] is constant *)
 
-  Lemma gauss_sum_0 : gauss_sum 0 = pi / 4.
+  Lemma gauss_sum_0 `{lem : ExcludedMiddle} `{ua : Univalence} : gauss_sum 0 = pi / 4.
   Proof.
     assert (e : forall x, gauss_param 0 x = atan_density x).
     { intro x. unfold gauss_param. refine (ap (fun w => w * _) (ap exp _ @ exp_0) @ Rmult_1_l _).
@@ -51,7 +46,7 @@ Section Gaussian.
     rewrite RiemannInt_atan_density. cring_paths.
   Qed.
 
-  Theorem gauss_sum_const (T : R) : gauss_sum T = pi / 4.
+  Theorem gauss_sum_const `{lem : ExcludedMiddle} `{ua : Univalence} (T : R) : gauss_sum T = pi / 4.
   Proof.
     refine (_ @ gauss_sum_0).
     assert (hc : forall a b, continuous_on gauss_sum a b).
@@ -65,7 +60,8 @@ Section Gaussian.
 
   (** * 2. Bounds on [B] and [G] *)
 
-  Lemma gauss_param_bounds (T y : R) (h1 : 0 ≤ y) (h2 : y ≤ 1)
+  Lemma gauss_param_bounds `{lem : ExcludedMiddle} `{ua : Univalence}
+    (T y : R) (h1 : 0 ≤ y) (h2 : y ≤ 1)
     : prod (0 ≤ gauss_param T y) (gauss_param T y ≤ exp (- (T * T))).
   Proof.
     pose proof (Rlt_le_incl _ _ (exp_pos (- (T * T * (1 + y * y))))) as e0.
@@ -76,7 +72,8 @@ Section Gaussian.
     exact (Rle_rewrite_l (Rmult_1_r _) (Rmult_le_compat_l _ _ _ (Rle_0_sqr T) (one_plus_sqr_ge_1 y))).
   Qed.
 
-  Lemma gauss_B_bounds (T : R) : prod (0 ≤ gauss_B T) (gauss_B T ≤ exp (- (T * T))).
+  Lemma gauss_B_bounds `{lem : ExcludedMiddle} `{ua : Univalence}
+    (T : R) : prod (0 ≤ gauss_B T) (gauss_B T ≤ exp (- (T * T))).
   Proof.
     destruct (RiemannInt_bounds (gauss_param T) 0 1 0 (exp (- (T * T))) (gauss_param_integrable T)
                 (fun y h1 h2 => fst (gauss_param_bounds T y h1 h2))
@@ -86,10 +83,12 @@ Section Gaussian.
     - refine (Rle_rewrite_r _ u). cring_paths.
   Qed.
 
-  Lemma gauss_integrable (a b : R) (ab : a ≤ b) : Riemann_integrable gauss a b.
+  Lemma gauss_integrable `{lem : ExcludedMiddle} `{ua : Univalence}
+    (a b : R) (ab : a ≤ b) : Riemann_integrable gauss a b.
   Proof. exact (continuity_implies_RiemannInt gauss a b ab (fun x _ _ => continuity_gauss x)). Qed.
 
-  Lemma gauss_G_nonneg (T : R) (hT : 0 ≤ T) : 0 ≤ gauss_G T.
+  Lemma gauss_G_nonneg `{lem : ExcludedMiddle} `{ua : Univalence}
+    (T : R) (hT : 0 ≤ T) : 0 ≤ gauss_G T.
   Proof.
     unfold gauss_G. rewrite (primitive_le gauss continuity_gauss 0 T hT (gauss_integrable 0 T hT)).
     refine (Rle_rewrite_l _ (fst (RiemannInt_bounds gauss 0 T 0 1 (gauss_integrable 0 T hT)
@@ -101,21 +100,22 @@ Section Gaussian.
 
   (** * 3. The limit of [G] *)
 
-  Definition gauss_half : R := sqrt pi / 2.
+  Definition gauss_half `{lem : ExcludedMiddle} `{ua : Univalence} : R := sqrt pi / 2.
 
-  Example gauss_half_unfold : gauss_half = sqrt pi / 2 := idpath.
+  Example gauss_half_unfold `{lem : ExcludedMiddle} `{ua : Univalence}
+    : gauss_half = sqrt pi / 2 := idpath.
 
-  Lemma gauss_half_pos : 0 < gauss_half.
+  Lemma gauss_half_pos `{lem : ExcludedMiddle} `{ua : Univalence} : 0 < gauss_half.
   Proof. exact (Rdiv_pos _ _ (sqrt_lt_pos _ pi_pos) Rlt_0_2). Qed.
 
-  Lemma gauss_half_sq : gauss_half * gauss_half = pi / 4.
+  Lemma gauss_half_sq `{lem : ExcludedMiddle} `{ua : Univalence} : gauss_half * gauss_half = pi / 4.
   Proof.
     refine (_ @ ap (fun w => w / 4) (sqrt_sqrt pi (Rlt_le_incl _ _ pi_pos))).
     unfold gauss_half. pose proof Rlt_0_2 as p2. pose proof (Rplus_lt_0_compat _ _ Rlt_0_1 (Rplus_lt_0_compat _ _ Rlt_0_1 p2)) as p4.
     cfield_paths; repeat split; apply Rlt_neq; assumption.
   Qed.
 
-  Lemma dist_sq_bound (g s : R) (hg : 0 ≤ g) (hs : 0 < s)
+  Lemma dist_sq_bound `{lem : ExcludedMiddle} `{ua : Univalence} (g s : R) (hg : 0 ≤ g) (hs : 0 < s)
     : s * Rdist g s ≤ Rdist (g * g) (s * s).
   Proof.
     assert (e : g * g - s * s = (g + s) * (g - s)) by cring_paths.
@@ -125,7 +125,8 @@ Section Gaussian.
     exact (Rmult_le_compat_r _ _ _ (Rabs_pos _) (Rle_rewrite_r (Rplus_comm _ _) (Rle_plus_nonneg s g hg))).
   Qed.
 
-  Lemma exp_sqr_small (d T : R) (hd : 0 < d) (hT : Rmax 1 (/ d) ≤ T) : exp (- (T * T)) < d.
+  Lemma exp_sqr_small `{lem : ExcludedMiddle} `{ua : Univalence}
+    (d T : R) (hd : 0 < d) (hT : Rmax 1 (/ d) ≤ T) : exp (- (T * T)) < d.
   Proof.
     pose proof (Rle_trans _ _ _ (Rmax_l _ _) hT) as T1.
     refine (Rle_lt_trans _ _ _ (exp_le _ _ (Ropp_le_contravar _ _ _)) (exp_decay_small 1 d T Rlt_0_1 hd _)).
@@ -135,7 +136,7 @@ Section Gaussian.
       pose proof Rlt_0_1 as p1. cfield_paths; repeat split; apply Rlt_neq; assumption.
   Qed.
 
-  Lemma gauss_G_limit (eps : R) (he : 0 < eps)
+  Lemma gauss_G_limit `{lem : ExcludedMiddle} `{ua : Univalence} (eps : R) (he : 0 < eps)
     : {B : R & forall T, B ≤ T -> Rdist (gauss_G T) gauss_half < eps}.
   Proof.
     pose proof gauss_half_pos as hs. pose proof (Rmult_lt_0_compat _ _ hs he) as hd.
@@ -155,7 +156,8 @@ Section Gaussian.
 
   (** * 4. The integral over the half-lines and the line *)
 
-  Theorem improper_gauss_from : is_improper_from gauss 0 gauss_half.
+  Theorem improper_gauss_from `{lem : ExcludedMiddle} `{ua : Univalence}
+    : is_improper_from gauss 0 gauss_half.
   Proof.
     refine (fun b hb => gauss_integrable 0 b hb, fun eps he => tr _).
     destruct (gauss_G_limit eps he) as [B hB]. exists B. intros b pr hb.
@@ -163,7 +165,8 @@ Section Gaussian.
     rewrite <- (primitive_le gauss continuity_gauss 0 b b0 pr). exact (hB b hb).
   Qed.
 
-  Lemma RiemannInt_gauss_neg (A : R) (hA : A ≤ 0) (pr : Riemann_integrable gauss A 0)
+  Lemma RiemannInt_gauss_neg `{lem : ExcludedMiddle} `{ua : Univalence}
+    (A : R) (hA : A ≤ 0) (pr : Riemann_integrable gauss A 0)
     : RiemannInt gauss A 0 pr = gauss_G (- A).
   Proof.
     pose proof (Ropp_0_le A hA) as hA'.
@@ -185,7 +188,8 @@ Section Gaussian.
     rewrite <- e1. unfold gauss_G. cring_paths.
   Qed.
 
-  Theorem improper_gauss_to : is_improper_to gauss 0 gauss_half.
+  Theorem improper_gauss_to `{lem : ExcludedMiddle} `{ua : Univalence}
+    : is_improper_to gauss 0 gauss_half.
   Proof.
     refine (fun A hA => gauss_integrable A 0 hA, fun eps he => tr _).
     destruct (gauss_G_limit eps he) as [B hB]. exists (- B). intros A pr hA.
@@ -193,7 +197,8 @@ Section Gaussian.
     exact (hB (- A) (Rle_rewrite_l (Ropp_involutive B) (Ropp_le_contravar _ _ hA))).
   Qed.
 
-  Theorem gaussian_integral : is_improper gauss (sqrt pi).
+  Theorem gaussian_integral `{lem : ExcludedMiddle} `{ua : Univalence}
+    : is_improper gauss (sqrt pi).
   Proof.
     refine (transport (is_improper gauss) _ (improper_of_halves gauss 0 _ _ improper_gauss_to
                                               improper_gauss_from)).
@@ -201,5 +206,3 @@ Section Gaussian.
   Qed.
 
 End Gaussian.
-
-End Classical.

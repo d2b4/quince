@@ -34,11 +34,6 @@ From Quince.Measure Require Import MeasurableMap Borel ExtendedReal ExtendedArit
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 #[local] Existing Instance measurable_ennreal.
@@ -48,12 +43,12 @@ Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 Section ShearedPlaneLimit.
 
-
   Local Notation en n := (/ INR (S n)).
 
   (** * 1. The difference on the plane *)
 
-  Lemma integrable_plane_diff `{HasTrChoice 0 nat} (h g : R -> R) `{!IsIntegrable lebesgue h}
+  Lemma integrable_plane_diff `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{HasTrChoice 0 nat} (h g : R -> R) `{!IsIntegrable lebesgue h}
     `{!IsIntegrable lebesgue g} (ng : forall u, 0 ≤ g u) (e : R)
     : IsIntegrable (prod_measure lebesgue lebesgue)
         (fun p : R * R => Rabs (h (fst p - e * snd p) * g (snd p) - h (fst p) * g (snd p))).
@@ -71,14 +66,15 @@ Section ShearedPlaneLimit.
   Qed.
 
   (** The modulus of continuity of translation in [L¹]. *)
-  Definition translate_mod (h : R -> R) (v : R) : R
+  Definition translate_mod `{lem : ExcludedMiddle} `{ua : Univalence} (h : R -> R) (v : R) : R
     := integral lebesgue (fun x => Rabs (h (x - v) - h x)).
 
-  Example translate_mod_at (h : R -> R) (v : R)
+  Example translate_mod_at `{lem : ExcludedMiddle} `{ua : Univalence} (h : R -> R) (v : R)
     : translate_mod h v = integral lebesgue (fun x => Rabs (h (x - v) - h x))
     := idpath.
 
-  Lemma translate_mod_small `{HasTrChoice 0 nat} (h : R -> R) `{!IsIntegrable lebesgue h} (eps : R)
+  Lemma translate_mod_small `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{HasTrChoice 0 nat} (h : R -> R) `{!IsIntegrable lebesgue h} (eps : R)
     (he : 0 < eps)
     : merely {d : R & ((0 < d) * (forall v, Rabs v < d -> translate_mod h v < eps))%type}.
   Proof.
@@ -94,7 +90,8 @@ Section ShearedPlaneLimit.
     rewrite q. exact t.
   Qed.
 
-  Lemma translate_mod_bound `{HasTrChoice 0 nat} (h : R -> R) `{!IsIntegrable lebesgue h} (v : R)
+  Lemma translate_mod_bound `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{HasTrChoice 0 nat} (h : R -> R) `{!IsIntegrable lebesgue h} (v : R)
     : translate_mod h v ≤ 2 * integral lebesgue (fun x => Rabs (h x)).
   Proof.
     pose proof (integrable_abs lebesgue h) as ia.
@@ -120,7 +117,8 @@ Section ShearedPlaneLimit.
 
   (** * 2. Integrating [x] first *)
 
-  Lemma plane_section_x `{HasTrChoice 0 nat} (h g : R -> R) `{!IsIntegrable lebesgue h}
+  Lemma plane_section_x `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{HasTrChoice 0 nat} (h g : R -> R) `{!IsIntegrable lebesgue h}
     (ng : forall u, 0 ≤ g u) (e u : R)
     : integral lebesgue (fun x => Rabs (h (x - e * u) * g u - h x * g u))
       = g u * translate_mod h (e * u).
@@ -138,7 +136,8 @@ Section ShearedPlaneLimit.
     rewrite q, Rabs_mult, (Rabs_pos_eq _ (ng u)). reflexivity.
   Qed.
 
-  Lemma translate_mod_cv `{HasTrChoice 0 nat} (h : R -> R) `{!IsIntegrable lebesgue h} (u : R)
+  Lemma translate_mod_cv `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{HasTrChoice 0 nat} (h : R -> R) `{!IsIntegrable lebesgue h} (u : R)
     : Un_cv (fun n => translate_mod h (en n * u)) 0.
   Proof.
     intros eps pe.
@@ -152,7 +151,8 @@ Section ShearedPlaneLimit.
     exact (kd _ tn).
   Qed.
 
-  Local Lemma section_cv `{HasTrChoice 0 nat} (h g : R -> R) `{!IsIntegrable lebesgue h}
+  Local Lemma section_cv `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{HasTrChoice 0 nat} (h g : R -> R) `{!IsIntegrable lebesgue h}
     (ng : forall u, 0 ≤ g u) (u : R)
     : Un_cv (fun n => integral lebesgue
                (fun x => Rabs (h (x - en n * u) * g u - h x * g u))) 0.
@@ -164,7 +164,8 @@ Section ShearedPlaneLimit.
              (path_forall _ _ (fun n => (plane_section_x h g ng (en n) u)^)) c).
   Qed.
 
-  Local Lemma section_bound `{HasTrChoice 0 nat} (h g : R -> R) `{!IsIntegrable lebesgue h}
+  Local Lemma section_bound `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{HasTrChoice 0 nat} (h g : R -> R) `{!IsIntegrable lebesgue h}
     (ng : forall u, 0 ≤ g u) (e u : R)
     : Rabs (integral lebesgue (fun x => Rabs (h (x - e * u) * g u - h x * g u)))
       ≤ 2 * integral lebesgue (fun x => Rabs (h x)) * g u.
@@ -176,7 +177,8 @@ Section ShearedPlaneLimit.
     exact (Rmult_le_compat_l _ _ _ (ng u) (translate_mod_bound h _)).
   Qed.
 
-  Local Lemma measurable_section_diff (h g : R -> R) (m : IsMeasurableMap h) (e u : R)
+  Local Lemma measurable_section_diff `{lem : ExcludedMiddle} `{ua : Univalence}
+    (h g : R -> R) (m : IsMeasurableMap h) (e u : R)
     : IsMeasurableMap (fun x => Rabs (h (x - e * u) * g u - h x * g u)).
   Proof.
     pose proof (measurable_translate (e * u)) as mt.
@@ -191,7 +193,8 @@ Section ShearedPlaneLimit.
   Qed.
 
   (** The iterated integral, [x] first, tends to [0]. *)
-  Theorem plane_iterated_cv `{HasTrChoice 0 nat} (h g : R -> R) `{!IsIntegrable lebesgue h}
+  Theorem plane_iterated_cv `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{HasTrChoice 0 nat} (h g : R -> R) `{!IsIntegrable lebesgue h}
     `{!IsIntegrable lebesgue g} (ng : forall u, 0 ≤ g u)
     : Un_cv (fun n => integral lebesgue (fun u => integral lebesgue
                (fun x => Rabs (h (x - en n * u) * g u - h x * g u)))) 0.
@@ -245,5 +248,3 @@ Section ShearedPlaneLimit.
   Qed.
 
 End ShearedPlaneLimit.
-
-End Classical.

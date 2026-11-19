@@ -27,16 +27,11 @@ From Quince.Complex Require Import CDerivative CIntegral CPathIntegral CCircle C
   CPowerDerivative CPrincipalPart CResidue CPoleRemoved CIsolatedSplit.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section ResidueTheorem.
 
-
   (** A point off a finite list is a positive distance from all of it. *)
-  Lemma list_isolated (p : C) (ps : list C) (hn : forall q, InList q ps -> q <> p)
+  Lemma list_isolated `{lem : ExcludedMiddle} `{ua : Univalence}
+    (p : C) (ps : list C) (hn : forall q, InList q ps -> q <> p)
     : {d : R & ((0 < d) * (forall q, InList q ps -> d ≤ Cmod (q - p)))%type}.
   Proof.
     induction ps as [| x ps IH].
@@ -49,7 +44,8 @@ Section ResidueTheorem.
       + exact (Rle_trans _ _ _ (Rmin_r _ _) (hd q j)).
   Qed.
 
-  Lemma residue_aux (c : C) (R0 r : R) (hr : 0 < r) (hrR : r < R0) (res : C -> C) (ps : list C)
+  Lemma residue_aux `{lem : ExcludedMiddle} `{ua : Univalence}
+    (c : C) (R0 r : R) (hr : 0 < r) (hrR : r < R0) (res : C -> C) (ps : list C)
     : forall (f : C -> C)
         (hd : list_nodup ps)
         (hin : forall p, InList p ps -> Cmod (p - c) < r)
@@ -120,7 +116,8 @@ Section ResidueTheorem.
 
   (** Beck, Theorem 9.2.2, on a circle, for a given list of singularities inside it
       and none elsewhere in the disc of radius [R0]. *)
-  Theorem residue_theorem_circle (f f' : C -> C) (c : C) (R0 r : R) (hr : 0 < r) (hrR : r < R0)
+  Theorem residue_theorem_circle `{lem : ExcludedMiddle} `{ua : Univalence}
+    (f f' : C -> C) (c : C) (R0 r : R) (hr : 0 < r) (hrR : r < R0)
     (ps : list C) (res : C -> C) (hd : list_nodup ps)
     (hin : forall p, InList p ps -> Cmod (p - c) < r)
     (hf : forall z, Cdisc c R0 z -> (forall p, InList p ps -> z <> p)
@@ -136,7 +133,8 @@ Section ResidueTheorem.
 End ResidueTheorem.
 
 (** One simple pole: the integral of [1 / (z - p)] is [2πi]. *)
-Example residue_theorem_inv (c p : C) (r : R) (hr : 0 < r)
+Example residue_theorem_inv `{lem : ExcludedMiddle} `{ua : Univalence}
+  (c p : C) (r : R) (hr : 0 < r)
   (hp : Cmod (p - c) < r)
   : has_path_integral (fun z => / (z - p)) (Ccircle c r) (Ccircle' r) 0 (2 * pi)
       (C_of_R (2 * pi) * Ci * fold_right (fun _ s => 1 + s) 0 (p :: nil)).
@@ -151,7 +149,8 @@ Proof.
 Qed.
 
 (** One essential singularity: the integral of [exp (1 / (z - p))] is [2πi]. *)
-Example residue_theorem_exp_inv (c p : C) (r : R) (hr : 0 < r)
+Example residue_theorem_exp_inv `{lem : ExcludedMiddle} `{ua : Univalence}
+  (c p : C) (r : R) (hr : 0 < r)
   (hp : Cmod (p - c) < r)
   : has_path_integral (fun z => Cexp (/ (z - p))) (Ccircle c r) (Ccircle' r) 0 (2 * pi)
       (C_of_R (2 * pi) * Ci * fold_right (fun _ s => 1 + s) 0 (p :: nil)).
@@ -166,5 +165,3 @@ Proof.
     exact (_; C_derivable_pt_lim_comp _ Cexp z _ _ hl (C_derivable_pt_lim_Cexp _)).
   - intros q [e | []]. destruct e. exact (isresidue_exp_inv p).
 Qed.
-
-End Classical.

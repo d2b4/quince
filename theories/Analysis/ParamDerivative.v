@@ -29,18 +29,13 @@ From Quince.Analysis Require Import Sequences FunctionLimits Derivatives Rolle I
   Integral IntegralLinear UniformDerivative ParamContinuity DerivativeBound.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section Leibniz.
 
   (** * 1. The difference quotient of one slice *)
 
   (** If [p] has derivative [p' s] within [e] of [k] on [[t0 - e', t0 + e']],
       its difference quotient at [t0] is within [e] of [k]. *)
-  Lemma slice_quotient (p p' : R -> R) (k t0 e e' h : R)
+  Lemma slice_quotient `{lem : ExcludedMiddle} `{ua : Univalence} (p p' : R -> R) (k t0 e e' h : R)
     (hd : forall s, t0 - e' ≤ s -> s ≤ t0 + e' -> derivable_pt_lim p s (p' s))
     (hb : forall s, t0 - e' ≤ s -> s ≤ t0 + e' -> Rabs (p' s - k) ≤ e)
     (pe' : 0 < e') (hh : h <> 0) (hdist : Rdist h 0 < e')
@@ -64,7 +59,8 @@ Section Leibniz.
 
   (** * 2. The difference quotient of the integral *)
 
-  Lemma integral_quotient (f : R -> R -> R) (g0 : R -> R) (c d t0 h : R)
+  Lemma integral_quotient `{lem : ExcludedMiddle} `{ua : Univalence}
+    (f : R -> R -> R) (g0 : R -> R) (c d t0 h : R)
     (pf : forall t, Riemann_integrable (f t) c d) (pg : Riemann_integrable g0 c d)
     : {pq : Riemann_integrable (fun y => / h * (f (t0 + h) y - f t0 y) - g0 y) c d
        & (RiemannInt (f (t0 + h)) c d (pf (t0 + h)) - RiemannInt (f t0) c d (pf t0)) / h
@@ -79,7 +75,8 @@ Section Leibniz.
 
   (** * 3. Leibniz's rule *)
 
-  Theorem param_derivative (f g : R -> R -> R) (c d t0 r : R) (cd : c ≤ d) (hr : 0 < r)
+  Theorem param_derivative `{lem : ExcludedMiddle} `{ua : Univalence}
+    (f g : R -> R -> R) (c d t0 r : R) (cd : c ≤ d) (hr : 0 < r)
     (hd : forall x t, c ≤ x -> x ≤ d -> Rdist t t0 < r
           -> derivable_pt_lim (fun s => f s x) t (g t x))
     (hg : forall x, c ≤ x -> x ≤ d -> cont2_at g t0 x)
@@ -113,5 +110,3 @@ Section Leibniz.
   Qed.
 
 End Leibniz.
-
-End Classical.

@@ -27,16 +27,12 @@ From Quince.Complex Require Import CDerivative CSeriesAlgebra CPathIntegral CCir
   CCoefficient CAnalytic CPsIdentity.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section Liouville.
 
   (** * 1. The expansion of an entire function *)
 
-  Lemma entire_expansion (f f' : C -> C) (hf : forall z, C_derivable_pt_lim f z (f' z)) (r : R)
+  Lemma entire_expansion `{lem : ExcludedMiddle} `{ua : Univalence}
+    (f f' : C -> C) (hf : forall z, C_derivable_pt_lim f z (f' z)) (r : R)
     (hr : 0 < r)
     : {a : nat -> C
        & ((forall k, has_path_integral (fun z => f z / npow (z - 0) (S k)) (Ccircle 0 r)
@@ -57,7 +53,8 @@ Section Liouville.
 
   (** * 2. The coefficients after the first *)
 
-  Lemma entire_coef_bound (f f' : C -> C) (hf : forall z, C_derivable_pt_lim f z (f' z)) (M : R)
+  Lemma entire_coef_bound `{lem : ExcludedMiddle} `{ua : Univalence}
+    (f f' : C -> C) (hf : forall z, C_derivable_pt_lim f z (f' z)) (M : R)
     (hM : forall z, Cmod (f z) ≤ M) (r1 : R) (hr1 : 1 ≤ r1) (a : nat -> C)
     (ha : forall z, Cmod (z - 0) < r1 -> C_infinite_sum (C_ps_term a (z - 0)) (f z))
     (k : nat) (r : R) (hr : r1 ≤ r)
@@ -82,7 +79,8 @@ Section Liouville.
     refine (Rle_rewrite_l _ W). cring_paths.
   Qed.
 
-  Lemma entire_coef_zero (f f' : C -> C) (hf : forall z, C_derivable_pt_lim f z (f' z)) (M : R)
+  Lemma entire_coef_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+    (f f' : C -> C) (hf : forall z, C_derivable_pt_lim f z (f' z)) (M : R)
     (hM : forall z, Cmod (f z) ≤ M) (r1 : R) (hr1 : 1 ≤ r1) (a : nat -> C)
     (ha : forall z, Cmod (z - 0) < r1 -> C_infinite_sum (C_ps_term a (z - 0)) (f z))
     (k : nat)
@@ -105,7 +103,8 @@ Section Liouville.
   (** * 3. Liouville's theorem *)
 
   (** Beck, Corollary 5.3.4. *)
-  Theorem liouville (f f' : C -> C) (hf : forall z, C_derivable_pt_lim f z (f' z)) (M : R)
+  Theorem liouville `{lem : ExcludedMiddle} `{ua : Univalence}
+    (f f' : C -> C) (hf : forall z, C_derivable_pt_lim f z (f' z)) (M : R)
     (hM : forall z, Cmod (f z) ≤ M) (z : C)
     : f z = f 0.
   Proof.
@@ -125,11 +124,9 @@ Section Liouville.
   Qed.
 End Liouville.
 
-Example liouville_const (c z : C)
+Example liouville_const `{lem : ExcludedMiddle} `{ua : Univalence} (c z : C)
   : (fun _ : C => c) z = (fun _ : C => c) 0.
 Proof.
   exact (liouville _ (fun _ => 0) (C_derivable_pt_lim_const c) (Cmod c)
            (fun _ => Rle_refl _) z).
 Qed.
-
-End Classical.

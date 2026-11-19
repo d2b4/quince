@@ -31,21 +31,19 @@ From Quince.Reals Require Import Axioms Derived Order Inequalities Abs MinMax Di
 From Quince.Analysis Require Import Sequences Continuity IntervalCover ExtremeValue.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Uniform continuity on [a, b] *)
 
 (** [d] serves as a modulus for [eps] on [a, x]. *)
-Definition modulus_upto (f : R -> R) (a x eps d : R) : Type
+Definition modulus_upto `{lem : ExcludedMiddle} `{ua : Univalence}
+  (f : R -> R) (a x eps d : R) : Type
   := forall y z, a ≤ y -> y ≤ x -> a ≤ z -> z ≤ x -> Rdist y z < d -> Rdist (f y) (f z) < eps.
 
-Definition uniform_continuity_ab (f : R -> R) (a b : R) : Type
+Definition uniform_continuity_ab `{lem : ExcludedMiddle} `{ua : Univalence}
+  (f : R -> R) (a b : R) : Type
   := forall eps, 0 < eps -> merely {d : R & prod (0 < d) (modulus_upto f a b eps d)}.
 
-Example uniform_continuity_ab_const (c a b : R) : uniform_continuity_ab (fun _ => c) a b.
+Example uniform_continuity_ab_const `{lem : ExcludedMiddle} `{ua : Univalence}
+  (c a b : R) : uniform_continuity_ab (fun _ => c) a b.
 Proof.
   intros eps he. apply tr. exists 1. refine (Rlt_0_1, fun y z _ _ _ _ _ => _).
   exact (Rlt_rewrite_l (Rdist_eq c)^ he).
@@ -53,7 +51,8 @@ Qed.
 
 (** * 2. Extending a modulus past a point *)
 
-Lemma dist_past (c d x w t : R) : c - d / 2 < x -> x < w -> w ≤ t -> t ≤ c + d / 2
+Lemma dist_past `{lem : ExcludedMiddle} `{ua : Univalence}
+  (c d x w t : R) : c - d / 2 < x -> x < w -> w ≤ t -> t ≤ c + d / 2
   -> Rdist w c ≤ d / 2.
 Proof.
   intros Hx Hw Ht Htc. apply Rabs_le.
@@ -66,7 +65,8 @@ Qed.
 
 (** Two points closer than [d / 2], one within [d / 2] of [c], are both
     within [d] of [c]. *)
-Lemma dist_near_center (c d v w : R) : Rdist w c ≤ d / 2 -> Rdist v w < d / 2
+Lemma dist_near_center `{lem : ExcludedMiddle} `{ua : Univalence}
+  (c d v w : R) : Rdist w c ≤ d / 2 -> Rdist v w < d / 2
   -> prod (Rdist w c < d) (Rdist v c < d).
 Proof.
   intros Hw Hv. split.
@@ -76,7 +76,7 @@ Proof.
     exact (Rlt_rewrite_r (Rhalf_sum d) (Rplus_lt_le_compat _ _ _ _ Hv Hw)).
 Qed.
 
-Lemma modulus_extend (f : R -> R) (a c d x t eps d0 : R)
+Lemma modulus_extend `{lem : ExcludedMiddle} `{ua : Univalence} (f : R -> R) (a c d x t eps d0 : R)
   (Hx : c - d / 2 < x) (Ht : t ≤ c + d / 2)
   (Hc : forall y, Rdist y c < d -> Rdist (f y) (f c) < eps / 2)
   (H0 : modulus_upto f a x eps d0)
@@ -98,18 +98,21 @@ Qed.
 
 Section Heine.
 
-  Definition uc_upto (f : R -> R) (a b eps : R) (x : R) : HProp
+  Definition uc_upto `{lem : ExcludedMiddle} `{ua : Univalence}
+    (f : R -> R) (a b eps : R) (x : R) : HProp
     := Build_HProp (prod (prod (a ≤ x) (x ≤ b))
                      (merely {d : R & prod (0 < d) (modulus_upto f a x eps d)})).
 
-  Lemma uc_upto_a (f : R -> R) (a b eps : R) : a ≤ b -> 0 < eps -> uc_upto f a b eps a.
+  Lemma uc_upto_a `{lem : ExcludedMiddle} `{ua : Univalence}
+    (f : R -> R) (a b eps : R) : a ≤ b -> 0 < eps -> uc_upto f a b eps a.
   Proof.
     intros hab he. refine ((Rle_refl a, hab), tr (1; (Rlt_0_1, fun y z ay ya az za _ => _))).
     rewrite (Rle_antisym _ _ ya ay), (Rle_antisym _ _ za az).
     exact (Rlt_rewrite_l (Rdist_eq (f a))^ he).
   Qed.
 
-  Theorem Heine_cor2 (f : R -> R) (a b : R) (hc : continuous_on f a b)
+  Theorem Heine_cor2 `{lem : ExcludedMiddle} `{ua : Univalence}
+    (f : R -> R) (a b : R) (hc : continuous_on f a b)
     : uniform_continuity_ab f a b.
   Proof.
     intros eps he.
@@ -140,5 +143,3 @@ Section Heine.
   Qed.
 
 End Heine.
-
-End Classical.

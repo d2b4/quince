@@ -37,27 +37,22 @@ From Quince.Numbers Require Import Linarith.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section Duplication.
 
   (** * 1. The function [dup] *)
 
-  Definition dup (x : R) : R
+  Definition dup `{lem : ExcludedMiddle} `{ua : Univalence} (x : R) : R
     := Rpower 2 (x - 1) * gamma_ext (/ 2 * x) * gamma_ext (/ 2 * (x + 1)) * / sqrt pi.
 
-  Lemma sqrt_pi_pos_dup : 0 < sqrt pi.
+  Lemma sqrt_pi_pos_dup `{lem : ExcludedMiddle} `{ua : Univalence} : 0 < sqrt pi.
   Proof. exact (sqrt_lt_pos _ pi_pos). Qed.
 
-  Lemma half_mul_pos (x : R) (hx : 0 < x) : 0 < / 2 * x.
+  Lemma half_mul_pos `{lem : ExcludedMiddle} `{ua : Univalence} (x : R) (hx : 0 < x) : 0 < / 2 * x.
   Proof.
     exact (Rmult_lt_0_compat _ _ (Rinv_pos _ Rlt_0_2) hx).
   Qed.
 
-  Lemma dup_pos (x : R) (hx : 0 < x) : 0 < dup x.
+  Lemma dup_pos `{lem : ExcludedMiddle} `{ua : Univalence} (x : R) (hx : 0 < x) : 0 < dup x.
   Proof.
     unfold dup.
     refine (Rmult_lt_0_compat _ _ _ (Rinv_pos _ sqrt_pi_pos_dup)).
@@ -68,7 +63,7 @@ Section Duplication.
 
   (** * 2. Its logarithm is convex *)
 
-  Lemma ln_dup (x : R) (hx : 0 < x)
+  Lemma ln_dup `{lem : ExcludedMiddle} `{ua : Univalence} (x : R) (hx : 0 < x)
     : ln (dup x) = (x - 1) * ln 2 + ln (gamma_ext (/ 2 * x))
                    + ln (gamma_ext (/ 2 * (x + 1))) - ln (sqrt pi).
   Proof.
@@ -82,7 +77,8 @@ Section Duplication.
     rewrite ln_Rpower, (ln_Rinv _ sqrt_pi_pos_dup). cring_paths.
   Qed.
 
-  Lemma ln_dup_convex : IsConvexOn (fun x => Build_HProp (0 < x)) (fun x => ln (dup x)).
+  Lemma ln_dup_convex `{lem : ExcludedMiddle} `{ua : Univalence}
+    : IsConvexOn (fun x => Build_HProp (0 < x)) (fun x => ln (dup x)).
   Proof.
     pose proof (ln_log_convex gamma_ext gamma_ext_pos gamma_ext_log_convex) as G.
     refine (convex_on_intro (fun x y t hx hy h0 h1 => _)).
@@ -105,10 +101,12 @@ Section Duplication.
 
   (** * 3. The recurrence and the value at one *)
 
-  Lemma half_two (x : R) : / 2 * (x + 1 + 1) = / 2 * x + 1.
+  Lemma half_two `{lem : ExcludedMiddle} `{ua : Univalence}
+    (x : R) : / 2 * (x + 1 + 1) = / 2 * x + 1.
   Proof. cfield_paths. exact (Rlt_neq _ Rlt_0_2). Qed.
 
-  Lemma dup_succ (x : R) (hx : 0 < x) : dup (x + 1) = x * dup x.
+  Lemma dup_succ `{lem : ExcludedMiddle} `{ua : Univalence}
+    (x : R) (hx : 0 < x) : dup (x + 1) = x * dup x.
   Proof.
     unfold dup.
     assert (e : x + 1 - 1 = (x - 1) + 1) by cring_paths.
@@ -116,7 +114,7 @@ Section Duplication.
     cfield_paths. exact (Rlt_neq _ Rlt_0_2, Rlt_neq _ sqrt_pi_pos_dup).
   Qed.
 
-  Example dup_one : dup 1 = 1.
+  Example dup_one `{lem : ExcludedMiddle} `{ua : Univalence} : dup 1 = 1.
   Proof.
     unfold dup.
     assert (e0 : (1 : R) - 1 = 0) by cring_paths.
@@ -130,7 +128,8 @@ Section Duplication.
 
   (** * 4. The formula *)
 
-  Theorem dup_gamma (x : R) (hx : 0 < x) : dup x = gamma x hx.
+  Theorem dup_gamma `{lem : ExcludedMiddle} `{ua : Univalence}
+    (x : R) (hx : 0 < x) : dup x = gamma x hx.
   Proof.
     refine (ln_inv _ _ (dup_pos x hx) (gamma_pos x hx) _).
     refine (_ @ ap ln (gamma_ext_eq x hx)).
@@ -141,7 +140,8 @@ Section Duplication.
     exact (ap ln (dup_one @ gamma_ext_one^)).
   Qed.
 
-  Theorem gamma_duplication (s : R) (hs : 0 < s) (hs' : 0 < s + / 2) (h2s : 0 < 2 * s)
+  Theorem gamma_duplication `{lem : ExcludedMiddle} `{ua : Univalence}
+    (s : R) (hs : 0 < s) (hs' : 0 < s + / 2) (h2s : 0 < 2 * s)
     : Rpower 2 (2 * s - 1) * gamma s hs * gamma (s + / 2) hs' = sqrt pi * gamma (2 * s) h2s.
   Proof.
     pose proof (dup_gamma (2 * s) h2s) as e. unfold dup in e.
@@ -154,7 +154,8 @@ Section Duplication.
 
   (** At [s = 1]: [2 Γ (3/2) = √π], since [Γ 1 = Γ 2 = 1]; GammaHalfInt's
       [gamma_three_halves] has it from the recurrence. *)
-  Example duplication_at_one (h : 0 < 1 + / 2) : gamma (1 + / 2) h = sqrt pi / 2.
+  Example duplication_at_one `{lem : ExcludedMiddle} `{ua : Univalence}
+    (h : 0 < 1 + / 2) : gamma (1 + / 2) h = sqrt pi / 2.
   Proof.
     assert (h2 : 0 < 2 * (1 : R)) by linarith.
     pose proof (gamma_duplication 1 Rlt_0_1 h h2) as e.
@@ -168,5 +169,3 @@ Section Duplication.
   Qed.
 
 End Duplication.
-
-End Classical.

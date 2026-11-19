@@ -42,14 +42,10 @@ From Quince.Analysis Require Import ConvexSet ConvexFunction ConvexTangent.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Points between points of a convex subset *)
 
-Lemma convex_between (C : R -> HProp) (hC : IsConvex R C) (x y c : R)
+Lemma convex_between `{lem : ExcludedMiddle} `{ua : Univalence}
+  (C : R -> HProp) (hC : IsConvex R C) (x y c : R)
   (cx : C x) (cy : C y) (xc : x ≤ c) (cy' : c ≤ y)
   : C c.
 Proof.
@@ -75,12 +71,12 @@ Example ismonotoneon_at (C : R -> HProp) (g : R -> R)
 
 Section Conditions.
 
-
   (** * 2. A monotone derivative gives convexity *)
 
   (** The mean value theorem between two points of [C], with the
       derivative given by [g]. *)
-  Lemma mvt_on (C : R -> HProp) (hC : IsConvex R C) (f g : R -> R)
+  Lemma mvt_on `{lem : ExcludedMiddle} `{ua : Univalence}
+    (C : R -> HProp) (hC : IsConvex R C) (f g : R -> R)
     (hd : forall x, C x -> derivable_pt_lim f x (g x))
     (x y : R) (cx : C x) (cy : C y) (lt : x < y)
     : merely {c : R & prod (prod (x < c) (c < y)) (g c * (y - x) = f y - f x)}.
@@ -95,7 +91,8 @@ Section Conditions.
     rewrite e. cfield_paths. exact (Rlt_neq _ (Rlt_minus_pos _ _ lt)).
   Qed.
 
-  Theorem supported_of_deriv_monotone (C : R -> HProp) (hC : IsConvex R C) (f g : R -> R)
+  Theorem supported_of_deriv_monotone `{lem : ExcludedMiddle} `{ua : Univalence}
+    (C : R -> HProp) (hC : IsConvex R C) (f g : R -> R)
     (hd : forall x, C x -> derivable_pt_lim f x (g x)) (hm : IsMonotoneOn C g)
     : IsSupportedOn C f g.
   Proof.
@@ -115,14 +112,16 @@ Section Conditions.
                 (Rle_rewrite_l e h)))); cring_paths.
   Qed.
 
-  Corollary convex_of_deriv_monotone (C : R -> HProp) (hC : IsConvex R C) (f g : R -> R)
+  Corollary convex_of_deriv_monotone `{lem : ExcludedMiddle} `{ua : Univalence}
+    (C : R -> HProp) (hC : IsConvex R C) (f g : R -> R)
     (hd : forall x, C x -> derivable_pt_lim f x (g x)) (hm : IsMonotoneOn C g)
     : IsConvexOn C f.
   Proof. exact (convex_of_supported C hC f g (supported_of_deriv_monotone C hC f g hd hm)). Qed.
 
   (** * 3. A non-negative second derivative gives convexity *)
 
-  Theorem deriv_monotone_of_second_nonneg (C : R -> HProp) (hC : IsConvex R C) (g g2 : R -> R)
+  Theorem deriv_monotone_of_second_nonneg `{lem : ExcludedMiddle} `{ua : Univalence}
+    (C : R -> HProp) (hC : IsConvex R C) (g g2 : R -> R)
     (hd2 : forall x, C x -> derivable_pt_lim g x (g2 x)) (hn : forall x, C x -> 0 ≤ g2 x)
     : IsMonotoneOn C g.
   Proof.
@@ -135,7 +134,8 @@ Section Conditions.
              x y (Rle_refl _) (Rle_refl _) xy).
   Qed.
 
-  Theorem convex_of_second_nonneg (C : R -> HProp) (hC : IsConvex R C) (f g g2 : R -> R)
+  Theorem convex_of_second_nonneg `{lem : ExcludedMiddle} `{ua : Univalence}
+    (C : R -> HProp) (hC : IsConvex R C) (f g g2 : R -> R)
     (hd : forall x, C x -> derivable_pt_lim f x (g x))
     (hd2 : forall x, C x -> derivable_pt_lim g x (g2 x)) (hn : forall x, C x -> 0 ≤ g2 x)
     : IsConvexOn C f.
@@ -150,7 +150,8 @@ End Conditions.
 
 (** A derivative monotone on [C], where [C] contains [x + t] for [t] in
     [(0, 1]], has a non-negative derivative at [x]. *)
-Lemma second_nonneg_of_monotone (C : R -> HProp) (g : R -> R) (hm : IsMonotoneOn C g)
+Lemma second_nonneg_of_monotone `{lem : ExcludedMiddle} `{ua : Univalence}
+  (C : R -> HProp) (g : R -> R) (hm : IsMonotoneOn C g)
   (x l : R) (cx : C x) (hr : forall t, 0 < t -> t ≤ 1 -> C (x + t))
   (hd : derivable_pt_lim g x l)
   : 0 ≤ l.
@@ -162,7 +163,8 @@ Proof.
   exact (hm x (x + t) cx (hr t pt t1) (Rlt_le_incl _ _ (Rlt_plus_pos x t pt))).
 Qed.
 
-Theorem second_nonneg_of_convex (C : R -> HProp) (f g : R -> R) (hf : IsConvexOn C f)
+Theorem second_nonneg_of_convex `{lem : ExcludedMiddle} `{ua : Univalence}
+  (C : R -> HProp) (f g : R -> R) (hf : IsConvexOn C f)
   (hd : forall x, C x -> derivable_pt_lim f x (g x))
   (x l : R) (cx : C x) (hr : forall t, 0 < t -> t ≤ 1 -> C (x + t))
   (hd2 : derivable_pt_lim g x l)
@@ -173,7 +175,7 @@ Qed.
 
 (** On the whole line, convexity and a non-negative second derivative
     agree. *)
-Theorem convex_iff_second_nonneg (f g g2 : R -> R)
+Theorem convex_iff_second_nonneg `{lem : ExcludedMiddle} `{ua : Univalence} (f g g2 : R -> R)
   (hd : forall x, derivable_pt_lim f x (g x)) (hd2 : forall x, derivable_pt_lim g x (g2 x))
   : IsConvexOn ⊤ f <-> (forall x, 0 ≤ g2 x).
 Proof.
@@ -191,9 +193,7 @@ Qed.
 (** [exp] is convex by its tangent lines, without [ExcludedMiddle]
     (Analysis/Young's [convex_exp]); the second-order condition gives
     it again, from [exp' = exp > 0]. *)
-Example convex_exp_second : IsConvexOn ⊤ exp
+Example convex_exp_second `{lem : ExcludedMiddle} `{ua : Univalence} : IsConvexOn ⊤ exp
   := convex_of_second_nonneg ⊤ (convex_top R) exp exp exp
        (fun x _ => derivable_pt_lim_exp x) (fun x _ => derivable_pt_lim_exp x)
        (fun x _ => Rlt_le_incl _ _ (exp_pos x)).
-
-End Classical.

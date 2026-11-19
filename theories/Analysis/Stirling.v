@@ -30,15 +30,10 @@ From Quince.Analysis Require Import Exp Sqrt Pi TaylorPoly Sequences LimitAlgebr
 From Quince.Numbers Require Import Linarith.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The square of the ratio *)
 
 (** [s_m² = (m!)² / ((mᵐ)² (e⁻ᵐ)² m)] at [m = n + 1]. *)
-Lemma stirling_ratio_sq (n : nat)
+Lemma stirling_ratio_sq `{lem : ExcludedMiddle} `{ua : Univalence} (n : nat)
   : stirling_ratio n * stirling_ratio n
     = Rfact (S n) * Rfact (S n)
       / (pow (INR (S n)) (S n) * pow (INR (S n)) (S n)
@@ -62,10 +57,10 @@ Section Stirling.
   (** * 2. The Wallis ratio *)
 
   (** [W m = m Γ (m + 1 / 2)² / (m!)²] at [m = n + 1]. *)
-  Definition wallis_ratio (n : nat) : R
+  Definition wallis_ratio `{lem : ExcludedMiddle} `{ua : Univalence} (n : nat) : R
     := INR (S n) * (gamma_half_int (S n) * gamma_half_int (S n)) / (Rfact (S n) * Rfact (S n)).
 
-  Example wallis_ratio_0 : wallis_ratio 0 = pi / 4.
+  Example wallis_ratio_0 `{lem : ExcludedMiddle} `{ua : Univalence} : wallis_ratio 0 = pi / 4.
   Proof.
     unfold wallis_ratio. rewrite gamma_three_halves.
     assert (f : Rfact 1 = 1)
@@ -80,7 +75,7 @@ Section Stirling.
   Qed.
 
   (** [W m s_m⁴ = 2π s_{2m}²], by [Γ (m + 1 / 2) 4ᵐ m! = (2m)! √π]. *)
-  Lemma stirling_wallis (n : nat)
+  Lemma stirling_wallis `{lem : ExcludedMiddle} `{ua : Univalence} (n : nat)
     : wallis_ratio n
       * ((stirling_ratio n * stirling_ratio n) * (stirling_ratio n * stirling_ratio n))
       = 2 * pi * (stirling_ratio (n + S n)%nat * stirling_ratio (n + S n)%nat).
@@ -113,7 +108,7 @@ Section Stirling.
     cfield_paths. repeat split; try assumption. exact (Rlt_neq _ Rlt_0_2).
   Qed.
 
-  Lemma wallis_ratio_le_1 (n : nat) : wallis_ratio n ≤ 1.
+  Lemma wallis_ratio_le_1 `{lem : ExcludedMiddle} `{ua : Univalence} (n : nat) : wallis_ratio n ≤ 1.
   Proof.
     pose proof (gamma_half_int_upper n) as u.
     pose proof (Rfact_pos (S n)) as ha.
@@ -127,7 +122,8 @@ Section Stirling.
     rewrite <- e in d. linarith.
   Qed.
 
-  Lemma wallis_ratio_lower (n : nat) : 1 - / INR (S n) ≤ wallis_ratio n.
+  Lemma wallis_ratio_lower `{lem : ExcludedMiddle} `{ua : Univalence}
+    (n : nat) : 1 - / INR (S n) ≤ wallis_ratio n.
   Proof.
     pose proof (gamma_half_int_lower n) as l.
     pose proof (Rfact_pos (S n)) as ha.
@@ -155,7 +151,7 @@ Section Stirling.
   Qed.
 
   (** Wendel's limit at the half-integers, squared. *)
-  Lemma wallis_ratio_cv : Un_cv wallis_ratio 1.
+  Lemma wallis_ratio_cv `{lem : ExcludedMiddle} `{ua : Univalence} : Un_cv wallis_ratio 1.
   Proof.
     pose proof (CV_minus _ _ _ _ (Un_cv_const 1) Un_cv_inv_INR) as c.
     assert (e : 1 - 0 = (1 : R)) by cring_paths. rewrite e in c.
@@ -165,7 +161,8 @@ Section Stirling.
   (** * 3. Stirling's formula *)
 
   (** [m! / (mᵐ e⁻ᵐ √m) → √(2π)]. *)
-  Theorem stirling_formula : Un_cv stirling_ratio (sqrt (2 * pi)).
+  Theorem stirling_formula `{lem : ExcludedMiddle} `{ua : Univalence}
+    : Un_cv stirling_ratio (sqrt (2 * pi)).
   Proof.
     destruct stirling_ratio_cv as [L [hL cv]].
     assert (hL0 : 0 < L) by (pose proof (exp_pos (/ 2)); linarith).
@@ -185,7 +182,7 @@ Section Stirling.
   Qed.
 
   (** [m! / (mᵐ e⁻ᵐ √(2πm)) → 1]: [m! ∼ mᵐ e⁻ᵐ √(2πm)]. *)
-  Corollary stirling_formula_ratio
+  Corollary stirling_formula_ratio `{lem : ExcludedMiddle} `{ua : Univalence}
     : Un_cv (fun n => Rfact (S n)
                       / (pow (INR (S n)) (S n) * exp (- INR (S n)) * sqrt (2 * pi * INR (S n))))
         1.
@@ -204,5 +201,3 @@ Section Stirling.
   Qed.
 
 End Stirling.
-
-End Classical.

@@ -33,14 +33,9 @@ From Quince.Numbers Require Import Linarith.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The derivative of the power *)
 
-Lemma derivable_pt_lim_Rpower (s x : R) (hx : 0 < x)
+Lemma derivable_pt_lim_Rpower `{lem : ExcludedMiddle} `{ua : Univalence} (s x : R) (hx : 0 < x)
   : derivable_pt_lim (fun t => Rpower t s) x (s * Rpower x (s - 1)).
 Proof.
   refine (transport (derivable_pt_lim _ x) _
@@ -50,11 +45,13 @@ Proof.
   rewrite (Rpower_pred x s hx). cfield_paths. exact (Rlt_neq _ hx).
 Qed.
 
-Lemma continuity_Rpower (s x : R) (hx : 0 < x) : continuity_pt (fun t => Rpower t s) x.
+Lemma continuity_Rpower `{lem : ExcludedMiddle} `{ua : Univalence}
+  (s x : R) (hx : 0 < x) : continuity_pt (fun t => Rpower t s) x.
 Proof. exact (derivable_continuous_pt _ x _ (derivable_pt_lim_Rpower s x hx)). Qed.
 
 (** [cˢ] is below any [eps > 0] for [c > 0] near [0]. *)
-Lemma Rpower_small (s : R) (hs : 0 < s) (eps : R) (he : 0 < eps)
+Lemma Rpower_small `{lem : ExcludedMiddle} `{ua : Univalence}
+  (s : R) (hs : 0 < s) (eps : R) (he : 0 < eps)
   : merely {d : R & prod (0 < d) (forall c, 0 < c -> c < d -> Rpower c s < eps)}.
 Proof.
   refine (Trunc_functor (-1) _ (continuity_pt_full _ 0 (continuity_power s hs 0) eps he)).
@@ -68,14 +65,16 @@ Section Integral.
 
   (** * 2. The integral over [[c, b]] *)
 
-  Lemma Rpower_integrable (s c b : R) (hc : 0 < c) (cb : c ≤ b)
+  Lemma Rpower_integrable `{lem : ExcludedMiddle} `{ua : Univalence}
+    (s c b : R) (hc : 0 < c) (cb : c ≤ b)
     : Riemann_integrable (fun t => Rpower t (s - 1)) c b.
   Proof.
     refine (continuity_implies_RiemannInt _ c b cb (fun x xc _ => continuity_Rpower _ x _)).
     exact (Rlt_le_trans _ _ _ hc xc).
   Qed.
 
-  Lemma RiemannInt_Rpower (s c b : R) (hs : 0 < s) (hc : 0 < c)
+  Lemma RiemannInt_Rpower `{lem : ExcludedMiddle} `{ua : Univalence}
+    (s c b : R) (hs : 0 < s) (hc : 0 < c)
     (pr : Riemann_integrable (fun t => Rpower t (s - 1)) c b)
     : RiemannInt _ c b pr = (Rpower b s - Rpower c s) / s.
   Proof.
@@ -91,7 +90,7 @@ Section Integral.
 
   (** * 3. The improper integral over [(0, 1]] *)
 
-  Theorem improper_left_Rpower (s : R) (hs : 0 < s)
+  Theorem improper_left_Rpower `{lem : ExcludedMiddle} `{ua : Univalence} (s : R) (hs : 0 < s)
     : is_improper_left (fun t => Rpower t (s - 1)) 0 1 (/ s).
   Proof.
     refine (fun c hc c1 => Rpower_integrable s c 1 hc c1, fun eps he => _).
@@ -109,7 +108,8 @@ Section Integral.
 
   (** * 4. Primitives at the left end *)
 
-  Lemma improper_left_primitive (f F : R -> R) (a b L : R)
+  Lemma improper_left_primitive `{lem : ExcludedMiddle} `{ua : Univalence}
+    (f F : R -> R) (a b L : R)
     (pf : forall c, a < c -> c ≤ b -> Riemann_integrable f c b)
     (hF : forall x, a < x -> x ≤ b -> derivable_pt_lim F x (f x))
     (lim : forall eps, 0 < eps
@@ -124,7 +124,8 @@ Section Integral.
   Qed.
 
   (** A primitive on all of [[a, b]] is continuous at [a]. *)
-  Corollary improper_left_primitive_at (f F : R -> R) (a b : R) (ab : a ≤ b)
+  Corollary improper_left_primitive_at `{lem : ExcludedMiddle} `{ua : Univalence}
+    (f F : R -> R) (a b : R) (ab : a ≤ b)
     (pf : forall c, a < c -> c ≤ b -> Riemann_integrable f c b)
     (hF : forall x, a ≤ x -> x ≤ b -> derivable_pt_lim F x (f x))
     : is_improper_left f a b (F b - F a).
@@ -137,7 +138,7 @@ Section Integral.
     unfold Rdist. rewrite (Rabs_pos_eq (c - a) ltac:(linarith)). linarith.
   Qed.
 
-  Theorem improper_left_Rpower_to (s b : R) (hs : 0 < s)
+  Theorem improper_left_Rpower_to `{lem : ExcludedMiddle} `{ua : Univalence} (s b : R) (hs : 0 < s)
     : is_improper_left (fun t => Rpower t (s - 1)) 0 b (Rpower b s / s).
   Proof.
     refine (transport (is_improper_left _ 0 b) (_ : / s * Rpower b s - 0 = Rpower b s / s)
@@ -156,5 +157,3 @@ Section Integral.
   Qed.
 
 End Integral.
-
-End Classical.

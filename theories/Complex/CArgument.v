@@ -25,11 +25,6 @@ From Quince.Complex Require Import CLimit CDerivative CDerivativeRational CInteg
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** The monic polynomial with the listed zeros, and its derivative. *)
 Definition zero_poly_fun (zs : list C) (z : C) : C := fold_right (fun a s => (z - a) * s) 1 zs.
 
@@ -46,7 +41,7 @@ Example zero_poly_fun_one (a z : C) : zero_poly_fun (a :: nil) z = (z - a) * 1 :
 Example zero_poly_deriv_one (a z : C) : zero_poly_deriv (a :: nil) z = 1 + (z - a) * 0
   := idpath.
 
-Lemma zero_poly_derivable (zs : list C) (z : C)
+Lemma zero_poly_derivable `{lem : ExcludedMiddle} `{ua : Univalence} (zs : list C) (z : C)
   : C_derivable_pt_lim (zero_poly_fun zs) z (zero_poly_deriv zs z).
 Proof.
   induction zs as [|a l IH].
@@ -58,7 +53,8 @@ Proof.
     cbn. cring_paths.
 Qed.
 
-Lemma zero_poly_neq (zs : list C) (z : C) (hz : forall a, InList a zs -> z <> a)
+Lemma zero_poly_neq `{lem : ExcludedMiddle} `{ua : Univalence}
+  (zs : list C) (z : C) (hz : forall a, InList a zs -> z <> a)
   : zero_poly_fun zs z <> 0.
 Proof.
   induction zs as [|a l IH].
@@ -68,7 +64,8 @@ Proof.
 Qed.
 
 (** The logarithmic derivative of a product. *)
-Lemma log_deriv_mult (u v du dv : C) (nu : u <> 0) (nv : v <> 0)
+Lemma log_deriv_mult `{lem : ExcludedMiddle} `{ua : Univalence}
+  (u v du dv : C) (nu : u <> 0) (nv : v <> 0)
   : (du * v + u * dv) / (u * v) = du / u + dv / v.
 Proof.
   rewrite (decfield_inv_mult u v nu nv).
@@ -77,7 +74,7 @@ Proof.
 Qed.
 
 (** [2πi n] determines the natural number [n]. *)
-Lemma winding_count_inj (n m : nat)
+Lemma winding_count_inj `{lem : ExcludedMiddle} `{ua : Univalence} (n m : nat)
   (e : C_of_R (2 * pi) * Ci * C_of_R (INR n) = C_of_R (2 * pi) * Ci * C_of_R (INR m))
   : n = m.
 Proof.
@@ -94,9 +91,9 @@ Qed.
 
 Section Argument.
 
-
   (** Two maps equal on the circle have the same integral around it. *)
-  Lemma Ccircle_integral_ext (f k : C -> C) (c : C) (r : R) (I : C)
+  Lemma Ccircle_integral_ext `{lem : ExcludedMiddle} `{ua : Univalence}
+    (f k : C -> C) (c : C) (r : R) (I : C)
     (e : forall t, k (Ccircle c r t) = f (Ccircle c r t))
     (hk : has_path_integral k (Ccircle c r) (Ccircle' r) 0 (2 * pi) I)
     : has_path_integral f (Ccircle c r) (Ccircle' r) 0 (2 * pi) I.
@@ -106,7 +103,8 @@ Section Argument.
   Qed.
 
   (** Each linear factor winds once. *)
-  Lemma zero_poly_log (c : C) (r : R) (hr : 0 < r) (zs : list C)
+  Lemma zero_poly_log `{lem : ExcludedMiddle} `{ua : Univalence}
+    (c : C) (r : R) (hr : 0 < r) (zs : list C)
     (hzs : forall a, InList a zs -> Cmod (a - c) < r)
     : has_path_integral (fun z => zero_poly_deriv zs z / zero_poly_fun zs z)
         (Ccircle c r) (Ccircle' r) 0 (2 * pi)
@@ -144,7 +142,8 @@ Section Argument.
   Qed.
 
   (** Beck, Theorem 9.3.2, on a circle, for a function with no poles. *)
-  Theorem argument_principle_circle (g g' : C -> C) (c : C) (R0 r : R) (hr : 0 < r) (hrR : r < R0)
+  Theorem argument_principle_circle `{lem : ExcludedMiddle} `{ua : Univalence}
+    (g g' : C -> C) (c : C) (R0 r : R) (hr : 0 < r) (hrR : r < R0)
     (hg : holomorphic_on (Cdisc c R0) g g') (hg0 : forall z, Cdisc c R0 z -> g z <> 0)
     (zs : list C) (hzs : forall a, InList a zs -> Cmod (a - c) < r) (f f' : C -> C)
     (hf : forall z, Cdisc c R0 z -> f z = zero_poly_fun zs z * g z)
@@ -183,7 +182,8 @@ Section Argument.
   Qed.
 
   (** The number of factors does not depend on the factorization. *)
-  Theorem argument_count_unique (g1 g1' g2 g2' : C -> C) (c : C) (R0 r : R) (hr : 0 < r)
+  Theorem argument_count_unique `{lem : ExcludedMiddle} `{ua : Univalence}
+    (g1 g1' g2 g2' : C -> C) (c : C) (R0 r : R) (hr : 0 < r)
     (hrR : r < R0)
     (hg1 : holomorphic_on (Cdisc c R0) g1 g1') (hg10 : forall z, Cdisc c R0 z -> g1 z <> 0)
     (hg2 : holomorphic_on (Cdisc c R0) g2 g2') (hg20 : forall z, Cdisc c R0 z -> g2 z <> 0)
@@ -203,7 +203,7 @@ Section Argument.
 End Argument.
 
 (** A simple zero at the centre of the unit circle, with [g] constant. *)
-Example argument_principle_id (c : C)
+Example argument_principle_id `{lem : ExcludedMiddle} `{ua : Univalence} (c : C)
   : has_path_integral (fun z => 1 / (z - c)) (Ccircle c 1) (Ccircle' 1) 0 (2 * pi)
       (C_of_R (2 * pi) * Ci * C_of_R (INR (length (c :: nil)))).
 Proof.
@@ -218,5 +218,3 @@ Proof.
                           (C_derivable_pt_lim_id z) (C_derivable_pt_lim_const c z))).
     cring_paths.
 Qed.
-
-End Classical.

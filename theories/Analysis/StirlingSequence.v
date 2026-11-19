@@ -32,29 +32,24 @@ From Quince.Analysis Require Import Exp Ln Sqrt TaylorPoly Sequences LimitAlgebr
 From Quince.Numbers Require Import Linarith.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The sequence and its step *)
 
 (** [ln (m! / (mᵐ e⁻ᵐ √m))] at [m = n + 1]. *)
-Definition stirling_log (n : nat) : R
+Definition stirling_log `{lem : ExcludedMiddle} `{ua : Univalence} (n : nat) : R
   := ln (Rfact (S n)) - (INR (S n) + / 2) * ln (INR (S n)) + INR (S n).
 
 (** [m! / (mᵐ e⁻ᵐ √m)] at [m = n + 1]. *)
-Definition stirling_ratio (n : nat) : R
+Definition stirling_ratio `{lem : ExcludedMiddle} `{ua : Univalence} (n : nat) : R
   := Rfact (S n) / (pow (INR (S n)) (S n) * exp (- INR (S n)) * sqrt (INR (S n))).
 
-Example stirling_log_0 : stirling_log 0 = 1.
+Example stirling_log_0 `{lem : ExcludedMiddle} `{ua : Univalence} : stirling_log 0 = 1.
 Proof.
   unfold stirling_log. assert (e : INR 1 = 1) by (simpl; cring_paths).
   assert (f : Rfact 1 = 1) by (rewrite Rfact_S, Rfact_O, e; cring_paths).
   rewrite f, e, ln_1. cring_paths.
 Qed.
 
-Lemma stirling_log_step (n : nat)
+Lemma stirling_log_step `{lem : ExcludedMiddle} `{ua : Univalence} (n : nat)
   : stirling_log n - stirling_log (S n) = (INR (S n) + / 2) * ln (1 + / INR (S n)) - 1.
 Proof.
   unfold stirling_log. pose proof (INR_S_pos n) as hm.
@@ -67,7 +62,8 @@ Proof.
   cfield_paths. split; [exact (Rlt_neq _ Rlt_0_2) | exact (Rlt_neq _ hm)].
 Qed.
 
-Lemma stirling_ratio_exp (n : nat) : stirling_ratio n = exp (stirling_log n).
+Lemma stirling_ratio_exp `{lem : ExcludedMiddle} `{ua : Univalence}
+  (n : nat) : stirling_ratio n = exp (stirling_log n).
 Proof.
   pose proof (INR_S_pos n) as hm.
   pose proof (Rfact_pos (S n)) as hf.
@@ -88,19 +84,20 @@ Section Bounds.
 
   (** The step is [LnRatioBounds.stirling_step] at [m], which lies
       between [0] and [1 / (12 m) - 1 / (12 (m + 1))]. *)
-  Lemma stirling_log_step_bounds (n : nat)
+  Lemma stirling_log_step_bounds `{lem : ExcludedMiddle} `{ua : Univalence} (n : nat)
     : (0 < stirling_log n - stirling_log (S n))
       * (stirling_log n - stirling_log (S n) < / (12 * INR (S n)) - / (12 * (INR (S n) + 1))).
   Proof.
     rewrite (stirling_log_step n). exact (stirling_step_bounds (INR (S n)) (INR_S_pos n)).
   Qed.
 
-  Lemma stirling_log_decreasing (n : nat) : stirling_log (S n) ≤ stirling_log n.
+  Lemma stirling_log_decreasing `{lem : ExcludedMiddle} `{ua : Univalence}
+    (n : nat) : stirling_log (S n) ≤ stirling_log n.
   Proof.
     pose proof (fst (stirling_log_step_bounds n)). linarith.
   Qed.
 
-  Lemma stirling_log_step_upper (n : nat)
+  Lemma stirling_log_step_upper `{lem : ExcludedMiddle} `{ua : Univalence} (n : nat)
     : stirling_log n - stirling_log (S n) ≤ / 2 * (/ INR (S n) - / INR (S (S n))).
   Proof.
     pose proof (snd (stirling_log_step_bounds n)) as h.
@@ -121,7 +118,8 @@ Section Bounds.
     rewrite <- e in hp. linarith.
   Qed.
 
-  Lemma stirling_log_lower (n : nat) : / 2 ≤ stirling_log n.
+  Lemma stirling_log_lower `{lem : ExcludedMiddle} `{ua : Univalence}
+    (n : nat) : / 2 ≤ stirling_log n.
   Proof.
     assert (g : Un_growing (fun k => stirling_log k - / 2 * / INR (S k))).
     { intro k. pose proof (stirling_log_step_upper k). cbv beta. linarith. }
@@ -135,7 +133,8 @@ Section Bounds.
 
   (** * 3. The limit *)
 
-  Theorem stirling_log_cv : {l : R & prod (/ 2 ≤ l) (Un_cv stirling_log l)}.
+  Theorem stirling_log_cv `{lem : ExcludedMiddle} `{ua : Univalence}
+    : {l : R & prod (/ 2 ≤ l) (Un_cv stirling_log l)}.
   Proof.
     assert (b : bound (EUn (fun n => - stirling_log n))).
     { refine (tr (- / 2; _)). intros y hy. strip_truncations.
@@ -147,7 +146,8 @@ Section Bounds.
     exact (- l'; (Un_cv_ge_const _ _ _ hl stirling_log_lower, hl)).
   Qed.
 
-  Lemma stirling_ratio_decreasing (n : nat) : stirling_ratio (S n) ≤ stirling_ratio n.
+  Lemma stirling_ratio_decreasing `{lem : ExcludedMiddle} `{ua : Univalence}
+    (n : nat) : stirling_ratio (S n) ≤ stirling_ratio n.
   Proof.
     rewrite (stirling_ratio_exp n), (stirling_ratio_exp (S n)).
     exact (exp_le _ _ (stirling_log_decreasing n)).
@@ -155,7 +155,8 @@ Section Bounds.
 
   (** The Stirling constant exists: [m! / (mᵐ e⁻ᵐ √m)] converges to a
       limit at least [exp (1 / 2)]. *)
-  Theorem stirling_ratio_cv : {L : R & prod (exp (/ 2) ≤ L) (Un_cv stirling_ratio L)}.
+  Theorem stirling_ratio_cv `{lem : ExcludedMiddle} `{ua : Univalence}
+    : {L : R & prod (exp (/ 2) ≤ L) (Un_cv stirling_ratio L)}.
   Proof.
     destruct stirling_log_cv as [l [hl cv]].
     exists (exp l). split; [exact (exp_le _ _ hl) |].
@@ -164,5 +165,3 @@ Section Bounds.
   Qed.
 
 End Bounds.
-
-End Classical.

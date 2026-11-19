@@ -38,18 +38,14 @@ From Quince.Numbers Require Import Linarith.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The definition *)
 
-Definition IsLogConvexOn (C : R -> HProp) (f : R -> R) : Type
+Definition IsLogConvexOn `{lem : ExcludedMiddle} `{ua : Univalence}
+  (C : R -> HProp) (f : R -> R) : Type
   := (forall x, C x -> 0 < f x) * IsConvexOn C (fun x => ln (f x)).
 
 (** [exp] is log-convex on the line: [ln ∘ exp] is the identity. *)
-Example log_convex_exp : IsLogConvexOn ⊤ exp.
+Example log_convex_exp `{lem : ExcludedMiddle} `{ua : Univalence} : IsLogConvexOn ⊤ exp.
 Proof.
   refine (fun x _ => exp_pos x, convex_on_intro (fun x y t _ _ _ _ => _)).
   rewrite !ln_exp. exact (Rle_refl _).
@@ -67,7 +63,8 @@ Qed.
 (** * 2. Products *)
 
 (** Artin's Theorem 1.6, first part. *)
-Theorem log_convex_mult (C : R -> HProp) (hC : IsConvex R C) (f g : R -> R)
+Theorem log_convex_mult `{lem : ExcludedMiddle} `{ua : Univalence}
+  (C : R -> HProp) (hC : IsConvex R C) (f g : R -> R)
   (hf : IsLogConvexOn C f) (hg : IsLogConvexOn C g) : IsLogConvexOn C (fun x => f x * g x).
 Proof.
   refine (fun x h => Rmult_lt_0_compat _ _ (fst hf x h) (fst hg x h), _).
@@ -78,7 +75,8 @@ Qed.
 (** * 3. Shifts and scalings *)
 
 (** Artin's Theorem 1.10: [f (x + c)] on [C - c]. *)
-Theorem log_convex_shift (C : R -> HProp) (f : R -> R) (c : R) (hf : IsLogConvexOn C f)
+Theorem log_convex_shift `{lem : ExcludedMiddle} `{ua : Univalence}
+  (C : R -> HProp) (f : R -> R) (c : R) (hf : IsLogConvexOn C f)
   : IsLogConvexOn (fun x => C (x + c)) (fun x => f (x + c)).
 Proof.
   refine (fun x h => fst hf (x + c) h, convex_on_intro (fun x y t hx hy h0 h1 => _)).
@@ -87,7 +85,8 @@ Proof.
 Qed.
 
 (** And [f (c x)] on [C / c]. *)
-Theorem log_convex_scale (C : R -> HProp) (f : R -> R) (c : R) (hf : IsLogConvexOn C f)
+Theorem log_convex_scale `{lem : ExcludedMiddle} `{ua : Univalence}
+  (C : R -> HProp) (f : R -> R) (c : R) (hf : IsLogConvexOn C f)
   : IsLogConvexOn (fun x => C (c * x)) (fun x => f (c * x)).
 Proof.
   refine (fun x h => fst hf (c * x) h, convex_on_intro (fun x y t hx hy h0 h1 => _)).
@@ -101,7 +100,8 @@ Section Limits.
 
   (** Artin's Theorem 1.6, second part: a pointwise limit of
       log-convex functions, positive on [C], is log-convex. *)
-  Theorem log_convex_limit (C : R -> HProp) (hC : IsConvex R C) (fs : nat -> R -> R) (f : R -> R)
+  Theorem log_convex_limit `{lem : ExcludedMiddle} `{ua : Univalence}
+    (C : R -> HProp) (hC : IsConvex R C) (fs : nat -> R -> R) (f : R -> R)
     (hfs : forall n, IsLogConvexOn C (fs n)) (hcv : forall x, C x -> Un_cv (fun n => fs n x) (f x))
     (hpos : forall x, C x -> 0 < f x)
     : IsLogConvexOn C f.
@@ -118,5 +118,3 @@ Section Limits.
   Qed.
 
 End Limits.
-
-End Classical.

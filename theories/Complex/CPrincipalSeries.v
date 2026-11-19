@@ -32,25 +32,21 @@ From Quince.Complex Require Import CDerivative CDerivativeRational CPathIntegral
   CPrincipalPart.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Series bounded at every radius *)
 
 (** The coefficients of a power series with no finite radius. *)
-Definition ps_entire (a : nat -> C) : Type
+Definition ps_entire `{lem : ExcludedMiddle} `{ua : Univalence} (a : nat -> C) : Type
   := forall r, 0 < r -> ps_bounded (fun k => Cmod (a k)) r.
 
-Example ps_entire_zero : ps_entire (fun _ => 0).
+Example ps_entire_zero `{lem : ExcludedMiddle} `{ua : Univalence} : ps_entire (fun _ => 0).
 Proof.
   intros r _. apply tr. exists 0. intro n.
   rewrite Cmod_0, Rabs_pos_eq by exact (Rle_refl _).
   assert (e : 0 * pow r n = 0) by cring_paths. rewrite e. exact (Rle_refl _).
 Qed.
 
-Lemma ps_bounded_le (a : nat -> R) (r s : R) (h0 : 0 ≤ s) (hs : s ≤ r)
+Lemma ps_bounded_le `{lem : ExcludedMiddle} `{ua : Univalence}
+  (a : nat -> R) (r s : R) (h0 : 0 ≤ s) (hs : s ≤ r)
   (h : ps_bounded a r) : ps_bounded a s.
 Proof.
   refine (Trunc_functor (-1) _ h). intros [M hM]. exists M. intro n.
@@ -58,12 +54,14 @@ Proof.
   exact (Rmult_le_compat_l _ _ _ (Rabs_pos _) (pow_incr _ _ n h0 hs)).
 Qed.
 
-Lemma ps_entire_shift (a : nat -> C) (ha : ps_entire a) : ps_entire (fun k => a (S k)).
+Lemma ps_entire_shift `{lem : ExcludedMiddle} `{ua : Univalence}
+  (a : nat -> C) (ha : ps_entire a) : ps_entire (fun k => a (S k)).
 Proof.
   intros r hr. exact (C_ps_shift_bounded a r hr (ha r hr)).
 Qed.
 
-Lemma ps_entire_deriv (a : nat -> C) (ha : ps_entire a) : ps_entire (C_ps_deriv_coef a).
+Lemma ps_entire_deriv `{lem : ExcludedMiddle} `{ua : Univalence}
+  (a : nat -> C) (ha : ps_entire a) : ps_entire (C_ps_deriv_coef a).
 Proof.
   intros r hr.
   assert (lt : r < r + 1) by (pose proof Rlt_0_1; linarith).
@@ -71,24 +69,26 @@ Proof.
 Qed.
 
 (** The series [Σ aₖ₊₁ uᵏ⁺¹ / (k + 1)], with the coefficients [a] after the first. *)
-Definition ps_antideriv_coef (a : nat -> C) (k : nat) : C
+Definition ps_antideriv_coef `{lem : ExcludedMiddle} `{ua : Univalence} (a : nat -> C) (k : nat) : C
   := match k with
      | O => 0
      | S j => / C_of_R (INR (S j)) * a (S j)
      end.
 
-Example ps_antideriv_coef_0 (a : nat -> C) : ps_antideriv_coef a 0 = 0 := idpath.
+Example ps_antideriv_coef_0 `{lem : ExcludedMiddle} `{ua : Univalence}
+  (a : nat -> C) : ps_antideriv_coef a 0 = 0 := idpath.
 
-Example ps_antideriv_coef_1 (a : nat -> C) : ps_antideriv_coef a 1 = / C_of_R (INR 1) * a 1%nat
+Example ps_antideriv_coef_1 `{lem : ExcludedMiddle} `{ua : Univalence}
+  (a : nat -> C) : ps_antideriv_coef a 1 = / C_of_R (INR 1) * a 1%nat
   := idpath.
 
-Lemma C_of_R_INR_S_neq (j : nat) : C_of_R (INR (S j)) <> 0.
+Lemma C_of_R_INR_S_neq `{ua : Univalence} (j : nat) : C_of_R (INR (S j)) <> 0.
 Proof.
   intro e. assert (e' : INR (S j) = 0) by exact (ap Re e).
   pose proof (INR_S_pos j) as q. rewrite e' in q. exact (Rlt_irrefl _ q).
 Qed.
 
-Lemma ps_antideriv_deriv (a : nat -> C) (k : nat)
+Lemma ps_antideriv_deriv `{lem : ExcludedMiddle} `{ua : Univalence} (a : nat -> C) (k : nat)
   : C_ps_deriv_coef (ps_antideriv_coef a) k = a (S k).
 Proof.
   unfold C_ps_deriv_coef. cbn [ps_antideriv_coef].
@@ -96,7 +96,7 @@ Proof.
   rewrite (decfield_mult_inv _ (C_of_R_INR_S_neq k)). cring_paths.
 Qed.
 
-Lemma Cmod_antideriv_le (a : nat -> C) (k : nat)
+Lemma Cmod_antideriv_le `{lem : ExcludedMiddle} `{ua : Univalence} (a : nat -> C) (k : nat)
   : Cmod (ps_antideriv_coef a k) ≤ Cmod (a k).
 Proof.
   destruct k as [| j]; cbn [ps_antideriv_coef].
@@ -107,7 +107,8 @@ Proof.
     rewrite Rmult_1_l in K. exact K.
 Qed.
 
-Lemma ps_entire_antideriv (a : nat -> C) (ha : ps_entire a)
+Lemma ps_entire_antideriv `{lem : ExcludedMiddle} `{ua : Univalence}
+  (a : nat -> C) (ha : ps_entire a)
   : ps_entire (ps_antideriv_coef a).
 Proof.
   intros r hr. refine (Trunc_functor (-1) _ (ha r hr)). intros [M hM]. exists M. intro n.
@@ -116,7 +117,7 @@ Proof.
   exact (Rmult_le_compat_r _ _ _ (pow_le _ n (Rlt_le_incl _ _ hr)) (Cmod_antideriv_le a n)).
 Qed.
 
-Lemma C_ps_entire_sum (a : nat -> C) (ha : ps_entire a)
+Lemma C_ps_entire_sum `{lem : ExcludedMiddle} `{ua : Univalence} (a : nat -> C) (ha : ps_entire a)
   : {S : C -> C & forall w, C_infinite_sum (C_ps_term a w) (S w)}.
 Proof.
   assert (lt : forall w, Cmod w < Cmod w + 1).
@@ -126,7 +127,8 @@ Proof.
   exact (fun w => (C_abel a _ w (ha _ (pos w)) (lt w)).1; fun w => (C_abel a _ w (ha _ (pos w)) (lt w)).2).
 Qed.
 
-Lemma C_ps_entire_derivable (a : nat -> C) (ha : ps_entire a) (S S' : C -> C)
+Lemma C_ps_entire_derivable `{lem : ExcludedMiddle} `{ua : Univalence}
+  (a : nat -> C) (ha : ps_entire a) (S S' : C -> C)
   (hS : forall w, C_infinite_sum (C_ps_term a w) (S w))
   (hS' : forall w, C_infinite_sum (C_ps_term (C_ps_deriv_coef a) w) (S' w)) (w : C)
   : C_derivable_pt_lim S w (S' w).
@@ -140,7 +142,7 @@ Proof.
   - unfold Cdisc. rewrite e. exact lt.
 Qed.
 
-Lemma C_ps_first_term (a : nat -> C) (w s t : C)
+Lemma C_ps_first_term `{lem : ExcludedMiddle} `{ua : Univalence} (a : nat -> C) (w s t : C)
   (hs : C_infinite_sum (C_ps_term a w) s)
   (ht : C_infinite_sum (C_ps_term (fun j => a (S j)) w) t)
   : s = a 0%nat + w * t.
@@ -152,7 +154,7 @@ Qed.
 
 (** * 2. The inverse as an inner map *)
 
-Lemma C_derivable_inv_comp (E E' : C -> C)
+Lemma C_derivable_inv_comp `{lem : ExcludedMiddle} `{ua : Univalence} (E E' : C -> C)
   (hE : forall w, C_derivable_pt_lim E w (E' w)) (p z : C) (n : z <> p)
   : C_derivable_pt_lim (fun w => E (/ (w - p))) z
       (E' (/ (z - p)) * - (1 / ((z - p) * (z - p)))).
@@ -165,8 +167,8 @@ Qed.
 
 Section PrincipalSeries.
 
-
-  Theorem principal_series (b : nat -> C) (hb : ps_entire b) (p : C)
+  Theorem principal_series `{lem : ExcludedMiddle} `{ua : Univalence}
+    (b : nat -> C) (hb : ps_entire b) (p : C)
     : {P : C -> C & (IsPrincipalPart p P (b 0%nat)
         * (forall z s, z <> p -> C_infinite_sum (C_ps_term b (/ (z - p))) s
            -> (P z = / (z - p) * s)%hierarchy))%type}.
@@ -224,5 +226,3 @@ Section PrincipalSeries.
   Qed.
 
 End PrincipalSeries.
-
-End Classical.

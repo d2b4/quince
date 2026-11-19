@@ -30,30 +30,28 @@ From Quince.Analysis Require Import Continuity Derivatives Exp ExpDerivative Int
   JointContinuity Pi.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The integrands *)
 
-Definition gauss (x : R) : R := exp (- (x * x)).
+Definition gauss `{lem : ExcludedMiddle} `{ua : Univalence} (x : R) : R := exp (- (x * x)).
 
-Definition gauss_param (t x : R) : R := exp (- (t * t * (1 + x * x))) * atan_density x.
+Definition gauss_param `{lem : ExcludedMiddle} `{ua : Univalence}
+  (t x : R) : R := exp (- (t * t * (1 + x * x))) * atan_density x.
 
-Definition gauss_dt (t x : R) : R := - (2 * t) * exp (- (t * t * (1 + x * x))).
+Definition gauss_dt `{lem : ExcludedMiddle} `{ua : Univalence}
+  (t x : R) : R := - (2 * t) * exp (- (t * t * (1 + x * x))).
 
-Example gauss_0 : gauss 0 = exp (- (0 * 0)) := idpath.
+Example gauss_0 `{lem : ExcludedMiddle} `{ua : Univalence} : gauss 0 = exp (- (0 * 0)) := idpath.
 
-Example gauss_param_unfold (t x : R)
+Example gauss_param_unfold `{lem : ExcludedMiddle} `{ua : Univalence} (t x : R)
   : gauss_param t x = exp (- (t * t * (1 + x * x))) * / (1 + x * x) := idpath.
 
-Example gauss_dt_unfold (t x : R) : gauss_dt t x = - (2 * t) * exp (- (t * t * (1 + x * x)))
+Example gauss_dt_unfold `{lem : ExcludedMiddle} `{ua : Univalence}
+  (t x : R) : gauss_dt t x = - (2 * t) * exp (- (t * t * (1 + x * x)))
   := idpath.
 
 (** * 2. Their derivatives and continuity *)
 
-Lemma derivable_gauss_param (t x : R)
+Lemma derivable_gauss_param `{lem : ExcludedMiddle} `{ua : Univalence} (t x : R)
   : derivable_pt_lim (fun s => gauss_param s x) t (gauss_dt t x).
 Proof.
   pose proof (derivable_pt_lim_mult (fun s => s * s) (fun _ => 1 + x * x) t _ _
@@ -67,14 +65,15 @@ Proof.
   cfield_paths. exact (Rlt_neq _ p).
 Qed.
 
-Lemma continuity_sqr_affine (k : R) (x0 : R) : continuity_pt (fun x => - (k * (1 + x * x))) x0.
+Lemma continuity_sqr_affine `{lem : ExcludedMiddle} `{ua : Univalence}
+  (k : R) (x0 : R) : continuity_pt (fun x => - (k * (1 + x * x))) x0.
 Proof.
   exact (continuity_pt_opp _ x0 (continuity_pt_scal k _ x0 (continuity_pt_plus _ _ x0
            (continuity_pt_const 1 x0)
            (continuity_pt_mult _ _ x0 (continuity_pt_id x0) (continuity_pt_id x0))))).
 Qed.
 
-Lemma continuity_gauss (x0 : R) : continuity_pt gauss x0.
+Lemma continuity_gauss `{lem : ExcludedMiddle} `{ua : Univalence} (x0 : R) : continuity_pt gauss x0.
 Proof.
   exact (continuity_pt_comp (fun x => - (x * x)) exp x0
            (continuity_pt_opp _ x0 (continuity_pt_mult _ _ x0 (continuity_pt_id x0)
@@ -82,20 +81,23 @@ Proof.
            (continuity_exp _)).
 Qed.
 
-Lemma continuity_gauss_param (t x0 : R) : continuity_pt (gauss_param t) x0.
+Lemma continuity_gauss_param `{lem : ExcludedMiddle} `{ua : Univalence}
+  (t x0 : R) : continuity_pt (gauss_param t) x0.
 Proof.
   exact (continuity_pt_mult _ _ x0 (continuity_pt_comp _ exp x0 (continuity_sqr_affine (t * t) x0)
                                       (continuity_exp _))
            (continuity_atan_density x0)).
 Qed.
 
-Lemma continuity_gauss_dt (t x0 : R) : continuity_pt (gauss_dt t) x0.
+Lemma continuity_gauss_dt `{lem : ExcludedMiddle} `{ua : Univalence}
+  (t x0 : R) : continuity_pt (gauss_dt t) x0.
 Proof.
   exact (continuity_pt_mult _ _ x0 (continuity_pt_const _ x0)
            (continuity_pt_comp _ exp x0 (continuity_sqr_affine (t * t) x0) (continuity_exp _))).
 Qed.
 
-Lemma cont2_gauss_dt (t0 x0 : R) : cont2_at gauss_dt t0 x0.
+Lemma cont2_gauss_dt `{lem : ExcludedMiddle} `{ua : Univalence}
+  (t0 x0 : R) : cont2_at gauss_dt t0 x0.
 Proof.
   refine (cont2_mult (fun t _ => - (2 * t)) (fun t x => exp (- (t * t * (1 + x * x)))) t0 x0 _ _).
   - exact (cont2_opp (fun t _ => 2 * t) t0 x0 (cont2_scal 2 (fun t _ => t) t0 x0 (cont2_fst t0 x0))).
@@ -107,7 +109,8 @@ Proof.
                (cont2_mult (fun _ x => x) (fun _ x => x) t0 x0 (cont2_snd t0 x0) (cont2_snd t0 x0))).
 Qed.
 
-Lemma gauss_dt_split (t x : R) : gauss_dt t x = - (2 * gauss t) * (gauss (t * x) * t).
+Lemma gauss_dt_split `{lem : ExcludedMiddle} `{ua : Univalence}
+  (t x : R) : gauss_dt t x = - (2 * gauss t) * (gauss (t * x) * t).
 Proof.
   unfold gauss_dt, gauss.
   assert (e : exp (- (t * t * (1 + x * x))) = exp (- (t * t)) * exp (- ((t * x) * (t * x)))).
@@ -119,24 +122,30 @@ Qed.
 
 Section Gaussian.
 
-  Definition gauss_param_integrable (t : R) : Riemann_integrable (gauss_param t) 0 1
+  Definition gauss_param_integrable `{lem : ExcludedMiddle} `{ua : Univalence}
+    (t : R) : Riemann_integrable (gauss_param t) 0 1
     := continuity_implies_RiemannInt _ 0 1 (Rlt_le_incl _ _ Rlt_0_1)
          (fun x _ _ => continuity_gauss_param t x).
 
-  Definition gauss_dt_integrable (t : R) : Riemann_integrable (gauss_dt t) 0 1
+  Definition gauss_dt_integrable `{lem : ExcludedMiddle} `{ua : Univalence}
+    (t : R) : Riemann_integrable (gauss_dt t) 0 1
     := continuity_implies_RiemannInt _ 0 1 (Rlt_le_incl _ _ Rlt_0_1)
          (fun x _ _ => continuity_gauss_dt t x).
 
-  Definition gauss_G (t : R) : R := primitive gauss continuity_gauss 0 t.
+  Definition gauss_G `{lem : ExcludedMiddle} `{ua : Univalence}
+    (t : R) : R := primitive gauss continuity_gauss 0 t.
 
-  Definition gauss_B (t : R) : R := RiemannInt (gauss_param t) 0 1 (gauss_param_integrable t).
+  Definition gauss_B `{lem : ExcludedMiddle} `{ua : Univalence}
+    (t : R) : R := RiemannInt (gauss_param t) 0 1 (gauss_param_integrable t).
 
-  Example gauss_G_0 : gauss_G 0 = 0 := primitive_a gauss continuity_gauss 0.
+  Example gauss_G_0 `{lem : ExcludedMiddle} `{ua : Univalence}
+    : gauss_G 0 = 0 := primitive_a gauss continuity_gauss 0.
 
-  Example gauss_B_unfold (t : R)
+  Example gauss_B_unfold `{lem : ExcludedMiddle} `{ua : Univalence} (t : R)
     : gauss_B t = RiemannInt (gauss_param t) 0 1 (gauss_param_integrable t) := idpath.
 
-  Lemma RiemannInt_gauss_dt (t : R) (pg : Riemann_integrable (gauss_dt t) 0 1)
+  Lemma RiemannInt_gauss_dt `{lem : ExcludedMiddle} `{ua : Univalence}
+    (t : R) (pg : Riemann_integrable (gauss_dt t) 0 1)
     : RiemannInt (gauss_dt t) 0 1 pg = - (2 * gauss t) * gauss_G t.
   Proof.
     pose (q := continuity_implies_RiemannInt (fun x => gauss (t * x) * t) 0 1
@@ -158,7 +167,7 @@ Section Gaussian.
 
   (** * 4. The derivative of [G² + B] *)
 
-  Lemma derivable_gauss_B (t0 : R)
+  Lemma derivable_gauss_B `{lem : ExcludedMiddle} `{ua : Univalence} (t0 : R)
     : derivable_pt_lim gauss_B t0 (RiemannInt (gauss_dt t0) 0 1 (gauss_dt_integrable t0)).
   Proof.
     exact (param_derivative gauss_param gauss_dt 0 1 t0 1 (Rlt_le_incl _ _ Rlt_0_1) Rlt_0_1
@@ -166,11 +175,14 @@ Section Gaussian.
              gauss_param_integrable (gauss_dt_integrable t0)).
   Qed.
 
-  Definition gauss_sum (t : R) : R := gauss_G t * gauss_G t + gauss_B t.
+  Definition gauss_sum `{lem : ExcludedMiddle} `{ua : Univalence}
+    (t : R) : R := gauss_G t * gauss_G t + gauss_B t.
 
-  Example gauss_sum_unfold (t : R) : gauss_sum t = gauss_G t * gauss_G t + gauss_B t := idpath.
+  Example gauss_sum_unfold `{lem : ExcludedMiddle} `{ua : Univalence}
+    (t : R) : gauss_sum t = gauss_G t * gauss_G t + gauss_B t := idpath.
 
-  Theorem derivable_gauss_sum (t : R) : derivable_pt_lim gauss_sum t 0.
+  Theorem derivable_gauss_sum `{lem : ExcludedMiddle} `{ua : Univalence}
+    (t : R) : derivable_pt_lim gauss_sum t 0.
   Proof.
     pose proof (derivable_pt_lim_primitive gauss continuity_gauss 0 t) as dG.
     pose proof (derivable_pt_lim_plus _ _ t _ _ (derivable_pt_lim_mult _ _ t _ _ dG dG)
@@ -180,5 +192,3 @@ Section Gaussian.
   Qed.
 
 End Gaussian.
-
-End Classical.

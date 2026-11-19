@@ -38,19 +38,16 @@ From Quince.Numbers Require Import Linarith.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The integrand as one exponential; [Γ] is positive *)
 
-Lemma euler_integrand_exp (s t : R) : euler_integrand s t = exp ((s - 1) * ln t - t).
+Lemma euler_integrand_exp `{lem : ExcludedMiddle} `{ua : Univalence}
+  (s t : R) : euler_integrand s t = exp ((s - 1) * ln t - t).
 Proof.
   unfold euler_integrand, exp_decay, Rpower. rewrite <- exp_plus. apply ap. cring_paths.
 Qed.
 
-Lemma euler_integrand_lower (s t : R) (h1 : 1 ≤ t) (h2 : t ≤ 2)
+Lemma euler_integrand_lower `{lem : ExcludedMiddle} `{ua : Univalence}
+  (s t : R) (h1 : 1 ≤ t) (h2 : t ≤ 2)
   : exp (- Rabs (s - 1) - 2) ≤ euler_integrand s t.
 Proof.
   rewrite euler_integrand_exp. apply exp_le.
@@ -69,7 +66,8 @@ Qed.
 
 Section GammaConvex.
 
-  Theorem gamma_pos (s : R) (hs : 0 < s) : 0 < gamma s hs.
+  Theorem gamma_pos `{lem : ExcludedMiddle} `{ua : Univalence}
+    (s : R) (hs : 0 < s) : 0 < gamma s hs.
   Proof.
     assert (h12 : 1 ≤ (2 : R)) by (pose proof Rlt_0_2; linarith).
     pose proof (exp_pos (- Rabs (s - 1) - 2)) as k0.
@@ -89,7 +87,8 @@ Section GammaConvex.
 
   (** * 2. The pointwise bound *)
 
-  Lemma exp_minus_ln (a A : R) (hA : 0 < A) : exp (a - ln A) = / A * exp a.
+  Lemma exp_minus_ln `{lem : ExcludedMiddle} `{ua : Univalence}
+    (a A : R) (hA : 0 < A) : exp (a - ln A) = / A * exp a.
   Proof.
     assert (e : a - ln A = - ln A + a) by cring_paths.
     rewrite e, exp_plus, exp_Ropp, (exp_ln A hA). reflexivity.
@@ -98,7 +97,8 @@ Section GammaConvex.
   (** With [z = λ x₁ + (1 - λ) x₂], [A, B > 0] and [C = A ^ λ B ^ (1 - λ)],
       for an exponent affine in [x]:
       [exp (z g + h) ≤ C (λ exp (x₁ g + h) / A + (1 - λ) exp (x₂ g + h) / B)]. *)
-  Lemma exp_affine_convex (g h x1 x2 lam A B : R) (h0 : 0 ≤ lam) (h1 : lam ≤ 1)
+  Lemma exp_affine_convex `{lem : ExcludedMiddle} `{ua : Univalence}
+    (g h x1 x2 lam A B : R) (h0 : 0 ≤ lam) (h1 : lam ≤ 1)
     (hA : 0 < A) (hB : 0 < B)
     : exp ((lam * x1 + (1 - lam) * x2) * g + h)
       ≤ Rpower A lam * Rpower B (1 - lam)
@@ -117,7 +117,8 @@ Section GammaConvex.
 
   (** The case [g = ln t], [h = - ln t - t]:
       [e_z ≤ C (λ e_x / A + (1 - λ) e_y / B)]. *)
-  Lemma euler_integrand_convex (x y lam A B t : R) (h0 : 0 ≤ lam) (h1 : lam ≤ 1)
+  Lemma euler_integrand_convex `{lem : ExcludedMiddle} `{ua : Univalence}
+    (x y lam A B t : R) (h0 : 0 ≤ lam) (h1 : lam ≤ 1)
     (hA : 0 < A) (hB : 0 < B)
     : euler_integrand (lam * x + (1 - lam) * y) t
       ≤ Rpower A lam * Rpower B (1 - lam)
@@ -130,7 +131,8 @@ Section GammaConvex.
 
   (** * 3. [ln Γ] is convex *)
 
-  Theorem gamma_log_convex (x y lam : R) (hx : 0 < x) (hy : 0 < y) (h0 : 0 ≤ lam) (h1 : lam ≤ 1)
+  Theorem gamma_log_convex `{lem : ExcludedMiddle} `{ua : Univalence}
+    (x y lam : R) (hx : 0 < x) (hy : 0 < y) (h0 : 0 ≤ lam) (h1 : lam ≤ 1)
     (hz : 0 < lam * x + (1 - lam) * y)
     : gamma (lam * x + (1 - lam) * y) hz ≤ Rpower (gamma x hx) lam * Rpower (gamma y hy) (1 - lam).
   Proof.
@@ -162,7 +164,8 @@ Section GammaConvex.
     linarith.
   Qed.
 
-  Corollary ln_gamma_convex (x y lam : R) (hx : 0 < x) (hy : 0 < y) (h0 : 0 ≤ lam) (h1 : lam ≤ 1)
+  Corollary ln_gamma_convex `{lem : ExcludedMiddle} `{ua : Univalence}
+    (x y lam : R) (hx : 0 < x) (hy : 0 < y) (h0 : 0 ≤ lam) (h1 : lam ≤ 1)
     (hz : 0 < lam * x + (1 - lam) * y)
     : ln (gamma (lam * x + (1 - lam) * y) hz) ≤ lam * ln (gamma x hx) + (1 - lam) * ln (gamma y hy).
   Proof.
@@ -172,5 +175,3 @@ Section GammaConvex.
   Qed.
 
 End GammaConvex.
-
-End Classical.

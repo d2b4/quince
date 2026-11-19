@@ -29,29 +29,26 @@ From Quince.Complex Require Import CLimit CDerivative CIntegral CPath CPathInteg
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Segments *)
 
 Definition Csegment (z w : C) (t : R) : C := z + C_of_R t * (w - z).
 
 Definition Csegment' (z w : C) (_ : R) : C := w - z.
 
-Definition has_segment_integral (f : C -> C) (z w I : C) : Type
+Definition has_segment_integral `{lem : ExcludedMiddle} `{ua : Univalence}
+  (f : C -> C) (z w I : C) : Type
   := has_path_integral f (Csegment z w) (Csegment' z w) 0 1 I.
 
-Lemma Csegment_0 (z w : C) : Csegment z w 0 = z.
+Lemma Csegment_0 `{ua : Univalence} (z w : C) : Csegment z w 0 = z.
 Proof. apply path_C; cbn; cring_paths. Qed.
 
-Lemma Csegment_1 (z w : C) : Csegment z w 1 = w.
+Lemma Csegment_1 `{ua : Univalence} (z w : C) : Csegment z w 1 = w.
 Proof. apply path_C; cbn; cring_paths. Qed.
 
 Example Csegment'_value (z w : C) : Csegment' z w 0 = w - z := idpath.
 
-Lemma derivable_real_line (p q t : R) : derivable_pt_lim (fun s => p + s * q) t q.
+Lemma derivable_real_line `{lem : ExcludedMiddle} `{ua : Univalence}
+  (p q t : R) : derivable_pt_lim (fun s => p + s * q) t q.
 Proof.
   pose proof (derivable_pt_lim_plus (fun _ => p) (fun s => s * q) t 0 (1 * q + t * 0)
                 (derivable_pt_lim_const p t)
@@ -61,7 +58,8 @@ Proof.
   rewrite e in H. exact H.
 Qed.
 
-Lemma path_deriv_line (a d : C) (t : R) : path_deriv (fun s => a + C_of_R s * d) t d.
+Lemma path_deriv_line `{lem : ExcludedMiddle} `{ua : Univalence}
+  (a d : C) (t : R) : path_deriv (fun s => a + C_of_R s * d) t d.
 Proof.
   split.
   - refine (derivable_pt_lim_ext (fun s => Re a + s * Re d) _ t _ (fun s => _)
@@ -72,18 +70,20 @@ Proof.
     cbn. cring_paths.
 Qed.
 
-Lemma IsC1On_line (a d : C) (lo hi : R)
+Lemma IsC1On_line `{lem : ExcludedMiddle} `{ua : Univalence} (a d : C) (lo hi : R)
   : IsC1On (fun s => a + C_of_R s * d) (fun _ => d) lo hi.
 Proof.
   refine ((fun t _ _ => path_deriv_line a d t), _).
   split; intros t _ _; apply continuity_pt_const.
 Qed.
 
-Lemma IsC1Piece_segment (z w : C) : IsC1Piece (Csegment z w) (Csegment' z w) 0 1.
+Lemma IsC1Piece_segment `{lem : ExcludedMiddle} `{ua : Univalence}
+  (z w : C) : IsC1Piece (Csegment z w) (Csegment' z w) 0 1.
 Proof. exact (IsC1On_piece _ _ 0 1 (Rlt_le_incl _ _ Rlt_0_1) (IsC1On_line z (w - z) 0 1)). Qed.
 
 (** A point of a segment is a convex combination, in any modulus about [c]. *)
-Lemma Csegment_mod (a b c : C) (t : R) (t0 : 0 ≤ t) (t1 : t ≤ 1)
+Lemma Csegment_mod `{lem : ExcludedMiddle} `{ua : Univalence}
+  (a b c : C) (t : R) (t0 : 0 ≤ t) (t1 : t ≤ 1)
   : Cmod (Csegment a b t - c) ≤ (1 - t) * Cmod (a - c) + t * Cmod (b - c).
 Proof.
   assert (e : Csegment a b t - c = C_of_R (1 - t) * (a - c) + C_of_R t * (b - c)).
@@ -94,7 +94,8 @@ Proof.
   exact (Rle_refl _).
 Qed.
 
-Lemma Csegment_mod_le (a b c : C) (M t : R) (t0 : 0 ≤ t) (t1 : t ≤ 1)
+Lemma Csegment_mod_le `{lem : ExcludedMiddle} `{ua : Univalence}
+  (a b c : C) (M t : R) (t0 : 0 ≤ t) (t1 : t ≤ 1)
   (ha : Cmod (a - c) ≤ M) (hb : Cmod (b - c) ≤ M) : Cmod (Csegment a b t - c) ≤ M.
 Proof.
   refine (Rle_trans _ _ _ (Csegment_mod a b c t t0 t1) _).
@@ -104,7 +105,8 @@ Proof.
   linarith.
 Qed.
 
-Lemma Cdisc_convex (c z w : C) (r t : R) (hz : Cdisc c r z) (hw : Cdisc c r w)
+Lemma Cdisc_convex `{lem : ExcludedMiddle} `{ua : Univalence}
+  (c z w : C) (r t : R) (hz : Cdisc c r z) (hw : Cdisc c r w)
   (t0 : 0 ≤ t) (t1 : t ≤ 1) : Cdisc c r (Csegment z w t).
 Proof.
   unfold Cdisc in *.
@@ -116,7 +118,8 @@ Section Line.
 
   (** * 2. The primitive along a line *)
 
-  Lemma between_affine (lo hi u v s : R) (u0 : lo ≤ u) (u1 : u ≤ hi) (v0 : lo ≤ v) (v1 : v ≤ hi)
+  Lemma between_affine `{lem : ExcludedMiddle} `{ua : Univalence}
+    (lo hi u v s : R) (u0 : lo ≤ u) (u1 : u ≤ hi) (v0 : lo ≤ v) (v1 : v ≤ hi)
     (s0 : 0 ≤ s) (s1 : s ≤ 1) : (lo ≤ u + s * (v - u)) * (u + s * (v - u) ≤ hi).
   Proof.
     pose proof (Rmult_le_compat_l _ _ _ s0 v0) as A.
@@ -131,7 +134,8 @@ Section Line.
 
   (** The primitive of [f] along the line [a + t d] on [[lo, hi]], clamping the
       argument so that the integrand is continuous everywhere. *)
-  Theorem segment_line (f : C -> C) (a d : C) (lo hi : R) (hlo : lo ≤ hi)
+  Theorem segment_line `{lem : ExcludedMiddle} `{ua : Univalence}
+    (f : C -> C) (a d : C) (lo hi : R) (hlo : lo ≤ hi)
     (hc : forall t, lo ≤ t -> t ≤ hi -> C_continuous_at f (a + C_of_R t * d))
     : {G : R -> C & forall u v, lo ≤ u -> u ≤ hi -> lo ≤ v -> v ≤ hi
         -> has_segment_integral f (a + C_of_R u * d) (a + C_of_R v * d) (G v - G u)}.
@@ -181,5 +185,3 @@ Section Line.
     apply path_C; cbn; cring_paths.
   Qed.
 End Line.
-
-End Classical.

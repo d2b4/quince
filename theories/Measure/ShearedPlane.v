@@ -45,11 +45,6 @@ Proof.
   exact (Trunc_rec (fun t => tr t) (ch B hB (fun x => Trunc_rec (fun y => tr y) (c x)))).
 Qed.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 #[local] Existing Instance measurable_ennreal.
@@ -58,16 +53,17 @@ Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 Section ShearedPlane.
 
-
   Local Notation en n := (/ INR (S n)).
 
   (** * 1. The shear on the plane *)
 
-  Local Instance ismeasure_prod_lebesgue `{HasTrChoice 0 nat} : IsMeasure
+  Local Instance ismeasure_prod_lebesgue `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{HasTrChoice 0 nat} : IsMeasure
     (prod_measure lebesgue lebesgue)
     := ismeasure_prod_measure_sf lebesgue lebesgue exhaustion_lebesgue.
 
-  Local Lemma measurable_shear `{HasTrChoice 0 nat} (e : R)
+  Local Lemma measurable_shear `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{HasTrChoice 0 nat} (e : R)
     : IsMeasurableMap (fun p : R * R => fst p - e * snd p).
   Proof.
     pose proof (measurable_fst (X := R) (Y := R)) as a.
@@ -77,7 +73,8 @@ Section ShearedPlane.
     exact (measurable_real_plus (@fst R R) (fun p : R * R => - (e * snd p))).
   Qed.
 
-  Local Lemma measurable_sheared `{HasTrChoice 0 nat} (h g : R -> R) `{!IsMeasurableMap h}
+  Local Lemma measurable_sheared `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{HasTrChoice 0 nat} (h g : R -> R) `{!IsMeasurableMap h}
     `{!IsMeasurableMap g} (e : R)
     : IsMeasurableMap (fun p : R * R => h (fst p - e * snd p) * g (snd p)).
   Proof.
@@ -88,7 +85,8 @@ Section ShearedPlane.
     exact (measurable_real_mult _ (g o snd)).
   Qed.
 
-  Local Lemma sheared_section `{HasTrChoice 0 nat} (A g : R -> R) `{!IsMeasurableMap A}
+  Local Lemma sheared_section `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{HasTrChoice 0 nat} (A g : R -> R) `{!IsMeasurableMap A}
     (ng : forall u, 0 ≤ g u) (e r u : R)
     (hr : lintegral lebesgue (fun x => of_real (A x)) = of_real r)
     : lintegral lebesgue (fun x => of_real (A (x - e * u) * g u)) = of_real r * of_real (g u).
@@ -104,7 +102,8 @@ Section ShearedPlane.
     exact (ennreal_mult_comm _ _).
   Qed.
 
-  Local Lemma plane_finite `{HasTrChoice 0 nat} (F : R * R -> R) `{!IsMeasurableMap F} (g : R -> R)
+  Local Lemma plane_finite `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{HasTrChoice 0 nat} (F : R * R -> R) `{!IsMeasurableMap F} (g : R -> R)
     `{!IsIntegrable lebesgue g} (ng : forall u, 0 ≤ g u) (r : R) (nr : 0 ≤ r)
     (sec : forall u, lintegral lebesgue (fun x => of_real (F (x, u))) = of_real r * of_real (g u))
     : lintegral (prod_measure lebesgue lebesgue) (fun p => of_real (F p)) <> infty.
@@ -125,7 +124,8 @@ Section ShearedPlane.
     exact (of_real_ne_infty _).
   Qed.
 
-  Local Lemma sheared_plane `{HasTrChoice 0 nat} (A g : R -> R) (mA1 mA2 : IsMeasurableMap A)
+  Local Lemma sheared_plane `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{HasTrChoice 0 nat} (A g : R -> R) (mA1 mA2 : IsMeasurableMap A)
     `{!IsIntegrable lebesgue g} (ng : forall u, 0 ≤ g u) (e r : R) (nr : 0 ≤ r)
     (hr : lintegral lebesgue (fun x => of_real (A x)) = of_real r)
     : lintegral (prod_measure lebesgue lebesgue)
@@ -138,7 +138,8 @@ Section ShearedPlane.
     exact (sheared_section A g ng e r u hr (IsMeasurableMap0 := mA2)).
   Qed.
 
-  Local Lemma integrable_sheared_aux `{HasTrChoice 0 nat} (h g : R -> R) (mh : IsMeasurableMap h)
+  Local Lemma integrable_sheared_aux `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{HasTrChoice 0 nat} (h g : R -> R) (mh : IsMeasurableMap h)
     (mA1 mA2 : IsMeasurableMap (fun x => Rabs (h x))) `{!IsIntegrable lebesgue g}
     (ng : forall u, 0 ≤ g u) (e r : R) (nr : 0 ≤ r)
     (hr : lintegral lebesgue (fun x => of_real (Rabs (h x))) = of_real r)
@@ -156,7 +157,8 @@ Section ShearedPlane.
     exact (sheared_plane (fun x => Rabs (h x)) g mA1 mA2 ng e r nr hr).
   Qed.
 
-  Lemma integrable_lift `{HasTrChoice 0 nat} (h : R -> R) (I : IsIntegrable lebesgue h)
+  Lemma integrable_lift `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{HasTrChoice 0 nat} (h : R -> R) (I : IsIntegrable lebesgue h)
     : IsIntegrable lebesgue h.
   Proof.
     assert (n1 : (- 1 : R) <> 0).
@@ -168,7 +170,8 @@ Section ShearedPlane.
     exact (integrable_ext lebesgue _ _ q).
   Qed.
 
-  Theorem integrable_sheared_gen `{HasTrChoice 0 nat} (h g : R -> R) `{!IsIntegrable lebesgue h}
+  Theorem integrable_sheared_gen `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{HasTrChoice 0 nat} (h g : R -> R) `{!IsIntegrable lebesgue h}
     `{!IsIntegrable lebesgue g} (ng : forall u, 0 ≤ g u) (e : R)
     : IsIntegrable (prod_measure lebesgue lebesgue)
         (fun p : R * R => h (fst p - e * snd p) * g (snd p)).
@@ -187,7 +190,8 @@ Section ShearedPlane.
   (** * 2. Universe levels *)
 
   (** The same limit, at another universe level of [Un_cv]. *)
-  Lemma Un_cv_relevel (w : nat -> R) (l : R) (c : Un_cv w l) : Un_cv w l.
+  Lemma Un_cv_relevel `{lem : ExcludedMiddle} `{ua : Univalence}
+    (w : nat -> R) (l : R) (c : Un_cv w l) : Un_cv w l.
   Proof.
     intros eps pe. pose proof (c eps pe) as t. strip_truncations. destruct t as [N t].
     exact (tr (N; t)).
@@ -202,7 +206,8 @@ Section ShearedPlane.
   (** [integrable_lift] followed by a translation by [0]: the dilation reads the input at the
       levels of [ch1], the translation gives the output at those of [ch2], so the input's and
       the output's levels of [lebesgue] are independent (pitfalls.md, Universes). *)
-  Lemma integrable_relevel `{ch1 : HasTrChoice 0 nat} `{ch2 : HasTrChoice 0 nat}
+  Lemma integrable_relevel `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{ch1 : HasTrChoice 0 nat} `{ch2 : HasTrChoice 0 nat}
     (h : R -> R) (I : IsIntegrable lebesgue h) : IsIntegrable lebesgue h.
   Proof.
     pose proof (integrable_lift h I (HasTrChoice0 := ch1)) as l.
@@ -212,7 +217,8 @@ Section ShearedPlane.
   Qed.
 
   (** One integral at two universe levels of [lebesgue] (pitfalls.md, Universes). *)
-  Lemma integral_relevel `{HasTrChoice 0 nat} (f : R -> R) (m : IsMeasurableMap f)
+  Lemma integral_relevel `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{HasTrChoice 0 nat} (f : R -> R) (m : IsMeasurableMap f)
     : integral lebesgue f = integral lebesgue f.
   Proof.
     refine (_ @ integral_translate 0 f).
@@ -220,5 +226,3 @@ Section ShearedPlane.
   Qed.
 
 End ShearedPlane.
-
-End Classical.

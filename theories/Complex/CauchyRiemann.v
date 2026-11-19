@@ -34,15 +34,11 @@ From Quince.Analysis Require Import Sequences FunctionLimits Continuity Derivati
 From Quince.Complex Require Import CLimit CDerivative CPath.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Cauchy–Riemann *)
 
 (** The chain rule along the horizontal and the vertical line through [z]. *)
-Theorem cauchy_riemann (f : C -> C) (z l : C) (h : C_derivable_pt_lim f z l)
+Theorem cauchy_riemann `{lem : ExcludedMiddle} `{ua : Univalence}
+  (f : C -> C) (z l : C) (h : C_derivable_pt_lim f z l)
   : derivable_pt_lim (fun x => Re (f (Build_C x (Im z)))) (Re z) (Re l)
     * derivable_pt_lim (fun x => Im (f (Build_C x (Im z)))) (Re z) (Im l)
     * derivable_pt_lim (fun y => Re (f (Build_C (Re z) y))) (Im z) (- Im l)
@@ -68,7 +64,8 @@ Qed.
 
 Section Converse.
 
-  Lemma increment_mvt (g g' : R -> R) (x a rho : R) (ha : Rabs a < rho)
+  Lemma increment_mvt `{lem : ExcludedMiddle} `{ua : Univalence}
+    (g g' : R -> R) (x a rho : R) (ha : Rabs a < rho)
     (hg : forall s, Rdist s x < rho -> derivable_pt_lim g s (g' s))
     : merely {c : R & prod (Rabs (c - x) ≤ Rabs a) (g (x + a) - g x = a * g' c)}.
   Proof.
@@ -112,7 +109,8 @@ Section Converse.
 
   (** * 3. The first-order expansion of a function of two variables *)
 
-  Lemma cont2_expansion (u ux uy : R -> R -> R) (x0 y0 r : R) (hr : 0 < r)
+  Lemma cont2_expansion `{lem : ExcludedMiddle} `{ua : Univalence}
+    (u ux uy : R -> R -> R) (x0 y0 r : R) (hr : 0 < r)
     (hux : forall x y, Rdist x x0 < r -> Rdist y y0 < r
            -> derivable_pt_lim (fun s => u s y) x (ux x y))
     (huy : forall x y, Rdist x x0 < r -> Rdist y y0 < r
@@ -158,7 +156,8 @@ Section Converse.
 
   (** * 4. The converse *)
 
-  Theorem cauchy_riemann_converse (f : C -> C) (z : C) (r : R) (hr : 0 < r)
+  Theorem cauchy_riemann_converse `{lem : ExcludedMiddle} `{ua : Univalence}
+    (f : C -> C) (z : C) (r : R) (hr : 0 < r)
     (ux uy vx vy : R -> R -> R)
     (hux : forall x y, Rdist x (Re z) < r -> Rdist y (Im z) < r
            -> derivable_pt_lim (fun s => Re (f (Build_C s y))) x (ux x y))
@@ -223,5 +222,3 @@ Section Converse.
     - linarith.
   Qed.
 End Converse.
-
-End Classical.

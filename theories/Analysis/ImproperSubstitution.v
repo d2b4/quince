@@ -27,27 +27,24 @@ From Quince.Analysis Require Import Sequences LimitAlgebra UniformContinuity Con
   Integral IntegralContinuous FTC IntegrationRules ImproperLine.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Vanishing at infinity *)
 
-Definition vanishes (P : R -> R) : Type
+Definition vanishes `{lem : ExcludedMiddle} `{ua : Univalence} (P : R -> R) : Type
   := forall eps, 0 < eps -> merely {K : R & forall x, K ≤ Rabs x -> Rabs (P x) < eps}.
 
-Example vanishes_unfold (P : R -> R)
+Example vanishes_unfold `{lem : ExcludedMiddle} `{ua : Univalence} (P : R -> R)
   : vanishes P = forall eps, 0 < eps -> merely {K : R & forall x, K ≤ Rabs x -> Rabs (P x) < eps}
   := idpath.
 
-Lemma vanishes_ext (P Q : R -> R) (e : forall x, P x = Q x) : vanishes P -> vanishes Q.
+Lemma vanishes_ext `{lem : ExcludedMiddle} `{ua : Univalence}
+  (P Q : R -> R) (e : forall x, P x = Q x) : vanishes P -> vanishes Q.
 Proof.
   intros h eps he. refine (Trunc_functor (-1) _ (h eps he)). intros [K hK].
   exists K. intros x hx. rewrite <- (e x). exact (hK x hx).
 Qed.
 
-Lemma vanishes_scal (c : R) (P : R -> R) : vanishes P -> vanishes (fun x => c * P x).
+Lemma vanishes_scal `{lem : ExcludedMiddle} `{ua : Univalence}
+  (c : R) (P : R -> R) : vanishes P -> vanishes (fun x => c * P x).
 Proof.
   intros h eps he. pose proof (Rabs_plus_1_pos c) as hc.
   refine (Trunc_functor (-1) _ (h _ (Rdiv_pos _ _ he hc))). intros [K hK].
@@ -56,7 +53,8 @@ Proof.
            (hK x hx)).
 Qed.
 
-Lemma Rabs_affine_ge (m s K x : R) (hs : 0 < s) (hx : s * K + Rabs m ≤ Rabs x)
+Lemma Rabs_affine_ge `{lem : ExcludedMiddle} `{ua : Univalence}
+  (m s K x : R) (hs : 0 < s) (hx : s * K + Rabs m ≤ Rabs x)
   : K ≤ Rabs ((x - m) / s).
 Proof.
   pose proof (Rinv_pos _ hs) as is.
@@ -68,7 +66,7 @@ Proof.
   cfield_paths. exact (Rlt_neq _ hs).
 Qed.
 
-Lemma vanishes_affine (P : R -> R) (m s : R) (hs : 0 < s)
+Lemma vanishes_affine `{lem : ExcludedMiddle} `{ua : Univalence} (P : R -> R) (m s : R) (hs : 0 < s)
   : vanishes P -> vanishes (fun x => P ((x - m) / s)).
 Proof.
   intros h eps he. refine (Trunc_functor (-1) _ (h eps he)). intros [K hK].
@@ -79,7 +77,7 @@ Section Substitution.
 
   (** * 2. The affine change of variables *)
 
-  Lemma derivable_affine (m s x : R) (hs : 0 < s)
+  Lemma derivable_affine `{lem : ExcludedMiddle} `{ua : Univalence} (m s x : R) (hs : 0 < s)
     : derivable_pt_lim (fun t => (t - m) / s) x (/ s).
   Proof.
     refine (transport (derivable_pt_lim _ x) _ (derivable_pt_lim_mult _ _ x _ _
@@ -88,7 +86,8 @@ Section Substitution.
     cring_paths.
   Qed.
 
-  Lemma affine_le (m s x y : R) (hs : 0 < s) : x ≤ y * s + m -> (x - m) / s ≤ y.
+  Lemma affine_le `{lem : ExcludedMiddle} `{ua : Univalence}
+    (m s x y : R) (hs : 0 < s) : x ≤ y * s + m -> (x - m) / s ≤ y.
   Proof.
     intro h. pose proof (Rlt_le_incl _ _ (Rinv_pos _ hs)) as is.
     refine (Rle_rewrite_r (y := (y * s + m - m) / s) _
@@ -96,7 +95,8 @@ Section Substitution.
     cfield_paths. exact (Rlt_neq _ hs).
   Qed.
 
-  Lemma affine_ge (m s x y : R) (hs : 0 < s) : y * s + m ≤ x -> y ≤ (x - m) / s.
+  Lemma affine_ge `{lem : ExcludedMiddle} `{ua : Univalence}
+    (m s x y : R) (hs : 0 < s) : y * s + m ≤ x -> y ≤ (x - m) / s.
   Proof.
     intro h. pose proof (Rlt_le_incl _ _ (Rinv_pos _ hs)) as is.
     refine (Rle_rewrite_l (x := (y * s + m - m) / s) _
@@ -104,7 +104,8 @@ Section Substitution.
     cfield_paths. exact (Rlt_neq _ hs).
   Qed.
 
-  Theorem improper_affine (f : R -> R) (hc : forall x, continuity_pt f x) (m s l : R) (hs : 0 < s)
+  Theorem improper_affine `{lem : ExcludedMiddle} `{ua : Univalence}
+    (f : R -> R) (hc : forall x, continuity_pt f x) (m s l : R) (hs : 0 < s)
     : is_improper f l -> is_improper (fun t => f ((t - m) / s) * / s) l.
   Proof.
     intros [pf hl].
@@ -131,7 +132,8 @@ Section Substitution.
 
   (** * 3. Derivatives of vanishing functions *)
 
-  Theorem improper_derivative_vanishing (g P : R -> R) (hc : forall x, continuity_pt g x)
+  Theorem improper_derivative_vanishing `{lem : ExcludedMiddle} `{ua : Univalence}
+    (g P : R -> R) (hc : forall x, continuity_pt g x)
     (hP : forall x, derivable_pt_lim P x (g x)) (hv : vanishes P)
     : is_improper g 0.
   Proof.
@@ -147,5 +149,3 @@ Section Substitution.
   Qed.
 
 End Substitution.
-
-End Classical.

@@ -43,36 +43,33 @@ From Quince.Probability Require Import ProbabilityMeasure RandomVariable Lebesgu
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 
 (** * 1. Weak convergence and convergence in distribution *)
 
-Definition weak_conv (Q : nat -> (R -> HProp) -> R)
+Definition weak_conv `{lem : ExcludedMiddle} `{ua : Univalence} (Q : nat -> (R -> HProp) -> R)
   (Q0 : (R -> HProp) -> R) : Type
   := forall g : R -> R, (forall x, continuity_pt g x) -> forall c : R, (forall x, Rabs (g x) ≤ c)
      -> Un_cv (fun n => expectation (Q n) g) (expectation Q0 g).
 
-Definition converges_in_distribution {X : Type} `{Measurable X}
+Definition converges_in_distribution `{lem : ExcludedMiddle} `{ua : Univalence}
+  {X : Type} `{Measurable X}
   (P : (X -> HProp) -> R) (f : nat -> X -> R) (f0 : X -> R) : Type
   := weak_conv (fun n => law P (f n)) (law P f0).
 
 Section Weak.
 
-
   (** A continuous function on the reals is Borel measurable. *)
-  Definition measurable_continuous_R (g : R -> R) (cg : forall x, continuity_pt g x)
+  Definition measurable_continuous_R `{lem : ExcludedMiddle} `{ua : Univalence}
+    (g : R -> R) (cg : forall x, continuity_pt g x)
     : IsMeasurableMap g
     := @measurable_real_continuous _ _ R _ _ idmap _ g (iscontinuous_of_pt g cg).
 
   (** * 2. The continuous mapping theorem *)
 
-  Theorem continuous_mapping (Q : nat -> (R -> HProp) -> R)
+  Theorem continuous_mapping `{lem : ExcludedMiddle} `{ua : Univalence}
+    (Q : nat -> (R -> HProp) -> R)
     `{forall n, IsProbabilityMeasure (Q n)} (Q0 : (R -> HProp) -> R) `{!IsProbabilityMeasure Q0}
     (h : R -> R) (ch : forall x, continuity_pt h x) (w : weak_conv Q Q0)
     : weak_conv (fun n => law (Q n) h) (law Q0 h).
@@ -85,7 +82,8 @@ Section Weak.
              (fun x => bg (h x))).
   Qed.
 
-  Corollary continuous_mapping_rv {X : Type} `{IsSigmaAlgebra X} (P : (X -> HProp) -> R)
+  Corollary continuous_mapping_rv `{lem : ExcludedMiddle} `{ua : Univalence}
+    {X : Type} `{IsSigmaAlgebra X} (P : (X -> HProp) -> R)
     `{!IsProbabilityMeasure P} (f : nat -> X -> R) `{forall n, IsMeasurableMap (f n)}
     (f0 : X -> R) `{!IsMeasurableMap f0} (h : R -> R) (ch : forall x, continuity_pt h x)
     (w : converges_in_distribution P f f0)
@@ -94,7 +92,8 @@ Section Weak.
 
   (** * 3. Pointwise convergence gives convergence in distribution *)
 
-  Theorem converges_in_distribution_of_pointwise {X : Type} `{IsSigmaAlgebra X}
+  Theorem converges_in_distribution_of_pointwise `{lem : ExcludedMiddle} `{ua : Univalence}
+    {X : Type} `{IsSigmaAlgebra X}
     (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P} (f : nat -> X -> R)
     `{forall n, IsMeasurableMap (f n)} (f0 : X -> R) `{!IsMeasurableMap f0}
     (hf : forall x, Un_cv (fun n => f n x) (f0 x))
@@ -114,18 +113,16 @@ End Weak.
 
 (** * 4. Examples *)
 
-Example weak_conv_at (Q : nat -> (R -> HProp) -> R)
+Example weak_conv_at `{lem : ExcludedMiddle} `{ua : Univalence} (Q : nat -> (R -> HProp) -> R)
   (Q0 : (R -> HProp) -> R)
   : weak_conv Q Q0
     = forall g : R -> R, (forall x, continuity_pt g x) -> forall c : R, (forall x, Rabs (g x) ≤ c)
       -> Un_cv (fun n => expectation (Q n) g) (expectation Q0 g)
   := idpath.
 
-Example converges_in_distribution_self {X : Type}
+Example converges_in_distribution_self `{lem : ExcludedMiddle} `{ua : Univalence} {X : Type}
   `{IsSigmaAlgebra X} (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P} (f0 : X -> R)
   `{!IsMeasurableMap f0}
   : converges_in_distribution P (fun _ => f0) f0
   := converges_in_distribution_of_pointwise P (fun _ => f0) f0
        (fun x => Un_cv_const (f0 x)).
-
-End Classical.

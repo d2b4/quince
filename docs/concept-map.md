@@ -371,6 +371,15 @@ hypotheses); 3 files drop the `ExcludedMiddle` import. 1,100 files still
 hold a `Section Classical`, each with an inner section; in 88 of them
 (`Analysis/` 49, `Complex/` 28, `Measure/` 7, others 4) the only `Context`
 is the hypotheses', the inner sections declaring none.
+Step (31), 2026-11-19: those 88 dissolved likewise, the inner sections
+left in place: of 899 declarations, 855 bind both hypotheses, 14 only
+`Univalence` and 30 neither; `About` before and after agrees on every one
+but `Analysis/GammaChordBounds`' `gamma_ext_lower` and `gamma_ext_upper`,
+whose section `Let`s became local definitions in their proofs, so each
+has fewer universes and the same statement. `Measure/VecSigma`'s
+`@is_vec_cylinder n` became `@is_vec_cylinder _ _ n`. 1,012 files still
+hold a `Section Classical` with inner sections; in 5 of them (two inner
+sections each) the only `Context` is still the hypotheses'.
 Owner request, 2026-11-18 (docs/process/decisions.md, "split the
 reals' structure"): finish the switch first, then split `Reals/Dedekind`
 into a constructive layer (ring, strict order, apartness, Archimedean

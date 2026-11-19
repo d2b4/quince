@@ -26,15 +26,9 @@ From Quince.Measure Require Import ExtendedReal ExtendedSup ExtendedSeries.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Increasing real sequences *)
 
 Section Increasing.
-
 
   Lemma increasing_le_add (a : nat -> R) (inc : forall n, a n ≤ a (S n)) (N k : nat)
     : a N ≤ a (k + N)%nat.
@@ -44,7 +38,8 @@ Section Increasing.
 
   (** An increasing sequence of non-negative reals with limit [l] has
       supremum [l] in [[0, ∞]], and conversely. *)
-  Theorem is_sup_of_real_cv (a : nat -> R) (ha : forall n, 0 ≤ a n)
+  Theorem is_sup_of_real_cv `{lem : ExcludedMiddle} `{ua : Univalence}
+    (a : nat -> R) (ha : forall n, 0 ≤ a n)
     (inc : forall n, a n ≤ a (S n)) (l : R) (c : Un_cv a l)
     : is_sup (fun n => of_real (a n)) (of_real l).
   Proof.
@@ -58,7 +53,8 @@ Section Increasing.
       pose proof (ht n) as hn. rewrite (of_real_fin _ (ha n)) in hn. exact hn.
   Qed.
 
-  Theorem cv_of_is_sup_of_real (a : nat -> R) (ha : forall n, 0 ≤ a n)
+  Theorem cv_of_is_sup_of_real `{lem : ExcludedMiddle} `{ua : Univalence}
+    (a : nat -> R) (ha : forall n, 0 ≤ a n)
     (inc : forall n, a n ≤ a (S n)) (l : R) (hl : 0 ≤ l)
     (s : is_sup (fun n => of_real (a n)) (of_real l))
     : Un_cv a l.
@@ -83,5 +79,3 @@ Section Increasing.
   Qed.
 
 End Increasing.
-
-End Classical.

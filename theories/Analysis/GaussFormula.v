@@ -36,16 +36,12 @@ From Quince.Numbers Require Import Linarith.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** The term of Gauss's limit, [nˣ n! / (x (x + 1) ⋯ (x + n))]. *)
-Definition gauss_seq (x : R) (n : nat) : R := Rpower (INR n) x * Rfact n / rising x (S n).
+Definition gauss_seq `{lem : ExcludedMiddle} `{ua : Univalence}
+  (x : R) (n : nat) : R := Rpower (INR n) x * Rfact n / rising x (S n).
 
 (** [1¹ · 1! / (1 · 2) = 1/2]. *)
-Example gauss_seq_example : gauss_seq 1 1 = / (1 + 1).
+Example gauss_seq_example `{lem : ExcludedMiddle} `{ua : Univalence} : gauss_seq 1 1 = / (1 + 1).
 Proof.
   unfold gauss_seq. cbn [rising INR]. rewrite Rplus_0_r, Rpower_base_1.
   unfold Rfact. cbn. cfield_paths. exact (Rlt_neq _ Rlt_0_2).
@@ -53,7 +49,7 @@ Qed.
 
 (** For [x ≤ 1], [(N / (N + 1)) (N + 1)ˣ ≤ Nˣ]: the logarithms differ
     by [(1 - x) (ln (N + 1) - ln N) ≥ 0]. *)
-Lemma rpower_ratio (N x : R) (hN : 0 < N) (hx1 : x ≤ 1)
+Lemma rpower_ratio `{lem : ExcludedMiddle} `{ua : Univalence} (N x : R) (hN : 0 < N) (hx1 : x ≤ 1)
   : N / (N + 1) * Rpower (N + 1) x ≤ Rpower N x.
 Proof.
   assert (hN1 : 0 < N + 1) by linarith.
@@ -71,7 +67,7 @@ Section Gauss.
 
   (** * 1. Gauss's sequence between the bounds *)
 
-  Lemma gauss_seq_gamma (x : R) (hx : 0 < x) (k : nat)
+  Lemma gauss_seq_gamma `{lem : ExcludedMiddle} `{ua : Univalence} (x : R) (hx : 0 < x) (k : nat)
     : gauss_seq x (S k)
       = Rpower (INR (S k)) x * gamma_ext (INR (S k) + 1) * gamma_ext x
         / gamma_ext (INR (S k) + 1 + x).
@@ -83,7 +79,8 @@ Section Gauss.
     - exact (Rlt_neq _ (gamma_ext_pos x hx)).
   Qed.
 
-  Lemma gauss_seq_le (x : R) (hx : 0 < x) (k : nat) : gauss_seq x (S k) ≤ gamma_ext x.
+  Lemma gauss_seq_le `{lem : ExcludedMiddle} `{ua : Univalence}
+    (x : R) (hx : 0 < x) (k : nat) : gauss_seq x (S k) ≤ gamma_ext x.
   Proof.
     rewrite (gauss_seq_gamma x hx k).
     pose proof (INR_S_pos k) as hN.
@@ -101,7 +98,8 @@ Section Gauss.
     rewrite e1, e2 in m. exact m.
   Qed.
 
-  Lemma gauss_seq_ge (x : R) (hx : 0 < x) (hx1 : x ≤ 1) (k : nat)
+  Lemma gauss_seq_ge `{lem : ExcludedMiddle} `{ua : Univalence}
+    (x : R) (hx : 0 < x) (hx1 : x ≤ 1) (k : nat)
     : gamma_ext x * (1 - / INR (S (S k))) ≤ gauss_seq x (S k).
   Proof.
     rewrite (gauss_seq_gamma x hx k).
@@ -142,7 +140,8 @@ Section Gauss.
 
   (** * 2. Gauss's formula *)
 
-  Lemma gauss_formula_unit (x : R) (hx : 0 < x) (hx1 : x ≤ 1)
+  Lemma gauss_formula_unit `{lem : ExcludedMiddle} `{ua : Univalence}
+    (x : R) (hx : 0 < x) (hx1 : x ≤ 1)
     : Un_cv (gauss_seq x) (gamma_ext x).
   Proof.
     apply Un_cv_unshift_S.
@@ -155,7 +154,7 @@ Section Gauss.
     exact (Un_cv_shift_S _ _ Un_cv_inv_INR).
   Qed.
 
-  Lemma gauss_seq_succ (x : R) (hx : 0 < x) (k : nat)
+  Lemma gauss_seq_succ `{lem : ExcludedMiddle} `{ua : Univalence} (x : R) (hx : 0 < x) (k : nat)
     : gauss_seq (x + 1) (S k)
       = x * gauss_seq x (S k) * (INR (S k) / (x + INR (S k) + 1)).
   Proof.
@@ -170,7 +169,7 @@ Section Gauss.
   Qed.
 
   (** [n / (x + n + 1) → 1]: it lies between [1 - (x + 1) / n] and [1]. *)
-  Lemma cv_ratio (x : R) (hx : 0 < x)
+  Lemma cv_ratio `{lem : ExcludedMiddle} `{ua : Univalence} (x : R) (hx : 0 < x)
     : Un_cv (fun k => INR (S k) / (x + INR (S k) + 1)) 1.
   Proof.
     refine (Un_cv_squeeze (fun k => 1 - (x + 1) * / INR (S k)) _ (fun _ => 1) _ _
@@ -194,7 +193,8 @@ Section Gauss.
       rewrite e in m. exact m.
   Qed.
 
-  Lemma gauss_formula_succ (x : R) (hx : 0 < x) (c : Un_cv (gauss_seq x) (gamma_ext x))
+  Lemma gauss_formula_succ `{lem : ExcludedMiddle} `{ua : Univalence}
+    (x : R) (hx : 0 < x) (c : Un_cv (gauss_seq x) (gamma_ext x))
     : Un_cv (gauss_seq (x + 1)) (gamma_ext (x + 1)).
   Proof.
     apply Un_cv_unshift_S.
@@ -205,7 +205,7 @@ Section Gauss.
     exact (CV_mult _ _ _ _ (CV_scal x _ _ (Un_cv_shift_S _ _ c)) (cv_ratio x hx)).
   Qed.
 
-  Lemma gauss_formula_bounded (m : nat)
+  Lemma gauss_formula_bounded `{lem : ExcludedMiddle} `{ua : Univalence} (m : nat)
     : forall x : R, 0 < x -> x ≤ INR m + 1 -> Un_cv (gauss_seq x) (gamma_ext x).
   Proof.
     induction m as [| m IH]; intros x hx hm.
@@ -218,7 +218,8 @@ Section Gauss.
   Qed.
 
   (** Artin's (2.7) on [(0, ∞)]. *)
-  Theorem gauss_formula `{Funext} (x : R) (hx : 0 < x) : Un_cv (gauss_seq x) (gamma x hx).
+  Theorem gauss_formula `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{Funext} (x : R) (hx : 0 < x) : Un_cv (gauss_seq x) (gamma x hx).
   Proof.
     rewrite <- (gamma_ext_eq x hx).
     refine (Trunc_rec _ (archimedes x)). intros [m hm].
@@ -226,5 +227,3 @@ Section Gauss.
   Qed.
 
 End Gauss.
-
-End Classical.

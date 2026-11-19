@@ -28,24 +28,19 @@ From Quince.Complex Require Import CDerivative CDerivativeRational CIntegral CPa
   CPathPrimitive CCircle CWinding CIntegralFormula CAnalyticDeriv CLaurent.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section Principal.
-
 
   (** * 1. Principal parts *)
 
-  Definition IsPrincipalPart (p : C) (P : C -> C) (a : C) : Type
+  Definition IsPrincipalPart `{lem : ExcludedMiddle} `{ua : Univalence}
+    (p : C) (P : C -> C) (a : C) : Type
     := (forall z, z <> p -> {l : C & C_derivable_pt_lim P z l})
        * (forall c r, Cmod (p - c) < r
           -> has_path_integral P (Ccircle c r) (Ccircle' r) 0 (2 * pi) (C_of_R (2 * pi) * Ci * a))
        * (forall c r, 0 ≤ r -> r < Cmod (p - c)
           -> has_path_integral P (Ccircle c r) (Ccircle' r) 0 (2 * pi) 0).
 
-  Lemma Ccircle_integral_zero (c : C) (r : R)
+  Lemma Ccircle_integral_zero `{lem : ExcludedMiddle} `{ua : Univalence} (c : C) (r : R)
     : has_path_integral (fun _ => 0) (Ccircle c r) (Ccircle' r) 0 (2 * pi) 0.
   Proof.
     pose proof (C_has_integral_const 0 0 (2 * pi) two_pi_nonneg) as K.
@@ -56,7 +51,8 @@ Section Principal.
   Qed.
 
   (** The zero map is a principal part with coefficient [0]. *)
-  Example isprincipalpart_zero (p : C) : IsPrincipalPart p (fun _ => 0) 0.
+  Example isprincipalpart_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+    (p : C) : IsPrincipalPart p (fun _ => 0) 0.
   Proof.
     refine (fun z _ => (0; C_derivable_pt_lim_const 0 z), fun c r _ => _,
             fun c r _ _ => Ccircle_integral_zero c r).
@@ -64,7 +60,8 @@ Section Principal.
     rewrite e. exact (Ccircle_integral_zero c r).
   Qed.
 
-  Lemma isprincipalpart_linear (p : C) (P Q : C -> C) (a b k : C)
+  Lemma isprincipalpart_linear `{lem : ExcludedMiddle} `{ua : Univalence}
+    (p : C) (P Q : C -> C) (a b k : C)
     (hP : IsPrincipalPart p P a) (hQ : IsPrincipalPart p Q b)
     : IsPrincipalPart p (fun z => P z + k * Q z) (a + k * b).
   Proof.
@@ -83,7 +80,8 @@ Section Principal.
 
   (** * 2. Negative powers *)
 
-  Lemma C_derivable_inv_npow_sub (p z : C) (k : nat) (n : z <> p)
+  Lemma C_derivable_inv_npow_sub `{lem : ExcludedMiddle} `{ua : Univalence}
+    (p z : C) (k : nat) (n : z <> p)
     : C_derivable_pt_lim (fun w => / npow (w - p) k) z
         (- (npow_sub_deriv p k z / (npow (z - p) k * npow (z - p) k))).
   Proof.
@@ -91,7 +89,8 @@ Section Principal.
              (C_derivable_npow_sub p k z)).
   Qed.
 
-  Lemma inv_npow_algebra (N v X : C) (nN : N <> 0) (nv : v <> 0) (nX : X <> 0)
+  Lemma inv_npow_algebra `{lem : ExcludedMiddle} `{ua : Univalence}
+    (N v X : C) (nN : N <> 0) (nv : v <> 0) (nX : X <> 0)
     : - (/ N * - (N * X * 1 / (v * X * (v * X)))) = / (v * (v * X)).
   Proof.
     pose proof (decfield_mult_nonzero _ _ nv nX) as nV.
@@ -101,14 +100,15 @@ Section Principal.
     rewrite (decfield_inv_l N nN), (decfield_inv_l X nX). cring_paths.
   Qed.
 
-  Lemma C_derivable_inv_sub_id (p z : C) (n : z <> p)
+  Lemma C_derivable_inv_sub_id `{lem : ExcludedMiddle} `{ua : Univalence} (p z : C) (n : z <> p)
     : {l : C & C_derivable_pt_lim (fun w => / (w - p)) z l}.
   Proof.
     exact (_; C_derivable_pt_lim_inv _ z 1 (C_sub_neq z p n) (C_derivable_sub p z)).
   Qed.
 
   (** [- 1 / ((j + 1) (w - p)ʲ⁺¹)] is a primitive of [1 / (w - p)ʲ⁺²]. *)
-  Lemma Cinv_npow_primitive (p z : C) (j : nat) (n : z <> p)
+  Lemma Cinv_npow_primitive `{lem : ExcludedMiddle} `{ua : Univalence}
+    (p z : C) (j : nat) (n : z <> p)
     : C_derivable_pt_lim (fun w => - (/ C_of_R (INR (S j)) * / npow (w - p) (S j))) z
         (/ npow (z - p) (S (S j))).
   Proof.
@@ -123,7 +123,8 @@ Section Principal.
     exact (inv_npow_algebra _ _ _ nk nv (Cnpow_neq_0 _ nv j)).
   Qed.
 
-  Lemma Cinv_npow_closed (c p : C) (r : R) (j : nat) (hr : 0 ≤ r) (hp : Cmod (p - c) <> r)
+  Lemma Cinv_npow_closed `{lem : ExcludedMiddle} `{ua : Univalence}
+    (c p : C) (r : R) (j : nat) (hr : 0 ≤ r) (hp : Cmod (p - c) <> r)
     : has_path_integral (fun w => / npow (w - p) (S (S j))) (Ccircle c r) (Ccircle' r)
         0 (2 * pi) 0.
   Proof.
@@ -145,7 +146,7 @@ Section Principal.
   Example neg_power_coef_0 : neg_power_coef 0 = 1 := idpath.
   Example neg_power_coef_1 : neg_power_coef 1 = 0 := idpath.
 
-  Lemma isprincipalpart_power (p : C) (k : nat)
+  Lemma isprincipalpart_power `{lem : ExcludedMiddle} `{ua : Univalence} (p : C) (k : nat)
     : IsPrincipalPart p (fun z => / npow (z - p) (S k)) (neg_power_coef k).
   Proof.
     refine (fun z n => (_; C_derivable_inv_npow_sub p z (S k) n), fun c r hc => _,
@@ -175,7 +176,7 @@ Section Principal.
 
   (** * 3. The split of a pole *)
 
-  Theorem pole_split (p : C) (m : nat)
+  Theorem pole_split `{lem : ExcludedMiddle} `{ua : Univalence} (p : C) (m : nat)
     : forall (g g' : C -> C) (rho : R) (prho : 0 < rho)
              (hg : holomorphic_on (Cdisc p rho) g g'),
       {P : C -> C & {a : C & {h : C -> C & (IsPrincipalPart p P a
@@ -207,5 +208,3 @@ Section Principal.
   Qed.
 
 End Principal.
-
-End Classical.

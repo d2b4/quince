@@ -41,16 +41,12 @@ From Quince.Complex Require Import CLimit CDerivative CIntegral CPath CPathInteg
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section Analytic.
 
   (** * 1. A bound of a continuous map on the circle *)
 
-  Lemma Ccircle_bounded (f : C -> C) (c : C) (r : R) (hr : 0 < r)
+  Lemma Ccircle_bounded `{lem : ExcludedMiddle} `{ua : Univalence}
+    (f : C -> C) (c : C) (r : R) (hr : 0 < r)
     (hf : forall t, 0 ≤ t -> t ≤ 2 * pi -> C_continuous_at f (Ccircle c r t))
     : merely {M : R & prod (0 ≤ M)
         (forall t, 0 ≤ t -> t ≤ 2 * pi -> Cmod (f (Ccircle c r t)) ≤ M)}.
@@ -75,7 +71,8 @@ Section Analytic.
 
   (** One step of the sum, with [F = f ζ], [U = uⁿ], [I = 1 / vⁿ], [Y = 1 / vⁿ⁺¹]
       and [W = 1 / (v - u)]. *)
-  Lemma geometric_step (F U u v W Y I : C) (e1 : I = v * Y) (e2 : W * (v - u) = 1)
+  Lemma geometric_step `{lem : ExcludedMiddle} `{ua : Univalence}
+    (F U u v W Y I : C) (e1 : I = v * Y) (e2 : W * (v - u) = 1)
     : F * (u * U * Y * W) = F * (U * I * W) + - U * (F * Y).
   Proof.
     rewrite e1.
@@ -83,7 +80,7 @@ Section Analytic.
     rewrite e2. cring_paths.
   Qed.
 
-  Lemma Cinv_npow_S (v : C) (n : nat) (hv : v <> 0)
+  Lemma Cinv_npow_S `{lem : ExcludedMiddle} `{ua : Univalence} (v : C) (n : nat) (hv : v <> 0)
     : / npow v n = v * / npow v (S n).
   Proof.
     pose proof (Cnpow_neq_0 v hv n) as nV.
@@ -96,7 +93,8 @@ Section Analytic.
     rewrite A. cring_paths.
   Qed.
 
-  Lemma remainder_step (f : C -> C) (c z : C) (r : R) (hr : 0 < r) (hz : Cmod (z - c) < r)
+  Lemma remainder_step `{lem : ExcludedMiddle} `{ua : Univalence}
+    (f : C -> C) (c z : C) (r : R) (hr : 0 < r) (hz : Cmod (z - c) < r)
     (n : nat) (A V : C)
     (hA : has_path_integral (fun w => f w / npow (w - c) (S n)) (Ccircle c r) (Ccircle' r)
             0 (2 * pi) A)
@@ -119,7 +117,8 @@ Section Analytic.
     rewrite G. reflexivity.
   Qed.
 
-  Lemma analytic_remainder (f : C -> C) (c z : C) (r : R) (hr : 0 < r) (hz : Cmod (z - c) < r)
+  Lemma analytic_remainder `{lem : ExcludedMiddle} `{ua : Univalence}
+    (f : C -> C) (c z : C) (r : R) (hr : 0 < r) (hz : Cmod (z - c) < r)
     (a : nat -> C)
     (ha : forall k, has_path_integral (fun w => f w / npow (w - c) (S k)) (Ccircle c r)
             (Ccircle' r) 0 (2 * pi) (C_of_R (2 * pi) * Ci * a k))
@@ -152,7 +151,8 @@ Section Analytic.
       rewrite e in K. exact K.
   Qed.
 
-  Lemma remainder_bound (f : C -> C) (c z : C) (r M : R) (hr : 0 < r) (hz : Cmod (z - c) < r)
+  Lemma remainder_bound `{lem : ExcludedMiddle} `{ua : Univalence}
+    (f : C -> C) (c z : C) (r M : R) (hr : 0 < r) (hz : Cmod (z - c) < r)
     (M0 : 0 ≤ M) (hM : forall t, 0 ≤ t -> t ≤ 2 * pi -> Cmod (f (Ccircle c r t)) ≤ M)
     (n : nat) (t : R) (t1 : 0 ≤ t) (t2 : t ≤ 2 * pi)
     : Cmod (f (Ccircle c r t) * (npow (z - c) n * / npow (Ccircle c r t - c) n
@@ -178,7 +178,8 @@ Section Analytic.
   (** * 3. The expansion *)
 
   (** A series whose partial sums approach [S] geometrically sums to [S]. *)
-  Lemma C_infinite_sum_of_bound (b : nat -> C) (X : C) (K q : R) (K0 : 0 ≤ K) (q0 : 0 ≤ q)
+  Lemma C_infinite_sum_of_bound `{lem : ExcludedMiddle} `{ua : Univalence}
+    (b : nat -> C) (X : C) (K q : R) (K0 : 0 ≤ K) (q0 : 0 ≤ q)
     (q1 : q < 1) (hb : forall n, Cmod (X - Csum b n) ≤ K * pow q (S n))
     : C_infinite_sum b X.
   Proof.
@@ -205,7 +206,8 @@ Section Analytic.
   (** The integral of [f w / (w - z)] around a circle with [z] inside it, for
       [f] continuous on the circle alone, is the power series of the
       coefficients times [2πi]. *)
-  Theorem Ccircle_series_inside (f : C -> C) (c : C) (r : R) (hr : 0 < r)
+  Theorem Ccircle_series_inside `{lem : ExcludedMiddle} `{ua : Univalence}
+    (f : C -> C) (c : C) (r : R) (hr : 0 < r)
     (hf : forall t, 0 ≤ t -> t ≤ 2 * pi -> C_continuous_at f (Ccircle c r t)) (a : nat -> C)
     (ha : forall k, has_path_integral (fun z => f z / npow (z - c) (S k)) (Ccircle c r)
             (Ccircle' r) 0 (2 * pi) (C_of_R (2 * pi) * Ci * a k))
@@ -239,7 +241,8 @@ Section Analytic.
     refine (Rle_rewrite_l _ (Rle_rewrite_r _ Bd)); cring_paths.
   Qed.
 
-  Theorem holomorphic_analytic (f f' : C -> C) (c : C) (R0 r : R) (hr : 0 < r) (hrR : r < R0)
+  Theorem holomorphic_analytic `{lem : ExcludedMiddle} `{ua : Univalence}
+    (f f' : C -> C) (c : C) (R0 r : R) (hr : 0 < r) (hrR : r < R0)
     (hf : holomorphic_on (Cdisc c R0) f f') (a : nat -> C)
     (ha : forall k, has_path_integral (fun z => f z / npow (z - c) (S k)) (Ccircle c r)
             (Ccircle' r) 0 (2 * pi) (C_of_R (2 * pi) * Ci * a k))
@@ -254,5 +257,3 @@ Section Analytic.
              (cauchy_integral_formula f f' c R0 r hrR hf z hz)).
   Qed.
 End Analytic.
-
-End Classical.

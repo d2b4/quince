@@ -32,19 +32,14 @@ From Quince.Complex Require Import CDerivative CIntegral CPath CPathIntegral CPa
   CAnnulus CCircleJoint.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section Radius.
-
 
   (** * 1. The mean of a holomorphic map *)
 
   (** The derivative of the mean is zero: [i s] times it is the integral of
       [G'] around the circle. *)
-  Lemma radial_integral_zero (G G' : C -> C) (c : C) (R1 R2 s : R) (h0 : 0 ≤ R1)
+  Lemma radial_integral_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+    (G G' : C -> C) (c : C) (R1 R2 s : R) (h0 : 0 ≤ R1)
     (h1 : R1 < s) (h2 : s < R2) (hG : holomorphic_on (Cannulus c R1 R2) G G')
     : C_has_integral (fun x => G' (Ccircle c s x) * Build_C (cos x) (sin x)) 0 (2 * pi) 0.
   Proof.
@@ -72,7 +67,8 @@ Section Radius.
     rewrite ei. cring_paths.
   Qed.
 
-  Lemma circle_comp_continuous (G G' : C -> C) (c : C) (R1 R2 s : R) (h0 : 0 ≤ R1)
+  Lemma circle_comp_continuous `{lem : ExcludedMiddle} `{ua : Univalence}
+    (G G' : C -> C) (c : C) (R1 R2 s : R) (h0 : 0 ≤ R1)
     (h1 : R1 < s) (h2 : s < R2) (hG : holomorphic_on (Cannulus c R1 R2) G G')
     : C_continuous_on (fun t => G (Ccircle c s t)) 0 (2 * pi).
   Proof.
@@ -82,7 +78,8 @@ Section Radius.
                              (hG _ (Cannulus_circle c R1 R2 s t hs0 h1 h2)))).
   Qed.
 
-  Lemma circle_mean_re (G G' : C -> C) (c : C) (R1 R2 r1 r2 : R) (h0 : 0 ≤ R1)
+  Lemma circle_mean_re `{lem : ExcludedMiddle} `{ua : Univalence}
+    (G G' : C -> C) (c : C) (R1 R2 r1 r2 : R) (h0 : 0 ≤ R1)
     (h1 : R1 < r1) (h12 : r1 ≤ r2) (h2 : r2 < R2)
     (hG : holomorphic_on (Cannulus c R1 R2) G G')
     (p1 : Riemann_integrable (fun t => Re (G (Ccircle c r1 t))) 0 (2 * pi))
@@ -171,7 +168,8 @@ Section Radius.
   Qed.
 
   (** The integral of [G] over [t] at two radii, both in the annulus. *)
-  Theorem circle_mean_radius (G G' : C -> C) (c : C) (R1 R2 r1 r2 : R) (h0 : 0 ≤ R1)
+  Theorem circle_mean_radius `{lem : ExcludedMiddle} `{ua : Univalence}
+    (G G' : C -> C) (c : C) (R1 R2 r1 r2 : R) (h0 : 0 ≤ R1)
     (h1 : R1 < r1) (h1' : r1 < R2) (h2 : R1 < r2) (h2' : r2 < R2)
     (hG : holomorphic_on (Cannulus c R1 R2) G G') (I : C)
     (hI : C_has_integral (fun t => G (Ccircle c r1 t)) 0 (2 * pi) I)
@@ -214,13 +212,15 @@ Section Radius.
   (** * 2. Radius independence *)
 
   (** The integral of [f] is [i] times the mean of [(z - c) f z]. *)
-  Lemma Ccircle_path_integrand (f : C -> C) (c : C) (r t : R)
+  Lemma Ccircle_path_integrand `{lem : ExcludedMiddle} `{ua : Univalence}
+    (f : C -> C) (c : C) (r t : R)
     : f (Ccircle c r t) * Ccircle' r t = Ci * ((Ccircle c r t - c) * f (Ccircle c r t)).
   Proof.
     rewrite Ccircle_sub, Ccircle'_unit. cring_paths.
   Qed.
 
-  Theorem Ccircle_integral_radius (f f' : C -> C) (c : C) (R1 R2 r1 r2 : R) (h0 : 0 ≤ R1)
+  Theorem Ccircle_integral_radius `{lem : ExcludedMiddle} `{ua : Univalence}
+    (f f' : C -> C) (c : C) (R1 R2 r1 r2 : R) (h0 : 0 ≤ R1)
     (h1 : R1 < r1) (h1' : r1 < R2) (h2 : R1 < r2) (h2' : r2 < R2)
     (hf : holomorphic_on (Cannulus c R1 R2) f f') (I : C)
     (hI : has_path_integral f (Ccircle c r1) (Ccircle' r1) 0 (2 * pi) I)
@@ -250,5 +250,3 @@ Section Radius.
   Qed.
 
 End Radius.
-
-End Classical.

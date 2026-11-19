@@ -31,18 +31,14 @@ From Quince.Analysis Require Import Sequences FunctionLimits Continuity UniformC
 From Quince.Numbers Require Import Linarith.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Joint continuity and closeness on a box *)
 
-Definition cont2_at (f : R -> R -> R) (t0 x0 : R) : Type
+Definition cont2_at `{lem : ExcludedMiddle} `{ua : Univalence} (f : R -> R -> R) (t0 x0 : R) : Type
   := forall eps, 0 < eps -> merely {r : R & prod (0 < r)
        (forall t x, Rdist t t0 < r -> Rdist x x0 < r -> Rdist (f t x) (f t0 x0) < eps)}.
 
-Example cont2_at_const (k t0 x0 : R) : cont2_at (fun _ _ => k) t0 x0.
+Example cont2_at_const `{lem : ExcludedMiddle} `{ua : Univalence}
+  (k t0 x0 : R) : cont2_at (fun _ _ => k) t0 x0.
 Proof.
   intros eps he. apply tr. exists 1. refine (Rlt_0_1, fun _ _ _ _ => _).
   exact (Rlt_rewrite_l (Rdist_eq k)^ he).
@@ -50,15 +46,17 @@ Qed.
 
 (** Any two points of the square of radius [rho] around [(t0, x0)]
     have values within [eps]. *)
-Definition box_close (f : R -> R -> R) (eps t0 x0 rho : R) : Type
+Definition box_close `{lem : ExcludedMiddle} `{ua : Univalence}
+  (f : R -> R -> R) (eps t0 x0 rho : R) : Type
   := forall t x t' x', Rdist t t0 < rho -> Rdist x x0 < rho -> Rdist t' t0 < rho
      -> Rdist x' x0 < rho -> Rdist (f t x) (f t' x') < eps.
 
-Example box_close_const (k eps t0 x0 rho : R) (he : 0 < eps)
+Example box_close_const `{lem : ExcludedMiddle} `{ua : Univalence}
+  (k eps t0 x0 rho : R) (he : 0 < eps)
   : box_close (fun _ _ => k) eps t0 x0 rho
   := fun _ _ _ _ _ _ _ _ => Rlt_rewrite_l (Rdist_eq k)^ he.
 
-Lemma box_close_mono (f : R -> R -> R) (eps t0 : R)
+Lemma box_close_mono `{lem : ExcludedMiddle} `{ua : Univalence} (f : R -> R -> R) (eps t0 : R)
   : forall x0 rho e, 0 < e -> e ≤ rho -> box_close f eps t0 x0 rho -> box_close f eps t0 x0 e.
 Proof.
   intros x0 rho e _ h b t x t' x' h1 h2 h3 h4.
@@ -70,7 +68,8 @@ Section Param.
 
   (** * 2. Uniform closeness along a segment *)
 
-  Lemma slice_uniform (f : R -> R -> R) (t0 c d : R) (cd : c ≤ d)
+  Lemma slice_uniform `{lem : ExcludedMiddle} `{ua : Univalence}
+    (f : R -> R -> R) (t0 c d : R) (cd : c ≤ d)
     (hc : forall x, c ≤ x -> x ≤ d -> cont2_at f t0 x) (eps : R) (he : 0 < eps)
     : merely {rho : R & prod (0 < rho) (forall x0, c ≤ x0 -> x0 ≤ d -> box_close f eps t0 x0 rho)}.
   Proof.
@@ -87,19 +86,21 @@ Section Param.
 
   (** * 3. Uniform continuity on a rectangle *)
 
-  Definition uniform_continuity_rect (f : R -> R -> R) (a b c d : R) : Type
+  Definition uniform_continuity_rect `{lem : ExcludedMiddle} `{ua : Univalence}
+    (f : R -> R -> R) (a b c d : R) : Type
     := forall eps, 0 < eps -> merely {rho : R & prod (0 < rho)
          (forall t x t' x', a ≤ t -> t ≤ b -> c ≤ x -> x ≤ d -> a ≤ t' -> t' ≤ b -> c ≤ x'
           -> x' ≤ d -> Rdist t t' < rho -> Rdist x x' < rho -> Rdist (f t x) (f t' x') < eps)}.
 
-  Example uniform_continuity_rect_const (k a b c d : R)
+  Example uniform_continuity_rect_const `{lem : ExcludedMiddle} `{ua : Univalence} (k a b c d : R)
     : uniform_continuity_rect (fun _ _ => k) a b c d.
   Proof.
     intros eps he. apply tr. exists 1.
     exact (Rlt_0_1, fun _ _ _ _ _ _ _ _ _ _ _ _ _ _ => Rlt_rewrite_l (Rdist_eq k)^ he).
   Qed.
 
-  Theorem Heine_rect (f : R -> R -> R) (a b c d : R) (ab : a ≤ b) (cd : c ≤ d)
+  Theorem Heine_rect `{lem : ExcludedMiddle} `{ua : Univalence}
+    (f : R -> R -> R) (a b c d : R) (ab : a ≤ b) (cd : c ≤ d)
     (hc : forall t x, a ≤ t -> t ≤ b -> c ≤ x -> x ≤ d -> cont2_at f t x)
     : uniform_continuity_rect f a b c d.
   Proof.
@@ -126,14 +127,16 @@ Section Param.
 
   (** * 4. Continuity under the integral sign *)
 
-  Lemma Riemann_integrable_minus (f g : R -> R) (a b : R) (pf : Riemann_integrable f a b)
+  Lemma Riemann_integrable_minus `{lem : ExcludedMiddle} `{ua : Univalence}
+    (f g : R -> R) (a b : R) (pf : Riemann_integrable f a b)
     (pg : Riemann_integrable g a b) : Riemann_integrable (fun y => f y - g y) a b.
   Proof.
     exact (squeeze_integrable _ a b _ (squeezed_plus _ _ a b _ _ (integrable_squeezed f a b pf)
                                          (squeezed_opp g a b _ (integrable_squeezed g a b pg)))).
   Qed.
 
-  Lemma RiemannInt_abs_bound (p : R -> R) (a b M : R) (pr : Riemann_integrable p a b)
+  Lemma RiemannInt_abs_bound `{lem : ExcludedMiddle} `{ua : Univalence}
+    (p : R -> R) (a b M : R) (pr : Riemann_integrable p a b)
     (hM : forall y, a ≤ y -> y ≤ b -> Rabs (p y) ≤ M)
     : Rabs (RiemannInt p a b pr) ≤ M * (b - a).
   Proof.
@@ -143,10 +146,12 @@ Section Param.
     apply Rabs_le; [| exact u]. refine (Rle_rewrite_l _ l). cring_paths.
   Qed.
 
-  Lemma Rlength_pos (c d : R) (cd : c ≤ d) : 0 < d - c + 1.
+  Lemma Rlength_pos `{lem : ExcludedMiddle} `{ua : Univalence}
+    (c d : R) (cd : c ≤ d) : 0 < d - c + 1.
   Proof. linarith. Qed.
 
-  Lemma length_scaled_lt (c d eps : R) (cd : c ≤ d) (he : 0 < eps)
+  Lemma length_scaled_lt `{lem : ExcludedMiddle} `{ua : Univalence}
+    (c d eps : R) (cd : c ≤ d) (he : 0 < eps)
     : eps / (d - c + 1) * (d - c) < eps.
   Proof.
     pose proof (Rlength_pos c d cd) as pk.
@@ -155,7 +160,8 @@ Section Param.
     cfield_paths. exact (Rlt_neq _ pk).
   Qed.
 
-  Theorem param_continuity (f : R -> R -> R) (c d t0 : R) (cd : c ≤ d)
+  Theorem param_continuity `{lem : ExcludedMiddle} `{ua : Univalence}
+    (f : R -> R -> R) (c d t0 : R) (cd : c ≤ d)
     (hc : forall x, c ≤ x -> x ≤ d -> cont2_at f t0 x)
     (pr : forall t, Riemann_integrable (f t) c d)
     : continuity_pt (fun t => RiemannInt (f t) c d (pr t)) t0.
@@ -174,5 +180,3 @@ Section Param.
   Qed.
 
 End Param.
-
-End Classical.

@@ -34,11 +34,6 @@ From Quince.Complex Require Import CLimit CDerivative CDerivativeRational CInteg
   CCircleRadius CSeriesOutside.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** The derivative of [w ↦ (w - c)ᵏ]. *)
 Definition npow_sub_deriv (c : C) (k : nat) (w : C) : C
   := match k with
@@ -50,7 +45,8 @@ Example npow_sub_deriv_0 (c w : C) : npow_sub_deriv c 0 w = 0 := idpath.
 
 Example npow_sub_deriv_1 (c w : C) : npow_sub_deriv c 1 w = C_of_R (INR 1) * 1 * 1 := idpath.
 
-Lemma C_derivable_sub (c w : C) : C_derivable_pt_lim (fun u => u - c) w 1.
+Lemma C_derivable_sub `{lem : ExcludedMiddle} `{ua : Univalence}
+  (c w : C) : C_derivable_pt_lim (fun u => u - c) w 1.
 Proof.
   refine (transport (C_derivable_pt_lim _ w) _
             (C_derivable_pt_lim_minus _ _ w _ _ (C_derivable_pt_lim_id w)
@@ -58,7 +54,7 @@ Proof.
   cring_paths.
 Qed.
 
-Lemma C_derivable_npow_sub (c : C) (k : nat) (w : C)
+Lemma C_derivable_npow_sub `{lem : ExcludedMiddle} `{ua : Univalence} (c : C) (k : nat) (w : C)
   : C_derivable_pt_lim (fun u => npow (u - c) k) w (npow_sub_deriv c k w).
 Proof.
   destruct k as [| j].
@@ -69,10 +65,10 @@ Qed.
 
 Section Laurent.
 
-
   (** * 1. The slope on a set holding a disc about its point *)
 
-  Lemma C_slope_derivable_at (f f' : C -> C) (z : C) (rho : R) (prho : 0 < rho)
+  Lemma C_slope_derivable_at `{lem : ExcludedMiddle} `{ua : Univalence}
+    (f f' : C -> C) (z : C) (rho : R) (prho : 0 < rho)
     (hf : holomorphic_on (Cdisc z rho) f f')
     : {l : C & C_derivable_pt_lim (C_slope f z (f' z)) z l}.
   Proof.
@@ -86,7 +82,8 @@ Section Laurent.
 
   (** The slope from [z] is holomorphic on any set on which [f] is, given a disc about
       [z] inside the set: a disc, an annulus, any open set. *)
-  Lemma C_slope_holomorphic (U : C -> Type) (f f' : C -> C) (z : C) (rho : R) (prho : 0 < rho)
+  Lemma C_slope_holomorphic `{lem : ExcludedMiddle} `{ua : Univalence}
+    (U : C -> Type) (f f' : C -> C) (z : C) (rho : R) (prho : 0 < rho)
     (hb : forall w, Cdisc z rho w -> U w) (hf : holomorphic_on U f f')
     : {h' : C -> C & holomorphic_on U (C_slope f z (f' z)) h'}.
   Proof.
@@ -103,13 +100,15 @@ Section Laurent.
 
   (** * 2. Powers of [w - c] *)
 
-  Lemma Cannulus_sub_neq (c w : C) (R1 R2 : R) (h0 : 0 ≤ R1) (hw : Cannulus c R1 R2 w)
+  Lemma Cannulus_sub_neq `{lem : ExcludedMiddle} `{ua : Univalence}
+    (c w : C) (R1 R2 : R) (h0 : 0 ≤ R1) (hw : Cannulus c R1 R2 w)
     : w - c <> 0.
   Proof.
     intro e. pose proof (fst hw) as l. rewrite e, Cmod_0 in l. linarith.
   Qed.
 
-  Lemma Cannulus_div_npow (f f' : C -> C) (c : C) (R1 R2 : R) (h0 : 0 ≤ R1) (k : nat)
+  Lemma Cannulus_div_npow `{lem : ExcludedMiddle} `{ua : Univalence}
+    (f f' : C -> C) (c : C) (R1 R2 : R) (h0 : 0 ≤ R1) (k : nat)
     (hf : holomorphic_on (Cannulus c R1 R2) f f')
     : holomorphic_on (Cannulus c R1 R2) (fun w => f w / npow (w - c) k)
         (fun w => (f' w * npow (w - c) k - f w * npow_sub_deriv c k w)
@@ -120,7 +119,8 @@ Section Laurent.
              (hf w hw) (C_derivable_npow_sub c k w)).
   Qed.
 
-  Lemma Cannulus_mult_npow (f f' : C -> C) (c : C) (R1 R2 : R) (k : nat)
+  Lemma Cannulus_mult_npow `{lem : ExcludedMiddle} `{ua : Univalence}
+    (f f' : C -> C) (c : C) (R1 R2 : R) (k : nat)
     (hf : holomorphic_on (Cannulus c R1 R2) f f')
     : holomorphic_on (Cannulus c R1 R2) (fun w => f w * npow (w - c) k)
         (fun w => f' w * npow (w - c) k + f w * npow_sub_deriv c k w).
@@ -132,7 +132,8 @@ Section Laurent.
   (** * 3. The two circles *)
 
   (** With [z] outside the circle, [1 / (w - z)] integrates to zero. *)
-  Lemma Ccircle_inv_outside (c z : C) (r : R) (hr : 0 ≤ r) (hz : r < Cmod (z - c))
+  Lemma Ccircle_inv_outside `{lem : ExcludedMiddle} `{ua : Univalence}
+    (c z : C) (r : R) (hr : 0 ≤ r) (hz : r < Cmod (z - c))
     : has_path_integral (fun w => / (w - z)) (Ccircle c r) (Ccircle' r) 0 (2 * pi) 0.
   Proof.
     assert (nw : forall w, Cdisc c (Cmod (z - c)) w -> w - z <> 0).
@@ -154,7 +155,8 @@ Section Laurent.
   Qed.
 
   (** Off [z], the integrand [f w / (w - z)] is the slope plus [f z / (w - z)]. *)
-  Lemma slope_integrand (f : C -> C) (z m w : C) (n : w <> z)
+  Lemma slope_integrand `{lem : ExcludedMiddle} `{ua : Univalence}
+    (f : C -> C) (z m w : C) (n : w <> z)
     : C_slope f z m w + f z * / (w - z) = f w / (w - z).
   Proof.
     rewrite (C_slope_off _ _ _ _ n). cring_paths.
@@ -162,7 +164,8 @@ Section Laurent.
 
   (** * 4. The Laurent series *)
 
-  Theorem laurent (f f' : C -> C) (c : C) (R1 R2 r : R) (h0 : 0 ≤ R1) (h1 : R1 < r) (h2 : r < R2)
+  Theorem laurent `{lem : ExcludedMiddle} `{ua : Univalence}
+    (f f' : C -> C) (c : C) (R1 R2 r : R) (h0 : 0 ≤ R1) (h1 : R1 < r) (h2 : r < R2)
     (hf : holomorphic_on (Cannulus c R1 R2) f f') (a b : nat -> C)
     (ha : forall k, has_path_integral (fun w => f w / npow (w - c) (S k)) (Ccircle c r)
             (Ccircle' r) 0 (2 * pi) (C_of_R (2 * pi) * Ci * a k))
@@ -239,5 +242,3 @@ Section Laurent.
   Qed.
 
 End Laurent.
-
-End Classical.

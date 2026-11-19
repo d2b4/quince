@@ -38,23 +38,21 @@ From Quince.Analysis Require Import Exp Ln Rpower Continuity Derivatives Recipro
 From Quince.Numbers Require Import Linarith.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The integrand and the substitutions *)
 
 (** [y^(p-1) (1 + y)^(-(p+q))]. *)
-Definition beta_line (p q y : R) : R := Rpower y (p - 1) * Rpower (1 + y) (- (p + q)).
+Definition beta_line `{lem : ExcludedMiddle} `{ua : Univalence}
+  (p q y : R) : R := Rpower y (p - 1) * Rpower (1 + y) (- (p + q)).
 
-Example beta_line_one (p q : R) : beta_line p q 1 = Rpower 2 (- (p + q)).
+Example beta_line_one `{lem : ExcludedMiddle} `{ua : Univalence}
+  (p q : R) : beta_line p q 1 = Rpower 2 (- (p + q)).
 Proof.
   unfold beta_line. rewrite (Rpower_base_1 (p - 1)).
   refine (Rmult_1_l _ @ ap (fun z => Rpower z _) _). cring_paths.
 Qed.
 
-Lemma continuity_beta_line (p q y : R) (hy : 0 < y) : continuity_pt (beta_line p q) y.
+Lemma continuity_beta_line `{lem : ExcludedMiddle} `{ua : Univalence}
+  (p q y : R) (hy : 0 < y) : continuity_pt (beta_line p q) y.
 Proof.
   refine (continuity_pt_mult _ _ y (continuity_Rpower (p - 1) y hy) _).
   refine (continuity_pt_comp (fun z => 1 + z) (fun z => Rpower z (- (p + q))) y
@@ -64,7 +62,8 @@ Qed.
 
 Section HalfLine.
 
-Lemma beta_line_integrable (p q c b : R) (hc : 0 < c) (cb : c ≤ b)
+Lemma beta_line_integrable `{lem : ExcludedMiddle} `{ua : Univalence}
+  (p q c b : R) (hc : 0 < c) (cb : c ≤ b)
   : Riemann_integrable (beta_line p q) c b.
 Proof.
   refine (continuity_implies_RiemannInt _ c b cb (fun y h1 h2 => _)).
@@ -72,12 +71,13 @@ Proof.
 Qed.
 
 (** The derivative of [y / (1 + y)], as the quotient rule gives it. *)
-Definition frac_deriv (y : R) : R := (1 * (1 + y) - y * (0 + 1)) / ((1 + y) * (1 + y)).
+Definition frac_deriv `{lem : ExcludedMiddle} `{ua : Univalence}
+  (y : R) : R := (1 * (1 + y) - y * (0 + 1)) / ((1 + y) * (1 + y)).
 
-Example frac_deriv_zero : frac_deriv 0 = 1.
+Example frac_deriv_zero `{lem : ExcludedMiddle} `{ua : Univalence} : frac_deriv 0 = 1.
 Proof. unfold frac_deriv. cfield_paths. apply Rlt_neq; pose proof Rlt_0_1; linarith. Qed.
 
-Lemma derivable_frac (y : R) (hy : 0 ≤ y)
+Lemma derivable_frac `{lem : ExcludedMiddle} `{ua : Univalence} (y : R) (hy : 0 ≤ y)
   : derivable_pt_lim (fun z => z / (1 + z)) y (frac_deriv y).
 Proof.
   refine (derivable_pt_lim_div (fun z => z) (fun z => 1 + z) y 1 (0 + 1) _
@@ -87,7 +87,7 @@ Proof.
 Qed.
 
 (** [t = y / (1 + y)] carries the Beta integrand to [beta_line]. *)
-Lemma beta_line_frac (p q y : R) (hy : 0 < y)
+Lemma beta_line_frac `{lem : ExcludedMiddle} `{ua : Univalence} (p q y : R) (hy : 0 < y)
   : beta_line p q y = beta_integrand p q (y / (1 + y)) * frac_deriv y.
 Proof.
   assert (hu : 0 < 1 + y) by linarith.
@@ -102,7 +102,7 @@ Proof.
 Qed.
 
 (** [y = 1 / u] carries [beta_line q p] to [beta_line p q]. *)
-Lemma beta_line_inv (p q y : R) (hy : 0 < y)
+Lemma beta_line_inv `{lem : ExcludedMiddle} `{ua : Univalence} (p q y : R) (hy : 0 < y)
   : beta_line p q y = - (beta_line q p (/ y) * (- 1 / (y * y))).
 Proof.
   assert (hu : 0 < 1 + y) by linarith.
@@ -119,7 +119,8 @@ Qed.
 
 (** * 2. The piece at 0 *)
 
-Lemma frac_mono (c t : R) (hc : 0 ≤ c) (ct : c ≤ t) : c / (1 + c) ≤ t / (1 + t).
+Lemma frac_mono `{lem : ExcludedMiddle} `{ua : Univalence}
+  (c t : R) (hc : 0 ≤ c) (ct : c ≤ t) : c / (1 + c) ≤ t / (1 + t).
 Proof.
   assert (h1 : 0 < 1 + c) by linarith. assert (h2 : 0 < 1 + t) by linarith.
   assert (e : t / (1 + t) - c / (1 + c) = (t - c) * (/ (1 + t) * / (1 + c))).
@@ -131,7 +132,7 @@ Proof.
   rewrite <- e in h. linarith.
 Qed.
 
-Lemma frac_lt (c : R) (hc : 0 < c) : c / (1 + c) < c.
+Lemma frac_lt `{lem : ExcludedMiddle} `{ua : Univalence} (c : R) (hc : 0 < c) : c / (1 + c) < c.
 Proof.
   assert (h1 : 0 < 1 + c) by linarith.
   assert (e : c - c / (1 + c) = c * c * / (1 + c)).
@@ -141,11 +142,12 @@ Proof.
   rewrite <- e in h. linarith.
 Qed.
 
-Lemma frac_at_one : 1 / (1 + 1) = / 2.
+Lemma frac_at_one `{lem : ExcludedMiddle} `{ua : Univalence} : 1 / (1 + 1) = / 2.
 Proof. cfield_paths. exact (Rlt_neq _ Rlt_0_2). Qed.
 
 (** [∫_c^1 beta_line p q = ∫_{c/(1+c)}^{1/2} beta_integrand p q]. *)
-Lemma beta_line_subst_left (p q c : R) (hc : 0 < c) (c1 : c ≤ 1)
+Lemma beta_line_subst_left `{lem : ExcludedMiddle} `{ua : Univalence}
+  (p q c : R) (hc : 0 < c) (c1 : c ≤ 1)
   (pr : Riemann_integrable (beta_line p q) c 1)
   (qr : Riemann_integrable (beta_integrand p q) (c / (1 + c)) (/ 2))
   : RiemannInt (beta_line p q) c 1 pr = RiemannInt (beta_integrand p q) (c / (1 + c)) (/ 2) qr.
@@ -164,7 +166,7 @@ Proof.
 Qed.
 
 (** [∫₀¹ y^(p-1) (1 + y)^(-(p+q)) dy] is the first head of [B (p, q)]. *)
-Theorem beta_line_left (p q : R) (hp : 0 < p)
+Theorem beta_line_left `{lem : ExcludedMiddle} `{ua : Univalence} (p q : R) (hp : 0 < p)
   : is_improper_left (beta_line p q) 0 1 (beta_head p q hp).1.
 Proof.
   split.
@@ -187,7 +189,7 @@ Qed.
 (** * 3. The piece to infinity *)
 
 (** [∫_1^b beta_line p q = ∫_{1/b}^1 beta_line q p], by [y = 1 / u]. *)
-Lemma beta_line_subst_right (p q b : R) (b1 : 1 ≤ b)
+Lemma beta_line_subst_right `{lem : ExcludedMiddle} `{ua : Univalence} (p q b : R) (b1 : 1 ≤ b)
   (pr : Riemann_integrable (beta_line p q) 1 b)
   (qr : Riemann_integrable (beta_line q p) (/ b) 1)
   : RiemannInt (beta_line p q) 1 b pr = RiemannInt (beta_line q p) (/ b) 1 qr.
@@ -217,7 +219,7 @@ Proof.
 Qed.
 
 (** [∫₁^∞ y^(p-1) (1 + y)^(-(p+q)) dy] is the second head of [B (p, q)]. *)
-Theorem beta_line_right (p q : R) (hq : 0 < q)
+Theorem beta_line_right `{lem : ExcludedMiddle} `{ua : Univalence} (p q : R) (hq : 0 < q)
   : is_improper_from (beta_line p q) 1 (beta_head q p hq).1.
 Proof.
   split.
@@ -240,7 +242,8 @@ Qed.
 
 (** [B (p, q) = ∫₀^∞ y^(p-1) / (1 + y)^(p+q) dy]: both pieces exist,
     and any values of them add up to [B (p, q)]. *)
-Theorem beta_half_line (p q : R) (hp : 0 < p) (hq : 0 < q) (l m : R)
+Theorem beta_half_line `{lem : ExcludedMiddle} `{ua : Univalence}
+  (p q : R) (hp : 0 < p) (hq : 0 < q) (l m : R)
   (hl : is_improper_left (beta_line p q) 0 1 l) (hm : is_improper_from (beta_line p q) 1 m)
   : beta p q hp hq = l + m.
 Proof.
@@ -250,5 +253,3 @@ Proof.
 Qed.
 
 End HalfLine.
-
-End Classical.

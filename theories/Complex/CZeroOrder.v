@@ -28,13 +28,9 @@ From Quince.Complex Require Import CLimit CLimitAlgebra CDerivative CIntegral CP
   CArgument.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** A ball about a point of a disc that reaches no further than the disc's edge. *)
-Lemma Cdisc_ball (c a z : C) (R0 : R) (h : Cmod (z - a) < R0 - Cmod (a - c)) : Cdisc c R0 z.
+Lemma Cdisc_ball `{lem : ExcludedMiddle} `{ua : Univalence}
+  (c a z : C) (R0 : R) (h : Cmod (z - a) < R0 - Cmod (a - c)) : Cdisc c R0 z.
 Proof.
   unfold Cdisc.
   assert (e : z - c = (z - a) + (a - c)) by cring_paths.
@@ -43,9 +39,9 @@ Qed.
 
 Section ZeroOrder.
 
-
   (** Divide once more by [z - a] at a zero of the cofactor. *)
-  Lemma zero_factor_step (f g g' : C -> C) (c a : C) (R0 : R) (ha : Cdisc c R0 a) (k : nat)
+  Lemma zero_factor_step `{lem : ExcludedMiddle} `{ua : Univalence}
+    (f g g' : C -> C) (c a : C) (R0 : R) (ha : Cdisc c R0 a) (k : nat)
     (hg : holomorphic_on (Cdisc c R0) g g')
     (e : forall z, f z = npow (z - a) k * g z) (hz : g a = 0)
     : {g1 : C -> C & {g1' : C -> C & (holomorphic_on (Cdisc c R0) g1 g1'
@@ -63,7 +59,8 @@ Section ZeroOrder.
   Qed.
 
   (** If the division never stops, the function vanishes on the disc. *)
-  Lemma vanish_of_no_order (f f' : C -> C) (c a : C) (R0 : R)
+  Lemma vanish_of_no_order `{lem : ExcludedMiddle} `{ua : Univalence}
+    (f f' : C -> C) (c a : C) (R0 : R)
     (hf : holomorphic_on (Cdisc c R0) f f') (ha : Cdisc c R0 a)
     (hno : forall (k : nat) (g g' : C -> C), holomorphic_on (Cdisc c R0) g g'
            -> (forall z, f z = npow (z - a) k * g z) -> g a = 0)
@@ -110,7 +107,7 @@ Section ZeroOrder.
   Qed.
 
   (** A function that does not vanish identically has an order at each point. *)
-  Theorem zero_order (f f' : C -> C) (c a w : C) (R0 : R)
+  Theorem zero_order `{lem : ExcludedMiddle} `{ua : Univalence} (f f' : C -> C) (c a w : C) (R0 : R)
     (hf : holomorphic_on (Cdisc c R0) f f') (ha : Cdisc c R0 a) (hw : Cdisc c R0 w)
     (nw : f w <> 0)
     : merely {k : nat & {g : C -> C & {g' : C -> C & (holomorphic_on (Cdisc c R0) g g'
@@ -129,7 +126,8 @@ Section ZeroOrder.
   Qed.
 
   (** Beck, the zeros of a holomorphic function are isolated. *)
-  Theorem zero_isolated (f f' : C -> C) (c a w : C) (R0 : R)
+  Theorem zero_isolated `{lem : ExcludedMiddle} `{ua : Univalence}
+    (f f' : C -> C) (c a w : C) (R0 : R)
     (hf : holomorphic_on (Cdisc c R0) f f') (ha : Cdisc c R0 a) (hw : Cdisc c R0 w)
     (nw : f w <> 0)
     : merely {rho : R & ((0 < rho) * forall z, Cmod (z - a) < rho -> f z = 0 -> z = a)%type}.
@@ -149,5 +147,3 @@ Section ZeroOrder.
   Qed.
 
 End ZeroOrder.
-
-End Classical.

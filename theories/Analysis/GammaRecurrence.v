@@ -35,21 +35,18 @@ From Quince.Numbers Require Import Linarith.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. One step by parts *)
 
-Lemma euler_integrand_succ (s t : R) : euler_integrand (s + 1) t = Rpower t s * exp_decay 1 t.
+Lemma euler_integrand_succ `{lem : ExcludedMiddle} `{ua : Univalence}
+  (s t : R) : euler_integrand (s + 1) t = Rpower t s * exp_decay 1 t.
 Proof.
   unfold euler_integrand. assert (e : s + 1 - 1 = s) by cring_paths. rewrite e. reflexivity.
 Qed.
 
 (** [k + g + s I] is within [e] of [k + s l] when [|g| < e / 2] and
     [I] is within [e / (2 s)] of [l]. *)
-Lemma Rdist_scaled_step (k g s I l e : R) (hs : 0 < s) (hg1 : - (e / 2) < g) (hg2 : g < e / 2)
+Lemma Rdist_scaled_step `{lem : ExcludedMiddle} `{ua : Univalence}
+  (k g s I l e : R) (hs : 0 < s) (hg1 : - (e / 2) < g) (hg2 : g < e / 2)
   (hI : Rdist I l < e / 2 / s)
   : Rdist (k + g + s * I) (k + s * l) < e.
 Proof.
@@ -66,7 +63,8 @@ Qed.
 
 Section Recurrence.
 
-  Lemma RiemannInt_euler_succ (s c b : R) (hc : 0 < c) (cb : c ≤ b)
+  Lemma RiemannInt_euler_succ `{lem : ExcludedMiddle} `{ua : Univalence}
+    (s c b : R) (hc : 0 < c) (cb : c ≤ b)
     (pr : Riemann_integrable (euler_integrand (s + 1)) c b)
     (pr' : Riemann_integrable (euler_integrand s) c b)
     : RiemannInt (euler_integrand (s + 1)) c b pr
@@ -90,7 +88,7 @@ Section Recurrence.
 
   (** * 2. The two halves *)
 
-  Lemma euler_head_succ (s : R) (hs : 0 < s) (l : R)
+  Lemma euler_head_succ `{lem : ExcludedMiddle} `{ua : Univalence} (s : R) (hs : 0 < s) (l : R)
     (h : is_improper_left (euler_integrand s) 0 1 l)
     : is_improper_left (euler_integrand (s + 1)) 0 1 (- exp_decay 1 1 + s * l).
   Proof.
@@ -114,7 +112,7 @@ Section Recurrence.
     rewrite eq. apply Rdist_scaled_step; [exact hs | linarith | linarith | exact (t1 c pr' ac cd1)].
   Qed.
 
-  Lemma euler_tail_succ (s : R) (hs : 0 < s) (m : R)
+  Lemma euler_tail_succ `{lem : ExcludedMiddle} `{ua : Univalence} (s : R) (hs : 0 < s) (m : R)
     (h : is_improper_from (euler_integrand s) 1 m)
     : is_improper_from (euler_integrand (s + 1)) 1 (exp_decay 1 1 + s * m).
   Proof.
@@ -145,7 +143,8 @@ Section Recurrence.
   (** * 3. The functional equation *)
 
   (** [Γ (s + 1) = s Γ s]. *)
-  Theorem gamma_succ (s : R) (hs : 0 < s) (hs1 : 0 < s + 1) : gamma (s + 1) hs1 = s * gamma s hs.
+  Theorem gamma_succ `{lem : ExcludedMiddle} `{ua : Univalence}
+    (s : R) (hs : 0 < s) (hs1 : 0 < s + 1) : gamma (s + 1) hs1 = s * gamma s hs.
   Proof.
     rewrite (gamma_eq (s + 1) hs1 _ _ (euler_head_succ s hs _ (euler_head s hs).2)
                (euler_tail_succ s hs _ (euler_tail s).2)).
@@ -153,5 +152,3 @@ Section Recurrence.
   Qed.
 
 End Recurrence.
-
-End Classical.

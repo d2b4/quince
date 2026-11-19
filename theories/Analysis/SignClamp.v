@@ -38,17 +38,13 @@ From Quince.Analysis Require Import Sequences LimitAlgebra LimitOrder Series Pro
   DermanSacks PowLimit.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The step *)
 
 Section Step.
   (** Where [|t| > max (a, al)] and [|y| ≤ a], [t + y] has the sign of [t], which the clamp
       of [t / a] is. *)
-  Lemma step_bound (t y a al xa b g : R) (ha : 0 < a) (hy : Rabs y ≤ a)
+  Lemma step_bound `{lem : ExcludedMiddle} `{ua : Univalence}
+    (t y a al xa b g : R) (ha : 0 < a) (hy : Rabs y ≤ a)
     (ht : Rabs t ≤ Rmax al ((1 + b) * xa - g))
     : Rabs (t + y) ≤ Rmax (2 * Rmax a al) ((1 + b) * xa + y * clamp (- (1 : R)) 1 (/ a * t) - g).
   Proof.
@@ -83,7 +79,8 @@ End Step.
 
 (** The recursion [xₙ₊₁ = tₙ + yₙ] along one path: with the noise [yₙ] eventually below
     thresholds [aₙ → 0] and the signed noise summable, [xₙ → 0]. *)
-Theorem dvoretzky_path (x t y a al b g : nat -> R) (ha : forall n, 0 < a n)
+Theorem dvoretzky_path `{lem : ExcludedMiddle} `{ua : Univalence}
+  (x t y a al b g : nat -> R) (ha : forall n, 0 < a n)
   (hal0 : forall n, 0 ≤ al n) (hb0 : forall n, 0 ≤ b n) (hg0 : forall n, 0 ≤ g n)
   (hrec : forall n, x (S n) = t n + y n) (N : nat)
   (ht : forall n, (N <= n)%nat -> Rabs (t n) ≤ Rmax (al n) ((1 + b n) * Rabs (x n) - g n))
@@ -114,7 +111,5 @@ Qed.
 
 (** * 3. Examples *)
 
-Example clamp_two : clamp (- (1 : R)) 1 2 = 1.
+Example clamp_two `{lem : ExcludedMiddle} `{ua : Univalence} : clamp (- (1 : R)) 1 2 = 1.
 Proof. apply clamp_above; linarith. Qed.
-
-End Classical.

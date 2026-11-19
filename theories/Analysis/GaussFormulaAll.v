@@ -27,19 +27,13 @@ From Quince.Numbers Require Import Linarith.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section GaussFormulaAll.
-
 
   (** * 1. Gauss's formula at every regular point *)
 
-
   (** Artin's [Γₙ x = (1 / x) ((x + n + 1) / n) Γₙ (x + 1)], p. 15. *)
-  Lemma gauss_seq_pred (x : R) (h : gamma_regular x) (k : nat)
+  Lemma gauss_seq_pred `{lem : ExcludedMiddle} `{ua : Univalence}
+    (x : R) (h : gamma_regular x) (k : nat)
     : gauss_seq x (S k)
       = / x * (gauss_seq (x + 1) (S k) * ((x + INR (S k) + 1) / INR (S k))).
   Proof.
@@ -56,7 +50,7 @@ Section GaussFormulaAll.
                         | exact (Rlt_neq _ hN) | exact hx ].
   Qed.
 
-  Lemma cv_ratio_inv (x : R)
+  Lemma cv_ratio_inv `{lem : ExcludedMiddle} `{ua : Univalence} (x : R)
     : Un_cv (fun k => (x + INR (S k) + 1) / INR (S k)) 1.
   Proof.
     refine (Un_cv_ext (fun k => 1 + (x + 1) * / INR (S k)) _ _ _ _).
@@ -66,7 +60,7 @@ Section GaussFormulaAll.
       exact (CV_plus (fun _ => 1) _ 1 _ (Un_cv_const 1) (CV_scal _ _ _ Un_cv_inv_INR)).
   Qed.
 
-  Lemma gauss_formula_shift `{Funext} (m : nat)
+  Lemma gauss_formula_shift `{lem : ExcludedMiddle} `{ua : Univalence} `{Funext} (m : nat)
     : forall x : R, gamma_regular x -> 0 < x + INR m -> Un_cv (gauss_seq x) (gamma_all x).
   Proof.
     induction m as [| m IH]; intros x h hm.
@@ -84,10 +78,9 @@ Section GaussFormulaAll.
   Qed.
 
   (** Artin's (2.7) at every regular point. *)
-  Theorem gauss_formula_all `{Funext} (x : R) (h : gamma_regular x)
+  Theorem gauss_formula_all `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{Funext} (x : R) (h : gamma_regular x)
     : Un_cv (gauss_seq x) (gamma_all x).
   Proof. exact (gauss_formula_shift (gamma_index x) x h (gamma_index_pos x)). Qed.
 
 End GaussFormulaAll.
-
-End Classical.

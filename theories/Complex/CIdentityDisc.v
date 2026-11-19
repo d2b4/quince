@@ -33,14 +33,10 @@ From Quince.Complex Require Import CDerivative CSeriesAlgebra CCircle CWinding C
   CAnalytic CPsIdentity.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The segment stays in a smaller disc *)
 
-Lemma Csegment_dist (p z c : C) (m s : R) (hp : Cmod (p - c) ≤ m) (hz : Cmod (z - c) ≤ m)
+Lemma Csegment_dist `{lem : ExcludedMiddle} `{ua : Univalence}
+  (p z c : C) (m s : R) (hp : Cmod (p - c) ≤ m) (hz : Cmod (z - c) ≤ m)
   (s0 : 0 ≤ s) (s1 : s ≤ 1)
   : Cmod (Csegment p z s - c) ≤ m.
 Proof.
@@ -56,7 +52,7 @@ Proof.
   linarith.
 Qed.
 
-Lemma Csegment_step (p z : C) (s t : R) (h : 0 ≤ s - t)
+Lemma Csegment_step `{lem : ExcludedMiddle} `{ua : Univalence} (p z : C) (s t : R) (h : 0 ≤ s - t)
   : Cmod (Csegment p z s - Csegment p z t) = (s - t) * Cmod (z - p).
 Proof.
   assert (e : Csegment p z s - Csegment p z t = C_of_R (s - t) * (z - p)).
@@ -68,7 +64,8 @@ Section IdentityDisc.
 
   (** * 2. Zero on a ball about a limit of zeros *)
 
-  Lemma identity_local (f f' : C -> C) (c : C) (R0 : R) (hf : holomorphic_on (Cdisc c R0) f f')
+  Lemma identity_local `{lem : ExcludedMiddle} `{ua : Univalence}
+    (f f' : C -> C) (c : C) (R0 : R) (hf : holomorphic_on (Cdisc c R0) f f')
     (q : C) (rho : R) (hrho : 0 < rho) (hq : Cmod (q - c) + rho < R0) (v : nat -> C)
     (hv : C_cv v q) (hne : forall n, v n <> q) (hz : forall n, f (v n) = 0)
     (w : C) (hw : Cmod (w - q) < rho)
@@ -98,7 +95,8 @@ Section IdentityDisc.
 
   (** If [f] vanishes on the ball of radius [d] about [x], and [q] lies in that ball,
       then [f] vanishes on the ball of radius [d] about [q]. *)
-  Lemma identity_next (f f' : C -> C) (c : C) (R0 : R) (hf : holomorphic_on (Cdisc c R0) f f')
+  Lemma identity_next `{lem : ExcludedMiddle} `{ua : Univalence}
+    (f f' : C -> C) (c : C) (R0 : R) (hf : holomorphic_on (Cdisc c R0) f f')
     (d : R) (hd : 0 < d) (x q : C) (hq : Cmod (q - c) + d < R0) (hx : Cmod (q - x) < d)
     (B : forall w, Cmod (w - x) < d -> f w = 0)
     (w : C) (hw : Cmod (w - q) < d)
@@ -117,7 +115,8 @@ Section IdentityDisc.
 
   (** * 3. A chain of balls along the segment *)
 
-  Lemma identity_chain (f f' : C -> C) (c : C) (R0 : R) (hf : holomorphic_on (Cdisc c R0) f f')
+  Lemma identity_chain `{lem : ExcludedMiddle} `{ua : Univalence}
+    (f f' : C -> C) (c : C) (R0 : R) (hf : holomorphic_on (Cdisc c R0) f f')
     (p z : C) (m d eta : R) (hp : Cmod (p - c) ≤ m) (hz : Cmod (z - c) ≤ m) (hd : 0 < d)
     (hm : m + d < R0) (he : 0 < eta) (hs : eta * Cmod (z - p) < d)
     (B : forall w, Cmod (w - p) < d -> f w = 0) (k : nat)
@@ -155,7 +154,8 @@ Section IdentityDisc.
   (** * 4. The identity theorem *)
 
   (** Beck, Theorem 8.2.2, on a disc. *)
-  Theorem identity_disc (f f' : C -> C) (c : C) (R0 : R) (hf : holomorphic_on (Cdisc c R0) f f')
+  Theorem identity_disc `{lem : ExcludedMiddle} `{ua : Univalence}
+    (f f' : C -> C) (c : C) (R0 : R) (hf : holomorphic_on (Cdisc c R0) f f')
     (p : C) (hp : Cdisc c R0 p) (u : nat -> C) (hu : C_cv u p) (hne : forall n, u n <> p)
     (hz : forall n, f (u n) = 0) (z : C) (hzd : Cdisc c R0 z)
     : f z = 0.
@@ -194,7 +194,8 @@ Section IdentityDisc.
 End IdentityDisc.
 
 (** The zero map is zero, from zeros on any sequence. *)
-Example identity_disc_zero (c z : C) (R0 : R) (hz : Cdisc c R0 z)
+Example identity_disc_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+  (c z : C) (R0 : R) (hz : Cdisc c R0 z)
   (u : nat -> C) (hu : C_cv u c) (hne : forall n, u n <> c)
   (hc : Cdisc c R0 c)
   : (fun _ : C => 0 : C) z = 0.
@@ -202,5 +203,3 @@ Proof.
   exact (identity_disc _ (fun _ => 0) c R0 (fun w _ => C_derivable_pt_lim_const 0 w) c hc u hu hne
            (fun _ => idpath) z hz).
 Qed.
-
-End Classical.

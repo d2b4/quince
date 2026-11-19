@@ -36,37 +36,36 @@ From Quince.Numbers Require Import Linarith.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The integrand *)
 
 (** [tⁿ e⁻ᵗ], the integrand of [Γ (n + 1)]. *)
-Definition gamma_integrand (n : nat) (t : R) : R := pow t n * exp_decay 1 t.
+Definition gamma_integrand `{lem : ExcludedMiddle} `{ua : Univalence}
+  (n : nat) (t : R) : R := pow t n * exp_decay 1 t.
 
-Example gamma_integrand_S (n : nat) (t : R)
+Example gamma_integrand_S `{lem : ExcludedMiddle} `{ua : Univalence} (n : nat) (t : R)
   : gamma_integrand (S n) t = t * pow t n * exp_decay 1 t := idpath.
 
-Lemma continuity_pt_pow (n : nat) (x : R) : continuity_pt (fun y => pow y n) x.
+Lemma continuity_pt_pow `{lem : ExcludedMiddle} `{ua : Univalence}
+  (n : nat) (x : R) : continuity_pt (fun y => pow y n) x.
 Proof.
   destruct n as [| n].
   - exact (continuity_pt_const 1 x).
   - exact (derivable_continuous_pt _ x _ (derivable_pt_lim_pow x n)).
 Qed.
 
-Lemma continuity_gamma_integrand (n : nat) (x : R) : continuity_pt (gamma_integrand n) x.
+Lemma continuity_gamma_integrand `{lem : ExcludedMiddle} `{ua : Univalence}
+  (n : nat) (x : R) : continuity_pt (gamma_integrand n) x.
 Proof.
   exact (continuity_pt_mult _ _ x (continuity_pt_pow n x)
            (derivable_continuous_pt _ x _ (derivable_pt_lim_exp_decay 1 x))).
 Qed.
 
-Lemma gamma_integrand_nonneg (n : nat) (t : R) (ht : 0 ≤ t) : 0 ≤ gamma_integrand n t.
+Lemma gamma_integrand_nonneg `{lem : ExcludedMiddle} `{ua : Univalence}
+  (n : nat) (t : R) (ht : 0 ≤ t) : 0 ≤ gamma_integrand n t.
 Proof. exact (Rmult_le_pos _ _ (pow_le t n ht) (Rlt_le_incl _ _ (exp_pos _))). Qed.
 
 (** [- e⁻ᵗ] is a primitive of [e⁻ᵗ]. *)
-Lemma derivable_pt_lim_neg_exp_decay (x : R)
+Lemma derivable_pt_lim_neg_exp_decay `{lem : ExcludedMiddle} `{ua : Univalence} (x : R)
   : derivable_pt_lim (fun y => - exp_decay 1 y) x (exp_decay 1 x).
 Proof.
   refine (transport (derivable_pt_lim _ x) _
@@ -76,7 +75,7 @@ Qed.
 
 Section Gamma.
 
-  Lemma gamma_integrable (n : nat) (a b : R) (ab : a ≤ b)
+  Lemma gamma_integrable `{lem : ExcludedMiddle} `{ua : Univalence} (n : nat) (a b : R) (ab : a ≤ b)
     : Riemann_integrable (gamma_integrand n) a b.
   Proof.
     exact (continuity_implies_RiemannInt _ a b ab
@@ -85,7 +84,7 @@ Section Gamma.
 
   (** * 2. One step by parts *)
 
-  Lemma RiemannInt_gamma_S (n : nat) (b : R) (hb : 0 ≤ b)
+  Lemma RiemannInt_gamma_S `{lem : ExcludedMiddle} `{ua : Univalence} (n : nat) (b : R) (hb : 0 ≤ b)
     (pr : Riemann_integrable (gamma_integrand (S n)) 0 b)
     (pr' : Riemann_integrable (gamma_integrand n) 0 b)
     : RiemannInt (gamma_integrand (S n)) 0 b pr
@@ -112,7 +111,8 @@ Section Gamma.
 
   (** The tail estimate of the step: [g] small and [I] near [l] put [- g + c I] near
       [c l]. *)
-  Lemma Rdist_gamma_step (g c I l e : R) (hg0 : 0 ≤ g) (hg : g < e / 2) (hc : 0 < c)
+  Lemma Rdist_gamma_step `{lem : ExcludedMiddle} `{ua : Univalence}
+    (g c I l e : R) (hg0 : 0 ≤ g) (hg : g < e / 2) (hc : 0 < c)
     (hI : Rdist I l < e / 2 / c)
     : Rdist (- g + c * I) (c * l) < e.
   Proof.
@@ -127,7 +127,8 @@ Section Gamma.
     apply Rdist_lt_of_bounds; clear -lo' hi' hg hg0; linarith.
   Qed.
 
-  Lemma improper_gamma_S (n : nat) (l : R) (h : is_improper_from (gamma_integrand n) 0 l)
+  Lemma improper_gamma_S `{lem : ExcludedMiddle} `{ua : Univalence}
+    (n : nat) (l : R) (h : is_improper_from (gamma_integrand n) 0 l)
     : is_improper_from (gamma_integrand (S n)) 0 (INR (S n) * l).
   Proof.
     refine (gamma_integrable (S n) 0, fun eps he => _).
@@ -144,7 +145,8 @@ Section Gamma.
   Qed.
 
   (** [Γ (n + 1) = n!]. *)
-  Theorem gamma_nat (n : nat) : is_improper_from (gamma_integrand n) 0 (Rfact n).
+  Theorem gamma_nat `{lem : ExcludedMiddle} `{ua : Univalence}
+    (n : nat) : is_improper_from (gamma_integrand n) 0 (Rfact n).
   Proof.
     induction n as [| n IH].
     - refine (transport (is_improper_from _ 0) _
@@ -153,10 +155,9 @@ Section Gamma.
     - rewrite Rfact_S. exact (improper_gamma_S n _ IH).
   Qed.
 
-  Corollary gamma_nat_unique (n : nat) (l : R) (h : is_improper_from (gamma_integrand n) 0 l)
+  Corollary gamma_nat_unique `{lem : ExcludedMiddle} `{ua : Univalence}
+    (n : nat) (l : R) (h : is_improper_from (gamma_integrand n) 0 l)
     : l = Rfact n.
   Proof. exact (improper_from_unique _ 0 _ _ h (gamma_nat n)). Qed.
 
 End Gamma.
-
-End Classical.

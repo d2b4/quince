@@ -29,17 +29,12 @@ From Quince.Complex Require Import CLimit CDerivative CIntegral CPathIntegral CC
   CSeriesAlgebra CAnalytic.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section Outside.
-
 
   (** * 1. The circle stays away from [z] *)
 
-  Lemma Ccircle_outside_away (c z : C) (r t : R) (hr : 0 ≤ r)
+  Lemma Ccircle_outside_away `{lem : ExcludedMiddle} `{ua : Univalence}
+    (c z : C) (r t : R) (hr : 0 ≤ r)
     : Cmod (z - c) - r ≤ Cmod (Ccircle c r t - z).
   Proof.
     pose proof (Cmod_triang_inv (z - c) (Ccircle c r t - c)) as T.
@@ -47,7 +42,8 @@ Section Outside.
     rewrite e, Cmod_neg, (Ccircle_dist c r t hr) in T. linarith.
   Qed.
 
-  Lemma Cmod_outside_neq (c z : C) (r : R) (hr : 0 ≤ r) (hz : r < Cmod (z - c)) : z - c <> 0.
+  Lemma Cmod_outside_neq `{lem : ExcludedMiddle} `{ua : Univalence}
+    (c z : C) (r : R) (hr : 0 ≤ r) (hz : r < Cmod (z - c)) : z - c <> 0.
   Proof.
     intro e. rewrite e, Cmod_0 in hz. linarith.
   Qed.
@@ -56,14 +52,16 @@ Section Outside.
 
   (** One step, with [F = f w], [U = uᵏ], [J = (1 / v)ᵏ], [iv = 1 / v] and
       [W = 1 / (u - v)]. *)
-  Lemma outside_step (F U J u v iv W : C) (e1 : iv * v = 1) (e2 : W * (u - v) = 1)
+  Lemma outside_step `{lem : ExcludedMiddle} `{ua : Univalence}
+    (F U J u v iv W : C) (e1 : iv * v = 1) (e2 : W * (u - v) = 1)
     : F * (u * U * (iv * J) * W) = F * (U * J * W) + iv * J * (F * U).
   Proof.
     transitivity (F * U * J * (iv * (W * (u - v)) + iv * v * W)); [cring_paths |].
     rewrite e1, e2. cring_paths.
   Qed.
 
-  Lemma outside_remainder_step (f : C -> C) (c z : C) (r : R) (hr : 0 ≤ r)
+  Lemma outside_remainder_step `{lem : ExcludedMiddle} `{ua : Univalence}
+    (f : C -> C) (c z : C) (r : R) (hr : 0 ≤ r)
     (hz : r < Cmod (z - c)) (n : nat) (A V : C)
     (hA : has_path_integral (fun w => f w * npow (w - c) n) (Ccircle c r) (Ccircle' r)
             0 (2 * pi) A)
@@ -88,7 +86,8 @@ Section Outside.
     rewrite G. reflexivity.
   Qed.
 
-  Lemma outside_remainder (f : C -> C) (c z : C) (r : R) (hr : 0 ≤ r) (hz : r < Cmod (z - c))
+  Lemma outside_remainder `{lem : ExcludedMiddle} `{ua : Univalence}
+    (f : C -> C) (c z : C) (r : R) (hr : 0 ≤ r) (hz : r < Cmod (z - c))
     (b : nat -> C)
     (hb : forall k, has_path_integral (fun w => f w * npow (w - c) k) (Ccircle c r)
             (Ccircle' r) 0 (2 * pi) (C_of_R (2 * pi) * Ci * b k))
@@ -125,7 +124,8 @@ Section Outside.
       rewrite e in K. exact K.
   Qed.
 
-  Lemma outside_bound (f : C -> C) (c z : C) (r M : R) (hr : 0 ≤ r) (hz : r < Cmod (z - c))
+  Lemma outside_bound `{lem : ExcludedMiddle} `{ua : Univalence}
+    (f : C -> C) (c z : C) (r M : R) (hr : 0 ≤ r) (hz : r < Cmod (z - c))
     (M0 : 0 ≤ M) (hM : forall t, 0 ≤ t -> t ≤ 2 * pi -> Cmod (f (Ccircle c r t)) ≤ M)
     (n : nat) (t : R) (t1 : 0 ≤ t) (t2 : t ≤ 2 * pi)
     : Cmod (f (Ccircle c r t) * (npow (Ccircle c r t - c) n * npow (/ (z - c)) n
@@ -149,7 +149,8 @@ Section Outside.
 
   (** * 3. The expansion *)
 
-  Theorem Ccircle_series_outside (f : C -> C) (c : C) (r : R) (hr : 0 < r)
+  Theorem Ccircle_series_outside `{lem : ExcludedMiddle} `{ua : Univalence}
+    (f : C -> C) (c : C) (r : R) (hr : 0 < r)
     (hf : forall t, 0 ≤ t -> t ≤ 2 * pi -> C_continuous_at f (Ccircle c r t)) (b : nat -> C)
     (hb : forall k, has_path_integral (fun w => f w * npow (w - c) k) (Ccircle c r)
             (Ccircle' r) 0 (2 * pi) (C_of_R (2 * pi) * Ci * b k))
@@ -197,7 +198,8 @@ Section Outside.
   Qed.
 End Outside.
 
-Example Ccircle_series_outside_zero (c z : C) (r : R) (hr : 0 < r)
+Example Ccircle_series_outside_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+  (c z : C) (r : R) (hr : 0 < r)
   (hz : r < Cmod (z - c)) : C_infinite_sum (C_ps_term (fun _ => 0) (/ (z - c))) 0.
 Proof.
   intros eps he. apply tr. exists 0%nat. intros n _.
@@ -209,5 +211,3 @@ Proof.
   assert (z0 : (0 : C) - 0 = 0) by cring_paths.
   rewrite z0, Cmod_0. exact he.
 Qed.
-
-End Classical.

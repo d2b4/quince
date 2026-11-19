@@ -34,21 +34,18 @@ From Quince.Numbers Require Import Linarith.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The square root as a power *)
 
-Lemma Rpower_half_sq (t : R) (ht : 0 < t) : Rpower t (/ 2) * Rpower t (/ 2) = t.
+Lemma Rpower_half_sq `{lem : ExcludedMiddle} `{ua : Univalence}
+  (t : R) (ht : 0 < t) : Rpower t (/ 2) * Rpower t (/ 2) = t.
 Proof.
   rewrite <- Rpower_plus.
   assert (e : / 2 + / 2 = (1 : R)) by (pose proof Rlt_0_2; cfield_paths; apply Rlt_neq; assumption).
   rewrite e. exact (Rpower_1 t ht).
 Qed.
 
-Lemma Rpower_half_of_sq (M : R) (hM : 0 < M) : Rpower (M * M) (/ 2) = M.
+Lemma Rpower_half_of_sq `{lem : ExcludedMiddle} `{ua : Univalence}
+  (M : R) (hM : 0 < M) : Rpower (M * M) (/ 2) = M.
 Proof.
   unfold Rpower. rewrite (ln_mult M M hM hM).
   assert (e : / 2 * (ln M + ln M) = ln M)
@@ -58,7 +55,7 @@ Qed.
 
 (** * 2. The substitution *)
 
-Lemma euler_half_subst (t : R) (ht : 0 < t)
+Lemma euler_half_subst `{lem : ExcludedMiddle} `{ua : Univalence} (t : R) (ht : 0 < t)
   : gauss (Rpower t (/ 2)) * (/ 2 * Rpower t (/ 2 - 1)) = / 2 * euler_integrand (/ 2) t.
 Proof.
   unfold gauss, euler_integrand, exp_decay. rewrite (Rpower_half_sq t ht).
@@ -68,7 +65,7 @@ Qed.
 
 Section GammaHalf.
 
-  Lemma continuity_euler_half_subst (t : R) (ht : 0 < t)
+  Lemma continuity_euler_half_subst `{lem : ExcludedMiddle} `{ua : Univalence} (t : R) (ht : 0 < t)
     : continuity_pt (fun t => gauss (Rpower t (/ 2)) * (/ 2 * Rpower t (/ 2 - 1))) t.
   Proof.
     refine (continuity_pt_mult _ _ t _ _).
@@ -77,7 +74,8 @@ Section GammaHalf.
   Qed.
 
   (** [∫_c^b t^(-1/2) e⁻ᵗ = 2 (G √b - G √c)]. *)
-  Theorem RiemannInt_euler_half (c b : R) (hc : 0 < c) (cb : c ≤ b)
+  Theorem RiemannInt_euler_half `{lem : ExcludedMiddle} `{ua : Univalence}
+    (c b : R) (hc : 0 < c) (cb : c ≤ b)
     (pr : Riemann_integrable (euler_integrand (/ 2)) c b)
     : RiemannInt (euler_integrand (/ 2)) c b pr
       = 2 * (gauss_G (Rpower b (/ 2)) - gauss_G (Rpower c (/ 2))).
@@ -99,12 +97,12 @@ Section GammaHalf.
 
   (** * 3. The two halves and [Γ (1 / 2)] *)
 
-  Lemma continuity_gauss_G_0 : continuity_pt gauss_G 0.
+  Lemma continuity_gauss_G_0 `{lem : ExcludedMiddle} `{ua : Univalence} : continuity_pt gauss_G 0.
   Proof.
     exact (derivable_continuous_pt _ 0 _ (derivable_pt_lim_primitive gauss continuity_gauss 0 0)).
   Qed.
 
-  Theorem improper_left_euler_half
+  Theorem improper_left_euler_half `{lem : ExcludedMiddle} `{ua : Univalence}
     : is_improper_left (euler_integrand (/ 2)) 0 1 (2 * gauss_G 1).
   Proof.
     refine (fun c h1 h2 => euler_integrable _ c 1 h1 h2, fun eps he => _).
@@ -124,7 +122,7 @@ Section GammaHalf.
     refine (Rdist_lt_of_bounds _ _ _ _ _); linarith.
   Qed.
 
-  Theorem improper_from_euler_half
+  Theorem improper_from_euler_half `{lem : ExcludedMiddle} `{ua : Univalence}
     : is_improper_from (euler_integrand (/ 2)) 1 (2 * (gauss_half - gauss_G 1)).
   Proof.
     refine (fun b h => euler_integrable _ 1 b Rlt_0_1 h, fun eps he => tr _).
@@ -141,12 +139,11 @@ Section GammaHalf.
   Qed.
 
   (** [Γ (1 / 2) = √π]. *)
-  Theorem gamma_half (hs : 0 < / 2) : gamma (/ 2) hs = sqrt pi.
+  Theorem gamma_half `{lem : ExcludedMiddle} `{ua : Univalence}
+    (hs : 0 < / 2) : gamma (/ 2) hs = sqrt pi.
   Proof.
     rewrite (gamma_eq _ hs _ _ improper_left_euler_half improper_from_euler_half).
     unfold gauss_half. pose proof Rlt_0_2. cfield_paths. apply Rlt_neq. assumption.
   Qed.
 
 End GammaHalf.
-
-End Classical.

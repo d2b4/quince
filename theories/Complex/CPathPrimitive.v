@@ -32,16 +32,12 @@ From Quince.Complex Require Import CLimit CDerivative CIntegral CPath CPathInteg
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section Primitive.
 
   (** * 1. The fundamental theorem for [R -> C] *)
 
-  Theorem C_has_integral_FTC (G G' : R -> C) (a b : R) (pr : C_integrable G' a b)
+  Theorem C_has_integral_FTC `{lem : ExcludedMiddle} `{ua : Univalence}
+    (G G' : R -> C) (a b : R) (pr : C_integrable G' a b)
     (hd : forall t, a ≤ t -> t ≤ b -> path_deriv G t (G' t))
     : C_has_integral G' a b (G b - G a).
   Proof.
@@ -54,7 +50,8 @@ Section Primitive.
 
   (** * 2. Along a piece, and along a piecewise C¹ path *)
 
-  Lemma piece_primitive (F f : C -> C) (g g' : R -> C) (a b : R) (hg : IsC1Piece g g' a b)
+  Lemma piece_primitive `{lem : ExcludedMiddle} `{ua : Univalence}
+    (F f : C -> C) (g g' : R -> C) (a b : R) (hg : IsC1Piece g g' a b)
     (hF : forall t, a ≤ t -> t ≤ b -> C_derivable_pt_lim F (g t) (f (g t)))
     (hf : forall t, a ≤ t -> t ≤ b -> C_continuous_at f (g t))
     : has_path_integral f g g' a b (F (g b) - F (g a)).
@@ -77,7 +74,8 @@ Section Primitive.
     rewrite (e t (Rlt_le_incl _ _ t1) (Rlt_le_incl _ _ t2)), (e' t t1 t2). reflexivity.
   Qed.
 
-  Theorem path_integral_primitive (F f : C -> C) (g g' : R -> C) (a b : R) (ts : list R)
+  Theorem path_integral_primitive `{lem : ExcludedMiddle} `{ua : Univalence}
+    (F f : C -> C) (g g' : R -> C) (a b : R) (ts : list R)
     (hg : IsPiecewiseC1 g g' a ts b)
     (hF : forall t, a ≤ t -> t ≤ b -> C_derivable_pt_lim F (g t) (f (g t)))
     (hf : forall t, a ≤ t -> t ≤ b -> C_continuous_at f (g t))
@@ -99,7 +97,8 @@ Section Primitive.
 
   (** * 3. Closed paths *)
 
-  Corollary path_integral_primitive_closed (F f : C -> C) (g g' : R -> C) (a b : R) (ts : list R)
+  Corollary path_integral_primitive_closed `{lem : ExcludedMiddle} `{ua : Univalence}
+    (F f : C -> C) (g g' : R -> C) (a b : R) (ts : list R)
     (hg : IsPiecewiseC1 g g' a ts b) (hcl : g b = g a)
     (hF : forall t, a ≤ t -> t ≤ b -> C_derivable_pt_lim F (g t) (f (g t)))
     (hf : forall t, a ≤ t -> t ≤ b -> C_continuous_at f (g t))
@@ -115,10 +114,11 @@ End Primitive.
 (** * 4. The length, and the bound *)
 
 (** The length of a path with derivative [g'], as a relation. *)
-Definition path_length (g' : R -> C) (a b L : R) : Type
+Definition path_length `{lem : ExcludedMiddle} `{ua : Univalence} (g' : R -> C) (a b L : R) : Type
   := {pr : Riemann_integrable (fun t => Cmod (g' t)) a b & RiemannInt _ a b pr = L}.
 
-Example path_length_one (a b : R) (hab : a ≤ b) : path_length (fun _ => 1) a b (b - a).
+Example path_length_one `{lem : ExcludedMiddle} `{ua : Univalence}
+  (a b : R) (hab : a ≤ b) : path_length (fun _ => 1) a b (b - a).
 Proof.
   assert (e : Cmod 1 = 1).
   { pose proof (Cmod_C_of_R 1) as E. refine (E @ Rabs_right _ _). apply Rlt_le_incl, Rlt_0_1. }
@@ -127,7 +127,8 @@ Proof.
   - refine (RiemannInt_const _ a b _ @ _). rewrite e. cring_paths.
 Qed.
 
-Theorem path_integral_bound (f : C -> C) (g g' : R -> C) (a b M L : R) (I : C) (hab : a ≤ b)
+Theorem path_integral_bound `{lem : ExcludedMiddle} `{ua : Univalence}
+  (f : C -> C) (g g' : R -> C) (a b M L : R) (I : C) (hab : a ≤ b)
   (h : has_path_integral f g g' a b I) (hL : path_length g' a b L)
   (hM : forall t, a ≤ t -> t ≤ b -> Cmod (f (g t)) ≤ M)
   : Cmod I ≤ M * L.
@@ -138,5 +139,3 @@ Proof.
   - rewrite (RiemannInt_scal M _ a b pr pw), eL. reflexivity.
   - rewrite Cmod_mult. exact (Rmult_le_compat_r _ _ _ (Cmod_nonneg _) (hM t t1 t2)).
 Qed.
-
-End Classical.

@@ -29,11 +29,6 @@ From Quince.Numbers Require Import Linarith.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The gap [g - f] *)
 
 (** [g - f], written with the operations [Riemann_integrable_plus] and
@@ -42,26 +37,29 @@ Definition abs_gap (f g : R -> R) (y : R) : R := g y + -1 * f y.
 
 Example abs_gap_zero (g : R -> R) (y : R) : abs_gap (fun _ => 0) g y = g y + -1 * 0 := idpath.
 
-Lemma abs_gap_nonneg (f g : R -> R) (y : R) (h : Rabs (f y) ≤ g y) : 0 ≤ abs_gap f g y.
+Lemma abs_gap_nonneg `{lem : ExcludedMiddle} `{ua : Univalence}
+  (f g : R -> R) (y : R) (h : Rabs (f y) ≤ g y) : 0 ≤ abs_gap f g y.
 Proof. unfold abs_gap. pose proof (Rle_abs (f y)). linarith. Qed.
 
-Lemma abs_gap_le (f g : R -> R) (y : R) (h : Rabs (f y) ≤ g y) : abs_gap f g y ≤ g y + g y.
+Lemma abs_gap_le `{lem : ExcludedMiddle} `{ua : Univalence}
+  (f g : R -> R) (y : R) (h : Rabs (f y) ≤ g y) : abs_gap f g y ≤ g y + g y.
 Proof.
   unfold abs_gap. pose proof (Rle_abs (- f y)) as h'. rewrite Rabs_Ropp in h'. linarith.
 Qed.
 
 (** [f] is [g] less the gap. *)
-Lemma abs_gap_back (f g : R -> R) (y : R) : g y + -1 * abs_gap f g y = f y.
+Lemma abs_gap_back `{ua : Univalence} (f g : R -> R) (y : R) : g y + -1 * abs_gap f g y = f y.
 Proof. unfold abs_gap. cring_paths. Qed.
 
-Lemma Rabs_le_neg (x L : R) (h : Rabs x ≤ L) : -1 * L ≤ x.
+Lemma Rabs_le_neg `{lem : ExcludedMiddle} `{ua : Univalence}
+  (x L : R) (h : Rabs x ≤ L) : -1 * L ≤ x.
 Proof. pose proof (Rle_abs (- x)) as h'. rewrite Rabs_Ropp in h'. linarith. Qed.
 
 Section Absolute.
 
   (** * 2. Over [[a, ∞)] *)
 
-  Theorem improper_from_abs (f g : R -> R) (a L : R)
+  Theorem improper_from_abs `{lem : ExcludedMiddle} `{ua : Univalence} (f g : R -> R) (a L : R)
     (hfg : forall y, a ≤ y -> Rabs (f y) ≤ g y)
     (pf : forall b, a ≤ b -> Riemann_integrable f a b) (hg : is_improper_from g a L)
     : {l : R & is_improper_from f a l}.
@@ -78,7 +76,7 @@ Section Absolute.
              (improper_from_plus _ _ a _ _ hg (improper_from_scal (-1) _ a m hm))).
   Qed.
 
-  Lemma improper_from_abs_le (f g : R -> R) (a L l : R)
+  Lemma improper_from_abs_le `{lem : ExcludedMiddle} `{ua : Univalence} (f g : R -> R) (a L l : R)
     (hfg : forall y, a ≤ y -> Rabs (f y) ≤ g y)
     (hg : is_improper_from g a L) (hl : is_improper_from f a l)
     : Rabs l ≤ L.
@@ -93,7 +91,8 @@ Section Absolute.
 
   (** * 3. Over [(a, b]] *)
 
-  Theorem improper_left_abs (f g : R -> R) (a b L : R) (ab : a < b)
+  Theorem improper_left_abs `{lem : ExcludedMiddle} `{ua : Univalence}
+    (f g : R -> R) (a b L : R) (ab : a < b)
     (hfg : forall y, a < y -> y ≤ b -> Rabs (f y) ≤ g y)
     (pf : forall c, a < c -> c ≤ b -> Riemann_integrable f c b) (hg : is_improper_left g a b L)
     : {l : R & is_improper_left f a b l}.
@@ -111,7 +110,8 @@ Section Absolute.
              (improper_left_plus _ _ a b _ _ hg (improper_left_scal (-1) _ a b m hm))).
   Qed.
 
-  Lemma improper_left_abs_le (f g : R -> R) (a b L l : R) (ab : a < b)
+  Lemma improper_left_abs_le `{lem : ExcludedMiddle} `{ua : Univalence}
+    (f g : R -> R) (a b L l : R) (ab : a < b)
     (hfg : forall y, a < y -> y ≤ b -> Rabs (f y) ≤ g y)
     (hg : is_improper_left g a b L) (hl : is_improper_left f a b l)
     : Rabs l ≤ L.
@@ -126,5 +126,3 @@ Section Absolute.
   Qed.
 
 End Absolute.
-
-End Classical.

@@ -40,18 +40,15 @@ From Quince.Analysis Require Import Rpower Continuity Derivatives Integral Integ
 From Quince.Numbers Require Import Linarith.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The integrand *)
 
 (** [cos^(2p-1) θ sin^(2q-1) θ]. *)
-Definition wallis (p q t : R) : R := Rpower (cos t) (2 * p - 1) * Rpower (sin t) (2 * q - 1).
+Definition wallis `{lem : ExcludedMiddle} `{ua : Univalence}
+  (p q t : R) : R := Rpower (cos t) (2 * p - 1) * Rpower (sin t) (2 * q - 1).
 
 (** At [p = q = 1/2] the integrand is [1]. *)
-Example wallis_half_half (t : R) : wallis (/ 2) (/ 2) t = 1.
+Example wallis_half_half `{lem : ExcludedMiddle} `{ua : Univalence}
+  (t : R) : wallis (/ 2) (/ 2) t = 1.
 Proof.
   assert (e : 2 * / 2 - 1 = (0 : R)) by (cfield_paths; exact (Rlt_neq _ Rlt_0_2)).
   unfold wallis. rewrite e, !Rpower_O. exact (Rmult_1_l _).
@@ -59,7 +56,8 @@ Qed.
 
 Section Wallis.
 
-Lemma continuity_wallis (p q t : R) (h0 : 0 < t) (h1 : t < pi / 2)
+Lemma continuity_wallis `{lem : ExcludedMiddle} `{ua : Univalence}
+  (p q t : R) (h0 : 0 < t) (h1 : t < pi / 2)
   : continuity_pt (wallis p q) t.
 Proof.
   destruct (sin_cos_pos t h0 h1) as [s c].
@@ -70,7 +68,8 @@ Proof.
              (continuity_Rpower _ _ s)).
 Qed.
 
-Lemma wallis_integrable (p q c b : R) (hc : 0 < c) (cb : c ≤ b) (hb : b < pi / 2)
+Lemma wallis_integrable `{lem : ExcludedMiddle} `{ua : Univalence}
+  (p q c b : R) (hc : 0 < c) (cb : c ≤ b) (hb : b < pi / 2)
   : Riemann_integrable (wallis p q) c b.
 Proof.
   refine (continuity_implies_RiemannInt _ c b cb (fun y h1 h2 => _)).
@@ -78,7 +77,8 @@ Proof.
 Qed.
 
 (** [x = sin² θ] carries half the Beta integrand at [q, p] to [wallis p q]. *)
-Lemma wallis_sin_sq (p q t : R) (h0 : 0 < t) (h1 : t < pi / 2)
+Lemma wallis_sin_sq `{lem : ExcludedMiddle} `{ua : Univalence}
+  (p q t : R) (h0 : 0 < t) (h1 : t < pi / 2)
   : wallis p q t
     = / 2 * beta_integrand q p (sin t * sin t) * (cos t * sin t + sin t * cos t).
 Proof.
@@ -96,7 +96,8 @@ Proof.
 Qed.
 
 (** [x = cos² θ] carries half the Beta integrand at [p, q] to [- wallis p q]. *)
-Lemma wallis_cos_sq (p q t : R) (h0 : 0 < t) (h1 : t < pi / 2)
+Lemma wallis_cos_sq `{lem : ExcludedMiddle} `{ua : Univalence}
+  (p q t : R) (h0 : 0 < t) (h1 : t < pi / 2)
   : - wallis p q t
     = / 2 * beta_integrand p q (cos t * cos t) * (- sin t * cos t + cos t * - sin t).
 Proof.
@@ -115,7 +116,7 @@ Qed.
 
 (** Where the substitutions land: [sin² θ] in [(0, 1/2]] on [(0, π/4]],
     [cos² θ] in [(0, 1/2]] on [[π/4, π/2)]. *)
-Lemma sin_sq_range (c : R) (hc : 0 < c) (c4 : c ≤ pi / 4)
+Lemma sin_sq_range `{lem : ExcludedMiddle} `{ua : Univalence} (c : R) (hc : 0 < c) (c4 : c ≤ pi / 4)
   : (0 < sin c * sin c) * (sin c * sin c ≤ / 2).
 Proof.
   destruct pi_quarter_bounds as [[a b] _].
@@ -124,7 +125,8 @@ Proof.
   rewrite <- sin_sq_quarter. exact (sin_sq_mono c (pi / 4) ltac:(linarith) c4 b).
 Qed.
 
-Lemma cos_sq_range (b : R) (b4 : pi / 4 ≤ b) (hb : b < pi / 2)
+Lemma cos_sq_range `{lem : ExcludedMiddle} `{ua : Univalence}
+  (b : R) (b4 : pi / 4 ≤ b) (hb : b < pi / 2)
   : (0 < cos b * cos b) * (cos b * cos b ≤ / 2).
 Proof.
   destruct pi_quarter_bounds as [[a _] _].
@@ -134,18 +136,20 @@ Proof.
 Qed.
 
 (** Half a head of [BetaReal]. *)
-Lemma half_head (p q : R) (hp : 0 < p)
+Lemma half_head `{lem : ExcludedMiddle} `{ua : Univalence} (p q : R) (hp : 0 < p)
   : is_improper_left (fun x => / 2 * beta_integrand p q x) 0 (/ 2) (/ 2 * (beta_head p q hp).1).
 Proof. exact (improper_left_scal (/ 2) _ 0 (/ 2) _ (beta_head p q hp).2). Qed.
 
-Lemma half_integrable (p q c b : R) (hc : 0 < c) (cb : c ≤ b) (hb : b < 1)
+Lemma half_integrable `{lem : ExcludedMiddle} `{ua : Univalence}
+  (p q c b : R) (hc : 0 < c) (cb : c ≤ b) (hb : b < 1)
   : Riemann_integrable (fun x => / 2 * beta_integrand p q x) c b.
 Proof. exact (Riemann_integrable_scal (/ 2) _ c b (beta_integrable p q c b hc cb hb)). Qed.
 
 (** * 2. The piece at 0 *)
 
 (** [∫_c^(π/4) wallis p q = ∫_(sin² c)^(1/2) (1/2) x^(q-1) (1 - x)^(p-1) dx]. *)
-Lemma wallis_subst_left (p q c : R) (hc : 0 < c) (c4 : c ≤ pi / 4)
+Lemma wallis_subst_left `{lem : ExcludedMiddle} `{ua : Univalence}
+  (p q c : R) (hc : 0 < c) (c4 : c ≤ pi / 4)
   (pr : Riemann_integrable (wallis p q) c (pi / 4))
   (qr : Riemann_integrable (fun x => / 2 * beta_integrand q p x) (sin c * sin c) (/ 2))
   : RiemannInt (wallis p q) c (pi / 4) pr
@@ -168,7 +172,7 @@ Proof.
 Qed.
 
 (** [∫₀^(π/4) cos^(2p-1) θ sin^(2q-1) θ dθ] is half the head at [q, p]. *)
-Theorem wallis_left (p q : R) (hq : 0 < q)
+Theorem wallis_left `{lem : ExcludedMiddle} `{ua : Univalence} (p q : R) (hq : 0 < q)
   : is_improper_left (wallis p q) 0 (pi / 4) (/ 2 * (beta_head q p hq).1).
 Proof.
   destruct pi_quarter_bounds as [[a b] _].
@@ -196,7 +200,8 @@ Qed.
 (** * 3. The piece at π/2 *)
 
 (** [∫_(π/4)^b wallis p q = ∫_(cos² b)^(1/2) (1/2) x^(p-1) (1 - x)^(q-1) dx]. *)
-Lemma wallis_subst_right (p q b : R) (b4 : pi / 4 ≤ b) (hb : b < pi / 2)
+Lemma wallis_subst_right `{lem : ExcludedMiddle} `{ua : Univalence}
+  (p q b : R) (b4 : pi / 4 ≤ b) (hb : b < pi / 2)
   (pr : Riemann_integrable (wallis p q) (pi / 4) b)
   (qr : Riemann_integrable (fun x => / 2 * beta_integrand p q x) (cos b * cos b) (/ 2))
   : RiemannInt (wallis p q) (pi / 4) b pr
@@ -226,7 +231,7 @@ Proof.
 Qed.
 
 (** [∫_(π/4)^(π/2) cos^(2p-1) θ sin^(2q-1) θ dθ] is half the head at [p, q]. *)
-Theorem wallis_right (p q : R) (hp : 0 < p)
+Theorem wallis_right `{lem : ExcludedMiddle} `{ua : Univalence} (p q : R) (hp : 0 < p)
   : is_improper_right (wallis p q) (pi / 4) (pi / 2) (/ 2 * (beta_head p q hp).1).
 Proof.
   destruct pi_quarter_bounds as [[a b] _].
@@ -259,7 +264,8 @@ Qed.
 
 (** [B (p, q) = 2 ∫₀^(π/2) cos^(2p-1) θ sin^(2q-1) θ dθ]: both pieces
     exist, and any values of them add up to half of [B (p, q)]. *)
-Theorem beta_wallis (p q : R) (hp : 0 < p) (hq : 0 < q) (l m : R)
+Theorem beta_wallis `{lem : ExcludedMiddle} `{ua : Univalence}
+  (p q : R) (hp : 0 < p) (hq : 0 < q) (l m : R)
   (hl : is_improper_left (wallis p q) 0 (pi / 4) l)
   (hm : is_improper_right (wallis p q) (pi / 4) (pi / 2) m)
   : beta p q hp hq = 2 * (l + m).
@@ -271,5 +277,3 @@ Proof.
 Qed.
 
 End Wallis.
-
-End Classical.

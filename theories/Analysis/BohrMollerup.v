@@ -37,14 +37,10 @@ From Quince.Numbers Require Import Linarith.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The logarithm of a log-convex function *)
 
-Lemma ln_log_convex (f : R -> R) (fpos : forall x, 0 < x -> 0 < f x)
+Lemma ln_log_convex `{lem : ExcludedMiddle} `{ua : Univalence}
+  (f : R -> R) (fpos : forall x, 0 < x -> 0 < f x)
   (fconv : forall x y lam : R, 0 < x -> 0 < y -> 0 ≤ lam -> lam ≤ 1 ->
      f (lam * x + (1 - lam) * y) ≤ Rpower (f x) lam * Rpower (f y) (1 - lam))
   : IsConvexOn (fun x => Build_HProp (0 < x)) (fun x => ln (f x)).
@@ -55,7 +51,8 @@ Proof.
   rewrite (ln_mult _ _ (Rpower_pos _ _) (Rpower_pos _ _)), !ln_Rpower in l. exact l.
 Qed.
 
-Lemma ln_recurrence (f : R -> R) (fpos : forall x, 0 < x -> 0 < f x)
+Lemma ln_recurrence `{lem : ExcludedMiddle} `{ua : Univalence}
+  (f : R -> R) (fpos : forall x, 0 < x -> 0 < f x)
   (frec : forall x, 0 < x -> f (x + 1) = x * f x) (x : R) (hx : 0 < x)
   : ln (f (x + 1)) = ln x + ln (f x).
 Proof. rewrite (frec x hx). exact (ln_mult _ _ hx (fpos x hx)). Qed.
@@ -64,38 +61,42 @@ Section BohrMollerup.
 
   (** * 2. [Γ] on all of [R] *)
 
-  Definition gamma_ext (s : R) : R
+  Definition gamma_ext `{lem : ExcludedMiddle} `{ua : Univalence} (s : R) : R
     := match Rle_lt_dec s 0 with inl _ => 1 | inr h => gamma s h end.
 
-  Lemma gamma_ext_eq (s : R) (hs : 0 < s) : gamma_ext s = gamma s hs.
+  Lemma gamma_ext_eq `{lem : ExcludedMiddle} `{ua : Univalence}
+    (s : R) (hs : 0 < s) : gamma_ext s = gamma s hs.
   Proof.
     unfold gamma_ext. destruct (Rle_lt_dec s 0) as [l | h].
     - exact (Empty_rec (Rlt_not_le _ _ hs l)).
     - exact (ap (gamma s) (path_ishprop h hs)).
   Qed.
 
-  Lemma gamma_ext_pos (s : R) (hs : 0 < s) : 0 < gamma_ext s.
+  Lemma gamma_ext_pos `{lem : ExcludedMiddle} `{ua : Univalence}
+    (s : R) (hs : 0 < s) : 0 < gamma_ext s.
   Proof. rewrite (gamma_ext_eq s hs). exact (gamma_pos s hs). Qed.
 
-  Lemma gamma_ext_one : gamma_ext 1 = 1.
+  Lemma gamma_ext_one `{lem : ExcludedMiddle} `{ua : Univalence} : gamma_ext 1 = 1.
   Proof.
     assert (h : 0 < INR 0 + 1) by (cbn; linarith).
     assert (e : (1 : R) = INR 0 + 1) by (cbn; cring_paths).
     exact (ap gamma_ext e @ gamma_ext_eq _ h @ gamma_nat_succ 0 h @ Rfact_O).
   Qed.
 
-  Lemma gamma_ext_succ (x : R) (hx : 0 < x) : gamma_ext (x + 1) = x * gamma_ext x.
+  Lemma gamma_ext_succ `{lem : ExcludedMiddle} `{ua : Univalence}
+    (x : R) (hx : 0 < x) : gamma_ext (x + 1) = x * gamma_ext x.
   Proof.
     assert (h1 : 0 < x + 1) by linarith.
     rewrite (gamma_ext_eq _ h1), (gamma_ext_eq _ hx). exact (gamma_succ x hx h1).
   Qed.
 
-  Example gamma_ext_two : gamma_ext (1 + 1) = 1.
+  Example gamma_ext_two `{lem : ExcludedMiddle} `{ua : Univalence} : gamma_ext (1 + 1) = 1.
   Proof.
     rewrite (gamma_ext_succ 1 Rlt_0_1), gamma_ext_one. cring_paths.
   Qed.
 
-  Lemma gamma_ext_log_convex (x y lam : R) (hx : 0 < x) (hy : 0 < y) (h0 : 0 ≤ lam)
+  Lemma gamma_ext_log_convex `{lem : ExcludedMiddle} `{ua : Univalence}
+    (x y lam : R) (hx : 0 < x) (hy : 0 < y) (h0 : 0 ≤ lam)
     (h1 : lam ≤ 1)
     : gamma_ext (lam * x + (1 - lam) * y)
       ≤ Rpower (gamma_ext x) lam * Rpower (gamma_ext y) (1 - lam).
@@ -107,7 +108,8 @@ Section BohrMollerup.
 
   (** * 3. The theorem *)
 
-  Theorem bohr_mollerup (f : R -> R) (fpos : forall x, 0 < x -> 0 < f x)
+  Theorem bohr_mollerup `{lem : ExcludedMiddle} `{ua : Univalence}
+    (f : R -> R) (fpos : forall x, 0 < x -> 0 < f x)
     (fconv : forall x y lam : R, 0 < x -> 0 < y -> 0 ≤ lam -> lam ≤ 1 ->
        f (lam * x + (1 - lam) * y) ≤ Rpower (f x) lam * Rpower (f y) (1 - lam))
     (frec : forall x, 0 < x -> f (x + 1) = x * f x) (f1 : f 1 = 1)
@@ -124,5 +126,3 @@ Section BohrMollerup.
   Qed.
 
 End BohrMollerup.
-
-End Classical.

@@ -34,15 +34,11 @@ From Quince.Numbers Require Import Linarith.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The primitive by parts *)
 
 (** [(tˣ (1 - t)ʸ)' = x tˣ⁻¹ (1 - t)ʸ - y tˣ (1 - t)ʸ⁻¹]. *)
-Lemma derivable_pt_lim_beta_parts (x y t : R) (h0 : 0 < t) (h1 : t < 1)
+Lemma derivable_pt_lim_beta_parts `{lem : ExcludedMiddle} `{ua : Univalence}
+  (x y t : R) (h0 : 0 < t) (h1 : t < 1)
   : derivable_pt_lim (fun u => Rpower u x * Rpower (1 - u) y) t
       (x * beta_integrand x (y + 1) t - y * beta_integrand (x + 1) y t).
 Proof.
@@ -54,19 +50,21 @@ Proof.
   rewrite ex, ey. cring_paths.
 Qed.
 
-Lemma continuity_beta_parts (x y t : R) (h0 : 0 < t) (h1 : t < 1)
+Lemma continuity_beta_parts `{lem : ExcludedMiddle} `{ua : Univalence}
+  (x y t : R) (h0 : 0 < t) (h1 : t < 1)
   : continuity_pt (fun u => x * beta_integrand x (y + 1) u - y * beta_integrand (x + 1) y u) t.
 Proof.
   exact (continuity_pt_minus _ _ t (continuity_pt_scal x _ t (continuity_beta_integrand _ _ t h0 h1))
            (continuity_pt_scal y _ t (continuity_beta_integrand _ _ t h0 h1))).
 Qed.
 
-Lemma one_minus_half : 1 - / 2 = / 2.
+Lemma one_minus_half `{lem : ExcludedMiddle} `{ua : Univalence} : 1 - / 2 = / 2.
 Proof. cfield_paths. exact (Rlt_neq _ Rlt_0_2). Qed.
 
 Section Recurrence.
 
-  Lemma beta_head_parts (x y : R) (hx : 0 < x) (hy : 0 < y)
+  Lemma beta_head_parts `{lem : ExcludedMiddle} `{ua : Univalence}
+    (x y : R) (hx : 0 < x) (hy : 0 < y)
     : is_improper_left (fun t => x * beta_integrand x (y + 1) t - y * beta_integrand (x + 1) y t)
         0 (/ 2) (Rpower (/ 2) x * Rpower (/ 2) y).
   Proof.
@@ -91,7 +89,8 @@ Section Recurrence.
 
   (** * 2. Two identities of the heads *)
 
-  Lemma beta_head_split (x y : R) (hx : 0 < x) (hx1 : 0 < x + 1)
+  Lemma beta_head_split `{lem : ExcludedMiddle} `{ua : Univalence}
+    (x y : R) (hx : 0 < x) (hx1 : 0 < x + 1)
     : (beta_head x y hx).1 = (beta_head (x + 1) y hx1).1 + (beta_head x (y + 1) hx).1.
   Proof.
     refine (improper_left_unique _ 0 (/ 2) _ _ (Rinv_pos 2 Rlt_0_2) (beta_head x y hx).2 _).
@@ -102,7 +101,8 @@ Section Recurrence.
                  (beta_head x (y + 1) hx).2)).
   Qed.
 
-  Lemma beta_head_parts_eq (x y : R) (hx : 0 < x) (hy : 0 < y) (hx1 : 0 < x + 1)
+  Lemma beta_head_parts_eq `{lem : ExcludedMiddle} `{ua : Univalence}
+    (x y : R) (hx : 0 < x) (hy : 0 < y) (hx1 : 0 < x + 1)
     : x * (beta_head x (y + 1) hx).1 - y * (beta_head (x + 1) y hx1).1
       = Rpower (/ 2) x * Rpower (/ 2) y.
   Proof.
@@ -120,14 +120,16 @@ Section Recurrence.
 
   (** * 3. The functional equation *)
 
-  Theorem beta_split (x y : R) (hx : 0 < x) (hy : 0 < y) (hx1 : 0 < x + 1) (hy1 : 0 < y + 1)
+  Theorem beta_split `{lem : ExcludedMiddle} `{ua : Univalence}
+    (x y : R) (hx : 0 < x) (hy : 0 < y) (hx1 : 0 < x + 1) (hy1 : 0 < y + 1)
     : beta x y hx hy = beta (x + 1) y hx1 hy + beta x (y + 1) hx hy1.
   Proof.
     pose proof (beta_head_split x y hx hx1). pose proof (beta_head_split y x hy hy1).
     unfold beta. linarith.
   Qed.
 
-  Theorem beta_parts (x y : R) (hx : 0 < x) (hy : 0 < y) (hx1 : 0 < x + 1) (hy1 : 0 < y + 1)
+  Theorem beta_parts `{lem : ExcludedMiddle} `{ua : Univalence}
+    (x y : R) (hx : 0 < x) (hy : 0 < y) (hx1 : 0 < x + 1) (hy1 : 0 < y + 1)
     : x * beta x (y + 1) hx hy1 = y * beta (x + 1) y hx1 hy.
   Proof.
     pose proof (beta_head_parts_eq x y hx hy hx1) as e1.
@@ -137,7 +139,8 @@ Section Recurrence.
   Qed.
 
   (** [B (x + 1, y) = x / (x + y) · B (x, y)]. *)
-  Theorem beta_succ (x y : R) (hx : 0 < x) (hy : 0 < y) (hx1 : 0 < x + 1)
+  Theorem beta_succ `{lem : ExcludedMiddle} `{ua : Univalence}
+    (x y : R) (hx : 0 < x) (hy : 0 < y) (hx1 : 0 < x + 1)
     : beta (x + 1) y hx1 hy = x / (x + y) * beta x y hx hy.
   Proof.
     assert (hy1 : 0 < y + 1) by linarith.
@@ -151,7 +154,8 @@ Section Recurrence.
 
   (** [B (1, y) = 1 / y]: the first head has a primitive continuous at
       [0], the second is ImproperPower's [∫₀^(1/2) tʸ⁻¹ dt]. *)
-  Theorem beta_one (y : R) (h1 : 0 < 1) (hy : 0 < y) : beta 1 y h1 hy = / y.
+  Theorem beta_one `{lem : ExcludedMiddle} `{ua : Univalence}
+    (y : R) (h1 : 0 < 1) (hy : 0 < y) : beta 1 y h1 hy = / y.
   Proof.
     refine (beta_eq 1 y h1 hy _ _ (improper_left_primitive_at _
                                     (fun u => - (/ y * Rpower (1 - u) y)) 0 (/ 2)
@@ -174,5 +178,3 @@ Section Recurrence.
   Qed.
 
 End Recurrence.
-
-End Classical.

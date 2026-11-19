@@ -26,16 +26,11 @@ From Quince.Reals Require Import Axioms Derived Order Inequalities MinMax Dist C
 From Quince.Analysis Require Import Sequences.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section Cover.
 
   (** * 1. Least upper bounds are approached *)
 
-  Lemma lub_approx (E : R -> HProp) (l : R) (eps : R)
+  Lemma lub_approx `{lem : ExcludedMiddle} `{ua : Univalence} (E : R -> HProp) (l : R) (eps : R)
     : is_lub E l -> 0 < eps -> merely {x : R & prod (E x) (l - eps < x)}.
   Proof.
     intros [ub least] he.
@@ -52,14 +47,15 @@ Section Cover.
   Definition bounded_by (P : R -> Type) (f : R -> R) (a x : R) : Type
     := merely {B : R & prod (P B) (forall y, a ≤ y -> y ≤ x -> f y ≤ B)}.
 
-  Definition covered (P : R -> Type) (f : R -> R) (a b : R) (x : R) : HProp
+  Definition covered `{ua : Univalence} (P : R -> Type) (f : R -> R) (a b : R) (x : R) : HProp
     := Build_HProp (prod (prod (a ≤ x) (x ≤ b)) (bounded_by P f a x)).
 
-  Example covered_unfold (P : R -> Type) (f : R -> R) (a b x : R)
+  Example covered_unfold `{ua : Univalence} (P : R -> Type) (f : R -> R) (a b x : R)
     : covered P f a b x = Build_HProp (prod (prod (a ≤ x) (x ≤ b)) (bounded_by P f a x))
     := idpath.
 
-  Theorem interval_cover (P : R -> Type) (f : R -> R) (a b : R)
+  Theorem interval_cover `{lem : ExcludedMiddle} `{ua : Univalence}
+    (P : R -> Type) (f : R -> R) (a b : R)
     (Pmax : forall u v, P u -> P v -> P (Rmax u v)) (hab : a ≤ b)
     (local : forall c, a ≤ c -> c ≤ b
              -> merely {d : R & prod (0 < d)
@@ -101,5 +97,3 @@ Section Cover.
   Qed.
 
 End Cover.
-
-End Classical.

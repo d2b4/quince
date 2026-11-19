@@ -34,34 +34,33 @@ From Quince.Numbers Require Import Linarith.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The improper integral over [(a, b]] *)
 
 (** Within [d] of [a], every integral of [f] up to [b] is within [eps] of [l]. *)
-Definition head_close (f : R -> R) (a b l eps d : R) : Type
+Definition head_close `{lem : ExcludedMiddle} `{ua : Univalence}
+  (f : R -> R) (a b l eps d : R) : Type
   := forall c (pr : Riemann_integrable f c b), a < c -> c < a + d
      -> Rdist (RiemannInt f c b pr) l < eps.
 
-Definition is_improper_left (f : R -> R) (a b l : R) : Type
+Definition is_improper_left `{lem : ExcludedMiddle} `{ua : Univalence}
+  (f : R -> R) (a b l : R) : Type
   := prod (forall c, a < c -> c ≤ b -> Riemann_integrable f c b)
           (forall eps, 0 < eps -> merely {d : R & prod (0 < d) (head_close f a b l eps d)}).
 
-Example is_improper_left_unfold (f : R -> R) (a b l : R)
+Example is_improper_left_unfold `{lem : ExcludedMiddle} `{ua : Univalence} (f : R -> R) (a b l : R)
   : is_improper_left f a b l
     = prod (forall c, a < c -> c ≤ b -> Riemann_integrable f c b)
            (forall eps, 0 < eps -> merely {d : R & prod (0 < d) (head_close f a b l eps d)})
   := idpath.
 
 (** A point of [(a, b]] within [d] of [a]. *)
-Definition head (a b d : R) : R := a + Rmin d (b - a) / 2.
+Definition head `{lem : ExcludedMiddle} `{ua : Univalence}
+  (a b d : R) : R := a + Rmin d (b - a) / 2.
 
-Example head_unfold (a b d : R) : head a b d = a + Rmin d (b - a) / 2 := idpath.
+Example head_unfold `{lem : ExcludedMiddle} `{ua : Univalence}
+  (a b d : R) : head a b d = a + Rmin d (b - a) / 2 := idpath.
 
-Lemma head_bounds (a b d : R) (ab : a < b) (hd : 0 < d)
+Lemma head_bounds `{lem : ExcludedMiddle} `{ua : Univalence} (a b d : R) (ab : a < b) (hd : 0 < d)
   : (a < head a b d) * (head a b d < a + d) * (head a b d ≤ b).
 Proof.
   pose proof (Rmin_pos d (b - a) hd ltac:(linarith)) as h0.
@@ -74,7 +73,7 @@ Local Notation left_tends a b
   := (tends_integral (fun c => c) (fun _ => b%hierarchy) (fun c => prod (a < c) (c ≤ b))
         (fun d => 0 < d) (fun d c => prod (a < c) (c < a + d))).
 
-Lemma improper_left_tends (f : R -> R) (a b l : R)
+Lemma improper_left_tends `{lem : ExcludedMiddle} `{ua : Univalence} (f : R -> R) (a b l : R)
   : is_improper_left f a b l -> left_tends a b f l.
 Proof.
   intros [pf hl]. refine (fun c ac => pf c (fst ac) (snd ac), fun eps he => _).
@@ -82,7 +81,7 @@ Proof.
   exact (d; (p, fun c pr n => h c pr (fst n) (snd n))).
 Qed.
 
-Lemma tends_improper_left (f : R -> R) (a b l : R)
+Lemma tends_improper_left `{lem : ExcludedMiddle} `{ua : Univalence} (f : R -> R) (a b l : R)
   : left_tends a b f l -> is_improper_left f a b l.
 Proof.
   intros [pf hl]. refine (fun c ac cb => pf c (ac, cb), fun eps he => _).
@@ -90,14 +89,15 @@ Proof.
   exact (d; (p, fun c pr ac cd => h c pr (ac, cd))).
 Qed.
 
-Lemma left_meets (a : R) : meets_near (fun d => 0 < d) (fun d c => prod (a < c) (c < a + d)).
+Lemma left_meets `{lem : ExcludedMiddle} `{ua : Univalence}
+  (a : R) : meets_near (fun d => 0 < d) (fun d c => prod (a < c) (c < a + d)).
 Proof.
   intros d1 d2 p1 p2. refine (Rmin d1 d2; (Rmin_pos _ _ p1 p2, fun c n => _)).
   pose proof (Rmin_l d1 d2). pose proof (Rmin_r d1 d2). destruct n as [ac cd].
   refine ((ac, _), (ac, _)); linarith.
 Qed.
 
-Lemma left_inhabited (a b : R) (ab : a < b)
+Lemma left_inhabited `{lem : ExcludedMiddle} `{ua : Univalence} (a b : R) (ab : a < b)
   : inhabited_near (fun c => prod (a < c) (c ≤ b)) (fun d => 0 < d)
       (fun d c => prod (a < c) (c < a + d)).
 Proof.
@@ -112,7 +112,8 @@ Proof. intros d c n cb. exact (fst n, cb). Qed.
 
 (** * 2. Uniqueness and order *)
 
-Lemma improper_left_unique (f : R -> R) (a b l m : R) (ab : a < b)
+Lemma improper_left_unique `{lem : ExcludedMiddle} `{ua : Univalence}
+  (f : R -> R) (a b l m : R) (ab : a < b)
   : is_improper_left f a b l -> is_improper_left f a b m -> l = m.
 Proof.
   intros h1 h2. exact (tends_integral_unique (left_meets a) (left_inhabited a b ab) f l m
@@ -120,7 +121,8 @@ Proof.
 Qed.
 
 (** Integrals over [(a, b]] keep the order of their integrands. *)
-Lemma improper_left_le (f g : R -> R) (a b l m : R) (ab : a < b)
+Lemma improper_left_le `{lem : ExcludedMiddle} `{ua : Univalence}
+  (f g : R -> R) (a b l m : R) (ab : a < b)
   (hfg : forall y, a < y -> y ≤ b -> f y ≤ g y)
   : is_improper_left f a b l -> is_improper_left g a b m -> l ≤ m.
 Proof.
@@ -131,7 +133,7 @@ Qed.
 
 (** * 3. Sums and scalars *)
 
-Lemma improper_left_plus (f g : R -> R) (a b l m : R)
+Lemma improper_left_plus `{lem : ExcludedMiddle} `{ua : Univalence} (f g : R -> R) (a b l m : R)
   : is_improper_left f a b l -> is_improper_left g a b m
     -> is_improper_left (fun y => f y + g y) a b (l + m).
 Proof.
@@ -140,7 +142,7 @@ Proof.
                          (improper_left_tends _ _ _ _ h2))).
 Qed.
 
-Lemma improper_left_scal (k : R) (f : R -> R) (a b l : R)
+Lemma improper_left_scal `{lem : ExcludedMiddle} `{ua : Univalence} (k : R) (f : R -> R) (a b l : R)
   : is_improper_left f a b l -> is_improper_left (fun y => k * f y) a b (k * l).
 Proof.
   intros h. exact (tends_improper_left _ _ _ _ (tends_integral_scal (left_near_in a b) k f l
@@ -150,7 +152,7 @@ Qed.
 (** * 4. Comparison *)
 
 (** For [g ≥ 0], the integral up to [b] grows as its lower end decreases. *)
-Lemma RiemannInt_grows_left (g : R -> R) (c' c b : R)
+Lemma RiemannInt_grows_left `{lem : ExcludedMiddle} `{ua : Univalence} (g : R -> R) (c' c b : R)
   (hg : forall y, c' ≤ y -> y ≤ c -> 0 ≤ g y) (cc : c' ≤ c)
   (pr : Riemann_integrable g c b) (pr' : Riemann_integrable g c' b)
   : RiemannInt g c b pr ≤ RiemannInt g c' b pr'.
@@ -162,7 +164,8 @@ Proof.
   cring_paths.
 Qed.
 
-Lemma integral_le_improper_left (g : R -> R) (a b L c : R)
+Lemma integral_le_improper_left `{lem : ExcludedMiddle} `{ua : Univalence}
+  (g : R -> R) (a b L c : R)
   (hg : forall y, a < y -> y ≤ b -> 0 ≤ g y) (h : is_improper_left g a b L)
   (pr : Riemann_integrable g c b) (ac : a < c)
   : RiemannInt g c b pr ≤ L.
@@ -180,13 +183,15 @@ Qed.
 
 Section Comparison.
 
-  Definition integrals_left (f : R -> R) (a b y : R) : HProp
+  Definition integrals_left `{lem : ExcludedMiddle} `{ua : Univalence}
+    (f : R -> R) (a b y : R) : HProp
     := Build_HProp (merely {c : R & prod (a < c)
                                       {pr : Riemann_integrable f c b & RiemannInt f c b pr = y}}).
 
   (** The integrals of [f] form a set bounded by [L], inhabited at [c = b]; past the
       lower end [c₀] of one within [eps] of their supremum, all are within [eps]. *)
-  Theorem improper_left_comparison (f g : R -> R) (a b L : R) (ab : a < b)
+  Theorem improper_left_comparison `{lem : ExcludedMiddle} `{ua : Univalence}
+    (f g : R -> R) (a b L : R) (ab : a < b)
     (hf0 : forall y, a < y -> y ≤ b -> 0 ≤ f y) (hfg : forall y, a < y -> y ≤ b -> f y ≤ g y)
     (pf : forall c, a < c -> c ≤ b -> Riemann_integrable f c b) (hg : is_improper_left g a b L)
     : {l : R & is_improper_left f a b l}.
@@ -217,10 +222,8 @@ Section Comparison.
 
 End Comparison.
 
-Example integrals_left_unfold (f : R -> R) (a b y : R)
+Example integrals_left_unfold `{lem : ExcludedMiddle} `{ua : Univalence} (f : R -> R) (a b y : R)
   : integrals_left f a b y
     = Build_HProp (merely {c : R & prod (a < c)
                                      {pr : Riemann_integrable f c b & RiemannInt f c b pr = y}})
   := idpath.
-
-End Classical.
