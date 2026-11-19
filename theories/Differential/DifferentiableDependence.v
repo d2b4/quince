@@ -132,7 +132,7 @@ Section DifferentiableDependence.
   Theorem differentiable_dependence (t : R) (t1 : a ≤ t) (t2 : t ≤ b)
     : HasDerivativeAt (fun y => phi y t) x0 (fun h => Psi h t).
   Proof.
-    pose proof (variational_hom a b hab A hA cA K K0 hK Psi hPsi t t1 t2) as hom.
+    pose proof (variational_hom a b hab Psi A hA cA K K0 hK hPsi t t1 t2) as hom.
     apply fderiv_iff_deriv. refine (isboundedlinear_hom _, fun eps pe => _).
     refine (Trunc_functor (-1) _ (dependence_remainder eps pe)). intros [d [d0 hd]].
     exact (d; (d0, fun h hh => hd h t hh t1 t2)).

@@ -29,14 +29,10 @@ From Quince.Analysis Require Import Sequences Complex ComplexModulus ComplexCauc
 From Quince.Complex Require Import CLimit KneserTop.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. A root from values tending to zero *)
 
-Lemma root_of_limit (f : C -> C) (u : nat -> C) (L : C) (a : nat -> R) (c : R)
+Lemma root_of_limit `{lem : ExcludedMiddle} `{ua : Univalence}
+    (f : C -> C) (u : nat -> C) (L : C) (a : nat -> R) (c : R)
   (hu : C_cv u L) (hf : C_continuous_at f L) (ha : Un_cv a 0) (hc : 0 < c)
   (h : forall i, Cmod (f (u i)) < a i * c)
   : f L = 0.
@@ -74,7 +70,8 @@ Qed.
 
 (** * 2. The roots of the bounds *)
 
-Lemma root_bound (x g r q c : R) (i n : nat) (hg : 0 < g) (hr : 0 < r)
+Lemma root_bound `{lem : ExcludedMiddle} `{ua : Univalence}
+    (x g r q c : R) (i n : nat) (hg : 0 < g) (hr : 0 < r)
   (eg : pow g (S n) = c) (er : pow r (S n) = q) (hx : pow x (S n) < pow q i * c) (x0 : 0 ≤ x)
   : x ≤ g * pow r i.
 Proof.
@@ -89,7 +86,8 @@ Proof.
   rewrite e in K. linarith.
 Qed.
 
-Lemma root_lt_1 (r q : R) (n : nat) (er : pow r (S n) = q) (q1 : q < 1) : r < 1.
+Lemma root_lt_1 `{lem : ExcludedMiddle} `{ua : Univalence}
+    (r q : R) (n : nat) (er : pow r (S n) = q) (q1 : q < 1) : r < 1.
 Proof.
   destruct (Rle_lt_dec 1 r) as [l | l]; [apply Empty_rec | exact l].
   pose proof (pow_R1_Rle r (S n) l) as K.
@@ -102,16 +100,16 @@ Section Seq.
 
   Context `{Funext}.
 
-  Context (n : nat) (P : poly (R := C)) (hP : IsMonicDeg P (S n)) (q : R)
-    (K : forall (F : poly (R := C)), IsMonicDeg F (S n) -> forall c : R, Cmod (eval F 0) < c
-      -> {z : C & ((pow (Cmod z) (S n) < c) * (Cmod (eval F z) < q * c)%hierarchy)%type})
-    (c : R) (hc : Cmod (eval P 0) < c).
-
-  Definition kneser_point (i : nat) : Type
+  Definition kneser_point `{lem : ExcludedMiddle} `{ua : Univalence}
+      (P : poly (R := C)) (q : R) (c : R) (i : nat) : Type
     := {w : C & Cmod (eval P w) < pow q i * c}.
 
-  Lemma kneser_seq_step (i : nat) (s : kneser_point i)
-    : {s' : kneser_point (S i) & pow (Cmod (s'.1 + - s.1)) (S n) < pow q i * c}.
+  Lemma kneser_seq_step `{lem : ExcludedMiddle} `{ua : Univalence}
+      (n : nat) (P : poly (R := C)) (hP : IsMonicDeg P (S n)) (q : R)
+      (K : forall (F : poly (R := C)), IsMonicDeg F (S n) -> forall c : R, Cmod (eval F 0) < c
+      -> {z : C & ((pow (Cmod z) (S n) < c) * (Cmod (eval F z) < q * c)%hierarchy)%type})
+      (c : R) (i : nat) (s : kneser_point P q c i)
+    : {s' : kneser_point P q c (S i) & pow (Cmod (s'.1 + - s.1)) (S n) < pow q i * c}.
   Proof.
     destruct s as [w hw].
     assert (h0 : Cmod (eval (ptranslate w P) 0) < pow q i * c).
@@ -129,27 +127,39 @@ Section Seq.
     cbn. rewrite e. exact h1.
   Qed.
 
-  Lemma kneser_point_0 : Cmod (eval P 0) < pow q O * c.
+  Lemma kneser_point_0 `{lem : ExcludedMiddle} `{ua : Univalence}
+      (P : poly (R := C)) (q : R) (c : R) (hc : Cmod (eval P 0) < c)
+      : Cmod (eval P 0) < pow q O * c.
   Proof. rewrite pow_0, Rmult_1_l. exact hc. Qed.
 
-  Fixpoint kneser_seq (i : nat) : kneser_point i
+  Fixpoint kneser_seq `{lem : ExcludedMiddle} `{ua : Univalence}
+      (n : nat) (P : poly (R := C)) (hP : IsMonicDeg P (S n)) (q : R)
+      (K : forall (F : poly (R := C)), IsMonicDeg F (S n) -> forall c : R, Cmod (eval F 0) < c
+      -> {z : C & ((pow (Cmod z) (S n) < c) * (Cmod (eval F z) < q * c)%hierarchy)%type})
+      (c : R) (hc : Cmod (eval P 0) < c) (i : nat) : kneser_point P q c i
     := match i with
-       | O => exist (fun w => Cmod (eval P w) < pow q O * c) 0 kneser_point_0
-       | S j => (kneser_seq_step j (kneser_seq j)).1
+       | O => exist (fun w => Cmod (eval P w) < pow q O * c) 0 (kneser_point_0 P q c hc)
+       | S j => (kneser_seq_step n P hP q K c j (kneser_seq n P hP q K c hc j)).1
        end.
 
-  Example kneser_seq_0 : (kneser_seq O).1 = 0 := idpath.
+  Example kneser_seq_0 `{lem : ExcludedMiddle} `{ua : Univalence}
+      (n : nat) (P : poly (R := C)) (hP : IsMonicDeg P (S n)) (q : R)
+      (K : forall (F : poly (R := C)), IsMonicDeg F (S n) -> forall c : R, Cmod (eval F 0) < c
+      -> {z : C & ((pow (Cmod z) (S n) < c) * (Cmod (eval F z) < q * c)%hierarchy)%type})
+      (c : R) (hc : Cmod (eval P 0) < c) : (kneser_seq n P hP q K c hc O).1 = 0 := idpath.
 
-  Lemma kneser_seq_sum (k : nat)
-    : sum_range (fun i => (kneser_seq (S i)).1 + - (kneser_seq i).1) k = (kneser_seq k).1.
+  Lemma kneser_seq_sum `{lem : ExcludedMiddle} `{ua : Univalence}
+      (n : nat) (P : poly (R := C)) (hP : IsMonicDeg P (S n)) (q : R)
+      (K : forall (F : poly (R := C)), IsMonicDeg F (S n) -> forall c : R, Cmod (eval F 0) < c
+      -> {z : C & ((pow (Cmod z) (S n) < c) * (Cmod (eval F z) < q * c)%hierarchy)%type})
+      (c : R) (hc : Cmod (eval P 0) < c) (k : nat)
+    : sum_range (fun i => (kneser_seq n P hP q K c hc (S i)).1 + - (kneser_seq n P hP q K c hc i).1) k = (kneser_seq n P hP q K c hc k).1.
   Proof.
     induction k as [| k IH].
     - reflexivity.
-    - change (sum_range (fun i => (kneser_seq (S i)).1 + - (kneser_seq i).1) k
-        + ((kneser_seq (S k)).1 + - (kneser_seq k).1) = (kneser_seq (S k)).1).
+    - change (sum_range (fun i => (kneser_seq n P hP q K c hc (S i)).1 + - (kneser_seq n P hP q K c hc i).1) k
+        + ((kneser_seq n P hP q K c hc (S k)).1 + - (kneser_seq n P hP q K c hc k).1) = (kneser_seq n P hP q K c hc (S k)).1).
       rewrite IH. cring_paths.
   Qed.
 
 End Seq.
-
-End Classical.

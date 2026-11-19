@@ -56,11 +56,6 @@ From Quince.DeepLearning Require Import LogisticSeparable LossRisk MaxMarginStag
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section Bound.
 
   Context `{Funext} `{HasTrChoice 0 nat} {d N : nat}
@@ -77,37 +72,38 @@ Section Bound.
 
   (** [cₙ(t) = Σ_{j<m} Σ_{l>j} |xₙᵀw̌_{l,j}| / ln∘ᵐ t], eq. 92's bound on
       the exponent of [ψ_m]. *)
-  Definition c_point (m : nat) (i : Fin N) (t : R) : R
+  Definition c_point `{lem : ExcludedMiddle} `{ua : Univalence} (m : nat) (i : Fin N) (t : R) : R
     := sum_range (fun j => sum_range (fun q => Rabs (dot (X i) (wc (S j + q)%nat j)))
                              (Ms - S j)%nat) m * / iter_ln m t.
 
   (** [δₙ(t) = e^{-μ₊(xₙᵀq(t) - 3)} + e^{-μ₋(xₙᵀq(t) - 3)}]. *)
-  Definition d_point (mup mum : R) (i : Fin N) (t : R) : R
+  Definition d_point `{lem : ExcludedMiddle} `{ua : Univalence}
+      (mup mum : R) (i : Fin N) (t : R) : R
     := exp (- (mup * (dot (X i) (q t) - 3))) + exp (- (mum * (dot (X i) (q t) - 3))).
 
   (** [εₙ = 3(δₙ + cₙ)] and the bound of one point of [S_m]. *)
-  Definition supp_bound (mup mum : R) (m : nat) (i : Fin N) (t : R) : R
+  Definition supp_bound `{lem : ExcludedMiddle} `{ua : Univalence}
+      (mup mum : R) (m : nat) (i : Fin N) (t : R) : R
     := K m i t * (4 * (s m i t * s m i t)
                   + 3 * ((3 * (d_point mup mum i t + c_point m i t))
                          * (3 * (d_point mup mum i t + c_point m i t)))).
 
   (** [κ₂(t) = η Σ_m [Σ_{S_m} Kₙ(4sₙ² + 3εₙ²) + Σ_{S_m⁺} 2e^{-xₙᵀq(t)}]]. *)
-  Definition kappa2 (mup mum : R) (t : R) : R
+  Definition kappa2 `{lem : ExcludedMiddle} `{ua : Univalence} (mup mum : R) (t : R) : R
     := eta * (sum_range (fun m => sum_fin N (fun i =>
                  if S_ m i then supp_bound mup mum m i t else 0)) Ms
               + sum_range (fun m => sum_fin N (fun i =>
                   if stage_plus X sep m i then 2 * exp (- dot (X i) (q t)) else 0)) Ms).
 
-  Context (dl : R -> R) (mup mum up um M delta : R) (hneg : forall u, dl u < 0)
-    (hmup : 0 < mup) (hmum : 0 < mum)
-    (htp : forall u, up < u -> - dl u ≤ (1 + exp (- (mup * u))) * exp (- u))
-    (htm : forall u, um < u -> (1 - exp (- (mum * u))) * exp (- u) ≤ - dl u)
-    (hupM : up ≤ M) (humM : um ≤ M) (hM0 : 0 ≤ M) (hMm : exp (- (mum * M)) ≤ / 2)
-    (hdelta : forall u, u ≤ M -> delta ≤ - dl u).
-
   (** A point of [S_m]: [stage_point_le]'s hypotheses, from the
       conditions at [t]. *)
-  Theorem supp_term_le (m : nat) (hm : (m < Ms)%nat) (i : Fin N) (e : S_ m i = true) (t : R)
+  Theorem supp_term_le `{lem : ExcludedMiddle} `{ua : Univalence}
+      (dl : R -> R) (mup mum up um M delta : R) (hmup : 0 < mup) (hmum : 0 < mum)
+      (htp : forall u, up < u -> - dl u ≤ (1 + exp (- (mup * u))) * exp (- u))
+      (htm : forall u, um < u -> (1 - exp (- (mum * u))) * exp (- u) ≤ - dl u) (hupM : up ≤ M)
+      (humM : um ≤ M) (hM0 : 0 ≤ M) (hMm : exp (- (mum * M)) ≤ / 2)
+      (hdelta : forall u, u ≤ M -> delta ≤ - dl u)
+      (m : nat) (hm : (m < Ms)%nat) (i : Fin N) (e : S_ m i = true) (t : R)
     (ht : forall r, (r <= Ms)%nat -> 1 ≤ iter_ln r t) (u z : R) (hu : u = dot (X i) (q t) + z)
     (hs0 : - / 2 ≤ s m i t) (hs1 : s m i t ≤ / 2)
     (he : 3 * (d_point mup mum i t + c_point m i t) ≤ / 2) (hKd : K m i t * (3 / 2) ≤ delta)
@@ -174,7 +170,11 @@ Section Bound.
   Qed.
 
   (** A point of [S_m⁺]: [plus_point_le], with [xₙᵀq(t) > M ≥ 0]. *)
-  Theorem plus_term_le (i : Fin N) (t u z : R) (hu : u = dot (X i) (q t) + z)
+  Theorem plus_term_le `{lem : ExcludedMiddle} `{ua : Univalence}
+      (dl : R -> R) (mup mum up um M : R) (hneg : forall u, dl u < 0) (hmup : 0 < mup)
+      (hmum : 0 < mum) (htp : forall u, up < u -> - dl u ≤ (1 + exp (- (mup * u))) * exp (- u))
+      (hupM : up ≤ M) (humM : um ≤ M) (hM0 : 0 ≤ M) (hMm : exp (- (mum * M)) ≤ / 2)
+      (i : Fin N) (t u z : R) (hu : u = dot (X i) (q t) + z)
     (hv : M < dot (X i) (q t))
     : - dl u * z ≤ 2 * exp (- dot (X i) (q t)).
   Proof.
@@ -189,7 +189,12 @@ Section Bound.
   (** * 2. [G(t) ≤ κ₂(t)] *)
 
   (** Eqs. 88-93 at a time [t] where each point's conditions hold. *)
-  Theorem grad_part_le (L : R) (w0 : fvec (R := R) d) (t : nat)
+  Theorem grad_part_le `{lem : ExcludedMiddle} `{ua : Univalence}
+      (dl : R -> R) (mup mum up um M delta : R) (hneg : forall u, dl u < 0) (hmup : 0 < mup)
+      (hmum : 0 < mum) (htp : forall u, up < u -> - dl u ≤ (1 + exp (- (mup * u))) * exp (- u))
+      (htm : forall u, um < u -> (1 - exp (- (mum * u))) * exp (- u) ≤ - dl u) (hupM : up ≤ M)
+      (humM : um ≤ M) (hM0 : 0 ≤ M) (hMm : exp (- (mum * M)) ≤ / 2)
+      (hdelta : forall u, u ≤ M -> delta ≤ - dl u) (L : R) (w0 : fvec (R := R) d) (t : nat)
     (hM : st_K X (mm_stage X sep Ms) = 0%nat) (hL : / L = eta)
     (ht : forall r, (r <= Ms)%nat -> 1 ≤ iter_ln r (INR t))
     (hS : forall m i, (m < Ms)%nat -> S_ m i = true ->
@@ -212,10 +217,10 @@ Section Bound.
     - apply sum_range_le. intros m hm. apply sum_fin_le. intro i.
       recall (S_ m i) as b eqn:e. rewrite e. destruct b; [| exact (Rle_refl 0)].
       destruct (hS m i hm e) as [[[hs0 hs1] he] hKd].
-      exact (supp_term_le m hm i e (INR t) ht _ _ (huz i) hs0 hs1 he hKd (hv m i hm (inl e))).
+      exact (supp_term_le dl mup mum up um M delta hmup hmum htp htm hupM humM hM0 hMm hdelta m hm i e (INR t) ht _ _ (huz i) hs0 hs1 he hKd (hv m i hm (inl e))).
     - apply sum_range_le. intros m hm. apply sum_fin_le. intro i.
       recall (stage_plus X sep m i) as b eqn:e. rewrite e. destruct b; [| exact (Rle_refl 0)].
-      exact (plus_term_le i (INR t) _ _ (huz i) (hv m i hm (inr e))).
+      exact (plus_term_le dl mup mum up um M hneg hmup hmum htp hupM humM hM0 hMm i (INR t) _ _ (huz i) (hv m i hm (inr e))).
   Qed.
 
 End Bound.
@@ -228,17 +233,19 @@ Section Examples.
     (X : Fin N -> fvec (R := R) d) (sep : IsSeparable X) (eta : R) (heta : 0 < eta).
 
   (** At stage [0], [ψ_0] has no exponent, and [c_0] is [0 / t]. *)
-  Example c_point_zero (Ms : nat) (i : Fin N) (t : R)
+  Example c_point_zero `{lem : ExcludedMiddle} `{ua : Univalence} (Ms : nat) (i : Fin N) (t : R)
     : c_point X sep eta heta Ms 0 i t = 0 * / t := idpath.
 
   (** [δₙ] at a point with [xₙᵀq(t) = v]. *)
-  Example d_point_unfold (Ms : nat) (mup mum : R) (i : Fin N) (t : R)
+  Example d_point_unfold `{lem : ExcludedMiddle} `{ua : Univalence}
+      (Ms : nat) (mup mum : R) (i : Fin N) (t : R)
     : d_point X sep eta heta Ms mup mum i t
       = exp (- (mup * (dot (X i) (q_stage X sep eta heta Ms t) - 3)))
         + exp (- (mum * (dot (X i) (q_stage X sep eta heta Ms t) - 3))) := idpath.
 
   (** One point of [S_m]: [Kₙ(4sₙ² + 3εₙ²)], [εₙ = 3(δₙ + cₙ)]. *)
-  Example supp_bound_unfold (Ms : nat) (mup mum : R) (m : nat) (i : Fin N) (t : R)
+  Example supp_bound_unfold `{lem : ExcludedMiddle} `{ua : Univalence}
+      (Ms : nat) (mup mum : R) (m : nat) (i : Fin N) (t : R)
     : supp_bound X sep eta heta Ms mup mum m i t
       = k_point X sep eta heta m i t
         * (4 * (s_point X sep eta heta Ms m i t * s_point X sep eta heta Ms m i t)
@@ -247,9 +254,7 @@ Section Examples.
                           + c_point X sep eta heta Ms m i t)))) := idpath.
 
   (** With no stages, [κ₂ = η (0 + 0)]. *)
-  Example kappa2_no_stages (mup mum t : R)
+  Example kappa2_no_stages `{lem : ExcludedMiddle} `{ua : Univalence} (mup mum t : R)
     : kappa2 X sep eta heta 0 mup mum t = eta * (0 + 0) := idpath.
 
 End Examples.
-
-End Classical.

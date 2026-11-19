@@ -30,17 +30,13 @@ From Quince.Analysis Require Import Sequences FunctionLimits Continuity ExtremeV
 From Quince.Numbers Require Import Linarith.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Strictly increasing functions *)
 
-Lemma Rle_minus_swap (x u e : R) : e ≤ x - u -> u ≤ x - e.
+Lemma Rle_minus_swap `{lem : ExcludedMiddle} `{ua : Univalence}
+    (x u e : R) : e ≤ x - u -> u ≤ x - e.
 Proof. intro. linarith. Qed.
 
-Lemma Rle_plus_swap (x u e : R) : e ≤ u - x -> x + e ≤ u.
+Lemma Rle_plus_swap `{lem : ExcludedMiddle} `{ua : Univalence} (x u e : R) : e ≤ u - x -> x + e ≤ u.
 Proof. intro. linarith. Qed.
 
 Definition strict_incr_on (f : R -> R) (a b : R) : Type
@@ -59,7 +55,8 @@ Section Increasing.
     destruct e. exact (Rle_refl _).
   Qed.
 
-  Lemma incr_reflect (x y : R) : a ≤ x -> x ≤ b -> a ≤ y -> y ≤ b -> f x < f y -> x < y.
+  Lemma incr_reflect `{lem : ExcludedMiddle} `{ua : Univalence}
+      (x y : R) : a ≤ x -> x ≤ b -> a ≤ y -> y ≤ b -> f x < f y -> x < y.
   Proof.
     intros ax xb ay yb h.
     destruct (Rlt_trichotomy x y) as [[l | e] | g]; [exact l | |].
@@ -67,7 +64,8 @@ Section Increasing.
     - elim (Rlt_asym _ _ h (inc y x ay g xb)).
   Qed.
 
-  Lemma incr_inj (x y : R) : a ≤ x -> x ≤ b -> a ≤ y -> y ≤ b -> f x = f y -> x = y.
+  Lemma incr_inj `{lem : ExcludedMiddle} `{ua : Univalence}
+      (x y : R) : a ≤ x -> x ≤ b -> a ≤ y -> y ≤ b -> f x = f y -> x = y.
   Proof.
     intros ax xb ay yb e.
     destruct (Rlt_trichotomy x y) as [[l | e'] | g]; [| exact e' |].
@@ -77,49 +75,58 @@ Section Increasing.
 
   (** * 2. The inverse and its laws *)
 
-  Context (hab : a ≤ b) (hc : continuous_on f a b).
-
-  Definition fab : f a ≤ f b := incr_le a b (Rle_refl a) hab (Rle_refl b).
+  Definition fab (hab : a ≤ b) : f a ≤ f b := incr_le a b (Rle_refl a) hab (Rle_refl b).
 
   (** A point of [a, b] that [f] sends to [y] clamped into [f a, f b]. *)
-  Definition finv_spec (y : R)
+  Definition finv_spec `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hab : a ≤ b) (hc : continuous_on f a b) (y : R)
     : {x : R & ((a ≤ x) * (x ≤ b) * (f x = clamp (f a) (f b) y))%type}
-    := ivt_value f a b (clamp (f a) (f b) y) hab hc (clamp_lo _ _ y) (clamp_hi _ _ y fab).
+    := ivt_value f a b (clamp (f a) (f b) y) hab hc (clamp_lo _ _ y) (clamp_hi _ _ y (fab hab)).
 
-  Definition finv (y : R) : R := (finv_spec y).1.
+  Definition finv `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hab : a ≤ b) (hc : continuous_on f a b) (y : R) : R := (finv_spec hab hc y).1.
 
-  Lemma finv_bounds (y : R) : (a ≤ finv y) * (finv y ≤ b).
-  Proof. exact (fst (finv_spec y).2). Qed.
+  Lemma finv_bounds `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hab : a ≤ b) (hc : continuous_on f a b)
+      (y : R) : (a ≤ (finv hab hc) y) * (finv hab hc y ≤ b).
+  Proof. exact (fst (finv_spec hab hc y).2). Qed.
 
-  Lemma f_finv (y : R) : f a ≤ y -> y ≤ f b -> f (finv y) = y.
-  Proof. intros h1 h2. exact (snd (finv_spec y).2 @ clamp_id _ _ y h1 h2). Qed.
+  Lemma f_finv `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hab : a ≤ b) (hc : continuous_on f a b)
+      (y : R) : f a ≤ y -> y ≤ f b -> f (finv hab hc y) = y.
+  Proof. intros h1 h2. exact (snd (finv_spec hab hc y).2 @ clamp_id _ _ y h1 h2). Qed.
 
-  Lemma finv_f (x : R) : a ≤ x -> x ≤ b -> finv (f x) = x.
+  Lemma finv_f `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hab : a ≤ b) (hc : continuous_on f a b) (x : R) : a ≤ x -> x ≤ b -> (finv hab hc) (f x) = x.
   Proof.
     intros ax xb.
     pose proof (incr_le a x (Rle_refl a) ax xb) as h1.
     pose proof (incr_le x b ax xb (Rle_refl b)) as h2.
-    exact (incr_inj _ _ (fst (finv_bounds _)) (snd (finv_bounds _)) ax xb (f_finv _ h1 h2)).
+    exact (incr_inj _ _ (fst (finv_bounds hab hc _)) (snd (finv_bounds hab hc _)) ax xb (f_finv hab hc _ h1 h2)).
   Qed.
 
-  Lemma finv_incr (y y' : R) : f a ≤ y -> y < y' -> y' ≤ f b -> finv y < finv y'.
+  Lemma finv_incr `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hab : a ≤ b) (hc : continuous_on f a b)
+      (y y' : R) : f a ≤ y -> y < y' -> y' ≤ f b -> (finv hab hc) y < (finv hab hc) y'.
   Proof.
     intros h1 h h2.
     pose proof (Rle_trans _ _ _ h1 (Rlt_le_incl _ _ h)) as h1'.
     pose proof (Rle_trans _ _ _ (Rlt_le_incl _ _ h) h2) as h2'.
-    apply (incr_reflect _ _ (fst (finv_bounds y)) (snd (finv_bounds y))
-             (fst (finv_bounds y')) (snd (finv_bounds y'))).
-    rewrite (f_finv y h1 h2'), (f_finv y' h1' h2). exact h.
+    apply (incr_reflect _ _ (fst (finv_bounds hab hc y)) (snd (finv_bounds hab hc y))
+             (fst (finv_bounds hab hc y')) (snd (finv_bounds hab hc y'))).
+    rewrite (f_finv hab hc y h1 h2'), (f_finv hab hc y' h1' h2). exact h.
   Qed.
 
   (** * 3. Continuity of the inverse *)
 
-  Theorem finv_continuous (y : R) (h1 : f a < y) (h2 : y < f b) : continuity_pt finv y.
+  Theorem finv_continuous `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hab : a ≤ b) (hc : continuous_on f a b)
+      (y : R) (h1 : f a < y) (h2 : y < f b) : continuity_pt (finv hab hc) y.
   Proof.
     apply continuity_pt_of_full. intros eps peps.
-    destruct (finv_bounds y) as [ax0 x0b].
-    pose proof (f_finv y (Rlt_le_incl _ _ h1) (Rlt_le_incl _ _ h2)) as fx0.
-    set (x0 := finv y) in *.
+    destruct (finv_bounds hab hc y) as [ax0 x0b].
+    pose proof (f_finv hab hc y (Rlt_le_incl _ _ h1) (Rlt_le_incl _ _ h2)) as fx0.
+    set (x0 := finv hab hc y) in *.
     assert (lax0 : a < x0).
     { apply (incr_reflect _ _ (Rle_refl a) hab ax0 x0b). rewrite fx0. exact h1. }
     assert (lx0b : x0 < b).
@@ -144,8 +151,8 @@ Section Increasing.
     pose proof (Rlt_le_trans _ _ _ r (Rle_plus_swap _ _ _ (Rmin_r _ _))) as ry'.
     pose proof (Rle_trans _ _ _ (incr_le _ _ (Rle_refl a) alo hib') (Rlt_le_incl _ _ ly')) as fay'.
     pose proof (Rle_trans _ _ _ (Rlt_le_incl _ _ ry') (incr_le _ _ alo' hib (Rle_refl b))) as fby'.
-    pose proof (f_finv y' fay' fby') as fy'.
-    destruct (finv_bounds y') as [ay' y'b].
+    pose proof (f_finv hab hc y' fay' fby') as fy'.
+    destruct (finv_bounds hab hc y') as [ay' y'b].
     refine (Rlt_le_trans _ _ _ _ (Rmin_l eps (Rmin (x0 - a) (b - x0)))).
     apply Rdist_lt_of_bounds.
     - apply (incr_reflect _ _ alo hib' ay' y'b). rewrite fy'. exact ly'.
@@ -156,8 +163,7 @@ End Increasing.
 
 (** * 4. Examples *)
 
-Example finv_identity (a b : R) (hab : a ≤ b) (x : R) (ax : a ≤ x) (xb : x ≤ b)
+Example finv_identity `{lem : ExcludedMiddle} `{ua : Univalence}
+    (a b : R) (hab : a ≤ b) (x : R) (ax : a ≤ x) (xb : x ≤ b)
   : finv (fun x => x) a b (strict_incr_on_id a b) hab (fun x _ _ => continuity_pt_id x) x = x
   := finv_f _ _ _ _ hab _ x ax xb.
-
-End Classical.

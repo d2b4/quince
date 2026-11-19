@@ -32,11 +32,6 @@ From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_ennreal.
 #[local] Existing Instance measurable_R.
 
@@ -48,7 +43,8 @@ Section MeasureAgree.
 
   (** * 1. Simple integrals *)
 
-  Lemma srep_integral_on_agree (S : X -> HProp) (mS : is_measurable S) (l : srep X)
+  Lemma srep_integral_on_agree `{lem : ExcludedMiddle} `{ua : Univalence}
+      (S : X -> HProp) (mS : is_measurable S) (l : srep X)
     (ml : srep_measurable l)
     : srep_integral_on mu S l = srep_integral_on nu S l.
   Proof.
@@ -57,13 +53,15 @@ Section MeasureAgree.
     rewrite (agree _ (measurable_meet _ _ mA mS)), (IH ml). reflexivity.
   Qed.
 
-  Lemma srep_integral_agree (l : srep X) (ml : srep_measurable l)
+  Lemma srep_integral_agree `{lem : ExcludedMiddle} `{ua : Univalence}
+      (l : srep X) (ml : srep_measurable l)
     : srep_integral mu l = srep_integral nu l.
   Proof. exact (srep_integral_on_agree ⊤ measurable_top l ml). Qed.
 
   (** * 2. Integrals *)
 
-  Theorem lintegral_agree (f : X -> ennreal) : lintegral mu f = lintegral nu f.
+  Theorem lintegral_agree `{lem : ExcludedMiddle} `{ua : Univalence}
+      (f : X -> ennreal) : lintegral mu f = lintegral nu f.
   Proof.
     apply (antisymmetry (≤)).
     - apply lintegral_le. intros l ml hl. rewrite (srep_integral_agree l ml).
@@ -72,21 +70,21 @@ Section MeasureAgree.
       exact (le_lintegral mu f l ml hl).
   Qed.
 
-  Lemma integrable_agree (f : X -> R) `{!IsIntegrable mu f} : IsIntegrable nu f.
+  Lemma integrable_agree `{lem : ExcludedMiddle} `{ua : Univalence}
+      (f : X -> R) `{!IsIntegrable mu f} : IsIntegrable nu f.
   Proof.
     split; [exact _ |]. rewrite <- lintegral_agree. exact (@integrable_finite _ _ _ _ mu f _).
   Qed.
 
-  Theorem integral_agree (f : X -> R) : integral mu f = integral nu f.
+  Theorem integral_agree `{lem : ExcludedMiddle} `{ua : Univalence}
+      (f : X -> R) : integral mu f = integral nu f.
   Proof. unfold integral. rewrite !lintegral_agree. reflexivity. Qed.
 
 End MeasureAgree.
 
 (** A measure agrees with itself; the integral of the zero function
     under it, read through [integral_agree]. *)
-Example integral_agree_refl {X : Type} `{Measurable X}
+Example integral_agree_refl `{lem : ExcludedMiddle} `{ua : Univalence} {X : Type} `{Measurable X}
   `{!IsSigmaAlgebra X} (mu : (X -> HProp) -> ennreal) (f : X -> R)
   : integral mu f = integral mu f
   := integral_agree mu mu (fun _ _ => idpath) f.
-
-End Classical.

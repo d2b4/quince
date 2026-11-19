@@ -54,11 +54,6 @@ From Quince.Probability Require Import StoneWeierstrass.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Complex function algebras *)
 
 Class IsCFunctionAlgebra {X : Type} (A : (X -> C) -> HProp) := {
@@ -97,11 +92,12 @@ Section ContinuousComplex.
   #[local] Instance open_Xc : Open X := open_metric d.
   #[local] Existing Instance open_R.
 
-  Definition continuous_complex (f : X -> C) : Type
+  Definition continuous_complex `{lem : ExcludedMiddle} `{ua : Univalence} (f : X -> C) : Type
     := forall (x : X) (e : R), 0 < e
        -> merely {r : R & (0 < r) * (forall y, d x y < r -> Cmod (f y - f x) < e)}%type.
 
-  Lemma continuous_complex_Re (f : X -> C) (cf : continuous_complex f)
+  Lemma continuous_complex_Re `{lem : ExcludedMiddle} `{ua : Univalence}
+      (f : X -> C) (cf : continuous_complex f)
     : IsContinuous (fun x => Re (f x)).
   Proof.
     apply (snd (continuous_real_iff d _)). intros x e p. pose proof (cf x e p) as h.
@@ -109,7 +105,8 @@ Section ContinuousComplex.
     pose proof (Rabs_Re_le (f y - f x)) as k. pose proof (h y b). cbn in k. linarith.
   Qed.
 
-  Lemma continuous_complex_Im (f : X -> C) (cf : continuous_complex f)
+  Lemma continuous_complex_Im `{lem : ExcludedMiddle} `{ua : Univalence}
+      (f : X -> C) (cf : continuous_complex f)
     : IsContinuous (fun x => Im (f x)).
   Proof.
     apply (snd (continuous_real_iff d _)). intros x e p. pose proof (cf x e p) as h.
@@ -117,7 +114,8 @@ Section ContinuousComplex.
     pose proof (Rabs_Im_le (f y - f x)) as k. pose proof (h y b). cbn in k. linarith.
   Qed.
 
-  Lemma continuous_complex_const (c : C) : continuous_complex (fun _ => c).
+  Lemma continuous_complex_const `{lem : ExcludedMiddle} `{ua : Univalence}
+      (c : C) : continuous_complex (fun _ => c).
   Proof.
     intros x e p. refine (tr (1; (Rlt_0_1, fun y _ => _))).
     assert (e1 : c - c = 0) by (apply path_C; cbn; cring_paths).
@@ -130,7 +128,8 @@ End ContinuousComplex.
 
 (** * 3. The uniform closure *)
 
-Definition uniform_closure_C `{Funext} {X : Type} (A : (X -> C) -> HProp) (f : X -> C) : HProp
+Definition uniform_closure_C `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{Funext} {X : Type} (A : (X -> C) -> HProp) (f : X -> C) : HProp
   := Build_HProp (forall e : R, 0 < e
                   -> merely {g : X -> C & (A g * forall x, Cmod (g x - f x) < e)%type}).
 
@@ -144,7 +143,8 @@ Section RealMembers.
 
   Context `{Funext} {X : Type} (A : (X -> C) -> HProp) `{!IsCFunctionAlgebra A}.
 
-  Global Instance isfunctionalgebra_real_part_alg : IsFunctionAlgebra (real_part_alg A).
+  Global Instance isfunctionalgebra_real_part_alg `{ua : Univalence}
+      : IsFunctionAlgebra (real_part_alg A).
   Proof.
     split.
     - intros c. exact (cfalg_const (C_of_R c)).
@@ -157,14 +157,16 @@ Section RealMembers.
   Context (sa : is_self_adjoint A).
 
   (** [Re f = (f + f̄) / 2]. *)
-  Lemma real_part_alg_Re (f : X -> C) (hf : A f) : real_part_alg A (fun x => Re (f x)).
+  Lemma real_part_alg_Re `{lem : ExcludedMiddle} `{ua : Univalence}
+      (f : X -> C) (hf : A f) : real_part_alg A (fun x => Re (f x)).
   Proof.
     refine (cfalg_ext A _ _ _ (cfalg_conj_comb A sa (C_of_R (1 / 2)) (C_of_R (1 / 2)) f hf)).
     intros x. apply path_C; cbn; cfield_paths; apply Rlt_neq; exact Rlt_0_2.
   Qed.
 
   (** [Im f = (f - f̄) / 2i]. *)
-  Lemma real_part_alg_Im (f : X -> C) (hf : A f) : real_part_alg A (fun x => Im (f x)).
+  Lemma real_part_alg_Im `{lem : ExcludedMiddle} `{ua : Univalence}
+      (f : X -> C) (hf : A f) : real_part_alg A (fun x => Im (f x)).
   Proof.
     refine (cfalg_ext A _ _ _
               (cfalg_conj_comb A sa (Build_C 0 (- (1 / 2))) (Build_C 0 (1 / 2)) f hf)).
@@ -174,7 +176,7 @@ Section RealMembers.
   (** If [A] separates points, so do its real members: a member with
       distinct values at two points has distinct real or imaginary
       parts there. *)
-  Lemma real_part_alg_separates
+  Lemma real_part_alg_separates `{lem : ExcludedMiddle} `{ua : Univalence}
     (sep : forall x y : X, x <> y -> merely {g : X -> C & (A g * (g x <> g y))%type})
     : separates_points (real_part_alg A).
   Proof.
@@ -196,21 +198,22 @@ Section StoneWeierstrassComplex.
   #[local] Instance open_Xs : Open X := open_metric d.
   #[local] Existing Instance open_R.
 
-  Context (cK : IsCompact (⊤ : X -> HProp)) (A : (X -> C) -> HProp) `{!IsCFunctionAlgebra A}
-    (hA : forall g, A g -> continuous_complex d g)
-    (sep : forall x y : X, x <> y -> merely {g : X -> C & (A g * (g x <> g y))%type})
-    (sa : is_self_adjoint A).
-
-  Lemma real_part_alg_continuous (u : X -> R) (hu : real_part_alg A u) : IsContinuous u.
+  Lemma real_part_alg_continuous `{lem : ExcludedMiddle} `{ua : Univalence}
+      (A : (X -> C) -> HProp) (hA : forall g, A g -> continuous_complex d g)
+      (u : X -> R) (hu : real_part_alg A u) : IsContinuous u.
   Proof. exact (continuous_complex_Re d _ (hA _ hu)). Qed.
 
-  Theorem stone_weierstrass_complex (f : X -> C) (cf : continuous_complex d f)
+  Theorem stone_weierstrass_complex `{lem : ExcludedMiddle} `{ua : Univalence}
+      (cK : IsCompact (⊤ : X -> HProp)) (A : (X -> C) -> HProp)
+      `{IsCFunctionAlgebra0 : !IsCFunctionAlgebra A} (hA : forall g, A g -> continuous_complex d g)
+      (sep : forall x y : X, x <> y -> merely {g : X -> C & (A g * (g x <> g y))%type})
+      (sa : is_self_adjoint A) (f : X -> C) (cf : continuous_complex d f)
     : uniform_closure_C A f.
   Proof.
     intros e p. assert (p2 : 0 < e / 2) by linarith.
-    pose proof (stone_weierstrass d cK (real_part_alg A) real_part_alg_continuous
+    pose proof (stone_weierstrass d cK (real_part_alg A) (real_part_alg_continuous A hA)
                   (real_part_alg_separates A sa sep) _ (continuous_complex_Re d f cf) _ p2) as hu.
-    pose proof (stone_weierstrass d cK (real_part_alg A) real_part_alg_continuous
+    pose proof (stone_weierstrass d cK (real_part_alg A) (real_part_alg_continuous A hA)
                   (real_part_alg_separates A sa sep) _ (continuous_complex_Im d f cf) _ p2) as hv.
     strip_truncations. destruct hu as [u [au bu]], hv as [v [av bv]].
     refine (tr ((fun x => C_of_R (u x) + Ci * C_of_R (v x)); (_, fun x => _))).
@@ -233,13 +236,15 @@ Example is_self_adjoint_at {X : Type} (A : (X -> C) -> HProp)
 Example real_part_alg_at {X : Type} (A : (X -> C) -> HProp) (u : X -> R)
   : real_part_alg A u = A (fun x => C_of_R (u x)) := idpath.
 
-Example uniform_closure_C_at `{Funext} {X : Type} (A : (X -> C) -> HProp) (f : X -> C)
+Example uniform_closure_C_at `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{Funext} {X : Type} (A : (X -> C) -> HProp) (f : X -> C)
   : uniform_closure_C A f
     = Build_HProp (forall e : R, 0 < e
                    -> merely {g : X -> C & (A g * forall x, Cmod (g x - f x) < e)%type})
   := idpath.
 
-Example continuous_complex_at `{Funext} {X : Type} (d : X -> X -> R) `{!IsMetric d}
+Example continuous_complex_at `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{Funext} {X : Type} (d : X -> X -> R) `{!IsMetric d}
   (f : X -> C)
   : continuous_complex d f
     = forall (x : X) (e : R), 0 < e
@@ -253,5 +258,3 @@ Proof. split; intros; exact tt. Defined. (* data: an instance whose fields are c
 
 Example is_self_adjoint_all {X : Type} : is_self_adjoint (fun _ : X -> C => Build_HProp Unit)
   := fun _ _ => tt.
-
-End Classical.

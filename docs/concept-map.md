@@ -521,6 +521,28 @@ unchanged `MDP/` callers; `MDP/TsitsiklisLemma3` and
 `Differential/DeRhamPullback`, whose own later sections call a moved
 lemma in the old order), and the 26 files the exception keeps, 128 and
 235 (25 counted; `Statistics/TDensity` is not countable so).
+Step (40), 2026-11-19, item 1 with the exception, on the 359 files with
+a `Section Classical` (all but `Measure/DerivableIntegral` and
+`Measure/CaratheodoryMeasure`): as in step (38), and, as in step (39),
+an inner `Context` that failed at its own line for want of an instance
+taking the hypotheses moved whole (23 of the files landed needed it).
+29 files rewritten (`Probability/` 7, `Differential/` 5, `MDP/` 4,
+others 13): 193 binder groups moved, 178 declarations take them, 282
+uses given them; of the files' declarations 313 bind both hypotheses,
+18 only `Univalence`, 2 only `ExcludedMiddle`, 59 neither. 12 uses in 7
+other files given their arguments in the new order. Not rewritten: 151
+the script skips (a moved binder in a nested section 57, a `Local
+Notation` or `Let` naming a moved variable 44, a `Record` or `Class`
+taking the hypotheses 26, a section variable not matched to `About` 15,
+an `Existing Instance` of a moved declaration 7, other 2), and 176
+that did not compile so: a `Let` whose body needs the hypotheses (a
+section without them cannot hold it), a later section calling a moved
+lemma in the old order, chains of `MDP/` files (Jaakkola, Tsitsiklis,
+Q-learning) each failing at its own `Context`, and the files whose
+lemmas, once bound per declaration, leave an instance goal at `rewrite`
+in unchanged callers (`Probability/BinomialMoments`, `WeakLaw`,
+`MDP/StochasticPolicy`, `Learning/StackRun`). Left: 332 files with a
+`Section Classical`.
 Owner request, 2026-11-18 (docs/process/decisions.md, "split the
 reals' structure"): finish the switch first, then split `Reals/Dedekind`
 into a constructive layer (ring, strict order, apartness, Archimedean

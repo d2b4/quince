@@ -28,11 +28,6 @@ From Quince.Measure Require Import SigmaAlgebra SigmaGenerated MeasurableMap Pro
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Sequences *)
 
 Section Sequences.
@@ -65,7 +60,8 @@ Section Pair.
   Context {X A B : Type} `{IsSigmaAlgebra X} `{Measurable A}
     `{Measurable B}.
 
-  Lemma measurable_pair (f : X -> A) (g : X -> B) `{!IsMeasurableMap f} `{!IsMeasurableMap g}
+  Lemma measurable_pair `{lem : ExcludedMiddle} `{ua : Univalence}
+      (f : X -> A) (g : X -> B) `{!IsMeasurableMap f} `{!IsMeasurableMap g}
     : @IsMeasurableMap X (A * B) _ measurable_prod (fun x => (f x, g x)).
   Proof.
     refine (measurable_into_generated _ _ _). intros E [U [V [mU [mV p]]]]. destruct p.
@@ -81,5 +77,3 @@ Example measurable_seq_at {A : Type} `{Measurable A} (E : (nat -> A) -> HProp)
 
 Example cylinder_at {A : Type} `{Measurable A} (U : A -> HProp) (mU : is_measurable U) (k : nat)
   : is_cylinder (fun h => U (h k)) := (k; (U; (mU; idpath))).
-
-End Classical.

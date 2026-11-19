@@ -153,8 +153,8 @@ Proof.
              (issigmaalgebra_lebesgue_vec n) (fun x : Fin n -> R => (matrix_apply A x : Fin n -> R))
              (measurable_lebesgue_matrix_apply n A B inv) (lebesgue_vec_complete n)
              (ismeasure_lebesgue_vec_complete n) f mf).
-  - exact (@lintegral_agree _ _ _ (measurable_lebesgue_vec n) (issigmaalgebra_lebesgue_vec n) _ _
-             (fun E mE => snd (lebesgue_vec_complete_linear n A B inv E mE)) f).
+  - exact (@lintegral_agree _ (measurable_lebesgue_vec n) (issigmaalgebra_lebesgue_vec n) _ _ (fun E mE => snd (lebesgue_vec_complete_linear n A B inv E mE)) _
+             _ f).
   - pose proof (Rlt_le_incl _ _ (Rinv_pos _ (abs_det_invertible_pos A B inv))) as hc.
     rewrite (of_real_fin _ hc).
     exact (@lintegral_measure_scale _ _ _ (measurable_lebesgue_vec n)

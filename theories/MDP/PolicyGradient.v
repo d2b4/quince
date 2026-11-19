@@ -46,11 +46,6 @@ From Quince.MDP Require Import Pmf PmfExpectation Mdp BellmanResidual
   PerformanceDifference StochasticPolicy.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section PolicyGradient.
 
   Context `{Funext} {X : Type} `{Finite X} {A : X -> Type} (t : forall s, A s -> Pmf X)
@@ -64,7 +59,7 @@ Section PolicyGradient.
 
   (** * 1. The value difference of two policies *)
 
-  Theorem value_difference (u v : R) (s : X)
+  Theorem value_difference `{lem : ExcludedMiddle} `{ua : Univalence} (u v : R) (s : X)
     : V v s - V u s
       = D v s (fun x => list_sum (list_map (fun a => (w v x a - w u x a)
                                              * pol_q t reward acts (pol u) γ hγ0 hγ1 x a) (acts x))).
@@ -83,7 +78,8 @@ Section PolicyGradient.
 
   (** Along [π_{u+h}], the discounted expectation of [F h] tends to 0
       when every [F h x] does. *)
-  Lemma disc_expect_small (F : R -> X -> R) (hF : forall x, limit_pt (fun h => F h x) 0 0) (s : X)
+  Lemma disc_expect_small `{lem : ExcludedMiddle} `{ua : Univalence}
+      (F : R -> X -> R) (hF : forall x, limit_pt (fun h => F h x) 0 0) (s : X)
     : limit_pt (fun h => D (u + h) s (F h)) 0 0.
   Proof.
     refine (limit_squeeze_zero _ (fun h => fsum (fun x => Rabs (F h x)) * / (1 - γ)) 0
@@ -96,11 +92,11 @@ Section PolicyGradient.
       exact (limit_fsum _ _ 0 (fun x => limit_abs_zero _ 0 (hF x))).
   Qed.
 
-  Context (w' : forall s, A s -> R) (hd : forall s a, derivable_pt_lim (fun v => w v s a) u (w' s a)).
-
   (** The discounted expectation of a fixed function is continuous in
       the policy, by the simulation lemma. *)
-  Theorem disc_expect_continuous (g : X -> R) (s : X)
+  Theorem disc_expect_continuous `{lem : ExcludedMiddle} `{ua : Univalence}
+      (w' : forall s, A s -> R) (hd : forall s a, derivable_pt_lim (fun v => w v s a) u (w' s a))
+      (g : X -> R) (s : X)
     : limit_pt (fun h => D (u + h) s g) 0 (D u s g).
   Proof.
     pose (rg := fun (x : X) (_ : Unit) (_ : X) => g x).
@@ -136,12 +132,14 @@ Section PolicyGradient.
 
   Local Notation Q := (pol_q t reward acts (pol u) γ hγ0 hγ1).
 
-  Definition pg_integrand (x : X) : R := list_sum (list_map (fun a => w' x a * Q x a) (acts x)).
+  Definition pg_integrand `{lem : ExcludedMiddle} `{ua : Univalence}
+      (w' : forall s, A s -> R)
+      (x : X) : R := list_sum (list_map (fun a => w' x a * Q x a) (acts x)).
 
-  Definition quotient_integrand (h : R) (x : X) : R
+  Definition quotient_integrand `{lem : ExcludedMiddle} `{ua : Univalence} (h : R) (x : X) : R
     := list_sum (list_map (fun a => (w (u + h) x a - w u x a) / h * Q x a) (acts x)).
 
-  Lemma quotient_identity (h : R) (s : X)
+  Lemma quotient_identity `{lem : ExcludedMiddle} `{ua : Univalence} (h : R) (s : X)
     : (V (u + h) s - V u s) / h = D (u + h) s (quotient_integrand h).
   Proof.
     rewrite value_difference.
@@ -151,27 +149,31 @@ Section PolicyGradient.
     rewrite <- list_sum_map_mult_l. apply list_sum_map_ext. intros a _. cring_paths.
   Qed.
 
-  Lemma quotient_limit (x : X)
-    : limit_pt (fun h => quotient_integrand h x) 0 (pg_integrand x).
+  Lemma quotient_limit `{lem : ExcludedMiddle} `{ua : Univalence}
+      (w' : forall s, A s -> R) (hd : forall s a, derivable_pt_lim (fun v => w v s a) u (w' s a))
+      (x : X)
+    : limit_pt (fun h => quotient_integrand h x) 0 (pg_integrand w' x).
   Proof.
     refine (limit_list_sum _ _ _ 0 (fun a => _)).
     exact (limit_mult _ _ 0 _ _ (hd x a) (limit_const _ 0)).
   Qed.
 
-  Theorem policy_gradient (s : X)
-    : derivable_pt_lim (fun v => V v s) u (D u s pg_integrand).
+  Theorem policy_gradient `{lem : ExcludedMiddle} `{ua : Univalence}
+      (w' : forall s, A s -> R) (hd : forall s a, derivable_pt_lim (fun v => w v s a) u (w' s a))
+      (s : X)
+    : derivable_pt_lim (fun v => V v s) u (D u s (pg_integrand w')).
   Proof.
     unfold derivable_pt_lim.
     refine (limit_ext _ _ _ _ (fun h => (quotient_identity h s)^) _).
     assert (e : forall h, D (u + h) s (quotient_integrand h)
-                          = D (u + h) s (fun x => quotient_integrand h x - pg_integrand x)
-                            + D (u + h) s pg_integrand).
+                          = D (u + h) s (fun x => quotient_integrand h x - (pg_integrand w') x)
+                            + D (u + h) s (pg_integrand w')).
     { intros h. rewrite disc_expect_minus. cring_paths. }
     refine (limit_ext _ _ _ _ (fun h => (e h)^) _).
-    refine (limit_value _ _ (0 + D u s pg_integrand) _ _ _); [cring_paths |].
-    refine (limit_plus _ _ 0 _ _ (disc_expect_small _ _ s) (disc_expect_continuous _ s)).
-    intros x. refine (limit_value _ _ (pg_integrand x - pg_integrand x) _ _ _); [cring_paths |].
-    exact (limit_minus _ _ 0 _ _ (quotient_limit x) (limit_const _ 0)).
+    refine (limit_value _ _ (0 + D u s (pg_integrand w')) _ _ _); [cring_paths |].
+    refine (limit_plus _ _ 0 _ _ (disc_expect_small _ _ s) (disc_expect_continuous w' hd _ s)).
+    intros x. refine (limit_value _ _ (pg_integrand w' x - (pg_integrand w') x) _ _ _); [cring_paths |].
+    exact (limit_minus _ _ 0 _ _ (quotient_limit w' hd x) (limit_const _ 0)).
   Qed.
 
 End PolicyGradient.
@@ -180,7 +182,8 @@ End PolicyGradient.
 
 (** A family constant in [u]: the integrand is 0, and so is the
     derivative. *)
-Example policy_gradient_constant `{Funext} {X : Type} `{Finite X} {A : X -> Type}
+Example policy_gradient_constant `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{Funext} {X : Type} `{Finite X} {A : X -> Type}
   (t : forall s, A s -> Pmf X) (reward : forall s, A s -> X -> R) (acts : forall s, list (A s))
   (γ : R) (hγ0 : 0 ≤ γ) (hγ1 : γ < 1) (q : ListPolicy acts) (u : R) (s : X)
   : derivable_pt_lim (fun _ : R => pol_value t reward acts q γ hγ0 hγ1 s) u 0.
@@ -192,5 +195,3 @@ Proof.
   - apply disc_expect_ext. intros x. unfold pg_integrand. rewrite list_sum_map_mult_l. cring_paths.
   - rewrite disc_expect_const. cring_paths.
 Qed.
-
-End Classical.

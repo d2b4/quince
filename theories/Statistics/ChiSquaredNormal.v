@@ -240,8 +240,8 @@ Section ChiSquaredNormal.
       rewrite !with_density_at. apply lintegral_mono. intros z. apply of_real_le.
       refine (Rmult_le_compat_l _ _ _ _ (rind_mono _ _ z (z0 z))).
       exact (Rlt_le_incl _ _ (std_normal_pos z)).
-    - rewrite (lintegral_half_line_le t l sq_dens (fun x _ => sq_dens_nonneg x) continuity_sq_dens
-                 _ (improper_sq_dens t l)), (normal_sq_le t l).
+    - rewrite (lintegral_half_line_le t l _ sq_dens (fun x _ => sq_dens_nonneg x)
+                 continuity_sq_dens (improper_sq_dens t l)), (normal_sq_le t l).
       symmetry. apply to_real_of_real.
       rewrite <- (normal_sq_le t l). unfold dprob. exact (to_real_nonneg _).
   Qed.

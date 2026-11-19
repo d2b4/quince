@@ -112,7 +112,7 @@ Section Setting.
     Lemma ds_step_measurable (n : nat) (mX : @IsMeasurableMap X R (F n) _ (Xs n))
       : @IsMeasurableMap X R (F n) _ (fun x => T n (Xs n x, x)).
     Proof.
-      pose proof (@measurable_pair _ _ X R X (F n) _ _ (F n) (Xs n) idmap mX
+      pose proof (@measurable_pair X R X (F n) _ _ (F n) _ _ (Xs n) idmap mX
                     (measurable_idmap (H := F n))) as p.
       exact (@measurable_compose X (R * X) R (F n) measurable_prod _ _ (T n) p (mT n)).
     Qed.
@@ -170,7 +170,7 @@ Section Setting.
       : @IsMeasurableMap X R (F n) _ (fun x => T n (Hs n x, x)).
     Proof.
       pose proof (@measurable_into_seq R _ X (F n) _ (Hs n) mH) as mh.
-      pose proof (@measurable_pair _ _ X (nat -> R) X (F n) _ measurable_seq (F n) _ idmap mh
+      pose proof (@measurable_pair X (nat -> R) X (F n) _ measurable_seq (F n) _ _ _ idmap mh
                     (measurable_idmap (H := F n))) as p.
       exact (@measurable_compose X _ R (F n) measurable_prod _ _ (T n) p (mT n)).
     Qed.

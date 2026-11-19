@@ -55,11 +55,6 @@ From Quince.MDP Require Import Pmf Mdp BellmanResidual StochasticPolicy
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The gap to a deterministic policy *)
 
 Section Domination.
@@ -84,7 +79,7 @@ Section Domination.
   Local Notation listed x
     := (list_sum (list_map (fun a => p x a * (if dec_paths (σ x) a then 1 else 0)) (acts x))).
 
-  Lemma value_gap (s : X)
+  Lemma value_gap `{lem : ExcludedMiddle} `{ua : Univalence} (s : X)
     : Vσ s - Vθ s = disc_expect t γ hγ0 hγ1 σ s (fun x => Q x (σ x) - Vθ x).
   Proof.
     refine (bellman_residual t reward γ hγ0 hγ1 σ s _ @ _).
@@ -93,9 +88,8 @@ Section Domination.
 
   (** * 2. Gradient domination *)
 
-  Context (hσ : forall s, InList (σ s) (acts s)) (hμ : forall x, 0 < μ x) (hμ1 : fsum μ = 1).
-
-  Lemma advantage_le_score_grad (x : X)
+  Lemma advantage_le_score_grad `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hσ : forall s, InList (σ s) (acts s)) (hμ : forall x, 0 < μ x) (x : X)
     : Rabs (Q x (σ x) - Vθ x) ≤ Rabs (g x) * / (μ x * p x (σ x)).
   Proof.
     assert (hp : 0 < p x (σ x)).
@@ -137,7 +131,8 @@ Section Domination.
     rewrite (Rinv_l _ (Rlt_neq _ hmp)). cring_paths.
   Qed.
 
-  Theorem softmax_gradient_domination
+  Theorem softmax_gradient_domination `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hσ : forall s, InList (σ s) (acts s)) (hμ : forall x, 0 < μ x) (hμ1 : fsum μ = 1)
     : fsum (fun s => μ s * (Vσ s - Vθ s))
       ≤ / (1 - γ) * fsum (fun x => Rabs (g x) * / (μ x * p x (σ x))).
   Proof.
@@ -152,17 +147,19 @@ Section Domination.
     refine (Rle_trans _ _ _ (fsum_le _ _ step) _).
     rewrite <- fsum_mult_r, hμ1.
     assert (hB : B ≤ fsum (fun x => Rabs (g x) / (μ x * p x (σ x))))
-      by exact (fsum_le _ _ advantage_le_score_grad).
+      by exact (fsum_le _ _ (advantage_le_score_grad hσ hμ)).
     refine (transport (fun z => z ≤ _) _ (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ hi) hB)).
     cring_paths.
   Qed.
 
-  Corollary softmax_gradient_domination_uniform (m c : R) (hm : 0 < m) (hc : 0 < c)
+  Corollary softmax_gradient_domination_uniform `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hσ : forall s, InList (σ s) (acts s)) (hμ : forall x, 0 < μ x) (hμ1 : fsum μ = 1)
+      (m c : R) (hm : 0 < m) (hc : 0 < c)
     (hμm : forall x, m ≤ μ x) (hpc : forall x, c ≤ p x (σ x))
     : fsum (fun s => μ s * (Vσ s - Vθ s))
       ≤ / (1 - γ) * / (m * c) * fsum (fun x => Rabs (g x)).
   Proof.
-    refine (Rle_trans _ _ _ softmax_gradient_domination _).
+    refine (Rle_trans _ _ _ (softmax_gradient_domination hσ hμ hμ1) _).
     assert (hg : 0 < 1 - γ) by linarith.
     pose proof (Rinv_pos _ hg) as hi.
     assert (hmc : 0 < m * c) by exact (Rmult_lt_0_compat _ _ hm hc).
@@ -178,5 +175,3 @@ Section Domination.
   Qed.
 
 End Domination.
-
-End Classical.

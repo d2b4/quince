@@ -36,11 +36,6 @@ From Quince.Measure Require Import SigmaAlgebra SigmaGenerated ProductSigma.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The σ-algebra a sequence generates *)
 
 (** The members of a sequence of subsets, as a family. *)
@@ -113,13 +108,14 @@ Section SlicesLeft.
     : slices_generated_l E = merely {A : nat -> Y -> HProp & slices_seq_l E A}
     := idpath.
 
-  Lemma slices_generated_l_bot : slices_generated_l ⊥.
+  Lemma slices_generated_l_bot `{ua : Univalence} : slices_generated_l ⊥.
   Proof.
     refine (tr (fun _ => ⊥; (fun _ => measurable_bot, fun x => _))).
     exact (@measurable_bot _ _ (issigmaalgebra_seq _)).
   Qed.
 
-  Lemma slices_generated_l_complement (U V : X * Y -> HProp) (mU : slices_generated_l U)
+  Lemma slices_generated_l_complement `{ua : Univalence}
+      (U V : X * Y -> HProp) (mU : slices_generated_l U)
     (c : forall p, V p <-> ~ U p)
     : slices_generated_l V.
   Proof.
@@ -129,7 +125,8 @@ Section SlicesLeft.
   Qed.
 
 
-  Lemma slices_generated_l_rect (A : X -> HProp) (B : Y -> HProp) (mB : is_measurable B)
+  Lemma slices_generated_l_rect `{lem : ExcludedMiddle} `{ua : Univalence}
+      (A : X -> HProp) (B : Y -> HProp) (mB : is_measurable B)
     : slices_generated_l (rect A B).
   Proof.
     refine (tr (fun _ => B; (fun _ => mB, fun x => _))).
@@ -139,7 +136,7 @@ Section SlicesLeft.
 
   Context `{HasTrChoice 0 nat}.
 
-  Lemma slices_generated_l_sup (U : nat -> X * Y -> HProp)
+  Lemma slices_generated_l_sup `{ua : Univalence} (U : nat -> X * Y -> HProp)
     (mU : forall n, slices_generated_l (U n))
     : slices_generated_l (sup U).
   Proof.
@@ -150,7 +147,7 @@ Section SlicesLeft.
     intros n. exact (measurable_seq_gen_merge (fun k => (C k).1) n _ (snd (C n).2 x)).
   Qed.
 
-  Lemma issigmaalgebra_slices_l : @IsSigmaAlgebra (X * Y) slices_generated_l.
+  Lemma issigmaalgebra_slices_l `{ua : Univalence} : @IsSigmaAlgebra (X * Y) slices_generated_l.
   Proof.
     snapply Build_IsSigmaAlgebra.
     - intros E. exact _.
@@ -160,7 +157,8 @@ Section SlicesLeft.
   Qed.
 
   (** Tao's Exercise 1.7.18 (v), for the slices [E_x]. *)
-  Theorem slices_countably_generated_l (E : X * Y -> HProp) (mE : measurable_prod E)
+  Theorem slices_countably_generated_l `{lem : ExcludedMiddle} `{ua : Univalence}
+      (E : X * Y -> HProp) (mE : measurable_prod E)
     : merely {A : nat -> Y -> HProp
               & prod (forall n, is_measurable (A n)) (forall x, measurable_seq_gen A (section_l E x))}.
   Proof.
@@ -194,13 +192,14 @@ Section SlicesRight.
     : slices_generated_r E = merely {A : nat -> X -> HProp & slices_seq_r E A}
     := idpath.
 
-  Lemma slices_generated_r_bot : slices_generated_r ⊥.
+  Lemma slices_generated_r_bot `{ua : Univalence} : slices_generated_r ⊥.
   Proof.
     refine (tr (fun _ => ⊥; (fun _ => measurable_bot, fun y => _))).
     exact (@measurable_bot _ _ (issigmaalgebra_seq _)).
   Qed.
 
-  Lemma slices_generated_r_complement (U V : X * Y -> HProp) (mU : slices_generated_r U)
+  Lemma slices_generated_r_complement `{ua : Univalence}
+      (U V : X * Y -> HProp) (mU : slices_generated_r U)
     (c : forall p, V p <-> ~ U p)
     : slices_generated_r V.
   Proof.
@@ -210,7 +209,8 @@ Section SlicesRight.
   Qed.
 
 
-  Lemma slices_generated_r_rect (A : X -> HProp) (B : Y -> HProp) (mA : is_measurable A)
+  Lemma slices_generated_r_rect `{lem : ExcludedMiddle} `{ua : Univalence}
+      (A : X -> HProp) (B : Y -> HProp) (mA : is_measurable A)
     : slices_generated_r (rect A B).
   Proof.
     refine (tr (fun _ => A; (fun _ => mA, fun y => _))).
@@ -220,7 +220,7 @@ Section SlicesRight.
 
   Context `{HasTrChoice 0 nat}.
 
-  Lemma slices_generated_r_sup (U : nat -> X * Y -> HProp)
+  Lemma slices_generated_r_sup `{ua : Univalence} (U : nat -> X * Y -> HProp)
     (mU : forall n, slices_generated_r (U n))
     : slices_generated_r (sup U).
   Proof.
@@ -231,7 +231,7 @@ Section SlicesRight.
     intros n. exact (measurable_seq_gen_merge (fun k => (C k).1) n _ (snd (C n).2 y)).
   Qed.
 
-  Lemma issigmaalgebra_slices_r : @IsSigmaAlgebra (X * Y) slices_generated_r.
+  Lemma issigmaalgebra_slices_r `{ua : Univalence} : @IsSigmaAlgebra (X * Y) slices_generated_r.
   Proof.
     snapply Build_IsSigmaAlgebra.
     - intros E. exact _.
@@ -241,7 +241,8 @@ Section SlicesRight.
   Qed.
 
   (** Tao's Exercise 1.7.18 (v), for the slices [E^y]. *)
-  Theorem slices_countably_generated_r (E : X * Y -> HProp) (mE : measurable_prod E)
+  Theorem slices_countably_generated_r `{lem : ExcludedMiddle} `{ua : Univalence}
+      (E : X * Y -> HProp) (mE : measurable_prod E)
     : merely {A : nat -> X -> HProp
               & prod (forall n, is_measurable (A n)) (forall y, measurable_seq_gen A (section_r E y))}.
   Proof.
@@ -250,5 +251,3 @@ Section SlicesRight.
   Qed.
 
 End SlicesRight.
-
-End Classical.

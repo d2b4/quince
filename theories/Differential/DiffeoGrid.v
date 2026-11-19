@@ -50,45 +50,48 @@ From Quince.Differential Require Import C1Diffeo DiffeoMeasurable DiffeoCube.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 2. Grid cells *)
 
 Section Grid.
 
 
-  Definition grid_mesh (m : nat) : R := / INR (S m).
+  Definition grid_mesh `{lem : ExcludedMiddle} `{ua : Univalence} (m : nat) : R := / INR (S m).
 
-  Definition grid_lo {n : nat} (m : nat) (k : Fin n -> nat) : fvec (R := R) n
+  Definition grid_lo `{lem : ExcludedMiddle} `{ua : Univalence}
+      {n : nat} (m : nat) (k : Fin n -> nat) : fvec (R := R) n
     := fun i => INR (k i) * grid_mesh m - INR m.
 
-  Definition grid_hi {n : nat} (m : nat) (k : Fin n -> nat) : fvec (R := R) n
+  Definition grid_hi `{lem : ExcludedMiddle} `{ua : Univalence}
+      {n : nat} (m : nat) (k : Fin n -> nat) : fvec (R := R) n
     := fun i => grid_lo m k i + grid_mesh m.
 
-  Definition grid_cell {n : nat} (m : nat) (k : Fin n -> nat) : fvec (R := R) n -> HProp
+  Definition grid_cell `{lem : ExcludedMiddle} `{ua : Univalence}
+      {n : nat} (m : nat) (k : Fin n -> nat) : fvec (R := R) n -> HProp
     := vec_ico_box (grid_lo m k) (grid_hi m k).
 
-  Definition grid_centre {n : nat} (m : nat) (k : Fin n -> nat) : fvec (R := R) n
+  Definition grid_centre `{lem : ExcludedMiddle} `{ua : Univalence}
+      {n : nat} (m : nat) (k : Fin n -> nat) : fvec (R := R) n
     := fun i => grid_lo m k i + grid_mesh m / 2.
 
-  Definition grid_cube {n : nat} (m : nat) (k : Fin n -> nat) : fvec (R := R) n -> HProp
+  Definition grid_cube `{lem : ExcludedMiddle} `{ua : Univalence}
+      {n : nat} (m : nat) (k : Fin n -> nat) : fvec (R := R) n -> HProp
     := centred_cube (grid_centre m k) (grid_mesh m / 2).
 
-  Definition cell_index {n : nat} (m : nat) (y : fvec (R := R) n) : Fin n -> nat
+  Definition cell_index `{lem : ExcludedMiddle} `{ua : Univalence}
+      {n : nat} (m : nat) (y : fvec (R := R) n) : Fin n -> nat
     := fun i => floor_nat ((y i + INR m) * INR (S m)).
 
-  Lemma grid_mesh_pos (m : nat) : 0 < grid_mesh m.
+  Lemma grid_mesh_pos `{lem : ExcludedMiddle} `{ua : Univalence} (m : nat) : 0 < grid_mesh m.
   Proof. exact (Rinv_pos _ (INR_S_pos m)). Qed.
 
-  Lemma grid_mesh_mult (m : nat) : INR (S m) * grid_mesh m = 1.
+  Lemma grid_mesh_mult `{lem : ExcludedMiddle} `{ua : Univalence}
+      (m : nat) : INR (S m) * grid_mesh m = 1.
   Proof. exact (Rinv_INR_S_mult m). Qed.
 
   (** A point with every coordinate at least [-m] lies in the cell of
       its index. *)
-  Lemma grid_cell_index {n : nat} (m : nat) (y : fvec (R := R) n) (hy : forall i, - INR m ≤ y i)
+  Lemma grid_cell_index `{lem : ExcludedMiddle} `{ua : Univalence}
+      {n : nat} (m : nat) (y : fvec (R := R) n) (hy : forall i, - INR m ≤ y i)
     : grid_cell m (cell_index m y) y.
   Proof.
     intros i. pose (t := (y i + INR m) * INR (S m)). pose (w := grid_mesh m).
@@ -107,7 +110,8 @@ Section Grid.
   Qed.
 
   (** A point lies in at most one cell of a level. *)
-  Lemma grid_cell_unique {n : nat} (m : nat) (k : Fin n -> nat) (y : fvec (R := R) n)
+  Lemma grid_cell_unique `{lem : ExcludedMiddle} `{ua : Univalence}
+      {n : nat} (m : nat) (k : Fin n -> nat) (y : fvec (R := R) n)
     (hk : grid_cell m k y) (i : Fin n)
     : cell_index m y i = k i.
   Proof.
@@ -129,14 +133,16 @@ Section Grid.
       pose proof (floor_nat_lt t). change (floor_nat t) with (cell_index m y i) in *. linarith.
   Qed.
 
-  Lemma grid_centre_cube {n : nat} (m : nat) (k : Fin n -> nat)
+  Lemma grid_centre_cube `{lem : ExcludedMiddle} `{ua : Univalence}
+      {n : nat} (m : nat) (k : Fin n -> nat)
     : grid_cube m k (grid_centre m k).
   Proof.
     apply (snd (centred_cube_iff _ _ _)). intros i.
     rewrite Rplus_opp_r, Rabs_R0. exact (Rlt_le_incl _ _ (Rhalf_pos _ (grid_mesh_pos m))).
   Qed.
 
-  Lemma grid_cell_cube {n : nat} (m : nat) (k : Fin n -> nat)
+  Lemma grid_cell_cube `{lem : ExcludedMiddle} `{ua : Univalence}
+      {n : nat} (m : nat) (k : Fin n -> nat)
     : subset (grid_cell m k) (grid_cube m k).
   Proof.
     intros y hy i. destruct (hy i) as [l u]. pose proof (Rhalf_sum (grid_mesh m)).
@@ -144,7 +150,8 @@ Section Grid.
   Qed.
 
   (** A cell and its cube have the same measure. *)
-  Lemma lebesgue_grid_cell `{HasTrChoice 0 nat} {n : nat} (m : nat)
+  Lemma lebesgue_grid_cell `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{HasTrChoice 0 nat} {n : nat} (m : nat)
     (k : Fin n -> nat)
     : lebesgue_vec n (grid_cell m k) = lebesgue_vec n (grid_cube m k).
   Proof.
@@ -158,7 +165,8 @@ Section Grid.
   Qed.
 
   (** The cube of a cell lies within one mesh of each point of the cell. *)
-  Lemma grid_cube_near {n : nat} (m : nat) (k : Fin n -> nat) (x z : fvec (R := R) n)
+  Lemma grid_cube_near `{lem : ExcludedMiddle} `{ua : Univalence}
+      {n : nat} (m : nat) (k : Fin n -> nat) (x z : fvec (R := R) n)
     (hx : grid_cell m k x) (hz : grid_cube m k z) (i : Fin n)
     : Rabs (z i - x i) ≤ grid_mesh m.
   Proof.
@@ -168,27 +176,23 @@ Section Grid.
 
 End Grid.
 
-End Classical.
-
 #[export] Hint Resolve grid_mesh_pos : positivity.
 
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
-Example positivity_grid_mesh (m : nat) : 0 < grid_mesh m * grid_mesh (S m).
+Example positivity_grid_mesh `{lem : ExcludedMiddle} `{ua : Univalence}
+    (m : nat) : 0 < grid_mesh m * grid_mesh (S m).
 Proof. positivity. Qed.
 
 Section Diffeo.
-
-  Context {n : nat} (U V : fvec (R := R) n -> HProp)
-    (g h : fvec (R := R) n -> fvec n) (Dg Dh : fvec (R := R) n -> matrix (R := R) n n)
-    `{!IsC1DiffeoOn U V g h Dg Dh}.
 
   (** * 1. The inverse Jacobian *)
 
   (** [Dh (g x)] inverts [Dg x]: the chain rule on [h ∘ g] at [x] and on
       [g ∘ h] at [g x], each the identity near the point. *)
-  Lemma jacobian_inverse (x : fvec n) (u : U x) : matrix_inverse (Dg x) (Dh (g x)).
+  Lemma jacobian_inverse `{lem : ExcludedMiddle} `{ua : Univalence}
+      {n : nat} (U V : fvec (R := R) n -> HProp) (g h : fvec (R := R) n -> fvec n)
+      (Dg Dh : fvec (R := R) n -> matrix (R := R) n n)
+      `{IsC1DiffeoOn0 : !IsC1DiffeoOn U V g h Dg Dh}
+      (x : fvec n) (u : U x) : matrix_inverse (Dg x) (Dh (g x)).
   Proof.
     pose proof (diffeo_maps_to x u) as v.
     pose proof (deriv_compose g h x _ _ (diffeo_deriv_g x u) (diffeo_deriv_h (g x) v)) as hc.
@@ -213,7 +217,9 @@ Section Diffeo.
   (** * 3. The bound on a good cell *)
 
   (** The cell of index [k] at level [m] is good for [W], [η] and [ε]. *)
-  Definition grid_good (W : fvec (R := R) n -> HProp) (eta eps : R) (m : nat) (k : Fin n -> nat)
+  Definition grid_good `{lem : ExcludedMiddle} `{ua : Univalence}
+      {n : nat} (g : fvec (R := R) n -> fvec n) (Dg Dh : fvec (R := R) n -> matrix (R := R) n n)
+      (W : fvec (R := R) n -> HProp) (eta eps : R) (m : nat) (k : Fin n -> nat)
     : Type
     := ((subset (grid_cube m k) W
          * (forall y, grid_cube m k y -> forall i j,
@@ -223,8 +229,10 @@ Section Diffeo.
              -> Rabs (det (Dg (grid_centre m k))) ≤ (1 + eps) * Rabs (det (Dg y))))%type.
 
   (** On a good cell, [|det Dg c| / (1 + ε)] is at most [|det Dg y|]. *)
-  Lemma grid_good_det (W : fvec (R := R) n -> HProp) (eta eps : R) (pe : 0 ≤ eps) (m : nat)
-    (k : Fin n -> nat) (gd : grid_good W eta eps m k) (y : fvec (R := R) n)
+  Lemma grid_good_det `{lem : ExcludedMiddle} `{ua : Univalence}
+      {n : nat} (g : fvec (R := R) n -> fvec n) (Dg Dh : fvec (R := R) n -> matrix (R := R) n n)
+      (W : fvec (R := R) n -> HProp) (eta eps : R) (pe : 0 ≤ eps) (m : nat)
+    (k : Fin n -> nat) (gd : grid_good g Dg Dh W eta eps m k) (y : fvec (R := R) n)
     (hy : grid_cell m k y)
     : Rabs (det (Dg (grid_centre m k))) / (1 + eps) ≤ Rabs (det (Dg y)).
   Proof.
@@ -238,9 +246,13 @@ Section Diffeo.
 
   (** Lebl's estimate on a good cell [P]:
       [λ(g(P)) ≤ (1 + η n)ⁿ (1 + ε) · (|det Dg c| / (1 + ε)) λ(P)]. *)
-  Theorem grid_cell_image_le `{HasTrChoice 0 nat} (W : fvec (R := R) n -> HProp)
+  Theorem grid_cell_image_le `{lem : ExcludedMiddle} `{ua : Univalence}
+      {n : nat} (U V : fvec (R := R) n -> HProp) (g h : fvec (R := R) n -> fvec n)
+      (Dg Dh : fvec (R := R) n -> matrix (R := R) n n)
+      `{IsC1DiffeoOn0 : !IsC1DiffeoOn U V g h Dg Dh}
+      `{HasTrChoice 0 nat} (W : fvec (R := R) n -> HProp)
     (hW : subset W U) (eta eps : R) (he : 0 ≤ eta) (pe : 0 ≤ eps) (m : nat) (k : Fin n -> nat)
-    (gd : grid_good W eta eps m k)
+    (gd : grid_good g Dg Dh W eta eps m k)
     : lebesgue_vec n (V ⊓ preimage h (grid_cell m k))
       ≤ of_real (pow (1 + eta * of_nat n) n * (1 + eps))
         * (of_real (Rabs (det (Dg (grid_centre m k))) / (1 + eps))
@@ -249,7 +261,7 @@ Section Diffeo.
     pose (c := grid_centre m k). pose (r := grid_mesh m / 2).
     pose proof (Rhalf_pos _ (grid_mesh_pos m)) as pr.
     assert (hQ : subset (grid_cube m k) U) by (intros y q; exact (hW _ (fst (fst gd) y q))).
-    pose proof (jacobian_inverse c (hQ c (grid_centre_cube m k))) as inv.
+    pose proof (jacobian_inverse U V g h Dg Dh c (hQ c (grid_centre_cube m k))) as inv.
     pose proof (cube_image_le U V g h Dg Dh c r (Rlt_le_incl _ _ pr) hQ (Dh (g c)) inv eta he
                   (snd (fst gd))) as cb.
     refine (transitivity (emeasure_mono (lebesgue_vec n) _ _
@@ -274,10 +286,8 @@ End Diffeo.
 
 (** * 4. Examples *)
 
-Example grid_cell_zero {n : nat} (y : fvec (R := R) n)
+Example grid_cell_zero `{lem : ExcludedMiddle} `{ua : Univalence} {n : nat} (y : fvec (R := R) n)
   : grid_cell 0 (fun _ => 0%nat) y
     = Build_HProp (forall i, (INR 0 * grid_mesh 0 - INR 0 ≤ y i)
                              * (y i < INR 0 * grid_mesh 0 - INR 0 + grid_mesh 0)).
 Proof. unfold grid_cell, vec_ico_box. apply ap, path_ishprop. Qed.
-
-End Classical.

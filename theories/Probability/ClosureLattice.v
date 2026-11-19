@@ -36,14 +36,9 @@ From Quince.Probability Require Import Weierstrass.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The absolute value by polynomials *)
 
-Lemma abs_polyfun_approx `{Funext} (M e : R) (p : 0 < e)
+Lemma abs_polyfun_approx `{lem : ExcludedMiddle} `{ua : Univalence} `{Funext} (M e : R) (p : 0 < e)
   : merely {q : R -> R & (IsPolyFun q * forall t, Rabs t ≤ M -> Rabs (q t - Rabs t) < e)%type}.
 Proof.
   assert (cabs : forall t, continuity_pt Rabs t).
@@ -58,7 +53,8 @@ Qed.
 
 (** * 2. Maxima and minima through absolute values *)
 
-Lemma Rmax_abs (a b : R) : Rmax a b = 1 / 2 * (a + b + Rabs (a - b)).
+Lemma Rmax_abs `{lem : ExcludedMiddle} `{ua : Univalence}
+    (a b : R) : Rmax a b = 1 / 2 * (a + b + Rabs (a - b)).
 Proof.
   destruct (Rle_lt_dec a b) as [l | l].
   - rewrite (Rmax_right _ _ l), (Rabs_left1 (a - b) ltac:(linarith)). cfield_paths.
@@ -67,7 +63,8 @@ Proof.
     cfield_paths. exact (Rlt_neq _ Rlt_0_2).
 Qed.
 
-Lemma Rmin_abs (a b : R) : Rmin a b = 1 / 2 * (a + b - Rabs (a - b)).
+Lemma Rmin_abs `{lem : ExcludedMiddle} `{ua : Univalence}
+    (a b : R) : Rmin a b = 1 / 2 * (a + b - Rabs (a - b)).
 Proof.
   destruct (Rle_lt_dec a b) as [l | l].
   - rewrite (Rmin_left _ _ l), (Rabs_left1 (a - b) ltac:(linarith)). cfield_paths.
@@ -85,10 +82,10 @@ Section Lattice.
   #[local] Instance open_X_lattice : Open X := open_metric d.
   #[local] Existing Instance open_R.
 
-  Context (cK : IsCompact (⊤ : X -> HProp)) (A : (X -> R) -> HProp) `{!IsFunctionAlgebra A}
-    (hA : forall g, A g -> IsContinuous g).
-
-  Lemma uniform_closure_abs (f : X -> R) (hf : uniform_closure A f)
+  Lemma uniform_closure_abs `{lem : ExcludedMiddle} `{ua : Univalence}
+      (cK : IsCompact (⊤ : X -> HProp)) (A : (X -> R) -> HProp)
+      `{IsFunctionAlgebra0 : !IsFunctionAlgebra A} (hA : forall g, A g -> IsContinuous g)
+      (f : X -> R) (hf : uniform_closure A f)
     : uniform_closure A (fun x => Rabs (f x)).
   Proof.
     intros e p. assert (p2 : 0 < e / 2) by linarith.
@@ -104,7 +101,9 @@ Section Lattice.
     rewrite e1. linarith.
   Qed.
 
-  Lemma uniform_closure_minus (f g : X -> R) (hf : uniform_closure A f)
+  Lemma uniform_closure_minus `{lem : ExcludedMiddle} `{ua : Univalence}
+      (A : (X -> R) -> HProp) `{IsFunctionAlgebra0 : !IsFunctionAlgebra A}
+      (f g : X -> R) (hf : uniform_closure A f)
     (hg : uniform_closure A g) : uniform_closure A (fun x => f x - g x).
   Proof.
     refine (uniform_closure_ext A _ _ _ (uniform_closure_plus A _ _ hf
@@ -112,24 +111,28 @@ Section Lattice.
     intros x. cring_paths.
   Qed.
 
-  Lemma uniform_closure_max (f g : X -> R) (hf : uniform_closure A f)
+  Lemma uniform_closure_max `{lem : ExcludedMiddle} `{ua : Univalence}
+      (cK : IsCompact (⊤ : X -> HProp)) (A : (X -> R) -> HProp)
+      `{IsFunctionAlgebra0 : !IsFunctionAlgebra A} (hA : forall g, A g -> IsContinuous g)
+      (f g : X -> R) (hf : uniform_closure A f)
     (hg : uniform_closure A g) : uniform_closure A (fun x => Rmax (f x) (g x)).
   Proof.
     refine (uniform_closure_ext A _ _ (fun x => (Rmax_abs (f x) (g x))^) _).
     refine (uniform_closure_scal A _ _ (uniform_closure_plus A _ _ _ _)).
     - exact (uniform_closure_plus A _ _ hf hg).
-    - exact (uniform_closure_abs _ (uniform_closure_minus _ _ hf hg)).
+    - exact (uniform_closure_abs cK A hA _ (uniform_closure_minus A _ _ hf hg)).
   Qed.
 
-  Lemma uniform_closure_min (f g : X -> R) (hf : uniform_closure A f)
+  Lemma uniform_closure_min `{lem : ExcludedMiddle} `{ua : Univalence}
+      (cK : IsCompact (⊤ : X -> HProp)) (A : (X -> R) -> HProp)
+      `{IsFunctionAlgebra0 : !IsFunctionAlgebra A} (hA : forall g, A g -> IsContinuous g)
+      (f g : X -> R) (hf : uniform_closure A f)
     (hg : uniform_closure A g) : uniform_closure A (fun x => Rmin (f x) (g x)).
   Proof.
     refine (uniform_closure_ext A _ _ (fun x => (Rmin_abs (f x) (g x))^) _).
-    refine (uniform_closure_scal A _ _ (uniform_closure_minus _ _ _ _)).
+    refine (uniform_closure_scal A _ _ (uniform_closure_minus A _ _ _ _)).
     - exact (uniform_closure_plus A _ _ hf hg).
-    - exact (uniform_closure_abs _ (uniform_closure_minus _ _ hf hg)).
+    - exact (uniform_closure_abs cK A hA _ (uniform_closure_minus A _ _ hf hg)).
   Qed.
 
 End Lattice.
-
-End Classical.

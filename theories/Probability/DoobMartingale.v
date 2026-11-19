@@ -186,7 +186,7 @@ Section Doob.
     Proof.
       pose proof (issigmaalgebra_generated (select_event f (fun _ => true) k)) as sG.
       pose proof (@measurable_rind X (past_sigma k) sG _ _ A a) as mA.
-      pose proof (@measurable_pair _ _ X R (nat -> Z) (past_sigma k) sG _ _ (rind A) (first_terms f z0 k)
+      pose proof (@measurable_pair X R (nat -> Z) (past_sigma k) sG _ _ _ _ (rind A) (first_terms f z0 k)
                     mA (measurable_past f z0 k)) as mW.
       pose proof (generated_least _ (measurable_select_event f hm _ k) A a) as mAX.
       set (phi := fun q : (R * (nat -> Z)) * Z => doob_next (snd (fst q), snd q) * fst (fst q)).

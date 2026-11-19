@@ -50,58 +50,57 @@ From Quince.Probability Require Import ClosureLattice.
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Finite maxima and minima of functions *)
 
 Section ListExtrema.
 
   Context {X I : Type} (h : I -> X -> R) (b : X -> R).
 
-  Fixpoint list_fmax (l : list I) : X -> R
+  Fixpoint list_fmax `{lem : ExcludedMiddle} `{ua : Univalence} (l : list I) : X -> R
     := match l with
        | nil => b
        | i :: l => fun t => Rmax (h i t) (list_fmax l t)
        end.
 
-  Fixpoint list_fmin (l : list I) : X -> R
+  Fixpoint list_fmin `{lem : ExcludedMiddle} `{ua : Univalence} (l : list I) : X -> R
     := match l with
        | nil => b
        | i :: l => fun t => Rmin (h i t) (list_fmin l t)
        end.
 
-  Lemma list_fmax_closed (P : (X -> R) -> Type)
+  Lemma list_fmax_closed `{lem : ExcludedMiddle} `{ua : Univalence} (P : (X -> R) -> Type)
     (pm : forall f g, P f -> P g -> P (fun t => Rmax (f t) (g t))) (pb : P b)
     (ph : forall i, P (h i)) (l : list I) : P (list_fmax l).
   Proof. induction l as [| i l IH]; [exact pb | exact (pm _ _ (ph i) IH)]. Qed.
 
-  Lemma list_fmin_closed (P : (X -> R) -> Type)
+  Lemma list_fmin_closed `{lem : ExcludedMiddle} `{ua : Univalence} (P : (X -> R) -> Type)
     (pm : forall f g, P f -> P g -> P (fun t => Rmin (f t) (g t))) (pb : P b)
     (ph : forall i, P (h i)) (l : list I) : P (list_fmin l).
   Proof. induction l as [| i l IH]; [exact pb | exact (pm _ _ (ph i) IH)]. Qed.
 
-  Lemma list_fmax_ge (i : I) (l : list I) (k : InList i l) (t : X) : h i t ≤ list_fmax l t.
+  Lemma list_fmax_ge `{lem : ExcludedMiddle} `{ua : Univalence}
+      (i : I) (l : list I) (k : InList i l) (t : X) : h i t ≤ list_fmax l t.
   Proof.
     induction l as [| j l IH]; [destruct k | destruct k as [e | k]].
     - destruct e. exact (Rmax_l _ _).
     - exact (Rle_trans _ _ _ (IH k) (Rmax_r _ _)).
   Qed.
 
-  Lemma list_fmin_le (i : I) (l : list I) (k : InList i l) (t : X) : list_fmin l t ≤ h i t.
+  Lemma list_fmin_le `{lem : ExcludedMiddle} `{ua : Univalence}
+      (i : I) (l : list I) (k : InList i l) (t : X) : list_fmin l t ≤ h i t.
   Proof.
     induction l as [| j l IH]; [destruct k | destruct k as [e | k]].
     - destruct e. exact (Rmin_l _ _).
     - exact (Rle_trans _ _ _ (Rmin_r _ _) (IH k)).
   Qed.
 
-  Lemma list_fmax_le (t : X) (c : R) (pb : b t ≤ c) (ph : forall i, h i t ≤ c) (l : list I)
+  Lemma list_fmax_le `{lem : ExcludedMiddle} `{ua : Univalence}
+      (t : X) (c : R) (pb : b t ≤ c) (ph : forall i, h i t ≤ c) (l : list I)
     : list_fmax l t ≤ c.
   Proof. induction l as [| i l IH]; [exact pb | exact (Rmax_lub _ _ _ (ph i) IH)]. Qed.
 
-  Lemma list_fmin_gt (t : X) (c : R) (pb : c < b t) (ph : forall i, c < h i t) (l : list I)
+  Lemma list_fmin_gt `{lem : ExcludedMiddle} `{ua : Univalence}
+      (t : X) (c : R) (pb : c < b t) (ph : forall i, c < h i t) (l : list I)
     : c < list_fmin l t.
   Proof. induction l as [| i l IH]; [exact pb | exact (Rmin_glb_lt _ _ _ (ph i) IH)]. Qed.
 
@@ -114,16 +113,16 @@ Section StoneWeierstrass.
   #[local] Instance open_X' : Open X := open_metric d.
   #[local] Existing Instance open_R.
 
-  Context (cK : IsCompact (⊤ : X -> HProp)) (A : (X -> R) -> HProp) `{!IsFunctionAlgebra A}
-    (hA : forall g, A g -> IsContinuous g) (sep : separates_points A).
-
   (** * 2. The lower envelope at a point
 
       The members of [A] agreeing with [f] at [x], each with the open
       set where it exceeds [f - e], cover [X]; the maximum over a finite
       subcover, with the constant [f x] as the base, is the envelope. *)
 
-  Lemma lower_envelope (f : X -> R) (cf : IsContinuous f) (e : R) (p : 0 < e) (x : X)
+  Lemma lower_envelope `{lem : ExcludedMiddle} `{ua : Univalence}
+      (cK : IsCompact (⊤ : X -> HProp)) (A : (X -> R) -> HProp)
+      `{IsFunctionAlgebra0 : !IsFunctionAlgebra A} (hA : forall g, A g -> IsContinuous g)
+      (sep : separates_points A) (f : X -> R) (cf : IsContinuous f) (e : R) (p : 0 < e) (x : X)
     : merely {g : X -> R & (uniform_closure A g * IsContinuous g * (g x ≤ f x)
                             * forall t, f t - e < g t)%type}.
   Proof.
@@ -157,7 +156,10 @@ Section StoneWeierstrass.
       cover [X]; the minimum over a finite subcover, with a constant
       above [f + e] as the base, is within [e] of [f]. *)
 
-  Theorem stone_weierstrass (f : X -> R) (cf : IsContinuous f) : uniform_closure A f.
+  Theorem stone_weierstrass `{lem : ExcludedMiddle} `{ua : Univalence}
+      (cK : IsCompact (⊤ : X -> HProp)) (A : (X -> R) -> HProp)
+      `{IsFunctionAlgebra0 : !IsFunctionAlgebra A} (hA : forall g, A g -> IsContinuous g)
+      (sep : separates_points A) (f : X -> R) (cf : IsContinuous f) : uniform_closure A f.
   Proof.
     refine (uniform_closure_closed A f _). intros e p.
     pose proof (continuous_bounded d f cf cK) as b. strip_truncations. destruct b as [M b].
@@ -168,7 +170,7 @@ Section StoneWeierstrass.
     { intros j. exact (open_lt d j.1 (fun t => f t + e) (snd (fst j.2))
                          (continuous_real_plus d f _ cf (continuous_real_const d e))). }
     assert (cov : covers V ⊤).
-    { intros x _. pose proof (lower_envelope f cf e p x) as k. strip_truncations.
+    { intros x _. pose proof (lower_envelope cK A hA sep f cf e p x) as k. strip_truncations.
       destruct k as [g [[[hg cg] gx] gl]]. refine (tr ((g; (hg, cg, gl)); _)). cbn.
       linarith. }
     pose proof (cK J V oV cov) as c. strip_truncations. destruct c as [l c].
@@ -189,10 +191,10 @@ End StoneWeierstrass.
 
 (** * 4. Examples *)
 
-Example list_fmax_cons {X I : Type} (h : I -> X -> R) (b : X -> R) (i : I) (t : X)
+Example list_fmax_cons `{lem : ExcludedMiddle} `{ua : Univalence}
+    {X I : Type} (h : I -> X -> R) (b : X -> R) (i : I) (t : X)
   : list_fmax h b [i] t = Rmax (h i t) (b t) := idpath.
 
-Example list_fmin_cons {X I : Type} (h : I -> X -> R) (b : X -> R) (i : I) (t : X)
+Example list_fmin_cons `{lem : ExcludedMiddle} `{ua : Univalence}
+    {X I : Type} (h : I -> X -> R) (b : X -> R) (i : I) (t : X)
   : list_fmin h b [i] t = Rmin (h i t) (b t) := idpath.
-
-End Classical.

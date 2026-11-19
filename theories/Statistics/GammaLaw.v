@@ -62,8 +62,8 @@ Section GammaLaw.
   Lemma lintegral_euler `{lem : ExcludedMiddle} `{ua : Univalence} (s : R) (hs : 0 < s)
     : lintegral lebesgue (fun t => of_real (euler_pos s t)) = of_real (gamma s hs).
   Proof.
-    exact (lintegral_improper_pos (euler_integrand s) (fun t _ => euler_integrand_nonneg s t)
-             (continuity_euler_integrand s) _ _ (euler_head s hs).2 (euler_tail s).2).
+    exact (lintegral_improper_pos _ _
+             (euler_integrand s) (fun t _ => euler_integrand_nonneg s t) (continuity_euler_integrand s) (euler_head s hs).2 (euler_tail s).2).
   Qed.
 
   #[local] Instance integrable_euler_pos `{lem : ExcludedMiddle} `{ua : Univalence}

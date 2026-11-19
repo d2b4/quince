@@ -48,26 +48,22 @@ From Quince.Differential Require Import C1Diffeo DiffeoMeasurable DetMeasurable 
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 
 Section MeasurableEq.
 
-  Context `{HasTrChoice 0 nat} {n : nat}
-    (U V : fvec (R := R) n -> HProp) (g h : fvec (R := R) n -> fvec n)
-    (Dg Dh : fvec (R := R) n -> matrix (R := R) n n) `{!IsC1DiffeoOn U V g h Dg Dh}.
-
   (** * 1. The two measures *)
 
   (** [E ↦ λ(g(E))], with [g(E)] written [V ⊓ preimage h E]. *)
-  Definition image_measure (E : fvec (R := R) n -> HProp) : ennreal
+  Definition image_measure `{lem : ExcludedMiddle} `{ua : Univalence}
+      {n : nat} (V : fvec (R := R) n -> HProp) (h : fvec (R := R) n -> fvec n)
+      (E : fvec (R := R) n -> HProp) : ennreal
     := lebesgue_vec n (V ⊓ preimage h E).
 
-  Global Instance ismeasure_image_measure : IsMeasure image_measure.
+  Global Instance ismeasure_image_measure `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{HasTrChoice0 : HasTrChoice 0 nat} {n : nat} (U V : fvec (R := R) n -> HProp)
+      (g h : fvec (R := R) n -> fvec n) (Dg Dh : fvec (R := R) n -> matrix (R := R) n n)
+      `{IsC1DiffeoOn0 : !IsC1DiffeoOn U V g h Dg Dh} : IsMeasure (image_measure V h).
   Proof.
     snapply Build_IsMeasure.
     - unfold image_measure.
@@ -88,30 +84,47 @@ Section MeasurableEq.
   Qed.
 
   (** The density [1_U |det Dg|]. *)
-  Definition det_density (x : fvec (R := R) n) : R := rind U x * Rabs (det (Dg x)).
+  Definition det_density `{lem : ExcludedMiddle} `{ua : Univalence}
+      {n : nat} (U : fvec (R := R) n -> HProp) (Dg : fvec (R := R) n -> matrix (R := R) n n)
+      (x : fvec (R := R) n) : R := rind U x * Rabs (det (Dg x)).
 
-  Lemma det_density_nonneg (x : fvec (R := R) n) : 0 ≤ det_density x.
+  Lemma det_density_nonneg `{lem : ExcludedMiddle} `{ua : Univalence}
+      {n : nat} (U : fvec (R := R) n -> HProp) (Dg : fvec (R := R) n -> matrix (R := R) n n)
+      (x : fvec (R := R) n) : 0 ≤ (det_density U Dg) x.
   Proof. exact (Rmult_le_pos _ _ (rind_nonneg U x) (Rabs_pos _)). Qed.
 
-  #[local] Instance measurable_det_density : IsMeasurableMap det_density
+  #[local] Instance measurable_det_density `{lem : ExcludedMiddle} `{ua : Univalence}
+      {n : nat} (U V : fvec (R := R) n -> HProp) (g h : fvec (R := R) n -> fvec n)
+      (Dg Dh : fvec (R := R) n -> matrix (R := R) n n)
+      `{IsC1DiffeoOn0 : !IsC1DiffeoOn U V g h Dg Dh} : IsMeasurableMap (det_density U Dg)
     := fun B mB => measurable_vec_change n _
                      (measurable_det_real_on U V g h Dg Dh U diffeo_open_dom (fun x u => u) B mB).
 
-  Definition det_measure : (fvec (R := R) n -> HProp) -> ennreal
-    := with_density (lebesgue_vec n) det_density.
+  Definition det_measure `{lem : ExcludedMiddle} `{ua : Univalence}
+      {n : nat} (U : fvec (R := R) n -> HProp) (Dg : fvec (R := R) n -> matrix (R := R) n n)
+      : (fvec (R := R) n -> HProp) -> ennreal
+    := with_density (lebesgue_vec n) (det_density U Dg).
 
-  Global Instance ismeasure_det_measure : IsMeasure det_measure
-    := ismeasure_with_density (lebesgue_vec n) det_density.
+  Global Instance ismeasure_det_measure `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{HasTrChoice0 : HasTrChoice 0 nat} {n : nat} (U V : fvec (R := R) n -> HProp)
+      (g h : fvec (R := R) n -> fvec n) (Dg Dh : fvec (R := R) n -> matrix (R := R) n n)
+      `{IsC1DiffeoOn0 : !IsC1DiffeoOn U V g h Dg Dh} : IsMeasure (det_measure U Dg)
+    := ismeasure_with_density (lebesgue_vec n) (det_density U Dg).
 
-  Lemma det_density_ind (E : fvec (R := R) n -> HProp) (x : fvec (R := R) n)
-    : of_real (det_density x * rind E x) = indicator (E ⊓ U) x * of_real (Rabs (det (Dg x))).
+  Lemma det_density_ind `{lem : ExcludedMiddle} `{ua : Univalence}
+      {n : nat} (U : fvec (R := R) n -> HProp) (Dg : fvec (R := R) n -> matrix (R := R) n n)
+      (E : fvec (R := R) n -> HProp) (x : fvec (R := R) n)
+    : of_real (det_density U Dg x * rind E x) = indicator (E ⊓ U) x * of_real (Rabs (det (Dg x))).
   Proof.
     rewrite <- of_real_rind, (of_real_mult_nonneg _ _ (rind_nonneg _ x)).
     apply ap. unfold det_density. rewrite <- rind_meet. cring_paths.
   Qed.
 
-  Lemma image_measure_meet_dom (E : fvec (R := R) n -> HProp)
-    : image_measure (E ⊓ U) = image_measure E.
+  Lemma image_measure_meet_dom `{lem : ExcludedMiddle} `{ua : Univalence}
+      {n : nat} (U V : fvec (R := R) n -> HProp) (g h : fvec (R := R) n -> fvec n)
+      (Dg Dh : fvec (R := R) n -> matrix (R := R) n n)
+      `{IsC1DiffeoOn0 : !IsC1DiffeoOn U V g h Dg Dh} (E : fvec (R := R) n -> HProp)
+    : image_measure V h (E ⊓ U) = (image_measure V h) E.
   Proof.
     unfold image_measure. apply ap. apply path_subset; intros y w.
     - exact (fst w, fst (snd w)).
@@ -119,30 +132,41 @@ Section MeasurableEq.
   Qed.
 
   (** The two measures agree on open sets. *)
-  Lemma image_measure_open (W : fvec (R := R) n -> HProp) (oW : IsOpenVec W)
-    : image_measure W = det_measure W.
+  Lemma image_measure_open `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{HasTrChoice0 : HasTrChoice 0 nat} {n : nat} (U V : fvec (R := R) n -> HProp)
+      (g h : fvec (R := R) n -> fvec n) (Dg Dh : fvec (R := R) n -> matrix (R := R) n n)
+      `{IsC1DiffeoOn0 : !IsC1DiffeoOn U V g h Dg Dh}
+      (W : fvec (R := R) n -> HProp) (oW : IsOpenVec W)
+    : image_measure V h W = (det_measure U Dg) W.
   Proof.
-    rewrite <- image_measure_meet_dom. unfold image_measure.
+    rewrite <- (image_measure_meet_dom U V g h Dg Dh). unfold image_measure.
     rewrite (lebesgue_vec_diffeo_open U V g h Dg Dh (W ⊓ U)
                (isopenvec_meet W U oW diffeo_open_dom) (fun x w => snd w)).
     unfold det_measure, with_density. apply ap. apply path_forall; intros x.
-    exact (det_density_ind W x)^.
+    exact (det_density_ind U Dg W x)^.
   Qed.
 
   (** * 2. An exhaustion of finite measure *)
 
-  Definition exhaust (k : nat) : fvec (R := R) n -> HProp
+  Definition exhaust `{lem : ExcludedMiddle} `{ua : Univalence}
+      {n : nat} (U : fvec (R := R) n -> HProp) (Dg : fvec (R := R) n -> matrix (R := R) n n)
+      (k : nat) : fvec (R := R) n -> HProp
     := (U ⊓ level_lt (fun x => Rabs (det (Dg x))) (INR k))
        ⊓ ball sup_dist (fun _ : Fin n => 0) (INR k).
 
-  Lemma isopenvec_exhaust (k : nat) : IsOpenVec (exhaust k).
+  Lemma isopenvec_exhaust `{lem : ExcludedMiddle} `{ua : Univalence}
+      {n : nat} (U V : fvec (R := R) n -> HProp) (g h : fvec (R := R) n -> fvec n)
+      (Dg Dh : fvec (R := R) n -> matrix (R := R) n n)
+      `{IsC1DiffeoOn0 : !IsC1DiffeoOn U V g h Dg Dh} (k : nat) : IsOpenVec (exhaust U Dg k).
   Proof.
     apply isopenvec_meet.
     - exact (isopenvec_det_lt U V g h Dg Dh U diffeo_open_dom (fun x u => u) (INR k)).
     - apply (snd (isopenvec_iff_open _)). exact (open_sup_ball n _ (INR k)).
   Qed.
 
-  Lemma exhaust_mono (k : nat) : subset (exhaust k) (exhaust k.+1).
+  Lemma exhaust_mono `{lem : ExcludedMiddle} `{ua : Univalence}
+      {n : nat} (U : fvec (R := R) n -> HProp) (Dg : fvec (R := R) n -> matrix (R := R) n n)
+      (k : nat) : subset (exhaust U Dg k) (exhaust U Dg k.+1).
   Proof.
     pose proof (INR_lt k k.+1 (Nat.Core.leq_refl _)) as l.
     intros x [[u l1] l2]. change (Rabs (det (Dg x)) < INR k) in l1.
@@ -152,7 +176,9 @@ Section MeasurableEq.
     - change (sup_dist (fun _ : Fin n => 0) x < INR k.+1). linarith.
   Qed.
 
-  Lemma exhaust_cover (x : fvec (R := R) n) (u : U x) : merely {k : nat & exhaust k x}.
+  Lemma exhaust_cover `{lem : ExcludedMiddle} `{ua : Univalence}
+      {n : nat} (U : fvec (R := R) n -> HProp) (Dg : fvec (R := R) n -> matrix (R := R) n n)
+      (x : fvec (R := R) n) (u : U x) : merely {k : nat & (exhaust U Dg) k x}.
   Proof.
     refine (Trunc_functor (-1) _ (archimedes (Rmax (Rabs (det (Dg x)))
                                                 (sup_dist (fun _ : Fin n => 0) x)))).
@@ -161,7 +187,9 @@ Section MeasurableEq.
     - exact (Rle_lt_trans _ _ _ (Rmax_r _ _) l).
   Qed.
 
-  Lemma exhaust_box (k : nat) (x : fvec (R := R) n) (w : exhaust k x)
+  Lemma exhaust_box `{lem : ExcludedMiddle} `{ua : Univalence}
+      {n : nat} (U : fvec (R := R) n -> HProp) (Dg : fvec (R := R) n -> matrix (R := R) n n)
+      (k : nat) (x : fvec (R := R) n) (w : exhaust U Dg k x)
     : vec_box (fun _ => - INR k) (fun _ => INR k) x.
   Proof.
     intros i. pose proof (coord_le_sup_dist (fun _ : Fin n => 0) x i) as c.
@@ -172,11 +200,15 @@ Section MeasurableEq.
     rewrite Rabs_Ropp in a2. split; linarith.
   Qed.
 
-  Lemma exhaust_finite (k : nat) : image_measure (exhaust k) <> infty.
+  Lemma exhaust_finite `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{HasTrChoice0 : HasTrChoice 0 nat} {n : nat} (U V : fvec (R := R) n -> HProp)
+      (g h : fvec (R := R) n -> fvec n) (Dg Dh : fvec (R := R) n -> matrix (R := R) n n)
+      `{IsC1DiffeoOn0 : !IsC1DiffeoOn U V g h Dg Dh}
+      (k : nat) : image_measure V h (exhaust U Dg k) <> infty.
   Proof.
-    rewrite (image_measure_open _ (isopenvec_exhaust k)).
+    rewrite (image_measure_open U V g h Dg Dh _ (isopenvec_exhaust U V g h Dg Dh k)).
     pose proof (INR_nonneg k) as pk.
-    assert (b : det_measure (exhaust k)
+    assert (b : det_measure U Dg (exhaust U Dg k)
                 ≤ of_real (INR k) * lebesgue_vec n (vec_box (fun _ => - INR k) (fun _ => INR k))).
     { unfold det_measure, with_density.
       rewrite <- (lintegral_indicator_one (lebesgue_vec n) _ (measurable_vec_box n _ _)).
@@ -185,8 +217,8 @@ Section MeasurableEq.
       apply lintegral_mono; intros x.
       rewrite <- of_real_rind, (of_real_mult_nonneg _ _ pk). apply of_real_le.
       unfold det_density.
-      destruct (LEM (exhaust k x) _) as [w | nw].
-      - rewrite (rind_in _ x w), (rind_in _ x (exhaust_box k x w)), (rind_in U x (fst (fst w))).
+      destruct (LEM (exhaust U Dg k x) _) as [w | nw].
+      - rewrite (rind_in _ x w), (rind_in _ x (exhaust_box U Dg k x w)), (rind_in U x (fst (fst w))).
         pose proof (snd (fst w)) as l. change (Rabs (det (Dg x)) < INR k) in l. linarith.
       - rewrite (rind_out _ x nw).
         pose proof (Rmult_le_pos _ _ pk (rind_nonneg (vec_box (fun _ => - INR k) (fun _ => INR k)) x)).
@@ -207,7 +239,8 @@ End MeasurableEq.
     [image_measure V h (E ⊓ K) = det_measure U Dg (E ⊓ K)] fixes the
     measures' universes apart from those of their [IsMeasure]
     instances. *)
-Theorem lebesgue_vec_diffeo `{HasTrChoice 0 nat} {n : nat}
+Theorem lebesgue_vec_diffeo `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{HasTrChoice 0 nat} {n : nat}
   (U V : fvec (R := R) n -> HProp) (g h : fvec (R := R) n -> fvec n)
   (Dg Dh : fvec (R := R) n -> matrix (R := R) n n) `{!IsC1DiffeoOn U V g h Dg Dh}
   (E : fvec (R := R) n -> HProp) (mE : is_measurable E) (hE : subset E U)
@@ -250,13 +283,11 @@ Qed.
 
 (** * 4. Examples *)
 
-Example image_measure_at {n : nat}
+Example image_measure_at `{lem : ExcludedMiddle} `{ua : Univalence} {n : nat}
   (V E : fvec (R := R) n -> HProp) (h : fvec (R := R) n -> fvec n)
   : image_measure V h E = lebesgue_vec n (V ⊓ preimage h E) := idpath.
 
-Example det_density_at {n : nat}
+Example det_density_at `{lem : ExcludedMiddle} `{ua : Univalence} {n : nat}
   (U : fvec (R := R) n -> HProp) (Dg : fvec (R := R) n -> matrix (R := R) n n)
   (x : fvec (R := R) n)
   : det_density U Dg x = rind U x * Rabs (det (Dg x)) := idpath.
-
-End Classical.

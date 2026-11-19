@@ -41,19 +41,14 @@ From Quince.Differential Require Import FDeriv FDerivChain MeanValueCurve.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section MeanValueIneq.
-
-  Context {E F : Type} `{Plus E, Zero E, Neg E, Scalar R E} `{Plus F, Zero F, Neg F, Scalar R F}
-    (nE : E -> R) (nF : F -> R) `{!IsNormed E nE} `{!IsNormed F nF}.
 
   (** * 1. Lines and segments *)
 
-  Lemma isboundedlinear_line (v : E) : IsBoundedLinear (K := R) Rabs nE (fun s : R => scalar s v).
+  Lemma isboundedlinear_line `{lem : ExcludedMiddle} `{ua : Univalence}
+      {E : Type} `{H : Plus E} `{H0 : Zero E} `{H1 : Neg E} `{H2 : Scalar R E} (nE : E -> R)
+      `{IsNormed0 : !IsNormed E nE}
+      (v : E) : IsBoundedLinear (K := R) Rabs nE (fun s : R => scalar s v).
   Proof.
     refine (Build_IsBoundedLinear _ _ _ _ _ _ _ _ _ _ _ _).
     - constructor.
@@ -64,25 +59,34 @@ Section MeanValueIneq.
       exact (Rle_refl _).
   Qed.
 
-  Lemma fderiv_line (x v : E) (t : R)
+  Lemma fderiv_line `{lem : ExcludedMiddle} `{ua : Univalence}
+      {E : Type} `{H : Plus E} `{H0 : Zero E} `{H1 : Neg E} `{H2 : Scalar R E} (nE : E -> R)
+      `{IsNormed0 : !IsNormed E nE} (x v : E) (t : R)
     : HasFDerivAt Rabs nE (fun s => x + scalar s v) t (fun s => scalar s v).
   Proof.
-    refine (isboundedlinear_line v, fsmall_of_vanishing Rabs nE _ _ _ (fun h => _)).
+    refine (isboundedlinear_line nE v, fsmall_of_vanishing Rabs nE _ _ _ (fun h => _)).
     unfold fremainder. rewrite (scalar_plus_l t h v), (sg_assoc (op := plus) x),
       (abgroup_comm (op := plus) (x + scalar t v)), (group_op_inv_cancel_r (op := plus)).
     exact (group_inv_r (op := plus) _).
   Qed.
 
-  Lemma fderiv_segment (f : E -> F) (x y : E) (t : R) (L : E -> F)
+  Lemma fderiv_segment `{lem : ExcludedMiddle} `{ua : Univalence}
+      {E F : Type} `{H : Plus E} `{H0 : Zero E} `{H1 : Neg E} `{H2 : Scalar R E} `{H3 : Plus F}
+      `{H4 : Zero F} `{H5 : Neg F} `{H6 : Scalar R F} (nE : E -> R) (nF : F -> R)
+      `{IsNormed0 : !IsNormed E nE} `{IsNormed1 : !IsNormed F nF}
+      (f : E -> F) (x y : E) (t : R) (L : E -> F)
     (hf : HasFDerivAt nE nF f (x + scalar t (y - x)) L)
     : HasFDerivAt Rabs nF (fun s => f (x + scalar s (y - x))) t (fun s => L (scalar s (y - x))).
   Proof.
     exact (fderiv_compose Rabs nE nF (fun s => x + scalar s (y - x)) f t _ L
-             (fderiv_line x (y - x) t) hf).
+             (fderiv_line nE x (y - x) t) hf).
   Qed.
 
   (** A ball is convex: [w + t (u - w) - x₀ = (1 - t) (w - x₀) + t (u - x₀)]. *)
-  Lemma segment_ball (x0 u w : E) (r t : R) (hu : nE (u - x0) < r) (hw : nE (w - x0) < r)
+  Lemma segment_ball `{lem : ExcludedMiddle} `{ua : Univalence}
+      {E : Type} `{H : Plus E} `{H0 : Zero E} `{H1 : Neg E} `{H2 : Scalar R E} (nE : E -> R)
+      `{IsNormed0 : !IsNormed E nE}
+      (x0 u w : E) (r t : R) (hu : nE (u - x0) < r) (hw : nE (w - x0) < r)
     (t0 : 0 ≤ t) (t1 : t ≤ 1)
     : nE (w + scalar t (u - w) - x0) < r.
   Proof.
@@ -111,7 +115,11 @@ Section MeanValueIneq.
 
   (** * 2. The mean value inequality *)
 
-  Theorem mean_value_ineq (f : E -> F) (L : E -> E -> F) (x y : E) (M : R)
+  Theorem mean_value_ineq `{lem : ExcludedMiddle} `{ua : Univalence}
+      {E F : Type} `{H : Plus E} `{H0 : Zero E} `{H1 : Neg E} `{H2 : Scalar R E} `{H3 : Plus F}
+      `{H4 : Zero F} `{H5 : Neg F} `{H6 : Scalar R F} (nE : E -> R) (nF : F -> R)
+      `{IsNormed0 : !IsNormed E nE} `{IsNormed1 : !IsNormed F nF}
+      (f : E -> F) (L : E -> E -> F) (x y : E) (M : R)
     (hd : forall t, 0 ≤ t -> t ≤ 1
           -> HasFDerivAt nE nF f (x + scalar t (y - x)) (L (x + scalar t (y - x))))
     (hM : forall t v, 0 ≤ t -> t ≤ 1 -> nF (L (x + scalar t (y - x)) v) ≤ M * nE v)
@@ -122,7 +130,7 @@ Section MeanValueIneq.
     { intros t t0 t1. rewrite scalar_one. exact (hM t (y - x) t0 t1). }
     pose proof (mvi_curve nF (fun s => f (x + scalar s (y - x)))
                   (fun t s => L (x + scalar t (y - x)) (scalar s (y - x))) (M * nE (y - x))
-                  (fun t t0 t1 => fderiv_segment f x y t _ (hd t t0 t1))
+                  (fun t t0 t1 => (fderiv_segment nE nF) f x y t _ (hd t t0 t1))
                   hb 1 (Rlt_le_incl _ _ Rlt_0_1) (Rle_refl _)) as b.
     cbn beta in b. rewrite scalar_one, scalar_zero_l, (abgroup_op_inv_cancel (op := plus) x y),
       (monoid_unit_r (op := plus) x), Rmult_1_r in b.
@@ -132,15 +140,19 @@ Section MeanValueIneq.
   (** If the derivative of [f] stays within [k] of [A] on a ball, then [f - A]
       is [k]-Lipschitz there: its derivative [L z - A] is bounded by [k] along
       every segment of the ball ([segment_ball]). *)
-  Corollary lipschitz_near (f : E -> F) (L : E -> E -> F) (A : E -> F)
+  Corollary lipschitz_near `{lem : ExcludedMiddle} `{ua : Univalence}
+      {E F : Type} `{H : Plus E} `{H0 : Zero E} `{H1 : Neg E} `{H2 : Scalar R E} `{H3 : Plus F}
+      `{H4 : Zero F} `{H5 : Neg F} `{H6 : Scalar R F} (nE : E -> R) (nF : F -> R)
+      `{IsNormed0 : !IsNormed E nE} `{IsNormed1 : !IsNormed F nF}
+      (f : E -> F) (L : E -> E -> F) (A : E -> F)
     `{!IsBoundedLinear (K := R) nE nF A} (x0 : E) (r k : R)
     (hd : forall z, nE (z - x0) < r -> HasFDerivAt nE nF f z (L z))
     (hk : forall z v, nE (z - x0) < r -> nF (L z v - A v) ≤ k * nE v)
     (u w : E) (hu : nE (u - x0) < r) (hw : nE (w - x0) < r)
     : nF ((f u - A u) - (f w - A w)) ≤ k * nE (u - w).
   Proof.
-    pose proof (fun t t0 t1 => segment_ball x0 u w r t hu hw t0 t1) as seg.
-    exact (mean_value_ineq (fun z => f z - A z) (fun z v => L z v - A v) w u k
+    pose proof (fun t t0 t1 => (segment_ball nE) x0 u w r t hu hw t0 t1) as seg.
+    exact (mean_value_ineq nE nF (fun z => f z - A z) (fun z v => L z v - A v) w u k
              (fun t t0 t1 => fderiv_plus nE nF f (fun z => - A z) _ _ _ (hd _ (seg t t0 t1))
                 (fderiv_bounded_linear nE nF (fun z => - A z) _))
              (fun t v t0 t1 => hk _ v (seg t t0 t1))).
@@ -153,14 +165,13 @@ End MeanValueIneq.
 (** The line through [x] in direction [v], at [t]. *)
 Example segment_line_at (x v t : R) : (fun s : R => x + scalar s v) t = x + t * v := idpath.
 
-Example fderiv_line_R (x v t : R)
+Example fderiv_line_R `{lem : ExcludedMiddle} `{ua : Univalence} (x v t : R)
   : HasFDerivAt Rabs Rabs (fun s : R => x + s * v) t (fun s => s * v)
   := fderiv_line Rabs x v t.
 
 (** On [R], the identity is [1]-Lipschitz. *)
-Example mean_value_ineq_id (x y : R) : Rabs (y - x) ≤ 1 * Rabs (y - x)
+Example mean_value_ineq_id `{lem : ExcludedMiddle} `{ua : Univalence}
+    (x y : R) : Rabs (y - x) ≤ 1 * Rabs (y - x)
   := mean_value_ineq Rabs Rabs (fun z : R => z) (fun _ v => v) x y 1
        (fun t _ _ => hasfderivat_id _)
        (fun t v _ _ => ltac:(rewrite Rmult_1_l; exact (Rle_refl _))).
-
-End Classical.

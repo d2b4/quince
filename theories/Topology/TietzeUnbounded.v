@@ -37,38 +37,36 @@ From Quince.Topology Require Import Space Compact Metric RealMetric Normal Uryso
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. A homeomorphism of [R] with [(-1, 1)] *)
 
-Definition squash (t : R) : R := t / (1 + Rabs t).
+Definition squash `{lem : ExcludedMiddle} `{ua : Univalence} (t : R) : R := t / (1 + Rabs t).
 
-Definition unsquash (s : R) : R := s / (1 - Rabs s).
+Definition unsquash `{lem : ExcludedMiddle} `{ua : Univalence} (s : R) : R := s / (1 - Rabs s).
 
-Example squash_zero : squash 0 = 0 / (1 + Rabs 0) := idpath.
+Example squash_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+    : squash 0 = 0 / (1 + Rabs 0) := idpath.
 
-Example unsquash_zero : unsquash 0 = 0 / (1 - Rabs 0) := idpath.
+Example unsquash_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+    : unsquash 0 = 0 / (1 - Rabs 0) := idpath.
 
-Lemma squash_denom_pos (t : R) : 0 < 1 + Rabs t.
+Lemma squash_denom_pos `{lem : ExcludedMiddle} `{ua : Univalence} (t : R) : 0 < 1 + Rabs t.
 Proof. pose proof (Rabs_pos t). linarith. Qed.
 
 (** [1 - |squash t| = 1 / (1 + |t|)]. *)
-Lemma squash_compl (t : R) : 1 - Rabs (squash t) = / (1 + Rabs t).
+Lemma squash_compl `{lem : ExcludedMiddle} `{ua : Univalence}
+    (t : R) : 1 - Rabs (squash t) = / (1 + Rabs t).
 Proof.
   pose proof (squash_denom_pos t) as d.
   unfold squash. rewrite Rabs_mult, (Rabs_pos_eq (/ _) (Rlt_le_incl _ _ (Rinv_pos _ d))).
   cfield_paths. exact (Rlt_neq _ d).
 Qed.
 
-Lemma squash_lt_one (t : R) : Rabs (squash t) < 1.
+Lemma squash_lt_one `{lem : ExcludedMiddle} `{ua : Univalence} (t : R) : Rabs (squash t) < 1.
 Proof.
   pose proof (squash_compl t) as e. pose proof (Rinv_pos _ (squash_denom_pos t)). linarith.
 Qed.
 
-Lemma unsquash_squash (t : R) : unsquash (squash t) = t.
+Lemma unsquash_squash `{lem : ExcludedMiddle} `{ua : Univalence} (t : R) : unsquash (squash t) = t.
 Proof.
   pose proof (squash_denom_pos t) as d.
   unfold unsquash. rewrite squash_compl. unfold squash.
@@ -79,9 +77,10 @@ Section Squash.
 
 
   #[local] Existing Instance open_R.
-  #[local] Instance istopology_R : IsTopology R := istopology_metric Rdist.
+  #[local] Instance istopology_R `{lem : ExcludedMiddle} `{ua : Univalence}
+      : IsTopology R := istopology_metric Rdist.
 
-  Lemma continuous_squash : IsContinuous squash.
+  Lemma continuous_squash `{lem : ExcludedMiddle} `{ua : Univalence} : IsContinuous squash.
   Proof.
     exact (continuous_space_div idmap (fun t => 1 + Rabs t) continuous_idmap
              (continuous_space_plus _ _ (continuous_space_const 1)
@@ -93,18 +92,21 @@ End Squash.
 
 Section TietzeUnbounded.
 
-  Context `{PropResizing} {X : Type} `{IsTopology X}
-    `{!IsNormal X} `{HasDependentChoice (nat * dyadic_stage X)}
-    `{HasDependentChoice (nat * (X -> R))} (A : X -> HProp) (cA : closed A).
-
-  #[local] Instance open_A : Open {x : X & A x} := open_sub A.
-  #[local] Instance istopology_A : IsTopology {x : X & A x} := istopology_sub A.
+  #[local] Instance open_A
+      {X : Type} {H0 : Open X} (A : X -> HProp) : Open {x : X & A x} := open_sub A.
+  #[local] Instance istopology_A `{ua : Univalence}
+      {X : Type} {H0 : Open X} `{H1 : !IsTopology X} (A : X -> HProp)
+      : IsTopology {x : X & A x} := istopology_sub A.
   #[local] Existing Instance open_R.
 
   (** * 2. Extending into [(-1, 1)] *)
 
   (** The second paragraph of Badzioch's proof of 11.8. *)
-  Lemma tietze_open_interval (g : {x : X & A x} -> R) (cg : IsContinuous g)
+  Lemma tietze_open_interval `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : !PropResizing} {X : Type} {H0 : Open X} `{H1 : !IsTopology X} `{IsNormal0 : !IsNormal X}
+      `{H2 : !HasDependentChoice (nat * dyadic_stage X)}
+      `{H3 : !HasDependentChoice (nat * (X -> R))} (A : X -> HProp) (cA : closed A)
+      (g : {x : X & A x} -> R) (cg : IsContinuous g)
     (hg : forall p, Rabs (g p) < 1)
     : merely {G : X -> R & IsContinuous G * (forall x, Rabs (G x) < 1)
                            * (forall p, G p.1 = g p)}%type.
@@ -137,11 +139,15 @@ Section TietzeUnbounded.
   (** * 3. Tietze's theorem, unbounded case *)
 
   (** Badzioch's Theorem 11.8. *)
-  Theorem tietze (f : {x : X & A x} -> R) (cf : IsContinuous f)
+  Theorem tietze `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : !PropResizing} {X : Type} {H0 : Open X} `{H1 : !IsTopology X} `{IsNormal0 : !IsNormal X}
+      `{H2 : !HasDependentChoice (nat * dyadic_stage X)}
+      `{H3 : !HasDependentChoice (nat * (X -> R))} (A : X -> HProp) (cA : closed A)
+      (f : {x : X & A x} -> R) (cf : IsContinuous f)
     : merely {F : X -> R & IsContinuous F * (forall p, F p.1 = f p)}%type.
   Proof.
     pose proof (continuous_squash) as cs.
-    pose proof (tietze_open_interval (fun p => squash (f p)) (continuous_compose f squash)
+    pose proof (tietze_open_interval A cA (fun p => squash (f p)) (continuous_compose f squash)
                   (fun p => squash_lt_one (f p))) as h.
     strip_truncations. destruct h as [G [[cG bG] eG]].
     assert (cF : IsContinuous (fun x => unsquash (G x))).
@@ -154,5 +160,3 @@ Section TietzeUnbounded.
   Qed.
 
 End TietzeUnbounded.
-
-End Classical.

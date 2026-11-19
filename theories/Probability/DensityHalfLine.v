@@ -44,11 +44,6 @@ From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 
@@ -58,21 +53,21 @@ Section DensityHalfLine.
 
   (** * 1. The cut-off intervals *)
 
-  Definition lo_end (n : nat) : R := / INR (S n).
+  Definition lo_end `{lem : ExcludedMiddle} `{ua : Univalence} (n : nat) : R := / INR (S n).
   Definition hi_end (n : nat) : R := INR (S n).
 
   Example hi_end_zero : hi_end 0 = INR 1 := idpath.
-  Example lo_end_zero : lo_end 0 = / INR 1 := idpath.
+  Example lo_end_zero `{lem : ExcludedMiddle} `{ua : Univalence} : lo_end 0 = / INR 1 := idpath.
 
-  Lemma one_le_hi_end (n : nat) : 1 ≤ hi_end n.
+  Lemma one_le_hi_end `{lem : ExcludedMiddle} `{ua : Univalence} (n : nat) : 1 ≤ hi_end n.
   Proof.
     unfold hi_end. pose proof (INR_nonneg n). cbn [INR]. linarith.
   Qed.
 
-  Lemma lo_end_pos (n : nat) : 0 < lo_end n.
+  Lemma lo_end_pos `{lem : ExcludedMiddle} `{ua : Univalence} (n : nat) : 0 < lo_end n.
   Proof. exact (Rinv_pos _ (INR_S_pos n)). Qed.
 
-  Lemma lo_end_le_1 (n : nat) : lo_end n ≤ 1.
+  Lemma lo_end_le_1 `{lem : ExcludedMiddle} `{ua : Univalence} (n : nat) : lo_end n ≤ 1.
   Proof.
     unfold lo_end. pose proof (Rinv_le_contravar _ _ Rlt_0_1 (one_le_hi_end n)) as q.
     unfold hi_end in q. assert (e : (/ 1 : R) = 1).
@@ -81,17 +76,17 @@ Section DensityHalfLine.
     rewrite e in q. exact q.
   Qed.
 
-  Lemma hi_end_mono (n : nat) : hi_end n ≤ hi_end (S n).
+  Lemma hi_end_mono `{ua : Univalence} (n : nat) : hi_end n ≤ hi_end (S n).
   Proof. exact (INR_le _ _ (leq_succ_r (leq_refl _))). Qed.
 
-  Lemma lo_end_anti (n : nat) : lo_end (S n) ≤ lo_end n.
+  Lemma lo_end_anti `{lem : ExcludedMiddle} `{ua : Univalence} (n : nat) : lo_end (S n) ≤ lo_end n.
   Proof. exact (Rinv_le_contravar _ _ (INR_S_pos n) (hi_end_mono n)). Qed.
 
-  Lemma lo_le_hi_end (n : nat) : lo_end n ≤ hi_end n.
+  Lemma lo_le_hi_end `{lem : ExcludedMiddle} `{ua : Univalence} (n : nat) : lo_end n ≤ hi_end n.
   Proof. pose proof (lo_end_le_1 n). pose proof (one_le_hi_end n). linarith. Qed.
 
   (** Every [x > 0] lies in [[1/(N+1), N+1)] for some [N], and so in all later cuts. *)
-  Lemma ends_around (x : R) (hx : 0 < x)
+  Lemma ends_around `{lem : ExcludedMiddle} `{ua : Univalence} (x : R) (hx : 0 < x)
     : merely {N : nat & forall n, leq N n -> (lo_end n ≤ x) * (x < hi_end n)}.
   Proof.
     pose proof (archimedes_inv x hx) as a. pose proof (archimedes x) as b.
@@ -107,15 +102,14 @@ Section DensityHalfLine.
   Qed.
 
   (** [g] cut to the open half-line [x > 0]. *)
-  Definition half_line (g : R -> R) (x : R) : R := rind (level_gt (fun y => y) 0) x * g x.
+  Definition half_line `{lem : ExcludedMiddle}
+      (g : R -> R) (x : R) : R := rind (level_gt (fun y => y) 0) x * g x.
 
-  Example half_line_at (g : R -> R) (x : R)
+  Example half_line_at `{lem : ExcludedMiddle} (g : R -> R) (x : R)
     : half_line g x = rind (fun y => Build_HProp (0 < y)) x * g x := idpath.
 
-  Context (g : R -> R) (hn : forall x, 0 < x -> 0 ≤ g x)
-    (hc : forall x, 0 < x -> continuity_pt g x).
-
-  Lemma half_line_nonneg (x : R) : 0 ≤ half_line g x.
+  Lemma half_line_nonneg `{lem : ExcludedMiddle} `{ua : Univalence}
+      (g : R -> R) (hn : forall x, 0 < x -> 0 ≤ g x) (x : R) : 0 ≤ half_line g x.
   Proof.
     unfold half_line. destruct (LEM (level_gt (fun y => y) 0 x) _) as [p | p].
     - rewrite (rind_in _ x p). rewrite Rmult_1_l. exact (hn x p).
@@ -123,16 +117,19 @@ Section DensityHalfLine.
       exact (Rle_refl 0).
   Qed.
 
-  Definition piece_pos (n : nat) : R -> R := piece g (lo_end n) (hi_end n).
+  Definition piece_pos `{lem : ExcludedMiddle} `{ua : Univalence}
+      (g : R -> R) (n : nat) : R -> R := piece g (lo_end n) (hi_end n).
 
-  Example piece_pos_at (n : nat) (x : R)
-    : piece_pos n x = rind (ico (/ INR (S n)) (INR (S n))) x * g x := idpath.
+  Example piece_pos_at `{lem : ExcludedMiddle} `{ua : Univalence} (g : R -> R) (n : nat) (x : R)
+    : piece_pos g n x = rind (ico (/ INR (S n)) (INR (S n))) x * g x := idpath.
 
   (** Inside a cut, [g] is non-negative. *)
-  Lemma ico_pos (n : nat) (x : R) (p : ico (lo_end n) (hi_end n) x) : 0 < x.
+  Lemma ico_pos `{lem : ExcludedMiddle} `{ua : Univalence}
+      (n : nat) (x : R) (p : ico (lo_end n) (hi_end n) x) : 0 < x.
   Proof. destruct p as [l _]. exact (Rlt_le_trans _ _ _ (lo_end_pos n) l). Qed.
 
-  Lemma piece_pos_nonneg (n : nat) (x : R) : 0 ≤ piece_pos n x.
+  Lemma piece_pos_nonneg `{lem : ExcludedMiddle} `{ua : Univalence}
+      (g : R -> R) (hn : forall x, 0 < x -> 0 ≤ g x) (n : nat) (x : R) : 0 ≤ (piece_pos g) n x.
   Proof.
     unfold piece_pos, piece. destruct (LEM (ico (lo_end n) (hi_end n) x) _) as [p | p].
     - rewrite (rind_in _ x p), Rmult_1_l. exact (hn x (ico_pos n x p)).
@@ -140,7 +137,9 @@ Section DensityHalfLine.
       exact (Rle_refl 0).
   Qed.
 
-  Lemma piece_pos_inc (n : nat) (x : R) : piece_pos n x ≤ piece_pos (S n) x.
+  Lemma piece_pos_inc `{lem : ExcludedMiddle} `{ua : Univalence}
+      (g : R -> R) (hn : forall x, 0 < x -> 0 ≤ g x)
+      (n : nat) (x : R) : piece_pos g n x ≤ (piece_pos g) (S n) x.
   Proof.
     pose proof (lo_end_anti n). pose proof (hi_end_mono n).
     destruct (LEM (ico (lo_end n) (hi_end n) x) _) as [[l u] | no].
@@ -148,12 +147,13 @@ Section DensityHalfLine.
       unfold piece_pos, piece.
       rewrite (rind_in _ x (l, u)), (rind_in (ico (lo_end (S n)) (hi_end (S n))) x (l1, l2)).
       exact (Rle_refl _).
-    - refine (Rle_trans _ _ _ _ (piece_pos_nonneg (S n) x)). unfold piece_pos, piece.
+    - refine (Rle_trans _ _ _ _ (piece_pos_nonneg g hn (S n) x)). unfold piece_pos, piece.
       rewrite (rind_out _ x no). assert (e : 0 * g x = 0) by cring_paths. rewrite e.
       exact (Rle_refl 0).
   Qed.
 
-  Lemma piece_pos_cv (x : R) : Un_cv (fun n => piece_pos n x) (half_line g x).
+  Lemma piece_pos_cv `{lem : ExcludedMiddle} `{ua : Univalence}
+      (g : R -> R) (x : R) : Un_cv (fun n => (piece_pos g) n x) (half_line g x).
   Proof.
     apply cv_eventually. unfold piece_pos, piece, half_line.
     destruct (Rle_lt_dec x 0) as [l | l].
@@ -171,36 +171,49 @@ Section DensityHalfLine.
   (** * 2. Cuts as Riemann integrals *)
 
   (** [h] is continuous on each cut. *)
-  Lemma continuous_on_ends (n : nat) : continuous_on g (lo_end n) (hi_end n).
+  Lemma continuous_on_ends `{lem : ExcludedMiddle} `{ua : Univalence}
+      (g : R -> R) (hc : forall x, 0 < x -> continuity_pt g x)
+      (n : nat) : continuous_on g (lo_end n) (hi_end n).
   Proof. intros x l _. exact (hc x (Rlt_le_trans _ _ _ (lo_end_pos n) l)). Qed.
 
-  Lemma riemann_ends (n : nat) : Riemann_integrable g (lo_end n) (hi_end n).
-  Proof. exact (continuity_implies_RiemannInt g _ _ (lo_le_hi_end n) (continuous_on_ends n)). Qed.
+  Lemma riemann_ends `{lem : ExcludedMiddle} `{ua : Univalence}
+      (g : R -> R) (hc : forall x, 0 < x -> continuity_pt g x)
+      (n : nat) : Riemann_integrable g (lo_end n) (hi_end n).
+  Proof. exact (continuity_implies_RiemannInt g _ _ (lo_le_hi_end n) (continuous_on_ends g hc n)). Qed.
 
-  #[local] Instance measurable_piece_pos (n : nat) : IsMeasurableMap (piece_pos n)
-    := measurable_piece_on g _ _ (lo_le_hi_end n) (continuous_on_ends n).
+  #[local] Instance measurable_piece_pos `{lem : ExcludedMiddle} `{ua : Univalence}
+      (g : R -> R) (hc : forall x, 0 < x -> continuity_pt g x)
+      (n : nat) : IsMeasurableMap (piece_pos g n)
+    := measurable_piece_on g _ _ (lo_le_hi_end n) (continuous_on_ends g hc n).
 
   (** So [half_line g], the limit of its cuts, is measurable. *)
-  Theorem measurable_half_line : IsMeasurableMap (half_line g).
-  Proof. exact (measurable_real_lim _ measurable_piece_pos (half_line g) piece_pos_cv). Qed.
+  Theorem measurable_half_line `{lem : ExcludedMiddle} `{ua : Univalence}
+      (g : R -> R) (hc : forall x, 0 < x -> continuity_pt g x) : IsMeasurableMap (half_line g).
+  Proof. exact (measurable_real_lim _ (measurable_piece_pos g hc) (half_line g) (piece_pos_cv g)). Qed.
 
-  Lemma integrable_piece_pos (n : nat) : IsIntegrable lebesgue (piece_pos n).
-  Proof. exact (integrable_piece_on g _ _ (lo_le_hi_end n) (continuous_on_ends n)). Qed.
+  Lemma integrable_piece_pos `{lem : ExcludedMiddle} `{ua : Univalence}
+      (g : R -> R) (hc : forall x, 0 < x -> continuity_pt g x)
+      (n : nat) : IsIntegrable lebesgue (piece_pos g n).
+  Proof. exact (integrable_piece_on g _ _ (lo_le_hi_end n) (continuous_on_ends g hc n)). Qed.
 
-  Lemma integral_piece_pos (n : nat)
-    : integral lebesgue (piece_pos n) = RiemannInt g _ _ (riemann_ends n).
-  Proof. exact (lebesgue_riemann_on g _ _ (lo_le_hi_end n) (continuous_on_ends n) _)^. Qed.
+  Lemma integral_piece_pos `{lem : ExcludedMiddle} `{ua : Univalence}
+      (g : R -> R) (hc : forall x, 0 < x -> continuity_pt g x) (n : nat)
+    : integral lebesgue (piece_pos g n) = RiemannInt g _ _ (riemann_ends g hc n).
+  Proof. exact (lebesgue_riemann_on g _ _ (lo_le_hi_end n) (continuous_on_ends g hc n) _)^. Qed.
 
   (** * 3. The Lebesgue integral on the half-line *)
 
-  Context (l1 l2 : R) (h1 : is_improper_left g 0 1 l1) (h2 : is_improper_from g 1 l2).
+  Context (l1 l2 : R).
 
-  Lemma riemann_ends_cv : Un_cv (fun n => RiemannInt g _ _ (riemann_ends n)) (l1 + l2).
+  Lemma riemann_ends_cv `{lem : ExcludedMiddle} `{ua : Univalence}
+      (g : R -> R) (hc : forall x, 0 < x -> continuity_pt g x) (h1 : is_improper_left g 0 1 l1)
+      (h2 : is_improper_from g 1 l2)
+      : Un_cv (fun n => RiemannInt g _ _ (riemann_ends g hc n)) (l1 + l2).
   Proof.
     pose (p1 := fun n => fst h1 (lo_end n) (lo_end_pos n) (lo_end_le_1 n)).
     pose (p2 := fun n => fst h2 (hi_end n) (one_le_hi_end n)).
     refine (Un_cv_ext (fun n => RiemannInt g _ _ (p1 n) + RiemannInt g _ _ (p2 n)) _ _
-              (fun n => RiemannInt_Chasles g _ _ _ (p1 n) (p2 n) (riemann_ends n)) _).
+              (fun n => RiemannInt_Chasles g _ _ _ (p1 n) (p2 n) (riemann_ends g hc n)) _).
     apply CV_plus.
     - intros eps pe. pose proof (snd h1 eps pe) as a. strip_truncations. destruct a as [d [pd hd]].
       pose proof (archimedes_inv d pd) as b. strip_truncations. destruct b as [N hN].
@@ -214,14 +227,14 @@ Section DensityHalfLine.
       pose proof (INR_le _ _ p). unfold hi_end. cbn [INR]. linarith.
   Qed.
 
-  Theorem lintegral_improper_pos
+  Theorem lintegral_improper_pos `{lem : ExcludedMiddle} `{ua : Univalence}
+      (g : R -> R) (hn : forall x, 0 < x -> 0 ≤ g x) (hc : forall x, 0 < x -> continuity_pt g x)
+      (h1 : is_improper_left g 0 1 l1) (h2 : is_improper_from g 1 l2)
     : lintegral lebesgue (fun x => of_real (half_line g x)) = of_real (l1 + l2).
   Proof.
-    exact (lintegral_increasing_cv lebesgue piece_pos _ _ integrable_piece_pos piece_pos_nonneg
-             piece_pos_inc piece_pos_cv
-             (Un_cv_ext _ _ _ (fun n => (integral_piece_pos n)^) riemann_ends_cv)).
+    exact (lintegral_increasing_cv lebesgue (piece_pos g) _ _ (integrable_piece_pos g hc) (piece_pos_nonneg g hn)
+             (piece_pos_inc g hn) (piece_pos_cv g)
+             (Un_cv_ext _ _ _ (fun n => (integral_piece_pos g hc n)^) (riemann_ends_cv g hc h1 h2))).
   Qed.
 
 End DensityHalfLine.
-
-End Classical.

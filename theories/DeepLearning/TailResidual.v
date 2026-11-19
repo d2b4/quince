@@ -49,18 +49,15 @@ From Quince.DeepLearning Require Import LogisticSmooth LossRisk MaxMargin Residu
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 
 (** [aᵢ = exp(-⟨xᵢ, w̃⟩)]. *)
-Definition kkt_weight {d N : nat} (X : Fin N -> fvec (R := R) d) (wt : fvec (R := R) d)
+Definition kkt_weight `{lem : ExcludedMiddle} `{ua : Univalence}
+    {d N : nat} (X : Fin N -> fvec (R := R) d) (wt : fvec (R := R) d)
   (i : Fin N) : R
   := exp (- dot (X i) wt).
 
-Example kkt_weight_at {d N : nat} (X : Fin N -> fvec (R := R) d) (wt : fvec (R := R) d)
+Example kkt_weight_at `{lem : ExcludedMiddle} `{ua : Univalence}
+    {d N : nat} (X : Fin N -> fvec (R := R) d) (wt : fvec (R := R) d)
   (i : Fin N)
   : kkt_weight X wt i = exp (- dot (X i) wt)
   := idpath.
@@ -84,7 +81,7 @@ Section Descent.
   Local Notation kw := (kkt_weight X wt).
 
   (** The bound on point [i]'s term at time [t]. *)
-  Definition tail_bound (t : nat) (i : Fin N) : R
+  Definition tail_bound `{lem : ExcludedMiddle} `{ua : Univalence} (t : nat) (i : Fin N) : R
     := / L * (if supp i
               then kw i * / (INR (S t) * INR (S t))
                    + kw i * exp (mup * ln (kw i)) * Rpower (INR (S t)) (- (1 + mup))
@@ -92,11 +89,13 @@ Section Descent.
                        * Rpower (INR (S t)) (- (1 + 2 * mum))
               else 2 * kw i * Rpower (INR (S t)) (- dot (X i) wh)).
 
-  Example tail_bound_off (t : nat) (i : Fin N) (si : supp i = false)
+  Example tail_bound_off `{lem : ExcludedMiddle} `{ua : Univalence}
+      (t : nat) (i : Fin N) (si : supp i = false)
     : tail_bound t i = / L * (2 * kw i * Rpower (INR (S t)) (- dot (X i) wh)).
   Proof. unfold tail_bound. rewrite si. reflexivity. Qed.
 
-  Lemma tail_bound_nonneg (h0 : 0 < L) (t : nat) (i : Fin N) : 0 ≤ tail_bound t i.
+  Lemma tail_bound_nonneg `{lem : ExcludedMiddle} `{ua : Univalence}
+      (h0 : 0 < L) (t : nat) (i : Fin N) : 0 ≤ tail_bound t i.
   Proof.
     pose proof (exp_pos (- dot (X i) wt)) as a0. change (0 < kw i) in a0.
     apply Rmult_le_pos; [exact (Rlt_le_incl _ _ (Rinv_pos _ h0))|].
@@ -112,18 +111,16 @@ Section Descent.
     - exact (Rmult_lt_0_compat _ _ (Rmult_lt_0_compat _ _ Rlt_0_2 a0) (Rpower_pos _ _)).
   Qed.
 
-  Context (hneg : forall u, dl u < 0) (hmup : 0 < mup) (hmum : 0 < mum)
-    (htp : forall u, up < u -> - dl u ≤ (1 + exp (- (mup * u))) * exp (- u))
-    (htm : forall u, um < u -> (1 - exp (- (mum * u))) * exp (- u) ≤ - dl u)
-    (hS : forall i, (supp i = true -> dot (X i) wh = 1)
-                   * (supp i = false -> 1 < dot (X i) wh))
-    (hKKT : wh = fvec_rec N X (kkt_mult supp alpha))
-    (hwt : forall i, supp i = true -> / L * kw i = alpha i).
-
   (** Each point's term is at most [tail_bound] once
       [τ > e^(|u₊|) aᵢ] and [aᵢ ≤ δ τ], where [g ≥ δ] below
       [M = |u₋| + 1/μ₋]. *)
-  Lemma tail_term_le (h0 : 0 < L) (delta : R)
+  Lemma tail_term_le `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hneg : forall u, dl u < 0) (hmup : 0 < mup) (hmum : 0 < mum)
+      (htp : forall u, up < u -> - dl u ≤ (1 + exp (- (mup * u))) * exp (- u))
+      (htm : forall u, um < u -> (1 - exp (- (mum * u))) * exp (- u) ≤ - dl u)
+      (hS : forall i, (supp i = true -> dot (X i) wh = 1)
+                   * (supp i = false -> 1 < dot (X i) wh))
+      (hwt : forall i, supp i = true -> / L * kw i = alpha i) (h0 : 0 < L) (delta : R)
     (hdelta : forall u, u ≤ Rabs um + / mum -> delta ≤ - dl u) (t : nat) (i : Fin N)
     (hT1 : exp (Rabs up + ln (kw i)) < INR (S t)) (hT2 : kw i ≤ delta * INR (S t))
     : - / L * dl (dot (X i) (w (S t))) * dot (X i) (r t)
@@ -202,7 +199,11 @@ Section Descent.
   Qed.
 
   (** The bounds have bounded partial sums. *)
-  Lemma tail_bound_sum (s : R) (hs : infinite_sum (fun k => / (INR (S k) * INR (S k))) s)
+  Lemma tail_bound_sum `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hmup : 0 < mup) (hmum : 0 < mum)
+      (hS : forall i, (supp i = true -> dot (X i) wh = 1)
+                   * (supp i = false -> 1 < dot (X i) wh))
+      (s : R) (hs : infinite_sum (fun k => / (INR (S k) * INR (S k))) s)
     (h0 : 0 < L) (T : nat)
     : sum_range (fun t => sum_fin N (tail_bound t)) T
       ≤ sum_fin N (fun i => / L * (if supp i
@@ -243,13 +244,20 @@ Section Descent.
     - intros f g. unfold sum_range. apply fold_range_op.
   Qed.
 
-  Context (hd : forall u, derivable_pt_lim l u (dl u)) (hpos : forall u, 0 ≤ l u)
-    (hb : 0 ≤ beta) (hlip : forall u v, Rabs (dl u - dl v) ≤ beta * Rabs (u - v))
-    (hsup : merely {u0 : R & {d0 : R & ((0 < d0) * (forall u, u ≤ u0 -> d0 ≤ - dl u))%type}}).
-
   (** Theorem 9 for a loss with a tight exponential tail: the residual
       [w(t) - ŵ ln t - w̃] is bounded. *)
-  Theorem tail_residual_bounded (hL : beta * data_sq X ≤ L) (h0 : 0 < L)
+  Theorem tail_residual_bounded `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hneg : forall u, dl u < 0) (hmup : 0 < mup) (hmum : 0 < mum)
+      (htp : forall u, up < u -> - dl u ≤ (1 + exp (- (mup * u))) * exp (- u))
+      (htm : forall u, um < u -> (1 - exp (- (mum * u))) * exp (- u) ≤ - dl u)
+      (hS : forall i, (supp i = true -> dot (X i) wh = 1)
+                   * (supp i = false -> 1 < dot (X i) wh))
+      (hKKT : wh = fvec_rec N X (kkt_mult supp alpha))
+      (hwt : forall i, supp i = true -> / L * kw i = alpha i)
+      (hd : forall u, derivable_pt_lim l u (dl u)) (hpos : forall u, 0 ≤ l u) (hb : 0 ≤ beta)
+      (hlip : forall u v, Rabs (dl u - dl v) ≤ beta * Rabs (u - v))
+      (hsup : merely {u0 : R & {d0 : R & ((0 < d0) * (forall u, u ≤ u0 -> d0 ≤ - dl u))%type}})
+      (hL : beta * data_sq X ≤ L) (h0 : 0 < L)
     (hwh : IsMaxMargin X wh)
     : merely {C : R & forall t : nat, (1 <= t)%nat ->
         norm sqrt (w t - (scalar (ln (INR t)) wh + wt)) ≤ C}.
@@ -278,7 +286,7 @@ Section Descent.
         as k.
       change (exp (Rabs up + ln (kw i)) + kw i * / delta ≤ K) in k.
       pose proof (INR_le _ _ (leq_trans ht (leq_succ_r (leq_refl t)))) as k2.
-      apply (tail_term_le h0 delta hdelta t i).
+      apply (tail_term_le hneg hmup hmum htp htm hS hwt h0 delta hdelta t i).
       - pose proof (exp_pos (Rabs up + ln (kw i))). linarith.
       - assert (k3 : kw i * / delta < INR (S t))
           by (pose proof (exp_pos (Rabs up + ln (kw i))); linarith).
@@ -292,22 +300,31 @@ Section Descent.
     pose proof (residual_sq_le_from r t1 _ _ f f0
                   (loss_residual_inc_sum X dl L w0 wh wt (loss_risk X l)
                      (loss_risk_smooth X l dl beta hb hd hlip L hL) l0 h0 hdl hw s hs)
-                  hin (tail_bound_sum s hs h0)) as hr.
+                  hin (tail_bound_sum hmup hmum hS s hs h0)) as hr.
     eexists. intros [|t] ht; [destruct (not_lt_zero_r 0 ht)|].
     exact (norm_le_of_sq_le (r t) _ (hr t)).
   Qed.
 
   (** With one point, the direction [w(t)/‖w(t)‖ → ŵ/‖ŵ‖]. *)
-  Theorem tail_direction (i0 : Fin N) (hL : beta * data_sq X ≤ L) (h0 : 0 < L)
+  Theorem tail_direction `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hneg : forall u, dl u < 0) (hmup : 0 < mup) (hmum : 0 < mum)
+      (htp : forall u, up < u -> - dl u ≤ (1 + exp (- (mup * u))) * exp (- u))
+      (htm : forall u, um < u -> (1 - exp (- (mum * u))) * exp (- u) ≤ - dl u)
+      (hS : forall i, (supp i = true -> dot (X i) wh = 1)
+                   * (supp i = false -> 1 < dot (X i) wh))
+      (hKKT : wh = fvec_rec N X (kkt_mult supp alpha))
+      (hwt : forall i, supp i = true -> / L * kw i = alpha i)
+      (hd : forall u, derivable_pt_lim l u (dl u)) (hpos : forall u, 0 ≤ l u) (hb : 0 ≤ beta)
+      (hlip : forall u v, Rabs (dl u - dl v) ≤ beta * Rabs (u - v))
+      (hsup : merely {u0 : R & {d0 : R & ((0 < d0) * (forall u, u ≤ u0 -> d0 ≤ - dl u))%type}})
+      (i0 : Fin N) (hL : beta * data_sq X ≤ L) (h0 : 0 < L)
     (hwh : IsMaxMargin X wh) (eps : R) (he : 0 < eps)
     : merely {T : nat & forall t, (T <= t)%nat ->
         norm sqrt (scalar (/ norm sqrt (w t)) (w t) - scalar (/ norm sqrt wh) wh) < eps}.
   Proof.
-    pose proof (tail_residual_bounded hL h0 hwh) as hr. strip_truncations.
+    pose proof (tail_residual_bounded hneg hmup hmum htp htm hS hKKT hwt hd hpos hb hlip hsup hL h0 hwh) as hr. strip_truncations.
     destruct hr as [C hC].
     exact (loss_direction_of_bounded X dl L w0 wh wt h0 hwh i0 C hC eps he).
   Qed.
 
 End Descent.
-
-End Classical.

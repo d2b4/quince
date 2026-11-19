@@ -32,13 +32,8 @@ From Quince.Topology Require Import Space Compact RealMetric Normal UrysohnStage
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** A multiple of [t] in [[0, 1]] by [c ≥ 0] lies in [[0, c]]. *)
-Lemma mult_unit_bounds (c t : R) (hc : 0 ≤ c) (t0 : 0 ≤ t) (t1 : t ≤ 1)
+Lemma mult_unit_bounds `{ua : Univalence} (c t : R) (hc : 0 ≤ c) (t0 : 0 ≤ t) (t1 : t ≤ 1)
   : ((0 ≤ c * t) * (c * t ≤ c))%type.
 Proof.
   split; [exact (Rmult_le_pos _ _ hc t0) |].
@@ -48,16 +43,18 @@ Qed.
 
 Section TietzeStep.
 
-  Context `{PropResizing} {X : Type} `{IsTopology X}
-    (A : X -> HProp) (cA : closed A).
-
-  #[local] Instance open_A : Open {x : X & A x} := open_sub A.
-  #[local] Instance istopology_A : IsTopology {x : X & A x} := istopology_sub A.
+  #[local] Instance open_A
+      {X : Type} {H0 : Open X} (A : X -> HProp) : Open {x : X & A x} := open_sub A.
+  #[local] Instance istopology_A `{ua : Univalence}
+      {X : Type} {H0 : Open X} `{H1 : !IsTopology X} (A : X -> HProp)
+      : IsTopology {x : X & A x} := istopology_sub A.
   #[local] Existing Instance open_R.
 
   (** * 1. Closed level sets of a function on [A] *)
 
-  Lemma closed_level_le (g : {x : X & A x} -> R) (cg : IsContinuous g) (r : R)
+  Lemma closed_level_le `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : !PropResizing} {X : Type} {H0 : Open X} `{H1 : !IsTopology X} (A : X -> HProp)
+      (cA : closed A) (g : {x : X & A x} -> R) (cg : IsContinuous g) (r : R)
     : closed (fun x => merely {a : A x & g (x; a) ≤ r}).
   Proof.
     refine (closed_of_closed_sub A cA (fun p => Build_HProp (g p ≤ r)) _).
@@ -66,7 +63,9 @@ Section TietzeStep.
     - destruct (Rle_lt_dec (g p) r) as [le | lt]; [elim (n le) | exact lt].
   Qed.
 
-  Lemma closed_level_ge (g : {x : X & A x} -> R) (cg : IsContinuous g) (r : R)
+  Lemma closed_level_ge `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : !PropResizing} {X : Type} {H0 : Open X} `{H1 : !IsTopology X} (A : X -> HProp)
+      (cA : closed A) (g : {x : X & A x} -> R) (cg : IsContinuous g) (r : R)
     : closed (fun x => merely {a : A x & r ≤ g (x; a)}).
   Proof.
     refine (closed_of_closed_sub A cA (fun p => Build_HProp (r ≤ g p)) _).
@@ -77,10 +76,11 @@ Section TietzeStep.
 
   (** * 2. The step *)
 
-  Context `{!IsNormal X} `{HasDependentChoice (nat * dyadic_stage X)}.
-
   (** Badzioch's Lemma 11.7. *)
-  Lemma tietze_step (g : {x : X & A x} -> R) (cg : IsContinuous g) (c : R) (hc : 0 < c)
+  Lemma tietze_step `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : !PropResizing} {X : Type} {H0 : Open X} `{H1 : !IsTopology X} (A : X -> HProp)
+      (cA : closed A) `{IsNormal0 : !IsNormal X} `{H2 : !HasDependentChoice (nat * dyadic_stage X)}
+      (g : {x : X & A x} -> R) (cg : IsContinuous g) (c : R) (hc : 0 < c)
     (hg : forall p, Rabs (g p) ≤ c)
     : merely {h : X -> R & IsContinuous h * (forall x, Rabs (h x) ≤ c / 3)
                            * (forall p, Rabs (g p - h p.1) ≤ 2 * c / 3)}%type.
@@ -90,7 +90,7 @@ Section TietzeStep.
     assert (disj : forall x, A1 x -> B1 x -> Empty).
     { intros x a1 b1. strip_truncations. destruct a1 as [a l1], b1 as [b l2].
       rewrite (path_ishprop b a) in l2. linarith. }
-    pose proof (urysohn A1 B1 (closed_level_le g cg _) (closed_level_ge g cg _) disj) as hf.
+    pose proof (urysohn A1 B1 (closed_level_le A cA g cg _) (closed_level_ge A cA g cg _) disj) as hf.
     strip_truncations. destruct hf as [phi [[[cphi bphi] phi0] phi1]].
     assert (hc3 : 0 ≤ c / 3) by linarith.
     pose (h := (fun x => 2 * (c / 3 * phi x) - c / 3) : X -> R).
@@ -113,7 +113,6 @@ Section TietzeStep.
 
 End TietzeStep.
 
-Example mult_unit_bounds_half : ((0 ≤ 2 * (1 / 2)) * (2 * (1 / 2) ≤ 2))%type.
+Example mult_unit_bounds_half `{lem : ExcludedMiddle} `{ua : Univalence}
+    : ((0 ≤ 2 * (1 / 2)) * (2 * (1 / 2) ≤ 2))%type.
 Proof. apply mult_unit_bounds; linarith. Qed.
-
-End Classical.

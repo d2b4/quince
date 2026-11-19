@@ -67,8 +67,8 @@ Section BetaLaw.
   Proof.
     assert (e : (fun t => beta_integrand a b (1 - t)) = beta_integrand b a)
       by exact (path_forall _ _ (beta_integrand_flip b a)).
-    exact (lintegral_unit_cut _ (fun t _ _ => Rlt_le_incl _ _ (beta_integrand_pos a b t))
-             (continuity_beta_integrand a b) _ _ (beta_head a b ha).2
+    exact (lintegral_unit_cut _ _
+             _ (fun t _ _ => Rlt_le_incl _ _ (beta_integrand_pos a b t)) (continuity_beta_integrand a b) (beta_head a b ha).2
              (transport (fun f => is_improper_left f 0 (/ 2) _) e^ (beta_head b a hb).2)).
   Qed.
 

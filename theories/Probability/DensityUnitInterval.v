@@ -45,11 +45,6 @@ From Quince.Probability Require Import UnitIntervalCuts.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 
@@ -57,42 +52,53 @@ Section DensityUnitInterval.
 
   Context `{HasTrChoice 0 nat}.
 
-  Context (g : R -> R) (hn : forall x, 0 < x -> x < 1 -> 0 ≤ g x)
-    (hc : forall x, 0 < x -> x < 1 -> continuity_pt g x).
-
   (** * 1. Cuts as Riemann integrals *)
 
-  Lemma continuous_on_unit (a b : R) (ha : 0 < a) (hb : b < 1) : continuous_on g a b.
+  Lemma continuous_on_unit `{lem : ExcludedMiddle} `{ua : Univalence}
+      (g : R -> R) (hc : forall x, 0 < x -> x < 1 -> continuity_pt g x)
+      (a b : R) (ha : 0 < a) (hb : b < 1) : continuous_on g a b.
   Proof. intros x l u. exact (hc x (Rlt_le_trans _ _ _ ha l) (Rle_lt_trans _ _ _ u hb)). Qed.
 
-  Lemma uend_hi_lt_1 (n : nat) : 1 - uend n < 1.
+  Lemma uend_hi_lt_1 `{lem : ExcludedMiddle} `{ua : Univalence} (n : nat) : 1 - uend n < 1.
   Proof. pose proof (uend_pos n). linarith. Qed.
 
-  Lemma riemann_unit (n : nat) : Riemann_integrable g (uend n) (1 - uend n).
+  Lemma riemann_unit `{lem : ExcludedMiddle} `{ua : Univalence}
+      (g : R -> R) (hc : forall x, 0 < x -> x < 1 -> continuity_pt g x)
+      (n : nat) : Riemann_integrable g (uend n) (1 - uend n).
   Proof.
     exact (continuity_implies_RiemannInt g _ _ (uend_le_hi n)
-             (continuous_on_unit _ _ (uend_pos n) (uend_hi_lt_1 n))).
+             (continuous_on_unit g hc _ _ (uend_pos n) (uend_hi_lt_1 n))).
   Qed.
 
-  Lemma continuous_on_piece_unit (n : nat) : continuous_on g (uend n) (1 - uend n).
-  Proof. exact (continuous_on_unit _ _ (uend_pos n) (uend_hi_lt_1 n)). Qed.
+  Lemma continuous_on_piece_unit `{lem : ExcludedMiddle} `{ua : Univalence}
+      (g : R -> R) (hc : forall x, 0 < x -> x < 1 -> continuity_pt g x)
+      (n : nat) : continuous_on g (uend n) (1 - uend n).
+  Proof. exact (continuous_on_unit g hc _ _ (uend_pos n) (uend_hi_lt_1 n)). Qed.
 
-  #[local] Instance measurable_piece_unit (n : nat) : IsMeasurableMap (piece_unit g n)
-    := measurable_piece_on g _ _ (uend_le_hi n) (continuous_on_piece_unit n).
+  #[local] Instance measurable_piece_unit `{lem : ExcludedMiddle} `{ua : Univalence}
+      (g : R -> R) (hc : forall x, 0 < x -> x < 1 -> continuity_pt g x)
+      (n : nat) : IsMeasurableMap (piece_unit g n)
+    := measurable_piece_on g _ _ (uend_le_hi n) (continuous_on_piece_unit g hc n).
 
   (** So [unit_cut g], the limit of its cuts, is measurable. *)
-  Theorem measurable_unit_cut : IsMeasurableMap (unit_cut g).
-  Proof. exact (measurable_real_lim _ measurable_piece_unit (unit_cut g) (piece_unit_cv g)). Qed.
+  Theorem measurable_unit_cut `{lem : ExcludedMiddle} `{ua : Univalence}
+      (g : R -> R) (hc : forall x, 0 < x -> x < 1 -> continuity_pt g x)
+      : IsMeasurableMap (unit_cut g).
+  Proof. exact (measurable_real_lim _ (measurable_piece_unit g hc) (unit_cut g) (piece_unit_cv g)). Qed.
 
-  Lemma integrable_piece_unit (n : nat) : IsIntegrable lebesgue (piece_unit g n).
-  Proof. exact (integrable_piece_on g _ _ (uend_le_hi n) (continuous_on_piece_unit n)). Qed.
+  Lemma integrable_piece_unit `{lem : ExcludedMiddle} `{ua : Univalence}
+      (g : R -> R) (hc : forall x, 0 < x -> x < 1 -> continuity_pt g x)
+      (n : nat) : IsIntegrable lebesgue (piece_unit g n).
+  Proof. exact (integrable_piece_on g _ _ (uend_le_hi n) (continuous_on_piece_unit g hc n)). Qed.
 
-  Lemma integral_piece_unit (n : nat)
-    : integral lebesgue (piece_unit g n) = RiemannInt g _ _ (riemann_unit n).
-  Proof. exact (lebesgue_riemann_on g _ _ (uend_le_hi n) (continuous_on_piece_unit n) _)^. Qed.
+  Lemma integral_piece_unit `{lem : ExcludedMiddle} `{ua : Univalence}
+      (g : R -> R) (hc : forall x, 0 < x -> x < 1 -> continuity_pt g x) (n : nat)
+    : integral lebesgue (piece_unit g n) = RiemannInt g _ _ (riemann_unit g hc n).
+  Proof. exact (lebesgue_riemann_on g _ _ (uend_le_hi n) (continuous_on_piece_unit g hc n) _)^. Qed.
 
   (** The right half of a cut is the mirror's integral on [[uend n, 1/2]]. *)
-  Lemma riemann_reflect (n : nat)
+  Lemma riemann_reflect `{lem : ExcludedMiddle} `{ua : Univalence}
+      (g : R -> R) (hc : forall x, 0 < x -> x < 1 -> continuity_pt g x) (n : nat)
     (p : Riemann_integrable g (/ 2) (1 - uend n))
     (q : Riemann_integrable (fun t => g (1 - t)) (uend n) (/ 2))
     : RiemannInt g (/ 2) (1 - uend n) p = RiemannInt (fun t => g (1 - t)) (uend n) (/ 2) q.
@@ -104,7 +110,7 @@ Section DensityUnitInterval.
     pose (k := clamped g (uend n) (1 - uend n)).
     assert (hcl : forall t, uend n ≤ t -> t ≤ / 2 -> g (1 - t) = k (1 - t)).
     { intros t l u. apply clamped_on; linarith. }
-    pose proof (continuity_clamped g _ _ (uend_le_hi n) (continuous_on_piece_unit n)) as cc.
+    pose proof (continuity_clamped g _ _ (uend_le_hi n) (continuous_on_piece_unit g hc n)) as cc.
     pose proof (cont_integrable _ cc) as ci.
     rewrite (RiemannInt_ext_on _ (fun t => k (1 - t)) _ _ q
                (continuity_implies_RiemannInt _ _ _ (Rlt_le_incl _ _ hl)
@@ -122,11 +128,11 @@ Section DensityUnitInterval.
 
   (** * 2. The Lebesgue integral on the unit interval *)
 
-  Context (l1 l2 : R) (h1 : is_improper_left g 0 (/ 2) l1)
-    (h2 : is_improper_left (fun t => g (1 - t)) 0 (/ 2) l2).
+  Context (l1 l2 : R).
 
   (** Each head, read along [uend n], tends to its limit. *)
-  Lemma head_uend_cv (f : R -> R) (l : R) (h : is_improper_left f 0 (/ 2) l)
+  Lemma head_uend_cv `{lem : ExcludedMiddle} `{ua : Univalence}
+      (f : R -> R) (l : R) (h : is_improper_left f 0 (/ 2) l)
     : Un_cv (fun n => RiemannInt f _ _
                         (fst h (uend n) (uend_pos n) (Rlt_le_incl _ _ (uend_lt_half n)))) l.
   Proof.
@@ -138,7 +144,10 @@ Section DensityUnitInterval.
     exact (leq_trans (leq_succ r) (leq_succ_r (leq_succ_r (leq_refl _)))).
   Qed.
 
-  Lemma riemann_unit_cv : Un_cv (fun n => RiemannInt g _ _ (riemann_unit n)) (l1 + l2).
+  Lemma riemann_unit_cv `{lem : ExcludedMiddle} `{ua : Univalence}
+      (g : R -> R) (hc : forall x, 0 < x -> x < 1 -> continuity_pt g x)
+      (h1 : is_improper_left g 0 (/ 2) l1) (h2 : is_improper_left (fun t => g (1 - t)) 0 (/ 2) l2)
+      : Un_cv (fun n => RiemannInt g _ _ (riemann_unit g hc n)) (l1 + l2).
   Proof.
     pose (le := fun n => Rlt_le_incl _ _ (uend_lt_half n)).
     pose (p1 := fun n => fst h1 (uend n) (uend_pos n) (le n)).
@@ -146,22 +155,23 @@ Section DensityUnitInterval.
     assert (p2 : forall n, Riemann_integrable g (/ 2) (1 - uend n)).
     { intro n. pose proof (uend_lt_half n). assert (l : / 2 ≤ 1 - uend n) by linarith.
       exact (continuity_implies_RiemannInt g _ _ l
-               (continuous_on_unit _ _ (Rinv_pos 2 Rlt_0_2) (uend_hi_lt_1 n))). }
+               (continuous_on_unit g hc _ _ (Rinv_pos 2 Rlt_0_2) (uend_hi_lt_1 n))). }
     refine (Un_cv_ext
               (fun n => RiemannInt g _ _ (p1 n) + RiemannInt (fun t => g (1 - t)) _ _ (q1 n)) _ _
               (fun n => _) (CV_plus _ _ _ _ (head_uend_cv g l1 h1) (head_uend_cv _ l2 h2))).
-    rewrite <- (riemann_reflect n (p2 n)).
-    exact (RiemannInt_Chasles g _ _ _ (p1 n) (p2 n) (riemann_unit n)).
+    rewrite <- (riemann_reflect g hc n (p2 n)).
+    exact (RiemannInt_Chasles g _ _ _ (p1 n) (p2 n) (riemann_unit g hc n)).
   Qed.
 
-  Theorem lintegral_unit_cut
+  Theorem lintegral_unit_cut `{lem : ExcludedMiddle} `{ua : Univalence}
+      (g : R -> R) (hn : forall x, 0 < x -> x < 1 -> 0 ≤ g x)
+      (hc : forall x, 0 < x -> x < 1 -> continuity_pt g x) (h1 : is_improper_left g 0 (/ 2) l1)
+      (h2 : is_improper_left (fun t => g (1 - t)) 0 (/ 2) l2)
     : lintegral lebesgue (fun x => of_real (unit_cut g x)) = of_real (l1 + l2).
   Proof.
-    exact (lintegral_increasing_cv lebesgue (piece_unit g) _ _ integrable_piece_unit
+    exact (lintegral_increasing_cv lebesgue (piece_unit g) _ _ (integrable_piece_unit g hc)
              (piece_unit_nonneg g hn) (piece_unit_inc g hn) (piece_unit_cv g)
-             (Un_cv_ext _ _ _ (fun n => (integral_piece_unit n)^) riemann_unit_cv)).
+             (Un_cv_ext _ _ _ (fun n => (integral_piece_unit g hc n)^) (riemann_unit_cv g hc h1 h2))).
   Qed.
 
 End DensityUnitInterval.
-
-End Classical.

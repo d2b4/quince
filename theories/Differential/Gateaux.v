@@ -39,26 +39,23 @@ From Quince.Differential Require Import FDeriv.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The Gâteaux derivative *)
 
-Definition HasGateauxAt {E : Type} `{Plus E, Scalar R E} (J : E -> R) (y : E) (dJ : E -> R)
+Definition HasGateauxAt `{lem : ExcludedMiddle} `{ua : Univalence}
+    {E : Type} `{Plus E, Scalar R E} (J : E -> R) (y : E) (dJ : E -> R)
   : Type
   := prod (IsModuleHom (R := R) dJ)
           (forall h, derivable_pt_lim (fun a => J (y + scalar a h)) 0 (dJ h)).
 
 Section Gateaux.
 
-  Context {E : Type} `{Plus E, Zero E, Neg E, Scalar R E} (nE : E -> R) `{!IsNormed E nE}.
-
-  Local Lemma plus_scalar_zero (y h : E) : y + scalar 0 h = y.
+  Local Lemma plus_scalar_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+      {E : Type} `{H : Plus E} `{H0 : Zero E} `{H1 : Neg E} `{H2 : Scalar R E} (nE : E -> R)
+      `{IsNormed0 : !IsNormed E nE} (y h : E) : y + scalar 0 h = y.
   Proof. rewrite (scalar_zero_l h). exact (monoid_unit_r y). Qed.
 
-  Lemma gateaux_unique `{Funext} (J : E -> R) (y : E) (dJ dJ' : E -> R)
+  Lemma gateaux_unique `{lem : ExcludedMiddle} `{ua : Univalence}
+      {E : Type} `{H : Plus E} `{H2 : Scalar R E} `{Funext} (J : E -> R) (y : E) (dJ dJ' : E -> R)
     (hJ : HasGateauxAt J y dJ) (hJ' : HasGateauxAt J y dJ')
     : dJ = dJ'.
   Proof.
@@ -69,7 +66,10 @@ Section Gateaux.
 
   (** For [|t| < δ / (‖h‖ + 1)] the step [t h] is in the ball of radius [δ], and the
       difference quotient minus [L h] is the remainder at [t h] divided by [t]. *)
-  Theorem fderiv_gateaux (J : E -> R) (y : E) (L : E -> R) (hJ : HasFDerivAt nE Rabs J y L)
+  Theorem fderiv_gateaux `{lem : ExcludedMiddle} `{ua : Univalence}
+      {E : Type} `{H : Plus E} `{H0 : Zero E} `{H1 : Neg E} `{H2 : Scalar R E} (nE : E -> R)
+      `{IsNormed0 : !IsNormed E nE}
+      (J : E -> R) (y : E) (L : E -> R) (hJ : HasFDerivAt nE Rabs J y L)
     : HasGateauxAt J y L.
   Proof.
     destruct hJ as [bl s]. refine (bounded_hom, _).
@@ -94,7 +94,7 @@ Section Gateaux.
     cbn beta in qe.
     assert (r : J (y + scalar (0 + t) h) - J (y + scalar 0 h) - L h * t
                 = fremainder J y L (scalar t h)).
-    { unfold fremainder. rewrite (Rplus_0_l t), plus_scalar_zero.
+    { unfold fremainder. rewrite (Rplus_0_l t), (plus_scalar_zero nE).
       rewrite (modulehom_scalar L). change (scalar t (L h)) with (t * L h). cring_paths. }
     rewrite r in qe. rewrite ns in b.
     pose proof (Rabs_pos_lt t nt) as pt.
@@ -114,25 +114,31 @@ Section Gateaux.
 
   (** * 3. Local extrema *)
 
-  Lemma gateaux_local_min (J : E -> R) (y : E) (dJ : E -> R) (hJ : HasGateauxAt J y dJ)
+  Lemma gateaux_local_min `{lem : ExcludedMiddle} `{ua : Univalence}
+      {E : Type} `{H : Plus E} `{H0 : Zero E} `{H1 : Neg E} `{H2 : Scalar R E} (nE : E -> R)
+      `{IsNormed0 : !IsNormed E nE} (J : E -> R) (y : E) (dJ : E -> R) (hJ : HasGateauxAt J y dJ)
     (h : E) (d : R) (pd : 0 < d) (hmin : forall a, Rabs a < d -> J y ≤ J (y + scalar a h))
     : dJ h = 0.
   Proof.
     refine (deriv_local_min _ 0 _ d (snd hJ h) pd _).
-    intros a ha. rewrite Rdist_0_r in ha. rewrite plus_scalar_zero. exact (hmin a ha).
+    intros a ha. rewrite Rdist_0_r in ha. rewrite (plus_scalar_zero nE). exact (hmin a ha).
   Qed.
 
-  Lemma gateaux_local_max (J : E -> R) (y : E) (dJ : E -> R) (hJ : HasGateauxAt J y dJ)
+  Lemma gateaux_local_max `{lem : ExcludedMiddle} `{ua : Univalence}
+      {E : Type} `{H : Plus E} `{H0 : Zero E} `{H1 : Neg E} `{H2 : Scalar R E} (nE : E -> R)
+      `{IsNormed0 : !IsNormed E nE} (J : E -> R) (y : E) (dJ : E -> R) (hJ : HasGateauxAt J y dJ)
     (h : E) (d : R) (pd : 0 < d) (hmax : forall a, Rabs a < d -> J (y + scalar a h) ≤ J y)
     : dJ h = 0.
   Proof.
     refine (deriv_local_max _ 0 _ d (snd hJ h) pd _).
-    intros a ha. rewrite Rdist_0_r in ha. rewrite plus_scalar_zero. exact (hmax a ha).
+    intros a ha. rewrite Rdist_0_r in ha. rewrite (plus_scalar_zero nE). exact (hmax a ha).
   Qed.
 
   (** The line through [y] in direction [h] stays in the ball of radius [d] for
       [|a| < d / (‖h‖ + 1)]. *)
-  Lemma line_in_ball (y h : E) (d : R) (pd : 0 < d)
+  Lemma line_in_ball `{lem : ExcludedMiddle} `{ua : Univalence}
+      {E : Type} `{H : Plus E} `{H0 : Zero E} `{H1 : Neg E} `{H2 : Scalar R E} (nE : E -> R)
+      `{IsNormed0 : !IsNormed E nE} (y h : E) (d : R) (pd : 0 < d)
     : {d' : R & prod (0 < d') (forall a, Rabs a < d' -> nE ((y + scalar a h) - y) < d)}.
   Proof.
     pose proof (normed_nonneg (abs := Rabs) (nrm := nE) h) as nh.
@@ -148,21 +154,27 @@ Section Gateaux.
     linarith.
   Qed.
 
-  Theorem fderiv_local_min (J : E -> R) (y : E) (L : E -> R) (hJ : HasFDerivAt nE Rabs J y L)
+  Theorem fderiv_local_min `{lem : ExcludedMiddle} `{ua : Univalence}
+      {E : Type} `{H : Plus E} `{H0 : Zero E} `{H1 : Neg E} `{H2 : Scalar R E} (nE : E -> R)
+      `{IsNormed0 : !IsNormed E nE}
+      (J : E -> R) (y : E) (L : E -> R) (hJ : HasFDerivAt nE Rabs J y L)
     (d : R) (pd : 0 < d) (hmin : forall z, nE (z - y) < d -> J y ≤ J z) (h : E)
     : L h = 0.
   Proof.
-    destruct (line_in_ball y h d pd) as [d' [pd' hd']].
-    exact (gateaux_local_min J y L (fderiv_gateaux J y L hJ) h d' pd'
+    destruct (line_in_ball nE y h d pd) as [d' [pd' hd']].
+    exact (gateaux_local_min nE J y L (fderiv_gateaux nE J y L hJ) h d' pd'
              (fun a ha => hmin _ (hd' a ha))).
   Qed.
 
-  Theorem fderiv_local_max (J : E -> R) (y : E) (L : E -> R) (hJ : HasFDerivAt nE Rabs J y L)
+  Theorem fderiv_local_max `{lem : ExcludedMiddle} `{ua : Univalence}
+      {E : Type} `{H : Plus E} `{H0 : Zero E} `{H1 : Neg E} `{H2 : Scalar R E} (nE : E -> R)
+      `{IsNormed0 : !IsNormed E nE}
+      (J : E -> R) (y : E) (L : E -> R) (hJ : HasFDerivAt nE Rabs J y L)
     (d : R) (pd : 0 < d) (hmax : forall z, nE (z - y) < d -> J z ≤ J y) (h : E)
     : L h = 0.
   Proof.
-    destruct (line_in_ball y h d pd) as [d' [pd' hd']].
-    exact (gateaux_local_max J y L (fderiv_gateaux J y L hJ) h d' pd'
+    destruct (line_in_ball nE y h d pd) as [d' [pd' hd']].
+    exact (gateaux_local_max nE J y L (fderiv_gateaux nE J y L hJ) h d' pd'
              (fun a ha => hmax _ (hd' a ha))).
   Qed.
 
@@ -170,13 +182,13 @@ End Gateaux.
 
 (** * 4. Examples *)
 
-Example hasgateauxat_unfold (J : R -> R) (y : R) (dJ : R -> R)
+Example hasgateauxat_unfold `{lem : ExcludedMiddle} `{ua : Univalence}
+    (J : R -> R) (y : R) (dJ : R -> R)
   : HasGateauxAt J y dJ
     = prod (IsModuleHom (R := R) dJ)
            (forall h, derivable_pt_lim (fun a => J (y + scalar a h)) 0 (dJ h))
   := idpath.
 
-Example hasgateauxat_id (x : R) : HasGateauxAt (fun y : R => y) x (fun v => v).
+Example hasgateauxat_id `{lem : ExcludedMiddle} `{ua : Univalence}
+    (x : R) : HasGateauxAt (fun y : R => y) x (fun v => v).
 Proof. exact (fderiv_gateaux Rabs _ x _ (hasfderivat_id x)). Qed.
-
-End Classical.

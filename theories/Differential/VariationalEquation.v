@@ -34,11 +34,6 @@ From Quince.Differential Require Import PicardMap PicardBounds PicardDependence.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section VariationalEquation.
 
   Context `{Funext} {n : nat} (a b : R) (hab : a ≤ b).
@@ -48,23 +43,27 @@ Section VariationalEquation.
 
   (** * 1. Linear fields *)
 
-  Context (A : R -> V -> V) (hA : forall t, IsModuleHom (A t)) (cA : IsContinuousField A)
-    (K : R) (K0 : 0 ≤ K) (hK : forall t v, a ≤ t -> t ≤ b -> nV (A t v) ≤ K * nV v).
-
-  Lemma linfield_minus (t : R) (y z : V) : A t (y - z) = A t y - A t z.
+  Lemma linfield_minus `{ua : Univalence}
+      (A : R -> V -> V) (hA : forall t, IsModuleHom (A t))
+      (t : R) (y z : V) : A t (y - z) = A t y - A t z.
   Proof.
     pose proof (hA t). rewrite (modulehom_plus (A t)). apply ap. exact (grouphom_inv (A t) z).
   Qed.
 
-  Lemma linfield_lipschitz (t : R) (y z : V) (t1 : a ≤ t) (t2 : t ≤ b)
+  Lemma linfield_lipschitz `{lem : ExcludedMiddle} `{ua : Univalence}
+      (A : R -> V -> V) (hA : forall t, IsModuleHom (A t)) (K : R)
+      (hK : forall t v, a ≤ t -> t ≤ b -> nV (A t v) ≤ K * nV v)
+      (t : R) (y z : V) (t1 : a ≤ t) (t2 : t ≤ b)
     : nV (A t y - A t z) ≤ K * nV (y - z).
-  Proof. rewrite <- linfield_minus. exact (hK t _ t1 t2). Qed.
+  Proof. rewrite <- (linfield_minus A hA). exact (hK t _ t1 t2). Qed.
 
   (** * 2. Solutions linear in the initial value *)
 
-  Context (Psi : V -> R -> V) (hPsi : forall v, solves_ivp A a b v (Psi v)).
+  Context (Psi : V -> R -> V).
 
-  Lemma variational_plus_solves (v w : V)
+  Lemma variational_plus_solves `{lem : ExcludedMiddle} `{ua : Univalence}
+      (A : R -> V -> V) (hA : forall t, IsModuleHom (A t))
+      (hPsi : forall v, solves_ivp A a b v (Psi v)) (v w : V)
     : solves_ivp A a b (v + w) (fun t => Psi v t + Psi w t).
   Proof.
     split.
@@ -73,7 +72,9 @@ Section VariationalEquation.
       exact (derivable_pt_lim_plus _ _ t _ _ (snd (hPsi v) t i t1 t2) (snd (hPsi w) t i t1 t2)).
   Qed.
 
-  Lemma variational_scalar_solves (r : R) (v : V)
+  Lemma variational_scalar_solves `{lem : ExcludedMiddle} `{ua : Univalence}
+      (A : R -> V -> V) (hA : forall t, IsModuleHom (A t))
+      (hPsi : forall v, solves_ivp A a b v (Psi v)) (r : R) (v : V)
     : solves_ivp A a b (scalar r v) (fun t => scalar r (Psi v t)).
   Proof.
     split.
@@ -82,24 +83,31 @@ Section VariationalEquation.
       exact (derivable_pt_lim_scal r _ t _ (snd (hPsi v) t i t1 t2)).
   Qed.
 
-  Theorem variational_hom (t : R) (t1 : a ≤ t) (t2 : t ≤ b) : IsModuleHom (fun v => Psi v t).
+  Theorem variational_hom `{lem : ExcludedMiddle} `{ua : Univalence}
+      (A : R -> V -> V) (hA : forall t, IsModuleHom (A t)) (cA : IsContinuousField A) (K : R)
+      (K0 : 0 ≤ K) (hK : forall t v, a ≤ t -> t ≤ b -> nV (A t v) ≤ K * nV v)
+      (hPsi : forall v, solves_ivp A a b v (Psi v))
+      (t : R) (t1 : a ≤ t) (t2 : t ≤ b) : IsModuleHom (fun v => Psi v t).
   Proof.
     split.
     - intros v w.
-      exact (ivp_unique_lipschitz a b hab A cA K K0 linfield_lipschitz (v + w) _ _
-               (hPsi (v + w)) (variational_plus_solves v w) t t1 t2).
+      exact (ivp_unique_lipschitz a b hab A cA K K0 (linfield_lipschitz A hA K hK) (v + w) _ _
+               (hPsi (v + w)) (variational_plus_solves A hA hPsi v w) t t1 t2).
     - intros r v.
-      exact (ivp_unique_lipschitz a b hab A cA K K0 linfield_lipschitz (scalar r v) _ _
-               (hPsi (scalar r v)) (variational_scalar_solves r v) t t1 t2).
+      exact (ivp_unique_lipschitz a b hab A cA K K0 (linfield_lipschitz A hA K hK) (scalar r v) _ _
+               (hPsi (scalar r v)) (variational_scalar_solves A hA hPsi r v) t t1 t2).
   Qed.
 
-  Theorem variational_bound (v : V) (t : R) (t1 : a ≤ t) (t2 : t ≤ b)
+  Theorem variational_bound `{lem : ExcludedMiddle} `{ua : Univalence}
+      (A : R -> V -> V) (hA : forall t, IsModuleHom (A t)) (cA : IsContinuousField A) (K : R)
+      (K0 : 0 ≤ K) (hK : forall t v, a ≤ t -> t ≤ b -> nV (A t v) ≤ K * nV v)
+      (hPsi : forall v, solves_ivp A a b v (Psi v)) (v : V) (t : R) (t1 : a ≤ t) (t2 : t ≤ b)
     : nV (Psi v t) ≤ nV v * exp (of_nat n * K * (t - a)).
   Proof.
-    pose proof (lipschitz_dependence a b hab A cA K K0 linfield_lipschitz v 0 (Psi v) (Psi 0)
+    pose proof (lipschitz_dependence a b hab A cA K K0 (linfield_lipschitz A hA K hK) v 0 (Psi v) (Psi 0)
                   (hPsi v) (hPsi 0) t t1 t2) as k.
     assert (z : Psi 0 t = 0).
-    { pose proof (@modulehom_scalar _ _ _ _ _ _ _ _ (variational_hom t t1 t2) 0 0) as e. cbn beta in e.
+    { pose proof (@modulehom_scalar _ _ _ _ _ _ _ _ (variational_hom A hA cA K K0 hK hPsi t t1 t2) 0 0) as e. cbn beta in e.
       assert (s0 : forall u : V, scalar (R := R) 0 u = 0).
       { intro u. apply path_forall. intro i. change (0 * u i = 0). cring_paths. }
       rewrite !s0 in e. exact e. }
@@ -114,12 +122,11 @@ End VariationalEquation.
 (** * 3. Examples *)
 
 (** The zero field: its solutions are the constants, and [Ψ v t = v]. *)
-Example variational_zero_const `{Funext} {n : nat} (a b : R) (v : fvec (R := R) n)
+Example variational_zero_const `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{Funext} {n : nat} (a b : R) (v : fvec (R := R) n)
   : solves_ivp (fun _ (y : fvec (R := R) n) => 0) a b v (fun _ => v).
 Proof.
   split.
   - reflexivity.
   - intros t i _ _. exact (derivable_pt_lim_const (v i) t).
 Qed.
-
-End Classical.

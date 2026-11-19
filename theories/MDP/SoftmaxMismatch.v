@@ -54,11 +54,6 @@ From Quince.MDP Require Import Pmf Mdp BellmanResidual StochasticPolicy
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Lemma 8 with any start weights *)
 
 Section Mismatch.
@@ -82,14 +77,15 @@ Section Mismatch.
   Local Notation gap := (fsum (fun s => ρ s * (Vσ s - V s))).
 
   (** The occupancy of [π_θ] is [1 - γ] times SoftmaxGradient's visits. *)
-  Lemma occupancy_softmax (x : X) : dθ x = (1 - γ) * N x.
+  Lemma occupancy_softmax `{lem : ExcludedMiddle} `{ua : Univalence} (x : X) : dθ x = (1 - γ) * N x.
   Proof.
     unfold occupancy, occ_expect, softmax_visits. rewrite fsum_mult_l.
     apply fsum_ext. intros s. cring_paths.
   Qed.
 
   (** [Σ_x |g(x, σ x)| ≤ √S √G]. *)
-  Lemma grad_sigma_abs : fsum (fun x => Rabs (g x (σ x))) ≤ sqrt n * sqrt G.
+  Lemma grad_sigma_abs `{lem : ExcludedMiddle} `{ua : Univalence}
+      : fsum (fun x => Rabs (g x (σ x))) ≤ sqrt n * sqrt G.
   Proof.
     pose proof (fsum_abs_sq (fun x => g x (σ x))) as h. cbv beta in h.
     pose proof (grad_sigma_sq t reward acts ne γ hγ0 hγ1 μ σ hσ θ) as k.
@@ -102,7 +98,8 @@ Section Mismatch.
     exact (Rmult_le_compat_l _ _ _ hn k).
   Qed.
 
-  Theorem softmax_lojasiewicz_occupancy (c C : R) (hρ : forall s, 0 ≤ ρ s)
+  Theorem softmax_lojasiewicz_occupancy `{lem : ExcludedMiddle} `{ua : Univalence}
+      (c C : R) (hρ : forall s, 0 ≤ ρ s)
     (hc0 : 0 ≤ c) (hc : forall x, c ≤ p x (σ x)) (hC0 : 0 ≤ C) (hC : forall x, dσ x ≤ C * dθ x)
     : c * gap ≤ sqrt n * C * sqrt G.
   Proof.
@@ -150,7 +147,7 @@ Section Mismatch.
 
   Context (hμ : forall x, 0 < μ x).
 
-  Lemma occupancy_softmax_pos (x : X) : 0 < dθ x.
+  Lemma occupancy_softmax_pos `{lem : ExcludedMiddle} `{ua : Univalence} (x : X) : 0 < dθ x.
   Proof.
     pose proof (Rlt_minus_pos _ _ hγ1) as hg.
     rewrite occupancy_softmax.
@@ -158,7 +155,8 @@ Section Mismatch.
     exact (Rmult_lt_0_compat _ _ hg (Rlt_le_trans _ _ _ (hμ x) h)).
   Qed.
 
-  Lemma occupancy_le_mismatch (x : X) : dσ x ≤ mismatch_coeff dσ dθ * dθ x.
+  Lemma occupancy_le_mismatch `{lem : ExcludedMiddle} `{ua : Univalence}
+      (x : X) : dσ x ≤ mismatch_coeff dσ dθ * dθ x.
   Proof.
     pose proof (occupancy_softmax_pos x) as hd.
     refine (Rle_rewrite_l _ (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ hd)
@@ -166,17 +164,17 @@ Section Mismatch.
     cfield_paths. repeat split; positivity.
   Qed.
 
-  Theorem softmax_lojasiewicz_mismatch (c : R) (hρ : forall s, 0 ≤ ρ s)
+  Theorem softmax_lojasiewicz_mismatch `{lem : ExcludedMiddle} `{ua : Univalence}
+      (c : R) (hρ : forall s, 0 ≤ ρ s)
     (hc0 : 0 ≤ c) (hc : forall x, c ≤ p x (σ x))
     : c * gap ≤ sqrt n * mismatch_coeff dσ dθ * sqrt G.
   Proof.
     exact (softmax_lojasiewicz_occupancy c _ hρ hc0 hc (fmax_nonneg _) occupancy_le_mismatch).
   Qed.
 
-  Context (hμ1 : fsum μ = 1) (hρ0 : forall s, 0 ≤ ρ s) (hρ1 : fsum ρ = 1).
-
   (** For distributions [μ] and [ρ] the mismatch coefficient is at least 1. *)
-  Lemma mismatch_ge_one : 1 ≤ mismatch_coeff dσ dθ.
+  Lemma mismatch_ge_one `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hμ1 : fsum μ = 1) (hρ1 : fsum ρ = 1) : 1 ≤ mismatch_coeff dσ dθ.
   Proof.
     pose proof (occupancy_sum t γ hγ0 hγ1 σ ρ) as e. rewrite hρ1 in e.
     pose proof (occupancy_sum (pol_kernel t acts (softmax acts ne θ)) γ hγ0 hγ1 pol_rule μ) as e'.
@@ -185,7 +183,7 @@ Section Mismatch.
     rewrite e, <- fsum_mult_l, e' in k. refine (Rle_rewrite_r _ k). cring_paths.
   Qed.
 
-  Lemma state_count_ge_one : 1 ≤ n.
+  Lemma state_count_ge_one `{lem : ExcludedMiddle} `{ua : Univalence} (hμ1 : fsum μ = 1) : 1 ≤ n.
   Proof.
     pose proof (occupancy_sum (pol_kernel t acts (softmax acts ne θ)) γ hγ0 hγ1 pol_rule μ) as e.
     rewrite hμ1 in e. refine (transport (fun z => z ≤ n) e (fsum_le _ _ (fun x => _))).
@@ -195,14 +193,16 @@ Section Mismatch.
 
   (** Lemma 8 in the paper's form,
       [‖∇V_θ(μ)‖₂ ≥ c (V^σ(ρ) - V_θ(ρ)) / (√S ‖d^σ_ρ / d^{π_θ}_μ‖_∞)]. *)
-  Theorem softmax_lojasiewicz_mei (c : R) (hc0 : 0 ≤ c) (hc : forall x, c ≤ p x (σ x))
+  Theorem softmax_lojasiewicz_mei `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hμ1 : fsum μ = 1) (hρ0 : forall s, 0 ≤ ρ s) (hρ1 : fsum ρ = 1)
+      (c : R) (hc0 : 0 ≤ c) (hc : forall x, c ≤ p x (σ x))
     : c * / (sqrt n * mismatch_coeff dσ dθ) * gap ≤ sqrt G.
   Proof.
     pose proof (softmax_lojasiewicz_mismatch c hρ0 hc0 hc) as h.
     assert (hK : 0 < sqrt n * mismatch_coeff dσ dθ).
     { apply Rmult_lt_0_compat.
-      - apply sqrt_lt_pos. pose proof state_count_ge_one. linarith.
-      - pose proof mismatch_ge_one. linarith. }
+      - apply sqrt_lt_pos. pose proof (state_count_ge_one hμ1). linarith.
+      - pose proof (mismatch_ge_one hμ1 hρ1). linarith. }
     pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ (Rinv_pos _ hK)) h) as k.
     set (K := sqrt n * mismatch_coeff dσ dθ) in *. clearbody K.
     refine (Rle_rewrite_l _ (Rle_rewrite_r _ k)).
@@ -211,5 +211,3 @@ Section Mismatch.
   Qed.
 
 End Mismatch.
-
-End Classical.
