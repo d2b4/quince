@@ -1573,7 +1573,7 @@ the repository.
 ## The Gamma function (b4a)
 
 Ready, in two sessions, (b4a1) and (b4a2); (b4a1a) landed on 2026-11-18,
-and (b4a1b) and (b4a2) remain (see "Split" below). This row is the fact that
+(b4a1b) on 2026-11-19, and (b4a2) remains (see "Split" below). This row is the fact that
 (b4b), (c2c) and the last three parts of (d3) wait on: `Γ` is holomorphic
 on `Re s > 0`, with `Γ' (s) = ∫₀^∞ tˢ⁻¹ ln t · e⁻ᵗ dt`. Flajolet and
 Sedgewick's appendix B.3 (p. 744) continues `Γ` from that half-plane and
@@ -2099,7 +2099,9 @@ are this row.
   `Analysis/ImproperComplex` (9, 10, with linearity) and
   `Complex/CImproperDerivative` (11, through `CPowerDerivative`'s
   `C_derivable_of_quadratic`, with the remainder's bound `2 |h|² L`), and
-  (b4a1b), lemmas 1–8, to land as `Complex/CGammaPower`. Lemma 5 needs a
+  (b4a1b), lemmas 1–8, which landed on 2026-11-19 as `Complex/CGammaPower`
+  (lemma 5 with constant 1, by `C_infinite_sum_Cmod_le`; lemma 6 without
+  `0 < t`, so (b4a2)'s lemma 14 calls it with no positivity argument). Lemma 5 needs a
   bound valid for every `w`, not only near `0` (`C_ps_quadratic` gives
   only a local one): the series route is `Cexp w − 1 − w` as the sum of
   the terms from index 2, its parts bounded by the moduli
