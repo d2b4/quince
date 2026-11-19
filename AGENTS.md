@@ -62,7 +62,9 @@ coding-agent sessions from the mathematical literature. The library is
   `scripts/test_verify.py` and the `rocq-search` skill's,
   `scripts/check_standards.py`, and the assumption audit
   `scripts/check_assumptions.py` (with its tests), which fails when a
-  `Theorem` rests on an axiom `audit/allowed-axioms.txt` does not list.
+  `Theorem` rests on an axiom `audit/allowed-axioms.txt` does not list,
+  or takes `ExcludedMiddle` without using it and is not listed in
+  `audit/lem-exceptions.txt`.
 - Do not edit `_opam/`, `_build/`, or the lock file by hand. Change
   `quince.opam`, then run `make setup` and `make lock`.
 

@@ -1,0 +1,11 @@
+# Theorems that take ExcludedMiddle as a hypothesis although their proofs
+# never reach ExcludedMiddle.LEM, one per line, fully qualified, then the
+# reason. scripts/check_assumptions.py, run by `make verify`, fails any
+# other such theorem, and any entry here that no longer names one (owner,
+# 2026-11-18, docs/process/decisions.md, item 3 of the split request).
+# Print Assumptions follows a theorem's proof term, not its statement, so
+# the usual reason is a statement naming a definition that uses excluded
+# middle. An entry leaves when that definition stops using it.
+
+Quince.MDP.PmfExpectation.pmf_expect_ret its statement names MDP/Pmf.pmf_ret, which uses excluded middle through Reals/Inequalities.Rlt_0_1 (proved by trichotomy)
+Quince.MDP.PmfExpectation.pmf_expect_bind its statement names MDP/Pmf.pmf_bind, which uses excluded middle (Print Assumptions MDP.Pmf.pmf_bind names ExcludedMiddle.LEM)

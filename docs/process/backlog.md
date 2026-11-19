@@ -21,10 +21,10 @@ maintain status columns. Pitfalls met while proving are in
   excluded middle when its proof reaches any classical instance
   (`linarith`, `Rle` lemmas through the ordered field, `Rinv`,
   `Rabs`/`Rmax`/`Rmin` by trichotomy), and the per-theorem binders of
-  `Fourier/` keep it whether used or not (the check of item 3 of the
-  split request will find those). Next, by the owner's order: the check
-  in `scripts/check_assumptions.py`, then the constructive route's plan
-  in `docs/plans/`, assessing stable goals first.
+  `Fourier/` keep it where used (the check of item 3 of the split
+  request, step (19), found every one of them using it). Next, by the
+  owner's order: the constructive route's plan in `docs/plans/`,
+  assessing stable goals first.
 - 2026-11-18: the stable `Rle` (`cut_le`, or `~ (y < x)`), which the
   owner's addendum of 2026-11-18 puts in the split's scratch trial, was
   not tried in step (18): the split's trial took the session. It needs

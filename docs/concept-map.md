@@ -262,6 +262,17 @@ axioms (pitfall in `tactics-unification.md`; one file,
 scratch copy first; the audit's theorems on excluded middle went from
 2,655 to 2,577 of 4,425, on univalence unchanged at 2,821 (backlog,
 with the command). The stable `Rle` was not tried (backlog).
+Step (19), 2026-11-18: the check of item 3 of the split request.
+`scripts/check_assumptions.py` fails a theorem whose assumptions name
+`ExcludedMiddle.ExcludedMiddle` but not `ExcludedMiddle.LEM`, unless
+`audit/lem-exceptions.txt` lists it with a reason, and fails an entry
+there that names no such theorem; fixtures in
+`scripts/test_check_assumptions.py`. Of 4,425 theorems it found two,
+`MDP/PmfExpectation`'s `pmf_expect_ret` and `pmf_expect_bind`, both
+listed: their statements name `pmf_ret` and `pmf_bind`, which use
+excluded middle (`pmf_ret` through `Rlt_0_1`, proved by trichotomy),
+while their proofs do not, and `Print Assumptions` follows the proof
+term only. The per-theorem binders of `Fourier/` all use it.
 Owner request, 2026-11-18 (docs/process/decisions.md, "split the
 reals' structure"): finish the switch first, then split `Reals/Dedekind`
 into a constructive layer (ring, strict order, apartness, Archimedean
@@ -283,8 +294,8 @@ route planned in `docs/plans/`, assessing stable goals first; every
 `Section Classical` block dissolved into per-theorem bindings, file by
 file as the route reaches it; the stale "no `ExcludedMiddle`" rows and
 `README.md` lines 36–39 reworded within the gap's batches (the
-README's, in step (17)). Left: the check, the stable `Rle` trial and
-the constructive route; a `Hint Resolve` of a lemma that takes the
+README's, in step (17)). Left: the stable `Rle` trial and the
+constructive route (the check landed in step (19)); a `Hint Resolve` of a lemma that takes the
 hypotheses becomes `Hint Extern ... simple apply` (`auto` drops it
 otherwise). Since the switch, every map row's note "no `ExcludedMiddle`" (about fifty, in
 sections 2, 4, 5, 6, 14, 15, 23 and 25) is checked against its theorems'
@@ -293,8 +304,8 @@ bindings on the cuts, where `R_archimedean_field` and `Rinv` take
 reworded, as S25-7's fix did for section 25 (2026-11-18). The audit
 lists no axiom of the reals and the Axioms paragraph of
 `docs/standards/proofs.md` says so since step (17); the gap is done
-when, in addition, the check and the reworded rows have landed (the
-split landed in step (18)).
+when, in addition, the reworded rows have landed (the split landed in
+step (18), the check in step (19)).
 
 ## Known defects, in the order the process takes them
 

@@ -96,7 +96,13 @@ that `audit/allowed-axioms.txt` does not list: an `Admitted` reached,
 or an axiom outside the trust base. The allowlist holds the kernel's
 axioms (the reals' ten left it on 2026-11-18). Adding or retiring an axiom means
 editing the allowlist as well as the list above. Each run also prints
-how many theorems rest on each axiom group and how many on none. A headline result is stated as a `Theorem`
+how many theorems rest on each axiom group and how many on none. It
+also fails a theorem that takes `ExcludedMiddle` without using it (its
+assumptions name `ExcludedMiddle.ExcludedMiddle` but not
+`ExcludedMiddle.LEM`): drop the binder, or list the theorem in
+`audit/lem-exceptions.txt` with the reason, usually a statement naming a
+definition that uses excluded middle, since `Print Assumptions` follows
+the proof, not the statement. A headline result is stated as a `Theorem`
 so the audit covers it.
 
 **`Admitted`** does not ship on `main` unless the proof carries the

@@ -15,6 +15,17 @@ base does, so its diff is the one to review. Each run prints, without
 recording it, how many theorems rest on each axiom group and how many
 on none.
 
+It also fails a theorem that takes excluded middle without using it:
+one whose assumptions name `ExcludedMiddle.ExcludedMiddle` (the class,
+bound as a hypothesis) but not `ExcludedMiddle.LEM` (the axiom an
+instance gives), unless audit/lem-exceptions.txt lists it with the
+reason it needs the binder (owner, 2026-11-18, docs/process/decisions.md,
+item 3 of the split request). `Print Assumptions` follows the proof
+term, not the statement, so a theorem whose statement names a
+definition that uses excluded middle, and whose proof does not, is a
+genuine exception. An entry that names no such theorem fails as well,
+so the list does not outlive its reasons.
+
 A failure is printed to stderr as "assumptions: ..."; with none the
 last line, on stdout, counts the theorems checked. Standard library
 only.
@@ -31,6 +42,12 @@ import sys
 
 AUDIT_OUT = os.path.join("audit", "Assumptions.out")
 ALLOWED = os.path.join("audit", "allowed-axioms.txt")
+LEM_EXCEPTIONS = os.path.join("audit", "lem-exceptions.txt")
+
+# The class a theorem takes excluded middle as, and the axiom that using
+# an instance of it reaches.
+LEM_CLASS = "ExcludedMiddle.ExcludedMiddle"
+LEM_AXIOM = "ExcludedMiddle.LEM"
 
 # The number of audit files; audit/dune names each of them.
 SHARDS = 12
@@ -141,6 +158,46 @@ def read_allowed(root):
         return {line.split()[0] for line in h if line.strip() and not line.startswith("#")}
 
 
+def parse_lem_exceptions(text):
+    """({theorem: reason}, [failure messages]) from the text of
+    audit/lem-exceptions.txt: one theorem per line, fully qualified,
+    then its reason; `#` begins a comment line."""
+    exceptions, failures = {}, []
+    for line in text.splitlines():
+        if not line.strip() or line.lstrip().startswith("#"):
+            continue
+        name, _, reason = line.strip().partition(" ")
+        if not reason.strip():
+            failures.append(f"assumptions: {LEM_EXCEPTIONS} lists {name} without a reason")
+        exceptions[name] = reason.strip()
+    return exceptions, failures
+
+
+def read_lem_exceptions(root):
+    with open(os.path.join(root, LEM_EXCEPTIONS), encoding="utf-8") as h:
+        return parse_lem_exceptions(h.read())
+
+
+def lem_unused(theorems, blocks):
+    """The theorems that take excluded middle and never use it."""
+    return [t for t, b in zip(theorems, blocks) if LEM_CLASS in b and LEM_AXIOM not in b]
+
+
+def check_lem(theorems, blocks, exceptions):
+    """The failure messages: a theorem taking excluded middle without
+    using it that the exceptions do not list, and an exception naming
+    no such theorem."""
+    unused = lem_unused(theorems, blocks)
+    failures = [f"assumptions: {t} takes ExcludedMiddle but its proof never uses it "
+                f"(no {LEM_AXIOM}); drop the binder, or list it in {LEM_EXCEPTIONS} "
+                f"with the reason it needs it"
+                for t in unused if t not in exceptions]
+    failures += [f"assumptions: {LEM_EXCEPTIONS} lists {t}, which is no theorem taking "
+                 f"ExcludedMiddle without using it; remove the entry"
+                 for t in sorted(set(exceptions) - set(unused))]
+    return failures
+
+
 def summary(blocks):
     """Lines counting the theorems that rest on some member of each
     group, on each name in no group, and on nothing."""
@@ -191,11 +248,16 @@ def main(argv):
     print("assumptions: theorems resting on each axiom group")
     print("\n".join(summary(blocks)))
     failures = check(theorems, blocks, read_allowed(root))
+    exceptions, exception_failures = read_lem_exceptions(root)
+    failures += exception_failures + check_lem(theorems, blocks, exceptions)
+    print(f"  ExcludedMiddle taken but unused: {len(lem_unused(theorems, blocks))}"
+          f" ({len(exceptions)} listed in {LEM_EXCEPTIONS})")
     for f in failures:
         print(f, file=sys.stderr)
     if failures:
         return 1
-    print(f"assumptions: {len(theorems)} theorems rest only on axioms {ALLOWED} allows")
+    print(f"assumptions: {len(theorems)} theorems rest only on axioms {ALLOWED} allows,"
+          f" and each that takes ExcludedMiddle uses it or is listed in {LEM_EXCEPTIONS}")
     return 0
 
 

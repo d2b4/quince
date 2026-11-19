@@ -41,6 +41,28 @@ Foo.stuck_lemma : True
 ExcludedMiddle.ExcludedMiddle : Type
 """
 
+# Four results: excluded middle bound and used; bound and unused; bound
+# and unused again; not bound.
+LEM_OUTPUT = """\
+Axioms:
+ExcludedMiddle.LEM : forall (_ : ExcludedMiddle.ExcludedMiddle) (P : Type), P
+ExcludedMiddle.ExcludedMiddle : Type
+Axioms:
+ExcludedMiddle.ExcludedMiddle : Type
+Universe.Univalence : Type
+Axioms:
+ExcludedMiddle.ExcludedMiddle : Type
+Closed under the global context
+"""
+
+LEM_EXCEPTIONS = """\
+# a comment
+Quince.A.unused_listed its statement names a classical definition
+
+Quince.A.used it uses excluded middle after all
+Quince.A.no_reason
+"""
+
 
 def cases():
     yield ("theorems outside comments, in order",
@@ -57,6 +79,27 @@ def cases():
            ["  funext: 1", "  univalence: 1", "  lem: 2", "  Foo.stuck_lemma: 1", "  none: 1"])
     yield ("the audit file requires each module once",
            c.audit_text([("A.B", ["t", "u"])]).count("From Quince Require A.B."), 1)
+    lem_blocks = c.parse_output(LEM_OUTPUT)
+    lem_theorems = ["Quince.A.used", "Quince.A.unused", "Quince.A.unused_listed", "Quince.A.none"]
+    yield ("excluded middle bound without its axiom is unused",
+           c.lem_unused(lem_theorems, lem_blocks), ["Quince.A.unused", "Quince.A.unused_listed"])
+    exceptions, failures = c.parse_lem_exceptions(LEM_EXCEPTIONS)
+    yield ("an exception keeps its reason",
+           exceptions["Quince.A.unused_listed"], "its statement names a classical definition")
+    yield ("an exception without a reason fails",
+           failures, ["assumptions: audit/lem-exceptions.txt lists Quince.A.no_reason without a reason"])
+    yield ("an unlisted unused binder fails, and so does an entry naming no such theorem",
+           c.check_lem(lem_theorems, lem_blocks, exceptions),
+           ["assumptions: Quince.A.unused takes ExcludedMiddle but its proof never uses it "
+            "(no ExcludedMiddle.LEM); drop the binder, or list it in audit/lem-exceptions.txt "
+            "with the reason it needs it",
+            "assumptions: audit/lem-exceptions.txt lists Quince.A.no_reason, which is no theorem "
+            "taking ExcludedMiddle without using it; remove the entry",
+            "assumptions: audit/lem-exceptions.txt lists Quince.A.used, which is no theorem "
+            "taking ExcludedMiddle without using it; remove the entry"])
+    yield ("every unused binder listed passes",
+           c.check_lem(lem_theorems, lem_blocks,
+                       {"Quince.A.unused": "r", "Quince.A.unused_listed": "r"}), [])
     mods = [(f"M{i}", ["t"]) for i in range(25)]
     yield ("the shards keep every module once, in order",
            [m for part in c.shards(mods) for m in part], mods)
