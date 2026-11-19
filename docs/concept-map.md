@@ -340,6 +340,17 @@ hypotheses.
 Step (26), 2026-11-19: the `PropExt` trial, landed for the cuts of
 `Numbers/` only (`Hierarchy/PropExt`); `Reals/Dedekind` keeps
 `Univalence`, and what broke there is in the backlog for the owner.
+Step (27), 2026-11-19: the simple sections outside `Analysis/`,
+`Reals/` and `Measure/` dissolved as in step (25): 62 files (`Complex/`,
+`DeepLearning/`, `Complexity/`, `Probability/`, `MDP/`, `Differential/`,
+`Learning/`, `Tensor/`, `Topology/`, `Experiments/`, `Optimization/`),
+each declaration binding what `About` showed the section discharged to
+it (of 650: 478 both, 69 only `Univalence`, 103 neither). `About` before
+and after agrees on every one but `Tensor/VectorBackprop`'s eliminator
+`vexpr_rect`, which now takes the two as parameters, explicitly, as an
+eliminator does; `Build_Density` and `VectorBackprop`'s constructors
+keep them implicit by an `Arguments` line. Left as simple: `Analysis/`
+99, `Reals/` 12, `Measure/` 12.
 Owner request, 2026-11-18 (docs/process/decisions.md, "split the
 reals' structure"): finish the switch first, then split `Reals/Dedekind`
 into a constructive layer (ring, strict order, apartness, Archimedean

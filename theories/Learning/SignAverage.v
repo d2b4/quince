@@ -36,11 +36,6 @@ From Quince.Probability Require Import FiniteSpace Expectation.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Signs and the sign space *)
 
 (** The real sign [1] or [-1] of a boolean. *)
@@ -79,7 +74,7 @@ Example equiv_sign_ext_last `{Funext} (t : Fin 2 -> Bool)
   := idpath.
 
 (** A sum over sign vectors on [m + 1] coordinates, by the last sign. *)
-Lemma fsum_sign_succ `{Funext} (m : nat) (g : (Fin (S m) -> Bool) -> R)
+Lemma fsum_sign_succ `{ua : Univalence} `{Funext} (m : nat) (g : (Fin (S m) -> Bool) -> R)
   : fsum g = fsum (fun t : Fin m -> Bool => g (sign_ext t true) + g (sign_ext t false)).
 Proof.
   refine ((fsum_equiv (equiv_sign_ext m) g)^ @ _).
@@ -88,16 +83,16 @@ Proof.
 Qed.
 
 (** The mass of one sign vector. *)
-Definition sign_mass (m : nat) : R := pow (/ 2) m.
+Definition sign_mass `{lem : ExcludedMiddle} `{ua : Univalence} (m : nat) : R := pow (/ 2) m.
 
-Example sign_mass_one : sign_mass 1 = / 2 * 1 := idpath.
+Example sign_mass_one `{lem : ExcludedMiddle} `{ua : Univalence} : sign_mass 1 = / 2 * 1 := idpath.
 
-Lemma sign_mass_nonneg (m : nat) : 0 ≤ sign_mass m.
+Lemma sign_mass_nonneg `{lem : ExcludedMiddle} `{ua : Univalence} (m : nat) : 0 ≤ sign_mass m.
 Proof.
   exact (pow_le _ m (Rlt_le_incl _ _ (Rinv_pos _ Rlt_0_2))).
 Qed.
 
-Lemma sign_mass_sum `{Funext} (m : nat)
+Lemma sign_mass_sum `{lem : ExcludedMiddle} `{ua : Univalence} `{Funext} (m : nat)
   : fsum (fun _ : Fin m -> Bool => sign_mass m) = 1.
 Proof.
   induction m as [| m IH].
@@ -107,17 +102,18 @@ Proof.
 Qed.
 
 (** The uniform signs on [m] coordinates. *)
-Definition sign_space `{Funext} (m : nat) : FinProbSpace
+Definition sign_space `{lem : ExcludedMiddle} `{ua : Univalence} `{Funext} (m : nat) : FinProbSpace
   := Build_FinProbSpace (Fin m -> Bool) _ (fun _ => sign_mass m)
        {| fin_mass_nonneg := fun _ => sign_mass_nonneg m ;
           fin_mass_sum := sign_mass_sum m |}.
 
-Example sign_space_mass `{Funext} (s : Fin 3 -> Bool)
+Example sign_space_mass `{lem : ExcludedMiddle} `{ua : Univalence} `{Funext} (s : Fin 3 -> Bool)
   : fp_mass (sign_space 3) s = sign_mass 3
   := idpath.
 
 (** An average over [m + 1] signs averages over the last sign. *)
-Lemma expect_sign_succ `{Funext} (m : nat) (g : (Fin (S m) -> Bool) -> R)
+Lemma expect_sign_succ `{lem : ExcludedMiddle} `{ua : Univalence}
+  `{Funext} (m : nat) (g : (Fin (S m) -> Bool) -> R)
   : expect (sign_space (S m)) g
     = expect (sign_space m) (fun t => (g (sign_ext t true) + g (sign_ext t false)) / 2).
 Proof.
@@ -128,7 +124,8 @@ Qed.
 (** * 2. The exponential moment of a signed sum *)
 
 (** [cosh x ≤ e^{x²/2}]: Hoeffding's lemma for a fair sign. *)
-Lemma cosh_le_exp (x : R) : (exp x + exp (- x)) / 2 ≤ exp (x * x / 2).
+Lemma cosh_le_exp `{lem : ExcludedMiddle} `{ua : Univalence}
+  (x : R) : (exp x + exp (- x)) / 2 ≤ exp (x * x / 2).
 Proof.
   assert (h0 : 0 ≤ / (2 : R)) by exact (Rlt_le_incl _ _ (Rinv_pos _ Rlt_0_2)).
   assert (h1 : / (2 : R) ≤ 1) by linarith.
@@ -142,7 +139,8 @@ Proof.
 Qed.
 
 (** [E_σ e^{λ Σ_j σ_j a_j} ≤ e^{λ² Σ_j a_j² / 2}]. *)
-Lemma sign_mgf `{Funext} (m : nat) (a : Fin m -> R) (lam : R)
+Lemma sign_mgf `{lem : ExcludedMiddle} `{ua : Univalence}
+  `{Funext} (m : nat) (a : Fin m -> R) (lam : R)
   : expect (sign_space m) (fun s => exp (lam * signed_sum s a))
     ≤ exp (lam * lam * sum_fin m (fun j => a j * a j) / 2).
 Proof.
@@ -184,7 +182,8 @@ Qed.
 (** * 3. Jensen's inequality for exp *)
 
 (** [e^{E g} ≤ E e^g], from the tangent line of [exp] at [E g]. *)
-Lemma exp_expect_le {P : FinProbSpace} (g : fp_outcome P -> R)
+Lemma exp_expect_le `{lem : ExcludedMiddle} `{ua : Univalence}
+  {P : FinProbSpace} (g : fp_outcome P -> R)
   : exp (expect P g) ≤ expect P (fun w => exp (g w)).
 Proof.
   set (mu := expect P g).
@@ -196,11 +195,10 @@ Proof.
 Qed.
 
 (** An expectation of a finite sum is the sum of the expectations. *)
-Lemma expect_fsum {P : FinProbSpace} {I : Type} `{Finite I} (f : I -> fp_outcome P -> R)
+Lemma expect_fsum `{ua : Univalence}
+  {P : FinProbSpace} {I : Type} `{Finite I} (f : I -> fp_outcome P -> R)
   : expect P (fun w => fsum (fun i => f i w)) = fsum (fun i => expect P (f i)).
 Proof.
   unfold expect. refine (fsum_ext _ _ (fun w => (fsum_mult_r _ _)) @ _).
   exact (fsum_swap _).
 Qed.
-
-End Classical.

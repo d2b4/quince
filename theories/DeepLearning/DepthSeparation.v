@@ -48,11 +48,6 @@ From Quince.DeepLearning Require Import Feedforward PiecewiseLinear ReluPiecewis
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Counting knots *)
 
 Lemma ffnet_depth_succ {n m : nat} (N : ffnet n m) : ffnet_depth N = S (nat_pred (ffnet_depth N)).
@@ -62,7 +57,8 @@ Proof. destruct N; reflexivity. Qed.
     knot list [l] of piecewise-linear inputs becomes one with
     [length l' + 2 ≤ (w + 1)ʰ (length l + 2)], [h] the number of hidden
     layers. *)
-Theorem ffnet_knots_vec {n m : nat} (N : ffnet n m) (w : nat) (hw : ffnet_width_le N w)
+Theorem ffnet_knots_vec `{lem : ExcludedMiddle} `{ua : Univalence}
+  {n m : nat} (N : ffnet n m) (w : nat) (hw : ffnet_width_le N w)
   (X : R -> fvec (R := R) n) (a b : R) (l : list R) (hX : IsPwlVecOn X a b l)
   : {l' : list R & (IsPwlVecOn (fun x => ffnet_eval relu N (X x)) a b l'
       * (nat_add (length l') 2
@@ -98,7 +94,8 @@ Qed.
 
 (** A one-variable network of width at most [w] and depth at most
     [L + 1] has a knot list on [[a, b]] of length below [2 (w + 1)ᴸ]. *)
-Corollary ffnet_knots (w L : nat) (N : ffnet 1 1) (hw : ffnet_width_le N w)
+Corollary ffnet_knots `{lem : ExcludedMiddle} `{ua : Univalence}
+  (w L : nat) (N : ffnet 1 1) (hw : ffnet_width_le N w)
   (hL : (ffnet_depth N <= S L)%nat) (a b : R)
   : {l : list R & (IsPwlOn (net1 N) a b l
       * (nat_add (length l) 2 <= nat_mul (nat_pow (S w) L) 2)%nat)%type}.
@@ -113,7 +110,7 @@ Qed.
 (** * 2. A cell free of knots *)
 
 (** The points of [l] below [m] and those at or above it. *)
-Lemma list_split_at (m : R) (l : list R)
+Lemma list_split_at `{lem : ExcludedMiddle} `{ua : Univalence} (m : R) (l : list R)
   : {lL : list R & {lR : list R & ((nat_add (length lL) (length lR) = length l)
       * (forall t, InList t l -> InList t lL + InList t lR)
       * (forall t, InList t lL -> t < m) * (forall t, InList t lR -> m ≤ t))%type}}.
@@ -138,7 +135,7 @@ Qed.
 
 (** Fewer than [2ᵏ] knots miss one of the [2ᵏ] cells of width [d] from
     [c]: split at the midpoint, and one half has fewer than [2ᵏ⁻¹]. *)
-Lemma knots_miss_cell (k : nat)
+Lemma knots_miss_cell `{lem : ExcludedMiddle} `{ua : Univalence} (k : nat)
   : forall (c d : R) (hd : 0 < d) (l : list R) (hl : (length l < nat_pow 2 k)%nat),
     {j : nat & ((INR j + 1 ≤ pow 2 k)
                 * knot_free l (c + INR j * d) (c + (INR j + 1) * d))%type}.
@@ -184,7 +181,7 @@ Qed.
 
 (** A value [v] at a midpoint that is the mean of the values [u] and [w]
     at the ends is [1/2] from [1], or one of [u], [w] is [1/2] from [0]. *)
-Lemma affine_misses_peak (u v w : R) (e : 2 * v = u + w)
+Lemma affine_misses_peak `{lem : ExcludedMiddle} `{ua : Univalence} (u v w : R) (e : 2 * v = u + w)
   : ((/ 2 ≤ Rabs u) + (/ 2 ≤ Rabs w) + (/ 2 ≤ Rabs (v - 1)))%type.
 Proof.
   destruct (Rle_lt_dec (/ 2) (Rabs u)) as [h | hu]; [exact (inl (inl h))|].
@@ -199,7 +196,7 @@ Qed.
     [L + 1] is at least [1/2] from [Δᵏ⁺¹] at some point of [[0, 1]],
     while [Δᵏ⁺¹] is a network of depth [k + 2] and width [3]
     ([tri_iter_net]). *)
-Theorem depth_separation_sup (w L k : nat)
+Theorem depth_separation_sup `{lem : ExcludedMiddle} `{ua : Univalence} (w L k : nat)
   (hk : (nat_mul (nat_pow (S w) L) 2 <= nat_pow 2 k)%nat)
   (N : ffnet 1 1) (hw : ffnet_width_le N w) (hL : (ffnet_depth N <= S L)%nat)
   : {x : R & ((0 ≤ x) * (x ≤ 1) * (/ 2 ≤ Rabs (net1 N x - tri_iter (S k) x)))%type}.
@@ -265,7 +262,7 @@ Qed.
     network of depth [k + 2] and width [3] is [1/2] away, somewhere on
     [[0, 1]], from every network of width at most [w] and depth at most
     [L + 1]. With [w = 3] it needs [k ≥ 2L + 1]. *)
-Corollary depth_separation `{Funext} (w L k : nat)
+Corollary depth_separation `{lem : ExcludedMiddle} `{ua : Univalence} `{Funext} (w L k : nat)
   (hk : (nat_mul (nat_pow (S w) L) 2 <= nat_pow 2 k)%nat)
   : {M : ffnet 1 1 & ((ffnet_depth M = S (S k)) * ffnet_width_le M 3
       * forall N : ffnet 1 1, ffnet_width_le N w -> (ffnet_depth N <= S L)%nat
@@ -276,5 +273,3 @@ Proof.
   destruct (depth_separation_sup w L k hk N hw hL) as [x [[h0 h1] h]].
   refine (x; ((h0, h1), _)). rewrite hM. exact h.
 Qed.
-
-End Classical.

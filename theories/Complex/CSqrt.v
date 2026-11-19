@@ -23,14 +23,10 @@ From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sqrt Complex ComplexModulus.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The two real parts *)
 
-Lemma sqrt_parts_mult (a b r : R) (e : r * r = a * a + b * b) (h1 : 0 ≤ r + a) (h2 : 0 ≤ r - a)
+Lemma sqrt_parts_mult `{lem : ExcludedMiddle} `{ua : Univalence}
+  (a b r : R) (e : r * r = a * a + b * b) (h1 : 0 ≤ r + a) (h2 : 0 ≤ r - a)
     (hb : 0 ≤ b)
   : sqrt ((r + a) / 2) * sqrt ((r - a) / 2) = b / 2.
 Proof.
@@ -45,7 +41,8 @@ Proof.
   rewrite X. exact (sqrt_square _ p3).
 Qed.
 
-Lemma sqrt_parts_diff (a r : R) (h1 : 0 ≤ r + a) (h2 : 0 ≤ r - a)
+Lemma sqrt_parts_diff `{lem : ExcludedMiddle} `{ua : Univalence}
+  (a r : R) (h1 : 0 ≤ r + a) (h2 : 0 ≤ r - a)
   : sqrt ((r + a) / 2) * sqrt ((r + a) / 2) - sqrt ((r - a) / 2) * sqrt ((r - a) / 2) = a.
 Proof.
   pose proof (Rinv_pos _ Rlt_0_2) as h.
@@ -54,7 +51,8 @@ Proof.
   cfield_paths. exact (Rlt_neq _ Rlt_0_2).
 Qed.
 
-Lemma sq_build (u v a b : R) (D : u * u - v * v = a) (M : u * v = b / 2)
+Lemma sq_build `{lem : ExcludedMiddle} `{ua : Univalence}
+  (u v a b : R) (D : u * u - v * v = a) (M : u * v = b / 2)
   : Build_C u v * Build_C u v = Build_C a b.
 Proof.
   apply path_C; cbn.
@@ -65,7 +63,7 @@ Qed.
 
 (** * 2. The square root *)
 
-Theorem C_sqrt_exists (w : C) : {z : C & z * z = w}.
+Theorem C_sqrt_exists `{lem : ExcludedMiddle} `{ua : Univalence} (w : C) : {z : C & z * z = w}.
 Proof.
   pose proof (Rabs_le_bounds _ _ (Rabs_Re_le w)) as [b1 b2].
   assert (h1 : 0 ≤ Cmod w + Re w) by linarith.
@@ -92,5 +90,3 @@ Proof.
   - exact (pos (inr z^)).
   - exact (pos (inl p)).
 Qed.
-
-End Classical.

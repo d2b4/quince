@@ -50,22 +50,19 @@ From Quince.Complexity Require Import LeightonLemma.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The correction *)
 
 (** [φ x = ln^(-ε/2) x]. *)
-Definition ab_phi (eps x : R) : R := Rpower (ln x) (- (eps / 2)).
+Definition ab_phi `{lem : ExcludedMiddle} `{ua : Univalence}
+  (eps x : R) : R := Rpower (ln x) (- (eps / 2)).
 
-Example ab_phi_e (eps : R) : ab_phi eps (exp 1) = 1.
+Example ab_phi_e `{lem : ExcludedMiddle} `{ua : Univalence} (eps : R) : ab_phi eps (exp 1) = 1.
 Proof. unfold ab_phi. rewrite ln_exp. exact (Rpower_base_1 _). Qed.
 
 (** * 2. Powers of [1 + t] *)
 
-Lemma ln_one_plus_abs (t : R) (h1 : - (1 / 2) ≤ t) (h2 : t ≤ 1 / 2)
+Lemma ln_one_plus_abs `{lem : ExcludedMiddle} `{ua : Univalence}
+  (t : R) (h1 : - (1 / 2) ≤ t) (h2 : t ≤ 1 / 2)
   : Rabs (ln (1 + t)) ≤ 2 * Rabs t.
 Proof.
   assert (ht : 0 < 1 + t) by linarith.
@@ -94,7 +91,8 @@ Proof.
 Qed.
 
 (** With [s = 2 |p| |t|]: [1 - s ≤ (1 + t)^p] and [(1 + t)^p (1 - s) ≤ 1]. *)
-Lemma one_plus_pow_bounds (p t : R) (h1 : - (1 / 2) ≤ t) (h2 : t ≤ 1 / 2)
+Lemma one_plus_pow_bounds `{lem : ExcludedMiddle} `{ua : Univalence}
+  (p t : R) (h1 : - (1 / 2) ≤ t) (h2 : t ≤ 1 / 2)
   : prod (1 - 2 * Rabs p * Rabs t ≤ Rpower (1 + t) p)
       (Rpower (1 + t) p * (1 - 2 * Rabs p * Rabs t) ≤ 1).
 Proof.
@@ -114,7 +112,8 @@ Qed.
 (** * 3. The gap of [φ] *)
 
 (** For [0 < l ≤ L - δ]: [L^(-a) (1 + a δ / L) ≤ l^(-a)]. *)
-Lemma phi_gap (a L l delta : R) (ha : 0 ≤ a) (hL : 0 < L) (hl : 0 < l) (hd : 0 ≤ delta)
+Lemma phi_gap `{lem : ExcludedMiddle} `{ua : Univalence}
+  (a L l delta : R) (ha : 0 ≤ a) (hL : 0 < L) (hl : 0 < l) (hd : 0 ≤ delta)
   (hlL : l ≤ L - delta)
   : Rpower L (- a) * (1 + a * delta / L) ≤ Rpower l (- a).
 Proof.
@@ -140,7 +139,7 @@ Qed.
 
 (** The conditions at one [x], for one ratio [b] with margin [m] inside
     [(β, β')] and [|h| ≤ x ln^(-(1+ε)) x], once [φ x] is small enough. *)
-Lemma ab_phi_step (b p eps beta beta' m x hx : R)
+Lemma ab_phi_step `{lem : ExcludedMiddle} `{ua : Univalence} (b p eps beta beta' m x hx : R)
   (heps : 0 < eps) (hbeta : 0 < beta) (hbeta' : beta' < 1) (hm0 : 0 ≤ m)
   (hmb : m ≤ b - beta) (hmb' : m ≤ beta' - b)
   (hL : 1 ≤ ln x) (hy : 1 < beta * x)
@@ -299,7 +298,8 @@ Qed.
 (** * 5. The threshold *)
 
 (** [φ x ≤ c] once [ln x ≥ c^(-2/ε)]. *)
-Lemma ab_phi_le (eps c x : R) (heps : 0 < eps) (hc : 0 < c)
+Lemma ab_phi_le `{lem : ExcludedMiddle} `{ua : Univalence}
+  (eps c x : R) (heps : 0 < eps) (hc : 0 < c)
   (hx : Rpower c (- (2 / eps)) ≤ ln x) : ab_phi eps x ≤ c.
 Proof.
   pose proof (Rpower_pos c (- (2 / eps))) as h0.
@@ -316,7 +316,8 @@ Qed.
 (** Leighton's footnote 2: past an explicit [X], the correction
     [φ = 1 / ln^(ε/2)] meets the conditions of
     [Complexity/AkraBazziPerturbed] for every [i < k]. *)
-Theorem ab_phi_conditions (k : nat) (b : nat -> R) (h : nat -> R -> R)
+Theorem ab_phi_conditions `{lem : ExcludedMiddle} `{ua : Univalence}
+  (k : nat) (b : nat -> R) (h : nat -> R -> R)
   (p eps beta beta' X0 : R) (heps : 0 < eps) (hbeta : 0 < beta) (hbeta' : beta' < 1)
   (hbb : beta < beta') (hb : forall i, (i < k)%nat -> prod (beta < b i) (b i < beta'))
   (hh : forall x i, X0 ≤ x -> (i < k)%nat -> Rabs (h i x) ≤ x * Rpower (ln x) (- (1 + eps)))
@@ -406,5 +407,3 @@ Proof.
            (Rle_trans _ _ _ hphi hc1) (Rle_trans _ _ _ hphi hc2) (Rle_trans _ _ _ hphi hc3)
            hp4 hp5 (hh x i hx0 hi)).
 Qed.
-
-End Classical.

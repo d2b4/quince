@@ -46,11 +46,6 @@ From Quince.Analysis Require Import Series AbsoluteSeries Radius Complex Complex
   ComplexSeries ComplexPowerSeries ComplexExp.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Power series at a centre *)
 
 (** The [k]-th term [a k (z - z0)ᵏ] of the power series at [z0]. *)
@@ -59,17 +54,18 @@ Definition C_ps_term_at (a : nat -> C) (z0 z : C) (k : nat) : C := C_ps_term a (
 Example C_ps_term_at_zero (a : nat -> C) (z0 z : C) : C_ps_term_at a z0 z 0 = a 0%nat * 1.
 Proof. reflexivity. Qed.
 
-Theorem C_abel_abs_at (a : nat -> C) (r : R) (z0 z : C)
+Theorem C_abel_abs_at `{lem : ExcludedMiddle} `{ua : Univalence} (a : nat -> C) (r : R) (z0 z : C)
   (hb : ps_bounded (fun k => Cmod (a k)) r) (hz : Cmod (z - z0) < r)
   : {s : R & infinite_sum (fun k => Cmod (C_ps_term_at a z0 z k)) s}.
 Proof. exact (C_abel_abs a r (z - z0) hb hz). Qed.
 
-Theorem C_radius_outside_at (a : nat -> C) (rho : R) (h : is_radius (fun k => Cmod (a k)) rho)
+Theorem C_radius_outside_at `{lem : ExcludedMiddle} `{ua : Univalence}
+  (a : nat -> C) (rho : R) (h : is_radius (fun k => Cmod (a k)) rho)
   (z0 z : C) (hz : rho < Cmod (z - z0)) (l : C)
   : C_infinite_sum (C_ps_term_at a z0 z) l -> Empty.
 Proof. exact (C_radius_outside a rho h (z - z0) hz l). Qed.
 
-Theorem C_radius_inside_at (a : nat -> C) (rho : R)
+Theorem C_radius_inside_at `{lem : ExcludedMiddle} `{ua : Univalence} (a : nat -> C) (rho : R)
   (h : is_radius (fun k => Cmod (a k)) rho) (z0 z : C) (hz : Cmod (z - z0) < rho)
   : {s : R & infinite_sum (fun k => Cmod (C_ps_term_at a z0 z k)) s}.
 Proof. exact (C_radius_inside a rho h (z - z0) hz). Qed.
@@ -77,18 +73,21 @@ Proof. exact (C_radius_inside a rho h (z - z0) hz). Qed.
 (** * 2. Uniform convergence on closed discs *)
 
 (** [fn n] converges to [f] uniformly on the points [z] with [D z]. *)
-Definition C_cvu (fn : nat -> C -> C) (f : C -> C) (D : C -> Type) : Type
+Definition C_cvu `{lem : ExcludedMiddle} `{ua : Univalence}
+  (fn : nat -> C -> C) (f : C -> C) (D : C -> Type) : Type
   := forall eps : R, 0 < eps
      -> merely {N : nat & forall n z, (N <= n)%nat -> D z -> Cmod (fn n z - f z) < eps}.
 
-Example C_cvu_const (f : C -> C) (D : C -> Type) : C_cvu (fun _ => f) f D.
+Example C_cvu_const `{lem : ExcludedMiddle} `{ua : Univalence}
+  (f : C -> C) (D : C -> Type) : C_cvu (fun _ => f) f D.
 Proof.
   intros eps he. apply tr. exists O. intros n z _ _.
   rewrite Cmod_sub_self. exact he.
 Qed.
 
 (** On the disc, each term is at most the term of the real series at [r]. *)
-Lemma Cmod_ps_term_le (a : nat -> C) (r : R) (w : C) (hw : Cmod w ≤ r) (k : nat)
+Lemma Cmod_ps_term_le `{lem : ExcludedMiddle} `{ua : Univalence}
+  (a : nat -> C) (r : R) (w : C) (hw : Cmod w ≤ r) (k : nat)
   : Cmod (C_ps_term a w k) ≤ Rabs (Cmod (a k) * pow r k).
 Proof.
   rewrite Cmod_ps_term. pose proof (Cmod_nonneg w) as h0. pose proof (Cmod_nonneg (a k)) as ha.
@@ -101,7 +100,8 @@ Qed.
 
 (** A block of the complex partial sums is bounded by the same block of the
     real ones. *)
-Lemma C_ps_block_le (a : nat -> C) (r : R) (w : C) (hw : Cmod w ≤ r) (n d : nat)
+Lemma C_ps_block_le `{lem : ExcludedMiddle} `{ua : Univalence}
+  (a : nat -> C) (r : R) (w : C) (hw : Cmod w ≤ r) (n d : nat)
   : Cmod (sum_range (C_ps_term a w) (d + n) - sum_range (C_ps_term a w) n)
     ≤ sum_range (fun k => Rabs (Cmod (a k) * pow r k)) (d + n)
       - sum_range (fun k => Rabs (Cmod (a k) * pow r k)) n.
@@ -119,7 +119,7 @@ Proof.
     pose proof (Cmod_ps_term_le a r w hw (d + n)%nat). linarith.
 Qed.
 
-Theorem C_ps_cvu_of_sum (a : nat -> C) (r s : R)
+Theorem C_ps_cvu_of_sum `{lem : ExcludedMiddle} `{ua : Univalence} (a : nat -> C) (r s : R)
   (hs : infinite_sum (fun k => Rabs (Cmod (a k) * pow r k)) s) (z0 : C) (f : C -> C)
   (hf : forall z, Cmod (z - z0) ≤ r -> C_infinite_sum (C_ps_term_at a z0 z) (f z))
   : C_cvu (fun n z => Csum (C_ps_term_at a z0 z) n) f (fun z => Cmod (z - z0) ≤ r).
@@ -146,7 +146,8 @@ Proof.
   linarith.
 Qed.
 
-Theorem C_ps_cvu (a : nat -> C) (rho r : R) (hb : ps_bounded (fun k => Cmod (a k)) rho)
+Theorem C_ps_cvu `{lem : ExcludedMiddle} `{ua : Univalence}
+  (a : nat -> C) (rho r : R) (hb : ps_bounded (fun k => Cmod (a k)) rho)
   (hr0 : 0 ≤ r) (hr : r < rho) (z0 : C) (f : C -> C)
   (hf : forall z, Cmod (z - z0) ≤ r -> C_infinite_sum (C_ps_term_at a z0 z) (f z))
   : C_cvu (fun n z => Csum (C_ps_term_at a z0 z) n) f (fun z => Cmod (z - z0) ≤ r).
@@ -156,7 +157,7 @@ Proof.
   exact (C_ps_cvu_of_sum a r s hs z0 f hf).
 Qed.
 
-Theorem C_radius_cvu (a : nat -> C) (rho : R)
+Theorem C_radius_cvu `{lem : ExcludedMiddle} `{ua : Univalence} (a : nat -> C) (rho : R)
   (h : is_radius (fun k => Cmod (a k)) rho) (r : R) (hr0 : 0 ≤ r) (hr : r < rho)
   (z0 : C) (f : C -> C)
   (hf : forall z, Cmod (z - z0) ≤ r -> C_infinite_sum (C_ps_term_at a z0 z) (f z))
@@ -169,7 +170,7 @@ Qed.
 
 (** * 3. Radius of convergence [∞] *)
 
-Theorem C_ps_entire_abs (a : nat -> C)
+Theorem C_ps_entire_abs `{lem : ExcludedMiddle} `{ua : Univalence} (a : nat -> C)
   (hb : forall r, 0 < r -> ps_bounded (fun k => Cmod (a k)) r) (z0 z : C)
   : {s : R & infinite_sum (fun k => Cmod (C_ps_term_at a z0 z k)) s}.
 Proof.
@@ -177,7 +178,7 @@ Proof.
   refine (C_abel_abs_at a (Cmod (z - z0) + 1) z0 z (hb _ _) _); linarith.
 Qed.
 
-Theorem C_ps_entire_cvu (a : nat -> C)
+Theorem C_ps_entire_cvu `{lem : ExcludedMiddle} `{ua : Univalence} (a : nat -> C)
   (hb : forall r, 0 < r -> ps_bounded (fun k => Cmod (a k)) r) (r : R) (hr0 : 0 ≤ r)
   (z0 : C) (f : C -> C)
   (hf : forall z, Cmod (z - z0) ≤ r -> C_infinite_sum (C_ps_term_at a z0 z) (f z))
@@ -188,9 +189,8 @@ Qed.
 
 (** The exponential series, centred anywhere, converges uniformly on every
     closed disc. *)
-Example Cexp_series_cvu (r : R) (hr0 : 0 ≤ r) (z0 : C) (f : C -> C)
+Example Cexp_series_cvu `{lem : ExcludedMiddle} `{ua : Univalence}
+  (r : R) (hr0 : 0 ≤ r) (z0 : C) (f : C -> C)
   (hf : forall z, Cmod (z - z0) ≤ r -> C_infinite_sum (C_ps_term_at Cexp_coef z0 z) (f z))
   : C_cvu (fun n z => Csum (C_ps_term_at Cexp_coef z0 z) n) f (fun z => Cmod (z - z0) ≤ r)
   := C_ps_entire_cvu Cexp_coef Cexp_bounded r hr0 z0 f hf.
-
-End Classical.

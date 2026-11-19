@@ -48,16 +48,12 @@ From Quince.DeepLearning Require Import StageGamma.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. A support point's term *)
 
 (** Eqs. 94-95 for one point: with [a = γψ_m], the split of
     [a e^{-s} e^{-z} z - (1 - s) z] into eq. 94's part and [Γ]'s. *)
-Lemma stage_point_core (K a z s G eps : R) (hK : 0 ≤ K) (ha0 : 0 ≤ a) (haG : a ≤ G)
+Lemma stage_point_core `{lem : ExcludedMiddle} `{ua : Univalence}
+  (K a z s G eps : R) (hK : 0 ≤ K) (ha0 : 0 ≤ a) (haG : a ≤ G)
   (hs0 : - / 2 ≤ s) (hs1 : s ≤ / 2) (he0 : 0 ≤ eps) (he1 : eps ≤ / 2) (ha : / 4 ≤ a)
   (hp : 0 ≤ z -> a ≤ 1 + eps) (hm : - 3 ≤ z -> z ≤ 0 -> 1 - eps ≤ a)
   : K * (a * exp (- s) * exp (- z) * z) - K * (1 - s) * z
@@ -83,7 +79,8 @@ Qed.
 
 (** The same with [a = γψ] for [γ ∈ [1/2, 2]], [|γ - 1| ≤ δ] near
     [z = 0], and [exp(-c) ≤ ψ ≤ exp(c)]: [a ≤ 4] and [ε = 3(δ + c)]. *)
-Lemma stage_point_gamma (K gam psi z s c dl : R) (hK : 0 ≤ K)
+Lemma stage_point_gamma `{lem : ExcludedMiddle} `{ua : Univalence}
+  (K gam psi z s c dl : R) (hK : 0 ≤ K)
   (hc0 : 0 ≤ c) (hc1 : c ≤ / 2) (hpsi0 : exp (- c) ≤ psi) (hpsi1 : psi ≤ exp c)
   (hs0 : - / 2 ≤ s) (hs1 : s ≤ / 2) (hd0 : 0 ≤ dl) (he : 3 * (dl + c) ≤ / 2)
   (hg0 : / 2 ≤ gam) (hg1 : gam ≤ 2) (hg : - 3 ≤ z -> 1 - dl ≤ gam /\ gam ≤ 1 + dl)
@@ -112,7 +109,8 @@ Qed.
 (** A support point's term: [g z - K(1 - s) z ≤ K(4s² + 3ε²)], from the
     tail bounds above the threshold [M] and [g ≥ δ ≥ (3/2)K] below it;
     [z ≥ 0] puts [u] above [M]. *)
-Theorem stage_point_le (g u z s K psi c dl mup mum M delta : R)
+Theorem stage_point_le `{lem : ExcludedMiddle} `{ua : Univalence}
+  (g u z s K psi c dl mup mum M delta : R)
   (hK : 0 ≤ K) (hc0 : 0 ≤ c) (hc1 : c ≤ / 2) (hpsi0 : exp (- c) ≤ psi) (hpsi1 : psi ≤ exp c)
   (hs0 : - / 2 ≤ s) (hs1 : s ≤ / 2) (hd0 : 0 ≤ dl) (he : 3 * (dl + c) ≤ / 2)
   (hu : exp (- u) = K * psi * exp (- s) * exp (- z))
@@ -178,7 +176,8 @@ Qed.
 
 (** Eq. 88's steps (1)-(2): with [u = v + z], [v ≥ 0] and the upper
     tail bound for [z ≥ 0], [g z ≤ 2 e^{-v}]. *)
-Theorem plus_point_le (g u v z mup : R) (hmup : 0 < mup) (hu : u = v + z) (hv : 0 ≤ v)
+Theorem plus_point_le `{lem : ExcludedMiddle} `{ua : Univalence}
+  (g u v z mup : R) (hmup : 0 < mup) (hu : u = v + z) (hv : 0 ≤ v)
   (hg0 : 0 ≤ g) (hup : 0 ≤ z -> g ≤ (1 + exp (- (mup * u))) * exp (- u))
   : g * z ≤ 2 * exp (- v).
 Proof.
@@ -205,5 +204,3 @@ Proof.
     assert (z1 : g * 0 = 0) by cring_paths.
     linarith.
 Qed.
-
-End Classical.

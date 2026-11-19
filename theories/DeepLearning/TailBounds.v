@@ -33,14 +33,10 @@ From Quince.Analysis Require Import Exp Ln Rpower.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** A support point with [z ≥ 0]: [(aE/τ - c a) z ≤ a/τ²] for
     [E = e^(-z)] and [c ≥ 1/(τ + 1)]. *)
-Lemma exp_support_pos_le (a t c z : R) (ha : 0 < a) (ht : 1 ≤ t) (hc : / (t + 1) ≤ c)
+Lemma exp_support_pos_le `{lem : ExcludedMiddle} `{ua : Univalence}
+  (a t c z : R) (ha : 0 < a) (ht : 1 ≤ t) (hc : / (t + 1) ≤ c)
   (hz : 0 ≤ z) (E : R) (hE : E = exp (- z))
   : (a * E * / t - c * a) * z ≤ a * / (t * t).
 Proof.
@@ -79,7 +75,8 @@ Proof.
 Qed.
 
 (** [e^(-u) = (a/τ) e^(-z)] when [u = z + ln τ - ln a]. *)
-Lemma exp_margin (a t z u : R) (ha : 0 < a) (t0 : 0 < t) (hu : u = z + ln t - ln a)
+Lemma exp_margin `{lem : ExcludedMiddle} `{ua : Univalence}
+  (a t z u : R) (ha : 0 < a) (t0 : 0 < t) (hu : u = z + ln t - ln a)
   : exp (- u) = a * / t * exp (- z).
 Proof.
   assert (e : - u = ln a + - ln t + - z) by (rewrite hu; cring_paths).
@@ -88,7 +85,8 @@ Qed.
 
 (** A support point with [z ≥ 0], under the upper tail:
     [(g - c a) z ≤ a/τ² + a e^(μ ln a) τ^(-1-μ)]. *)
-Lemma tail_support_pos_le (a t c z u mu G : R) (ha : 0 < a) (ht : 1 ≤ t) (hc : / (t + 1) ≤ c)
+Lemma tail_support_pos_le `{lem : ExcludedMiddle} `{ua : Univalence}
+  (a t c z u mu G : R) (ha : 0 < a) (ht : 1 ≤ t) (hc : / (t + 1) ≤ c)
   (hz : 0 ≤ z) (hu : u = z + ln t - ln a) (hmu : 0 < mu)
   (hG : G ≤ (1 + exp (- (mu * u))) * exp (- u))
   : (G - c * a) * z ≤ a * / (t * t) + a * exp (mu * ln a) * Rpower t (- (1 + mu)).
@@ -132,7 +130,8 @@ Qed.
 
 (** A support point with [z < 0] where [g ≥ δ] and [a ≤ δ τ]: its term
     is at most [0]. *)
-Lemma tail_support_low (a t c z G delta : R) (ha : 0 < a) (t0 : 0 < t) (hc : c ≤ / t)
+Lemma tail_support_low `{lem : ExcludedMiddle} `{ua : Univalence}
+  (a t c z G delta : R) (ha : 0 < a) (t0 : 0 < t) (hc : c ≤ / t)
   (hz : z < 0) (hG : delta ≤ G) (hd : a ≤ delta * t)
   : (G - c * a) * z ≤ 0.
 Proof.
@@ -150,7 +149,8 @@ Qed.
 (** A support point with [z < 0] under the lower tail, where
     [e^(-μu) ≤ 1/2]: its term is at most
     [2 e^((1+2μ)(ln a + 1)) τ^(-1-2μ)]. *)
-Lemma tail_support_neg_le (a t c z u mu G : R) (ha : 0 < a) (ht : 1 ≤ t) (hc : c ≤ / t)
+Lemma tail_support_neg_le `{lem : ExcludedMiddle} `{ua : Univalence}
+  (a t c z u mu G : R) (ha : 0 < a) (ht : 1 ≤ t) (hc : c ≤ / t)
   (hz : z < 0) (hu : u = z + ln t - ln a) (hmu : 0 < mu) (hP : exp (- (mu * u)) ≤ / 2)
   (hG : (1 - exp (- (mu * u))) * exp (- u) ≤ G)
   : (G - c * a) * z
@@ -239,7 +239,8 @@ Proof.
 Qed.
 
 (** Under the upper tail with [u ≥ 0], [g ≤ 2 e^(-u)]. *)
-Lemma tail_upper_two (mu u G : R) (hmu : 0 < mu) (hu : 0 ≤ u)
+Lemma tail_upper_two `{lem : ExcludedMiddle} `{ua : Univalence}
+  (mu u G : R) (hmu : 0 < mu) (hu : 0 ≤ u)
   (hG : G ≤ (1 + exp (- (mu * u))) * exp (- u))
   : G ≤ 2 * exp (- u).
 Proof.
@@ -252,7 +253,8 @@ Qed.
 
 (** Another point's term: [g z ≤ 2 a τ^(-m)] when
     [u = z + m ln τ - ln a] and [g ≤ 2 e^(-u)] for [z > 0]. *)
-Lemma tail_nonsupport_le (a t m z u G : R) (ha : 0 < a) (t0 : 0 < t)
+Lemma tail_nonsupport_le `{lem : ExcludedMiddle} `{ua : Univalence}
+  (a t m z u G : R) (ha : 0 < a) (t0 : 0 < t)
   (hu : u = z + m * ln t - ln a) (G0 : 0 ≤ G) (hG : 0 < z -> G ≤ 2 * exp (- u))
   : G * z ≤ 2 * a * Rpower t (- m).
 Proof.
@@ -273,5 +275,3 @@ Proof.
       by (rewrite eu; cring_paths).
     rewrite e in m1. linarith.
 Qed.
-
-End Classical.

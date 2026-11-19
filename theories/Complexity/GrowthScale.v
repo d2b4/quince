@@ -37,15 +37,10 @@ From Quince.Complexity Require Import Asymptotic AsymptoticSmall.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Powers *)
 
 (** [n^a = o(n^b)] for [a < b] (Lemma 14.7.2, (14.30)). *)
-Lemma power_little_o (a b : R) (hab : a < b)
+Lemma power_little_o `{lem : ExcludedMiddle} `{ua : Univalence} (a b : R) (hab : a < b)
   : little_o (fun n => power (INR n) a) (fun n => power (INR n) b).
 Proof.
   intros eps he.
@@ -72,13 +67,14 @@ Proof.
 Qed.
 
 (** [n^0 = 1] is [o] of [n]. *)
-Example one_little_o_id : little_o (fun n => power (INR n) 0) (fun n => power (INR n) 1)
+Example one_little_o_id `{lem : ExcludedMiddle} `{ua : Univalence}
+  : little_o (fun n => power (INR n) 0) (fun n => power (INR n) 1)
   := power_little_o 0 1 Rlt_0_1.
 
 (** * 2. Logarithms *)
 
 (** [ln n ≤ n^ε / ε] from [n = 1] on. *)
-Lemma ln_big_o_power (eps : R) (he : 0 < eps)
+Lemma ln_big_o_power `{lem : ExcludedMiddle} `{ua : Univalence} (eps : R) (he : 0 < eps)
   : big_o (fun n => ln (INR n)) (fun n => power (INR n) eps).
 Proof.
   refine (big_o_intro _ _ (/ eps) 1 (fun n hn => _)).
@@ -99,7 +95,7 @@ Qed.
 
 (** [ln n = o(n^ε)] for [ε > 0] (Lemma 14.7.3, base [e]): [O(n^(ε/2))]
     and [n^(ε/2) = o(n^ε)]. *)
-Lemma ln_little_o_power (eps : R) (he : 0 < eps)
+Lemma ln_little_o_power `{lem : ExcludedMiddle} `{ua : Univalence} (eps : R) (he : 0 < eps)
   : little_o (fun n => ln (INR n)) (fun n => power (INR n) eps).
 Proof.
   assert (h2 : 0 < eps / 2) by exact (Rmult_lt_0_compat _ _ he (Rinv_pos _ Rlt_0_2)).
@@ -110,7 +106,7 @@ Proof.
 Qed.
 
 (** [log_a n = ln n / ln a = o(n^ε)] (Lemma 14.7.3), by (14.29). *)
-Lemma log_little_o_power (a eps : R) (he : 0 < eps)
+Lemma log_little_o_power `{lem : ExcludedMiddle} `{ua : Univalence} (a eps : R) (he : 0 < eps)
   : little_o (fun n => ln (INR n) / ln a) (fun n => power (INR n) eps).
 Proof.
   intros d hd.
@@ -122,7 +118,7 @@ Qed.
 (** * 3. Exponentials *)
 
 (** [n^k = o(n^(k+1))]: eventually [ε n ≥ 1]. *)
-Lemma pow_little_o_pow_S (k : nat)
+Lemma pow_little_o_pow_S `{lem : ExcludedMiddle} `{ua : Univalence} (k : nat)
   : little_o (fun n => pow (INR n) k) (fun n => pow (INR n) (S k)).
 Proof.
   intros eps he.
@@ -140,7 +136,7 @@ Qed.
 
 (** [n^(k+1) ≤ C⁻¹ aⁿ] for every [n], with [C = (ln a / (k+1))^(k+1)]:
     [exp_ge_pow] at [n ln a]. *)
-Lemma pow_big_o_exp (k : nat) (a : R) (ha : 1 < a)
+Lemma pow_big_o_exp `{lem : ExcludedMiddle} `{ua : Univalence} (k : nat) (a : R) (ha : 1 < a)
   : big_o (fun n => pow (INR n) (S k)) (fun n => pow a n).
 Proof.
   assert (ha0 : 0 < a) by linarith.
@@ -162,13 +158,13 @@ Proof.
 Qed.
 
 (** [n^k = o(aⁿ)] for [a > 1] (Corollary 14.7.4, natural exponents). *)
-Lemma pow_little_o_exp (k : nat) (a : R) (ha : 1 < a)
+Lemma pow_little_o_exp `{lem : ExcludedMiddle} `{ua : Univalence} (k : nat) (a : R) (ha : 1 < a)
   : little_o (fun n => pow (INR n) k) (fun n => pow a n).
 Proof. exact (little_o_big_o_trans _ _ _ (pow_little_o_pow_S k) (pow_big_o_exp k a ha)). Qed.
 
 (** [n^b = o(aⁿ)] for real [b] and [a > 1] (Corollary 14.7.4): [n^b ≤
     n^k] for [n ≥ 1] and a natural [k > b]. *)
-Lemma power_little_o_exp (b a : R) (ha : 1 < a)
+Lemma power_little_o_exp `{lem : ExcludedMiddle} `{ua : Univalence} (b a : R) (ha : 1 < a)
   : little_o (fun n => power (INR n) b) (fun n => pow a n).
 Proof.
   intros eps he.
@@ -183,5 +179,3 @@ Proof.
     Rmult_1_l, <- (Rpower_pow _ _ hx), <- (power_pos_base _ _ hx).
   exact (power_le_exp _ _ _ h1 (Rlt_le_incl _ _ hk)).
 Qed.
-
-End Classical.

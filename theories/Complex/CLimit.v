@@ -35,30 +35,26 @@ From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences Complex ComplexModulus.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Punctured neighbourhoods *)
 
-Definition Cnear (z0 : C) (P : C -> Type) : Type
+Definition Cnear `{lem : ExcludedMiddle} `{ua : Univalence} (z0 : C) (P : C -> Type) : Type
   := merely {d : R & ((0 < d) * (forall z, z <> z0 -> Cmod (z - z0) < d -> P z))%type}.
 
-Example Cnear_unit (z0 : C) : Cnear z0 (fun _ => Unit).
+Example Cnear_unit `{lem : ExcludedMiddle} `{ua : Univalence} (z0 : C) : Cnear z0 (fun _ => Unit).
 Proof. apply tr. exists 1. exact (Rlt_0_1, fun _ _ _ => tt). Qed.
 
-Lemma Cnear_true (z0 : C) (P : C -> Type) : (forall z, P z) -> Cnear z0 P.
+Lemma Cnear_true `{lem : ExcludedMiddle} `{ua : Univalence}
+  (z0 : C) (P : C -> Type) : (forall z, P z) -> Cnear z0 P.
 Proof. intro h. apply tr. exists 1. exact (Rlt_0_1, fun z _ _ => h z). Qed.
 
-Lemma Cnear_mono (z0 : C) (P Q : C -> Type)
+Lemma Cnear_mono `{lem : ExcludedMiddle} `{ua : Univalence} (z0 : C) (P Q : C -> Type)
   : (forall z, P z -> Q z) -> Cnear z0 P -> Cnear z0 Q.
 Proof.
   intros h HP. refine (Trunc_rec _ HP). intros [d [Hd HdP]].
   apply tr. exists d. exact (Hd, fun z n Hz => h z (HdP z n Hz)).
 Qed.
 
-Lemma Cnear_and (z0 : C) (P Q : C -> Type)
+Lemma Cnear_and `{lem : ExcludedMiddle} `{ua : Univalence} (z0 : C) (P Q : C -> Type)
   : Cnear z0 P -> Cnear z0 Q -> Cnear z0 (fun z => (P z * Q z)%type).
 Proof.
   intros HP HQ. refine (Trunc_rec _ HP). intros [d [Hd HdP]].
@@ -69,15 +65,17 @@ Proof.
 Qed.
 
 (** The ball itself. *)
-Lemma Cnear_ball (z0 : C) (d : R) (pd : 0 < d) : Cnear z0 (fun z => Cmod (z - z0) < d).
+Lemma Cnear_ball `{lem : ExcludedMiddle} `{ua : Univalence}
+  (z0 : C) (d : R) (pd : 0 < d) : Cnear z0 (fun z => Cmod (z - z0) < d).
 Proof. apply tr. exists d. exact (pd, fun _ _ H => H). Qed.
 
 (** The point itself is left out. *)
-Lemma Cnear_off (z0 : C) : Cnear z0 (fun z => z <> z0).
+Lemma Cnear_off `{lem : ExcludedMiddle} `{ua : Univalence} (z0 : C) : Cnear z0 (fun z => z <> z0).
 Proof. apply tr. exists 1. exact (Rlt_0_1, fun _ n _ => n). Qed.
 
 (** Every punctured neighbourhood has a point. *)
-Lemma Cnear_point (z0 : C) (P : C -> Type) : Cnear z0 P -> merely {z : C & P z}.
+Lemma Cnear_point `{lem : ExcludedMiddle} `{ua : Univalence}
+  (z0 : C) (P : C -> Type) : Cnear z0 P -> merely {z : C & P z}.
 Proof.
   intro HP. refine (Trunc_rec _ HP). intros [d [Hd H]].
   pose proof (Rhalf_pos d Hd) as Hd2.
@@ -93,21 +91,23 @@ Qed.
 
 (** * 2. [C_limit]; constants and the identity *)
 
-Definition C_limit (f : C -> C) (z0 l : C) : Type
+Definition C_limit `{lem : ExcludedMiddle} `{ua : Univalence} (f : C -> C) (z0 l : C) : Type
   := forall eps : R, 0 < eps -> Cnear z0 (fun z => Cmod (f z - l) < eps).
 
-Lemma C_limit_const (c z0 : C) : C_limit (fun _ => c) z0 c.
+Lemma C_limit_const `{lem : ExcludedMiddle} `{ua : Univalence}
+  (c z0 : C) : C_limit (fun _ => c) z0 c.
 Proof.
   intros eps Heps. apply Cnear_true. intro z. rewrite Cmod_sub_self. exact Heps.
 Qed.
 
-Lemma C_limit_id (z0 : C) : C_limit (fun z => z) z0 z0.
+Lemma C_limit_id `{lem : ExcludedMiddle} `{ua : Univalence} (z0 : C) : C_limit (fun z => z) z0 z0.
 Proof.
   intros eps Heps. apply tr. exists eps. exact (Heps, fun _ _ H => H).
 Qed.
 
 (** Agreement near the point is enough, since the point itself is left out. *)
-Lemma C_limit_near_ext (f g : C -> C) (z0 l : C) (h : Cnear z0 (fun z => f z = g z))
+Lemma C_limit_near_ext `{lem : ExcludedMiddle} `{ua : Univalence}
+  (f g : C -> C) (z0 l : C) (h : Cnear z0 (fun z => f z = g z))
   : C_limit f z0 l -> C_limit g z0 l.
 Proof.
   intros Hf eps Heps.
@@ -115,22 +115,25 @@ Proof.
   destruct H as [p H]. rewrite <- p. exact H.
 Qed.
 
-Lemma C_limit_ext_off (f g : C -> C) (z0 l : C) (h : forall z, z <> z0 -> f z = g z)
+Lemma C_limit_ext_off `{lem : ExcludedMiddle} `{ua : Univalence}
+  (f g : C -> C) (z0 l : C) (h : forall z, z <> z0 -> f z = g z)
   : C_limit f z0 l -> C_limit g z0 l.
 Proof.
   apply C_limit_near_ext. apply tr. exists 1. exact (Rlt_0_1, fun z n _ => h z n).
 Qed.
 
-Lemma C_limit_ext (f g : C -> C) (z0 l : C) (h : forall z, f z = g z)
+Lemma C_limit_ext `{lem : ExcludedMiddle} `{ua : Univalence}
+  (f g : C -> C) (z0 l : C) (h : forall z, f z = g z)
   : C_limit f z0 l -> C_limit g z0 l.
 Proof. apply C_limit_ext_off. exact (fun z _ => h z). Qed.
 
-Lemma C_limit_value (f : C -> C) (z0 l m : C) : l = m -> C_limit f z0 l -> C_limit f z0 m.
+Lemma C_limit_value `{lem : ExcludedMiddle} `{ua : Univalence}
+  (f : C -> C) (z0 l m : C) : l = m -> C_limit f z0 l -> C_limit f z0 m.
 Proof. intro p. destruct p. exact idmap. Qed.
 
 (** * 3. Sums and opposites *)
 
-Lemma C_limit_plus (f g : C -> C) (z0 l m : C)
+Lemma C_limit_plus `{lem : ExcludedMiddle} `{ua : Univalence} (f g : C -> C) (z0 l m : C)
   : C_limit f z0 l -> C_limit g z0 m -> C_limit (fun z => f z + g z) z0 (l + m).
 Proof.
   intros Hf Hg eps Heps. pose proof (Rhalf_pos eps Heps) as H2. pose proof (Rhalf_sum eps) as S.
@@ -140,7 +143,7 @@ Proof.
   rewrite e. pose proof (Cmod_triangle (f z - l) (g z - m)). linarith.
 Qed.
 
-Lemma C_limit_neg (f : C -> C) (z0 l : C)
+Lemma C_limit_neg `{lem : ExcludedMiddle} `{ua : Univalence} (f : C -> C) (z0 l : C)
   : C_limit f z0 l -> C_limit (fun z => - f z) z0 (- l).
 Proof.
   intros Hf eps Heps. refine (Cnear_mono _ _ _ (fun z H => _) (Hf eps Heps)).
@@ -150,7 +153,7 @@ Qed.
 
 (** * 4. Uniqueness *)
 
-Lemma C_limit_unique (f : C -> C) (z0 l m : C)
+Lemma C_limit_unique `{lem : ExcludedMiddle} `{ua : Univalence} (f : C -> C) (z0 l m : C)
   : C_limit f z0 l -> C_limit f z0 m -> l = m.
 Proof.
   intros Hl Hm.
@@ -169,12 +172,14 @@ Qed.
 
 (** * 5. Continuity and composition; shifting the point to [0] *)
 
-Definition C_continuous_at (f : C -> C) (z0 : C) : Type := C_limit f z0 (f z0).
+Definition C_continuous_at `{lem : ExcludedMiddle} `{ua : Univalence}
+  (f : C -> C) (z0 : C) : Type := C_limit f z0 (f z0).
 
-Example C_continuous_at_id (z0 : C) : C_continuous_at (fun z => z) z0 := C_limit_id z0.
+Example C_continuous_at_id `{lem : ExcludedMiddle} `{ua : Univalence}
+  (z0 : C) : C_continuous_at (fun z => z) z0 := C_limit_id z0.
 
 (** A map's value at [w0] is its limit there, so [f z] may equal [w0]. *)
-Lemma C_limit_comp (f g : C -> C) (z0 w0 : C)
+Lemma C_limit_comp `{lem : ExcludedMiddle} `{ua : Univalence} (f g : C -> C) (z0 w0 : C)
   : C_limit f z0 w0 -> C_continuous_at g w0 -> C_limit (fun z => g (f z)) z0 (g w0).
 Proof.
   intros Hf Hg eps Heps. refine (Trunc_rec _ (Hg eps Heps)). intros [d [Hd H]].
@@ -184,7 +189,7 @@ Proof.
   - exact (H (f z) n Hz).
 Qed.
 
-Lemma C_limit_shift (f : C -> C) (z0 l : C)
+Lemma C_limit_shift `{lem : ExcludedMiddle} `{ua : Univalence} (f : C -> C) (z0 l : C)
   : C_limit f z0 l -> C_limit (fun h => f (z0 + h)) 0 l.
 Proof.
   intros Hf eps Heps. refine (Trunc_rec _ (Hf eps Heps)). intros [d [Hd H]].
@@ -195,7 +200,7 @@ Proof.
     rewrite e. exact Hh.
 Qed.
 
-Lemma C_limit_unshift (f : C -> C) (z0 l : C)
+Lemma C_limit_unshift `{lem : ExcludedMiddle} `{ua : Univalence} (f : C -> C) (z0 l : C)
   : C_limit (fun h => f (z0 + h)) 0 l -> C_limit f z0 l.
 Proof.
   intros Hf eps Heps. refine (Trunc_rec _ (Hf eps Heps)). intros [d [Hd H]].
@@ -206,5 +211,3 @@ Proof.
   - assert (e0 : z - z0 - 0 = z - z0) by cring_paths.
     rewrite e0. exact Hz.
 Qed.
-
-End Classical.

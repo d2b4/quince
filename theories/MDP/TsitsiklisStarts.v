@@ -39,15 +39,11 @@ From Quince.MDP Require Import TsitsiklisLemma2.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Uniform restarts over a finite index set *)
 
 (** Lemma 2 for each index of a finite set, with one start [T] for all. *)
-Theorem tsitsiklis_lemma2_finite {I : Type} `{Finite I} (W : I -> nat -> nat -> R)
+Theorem tsitsiklis_lemma2_finite `{lem : ExcludedMiddle} `{ua : Univalence}
+  {I : Type} `{Finite I} (W : I -> nat -> nat -> R)
   (alpha beta w : nat -> I -> R)
   (h0 : forall i t0, W i 0%nat t0 = 0)
   (hrec : forall i t0 t, W i (S t) t0 = (1 - alpha (t + t0)%nat i) * W i t t0
@@ -68,7 +64,8 @@ Qed.
 (** * 2. Late starts *)
 
 (** A nondecreasing sequence that rises between [t] and [t + m] rises at a step from [t] on. *)
-Lemma rise_step (G : nat -> R) (hG : forall t, G t ≤ G (S t)) (t m : nat) (h : G t < G (t + m)%nat)
+Lemma rise_step `{lem : ExcludedMiddle} `{ua : Univalence}
+  (G : nat -> R) (hG : forall t, G t ≤ G (S t)) (t m : nat) (h : G t < G (t + m)%nat)
   : {k : nat & ((t <= k)%nat * (G k < G (S k)))%type}.
 Proof.
   induction m as [| m IH].
@@ -80,7 +77,8 @@ Qed.
 
 (** When [M] diverges and stays below [(1 + ε) G], and [G] rises only to a value above the next
     [M], there are arbitrarily late times with [M ≤ G]. *)
-Theorem late_start (M G : nat -> R) (eps : R) (he : 0 < eps) (hM : cv_infty M)
+Theorem late_start `{lem : ExcludedMiddle} `{ua : Univalence}
+  (M G : nat -> R) (eps : R) (he : 0 < eps) (hM : cv_infty M)
   (hMG : forall t, M t ≤ (1 + eps) * G t) (hG : forall t, G t ≤ G (S t))
   (hjump : forall t, G t < G (S t) -> M (S t) ≤ G (S t)) (t : nat)
   : merely {t0 : nat & ((t <= t0)%nat * (M t0 ≤ G t0))%type}.
@@ -94,5 +92,3 @@ Proof.
   destruct (rise_step G hG t (S N) h) as [k [hk hr]].
   exists (S k). exact (leq_succ_r hk, hjump k hr).
 Qed.
-
-End Classical.

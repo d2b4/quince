@@ -40,15 +40,11 @@ From Quince.Complexity Require Import Asymptotic DivideConquer MasterTheorem.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The digit form *)
 
 (** With [a, g ≥ 0], [T n ≥ a^L T 0]. *)
-Lemma master_lower (a : R) (ha : 0 ≤ a) (b : nat) (hb : (2 <= b)%nat) (g T : nat -> R)
+Lemma master_lower `{lem : ExcludedMiddle} `{ua : Univalence}
+  (a : R) (ha : 0 ≤ a) (b : nat) (hb : (2 <= b)%nat) (g T : nat -> R)
   (hg : forall n, 0 ≤ g n)
   (hT : forall n, T (S n) = a * T (S n / b)%nat + g (S n)) (n : nat)
   : pow a (digits b n) * T 0%nat ≤ T n.
@@ -65,7 +61,8 @@ Qed.
 
 (** If [g n ≤ C r^L] for [n ≥ 1], with [0 < r < a], then [T n ≤ K a^L].
     The induction carries [T n ≤ K a^L - D r^L] for [n ≥ 1]. *)
-Lemma master_digits_upper (a : R) (ha : 0 < a) (b : nat) (hb : (2 <= b)%nat) (r : R)
+Lemma master_digits_upper `{lem : ExcludedMiddle} `{ua : Univalence}
+  (a : R) (ha : 0 < a) (b : nat) (hb : (2 <= b)%nat) (r : R)
   (hr : 0 < r) (hra : r < a) (C : R) (hC : 0 ≤ C) (g T : nat -> R)
   (hT : forall n, T (S n) = a * T (S n / b)%nat + g (S n))
   (hg : forall m, g (S m) ≤ C * pow r (digits b (S m)))
@@ -113,7 +110,8 @@ Qed.
 (** Case 1 in digit form: [g = O(r^L)] for one [0 < r < a] gives
     [T = Θ(n^(log_b a))]. The [n] below the [O]'s threshold join [C]
     through the maximum of [g n / r^L] there. *)
-Theorem master_case1_digits (a : R) (ha : 0 < a) (b : nat) (hb : (2 <= b)%nat) (r : R)
+Theorem master_case1_digits `{lem : ExcludedMiddle} `{ua : Univalence}
+  (a : R) (ha : 0 < a) (b : nat) (hb : (2 <= b)%nat) (r : R)
   (hr : 0 < r) (hra : r < a) (g T : nat -> R) (hg : forall n, 0 ≤ g n) (hT0 : 0 < T 0%nat)
   (hT : forall n, T (S n) = a * T (S n / b)%nat + g (S n))
   (hO : big_o g (fun n => pow r (digits b n)))
@@ -164,7 +162,8 @@ Qed.
 
 (** Theorem 22.4.2, case 1: [g = O(n^(log_b a - ε))] for one [ε > 0]
     gives [T = Θ(n^(log_b a))]. *)
-Theorem master_case1 (a : R) (ha : 0 < a) (b : nat) (hb : (2 <= b)%nat)
+Theorem master_case1 `{lem : ExcludedMiddle} `{ua : Univalence}
+  (a : R) (ha : 0 < a) (b : nat) (hb : (2 <= b)%nat)
   (g T : nat -> R) (hg : forall n, 0 ≤ g n) (hT0 : 0 < T 0%nat)
   (hT : forall n, T (S n) = a * T (S n / b)%nat + g (S n))
   (eps : R) (heps : 0 < eps) (hO : big_o g (fun n => power (INR n) (crit_exp a b - eps)))
@@ -184,5 +183,3 @@ Proof.
   refine (big_o_trans _ _ _ hO _).
   rewrite <- er. exact (snd (pow_digits_theta r (exp_pos _) b hb)).
 Qed.
-
-End Classical.

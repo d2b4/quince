@@ -34,19 +34,16 @@ From Quince.Analysis Require Import Continuity Derivatives Integral ParamContinu
   JointContinuity.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Lagrangians and actions *)
 
 (** [F] has the derivative [(p, q)] at [(u, z)]. *)
-Definition HasDeriv2 (F : R -> R -> R) (u z p q : R) : Type
+Definition HasDeriv2 `{lem : ExcludedMiddle} `{ua : Univalence}
+  (F : R -> R -> R) (u z p q : R) : Type
   := forall eps, 0 < eps -> merely {d : R & prod (0 < d) (forall h k, Rabs h < d -> Rabs k < d
        -> Rabs (F (u + h) (z + k) - F u z - (p * h + q * k)) ≤ eps * (Rabs h + Rabs k))}.
 
-Example hasderiv2_linear (c e u z : R) : HasDeriv2 (fun u z => c * u + e * z) u z c e.
+Example hasderiv2_linear `{lem : ExcludedMiddle} `{ua : Univalence}
+  (c e u z : R) : HasDeriv2 (fun u z => c * u + e * z) u z c e.
 Proof.
   intros eps he. apply tr. exists 1. refine (Rlt_0_1, fun h k _ _ => _).
   assert (E : c * (u + h) + e * (z + k) - (c * u + e * z) - (c * h + e * k) = 0) by cring_paths.
@@ -55,29 +52,32 @@ Proof.
 Qed.
 
 (** [F] is jointly continuous at [(x, u, z)]. *)
-Definition cont3_at (F : R -> R -> R -> R) (x u z : R) : Type
+Definition cont3_at `{lem : ExcludedMiddle} `{ua : Univalence}
+  (F : R -> R -> R -> R) (x u z : R) : Type
   := forall eps, 0 < eps -> merely {d : R & prod (0 < d) (forall x' u' z', Rdist x' x < d
        -> Rdist u' u < d -> Rdist z' z < d -> Rdist (F x' u' z') (F x u z) < eps)}.
 
-Example cont3_const (k x u z : R) : cont3_at (fun _ _ _ => k) x u z.
+Example cont3_const `{lem : ExcludedMiddle} `{ua : Univalence}
+  (k x u z : R) : cont3_at (fun _ _ _ => k) x u z.
 Proof.
   intros eps he. apply tr. exists 1. refine (Rlt_0_1, fun _ _ _ _ _ _ => _).
   exact (Rlt_rewrite_l (Rdist_eq k)^ he).
 Qed.
 
 (** The action of the curve [u] with derivative [du]. *)
-Definition action (Lag : R -> R -> R -> R) (a b : R) (u du : R -> R)
+Definition action `{lem : ExcludedMiddle} `{ua : Univalence}
+  (Lag : R -> R -> R -> R) (a b : R) (u du : R -> R)
   (pr : Riemann_integrable (fun x => Lag x (u x) (du x)) a b) : R
   := RiemannInt (fun x => Lag x (u x) (du x)) a b pr.
 
-Example action_const (c a b : R) (u du : R -> R)
+Example action_const `{lem : ExcludedMiddle} `{ua : Univalence} (c a b : R) (u du : R -> R)
   (pr : Riemann_integrable (fun x => (fun _ _ _ => c) x (u x) (du x)) a b)
   : action (fun _ _ _ => c) a b u du pr = c * (b - a)
   := RiemannInt_const c a b pr.
 
 (** * 2. Derivatives along lines, and joint continuity *)
 
-Lemma deriv2_line (F : R -> R -> R) (u z al be t p q : R)
+Lemma deriv2_line `{lem : ExcludedMiddle} `{ua : Univalence} (F : R -> R -> R) (u z al be t p q : R)
   (hF : HasDeriv2 F (u + t * al) (z + t * be) p q)
   : derivable_pt_lim (fun s => F (u + s * al) (z + s * be)) t (p * al + q * be).
 Proof.
@@ -119,7 +119,8 @@ Proof.
   unfold Rdist. linarith.
 Qed.
 
-Lemma cont2_comp3 (F : R -> R -> R -> R) (f0 f1 f2 : R -> R -> R) (t0 x0 : R)
+Lemma cont2_comp3 `{lem : ExcludedMiddle} `{ua : Univalence}
+  (F : R -> R -> R -> R) (f0 f1 f2 : R -> R -> R) (t0 x0 : R)
   (h0 : cont2_at f0 t0 x0) (h1 : cont2_at f1 t0 x0) (h2 : cont2_at f2 t0 x0)
   (hF : cont3_at F (f0 t0 x0) (f1 t0 x0) (f2 t0 x0))
   : cont2_at (fun t x => F (f0 t x) (f1 t x) (f2 t x)) t0 x0.
@@ -130,7 +131,8 @@ Proof.
             (near2_and _ _ _ _ (near2_and _ _ _ _ (h0 d pd) (h1 d pd)) (h2 d pd))).
 Qed.
 
-Lemma cont2_slice (f : R -> R -> R) (t0 x0 : R) (hf : cont2_at f t0 x0)
+Lemma cont2_slice `{lem : ExcludedMiddle} `{ua : Univalence}
+  (f : R -> R -> R) (t0 x0 : R) (hf : cont2_at f t0 x0)
   : continuity_pt (f t0) x0.
 Proof.
   apply continuity_pt_of_full. intros eps he.
@@ -140,7 +142,8 @@ Proof.
 Qed.
 
 (** The integrand along [u + s η], jointly in [(s, x)]. *)
-Lemma cont2_along (F : R -> R -> R -> R) (hF : forall x u z, cont3_at F x u z)
+Lemma cont2_along `{lem : ExcludedMiddle} `{ua : Univalence}
+  (F : R -> R -> R -> R) (hF : forall x u z, cont3_at F x u z)
   (u du eta deta : R -> R) (t x : R) (hu : continuity_pt u x) (hdu : continuity_pt du x)
   (he : continuity_pt eta x) (hde : continuity_pt deta x)
   : cont2_at (fun s w => F w (u w + s * eta w) (du w + s * deta w)) t x.
@@ -154,7 +157,8 @@ Proof.
 Qed.
 
 (** The integrand along [u]. *)
-Lemma continuity_along (F : R -> R -> R -> R) (hF : forall x u z, cont3_at F x u z)
+Lemma continuity_along `{lem : ExcludedMiddle} `{ua : Univalence}
+  (F : R -> R -> R -> R) (hF : forall x u z, cont3_at F x u z)
   (u du : R -> R) (x : R) (hu : continuity_pt u x) (hdu : continuity_pt du x)
   : continuity_pt (fun w => F w (u w) (du w)) x.
 Proof.
@@ -162,5 +166,3 @@ Proof.
            (cont2_snd 0 x) (cont2_comp u _ 0 x (cont2_snd 0 x) hu)
            (cont2_comp du _ 0 x (cont2_snd 0 x) hdu) (hF _ _ _))).
 Qed.
-
-End Classical.

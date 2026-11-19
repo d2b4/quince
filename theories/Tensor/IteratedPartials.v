@@ -37,15 +37,11 @@ From Quince.Tensor Require Import Shape TensorArray.
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Words and iterated partials *)
 
 (** [P] is the family of iterated partials of [f] up to order [K]. *)
-Definition IsIteratedPartials {n : nat} (K : nat) (f : fvec (R := R) n -> R)
+Definition IsIteratedPartials `{lem : ExcludedMiddle} `{ua : Univalence}
+  {n : nat} (K : nat) (f : fvec (R := R) n -> R)
   (P : list (Fin n) -> fvec (R := R) n -> R) : Type
   := (forall y, P nil y = f y)
      * (forall w, (length w < K)%nat -> forall y i, rpartial (P w) y i (P (i :: w) y)).
@@ -55,7 +51,8 @@ Definition PartialsContinuous {n : nat} (K : nat) (P : list (Fin n) -> fvec (R :
   : Type
   := forall w, (length w < K)%nat -> forall y, continuous_at_vec (fun z i => P (i :: w) z) y.
 
-Example isiteratedpartials_at {n : nat} (K : nat) (f : fvec (R := R) n -> R)
+Example isiteratedpartials_at `{lem : ExcludedMiddle} `{ua : Univalence}
+  {n : nat} (K : nat) (f : fvec (R := R) n -> R)
   (P : list (Fin n) -> fvec (R := R) n -> R)
   : IsIteratedPartials K f P
     = ((forall y, P nil y = f y)
@@ -101,5 +98,3 @@ Example partials_array_at_entry {n : nat} (P : list (Fin n) -> fvec (R := R) n -
   (a i j : Fin n)
   : partials_array_at P 1%nat 0%nat y (a, (i, (j, tt))) = P (a :: i :: j :: nil) y
   := idpath.
-
-End Classical.

@@ -32,14 +32,9 @@ From Quince.Topology Require Import Space FilterConstructions FilterLimit Metric
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. [Rdist], a metric *)
 
-Global Instance ismetric_Rdist : IsMetric Rdist.
+Global Instance ismetric_Rdist `{lem : ExcludedMiddle} `{ua : Univalence} : IsMetric Rdist.
 Proof.
   split.
   - exact Rdist_eq.
@@ -48,17 +43,18 @@ Proof.
   - intros x y z. exact (Rdist_tri x z y).
 Qed.
 
-Definition open_R : Open R := open_metric Rdist.
+Definition open_R `{lem : ExcludedMiddle} `{ua : Univalence} : Open R := open_metric Rdist.
 
 #[local] Existing Instance open_R.
 
-Example open_R_at (U : R -> HProp)
+Example open_R_at `{lem : ExcludedMiddle} `{ua : Univalence} (U : R -> HProp)
   : is_open U = forall x, U x -> merely {j : R * R & (Rdist (fst j) x < snd j) * subset (ball Rdist (fst j) (snd j)) U}%type
   := idpath.
 
 (** * 2. Sequences *)
 
-Lemma Un_cv_iff (u : nat -> R) (l : R) : Un_cv u l <-> is_lim u eventually l.
+Lemma Un_cv_iff `{lem : ExcludedMiddle} `{ua : Univalence}
+  (u : nat -> R) (l : R) : Un_cv u l <-> is_lim u eventually l.
 Proof.
   refine (iff_compose _ (iff_inverse (is_lim_sequence_metric_iff Rdist u l))).
   split.
@@ -70,7 +66,8 @@ Qed.
 
 (** * 3. Continuity *)
 
-Lemma continuity_pt_iff `{Funext} (f : R -> R) (x0 : R) : continuity_pt f x0 <-> continuous_at f x0.
+Lemma continuity_pt_iff `{lem : ExcludedMiddle} `{ua : Univalence}
+  `{Funext} (f : R -> R) (x0 : R) : continuity_pt f x0 <-> continuous_at f x0.
 Proof.
   refine (iff_compose _ (iff_inverse (continuous_at_metric_iff Rdist Rdist f x0))).
   split.
@@ -84,7 +81,8 @@ Proof.
     exact (Rlt_rewrite_l (Rdist_sym _ _) (k y (Rlt_rewrite_l (Rdist_sym _ _) w))).
 Qed.
 
-Lemma continuity_iff `{Funext} (f : R -> R) : (forall x, continuity_pt f x) <-> IsContinuous f.
+Lemma continuity_iff `{lem : ExcludedMiddle} `{ua : Univalence}
+  `{Funext} (f : R -> R) : (forall x, continuity_pt f x) <-> IsContinuous f.
 Proof.
   refine (iff_compose _ (iff_inverse (continuous_metric_iff Rdist f))).
   split.
@@ -97,11 +95,10 @@ Qed.
     The function [x ↦ 2 x + 1] is continuous as a map of spaces, by
     section 5's algebra of continuous functions. *)
 
-Example continuous_affine `{Funext} : IsContinuous (fun x : R => 2 * x + 1).
+Example continuous_affine `{lem : ExcludedMiddle} `{ua : Univalence}
+  `{Funext} : IsContinuous (fun x : R => 2 * x + 1).
 Proof.
   apply continuity_iff. intro x.
   exact (continuity_pt_plus (fun x => 2 * x) (fun _ => 1) x
            (continuity_pt_scal 2 (fun x => x) x (continuity_pt_id x)) (continuity_pt_const 1 x)).
 Qed.
-
-End Classical.

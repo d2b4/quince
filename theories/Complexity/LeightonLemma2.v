@@ -28,14 +28,10 @@ From Quince.Complexity Require Import LeightonLemma.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** Leighton's Lemma 2 for one window [[y, x]] with [β x ≤ y ≤ β' x],
     with its explicit constants. *)
-Theorem leighton_lemma2 (g : R -> R) (beta beta' p c1 c2 x y : R) (hb : 0 < beta)
+Theorem leighton_lemma2 `{lem : ExcludedMiddle} `{ua : Univalence}
+  (g : R -> R) (beta beta' p c1 c2 x y : R) (hb : 0 < beta)
   (hc1 : 0 ≤ c1) (hgx : 0 ≤ g x)
   (hg : forall u, y ≤ u -> u ≤ x -> prod (c1 * g x ≤ g u) (g u ≤ c2 * g x)) (hx : 1 ≤ x)
   (hl : beta * x ≤ y) (hr : y ≤ beta' * x) (hyx : y ≤ x)
@@ -78,5 +74,3 @@ Proof.
   - refine (Rle_trans _ _ _ (Rle_of_eq _ _ _) lo'). cfield_lra.
   - refine (Rle_trans _ _ _ hi' (Rle_of_eq _ _ _)). cfield_lra.
 Qed.
-
-End Classical.

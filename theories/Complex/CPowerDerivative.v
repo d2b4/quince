@@ -39,25 +39,21 @@ From Quince.Analysis Require Import Sequences Series AbsoluteSeries Radius Power
 From Quince.Complex Require Import CLimit CDerivative CSeriesAlgebra CPowerRemainder.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The derived coefficients; bounded at a smaller radius *)
 
 Definition C_ps_deriv_coef (a : nat -> C) (k : nat) : C := C_of_R (INR (S k)) * a (S k).
 
 Example C_ps_deriv_coef_0 (a : nat -> C) : C_ps_deriv_coef a 0 = C_of_R (INR 1) * a 1%nat := idpath.
 
-Lemma Cmod_ps_deriv_coef (a : nat -> C) (k : nat)
+Lemma Cmod_ps_deriv_coef `{lem : ExcludedMiddle} `{ua : Univalence} (a : nat -> C) (k : nat)
   : Cmod (C_ps_deriv_coef a k) = INR (S k) * Cmod (a (S k)).
 Proof.
   unfold C_ps_deriv_coef.
   rewrite Cmod_mult, Cmod_C_of_R, (Rabs_pos_eq _ (Rlt_le_incl _ _ (INR_S_pos k))). reflexivity.
 Qed.
 
-Lemma C_ps_deriv_bounded (a : nat -> C) (r rho : R) (hb : ps_bounded (fun k => Cmod (a k)) r)
+Lemma C_ps_deriv_bounded `{lem : ExcludedMiddle} `{ua : Univalence}
+  (a : nat -> C) (r rho : R) (hb : ps_bounded (fun k => Cmod (a k)) r)
   (h0 : 0 < rho) (hr : rho < r)
   : ps_bounded (fun k => Cmod (C_ps_deriv_coef a k)) rho.
 Proof.
@@ -85,7 +81,8 @@ Qed.
 
 (** * 2. A quadratic bound gives a derivative *)
 
-Lemma C_derivable_of_quadratic (f : C -> C) (z l : C) (K t : R) (hK : 0 < K) (ht : 0 < t)
+Lemma C_derivable_of_quadratic `{lem : ExcludedMiddle} `{ua : Univalence}
+  (f : C -> C) (z l : C) (K t : R) (hK : 0 < K) (ht : 0 < t)
   (H : forall h, Cmod h < t -> Cmod (f (z + h) - f z - h * l) ≤ K * (Cmod h * Cmod h))
   : C_derivable_pt_lim f z l.
 Proof.
@@ -115,7 +112,7 @@ Qed.
 (** * 3. Partial sums and remainders *)
 
 (** The partial sums of the difference, the [k = 0] term cancelling. *)
-Lemma C_ps_partial_rem (a : nat -> C) (w h : C) (N : nat)
+Lemma C_ps_partial_rem `{lem : ExcludedMiddle} `{ua : Univalence} (a : nat -> C) (w h : C) (N : nat)
   : Csum (C_ps_term a (w + h)) (S N) - Csum (C_ps_term a w) (S N)
       - h * Csum (C_ps_term (C_ps_deriv_coef a) w) N
     = Csum (fun n => a (S n) * C_pow_rem w h n) N.
@@ -130,7 +127,8 @@ Proof.
 Qed.
 
 (** The twice-derived series at [rho] bounds the sum of the remainders. *)
-Lemma C_ps_partial_bound (a : nat -> C) (w h : C) (rho : R) (hw : Cmod w ≤ rho)
+Lemma C_ps_partial_bound `{lem : ExcludedMiddle} `{ua : Univalence}
+  (a : nat -> C) (w h : C) (rho : R) (hw : Cmod w ≤ rho)
   (hwh : Cmod (w + h) ≤ rho) (N : nat)
   : Cmod (Csum (fun n => a (S n) * C_pow_rem w h n) N)
     ≤ Cmod h * Cmod h
@@ -171,7 +169,8 @@ Qed.
 
 (** Near [z] the first-order error is quadratic in [h], with a constant from
     the twice-derived series at a radius between [|z - c|] and [r]. *)
-Lemma C_ps_quadratic (a : nat -> C) (r : R) (hb : ps_bounded (fun k => Cmod (a k)) r)
+Lemma C_ps_quadratic `{lem : ExcludedMiddle} `{ua : Univalence}
+  (a : nat -> C) (r : R) (hb : ps_bounded (fun k => Cmod (a k)) r)
   (c : C) (f f' : C -> C)
   (hf : forall z, Cmod (z - c) < r -> C_infinite_sum (C_ps_term a (z - c)) (f z))
   (hf' : forall z, Cmod (z - c) < r -> C_infinite_sum (C_ps_term (C_ps_deriv_coef a) (z - c)) (f' z))
@@ -220,7 +219,8 @@ Proof.
   cring_paths.
 Qed.
 
-Theorem C_ps_derivable (a : nat -> C) (r : R) (hb : ps_bounded (fun k => Cmod (a k)) r)
+Theorem C_ps_derivable `{lem : ExcludedMiddle} `{ua : Univalence}
+  (a : nat -> C) (r : R) (hb : ps_bounded (fun k => Cmod (a k)) r)
   (c : C) (f f' : C -> C)
   (hf : forall z, Cmod (z - c) < r -> C_infinite_sum (C_ps_term a (z - c)) (f z))
   (hf' : forall z, Cmod (z - c) < r -> C_infinite_sum (C_ps_term (C_ps_deriv_coef a) (z - c)) (f' z))
@@ -234,12 +234,14 @@ Qed.
 
 (** * 5. The exponential *)
 
-Lemma Cexp_deriv_coef (k : nat) : C_ps_deriv_coef Cexp_coef k = Cexp_coef k.
+Lemma Cexp_deriv_coef `{lem : ExcludedMiddle} `{ua : Univalence}
+  (k : nat) : C_ps_deriv_coef Cexp_coef k = Cexp_coef k.
 Proof.
   unfold C_ps_deriv_coef, Cexp_coef. rewrite <- C_of_R_mult, exp_coef_deriv. reflexivity.
 Qed.
 
-Theorem C_derivable_pt_lim_Cexp (z : C) : C_derivable_pt_lim Cexp z (Cexp z).
+Theorem C_derivable_pt_lim_Cexp `{lem : ExcludedMiddle} `{ua : Univalence}
+  (z : C) : C_derivable_pt_lim Cexp z (Cexp z).
 Proof.
   assert (e0 : forall w : C, w - 0 = w) by (intro w; cring_paths).
   assert (r0 : 0 < Cmod z + 1) by exact (Cmod_plus_1_pos z).
@@ -251,7 +253,6 @@ Proof.
   - unfold Cdisc. rewrite e0. pose proof Rlt_0_1. linarith.
 Qed.
 
-Corollary Cexp_entire : holomorphic_on (fun _ => Unit) Cexp Cexp.
+Corollary Cexp_entire `{lem : ExcludedMiddle} `{ua : Univalence}
+  : holomorphic_on (fun _ => Unit) Cexp Cexp.
 Proof. intros z _. exact (C_derivable_pt_lim_Cexp z). Qed.
-
-End Classical.

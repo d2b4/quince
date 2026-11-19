@@ -31,55 +31,55 @@ From Quince.Numbers Require Import Linarith.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Dyadic rationals *)
 
 (** [double_iter j k] is [k * 2^j]. *)
 Fixpoint double_iter (j k : nat) : nat
   := match j with 0%nat => k | S j => nat_double (double_iter j k) end.
 
-Definition dyadic (k n : nat) : R := INR k * half_pow n.
+Definition dyadic `{lem : ExcludedMiddle} `{ua : Univalence} (k n : nat) : R := INR k * half_pow n.
 
 Example double_iter_three : double_iter 3 5 = 40%nat := idpath.
 
-Example dyadic_three_quarters : dyadic 3 2 = INR 3 * (1 / 2 / 2) := idpath.
+Example dyadic_three_quarters `{lem : ExcludedMiddle} `{ua : Univalence}
+  : dyadic 3 2 = INR 3 * (1 / 2 / 2) := idpath.
 
-Lemma INR_double (k : nat) : INR (nat_double k) = 2 * INR k.
+Lemma INR_double `{ua : Univalence} (k : nat) : INR (nat_double k) = 2 * INR k.
 Proof.
   induction k as [| k IH].
   - cbn. cring_paths.
   - change (1 + (1 + INR (nat_double k)) = 2 * (1 + INR k)). rewrite IH. cring_paths.
 Qed.
 
-Lemma dyadic_double (k n : nat) : dyadic (nat_double k) (S n) = dyadic k n.
+Lemma dyadic_double `{lem : ExcludedMiddle} `{ua : Univalence}
+  (k n : nat) : dyadic (nat_double k) (S n) = dyadic k n.
 Proof.
   unfold dyadic. cbn. rewrite INR_double. cfield_paths. exact (Rlt_neq _ Rlt_0_2).
 Qed.
 
-Lemma dyadic_iter (j k n : nat) : dyadic (double_iter j k) (j + n) = dyadic k n.
+Lemma dyadic_iter `{lem : ExcludedMiddle} `{ua : Univalence}
+  (j k n : nat) : dyadic (double_iter j k) (j + n) = dyadic k n.
 Proof.
   induction j as [| j IH]; [reflexivity |]. exact (dyadic_double _ _ @ IH).
 Qed.
 
-Lemma dyadic_pow2 (n : nat) : dyadic (nat_pow 2 n) n = 1.
+Lemma dyadic_pow2 `{lem : ExcludedMiddle} `{ua : Univalence} (n : nat) : dyadic (nat_pow 2 n) n = 1.
 Proof.
   induction n as [| n IH].
   - unfold dyadic. cbn. cring_paths.
   - exact (ap (fun k => dyadic k (S n)) (nat_pow_two_succ n) @ dyadic_double _ _ @ IH).
 Qed.
 
-Lemma dyadic_S (k n : nat) : dyadic (S k) n = dyadic k n + half_pow n.
+Lemma dyadic_S `{lem : ExcludedMiddle} `{ua : Univalence}
+  (k n : nat) : dyadic (S k) n = dyadic k n + half_pow n.
 Proof. unfold dyadic. cbn. cring_paths. Qed.
 
-Lemma dyadic_nonneg (k n : nat) : 0 ≤ dyadic k n.
+Lemma dyadic_nonneg `{lem : ExcludedMiddle} `{ua : Univalence} (k n : nat) : 0 ≤ dyadic k n.
 Proof. exact (Rmult_le_pos _ _ (INR_nonneg k) (Rlt_le_incl _ _ (half_pow_pos n))). Qed.
 
 (** At one level the order of the dyadics is that of their numerators. *)
-Lemma dyadic_le_nat (k k' n : nat) (h : dyadic k n ≤ dyadic k' n) : (k <= k')%nat.
+Lemma dyadic_le_nat `{lem : ExcludedMiddle} `{ua : Univalence}
+  (k k' n : nat) (h : dyadic k n ≤ dyadic k' n) : (k <= k')%nat.
 Proof.
   destruct (leq_dichotomy k k') as [l | g]; [exact l |].
   pose proof (Rmult_lt_compat_r _ _ _ (half_pow_pos n) (INR_lt _ _ g)).
@@ -87,7 +87,8 @@ Proof.
 Qed.
 
 (** The least numerator above [a] at level [n], found below a numerator above it. *)
-Lemma dyadic_search (a : R) (ha : 0 ≤ a) (n M : nat) (hM : a < dyadic M n)
+Lemma dyadic_search `{lem : ExcludedMiddle} `{ua : Univalence}
+  (a : R) (ha : 0 ≤ a) (n M : nat) (hM : a < dyadic M n)
   : {k : nat & (dyadic k n ≤ a) * (a < dyadic (S k) n)}%type.
 Proof.
   induction M as [| M IH].
@@ -97,7 +98,7 @@ Proof.
 Qed.
 
 (** A dyadic at level [n] above [a] by at most [1 / 2^n]. *)
-Lemma dyadic_above (a : R) (ha : 0 ≤ a) (n : nat)
+Lemma dyadic_above `{lem : ExcludedMiddle} `{ua : Univalence} (a : R) (ha : 0 ≤ a) (n : nat)
   : merely {k : nat & (a < dyadic k n) * (dyadic k n ≤ a + half_pow n)}%type.
 Proof.
   pose proof (archimedes (a * INR (nat_pow 2 n))) as h. strip_truncations. destruct h as [M hM].
@@ -124,5 +125,3 @@ Proof. exact (ap (sum_rec Y e f) (fst (nat_split_double k))). Qed.
 Lemma interleave_odd {Y : Type} (e f : nat -> Y) (k : nat)
   : interleave e f (S (nat_double k)) = f k.
 Proof. exact (ap (sum_rec Y e f) (snd (nat_split_double k))). Qed.
-
-End Classical.

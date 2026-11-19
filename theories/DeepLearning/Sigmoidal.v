@@ -33,23 +33,22 @@ From Quince.Analysis Require Import LimitAtInfinity Exp.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Sigmoidal activations *)
 
-Definition IsSigmoidal (sigma : R -> R) : Type := limit_bot sigma 0 * limit_top sigma 1.
+Definition IsSigmoidal `{lem : ExcludedMiddle} `{ua : Univalence}
+  (sigma : R -> R) : Type := limit_bot sigma 0 * limit_top sigma 1.
 
-Definition IsBoundedFun (sigma : R -> R) : Type := {M : R & forall z, Rabs (sigma z) ≤ M}.
+Definition IsBoundedFun `{lem : ExcludedMiddle} `{ua : Univalence}
+  (sigma : R -> R) : Type := {M : R & forall z, Rabs (sigma z) ≤ M}.
 
-Example isbounded_const (c : R) : IsBoundedFun (fun _ => c)
+Example isbounded_const `{lem : ExcludedMiddle} `{ua : Univalence}
+  (c : R) : IsBoundedFun (fun _ => c)
   := (Rabs c; fun _ => Rle_refl _).
 
 (** A steep enough [σ] is within [ε] of the step outside [(-h, h)]:
     Lemma 6.1 of arXiv 2512.03635v1 for one shift and one weight. *)
-Lemma sigmoidal_step (sigma : R -> R) (hs : IsSigmoidal sigma) (eps h : R)
+Lemma sigmoidal_step `{lem : ExcludedMiddle} `{ua : Univalence}
+  (sigma : R -> R) (hs : IsSigmoidal sigma) (eps h : R)
   (he : 0 < eps) (hh : 0 < h)
   : merely {w : R & prod (0 < w) (prod (forall z, h ≤ z -> Rabs (sigma (w * z) - 1) < eps)
       (forall z, z ≤ - h -> Rabs (sigma (w * z)) < eps))}.
@@ -78,24 +77,25 @@ Qed.
 
 (** * 2. The logistic function *)
 
-Definition logistic (z : R) : R := / (1 + exp (- z)).
+Definition logistic `{lem : ExcludedMiddle} `{ua : Univalence} (z : R) : R := / (1 + exp (- z)).
 
-Example logistic_zero : logistic 0 = / (1 + 1).
+Example logistic_zero `{lem : ExcludedMiddle} `{ua : Univalence} : logistic 0 = / (1 + 1).
 Proof. unfold logistic. rewrite <- exp_0. apply (ap (fun t => / (1 + exp t))). cring_paths. Qed.
 
-Lemma logistic_mult (z : R) : (1 + exp (- z)) * logistic z = 1.
+Lemma logistic_mult `{lem : ExcludedMiddle} `{ua : Univalence}
+  (z : R) : (1 + exp (- z)) * logistic z = 1.
 Proof.
   pose proof (exp_pos (- z)). unfold logistic. cfield_paths.
   apply Rlt_neq. change R1 with (1 : R). linarith.
 Qed.
 
-Lemma logistic_pos (z : R) : 0 < logistic z.
+Lemma logistic_pos `{lem : ExcludedMiddle} `{ua : Univalence} (z : R) : 0 < logistic z.
 Proof.
   pose proof (exp_pos (- z)). apply (pos_of_mult_pos_l (1 + exp (- z))); [linarith|].
   rewrite logistic_mult. exact Rlt_0_1.
 Qed.
 
-Lemma logistic_lt_1 (z : R) : logistic z < 1.
+Lemma logistic_lt_1 `{lem : ExcludedMiddle} `{ua : Univalence} (z : R) : logistic z < 1.
 Proof.
   pose proof (exp_pos (- z)). pose proof (logistic_pos z).
   assert (0 < 1 - logistic z); [|linarith].
@@ -106,14 +106,15 @@ Proof.
   rewrite q. exact (exp_pos _).
 Qed.
 
-Lemma logistic_bounded : IsBoundedFun logistic.
+Lemma logistic_bounded `{lem : ExcludedMiddle} `{ua : Univalence} : IsBoundedFun logistic.
 Proof.
   exists 1. intro z. pose proof (logistic_pos z). pose proof (logistic_lt_1 z).
   apply Rabs_le; linarith.
 Qed.
 
 (** [1 / u < ε] once [u] passes [1 / ε]. *)
-Lemma lt_of_mult_eq_1 (u l eps : R) (he : 0 < eps) (hu : / eps < u) (e : u * l = 1)
+Lemma lt_of_mult_eq_1 `{lem : ExcludedMiddle} `{ua : Univalence}
+  (u l eps : R) (he : 0 < eps) (hu : / eps < u) (e : u * l = 1)
   : l < eps.
 Proof.
   assert (hu0 : 0 < u) by (pose proof (Rinv_pos _ he); linarith).
@@ -124,7 +125,7 @@ Proof.
   rewrite q. apply Rmult_lt_0_compat; linarith.
 Qed.
 
-Lemma logistic_sigmoidal : IsSigmoidal logistic.
+Lemma logistic_sigmoidal `{lem : ExcludedMiddle} `{ua : Univalence} : IsSigmoidal logistic.
 Proof.
   split; intros eps he; apply tr; exists (/ eps); intros y hy;
     pose proof (exp_ineq1_le y); pose proof (exp_pos y);
@@ -150,6 +151,5 @@ Proof.
     assert (q : - (logistic y - 1) = 1 - logistic y) by cring_paths. rewrite q. linarith.
 Qed.
 
-Example issigmoidal_logistic : IsSigmoidal logistic := logistic_sigmoidal.
-
-End Classical.
+Example issigmoidal_logistic `{lem : ExcludedMiddle} `{ua : Univalence}
+  : IsSigmoidal logistic := logistic_sigmoidal.

@@ -23,14 +23,9 @@ From Quince.Algebra Require Import RingHom Polynomial PolyList PolyEval
 From Quince.Analysis Require Import Complex ComplexModulus.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. A polynomial as a sum of terms *)
 
-Lemma C_sum_range_mult_l (c : C) (g : nat -> C) (n : nat)
+Lemma C_sum_range_mult_l `{lem : ExcludedMiddle} `{ua : Univalence} (c : C) (g : nat -> C) (n : nat)
   : sum_range (fun i => c * g i) n = c * sum_range g n.
 Proof.
   induction n as [| n IH].
@@ -39,7 +34,7 @@ Proof.
     rewrite IH. cring_paths.
 Qed.
 
-Lemma C_sum_shift (f : nat -> C) (n : nat)
+Lemma C_sum_shift `{lem : ExcludedMiddle} `{ua : Univalence} (f : nat -> C) (n : nat)
   : sum_range f (S n) = f 0%nat + sum_range (fun i => f (S i)) n.
 Proof.
   induction n as [| n IH].
@@ -49,7 +44,7 @@ Proof.
     rewrite IH. cring_paths.
 Qed.
 
-Lemma leval_sum_nil (z : C) (n : nat)
+Lemma leval_sum_nil `{lem : ExcludedMiddle} `{ua : Univalence} (z : C) (n : nat)
   : sum_range (fun i => coeff (nil (A := C)) i * npow z i) n = 0.
 Proof.
   induction n as [| n IH].
@@ -59,7 +54,8 @@ Proof.
     rewrite IH. destruct n; cbn; cring_paths.
 Qed.
 
-Lemma leval_sum (z : C) (n : nat) : forall (p : list C) (hp : forall k, coeff p (n + k)%nat = 0),
+Lemma leval_sum `{lem : ExcludedMiddle} `{ua : Univalence}
+  (z : C) (n : nat) : forall (p : list C) (hp : forall k, coeff p (n + k)%nat = 0),
   leval idmap z p = sum_range (fun i => coeff p i * npow z i) n.
 Proof.
   induction n as [| n IH]; intros p hp.
@@ -79,14 +75,16 @@ Proof.
     cring_paths.
 Qed.
 
-Lemma eval_sum `{Funext} (P : poly (R := C)) (n : nat) (hP : deg_lt P n) (z : C)
+Lemma eval_sum `{lem : ExcludedMiddle} `{ua : Univalence}
+  `{Funext} (P : poly (R := C)) (n : nat) (hP : deg_lt P n) (z : C)
   : eval P z = sum_range (fun i => pcoeff P i * npow z i) n.
 Proof.
   revert P hP. srapply Quotient_ind_hprop. intros p hp.
   exact (leval_sum z n p hp).
 Qed.
 
-Lemma eval_at_zero `{Funext} (P : poly (R := C)) : eval P 0 = pcoeff P 0.
+Lemma eval_at_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+  `{Funext} (P : poly (R := C)) : eval P 0 = pcoeff P 0.
 Proof.
   revert P. srapply Quotient_ind_hprop. intros [| a q].
   - reflexivity.
@@ -95,7 +93,7 @@ Qed.
 
 (** * 2. The triangle inequality on sums *)
 
-Lemma Cmod_sum_range (g : nat -> C) (n : nat)
+Lemma Cmod_sum_range `{lem : ExcludedMiddle} `{ua : Univalence} (g : nat -> C) (n : nat)
   : Cmod (sum_range g n) ≤ sum_range (fun i => Cmod (g i)) n.
 Proof.
   induction n as [| n IH].
@@ -105,7 +103,8 @@ Proof.
 Qed.
 
 (** The same, leaving one term out of both sides. *)
-Lemma Cmod_sum_skip (g : nat -> C) (k n : nat) (l : (k < n)%nat)
+Lemma Cmod_sum_skip `{lem : ExcludedMiddle} `{ua : Univalence}
+  (g : nat -> C) (k n : nat) (l : (k < n)%nat)
   : Cmod (sum_range g n - g k) ≤ sum_range (fun i => Cmod (g i)) n - Cmod (g k).
 Proof.
   induction n as [| n IH].
@@ -122,5 +121,3 @@ Proof.
       rewrite Z.
       pose proof (Cmod_triangle (sum_range g n - g k) (g n)). linarith.
 Qed.
-
-End Classical.

@@ -55,17 +55,13 @@ From Quince.Analysis Require Import Exp ExpBernsteinBound IteratedLog IteratedLo
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Exponential inequalities *)
 
 (** [e^{-s} ≤ 1 - s + s²] for [s ≥ -1], the step [(2)] of eq. 94: for
     [|s| ≤ 1] from Analysis/ExpBernsteinBound, whose remainder is then
     at most [(3/4) s²]; for [s > 1] since [e^{-s} ≤ 1 ≤ 1 + s(s - 1)]. *)
-Lemma exp_neg_le_quad (s : R) (hs : - 1 ≤ s) : exp (- s) ≤ 1 - s + s * s.
+Lemma exp_neg_le_quad `{lem : ExcludedMiddle} `{ua : Univalence}
+  (s : R) (hs : - 1 ≤ s) : exp (- s) ≤ 1 - s + s * s.
 Proof.
   destruct (Rle_lt_dec s 1) as [h1 | h1].
   - assert (a : Rabs (- s) ≤ 1) by (apply Rabs_le; linarith).
@@ -91,7 +87,8 @@ Qed.
 
 (** [e^c ≤ 1 + 2c] for [0 ≤ c ≤ 1/2]: [(1 + 2c) e^{-c} ≥ (1 + 2c)(1 - c)
     ≥ 1 = e^c e^{-c}]. *)
-Lemma exp_le_two_lin (c : R) (h0 : 0 ≤ c) (h1 : c ≤ / 2) : exp c ≤ 1 + 2 * c.
+Lemma exp_le_two_lin `{lem : ExcludedMiddle} `{ua : Univalence}
+  (c : R) (h0 : 0 ≤ c) (h1 : c ≤ / 2) : exp c ≤ 1 + 2 * c.
 Proof.
   pose proof (exp_ineq1_le (- c)) as l. pose proof (exp_pos (- c)) as p.
   pose proof (exp_mult_opp c) as eo.
@@ -107,7 +104,8 @@ Qed.
 (** The bound that replaces the cases of eqs. 96-100: with [a = γₙψ_m]
     and [x = xₙᵀr(t)], [(a e^{-x} - 1) x ≤ 2ε²] as soon as [a ≥ 1/4],
     [a ≤ 1 + ε] for [x ≥ 0] and [a ≥ 1 - ε] for [-3 ≤ x ≤ 0]. *)
-Theorem exp_shift_mul_le (a x eps : R) (he0 : 0 ≤ eps) (he1 : eps ≤ / 2) (ha : / 4 ≤ a)
+Theorem exp_shift_mul_le `{lem : ExcludedMiddle} `{ua : Univalence}
+  (a x eps : R) (he0 : 0 ≤ eps) (he1 : eps ≤ / 2) (ha : / 4 ≤ a)
   (hp : 0 ≤ x -> a ≤ 1 + eps) (hm : - 3 ≤ x -> x ≤ 0 -> 1 - eps ≤ a)
   : (a * exp (- x) - 1) * x ≤ 2 * (eps * eps).
 Proof.
@@ -165,7 +163,8 @@ Qed.
 (** [ε] from the bounds on the two factors: with [|γ - 1| ≤ δ ≤ 1] and
     [exp(-c) ≤ ψ ≤ exp(c)], [c ≤ 1/2] (StageH's [psi_stage_bounds]),
     [|γψ - 1| ≤ 3(δ + c)]. *)
-Lemma gamma_psi_eps (dl c g p : R) (hd0 : 0 ≤ dl) (hd1 : dl ≤ 1) (hc0 : 0 ≤ c) (hc1 : c ≤ / 2)
+Lemma gamma_psi_eps `{lem : ExcludedMiddle} `{ua : Univalence}
+  (dl c g p : R) (hd0 : 0 ≤ dl) (hd1 : dl ≤ 1) (hc0 : 0 ≤ c) (hc1 : c ≤ / 2)
   (hg0 : 1 - dl ≤ g) (hg1 : g ≤ 1 + dl) (hp0 : exp (- c) ≤ p) (hp1 : p ≤ exp c)
   : 1 - 3 * (dl + c) ≤ g * p /\ g * p ≤ 1 + 3 * (dl + c).
 Proof.
@@ -185,7 +184,8 @@ Qed.
 
 (** Eq. 96 with the bound above in place of eqs. 97-100: for a weight
     [0 ≤ B ≤ K], [B (a e^{-x} - 1) x ≤ 2Kε²]. *)
-Theorem stage_gamma_le (B K a x eps : R) (hB0 : 0 ≤ B) (hB : B ≤ K)
+Theorem stage_gamma_le `{lem : ExcludedMiddle} `{ua : Univalence}
+  (B K a x eps : R) (hB0 : 0 ≤ B) (hB : B ≤ K)
   (he0 : 0 ≤ eps) (he1 : eps ≤ / 2) (ha : / 4 ≤ a)
   (hp : 0 ≤ x -> a ≤ 1 + eps) (hm : - 3 ≤ x -> x ≤ 0 -> 1 - eps ≤ a)
   : B * ((a * exp (- x) - 1) * x) ≤ 2 * (K * (eps * eps)).
@@ -205,7 +205,8 @@ Qed.
 (** Eq. 94: for [0 ≤ g ≤ G] and [s ≥ -1],
     [g (x e^{-x}) (e^{-s} - (1 - s)) ≤ G s²]; the term is at most [0]
     when [x < 0]. *)
-Theorem eq94_term_le (g G x s : R) (hg0 : 0 ≤ g) (hg : g ≤ G) (hs : - 1 ≤ s)
+Theorem eq94_term_le `{lem : ExcludedMiddle} `{ua : Univalence}
+  (g G x s : R) (hg0 : 0 ≤ g) (hg : g ≤ G) (hs : - 1 ≤ s)
   : g * (x * exp (- x)) * (exp (- s) - (1 - s)) ≤ G * (s * s).
 Proof.
   assert (b0 : 0 ≤ exp (- s) - (1 - s)) by (pose proof (one_minus_le_exp s); linarith). pose proof (exp_neg_le_quad s hs) as b1.
@@ -233,7 +234,8 @@ Qed.
     with [K = m - 1]) has bounded partial sums along [a + t + 1]: each
     term is at most [C²/(∏_{r≤K} ln∘ʳ · ln∘ᴷ)], which
     Analysis/IteratedLogRecipStep's [iter_ln_level_series] sums. *)
-Theorem level_sq_series (K : nat) (a C : R) (ha : forall r, (r <= K)%nat -> 1 ≤ iter_ln r a)
+Theorem level_sq_series `{lem : ExcludedMiddle} `{ua : Univalence}
+  (K : nat) (a C : R) (ha : forall r, (r <= K)%nat -> 1 ≤ iter_ln r a)
   (T : nat)
   : sum_range (fun t => (C * / iter_ln K (a + INR (S t))) * (C * / iter_ln K (a + INR (S t)))
       * / iter_ln_prod (S K) (a + INR (S t))) T
@@ -272,5 +274,3 @@ Proof.
   assert (e2 : (C * C) / (P * L) * 1 = (C * C) / (P * L)) by cring_paths.
   linarith.
 Qed.
-
-End Classical.

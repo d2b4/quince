@@ -39,15 +39,11 @@ From Quince.Complexity Require Import Asymptotic DivideConquer.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Signs *)
 
 (** With [a, g, T 0 ≥ 0], every [T n] is nonnegative. *)
-Lemma master_nonneg (a : R) (ha : 0 ≤ a) (b : nat) (hb : (2 <= b)%nat) (g T : nat -> R)
+Lemma master_nonneg `{lem : ExcludedMiddle} `{ua : Univalence}
+  (a : R) (ha : 0 ≤ a) (b : nat) (hb : (2 <= b)%nat) (g T : nat -> R)
   (hg : forall n, 0 ≤ g n) (hT0 : 0 ≤ T 0%nat)
   (hT : forall n, T (S n) = a * T (S n / b)%nat + g (S n)) (n : nat)
   : 0 ≤ T n.
@@ -60,7 +56,8 @@ Proof.
 Qed.
 
 (** So [T] is at least its last term. *)
-Lemma master_ge (a : R) (ha : 0 ≤ a) (b : nat) (hb : (2 <= b)%nat) (g T : nat -> R)
+Lemma master_ge `{lem : ExcludedMiddle} `{ua : Univalence}
+  (a : R) (ha : 0 ≤ a) (b : nat) (hb : (2 <= b)%nat) (g T : nat -> R)
   (hg : forall n, 0 ≤ g n) (hT0 : 0 ≤ T 0%nat)
   (hT : forall n, T (S n) = a * T (S n / b)%nat + g (S n)) (n : nat)
   : g (S n) ≤ T (S n).
@@ -74,7 +71,8 @@ Qed.
 
 (** From [N ≥ 1] on, with [g > 0] and the regularity condition there,
     [T n ≤ K g n]. *)
-Lemma master_case3_upper (a : R) (ha : 0 ≤ a) (b : nat) (hb : (2 <= b)%nat) (c : R) (hc : c < 1)
+Lemma master_case3_upper `{lem : ExcludedMiddle} `{ua : Univalence}
+  (a : R) (ha : 0 ≤ a) (b : nat) (hb : (2 <= b)%nat) (c : R) (hc : c < 1)
   (g T : nat -> R) (hg : forall n, 0 ≤ g n) (hT0 : 0 ≤ T 0%nat)
   (hT : forall n, T (S n) = a * T (S n / b)%nat + g (S n))
   (N : nat) (hN1 : (0 < N)%nat)
@@ -129,7 +127,8 @@ Proof.
 Qed.
 
 (** Case 3 with [g] eventually positive: [T = Θ(g)]. *)
-Theorem master_case3_pos (a : R) (ha : 0 < a) (b : nat) (hb : (2 <= b)%nat) (c : R) (hc : c < 1)
+Theorem master_case3_pos `{lem : ExcludedMiddle} `{ua : Univalence}
+  (a : R) (ha : 0 < a) (b : nat) (hb : (2 <= b)%nat) (c : R) (hc : c < 1)
   (g T : nat -> R) (hg : forall n, 0 ≤ g n) (hT0 : 0 ≤ T 0%nat)
   (hT : forall n, T (S n) = a * T (S n / b)%nat + g (S n))
   (hpos : eventually (fun n => Build_HProp (0 < g n)))
@@ -156,7 +155,8 @@ Qed.
 (** Theorem 22.4.2, case 3: [g = Ω(n^(log_b a + ε))] and
     [a g (n / b) ≤ c g n] eventually, for one [c < 1], give
     [T = Θ(g)]. *)
-Theorem master_case3 (a : R) (ha : 0 < a) (b : nat) (hb : (2 <= b)%nat) (c : R) (hc : c < 1)
+Theorem master_case3 `{lem : ExcludedMiddle} `{ua : Univalence}
+  (a : R) (ha : 0 < a) (b : nat) (hb : (2 <= b)%nat) (c : R) (hc : c < 1)
   (g T : nat -> R) (hg : forall n, 0 ≤ g n) (hT0 : 0 ≤ T 0%nat)
   (hT : forall n, T (S n) = a * T (S n / b)%nat + g (S n))
   (eps : R) (hom : big_omega g (fun n => power (INR n) (crit_exp a b + eps)))
@@ -176,5 +176,3 @@ Proof.
     contradiction (Rlt_irrefl _ (Rlt_le_trans _ _ _ h2 h1)).
   - pose proof (hg (S m)). linarith.
 Qed.
-
-End Classical.

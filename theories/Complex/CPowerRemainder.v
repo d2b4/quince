@@ -30,25 +30,20 @@ From Quince.Analysis Require Import Complex ComplexModulus ComplexSeries.
 From Quince.Complex Require Import CDerivative CDerivativeRational.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The remainder *)
 
 Definition C_pow_rem (w h : C) (n : nat) : C
   := npow (w + h) (S n) - npow w (S n) - C_of_R (INR (S n)) * h * npow w n.
 
-Lemma C_of_R_INR_1 : C_of_R (INR 1) = 1.
+Lemma C_of_R_INR_1 `{ua : Univalence} : C_of_R (INR 1) = 1.
 Proof. apply path_C; cbn; cring_paths. Qed.
 
-Example C_pow_rem_0 (w h : C) : C_pow_rem w h 0 = 0.
+Example C_pow_rem_0 `{lem : ExcludedMiddle} `{ua : Univalence} (w h : C) : C_pow_rem w h 0 = 0.
 Proof. unfold C_pow_rem. rewrite C_of_R_INR_1. cbn [npow]. cring_paths. Qed.
 
 (** * 2. The recursion *)
 
-Lemma C_pow_rem_S (w h : C) (n : nat)
+Lemma C_pow_rem_S `{lem : ExcludedMiddle} `{ua : Univalence} (w h : C) (n : nat)
   : C_pow_rem w h (S n)
     = (w + h) * C_pow_rem w h n + C_of_R (INR (S n)) * (h * h) * npow w n.
 Proof.
@@ -61,7 +56,8 @@ Qed.
 
 (** * 3. The bound *)
 
-Theorem C_pow_rem_bound (w h : C) (rho : R) (hw : Cmod w ≤ rho) (hwh : Cmod (w + h) ≤ rho)
+Theorem C_pow_rem_bound `{lem : ExcludedMiddle} `{ua : Univalence}
+  (w h : C) (rho : R) (hw : Cmod w ≤ rho) (hwh : Cmod (w + h) ≤ rho)
   (n : nat)
   : Cmod (C_pow_rem w h (S n))
     ≤ INR (S n) * INR (S n) * (Cmod h * Cmod h) * pow rho n.
@@ -98,5 +94,3 @@ Proof.
     { rewrite pow_S. cring_paths. }
     rewrite e. linarith.
 Qed.
-
-End Classical.

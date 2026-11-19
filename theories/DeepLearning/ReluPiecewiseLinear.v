@@ -34,23 +34,19 @@ From Quince.DeepLearning Require Import Feedforward PiecewiseLinear.
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Chord zeros *)
 
 (** The zero of the chord through [(s, f s)] and [(t, f t)]; a junk value
     when [f s = f t]. *)
-Definition chord_zero (f : R -> R) (s t : R) : R := s - f s * (t - s) / (f t - f s).
+Definition chord_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+  (f : R -> R) (s t : R) : R := s - f s * (t - s) / (f t - f s).
 
-Example chord_zero_unfold (f : R -> R) (s t : R)
+Example chord_zero_unfold `{lem : ExcludedMiddle} `{ua : Univalence} (f : R -> R) (s t : R)
   : chord_zero f s t = s - f s * (t - s) * inv (f t - f s)
   := idpath.
 
 (** The least point of [P] above [s], or [s] when there is none. *)
-Definition next_knot (P : list R) (s : R) : R
+Definition next_knot `{lem : ExcludedMiddle} `{ua : Univalence} (P : list R) (s : R) : R
   := match list_min_such (fun k => s < k) (fun k => k ≤ s)
              (fun k => match Rle_lt_dec k s with inl h => inr h | inr h => inl h end)
              (fun k h h' => Rlt_not_le _ _ h h') P with
@@ -58,7 +54,7 @@ Definition next_knot (P : list R) (s : R) : R
      | inr _ => s
      end.
 
-Example next_knot_unfold (P : list R) (s : R)
+Example next_knot_unfold `{lem : ExcludedMiddle} `{ua : Univalence} (P : list R) (s : R)
   : next_knot P s
     = match list_min_such (fun k => s < k) (fun k => k ≤ s)
               (fun k => match Rle_lt_dec k s with inl h => inr h | inr h => inl h end)
@@ -68,7 +64,8 @@ Example next_knot_unfold (P : list R) (s : R)
       end
   := idpath.
 
-Lemma next_knot_spec (P : list R) (s t : R) (ht : InList t P) (hst : s < t)
+Lemma next_knot_spec `{lem : ExcludedMiddle} `{ua : Univalence}
+  (P : list R) (s t : R) (ht : InList t P) (hst : s < t)
   : (InList (next_knot P s) P * (s < next_knot P s)
      * (forall k, InList k P -> s < k -> next_knot P s ≤ k))%type.
 Proof.
@@ -82,21 +79,24 @@ Qed.
 
 (** The chord zero from each point of [P] to the next one, one per
     point of [P]. *)
-Definition succ_zeros (f : R -> R) (P : list R) : list R
+Definition succ_zeros `{lem : ExcludedMiddle} `{ua : Univalence} (f : R -> R) (P : list R) : list R
   := list_map (fun s => chord_zero f s (next_knot P s)) P.
 
-Example succ_zeros_unfold (f : R -> R) (P : list R)
+Example succ_zeros_unfold `{lem : ExcludedMiddle} `{ua : Univalence} (f : R -> R) (P : list R)
   : succ_zeros f P = list_map (fun s => chord_zero f s (next_knot P s)) P
   := idpath.
 
-Lemma length_succ_zeros (f : R -> R) (P : list R) : length (succ_zeros f P) = length P.
+Lemma length_succ_zeros `{lem : ExcludedMiddle} `{ua : Univalence}
+  (f : R -> R) (P : list R) : length (succ_zeros f P) = length P.
 Proof. exact (length_list_map _ P). Qed.
 
-Lemma inlist_succ_zeros (f : R -> R) (P : list R) (s : R) (hs : InList s P)
+Lemma inlist_succ_zeros `{lem : ExcludedMiddle} `{ua : Univalence}
+  (f : R -> R) (P : list R) (s : R) (hs : InList s P)
   : InList (chord_zero f s (next_knot P s)) (succ_zeros f P).
 Proof. exact (inlist_map _ P s hs). Qed.
 
-Lemma chord_zero_mul (f : R -> R) (s t x : R) (hD : f t - f s <> 0)
+Lemma chord_zero_mul `{lem : ExcludedMiddle} `{ua : Univalence}
+  (f : R -> R) (s t x : R) (hD : f t - f s <> 0)
   : (f t - f s) * (chord_zero f s t - x) = (f t - f s) * (s - x) - f s * (t - s).
 Proof.
   unfold chord_zero.
@@ -107,7 +107,8 @@ Qed.
 
 (** If [f] is affine on [[s, t]] and changes sign between [x < y] inside
     it, the zero of the chord over [[s, t]] lies strictly between. *)
-Lemma pwl_cross (f : R -> R) (s x y t : R) (hsx : s ≤ x) (hxy : x < y) (hyt : y ≤ t)
+Lemma pwl_cross `{lem : ExcludedMiddle} `{ua : Univalence}
+  (f : R -> R) (s x y t : R) (hsx : s ≤ x) (hxy : x < y) (hyt : y ≤ t)
   (ex : (t - s) * f x = (t - x) * f s + (x - s) * f t)
   (ey : (t - s) * f y = (t - y) * f s + (y - s) * f t)
   (hc : ((f x < 0) * (0 < f y) + (f y < 0) * (0 < f x))%type)
@@ -166,7 +167,8 @@ Qed.
 
 (** * 2. ReLU after a piecewise-linear function *)
 
-Theorem pwl_relu_comp (f : R -> R) (a b : R) (l : list R) (hf : IsPwlOn f a b l)
+Theorem pwl_relu_comp `{lem : ExcludedMiddle} `{ua : Univalence}
+  (f : R -> R) (a b : R) (l : list R) (hf : IsPwlOn f a b l)
   : IsPwlOn (fun x => relu (f x)) a b (l ++ succ_zeros f (a :: b :: l)).
 Proof.
   intros x z y hax hxz hzy hyb hk.
@@ -242,5 +244,3 @@ Proof.
     + destruct (cross (inl (hx0, hy))).
   - exact (nonpos (Rlt_le_incl _ _ hx0) (Rlt_le_incl _ _ hy0)).
 Qed.
-
-End Classical.

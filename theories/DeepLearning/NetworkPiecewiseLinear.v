@@ -31,11 +31,6 @@ From Quince.DeepLearning Require Import Feedforward PiecewiseLinear ReluPiecewis
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Coordinates and their knots *)
 
 (** Every coordinate piecewise linear with the knots [l]. *)
@@ -67,7 +62,7 @@ Proof.
   - right. exact ht.
 Qed.
 
-Lemma pwl_affine_vec {n h : nat} (W : matrix (R := R) h n) (c : fvec (R := R) h)
+Lemma pwl_affine_vec `{ua : Univalence} {n h : nat} (W : matrix (R := R) h n) (c : fvec (R := R) h)
   (X : R -> fvec (R := R) n) (a b : R) (l : list R) (hX : IsPwlVecOn X a b l)
   : IsPwlVecOn (fun x => affine W c (X x)) a b l.
 Proof.
@@ -86,7 +81,8 @@ Qed.
 
 (** ReLU on each coordinate keeps the knots [l] and adds each
     coordinate's [succ_zeros]. *)
-Lemma pwl_relu_vec {h : nat} (Y : R -> fvec (R := R) h) (a b : R) (l : list R)
+Lemma pwl_relu_vec `{lem : ExcludedMiddle} `{ua : Univalence}
+  {h : nat} (Y : R -> fvec (R := R) h) (a b : R) (l : list R)
   (hY : IsPwlVecOn Y a b l)
   : IsPwlVecOn (fun x => act_vec relu (Y x)) a b
       (l ++ fin_concat h (fun i => succ_zeros (fun x => Y x i) (a :: b :: l))).
@@ -100,7 +96,8 @@ Qed.
 (** * 2. Networks *)
 
 (** A ReLU network fed by piecewise-linear inputs is piecewise linear. *)
-Theorem ffnet_pwl_vec {n m : nat} (N : ffnet n m) (X : R -> fvec (R := R) n) (a b : R)
+Theorem ffnet_pwl_vec `{lem : ExcludedMiddle} `{ua : Univalence}
+  {n m : nat} (N : ffnet n m) (X : R -> fvec (R := R) n) (a b : R)
   (l : list R) (hX : IsPwlVecOn X a b l)
   : {l' : list R & IsPwlVecOn (fun x => ffnet_eval relu N (X x)) a b l'}.
 Proof.
@@ -110,18 +107,19 @@ Proof.
 Qed.
 
 (** A network from [R] to [R], read at a real. *)
-Definition net1 (N : ffnet 1 1) (x : R) : R := ffnet_eval relu N (fun _ => x) fin_last.
+Definition net1 `{lem : ExcludedMiddle} `{ua : Univalence}
+  (N : ffnet 1 1) (x : R) : R := ffnet_eval relu N (fun _ => x) fin_last.
 
-Example net1_affine (W : matrix (R := R) 1 1) (c : fvec (R := R) 1) (x : R)
+Example net1_affine `{lem : ExcludedMiddle} `{ua : Univalence}
+  (W : matrix (R := R) 1 1) (c : fvec (R := R) 1) (x : R)
   : net1 (ffnet_affine W c) x = sum_fin 1 (fun j => W fin_last j * x) + c fin_last
   := idpath.
 
 (** Every one-variable ReLU network, of any depth, is piecewise linear on
     [[a, b]]. *)
-Theorem net1_pwl (N : ffnet 1 1) (a b : R) : {l : list R & IsPwlOn (net1 N) a b l}.
+Theorem net1_pwl `{lem : ExcludedMiddle} `{ua : Univalence}
+  (N : ffnet 1 1) (a b : R) : {l : list R & IsPwlOn (net1 N) a b l}.
 Proof.
   destruct (ffnet_pwl_vec N (fun x _ => x) a b nil (fun _ => pwl_id a b nil)) as [l hl].
   exact (l; hl fin_last).
 Qed.
-
-End Classical.

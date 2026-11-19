@@ -41,51 +41,54 @@ From Quince.Analysis Require Import Exp Ln Rpower Integral IntegralLinear.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Polynomial growth and the constants *)
 
 (** Leighton's polynomial-growth condition for one ratio [b]. *)
 Definition poly_growth (b c1 c2 : R) (g : R -> R) : Type
   := forall x u, 1 ≤ x -> b * x ≤ u -> u ≤ x -> prod (c1 * g x ≤ g u) (g u ≤ c2 * g x).
 
-Example poly_growth_const (b c : R) : poly_growth b 1 1 (fun _ => c).
+Example poly_growth_const `{ua : Univalence} (b c : R) : poly_growth b 1 1 (fun _ => c).
 Proof. intros x u _ _ _. rewrite Rmult_1_l. exact (Rle_refl _, Rle_refl _). Qed.
 
-Definition leighton_c3 (b p c1 : R) : R := (1 - b) * c1 / Rmax 1 (Rpower b (p + 1)).
+Definition leighton_c3 `{lem : ExcludedMiddle} `{ua : Univalence}
+  (b p c1 : R) : R := (1 - b) * c1 / Rmax 1 (Rpower b (p + 1)).
 
-Definition leighton_c4 (b p c2 : R) : R := (1 - b) * c2 / Rmin 1 (Rpower b (p + 1)).
+Definition leighton_c4 `{lem : ExcludedMiddle} `{ua : Univalence}
+  (b p c2 : R) : R := (1 - b) * c2 / Rmin 1 (Rpower b (p + 1)).
 
-Lemma Rmin_1_Rpower_pos (b q : R) : 0 < Rmin 1 (Rpower b q).
+Lemma Rmin_1_Rpower_pos `{lem : ExcludedMiddle} `{ua : Univalence}
+  (b q : R) : 0 < Rmin 1 (Rpower b q).
 Proof. exact (Rmin_case (fun t => 0 < t) _ _ Rlt_0_1 (Rpower_pos _ _)). Qed.
 
-Lemma Rmax_1_Rpower_pos (b q : R) : 0 < Rmax 1 (Rpower b q).
+Lemma Rmax_1_Rpower_pos `{lem : ExcludedMiddle} `{ua : Univalence}
+  (b q : R) : 0 < Rmax 1 (Rpower b q).
 Proof. exact (Rmax_case (fun t => 0 < t) _ _ Rlt_0_1 (Rpower_pos _ _)). Qed.
 
-Lemma leighton_c3_pos (b p c1 : R) (hb : b < 1) (hc1 : 0 < c1) : 0 < leighton_c3 b p c1.
+Lemma leighton_c3_pos `{lem : ExcludedMiddle} `{ua : Univalence}
+  (b p c1 : R) (hb : b < 1) (hc1 : 0 < c1) : 0 < leighton_c3 b p c1.
 Proof.
   exact (Rdiv_pos _ _ (Rmult_lt_0_compat _ _ (ltac:(linarith) : 0 < 1 - b) hc1) (Rmax_1_Rpower_pos _ _)).
 Qed.
 
-Lemma leighton_c4_pos (b p c2 : R) (hb : b < 1) (hc2 : 0 < c2) : 0 < leighton_c4 b p c2.
+Lemma leighton_c4_pos `{lem : ExcludedMiddle} `{ua : Univalence}
+  (b p c2 : R) (hb : b < 1) (hc2 : 0 < c2) : 0 < leighton_c4 b p c2.
 Proof.
   exact (Rdiv_pos _ _ (Rmult_lt_0_compat _ _ (ltac:(linarith) : 0 < 1 - b) hc2) (Rmin_1_Rpower_pos _ _)).
 Qed.
 
 (** At [p = -1] the power [b^(p+1)] is [1], and both constants are
     [(1 - b) c]. *)
-Lemma Rpower_neg1_plus1 (b : R) : Rpower b (-1 + 1) = 1.
+Lemma Rpower_neg1_plus1 `{lem : ExcludedMiddle} `{ua : Univalence} (b : R) : Rpower b (-1 + 1) = 1.
 Proof. rewrite Rplus_opp_l. exact (Rpower_O b). Qed.
 
-Example leighton_c3_neg1 (b c1 : R) : leighton_c3 b (-1) c1 = (1 - b) * c1.
+Example leighton_c3_neg1 `{lem : ExcludedMiddle} `{ua : Univalence}
+  (b c1 : R) : leighton_c3 b (-1) c1 = (1 - b) * c1.
 Proof.
   unfold leighton_c3. rewrite Rpower_neg1_plus1, (Rmax_left 1 1 (Rle_refl 1)). cfield_paths.
 Qed.
 
-Example leighton_c4_neg1 (b c2 : R) : leighton_c4 b (-1) c2 = (1 - b) * c2.
+Example leighton_c4_neg1 `{lem : ExcludedMiddle} `{ua : Univalence}
+  (b c2 : R) : leighton_c4 b (-1) c2 = (1 - b) * c2.
 Proof.
   unfold leighton_c4. rewrite Rpower_neg1_plus1, (Rmin_left 1 1 (Rle_refl 1)). cfield_paths.
 Qed.
@@ -94,7 +97,8 @@ Qed.
 
 (** For [u ∈ [b x, x]], [u^q] lies between [x^q min (1, b^q)] and
     [x^q max (1, b^q)], whatever the sign of [q]. *)
-Lemma Rpower_window (b x u q : R) (hb : 0 < b) (hx : 0 < x) (hl : b * x ≤ u) (hr : u ≤ x)
+Lemma Rpower_window `{lem : ExcludedMiddle} `{ua : Univalence}
+  (b x u q : R) (hb : 0 < b) (hx : 0 < x) (hl : b * x ≤ u) (hr : u ≤ x)
   : prod (Rpower x q * Rmin 1 (Rpower b q) ≤ Rpower u q)
       (Rpower u q ≤ Rpower x q * Rmax 1 (Rpower b q)).
 Proof.
@@ -126,7 +130,8 @@ Qed.
 
 (** The integrand [g u / u^(p+1)] at one point [u] of the window,
     between constants, from the growth bounds at [u] alone. *)
-Lemma integrand_window_at (g : R -> R) (b p c1 c2 x u : R) (hb : 0 < b) (hx : 1 ≤ x)
+Lemma integrand_window_at `{lem : ExcludedMiddle} `{ua : Univalence}
+  (g : R -> R) (b p c1 c2 x u : R) (hb : 0 < b) (hx : 1 ≤ x)
   (hc1 : 0 ≤ c1) (hgx : 0 ≤ g x) (g1 : c1 * g x ≤ g u) (g2 : g u ≤ c2 * g x)
   (hl : b * x ≤ u) (hr : u ≤ x)
   : prod (c1 * g x / (Rpower x (p + 1) * Rmax 1 (Rpower b (p + 1))) ≤ g u / Rpower u (p + 1))
@@ -149,7 +154,8 @@ Proof.
 Qed.
 
 (** The integrand [g u / u^(p+1)] on the window, between constants. *)
-Lemma integrand_window (g : R -> R) (b p c1 c2 x u : R) (hb : 0 < b) (hx : 1 ≤ x)
+Lemma integrand_window `{lem : ExcludedMiddle} `{ua : Univalence}
+  (g : R -> R) (b p c1 c2 x u : R) (hb : 0 < b) (hx : 1 ≤ x)
   (hc1 : 0 ≤ c1) (hgx : 0 ≤ g x) (hg : poly_growth b c1 c2 g) (hl : b * x ≤ u) (hr : u ≤ x)
   : prod (c1 * g x / (Rpower x (p + 1) * Rmax 1 (Rpower b (p + 1))) ≤ g u / Rpower u (p + 1))
       (g u / Rpower u (p + 1) ≤ c2 * g x / (Rpower x (p + 1) * Rmin 1 (Rpower b (p + 1)))).
@@ -161,7 +167,8 @@ Qed.
 (** * 3. Lemma 1 *)
 
 (** Leighton's Lemma 1 for one ratio [b], with its explicit constants. *)
-Theorem leighton_lemma1 (g : R -> R) (b p c1 c2 x : R) (hb : 0 < b) (hc1 : 0 ≤ c1)
+Theorem leighton_lemma1 `{lem : ExcludedMiddle} `{ua : Univalence}
+  (g : R -> R) (b p c1 c2 x : R) (hb : 0 < b) (hc1 : 0 ≤ c1)
   (hgx : 0 ≤ g x) (hg : poly_growth b c1 c2 g) (hx : 1 ≤ x)
   (pr : Riemann_integrable (fun u => g u / Rpower u (p + 1)) (b * x) x)
   : prod (leighton_c3 b p c1 * g x ≤ Rpower x p * RiemannInt _ _ _ pr)
@@ -186,7 +193,8 @@ Qed.
 (** * 4. Uniform constants *)
 
 (** Finitely many positive reals have a positive lower and upper bound. *)
-Lemma range_bounds (k : nat) (f : nat -> R) (hf : forall i, (i < k)%nat -> 0 < f i)
+Lemma range_bounds `{lem : ExcludedMiddle} `{ua : Univalence}
+  (k : nat) (f : nat -> R) (hf : forall i, (i < k)%nat -> 0 < f i)
   : {m : R & {M : R & prod (prod (0 < m) (0 < M))
       (forall i, (i < k)%nat -> prod (m ≤ f i) (f i ≤ M))}}.
 Proof.
@@ -209,7 +217,8 @@ Qed.
 (** Lemma 1 as Leighton states it: for ratios [b i ∈ (0, 1)], [i < k],
     sharing the growth constants [c₁, c₂ > 0], positive [c₃], [c₄]
     that serve every [i] and every [x ≥ 1]. *)
-Theorem leighton_lemma1_uniform (k : nat) (b : nat -> R) (p c1 c2 : R) (g : R -> R)
+Theorem leighton_lemma1_uniform `{lem : ExcludedMiddle} `{ua : Univalence}
+  (k : nat) (b : nat -> R) (p c1 c2 : R) (g : R -> R)
   (hb0 : forall i, (i < k)%nat -> 0 < b i) (hb1 : forall i, (i < k)%nat -> b i < 1)
   (hc1 : 0 < c1) (hc2 : 0 < c2) (hg0 : forall x, 1 ≤ x -> 0 ≤ g x)
   (hg : forall i, (i < k)%nat -> poly_growth (b i) c1 c2 g)
@@ -236,7 +245,7 @@ Qed.
 
 (** For [g = 1] and [p = -1] the quantity is [x⁻¹ (x - b x) = 1 - b],
     and both constants of Lemma 1 are [1 - b]: the bounds are tight. *)
-Example leighton_tight (b x : R) (hx : 0 < x)
+Example leighton_tight `{lem : ExcludedMiddle} `{ua : Univalence} (b x : R) (hx : 0 < x)
   (pr : Riemann_integrable (fun u => 1 / Rpower u (-1 + 1)) (b * x) x)
   : Rpower x (-1) * RiemannInt _ _ _ pr = 1 - b.
 Proof.
@@ -248,5 +257,3 @@ Proof.
   transitivity ((Rpower x (-1) * x) * (1 - b)); [cring_paths |].
   rewrite <- h. cring_paths.
 Qed.
-
-End Classical.

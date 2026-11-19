@@ -23,24 +23,22 @@ From Quince.Analysis Require Import Sequences LimitAlgebra LimitOrder Complex Co
 From Quince.Complex Require Import CSegment.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. A ball on one side of a line *)
 
-Definition ball_side (c0 p : C) (rho al ga ka : R) (z : C) : Type
+Definition ball_side `{lem : ExcludedMiddle} `{ua : Univalence}
+  (c0 p : C) (rho al ga ka : R) (z : C) : Type
   := prod (Cmod (z - c0) ≤ rho) (ka ≤ al * Re (z - p) + ga * Im (z - p)).
 
-Example ball_side_center (c0 : C) (rho : R) (h : 0 ≤ rho) : ball_side c0 c0 rho 0 0 0 c0.
+Example ball_side_center `{lem : ExcludedMiddle} `{ua : Univalence}
+  (c0 : C) (rho : R) (h : 0 ≤ rho) : ball_side c0 c0 rho 0 0 0 c0.
 Proof.
   split.
   - rewrite Cmod_sub_self. exact h.
   - apply Rle_of_eq. cring_paths.
 Qed.
 
-Lemma ball_side_convex (c0 p : C) (rho al ga ka : R) (a b : C) (t : R)
+Lemma ball_side_convex `{lem : ExcludedMiddle} `{ua : Univalence}
+  (c0 p : C) (rho al ga ka : R) (a b : C) (t : R)
   (ha : ball_side c0 p rho al ga ka a) (hb : ball_side c0 p rho al ga ka b)
   (t0 : 0 ≤ t) (t1 : t ≤ 1) : ball_side c0 p rho al ga ka (Csegment a b t).
 Proof.
@@ -56,7 +54,8 @@ Proof.
   rewrite e. rewrite e1. linarith.
 Qed.
 
-Lemma ball_side_closed (c0 p : C) (rho al ga ka : R) (u : nat -> C) (l : C)
+Lemma ball_side_closed `{lem : ExcludedMiddle} `{ua : Univalence}
+  (c0 p : C) (rho al ga ka : R) (u : nat -> C) (l : C)
   (hu : forall n, ball_side c0 p rho al ga ka (u n)) (hl : C_cv u l)
   : ball_side c0 p rho al ga ka l.
 Proof.
@@ -75,7 +74,8 @@ Qed.
 
 (** * 2. Three points in the plane *)
 
-Lemma collinear_param (bx by_ cx cy n : R) (pn : 0 < n) (en : n = bx * bx + by_ * by_)
+Lemma collinear_param `{lem : ExcludedMiddle} `{ua : Univalence}
+  (bx by_ cx cy n : R) (pn : 0 < n) (en : n = bx * bx + by_ * by_)
   (cross : bx * cy - by_ * cx = 0)
   : prod ((bx * cx + by_ * cy) / n * bx = cx) ((bx * cx + by_ * cy) / n * by_ = cy).
 Proof.
@@ -91,7 +91,8 @@ Proof.
 Qed.
 
 (** The line [al x + ga y = 1] through two independent points. *)
-Lemma line_coeffs (bx by_ cx cy k : R) (ek : k = bx * cy - by_ * cx) (nk : k <> 0)
+Lemma line_coeffs `{lem : ExcludedMiddle} `{ua : Univalence}
+  (bx by_ cx cy k : R) (ek : k = bx * cy - by_ * cx) (nk : k <> 0)
   : prod ((cy - by_) / k * bx + (bx - cx) / k * by_ = 1)
       ((cy - by_) / k * cx + (bx - cx) / k * cy = 1).
 Proof.
@@ -101,5 +102,3 @@ Proof.
   - transitivity ((bx * cy - by_ * cx) * / k); [cring_paths |].
     rewrite <- ek. exact (Rinv_l k nk).
 Qed.
-
-End Classical.

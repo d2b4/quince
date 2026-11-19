@@ -29,21 +29,18 @@ From Quince.Complex Require Import CLimit CDerivative CIntegral.
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The derivative of a path *)
 
-Definition path_deriv (g : R -> C) (t : R) (l : C) : Type
+Definition path_deriv `{lem : ExcludedMiddle} `{ua : Univalence} (g : R -> C) (t : R) (l : C) : Type
   := derivable_pt_lim (fun s => Re (g s)) t (Re l) * derivable_pt_lim (fun s => Im (g s)) t (Im l).
 
-Example path_deriv_const (c : C) (t : R) : path_deriv (fun _ => c) t 0
+Example path_deriv_const `{lem : ExcludedMiddle} `{ua : Univalence}
+  (c : C) (t : R) : path_deriv (fun _ => c) t 0
   := (derivable_pt_lim_const _ _, derivable_pt_lim_const _ _).
 
 (** A path is continuous where it has a derivative, in the modulus of [C]. *)
-Lemma path_continuous_near (g : R -> C) (t : R) (m : C) (hg : path_deriv g t m)
+Lemma path_continuous_near `{lem : ExcludedMiddle} `{ua : Univalence}
+  (g : R -> C) (t : R) (m : C) (hg : path_deriv g t m)
   (eps : R) (heps : 0 < eps) : near t (fun s => Cmod (g s - g t) < eps).
 Proof.
   destruct hg as [hr hi].
@@ -58,7 +55,8 @@ Proof.
 Qed.
 
 (** A map continuous at [g t], after a map tending to [g t]. *)
-Lemma near_comp (f : C -> C) (k : R -> C) (t : R) (z : C) (cf : C_continuous_at f z)
+Lemma near_comp `{lem : ExcludedMiddle} `{ua : Univalence}
+  (f : C -> C) (k : R -> C) (t : R) (z : C) (cf : C_continuous_at f z)
   (hk : forall d, 0 < d -> near t (fun s => Cmod (k s - z) < d))
   (eps : R) (heps : 0 < eps) : near t (fun s => Cmod (f (k s) - f z) < eps).
 Proof.
@@ -72,7 +70,7 @@ Proof.
 Qed.
 
 (** The two parts of a limit in the modulus of [C]. *)
-Lemma limit_Re (k : R -> C) (t : R) (L : C)
+Lemma limit_Re `{lem : ExcludedMiddle} `{ua : Univalence} (k : R -> C) (t : R) (L : C)
   (hk : forall eps, 0 < eps -> near t (fun s => Cmod (k s - L) < eps))
   : limit_pt (fun s => Re (k s)) t (Re L).
 Proof.
@@ -80,7 +78,7 @@ Proof.
   exact (Rle_lt_trans _ _ _ (Rabs_Re_le (k s - L)) H).
 Qed.
 
-Lemma limit_Im (k : R -> C) (t : R) (L : C)
+Lemma limit_Im `{lem : ExcludedMiddle} `{ua : Univalence} (k : R -> C) (t : R) (L : C)
   (hk : forall eps, 0 < eps -> near t (fun s => Cmod (k s - L) < eps))
   : limit_pt (fun s => Im (k s)) t (Im L).
 Proof.
@@ -92,7 +90,8 @@ Qed.
 
 (** [F (g s) - F (g t)] is the slope of [F] from [g t] times [g s - g t], and
     the slope tends to [l]. *)
-Lemma path_deriv_comp (F : C -> C) (l : C) (g : R -> C) (t : R) (m : C)
+Lemma path_deriv_comp `{lem : ExcludedMiddle} `{ua : Univalence}
+  (F : C -> C) (l : C) (g : R -> C) (t : R) (m : C)
   (hg : path_deriv g t m) (hF : C_derivable_pt_lim F (g t) l)
   : path_deriv (fun s => F (g s)) t (l * m).
 Proof.
@@ -129,49 +128,51 @@ Qed.
 
 (** * 3. C¹ and piecewise C¹ paths *)
 
-Definition IsC1On (g g' : R -> C) (a b : R) : Type
+Definition IsC1On `{lem : ExcludedMiddle} `{ua : Univalence} (g g' : R -> C) (a b : R) : Type
   := (forall t, a ≤ t -> t ≤ b -> path_deriv g t (g' t)) * C_continuous_on g' a b.
 
 (** A piece agrees with a C¹ map on the closed interval, and with its
     derivative off the ends, so a piecewise [g'] may take any value at a break
     point. *)
-Definition IsC1Piece (g g' : R -> C) (a b : R) : Type
+Definition IsC1Piece `{lem : ExcludedMiddle} `{ua : Univalence} (g g' : R -> C) (a b : R) : Type
   := (a ≤ b) * merely {h : R -> C & {h' : R -> C & (IsC1On h h' a b
        * (forall t, a ≤ t -> t ≤ b -> g t = h t)
        * (forall t, a < t -> t < b -> g' t = h' t))%type}}.
 
 (** Piecewise C¹ from [a] to [b], with the listed break points in order. *)
-Fixpoint IsPiecewiseC1 (g g' : R -> C) (a : R) (ts : list R) (b : R) : Type :=
+Fixpoint IsPiecewiseC1 `{lem : ExcludedMiddle} `{ua : Univalence}
+  (g g' : R -> C) (a : R) (ts : list R) (b : R) : Type :=
   match ts with
   | nil => IsC1Piece g g' a b
   | t :: ts' => IsC1Piece g g' a t * IsPiecewiseC1 g g' t ts' b
   end.
 
-Lemma IsC1On_const (c : C) (a b : R) : IsC1On (fun _ => c) (fun _ => 0) a b.
+Lemma IsC1On_const `{lem : ExcludedMiddle} `{ua : Univalence}
+  (c : C) (a b : R) : IsC1On (fun _ => c) (fun _ => 0) a b.
 Proof.
   refine ((fun t _ _ => path_deriv_const c t), _).
   split; intros t _ _; apply continuity_pt_const.
 Qed.
 
-Lemma IsC1On_piece (g g' : R -> C) (a b : R) (hab : a ≤ b) (h : IsC1On g g' a b)
+Lemma IsC1On_piece `{lem : ExcludedMiddle} `{ua : Univalence}
+  (g g' : R -> C) (a b : R) (hab : a ≤ b) (h : IsC1On g g' a b)
   : IsC1Piece g g' a b.
 Proof.
   refine (hab, tr (g; (g'; ((h, fun _ _ _ => idpath), fun _ _ _ => idpath)))).
 Qed.
 
-Example IsPiecewiseC1_const (c : C) (a b : R) (hab : a ≤ b)
+Example IsPiecewiseC1_const `{lem : ExcludedMiddle} `{ua : Univalence}
+  (c : C) (a b : R) (hab : a ≤ b)
   : IsPiecewiseC1 (fun _ => c) (fun _ => 0) a (b :: nil) b.
 Proof.
   exact (IsC1On_piece _ _ a b hab (IsC1On_const c a b),
          IsC1On_piece _ _ b b (Rle_refl b) (IsC1On_const c b b)).
 Qed.
 
-Lemma IsPiecewiseC1_le (g g' : R -> C) (ts : list R)
+Lemma IsPiecewiseC1_le `{lem : ExcludedMiddle} `{ua : Univalence} (g g' : R -> C) (ts : list R)
   : forall a b, IsPiecewiseC1 g g' a ts b -> a ≤ b.
 Proof.
   induction ts as [|t ts IH]; intros a b h.
   - exact (fst h).
   - exact (Rle_trans _ _ _ (fst (fst h)) (IH t b (snd h))).
 Qed.
-
-End Classical.

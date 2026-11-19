@@ -17,18 +17,13 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import ExcludedMiddle Types.Universe.
+From HoTT Require Import Types.Universe.
 From HoTT Require Import Basics Types Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations CRingTactic.
 From Quince.Reals Require Import Axioms Derived.
 From Quince.Probability Require Import FiniteSelection.
 
 Local Open Scope hierarchy_scope.
-
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Selections by label *)
 
@@ -55,7 +50,7 @@ Proof. unfold fibre_sel. destruct (dec (c j = c j)) as [_ | ne]; [reflexivity | 
 (** * 2. Products over labels *)
 
 (** A product over two disjoint selections splits. *)
-Lemma sel_prod_union (q : nat -> R) (u v : nat -> Bool) (n : nat)
+Lemma sel_prod_union `{ua : Univalence} (q : nat -> R) (u v : nat -> Bool) (n : nat)
   (d : forall j, (j < n)%nat -> u j = true -> v j = true -> Empty)
   : sel_prod q (fun j => if u j then true else v j) n = sel_prod q u n * sel_prod q v n.
 Proof.
@@ -72,7 +67,8 @@ Qed.
 
 (** The product over the labels of the products over their indices is
     the product over the indices of the selected labels. *)
-Lemma sel_prod_fibres (q : nat -> R) (c : nat -> nat) (s : nat -> Bool) (n N : nat)
+Lemma sel_prod_fibres `{ua : Univalence}
+  (q : nat -> R) (c : nat -> nat) (s : nat -> Bool) (n N : nat)
   : sel_prod (fun k => sel_prod q (fibre_sel c k) n) s N = sel_prod q (label_sel c s N) n.
 Proof.
   induction N as [| N IH].
@@ -99,5 +95,3 @@ Proof.
       * destruct (nl (leq_succ_r l')).
       * reflexivity.
 Qed.
-
-End Classical.

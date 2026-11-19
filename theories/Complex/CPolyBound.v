@@ -27,14 +27,10 @@ From Quince.Algebra Require Import RingHom Polynomial PolyCongruence PolyList
 From Quince.Analysis Require Import Complex ComplexModulus ComplexSeries.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The top term dominates *)
 
-Lemma dominant_arith (m x A e : R) (he : 0 < e) (hx : m / e ≤ x) (hA : 1 ≤ A) (hx0 : 0 ≤ x)
+Lemma dominant_arith `{lem : ExcludedMiddle} `{ua : Univalence}
+  (m x A e : R) (he : 0 < e) (hx : m / e ≤ x) (hA : 1 ≤ A) (hx0 : 0 ≤ x)
   : m + x * (e * A) ≤ (e + e) * (x * A).
 Proof.
   pose proof (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ he) hx) as K.
@@ -48,7 +44,8 @@ Proof.
   rewrite e1. linarith.
 Qed.
 
-Lemma leval_dominant (n : nat) : forall (p : list C) (hp : forall k, coeff p (S n + k)%nat = 0)
+Lemma leval_dominant `{lem : ExcludedMiddle} `{ua : Univalence}
+  (n : nat) : forall (p : list C) (hp : forall k, coeff p (S n + k)%nat = 0)
     (eps : R) (he : 0 < eps),
   {R0 : R & ((0 < R0)
     * (forall z, R0 ≤ Cmod z
@@ -94,7 +91,8 @@ Proof.
   rewrite e2 in A. rewrite pow_S. exact A.
 Qed.
 
-Theorem poly_dominant `{Funext} (P : poly (R := C)) (n : nat) (hP : deg_lt P (S n)) (eps : R)
+Theorem poly_dominant `{lem : ExcludedMiddle} `{ua : Univalence}
+  `{Funext} (P : poly (R := C)) (n : nat) (hP : deg_lt P (S n)) (eps : R)
     (he : 0 < eps)
   : merely {R0 : R & ((0 < R0)
       * (forall z, R0 ≤ Cmod z
@@ -107,7 +105,8 @@ Qed.
 (** * 2. Proposition 5.3.1 *)
 
 (** Beck's Proposition 5.3.1, its two inequalities. *)
-Theorem poly_bounds `{Funext} (P : poly (R := C)) (n : nat) (hP : deg_lt P (S n))
+Theorem poly_bounds `{lem : ExcludedMiddle} `{ua : Univalence}
+  `{Funext} (P : poly (R := C)) (n : nat) (hP : deg_lt P (S n))
     (hc : pcoeff P n <> 0)
   : merely {R0 : R & ((0 < R0)
       * (forall z, R0 ≤ Cmod z
@@ -140,5 +139,3 @@ Proof.
   - linarith.
   - rewrite e4. linarith.
 Qed.
-
-End Classical.

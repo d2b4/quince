@@ -28,14 +28,10 @@ From Quince.Analysis Require Import ConvexSet ConvexFunction.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Jensen's inequality *)
 
-Theorem jensen (C : R -> HProp) (hC : IsConvex R C) (f : R -> R) (hf : IsConvexOn C f)
+Theorem jensen `{lem : ExcludedMiddle} `{ua : Univalence}
+  (C : R -> HProp) (hC : IsConvex R C) (f : R -> R) (hf : IsConvexOn C f)
   (n : nat) (w x : nat -> R) (hw : forall i, 0 ≤ w i) (s1 : sum_f_R0 w n = 1)
   (hx : forall i, (i <= n)%nat -> C (x i))
   : f (sum_f_R0 (fun i => w i * x i) n) ≤ sum_f_R0 (fun i => w i * f (x i)) n.
@@ -68,15 +64,15 @@ Qed.
 
 (** * 2. Corollaries *)
 
-Corollary jensen_square (n : nat) (w x : nat -> R) (hw : forall i, 0 ≤ w i)
+Corollary jensen_square `{lem : ExcludedMiddle} `{ua : Univalence}
+  (n : nat) (w x : nat -> R) (hw : forall i, 0 ≤ w i)
   (s1 : sum_f_R0 w n = 1)
   : (sum_f_R0 (fun i => w i * x i) n) * (sum_f_R0 (fun i => w i * x i) n)
     ≤ sum_f_R0 (fun i => w i * (x i * x i)) n.
 Proof. exact (jensen ⊤ (convex_top R) _ convex_square n w x hw s1 (fun _ _ => tt)). Qed.
 
-Corollary jensen_abs (n : nat) (w x : nat -> R) (hw : forall i, 0 ≤ w i)
+Corollary jensen_abs `{lem : ExcludedMiddle} `{ua : Univalence}
+  (n : nat) (w x : nat -> R) (hw : forall i, 0 ≤ w i)
   (s1 : sum_f_R0 w n = 1)
   : Rabs (sum_f_R0 (fun i => w i * x i) n) ≤ sum_f_R0 (fun i => w i * Rabs (x i)) n.
 Proof. exact (jensen ⊤ (convex_top R) _ convex_abs n w x hw s1 (fun _ _ => tt)). Qed.
-
-End Classical.

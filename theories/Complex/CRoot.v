@@ -39,15 +39,12 @@ From Quince.Complex Require Import CPolyBound CSqrt COddRoot.
 Local Open Scope list_scope.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
-#[local] Instance C_mult_commonoid : IsCommutativeMonoid (A := C) mult one
+#[local] Instance C_mult_commonoid `{lem : ExcludedMiddle} `{ua : Univalence}
+  : IsCommutativeMonoid (A := C) mult one
   := iscommutativemonoid_mult_iscommutativering.
 
-Lemma Rmult_cancel_zero (c x : R) (hc : c <> 0) (e : c * x = 0) : x = 0.
+Lemma Rmult_cancel_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+  (c x : R) (hc : c <> 0) (e : c * x = 0) : x = 0.
 Proof.
   pose proof (Rinv_l c hc) as I.
   assert (A : x = c / c * x) by (rewrite I; cring_paths).
@@ -57,17 +54,20 @@ Qed.
 
 (** * 1. Odd powers of [i] and of a negation *)
 
-Lemma Cnpow_double (y : C) (j : nat) : npow y (j + j)%nat = npow (y * y) j.
+Lemma Cnpow_double `{lem : ExcludedMiddle} `{ua : Univalence}
+  (y : C) (j : nat) : npow y (j + j)%nat = npow (y * y) j.
 Proof. rewrite npow_add, npow_mult_distrib. reflexivity. Qed.
 
-Lemma Cnpow_neg_odd (x : C) (j : nat) : npow (- x) (S (j + j)) = - npow x (S (j + j)).
+Lemma Cnpow_neg_odd `{lem : ExcludedMiddle} `{ua : Univalence}
+  (x : C) (j : nat) : npow (- x) (S (j + j)) = - npow x (S (j + j)).
 Proof.
   rewrite !npow_succ, !Cnpow_double.
   assert (e : (- x) * (- x) = x * x) by cring_paths.
   rewrite e. cring_paths.
 Qed.
 
-Lemma neg_one_npow (j : nat) : (npow (- (1 : C)) j = 1) + (npow (- (1 : C)) j = - 1).
+Lemma neg_one_npow `{lem : ExcludedMiddle} `{ua : Univalence}
+  (j : nat) : (npow (- (1 : C)) j = 1) + (npow (- (1 : C)) j = - 1).
 Proof.
   induction j as [| j [e | e]].
   - exact (inl idpath).
@@ -75,13 +75,15 @@ Proof.
   - left. rewrite npow_succ, e. cring_paths.
 Qed.
 
-Lemma Ci_npow_odd (j : nat) : (npow Ci (S (j + j)) = Ci) + (npow Ci (S (j + j)) = - Ci).
+Lemma Ci_npow_odd `{lem : ExcludedMiddle} `{ua : Univalence}
+  (j : nat) : (npow Ci (S (j + j)) = Ci) + (npow Ci (S (j + j)) = - Ci).
 Proof.
   rewrite npow_succ, Cnpow_double, Ci_sq.
   destruct (neg_one_npow j) as [e | e]; rewrite e; [left | right]; cring_paths.
 Qed.
 
-Lemma Ci_odd_root (j : nat) : {e : C & npow e (S (j + j)) = Ci}.
+Lemma Ci_odd_root `{lem : ExcludedMiddle} `{ua : Univalence}
+  (j : nat) : {e : C & npow e (S (j + j)) = Ci}.
 Proof.
   destruct (Ci_npow_odd j) as [e | e].
   - exact (Ci; e).
@@ -90,7 +92,7 @@ Qed.
 
 (** * 2. The powers of [1 + i t] as a list *)
 
-Lemma lin_pow_list (n : nat)
+Lemma lin_pow_list `{lem : ExcludedMiddle} `{ua : Univalence} (n : nat)
   : {p : list C & ((forall z : C, leval idmap z p = npow (1 + Ci * z)%hierarchy n)
        * (coeff p n = npow Ci n)
        * (forall k, coeff p (S n + k)%nat = 0))%type}.
@@ -107,7 +109,7 @@ Proof.
     + exact (t1 @ ap (fun u => Ci * u) e2).
 Qed.
 
-Lemma polyfun_lin_pow `{Funext} (n : nat)
+Lemma polyfun_lin_pow `{ua : Univalence} `{Funext} (n : nat)
   : ((IsPolyFun (fun t => Re (npow (1 + Ci * C_of_R t)%hierarchy n)))
      * (IsPolyFun (fun t => Im (npow (1 + Ci * C_of_R t)%hierarchy n))))%type.
 Proof.
@@ -124,7 +126,8 @@ Qed.
 
 (** * 3. The sign change *)
 
-Lemma sign_arith (c e A : R) (hc : c <> 0) (hA : 0 < A) (he : Rabs e ≤ Rabs c / 2 * A)
+Lemma sign_arith `{lem : ExcludedMiddle} `{ua : Univalence}
+  (c e A : R) (hc : c <> 0) (hA : 0 < A) (he : Rabs e ≤ Rabs c / 2 * A)
   : ((0 < c * (c * A + e)) * (c * (c * (- A) + e) < 0))%type.
 Proof.
   pose proof (Rabs_pos_lt _ hc) as ha.
@@ -151,10 +154,12 @@ Proof.
   rewrite e1, e2. split; linarith.
 Qed.
 
-Lemma Im_sub_mult_real (u a : C) (x : R) : Im (u - a * C_of_R x) = Im u - Im a * x.
+Lemma Im_sub_mult_real `{ua : Univalence}
+  (u a : C) (x : R) : Im (u - a * C_of_R x) = Im u - Im a * x.
 Proof. cbn. cring_paths. Qed.
 
-Lemma lin_im_root `{Funext} (j : nat) (w : C) (hw : Re w <> 0)
+Lemma lin_im_root `{lem : ExcludedMiddle} `{ua : Univalence}
+  `{Funext} (j : nat) (w : C) (hw : Re w <> 0)
   : {t : R & Im (Cconj w * npow (1 + Ci * C_of_R t) (S (j + j))) = 0}.
 Proof.
   set (n := S (j + j)).
@@ -217,15 +222,16 @@ Qed.
 
 (** * 4. Odd roots *)
 
-Lemma Cconj_mult_self (w : C) : Cconj w * w = C_of_R (C_norm_sq w).
+Lemma Cconj_mult_self `{ua : Univalence} (w : C) : Cconj w * w = C_of_R (C_norm_sq w).
 Proof. apply path_C; cbn; unfold C_norm_sq; cring_paths. Qed.
 
-Lemma Cconj_neq_0 (w : C) (hw : w <> 0) : Cconj w <> 0.
+Lemma Cconj_neq_0 `{ua : Univalence} (w : C) (hw : w <> 0) : Cconj w <> 0.
 Proof.
   intro e. apply hw. rewrite <- (Cconj_involutive w), e. apply path_C; cbn; cring_paths.
 Qed.
 
-Theorem C_odd_root `{Funext} (j : nat) (w : C) : {z : C & npow z (S (j + j)) = w}.
+Theorem C_odd_root `{lem : ExcludedMiddle} `{ua : Univalence}
+  `{Funext} (j : nat) (w : C) : {z : C & npow z (S (j + j)) = w}.
 Proof.
   destruct (R_decpaths (Re w) 0) as [r | r].
   - destruct (R_odd_root j (Im w)) as [y hy].
@@ -261,7 +267,8 @@ Qed.
 
 (** * 5. Every order *)
 
-Theorem C_root_exists `{Funext} (k : nat) (w : C) : {z : C & npow z (S k) = w}.
+Theorem C_root_exists `{lem : ExcludedMiddle} `{ua : Univalence}
+  `{Funext} (k : nat) (w : C) : {z : C & npow z (S k) = w}.
 Proof.
   revert w. induction k as [n IH] using nat_ind_strong. intro w.
   destruct (nat_parity n) as [[j e] | [j e]]; rewrite nat_double_plus in e.
@@ -273,5 +280,3 @@ Proof.
     assert (a : (S (S (j + j)) = S j + S j)%nat) by exact (ap S (nat_add_succ_r j j)^).
     rewrite a, npow_add, p. exact q.
 Qed.
-
-End Classical.

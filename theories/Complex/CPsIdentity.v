@@ -32,14 +32,9 @@ From Quince.Analysis Require Import Sequences PowLimit Radius Complex ComplexMod
 From Quince.Complex Require Import CLimit CDerivative CSeriesAlgebra CPowerDerivative CAnalyticDeriv.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. A series with its first coefficient removed *)
 
-Lemma Csum_ps_shift (a : nat -> C) (w : C) (n : nat)
+Lemma Csum_ps_shift `{lem : ExcludedMiddle} `{ua : Univalence} (a : nat -> C) (w : C) (n : nat)
   : Csum (C_ps_term a w) (S n) = a 0%nat + w * Csum (C_ps_term (fun j => a (S j)) w) n.
 Proof.
   induction n as [| n IH].
@@ -47,7 +42,8 @@ Proof.
   - rewrite Csum_S, IH, Csum_S. unfold C_ps_term. cbn [npow]. cring_paths.
 Qed.
 
-Lemma C_ps_shift_sum (a : nat -> C) (w : C) (h0 : a 0%nat = 0) (hw : w <> 0)
+Lemma C_ps_shift_sum `{lem : ExcludedMiddle} `{ua : Univalence}
+  (a : nat -> C) (w : C) (h0 : a 0%nat = 0) (hw : w <> 0)
   (h : C_infinite_sum (C_ps_term a w) 0)
   : C_infinite_sum (C_ps_term (fun j => a (S j)) w) 0.
 Proof.
@@ -63,7 +59,8 @@ Proof.
   exact (Rmult_lt_reg_l _ _ _ Pw K).
 Qed.
 
-Lemma C_ps_shift_bounded (a : nat -> C) (r : R) (hr : 0 < r)
+Lemma C_ps_shift_bounded `{lem : ExcludedMiddle} `{ua : Univalence}
+  (a : nat -> C) (r : R) (hr : 0 < r)
   (hb : ps_bounded (fun k => Cmod (a k)) r)
   : ps_bounded (fun k => Cmod (a (S k))) r.
 Proof.
@@ -79,21 +76,23 @@ Qed.
 (** * 2. The first coefficient *)
 
 (** At the centre, a power series sums to its first coefficient. *)
-Lemma C_ps_center (a : nat -> C) (l : C) (h : C_infinite_sum (C_ps_term a 0) l) : l = a 0%nat.
+Lemma C_ps_center `{lem : ExcludedMiddle} `{ua : Univalence}
+  (a : nat -> C) (l : C) (h : C_infinite_sum (C_ps_term a 0) l) : l = a 0%nat.
 Proof.
   refine (C_infinite_sum_tail_zero _ _ (fun k => _) h @ _).
   - unfold C_ps_term. cbn [npow]. cring_paths.
   - rewrite C_ps_term_0. cring_paths.
 Qed.
 
-Lemma C_ps_sum (a : nat -> C) (r : R) (hb : ps_bounded (fun k => Cmod (a k)) r) (c : C)
+Lemma C_ps_sum `{lem : ExcludedMiddle} `{ua : Univalence}
+  (a : nat -> C) (r : R) (hb : ps_bounded (fun k => Cmod (a k)) r) (c : C)
   : {S : C -> C & forall z, Cmod (z - c) < r -> C_infinite_sum (C_ps_term a (z - c)) (S z)}.
 Proof.
   exact (C_disc_values c r (fun z l => C_infinite_sum (C_ps_term a (z - c)) l)
            (fun z hz => C_abel a r (z - c) hb hz)).
 Qed.
 
-Lemma C_ps_first_coef (a : nat -> C) (r : R) (hr : 0 < r)
+Lemma C_ps_first_coef `{lem : ExcludedMiddle} `{ua : Univalence} (a : nat -> C) (r : R) (hr : 0 < r)
   (hb : ps_bounded (fun k => Cmod (a k)) r) (c : C) (u : nat -> C) (hu : C_cv u c)
   (hne : forall n, u n <> c) (hz : forall n, C_infinite_sum (C_ps_term a (u n - c)) 0)
   : a 0%nat = 0.
@@ -121,7 +120,8 @@ Qed.
 
 (** * 3. Every coefficient *)
 
-Lemma C_ps_all_coef (c : C) (u : nat -> C) (hu : C_cv u c) (hne : forall n, u n <> c)
+Lemma C_ps_all_coef `{lem : ExcludedMiddle} `{ua : Univalence}
+  (c : C) (u : nat -> C) (hu : C_cv u c) (hne : forall n, u n <> c)
   (r : R) (hr : 0 < r) (k : nat)
   : forall a : nat -> C, ps_bounded (fun k => Cmod (a k)) r
     -> (forall n, C_infinite_sum (C_ps_term a (u n - c)) 0) -> a k = 0.
@@ -133,7 +133,8 @@ Proof.
              (fun n => C_ps_shift_sum a _ h0 (C_sub_neq _ _ (hne n)) (hz n))).
 Qed.
 
-Theorem C_ps_identity (a : nat -> C) (r : R) (c : C) (f : C -> C)
+Theorem C_ps_identity `{lem : ExcludedMiddle} `{ua : Univalence}
+  (a : nat -> C) (r : R) (c : C) (f : C -> C)
   (hf : forall z, Cmod (z - c) < r -> C_infinite_sum (C_ps_term a (z - c)) (f z))
   (u : nat -> C) (hu : C_cv u c) (hne : forall n, u n <> c)
   (hin : forall n, Cmod (u n - c) < r) (hz : forall n, f (u n) = 0) (k : nat)
@@ -148,7 +149,7 @@ Qed.
 
 (** Positive radii converging to [0]: the points [c + s n] of a disc, off its
     centre, converge to the centre. *)
-Lemma C_radial_seq (c : C) (r : R) (hr : 0 < r)
+Lemma C_radial_seq `{lem : ExcludedMiddle} `{ua : Univalence} (c : C) (r : R) (hr : 0 < r)
   : {s : nat -> R & prod (forall n, 0 < s n)
       (prod (forall n, s n < r) (C_cv (fun n => c + C_of_R (s n)) c))}.
 Proof.
@@ -181,19 +182,21 @@ Proof.
     refine (Rlt_rewrite_r _ K2). cfield_lra.
 Qed.
 
-Lemma Cmod_radial (c : C) (s : R) (hs : 0 < s) : Cmod (c + C_of_R s - c) = s.
+Lemma Cmod_radial `{lem : ExcludedMiddle} `{ua : Univalence}
+  (c : C) (s : R) (hs : 0 < s) : Cmod (c + C_of_R s - c) = s.
 Proof.
   assert (e : c + C_of_R s - c = C_of_R s) by cring_paths.
   rewrite e, Cmod_C_of_R. exact (Rabs_right _ (Rlt_le_incl _ _ hs)).
 Qed.
 
-Lemma C_radial_neq (c : C) (s : R) (hs : 0 < s) : c + C_of_R s <> c.
+Lemma C_radial_neq `{lem : ExcludedMiddle} `{ua : Univalence}
+  (c : C) (s : R) (hs : 0 < s) : c + C_of_R s <> c.
 Proof.
   intro p. pose proof (Cmod_radial c s hs) as Q.
   rewrite p, Cmod_sub_self in Q. rewrite <- Q in hs. exact (Rlt_irrefl _ hs).
 Qed.
 
-Lemma C_ps_term_sub (a b : nat -> C) (z l m : C)
+Lemma C_ps_term_sub `{lem : ExcludedMiddle} `{ua : Univalence} (a b : nat -> C) (z l m : C)
   (ha : C_infinite_sum (C_ps_term a z) l) (hb : C_infinite_sum (C_ps_term b z) m)
   : C_infinite_sum (C_ps_term (fun k => a k - b k) z) (l - m).
 Proof.
@@ -205,7 +208,8 @@ Proof.
   exact (C_cv_ext _ _ _ E (C_cv_plus _ _ _ _ ha (C_cv_neg _ _ hb))).
 Qed.
 
-Theorem C_ps_unique (a b : nat -> C) (r : R) (hr : 0 < r) (c : C) (f : C -> C)
+Theorem C_ps_unique `{lem : ExcludedMiddle} `{ua : Univalence}
+  (a b : nat -> C) (r : R) (hr : 0 < r) (c : C) (f : C -> C)
   (ha : forall z, Cmod (z - c) < r -> C_infinite_sum (C_ps_term a (z - c)) (f z))
   (hb : forall z, Cmod (z - c) < r -> C_infinite_sum (C_ps_term b (z - c)) (f z))
   (k : nat)
@@ -226,8 +230,6 @@ Proof.
 Qed.
 
 (** A series about [0] sums at [0] to its first coefficient. *)
-Example C_ps_center_const (a : C) (l : C)
+Example C_ps_center_const `{lem : ExcludedMiddle} `{ua : Univalence} (a : C) (l : C)
   (h : C_infinite_sum (C_ps_term (fun _ => a) 0) l) : l = a.
 Proof. exact (C_ps_center _ l h). Qed.
-
-End Classical.

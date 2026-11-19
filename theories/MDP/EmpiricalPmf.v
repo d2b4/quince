@@ -25,18 +25,13 @@ From Quince.Reals Require Import Axioms Derived Order Inequalities Ring.
 From Quince.MDP Require Import Pmf PmfExpectation.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Weighted lists of samples *)
 
 (** The samples [y 0, ..., y (n - 1)], each with weight [c], last first. *)
 Fixpoint emp_outcomes {A : Type} (c : R) (y : nat -> A) (n : nat) : list (R * A)
   := match n with O => nil | S n => (c, y n) :: emp_outcomes c y n end.
 
-Lemma emp_outcomes_weight {A : Type} (c : R) (y : nat -> A) (n : nat)
+Lemma emp_outcomes_weight `{ua : Univalence} {A : Type} (c : R) (y : nat -> A) (n : nat)
   : weight_sum (emp_outcomes c y n) = c * INR n.
 Proof.
   induction n as [| n IH].
@@ -48,7 +43,8 @@ Lemma emp_outcomes_nonneg {A : Type} (c : R) (hc : 0 ≤ c) (y : nat -> A) (n : 
   : for_all nonneg_weight (emp_outcomes c y n).
 Proof. induction n as [| n IH]; [exact tt | exact (hc, IH)]. Qed.
 
-Lemma emp_outcomes_expect {A : Type} (c : R) (y : nat -> A) (n : nat) (f : A -> R)
+Lemma emp_outcomes_expect `{ua : Univalence}
+  {A : Type} (c : R) (y : nat -> A) (n : nat) (f : A -> R)
   : outcome_expect (emp_outcomes c y n) f = c * sum_range (fun k => f (y k)) n.
 Proof.
   induction n as [| n IH].
@@ -60,20 +56,20 @@ Qed.
 
 (** * 2. The empirical mass function and its expectation *)
 
-Definition emp_pmf {A : Type} (n : nat) (y : nat -> A) : Pmf A
+Definition emp_pmf `{lem : ExcludedMiddle} `{ua : Univalence}
+  {A : Type} (n : nat) (y : nat -> A) : Pmf A
   := Build_Pmf (emp_outcomes (/ INR (S n)) y (S n))
        (emp_outcomes_nonneg _ (Rlt_le_incl _ _ (Rinv_pos _ (INR_S_pos n))) y (S n))
        (emp_outcomes_weight _ y (S n) @ Rinv_l_left _ (Rlt_neq _ (INR_S_pos n))).
 
-Theorem emp_pmf_expect {A : Type} (n : nat) (y : nat -> A) (f : A -> R)
+Theorem emp_pmf_expect `{lem : ExcludedMiddle} `{ua : Univalence}
+  {A : Type} (n : nat) (y : nat -> A) (f : A -> R)
   : pmf_expect (emp_pmf n y) f = / INR (S n) * sum_range (fun k => f (y k)) (S n).
 Proof. exact (emp_outcomes_expect _ y (S n) f). Qed.
 
 (** * 3. Examples *)
 
-Example emp_pmf_two {A : Type} (a b : A) (f : A -> R)
+Example emp_pmf_two `{lem : ExcludedMiddle} `{ua : Univalence} {A : Type} (a b : A) (f : A -> R)
   : pmf_expect (emp_pmf 1 (fun k => match k with O => a | _ => b end)) f
     = / INR 2 * (0 + f a + f b).
 Proof. exact (emp_pmf_expect 1 _ f). Qed.
-
-End Classical.

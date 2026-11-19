@@ -40,15 +40,11 @@ From Quince.Complexity Require Import Asymptotic DivideConquer MasterTheorem.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The scale in digit form *)
 
 (** [n^e (ln n)^k = Θ(a^L L^k)]. *)
-Lemma scale_theta (a : R) (ha : 0 < a) (b : nat) (hb : (2 <= b)%nat) (k : nat)
+Lemma scale_theta `{lem : ExcludedMiddle} `{ua : Univalence}
+  (a : R) (ha : 0 < a) (b : nat) (hb : (2 <= b)%nat) (k : nat)
   : big_theta (fun n => power (INR n) (crit_exp a b) * pow (ln (INR n)) k)
               (fun n => pow a (digits b n) * pow (INR (digits b n)) k).
 Proof.
@@ -62,7 +58,8 @@ Qed.
 (** If [g n ≤ C a^L L^k] for [n ≥ 1], then [T n ≤ K a^L L^(k+1)] for
     [n ≥ 1], with [K = T 0 + C]: in the step,
     [L^(k+1) - (L - 1)^(k+1) ≥ L^k]. *)
-Lemma case2_digits_upper (a : R) (ha : 0 < a) (b : nat) (hb : (2 <= b)%nat) (k : nat)
+Lemma case2_digits_upper `{lem : ExcludedMiddle} `{ua : Univalence}
+  (a : R) (ha : 0 < a) (b : nat) (hb : (2 <= b)%nat) (k : nat)
   (C : R) (hC : 0 ≤ C) (g T : nat -> R) (hT0 : 0 ≤ T 0%nat)
   (hT : forall n, T (S n) = a * T (S n / b)%nat + g (S n))
   (hg : forall m, g (S m) ≤ C * (pow a (digits b (S m)) * pow (INR (digits b (S m))) k))
@@ -99,7 +96,7 @@ Proof.
 Qed.
 
 (** [(x + 1)^(k+1) ≤ x^(k+1) + (k + 1) (x + 1)^k] for [x ≥ 0]. *)
-Lemma pow_succ_step (x : R) (hx : 0 ≤ x) (k : nat)
+Lemma pow_succ_step `{lem : ExcludedMiddle} `{ua : Univalence} (x : R) (hx : 0 ≤ x) (k : nat)
   : pow (x + 1) (S k) ≤ pow x (S k) + INR (S k) * pow (x + 1) k.
 Proof.
   assert (e1 : INR 1 = 1) by (cbn; cring_paths).
@@ -121,7 +118,8 @@ Qed.
     [a^L (L - L0)^(k+1) ≤ (k + 1) M T n] once [L ≥ L0 = digits b N]: an
     [n] with more digits than [N] is past [N], and [pow_succ_step]
     carries the step. *)
-Lemma case2_digits_lower (a : R) (ha : 0 < a) (b : nat) (hb : (2 <= b)%nat) (k : nat)
+Lemma case2_digits_lower `{lem : ExcludedMiddle} `{ua : Univalence}
+  (a : R) (ha : 0 < a) (b : nat) (hb : (2 <= b)%nat) (k : nat)
   (g T : nat -> R) (hg : forall n, 0 ≤ g n) (hT0 : 0 ≤ T 0%nat)
   (hT : forall n, T (S n) = a * T (S n / b)%nat + g (S n))
   (M : R) (hM : 0 ≤ M) (N : nat)
@@ -175,7 +173,8 @@ Qed.
     Above, the [n] below the [O]'s threshold join [C] through the
     maximum of [g n / (a^L L^k)] there; below, [L ≥ 2 L0] gives
     [L ≤ 2 (L - L0)]. *)
-Theorem master_case2_digits (a : R) (ha : 0 < a) (b : nat) (hb : (2 <= b)%nat) (k : nat)
+Theorem master_case2_digits `{lem : ExcludedMiddle} `{ua : Univalence}
+  (a : R) (ha : 0 < a) (b : nat) (hb : (2 <= b)%nat) (k : nat)
   (g T : nat -> R) (hg : forall n, 0 ≤ g n) (hT0 : 0 ≤ T 0%nat)
   (hT : forall n, T (S n) = a * T (S n / b)%nat + g (S n))
   (hTh : big_theta g (fun n => pow a (digits b n) * pow (INR (digits b n)) k))
@@ -243,7 +242,8 @@ Qed.
 (** Theorem 22.4.2, case 2, for a natural [k]:
     [g = Θ(n^(log_b a) (ln n)^k)] gives
     [T = Θ(n^(log_b a) (ln n)^(k+1))]. *)
-Theorem master_case2 (a : R) (ha : 0 < a) (b : nat) (hb : (2 <= b)%nat)
+Theorem master_case2 `{lem : ExcludedMiddle} `{ua : Univalence}
+  (a : R) (ha : 0 < a) (b : nat) (hb : (2 <= b)%nat)
   (g T : nat -> R) (hg : forall n, 0 ≤ g n) (hT0 : 0 ≤ T 0%nat)
   (hT : forall n, T (S n) = a * T (S n / b)%nat + g (S n))
   (k : nat) (hTh : big_theta g (fun n => power (INR n) (crit_exp a b) * pow (ln (INR n)) k))
@@ -253,5 +253,3 @@ Proof.
             (big_theta_sym _ _ (scale_theta a ha b hb (S k)))).
   exact (big_theta_trans _ _ _ hTh (scale_theta a ha b hb k)).
 Qed.
-
-End Classical.

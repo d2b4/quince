@@ -23,7 +23,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types ExcludedMiddle.
+From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import Operations Notations CRingTactic.
 From Quince.Reals Require Import Dedekind.
 Local Open Scope hierarchy_scope.
@@ -95,16 +95,11 @@ Proof. destruct s. reflexivity. Qed.
 
 (** * Theorems about A *)
 
-(** The ring laws of [R] take excluded middle and univalence
-    (Reals/Dedekind); a statement that uses them takes both. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** An identity layer has weight 1 and bias 0. *)
 Definition is_identity (s : SpecA) : Type :=
   (specA_weight s = 1) * (specA_bias s = 0).
 
-Lemma identity_is_id : forall s : SpecA, is_identity s ->
+Lemma identity_is_id `{ua : Univalence} : forall s : SpecA, is_identity s ->
   forall x, forwardA s x = x.
 Proof.
   intros s [Hw Hb] x. unfold forwardA.
@@ -120,7 +115,7 @@ Example composeA_example :
   composeA (mkSpecA 1 0) (mkSpecA 1 0) = mkSpecA (1 * 1) (1 * 0 + 0).
 Proof. reflexivity. Qed.
 
-Lemma composeA_correct : forall s1 s2 x,
+Lemma composeA_correct `{ua : Univalence} : forall s1 s2 x,
   forwardA (composeA s1 s2) x = forwardA s2 (forwardA s1 x).
 Proof.
   intros. unfold forwardA, composeA. simpl. cring_paths.
@@ -128,7 +123,7 @@ Qed.
 
 (** * Single theorems moved along the equivalence *)
 
-Lemma identity_is_id_B : forall s : SpecB,
+Lemma identity_is_id_B `{ua : Univalence} : forall s : SpecB,
   is_identity (B_to_A s) ->
   forall x, forwardB s x = x.
 Proof.
@@ -140,7 +135,7 @@ Qed.
 Definition composeB (s1 s2 : SpecB) : SpecB :=
   A_to_B (composeA (B_to_A s1) (B_to_A s2)).
 
-Lemma composeB_correct : forall s1 s2 x,
+Lemma composeB_correct `{ua : Univalence} : forall s1 s2 x,
   forwardB (composeB s1 s2) x = forwardB s2 (forwardB s1 x).
 Proof.
   intros s1 s2 x. unfold composeB.
@@ -158,13 +153,13 @@ Definition layerA : Layer := (SpecA; forwardA).
 Definition layerB : Layer := (SpecB; forwardB).
 
 (** The path of carriers, from univalence. *)
-Definition specAB_path : SpecA = SpecB :=
+Definition specAB_path `{ua : Univalence} : SpecA = SpecB :=
   path_universe_uncurried specAB_equiv.
 
 (** The equivalence and the commuting triangle give a path of layers:
     transporting [forwardA] along [path_universe] precomposes it with
     [B_to_A]. *)
-Definition layerAB_path : layerA = layerB.
+Definition layerAB_path `{ua : Univalence} : layerA = layerB.
 Proof.
   snapply path_sigma.
   - exact specAB_path.
@@ -173,7 +168,7 @@ Proof.
     exact (forwardA_B_to_A s x).
 Qed.
 
-Definition transfer (P : Layer -> Type) : P layerA -> P layerB :=
+Definition transfer `{ua : Univalence} (P : Layer -> Type) : P layerA -> P layerB :=
   transport P layerAB_path.
 
 (** A property stated for every layer: a forward map fixing 0 and 1
@@ -181,7 +176,7 @@ Definition transfer (P : Layer -> Type) : P layerA -> P layerB :=
 Definition FixesZeroOne (L : Layer) : Type :=
   forall t : L.1, L.2 t 0 = 0 -> L.2 t 1 = 1 -> forall x, L.2 t x = x.
 
-Lemma fixes_zero_one_A : FixesZeroOne layerA.
+Lemma fixes_zero_one_A `{ua : Univalence} : FixesZeroOne layerA.
 Proof.
   intros [w b] H0 H1 x. cbn in *. unfold forwardA in *; cbn in *.
   assert (Hb : b = 0). { rewrite <- H0. cring_paths. }
@@ -190,8 +185,6 @@ Proof.
 Qed.
 
 (** The same theorem for B, by transport alone. *)
-Lemma fixes_zero_one_B : forall s : SpecB,
+Lemma fixes_zero_one_B `{ua : Univalence} : forall s : SpecB,
   forwardB s 0 = 0 -> forwardB s 1 = 1 -> forall x, forwardB s x = x.
 Proof. exact (transfer FixesZeroOne fixes_zero_one_A). Qed.
-
-End Classical.

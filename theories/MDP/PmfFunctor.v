@@ -30,7 +30,7 @@
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 
-From HoTT Require Import ExcludedMiddle Types.Universe.
+From HoTT Require Import Types.Universe.
 From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import List ListTheory Notations.
 From Quince.Combinatorics Require Import Permutation ListConcat.
@@ -38,11 +38,6 @@ From Quince.Reals Require Import Axioms Derived.
 From Quince.MDP Require Import Pmf.
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
-
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Flat maps and their permutations *)
 
@@ -81,7 +76,7 @@ Qed.
 
 (** * 2. Bind commutes up to permutation *)
 
-Lemma bind_outcomes_double {A B C : Type} (f : A -> B -> list (R * C))
+Lemma bind_outcomes_double `{ua : Univalence} {A B C : Type} (f : A -> B -> list (R * C))
   (lp : list (R * A)) (lq : list (R * B))
   : bind_outcomes (fun a => bind_outcomes (f a) lq) lp
     = flat_map (fun x => flat_map (fun y =>
@@ -92,7 +87,8 @@ Proof.
   exact (list_map_scale_scale _ _ _).
 Qed.
 
-Theorem pmf_bind_comm {A B C : Type} (p : Pmf A) (q : Pmf B) (f : A -> B -> Pmf C)
+Theorem pmf_bind_comm `{ua : Univalence}
+  {A B C : Type} (p : Pmf A) (q : Pmf B) (f : A -> B -> Pmf C)
   : Permutation (pmf_outcomes (pmf_bind p (fun a => pmf_bind q (f a))))
       (pmf_outcomes (pmf_bind q (fun b => pmf_bind p (fun a => f a b)))).
 Proof.
@@ -104,37 +100,40 @@ Qed.
 
 (** * 3. The functor *)
 
-Definition pmf_map {A B : Type} (f : A -> B) (p : Pmf A) : Pmf B
+Definition pmf_map `{ua : Univalence} {A B : Type} (f : A -> B) (p : Pmf A) : Pmf B
   := pmf_bind p (fun a => pmf_ret (f a)).
 
-Example pmf_map_ret_outcomes (a : nat) : pmf_outcomes (pmf_map S (pmf_ret a)) = (1 * 1, S a) :: nil
+Example pmf_map_ret_outcomes `{ua : Univalence}
+  (a : nat) : pmf_outcomes (pmf_map S (pmf_ret a)) = (1 * 1, S a) :: nil
   := idpath.
 
-Lemma pmf_bind_ext {A B : Type} (p : Pmf A) (f g : A -> Pmf B) (e : forall a, f a = g a)
+Lemma pmf_bind_ext `{ua : Univalence}
+  {A B : Type} (p : Pmf A) (f g : A -> Pmf B) (e : forall a, f a = g a)
   : pmf_bind p f = pmf_bind p g.
 Proof.
   apply path_pmf. cbn. rewrite !bind_outcomes_flat_map. apply flat_map_ext. intro y.
   rewrite (e (snd y)). reflexivity.
 Qed.
 
-Theorem pmf_map_outcomes {A B : Type} (f : A -> B) (p : Pmf A)
+Theorem pmf_map_outcomes `{ua : Univalence} {A B : Type} (f : A -> B) (p : Pmf A)
   : pmf_outcomes (pmf_map f p) = list_map (fun y => (fst y, f (snd y))) (pmf_outcomes p).
 Proof.
   cbn. induction (pmf_outcomes p) as [| y l IH]; [reflexivity |].
   cbn. rewrite IH. exact (ap (fun z => z :: _) (path_prod' (Rmult_1_r _) idpath)).
 Qed.
 
-Theorem pmf_map_id {A : Type} (p : Pmf A) : pmf_map idmap p = p.
+Theorem pmf_map_id `{ua : Univalence} {A : Type} (p : Pmf A) : pmf_map idmap p = p.
 Proof. exact (pmf_bind_ret_r p). Qed.
 
-Theorem pmf_map_ret {A B : Type} (f : A -> B) (a : A) : pmf_map f (pmf_ret a) = pmf_ret (f a).
+Theorem pmf_map_ret `{ua : Univalence}
+  {A B : Type} (f : A -> B) (a : A) : pmf_map f (pmf_ret a) = pmf_ret (f a).
 Proof. exact (pmf_bind_ret_l a _). Qed.
 
-Theorem pmf_map_bind {A B C : Type} (f : B -> C) (p : Pmf A) (g : A -> Pmf B)
+Theorem pmf_map_bind `{ua : Univalence} {A B C : Type} (f : B -> C) (p : Pmf A) (g : A -> Pmf B)
   : pmf_map f (pmf_bind p g) = pmf_bind p (fun a => pmf_map f (g a)).
 Proof. exact (pmf_bind_assoc _ _ _). Qed.
 
-Theorem pmf_map_compose {A B C : Type} (f : A -> B) (g : B -> C) (p : Pmf A)
+Theorem pmf_map_compose `{ua : Univalence} {A B C : Type} (f : A -> B) (g : B -> C) (p : Pmf A)
   : pmf_map g (pmf_map f p) = pmf_map (fun a => g (f a)) p.
 Proof.
   refine (pmf_map_bind _ _ _ @ _). apply pmf_bind_ext. intro a. exact (pmf_map_ret _ _).
@@ -142,14 +141,14 @@ Qed.
 
 (** * 4. The product *)
 
-Definition pmf_prod {A B : Type} (p : Pmf A) (q : Pmf B) : Pmf (A * B)
+Definition pmf_prod `{ua : Univalence} {A B : Type} (p : Pmf A) (q : Pmf B) : Pmf (A * B)
   := pmf_bind p (fun a => pmf_bind q (fun b => pmf_ret (a, b))).
 
-Example pmf_prod_ret_outcomes (a b : nat)
+Example pmf_prod_ret_outcomes `{ua : Univalence} (a b : nat)
   : pmf_outcomes (pmf_prod (pmf_ret a) (pmf_ret b)) = (1 * (1 * 1), (a, b)) :: nil
   := idpath.
 
-Theorem pmf_prod_swap {A B : Type} (p : Pmf A) (q : Pmf B)
+Theorem pmf_prod_swap `{ua : Univalence} {A B : Type} (p : Pmf A) (q : Pmf B)
   : Permutation (pmf_outcomes (pmf_map (fun ab => (snd ab, fst ab)) (pmf_prod p q)))
       (pmf_outcomes (pmf_prod q p)).
 Proof.
@@ -159,5 +158,3 @@ Proof.
     refine (pmf_map_bind _ _ _ @ _). apply pmf_bind_ext. intro b. exact (pmf_map_ret _ _). }
   rewrite e. exact (pmf_bind_comm p q (fun a b => pmf_ret (b, a))).
 Qed.
-
-End Classical.

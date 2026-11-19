@@ -35,20 +35,17 @@ From Quince.DeepLearning Require Import PiecewiseLinear DepthSeparation.
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The bound on one cell *)
 
-Lemma RiemannInt_lower (f : R -> R) (a b m : R) (pf : Riemann_integrable f a b)
+Lemma RiemannInt_lower `{lem : ExcludedMiddle} `{ua : Univalence}
+  (f : R -> R) (a b m : R) (pf : Riemann_integrable f a b)
   (hm : forall y, a ≤ y -> y ≤ b -> m ≤ f y) : m * (b - a) ≤ RiemannInt f a b pf.
 Proof. exact (fst (RiemannInt_is_integral f a b pf) _ (lower_sum_one f a b m (integrable_le f a b pf) hm)). Qed.
 
 (** A nonnegative integrand at least [c] on [[p, q]] has integral at
     least [c (q - p)]. *)
-Lemma RiemannInt_sub_lower (f : R -> R) (a p q b c : R) (hap : a ≤ p) (hpq : p ≤ q) (hqb : q ≤ b)
+Lemma RiemannInt_sub_lower `{lem : ExcludedMiddle} `{ua : Univalence}
+  (f : R -> R) (a p q b c : R) (hap : a ≤ p) (hpq : p ≤ q) (hqb : q ≤ b)
   (h0 : forall t, a ≤ t -> t ≤ b -> 0 ≤ f t) (hc : forall t, p ≤ t -> t ≤ q -> c ≤ f t)
   (pr : Riemann_integrable f a b)
   : c * (q - p) ≤ RiemannInt f a b pr.
@@ -69,7 +66,8 @@ Proof.
 Qed.
 
 (** On [[p, q]], an affine [g] lies between its values at the ends. *)
-Lemma chord_le (g : R -> R) (p t q m : R) (hpt : p ≤ t) (htq : t ≤ q)
+Lemma chord_le `{lem : ExcludedMiddle} `{ua : Univalence}
+  (g : R -> R) (p t q m : R) (hpt : p ≤ t) (htq : t ≤ q)
   (hc : (q - p) * g t = (q - t) * g p + (t - p) * g q) (hp : g p ≤ m) (hq : g q ≤ m)
   : g t ≤ m.
 Proof.
@@ -84,7 +82,8 @@ Proof.
   rewrite e1, e2, hc. linarith.
 Qed.
 
-Lemma chord_ge (g : R -> R) (p t q m : R) (hpt : p ≤ t) (htq : t ≤ q)
+Lemma chord_ge `{lem : ExcludedMiddle} `{ua : Univalence}
+  (g : R -> R) (p t q m : R) (hpt : p ≤ t) (htq : t ≤ q)
   (hc : (q - p) * g t = (q - t) * g p + (t - p) * g q) (hp : m ≤ g p) (hq : m ≤ g q)
   : m ≤ g t.
 Proof.
@@ -105,7 +104,7 @@ Qed.
     quarter, it is [≤ 1/2] on all of it. Otherwise [g > 1/2] at some
     point there, so [g ≥ 1/2] at the left or the right end of the cell,
     and then on the eighth between that end and the point. *)
-Lemma cell_bound (g T : R -> R) (x d : R) (hd : 0 < d)
+Lemma cell_bound `{lem : ExcludedMiddle} `{ua : Univalence} (g T : R -> R) (x d : R) (hd : 0 < d)
   (hg : forall p t q, x ≤ p -> p ≤ t -> t ≤ q -> q ≤ x + 8 * d
         -> (q - p) * g t = (q - t) * g p + (t - p) * g q)
   (hT1 : forall t, x ≤ t -> t ≤ x + d -> T t ≤ / (2 * 2))
@@ -165,7 +164,8 @@ Qed.
     number at least [2ᵏ - length l]; if each such cell carries [κ] of
     the integral of a nonnegative [f], the whole carries
     [(2ᵏ - length l) κ]. By bisection, as in [knots_miss_cell]. *)
-Lemma cells_integral (f : R -> R) (kap d : R) (hkap : 0 ≤ kap) (hd : 0 < d)
+Lemma cells_integral `{lem : ExcludedMiddle} `{ua : Univalence}
+  (f : R -> R) (kap d : R) (hkap : 0 ≤ kap) (hd : 0 < d)
   (hf0 : forall t, 0 ≤ f t) (k : nat)
   : forall (c : R) (l : list R)
       (hcell : forall (j : nat) (x y : R), x = c + INR j * d -> y = x + d -> INR j + 1 ≤ pow 2 k
@@ -220,5 +220,3 @@ Proof.
                  = (P - INR (length lL)) * kap + (P - INR (length lR)) * kap) by cring_paths.
     rewrite ee. linarith.
 Qed.
-
-End Classical.

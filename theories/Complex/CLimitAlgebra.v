@@ -25,21 +25,16 @@ From Quince.Analysis Require Import Sequences LimitAlgebra Complex ComplexModulu
 From Quince.Complex Require Import CLimit.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Local bounds and products *)
 
-Lemma C_limit_bounded (f : C -> C) (z0 l : C)
+Lemma C_limit_bounded `{lem : ExcludedMiddle} `{ua : Univalence} (f : C -> C) (z0 l : C)
   : C_limit f z0 l -> Cnear z0 (fun z => Cmod (f z) ≤ Cmod l + 1).
 Proof.
   intro Hf. refine (Cnear_mono _ _ _ (fun z H => _) (Hf 1 Rlt_0_1)).
   cbn beta in H. pose proof (Cmod_triang_inv (f z) l). linarith.
 Qed.
 
-Lemma C_limit_mult (f g : C -> C) (z0 l m : C)
+Lemma C_limit_mult `{lem : ExcludedMiddle} `{ua : Univalence} (f g : C -> C) (z0 l m : C)
   : C_limit f z0 l -> C_limit g z0 m -> C_limit (fun z => f z * g z) z0 (l * m).
 Proof.
   intros Hf Hg eps Heps.
@@ -61,13 +56,14 @@ Proof.
   linarith.
 Qed.
 
-Example C_limit_Ci (z0 : C) : C_limit (fun z => Ci * z) z0 (Ci * z0).
+Example C_limit_Ci `{lem : ExcludedMiddle} `{ua : Univalence}
+  (z0 : C) : C_limit (fun z => Ci * z) z0 (Ci * z0).
 Proof. exact (C_limit_mult _ _ _ _ _ (C_limit_const Ci z0) (C_limit_id z0)). Qed.
 
 (** * 2. Reciprocals *)
 
 (** Near a non-zero limit a map stays above half its modulus. *)
-Lemma C_limit_away (g : C -> C) (z0 m : C) (ne : m <> 0)
+Lemma C_limit_away `{lem : ExcludedMiddle} `{ua : Univalence} (g : C -> C) (z0 m : C) (ne : m <> 0)
   : C_limit g z0 m -> Cnear z0 (fun z => Cmod m / 2 < Cmod (g z)).
 Proof.
   intro Hg. pose proof (Rhalf_pos _ (Cmod_pos m ne)) as H2.
@@ -78,7 +74,8 @@ Proof.
   cbn beta in H. rewrite Cmod_neg in T. linarith.
 Qed.
 
-Lemma Cinv_diff (a b : C) (na : a <> 0) (nb : b <> 0) : / a - / b = - (a - b) * (/ a * / b).
+Lemma Cinv_diff `{lem : ExcludedMiddle} `{ua : Univalence}
+  (a b : C) (na : a <> 0) (nb : b <> 0) : / a - / b = - (a - b) * (/ a * / b).
 Proof.
   pose proof (decfield_mult_inv a na) as ea. pose proof (decfield_mult_inv b nb) as eb.
   transitivity (/ a * (b * / b) - / b * (a * / a)).
@@ -86,7 +83,7 @@ Proof.
   - cring_paths.
 Qed.
 
-Lemma C_limit_inv (g : C -> C) (z0 m : C) (ne : m <> 0)
+Lemma C_limit_inv `{lem : ExcludedMiddle} `{ua : Univalence} (g : C -> C) (z0 m : C) (ne : m <> 0)
   : C_limit g z0 m -> C_limit (fun z => / g z) z0 (/ m).
 Proof.
   intros Hg eps Heps.
@@ -111,5 +108,3 @@ Proof.
   - assert (e2 : forall k : R, 0 < k -> k * eps / k = eps) by (intros k pk; cfield_lra).
     exact (Rlt_rewrite_r (e2 _ Pk) (Rmult_lt_compat_r _ _ _ (Rinv_pos _ Pk) Hb)).
 Qed.
-
-End Classical.

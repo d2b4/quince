@@ -29,26 +29,22 @@ From Quince.Complexity Require Import Asymptotic SortingBound.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The two bounds *)
 
-Lemma Rfact_ge_1 (n : nat) : 1 ≤ Rfact n.
+Lemma Rfact_ge_1 `{lem : ExcludedMiddle} `{ua : Univalence} (n : nat) : 1 ≤ Rfact n.
 Proof.
   pose proof (INR_le 1 _ (lt_zero_factorial n)) as h.
   change (INR 1) with (1 + 0) in h. unfold Rfact. linarith.
 Qed.
 
-Lemma ln_Rfact_nonneg (n : nat) : 0 ≤ ln (Rfact n).
+Lemma ln_Rfact_nonneg `{lem : ExcludedMiddle} `{ua : Univalence} (n : nat) : 0 ≤ ln (Rfact n).
 Proof.
   rewrite <- ln_1. apply ln_le; [linarith | exact (Rfact_ge_1 n)].
 Qed.
 
 (** [ln n! ≤ n ln n], from [n! ≤ nⁿ]. *)
-Lemma ln_Rfact_le (n : nat) (hn : (0 < n)%nat) : ln (Rfact n) ≤ INR n * ln (INR n).
+Lemma ln_Rfact_le `{lem : ExcludedMiddle} `{ua : Univalence}
+  (n : nat) (hn : (0 < n)%nat) : ln (Rfact n) ≤ INR n * ln (INR n).
 Proof.
   destruct n as [|n]; [destruct (not_lt_zero_r _ hn)|].
   pose proof (INR_S_pos n) as hp. pose proof (Rfact_ge_1 (S n)) as hf.
@@ -58,7 +54,7 @@ Proof.
 Qed.
 
 (** [n ln n ≤ 4 ln n!], from [nⁿ ≤ (n!)⁴]. *)
-Lemma n_ln_n_le (n : nat) (hn : (0 < n)%nat)
+Lemma n_ln_n_le `{lem : ExcludedMiddle} `{ua : Univalence} (n : nat) (hn : (0 < n)%nat)
   : INR n * ln (INR n) ≤ INR 4 * ln (Rfact n).
 Proof.
   destruct n as [|n]; [destruct (not_lt_zero_r _ hn)|].
@@ -71,7 +67,7 @@ Qed.
 
 (** * 2. [Θ(n ln n)] *)
 
-Theorem ln_fact_theta
+Theorem ln_fact_theta `{lem : ExcludedMiddle} `{ua : Univalence}
   : big_theta (fun n => ln (Rfact n)) (fun n => INR n * ln (INR n)).
 Proof.
   split.
@@ -86,7 +82,5 @@ Proof.
 Qed.
 
 (** [ln 0! = ln 1 = 0]. *)
-Example ln_Rfact_zero : ln (Rfact 0) = 0.
+Example ln_Rfact_zero `{lem : ExcludedMiddle} `{ua : Univalence} : ln (Rfact 0) = 0.
 Proof. change (Rfact 0) with (1 + 0). rewrite Rplus_0_r. exact ln_1. Qed.
-
-End Classical.

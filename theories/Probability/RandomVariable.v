@@ -26,11 +26,6 @@ From Quince.Probability Require Import ProbabilityMeasure.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 
@@ -42,7 +37,8 @@ Definition law {X : Type} (P : (X -> HProp) -> R) (f : X -> R) : (R -> HProp) ->
 Example law_at {X : Type} (P : (X -> HProp) -> R) (f : X -> R) (V : R -> HProp)
   : law P f V = P (fun x => V (f x)) := idpath.
 
-Global Instance isprobabilitymeasure_law {X : Type} `{Measurable X} (P : (X -> HProp) -> R)
+Global Instance isprobabilitymeasure_law `{lem : ExcludedMiddle} `{ua : Univalence}
+  {X : Type} `{Measurable X} (P : (X -> HProp) -> R)
   `{!IsProbabilityMeasure P} (f : X -> R) `{!IsMeasurableMap f}
   : IsProbabilityMeasure (law P f).
 Proof.
@@ -52,5 +48,3 @@ Proof.
 Qed.
 
 Example law_idmap (P : (R -> HProp) -> R) : law P idmap = P := idpath.
-
-End Classical.

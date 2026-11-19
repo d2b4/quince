@@ -25,26 +25,22 @@ From Quince.Combinatorics Require Import NatNormalize.
 From Quince.Complex Require Import KneserTop.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The two geometric bounds *)
 
-Lemma div_pow3_S (A : R) (p : nat) : A / pow 3 (S p) = (A / 3) / pow 3 p.
+Lemma div_pow3_S `{lem : ExcludedMiddle} `{ua : Univalence}
+  (A : R) (p : nat) : A / pow 3 (S p) = (A / 3) / pow 3 p.
 Proof.
   rewrite pow_S. cfield_paths.
   exact (Rlt_neq _ Rlt_0_3, Rlt_neq _ (pow3_pos p)).
 Qed.
 
-Lemma div_pow3_0 (A : R) : A / pow 3 0 = A.
+Lemma div_pow3_0 `{lem : ExcludedMiddle} `{ua : Univalence} (A : R) : A / pow 3 0 = A.
 Proof.
   rewrite pow_0. cfield_paths.
 Qed.
 
 (** The indices below [k], each at least one step from it. *)
-Lemma sum_below (p : nat)
+Lemma sum_below `{lem : ExcludedMiddle} `{ua : Univalence} (p : nat)
   : forall (g : nat -> R) (A : R), (forall i d, (i + S d)%nat = p -> pow 3 (S d) * g i ≤ A)
     -> 2 * sum_range g p + A / pow 3 p ≤ A.
 Proof.
@@ -67,7 +63,7 @@ Proof.
 Qed.
 
 (** The indices above [k]. *)
-Lemma sum_above (q : nat)
+Lemma sum_above `{lem : ExcludedMiddle} `{ua : Univalence} (q : nat)
   : forall (g : nat -> R) (A : R), (forall i, (i < q)%nat -> pow 3 (S i) * g i ≤ A)
     -> 2 * sum_range g q + A / pow 3 q ≤ A.
 Proof.
@@ -87,7 +83,8 @@ Proof.
     linarith.
 Qed.
 
-Lemma div_pow3_le (A : R) (hA : 0 ≤ A) (p d : nat) : A / pow 3 (p + d)%nat ≤ A / pow 3 p.
+Lemma div_pow3_le `{lem : ExcludedMiddle} `{ua : Univalence}
+  (A : R) (hA : 0 ≤ A) (p d : nat) : A / pow 3 (p + d)%nat ≤ A / pow 3 p.
 Proof.
   refine (Rmult_le_compat_l _ _ _ hA (Rinv_le_contravar _ _ (pow3_pos p) _)).
   rewrite pow_plus.
@@ -95,14 +92,16 @@ Proof.
   rewrite Rmult_1_r in K. exact K.
 Qed.
 
-Lemma div_pow3_le' (A : R) (hA : 0 ≤ A) (p n : nat) (l : (p <= n)%nat)
+Lemma div_pow3_le' `{lem : ExcludedMiddle} `{ua : Univalence}
+  (A : R) (hA : 0 ≤ A) (p n : nat) (l : (p <= n)%nat)
   : A / pow 3 n ≤ A / pow 3 p.
 Proof.
   destruct (leq_witness l) as [d e]. destruct e. exact (div_pow3_le A hA p d).
 Qed.
 
 (** Every term but the one at [S k], against that one. *)
-Lemma sum_skip (T : nat -> R) (A : R) (hA : 0 ≤ A) (k q : nat) (eA : T (S k) = A)
+Lemma sum_skip `{lem : ExcludedMiddle} `{ua : Univalence}
+  (T : nat -> R) (A : R) (hA : 0 ≤ A) (k q : nat) (eA : T (S k) = A)
     (hlo : forall i d, (i + S d)%nat = k -> pow 3 (S d) * T (S i) ≤ A)
     (hhi : forall i, (i < q)%nat -> pow 3 (S i) * T (S (S k + i)%nat) ≤ A)
   : sum_range (fun i => T (S i)) (S k + q)%nat - A ≤ (1 - / pow 3 (S k + q)%nat) * A.
@@ -126,7 +125,8 @@ Qed.
 
 (** The Main Lemma with an exact maximum: no [eps], and [a O] replaced by any
     positive [b]. *)
-Theorem kneser_main_exact `{Funext} (m : nat) (b : R) (a : nat -> R) (hb : 0 < b)
+Theorem kneser_main_exact `{lem : ExcludedMiddle} `{ua : Univalence}
+  `{Funext} (m : nat) (b : R) (a : nat -> R) (hb : 0 < b)
     (hpos : forall i, 0 ≤ a i) (han : a (S m) = 1)
   : {r : R & {k : nat & ((0 < r) * (1 <= k)%nat * (k <= S m)%nat * (pow r (S m) ≤ b)
       * (b / pow 3 (2 * (S m * S m))%nat ≤ a k * pow r k)%hierarchy
@@ -193,7 +193,8 @@ Proof.
 Qed.
 
 (** Geuvers, Wiedijk and Zwanenburg's Lemma 3, for degree [S n]. *)
-Theorem kneser_main `{Funext} (n : nat) (eps : R) (a : nat -> R) (he : 0 < eps) (h0 : eps < a O)
+Theorem kneser_main `{lem : ExcludedMiddle} `{ua : Univalence}
+  `{Funext} (n : nat) (eps : R) (a : nat -> R) (he : 0 < eps) (h0 : eps < a O)
     (hpos : forall i, 0 ≤ a i) (hn : a (S n) = 1)
   : {r : R & {k : nat & ((0 < r) * (1 <= k)%nat * (k <= S n)%nat * (pow r (S n) < a O)
       * (a O / pow 3 (2 * (S n * S n))%nat - 2 * eps < a k * pow r k)%hierarchy
@@ -217,5 +218,3 @@ Proof.
   - linarith.
   - pose proof (Rmult_lt_0_compat _ _ (pow3_pos (S n)) he). linarith.
 Qed.
-
-End Classical.

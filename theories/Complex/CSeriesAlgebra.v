@@ -27,14 +27,9 @@ From Quince.Analysis Require Import Sequences LimitAlgebra Complex ComplexModulu
   ComplexSeries.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Sums, opposites, constant factors *)
 
-Lemma C_cv_plus (u v : nat -> C) (l m : C)
+Lemma C_cv_plus `{lem : ExcludedMiddle} `{ua : Univalence} (u v : nat -> C) (l m : C)
   : C_cv u l -> C_cv v m -> C_cv (fun n => u n + v n) (l + m).
 Proof.
   intros hu hv eps heps. pose proof (Rhalf_pos eps heps) as H2. pose proof (Rhalf_sum eps) as S.
@@ -47,14 +42,16 @@ Proof.
   rewrite e. pose proof (Cmod_triangle (u n - l) (v n - m)). linarith.
 Qed.
 
-Lemma C_cv_neg (u : nat -> C) (l : C) : C_cv u l -> C_cv (fun n => - u n) (- l).
+Lemma C_cv_neg `{lem : ExcludedMiddle} `{ua : Univalence}
+  (u : nat -> C) (l : C) : C_cv u l -> C_cv (fun n => - u n) (- l).
 Proof.
   intros hu eps heps. refine (Trunc_functor (-1) _ (hu eps heps)). intros [N H]. exists N.
   intros n hn. assert (e : - u n - - l = - (u n - l)) by cring_paths.
   rewrite e, Cmod_neg. exact (H n hn).
 Qed.
 
-Lemma C_cv_scal (c : C) (u : nat -> C) (l : C) : C_cv u l -> C_cv (fun n => c * u n) (c * l).
+Lemma C_cv_scal `{lem : ExcludedMiddle} `{ua : Univalence}
+  (c : C) (u : nat -> C) (l : C) : C_cv u l -> C_cv (fun n => c * u n) (c * l).
 Proof.
   intros hu eps heps.
   pose proof (Cmod_plus_1_pos c) as P.
@@ -68,13 +65,15 @@ Qed.
 
 (** * 2. Tails *)
 
-Lemma C_cv_tail (u : nat -> C) (l : C) (N : nat) (h : C_cv u l) : C_cv (fun n => u (n + N)%nat) l.
+Lemma C_cv_tail `{lem : ExcludedMiddle} `{ua : Univalence}
+  (u : nat -> C) (l : C) (N : nat) (h : C_cv u l) : C_cv (fun n => u (n + N)%nat) l.
 Proof.
   intros eps he. refine (Trunc_functor (-1) _ (h eps he)). intros [M HM]. exists M.
   intros n Hn. exact (HM _ (leq_trans Hn (leq_add_r n N))).
 Qed.
 
-Lemma C_cv_S (u : nat -> C) (l : C) : C_cv u l -> C_cv (fun n => u (S n)) l.
+Lemma C_cv_S `{lem : ExcludedMiddle} `{ua : Univalence}
+  (u : nat -> C) (l : C) : C_cv u l -> C_cv (fun n => u (S n)) l.
 Proof.
   intros hu eps heps. refine (Trunc_functor (-1) _ (hu eps heps)). intros [N H]. exists N.
   intros n hn. exact (H (S n) (leq_succ_r hn)).
@@ -82,7 +81,8 @@ Qed.
 
 (** * 3. Bounds *)
 
-Lemma C_cv_Cmod_le (u : nat -> C) (l : C) (B : R) (hu : C_cv u l) (hB : forall n, Cmod (u n) ≤ B)
+Lemma C_cv_Cmod_le `{lem : ExcludedMiddle} `{ua : Univalence}
+  (u : nat -> C) (l : C) (B : R) (hu : C_cv u l) (hB : forall n, Cmod (u n) ≤ B)
   : Cmod l ≤ B.
 Proof.
   destruct (Rle_lt_dec (Cmod l) B) as [p | q]; [exact p | apply Empty_rec].
@@ -108,21 +108,24 @@ Proof.
   - rewrite !Csum_S, IH, e. reflexivity.
 Qed.
 
-Lemma C_infinite_sum_ext (f g : nat -> C) (l : C) (e : forall k, f k = g k)
+Lemma C_infinite_sum_ext `{lem : ExcludedMiddle} `{ua : Univalence}
+  (f g : nat -> C) (l : C) (e : forall k, f k = g k)
   : C_infinite_sum f l -> C_infinite_sum g l.
 Proof.
   intros hf eps heps. refine (Trunc_functor (-1) _ (hf eps heps)). intros [N H]. exists N.
   intros n hn. rewrite <- (Csum_ext f g e n). exact (H n hn).
 Qed.
 
-Lemma C_cv_ext (u v : nat -> C) (l : C) (e : forall n, u n = v n) : C_cv u l -> C_cv v l.
+Lemma C_cv_ext `{lem : ExcludedMiddle} `{ua : Univalence}
+  (u v : nat -> C) (l : C) (e : forall n, u n = v n) : C_cv u l -> C_cv v l.
 Proof.
   intros h eps heps. refine (Trunc_functor (-1) _ (h eps heps)). intros [N H]. exists N.
   intros n hn. rewrite <- (e n). exact (H n hn).
 Qed.
 
 (** A series with zero terms after the first sums to its first term. *)
-Lemma C_infinite_sum_tail_zero (g : nat -> C) (l : C) (h : forall k, g (S k) = 0)
+Lemma C_infinite_sum_tail_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+  (g : nat -> C) (l : C) (h : forall k, g (S k) = 0)
   (hl : C_infinite_sum g l) : l = g 0%nat.
 Proof.
   assert (E : forall n, Csum g n = g 0%nat).
@@ -133,10 +136,9 @@ Proof.
            (C_cv_ext (fun _ => g 0%nat) _ _ (fun n => (E n)^) (C_cv_const _))).
 Qed.
 
-Lemma Cmod_lt_all_zero (z : C) (h : forall eps : R, 0 < eps -> Cmod z < eps) : z = 0.
+Lemma Cmod_lt_all_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+  (z : C) (h : forall eps : R, 0 < eps -> Cmod z < eps) : z = 0.
 Proof.
   apply Cmod_zero_eq.
   exact (Rle_antisym _ _ (Rle_0_epsilon _ h) (Cmod_nonneg z)).
 Qed.
-
-End Classical.

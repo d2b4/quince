@@ -40,15 +40,10 @@ From Quince.Complexity Require Import Asymptotic.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The unfolding *)
 
 (** [T n = a^L T 0 + Σ_{j<L} a^j g (n / b^j)] with [L = digits b n]. *)
-Lemma master_unfold (a : R) (b : nat) (hb : (2 <= b)%nat) (g T : nat -> R)
+Lemma master_unfold `{ua : Univalence} (a : R) (b : nat) (hb : (2 <= b)%nat) (g T : nat -> R)
   (hT : forall n, T (S n) = a * T (S n / b)%nat + g (S n)) (n : nat)
   : T n = pow a (digits b n) * T 0%nat
           + sum_range (fun j => pow a j * g (n / nat_pow b j)%nat) (digits b n).
@@ -71,14 +66,16 @@ Qed.
 (** * 2. The first term *)
 
 (** The critical exponent [log_b a = ln a / ln b]. *)
-Definition crit_exp (a : R) (b : nat) : R := ln a / ln (INR b).
+Definition crit_exp `{lem : ExcludedMiddle} `{ua : Univalence}
+  (a : R) (b : nat) : R := ln a / ln (INR b).
 
 (** One subproblem of each size gives exponent [0]. *)
-Example crit_exp_one (b : nat) : crit_exp 1 b = 0.
+Example crit_exp_one `{lem : ExcludedMiddle} `{ua : Univalence} (b : nat) : crit_exp 1 b = 0.
 Proof. unfold crit_exp. rewrite ln_1. cring_paths. Qed.
 
 (** [a^L = n^e exp (s ln a)] for some [s] in [[0, 1]], for [n ≥ 1]. *)
-Lemma pow_digits_exp (a : R) (ha : 0 < a) (b : nat) (hb : (2 <= b)%nat) (n : nat)
+Lemma pow_digits_exp `{lem : ExcludedMiddle} `{ua : Univalence}
+  (a : R) (ha : 0 < a) (b : nat) (hb : (2 <= b)%nat) (n : nat)
   : {s : R & prod (prod (0 ≤ s) (s ≤ 1))
                    (pow a (digits b (S n)) = power (INR (S n)) (crit_exp a b) * exp (s * ln a))}.
 Proof.
@@ -114,7 +111,8 @@ Proof.
 Qed.
 
 (** [a^L = Θ(n^e)] for [a > 0], with constant [exp |ln a|] both ways. *)
-Lemma pow_digits_theta (a : R) (ha : 0 < a) (b : nat) (hb : (2 <= b)%nat)
+Lemma pow_digits_theta `{lem : ExcludedMiddle} `{ua : Univalence}
+  (a : R) (ha : 0 < a) (b : nat) (hb : (2 <= b)%nat)
   : big_theta (fun n => pow a (digits b n)) (fun n => power (INR n) (crit_exp a b)).
 Proof.
   assert (hs : forall s, 0 ≤ s -> s ≤ 1
@@ -143,7 +141,8 @@ Proof.
 Qed.
 
 (** [ln b > 0] for [b ≥ 2]. *)
-Lemma ln_base_pos (b : nat) (hb : (2 <= b)%nat) : 0 < ln (INR b).
+Lemma ln_base_pos `{lem : ExcludedMiddle} `{ua : Univalence}
+  (b : nat) (hb : (2 <= b)%nat) : 0 < ln (INR b).
 Proof.
   assert (hb1 : 1 < INR b).
   { pose proof (INR_le _ _ hb) as h. assert (e2 : INR 2 = 1 + 1) by (cbn; cring_paths).
@@ -153,7 +152,7 @@ Qed.
 
 (** [(L - 1) ln b ≤ ln n ≤ L ln b] for [n ≥ 1], with [L - 1] written as
     [digits b (n / b)]. *)
-Lemma ln_digits (b : nat) (hb : (2 <= b)%nat) (m : nat)
+Lemma ln_digits `{lem : ExcludedMiddle} `{ua : Univalence} (b : nat) (hb : (2 <= b)%nat) (m : nat)
   : prod (INR (digits b (S m / b)%nat) * ln (INR b) ≤ ln (INR (S m)))
          (ln (INR (S m)) ≤ (INR (digits b (S m / b)%nat) + 1) * ln (INR b)).
 Proof.
@@ -176,7 +175,7 @@ Qed.
 
 (** [ln n = Θ(L)]: [ln n ≤ L ln b], and [L ≤ 2 (L - 1) ≤ 2 ln n / ln b]
     once [n ≥ b]. *)
-Lemma ln_digits_theta (b : nat) (hb : (2 <= b)%nat)
+Lemma ln_digits_theta `{lem : ExcludedMiddle} `{ua : Univalence} (b : nat) (hb : (2 <= b)%nat)
   : big_theta (fun n => ln (INR n)) (fun n => INR (digits b n)).
 Proof.
   pose proof (ln_base_pos b hb) as hlb.
@@ -207,5 +206,3 @@ Proof.
     rewrite e in h3.
     linarith.
 Qed.
-
-End Classical.

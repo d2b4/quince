@@ -37,11 +37,6 @@ From Quince.Topology Require Import Filter FilterConstructions.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Eventually, two at a time *)
 
 (** The filter laws of [eventually], read off [isfilter_eventually]. *)
@@ -70,43 +65,47 @@ Definition eventually_always (P : nat -> HProp) (h : forall n, P n) : eventually
 (** * 2. The relations *)
 
 (** [f = O(g)]: eventually [|f n| ≤ c |g n|] for one [c]. *)
-Definition big_o (f g : nat -> R) : HProp
+Definition big_o `{lem : ExcludedMiddle} `{ua : Univalence} (f g : nat -> R) : HProp
   := Build_HProp (merely {c : R & eventually (fun n => Build_HProp (Rabs (f n) ≤ c * Rabs (g n)))}).
 
 (** [f = Ω(g)]: [g = O(f)] (Definition 14.7.15). *)
-Definition big_omega (f g : nat -> R) : HProp := big_o g f.
+Definition big_omega `{lem : ExcludedMiddle} `{ua : Univalence}
+  (f g : nat -> R) : HProp := big_o g f.
 
 (** [f = Θ(g)]: both (Definition 14.7.13). *)
-Definition big_theta (f g : nat -> R) : Type := big_o f g * big_o g f.
+Definition big_theta `{lem : ExcludedMiddle} `{ua : Univalence}
+  (f g : nat -> R) : Type := big_o f g * big_o g f.
 
 (** [f = o(g)]: eventually [|f n| ≤ ε |g n|], for every [ε > 0]. *)
-Definition little_o (f g : nat -> R) : Type
+Definition little_o `{lem : ExcludedMiddle} `{ua : Univalence} (f g : nat -> R) : Type
   := forall eps : R, 0 < eps -> eventually (fun n => Build_HProp (Rabs (f n) ≤ eps * Rabs (g n))).
 
 (** A bound with its constant and its start gives [big_o]. *)
-Definition big_o_intro (f g : nat -> R) (c : R) (N : nat)
+Definition big_o_intro `{lem : ExcludedMiddle} `{ua : Univalence} (f g : nat -> R) (c : R) (N : nat)
   (h : forall n, (N <= n)%nat -> Rabs (f n) ≤ c * Rabs (g n))
   : big_o f g
   := tr (c; tr (N; h)).
 
 (** The zero sequence is [O] of anything. *)
-Example big_o_zero (g : nat -> R) : big_o (fun _ => 0) g.
+Example big_o_zero `{lem : ExcludedMiddle} `{ua : Univalence} (g : nat -> R) : big_o (fun _ => 0) g.
 Proof.
   refine (big_o_intro _ _ 0 0 (fun n _ => _)).
   rewrite Rabs_R0. pose proof (Rabs_pos (g n)). linarith.
 Qed.
 
 (** [big_omega] reads [big_o] backwards. *)
-Example big_omega_big_o (f g : nat -> R) : big_omega f g = big_o g f := idpath.
+Example big_omega_big_o `{lem : ExcludedMiddle} `{ua : Univalence}
+  (f g : nat -> R) : big_omega f g = big_o g f := idpath.
 
 (** [little_o] at [ε] is the bound at [ε]. *)
-Example little_o_at (f g : nat -> R) (l : little_o f g) (eps : R) (he : 0 < eps)
+Example little_o_at `{lem : ExcludedMiddle} `{ua : Univalence}
+  (f g : nat -> R) (l : little_o f g) (eps : R) (he : 0 < eps)
   : eventually (fun n => Build_HProp (Rabs (f n) ≤ eps * Rabs (g n)))
   := l eps he.
 
 (** The constant can be taken nonnegative: replace it by its absolute
     value. *)
-Lemma big_o_abs_const (f g : nat -> R)
+Lemma big_o_abs_const `{lem : ExcludedMiddle} `{ua : Univalence} (f g : nat -> R)
   : big_o f g
     -> merely {c : R & prod (0 ≤ c)
                          (eventually (fun n => Build_HProp (Rabs (f n) ≤ c * Rabs (g n))))}.
@@ -118,12 +117,13 @@ Qed.
 
 (** * 3. A preorder *)
 
-Lemma big_o_refl (f : nat -> R) : big_o f f.
+Lemma big_o_refl `{lem : ExcludedMiddle} `{ua : Univalence} (f : nat -> R) : big_o f f.
 Proof.
   refine (big_o_intro _ _ 1 0 (fun n _ => _)). linarith.
 Qed.
 
-Lemma big_o_trans (f g h : nat -> R) : big_o f g -> big_o g h -> big_o f h.
+Lemma big_o_trans `{lem : ExcludedMiddle} `{ua : Univalence}
+  (f g h : nat -> R) : big_o f g -> big_o g h -> big_o f h.
 Proof.
   intros bfg bgh.
   pose proof (big_o_abs_const f g bfg) as b1. pose proof (big_o_abs_const g h bgh) as b2.
@@ -135,13 +135,15 @@ Proof.
   rewrite Rmult_assoc. exact (Rle_refl _).
 Qed.
 
-Lemma big_theta_refl (f : nat -> R) : big_theta f f.
+Lemma big_theta_refl `{lem : ExcludedMiddle} `{ua : Univalence} (f : nat -> R) : big_theta f f.
 Proof. exact (big_o_refl f, big_o_refl f). Qed.
 
-Lemma big_theta_sym (f g : nat -> R) : big_theta f g -> big_theta g f.
+Lemma big_theta_sym `{lem : ExcludedMiddle} `{ua : Univalence}
+  (f g : nat -> R) : big_theta f g -> big_theta g f.
 Proof. intros [a b]. exact (b, a). Qed.
 
-Lemma big_theta_trans (f g h : nat -> R) : big_theta f g -> big_theta g h -> big_theta f h.
+Lemma big_theta_trans `{lem : ExcludedMiddle} `{ua : Univalence}
+  (f g h : nat -> R) : big_theta f g -> big_theta g h -> big_theta f h.
 Proof.
   intros [a b] [c d]. exact (big_o_trans _ _ _ a c, big_o_trans _ _ _ d b).
 Qed.
@@ -149,18 +151,21 @@ Qed.
 (** * 4. Multiples, sums, products and maxima *)
 
 (** [c f = O(f)]. *)
-Lemma big_o_scal_l (c : R) (f : nat -> R) : big_o (fun n => c * f n) f.
+Lemma big_o_scal_l `{lem : ExcludedMiddle} `{ua : Univalence}
+  (c : R) (f : nat -> R) : big_o (fun n => c * f n) f.
 Proof.
   refine (big_o_intro _ _ (Rabs c) 0 (fun n _ => _)).
   rewrite Rabs_mult. exact (Rle_refl _).
 Qed.
 
 (** [f = O(g)] gives [c f = O(g)]. *)
-Lemma big_o_scal (c : R) (f g : nat -> R) : big_o f g -> big_o (fun n => c * f n) g.
+Lemma big_o_scal `{lem : ExcludedMiddle} `{ua : Univalence}
+  (c : R) (f g : nat -> R) : big_o f g -> big_o (fun n => c * f n) g.
 Proof. exact (big_o_trans _ _ _ (big_o_scal_l c f)). Qed.
 
 (** [f = O(h)] and [g = O(h)] give [f + g = O(h)]. *)
-Lemma big_o_plus (f g h : nat -> R) : big_o f h -> big_o g h -> big_o (fun n => f n + g n) h.
+Lemma big_o_plus `{lem : ExcludedMiddle} `{ua : Univalence}
+  (f g h : nat -> R) : big_o f h -> big_o g h -> big_o (fun n => f n + g n) h.
 Proof.
   intros bf bg.
   pose proof (big_o_abs_const f h bf) as b1. pose proof (big_o_abs_const g h bg) as b2.
@@ -171,7 +176,7 @@ Proof.
 Qed.
 
 (** [f₁ = O(g₁)] and [f₂ = O(g₂)] give [f₁ f₂ = O(g₁ g₂)]. *)
-Lemma big_o_mult (f1 f2 g1 g2 : nat -> R)
+Lemma big_o_mult `{lem : ExcludedMiddle} `{ua : Univalence} (f1 f2 g1 g2 : nat -> R)
   : big_o f1 g1 -> big_o f2 g2 -> big_o (fun n => f1 n * f2 n) (fun n => g1 n * g2 n).
 Proof.
   intros b1 b2.
@@ -189,7 +194,8 @@ Proof.
 Qed.
 
 (** [O] passes to [k]-th powers. *)
-Lemma big_o_pow (f g : nat -> R) (k : nat) (h : big_o f g)
+Lemma big_o_pow `{lem : ExcludedMiddle} `{ua : Univalence}
+  (f g : nat -> R) (k : nat) (h : big_o f g)
   : big_o (fun n => pow (f n) k) (fun n => pow (g n) k).
 Proof.
   induction k as [| k IH].
@@ -199,7 +205,7 @@ Qed.
 
 (** [max(|f|, |g|) = Θ(|f| + |g|)]: the maximum lies between half the
     sum and the sum. *)
-Lemma big_theta_max_plus (f g : nat -> R)
+Lemma big_theta_max_plus `{lem : ExcludedMiddle} `{ua : Univalence} (f g : nat -> R)
   : big_theta (fun n => Rmax (Rabs (f n)) (Rabs (g n))) (fun n => Rabs (f n) + Rabs (g n)).
 Proof.
   split; [refine (big_o_intro _ _ 1 0 (fun n _ => _)) | refine (big_o_intro _ _ (1 + 1) 0 (fun n _ => _))].
@@ -215,12 +221,10 @@ Qed.
 
 (** For [h] tending to infinity, [f = O(g)] gives [f ∘ h = O(g ∘ h)].
     No monotonicity is needed. *)
-Lemma big_o_compose (f g : nat -> R) (h : nat -> nat)
+Lemma big_o_compose `{lem : ExcludedMiddle} `{ua : Univalence} (f g : nat -> R) (h : nat -> nat)
   (hh : forall N : nat, eventually (fun n => Build_HProp (N <= h n)%nat))
   : big_o f g -> big_o (fun n => f (h n)) (fun n => g (h n)).
 Proof.
   intro b. strip_truncations. destruct b as [c e]. strip_truncations. destruct e as [N e].
   exact (tr (c; eventually_map _ _ (fun n hn => e (h n) hn) (hh N))).
 Qed.
-
-End Classical.

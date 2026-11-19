@@ -22,7 +22,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import ExcludedMiddle Types.Universe.
+From HoTT Require Import Types.Universe.
 From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import FinSets Operations Notations CRingTactic.
 From Quince.Reals Require Import Axioms.
@@ -31,11 +31,6 @@ From Quince.Topology Require Import CompactBox.
 From Quince.Tensor Require Import WedgeOne.
 
 Local Open Scope hierarchy_scope.
-
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Sending a place last *)
 
@@ -134,7 +129,8 @@ Lemma vec_insert_snoc (k : nat) (i : Fin k.+1) (s : R) (t : Fin k -> R)
 Proof. reflexivity. Qed.
 
 (** A step [u] along [eᵢ] moves the inserted coordinate. *)
-Lemma vec_insert_shift `{Funext} (k : nat) (i : Fin k.+1) (s u : R) (t : Fin k -> R)
+Lemma vec_insert_shift `{ua : Univalence}
+  `{Funext} (k : nat) (i : Fin k.+1) (s u : R) (t : Fin k -> R)
   : vec_insert k i s t + scalar u (fbasis k.+1 i) = vec_insert k i (s + u) t.
 Proof.
   apply path_forall. intro j. change (vec_insert k i s t j + u * kronecker k.+1 j i
@@ -168,5 +164,3 @@ Example funpick_zero_three
     * ((fpick_equiv 2 (inl (inl (inr tt))))^-1 (inl (inl (inr tt))) = inl (inr tt))
     * ((fpick_equiv 2 (inl (inl (inr tt))))^-1 (inl (inr tt)) = inr tt).
 Proof. repeat split. Qed.
-
-End Classical.

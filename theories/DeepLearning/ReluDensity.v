@@ -40,31 +40,30 @@ From Quince.DeepLearning Require Import Feedforward PiecewiseLinear
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The interpolant on a grid *)
 
 Definition unif_grid (a h : R) (k : nat) : R := a + INR k * h.
 
 Example unif_grid_zero (a h : R) : unif_grid a h 0 = a + 0 * h := idpath.
 
-Lemma unif_grid_S (a h : R) (k : nat) : unif_grid a h (S k) = unif_grid a h k + h.
+Lemma unif_grid_S `{ua : Univalence}
+  (a h : R) (k : nat) : unif_grid a h (S k) = unif_grid a h k + h.
 Proof. unfold unif_grid. change (INR (S k)) with (1 + INR k). cring_paths. Qed.
 
 (** The ramp over the [k]-th cell for each cell below [n]. *)
-Fixpoint interp_net (f : R -> R) (a h : R) (n : nat) : list (R * R * R)
+Fixpoint interp_net `{lem : ExcludedMiddle} `{ua : Univalence}
+  (f : R -> R) (a h : R) (n : nat) : list (R * R * R)
   := match n with
      | O => nil
      | S k => let m := (f (unif_grid a h (S k)) - f (unif_grid a h k)) / h in
               ((m, 1), - unif_grid a h k) :: ((- m, 1), - unif_grid a h (S k)) :: interp_net f a h k
      end.
 
-Example interp_net_zero (f : R -> R) (a h : R) : interp_net f a h 0 = nil := idpath.
+Example interp_net_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+  (f : R -> R) (a h : R) : interp_net f a h 0 = nil := idpath.
 
-Lemma comb_pos (A B P Q : R) (hA : 0 ≤ A) (hB : 0 ≤ B) (hAB : 0 < A + B)
+Lemma comb_pos `{lem : ExcludedMiddle} `{ua : Univalence}
+  (A B P Q : R) (hA : 0 ≤ A) (hB : 0 ≤ B) (hAB : 0 < A + B)
   (hP : 0 < P) (hQ : 0 < Q)
   : 0 < A * P + B * Q.
 Proof.
@@ -77,7 +76,8 @@ Qed.
 
 (** A point of a cell of width [h] interpolated between the values at
     the cell's ends is within [ε] of a value within [ε] of both. *)
-Lemma interp_close (p h x fp fq fx eps : R) (hh : 0 < h) (h1 : p ≤ x) (h2 : x ≤ p + h)
+Lemma interp_close `{lem : ExcludedMiddle} `{ua : Univalence}
+  (p h x fp fq fx eps : R) (hh : 0 < h) (h1 : p ≤ x) (h2 : x ≤ p + h)
   (e1 : Rabs (fp - fx) < eps) (e2 : Rabs (fq - fx) < eps)
   : Rabs (fp + (fq - fp) / h * (x - p) - fx) < eps.
 Proof.
@@ -102,7 +102,8 @@ Proof.
     linarith.
 Qed.
 
-Theorem interp_net_spec (f : R -> R) (a h eps : R) (hh : 0 < h) (he : 0 < eps) (n : nat)
+Theorem interp_net_spec `{lem : ExcludedMiddle} `{ua : Univalence}
+  (f : R -> R) (a h eps : R) (hh : 0 < h) (he : 0 < eps) (n : nat)
   (hstep : forall k, (k < n)%nat -> forall x, unif_grid a h k ≤ x -> x ≤ unif_grid a h (S k)
            -> prod (Rabs (f (unif_grid a h k) - f x) < eps) (Rabs (f (unif_grid a h (S k)) - f x) < eps))
   : prod (forall x, unif_grid a h n ≤ x -> relu_sum (interp_net f a h n) x + f a = f (unif_grid a h n))
@@ -153,7 +154,8 @@ Qed.
 
 (** * 2. Density *)
 
-Theorem relu_universal_1d (f : R -> R) (a b : R) (hab : a < b)
+Theorem relu_universal_1d `{lem : ExcludedMiddle} `{ua : Univalence}
+  (f : R -> R) (a b : R) (hab : a < b)
   (hc : continuous_on f a b) (eps : R) (he : 0 < eps)
   : merely {ns : list (R * R * R) & {d : R &
       forall x, a ≤ x -> x ≤ b -> Rabs (relu_sum ns x + d - f x) < eps}}.
@@ -198,7 +200,8 @@ Proof.
 Qed.
 
 (** The same, with the shallow network of [Feedforward]. *)
-Corollary relu_universal_1d_shallow (f : R -> R) (a b : R) (hab : a < b)
+Corollary relu_universal_1d_shallow `{lem : ExcludedMiddle} `{ua : Univalence}
+  (f : R -> R) (a b : R) (hab : a < b)
   (hc : continuous_on f a b) (eps : R) (he : 0 < eps)
   : merely {m : nat & {u : fvec (R := R) m & {w : matrix (R := R) m 1 & {t : fvec (R := R) m &
       {c : R & forall x, a ≤ x -> x ≤ b -> Rabs (shallow relu u w t c (fun _ => x) - f x) < eps}}}}}.
@@ -209,7 +212,8 @@ Proof.
   rewrite (es d x). exact (e x h1 h2).
 Qed.
 
-Corollary pwl_interpolant (f : R -> R) (a b : R) (hab : a < b)
+Corollary pwl_interpolant `{lem : ExcludedMiddle} `{ua : Univalence}
+  (f : R -> R) (a b : R) (hab : a < b)
   (hc : continuous_on f a b) (eps : R) (he : 0 < eps)
   : merely {g : R -> R & {l : list R & prod (IsPwlOn g a b l)
       (forall x, a ≤ x -> x ≤ b -> Rabs (g x - f x) < eps)}}.
@@ -219,5 +223,3 @@ Proof.
   exact (fun x => relu_sum ns x + d; (l ++ nil;
            (pwl_plus_app _ _ a b l nil hl (pwl_const d a b nil), e))).
 Qed.
-
-End Classical.

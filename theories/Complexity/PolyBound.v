@@ -30,11 +30,6 @@ From Quince.Complexity Require Import Asymptotic AsymptoticSmall.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The largest value below a bound
 
     [max_below] and [le_max_below] are in [Combinatorics/ChoiceBelow]. *)
@@ -43,11 +38,12 @@ Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** [f] is polynomially bounded: [f = O(n^d)] for some [d] (Balbach's
     [big-oh-poly]). *)
-Definition poly_bounded (f : nat -> nat) : HProp
+Definition poly_bounded `{lem : ExcludedMiddle} `{ua : Univalence} (f : nat -> nat) : HProp
   := Build_HProp (merely {d : nat & big_o_nat f (fun n => nat_pow n d)}).
 
 (** A constant is polynomially bounded, at [d = 0]. *)
-Example poly_bounded_const (c : nat) : poly_bounded (fun _ => c).
+Example poly_bounded_const `{lem : ExcludedMiddle} `{ua : Univalence}
+  (c : nat) : poly_bounded (fun _ => c).
 Proof.
   refine (tr (0%nat; snd (big_o_nat_iff _ _) (tr (c; eventually_always _ (fun n => _))))).
   cbn. rewrite nat_mul_one_r. exact (leq_refl c).
@@ -55,7 +51,7 @@ Qed.
 
 (** A polynomial bound holds everywhere, up to an added constant
     (Balbach's [big-oh-poly-offset], without its [d > 0]). *)
-Lemma poly_bounded_offset (f : nat -> nat)
+Lemma poly_bounded_offset `{lem : ExcludedMiddle} `{ua : Univalence} (f : nat -> nat)
   : poly_bounded f
     -> merely {b : nat & {c : nat & {d : nat & forall n, (f n <= b + c * nat_pow n d)%nat}}}.
 Proof.
@@ -70,7 +66,7 @@ Qed.
 
 (** The same with a positive exponent, as Balbach's [big-oh-poly-offset]
     states it: [n^d ≤ 1 + n^(d+1)]. *)
-Lemma poly_bounded_offset_pos (f : nat -> nat)
+Lemma poly_bounded_offset_pos `{lem : ExcludedMiddle} `{ua : Univalence} (f : nat -> nat)
   : poly_bounded f
     -> merely {b : nat & {c : nat & {d : nat
          & ((0 < d)%nat * forall n, (f n <= b + c * nat_pow n d)%nat)%type}}}.
@@ -87,7 +83,7 @@ Proof.
 Qed.
 
 (** Polynomial bounds compose (Balbach's [big-oh-poly-composition]). *)
-Lemma poly_bounded_compose (f g : nat -> nat)
+Lemma poly_bounded_compose `{lem : ExcludedMiddle} `{ua : Univalence} (f g : nat -> nat)
   : poly_bounded f -> poly_bounded g -> poly_bounded (fun n => g (f n)).
 Proof.
   intros pf pg. pose proof (poly_bounded_offset g pg) as og. clear pg.
@@ -122,7 +118,7 @@ Qed.
 
 (** A function below [c (n + 1)^d] is polynomially bounded: for
     [n ≥ 1], [(n + 1)^d ≤ 2^d n^d]. *)
-Lemma poly_bounded_of_le (f : nat -> nat) (c d : nat)
+Lemma poly_bounded_of_le `{lem : ExcludedMiddle} `{ua : Univalence} (f : nat -> nat) (c d : nat)
   (h : forall n, (f n <= poly_bound c d n)%nat) : poly_bounded f.
 Proof.
   refine (tr (d; snd (big_o_nat_iff _ _) (tr (c * nat_pow 2 d; tr (1%nat; fun n hn => _)))))%nat.
@@ -132,12 +128,13 @@ Proof.
   cbn. rewrite nat_add_zero_r. exact (nat_add_r_monotone n hn).
 Qed.
 
-Lemma poly_bounded_poly_bound (c d : nat) : poly_bounded (poly_bound c d).
+Lemma poly_bounded_poly_bound `{lem : ExcludedMiddle} `{ua : Univalence}
+  (c d : nat) : poly_bounded (poly_bound c d).
 Proof. exact (poly_bounded_of_le _ c d (fun n => leq_refl _)). Qed.
 
 (** Every polynomial bound is one by a monotone polynomial (Gäher and
     Kunze's form of Definition 1). *)
-Lemma poly_bounded_le_poly_bound (f : nat -> nat)
+Lemma poly_bounded_le_poly_bound `{lem : ExcludedMiddle} `{ua : Univalence} (f : nat -> nat)
   : poly_bounded f -> merely {c : nat & {d : nat & forall n, (f n <= poly_bound c d n)%nat}}.
 Proof.
   intro p. pose proof (poly_bounded_offset f p) as q. clear p. strip_truncations.
@@ -149,20 +146,21 @@ Proof.
            (nat_mul_l_monotone c (nat_pow_r_monotone d (leq_succ_r (leq_refl n))))).
 Qed.
 
-Lemma poly_bounded_le (f g : nat -> nat) (h : forall n, (f n <= g n)%nat)
+Lemma poly_bounded_le `{lem : ExcludedMiddle} `{ua : Univalence}
+  (f g : nat -> nat) (h : forall n, (f n <= g n)%nat)
   : poly_bounded g -> poly_bounded f.
 Proof.
   intro p. pose proof (poly_bounded_le_poly_bound g p) as q. clear p. strip_truncations.
   destruct q as [c [d q]]. exact (poly_bounded_of_le f c d (fun n => leq_trans (h n) (q n))).
 Qed.
 
-Lemma poly_bounded_id : poly_bounded idmap.
+Lemma poly_bounded_id `{lem : ExcludedMiddle} `{ua : Univalence} : poly_bounded idmap.
 Proof.
   refine (poly_bounded_of_le _ 1 1 (fun n => _)).
   unfold poly_bound. rewrite nat_mul_one_l, nat_pow_one_r. exact (leq_succ_r (leq_refl n)).
 Qed.
 
-Lemma poly_bounded_add (f g : nat -> nat)
+Lemma poly_bounded_add `{lem : ExcludedMiddle} `{ua : Univalence} (f g : nat -> nat)
   : poly_bounded f -> poly_bounded g -> poly_bounded (fun n => f n + g n)%nat.
 Proof.
   intros pf pg. pose proof (poly_bounded_le_poly_bound f pf) as qf.
@@ -173,5 +171,3 @@ Proof.
   refine (nat_add_monotone (nat_mul_l_monotone c1 (nat_pow_l_monotone _ (leq_add_r _ _)))
             (nat_mul_l_monotone c2 (nat_pow_l_monotone _ (leq_add_l _ _)))).
 Qed.
-
-End Classical.

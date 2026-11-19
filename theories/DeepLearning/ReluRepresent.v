@@ -43,27 +43,22 @@ From Quince.DeepLearning Require Import Feedforward PiecewiseLinear ReluPiecewis
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Sums of neurons *)
 
 (** A neuron [((c, w), t)] is [x ↦ c · relu (w x + t)]. *)
-Fixpoint relu_sum (ns : list (R * R * R)) (x : R) : R
+Fixpoint relu_sum `{lem : ExcludedMiddle} `{ua : Univalence} (ns : list (R * R * R)) (x : R) : R
   := match ns with
      | nil => 0
      | ((c, w), t) :: ns' => c * relu (w * x + t) + relu_sum ns' x
      end.
 
-Example relu_sum_one (c w t x : R)
+Example relu_sum_one `{lem : ExcludedMiddle} `{ua : Univalence} (c w t x : R)
   : relu_sum (((c, w), t) :: nil) x = c * relu (w * x + t) + 0
   := idpath.
 
 (** A list of [m] neurons is [Feedforward.shallow] of width [m]: the
     head neuron is the first block of one unit, joined by [fin_app]. *)
-Lemma relu_sum_shallow (ns : list (R * R * R))
+Lemma relu_sum_shallow `{lem : ExcludedMiddle} `{ua : Univalence} (ns : list (R * R * R))
   : {u : fvec (R := R) (length ns) & {w : matrix (R := R) (length ns) 1 &
       {t : fvec (R := R) (length ns) &
       forall c x, shallow relu u w t c (fun _ => x) = relu_sum ns x + c}}}.
@@ -88,7 +83,7 @@ Lemma pwl_ext (f g : R -> R) (a b : R) (l : list R) (e : forall x, f x = g x)
   : IsPwlOn g a b l.
 Proof. intros x z y h1 h2 h3 h4 k. rewrite <- !e. exact (hf x z y h1 h2 h3 h4 k). Qed.
 
-Theorem relu_sum_pwl (ns : list (R * R * R)) (a b : R)
+Theorem relu_sum_pwl `{lem : ExcludedMiddle} `{ua : Univalence} (ns : list (R * R * R)) (a b : R)
   : {l : list R & IsPwlOn (relu_sum ns) a b l}.
 Proof.
   induction ns as [|[[c w] t] ns [l IH]].
@@ -100,7 +95,8 @@ Qed.
 (** * 2. Removing a knot *)
 
 (** A neuron with its knot at [t]. *)
-Lemma pwl_relu_shift (t a b : R) : IsPwlOn (fun x => relu (x - t)) a b (t :: nil).
+Lemma pwl_relu_shift `{lem : ExcludedMiddle} `{ua : Univalence}
+  (t a b : R) : IsPwlOn (fun x => relu (x - t)) a b (t :: nil).
 Proof.
   intros x z y h1 h2 h3 h4 k. unfold relu.
   destruct (Rle_lt_dec y t) as [hyt | hty].
@@ -111,7 +107,8 @@ Proof.
 Qed.
 
 (** A knot outside [(a, b)] is no knot. *)
-Lemma pwl_drop_knot (f : R -> R) (a b t : R) (l : list R) (ht : ((t ≤ a) + (b ≤ t))%type)
+Lemma pwl_drop_knot `{lem : ExcludedMiddle} `{ua : Univalence}
+  (f : R -> R) (a b t : R) (l : list R) (ht : ((t ≤ a) + (b ≤ t))%type)
   (hf : IsPwlOn f a b (t :: l))
   : IsPwlOn f a b l.
 Proof.
@@ -123,7 +120,7 @@ Qed.
 
 (** The chord identity on [[p, q]] solved for the middle value, from
     either end. *)
-Lemma chord_solve (p q w fp fq fw : R) (h : p < q)
+Lemma chord_solve `{lem : ExcludedMiddle} `{ua : Univalence} (p q w fp fq fw : R) (h : p < q)
   (e : (q - p) * fw = (q - w) * fp + (w - p) * fq)
   : fw = fq + (fq - fp) / (q - p) * (w - q).
 Proof.
@@ -133,7 +130,7 @@ Proof.
   rewrite e. cfield_paths. repeat split; positivity.
 Qed.
 
-Lemma chord_solve_l (p q w fp fq fw : R) (h : p < q)
+Lemma chord_solve_l `{lem : ExcludedMiddle} `{ua : Univalence} (p q w fp fq fw : R) (h : p < q)
   (e : (q - p) * fw = (q - w) * fp + (w - p) * fq)
   : fw = fp + (fq - fp) / (q - p) * (w - p).
 Proof.
@@ -143,7 +140,8 @@ Proof.
   rewrite e. cfield_paths. repeat split; positivity.
 Qed.
 
-Theorem pwl_remove_knot (f : R -> R) (a b t : R) (l : list R) (ha : a < t) (hb : t < b)
+Theorem pwl_remove_knot `{lem : ExcludedMiddle} `{ua : Univalence}
+  (f : R -> R) (a b t : R) (l : list R) (ha : a < t) (hb : t < b)
   (hf : IsPwlOn f a b (t :: l))
   : {c : R & IsPwlOn (fun x => f x - c * relu (x - t)) a b l}.
 Proof.
@@ -214,7 +212,8 @@ Qed.
 
 (** * 3. Representation *)
 
-Lemma pwl_nil_affine (f : R -> R) (a b : R) (hab : a < b) (hf : IsPwlOn f a b nil)
+Lemma pwl_nil_affine `{lem : ExcludedMiddle} `{ua : Univalence}
+  (f : R -> R) (a b : R) (hab : a < b) (hf : IsPwlOn f a b nil)
   : {c : R & {d : R & forall x, a ≤ x -> x ≤ b -> f x = c * x + d}}.
 Proof.
   exists ((f b - f a) / (b - a)), (f b - (f b - f a) / (b - a) * b).
@@ -224,7 +223,8 @@ Proof.
   cring_paths.
 Qed.
 
-Theorem pwl_relu_represent (f : R -> R) (a b : R) (hab : a < b) (l : list R)
+Theorem pwl_relu_represent `{lem : ExcludedMiddle} `{ua : Univalence}
+  (f : R -> R) (a b : R) (hab : a < b) (l : list R)
   (hf : IsPwlOn f a b l)
   : {ns : list (R * R * R) & {d : R & prod (length ns <= S (length l))%nat
       (forall x, a ≤ x -> x ≤ b -> f x = relu_sum ns x + d)}}.
@@ -252,7 +252,8 @@ Qed.
 
 (** A one-variable ReLU network of any depth equals a shallow one on
     [[a, b]]. *)
-Corollary net1_shallow (N : ffnet 1 1) (a b : R) (hab : a < b)
+Corollary net1_shallow `{lem : ExcludedMiddle} `{ua : Univalence}
+  (N : ffnet 1 1) (a b : R) (hab : a < b)
   : {ns : list (R * R * R) & {d : R &
       forall x, a ≤ x -> x ≤ b -> net1 N x = relu_sum ns x + d}}.
 Proof.
@@ -262,7 +263,8 @@ Proof.
 Qed.
 
 (** The same, with the shallow network of [Feedforward]. *)
-Corollary net1_shallow_relu (N : ffnet 1 1) (a b : R) (hab : a < b)
+Corollary net1_shallow_relu `{lem : ExcludedMiddle} `{ua : Univalence}
+  (N : ffnet 1 1) (a b : R) (hab : a < b)
   : {m : nat & {u : fvec (R := R) m & {w : matrix (R := R) m 1 & {t : fvec (R := R) m &
       {c : R & forall x, a ≤ x -> x ≤ b -> net1 N x = shallow relu u w t c (fun _ => x)}}}}}.
 Proof.
@@ -270,5 +272,3 @@ Proof.
   destruct (relu_sum_shallow ns) as [u [w [t es]]].
   exact (length ns; (u; (w; (t; (d; fun x h1 h2 => e x h1 h2 @ (es d x)^))))).
 Qed.
-
-End Classical.

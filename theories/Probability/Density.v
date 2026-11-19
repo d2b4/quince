@@ -27,34 +27,33 @@ From Quince.Reals Require Import Axioms Derived Order Inequalities.
 From Quince.Analysis Require Import DarbouxSums Integral ImproperLine ImproperPiecewise.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Densities *)
 
-Record Density := {
+Record Density `{lem : ExcludedMiddle} `{ua : Univalence} := {
   dens : R -> R;
   dens_nonneg : forall x, 0 ≤ dens x;
   dens_total : is_improper dens 1
 }.
+Arguments Build_Density {lem ua} dens dens_nonneg dens_total.
 
-Example dens_total_unfold (d : Density) : is_improper (dens d) 1 := dens_total d.
+Example dens_total_unfold `{lem : ExcludedMiddle} `{ua : Univalence}
+  (d : Density) : is_improper (dens d) 1 := dens_total d.
 
 (** * 2. Distribution functions *)
 
-Definition is_cdf (d : Density) (F : R -> R) : Type
+Definition is_cdf `{lem : ExcludedMiddle} `{ua : Univalence} (d : Density) (F : R -> R) : Type
   := forall x, is_improper_to (dens d) x (F x).
 
-Example is_cdf_unfold (d : Density) (F : R -> R)
+Example is_cdf_unfold `{lem : ExcludedMiddle} `{ua : Univalence} (d : Density) (F : R -> R)
   : is_cdf d F = forall x, is_improper_to (dens d) x (F x) := idpath.
 
-Lemma cdf_unique (d : Density) (F G : R -> R) (hF : is_cdf d F) (hG : is_cdf d G) (x : R)
+Lemma cdf_unique `{lem : ExcludedMiddle} `{ua : Univalence}
+  (d : Density) (F G : R -> R) (hF : is_cdf d F) (hG : is_cdf d G) (x : R)
   : F x = G x.
 Proof. exact (improper_to_unique (dens d) x _ _ (hF x) (hG x)). Qed.
 
-Theorem cdf_increment (d : Density) (F : R -> R) (hF : is_cdf d F) (x y : R)
+Theorem cdf_increment `{lem : ExcludedMiddle} `{ua : Univalence}
+  (d : Density) (F : R -> R) (hF : is_cdf d F) (x y : R)
   (pr : Riemann_integrable (dens d) x y)
   : F y - F x = RiemannInt (dens d) x y pr.
 Proof.
@@ -62,7 +61,8 @@ Proof.
   cring_paths.
 Qed.
 
-Lemma RiemannInt_dens_nonneg (d : Density) (x y : R) (pr : Riemann_integrable (dens d) x y)
+Lemma RiemannInt_dens_nonneg `{lem : ExcludedMiddle} `{ua : Univalence}
+  (d : Density) (x y : R) (pr : Riemann_integrable (dens d) x y)
   : 0 ≤ RiemannInt (dens d) x y pr.
 Proof.
   pose proof (integrable_le _ x y pr) as xy.
@@ -72,7 +72,8 @@ Proof.
   cring_paths.
 Qed.
 
-Corollary cdf_mono (d : Density) (F : R -> R) (hF : is_cdf d F) (x y : R) (xy : x ≤ y)
+Corollary cdf_mono `{lem : ExcludedMiddle} `{ua : Univalence}
+  (d : Density) (F : R -> R) (hF : is_cdf d F) (x y : R) (xy : x ≤ y)
   : F x ≤ F y.
 Proof.
   pose proof (fst (hF y) x xy) as pr.
@@ -84,33 +85,35 @@ Qed.
 
 (** * 3. Expectations, means and variances *)
 
-Definition is_expectation (d : Density) (g : R -> R) (m : R) : Type
+Definition is_expectation `{lem : ExcludedMiddle} `{ua : Univalence}
+  (d : Density) (g : R -> R) (m : R) : Type
   := is_improper (fun x => g x * dens d x) m.
 
-Example is_expectation_unfold (d : Density) (g : R -> R) (m : R)
+Example is_expectation_unfold `{lem : ExcludedMiddle} `{ua : Univalence}
+  (d : Density) (g : R -> R) (m : R)
   : is_expectation d g m = is_improper (fun x => g x * dens d x) m := idpath.
 
-Lemma expectation_unique (d : Density) (g : R -> R) (m m' : R)
+Lemma expectation_unique `{lem : ExcludedMiddle} `{ua : Univalence}
+  (d : Density) (g : R -> R) (m m' : R)
   : is_expectation d g m -> is_expectation d g m' -> m = m'.
 Proof. exact (improper_unique _ m m'). Qed.
 
-Definition is_mean (d : Density) (mu : R) : Type := is_expectation d (fun x => x) mu.
+Definition is_mean `{lem : ExcludedMiddle} `{ua : Univalence}
+  (d : Density) (mu : R) : Type := is_expectation d (fun x => x) mu.
 
-Example is_mean_unfold (d : Density) (mu : R)
+Example is_mean_unfold `{lem : ExcludedMiddle} `{ua : Univalence} (d : Density) (mu : R)
   : is_mean d mu = is_improper (fun x => x * dens d x) mu := idpath.
 
-Definition is_variance (d : Density) (mu v : R) : Type
+Definition is_variance `{lem : ExcludedMiddle} `{ua : Univalence} (d : Density) (mu v : R) : Type
   := prod (is_mean d mu) (is_expectation d (fun x => (x - mu) * (x - mu)) v).
 
-Example is_variance_unfold (d : Density) (mu v : R)
+Example is_variance_unfold `{lem : ExcludedMiddle} `{ua : Univalence} (d : Density) (mu v : R)
   : is_variance d mu v
     = prod (is_mean d mu) (is_expectation d (fun x => (x - mu) * (x - mu)) v) := idpath.
 
-Lemma variance_unique (d : Density) (mu mu' v v' : R)
+Lemma variance_unique `{lem : ExcludedMiddle} `{ua : Univalence} (d : Density) (mu mu' v v' : R)
   : is_variance d mu v -> is_variance d mu' v' -> v = v'.
 Proof.
   intros [m h] [m' h']. destruct (expectation_unique d _ _ _ m m').
   exact (expectation_unique d _ _ _ h h').
 Qed.
-
-End Classical.

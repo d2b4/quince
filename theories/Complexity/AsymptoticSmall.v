@@ -39,20 +39,16 @@ From Quince.Complexity Require Import Asymptotic.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Little [o] against big [O] *)
 
 (** [f = o(g)] gives [f = O(g)] (Lemma 14.7.7). *)
-Lemma little_o_big_o (f g : nat -> R) : little_o f g -> big_o f g.
+Lemma little_o_big_o `{lem : ExcludedMiddle} `{ua : Univalence}
+  (f g : nat -> R) : little_o f g -> big_o f g.
 Proof. intro l. apply tr. exists 1. exact (l 1 Rlt_0_1). Qed.
 
 (** For [g] eventually nonzero, [f = o(g)] excludes [g = O(f)] (Lemma
     14.7.8). *)
-Lemma little_o_not_big_o (f g : nat -> R)
+Lemma little_o_not_big_o `{lem : ExcludedMiddle} `{ua : Univalence} (f g : nat -> R)
   (hg : eventually (fun n => Build_HProp (0 < Rabs (g n))))
   : little_o f g -> ~ big_o g f.
 Proof.
@@ -88,14 +84,15 @@ Qed.
 (** * 2. The form over [nat] *)
 
 (** [f = O(g)] for sequences of naturals, read in [R]. *)
-Definition big_o_nat (f g : nat -> nat) : HProp
+Definition big_o_nat `{lem : ExcludedMiddle} `{ua : Univalence} (f g : nat -> nat) : HProp
   := big_o (fun n => INR (f n)) (fun n => INR (g n)).
 
 (** A bound in [nat] gives [big_o_nat]. *)
-Example big_o_nat_id (f : nat -> nat) : big_o_nat f f := big_o_refl _.
+Example big_o_nat_id `{lem : ExcludedMiddle} `{ua : Univalence}
+  (f : nat -> nat) : big_o_nat f f := big_o_refl _.
 
 (** [big_o_nat f g] iff eventually [f n ≤ c g n] for one [c : nat]. *)
-Lemma big_o_nat_iff (f g : nat -> nat)
+Lemma big_o_nat_iff `{lem : ExcludedMiddle} `{ua : Univalence} (f g : nat -> nat)
   : big_o_nat f g
     <-> merely {c : nat & eventually (fun n => Build_HProp (f n <= c * g n)%nat)}.
 Proof.
@@ -118,7 +115,8 @@ Qed.
 
 (** For [g] never zero, [f = o(g)] iff [f / g → 0] (Definition
     14.7.1). *)
-Lemma little_o_iff_cv (f g : nat -> R) (hg : forall n, 0 < Rabs (g n))
+Lemma little_o_iff_cv `{lem : ExcludedMiddle} `{ua : Univalence}
+  (f g : nat -> R) (hg : forall n, 0 < Rabs (g n))
   : little_o f g <-> Un_cv (fun n => f n * / g n) 0.
 Proof.
   assert (ng : forall n, g n <> 0).
@@ -151,7 +149,8 @@ Qed.
 
 (** [f = O(g)] and [g = o(h)] give [f = o(h)]: run [g = o(h)] at
     [ε / (c + 1)]. *)
-Lemma big_o_little_o_trans (f g h : nat -> R) : big_o f g -> little_o g h -> little_o f h.
+Lemma big_o_little_o_trans `{lem : ExcludedMiddle} `{ua : Univalence}
+  (f g h : nat -> R) : big_o f g -> little_o g h -> little_o f h.
 Proof.
   intros b l eps he. pose proof (big_o_abs_const f g b) as a. clear b. strip_truncations.
   destruct a as [c [hc e]].
@@ -167,7 +166,8 @@ Proof.
 Qed.
 
 (** [f = o(g)] and [g = O(h)] give [f = o(h)]. *)
-Lemma little_o_big_o_trans (f g h : nat -> R) : little_o f g -> big_o g h -> little_o f h.
+Lemma little_o_big_o_trans `{lem : ExcludedMiddle} `{ua : Univalence}
+  (f g h : nat -> R) : little_o f g -> big_o g h -> little_o f h.
 Proof.
   intros l b eps he. pose proof (big_o_abs_const g h b) as a. clear b. strip_truncations.
   destruct a as [c [hc e]].
@@ -185,7 +185,6 @@ Proof.
 Qed.
 
 (** A multiple of [o(g)] is [o(g)] (Lemma 14.7.2, (14.29)). *)
-Lemma little_o_scal (c : R) (f g : nat -> R) : little_o f g -> little_o (fun n => c * f n) g.
+Lemma little_o_scal `{lem : ExcludedMiddle} `{ua : Univalence}
+  (c : R) (f g : nat -> R) : little_o f g -> little_o (fun n => c * f n) g.
 Proof. exact (big_o_little_o_trans _ _ _ (big_o_scal_l c f)). Qed.
-
-End Classical.

@@ -25,11 +25,6 @@ From Quince.Probability Require Import FiniteSelection ProbabilityMeasure Indepe
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 
 (** * 1. Preimages of selections *)
@@ -46,7 +41,8 @@ Qed.
 
 (** * 2. Independence along equal laws *)
 
-Theorem independent_of_law {X W : Type} `{IsSigmaAlgebra W}
+Theorem independent_of_law `{lem : ExcludedMiddle} `{ua : Univalence}
+  {X W : Type} `{IsSigmaAlgebra W}
   (P : (X -> HProp) -> R) (V V' : X -> W)
   (hl : forall E, is_measurable E -> P (preimage V E) = P (preimage V' E))
   (g : nat -> W -> R) (mg : forall k, IsMeasurableMap (g k))
@@ -62,10 +58,8 @@ Proof.
 Qed.
 
 (** A random element has its own law. *)
-Example independent_of_law_refl {X W : Type}
+Example independent_of_law_refl `{lem : ExcludedMiddle} `{ua : Univalence} {X W : Type}
   `{IsSigmaAlgebra W} (P : (X -> HProp) -> R) (V : X -> W) (g : nat -> W -> R)
   (mg : forall k, IsMeasurableMap (g k)) (h : IndependentRVSeq P (fun k x => g k (V x)))
   : IndependentRVSeq P (fun k x => g k (V x))
   := independent_of_law P V V (fun _ _ => idpath) g mg h.
-
-End Classical.

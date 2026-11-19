@@ -30,15 +30,10 @@ From Quince.Learning Require Import VcDimension.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Lemma A.5 *)
 
 (** A sum of natural numbers, as a real number. *)
-Lemma INR_sum_nat (f : nat -> nat) (n : nat)
+Lemma INR_sum_nat `{ua : Univalence} (f : nat -> nat) (n : nat)
   : INR (@sum_range nat nat_add O f n) = sum_range (fun i => INR (f i)) n.
 Proof.
   induction n as [| n IH]; [reflexivity |].
@@ -50,7 +45,7 @@ Example INR_sum_nat_three
   := idpath.
 
 (** The binomial theorem with second term [1]. *)
-Lemma sum_choose_pow (x : R) (m : nat)
+Lemma sum_choose_pow `{ua : Univalence} (x : R) (m : nat)
   : sum_range (fun i => INR (nat_choose m i) * pow x i) (S m) = pow (x + 1) m.
 Proof.
   refine (_ @ (binomial_theorem x (1 : R) m)^).
@@ -61,7 +56,8 @@ Proof.
 Qed.
 
 (** Lemma A.5, for [0 < d <= m]. *)
-Theorem sum_choose_le_pow (m d : nat) (hd : (0 < d)%nat) (hm : (d <= m)%nat)
+Theorem sum_choose_le_pow `{lem : ExcludedMiddle} `{ua : Univalence}
+  (m d : nat) (hd : (0 < d)%nat) (hm : (d <= m)%nat)
   : INR (@sum_range nat nat_add O (nat_choose m) (S d))
     ≤ pow (exp 1 * INR m / INR d) d.
 Proof.
@@ -103,7 +99,8 @@ Qed.
 (** * 2. The growth of a class of finite VC dimension *)
 
 (** The second bound of Lemma 6.10, for [0 < d <= m]. *)
-Theorem growth_of_vcdim_pow `{Funext} {I D : Type} (h : I -> D -> Bool)
+Theorem growth_of_vcdim_pow `{lem : ExcludedMiddle} `{ua : Univalence}
+  `{Funext} {I D : Type} (h : I -> D -> Bool)
   (d : nat) (hv : VCdimLe h d) (m : nat) (hd : (0 < d)%nat) (hm : (d <= m)%nat)
   (c : Fin m -> D) (A : (Fin m -> Bool) -> Bool)
   (hA : forall u, A u = true -> realised h c u)
@@ -112,5 +109,3 @@ Proof.
   refine (Rle_trans _ _ _ (INR_le _ _ (growth_of_vcdim h d hv m c A hA)) _).
   exact (sum_choose_le_pow m d hd hm).
 Qed.
-
-End Classical.

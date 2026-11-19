@@ -30,14 +30,10 @@ From Quince.DeepLearning Require Import Feedforward PiecewiseLinear ReluPiecewis
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Integrability *)
 
-Lemma knot_free_cons (t : R) (l : list R) (x y : R) (h : ((t ≤ x) + (y ≤ t))%type)
+Lemma knot_free_cons `{lem : ExcludedMiddle} `{ua : Univalence}
+  (t : R) (l : list R) (x y : R) (h : ((t ≤ x) + (y ≤ t))%type)
   (hl : knot_free l x y) : knot_free (t :: l) x y.
 Proof.
   intros u [e | hu] hxu huy; [destruct e | exact (hl u hu hxu huy)].
@@ -45,7 +41,8 @@ Proof.
 Qed.
 
 (** With no knots, [f] is affine on [[a, b]], so Lipschitz. *)
-Lemma affine_integrable (f : R -> R) (a b : R) (hab : a ≤ b) (hf : IsPwlOn f a b nil)
+Lemma affine_integrable `{lem : ExcludedMiddle} `{ua : Univalence}
+  (f : R -> R) (a b : R) (hab : a ≤ b) (hf : IsPwlOn f a b nil)
   : Riemann_integrable f a b.
 Proof.
   destruct (Rle_lt_dec b a) as [hba | hab'].
@@ -70,7 +67,7 @@ Qed.
 (** A function piecewise linear on [[a, b]] is Riemann integrable there:
     split at each knot strictly inside, and drop the others. No
     excluded middle is used. *)
-Theorem pwl_integrable (f : R -> R) (l : list R)
+Theorem pwl_integrable `{lem : ExcludedMiddle} `{ua : Univalence} (f : R -> R) (l : list R)
   : forall (a b : R), a ≤ b -> IsPwlOn f a b l -> Riemann_integrable f a b.
 Proof.
   induction l as [|t l IH]; intros a b hab hf; [exact (affine_integrable f a b hab hf)|].
@@ -91,7 +88,8 @@ Qed.
 
 (** * 2. Closure under [|·|], and [Δᵏ] *)
 
-Lemma pwl_relu_sub (f : R -> R) (c a b : R) (l : list R) (hf : IsPwlOn f a b l)
+Lemma pwl_relu_sub `{lem : ExcludedMiddle} `{ua : Univalence}
+  (f : R -> R) (c a b : R) (l : list R) (hf : IsPwlOn f a b l)
   : {l' : list R & IsPwlOn (fun x => relu (f x - c)) a b l'}.
 Proof.
   refine (_; pwl_relu_comp (fun x => f x - c) a b l _).
@@ -100,7 +98,8 @@ Proof.
 Qed.
 
 (** [Δᵏ] is piecewise linear on every interval. *)
-Lemma tri_iter_pwl (k : nat) (a b : R) : {l : list R & IsPwlOn (tri_iter k) a b l}.
+Lemma tri_iter_pwl `{lem : ExcludedMiddle} `{ua : Univalence}
+  (k : nat) (a b : R) : {l : list R & IsPwlOn (tri_iter k) a b l}.
 Proof.
   induction k as [|k [l hl]]; [exact (nil; pwl_id a b nil)|].
   destruct (pwl_relu_sub _ 0 a b l hl) as [l1 h1].
@@ -114,14 +113,15 @@ Proof.
   assert (e : tri_iter k x - 0 = tri_iter k x) by cring_paths. rewrite e. cring_paths.
 Qed.
 
-Lemma Rabs_relu (u : R) : Rabs u = 2 * relu u - u.
+Lemma Rabs_relu `{lem : ExcludedMiddle} `{ua : Univalence} (u : R) : Rabs u = 2 * relu u - u.
 Proof.
   change (relu u) with (pos_part u). rewrite pos_part_neg_part, neg_part_half.
   cfield_paths. repeat split; positivity.
 Qed.
 
 (** [|f| = 2 relu f - f]. *)
-Lemma pwl_abs (f : R -> R) (a b : R) (l : list R) (hf : IsPwlOn f a b l)
+Lemma pwl_abs `{lem : ExcludedMiddle} `{ua : Univalence}
+  (f : R -> R) (a b : R) (l : list R) (hf : IsPwlOn f a b l)
   : {l' : list R & IsPwlOn (fun x => Rabs (f x)) a b l'}.
 Proof.
   destruct (pwl_relu_sub f 0 a b l hf) as [l1 h1].
@@ -129,5 +129,3 @@ Proof.
              (pwl_plus_app _ _ a b _ _ (pwl_scal 2 _ a b l1 h1) (pwl_scal (-1) f a b l hf))).
   rewrite Rabs_relu. assert (e : f x - 0 = f x) by cring_paths. rewrite e. cring_paths.
 Qed.
-
-End Classical.

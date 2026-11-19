@@ -34,14 +34,10 @@ From Quince.Combinatorics Require Import BoundedSearch.
 From Quince.Complex Require Import CPolyBound.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. A sign change gives a root *)
 
-Lemma sign_change_root (f : R -> R) (hf : forall x, continuity_pt f x) (M : R) (hM : 0 < M)
+Lemma sign_change_root `{lem : ExcludedMiddle} `{ua : Univalence}
+  (f : R -> R) (hf : forall x, continuity_pt f x) (M : R) (hM : 0 < M)
     (h1 : f (- M) < 0) (h2 : 0 < f M)
   : {t : R & f t = 0}.
 Proof.
@@ -52,7 +48,8 @@ Qed.
 
 (** * 2. Odd powers and odd roots *)
 
-Lemma pow_neg_odd (x : R) (j : nat) : pow (- x) (S (j + j)) = - pow x (S (j + j)).
+Lemma pow_neg_odd `{ua : Univalence}
+  (x : R) (j : nat) : pow (- x) (S (j + j)) = - pow x (S (j + j)).
 Proof.
   assert (E : forall y : R, pow y (j + j) = pow (y * y) j).
   { intro y. rewrite pow_plus, pow_mult_distrib. reflexivity. }
@@ -61,7 +58,8 @@ Proof.
   rewrite e. cring_paths.
 Qed.
 
-Lemma pow_self_le (x : R) (n : nat) (h : 1 ≤ x) : x ≤ pow x (S n).
+Lemma pow_self_le `{lem : ExcludedMiddle} `{ua : Univalence}
+  (x : R) (n : nat) (h : 1 ≤ x) : x ≤ pow x (S n).
 Proof.
   rewrite pow_S.
   assert (h0 : 0 ≤ x) by (pose proof Rlt_0_1; linarith).
@@ -69,7 +67,8 @@ Proof.
   rewrite Rmult_1_r in L. exact L.
 Qed.
 
-Theorem R_odd_root `{Funext} (j : nat) (b : R) : {x : R & pow x (S (j + j)) = b}.
+Theorem R_odd_root `{lem : ExcludedMiddle} `{ua : Univalence}
+  `{Funext} (j : nat) (b : R) : {x : R & pow x (S (j + j)) = b}.
 Proof.
   pose proof Rlt_0_1 as ho.
   pose proof (Rabs_le_bounds _ _ (Rle_refl (Rabs b))) as [b1 b2].
@@ -89,7 +88,7 @@ Qed.
 
 (** * 3. The top term dominates over [R] *)
 
-Lemma leval_map_C (x : R) (p : list R)
+Lemma leval_map_C `{ua : Univalence} (x : R) (p : list R)
   : leval idmap (C_of_R x) (list_map C_of_R p) = C_of_R (leval idmap x p).
 Proof.
   induction p as [| a p IH]; [reflexivity |].
@@ -104,7 +103,8 @@ Proof.
   - destruct k; [reflexivity | exact (IH k)].
 Qed.
 
-Lemma leval_dominant_R (n : nat) (p : list R) (hp : forall k, coeff p (S n + k)%nat = 0) (eps : R)
+Lemma leval_dominant_R `{lem : ExcludedMiddle} `{ua : Univalence}
+  (n : nat) (p : list R) (hp : forall k, coeff p (S n + k)%nat = 0) (eps : R)
     (he : 0 < eps)
   : {R0 : R & ((0 < R0)
       * (forall x, R0 ≤ Rabs x
@@ -124,7 +124,8 @@ Qed.
 
 (** * 4. Monic polynomials of odd degree *)
 
-Lemma leval_odd_sign (j : nat) (p : list R) (hp : forall k, coeff p (S (S (j + j)) + k)%nat = 0)
+Lemma leval_odd_sign `{lem : ExcludedMiddle} `{ua : Univalence}
+  (j : nat) (p : list R) (hp : forall k, coeff p (S (S (j + j)) + k)%nat = 0)
     (h1 : coeff p (S (j + j)) = 1)
   : merely {N : nat & ((0 < INR N) * (0 < leval idmap (INR N) p)
       * (leval idmap (- INR N) p < 0))%type}.
@@ -156,7 +157,8 @@ Proof.
     rewrite g in d2. linarith.
 Qed.
 
-#[local] Instance decidable_R_lt (x y : R) : Decidable (x < y).
+#[local] Instance decidable_R_lt `{lem : ExcludedMiddle} `{ua : Univalence}
+  (x y : R) : Decidable (x < y).
 Proof.
   destruct (Rlt_trichotomy x y) as [[l | e] | g].
   - exact (inl l).
@@ -165,7 +167,8 @@ Proof.
 Defined. (* data: the test the search in [odd_degree_root] runs *)
 
 (** The sign change at [± N], found by a search, so the root is a value. *)
-Theorem odd_degree_root `{Funext} (P : poly (R := R)) (j : nat) (hP : IsMonicDeg P (S (j + j)))
+Theorem odd_degree_root `{lem : ExcludedMiddle} `{ua : Univalence}
+  `{Funext} (P : poly (R := R)) (j : nat) (hP : IsMonicDeg P (S (j + j)))
   : {x : R & eval P x = 0}.
 Proof.
   assert (Ne : merely {N : nat & ((0 < INR N) * (0 < eval P (INR N))
@@ -179,5 +182,3 @@ Proof.
   { intro x. refine (Trunc_rec _ (polyfun_eval P)). intro hf. exact (polyfun_continuous _ hf x). }
   exact (sign_change_root (eval P) cont (INR N) h0 b a).
 Qed.
-
-End Classical.

@@ -38,11 +38,6 @@ From Quince.DeepLearning Require Import Feedforward PiecewiseLinear NetworkPiece
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Depth separation in [L¹] *)
 
 (** Depth separation, in the [L¹] form: if [4 (w + 1)ᴸ ≤ 2ᵏ], every
@@ -53,7 +48,7 @@ Context `{lem : ExcludedMiddle} `{ua : Univalence}.
     [8d = 2⁻ᵏ] are free of them ([cells_integral]); on each such cell
     the network is affine and [Δᵏ⁺¹] a tent of height [1]
     ([tri_cell]), and [cell_bound] gives [d/4 = 2⁻ᵏ/32]. *)
-Theorem depth_separation_l1 (w L k : nat)
+Theorem depth_separation_l1 `{lem : ExcludedMiddle} `{ua : Univalence} (w L k : nat)
   (hk : (nat_mul (nat_pow (S w) L) 4 <= nat_pow 2 k)%nat)
   (N : ffnet 1 1) (hw : ffnet_width_le N w) (hL : (ffnet_depth N <= S L)%nat)
   (pr : Riemann_integrable (fun x => Rabs (net1 N x - tri_iter (S k) x)) 0 1)
@@ -154,7 +149,8 @@ Qed.
 
 (** The integrand is piecewise linear, so integrable, with no excluded
     middle. *)
-Lemma depth_separation_integrable (k : nat) (N : ffnet 1 1)
+Lemma depth_separation_integrable `{lem : ExcludedMiddle} `{ua : Univalence}
+  (k : nat) (N : ffnet 1 1)
   : Riemann_integrable (fun x => Rabs (net1 N x - tri_iter (S k) x)) 0 1.
 Proof.
   destruct (net1_pwl N 0 1) as [l1 h1].
@@ -170,7 +166,7 @@ Qed.
     network of depth [k + 2] and width [3] is at [L¹] distance at least
     [1/64] on [[0, 1]] from every network of width at most [w] and
     depth at most [L + 1]. With [w = 3] it needs [k ≥ 2L + 2]. *)
-Corollary depth_separation_l1_net `{Funext} (w L k : nat)
+Corollary depth_separation_l1_net `{lem : ExcludedMiddle} `{ua : Univalence} `{Funext} (w L k : nat)
   (hk : (nat_mul (nat_pow (S w) L) 4 <= nat_pow 2 k)%nat)
   : {M : ffnet 1 1 & ((ffnet_depth M = S (S k)) * ffnet_width_le M 3
       * forall N : ffnet 1 1, ffnet_width_le N w -> (ffnet_depth N <= S L)%nat
@@ -184,5 +180,3 @@ Proof.
   rewrite e.
   exact (depth_separation_integrable k N; depth_separation_l1 w L k hk N hw hL _).
 Qed.
-
-End Classical.

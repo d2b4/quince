@@ -31,25 +31,25 @@ From Quince.Analysis Require Import Complex ComplexModulus.
 From Quince.Complex Require Import CLimit CLimitAlgebra.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The definitions *)
 
-Definition C_derivable_pt_lim (f : C -> C) (z l : C) : Type
+Definition C_derivable_pt_lim `{lem : ExcludedMiddle} `{ua : Univalence}
+  (f : C -> C) (z l : C) : Type
   := C_limit (fun h => (f (z + h) - f z) / h) 0 l.
 
-Definition Cdisc (c : C) (r : R) (z : C) : Type := Cmod (z - c) < r.
+Definition Cdisc `{lem : ExcludedMiddle} `{ua : Univalence}
+  (c : C) (r : R) (z : C) : Type := Cmod (z - c) < r.
 
-Definition holomorphic_on (U : C -> Type) (f f' : C -> C) : Type
+Definition holomorphic_on `{lem : ExcludedMiddle} `{ua : Univalence}
+  (U : C -> Type) (f f' : C -> C) : Type
   := forall z, U z -> C_derivable_pt_lim f z (f' z).
 
-Example Cdisc_center (c : C) (r : R) (hr : 0 < r) : Cdisc c r c.
+Example Cdisc_center `{lem : ExcludedMiddle} `{ua : Univalence}
+  (c : C) (r : R) (hr : 0 < r) : Cdisc c r c.
 Proof. unfold Cdisc. rewrite Cmod_sub_self. exact hr. Qed.
 
-Lemma C_derivable_pt_lim_ext (f g : C -> C) (z l : C) (h : forall w, f w = g w)
+Lemma C_derivable_pt_lim_ext `{lem : ExcludedMiddle} `{ua : Univalence}
+  (f g : C -> C) (z l : C) (h : forall w, f w = g w)
   : C_derivable_pt_lim f z l -> C_derivable_pt_lim g z l.
 Proof.
   apply C_limit_ext. intro k. rewrite (h (z + k)), (h z). reflexivity.
@@ -58,7 +58,8 @@ Qed.
 (** * 2. Uniqueness and continuity *)
 
 (** A derivative at [z] depends only on the map near [z]. *)
-Lemma C_derivable_pt_lim_ball (f g : C -> C) (z l : C) (d : R) (pd : 0 < d)
+Lemma C_derivable_pt_lim_ball `{lem : ExcludedMiddle} `{ua : Univalence}
+  (f g : C -> C) (z l : C) (d : R) (pd : 0 < d)
   (h : forall u, Cmod (u - z) < d -> f u = g u)
   : C_derivable_pt_lim f z l -> C_derivable_pt_lim g z l.
 Proof.
@@ -71,18 +72,19 @@ Proof.
   rewrite (h _ Hk), ez. reflexivity.
 Qed.
 
-Lemma C_derivable_pt_lim_unique (f : C -> C) (z l m : C)
+Lemma C_derivable_pt_lim_unique `{lem : ExcludedMiddle} `{ua : Univalence} (f : C -> C) (z l m : C)
   : C_derivable_pt_lim f z l -> C_derivable_pt_lim f z m -> l = m.
 Proof. apply C_limit_unique. Qed.
 
 (** Off [0] a quotient times its denominator is its numerator. *)
-Lemma Cdiv_mult_cancel (a h : C) (n : h <> 0) : a / h * h = a.
+Lemma Cdiv_mult_cancel `{lem : ExcludedMiddle} `{ua : Univalence}
+  (a h : C) (n : h <> 0) : a / h * h = a.
 Proof.
   transitivity (a * (h * / h)); [cring_paths |].
   rewrite (decfield_mult_inv h n). cring_paths.
 Qed.
 
-Lemma C_derivable_continuous (f : C -> C) (z l : C)
+Lemma C_derivable_continuous `{lem : ExcludedMiddle} `{ua : Univalence} (f : C -> C) (z l : C)
   : C_derivable_pt_lim f z l -> C_continuous_at f z.
 Proof.
   intro hf. apply C_limit_unshift.
@@ -95,19 +97,21 @@ Qed.
 
 (** * 3. Constants, the identity, sums, opposites, products *)
 
-Lemma C_derivable_pt_lim_const (c z : C) : C_derivable_pt_lim (fun _ => c) z 0.
+Lemma C_derivable_pt_lim_const `{lem : ExcludedMiddle} `{ua : Univalence}
+  (c z : C) : C_derivable_pt_lim (fun _ => c) z 0.
 Proof.
   refine (C_limit_ext (fun _ => 0) _ 0 0 _ (C_limit_const 0 0)).
   intro h. cring_paths.
 Qed.
 
-Lemma C_derivable_pt_lim_id (z : C) : C_derivable_pt_lim (fun w => w) z 1.
+Lemma C_derivable_pt_lim_id `{lem : ExcludedMiddle} `{ua : Univalence}
+  (z : C) : C_derivable_pt_lim (fun w => w) z 1.
 Proof.
   refine (C_limit_ext_off (fun _ => 1) _ 0 1 _ (C_limit_const 1 0)).
   intros h n. transitivity (h / h); [exact (decfield_mult_inv h n)^ | cring_paths].
 Qed.
 
-Lemma C_derivable_pt_lim_plus (f g : C -> C) (z l m : C)
+Lemma C_derivable_pt_lim_plus `{lem : ExcludedMiddle} `{ua : Univalence} (f g : C -> C) (z l m : C)
   : C_derivable_pt_lim f z l -> C_derivable_pt_lim g z m
     -> C_derivable_pt_lim (fun w => f w + g w) z (l + m).
 Proof.
@@ -115,21 +119,21 @@ Proof.
   intro h. cring_paths.
 Qed.
 
-Lemma C_derivable_pt_lim_neg (f : C -> C) (z l : C)
+Lemma C_derivable_pt_lim_neg `{lem : ExcludedMiddle} `{ua : Univalence} (f : C -> C) (z l : C)
   : C_derivable_pt_lim f z l -> C_derivable_pt_lim (fun w => - f w) z (- l).
 Proof.
   intro hf. refine (C_limit_ext _ _ 0 _ _ (C_limit_neg _ _ _ hf)).
   intro h. cring_paths.
 Qed.
 
-Lemma C_derivable_pt_lim_minus (f g : C -> C) (z l m : C)
+Lemma C_derivable_pt_lim_minus `{lem : ExcludedMiddle} `{ua : Univalence} (f g : C -> C) (z l m : C)
   : C_derivable_pt_lim f z l -> C_derivable_pt_lim g z m
     -> C_derivable_pt_lim (fun w => f w - g w) z (l - m).
 Proof.
   intros hf hg. exact (C_derivable_pt_lim_plus _ _ _ _ _ hf (C_derivable_pt_lim_neg _ _ _ hg)).
 Qed.
 
-Lemma C_derivable_pt_lim_mult (f g : C -> C) (z l m : C)
+Lemma C_derivable_pt_lim_mult `{lem : ExcludedMiddle} `{ua : Univalence} (f g : C -> C) (z l m : C)
   : C_derivable_pt_lim f z l -> C_derivable_pt_lim g z m
     -> C_derivable_pt_lim (fun w => f w * g w) z (l * g z + f z * m).
 Proof.
@@ -141,7 +145,8 @@ Proof.
   intro h. cring_paths.
 Qed.
 
-Lemma C_derivable_pt_lim_scal (c : C) (f : C -> C) (z l : C)
+Lemma C_derivable_pt_lim_scal `{lem : ExcludedMiddle} `{ua : Univalence}
+  (c : C) (f : C -> C) (z l : C)
   : C_derivable_pt_lim f z l -> C_derivable_pt_lim (fun w => c * f w) z (c * l).
 Proof.
   intro hf.
@@ -153,25 +158,26 @@ Qed.
 (** * 4. The chain rule *)
 
 (** The slope of [g] from [w0], with [m] as its value at [w0]. *)
-Definition C_slope (g : C -> C) (w0 m w : C) : C
+Definition C_slope `{lem : ExcludedMiddle} `{ua : Univalence} (g : C -> C) (w0 m w : C) : C
   := match C_decpaths w w0 with
      | inl _ => m
      | inr _ => (g w - g w0) / (w - w0)
      end.
 
-Example C_slope_at (g : C -> C) (w0 m : C) : C_slope g w0 m w0 = m.
+Example C_slope_at `{lem : ExcludedMiddle} `{ua : Univalence}
+  (g : C -> C) (w0 m : C) : C_slope g w0 m w0 = m.
 Proof.
   unfold C_slope. destruct (C_decpaths w0 w0) as [_ | n]; [reflexivity | destruct (n idpath)].
 Qed.
 
-Lemma C_slope_off (g : C -> C) (w0 m w : C) (n : w <> w0)
+Lemma C_slope_off `{lem : ExcludedMiddle} `{ua : Univalence} (g : C -> C) (w0 m w : C) (n : w <> w0)
   : C_slope g w0 m w = (g w - g w0) / (w - w0).
 Proof.
   unfold C_slope. destruct (C_decpaths w w0) as [p | _]; [destruct (n p) | reflexivity].
 Qed.
 
 (** A derivative at [w0] makes the slope continuous there. *)
-Lemma C_slope_continuous (g : C -> C) (w0 m : C)
+Lemma C_slope_continuous `{lem : ExcludedMiddle} `{ua : Univalence} (g : C -> C) (w0 m : C)
   : C_derivable_pt_lim g w0 m -> C_continuous_at (C_slope g w0 m) w0.
 Proof.
   intro hg. unfold C_continuous_at. rewrite C_slope_at. apply C_limit_unshift.
@@ -184,7 +190,7 @@ Proof.
 Qed.
 
 (** [g w - g w0] is the slope times [w - w0], at [w0] as well as off it. *)
-Lemma C_slope_mult (g : C -> C) (w0 m w : C)
+Lemma C_slope_mult `{lem : ExcludedMiddle} `{ua : Univalence} (g : C -> C) (w0 m w : C)
   : g w - g w0 = C_slope g w0 m w * (w - w0).
 Proof.
   destruct (C_decpaths w w0) as [p | n].
@@ -195,7 +201,7 @@ Proof.
     rewrite (C_slope_off _ _ _ _ n), (Cdiv_mult_cancel _ _ nw). reflexivity.
 Qed.
 
-Lemma C_derivable_pt_lim_comp (f g : C -> C) (z l m : C)
+Lemma C_derivable_pt_lim_comp `{lem : ExcludedMiddle} `{ua : Univalence} (f g : C -> C) (z l m : C)
   : C_derivable_pt_lim f z l -> C_derivable_pt_lim g (f z) m
     -> C_derivable_pt_lim (fun w => g (f w)) z (m * l).
 Proof.
@@ -207,14 +213,14 @@ Proof.
   intro h. rewrite (C_slope_mult g (f z) m (f (z + h))). cring_paths.
 Qed.
 
-Example holomorphic_on_id (U : C -> Type) : holomorphic_on U (fun w => w) (fun _ => 1).
+Example holomorphic_on_id `{lem : ExcludedMiddle} `{ua : Univalence}
+  (U : C -> Type) : holomorphic_on U (fun w => w) (fun _ => 1).
 Proof. intros z _. exact (C_derivable_pt_lim_id z). Qed.
 
-Example C_derivable_square (z : C) : C_derivable_pt_lim (fun w => w * w) z (z + z).
+Example C_derivable_square `{lem : ExcludedMiddle} `{ua : Univalence}
+  (z : C) : C_derivable_pt_lim (fun w => w * w) z (z + z).
 Proof.
   refine (C_limit_value _ _ _ _ _
             (C_derivable_pt_lim_mult _ _ z 1 1 (C_derivable_pt_lim_id z) (C_derivable_pt_lim_id z))).
   cring_paths.
 Qed.
-
-End Classical.

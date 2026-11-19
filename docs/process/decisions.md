@@ -360,3 +360,26 @@ Recorded in [file-layout.md](../standards/file-layout.md) (headers),
 [reviewing.md](reviewing.md) and
 [review-checklist.md](review-checklist.md). No conflict found with a
 standing decision.
+
+## 2026-11-19: unwind the `PropExt` trial
+
+Relayed by another session on 2026-11-19, with the owner's words,
+answering the backlog's question of that day on the `PropExt` trial
+(step (26) of the gap "The Dedekind cuts as the reals", `bde7d5eb`):
+unwind it.
+
+1. **Why.** The trial's result is useful, but carrying it costs more than it gives.
+   - It narrows 20 internal theorems about cuts. With `Reals/Dedekind` on `Univalence`, none of the theorems over `R` gain.
+   - It leaves a hypothesis class used by one layer; a second convention, with the cut files on `PropExt` and `Funext` and everything above them on `Univalence`; and a re-export that a downstream file must not miss, with its pitfall entry. That is upkeep, against the owner's rule of today.
+   - Taking the narrow hypothesis up to the reals (choices (a) and (b)) would be a workaround for the clash of two `Funext` instances, and would only relabel the hypothesis. So the reals keep `Univalence`: choice (c).
+2. **What to do, in one batch:**
+   - return `Numbers/Cuts*.v` to `Univalence` as before step (26); `ishset_cut` may keep its new proof if it needs no extra hypothesis;
+   - remove `theories/Hierarchy/PropExt.v`, the re-export from `Numbers/Cuts`, and the pitfall about instances found only where their module is imported, if it exists only for `PropExt`;
+   - restore the headers.
+3. **Record the finding once,** in `docs/plans/reals-constructive-route.md` (or the foundation gap's entry), not as a standing item: propositional and function extensionality suffice for the cuts, so `path_cut` and the cuts carry them cleanly. On the reals they clash with a file's own `Funext`, and the strict order needs them one universe up. Revisit only as part of a redesign of the reals, not as a retrofit.
+   - Remove the backlog's question for the owner on the trial, since it is answered.
+4. **Unchanged:** the pause of the constructive route; the dissolving of `Section Classical` blocks, with theorems binding `Univalence` by name as before; the no-upkeep rule; the ledger trial; the order of work.
+
+Recorded on 2026-11-19, while step (27) (the dissolved sections outside
+`Analysis/`, `Reals/` and `Measure/`) was in progress; the unwind is the
+batch after it.
