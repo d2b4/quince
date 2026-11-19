@@ -109,9 +109,9 @@ Section AlphaBeta.
   Proof.
     pose (phi := fun x => clamp 0 1 (beta n x)).
     pose proof (cond_exp_factor (pmeasure P) (F n) (filtration_sigma n) (filtration_sub n) phi
-                  (measurable_clamp n) 1 (fun x => unit_clamp_abs _) (l2_class (pmeasure P) (w n))) as q.
+                  1 (measurable_clamp n) (fun x => unit_clamp_abs _) (l2_class (pmeasure P) (w n))) as q.
     assert (e : l2_class (pmeasure P) (Ys n)
-                = l2_factor (pmeasure P) (F n) (filtration_sub n) phi (measurable_clamp n) 1
+                = l2_factor (pmeasure P) (F n) (filtration_sub n) phi 1 (measurable_clamp n)
                     (fun x => unit_clamp_abs _) (l2_class (pmeasure P) (w n))).
     { apply lp_class_eq.
       exact (ae_mono (pmeasure P) _ _ (fun x e => ap (mult (w n x)) e^ @ Rmult_comm _ _) (clamp_ae n)). }

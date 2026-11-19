@@ -617,6 +617,11 @@ fixed by hand with their callers (each commit lists them). Step (49),
 `Measure/MeasurableReal`, `Topology/CompleteTotallyBounded`), with
 the calls in 39 other files given the new order. Left: 110 files with a
 `Section Classical`.
+Step (50), 2026-11-19: nine more (`Statistics/QuantileLaw`,
+`Probability/UniformDensity`, `BernsteinInequality`, `SquareMartingale`,
+`EtemadiNonneg`, `MartingaleConvergence`, `Measure/LebesgueContinuous`,
+`CondExpPosFactor`, `CondExpTower`), with the calls in 8 other files
+given the new order. Left: 101 files with a `Section Classical`.
 Owner request, 2026-11-18 (docs/process/decisions.md, "split the
 reals' structure"): finish the switch first, then split `Reals/Dedekind`
 into a constructive layer (ring, strict order, apartness, Archimedean

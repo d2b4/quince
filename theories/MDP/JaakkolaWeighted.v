@@ -135,8 +135,8 @@ Section Weighted.
                (Rmult_le_compat_r _ _ _ (vmax_abs_nonneg n W) e)). }
     pose (c := (W i * W i; Rle_0_sqr (W i)) : nonneg_real).
     assert (mww : IsMeasurableMap (fun z => w t i z * w t i z)) by exact (measurable_real_mult _ _).
-    pose proof (@cond_exp_pos_scale _ _ X _ _ (pmeasure P) _ (F t) (filtration_sigma t) (filtration_sub t)
-                  (fun z => of_real (w t i z * w t i z)) h (measurable_of_real _) hh c) as hs.
+    pose proof (@cond_exp_pos_scale X _ _ (pmeasure P) (F t) (filtration_sigma t) (filtration_sub t) (fun z => of_real (w t i z * w t i z)) h _
+                  _ _ (measurable_of_real _) hh c) as hs.
     exists (fun z => inl c * h z). split.
     - refine (transport (fun f => is_cond_exp_pos (pmeasure P) (F t) f (fun z => inl c * h z))
                 (path_forall _ _ (fun z => _)) hs).

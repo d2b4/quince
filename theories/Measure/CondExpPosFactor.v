@@ -45,30 +45,26 @@ From Quince.Measure Require Import ExtendedArith SigmaAlgebra MeasurableMap Bore
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance measurable_ennreal.
 
 Section Factor.
 
-  Context {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
-    (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu}
+  Context {X : Type} `{Measurable X} `{!IsSigmaAlgebra X} (mu : (X -> HProp) -> ennreal)
     (G : (X -> HProp) -> Type) (sG : @IsSigmaAlgebra X G) (sub : forall U, G U -> is_measurable U).
 
   (** * 1. Products with representations *)
 
-  Lemma mult_srep_cons (g : X -> ennreal) (c : nonneg_real) (A : X -> HProp) (l : srep X) (x : X)
+  Lemma mult_srep_cons `{lem : ExcludedMiddle} `{ua : Univalence}
+      (g : X -> ennreal) (c : nonneg_real) (A : X -> HProp) (l : srep X) (x : X)
     : g x * srep_value ((c, A) :: l) x = inl c * (g x * indicator A x) + g x * srep_value l x.
   Proof.
     cbn [srep_value]. rewrite ennreal_mult_plus_distr_l. apply (ap (fun w => w + _)).
     rewrite ennreal_mult_assoc, (ennreal_mult_comm (g x) (inl c)). exact (ennreal_mult_assoc _ _ _)^.
   Qed.
 
-  Lemma measurable_mult_srep (g : X -> ennreal) `{!IsMeasurableMap g} (l : srep X)
+  Lemma measurable_mult_srep `{lem : ExcludedMiddle} `{ua : Univalence}
+      (g : X -> ennreal) `{!IsMeasurableMap g} (l : srep X)
     (ml : srep_measurable l) : IsMeasurableMap (fun x => g x * srep_value l x).
   Proof.
     induction l as [| [c A] l IH].
@@ -81,7 +77,8 @@ Section Factor.
 
   (** The product of two measurable maps to [[0, ∞]] is measurable: the second is the supremum
       of its simple approximants. *)
-  Lemma measurable_ennreal_mult (k h : X -> ennreal) `{!IsMeasurableMap k} `{!IsMeasurableMap h}
+  Lemma measurable_ennreal_mult `{lem : ExcludedMiddle} `{ua : Univalence}
+      (k h : X -> ennreal) `{!IsMeasurableMap k} `{!IsMeasurableMap h}
     : IsMeasurableMap (fun x => k x * h x).
   Proof.
     assert (e : forall x, k x * h x = sup_seq (fun n => k x * of_real (approx (h x) n))).
@@ -109,12 +106,15 @@ Section Factor.
       factor; neither need be [G]-measurable. *)
   Section Sets.
 
-  Context (f g : X -> ennreal) `{!IsMeasurableMap f} `{!IsMeasurableMap g}
-    (hs : forall A, G A -> lintegral mu (fun x => g x * indicator A x)
-                         = lintegral mu (fun x => f x * indicator A x)).
+  Context (f g : X -> ennreal).
 
   (** Finite combinations of indicators of sets of [G]. *)
-  Lemma lintegral_srep_of_sets (l : srep X) (ml : @srep_measurable X G l)
+  Lemma lintegral_srep_of_sets `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu} `{IsMeasurableMap0 : !IsMeasurableMap f}
+      `{IsMeasurableMap1 : !IsMeasurableMap g}
+      (hs : forall A, G A -> lintegral mu (fun x => g x * indicator A x)
+                         = lintegral mu (fun x => f x * indicator A x))
+      (l : srep X) (ml : @srep_measurable X G l)
     : lintegral mu (fun x => g x * srep_value l x) = lintegral mu (fun x => f x * srep_value l x).
   Proof.
     induction l as [| [c A] l IH].
@@ -134,7 +134,12 @@ Section Factor.
       rewrite (hs A (fst ml)), (IH (snd ml)). reflexivity.
   Qed.
 
-  Theorem lintegral_factor_of_sets (h : X -> ennreal) (mh : @IsMeasurableMap X ennreal G _ h)
+  Theorem lintegral_factor_of_sets `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu} `{IsMeasurableMap0 : !IsMeasurableMap f}
+      `{IsMeasurableMap1 : !IsMeasurableMap g}
+      (hs : forall A, G A -> lintegral mu (fun x => g x * indicator A x)
+                         = lintegral mu (fun x => f x * indicator A x))
+      (h : X -> ennreal) (mh : @IsMeasurableMap X ennreal G _ h)
     : lintegral mu (fun x => g x * h x) = lintegral mu (fun x => f x * h x).
   Proof.
     assert (e : forall (k : X -> ennreal) x,
@@ -160,44 +165,53 @@ Section Factor.
     destruct r as [l [ml el]].
     rewrite <- (lintegral_ext mu _ _ (fun x => ap (mult (g x)) (el x))),
       <- (lintegral_ext mu _ _ (fun x => ap (mult (f x)) (el x))).
-    exact (lintegral_srep_of_sets l ml).
+    exact (lintegral_srep_of_sets hs l ml).
   Qed.
 
   End Sets.
 
   (** * 3. The factor *)
 
-  Context (f g : X -> ennreal) `{!IsMeasurableMap f} (hg : is_cond_exp_pos mu G f g).
+  Context (f g : X -> ennreal).
 
-  Local Instance measurable_cond_exp_pos : IsMeasurableMap g
+  Local Instance measurable_cond_exp_pos `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hg : is_cond_exp_pos mu G f g) : IsMeasurableMap g
     := measurable_of_sub G sub g (fst hg).
 
   (** The defining property, for finite combinations of indicators of sets of [G]. *)
-  Lemma cond_exp_pos_srep (l : srep X) (ml : @srep_measurable X G l)
+  Lemma cond_exp_pos_srep `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu} `{IsMeasurableMap0 : !IsMeasurableMap f}
+      (hg : is_cond_exp_pos mu G f g) (l : srep X) (ml : @srep_measurable X G l)
     : lintegral mu (fun x => g x * srep_value l x) = lintegral mu (fun x => f x * srep_value l x).
-  Proof. exact (lintegral_srep_of_sets f g (snd hg) l ml). Qed.
+  Proof. pose proof (measurable_cond_exp_pos hg). exact (lintegral_srep_of_sets f g (snd hg) l ml). Qed.
 
-  Theorem cond_exp_pos_factor (h : X -> ennreal) (mh : @IsMeasurableMap X ennreal G _ h)
+  Theorem cond_exp_pos_factor `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu} `{IsMeasurableMap0 : !IsMeasurableMap f}
+      (hg : is_cond_exp_pos mu G f g) (h : X -> ennreal) (mh : @IsMeasurableMap X ennreal G _ h)
     : lintegral mu (fun x => g x * h x) = lintegral mu (fun x => f x * h x).
-  Proof. exact (lintegral_factor_of_sets f g (snd hg) h mh). Qed.
+  Proof. pose proof (measurable_cond_exp_pos hg). exact (lintegral_factor_of_sets f g (snd hg) h mh). Qed.
 
   (** A conditional expectation below [c] almost everywhere. *)
-  Corollary cond_exp_pos_factor_le (h : X -> ennreal) (mh : @IsMeasurableMap X ennreal G _ h)
+  Corollary cond_exp_pos_factor_le `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu} `{IsMeasurableMap0 : !IsMeasurableMap f}
+      (hg : is_cond_exp_pos mu G f g) (h : X -> ennreal) (mh : @IsMeasurableMap X ennreal G _ h)
     (c : nonneg_real) (hc : ae mu (fun x => g x ≤ inl c))
     : lintegral mu (fun x => f x * h x) ≤ inl c * lintegral mu h.
   Proof.
-    pose proof (measurable_of_sub G sub h mh).
-    rewrite <- (cond_exp_pos_factor h mh), <- (lintegral_scale mu c h).
+    pose proof (measurable_of_sub G sub h mh). pose proof (measurable_cond_exp_pos hg).
+    rewrite <- (cond_exp_pos_factor hg h mh), <- (lintegral_scale mu c h).
     exact (lintegral_ae_le mu _ _
              (ae_mono mu _ _ (fun x w => ennreal_mult_le_compat_r _ _ _ w) hc)).
   Qed.
 
   (** A constant comes out: [c g] is a conditional expectation of [c f]. *)
-  Corollary cond_exp_pos_scale (c : nonneg_real)
+  Corollary cond_exp_pos_scale `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu} `{IsMeasurableMap0 : !IsMeasurableMap f}
+      (hg : is_cond_exp_pos mu G f g) (c : nonneg_real)
     : is_cond_exp_pos mu G (fun x => inl c * f x) (fun x => inl c * g x).
   Proof.
     refine (@measurable_ennreal_scale X G sG _ _ c g (fst hg), fun A gA => _).
-    pose proof (sub A gA) as mA.
+    pose proof (sub A gA) as mA. pose proof (measurable_cond_exp_pos hg).
     pose proof (measurable_mult_indicator g A mA). pose proof (measurable_mult_indicator f A mA).
     rewrite <- !(lintegral_ext mu _ _ (fun x => ennreal_mult_assoc (inl c) _ (indicator A x))).
     rewrite (lintegral_scale mu c (fun x => g x * indicator A x)),
@@ -208,11 +222,10 @@ Section Factor.
 End Factor.
 
 (** The indicator of a set of [G] as the factor gives back the defining property. *)
-Example cond_exp_pos_factor_indicator {X : Type} `{Measurable X}
+Example cond_exp_pos_factor_indicator `{lem : ExcludedMiddle} `{ua : Univalence}
+    {X : Type} `{Measurable X}
   `{!IsSigmaAlgebra X} (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu}
   (G : (X -> HProp) -> Type) (f g : X -> ennreal) (hg : is_cond_exp_pos mu G f g) (A : X -> HProp)
   (gA : G A)
   : lintegral mu (fun x => g x * indicator A x) = lintegral mu (fun x => f x * indicator A x)
   := snd hg A gA.
-
-End Classical.

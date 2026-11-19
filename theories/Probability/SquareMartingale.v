@@ -37,38 +37,32 @@ From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation Ma
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 
 (** * 1. The partial sums, a martingale bounded in [L²] *)
 
 Section SquareMartingale.
 
-  Context {X : Type} `{IsSigmaAlgebra X}
-    (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}
-    (F : nat -> (X -> HProp) -> Type) `{!IsFiltration F}
-    (Z : nat -> X -> R) `{hZ : forall n, IsLp (pmeasure P) 2 (Z n)}
-    (mZ : forall n, @IsMeasurableMap X R (F (S n)) _ (Z n))
-    (horth : forall n (g : X -> R), IsLp (pmeasure P) 2 g -> @IsMeasurableMap X R (F n) _ g
-             -> l2_inner (pmeasure P) (Z n) g = 0).
+  Context {X : Type} `{IsSigmaAlgebra X} (P : (X -> HProp) -> R) (F : nat -> (X -> HProp) -> Type)
+    `{!IsFiltration F} (Z : nat -> X -> R).
 
   (** The partial sums [Sₙ = Σ_{k<n} Zₖ]. *)
   Definition psum (n : nat) (x : X) : R := sum_range (fun k => Z k x) n.
 
   Example psum_one (x : X) : psum 1 x = 0 + Z 0%nat x := idpath.
 
-  Global Instance islp_psum (n : nat) : IsLp (pmeasure P) 2 (psum n).
+  Global Instance islp_psum `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} `{hZ : forall n, IsLp (pmeasure P) 2 (Z n)}
+      (n : nat) : IsLp (pmeasure P) 2 (psum n).
   Proof.
     induction n as [| n IH].
     - exact (islp_zero (pmeasure P) 2).
     - exact (islp_plus (pmeasure P) 2 ltac:(linarith) (psum n) (Z n)).
   Qed.
 
-  Lemma measurable_psum (n : nat) : @IsMeasurableMap X R (F n) _ (psum n).
+  Lemma measurable_psum `{lem : ExcludedMiddle} `{ua : Univalence}
+      (mZ : forall n, @IsMeasurableMap X R (F (S n)) _ (Z n))
+      (n : nat) : @IsMeasurableMap X R (F n) _ (psum n).
   Proof.
     induction n as [| n IH].
     - exact (measurable_real_const (H := F 0%nat) 0).
@@ -77,11 +71,16 @@ Section SquareMartingale.
                (IsMeasurableMap1 := mZ n)).
   Qed.
 
-  Lemma psum_inner_step (n : nat)
+  Lemma psum_inner_step `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} `{hZ : forall n, IsLp (pmeasure P) 2 (Z n)}
+      (mZ : forall n, @IsMeasurableMap X R (F (S n)) _ (Z n))
+      (horth : forall n (g : X -> R), IsLp (pmeasure P) 2 g -> @IsMeasurableMap X R (F n) _ g
+             -> l2_inner (pmeasure P) (Z n) g = 0)
+      (n : nat)
     : l2_inner (pmeasure P) (psum (S n)) (psum (S n))
       = l2_inner (pmeasure P) (psum n) (psum n) + l2_inner (pmeasure P) (Z n) (Z n).
   Proof.
-    pose proof (horth n (psum n) _ (measurable_psum n)) as e0. clear horth mZ.
+    pose proof (horth n (psum n) _ (measurable_psum mZ n)) as e0. clear horth mZ.
     assert (e : l2_inner (pmeasure P) (psum (S n)) (psum (S n))
                 = l2_inner (pmeasure P) (psum n) (psum n)
                   + 2 * l2_inner (pmeasure P) (Z n) (psum n) + l2_inner (pmeasure P) (Z n) (Z n)).
@@ -95,19 +94,29 @@ Section SquareMartingale.
     refine (e @ _). rewrite e0. cring_paths.
   Qed.
 
-  Theorem psum_inner (n : nat)
+  Theorem psum_inner `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} `{hZ : forall n, IsLp (pmeasure P) 2 (Z n)}
+      (mZ : forall n, @IsMeasurableMap X R (F (S n)) _ (Z n))
+      (horth : forall n (g : X -> R), IsLp (pmeasure P) 2 g -> @IsMeasurableMap X R (F n) _ g
+             -> l2_inner (pmeasure P) (Z n) g = 0)
+      (n : nat)
     : l2_inner (pmeasure P) (psum n) (psum n) = sum_range (fun k => l2_inner (pmeasure P) (Z k) (Z k)) n.
   Proof.
     induction n as [| n IH].
     - unfold l2_inner. refine (_ @ integral_zero (pmeasure P)). apply ap, path_forall. intros x.
       change ((0 : R) * 0 = 0). cring_paths.
-    - refine (psum_inner_step n @ _). rewrite IH. reflexivity.
+    - refine (psum_inner_step mZ horth n @ _). rewrite IH. reflexivity.
   Qed.
 
-  Global Instance ismartingale_psum : IsMartingale (pmeasure P) F psum.
+  Global Instance ismartingale_psum `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} `{hZ : forall n, IsLp (pmeasure P) 2 (Z n)}
+      (mZ : forall n, @IsMeasurableMap X R (F (S n)) _ (Z n))
+      (horth : forall n (g : X -> R), IsLp (pmeasure P) 2 g -> @IsMeasurableMap X R (F n) _ g
+             -> l2_inner (pmeasure P) (Z n) g = 0)
+      : IsMartingale (pmeasure P) F psum.
   Proof.
     constructor.
-    - constructor; [exact measurable_psum |]. intros n.
+    - constructor; [exact (measurable_psum mZ) |]. intros n.
       exact (integrable_of_islp P 2 ltac:(linarith) (psum n)).
     - intros n A a. pose proof (filtration_sub n A a) as mA.
       pose proof (islp_rind (pmeasure P) A mA (of_real_ne_infty (P A))) as lA.
@@ -120,11 +129,17 @@ Section SquareMartingale.
       + cring_paths.
   Qed.
 
-  Context (L : R) (hL : forall N, sum_range (fun n => l2_inner (pmeasure P) (Z n) (Z n)) N ≤ L).
+  Context (L : R).
 
-  Lemma psum_abs_bound (n : nat) : integral (pmeasure P) (fun x => Rabs (psum n x)) ≤ 1 + L.
+  Lemma psum_abs_bound `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} `{hZ : forall n, IsLp (pmeasure P) 2 (Z n)}
+      (mZ : forall n, @IsMeasurableMap X R (F (S n)) _ (Z n))
+      (horth : forall n (g : X -> R), IsLp (pmeasure P) 2 g -> @IsMeasurableMap X R (F n) _ g
+             -> l2_inner (pmeasure P) (Z n) g = 0)
+      (hL : forall N, sum_range (fun n => l2_inner (pmeasure P) (Z n) (Z n)) N ≤ L)
+      (n : nat) : integral (pmeasure P) (fun x => Rabs (psum n x)) ≤ 1 + L.
   Proof.
-    pose proof (psum_inner n) as e. pose proof (hL n) as b. clear horth mZ.
+    pose proof (psum_inner mZ horth n) as e. pose proof (hL n) as b. clear horth mZ.
     pose proof (integrable_of_islp P 2 ltac:(linarith) (psum n)).
     refine (Rle_trans _ _ _ (integral_mono (pmeasure P) _ (fun x => 1 + psum n x * psum n x)
                                (fun x => abs_le_one_plus_square (psum n x))) _).
@@ -135,13 +150,17 @@ Section SquareMartingale.
 
   (** * 2. Convergence *)
 
-  Theorem square_martingale_series
+  Theorem square_martingale_series `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} `{hZ : forall n, IsLp (pmeasure P) 2 (Z n)}
+      (mZ : forall n, @IsMeasurableMap X R (F (S n)) _ (Z n))
+      (horth : forall n (g : X -> R), IsLp (pmeasure P) 2 g -> @IsMeasurableMap X R (F n) _ g
+             -> l2_inner (pmeasure P) (Z n) g = 0)
+      (hL : forall N, sum_range (fun n => l2_inner (pmeasure P) (Z n) (Z n)) N ≤ L)
     : {S : X -> R & ae (pmeasure P) (fun x => infinite_sum (fun n => Z n x) (S x))}.
   Proof.
+    pose proof (ismartingale_psum mZ horth).
     destruct (martingale_convergence (pmeasure P) (fun U => of_real_ne_infty (P U)) F psum (1 + L)
-                psum_abs_bound) as [S [_ a]].
+                (psum_abs_bound mZ horth hL)) as [S [_ a]].
     exists S. exact (ae_mono (pmeasure P) _ _ (fun x h => Un_cv_shift_S _ _ h) a).
   Qed.
 End SquareMartingale.
-
-End Classical.

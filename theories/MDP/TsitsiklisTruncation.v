@@ -122,9 +122,9 @@ Section Truncation.
         (l2_class (pmeasure P) (trunc_noise k t)) = zero_l2 (pmeasure P).
   Proof.
     pose proof (cond_exp_factor (pmeasure P) (F t) (filtration_sigma t) (filtration_sub t) (rind (E k t))
-                  (measurable_rind_below k t) 1 (rind_abs _) (l2_class (pmeasure P) (w t))) as q.
+                  1 (measurable_rind_below k t) (rind_abs _) (l2_class (pmeasure P) (w t))) as q.
     assert (e : l2_class (pmeasure P) (trunc_noise k t)
-                = l2_factor (pmeasure P) (F t) (filtration_sub t) (rind (E k t)) (measurable_rind_below k t) 1
+                = l2_factor (pmeasure P) (F t) (filtration_sub t) (rind (E k t)) 1 (measurable_rind_below k t)
                     (rind_abs _) (l2_class (pmeasure P) (w t))).
     { apply lp_class_eq. exact (ae_of_all (pmeasure P) _ (fun x => Rmult_comm _ _)). }
     rewrite e, q, (hce t). apply lp_class_eq.

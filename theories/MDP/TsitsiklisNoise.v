@@ -55,11 +55,11 @@ Section Noise.
       (c : R) (hphi : forall x, Rabs (phi x) ≤ c) (w : X -> R) `{!IsLp mu 2 w}
     (hce : cond_exp mu G sG sub (l2_class mu w) = zero_l2 mu)
     : cond_exp mu G sG sub
-        (l2_class mu (fun x => phi x * w x) (IsLp0 := islp_factor mu G sub phi mphi c hphi w))
+        (l2_class mu (fun x => phi x * w x) (IsLp0 := islp_factor mu G sub phi c mphi hphi w))
       = zero_l2 mu.
   Proof.
-    pose proof (cond_exp_factor mu G sG sub phi mphi c hphi (l2_class mu w)) as e.
-    change (cond_exp mu G sG sub (l2_factor mu G sub phi mphi c hphi (l2_class mu w)) = zero_l2 mu).
+    pose proof (cond_exp_factor mu G sG sub phi c mphi hphi (l2_class mu w)) as e.
+    change (cond_exp mu G sG sub (l2_factor mu G sub phi c mphi hphi (l2_class mu w)) = zero_l2 mu).
     rewrite e, hce. unfold zero_l2, LpModule.zero_lp, lp_zero. apply qglue.
     refine (ae_of_all mu _ (fun x => _)). cbn. cring_paths.
   Qed.

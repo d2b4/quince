@@ -36,11 +36,6 @@ From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedSeri
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance open_R.
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
@@ -49,13 +44,14 @@ Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 Section Continuous.
 
-  Context `{HasTrChoice 0 nat}
-    (f : R -> R) (hf : forall x, continuity_pt f x).
+  Context `{HasTrChoice 0 nat} (f : R -> R).
 
-  #[local] Instance measurable_f : IsMeasurableMap f
+  #[local] Instance measurable_f `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hf : forall x, continuity_pt f x) : IsMeasurableMap f
     := measurable_of_continuity_pt f hf.
 
-  Lemma locally_bounded_continuous : locally_bounded f.
+  Lemma locally_bounded_continuous `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hf : forall x, continuity_pt f x) : locally_bounded f.
   Proof.
     intros a c l.
     pose proof (continuity_ab_bound f a c l (fun x _ _ => hf x)) as b1.
@@ -67,10 +63,11 @@ Section Continuous.
     - pose proof (b1 x lx ux). pose proof (Rmax_l B1 B2). linarith.
   Qed.
 
-  Corollary lebesgue_riemann_continuous (a b : R) (hab : a ≤ b)
+  Corollary lebesgue_riemann_continuous `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hf : forall x, continuity_pt f x) (a b : R) (hab : a ≤ b)
     : RiemannInt f a b (continuity_implies_RiemannInt f a b hab (fun x _ _ => hf x))
       = integral lebesgue (piece f a b).
-  Proof. exact (lebesgue_riemann f locally_bounded_continuous a b _). Qed.
+  Proof. pose proof (measurable_f hf). exact (lebesgue_riemann f (locally_bounded_continuous hf) a b _). Qed.
 
 End Continuous.
 
@@ -79,23 +76,28 @@ End Continuous.
 Section ContinuousOn.
 
   Context `{HasTrChoice 0 nat}
-    (g : R -> R) (a b : R) (hab : a ≤ b) (hc : continuous_on g a b).
+    (g : R -> R) (a b : R) (hab : a ≤ b).
 
   (** [g] read through [clamp a b]. *)
-  Definition clamped (x : R) : R := g (clamp a b x).
+  Definition clamped `{lem : ExcludedMiddle} `{ua : Univalence} (x : R) : R := g (clamp a b x).
 
-  Example clamped_at (x : R) : clamped x = g (Rmax a (Rmin b x)) := idpath.
+  Example clamped_at `{lem : ExcludedMiddle} `{ua : Univalence}
+      (x : R) : clamped x = g (Rmax a (Rmin b x)) := idpath.
 
-  Lemma continuity_clamped (x : R) : continuity_pt clamped x.
+  Lemma continuity_clamped `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hc : continuous_on g a b)
+      (x : R) : continuity_pt clamped x.
   Proof.
     exact (continuity_pt_clamped g a b hab hc x).
   Qed.
 
-  Lemma clamped_on (y : R) (p : a ≤ y) (q : y ≤ b) : g y = clamped y.
+  Lemma clamped_on `{lem : ExcludedMiddle} `{ua : Univalence}
+      (y : R) (p : a ≤ y) (q : y ≤ b) : g y = clamped y.
   Proof. unfold clamped. rewrite (clamp_id _ _ y p q). reflexivity. Qed.
 
   (** Cut to a part of [[a, b]], [g] and [clamped] agree. *)
-  Lemma rind_clamped (A : R -> HProp) (hA : forall x, A x -> (a ≤ x) * (x ≤ b))
+  Lemma rind_clamped `{lem : ExcludedMiddle} `{ua : Univalence}
+      (A : R -> HProp) (hA : forall x, A x -> (a ≤ x) * (x ≤ b))
     : (fun x => rind A x * g x) = (fun x => rind A x * clamped x).
   Proof.
     apply path_forall. intro x. destruct (LEM (A x) _) as [p | no].
@@ -103,62 +105,79 @@ Section ContinuousOn.
     - rewrite !(rind_out _ x no). cring_paths.
   Qed.
 
-  Lemma piece_clamped : piece g a b = piece clamped a b.
+  Lemma piece_clamped `{lem : ExcludedMiddle} `{ua : Univalence} : piece g a b = piece clamped a b.
   Proof. exact (rind_clamped (ico a b) (fun x p => (fst p, Rlt_le_incl _ _ (snd p)))). Qed.
 
-  Lemma closed_clamped
+  Lemma closed_clamped `{lem : ExcludedMiddle} `{ua : Univalence}
     : (fun x => rind (closed_interval a b) x * g x)
       = (fun x => rind (closed_interval a b) x * clamped x).
   Proof. exact (rind_clamped (closed_interval a b) (fun x p => p)). Qed.
 
-  #[local] Instance measurable_clamped : IsMeasurableMap clamped
-    := measurable_f _ continuity_clamped.
+  #[local] Instance measurable_clamped `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hc : continuous_on g a b)
+      : IsMeasurableMap clamped
+    := measurable_f _ (continuity_clamped hc).
 
-  Lemma measurable_piece_on : IsMeasurableMap (piece g a b).
+  Lemma measurable_piece_on `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hc : continuous_on g a b)
+      : IsMeasurableMap (piece g a b).
   Proof.
+    pose proof (measurable_clamped hc).
     rewrite piece_clamped. unfold piece.
     pose proof (measurable_rind (ico a b) (measurable_ico _ _)). exact _.
   Qed.
 
-  Lemma measurable_closed_on : IsMeasurableMap (fun x => rind (closed_interval a b) x * g x).
+  Lemma measurable_closed_on `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hc : continuous_on g a b)
+      : IsMeasurableMap (fun x => rind (closed_interval a b) x * g x).
   Proof.
+    pose proof (measurable_clamped hc).
     rewrite closed_clamped.
     pose proof (measurable_rind (closed_interval a b) (borel_closed_interval _ _)). exact _.
   Qed.
 
-  Lemma integrable_piece_on : IsIntegrable lebesgue (piece g a b).
+  Lemma integrable_piece_on `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hc : continuous_on g a b)
+      : IsIntegrable lebesgue (piece g a b).
   Proof.
+    pose proof (measurable_clamped hc).
     rewrite piece_clamped.
-    exact (integrable_piece _ (locally_bounded_continuous _ continuity_clamped) a b).
+    exact (integrable_piece _ (locally_bounded_continuous _ (continuity_clamped hc)) a b).
   Qed.
 
-  Lemma integrable_closed_on
+  Lemma integrable_closed_on `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hc : continuous_on g a b)
     : IsIntegrable lebesgue (fun x => rind (closed_interval a b) x * g x).
   Proof.
+    pose proof (measurable_clamped hc).
     rewrite closed_clamped.
-    pose proof (locally_bounded_continuous _ continuity_clamped a b hab) as bd.
+    pose proof (locally_bounded_continuous _ (continuity_clamped hc) a b hab) as bd.
     strip_truncations. destruct bd as [B hB].
     refine (integrable_rind_mult lebesgue _ (borel_closed_interval _ _) _ clamped B
               (fun x r => hB x (fst r) (snd r))).
     rewrite (lebesgue_closed_interval _ _ hab). exact (of_real_ne_infty _).
   Qed.
 
-  Theorem lebesgue_riemann_on (pr : Riemann_integrable g a b)
+  Theorem lebesgue_riemann_on `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hc : continuous_on g a b)
+      (pr : Riemann_integrable g a b)
     : RiemannInt g a b pr = integral lebesgue (piece g a b).
   Proof.
-    rewrite piece_clamped, <- (lebesgue_riemann_continuous clamped continuity_clamped a b hab).
+    pose proof (measurable_clamped hc).
+    rewrite piece_clamped, <- (lebesgue_riemann_continuous clamped (continuity_clamped hc) a b hab).
     apply RiemannInt_ext_on. exact clamped_on.
   Qed.
 
-  Corollary lebesgue_riemann_closed_on (pr : Riemann_integrable g a b)
+  Corollary lebesgue_riemann_closed_on `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hc : continuous_on g a b)
+      (pr : Riemann_integrable g a b)
     : RiemannInt g a b pr = integral lebesgue (fun x => rind (closed_interval a b) x * g x).
   Proof.
+    pose proof (measurable_clamped hc).
     rewrite closed_clamped,
-      (lebesgue_riemann_closed clamped (locally_bounded_continuous _ continuity_clamped) a b hab),
+      (lebesgue_riemann_closed clamped (locally_bounded_continuous _ (continuity_clamped hc)) a b hab),
       <- piece_clamped.
-    exact (lebesgue_riemann_on pr).
+    exact (lebesgue_riemann_on hc pr).
   Qed.
 
 End ContinuousOn.
-
-End Classical.

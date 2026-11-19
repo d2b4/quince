@@ -38,30 +38,26 @@ From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 
 (** * 1. The tower law *)
 
 Section Tower.
 
-  Context `{HasTrChoice 0 nat} {X : Type} `{Measurable X}
-    `{!IsSigmaAlgebra X} (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu}
-    (G : (X -> HProp) -> Type) (sG : @IsSigmaAlgebra X G) (subG : forall U, G U -> is_measurable U)
-    (K : (X -> HProp) -> Type) (sK : @IsSigmaAlgebra X K) (subK : forall U, K U -> is_measurable U)
-    (KG : forall U, K U -> G U).
+  Context `{HasTrChoice 0 nat} {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
+    (mu : (X -> HProp) -> ennreal) (G : (X -> HProp) -> Type) (sG : @IsSigmaAlgebra X G)
+    (subG : forall U, G U -> is_measurable U) (K : (X -> HProp) -> Type) (sK : @IsSigmaAlgebra X K)
+    (subK : forall U, K U -> is_measurable U) (KG : forall U, K U -> G U).
 
-  Lemma l2_sub_mono (u : Lp mu 2) (h : l2_sub mu K u) : l2_sub mu G u.
+  Lemma l2_sub_mono `{lem : ExcludedMiddle} `{ua : Univalence}
+      (u : Lp mu 2) (h : l2_sub mu K u) : l2_sub mu G u.
   Proof.
     apply (snd (l2_sub_iff mu G _)). apply (fst (l2_sub_iff mu K _)) in h. strip_truncations.
     destruct h as [f [mf ef]]. exact (tr (f; ((fun V mV => KG _ (mf V mV)), ef))).
   Qed.
 
-  Theorem cond_exp_tower (u : Lp mu 2)
+  Theorem cond_exp_tower `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu} (u : Lp mu 2)
     : cond_exp mu K sK subK (cond_exp mu G sG subG u) = cond_exp mu K sK subK u.
   Proof.
     apply (cond_exp_unique mu K sK subK _ _ (cond_exp_mem mu K sK subK u)). intros w hw.
@@ -71,7 +67,8 @@ Section Tower.
     exact (Rplus_opp_r _).
   Qed.
 
-  Theorem cond_exp_tower_inner (u : Lp mu 2)
+  Theorem cond_exp_tower_inner `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu} (u : Lp mu 2)
     : cond_exp mu G sG subG (cond_exp mu K sK subK u) = cond_exp mu K sK subK u.
   Proof.
     exact (cond_exp_of_mem mu G sG subG _ (l2_sub_mono _ (cond_exp_mem mu K sK subK u))).
@@ -83,16 +80,19 @@ End Tower.
 
 Section Factor.
 
-  Context `{HasTrChoice 0 nat} {X : Type} `{Measurable X}
-    `{!IsSigmaAlgebra X} (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu}
-    (G : (X -> HProp) -> Type) (sG : @IsSigmaAlgebra X G) (sub : forall U, G U -> is_measurable U)
-    (phi : X -> R) (mphi : @IsMeasurableMap X R G _ phi) (c : R) (hphi : forall x, Rabs (phi x) ≤ c).
+  Context `{HasTrChoice 0 nat} {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
+    (mu : (X -> HProp) -> ennreal) (G : (X -> HProp) -> Type) (sG : @IsSigmaAlgebra X G)
+    (sub : forall U, G U -> is_measurable U) (phi : X -> R) (c : R).
 
   Local Notation E := (cond_exp mu G sG sub).
 
-  #[local] Instance measurable_phi : IsMeasurableMap phi := fun V mV => sub _ (mphi V mV).
+  #[local] Instance measurable_phi `{lem : ExcludedMiddle} `{ua : Univalence}
+      (mphi : @IsMeasurableMap X R G _ phi) : IsMeasurableMap phi := fun V mV => sub _ (mphi V mV).
 
-  Global Instance islp_factor (f : X -> R) `{!IsLp mu 2 f} : IsLp mu 2 (fun x => phi x * f x).
+  Global Instance islp_factor `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu} (mphi : @IsMeasurableMap X R G _ phi)
+      (hphi : forall x, Rabs (phi x) ≤ c)
+      (f : X -> R) `{!IsLp mu 2 f} : IsLp mu 2 (fun x => phi x * f x).
   Proof.
     assert (mm : IsMeasurableMap (fun x => phi x * f x * (phi x * f x))) by exact _.
     assert (ig : IsIntegrable mu (fun x => c * c * (f x * f x))) by exact _.
@@ -108,38 +108,52 @@ Section Factor.
              (Rmult_le_compat_r _ _ _ hc (hphi x))).
   Qed.
 
-  Definition lpf_factor (f : LpFun mu 2) : LpFun mu 2 := Build_LpFun mu 2 (fun x => phi x * f x) _.
+  Definition lpf_factor `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu} (mphi : @IsMeasurableMap X R G _ phi)
+      (hphi : forall x, Rabs (phi x) ≤ c)
+      (f : LpFun mu 2) : LpFun mu 2
+    := Build_LpFun mu 2 (fun x => phi x * f x) (islp_factor mphi hphi f).
 
-  Definition l2_factor : Lp mu 2 -> Lp mu 2
-    := Quotient_rec (lp_rel mu 2) (Lp mu 2) (fun f => lp_class mu 2 (lpf_factor f))
+  Definition l2_factor `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu} (mphi : @IsMeasurableMap X R G _ phi)
+      (hphi : forall x, Rabs (phi x) ≤ c) : Lp mu 2 -> Lp mu 2
+    := Quotient_rec (lp_rel mu 2) (Lp mu 2) (fun f => lp_class mu 2 (lpf_factor mphi hphi f))
          (fun f f' e => qglue (ae_mono mu _ _ (fun x q => ap (fun t => phi x * t) q) e)).
 
-  Example l2_factor_class (f : LpFun mu 2)
-    : l2_factor (lp_class mu 2 f) = lp_class mu 2 (lpf_factor f) := idpath.
+  Example l2_factor_class `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu} (mphi : @IsMeasurableMap X R G _ phi)
+      (hphi : forall x, Rabs (phi x) ≤ c) (f : LpFun mu 2)
+    : l2_factor mphi hphi (lp_class mu 2 f) = lp_class mu 2 (lpf_factor mphi hphi f) := idpath.
 
-  Lemma l2_sub_factor (u : Lp mu 2) (h : l2_sub mu G u) : l2_sub mu G (l2_factor u).
+  Lemma l2_sub_factor `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu} (mphi : @IsMeasurableMap X R G _ phi)
+      (hphi : forall x, Rabs (phi x) ≤ c)
+      (u : Lp mu 2) (h : l2_sub mu G u) : l2_sub mu G (l2_factor mphi hphi u).
   Proof.
     apply (fst (l2_sub_iff mu G _)) in h. strip_truncations. destruct h as [f [mf ef]].
     rewrite <- ef. apply (snd (l2_sub_iff mu G _)).
-    exact (tr (lpf_factor f; (measurable_real_mult (H := G) phi f, idpath))).
+    exact (tr (lpf_factor mphi hphi f; (measurable_real_mult (H := G) phi f, idpath))).
   Qed.
 
-  Lemma l2_factor_inner (u w : Lp mu 2)
-    : l2_qinner mu (l2_factor u) w = l2_qinner mu u (l2_factor w).
+  Lemma l2_factor_inner `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu} (mphi : @IsMeasurableMap X R G _ phi)
+      (hphi : forall x, Rabs (phi x) ≤ c) (u w : Lp mu 2)
+    : l2_qinner mu (l2_factor mphi hphi u) w = l2_qinner mu u (l2_factor mphi hphi w).
   Proof.
     revert u w. srapply Quotient_ind2_hprop. intros f g.
     change (integral mu (fun x => phi x * f x * g x) = integral mu (fun x => f x * (phi x * g x))).
     apply ap. apply path_forall. intros x. cring_paths.
   Qed.
 
-  Theorem cond_exp_factor (u : Lp mu 2) : E (l2_factor u) = l2_factor (E u).
+  Theorem cond_exp_factor `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu} (mphi : @IsMeasurableMap X R G _ phi)
+      (hphi : forall x, Rabs (phi x) ≤ c)
+      (u : Lp mu 2) : E (l2_factor mphi hphi u) = (l2_factor mphi hphi) (E u).
   Proof.
-    apply (cond_exp_unique mu G sG sub _ _ (l2_sub_factor _ (cond_exp_mem mu G sG sub u))).
+    apply (cond_exp_unique mu G sG sub _ _ (l2_sub_factor mphi hphi _ (cond_exp_mem mu G sG sub u))).
     intros w hw.
-    rewrite (inner_plus_l (l2_qinner mu)), (inner_neg_l (l2_qinner mu)), !l2_factor_inner.
-    rewrite <- (cond_exp_inner mu G sG sub u _ (l2_sub_factor w hw)). exact (Rplus_opp_r _).
+    rewrite (inner_plus_l (l2_qinner mu)), (inner_neg_l (l2_qinner mu)), !(l2_factor_inner mphi hphi).
+    rewrite <- (cond_exp_inner mu G sG sub u _ (l2_sub_factor mphi hphi w hw)). exact (Rplus_opp_r _).
   Qed.
 
 End Factor.
-
-End Classical.

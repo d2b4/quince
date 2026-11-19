@@ -38,31 +38,25 @@ From Quince.Probability Require Import ProbabilityMeasure RandomVariable Distrib
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 
 Section QuantileLaw.
 
-  Context (G : R -> R)
-    (hm : forall s t, s ≤ t -> G s ≤ G t)
-    (hr : forall t, Un_cv (fun n => G (t + / INR (S n))) (G t))
-    (hlo : Un_cv (fun n => G (- INR n)) 0) (hhi : Un_cv (fun n => G (INR n)) 1).
+  Context (G : R -> R) (hm : forall s t, s ≤ t -> G s ≤ G t).
 
   (** * 1. Bounds on G *)
 
-  Lemma quantile_G_nonneg (t : R) : 0 ≤ G t.
+  Lemma quantile_G_nonneg `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hlo : Un_cv (fun n => G (- INR n)) 0) (t : R) : 0 ≤ G t.
   Proof.
     pose proof (archimedes (- t)) as a. strip_truncations. destruct a as [k a].
     refine (Un_cv_le_const _ _ _ (Un_cv_shift _ _ k hlo) _).
     intros n. apply hm. rewrite INR_add. pose proof (INR_nonneg n). linarith.
   Qed.
 
-  Lemma quantile_G_le_one (t : R) : G t ≤ 1.
+  Lemma quantile_G_le_one `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hhi : Un_cv (fun n => G (INR n)) 1) (t : R) : G t ≤ 1.
   Proof.
     pose proof (archimedes t) as a. strip_truncations. destruct a as [k a].
     refine (Un_cv_ge_const _ _ _ (Un_cv_shift _ _ k hhi) _).
@@ -72,7 +66,9 @@ Section QuantileLaw.
   (** * 2. The quantile *)
 
   (** [inf {t | u ≤ G t}], as [- sup {r | u ≤ G (- r)}]. *)
-  Lemma quantile_spec (u : R) (p : open_interval 0 1 u)
+  Lemma quantile_spec `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hlo : Un_cv (fun n => G (- INR n)) 0) (hhi : Un_cv (fun n => G (INR n)) 1)
+      (u : R) (p : open_interval 0 1 u)
     : {q : R & ((forall t, u ≤ G t -> q ≤ t)
                * (forall e, 0 < e -> merely {t : R & ((u ≤ G t) * (t < q + e))%type}))%type}.
   Proof.
@@ -99,31 +95,39 @@ Section QuantileLaw.
       refine (tr (- r; (er, _))). linarith.
   Qed.
 
-  Definition quantile (u : R) : R
+  Definition quantile `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hlo : Un_cv (fun n => G (- INR n)) 0) (hhi : Un_cv (fun n => G (INR n)) 1) (u : R) : R
     := match LEM (open_interval 0 1 u) _ with
-       | inl p => (quantile_spec u p).1
+       | inl p => (quantile_spec hlo hhi u p).1
        | inr _ => 0
        end.
 
-  Lemma quantile_out (u : R) (np : ~ open_interval 0 1 u) : quantile u = 0.
+  Lemma quantile_out `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hlo : Un_cv (fun n => G (- INR n)) 0) (hhi : Un_cv (fun n => G (INR n)) 1)
+      (u : R) (np : ~ open_interval 0 1 u) : quantile hlo hhi u = 0.
   Proof.
     unfold quantile. destruct (LEM (open_interval 0 1 u) _) as [p|_]; [contradiction (np p)|].
     reflexivity.
   Qed.
 
-  Lemma quantile_le (u t : R) (p : open_interval 0 1 u) (h : u ≤ G t) : quantile u ≤ t.
+  Lemma quantile_le `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hlo : Un_cv (fun n => G (- INR n)) 0) (hhi : Un_cv (fun n => G (INR n)) 1)
+      (u t : R) (p : open_interval 0 1 u) (h : u ≤ G t) : quantile hlo hhi u ≤ t.
   Proof.
     unfold quantile. destruct (LEM (open_interval 0 1 u) _) as [p'|np]; [|contradiction (np p)].
-    exact (fst (quantile_spec u p').2 t h).
+    exact (fst (quantile_spec hlo hhi u p').2 t h).
   Qed.
 
   (** [u ≤ G s] for every [s > t], and [G] is right-continuous at [t]. *)
-  Lemma le_of_quantile_le (u t : R) (p : open_interval 0 1 u) (h : quantile u ≤ t) : u ≤ G t.
+  Lemma le_of_quantile_le `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hr : forall t, Un_cv (fun n => G (t + / INR (S n))) (G t))
+      (hlo : Un_cv (fun n => G (- INR n)) 0) (hhi : Un_cv (fun n => G (INR n)) 1)
+      (u t : R) (p : open_interval 0 1 u) (h : quantile hlo hhi u ≤ t) : u ≤ G t.
   Proof.
     unfold quantile in h.
     destruct (LEM (open_interval 0 1 u) _) as [p'|np]; [|contradiction (np p)].
-    pose proof (snd (quantile_spec u p').2) as ap. revert h ap.
-    generalize (quantile_spec u p').1. intros q h ap.
+    pose proof (snd (quantile_spec hlo hhi u p').2) as ap. revert h ap.
+    generalize (quantile_spec hlo hhi u p').1. intros q h ap.
     refine (Un_cv_ge_const _ _ _ (hr t) _). intros n.
     pose proof (Rinv_pos _ (INR_S_pos n)) as d.
     assert (e : 0 < t + / INR n.+1 - q) by linarith.
@@ -135,7 +139,10 @@ Section QuantileLaw.
 
   (** The preimage of [(-∞, t]] is [(0, G t] ∩ (0, 1)], with the
       complement of [(0, 1)] when [0 ≤ t]. *)
-  Global Instance measurable_quantile : IsMeasurableMap quantile.
+  Global Instance measurable_quantile `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hr : forall t, Un_cv (fun n => G (t + / INR (S n))) (G t))
+      (hlo : Un_cv (fun n => G (- INR n)) 0) (hhi : Un_cv (fun n => G (INR n)) 1)
+      : IsMeasurableMap (quantile hlo hhi).
   Proof.
     apply measurable_real_of_le. intros t.
     pose proof (measurable_open_interval 0 1) as mo.
@@ -145,51 +152,60 @@ Section QuantileLaw.
     - refine (measurable_iff _ _ (measurable_join _ _ mm (measurable_compl _ mo)) _).
       intros u. split.
       + intros j. strip_truncations. destruct j as [[p r]|np].
-        * exact (quantile_le u t p r).
-        * change (quantile u ≤ t). rewrite (quantile_out u np). exact z.
+        * exact (quantile_le hlo hhi u t p r).
+        * change (quantile hlo hhi u ≤ t). rewrite (quantile_out hlo hhi u np). exact z.
       + intros q. destruct (LEM (open_interval 0 1 u) _) as [p|np].
-        * exact (tr (inl (p, le_of_quantile_le u t p q))).
+        * exact (tr (inl (p, (le_of_quantile_le hr hlo hhi) u t p q))).
         * exact (tr (inr np)).
     - refine (measurable_iff _ _ mm _).
       intros u. split.
-      + intros [p r]. exact (quantile_le u t p r).
+      + intros [p r]. exact (quantile_le hlo hhi u t p r).
       + intros q. destruct (LEM (open_interval 0 1 u) _) as [p|np].
-        * exact (p, le_of_quantile_le u t p q).
-        * change (quantile u ≤ t) in q. rewrite (quantile_out u np) in q. linarith.
+        * exact (p, (le_of_quantile_le hr hlo hhi) u t p q).
+        * change (quantile hlo hhi u ≤ t) in q. rewrite (quantile_out hlo hhi u np) in q. linarith.
   Qed.
 
   (** * 4. The law of the quantile *)
 
   Context `{HasTrChoice 0 nat}.
 
-  Global Instance isprobabilitymeasure_quantile_law
-    : IsProbabilityMeasure (law unit_uniform quantile)
-    := isprobabilitymeasure_law unit_uniform quantile.
+  Global Instance isprobabilitymeasure_quantile_law `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hr : forall t, Un_cv (fun n => G (t + / INR (S n))) (G t))
+      (hlo : Un_cv (fun n => G (- INR n)) 0) (hhi : Un_cv (fun n => G (INR n)) 1)
+    : IsProbabilityMeasure (law unit_uniform (quantile hlo hhi))
+    := let i := measurable_quantile hr hlo hhi in isprobabilitymeasure_law unit_uniform (quantile hlo hhi).
 
-  Theorem quantile_law_distribution (t : R)
-    : distribution_function (law unit_uniform quantile) t = G t.
+  Theorem quantile_law_distribution `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hr : forall t, Un_cv (fun n => G (t + / INR (S n))) (G t))
+      (hlo : Un_cv (fun n => G (- INR n)) 0) (hhi : Un_cv (fun n => G (INR n)) 1) (t : R)
+    : distribution_function (law unit_uniform (quantile hlo hhi)) t = G t.
   Proof.
+    pose proof (measurable_quantile hr hlo hhi).
     rewrite distribution_function_law.
-    apply unit_uniform_squeeze; [exact (quantile_G_nonneg t) | exact (quantile_G_le_one t) | |].
-    - intros u p q. apply quantile_le; [| exact (Rlt_le_incl _ _ q)].
-      exact (p, Rlt_le_trans _ _ _ q (quantile_G_le_one t)).
-    - intros u p q s. exact (le_of_quantile_le u t (p, q) s).
+    apply unit_uniform_squeeze; [exact (quantile_G_nonneg hlo t) | exact (quantile_G_le_one hhi t) | |].
+    - intros u p q. apply (quantile_le hlo hhi); [| exact (Rlt_le_incl _ _ q)].
+      exact (p, Rlt_le_trans _ _ _ q (quantile_G_le_one hhi t)).
+    - intros u p q s. exact (le_of_quantile_le hr hlo hhi u t (p, q) s).
   Qed.
 
   (** * 5. Examples *)
 
   (** Outside [(0, 1)] the quantile is [0]. *)
-  Example quantile_zero : quantile 0 = 0.
-  Proof. apply quantile_out. intros [p _]. exact (Rlt_irrefl 0 p). Qed.
+  Example quantile_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hlo : Un_cv (fun n => G (- INR n)) 0) (hhi : Un_cv (fun n => G (INR n)) 1)
+      : quantile hlo hhi 0 = 0.
+  Proof. apply (quantile_out hlo hhi). intros [p _]. exact (Rlt_irrefl 0 p). Qed.
 
-  Example quantile_one : quantile 1 = 0.
-  Proof. apply quantile_out. intros [_ p]. exact (Rlt_irrefl 1 p). Qed.
+  Example quantile_one `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hlo : Un_cv (fun n => G (- INR n)) 0) (hhi : Un_cv (fun n => G (INR n)) 1)
+      : quantile hlo hhi 1 = 0.
+  Proof. apply (quantile_out hlo hhi). intros [_ p]. exact (Rlt_irrefl 1 p). Qed.
 
   (** The law of the quantile gives [(-∞, t]] probability [G t]. *)
-  Example quantile_law_ray (t : R)
-    : law unit_uniform quantile (fun x => Build_HProp (x ≤ t)) = G t
-    := (distribution_function_at _ t)^ @ quantile_law_distribution t.
+  Example quantile_law_ray `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hr : forall t, Un_cv (fun n => G (t + / INR (S n))) (G t))
+      (hlo : Un_cv (fun n => G (- INR n)) 0) (hhi : Un_cv (fun n => G (INR n)) 1) (t : R)
+    : law unit_uniform (quantile hlo hhi) (fun x => Build_HProp (x ≤ t)) = G t
+    := (distribution_function_at _ t)^ @ (quantile_law_distribution hr hlo hhi) t.
 
 End QuantileLaw.
-
-End Classical.

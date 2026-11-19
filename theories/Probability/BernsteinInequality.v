@@ -39,21 +39,19 @@ From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation In
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 
 (** The exponent's factor [g(λ) = (λ²/2) / (1 - |λ| K/3)]. *)
-Definition bernstein_g (K lam : R) : R := (lam * lam / 2) / (1 - Rabs lam * K / 3).
+Definition bernstein_g `{lem : ExcludedMiddle} `{ua : Univalence}
+    (K lam : R) : R := (lam * lam / 2) / (1 - Rabs lam * K / 3).
 
-Example bernstein_g_unfold (K : R) : bernstein_g K 1 = (1 * 1 / 2) / (1 - Rabs 1 * K / 3)
+Example bernstein_g_unfold `{lem : ExcludedMiddle} `{ua : Univalence}
+    (K : R) : bernstein_g K 1 = (1 * 1 / 2) / (1 - Rabs 1 * K / 3)
   := idpath.
 
-Lemma bernstein_g_nonneg (K lam : R) (hl : Rabs lam * K < 3) : 0 ≤ bernstein_g K lam.
+Lemma bernstein_g_nonneg `{lem : ExcludedMiddle} `{ua : Univalence}
+    (K lam : R) (hl : Rabs lam * K < 3) : 0 ≤ bernstein_g K lam.
 Proof.
   unfold bernstein_g.
   assert (d : 0 < 1 - Rabs lam * K / 3) by linarith.
@@ -63,12 +61,12 @@ Qed.
 
 Section Bernstein.
 
-  Context {X : Type} `{IsSigmaAlgebra X}
-    (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}.
+  Context {X : Type} `{IsSigmaAlgebra X} (P : (X -> HProp) -> R).
 
   (** * 1. The moment generating function of one bounded variable *)
 
-  Theorem bernstein_mgf (f : X -> R) `{!IsMeasurableMap f} (K : R)
+  Theorem bernstein_mgf `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (f : X -> R) `{!IsMeasurableMap f} (K : R)
     (hf : forall x, Rabs (f x) ≤ K) (h0 : expectation P f = 0)
     (lam : R) (hl : Rabs lam * K < 3)
     : IsIntegrable (pmeasure P) (fun x => exp (lam * f x))
@@ -124,15 +122,16 @@ Section Bernstein.
 
   Section Sums.
 
-    Context (f : nat -> X -> R) (hm : forall k, IsMeasurableMap (f k))
-      (hi : IndependentRVSeq P f) (K : R) (hf : forall k x, Rabs (f k x) ≤ K)
-      (h0 : forall k, expectation P (f k) = 0).
+    Context (f : nat -> X -> R) (K : R).
 
     (** The variance [σ² = Σ_{k < n} E (f k)²] of the sum. *)
-    Definition bernstein_variance (n : nat) : R
+    Definition bernstein_variance `{lem : ExcludedMiddle} `{ua : Univalence} (n : nat) : R
       := sum_range (fun k => expectation P (fun x => f k x * f k x)) n.
 
-    Theorem bernstein_mgf_sum (n : nat) (lam : R) (hl : Rabs lam * K < 3)
+    Theorem bernstein_mgf_sum `{lem : ExcludedMiddle} `{ua : Univalence}
+        `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (hm : forall k, IsMeasurableMap (f k))
+        (hi : IndependentRVSeq P f) (hf : forall k x, Rabs (f k x) ≤ K)
+        (h0 : forall k, expectation P (f k) = 0) (n : nat) (lam : R) (hl : Rabs lam * K < 3)
       : IsIntegrable (pmeasure P) (fun x => exp (lam * sum_range (fun k => f k x) n))
         * (expectation P (fun x => exp (lam * sum_range (fun k => f k x) n))
            ≤ exp (bernstein_g K lam * bernstein_variance n)).
@@ -155,7 +154,10 @@ Section Bernstein.
 
     (** * 3. Bernstein's inequality *)
 
-    Theorem bernstein_inequality (hK : 0 ≤ K) (n : nat) (v : R) (hv : 0 < v)
+    Theorem bernstein_inequality `{lem : ExcludedMiddle} `{ua : Univalence}
+        `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (hm : forall k, IsMeasurableMap (f k))
+        (hi : IndependentRVSeq P f) (hf : forall k x, Rabs (f k x) ≤ K)
+        (h0 : forall k, expectation P (f k) = 0) (hK : 0 ≤ K) (n : nat) (v : R) (hv : 0 < v)
       (hs : bernstein_variance n ≤ v) (t : R) (ht : 0 ≤ t)
       : P (ge_event (fun x => sum_range (fun k => f k x) n) t)
         ≤ exp (- (t * t / 2) / (v + K * t / 3)).
@@ -172,7 +174,7 @@ Section Bernstein.
       assert (hl : Rabs lam * K < 3).
       { assert (q : 0 < v / D) by exact (Rmult_lt_0_compat _ _ hv (Rinv_pos _ hD)). linarith. }
       pose proof (measurable_sum_range f hm n) as mS.
-      destruct (bernstein_mgf_sum n lam hl) as [i e].
+      destruct (bernstein_mgf_sum hm hi hf h0 n lam hl) as [i e].
       pose proof (Rle_trans _ _ _ (chernoff P (fun x => sum_range (fun k => f k x) n) lam t hl0) e)
         as c.
       pose proof (Rmult_le_compat_l _ _ _ (bernstein_g_nonneg K lam hl) hs) as gv.
@@ -192,7 +194,9 @@ Section Bernstein.
 
   End Sums.
 
-  Theorem bernstein_inequality_abs (f : nat -> X -> R) (hm : forall k, IsMeasurableMap (f k))
+  Theorem bernstein_inequality_abs `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+      (f : nat -> X -> R) (hm : forall k, IsMeasurableMap (f k))
     (hi : IndependentRVSeq P f) (K : R) (hK : 0 ≤ K) (hf : forall k x, Rabs (f k x) ≤ K)
     (h0 : forall k, expectation P (f k) = 0) (n : nat) (v : R) (hv : 0 < v)
     (hs : bernstein_variance f n ≤ v) (t : R) (ht : 0 ≤ t)
@@ -210,8 +214,8 @@ Section Bernstein.
       { unfold bernstein_variance. apply ap011; [| reflexivity]. apply path_forall. intros k.
         apply ap. apply path_forall. intros x. cring_paths. }
       rewrite ev. exact hs. }
-    pose proof (bernstein_inequality (fun k x => - f k x) hm' hi' K hf' h0' hK n v hv hs' t ht) as t2.
-    pose proof (bernstein_inequality f hm hi K hf h0 hK n v hv hs t ht) as t1.
+    pose proof (bernstein_inequality (fun k x => - f k x) K hm' hi' hf' h0' hK n v hv hs' t ht) as t2.
+    pose proof (bernstein_inequality f K hm hi hf h0 hK n v hv hs t ht) as t1.
     cbn beta in t2.
     assert (ef : (fun x => sum_range (fun k => - f k x) n) = (fun x => - sum_range (fun k => f k x) n))
       by (apply path_forall; intros x; exact (sum_range_neg _ _)).
@@ -235,5 +239,3 @@ Section Bernstein.
   Qed.
 
 End Bernstein.
-
-End Classical.

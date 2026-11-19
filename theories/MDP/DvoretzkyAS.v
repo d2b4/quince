@@ -185,7 +185,7 @@ Section AlmostSure.
     : ae (pmeasure P) (fun x => merely {N : nat & forall n, (N <= n)%nat -> Rabs (Ys n x) ≤ thr n}
                                 * {s : R & infinite_sum (fun n => signed_noise n x) s})%type.
   Proof.
-    destruct (square_martingale_series P F signed_noise measurable_signed_noise signed_noise_orth l
+    destruct (square_martingale_series P F signed_noise l measurable_signed_noise signed_noise_orth
                 signed_noise_sum) as [S a].
     exact (ae_mono (pmeasure P) _ _ (fun x w => (fst w, (S x; snd w)))
              (ae_and (pmeasure P) _ _ (noise_small P Ys l hs) a)).

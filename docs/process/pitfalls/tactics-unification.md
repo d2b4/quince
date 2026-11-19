@@ -243,3 +243,10 @@ is written and when to add one.
   `R_ordered_field`), give the instance by name:
   `apply (fsum_nonneg (H5 := R_ordered_ring))`
   (Probability/PairAverage, 2026-11-18).
+- "The term "j" has type "nat" while it is expected to have type
+  "IsIntegrable ..."" at `(index_cv hm) hlaw j x`: a maximal implicit
+  binder after `hlaw` is inserted only when the whole application is
+  written at once; the parenthesised head `(index_cv hm)` stops it, so
+  the next explicit argument lands on the instance. Write
+  `index_cv hm hlaw j x` (Probability/EtemadiNonneg, 2026-11-19,
+  step (50)).

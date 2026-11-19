@@ -109,7 +109,7 @@ Section Converge.
   Qed.
 
   #[local] Instance islp_ww (t : nat) (i : Fin n) : IsLp (pmeasure P) 2 (ts_ww w G t i)
-    := islp_factor (pmeasure P) (F t) (filtration_sub t) (fun z => / G t z) (inv_G_measurable t) 1
+    := islp_factor (pmeasure P) (F t) (filtration_sub t) (fun z => / G t z) 1 (inv_G_measurable t)
          (inv_G_bound t) (w t i).
 
   Local Lemma mww (i : Fin n) (t : nat) : @IsMeasurableMap X R (F (S t)) _ (ts_ww w G t i).

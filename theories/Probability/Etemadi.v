@@ -72,7 +72,7 @@ Section Etemadi.
     pose proof (mg 0%nat).
     pose proof (integrable_dominated (pmeasure P) (g 0%nat) (f 0%nat) (fun x => pa (f 0%nat x)))
       as gi.
-    refine (etemadi_nonneg P g mg (fun k x => p0 (f k x)) _ _).
+    refine (etemadi_nonneg P g (fun k x => p0 (f k x)) mg _ _).
     - intros i j ij. exact (independent_compose P (f i) (f j) (hind i j ij) p p).
     - intro k. exact (ap (fun Q => fun V => Q (fun y => V (p y))) (hlaw k)).
   Qed.
