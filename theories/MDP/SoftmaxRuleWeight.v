@@ -34,6 +34,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core
   ExcludedMiddle.
 From Quince.Hierarchy Require Import List Operations Notations Monoid Ring
@@ -47,6 +48,11 @@ From Quince.MDP Require Import Pmf Mdp BellmanOptimal SoftmaxPolicy
   SoftmaxStep SoftmaxRate SoftmaxGap SoftmaxLimits SoftmaxVanish SoftmaxScores
   SoftmaxOptimal BanditLists.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** A positive function on a finite type has a positive lower bound at
     most 1: [1/(1 + Σ_x 1/c_x)]. *)
@@ -68,7 +74,7 @@ Qed.
 
 Section RuleWeight.
 
-  Context `{Funext} `{ExcludedMiddle} {X : Type} `{Finite X} {A : X -> Type}
+  Context `{Funext} {X : Type} `{Finite X} {A : X -> Type}
     (t : forall s, A s -> Pmf X) (reward : forall s, A s -> X -> R)
     (hr0 : forall s a y, 0 ≤ reward s a y) (hr1 : forall s a y, reward s a y ≤ 1)
     (acts : forall s, list (A s)) (ne : forall s, acts s <> nil)
@@ -180,3 +186,5 @@ End RuleWeight.
 Example finite_pos_lower_unit
   : 0 < (finite_pos_lower (X := Unit) (fun _ => 1) (fun _ => Rlt_0_1)).1.
 Proof. exact (fst (fst (finite_pos_lower (X := Unit) (fun _ => 1) (fun _ => Rlt_0_1)).2)). Qed.
+
+End Classical.

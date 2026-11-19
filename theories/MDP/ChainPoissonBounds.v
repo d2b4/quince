@@ -25,6 +25,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Truncations.Core Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Notations OrderedRing OrderedField
   RangeSum CRingTactic CFieldTactic.
@@ -35,6 +36,11 @@ From Quince.Analysis Require Import Sequences LimitAlgebra PowLimit CauchyComple
 From Quince.MDP Require Import Pmf PmfExpectation StationaryNorm ChainMixing.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Partial sums and their bound *)
 
@@ -179,3 +185,5 @@ Example poisson_partial_zero {X : Type} (t : X -> Pmf X) (g : X -> R) (s : X)
 Example poisson_partial_one {X : Type} (t : X -> Pmf X) (g : X -> R) (s : X)
   : poisson_partial t g 1 s = 0 + g s
   := idpath.
+
+End Classical.

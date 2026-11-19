@@ -38,6 +38,7 @@
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import List Operations Notations Monoid
   RangeSum CRingTactic.
@@ -47,6 +48,11 @@ From Quince.Analysis Require Import Sequences.
 From Quince.MDP Require Import Pmf PmfExpectation Mdp.
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 Section FiniteHorizon.
 
@@ -165,3 +171,5 @@ Proof.
   rewrite ltv_fin_ret, ltv_fin_ret. unfold step_reward. rewrite !pmf_expect_ret.
   cbn [ltv_fin]. cring_paths.
 Qed.
+
+End Classical.

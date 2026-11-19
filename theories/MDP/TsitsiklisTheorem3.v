@@ -33,6 +33,7 @@
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle
   Colimits.Quotient Spaces.Nat.Core.
 From Quince.Hierarchy Require Import FinSets Notations RangeSum Projective CRingTactic.
@@ -47,6 +48,11 @@ From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation Fi
 From Quince.MDP Require Import DvoretzkyL2 TsitsiklisTruncation TsitsiklisNorm TsitsiklisContract.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 #[local] Existing Instance measurable_R.
 
@@ -68,7 +74,7 @@ Proof. change ((1 - 1) * 0 + 1 * w 0%nat (inr tt) z = w 0%nat (inr tt) z). cring
 (** * 2. Theorem 3 *)
 
 Section Theorem3.
-  Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} {X : Type} `{IsSigmaAlgebra X}
+  Context `{HasTrChoice 0 nat} {X : Type} `{IsSigmaAlgebra X}
     (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}
     (F : nat -> (X -> HProp) -> Type) `{!IsFiltration F}.
   Context {n : nat} (x alpha beta w Fd Bd : nat -> Fin n -> X -> R) (rho C : R)
@@ -137,7 +143,7 @@ End Theorem3.
 (** * 3. The form with a fixed point *)
 
 Section Instances.
-  Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} {X : Type} `{IsSigmaAlgebra X}
+  Context `{HasTrChoice 0 nat} {X : Type} `{IsSigmaAlgebra X}
     (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}
     (F : nat -> (X -> HProp) -> Type) `{!IsFiltration F}.
   Context {n : nat} (x alpha w Fd : nat -> Fin n -> X -> R) (rho C : R) (hr0 : 0 < rho) (hr1 : rho < 1)
@@ -182,3 +188,5 @@ Section Instances.
     assert (e : x t i z - xs i - 0 = x t i z - xs i) by cring_paths. rewrite e in d. exact d.
   Qed.
 End Instances.
+
+End Classical.

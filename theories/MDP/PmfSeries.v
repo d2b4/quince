@@ -26,6 +26,7 @@
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Spaces.Nat.Core.
 From Quince.Hierarchy Require Import List Notations RangeSum.
 From Quince.Combinatorics Require Import ListSum.
@@ -34,6 +35,11 @@ From Quince.Analysis Require Import Sequences LimitAlgebra Series AbsoluteSeries
 From Quince.MDP Require Import Pmf PmfExpectation.
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Finite sums *)
 
@@ -97,3 +103,5 @@ Section Limits.
   Proof. exact (sum_cv_compare _ _ (fun n => pmf_expect_abs p (f n)) l h). Qed.
 
 End Limits.
+
+End Classical.

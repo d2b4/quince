@@ -40,6 +40,7 @@
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle
   Colimits.Quotient.
 From Quince.Hierarchy Require Import Notations RangeSum OrderedSquares
@@ -53,12 +54,17 @@ From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal
   MeasurableReal Integrable IntegralLinear LpIntegrable LpSpace L2Inner L2Hilbert L2Sub CondExpL2.
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 #[local] Existing Instance measurable_R.
 
 (** * 1. One step *)
 
 Section Step.
-  Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} {X : Type} `{Measurable X}
+  Context `{HasTrChoice 0 nat} {X : Type} `{Measurable X}
     `{!IsSigmaAlgebra X} (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu}
     (G : (X -> HProp) -> Type) (sG : @IsSigmaAlgebra X G) (sub : forall U, G U -> is_measurable U).
 
@@ -103,7 +109,7 @@ End Step.
 (** * 2. Mean-square convergence *)
 
 Section MeanSquare.
-  Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} {X : Type} `{Measurable X}
+  Context `{HasTrChoice 0 nat} {X : Type} `{Measurable X}
     `{!IsSigmaAlgebra X} (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu}
     (G : nat -> (X -> HProp) -> Type) (sG : forall n, @IsSigmaAlgebra X (G n))
     (sub : forall n U, G n U -> is_measurable U).
@@ -147,7 +153,7 @@ End MeanSquare.
 (** * 3. Examples *)
 
 Section Examples.
-  Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} {X : Type} `{Measurable X}
+  Context `{HasTrChoice 0 nat} {X : Type} `{Measurable X}
     `{!IsSigmaAlgebra X} (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu}.
 
   Example l2_class_zero : l2_class mu (fun _ => 0) = zero_l2 mu := idpath.
@@ -161,3 +167,5 @@ Section Examples.
     rewrite e, (integral_scal mu 0 (fun _ => 1)). cring_paths.
   Qed.
 End Examples.
+
+End Classical.

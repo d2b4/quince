@@ -25,6 +25,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice
  Subsets RangeSum.
@@ -42,12 +43,17 @@ From Quince.Optimization Require Import ConvexVec Smooth GradientDescentLinear S
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 #[local] Existing Instance measurable_R.
 (** * 1. Almost-sure convergence *)
 
 Section AlmostSure.
 
-  Context `{Univalence} `{ExcludedMiddle} {Om : Type} `{IsSigmaAlgebra Om}
+  Context {Om : Type} `{IsSigmaAlgebra Om}
     (P : (Om -> HProp) -> R) `{!IsProbabilityMeasure P}
     {n : nat} (g : fvec (R := R) n -> fvec (R := R) n) (xs : fvec (R := R) n)
     (X G : nat -> Om -> fvec (R := R) n)
@@ -126,3 +132,5 @@ Section AlmostSure.
   Qed.
 
 End AlmostSure.
+
+End Classical.

@@ -25,6 +25,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types ExcludedMiddle.
 From Quince.Hierarchy Require Import List Notations CRingTactic.
 From Quince.Combinatorics Require Import ListSum ListSumMap.
@@ -34,6 +35,11 @@ From Quince.Analysis Require Import Derivatives IncrementBound.
 From Quince.MDP Require Import BanditSoftmax BanditSmooth.
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Means and covariances bounded *)
 
@@ -81,7 +87,7 @@ Section Lipschitz.
 
   (** * 2. The mean Lipschitz in the scores *)
 
-  Context `{Funext} `{ExcludedMiddle}.
+  Context `{Funext}.
 
   Theorem bandit_mean_lipschitz (θ u f : B -> R) (m c M : R)
     (hu : forall b, InList b l -> Rabs (u b) ≤ m) (hf : forall b, InList b l -> Rabs (f b - c) ≤ M)
@@ -158,3 +164,5 @@ Section Examples.
   Proof. rewrite !bandit_mean_one. cring_paths. Qed.
 
 End Examples.
+
+End Classical.

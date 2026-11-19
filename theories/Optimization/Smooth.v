@@ -28,6 +28,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import FinSets Operations Notations Orders CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities.
@@ -39,6 +40,11 @@ From Quince.Analysis Require Import Derivatives FrechetDerivative DirectionalDer
 From Quince.Optimization Require Import ConvexVec.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Lipschitz gradients and smooth functions *)
 
@@ -166,3 +172,5 @@ Proof.
   intros x y. exact (Rle_rewrite_r (ltac:(cring_paths) : dot (x - y) (x - y) = 1 * 1 * _)
                        (Rle_refl _)).
 Qed.
+
+End Classical.

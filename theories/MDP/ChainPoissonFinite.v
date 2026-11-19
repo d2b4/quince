@@ -19,6 +19,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Notations OrderedRing CRingTactic.
 From Quince.Reals Require Import Axioms Derived Abs AbsTriangle.
@@ -28,6 +29,11 @@ From Quince.Probability Require Import FiniteSpace.
 From Quince.MDP Require Import Pmf PmfExpectation StationaryNorm ChainMixing ChainPoisson.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. The centred Poisson solution *)
 
@@ -121,3 +127,5 @@ Proof.
   intro y. change (0 - pmf_expect (t y) (fun _ => 0) = c - pmf_expect d (fun _ => c)).
   rewrite pmf_expect_zero, pmf_expect_const. cring_paths.
 Qed.
+
+End Classical.

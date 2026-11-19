@@ -27,6 +27,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import List Notations CRingTactic.
 From Quince.Combinatorics Require Import ListSum ListSumMap.
@@ -35,6 +36,11 @@ From Quince.Analysis Require Import Derivatives LimitFiniteSum.
 From Quince.MDP Require Import SoftmaxPolicy.
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Means against the softmax weights *)
 
@@ -226,3 +232,5 @@ Section Examples.
   Proof. unfold bandit_curvature. rewrite !bandit_mean_one. cring_paths. Qed.
 
 End Examples.
+
+End Classical.

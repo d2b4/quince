@@ -30,6 +30,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core.
 From Quince.Hierarchy Require Import Notations CRingTactic.
 From Quince.Combinatorics Require Import FiniteTypes FiniteSum FiniteSumRing.
@@ -39,6 +40,11 @@ From Quince.Analysis Require Import Exp.
 From Quince.Probability Require Import FiniteSpace PairHistory PairAverage.
 From Quince.MDP Require Import Pmf QValues HardChain HardChainParams HardChainRate.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Lemma 17 for counts fixed in advance *)
 
@@ -118,3 +124,5 @@ Example hard_model_value (γ ε : R) {S Ac : Type} (hq0 : 0 ≤ hard_p γ) (hq1 
   : hard_model γ ε hq0 hq1 hr0 hr1 m
     = hc_trans (model_law (hard_p γ) (hard_p γ + hard_alpha γ ε) m)
         (model_law_nonneg _ _ hq0 hr0 m) (model_law_le _ _ hq1 hr1 m) := idpath.
+
+End Classical.

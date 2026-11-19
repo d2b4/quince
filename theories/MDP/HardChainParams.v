@@ -22,11 +22,17 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics.
 From Quince.Hierarchy Require Import Notations CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Archimedean.
 From Quince.Numbers Require Import Linarith.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 
 (** The side conditions of [cfield_paths] here: each denominator is a
@@ -191,3 +197,5 @@ Example hard_p_value (γ : R) : hard_p γ = (4 * γ - 1) / (3 * γ) := idpath.
 
 Example hard_alpha_value (γ ε : R)
   : hard_alpha γ ε = 2 * ((1 - γ * hard_p γ) * (1 - γ * hard_p γ)) * ε / (γ * γ) := idpath.
+
+End Classical.

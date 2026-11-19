@@ -26,6 +26,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Notations OrderedRing RangeSum CRingTactic.
 From Quince.Reals Require Import Axioms Derived Inequalities Abs
@@ -37,6 +38,11 @@ From Quince.MDP Require Import Pmf PmfExpectation PmfSeries StationaryNorm Chain
   ChainPoissonBounds.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. The solution and the Poisson equation *)
 
@@ -205,3 +211,5 @@ Proof.
                       (leq_refl 1) ν (stationary_jump ν) g a b ha hb hg0 g a b ha hb _ hg0 s).
   intro x. change (g x - pmf_expect ν g = g x). rewrite hg0. cring_paths.
 Qed.
+
+End Classical.

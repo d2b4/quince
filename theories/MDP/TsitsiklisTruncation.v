@@ -39,6 +39,7 @@
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Colimits.Quotient
   Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Notations Orders Subsets RangeSum
@@ -55,13 +56,18 @@ From Quince.MDP Require Import DvoretzkyL2 DvoretzkyAS TsitsiklisLemma1.
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance measurable_ennreal.
 
 (** * 1. The truncated noise *)
 
 Section Truncation.
-  Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} {X : Type} `{IsSigmaAlgebra X}
+  Context `{HasTrChoice 0 nat} {X : Type} `{IsSigmaAlgebra X}
     (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}
     (F : nat -> (X -> HProp) -> Type) `{!IsFiltration F}.
   Context (W w alpha beta B : nat -> X -> R) `{hw : forall n, IsLp (pmeasure P) 2 (w n)}
@@ -209,7 +215,7 @@ End Truncation.
 
 (** With the conditional second moments below one random variable [b], [Bₙ] the conditional
     second moments themselves. *)
-Theorem tsitsiklis_lemma1_alt `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} {X : Type}
+Theorem tsitsiklis_lemma1_alt `{HasTrChoice 0 nat} {X : Type}
   `{IsSigmaAlgebra X} (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}
   (F : nat -> (X -> HProp) -> Type) `{!IsFiltration F}
   (W w alpha beta : nat -> X -> R) `{hw : forall n, IsLp (pmeasure P) 2 (w n)}
@@ -243,3 +249,5 @@ Proof.
     refine (Rle_trans _ _ _ (to_real_mono _ _ (h n) (of_real_ne_infty _)) _).
     rewrite (of_real_max (b x)), (to_real_of_real _ (Rmax_r _ _)). exact (Rle_refl _).
 Qed.
+
+End Classical.

@@ -29,6 +29,7 @@
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import FinSets Notations RangeSum CRingTactic.
 From Quince.Reals Require Import Axioms Inequalities Abs.
@@ -39,6 +40,11 @@ From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation.
 From Quince.MDP Require Import TsitsiklisNorm JaakkolaClip JaakkolaLemma2 JaakkolaLemma3.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 #[local] Existing Instance measurable_R.
 
@@ -72,7 +78,7 @@ Example clipped_run_zero (g : R) (alpha beta : nat -> Fin 1 -> Unit -> R) (i : F
 Proof. simpl. unfold clip. cring_paths. Qed.
 
 Section Measurable.
-  Context `{Univalence} `{ExcludedMiddle} {X : Type} `{IsSigmaAlgebra X} (n : nat) (g : R)
+  Context {X : Type} `{IsSigmaAlgebra X} (n : nat) (g : R)
     (alpha beta : nat -> Fin n -> X -> R) (ma : forall t i, IsMeasurableMap (alpha t i))
     (mb : forall t i, IsMeasurableMap (beta t i)).
 
@@ -91,7 +97,7 @@ End Measurable.
 (** * 2. Lemma 3 without clipping *)
 
 Section Lemma3Full.
-  Context `{Univalence} `{ExcludedMiddle} {X : Type} `{IsSigmaAlgebra X}
+  Context {X : Type} `{IsSigmaAlgebra X}
     (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}.
   Context (n : nat) (g : R) (hg : 0 < g) (hg1 : g < 1) (alpha beta x : nat -> Fin n -> X -> R)
     (ma : forall t i, IsMeasurableMap (alpha t i)) (mb : forall t i, IsMeasurableMap (beta t i))
@@ -113,3 +119,5 @@ Section Lemma3Full.
              (fun z => clip_le n 1 Rlt_0_1 _) (fun t i z => idpath)).
   Qed.
 End Lemma3Full.
+
+End Classical.

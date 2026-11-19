@@ -19,6 +19,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Universes.TruncType Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations HPropLattice Subsets CRingTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Sum.
@@ -26,6 +27,11 @@ From Quince.Algebra Require Import Module Convex.
 From Quince.Analysis Require Import ConvexSet ConvexFunction.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Jensen's inequality *)
 
@@ -72,3 +78,5 @@ Corollary jensen_abs (n : nat) (w x : nat -> R) (hw : forall i, 0 ≤ w i)
   (s1 : sum_f_R0 w n = 1)
   : Rabs (sum_f_R0 (fun i => w i * x i) n) ≤ sum_f_R0 (fun i => w i * Rabs (x i)) n.
 Proof. exact (jensen ⊤ (convex_top R) _ convex_abs n w x hw s1 (fun _ _ => tt)). Qed.
+
+End Classical.

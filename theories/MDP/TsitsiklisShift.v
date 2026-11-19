@@ -30,6 +30,7 @@
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Colimits.Quotient
   Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations RangeSum Projective.
@@ -44,12 +45,17 @@ From Quince.MDP Require Import DvoretzkyL2 TsitsiklisLemma1 TsitsiklisTruncation
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 #[local] Existing Instance measurable_R.
 
 (** * 1. Shifted filtrations and sums *)
 
 Section ShiftFiltration.
-  Context `{Univalence} `{ExcludedMiddle} {X : Type} `{IsSigmaAlgebra X}
+  Context {X : Type} `{IsSigmaAlgebra X}
     (F : nat -> (X -> HProp) -> Type) `{!IsFiltration F}.
 
   (** [S n + N] computes to [S (n + N)], so the shift keeps the successor step. *)
@@ -79,7 +85,7 @@ Qed.
 (** * 2. Tsitsiklis's lemma 1 started late *)
 
 Section Shift.
-  Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} {X : Type} `{IsSigmaAlgebra X}
+  Context `{HasTrChoice 0 nat} {X : Type} `{IsSigmaAlgebra X}
     (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}
     (F : nat -> (X -> HProp) -> Type) `{!IsFiltration F}.
   Context (W w alpha beta B : nat -> X -> R) `{hw : forall n, IsLp (pmeasure P) 2 (w n)}
@@ -125,3 +131,5 @@ Section Shift.
                (v (N + M)%nat)).
   Qed.
 End Shift.
+
+End Classical.

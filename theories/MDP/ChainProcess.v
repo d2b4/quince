@@ -31,6 +31,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Notations Orders Subsets CRingTactic.
 From Quince.Reals Require Import Axioms.
@@ -42,6 +43,11 @@ From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation Fi
 From Quince.MDP Require Import Pmf PmfExpectation PmfSelect FiniteSelect StationaryNorm ChainMixing.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 #[local] Existing Instance measurable_R.
 
@@ -57,7 +63,7 @@ Definition chain_prob {X : Type} `{DecidablePaths X} (t : X -> Pmf X) (x y : X) 
 
 Section Process.
 
-  Context `{Univalence} `{ExcludedMiddle} {X : Type} `{Finite X} (t : X -> Pmf X).
+  Context {X : Type} `{Finite X} (t : X -> Pmf X).
   Context {Ω : Type} `{IsSigmaAlgebra Ω} (P : (Ω -> HProp) -> R) `{!IsProbabilityMeasure P}
     (F : nat -> (Ω -> HProp) -> Type) `{!IsFiltration F} (s : nat -> Ω -> X)
     (hs : forall k x, F k (chain_event s k x)).
@@ -190,3 +196,5 @@ Example chain_event_at {Ω X : Type} `{IsHSet X} (s : nat -> Ω -> X) (k : nat) 
     when [x = y]. *)
 Example chain_prob_ret (x y : nat) : chain_prob pmf_ret x y = point_ind x y * 1 + 0
   := idpath.
+
+End Classical.

@@ -26,6 +26,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Spaces.Nat.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import List Notations CRingTactic CFieldTactic.
 From Quince.Combinatorics Require Import ListSumMap.
@@ -36,11 +37,16 @@ From Quince.MDP Require Import SoftmaxPolicy BanditSoftmax BanditAscent.
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 (** * 1. The update keeps an optimal arm first *)
 
 Section Ranked.
 
-  Context `{Funext} `{ExcludedMiddle} {B : Type} (l : list B) (ne : l <> nil) (r : B -> R)
+  Context `{Funext} {B : Type} (l : list B) (ne : l <> nil) (r : B -> R)
     (hr0 : forall b, InList b l -> 0 ≤ r b) (hr1 : forall b, InList b l -> r b ≤ 1)
     (η : R) (hη0 : 0 ≤ η) (hη2 : η ≤ 2)
     (astar : B) (ia : InList astar l) (hopt : forall b, InList b l -> r b ≤ r astar).
@@ -141,7 +147,7 @@ End Ranked.
 (** At Mei et al.'s step [η = 2/5], [c = 8/25] and
     [δ_T (T + 1) ≤ 5 K²]: the first bound of their theorem 3, whose [t]
     is [T + 1]. *)
-Corollary bandit_rate_mei `{Funext} `{ExcludedMiddle} {B : Type} (l : list B) (ne : l <> nil)
+Corollary bandit_rate_mei `{Funext} {B : Type} (l : list B) (ne : l <> nil)
   (r : B -> R) (hr0 : forall b, InList b l -> 0 ≤ r b) (hr1 : forall b, InList b l -> r b ≤ 1)
   (astar : B) (ia : InList astar l) (hopt : forall b, InList b l -> r b ≤ r astar)
   (θ1 : B -> R) (hθ1 : forall b, InList b l -> θ1 b ≤ θ1 astar) (T : nat)
@@ -182,3 +188,5 @@ Section Examples.
   Proof. change (1 + 0 = 1). cring_paths. Qed.
 
 End Examples.
+
+End Classical.

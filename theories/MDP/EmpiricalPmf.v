@@ -18,11 +18,17 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import List Notations RangeSum CRingTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Ring.
 From Quince.MDP Require Import Pmf PmfExpectation.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Weighted lists of samples *)
 
@@ -69,3 +75,5 @@ Example emp_pmf_two {A : Type} (a b : A) (f : A -> R)
   : pmf_expect (emp_pmf 1 (fun k => match k with O => a | _ => b end)) f
     = / INR 2 * (0 + f a + f b).
 Proof. exact (emp_pmf_expect 1 _ f). Qed.
+
+End Classical.

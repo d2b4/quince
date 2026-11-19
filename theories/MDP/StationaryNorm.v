@@ -27,6 +27,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics.
 From Quince.Hierarchy Require Import Notations CRingTactic.
 From Quince.Reals Require Import Axioms Inequalities.
@@ -34,6 +35,11 @@ From Quince.Numbers Require Import Linarith.
 From Quince.MDP Require Import Pmf PmfExpectation PmfVariance.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Stationary distributions, the chain's action, the weighted norm *)
 
@@ -104,3 +110,5 @@ Example wnorm2_ret (a : nat) (v : nat -> R) : wnorm2 (pmf_ret a) v = v a * v a *
 
 Example chain_expect_ret (v : nat -> R) (s : nat) : chain_expect pmf_ret v s = v s * 1 + 0
   := idpath.
+
+End Classical.

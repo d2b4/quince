@@ -26,6 +26,7 @@
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import Notations OrderedSquares CRingTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities MinMax.
@@ -33,6 +34,11 @@ From Quince.Numbers Require Import Linarith.
 From Quince.MDP Require Import TsitsiklisScale.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. The constants *)
 
@@ -152,3 +158,5 @@ Proof.
   assert (e : (A + B * (M * M)) * (u * u) = A * (u * u) + B * (M * u * (M * u))) by cring_paths.
   assert (e1 : A * (1 * 1) = A) by cring_paths. rewrite e1 in h1. rewrite e. linarith.
 Qed.
+
+End Classical.

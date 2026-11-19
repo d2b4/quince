@@ -32,6 +32,7 @@
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
 From Quince.Hierarchy Require Import FinSets Notations RangeSum CRingTactic.
 From Quince.Reals Require Import Axioms Derived Inequalities Abs
@@ -42,6 +43,11 @@ From Quince.Analysis Require Import Sequences LimitAlgebra ProductDivergent
 From Quince.MDP Require Import TsitsiklisNorm TsitsiklisTheorem3Any JaakkolaClip.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Clipping shrinks each coordinate *)
 
@@ -118,3 +124,5 @@ End Compare.
 (** With every step size 1 the bounding recursion jumps to [γ c] at once. *)
 Example avg_bound_one (g c : R) (k : nat) (i : Fin 1) : avg_bound 1 g (fun _ _ => 1) k c 1 i = g * c.
 Proof. simpl. cring_paths. Qed.
+
+End Classical.

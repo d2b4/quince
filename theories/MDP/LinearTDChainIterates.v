@@ -25,6 +25,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import FinSets Notations Subsets.
 From Quince.Combinatorics Require Import FiniteTypes.
@@ -41,13 +42,18 @@ From Quince.MDP Require Import Pmf StationaryNorm ChainMixing LinearTDSample
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 #[local] Existing Instance measurable_R.
 
 (** * 1. Measurability of the perturbation *)
 
 Section Measurability.
 
-  Context `{Univalence} `{ExcludedMiddle} {Ω : Type} `{Measurable Ω} `{!IsSigmaAlgebra Ω}
+  Context {Ω : Type} `{Measurable Ω} `{!IsSigmaAlgebra Ω}
     {X : Type} `{Finite X} (t : X -> Pmf X) {m : nat} {δ : R} {ν : Pmf X}
     (hd : doeblin t m δ ν) (hm : (1 <= m)%nat) (hδ : 0 < δ) (hδ1 : δ ≤ 1) (d : Pmf X)
     (hst : is_stationary d t) (r : X -> R) (γ : R) {n : nat} (φ : X -> Fin n -> R)
@@ -69,7 +75,7 @@ Definition chain_pair {Ω X : Type} (s : nat -> Ω -> X) (k : nat) (z : Ω) : X 
 
 Section ChainIterates.
 
-  Context `{Univalence} `{ExcludedMiddle} {X : Type} `{Finite X} (t : X -> Pmf X) {m : nat} {δ : R}
+  Context {X : Type} `{Finite X} (t : X -> Pmf X) {m : nat} {δ : R}
     {ν : Pmf X} (hd : doeblin t m δ ν) (hm : (1 <= m)%nat) (hδ : 0 < δ) (hδ1 : δ ≤ 1) (d : Pmf X)
     (hst : is_stationary d t) (r : X -> R) (γ : R) {n : nat} (φ : X -> Fin n -> R)
     (θs : Fin n -> R).
@@ -143,3 +149,4 @@ End ChainIterates.
 Example chain_pair_at {Ω X : Type} (s : nat -> Ω -> X) (z : Ω) : chain_pair s 2%nat z = (s 2%nat z, s 3%nat z)
   := idpath.
 
+End Classical.

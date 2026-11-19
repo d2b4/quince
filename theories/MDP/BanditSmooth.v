@@ -28,6 +28,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types ExcludedMiddle.
 From Quince.Hierarchy Require Import List Notations Subsets CRingTactic CFieldTactic.
 From Quince.Combinatorics Require Import ListSum ListSumMap.
@@ -39,6 +40,11 @@ From Quince.Optimization Require Import SecondDerivative.
 From Quince.MDP Require Import BanditSoftmax.
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Means bounded by sums *)
 
@@ -94,7 +100,7 @@ Section Bounds.
 
   (** * 3. The ascent inequality *)
 
-  Context `{Funext} `{ExcludedMiddle}.
+  Context `{Funext}.
 
   Theorem bandit_ascent (θ u : B -> R)
     : bandit_value l r θ + list_sum (list_map (fun b => bandit_grad l r θ b * u b) l)
@@ -144,7 +150,7 @@ End Bounds.
 
 Section Examples.
 
-  Context `{Funext} `{ExcludedMiddle} {B : Type} (b : B) (r θ u : B -> R).
+  Context `{Funext} {B : Type} (b : B) (r θ u : B -> R).
 
   (** On a one-arm support the ascent inequality reads
       [r b + 0 - u(b)² / 2 ≤ r b]. *)
@@ -157,3 +163,5 @@ Section Examples.
   Qed.
 
 End Examples.
+
+End Classical.

@@ -24,12 +24,18 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics.
 From Quince.Hierarchy Require Import Operations Notations RangeSum CRingTactic.
 From Quince.Reals Require Import Axioms Pow.
 From Quince.MDP Require Import Pmf PmfFunctor PmfExpectation PmfSeries PmfVariance Mdp.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. The law of the n-step return *)
 
@@ -135,3 +141,5 @@ Example step_var_of_ret_compute (reward : nat -> Unit -> nat -> R) (γ : R) (W :
     = (reward s tt s + γ * W s - ((reward s tt s + γ * W s) * 1 + 0))
       * (reward s tt s + γ * W s - ((reward s tt s + γ * W s) * 1 + 0)) * 1 + 0
   := idpath.
+
+End Classical.

@@ -30,6 +30,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types ExcludedMiddle.
 From Quince.Hierarchy Require Import FinSets Operations Notations Orders
   OrderedSquares CRingTactic.
@@ -46,13 +47,18 @@ From Quince.Optimization Require Import StochasticGradient.
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 #[local] Existing Instance measurable_R.
 
 (** * 1. Conditional unbiasedness *)
 
 Section Conditional.
 
-  Context `{Univalence} `{ExcludedMiddle} {Om : Type} `{IsSigmaAlgebra Om}
+  Context {Om : Type} `{IsSigmaAlgebra Om}
     (P : (Om -> HProp) -> R) `{!IsProbabilityMeasure P}
     {n : nat} (g : fvec (R := R) n -> fvec (R := R) n) (xs : fvec (R := R) n)
     (X G : nat -> Om -> fvec (R := R) n)
@@ -181,3 +187,5 @@ Section Conditional.
   Qed.
 
 End Conditional.
+
+End Classical.

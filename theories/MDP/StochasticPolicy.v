@@ -32,6 +32,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import List Operations Notations CRingTactic.
 From Quince.Combinatorics Require Import FiniteTypes ListSum ListSumMap.
@@ -39,6 +40,11 @@ From Quince.Reals Require Import Axioms Derived Inequalities.
 From Quince.MDP Require Import Pmf PmfExpectation Mdp BellmanPolicy BellmanOptimal.
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Mass functions from weights on a list *)
 
@@ -152,3 +158,5 @@ Example list_pmf_one {B : Type} (b : B) (f : B -> R)
                   (Rplus_0_r 1)) f
     = 1 * f b + 0.
 Proof. exact (list_pmf_expect _ _ _ _ f). Qed.
+
+End Classical.

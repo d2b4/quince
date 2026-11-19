@@ -23,6 +23,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core
   ExcludedMiddle.
 From Quince.Hierarchy Require Import List Notations RangeSum CRingTactic CFieldTactic.
@@ -37,11 +38,16 @@ Local Open Scope list_scope.
 
 #[local] Set Default Proof Using "All".
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 (** * 1. The arms below [ρ] fade *)
 
 Section Trail.
 
-  Context `{Funext} `{ExcludedMiddle} {B : Type} (l : list B) (ne : l <> nil) (r : B -> R)
+  Context `{Funext} {B : Type} (l : list B) (ne : l <> nil) (r : B -> R)
     (hr0 : forall b, InList b l -> 0 ≤ r b) (hr1 : forall b, InList b l -> r b ≤ 1)
     (η : R) (hη0 : 0 < η) (hη2 : η < 2)
     (astar : B) (ia : InList astar l) (hopt : forall b, InList b l -> r b ≤ r astar)
@@ -145,7 +151,7 @@ Section Trail.
       set (A1 := η * (p t a * (r a - V t))) in *.
       set (A2 := η * (p t astar * (r astar - V t))) in *.
       set (A3 := η * (ρ - V t)) in *. set (A4 := η * pL t) in *. clearbody A1 A2 A3 A4.
-      clear - k1 k2 k3. linarith.
+      clear - lem ua k1 k2 k3. linarith.
     Qed.
 
     Local Notation M := (list_sum (list_map (fun b => Rabs (th t0 b - th t0 astar)) l)
@@ -192,3 +198,5 @@ Section Trail.
   End Stall.
 
 End Trail.
+
+End Classical.

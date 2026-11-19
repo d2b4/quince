@@ -30,6 +30,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Spaces.Nat.Core.
 From Quince.Hierarchy Require Import FinSets Notations CRingTactic.
 From Quince.Reals Require Import Axioms.
@@ -40,6 +41,11 @@ From Quince.MDP Require Import Pmf PmfExpectation StationaryNorm ChainMixing
   LinearTDMean FiniteSelect LinearTDSample LinearTDPoisson.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 Lemma chain_expect_dot {X : Type} (t : X -> Pmf X) {n : nat} (u : Fin n -> R)
   (f : X -> Fin n -> R) (x : X)
@@ -151,3 +157,5 @@ Example td_next_zero `{Funext} {X : Type} (r : X -> R) (γ : R) {n : nat} (φ : 
   (θ : Fin n -> R) (x y : X) (i : Fin n)
   : td_next r γ φ 0 θ x y i = θ i + 0 * td_dir r γ φ θ (x, y) i
   := idpath.
+
+End Classical.

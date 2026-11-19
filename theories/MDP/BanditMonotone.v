@@ -23,6 +23,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core
   ExcludedMiddle.
 From Quince.Hierarchy Require Import List Notations RangeSum CRingTactic CFieldTactic.
@@ -34,6 +35,11 @@ From Quince.MDP Require Import SoftmaxPolicy BanditSoftmax BanditSmooth
   BanditAscent.
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Softmax ratios and an exponential bound *)
 
@@ -84,7 +90,7 @@ End Ratios.
 
 Section Monotone.
 
-  Context `{Funext} `{ExcludedMiddle} {B : Type} (l : list B) (ne : l <> nil) (r : B -> R)
+  Context `{Funext} {B : Type} (l : list B) (ne : l <> nil) (r : B -> R)
     (hr0 : forall b, InList b l -> 0 ≤ r b) (hr1 : forall b, InList b l -> r b ≤ 1)
     (η : R) (hη0 : 0 < η) (hη2 : η < 2)
     (astar : B) (ia : InList astar l) (hopt : forall b, InList b l -> r b ≤ r astar)
@@ -154,3 +160,5 @@ Example exp_neg_le_zero : exp (0 - 0) = 1 - 0 / 3.
 Proof.
   transitivity (exp 0); [apply ap; cring_paths |]. rewrite exp_0. cring_paths.
 Qed.
+
+End Classical.

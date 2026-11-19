@@ -38,6 +38,7 @@
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
 From Quince.Hierarchy Require Import FinSets Notations CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities Abs Dist.
@@ -46,6 +47,11 @@ From Quince.Analysis Require Import Sequences.
 From Quince.MDP Require Import TsitsiklisNorm.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Lemma 3's recursion *)
 
@@ -207,3 +213,5 @@ Example lemma3_run_zero (n : nat) (g : R) (a b : nat -> Fin n -> R) (v : Fin n -
 Example lemma3_run_one (n : nat) (v : Fin n -> R) (i : Fin n)
   : lemma3_run n 0 (fun _ _ => 1) (fun _ _ => 0) v 1 i = 0.
 Proof. cbn. cring_paths. Qed.
+
+End Classical.

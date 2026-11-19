@@ -31,6 +31,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core Universes.TruncType ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations HPropLattice Subsets OrderedSquares CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities.
@@ -40,6 +41,11 @@ From Quince.Analysis Require Import FunctionLimits Continuity Derivatives Extrem
 From Quince.Analysis Require Import ConvexSet ConvexFunction ConvexTangent.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Points between points of a convex subset *)
 
@@ -69,7 +75,6 @@ Example ismonotoneon_at (C : R -> HProp) (g : R -> R)
 
 Section Conditions.
 
-  Context `{ExcludedMiddle}.
 
   (** * 2. A monotone derivative gives convexity *)
 
@@ -168,7 +173,7 @@ Qed.
 
 (** On the whole line, convexity and a non-negative second derivative
     agree. *)
-Theorem convex_iff_second_nonneg `{ExcludedMiddle} (f g g2 : R -> R)
+Theorem convex_iff_second_nonneg (f g g2 : R -> R)
   (hd : forall x, derivable_pt_lim f x (g x)) (hd2 : forall x, derivable_pt_lim g x (g2 x))
   : IsConvexOn ⊤ f <-> (forall x, 0 ≤ g2 x).
 Proof.
@@ -186,7 +191,9 @@ Qed.
 (** [exp] is convex by its tangent lines, without [ExcludedMiddle]
     (Analysis/Young's [convex_exp]); the second-order condition gives
     it again, from [exp' = exp > 0]. *)
-Example convex_exp_second `{ExcludedMiddle} : IsConvexOn ⊤ exp
+Example convex_exp_second : IsConvexOn ⊤ exp
   := convex_of_second_nonneg ⊤ (convex_top R) exp exp exp
        (fun x _ => derivable_pt_lim_exp x) (fun x _ => derivable_pt_lim_exp x)
        (fun x _ => Rlt_le_incl _ _ (exp_pos x)).
+
+End Classical.

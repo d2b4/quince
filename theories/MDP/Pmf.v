@@ -28,12 +28,18 @@
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import List ListTheory Notations ListPairs.
 From Quince.Combinatorics Require Import ListSum ListSumMap.
 From Quince.Reals Require Import Axioms Derived Inequalities.
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Weighted outcome lists *)
 
@@ -70,10 +76,10 @@ Record Pmf (A : Type) := {
   pmf_nonneg : for_all nonneg_weight pmf_outcomes ;
   pmf_sum : weight_sum pmf_outcomes = 1 }.
 
-Arguments Build_Pmf {A} _ _ _.
-Arguments pmf_outcomes {A} _.
-Arguments pmf_nonneg {A} _.
-Arguments pmf_sum {A} _.
+#[global] Arguments Build_Pmf {A} _ _ _.
+#[global] Arguments pmf_outcomes {A} _.
+#[global] Arguments pmf_nonneg {A} _.
+#[global] Arguments pmf_sum {A} _.
 
 Lemma path_pmf {A : Type} (p q : Pmf A) (e : pmf_outcomes p = pmf_outcomes q) : p = q.
 Proof.
@@ -184,3 +190,5 @@ Proof. apply path_pmf. exact (bind_outcomes_ret_r _). Qed.
 Theorem pmf_bind_assoc {A B C : Type} (p : Pmf A) (f : A -> Pmf B) (g : B -> Pmf C)
   : pmf_bind (pmf_bind p f) g = pmf_bind p (fun a => pmf_bind (f a) g).
 Proof. apply path_pmf. exact (bind_outcomes_assoc _ _ _). Qed.
+
+End Classical.

@@ -24,6 +24,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core.
 From Quince.Hierarchy Require Import Notations CRingTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle.
@@ -32,6 +33,11 @@ From Quince.Combinatorics Require Import FiniteTypes.
 From Quince.MDP Require Import Pmf PmfExpectation PmfVariance
   PerformanceDifference BellmanOptimal OptimalPolicy OptimalSimulation.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 Section OptimalTarget.
 
@@ -89,3 +95,5 @@ Section OptimalTarget.
   Proof. rewrite pair_dev_target. cring_paths. Qed.
 
 End OptimalTarget.
+
+End Classical.

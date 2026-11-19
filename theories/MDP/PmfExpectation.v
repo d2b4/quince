@@ -32,6 +32,7 @@
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import List FinSets Notations CRingTactic.
 From Quince.Combinatorics Require Import ListSum ListSumMap Permutation.
@@ -40,6 +41,11 @@ From Quince.Reals Require Import Axioms Derived Inequalities Abs
 From Quince.MDP Require Import Pmf PmfFunctor.
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Expectation over outcome lists *)
 
@@ -229,3 +235,5 @@ Proof.
              (fun ba => f (snd ba) (fst ba)))^ @ _).
   exact (outcome_expect_perm (pmf_prod_swap p q) _).
 Qed.
+
+End Classical.

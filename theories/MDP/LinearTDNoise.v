@@ -20,6 +20,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types ExcludedMiddle.
 From Quince.Hierarchy Require Import FinSets Notations Subsets CRingTactic.
 From Quince.Combinatorics Require Import FiniteTypes.
@@ -33,11 +34,16 @@ From Quince.MDP Require Import LinearTDSample LinearTDIterates.
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 #[local] Existing Instance measurable_R.
 
 Section Noise.
 
-  Context `{Univalence} `{ExcludedMiddle} {X : Type} `{Finite X} (r : X -> R) (γ : R) {n : nat}
+  Context {X : Type} `{Finite X} (r : X -> R) (γ : R) {n : nat}
     (φ : X -> Fin n -> R).
   Context {Ω : Type} `{IsSigmaAlgebra Ω} (P : (Ω -> HProp) -> R) `{!IsProbabilityMeasure P}
     (F : nat -> (Ω -> HProp) -> Type) `{!IsFiltration F}
@@ -141,7 +147,7 @@ End Noise.
 
 Section Examples.
 
-  Context `{Univalence} `{ExcludedMiddle} {X : Type} `{Finite X} (r : X -> R) (γ : R) {n : nat}
+  Context {X : Type} `{Finite X} (r : X -> R) (γ : R) {n : nat}
     (φ : X -> Fin n -> R) {Ω : Type} `{IsSigmaAlgebra Ω} (P : (Ω -> HProp) -> R)
     (smp : nat -> Ω -> X * X) (alpha : nat -> R) (θ0 θs : Fin n -> R).
 
@@ -152,3 +158,5 @@ Section Examples.
     := idpath.
 
 End Examples.
+
+End Classical.

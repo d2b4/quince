@@ -18,6 +18,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types ExcludedMiddle.
 From Quince.Hierarchy Require Import FinSets Notations CRingTactic.
 From Quince.Reals Require Import Axioms.
@@ -26,6 +27,11 @@ From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel MeasurableRe
 From Quince.MDP Require Import Pmf PmfExpectation.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 #[local] Existing Instance measurable_R.
 
@@ -62,7 +68,7 @@ End Select.
 
 Section Measurable.
 
-  Context `{Univalence} `{ExcludedMiddle} {X : Type} {Ω : Type} `{IsSigmaAlgebra Ω}.
+  Context {X : Type} {Ω : Type} `{IsSigmaAlgebra Ω}.
 
   Lemma measurable_pmf_expect (p : Pmf X) (g : X -> Ω -> R) (mg : forall x, IsMeasurableMap (g x))
     : IsMeasurableMap (fun z => pmf_expect p (fun x => g x z)).
@@ -88,3 +94,4 @@ Example point_ind_same : point_ind true true = 1 := idpath.
 
 Example point_ind_other : point_ind true false = 0 := idpath.
 
+End Classical.

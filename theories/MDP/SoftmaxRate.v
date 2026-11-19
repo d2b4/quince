@@ -32,6 +32,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Spaces.Nat.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import List Notations OrderedRing CRingTactic CFieldTactic.
 From Quince.Combinatorics Require Import FiniteTypes FiniteSum FiniteSumRing.
@@ -42,11 +43,16 @@ From Quince.MDP Require Import Pmf Mdp BellmanOptimal SoftmaxPolicy
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 (** * 1. The iterates *)
 
 Section Iterates.
 
-  Context `{Funext} `{ExcludedMiddle} {X : Type} `{Finite X} {A : X -> Type}
+  Context `{Funext} {X : Type} `{Finite X} {A : X -> Type}
     (t : forall s, A s -> Pmf X) (reward : forall s, A s -> X -> R)
     (acts : forall s, list (A s)) (ne : forall s, acts s <> nil)
     (γ : R) (hγ0 : 0 ≤ γ) (hγ1 : γ < 1) (μ : X -> R).
@@ -60,15 +66,20 @@ Section Iterates.
 
 End Iterates.
 
+End Classical.
+
 (** The iterates at SoftmaxStep's step [(1 - γ)³ / 4]. *)
 Notation softmax_iter t reward acts ne γ hγ0 hγ1 μ :=
   (softmax_iter_at t reward acts ne γ hγ0 hγ1 μ (step_size γ)).
+
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 2. The pseudo-rate *)
 
 Section PseudoRate.
 
-  Context `{Funext} `{ExcludedMiddle} {X : Type} `{Finite X} {A : X -> Type}
+  Context `{Funext} {X : Type} `{Finite X} {A : X -> Type}
     (t : forall s, A s -> Pmf X) (reward : forall s, A s -> X -> R)
     (hr0 : forall s a y, 0 ≤ reward s a y) (hr1 : forall s a y, reward s a y ≤ 1)
     (acts : forall s, list (A s)) (ne : forall s, acts s <> nil)
@@ -127,7 +138,7 @@ Section PseudoRate.
     assert (le1 : forall x y, 0 ≤ x -> x ≤ 1 -> 0 ≤ y -> y ≤ 1 -> 0 ≤ x * y /\ x * y ≤ 1).
     { intros x y x0 x1 y0 y1. split; [exact (Rmult_le_pos _ _ x0 y0) |].
       pose proof (Rmult_le_compat_r _ _ _ y0 x1) as k. rewrite Rmult_1_l in k. linarith. }
-    assert (hrl : r ≤ 1) by (unfold r; clear - hγ0; linarith).
+    assert (hrl : r ≤ 1) by (unfold r; clear - lem ua hγ0; linarith).
     assert (eη : η = r * r * r / 4) by reflexivity.
     assert (ea : rate_coef m c = η / 2 * (m * c * (m * c)) * r * / n) by reflexivity.
     assert (er : r = 1 - γ) by reflexivity.
@@ -149,15 +160,15 @@ Section PseudoRate.
     assert (hη : 0 ≤ η /\ η ≤ 1).
     { rewrite eη. split; [exact (Rmult_le_pos _ _ (fst hr3) (Rlt_le_incl _ _ h4)) |].
       pose proof (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ h4) (snd hr3)) as k.
-      clear - k. linarith. }
+      clear - lem ua k. linarith. }
     assert (e2a : 2 * a = η * (m * c * (m * c) * r * / n)).
     { rewrite ea. cfield_paths. repeat split; positivity. }
     assert (ha0 : 0 ≤ a).
     { pose proof (Rmult_le_pos _ _ (fst hη) (fst hw)) as k. rewrite <- e2a in k.
-      clear - k. linarith. }
+      clear - lem ua k. linarith. }
     assert (ha1 : 2 * a ≤ 1).
     { rewrite e2a. pose proof (Rmult_le_compat_l _ _ _ (fst hη) (snd hw)) as k.
-      rewrite Rmult_1_r in k. destruct hη as [_ k2]. clear - k k2. linarith. }
+      rewrite Rmult_1_r in k. destruct hη as [_ k2]. clear - lem ua k k2. linarith. }
     (* The scaled gaps [δ_k = (1 - γ) δ(θ_k)] satisfy the recurrence. *)
     set (δ := fun k => r * gap (softmax_iter θ1 k)).
     assert (hδ : forall k, 0 ≤ δ k).
@@ -193,7 +204,7 @@ Section PseudoRate.
         by (refine (Rle_rewrite_r _ (Rle_refl _)); cring_paths).
       assert (e2 : r * g0 - r * (η / 2) * (D / n) ≤ r * g0 - a * (r * g0 * (r * g0))).
       { refine (Rle_rewrite_r _ (Rle_refl _)). rewrite ea. unfold D. cring_paths. }
-      clearbody g0 g1 GG D. clear - q1 q2 e1 e2. linarith. }
+      clearbody g0 g1 GG D. clear - lem ua q1 q2 e1 e2. linarith. }
     pose proof (quadratic_recurrence_rate a ha0 ha1 δ hδ h0 T hs) as k.
     unfold δ in k.
     pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ hi) k) as k'.
@@ -211,7 +222,7 @@ Section PseudoRate.
     : gap (softmax_iter θ1 T) * (1 + rate_coef m c * INR T) ≤ ι.
   Proof.
     apply (softmax_pseudo_rate_loj θ1 m c hm hc hm1 hc1 T). intros k p.
-    exact (@gap_sq_le _ X _ A t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ hμ1 σ hσ hopt
+    exact (gap_sq_le t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ hμ1 σ hσ hopt
              (softmax_iter θ1 k) m c hm hc hμm (hpc k p)).
   Qed.
 
@@ -221,7 +232,7 @@ End PseudoRate.
 
 Section Examples.
 
-  Context `{Funext} `{ExcludedMiddle} {X : Type} `{Finite X} {A : X -> Type}
+  Context `{Funext} {X : Type} `{Finite X} {A : X -> Type}
     (t : forall s, A s -> Pmf X) (reward : forall s, A s -> X -> R)
     (acts : forall s, list (A s)) (ne : forall s, acts s <> nil)
     (γ : R) (hγ0 : 0 ≤ γ) (hγ1 : γ < 1) (μ : X -> R) (σ : DecRule (A := A))
@@ -245,3 +256,5 @@ Section Examples.
   Proof. unfold rate_coef. cring_paths. Qed.
 
 End Examples.
+
+End Classical.

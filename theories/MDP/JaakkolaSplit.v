@@ -28,6 +28,7 @@
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Spaces.Nat.Core.
 From Quince.Hierarchy Require Import FinSets Notations CRingTactic.
 From Quince.Reals Require Import Axioms Derived Inequalities Abs
@@ -36,6 +37,11 @@ From Quince.Numbers Require Import Linarith.
 From Quince.MDP Require Import TsitsiklisNorm.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. The two runs and their sum *)
 
@@ -108,3 +114,5 @@ Proof. cbn. cring_paths. Qed.
 Example noise_run_one {X : Type} (n : nat) (alpha beta w : nat -> Fin n -> X -> R) (i : Fin n) (z : X)
   : noise_run n alpha beta w 1 i z = w 0%nat i z * beta 0%nat i z.
 Proof. cbn. cring_paths. Qed.
+
+End Classical.

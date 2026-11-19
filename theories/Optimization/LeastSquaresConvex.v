@@ -23,6 +23,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import FinSets Operations Notations Orders
   Monoid Group HPropLattice Subsets CRingTactic.
@@ -35,6 +36,11 @@ From Quince.Analysis Require Import FrechetDerivative Gradient VecChainRule.
 From Quince.Optimization Require Import ConvexVec.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. The supporting gradient of the residual sum of squares *)
 
@@ -115,3 +121,5 @@ Section LeastSquaresConvex.
   Qed.
 
 End LeastSquaresConvex.
+
+End Classical.

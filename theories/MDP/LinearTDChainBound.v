@@ -25,6 +25,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Spaces.Nat.Core.
 From Quince.Hierarchy Require Import FinSets Notations Orders OrderedRing CRingTactic.
 From Quince.Reals Require Import Axioms Derived Inequalities Abs
@@ -40,6 +41,11 @@ From Quince.MDP Require Import Pmf StationaryNorm ChainMixing
   LinearTDChainStep.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 Section Bounds.
 
@@ -241,3 +247,5 @@ Proof.
   pose proof (td_KG_nonneg t hd hm hδ hδ1 d hst r γ φ θs) as b.
   linarith.
 Qed.
+
+End Classical.

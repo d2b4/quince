@@ -35,6 +35,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Spaces.Nat.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import List Operations Notations Monoid
   RangeSum CRingTactic CFieldTactic.
@@ -45,11 +46,16 @@ From Quince.MDP Require Import BanditSoftmax BanditAscent.
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 (** * 1. The summed squared gaps *)
 
 Section Weight.
 
-  Context `{Funext} `{ExcludedMiddle} {B : Type} (l : list B) (ne : l <> nil) (r : B -> R)
+  Context `{Funext} {B : Type} (l : list B) (ne : l <> nil) (r : B -> R)
     (hr0 : forall b, InList b l -> 0 ≤ r b) (hr1 : forall b, InList b l -> r b ≤ 1)
     (η : R) (hη0 : 0 ≤ η) (hη2 : η ≤ 2)
     (astar : B) (ia : InList astar l) (hopt : forall b, InList b l -> r b ≤ r astar)
@@ -109,7 +115,7 @@ End Weight.
 
 Section Mei.
 
-  Context `{Funext} `{ExcludedMiddle} {B : Type} (l : list B) (ne : l <> nil) (r : B -> R)
+  Context `{Funext} {B : Type} (l : list B) (ne : l <> nil) (r : B -> R)
     (hr0 : forall b, InList b l -> 0 ≤ r b) (hr1 : forall b, InList b l -> r b ≤ 1)
     (astar : B) (ia : InList astar l) (hopt : forall b, InList b l -> r b ≤ r astar)
     (θ1 : B -> R) (c : R) (hc : 0 < c).
@@ -208,3 +214,5 @@ Section Mei.
   Qed.
 
 End Mei.
+
+End Classical.

@@ -26,6 +26,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core
   ExcludedMiddle.
 From Quince.Hierarchy Require Import List Notations RangeSum CRingTactic CFieldTactic.
@@ -41,11 +42,16 @@ Local Open Scope list_scope.
 
 #[local] Set Default Proof Using "All".
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 (** * 1. Every weight is controlled by [π_t(L)] and [G_t] *)
 
 Section Absurd.
 
-  Context `{Funext} `{ExcludedMiddle} {B : Type} (l : list B) (ne : l <> nil) (r : B -> R)
+  Context `{Funext} {B : Type} (l : list B) (ne : l <> nil) (r : B -> R)
     (hr0 : forall b, InList b l -> 0 ≤ r b) (hr1 : forall b, InList b l -> r b ≤ 1)
     (η : R) (hη0 : 0 < η) (hη2 : η < 2)
     (astar : B) (ia : InList astar l) (hopt : forall b, InList b l -> r b ≤ r astar)
@@ -116,7 +122,7 @@ Section Absurd.
       2: { pose proof (Rmult_le_compat_r _ _ _ pa0 pa1) as h. clear eC.
            set (P := p (k + t0) a) in *. set (G1 := / (δ * δ) * G (k + t0)) in *.
            set (G2 := (exp M * exp M) / (Δ * Δ) * G (k + t0)) in *.
-           clearbody P G1 G2. clear - h c1 c2. linarith. }
+           clearbody P G1 G2. clear - lem ua h c1 c2. linarith. }
       destruct (Rle_lt_dec (r a) ρ) as [q' | q'].
       - (* reward [ρ]: within a factor [e^M] of [a⋆] *)
         pose proof (diff_bound k a i q') as db.
@@ -143,7 +149,7 @@ Section Absurd.
         set (G2 := (exp M * exp M) / (Δ * Δ) * G (k + t0)) in *.
         set (G3 := (exp M * exp M) / (Δ * Δ)
                    * (p (k + t0) astar * Δ * (p (k + t0) astar * Δ))) in *.
-        clearbody P G1 G2 G3. clear - h3 h5 c1 c2. linarith.
+        clearbody P G1 G2 G3. clear - lem ua h3 h5 c1 c2. linarith.
       - (* reward above [ρ]: the weight is at most the gradient over [δ] *)
         pose proof (hδb a i q') as hd.
         assert (h2 : p (k + t0) a * δ * (p (k + t0) a * δ) ≤ G (k + t0)).
@@ -157,7 +163,7 @@ Section Absurd.
         pose proof (Rmult_le_compat_l _ _ _ hδ2 h2) as h5. rewrite <- e4 in h5.
         clear eC e4. set (P := p (k + t0) a) in *. set (G1 := / (δ * δ) * G (k + t0)) in *.
         set (G2 := (exp M * exp M) / (Δ * Δ) * G (k + t0)) in *.
-        clearbody P G1 G2. clear - h5 c1 c2. linarith.
+        clearbody P G1 G2. clear - lem ua h5 c1 c2. linarith.
     Qed.
 
     (** * 2. The stall is absurd *)
@@ -191,7 +197,7 @@ Section Absurd.
                     = (K * S1 + K * K * C * S2) + (K * P1 + K * K * C * G1)) by cring_paths.
         rewrite e. clear e.
         set (y1 := K * S1 + K * K * C * S2) in *. set (y2 := K * P1 + K * K * C * G1) in *.
-        clearbody y1 y2. clear - IH h. linarith.
+        clearbody y1 y2. clear - lem ua IH h. linarith.
     Qed.
 
     End Margin.
@@ -206,7 +212,7 @@ Section Absurd.
       { pose proof (Rinv_pos _ (Rmult_lt_0_compat _ _ hδ hδ)) as k1.
         pose proof (Rmult_le_pos _ _ (Rlt_le_incl _ _ (Rmult_lt_0_compat _ _ (exp_pos M) (exp_pos M)))
                       (Rlt_le_incl _ _ (Rinv_pos _ (Rmult_lt_0_compat _ _ hΔ hΔ)))) as k2.
-        set (z := exp M * exp M * / (Δ * Δ)) in *. clearbody z. clear - k1 k2. linarith. }
+        set (z := exp M * exp M * / (Δ * Δ)) in *. clearbody z. clear - lem ua k1 k2. linarith. }
       pose proof κ_pos as hk. pose proof coef_pos as hc.
       pose proof (INR_nonneg (length l)) as hK.
       pose proof (archimedes (K * (K * Ψ t0 / κ)
@@ -230,10 +236,12 @@ Section Absurd.
       pose proof (Rmult_le_compat_l _ _ _ (Rmult_le_pos _ _ (Rmult_le_pos _ _ hK hK) hC) h3') as k2.
       set (x1 := K * (K * Ψ t0 / κ)) in *. set (x2 := K * K * C0 * / ascent_coef η) in *.
       set (y1 := K * S1) in *. set (y2 := K * K * C0 * S2) in *.
-      clearbody x1 x2 y1 y2. clear - hN h1 k1 k2.
+      clearbody x1 x2 y1 y2. clear - lem ua hN h1 k1 k2.
       destruct (Rlt_not_le _ _ hN ltac:(linarith)).
     Qed.
 
   End Stall.
 
 End Absurd.
+
+End Classical.

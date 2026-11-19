@@ -32,6 +32,7 @@
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle
   Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Notations Orders CRingTactic.
@@ -45,6 +46,11 @@ From Quince.Probability Require Import Filtration.
 From Quince.MDP Require Import QValues.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 #[local] Existing Instance measurable_R.
 
@@ -124,7 +130,7 @@ End Iterates.
 
 Section Adapted.
 
-  Context `{Univalence} `{ExcludedMiddle} {X : Type} `{Finite X} {A : X -> Type} `{forall s, Finite (A s)}
+  Context {X : Type} `{Finite X} {A : X -> Type} `{forall s, Finite (A s)}
     (inh : forall s, merely (A s)) (reward : forall s, A s -> X -> R) (γ : R).
   Context {Ω : Type} `{IsSigmaAlgebra Ω} (F : nat -> (Ω -> HProp) -> Type) `{!IsFiltration F}
     (ns : nat -> {s : X & A s} -> Ω -> X) (alpha : nat -> {s : X & A s} -> Ω -> R) (Q0 : {s : X & A s} -> R)
@@ -181,3 +187,5 @@ Section Examples.
   Qed.
 
 End Examples.
+
+End Classical.

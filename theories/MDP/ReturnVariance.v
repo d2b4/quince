@@ -26,6 +26,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Truncations.Core.
 From Quince.Hierarchy Require Import Notations RangeSum CRingTactic.
 From Quince.Combinatorics Require Import FiniteTypes.
@@ -38,6 +39,11 @@ From Quince.MDP Require Import Pmf PmfExpectation PmfVariance Mdp DiscountedTele
   TotalVariance ReturnLaw.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Convergence to the total variance *)
 
@@ -241,3 +247,5 @@ Section Limit.
   Qed.
 
 End Limit.
+
+End Classical.

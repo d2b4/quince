@@ -22,6 +22,7 @@
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import List FinSets Notations.
 From Quince.Combinatorics Require Import FiniteTypes ListSum FiniteSum.
@@ -30,6 +31,11 @@ From Quince.Probability Require Import FiniteSpace Expectation.
 From Quince.MDP Require Import Pmf PmfExpectation.
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Positions of a list *)
 
@@ -102,3 +108,5 @@ End FiniteSpace.
 Example pmf_fin_space_ret_mass (a : nat)
   : fp_mass (pmf_fin_space (pmf_ret a)) (inr tt) = 1
   := idpath.
+
+End Classical.

@@ -29,6 +29,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core
   ExcludedMiddle.
 From Quince.Hierarchy Require Import List Notations CRingTactic.
@@ -43,9 +44,14 @@ From Quince.MDP Require Import Pmf StochasticPolicy SoftmaxPolicy
   SoftmaxLimits.
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 Section Vanish.
 
-  Context `{Funext} `{ExcludedMiddle} {X : Type} `{Finite X} {A : X -> Type}
+  Context `{Funext} {X : Type} `{Finite X} {A : X -> Type}
     (t : forall s, A s -> Pmf X) (reward : forall s, A s -> X -> R)
     (hr0 : forall s a y, 0 ≤ reward s a y) (hr1 : forall s a y, reward s a y ≤ 1)
     (acts : forall s, list (A s)) (ne : forall s, acts s <> nil)
@@ -90,7 +96,7 @@ Section Vanish.
     { intros k. pose proof (objective_step k). linarith. }
     assert (hJ : forall k, J k ≤ J (S k)).
     { intros k. pose proof (hle k). pose proof (hG k). linarith. }
-    assert (hb : Completeness.is_upper_bound (EUn (fun k => J k)) (/ (1 - γ))).
+    assert (hb : @CompleteField.is_upper_bound_pred R R_le (EUn (fun k => J k)) (/ (1 - γ))).
     { intros y hy. strip_truncations. destruct hy as [k e]. rewrite e. exact (objective_le k). }
     destruct (growing_cv (fun k => J k) hJ (tr (/ (1 - γ); hb))) as [l hl].
     pose proof (CV_minus _ _ _ _ (Un_cv_shift_S _ _ hl) hl) as hd.
@@ -212,3 +218,5 @@ Section Vanish.
   Proof. exact (objective_le 0). Qed.
 
 End Vanish.
+
+End Classical.

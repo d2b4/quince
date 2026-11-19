@@ -29,6 +29,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import List Notations OrderedRing RangeSum CRingTactic.
 From Quince.Combinatorics Require Import FiniteTypes ListSum ListSumMap
@@ -42,6 +43,11 @@ From Quince.MDP Require Import Pmf PmfExpectation Mdp BellmanResidual
 
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. The first discounted step *)
 
@@ -176,3 +182,5 @@ Section Examples.
   Qed.
 
 End Examples.
+
+End Classical.

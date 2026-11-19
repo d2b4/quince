@@ -36,6 +36,7 @@
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core.
 From Quince.Hierarchy Require Import List Notations CRingTactic.
 From Quince.Combinatorics Require Import FiniteTypes.
@@ -44,6 +45,11 @@ From Quince.Analysis Require Import FiniteArgmax.
 From Quince.MDP Require Import Pmf PmfExpectation Mdp FiniteHorizon.
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 Section BackwardInduction.
 
@@ -173,3 +179,5 @@ Example max_ltv_fin_one `{Funext} (r γ : R) (hγ0 : 0 ≤ γ)
       (fun _ _ _ => r) γ 1 (pmf_ret tt)
     = r.
 Proof. rewrite max_ltv_fin_opt; [exact (opt_fin_one r γ) | exact hγ0]. Qed.
+
+End Classical.

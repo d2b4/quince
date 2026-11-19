@@ -31,6 +31,7 @@
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core
   Spaces.Nat.Core.
 From Quince.Hierarchy Require Import FinSets Notations CRingTactic CFieldTactic.
@@ -41,6 +42,11 @@ From Quince.Measure Require Import SigmaAlgebra ExtendedReal Measure AlmostEvery
 From Quince.MDP Require Import TsitsiklisNorm JaakkolaClip.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. The clipped run as a multiple of the run *)
 
@@ -119,7 +125,7 @@ Qed.
 (** * 3. Lemma 2, almost everywhere *)
 
 Section AlmostEverywhere.
-  Context `{Univalence} {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
+  Context {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
     (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu}
     (n : nat) (C : R) (hC : 0 < C) (G : nat -> X -> (Fin n -> R) -> Fin n -> R)
     (hG : forall t z (b : R) (v : Fin n -> R), 0 ≤ b -> forall i, G t z (fun j => b * v j) i = b * G t z v i)
@@ -138,3 +144,5 @@ Section AlmostEverywhere.
              (fun t i => hxc t i z)).
   Qed.
 End AlmostEverywhere.
+
+End Classical.

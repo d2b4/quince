@@ -52,6 +52,7 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Spaces.Nat.Core.
 From Quince.Hierarchy Require Import List Operations Notations CRingTactic.
 From Quince.Combinatorics Require Import FiniteTypes ListSum ListSumMap FiniteSum
@@ -62,6 +63,11 @@ From Quince.MDP Require Import Pmf PmfExpectation StationaryNorm ChainMixing
   ChainPoissonFinite StochasticPolicy AverageReward.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 Section PolicyGradientAverage.
 
@@ -225,3 +231,5 @@ Proof.
   apply pmf_expect_ext. intros x. unfold avg_pg_integrand.
   rewrite list_sum_map_mult_l. cring_paths.
 Qed.
+
+End Classical.

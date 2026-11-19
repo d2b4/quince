@@ -36,6 +36,7 @@
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle
   Spaces.Nat.Core.
 From Quince.Hierarchy Require Import FinSets Operations Notations DecField
@@ -52,6 +53,11 @@ From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation.
 From Quince.MDP Require Import TsitsiklisNorm JaakkolaClip JaakkolaTailProb.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 #[local] Existing Instance measurable_R.
 
@@ -88,7 +94,7 @@ Proof.
 Qed.
 
 Section Lemma3.
-  Context `{Univalence} `{ExcludedMiddle} {X : Type} `{IsSigmaAlgebra X}
+  Context {X : Type} `{IsSigmaAlgebra X}
     (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}.
   Context (n : nat) (C g : R) (hC : 0 < C) (hg : 0 < g) (hg1 : g < 1) (alpha beta x : nat -> Fin n -> X -> R)
     (mx : forall t i, IsMeasurableMap (x t i))
@@ -206,3 +212,5 @@ Section Lemma3.
       refine (Trunc_rec _ u). intros [m hm]. exact (shrink_meet_cv _ (fst (fst (fst (shrink_eps_spec m)))) z hm).
   Qed.
 End Lemma3.
+
+End Classical.

@@ -23,6 +23,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core.
 From Quince.Hierarchy Require Import FinSets Notations CRingTactic.
 From Quince.Reals Require Import Axioms Inequalities Abs.
@@ -36,6 +37,11 @@ From Quince.MDP Require Import Pmf PmfExpectation PmfFunctor StationaryNorm
   LinearTDMean FiniteSelect.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. The sampled update and its mean *)
 
@@ -105,7 +111,7 @@ Section Sample.
 
   Lemma feat_bound_nonneg : 0 ≤ feat_bound.
   Proof.
-    unfold feat_bound. rewrite <- (fsum_zero (X := X)). apply fsum_le. intro x. exact (dot_self_nonneg _).
+    unfold feat_bound. apply fsum_nonneg. intro x. exact (dot_self_nonneg _).
   Qed.
 
   Lemma error_bound_ge (θs : Fin n -> R) (xy : X * X)
@@ -171,7 +177,7 @@ Section Sample.
   Proof.
     unfold td_K0. pose proof feat_bound_nonneg as f0.
     assert (e0 : 0 ≤ error_bound θs).
-    { unfold error_bound. rewrite <- (fsum_zero (X := X * X)). apply fsum_le. intro xy.
+    { unfold error_bound. apply fsum_nonneg. intro xy.
       exact (Rle_0_sqr _). }
     assert (h : 0 ≤ 2 * feat_bound) by linarith.
     exact (Rmult_le_pos _ _ h e0).
@@ -226,3 +232,4 @@ Example td_K0_unfold {X : Type} `{Finite X} (r : X -> R) (γ : R) {n : nat} (φ 
   : td_K0 r γ φ θs = 2 * feat_bound φ * fsum (fun xy => td_error r γ φ θs xy * td_error r γ φ θs xy)
   := idpath.
 
+End Classical.

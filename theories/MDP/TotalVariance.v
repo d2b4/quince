@@ -34,6 +34,7 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics.
 From Quince.Hierarchy Require Import Notations OrderedSquares CRingTactic CFieldTactic.
 From Quince.Combinatorics Require Import FiniteTypes.
@@ -44,6 +45,11 @@ From Quince.MDP Require Import Pmf PmfExpectation PmfVariance Mdp BellmanResidua
   DiscountedTelescope.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. The one-step variance and its discounted sum *)
 
@@ -230,3 +236,5 @@ Proof.
                               (step_var_ret next reward γ hγ0 hγ1 σ)).
   rewrite disc_expect_const. cring_paths.
 Qed.
+
+End Classical.

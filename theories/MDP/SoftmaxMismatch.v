@@ -42,6 +42,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import List Notations Orders OrderedRing CRingTactic CFieldTactic.
 From Quince.Combinatorics Require Import FiniteTypes FiniteSum FiniteSumRing.
@@ -52,6 +53,11 @@ From Quince.MDP Require Import Pmf Mdp BellmanResidual StochasticPolicy
   SoftmaxPolicy SoftmaxDomination SoftmaxGradient SoftmaxLojasiewicz Occupancy.
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Lemma 8 with any start weights *)
 
@@ -205,3 +211,5 @@ Section Mismatch.
   Qed.
 
 End Mismatch.
+
+End Classical.

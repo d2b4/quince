@@ -48,6 +48,7 @@
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Colimits.Quotient
   Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Notations RangeSum Projective.
@@ -60,6 +61,11 @@ From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation Fi
 From Quince.MDP Require Import DvoretzkyL2 DvoretzkyExtended.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 #[local] Existing Instance measurable_R.
 
@@ -82,7 +88,7 @@ Fixpoint ds_history {X : Type} (X0 : X -> R) (T : nat -> (nat -> R) * X -> R) (Y
      end.
 
 Section Setting.
-  Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} {X : Type} `{IsSigmaAlgebra X}
+  Context `{HasTrChoice 0 nat} {X : Type} `{IsSigmaAlgebra X}
     (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}
     (F : nat -> (X -> HProp) -> Type) `{!IsFiltration F}.
   Context (theta : R) (X0 : X -> R) (Ys : nat -> X -> R)
@@ -230,3 +236,5 @@ Example ds_history_one {X : Type} (X0 : X -> R) (T : nat -> (nat -> R) * X -> R)
   : (ds_history X0 T Y 1 x 0 = X0 x)
     * (ds_history X0 T Y 1 x 2 = T 0 (fun _ => X0 x, x) + Y 0 x)
   := (idpath, idpath).
+
+End Classical.

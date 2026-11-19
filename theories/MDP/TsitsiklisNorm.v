@@ -20,6 +20,7 @@
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import FinSets Notations CRingTactic.
 From Quince.Combinatorics Require Import FiniteTypes.
@@ -31,6 +32,11 @@ From Quince.Analysis Require Import Continuity Pi FiniteMax.
 From Quince.Measure Require Import SigmaAlgebra Borel MeasurableMap MeasurableReal Integrable.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance open_R.
@@ -117,7 +123,7 @@ Proof.
 Qed.
 
 Section Measurable.
-  Context `{Univalence} `{ExcludedMiddle} {X : Type} `{IsSigmaAlgebra X}.
+  Context {X : Type} `{IsSigmaAlgebra X}.
 
   Lemma measurable_vmax_abs (n : nat) (v : Fin n -> X -> R) (hv : forall i, IsMeasurableMap (v i))
     : IsMeasurableMap (fun z => vmax_abs n (fun i => v i z)).
@@ -139,3 +145,4 @@ Section Measurable.
   Qed.
 End Measurable.
 
+End Classical.

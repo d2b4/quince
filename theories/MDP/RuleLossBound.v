@@ -42,6 +42,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Notations OrderedSquares CRingTactic.
 From Quince.Reals Require Import Axioms Derived Inequalities Abs
@@ -54,6 +55,11 @@ From Quince.MDP Require Import Pmf PmfVariance Mdp BellmanResidual
   BellmanOptimal SampleComplexityBernstein OptimalSimulation
   OptimalVarianceBound.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 Section RuleLoss.
 
@@ -180,3 +186,5 @@ Proof.
   rewrite (ltac:(cring_paths) : 2 * 0 / INR (S n) = 0), sqrt_0.
   cring_paths.
 Qed.
+
+End Classical.

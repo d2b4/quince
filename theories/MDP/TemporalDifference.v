@@ -26,6 +26,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle
   Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Notations Orders Subsets RangeSum
@@ -39,6 +40,11 @@ From Quince.MDP Require Import Pmf PmfExpectation PmfSelect Mdp BellmanOptimal B
   QLearnIterates QLearnConverge.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. The iterates *)
 
@@ -101,7 +107,7 @@ End Value.
 
 Section Converge.
 
-  Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} {X : Type} `{Finite X}
+  Context `{HasTrChoice 0 nat} {X : Type} `{Finite X}
     {A : X -> Type} (t : forall s, A s -> Pmf X) (reward : forall s, A s -> X -> R)
     (σ : forall s, A s) (γ : R).
   Context {Ω : Type} `{IsSigmaAlgebra Ω} (P : (Ω -> HProp) -> R) `{!IsProbabilityMeasure P}
@@ -187,3 +193,5 @@ Section Examples.
   Qed.
 
 End Examples.
+
+End Classical.

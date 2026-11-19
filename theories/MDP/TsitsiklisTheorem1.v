@@ -37,6 +37,7 @@
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle
   Colimits.Quotient Spaces.Nat.Core.
 From Quince.Hierarchy Require Import FinSets Notations RangeSum Projective CRingTactic CFieldTactic.
@@ -53,11 +54,16 @@ From Quince.MDP Require Import DvoretzkyL2 TsitsiklisScale TsitsiklisConstants T
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 #[local] Existing Instance measurable_R.
 
 (** * 1. A nondecreasing sequence that does not diverge is bounded *)
 
-Lemma bounded_of_not_diverge `{ExcludedMiddle} (u : nat -> R) (hu : forall t, u t ≤ u (S t))
+Lemma bounded_of_not_diverge (u : nat -> R) (hu : forall t, u t ≤ u (S t))
   (h : cv_infty u -> Empty)
   : merely {c : R & forall t, u t ≤ c}.
 Proof.
@@ -70,7 +76,7 @@ Proof.
     destruct (Rle_lt_dec (u t) c) as [l | l]; [exact l |]. exact (Empty_rec (ny2 (tr (t; l)))).
 Qed.
 
-Example bounded_const `{ExcludedMiddle} (c : R)
+Example bounded_const (c : R)
   : merely {d : R & forall t : nat, (fun _ => c) t ≤ d}.
 Proof.
   refine (bounded_of_not_diverge (fun _ => c) (fun _ => Rle_refl c) _).
@@ -81,7 +87,7 @@ Qed.
 (** * 2. The scale and the constants *)
 
 Section Scale.
-  Context `{Univalence} `{ExcludedMiddle} {X : Type} `{IsSigmaAlgebra X}
+  Context {X : Type} `{IsSigmaAlgebra X}
     (F : nat -> (X -> HProp) -> Type) `{!IsFiltration F}
     {n : nat} (x : nat -> Fin n -> X -> R) (beta D A B : R)
     (hb0 : 0 ≤ beta) (hb1 : beta < 1) (hD : 0 ≤ D) (hA : 0 ≤ A) (hB : 0 ≤ B).
@@ -102,7 +108,7 @@ Section Scale.
   Lemma ts_scale_adapted (mx : forall i, IsAdapted F (fun t => x t i)) : IsAdapted F G.
   Proof.
     refine (scale_adapted F m _ _ _ hG0 heps).
-    intros t. exact (measurable_vmax_abs (H1 := F t) n (fun j z => x t j z) (fun j => mx j t)).
+    intros t. exact (measurable_vmax_abs (H := F t) n (fun j z => x t j z) (fun j => mx j t)).
   Qed.
 
   Lemma ts_K_nonneg : 0 ≤ A + B * ((1 + eps) * (1 + eps)).
@@ -126,7 +132,7 @@ End Scale.
 (** * 3. Theorem 1 *)
 
 Section Theorem1.
-  Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} {X : Type} `{IsSigmaAlgebra X}
+  Context `{HasTrChoice 0 nat} {X : Type} `{IsSigmaAlgebra X}
     (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}
     (F : nat -> (X -> HProp) -> Type) `{!IsFiltration F}.
   Context {n : nat} (x alpha w Fd : nat -> Fin n -> X -> R) (beta D A B C : R)
@@ -209,3 +215,5 @@ Section Theorem1.
     - intros t z. exact (scale_jump _ _ _ t).
   Qed.
 End Theorem1.
+
+End Classical.

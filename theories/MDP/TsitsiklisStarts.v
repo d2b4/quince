@@ -27,6 +27,7 @@
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core
   Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Notations.
@@ -37,6 +38,11 @@ From Quince.Analysis Require Import Sequences ProductDivergent.
 From Quince.MDP Require Import TsitsiklisLemma2.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Uniform restarts over a finite index set *)
 
@@ -88,3 +94,5 @@ Proof.
   destruct (rise_step G hG t (S N) h) as [k [hk hr]].
   exists (S k). exact (leq_succ_r hk, hjump k hr).
 Qed.
+
+End Classical.

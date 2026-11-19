@@ -219,3 +219,11 @@ is written and when to add one.
   variable only if its proof term uses it, so before the switch it
   still takes neither. Dropping the clear instead ran out of memory
   (2026-11-18).
+- On the cuts, `rewrite <- (fsum_zero (X := X))` before `fsum_le`
+  fails with "Could not find an instance for ... `Operations.Plus R`,
+  `IsCommutativeMonoid0`": the rewrite leaves the sum's instances to
+  search, which does not find them for the cuts. `apply fsum_nonneg`
+  states it at once (MDP/LinearTDSample). A bare `clear.` in a section
+  over `ExcludedMiddle` and `Univalence` clears `lem` and `ua`, and the
+  `cring_paths` after it ran out of memory on the cuts: write `clear -
+  lem ua` (MDP/PolicyGradient) (2026-11-18).

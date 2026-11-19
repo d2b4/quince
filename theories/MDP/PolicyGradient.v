@@ -35,6 +35,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import List Operations Notations CRingTactic.
 From Quince.Combinatorics Require Import FiniteTypes ListSum ListSumMap
@@ -44,6 +45,11 @@ From Quince.Analysis Require Import FunctionLimits Derivatives LimitFiniteSum.
 From Quince.MDP Require Import Pmf PmfExpectation Mdp BellmanResidual
   PerformanceDifference StochasticPolicy.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 Section PolicyGradient.
 
@@ -117,7 +123,7 @@ Section PolicyGradient.
     refine (limit_plus _ _ 0 _ _ (disc_expect_small G _ s) (limit_const _ 0)).
     intros x. unfold G.
     refine (limit_value _ _ (list_sum (list_map (fun _ => 0) (acts x))) _ _ _).
-    - clear. induction (acts x) as [| a l IH]; [reflexivity |].
+    - clear - lem ua. induction (acts x) as [| a l IH]; [reflexivity |].
       refine (ap (plus 0) IH @ _). cring_paths.
     - refine (limit_list_sum _ _ _ 0 (fun a => _)).
       refine (limit_value _ _ ((w u x a - w u x a) * pmf_expect (t x a) (fun y => g x + γ * W y)) _ _ _);
@@ -186,3 +192,5 @@ Proof.
   - apply disc_expect_ext. intros x. unfold pg_integrand. rewrite list_sum_map_mult_l. cring_paths.
   - rewrite disc_expect_const. cring_paths.
 Qed.
+
+End Classical.

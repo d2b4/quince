@@ -26,6 +26,7 @@
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import FinSets Notations DecField CFieldTactic.
 From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities Abs
@@ -36,6 +37,11 @@ From Quince.Measure Require Import SigmaAlgebra Borel MeasurableMap MeasurableRe
 From Quince.MDP Require Import TsitsiklisNorm.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance open_R.
@@ -119,7 +125,7 @@ Qed.
 (** * 2. Measurability *)
 
 Section Measurable.
-  Context `{Univalence} `{ExcludedMiddle} {X : Type} `{IsSigmaAlgebra X} (n : nat) (C : R)
+  Context {X : Type} `{IsSigmaAlgebra X} (n : nat) (C : R)
     (v : Fin n -> X -> R) (hv : forall i, IsMeasurableMap (v i)).
 
   Lemma measurable_clip_factor : IsMeasurableMap (fun z => clip_factor n C (fun i => v i z)).
@@ -135,3 +141,5 @@ Section Measurable.
     exact (measurable_real_mult (fun z => clip_factor n C (fun j => v j z)) (v i)).
   Qed.
 End Measurable.
+
+End Classical.

@@ -33,6 +33,7 @@
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import List Notations CRingTactic.
 From Quince.Combinatorics Require Import ListSum ListSumMap.
@@ -43,6 +44,11 @@ From Quince.Analysis Require Import Sqrt.
 From Quince.MDP Require Import Pmf PmfFunctor PmfExpectation.
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Variance *)
 
@@ -242,3 +248,5 @@ Proof.
     by exact (list_sum_map_nonneg _ l (fun pf _ => Rle_0_sqr (pmf_expect (fst pf) (snd pf)))).
   linarith.
 Qed.
+
+End Classical.

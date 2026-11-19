@@ -44,6 +44,7 @@
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Colimits.Quotient
   Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Notations RangeSum OrderedSquares
@@ -62,12 +63,17 @@ From Quince.MDP Require Import DvoretzkyL2.
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 #[local] Existing Instance measurable_R.
 
 (** * 1. Square integrability by domination *)
 
 Section Dominated.
-  Context `{Univalence} `{ExcludedMiddle} {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
+  Context {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
     (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu}.
 
   Lemma islp_two_dominated (f g : X -> R) `{!IsMeasurableMap f} `{!IsLp mu 2 g}
@@ -83,7 +89,7 @@ End Dominated.
 (** * 2. The signed noise *)
 
 Section AlmostSure.
-  Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} {X : Type} `{IsSigmaAlgebra X}
+  Context `{HasTrChoice 0 nat} {X : Type} `{IsSigmaAlgebra X}
     (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}
     (F : nat -> (X -> HProp) -> Type) `{!IsFiltration F}.
   Context (Xs T Ys : nat -> X -> R) `{hY : forall n, IsLp (pmeasure P) 2 (Ys n)}
@@ -200,3 +206,5 @@ Section AlmostSure.
              (threshold_lim _ (fun n => l2_inner_self_nonneg (pmeasure P) (Ys n)) l hs) ha lb hb hc S hS).
   Qed.
 End AlmostSure.
+
+End Classical.

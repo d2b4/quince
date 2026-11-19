@@ -30,6 +30,7 @@
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle
   Colimits.Quotient Spaces.Nat.Core.
 From Quince.Hierarchy Require Import FinSets Notations RangeSum Projective CRingTactic.
@@ -44,6 +45,11 @@ From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation Fi
 From Quince.MDP Require Import DvoretzkyL2 TsitsiklisNorm TsitsiklisTheorem3.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 #[local] Existing Instance measurable_R.
 
@@ -76,7 +82,7 @@ Qed.
 (** * 2. Any factor below 1 *)
 
 Section AnyFactor.
-  Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} {X : Type} `{IsSigmaAlgebra X}
+  Context `{HasTrChoice 0 nat} {X : Type} `{IsSigmaAlgebra X}
     (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}
     (F : nat -> (X -> HProp) -> Type) `{!IsFiltration F}.
   Context {n : nat} (x alpha beta w Fd Bd : nat -> Fin n -> X -> R) (C : R)
@@ -134,7 +140,7 @@ End AnyFactor.
 (** * 3. The forms with a fixed point *)
 
 Section Instances.
-  Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} {X : Type} `{IsSigmaAlgebra X}
+  Context `{HasTrChoice 0 nat} {X : Type} `{IsSigmaAlgebra X}
     (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}
     (F : nat -> (X -> HProp) -> Type) `{!IsFiltration F}.
   Context {n : nat} (x alpha w Fd : nat -> Fin n -> X -> R) (C : R)
@@ -193,3 +199,5 @@ Section Instances.
     assert (e0 : 0 * vmax_abs n (fun j => x t j z - xs j) = 0) by cring_paths. rewrite e0. exact (Rle_refl 0).
   Qed.
 End Instances.
+
+End Classical.

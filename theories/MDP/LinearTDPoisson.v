@@ -26,6 +26,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Spaces.Nat.Core.
 From Quince.Hierarchy Require Import FinSets Notations OrderedRing CRingTactic.
 From Quince.Reals Require Import Axioms Abs.
@@ -35,6 +36,11 @@ From Quince.MDP Require Import Pmf PmfExpectation StationaryNorm ChainMixing Cha
   LinearTDMean.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. The TD update given the state, affine in the parameter *)
 
@@ -187,3 +193,5 @@ Proof.
   - apply ap. apply sum_fin_ext. intro i. cring_paths.
   - rewrite sum_fin_zero. cring_paths.
 Qed.
+
+End Classical.

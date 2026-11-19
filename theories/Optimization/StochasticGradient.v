@@ -36,6 +36,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Orders
  HPropLattice Subsets RangeSum CRingTactic CFieldTactic.
@@ -48,6 +49,11 @@ From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation.
 From Quince.Optimization Require Import ConvexVec Smooth GradientDescentLinear StochasticStep.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. The expected step *)
 
@@ -63,7 +69,7 @@ Example sgd_noise_at {Om : Type} {n : nat} (g : fvec (R := R) n -> fvec n)
 
 Section Expected.
 
-  Context `{Univalence} `{ExcludedMiddle} {Om : Type} `{IsSigmaAlgebra Om}
+  Context {Om : Type} `{IsSigmaAlgebra Om}
     (P : (Om -> HProp) -> R) `{!IsProbabilityMeasure P}
     {n : nat} (g : fvec (R := R) n -> fvec (R := R) n) (xs : fvec (R := R) n)
     (X G : nat -> Om -> fvec (R := R) n).
@@ -214,7 +220,7 @@ Proof.
 Qed.
 
 (** Exact gradients are unbiased. *)
-Example isunbiasedsgd_exact `{Univalence} `{ExcludedMiddle} {Om : Type} `{IsSigmaAlgebra Om}
+Example isunbiasedsgd_exact {Om : Type} `{IsSigmaAlgebra Om}
   (P : (Om -> HProp) -> R) `{!IsProbabilityMeasure P} {n : nat}
   (g : fvec (R := R) n -> fvec (R := R) n) (xs : fvec (R := R) n)
   (X : nat -> Om -> fvec (R := R) n)
@@ -228,3 +234,5 @@ Proof.
   exact {| sgd_unbiased_iter t := z (fun w => X t w - xs) t ;
            sgd_unbiased_grad t := z (fun w => g (X t w)) t |}.
 Qed.
+
+End Classical.

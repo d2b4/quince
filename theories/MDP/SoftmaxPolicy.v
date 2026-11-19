@@ -32,6 +32,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import List Operations Notations CRingTactic.
 From Quince.Combinatorics Require Import FiniteTypes ListSum ListSumMap.
@@ -44,6 +45,11 @@ From Quince.MDP Require Import Pmf BellmanResidual StochasticPolicy
   PolicyGradient.
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Softmax weights *)
 
@@ -144,11 +150,16 @@ Section Softmax.
 
 End Softmax.
 
+End Classical.
+
 (** Each needs the context's proof that no list of actions is empty. *)
 #[export] Hint Extern 1 (lt zero (softmax_Z _ _ _)) =>
   solve [simple apply softmax_Z_pos; assumption] : positivity.
 #[export] Hint Extern 1 (le zero (softmax_weight _ _ _ _)) =>
   solve [simple apply softmax_nonneg; assumption] : positivity.
+
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 Example positivity_softmax {X : Type} {A : X -> Type} (acts : forall s, list (A s))
   (ne : forall s, acts s <> nil) (θ : forall s, A s -> R) (s : X) (a : A s)
@@ -210,3 +221,5 @@ Qed.
 Example line_at_zero {X : Type} {A : X -> Type} (θ d : forall s, A s -> R) (s : X) (a : A s)
   : line θ d 0 s a = θ s a.
 Proof. unfold line. cring_paths. Qed.
+
+End Classical.

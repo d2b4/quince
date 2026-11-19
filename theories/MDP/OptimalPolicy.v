@@ -36,6 +36,7 @@
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Notations.
 From Quince.Combinatorics Require Import FiniteTypes.
@@ -45,6 +46,11 @@ From Quince.Analysis Require Import FiniteArgmax.
 From Quince.Topology Require Import MetricLimit Contraction SupMetric.
 From Quince.MDP Require Import Pmf Mdp BellmanPolicy BellmanOptimal.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Contraction coinduction *)
 
@@ -159,3 +165,5 @@ Example isgreedy_one_action (r γ : R) (W : Unit -> R)
   : IsGreedy (A := fun _ : Unit => Unit) (fun _ _ => pmf_ret tt) (fun _ _ _ => r) γ W
       (fun _ => tt).
 Proof. intros [] []. exact (Rle_refl _). Qed.
+
+End Classical.

@@ -39,6 +39,7 @@
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle
   Spaces.Nat.Core.
 From Quince.Hierarchy Require Import FinSets Notations Orders RangeSum
@@ -54,6 +55,11 @@ From Quince.MDP Require Import DvoretzkyL2 TsitsiklisNorm JaakkolaEventually.
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 #[local] Existing Instance measurable_R.
 
 (** * 1. The weighted maximum norm *)
@@ -64,7 +70,7 @@ Definition wmax_abs (n : nat) (W v : Fin n -> R) : R := vmax_abs n (fun j => W j
 (** * 2. The rescaled process *)
 
 Section Weighted.
-  Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} {X : Type} `{IsSigmaAlgebra X}
+  Context `{HasTrChoice 0 nat} {X : Type} `{IsSigmaAlgebra X}
     (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}
     (F : nat -> (X -> HProp) -> Type) `{!IsFiltration F}.
   Context {n : nat} (W : Fin n -> R) (hW : forall i, 0 < W i)
@@ -206,3 +212,5 @@ Qed.
 (** Unit weights give the maximum norm. *)
 Example wmax_abs_one (n : nat) (v : Fin n -> R) : wmax_abs n (fun _ => 1) v = vmax_abs n (fun j => 1 * v j)
   := idpath.
+
+End Classical.

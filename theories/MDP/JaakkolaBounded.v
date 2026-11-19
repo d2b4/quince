@@ -46,6 +46,7 @@
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle
   Colimits.Quotient Spaces.Nat.Core.
 From Quince.Hierarchy Require Import FinSets Notations RangeSum OrderedSquares
@@ -64,12 +65,17 @@ From Quince.MDP Require Import DvoretzkyL2 TsitsiklisNorm TsitsiklisLemma1
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 #[local] Existing Instance measurable_R.
 
 (** * 1. The noise run and lemma 3's recursion *)
 
 Section Bounded.
-  Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} {X : Type} `{IsSigmaAlgebra X}
+  Context `{HasTrChoice 0 nat} {X : Type} `{IsSigmaAlgebra X}
     (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}
     (F : nat -> (X -> HProp) -> Type) `{!IsFiltration F}.
   Context {n : nat} (x alpha beta w Fd : nat -> Fin n -> X -> R) (g A : R)
@@ -102,7 +108,7 @@ Section Bounded.
   Lemma moment_adapted : IsAdapted F B.
   Proof.
     intros t.
-    pose proof (measurable_vmax_abs (H1 := F t) n (fun j z => x t j z)
+    pose proof (measurable_vmax_abs (H := F t) n (fun j z => x t j z)
                   (fun j => x_adapted_beta F x alpha beta w Fd mx0 ma mb mF mw hrec j t)) as m.
     pose proof (measurable_real_plus (H := F t) _ _ (IsMeasurableMap0 := measurable_real_const (H := F t) 1)
                   (IsMeasurableMap1 := m)) as m1.
@@ -232,3 +238,5 @@ Section Bounded.
     : ae (pmeasure P) (fun z => forall i, Un_cv (fun t => x t i z) 0).
   Proof. exact (jaakkola_bounded_of_noise (noise_cv_uniform eps N hT)). Qed.
 End Bounded.
+
+End Classical.

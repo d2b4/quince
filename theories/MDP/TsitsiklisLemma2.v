@@ -37,6 +37,7 @@
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Notations RangeSum CRingTactic.
 From Quince.Reals Require Import Axioms Derived Inequalities Abs
@@ -46,6 +47,11 @@ From Quince.Analysis Require Import Sequences InfiniteProduct.
 From Quince.Measure Require Import SigmaAlgebra ExtendedReal Measure AlmostEverywhere AELimit.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. The restart split *)
 
@@ -140,7 +146,7 @@ Qed.
 (** * 3. Almost surely *)
 
 Section AlmostSurely.
-  Context `{Univalence} `{ExcludedMiddle} {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
+  Context {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
     (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu}
     (W : nat -> nat -> X -> R) (alpha beta w : nat -> X -> R)
     (h0 : forall t0 x, W 0%nat t0 x = 0)
@@ -174,3 +180,5 @@ Section AlmostSurely.
              a0 al c).
   Qed.
 End AlmostSurely.
+
+End Classical.

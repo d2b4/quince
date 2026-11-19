@@ -29,6 +29,7 @@
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Colimits.Quotient
   Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Notations RangeSum OrderedSquares
@@ -46,10 +47,15 @@ From Quince.MDP Require Import DvoretzkyL2 DvoretzkyAlphaBeta.
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 #[local] Existing Instance measurable_R.
 
 Section Bounds.
-  Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} {X : Type} `{IsSigmaAlgebra X}
+  Context `{HasTrChoice 0 nat} {X : Type} `{IsSigmaAlgebra X}
     (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}
     (F : nat -> (X -> HProp) -> Type) `{!IsFiltration F}.
   Context (W w alpha beta : nat -> X -> R) `{hw : forall n, IsLp (pmeasure P) 2 (w n)}
@@ -170,3 +176,5 @@ Section Bounds.
     : ae (pmeasure P) (fun x => Un_cv (fun n => W n x) 0).
   Proof. exact (dvoretzky_alpha_beta _ (square_bound_of_tail eps N hT)). Qed.
 End Bounds.
+
+End Classical.

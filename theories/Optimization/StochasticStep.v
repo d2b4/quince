@@ -28,6 +28,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import Operations Notations Orders
  OrderedSquares HPropLattice Subsets RangeSum CRingTactic CFieldTactic.
@@ -38,6 +39,11 @@ From Quince.LinearAlgebra Require Import DotProduct EuclideanNorm.
 From Quince.Optimization Require Import ConvexVec Smooth GradientDescent GradientDescentLinear.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Two recursions on real sequences *)
 
@@ -177,3 +183,5 @@ Section StochasticStep.
   Qed.
 
 End StochasticStep.
+
+End Classical.

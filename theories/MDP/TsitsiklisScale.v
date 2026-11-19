@@ -27,6 +27,7 @@
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Notations CRingTactic.
 From Quince.Reals Require Import Axioms Derived Inequalities MinMax.
@@ -36,6 +37,11 @@ From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel
 From Quince.Probability Require Import Filtration.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. The running maximum and the scale *)
 
@@ -123,7 +129,7 @@ End Scale.
 #[local] Existing Instance measurable_R.
 
 Section Adapted.
-  Context `{Univalence} `{ExcludedMiddle} {X : Type} `{IsSigmaAlgebra X}
+  Context {X : Type} `{IsSigmaAlgebra X}
     (F : nat -> (X -> HProp) -> Type) `{!IsFiltration F}
     (m : nat -> X -> R) (mm : IsAdapted F m) (G0 eps : R) (hG0 : 0 ≤ G0) (heps : 0 ≤ eps).
 
@@ -208,3 +214,5 @@ Proof.
     pose proof (Rmult_le_pos _ _ heps hG0).
     assert (e : (1 + eps) * G0 = G0 + eps * G0) by cring_paths. rewrite e. linarith.
 Qed.
+
+End Classical.

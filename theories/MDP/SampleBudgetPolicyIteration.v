@@ -30,6 +30,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Notations CRingTactic.
 From Quince.Reals Require Import Axioms Derived Inequalities Abs
@@ -44,6 +45,11 @@ From Quince.MDP Require Import Pmf PmfExpectation Mdp BellmanPolicy BellmanOptim
   OptimalPolicy QValues PolicyImprovement PerformanceDifference SampleComplexity
   SampleBudgetLevel SampleBudgetIterates SampleBudgetQIterates.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 Section PolicyIteration.
 
@@ -149,7 +155,7 @@ End PolicyIteration.
 
 Section PluginPolicyIteration.
 
-  Context `{Univalence} `{ExcludedMiddle} {Ω : Type} `{IsSigmaAlgebra Ω}
+  Context {Ω : Type} `{IsSigmaAlgebra Ω}
     (P : (Ω -> HProp) -> R) `{!IsProbabilityMeasure P}.
 
   Context {X : Type} `{Finite X} {A : X -> Type} `{forall s, Finite (A s)}
@@ -234,3 +240,5 @@ Proof. exact (fun _ => g). Qed.
     the first rule. *)
 Example policy_iteration_dist_zero (γ d : R) : pow γ 0 * d = d.
 Proof. change (pow γ 0) with 1. cring_paths. Qed.
+
+End Classical.

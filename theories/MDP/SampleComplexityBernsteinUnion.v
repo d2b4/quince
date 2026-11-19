@@ -35,6 +35,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Subsets CRingTactic.
 From Quince.Reals Require Import Axioms Derived Inequalities Abs
@@ -50,11 +51,16 @@ From Quince.MDP Require Import Pmf PmfExpectation PmfVariance Mdp
   SampleComplexityBernstein PluginMean.
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 Section SampleComplexityBernsteinUnion.
 
-  Context `{Univalence} `{ExcludedMiddle} {Ω : Type} `{IsSigmaAlgebra Ω}
+  Context {Ω : Type} `{IsSigmaAlgebra Ω}
     (P : (Ω -> HProp) -> R) `{!IsProbabilityMeasure P}.
 
   Context {X : Type} `{Finite X} {A : X -> Type} (t : forall s, A s -> Pmf X)
@@ -212,3 +218,5 @@ Section SampleComplexityBernsteinUnion.
   Proof. exact (tr (s; h)). Qed.
 
 End SampleComplexityBernsteinUnion.
+
+End Classical.

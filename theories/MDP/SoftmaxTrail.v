@@ -24,6 +24,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
 From Quince.Hierarchy Require Import List Notations OrderedSquares CRingTactic.
 From Quince.Combinatorics Require Import FiniteTypes FiniteSum.
@@ -34,6 +35,11 @@ From Quince.MDP Require Import Pmf StochasticPolicy SoftmaxPolicy
   SoftmaxGradient SoftmaxStep SoftmaxRate SoftmaxDirection SoftmaxImprove
   SoftmaxLimits SoftmaxUnbounded BanditLists.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 Section Trail.
 
@@ -203,3 +209,5 @@ Proof. reflexivity. Qed.
 Example pay_coef_unfold (γ : R) (μ : Unit -> R) (c : R)
   : pay_coef γ μ tt c = / (1 - γ) * / (1 - γ) / (μ tt * c).
 Proof. reflexivity. Qed.
+
+End Classical.

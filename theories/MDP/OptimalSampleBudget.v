@@ -23,6 +23,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Notations OrderedSquares Subsets CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities Archimedean Abs.
@@ -35,6 +36,11 @@ From Quince.MDP Require Import Pmf PmfExpectation BellmanOptimal SampleComplexit
   OptimalSampleComplexity SampleBudgetBound SampleBudgetLevel.
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 (** * 1. The probability of the union *)
 
 #[local] Existing Instance finite_pairs.
@@ -43,7 +49,7 @@ Local Open Scope hierarchy_scope.
 
 Section OptimalSampleBudget.
 
-  Context `{Univalence} `{ExcludedMiddle} {Ω : Type} `{IsSigmaAlgebra Ω}
+  Context {Ω : Type} `{IsSigmaAlgebra Ω}
     (P : (Ω -> HProp) -> R) `{!IsProbabilityMeasure P}.
 
   Context {X : Type} `{Finite X} {A : X -> Type} `{forall s, Finite (A s)}
@@ -154,3 +160,5 @@ Section OptimalSampleBudget.
   Qed.
 
 End OptimalSampleBudget.
+
+End Classical.

@@ -29,6 +29,7 @@
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types ExcludedMiddle.
 From Quince.Hierarchy Require Import Notations CRingTactic.
 From Quince.Combinatorics Require Import FiniteSum.
@@ -40,13 +41,18 @@ From Quince.Probability Require Import ProbabilityMeasure FiniteSpace
 From Quince.MDP Require Import Pmf PmfExpectation PmfFinite.
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 #[local] Existing Instance measurable_R.
 
 (** * 1. The measure of a mass function *)
 
 Section PmfMeasure.
 
-  Context `{Univalence} `{ExcludedMiddle} {A : Type}.
+  Context {A : Type}.
 
   #[local] Instance measurable_pmf_type : Measurable A := measurable_discrete A.
   #[local] Instance issigmaalgebra_pmf_type : IsSigmaAlgebra A := issigmaalgebra_discrete A.
@@ -109,3 +115,5 @@ Section PmfMeasure.
   Qed.
 
 End PmfMeasure.
+
+End Classical.

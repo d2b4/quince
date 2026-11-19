@@ -23,6 +23,7 @@
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle
   Colimits.Quotient Spaces.Nat.Core.
 From Quince.Hierarchy Require Import FinSets Notations RangeSum OrderedSquares
@@ -38,10 +39,15 @@ From Quince.MDP Require Import DvoretzkyL2 TsitsiklisScale TsitsiklisNorm Tsitsi
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 #[local] Existing Instance measurable_R.
 
 Section Moment.
-  Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} {X : Type} `{IsSigmaAlgebra X}
+  Context `{HasTrChoice 0 nat} {X : Type} `{IsSigmaAlgebra X}
     (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}
     (F : nat -> (X -> HProp) -> Type) `{!IsFiltration F}.
   Context {n : nat} (x alpha beta w Fd : nat -> Fin n -> X -> R) (rho A B : R)
@@ -63,7 +69,7 @@ Section Moment.
   Lemma moment_bound_adapted : IsAdapted F (fun t z => A + B * (M t z * M t z)).
   Proof.
     pose proof (runmax_adapted F (fun t z => vmax_abs n (fun j => x t j z))
-                  (fun t => measurable_vmax_abs (H1 := F t) n (fun j z => x t j z)
+                  (fun t => measurable_vmax_abs (H := F t) n (fun j z => x t j z)
                               (fun j => x_adapted_beta F x alpha beta w Fd mx0 ma mb mF mw hrec j t))) as mM.
     intros t. pose proof (mM t).
     exact (measurable_real_plus (H := F t) _ _ (IsMeasurableMap0 := measurable_real_const (H := F t) A)
@@ -108,3 +114,5 @@ Section Moment.
              (fun i => moment_bound_bounded) hF hbd hrec).
   Qed.
 End Moment.
+
+End Classical.

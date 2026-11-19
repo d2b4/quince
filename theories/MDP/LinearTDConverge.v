@@ -30,6 +30,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types ExcludedMiddle.
 From Quince.Hierarchy Require Import FinSets Notations Subsets RangeSum CRingTactic.
 From Quince.Reals Require Import Axioms Derived Inequalities.
@@ -46,10 +47,15 @@ From Quince.MDP Require Import Pmf PmfExpectation PmfSelect StationaryNorm Linea
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 #[local] Existing Instance measurable_R.
 Section Converge.
 
-  Context `{Univalence} `{ExcludedMiddle} {X : Type} `{Finite X} (r : X -> R) (γ : R) {n : nat}
+  Context {X : Type} `{Finite X} (r : X -> R) (γ : R) {n : nat}
     (φ : X -> Fin n -> R).
   Context {Ω : Type} `{IsSigmaAlgebra Ω} (P : (Ω -> HProp) -> R) `{!IsProbabilityMeasure P}
     (F : nat -> (Ω -> HProp) -> Type) `{!IsFiltration F}
@@ -196,3 +202,5 @@ Section Converge.
   Qed.
 
 End Converge.
+
+End Classical.

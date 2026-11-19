@@ -31,6 +31,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core
   Truncations.SeparatedTrunc Truncations.Connectedness ExcludedMiddle
   Spaces.Nat.Core.
@@ -51,10 +52,15 @@ From Quince.MDP Require Import Pmf StationaryNorm ChainMixing LinearTDMean
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 #[local] Existing Instance measurable_R.
 Section ChainConverge.
 
-  Context `{Univalence} `{ExcludedMiddle} {X : Type} `{Finite X} (t : X -> Pmf X) {m : nat} {δ : R}
+  Context {X : Type} `{Finite X} (t : X -> Pmf X) {m : nat} {δ : R}
     {ν : Pmf X} (hd : doeblin t m δ ν) (hm : (1 <= m)%nat) (hδ : 0 < δ) (hδ1 : δ ≤ 1) (d : Pmf X)
     (hst : is_stationary d t) (r : X -> R) (γ : R) {n : nat} (φ : X -> Fin n -> R)
     (θs : Fin n -> R).
@@ -155,3 +161,5 @@ Section ChainConverge.
   Qed.
 
 End ChainConverge.
+
+End Classical.

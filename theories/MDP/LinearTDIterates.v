@@ -20,6 +20,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import FinSets Notations Orders CRingTactic.
 From Quince.Reals Require Import Axioms Derived Inequalities Abs.
@@ -34,13 +35,18 @@ From Quince.MDP Require Import LinearTDMean FiniteSelect LinearTDSample.
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 #[local] Existing Instance measurable_R.
 
 (** * 1. Measurability of functions of the parameter *)
 
 Section Measurability.
 
-  Context `{Univalence} `{ExcludedMiddle} {Ω : Type} `{Measurable Ω} `{!IsSigmaAlgebra Ω}
+  Context {Ω : Type} `{Measurable Ω} `{!IsSigmaAlgebra Ω}
     {X : Type} (r : X -> R) (γ : R) {n : nat} (φ : X -> Fin n -> R)
     (Θ : Ω -> Fin n -> R) (mΘ : forall j, IsMeasurableMap (fun z => Θ z j)).
 
@@ -73,7 +79,7 @@ End Measurability.
 
 Section Iterates.
 
-  Context `{Univalence} `{ExcludedMiddle} {X : Type} `{Finite X} (r : X -> R) (γ : R) {n : nat}
+  Context {X : Type} `{Finite X} (r : X -> R) (γ : R) {n : nat}
     (φ : X -> Fin n -> R).
   Context {Ω : Type} `{IsSigmaAlgebra Ω} (P : (Ω -> HProp) -> R) `{!IsProbabilityMeasure P}
     (F : nat -> (Ω -> HProp) -> Type) `{!IsFiltration F}
@@ -102,7 +108,7 @@ Section Iterates.
                                  (path_forall _ _ (fun z => ap (@Build_HProp (smp k z = xy)) (path_ishprop _ _)))
                                  (hsm k xy))
                     (fun xy z => td_dir r γ φ (td_iter k z) xy j)
-                    (fun xy => @measurable_td_dir _ _ Ω (F (S k)) (filtration_sigma (S k)) X r γ n φ
+                    (fun xy => @measurable_td_dir Ω (F (S k)) (filtration_sigma (S k)) X r γ n φ
                                  (fun z => td_iter k z) IH' xy j)) as ms.
       exact (@measurable_real_plus _ _ Ω (F (S k)) (filtration_sigma (S k)) _ _ (IH' j)
                (@measurable_real_scal _ _ Ω (F (S k)) (filtration_sigma (S k)) (alpha k) _ ms)).
@@ -181,7 +187,7 @@ Example td_iter_one {X : Type} (r : X -> R) (γ : R) {n : nat} (φ : X -> Fin n 
   : td_iter r γ φ smp (fun _ => 0) θ0 1 z j = θ0 j + 0 * td_dir r γ φ θ0 (smp 0%nat z) j
   := idpath.
 
-Example td_event_at `{Univalence} {X : Type} `{Finite X} {Ω : Type} (smp : nat -> Ω -> X * X)
+Example td_event_at {X : Type} `{Finite X} {Ω : Type} (smp : nat -> Ω -> X * X)
   (k : nat) (xy : X * X) (z : Ω)
   : td_event smp k xy z = Build_HProp (smp k z = xy)
   := idpath.
@@ -190,3 +196,5 @@ Example td_bound_zero {X : Type} `{Finite X} (r : X -> R) (γ : R) {n : nat} (φ
   (alpha : nat -> R) (θ0 θs : Fin n -> R)
   : td_bound r γ φ alpha θ0 θs 0 = dot (fun i => θ0 i - θs i) (fun i => θ0 i - θs i)
   := idpath.
+
+End Classical.

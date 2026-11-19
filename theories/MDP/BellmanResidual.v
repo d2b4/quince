@@ -33,6 +33,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Notations RangeSum CRingTactic.
 From Quince.Combinatorics Require Import FiniteTypes.
@@ -42,6 +43,11 @@ From Quince.Analysis Require Import Sequences LimitAlgebra Series AbsoluteSeries
   GeometricSeries FiniteMax AbelSummation.
 From Quince.MDP Require Import Pmf PmfExpectation Mdp BellmanPolicy.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 Section Discounted.
 
@@ -212,3 +218,5 @@ Proof.
   rewrite disc_expect_const. assert (hp : 0 < 1 - γ) by linarith.
   pose proof (Rinv_l _ (Rlt_neq _ hp)) as e. refine (_ @ e); cring_paths.
 Qed.
+
+End Classical.

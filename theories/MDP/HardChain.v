@@ -27,6 +27,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core.
 From Quince.Hierarchy Require Import Notations List CRingTactic CFieldTactic.
 From Quince.Combinatorics Require Import FiniteTypes.
@@ -35,6 +36,11 @@ From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import FiniteArgmax.
 From Quince.MDP Require Import Pmf PmfExpectation BellmanOptimal QValues.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. A two-point mass function *)
 
@@ -159,3 +165,5 @@ Example hc_value_sink {S Ac : Type} `{Finite Ac} (inhA : merely Ac) (p : S * Ac 
 
 Example hc_inh_stay {S Ac : Type} (inhA : merely Ac) (z : S * Ac)
   : hc_inh inhA (hc_stay z) = tr tt := idpath.
+
+End Classical.

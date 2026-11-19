@@ -19,6 +19,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics.
 From Quince.Hierarchy Require Import Notations CRingTactic CFieldTactic.
 From Quince.Combinatorics Require Import FiniteTypes.
@@ -28,6 +29,11 @@ From Quince.Analysis Require Import Sqrt.
 From Quince.MDP Require Import Pmf PmfExpectation Mdp BellmanPolicy BellmanResidual.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. The squared discount *)
 
@@ -111,3 +117,5 @@ Section Discounted.
   Qed.
 
 End Discounted.
+
+End Classical.

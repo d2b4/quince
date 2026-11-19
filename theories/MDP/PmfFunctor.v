@@ -30,6 +30,7 @@
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import List ListTheory Notations.
 From Quince.Combinatorics Require Import Permutation ListConcat.
@@ -37,6 +38,11 @@ From Quince.Reals Require Import Axioms Derived.
 From Quince.MDP Require Import Pmf.
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Flat maps and their permutations *)
 
@@ -153,3 +159,5 @@ Proof.
     refine (pmf_map_bind _ _ _ @ _). apply pmf_bind_ext. intro b. exact (pmf_map_ret _ _). }
   rewrite e. exact (pmf_bind_comm p q (fun a b => pmf_ret (b, a))).
 Qed.
+
+End Classical.

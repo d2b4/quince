@@ -24,6 +24,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import Notations CRingTactic CFieldTactic.
 From Quince.Combinatorics Require Import FiniteTypes FiniteSum FiniteSumRing.
@@ -32,6 +33,11 @@ From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import FiniteMax.
 From Quince.MDP Require Import Pmf Mdp BellmanResidual SoftmaxPartial SoftmaxGradient.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Occupancies and the mismatch coefficient *)
 
@@ -112,3 +118,5 @@ Section Examples.
   Qed.
 
 End Examples.
+
+End Classical.

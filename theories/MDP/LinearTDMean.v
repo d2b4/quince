@@ -36,6 +36,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import FinSets Notations OrderedSquares CRingTactic.
 From Quince.Reals Require Import Axioms Derived Inequalities.
@@ -46,6 +47,11 @@ From Quince.Analysis Require Import VectorBounds.
 From Quince.MDP Require Import Pmf PmfExpectation StationaryNorm.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Features, the expected update, the TD fixed point *)
 
@@ -182,3 +188,5 @@ Example td_mean_unfold {X : Type} (d : Pmf X) (t : X -> Pmf X) (r : X -> R) (γ 
     = pmf_expect d (fun s => (r s + γ * pmf_expect (t s) (fun _ => 0 + 1 * θ (inr tt))
                               - (0 + 1 * θ (inr tt))) * 1)
   := idpath.
+
+End Classical.

@@ -43,6 +43,7 @@
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle
   Spaces.Nat.Core.
 From Quince.Hierarchy Require Import FinSets Operations Notations RangeSum
@@ -58,6 +59,11 @@ From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation.
 From Quince.MDP Require Import TsitsiklisNorm JaakkolaClip JaakkolaCompare.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 #[local] Existing Instance measurable_R.
 
@@ -77,7 +83,7 @@ Example tail_le_const `{Funext} {X : Type} (c : R) (k : nat) (z : X) : tail_le (
   := fun _ => Rle_refl c.
 
 Section Tails.
-  Context `{Univalence} `{ExcludedMiddle} {X : Type} `{IsSigmaAlgebra X}
+  Context {X : Type} `{IsSigmaAlgebra X}
     (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}.
 
   Lemma measurable_tail_le (Y : nat -> X -> R) (mY : forall t, IsMeasurableMap (Y t)) (c : R) (k : nat)
@@ -191,3 +197,5 @@ Section Tails.
       rewrite prod_range_S. exact (hN m hm').
   Qed.
 End Tails.
+
+End Classical.

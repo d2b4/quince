@@ -22,6 +22,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import FinSets Operations Notations Orders
   HPropLattice Subsets OrderedSquares CRingTactic.
@@ -33,6 +34,11 @@ From Quince.Analysis Require Import Derivatives FrechetDerivative DirectionalDer
 From Quince.Analysis Require Import ConvexSet ConvexFunction ConvexTangent.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Convex sets and convex functions *)
 
@@ -175,3 +181,5 @@ Section ConvexVec.
   Qed.
 
 End ConvexVec.
+
+End Classical.

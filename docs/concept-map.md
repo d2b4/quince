@@ -165,11 +165,17 @@ same section, and the trial compiles all of them on the cuts (fixes:
 Tonelli and limit theorems, `linarith` for an `assumption` the cuts'
 universes defeat, `DensityMeasure.integral_piece_cv` through
 `lebesgue_riemann` rather than a lemma that fixes `lebesgue`'s universes,
+arguments by name). Step (8), 2026-11-18: the 13 files of
+`Optimization/` and the 165 of `MDP/` on `Reals/` in the same section,
+and the trial compiles all of them on the cuts (fixes: `clear - lem ua`
+for `clear` and `clear - h ...`, `fsum_nonneg` for a rewrite with
+`fsum_zero`, `SoftmaxRate`'s notation `softmax_iter` outside the section,
+`is_upper_bound_pred` for a qualified `Completeness.is_upper_bound`,
 arguments by name). Left: two
 `R`s cannot meet in one file, so the switch moves every file on
 `Reals/Axioms` (about 1,430) at once. Before it, the files of
-`Differential/` (173), `MDP/` (165), `Statistics/` (66), `DeepLearning/` (65),
-`Learning/` (41), `Fourier/` (40) and `Optimization/` (13) are made
+`Differential/` (173), `Statistics/` (66), `DeepLearning/` (65),
+`Learning/` (41) and `Fourier/` (40) are made
 ready the same way and checked by the same trial: `#[export] Hint`,
 `Ltac` and `Module` stay outside the section, and a `Hint Resolve` of a
 lemma that takes the hypotheses becomes `Hint Extern ... simple apply`

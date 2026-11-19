@@ -33,6 +33,7 @@
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle
   Colimits.Quotient Spaces.Nat.Core.
 From Quince.Hierarchy Require Import FinSets Notations Orders RangeSum
@@ -48,6 +49,11 @@ From Quince.MDP Require Import DvoretzkyL2 TsitsiklisNorm TsitsiklisScale Tsitsi
   TsitsiklisCombined.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 #[local] Existing Instance measurable_R.
 
@@ -66,7 +72,7 @@ Qed.
 (** The moment bound [A + B ‖xₜ‖²] at [t + N] gives the bound of [MDP/TsitsiklisCombined] for the
     process started at [N]. *)
 Section MomentShift.
-  Context `{Univalence} `{ExcludedMiddle} {X : Type} `{IsSigmaAlgebra X}
+  Context {X : Type} `{IsSigmaAlgebra X}
     (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P} (F : nat -> (X -> HProp) -> Type).
   Context {n : nat} (x w : nat -> Fin n -> X -> R) (A B : R) (N : nat) (hB : 0 ≤ B)
     (hv : forall t i, {g : X -> ennreal
@@ -101,7 +107,7 @@ Qed.
 (** * 1. The form with fixed point 0 *)
 
 Section Eventually.
-  Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} {X : Type} `{IsSigmaAlgebra X}
+  Context `{HasTrChoice 0 nat} {X : Type} `{IsSigmaAlgebra X}
     (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}
     (F : nat -> (X -> HProp) -> Type) `{!IsFiltration F}.
   Context {n : nat} (x alpha beta w Fd : nat -> Fin n -> X -> R) (rho A B C : R) (N : nat)
@@ -152,7 +158,7 @@ End Eventually.
 (** * 2. The form with a fixed point *)
 
 Section FixedEventually.
-  Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} {X : Type} `{IsSigmaAlgebra X}
+  Context `{HasTrChoice 0 nat} {X : Type} `{IsSigmaAlgebra X}
     (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}
     (F : nat -> (X -> HProp) -> Type) `{!IsFiltration F}.
   Context {n : nat} (x alpha w Fd : nat -> Fin n -> X -> R) (xs : Fin n -> R) (rho A B C : R) (N : nat)
@@ -198,3 +204,5 @@ Section FixedEventually.
     refine (ae_mono _ _ _ _ h). intros z hz i. exact (Un_cv_unshift (fun t => x t i z) (xs i) N (hz i)).
   Qed.
 End FixedEventually.
+
+End Classical.

@@ -25,6 +25,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core
   ExcludedMiddle.
 From Quince.Hierarchy Require Import List Notations CRingTactic.
@@ -39,11 +40,16 @@ Local Open Scope list_scope.
 
 #[local] Set Default Proof Using "All".
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 (** * 1. The arms below [ρ] *)
 
 Section Potential.
 
-  Context `{Funext} `{ExcludedMiddle} {B : Type} (l : list B) (ne : l <> nil) (r : B -> R)
+  Context `{Funext} {B : Type} (l : list B) (ne : l <> nil) (r : B -> R)
     (hr0 : forall b, InList b l -> 0 ≤ r b) (hr1 : forall b, InList b l -> r b ≤ 1)
     (η : R) (hη0 : 0 < η) (hη2 : η < 2)
     (astar : B) (ia : InList astar l) (hopt : forall b, InList b l -> r b ≤ r astar)
@@ -175,7 +181,7 @@ Section Potential.
         refine (Rle_trans _ _ _ (_ : _ ≤ th t a - th t astar + η * (p t a * (0 - ε))) _).
         - set (A1 := η * (p t a * (r a - V t))) in *.
           set (A2 := η * (p t astar * (r astar - V t))) in *. clearbody A1 A2.
-          clear - d1 d2. linarith.
+          clear - lem ua d1 d2. linarith.
         - refine (Rle_rewrite_l _ (Rle_refl _)). cring_paths. }
       pose proof (exp_le _ _ hd) as k1. rewrite (exp_plus (th t a - th t astar)) in k1.
       pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ (exp_pos (th t a - th t astar)))
@@ -210,3 +216,5 @@ Section Potential.
   End Stall.
 
 End Potential.
+
+End Classical.

@@ -31,6 +31,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core.
 From Quince.Hierarchy Require Import Notations CRingTactic.
 From Quince.Reals Require Import Axioms Derived Inequalities Abs
@@ -42,6 +43,11 @@ From Quince.Topology Require Import SupMetric.
 From Quince.MDP Require Import Pmf Mdp BellmanPolicy BellmanResidual
   BellmanOptimal OptimalPolicy QValues.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 Section OptimalSimulation.
 
@@ -144,3 +150,5 @@ Example pair_dev_self {X : Type} {A : X -> Type} (t : forall s, A s -> Pmf X)
   (reward : forall s, A s -> X -> R) (γ : R) (W : X -> R) (s : X) (a : A s)
   : pair_dev t t reward γ W s a = 0.
 Proof. unfold pair_dev. cring_paths. Qed.
+
+End Classical.

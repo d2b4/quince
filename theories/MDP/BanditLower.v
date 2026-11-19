@@ -25,6 +25,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core
   ExcludedMiddle.
 From Quince.Hierarchy Require Import List Notations CRingTactic.
@@ -36,11 +37,16 @@ From Quince.MDP Require Import BanditSoftmax BanditAscent BanditLists
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 (** * 1. The Łojasiewicz inequality for the optimal share *)
 
 Section Lower.
 
-  Context `{Funext} `{ExcludedMiddle} {B : Type} (l : list B) (ne : l <> nil) (r : B -> R)
+  Context `{Funext} {B : Type} (l : list B) (ne : l <> nil) (r : B -> R)
     (hr0 : forall b, InList b l -> 0 ≤ r b) (hr1 : forall b, InList b l -> r b ≤ 1)
     (η : R) (hη0 : 0 < η) (hη2 : η < 2)
     (astar : B) (ia : InList astar l) (hopt : forall b, InList b l -> r b ≤ r astar)
@@ -131,7 +137,7 @@ Section Lower.
       rewrite !Rmult_1_r in k1, k2.
       change (2 * (ascent_coef η * (c * c) * / K) ≤ 1).
       set (x := ascent_coef η * (c * c) * / K) in *. set (y := ascent_coef η * (c * c)) in *.
-      clearbody x y. clear - k1 k2 ha2. linarith. }
+      clearbody x y. clear - lem ua k1 k2 ha2. linarith. }
     refine (quadratic_recurrence_rate a ha0 ha1 (fun s => bandit_gap l r astar (th s))
               (fun s => fst (bandit_gap_bounds l ne r hr0 hr1 astar ia hopt (th s)))
               (snd (bandit_gap_bounds l ne r hr0 hr1 astar ia hopt (th O))) T (fun s _ => _)).
@@ -157,7 +163,9 @@ Section Lower.
     change (bandit_gap l r astar (th (S s))) with (r astar - V (S s)).
     unfold d, bandit_gap in k5 |- *.
     set (y := ascent_coef η * G s) in *. set (z := a * ((r astar - V s) * (r astar - V s))) in *.
-    clearbody y z. clear - k1 k5. linarith.
+    clearbody y z. clear - lem ua k1 k5. linarith.
   Qed.
 
 End Lower.
+
+End Classical.

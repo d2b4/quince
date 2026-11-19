@@ -38,6 +38,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Notations Subsets CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities
@@ -54,6 +55,11 @@ From Quince.MDP Require Import Pmf PmfExpectation Mdp QValues BellmanOptimal Opt
   PluginRuleLoss RuleBudgetParams.
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 (** * 1. The union of the two families *)
 
 #[local] Existing Instance OptimalSampleComplexity.finite_pairs.
@@ -62,7 +68,7 @@ Local Open Scope hierarchy_scope.
 
 Section RuleSampleBudget.
 
-  Context `{Univalence} `{ExcludedMiddle} {Ω : Type} `{IsSigmaAlgebra Ω}
+  Context {Ω : Type} `{IsSigmaAlgebra Ω}
     (P : (Ω -> HProp) -> R) `{!IsProbabilityMeasure P}.
 
   Context {X : Type} `{Finite X} {A : X -> Type} `{forall s, Finite (A s)}
@@ -262,3 +268,5 @@ Section RuleSampleBudget.
   Qed.
 
 End RuleSampleBudget.
+
+End Classical.

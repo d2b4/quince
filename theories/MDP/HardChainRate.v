@@ -22,6 +22,7 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core.
 From Quince.Hierarchy Require Import Notations CRingTactic CFieldTactic.
 From Quince.Combinatorics Require Import FiniteTypes.
@@ -31,6 +32,11 @@ From Quince.Analysis Require Import Exp.
 From Quince.Probability Require Import FiniteSpace BernoulliHistory TwoPointBound.
 From Quince.MDP Require Import QValues HardChain HardChainParams.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** The side conditions of [cfield_paths] here: each denominator is a
     small numeral or positive by a hypothesis in context. *)
@@ -146,3 +152,5 @@ Section HardRate.
   Qed.
 
 End HardRate.
+
+End Classical.

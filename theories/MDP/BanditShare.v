@@ -25,6 +25,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core
   ExcludedMiddle.
 From Quince.Hierarchy Require Import List Notations CRingTactic.
@@ -36,6 +37,11 @@ From Quince.MDP Require Import SoftmaxPolicy BanditSoftmax BanditAscent
   BanditLists BanditMonotone BanditEventually.
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. The optimal share *)
 
@@ -67,7 +73,7 @@ End Share.
 
 Section Lower.
 
-  Context `{Funext} `{ExcludedMiddle} {B : Type} (l : list B) (ne : l <> nil) (r : B -> R)
+  Context `{Funext} {B : Type} (l : list B) (ne : l <> nil) (r : B -> R)
     (hr0 : forall b, InList b l -> 0 ≤ r b) (hr1 : forall b, InList b l -> r b ≤ 1)
     (η : R) (hη0 : 0 < η) (hη2 : η < 2)
     (astar : B) (ia : InList astar l) (hopt : forall b, InList b l -> r b ≤ r astar)
@@ -192,7 +198,7 @@ Section Lower.
       pose proof (Rmult_le_compat_r _ _ _ b0 m1) as k2.
       assert (e2 : A0 * (A1 + B1) = A0 * A1 + A0 * B1) by cring_paths.
       assert (e3 : A1 * (A0 + B0) = A0 * A1 + A1 * B0) by cring_paths.
-      rewrite e2, e3. clear - k1 k2.
+      rewrite e2, e3. clear - lem ua k1 k2.
       set (x1 := A0 * B1) in *. set (x2 := A0 * B0) in *. set (x3 := A1 * B0) in *.
       set (x4 := A0 * A1). clearbody x1 x2 x3 x4. linarith.
     Qed.
@@ -237,3 +243,4 @@ Section Examples.
 
 End Examples.
 
+End Classical.

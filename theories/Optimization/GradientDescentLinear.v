@@ -22,6 +22,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import FinSets Operations Notations Orders
   HPropLattice Subsets CRingTactic CFieldTactic.
@@ -33,6 +34,11 @@ From Quince.Analysis Require Import Derivatives FrechetDerivative Gradient Vecto
 From Quince.Optimization Require Import ConvexVec Smooth.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Strong convexity and the PL inequality *)
 
@@ -105,3 +111,5 @@ Proof.
   refine (Rle_rewrite_l (ltac:(cring_paths) : 0 = 0 * (f x - fs)) _).
   exact (Rmult_le_pos _ _ h (Rlt_le_incl _ _ (Rinv_pos _ Rlt_0_2))).
 Qed.
+
+End Classical.

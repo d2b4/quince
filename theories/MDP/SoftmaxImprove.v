@@ -32,6 +32,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types ExcludedMiddle.
 From Quince.Hierarchy Require Import List Notations CRingTactic CFieldTactic.
 From Quince.Combinatorics Require Import FiniteTypes ListSum ListSumMap
@@ -43,6 +44,11 @@ From Quince.MDP Require Import Pmf BellmanPolicy BellmanResidual OptimalPolicy
   SoftmaxDirection SoftmaxGradient SoftmaxStep.
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. The discounted visits bounded *)
 
@@ -84,7 +90,7 @@ End Visits.
 
 Section Improve.
 
-  Context `{Funext} `{ExcludedMiddle} {X : Type} `{Finite X} {A : X -> Type}
+  Context `{Funext} {X : Type} `{Finite X} {A : X -> Type}
     (t : forall s, A s -> Pmf X) (reward : forall s, A s -> X -> R)
     (hr0 : forall s a y, 0 ≤ reward s a y) (hr1 : forall s a y, reward s a y ≤ 1)
     (acts : forall s, list (A s)) (ne : forall s, acts s <> nil)
@@ -156,9 +162,9 @@ Section Improve.
   (** The values rise at every state. *)
   Theorem softmax_improve_value (x : X) : V x ≤ V' x.
   Proof.
-    refine (@contraction_coinduction_le _ _ _
+    refine (contraction_coinduction_le
               (pol_bellman t reward acts pol' γ) γ
-              (iscontraction_bellman_op _ _ γ hγ0 hγ1 _)
+              (IsContraction0 := iscontraction_bellman_op _ _ γ hγ0 hγ1 _)
               (fun W W' h => bellman_op_mono _ _ γ hγ0 _ W W' h) V'
               (ltv_bellman_fixed _ _ γ hγ0 hγ1 _) V _ x).
     intros y. rewrite pol_bellman_expand. exact (state_improve y).
@@ -200,3 +206,5 @@ Qed.
 (** At [γ = 0] the step [1/4] is within the bound [2]. *)
 Example step_size_admissible_0 : step_size 0 ≤ 2 * ((1 - 0) * (1 - 0)).
 Proof. exact (snd (step_size_admissible 0 (Rle_refl 0) Rlt_0_1)). Qed.
+
+End Classical.

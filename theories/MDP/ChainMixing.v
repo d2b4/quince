@@ -36,6 +36,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations CRingTactic.
 From Quince.Reals Require Import Axioms Derived Abs Pow.
@@ -44,6 +45,11 @@ From Quince.Analysis Require Import Sequences LimitAlgebra LimitOrder PowLimit.
 From Quince.MDP Require Import Pmf PmfExpectation StationaryNorm.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. The action of n steps *)
 
@@ -220,3 +226,5 @@ Example stationary_jump {X : Type} (ν : Pmf X) : is_stationary ν (fun _ => ν)
 Proof.
   intro f. rewrite pmf_expect_bind. exact (pmf_expect_const ν _).
 Qed.
+
+End Classical.

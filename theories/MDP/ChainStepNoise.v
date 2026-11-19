@@ -20,6 +20,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Notations Subsets CRingTactic.
 From Quince.Reals Require Import Axioms Derived Inequalities Abs
@@ -34,10 +35,15 @@ From Quince.MDP Require Import Pmf PmfExpectation PmfSelect StationaryNorm Finit
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 #[local] Existing Instance measurable_R.
 Section StepNoise.
 
-  Context `{Univalence} `{ExcludedMiddle} {X : Type} `{Finite X} (t : X -> Pmf X).
+  Context {X : Type} `{Finite X} (t : X -> Pmf X).
 
   (** * 1. The centred step indicator *)
 
@@ -139,7 +145,9 @@ End StepNoise.
 (** * 3. Examples *)
 
 (** The centred step indicator unfolds to the two point indicators. *)
-Example chain_step_ind_at `{Univalence} {X : Type} `{Finite X} (t : X -> Pmf X) {Ω : Type}
+Example chain_step_ind_at {X : Type} `{Finite X} (t : X -> Pmf X) {Ω : Type}
   (s : nat -> Ω -> X) (x y : X) (z : Ω)
   : chain_step_ind t s 0 x y z = point_ind (s 0%nat z) x * (point_ind (s 1%nat z) y - chain_prob t x y)
   := idpath.
+
+End Classical.

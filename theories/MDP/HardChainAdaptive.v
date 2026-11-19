@@ -41,6 +41,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core.
 From Quince.Hierarchy Require Import Notations CRingTactic CFieldTactic.
 From Quince.Combinatorics Require Import FiniteTypes FiniteSum FiniteSumRing.
@@ -52,6 +53,11 @@ From Quince.Probability Require Import FiniteSpace BernoulliHistory TwoPointBoun
 From Quince.MDP Require Import HardChain HardChainParams HardChainRate
   HardChainPairs.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** The side conditions of [cfield_paths] here: positive by the context,
     or a product of [2]s. *)
@@ -238,3 +244,5 @@ Example only_high_value {Z : Type} `{DecidablePaths Z} (z z' : Z)
 
 (** On the pairs of [Bool], the model moving [true] leaves [false] low. *)
 Example only_high_other : only_high true false = false := idpath.
+
+End Classical.

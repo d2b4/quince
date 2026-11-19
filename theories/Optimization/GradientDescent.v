@@ -29,6 +29,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Spaces.Nat.Core.
 From Quince.Hierarchy Require Import FinSets Operations Notations Orders
   HPropLattice Subsets RangeSum CRingTactic CFieldTactic.
@@ -40,6 +41,11 @@ From Quince.Analysis Require Import Derivatives FrechetDerivative Gradient.
 From Quince.Optimization Require Import ConvexVec Smooth.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. The step and its iterates *)
 
@@ -212,3 +218,5 @@ Proof.
   apply path_forall; intro i. change (x i + - (/ L * (L * x i)) = 0).
   cfield_paths. repeat split; positivity.
 Qed.
+
+End Classical.

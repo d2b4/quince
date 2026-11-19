@@ -28,6 +28,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core
   ExcludedMiddle.
 From Quince.Hierarchy Require Import List Notations CRingTactic.
@@ -39,6 +40,11 @@ From Quince.Analysis Require Import Sequences MonotoneConvergence Exp.
 From Quince.MDP Require Import Pmf StochasticPolicy SoftmaxPolicy
   SoftmaxGradient SoftmaxStep SoftmaxRate SoftmaxLimits.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** Sign facts of products, which [linarith] does not prove. *)
 Lemma mult_pos_neg' (u q : R) (hu : 0 < u) (hq : q < 0) : u * q < 0.
@@ -52,7 +58,7 @@ Proof. exact (mult_pos_neg' _ _ hu (mult_pos_neg' _ _ hv hq)). Qed.
 
 Section Scores.
 
-  Context `{Funext} `{ExcludedMiddle} {X : Type} `{Finite X} {A : X -> Type}
+  Context `{Funext} {X : Type} `{Finite X} {A : X -> Type}
     (t : forall s, A s -> Pmf X) (reward : forall s, A s -> X -> R)
     (hr0 : forall s a y, 0 ≤ reward s a y) (hr1 : forall s a y, reward s a y ≤ 1)
     (acts : forall s, list (A s)) (ne : forall s, acts s <> nil)
@@ -165,7 +171,7 @@ End Scores.
 
 Section Examples.
 
-  Context `{Funext} `{ExcludedMiddle} {X : Type} `{Finite X} {A : X -> Type}
+  Context `{Funext} {X : Type} `{Finite X} {A : X -> Type}
     (t : forall s, A s -> Pmf X) (reward : forall s, A s -> X -> R)
     (acts : forall s, list (A s)) (ne : forall s, acts s <> nil)
     (γ : R) (hγ0 : 0 ≤ γ) (hγ1 : γ < 1) (μ : X -> R) (η : R)
@@ -180,3 +186,5 @@ Section Examples.
   Proof. exact (weight_pos t reward acts ne γ hγ0 hγ1 μ η θ1 0 x a). Qed.
 
 End Examples.
+
+End Classical.

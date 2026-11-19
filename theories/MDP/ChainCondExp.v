@@ -22,6 +22,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle
   Colimits.Quotient Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Notations Subsets Projective.
@@ -36,11 +37,16 @@ From Quince.MDP Require Import Pmf PmfSelect ChainMixing ChainProcess
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 #[local] Existing Instance measurable_R.
 
 Section CondExp.
 
-  Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} {X : Type} `{Finite X}
+  Context `{HasTrChoice 0 nat} {X : Type} `{Finite X}
     (t : X -> Pmf X).
   Context {Ω : Type} `{IsSigmaAlgebra Ω} (P : (Ω -> HProp) -> R) `{!IsProbabilityMeasure P}
     (F : nat -> (Ω -> HProp) -> Type) `{!IsFiltration F} (s : nat -> Ω -> X)
@@ -102,7 +108,7 @@ End CondExp.
 
 Section Examples.
 
-  Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} {X : Type} `{Finite X}
+  Context `{HasTrChoice 0 nat} {X : Type} `{Finite X}
     {Ω : Type} `{IsSigmaAlgebra Ω} (P : (Ω -> HProp) -> R) `{!IsProbabilityMeasure P}
     (F : nat -> (Ω -> HProp) -> Type) `{!IsFiltration F} (s : nat -> Ω -> X)
     (hs : forall k x, F k (chain_event s k x)).
@@ -113,3 +119,5 @@ Section Examples.
     := idpath.
 
 End Examples.
+
+End Classical.

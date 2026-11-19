@@ -35,6 +35,7 @@
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Notations CRingTactic.
 From Quince.Combinatorics Require Import FiniteTypes.
@@ -44,6 +45,11 @@ From Quince.Analysis Require Import FiniteArgmax.
 From Quince.Topology Require Import MetricLimit Contraction SupMetric.
 From Quince.MDP Require Import Pmf PmfExpectation Mdp BellmanPolicy.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 Section Optimal.
 
@@ -130,3 +136,5 @@ Proof.
   unfold bellman_max_op. rewrite (amax_at _ _ tt (fun 'tt => Rle_refl _)).
   unfold act_value. rewrite !pmf_expect_ret. reflexivity.
 Qed.
+
+End Classical.

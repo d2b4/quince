@@ -120,3 +120,15 @@ is written and when to add one.
   (Core.Tr 0) nat`, so a grep of their output for `HasTrChoice` calls the
   hypothesis unused: look for `HasOChoice`, and confirm by compiling a scratch
   copy without it (2026-11-06).
+
+## Sections
+
+- "The reference `softmax_iter` was not found in the current
+  environment" in a file importing one whose statements were moved into
+  `Section Classical`: a `Notation` without `Local` at the top of a
+  section ends with it. Close the section before the notation and open
+  it again after (MDP/SoftmaxRate). A qualified `Completeness.is_upper_bound`
+  is not found on the cuts, where `Reals/Completeness` re-exports the
+  name from `Reals/Dedekind`: write what the notation abbreviates,
+  `@CompleteField.is_upper_bound_pred R R_le` (MDP/SoftmaxVanish)
+  (2026-11-18).

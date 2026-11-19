@@ -41,6 +41,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import Notations CRingTactic.
 From Quince.Combinatorics Require Import FiniteTypes.
@@ -48,6 +49,11 @@ From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriang
 From Quince.Numbers Require Import Linarith.
 From Quince.MDP Require Import Pmf PmfExpectation Mdp BellmanPolicy QValues BellmanResidual.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 Section PerformanceDifference.
 
@@ -178,3 +184,5 @@ Example simulation_self {X : Type} `{Finite X} {A : X -> Type}
   : disc_expect t γ hγ0 hγ1 σ s (fun x => backup t reward γ hγ0 hγ1 σ t x
                                           - backup t reward γ hγ0 hγ1 σ t x) = 0.
 Proof. refine ((simulation t t reward γ hγ0 hγ1 σ s)^ @ _). cring_paths. Qed.
+
+End Classical.

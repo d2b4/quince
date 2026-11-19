@@ -36,6 +36,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core.
 From Quince.Hierarchy Require Import Notations CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities Abs AbsTriangle Dist
@@ -47,6 +48,11 @@ From Quince.Topology Require Import SupMetric.
 From Quince.MDP Require Import Pmf Mdp BellmanOptimal OptimalPolicy QValues
   SampleBudgetQIterates.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 Section GreedyQLoss.
 
@@ -155,3 +161,5 @@ Proof. intros s []. destruct (σ s). exact (Rle_refl _). Qed.
 (** At [k = 0] the bound of [q_iterate_greedy_value] is [2B/(1 - γ)]. *)
 Example q_iterate_greedy_zero (γ B : R) : 2 * (pow γ 0 * B) * / (1 - γ) = 2 * B * / (1 - γ).
 Proof. change (pow γ 0) with 1. cring_paths. Qed.
+
+End Classical.

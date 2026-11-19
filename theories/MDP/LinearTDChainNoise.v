@@ -28,6 +28,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import FinSets Notations Subsets CRingTactic.
 From Quince.Reals Require Import Axioms Derived Inequalities Abs
@@ -45,10 +46,15 @@ From Quince.MDP Require Import Pmf PmfExpectation StationaryNorm ChainMixing
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 #[local] Existing Instance measurable_R.
 Section ChainNoise.
 
-  Context `{Univalence} `{ExcludedMiddle} {X : Type} `{Finite X} (t : X -> Pmf X) {m : nat} {δ : R}
+  Context {X : Type} `{Finite X} (t : X -> Pmf X) {m : nat} {δ : R}
     {ν : Pmf X} (hd : doeblin t m δ ν) (hm : (1 <= m)%nat) (hδ : 0 < δ) (hδ1 : δ ≤ 1) (d : Pmf X)
     (hst : is_stationary d t) (r : X -> R) (γ : R) {n : nat} (φ : X -> Fin n -> R)
     (θs : Fin n -> R).
@@ -196,3 +202,5 @@ Section Examples.
     := idpath.
 
 End Examples.
+
+End Classical.
