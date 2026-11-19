@@ -299,3 +299,37 @@ split landed in step (18)).
 ## Known defects, in the order the process takes them
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
+
+**S9-15.** The partial-fractions files of section 9's rows Polynomials over
+a commutative ring (b1) to (b3), landed 2026-11-17, prove general lemmas
+that belong to the files of their subject, the defect class of S16-11:
+`ismonicdeg_mult` (a product of monic polynomials of degrees `m` and `d` is
+monic of degree `m + d`) and `deg_lt_mult_monic_r` in
+`Algebra/PartialFractionsEval`, while `IsMonicDeg`,
+`ismonicdeg_one` and `pcoeff_mult_monic` are in `Algebra/PolyDegree`,
+section 3; `eval_npow` (`PartialFractionsDef`) and `eval_minus`
+(`PartialFractions`), while `eval_plus`, `eval_mult` and `eval_const` are in
+`Algebra/PolyRoots`; `npow_nonzero` (`PartialFractionsDef`) and
+`decfield_inv_npow` (`PartialFractionsEval`), facts of any decidable field,
+while the decidable field's lemmas (`decfield_mult_nonzero`,
+`decfield_inv_unique`) are in `Hierarchy/DecField`; and
+`PartialFractionsUnique.paths_of_minus`, which restates
+`group_eq_of_op_inv` at polynomials. Each is used only in the file that
+proves it, so the next file needing one will not find it:
+`LinearAlgebra/LinearFactors.ismonicdeg_prod_linear_factor` already reproves
+the product case by hand (twelve lines of coefficient rewriting, where
+induction with `ismonicdeg_mult` and `ismonicdeg_linear_factor` takes two),
+`LinearAlgebra/CharPoly` (line 89) unfolds `eval_minus` inline, and
+`Analysis/ComplexSeries.Cnpow_neq_0` states `npow_nonzero` again for `C`,
+which is a decidable field (`Complex.C_decfield`) under the same two
+hypotheses.
+What it costs: duplicates that grow with each file over polynomials or
+fields. Builds on it: only the partial-fractions files use the stranded
+lemmas. Fix, in one batch: move `ismonicdeg_mult` and
+`deg_lt_mult_monic_r` to `PolyDegree` section 3, `eval_npow` and
+`eval_minus` to `PolyRoots` beside `eval_mult`, and `npow_nonzero` and
+`decfield_inv_npow` to `Hierarchy/DecField`, statements unchanged;
+replace `paths_of_minus` by `group_eq_of_op_inv`; prove `ismonicdeg_prod_linear_factor` from
+`ismonicdeg_mult`; and check whether `Cnpow_neq_0` follows from
+`npow_nonzero` at `C_decfield` without changing its assumptions, replacing
+its proof if so.

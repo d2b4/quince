@@ -24,18 +24,21 @@ is written and when to add one.
     variables: they are unbound, or there are no goals. Start from a
     preamble with the variables as explicit arguments.
   (2026-11-13)
-- `rocq_start` on a file timing out, `memory_exhausted` or "Stack
-  overflow": it checks the whole file, so a slow or broken proof anywhere
-  in it, or an `Example ... := idpath` on numbers near `16⁸` in unary
-  `nat`, stops it. Start from a preamble with the file's text up to the
-  target, and run the statement with `rocq_check`. The server refuses
-  paths outside the repository; a scratch copy goes in `_scratch/`,
-  which dune skips, and is deleted before committing (2026-11-13).
-- `memory_exhausted`, or a compile over 4 GB, on a `Drel` built by
-  `drel_and` from `Defined` parts and checked against a named
-  `Definition` of the relation: `Qed` parts, an unfolded statement and
-  `drel_equiv` with an `idmap` iff bring it to 2 GB, which a 2 GB cap
-  still kills (2026-10-31).
+- `rocq_start` or `rocq_check` timing out, `memory_exhausted` or "Stack
+  overflow". The causes, and what to do:
+  - A start on a file checks the whole file, so a slow or broken proof
+    anywhere in it, or an `Example ... := idpath` on numbers near `16⁸`
+    in unary `nat`, stops every call on that file. Start from a preamble
+    with the file's text up to the target, and run the statement with
+    `rocq_check`. The server refuses paths outside the repository; a
+    scratch copy goes in `_scratch/`, which dune skips, and is deleted
+    before committing (2026-11-13).
+  - The step itself runs out of memory, as a compile killed with status
+    137 does: do not retry it unchanged. A `Drel` built by `drel_and`
+    from `Defined` parts and checked against a named `Definition` of the
+    relation took over 4 GB; `Qed` parts, an unfolded statement and
+    `drel_equiv` with an `idmap` iff bring it to 2 GB, which a 2 GB cap
+    still kills (2026-10-31).
 - `rocq_query` with several commands returning only one error: it stops
   at the first that fails. Query unsure names in a call of their own;
   where `About` prints hundreds of universe names (25,000 characters for
