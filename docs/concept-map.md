@@ -221,3 +221,28 @@ says so.
 ## Known defects, in the order the process takes them
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
+
+**S25-7.** Section 25's rows The fundamental theorem of algebra (b1), (b2)
+and (b3) say their files have "no `ExcludedMiddle`", and (b3) exists to give
+a root "as a value, without `ExcludedMiddle`", apart from (a)'s. The files
+take none today only because `Reals/Axioms` posits a decidable order: their
+proofs decide paths and order in `R` (`dec_paths` in `KneserSeq.root_of_limit`,
+`Rle_lt_dec` in `root_bound` and `root_lt_1`, the top coefficient found by
+deciding paths in `KneserFta`), and on the cuts `Reals/Dedekind`'s
+`R_archimedean_field` and `Rinv`, which give those decisions, take
+`ExcludedMiddle`. Once the gap "The Dedekind cuts as the reals" switches
+`R`, the per-theorem bindings it requires make `fta` take `ExcludedMiddle`
+like (a)'s theorem, and the three rows claim what the files no longer give.
+The note "no `ExcludedMiddle`" stands on about fifty rows of
+sections 2, 4, 5, 6, 14, 15 and 23, relative to the same axioms, and the
+gap's "Left:" list does not include rechecking them. What it costs: a reader
+of the map takes (b3) for a constructive theorem, and the switch leaves
+the notes false with nothing to flag them. Builds on it: nothing in
+`theories/` imports `KneserFta`; the hint `docs/hints/25-complex.md` repeats
+the claim. Fix, in one batch: say in each such note that it holds under
+`Reals/Axioms`' decidable order (in section 25's three rows, the hint, and
+the headers of `CSqrt`, `COddRoot`, `CRoot` and `KneserFta`, which say
+so), add the recheck of every
+row's note to the gap's "Left:" list, and say in (b3) that on the cuts it
+gives nothing (a) does not unless Geuvers, Wiedijk and Zwanenburg's
+apartness form is followed over `Numbers/CutsConstructiveReals`.
