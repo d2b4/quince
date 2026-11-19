@@ -81,7 +81,7 @@ Section ChainIterates.
   Local Notation ev := (chain_event s).
   Local Notation HH hst := (td_H t hd hm hδ hδ1 d r γ φ θs hst).
   Local Notation θ := (td_iter r γ φ (chain_pair s) alpha θ0).
-  Local Notation KH hst := (td_KH t hd hm hδ hδ1 d hst r γ φ θs).
+  Local Notation KH hst := (td_KH t hd hm hδ hδ1 d r γ φ θs hst).
   Local Notation mu := (pmeasure P).
 
   (** * 2. The iterates along the chain *)
@@ -111,19 +111,19 @@ Section ChainIterates.
   Lemma td_KH_nonneg `{lem : ExcludedMiddle} `{ua : Univalence}
       (hst : is_stationary d t) : 0 ≤ (KH hst).
   Proof.
-    pose proof (td_KA_nonneg t hd hm hδ hδ1 d hst γ φ). pose proof (td_KG_nonneg t hd hm hδ hδ1 d hst r γ φ θs).
+    pose proof (td_KA_nonneg t hd hm hδ hδ1 d γ φ hst). pose proof (td_KG_nonneg t hd hm hδ hδ1 d r γ φ θs hst).
     unfold td_KH.
-    set (a := td_KA t hd hm hδ hδ1 d hst γ φ) in *. set (g := td_KG t hd hm hδ hδ1 d hst r γ φ θs) in *.
+    set (a := td_KA t hd hm hδ hδ1 d γ φ hst) in *. set (g := td_KG t hd hm hδ hδ1 d r γ φ θs hst) in *.
     linarith.
   Qed.
 
   Lemma td_KR_nonneg `{lem : ExcludedMiddle} `{ua : Univalence}
-      (hst : is_stationary d t) : 0 ≤ td_KR t hd hm hδ hδ1 d hst r γ φ θs.
+      (hst : is_stationary d t) : 0 ≤ td_KR t hd hm hδ hδ1 d r γ φ θs hst.
   Proof.
-    pose proof (td_KA_nonneg t hd hm hδ hδ1 d hst γ φ). pose proof (td_KG_nonneg t hd hm hδ hδ1 d hst r γ φ θs).
+    pose proof (td_KA_nonneg t hd hm hδ hδ1 d γ φ hst). pose proof (td_KG_nonneg t hd hm hδ hδ1 d r γ φ θs hst).
     pose proof (td_K0_nonneg r γ φ θs). pose proof (td_K1_nonneg γ φ).
     unfold td_KR.
-    set (a := td_KA t hd hm hδ hδ1 d hst γ φ) in *. set (g := td_KG t hd hm hδ hδ1 d hst r γ φ θs) in *.
+    set (a := td_KA t hd hm hδ hδ1 d γ φ hst) in *. set (g := td_KG t hd hm hδ hδ1 d r γ φ θs hst) in *.
     set (k0 := td_K0 r γ φ θs) in *. set (k1 := td_K1 γ φ) in *.
     assert (p : 0 ≤ (3 + a) * (k0 + k1)) by (apply Rmult_le_pos; linarith).
     linarith.
@@ -140,7 +140,7 @@ Section ChainIterates.
                   (fun x => measurable_td_H t hd hm hδ hδ1 d r γ φ θs (fun z => θ k z) hst mθ x)) as mH.
     refine (integrable_bounded P _ ((KH hst) * (1 + td_bound r γ φ alpha θ0 θs k))
               (fun z => _)).
-    refine (Rle_trans _ _ _ (td_H_bound t hd hm hδ hδ1 d hst r γ φ θs (θ k z) (s k z)) _).
+    refine (Rle_trans _ _ _ (td_H_bound t hd hm hδ hδ1 d r γ φ θs hst (θ k z) (s k z)) _).
     apply Rmult_le_compat_l; [exact (td_KH_nonneg hst) |].
     pose proof (td_bound_ge r γ φ (chain_pair s) alpha θ0 θs ha0 k z). linarith.
   Qed.

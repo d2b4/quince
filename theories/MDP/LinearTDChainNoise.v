@@ -115,7 +115,7 @@ Section ChainNoise.
   Definition td_chain_q_bound `{lem : ExcludedMiddle} `{ua : Univalence}
       (hst : is_stationary d t) (k : nat) : R
     := td_K0 r γ φ θs + (1 + td_K1 γ φ) * td_bound r γ φ alpha θ0 θs k
-       + td_KH t hd hm hδ hδ1 d hst r γ φ θs * (1 + td_bound r γ φ alpha θ0 θs k).
+       + td_KH t hd hm hδ hδ1 d r γ φ θs hst * (1 + td_bound r γ φ alpha θ0 θs k).
 
   Lemma td_chain_q_abs `{lem : ExcludedMiddle} `{ua : Univalence}
       (hst : is_stationary d t)
@@ -123,11 +123,11 @@ Section ChainNoise.
   Proof.
     unfold td_chain_q, td_chain_q_bound.
     pose proof (td_inner_abs_le r γ φ θs (θ k z) (x, y)) as h1.
-    pose proof (td_H_bound t hd hm hδ hδ1 d hst r γ φ θs (θ k z) y) as h2.
+    pose proof (td_H_bound t hd hm hδ hδ1 d r γ φ θs hst (θ k z) y) as h2.
     pose proof (td_bound_ge r γ φ (chain_pair s) alpha θ0 θs ha0 k z) as hb.
     pose proof (td_K1_nonneg γ φ) as k1.
     pose proof (td_KH_nonneg t hd hm hδ hδ1 d r γ φ θs hst) as kh.
-    set (KH := td_KH t hd hm hδ hδ1 d hst r γ φ θs) in *.
+    set (KH := td_KH t hd hm hδ hδ1 d r γ φ θs hst) in *.
     set (HV := (HH hst) (θ k z) y) in *.
     set (V := dot (fun i => θ k z i - θs i) (fun i => θ k z i - θs i)) in *.
     set (B := td_bound r γ φ alpha θ0 θs k) in *.

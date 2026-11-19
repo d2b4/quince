@@ -631,6 +631,12 @@ Step (52), 2026-11-19: six more (`Differential/StokesHalfReading`,
 `HalfAtlasExtDeriv`, `ManifoldCylinderOp`, `SecondVariation`,
 `Measure/CondExpOrder`, `LpTelescope`), with the calls in 2 other
 files given the new order. Left: 86 files with a `Section Classical`.
+Step (53), 2026-11-19: four more, the chain that ends in
+`td_chain_converges` (`MDP/LinearTDChainBound`, `LinearTDChainSets`,
+`LinearTDChainShift`, `LinearTDChainConverge`), with `hst`,
+`IsProbabilityMeasure`, `hs`, `hmk` and `hsmall` on the declarations as
+in `LinearTDChainNoise`, and the calls in 2 other files given the new
+order. Left: 82 files with a `Section Classical`.
 Owner request, 2026-11-18 (docs/process/decisions.md, "split the
 reals' structure"): finish the switch first, then split `Reals/Dedekind`
 into a constructive layer (ring, strict order, apartness, Archimedean

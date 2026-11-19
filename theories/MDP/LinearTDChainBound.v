@@ -42,20 +42,14 @@ From Quince.MDP Require Import Pmf StationaryNorm ChainMixing
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section Bounds.
 
   Context `{Funext} {X : Type} `{Finite X} (t : X -> Pmf X) {m : nat} {δ : R} {ν : Pmf X}
-    (hd : doeblin t m δ ν) (hm : (1 <= m)%nat) (hδ : 0 < δ) (hδ1 : δ ≤ 1) (d : Pmf X)
-    (hst : is_stationary d t) (r : X -> R) (γ : R) {n : nat} (φ : X -> Fin n -> R)
-    (θs : Fin n -> R).
+    (hd : doeblin t m δ ν) (hm : (1 <= m)%nat) (hδ : 0 < δ) (hδ1 : δ ≤ 1) (d : Pmf X) (r : X -> R)
+    (γ : R) {n : nat} (φ : X -> Fin n -> R) (θs : Fin n -> R).
 
-  Local Notation G := (td_poisson t hd hm hδ hδ1 d hst r γ φ).
-  Local Notation HH := (td_H t hd hm hδ hδ1 d r γ φ θs hst).
+  Local Notation G hst := (td_poisson t hd hm hδ hδ1 d hst r γ φ).
+  Local Notation HH hst := (td_H t hd hm hδ hδ1 d r γ φ θs hst).
   Local Notation dir := (td_dir r γ φ).
   Local Notation err θ := (fun i => θ i - θs i).
   Local Notation V θ := (dot (err θ) (err θ)).
@@ -63,58 +57,70 @@ Section Bounds.
   (** * 1. The size of the perturbation *)
 
   (** [Â(x)], the linear part of [Ĝ(·, x)]. *)
-  Definition td_Amat (x : X) : Fin n -> Fin n -> R
+  Definition td_Amat `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hst : is_stationary d t) (x : X) : Fin n -> Fin n -> R
     := fun j i => poisson_centred t hd hm hδ hδ1 d hst (td_coef_A t γ φ j i) x.
 
-  Definition td_KG : R := fsum (fun x => dot (G θs x) (G θs x)).
+  Definition td_KG `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hst : is_stationary d t) : R := fsum (fun x => dot ((G hst) θs x) ((G hst) θs x)).
 
-  Definition td_KA : R := fsum (fun x => matrix_bound (td_Amat x)).
+  Definition td_KA `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hst : is_stationary d t) : R := fsum (fun x => matrix_bound (td_Amat hst x)).
 
-  Definition td_KH : R := 1 + 3 * td_KA + 3 * td_KG.
+  Definition td_KH `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hst : is_stationary d t) : R := 1 + 3 * (td_KA hst) + 3 * (td_KG hst).
 
-  Lemma td_KG_ge (x : X) : dot (G θs x) (G θs x) ≤ td_KG.
-  Proof. exact (fsum_term_le (fun y => dot (G θs y) (G θs y)) (fun y => dot_self_nonneg _) x). Qed.
+  Lemma td_KG_ge `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hst : is_stationary d t) (x : X) : dot ((G hst) θs x) ((G hst) θs x) ≤ (td_KG hst).
+  Proof. exact (fsum_term_le (fun y => dot ((G hst) θs y) ((G hst) θs y)) (fun y => dot_self_nonneg _) x). Qed.
 
-  Lemma td_KA_ge (x : X) : matrix_bound (td_Amat x) ≤ td_KA.
-  Proof. exact (fsum_term_le (fun y => matrix_bound (td_Amat y)) (fun y => matrix_bound_nonneg _) x). Qed.
+  Lemma td_KA_ge `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hst : is_stationary d t) (x : X) : matrix_bound (td_Amat hst x) ≤ (td_KA hst).
+  Proof. exact (fsum_term_le (fun y => matrix_bound (td_Amat hst y)) (fun y => matrix_bound_nonneg _) x). Qed.
 
-  Lemma td_KG_nonneg : 0 ≤ td_KG.
+  Lemma td_KG_nonneg `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hst : is_stationary d t) : 0 ≤ (td_KG hst).
   Proof. exact (fsum_nonneg _ (fun y => dot_self_nonneg _)). Qed.
 
-  Lemma td_KA_nonneg : 0 ≤ td_KA.
+  Lemma td_KA_nonneg `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hst : is_stationary d t) : 0 ≤ (td_KA hst).
   Proof. exact (fsum_nonneg _ (fun y => matrix_bound_nonneg _)). Qed.
 
   (** [Ĝ(θ, x) = Ĝ(θs, x) + Â(x) (θ - θs)]. *)
-  Lemma td_G_split (θ : Fin n -> R) (x : X)
-    : G θ x = fun j => G θs x j + sum_fin n (fun i => td_Amat x j i * (θ i - θs i)).
+  Lemma td_G_split `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hst : is_stationary d t) (θ : Fin n -> R) (x : X)
+    : (G hst) θ x = fun j => (G hst) θs x j + sum_fin n (fun i => (td_Amat hst) x j i * (θ i - θs i)).
   Proof.
     apply path_forall. intro j.
     pose proof (td_poisson_minus t hd hm hδ hδ1 d hst r γ φ θ θs x j) as e.
-    transitivity ((G θ x j - G θs x j) + G θs x j); [cring_paths |].
+    transitivity (((G hst) θ x j - (G hst) θs x j) + (G hst) θs x j); [cring_paths |].
     rewrite e. unfold td_Amat. cring_paths.
   Qed.
 
-  Theorem td_G_bound (θ : Fin n -> R) (x : X)
-    : dot (G θ x) (G θ x) ≤ 3 * td_KG + 3 * (td_KA * V θ).
+  Theorem td_G_bound `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hst : is_stationary d t) (θ : Fin n -> R) (x : X)
+    : dot ((G hst) θ x) ((G hst) θ x) ≤ 3 * (td_KG hst) + 3 * (td_KA hst * V θ).
   Proof.
-    rewrite (td_G_split θ x).
+    rewrite (td_G_split hst θ x).
     refine (Rle_trans _ _ _ (dot_plus_sq_le _ _) _).
-    pose proof (matrix_apply_bound (td_Amat x) (err θ)) as h1.
-    change (dot (fun j => sum_fin n (fun i => td_Amat x j i * err θ i))
-              (fun j => sum_fin n (fun i => td_Amat x j i * err θ i))
-            ≤ matrix_bound (td_Amat x) * dot (err θ) (err θ)) in h1.
-    pose proof (Rmult_le_compat_r _ _ _ (dot_self_nonneg (err θ)) (td_KA_ge x)) as h2.
-    pose proof (td_KG_ge x). cbv beta in h1. linarith.
+    pose proof (matrix_apply_bound (td_Amat hst x) (err θ)) as h1.
+    change (dot (fun j => sum_fin n (fun i => (td_Amat hst) x j i * err θ i))
+              (fun j => sum_fin n (fun i => (td_Amat hst) x j i * err θ i))
+            ≤ matrix_bound (td_Amat hst x) * dot (err θ) (err θ)) in h1.
+    pose proof (Rmult_le_compat_r _ _ _ (dot_self_nonneg (err θ)) (td_KA_ge hst x)) as h2.
+    pose proof (td_KG_ge hst x). cbv beta in h1. linarith.
   Qed.
 
-  Theorem td_H_bound (θ : Fin n -> R) (x : X) : Rabs (HH θ x) ≤ td_KH * (1 + V θ).
+  Theorem td_H_bound `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hst : is_stationary d t)
+      (θ : Fin n -> R) (x : X) : Rabs ((HH hst) θ x) ≤ (td_KH hst) * (1 + V θ).
   Proof.
     unfold td_H. refine (Rle_trans _ _ _ (dot_abs_le _ _) _).
-    pose proof (td_G_bound θ x) as h1. pose proof (dot_self_nonneg (err θ)) as v0.
-    pose proof td_KA_nonneg as a0. pose proof td_KG_nonneg as g0.
+    pose proof (td_G_bound hst θ x) as h1. pose proof (dot_self_nonneg (err θ)) as v0.
+    pose proof (td_KA_nonneg hst) as a0. pose proof (td_KG_nonneg hst) as g0.
     pose proof (Rmult_le_pos _ _ g0 v0) as p0.
-    assert (e : td_KH * (1 + V θ) = V θ + 3 * td_KG + 3 * (td_KA * V θ)
-                                    + (1 + 3 * td_KA + 3 * (td_KG * V θ)))
+    assert (e : td_KH hst * (1 + V θ) = V θ + 3 * (td_KG hst) + 3 * (td_KA hst * V θ)
+                                    + (1 + 3 * (td_KA hst) + 3 * (td_KG hst * V θ)))
       by (unfold td_KH; cring_paths).
     rewrite e. linarith.
   Qed.
@@ -124,40 +130,44 @@ Section Bounds.
   Local Notation K0 := (td_K0 r γ φ θs).
   Local Notation K1 := (td_K1 γ φ).
 
-  Definition td_KR : R := K0 + K1 + 3 * td_KG + 3 * td_KA + 3 + (3 + td_KA) * (K0 + K1).
+  Definition td_KR `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hst : is_stationary d t)
+      : R := K0 + K1 + 3 * (td_KG hst) + 3 * (td_KA hst) + 3 + (3 + (td_KA hst)) * (K0 + K1).
 
   (** [H(θ', y) - H(θ, y) = α dᵀ Ĝ(θ, y) + α (θ' - θs)ᵀ Â(y) d]. *)
-  Lemma td_H_step (α : R) (θ : Fin n -> R) (x y : X)
-    : HH (td_next r γ φ α θ x y) y - HH θ y
-      = α * dot (dir θ (x, y)) (G θ y)
+  Lemma td_H_step `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hst : is_stationary d t) (α : R) (θ : Fin n -> R) (x y : X)
+    : (HH hst) (td_next r γ φ α θ x y) y - (HH hst) θ y
+      = α * dot (dir θ (x, y)) ((G hst) θ y)
         + α * dot (err (td_next r γ φ α θ x y))
-                   (fun j => sum_fin n (fun i => td_Amat y j i * dir θ (x, y) i)).
+                   (fun j => sum_fin n (fun i => (td_Amat hst) y j i * dir θ (x, y) i)).
   Proof.
     set (θ' := td_next r γ φ α θ x y).
-    assert (eG : forall j, G θ' y j
-                           = G θ y j + α * sum_fin n (fun i => td_Amat y j i * dir θ (x, y) i)).
+    assert (eG : forall j, (G hst) θ' y j
+                           = (G hst) θ y j + α * sum_fin n (fun i => (td_Amat hst) y j i * dir θ (x, y) i)).
     { intro j. pose proof (td_poisson_minus t hd hm hδ hδ1 d hst r γ φ θ' θ y j) as e.
       rewrite sum_fin_mult_l.
-      transitivity (G θ y j + (G θ' y j - G θ y j)); [cring_paths |].
+      transitivity ((G hst) θ y j + ((G hst) θ' y j - (G hst) θ y j)); [cring_paths |].
       rewrite e. apply ap. apply sum_fin_ext. intro i. unfold θ', td_next, td_Amat. cring_paths. }
     unfold td_H, dot. rewrite !sum_fin_mult_l, sum_fin_minus, <- sum_fin_plus.
     apply sum_fin_ext. intro j. rewrite eG. unfold θ', td_next. cring_paths.
   Qed.
 
-  Theorem td_H_step_bound (α : R) (θ : Fin n -> R) (x y : X) (hα0 : 0 ≤ α) (hα1 : α ≤ 1)
-    : Rabs (HH (td_next r γ φ α θ x y) y - HH θ y) ≤ α * (td_KR * (1 + V θ)).
+  Theorem td_H_step_bound `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hst : is_stationary d t) (α : R) (θ : Fin n -> R) (x y : X) (hα0 : 0 ≤ α) (hα1 : α ≤ 1)
+    : Rabs ((HH hst) (td_next r γ φ α θ x y) y - (HH hst) θ y) ≤ α * (td_KR hst * (1 + V θ)).
   Proof.
-    rewrite td_H_step.
+    rewrite (td_H_step hst).
     set (dd := dir θ (x, y)).
-    set (Ad := fun j => sum_fin n (fun i => td_Amat y j i * dd i)).
+    set (Ad := fun j => sum_fin n (fun i => (td_Amat hst) y j i * dd i)).
     set (e' := err (td_next r γ φ α θ x y)).
     pose proof (td_dir_bound r γ φ θs θ (x, y)) as hD. change (dot dd dd ≤ K0 + K1 * V θ) in hD.
-    pose proof (td_G_bound θ y) as hG.
-    pose proof (dot_abs_le dd (G θ y)) as h1.
+    pose proof (td_G_bound hst θ y) as hG.
+    pose proof (dot_abs_le dd ((G hst) θ y)) as h1.
     pose proof (dot_abs_le e' Ad) as h2.
-    pose proof (matrix_apply_bound (td_Amat y) dd) as h3.
-    change (dot Ad Ad ≤ matrix_bound (td_Amat y) * dot dd dd) in h3.
-    pose proof (Rmult_le_compat_r _ _ _ (dot_self_nonneg dd) (td_KA_ge y)) as h4.
+    pose proof (matrix_apply_bound (td_Amat hst y) dd) as h3.
+    change (dot Ad Ad ≤ matrix_bound (td_Amat hst y) * dot dd dd) in h3.
+    pose proof (Rmult_le_compat_r _ _ _ (dot_self_nonneg dd) (td_KA_ge hst y)) as h4.
     pose proof (dot_self_nonneg dd) as d0. pose proof (dot_self_nonneg (err θ)) as v0.
     (* [|θ' - θs|² ≤ 3 V + 3 |d|²] *)
     assert (h5 : dot e' e' ≤ 3 * V θ + 3 * dot dd dd).
@@ -179,44 +189,45 @@ Section Bounds.
     refine (Rle_trans _ _ _ (Rabs_triang _ _) _).
     rewrite !Rabs_mult, (Rabs_pos_eq α hα0).
     pose proof (td_K0_nonneg r γ φ θs) as k0. pose proof (td_K1_nonneg γ φ) as k1.
-    pose proof td_KA_nonneg as ka. pose proof td_KG_nonneg as kg.
+    pose proof (td_KA_nonneg hst) as ka. pose proof (td_KG_nonneg hst) as kg.
     pose proof (Rmult_le_compat_l _ _ _ ka hD) as h6.
-    assert (e6 : td_KA * (K0 + K1 * V θ) = td_KA * K0 + td_KA * K1 * V θ) by cring_paths.
+    assert (e6 : td_KA hst * (K0 + K1 * V θ) = (td_KA hst) * K0 + (td_KA hst) * K1 * V θ) by cring_paths.
     rewrite e6 in h6.
-    assert (hS : Rabs (dot dd (G θ y)) + Rabs (dot e' Ad)
-                 ≤ 4 * K0 + 4 * (K1 * V θ) + 3 * td_KG + 3 * (td_KA * V θ) + 3 * V θ
-                   + td_KA * K0 + td_KA * K1 * V θ) by linarith.
-    assert (e : td_KR * (1 + V θ)
-                = (4 * K0 + 4 * (K1 * V θ) + 3 * td_KG + 3 * (td_KA * V θ) + 3 * V θ
-                   + td_KA * K0 + td_KA * K1 * V θ)
-                  + ((4 * K0 + 3 * td_KG + td_KA * K0) * V θ
-                     + (4 * K1 + 3 * td_KA + 3 + td_KA * K1))) by (unfold td_KR; cring_paths).
-    assert (p1 : 0 ≤ (4 * K0 + 3 * td_KG + td_KA * K0) * V θ).
+    assert (hS : Rabs (dot dd ((G hst) θ y)) + Rabs (dot e' Ad)
+                 ≤ 4 * K0 + 4 * (K1 * V θ) + 3 * (td_KG hst) + 3 * (td_KA hst * V θ) + 3 * V θ
+                   + (td_KA hst) * K0 + (td_KA hst) * K1 * V θ) by linarith.
+    assert (e : td_KR hst * (1 + V θ)
+                = (4 * K0 + 4 * (K1 * V θ) + 3 * (td_KG hst) + 3 * (td_KA hst * V θ) + 3 * V θ
+                   + (td_KA hst) * K0 + (td_KA hst) * K1 * V θ)
+                  + ((4 * K0 + 3 * (td_KG hst) + (td_KA hst) * K0) * V θ
+                     + (4 * K1 + 3 * (td_KA hst) + 3 + (td_KA hst) * K1))) by (unfold td_KR; cring_paths).
+    assert (p1 : 0 ≤ (4 * K0 + 3 * (td_KG hst) + (td_KA hst) * K0) * V θ).
     { apply Rmult_le_pos; [| exact v0]. pose proof (Rmult_le_pos _ _ ka k0). linarith. }
-    assert (p2 : 0 ≤ 4 * K1 + 3 * td_KA + 3 + td_KA * K1)
+    assert (p2 : 0 ≤ 4 * K1 + 3 * (td_KA hst) + 3 + (td_KA hst) * K1)
       by (pose proof (Rmult_le_pos _ _ ka k1); linarith).
-    assert (hT : Rabs (dot dd (G θ y)) + Rabs (dot e' Ad) ≤ td_KR * (1 + V θ))
+    assert (hT : Rabs (dot dd ((G hst) θ y)) + Rabs (dot e' Ad) ≤ (td_KR hst) * (1 + V θ))
       by (rewrite e; linarith).
-    transitivity (α * (Rabs (dot dd (G θ y)) + Rabs (dot e' Ad))); [right; cring_paths |].
+    transitivity (α * (Rabs (dot dd ((G hst) θ y)) + Rabs (dot e' Ad))); [right; cring_paths |].
     exact (Rmult_le_compat_l _ _ _ hα0 hT).
   Qed.
 
   (** The remainder of [LinearTDChainStep], for [0 ≤ α' ≤ α ≤ 1]. *)
-  Theorem td_remainder_bound (α α' : R) (θ : Fin n -> R) (x y : X) (h0 : 0 ≤ α') (h1 : α' ≤ α)
+  Theorem td_remainder_bound `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hst : is_stationary d t) (α α' : R) (θ : Fin n -> R) (x y : X) (h0 : 0 ≤ α') (h1 : α' ≤ α)
     (h2 : α ≤ 1)
-    : Rabs (α' * HH (td_next r γ φ α θ x y) y - α * HH θ y)
-      ≤ (α' * α * td_KR + (α - α') * td_KH) * (1 + V θ).
+    : Rabs (α' * (HH hst) (td_next r γ φ α θ x y) y - α * (HH hst) θ y)
+      ≤ (α' * α * (td_KR hst) + (α - α') * (td_KH hst)) * (1 + V θ).
   Proof.
-    set (H' := HH (td_next r γ φ α θ x y) y). set (H0' := HH θ y).
+    set (H' := (HH hst) (td_next r γ φ α θ x y) y). set (H0' := (HH hst) θ y).
     assert (e : α' * H' - α * H0' = α' * (H' - H0') + (α' - α) * H0') by cring_paths.
     rewrite e. refine (Rle_trans _ _ _ (Rabs_triang _ _) _).
     rewrite !Rabs_mult, (Rabs_pos_eq α' h0), (Rabs_minus_sym α' α), (Rabs_pos_eq (α - α'))
       by linarith.
-    pose proof (Rmult_le_compat_l _ _ _ h0 (td_H_step_bound α θ x y ltac:(linarith) h2)) as q1.
+    pose proof (Rmult_le_compat_l _ _ _ h0 (td_H_step_bound hst α θ x y ltac:(linarith) h2)) as q1.
     assert (hd' : 0 ≤ α - α') by linarith.
-    pose proof (Rmult_le_compat_l _ _ _ hd' (td_H_bound θ y)) as q2.
-    assert (e2 : (α' * α * td_KR + (α - α') * td_KH) * (1 + V θ)
-                 = α' * (α * (td_KR * (1 + V θ))) + (α - α') * (td_KH * (1 + V θ)))
+    pose proof (Rmult_le_compat_l _ _ _ hd' (td_H_bound hst θ y)) as q2.
+    assert (e2 : (α' * α * (td_KR hst) + (α - α') * (td_KH hst)) * (1 + V θ)
+                 = α' * (α * (td_KR hst * (1 + V θ))) + (α - α') * (td_KH hst * (1 + V θ)))
       by cring_paths.
     rewrite e2. unfold H', H0'. linarith.
   Qed.
@@ -226,7 +237,8 @@ End Bounds.
 (** * 3. Examples *)
 
 (** At [θ = θs] the perturbation [H] vanishes. *)
-Example td_H_at_fixed `{Funext} {X : Type} `{Finite X} (t : X -> Pmf X) {m : nat} {δ : R}
+Example td_H_at_fixed `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{Funext} {X : Type} `{Finite X} (t : X -> Pmf X) {m : nat} {δ : R}
   {ν : Pmf X} (hd : doeblin t m δ ν) (hm : (1 <= m)%nat) (hδ : 0 < δ) (hδ1 : δ ≤ 1) (d : Pmf X)
   (hst : is_stationary d t) (r : X -> R) (γ : R) {n : nat} (φ : X -> Fin n -> R)
   (θs : Fin n -> R) (x : X)
@@ -237,15 +249,14 @@ Proof.
 Qed.
 
 (** The constant [KH] is at least one. *)
-Example td_KH_ge_1 `{Funext} {X : Type} `{Finite X} (t : X -> Pmf X) {m : nat} {δ : R}
+Example td_KH_ge_1 `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{Funext} {X : Type} `{Finite X} (t : X -> Pmf X) {m : nat} {δ : R}
   {ν : Pmf X} (hd : doeblin t m δ ν) (hm : (1 <= m)%nat) (hδ : 0 < δ) (hδ1 : δ ≤ 1) (d : Pmf X)
   (hst : is_stationary d t) (r : X -> R) (γ : R) {n : nat} (φ : X -> Fin n -> R)
   (θs : Fin n -> R)
-  : 1 ≤ td_KH t hd hm hδ hδ1 d hst r γ φ θs.
+  : 1 ≤ td_KH t hd hm hδ hδ1 d r γ φ θs hst.
 Proof.
-  unfold td_KH. pose proof (td_KA_nonneg t hd hm hδ hδ1 d hst γ φ) as a.
-  pose proof (td_KG_nonneg t hd hm hδ hδ1 d hst r γ φ θs) as b.
+  unfold td_KH. pose proof (td_KA_nonneg t hd hm hδ hδ1 d γ φ hst) as a.
+  pose proof (td_KG_nonneg t hd hm hδ hδ1 d r γ φ θs hst) as b.
   linarith.
 Qed.
-
-End Classical.
