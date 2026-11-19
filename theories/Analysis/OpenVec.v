@@ -12,7 +12,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import ExcludedMiddle Types.Universe.
+From HoTT Require Import Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core.
 From Quince.Hierarchy Require Import FinSets Operations Notations Orders.
 From Quince.Reals Require Import Axioms Inequalities.
@@ -20,11 +20,6 @@ From Quince.Algebra Require Import FreeModule.
 From Quince.LinearAlgebra Require Import DotProduct.
 
 Local Open Scope hierarchy_scope.
-
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** [U] is open when each of its points is the centre of a ball
     [dot k k < r] inside [U]. *)
@@ -37,7 +32,5 @@ Example isopenvec_at {n : nat} (U : fvec (R := R) n -> HProp)
   := idpath.
 
 (** The whole space is open. *)
-Lemma isopenvec_full {n : nat} : IsOpenVec (n := n) (fun _ => Build_HProp Unit).
+Lemma isopenvec_full `{ua : Univalence} {n : nat} : IsOpenVec (n := n) (fun _ => Build_HProp Unit).
 Proof. intros y _. apply tr. exists 1. exact (Rlt_0_1, fun _ _ => tt). Qed.
-
-End Classical.

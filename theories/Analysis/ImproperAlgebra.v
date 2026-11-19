@@ -25,14 +25,10 @@ From Quince.Analysis Require Import Sequences LimitAlgebra UniformContinuity Int
   Improper ImproperLine.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Pointwise equality *)
 
-Lemma improper_ext (f g : R -> R) (l : R) (e : forall x, f x = g x)
+Lemma improper_ext `{lem : ExcludedMiddle} `{ua : Univalence}
+  (f g : R -> R) (l : R) (e : forall x, f x = g x)
   : is_improper f l -> is_improper g l.
 Proof.
   intros [pf hl].
@@ -48,7 +44,7 @@ Qed.
 
 (** * 2. Sums and scalars *)
 
-Lemma improper_plus (f g : R -> R) (l m : R)
+Lemma improper_plus `{lem : ExcludedMiddle} `{ua : Univalence} (f g : R -> R) (l m : R)
   : is_improper f l -> is_improper g m -> is_improper (fun y => f y + g y) (l + m).
 Proof.
   intros [pf hl] [pg hm].
@@ -67,7 +63,7 @@ Proof.
              (Rle_trans _ _ _ (Rmax_r _ _) hB)).
 Qed.
 
-Lemma improper_scal (k : R) (f : R -> R) (l : R)
+Lemma improper_scal `{lem : ExcludedMiddle} `{ua : Univalence} (k : R) (f : R -> R) (l : R)
   : is_improper f l -> is_improper (fun y => k * f y) (k * l).
 Proof.
   intros [pf hl].
@@ -83,7 +79,8 @@ Qed.
 
 (** * 3. Order *)
 
-Lemma improper_le (f g : R -> R) (l m : R) (hfg : forall y, f y ≤ g y)
+Lemma improper_le `{lem : ExcludedMiddle} `{ua : Univalence}
+  (f g : R -> R) (l m : R) (hfg : forall y, f y ≤ g y)
   : is_improper f l -> is_improper g m -> l ≤ m.
 Proof.
   intros [pf hl] [pg hm].
@@ -104,7 +101,6 @@ Proof.
   pose proof Rlt_0_2 as p2. cfield_paths. exact (Rlt_neq _ p2).
 Qed.
 
-Example improper_scal_zero (f : R -> R) (l : R) (h : is_improper f l)
+Example improper_scal_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+  (f : R -> R) (l : R) (h : is_improper f l)
   : is_improper (fun y => 0 * f y) (0 * l) := improper_scal 0 f l h.
-
-End Classical.

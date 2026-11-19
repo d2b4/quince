@@ -27,23 +27,19 @@ From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriang
 From Quince.Numbers Require Import Linarith.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Halves *)
 
-Lemma Rhalf_pos (eps : R) : 0 < eps -> 0 < eps / 2.
+Lemma Rhalf_pos `{lem : ExcludedMiddle} `{ua : Univalence} (eps : R) : 0 < eps -> 0 < eps / 2.
 Proof. intro. linarith. Qed.
 
-Lemma Rhalf_sum (eps : R) : eps / 2 + eps / 2 = eps.
+Lemma Rhalf_sum `{lem : ExcludedMiddle} `{ua : Univalence} (eps : R) : eps / 2 + eps / 2 = eps.
 Proof.
   refine (_ @ ap (mult eps) (Rinv_l 2 (Rlt_neq 2 Rlt_0_2)) @ Rmult_1_r eps). cring_paths.
 Qed.
 
 (** The midpoint of [m] and [l], seen from either end. *)
-Lemma Rhalf_mid (l m : R) : m + (l - m) / 2 = l - (l - m) / 2.
+Lemma Rhalf_mid `{lem : ExcludedMiddle} `{ua : Univalence}
+  (l m : R) : m + (l - m) / 2 = l - (l - m) / 2.
 Proof.
   transitivity (m + ((l - m) / 2 + (l - m) / 2) - (l - m) / 2).
   - cring_paths.
@@ -52,29 +48,32 @@ Qed.
 
 (** * 2. [Un_cv]; constants, extensionality, shifts *)
 
-Definition Un_cv (u : nat -> R) (l : R) : Type
+Definition Un_cv `{lem : ExcludedMiddle} `{ua : Univalence} (u : nat -> R) (l : R) : Type
   := forall eps : R, 0 < eps
      -> merely {N : nat & forall n : nat, (N <= n)%nat -> Rdist (u n) l < eps}.
 
-Global Instance ishprop_Un_cv `{Funext} (u : nat -> R) (l : R) : IsHProp (Un_cv u l).
+Global Instance ishprop_Un_cv `{lem : ExcludedMiddle} `{ua : Univalence}
+  `{Funext} (u : nat -> R) (l : R) : IsHProp (Un_cv u l).
 Proof. unfold Un_cv. exact _. Qed.
 
-Lemma Un_cv_const (c : R) : Un_cv (fun _ => c) c.
+Lemma Un_cv_const `{lem : ExcludedMiddle} `{ua : Univalence} (c : R) : Un_cv (fun _ => c) c.
 Proof.
   intros eps Heps. apply tr. exists 0%nat. intros n _.
   exact (Rlt_rewrite_l (Rdist_eq c)^ Heps).
 Qed.
 
-Example Un_cv_example : Un_cv (fun _ => 0) 0 := Un_cv_const 0.
+Example Un_cv_example `{lem : ExcludedMiddle} `{ua : Univalence}
+  : Un_cv (fun _ => 0) 0 := Un_cv_const 0.
 
-Lemma Un_cv_ext (u v : nat -> R) (l : R) (h : forall n, u n = v n) : Un_cv u l -> Un_cv v l.
+Lemma Un_cv_ext `{lem : ExcludedMiddle} `{ua : Univalence}
+  (u v : nat -> R) (l : R) (h : forall n, u n = v n) : Un_cv u l -> Un_cv v l.
 Proof.
   intros Hu eps Heps.
   refine (Trunc_rec _ (Hu eps Heps)). intros [N HN]. apply tr. exists N. intros n Hn.
   exact (Rlt_rewrite_l (ap (fun w => Rdist w l) (h n)) (HN n Hn)).
 Qed.
 
-Lemma Un_cv_shift (u : nat -> R) (l : R) (k : nat)
+Lemma Un_cv_shift `{lem : ExcludedMiddle} `{ua : Univalence} (u : nat -> R) (l : R) (k : nat)
   : Un_cv u l -> Un_cv (fun n => u (n + k)%nat) l.
 Proof.
   intros Hu eps Heps.
@@ -82,7 +81,7 @@ Proof.
   exact (HN (n + k)%nat (leq_trans Hn (leq_add_r n k))).
 Qed.
 
-Lemma Un_cv_unshift (u : nat -> R) (l : R) (k : nat)
+Lemma Un_cv_unshift `{lem : ExcludedMiddle} `{ua : Univalence} (u : nat -> R) (l : R) (k : nat)
   : Un_cv (fun n => u (n + k)%nat) l -> Un_cv u l.
 Proof.
   intros Hu eps Heps.
@@ -94,18 +93,21 @@ Qed.
 Definition nat_add_1 (n : nat) : (n + 1)%nat = S n
   := nat_add_succ_r n 0 @ ap S (nat_add_zero_r n).
 
-Lemma Un_cv_shift_S (u : nat -> R) (l : R) : Un_cv u l -> Un_cv (fun n => u (S n)) l.
+Lemma Un_cv_shift_S `{lem : ExcludedMiddle} `{ua : Univalence}
+  (u : nat -> R) (l : R) : Un_cv u l -> Un_cv (fun n => u (S n)) l.
 Proof.
   intro Hu. exact (Un_cv_ext _ _ _ (fun n => ap u (nat_add_1 n)) (Un_cv_shift u l 1 Hu)).
 Qed.
 
-Lemma Un_cv_unshift_S (u : nat -> R) (l : R) : Un_cv (fun n => u (S n)) l -> Un_cv u l.
+Lemma Un_cv_unshift_S `{lem : ExcludedMiddle} `{ua : Univalence}
+  (u : nat -> R) (l : R) : Un_cv (fun n => u (S n)) l -> Un_cv u l.
 Proof.
   intro Hu. exact (Un_cv_unshift u l 1 (Un_cv_ext _ _ _ (fun n => ap u (nat_add_1 n)^) Hu)).
 Qed.
 
 (** A subsequence along indices with [m ≤ φ m] has the same limit. *)
-Lemma Un_cv_subseq (u : nat -> R) (l : R) (φ : nat -> nat) (hφ : forall m, (m <= φ m)%nat)
+Lemma Un_cv_subseq `{lem : ExcludedMiddle} `{ua : Univalence}
+  (u : nat -> R) (l : R) (φ : nat -> nat) (hφ : forall m, (m <= φ m)%nat)
   : Un_cv u l -> Un_cv (fun m => u (φ m)) l.
 Proof.
   intros hu eps he. refine (Trunc_functor (-1) _ (hu eps he)). intros [N hN].
@@ -114,20 +116,23 @@ Qed.
 
 (** * 3. Uniqueness of the limit *)
 
-Lemma Rle_0_epsilon (x : R) (h : forall eps : R, 0 < eps -> x < eps) : x ≤ 0.
+Lemma Rle_0_epsilon `{lem : ExcludedMiddle} `{ua : Univalence}
+  (x : R) (h : forall eps : R, 0 < eps -> x < eps) : x ≤ 0.
 Proof.
   destruct (Rle_lt_dec x 0) as [p | p].
   - exact p.
   - exact (Empty_rec (Rlt_irrefl x (h x p))).
 Qed.
 
-Lemma cond_eq (x y : R) (h : forall eps : R, 0 < eps -> Rdist x y < eps) : x = y.
+Lemma cond_eq `{lem : ExcludedMiddle} `{ua : Univalence}
+  (x y : R) (h : forall eps : R, 0 < eps -> Rdist x y < eps) : x = y.
 Proof.
   apply (fst (Rdist_refl x y)).
   exact (Rle_antisym _ _ (Rle_0_epsilon _ h) (Rdist_pos x y)).
 Qed.
 
-Lemma UL_sequence (u : nat -> R) (l1 l2 : R) : Un_cv u l1 -> Un_cv u l2 -> l1 = l2.
+Lemma UL_sequence `{lem : ExcludedMiddle} `{ua : Univalence}
+  (u : nat -> R) (l1 l2 : R) : Un_cv u l1 -> Un_cv u l2 -> l1 = l2.
 Proof.
   intros H1 H2. apply cond_eq. intros eps Heps.
   refine (Trunc_rec _ (H1 (eps / 2) (Rhalf_pos eps Heps))). intros [N1 HN1].
@@ -137,5 +142,3 @@ Proof.
   - exact (Rlt_rewrite_l (Rdist_sym _ _) (HN1 _ (leq_nat_max_l N1 N2))).
   - exact (HN2 _ (leq_nat_max_r N1 N2)).
 Qed.
-
-End Classical.

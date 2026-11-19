@@ -28,14 +28,9 @@ From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences LimitAlgebra.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Limits respect the order *)
 
-Lemma Un_cv_le (u v : nat -> R) (l m : R)
+Lemma Un_cv_le `{lem : ExcludedMiddle} `{ua : Univalence} (u v : nat -> R) (l m : R)
   : Un_cv u l -> Un_cv v m -> (forall n, u n ≤ v n) -> l ≤ m.
 Proof.
   intros Hu Hv Huv.
@@ -49,15 +44,17 @@ Proof.
   exact (Rle_lt_trans _ _ _ (Huv _) H2).
 Qed.
 
-Lemma Un_cv_le_const (u : nat -> R) (l c : R) : Un_cv u l -> (forall n, u n ≤ c) -> l ≤ c.
+Lemma Un_cv_le_const `{lem : ExcludedMiddle} `{ua : Univalence}
+  (u : nat -> R) (l c : R) : Un_cv u l -> (forall n, u n ≤ c) -> l ≤ c.
 Proof. intros Hu H. exact (Un_cv_le u (fun _ => c) l c Hu (Un_cv_const c) H). Qed.
 
-Lemma Un_cv_ge_const (u : nat -> R) (l c : R) : Un_cv u l -> (forall n, c ≤ u n) -> c ≤ l.
+Lemma Un_cv_ge_const `{lem : ExcludedMiddle} `{ua : Univalence}
+  (u : nat -> R) (l c : R) : Un_cv u l -> (forall n, c ≤ u n) -> c ≤ l.
 Proof. intros Hu H. exact (Un_cv_le (fun _ => c) u c l (Un_cv_const c) Hu H). Qed.
 
 (** * 2. The squeeze theorem *)
 
-Lemma Un_cv_squeeze (u v w : nat -> R) (l : R)
+Lemma Un_cv_squeeze `{lem : ExcludedMiddle} `{ua : Univalence} (u v w : nat -> R) (l : R)
   : Un_cv u l -> Un_cv w l -> (forall n, u n ≤ v n) -> (forall n, v n ≤ w n) -> Un_cv v l.
 Proof.
   intros Hu Hw Huv Hvw eps Heps.
@@ -73,7 +70,8 @@ Proof.
 Qed.
 
 (** A sequence whose squares are bounded by one tending to 0 tends to 0. *)
-Lemma sq_le_cv_zero (u v : nat -> R) (h : forall k, u k * u k ≤ v k) (hv : Un_cv v 0)
+Lemma sq_le_cv_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+  (u v : nat -> R) (h : forall k, u k * u k ≤ v k) (hv : Un_cv v 0)
   : Un_cv u 0.
 Proof.
   intros eps heps. refine (Trunc_functor (-1) _ (hv (eps * eps) (Rmult_lt_0_compat _ _ heps heps))).
@@ -90,7 +88,7 @@ Qed.
 
 (** * 3. The Archimedean limit *)
 
-Lemma Un_cv_inv_INR : Un_cv (fun n => / INR (S n)) 0.
+Lemma Un_cv_inv_INR `{lem : ExcludedMiddle} `{ua : Univalence} : Un_cv (fun n => / INR (S n)) 0.
 Proof.
   intros eps Heps.
   refine (Trunc_rec _ (Rinv_INR_lt eps Heps)). intros [N HN].
@@ -99,7 +97,8 @@ Proof.
   exact ((Rdist_0_r _ @ Rabs_pos_eq _ (Rlt_le_incl _ _ (Rinv_pos _ (INR_S_pos n))))^).
 Qed.
 
-Lemma Un_cv_inv_INR_mult (c : R) : Un_cv (fun n => / INR (S n) * c) 0.
+Lemma Un_cv_inv_INR_mult `{lem : ExcludedMiddle} `{ua : Univalence}
+  (c : R) : Un_cv (fun n => / INR (S n) * c) 0.
 Proof.
   pose proof (CV_mult _ _ _ _ Un_cv_inv_INR (Un_cv_const c)) as t.
   assert (q : 0 * c = 0) by cring_paths.
@@ -108,7 +107,7 @@ Qed.
 
 (** * 4. Eventually constant and eventually positive sequences *)
 
-Lemma cv_eventually (u : nat -> R) (l : R)
+Lemma cv_eventually `{lem : ExcludedMiddle} `{ua : Univalence} (u : nat -> R) (l : R)
   (h : merely {N : nat & forall n, (N <= n)%nat -> u n = l})
   : Un_cv u l.
 Proof.
@@ -117,12 +116,11 @@ Proof.
 Qed.
 
 (** A sequence with a positive limit is eventually positive. *)
-Lemma cv_eventually_pos (u : nat -> R) (l : R) (c : Un_cv u l) (hl : 0 < l)
+Lemma cv_eventually_pos `{lem : ExcludedMiddle} `{ua : Univalence}
+  (u : nat -> R) (l : R) (c : Un_cv u l) (hl : 0 < l)
   : merely {N : nat & forall n, (N <= n)%nat -> 0 < u n}.
 Proof.
   pose proof (c l hl) as h. strip_truncations. destruct h as [N h]. apply tr. exists N.
   intros n hn. pose proof (h n hn) as k. unfold Rdist in k.
   pose proof (Rabs_opp_le (u n - l)). linarith.
 Qed.
-
-End Classical.

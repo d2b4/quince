@@ -27,15 +27,10 @@ From Quince.Analysis Require Import Exp ExpPolyDecay.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The exponential of an absolute value *)
 
 (** [e^{λ|x|} ≤ e^{λx} + e^{-λx}] for [λ ≥ 0]. *)
-Lemma exp_abs_le (lam x : R) (hl : 0 ≤ lam)
+Lemma exp_abs_le `{lem : ExcludedMiddle} `{ua : Univalence} (lam x : R) (hl : 0 ≤ lam)
   : exp (lam * Rabs x) ≤ exp (lam * x) + exp (- (lam * x)).
 Proof.
   destruct (Rle_lt_dec 0 x) as [hx | hx].
@@ -46,14 +41,16 @@ Proof.
 Qed.
 
 (** [e^{2|y|} ≤ e^{2y} + e^{-2y}]: [exp_abs_le] at [λ = 2]. *)
-Lemma exp_two_abs_le (y : R) : exp (Rabs y) * exp (Rabs y) ≤ exp (2 * y) + exp (- (2 * y)).
+Lemma exp_two_abs_le `{lem : ExcludedMiddle} `{ua : Univalence}
+  (y : R) : exp (Rabs y) * exp (Rabs y) ≤ exp (2 * y) + exp (- (2 * y)).
 Proof.
   rewrite <- exp_plus. assert (q : Rabs y + Rabs y = 2 * Rabs y) by cring_paths. rewrite q.
   exact (exp_abs_le 2 y (Rlt_le_incl _ _ Rlt_0_2)).
 Qed.
 
 (** [t² ≤ 4 (eᵗ + e⁻ᵗ)], from [(y/2)² ≤ e^y] for [y ≥ 0]. *)
-Lemma square_le_exp (t : R) : t * t ≤ 4 * (exp t + exp (- t)).
+Lemma square_le_exp `{lem : ExcludedMiddle} `{ua : Univalence}
+  (t : R) : t * t ≤ 4 * (exp t + exp (- t)).
 Proof.
   assert (k : forall y, 0 ≤ y -> y * y ≤ 4 * exp y).
   { intros y hy. pose proof (exp_ge_pow y 1 hy) as e. cbn in e.
@@ -73,7 +70,8 @@ Qed.
 (** * 2. Increments of the exponential *)
 
 (** [|e^t - 1| ≤ |t| e^{|t|}]. *)
-Lemma exp_minus_one_bound (t : R) : Rabs (exp t - 1) ≤ Rabs t * exp (Rabs t).
+Lemma exp_minus_one_bound `{lem : ExcludedMiddle} `{ua : Univalence}
+  (t : R) : Rabs (exp t - 1) ≤ Rabs t * exp (Rabs t).
 Proof.
   pose proof (exp_tangent 0 t) as t0. rewrite exp_0 in t0.
   pose proof (exp_tangent 0 (Rabs t)) as s0. rewrite exp_0 in s0.
@@ -88,7 +86,7 @@ Proof.
 Qed.
 
 (** For [|d| ≤ 1], [|e^{dy} - 1| ≤ |d| |y| e^{|y|}]. *)
-Lemma exp_scaled_minus_one (d y : R) (hd : Rabs d ≤ 1)
+Lemma exp_scaled_minus_one `{lem : ExcludedMiddle} `{ua : Univalence} (d y : R) (hd : Rabs d ≤ 1)
   : Rabs (exp (d * y) - 1) ≤ Rabs d * (Rabs y * exp (Rabs y)).
 Proof.
   refine (Rle_trans _ _ _ (exp_minus_one_bound (d * y)) _). rewrite Rabs_mult.
@@ -101,7 +99,7 @@ Proof.
 Qed.
 
 (** The moving factor of [M]: [|e^{(μ + d)y} - e^{μy}| ≤ |d| (e^{(μ+2)y} + e^{(μ-2)y})]. *)
-Lemma exp_shift_bound (mu d y : R) (hd : Rabs d ≤ 1)
+Lemma exp_shift_bound `{lem : ExcludedMiddle} `{ua : Univalence} (mu d y : R) (hd : Rabs d ≤ 1)
   : Rabs (exp ((mu + d) * y) - exp (mu * y))
     ≤ Rabs d * (exp ((mu + 2) * y) + exp ((mu - 2) * y)).
 Proof.
@@ -130,7 +128,7 @@ Proof.
 Qed.
 
 (** The moving factor of the numerator, with [y² e^{|y|} ≤ 8 e^{2|y|}]. *)
-Lemma mul_exp_shift_bound (mu d y : R) (hd : Rabs d ≤ 1)
+Lemma mul_exp_shift_bound `{lem : ExcludedMiddle} `{ua : Univalence} (mu d y : R) (hd : Rabs d ≤ 1)
   : Rabs (y * exp ((mu + d) * y) - y * exp (mu * y))
     ≤ 8 * Rabs d * (exp ((mu + 2) * y) + exp ((mu - 2) * y)).
 Proof.
@@ -168,7 +166,8 @@ Qed.
 (** * 3. Lower bounds on [h e^{λh}] *)
 
 (** [h e^{λh} ≥ -1/λ] for [λ > 0]: [s e^{-s} ≤ 1] at [s = -λh]. *)
-Lemma mul_exp_ge_neg_inv (lam h : R) (hl : 0 < lam) : - / lam ≤ h * exp (lam * h).
+Lemma mul_exp_ge_neg_inv `{lem : ExcludedMiddle} `{ua : Univalence}
+  (lam h : R) (hl : 0 < lam) : - / lam ≤ h * exp (lam * h).
 Proof.
   pose proof (Rinv_pos _ hl) as il.
   pose proof (mul_exp_neg_le_one (- (lam * h))) as w. rewrite Ropp_involutive in w.
@@ -180,7 +179,8 @@ Proof.
 Qed.
 
 (** [h e^{λh} ≥ λ d²] for [h ≥ d > 0] and [λ ≥ 0]. *)
-Lemma mul_exp_ge_tail (lam d h : R) (hl : 0 ≤ lam) (hd : 0 < d) (hh : d ≤ h)
+Lemma mul_exp_ge_tail `{lem : ExcludedMiddle} `{ua : Univalence}
+  (lam d h : R) (hl : 0 ≤ lam) (hd : 0 < d) (hh : d ≤ h)
   : lam * (d * d) ≤ h * exp (lam * h).
 Proof.
   assert (h0 : 0 ≤ h) by linarith.
@@ -192,5 +192,3 @@ Proof.
   pose proof (Rmult_le_compat_l _ _ _ hl dd) as w2.
   pose proof (Rmult_le_pos _ _ hl (Rle_0_sqr h)). linarith.
 Qed.
-
-End Classical.

@@ -25,14 +25,10 @@ From Quince.Analysis Require Import Sequences UniformContinuity DarbouxSums Inte
   IntegralContinuous.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. A uniform modulus gives integrability *)
 
-Theorem uniform_continuity_integrable (f : R -> R) (a b : R) (hab : a ≤ b)
+Theorem uniform_continuity_integrable `{lem : ExcludedMiddle} `{ua : Univalence}
+  (f : R -> R) (a b : R) (hab : a ≤ b)
   (hu : uniform_continuity_ab f a b) : Riemann_integrable f a b.
 Proof.
   intros eps he.
@@ -52,13 +48,15 @@ Qed.
 
 (** * 2. Lipschitz functions *)
 
-Definition lipschitz_on (f : R -> R) (a b L : R) : Type
+Definition lipschitz_on `{lem : ExcludedMiddle} `{ua : Univalence} (f : R -> R) (a b L : R) : Type
   := forall y z, a ≤ y -> y ≤ b -> a ≤ z -> z ≤ b -> Rdist (f y) (f z) ≤ L * Rdist y z.
 
-Example lipschitz_on_id (a b : R) : lipschitz_on (fun x => x) a b 1
+Example lipschitz_on_id `{lem : ExcludedMiddle} `{ua : Univalence}
+  (a b : R) : lipschitz_on (fun x => x) a b 1
   := fun y z _ _ _ _ => Rle_rewrite_r (Rmult_1_l _)^ (Rle_refl _).
 
-Lemma lipschitz_uniform (f : R -> R) (a b L : R) (hL : 0 ≤ L) (h : lipschitz_on f a b L)
+Lemma lipschitz_uniform `{lem : ExcludedMiddle} `{ua : Univalence}
+  (f : R -> R) (a b L : R) (hL : 0 ≤ L) (h : lipschitz_on f a b L)
   : uniform_continuity_ab f a b.
 Proof.
   intros eps he.
@@ -71,8 +69,7 @@ Proof.
   cfield_paths. exact (Rlt_neq _ pk).
 Qed.
 
-Corollary lipschitz_integrable (f : R -> R) (a b L : R) (hab : a ≤ b) (hL : 0 ≤ L)
+Corollary lipschitz_integrable `{lem : ExcludedMiddle} `{ua : Univalence}
+  (f : R -> R) (a b L : R) (hab : a ≤ b) (hL : 0 ≤ L)
   (h : lipschitz_on f a b L) : Riemann_integrable f a b.
 Proof. exact (uniform_continuity_integrable f a b hab (lipschitz_uniform f a b L hL h)). Qed.
-
-End Classical.

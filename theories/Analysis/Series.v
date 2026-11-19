@@ -28,48 +28,45 @@ From Quince.Reals Require Import Axioms Order Inequalities Dist Sum.
 From Quince.Analysis Require Import Sequences LimitAlgebra LimitOrder.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. [infinite_sum]; uniqueness and linearity *)
 
-Definition infinite_sum (f : nat -> R) (l : R) : Type := Un_cv (fun n => sum_f_R0 f n) l.
+Definition infinite_sum `{lem : ExcludedMiddle} `{ua : Univalence}
+  (f : nat -> R) (l : R) : Type := Un_cv (fun n => sum_f_R0 f n) l.
 
-Example infinite_sum_zero : infinite_sum (fun _ => 0) 0.
+Example infinite_sum_zero `{lem : ExcludedMiddle} `{ua : Univalence} : infinite_sum (fun _ => 0) 0.
 Proof.
   refine (Un_cv_ext (fun _ => 0) _ _ _ (Un_cv_const 0)). intro n.
   refine (_ @ (sum_cte zero n)^). cring_paths.
 Qed.
 
-Lemma infinite_sum_unique (f : nat -> R) (l1 l2 : R)
+Lemma infinite_sum_unique `{lem : ExcludedMiddle} `{ua : Univalence} (f : nat -> R) (l1 l2 : R)
   : infinite_sum f l1 -> infinite_sum f l2 -> l1 = l2.
 Proof. exact (UL_sequence _ l1 l2). Qed.
 
-Lemma infinite_sum_ext (f g : nat -> R) (l : R) (h : forall i, f i = g i)
+Lemma infinite_sum_ext `{lem : ExcludedMiddle} `{ua : Univalence}
+  (f g : nat -> R) (l : R) (h : forall i, f i = g i)
   : infinite_sum f l -> infinite_sum g l.
 Proof. exact (Un_cv_ext _ _ l (fun n => sum_eq f g n (fun i _ => h i))). Qed.
 
-Lemma infinite_sum_plus (f g : nat -> R) (l m : R)
+Lemma infinite_sum_plus `{lem : ExcludedMiddle} `{ua : Univalence} (f g : nat -> R) (l m : R)
   : infinite_sum f l -> infinite_sum g m -> infinite_sum (fun i => f i + g i) (l + m).
 Proof.
   intros Hf Hg. exact (Un_cv_ext _ _ _ (fun n => (plus_sum f g n)^) (CV_plus _ _ _ _ Hf Hg)).
 Qed.
 
-Lemma infinite_sum_scal (c : R) (f : nat -> R) (l : R)
+Lemma infinite_sum_scal `{lem : ExcludedMiddle} `{ua : Univalence} (c : R) (f : nat -> R) (l : R)
   : infinite_sum f l -> infinite_sum (fun i => c * f i) (c * l).
 Proof.
   intro Hf. exact (Un_cv_ext _ _ _ (fun n => (sum_f_R0_scal f n c)^) (CV_scal c _ _ Hf)).
 Qed.
 
-Lemma infinite_sum_opp (f : nat -> R) (l : R)
+Lemma infinite_sum_opp `{lem : ExcludedMiddle} `{ua : Univalence} (f : nat -> R) (l : R)
   : infinite_sum f l -> infinite_sum (fun i => - f i) (- l).
 Proof.
   intro Hf. exact (Un_cv_ext _ _ _ (fun n => (sum_range_neg f (S n))^) (CV_opp _ _ Hf)).
 Qed.
 
-Lemma infinite_sum_minus (f g : nat -> R) (l m : R)
+Lemma infinite_sum_minus `{lem : ExcludedMiddle} `{ua : Univalence} (f g : nat -> R) (l m : R)
   : infinite_sum f l -> infinite_sum g m -> infinite_sum (fun i => f i - g i) (l - m).
 Proof.
   intros Hf Hg. exact (Un_cv_ext _ _ _ (fun n => (minus_sum f g n)^) (CV_minus _ _ _ _ Hf Hg)).
@@ -77,11 +74,11 @@ Qed.
 
 (** * 2. Order *)
 
-Lemma infinite_sum_nonneg (f : nat -> R) (l : R)
+Lemma infinite_sum_nonneg `{lem : ExcludedMiddle} `{ua : Univalence} (f : nat -> R) (l : R)
   : (forall n, 0 ≤ f n) -> infinite_sum f l -> 0 ≤ l.
 Proof. intros H Hf. exact (Un_cv_ge_const _ _ 0 Hf (fun n => cond_pos_sum f n H)). Qed.
 
-Lemma infinite_sum_le (f g : nat -> R) (l m : R)
+Lemma infinite_sum_le `{lem : ExcludedMiddle} `{ua : Univalence} (f g : nat -> R) (l m : R)
   : (forall n, f n ≤ g n) -> infinite_sum f l -> infinite_sum g m -> l ≤ m.
 Proof.
   intros H Hf Hg. exact (Un_cv_le _ _ _ _ Hf Hg (fun n => sum_Rle f g n (fun i _ => H i))).
@@ -89,7 +86,8 @@ Qed.
 
 (** * 3. The terms tend to zero *)
 
-Lemma infinite_sum_cv_0 (f : nat -> R) (l : R) : infinite_sum f l -> Un_cv f 0.
+Lemma infinite_sum_cv_0 `{lem : ExcludedMiddle} `{ua : Univalence}
+  (f : nat -> R) (l : R) : infinite_sum f l -> Un_cv f 0.
 Proof.
   intro Hf. apply Un_cv_unshift_S.
   refine (Un_cv_ext (fun n => sum_f_R0 f (S n) - sum_f_R0 f n) _ _ _ _).
@@ -97,5 +95,3 @@ Proof.
   - refine (transport (fun w => Un_cv _ w) _ (CV_minus _ _ l l (Un_cv_shift_S _ l Hf) Hf)).
     cring_paths.
 Qed.
-
-End Classical.

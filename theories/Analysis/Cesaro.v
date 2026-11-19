@@ -21,17 +21,15 @@ From Quince.Analysis Require Import Sequences SquareSums AbsoluteSeries.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** The average of the first [n + 1] terms. *)
-Definition average (u : nat -> R) (n : nat) : R := sum_range u (S n) * / INR (S n).
+Definition average `{lem : ExcludedMiddle} `{ua : Univalence}
+  (u : nat -> R) (n : nat) : R := sum_range u (S n) * / INR (S n).
 
-Example average_const (c : R) : average (fun _ => c) 0 = (0 + c) * / INR 1 := idpath.
+Example average_const `{lem : ExcludedMiddle} `{ua : Univalence}
+  (c : R) : average (fun _ => c) 0 = (0 + c) * / INR 1 := idpath.
 
-Theorem cesaro (u : nat -> R) (l : R) (h : Un_cv u l) : Un_cv (average u) l.
+Theorem cesaro `{lem : ExcludedMiddle} `{ua : Univalence}
+  (u : nat -> R) (l : R) (h : Un_cv u l) : Un_cv (average u) l.
 Proof.
   intros eps pe.
   assert (two : 0 < 2) by (pose proof Rlt_0_1; linarith).
@@ -89,5 +87,3 @@ Proof.
   assert (z : e' * 1 = e') by cring_paths. rewrite z in f3.
   rewrite ee. linarith.
 Qed.
-
-End Classical.

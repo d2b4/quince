@@ -51,28 +51,26 @@ From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
 From Quince.Analysis Require Import Exp Ln Sequences LimitAlgebra.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Signs and bounds *)
 
 Definition prod_range_S (a : nat -> R) (n : nat) : prod_range a (S n) = prod_range a n * a n
   := idpath.
 
-Lemma prod_range_pos (a : nat -> R) (h : forall k, 0 < a k) (n : nat) : 0 < prod_range a n.
+Lemma prod_range_pos `{ua : Univalence}
+  (a : nat -> R) (h : forall k, 0 < a k) (n : nat) : 0 < prod_range a n.
 Proof.
   induction n as [| n IH]; [exact Rlt_0_1 |]. exact (Rmult_lt_0_compat _ _ IH (h n)).
 Qed.
 
-Lemma prod_range_nonneg (a : nat -> R) (h : forall k, 0 ≤ a k) (n : nat) : 0 ≤ prod_range a n.
+Lemma prod_range_nonneg `{ua : Univalence}
+  (a : nat -> R) (h : forall k, 0 ≤ a k) (n : nat) : 0 ≤ prod_range a n.
 Proof.
   induction n as [| n IH]; [exact (Rlt_le_incl _ _ Rlt_0_1) |]. exact (Rmult_le_pos _ _ IH (h n)).
 Qed.
 
 (** A product with a factor [0] is [0]. *)
-Lemma prod_range_zero (a : nat -> R) (j n : nat) (hj : (j < n)%nat) (h0 : a j = 0)
+Lemma prod_range_zero `{ua : Univalence}
+  (a : nat -> R) (j n : nat) (hj : (j < n)%nat) (h0 : a j = 0)
   : prod_range a n = 0.
 Proof.
   induction n as [|m IH]; [destruct (not_lt_zero_r _ hj) |].
@@ -81,14 +79,16 @@ Proof.
   - rewrite (IH l). cring_paths.
 Qed.
 
-Lemma prod_range_le (a b : nat -> R) (h0 : forall k, 0 ≤ a k) (h : forall k, a k ≤ b k) (n : nat)
+Lemma prod_range_le `{ua : Univalence}
+  (a b : nat -> R) (h0 : forall k, 0 ≤ a k) (h : forall k, a k ≤ b k) (n : nat)
   : prod_range a n ≤ prod_range b n.
 Proof.
   induction n as [| n IH]; [exact (Rle_refl _) |].
   exact (mult_le_both _ _ _ _ (prod_range_nonneg a h0 n) (h0 n) IH (h n)).
 Qed.
 
-Lemma prod_range_le_1 (a : nat -> R) (h0 : forall k, 0 ≤ a k) (h1 : forall k, a k ≤ 1) (n : nat)
+Lemma prod_range_le_1 `{ua : Univalence}
+  (a : nat -> R) (h0 : forall k, 0 ≤ a k) (h1 : forall k, a k ≤ 1) (n : nat)
   : prod_range a n ≤ 1.
 Proof.
   induction n as [| n IH]; [exact (Rle_refl _) |].
@@ -97,7 +97,8 @@ Proof.
   rewrite Rmult_1_l. exact (Rle_refl _).
 Qed.
 
-Lemma prod_range_decr (a : nat -> R) (h0 : forall k, 0 ≤ a k) (h1 : forall k, a k ≤ 1) (n : nat)
+Lemma prod_range_decr `{ua : Univalence}
+  (a : nat -> R) (h0 : forall k, 0 ≤ a k) (h1 : forall k, a k ≤ 1) (n : nat)
   : prod_range a (S n) ≤ prod_range a n.
 Proof.
   rewrite prod_range_S. refine (Rle_trans _ _ _ (Rmult_le_compat_l _ _ _ _ (h1 n)) _).
@@ -106,7 +107,8 @@ Proof.
 Qed.
 
 (** Only the factors below [n] need be non-negative. *)
-Lemma prod_range_nonneg_lt (a : nat -> R) (N : nat) (h : forall k, (k < N)%nat -> 0 ≤ a k)
+Lemma prod_range_nonneg_lt `{ua : Univalence}
+  (a : nat -> R) (N : nat) (h : forall k, (k < N)%nat -> 0 ≤ a k)
   : 0 ≤ prod_range a N.
 Proof.
   induction N as [| N IH]; [exact (Rlt_le_incl _ _ Rlt_0_1) |].
@@ -114,7 +116,8 @@ Proof.
 Qed.
 
 (** Positive factors below [N] give a positive product. *)
-Lemma prod_range_pos_lt (a : nat -> R) (N : nat) (ha : forall i, (i < N)%nat -> 0 < a i)
+Lemma prod_range_pos_lt `{ua : Univalence}
+  (a : nat -> R) (N : nat) (ha : forall i, (i < N)%nat -> 0 < a i)
   : 0 < prod_range a N.
 Proof.
   induction N as [| N IH].
@@ -125,7 +128,7 @@ Qed.
 (** * 2. Splitting *)
 
 (** The first [k + m] terms: the first [m], then [k] more from [m]. *)
-Lemma prod_range_split (a : nat -> R) (k m : nat)
+Lemma prod_range_split `{ua : Univalence} (a : nat -> R) (k m : nat)
   : prod_range a (k + m) = prod_range a m * prod_range (fun i => a (i + m)%nat) k.
 Proof.
   induction k as [| k IH].
@@ -136,19 +139,19 @@ Proof.
 Qed.
 
 (** [Π_{i<n} (a i c i) = Π_{i<n} a i Π_{i<n} c i]. *)
-Lemma prod_range_mult (a c : nat -> R) (n : nat)
+Lemma prod_range_mult `{ua : Univalence} (a c : nat -> R) (n : nat)
   : prod_range (fun i => a i * c i) n = prod_range a n * prod_range c n.
 Proof.
   induction n as [|n IH]; [cbn; cring_paths | rewrite !prod_range_S, IH; cring_paths].
 Qed.
 
-Lemma prod_range_sqr (a : nat -> R) (n : nat)
+Lemma prod_range_sqr `{ua : Univalence} (a : nat -> R) (n : nat)
   : prod_range (fun k => a k * a k) n = prod_range a n * prod_range a n.
 Proof. exact (prod_range_mult a a n). Qed.
 
 (** If [p n = a p₁ n + b p₂ n] and [p₁], [p₂] agree with [p] elsewhere,
     then [Π_{k<N} p = a Π_{k<N} p₁ + b Π_{k<N} p₂] for [n < N]. *)
-Lemma prod_range_linear (p p1 p2 : nat -> R) (a b : R) (n : nat)
+Lemma prod_range_linear `{ua : Univalence} (p p1 p2 : nat -> R) (a b : R) (n : nat)
   (hn : p n = a * p1 n + b * p2 n) (h1 : forall k, k <> n -> p1 k = p k)
   (h2 : forall k, k <> n -> p2 k = p k) (N : nat) (lt : (n < N)%nat)
   : prod_range p N = a * prod_range p1 N + b * prod_range p2 N.
@@ -171,11 +174,12 @@ Qed.
 
 (** * 3. Exponentials and logarithms *)
 
-Lemma exp_sum_range (a : nat -> R) (n : nat)
+Lemma exp_sum_range `{lem : ExcludedMiddle} `{ua : Univalence} (a : nat -> R) (n : nat)
   : exp (sum_range a n) = prod_range (fun k => exp (a k)) n.
 Proof. exact (fold_range_hom _ _ _ _ exp exp_0 exp_plus a n). Qed.
 
-Lemma ln_prod_range (a : nat -> R) (h : forall k, 0 < a k) (n : nat)
+Lemma ln_prod_range `{lem : ExcludedMiddle} `{ua : Univalence}
+  (a : nat -> R) (h : forall k, 0 < a k) (n : nat)
   : ln (prod_range a n) = sum_range (fun k => ln (a k)) n.
 Proof.
   induction n as [| n IH]; [exact ln_1 |].
@@ -184,7 +188,8 @@ Qed.
 
 (** * 4. Limits *)
 
-Lemma prod_lim_sqr (a : nat -> R) (l : Un_cv (prod_range a) 0)
+Lemma prod_lim_sqr `{lem : ExcludedMiddle} `{ua : Univalence}
+  (a : nat -> R) (l : Un_cv (prod_range a) 0)
   : Un_cv (prod_range (fun k => a k * a k)) 0.
 Proof.
   refine (Un_cv_ext _ _ _ (fun n => (prod_range_sqr a n)^) _).
@@ -192,7 +197,8 @@ Proof.
   exact (transport (Un_cv _) e (CV_mult _ _ _ _ l l)).
 Qed.
 
-Lemma prod_lim_tail (a : nat -> R) (h : forall k, 0 < a k) (l : Un_cv (prod_range a) 0) (m : nat)
+Lemma prod_lim_tail `{lem : ExcludedMiddle} `{ua : Univalence}
+  (a : nat -> R) (h : forall k, 0 < a k) (l : Un_cv (prod_range a) 0) (m : nat)
   : Un_cv (fun k => prod_range (fun i => a (i + m)%nat) k) 0.
 Proof.
   pose proof (prod_range_pos a h m) as p.
@@ -204,7 +210,8 @@ Qed.
 
 (** The products of convergent sequences tend to the product of the
     limits. *)
-Lemma cv_prod_range (u : nat -> nat -> R) (l : nat -> R) (N : nat)
+Lemma cv_prod_range `{lem : ExcludedMiddle} `{ua : Univalence}
+  (u : nat -> nat -> R) (l : nat -> R) (N : nat)
   (h : forall k, (k < N)%nat -> Un_cv (u k) (l k))
   : Un_cv (fun m => prod_range (fun k => u k m) N) (prod_range l N).
 Proof.
@@ -214,14 +221,15 @@ Qed.
 
 (** * 5. Examples *)
 
-Example prod_range_two (x y : R)
+Example prod_range_two `{ua : Univalence} (x y : R)
   : prod_range (fun k => match k with O => x | _ => y end) 2 = x * y.
 Proof. cbn. cring_paths. Qed.
 
-Example exp_sum_range_zero : exp (sum_range (fun _ => 0) 0) = 1.
+Example exp_sum_range_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+  : exp (sum_range (fun _ => 0) 0) = 1.
 Proof. exact exp_0. Qed.
 
-Example prod_range_linear_two (a b c : R)
+Example prod_range_linear_two `{ua : Univalence} (a b c : R)
   : prod_range (fun k => match k with O => a + b | _ => c end) 2
     = 1 * prod_range (fun k => match k with O => a | _ => c end) 2
       + 1 * prod_range (fun k => match k with O => b | _ => c end) 2.
@@ -231,5 +239,3 @@ Proof.
   - intros [| k] ne; [destruct (ne idpath) | reflexivity].
   - intros [| k] ne; [destruct (ne idpath) | reflexivity].
 Qed.
-
-End Classical.

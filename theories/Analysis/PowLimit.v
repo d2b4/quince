@@ -24,15 +24,11 @@ From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Dist Pow 
 From Quince.Analysis Require Import Sequences LimitAlgebra LimitOrder.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Bounds from Bernoulli's inequality *)
 
 (** With [a * (1 + h) = 1]: [a^m (m h) ≤ a^m (1 + m h) ≤ a^m (1 + h)^m = 1]. *)
-Lemma pow_mult_bound (a h : R) (m : nat) (Ha : 0 ≤ a) (Hh : 0 ≤ h) (E : a * (1 + h) = 1)
+Lemma pow_mult_bound `{ua : Univalence}
+  (a h : R) (m : nat) (Ha : 0 ≤ a) (Hh : 0 ≤ h) (E : a * (1 + h) = 1)
   : pow a m * (INR m * h) ≤ 1.
 Proof.
   refine (Rle_trans _ (pow a m * pow (1 + h) m) _ _ _).
@@ -44,7 +40,7 @@ Qed.
 
 (** * 2. [pow_lt_1_zero] *)
 
-Lemma pow_mult_inv (x r : R) (hr : 0 < r) (n : nat)
+Lemma pow_mult_inv `{lem : ExcludedMiddle} `{ua : Univalence} (x r : R) (hr : 0 < r) (n : nat)
   : pow x n * / pow r n = pow (x / r) n.
 Proof.
   induction n as [| n IH].
@@ -53,7 +49,8 @@ Proof.
     pose proof (pow_lt _ n hr). cfield_lra.
 Qed.
 
-Lemma pow_lt_1_zero_pos (a : R) (Ha : 0 < a) (Ha1 : a < 1) : Un_cv (fun n => pow a n) 0.
+Lemma pow_lt_1_zero_pos `{lem : ExcludedMiddle} `{ua : Univalence}
+  (a : R) (Ha : 0 < a) (Ha1 : a < 1) : Un_cv (fun n => pow a n) 0.
 Proof.
   pose proof Rlt_0_1 as H01.
   pose (h := / a - 1).
@@ -75,7 +72,8 @@ Proof.
     cfield_lra.
 Qed.
 
-Lemma Un_cv_abs_0 (u : nat -> R) : Un_cv (fun n => Rabs (u n)) 0 -> Un_cv u 0.
+Lemma Un_cv_abs_0 `{lem : ExcludedMiddle} `{ua : Univalence}
+  (u : nat -> R) : Un_cv (fun n => Rabs (u n)) 0 -> Un_cv u 0.
 Proof.
   intros Hu eps Heps.
   refine (Trunc_rec _ (Hu eps Heps)). intros [N HN]. apply tr. exists N. intros n Hn.
@@ -83,7 +81,8 @@ Proof.
   exact (Rdist_0_r _ @ Rabs_Rabsolu _ @ (Rdist_0_r _)^).
 Qed.
 
-Lemma pow_lt_1_zero (x : R) : Rabs x < 1 -> Un_cv (fun n => pow x n) 0.
+Lemma pow_lt_1_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+  (x : R) : Rabs x < 1 -> Un_cv (fun n => pow x n) 0.
 Proof.
   intro Hx. apply Un_cv_abs_0.
   refine (Un_cv_ext (fun n => pow (Rabs x) n) _ _ (fun n => (pow_abs x n)^) _).
@@ -93,5 +92,3 @@ Proof.
     refine (Un_cv_ext (fun _ => 0) _ _ _ (Un_cv_const 0)). intro n.
     refine (_ @ ap (fun w => w * pow (Rabs x) n) Hzero). cring_paths.
 Qed.
-
-End Classical.

@@ -34,20 +34,17 @@ From Quince.Analysis Require Import Ln IteratedLog IteratedLogStep.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Segment products *)
 
 (** [∏_{j<n} ln∘ᵏ⁺ʲ x]. *)
-Definition iter_ln_seg (k n : nat) (x : R) : R := prod_range (fun j => iter_ln (k + j) x) n.
+Definition iter_ln_seg `{lem : ExcludedMiddle} `{ua : Univalence}
+  (k n : nat) (x : R) : R := prod_range (fun j => iter_ln (k + j) x) n.
 
-Example iter_ln_seg_two (x : R) : iter_ln_seg 1 2 x = 1 * ln x * ln (ln x) := idpath.
+Example iter_ln_seg_two `{lem : ExcludedMiddle} `{ua : Univalence}
+  (x : R) : iter_ln_seg 1 2 x = 1 * ln x * ln (ln x) := idpath.
 
 (** [∏_{r<k} ln∘ʳ x · ∏_{j<n} ln∘ᵏ⁺ʲ x = ∏_{r<k+n} ln∘ʳ x]. *)
-Lemma iter_ln_prod_seg (k n : nat) (x : R)
+Lemma iter_ln_prod_seg `{lem : ExcludedMiddle} `{ua : Univalence} (k n : nat) (x : R)
   : iter_ln_prod k x * iter_ln_seg k n x = iter_ln_prod (k + n) x.
 Proof.
   induction n as [|n IH].
@@ -59,7 +56,8 @@ Proof.
 Qed.
 
 (** The segment product is at least [1] while its levels are. *)
-Lemma iter_ln_seg_ge_1 (M : nat) (x : R) (hx : forall r, (r <= M)%nat -> 1 ≤ iter_ln r x)
+Lemma iter_ln_seg_ge_1 `{lem : ExcludedMiddle} `{ua : Univalence}
+  (M : nat) (x : R) (hx : forall r, (r <= M)%nat -> 1 ≤ iter_ln r x)
   (k n : nat) (hn : (k + n <= S M)%nat)
   : 1 ≤ iter_ln_seg k n x.
 Proof.
@@ -74,7 +72,8 @@ Proof.
 Qed.
 
 (** Each factor [ln∘ᵏ⁺ʲ x], [j < n], is at most the segment product. *)
-Lemma iter_ln_seg_ge_factor (M : nat) (x : R) (hx : forall r, (r <= M)%nat -> 1 ≤ iter_ln r x)
+Lemma iter_ln_seg_ge_factor `{lem : ExcludedMiddle} `{ua : Univalence}
+  (M : nat) (x : R) (hx : forall r, (r <= M)%nat -> 1 ≤ iter_ln r x)
   (k n : nat) (hn : (k + n <= S M)%nat) (j : nat) (hj : (j < n)%nat)
   : iter_ln (k + j) x ≤ iter_ln_seg k n x.
 Proof.
@@ -94,7 +93,7 @@ Proof.
 Qed.
 
 (** [0 < 1/∏_{j<n} ln∘ᵏ⁺ʲ x ≤ 1/ln∘ᵏ⁺ʲ x] for each factor [j < n]. *)
-Theorem iter_ln_seg_recip_le_factor (M : nat) (x : R)
+Theorem iter_ln_seg_recip_le_factor `{lem : ExcludedMiddle} `{ua : Univalence} (M : nat) (x : R)
   (hx : forall r, (r <= M)%nat -> 1 ≤ iter_ln r x)
   (k n : nat) (hn : (k + n <= S M)%nat) (j : nat) (hj : (j < n)%nat)
   : 0 < / iter_ln_seg k n x /\ / iter_ln_seg k n x ≤ / iter_ln (k + j) x.
@@ -108,7 +107,8 @@ Proof.
 Qed.
 
 (** [1/∏_{j<n} ln∘ᵏ⁺ʲ x ≤ 1]. *)
-Lemma iter_ln_seg_recip_le_1 (M : nat) (x : R) (hx : forall r, (r <= M)%nat -> 1 ≤ iter_ln r x)
+Lemma iter_ln_seg_recip_le_1 `{lem : ExcludedMiddle} `{ua : Univalence}
+  (M : nat) (x : R) (hx : forall r, (r <= M)%nat -> 1 ≤ iter_ln r x)
   (k n : nat) (hn : (k + n <= S M)%nat)
   : / iter_ln_seg k n x ≤ 1.
 Proof.
@@ -121,7 +121,8 @@ Qed.
 (** [ln ∏_{j<n} ln∘ᵏ⁺ʲ(x+1) - ln ∏_{j<n} ln∘ᵏ⁺ʲ x ≤ n/∏_{r≤k} ln∘ʳ x]:
     the logarithm of the product is [Σ_{j<n} ln∘ᵏ⁺ʲ⁺¹], and each term
     grows by at most [1/∏_{r≤k+j} ln∘ʳ x ≤ 1/∏_{r≤k} ln∘ʳ x]. *)
-Lemma iter_ln_seg_ln_step (M : nat) (x : R) (hx : forall r, (r <= M)%nat -> 1 ≤ iter_ln r x)
+Lemma iter_ln_seg_ln_step `{lem : ExcludedMiddle} `{ua : Univalence}
+  (M : nat) (x : R) (hx : forall r, (r <= M)%nat -> 1 ≤ iter_ln r x)
   (k n : nat) (hn : (k + n <= S M)%nat)
   : ln (iter_ln_seg k n (x + 1)) - ln (iter_ln_seg k n x) ≤ INR n / iter_ln_prod (S k) x.
 Proof.
@@ -157,5 +158,3 @@ Proof.
                 = / iter_ln_prod (S k) x + INR n / iter_ln_prod (S k) x) by cring_paths.
     rewrite e. linarith.
 Qed.
-
-End Classical.

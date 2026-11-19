@@ -21,24 +21,20 @@ From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriang
 From Quince.Analysis Require Import Exp IntermediateValue GaussianDerivative ImproperSubstitution.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The bound *)
 
-Lemma gauss_pos (y : R) : 0 < gauss y.
+Lemma gauss_pos `{lem : ExcludedMiddle} `{ua : Univalence} (y : R) : 0 < gauss y.
 Proof. exact (exp_pos _). Qed.
 
-Lemma gauss_mul_le (y : R) : gauss y * (1 + y * y) ≤ 1.
+Lemma gauss_mul_le `{lem : ExcludedMiddle} `{ua : Univalence} (y : R) : gauss y * (1 + y * y) ≤ 1.
 Proof.
   pose proof (Rlt_le_incl _ _ (gauss_pos y)) as g0.
   refine (Rle_trans _ (gauss y * exp (y * y)) _ (Rmult_le_compat_l _ _ _ g0 (exp_ineq1_le _)) _).
   right. unfold gauss. refine ((exp_plus _ _)^ @ ap exp _ @ exp_0). cring_paths.
 Qed.
 
-Lemma abs_gauss_bound (y : R) (hy : 0 < Rabs y) : Rabs y * gauss y ≤ / Rabs y.
+Lemma abs_gauss_bound `{lem : ExcludedMiddle} `{ua : Univalence}
+  (y : R) (hy : 0 < Rabs y) : Rabs y * gauss y ≤ / Rabs y.
 Proof.
   pose proof (Rlt_le_incl _ _ (gauss_pos y)) as g0.
   assert (sq : Rabs y * Rabs y = y * y).
@@ -54,7 +50,8 @@ Proof.
   cfield_paths. exact (Rlt_neq _ hy).
 Qed.
 
-Lemma abs_gauss_tail (eps y : R) (he : 0 < eps) (hy : Rmax 1 (2 / eps) ≤ Rabs y)
+Lemma abs_gauss_tail `{lem : ExcludedMiddle} `{ua : Univalence}
+  (eps y : R) (he : 0 < eps) (hy : Rmax 1 (2 / eps) ≤ Rabs y)
   : Rabs y * gauss y < eps.
 Proof.
   pose proof (Rdiv_pos _ _ Rlt_0_2 he) as k0.
@@ -67,14 +64,15 @@ Qed.
 
 (** * 2. Vanishing at infinity *)
 
-Theorem id_gauss_vanishes : vanishes (fun y => y * gauss y).
+Theorem id_gauss_vanishes `{lem : ExcludedMiddle} `{ua : Univalence}
+  : vanishes (fun y => y * gauss y).
 Proof.
   intros eps he. apply tr. exists (Rmax 1 (2 / eps)). intros y hy.
   rewrite Rabs_mult, (Rabs_pos_eq (gauss y) (Rlt_le_incl _ _ (gauss_pos y))).
   exact (abs_gauss_tail eps y he hy).
 Qed.
 
-Theorem gauss_vanishes : vanishes gauss.
+Theorem gauss_vanishes `{lem : ExcludedMiddle} `{ua : Univalence} : vanishes gauss.
 Proof.
   intros eps he. apply tr. exists (Rmax 1 (2 / eps)). intros y hy.
   pose proof (Rlt_le_incl _ _ (gauss_pos y)) as g0.
@@ -84,7 +82,5 @@ Proof.
   exact (Rle_trans _ _ _ (Rmax_l _ _) hy).
 Qed.
 
-Example gauss_0 : gauss 0 = 1.
+Example gauss_0 `{lem : ExcludedMiddle} `{ua : Univalence} : gauss 0 = 1.
 Proof. unfold gauss. refine (ap exp _ @ exp_0). cring_paths. Qed.
-
-End Classical.

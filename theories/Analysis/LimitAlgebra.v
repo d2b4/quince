@@ -23,14 +23,9 @@ From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriang
 From Quince.Analysis Require Import Sequences.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Sums, opposites, differences, absolute values *)
 
-Lemma CV_plus (u v : nat -> R) (l m : R)
+Lemma CV_plus `{lem : ExcludedMiddle} `{ua : Univalence} (u v : nat -> R) (l m : R)
   : Un_cv u l -> Un_cv v m -> Un_cv (fun n => u n + v n) (l + m).
 Proof.
   intros Hu Hv eps Heps.
@@ -43,20 +38,22 @@ Proof.
   - exact (HN2 n (leq_trans (leq_nat_max_r N1 N2) Hn)).
 Qed.
 
-Lemma CV_opp (u : nat -> R) (l : R) : Un_cv u l -> Un_cv (fun n => - u n) (- l).
+Lemma CV_opp `{lem : ExcludedMiddle} `{ua : Univalence}
+  (u : nat -> R) (l : R) : Un_cv u l -> Un_cv (fun n => - u n) (- l).
 Proof.
   intros Hu eps Heps.
   refine (Trunc_rec _ (Hu eps Heps)). intros [N HN]. apply tr. exists N. intros n Hn.
   exact (Rlt_rewrite_l (Rdist_opp (u n) l)^ (HN n Hn)).
 Qed.
 
-Lemma CV_minus (u v : nat -> R) (l m : R)
+Lemma CV_minus `{lem : ExcludedMiddle} `{ua : Univalence} (u v : nat -> R) (l m : R)
   : Un_cv u l -> Un_cv v m -> Un_cv (fun n => u n - v n) (l - m).
 Proof.
   intros Hu Hv. exact (CV_plus u (fun n => - v n) l (- m) Hu (CV_opp v m Hv)).
 Qed.
 
-Lemma cv_cvabs (u : nat -> R) (l : R) : Un_cv u l -> Un_cv (fun n => Rabs (u n)) (Rabs l).
+Lemma cv_cvabs `{lem : ExcludedMiddle} `{ua : Univalence}
+  (u : nat -> R) (l : R) : Un_cv u l -> Un_cv (fun n => Rabs (u n)) (Rabs l).
 Proof.
   intros Hu eps Heps.
   refine (Trunc_rec _ (Hu eps Heps)). intros [N HN]. apply tr. exists N. intros n Hn.
@@ -66,17 +63,19 @@ Qed.
 (** * 2. Scalar multiples *)
 
 (** A product of a bounded factor and a small one is small. *)
-Lemma Rmult_bound_lt (M x d e : R) : 0 < M -> x ≤ M -> 0 ≤ d -> d < e / M -> x * d < e.
+Lemma Rmult_bound_lt `{lem : ExcludedMiddle} `{ua : Univalence}
+  (M x d e : R) : 0 < M -> x ≤ M -> 0 ≤ d -> d < e / M -> x * d < e.
 Proof.
   intros HM Hx Hd Hde.
   refine (Rle_lt_trans _ (M * d) _ (Rmult_le_compat_r d x M Hd Hx) _).
   refine (Rlt_rewrite_r _ (Rmult_lt_compat_l M d (e / M) HM Hde)). cfield_lra.
 Qed.
 
-Lemma Rabs_plus_1_pos (c : R) : 0 < Rabs c + 1.
+Lemma Rabs_plus_1_pos `{lem : ExcludedMiddle} `{ua : Univalence} (c : R) : 0 < Rabs c + 1.
 Proof. exact (Rle_lt_trans 0 (Rabs c) _ (Rabs_pos c) (Rlt_plus_pos _ _ Rlt_0_1)). Qed.
 
-Lemma CV_scal (c : R) (u : nat -> R) (l : R) : Un_cv u l -> Un_cv (fun n => c * u n) (c * l).
+Lemma CV_scal `{lem : ExcludedMiddle} `{ua : Univalence}
+  (c : R) (u : nat -> R) (l : R) : Un_cv u l -> Un_cv (fun n => c * u n) (c * l).
 Proof.
   intros Hu eps Heps.
   refine (Trunc_rec _ (Hu (eps / (Rabs c + 1)) (Rdiv_pos _ _ Heps (Rabs_plus_1_pos c)))).
@@ -88,7 +87,7 @@ Qed.
 
 (** * 3. Boundedness and products *)
 
-Lemma Un_cv_bounded (u : nat -> R) (l : R)
+Lemma Un_cv_bounded `{lem : ExcludedMiddle} `{ua : Univalence} (u : nat -> R) (l : R)
   : Un_cv u l -> merely {M : R & ((0 < M) * (forall n, Rabs (u n) ≤ M))%type}.
 Proof.
   intro Hu.
@@ -102,7 +101,7 @@ Proof.
     + exact (Rle_trans _ _ _ (fold_range_Rmax_le (fun k => Rabs (u k)) N n Hn) (Rmax_l _ _)).
 Qed.
 
-Lemma CV_mult (u v : nat -> R) (l m : R)
+Lemma CV_mult `{lem : ExcludedMiddle} `{ua : Univalence} (u v : nat -> R) (l m : R)
   : Un_cv u l -> Un_cv v m -> Un_cv (fun n => u n * v n) (l * m).
 Proof.
   intros Hu Hv eps Heps.
@@ -121,5 +120,3 @@ Proof.
              (Rlt_le_incl _ _ (Rlt_plus_pos _ _ Rlt_0_1)) (Rdist_pos _ _)
              (HN2 n (leq_trans (leq_nat_max_r N1 N2) Hn))).
 Qed.
-
-End Classical.

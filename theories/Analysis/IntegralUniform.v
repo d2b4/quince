@@ -19,12 +19,8 @@ From Quince.Analysis Require Import Sequences Integral IntegralLinear ParamConti
   UniformConvergence.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
-Lemma RiemannInt_cvu (fn : nat -> R -> R) (f : R -> R) (a b : R) (hab : a ≤ b)
+Lemma RiemannInt_cvu `{lem : ExcludedMiddle} `{ua : Univalence}
+  (fn : nat -> R -> R) (f : R -> R) (a b : R) (hab : a ≤ b)
   (h : cvu fn f a b) (pn : forall n, Riemann_integrable (fn n) a b)
   (pf : Riemann_integrable f a b)
   : Un_cv (fun n => RiemannInt (fn n) a b (pn n)) (RiemannInt f a b pf).
@@ -55,11 +51,10 @@ Proof.
   rewrite e in Q. exact Q.
 Qed.
 
-Example RiemannInt_cvu_const (f : R -> R) (a b : R) (hab : a ≤ b)
+Example RiemannInt_cvu_const `{lem : ExcludedMiddle} `{ua : Univalence}
+  (f : R -> R) (a b : R) (hab : a ≤ b)
   (pf : Riemann_integrable f a b)
   : Un_cv (fun _ => RiemannInt f a b pf) (RiemannInt f a b pf).
 Proof.
   exact (RiemannInt_cvu (fun _ => f) f a b hab (cvu_const f a b) (fun _ => pf) pf).
 Qed.
-
-End Classical.

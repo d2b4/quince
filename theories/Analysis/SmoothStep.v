@@ -37,14 +37,9 @@ From Quince.Analysis Require Import Exp ExpDerivative Derivatives ChainRule
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The step and its derivatives *)
 
-Definition smooth_step (t : R) : R
+Definition smooth_step `{lem : ExcludedMiddle} `{ua : Univalence} (t : R) : R
   := match Rle_lt_dec t 0 with
      | inl _ => 0
      | inr _ => exp (- / t)
@@ -57,7 +52,7 @@ Fixpoint step_poly (k : nat) : list R
      | S k => 0 :: 0 :: rpoly_add (step_poly k) (rpoly_scale (- 1) (rpoly_deriv (step_poly k)))
      end.
 
-Definition step_deriv (k : nat) (t : R) : R
+Definition step_deriv `{lem : ExcludedMiddle} `{ua : Univalence} (k : nat) (t : R) : R
   := match Rle_lt_dec t 0 with
      | inl _ => 0
      | inr _ => rpoly_eval (step_poly k) (/ t) * exp (- / t)
@@ -66,19 +61,20 @@ Definition step_deriv (k : nat) (t : R) : R
 Example step_poly_one : step_poly 1 = 0 :: 0 :: (1 + - 1 * 0) :: nil
   := idpath.
 
-Example smooth_step_neg : smooth_step (- 1) = 0.
+Example smooth_step_neg `{lem : ExcludedMiddle} `{ua : Univalence} : smooth_step (- 1) = 0.
 Proof.
   unfold smooth_step. destruct (Rle_lt_dec (- 1) 0) as [_ | h]; [reflexivity|].
   pose proof Rlt_0_1. destruct (Rlt_not_le _ _ h ltac:(linarith)).
 Qed.
 
-Lemma step_deriv_nonpos (k : nat) (t : R) (ht : t ≤ 0) : step_deriv k t = 0.
+Lemma step_deriv_nonpos `{lem : ExcludedMiddle} `{ua : Univalence}
+  (k : nat) (t : R) (ht : t ≤ 0) : step_deriv k t = 0.
 Proof.
   unfold step_deriv. destruct (Rle_lt_dec t 0) as [_ | h]; [reflexivity|].
   destruct (Rlt_not_le _ _ h ht).
 Qed.
 
-Lemma step_deriv_pos (k : nat) (t : R) (ht : 0 < t)
+Lemma step_deriv_pos `{lem : ExcludedMiddle} `{ua : Univalence} (k : nat) (t : R) (ht : 0 < t)
   : step_deriv k t = rpoly_eval (step_poly k) (/ t) * exp (- / t).
 Proof.
   unfold step_deriv. destruct (Rle_lt_dec t 0) as [h | _]; [|reflexivity].
@@ -86,7 +82,8 @@ Proof.
 Qed.
 
 (** The step is the derivative of order [0]. *)
-Lemma smooth_step_deriv (t : R) : smooth_step t = step_deriv 0 t.
+Lemma smooth_step_deriv `{lem : ExcludedMiddle} `{ua : Univalence}
+  (t : R) : smooth_step t = step_deriv 0 t.
 Proof.
   unfold smooth_step, step_deriv. destruct (Rle_lt_dec t 0); [reflexivity|].
   cbn. cring_paths.
@@ -95,7 +92,8 @@ Qed.
 (** * 2. Away from zero *)
 
 (** [(p(1/t) e^{-1/t})' = t⁻² (p - p')(1/t) e^{-1/t}]. *)
-Lemma step_formula_derivable (p : list R) (t : R) (ht : t <> 0)
+Lemma step_formula_derivable `{lem : ExcludedMiddle} `{ua : Univalence}
+  (p : list R) (t : R) (ht : t <> 0)
   : derivable_pt_lim (fun y => rpoly_eval p (/ y) * exp (- / y)) t
       (rpoly_eval (0 :: 0 :: rpoly_add p (rpoly_scale (- 1) (rpoly_deriv p))) (/ t)
        * exp (- / t)).
@@ -114,7 +112,8 @@ Qed.
 (** * 3. At zero *)
 
 (** From the right the quotient is [u p(u) e^{-u}], [u = 1/h]. *)
-Lemma step_deriv_at_zero (k : nat) : derivable_pt_lim (step_deriv k) 0 0.
+Lemma step_deriv_at_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+  (k : nat) : derivable_pt_lim (step_deriv k) 0 0.
 Proof.
   intros eps he.
   destruct (rpoly_exp_decay (step_poly k) 1 eps he) as [B [b hB]].
@@ -137,7 +136,7 @@ Proof.
 Qed.
 
 (** Each derivative has the next as its derivative at every point. *)
-Theorem step_deriv_derivable (k : nat) (t : R)
+Theorem step_deriv_derivable `{lem : ExcludedMiddle} `{ua : Univalence} (k : nat) (t : R)
   : derivable_pt_lim (step_deriv k) t (step_deriv (S k) t).
 Proof.
   destruct (Rle_lt_dec t 0) as [hle | hpos].
@@ -159,5 +158,3 @@ Proof.
     intros y hy. destruct (Rdist_lt_bounds _ _ _ hy) as [lo _].
     symmetry. apply step_deriv_pos. linarith.
 Qed.
-
-End Classical.

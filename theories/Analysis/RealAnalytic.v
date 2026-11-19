@@ -47,14 +47,10 @@ From Quince.Analysis Require Import Series MultiIndex MultiPowerSeries MultiPowe
   MultiPowerSum MultiRecentre.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Finite sums of absolute values *)
 
-Lemma sum_fin_le_R (n : nat) (x z : Fin n -> R) (h : forall i, x i ≤ z i)
+Lemma sum_fin_le_R `{lem : ExcludedMiddle} `{ua : Univalence}
+  (n : nat) (x z : Fin n -> R) (h : forall i, x i ≤ z i)
   : sum_fin n x ≤ sum_fin n z.
 Proof.
   induction n as [| n IH].
@@ -65,21 +61,22 @@ Proof.
     pose proof (h (inr tt)). linarith.
 Qed.
 
-Lemma sum_fin_const_R (n : nat) (s : R) : sum_fin n (fun _ => s) = INR n * s.
+Lemma sum_fin_const_R `{ua : Univalence} (n : nat) (s : R) : sum_fin n (fun _ => s) = INR n * s.
 Proof.
   induction n as [| n IH].
   - change (0 = 0 * s). cring_paths.
   - change (sum_fin n (fun _ => s) + s = (1 + INR n) * s). rewrite IH. cring_paths.
 Qed.
 
-Lemma sum_fin_abs_plus_le (n : nat) (x z : Fin n -> R)
+Lemma sum_fin_abs_plus_le `{lem : ExcludedMiddle} `{ua : Univalence} (n : nat) (x z : Fin n -> R)
   : sum_fin n (fun i => Rabs (x i + z i))
     ≤ sum_fin n (fun i => Rabs (x i)) + sum_fin n (fun i => Rabs (z i)).
 Proof.
   rewrite <- sum_fin_plus_R. apply sum_fin_le_R. intro i. apply Rabs_triang.
 Qed.
 
-Lemma sum_fin_abs_shift_le (n : nat) (x z : Fin n -> R) (hz : forall i, 0 ≤ z i)
+Lemma sum_fin_abs_shift_le `{lem : ExcludedMiddle} `{ua : Univalence}
+  (n : nat) (x z : Fin n -> R) (hz : forall i, 0 ≤ z i)
   : sum_fin n (fun i => Rabs (Rabs (x i) + z i))
     ≤ sum_fin n (fun i => Rabs (x i)) + sum_fin n z.
 Proof.
@@ -92,7 +89,8 @@ Qed.
 (** * 2. Expansions and real analytic functions *)
 
 (** [f] has the expansion [a] of radius [r] at [p]. *)
-Definition expansion_at {n : nat} (f : (Fin n -> R) -> R) (p : Fin n -> R)
+Definition expansion_at `{lem : ExcludedMiddle} `{ua : Univalence}
+  {n : nat} (f : (Fin n -> R) -> R) (p : Fin n -> R)
   (a : (Fin n -> nat) -> R) (r : R) : Type
   := prod (prod (0 < r) (mps_bounded a r))
        (forall h : Fin n -> R, sum_fin n (fun i => Rabs (h i)) < r
@@ -100,7 +98,8 @@ Definition expansion_at {n : nat} (f : (Fin n -> R) -> R) (p : Fin n -> R)
 
 (** In no variables the diamond's condition [|h_1| + … + |h_n| < r] is
     [0 < r]. *)
-Example expansion_at_zero_variables (f : (Fin 0 -> R) -> R) (p : Fin 0 -> R)
+Example expansion_at_zero_variables `{lem : ExcludedMiddle} `{ua : Univalence}
+  (f : (Fin 0 -> R) -> R) (p : Fin 0 -> R)
   (a : (Fin 0 -> nat) -> R) (r : R)
   : expansion_at f p a r
     = prod (prod (0 < r) (mps_bounded a r))
@@ -108,30 +107,35 @@ Example expansion_at_zero_variables (f : (Fin 0 -> R) -> R) (p : Fin 0 -> R)
   := idpath.
 
 (** H2: [f] is real analytic at [p]. *)
-Definition real_analytic_at {n : nat} (f : (Fin n -> R) -> R) (p : Fin n -> R) : Type
+Definition real_analytic_at `{lem : ExcludedMiddle} `{ua : Univalence}
+  {n : nat} (f : (Fin n -> R) -> R) (p : Fin n -> R) : Type
   := merely {a : (Fin n -> nat) -> R & {r : R & expansion_at f p a r}}.
 
 (** H2: [f] is real analytic at each point of [U]. *)
-Definition real_analytic_on {n : nat} (U : (Fin n -> R) -> Type) (f : (Fin n -> R) -> R)
+Definition real_analytic_on `{lem : ExcludedMiddle} `{ua : Univalence}
+  {n : nat} (U : (Fin n -> R) -> Type) (f : (Fin n -> R) -> R)
   : Type
   := forall p, U p -> real_analytic_at f p.
 
 (** The diamond of radius [r] about the origin. *)
-Definition diamond {n : nat} (r : R) (x : Fin n -> R) : Type
+Definition diamond `{lem : ExcludedMiddle} `{ua : Univalence}
+  {n : nat} (r : R) (x : Fin n -> R) : Type
   := sum_fin n (fun i => Rabs (x i)) < r.
 
 (** In one variable the diamond is the interval [|x| < r]. *)
-Example diamond_one_variable (r : R) (x : Fin 1 -> R)
+Example diamond_one_variable `{lem : ExcludedMiddle} `{ua : Univalence} (r : R) (x : Fin 1 -> R)
   : diamond r x = (0 + Rabs (x (inr tt)) < r)
   := idpath.
 
-Example real_analytic_on_diamond_zero_variables (r : R) (f : (Fin 0 -> R) -> R)
+Example real_analytic_on_diamond_zero_variables `{lem : ExcludedMiddle} `{ua : Univalence}
+  (r : R) (f : (Fin 0 -> R) -> R)
   : real_analytic_on (diamond r) f = (forall p, 0 < r -> real_analytic_at f p)
   := idpath.
 
 (** A constant has the expansion [c · 1] of radius [1] at every
     point. *)
-Lemma expansion_at_const {n : nat} (c : R) (p : Fin n -> R)
+Lemma expansion_at_const `{lem : ExcludedMiddle} `{ua : Univalence}
+  {n : nat} (c : R) (p : Fin n -> R)
   : expansion_at (fun _ => c) p (fun α => c * mone α) 1.
 Proof.
   refine (Rlt_0_1, _, _).
@@ -147,7 +151,8 @@ Proof.
     exact (transport (mps_sum _ h) e (mps_sum_scal c mone h 1 (mps_sum_mone h))).
 Qed.
 
-Lemma real_analytic_at_const {n : nat} (c : R) (p : Fin n -> R)
+Lemma real_analytic_at_const `{lem : ExcludedMiddle} `{ua : Univalence}
+  {n : nat} (c : R) (p : Fin n -> R)
   : real_analytic_at (fun _ => c) p.
 Proof.
   exact (tr (_; (_; expansion_at_const c p))).
@@ -157,7 +162,8 @@ Qed.
 
 (** H3 with the data: at a point [p] of the diamond the recentred
     family is an expansion of radius [(r - Σ_i |p_i|) / (n + 1)]. *)
-Theorem expansion_at_recentre {n : nat} (a : (Fin n -> nat) -> R) (r M : R) (hr : 0 < r)
+Theorem expansion_at_recentre `{lem : ExcludedMiddle} `{ua : Univalence}
+  {n : nat} (a : (Fin n -> nat) -> R) (r M : R) (hr : 0 < r)
   (hM : forall α, Rabs (a α) * pow r (mdeg α) ≤ M) (f : (Fin n -> R) -> R)
   (hf : forall x, sum_fin n (fun i => Rabs (x i)) < r -> mps_sum a x (f x))
   (p : Fin n -> R) (hp : sum_fin n (fun i => Rabs (p i)) < r)
@@ -189,7 +195,8 @@ Proof.
 Qed.
 
 (** H3. *)
-Theorem real_analytic_at_sum {n : nat} (a : (Fin n -> nat) -> R) (r : R) (hr : 0 < r)
+Theorem real_analytic_at_sum `{lem : ExcludedMiddle} `{ua : Univalence}
+  {n : nat} (a : (Fin n -> nat) -> R) (r : R) (hr : 0 < r)
   (ha : mps_bounded a r) (f : (Fin n -> R) -> R)
   (hf : forall x, sum_fin n (fun i => Rabs (x i)) < r -> mps_sum a x (f x))
   (p : Fin n -> R) (hp : sum_fin n (fun i => Rabs (p i)) < r)
@@ -200,7 +207,8 @@ Proof.
   exact (tr (b; (s; e))).
 Qed.
 
-Theorem real_analytic_on_diamond {n : nat} (a : (Fin n -> nat) -> R) (r : R) (hr : 0 < r)
+Theorem real_analytic_on_diamond `{lem : ExcludedMiddle} `{ua : Univalence}
+  {n : nat} (a : (Fin n -> nat) -> R) (r : R) (hr : 0 < r)
   (ha : mps_bounded a r) (f : (Fin n -> R) -> R)
   (hf : forall x, diamond r x -> mps_sum a x (f x))
   : real_analytic_on (diamond r) f.
@@ -210,7 +218,8 @@ Qed.
 
 (** * 4. Sums of real analytic functions *)
 
-Lemma abs_plus_weight_le (x y m u v : R) (hm : 0 ≤ m) (hu : m ≤ u) (hv : m ≤ v)
+Lemma abs_plus_weight_le `{lem : ExcludedMiddle} `{ua : Univalence}
+  (x y m u v : R) (hm : 0 ≤ m) (hu : m ≤ u) (hv : m ≤ v)
   : Rabs (x + y) * m ≤ Rabs x * u + Rabs y * v.
 Proof.
   pose proof (Rmult_le_compat_r m _ _ hm (Rabs_triang x y)) as h1.
@@ -220,7 +229,8 @@ Proof.
   linarith.
 Qed.
 
-Theorem expansion_at_plus {n : nat} (f g : (Fin n -> R) -> R) (p : Fin n -> R)
+Theorem expansion_at_plus `{lem : ExcludedMiddle} `{ua : Univalence}
+  {n : nat} (f g : (Fin n -> R) -> R) (p : Fin n -> R)
   (a b : (Fin n -> nat) -> R) (r r' : R)
   (ea : expansion_at f p a r) (eb : expansion_at g p b r')
   : expansion_at (fun x => f x + g x) p (fun α => a α + b α) (Rmin r r').
@@ -238,7 +248,8 @@ Proof.
   - intros h hh. apply mps_sum_plus; [apply hf | apply hg]; linarith.
 Qed.
 
-Theorem real_analytic_at_plus {n : nat} (f g : (Fin n -> R) -> R) (p : Fin n -> R)
+Theorem real_analytic_at_plus `{lem : ExcludedMiddle} `{ua : Univalence}
+  {n : nat} (f g : (Fin n -> R) -> R) (p : Fin n -> R)
   (hf : real_analytic_at f p) (hg : real_analytic_at g p)
   : real_analytic_at (fun x => f x + g x) p.
 Proof.
@@ -248,7 +259,8 @@ Qed.
 
 (** * 5. Along a line *)
 
-Lemma sum_fin_abs_scal_le (n : nat) (t : R) (x : Fin n -> R)
+Lemma sum_fin_abs_scal_le `{lem : ExcludedMiddle} `{ua : Univalence}
+  (n : nat) (t : R) (x : Fin n -> R)
   : sum_fin n (fun i => Rabs (t * x i)) ≤ Rabs t * sum_fin n (fun i => Rabs (x i)).
 Proof.
   rewrite <- sum_fin_scal_R. apply sum_fin_le_R. intro i. rewrite Rabs_mult. apply Rle_refl.
@@ -256,7 +268,7 @@ Qed.
 
 (** For [|t| < r / (S + 1)] with [S ≥ 0], [|t| S < r]: the radius of
     the series along a line of direction [x], at [S = Σ_i |x_i|]. *)
-Lemma line_radius (r S : R) (hr : 0 < r) (hS : 0 ≤ S)
+Lemma line_radius `{lem : ExcludedMiddle} `{ua : Univalence} (r S : R) (hr : 0 < r) (hS : 0 ≤ S)
   : {s : R & prod (0 < s) (forall t, Rabs t < s -> Rabs t * S < r)}.
 Proof.
   assert (hS1 : 0 < S + 1) by linarith.
@@ -271,7 +283,8 @@ Qed.
 
 (** An expansion at [p] gives [f (p + t x)] as a power series in [t]
     with coefficients [mhom a d x], by [mhom_scal_x]. *)
-Theorem expansion_at_line {n : nat} (f : (Fin n -> R) -> R) (p : Fin n -> R)
+Theorem expansion_at_line `{lem : ExcludedMiddle} `{ua : Univalence}
+  {n : nat} (f : (Fin n -> R) -> R) (p : Fin n -> R)
   (a : (Fin n -> nat) -> R) (r : R) (e : expansion_at f p a r) (x : Fin n -> R) (t : R)
   (ht : Rabs t * sum_fin n (fun i => Rabs (x i)) < r)
   : infinite_sum (fun d => mhom a d x * pow t d) (f (fun i => p i + t * x i)).
@@ -285,7 +298,8 @@ Qed.
 
 (** The function [t ↦ f (p + t x)] of a function real analytic at [p]
     is given by a power series near [0]. *)
-Theorem real_analytic_at_line {n : nat} (f : (Fin n -> R) -> R) (p : Fin n -> R)
+Theorem real_analytic_at_line `{lem : ExcludedMiddle} `{ua : Univalence}
+  {n : nat} (f : (Fin n -> R) -> R) (p : Fin n -> R)
   (hf : real_analytic_at f p) (x : Fin n -> R)
   : merely {c : nat -> R & {s : R & prod (0 < s)
       (forall t, Rabs t < s -> infinite_sum (fun d => c d * pow t d) (f (fun i => p i + t * x i)))}}.
@@ -296,5 +310,3 @@ Proof.
   refine (tr ((fun d => mhom a d x); (s; (hs, _)))).
   intros t ht. exact (expansion_at_line f p a r e x t (hst t ht)).
 Qed.
-
-End Classical.

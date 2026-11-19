@@ -28,11 +28,6 @@ From Quince.Analysis Require Import DarbouxSums.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Riemann sums *)
 
 (** [Σ_{i < n} h f (a + i h)]. *)
@@ -46,7 +41,8 @@ Lemma riemann_sum_S (f : R -> R) (a h : R) (n : nat)
   : riemann_sum f a h (S n) = h * f a + riemann_sum f (a + h) h n.
 Proof. reflexivity. Qed.
 
-Lemma riemann_sum_nonneg (f : R -> R) (a h : R) (hh : 0 ≤ h) (hf : forall t, 0 ≤ f t)
+Lemma riemann_sum_nonneg `{lem : ExcludedMiddle} `{ua : Univalence}
+  (f : R -> R) (a h : R) (hh : 0 ≤ h) (hf : forall t, 0 ≤ f t)
   : forall n, 0 ≤ riemann_sum f a h n.
 Proof.
   intro n. revert a. induction n as [| n IH]; intro a.
@@ -55,7 +51,7 @@ Proof.
     linarith.
 Qed.
 
-Lemma riemann_sum_one_minus (g : R -> R) (a h : R) (n : nat)
+Lemma riemann_sum_one_minus `{ua : Univalence} (g : R -> R) (a h : R) (n : nat)
   : riemann_sum (fun t => 1 - g t) a h n = INR n * h - riemann_sum g a h n.
 Proof.
   revert a. induction n as [| n IH]; intro a.
@@ -67,7 +63,7 @@ Qed.
 
 (** If [f] rises by at most [e] across a piece, the Riemann sum plus
     [n h e] is an upper sum. *)
-Lemma riemann_upper (f : R -> R) (e h hi : R) (hh : 0 ≤ h)
+Lemma riemann_upper `{ua : Univalence} (f : R -> R) (e h hi : R) (hh : 0 ≤ h)
   (hf : forall y z, z ≤ y -> y ≤ z + h -> z + h ≤ hi -> f y ≤ f z + e)
   : forall (n : nat) (a b : R), b = a + INR n * h -> b ≤ hi
     -> upper_sum f a b (riemann_sum f a h n + INR n * h * e).
@@ -90,7 +86,7 @@ Qed.
 
 (** If [f] falls by at most [e] across a piece, the Riemann sum less
     [n h e] is a lower sum. *)
-Lemma riemann_lower (f : R -> R) (e h hi : R) (hh : 0 ≤ h)
+Lemma riemann_lower `{ua : Univalence} (f : R -> R) (e h hi : R) (hh : 0 ≤ h)
   (hf : forall y z, z ≤ y -> y ≤ z + h -> z + h ≤ hi -> f z - e ≤ f y)
   : forall (n : nat) (a b : R), b = a + INR n * h -> b ≤ hi
     -> lower_sum f a b (riemann_sum f a h n - INR n * h * e).
@@ -114,7 +110,5 @@ Qed.
 (** * 3. Examples *)
 
 (** [0 · 1 + 1 · 1 = 1]: the left sum of [t] on two unit pieces from [0]. *)
-Example riemann_sum_id : riemann_sum (fun t => t) 0 1 2 = 1.
+Example riemann_sum_id `{ua : Univalence} : riemann_sum (fun t => t) 0 1 2 = 1.
 Proof. cbn. cring_paths. Qed.
-
-End Classical.

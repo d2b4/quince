@@ -35,11 +35,6 @@ From Quince.Analysis Require Import ConvexSet ConvexFunction.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Supporting lines give convexity *)
 
 Definition IsSupportedOn (C : R -> HProp) (f g : R -> R) : Type
@@ -49,7 +44,7 @@ Example issupportedon_at (C : R -> HProp) (f g : R -> R)
   : IsSupportedOn C f g = forall x y, C x -> C y -> f x + g x * (y - x) ≤ f y
   := idpath.
 
-Theorem convex_of_supported (C : R -> HProp) (hC : IsConvex R C) (f g : R -> R)
+Theorem convex_of_supported `{ua : Univalence} (C : R -> HProp) (hC : IsConvex R C) (f g : R -> R)
   (hs : IsSupportedOn C f g)
   : IsConvexOn C f.
 Proof.
@@ -62,7 +57,8 @@ Proof.
 Qed.
 
 (** The square is supported by its derivative [2 * x]. *)
-Lemma supported_square : IsSupportedOn ⊤ (fun x => x * x) (fun x => 2 * x).
+Lemma supported_square `{lem : ExcludedMiddle} `{ua : Univalence}
+  : IsSupportedOn ⊤ (fun x => x * x) (fun x => 2 * x).
 Proof.
   intros x y _ _.
   refine (Rle_rewrite_r _ (Rle_plus_nonneg _ ((y - x) * (y - x)) (Rle_0_sqr _))).
@@ -73,7 +69,8 @@ Qed.
 
 (** A limit at [0] of a function bounded above by [M] on [(0, 1]] is at
     most [M]. *)
-Lemma limit_le_right (h : R -> R) (L M : R) (hL : limit_pt h 0 L)
+Lemma limit_le_right `{lem : ExcludedMiddle} `{ua : Univalence}
+  (h : R -> R) (L M : R) (hL : limit_pt h 0 L)
   (hM : forall t, 0 < t -> t ≤ 1 -> h t ≤ M)
   : L ≤ M.
 Proof.
@@ -91,7 +88,8 @@ Qed.
 
 (** * 3. The tangent inequality *)
 
-Theorem tangent_of_convex (C : R -> HProp) (f : R -> R) (hf : IsConvexOn C f)
+Theorem tangent_of_convex `{lem : ExcludedMiddle} `{ua : Univalence}
+  (C : R -> HProp) (f : R -> R) (hf : IsConvexOn C f)
   (x y l : R) (cx : C x) (cy : C y) (hd : derivable_pt_lim f x l)
   : f x + l * (y - x) ≤ f y.
 Proof.
@@ -109,21 +107,23 @@ Proof.
   - cring_paths.
 Qed.
 
-Corollary supported_of_convex (C : R -> HProp) (f g : R -> R) (hf : IsConvexOn C f)
+Corollary supported_of_convex `{lem : ExcludedMiddle} `{ua : Univalence}
+  (C : R -> HProp) (f g : R -> R) (hf : IsConvexOn C f)
   (hd : forall x, C x -> derivable_pt_lim f x (g x))
   : IsSupportedOn C f g.
 Proof. intros x y cx cy. exact (tangent_of_convex C f hf x y (g x) cx cy (hd x cx)). Qed.
 
 (** * 4. Stationary points and monotone derivatives *)
 
-Corollary convex_stationary_min (C : R -> HProp) (f : R -> R) (hf : IsConvexOn C f)
+Corollary convex_stationary_min `{lem : ExcludedMiddle} `{ua : Univalence}
+  (C : R -> HProp) (f : R -> R) (hf : IsConvexOn C f)
   (x : R) (cx : C x) (hd : derivable_pt_lim f x 0)
   : forall y, C y -> f x ≤ f y.
 Proof.
   intros y cy. refine (Rle_rewrite_l _ (tangent_of_convex C f hf x y 0 cx cy hd)). cring_paths.
 Qed.
 
-Theorem deriv_monotone_of_supported (C : R -> HProp) (f g : R -> R)
+Theorem deriv_monotone_of_supported `{ua : Univalence} (C : R -> HProp) (f g : R -> R)
   (hs : IsSupportedOn C f g)
   : forall x y, C x -> C y -> x ≤ y -> g x ≤ g y.
 Proof.
@@ -133,9 +133,8 @@ Proof.
             (Rplus_le_compat _ _ _ _ (hs x y cx cy) (hs y x cy cx))))); cring_paths.
 Qed.
 
-Corollary deriv_monotone_of_convex (C : R -> HProp) (f g : R -> R) (hf : IsConvexOn C f)
+Corollary deriv_monotone_of_convex `{lem : ExcludedMiddle} `{ua : Univalence}
+  (C : R -> HProp) (f g : R -> R) (hf : IsConvexOn C f)
   (hd : forall x, C x -> derivable_pt_lim f x (g x))
   : forall x y, C x -> C y -> x ≤ y -> g x ≤ g y.
 Proof. exact (deriv_monotone_of_supported C f g (supported_of_convex C f g hf hd)). Qed.
-
-End Classical.

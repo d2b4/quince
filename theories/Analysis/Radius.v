@@ -28,24 +28,20 @@ From Quince.Analysis Require Import Sequences LimitAlgebra CauchyComplete Series
   IntervalCover AbsoluteSeries.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Bounded terms; Abel's lemma *)
 
-Definition ps_bounded (a : nat -> R) (r : R) : Type
+Definition ps_bounded `{lem : ExcludedMiddle} `{ua : Univalence} (a : nat -> R) (r : R) : Type
   := merely {M : R & forall n, Rabs (a n) * pow r n ≤ M}.
 
-Definition radius_set (a : nat -> R) (r : R) : HProp
+Definition radius_set `{lem : ExcludedMiddle} `{ua : Univalence} (a : nat -> R) (r : R) : HProp
   := Build_HProp ((0 ≤ r) * ps_bounded a r)%type.
 
-Lemma Rabs_ps_term (a : nat -> R) (x : R) (n : nat)
+Lemma Rabs_ps_term `{lem : ExcludedMiddle} `{ua : Univalence} (a : nat -> R) (x : R) (n : nat)
   : Rabs (a n * pow x n) = Rabs (a n) * pow (Rabs x) n.
 Proof. rewrite Rabs_mult, pow_abs. reflexivity. Qed.
 
-Lemma abel_cauchy (a : nat -> R) (r x : R) (hb : ps_bounded a r) (hx : Rabs x < r)
+Lemma abel_cauchy `{lem : ExcludedMiddle} `{ua : Univalence}
+  (a : nat -> R) (r x : R) (hb : ps_bounded a r) (hx : Rabs x < r)
   : Cauchy_crit (fun n => sum_f_R0 (fun i => Rabs (a i * pow x i)) n).
 Proof.
   apply cauchy_merely. refine (Trunc_functor (-1) _ hb). intros [M hM].
@@ -67,24 +63,27 @@ Proof.
 Qed.
 
 (** Abel's lemma. *)
-Theorem abel_lemma (a : nat -> R) (r x : R) (hb : ps_bounded a r) (hx : Rabs x < r)
+Theorem abel_lemma `{lem : ExcludedMiddle} `{ua : Univalence}
+  (a : nat -> R) (r x : R) (hb : ps_bounded a r) (hx : Rabs x < r)
   : {s : R & infinite_sum (fun i => Rabs (a i * pow x i)) s}.
 Proof. exact (R_complete _ (abel_cauchy a r x hb hx)). Qed.
 
-Corollary abel_cv (a : nat -> R) (r x : R) (hb : ps_bounded a r) (hx : Rabs x < r)
+Corollary abel_cv `{lem : ExcludedMiddle} `{ua : Univalence}
+  (a : nat -> R) (r x : R) (hb : ps_bounded a r) (hx : Rabs x < r)
   : {s : R & infinite_sum (fun i => a i * pow x i) s}.
 Proof. exact (sum_cv_abs _ _ (abel_lemma a r x hb hx).2). Qed.
 
 (** * 2. Convergence bounds the terms *)
 
-Lemma ps_cv_bounded (a : nat -> R) (x s : R) (h : infinite_sum (fun i => a i * pow x i) s)
+Lemma ps_cv_bounded `{lem : ExcludedMiddle} `{ua : Univalence}
+  (a : nat -> R) (x s : R) (h : infinite_sum (fun i => a i * pow x i) s)
   : ps_bounded a (Rabs x).
 Proof.
   refine (Trunc_functor (-1) _ (Un_cv_bounded _ _ (infinite_sum_cv_0 _ _ h))).
   intros [M [_ hM]]. exists M. intro n. rewrite <- Rabs_ps_term. exact (hM n).
 Qed.
 
-Lemma radius_set_0 (a : nat -> R) : radius_set a 0.
+Lemma radius_set_0 `{lem : ExcludedMiddle} `{ua : Univalence} (a : nat -> R) : radius_set a 0.
 Proof.
   refine (Rle_refl 0, tr (Rabs (a O); fun n => _)).
   destruct n as [| n].
@@ -94,22 +93,27 @@ Qed.
 
 (** * 3. The radius *)
 
-Definition is_radius (a : nat -> R) (rho : R) : Type := is_lub (radius_set a) rho.
+Definition is_radius `{lem : ExcludedMiddle} `{ua : Univalence}
+  (a : nat -> R) (rho : R) : Type := is_lub (radius_set a) rho.
 
-Definition radius_exists (a : nat -> R) (hb : bound (radius_set a))
+Definition radius_exists `{lem : ExcludedMiddle} `{ua : Univalence}
+  (a : nat -> R) (hb : bound (radius_set a))
   : {rho : R & is_radius a rho}
   := completeness (radius_set a) hb (tr ((0 : R); radius_set_0 a)).
 
-Example radius_nonneg (a : nat -> R) (rho : R) (h : is_radius a rho) : 0 ≤ rho
+Example radius_nonneg `{lem : ExcludedMiddle} `{ua : Univalence}
+  (a : nat -> R) (rho : R) (h : is_radius a rho) : 0 ≤ rho
   := fst h 0 (radius_set_0 a).
 
-Theorem radius_outside (a : nat -> R) (rho : R) (h : is_radius a rho) (x : R)
+Theorem radius_outside `{lem : ExcludedMiddle} `{ua : Univalence}
+  (a : nat -> R) (rho : R) (h : is_radius a rho) (x : R)
   (hx : rho < Rabs x) (s : R) : infinite_sum (fun i => a i * pow x i) s -> Empty.
 Proof.
   intro hs. exact (Rlt_not_le _ _ hx (fst h _ (Rabs_pos x, ps_cv_bounded a x s hs))).
 Qed.
 
-Theorem radius_inside (a : nat -> R) (rho : R) (h : is_radius a rho) (x : R)
+Theorem radius_inside `{lem : ExcludedMiddle} `{ua : Univalence}
+  (a : nat -> R) (rho : R) (h : is_radius a rho) (x : R)
   (hx : Rabs x < rho) : {s : R & infinite_sum (fun i => Rabs (a i * pow x i)) s}.
 Proof.
   apply R_complete, cauchy_merely.
@@ -117,5 +121,3 @@ Proof.
   intros [r [[_ hb] hr]].
   refine (abel_cauchy a r x hb (Rlt_rewrite_l _ hr)). cring_paths.
 Qed.
-
-End Classical.

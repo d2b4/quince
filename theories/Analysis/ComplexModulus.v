@@ -31,119 +31,117 @@ From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sqrt Complex.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Conjugation *)
 
 Definition Cconj (z : C) : C := Build_C (Re z) (- Im z).
 
-Example Cconj_Ci : Cconj Ci = - Ci.
+Example Cconj_Ci `{ua : Univalence} : Cconj Ci = - Ci.
 Proof. apply path_C; cbn; cring_paths. Qed.
 
-Lemma Cconj_plus (z w : C) : Cconj (z + w) = Cconj z + Cconj w.
+Lemma Cconj_plus `{ua : Univalence} (z w : C) : Cconj (z + w) = Cconj z + Cconj w.
 Proof. apply path_C; cbn; cring_paths. Qed.
 
-Lemma Cconj_mult (z w : C) : Cconj (z * w) = Cconj z * Cconj w.
+Lemma Cconj_mult `{ua : Univalence} (z w : C) : Cconj (z * w) = Cconj z * Cconj w.
 Proof. apply path_C; cbn; cring_paths. Qed.
 
-Lemma Cconj_neg (z : C) : Cconj (- z) = - Cconj z.
+Lemma Cconj_neg `{ua : Univalence} (z : C) : Cconj (- z) = - Cconj z.
 Proof. apply path_C; cbn; cring_paths. Qed.
 
-Lemma Cconj_involutive (z : C) : Cconj (Cconj z) = z.
+Lemma Cconj_involutive `{ua : Univalence} (z : C) : Cconj (Cconj z) = z.
 Proof. apply path_C; cbn; cring_paths. Qed.
 
-Lemma C_norm_sq_conj (z : C) : C_norm_sq (Cconj z) = C_norm_sq z.
+Lemma C_norm_sq_conj `{ua : Univalence} (z : C) : C_norm_sq (Cconj z) = C_norm_sq z.
 Proof. unfold C_norm_sq; cbn; cring_paths. Qed.
 
-Lemma Cconj_inv (z : C) : Cconj (/ z) = / Cconj z.
+Lemma Cconj_inv `{lem : ExcludedMiddle} `{ua : Univalence} (z : C) : Cconj (/ z) = / Cconj z.
 Proof.
   apply path_C; cbn; rewrite C_norm_sq_conj; cbn; cring_paths.
 Qed.
 
-Lemma Cmult_conj (z : C) : z * Cconj z = C_of_R (C_norm_sq z).
+Lemma Cmult_conj `{ua : Univalence} (z : C) : z * Cconj z = C_of_R (C_norm_sq z).
 Proof. apply path_C; unfold C_norm_sq; cbn; cring_paths. Qed.
 
-Lemma Cplus_conj (z : C) : z + Cconj z = C_of_R (2 * Re z).
+Lemma Cplus_conj `{ua : Univalence} (z : C) : z + Cconj z = C_of_R (2 * Re z).
 Proof. apply path_C; cbn; cring_paths. Qed.
 
-Lemma Cminus_conj (z : C) : z - Cconj z = Ci * C_of_R (2 * Im z).
+Lemma Cminus_conj `{ua : Univalence} (z : C) : z - Cconj z = Ci * C_of_R (2 * Im z).
 Proof. apply path_C; cbn; cring_paths. Qed.
 
 (** * 2. The modulus *)
 
-Definition Cmod (z : C) : R := sqrt (C_norm_sq z).
+Definition Cmod `{lem : ExcludedMiddle} `{ua : Univalence} (z : C) : R := sqrt (C_norm_sq z).
 
-Lemma Cmod_nonneg (z : C) : 0 ≤ Cmod z.
+Lemma Cmod_nonneg `{lem : ExcludedMiddle} `{ua : Univalence} (z : C) : 0 ≤ Cmod z.
 Proof. exact (sqrt_pos _). Qed.
 
-Lemma Cmod_sq (z : C) : Cmod z * Cmod z = C_norm_sq z.
+Lemma Cmod_sq `{lem : ExcludedMiddle} `{ua : Univalence} (z : C) : Cmod z * Cmod z = C_norm_sq z.
 Proof. exact (sqrt_sqrt _ (C_norm_sq_nonneg z)). Qed.
 
-Lemma Cmod_zero_eq (z : C) (e : Cmod z = 0) : z = 0.
+Lemma Cmod_zero_eq `{lem : ExcludedMiddle} `{ua : Univalence} (z : C) (e : Cmod z = 0) : z = 0.
 Proof.
   apply C_norm_sq_zero. refine ((Cmod_sq z)^ @ _). rewrite e. cring_paths.
 Qed.
 
-Lemma Cmod_C_of_R (x : R) : Cmod (C_of_R x) = Rabs x.
+Lemma Cmod_C_of_R `{lem : ExcludedMiddle} `{ua : Univalence} (x : R) : Cmod (C_of_R x) = Rabs x.
 Proof.
   apply sqrt_unique; [exact (Rabs_pos x) |].
   unfold C_norm_sq; cbn. rewrite <- Rabs_mult, (Rabs_pos_eq _ (Rle_0_sqr x)). cring_paths.
 Qed.
 
-Example Cmod_0 : Cmod 0 = 0.
+Example Cmod_0 `{lem : ExcludedMiddle} `{ua : Univalence} : Cmod 0 = 0.
 Proof. refine (Cmod_C_of_R 0 @ _). exact (Rabs_pos_eq _ (Rle_refl 0)). Qed.
 
-Lemma Cmod_1 : Cmod 1 = 1.
+Lemma Cmod_1 `{lem : ExcludedMiddle} `{ua : Univalence} : Cmod 1 = 1.
 Proof. refine (Cmod_C_of_R R1 @ _). exact (Rabs_pos_eq (1 : R) (Rlt_le_incl _ _ Rlt_0_1)). Qed.
 
-Lemma Cmod_pos (z : C) (ne : z <> 0) : 0 < Cmod z.
+Lemma Cmod_pos `{lem : ExcludedMiddle} `{ua : Univalence} (z : C) (ne : z <> 0) : 0 < Cmod z.
 Proof.
   destruct (Cmod_nonneg z) as [l | e]; [exact l |].
   destruct (ne (Cmod_zero_eq z e^)).
 Qed.
 
-Lemma C_sub_neq (z p : C) (n : z <> p) : z - p <> 0.
+Lemma C_sub_neq `{ua : Univalence} (z p : C) (n : z <> p) : z - p <> 0.
 Proof.
   intro e. apply n. pose proof (ap Re e) as a. pose proof (ap Im e) as b. cbn in a, b.
   apply path_C; [refine (_ @ ap (fun x => x + Re p) a @ _) | refine (_ @ ap (fun x => x + Im p) b @ _)];
     cring_paths.
 Qed.
 
-Lemma Cmod_plus_1_pos (l : C) : 0 < Cmod l + 1.
+Lemma Cmod_plus_1_pos `{lem : ExcludedMiddle} `{ua : Univalence} (l : C) : 0 < Cmod l + 1.
 Proof. pose proof (Cmod_nonneg l). pose proof Rlt_0_1. linarith. Qed.
 
-Lemma Cmod_unit (x y : R) (e : x * x + y * y = 1) : Cmod (Build_C x y) = 1.
+Lemma Cmod_unit `{lem : ExcludedMiddle} `{ua : Univalence}
+  (x y : R) (e : x * x + y * y = 1) : Cmod (Build_C x y) = 1.
 Proof.
   assert (n : C_norm_sq (Build_C x y) = C_norm_sq (C_of_R 1)).
   { unfold C_norm_sq. cbn. refine (e @ _). cring_paths. }
   refine (ap sqrt n @ Cmod_C_of_R 1 @ Rabs_right _ _). apply Rlt_le_incl, Rlt_0_1.
 Qed.
 
-Lemma Cmod_sub_self (z : C) : Cmod (z - z) = 0.
+Lemma Cmod_sub_self `{lem : ExcludedMiddle} `{ua : Univalence} (z : C) : Cmod (z - z) = 0.
 Proof. refine (ap Cmod (path_C _ 0 _ _) @ Cmod_0); cbn; cring_paths. Qed.
 
-Example Cmod_Ci : Cmod Ci = 1.
+Example Cmod_Ci `{lem : ExcludedMiddle} `{ua : Univalence} : Cmod Ci = 1.
 Proof. apply sqrt_unique; [exact (Rlt_le_incl _ _ Rlt_0_1) |]. unfold C_norm_sq; cbn; cring_paths. Qed.
 
-Lemma Cmod_conj (z : C) : Cmod (Cconj z) = Cmod z.
+Lemma Cmod_conj `{lem : ExcludedMiddle} `{ua : Univalence} (z : C) : Cmod (Cconj z) = Cmod z.
 Proof. unfold Cmod. exact (ap sqrt (C_norm_sq_conj z)). Qed.
 
-Lemma Cmod_neg (z : C) : Cmod (- z) = Cmod z.
+Lemma Cmod_neg `{lem : ExcludedMiddle} `{ua : Univalence} (z : C) : Cmod (- z) = Cmod z.
 Proof. unfold Cmod, C_norm_sq. cbn. apply ap. cring_paths. Qed.
 
-Lemma C_norm_sq_mult (z w : C) : C_norm_sq (z * w) = C_norm_sq z * C_norm_sq w.
+Lemma C_norm_sq_mult `{ua : Univalence} (z w : C) : C_norm_sq (z * w) = C_norm_sq z * C_norm_sq w.
 Proof. unfold C_norm_sq; cbn; cring_paths. Qed.
 
-Theorem Cmod_mult (z w : C) : Cmod (z * w) = Cmod z * Cmod w.
+Theorem Cmod_mult `{lem : ExcludedMiddle} `{ua : Univalence}
+  (z w : C) : Cmod (z * w) = Cmod z * Cmod w.
 Proof.
   unfold Cmod. rewrite C_norm_sq_mult.
   exact (sqrt_mult_nonneg _ _ (C_norm_sq_nonneg z) (C_norm_sq_nonneg w)).
 Qed.
 
-Lemma Cmod_inv (z : C) (ne : z <> 0) : Cmod (/ z) = / Cmod z.
+Lemma Cmod_inv `{lem : ExcludedMiddle} `{ua : Univalence}
+  (z : C) (ne : z <> 0) : Cmod (/ z) = / Cmod z.
 Proof.
   pose proof (Cmod_pos z ne) as p.
   assert (e : Cmod z * Cmod (/ z) = 1).
@@ -155,19 +153,20 @@ Qed.
 
 (** * 3. The parts and the triangle inequality *)
 
-Lemma Rabs_Re_le (z : C) : Rabs (Re z) ≤ Cmod z.
+Lemma Rabs_Re_le `{lem : ExcludedMiddle} `{ua : Univalence} (z : C) : Rabs (Re z) ≤ Cmod z.
 Proof.
   apply abs_le_sqrt. unfold C_norm_sq. pose proof (Rle_0_sqr (Im z)). linarith.
 Qed.
 
-Lemma Rabs_Im_le (z : C) : Rabs (Im z) ≤ Cmod z.
+Lemma Rabs_Im_le `{lem : ExcludedMiddle} `{ua : Univalence} (z : C) : Rabs (Im z) ≤ Cmod z.
 Proof.
   apply abs_le_sqrt. unfold C_norm_sq. pose proof (Rle_0_sqr (Re z)). linarith.
 Qed.
 
 (** [Cmod z ≤ |Re z| + |Im z|]: the right side squared exceeds
     [Re z² + Im z²] by [2 |Re z| |Im z|]. *)
-Lemma Cmod_le_parts (z : C) : Cmod z ≤ Rabs (Re z) + Rabs (Im z).
+Lemma Cmod_le_parts `{lem : ExcludedMiddle} `{ua : Univalence}
+  (z : C) : Cmod z ≤ Rabs (Re z) + Rabs (Im z).
 Proof.
   pose proof (Rabs_pos (Re z)) as a. pose proof (Rabs_pos (Im z)) as b.
   rewrite <- (sqrt_square (Rabs (Re z) + Rabs (Im z))) by linarith.
@@ -180,7 +179,8 @@ Proof.
   rewrite e. pose proof (Rmult_le_pos _ _ a b). linarith.
 Qed.
 
-Theorem Cmod_triangle (z w : C) : Cmod (z + w) ≤ Cmod z + Cmod w.
+Theorem Cmod_triangle `{lem : ExcludedMiddle} `{ua : Univalence}
+  (z w : C) : Cmod (z + w) ≤ Cmod z + Cmod w.
 Proof.
   pose proof (Cmod_nonneg z) as a. pose proof (Cmod_nonneg w) as b.
   rewrite <- (sqrt_square (Cmod z + Cmod w)) by linarith.
@@ -196,10 +196,9 @@ Proof.
   rewrite e1, e2. linarith.
 Qed.
 
-Lemma Cmod_triang_inv (z l : C) : Cmod z ≤ Cmod (z - l) + Cmod l.
+Lemma Cmod_triang_inv `{lem : ExcludedMiddle} `{ua : Univalence}
+  (z l : C) : Cmod z ≤ Cmod (z - l) + Cmod l.
 Proof.
   assert (e : z = (z - l) + l) by (apply path_C; cbn; cring_paths).
   refine (Rle_rewrite_l (ap Cmod e^) (Cmod_triangle (z - l) l)).
 Qed.
-
-End Classical.

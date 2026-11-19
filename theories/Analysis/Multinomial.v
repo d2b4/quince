@@ -30,11 +30,6 @@ From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import MultiIndex.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The coefficient *)
 
 Fixpoint mnom (n : nat) : (Fin n -> nat) -> nat :=
@@ -53,7 +48,8 @@ Example mnom_two_one
   : mnom 2 (fin_snoc (fin_snoc (fun i : Fin 0 => Empty_rec i) 2%nat) 1%nat) = 3%nat
   := idpath.
 
-Lemma nat_choose_add_ge_1 (m k : nat) : 1 ≤ INR (nat_choose (m + k) k).
+Lemma nat_choose_add_ge_1 `{lem : ExcludedMiddle} `{ua : Univalence}
+  (m k : nat) : 1 ≤ INR (nat_choose (m + k) k).
 Proof.
   revert m; induction k as [| k IH]; intros m.
   - rewrite nat_choose_zero_r. change (1 ≤ 1 + 0). linarith.
@@ -61,7 +57,8 @@ Proof.
     pose proof (IH m). pose proof (INR_nonneg (nat_choose (m + k) (S k))). linarith.
 Qed.
 
-Lemma mnom_ge_1 (n : nat) (a : Fin n -> nat) : 1 ≤ INR (mnom n a).
+Lemma mnom_ge_1 `{lem : ExcludedMiddle} `{ua : Univalence}
+  (n : nat) (a : Fin n -> nat) : 1 ≤ INR (mnom n a).
 Proof.
   induction n as [| n IH].
   - change (1 ≤ 1 + 0). linarith.
@@ -78,7 +75,7 @@ Qed.
 
 (** * 2. The multinomial theorem *)
 
-Lemma msum_multinomial (n d : nat) (x : Fin n -> R)
+Lemma msum_multinomial `{ua : Univalence} (n d : nat) (x : Fin n -> R)
   : msum n d (fun a => INR (mnom n a) * mpow x a) = pow (sum_fin n x) d.
 Proof.
   revert d x; induction n as [| n IH]; intros d x.
@@ -102,18 +99,17 @@ Proof.
 Qed.
 
 (** The hint's test: [x_1² + 2 x_1 x_2 + x_2² = (x_1 + x_2)²]. *)
-Example msum_multinomial_two (x : Fin 2 -> R)
+Example msum_multinomial_two `{ua : Univalence} (x : Fin 2 -> R)
   : msum 2 2 (fun a => INR (mnom 2 a) * mpow x a) = pow (x (inl (inr tt)) + x (inr tt)) 2.
 Proof. rewrite msum_multinomial. change (sum_fin 2 x) with (0 + x (inl (inr tt)) + x (inr tt)).
   apply (ap (fun t => pow t 2)). cring_paths. Qed.
 
 (** For [y_i ≥ 0], [Σ_(|α| = d) y^α ≤ (y_1 + ... + y_n)^d]. *)
-Lemma msum_mpow_le (n d : nat) (y : Fin n -> R) (hy : forall i, 0 ≤ y i)
+Lemma msum_mpow_le `{lem : ExcludedMiddle} `{ua : Univalence}
+  (n d : nat) (y : Fin n -> R) (hy : forall i, 0 ≤ y i)
   : msum n d (mpow y) ≤ pow (sum_fin n y) d.
 Proof.
   rewrite <- msum_multinomial. apply msum_le; intros a.
   pose proof (mnom_ge_1 n a). pose proof (mpow_nonneg y a hy).
   refine (Rle_trans _ (1 * mpow y a) _ _ _); [linarith | apply Rmult_le_compat_r; assumption].
 Qed.
-
-End Classical.

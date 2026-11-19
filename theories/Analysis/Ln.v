@@ -22,43 +22,39 @@ From Quince.Reals Require Import Axioms Order Inequalities Pow.
 From Quince.Analysis Require Import ExpSeries LnModel Exp.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * The definition and its law *)
 
-Definition ln : R -> R := lm_ln _ ln_series_model.
+Definition ln `{lem : ExcludedMiddle} `{ua : Univalence} : R -> R := lm_ln _ ln_series_model.
 
-Example ln_is_series : ln = lns := idpath.
+Example ln_is_series `{lem : ExcludedMiddle} `{ua : Univalence} : ln = lns := idpath.
 
 Global Opaque ln.
 
-Lemma exp_ln (x : R) : 0 < x -> exp (ln x) = x.
+Lemma exp_ln `{lem : ExcludedMiddle} `{ua : Univalence} (x : R) : 0 < x -> exp (ln x) = x.
 Proof.
   intro hx.
   exact (transport (fun f => f (ln x) = x) exp_is_series^
            (transport (fun g => exps (g x) = x) ln_is_series^ (exps_lns x hx))).
 Qed.
 
-Example exp_ln_1 : exp (ln 1) = 1 := exp_ln 1 Rlt_0_1.
+Example exp_ln_1 `{lem : ExcludedMiddle} `{ua : Univalence} : exp (ln 1) = 1 := exp_ln 1 Rlt_0_1.
 
 (** * Inversion *)
 
-Lemma ln_exp (x : R) : ln (exp x) = x.
+Lemma ln_exp `{lem : ExcludedMiddle} `{ua : Univalence} (x : R) : ln (exp x) = x.
 Proof.
   exact (exp_inv _ _ (exp_ln (exp x) (exp_pos x))).
 Qed.
 
-Lemma ln_1 : ln 1 = 0.
+Lemma ln_1 `{lem : ExcludedMiddle} `{ua : Univalence} : ln 1 = 0.
 Proof.
   exact (ap ln exp_0^ @ ln_exp 0).
 Qed.
 
 (** * Products, quotients, reciprocals *)
 
-Lemma ln_mult (x y : R) : 0 < x -> 0 < y -> ln (x * y) = ln x + ln y.
+Lemma ln_mult `{lem : ExcludedMiddle} `{ua : Univalence}
+  (x y : R) : 0 < x -> 0 < y -> ln (x * y) = ln x + ln y.
 Proof.
   intros Hx Hy. apply exp_inv.
   exact (exp_ln _ (Rmult_lt_0_compat x y Hx Hy)
@@ -66,7 +62,7 @@ Proof.
          @ (exp_plus _ _)^).
 Qed.
 
-Lemma ln_Rinv (x : R) : 0 < x -> ln (/ x) = - ln x.
+Lemma ln_Rinv `{lem : ExcludedMiddle} `{ua : Univalence} (x : R) : 0 < x -> ln (/ x) = - ln x.
 Proof.
   intro Hx. apply exp_inv.
   exact (exp_ln _ (Rinv_pos x Hx)
@@ -74,14 +70,16 @@ Proof.
          @ (exp_Ropp (ln x))^).
 Qed.
 
-Lemma ln_div (x y : R) : 0 < x -> 0 < y -> ln (x / y) = ln x - ln y.
+Lemma ln_div `{lem : ExcludedMiddle} `{ua : Univalence}
+  (x y : R) : 0 < x -> 0 < y -> ln (x / y) = ln x - ln y.
 Proof.
   intros Hx Hy.
   exact (ln_mult x (/ y) Hx (Rinv_pos y Hy)
          @ ap (plus (ln x)) (ln_Rinv y Hy)).
 Qed.
 
-Lemma ln_pow (x : R) (n : nat) : 0 < x -> ln (pow x n) = INR n * ln x.
+Lemma ln_pow `{lem : ExcludedMiddle} `{ua : Univalence}
+  (x : R) (n : nat) : 0 < x -> ln (pow x n) = INR n * ln x.
 Proof.
   intro Hx. induction n as [| n IH].
   - refine (ln_1 @ _). cbn. cring_paths.
@@ -91,33 +89,37 @@ Qed.
 
 (** * Monotonicity and injectivity *)
 
-Lemma ln_increasing (x y : R) : 0 < x -> x < y -> ln x < ln y.
+Lemma ln_increasing `{lem : ExcludedMiddle} `{ua : Univalence}
+  (x y : R) : 0 < x -> x < y -> ln x < ln y.
 Proof.
   intros Hx H. apply exp_lt_inv.
   exact (Rlt_rewrite_l (exp_ln x Hx)^
            (Rlt_rewrite_r (exp_ln y (Rlt_trans 0 x y Hx H))^ H)).
 Qed.
 
-Lemma ln_le (x y : R) : 0 < x -> x ≤ y -> ln x ≤ ln y.
+Lemma ln_le `{lem : ExcludedMiddle} `{ua : Univalence} (x y : R) : 0 < x -> x ≤ y -> ln x ≤ ln y.
 Proof.
   intros Hx [H | H].
   - left. exact (ln_increasing x y Hx H).
   - right. exact (ap ln H).
 Qed.
 
-Lemma ln_lt_inv (x y : R) : 0 < x -> 0 < y -> ln x < ln y -> x < y.
+Lemma ln_lt_inv `{lem : ExcludedMiddle} `{ua : Univalence}
+  (x y : R) : 0 < x -> 0 < y -> ln x < ln y -> x < y.
 Proof.
   intros Hx Hy H.
   exact (Rlt_rewrite_l (exp_ln x Hx)
            (Rlt_rewrite_r (exp_ln y Hy) (exp_increasing _ _ H))).
 Qed.
 
-Lemma ln_le_inv (x y : R) : 0 < x -> 0 < y -> ln x ≤ ln y -> x ≤ y.
+Lemma ln_le_inv `{lem : ExcludedMiddle} `{ua : Univalence}
+  (x y : R) : 0 < x -> 0 < y -> ln x ≤ ln y -> x ≤ y.
 Proof.
   intros Hx Hy H. rewrite <- (exp_ln x Hx), <- (exp_ln y Hy). exact (exp_le _ _ H).
 Qed.
 
-Lemma ln_inv (x y : R) : 0 < x -> 0 < y -> ln x = ln y -> x = y.
+Lemma ln_inv `{lem : ExcludedMiddle} `{ua : Univalence}
+  (x y : R) : 0 < x -> 0 < y -> ln x = ln y -> x = y.
 Proof.
   intros Hx Hy H.
   exact ((exp_ln x Hx)^ @ ap exp H @ exp_ln y Hy).
@@ -125,7 +127,7 @@ Qed.
 
 (** * Bounds *)
 
-Lemma ln_le_sub1 (x : R) : 0 < x -> ln x ≤ x - 1.
+Lemma ln_le_sub1 `{lem : ExcludedMiddle} `{ua : Univalence} (x : R) : 0 < x -> ln x ≤ x - 1.
 Proof.
   intro Hx. apply exp_le_inv.
   pose proof (exp_ineq1_le (x - 1)) as H.
@@ -134,16 +136,14 @@ Proof.
   exact (transport (fun w => w ≤ exp (x - 1)) p H).
 Qed.
 
-Lemma ln_le_0 (x : R) : 0 < x -> x ≤ 1 -> ln x ≤ 0.
+Lemma ln_le_0 `{lem : ExcludedMiddle} `{ua : Univalence} (x : R) : 0 < x -> x ≤ 1 -> ln x ≤ 0.
 Proof.
   intros Hx H.
   exact (transport (fun w => ln x ≤ w) ln_1 (ln_le x 1 Hx H)).
 Qed.
 
-Lemma ln_lt_0 (x : R) : 0 < x -> x < 1 -> ln x < 0.
+Lemma ln_lt_0 `{lem : ExcludedMiddle} `{ua : Univalence} (x : R) : 0 < x -> x < 1 -> ln x < 0.
 Proof.
   intros Hx H.
   exact (transport (fun w => ln x < w) ln_1 (ln_increasing x 1 Hx H)).
 Qed.
-
-End Classical.

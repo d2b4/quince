@@ -30,26 +30,23 @@ From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriang
 From Quince.Analysis Require Import Sequences LimitAlgebra.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Punctured neighbourhoods *)
 
-Definition near (x0 : R) (P : R -> Type) : Type
+Definition near `{lem : ExcludedMiddle} `{ua : Univalence} (x0 : R) (P : R -> Type) : Type
   := merely {d : R & ((0 < d) * (forall x, x <> x0 -> Rdist x x0 < d -> P x))%type}.
 
-Lemma near_true (x0 : R) (P : R -> Type) : (forall x, P x) -> near x0 P.
+Lemma near_true `{lem : ExcludedMiddle} `{ua : Univalence}
+  (x0 : R) (P : R -> Type) : (forall x, P x) -> near x0 P.
 Proof. intro h. apply tr. exists 1. exact (Rlt_0_1, fun x _ _ => h x). Qed.
 
-Lemma near_mono (x0 : R) (P Q : R -> Type) : (forall x, P x -> Q x) -> near x0 P -> near x0 Q.
+Lemma near_mono `{lem : ExcludedMiddle} `{ua : Univalence}
+  (x0 : R) (P Q : R -> Type) : (forall x, P x -> Q x) -> near x0 P -> near x0 Q.
 Proof.
   intros h HP. refine (Trunc_rec _ HP). intros [d [Hd HdP]].
   apply tr. exists d. exact (Hd, fun x n Hx => h x (HdP x n Hx)).
 Qed.
 
-Lemma near_and (x0 : R) (P Q : R -> Type)
+Lemma near_and `{lem : ExcludedMiddle} `{ua : Univalence} (x0 : R) (P Q : R -> Type)
   : near x0 P -> near x0 Q -> near x0 (fun x => P x * Q x)%type.
 Proof.
   intros HP HQ.
@@ -62,23 +59,27 @@ Qed.
 
 (** * 2. [limit_pt]; constants and the identity *)
 
-Definition limit_pt (f : R -> R) (x0 l : R) : Type
+Definition limit_pt `{lem : ExcludedMiddle} `{ua : Univalence} (f : R -> R) (x0 l : R) : Type
   := forall eps : R, 0 < eps -> near x0 (fun x => Rdist (f x) l < eps).
 
-Global Instance ishprop_limit_pt `{Funext} (f : R -> R) (x0 l : R) : IsHProp (limit_pt f x0 l).
+Global Instance ishprop_limit_pt `{lem : ExcludedMiddle} `{ua : Univalence}
+  `{Funext} (f : R -> R) (x0 l : R) : IsHProp (limit_pt f x0 l).
 Proof. unfold limit_pt, near. exact _. Qed.
 
-Lemma limit_const (c x0 : R) : limit_pt (fun _ => c) x0 c.
+Lemma limit_const `{lem : ExcludedMiddle} `{ua : Univalence}
+  (c x0 : R) : limit_pt (fun _ => c) x0 c.
 Proof.
   intros eps Heps. apply near_true. intros _. exact (Rlt_rewrite_l (Rdist_eq c)^ Heps).
 Qed.
 
-Lemma limit_id (x0 : R) : limit_pt (fun x => x) x0 x0.
+Lemma limit_id `{lem : ExcludedMiddle} `{ua : Univalence} (x0 : R) : limit_pt (fun x => x) x0 x0.
 Proof. intros eps Heps. apply tr. exists eps. exact (Heps, fun x _ Hx => Hx). Qed.
 
-Example limit_id_example : limit_pt (fun x => x) 0 0 := limit_id 0.
+Example limit_id_example `{lem : ExcludedMiddle} `{ua : Univalence}
+  : limit_pt (fun x => x) 0 0 := limit_id 0.
 
-Lemma limit_ext (f g : R -> R) (x0 l : R) (h : forall x, f x = g x)
+Lemma limit_ext `{lem : ExcludedMiddle} `{ua : Univalence}
+  (f g : R -> R) (x0 l : R) (h : forall x, f x = g x)
   : limit_pt f x0 l -> limit_pt g x0 l.
 Proof.
   intros Hf eps Heps. refine (near_mono _ _ _ (fun x Hx => _) (Hf eps Heps)).
@@ -87,7 +88,7 @@ Qed.
 
 (** * 3. Sums, opposites, differences, scalars *)
 
-Lemma limit_plus (f g : R -> R) (x0 l m : R)
+Lemma limit_plus `{lem : ExcludedMiddle} `{ua : Univalence} (f g : R -> R) (x0 l m : R)
   : limit_pt f x0 l -> limit_pt g x0 m -> limit_pt (fun x => f x + g x) x0 (l + m).
 Proof.
   intros Hf Hg eps Heps.
@@ -97,17 +98,18 @@ Proof.
   exact (Rlt_rewrite_r (Rhalf_sum eps) (Rplus_lt_compat _ _ _ _ (fst H) (snd H))).
 Qed.
 
-Lemma limit_opp (f : R -> R) (x0 l : R) : limit_pt f x0 l -> limit_pt (fun x => - f x) x0 (- l).
+Lemma limit_opp `{lem : ExcludedMiddle} `{ua : Univalence}
+  (f : R -> R) (x0 l : R) : limit_pt f x0 l -> limit_pt (fun x => - f x) x0 (- l).
 Proof.
   intros Hf eps Heps. refine (near_mono _ _ _ (fun x H => _) (Hf eps Heps)).
   exact (Rlt_rewrite_l (Rdist_opp (f x) l)^ H).
 Qed.
 
-Lemma limit_minus (f g : R -> R) (x0 l m : R)
+Lemma limit_minus `{lem : ExcludedMiddle} `{ua : Univalence} (f g : R -> R) (x0 l m : R)
   : limit_pt f x0 l -> limit_pt g x0 m -> limit_pt (fun x => f x - g x) x0 (l - m).
 Proof. intros Hf Hg. exact (limit_plus f (fun x => - g x) x0 l (- m) Hf (limit_opp g x0 m Hg)). Qed.
 
-Lemma limit_scal (c : R) (f : R -> R) (x0 l : R)
+Lemma limit_scal `{lem : ExcludedMiddle} `{ua : Univalence} (c : R) (f : R -> R) (x0 l : R)
   : limit_pt f x0 l -> limit_pt (fun x => c * f x) x0 (c * l).
 Proof.
   intros Hf eps Heps.
@@ -120,7 +122,7 @@ Qed.
 
 (** * 4. Local bounds and products *)
 
-Lemma limit_bounded (f : R -> R) (x0 l : R)
+Lemma limit_bounded `{lem : ExcludedMiddle} `{ua : Univalence} (f : R -> R) (x0 l : R)
   : limit_pt f x0 l -> near x0 (fun x => Rabs (f x) ≤ Rabs l + 1).
 Proof.
   intro Hf. refine (near_mono _ _ _ (fun x H => _) (Hf 1 Rlt_0_1)).
@@ -129,7 +131,7 @@ Proof.
             (Rle_lt_trans _ _ _ (Rabs_triang_inv (f x) l) H)))); cring_paths.
 Qed.
 
-Lemma limit_mult (f g : R -> R) (x0 l m : R)
+Lemma limit_mult `{lem : ExcludedMiddle} `{ua : Univalence} (f g : R -> R) (x0 l m : R)
   : limit_pt f x0 l -> limit_pt g x0 m -> limit_pt (fun x => f x * g x) x0 (l * m).
 Proof.
   intros Hf Hg eps Heps.
@@ -150,7 +152,8 @@ Qed.
 (** * 5. Uniqueness of the limit *)
 
 (** Every punctured neighbourhood has a point. *)
-Lemma near_point (x0 : R) (P : R -> Type) : near x0 P -> merely {x : R & P x}.
+Lemma near_point `{lem : ExcludedMiddle} `{ua : Univalence}
+  (x0 : R) (P : R -> Type) : near x0 P -> merely {x : R & P x}.
 Proof.
   intro HP. refine (Trunc_rec _ HP). intros [d [Hd H]].
   pose proof (Rhalf_pos d Hd) as Hd2.
@@ -164,7 +167,8 @@ Proof.
     refine (Rlt_rewrite_r (Rhalf_sum d) (Rlt_plus_pos _ _ Hd2)).
 Qed.
 
-Lemma single_limit (f : R -> R) (x0 l m : R) : limit_pt f x0 l -> limit_pt f x0 m -> l = m.
+Lemma single_limit `{lem : ExcludedMiddle} `{ua : Univalence}
+  (f : R -> R) (x0 l m : R) : limit_pt f x0 l -> limit_pt f x0 m -> l = m.
 Proof.
   intros Hl Hm. apply cond_eq. intros eps Heps.
   refine (Trunc_rec _ (near_point _ _ (near_and _ _ _ (Hl (eps / 2) (Rhalf_pos eps Heps))
@@ -174,5 +178,3 @@ Proof.
   exact (Rlt_rewrite_r (Rhalf_sum eps)
            (Rplus_lt_compat _ _ _ _ (Rlt_rewrite_l (Rdist_sym _ _) H1) H2)).
 Qed.
-
-End Classical.

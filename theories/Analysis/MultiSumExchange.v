@@ -25,17 +25,12 @@ From Quince.Analysis Require Import Sequences Series LimitAlgebra LimitOrder Abs
   MultiIndex MultiCauchyProduct MultiSubst.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Exchanging finite sums *)
 
 Lemma Rle_of_path (x y : R) (p : x = y) : x ≤ y.
 Proof. destruct p. exact (Rle_refl _). Qed.
 
-Lemma sum_square_swap (f : nat -> nat -> R) (D E : nat)
+Lemma sum_square_swap `{ua : Univalence} (f : nat -> nat -> R) (D E : nat)
   : sum_f_R0 (fun d => sum_f_R0 (fun e => f d e) E) D
     = sum_f_R0 (fun e => sum_f_R0 (fun d => f d e) D) E.
 Proof.
@@ -46,7 +41,7 @@ Proof.
   - rewrite tech5, IH, <- plus_sum. apply sum_eq; intros e _. rewrite tech5. reflexivity.
 Qed.
 
-Lemma msum_msum (n N d e : nat)
+Lemma msum_msum `{ua : Univalence} (n N d e : nat)
   : forall (F : (Fin N -> nat) -> (Fin n -> nat) -> R),
     msum n d (fun γ => msum N e (fun β => F β γ)) = msum N e (fun β => msum n d (fun γ => F β γ)).
 Proof.
@@ -62,7 +57,7 @@ Proof.
       apply msum_ext; intros; reflexivity.
 Qed.
 
-Lemma msum_minus (n d : nat) (F G : (Fin n -> nat) -> R)
+Lemma msum_minus `{ua : Univalence} (n d : nat) (F G : (Fin n -> nat) -> R)
   : msum n d (fun α => F α - G α) = msum n d F - msum n d G.
 Proof.
   transitivity (msum n d (fun α => F α + (-1) * G α)); [apply msum_ext; intros; cring_paths |].
@@ -73,7 +68,8 @@ Qed.
 
 (** If [|p_d| ≤ θ^d q_d] with [q_d ≥ 0], the tail of [Σ p] after [D]
     is at most [θ^(D+1) Σ q]. *)
-Lemma infinite_sum_tail_theta (p q : nat -> R) (L M θ : R) (hθ0 : 0 ≤ θ) (hθ1 : θ ≤ 1)
+Lemma infinite_sum_tail_theta `{lem : ExcludedMiddle} `{ua : Univalence}
+  (p q : nat -> R) (L M θ : R) (hθ0 : 0 ≤ θ) (hθ1 : θ ≤ 1)
   (hp : infinite_sum p L) (hq : infinite_sum q M) (hq0 : forall d, 0 ≤ q d)
   (hpq : forall d, Rabs (p d) ≤ pow θ d * q d) (D : nat)
   : Rabs (L - sum_f_R0 p D) ≤ pow θ (S D) * M.
@@ -91,5 +87,3 @@ Proof.
     apply (Rle_trans _ _ _ h). apply Rle_of_path. cring_paths.
   - apply Rmult_le_compat_l; [exact t0 | linarith].
 Qed.
-
-End Classical.

@@ -34,14 +34,10 @@ From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriang
 From Quince.Analysis Require Import LimitAlgebra FunctionLimits Continuity.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Limits that agree off the point, or near it *)
 
-Lemma limit_ext_off (f g : R -> R) (x0 l : R) (h : forall x, x <> x0 -> f x = g x)
+Lemma limit_ext_off `{lem : ExcludedMiddle} `{ua : Univalence}
+  (f g : R -> R) (x0 l : R) (h : forall x, x <> x0 -> f x = g x)
   : limit_pt f x0 l -> limit_pt g x0 l.
 Proof.
   intros Hf eps Heps. refine (Trunc_rec _ (Hf eps Heps)). intros [d [Hd H]].
@@ -50,33 +46,37 @@ Proof.
 Qed.
 
 (** Limits up to agreement on a punctured neighbourhood. *)
-Lemma limit_near_ext (f g : R -> R) (x0 l : R) (h : near x0 (fun x => f x = g x))
+Lemma limit_near_ext `{lem : ExcludedMiddle} `{ua : Univalence}
+  (f g : R -> R) (x0 l : R) (h : near x0 (fun x => f x = g x))
   : limit_pt f x0 l -> limit_pt g x0 l.
 Proof.
   intros Hf eps he. refine (near_mono _ _ _ (fun x H => _) (near_and _ _ _ h (Hf eps he))).
   destruct H as [e H]. exact (transport (fun w => Rdist w l < eps) e H).
 Qed.
 
-Lemma limit_value (f : R -> R) (x0 l m : R) : l = m -> limit_pt f x0 l -> limit_pt f x0 m.
+Lemma limit_value `{lem : ExcludedMiddle} `{ua : Univalence}
+  (f : R -> R) (x0 l m : R) : l = m -> limit_pt f x0 l -> limit_pt f x0 m.
 Proof. intro p. exact (transport (limit_pt f x0) p). Qed.
 
 (** * 2. [derivable_pt_lim]; extensionality, local agreement and uniqueness *)
 
-Definition derivable_pt_lim (f : R -> R) (x l : R) : Type
+Definition derivable_pt_lim `{lem : ExcludedMiddle} `{ua : Univalence} (f : R -> R) (x l : R) : Type
   := limit_pt (fun h => (f (x + h) - f x) / h) 0 l.
 
-Lemma derivable_pt_lim_ext (f g : R -> R) (x l : R) (h : forall y, f y = g y)
+Lemma derivable_pt_lim_ext `{lem : ExcludedMiddle} `{ua : Univalence}
+  (f g : R -> R) (x l : R) (h : forall y, f y = g y)
   : derivable_pt_lim f x l -> derivable_pt_lim g x l.
 Proof.
   apply limit_ext. intro k. rewrite (h (x + k)), (h x). reflexivity.
 Qed.
 
-Lemma uniqueness_limite (f : R -> R) (x l m : R)
+Lemma uniqueness_limite `{lem : ExcludedMiddle} `{ua : Univalence} (f : R -> R) (x l m : R)
   : derivable_pt_lim f x l -> derivable_pt_lim f x m -> l = m.
 Proof. exact (single_limit _ 0 l m). Qed.
 
 (** Moving a punctured neighbourhood of [x] to one of [0]. *)
-Lemma near_shift (x : R) (P : R -> Type) : near x P -> near 0 (fun k => P (x + k)).
+Lemma near_shift `{lem : ExcludedMiddle} `{ua : Univalence}
+  (x : R) (P : R -> Type) : near x P -> near 0 (fun k => P (x + k)).
 Proof.
   intro HP. refine (Trunc_rec _ HP). intros [d [Hd H]].
   apply tr. exists d. refine (Hd, fun k n Hk => H (x + k) _ _).
@@ -85,7 +85,8 @@ Proof.
 Qed.
 
 (** Maps equal near [x], and at [x], have the same derivatives there. *)
-Lemma derivable_pt_lim_near (f g : R -> R) (x l : R) (hx : f x = g x)
+Lemma derivable_pt_lim_near `{lem : ExcludedMiddle} `{ua : Univalence}
+  (f g : R -> R) (x l : R) (hx : f x = g x)
     (h : near x (fun y => f y = g y))
   : derivable_pt_lim f x l -> derivable_pt_lim g x l.
 Proof.
@@ -94,12 +95,13 @@ Proof.
 Qed.
 
 (** A property on a ball around [x] holds near [x]. *)
-Lemma near_of_ball (x d : R) (pd : 0 < d) (P : R -> Type)
+Lemma near_of_ball `{lem : ExcludedMiddle} `{ua : Univalence} (x d : R) (pd : 0 < d) (P : R -> Type)
   (h : forall y, Rdist y x < d -> P y) : near x P.
 Proof. apply tr. exists d. exact (pd, fun y _ hy => h y hy). Qed.
 
 (** Maps equal on a ball around [x] have the same derivatives there. *)
-Lemma derivable_pt_lim_local (f g : R -> R) (x l d : R) (pd : 0 < d)
+Lemma derivable_pt_lim_local `{lem : ExcludedMiddle} `{ua : Univalence}
+  (f g : R -> R) (x l d : R) (pd : 0 < d)
   (h : forall y, Rdist y x < d -> f y = g y)
   : derivable_pt_lim f x l -> derivable_pt_lim g x l.
 Proof.
@@ -109,19 +111,22 @@ Qed.
 
 (** * 3. Constants, identity, sums, opposites, differences, scalars *)
 
-Lemma derivable_pt_lim_const (c x : R) : derivable_pt_lim (fun _ => c) x 0.
+Lemma derivable_pt_lim_const `{lem : ExcludedMiddle} `{ua : Univalence}
+  (c x : R) : derivable_pt_lim (fun _ => c) x 0.
 Proof. refine (limit_ext _ _ 0 0 (fun h => _) (limit_const 0 0)). cring_paths. Qed.
 
-Example derivable_pt_lim_const_example : derivable_pt_lim (fun _ => 1) 0 0
+Example derivable_pt_lim_const_example `{lem : ExcludedMiddle} `{ua : Univalence}
+  : derivable_pt_lim (fun _ => 1) 0 0
   := derivable_pt_lim_const 1 0.
 
-Lemma derivable_pt_lim_id (x : R) : derivable_pt_lim (fun y => y) x 1.
+Lemma derivable_pt_lim_id `{lem : ExcludedMiddle} `{ua : Univalence}
+  (x : R) : derivable_pt_lim (fun y => y) x 1.
 Proof.
   refine (limit_ext_off (fun _ => 1) _ 0 1 (fun h n => _) (limit_const 1 0)).
   refine ((Rinv_l h n)^ @ _). cring_paths.
 Qed.
 
-Lemma derivable_pt_lim_plus (f g : R -> R) (x l m : R)
+Lemma derivable_pt_lim_plus `{lem : ExcludedMiddle} `{ua : Univalence} (f g : R -> R) (x l m : R)
   : derivable_pt_lim f x l -> derivable_pt_lim g x m
     -> derivable_pt_lim (fun y => f y + g y) x (l + m).
 Proof.
@@ -129,13 +134,13 @@ Proof.
   cring_paths.
 Qed.
 
-Lemma derivable_pt_lim_opp (f : R -> R) (x l : R)
+Lemma derivable_pt_lim_opp `{lem : ExcludedMiddle} `{ua : Univalence} (f : R -> R) (x l : R)
   : derivable_pt_lim f x l -> derivable_pt_lim (fun y => - f y) x (- l).
 Proof.
   intro Hf. refine (limit_ext _ _ 0 _ (fun h => _) (limit_opp _ 0 l Hf)). cring_paths.
 Qed.
 
-Lemma derivable_pt_lim_minus (f g : R -> R) (x l m : R)
+Lemma derivable_pt_lim_minus `{lem : ExcludedMiddle} `{ua : Univalence} (f g : R -> R) (x l m : R)
   : derivable_pt_lim f x l -> derivable_pt_lim g x m
     -> derivable_pt_lim (fun y => f y - g y) x (l - m).
 Proof.
@@ -143,7 +148,8 @@ Proof.
   cring_paths.
 Qed.
 
-Lemma derivable_pt_lim_scal (c : R) (f : R -> R) (x l : R)
+Lemma derivable_pt_lim_scal `{lem : ExcludedMiddle} `{ua : Univalence}
+  (c : R) (f : R -> R) (x l : R)
   : derivable_pt_lim f x l -> derivable_pt_lim (fun y => c * f y) x (c * l).
 Proof.
   intro Hf. refine (limit_ext _ _ 0 _ (fun h => _) (limit_scal c _ 0 l Hf)). cring_paths.
@@ -152,7 +158,7 @@ Qed.
 (** * 4. Continuity and products *)
 
 (** f (x + h) tends to f x as h tends to 0. *)
-Lemma derivable_limit_shift (f : R -> R) (x l : R)
+Lemma derivable_limit_shift `{lem : ExcludedMiddle} `{ua : Univalence} (f : R -> R) (x l : R)
   : derivable_pt_lim f x l -> limit_pt (fun h => f (x + h)) 0 (f x).
 Proof.
   intro Hf.
@@ -164,7 +170,7 @@ Proof.
 Qed.
 
 (** Moving the point of a limit. *)
-Lemma limit_shift (f : R -> R) (x l : R)
+Lemma limit_shift `{lem : ExcludedMiddle} `{ua : Univalence} (f : R -> R) (x l : R)
   : limit_pt (fun h => f (x + h)) 0 l -> limit_pt f x l.
 Proof.
   intros Hf eps Heps. refine (Trunc_rec _ (Hf eps Heps)). intros [d [Hd H]].
@@ -175,11 +181,11 @@ Proof.
   - refine (Rlt_rewrite_l _ Hy). unfold Rdist. apply ap. cring_paths.
 Qed.
 
-Lemma derivable_continuous_pt (f : R -> R) (x l : R)
+Lemma derivable_continuous_pt `{lem : ExcludedMiddle} `{ua : Univalence} (f : R -> R) (x l : R)
   : derivable_pt_lim f x l -> continuity_pt f x.
 Proof. intro Hf. exact (limit_shift f x (f x) (derivable_limit_shift f x l Hf)). Qed.
 
-Lemma derivable_pt_lim_mult (f g : R -> R) (x l m : R)
+Lemma derivable_pt_lim_mult `{lem : ExcludedMiddle} `{ua : Univalence} (f g : R -> R) (x l m : R)
   : derivable_pt_lim f x l -> derivable_pt_lim g x m
     -> derivable_pt_lim (fun y => f y * g y) x (l * g x + f x * m).
 Proof.
@@ -195,7 +201,8 @@ Qed.
 
 (** |q - l| |k| is the error of the linear approximation, for q the
     difference quotient at the increment k. *)
-Lemma quotient_error (f : R -> R) (x l k : R) (n : k <> 0)
+Lemma quotient_error `{lem : ExcludedMiddle} `{ua : Univalence}
+  (f : R -> R) (x l k : R) (n : k <> 0)
   : Rabs ((f (x + k) - f x) / k - l) * Rabs k = Rabs (f (x + k) - f x - l * k).
 Proof.
   refine ((Rabs_mult _ _)^ @ ap Rabs _).
@@ -203,7 +210,8 @@ Proof.
   rewrite (Rinv_l k n). cring_paths.
 Qed.
 
-Lemma derivable_pt_lim_quadratic (f : R -> R) (x l r K : R) (hr : 0 < r) (hK : 0 ≤ K)
+Lemma derivable_pt_lim_quadratic `{lem : ExcludedMiddle} `{ua : Univalence}
+  (f : R -> R) (x l r K : R) (hr : 0 < r) (hK : 0 ≤ K)
   (h : forall k, k <> 0 -> Rabs k < r -> Rabs (f (x + k) - f x - l * k) ≤ K * (k * k))
   : derivable_pt_lim f x l.
 Proof.
@@ -223,10 +231,9 @@ Proof.
            (Rlt_le_trans _ _ _ Hk' (Rmin_r _ _)))).
 Qed.
 
-Example derivable_pt_lim_quadratic_id (x : R) : derivable_pt_lim (fun y => y) x 1.
+Example derivable_pt_lim_quadratic_id `{lem : ExcludedMiddle} `{ua : Univalence}
+  (x : R) : derivable_pt_lim (fun y => y) x 1.
 Proof.
   refine (derivable_pt_lim_quadratic _ x 1 1 0 Rlt_0_1 (Rle_refl 0) (fun k _ _ => _)).
   right. refine (ap Rabs _ @ Rabs_R0 @ _); cring_paths.
 Qed.
-
-End Classical.

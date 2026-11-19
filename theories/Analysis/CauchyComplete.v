@@ -24,27 +24,22 @@ From Quince.Reals Require Import Axioms Derived Inequalities Dist Completeness.
 From Quince.Analysis Require Import Sequences.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Cauchy sequences and the reals eventually below a sequence *)
 
-Definition Cauchy_crit (u : nat -> R) : Type
+Definition Cauchy_crit `{lem : ExcludedMiddle} `{ua : Univalence} (u : nat -> R) : Type
   := forall eps : R, 0 < eps
      -> merely {N : nat & forall n m : nat, (N <= n)%nat -> (N <= m)%nat -> Rdist (u n) (u m) < eps}.
 
 Definition eventually_below (u : nat -> R) (x : R) : HProp
   := Build_HProp (merely {N : nat & forall n : nat, (N <= n)%nat -> x < u n}).
 
-Example Cauchy_crit_const : Cauchy_crit (fun _ => 0).
+Example Cauchy_crit_const `{lem : ExcludedMiddle} `{ua : Univalence} : Cauchy_crit (fun _ => 0).
 Proof.
   intros eps Heps. apply tr. exists 0%nat. intros n m _ _.
   exact (Rlt_rewrite_l (Rdist_eq 0)^ Heps).
 Qed.
 
-Lemma eventually_below_bound (u : nat -> R) (N : nat) (c : R)
+Lemma eventually_below_bound `{ua : Univalence} (u : nat -> R) (N : nat) (c : R)
   (h : forall n : nat, (N <= n)%nat -> u n < c) (x : R)
   : eventually_below u x -> x ≤ c.
 Proof.
@@ -54,7 +49,8 @@ Qed.
 
 (** * 2. Convergence *)
 
-Theorem R_complete (u : nat -> R) : Cauchy_crit u -> {l : R & Un_cv u l}.
+Theorem R_complete `{lem : ExcludedMiddle} `{ua : Univalence}
+  (u : nat -> R) : Cauchy_crit u -> {l : R & Un_cv u l}.
 Proof.
   intro hc.
   assert (hb : bound (eventually_below u)).
@@ -83,5 +79,3 @@ Proof.
     refine (Rle_rewrite_l _ (Rplus_le_compat _ _ eps eps low (Rle_refl _))).
     refine (ap (fun w => u N - eps / 2 + w) (Rhalf_sum eps)^ @ _). cring_paths.
 Qed.
-
-End Classical.

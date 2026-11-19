@@ -28,25 +28,23 @@ From Quince.Analysis Require Import Sequences FunctionLimits Continuity ExtremeV
 From Quince.Numbers Require Import Linarith.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Inequalities near a point *)
 
-Lemma Rdist_lt_of_le_left (x c d : R) : c - d < x -> x ≤ c -> 0 < d -> Rdist x c < d.
+Lemma Rdist_lt_of_le_left `{lem : ExcludedMiddle} `{ua : Univalence}
+  (x c d : R) : c - d < x -> x ≤ c -> 0 < d -> Rdist x c < d.
 Proof.
   intros h1 h2 pd. apply (Rdist_lt_of_bounds _ _ _ h1).
   exact (Rle_lt_trans _ _ _ h2 (Rlt_plus_pos c d pd)).
 Qed.
 
-Lemma Rminus_half_lt (c d : R) : 0 < d -> c - d < c - d / 2.
+Lemma Rminus_half_lt `{lem : ExcludedMiddle} `{ua : Univalence}
+  (c d : R) : 0 < d -> c - d < c - d / 2.
 Proof. intro. linarith. Qed.
 
 (** * 2. The theorem at zero *)
 
-Theorem ivt_zero (f : R -> R) (a b : R) (hab : a ≤ b) (hc : continuous_on f a b)
+Theorem ivt_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+  (f : R -> R) (a b : R) (hab : a ≤ b) (hc : continuous_on f a b)
   (fa : f a ≤ 0) (fb : 0 ≤ f b)
   : {c : R & ((a ≤ c) * (c ≤ b) * (f c = 0))%type}.
 Proof.
@@ -86,13 +84,14 @@ Qed.
 
 (** * 3. Any intermediate value; decreasing functions *)
 
-Lemma Rle_minus_0 (x y : R) : x ≤ y -> x - y ≤ 0.
+Lemma Rle_minus_0 `{lem : ExcludedMiddle} `{ua : Univalence} (x y : R) : x ≤ y -> x - y ≤ 0.
 Proof. intro. linarith. Qed.
 
-Lemma Rminus_0_le (x y : R) : y ≤ x -> 0 ≤ x - y.
+Lemma Rminus_0_le `{lem : ExcludedMiddle} `{ua : Univalence} (x y : R) : y ≤ x -> 0 ≤ x - y.
 Proof. intro. linarith. Qed.
 
-Theorem ivt_value (f : R -> R) (a b y : R) (hab : a ≤ b) (hc : continuous_on f a b)
+Theorem ivt_value `{lem : ExcludedMiddle} `{ua : Univalence}
+  (f : R -> R) (a b y : R) (hab : a ≤ b) (hc : continuous_on f a b)
   (fa : f a ≤ y) (fb : y ≤ f b)
   : {c : R & ((a ≤ c) * (c ≤ b) * (f c = y))%type}.
 Proof.
@@ -103,7 +102,8 @@ Proof.
 Qed.
 
 (** A decreasing crossing: [f a ≥ y ≥ f b]. *)
-Theorem ivt_value_rev (f : R -> R) (a b y : R) (hab : a ≤ b) (hc : continuous_on f a b)
+Theorem ivt_value_rev `{lem : ExcludedMiddle} `{ua : Univalence}
+  (f : R -> R) (a b y : R) (hab : a ≤ b) (hc : continuous_on f a b)
   (fa : y ≤ f a) (fb : f b ≤ y)
   : {c : R & ((a ≤ c) * (c ≤ b) * (f c = y))%type}.
 Proof.
@@ -116,11 +116,9 @@ Qed.
 (** * 4. Examples *)
 
 (** The identity crosses zero on [-1, 1] at zero. *)
-Example ivt_zero_identity
+Example ivt_zero_identity `{lem : ExcludedMiddle} `{ua : Univalence}
   : (ivt_zero (fun x => x) (neg 1) 1
        (Rlt_le_incl _ _ (Rlt_trans _ _ _ (Ropp_0_lt _ Rlt_0_1) Rlt_0_1))
        (fun x _ _ => continuity_pt_id x)
        (Rlt_le_incl _ _ (Ropp_0_lt _ Rlt_0_1)) (Rlt_le_incl _ _ Rlt_0_1)).1 = 0 :> R.
 Proof. lazymatch goal with |- (?r).1 = _ => exact (snd r.2) end. Qed.
-
-End Classical.

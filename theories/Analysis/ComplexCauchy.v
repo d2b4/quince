@@ -28,34 +28,32 @@ From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences CauchyComplete Complex ComplexModulus.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Convergence, through the parts *)
 
-Definition C_cv (u : nat -> C) (l : C) : Type
+Definition C_cv `{lem : ExcludedMiddle} `{ua : Univalence} (u : nat -> C) (l : C) : Type
   := forall eps : R, 0 < eps
      -> merely {N : nat & forall n : nat, (N <= n)%nat -> Cmod (u n - l) < eps}.
 
-Global Instance ishprop_C_cv `{Funext} (u : nat -> C) (l : C) : IsHProp (C_cv u l).
+Global Instance ishprop_C_cv `{lem : ExcludedMiddle} `{ua : Univalence}
+  `{Funext} (u : nat -> C) (l : C) : IsHProp (C_cv u l).
 Proof. unfold C_cv. exact _. Qed.
 
-Example C_cv_const (c : C) : C_cv (fun _ => c) c.
+Example C_cv_const `{lem : ExcludedMiddle} `{ua : Univalence} (c : C) : C_cv (fun _ => c) c.
 Proof.
   intros eps he. apply tr. exists 0%nat. intros n _.
   refine (Rle_lt_trans _ _ _ _ he). right.
   refine (ap Cmod (path_C _ 0 _ _) @ Cmod_0); cbn; cring_paths.
 Qed.
 
-Lemma C_cv_Re (u : nat -> C) (l : C) (h : C_cv u l) : Un_cv (fun n => Re (u n)) (Re l).
+Lemma C_cv_Re `{lem : ExcludedMiddle} `{ua : Univalence}
+  (u : nat -> C) (l : C) (h : C_cv u l) : Un_cv (fun n => Re (u n)) (Re l).
 Proof.
   intros eps he. refine (Trunc_functor (-1) _ (h eps he)). intros [N hN].
   exists N. intros n hn. exact (Rle_lt_trans _ _ _ (Rabs_Re_le (u n - l)) (hN n hn)).
 Qed.
 
-Lemma C_cv_Im (u : nat -> C) (l : C) (h : C_cv u l) : Un_cv (fun n => Im (u n)) (Im l).
+Lemma C_cv_Im `{lem : ExcludedMiddle} `{ua : Univalence}
+  (u : nat -> C) (l : C) (h : C_cv u l) : Un_cv (fun n => Im (u n)) (Im l).
 Proof.
   intros eps he. refine (Trunc_functor (-1) _ (h eps he)). intros [N hN].
   exists N. intros n hn. exact (Rle_lt_trans _ _ _ (Rabs_Im_le (u n - l)) (hN n hn)).
@@ -63,7 +61,7 @@ Qed.
 
 (** Each part within [eps / 2] puts the point within [eps], by
     [Cmod_le_parts]. *)
-Lemma C_cv_of_parts (u : nat -> C) (l : C)
+Lemma C_cv_of_parts `{lem : ExcludedMiddle} `{ua : Univalence} (u : nat -> C) (l : C)
   (hre : Un_cv (fun n => Re (u n)) (Re l)) (him : Un_cv (fun n => Im (u n)) (Im l))
   : C_cv u l.
 Proof.
@@ -79,7 +77,8 @@ Proof.
   linarith.
 Qed.
 
-Theorem C_cv_unique (u : nat -> C) (l1 l2 : C) (h1 : C_cv u l1) (h2 : C_cv u l2) : l1 = l2.
+Theorem C_cv_unique `{lem : ExcludedMiddle} `{ua : Univalence}
+  (u : nat -> C) (l1 l2 : C) (h1 : C_cv u l1) (h2 : C_cv u l2) : l1 = l2.
 Proof.
   apply path_C.
   - exact (UL_sequence _ _ _ (C_cv_Re u l1 h1) (C_cv_Re u l2 h2)).
@@ -88,25 +87,28 @@ Qed.
 
 (** * 2. Cauchy sequences, through the parts *)
 
-Definition C_Cauchy_crit (u : nat -> C) : Type
+Definition C_Cauchy_crit `{lem : ExcludedMiddle} `{ua : Univalence} (u : nat -> C) : Type
   := forall eps : R, 0 < eps
      -> merely {N : nat & forall n m : nat, (N <= n)%nat -> (N <= m)%nat
                           -> Cmod (u n - u m) < eps}.
 
-Example C_Cauchy_crit_const (c : C) : C_Cauchy_crit (fun _ => c).
+Example C_Cauchy_crit_const `{lem : ExcludedMiddle} `{ua : Univalence}
+  (c : C) : C_Cauchy_crit (fun _ => c).
 Proof.
   intros eps he. apply tr. exists 0%nat. intros n m _ _.
   refine (Rle_lt_trans _ _ _ _ he). right.
   refine (ap Cmod (path_C _ 0 _ _) @ Cmod_0); cbn; cring_paths.
 Qed.
 
-Lemma C_Cauchy_Re (u : nat -> C) (h : C_Cauchy_crit u) : Cauchy_crit (fun n => Re (u n)).
+Lemma C_Cauchy_Re `{lem : ExcludedMiddle} `{ua : Univalence}
+  (u : nat -> C) (h : C_Cauchy_crit u) : Cauchy_crit (fun n => Re (u n)).
 Proof.
   intros eps he. refine (Trunc_functor (-1) _ (h eps he)). intros [N hN].
   exists N. intros n m hn hm. exact (Rle_lt_trans _ _ _ (Rabs_Re_le (u n - u m)) (hN n m hn hm)).
 Qed.
 
-Lemma C_Cauchy_Im (u : nat -> C) (h : C_Cauchy_crit u) : Cauchy_crit (fun n => Im (u n)).
+Lemma C_Cauchy_Im `{lem : ExcludedMiddle} `{ua : Univalence}
+  (u : nat -> C) (h : C_Cauchy_crit u) : Cauchy_crit (fun n => Im (u n)).
 Proof.
   intros eps he. refine (Trunc_functor (-1) _ (h eps he)). intros [N hN].
   exists N. intros n m hn hm. exact (Rle_lt_trans _ _ _ (Rabs_Im_le (u n - u m)) (hN n m hn hm)).
@@ -114,7 +116,8 @@ Qed.
 
 (** A convergent sequence is Cauchy: [Cmod (u n - u m)] is at most
     [Cmod (u n - l) + Cmod (u m - l)]. *)
-Lemma C_cv_Cauchy (u : nat -> C) (l : C) (h : C_cv u l) : C_Cauchy_crit u.
+Lemma C_cv_Cauchy `{lem : ExcludedMiddle} `{ua : Univalence}
+  (u : nat -> C) (l : C) (h : C_cv u l) : C_Cauchy_crit u.
 Proof.
   intros eps he. pose proof (Rhalf_pos eps he) as h2. pose proof (Rhalf_sum eps) as s.
   assert (s' : eps / 2 + eps / 2 ≤ eps) by (right; exact s).
@@ -129,11 +132,10 @@ Qed.
 
 (** * 3. Completeness *)
 
-Theorem C_complete (u : nat -> C) (h : C_Cauchy_crit u) : {l : C & C_cv u l}.
+Theorem C_complete `{lem : ExcludedMiddle} `{ua : Univalence}
+  (u : nat -> C) (h : C_Cauchy_crit u) : {l : C & C_cv u l}.
 Proof.
   destruct (R_complete _ (C_Cauchy_Re u h)) as [a ha].
   destruct (R_complete _ (C_Cauchy_Im u h)) as [b hb].
   exists (Build_C a b). exact (C_cv_of_parts u (Build_C a b) ha hb).
 Qed.
-
-End Classical.

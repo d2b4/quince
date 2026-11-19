@@ -30,11 +30,6 @@ From Quince.Analysis Require Import Sequences LimitAlgebra Series AbsoluteSeries
   Complex ComplexModulus ComplexCauchy.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Partial sums and their parts *)
 
 (** [f 0 + ... + f N], as [sum_f_R0] over [R]. *)
@@ -53,17 +48,20 @@ Proof. reflexivity. Qed.
 
 (** * 2. Sums, through the parts *)
 
-Definition C_infinite_sum (f : nat -> C) (l : C) : Type := C_cv (Csum f) l.
+Definition C_infinite_sum `{lem : ExcludedMiddle} `{ua : Univalence}
+  (f : nat -> C) (l : C) : Type := C_cv (Csum f) l.
 
-Lemma C_infinite_sum_Re (f : nat -> C) (l : C) (h : C_infinite_sum f l)
+Lemma C_infinite_sum_Re `{lem : ExcludedMiddle} `{ua : Univalence}
+  (f : nat -> C) (l : C) (h : C_infinite_sum f l)
   : infinite_sum (fun i => Re (f i)) (Re l).
 Proof. exact (Un_cv_ext _ _ _ (fun n => Re_sum_range f (S n)) (C_cv_Re _ _ h)). Qed.
 
-Lemma C_infinite_sum_Im (f : nat -> C) (l : C) (h : C_infinite_sum f l)
+Lemma C_infinite_sum_Im `{lem : ExcludedMiddle} `{ua : Univalence}
+  (f : nat -> C) (l : C) (h : C_infinite_sum f l)
   : infinite_sum (fun i => Im (f i)) (Im l).
 Proof. exact (Un_cv_ext _ _ _ (fun n => Im_sum_range f (S n)) (C_cv_Im _ _ h)). Qed.
 
-Lemma C_infinite_sum_of_parts (f : nat -> C) (l : C)
+Lemma C_infinite_sum_of_parts `{lem : ExcludedMiddle} `{ua : Univalence} (f : nat -> C) (l : C)
   (hre : infinite_sum (fun i => Re (f i)) (Re l)) (him : infinite_sum (fun i => Im (f i)) (Im l))
   : C_infinite_sum f l.
 Proof.
@@ -72,16 +70,18 @@ Proof.
   - exact (Un_cv_ext _ _ _ (fun n => (Im_sum_range f (S n))^) him).
 Qed.
 
-Lemma C_infinite_sum_unique (f : nat -> C) (l1 l2 : C)
+Lemma C_infinite_sum_unique `{lem : ExcludedMiddle} `{ua : Univalence} (f : nat -> C) (l1 l2 : C)
   (h1 : C_infinite_sum f l1) (h2 : C_infinite_sum f l2) : l1 = l2.
 Proof. exact (C_cv_unique _ _ _ h1 h2). Qed.
 
-Example C_infinite_sum_zero : C_infinite_sum (fun _ => 0) 0.
+Example C_infinite_sum_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+  : C_infinite_sum (fun _ => 0) 0.
 Proof. apply C_infinite_sum_of_parts; exact infinite_sum_zero. Qed.
 
 (** * 3. Absolute convergence *)
 
-Theorem C_sum_cv_abs (f : nat -> C) (s : R) (h : infinite_sum (fun i => Cmod (f i)) s)
+Theorem C_sum_cv_abs `{lem : ExcludedMiddle} `{ua : Univalence}
+  (f : nat -> C) (s : R) (h : infinite_sum (fun i => Cmod (f i)) s)
   : {l : C & C_infinite_sum f l}.
 Proof.
   destruct (sum_cv_compare (fun i => Re (f i)) _ (fun i => Rabs_Re_le (f i)) s h) as [a ha].
@@ -90,7 +90,8 @@ Proof.
 Qed.
 
 (** The terms of a convergent series are bounded in modulus. *)
-Lemma C_infinite_sum_bounded (f : nat -> C) (l : C) (h : C_infinite_sum f l)
+Lemma C_infinite_sum_bounded `{lem : ExcludedMiddle} `{ua : Univalence}
+  (f : nat -> C) (l : C) (h : C_infinite_sum f l)
   : merely {M : R & forall n, Cmod (f n) ≤ M}.
 Proof.
   pose proof (Un_cv_bounded _ _ (infinite_sum_cv_0 _ _ (C_infinite_sum_Re f l h))) as a.
@@ -102,10 +103,10 @@ Qed.
 
 (** * 4. Powers *)
 
-Lemma Cmod_npow (z : C) (n : nat) : Cmod (npow z n) = pow (Cmod z) n.
+Lemma Cmod_npow `{lem : ExcludedMiddle} `{ua : Univalence}
+  (z : C) (n : nat) : Cmod (npow z n) = pow (Cmod z) n.
 Proof. exact (npow_map Cmod Cmod_mult Cmod_1 z n). Qed.
 
-Lemma Cnpow_neq_0 (z : C) (n : z <> 0) (k : nat) : npow z k <> 0.
+Lemma Cnpow_neq_0 `{lem : ExcludedMiddle} `{ua : Univalence}
+  (z : C) (n : z <> 0) (k : nat) : npow z k <> 0.
 Proof. exact (npow_nonzero z n k). Qed.
-
-End Classical.

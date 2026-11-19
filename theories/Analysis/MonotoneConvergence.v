@@ -28,11 +28,6 @@ From Quince.Reals Require Import Axioms Derived Order Inequalities Dist Complete
 From Quince.Analysis Require Import Sequences.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Growing and shrinking sequences and their terms *)
 
 Definition Un_growing (u : nat -> R) : Type := forall n : nat, u n ≤ u (S n).
@@ -82,7 +77,7 @@ Qed.
 
 (** * 2. Monotone convergence *)
 
-Theorem growing_cv (u : nat -> R)
+Theorem growing_cv `{lem : ExcludedMiddle} `{ua : Univalence} (u : nat -> R)
   : Un_growing u -> bound (EUn u) -> {l : R & Un_cv u l}.
 Proof.
   intros g hb.
@@ -100,5 +95,3 @@ Proof.
     destruct (Rle_lt_dec (u k) (l - eps)) as [h | h]; [exact h |].
     exact (Empty_rec (n (tr (k; h)))).
 Qed.
-
-End Classical.

@@ -26,11 +26,6 @@ From Quince.Analysis Require Import Sequences Series Radius TaylorPoly ExpSeries
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The signs and coefficients *)
 
 Fixpoint trig_sign (k : nat) : R * R
@@ -53,7 +48,8 @@ Proof. reflexivity. Qed.
 Lemma sin_sign_S (k : nat) : sin_sign (S k) = cos_sign k.
 Proof. reflexivity. Qed.
 
-Lemma trig_sign_abs (k : nat) : (Rabs (cos_sign k) ≤ 1) * (Rabs (sin_sign k) ≤ 1).
+Lemma trig_sign_abs `{lem : ExcludedMiddle} `{ua : Univalence}
+  (k : nat) : (Rabs (cos_sign k) ≤ 1) * (Rabs (sin_sign k) ≤ 1).
 Proof.
   induction k as [| k [hc hs]].
   - split.
@@ -64,17 +60,22 @@ Proof.
     + rewrite sin_sign_S. exact hc.
 Qed.
 
-Definition cos_coef (k : nat) : R := cos_sign k * exp_coef k.
+Definition cos_coef `{lem : ExcludedMiddle} `{ua : Univalence}
+  (k : nat) : R := cos_sign k * exp_coef k.
 
-Definition sin_coef (k : nat) : R := sin_sign k * exp_coef k.
+Definition sin_coef `{lem : ExcludedMiddle} `{ua : Univalence}
+  (k : nat) : R := sin_sign k * exp_coef k.
 
-Example cos_coef_0 : cos_coef 0 = 1 * exp_coef 0 := idpath.
+Example cos_coef_0 `{lem : ExcludedMiddle} `{ua : Univalence}
+  : cos_coef 0 = 1 * exp_coef 0 := idpath.
 
-Example sin_coef_0 : sin_coef 0 = 0 * exp_coef 0 := idpath.
+Example sin_coef_0 `{lem : ExcludedMiddle} `{ua : Univalence}
+  : sin_coef 0 = 0 * exp_coef 0 := idpath.
 
 (** * 2. Bounded at every radius *)
 
-Lemma sign_coef_bounded (c : nat -> R) (hc : forall k, Rabs (c k) ≤ 1) (r : R) (r0 : 0 < r)
+Lemma sign_coef_bounded `{lem : ExcludedMiddle} `{ua : Univalence}
+  (c : nat -> R) (hc : forall k, Rabs (c k) ≤ 1) (r : R) (r0 : 0 < r)
   : ps_bounded (fun k => c k * exp_coef k) r.
 Proof.
   refine (Trunc_functor (-1) _ (exp_bounded r r0)). intros [M hM]. exists M. intro n.
@@ -83,36 +84,45 @@ Proof.
   exact (Rle_rewrite_r (Rmult_1_l _) (Rmult_le_compat_r _ _ _ (Rabs_pos _) (hc n))).
 Qed.
 
-Lemma cos_bounded (r : R) (r0 : 0 < r) : ps_bounded cos_coef r.
+Lemma cos_bounded `{lem : ExcludedMiddle} `{ua : Univalence}
+  (r : R) (r0 : 0 < r) : ps_bounded cos_coef r.
 Proof. exact (sign_coef_bounded cos_sign (fun k => fst (trig_sign_abs k)) r r0). Qed.
 
-Lemma sin_bounded (r : R) (r0 : 0 < r) : ps_bounded sin_coef r.
+Lemma sin_bounded `{lem : ExcludedMiddle} `{ua : Univalence}
+  (r : R) (r0 : 0 < r) : ps_bounded sin_coef r.
 Proof. exact (sign_coef_bounded sin_sign (fun k => snd (trig_sign_abs k)) r r0). Qed.
 
 (** * 3. The sums *)
 
-Definition cos_spec (x : R) : {s : R & infinite_sum (fun k => cos_coef k * pow x k) s}
+Definition cos_spec `{lem : ExcludedMiddle} `{ua : Univalence}
+  (x : R) : {s : R & infinite_sum (fun k => cos_coef k * pow x k) s}
   := abel_cv cos_coef (Rabs x + 1) x (cos_bounded _ (fst (exp_radius x))) (snd (exp_radius x)).
 
-Definition sin_spec (x : R) : {s : R & infinite_sum (fun k => sin_coef k * pow x k) s}
+Definition sin_spec `{lem : ExcludedMiddle} `{ua : Univalence}
+  (x : R) : {s : R & infinite_sum (fun k => sin_coef k * pow x k) s}
   := abel_cv sin_coef (Rabs x + 1) x (sin_bounded _ (fst (exp_radius x))) (snd (exp_radius x)).
 
-Definition cos (x : R) : R := (cos_spec x).1.
+Definition cos `{lem : ExcludedMiddle} `{ua : Univalence} (x : R) : R := (cos_spec x).1.
 
-Definition sin (x : R) : R := (sin_spec x).1.
+Definition sin `{lem : ExcludedMiddle} `{ua : Univalence} (x : R) : R := (sin_spec x).1.
 
-Example cos_unfold (x : R) : cos x = (cos_spec x).1 := idpath.
+Example cos_unfold `{lem : ExcludedMiddle} `{ua : Univalence}
+  (x : R) : cos x = (cos_spec x).1 := idpath.
 
-Example sin_unfold (x : R) : sin x = (sin_spec x).1 := idpath.
+Example sin_unfold `{lem : ExcludedMiddle} `{ua : Univalence}
+  (x : R) : sin x = (sin_spec x).1 := idpath.
 
-Definition cos_sum (x : R) : infinite_sum (fun k => cos_coef k * pow x k) (cos x)
+Definition cos_sum `{lem : ExcludedMiddle} `{ua : Univalence}
+  (x : R) : infinite_sum (fun k => cos_coef k * pow x k) (cos x)
   := (cos_spec x).2.
 
-Definition sin_sum (x : R) : infinite_sum (fun k => sin_coef k * pow x k) (sin x)
+Definition sin_sum `{lem : ExcludedMiddle} `{ua : Univalence}
+  (x : R) : infinite_sum (fun k => sin_coef k * pow x k) (sin x)
   := (sin_spec x).2.
 
 (** A power series at [0] sums to its constant coefficient. *)
-Lemma ps_sum_at_0 (a : nat -> R) : infinite_sum (fun k => a k * pow 0 k) (a 0%nat).
+Lemma ps_sum_at_0 `{lem : ExcludedMiddle} `{ua : Univalence}
+  (a : nat -> R) : infinite_sum (fun k => a k * pow 0 k) (a 0%nat).
 Proof.
   apply (Un_cv_ext (fun _ => a 0%nat)); [| exact (Un_cv_const _)].
   intro n. induction n as [| n IH].
@@ -123,16 +133,14 @@ Proof.
     cring_paths.
 Qed.
 
-Theorem cos_0 : cos 0 = 1.
+Theorem cos_0 `{lem : ExcludedMiddle} `{ua : Univalence} : cos 0 = 1.
 Proof.
   refine (infinite_sum_unique _ _ _ (cos_sum 0) (ps_sum_at_0 cos_coef) @ _).
   change (1 * / Rfact 0 = 1). rewrite Rfact_O. cfield_paths.
 Qed.
 
-Theorem sin_0 : sin 0 = 0.
+Theorem sin_0 `{lem : ExcludedMiddle} `{ua : Univalence} : sin 0 = 0.
 Proof.
   refine (infinite_sum_unique _ _ _ (sin_sum 0) (ps_sum_at_0 sin_coef) @ _).
   unfold sin_coef. cbn. cring_paths.
 Qed.
-
-End Classical.

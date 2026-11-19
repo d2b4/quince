@@ -45,14 +45,10 @@ From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Series LimitOrder MultiPowerSeries PsIdentity RealAnalytic.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Series whose coefficients vanish *)
 
-Lemma series_zero_coef (c : nat -> R) (s : R) (F : R -> R)
+Lemma series_zero_coef `{lem : ExcludedMiddle} `{ua : Univalence}
+  (c : nat -> R) (s : R) (F : R -> R)
   (hF : forall t, Rabs t < s -> infinite_sum (fun k => c k * pow t k) (F t))
   (hc : forall k, c k = 0) (t : R) (ht : Rabs t < s)
   : F t = 0.
@@ -61,7 +57,8 @@ Proof.
   intro k. rewrite hc. cring_paths.
 Qed.
 
-Lemma inv_INR_bounds (k : nat) : prod (0 < / INR k.+1) (/ INR k.+1 ≤ 1).
+Lemma inv_INR_bounds `{lem : ExcludedMiddle} `{ua : Univalence}
+  (k : nat) : prod (0 < / INR k.+1) (/ INR k.+1 ≤ 1).
 Proof.
   pose proof (INR_S_pos k) as h. pose proof (Rinv_pos _ h) as hq.
   refine (hq, _).
@@ -74,7 +71,8 @@ Qed.
 (** A series about [m > 0] whose sum vanishes at the points of [[0, m)]
     has every coefficient zero: the points [m - w / (j + 1)] accumulate
     at [m]. *)
-Lemma coef_zero_left (c : nat -> R) (s m : R) (φ : R -> R) (hs : 0 < s) (hm : 0 < m)
+Lemma coef_zero_left `{lem : ExcludedMiddle} `{ua : Univalence}
+  (c : nat -> R) (s m : R) (φ : R -> R) (hs : 0 < s) (hm : 0 < m)
   (hF : forall t, Rabs t < s -> infinite_sum (fun k => c k * pow t k) (φ (m + t)))
   (hz : forall u, 0 ≤ u -> u < m -> φ u = 0)
   : forall k, c k = 0.
@@ -110,7 +108,7 @@ Qed.
 (** * 2. One variable *)
 
 (** Route step 3 for [φ]. *)
-Theorem analytic_identity_interval `{Funext} (φ : R -> R)
+Theorem analytic_identity_interval `{lem : ExcludedMiddle} `{ua : Univalence} `{Funext} (φ : R -> R)
   (hA : forall t0, 0 ≤ t0 -> t0 ≤ 1 -> merely {c : nat -> R & {s : R & prod (0 < s)
           (forall t, Rabs t < s -> infinite_sum (fun d => c d * pow t d) (φ (t0 + t)))}})
   (h0 : merely {ε : R & prod (0 < ε) (forall t, 0 ≤ t -> t < ε -> φ t = 0)})
@@ -176,7 +174,8 @@ Qed.
 (** H4 along one segment: [f] real analytic at each point of the
     segment from [b] to [x] and zero on a diamond about [b] is zero at
     [x]. *)
-Theorem analytic_identity_segment `{Funext} {n : nat} (U : (Fin n -> R) -> Type)
+Theorem analytic_identity_segment `{lem : ExcludedMiddle} `{ua : Univalence}
+  `{Funext} {n : nat} (U : (Fin n -> R) -> Type)
   (f : (Fin n -> R) -> R) (hf : real_analytic_on U f) (b x : Fin n -> R)
   (hseg : forall t, 0 ≤ t -> t ≤ 1 -> U (fun i => b i + t * (x i - b i)))
   (ρ : R) (hρ : 0 < ρ)
@@ -205,7 +204,8 @@ Proof.
 Qed.
 
 (** H4: on a convex [U]. *)
-Theorem analytic_identity_convex `{Funext} {n : nat} (U : (Fin n -> R) -> Type)
+Theorem analytic_identity_convex `{lem : ExcludedMiddle} `{ua : Univalence}
+  `{Funext} {n : nat} (U : (Fin n -> R) -> Type)
   (hU : forall y z, U y -> U z -> forall t, 0 ≤ t -> t ≤ 1 -> U (fun i => y i + t * (z i - y i)))
   (f : (Fin n -> R) -> R) (hf : real_analytic_on U f) (b : Fin n -> R) (hb : U b)
   (ρ : R) (hρ : 0 < ρ)
@@ -215,5 +215,3 @@ Theorem analytic_identity_convex `{Funext} {n : nat} (U : (Fin n -> R) -> Type)
 Proof.
   exact (analytic_identity_segment U f hf b x (hU b x hb hx) ρ hρ hz).
 Qed.
-
-End Classical.

@@ -42,16 +42,11 @@ From Quince.Algebra Require Import Module Convex.
 From Quince.Analysis Require Import Exp Ln Rpower RealPower ConvexSet ConvexFunction ConvexTangent.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The exponential is convex *)
 
 (** [exp] is supported by itself: [exp x + exp x * (y - x) ≤ exp y],
     from [1 + x ≤ exp x]. *)
-Theorem convex_exp : IsConvexOn ⊤ exp.
+Theorem convex_exp `{lem : ExcludedMiddle} `{ua : Univalence} : IsConvexOn ⊤ exp.
 Proof.
   refine (convex_of_supported ⊤ (convex_top R) exp exp (fun x y _ _ => Rle_rewrite_l _ (exp_tangent x y))).
   cring_paths.
@@ -59,7 +54,8 @@ Qed.
 
 (** * 2. Weighted means and Young's inequality *)
 
-Lemma power_amgm (a b t : R) (ha : 0 ≤ a) (hb : 0 ≤ b) (h0 : 0 ≤ t) (h1 : t ≤ 1)
+Lemma power_amgm `{lem : ExcludedMiddle} `{ua : Univalence}
+  (a b t : R) (ha : 0 ≤ a) (hb : 0 ≤ b) (h0 : 0 ≤ t) (h1 : t ≤ 1)
   : power a t * power b (1 - t) ≤ t * a + (1 - t) * b.
 Proof.
   assert (h1' : 0 ≤ 1 - t) by linarith.
@@ -76,14 +72,16 @@ Proof.
       * rewrite (exp_ln a la), (exp_ln b lb). reflexivity.
 Qed.
 
-Example power_amgm_half : power 1 (/ 2) * power 1 (1 - / 2) ≤ / 2 * 1 + (1 - / 2) * 1.
+Example power_amgm_half `{lem : ExcludedMiddle} `{ua : Univalence}
+  : power 1 (/ 2) * power 1 (1 - / 2) ≤ / 2 * 1 + (1 - / 2) * 1.
 Proof.
   pose proof Rlt_0_1. pose proof Rlt_0_2.
   refine (power_amgm 1 1 (/ 2) _ _ _ _); linarith.
 Qed.
 
 (** Young's inequality for conjugate exponents [1/p + 1/q = 1]. *)
-Theorem young (p q a b : R) (hp : 0 < p) (hq : 0 < q) (hpq : / p + / q = 1)
+Theorem young `{lem : ExcludedMiddle} `{ua : Univalence}
+  (p q a b : R) (hp : 0 < p) (hq : 0 < q) (hpq : / p + / q = 1)
   (ha : 0 ≤ a) (hb : 0 ≤ b)
   : a * b ≤ power a p / p + power b q / q.
 Proof.
@@ -100,7 +98,8 @@ Qed.
 
 (** * 3. Bernoulli's inequality and convexity of powers *)
 
-Lemma power_bernoulli (r e : R) (hr : 0 ≤ r) (he : 1 ≤ e) : 1 + e * (r - 1) ≤ power r e.
+Lemma power_bernoulli `{lem : ExcludedMiddle} `{ua : Univalence}
+  (r e : R) (hr : 0 ≤ r) (he : 1 ≤ e) : 1 + e * (r - 1) ≤ power r e.
 Proof.
   assert (he0 : 0 < e) by (pose proof Rlt_0_1; linarith).
   pose proof (Rinv_pos e he0).
@@ -120,11 +119,13 @@ Proof.
   rewrite q3. linarith.
 Qed.
 
-Example power_bernoulli_one (e : R) (he : 1 ≤ e) : 1 + e * (1 - 1) ≤ power 1 e.
+Example power_bernoulli_one `{lem : ExcludedMiddle} `{ua : Univalence}
+  (e : R) (he : 1 ≤ e) : 1 + e * (1 - 1) ≤ power 1 e.
 Proof. exact (power_bernoulli 1 e (Rlt_le_incl _ _ Rlt_0_1) he). Qed.
 
 (** [x ↦ xᵉ] lies above its tangent at a positive point. *)
-Lemma power_tangent (m x e : R) (hm : 0 < m) (hx : 0 ≤ x) (he : 1 ≤ e)
+Lemma power_tangent `{lem : ExcludedMiddle} `{ua : Univalence}
+  (m x e : R) (hm : 0 < m) (hx : 0 ≤ x) (he : 1 ≤ e)
   : power m e * (1 + e * (x / m - 1)) ≤ power x e.
 Proof.
   pose proof (Rinv_pos m hm) as hm'.
@@ -138,7 +139,7 @@ Qed.
 
 (** On [[0, ∞)], [x ↦ xᵉ] is supported by the slope [e xᵉ / x], which
     is [0] at [0], where [0ᵉ = 0]. *)
-Lemma power_supported (e : R) (he : 1 ≤ e)
+Lemma power_supported `{lem : ExcludedMiddle} `{ua : Univalence} (e : R) (he : 1 ≤ e)
   : IsSupportedOn (fun x => Build_HProp (0 ≤ x)) (fun x => power x e) (fun m => e * power m e / m).
 Proof.
   intros m x hm hx. cbn in hm, hx |- *.
@@ -150,14 +151,16 @@ Proof.
     pose proof (power_pos m e l). cfield_lra.
 Qed.
 
-Theorem power_convex (x y t e : R) (hx : 0 ≤ x) (hy : 0 ≤ y) (h0 : 0 ≤ t) (h1 : t ≤ 1)
+Theorem power_convex `{lem : ExcludedMiddle} `{ua : Univalence}
+  (x y t e : R) (hx : 0 ≤ x) (hy : 0 ≤ y) (h0 : 0 ≤ t) (h1 : t ≤ 1)
   (he : 1 ≤ e)
   : power (t * x + (1 - t) * y) e ≤ t * power x e + (1 - t) * power y e.
 Proof. exact (convex_of_supported _ convex_nonneg _ _ (power_supported e he) x y t hx hy h0 h1). Qed.
 
 (** * 4. Powers of sums *)
 
-Lemma power_sum_le (a b e : R) (ha : 0 ≤ a) (hb : 0 ≤ b) (he : 1 ≤ e)
+Lemma power_sum_le `{lem : ExcludedMiddle} `{ua : Univalence}
+  (a b e : R) (ha : 0 ≤ a) (hb : 0 ≤ b) (he : 1 ≤ e)
   : power (a + b) e ≤ power 2 e * (power a e + power b e).
 Proof.
   pose proof Rlt_0_2 as two. pose proof (Rinv_pos 2 two).
@@ -173,7 +176,8 @@ Qed.
 
 (** Minkowski's pointwise bound: for positive [α] and [β], at [a = α]
     and [b = β] it is an equality. *)
-Theorem power_minkowski (a b α β e : R) (ha : 0 ≤ a) (hb : 0 ≤ b) (hα : 0 < α) (hβ : 0 < β)
+Theorem power_minkowski `{lem : ExcludedMiddle} `{ua : Univalence}
+  (a b α β e : R) (ha : 0 ≤ a) (hb : 0 ≤ b) (hα : 0 < α) (hβ : 0 < β)
   (he : 1 ≤ e)
   : power (a + b) e
     ≤ power (α + β) (e - 1) * (α * (power a e / power α e) + β * (power b e / power β e)).
@@ -201,5 +205,3 @@ Proof.
   refine (Rle_rewrite_r _ C).
   pose proof (power_pos α e hα). pose proof (power_pos β e hβ). cfield_lra.
 Qed.
-
-End Classical.

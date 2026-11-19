@@ -36,17 +36,12 @@ From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Series Radius Complex ComplexModulus ComplexSeries.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Terms *)
 
 Definition C_ps_term (a : nat -> C) (z : C) (k : nat) : C := a k * npow z k.
 
 (** The modulus of a term is the term of the real series of moduli. *)
-Lemma Cmod_ps_term (a : nat -> C) (z : C) (k : nat)
+Lemma Cmod_ps_term `{lem : ExcludedMiddle} `{ua : Univalence} (a : nat -> C) (z : C) (k : nat)
   : Cmod (C_ps_term a z k) = Rabs (Cmod (a k) * pow (Cmod z) k).
 Proof.
   unfold C_ps_term. rewrite Cmod_mult, Cmod_npow. symmetry. apply Rabs_pos_eq.
@@ -58,7 +53,7 @@ Proof. reflexivity. Qed.
 
 (** * 2. Abel's lemma and bounded terms *)
 
-Theorem C_abel_abs (a : nat -> C) (r : R) (z : C)
+Theorem C_abel_abs `{lem : ExcludedMiddle} `{ua : Univalence} (a : nat -> C) (r : R) (z : C)
   (hb : ps_bounded (fun k => Cmod (a k)) r) (hz : Cmod z < r)
   : {s : R & infinite_sum (fun k => Cmod (C_ps_term a z k)) s}.
 Proof.
@@ -67,12 +62,13 @@ Proof.
   exists s. exact (infinite_sum_ext _ _ _ (fun k => (Cmod_ps_term a z k)^) hs).
 Qed.
 
-Corollary C_abel (a : nat -> C) (r : R) (z : C)
+Corollary C_abel `{lem : ExcludedMiddle} `{ua : Univalence} (a : nat -> C) (r : R) (z : C)
   (hb : ps_bounded (fun k => Cmod (a k)) r) (hz : Cmod z < r)
   : {l : C & C_infinite_sum (C_ps_term a z) l}.
 Proof. exact (C_sum_cv_abs _ _ (C_abel_abs a r z hb hz).2). Qed.
 
-Lemma C_ps_cv_bounded (a : nat -> C) (z l : C) (h : C_infinite_sum (C_ps_term a z) l)
+Lemma C_ps_cv_bounded `{lem : ExcludedMiddle} `{ua : Univalence}
+  (a : nat -> C) (z l : C) (h : C_infinite_sum (C_ps_term a z) l)
   : ps_bounded (fun k => Cmod (a k)) (Cmod z).
 Proof.
   refine (Trunc_functor (-1) _ (C_infinite_sum_bounded _ _ h)). intros [M hM].
@@ -83,13 +79,14 @@ Qed.
 
 (** * 3. The radius of convergence *)
 
-Theorem C_radius_outside (a : nat -> C) (rho : R) (h : is_radius (fun k => Cmod (a k)) rho)
+Theorem C_radius_outside `{lem : ExcludedMiddle} `{ua : Univalence}
+  (a : nat -> C) (rho : R) (h : is_radius (fun k => Cmod (a k)) rho)
   (z : C) (hz : rho < Cmod z) (l : C) : C_infinite_sum (C_ps_term a z) l -> Empty.
 Proof.
   intro hs. exact (Rlt_not_le _ _ hz (fst h _ (Cmod_nonneg z, C_ps_cv_bounded a z l hs))).
 Qed.
 
-Theorem C_radius_inside (a : nat -> C) (rho : R)
+Theorem C_radius_inside `{lem : ExcludedMiddle} `{ua : Univalence} (a : nat -> C) (rho : R)
   (h : is_radius (fun k => Cmod (a k)) rho) (z : C) (hz : Cmod z < rho)
   : {s : R & infinite_sum (fun k => Cmod (C_ps_term a z k)) s}.
 Proof.
@@ -97,5 +94,3 @@ Proof.
   destruct (radius_inside _ rho h _ hz) as [s hs].
   exists s. exact (infinite_sum_ext _ _ _ (fun k => (Cmod_ps_term a z k)^) hs).
 Qed.
-
-End Classical.

@@ -28,11 +28,6 @@ From Quince.Numbers Require Import Linarith.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The rising product *)
 
 
@@ -44,17 +39,18 @@ Fixpoint rising (x : R) (n : nat) : R :=
   end.
 
 (** [1 · 2 = 2]. *)
-Example rising_example : rising 1 2 = 1 + 1.
+Example rising_example `{ua : Univalence} : rising 1 2 = 1 + 1.
 Proof. cbn. cring_paths. Qed.
 
-Lemma rising_pos (x : R) (hx : 0 < x) (n : nat) : 0 < rising x n.
+Lemma rising_pos `{lem : ExcludedMiddle} `{ua : Univalence}
+  (x : R) (hx : 0 < x) (n : nat) : 0 < rising x n.
 Proof.
   induction n as [| k IH]; cbn [rising].
   - exact Rlt_0_1.
   - apply Rmult_lt_0_compat; [exact IH |]. pose proof (INR_nonneg k). linarith.
 Qed.
 
-Lemma rising_shift (x : R) (n : nat) : rising x (S n) = x * rising (x + 1) n.
+Lemma rising_shift `{ua : Univalence} (x : R) (n : nat) : rising x (S n) = x * rising (x + 1) n.
 Proof.
   induction n as [| k IH].
   - cbn. cring_paths.
@@ -68,14 +64,15 @@ Qed.
 (** [x] is not [0, -1, -2, ...]. *)
 Definition gamma_regular (x : R) : Type := forall k : nat, x <> - INR k.
 
-Lemma gamma_regular_pos (x : R) (hx : 0 < x) : gamma_regular x.
+Lemma gamma_regular_pos `{lem : ExcludedMiddle} `{ua : Univalence}
+  (x : R) (hx : 0 < x) : gamma_regular x.
 Proof.
   intros k e. pose proof (INR_nonneg k). rewrite e in hx.
   linarith.
 Qed.
 
 (** [-1/2] is regular. *)
-Example gamma_regular_example : gamma_regular (- / 2).
+Example gamma_regular_example `{lem : ExcludedMiddle} `{ua : Univalence} : gamma_regular (- / 2).
 Proof.
   intros k e. pose proof (INR_nonneg k).
   assert (h : 0 < / 2) by exact (Rinv_pos _ Rlt_0_2).
@@ -87,16 +84,17 @@ Proof.
     linarith.
 Qed.
 
-Lemma gamma_regular_neq (x : R) (h : gamma_regular x) (k : nat) : x + INR k <> 0.
+Lemma gamma_regular_neq `{ua : Univalence} (x : R) (h : gamma_regular x) (k : nat) : x + INR k <> 0.
 Proof. intro e. apply (h k). refine (_ @ ap (fun t => t - INR k) e @ _); cring_paths. Qed.
 
-Lemma gamma_regular_succ (x : R) (h : gamma_regular x) : gamma_regular (x + 1).
+Lemma gamma_regular_succ `{ua : Univalence} (x : R) (h : gamma_regular x) : gamma_regular (x + 1).
 Proof.
   intros k e. apply (h (S k)). cbn [INR].
   refine (_ @ ap (fun t => t - 1) e @ _); cring_paths.
 Qed.
 
-Lemma rising_neq (x : R) (h : gamma_regular x) (n : nat) : rising x n <> 0.
+Lemma rising_neq `{lem : ExcludedMiddle} `{ua : Univalence}
+  (x : R) (h : gamma_regular x) (n : nat) : rising x n <> 0.
 Proof.
   induction n as [| k IH]; cbn [rising].
   - exact (Rlt_neq _ Rlt_0_1).
@@ -110,7 +108,7 @@ Qed.
 (** The recurrence on any [P] closed under [x ↦ x + 1]: if
     [f (x + 1) = x f x] wherever [P x], then
     [f (x + n) = x (x + 1) ⋯ (x + n - 1) f x] wherever [P x]. *)
-Lemma rising_recurrence_on (P : R -> Type)
+Lemma rising_recurrence_on `{ua : Univalence} (P : R -> Type)
   (Psucc : forall x, P x -> P (x + 1)) (f : R -> R)
   (frec : forall x, P x -> f (x + 1) = x * f x)
   (x : R) (h : P x) (n : nat)
@@ -129,10 +127,8 @@ Qed.
 
 (** A function with the recurrence at every regular point:
     [f (x + n) = x (x + 1) ⋯ (x + n - 1) f x]. *)
-Lemma recurrence_rising (f : R -> R)
+Lemma recurrence_rising `{ua : Univalence} (f : R -> R)
   (frec : forall x, gamma_regular x -> f (x + 1) = x * f x)
   (x : R) (h : gamma_regular x) (n : nat)
   : f (x + INR n) = rising x n * f x.
 Proof. exact (rising_recurrence_on gamma_regular gamma_regular_succ f frec x h n). Qed.
-
-End Classical.

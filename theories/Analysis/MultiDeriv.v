@@ -35,11 +35,6 @@ From Quince.Analysis Require Import Derivatives ChainRule PowerSeriesTerms Taylo
   MultiPolydisc MultiCauchyProduct.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The coordinate line *)
 
 (** [y + t e_i]; by [idpath] it is the point of [rpartial]. *)
@@ -55,11 +50,12 @@ Lemma mhom_ext_x {n : nat} (a : (Fin n -> nat) -> R) (d : nat) (x x' : Fin n -> 
   : mhom a d x = mhom a d x'.
 Proof. unfold mhom. apply msum_ext; intros α _. rewrite (mpow_ext x x' α h). reflexivity. Qed.
 
-Lemma plus_mult_zero_r (u t : R) : u + t * 0 = u.
+Lemma plus_mult_zero_r `{ua : Univalence} (u t : R) : u + t * 0 = u.
 Proof. cring_paths. Qed.
 
 (** The line stays in the diamond of radius [|x_1| + ... + |x_n| + |t|]. *)
-Lemma sum_fin_abs_mline (n : nat) (x : Fin n -> R) (i : Fin n) (t : R)
+Lemma sum_fin_abs_mline `{lem : ExcludedMiddle} `{ua : Univalence}
+  (n : nat) (x : Fin n -> R) (i : Fin n) (t : R)
   : sum_fin n (fun j => Rabs (mline x i t j)) ≤ sum_fin n (fun j => Rabs (x j)) + Rabs t.
 Proof.
   revert x i; induction n as [| n IH]; intros x i; [destruct i |].
@@ -77,11 +73,11 @@ Proof.
     + intros j. unfold mline. rewrite kronecker_inl_inr, plus_mult_zero_r. reflexivity.
 Qed.
 
-Lemma plus_zero_mult_l (u t : R) : u + 0 * t = u.
+Lemma plus_zero_mult_l `{ua : Univalence} (u t : R) : u + 0 * t = u.
 Proof. cring_paths. Qed.
 
 (** The part of degree [0] does not depend on the point. *)
-Lemma mhom_deg0 {n : nat} (a : (Fin n -> nat) -> R) (x x' : Fin n -> R)
+Lemma mhom_deg0 `{ua : Univalence} {n : nat} (a : (Fin n -> nat) -> R) (x x' : Fin n -> R)
   : mhom a 0 x = mhom a 0 x'.
 Proof.
   revert a; induction n as [| n IH]; intros a.
@@ -119,7 +115,8 @@ Example mps_deriv_first (a : (Fin 2 -> nat) -> R)
 
 (** * 3. The derivative of one degree part *)
 
-Lemma derivable_pt_lim_sum (f l : nat -> R -> R) (x : R) (N : nat)
+Lemma derivable_pt_lim_sum `{lem : ExcludedMiddle} `{ua : Univalence}
+  (f l : nat -> R -> R) (x : R) (N : nat)
   (h : forall k, derivable_pt_lim (f k) x (l k x))
   : derivable_pt_lim (fun t => sum_f_R0 (fun k => f k t) N) x (sum_f_R0 (fun k => l k x) N).
 Proof.
@@ -131,14 +128,15 @@ Proof.
     apply derivable_pt_lim_plus; [exact IH | apply h].
 Qed.
 
-Lemma derivable_pt_lim_pow_shift (s : R) (k : nat)
+Lemma derivable_pt_lim_pow_shift `{lem : ExcludedMiddle} `{ua : Univalence} (s : R) (k : nat)
   : derivable_pt_lim (fun t => pow (s + t) k) 0 (dpow k s).
 Proof.
   apply (derivable_pt_lim_shift (fun y => pow y k)). rewrite Rplus_0_r.
   apply derivable_pt_lim_pow_any.
 Qed.
 
-Lemma mhom_deriv_last {n : nat} (a : (Fin (S n) -> nat) -> R) (d : nat) (y : Fin (S n) -> R)
+Lemma mhom_deriv_last `{lem : ExcludedMiddle} `{ua : Univalence}
+  {n : nat} (a : (Fin (S n) -> nat) -> R) (d : nat) (y : Fin (S n) -> R)
   : derivable_pt_lim (fun t => mhom a (S d) (mline y (inr tt) t)) 0
       (mhom (mps_deriv (S n) (inr tt) a) d y).
 Proof.
@@ -175,7 +173,8 @@ Qed.
 
 (** Along [t ↦ y + t e_i] the part of degree [d + 1] of [a] has
     derivative at [0] the part of degree [d] of [∂_i a] at [y]. *)
-Theorem mhom_deriv (n : nat) (i : Fin n) (a : (Fin n -> nat) -> R) (d : nat) (y : Fin n -> R)
+Theorem mhom_deriv `{lem : ExcludedMiddle} `{ua : Univalence}
+  (n : nat) (i : Fin n) (a : (Fin n -> nat) -> R) (d : nat) (y : Fin n -> R)
   : derivable_pt_lim (fun t => mhom a (S d) (mline y i t)) 0 (mhom (mps_deriv n i a) d y).
 Proof.
   revert i a d y; induction n as [| n IH]; intros i a d y; [destruct i |].
@@ -207,5 +206,3 @@ Proof.
   rewrite e0. transitivity (sum_f_R0 (fun k => pow (y (inr tt)) k * D k) d); [cring_paths |].
   apply sum_eq; intros k hk. unfold D. rewrite (nat_sub_succ_l d k hk). reflexivity.
 Qed.
-
-End Classical.

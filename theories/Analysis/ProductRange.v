@@ -14,7 +14,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import ExcludedMiddle Types.Universe.
+From HoTT Require Import Types.Universe.
 From HoTT Require Import Basics Types Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations RangeSum CRingTactic.
 From Quince.Reals Require Import Axioms Derived Order.
@@ -22,12 +22,8 @@ From Quince.Analysis Require Import InfiniteProduct.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
-Lemma prod_range_all_one (a : nat -> R) (n : nat) (h1 : forall i, (i < n)%nat -> a i = 1)
+Lemma prod_range_all_one `{ua : Univalence}
+  (a : nat -> R) (n : nat) (h1 : forall i, (i < n)%nat -> a i = 1)
   : prod_range a n = 1.
 Proof.
   induction n as [|m IH]; [reflexivity |].
@@ -36,7 +32,7 @@ Proof.
 Qed.
 
 (** A product whose factors are [1] off [j < n] is its [j]-th factor. *)
-Lemma prod_range_pick (y : nat -> R) (j n : nat) (hj : (j < n)%nat)
+Lemma prod_range_pick `{ua : Univalence} (y : nat -> R) (j n : nat) (hj : (j < n)%nat)
   : prod_range (fun i => if dec (i = j) then y i else 1) n = y j.
 Proof.
   induction n as [|m IH]; [destruct (not_lt_zero_r _ hj) |].
@@ -58,7 +54,7 @@ Proof.
 Qed.
 
 (** Trading the [j]-th factor [u] of a product of [v]s for a [v]. *)
-Lemma prod_range_swap (u v : R) (j n : nat) (hj : (j < n)%nat)
+Lemma prod_range_swap `{ua : Univalence} (u v : R) (j n : nat) (hj : (j < n)%nat)
   : prod_range (fun i => if dec (i = j) then u else v) n * v = u * prod_range (fun _ => v) n.
 Proof.
   induction n as [|m IH]; [destruct (not_lt_zero_r _ hj) |].
@@ -73,7 +69,7 @@ Proof.
       rewrite (IH l). cring_paths.
 Qed.
 
-Lemma sum_range_pick (u : R) (j n : nat) (hj : (j < n)%nat)
+Lemma sum_range_pick `{ua : Univalence} (u : R) (j n : nat) (hj : (j < n)%nat)
   : sum_range (fun k => if dec (k = j) then u else 0) n = u.
 Proof.
   induction n as [|m IH]; [destruct (not_lt_zero_r _ hj) |].
@@ -90,5 +86,3 @@ Proof.
   - rewrite (IH l). destruct (dec (m = j)) as [p | _]; [| cring_paths].
     destruct p. destruct (lt_irrefl _ l).
 Qed.
-
-End Classical.

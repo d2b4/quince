@@ -29,20 +29,17 @@ From Quince.Analysis Require Import Exp Ln Rpower IteratedLog IteratedLogSeries.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** [f(x) = ∏_{r<n} (ln∘ʳ x)^(-ν_r)]. *)
-Definition iter_log_term (nu : nat -> R) (n : nat) (x : R) : R :=
+Definition iter_log_term `{lem : ExcludedMiddle} `{ua : Univalence}
+  (nu : nat -> R) (n : nat) (x : R) : R :=
   prod_range (fun r => Rpower (iter_ln r x) (- nu r)) n.
 
-Example iter_log_term_one (nu : nat -> R) (x : R)
+Example iter_log_term_one `{lem : ExcludedMiddle} `{ua : Univalence} (nu : nat -> R) (x : R)
   : iter_log_term nu 1 x = 1 * Rpower x (- nu 0%nat) := idpath.
 
 (** The leading factors with [ν_r = 1]: [∏_{r<m₀} (ln∘ʳ x)^(-1) = 1/∏_{r<m₀} ln∘ʳ x]. *)
-Lemma iter_log_head (nu : nat -> R) (m0 : nat) (h1 : forall r, (r < m0)%nat -> nu r = 1) (x : R)
+Lemma iter_log_head `{lem : ExcludedMiddle} `{ua : Univalence}
+  (nu : nat -> R) (m0 : nat) (h1 : forall r, (r < m0)%nat -> nu r = 1) (x : R)
   (hx : forall r, (r < m0)%nat -> 1 ≤ iter_ln r x)
   : iter_log_term nu m0 x = / iter_ln_prod m0 x.
 Proof.
@@ -61,7 +58,8 @@ Qed.
 
 (** The factors past [m₀]:
     [∏_{i<L} (ln∘^(m₀+1+i) x)^(-ν) ≤ (ln∘^(m₀+1) x)^(Σ_{i<L} |ν_{m₀+1+i}|)]. *)
-Lemma iter_log_tail_le (nu : nat -> R) (m0 L : nat) (x : R)
+Lemma iter_log_tail_le `{lem : ExcludedMiddle} `{ua : Univalence}
+  (nu : nat -> R) (m0 L : nat) (x : R)
   (hx : forall r, (r <= m0 + L)%nat -> 1 ≤ iter_ln r x)
   : prod_range (fun i => Rpower (iter_ln (S m0 + i)%nat x) (- nu (S m0 + i)%nat)) L
     ≤ Rpower (iter_ln (S m0) x) (sum_range (fun i => Rabs (nu (S m0 + i)%nat)) L).
@@ -95,7 +93,8 @@ Proof.
 Qed.
 
 (** [(ln G)^ν ≤ δ^(-ν) G^(δν)] for [G ≥ 1], [ln G > 0], [δ > 0], [ν ≥ 0]. *)
-Lemma ln_le_rpower (G delta nu : R) (hG : 0 < ln G) (hd : 0 < delta) (hn : 0 ≤ nu)
+Lemma ln_le_rpower `{lem : ExcludedMiddle} `{ua : Univalence}
+  (G delta nu : R) (hG : 0 < ln G) (hd : 0 < delta) (hn : 0 ≤ nu)
   : Rpower (ln G) nu ≤ Rpower (/ delta) nu * Rpower G (delta * nu).
 Proof.
   pose proof (ln_le_sub1 _ (Rpower_pos G delta)) as l.
@@ -116,7 +115,7 @@ Qed.
 
 (** Past the threshold, [f(x) ≤ K / ∏_{r<m₀} ln∘ʳ x · (ln∘ᵐ⁰ x)^(-1-ε/2)]
     with [ε = ν_{m₀} - 1]. *)
-Lemma iter_log_term_le (nu : nat -> R) (m0 L : nat)
+Lemma iter_log_term_le `{lem : ExcludedMiddle} `{ua : Univalence} (nu : nat -> R) (m0 L : nat)
   (h1 : forall r, (r < m0)%nat -> nu r = 1) (hm : 1 < nu m0) (x : R)
   (hx : forall r, (r <= m0 + L)%nat -> 1 ≤ iter_ln r x)
   : iter_log_term nu (S m0 + L)%nat x
@@ -189,7 +188,7 @@ Qed.
 (** Lemma 16: if [ν_r = 1] for [r < m₀] and [ν_{m₀} > 1], the partial
     sums of [∏_{r ≤ m₀ + L} (ln∘ʳ t)^(-ν_r)] from any
     [a ≥ exp∘^(m₀+L)(1)] are bounded. *)
-Theorem iter_log_series (nu : nat -> R) (m0 L : nat)
+Theorem iter_log_series `{lem : ExcludedMiddle} `{ua : Univalence} (nu : nat -> R) (m0 L : nat)
   (h1 : forall r, (r < m0)%nat -> nu r = 1) (hm : 1 < nu m0) (a : R)
   (ha : iter_exp (m0 + L) ≤ a)
   : {C : R & forall T, sum_range (fun t => iter_log_term nu (S m0 + L)%nat (a + INR (S t))) T ≤ C}.
@@ -213,7 +212,7 @@ Proof.
 Qed.
 
 (** [Σ 1/(t (ln t)²)]: [ν = (1, 2)], [m₀ = 1], [L = 0], from [a = e]. *)
-Example iter_log_series_bertrand
+Example iter_log_series_bertrand `{lem : ExcludedMiddle} `{ua : Univalence}
   : {C : R & forall T, sum_range (fun t => iter_log_term
       (fun r => match r with O => 1 | S _ => 2 end) 2 (exp 1 + INR (S t))) T ≤ C}.
 Proof.
@@ -223,5 +222,3 @@ Proof.
     destruct (not_lt_zero_r _ (leq_pred' hr)).
   - change (1 < 1 + 1). pose proof Rlt_0_1. linarith.
 Qed.
-
-End Classical.

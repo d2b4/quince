@@ -33,11 +33,6 @@ From Quince.Hierarchy Require Import CRingTactic.
 From Quince.Analysis Require Import MultiIndex MultiMajorant MultiPower.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The composite family *)
 
 Definition mps_subst (N n : nat) (a : (Fin N -> nat) -> R)
@@ -50,7 +45,7 @@ Example mps_subst_zero (a : (Fin 1 -> nat) -> R) (g : Fin 1 -> (Fin 1 -> nat) ->
     = 0 + msum 1 0 (fun β => a β * mps_mpower 1 g β (fun _ => 0%nat))
   := idpath.
 
-Lemma msum_zero (n d : nat) : msum n d (fun _ => 0) = 0.
+Lemma msum_zero `{ua : Univalence} (n d : nat) : msum n d (fun _ => 0) = 0.
 Proof.
   refine (_ @ msum_scal n d 0 (fun _ => 0) @ _); [apply msum_ext; intros; cring_paths
                                                  | cring_paths].
@@ -59,7 +54,7 @@ Qed.
 (** * 2. Truncation, locality, majorants *)
 
 (** Without constant terms, the outer sum may run past [|γ|]. *)
-Lemma mps_subst_trunc (N n : nat) (a : (Fin N -> nat) -> R)
+Lemma mps_subst_trunc `{ua : Univalence} (N n : nat) (a : (Fin N -> nat) -> R)
   (g : Fin N -> (Fin n -> nat) -> R) (hg : forall i δ, (mdeg δ < 1)%nat -> g i δ = 0)
   (γ : Fin n -> nat) (E : nat) (hE : (mdeg γ <= E)%nat)
   : sum_f_R0 (fun e => msum N e (fun β => a β * mps_mpower N g β γ)) E = mps_subst N n a g γ.
@@ -89,7 +84,8 @@ Qed.
 
 (** Majorants: [|(a ∘ g)_γ| ≤ (A ∘ G)_γ] when [A ≫ a] and each [G_i]
     bounds [g_i] at the indices [δ ≤ γ]. *)
-Lemma mps_subst_le (N n : nat) (a A : (Fin N -> nat) -> R) (hA : mps_majorises A a)
+Lemma mps_subst_le `{lem : ExcludedMiddle} `{ua : Univalence}
+  (N n : nat) (a A : (Fin N -> nat) -> R) (hA : mps_majorises A a)
   (g G : Fin N -> (Fin n -> nat) -> R) (γ : Fin n -> nat)
   (hG : forall i δ, mle δ γ -> Rabs (g i δ) ≤ G i δ)
   : Rabs (mps_subst N n a g γ) ≤ mps_subst N n A G γ.
@@ -102,5 +98,3 @@ Proof.
   - apply Rmult_le_compat_r; [apply Rabs_pos | exact (hA β)].
   - apply Rmult_le_compat_l; [exact (mps_majorises_nonneg A a hA β) | exact P].
 Qed.
-
-End Classical.

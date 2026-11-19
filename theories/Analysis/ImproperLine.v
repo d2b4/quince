@@ -26,29 +26,25 @@ From Quince.Analysis Require Import Sequences UniformContinuity Integral Integra
 From Quince.Numbers Require Import Linarith.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The left half-line and the whole line *)
 
-Definition is_improper_to (f : R -> R) (b l : R) : Type
+Definition is_improper_to `{lem : ExcludedMiddle} `{ua : Univalence} (f : R -> R) (b l : R) : Type
   := prod (forall A, A ≤ b -> Riemann_integrable f A b)
           (forall eps, 0 < eps -> merely {K : R & forall A (pr : Riemann_integrable f A b),
                                            A ≤ K -> Rdist (RiemannInt f A b pr) l < eps}).
 
-Definition is_improper (f : R -> R) (l : R) : Type
+Definition is_improper `{lem : ExcludedMiddle} `{ua : Univalence} (f : R -> R) (l : R) : Type
   := prod (forall A B, A ≤ B -> Riemann_integrable f A B)
           (forall eps, 0 < eps -> merely {K : R & forall A B (pr : Riemann_integrable f A B),
                                            A ≤ - K -> K ≤ B -> Rdist (RiemannInt f A B pr) l < eps}).
 
-Lemma Ropp_le_swap (x K : R) : - x ≤ K -> - K ≤ x.
+Lemma Ropp_le_swap `{lem : ExcludedMiddle} `{ua : Univalence} (x K : R) : - x ≤ K -> - K ≤ x.
 Proof. intro. linarith. Qed.
 
 (** * 2. Uniqueness *)
 
-Lemma improper_unique (f : R -> R) (l m : R) : is_improper f l -> is_improper f m -> l = m.
+Lemma improper_unique `{lem : ExcludedMiddle} `{ua : Univalence}
+  (f : R -> R) (l m : R) : is_improper f l -> is_improper f m -> l = m.
 Proof.
   intros [pf hl] [_ hm]. apply cond_eq. intros eps he.
   refine (Trunc_rec _ (hl _ (Rhalf_pos eps he))). intros [K1 h1].
@@ -66,7 +62,8 @@ Qed.
 
 (** Along the symmetric intervals [[-n, n]] the integrals tend to the
     improper integral. *)
-Lemma improper_sym_cv (f : R -> R) (l : R) (h : is_improper f l)
+Lemma improper_sym_cv `{lem : ExcludedMiddle} `{ua : Univalence}
+  (f : R -> R) (l : R) (h : is_improper f l)
   (pr : forall n : nat, Riemann_integrable f (- INR n) (INR n))
   : Un_cv (fun n => RiemannInt f (- INR n) (INR n) (pr n)) l.
 Proof.
@@ -77,7 +74,7 @@ Qed.
 
 (** * 3. From the two half-lines *)
 
-Lemma integrable_around (f : R -> R) (a : R)
+Lemma integrable_around `{lem : ExcludedMiddle} `{ua : Univalence} (f : R -> R) (a : R)
   (pl : forall A, A ≤ a -> Riemann_integrable f A a)
   (pr : forall B, a ≤ B -> Riemann_integrable f a B)
   : forall A B, A ≤ B -> Riemann_integrable f A B.
@@ -90,7 +87,7 @@ Proof.
     exact (Riemann_integrable_sub_r f a B A aA' AB (pr B (Rle_trans _ _ _ aA' AB))).
 Qed.
 
-Theorem improper_of_halves (f : R -> R) (a l1 l2 : R)
+Theorem improper_of_halves `{lem : ExcludedMiddle} `{ua : Univalence} (f : R -> R) (a l1 l2 : R)
   : is_improper_to f a l1 -> is_improper_from f a l2 -> is_improper f (l1 + l2).
 Proof.
   intros [pl h1] [pr h2].
@@ -112,11 +109,9 @@ Proof.
   - exact (hB1 B _ (Rle_trans _ _ _ k2 hB)).
 Qed.
 
-Example is_improper_unfold (f : R -> R) (l : R)
+Example is_improper_unfold `{lem : ExcludedMiddle} `{ua : Univalence} (f : R -> R) (l : R)
   : is_improper f l
     = prod (forall A B, A ≤ B -> Riemann_integrable f A B)
            (forall eps, 0 < eps -> merely {K : R & forall A B (pr : Riemann_integrable f A B),
                                             A ≤ - K -> K ≤ B -> Rdist (RiemannInt f A B pr) l < eps})
   := idpath.
-
-End Classical.

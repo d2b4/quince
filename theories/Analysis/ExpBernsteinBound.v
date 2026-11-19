@@ -27,14 +27,10 @@ From Quince.Analysis Require Import Series GeometricSeries AbsoluteSeries Taylor
   ExpSeries Exp.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Factorials against powers of [3] *)
 
-Lemma fact_geometric (k : nat) : 2 * pow 3 k ≤ Rfact (S (S k)).
+Lemma fact_geometric `{lem : ExcludedMiddle} `{ua : Univalence}
+  (k : nat) : 2 * pow 3 k ≤ Rfact (S (S k)).
 Proof.
   induction k as [| k IH].
   - rewrite Rfact_S, Rfact_S, Rfact_O. cbn. linarith.
@@ -46,9 +42,11 @@ Proof.
     + exact (Rlt_le_incl _ _ (Rfact_pos _)).
 Qed.
 
-Example fact_geometric_0 : 2 * pow 3 0 ≤ Rfact 2 := fact_geometric 0.
+Example fact_geometric_0 `{lem : ExcludedMiddle} `{ua : Univalence}
+  : 2 * pow 3 0 ≤ Rfact 2 := fact_geometric 0.
 
-Lemma inv_two_pow3 (i : nat) : / (2 * pow 3 i) = / 2 * pow (/ 3) i.
+Lemma inv_two_pow3 `{lem : ExcludedMiddle} `{ua : Univalence}
+  (i : nat) : / (2 * pow 3 i) = / 2 * pow (/ 3) i.
 Proof.
   assert (p3 : (0 : R) < 3) by linarith.
   induction i as [| i IH].
@@ -63,7 +61,7 @@ Qed.
 
 (** The [k + 2]-th term of the series of [e^z] against a geometric
     sequence in [|z| / 3]. *)
-Lemma exp_term_tail_le (z : R) (i : nat)
+Lemma exp_term_tail_le `{lem : ExcludedMiddle} `{ua : Univalence} (z : R) (i : nat)
   : exp_term z (S (S i)) ≤ z * z / 2 * pow (Rabs z / 3) i.
 Proof.
   refine (Rle_trans _ _ _ (Rle_abs _) _).
@@ -85,7 +83,7 @@ Qed.
 
 (** * 3. The bound on [exp] *)
 
-Theorem exp_bernstein_bound (z : R) (hz : Rabs z < 3)
+Theorem exp_bernstein_bound `{lem : ExcludedMiddle} `{ua : Univalence} (z : R) (hz : Rabs z < 3)
   : exp z ≤ 1 + z + (z * z / 2) / (1 - Rabs z / 3).
 Proof.
   assert (r1 : Rabs (Rabs z / 3) < 1).
@@ -104,5 +102,3 @@ Proof.
   { rewrite exp_term_unfold, Rfact_S, Rfact_O. cbn. cfield_paths. pose proof Rlt_0_1. repeat split; apply Rlt_neq; linarith. }
   rewrite e0, e1 in l. linarith.
 Qed.
-
-End Classical.

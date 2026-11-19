@@ -32,14 +32,9 @@ From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Pow.
 From Quince.Analysis Require Import FunctionLimits Continuity Derivatives.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Limits through a continuous function *)
 
-Lemma limit_comp_cont (k phi : R -> R) (x0 y0 : R)
+Lemma limit_comp_cont `{lem : ExcludedMiddle} `{ua : Univalence} (k phi : R -> R) (x0 y0 : R)
   : limit_pt k x0 y0 -> continuity_pt phi y0 -> limit_pt (fun x => phi (k x)) x0 (phi y0).
 Proof.
   intros Hk Hphi eps Heps.
@@ -49,27 +44,29 @@ Qed.
 
 (** * 2. The Caratheodory slope *)
 
-Definition slope (g : R -> R) (y l k : R) : R
+Definition slope `{lem : ExcludedMiddle} `{ua : Univalence} (g : R -> R) (y l k : R) : R
   := match R_decidable_paths k 0 with
      | inl _ => l
      | inr _ => (g (y + k) - g y) / k
      end.
 
-Lemma slope_0 (g : R -> R) (y l : R) : slope g y l 0 = l.
+Lemma slope_0 `{lem : ExcludedMiddle} `{ua : Univalence} (g : R -> R) (y l : R) : slope g y l 0 = l.
 Proof.
   unfold slope. destruct (R_decidable_paths 0 0) as [_ | n]; [reflexivity |].
   exact (Empty_rec (n idpath)).
 Qed.
 
-Lemma slope_off (g : R -> R) (y l k : R) : k <> 0 -> slope g y l k = (g (y + k) - g y) / k.
+Lemma slope_off `{lem : ExcludedMiddle} `{ua : Univalence}
+  (g : R -> R) (y l k : R) : k <> 0 -> slope g y l k = (g (y + k) - g y) / k.
 Proof.
   intro n. unfold slope. destruct (R_decidable_paths k 0) as [e | _]; [| reflexivity].
   exact (Empty_rec (n e)).
 Qed.
 
-Example slope_example (g : R -> R) : slope g 0 1 0 = 1 := slope_0 g 0 1.
+Example slope_example `{lem : ExcludedMiddle} `{ua : Univalence}
+  (g : R -> R) : slope g 0 1 0 = 1 := slope_0 g 0 1.
 
-Lemma slope_continuous (g : R -> R) (y l : R)
+Lemma slope_continuous `{lem : ExcludedMiddle} `{ua : Univalence} (g : R -> R) (y l : R)
   : derivable_pt_lim g y l -> continuity_pt (slope g y l) 0.
 Proof.
   intro Hg. unfold continuity_pt. rewrite slope_0.
@@ -77,7 +74,7 @@ Proof.
 Qed.
 
 (** The difference quotient of [g] after [f] factors through the slope. *)
-Lemma slope_factor (f g : R -> R) (x l h : R)
+Lemma slope_factor `{lem : ExcludedMiddle} `{ua : Univalence} (f g : R -> R) (x l h : R)
   : (g (f (x + h)) - g (f x)) / h
     = slope g (f x) l (f (x + h) - f x) * ((f (x + h) - f x) / h).
 Proof.
@@ -93,7 +90,7 @@ Qed.
 
 (** * 3. The chain rule *)
 
-Lemma derivable_pt_lim_comp (f g : R -> R) (x l m : R)
+Lemma derivable_pt_lim_comp `{lem : ExcludedMiddle} `{ua : Univalence} (f g : R -> R) (x l m : R)
   : derivable_pt_lim f x l -> derivable_pt_lim g (f x) m
     -> derivable_pt_lim (fun y => g (f y)) x (m * l).
 Proof.
@@ -108,7 +105,7 @@ Qed.
 
 (** * 4. Powers *)
 
-Lemma derivable_pt_lim_pow (x : R) (n : nat)
+Lemma derivable_pt_lim_pow `{lem : ExcludedMiddle} `{ua : Univalence} (x : R) (n : nat)
   : derivable_pt_lim (fun y => pow y (S n)) x (INR (S n) * pow x n).
 Proof.
   induction n as [| n IH].
@@ -123,7 +120,7 @@ Qed.
 
 (** * 5. Affine substitutions *)
 
-Lemma derivable_pt_lim_affine (f : R -> R) (a d x l : R)
+Lemma derivable_pt_lim_affine `{lem : ExcludedMiddle} `{ua : Univalence} (f : R -> R) (a d x l : R)
   : derivable_pt_lim f (a + x * d) l -> derivable_pt_lim (fun t => f (a + t * d)) x (l * d).
 Proof.
   intro hf. refine (derivable_pt_lim_comp (fun t => a + t * d) f x d l _ hf).
@@ -132,7 +129,7 @@ Proof.
   cring_paths.
 Qed.
 
-Lemma derivable_pt_lim_shift (f : R -> R) (a x l : R)
+Lemma derivable_pt_lim_shift `{lem : ExcludedMiddle} `{ua : Univalence} (f : R -> R) (a x l : R)
   : derivable_pt_lim f (a + x) l -> derivable_pt_lim (fun t => f (a + t)) x l.
 Proof.
   intro hf.
@@ -141,7 +138,7 @@ Proof.
   exact (transport (fun z => derivable_pt_lim f (a + z) l) (Rmult_1_r x)^ hf).
 Qed.
 
-Lemma derivable_pt_lim_reflect (f : R -> R) (x l : R)
+Lemma derivable_pt_lim_reflect `{lem : ExcludedMiddle} `{ua : Univalence} (f : R -> R) (x l : R)
   : derivable_pt_lim f (- x) l -> derivable_pt_lim (fun t => f (- t)) x (- l).
 Proof.
   intro hf.
@@ -150,8 +147,6 @@ Proof.
   refine (transport (fun z => derivable_pt_lim f z l) _ hf). cring_paths.
 Qed.
 
-Example derivable_pt_lim_affine_id (a d x : R)
+Example derivable_pt_lim_affine_id `{lem : ExcludedMiddle} `{ua : Univalence} (a d x : R)
   : derivable_pt_lim (fun t => a + t * d) x (1 * d)
   := derivable_pt_lim_affine (fun y => y) a d x 1 (derivable_pt_lim_id _).
-
-End Classical.

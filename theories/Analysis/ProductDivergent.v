@@ -40,18 +40,14 @@ From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Exp Sequences Series InfiniteProduct Sqrt.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Divergence to infinity *)
 
 Definition cv_infty (u : nat -> R) : Type
   := forall M : R, merely {N : nat & forall n, (N <= n)%nat -> M < u n}.
 
 (** Scaling by a positive constant keeps a divergent sum divergent. *)
-Lemma cv_infty_sum_scal (u : nat -> R) (m : R) (hm : 0 < m) (h : cv_infty (sum_range u))
+Lemma cv_infty_sum_scal `{lem : ExcludedMiddle} `{ua : Univalence}
+  (u : nat -> R) (m : R) (hm : 0 < m) (h : cv_infty (sum_range u))
   : cv_infty (sum_range (fun t => u t * m)).
 Proof.
   intros M. pose proof (h (M / m)) as hN. strip_truncations. destruct hN as [N hN].
@@ -63,7 +59,8 @@ Qed.
 
 (** * 2. Products tending to zero *)
 
-Lemma prod_one_minus_le_exp (a : nat -> R) (h1 : forall k, a k ≤ 1) (n : nat)
+Lemma prod_one_minus_le_exp `{lem : ExcludedMiddle} `{ua : Univalence}
+  (a : nat -> R) (h1 : forall k, a k ≤ 1) (n : nat)
   : prod_range (fun k => 1 - a k) n ≤ exp (- sum_range a n).
 Proof.
   induction n as [| n IH].
@@ -78,7 +75,8 @@ Proof.
 Qed.
 
 (** [exp (- s)] is below [ε] once [s] is above [/ ε]. *)
-Lemma exp_opp_small (s e : R) (he : 0 < e) (hs : / e < s) : exp (- s) < e.
+Lemma exp_opp_small `{lem : ExcludedMiddle} `{ua : Univalence}
+  (s e : R) (he : 0 < e) (hs : / e < s) : exp (- s) < e.
 Proof.
   rewrite exp_Ropp. pose proof (exp_ineq1_le s).
   pose proof (Rinv_pos e he) as hie.
@@ -86,7 +84,8 @@ Proof.
   rewrite <- (Rinv_involutive_pos e he). exact (Rinv_lt_contravar _ _ hie l).
 Qed.
 
-Theorem prod_one_minus_lim_0 (a : nat -> R) (h0 : forall k, 0 ≤ a k) (h1 : forall k, a k ≤ 1)
+Theorem prod_one_minus_lim_0 `{lem : ExcludedMiddle} `{ua : Univalence}
+  (a : nat -> R) (h0 : forall k, 0 ≤ a k) (h1 : forall k, a k ≤ 1)
   (d : cv_infty (sum_range a))
   : Un_cv (prod_range (fun k => 1 - a k)) 0.
 Proof.
@@ -98,7 +97,8 @@ Qed.
 
 (** * 3. Series of squares *)
 
-Theorem series_sqr_lim_0 (a : nat -> R) (l : R) (s : infinite_sum (fun k => a k * a k) l)
+Theorem series_sqr_lim_0 `{lem : ExcludedMiddle} `{ua : Univalence}
+  (a : nat -> R) (l : R) (s : infinite_sum (fun k => a k * a k) l)
   : Un_cv a 0.
 Proof.
   intros e he. pose proof (infinite_sum_cv_0 _ _ s (e * e) (Rmult_lt_0_compat _ _ he he)) as m.
@@ -110,10 +110,8 @@ Qed.
 
 (** * 4. Examples *)
 
-Example cv_infty_sum_ones : cv_infty (sum_range (fun _ => 1)).
+Example cv_infty_sum_ones `{ua : Univalence} : cv_infty (sum_range (fun _ => 1)).
 Proof.
   intros M. refine (Trunc_functor (-1) _ (archimedes M)). intros [N hN]. exists N.
   intros n hn. rewrite sum_range_const, Rmult_1_r, <- INR_of_nat. exact (Rlt_le_trans _ _ _ hN (INR_le N n hn)).
 Qed.
-
-End Classical.

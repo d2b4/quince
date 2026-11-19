@@ -23,13 +23,8 @@ From Quince.Analysis Require Import Sequences SquareSums GeometricIndices.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** Past [n = j], consecutive indices differ by a factor at most [γ]. *)
-Lemma index_step_le (j n : nat) (hn : (j <= n)%nat)
+Lemma index_step_le `{lem : ExcludedMiddle} `{ua : Univalence} (j n : nat) (hn : (j <= n)%nat)
   : INR (index j (S n)) ≤ (1 + 2 * / INR (S j)) * INR (index j n).
 Proof.
   pose proof (index_upper j n) as u. unfold ratio in u.
@@ -46,7 +41,8 @@ Proof.
 Qed.
 
 (** A subsequence of indices past [n + 1] inherits the limit. *)
-Lemma Un_cv_index (u : nat -> R) (l : R) (s : nat -> nat) (hs : forall n, (S n <= s n)%nat)
+Lemma Un_cv_index `{lem : ExcludedMiddle} `{ua : Univalence}
+  (u : nat -> R) (l : R) (s : nat -> nat) (hs : forall n, (S n <= s n)%nat)
   (h : Un_cv (fun n => u (S n)) l)
   : Un_cv (fun n => u (s n)) l.
 Proof.
@@ -56,7 +52,8 @@ Proof.
   - exact (hN p (leq_trans hn (leq_pred' hp))).
 Qed.
 
-Theorem geometric_interpolation (T : nat -> R) (hT : forall n m, (n <= m)%nat -> T n ≤ T m)
+Theorem geometric_interpolation `{lem : ExcludedMiddle} `{ua : Univalence}
+  (T : nat -> R) (hT : forall n m, (n <= m)%nat -> T n ≤ T m)
   (T0 : forall n, 0 ≤ T n) (mu : R) (pmu : 0 ≤ mu)
   (h : forall j, Un_cv (fun n => T (index j n) * / INR (index j n)) mu)
   : Un_cv (fun m => T (S m) * / INR (S m)) mu.
@@ -155,5 +152,3 @@ Proof.
   clear e1 e2. set (u := q * b) in *. set (v := q * mu) in *. set (w := q * d) in *.
   clearbody u v w. clear - lem ua yup hb1 Q1 Q3 Q4 pd. linarith.
 Qed.
-
-End Classical.

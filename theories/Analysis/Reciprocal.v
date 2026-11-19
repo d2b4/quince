@@ -26,14 +26,10 @@ From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences FunctionLimits Continuity Derivatives.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The reciprocal of a limit *)
 
-Lemma Rdist_inv_mult (u v : R) (hu : u <> 0) (hv : v <> 0)
+Lemma Rdist_inv_mult `{lem : ExcludedMiddle} `{ua : Univalence}
+  (u v : R) (hu : u <> 0) (hv : v <> 0)
   : Rdist (/ u) (/ v) * (Rabs u * Rabs v) = Rdist u v.
 Proof.
   unfold Rdist. rewrite <- !Rabs_mult, (Rabs_minus_sym u v). apply ap. cfield_paths.
@@ -42,7 +38,8 @@ Qed.
 
 (** Near a nonzero limit [l], [g] stays above [|l| / 2] in absolute
     value. *)
-Lemma limit_abs_lower (g : R -> R) (x0 l : R) (hl : l <> 0)
+Lemma limit_abs_lower `{lem : ExcludedMiddle} `{ua : Univalence}
+  (g : R -> R) (x0 l : R) (hl : l <> 0)
   : limit_pt g x0 l -> near x0 (fun x => Rabs l / 2 < Rabs (g x)).
 Proof.
   intro Hg. pose proof (Rabs_pos_lt l hl) as hm.
@@ -51,7 +48,7 @@ Proof.
   pose proof (Rabs_triang_inv l (g x)). unfold Rdist in H. rewrite Rabs_minus_sym in H. linarith.
 Qed.
 
-Lemma limit_inv (g : R -> R) (x0 l : R) (hl : l <> 0)
+Lemma limit_inv `{lem : ExcludedMiddle} `{ua : Univalence} (g : R -> R) (x0 l : R) (hl : l <> 0)
   : limit_pt g x0 l -> limit_pt (fun x => / g x) x0 (/ l).
 Proof.
   intros Hg eps he.
@@ -71,17 +68,20 @@ Qed.
 
 (** * 2. Derivatives of reciprocals and quotients *)
 
-Lemma near_punctured (x0 : R) : near x0 (fun x => x <> x0).
+Lemma near_punctured `{lem : ExcludedMiddle} `{ua : Univalence}
+  (x0 : R) : near x0 (fun x => x <> x0).
 Proof. apply tr. exists 1. exact (Rlt_0_1, fun x n _ => n). Qed.
 
-Lemma continuity_pt_inv (g : R -> R) (x0 : R) (hx : g x0 <> 0)
+Lemma continuity_pt_inv `{lem : ExcludedMiddle} `{ua : Univalence}
+  (g : R -> R) (x0 : R) (hx : g x0 <> 0)
   : continuity_pt g x0 -> continuity_pt (fun x => / g x) x0.
 Proof. exact (limit_inv g x0 (g x0) hx). Qed.
 
 (** The difference quotient of [/ g] is [- ((g (x + h) - g x) / h)]
     times [/ g (x + h) * / g x] wherever [g (x + h) ≠ 0], which holds
     near [h = 0] since [g (x + h)] tends to [g x ≠ 0]. *)
-Lemma derivable_pt_lim_inv (g : R -> R) (x m : R) (hx : g x <> 0)
+Lemma derivable_pt_lim_inv `{lem : ExcludedMiddle} `{ua : Univalence}
+  (g : R -> R) (x m : R) (hx : g x <> 0)
   : derivable_pt_lim g x m -> derivable_pt_lim (fun y => / g y) x (- m / (g x * g x)).
 Proof.
   intro Hg. pose proof (derivable_limit_shift g x m Hg) as Hs.
@@ -100,7 +100,8 @@ Proof.
 Qed.
 
 (** The quotient rule, by the product rule with [/ g]. *)
-Lemma derivable_pt_lim_div (f g : R -> R) (x l m : R) (hx : g x <> 0)
+Lemma derivable_pt_lim_div `{lem : ExcludedMiddle} `{ua : Univalence}
+  (f g : R -> R) (x l m : R) (hx : g x <> 0)
   : derivable_pt_lim f x l -> derivable_pt_lim g x m
     -> derivable_pt_lim (fun y => f y / g y) x ((l * g x - f x * m) / (g x * g x)).
 Proof.
@@ -111,8 +112,7 @@ Proof.
 Qed.
 
 (** The derivative of [/ y] at [2] is [- 1 / 4]. *)
-Example derivable_pt_lim_inv_2 : derivable_pt_lim (fun y => / y) 2 (- (1 : R) / (2 * 2))
+Example derivable_pt_lim_inv_2 `{lem : ExcludedMiddle} `{ua : Univalence}
+  : derivable_pt_lim (fun y => / y) 2 (- (1 : R) / (2 * 2))
   := derivable_pt_lim_inv (fun y => y) 2 1 (fun e => Rlt_irrefl 0 (transport (Rlt 0) e Rlt_0_2))
        (derivable_pt_lim_id 2).
-
-End Classical.

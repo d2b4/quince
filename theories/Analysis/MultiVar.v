@@ -18,18 +18,13 @@
 
     License: MIT (this repository's LICENSE). *)
 
-From HoTT Require Import ExcludedMiddle Types.Universe.
+From HoTT Require Import Types.Universe.
 From HoTT Require Import Basics Types Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations FinSets FinSnoc.
 From Quince.Reals Require Import Axioms Derived Sum.
 From Quince.Combinatorics Require Import ListSum NatNormalize.
 From Quince.Analysis Require Import MultiIndex MultiPower MultiSubst MultiDelta.
 Local Open Scope hierarchy_scope.
-
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. The coordinates *)
 
@@ -86,7 +81,7 @@ Proof.
 Qed.
 
 (** [(x_1, …, x_n)^β = x^β]: [(mvar^β)_γ = [β = γ]]. *)
-Lemma mps_mpower_mvar {n : nat} (β γ : Fin n -> nat)
+Lemma mps_mpower_mvar `{ua : Univalence} {n : nat} (β γ : Fin n -> nat)
   : mps_mpower n mvar β γ = mdelta β γ.
 Proof.
   refine (mps_mpower_mdelta n (munit n) β γ @ _).
@@ -98,7 +93,8 @@ Qed.
 
 (** * 2. Substituting the coordinates *)
 
-Theorem mps_subst_var `{Funext} {n : nat} (a : (Fin n -> nat) -> R) (γ : Fin n -> nat)
+Theorem mps_subst_var `{ua : Univalence}
+  `{Funext} {n : nat} (a : (Fin n -> nat) -> R) (γ : Fin n -> nat)
   : mps_subst n n a mvar γ = a γ.
 Proof.
   unfold mps_subst.
@@ -109,5 +105,3 @@ Proof.
   - rewrite sum_f_R0_single. destruct (dec (mdeg γ <= mdeg γ)%nat) as [_ | nl];
       [reflexivity | destruct (nl (leq_refl _))].
 Qed.
-
-End Classical.

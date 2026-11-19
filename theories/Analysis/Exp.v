@@ -22,63 +22,60 @@ From Quince.Reals Require Import Axioms Derived Order Inequalities Archimedean A
 From Quince.Analysis Require Import ExpSeries ExpModel.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * The definition and its three laws *)
 
-Definition exp : R -> R := em_exp exp_series_model.
+Definition exp `{lem : ExcludedMiddle} `{ua : Univalence} : R -> R := em_exp exp_series_model.
 
-Example exp_is_series : exp = exps := idpath.
+Example exp_is_series `{lem : ExcludedMiddle} `{ua : Univalence} : exp = exps := idpath.
 
 Global Opaque exp.
 
-Lemma exp_0 : exp 0 = 1.
+Lemma exp_0 `{lem : ExcludedMiddle} `{ua : Univalence} : exp 0 = 1.
 Proof. exact (em_exp_0 exp_series_model). Qed.
 
-Lemma exp_plus (x y : R) : exp (x + y) = exp x * exp y.
+Lemma exp_plus `{lem : ExcludedMiddle} `{ua : Univalence} (x y : R) : exp (x + y) = exp x * exp y.
 Proof. exact (em_exp_plus exp_series_model x y). Qed.
 
-Lemma exp_ineq1_le (x : R) : 1 + x ≤ exp x.
+Lemma exp_ineq1_le `{lem : ExcludedMiddle} `{ua : Univalence} (x : R) : 1 + x ≤ exp x.
 Proof. exact (em_exp_ineq1_le exp_series_model x). Qed.
 
-Example exp_double (x : R) : exp (x + x) = exp x * exp x := exp_plus x x.
+Example exp_double `{lem : ExcludedMiddle} `{ua : Univalence}
+  (x : R) : exp (x + x) = exp x * exp x := exp_plus x x.
 
 (** * Positivity *)
 
-Lemma exp_mult_opp (x : R) : exp x * exp (- x) = 1.
+Lemma exp_mult_opp `{lem : ExcludedMiddle} `{ua : Univalence} (x : R) : exp x * exp (- x) = 1.
 Proof.
   assert (p : x + - x = 0) by cring_paths.
   exact ((exp_plus x (- x))^ @ ap exp p @ exp_0).
 Qed.
 
-Lemma exp_ne_0 (x : R) : exp x <> 0.
+Lemma exp_ne_0 `{lem : ExcludedMiddle} `{ua : Univalence} (x : R) : exp x <> 0.
 Proof.
   intro H.
   assert (p : exp x * exp (- x) = 0) by (rewrite H; cring_paths).
   exact (R1_neq_R0 ((exp_mult_opp x)^ @ p)).
 Qed.
 
-Lemma exp_half (x : R) : exp x = exp (x / 2) * exp (x / 2).
+Lemma exp_half `{lem : ExcludedMiddle} `{ua : Univalence}
+  (x : R) : exp x = exp (x / 2) * exp (x / 2).
 Proof.
   assert (p : x = x / 2 + x / 2).
   { pose proof Rlt_0_2. cfield_lra. }
   exact (ap exp p @ exp_plus _ _).
 Qed.
 
-Lemma exp_pos (x : R) : 0 < exp x.
+Lemma exp_pos `{lem : ExcludedMiddle} `{ua : Univalence} (x : R) : 0 < exp x.
 Proof.
   refine (Rlt_rewrite_r (exp_half x)^ _).
   exact (Rsqr_pos _ (exp_ne_0 (x / 2))).
 Qed.
 
-Example exp_0_pos : 0 < exp 0 := exp_pos 0.
+Example exp_0_pos `{lem : ExcludedMiddle} `{ua : Univalence} : 0 < exp 0 := exp_pos 0.
 
 (** * The inverse *)
 
-Lemma exp_Ropp (x : R) : exp (- x) = / exp x.
+Lemma exp_Ropp `{lem : ExcludedMiddle} `{ua : Univalence} (x : R) : exp (- x) = / exp x.
 Proof.
   pose proof (exp_pos x) as H.
   assert (p : exp (- x) = / exp x * (exp x * exp (- x))) by cfield_lra.
@@ -87,7 +84,7 @@ Qed.
 
 (** * Monotonicity and injectivity *)
 
-Lemma exp_increasing (x y : R) : x < y -> exp x < exp y.
+Lemma exp_increasing `{lem : ExcludedMiddle} `{ua : Univalence} (x y : R) : x < y -> exp x < exp y.
 Proof.
   intro H.
   assert (p : exp y = exp x * exp (y - x)).
@@ -101,14 +98,14 @@ Proof.
            (exp_ineq1_le (y - x))).
 Qed.
 
-Lemma exp_le (x y : R) : x ≤ y -> exp x ≤ exp y.
+Lemma exp_le `{lem : ExcludedMiddle} `{ua : Univalence} (x y : R) : x ≤ y -> exp x ≤ exp y.
 Proof.
   intros [H | H].
   - left. exact (exp_increasing x y H).
   - right. exact (ap exp H).
 Qed.
 
-Lemma exp_lt_inv (x y : R) : exp x < exp y -> x < y.
+Lemma exp_lt_inv `{lem : ExcludedMiddle} `{ua : Univalence} (x y : R) : exp x < exp y -> x < y.
 Proof.
   intro H.
   destruct (Rlt_trichotomy x y) as [[Hlt | Heq] | Hgt].
@@ -117,7 +114,7 @@ Proof.
   - exact (Empty_rec (Rlt_asym _ _ H (exp_increasing y x Hgt))).
 Qed.
 
-Lemma exp_le_inv (x y : R) : exp x ≤ exp y -> x ≤ y.
+Lemma exp_le_inv `{lem : ExcludedMiddle} `{ua : Univalence} (x y : R) : exp x ≤ exp y -> x ≤ y.
 Proof.
   intros [H | H].
   - left. exact (exp_lt_inv x y H).
@@ -128,7 +125,7 @@ Proof.
                (Rlt_rewrite_r H (exp_increasing y x Hgt)))).
 Qed.
 
-Lemma exp_inv (x y : R) : exp x = exp y -> x = y.
+Lemma exp_inv `{lem : ExcludedMiddle} `{ua : Univalence} (x y : R) : exp x = exp y -> x = y.
 Proof.
   intro H. apply Rle_antisym.
   - exact (exp_le_inv x y (inr H)).
@@ -139,7 +136,8 @@ Qed.
 
 (** The tangent of [exp] at [m] lies below it:
     [exp x = exp m * exp (x - m)] and [1 + (x - m) ≤ exp (x - m)]. *)
-Lemma exp_tangent (m x : R) : exp m * (1 + (x - m)) ≤ exp x.
+Lemma exp_tangent `{lem : ExcludedMiddle} `{ua : Univalence}
+  (m x : R) : exp m * (1 + (x - m)) ≤ exp x.
 Proof.
   assert (e : exp x = exp m * exp (x - m)).
   { rewrite <- exp_plus. refine (ap exp _). cring_paths. }
@@ -150,13 +148,13 @@ Qed.
 
 (** * Small values *)
 
-Lemma exp_upper (x : R) : x ≤ exp x.
+Lemma exp_upper `{lem : ExcludedMiddle} `{ua : Univalence} (x : R) : x ≤ exp x.
 Proof. exact (Rle_trans _ _ _ (Rlt_le_incl _ _ (Rlt_plus_pos x 1 Rlt_0_1))
                 (Rle_rewrite_l (Rplus_comm 1 x) (exp_ineq1_le x))). Qed.
 
 (** [exp] takes values below any [x > 0]: [exp (- / x) = / exp (/ x)
     ≤ / (/ x)]. *)
-Lemma exp_lower (x : R) (hx : 0 < x) : exp (- / x) ≤ x.
+Lemma exp_lower `{lem : ExcludedMiddle} `{ua : Univalence} (x : R) (hx : 0 < x) : exp (- / x) ≤ x.
 Proof.
   pose proof (Rinv_pos x hx) as i0.
   rewrite exp_Ropp.
@@ -164,16 +162,17 @@ Proof.
   pose proof Rlt_0_1 as one. cfield_paths; repeat split; apply Rlt_neq; assumption.
 Qed.
 
-Example exp_lower_1 : exp (- / 1) ≤ 1 := exp_lower 1 Rlt_0_1.
+Example exp_lower_1 `{lem : ExcludedMiddle} `{ua : Univalence}
+  : exp (- / 1) ≤ 1 := exp_lower 1 Rlt_0_1.
 
 (** * Elementary bounds *)
 
 (** [1 - x ≤ e^{-x}]: the third law at [- x]. *)
-Lemma one_minus_le_exp (x : R) : 1 - x ≤ exp (- x).
+Lemma one_minus_le_exp `{lem : ExcludedMiddle} `{ua : Univalence} (x : R) : 1 - x ≤ exp (- x).
 Proof. exact (exp_ineq1_le (- x)). Qed.
 
 (** [x e^{-x} ≤ 1]: [x ≤ e^x], times [e^{-x}]. *)
-Lemma mul_exp_neg_le_one (x : R) : x * exp (- x) ≤ 1.
+Lemma mul_exp_neg_le_one `{lem : ExcludedMiddle} `{ua : Univalence} (x : R) : x * exp (- x) ≤ 1.
 Proof.
   pose proof (exp_upper x) as u. pose proof (exp_pos (- x)) as p.
   rewrite <- (exp_mult_opp x).
@@ -181,7 +180,8 @@ Proof.
 Qed.
 
 (** [|t| ≤ e^t + e^{-t}]: [t ≤ e^t] and [- t ≤ e^{-t}]. *)
-Lemma abs_le_exp_plus_exp_neg (t : R) : Rabs t ≤ exp t + exp (- t).
+Lemma abs_le_exp_plus_exp_neg `{lem : ExcludedMiddle} `{ua : Univalence}
+  (t : R) : Rabs t ≤ exp t + exp (- t).
 Proof.
   pose proof (Rlt_le_incl _ _ (exp_pos t)) as p. pose proof (Rlt_le_incl _ _ (exp_pos (- t))) as q.
   apply Rabs_le.
@@ -191,6 +191,5 @@ Proof.
   - exact (Rle_trans _ _ _ (exp_upper t) (Rle_plus_nonneg _ _ q)).
 Qed.
 
-Example abs_le_exp_plus_exp_neg_0 : Rabs 0 ≤ exp 0 + exp (- 0) := abs_le_exp_plus_exp_neg 0.
-
-End Classical.
+Example abs_le_exp_plus_exp_neg_0 `{lem : ExcludedMiddle} `{ua : Univalence}
+  : Rabs 0 ≤ exp 0 + exp (- 0) := abs_le_exp_plus_exp_neg 0.

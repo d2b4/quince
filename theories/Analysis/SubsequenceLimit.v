@@ -32,11 +32,6 @@ From Quince.Analysis Require Import Sequences MonotoneSubsequence.
 Local Open Scope hierarchy_scope.
 Local Open Scope type_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. An index from a choice of later terms *)
 
 (** Given [g] with [n ≤ g n], the index [g 0, g (g 0 + 1), ...]: each
@@ -58,7 +53,7 @@ Proof. destruct k; apply hP. Qed.
 
 (** * 2. The subsequence principle *)
 
-Theorem Un_cv_of_subseq (u : nat -> R) (l : R)
+Theorem Un_cv_of_subseq `{lem : ExcludedMiddle} `{ua : Univalence} (u : nat -> R) (l : R)
   (h : forall φ, increasing_index φ
        -> merely {ψ : nat -> nat & increasing_index ψ * Un_cv (fun k => u (φ (ψ k))) l})
   : Un_cv u l.
@@ -92,5 +87,3 @@ Proof. reflexivity. Qed.
 
 Example iterate_index_identity (k : nat) : iterate_index (fun n => n) k = k.
 Proof. destruct k; [reflexivity |]. induction k; [reflexivity |]. exact (ap S IHk). Qed.
-
-End Classical.

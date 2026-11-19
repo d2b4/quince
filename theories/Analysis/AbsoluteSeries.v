@@ -31,14 +31,10 @@ From Quince.Analysis Require Import Sequences LimitAlgebra LimitOrder CauchyComp
   GeometricSeries.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Convergent sequences are Cauchy *)
 
-Lemma cv_cauchy (u : nat -> R) (l : R) : Un_cv u l -> Cauchy_crit u.
+Lemma cv_cauchy `{lem : ExcludedMiddle} `{ua : Univalence}
+  (u : nat -> R) (l : R) : Un_cv u l -> Cauchy_crit u.
 Proof.
   intros hu eps he.
   refine (Trunc_functor (-1) _ (hu (eps / 2) (Rhalf_pos eps he))). intros [N hN].
@@ -56,7 +52,7 @@ Definition block_sum (f : nat -> R) (n k : nat) : R
 
 Example block_sum_0 (f : nat -> R) (n : nat) : block_sum f n 0 = 0 := idpath.
 
-Lemma sum_f_R0_block (f : nat -> R) (n k : nat)
+Lemma sum_f_R0_block `{ua : Univalence} (f : nat -> R) (n k : nat)
   : sum_f_R0 f (n + k) = sum_f_R0 f n + block_sum f n k.
 Proof.
   induction k as [| k IH].
@@ -65,7 +61,7 @@ Proof.
     exact (Rplus_assoc _ _ _)^.
 Qed.
 
-Lemma Rabs_sum_range_le (g : nat -> R) (k : nat)
+Lemma Rabs_sum_range_le `{lem : ExcludedMiddle} `{ua : Univalence} (g : nat -> R) (k : nat)
   : Rabs (sum_range g k) ≤ sum_range (fun i => Rabs (g i)) k.
 Proof.
   induction k as [| k IH].
@@ -74,7 +70,7 @@ Proof.
 Qed.
 
 (** The same over [Fin m]. *)
-Lemma Rabs_sum_fin_le (m : nat) (f : Fin m -> R)
+Lemma Rabs_sum_fin_le `{lem : ExcludedMiddle} `{ua : Univalence} (m : nat) (f : Fin m -> R)
   : Rabs (sum_fin m f) ≤ sum_fin m (fun j => Rabs (f j)).
 Proof.
   induction m as [| m IH]; cbn.
@@ -84,7 +80,8 @@ Qed.
 
 (** Partial sums of [f] are no further apart than those of [g] when
     [|f| ≤ g]. *)
-Lemma partial_sums_dist_le (f g : nat -> R) (h : forall i, Rabs (f i) ≤ g i) (n m : nat)
+Lemma partial_sums_dist_le `{lem : ExcludedMiddle} `{ua : Univalence}
+  (f g : nat -> R) (h : forall i, Rabs (f i) ≤ g i) (n m : nat)
   : Rdist (sum_f_R0 f n) (sum_f_R0 f m) ≤ Rdist (sum_f_R0 g n) (sum_f_R0 g m).
 Proof.
   assert (key : forall n k, Rdist (sum_f_R0 f n) (sum_f_R0 f (n + k))
@@ -107,32 +104,36 @@ Qed.
 
 (** * 3. Absolute convergence and comparison *)
 
-Lemma cauchy_compare (u v : nat -> R) (h : forall n m, Rdist (u n) (u m) ≤ Rdist (v n) (v m))
+Lemma cauchy_compare `{lem : ExcludedMiddle} `{ua : Univalence}
+  (u v : nat -> R) (h : forall n m, Rdist (u n) (u m) ≤ Rdist (v n) (v m))
   : Cauchy_crit v -> Cauchy_crit u.
 Proof.
   intros hv eps he. refine (Trunc_functor (-1) _ (hv eps he)). intros [N hN].
   exists N. intros n m hn hm. exact (Rle_lt_trans _ _ _ (h n m) (hN n m hn hm)).
 Qed.
 
-Lemma cauchy_merely (u : nat -> R) : merely (Cauchy_crit u) -> Cauchy_crit u.
+Lemma cauchy_merely `{lem : ExcludedMiddle} `{ua : Univalence}
+  (u : nat -> R) : merely (Cauchy_crit u) -> Cauchy_crit u.
 Proof. intros hc eps he. exact (Trunc_rec (fun c => c eps he) hc). Qed.
 
-Lemma sum_cauchy_compare (f g : nat -> R) (h : forall i, Rabs (f i) ≤ g i) (l : R)
+Lemma sum_cauchy_compare `{lem : ExcludedMiddle} `{ua : Univalence}
+  (f g : nat -> R) (h : forall i, Rabs (f i) ≤ g i) (l : R)
   : infinite_sum g l -> Cauchy_crit (fun n => sum_f_R0 f n).
 Proof. intro hg. exact (cauchy_compare _ _ (partial_sums_dist_le f g h) (cv_cauchy _ _ hg)). Qed.
 
 (** The comparison test: [|f| ≤ g] with [g] summable. *)
-Theorem sum_cv_compare (f g : nat -> R) (h : forall i, Rabs (f i) ≤ g i) (l : R)
+Theorem sum_cv_compare `{lem : ExcludedMiddle} `{ua : Univalence}
+  (f g : nat -> R) (h : forall i, Rabs (f i) ≤ g i) (l : R)
   : infinite_sum g l -> {s : R & infinite_sum f s}.
 Proof. intro hg. exact (R_complete _ (sum_cauchy_compare f g h l hg)). Qed.
 
 (** Absolute convergence implies convergence. *)
-Theorem sum_cv_abs (f : nat -> R) (l : R)
+Theorem sum_cv_abs `{lem : ExcludedMiddle} `{ua : Univalence} (f : nat -> R) (l : R)
   : infinite_sum (fun i => Rabs (f i)) l -> {s : R & infinite_sum f s}.
 Proof. exact (sum_cv_compare f _ (fun i => Rle_refl _) l). Qed.
 
 (** The sum is bounded by the sum of the absolute values. *)
-Lemma sum_abs_le (f : nat -> R) (s l : R)
+Lemma sum_abs_le `{lem : ExcludedMiddle} `{ua : Univalence} (f : nat -> R) (s l : R)
   : infinite_sum f s -> infinite_sum (fun i => Rabs (f i)) l -> Rabs s ≤ l.
 Proof.
   intros hs hl.
@@ -141,7 +142,7 @@ Proof.
 Qed.
 
 (** The geometric series converges absolutely inside the unit disc. *)
-Example geometric_abs (x : R) (h : Rabs x < 1)
+Example geometric_abs `{lem : ExcludedMiddle} `{ua : Univalence} (x : R) (h : Rabs x < 1)
   : infinite_sum (fun i => Rabs (pow x i)) (/ (1 - Rabs x)).
 Proof.
   refine (Un_cv_ext _ _ _ (fun n => sum_eq _ _ n (fun i _ => (pow_abs x i)^)) _).
@@ -150,7 +151,8 @@ Qed.
 
 (** * 4. Tails of series *)
 
-Lemma infinite_sum_tail (a : nat -> R) (l : R) (hs : infinite_sum a l) (N : nat)
+Lemma infinite_sum_tail `{lem : ExcludedMiddle} `{ua : Univalence}
+  (a : nat -> R) (l : R) (hs : infinite_sum a l) (N : nat)
   : infinite_sum (fun k => a (k + N)%nat) (l - sum_range a N).
 Proof.
   refine (Un_cv_ext (fun m => sum_f_R0 a (m + N) - sum_range a N) _ _ (fun m => _)
@@ -160,7 +162,8 @@ Proof.
 Qed.
 
 (** Partial sums of non-negative terms are at most the sum. *)
-Lemma sum_range_le_lim (a : nat -> R) (h0 : forall k, 0 ≤ a k) (l : R) (hs : infinite_sum a l)
+Lemma sum_range_le_lim `{lem : ExcludedMiddle} `{ua : Univalence}
+  (a : nat -> R) (h0 : forall k, 0 ≤ a k) (l : R) (hs : infinite_sum a l)
   (n : nat)
   : sum_range a n ≤ l.
 Proof.
@@ -169,8 +172,6 @@ Proof.
            (Rle_plus_nonneg _ _ (sum_range_nonneg _ (S m) (fun i _ => h0 _)))).
 Qed.
 
-Example sum_range_add_tail_two (a : nat -> R)
+Example sum_range_add_tail_two `{ua : Univalence} (a : nat -> R)
   : sum_range a (2 + 1) = sum_range a 1 + (a 1%nat + a 2%nat).
 Proof. rewrite sum_range_add_tail. cbn. cring_paths. Qed.
-
-End Classical.

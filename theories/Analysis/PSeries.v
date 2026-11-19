@@ -23,13 +23,8 @@ From Quince.Analysis Require Import Exp Ln Rpower HarmonicSeries.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** [(n+2)^(-s) ≤ ((n+1)^(1-s) - (n+2)^(1-s)) / (s - 1)]. *)
-Lemma rpower_step_le (s : R) (hs : 1 < s) (n : nat)
+Lemma rpower_step_le `{lem : ExcludedMiddle} `{ua : Univalence} (s : R) (hs : 1 < s) (n : nat)
   : Rpower (INR (S (S n))) (- s)
     ≤ / (s - 1) * (Rpower (INR (S n)) (1 - s) - Rpower (INR (S (S n))) (1 - s)).
 Proof.
@@ -60,7 +55,7 @@ Proof.
 Qed.
 
 (** [Σ_{k=1}^{n+1} k^(-s) ≤ 1 + (1 - (n+1)^(1-s)) / (s - 1)]. *)
-Lemma p_series_tail_le (s : R) (hs : 1 < s) (n : nat)
+Lemma p_series_tail_le `{lem : ExcludedMiddle} `{ua : Univalence} (s : R) (hs : 1 < s) (n : nat)
   : sum_range (fun k => Rpower (INR (S k)) (- s)) (S n)
     ≤ 1 + / (s - 1) * (1 - Rpower (INR (S n)) (1 - s)).
 Proof.
@@ -73,13 +68,13 @@ Proof.
     pose proof (rpower_step_le s hs n). linarith.
 Qed.
 
-Example p_series_two_terms (s : R)
+Example p_series_two_terms `{lem : ExcludedMiddle} `{ua : Univalence} (s : R)
   : sum_range (fun k => Rpower (INR (S k)) (- s)) 2
     = 0 + Rpower (INR 1) (- s) + Rpower (INR 2) (- s)
   := idpath.
 
 (** [Σ_{k=1}^{n} k^(-s) ≤ 1 + 1/(s - 1)] for [s > 1]. *)
-Theorem p_series_le (s : R) (hs : 1 < s) (n : nat)
+Theorem p_series_le `{lem : ExcludedMiddle} `{ua : Univalence} (s : R) (hs : 1 < s) (n : nat)
   : sum_range (fun k => Rpower (INR (S k)) (- s)) n ≤ 1 + / (s - 1).
 Proof.
   assert (q : 0 < / (s - 1)) by (apply Rinv_pos; linarith).
@@ -91,5 +86,3 @@ Proof.
                 = / (s - 1) - / (s - 1) * Rpower (INR (S n)) (1 - s)) by cring_paths.
     rewrite e in k. linarith.
 Qed.
-
-End Classical.

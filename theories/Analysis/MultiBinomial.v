@@ -32,15 +32,10 @@ From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import MultiIndex MultiMajorant TriSeries.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. One variable *)
 
 (** [(x + y)^a = Σ_(k ≤ a) C(a, k) x^(a - k) y^k]. *)
-Lemma pow_plus_expand (x y : R) (a : nat)
+Lemma pow_plus_expand `{ua : Univalence} (x y : R) (a : nat)
   : pow (x + y) a = sum_f_R0 (fun k => INR (nat_choose a k) * pow x (a - k) * pow y k) a.
 Proof.
   pose proof (@binomial_theorem R _ _ _ _ _ iscommutativemonoid_mult_iscommutativering y x a) as B.
@@ -51,7 +46,7 @@ Proof.
   change (Power.npow ?u ?k) with (pow u k). rewrite <- INR_of_nat. cring_paths.
 Qed.
 
-Lemma pow_plus_expand_long (x y : R) (a E : nat) (hE : (a <= E)%nat)
+Lemma pow_plus_expand_long `{ua : Univalence} (x y : R) (a E : nat) (hE : (a <= E)%nat)
   : sum_f_R0 (fun k => INR (nat_choose a k) * pow x (a - k) * pow y k) E = pow (x + y) a.
 Proof.
   rewrite (pow_plus_expand x y a). apply sum_f_R0_extend; [exact hE |].
@@ -59,7 +54,8 @@ Proof.
 Qed.
 
 (** One term of the expansion is at most the whole, for [x, y ≥ 0]. *)
-Lemma binom_term_le (x y : R) (hx : 0 ≤ x) (hy : 0 ≤ y) (a k : nat)
+Lemma binom_term_le `{lem : ExcludedMiddle} `{ua : Univalence}
+  (x y : R) (hx : 0 ≤ x) (hy : 0 ≤ y) (a k : nat)
   : INR (nat_choose a k) * pow x (a - k) * pow y k ≤ pow (x + y) a.
 Proof.
   destruct (dec (a < k)%nat) as [l | nl].
@@ -93,7 +89,7 @@ Example mbinom_one (c h : Fin 1 -> R)
     = (1 * INR 2) * (1 * pow (c (inr tt)) 1) * (1 * pow (h (inr tt)) 1)
   := idpath.
 
-Lemma mbinom_succ {n : nat} (c h : Fin (S n) -> R) (α β : Fin (S n) -> nat)
+Lemma mbinom_succ `{ua : Univalence} {n : nat} (c h : Fin (S n) -> R) (α β : Fin (S n) -> nat)
   : mbinom c h α β
     = mbinom (fun i => c (inl i)) (fun i => h (inl i)) (fun i => α (inl i)) (fun i => β (inl i))
       * (INR (nat_choose (α (inr tt)) (β (inr tt))) * pow (c (inr tt)) (α (inr tt) - β (inr tt))
@@ -104,7 +100,8 @@ Proof.
   cbn beta. cring_paths.
 Qed.
 
-Lemma mbinom_nonneg {n : nat} : forall (c h : Fin n -> R), (forall i, 0 ≤ c i)
+Lemma mbinom_nonneg `{lem : ExcludedMiddle} `{ua : Univalence}
+  {n : nat} : forall (c h : Fin n -> R), (forall i, 0 ≤ c i)
   -> (forall i, 0 ≤ h i) -> forall (α β : Fin n -> nat), 0 ≤ mbinom c h α β.
 Proof.
   induction n as [| n IH]; intros c h hc hh α β.
@@ -116,7 +113,8 @@ Proof.
 Qed.
 
 (** Each term is at most [(c + h)^α], for [c, h ≥ 0]. *)
-Lemma mbinom_le {n : nat} : forall (c h : Fin n -> R), (forall i, 0 ≤ c i)
+Lemma mbinom_le `{lem : ExcludedMiddle} `{ua : Univalence}
+  {n : nat} : forall (c h : Fin n -> R), (forall i, 0 ≤ c i)
   -> (forall i, 0 ≤ h i) -> forall (α β : Fin n -> nat),
   mbinom c h α β ≤ mpow (fun i => c i + h i) α.
 Proof.
@@ -138,7 +136,8 @@ Proof.
 Qed.
 
 (** [(c + h)^α], summed by the degree of [β] up to any [E ≥ |α|]. *)
-Theorem mpow_plus_expand (n : nat) : forall (c h : Fin n -> R) (α : Fin n -> nat) (E : nat),
+Theorem mpow_plus_expand `{ua : Univalence}
+  (n : nat) : forall (c h : Fin n -> R) (α : Fin n -> nat) (E : nat),
   (mdeg α <= E)%nat
   -> sum_f_R0 (fun e => msum n e (mbinom c h α)) E = mpow (fun i => c i + h i) α.
 Proof.
@@ -170,7 +169,8 @@ Proof.
 Qed.
 
 (** The terms of degree [e > |α|] sum to [0]. *)
-Lemma msum_mbinom_high {n : nat} (c h : Fin n -> R) (α : Fin n -> nat) (e : nat)
+Lemma msum_mbinom_high `{lem : ExcludedMiddle} `{ua : Univalence}
+  {n : nat} (c h : Fin n -> R) (α : Fin n -> nat) (e : nat)
   (he : (mdeg α < e)%nat)
   : msum n e (mbinom c h α) = 0.
 Proof.
@@ -179,5 +179,3 @@ Proof.
   pose proof (mpow_plus_expand n c h α e (leq_pred' he)) as E2.
   rewrite tech5, E2 in E1. linarith.
 Qed.
-
-End Classical.

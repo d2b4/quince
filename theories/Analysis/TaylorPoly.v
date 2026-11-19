@@ -29,27 +29,22 @@ From Quince.Reals Require Import Axioms Derived Order Inequalities Pow Sum.
 From Quince.Analysis Require Import FunctionLimits Derivatives ChainRule.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The factorial in [R] *)
 
 Definition Rfact (k : nat) : R := INR (factorial k).
 
 Example Rfact_3 : Rfact 3%nat = INR 6%nat := idpath.
 
-Lemma Rfact_O : Rfact O = 1.
+Lemma Rfact_O `{ua : Univalence} : Rfact O = 1.
 Proof. exact (Rplus_0_r 1). Qed.
 
-Lemma Rfact_S (k : nat) : Rfact (S k) = INR (S k) * Rfact k.
+Lemma Rfact_S `{ua : Univalence} (k : nat) : Rfact (S k) = INR (S k) * Rfact k.
 Proof.
   pose proof (Quince.Hierarchy.Ring.issemiring_isring (A := R)) as hs.
   unfold Rfact. rewrite !INR_of_nat. exact (of_nat_mul (S k) (factorial k)).
 Qed.
 
-Lemma Rfact_pos (k : nat) : 0 < Rfact k.
+Lemma Rfact_pos `{ua : Univalence} (k : nat) : 0 < Rfact k.
 Proof.
   induction k as [| k IH].
   - exact (INR_S_pos O).
@@ -58,30 +53,35 @@ Qed.
 
 (** * 2. Towers of derivatives; the Taylor polynomial *)
 
-Definition derivs_upto (D : nat -> R -> R) (n : nat) (a b : R) : Type
+Definition derivs_upto `{lem : ExcludedMiddle} `{ua : Univalence}
+  (D : nat -> R -> R) (n : nat) (a b : R) : Type
   := forall (k : nat) (t : R), (k <= n)%nat -> a ≤ t -> t ≤ b
      -> derivable_pt_lim (D k) t (D (S k) t).
 
-Definition taylor_term (D : nat -> R -> R) (t x : R) (k : nat) : R
+Definition taylor_term `{lem : ExcludedMiddle} `{ua : Univalence}
+  (D : nat -> R -> R) (t x : R) (k : nat) : R
   := D k t * pow (x - t) k / Rfact k.
 
 (** The Taylor polynomial of order [n] centred at [t], at [x]. *)
-Definition taylor (D : nat -> R -> R) (n : nat) (t x : R) : R
+Definition taylor `{lem : ExcludedMiddle} `{ua : Univalence}
+  (D : nat -> R -> R) (n : nat) (t x : R) : R
   := sum_f_R0 (taylor_term D t x) n.
 
-Example taylor_S (D : nat -> R -> R) (n : nat) (t x : R)
+Example taylor_S `{lem : ExcludedMiddle} `{ua : Univalence} (D : nat -> R -> R) (n : nat) (t x : R)
   : taylor D (S n) t x = taylor D n t x + D (S n) t * pow (x - t) (S n) / Rfact (S n)
   := idpath.
 
 (** * 3. The value at the centre *)
 
-Lemma taylor_term_O (D : nat -> R -> R) (t x : R) : taylor_term D t x O = D O t.
+Lemma taylor_term_O `{lem : ExcludedMiddle} `{ua : Univalence}
+  (D : nat -> R -> R) (t x : R) : taylor_term D t x O = D O t.
 Proof.
   unfold taylor_term. rewrite pow_0, Rfact_O.
   cfield_paths.
 Qed.
 
-Lemma taylor_centre (D : nat -> R -> R) (n : nat) (x : R) : taylor D n x x = D O x.
+Lemma taylor_centre `{lem : ExcludedMiddle} `{ua : Univalence}
+  (D : nat -> R -> R) (n : nat) (x : R) : taylor D n x x = D O x.
 Proof.
   induction n as [| n IH].
   - refine (ap (plus 0) (taylor_term_O D x x) @ _). cring_paths.
@@ -92,12 +92,13 @@ Qed.
 
 (** * 4. The derivative in the centre *)
 
-Lemma derivable_pt_lim_value (f : R -> R) (x l l' : R) (e : l = l')
+Lemma derivable_pt_lim_value `{lem : ExcludedMiddle} `{ua : Univalence}
+  (f : R -> R) (x l l' : R) (e : l = l')
   : derivable_pt_lim f x l -> derivable_pt_lim f x l'.
 Proof. intro h. destruct e. exact h. Qed.
 
 (** The derivative of [t ↦ (x - t)^(S n)]. *)
-Lemma derivable_pt_lim_pow_sub (x t : R) (n : nat)
+Lemma derivable_pt_lim_pow_sub `{lem : ExcludedMiddle} `{ua : Univalence} (x t : R) (n : nat)
   : derivable_pt_lim (fun s => pow (x - s) (S n)) t (- (INR (S n) * pow (x - t) n)).
 Proof.
   refine (derivable_pt_lim_value _ _ _ _ _
@@ -108,7 +109,8 @@ Proof.
   cring_paths.
 Qed.
 
-Theorem derivable_pt_lim_taylor (D : nat -> R -> R) (n : nat) (x t : R)
+Theorem derivable_pt_lim_taylor `{lem : ExcludedMiddle} `{ua : Univalence}
+  (D : nat -> R -> R) (n : nat) (x t : R)
   (hD : forall k, (k <= n)%nat -> derivable_pt_lim (D k) t (D (S k) t))
   : derivable_pt_lim (fun s => taylor D n s x) t (D (S n) t * pow (x - t) n / Rfact n).
 Proof.
@@ -133,5 +135,3 @@ Proof.
     + intro s. unfold taylor at 2. rewrite tech5. unfold taylor_term at 2.
       apply ap. cring_paths.
 Qed.
-
-End Classical.

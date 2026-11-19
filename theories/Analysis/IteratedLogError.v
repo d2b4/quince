@@ -33,17 +33,13 @@ From Quince.Analysis Require Import IteratedLog IteratedLogStep.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The error of the first-order increment *)
 
 (** [1/∏_{r<k} ln∘ʳ x - (ln∘ᵏ(x+1) - ln∘ᵏ(x)) ≤ cₖ / x²]: the increment
     is at least [1/∏_{r<k} ln∘ʳ(x+1)], and the two reciprocals differ by
     [(Q - P)/(P Q) ≤ cₖ/(x Q)], with [Q ≥ x]. *)
-Lemma iter_ln_step_error (M : nat) (x : R) (hx : forall r, (r <= M)%nat -> 1 ≤ iter_ln r x)
+Lemma iter_ln_step_error `{lem : ExcludedMiddle} `{ua : Univalence}
+  (M : nat) (x : R) (hx : forall r, (r <= M)%nat -> 1 ≤ iter_ln r x)
   (k : nat) (hk : (k <= S M)%nat)
   : / iter_ln_prod k x - (iter_ln k (x + 1) - iter_ln k x) ≤ step_const k / (x * x).
 Proof.
@@ -81,7 +77,8 @@ Qed.
 
 (** [|ln∘ᵏ(x+1) - ln∘ᵏ(x) - 1/∏_{r<k} ln∘ʳ x| ≤ cₖ / x²] for
     [k ≤ M + 1], when the levels [r ≤ M] at [x] are at least [1]. *)
-Theorem iter_ln_step_abs (M : nat) (x : R) (hx : forall r, (r <= M)%nat -> 1 ≤ iter_ln r x)
+Theorem iter_ln_step_abs `{lem : ExcludedMiddle} `{ua : Univalence}
+  (M : nat) (x : R) (hx : forall r, (r <= M)%nat -> 1 ≤ iter_ln r x)
   (k : nat) (hk : (k <= S M)%nat)
   : Rabs ((iter_ln k (x + 1) - iter_ln k x) - / iter_ln_prod k x) ≤ step_const k / (x * x).
 Proof.
@@ -94,5 +91,3 @@ Proof.
         exact (Rlt_le_incl _ _ (Rinv_pos _ (Rmult_lt_0_compat _ _ x0 x0)))]).
   apply Rabs_le; linarith.
 Qed.
-
-End Classical.

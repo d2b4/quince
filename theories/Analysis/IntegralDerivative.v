@@ -25,14 +25,10 @@ From Quince.Analysis Require Import Sequences FunctionLimits Continuity Derivati
 From Quince.Analysis Require Import Integral IntegralLinear IntegralContinuous.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Bounds to absolute values *)
 
-Lemma bounds_to_abs (D c e k : R) : (c - e) * k ≤ D -> D ≤ (c + e) * k
+Lemma bounds_to_abs `{lem : ExcludedMiddle} `{ua : Univalence}
+  (D c e k : R) : (c - e) * k ≤ D -> D ≤ (c + e) * k
   -> Rabs (D - c * k) ≤ e * k.
 Proof.
   intros h1 h2. apply Rabs_le.
@@ -40,7 +36,8 @@ Proof.
   - refine (Rle_rewrite_r (y := (c + e) * k - c * k) _ (Rplus_le_compat_r _ _ _ h2)). cring_paths.
 Qed.
 
-Lemma interval_dist (u v x y : R) : u ≤ y -> y ≤ v -> u ≤ x -> x ≤ v -> Rdist y x ≤ v - u.
+Lemma interval_dist `{lem : ExcludedMiddle} `{ua : Univalence}
+  (u v x y : R) : u ≤ y -> y ≤ v -> u ≤ x -> x ≤ v -> Rdist y x ≤ v - u.
 Proof.
   intros h1 h2 h3 h4. apply Rabs_le.
   - refine (Rle_rewrite_l (x := u + - v) _ (Rplus_le_compat _ _ _ _ h1 (Ropp_le_contravar _ _ h4))).
@@ -49,7 +46,8 @@ Proof.
 Qed.
 
 (** The integral over [[u, v]] of a function within [e] of [c]. *)
-Lemma integral_near_const (f : R -> R) (u v c e : R) (pr : Riemann_integrable f u v)
+Lemma integral_near_const `{lem : ExcludedMiddle} `{ua : Univalence}
+  (f : R -> R) (u v c e : R) (pr : Riemann_integrable f u v)
   (h : forall y, u ≤ y -> y ≤ v -> Rdist (f y) c < e)
   : Rabs (RiemannInt f u v pr - c * (v - u)) ≤ e * (v - u).
 Proof.
@@ -62,11 +60,13 @@ Qed.
 
 (** * 2. Increments that are integrals *)
 
-Definition increments_integral (F f : R -> R) (x r : R) : Type
+Definition increments_integral `{lem : ExcludedMiddle} `{ua : Univalence}
+  (F f : R -> R) (x r : R) : Type
   := forall u v, x - r < u -> u ≤ v -> v < x + r
      -> {pr : Riemann_integrable f u v & F v - F u = RiemannInt f u v pr}.
 
-Lemma increment_bound (F f : R -> R) (x r d e k : R) (hr : 0 < r)
+Lemma increment_bound `{lem : ExcludedMiddle} `{ua : Univalence}
+  (F f : R -> R) (x r d e k : R) (hr : 0 < r)
   (hF : increments_integral F f x r)
   (hd : forall y, Rdist y x < d -> Rdist (f y) (f x) < e) (hk : Rabs k < Rmin r d)
   : Rabs (F (x + k) - F x - f x * k) ≤ e * Rabs k.
@@ -98,7 +98,8 @@ Proof.
     rewrite r', Rabs_Ropp. exact h.
 Qed.
 
-Theorem derivable_pt_lim_of_increments (F f : R -> R) (x r : R) (hr : 0 < r)
+Theorem derivable_pt_lim_of_increments `{lem : ExcludedMiddle} `{ua : Univalence}
+  (F f : R -> R) (x r : R) (hr : 0 < r)
   (hF : increments_integral F f x r) (hc : continuity_pt f x)
   : derivable_pt_lim F x (f x).
 Proof.
@@ -115,11 +116,9 @@ Proof.
            (Rlt_rewrite_r (Rhalf_sum eps) (Rlt_plus_pos _ _ (Rhalf_pos eps he)))).
 Qed.
 
-Example increments_integral_const (c x : R)
+Example increments_integral_const `{lem : ExcludedMiddle} `{ua : Univalence} (c x : R)
   : increments_integral (fun y => c * y) (fun _ => c) x 1.
 Proof.
   intros u v _ uv _. exists (Riemann_integrable_const c u v uv).
   refine (_ @ (RiemannInt_const c u v _)^). cring_paths.
 Qed.
-
-End Classical.

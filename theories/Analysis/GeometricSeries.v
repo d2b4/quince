@@ -18,12 +18,7 @@ From Quince.Reals Require Import Axioms Order Inequalities Abs Pow Sum.
 From Quince.Analysis Require Import Sequences LimitAlgebra Series PowLimit.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
-Lemma GP_finite (x : R) (n : nat)
+Lemma GP_finite `{ua : Univalence} (x : R) (n : nat)
   : sum_f_R0 (fun i => pow x i) n * (x - 1) = pow x (S n) - 1.
 Proof.
   induction n as [| n IH].
@@ -35,7 +30,7 @@ Proof.
     + change (pow x (S (S n))) with (x * pow x (S n)). cring_paths.
 Qed.
 
-Lemma GP_sum (x : R) (n : nat)
+Lemma GP_sum `{lem : ExcludedMiddle} `{ua : Univalence} (x : R) (n : nat)
   : x <> 1 -> sum_f_R0 (fun i => pow x i) n = (1 - pow x (S n)) / (1 - x).
 Proof.
   intro Hx.
@@ -48,7 +43,8 @@ Proof.
   refine (_ @ ap (fun w => w * / (one - x)) E). cring_paths.
 Qed.
 
-Lemma GP_infinite (x : R) : Rabs x < 1 -> infinite_sum (fun i => pow x i) (/ (1 - x)).
+Lemma GP_infinite `{lem : ExcludedMiddle} `{ua : Univalence}
+  (x : R) : Rabs x < 1 -> infinite_sum (fun i => pow x i) (/ (1 - x)).
 Proof.
   intro Hx.
   destruct (Rabs_def2 x 1 Hx) as [Hx1 _].
@@ -60,5 +56,3 @@ Proof.
                (Un_cv_shift_S _ 0 (pow_lt_1_zero x Hx))))).
   cring_paths.
 Qed.
-
-End Classical.

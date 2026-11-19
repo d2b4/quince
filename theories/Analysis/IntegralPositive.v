@@ -18,12 +18,8 @@ From Quince.Analysis Require Import Sequences Continuity ExtremeValue Integral I
   IntegralAdditive.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
-Lemma RiemannInt_ge_const (g : R -> R) (k u v : R) (uv : u ≤ v) (pr : Riemann_integrable g u v)
+Lemma RiemannInt_ge_const `{lem : ExcludedMiddle} `{ua : Univalence}
+  (g : R -> R) (k u v : R) (uv : u ≤ v) (pr : Riemann_integrable g u v)
   (h : forall y, u ≤ y -> y ≤ v -> k ≤ g y)
   : k * (v - u) ≤ RiemannInt g u v pr.
 Proof.
@@ -32,7 +28,8 @@ Proof.
   rewrite (RiemannInt_const k u v pc) in K. exact K.
 Qed.
 
-Theorem RiemannInt_nonneg_zero (g : R -> R) (a b : R) (hab : a < b) (hc : continuous_on g a b)
+Theorem RiemannInt_nonneg_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+  (g : R -> R) (a b : R) (hab : a < b) (hc : continuous_on g a b)
   (h0 : forall t, a ≤ t -> t ≤ b -> 0 ≤ g t) (pr : Riemann_integrable g a b)
   (hI : RiemannInt g a b pr = 0) (t : R) (ht : a ≤ t) (ht' : t ≤ b)
   : g t = 0.
@@ -73,12 +70,11 @@ Proof.
   linarith.
 Qed.
 
-Example RiemannInt_nonneg_zero_const (a b t : R) (hab : a < b) (ht : a ≤ t) (ht' : t ≤ b)
+Example RiemannInt_nonneg_zero_const `{lem : ExcludedMiddle} `{ua : Univalence}
+  (a b t : R) (hab : a < b) (ht : a ≤ t) (ht' : t ≤ b)
   (pr : Riemann_integrable (fun _ => 0) a b) (hI : RiemannInt (fun _ => 0) a b pr = 0)
   : (fun _ : R => 0 : R) t = 0.
 Proof.
   exact (RiemannInt_nonneg_zero _ a b hab (continuous_on_const 0 a b) (fun _ _ _ => Rle_refl 0)
            pr hI t ht ht').
 Qed.
-
-End Classical.

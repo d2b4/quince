@@ -29,14 +29,10 @@ From Quince.Analysis Require Import Sequences FunctionLimits Continuity Derivati
 From Quince.Numbers Require Import Linarith.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Points near an interior point *)
 
-Lemma dist_interior (a b x y : R) : Rdist y x < Rmin (x - a) (b - x) -> prod (a < y) (y < b).
+Lemma dist_interior `{lem : ExcludedMiddle} `{ua : Univalence}
+  (a b x y : R) : Rdist y x < Rmin (x - a) (b - x) -> prod (a < y) (y < b).
 Proof.
   intro h. destruct (Rdist_lt_bounds _ _ _ h) as [l u]. split.
   - refine (Rle_lt_trans _ _ _ _ l).
@@ -48,7 +44,8 @@ Qed.
 
 (** * 2. Local extrema *)
 
-Lemma deriv_local_max (f : R -> R) (c l d : R) (Hd : derivable_pt_lim f c l) (pd : 0 < d)
+Lemma deriv_local_max `{lem : ExcludedMiddle} `{ua : Univalence}
+  (f : R -> R) (c l d : R) (Hd : derivable_pt_lim f c l) (pd : 0 < d)
   (hm : forall y, Rdist y c < d -> f y ≤ f c) : l = 0.
 Proof.
   apply Rle_antisym.
@@ -85,7 +82,8 @@ Proof.
     refine (Rle_rewrite_l _ (Rplus_le_compat_r _ _ (- f (c + - (m / 2))) fm)). cring_paths.
 Qed.
 
-Lemma deriv_local_min (f : R -> R) (c l d : R) (Hd : derivable_pt_lim f c l) (pd : 0 < d)
+Lemma deriv_local_min `{lem : ExcludedMiddle} `{ua : Univalence}
+  (f : R -> R) (c l d : R) (Hd : derivable_pt_lim f c l) (pd : 0 < d)
   (hm : forall y, Rdist y c < d -> f c ≤ f y) : l = 0.
 Proof.
   pose proof (deriv_local_max (fun x => - f x) c (- l) d (derivable_pt_lim_opp f c l Hd) pd
@@ -93,7 +91,8 @@ Proof.
   exact ((Ropp_involutive l)^ @ ap neg e @ Ropp_0).
 Qed.
 
-Lemma deriv_locally_const (f : R -> R) (c d : R) (pd : 0 < d)
+Lemma deriv_locally_const `{lem : ExcludedMiddle} `{ua : Univalence}
+  (f : R -> R) (c d : R) (pd : 0 < d)
   (hk : forall y, Rdist y c < d -> f y = f c) : derivable_pt_lim f c 0.
 Proof.
   intros eps he. apply tr. exists d. refine (pd, fun h _ hh => _).
@@ -103,14 +102,16 @@ Qed.
 
 (** * 3. Rolle's theorem *)
 
-Lemma interval_cases (a b x : R) : a ≤ x -> x ≤ b -> (prod (a < x) (x < b)) + ((x = a) + (x = b)).
+Lemma interval_cases `{lem : ExcludedMiddle} `{ua : Univalence}
+  (a b x : R) : a ≤ x -> x ≤ b -> (prod (a < x) (x < b)) + ((x = a) + (x = b)).
 Proof.
   intros h1 h2. destruct (Rle_lt_dec x a) as [l | l]; [exact (inr (inl (Rle_antisym _ _ l h1))) |].
   destruct (Rle_lt_dec b x) as [g | g]; [exact (inr (inr (Rle_antisym _ _ h2 g))) |].
   exact (inl (l, g)).
 Qed.
 
-Theorem Rolle (f : R -> R) (a b : R) (hab : a < b) (hc : continuous_on f a b)
+Theorem Rolle `{lem : ExcludedMiddle} `{ua : Univalence}
+  (f : R -> R) (a b : R) (hab : a < b) (hc : continuous_on f a b)
   (pr : forall x, a < x -> x < b -> {l : R & derivable_pt_lim f x l}) (e : f a = f b)
   : merely {c : R & prod (prod (a < c) (c < b)) (derivable_pt_lim f c 0)}.
 Proof.
@@ -148,5 +149,3 @@ Proof.
   apply tr. exists c. refine ((ac, cb), deriv_locally_const f c _ pd (fun y d => _)).
   exact (const y (fst (hy y d)) (snd (hy y d)) @ (const c (Rlt_le_incl _ _ ac) (Rlt_le_incl _ _ cb))^).
 Qed.
-
-End Classical.

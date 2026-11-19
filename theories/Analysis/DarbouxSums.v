@@ -42,11 +42,6 @@ Arguments lower_cons {f} a c b m s _ _ _.
 Arguments upper_nil {f} a.
 Arguments upper_cons {f} a c b M S _ _ _.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Lemma lower_sum_eq (f : R -> R) (a b s s' : R) : s = s' -> lower_sum f a b s -> lower_sum f a b s'.
 Proof. intro p. exact (transport (lower_sum f a b) p). Qed.
 
@@ -68,25 +63,28 @@ Qed.
 (** * 2. Constants, bounds and degenerate intervals *)
 
 (** One piece with constant [m]. *)
-Lemma lower_sum_one (f : R -> R) (a b m : R) : a ≤ b -> (forall y, a ≤ y -> y ≤ b -> m ≤ f y)
+Lemma lower_sum_one `{ua : Univalence}
+  (f : R -> R) (a b m : R) : a ≤ b -> (forall y, a ≤ y -> y ≤ b -> m ≤ f y)
   -> lower_sum f a b (m * (b - a)).
 Proof.
   intros hab hm. refine (lower_sum_eq _ _ _ _ _ _ (lower_cons a b b m 0 hab hm (lower_nil b))).
   cring_paths.
 Qed.
 
-Lemma upper_sum_one (f : R -> R) (a b M : R) : a ≤ b -> (forall y, a ≤ y -> y ≤ b -> f y ≤ M)
+Lemma upper_sum_one `{ua : Univalence}
+  (f : R -> R) (a b M : R) : a ≤ b -> (forall y, a ≤ y -> y ≤ b -> f y ≤ M)
   -> upper_sum f a b (M * (b - a)).
 Proof.
   intros hab hM. refine (upper_sum_eq _ _ _ _ _ _ (upper_cons a b b M 0 hab hM (upper_nil b))).
   cring_paths.
 Qed.
 
-Example lower_sum_const (c a b : R) (hab : a ≤ b) : lower_sum (fun _ => c) a b (c * (b - a))
+Example lower_sum_const `{ua : Univalence}
+  (c a b : R) (hab : a ≤ b) : lower_sum (fun _ => c) a b (c * (b - a))
   := lower_sum_one _ a b c hab (fun _ _ _ => Rle_refl c).
 
 (** An upper sum on [[a, c]] is at least [m (c - a)] for [m] below [f]. *)
-Lemma upper_sum_ge_const (f : R -> R) (a c S m : R) : upper_sum f a c S
+Lemma upper_sum_ge_const `{ua : Univalence} (f : R -> R) (a c S m : R) : upper_sum f a c S
   -> (forall y, a ≤ y -> y ≤ c -> m ≤ f y) -> m * (c - a) ≤ S.
 Proof.
   intro h. induction h as [a | a v c M S av hM h IH]; intro hm.
@@ -101,7 +99,8 @@ Proof.
     exact (IH (fun y h1 h2 => hm y (Rle_trans _ _ _ av h1) h2)).
 Qed.
 
-Lemma upper_sum_nonneg_degenerate (f : R -> R) (a S : R) : upper_sum f a a S -> 0 ≤ S.
+Lemma upper_sum_nonneg_degenerate `{ua : Univalence}
+  (f : R -> R) (a S : R) : upper_sum f a a S -> 0 ≤ S.
 Proof.
   intro h. refine (Rle_rewrite_l (x := f a * (a - a)) _ (upper_sum_ge_const f a a S (f a) h _)).
   - cring_paths.
@@ -110,7 +109,8 @@ Qed.
 
 (** A lower sum bounds the function below on its interval, and an upper
     sum bounds it above. *)
-Lemma lower_sum_bound (f : R -> R) (a b s : R) (hs : lower_sum f a b s)
+Lemma lower_sum_bound `{lem : ExcludedMiddle} `{ua : Univalence}
+  (f : R -> R) (a b s : R) (hs : lower_sum f a b s)
   : {m : R & forall y, a ≤ y -> y ≤ b -> m ≤ f y}.
 Proof.
   induction hs as [a | a c b m s hac hm hs [m' IH]].
@@ -123,7 +123,8 @@ Proof.
     + exact (IH y (Rlt_le_incl _ _ cy) q).
 Qed.
 
-Lemma upper_sum_bound (f : R -> R) (a b S : R) (hS : upper_sum f a b S)
+Lemma upper_sum_bound `{lem : ExcludedMiddle} `{ua : Univalence}
+  (f : R -> R) (a b S : R) (hS : upper_sum f a b S)
   : {M : R & forall y, a ≤ y -> y ≤ b -> f y ≤ M}.
 Proof.
   induction hS as [a | a c b M S hac hM hS [M' IH]].
@@ -138,7 +139,8 @@ Qed.
 
 (** * 3. Splitting an upper sum *)
 
-Lemma upper_sum_split (f : R -> R) (a b S c : R) : upper_sum f a b S -> a ≤ c -> c ≤ b
+Lemma upper_sum_split `{lem : ExcludedMiddle} `{ua : Univalence}
+  (f : R -> R) (a b S c : R) : upper_sum f a b S -> a ≤ c -> c ≤ b
   -> {S1 : R & {S2 : R & prod (prod (upper_sum f a c S1) (upper_sum f c b S2)) (S = S1 + S2)}}.
 Proof.
   intro h. induction h as [a | a v b M S av hM h IH]; intros ac cb.
@@ -157,7 +159,7 @@ Qed.
 
 (** * 4. Lower sums are below upper sums *)
 
-Theorem lower_le_upper (f : R -> R) (a b s S : R)
+Theorem lower_le_upper `{lem : ExcludedMiddle} `{ua : Univalence} (f : R -> R) (a b s S : R)
   : lower_sum f a b s -> upper_sum f a b S -> s ≤ S.
 Proof.
   intro h. revert S. induction h as [a | a c b m s ac hm h IH]; intros S hS.
@@ -167,8 +169,7 @@ Proof.
     exact (upper_sum_ge_const f a c S1 m h1 hm).
 Qed.
 
-Example lower_le_upper_const (c a b : R) (hab : a ≤ b) : c * (b - a) ≤ c * (b - a)
+Example lower_le_upper_const `{lem : ExcludedMiddle} `{ua : Univalence}
+  (c a b : R) (hab : a ≤ b) : c * (b - a) ≤ c * (b - a)
   := lower_le_upper (fun _ => c) a b _ _ (lower_sum_const c a b hab)
        (upper_sum_one _ a b c hab (fun _ _ _ => Rle_refl c)).
-
-End Classical.

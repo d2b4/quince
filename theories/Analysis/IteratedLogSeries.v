@@ -26,13 +26,8 @@ From Quince.Analysis Require Import Exp Ln Rpower IteratedLog.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** [ε y^(-ε) (ln y - ln s) ≤ s^(-ε) - y^(-ε)]. *)
-Lemma rpower_neg_sub (eps s y : R)
+Lemma rpower_neg_sub `{lem : ExcludedMiddle} `{ua : Univalence} (eps s y : R)
   : eps * Rpower y (- eps) * (ln y - ln s) ≤ Rpower s (- eps) - Rpower y (- eps).
 Proof.
   unfold Rpower.
@@ -49,7 +44,8 @@ Qed.
 
 (** One step: [1/∏_{r<k} ln∘ʳ(x+1) · (ln∘ᵏ(x+1))^(-1-ε)
     ≤ ((ln∘ᵏ x)^(-ε) - (ln∘ᵏ(x+1))^(-ε))/ε]. *)
-Lemma iter_ln_step (k : nat) (eps : R) (he : 0 < eps) (x : R)
+Lemma iter_ln_step `{lem : ExcludedMiddle} `{ua : Univalence}
+  (k : nat) (eps : R) (he : 0 < eps) (x : R)
   (hx : forall r, (r <= k)%nat -> 1 ≤ iter_ln r x)
   : / iter_ln_prod k (x + 1) * Rpower (iter_ln k (x + 1)) (- (1 + eps))
     ≤ / eps * (Rpower (iter_ln k x) (- eps) - Rpower (iter_ln k (x + 1)) (- eps)).
@@ -85,7 +81,8 @@ Qed.
 
 (** The partial sums along [a + 1, a + 2, …] are at most
     [(ln∘ᵏ a)^(-ε)/ε]. *)
-Theorem iter_ln_series_le (k : nat) (eps : R) (he : 0 < eps) (a : R)
+Theorem iter_ln_series_le `{lem : ExcludedMiddle} `{ua : Univalence}
+  (k : nat) (eps : R) (he : 0 < eps) (a : R)
   (ha : forall r, (r <= k)%nat -> 1 ≤ iter_ln r a) (T : nat)
   : sum_range (fun t => / iter_ln_prod k (a + INR (S t))
                         * Rpower (iter_ln k (a + INR (S t))) (- (1 + eps))) T
@@ -117,10 +114,8 @@ Proof.
 Qed.
 
 (** At [k = 0] the bound is that of [Σ (a + t + 1)^(-1-ε)]: one term. *)
-Example iter_ln_series_one_term (eps a : R)
+Example iter_ln_series_one_term `{lem : ExcludedMiddle} `{ua : Univalence} (eps a : R)
   : sum_range (fun t => / iter_ln_prod 0 (a + INR (S t))
                         * Rpower (iter_ln 0 (a + INR (S t))) (- (1 + eps))) 1
     = 0 + / 1 * Rpower (a + INR 1) (- (1 + eps))
   := idpath.
-
-End Classical.

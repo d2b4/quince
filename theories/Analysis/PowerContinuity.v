@@ -27,12 +27,8 @@ From Quince.Analysis Require Import Exp Ln Rpower FunctionLimits Continuity ExpD
   LnDerivative RealPower.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
-Lemma continuity_power (e : R) (he : 0 < e) (x : R) : continuity_pt (fun b => power b e) x.
+Lemma continuity_power `{lem : ExcludedMiddle} `{ua : Univalence}
+  (e : R) (he : 0 < e) (x : R) : continuity_pt (fun b => power b e) x.
 Proof.
   apply continuity_pt_of_full. intros eps heps.
   destruct (Rlt_trichotomy 0 x) as [[hx | hx] | hx].
@@ -65,7 +61,6 @@ Proof.
     rewrite Rdist_eq. exact heps.
 Qed.
 
-Example continuity_power_one (x : R) : continuity_pt (fun b => power b 1) x.
+Example continuity_power_one `{lem : ExcludedMiddle} `{ua : Univalence}
+  (x : R) : continuity_pt (fun b => power b 1) x.
 Proof. exact (continuity_power 1 Rlt_0_1 x). Qed.
-
-End Classical.

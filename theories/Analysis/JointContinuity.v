@@ -28,27 +28,24 @@ From Quince.Analysis Require Import Sequences LimitAlgebra FunctionLimits Contin
   ParamContinuity.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Squares around a point *)
 
-Definition near2 (t0 x0 : R) (P : R -> R -> Type) : Type
+Definition near2 `{lem : ExcludedMiddle} `{ua : Univalence} (t0 x0 : R) (P : R -> R -> Type) : Type
   := merely {r : R & prod (0 < r) (forall t x, Rdist t t0 < r -> Rdist x x0 < r -> P t x)}.
 
-Example near2_true (t0 x0 : R) : near2 t0 x0 (fun _ _ => Unit)
+Example near2_true `{lem : ExcludedMiddle} `{ua : Univalence}
+  (t0 x0 : R) : near2 t0 x0 (fun _ _ => Unit)
   := tr (1; (Rlt_0_1, fun _ _ _ _ => tt)).
 
-Lemma near2_mono (t0 x0 : R) (P Q : R -> R -> Type) (h : forall t x, P t x -> Q t x)
+Lemma near2_mono `{lem : ExcludedMiddle} `{ua : Univalence}
+  (t0 x0 : R) (P Q : R -> R -> Type) (h : forall t x, P t x -> Q t x)
   : near2 t0 x0 P -> near2 t0 x0 Q.
 Proof.
   refine (Trunc_functor (-1) _). intros [r [pr hr]].
   exists r. exact (pr, fun t x h1 h2 => h t x (hr t x h1 h2)).
 Qed.
 
-Lemma near2_and (t0 x0 : R) (P Q : R -> R -> Type)
+Lemma near2_and `{lem : ExcludedMiddle} `{ua : Univalence} (t0 x0 : R) (P Q : R -> R -> Type)
   : near2 t0 x0 P -> near2 t0 x0 Q -> near2 t0 x0 (fun t x => P t x * Q t x)%type.
 Proof.
   intros HP HQ.
@@ -59,23 +56,27 @@ Proof.
   - exact (h2 t x (Rlt_le_trans _ _ _ k1 (Rmin_r _ _)) (Rlt_le_trans _ _ _ k2 (Rmin_r _ _))).
 Qed.
 
-Example cont2_near2 (f : R -> R -> R) (t0 x0 : R) (hf : cont2_at f t0 x0) (eps : R) (he : 0 < eps)
+Example cont2_near2 `{lem : ExcludedMiddle} `{ua : Univalence}
+  (f : R -> R -> R) (t0 x0 : R) (hf : cont2_at f t0 x0) (eps : R) (he : 0 < eps)
   : near2 t0 x0 (fun t x => Rdist (f t x) (f t0 x0) < eps) := hf eps he.
 
 (** * 2. Projections and constants *)
 
-Lemma cont2_const (k t0 x0 : R) : cont2_at (fun _ _ => k) t0 x0.
+Lemma cont2_const `{lem : ExcludedMiddle} `{ua : Univalence}
+  (k t0 x0 : R) : cont2_at (fun _ _ => k) t0 x0.
 Proof. exact (cont2_at_const k t0 x0). Qed.
 
-Lemma cont2_fst (t0 x0 : R) : cont2_at (fun t _ => t) t0 x0.
+Lemma cont2_fst `{lem : ExcludedMiddle} `{ua : Univalence}
+  (t0 x0 : R) : cont2_at (fun t _ => t) t0 x0.
 Proof. intros eps he. apply tr. exists eps. exact (he, fun t x h _ => h). Qed.
 
-Lemma cont2_snd (t0 x0 : R) : cont2_at (fun _ x => x) t0 x0.
+Lemma cont2_snd `{lem : ExcludedMiddle} `{ua : Univalence}
+  (t0 x0 : R) : cont2_at (fun _ x => x) t0 x0.
 Proof. intros eps he. apply tr. exists eps. exact (he, fun t x _ h => h). Qed.
 
 (** * 3. Sums and products *)
 
-Lemma cont2_plus (f g : R -> R -> R) (t0 x0 : R)
+Lemma cont2_plus `{lem : ExcludedMiddle} `{ua : Univalence} (f g : R -> R -> R) (t0 x0 : R)
   : cont2_at f t0 x0 -> cont2_at g t0 x0 -> cont2_at (fun t x => f t x + g t x) t0 x0.
 Proof.
   intros hf hg eps he.
@@ -85,7 +86,8 @@ Proof.
   exact (Rlt_rewrite_r (Rhalf_sum eps) (Rplus_lt_compat _ _ _ _ (fst H) (snd H))).
 Qed.
 
-Lemma cont2_bounded (f : R -> R -> R) (t0 x0 : R) (hf : cont2_at f t0 x0)
+Lemma cont2_bounded `{lem : ExcludedMiddle} `{ua : Univalence}
+  (f : R -> R -> R) (t0 x0 : R) (hf : cont2_at f t0 x0)
   : near2 t0 x0 (fun t x => Rabs (f t x) ≤ Rabs (f t0 x0) + 1).
 Proof.
   refine (near2_mono _ _ _ _ (fun t x H => _) (hf 1 Rlt_0_1)).
@@ -94,7 +96,7 @@ Proof.
             (Rle_lt_trans _ _ _ (Rabs_triang_inv (f t x) (f t0 x0)) H)))); cring_paths.
 Qed.
 
-Lemma cont2_mult (f g : R -> R -> R) (t0 x0 : R)
+Lemma cont2_mult `{lem : ExcludedMiddle} `{ua : Univalence} (f g : R -> R -> R) (t0 x0 : R)
   : cont2_at f t0 x0 -> cont2_at g t0 x0 -> cont2_at (fun t x => f t x * g t x) t0 x0.
 Proof.
   intros hf hg eps he.
@@ -111,13 +113,14 @@ Proof.
              (Rdist_pos _ _) H2).
 Qed.
 
-Lemma cont2_scal (k : R) (f : R -> R -> R) (t0 x0 : R)
+Lemma cont2_scal `{lem : ExcludedMiddle} `{ua : Univalence} (k : R) (f : R -> R -> R) (t0 x0 : R)
   : cont2_at f t0 x0 -> cont2_at (fun t x => k * f t x) t0 x0.
 Proof. exact (cont2_mult _ f t0 x0 (cont2_const k t0 x0)). Qed.
 
 (** * 4. Composition *)
 
-Lemma cont2_comp (phi : R -> R) (f : R -> R -> R) (t0 x0 : R)
+Lemma cont2_comp `{lem : ExcludedMiddle} `{ua : Univalence}
+  (phi : R -> R) (f : R -> R -> R) (t0 x0 : R)
   : cont2_at f t0 x0 -> continuity_pt phi (f t0 x0) -> cont2_at (fun t x => phi (f t x)) t0 x0.
 Proof.
   intros hf hphi eps he.
@@ -125,10 +128,8 @@ Proof.
   exact (near2_mono _ _ _ _ (fun t x H => hd _ H) (hf d pd)).
 Qed.
 
-Lemma cont2_opp (f : R -> R -> R) (t0 x0 : R)
+Lemma cont2_opp `{lem : ExcludedMiddle} `{ua : Univalence} (f : R -> R -> R) (t0 x0 : R)
   : cont2_at f t0 x0 -> cont2_at (fun t x => - f t x) t0 x0.
 Proof.
   intro hf. exact (cont2_comp (fun y => - y) f t0 x0 hf (continuity_pt_opp _ _ (continuity_pt_id _))).
 Qed.
-
-End Classical.

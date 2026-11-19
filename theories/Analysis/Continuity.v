@@ -33,16 +33,12 @@ From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences FunctionLimits.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. [continuity_pt] and its full-neighbourhood form *)
 
-Definition continuity_pt (f : R -> R) (x0 : R) : Type := limit_pt f x0 (f x0).
+Definition continuity_pt `{lem : ExcludedMiddle} `{ua : Univalence}
+  (f : R -> R) (x0 : R) : Type := limit_pt f x0 (f x0).
 
-Lemma continuity_pt_full (f : R -> R) (x0 : R)
+Lemma continuity_pt_full `{lem : ExcludedMiddle} `{ua : Univalence} (f : R -> R) (x0 : R)
   : continuity_pt f x0
     -> forall eps : R, 0 < eps
        -> merely {d : R & ((0 < d) * (forall x, Rdist x x0 < d -> Rdist (f x) (f x0) < eps))%type}.
@@ -54,7 +50,7 @@ Proof.
   - exact (H x n Hx).
 Qed.
 
-Lemma continuity_pt_of_full (f : R -> R) (x0 : R)
+Lemma continuity_pt_of_full `{lem : ExcludedMiddle} `{ua : Univalence} (f : R -> R) (x0 : R)
   : (forall eps : R, 0 < eps
      -> merely {d : R & ((0 < d) * (forall x, Rdist x x0 < d -> Rdist (f x) (f x0) < eps))%type})
     -> continuity_pt f x0.
@@ -65,42 +61,47 @@ Qed.
 
 (** * 2. The algebra of continuous functions *)
 
-Lemma continuity_pt_const (c x0 : R) : continuity_pt (fun _ => c) x0.
+Lemma continuity_pt_const `{lem : ExcludedMiddle} `{ua : Univalence}
+  (c x0 : R) : continuity_pt (fun _ => c) x0.
 Proof. exact (limit_const c x0). Qed.
 
-Lemma continuity_pt_id (x0 : R) : continuity_pt (fun x => x) x0.
+Lemma continuity_pt_id `{lem : ExcludedMiddle} `{ua : Univalence}
+  (x0 : R) : continuity_pt (fun x => x) x0.
 Proof. exact (limit_id x0). Qed.
 
-Example continuity_pt_example : continuity_pt (fun _ => 1) 0 := continuity_pt_const 1 0.
+Example continuity_pt_example `{lem : ExcludedMiddle} `{ua : Univalence}
+  : continuity_pt (fun _ => 1) 0 := continuity_pt_const 1 0.
 
-Lemma continuity_pt_plus (f g : R -> R) (x0 : R)
+Lemma continuity_pt_plus `{lem : ExcludedMiddle} `{ua : Univalence} (f g : R -> R) (x0 : R)
   : continuity_pt f x0 -> continuity_pt g x0 -> continuity_pt (fun x => f x + g x) x0.
 Proof. exact (limit_plus f g x0 (f x0) (g x0)). Qed.
 
-Lemma continuity_pt_opp (f : R -> R) (x0 : R)
+Lemma continuity_pt_opp `{lem : ExcludedMiddle} `{ua : Univalence} (f : R -> R) (x0 : R)
   : continuity_pt f x0 -> continuity_pt (fun x => - f x) x0.
 Proof. exact (limit_opp f x0 (f x0)). Qed.
 
-Lemma continuity_pt_minus (f g : R -> R) (x0 : R)
+Lemma continuity_pt_minus `{lem : ExcludedMiddle} `{ua : Univalence} (f g : R -> R) (x0 : R)
   : continuity_pt f x0 -> continuity_pt g x0 -> continuity_pt (fun x => f x - g x) x0.
 Proof. exact (limit_minus f g x0 (f x0) (g x0)). Qed.
 
-Lemma continuity_pt_scal (c : R) (f : R -> R) (x0 : R)
+Lemma continuity_pt_scal `{lem : ExcludedMiddle} `{ua : Univalence} (c : R) (f : R -> R) (x0 : R)
   : continuity_pt f x0 -> continuity_pt (fun x => c * f x) x0.
 Proof. exact (limit_scal c f x0 (f x0)). Qed.
 
-Lemma continuity_pt_mult (f g : R -> R) (x0 : R)
+Lemma continuity_pt_mult `{lem : ExcludedMiddle} `{ua : Univalence} (f g : R -> R) (x0 : R)
   : continuity_pt f x0 -> continuity_pt g x0 -> continuity_pt (fun x => f x * g x) x0.
 Proof. exact (limit_mult f g x0 (f x0) (g x0)). Qed.
 
 (** Clamping does not increase distances ([clamp_dist]), so it is continuous. *)
-Lemma continuity_pt_clamp (lo hi x0 : R) : continuity_pt (clamp lo hi) x0.
+Lemma continuity_pt_clamp `{lem : ExcludedMiddle} `{ua : Univalence}
+  (lo hi x0 : R) : continuity_pt (clamp lo hi) x0.
 Proof.
   apply continuity_pt_of_full. intros eps peps.
   exact (tr (eps; (peps, fun x hx => Rle_lt_trans _ _ _ (clamp_dist lo hi x x0) hx))).
 Qed.
 
-Lemma continuity_pt_sum_range (f : nat -> R -> R) (n : nat) (x : R)
+Lemma continuity_pt_sum_range `{lem : ExcludedMiddle} `{ua : Univalence}
+  (f : nat -> R -> R) (n : nat) (x : R)
   (h : forall k, continuity_pt (f k) x)
   : continuity_pt (fun y => sum_range (fun k => f k y) n) x.
 Proof.
@@ -111,7 +112,7 @@ Qed.
 
 (** * 3. Composition and sequences *)
 
-Lemma continuity_pt_comp (f g : R -> R) (x0 : R)
+Lemma continuity_pt_comp `{lem : ExcludedMiddle} `{ua : Univalence} (f g : R -> R) (x0 : R)
   : continuity_pt f x0 -> continuity_pt g (f x0) -> continuity_pt (fun x => g (f x)) x0.
 Proof.
   intros Hf Hg eps Heps.
@@ -119,7 +120,7 @@ Proof.
   exact (near_mono _ _ _ (fun x Hx => H (f x) Hx) (Hf d Hd)).
 Qed.
 
-Lemma continuity_seq (f : R -> R) (u : nat -> R) (x0 : R)
+Lemma continuity_seq `{lem : ExcludedMiddle} `{ua : Univalence} (f : R -> R) (u : nat -> R) (x0 : R)
   : continuity_pt f x0 -> Un_cv u x0 -> Un_cv (fun n => f (u n)) (f x0).
 Proof.
   intros Hf Hu eps Heps.
@@ -132,7 +133,8 @@ Qed.
 
 (** A bound [|F x - F x0| ≤ K |x - x0|] for [|x - x0| ≤ 1] gives
     continuity at [x0], with [δ = min 1 (ε / (K + 1))]. *)
-Lemma continuity_pt_of_near_lipschitz (F : R -> R) (x0 K : R) (hK : 0 ≤ K)
+Lemma continuity_pt_of_near_lipschitz `{lem : ExcludedMiddle} `{ua : Univalence}
+  (F : R -> R) (x0 K : R) (hK : 0 ≤ K)
   (h : forall x, Rabs (x - x0) ≤ 1 -> Rabs (F x - F x0) ≤ K * Rabs (x - x0))
   : continuity_pt F x0.
 Proof.
@@ -153,7 +155,7 @@ Qed.
 
 (** A Lipschitz function is continuous: the bound holds everywhere with
     [K = |β|]. *)
-Lemma continuity_pt_of_lipschitz (f : R -> R) (beta : R)
+Lemma continuity_pt_of_lipschitz `{lem : ExcludedMiddle} `{ua : Univalence} (f : R -> R) (beta : R)
   (hlip : forall u v, Rabs (f u - f v) ≤ beta * Rabs (u - v)) (x0 : R)
   : continuity_pt f x0.
 Proof.
@@ -162,10 +164,9 @@ Proof.
   apply Rmult_le_compat_r; [exact (Rabs_pos _) | exact (Rle_abs beta)].
 Qed.
 
-Example continuity_pt_of_lipschitz_id (x0 : R) : continuity_pt (fun x => x) x0.
+Example continuity_pt_of_lipschitz_id `{lem : ExcludedMiddle} `{ua : Univalence}
+  (x0 : R) : continuity_pt (fun x => x) x0.
 Proof.
   refine (continuity_pt_of_lipschitz (fun x => x) 1 _ x0).
   intros u v. exact (Rle_rewrite_r (Rmult_1_l _)^ (Rle_refl _)).
 Qed.
-
-End Classical.

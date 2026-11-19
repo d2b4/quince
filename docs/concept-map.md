@@ -363,6 +363,14 @@ rebuilt once: of 365 declarations, 242 bind both hypotheses, 90 only
 and 32 neither; `About` before and after agrees on every one.
 `Reals/Sum` drops its `ExcludedMiddle` import. Left as simple:
 `Analysis/` 99.
+Step (30), 2026-11-19: the last simple sections, the 99 of `Analysis/`,
+dissolved likewise: of 1,100 declarations, 845 bind both hypotheses,
+111 only `Univalence` and 144 neither; `About` before and after agrees on
+every one and on the records `ExpModel` and `LnModel` (neither takes the
+hypotheses); 3 files drop the `ExcludedMiddle` import. 1,100 files still
+hold a `Section Classical`, each with an inner section; in 88 of them
+(`Analysis/` 49, `Complex/` 28, `Measure/` 7, others 4) the only `Context`
+is the hypotheses', the inner sections declaring none.
 Owner request, 2026-11-18 (docs/process/decisions.md, "split the
 reals' structure"): finish the switch first, then split `Reals/Dedekind`
 into a constructive layer (ring, strict order, apartness, Archimedean

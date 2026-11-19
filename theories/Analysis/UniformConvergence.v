@@ -27,25 +27,23 @@ From Quince.Analysis Require Import Sequences LimitAlgebra LimitOrder Series Fun
   Continuity Rolle AbsoluteSeries.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Uniform convergence *)
 
-Definition cvu (fn : nat -> R -> R) (f : R -> R) (lo hi : R) : Type
+Definition cvu `{lem : ExcludedMiddle} `{ua : Univalence}
+  (fn : nat -> R -> R) (f : R -> R) (lo hi : R) : Type
   := forall eps : R, 0 < eps
      -> merely {N : nat & forall n x, (N <= n)%nat -> lo ≤ x -> x ≤ hi
                         -> Rdist (fn n x) (f x) < eps}.
 
-Example cvu_const (f : R -> R) (lo hi : R) : cvu (fun _ => f) f lo hi.
+Example cvu_const `{lem : ExcludedMiddle} `{ua : Univalence}
+  (f : R -> R) (lo hi : R) : cvu (fun _ => f) f lo hi.
 Proof.
   intros eps he. apply tr. exists O. intros n x _ _ _.
   exact (Rlt_rewrite_l (Rdist_eq (f x))^ he).
 Qed.
 
-Lemma cvu_pointwise (fn : nat -> R -> R) (f : R -> R) (lo hi x : R) (h : cvu fn f lo hi)
+Lemma cvu_pointwise `{lem : ExcludedMiddle} `{ua : Univalence}
+  (fn : nat -> R -> R) (f : R -> R) (lo hi x : R) (h : cvu fn f lo hi)
   (h1 : lo ≤ x) (h2 : x ≤ hi) : Un_cv (fun n => fn n x) (f x).
 Proof.
   intros eps he. refine (Trunc_functor (-1) _ (h eps he)). intros [N hN].
@@ -54,10 +52,12 @@ Qed.
 
 (** * 2. Continuity of uniform limits *)
 
-Lemma Rquarter_sum (eps : R) : eps / 2 / 2 + (eps / 2 + eps / 2 / 2) = eps.
+Lemma Rquarter_sum `{lem : ExcludedMiddle} `{ua : Univalence}
+  (eps : R) : eps / 2 / 2 + (eps / 2 + eps / 2 / 2) = eps.
 Proof. cfield_paths. exact (Rlt_neq _ Rlt_0_2). Qed.
 
-Theorem cvu_continuity (fn : nat -> R -> R) (f : R -> R) (lo hi : R) (h : cvu fn f lo hi)
+Theorem cvu_continuity `{lem : ExcludedMiddle} `{ua : Univalence}
+  (fn : nat -> R -> R) (f : R -> R) (lo hi : R) (h : cvu fn f lo hi)
   (x : R) (hc : forall n, continuity_pt (fn n) x) (lx : lo < x) (xh : x < hi)
   : continuity_pt f x.
 Proof.
@@ -79,12 +79,14 @@ Qed.
 
 (** * 3. Partial sums below the limit; the M-test *)
 
-Lemma sum_le_limit (g : nat -> R) (s : R) (hg0 : forall k, 0 ≤ g k) (hg : infinite_sum g s)
+Lemma sum_le_limit `{lem : ExcludedMiddle} `{ua : Univalence}
+  (g : nat -> R) (s : R) (hg0 : forall k, 0 ≤ g k) (hg : infinite_sum g s)
   (n : nat) : sum_f_R0 g n ≤ s.
 Proof. exact (sum_range_le_lim g hg0 s hg (S n)). Qed.
 
 (** Every tail of [sum f_k x] is bounded by the tail of [sum M]. *)
-Lemma tail_bound (fk : nat -> R -> R) (M : nat -> R) (Ms x fx : R) (hM : infinite_sum M Ms)
+Lemma tail_bound `{lem : ExcludedMiddle} `{ua : Univalence}
+  (fk : nat -> R -> R) (M : nat -> R) (Ms x fx : R) (hM : infinite_sum M Ms)
   (hb : forall k, Rabs (fk k x) ≤ M k) (hf : infinite_sum (fun k => fk k x) fx) (n : nat)
   : Rdist (sum_f_R0 (fun k => fk k x) n) fx ≤ Ms - sum_f_R0 M n.
 Proof.
@@ -102,7 +104,8 @@ Proof.
   cring_paths.
 Qed.
 
-Theorem weierstrass_m (fk : nat -> R -> R) (M : nat -> R) (lo hi Ms : R)
+Theorem weierstrass_m `{lem : ExcludedMiddle} `{ua : Univalence}
+  (fk : nat -> R -> R) (M : nat -> R) (lo hi Ms : R)
   (hM : infinite_sum M Ms) (hb : forall k x, lo ≤ x -> x ≤ hi -> Rabs (fk k x) ≤ M k)
   (f : R -> R) (hf : forall x, lo ≤ x -> x ≤ hi -> infinite_sum (fun k => fk k x) (f x))
   : cvu (fun n x => sum_f_R0 (fun k => fk k x) n) f lo hi.
@@ -113,5 +116,3 @@ Proof.
                                 (hf x h1 h2) n) _).
   exact (Rle_lt_trans _ _ _ (Rle_abs _) (Rlt_rewrite_l (Rdist_sym _ _) (hN n hn))).
 Qed.
-
-End Classical.

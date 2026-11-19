@@ -28,14 +28,9 @@ From Quince.Analysis Require Import Sequences DarbouxSums DarbouxAlgebra Integra
 From Quince.Numbers Require Import Linarith.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Integrability on adjacent intervals *)
 
-Lemma squeezed_concat (f : R -> R) (a c b I J : R)
+Lemma squeezed_concat `{lem : ExcludedMiddle} `{ua : Univalence} (f : R -> R) (a c b I J : R)
   : squeezed f a c I -> squeezed f c b J -> squeezed f a b (I + J).
 Proof.
   intros h1 h2 eps he.
@@ -48,7 +43,7 @@ Proof.
   exact (Rlt_rewrite_r (Rhalf_sum eps) (Rplus_lt_compat _ _ _ _ d1 d2)).
 Qed.
 
-Lemma Riemann_integrable_concat (f : R -> R) (a c b : R)
+Lemma Riemann_integrable_concat `{lem : ExcludedMiddle} `{ua : Univalence} (f : R -> R) (a c b : R)
   : Riemann_integrable f a c -> Riemann_integrable f c b -> Riemann_integrable f a b.
 Proof.
   intros p1 p2.
@@ -60,7 +55,8 @@ Qed.
 
 (** Lower and upper sums on [a, b] split at [c] into two pairs whose
     gaps add to the gap on [a, b]. *)
-Lemma split_pair (f : R -> R) (a b c s S : R) (ac : a ≤ c) (cb : c ≤ b)
+Lemma split_pair `{lem : ExcludedMiddle} `{ua : Univalence}
+  (f : R -> R) (a b c s S : R) (ac : a ≤ c) (cb : c ≤ b)
   (hs : lower_sum f a b s) (hS : upper_sum f a b S)
   : {s1 : R & {S1 : R & {s2 : R & {S2 : R &
       prod (prod (prod (lower_sum f a c s1) (upper_sum f a c S1))
@@ -73,10 +69,12 @@ Proof.
   rewrite p, q. cring_paths.
 Qed.
 
-Lemma gap_part_l (x y z eps : R) : 0 ≤ y -> z = x + y -> z < eps -> x < eps.
+Lemma gap_part_l `{lem : ExcludedMiddle} `{ua : Univalence}
+  (x y z eps : R) : 0 ≤ y -> z = x + y -> z < eps -> x < eps.
 Proof. intros hy p hz. rewrite p in hz. linarith. Qed.
 
-Lemma Riemann_integrable_sub_l (f : R -> R) (a b c : R) (ac : a ≤ c) (cb : c ≤ b)
+Lemma Riemann_integrable_sub_l `{lem : ExcludedMiddle} `{ua : Univalence}
+  (f : R -> R) (a b c : R) (ac : a ≤ c) (cb : c ≤ b)
   : Riemann_integrable f a b -> Riemann_integrable f a c.
 Proof.
   intros pr eps he. refine (Trunc_functor (-1) _ (pr eps he)). intros [s [S [[hs hS] d]]].
@@ -84,7 +82,8 @@ Proof.
   exact (s1; (S1; (l1, u1, gap_part_l _ _ _ _ (approx_gap f c b s2 S2 l2 u2) p d))).
 Qed.
 
-Lemma Riemann_integrable_sub_r (f : R -> R) (a b c : R) (ac : a ≤ c) (cb : c ≤ b)
+Lemma Riemann_integrable_sub_r `{lem : ExcludedMiddle} `{ua : Univalence}
+  (f : R -> R) (a b c : R) (ac : a ≤ c) (cb : c ≤ b)
   : Riemann_integrable f a b -> Riemann_integrable f c b.
 Proof.
   intros pr eps he. refine (Trunc_functor (-1) _ (pr eps he)). intros [s [S [[hs hS] d]]].
@@ -95,7 +94,8 @@ Qed.
 
 (** * 3. Chasles' relation *)
 
-Theorem RiemannInt_Chasles (f : R -> R) (a c b : R) (p1 : Riemann_integrable f a c)
+Theorem RiemannInt_Chasles `{lem : ExcludedMiddle} `{ua : Univalence}
+  (f : R -> R) (a c b : R) (p1 : Riemann_integrable f a c)
   (p2 : Riemann_integrable f c b) (pr : Riemann_integrable f a b)
   : RiemannInt f a c p1 + RiemannInt f c b p2 = RiemannInt f a b pr.
 Proof.
@@ -103,7 +103,8 @@ Proof.
                                           (integrable_squeezed f c b p2)))^.
 Qed.
 
-Example RiemannInt_Chasles_const (k : R) (p1 : Riemann_integrable (fun _ => k) 0 1)
+Example RiemannInt_Chasles_const `{lem : ExcludedMiddle} `{ua : Univalence}
+  (k : R) (p1 : Riemann_integrable (fun _ => k) 0 1)
   (p2 : Riemann_integrable (fun _ => k) 1 2) (pr : Riemann_integrable (fun _ => k) 0 2)
   : RiemannInt _ 0 2 pr = k * (1 - 0) + k * (2 - 1).
 Proof.
@@ -111,5 +112,3 @@ Proof.
     (RiemannInt_const k 1 2 p2).
   reflexivity.
 Qed.
-
-End Classical.

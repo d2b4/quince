@@ -18,12 +18,7 @@ From Quince.Analysis Require Import Sequences LimitAlgebra LimitOrder Series Abs
 From Quince.Numbers Require Import Linarith.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
-Lemma telescope_sum (n : nat)
+Lemma telescope_sum `{lem : ExcludedMiddle} `{ua : Univalence} (n : nat)
   : sum_f_R0 (fun k => / INR (S k) - / INR (S (S k))) n = 1 - / INR (S (S n)).
 Proof.
   induction n as [| n IH].
@@ -35,7 +30,7 @@ Proof.
     rewrite IH. cring_paths.
 Qed.
 
-Lemma inverse_square_le (k : nat)
+Lemma inverse_square_le `{lem : ExcludedMiddle} `{ua : Univalence} (k : nat)
   : / (INR (S k) * INR (S k)) ≤ 2 * (/ INR (S k) - / INR (S (S k))).
 Proof.
   change (INR k.+2) with (1 + INR k.+1).
@@ -51,7 +46,7 @@ Proof.
   intros u v w _ q. linarith.
 Qed.
 
-Lemma telescope_infinite_sum
+Lemma telescope_infinite_sum `{lem : ExcludedMiddle} `{ua : Univalence}
   : infinite_sum (fun k => / INR (S k) - / INR (S (S k))) 1.
 Proof.
   unfold infinite_sum.
@@ -61,7 +56,7 @@ Proof.
   cring_paths.
 Qed.
 
-Theorem inverse_squares_summable
+Theorem inverse_squares_summable `{lem : ExcludedMiddle} `{ua : Univalence}
   : {s : R & infinite_sum (fun k => / (INR (S k) * INR (S k))) s}.
 Proof.
   refine (sum_cv_compare _ (fun k => 2 * (/ INR (S k) - / INR (S (S k)))) _ (2 * 1)
@@ -70,5 +65,3 @@ Proof.
   - exact (inverse_square_le k).
   - exact (Rlt_le_incl _ _ (Rinv_pos _ (Rmult_lt_0_compat _ _ (INR_S_pos k) (INR_S_pos k)))).
 Qed.
-
-End Classical.

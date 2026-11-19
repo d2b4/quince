@@ -29,14 +29,10 @@ From Quince.Numbers Require Import Linarith.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Agreement on an interval *)
 
-Lemma RiemannInt_ext_on (f g : R -> R) (a b : R) (pf : Riemann_integrable f a b)
+Lemma RiemannInt_ext_on `{lem : ExcludedMiddle} `{ua : Univalence}
+  (f g : R -> R) (a b : R) (pf : Riemann_integrable f a b)
   (pg : Riemann_integrable g a b) (e : forall y, a ≤ y -> y ≤ b -> f y = g y)
   : RiemannInt f a b pf = RiemannInt g a b pg.
 Proof.
@@ -45,11 +41,12 @@ Proof.
   - exact (RiemannInt_le g f a b pg pf (fun y h1 h2 => Rle_rewrite_r (e y h1 h2)^ (Rle_refl _))).
 Qed.
 
-Example RiemannInt_ext_on_const (c a b : R) (p q : Riemann_integrable (fun _ => c) a b)
+Example RiemannInt_ext_on_const `{lem : ExcludedMiddle} `{ua : Univalence}
+  (c a b : R) (p q : Riemann_integrable (fun _ => c) a b)
   : RiemannInt (fun _ => c) a b p = RiemannInt (fun _ => c) a b q
   := RiemannInt_ext_on _ _ a b p q (fun _ _ _ => idpath).
 
-Lemma improper_from_ext_on (f g : R -> R) (a l : R)
+Lemma improper_from_ext_on `{lem : ExcludedMiddle} `{ua : Univalence} (f g : R -> R) (a l : R)
   (pg : forall b, a ≤ b -> Riemann_integrable g a b) (e : forall y, a ≤ y -> f y = g y)
   (h : is_improper_from f a l)
   : is_improper_from g a l.
@@ -60,7 +57,7 @@ Proof.
   exact (hB b _ hb).
 Qed.
 
-Lemma improper_left_ext_on (f g : R -> R) (a b l : R)
+Lemma improper_left_ext_on `{lem : ExcludedMiddle} `{ua : Univalence} (f g : R -> R) (a b l : R)
   (pg : forall c, a < c -> c ≤ b -> Riemann_integrable g c b)
   (e : forall y, a < y -> y ≤ b -> f y = g y) (h : is_improper_left f a b l)
   : is_improper_left g a b l.
@@ -74,7 +71,8 @@ Qed.
 
 (** * 2. Moving the lower end *)
 
-Lemma improper_from_shift (f : R -> R) (a a' l : R) (aa : a ≤ a')
+Lemma improper_from_shift `{lem : ExcludedMiddle} `{ua : Univalence}
+  (f : R -> R) (a a' l : R) (aa : a ≤ a')
   (pa : Riemann_integrable f a a') (h : is_improper_from f a l)
   : is_improper_from f a' (l - RiemannInt f a a' pa).
 Proof.
@@ -90,7 +88,8 @@ Qed.
 
 (** * 3. Proper integrals as improper ones *)
 
-Lemma improper_left_of_integrable (f : R -> R) (a b M : R) (pr : Riemann_integrable f a b)
+Lemma improper_left_of_integrable `{lem : ExcludedMiddle} `{ua : Univalence}
+  (f : R -> R) (a b M : R) (pr : Riemann_integrable f a b)
   (hM0 : 0 ≤ M) (hM : forall y, a ≤ y -> y ≤ b -> prod (- M ≤ f y) (f y ≤ M))
   : is_improper_left f a b (RiemannInt f a b pr).
 Proof.
@@ -112,5 +111,3 @@ Proof.
   rewrite e in lo. clear e. generalize dependent (M * (c - a)). intros y lo hi k.
   apply Rdist_lt_of_bounds; linarith.
 Qed.
-
-End Classical.

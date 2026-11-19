@@ -33,11 +33,6 @@ From Quince.Analysis Require Import Exp ExpPolyDecay Derivatives.
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Evaluation, sums and scalar multiples *)
 
 Fixpoint rpoly_eval (p : list R) (u : R) : R
@@ -68,7 +63,7 @@ Example rpoly_add_at (a b c : R) : rpoly_add (a :: b :: nil) (c :: nil) = (a + c
 Example rpoly_scale_at (c a : R) : rpoly_scale c (a :: nil) = (c * a) :: nil
   := idpath.
 
-Lemma rpoly_eval_add (p q : list R) (u : R)
+Lemma rpoly_eval_add `{ua : Univalence} (p q : list R) (u : R)
   : rpoly_eval (rpoly_add p q) u = rpoly_eval p u + rpoly_eval q u.
 Proof.
   revert q. induction p as [| a p ih]; intro q; [cbn; cring_paths|].
@@ -76,7 +71,7 @@ Proof.
   rewrite ih. cring_paths.
 Qed.
 
-Lemma rpoly_eval_scale (c : R) (p : list R) (u : R)
+Lemma rpoly_eval_scale `{ua : Univalence} (c : R) (p : list R) (u : R)
   : rpoly_eval (rpoly_scale c p) u = c * rpoly_eval p u.
 Proof.
   induction p as [| a p ih]; cbn; [cring_paths|].
@@ -96,7 +91,7 @@ Example rpoly_deriv_at (a b c : R)
   : rpoly_deriv (a :: b :: c :: nil) = (b + 0) :: (c + (c + 0)) :: 0 :: nil
   := idpath.
 
-Lemma rpoly_eval_derivable (p : list R) (u : R)
+Lemma rpoly_eval_derivable `{lem : ExcludedMiddle} `{ua : Univalence} (p : list R) (u : R)
   : derivable_pt_lim (rpoly_eval p) u (rpoly_eval (rpoly_deriv p) u).
 Proof.
   induction p as [| a p ih]; [exact (derivable_pt_lim_const 0 u)|].
@@ -113,7 +108,8 @@ Qed.
 (** [uᵏ q(u) e^{-u}] is eventually below any [ε > 0]: induction on [q],
     the constant term by [poly_exp_decay] and the rest by the case
     [k + 1]. *)
-Theorem rpoly_exp_decay (q : list R) (k : nat) (eps : R) (he : 0 < eps)
+Theorem rpoly_exp_decay `{lem : ExcludedMiddle} `{ua : Univalence}
+  (q : list R) (k : nat) (eps : R) (he : 0 < eps)
   : {B : R & prod (0 < B)
        (forall u, B ≤ u -> Rabs (pow u k * rpoly_eval q u * exp (- u)) < eps)}.
 Proof.
@@ -153,5 +149,3 @@ Proof.
     assert (x5 : eps / 2 + eps / 2 = eps) by (cfield_paths; exact (Rlt_neq _ Rlt_0_2)).
     linarith.
 Qed.
-
-End Classical.

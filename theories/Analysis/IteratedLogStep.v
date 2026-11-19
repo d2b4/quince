@@ -38,15 +38,11 @@ From Quince.Analysis Require Import Ln IteratedLog.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Products of the levels *)
 
 (** While the levels at [x] are at least [1], so are those at [x + 1]. *)
-Local Lemma levels_succ (M : nat) (x : R) (hx : forall r, (r <= M)%nat -> 1 ≤ iter_ln r x)
+Local Lemma levels_succ `{lem : ExcludedMiddle} `{ua : Univalence}
+  (M : nat) (x : R) (hx : forall r, (r <= M)%nat -> 1 ≤ iter_ln r x)
   (r : nat) (hr : (r <= M)%nat)
   : 1 ≤ iter_ln r (x + 1).
 Proof.
@@ -54,7 +50,8 @@ Proof.
 Qed.
 
 (** [x ≤ ∏_{r≤k} ln∘ʳ x] when the levels [r ≤ k] are at least [1]. *)
-Lemma iter_ln_prod_ge_x (k : nat) (x : R) (hx : forall r, (r <= k)%nat -> 1 ≤ iter_ln r x)
+Lemma iter_ln_prod_ge_x `{lem : ExcludedMiddle} `{ua : Univalence}
+  (k : nat) (x : R) (hx : forall r, (r <= k)%nat -> 1 ≤ iter_ln r x)
   : x ≤ iter_ln_prod (S k) x.
 Proof.
   induction k as [|k IH].
@@ -70,7 +67,8 @@ Qed.
 
 (** [∏_{r<k} ln∘ʳ x ≤ ∏_{r<k+i} ln∘ʳ x] when the levels below [k + i]
     are at least [1]. *)
-Lemma iter_ln_prod_le (k i : nat) (x : R) (hx : forall r, (r < k + i)%nat -> 1 ≤ iter_ln r x)
+Lemma iter_ln_prod_le `{lem : ExcludedMiddle} `{ua : Univalence}
+  (k i : nat) (x : R) (hx : forall r, (r < k + i)%nat -> 1 ≤ iter_ln r x)
   : iter_ln_prod k x ≤ iter_ln_prod (k + i) x.
 Proof.
   induction i as [|i IH].
@@ -88,7 +86,8 @@ Qed.
 (** * 2. The increment from above *)
 
 (** [ln b - ln a ≤ (b - a)/a] for [0 < a] and [0 < b]. *)
-Lemma ln_sub_upper (a b : R) (ha : 0 < a) (hb : 0 < b) : ln b - ln a ≤ (b - a) / a.
+Lemma ln_sub_upper `{lem : ExcludedMiddle} `{ua : Univalence}
+  (a b : R) (ha : 0 < a) (hb : 0 < b) : ln b - ln a ≤ (b - a) / a.
 Proof.
   assert (q : 0 < b / a) by (apply Rmult_lt_0_compat; [exact hb | exact (Rinv_pos _ ha)]).
   pose proof (ln_le_sub1 _ q) as k.
@@ -99,7 +98,8 @@ Qed.
 
 (** [ln∘ᵏ(x+1) - ln∘ᵏ(x) ≤ 1/∏_{r<k} ln∘ʳ x] for [k ≤ M + 1], when
     the levels [r ≤ M] at [x] are at least [1]. *)
-Lemma iter_ln_step_upper (M : nat) (x : R) (hx : forall r, (r <= M)%nat -> 1 ≤ iter_ln r x)
+Lemma iter_ln_step_upper `{lem : ExcludedMiddle} `{ua : Univalence}
+  (M : nat) (x : R) (hx : forall r, (r <= M)%nat -> 1 ≤ iter_ln r x)
   (k : nat) (hk : (k <= S M)%nat)
   : iter_ln k (x + 1) - iter_ln k x ≤ / iter_ln_prod k x.
 Proof.
@@ -126,7 +126,8 @@ Proof.
 Qed.
 
 (** For [2 ≤ k ≤ M + 1], the increment is at most [1/(x ln x)]. *)
-Lemma iter_ln_step_le_ln (M : nat) (x : R) (hx : forall r, (r <= M)%nat -> 1 ≤ iter_ln r x)
+Lemma iter_ln_step_le_ln `{lem : ExcludedMiddle} `{ua : Univalence}
+  (M : nat) (x : R) (hx : forall r, (r <= M)%nat -> 1 ≤ iter_ln r x)
   (i : nat) (hi : (2 + i <= S M)%nat)
   : iter_ln (2 + i) (x + 1) - iter_ln (2 + i) x ≤ / (x * ln x).
 Proof.
@@ -154,7 +155,7 @@ Fixpoint step_const (k : nat) : R :=
 
 Example step_const_two : step_const 2 = 2 * (2 * 0 + 1) + 1 := idpath.
 
-Lemma step_const_nonneg (k : nat) : 0 ≤ step_const k.
+Lemma step_const_nonneg `{lem : ExcludedMiddle} `{ua : Univalence} (k : nat) : 0 ≤ step_const k.
 Proof.
   induction k as [|k IH].
   - exact (Rle_refl _).
@@ -164,7 +165,8 @@ Qed.
 (** [∏_{r<k} ln∘ʳ(x+1) - ∏_{r<k} ln∘ʳ x ≤ cₖ ∏_{r<k} ln∘ʳ x / x] for
     [k ≤ M + 1]: each level grows by at most [1/∏_{r<k} ln∘ʳ x], which
     is at most the level itself and at most [ln∘ᵏ x ∏_{r<k} ln∘ʳ x / x]. *)
-Lemma iter_ln_prod_step (M : nat) (x : R) (hx : forall r, (r <= M)%nat -> 1 ≤ iter_ln r x)
+Lemma iter_ln_prod_step `{lem : ExcludedMiddle} `{ua : Univalence}
+  (M : nat) (x : R) (hx : forall r, (r <= M)%nat -> 1 ≤ iter_ln r x)
   (k : nat) (hk : (k <= S M)%nat)
   : iter_ln_prod k (x + 1) - iter_ln_prod k x ≤ step_const k * iter_ln_prod k x / x.
 Proof.
@@ -205,5 +207,3 @@ Proof.
       by cring_paths.
     rewrite e1, e2. linarith.
 Qed.
-
-End Classical.

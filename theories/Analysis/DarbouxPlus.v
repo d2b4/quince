@@ -22,14 +22,9 @@ From Quince.Reals Require Import Axioms Derived Order Inequalities.
 From Quince.Analysis Require Import DarbouxSums DarbouxAlgebra.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Adding a constant bound on one piece *)
 
-Lemma lower_sum_shift (f g : R -> R) (a c t m : R) : lower_sum g a c t
+Lemma lower_sum_shift `{ua : Univalence} (f g : R -> R) (a c t m : R) : lower_sum g a c t
   -> (forall y, a ≤ y -> y ≤ c -> m ≤ f y)
   -> lower_sum (fun y => f y + g y) a c (m * (c - a) + t).
 Proof.
@@ -44,7 +39,7 @@ Qed.
 
 (** * 2. Sums of lower and of upper sums *)
 
-Lemma lower_sum_plus (f g : R -> R) (a b s t : R)
+Lemma lower_sum_plus `{lem : ExcludedMiddle} `{ua : Univalence} (f g : R -> R) (a b s t : R)
   : lower_sum f a b s -> lower_sum g a b t -> lower_sum (fun y => f y + g y) a b (s + t).
 Proof.
   intro h. revert t. induction h as [a | a c b m s ac hm h IH]; intros t ht.
@@ -57,7 +52,7 @@ Proof.
     rewrite p. cring_paths.
 Qed.
 
-Lemma upper_sum_plus (f g : R -> R) (a b S T : R)
+Lemma upper_sum_plus `{lem : ExcludedMiddle} `{ua : Univalence} (f g : R -> R) (a b S T : R)
   : upper_sum f a b S -> upper_sum g a b T -> upper_sum (fun y => f y + g y) a b (S + T).
 Proof.
   intros hS hT.
@@ -66,9 +61,7 @@ Proof.
   refine (upper_sum_eq _ _ _ _ _ _ (upper_sum_ext _ _ a b _ (fun y => _) h)); cring_paths.
 Qed.
 
-Example lower_sum_plus_const (c d : R)
+Example lower_sum_plus_const `{lem : ExcludedMiddle} `{ua : Univalence} (c d : R)
   : lower_sum (fun y => (fun _ => c) y + (fun _ => d) y) 0 1 (c * (1 - 0) + d * (1 - 0))
   := lower_sum_plus _ _ 0 1 _ _ (lower_sum_const c 0 1 (Rlt_le_incl _ _ Rlt_0_1))
        (lower_sum_const d 0 1 (Rlt_le_incl _ _ Rlt_0_1)).
-
-End Classical.

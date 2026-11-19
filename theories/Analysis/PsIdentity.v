@@ -39,16 +39,11 @@ From Quince.Analysis Require Import Sequences Series AbsoluteSeries GeometricSer
   PowerSeriesTerms PowLimit LimitAlgebra.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. A series divided by its variable *)
 
 (** If [Σ_k c_k t^k = l] and [t <> 0], then
     [Σ_k c_(k+1) t^k = (l - c_0) / t]. *)
-Lemma ps_shift_sum (c : nat -> R) (t l : R) (ht : t <> 0)
+Lemma ps_shift_sum `{lem : ExcludedMiddle} `{ua : Univalence} (c : nat -> R) (t l : R) (ht : t <> 0)
   (h : infinite_sum (fun k => c k * pow t k) l)
   : infinite_sum (fun k => c (S k) * pow t k) (/ t * (l - c 0%nat)).
 Proof.
@@ -59,7 +54,8 @@ Proof.
 Qed.
 
 (** Dropping the first coefficient keeps a bound at the same radius. *)
-Lemma ps_shift_bounded (c : nat -> R) (rho : R) (hrho : 0 < rho)
+Lemma ps_shift_bounded `{lem : ExcludedMiddle} `{ua : Univalence}
+  (c : nat -> R) (rho : R) (hrho : 0 < rho)
   (hb : ps_bounded c rho)
   : ps_bounded (fun k => c (S k)) rho.
 Proof.
@@ -75,7 +71,8 @@ Qed.
 
 (** * 2. The first coefficient *)
 
-Lemma ps_first_coef_bound (c : nat -> R) (rho M : R) (hrho : 0 < rho)
+Lemma ps_first_coef_bound `{lem : ExcludedMiddle} `{ua : Univalence}
+  (c : nat -> R) (rho M : R) (hrho : 0 < rho)
   (hM : forall k, Rabs (c (S k)) * pow rho k ≤ M) (t : R) (ht : t <> 0)
   (ht2 : Rabs t ≤ rho / 2) (hz : infinite_sum (fun k => c k * pow t k) 0)
   : Rabs (c 0%nat) ≤ 2 * M * Rabs t.
@@ -108,7 +105,8 @@ Proof.
   rewrite e3 in Q. exact Q.
 Qed.
 
-Lemma ps_first_coef (c : nat -> R) (rho : R) (hrho : 0 < rho) (hb : ps_bounded c rho)
+Lemma ps_first_coef `{lem : ExcludedMiddle} `{ua : Univalence}
+  (c : nat -> R) (rho : R) (hrho : 0 < rho) (hb : ps_bounded c rho)
   (u : nat -> R) (hu : Un_cv u 0) (hne : forall m, u m <> 0)
   (hz : forall m, infinite_sum (fun k => c k * pow (u m) k) 0)
   : c 0%nat = 0.
@@ -143,7 +141,8 @@ Qed.
 
 (** * 3. Every coefficient *)
 
-Lemma ps_all_coef (rho : R) (hrho : 0 < rho) (u : nat -> R) (hu : Un_cv u 0)
+Lemma ps_all_coef `{lem : ExcludedMiddle} `{ua : Univalence}
+  (rho : R) (hrho : 0 < rho) (u : nat -> R) (hu : Un_cv u 0)
   (hne : forall m, u m <> 0) (k : nat)
   : forall c : nat -> R, ps_bounded c rho
     -> (forall m, infinite_sum (fun k => c k * pow (u m) k) 0) -> c k = 0.
@@ -161,7 +160,8 @@ Qed.
 (** The identity theorem: a power series whose sum [F] vanishes at
     points [u m <> 0] of its interval of convergence tending to [0] has
     every coefficient zero. *)
-Theorem ps_identity_seq (c : nat -> R) (s : R) (F : R -> R)
+Theorem ps_identity_seq `{lem : ExcludedMiddle} `{ua : Univalence}
+  (c : nat -> R) (s : R) (F : R -> R)
   (hF : forall t, Rabs t < s -> infinite_sum (fun k => c k * pow t k) (F t))
   (u : nat -> R) (hu : Un_cv u 0) (hne : forall m, u m <> 0)
   (hin : forall m, Rabs (u m) < s) (hz : forall m, F (u m) = 0) (k : nat)
@@ -173,7 +173,7 @@ Proof.
 Qed.
 
 (** The points [s / 2 · (1/2)^m]: nonzero, inside [(-s, s)], tending to [0]. *)
-Lemma halving_seq (s : R) (hs : 0 < s)
+Lemma halving_seq `{lem : ExcludedMiddle} `{ua : Univalence} (s : R) (hs : 0 < s)
   : prod (prod (Un_cv (fun m => s / 2 * pow (/ 2) m) 0)
               (forall m, s / 2 * pow (/ 2) m <> 0))
          (forall m, Rabs (s / 2 * pow (/ 2) m) < s).
@@ -198,7 +198,7 @@ Qed.
 
 (** A power series whose sum vanishes on [(-s, s)] has every coefficient
     zero. *)
-Corollary ps_identity (c : nat -> R) (s : R) (hs : 0 < s)
+Corollary ps_identity `{lem : ExcludedMiddle} `{ua : Univalence} (c : nat -> R) (s : R) (hs : 0 < s)
   (hz : forall t, Rabs t < s -> infinite_sum (fun k => c k * pow t k) 0) (k : nat)
   : c k = 0.
 Proof.
@@ -208,7 +208,8 @@ Qed.
 
 (** * 4. Uniqueness of the coefficients *)
 
-Corollary ps_unique (a b : nat -> R) (s : R) (hs : 0 < s) (F : R -> R)
+Corollary ps_unique `{lem : ExcludedMiddle} `{ua : Univalence}
+  (a b : nat -> R) (s : R) (hs : 0 < s) (F : R -> R)
   (ha : forall t, Rabs t < s -> infinite_sum (fun k => a k * pow t k) (F t))
   (hb : forall t, Rabs t < s -> infinite_sum (fun k => b k * pow t k) (F t)) (k : nat)
   : a k = b k.
@@ -222,5 +223,3 @@ Proof.
   assert (e : a k = (a k - b k) + b k) by cring_paths.
   rewrite e, h. cring_paths.
 Qed.
-
-End Classical.

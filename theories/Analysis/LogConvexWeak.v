@@ -41,25 +41,22 @@ From Quince.Numbers Require Import Linarith.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Midpoint convexity *)
 
 (** Artin's weak convexity, his inequality (1.7). *)
-Definition IsMidpointConvexOn (C : R -> HProp) (f : R -> R) : Type
+Definition IsMidpointConvexOn `{lem : ExcludedMiddle} `{ua : Univalence}
+  (C : R -> HProp) (f : R -> R) : Type
   := forall x y, C x -> C y -> f ((x + y) / 2) ≤ (f x + f y) / 2.
 
 (** The identity is midpoint convex, with equality. *)
-Example midpoint_convex_id : IsMidpointConvexOn ⊤ (fun x => x).
+Example midpoint_convex_id `{lem : ExcludedMiddle} `{ua : Univalence}
+  : IsMidpointConvexOn ⊤ (fun x => x).
 Proof. intros x y _ _. exact (Rle_refl _). Qed.
 
-Lemma inv_two_nonneg : 0 ≤ / (2 : R).
+Lemma inv_two_nonneg `{lem : ExcludedMiddle} `{ua : Univalence} : 0 ≤ / (2 : R).
 Proof. exact (Rlt_le_incl _ _ (Rinv_pos _ Rlt_0_2)). Qed.
 
-Lemma inv_two_le_one : / (2 : R) ≤ 1.
+Lemma inv_two_le_one `{lem : ExcludedMiddle} `{ua : Univalence} : / (2 : R) ≤ 1.
 Proof.
   pose proof (Rinv_pos _ Rlt_0_2).
   assert (e : / (2 : R) + / 2 = 1) by (cfield_paths; apply Rlt_neq; exact Rlt_0_2).
@@ -67,16 +64,19 @@ Proof.
 Qed.
 
 (** The midpoint as a convex combination with weight [1 / 2]. *)
-Lemma midpoint_half (x y : R) : (x + y) / 2 = / 2 * x + (1 - / 2) * y.
+Lemma midpoint_half `{lem : ExcludedMiddle} `{ua : Univalence}
+  (x y : R) : (x + y) / 2 = / 2 * x + (1 - / 2) * y.
 Proof. cfield_paths; apply Rlt_neq; exact Rlt_0_2. Qed.
 
 (** A convex set holds the midpoint of two of its points. *)
-Lemma convex_mid (C : R -> HProp) (hC : IsConvex R C) (x y : R) (hx : C x) (hy : C y)
+Lemma convex_mid `{lem : ExcludedMiddle} `{ua : Univalence}
+  (C : R -> HProp) (hC : IsConvex R C) (x y : R) (hx : C x) (hy : C y)
   : C ((x + y) / 2).
 Proof. rewrite midpoint_half. exact (hC x y (/ 2) hx hy inv_two_nonneg inv_two_le_one). Qed.
 
 (** A convex function is midpoint convex. *)
-Lemma midpoint_convex_of_convex (C : R -> HProp) (f : R -> R) (hf : IsConvexOn C f)
+Lemma midpoint_convex_of_convex `{lem : ExcludedMiddle} `{ua : Univalence}
+  (C : R -> HProp) (f : R -> R) (hf : IsConvexOn C f)
   : IsMidpointConvexOn C f.
 Proof.
   intros x y hx hy.
@@ -86,7 +86,8 @@ Proof.
 Qed.
 
 (** The midpoint convex functions are closed under sums. *)
-Lemma midpoint_convex_plus (C : R -> HProp) (f g : R -> R)
+Lemma midpoint_convex_plus `{lem : ExcludedMiddle} `{ua : Univalence}
+  (C : R -> HProp) (f g : R -> R)
   (hf : IsMidpointConvexOn C f) (hg : IsMidpointConvexOn C g)
   : IsMidpointConvexOn C (fun x => f x + g x).
 Proof.
@@ -97,7 +98,8 @@ Proof.
 Qed.
 
 (** And under pointwise limits on a set closed under midpoints. *)
-Lemma midpoint_convex_limit (C : R -> HProp) (gs : nat -> R -> R) (g : R -> R)
+Lemma midpoint_convex_limit `{lem : ExcludedMiddle} `{ua : Univalence}
+  (C : R -> HProp) (gs : nat -> R -> R) (g : R -> R)
   (hgs : forall n, IsMidpointConvexOn C (gs n))
   (hcv : forall x, C x -> Un_cv (fun n => gs n x) (g x))
   (hC : forall x y, C x -> C y -> C ((x + y) / 2))
@@ -114,22 +116,26 @@ Qed.
 (** * 2. Weakly log-convex functions and products *)
 
 (** Artin's weak log-convexity: positive, with [ln ∘ f] midpoint convex. *)
-Definition IsWeaklyLogConvexOn (C : R -> HProp) (f : R -> R) : Type
+Definition IsWeaklyLogConvexOn `{lem : ExcludedMiddle} `{ua : Univalence}
+  (C : R -> HProp) (f : R -> R) : Type
   := (forall x, C x -> 0 < f x) * IsMidpointConvexOn C (fun x => ln (f x)).
 
 (** [exp] is weakly log-convex on the line. *)
-Example weakly_log_convex_exp : IsWeaklyLogConvexOn ⊤ exp.
+Example weakly_log_convex_exp `{lem : ExcludedMiddle} `{ua : Univalence}
+  : IsWeaklyLogConvexOn ⊤ exp.
 Proof.
   refine (fun x _ => exp_pos x, fun x y _ _ => _).
   rewrite !ln_exp. exact (Rle_refl _).
 Qed.
 
-Lemma weakly_log_convex_of_log_convex (C : R -> HProp) (f : R -> R) (hf : IsLogConvexOn C f)
+Lemma weakly_log_convex_of_log_convex `{lem : ExcludedMiddle} `{ua : Univalence}
+  (C : R -> HProp) (f : R -> R) (hf : IsLogConvexOn C f)
   : IsWeaklyLogConvexOn C f.
 Proof. exact (fst hf, midpoint_convex_of_convex C _ (snd hf)). Qed.
 
 (** Artin's Theorem 1.6, first part, for weakly log-convex functions. *)
-Theorem weakly_log_convex_mult (C : R -> HProp) (hC : IsConvex R C) (f g : R -> R)
+Theorem weakly_log_convex_mult `{lem : ExcludedMiddle} `{ua : Univalence}
+  (C : R -> HProp) (hC : IsConvex R C) (f g : R -> R)
   (hf : IsWeaklyLogConvexOn C f) (hg : IsWeaklyLogConvexOn C g)
   : IsWeaklyLogConvexOn C (fun x => f x * g x).
 Proof.
@@ -146,7 +152,8 @@ Qed.
 (** Artin's Theorem 1.6, second part, for weakly log-convex functions:
     a pointwise limit of weakly log-convex functions, positive on [C],
     is weakly log-convex. *)
-Theorem weakly_log_convex_limit (C : R -> HProp) (hC : IsConvex R C) (fs : nat -> R -> R)
+Theorem weakly_log_convex_limit `{lem : ExcludedMiddle} `{ua : Univalence}
+  (C : R -> HProp) (hC : IsConvex R C) (fs : nat -> R -> R)
   (f : R -> R) (hfs : forall n, IsWeaklyLogConvexOn C (fs n))
   (hcv : forall x, C x -> Un_cv (fun n => fs n x) (f x)) (hpos : forall x, C x -> 0 < f x)
   : IsWeaklyLogConvexOn C f.
@@ -158,7 +165,8 @@ Qed.
 
 (** When the logarithms of positive terms converge to [l], the terms
     converge to [exp l]; so a limit of the terms is [exp l]. *)
-Lemma limit_of_ln_limit (u : nat -> R) (v l : R) (hu : forall n, 0 < u n) (hv : Un_cv u v)
+Lemma limit_of_ln_limit `{lem : ExcludedMiddle} `{ua : Univalence}
+  (u : nat -> R) (v l : R) (hu : forall n, 0 < u n) (hv : Un_cv u v)
   (hl : Un_cv (fun n => ln (u n)) l)
   : v = exp l.
 Proof.
@@ -168,7 +176,8 @@ Proof.
 Qed.
 
 (** So the limit is positive, and its logarithm the logarithms' limit. *)
-Lemma ln_of_ln_limit (C : R -> HProp) (fs : nat -> R -> R) (f : R -> R)
+Lemma ln_of_ln_limit `{lem : ExcludedMiddle} `{ua : Univalence}
+  (C : R -> HProp) (fs : nat -> R -> R) (f : R -> R)
   (hfs : forall n x, C x -> 0 < fs n x) (hcv : forall x, C x -> Un_cv (fun n => fs n x) (f x))
   (hln : forall x, C x -> {l : R & Un_cv (fun n => ln (fs n x)) l})
   (x : R) (hx : C x)
@@ -181,7 +190,8 @@ Qed.
 (** The remark after Artin's Theorem 1.6: a pointwise limit of
     log-convex functions whose logarithms converge at each point is
     log-convex, with no hypothesis that the limit is positive. *)
-Theorem log_convex_limit_ln (C : R -> HProp) (hC : IsConvex R C) (fs : nat -> R -> R) (f : R -> R)
+Theorem log_convex_limit_ln `{lem : ExcludedMiddle} `{ua : Univalence}
+  (C : R -> HProp) (hC : IsConvex R C) (fs : nat -> R -> R) (f : R -> R)
   (hfs : forall n, IsLogConvexOn C (fs n)) (hcv : forall x, C x -> Un_cv (fun n => fs n x) (f x))
   (hln : forall x, C x -> {l : R & Un_cv (fun n => ln (fs n x)) l})
   : IsLogConvexOn C f.
@@ -197,7 +207,8 @@ Proof.
 Qed.
 
 (** The same for weakly log-convex functions. *)
-Theorem weakly_log_convex_limit_ln (C : R -> HProp) (hC : IsConvex R C) (fs : nat -> R -> R)
+Theorem weakly_log_convex_limit_ln `{lem : ExcludedMiddle} `{ua : Univalence}
+  (C : R -> HProp) (hC : IsConvex R C) (fs : nat -> R -> R)
   (f : R -> R) (hfs : forall n, IsWeaklyLogConvexOn C (fs n))
   (hcv : forall x, C x -> Un_cv (fun n => fs n x) (f x))
   (hln : forall x, C x -> {l : R & Un_cv (fun n => ln (fs n x)) l})
@@ -208,5 +219,3 @@ Proof.
          midpoint_convex_limit C (fun n x => ln (fs n x)) _ (fun n => snd (hfs n))
            (fun x hx => snd (h x hx)) (convex_mid C hC)).
 Qed.
-
-End Classical.

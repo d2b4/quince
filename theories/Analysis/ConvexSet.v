@@ -29,11 +29,6 @@ From Quince.Numbers Require Import Linarith.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Convex subsets
 
     Convexity is Algebra/Convex's [IsConvex], at the reals as a module
@@ -51,7 +46,8 @@ Definition convex_real {C : R -> HProp} (hC : IsConvex R C) (x y t : R)
 
 (** A combination [t * x + (1 - t) * y] with [t] in [[0, 1]] lies
     between any common bounds of [x] and [y]. *)
-Lemma combination_le (x y t b : R) (p : 0 ≤ t) (q : t ≤ 1) (hx : x ≤ b) (hy : y ≤ b)
+Lemma combination_le `{ua : Univalence}
+  (x y t b : R) (p : 0 ≤ t) (q : t ≤ 1) (hx : x ≤ b) (hy : y ≤ b)
   : t * x + (1 - t) * y ≤ b.
 Proof.
   refine (Rle_rewrite_r _ (Rplus_le_compat _ _ _ _ (Rmult_le_compat_l _ _ _ p hx)
@@ -59,7 +55,8 @@ Proof.
   cring_paths.
 Qed.
 
-Lemma le_combination (x y t a : R) (p : 0 ≤ t) (q : t ≤ 1) (hx : a ≤ x) (hy : a ≤ y)
+Lemma le_combination `{ua : Univalence}
+  (x y t a : R) (p : 0 ≤ t) (q : t ≤ 1) (hx : a ≤ x) (hy : a ≤ y)
   : a ≤ t * x + (1 - t) * y.
 Proof.
   refine (Rle_rewrite_l _ (Rplus_le_compat _ _ _ _ (Rmult_le_compat_l _ _ _ p hx)
@@ -70,17 +67,18 @@ Qed.
 (** The closed interval [[a, b]], written out because its named form,
     Topology/CompactInterval's [closed_interval], is in a layer this
     one does not import. *)
-Definition convex_interval_closed (a b : R)
+Definition convex_interval_closed `{ua : Univalence} (a b : R)
   : IsConvex R (fun x => Build_HProp ((a ≤ x) * (x ≤ b)))
   := fun x y t cx cy p q =>
        (le_combination x y t a p q (fst cx) (fst cy), combination_le x y t b p q (snd cx) (snd cy)).
 
 (** The half-lines [[0, ∞)] and [(0, ∞)], where powers and the Gamma
     function are convex. *)
-Definition convex_nonneg : IsConvex R (fun x => Build_HProp (0 ≤ x))
+Definition convex_nonneg `{ua : Univalence} : IsConvex R (fun x => Build_HProp (0 ≤ x))
   := fun x y t cx cy p q => le_combination x y t 0 p q cx cy.
 
-Lemma convex_pos : IsConvex R (fun x => Build_HProp (0 < x)).
+Lemma convex_pos `{lem : ExcludedMiddle} `{ua : Univalence}
+  : IsConvex R (fun x => Build_HProp (0 < x)).
 Proof.
   intros x y t cx cy p q. cbn in cx, cy |- *.
   destruct (Rle_lt_dec x y) as [l | g].
@@ -94,7 +92,7 @@ Qed.
 
 (** * 2. Weights *)
 
-Lemma sum_zero_weights (w g : nat -> R) (hw : forall i, 0 ≤ w i) (n : nat)
+Lemma sum_zero_weights `{ua : Univalence} (w g : nat -> R) (hw : forall i, 0 ≤ w i) (n : nat)
   (z : sum_f_R0 w n = 0)
   : sum_f_R0 (fun i => w i * g i) n = 0.
 Proof.
@@ -104,20 +102,23 @@ Proof.
 Qed.
 
 (** Rescaling the weights by a non-zero [s]. *)
-Lemma sum_rescale (w g : nat -> R) (n : nat) (s : R) (ps : s <> 0)
+Lemma sum_rescale `{lem : ExcludedMiddle} `{ua : Univalence}
+  (w g : nat -> R) (n : nat) (s : R) (ps : s <> 0)
   : sum_f_R0 (fun i => w i * g i) n = s * sum_f_R0 (fun i => (/ s * w i) * g i) n.
 Proof.
   refine (_ @ sum_f_R0_scal _ n s). apply sum_eq. intros i _.
   refine (_ @ (ap (fun u => u * (w i * g i)) (Rinv_l s ps))^ @ _); cring_paths.
 Qed.
 
-Lemma sum_rescale_one (w : nat -> R) (n : nat) (ps : 0 < sum_f_R0 w n)
+Lemma sum_rescale_one `{lem : ExcludedMiddle} `{ua : Univalence}
+  (w : nat -> R) (n : nat) (ps : 0 < sum_f_R0 w n)
   : sum_f_R0 (fun i => / sum_f_R0 w n * w i) n = 1.
 Proof. exact (sum_f_R0_scal w n _ @ Rinv_l_left _ (Rlt_neq _ ps)). Qed.
 
 (** * 3. Finite convex combinations *)
 
-Theorem convex_combination (C : R -> HProp) (hC : IsConvex R C) (n : nat) (w x : nat -> R)
+Theorem convex_combination `{lem : ExcludedMiddle} `{ua : Univalence}
+  (C : R -> HProp) (hC : IsConvex R C) (n : nat) (w x : nat -> R)
   (hw : forall i, 0 ≤ w i) (s1 : sum_f_R0 w n = 1) (hx : forall i, (i <= n)%nat -> C (x i))
   : C (sum_f_R0 (fun i => w i * x i) n).
 Proof.
@@ -139,5 +140,3 @@ Proof.
       assert (e1 : 1 - s = 1) by (unfold s; rewrite <- z; cring_paths). rewrite e1.
       refine (transport C _ (hx (S n) (leq_refl _))). cring_paths.
 Qed.
-
-End Classical.

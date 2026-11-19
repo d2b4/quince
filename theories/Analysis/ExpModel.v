@@ -31,14 +31,10 @@ From Quince.Analysis Require Import Sequences LimitOrder Series TaylorPoly Ratio
   CauchyProduct ExpSeries ExpBinomial.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The functional equation *)
 
-Theorem exps_plus (x y : R) : exps (x + y) = exps x * exps y.
+Theorem exps_plus `{lem : ExcludedMiddle} `{ua : Univalence}
+  (x y : R) : exps (x + y) = exps x * exps y.
 Proof.
   destruct (exps_abs x) as [A' ha].
   pose proof (cauchy_product _ _ A' _ _ ha (exps_sum x) (exps_sum y)) as h.
@@ -48,19 +44,21 @@ Qed.
 
 (** * 2. Non-negativity *)
 
-Lemma exps_square (x : R) : exps x = exps (x / 2) * exps (x / 2).
+Lemma exps_square `{lem : ExcludedMiddle} `{ua : Univalence}
+  (x : R) : exps x = exps (x / 2) * exps (x / 2).
 Proof.
   refine (ap exps _ @ exps_plus _ _). cfield_paths. exact (Rlt_neq _ Rlt_0_2).
 Qed.
 
-Lemma exps_nonneg (x : R) : 0 ≤ exps x.
+Lemma exps_nonneg `{lem : ExcludedMiddle} `{ua : Univalence} (x : R) : 0 ≤ exps x.
 Proof. rewrite exps_square. exact (Rle_0_sqr _). Qed.
 
 (** * 3. The inequality [1 + x ≤ exps x] *)
 
-Definition exp_pair (x : R) (j : nat) : R := exp_term x (j + j) + exp_term x (S (j + j)).
+Definition exp_pair `{lem : ExcludedMiddle} `{ua : Univalence}
+  (x : R) (j : nat) : R := exp_term x (j + j) + exp_term x (S (j + j)).
 
-Lemma exp_partial_pairs (x : R) (m : nat)
+Lemma exp_partial_pairs `{lem : ExcludedMiddle} `{ua : Univalence} (x : R) (m : nat)
   : sum_f_R0 (exp_term x) (S (m + m)) = sum_f_R0 (exp_pair x) m.
 Proof.
   induction m as [| m IH].
@@ -73,14 +71,15 @@ Proof.
     rewrite nat_add_succ_r, <- IH. cring_paths.
 Qed.
 
-Lemma exp_pair_0 (x : R) : exp_pair x O = 1 + x.
+Lemma exp_pair_0 `{lem : ExcludedMiddle} `{ua : Univalence} (x : R) : exp_pair x O = 1 + x.
 Proof.
   unfold exp_pair, exp_term, exp_coef. change (O + O)%nat with O.
   rewrite Rfact_S, Rfact_O, pow_S, pow_0. change (INR 1%nat) with (1 + 0 : R).
   rewrite (Rplus_0_r 1). cfield_paths.
 Qed.
 
-Lemma exp_pair_nonneg (x : R) (hx : neg 1 ≤ x) (j : nat) : 0 ≤ exp_pair x j.
+Lemma exp_pair_nonneg `{lem : ExcludedMiddle} `{ua : Univalence}
+  (x : R) (hx : neg 1 ≤ x) (j : nat) : 0 ≤ exp_pair x j.
 Proof.
   unfold exp_pair. rewrite exp_term_S.
   set (t := exp_term x (j + j)). set (N := INR (S (j + j))).
@@ -97,7 +96,7 @@ Proof.
   refine (Rle_rewrite_l (Rplus_opp_r 1) (Rplus_le_compat _ _ _ _ N1 hx)).
 Qed.
 
-Theorem exps_ineq1_le (x : R) : 1 + x ≤ exps x.
+Theorem exps_ineq1_le `{lem : ExcludedMiddle} `{ua : Univalence} (x : R) : 1 + x ≤ exps x.
 Proof.
   destruct (Rle_lt_dec (neg 1) x) as [hx | hx].
   - refine (Un_cv_ge_const _ _ _ (Un_cv_subseq _ _ (fun m => S (m + m))
@@ -116,9 +115,8 @@ Record ExpModel := Build_ExpModel {
   em_exp_plus : forall x y : R, em_exp (x + y) = em_exp x * em_exp y ;
   em_exp_ineq1_le : forall x : R, 1 + x ≤ em_exp x }.
 
-Definition exp_series_model : ExpModel
+Definition exp_series_model `{lem : ExcludedMiddle} `{ua : Univalence} : ExpModel
   := Build_ExpModel exps exps_0 exps_plus exps_ineq1_le.
 
-Example exp_series_model_exp : em_exp exp_series_model = exps := idpath.
-
-End Classical.
+Example exp_series_model_exp `{lem : ExcludedMiddle} `{ua : Univalence}
+  : em_exp exp_series_model = exps := idpath.

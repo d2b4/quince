@@ -26,14 +26,9 @@ From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriang
 From Quince.Analysis Require Import Exp Ln Continuity Derivatives ChainRule ExpDerivative.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Bounds near one *)
 
-Lemma ln_ineq_lower (y : R) : 0 < y -> 1 - / y ≤ ln y.
+Lemma ln_ineq_lower `{lem : ExcludedMiddle} `{ua : Univalence} (y : R) : 0 < y -> 1 - / y ≤ ln y.
 Proof.
   intro Hy.
   pose proof (Ropp_le_contravar _ _ (ln_le_sub1 (/ y) (Rinv_pos y Hy))) as H.
@@ -41,7 +36,8 @@ Proof.
   refine (Rle_rewrite_l _ H). cring_paths.
 Qed.
 
-Lemma ln_sub_lin_nonneg (t : R) : 0 < 1 + t -> 0 ≤ t - ln (1 + t).
+Lemma ln_sub_lin_nonneg `{lem : ExcludedMiddle} `{ua : Univalence}
+  (t : R) : 0 < 1 + t -> 0 ≤ t - ln (1 + t).
 Proof.
   intro Ht.
   refine (Rle_rewrite_l (x := ln (1 + t) + - ln (1 + t)) _ _); [cring_paths |].
@@ -49,7 +45,8 @@ Proof.
   exact (Rplus_le_compat_r _ _ _ (ln_le_sub1 (1 + t) Ht)).
 Qed.
 
-Lemma ln_ineq_quadratic (t : R) : 0 < 1 + t -> (1 + t) * (t - ln (1 + t)) ≤ t * t.
+Lemma ln_ineq_quadratic `{lem : ExcludedMiddle} `{ua : Univalence}
+  (t : R) : 0 < 1 + t -> (1 + t) * (t - ln (1 + t)) ≤ t * t.
 Proof.
   intro Ht.
   pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ Ht) (ln_ineq_lower (1 + t) Ht)) as H.
@@ -60,7 +57,8 @@ Proof.
   exact (Rplus_le_compat_l _ _ _ (Ropp_le_contravar _ _ H)).
 Qed.
 
-Lemma ln_sub_lin_bound (t : R) : Rabs t < / 2 -> 0 < 1 + t
+Lemma ln_sub_lin_bound `{lem : ExcludedMiddle} `{ua : Univalence}
+  (t : R) : Rabs t < / 2 -> 0 < 1 + t
   -> t - ln (1 + t) ≤ 2 * (t * t).
 Proof.
   intros H Ht.
@@ -71,7 +69,7 @@ Proof.
 Qed.
 
 (** Within a half of zero, [1 + t] is positive. *)
-Lemma one_plus_pos (t : R) : Rabs t < / 2 -> 0 < 1 + t.
+Lemma one_plus_pos `{lem : ExcludedMiddle} `{ua : Univalence} (t : R) : Rabs t < / 2 -> 0 < 1 + t.
 Proof.
   intro H.
   refine (Rlt_le_trans _ _ _ (Rinv_pos 2 Rlt_0_2) _).
@@ -79,7 +77,8 @@ Proof.
   exact (half_le_1_sub (- t) (Rlt_rewrite_l (Rabs_Ropp t)^ H)).
 Qed.
 
-Example ln_sub_lin_bound_0 : 0 - ln (1 + 0) ≤ 2 * (0 * 0).
+Example ln_sub_lin_bound_0 `{lem : ExcludedMiddle} `{ua : Univalence}
+  : 0 - ln (1 + 0) ≤ 2 * (0 * 0).
 Proof.
   assert (H : Rabs 0 < / 2) by exact (Rlt_rewrite_l Rabs_R0^ (Rinv_pos 2 Rlt_0_2)).
   exact (ln_sub_lin_bound 0 H (one_plus_pos 0 H)).
@@ -88,7 +87,7 @@ Qed.
 (** * 2. The derivative and continuity of [ln] *)
 
 (** At [t = k / x], the increment of [ln] from [x] is [ln (1 + t)]. *)
-Lemma ln_increment (x k : R) : 0 < x -> 0 < 1 + k / x
+Lemma ln_increment `{lem : ExcludedMiddle} `{ua : Univalence} (x k : R) : 0 < x -> 0 < 1 + k / x
   -> ln (x + k) - ln x = ln (1 + k / x).
 Proof.
   intros Hx Ht.
@@ -96,7 +95,8 @@ Proof.
   rewrite p, (ln_mult x _ Hx Ht). cring_paths.
 Qed.
 
-Lemma derivable_pt_lim_ln (x : R) : 0 < x -> derivable_pt_lim ln x (/ x).
+Lemma derivable_pt_lim_ln `{lem : ExcludedMiddle} `{ua : Univalence}
+  (x : R) : 0 < x -> derivable_pt_lim ln x (/ x).
 Proof.
   intro Hx. pose proof (Rinv_pos x Hx) as Hix. pose proof Rlt_0_2 as H2.
   refine (derivable_pt_lim_quadratic ln x (/ x) (x / 2) (2 * (/ x * / x))
@@ -113,17 +113,16 @@ Proof.
   refine (Rle_rewrite_r _ (ln_sub_lin_bound _ Ht Ht1)). cring_paths.
 Qed.
 
-Example derivable_pt_lim_ln_1 : derivable_pt_lim ln 1 1.
+Example derivable_pt_lim_ln_1 `{lem : ExcludedMiddle} `{ua : Univalence} : derivable_pt_lim ln 1 1.
 Proof.
   refine (transport (derivable_pt_lim ln 1) _ (derivable_pt_lim_ln 1 Rlt_0_1)).
   cfield_paths.
 Qed.
 
-Lemma continuity_ln (x : R) : 0 < x -> continuity_pt ln x.
+Lemma continuity_ln `{lem : ExcludedMiddle} `{ua : Univalence}
+  (x : R) : 0 < x -> continuity_pt ln x.
 Proof. intro Hx. exact (derivable_continuous_pt ln x _ (derivable_pt_lim_ln x Hx)). Qed.
 
-Lemma derivable_pt_lim_ln_comp (f : R -> R) (x l : R)
+Lemma derivable_pt_lim_ln_comp `{lem : ExcludedMiddle} `{ua : Univalence} (f : R -> R) (x l : R)
   : 0 < f x -> derivable_pt_lim f x l -> derivable_pt_lim (fun y => ln (f y)) x (/ f x * l).
 Proof. intros Hp Hf. exact (derivable_pt_lim_comp f ln x l _ Hf (derivable_pt_lim_ln (f x) Hp)). Qed.
-
-End Classical.

@@ -39,15 +39,11 @@ From Quince.Analysis Require Import Ln Rpower IteratedLog IteratedLogSeries
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The reciprocal's increment *)
 
 (** The segment product does not decrease from [x] to [x + 1]. *)
-Lemma iter_ln_seg_mono (M : nat) (x : R) (hx : forall r, (r <= M)%nat -> 1 ≤ iter_ln r x)
+Lemma iter_ln_seg_mono `{lem : ExcludedMiddle} `{ua : Univalence}
+  (M : nat) (x : R) (hx : forall r, (r <= M)%nat -> 1 ≤ iter_ln r x)
   (k n : nat) (hn : (k + n <= S M)%nat)
   : iter_ln_seg k n x ≤ iter_ln_seg k n (x + 1).
 Proof.
@@ -67,7 +63,8 @@ Proof.
 Qed.
 
 (** [0 ≤ 1/∏_{j<n} ln∘ᵏ⁺ʲ x - 1/∏_{j<n} ln∘ᵏ⁺ʲ(x+1)]. *)
-Lemma iter_ln_seg_recip_anti (M : nat) (x : R) (hx : forall r, (r <= M)%nat -> 1 ≤ iter_ln r x)
+Lemma iter_ln_seg_recip_anti `{lem : ExcludedMiddle} `{ua : Univalence}
+  (M : nat) (x : R) (hx : forall r, (r <= M)%nat -> 1 ≤ iter_ln r x)
   (k n : nat) (hn : (k + n <= S M)%nat)
   : 0 ≤ / iter_ln_seg k n x - / iter_ln_seg k n (x + 1).
 Proof.
@@ -82,7 +79,8 @@ Qed.
     [1/A - 1/B = (1 - A/B)/A ≤ (ln B - ln A)/A], and
     [A ∏_{r≤k} ln∘ʳ x = ∏_{r<k+n+1} ln∘ʳ x · ln∘ᵏ x] with
     [ln∘ᵏ x ≥ ln∘ᵏ⁺ⁿ x]. *)
-Lemma iter_ln_seg_recip_step (M : nat) (x : R) (hx : forall r, (r <= M)%nat -> 1 ≤ iter_ln r x)
+Lemma iter_ln_seg_recip_step `{lem : ExcludedMiddle} `{ua : Univalence}
+  (M : nat) (x : R) (hx : forall r, (r <= M)%nat -> 1 ≤ iter_ln r x)
   (k n : nat) (hn : (k + S n <= S M)%nat)
   : / iter_ln_seg k (S n) x - / iter_ln_seg k (S n) (x + 1)
     ≤ INR (S n) / (iter_ln_prod (k + S n) x * iter_ln (k + n) x).
@@ -128,7 +126,8 @@ Proof.
 Qed.
 
 (** The increment's absolute value: eq. 85 for the scalar part. *)
-Theorem iter_ln_seg_recip_abs (M : nat) (x : R) (hx : forall r, (r <= M)%nat -> 1 ≤ iter_ln r x)
+Theorem iter_ln_seg_recip_abs `{lem : ExcludedMiddle} `{ua : Univalence}
+  (M : nat) (x : R) (hx : forall r, (r <= M)%nat -> 1 ≤ iter_ln r x)
   (k n : nat) (hn : (k + S n <= S M)%nat)
   : Rabs (/ iter_ln_seg k (S n) (x + 1) - / iter_ln_seg k (S n) x)
     ≤ INR (S n) / (iter_ln_prod (k + S n) x * iter_ln (k + n) x).
@@ -144,7 +143,8 @@ Qed.
     [y_t = a + t + 1], when the levels [r ≤ K] at [a] are at least [1]:
     the terms are [1/∏_{r<K} ln∘ʳ y_t · (ln∘ᴷ y_t)⁻²], Analysis
     IteratedLogSeries's series at [ε = 1]. *)
-Lemma iter_ln_level_series (K : nat) (a : R) (ha : forall r, (r <= K)%nat -> 1 ≤ iter_ln r a)
+Lemma iter_ln_level_series `{lem : ExcludedMiddle} `{ua : Univalence}
+  (K : nat) (a : R) (ha : forall r, (r <= K)%nat -> 1 ≤ iter_ln r a)
   (T : nat)
   : sum_range (fun t => / (iter_ln_prod (S K) (a + INR (S t)) * iter_ln K (a + INR (S t)))) T
     ≤ / iter_ln K a.
@@ -171,7 +171,7 @@ Qed.
 (** [Σ_{t<T} (n+1)/(∏_{r<k+n+1} ln∘ʳ y_t · ln∘ᵏ⁺ⁿ y_t) ≤ (n+1)/ln∘ᵏ⁺ⁿ a]
     for [y_t = a + t + 1], when the levels [r ≤ k + n] at [a] are at
     least [1]: [iter_ln_level_series] at [K = k + n], times [n + 1]. *)
-Theorem iter_ln_seg_bound_series (k n : nat) (a : R)
+Theorem iter_ln_seg_bound_series `{lem : ExcludedMiddle} `{ua : Univalence} (k n : nat) (a : R)
   (ha : forall r, (r <= k + n)%nat -> 1 ≤ iter_ln r a) (T : nat)
   : sum_range (fun t => INR (S n) / (iter_ln_prod (k + S n) (a + INR (S t))
                                      * iter_ln (k + n) (a + INR (S t)))) T
@@ -182,5 +182,3 @@ Proof.
   rewrite sum_range_mult_l in m.
   rewrite nat_add_succ_r. exact m.
 Qed.
-
-End Classical.

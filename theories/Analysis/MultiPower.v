@@ -39,11 +39,6 @@ From Quince.Hierarchy Require Import CRingTactic.
 From Quince.Analysis Require Import MultiIndex MultiCauchyProduct.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Indices below an index *)
 
 (** [δ ≤ γ] coordinatewise. *)
@@ -67,7 +62,8 @@ Proof. intros [i | []]; [exact (h i) | exact hj]. Qed.
 
 (** [(a · b)_γ] is zero when every pair of degrees adding up to [|γ|]
     has a zero product. *)
-Lemma mconv_zero (n : nat) : forall (a b : (Fin n -> nat) -> R) (γ : Fin n -> nat),
+Lemma mconv_zero `{ua : Univalence}
+  (n : nat) : forall (a b : (Fin n -> nat) -> R) (γ : Fin n -> nat),
   (forall δ ε, (mdeg δ + mdeg ε)%nat = mdeg γ -> a δ * b ε = 0) -> mconv n a b γ = 0.
 Proof.
   induction n as [| n IH]; intros a b γ h.
@@ -84,7 +80,7 @@ Proof.
 Qed.
 
 (** Order: a product vanishes below the sum of the orders. *)
-Lemma mconv_low (n : nat) (a b : (Fin n -> nat) -> R) (p q : nat)
+Lemma mconv_low `{ua : Univalence} (n : nat) (a b : (Fin n -> nat) -> R) (p q : nat)
   (ha : forall δ, (mdeg δ < p)%nat -> a δ = 0) (hb : forall ε, (mdeg ε < q)%nat -> b ε = 0)
   (γ : Fin n -> nat) (hγ : (mdeg γ < p + q)%nat)
   : mconv n a b γ = 0.
@@ -112,7 +108,8 @@ Proof.
 Qed.
 
 (** Majorants at the indices below [γ]. *)
-Lemma mconv_le_local (n : nat) : forall (a A b B : (Fin n -> nat) -> R) (γ : Fin n -> nat),
+Lemma mconv_le_local `{ua : Univalence}
+  (n : nat) : forall (a A b B : (Fin n -> nat) -> R) (γ : Fin n -> nat),
   (forall δ, mle δ γ -> 0 ≤ a δ) -> (forall δ, mle δ γ -> a δ ≤ A δ)
   -> (forall δ, mle δ γ -> 0 ≤ b δ) -> (forall δ, mle δ γ -> b δ ≤ B δ)
   -> mconv n a b γ ≤ mconv n A B γ.
@@ -131,7 +128,8 @@ Proof.
     + exact (hb _ L2).
 Qed.
 
-Lemma mconv_abs_le_local (n : nat) (a A b B : (Fin n -> nat) -> R) (γ : Fin n -> nat)
+Lemma mconv_abs_le_local `{lem : ExcludedMiddle} `{ua : Univalence}
+  (n : nat) (a A b B : (Fin n -> nat) -> R) (γ : Fin n -> nat)
   (ha : forall δ, mle δ γ -> Rabs (a δ) ≤ A δ) (hb : forall δ, mle δ γ -> Rabs (b δ) ≤ B δ)
   : Rabs (mconv n a b γ) ≤ mconv n A B γ.
 Proof.
@@ -149,7 +147,8 @@ Example mone_zero : mone (fun _ : Fin 2 => 0%nat) = 1 := idpath.
 
 Example mone_one : mone (fun _ : Fin 2 => 1%nat) = 0 := idpath.
 
-Lemma mone_abs {n : nat} (α : Fin n -> nat) : Rabs (mone α) ≤ mone α.
+Lemma mone_abs `{lem : ExcludedMiddle} `{ua : Univalence}
+  {n : nat} (α : Fin n -> nat) : Rabs (mone α) ≤ mone α.
 Proof.
   unfold mone. destruct (dec (mdeg α = 0%nat)).
   - rewrite Rabs_R1. exact (Rle_refl _).
@@ -181,7 +180,7 @@ Example mps_mpower_one {n : nat} (g : Fin 1 -> (Fin n -> nat) -> R) (k : nat)
   := idpath.
 
 (** Order: without constant terms, [g^β] vanishes below degree [|β|]. *)
-Lemma mps_pow_low {n : nat} (a : (Fin n -> nat) -> R)
+Lemma mps_pow_low `{ua : Univalence} {n : nat} (a : (Fin n -> nat) -> R)
   (ha : forall δ, (mdeg δ < 1)%nat -> a δ = 0) (k : nat)
   : forall γ, (mdeg γ < k)%nat -> mps_pow a k γ = 0.
 Proof.
@@ -190,7 +189,7 @@ Proof.
   - exact (mconv_low n a (mps_pow a k) 1 k ha IH γ hγ).
 Qed.
 
-Lemma mps_mpower_low (N : nat) {n : nat}
+Lemma mps_mpower_low `{ua : Univalence} (N : nat) {n : nat}
   : forall (g : Fin N -> (Fin n -> nat) -> R),
     (forall i δ, (mdeg δ < 1)%nat -> g i δ = 0)
     -> forall β γ, (mdeg γ < mdeg β)%nat -> mps_mpower N g β γ = 0.
@@ -226,7 +225,8 @@ Proof.
 Qed.
 
 (** Majorants at the indices below [γ]. *)
-Lemma mps_pow_le {n : nat} (a A : (Fin n -> nat) -> R) (γ : Fin n -> nat)
+Lemma mps_pow_le `{lem : ExcludedMiddle} `{ua : Univalence}
+  {n : nat} (a A : (Fin n -> nat) -> R) (γ : Fin n -> nat)
   (h : forall δ, mle δ γ -> Rabs (a δ) ≤ A δ) (k : nat)
   : forall δ, mle δ γ -> Rabs (mps_pow a k δ) ≤ mps_pow A k δ.
 Proof.
@@ -237,7 +237,8 @@ Proof.
     + exact (IH ε (mle_trans _ _ _ hε hδ)).
 Qed.
 
-Lemma mps_mpower_le (N : nat) {n : nat} (γ : Fin n -> nat)
+Lemma mps_mpower_le `{lem : ExcludedMiddle} `{ua : Univalence}
+  (N : nat) {n : nat} (γ : Fin n -> nat)
   : forall (g G : Fin N -> (Fin n -> nat) -> R),
     (forall i δ, mle δ γ -> Rabs (g i δ) ≤ G i δ)
     -> forall β δ, mle δ γ -> Rabs (mps_mpower N g β δ) ≤ mps_mpower N G β δ.
@@ -248,5 +249,3 @@ Proof.
     + exact (IH _ _ (fun i => h (inl i)) _ ε (mle_trans _ _ _ hε hδ)).
     + exact (mps_pow_le _ _ γ (h (inr tt)) _ ε (mle_trans _ _ _ hε hδ)).
 Qed.
-
-End Classical.

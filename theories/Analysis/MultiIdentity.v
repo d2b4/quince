@@ -47,17 +47,12 @@ From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Series MultiIndex MultiPowerSeries PsIdentity.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. A degree part split at the last variable *)
 
 (** In [n + 1] variables, the part of degree [d] is
     [Σ_(k ≤ d) mhom a_k (d - k) x' · t^k], with [x = (x', t)] and
     [a_k β = a (β, k)]. *)
-Lemma mhom_snoc (n d : nat) (a : (Fin (S n) -> nat) -> R) (x : Fin (S n) -> R)
+Lemma mhom_snoc `{ua : Univalence} (n d : nat) (a : (Fin (S n) -> nat) -> R) (x : Fin (S n) -> R)
   : mhom a d x
     = sum_f_R0 (fun k => mhom (fun β => a (fin_snoc β k)) (d - k) (fun i => x (inl i))
                          * pow (x (inr tt)) k) d.
@@ -72,7 +67,8 @@ Qed.
 (** * 2. Polynomials in one variable *)
 
 (** A series with no terms after the [d]-th sums to its partial sum. *)
-Lemma infinite_sum_finite (g : nat -> R) (d : nat) (h : forall k, (d < k)%nat -> g k = 0)
+Lemma infinite_sum_finite `{lem : ExcludedMiddle} `{ua : Univalence}
+  (g : nat -> R) (d : nat) (h : forall k, (d < k)%nat -> g k = 0)
   : infinite_sum g (sum_f_R0 g d).
 Proof.
   assert (E : forall j, sum_f_R0 g (j + d)%nat = sum_f_R0 g d).
@@ -85,7 +81,7 @@ Proof.
 Qed.
 
 (** A polynomial vanishing at every point has zero coefficients. *)
-Lemma poly_coef_zero (c : nat -> R) (d : nat)
+Lemma poly_coef_zero `{lem : ExcludedMiddle} `{ua : Univalence} (c : nat -> R) (d : nat)
   (h : forall t, sum_f_R0 (fun k => c k * pow t k) d = 0) (k : nat) (hk : (k <= d)%nat)
   : c k = 0.
 Proof.
@@ -112,7 +108,7 @@ Qed.
 (** If [mhom a d x = 0] at every [x], then [a_α = 0] for every [α] of
     degree [d]. [Funext] identifies a multi-index with its split
     [fin_snoc (α ∘ inl) (α (inr tt))]. *)
-Lemma mhom_zero_coef `{Funext} (n : nat)
+Lemma mhom_zero_coef `{lem : ExcludedMiddle} `{ua : Univalence} `{Funext} (n : nat)
   : forall (a : (Fin n -> nat) -> R) (d : nat), (forall x, mhom a d x = 0)
     -> forall α, mdeg α = d -> a α = 0.
 Proof.
@@ -137,7 +133,8 @@ Qed.
 
 (** G2: a power series in several variables whose sum vanishes on a
     diamond about [0] has every coefficient zero. *)
-Theorem mps_identity `{Funext} {n : nat} (a : (Fin n -> nat) -> R) (s : R) (hs : 0 < s)
+Theorem mps_identity `{lem : ExcludedMiddle} `{ua : Univalence}
+  `{Funext} {n : nat} (a : (Fin n -> nat) -> R) (s : R) (hs : 0 < s)
   (hz : forall x, sum_fin n (fun i => Rabs (x i)) < s -> mps_sum a x 0)
   (α : Fin n -> nat)
   : a α = 0.
@@ -162,7 +159,8 @@ Qed.
 
 (** Two power series with the same sum on a diamond about [0] have the
     same coefficients. *)
-Corollary mps_unique `{Funext} {n : nat} (a b : (Fin n -> nat) -> R) (s : R) (hs : 0 < s)
+Corollary mps_unique `{lem : ExcludedMiddle} `{ua : Univalence}
+  `{Funext} {n : nat} (a b : (Fin n -> nat) -> R) (s : R) (hs : 0 < s)
   (f : (Fin n -> R) -> R)
   (ha : forall x, sum_fin n (fun i => Rabs (x i)) < s -> mps_sum a x (f x))
   (hb : forall x, sum_fin n (fun i => Rabs (x i)) < s -> mps_sum b x (f x))
@@ -177,5 +175,3 @@ Proof.
   assert (e : a α = (a α + -1 * b α) + b α) by cring_paths.
   rewrite e, K. cring_paths.
 Qed.
-
-End Classical.

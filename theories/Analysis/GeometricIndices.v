@@ -25,14 +25,10 @@ From Quince.Numbers Require Import Linarith.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Telescoping over an up-closed set *)
 
-Lemma upset_telescope (Q : nat -> Type) (dQ : forall n, Decidable (Q n))
+Lemma upset_telescope `{lem : ExcludedMiddle} `{ua : Univalence}
+  (Q : nat -> Type) (dQ : forall n, Decidable (Q n))
   (up : forall n, Q n -> Q (S n)) (c b : nat -> R)
   (c0 : forall n, ~ Q n -> c n = 0) (hc : forall n, Q n -> c n ≤ b n - b (S n))
   (hb : forall n, 0 ≤ b n) (B : R) (pB : 0 ≤ B) (hB : forall n, Q n -> b n ≤ B) (N : nat)
@@ -78,14 +74,15 @@ Proof.
 Qed.
 
 (** The ratio [β = 1 + 1/(j + 1)]. *)
-Definition ratio (j : nat) : R := 1 + / INR (S j).
+Definition ratio `{lem : ExcludedMiddle} `{ua : Univalence} (j : nat) : R := 1 + / INR (S j).
 
-Lemma index_pos (j n : nat) : 0 < INR (index j n).
+Lemma index_pos `{ua : Univalence} (j n : nat) : 0 < INR (index j n).
 Proof.
   exact (Rlt_le_trans _ _ _ (INR_S_pos n) (INR_le _ _ (index_ge j n))).
 Qed.
 
-Lemma index_lower (j n : nat) : ratio j * INR (index j n) ≤ INR (index j (S n)).
+Lemma index_lower `{lem : ExcludedMiddle} `{ua : Univalence}
+  (j n : nat) : ratio j * INR (index j n) ≤ INR (index j (S n)).
 Proof.
   rewrite index_succ. set (k := index j n).
   pose proof (nat_div_mod_spec k (S j)) as sp.
@@ -108,7 +105,8 @@ Proof.
   rewrite eqn. linarith.
 Qed.
 
-Lemma index_upper (j n : nat) : INR (index j (S n)) ≤ ratio j * INR (index j n) + 1.
+Lemma index_upper `{lem : ExcludedMiddle} `{ua : Univalence}
+  (j n : nat) : INR (index j (S n)) ≤ ratio j * INR (index j n) + 1.
 Proof.
   rewrite index_succ. set (k := index j n).
   pose proof (nat_div_mod_spec k (S j)) as sp.
@@ -147,12 +145,14 @@ Qed.
 
 (** * 3. The tail sum *)
 
-Definition tail_constant (j : nat) : R := / (1 - / (ratio j * ratio j)).
+Definition tail_constant `{lem : ExcludedMiddle} `{ua : Univalence}
+  (j : nat) : R := / (1 - / (ratio j * ratio j)).
 
-Lemma ratio_gt_one (j : nat) : 1 < ratio j.
+Lemma ratio_gt_one `{lem : ExcludedMiddle} `{ua : Univalence} (j : nat) : 1 < ratio j.
 Proof. unfold ratio. pose proof (Rinv_pos _ (INR_S_pos j)). linarith. Qed.
 
-Lemma inv_ratio_sq_lt_one (j : nat) : / (ratio j * ratio j) < 1.
+Lemma inv_ratio_sq_lt_one `{lem : ExcludedMiddle} `{ua : Univalence}
+  (j : nat) : / (ratio j * ratio j) < 1.
 Proof.
   pose proof (ratio_gt_one j) as b1. set (be := ratio j) in *.
   assert (pbe : 0 < be) by (pose proof Rlt_0_1; linarith).
@@ -164,14 +164,14 @@ Proof.
   rewrite z in t. exact t.
 Qed.
 
-Lemma tail_constant_pos (j : nat) : 0 < tail_constant j.
+Lemma tail_constant_pos `{lem : ExcludedMiddle} `{ua : Univalence} (j : nat) : 0 < tail_constant j.
 Proof. pose proof (inv_ratio_sq_lt_one j). refine (Rinv_pos _ _). linarith. Qed.
 
 (** The indicator of [m < k(n)], as a real. *)
 Definition above (j m n : nat) : R
   := match dec (m < index j n)%nat with inl _ => 1 | inr _ => 0 end.
 
-Lemma tail_sum_bound (j m N : nat)
+Lemma tail_sum_bound `{lem : ExcludedMiddle} `{ua : Univalence} (j m N : nat)
   : sum_range (fun n => above j m n * / (INR (index j n) * INR (index j n))) N
     ≤ tail_constant j * / (INR (S m) * INR (S m)).
 Proof.
@@ -219,5 +219,3 @@ Proof.
     exact (Rle_trans _ _ _ (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ pm) le)
              (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ (index_pos j n)) le)).
 Qed.
-
-End Classical.

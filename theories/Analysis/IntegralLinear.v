@@ -31,11 +31,6 @@ From Quince.Reals Require Import Axioms Derived Order Inequalities.
 From Quince.Analysis Require Import Sequences LimitAlgebra DarbouxSums DarbouxAlgebra DarbouxPlus Integral.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Squeezing between lower and upper sums *)
 
 Definition approx (f : R -> R) (a b J eps : R) : Type
@@ -51,7 +46,8 @@ Proof.
   intros [s [S [[hs hS] [_ d]]]]. exact (s; (S; (hs, hS, d))).
 Qed.
 
-Lemma RiemannInt_squeeze (f : R -> R) (a b J : R) (pr : Riemann_integrable f a b)
+Lemma RiemannInt_squeeze `{lem : ExcludedMiddle} `{ua : Univalence}
+  (f : R -> R) (a b J : R) (pr : Riemann_integrable f a b)
   : squeezed f a b J -> RiemannInt f a b pr = J.
 Proof.
   intro h. destruct (RiemannInt_is_integral f a b pr) as [h1 h2].
@@ -60,7 +56,8 @@ Proof.
   exact (Rdist_within s S _ J eps (h1 s hs) (h2 S hS) sJ JS d).
 Qed.
 
-Lemma integrable_squeezed (f : R -> R) (a b : R) (pr : Riemann_integrable f a b)
+Lemma integrable_squeezed `{lem : ExcludedMiddle} `{ua : Univalence}
+  (f : R -> R) (a b : R) (pr : Riemann_integrable f a b)
   : squeezed f a b (RiemannInt f a b pr).
 Proof.
   intros eps he. destruct (RiemannInt_is_integral f a b pr) as [h1 h2].
@@ -76,12 +73,14 @@ Proof.
 Qed.
 
 (** Integrals of pointwise equal functions agree. *)
-Lemma RiemannInt_ext (f g : R -> R) (a b : R) (pf : Riemann_integrable f a b)
+Lemma RiemannInt_ext `{lem : ExcludedMiddle} `{ua : Univalence}
+  (f g : R -> R) (a b : R) (pf : Riemann_integrable f a b)
   (pg : Riemann_integrable g a b) (e : forall y, f y = g y)
   : RiemannInt f a b pf = RiemannInt g a b pg.
 Proof. exact (RiemannInt_squeeze g a b _ pg (squeezed_ext f g a b _ e (integrable_squeezed f a b pf)))^. Qed.
 
-Lemma approx_gap (f : R -> R) (a b s S : R) : lower_sum f a b s -> upper_sum f a b S -> 0 ≤ S - s.
+Lemma approx_gap `{lem : ExcludedMiddle} `{ua : Univalence}
+  (f : R -> R) (a b s S : R) : lower_sum f a b s -> upper_sum f a b S -> 0 ≤ S - s.
 Proof.
   intros hs hS.
   refine (Rle_rewrite_l (x := s - s) _ (Rplus_le_compat_r _ _ _ (lower_le_upper f a b s S hs hS))).
@@ -90,7 +89,7 @@ Qed.
 
 (** * 2. Sums *)
 
-Lemma squeezed_plus (f g : R -> R) (a b I J : R)
+Lemma squeezed_plus `{lem : ExcludedMiddle} `{ua : Univalence} (f g : R -> R) (a b I J : R)
   : squeezed f a b I -> squeezed g a b J -> squeezed (fun y => f y + g y) a b (I + J).
 Proof.
   intros hf hg eps he.
@@ -103,7 +102,7 @@ Proof.
   exact (Rlt_rewrite_r (Rhalf_sum eps) (Rplus_lt_compat _ _ _ _ d1 d2)).
 Qed.
 
-Lemma Riemann_integrable_plus (f g : R -> R) (a b : R)
+Lemma Riemann_integrable_plus `{lem : ExcludedMiddle} `{ua : Univalence} (f g : R -> R) (a b : R)
   : Riemann_integrable f a b -> Riemann_integrable g a b
     -> Riemann_integrable (fun y => f y + g y) a b.
 Proof.
@@ -112,7 +111,8 @@ Proof.
                                        (integrable_squeezed g a b pg))).
 Qed.
 
-Lemma RiemannInt_plus (f g : R -> R) (a b : R) (pf : Riemann_integrable f a b)
+Lemma RiemannInt_plus `{lem : ExcludedMiddle} `{ua : Univalence}
+  (f g : R -> R) (a b : R) (pf : Riemann_integrable f a b)
   (pg : Riemann_integrable g a b) (pr : Riemann_integrable (fun y => f y + g y) a b)
   : RiemannInt _ a b pr = RiemannInt f a b pf + RiemannInt g a b pg.
 Proof.
@@ -122,7 +122,8 @@ Qed.
 
 (** * 3. Scalars, opposites, differences *)
 
-Lemma squeezed_opp (f : R -> R) (a b J : R) : squeezed f a b J -> squeezed (fun y => - f y) a b (- J).
+Lemma squeezed_opp `{ua : Univalence}
+  (f : R -> R) (a b J : R) : squeezed f a b J -> squeezed (fun y => - f y) a b (- J).
 Proof.
   intros h eps he. refine (Trunc_functor (-1) _ (h eps he)). intros [s [S [[hs hS] [[sJ JS] d]]]].
   refine (- S; (- s; (upper_sum_opp f a b S hS, lower_sum_opp f a b s hs,
@@ -130,7 +131,8 @@ Proof.
   refine (Rlt_rewrite_l _ d). cring_paths.
 Qed.
 
-Lemma squeezed_scal_nonneg (k : R) (f : R -> R) (a b J : R) : 0 ≤ k
+Lemma squeezed_scal_nonneg `{lem : ExcludedMiddle} `{ua : Univalence}
+  (k : R) (f : R -> R) (a b J : R) : 0 ≤ k
   -> squeezed f a b J -> squeezed (fun y => k * f y) a b (k * J).
 Proof.
   intros hk h eps he.
@@ -142,7 +144,7 @@ Proof.
   exact (Rmult_bound_lt _ _ _ _ hk1' (Rlt_le_incl _ _ hk1) (approx_gap f a b s S hs hS) d).
 Qed.
 
-Lemma squeezed_scal (k : R) (f : R -> R) (a b J : R)
+Lemma squeezed_scal `{lem : ExcludedMiddle} `{ua : Univalence} (k : R) (f : R -> R) (a b J : R)
   : squeezed f a b J -> squeezed (fun y => k * f y) a b (k * J).
 Proof.
   intro h. destruct (Rle_lt_dec 0 k) as [hk | hk]; [exact (squeezed_scal_nonneg k f a b J hk h) |].
@@ -151,23 +153,27 @@ Proof.
   refine (transport (squeezed _ a b) _ (squeezed_ext _ _ a b _ (fun y => _) h')); cring_paths.
 Qed.
 
-Lemma Riemann_integrable_scal (k : R) (f : R -> R) (a b : R)
+Lemma Riemann_integrable_scal `{lem : ExcludedMiddle} `{ua : Univalence}
+  (k : R) (f : R -> R) (a b : R)
   : Riemann_integrable f a b -> Riemann_integrable (fun y => k * f y) a b.
 Proof.
   intro pf. exact (squeeze_integrable _ a b _ (squeezed_scal k f a b _ (integrable_squeezed f a b pf))).
 Qed.
 
-Lemma RiemannInt_scal (k : R) (f : R -> R) (a b : R) (pf : Riemann_integrable f a b)
+Lemma RiemannInt_scal `{lem : ExcludedMiddle} `{ua : Univalence}
+  (k : R) (f : R -> R) (a b : R) (pf : Riemann_integrable f a b)
   (pr : Riemann_integrable (fun y => k * f y) a b)
   : RiemannInt _ a b pr = k * RiemannInt f a b pf.
 Proof. exact (RiemannInt_squeeze _ a b _ pr (squeezed_scal k f a b _ (integrable_squeezed f a b pf))). Qed.
 
-Lemma RiemannInt_opp (f : R -> R) (a b : R) (pf : Riemann_integrable f a b)
+Lemma RiemannInt_opp `{lem : ExcludedMiddle} `{ua : Univalence}
+  (f : R -> R) (a b : R) (pf : Riemann_integrable f a b)
   (pr : Riemann_integrable (fun y => - f y) a b)
   : RiemannInt _ a b pr = - RiemannInt f a b pf.
 Proof. exact (RiemannInt_squeeze _ a b _ pr (squeezed_opp f a b _ (integrable_squeezed f a b pf))). Qed.
 
-Lemma RiemannInt_minus (f g : R -> R) (a b : R) (pf : Riemann_integrable f a b)
+Lemma RiemannInt_minus `{lem : ExcludedMiddle} `{ua : Univalence}
+  (f g : R -> R) (a b : R) (pf : Riemann_integrable f a b)
   (pg : Riemann_integrable g a b) (pr : Riemann_integrable (fun y => f y - g y) a b)
   : RiemannInt _ a b pr = RiemannInt f a b pf - RiemannInt g a b pg.
 Proof.
@@ -177,7 +183,8 @@ Qed.
 
 (** * 4. Monotonicity and bounds *)
 
-Lemma RiemannInt_le (f g : R -> R) (a b : R) (pf : Riemann_integrable f a b)
+Lemma RiemannInt_le `{lem : ExcludedMiddle} `{ua : Univalence}
+  (f g : R -> R) (a b : R) (pf : Riemann_integrable f a b)
   (pg : Riemann_integrable g a b) (hfg : forall y, a ≤ y -> y ≤ b -> f y ≤ g y)
   : RiemannInt f a b pf ≤ RiemannInt g a b pg.
 Proof.
@@ -187,7 +194,8 @@ Proof.
   exact (h1 s (lower_sum_mono f g a b s hfg h)).
 Qed.
 
-Lemma RiemannInt_bounds (f : R -> R) (a b m M : R) (pf : Riemann_integrable f a b)
+Lemma RiemannInt_bounds `{lem : ExcludedMiddle} `{ua : Univalence}
+  (f : R -> R) (a b m M : R) (pf : Riemann_integrable f a b)
   (hm : forall y, a ≤ y -> y ≤ b -> m ≤ f y) (hM : forall y, a ≤ y -> y ≤ b -> f y ≤ M)
   : prod (m * (b - a) ≤ RiemannInt f a b pf) (RiemannInt f a b pf ≤ M * (b - a)).
 Proof.
@@ -196,12 +204,11 @@ Proof.
   exact (h1 _ (lower_sum_one f a b m hab hm), h2 _ (upper_sum_one f a b M hab hM)).
 Qed.
 
-Example RiemannInt_scal_const (pr : Riemann_integrable (fun y => 2 * (fun _ => 1) y) 0 1)
+Example RiemannInt_scal_const `{lem : ExcludedMiddle} `{ua : Univalence}
+  (pr : Riemann_integrable (fun y => 2 * (fun _ => 1) y) 0 1)
   : RiemannInt _ 0 1 pr = 2 * 1.
 Proof.
   pose proof (RiemannInt_scal 2 _ 0 1 (Riemann_integrable_const 1 0 1 (Rlt_le_incl _ _ Rlt_0_1)) pr)
     as p.
   rewrite p, RiemannInt_const. cring_paths.
 Qed.
-
-End Classical.

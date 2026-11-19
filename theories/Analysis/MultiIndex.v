@@ -32,11 +32,6 @@ From Quince.Hierarchy Require Import CRingTactic.
 From Quince.Numbers Require Import Linarith.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Degree and monomials *)
 
 Definition mdeg {n : nat} (a : Fin n -> nat) : nat := @sum_fin nat nat_add 0%nat n a.
@@ -67,7 +62,8 @@ Lemma mpow_succ {n : nat} (x : Fin (S n) -> R) (a : Fin (S n) -> nat)
   : mpow x a = mpow (fun i => x (inl i)) (fun i => a (inl i)) * pow (x (inr tt)) (a (inr tt)).
 Proof. reflexivity. Qed.
 
-Lemma mpow_nonneg {n : nat} (x : Fin n -> R) (a : Fin n -> nat) (h : forall i, 0 ≤ x i)
+Lemma mpow_nonneg `{lem : ExcludedMiddle} `{ua : Univalence}
+  {n : nat} (x : Fin n -> R) (a : Fin n -> nat) (h : forall i, 0 ≤ x i)
   : 0 ≤ mpow x a.
 Proof.
   induction n as [| n IH].
@@ -76,7 +72,8 @@ Proof.
     apply Rmult_le_pos; [apply IH; intros i; apply h | apply pow_le, h].
 Qed.
 
-Lemma mpow_abs {n : nat} (x : Fin n -> R) (a : Fin n -> nat)
+Lemma mpow_abs `{lem : ExcludedMiddle} `{ua : Univalence}
+  {n : nat} (x : Fin n -> R) (a : Fin n -> nat)
   : Rabs (mpow x a) = mpow (fun i => Rabs (x i)) a.
 Proof.
   induction n as [| n IH].
@@ -84,7 +81,8 @@ Proof.
   - rewrite !mpow_succ, Rabs_mult, IH, pow_abs. reflexivity.
 Qed.
 
-Lemma mpow_le {n : nat} (x y : Fin n -> R) (a : Fin n -> nat)
+Lemma mpow_le `{lem : ExcludedMiddle} `{ua : Univalence}
+  {n : nat} (x y : Fin n -> R) (a : Fin n -> nat)
   (h0 : forall i, 0 ≤ x i) (h : forall i, x i ≤ y i)
   : mpow x a ≤ mpow y a.
 Proof.
@@ -99,7 +97,7 @@ Proof.
       * apply pow_incr; [apply h0 | apply h].
 Qed.
 
-Lemma mpow_mult {n : nat} (x y : Fin n -> R) (a : Fin n -> nat)
+Lemma mpow_mult `{ua : Univalence} {n : nat} (x y : Fin n -> R) (a : Fin n -> nat)
   : mpow (fun i => x i * y i) a = mpow x a * mpow y a.
 Proof.
   induction n as [| n IH].
@@ -107,7 +105,7 @@ Proof.
   - rewrite !mpow_succ, IH, pow_mult_distrib. cring_paths.
 Qed.
 
-Lemma mpow_scal {n : nat} (t : R) (x : Fin n -> R) (a : Fin n -> nat)
+Lemma mpow_scal `{ua : Univalence} {n : nat} (t : R) (x : Fin n -> R) (a : Fin n -> nat)
   : mpow (fun i => t * x i) a = pow t (mdeg a) * mpow x a.
 Proof.
   induction n as [| n IH].
@@ -117,7 +115,7 @@ Proof.
     rewrite pow_plus. cring_paths.
 Qed.
 
-Lemma mpow_const {n : nat} (t : R) (a : Fin n -> nat)
+Lemma mpow_const `{ua : Univalence} {n : nat} (t : R) (a : Fin n -> nat)
   : mpow (fun _ => t) a = pow t (mdeg a).
 Proof.
   induction n as [| n IH].
@@ -159,7 +157,7 @@ Proof.
     rewrite mdeg_snoc, ha. exact (nat_add_sub_l_cancel hk).
 Qed.
 
-Lemma msum_plus (n d : nat) (F G : (Fin n -> nat) -> R)
+Lemma msum_plus `{ua : Univalence} (n d : nat) (F G : (Fin n -> nat) -> R)
   : msum n d (fun a => F a + G a) = msum n d F + msum n d G.
 Proof.
   revert d F G; induction n as [| n IH]; intros d F G.
@@ -167,7 +165,7 @@ Proof.
   - rewrite !msum_succ, <- plus_sum. apply sum_eq; intros k _. apply IH.
 Qed.
 
-Lemma msum_scal (n d : nat) (c : R) (F : (Fin n -> nat) -> R)
+Lemma msum_scal `{ua : Univalence} (n d : nat) (c : R) (F : (Fin n -> nat) -> R)
   : msum n d (fun a => c * F a) = c * msum n d F.
 Proof.
   revert d F; induction n as [| n IH]; intros d F.
@@ -175,7 +173,7 @@ Proof.
   - rewrite !msum_succ, <- sum_f_R0_scal. apply sum_eq; intros k _. apply IH.
 Qed.
 
-Lemma msum_le (n d : nat) (F G : (Fin n -> nat) -> R) (h : forall a, F a ≤ G a)
+Lemma msum_le `{ua : Univalence} (n d : nat) (F G : (Fin n -> nat) -> R) (h : forall a, F a ≤ G a)
   : msum n d F ≤ msum n d G.
 Proof.
   revert d F G h; induction n as [| n IH]; intros d F G h.
@@ -183,7 +181,7 @@ Proof.
   - rewrite !msum_succ. apply sum_Rle; intros k _. apply IH. intros a; apply h.
 Qed.
 
-Lemma msum_nonneg (n d : nat) (F : (Fin n -> nat) -> R) (h : forall a, 0 ≤ F a)
+Lemma msum_nonneg `{ua : Univalence} (n d : nat) (F : (Fin n -> nat) -> R) (h : forall a, 0 ≤ F a)
   : 0 ≤ msum n d F.
 Proof.
   revert d F h; induction n as [| n IH]; intros d F h.
@@ -191,7 +189,7 @@ Proof.
   - rewrite msum_succ. apply cond_pos_sum; intros k. apply IH. intros a; apply h.
 Qed.
 
-Lemma sum_f_R0_abs_le (f : nat -> R) (N : nat)
+Lemma sum_f_R0_abs_le `{lem : ExcludedMiddle} `{ua : Univalence} (f : nat -> R) (N : nat)
   : Rabs (sum_f_R0 f N) ≤ sum_f_R0 (fun i => Rabs (f i)) N.
 Proof.
   induction N as [| N IH].
@@ -199,7 +197,7 @@ Proof.
   - rewrite !tech5. refine (Rle_trans _ _ _ (Rabs_triang _ _) _). linarith.
 Qed.
 
-Lemma msum_abs_le (n d : nat) (F : (Fin n -> nat) -> R)
+Lemma msum_abs_le `{lem : ExcludedMiddle} `{ua : Univalence} (n d : nat) (F : (Fin n -> nat) -> R)
   : Rabs (msum n d F) ≤ msum n d (fun a => Rabs (F a)).
 Proof.
   revert d F; induction n as [| n IH]; intros d F.
@@ -212,7 +210,7 @@ Qed.
 
 (** [Σ_(k ≤ d) Σ_(j ≤ k) h j (k - j) = Σ_(j ≤ d) Σ_(l ≤ d - j) h j l]:
     both sum [h j l] over [j + l ≤ d]. *)
-Lemma sum_tri (h : nat -> nat -> R) (d : nat)
+Lemma sum_tri `{ua : Univalence} (h : nat -> nat -> R) (d : nat)
   : sum_f_R0 (fun k => sum_f_R0 (fun j => h j (k - j)%nat) k) d
     = sum_f_R0 (fun j => sum_f_R0 (h j) (d - j)%nat) d.
 Proof.
@@ -228,7 +226,7 @@ Proof.
 Qed.
 
 (** A finite sum read backwards. *)
-Lemma sum_rev (g : nat -> R) (m : nat)
+Lemma sum_rev `{ua : Univalence} (g : nat -> R) (m : nat)
   : sum_f_R0 (fun i => g (m - i)%nat) m = sum_f_R0 g m.
 Proof.
   induction m as [| m IH].
@@ -239,7 +237,7 @@ Proof.
 Qed.
 
 (** The two orders of summation over the triangle [p + l ≤ e]. *)
-Lemma sum_tri_swap (f : nat -> nat -> R) (e : nat)
+Lemma sum_tri_swap `{ua : Univalence} (f : nat -> nat -> R) (e : nat)
   : sum_f_R0 (fun p => sum_f_R0 (f p) (e - p)%nat) e
     = sum_f_R0 (fun l => sum_f_R0 (fun p => f p l) (e - l)%nat) e.
 Proof.
@@ -248,5 +246,3 @@ Proof.
   rewrite <- (sum_rev (fun j => f j (k - j)%nat) k).
   apply sum_eq; intros i hi. rewrite (nat_sub_sub_cancel_r hi). reflexivity.
 Qed.
-
-End Classical.

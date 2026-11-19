@@ -20,11 +20,6 @@ From Quince.Numbers Require Import Linarith.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Lemma square_decomposition (n : nat)
   : {K : nat & {d : nat & prod (n = K * K + d)%nat (d <= K + K)%nat}}.
 Proof.
@@ -40,7 +35,7 @@ Proof.
       rewrite (nat_add_comm (K * K + K) K), (nat_add_comm (K * K) K). reflexivity.
 Qed.
 
-Lemma cross_le (a : nat -> R) (b : R) (m : nat)
+Lemma cross_le `{lem : ExcludedMiddle} `{ua : Univalence} (a : nat -> R) (b : R) (m : nat)
   : 2 * b * sum_range a m ≤ sum_range (fun i => a i * a i) m + INR m * (b * b).
 Proof.
   induction m as [| m IH].
@@ -58,7 +53,7 @@ Proof.
     rewrite e1, e3. linarith.
 Qed.
 
-Lemma sum_square_le (a : nat -> R) (m : nat)
+Lemma sum_square_le `{lem : ExcludedMiddle} `{ua : Univalence} (a : nat -> R) (m : nat)
   : sum_range a m * sum_range a m ≤ INR m * sum_range (fun i => a i * a i) m.
 Proof.
   induction m as [| m IH].
@@ -76,7 +71,8 @@ Proof.
     rewrite e1, e2. linarith.
 Qed.
 
-Lemma sum_range_le_const (v : nat -> R) (B : R) (h : forall i, v i ≤ B) (n : nat)
+Lemma sum_range_le_const `{lem : ExcludedMiddle} `{ua : Univalence}
+  (v : nat -> R) (B : R) (h : forall i, v i ≤ B) (n : nat)
   : sum_range v n ≤ INR n * B.
 Proof.
   induction n as [| n IH].
@@ -87,7 +83,7 @@ Proof.
 Qed.
 
 (** A sum over [m < a] is the sum over [m < M] of the terms with [m < a]. *)
-Lemma sum_range_indicator (g : nat -> R) (a M : nat) (h : (a <= M)%nat)
+Lemma sum_range_indicator `{ua : Univalence} (g : nat -> R) (a M : nat) (h : (a <= M)%nat)
   : sum_range g a
     = sum_range (fun m => match dec (m < a)%nat with inl _ => 1 | inr _ => 0 end * g m) M.
 Proof.
@@ -102,5 +98,3 @@ Proof.
     destruct (lt_irrefl _ (leq_trans (leq_succ (leq_add_r a i)) l)). }
   rewrite e1, e2, sum_range_const. cring_paths.
 Qed.
-
-End Classical.
