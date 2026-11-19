@@ -137,8 +137,8 @@ Section Setting.
       (hc : ae (pmeasure P) (fun x => cv_infty (sum_range (fun n => gamma n x))))
       : ae (pmeasure P) (fun x => Un_cv (fun n => Xs n x) theta).
     Proof.
-      exact (dvoretzky_theta_ae P F theta Xs (fun n x => T n (Xs n x, x)) Ys (ds_adapted m0 mY mT)
-               (fun n => (ds_step_measurable mT) n (ds_adapted m0 mY mT n)) (fun n x => idpath) hce l hs
+      exact (dvoretzky_theta_ae P F theta Xs (fun n x => T n (Xs n x, x)) Ys (fun n x => idpath)
+               l (ds_adapted m0 mY mT) (fun n => (ds_step_measurable mT) n (ds_adapted m0 mY mT n)) hce hs
                alpha beta gamma ha0 hb0 hc0 hT ha hb hc).
     Qed.
 
@@ -157,8 +157,8 @@ Section Setting.
       (ha : Un_cv alpha 0) (lb : R) (hb : infinite_sum beta lb) (hc : cv_infty (sum_range gamma))
       : ae (pmeasure P) (fun x => Un_cv (fun n => Xs n x) theta).
     Proof.
-      exact (dvoretzky_theta P F theta Xs (fun n x => T n (Xs n x, x)) Ys (ds_adapted m0 mY mT)
-               (fun n => (ds_step_measurable mT) n (ds_adapted m0 mY mT n)) (fun n x => idpath) hce l hs
+      exact (dvoretzky_theta P F theta Xs (fun n x => T n (Xs n x, x)) Ys (fun n x => idpath)
+               l (ds_adapted m0 mY mT) (fun n => (ds_step_measurable mT) n (ds_adapted m0 mY mT n)) hce hs
                alpha beta gamma ha0 hb0 hc0 hT ha lb hb hc).
     Qed.
   End Current.
@@ -226,8 +226,8 @@ Section Setting.
       : ae (pmeasure P) (fun x => Un_cv (fun n => Xs n x) theta).
     Proof.
       exact (dvoretzky_theta_ae P F theta Xs (fun n x => T n (Hs n x, x)) Ys
-               (fun n => (history_measurable m0 mY mT) n n)
-               (fun n => (history_step_measurable mT) n (history_measurable m0 mY mT n)) history_succ hce l hs
+               history_succ
+               l (fun n => (history_measurable m0 mY mT) n n) (fun n => (history_step_measurable mT) n (history_measurable m0 mY mT n)) hce hs
                alpha beta gamma ha0 hb0 hc0 hT ha hb hc).
     Qed.
 
@@ -248,8 +248,8 @@ Section Setting.
       : ae (pmeasure P) (fun x => Un_cv (fun n => Xs n x) theta).
     Proof.
       exact (dvoretzky_theta P F theta Xs (fun n x => T n (Hs n x, x)) Ys
-               (fun n => (history_measurable m0 mY mT) n n)
-               (fun n => (history_step_measurable mT) n (history_measurable m0 mY mT n)) history_succ hce l hs
+               history_succ
+               l (fun n => (history_measurable m0 mY mT) n n) (fun n => (history_step_measurable mT) n (history_measurable m0 mY mT n)) hce hs
                alpha beta gamma ha0 hb0 hc0 hT ha lb hb hc).
     Qed.
   End History.

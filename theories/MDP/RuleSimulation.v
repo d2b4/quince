@@ -46,11 +46,6 @@ From Quince.MDP Require Import Pmf PmfExpectation Mdp BellmanPolicy BellmanResid
   BellmanOptimal QValues OptimalSimulation.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Kernel deviations *)
 
 Section KernelDev.
@@ -62,7 +57,7 @@ Section KernelDev.
   Definition kernel_dev (W : X -> R) (s : X) (a : A s) : R
     := pmf_expect (u s a) W - pmf_expect (t s a) W.
 
-  Lemma pair_dev_split (W W' : X -> R) (s : X) (a : A s)
+  Lemma pair_dev_split `{ua : Univalence} (W W' : X -> R) (s : X) (a : A s)
     : pair_dev t u reward γ W s a
       = pair_dev t u reward γ W' s a + γ * kernel_dev (fun y => W y - W' y) s a.
   Proof. unfold pair_dev, kernel_dev, act_value. rewrite !pmf_expect_minus. cring_paths. Qed.
@@ -85,7 +80,8 @@ Section RuleSimulation.
   (** * 2. Lemma 10 in values *)
 
   (** The simulation lemma with the pair deviation at [V^σ_t]. *)
-  Theorem ltv_sim (s : X) : Lu s - Lt s = Du s (fun x => pd Lt x (σ x)).
+  Theorem ltv_sim `{lem : ExcludedMiddle} `{ua : Univalence}
+      (s : X) : Lu s - Lt s = Du s (fun x => pd Lt x (σ x)).
   Proof.
     refine (bellman_residual u reward γ hγ0 hγ1 σ s Lt @ _).
     apply disc_expect_ext. intros x.
@@ -94,20 +90,23 @@ Section RuleSimulation.
   Qed.
 
   (** Lemma 10 in values, as an identity. *)
-  Theorem ltv_sim_split (s : X)
+  Theorem ltv_sim_split `{lem : ExcludedMiddle} `{ua : Univalence} (s : X)
     : Lu s - Lt s = Du s (fun x => pd Vt x (σ x)) + γ * Du s (fun x => kd x (σ x)).
   Proof.
     rewrite ltv_sim, <- disc_expect_scal, <- disc_expect_plus.
     apply disc_expect_ext. intros x. exact (pair_dev_split t u reward γ Lt Vt x (σ x)).
   Qed.
 
-  Context (d : R) (hd : forall x b, Rabs (kd x b) ≤ d).
+  Context (d : R).
 
-  Lemma kd_disc_bound (s : X) : Rabs (Du s (fun x => kd x (σ x))) ≤ d * / (1 - γ).
+  Lemma kd_disc_bound `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hd : forall x b, Rabs (kd x b) ≤ d)
+      (s : X) : Rabs (Du s (fun x => kd x (σ x))) ≤ d * / (1 - γ).
   Proof. exact (disc_expect_abs_bound u γ hγ0 hγ1 σ s _ d (fun x => hd x (σ x))). Qed.
 
   (** Lemma 10 in values: within [γd/(1 - γ)] of the sum at [V*_t]. *)
-  Theorem ltv_sim_bound (s : X)
+  Theorem ltv_sim_bound `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hd : forall x b, Rabs (kd x b) ≤ d) (s : X)
     : Rabs (Lu s - Lt s - Du s (fun x => pd Vt x (σ x))) ≤ γ * (d * / (1 - γ)).
   Proof.
     rewrite ltv_sim_split.
@@ -115,16 +114,16 @@ Section RuleSimulation.
               : Du s (fun x => pd Vt x (σ x)) + γ * Du s (fun x => kd x (σ x))
                 - Du s (fun x => pd Vt x (σ x)) = γ * Du s (fun x => kd x (σ x))).
     rewrite Rabs_mult, (Rabs_pos_eq _ hγ0).
-    exact (Rmult_le_compat_l _ _ _ hγ0 (kd_disc_bound s)).
+    exact (Rmult_le_compat_l _ _ _ hγ0 (kd_disc_bound hd s)).
   Qed.
 
   (** * 3. Lemma 10 in Q-values *)
 
   (** The pair deviation at [V*_t], then [u]'s step into the sum. *)
-  Definition qsim_main (s : X) (a : A s) : R
+  Definition qsim_main `{lem : ExcludedMiddle} `{ua : Univalence} (s : X) (a : A s) : R
     := pd Vt s a + γ * pmf_expect (u s a) (fun y => Du y (fun x => pd Vt x (σ x))).
 
-  Theorem qvalue_sim_split (s : X) (a : A s)
+  Theorem qvalue_sim_split `{lem : ExcludedMiddle} `{ua : Univalence} (s : X) (a : A s)
     : qvalue u reward γ hγ0 hγ1 σ s a - qvalue t reward γ hγ0 hγ1 σ s a
       = qsim_main s a
         + γ * (kd s a + γ * pmf_expect (u s a) (fun y => Du y (fun x => kd x (σ x)))).
@@ -142,7 +141,8 @@ Section RuleSimulation.
   Qed.
 
   (** Lemma 10 in Q-values: within [γd/(1 - γ)] of [qsim_main]. *)
-  Theorem qvalue_sim_bound (s : X) (a : A s)
+  Theorem qvalue_sim_bound `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hd : forall x b, Rabs (kd x b) ≤ d) (s : X) (a : A s)
     : Rabs (qvalue u reward γ hγ0 hγ1 σ s a - qvalue t reward γ hγ0 hγ1 σ s a - qsim_main s a)
       ≤ γ * (d * / (1 - γ)).
   Proof.
@@ -150,7 +150,7 @@ Section RuleSimulation.
     set (m := qsim_main s a). set (e := kd s a + _).
     rewrite (ltac:(cring_paths) : m + γ * e - m = γ * e). unfold e; clear e m.
     rewrite Rabs_mult, (Rabs_pos_eq _ hγ0). apply (Rmult_le_compat_l _ _ _ hγ0).
-    pose proof (pmf_expect_abs_bound (u s a) _ _ kd_disc_bound) as h1.
+    pose proof (pmf_expect_abs_bound (u s a) _ _ (kd_disc_bound hd)) as h1.
     refine (Rle_trans _ _ _ (Rabs_triang _ _) _).
     rewrite Rabs_mult, (Rabs_pos_eq _ hγ0).
     pose proof (Rmult_le_compat_l _ _ _ hγ0 h1). pose proof (hd s a).
@@ -165,12 +165,13 @@ End RuleSimulation.
 (** * 4. Examples *)
 
 (** A model against itself has no kernel deviation. *)
-Example kernel_dev_self {X : Type} {A : X -> Type} (t : forall s, A s -> Pmf X)
+Example kernel_dev_self `{ua : Univalence} {X : Type} {A : X -> Type} (t : forall s, A s -> Pmf X)
   (W : X -> R) (s : X) (a : A s) : kernel_dev t t W s a = 0.
 Proof. unfold kernel_dev. cring_paths. Qed.
 
 (** So is the main term of lemma 10 in Q-values. *)
-Example qsim_main_self `{Funext} {X : Type} `{Finite X} {A : X -> Type}
+Example qsim_main_self `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{Funext} {X : Type} `{Finite X} {A : X -> Type}
   `{forall s, Finite (A s)} (inh : forall s, merely (A s)) (t : forall s, A s -> Pmf X)
   (reward : forall s, A s -> X -> R) (γ : R) (hγ0 : 0 ≤ γ) (hγ1 : γ < 1)
   (σ : DecRule) (s : X) (a : A s)
@@ -183,5 +184,3 @@ Proof.
     + rewrite disc_expect_const. cring_paths.
     + intros x. unfold pair_dev. cring_paths.
 Qed.
-
-End Classical.

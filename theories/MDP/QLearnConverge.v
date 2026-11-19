@@ -128,7 +128,7 @@ Section Converge.
       (z : Ω) : merely {c : R & forall k i, Rabs (xq k i z) ≤ c}.
   Proof.
     refine (tr (B + vmax_abs n (fun j => Qs (e^-1 j)); fun k i => _)).
-    pose proof (qlearn_abs_le inh reward γ ns alpha Q0 Rm B hγ hR hQ0 hB ha k (e^-1 i) z) as h1.
+    pose proof (qlearn_abs_le inh reward γ ns alpha Q0 Rm B hγ hB ha hR hQ0 k (e^-1 i) z) as h1.
     pose proof (vmax_abs_ge n (fun j => Qs (e^-1 j)) i) as h2. cbn beta in h2.
     destruct (Rabs_le_bounds _ _ h1) as [l1 u1]. destruct (Rabs_le_bounds _ _ h2) as [l2 u2].
     apply Rabs_le; linarith.
@@ -149,10 +149,10 @@ Section Converge.
            (ae (pmeasure P) (fun z => h z ≤ of_real
               (Am * ((1 + vmax_abs n (fun j => xq k j z)) * (1 + vmax_abs n (fun j => xq k j z))))))}.
   Proof.
-    refine (_; (qnoise_moment inh t reward γ P F ns alpha Q0 hns ma hind hdist Rm B hγ hR hQ0 hB ha k (e^-1 i),
+    refine (_; (qnoise_moment inh t reward γ P F ns alpha Q0 Rm B hγ hB ha hns ma hind hdist hR hQ0 k (e^-1 i),
                 ae_of_all _ _ (fun z => _))).
     pose proof (vmax_abs_nonneg n (fun j => xq k j z)) as hv.
-    pose proof (qmoment_le inh t reward γ ns alpha Q0 Rm B hγ hR hQ0 hB ha k (e^-1 i) z) as h1.
+    pose proof (qmoment_le inh t reward γ ns alpha Q0 Rm B hγ hB ha hR hQ0 k (e^-1 i) z) as h1.
     pose proof (Rmult_le_compat_l _ _ _ (Rle_0_sqr (B + B)) (one_le_square _ hv)) as h2.
     rewrite Rmult_1_r in h2.
     exact (of_real_le _ _ (Rle_trans _ _ _ h1 h2)).

@@ -58,16 +58,12 @@ From Quince.MDP Require Import DvoretzkyL2 DvoretzkyAS.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 
 (** * 1. Limits shifted by a constant *)
 
-Lemma Un_cv_minus_const (u : nat -> R) (theta : R) (h : Un_cv (fun n => u n - theta) 0)
+Lemma Un_cv_minus_const `{lem : ExcludedMiddle} `{ua : Univalence}
+    (u : nat -> R) (theta : R) (h : Un_cv (fun n => u n - theta) 0)
   : Un_cv u theta.
 Proof.
   intros eps he. pose proof (h eps he) as w. strip_truncations. destruct w as [N hN].
@@ -78,25 +74,27 @@ Qed.
 (** * 2. Random bounds *)
 
 Section Extended.
-  Context `{HasTrChoice 0 nat} {X : Type} `{IsSigmaAlgebra X}
-    (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}
+  Context `{HasTrChoice 0 nat} {X : Type} `{IsSigmaAlgebra X} (P : (X -> HProp) -> R)
     (F : nat -> (X -> HProp) -> Type) `{!IsFiltration F}.
-  Context (Xs T Ys : nat -> X -> R) `{hY : forall n, IsLp (pmeasure P) 2 (Ys n)}
-    (mX : IsAdapted F Xs) (mT : IsAdapted F T)
-    (hrec : forall n x, Xs (S n) x = T n x + Ys n x)
-    (hce : forall n, cond_exp (pmeasure P) (F n) (filtration_sigma n) (filtration_sub n)
-                       (l2_class (pmeasure P) (Ys n)) = zero_l2 (pmeasure P))
-    (l : R) (hs : infinite_sum (fun n => l2_inner (pmeasure P) (Ys n) (Ys n)) l).
+  Context (Xs T Ys : nat -> X -> R) (hrec : forall n x, Xs (S n) x = T n x + Ys n x) (l : R).
 
   Local Notation thr := (threshold (fun n => l2_inner (pmeasure P) (Ys n) (Ys n)) l).
 
-  Lemma thr_lim : Un_cv thr 0.
+  Lemma thr_lim `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+      (hs : infinite_sum (fun n => l2_inner (pmeasure P) (Ys n) (Ys n)) l) : Un_cv thr 0.
   Proof.
     pose proof (fun n => l2_inner_self_nonneg (pmeasure P) (Ys n)) as q0.
     set (q := fun n => l2_inner (pmeasure P) (Ys n) (Ys n)) in *. exact (threshold_lim q q0 l hs).
   Qed.
 
-  Theorem dvoretzky_extended_ae (alpha beta gamma : nat -> X -> R)
+  Theorem dvoretzky_extended_ae `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+      `{hY : forall n, IsLp (pmeasure P) 2 (Ys n)} (mX : IsAdapted F Xs) (mT : IsAdapted F T)
+      (hce : forall n, cond_exp (pmeasure P) (F n) (filtration_sigma n) (filtration_sub n)
+                       (l2_class (pmeasure P) (Ys n)) = zero_l2 (pmeasure P))
+      (hs : infinite_sum (fun n => l2_inner (pmeasure P) (Ys n) (Ys n)) l)
+      (alpha beta gamma : nat -> X -> R)
     (ha0 : forall n, ae (pmeasure P) (fun x => 0 ≤ alpha n x))
     (hb0 : forall n, ae (pmeasure P) (fun x => 0 ≤ beta n x))
     (hc0 : forall n, ae (pmeasure P) (fun x => 0 ≤ gamma n x))
@@ -118,10 +116,16 @@ Section Extended.
     strip_truncations. destruct hN as [N hN].
     exact (dvoretzky_path (fun n => Xs n x) (fun n => T n x) (fun n => Ys n x) thr (fun n => alpha n x)
              (fun n => beta n x) (fun n => gamma n x) (threshold_pos _ l) a0 b0 c0 (fun n => hrec n x) N
-             (fun n _ => t0 n) hN thr_lim a1 lb b1 c1 S hS).
+             (fun n _ => t0 n) hN (thr_lim hs) a1 lb b1 c1 S hS).
   Qed.
 
-  Corollary dvoretzky_extended (alpha beta gamma : nat -> X -> R)
+  Corollary dvoretzky_extended `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+      `{hY : forall n, IsLp (pmeasure P) 2 (Ys n)} (mX : IsAdapted F Xs) (mT : IsAdapted F T)
+      (hce : forall n, cond_exp (pmeasure P) (F n) (filtration_sigma n) (filtration_sub n)
+                       (l2_class (pmeasure P) (Ys n)) = zero_l2 (pmeasure P))
+      (hs : infinite_sum (fun n => l2_inner (pmeasure P) (Ys n) (Ys n)) l)
+      (alpha beta gamma : nat -> X -> R)
     (ha0 : forall n x, 0 ≤ alpha n x) (hb0 : forall n x, 0 ≤ beta n x)
     (hc0 : forall n x, 0 ≤ gamma n x)
     (hT : forall n x, Rabs (T n x) ≤ Rmax (alpha n x) ((1 + beta n x) * Rabs (Xs n x) - gamma n x))
@@ -130,7 +134,7 @@ Section Extended.
     (hc : ae (pmeasure P) (fun x => cv_infty (sum_range (fun n => gamma n x))))
     : ae (pmeasure P) (fun x => Un_cv (fun n => Xs n x) 0).
   Proof.
-    exact (dvoretzky_extended_ae alpha beta gamma (fun n => ae_of_all _ _ (ha0 n))
+    exact (dvoretzky_extended_ae mX mT hce hs alpha beta gamma (fun n => ae_of_all _ _ (ha0 n))
              (fun n => ae_of_all _ _ (hb0 n)) (fun n => ae_of_all _ _ (hc0 n))
              (fun n => ae_of_all _ _ (hT n)) ha hb hc).
   Qed.
@@ -139,7 +143,13 @@ Section Extended.
 
   (** With [|Tₙ| ≤ max (alphaₙ, (1 + betaₙ - gammaₙ) |Xₙ|)], scaled by [Analysis/DivergentScale]
       along each path. *)
-  Theorem dvoretzky_scaled_ae (alpha beta gamma : nat -> X -> R)
+  Theorem dvoretzky_scaled_ae `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+      `{hY : forall n, IsLp (pmeasure P) 2 (Ys n)} (mX : IsAdapted F Xs) (mT : IsAdapted F T)
+      (hce : forall n, cond_exp (pmeasure P) (F n) (filtration_sigma n) (filtration_sub n)
+                       (l2_class (pmeasure P) (Ys n)) = zero_l2 (pmeasure P))
+      (hs : infinite_sum (fun n => l2_inner (pmeasure P) (Ys n) (Ys n)) l)
+      (alpha beta gamma : nat -> X -> R)
     (ha0 : forall n, ae (pmeasure P) (fun x => 0 ≤ alpha n x))
     (hb0 : forall n, ae (pmeasure P) (fun x => 0 ≤ beta n x))
     (hc0 : forall n, ae (pmeasure P) (fun x => 0 ≤ gamma n x))
@@ -152,7 +162,7 @@ Section Extended.
   Proof.
     pose proof (ae_countable (pmeasure P) _ ha0) as a0. pose proof (ae_countable (pmeasure P) _ hb0) as b0.
     pose proof (ae_countable (pmeasure P) _ hc0) as c0.
-    refine (dvoretzky_extended_ae
+    refine (dvoretzky_extended_ae mX mT hce hs
               (fun n x => scaled_alpha (fun k => alpha k x) (fun k => beta k x) (fun k => gamma k x) n)
               beta (fun n x => scaled_gamma (fun k => gamma k x) n) (fun n => _) hb0 (fun n => _) (fun n => _)
               _ hb _).
@@ -174,23 +184,24 @@ End Extended.
 (** * 4. Centred at [θ] *)
 
 Section Theta.
-  Context `{HasTrChoice 0 nat} {X : Type} `{IsSigmaAlgebra X}
-    (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}
+  Context `{HasTrChoice 0 nat} {X : Type} `{IsSigmaAlgebra X} (P : (X -> HProp) -> R)
     (F : nat -> (X -> HProp) -> Type) `{!IsFiltration F}.
-  Context (theta : R) (Xs T Ys : nat -> X -> R) `{hY : forall n, IsLp (pmeasure P) 2 (Ys n)}
-    (mX : IsAdapted F Xs) (mT : IsAdapted F T)
-    (hrec : forall n x, Xs (S n) x = T n x + Ys n x)
-    (hce : forall n, cond_exp (pmeasure P) (F n) (filtration_sigma n) (filtration_sub n)
-                       (l2_class (pmeasure P) (Ys n)) = zero_l2 (pmeasure P))
-    (l : R) (hs : infinite_sum (fun n => l2_inner (pmeasure P) (Ys n) (Ys n)) l).
+  Context (theta : R) (Xs T Ys : nat -> X -> R) (hrec : forall n x, Xs (S n) x = T n x + Ys n x) (l : R).
 
-  Lemma adapted_minus (Z : nat -> X -> R) (mZ : IsAdapted F Z) : IsAdapted F (fun n x => Z n x - theta).
+  Lemma adapted_minus `{lem : ExcludedMiddle} `{ua : Univalence}
+      (Z : nat -> X -> R) (mZ : IsAdapted F Z) : IsAdapted F (fun n x => Z n x - theta).
   Proof.
     intros n. exact (measurable_real_plus (H := F n) _ _ (IsMeasurableMap0 := mZ n)
                        (IsMeasurableMap1 := measurable_real_const (H := F n) (- theta))).
   Qed.
 
-  Theorem dvoretzky_theta_ae (alpha beta gamma : nat -> X -> R)
+  Theorem dvoretzky_theta_ae `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+      `{hY : forall n, IsLp (pmeasure P) 2 (Ys n)} (mX : IsAdapted F Xs) (mT : IsAdapted F T)
+      (hce : forall n, cond_exp (pmeasure P) (F n) (filtration_sigma n) (filtration_sub n)
+                       (l2_class (pmeasure P) (Ys n)) = zero_l2 (pmeasure P))
+      (hs : infinite_sum (fun n => l2_inner (pmeasure P) (Ys n) (Ys n)) l)
+      (alpha beta gamma : nat -> X -> R)
     (ha0 : forall n, ae (pmeasure P) (fun x => 0 ≤ alpha n x))
     (hb0 : forall n, ae (pmeasure P) (fun x => 0 ≤ beta n x))
     (hc0 : forall n, ae (pmeasure P) (fun x => 0 ≤ gamma n x))
@@ -203,24 +214,28 @@ Section Theta.
   Proof.
     refine (ae_mono (pmeasure P) _ _ (fun x h => Un_cv_minus_const _ theta h)
               (dvoretzky_extended_ae P F (fun n x => Xs n x - theta) (fun n x => T n x - theta) Ys
-                 (adapted_minus Xs mX) (adapted_minus T mT) (fun n x => _) hce l hs alpha beta gamma
+                 (fun n x => _) l (adapted_minus Xs mX) (adapted_minus T mT) hce hs alpha beta gamma
                  ha0 hb0 hc0 hT ha hb hc)).
     rewrite hrec. cring_paths.
   Qed.
 
-  Corollary dvoretzky_theta (alpha beta gamma : nat -> R)
+  Corollary dvoretzky_theta `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+      `{hY : forall n, IsLp (pmeasure P) 2 (Ys n)} (mX : IsAdapted F Xs) (mT : IsAdapted F T)
+      (hce : forall n, cond_exp (pmeasure P) (F n) (filtration_sigma n) (filtration_sub n)
+                       (l2_class (pmeasure P) (Ys n)) = zero_l2 (pmeasure P))
+      (hs : infinite_sum (fun n => l2_inner (pmeasure P) (Ys n) (Ys n)) l)
+      (alpha beta gamma : nat -> R)
     (ha0 : forall n, 0 ≤ alpha n) (hb0 : forall n, 0 ≤ beta n) (hc0 : forall n, 0 ≤ gamma n)
     (hT : forall n x, Rabs (T n x - theta)
             ≤ Rmax (alpha n) ((1 + beta n) * Rabs (Xs n x - theta) - gamma n))
     (ha : Un_cv alpha 0) (lb : R) (hb : infinite_sum beta lb) (hc : cv_infty (sum_range gamma))
     : ae (pmeasure P) (fun x => Un_cv (fun n => Xs n x) theta).
   Proof.
-    exact (dvoretzky_theta_ae (fun n _ => alpha n) (fun n _ => beta n) (fun n _ => gamma n)
+    exact (dvoretzky_theta_ae mX mT hce hs (fun n _ => alpha n) (fun n _ => beta n) (fun n _ => gamma n)
              (fun n => ae_of_all _ _ (fun _ => ha0 n)) (fun n => ae_of_all _ _ (fun _ => hb0 n))
              (fun n => ae_of_all _ _ (fun _ => hc0 n)) (fun n => ae_of_all _ _ (hT n))
              (ae_of_all _ _ (fun _ => ha)) (ae_of_all _ _ (fun _ => (lb; hb)))
              (ae_of_all _ _ (fun _ => hc))).
   Qed.
 End Theta.
-
-End Classical.

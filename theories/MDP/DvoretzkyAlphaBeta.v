@@ -167,8 +167,8 @@ Section AlphaBeta.
                   (fun n => Rle_rewrite_l (Rabs_pos_eq _ (l2_inner_self_nonneg (pmeasure P) (Ys n)))^
                               (noise_moment n))
                   (c.1 * lb) (infinite_sum_scal c.1 _ lb hsb)) as [l hs].
-    exact (dvoretzky_scaled_ae P F W (fun n x => (1 - alpha n x) * W n x) Ys (hY := islp_noise) mW
-             step_adapted hrec noise_cond_exp l hs (fun _ _ => 0) (fun _ _ => 0) alpha
+    exact (dvoretzky_scaled_ae P F W (fun n x => (1 - alpha n x) * W n x) Ys hrec l (hY := islp_noise)
+             mW step_adapted noise_cond_exp hs (fun _ _ => 0) (fun _ _ => 0) alpha
              (fun n => ae_of_all (pmeasure P) _ (fun x => Rle_refl 0))
              (fun n => ae_of_all (pmeasure P) _ (fun x => Rle_refl 0)) ha0 step_bound
              (ae_of_all (pmeasure P) _ (fun x => Un_cv_const 0))

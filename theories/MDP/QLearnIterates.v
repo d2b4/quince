@@ -47,11 +47,6 @@ From Quince.MDP Require Import QValues.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 
 (** * 1. The iterates *)
@@ -64,10 +59,11 @@ Section Iterates.
     (Q0 : {s : X & A s} -> R).
 
   (** The sampled target at next state [x]: [r(s, a, x) + γ max_b Q(x, b)]. *)
-  Definition qtarget (Q : {s : X & A s} -> R) (sa : {s : X & A s}) (x : X) : R
+  Definition qtarget `{lem : ExcludedMiddle} `{ua : Univalence}
+      (Q : {s : X & A s} -> R) (sa : {s : X & A s}) (x : X) : R
     := reward sa.1 sa.2 x + γ * qmax inh Q x.
 
-  Fixpoint qlearn (k : nat) : {s : X & A s} -> Ω -> R
+  Fixpoint qlearn `{lem : ExcludedMiddle} `{ua : Univalence} (k : nat) : {s : X & A s} -> Ω -> R
     := match k with
        | 0%nat => fun sa _ => Q0 sa
        | S k => fun sa z => (1 - alpha k sa z) * qlearn k sa z
@@ -76,11 +72,11 @@ Section Iterates.
 
   (** * 2. The bound *)
 
-  Context (Rm B : R) (hγ : 0 ≤ γ) (hR : forall s a x, Rabs (reward s a x) ≤ Rm)
-    (hQ0 : forall sa, Rabs (Q0 sa) ≤ B) (hB : Rm + γ * B ≤ B)
+  Context (Rm B : R) (hγ : 0 ≤ γ) (hB : Rm + γ * B ≤ B)
     (ha : forall k sa z, (0 ≤ alpha k sa z) * (alpha k sa z ≤ 1)).
 
-  Lemma qmax_bounds (Q : {s : X & A s} -> R) (hQ : forall sa, (- B ≤ Q sa) * (Q sa ≤ B)) (x : X)
+  Lemma qmax_bounds `{lem : ExcludedMiddle} `{ua : Univalence}
+      (Q : {s : X & A s} -> R) (hQ : forall sa, (- B ≤ Q sa) * (Q sa ≤ B)) (x : X)
     : (- B ≤ qmax inh Q x) * (qmax inh Q x ≤ B).
   Proof.
     split.
@@ -89,7 +85,9 @@ Section Iterates.
     - exact (amax_le (fun b => Q (x; b)) (inh x) B (fun b => snd (hQ (x; b)))).
   Qed.
 
-  Lemma qtarget_bounds (Q : {s : X & A s} -> R) (hQ : forall sa, (- B ≤ Q sa) * (Q sa ≤ B))
+  Lemma qtarget_bounds `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hR : forall s a x, Rabs (reward s a x) ≤ Rm)
+      (Q : {s : X & A s} -> R) (hQ : forall sa, (- B ≤ Q sa) * (Q sa ≤ B))
     (sa : {s : X & A s}) (x : X)
     : (- B ≤ qtarget Q sa x) * (qtarget Q sa x ≤ B).
   Proof.
@@ -101,13 +99,15 @@ Section Iterates.
     unfold qtarget. split; linarith.
   Qed.
 
-  Theorem qlearn_bounds (k : nat) (sa : {s : X & A s}) (z : Ω)
+  Theorem qlearn_bounds `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hR : forall s a x, Rabs (reward s a x) ≤ Rm) (hQ0 : forall sa, Rabs (Q0 sa) ≤ B)
+      (k : nat) (sa : {s : X & A s}) (z : Ω)
     : (- B ≤ qlearn k sa z) * (qlearn k sa z ≤ B).
   Proof.
     revert sa. induction k as [| k IH]; intros sa.
     - exact (Rabs_le_bounds _ _ (hQ0 sa)).
     - cbn. destruct (IH sa) as [q0 q1].
-      destruct (qtarget_bounds (fun sa' => qlearn k sa' z) IH sa (ns k sa z)) as [t0 t1].
+      destruct (qtarget_bounds hR (fun sa' => qlearn k sa' z) IH sa (ns k sa z)) as [t0 t1].
       destruct (ha k sa z) as [a0 a1].
       assert (b0 : 0 ≤ 1 - alpha k sa z) by linarith.
       pose proof (Rmult_le_compat_l _ _ _ b0 q1) as u1. pose proof (Rmult_le_compat_l _ _ _ b0 q0) as u0.
@@ -121,8 +121,10 @@ Section Iterates.
       split; linarith.
   Qed.
 
-  Corollary qlearn_abs_le (k : nat) (sa : {s : X & A s}) (z : Ω) : Rabs (qlearn k sa z) ≤ B.
-  Proof. exact (Rabs_le _ _ (fst (qlearn_bounds k sa z)) (snd (qlearn_bounds k sa z))). Qed.
+  Corollary qlearn_abs_le `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hR : forall s a x, Rabs (reward s a x) ≤ Rm) (hQ0 : forall sa, Rabs (Q0 sa) ≤ B)
+      (k : nat) (sa : {s : X & A s}) (z : Ω) : Rabs (qlearn k sa z) ≤ B.
+  Proof. exact (Rabs_le _ _ (fst (qlearn_bounds hR hQ0 k sa z)) (snd (qlearn_bounds hR hQ0 k sa z))). Qed.
 
 End Iterates.
 
@@ -133,11 +135,13 @@ Section Adapted.
   Context {X : Type} `{Finite X} {A : X -> Type} `{forall s, Finite (A s)}
     (inh : forall s, merely (A s)) (reward : forall s, A s -> X -> R) (γ : R).
   Context {Ω : Type} `{IsSigmaAlgebra Ω} (F : nat -> (Ω -> HProp) -> Type) `{!IsFiltration F}
-    (ns : nat -> {s : X & A s} -> Ω -> X) (alpha : nat -> {s : X & A s} -> Ω -> R) (Q0 : {s : X & A s} -> R)
-    (hns : forall k sa x, F (S k) (fun z => Build_HProp (ns k sa z = x)))
-    (ma : forall sa, IsAdapted F (fun k => alpha k sa)).
+    (ns : nat -> {s : X & A s} -> Ω -> X) (alpha : nat -> {s : X & A s} -> Ω -> R)
+    (Q0 : {s : X & A s} -> R).
 
-  Theorem qlearn_adapted (sa : {s : X & A s}) : IsAdapted F (fun k => qlearn inh reward γ ns alpha Q0 k sa).
+  Theorem qlearn_adapted `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hns : forall k sa x, F (S k) (fun z => Build_HProp (ns k sa z = x)))
+      (ma : forall sa, IsAdapted F (fun k => alpha k sa))
+      (sa : {s : X & A s}) : IsAdapted F (fun k => qlearn inh reward γ ns alpha Q0 k sa).
   Proof.
     intros k. revert sa. induction k as [| k IH]; intros sa.
     - exact (measurable_real_const (H := F 0%nat) (Q0 sa)).
@@ -174,11 +178,12 @@ Section Examples.
     {Ω : Type} (ns : nat -> {s : X & A s} -> Ω -> X) (Q0 : {s : X & A s} -> R).
 
   (** The iterates start at [Q₀]. *)
-  Example qlearn_zero (alpha : nat -> {s : X & A s} -> Ω -> R) (sa : {s : X & A s}) (z : Ω)
+  Example qlearn_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+      (alpha : nat -> {s : X & A s} -> Ω -> R) (sa : {s : X & A s}) (z : Ω)
     : qlearn inh reward γ ns alpha Q0 0 sa z = Q0 sa := idpath.
 
   (** With step size 1, one step replaces [Q₀(s, a)] by the sampled target. *)
-  Example qlearn_one_step (sa : {s : X & A s}) (z : Ω)
+  Example qlearn_one_step `{lem : ExcludedMiddle} `{ua : Univalence} (sa : {s : X & A s}) (z : Ω)
     : qlearn inh reward γ ns (fun _ _ _ => 1) Q0 1 sa z = qtarget inh reward γ Q0 sa (ns 0%nat sa z).
   Proof.
     change ((1 - 1) * Q0 sa + 1 * qtarget inh reward γ Q0 sa (ns 0%nat sa z)
@@ -187,5 +192,3 @@ Section Examples.
   Qed.
 
 End Examples.
-
-End Classical.

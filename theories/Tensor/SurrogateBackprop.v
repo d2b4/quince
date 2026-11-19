@@ -51,11 +51,6 @@ From Quince.Tensor Require Import StochasticGraph SurrogateLoss Backprop.
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section SurrogateBackprop.
 
   Context `{Funext} {X : Type} `{Finite X}.
@@ -67,36 +62,43 @@ Section SurrogateBackprop.
 
   Section Backward.
 
-    Context (p p' : R -> list X -> X -> R) (c c' : R -> list X -> R)
-      (hp : forall t h x, derivable_pt_lim (fun s => p s h x) t (p' t h x))
-      (hpos : forall t h x, 0 < p t h x)
-      (hc : forall t h, derivable_pt_lim (fun s => c s h) t (c' t h)).
+    Context (p p' : R -> list X -> X -> R) (c c' : R -> list X -> R) (hpos : forall t h x, 0 < p t h x).
 
     (** The logarithm of a node's weight, as a function of the
         parameter, with its derivative [p' / p]. *)
-    Definition prim_log_weight (h : list X) (x : X) : Primitive
+    Definition prim_log_weight `{lem : ExcludedMiddle} `{ua : Univalence}
+        (hp : forall t h x, derivable_pt_lim (fun s => p s h x) t (p' t h x))
+        (h : list X) (x : X) : Primitive
       := {| prim_fun := fun t => ln (p t h x);
             prim_der := fun t => / p t h x * p' t h x;
             prim_deriv := fun t => derivable_pt_lim_ln_comp _ t _ (hpos t h x) (hp t h x) |}.
 
     (** The cost of a full history, as a function of the parameter. *)
-    Definition prim_cost (h : list X) : Primitive
+    Definition prim_cost `{lem : ExcludedMiddle} `{ua : Univalence}
+        (hc : forall t h, derivable_pt_lim (fun s => c s h) t (c' t h)) (h : list X) : Primitive
       := {| prim_fun := fun t => c t h; prim_der := fun t => c' t h; prim_deriv := fun t => hc t h |}.
 
     (** The log-score as an expression over the parameter. *)
-    Fixpoint score_sexpr (h : list X) : sexpr 1
+    Fixpoint score_sexpr `{lem : ExcludedMiddle} `{ua : Univalence}
+        (hp : forall t h x, derivable_pt_lim (fun s => p s h x) t (p' t h x)) (h : list X) : sexpr 1
       := match h with
          | nil => sx_const 0
-         | x :: h => sx_add (sx_prim (prim_log_weight h x) (sx_var surrogate_param)) (score_sexpr h)
+         | x :: h => sx_add (sx_prim (prim_log_weight hp h x) (sx_var surrogate_param)) (score_sexpr hp h)
          end.
 
     (** The surrogate of [h] with the sampled cost [ĉ], as an expression. *)
-    Definition surrogate_sexpr (chat : R) (h : list X) : sexpr 1
-      := sx_add (sx_mul (score_sexpr h) (sx_const chat))
-           (sx_prim (prim_cost h) (sx_var surrogate_param)).
+    Definition surrogate_sexpr `{lem : ExcludedMiddle} `{ua : Univalence}
+        (hp : forall t h x, derivable_pt_lim (fun s => p s h x) t (p' t h x))
+        (hc : forall t h, derivable_pt_lim (fun s => c s h) t (c' t h))
+        (chat : R) (h : list X) : sexpr 1
+      := sx_add (sx_mul (score_sexpr hp h) (sx_const chat))
+           (sx_prim (prim_cost hc h) (sx_var surrogate_param)).
 
-    Lemma surrogate_sexpr_eval (chat : R) (h : list X) (t : R)
-      : sexpr_eval (surrogate_sexpr chat h) (fun _ => t) = graph_surrogate p c chat h t.
+    Lemma surrogate_sexpr_eval `{lem : ExcludedMiddle} `{ua : Univalence}
+        (hp : forall t h x, derivable_pt_lim (fun s => p s h x) t (p' t h x))
+        (hc : forall t h, derivable_pt_lim (fun s => c s h) t (c' t h))
+        (chat : R) (h : list X) (t : R)
+      : sexpr_eval (surrogate_sexpr hp hc chat h) (fun _ => t) = graph_surrogate p c chat h t.
     Proof.
       unfold surrogate_sexpr, graph_surrogate. cbn. apply (ap (fun v => v * chat + c t h)).
       induction h as [| x h IH]; [reflexivity |]. cbn. rewrite IH. reflexivity.
@@ -104,29 +106,34 @@ Section SurrogateBackprop.
 
     (** The backward pass of [Tensor/Backprop] on the surrogate, seed
         [1], read at the parameter. *)
-    Definition graph_bprop (θ : R) (h : list X) : R
-      := sexpr_gradient (surrogate_sexpr (c θ h) h) (fun _ => θ) surrogate_param.
+    Definition graph_bprop `{lem : ExcludedMiddle} `{ua : Univalence}
+        (hp : forall t h x, derivable_pt_lim (fun s => p s h x) t (p' t h x))
+        (hc : forall t h, derivable_pt_lim (fun s => c s h) t (c' t h)) (θ : R) (h : list X) : R
+      := sexpr_gradient (surrogate_sexpr hp hc (c θ h) h) (fun _ => θ) surrogate_param.
 
-    Lemma score_sexpr_backward (θ a : R) (h : list X)
-      : sexpr_backward (score_sexpr h) (fun _ => θ) a surrogate_param
+    Lemma score_sexpr_backward `{lem : ExcludedMiddle} `{ua : Univalence}
+        (hp : forall t h x, derivable_pt_lim (fun s => p s h x) t (p' t h x)) (θ a : R) (h : list X)
+      : sexpr_backward (score_sexpr hp h) (fun _ => θ) a surrogate_param
         = a * graph_score (p θ) (p' θ) h.
     Proof.
       revert a; induction h as [| x h IH]; intro a.
       - change (0 = a * 0). cring_paths.
       - change (a * (/ p θ h x * p' θ h x) * fbasis 1 (inr tt) surrogate_param
-                + sexpr_backward (score_sexpr h) (fun _ => θ) a surrogate_param
+                + sexpr_backward (score_sexpr hp h) (fun _ => θ) a surrogate_param
                 = a * (p' θ h x / p θ h x + graph_score (p θ) (p' θ) h)).
         rewrite IH, fbasis_at. cbn. cring_paths.
     Qed.
 
-    Theorem graph_bprop_estimator (θ : R) (h : list X)
-      : graph_bprop θ h = graph_estimator (p θ) (p' θ) (c θ) (c' θ) h.
+    Theorem graph_bprop_estimator `{lem : ExcludedMiddle} `{ua : Univalence}
+        (hp : forall t h x, derivable_pt_lim (fun s => p s h x) t (p' t h x))
+        (hc : forall t h, derivable_pt_lim (fun s => c s h) t (c' t h)) (θ : R) (h : list X)
+      : graph_bprop hp hc θ h = graph_estimator (p θ) (p' θ) (c θ) (c' θ) h.
     Proof.
       unfold graph_bprop, sexpr_gradient, surrogate_sexpr, graph_estimator.
-      change (sexpr_backward (score_sexpr h) (fun _ => θ) (1 * c θ h) surrogate_param
+      change (sexpr_backward (score_sexpr hp h) (fun _ => θ) (1 * c θ h) surrogate_param
               + 0 + (1 * c' θ h) * fbasis 1 surrogate_param surrogate_param
               = graph_score (p θ) (p' θ) h * c θ h + c' θ h).
-      rewrite score_sexpr_backward.
+      rewrite (score_sexpr_backward hp).
       change (1 * c θ h * graph_score (p θ) (p' θ) h + 0 + 1 * c' θ h * 1
               = graph_score (p θ) (p' θ) h * c θ h + c' θ h).
       cring_paths.
@@ -134,14 +141,16 @@ Section SurrogateBackprop.
 
     (** Certigrad's [bprop_spec] for the backward pass on the surrogate:
         its expectation is the derivative of the expected cost. *)
-    Theorem graph_bprop_spec (θ : R) (k : nat)
+    Theorem graph_bprop_spec `{lem : ExcludedMiddle} `{ua : Univalence}
+        (hp : forall t h x, derivable_pt_lim (fun s => p s h x) t (p' t h x))
+        (hc : forall t h, derivable_pt_lim (fun s => c s h) t (c' t h)) (θ : R) (k : nat)
       : derivable_pt_lim (fun t => graph_expect p t k nil (c t)) θ
-          (graph_expect p θ k nil (graph_bprop θ)).
+          (graph_expect p θ k nil (graph_bprop hp hc θ)).
     Proof.
       refine (transport (derivable_pt_lim _ θ) _
                 (graph_expect_estimator p (p' θ) c (c' θ) θ (fun h x => Rlt_neq _ (hpos θ h x))
                    (fun h x => hp θ h x) (fun h => hc θ h) k)).
-      apply graph_expect_ext; intro h. exact (graph_bprop_estimator θ h)^.
+      apply graph_expect_ext; intro h. exact (graph_bprop_estimator hp hc θ h)^.
     Qed.
 
   End Backward.
@@ -156,34 +165,39 @@ Section Examples.
 
   Example surrogate_param_at : surrogate_param = inr tt := idpath.
 
-  Context (p p' : R -> list X -> X -> R) (c c' : R -> list X -> R)
-    (hp : forall t h x, derivable_pt_lim (fun s => p s h x) t (p' t h x))
-    (hpos : forall t h x, 0 < p t h x)
-    (hc : forall t h, derivable_pt_lim (fun s => c s h) t (c' t h)).
+  Context (p p' : R -> list X -> X -> R) (c c' : R -> list X -> R) (hpos : forall t h x, 0 < p t h x).
 
-  Example prim_log_weight_der (h : list X) (x : X) (t : R)
-    : prim_der (prim_log_weight p p' hp hpos h x) t = / p t h x * p' t h x
+  Example prim_log_weight_der `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hp : forall t h x, derivable_pt_lim (fun s => p s h x) t (p' t h x))
+      (h : list X) (x : X) (t : R)
+    : prim_der (prim_log_weight p p' hpos hp h x) t = / p t h x * p' t h x
     := idpath.
 
-  Example prim_cost_der (h : list X) (t : R)
+  Example prim_cost_der `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hc : forall t h, derivable_pt_lim (fun s => c s h) t (c' t h)) (h : list X) (t : R)
     : prim_der (prim_cost c c' hc h) t = c' t h
     := idpath.
 
-  Example score_sexpr_one (x : X)
-    : score_sexpr p p' hp hpos (x :: nil)
-      = sx_add (sx_prim (prim_log_weight p p' hp hpos nil x) (sx_var surrogate_param))
+  Example score_sexpr_one `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hp : forall t h x, derivable_pt_lim (fun s => p s h x) t (p' t h x)) (x : X)
+    : score_sexpr p p' hpos hp (x :: nil)
+      = sx_add (sx_prim (prim_log_weight p p' hpos hp nil x) (sx_var surrogate_param))
           (sx_const 0)
     := idpath.
 
-  Example surrogate_sexpr_nil (chat : R)
-    : surrogate_sexpr p p' c c' hp hpos hc chat nil
+  Example surrogate_sexpr_nil `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hp : forall t h x, derivable_pt_lim (fun s => p s h x) t (p' t h x))
+      (hc : forall t h, derivable_pt_lim (fun s => c s h) t (c' t h)) (chat : R)
+    : surrogate_sexpr p p' c c' hpos hp hc chat nil
       = sx_add (sx_mul (sx_const 0) (sx_const chat))
           (sx_prim (prim_cost c c' hc nil) (sx_var surrogate_param))
     := idpath.
 
   (** On the empty history only the cost is differentiated. *)
-  Example graph_bprop_nil (θ : R)
-    : graph_bprop p p' c c' hp hpos hc θ nil = c' θ nil.
+  Example graph_bprop_nil `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hp : forall t h x, derivable_pt_lim (fun s => p s h x) t (p' t h x))
+      (hc : forall t h, derivable_pt_lim (fun s => c s h) t (c' t h)) (θ : R)
+    : graph_bprop p p' c c' hpos hp hc θ nil = c' θ nil.
   Proof.
     unfold graph_bprop, sexpr_gradient.
     change (0 + 0 + 1 * c' θ nil * fbasis 1 surrogate_param surrogate_param
@@ -192,5 +206,3 @@ Section Examples.
   Qed.
 
 End Examples.
-
-End Classical.

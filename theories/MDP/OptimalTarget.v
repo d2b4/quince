@@ -34,11 +34,6 @@ From Quince.MDP Require Import Pmf PmfExpectation PmfVariance
   PerformanceDifference BellmanOptimal OptimalPolicy OptimalSimulation.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section OptimalTarget.
 
   Context `{Funext} {X : Type} `{Finite X} {A : X -> Type} `{forall s, Finite (A s)}
@@ -49,13 +44,16 @@ Section OptimalTarget.
 
   (** * 1. The target and its bound *)
 
-  Definition opt_target (x : X) (a : A x) (y : X) : R := reward x a y + γ * Vt y.
+  Definition opt_target `{lem : ExcludedMiddle} `{ua : Univalence}
+      (x : X) (a : A x) (y : X) : R := reward x a y + γ * Vt y.
 
-  Definition opt_var (x : X) (a : A x) : R := pmf_variance (t x a) (opt_target x a).
+  Definition opt_var `{lem : ExcludedMiddle} `{ua : Univalence}
+      (x : X) (a : A x) : R := pmf_variance (t x a) (opt_target x a).
 
   (** The pair deviation at [V*_t] is the difference of the two models'
       means of the target. *)
-  Lemma pair_dev_target (u : forall s, A s -> Pmf X) (x : X) (a : A x)
+  Lemma pair_dev_target `{lem : ExcludedMiddle} `{ua : Univalence}
+      (u : forall s, A s -> Pmf X) (x : X) (a : A x)
     : pair_dev t u reward γ Vt x a
       = pmf_expect (u x a) (opt_target x a) - pmf_expect (t x a) (opt_target x a).
   Proof.
@@ -63,9 +61,10 @@ Section OptimalTarget.
     rewrite !pmf_expect_plus, !pmf_expect_scal. cring_paths.
   Qed.
 
-  Context (ρ : R) (hρ : forall s a y, Rabs (reward s a y) ≤ ρ).
+  Context (ρ : R).
 
-  Lemma opt_target_bound (x : X) (a : A x) (y : X)
+  Lemma opt_target_bound `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hρ : forall s a y, Rabs (reward s a y) ≤ ρ) (x : X) (a : A x) (y : X)
     : Rabs (opt_target x a y) ≤ ρ * / (1 - γ).
   Proof.
     pose proof (greedy_merely inh t reward γ Vt) as gt.
@@ -83,17 +82,17 @@ Section OptimalTarget.
 
   (** * 2. Examples *)
 
-  Example opt_target_at (x : X) (a : A x) (y : X)
+  Example opt_target_at `{lem : ExcludedMiddle} `{ua : Univalence} (x : X) (a : A x) (y : X)
     : opt_target x a y = reward x a y + γ * Vt y.
   Proof. reflexivity. Qed.
 
-  Example opt_var_nonneg (x : X) (a : A x) : 0 ≤ opt_var x a.
+  Example opt_var_nonneg `{lem : ExcludedMiddle} `{ua : Univalence}
+      (x : X) (a : A x) : 0 ≤ opt_var x a.
   Proof. exact (pmf_variance_nonneg _ _). Qed.
 
   (** With the true model as the second, the pair deviation is zero. *)
-  Example pair_dev_target_self (x : X) (a : A x) : pair_dev t t reward γ Vt x a = 0.
+  Example pair_dev_target_self `{lem : ExcludedMiddle} `{ua : Univalence}
+      (x : X) (a : A x) : pair_dev t t reward γ Vt x a = 0.
   Proof. rewrite pair_dev_target. cring_paths. Qed.
 
 End OptimalTarget.
-
-End Classical.

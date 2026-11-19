@@ -41,11 +41,6 @@ From Quince.MDP Require Import Pmf PmfExpectation BellmanOptimal OptimalPolicy
   OptimalSampleBudget.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Value iteration from zero *)
 
 Section Iterates.
@@ -57,14 +52,15 @@ Section Iterates.
   Local Notation V := (opt_value inh t reward γ hγ0 hγ1).
 
   (** The [k]th iterate of the Bellman optimality operator from [0]. *)
-  Definition value_iterate (k : nat) : X -> R
+  Definition value_iterate `{lem : ExcludedMiddle} `{ua : Univalence} (k : nat) : X -> R
     := nat_iter k (bellman_max_op inh t reward γ) (fun _ => 0).
 
-  Context (ρ : R) (hρ0 : 0 ≤ ρ) (hρ : forall s a y, Rabs (reward s a y) ≤ ρ).
+  Context (ρ : R) (hρ0 : 0 ≤ ρ).
 
   Local Notation B := (ρ * / (1 - γ)).
 
-  Lemma opt_value_abs_bound (s : X) : Rabs (V s) ≤ B.
+  Lemma opt_value_abs_bound `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hρ : forall s a y, Rabs (reward s a y) ≤ ρ) (s : X) : Rabs (V s) ≤ B.
   Proof.
     pose proof (greedy_merely inh t reward γ V) as g. strip_truncations. destruct g as [σ g].
     rewrite <- (greedy_ltv inh t reward γ hγ0 hγ1 σ g).
@@ -72,7 +68,9 @@ Section Iterates.
   Qed.
 
   (** Lemma 1 for value iteration: [‖V_k - V*‖ ≤ γᵏ B]. *)
-  Theorem value_iterate_dist (k : nat) : sup_dist (value_iterate k) V ≤ pow γ k * B.
+  Theorem value_iterate_dist `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hρ : forall s a y, Rabs (reward s a y) ≤ ρ)
+      (k : nat) : sup_dist (value_iterate k) V ≤ pow γ k * B.
   Proof.
     pose proof (iscontraction_bellman_max_op inh t reward γ hγ0 hγ1).
     refine (Rle_trans _ _ _ (iter_fixed_dist sup_dist γ (bellman_max_op inh t reward γ)
@@ -83,7 +81,7 @@ Section Iterates.
       change (0 < 1 - γ); linarith. }
     apply (sup_dist_le _ _ _ hB). intros s. unfold Rdist.
     rewrite (ltac:(cring_paths) : 0 - V s = - V s), Rabs_Ropp.
-    exact (opt_value_abs_bound s).
+    exact (opt_value_abs_bound hρ s).
   Qed.
 
 End Iterates.
@@ -91,7 +89,8 @@ End Iterates.
 (** * 2. The number of iterations *)
 
 (** [k ≥ ln(1/c)/ln(1/γ)] gives [γᵏ ≤ c]. *)
-Lemma pow_le_of_count (γ c : R) (hγ0 : 0 < γ) (hγ1 : γ < 1) (hc : 0 < c) (k : nat)
+Lemma pow_le_of_count `{lem : ExcludedMiddle} `{ua : Univalence}
+    (γ c : R) (hγ0 : 0 < γ) (hγ1 : γ < 1) (hc : 0 < c) (k : nat)
   (hk : ln (/ c) * / ln (/ γ) ≤ INR k)
   : pow γ k ≤ c.
 Proof.
@@ -109,7 +108,8 @@ Proof.
 Qed.
 
 (** [k ≥ ln(B/ε)/ln(1/γ)] gives [γᵏ B ≤ ε] for [B = ρ/(1 - γ)]. *)
-Lemma iterate_count_le (γ ρ ε : R) (hγ : 0 < γ) (hγ1 : γ < 1) (hρ0 : 0 < ρ) (hε : 0 < ε)
+Lemma iterate_count_le `{lem : ExcludedMiddle} `{ua : Univalence}
+    (γ ρ ε : R) (hγ : 0 < γ) (hγ1 : γ < 1) (hρ0 : 0 < ρ) (hε : 0 < ε)
   (k : nat) (hk : ln (ρ * / (1 - γ) / ε) * / ln (/ γ) ≤ INR k)
   : pow γ k * (ρ * / (1 - γ)) ≤ ε.
 Proof.
@@ -134,20 +134,15 @@ Qed.
 
 Section PluginIterates.
 
-  Context {Ω : Type} `{IsSigmaAlgebra Ω}
-    (P : (Ω -> HProp) -> R) `{!IsProbabilityMeasure P}.
+  Context {Ω : Type} `{IsSigmaAlgebra Ω} (P : (Ω -> HProp) -> R).
 
   Context {X : Type} `{Finite X} {A : X -> Type} `{forall s, Finite (A s)}
     (inh : forall s, merely (A s)) (t : forall s, A s -> Pmf X)
     (reward : forall s, A s -> X -> R) (γ : R) (hγ0 : 0 ≤ γ) (hγ1 : γ < 1).
 
-  Context (n : nat) (Y : forall s, A s -> nat -> Ω -> X)
-    (hYm : forall s a (g : X -> R) k, IsMeasurableMap (fun ω => g (Y s a k ω)))
-    (hYi : forall s a (g : X -> R), IndependentRVSeq P (fun k ω => g (Y s a k ω)))
-    (hYe : forall s a (g : X -> R) k,
-           expectation P (fun ω => g (Y s a k ω)) = pmf_expect (t s a) g).
+  Context (n : nat) (Y : forall s, A s -> nat -> Ω -> X).
 
-  Context (ρ : R) (hρ0 : 0 < ρ) (hρ : forall s a y, Rabs (reward s a y) ≤ ρ).
+  Context (ρ : R) (hρ0 : 0 < ρ).
 
   Local Notation Vt := (opt_value inh t reward γ hγ0 hγ1).
   Local Notation N := (INR (S n)).
@@ -159,7 +154,14 @@ Section PluginIterates.
       [1 - δ], [k] steps of value iteration on the plug-in model are
       within [2ε] of [V*], once [N ≥ β³L], [N ≥ 100 ρ² β³ L / ε²] and
       [γᵏ B ≤ ε]. *)
-  Theorem value_iterate_budget (δ ε : R) (hδ0 : 0 < δ) (hδ1 : δ < 1) (hε : 0 < ε) (s0 : X)
+  Theorem value_iterate_budget `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+      (hYm : forall s a (g : X -> R) k, IsMeasurableMap (fun ω => g (Y s a k ω)))
+      (hYi : forall s a (g : X -> R), IndependentRVSeq P (fun k ω => g (Y s a k ω)))
+      (hYe : forall s a (g : X -> R) k,
+           expectation P (fun ω => g (Y s a k ω)) = pmf_expect (t s a) g)
+      (hρ : forall s a y, Rabs (reward s a y) ≤ ρ)
+      (δ ε : R) (hδ0 : 0 < δ) (hδ1 : δ < 1) (hε : 0 < ε) (s0 : X)
     (hN : β * β * β * level δ ≤ N)
     (hNε : 100 * (ρ * ρ) * (β * β * β) * level δ ≤ ε * ε * N)
     (k : nat) (hk : pow γ k * B ≤ ε)
@@ -184,7 +186,14 @@ Section PluginIterates.
 
   (** With the count of iterations: for [0 < γ],
       [k ≥ ln(B/ε)/ln(1/γ)] gives [γᵏ B ≤ ε]. *)
-  Corollary value_iterate_budget_count (δ ε : R) (hδ0 : 0 < δ) (hδ1 : δ < 1) (hε : 0 < ε)
+  Corollary value_iterate_budget_count `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+      (hYm : forall s a (g : X -> R) k, IsMeasurableMap (fun ω => g (Y s a k ω)))
+      (hYi : forall s a (g : X -> R), IndependentRVSeq P (fun k ω => g (Y s a k ω)))
+      (hYe : forall s a (g : X -> R) k,
+           expectation P (fun ω => g (Y s a k ω)) = pmf_expect (t s a) g)
+      (hρ : forall s a y, Rabs (reward s a y) ≤ ρ)
+      (δ ε : R) (hδ0 : 0 < δ) (hδ1 : δ < 1) (hε : 0 < ε)
     (s0 : X) (hγ : 0 < γ)
     (hN : β * β * β * level δ ≤ N)
     (hNε : 100 * (ρ * ρ) * (β * β * β) * level δ ≤ ε * ε * N)
@@ -193,7 +202,7 @@ Section PluginIterates.
           * forall ω, E ω -> forall s,
               Rabs (value_iterate inh (plugin n Y ω) reward γ k s - Vt s) ≤ 2 * ε)%type }.
   Proof.
-    refine (value_iterate_budget δ ε hδ0 hδ1 hε s0 hN hNε k _).
+    refine (value_iterate_budget hYm hYi hYe hρ δ ε hδ0 hδ1 hε s0 hN hNε k _).
     exact (iterate_count_le γ ρ ε hγ hγ1 hρ0 hε k hk).
   Qed.
 
@@ -202,17 +211,17 @@ End PluginIterates.
 (** * 4. Examples *)
 
 (** No iterations leave the zero function. *)
-Example value_iterate_zero `{Funext} {X : Type} `{Finite X} {A : X -> Type}
+Example value_iterate_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{Funext} {X : Type} `{Finite X} {A : X -> Type}
   `{forall s, Finite (A s)} (inh : forall s, merely (A s)) (t : forall s, A s -> Pmf X)
   (reward : forall s, A s -> X -> R) (γ : R) (s : X)
   : value_iterate inh t reward γ 0 s = 0.
 Proof. reflexivity. Qed.
 
 (** One iteration is the best expected one-step reward. *)
-Example value_iterate_one `{Funext} {X : Type} `{Finite X} {A : X -> Type}
+Example value_iterate_one `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{Funext} {X : Type} `{Finite X} {A : X -> Type}
   `{forall s, Finite (A s)} (inh : forall s, merely (A s)) (t : forall s, A s -> Pmf X)
   (reward : forall s, A s -> X -> R) (γ : R) (s : X)
   : value_iterate inh t reward γ 1 s = bellman_max_op inh t reward γ (fun _ => 0) s.
 Proof. reflexivity. Qed.
-
-End Classical.

@@ -100,8 +100,8 @@ Section Noise.
   Lemma qtarget_bounds_at (k : nat) (sa : {s : X & A s}) (x : X) (z : Ω)
     : (- B ≤ qtarget inh reward γ (Q k z) sa x) * (qtarget inh reward γ (Q k z) sa x ≤ B).
   Proof.
-    exact (qtarget_bounds inh reward γ Rm B hγ hR hB (Q k z)
-             (fun sa' => qlearn_bounds inh reward γ ns alpha Q0 Rm B hγ hR hQ0 hB ha k sa' z) sa x).
+    exact (qtarget_bounds inh reward γ Rm B hγ hB hR (Q k z)
+             (fun sa' => qlearn_bounds inh reward γ ns alpha Q0 Rm B hγ hB ha hR hQ0 k sa' z) sa x).
   Qed.
 
   Lemma qtarget_abs_le (k : nat) (sa : {s : X & A s}) (x : X) (z : Ω)

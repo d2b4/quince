@@ -46,11 +46,6 @@ From Quince.MDP Require Import Pmf PmfExpectation BellmanOptimal QValues Optimal
   OptimalSampleBudget SampleBudgetIterates.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Q-value iteration from zero *)
 
 Section QIterates.
@@ -63,14 +58,15 @@ Section QIterates.
   Local Notation Q := (opt_q inh t reward γ hγ0 hγ1).
 
   (** The [k]th iterate of the Bellman operator on Q-functions from [0]. *)
-  Definition q_iterate (k : nat) : {s : X & A s} -> R
+  Definition q_iterate `{lem : ExcludedMiddle} `{ua : Univalence} (k : nat) : {s : X & A s} -> R
     := nat_iter k (bellman_q inh t reward γ) (fun _ => 0).
 
-  Context (ρ : R) (hρ0 : 0 ≤ ρ) (hρ : forall s a y, Rabs (reward s a y) ≤ ρ).
+  Context (ρ : R) (hρ0 : 0 ≤ ρ).
 
   Local Notation B := (ρ * / (1 - γ)).
 
-  Lemma opt_q_abs_bound (sa : {s : X & A s}) : Rabs (Q sa) ≤ B.
+  Lemma opt_q_abs_bound `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hρ : forall s a y, Rabs (reward s a y) ≤ ρ) (sa : {s : X & A s}) : Rabs (Q sa) ≤ B.
   Proof.
     destruct sa as [s a]. rewrite opt_q_act_value. unfold act_value.
     refine (Rle_trans _ _ _ (Rabs_triang _ _) _).
@@ -85,7 +81,9 @@ Section QIterates.
   Qed.
 
   (** Lemma 1 for Q-value iteration: [‖Q_k - Q*‖ ≤ γᵏ B]. *)
-  Theorem q_iterate_dist (k : nat) : sup_dist (q_iterate k) Q ≤ pow γ k * B.
+  Theorem q_iterate_dist `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hρ : forall s a y, Rabs (reward s a y) ≤ ρ)
+      (k : nat) : sup_dist (q_iterate k) Q ≤ pow γ k * B.
   Proof.
     pose proof (iscontraction_bellman_q inh t reward γ hγ0 hγ1).
     refine (Rle_trans _ _ _ (iter_fixed_dist sup_dist γ (bellman_q inh t reward γ)
@@ -96,7 +94,7 @@ Section QIterates.
       change (0 < 1 - γ); linarith. }
     apply (sup_dist_le _ _ _ hB). intros sa. unfold Rdist.
     rewrite (ltac:(cring_paths) : 0 - Q sa = - Q sa), Rabs_Ropp.
-    exact (opt_q_abs_bound sa).
+    exact (opt_q_abs_bound hρ sa).
   Qed.
 
 End QIterates.
@@ -109,20 +107,15 @@ End QIterates.
 
 Section PluginQIterates.
 
-  Context {Ω : Type} `{IsSigmaAlgebra Ω}
-    (P : (Ω -> HProp) -> R) `{!IsProbabilityMeasure P}.
+  Context {Ω : Type} `{IsSigmaAlgebra Ω} (P : (Ω -> HProp) -> R).
 
   Context {X : Type} `{Finite X} {A : X -> Type} `{forall s, Finite (A s)}
     (inh : forall s, merely (A s)) (t : forall s, A s -> Pmf X)
     (reward : forall s, A s -> X -> R) (γ : R) (hγ0 : 0 ≤ γ) (hγ1 : γ < 1).
 
-  Context (n : nat) (Y : forall s, A s -> nat -> Ω -> X)
-    (hYm : forall s a (g : X -> R) k, IsMeasurableMap (fun ω => g (Y s a k ω)))
-    (hYi : forall s a (g : X -> R), IndependentRVSeq P (fun k ω => g (Y s a k ω)))
-    (hYe : forall s a (g : X -> R) k,
-           expectation P (fun ω => g (Y s a k ω)) = pmf_expect (t s a) g).
+  Context (n : nat) (Y : forall s, A s -> nat -> Ω -> X).
 
-  Context (ρ : R) (hρ0 : 0 < ρ) (hρ : forall s a y, Rabs (reward s a y) ≤ ρ).
+  Context (ρ : R) (hρ0 : 0 < ρ).
 
   Local Notation Vt := (opt_value inh t reward γ hγ0 hγ1).
   Local Notation Qt := (opt_q inh t reward γ hγ0 hγ1).
@@ -136,7 +129,8 @@ Section PluginQIterates.
 
   (** Off the union, every pair deviation at [V*_t] is within the
       radius. *)
-  Lemma pair_dev_off_budget (L : R) (ω : Ω) (hω : ~ budget_event L ω) (x : X) (a : A x)
+  Lemma pair_dev_off_budget `{lem : ExcludedMiddle} `{ua : Univalence}
+      (L : R) (ω : Ω) (hω : ~ budget_event L ω) (x : X) (a : A x)
     : Rabs (pair_dev t (plugin n Y ω) reward γ Vt x a) ≤ dev_radius γ n ρ L.
   Proof.
     rewrite (pair_dev_plugin inh t reward γ hγ0 hγ1 n Y ω x a).
@@ -149,7 +143,14 @@ Section PluginQIterates.
 
   (** With probability at least [1 - δ], the plug-in model's [Q*] is
       within [2ε] of the true one. *)
-  Theorem opt_q_budget (δ ε : R) (hδ0 : 0 < δ) (hδ1 : δ < 1) (hε : 0 < ε) (s0 : X)
+  Theorem opt_q_budget `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+      (hYm : forall s a (g : X -> R) k, IsMeasurableMap (fun ω => g (Y s a k ω)))
+      (hYi : forall s a (g : X -> R), IndependentRVSeq P (fun k ω => g (Y s a k ω)))
+      (hYe : forall s a (g : X -> R) k,
+           expectation P (fun ω => g (Y s a k ω)) = pmf_expect (t s a) g)
+      (hρ : forall s a y, Rabs (reward s a y) ≤ ρ)
+      (δ ε : R) (hδ0 : 0 < δ) (hδ1 : δ < 1) (hε : 0 < ε) (s0 : X)
     (hN : β * β * β * level δ ≤ N)
     (hNε : 100 * (ρ * ρ) * (β * β * β) * level δ ≤ ε * ε * N)
     : { E : Ω -> HProp & (is_measurable E * (1 - δ ≤ P E)
@@ -176,7 +177,14 @@ Section PluginQIterates.
   (** Theorem 1: with probability at least [1 - δ], [k] steps of
       Q-value iteration on the plug-in model are within [3ε] of [Q*],
       once [N ≥ β³L], [N ≥ 100 ρ² β³ L / ε²] and [γᵏ B ≤ ε]. *)
-  Theorem q_iterate_budget (δ ε : R) (hδ0 : 0 < δ) (hδ1 : δ < 1) (hε : 0 < ε) (s0 : X)
+  Theorem q_iterate_budget `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+      (hYm : forall s a (g : X -> R) k, IsMeasurableMap (fun ω => g (Y s a k ω)))
+      (hYi : forall s a (g : X -> R), IndependentRVSeq P (fun k ω => g (Y s a k ω)))
+      (hYe : forall s a (g : X -> R) k,
+           expectation P (fun ω => g (Y s a k ω)) = pmf_expect (t s a) g)
+      (hρ : forall s a y, Rabs (reward s a y) ≤ ρ)
+      (δ ε : R) (hδ0 : 0 < δ) (hδ1 : δ < 1) (hε : 0 < ε) (s0 : X)
     (hN : β * β * β * level δ ≤ N)
     (hNε : 100 * (ρ * ρ) * (β * β * β) * level δ ≤ ε * ε * N)
     (k : nat) (hk : pow γ k * B ≤ ε)
@@ -184,7 +192,7 @@ Section PluginQIterates.
           * forall ω, E ω -> forall s a,
               Rabs (q_iterate inh (plugin n Y ω) reward γ k (s; a) - Qt (s; a)) ≤ 3 * ε)%type }.
   Proof.
-    destruct (opt_q_budget δ ε hδ0 hδ1 hε s0 hN hNε) as [E [[mE pE] hE]].
+    destruct (opt_q_budget hYm hYi hYe hρ δ ε hδ0 hδ1 hε s0 hN hNε) as [E [[mE pE] hE]].
     refine (E; (mE, pE, _)). intros ω hω s a.
     pose proof (hE ω hω s a) as h2. set (u := plugin n Y ω) in *.
     pose proof (Rle_trans _ _ _ (coord_le_sup_dist _ _ (s; a))
@@ -200,7 +208,14 @@ Section PluginQIterates.
 
   (** With the count of iterations: for [0 < γ],
       [k ≥ ln(B/ε)/ln(1/γ)] gives [γᵏ B ≤ ε]. *)
-  Corollary q_iterate_budget_count (δ ε : R) (hδ0 : 0 < δ) (hδ1 : δ < 1) (hε : 0 < ε)
+  Corollary q_iterate_budget_count `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+      (hYm : forall s a (g : X -> R) k, IsMeasurableMap (fun ω => g (Y s a k ω)))
+      (hYi : forall s a (g : X -> R), IndependentRVSeq P (fun k ω => g (Y s a k ω)))
+      (hYe : forall s a (g : X -> R) k,
+           expectation P (fun ω => g (Y s a k ω)) = pmf_expect (t s a) g)
+      (hρ : forall s a y, Rabs (reward s a y) ≤ ρ)
+      (δ ε : R) (hδ0 : 0 < δ) (hδ1 : δ < 1) (hε : 0 < ε)
     (s0 : X) (hγ : 0 < γ)
     (hN : β * β * β * level δ ≤ N)
     (hNε : 100 * (ρ * ρ) * (β * β * β) * level δ ≤ ε * ε * N)
@@ -209,7 +224,7 @@ Section PluginQIterates.
           * forall ω, E ω -> forall s a,
               Rabs (q_iterate inh (plugin n Y ω) reward γ k (s; a) - Qt (s; a)) ≤ 3 * ε)%type }.
   Proof.
-    refine (q_iterate_budget δ ε hδ0 hδ1 hε s0 hN hNε k _).
+    refine (q_iterate_budget hYm hYi hYe hρ δ ε hδ0 hδ1 hε s0 hN hNε k _).
     exact (iterate_count_le γ ρ ε hγ hγ1 hρ0 hε k hk).
   Qed.
 
@@ -218,17 +233,17 @@ End PluginQIterates.
 (** * 3. Examples *)
 
 (** No iterations leave the zero Q-function. *)
-Example q_iterate_zero `{Funext} {X : Type} `{Finite X} {A : X -> Type}
+Example q_iterate_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{Funext} {X : Type} `{Finite X} {A : X -> Type}
   `{forall s, Finite (A s)} (inh : forall s, merely (A s)) (t : forall s, A s -> Pmf X)
   (reward : forall s, A s -> X -> R) (γ : R) (s : X) (a : A s)
   : q_iterate inh t reward γ 0 (s; a) = 0.
 Proof. reflexivity. Qed.
 
 (** One iteration is the expected one-step reward of the pair. *)
-Example q_iterate_one `{Funext} {X : Type} `{Finite X} {A : X -> Type}
+Example q_iterate_one `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{Funext} {X : Type} `{Finite X} {A : X -> Type}
   `{forall s, Finite (A s)} (inh : forall s, merely (A s)) (t : forall s, A s -> Pmf X)
   (reward : forall s, A s -> X -> R) (γ : R) (s : X) (a : A s)
   : q_iterate inh t reward γ 1 (s; a) = bellman_q inh t reward γ (fun _ => 0) (s; a).
 Proof. reflexivity. Qed.
-
-End Classical.
