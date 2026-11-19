@@ -21,15 +21,10 @@ From Quince.Hierarchy Require Import Operations Notations CRingTactic CFieldTact
 From Quince.Reals Require Import Axioms Order.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
-Lemma add_sub : forall a b : R, a + b - a = b.
+Lemma add_sub `{ua : Univalence} : forall a b : R, a + b - a = b.
 Proof. intros. cring_paths. Qed.
 
-Theorem snr_from_rsq : forall ESS RSS TSS : R,
+Theorem snr_from_rsq `{lem : ExcludedMiddle} `{ua : Univalence} : forall ESS RSS TSS : R,
   TSS = ESS + RSS ->
   0 < TSS -> 0 < RSS ->
   ESS / RSS = (ESS / TSS) / (1 - ESS / TSS).
@@ -40,7 +35,7 @@ Proof.
   rewrite e. cfield_lra.
 Qed.
 
-Theorem rsq_from_snr : forall ESS RSS TSS : R,
+Theorem rsq_from_snr `{lem : ExcludedMiddle} `{ua : Univalence} : forall ESS RSS TSS : R,
   TSS = ESS + RSS ->
   0 < TSS -> 0 < RSS ->
   ESS / TSS = (ESS / RSS) / (1 + ESS / RSS).
@@ -50,5 +45,3 @@ Proof.
   assert (e : 1 + ESS / RSS = (ESS + RSS) / RSS) by cfield_lra.
   rewrite e. cfield_lra.
 Qed.
-
-End Classical.

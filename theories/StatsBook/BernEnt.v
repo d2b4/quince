@@ -19,12 +19,6 @@ From Quince.Analysis Require Import Exp Ln.
 From Quince.StatsBook Require Import StatsLibBern.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
-Theorem bern_ent (p : R) : H_bern p = - (p * ln p + (1 - p) * ln (1 - p)).
+Theorem bern_ent `{lem : ExcludedMiddle} `{ua : Univalence}
+  (p : R) : H_bern p = - (p * ln p + (1 - p) * ln (1 - p)).
 Proof. unfold H_bern. rewrite bern_pmf_0, bern_pmf_1. cring_paths. Qed.
-
-End Classical.

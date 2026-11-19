@@ -20,12 +20,8 @@ From Quince.Reals Require Import Axioms Order.
 From Quince.StatsBook Require Import StatsLibCov.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
-Theorem corr_ind : forall E_XY E_X E_Y sigma_X sigma_Y : R,
+Theorem corr_ind `{lem : ExcludedMiddle} `{ua : Univalence}
+  : forall E_XY E_X E_Y sigma_X sigma_Y : R,
   E_XY = E_X * E_Y ->
   0 < sigma_X ->
   0 < sigma_Y ->
@@ -36,5 +32,3 @@ Proof.
   rewrite H.
   cfield_lra.
 Qed.
-
-End Classical.

@@ -13,11 +13,6 @@ From Quince.Hierarchy Require Import Operations Notations.
 From Quince.Reals Require Import Axioms.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** Covariance via partition: Cov(X,Y) = E[XY] - E[X]*E[Y]. *)
 Definition cov (E_XY E_X E_Y : R) : R :=
   E_XY - E_X * E_Y.
@@ -32,7 +27,6 @@ Definition var_centered (E_X2 E_X : R) : R :=
   E_X2 - 2 * E_X * E_X + E_X * E_X.
 
 (** Correlation coefficient: rho(X,Y) = Cov(X,Y) / (sigma_X * sigma_Y). *)
-Definition correlation (Cov_XY sigma_X sigma_Y : R) : R :=
+Definition correlation `{lem : ExcludedMiddle} `{ua : Univalence}
+  (Cov_XY sigma_X sigma_Y : R) : R :=
   Cov_XY / (sigma_X * sigma_Y).
-
-End Classical.

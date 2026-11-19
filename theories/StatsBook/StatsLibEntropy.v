@@ -22,29 +22,30 @@ From Quince.Reals Require Import Axioms Derived Order Inequalities Sum.
 From Quince.Analysis Require Import Ln.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Entropy, divergence, cross-entropy *)
 
 (** H(P) = - sum p(i) ln p(i). *)
-Definition H_disc (f : nat -> R) (n : nat) : R := - sum_f_R0 (fun i => f i * ln (f i)) n.
+Definition H_disc `{lem : ExcludedMiddle} `{ua : Univalence}
+  (f : nat -> R) (n : nat) : R := - sum_f_R0 (fun i => f i * ln (f i)) n.
 
 (** KL(P || Q) = sum p(i) ln (p(i) / q(i)). *)
-Definition KL_disc (p q : nat -> R) (n : nat) : R := sum_f_R0 (fun i => p i * ln (p i / q i)) n.
+Definition KL_disc `{lem : ExcludedMiddle} `{ua : Univalence}
+  (p q : nat -> R) (n : nat) : R := sum_f_R0 (fun i => p i * ln (p i / q i)) n.
 
 (** H(P, Q) = - sum p(i) ln q(i). *)
-Definition H_cross_disc (p q : nat -> R) (n : nat) : R := - sum_f_R0 (fun i => p i * ln (q i)) n.
+Definition H_cross_disc `{lem : ExcludedMiddle} `{ua : Univalence}
+  (p q : nat -> R) (n : nat) : R := - sum_f_R0 (fun i => p i * ln (q i)) n.
 
-Example H_disc_O (f : nat -> R) : H_disc f O = - (0 + f O * ln (f O)) := idpath.
-Example KL_disc_O (p q : nat -> R) : KL_disc p q O = 0 + p O * ln (p O / q O) := idpath.
-Example H_cross_disc_O (p q : nat -> R) : H_cross_disc p q O = - (0 + p O * ln (q O)) := idpath.
+Example H_disc_O `{lem : ExcludedMiddle} `{ua : Univalence}
+  (f : nat -> R) : H_disc f O = - (0 + f O * ln (f O)) := idpath.
+Example KL_disc_O `{lem : ExcludedMiddle} `{ua : Univalence}
+  (p q : nat -> R) : KL_disc p q O = 0 + p O * ln (p O / q O) := idpath.
+Example H_cross_disc_O `{lem : ExcludedMiddle} `{ua : Univalence}
+  (p q : nat -> R) : H_cross_disc p q O = - (0 + p O * ln (q O)) := idpath.
 
 (** * 2. Order *)
 
-Lemma sum_f_R0_nonpos (f : nat -> R) (n : nat)
+Lemma sum_f_R0_nonpos `{ua : Univalence} (f : nat -> R) (n : nat)
   : (forall i, (i <= n)%nat -> f i ≤ 0) -> sum_f_R0 f n ≤ 0.
 Proof.
   intro h. refine (Rle_rewrite_r _ (sum_Rle f (fun _ => 0) n h)).
@@ -52,7 +53,8 @@ Proof.
 Qed.
 
 (** Each term of the divergence is at least p(i) - q(i). *)
-Lemma KL_term_lower (p q : R) : 0 < p -> 0 < q -> p - q ≤ p * ln (p / q).
+Lemma KL_term_lower `{lem : ExcludedMiddle} `{ua : Univalence}
+  (p q : R) : 0 < p -> 0 < q -> p - q ≤ p * ln (p / q).
 Proof.
   intros Hp Hq.
   pose proof (ln_le_sub1 (q / p) (Rdiv_pos _ _ Hq Hp)) as Hln.
@@ -61,5 +63,3 @@ Proof.
   rewrite (ln_div _ _ Hp Hq).
   refine (Rle_rewrite_r _ (Rle_rewrite_l _ H)); [cring_paths | cfield_lra].
 Qed.
-
-End Classical.

@@ -276,3 +276,40 @@ approved by the owner; it changes what the route's plan assesses first.
    `Rle` as it is, and ask the owner.
 4. **Not asked now:** naming weaker principles (LPO, for example) for
    the positive theorems that remain; note candidates in the plan.
+
+## 2026-11-19: pause the constructive route; dissolve the sections; a `PropExt` trial
+
+Relayed by another session on 2026-11-19, with the owner's words,
+answering the backlog's two questions of that day on the constructive
+route ([the plan](../plans/reals-constructive-route.md), "Piece 0: the
+trial" and "Piece 3, the measurement"):
+
+1. **Pause the constructive route after piece 1.** The measured gains are small:
+   - `Rabs` and `Rinv` together free at most 94 theorems directly;
+   - division by a positive element frees at most 7 of the 407 statements that apply `R_inv`;
+   - `linarith` on stable goals frees at most 9;
+   - the stable `Rle` frees none by itself.
+
+   Analysis stays classical, with excluded middle stated per theorem. `Rle` stays `lt_or_eq`, so the three questions of the stable-`Rle` trial need no answer.
+   - Record the final counts in the plan.
+   - Mark the plan paused, with its measurements, so it can be taken up again.
+   - Keep the check that excluded middle is used (step (19)).
+2. **Dissolve the remaining `Section Classical` blocks now,** not "after the route": each theorem binds `` `{ExcludedMiddle} `` and `` `{Univalence} `` itself, per theorem, as decided on 2026-11-18 (late), item 4.
+   - You judge the batching.
+   - The check of step (19) guards every binder.
+3. **A scratch trial: `PropExt` and `Funext` in place of `Univalence`.** `Univalence` is on 2,820 theorems only because equality of cuts uses `path_iff_hprop`, which Coq-HoTT proves only under `Univalence` (`HoTT/Universes/TruncType.v`, line 156), together with `path_forall`.
+   - Try a hypothesis class for propositional extensionality, say `PropExt`, with an instance from `Univalence` so that Coq-HoTT's results still connect.
+   - Have `path_cut` (`Numbers/Cuts.v`) take `PropExt` and `Funext` instead of `Univalence`, and let the change spread by inference.
+   - Count, with the command, the theorems that take `Univalence`, `PropExt` and `Funext`, before and after.
+   - If the change is mechanical, land it. If not, record what breaks in the backlog and ask the owner.
+   - It is a hypothesis class, not an axiom, and no global instance.
+4. **Unchanged:**
+   - no axioms;
+   - no global instances;
+   - opaque operations;
+   - the selection order;
+   - the audit fix, the checks batch, the stale wording and the import rule of 2026-11-18 (late), items 5–8.
+
+Recorded on landing: the plan is marked paused with the counts at
+`6d1d2a26`; the gap's entry in the concept map lists what is left; the
+two backlog lines of 2026-11-19 for the owner are answered and removed.

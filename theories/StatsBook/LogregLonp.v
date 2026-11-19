@@ -20,18 +20,14 @@ From Quince.Reals Require Import Axioms Order Inequalities.
 From Quince.Analysis Require Import Exp Ln.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** The log-odds (logit) of a probability. *)
-Definition log_odds (p : R) : R := ln (p / (1 - p)).
+Definition log_odds `{lem : ExcludedMiddle} `{ua : Univalence} (p : R) : R := ln (p / (1 - p)).
 
-Example log_odds_unfold (p : R) : log_odds p = ln (p / (1 - p)) := idpath.
+Example log_odds_unfold `{lem : ExcludedMiddle} `{ua : Univalence}
+  (p : R) : log_odds p = ln (p / (1 - p)) := idpath.
 
 (** For 0 < p < 1 the probability is recovered from its log-odds. *)
-Theorem logreg_lonp : forall p : R,
+Theorem logreg_lonp `{lem : ExcludedMiddle} `{ua : Univalence} : forall p : R,
   0 < p -> p < 1 ->
   p = exp (log_odds p) / (1 + exp (log_odds p)).
 Proof.
@@ -42,5 +38,3 @@ Proof.
   assert (Hone : 0 < 1 - p + p). { refine (Rlt_rewrite_r _ Rlt_0_1). cring_paths. }
   unfold log_odds. rewrite (exp_ln _ Hq). cfield_lra.
 Qed.
-
-End Classical.

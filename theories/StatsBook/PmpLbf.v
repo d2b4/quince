@@ -17,15 +17,10 @@ From Quince.Reals Require Import Axioms Order Inequalities.
 From Quince.Analysis Require Import Exp Ln.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** With equal priors and p(m1|y) + p(m2|y) = 1, the posterior odds
     p(m1|y) / p(m2|y) = BF give p(m1|y) = BF / (BF + 1). The two-model
     case of `PmpBf.pmp_bf`, stated through the odds. *)
-Theorem pmp_bf_equal_priors : forall P_m1 P_m2 BF : R,
+Theorem pmp_bf_equal_priors `{lem : ExcludedMiddle} `{ua : Univalence} : forall P_m1 P_m2 BF : R,
   P_m1 + P_m2 = 1 ->
   P_m1 = BF * P_m2 ->
   0 < BF ->
@@ -43,7 +38,7 @@ Proof.
 Qed.
 
 (** In terms of the log Bayes factor: BF = exp LBF. *)
-Theorem pmp_lbf : forall P_m1 P_m2 LBF : R,
+Theorem pmp_lbf `{lem : ExcludedMiddle} `{ua : Univalence} : forall P_m1 P_m2 LBF : R,
   P_m1 + P_m2 = 1 ->
   P_m1 = exp LBF * P_m2 ->
   P_m1 = exp LBF / (exp LBF + 1).
@@ -51,5 +46,3 @@ Proof.
   intros P_m1 P_m2 LBF Hsum Hodds.
   exact (pmp_bf_equal_priors P_m1 P_m2 (exp LBF) Hsum Hodds (exp_pos LBF)).
 Qed.
-
-End Classical.

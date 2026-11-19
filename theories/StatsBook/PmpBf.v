@@ -23,12 +23,8 @@ From Quince.Hierarchy Require Import Operations Notations CFieldTactic.
 From Quince.Reals Require Import Axioms Order.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
-Theorem pmp_bf : forall py_1 py_2 pm_1 pm_2 py_0 pm_0 : R,
+Theorem pmp_bf `{lem : ExcludedMiddle} `{ua : Univalence}
+  : forall py_1 py_2 pm_1 pm_2 py_0 pm_0 : R,
   0 < py_0 -> 0 < pm_0 ->
   0 < py_1 * pm_1 + py_2 * pm_2 ->
   py_1 * pm_1 / (py_1 * pm_1 + py_2 * pm_2) =
@@ -40,5 +36,3 @@ Proof.
               = (py_1 * pm_1 + py_2 * pm_2) / (py_0 * pm_0)) by cfield_lra.
   rewrite e. cfield_lra.
 Qed.
-
-End Classical.

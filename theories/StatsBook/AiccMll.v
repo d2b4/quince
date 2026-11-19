@@ -17,18 +17,13 @@ From Quince.Hierarchy Require Import Operations Notations CFieldTactic.
 From Quince.Reals Require Import Axioms Order.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Definition aic (mll : R) (k : R) : R :=
   neg 2 * mll + 2 * k.
 
-Definition aicc (mll : R) (n k : R) : R :=
+Definition aicc `{lem : ExcludedMiddle} `{ua : Univalence} (mll : R) (n k : R) : R :=
   aic mll k + (2 * k * k + 2 * k) / (n - k - 1).
 
-Theorem aicc_mll :
+Theorem aicc_mll `{lem : ExcludedMiddle} `{ua : Univalence} :
   forall mll n k : R,
     n - k - 1 <> 0 ->
     aicc mll n k = neg 2 * mll + 2 * n * k / (n - k - 1).
@@ -38,5 +33,3 @@ Proof.
   cfield_paths.
   exact Hdenom.
 Qed.
-
-End Classical.

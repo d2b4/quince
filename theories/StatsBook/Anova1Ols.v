@@ -22,23 +22,21 @@ From Quince.StatsBook Require Import StatsLibList MeanMinimizesSse.
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** The residual sum of squares of the groups about their parameters,
     paired by Hierarchy/List's [list_map2]; unequal lengths truncate. *)
 Definition rss (groups : list (list R)) (mus : list R) : R
   := list_sum (list_map2 (fun g mu => sse mu g) (fun _ => nil) (fun _ => nil) groups mus).
 
 (** The OLS estimates: the list of group means. *)
-Definition optimal_mus (groups : list (list R)) : list R := list_map mean groups.
+Definition optimal_mus `{lem : ExcludedMiddle} `{ua : Univalence}
+  (groups : list (list R)) : list R := list_map mean groups.
 
 Example rss_nil : rss nil nil = 0 := idpath.
-Example optimal_mus_nil : optimal_mus nil = nil := idpath.
+Example optimal_mus_nil `{lem : ExcludedMiddle} `{ua : Univalence}
+  : optimal_mus nil = nil := idpath.
 
-Theorem anova1_ols_minimizes_rss (groups : list (list R)) (mus : list R)
+Theorem anova1_ols_minimizes_rss `{lem : ExcludedMiddle} `{ua : Univalence}
+  (groups : list (list R)) (mus : list R)
   : length groups = length mus
     -> (forall g, InList g groups -> (0 < length g)%nat)
     -> rss groups (optimal_mus groups) ≤ rss groups mus.
@@ -51,5 +49,3 @@ Proof.
     exact (Rplus_le_compat _ _ _ _ (mean_minimizes_sse g mu (Hpos g (inl idpath)))
              (IH mus (path_nat_succ _ _ Hlen) (fun g' i => Hpos g' (inr i)))).
 Qed.
-
-End Classical.

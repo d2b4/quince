@@ -13,19 +13,14 @@
     a rearrangement of the stated theorem in terms of moments); see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)
 
-From HoTT Require Import ExcludedMiddle Types.Universe.
+From HoTT Require Import Types.Universe.
 From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import Operations Notations OrderedSquares.
 From Quince.Reals Require Import Axioms Order.
 From Quince.StatsBook Require Import StatsLibCov.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
-Theorem var_nonneg : forall E_X2 E_X : R,
+Theorem var_nonneg `{ua : Univalence} : forall E_X2 E_X : R,
   E_X * E_X ≤ E_X2 ->
   0 ≤ variance E_X2 E_X.
 Proof.
@@ -33,5 +28,3 @@ Proof.
   unfold variance.
   exact (sub_nonneg_of_le (E_X * E_X) E_X2 H).
 Qed.
-
-End Classical.

@@ -51,16 +51,12 @@ From Quince.Analysis Require Import Exp Ln Series.
 From Quince.StatsBook Require Import StatsLibEntropy DuniPmf DuniEnt.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The equality case of ln x ≤ x - 1 *)
 
 (** [ln x = x - 1] only at [x = 1]: with [y = x - 1],
     [(1 + y/2)² ≤ exp (y/2)² = exp y = x = (1 + y/2)² - (y/2)²]. *)
-Lemma ln_eq_sub1 (x : R) : 0 < x -> ln x = x - 1 -> x = 1.
+Lemma ln_eq_sub1 `{lem : ExcludedMiddle} `{ua : Univalence}
+  (x : R) : 0 < x -> ln x = x - 1 -> x = 1.
 Proof.
   intros Hx He.
   assert (Ha : 0 ≤ 1 + (x - 1) / 2).
@@ -88,7 +84,8 @@ Qed.
 (** * 2. Terms and sums *)
 
 (** A term of the entropy sum, [0] at [a = 0]. *)
-Lemma ent_term_nonpos (a : R) : 0 ≤ a -> a ≤ 1 -> a * ln a ≤ 0.
+Lemma ent_term_nonpos `{lem : ExcludedMiddle} `{ua : Univalence}
+  (a : R) : 0 ≤ a -> a ≤ 1 -> a * ln a ≤ 0.
 Proof.
   intros [Hlt | Heq] H1.
   - refine (Rle_rewrite_r _ (Rmult_le_compat_l a (ln a) 0
@@ -98,7 +95,7 @@ Proof.
 Qed.
 
 (** A term of the divergence: [p - q ≤ p ln (p / q)], also at [p = 0]. *)
-Lemma kl_term_lower0 (p q : R)
+Lemma kl_term_lower0 `{lem : ExcludedMiddle} `{ua : Univalence} (p q : R)
   : 0 ≤ p -> 0 ≤ q -> (0 < p -> 0 < q) -> p - q ≤ p * ln (p / q).
 Proof.
   intros [Hlt | Heq] Hq Hpq.
@@ -108,7 +105,7 @@ Proof.
 Qed.
 
 (** Equality in [kl_term_lower0] only at [p = q]. *)
-Lemma kl_term_eq (p q : R)
+Lemma kl_term_eq `{lem : ExcludedMiddle} `{ua : Univalence} (p q : R)
   : 0 ≤ p -> 0 ≤ q -> (0 < p -> 0 < q) -> p * ln (p / q) = p - q -> p = q.
 Proof.
   intros [Hlt | Heq] Hq Hpq He.
@@ -128,7 +125,7 @@ Qed.
 (** * 3. Entropy *)
 
 (** P57 on {0, ..., n}, for masses in [[0, 1]]. *)
-Theorem ent_nonneg0 (f : nat -> R) (n : nat)
+Theorem ent_nonneg0 `{lem : ExcludedMiddle} `{ua : Univalence} (f : nat -> R) (n : nat)
   : (forall i, (i <= n)%nat -> 0 ≤ f i) -> (forall i, (i <= n)%nat -> f i ≤ 1)
     -> 0 ≤ H_disc f n.
 Proof.
@@ -138,7 +135,7 @@ Qed.
 
 (** P57 for countable support: the entropy [- Σᵢ f i ln (f i)], when the
     series converges, is non-negative. *)
-Theorem ent_series_nonneg (f : nat -> R) (h : R)
+Theorem ent_series_nonneg `{lem : ExcludedMiddle} `{ua : Univalence} (f : nat -> R) (h : R)
   : (forall i, 0 ≤ f i) -> (forall i, f i ≤ 1)
     -> infinite_sum (fun i => - (f i * ln (f i))) h -> 0 ≤ h.
 Proof.
@@ -149,7 +146,7 @@ Qed.
 (** * 4. Divergence *)
 
 (** P113, with [q] positive wherever [p] is. *)
-Theorem kl_ent0 (p q : nat -> R) (n : nat)
+Theorem kl_ent0 `{lem : ExcludedMiddle} `{ua : Univalence} (p q : nat -> R) (n : nat)
   : (forall i, (i <= n)%nat -> 0 ≤ p i) -> (forall i, (i <= n)%nat -> 0 < p i -> 0 < q i)
     -> KL_disc p q n = H_cross_disc p q n - H_disc p n.
 Proof.
@@ -162,7 +159,7 @@ Proof.
 Qed.
 
 (** P117, first part: Gibbs' inequality. *)
-Theorem kl_nonneg0 (p q : nat -> R) (n : nat)
+Theorem kl_nonneg0 `{lem : ExcludedMiddle} `{ua : Univalence} (p q : nat -> R) (n : nat)
   : (forall i, (i <= n)%nat -> 0 ≤ p i) -> (forall i, (i <= n)%nat -> 0 ≤ q i)
     -> (forall i, (i <= n)%nat -> 0 < p i -> 0 < q i)
     -> sum_f_R0 p n = 1 -> sum_f_R0 q n = 1 -> 0 ≤ KL_disc p q n.
@@ -174,7 +171,7 @@ Proof.
 Qed.
 
 (** P117, second part: [KL[P ‖ Q] = 0] iff [P = Q] on {0, ..., n}. *)
-Theorem kl_zero_iff (p q : nat -> R) (n : nat)
+Theorem kl_zero_iff `{lem : ExcludedMiddle} `{ua : Univalence} (p q : nat -> R) (n : nat)
   : (forall i, (i <= n)%nat -> 0 ≤ p i) -> (forall i, (i <= n)%nat -> 0 ≤ q i)
     -> (forall i, (i <= n)%nat -> 0 < p i -> 0 < q i)
     -> sum_f_R0 p n = 1 -> sum_f_R0 q n = 1
@@ -207,7 +204,7 @@ Qed.
 (** * 5. The uniform distribution *)
 
 (** P411, for masses that may vanish. *)
-Theorem duni_maxent0 (f : nat -> R) (n : nat)
+Theorem duni_maxent0 `{lem : ExcludedMiddle} `{ua : Univalence} (f : nat -> R) (n : nat)
   : (forall i, (i <= n)%nat -> 0 ≤ f i) -> sum_f_R0 f n = 1 -> H_disc f n ≤ ln (INR (S n)).
 Proof.
   intros H0 Hs.
@@ -220,5 +217,3 @@ Proof.
             (Rplus_le_compat (H_disc f n) (H_disc f n) 0 (ln (INR (S n)) - H_disc f n)
                (Rle_refl _) HKL))); cring_paths.
 Qed.
-
-End Classical.

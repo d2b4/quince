@@ -24,49 +24,49 @@ From Quince.StatsBook Require Import StatsLibList Anova1Fols.
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** P375's estimate of the grand mean `μ`: the mean of all values. *)
-Definition mu_hat (groups : list (list R)) : R := overall_mean groups.
+Definition mu_hat `{lem : ExcludedMiddle} `{ua : Univalence}
+  (groups : list (list R)) : R := overall_mean groups.
 
 (** P375's estimate of the effect `δᵢ` of the group `g`: its mean less
     the grand mean. *)
-Definition delta_hat (groups : list (list R)) (g : list R) : R
+Definition delta_hat `{lem : ExcludedMiddle} `{ua : Univalence}
+  (groups : list (list R)) (g : list R) : R
   := mean g - overall_mean groups.
 
-Example mu_hat_nil : mu_hat nil = 0 / 0 := idpath.
-Example delta_hat_nil (g : list R) : delta_hat nil g = mean g - 0 / 0 := idpath.
+Example mu_hat_nil `{lem : ExcludedMiddle} `{ua : Univalence} : mu_hat nil = 0 / 0 := idpath.
+Example delta_hat_nil `{lem : ExcludedMiddle} `{ua : Univalence}
+  (g : list R) : delta_hat nil g = mean g - 0 / 0 := idpath.
 
 (** The reparametrized fit of a group is the group's mean, P369's
     estimate. *)
-Lemma mu_hat_plus_delta_hat (groups : list (list R)) (g : list R)
+Lemma mu_hat_plus_delta_hat `{lem : ExcludedMiddle} `{ua : Univalence}
+  (groups : list (list R)) (g : list R)
   : mu_hat groups + delta_hat groups g = mean g.
 Proof. unfold mu_hat, delta_hat. cring_paths. Qed.
 
 (** The residual sum of squares of the reparametrized fit,
     `Σᵢ Σⱼ (yᵢⱼ - μ̂ - δ̂ᵢ)²`. *)
-Definition rss_repara (groups : list (list R)) : R
+Definition rss_repara `{lem : ExcludedMiddle} `{ua : Univalence} (groups : list (list R)) : R
   := list_sum (list_map (fun g => list_sum (list_map
        (fun y => (y - mu_hat groups - delta_hat groups g)
                  * (y - mu_hat groups - delta_hat groups g)) g)) groups).
 
 (** F from the reparametrized estimates, P377's (anova1-fols-v2). *)
-Definition F_stat_repara (groups : list (list R)) : R
+Definition F_stat_repara `{lem : ExcludedMiddle} `{ua : Univalence} (groups : list (list R)) : R
   := (list_sum (list_map (fun g => INR (length g)
                                    * (delta_hat groups g * delta_hat groups g)) groups)
       / (INR (length groups) - 1))
      / (rss_repara groups
         / (INR (length (list_concat groups)) - INR (length groups))).
 
-Example rss_repara_nil : rss_repara nil = 0 := idpath.
-Example F_stat_repara_nil : F_stat_repara nil = 0 / (0 - 1) / (0 / (0 - 0)) := idpath.
+Example rss_repara_nil `{lem : ExcludedMiddle} `{ua : Univalence} : rss_repara nil = 0 := idpath.
+Example F_stat_repara_nil `{lem : ExcludedMiddle} `{ua : Univalence}
+  : F_stat_repara nil = 0 / (0 - 1) / (0 / (0 - 0)) := idpath.
 
 (** The reparametrized residual sum of squares is the within-group sum
     of squares. *)
-Lemma rss_repara_eq_within_ss (groups : list (list R))
+Lemma rss_repara_eq_within_ss `{lem : ExcludedMiddle} `{ua : Univalence} (groups : list (list R))
   : rss_repara groups = within_ss groups.
 Proof.
   unfold rss_repara, within_ss.
@@ -77,7 +77,7 @@ Qed.
 
 (** P377, part 2: F in the reparametrized estimates is F from the
     ANOVA table. *)
-Theorem anova1_f_eq_repara (groups : list (list R))
+Theorem anova1_f_eq_repara `{lem : ExcludedMiddle} `{ua : Univalence} (groups : list (list R))
   : F_stat_ss groups = F_stat_repara groups.
 Proof.
   unfold F_stat_ss, F_stat_repara. rewrite rss_repara_eq_within_ss. unfold between_ss.
@@ -89,8 +89,6 @@ Proof.
 Qed.
 
 (** With part 1, the two OLS forms of F agree. *)
-Corollary anova1_f_ols_eq_repara (groups : list (list R))
+Corollary anova1_f_ols_eq_repara `{lem : ExcludedMiddle} `{ua : Univalence} (groups : list (list R))
   : F_stat_ols groups = F_stat_repara groups.
 Proof. exact ((anova1_f_eq_ols groups)^ @ anova1_f_eq_repara groups). Qed.
-
-End Classical.

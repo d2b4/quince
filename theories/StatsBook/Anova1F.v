@@ -25,14 +25,9 @@ From Quince.StatsBook Require Import StatsLibList.
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** Each group's sum of squares about a constant decomposes about its
     mean. *)
-Lemma list_sum_sse_shift (groups : list (list R)) (c : R)
+Lemma list_sum_sse_shift `{lem : ExcludedMiddle} `{ua : Univalence} (groups : list (list R)) (c : R)
   : (forall g, InList g groups -> (0 < length g)%nat)
     -> list_sum (list_map (fun g => sse c g) groups)
        = list_sum (list_map (fun g => sse (mean g) g
@@ -41,7 +36,7 @@ Proof.
   intro Hpos. exact (list_sum_map_ext _ _ groups (fun g i => sse_decomp_mean g c (Hpos g i))).
 Qed.
 
-Theorem anova1_sum_of_squares (groups : list (list R))
+Theorem anova1_sum_of_squares `{lem : ExcludedMiddle} `{ua : Univalence} (groups : list (list R))
   : (forall g, InList g groups -> (0 < length g)%nat)
     -> total_ss groups = within_ss groups + between_ss groups.
 Proof.
@@ -51,5 +46,3 @@ Proof.
            (fun g => INR (length g) * (overall_mean groups - mean g)
                      * (overall_mean groups - mean g)) groups).
 Qed.
-
-End Classical.

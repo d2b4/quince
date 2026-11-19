@@ -25,14 +25,10 @@ From Quince.StatsBook Require Import StatsLibList MeanMinimizesSse Anova1Ols.
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** The residual sum of squares at parameters other than the group
     means is never equal to its value at the means. *)
-Theorem anova1_ols_rss_eq (groups : list (list R)) (mus : list R)
+Theorem anova1_ols_rss_eq `{lem : ExcludedMiddle} `{ua : Univalence}
+  (groups : list (list R)) (mus : list R)
   : length groups = length mus
     -> (forall g, InList g groups -> (0 < length g)%nat)
     -> rss groups mus = rss groups (optimal_mus groups)
@@ -66,7 +62,8 @@ Qed.
 
 (** P369's estimates are the unique minimiser: parameters at which
     the residual sum of squares is least are the group means. *)
-Theorem anova1_ols_unique (groups : list (list R)) (mus : list R)
+Theorem anova1_ols_unique `{lem : ExcludedMiddle} `{ua : Univalence}
+  (groups : list (list R)) (mus : list R)
   : length groups = length mus
     -> (forall g, InList g groups -> (0 < length g)%nat)
     -> (forall mus', length groups = length mus' -> rss groups mus ≤ rss groups mus')
@@ -78,5 +75,3 @@ Proof.
   - apply Hmin. unfold optimal_mus. exact (length_list_map _ _)^.
   - exact (anova1_ols_minimizes_rss groups mus Hlen Hpos).
 Qed.
-
-End Classical.

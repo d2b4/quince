@@ -14,25 +14,18 @@
     see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)
 
-From HoTT Require Import ExcludedMiddle Types.Universe.
+From HoTT Require Import Types.Universe.
 From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import Operations Notations CRingTactic.
 From Quince.Reals Require Import Axioms Order.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** The first raw moment E[(X-0)^1] simplifies to E[X].
     Model: momraw1 E_X := E_X - 0, the trivial centering at 0. *)
 Definition momraw1 (E_X : R) : R := E_X - 0.
 
-Theorem momraw_1st : forall E_X : R,
+Theorem momraw_1st `{ua : Univalence} : forall E_X : R,
   momraw1 E_X = E_X.
 Proof.
   intros ?. unfold momraw1. cring_paths.
 Qed.
-
-End Classical.

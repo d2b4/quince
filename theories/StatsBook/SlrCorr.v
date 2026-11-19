@@ -20,12 +20,8 @@ From Quince.Hierarchy Require Import Operations Notations CFieldTactic.
 From Quince.Reals Require Import Axioms Order.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
-Theorem slr_corr : forall (r_xy s_x s_y s_xy beta1_hat : R),
+Theorem slr_corr `{lem : ExcludedMiddle} `{ua : Univalence}
+  : forall (r_xy s_x s_y s_xy beta1_hat : R),
   0 < s_x -> 0 < s_y ->
   beta1_hat = s_xy / (s_x * s_x) ->
   s_xy = s_x * r_xy * s_y ->
@@ -34,5 +30,3 @@ Proof.
   intros r_xy s_x s_y s_xy beta1_hat Hsx Hsy Hbeta Hsxy.
   rewrite Hbeta, Hsxy. cfield_lra.
 Qed.
-
-End Classical.

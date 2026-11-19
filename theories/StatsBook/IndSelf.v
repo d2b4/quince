@@ -19,12 +19,7 @@ From Quince.Hierarchy Require Import Operations Notations.
 From Quince.Reals Require Import Axioms Ring Order.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
-Theorem ind_self : forall P_E : R,
+Theorem ind_self `{lem : ExcludedMiddle} `{ua : Univalence} : forall P_E : R,
   (0 ≤ P_E) * (P_E ≤ 1) ->
   P_E * P_E = P_E ->
   (P_E = 0) + (P_E = 1).
@@ -40,5 +35,3 @@ Proof.
     refine (ap (mult (/ P_E)) Hself @ _).
     exact Hinv.
 Qed.
-
-End Classical.

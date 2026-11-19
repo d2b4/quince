@@ -25,17 +25,10 @@ From Quince.Analysis Require Import Exp Rpower.
 From Quince.StatsBook Require Import RsqMll.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
-Theorem fstat_mll (RSS RSS0 n p p0 : R) :
+Theorem fstat_mll `{lem : ExcludedMiddle} `{ua : Univalence} (RSS RSS0 n p p0 : R) :
   0 < n -> 0 < RSS -> 0 < RSS0 -> 0 < n - p -> 0 < p - p0 ->
   (Rpower (exp (mll_rss n RSS - mll_rss n RSS0)) (2 / n) - 1) * ((n - p) / (p - p0)) =
     ((RSS0 - RSS) / (p - p0)) / (RSS / (n - p)).
 Proof.
   intros hn hR hR0 H1 H2. rewrite (rpower_exp_dmll n RSS RSS0 hn hR hR0). cfield_lra.
 Qed.
-
-End Classical.

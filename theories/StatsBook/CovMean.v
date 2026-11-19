@@ -15,17 +15,12 @@
     a step of the stated theorem's proof); see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)
 
-From HoTT Require Import ExcludedMiddle Types.Universe.
+From HoTT Require Import Types.Universe.
 From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import Operations Notations CRingTactic.
 From Quince.Reals Require Import Axioms Order.
 From Quince.StatsBook Require Import StatsLibCov.
 Local Open Scope hierarchy_scope.
-
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** Centered definition of covariance after expanding (X-mu)(Y-nu)
     and applying linearity of E:
@@ -33,10 +28,8 @@ Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 Definition cov_centered (E_XY E_X E_Y : R) : R :=
   E_XY - E_Y * E_X - E_X * E_Y + E_X * E_Y.
 
-Theorem cov_mean : forall E_XY E_X E_Y : R,
+Theorem cov_mean `{ua : Univalence} : forall E_XY E_X E_Y : R,
   cov_centered E_XY E_X E_Y = cov E_XY E_X E_Y.
 Proof.
   intros ? ? ?. unfold cov_centered, cov. cring_paths.
 Qed.
-
-End Classical.

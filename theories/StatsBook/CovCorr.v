@@ -18,17 +18,10 @@ From Quince.Reals Require Import Axioms Order.
 From Quince.StatsBook Require Import StatsLibCov.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
-Theorem cov_corr : forall Cov_XY sigma_X sigma_Y : R,
+Theorem cov_corr `{lem : ExcludedMiddle} `{ua : Univalence} : forall Cov_XY sigma_X sigma_Y : R,
   0 < sigma_X -> 0 < sigma_Y ->
   Cov_XY = correlation Cov_XY sigma_X sigma_Y * sigma_X * sigma_Y.
 Proof.
   intros Cov_XY sigma_X sigma_Y Hx Hy.
   unfold correlation. cfield_lra.
 Qed.
-
-End Classical.

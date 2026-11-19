@@ -316,6 +316,27 @@ Step (24), 2026-11-19: piece 3's measurement
 `R_inv`, 128 divide only by evidently positive divisors, and 7 of them
 name no other classical definition. Pieces 2–4 gain little before
 piece 0; the owner is asked (backlog, 2026-11-19).
+Owner decisions, 2026-11-19 (docs/process/decisions.md, "pause the
+constructive route"): the route pauses after piece 1, its plan marked
+paused with its final counts; `Rle` stays "`<` or `=`", so the trial's
+three questions need no answer; every remaining `Section Classical`
+block is dissolved now into per-theorem bindings, batched as sessions
+judge, guarded by step (19)'s check; and a scratch trial gives
+`path_cut` (`Numbers/Cuts`) a propositional-extensionality class
+`PropExt` (with an instance from `Univalence`) and `Funext` in place of
+`Univalence`, with counts before and after, landed if mechanical and
+otherwise recorded in the backlog for the owner.
+Step (25), 2026-11-19: the first of the dissolved sections. The 103
+files of `StatsBook/` whose only section is `Section Classical`, with
+its one `Context`, bind per declaration what the section discharged to
+it (read from `About`'s `Arguments` before the change; `About` before
+and after agrees on all 331 statements): 200 take both hypotheses, 79
+only `Univalence`, 52 neither; 44 files drop the `ExcludedMiddle`
+import they no longer use. 1,286 files still hold a `Section
+Classical`; 186 more are as simple (Analysis 99, Complex 16,
+DeepLearning 14, Complexity 12, Reals 12, Measure 12, and a few
+elsewhere), and the rest have inner sections whose `Context` needs the
+hypotheses.
 Owner request, 2026-11-18 (docs/process/decisions.md, "split the
 reals' structure"): finish the switch first, then split `Reals/Dedekind`
 into a constructive layer (ring, strict order, apartness, Archimedean
@@ -337,10 +358,10 @@ route planned in `docs/plans/`, assessing stable goals first; every
 `Section Classical` block dissolved into per-theorem bindings, file by
 file as the route reaches it; the stale "no `ExcludedMiddle`" rows and
 `README.md` lines 36–39 reworded within the gap's batches (the
-README's, in step (17)). Left: the constructive route, by its plan
-(step (20)): piece 0 waits for the owner's answer to the trial
-(step (21)); piece 1 goes on with the 10 lemmas of `Reals/` its first
-part (step (22)) left classical (the check landed in step (19)); a `Hint Resolve` of a lemma that takes the
+README's, in step (17)). Left, by the owner's decisions of 2026-11-19:
+the `Section Classical` blocks dissolved into per-theorem bindings, and
+the `PropExt` trial; the constructive route (step (20)) is paused after
+piece 1 (the check landed in step (19)); a `Hint Resolve` of a lemma that takes the
 hypotheses becomes `Hint Extern ... simple apply` (`auto` drops it
 otherwise). Since the switch, every map row's note "no `ExcludedMiddle`" (about fifty, in
 sections 2, 4, 5, 6, 14, 15, 23 and 25) is checked against its theorems'

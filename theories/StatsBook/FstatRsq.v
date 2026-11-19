@@ -24,21 +24,16 @@ From Quince.Reals Require Import Axioms Order.
 From Quince.StatsBook Require Import StatsLibRatios.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
-Definition fstat (TSS RSS n p : R) : R :=
+Definition fstat `{lem : ExcludedMiddle} `{ua : Univalence} (TSS RSS n p : R) : R :=
   ((TSS - RSS) / (p - 1)) / (RSS / (n - p)).
 
-Definition fstat_from_rsq (R2 n p : R) : R :=
+Definition fstat_from_rsq `{lem : ExcludedMiddle} `{ua : Univalence} (R2 n p : R) : R :=
   (R2 / (p - 1)) / ((1 - R2) / (n - p)).
 
-Lemma sub_sub : forall a b : R, a - (a - b) = b.
+Lemma sub_sub `{ua : Univalence} : forall a b : R, a - (a - b) = b.
 Proof. intros. cring_paths. Qed.
 
-Theorem fstat_rsq : forall TSS RSS n p : R,
+Theorem fstat_rsq `{lem : ExcludedMiddle} `{ua : Univalence} : forall TSS RSS n p : R,
   0 < TSS -> 0 < RSS -> 0 < n - p -> 0 < p - 1 ->
   fstat TSS RSS n p = fstat_from_rsq (rsq TSS RSS) n p.
 Proof.
@@ -47,5 +42,3 @@ Proof.
   rewrite (sub_sub 1 (RSS / TSS)).
   cfield_lra.
 Qed.
-
-End Classical.

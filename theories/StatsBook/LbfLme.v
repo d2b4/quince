@@ -17,23 +17,17 @@ From Quince.Reals Require Import Axioms Order Inequalities.
 From Quince.Analysis Require Import Exp Ln.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+Definition lme `{lem : ExcludedMiddle} `{ua : Univalence} (m : R) : R := ln m.
 
-Definition lme (m : R) : R := ln m.
+Definition lbf `{lem : ExcludedMiddle} `{ua : Univalence} (m1 m2 : R) : R := ln (m1 / m2).
 
-Definition lbf (m1 m2 : R) : R := ln (m1 / m2).
+Example lme_unfold `{lem : ExcludedMiddle} `{ua : Univalence} (m : R) : lme m = ln m := idpath.
+Example lbf_unfold `{lem : ExcludedMiddle} `{ua : Univalence}
+  (m1 m2 : R) : lbf m1 m2 = ln (m1 / m2) := idpath.
 
-Example lme_unfold (m : R) : lme m = ln m := idpath.
-Example lbf_unfold (m1 m2 : R) : lbf m1 m2 = ln (m1 / m2) := idpath.
-
-Theorem lbf_lme : forall m1 m2 : R,
+Theorem lbf_lme `{lem : ExcludedMiddle} `{ua : Univalence} : forall m1 m2 : R,
   0 < m1 -> 0 < m2 ->
   lbf m1 m2 = lme m1 - lme m2.
 Proof.
   intros m1 m2 H1 H2. exact (ln_div m1 m2 H1 H2).
 Qed.
-
-End Classical.

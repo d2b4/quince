@@ -39,30 +39,25 @@ From Quince.Analysis Require Import Sqrt.
 From Quince.StatsBook Require Import WaldMome CorrSampZ.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The estimates *)
 
 (** P423's [γ̂ = √(ȳ/v̄)]. *)
-Definition wald_gamma_hat (y : nat -> R) (n : nat) : R
+Definition wald_gamma_hat `{lem : ExcludedMiddle} `{ua : Univalence} (y : nat -> R) (n : nat) : R
   := sqrt (smean y n / svar_unb y n).
 
-Example wald_gamma_hat_unfold (y : nat -> R) (n : nat)
+Example wald_gamma_hat_unfold `{lem : ExcludedMiddle} `{ua : Univalence} (y : nat -> R) (n : nat)
   : wald_gamma_hat y n = sqrt (smean y n / svar_unb y n) := idpath.
 
 (** P423's [α̂ = √(ȳ³/v̄)]. *)
-Definition wald_alpha_hat (y : nat -> R) (n : nat) : R
+Definition wald_alpha_hat `{lem : ExcludedMiddle} `{ua : Univalence} (y : nat -> R) (n : nat) : R
   := sqrt (smean y n * smean y n * smean y n / svar_unb y n).
 
-Example wald_alpha_hat_unfold (y : nat -> R) (n : nat)
+Example wald_alpha_hat_unfold `{lem : ExcludedMiddle} `{ua : Univalence} (y : nat -> R) (n : nat)
   : wald_alpha_hat y n
     = sqrt (smean y n * smean y n * smean y n / svar_unb y n) := idpath.
 
 (** P423's step [ȳ √(ȳ/v̄) = √(ȳ²) √(ȳ/v̄) = √(ȳ³/v̄)]. *)
-Lemma sqrt_mean_cube (m v : R) : 0 < m -> 0 < v ->
+Lemma sqrt_mean_cube `{lem : ExcludedMiddle} `{ua : Univalence} (m v : R) : 0 < m -> 0 < v ->
   m * sqrt (m / v) = sqrt (m * m * m / v).
 Proof.
   intros hm hv.
@@ -75,7 +70,8 @@ Qed.
 (** * 2. Matching the moments *)
 
 (** P423, [γ]: matching moments force [γ = √(ȳ/v̄)]. *)
-Theorem wald_mome_gamma (y : nat -> R) (n : nat) (gamma alpha : R)
+Theorem wald_mome_gamma `{lem : ExcludedMiddle} `{ua : Univalence}
+  (y : nat -> R) (n : nat) (gamma alpha : R)
   : 0 < gamma -> 0 < alpha ->
     smean y n = wald_mean gamma alpha -> svar_unb y n = wald_var gamma alpha ->
     gamma = wald_gamma_hat y n.
@@ -87,7 +83,8 @@ Proof.
 Qed.
 
 (** P423, [α]: matching moments force [α = ȳ γ = √(ȳ³/v̄)]. *)
-Theorem wald_mome_alpha (y : nat -> R) (n : nat) (gamma alpha : R)
+Theorem wald_mome_alpha `{lem : ExcludedMiddle} `{ua : Univalence}
+  (y : nat -> R) (n : nat) (gamma alpha : R)
   : 0 < gamma -> 0 < alpha ->
     smean y n = wald_mean gamma alpha -> svar_unb y n = wald_var gamma alpha ->
     alpha = wald_alpha_hat y n.
@@ -105,7 +102,7 @@ Qed.
 
 (** The converse, not on the page: for positive [ȳ] and [v̄] the
     estimates match the moments. *)
-Theorem wald_mome_solves (y : nat -> R) (n : nat)
+Theorem wald_mome_solves `{lem : ExcludedMiddle} `{ua : Univalence} (y : nat -> R) (n : nat)
   : 0 < smean y n -> 0 < svar_unb y n ->
     (wald_mean (wald_gamma_hat y n) (wald_alpha_hat y n) = smean y n)
     * (wald_var (wald_gamma_hat y n) (wald_alpha_hat y n) = svar_unb y n).
@@ -121,5 +118,3 @@ Proof.
       by cfield_lra.
     rewrite e2, e. cfield_lra.
 Qed.
-
-End Classical.

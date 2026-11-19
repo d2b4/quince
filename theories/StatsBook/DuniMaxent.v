@@ -19,15 +19,8 @@ From Quince.Analysis Require Import Ln.
 From Quince.StatsBook Require Import StatsLibEntropy EntZero.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
-Theorem duni_maxent (f : nat -> R) (n : nat)
+Theorem duni_maxent `{lem : ExcludedMiddle} `{ua : Univalence} (f : nat -> R) (n : nat)
   : (forall i, (i <= n)%nat -> 0 < f i) -> sum_f_R0 f n = 1 -> H_disc f n ≤ ln (INR (S n)).
 Proof.
   intros Hpos. exact (duni_maxent0 f n (fun i Hi => Rlt_le_incl _ _ (Hpos i Hi))).
 Qed.
-
-End Classical.

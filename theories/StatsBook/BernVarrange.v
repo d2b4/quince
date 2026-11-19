@@ -17,12 +17,7 @@ From Quince.Reals Require Import Axioms Order Inequalities.
 From Quince.StatsBook Require Import StatsLibBern BernVar.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
-Theorem bern_var_range : forall p : R,
+Theorem bern_var_range `{lem : ExcludedMiddle} `{ua : Univalence} : forall p : R,
   (0 ≤ p) * (p ≤ 1) -> (0 ≤ Var_bern p) * (Var_bern p ≤ 1/4).
 Proof.
   intros p [Hge0 Hle1].
@@ -40,5 +35,3 @@ Proof.
     refine (transport (fun w => w ≤ 1/4) H^ _).
     apply (Rminus_le_self (1/4) ((p - 1/2) * (p - 1/2)) (Rle_0_sqr (p - 1/2))).
 Qed.
-
-End Classical.

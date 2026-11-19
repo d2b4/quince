@@ -14,23 +14,16 @@
     the stated theorem's algebra); see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)
 
-From HoTT Require Import ExcludedMiddle Types.Universe.
+From HoTT Require Import Types.Universe.
 From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import Operations Notations CRingTactic.
 From Quince.Reals Require Import Axioms Order.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
-Theorem slr_comp : forall y_bar x_bar beta0_hat beta1_hat : R,
+Theorem slr_comp `{ua : Univalence} : forall y_bar x_bar beta0_hat beta1_hat : R,
   beta0_hat = y_bar - beta1_hat * x_bar ->
   y_bar = beta0_hat + beta1_hat * x_bar.
 Proof.
   intros y_bar x_bar beta0_hat beta1_hat H.
   rewrite H. cring_paths.
 Qed.
-
-End Classical.

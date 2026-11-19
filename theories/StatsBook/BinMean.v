@@ -12,19 +12,13 @@
     the stated theorem); see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)
 
-From HoTT Require Import ExcludedMiddle Types.Universe.
+From HoTT Require Import Types.Universe.
 From HoTT Require Import Basics Types Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations.
 From Quince.Reals Require Import Axioms.
 From Quince.StatsBook Require Import StatsLibPMF StatsLibBin.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
-Theorem bin_mean_np (n : nat) (p : R) : E_disc (bin_pmf n p) n (fun i => INR i) = INR n * p.
+Theorem bin_mean_np `{ua : Univalence}
+  (n : nat) (p : R) : E_disc (bin_pmf n p) n (fun i => INR i) = INR n * p.
 Proof. exact (bin_mean n p). Qed.
-
-End Classical.

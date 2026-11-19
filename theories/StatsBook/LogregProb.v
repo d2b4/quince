@@ -36,17 +36,13 @@ From Quince.Reals Require Import Axioms Order Inequalities.
 From Quince.Analysis Require Import Exp Ln Rpower.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Log-odds in base [b] and the linear predictor *)
 
 (** The log-odds of a probability [p] in base [b]: [log_b (p / (1 - p))]. *)
-Definition log_odds_base (b p : R) : R := ln (p / (1 - p)) / ln b.
+Definition log_odds_base `{lem : ExcludedMiddle} `{ua : Univalence}
+  (b p : R) : R := ln (p / (1 - p)) / ln b.
 
-Example log_odds_base_unfold (b p : R)
+Example log_odds_base_unfold `{lem : ExcludedMiddle} `{ua : Univalence} (b p : R)
   : log_odds_base b p = ln (p / (1 - p)) / ln b := idpath.
 
 (** The [i]-th row of the design matrix [X], with [k] columns, times
@@ -60,14 +56,15 @@ Example lin_pred_zero (X : nat -> nat -> R) (beta : nat -> R) (i : nat)
 (** * 2. The theorem *)
 
 (** The logarithm of a positive base other than [1] is not [0]. *)
-Lemma ln_base_neq (b : R) (hb : 0 < b) (hb1 : b <> 1) : ln b <> 0.
+Lemma ln_base_neq `{lem : ExcludedMiddle} `{ua : Univalence}
+  (b : R) (hb : 0 < b) (hb1 : b <> 1) : ln b <> 0.
 Proof.
   intro h. apply hb1. rewrite <- (exp_ln b hb), h. exact exp_0.
 Qed.
 
 (** StatProofBook P72: in a logistic regression model, the probability
     that [y_i = 1] is [1 / (1 + b^(-(x_i β + ε_i)))]. *)
-Theorem logreg_prob (b : R) (hb : 0 < b) (hb1 : b <> 1)
+Theorem logreg_prob `{lem : ExcludedMiddle} `{ua : Univalence} (b : R) (hb : 0 < b) (hb1 : b <> 1)
   (X : nat -> nat -> R) (beta eps p : nat -> R) (n k : nat)
   (hp : forall i, (i < n)%nat -> (0 < p i) * (p i < 1))
   (model : forall i, (i < n)%nat -> log_odds_base b (p i) = lin_pred X beta k i + eps i)
@@ -89,5 +86,3 @@ Proof.
   assert (e3 : 1 + / (p i / (1 - p i)) = 1 / p i) by cfield_lra.
   rewrite e3. cfield_lra.
 Qed.
-
-End Classical.

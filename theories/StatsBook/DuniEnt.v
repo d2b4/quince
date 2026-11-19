@@ -19,19 +19,15 @@ From Quince.Analysis Require Import Ln.
 From Quince.StatsBook Require Import StatsLibEntropy DuniPmf.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** ln (1 / (n + 1)) = - ln (n + 1). *)
-Lemma ln_duni_pmf (n k : nat) : ln (duni_pmf n k) = - ln (INR (S n)).
+Lemma ln_duni_pmf `{lem : ExcludedMiddle} `{ua : Univalence}
+  (n k : nat) : ln (duni_pmf n k) = - ln (INR (S n)).
 Proof.
   unfold duni_pmf. rewrite (ln_div _ _ Rlt_0_1 (INR_S_pos n)), ln_1. cring_paths.
 Qed.
 
 (** The cross-entropy of any distribution against the uniform one. *)
-Lemma H_cross_duni (f : nat -> R) (n : nat)
+Lemma H_cross_duni `{lem : ExcludedMiddle} `{ua : Univalence} (f : nat -> R) (n : nat)
   : sum_f_R0 f n = 1 -> H_cross_disc f (duni_pmf n) n = ln (INR (S n)).
 Proof.
   intro Hs. unfold H_cross_disc.
@@ -40,12 +36,11 @@ Proof.
   rewrite sum_f_R0_scal, Hs. cring_paths.
 Qed.
 
-Theorem duni_ent (n : nat) : H_disc (duni_pmf n) n = ln (INR (S n)).
+Theorem duni_ent `{lem : ExcludedMiddle} `{ua : Univalence}
+  (n : nat) : H_disc (duni_pmf n) n = ln (INR (S n)).
 Proof.
   pose proof (INR_S_pos n) as Hn. unfold H_disc.
   rewrite (sum_eq _ (fun _ => duni_pmf n O * - ln (INR (S n))) n
              (fun i _ => ap (fun w => duni_pmf n i * w) (ln_duni_pmf n i))).
   rewrite sum_cte. unfold duni_pmf. cfield_lra.
 Qed.
-
-End Classical.

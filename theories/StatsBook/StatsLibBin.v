@@ -15,7 +15,7 @@
     the stated theorem); see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)
 
-From HoTT Require Import ExcludedMiddle Types.Universe.
+From HoTT Require Import Types.Universe.
 From HoTT Require Import Basics Types Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Monoid Ring RangeSum
  Power CRingTactic.
@@ -24,12 +24,8 @@ From Quince.Reals Require Import Axioms Order Inequalities Sum Pow.
 From Quince.StatsBook Require Import StatsLibPMF.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
-#[local] Instance iscommutativemonoid_mult_R : IsCommutativeMonoid (A := R) mult one
+#[local] Instance iscommutativemonoid_mult_R `{ua : Univalence}
+  : IsCommutativeMonoid (A := R) mult one
   := iscommutativemonoid_mult_iscommutativering.
 
 (** * 1. The real binomial coefficient *)
@@ -38,7 +34,7 @@ Definition C (n k : nat) : R := INR (nat_choose n k).
 
 Example C_4_2 : C 4 2 = INR 6 := idpath.
 
-Lemma C_zero_r (n : nat) : C n 0 = 1.
+Lemma C_zero_r `{ua : Univalence} (n : nat) : C n 0 = 1.
 Proof. change (1 + 0 = (1 : R)). cring_paths. Qed.
 
 Lemma C_zero_l (k : nat) : C 0 (S k) = 0.
@@ -48,11 +44,11 @@ Lemma C_one_r (n : nat) : C n 1 = INR n.
 Proof. exact (ap INR (nat_choose_one_r n)). Qed.
 
 (** Pascal's rule. *)
-Lemma C_succ (n k : nat) : C (S n) (S k) = C n k + C n (S k).
+Lemma C_succ `{ua : Univalence} (n k : nat) : C (S n) (S k) = C n k + C n (S k).
 Proof. exact (INR_add (nat_choose n k) (nat_choose n (S k))). Qed.
 
 (** The absorption identity. *)
-Lemma absorption (m j : nat) : INR (S j) * C (S m) (S j) = INR (S m) * C m j.
+Lemma absorption `{ua : Univalence} (m j : nat) : INR (S j) * C (S m) (S j) = INR (S m) * C m j.
 Proof.
   revert j. induction m as [| m IH]; intros [| j].
   - rewrite C_succ, C_zero_r, C_zero_l. cring_paths.
@@ -74,7 +70,7 @@ Definition bin_pmf (n : nat) (p : R) (k : nat) : R
 Example bin_pmf_unfold (n k : nat) (p : R)
   : bin_pmf n p k = C n k * pow p k * pow (1 - p) (n - k)%nat := idpath.
 
-Lemma bin_pmf_sum_1 (n : nat) (p : R) : sum_f_R0 (bin_pmf n p) n = 1.
+Lemma bin_pmf_sum_1 `{ua : Univalence} (n : nat) (p : R) : sum_f_R0 (bin_pmf n p) n = 1.
 Proof.
   refine (sum_eq _ (binom_term p (1 - p)%hierarchy n) n (fun k _ => _) @ _).
   - unfold bin_pmf, binom_term, C, pow. rewrite INR_of_nat. cring_paths.
@@ -82,7 +78,7 @@ Proof.
     refine (ap (fun w => npow w n) (_ : (p + (1 - p) = 1)%hierarchy) @ pow_1_l n). cring_paths.
 Qed.
 
-Lemma bin_pmf_nonneg (n : nat) (p : R) (k : nat)
+Lemma bin_pmf_nonneg `{ua : Univalence} (n : nat) (p : R) (k : nat)
   : 0 ≤ p -> 0 ≤ 1 - p -> 0 ≤ bin_pmf n p k.
 Proof.
   intros Hp Hq. unfold bin_pmf.
@@ -91,7 +87,8 @@ Qed.
 
 (** * 3. Mean, factorial moment, variance *)
 
-Lemma bin_mean (n : nat) (p : R) : E_disc (bin_pmf n p) n (fun i => INR i) = INR n * p.
+Lemma bin_mean `{ua : Univalence}
+  (n : nat) (p : R) : E_disc (bin_pmf n p) n (fun i => INR i) = INR n * p.
 Proof.
   destruct n as [| m].
   { change (0 + 0 * bin_pmf 0 p 0 = 0 * p). cring_paths. }
@@ -107,7 +104,7 @@ Proof.
   change (0 * bin_pmf (S m) p 0 + INR (S m) * p * 1 = INR (S m) * p). cring_paths.
 Qed.
 
-Lemma bin_EXX1 (n : nat) (p : R)
+Lemma bin_EXX1 `{ua : Univalence} (n : nat) (p : R)
   : E_disc (bin_pmf n p) n (fun i => INR i * (INR i - 1)) = INR n * (INR n - 1) * p * p.
 Proof.
   destruct n as [| [| m]].
@@ -139,7 +136,7 @@ Proof.
   change (INR (S (S m))) with (1 + INR (S m)). cring_paths.
 Qed.
 
-Lemma bin_var (n : nat) (p : R) : Var_disc (bin_pmf n p) n = INR n * p * (1 - p).
+Lemma bin_var `{ua : Univalence} (n : nat) (p : R) : Var_disc (bin_pmf n p) n = INR n * p * (1 - p).
 Proof.
   unfold Var_disc.
   assert (Hsplit : E_disc (bin_pmf n p) n (fun i => INR i * INR i)
@@ -148,5 +145,3 @@ Proof.
   { rewrite <- E_disc_add. apply E_disc_ext. intros i _. cring_paths. }
   rewrite Hsplit, bin_EXX1, bin_mean. cring_paths.
 Qed.
-
-End Classical.

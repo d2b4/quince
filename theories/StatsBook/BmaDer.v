@@ -14,18 +14,13 @@
     a substitution in the stated theorem); see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)
 
-From HoTT Require Import ExcludedMiddle Types.Universe.
+From HoTT Require Import Types.Universe.
 From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import Operations Notations CRingTactic.
 From Quince.Reals Require Import Axioms Order.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
-Theorem bma_der : forall p_theta_ym1 p_theta_ym2 P_m1 P_m2 p_theta_y : R,
+Theorem bma_der `{ua : Univalence} : forall p_theta_ym1 p_theta_ym2 P_m1 P_m2 p_theta_y : R,
   p_theta_y = p_theta_ym1 * P_m1 + p_theta_ym2 * P_m2 ->
   P_m1 + P_m2 = 1 ->
   p_theta_y = p_theta_ym1 * P_m1 + p_theta_ym2 * (1 - P_m1).
@@ -40,5 +35,3 @@ Proof.
       + cring_paths. }
   exact (H1 @ ap (fun w => p_theta_ym1 * P_m1 + p_theta_ym2 * w) Hm2).
 Qed.
-
-End Classical.

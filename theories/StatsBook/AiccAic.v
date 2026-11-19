@@ -19,11 +19,6 @@ From Quince.Reals Require Import Axioms Order Inequalities.
 From Quince.Analysis Require Import Sequences LimitAlgebra LimitOrder.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** The correction term for k parameters. *)
 Definition aicc_correction (k : nat) : R := 2 * INR k * (INR k + 1).
 
@@ -31,18 +26,18 @@ Definition aicc_correction (k : nat) : R := 2 * INR k * (INR k + 1).
 Definition denom_offset (k : nat) : nat := S (S k).
 
 (** The corrected AIC as a function of the (offset) sample size n. *)
-Definition aicc_seq (aic : R) (k : nat) (n : nat) : R :=
+Definition aicc_seq `{lem : ExcludedMiddle} `{ua : Univalence} (aic : R) (k : nat) (n : nat) : R :=
   aic + aicc_correction k / INR (n + denom_offset k)%nat.
 
 Example aicc_correction_unfold (k : nat)
   : aicc_correction k = 2 * INR k * (INR k + 1) := idpath.
 Example denom_offset_O : denom_offset O = S (S O) := idpath.
-Example aicc_seq_unfold (aic : R) (k n : nat)
+Example aicc_seq_unfold `{lem : ExcludedMiddle} `{ua : Univalence} (aic : R) (k n : nat)
   : aicc_seq aic k n = aic + aicc_correction k / INR (n + denom_offset k)%nat
   := idpath.
 
 (** The reciprocal of the offset sample size tends to zero. *)
-Lemma Un_cv_inv_INR_offset (k : nat)
+Lemma Un_cv_inv_INR_offset `{lem : ExcludedMiddle} `{ua : Univalence} (k : nat)
   : Un_cv (fun n => / INR (n + denom_offset k)%nat) 0.
 Proof.
   refine (Un_cv_ext _ _ _ _
@@ -50,11 +45,10 @@ Proof.
   intro n. exact (ap (fun m => / INR m) (nat_add_succ_r n (S k))^).
 Qed.
 
-Theorem aicc_converges_to_aic (aic : R) (k : nat) : Un_cv (aicc_seq aic k) aic.
+Theorem aicc_converges_to_aic `{lem : ExcludedMiddle} `{ua : Univalence}
+  (aic : R) (k : nat) : Un_cv (aicc_seq aic k) aic.
 Proof.
   pose proof (CV_plus _ _ _ _ (Un_cv_const aic)
                (CV_scal (aicc_correction k) _ _ (Un_cv_inv_INR_offset k))) as H.
   refine (transport (Un_cv (aicc_seq aic k)) _ H). cring_paths.
 Qed.
-
-End Classical.

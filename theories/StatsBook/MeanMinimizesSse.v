@@ -22,12 +22,7 @@ From Quince.StatsBook Require Import StatsLibList.
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
-Theorem mean_minimizes_sse (l : list R) (c : R)
+Theorem mean_minimizes_sse `{lem : ExcludedMiddle} `{ua : Univalence} (l : list R) (c : R)
   : (0 < length l)%nat -> sse (mean l) l ≤ sse c l.
 Proof.
   intro H. refine (Rle_rewrite_r (sse_decomp_mean l c H)^ _).
@@ -38,7 +33,7 @@ Qed.
 
 (** One group: a parameter with the same sum of squared errors as the
     group's mean is the mean. *)
-Lemma sse_eq_mean (g : list R) (mu : R)
+Lemma sse_eq_mean `{lem : ExcludedMiddle} `{ua : Univalence} (g : list R) (mu : R)
   : (0 < length g)%nat -> sse mu g = sse (mean g) g -> mu = mean g.
 Proof.
   intros Hpos Heq. rewrite (sse_decomp_mean g mu Hpos) in Heq.
@@ -53,5 +48,3 @@ Proof.
   pose proof (OrderedSquares.square_zero _ Hsq) as Hz.
   refine ((_ @ ap (fun s => s + mean g) Hz) @ _); cring_paths.
 Qed.
-
-End Classical.

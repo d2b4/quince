@@ -22,11 +22,6 @@ From Quince.Reals Require Import Axioms Order.
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** The joint probabilities P(B|A_j) P(A_j); unequal lengths truncate. *)
 Definition joints (likelihoods priors : list R) : list R
   := list_map2 mult (fun _ => nil) (fun _ => nil) likelihoods priors.
@@ -40,7 +35,8 @@ Example evidence_single (l p : R) : evidence (l :: nil) (p :: nil) = l * p + 0 :
 (** The posterior P(A_i|B), the i-th joint probability over the
     evidence, is the i-th likelihood times the i-th prior over the
     evidence. *)
-Theorem bayes_theorem (likelihoods priors : list R) (i : nat)
+Theorem bayes_theorem `{lem : ExcludedMiddle} `{ua : Univalence}
+  (likelihoods priors : list R) (i : nat)
   (Hl : (i < length likelihoods)%nat) (Hp : (i < length priors)%nat)
   (Hj : (i < length (joints likelihoods priors))%nat)
   (Hlen : length likelihoods = length priors)
@@ -54,7 +50,8 @@ Proof.
 Qed.
 
 (** The posteriors sum to one. *)
-Theorem posterior_normalizes (likelihoods priors : list R)
+Theorem posterior_normalizes `{lem : ExcludedMiddle} `{ua : Univalence}
+  (likelihoods priors : list R)
   : 0 < evidence likelihoods priors
     -> list_sum (list_map2 (fun l p => l * p / evidence likelihoods priors)
                    (fun _ => nil) (fun _ => nil) likelihoods priors) = 1.
@@ -65,5 +62,3 @@ Proof.
   rewrite (list_map_id idmap _ (fun _ _ => idpath)).
   unfold evidence, joints in *. cfield_lra.
 Qed.
-
-End Classical.

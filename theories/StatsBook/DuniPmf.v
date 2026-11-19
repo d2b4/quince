@@ -24,31 +24,30 @@ From Quince.Reals Require Import Axioms Order Inequalities Sum.
 From Quince.StatsBook Require Import StatsLibPMF.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** The mass function: every outcome in {0, ..., n} has mass 1 / (n + 1). *)
-Definition duni_pmf (n : nat) (_ : nat) : R := 1 / INR (S n).
+Definition duni_pmf `{lem : ExcludedMiddle} `{ua : Univalence}
+  (n : nat) (_ : nat) : R := 1 / INR (S n).
 
-Example duni_pmf_unfold (n k : nat) : duni_pmf n k = 1 / INR (S n) := idpath.
+Example duni_pmf_unfold `{lem : ExcludedMiddle} `{ua : Univalence}
+  (n k : nat) : duni_pmf n k = 1 / INR (S n) := idpath.
 
-Lemma duni_pmf_sum_1 (n : nat) : sum_f_R0 (duni_pmf n) n = 1.
+Lemma duni_pmf_sum_1 `{lem : ExcludedMiddle} `{ua : Univalence}
+  (n : nat) : sum_f_R0 (duni_pmf n) n = 1.
 Proof.
   pose proof (INR_S_pos n) as Hn. unfold duni_pmf. rewrite (sum_cte (1 / INR (S n)) n).
   cfield_lra.
 Qed.
 
-Lemma duni_pmf_nonneg (n k : nat) : 0 ≤ duni_pmf n k.
+Lemma duni_pmf_nonneg `{lem : ExcludedMiddle} `{ua : Univalence} (n k : nat) : 0 ≤ duni_pmf n k.
 Proof. unfold duni_pmf. left. exact (Rdiv_pos _ _ Rlt_0_1 (INR_S_pos n)). Qed.
 
-Theorem duni_pmf_valid (n : nat)
+Theorem duni_pmf_valid `{lem : ExcludedMiddle} `{ua : Univalence} (n : nat)
   : ((forall k, 0 ≤ duni_pmf n k) * (sum_f_R0 (duni_pmf n) n = 1))%type.
 Proof. exact (duni_pmf_nonneg n, duni_pmf_sum_1 n). Qed.
 
 (** The sum of the first naturals, 0 + 1 + ... + k = k (k + 1) / 2. *)
-Lemma sum_f_R0_INR (k : nat) : sum_f_R0 (fun i => INR i) k = INR k * (INR k + 1) / 2.
+Lemma sum_f_R0_INR `{lem : ExcludedMiddle} `{ua : Univalence}
+  (k : nat) : sum_f_R0 (fun i => INR i) k = INR k * (INR k + 1) / 2.
 Proof.
   pose proof Rlt_0_2 as H2.
   induction k as [| k IH]; [change (0 + 0 = 0 * (0 + 1) / 2); cfield_lra |].
@@ -56,11 +55,10 @@ Proof.
 Qed.
 
 (** The mean of the discrete uniform distribution is n / 2. *)
-Lemma duni_mean (n : nat) : E_disc (duni_pmf n) n (fun i => INR i) = INR n / 2.
+Lemma duni_mean `{lem : ExcludedMiddle} `{ua : Univalence}
+  (n : nat) : E_disc (duni_pmf n) n (fun i => INR i) = INR n / 2.
 Proof.
   pose proof (INR_S_pos n) as Hn. pose proof Rlt_0_2 as H2. unfold E_disc, duni_pmf.
   refine (sum_eq _ (fun i => (1 / INR (S n) * INR i)%hierarchy) n (fun i _ => _) @ _); [cring_paths |].
   rewrite sum_f_R0_scal, sum_f_R0_INR. change (INR (S n)) with (1 + INR n). cfield_lra.
 Qed.
-
-End Classical.

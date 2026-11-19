@@ -18,24 +18,21 @@ From Quince.Hierarchy Require Import Operations Notations.
 From Quince.Reals Require Import Axioms.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** Conditional probability: P(A|B) = P(A ∩ B) / P(B). *)
-Definition cond_prob (P_AB P_B : R) : R := P_AB / P_B.
+Definition cond_prob `{lem : ExcludedMiddle} `{ua : Univalence} (P_AB P_B : R) : R := P_AB / P_B.
 
-Example cond_prob_unfold (a b : R) : cond_prob a b = a / b := idpath.
+Example cond_prob_unfold `{lem : ExcludedMiddle} `{ua : Univalence}
+  (a b : R) : cond_prob a b = a / b := idpath.
 
 (** The Bayes factor of model [m1] against [m2]: p(y|m1) / p(y|m2). *)
-Definition bayes_factor (py_m1 py_m2 : R) : R := py_m1 / py_m2.
+Definition bayes_factor `{lem : ExcludedMiddle} `{ua : Univalence}
+  (py_m1 py_m2 : R) : R := py_m1 / py_m2.
 
-Example bayes_factor_unfold (a b : R) : bayes_factor a b = a / b := idpath.
+Example bayes_factor_unfold `{lem : ExcludedMiddle} `{ua : Univalence}
+  (a b : R) : bayes_factor a b = a / b := idpath.
 
 (** The coefficient of determination: R² = 1 - RSS / TSS. *)
-Definition rsq (TSS RSS : R) : R := 1 - RSS / TSS.
+Definition rsq `{lem : ExcludedMiddle} `{ua : Univalence} (TSS RSS : R) : R := 1 - RSS / TSS.
 
-Example rsq_unfold (t r : R) : rsq t r = 1 - r / t := idpath.
-
-End Classical.
+Example rsq_unfold `{lem : ExcludedMiddle} `{ua : Univalence}
+  (t r : R) : rsq t r = 1 - r / t := idpath.

@@ -20,26 +20,19 @@ From Quince.Hierarchy Require Import Operations Notations CRingTactic.
 From Quince.Reals Require Import Axioms Order.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** Centered skewness after expanding (X-mu)^3 and applying linearity:
     E[X^3] - 3*E[X^2]*mu + 3*E[X]*mu^2 - mu^3,
     factoring E[X^2] = sigma^2 + mu^2.  *)
-Definition skew_centered (E_X3 E_X sigma : R) : R :=
+Definition skew_centered `{lem : ExcludedMiddle} `{ua : Univalence} (E_X3 E_X sigma : R) : R :=
   (E_X3 - 3 * (sigma * sigma + E_X * E_X) * E_X +
    3 * E_X * E_X * E_X - E_X * E_X * E_X) / (sigma * sigma * sigma).
 
-Definition skew_partition (E_X3 E_X sigma : R) : R :=
+Definition skew_partition `{lem : ExcludedMiddle} `{ua : Univalence} (E_X3 E_X sigma : R) : R :=
   (E_X3 - 3 * E_X * sigma * sigma - E_X * E_X * E_X) / (sigma * sigma * sigma).
 
-Theorem skew_mean : forall E_X3 E_X sigma : R,
+Theorem skew_mean `{lem : ExcludedMiddle} `{ua : Univalence} : forall E_X3 E_X sigma : R,
   skew_centered E_X3 E_X sigma = skew_partition E_X3 E_X sigma.
 Proof.
   intros. unfold skew_centered, skew_partition.
   apply (ap (fun x => x / (sigma * sigma * sigma))). cring_paths.
 Qed.
-
-End Classical.

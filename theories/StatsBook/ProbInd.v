@@ -22,12 +22,7 @@ From Quince.Reals Require Import Axioms Order.
 From Quince.StatsBook Require Import StatsLibRatios.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
-Theorem prob_ind_A : forall P_A P_B P_AB : R,
+Theorem prob_ind_A `{lem : ExcludedMiddle} `{ua : Univalence} : forall P_A P_B P_AB : R,
   P_AB = P_A * P_B ->
   P_B <> 0 ->
   cond_prob P_AB P_B = P_A.
@@ -36,7 +31,7 @@ Proof.
   exact H0.
 Qed.
 
-Theorem prob_ind_B : forall P_A P_B P_AB : R,
+Theorem prob_ind_B `{lem : ExcludedMiddle} `{ua : Univalence} : forall P_A P_B P_AB : R,
   P_AB = P_A * P_B ->
   P_A <> 0 ->
   cond_prob P_AB P_A = P_B.
@@ -44,5 +39,3 @@ Proof.
   intros ? ? ? H H0. unfold cond_prob. rewrite H. cfield_paths.
   exact H0.
 Qed.
-
-End Classical.

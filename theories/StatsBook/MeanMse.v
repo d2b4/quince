@@ -21,23 +21,18 @@ From Quince.Reals Require Import Axioms Derived Order Inequalities.
 From Quince.StatsBook Require Import StatsLibCov.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** The mean squared error of the constant c: E[(X - c)^2] expanded. *)
 Definition mse_at (E_X2 E_X c : R) : R := E_X2 - 2 * c * E_X + c * c.
 
 Example mse_at_unfold (a b c : R) : mse_at a b c = a - 2 * c * b + c * c := idpath.
 
-Theorem mean_mse_decomp : forall E_X2 E_X c : R,
+Theorem mean_mse_decomp `{ua : Univalence} : forall E_X2 E_X c : R,
   mse_at E_X2 E_X c = variance E_X2 E_X + (c - E_X) * (c - E_X).
 Proof.
   intros. unfold mse_at, variance. cring_paths.
 Qed.
 
-Theorem mean_mse_minimizer : forall E_X2 E_X c : R,
+Theorem mean_mse_minimizer `{lem : ExcludedMiddle} `{ua : Univalence} : forall E_X2 E_X c : R,
   mse_at E_X2 E_X E_X ≤ mse_at E_X2 E_X c.
 Proof.
   intros E_X2 E_X c.
@@ -47,5 +42,3 @@ Proof.
             (Rplus_le_compat_l (variance E_X2 E_X) 0 _ (Rle_0_sqr (c - E_X)))).
   cring_paths.
 Qed.
-
-End Classical.

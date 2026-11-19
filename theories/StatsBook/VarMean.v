@@ -13,23 +13,16 @@
     the stated theorem in terms of moments); see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)
 
-From HoTT Require Import ExcludedMiddle Types.Universe.
+From HoTT Require Import Types.Universe.
 From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import Operations Notations.
 From Quince.Reals Require Import Axioms.
 From Quince.StatsBook Require Import StatsLibCov MomcentSecond.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** Var(X) = E[X^2] - E[X]^2 ([StatsLibCov]'s [variance]) is the
     expansion of E[(X - mu)^2] ([var_centered]); the statement is
     [MomcentSecond]'s. *)
-Theorem var_mean : forall E_X2 E_X : R,
+Theorem var_mean `{ua : Univalence} : forall E_X2 E_X : R,
   var_centered E_X2 E_X = variance E_X2 E_X.
 Proof. exact momcent_2nd. Qed.
-
-End Classical.

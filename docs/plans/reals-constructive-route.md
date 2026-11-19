@@ -8,6 +8,22 @@ how many theorems it frees, measured as the work goes. It is step (20)
 of the foundation gap "The Dedekind cuts as the reals"
 ([concept map](../concept-map.md), "Open foundation gaps").
 
+**Paused after piece 1** (owner, 2026-11-19,
+[decisions.md](../process/decisions.md), "pause the constructive
+route"). Analysis stays classical, with excluded middle stated per
+theorem, and `Rle` stays "`<` or `=`", so the trial's three questions
+(piece 0) need no answer. The measurements that decided it: `Rabs` and
+`Rinv` together free at most 94 theorems directly; division by a
+positive element frees at most 7 of the 407 statements that apply
+`R_inv` (piece 3); `linarith` on stable goals at most 9 (piece 4); the
+stable `Rle` none by itself. Final counts, at `6d1d2a26` after
+`make verify`, by `python3 scripts/lem_conclusions.py`: of 4,425 audited
+theorems, 2,536 use excluded middle (2,577 at `87f0a76c`), 924 of them
+with a stable conclusion, 29 of those with a statement that does not
+use it; univalence on 2,821. The check that excluded middle is used
+(step (19)) stays. To take the route up again, start from "Piece 0:
+the trial" and "Piece 3, the measurement" below.
+
 ## The counts, 2026-11-18 (at `87f0a76c`)
 
 Commands, after `make verify` (which writes the audit's output):

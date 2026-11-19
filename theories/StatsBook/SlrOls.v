@@ -53,11 +53,6 @@ From Quince.Analysis Require Import Sqrt.
 From Quince.StatsBook Require Import StatsLibRange CorrSampZ.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The residual sum of squares and the estimates *)
 
 (** D/rss for the line [β₀ + β₁ x]. *)
@@ -68,27 +63,28 @@ Example slr_rss_zero (b0 b1 : R) (x y : nat -> R) : slr_rss b0 b1 x y 0 = 0
   := idpath.
 
 (** D/cov-samp: the unbiased sample covariance [s_xy]. *)
-Definition scov (x y : nat -> R) (n : nat) : R := dev_sp x y n / (INR n - 1).
+Definition scov `{lem : ExcludedMiddle} `{ua : Univalence}
+  (x y : nat -> R) (n : nat) : R := dev_sp x y n / (INR n - 1).
 
-Example scov_unfold (x y : nat -> R) (n : nat)
+Example scov_unfold `{lem : ExcludedMiddle} `{ua : Univalence} (x y : nat -> R) (n : nat)
   : scov x y n = dev_sp x y n / (INR n - 1) := idpath.
 
 (** P271's slope estimate [β̂₁ = s_xy / s_x²]. *)
-Definition slr_slope_hat (x y : nat -> R) (n : nat) : R
+Definition slr_slope_hat `{lem : ExcludedMiddle} `{ua : Univalence} (x y : nat -> R) (n : nat) : R
   := scov x y n / svar_unb x n.
 
-Example slr_slope_hat_unfold (x y : nat -> R) (n : nat)
+Example slr_slope_hat_unfold `{lem : ExcludedMiddle} `{ua : Univalence} (x y : nat -> R) (n : nat)
   : slr_slope_hat x y n = scov x y n / svar_unb x n := idpath.
 
 (** P271's intercept estimate [β̂₀ = ȳ - β̂₁ x̄]. *)
-Definition slr_icpt_hat (x y : nat -> R) (n : nat) : R
+Definition slr_icpt_hat `{lem : ExcludedMiddle} `{ua : Univalence} (x y : nat -> R) (n : nat) : R
   := smean y n - slr_slope_hat x y n * smean x n.
 
-Example slr_icpt_hat_unfold (x y : nat -> R) (n : nat)
+Example slr_icpt_hat_unfold `{lem : ExcludedMiddle} `{ua : Univalence} (x y : nat -> R) (n : nat)
   : slr_icpt_hat x y n = smean y n - slr_slope_hat x y n * smean x n := idpath.
 
 (** P271's last step: [β̂₁ = Σᵢ (xᵢ - x̄)(yᵢ - ȳ) / Σᵢ (xᵢ - x̄)²]. *)
-Lemma slr_slope_hat_dev (x y : nat -> R) (n : nat)
+Lemma slr_slope_hat_dev `{lem : ExcludedMiddle} `{ua : Univalence} (x y : nat -> R) (n : nat)
   : (1 < n)%nat -> 0 < dev_ss x n -> slr_slope_hat x y n = dev_sp x y n / dev_ss x n.
 Proof.
   intros h hx. pose proof (INR_pred_pos n h) as hp.
@@ -98,7 +94,7 @@ Qed.
 (** * 2. The decomposition of the residual sum of squares *)
 
 (** The RSS about any centres [mx], [my], by induction on [n]. *)
-Lemma slr_rss_expand (b0 b1 mx my : R) (x y : nat -> R) (n : nat)
+Lemma slr_rss_expand `{ua : Univalence} (b0 b1 mx my : R) (x y : nat -> R) (n : nat)
   : slr_rss b0 b1 x y n
     = sum_range (fun i => (y i - my) * (y i - my)) n
       - 2 * b1 * sum_range (fun i => (x i - mx) * (y i - my)) n
@@ -113,7 +109,8 @@ Proof.
 Qed.
 
 (** The same about the sample means, where the centred sums vanish. *)
-Lemma slr_rss_means (b0 b1 : R) (x y : nat -> R) (n : nat)
+Lemma slr_rss_means `{lem : ExcludedMiddle} `{ua : Univalence}
+  (b0 b1 : R) (x y : nat -> R) (n : nat)
   : (0 < n)%nat
     -> slr_rss b0 b1 x y n
        = dev_ss y n - 2 * b1 * dev_sp x y n + b1 * b1 * dev_ss x n
@@ -124,7 +121,8 @@ Proof.
   cring_paths.
 Qed.
 
-Theorem slr_rss_decomp (b0 b1 : R) (x y : nat -> R) (n : nat)
+Theorem slr_rss_decomp `{lem : ExcludedMiddle} `{ua : Univalence}
+  (b0 b1 : R) (x y : nat -> R) (n : nat)
   : (1 < n)%nat -> 0 < dev_ss x n
     -> slr_rss b0 b1 x y n
        = slr_rss (slr_icpt_hat x y n) (slr_slope_hat x y n) x y n
@@ -139,7 +137,8 @@ Qed.
 (** * 3. The estimates the unique minimiser *)
 
 (** P271: the estimates minimise the RSS. *)
-Theorem slr_ols_min (b0 b1 : R) (x y : nat -> R) (n : nat)
+Theorem slr_ols_min `{lem : ExcludedMiddle} `{ua : Univalence}
+  (b0 b1 : R) (x y : nat -> R) (n : nat)
   : (1 < n)%nat -> 0 < dev_ss x n
     -> slr_rss (slr_icpt_hat x y n) (slr_slope_hat x y n) x y n ≤ slr_rss b0 b1 x y n.
 Proof.
@@ -150,7 +149,8 @@ Proof.
 Qed.
 
 (** No other parameters reach the minimum. *)
-Theorem slr_ols_unique (b0 b1 : R) (x y : nat -> R) (n : nat)
+Theorem slr_ols_unique `{lem : ExcludedMiddle} `{ua : Univalence}
+  (b0 b1 : R) (x y : nat -> R) (n : nat)
   : (1 < n)%nat -> 0 < dev_ss x n
     -> slr_rss b0 b1 x y n ≤ slr_rss (slr_icpt_hat x y n) (slr_slope_hat x y n) x y n
     -> (b0 = slr_icpt_hat x y n) * (b1 = slr_slope_hat x y n).
@@ -186,14 +186,14 @@ Qed.
 (** * 4. The line through the means, and the correlation *)
 
 (** P275: the fitted line passes through [(x̄, ȳ)]. *)
-Theorem slr_comp_data (x y : nat -> R) (n : nat)
+Theorem slr_comp_data `{lem : ExcludedMiddle} `{ua : Univalence} (x y : nat -> R) (n : nat)
   : slr_icpt_hat x y n + slr_slope_hat x y n * smean x n = smean y n.
 Proof.
   unfold slr_icpt_hat. cring_paths.
 Qed.
 
 (** P279: [r_xy = (s_x / s_y) β̂₁]. *)
-Theorem slr_corr_data (x y : nat -> R) (n : nat)
+Theorem slr_corr_data `{lem : ExcludedMiddle} `{ua : Univalence} (x y : nat -> R) (n : nat)
   : (1 < n)%nat -> 0 < dev_ss x n -> 0 < dev_ss y n
     -> corr_samp x y n = ssd x n / ssd y n * slr_slope_hat x y n.
 Proof.
@@ -211,5 +211,3 @@ Proof.
   assert (ed : dev_ss x n = r * r * (u * u)) by (rewrite ex, en; cfield_lra).
   rewrite ed. cfield_lra.
 Qed.
-
-End Classical.

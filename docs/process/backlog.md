@@ -28,16 +28,6 @@ maintain status columns. Pitfalls met while proving are in
   `docs/plans/reals-constructive-route.md` (step (20)), with the
   command `python3 scripts/lem_conclusions.py`; record both after each
   piece of that plan lands.
-- 2026-11-18: for the owner, from the counts of the constructive
-  route's plan (`docs/plans/reals-constructive-route.md`): 2,378 of the
-  2,575 theorems that use excluded middle use it in their statement,
-  through classical definitions (1,059 distinct ones named directly),
-  so a constructive proof frees none of them, and stable goals free at
-  most 197. A theorem is freed only when every definition it names is,
-  so each piece of the plan frees definitions first and few theorems
-  directly (at most 94 for `Rabs` and `Rinv` together). Not a stop: the
-  plan goes ahead by the owner's order; this line records what the
-  counts predict.
 - 2026-11-19: counts after piece 1's first part (the instance path;
   `docs/plans/reals-constructive-route.md`, "Piece 1, first part").
   Commands: `make verify`, `python3 scripts/lem_conclusions.py` and
@@ -49,36 +39,8 @@ maintain status columns. Pitfalls met while proving are in
   use it; statement 2,327, proof only 209; stable conclusions 924;
   univalence 2,821; heads unchanged. Piece 1 is done; the five lemmas
   of `Reals/` left (`Rsqr_pos`, `Rle_0_sqr`, `Rmult_sqr_nonneg`,
-  `Rle_of_lt_plus`, `Rle_of_le_plus`) wait for piece 0.
-- 2026-11-19: for the owner, the route waits for piece 0
-  (`docs/plans/reals-constructive-route.md`, "Piece 3, the
-  measurement"). Piece 1 is done; piece 2 (`Rabs`, `Rmax`, `Rmin`)
-  needs the stable `Rle`; piece 3 (division by a positive element)
-  frees at most 7 of the 407 statements that apply `R_inv`
-  (`python3 scripts/lem_conclusions.py --divisors`), since the others
-  also name `Rabs`, `exp` or a measure; piece 4 under today's `Rle` is
-  bounded by 9 theorems. Question: answer the three questions of the
-  stable-`Rle` trial (the line above), or say which piece to take
-  without it. Until then a session takes the next item of
-  `selecting-sources.md` after this gap.
-- 2026-11-19: for the owner, the stable `Rle` trial (piece 0 of
-  `docs/plans/reals-constructive-route.md`, its section "Piece 0: the
-  trial"). `Rle := cut_le` broke 95 of the 1,433 files over
-  `Reals/Dedekind`: `Reals/Derived` (seven proofs), 90 that a scripted
-  rewrite fixed (157 lines), and 4 that it did not. It needs decisions, so `Rle` stays as it is, by the addendum.
-  Asked: (a) at a stable `≤` the strictly ordered ring needs Markov's
-  principle, so it takes excluded middle and the constructive layer
-  carries an ordered ring and a pseudo-order: accept? (b) `RealsModel`
-  (`Hierarchy/CompleteField`) fixes "`<` or `=`": give the record an
-  order field, or drop `Reals/Model`? (c) `≤` as a record around
-  `cut_le`, as `Rlt` is (avoids the naming, `induction` and `cbn`
-  breaks; needs universe work in the transports), or as `cut_le`
-  itself? With answers, the change is one batch of about 95 files plus
-  the two unification failures (`CourantFischer`, `ActionDerivative`).
-  Until then piece 2 (`Rabs`) waits; pieces 1, 3 and 4 do not need it.
-  Counts after the trial (scratch build): excluded middle 2,577 → 2,580
-  taken, 2,575 → 2,578 used (four StatsBook theorems now split a `≤` by
-  excluded middle), univalence 2,821 → 2,820.
+  `Rle_of_lt_plus`, `Rle_of_le_plus`) stay classical: the route is
+  paused (owner, 2026-11-19).
 - 2026-11-06: decision for the owner on the import rule. `imports-and-layers.md`
   says each import names a module the file uses, and also that a file that still
   compiles without an import does not need it; these disagree for a module a file

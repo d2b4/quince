@@ -22,14 +22,9 @@ From Quince.StatsBook Require Import StatsLibList Anova1Ols.
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** The residual sum of squares at the OLS estimates is the within-group
     sum of squares. *)
-Lemma rss_optimal_eq_within_ss (groups : list (list R))
+Lemma rss_optimal_eq_within_ss `{lem : ExcludedMiddle} `{ua : Univalence} (groups : list (list R))
   : rss groups (optimal_mus groups) = within_ss groups.
 Proof.
   induction groups as [| g gs IH]; [reflexivity |].
@@ -37,13 +32,13 @@ Proof.
 Qed.
 
 (** F from the ANOVA table: the between and within mean squares. *)
-Definition F_stat_ss (groups : list (list R)) : R
+Definition F_stat_ss `{lem : ExcludedMiddle} `{ua : Univalence} (groups : list (list R)) : R
   := (between_ss groups / (INR (length groups) - 1))
      / (within_ss groups / (INR (length (list_concat groups)) - INR (length groups))).
 
 (** F from the OLS estimates: the group means and the residual sum of
     squares. *)
-Definition F_stat_ols (groups : list (list R)) : R
+Definition F_stat_ols `{lem : ExcludedMiddle} `{ua : Univalence} (groups : list (list R)) : R
   := (list_sum (list_map (fun g => INR (length g)
                                    * ((mean g - overall_mean groups)
                                       * (mean g - overall_mean groups))) groups)
@@ -51,10 +46,13 @@ Definition F_stat_ols (groups : list (list R)) : R
      / (rss groups (optimal_mus groups)
         / (INR (length (list_concat groups)) - INR (length groups))).
 
-Example F_stat_ss_nil : F_stat_ss nil = 0 / (0 - 1) / (0 / (0 - 0)) := idpath.
-Example F_stat_ols_nil : F_stat_ols nil = 0 / (0 - 1) / (0 / (0 - 0)) := idpath.
+Example F_stat_ss_nil `{lem : ExcludedMiddle} `{ua : Univalence}
+  : F_stat_ss nil = 0 / (0 - 1) / (0 / (0 - 0)) := idpath.
+Example F_stat_ols_nil `{lem : ExcludedMiddle} `{ua : Univalence}
+  : F_stat_ols nil = 0 / (0 - 1) / (0 / (0 - 0)) := idpath.
 
-Theorem anova1_f_eq_ols (groups : list (list R)) : F_stat_ss groups = F_stat_ols groups.
+Theorem anova1_f_eq_ols `{lem : ExcludedMiddle} `{ua : Univalence}
+  (groups : list (list R)) : F_stat_ss groups = F_stat_ols groups.
 Proof.
   unfold F_stat_ss, F_stat_ols. rewrite rss_optimal_eq_within_ss. unfold between_ss.
   refine (ap (fun w => w / (INR (length groups) - 1)
@@ -63,5 +61,3 @@ Proof.
             (list_sum_map_ext _ _ groups (fun g _ => _))).
   cring_paths.
 Qed.
-
-End Classical.

@@ -23,20 +23,13 @@ From Quince.StatsBook Require Import StatsLibRatios.
 From Quince.Analysis Require Import Exp Ln.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** P137's proof reduces the posterior odds
     p(m1|y) / p(m2|y) = BF * (p(m1) / p(m2)) with equal priors to
     BF = p(y|m1) / p(y|m2); here that ratio is the definition
     [bayes_factor] of [StatsLibRatios], and its logarithm splits. *)
-Theorem lbf_der : forall py_m1 py_m2 : R,
+Theorem lbf_der `{lem : ExcludedMiddle} `{ua : Univalence} : forall py_m1 py_m2 : R,
   0 < py_m1 -> 0 < py_m2 ->
   ln (bayes_factor py_m1 py_m2) = ln py_m1 - ln py_m2.
 Proof.
   intros py_m1 py_m2 H1 H2. exact (ln_div py_m1 py_m2 H1 H2).
 Qed.
-
-End Classical.

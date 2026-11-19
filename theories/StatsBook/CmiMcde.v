@@ -15,18 +15,13 @@
     the stated theorem from hypotheses, over real numbers); see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)
 
-From HoTT Require Import ExcludedMiddle Types.Universe.
+From HoTT Require Import Types.Universe.
 From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import Operations Notations CRingTactic.
 From Quince.Reals Require Import Axioms Order.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
-Theorem cmi_mcde : forall MI h_X h_Y h_XgY h_YgX h_XY : R,
+Theorem cmi_mcde `{ua : Univalence} : forall MI h_X h_Y h_XgY h_YgX h_XY : R,
   MI = h_X + h_Y - h_XY ->
   h_XY = h_Y + h_XgY ->
   h_XY = h_X + h_YgX ->
@@ -37,5 +32,3 @@ Proof.
   - rewrite H1, H2. cring_paths.
   - rewrite H1, H3. cring_paths.
 Qed.
-
-End Classical.

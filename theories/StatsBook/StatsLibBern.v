@@ -17,11 +17,6 @@ From Quince.Reals Require Import Axioms Order Pow.
 From Quince.Analysis Require Import Exp Ln.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** E[X] = sum over x in {0, 1} of x P(X = x). *)
 Definition E_bern (p : R) : R := 0 * (1 - p) + 1 * p.
 
@@ -35,19 +30,17 @@ Definition Var_bern (p : R) : R := E_bern_sq p - E_bern p * E_bern p.
 Definition bern_pmf (p : R) (x : nat) : R := pow p x * pow (1 - p) (1 - x)%nat.
 
 (** The Shannon entropy in nats, H(X) = - sum f(x | p) ln f(x | p). *)
-Definition H_bern (p : R) : R
+Definition H_bern `{lem : ExcludedMiddle} `{ua : Univalence} (p : R) : R
   := - (bern_pmf p 0%nat * ln (bern_pmf p 0%nat) + bern_pmf p 1%nat * ln (bern_pmf p 1%nat)).
 
 Example E_bern_unfold (p : R) : E_bern p = 0 * (1 - p) + 1 * p := idpath.
 Example bern_pmf_1_unfold (p : R) : bern_pmf p 1%nat = pow p 1%nat * pow (1 - p) 0%nat := idpath.
-Example H_bern_unfold (p : R)
+Example H_bern_unfold `{lem : ExcludedMiddle} `{ua : Univalence} (p : R)
   : H_bern p = - (bern_pmf p 0%nat * ln (bern_pmf p 0%nat) + bern_pmf p 1%nat * ln (bern_pmf p 1%nat))
   := idpath.
 
-Lemma bern_pmf_0 (p : R) : bern_pmf p 0%nat = 1 - p.
+Lemma bern_pmf_0 `{ua : Univalence} (p : R) : bern_pmf p 0%nat = 1 - p.
 Proof. unfold bern_pmf. rewrite pow_0, pow_1. cring_paths. Qed.
 
-Lemma bern_pmf_1 (p : R) : bern_pmf p 1%nat = p.
+Lemma bern_pmf_1 `{ua : Univalence} (p : R) : bern_pmf p 1%nat = p.
 Proof. unfold bern_pmf. rewrite pow_1, pow_0. cring_paths. Qed.
-
-End Classical.

@@ -30,22 +30,18 @@ From Quince.Reals Require Import Axioms Order Inequalities.
 From Quince.Analysis Require Import Exp Ln Rpower Pi.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** The maximum log-likelihood of a linear regression with [n]
     observations and residual sum of squares [RSS]. *)
-Definition mll_rss (n RSS : R) : R
+Definition mll_rss `{lem : ExcludedMiddle} `{ua : Univalence} (n RSS : R) : R
   := - (n / 2) * ln (RSS / n) - (n / 2) * (1 + ln (2 * pi)).
 
-Example mll_rss_unfold (n RSS : R)
+Example mll_rss_unfold `{lem : ExcludedMiddle} `{ua : Univalence} (n RSS : R)
   : mll_rss n RSS = - (n / 2) * ln (RSS / n) - (n / 2) * (1 + ln (2 * pi))
   := idpath.
 
 (** [2/n] times a difference of maximum log-likelihoods. *)
-Lemma dmll_scaled (n a b : R) : 0 < n -> 0 < a -> 0 < b ->
+Lemma dmll_scaled `{lem : ExcludedMiddle} `{ua : Univalence}
+  (n a b : R) : 0 < n -> 0 < a -> 0 < b ->
   (2 / n) * (mll_rss n a - mll_rss n b) = ln b - ln a.
 Proof.
   intros hn ha hb. unfold mll_rss.
@@ -54,7 +50,8 @@ Proof.
 Qed.
 
 (** [exp(ΔMLL)^(2/n) = RSS₀/RSS₁], for [ΔMLL = MLL(m₁) - MLL(m₀)]. *)
-Lemma rpower_exp_dmll (n a b : R) : 0 < n -> 0 < a -> 0 < b ->
+Lemma rpower_exp_dmll `{lem : ExcludedMiddle} `{ua : Univalence}
+  (n a b : R) : 0 < n -> 0 < a -> 0 < b ->
   Rpower (exp (mll_rss n a - mll_rss n b)) (2 / n) = b / a.
 Proof.
   intros hn ha hb. unfold Rpower. rewrite ln_exp, (dmll_scaled n a b hn ha hb).
@@ -62,7 +59,8 @@ Proof.
 Qed.
 
 (** [exp(ΔMLL)^(-2/n) = RSS₁/RSS₀]: the proof's step. *)
-Lemma rpower_exp_dmll_neg (n a b : R) : 0 < n -> 0 < a -> 0 < b ->
+Lemma rpower_exp_dmll_neg `{lem : ExcludedMiddle} `{ua : Univalence}
+  (n a b : R) : 0 < n -> 0 < a -> 0 < b ->
   Rpower (exp (mll_rss n a - mll_rss n b)) (- (2 / n)) = a / b.
 Proof.
   intros hn ha hb. unfold Rpower. rewrite ln_exp.
@@ -72,10 +70,9 @@ Proof.
   exact (exp_ln _ (Rdiv_pos a b ha hb)).
 Qed.
 
-Theorem rsq_mll (n RSS TSS : R) : 0 < n -> 0 < RSS -> 0 < TSS ->
+Theorem rsq_mll `{lem : ExcludedMiddle} `{ua : Univalence}
+  (n RSS TSS : R) : 0 < n -> 0 < RSS -> 0 < TSS ->
   1 - Rpower (exp (mll_rss n RSS - mll_rss n TSS)) (- (2 / n)) = 1 - RSS / TSS.
 Proof.
   intros hn hR hT. rewrite (rpower_exp_dmll_neg n RSS TSS hn hR hT). reflexivity.
 Qed.
-
-End Classical.

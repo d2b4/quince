@@ -22,13 +22,8 @@ From Quince.Reals Require Import Axioms Order Inequalities.
 From Quince.Analysis Require Import Exp Ln.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** The two common forms of the logistic function agree. *)
-Theorem logreg_pnlo : forall l : R,
+Theorem logreg_pnlo `{lem : ExcludedMiddle} `{ua : Univalence} : forall l : R,
   1 / (1 + exp (- l)) = exp l / (1 + exp l).
 Proof.
   intros l.
@@ -38,5 +33,3 @@ Proof.
   pose proof (Rplus_lt_0_compat _ _ Rlt_0_1 Hel) as Hd2.
   rewrite (exp_Ropp l). cfield_lra.
 Qed.
-
-End Classical.

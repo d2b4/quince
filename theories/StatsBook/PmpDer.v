@@ -22,12 +22,7 @@ From Quince.Hierarchy Require Import Operations Notations.
 From Quince.Reals Require Import Axioms Order.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
-Theorem pmp_der : forall py_1 py_2 pm_1 pm_2 py : R,
+Theorem pmp_der `{lem : ExcludedMiddle} `{ua : Univalence} : forall py_1 py_2 pm_1 pm_2 py : R,
   py = py_1 * pm_1 + py_2 * pm_2 ->
   0 < py ->
   py_1 * pm_1 / py = py_1 * pm_1 / (py_1 * pm_1 + py_2 * pm_2).
@@ -35,5 +30,3 @@ Proof.
   intros py_1 py_2 pm_1 pm_2 py H Hpos.
   rewrite H. reflexivity.
 Qed.
-
-End Classical.

@@ -17,12 +17,7 @@ From Quince.Reals Require Import Axioms Order Inequalities.
 From Quince.StatsBook Require Import StatsLibPMF StatsLibBin StatsLibBern BernVar BernVarrange.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
-Theorem bin_var_range (n : nat) (p : R)
+Theorem bin_var_range `{lem : ExcludedMiddle} `{ua : Univalence} (n : nat) (p : R)
   : (0 ≤ p) * (p ≤ 1)
     -> ((0 ≤ Var_disc (bin_pmf n p) n) * (Var_disc (bin_pmf n p) n ≤ (INR n * (1 / 4))%hierarchy))%type.
 Proof.
@@ -33,5 +28,3 @@ Proof.
   - exact (Rmult_le_pos _ _ (INR_nonneg n) Hlo).
   - exact (Rmult_le_compat_l _ _ _ (INR_nonneg n) Hhi).
 Qed.
-
-End Classical.

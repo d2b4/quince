@@ -22,25 +22,19 @@ From Quince.Reals Require Import Axioms Order Inequalities.
 From Quince.StatsBook Require Import StatsLibCov.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** E[z_X z_Y] after expanding (X - mu_X)(Y - mu_Y) by linearity of E,
     with mu_X = E[X] and mu_Y = E[Y]. *)
-Definition E_zXzY (E_XY E_X E_Y sigma_X sigma_Y : R) : R :=
+Definition E_zXzY `{lem : ExcludedMiddle} `{ua : Univalence}
+  (E_XY E_X E_Y sigma_X sigma_Y : R) : R :=
   (E_XY - E_Y * E_X - E_X * E_Y + E_X * E_Y) / (sigma_X * sigma_Y).
 
-Example E_zXzY_unfold (a b c d e : R)
+Example E_zXzY_unfold `{lem : ExcludedMiddle} `{ua : Univalence} (a b c d e : R)
   : E_zXzY a b c d e = (a - c * b - b * c + b * c) / (d * e) := idpath.
 
-Theorem corr_z : forall E_XY E_X E_Y sigma_X sigma_Y : R,
+Theorem corr_z `{lem : ExcludedMiddle} `{ua : Univalence} : forall E_XY E_X E_Y sigma_X sigma_Y : R,
   0 < sigma_X -> 0 < sigma_Y ->
   E_zXzY E_XY E_X E_Y sigma_X sigma_Y =
     correlation (cov E_XY E_X E_Y) sigma_X sigma_Y.
 Proof.
   intros. unfold E_zXzY, correlation, cov. cfield_lra.
 Qed.
-
-End Classical.

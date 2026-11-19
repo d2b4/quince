@@ -18,12 +18,8 @@ From Quince.Reals Require Import Axioms Order Inequalities.
 From Quince.Analysis Require Import Exp Ln.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
-Theorem pmp_lme : forall LME_1 LME_2 pm_1 pm_2 py_1 py_2 : R,
+Theorem pmp_lme `{lem : ExcludedMiddle} `{ua : Univalence}
+  : forall LME_1 LME_2 pm_1 pm_2 py_1 py_2 : R,
   py_1 = exp LME_1 -> py_2 = exp LME_2 ->
   0 < py_1 * pm_1 + py_2 * pm_2 ->
   py_1 * pm_1 / (py_1 * pm_1 + py_2 * pm_2) =
@@ -32,5 +28,3 @@ Proof.
   intros LME_1 LME_2 pm_1 pm_2 py_1 py_2 H1 H2 _.
   exact (ap011 (fun a b => a * pm_1 / (a * pm_1 + b * pm_2)) H1 H2).
 Qed.
-
-End Classical.

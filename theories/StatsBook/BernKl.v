@@ -20,22 +20,16 @@ From Quince.Analysis Require Import Exp Ln.
 From Quince.StatsBook Require Import StatsLibBern.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** The divergence of Bern(q) from Bern(p), summed over the mass function. *)
-Definition KL_bern (p q : R) : R
+Definition KL_bern `{lem : ExcludedMiddle} `{ua : Univalence} (p q : R) : R
   := bern_pmf p 0%nat * ln (bern_pmf p 0%nat / bern_pmf q 0%nat)
      + bern_pmf p 1%nat * ln (bern_pmf p 1%nat / bern_pmf q 1%nat).
 
-Example KL_bern_unfold (p q : R)
+Example KL_bern_unfold `{lem : ExcludedMiddle} `{ua : Univalence} (p q : R)
   : KL_bern p q = bern_pmf p 0%nat * ln (bern_pmf p 0%nat / bern_pmf q 0%nat)
                   + bern_pmf p 1%nat * ln (bern_pmf p 1%nat / bern_pmf q 1%nat)
   := idpath.
 
-Theorem bern_kl (p q : R) : KL_bern p q = (1 - p) * ln ((1 - p) / (1 - q)) + p * ln (p / q).
+Theorem bern_kl `{lem : ExcludedMiddle} `{ua : Univalence}
+  (p q : R) : KL_bern p q = (1 - p) * ln ((1 - p) / (1 - q)) + p * ln (p / q).
 Proof. unfold KL_bern. rewrite !bern_pmf_0, !bern_pmf_1. reflexivity. Qed.
-
-End Classical.

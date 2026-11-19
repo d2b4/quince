@@ -48,30 +48,26 @@ From Quince.StatsBook Require Import StatsLibList StatsLibRatios FstatRsq
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The F-statistic and the total sum of squares *)
 
 (** D/fstat: the F-statistic of a model with [p] regressors and
     residual sum of squares [RSS] against a null model with [p0]
     regressors and residual sum of squares [RSS0], on [n] observations. *)
-Definition fstat_cmp (RSS0 RSS n p0 p : R) : R
+Definition fstat_cmp `{lem : ExcludedMiddle} `{ua : Univalence} (RSS0 RSS n p0 p : R) : R
   := ((RSS0 - RSS) / (p - p0)) / (RSS / (n - p)).
 
-Example fstat_cmp_unfold (RSS0 RSS n p0 p : R)
+Example fstat_cmp_unfold `{lem : ExcludedMiddle} `{ua : Univalence} (RSS0 RSS n p0 p : R)
   : fstat_cmp RSS0 RSS n p0 p = ((RSS0 - RSS) / (p - p0)) / (RSS / (n - p))
   := idpath.
 
 (** D/tss: the sum of squared deviations of the data from their mean. *)
-Definition tss (y : list R) : R := sse (mean y) y.
+Definition tss `{lem : ExcludedMiddle} `{ua : Univalence} (y : list R) : R := sse (mean y) y.
 
-Example tss_nil : tss nil = 0 := idpath.
+Example tss_nil `{lem : ExcludedMiddle} `{ua : Univalence} : tss nil = 0 := idpath.
 
 (** The data [1, 3] have mean [2] and total sum of squares [2]. *)
-Example tss_one_three : tss (1 :: (1 + 1 + 1) :: nil) = 1 + 1.
+Example tss_one_three `{lem : ExcludedMiddle} `{ua : Univalence}
+  : tss (1 :: (1 + 1 + 1) :: nil) = 1 + 1.
 Proof.
   unfold tss, sse, mean. cbn. cfield_paths.
   apply Rlt_neq. rewrite Rplus_0_r. exact Rlt_0_2.
@@ -81,7 +77,7 @@ Qed.
 
 (** So the constant-only model's residual sum of squares, at its
     least-squares estimate, is the total sum of squares. *)
-Lemma const_rss_tss (y : list R) (b0 : R)
+Lemma const_rss_tss `{lem : ExcludedMiddle} `{ua : Univalence} (y : list R) (b0 : R)
   : (0 < length y)%nat
     -> (forall c, sse b0 y <= sse c y) -> sse b0 y = tss y.
 Proof.
@@ -91,14 +87,14 @@ Qed.
 
 (** With [p0 = 1] and [RSS0 = TSS], D/fstat's statistic is the [F] of
     StatsBook/FstatRsq. *)
-Lemma fstat_cmp_const (TSS RSS n p : R)
+Lemma fstat_cmp_const `{lem : ExcludedMiddle} `{ua : Univalence} (TSS RSS n p : R)
   : fstat_cmp TSS RSS n 1 p = fstat TSS RSS n p.
 Proof. reflexivity. Qed.
 
 (** * 3. R² through F *)
 
 (** P442, part 2, for [F] written through [R²]. *)
-Theorem rsq_fstat (R2 n p : R)
+Theorem rsq_fstat `{lem : ExcludedMiddle} `{ua : Univalence} (R2 n p : R)
   : R2 < 1 -> 0 < n - p -> 0 < p - 1
     -> R2 = 1 - 1 / (fstat_from_rsq R2 n p * ((p - 1) / (n - p)) + 1).
 Proof.
@@ -110,7 +106,7 @@ Proof.
 Qed.
 
 (** P442, part 2, for [F] and [R²] through [TSS] and [RSS]. *)
-Theorem rsq_fstat_ss (TSS RSS n p : R)
+Theorem rsq_fstat_ss `{lem : ExcludedMiddle} `{ua : Univalence} (TSS RSS n p : R)
   : 0 < TSS -> 0 < RSS -> 0 < n - p -> 0 < p - 1
     -> rsq TSS RSS = 1 - 1 / (fstat TSS RSS n p * ((p - 1) / (n - p)) + 1).
 Proof.
@@ -122,7 +118,7 @@ Qed.
 (** P442, part 2, for data [y], a full
     model with [p] regressors and residual sum of squares [RSS], and
     the constant-only model as the null model. *)
-Theorem rsq_fstat_data (y : list R) (RSS p : R)
+Theorem rsq_fstat_data `{lem : ExcludedMiddle} `{ua : Univalence} (y : list R) (RSS p : R)
   : 0 < tss y -> 0 < RSS -> 0 < INR (length y) - p -> 0 < p - 1
     -> rsq (tss y) RSS
        = 1 - 1 / (fstat_cmp (tss y) RSS (INR (length y)) 1 p
@@ -131,5 +127,3 @@ Proof.
   intros hT hR hnp hp. rewrite fstat_cmp_const.
   exact (rsq_fstat_ss (tss y) RSS (INR (length y)) p hT hR hnp hp).
 Qed.
-
-End Classical.

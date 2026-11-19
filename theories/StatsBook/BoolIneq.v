@@ -12,18 +12,13 @@
     a step of the stated theorem's proof); see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)
 
-From HoTT Require Import ExcludedMiddle Types.Universe.
+From HoTT Require Import Types.Universe.
 From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import Operations Notations.
 From Quince.Reals Require Import Axioms Order Inequalities.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
-Theorem bool_ineq : forall P_A P_B P_AB P_AuB : R,
+Theorem bool_ineq `{ua : Univalence} : forall P_A P_B P_AB P_AuB : R,
   P_AuB = P_A + P_B - P_AB ->
   0 ≤ P_AB ->
   P_AuB ≤ P_A + P_B.
@@ -32,5 +27,3 @@ Proof.
   refine (transport (fun w => w ≤ P_A + P_B) H_eq^ _).
   apply (Rminus_le_self (P_A + P_B) P_AB H_AB).
 Qed.
-
-End Classical.

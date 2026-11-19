@@ -20,18 +20,11 @@ From Quince.Reals Require Import Axioms Order.
 From Quince.StatsBook Require Import StatsLibRatios.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** Bayes' theorem: P(A|B) = P(B|A) * P(A) / P(B). *)
-Theorem bayes_rule : forall (P_AB P_A P_B : R),
+Theorem bayes_rule `{lem : ExcludedMiddle} `{ua : Univalence} : forall (P_AB P_A P_B : R),
   0 < P_A -> 0 < P_B ->
   cond_prob P_AB P_B = cond_prob P_AB P_A * P_A / P_B.
 Proof.
   intros P_AB P_A P_B HA HB.
   unfold cond_prob. cfield_lra.
 Qed.
-
-End Classical.
