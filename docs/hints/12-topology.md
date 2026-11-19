@@ -54,7 +54,7 @@ Definition unit_rational (r : R) : HProp
   := Build_HProp (merely {km : nat * nat & ((fst km <= S (snd km))%nat
                                              * (r = INR (fst km) / INR (S (snd km))))%type}).
 
-(* Context `{Univalence} `{ExcludedMiddle} {X : Type} `{IsTopology X};
+(* Context {X : Type} `{IsTopology X};
    #[local] Existing Instance open_R. *)
 (* (F1') *)
 Theorem urysohn_family (D : R -> HProp)

@@ -61,8 +61,7 @@ May 26, 2025), section 9.3.1, printed p. 257 (PDF p. 273), paragraph
 4. `Minkowski.minkowski` (or `minkowski_minus`) adds the two errors:
    `ε/2 + ε/4 < ε`.
 
-**Lemmas in build order.** In a section over
-`` `{Univalence} `{ExcludedMiddle} `` with the instances
+**Lemmas in build order.** In a section with the instances
 `measurable_R` and `issigmaalgebra_R`, as in `ContinuousDense`.
 
 L1. F2. L2. F1.
@@ -212,7 +211,7 @@ Lemma cs_telescope (f : R -> R) (a b : R) (N j : nat)
   : f a + sum_range (fun k => f (unif_part a b N (S (S k))) - f (unif_part a b N (S k))) j
     = f (unif_part a b N (S j)).
 
-(* in a section over `{ExcludedMiddle} *)
+(* `{ExcludedMiddle} on each declaration that uses it *)
 Lemma unif_part_locate (a b : R) (N : nat) (hN : 0 < INR N) (hab : a < b) (x : R)
   (ha : a ≤ x) (hb : x ≤ b)
   : merely {j : nat & (j < N)%nat * (unif_part a b N (S j) ≤ x)
@@ -527,7 +526,7 @@ Lemma sigmoidal_universal1 `{ExcludedMiddle} (sigma : R -> R) (hs : IsSigmoidal 
   (hb : IsBoundedFun sigma) : IsUniversal1 sigma.
 Lemma relu_universal1 `{ExcludedMiddle} : IsUniversal1 relu.
 
-(* in a section over `{Funext} `{ExcludedMiddle} {d : nat} *)
+(* in a section over `{Funext} {d : nat} *)
 Definition box (lo hi : fvec (R := R) d) : Type := {x : fvec (R := R) d & vec_box lo hi x}.
 Definition box_dist {lo hi : fvec (R := R) d} (p q : box lo hi) : R := sup_dist p.1 q.1.
 Global Instance ismetric_box (lo hi : fvec (R := R) d) : IsMetric (@box_dist lo hi).
@@ -1531,7 +1530,7 @@ Definition IsSeparable : Type := {ws : fvec (R := R) d & forall i, 0 < dot ws (X
 Lemma emp_grad_descent_dir (sep : IsSeparable) (w : fvec (R := R) d)
   : dot sep.1 (emp_grad w) < 0.
 
-(* then over `{ExcludedMiddle} *)
+(* from here, `{ExcludedMiddle} on each declaration that uses it *)
 Theorem gd_grad_sum (L : R) (hL : data_sq / 4 ≤ L) (h0 : 0 < L) (w0 : fvec (R := R) d) (T : nat)
   : sum_range (fun t => dot (emp_grad (gd_iter L emp_grad w0 t)) (emp_grad (gd_iter L emp_grad w0 t))) T
     ≤ 2 * L * emp_loss w0.
@@ -2237,7 +2236,7 @@ used because Quince has it.
 derivative; L3 F2; L4 antitone; L5 F3; L6, L7 F4. In a section over
 `` `{Funext} {d N : nat} (X : Fin N -> fvec d) ``, then
 `(K : R) (hK : 0 < K) (w0 : fvec d) (h0 : data_sq X * loss_risk X
-exp_loss w0 ≤ K)`, and `` `{ExcludedMiddle} `` for L6, L7 as in
+exp_loss w0 ≤ K)`; L6 and L7 bind `` `{ExcludedMiddle} `` themselves, as in
 `LossDescent`.
 
 ```coq
@@ -2781,7 +2780,7 @@ al.'s proof is reachable now, the rest is not.
 **Lemmas in build order.**
 
 ```coq
-(* proposed shapes; in a section over `{Funext} `{ExcludedMiddle} {d n m : nat}
+(* proposed shapes; in a section over `{Funext} {d n m : nat}
    (X : Fin n -> fvec d) (y : fvec n) (a : fvec m) *)
 Definition two_layer (W : matrix (R := R) m d) (x : fvec (R := R) d) : R
   := / sqrt (INR m) * sum_fin m (fun r => a r * relu (dot (W r) x)).

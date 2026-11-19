@@ -913,7 +913,7 @@ L2-L4 in a section with the context of `Rademacher`'s section `Bound`
 plus the ERM:
 
 ```coq
-  Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} {X Z : Type} `{IsSigmaAlgebra X}
+  Context `{HasTrChoice 0 nat} {X Z : Type} `{IsSigmaAlgebra X}
     `{IsSigmaAlgebra Z} (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}
     (z : nat -> X -> Z) (mz : forall k, IsMeasurableMap (z k))
     (hi : IndependentSeq P z) (hl : IdenticalLaws P z)
@@ -1623,7 +1623,7 @@ Lemma exp_sub_one_le (u : R) : exp u - 1 ≤ u * exp u.
 ```
 
 L3-L8, in a new `Probability/SubGaussianMoments.v`, over
-`` `{Univalence} `{ExcludedMiddle} {X : Type} `{IsSigmaAlgebra X} (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P} ``.
+`` {X : Type} `{IsSigmaAlgebra X} (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P} ``.
 
 ```coq
 Lemma subgaussian_proxy_nonneg (f : X -> R) (s2 : R) (h : SubGaussian P f s2) : 0 ≤ s2.
@@ -1735,7 +1735,7 @@ blocked on kernels and on the canonical model of (b4c) or (b4e1).
    the maximum.
 
 **Lemmas in build order** (b4d1), over
-`` `{Univalence} `{ExcludedMiddle} {Om : Type} `{IsSigmaAlgebra Om} (P : (Om -> HProp) -> R) `{!IsProbabilityMeasure P} {A : Type} `{Measurable A} `{!IsSigmaAlgebra A} (act : nat -> Om -> A) (mact : forall t, IsMeasurableMap (act t)) (n : nat) ``.
+`` {Om : Type} `{IsSigmaAlgebra Om} (P : (Om -> HProp) -> R) `{!IsProbabilityMeasure P} {A : Type} `{Measurable A} `{!IsSigmaAlgebra A} (act : nat -> Om -> A) (mact : forall t, IsMeasurableMap (act t)) (n : nat) ``.
 
 L1. The measure `G` (departure: rounds are `0, …, n-1`, as in
 `StackRun`, where the book counts `1, …, n`).
@@ -1872,7 +1872,7 @@ defines them and the other imports them. (b4e2) and (b4e3) need (b4e1).
    then everywhere by `measure_unique`.
 
 **Lemmas** (b4e1). The one-round step typechecks, over
-`` `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} {Om : Type} `{IsSigmaAlgebra Om} (P Q : (Om -> HProp) -> R) `{!IsProbabilityMeasure P} `{!IsProbabilityMeasure Q} {Hs : Type} `{Measurable Hs} `{!IsSigmaAlgebra Hs} (k : nat) (h : Om -> Hs) `{!IsMeasurableMap h} (a : Om -> Fin (S k)) (x : Om -> R) `{!IsMeasurableMap x} (pol : Fin (S k) -> Hs -> R) (mpol : forall i, IsMeasurableMap (pol i)) (nu : Fin (S k) -> (R -> HProp) -> R) (pnu : forall i, IsProbabilityMeasure (nu i)) ``,
+`` `{HasTrChoice 0 nat} {Om : Type} `{IsSigmaAlgebra Om} (P Q : (Om -> HProp) -> R) `{!IsProbabilityMeasure P} `{!IsProbabilityMeasure Q} {Hs : Type} `{Measurable Hs} `{!IsSigmaAlgebra Hs} (k : nat) (h : Om -> Hs) `{!IsMeasurableMap h} (a : Om -> Fin (S k)) (x : Om -> R) `{!IsMeasurableMap x} (pol : Fin (S k) -> Hs -> R) (mpol : forall i, IsMeasurableMap (pol i)) (nu : Fin (S k) -> (R -> HProp) -> R) (pnu : forall i, IsProbabilityMeasure (nu i)) ``,
 with `Fin (S k)` given `measurable_discrete` locally:
 
 ```coq
@@ -2315,7 +2315,7 @@ Lemma convex_vec_average `{Funext} {n : nat} (C : fvec (R := R) n -> HProp) (cC 
     ≤ sum_range (fun t => alpha t * F (x t)) T / sum_range alpha T.
 
 Section OnlineToBatch.
-  Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} {X : Type} `{IsSigmaAlgebra X}
+  Context `{HasTrChoice 0 nat} {X : Type} `{IsSigmaAlgebra X}
     (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}
     {Z : Type} `{IsSigmaAlgebra Z}
     (xi : nat -> X -> Z) (hm : forall k, IsMeasurableMap (xi k)) (hi : IndependentSeq P xi)
@@ -3053,7 +3053,7 @@ L5-L7 in a section with `PACBayesLinear`'s context, with
 `#[local] Existing Instance measurable_R`:
 
 ```coq
-  Context `{Univalence} `{ExcludedMiddle} {X Z : Type} `{IsSigmaAlgebra X}
+  Context {X Z : Type} `{IsSigmaAlgebra X}
     `{IsSigmaAlgebra Z} (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}
     (z : nat -> X -> Z) (mz : forall k, IsMeasurableMap (z k))
     (hi : IndependentSeq P z) (hl : IdenticalLaws P z)

@@ -597,7 +597,7 @@ Admitted.
 ```coq
 Section IntNorm.
 
-  Context `{Funext} `{ExcludedMiddle}.
+  Context `{Funext}.
 ```
 
 L28–L30. `C([0, 1])`, and `f` extended to `R` as a constant off `[0, 1]`.

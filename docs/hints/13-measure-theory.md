@@ -74,7 +74,7 @@ Local Open Scope hierarchy_scope.
 
 Section Dilate.
 
-  Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat}.
+  Context `{HasTrChoice 0 nat}.
 ```
 
 L1. `f(c ·) ∈ Lᵖ` for `c ≠ 0`.
@@ -503,7 +503,7 @@ L1, L2, L3. `λ([0, ∞)) = ∞`; `λ({t | 0 ≤ t ≤ c}) = c`; that set is
 Borel.
 
 ```coq
-(* in a section with `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} *)
+(* in a section with `{HasTrChoice 0 nat} *)
 Lemma lebesgue_nonneg_upto_infty : lebesgue (nonneg_upto infty) = infty.
 Lemma lebesgue_nonneg_upto (c : ennreal) : lebesgue (nonneg_upto c) = c.
 Lemma measurable_nonneg_upto (c : ennreal) : is_measurable (nonneg_upto c).
@@ -632,7 +632,7 @@ L1–L4 (F1). Both bracketings are measurable; a set is measurable iff
 its preimage under `prod_assoc_r` is.
 
 ```coq
-(* in a section with `{Univalence} `{ExcludedMiddle} {X Y Z : Type} `{IsSigmaAlgebra X}
+(* in a section with {X Y Z : Type} `{IsSigmaAlgebra X}
    `{IsSigmaAlgebra Y} `{IsSigmaAlgebra Z}, measurable_prod and issigmaalgebra_prod
    as local instances *)
 Lemma measurable_prod_assoc_r : IsMeasurableMap (@prod_assoc_r X Y Z).
@@ -759,7 +759,7 @@ L1, L2. A subset of `R`ⁿ⁺ᵐ is Borel iff its preimage under
 `vec_append` is in the product σ-algebra. Both proofs compiled.
 
 ```coq
-(* in a section with `{Univalence} `{ExcludedMiddle}, measurable_prod and
+(* in a section with measurable_prod and
    issigmaalgebra_prod as local instances *)
 Lemma measurable_prod_vec_append (n m : nat) (E : (Fin (n + m) -> R) -> HProp)
   (mE : is_measurable E)
@@ -918,7 +918,7 @@ Lemma prod_fin_plus_eps_le (n : nat) (d : Fin n -> R) (hd : forall i, 0 ≤ d i)
 L2. `[a, b) + v = [a + v, b + v)`.
 
 ```coq
-(* in a section with `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} *)
+(* in a section with `{HasTrChoice 0 nat} *)
 Lemma vec_shift_ico_box (n : nat) (v a b : Fin n -> R)
   : preimage (vec_shift v) (vec_ico_box a b)
     = vec_ico_box (fun i => a i + v i) (fun i => b i + v i).
@@ -1153,7 +1153,7 @@ L1–L4c (x1). Boxes are Borel with their volume; Lemma 1.1.2 (i);
 Exercise 1.1.1.
 
 ```coq
-(* in a section with `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} {n : nat} *)
+(* in a section with `{HasTrChoice 0 nat} {n : nat} *)
 Lemma measurable_vec_mixed_box (a b : Fin n -> R) (lc rc : Fin n -> Bool)
   : is_measurable (vec_mixed_box a b lc rc).
 Lemma lebesgue_vec_mixed_box (a b : Fin n -> R) (lc rc : Fin n -> Bool)

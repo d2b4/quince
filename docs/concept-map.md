@@ -151,23 +151,6 @@ deleted.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-**S26-13.** Ten hint files prescribe sections that bind excluded middle or
-univalence in a `Context`, as "L10 to L18 sit in a section with `` `{Univalence}
-`{ExcludedMiddle} `{HasTrChoice 0 nat} ``" (`docs/hints/26-fourier.md`, line 796):
-78 places, in the hints of sections 5, 6, 13, 21, 22, 23, 24, 25, 26 (lines 340, 796,
-1099, 1323, 2529) and 32. Since the decisions of 2026-11-18 and 2026-11-19
-(`docs/standards/proofs.md`, "never bound across a whole file"; "bind per
-declaration") each declaration binds them itself, so a session that follows such a
-hint writes what the gap "The Dedekind cuts as the reals" is undoing. Found by the
-review of section 26 on 2026-11-19.
-
-What fixing it gains: hints that agree with the standards. What builds on it: every
-absent row whose hint has such a section. Fix: one small batch: a line in
-`docs/hints/README.md` saying that a hint's section binders `ExcludedMiddle` and
-`Univalence` are bound per declaration instead, and the 78 places reworded to name
-the other binders only (the line alone keeps them stale; rewording keeps them right
-with no line to remember).
-
 **S26-14.** 711 files under `theories/` carry the line `From HoTT Require Import
 ExcludedMiddle Types.Universe.` while another of their `From HoTT` lines already
 imports both `ExcludedMiddle` and `Types` (which re-exports `Types.Universe`), so the

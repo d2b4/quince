@@ -1195,7 +1195,7 @@ Proof.
 Qed.
 ```
 
-L19, L20, in a section with `` `{ExcludedMiddle} ``. L19: F1's limits.
+L19, L20, with `` `{ExcludedMiddle} `` on each lemma that uses it. L19: F1's limits.
 L20: `lim sup` approached from both sides.
 
 ```coq

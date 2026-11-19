@@ -1224,7 +1224,7 @@ Theorem taylor_little_o (f : E -> F) (D : forall k : nat, E -> (Fin k -> E) -> F
   : forall eps : R, 0 < eps -> merely {d : R & prod (0 < d)
       (forall h, nE h < d -> nF (f (x + h) - taylor_sum D x h n) ≤ eps * pow (nE h) n)}.
 
-(* over `{Funext} `{ExcludedMiddle}, normed E *)
+(* over `{Funext}, normed E *)
 Theorem taylor_integral (f : E -> R) (D : forall k : nat, E -> (Fin k -> E) -> R) (n : nat)
   (hD : IsDerivTower nE Rabs (S n) f D) (x h : E)
   (pr : Riemann_integrable
@@ -1499,7 +1499,7 @@ Theorem gateaux_local_min (J : E -> R) (y : E) (dJ : E -> R) (hJ : HasGateauxAt 
   (h : E) (d : R) (hd : 0 < d) (hmin : forall a, Rabs a < d -> J y ≤ J (y + scalar a h))
   : dJ h = 0.
 
-(* (a2), over `{ExcludedMiddle} (a b : R) (hab : a < b) *)
+(* (a2), over (a b : R) (hab : a < b) *)
 Definition IsVariation (eta deta : R -> R) : Type
   := prod (prod (forall x, derivable_pt_lim eta x (deta x)) (continuous_on deta a b))
           (prod (eta a = 0) (eta b = 0)).
@@ -1697,7 +1697,7 @@ derivative.
 **Lemmas in build order.**
 
 ```coq
-(* over `{ExcludedMiddle} (a b : R) (hab : a < b), a Lagrangian Lag with
+(* over (a b : R) (hab : a < b), a Lagrangian Lag with
    partials Ly, Lz, Lyy, Lyz, Lzz, integrability pr of every action, and
    y with derivative dy *)
 Definition second_var_integrand (eta deta : R -> R) (x : R) : R
@@ -1730,7 +1730,7 @@ Theorem lagrange_multiplier
   : {lam : R & forall eta deta, IsVariation a b eta deta
        -> first_var Ly Lz eta deta + lam * first_var Ky Kz eta deta = 0}.
 
-(* over `{Funext} `{ExcludedMiddle} `{HasTrChoice 0 nat}, a Hilbert space V *)
+(* over `{Funext} `{HasTrChoice 0 nat}, a Hilbert space V *)
 Theorem gradient_riesz (J : V -> R) (y : V) (L : V -> R)
   (hJ : HasFDerivAt (inner_norm ip) Rabs J y L)
   : {g : V & forall h, L h = ip g h}.
@@ -1856,7 +1856,7 @@ statements typechecked at `05b6a89`.
 **Lemmas in build order.**
 
 ```coq
-(* over `{Funext} `{ExcludedMiddle} `{HasTrChoice 0 nat}, a Hilbert space V *)
+(* over `{Funext} `{HasTrChoice 0 nat}, a Hilbert space V *)
 Definition weak_lim (u : nat -> V) (x : V) : Type
   := forall z : V, Un_cv (fun n => ip z (u n)) (ip z x).
 Definition IsDenseSeq (e : nat -> V) : Type
@@ -2026,7 +2026,7 @@ Lemma closed_span_closure : closed span_closure.
 F1:
 
 ```coq
-(* over `{Funext} `{ExcludedMiddle} `{HasTrChoice 0 nat}, a Hilbert space V,
+(* over `{Funext} `{HasTrChoice 0 nat}, a Hilbert space V,
    u : nat -> V, M : R, hb : forall n, inner_norm ip (u n) ≤ M *)
 Lemma weak_cauchy_approx (φ : nat -> nat) (z : V)
   (happ : forall eps, 0 < eps -> merely {y : V & prod (inner_norm ip (z - y) < eps)
@@ -2140,7 +2140,7 @@ Lemma isweaklylscx_just (J : V -> R)
   : iff (IsWeaklyLSCX ip (fun x => just (J x))) (IsWeaklyLSC ip J).
 Lemma iscoercivex_just (J : V -> R)
   : iff (IsCoerciveX ip (fun x => just (J x))) (IsCoerciveFunctional ip J).
-(* L2, F2, over `{Funext} `{ExcludedMiddle} `{HasTrChoice 0 nat}, a Hilbert space V,
+(* L2, F2, over `{Funext} `{HasTrChoice 0 nat}, a Hilbert space V,
    e, he : IsDenseSeq (inner_dist ip) e, hl : IsWeaklyLSCX ip F, hc : IsCoerciveX ip F *)
 Theorem direct_method_x (x0 : V) : merely {x : V & forall z, xreal_le (F x) (F z)}.
 ```
@@ -2215,7 +2215,7 @@ Definition IsConvexX : Type
   := forall (x y : V) (a b t : R), xreal_le_real (F x) a -> xreal_le_real (F y) b
      -> 0 ≤ t -> t ≤ 1
      -> xreal_le_real (F (scalar t x + scalar (1 - t) y)) (t * a + (1 - t) * b).
-(* over `{Funext} `{ExcludedMiddle} `{HasTrChoice 0 nat}, a Hilbert space V, F : V -> xreal,
+(* over `{Funext} `{HasTrChoice 0 nat}, a Hilbert space V, F : V -> xreal,
    #[local] Instance open_V : Open V := open_metric (inner_dist ip) *)
 Definition IsLSCX : Type := forall t : R, closed (fun x => xreal_le_real (F x) t).
 Theorem weakly_lscx_lscx (hw : IsWeaklyLSCX ip F) : IsLSCX.
@@ -2525,7 +2525,7 @@ Fréchet row); its sections are not checked.
 **Lemmas in build order.**
 
 ```coq
-(* over `{Funext} `{ExcludedMiddle} {n : nat}, V := fvec (R := R) n,
+(* over `{Funext} {n : nat}, V := fvec (R := R) n,
    nrm := inner_norm dot *)
 Definition solves_ivp (f : R -> V -> V) (t0 T : R) (x0 : V) (x : R -> V) : Type
   := prod (x t0 = x0)
@@ -2697,7 +2697,7 @@ at `05b6a89`.
 This section and the next five, to (g3b5), are six absent rows of the
 Picard–Lindelöf and dependence family. Each continues the hint "Picard–Lindelöf in `C [a, b]`" in `docs/hints/23-calculus.md`, whose
 landing notes for (g1)–(g3b2a) these sections build on and do not repeat. The
-statements sit in sections over `` `{Funext} `{ExcludedMiddle} {n : nat} ``,
+statements sit in sections over `` `{Funext} {n : nat} ``,
 `V := fvec (R := R) n`, `nV := inner_norm dot`, as `Differential/PicardMap`'s
 files do.
 
@@ -2875,7 +2875,7 @@ Example solves_ivp_on_left `{Funext} {n : nat} (f : R -> fvec (R := R) n -> fvec
 L6. `‖∫ₐᵗ g‖ ≤ |∫ₐᵗ ‖g‖|`, the integral taken coordinatewise.
 
 ```coq
-(* in a section over `{Funext} `{ExcludedMiddle} {n : nat} *)
+(* in a section over `{Funext} {n : nat} *)
 Theorem integral_vec_norm_le (g : R -> V) (cg : forall i x, continuity_pt (fun s => g s i) x)
   (cn : forall x, continuity_pt (fun s => nV (g s)) x) (a t : R)
   : nV (fun i => primitive (fun s => g s i) (cg i) a t)
@@ -2886,7 +2886,7 @@ L7–L14. The Picard map from `t₀`, its bound without `n`, Teschl's (2.29) wit
 constant `L`, and Corollary 2.6.
 
 ```coq
-(* in a section over `{Funext} `{ExcludedMiddle} {n : nat} (a b : R) (hab : a ≤ b),
+(* in a section over `{Funext} {n : nat} (a b : R) (hab : a ≤ b),
    I := {s : R & closed_interval a b s}, dI := sub_dist Rdist (closed_interval a b),
    C := CMap dI nV, nC := sup_norm Rabs dI nV (compact_c_interval a b),
    with PicardLindelof's local instances isnormed_V, iscomplete_V, isbanach_C,
@@ -3053,7 +3053,7 @@ L34–L37. Uniqueness among all solutions with graphs in `U` (F1's "unique"),
 and F1's local existence.
 
 ```coq
-(* with `{ExcludedMiddle} (U : R -> V -> Type) (oU : IsOpenRegion U) (f : R -> V -> V)
+(* with (U : R -> V -> Type) (oU : IsOpenRegion U) (f : R -> V -> V)
    (cf : forall t y, U t y -> IsContinuousFieldAt f t y) (lf : IsLocallyLipschitzField U f) *)
 Lemma ivp_unique_near (t1 d : R) (t1d : t1 < d) (y1 : V) (u1 : U t1 y1) (X Y : R -> V)
   (hX : forall t i, t1 ≤ t -> t ≤ d -> derivable_pt_lim (fun s => X s i) t (f t (X t) i))
@@ -3216,7 +3216,7 @@ which is the same number by `primitive_increment`.
 **Lemmas in build order.**
 
 ```coq
-(* in a section over `{ExcludedMiddle} (beta : R -> R) (cb : forall x, continuity_pt beta x) (a : R),
+(* in a section over (beta : R -> R) (cb : forall x, continuity_pt beta x) (a : R),
    B := primitive beta cb a *)
 ```
 
@@ -3388,7 +3388,7 @@ L1–L2. The integral inequality and F2; with
 `g = f`, `M = 0` it gives `lipschitz_dependence`'s bound (proved from L2).
 
 ```coq
-(* in a section over `{Funext} `{ExcludedMiddle} {n : nat} (a b : R) (hab : a ≤ b),
+(* in a section over `{Funext} {n : nat} (a b : R) (hab : a ≤ b),
    with PicardDependence's local instance isnormed_V, and
    (f g : R -> V -> V) (cf : IsContinuousField f) (cg : IsContinuousField g)
    (x0 y0 : V) (X Y : R -> V) (hX : solves_ivp f a b x0 X) (hY : solves_ivp g a b y0 Y)
@@ -3515,7 +3515,7 @@ is any field of linear maps (`IsModuleHom`), jointly continuous, bounded by
 **Lemmas in build order.**
 
 ```coq
-(* in a section over `{Funext} `{ExcludedMiddle} {n : nat} (a b : R) (hab : a ≤ b),
+(* in a section over `{Funext} {n : nat} (a b : R) (hab : a ≤ b),
    (A : R -> V -> V) (hA : forall t, IsModuleHom (A t)) (cA : IsContinuousField A)
    (K : R) (K0 : 0 ≤ K) (hK : forall t v, a ≤ t -> t ≤ b -> nV (A t v) ≤ K * nV v) *)
 ```
@@ -3676,7 +3676,7 @@ corrected `I` (here `[t₀ - ε, t₀ + ε]`, every `s, t ∈ I`).
 ```coq
 Lemma isopenregion_of_isopenvec (U : fvec (R := R) n.+1 -> HProp) (oU : IsOpenVec U)
   : IsOpenRegion (fun t y => U (time_point t y)).
-(* with `{ExcludedMiddle} (U : R -> V -> Type) (oU : IsOpenRegion U) (f : R -> V -> V)
+(* with (U : R -> V -> Type) (oU : IsOpenRegion U) (f : R -> V -> V)
    (cf : forall t y, U t y -> IsContinuousFieldAt f t y) (lf : IsLocallyLipschitzField U f)
    (t0 : R) (x0 : V) (u0 : U t0 x0) *)
 Theorem flow_local
@@ -3696,7 +3696,7 @@ Theorem flow_local
 L7. F1, the end point of (g3b4e).
 
 ```coq
-(* with `{ExcludedMiddle} (U : fvec (R := R) n.+1 -> HProp) (oU : IsOpenVec U)
+(* with (U : fvec (R := R) n.+1 -> HProp) (oU : IsOpenVec U)
    (f : R -> V -> V) (t0 : R) (x0 : V) (u0 : U (time_point t0 x0)) *)
 Theorem flow_c1 (hf : IsCkMapOn U 1 (field_map f))
   : merely {eps : R & {rho : R & {phi : R -> R -> V -> V

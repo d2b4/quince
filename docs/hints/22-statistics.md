@@ -100,7 +100,7 @@ Definition char_fn `{Univalence} `{ExcludedMiddle} (Q : (R -> HProp) -> R) (t : 
 Definition tight (Q : nat -> (R -> HProp) -> R) : Type
   := forall eps, 0 < eps -> merely {M : R & forall n, 1 - eps < Q n (fun x => Build_HProp (Rabs x ≤ M))}.
 
-(* over `{Univalence} `{ExcludedMiddle} *)
+(* `{Univalence} `{ExcludedMiddle} on each declaration that uses them *)
 Lemma char_fn_0 (Q : (R -> HProp) -> R) `{!IsProbabilityMeasure Q} : char_fn Q 0 = 1.
 Lemma char_fn_bound (Q : (R -> HProp) -> R) `{!IsProbabilityMeasure Q} (t : R)
   : Cmod (char_fn Q t) ≤ 1.
@@ -128,7 +128,7 @@ Theorem char_fn_unique (Q1 Q2 : (R -> HProp) -> R) `{!IsProbabilityMeasure Q1}
   `{!IsProbabilityMeasure Q2} (hc : forall t, char_fn Q1 t = char_fn Q2 t) (t : R)
   : distribution_function Q1 t = distribution_function Q2 t.
 
-(* over `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} *)
+(* over `{HasTrChoice 0 nat} *)
 Theorem helly_selection (F : nat -> R -> R) (hm : forall n s t, s ≤ t -> F n s ≤ F n t)
   (hb : forall n t, (0 ≤ F n t) * (F n t ≤ 1))
   : merely {φ : nat -> nat & (increasing_index φ * {G : R -> R &
@@ -381,8 +381,8 @@ This section and the next six, to (c4b), continue the hint
 "Characteristic functions and Lévy's continuity theorem" in
 `docs/hints/22-statistics.md` and reuse its facts without restating
 them: `char_fn` is the pair `(E cos (t x), E sin (t x))`, there are no
-complex integrals, and the statements sit in sections over
-`` `{Univalence} `{ExcludedMiddle} `` as the parent's files do. Every
+complex integrals, and the statements bind
+`` `{Univalence} `{ExcludedMiddle} `` on each lemma that uses them. Every
 prerequisite row of these seven is present, so none is blocked.
 
 Works read for the seven:
@@ -479,7 +479,7 @@ combined remainder is at most `x²`, at most `|x|³/6`, and so at most the
 minimum:
 
 ```coq
-(* in a section over `{ExcludedMiddle} *)
+(* `{ExcludedMiddle} on each declaration that uses it *)
 Lemma trig_pair_taylor1 (a b x : R) (hab : a * a + b * b ≤ 1)
   : Rabs (a * (cos x - 1) + b * (sin x - x)) ≤ x * x / 2.
 Lemma trig_pair_rem2_sq (a b x : R) (hab : a * a + b * b ≤ 1)
@@ -494,7 +494,7 @@ L6–L10. The modulus lemma, the bound's integrand, F3, and F1 in two
 forms:
 
 ```coq
-(* in a section over `{Univalence} `{ExcludedMiddle} {X : Type} `{IsSigmaAlgebra X}
+(* in a section over {X : Type} `{IsSigmaAlgebra X}
    (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P} *)
 Lemma cmod_expectation_le (u v g : X -> R) `{!IsIntegrable (pmeasure P) u}
   `{!IsIntegrable (pmeasure P) v} `{!IsIntegrable (pmeasure P) g}
@@ -623,7 +623,7 @@ Example prod_range_C_0 (z : nat -> C) : prod_range z 0 = 1 := idpath.
 Example prod_range_C_succ (z : nat -> C) (n : nat)
   : prod_range z (S n) = prod_range z n * z n := idpath.
 
-(* in a section over `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} {X : Type}
+(* in a section over `{HasTrChoice 0 nat} {X : Type}
    `{IsSigmaAlgebra X} (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}
    (f : nat -> X -> R) (hm : forall k, IsMeasurableMap (f k)) (hi : IndependentRVSeq P f) *)
 Lemma sum_range_independent_next (n : nat)
@@ -728,7 +728,7 @@ Lemma normal_moment_even (k : nat)
 L4–L9. The improper integrals:
 
 ```coq
-(* in a section over `{ExcludedMiddle} *)
+(* `{ExcludedMiddle} on each declaration that uses it *)
 Example dens_std_normal (x : R) : dens (normal_density 0 1 Rlt_0_1) x = std_normal x := idpath.
 Lemma pow_std_normal_vanishes (n : nat) : vanishes (fun x => pow x n * std_normal x).
 Lemma derivable_pow_std_normal (n : nat) (x : R)
@@ -749,7 +749,7 @@ Corollary std_normal_moment_odd (k : nat)
 L10–L13. The law form:
 
 ```coq
-(* in a section over `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat}, with
+(* in a section over `{HasTrChoice 0 nat}, with
    the local instance IsMeasurableMap (dens (normal_density 0 1 Rlt_0_1)) of
    Statistics/NoncentralMean and N := dprob (normal_density 0 1 Rlt_0_1) *)
 Lemma integrable_normal_pow (n : nat) : IsIntegrable (pmeasure N) (fun x => pow x n).
@@ -887,7 +887,7 @@ Departures, each stated next to the lemma it concerns:
 L1–L18. The sine integral (`Analysis` layer):
 
 ```coq
-(* in a section over `{ExcludedMiddle} *)
+(* `{ExcludedMiddle} on each declaration that uses it *)
 Definition sinc (x : R) : R
   := match LEM (x = 0) _ with
      | inl _ => 1
@@ -920,7 +920,7 @@ Corollary sine_integral_bound (u : R) : Rabs (sine_integral u) ≤ 4.
 L19–L30. The inversion formula (`Statistics` layer):
 
 ```coq
-(* in a section over `{Univalence} `{ExcludedMiddle} (Q : (R -> HProp) -> R)
+(* in a section over (Q : (R -> HProp) -> R)
    `{!IsProbabilityMeasure Q} *)
 Definition sinc_diff (a b t : R) : R := b * sinc (t * b) - a * sinc (t * a).
 Definition cosc_diff (a b t : R) : R
@@ -1076,7 +1076,7 @@ uses, so this section is short. It lists only the departures.
 **Lemmas in build order.**
 
 ```coq
-(* in a section over `{Univalence} `{ExcludedMiddle} *)
+(* `{Univalence} `{ExcludedMiddle} on each declaration that uses them *)
 Definition law_quantile (Q : (R -> HProp) -> R) `{!IsProbabilityMeasure Q} : R -> R
   := quantile (distribution_function Q) (distribution_mono Q) (distribution_lim_neg Q)
        (distribution_lim_pos Q).
@@ -1205,7 +1205,7 @@ continuous at `0`. This is weaker than F1's hypothesis, as
 **Lemmas in build order.**
 
 ```coq
-(* in a section over `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} *)
+(* in a section over `{HasTrChoice 0 nat} *)
 Theorem riemann_bounded_limit (f : nat -> R -> R) (g : R -> R)
   (cf : forall n x, continuity_pt (f n) x)
   (B : R) (hb : forall n x, Rabs (f n x) ≤ B) (hl : forall x, Un_cv (fun n => f n x) (g x))
@@ -1356,7 +1356,7 @@ Definition char_fn_vec `{Univalence} `{ExcludedMiddle} {d : nat}
 Definition tight_vec {d : nat} (Q : nat -> ((Fin d -> R) -> HProp) -> R) : Type
   := forall i : Fin d, tight (fun n => law (Q n) (fun x => x i)).
 
-(* in a section over `{Univalence} `{ExcludedMiddle} {X : Type} `{IsSigmaAlgebra X}
+(* in a section over {X : Type} `{IsSigmaAlgebra X}
    (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P} (L : X -> R) `{!IsMeasurableMap L} *)
 Theorem truncation_bound_functional (u I : R) (hu : 0 < u)
   (hI : is_integral (fun t => 1 - Re (char_fn (law P L) t)) (- u) u I)
@@ -1370,7 +1370,7 @@ Qed.
 L5–L12. Lines, the easy direction, tightness:
 
 ```coq
-(* in a section over `{Univalence} `{ExcludedMiddle} {d : nat} *)
+(* in a section over {d : nat} *)
 Lemma measurable_dot_l (t : Fin d -> R) : IsMeasurableMap (fun x : Fin d -> R => dot t x).
 Lemma char_fn_vec_line (Q : ((Fin d -> R) -> HProp) -> R) `{!IsProbabilityMeasure Q}
   (t : Fin d -> R) (s : R)
@@ -1414,7 +1414,7 @@ Inductive IsCosPolyVec {d : nat} (c s : R) : ((Fin d -> R) -> R) -> Type :=
 | cospoly_mult (p q : (Fin d -> R) -> R)
     : IsCosPolyVec c s p -> IsCosPolyVec c s q -> IsCosPolyVec c s (fun x => p x * q x).
 
-(* in a section over `{Funext} `{ExcludedMiddle} {d : nat} *)
+(* in a section over `{Funext} {d : nat} *)
 Lemma cospoly_cosine_sum_vec (c s : R) (p : (Fin d -> R) -> R) (hp : IsCosPolyVec c s p)
   : {l : list (R * ((Fin d -> R) * R)) & forall x, p x = cosine_sum_vec l x}.
 Lemma cospoly_box_value (M : R) (hM : 0 ≤ M) (p : (Fin d -> R) -> R)
@@ -1422,7 +1422,7 @@ Lemma cospoly_box_value (M : R) (hM : 0 ≤ M) (p : (Fin d -> R) -> R)
   (x : Fin d -> R)
   : {y : Fin d -> R & prod (vec_box (fun _ => - (M + 1)) (fun _ => M + 1) y) (p y = p x)}.
 
-(* in a section over `{Univalence} `{ExcludedMiddle} {d : nat} *)
+(* in a section over {d : nat} *)
 Theorem approx_cosine_sum_vec (g : (Fin d -> R) -> R) `{!IsContinuous g} (B : R)
   (hB : forall x, Rabs (g x) ≤ B) (M eps : R) (hM : 0 ≤ M) (he : 0 < eps)
   : merely {l : list (R * ((Fin d -> R) * R)) &
@@ -1564,7 +1564,7 @@ Vaart's Theorem 3.1).
 **Lemmas in build order.**
 
 ```coq
-(* over `{Univalence} `{ExcludedMiddle} {X : Type} `{IsSigmaAlgebra X}
+(* over {X : Type} `{IsSigmaAlgebra X}
    (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P} *)
 Theorem tight_of_weak_conv (f : nat -> X -> R) `{forall n, IsMeasurableMap (f n)}
   (Q0 : (R -> HProp) -> R) `{!IsProbabilityMeasure Q0}
@@ -1594,7 +1594,7 @@ Theorem delta_method (T : nat -> X -> R) `{forall n, IsMeasurableMap (T n)}
   (w : weak_conv (fun n => law P (fun x => r n * (T n x - theta))) Q0)
   : weak_conv (fun n => law P (fun x => r n * (g (T n x) - g theta))) (law Q0 (fun y => d * y)).
 
-(* the bridge, over `{Univalence} `{ExcludedMiddle} *)
+(* the bridge; `{Univalence} `{ExcludedMiddle} on each declaration that uses them *)
 Definition smooth_weak (Q : nat -> (R -> HProp) -> R) (Q0 : (R -> HProp) -> R) : Type
   := forall h h' : R -> R, (forall x, derivable_pt_lim h x (h' x))
      -> forall Hb Hd : R, (forall x, Rabs (h x) ≤ Hb) -> (forall x, Rabs (h' x) ≤ Hd)
@@ -1774,7 +1774,7 @@ row's Lehmann and Casella, chapter 1, was not read.
 **Lemmas in build order.**
 
 ```coq
-(* over `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} {X Th : Type}
+(* over `{HasTrChoice 0 nat} {X Th : Type}
    `{IsSigmaAlgebra X} (P : Th -> (X -> HProp) -> R) `{forall th, IsProbabilityMeasure (P th)}
    (G : (X -> HProp) -> Type) (sG : @IsSigmaAlgebra X G) (sub : forall U, G U -> is_measurable U) *)
 (* proposed *)
@@ -1949,7 +1949,7 @@ any law.
 L1–L7 (F3, steps 1–4):
 
 ```coq
-(* over `{Univalence} `{ExcludedMiddle} {X Th : Type} `{Measurable X} `{!IsSigmaAlgebra X}
+(* over {X Th : Type} `{Measurable X} `{!IsSigmaAlgebra X}
    {I : Type} `{Finite I} (s : I -> X -> X) `{ms : forall i, IsMeasurableMap (s i)}
    (r : I -> I -> I) (hr : forall j, IsEquiv (fun i => r i j))
    (hs : forall i j x, s i (s j x) = s (r i j) x)
@@ -1987,7 +1987,7 @@ L8–L12 (F1 over Lebesgue measure, step 5): the permutations of
 (`r e e' = e' ∘ e`), and the identity makes the family inhabited.
 
 ```coq
-(* over `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} *)
+(* over `{HasTrChoice 0 nat} *)
 (* L8, proposed *)
 Definition vec_permute {n : nat} (e : Fin n <~> Fin n) (x : Fin n -> R) : Fin n -> R
   := fun i => x (e i).
@@ -2016,7 +2016,7 @@ proposed in this file's (b4c) hint as `sigma_of_map`; build it here if
 (b4c) (x2) has not landed.
 
 ```coq
-(* over `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} (n : nat) *)
+(* over `{HasTrChoice 0 nat} (n : nat) *)
 (* L13, proposed *)
 Definition IsSortMap (srt : (Fin n -> R) -> (Fin n -> R)) : Type
   := ((forall x, merely {e : Fin n <~> Fin n & srt x = vec_permute e x})
@@ -2169,7 +2169,7 @@ This hint's forms:
 **Lemmas in build order.**
 
 ```coq
-(* over `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} {X Th : Type} `{Measurable X}
+(* over `{HasTrChoice 0 nat} {X Th : Type} `{Measurable X}
    `{!IsSigmaAlgebra X} (mu : Th -> (X -> HProp) -> ennreal) `{forall th, IsMeasure (mu th)}
    (hfin : forall th U, mu th U <> infty)
    (G G' : (X -> HProp) -> Type) (sG : @IsSigmaAlgebra X G) (sG' : @IsSigmaAlgebra X G')
@@ -2311,7 +2311,7 @@ inequality. The row's Lehmann and Casella, chapter 2, was not read.
 **Lemmas in build order.**
 
 ```coq
-(* over `{Univalence} `{ExcludedMiddle} {X : Type} `{IsSigmaAlgebra X}
+(* over {X : Type} `{IsSigmaAlgebra X}
    (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu} *)
 Theorem derivable_integral (f f' : R -> X -> R) (th : R)
   `{forall s, IsMeasurableMap (f s)} `{forall s, IsIntegrable mu (f s)}
@@ -2442,7 +2442,7 @@ chapter 5, was not read here.
 **Lemmas in build order.**
 
 ```coq
-(* over `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} {X Th : Type} `{IsSigmaAlgebra X}
+(* over `{HasTrChoice 0 nat} {X Th : Type} `{IsSigmaAlgebra X}
    (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P} (dTh : Th -> Th -> R) `{!IsMetric dTh}
    (d : Th -> Density) (th0 : Th) `{forall th, IsMeasurableMap (dens (d th))}
    (f : nat -> X -> R) (hm : forall k, IsMeasurableMap (f k))
@@ -2642,7 +2642,7 @@ Example islocalsup_ballsup `{Univalence} `{ExcludedMiddle} {X Th : Type} (dTh : 
   : IsLocalSup dTh p th0 th rho s = IsBallSup dTh (llr p th0) th rho s
   := idpath.
 
-(* over `{Univalence} `{ExcludedMiddle} {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
+(* over {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
    {Om : Type} `{Measurable Om} `{!IsSigmaAlgebra Om}
    (P : (Om -> HProp) -> R) `{!IsProbabilityMeasure P}
    (Y : nat -> Om -> X) `{hY : forall k, IsMeasurableMap (Y k)}
@@ -2787,7 +2787,7 @@ the reader to van der Vaart for rigour. The rigorous hypotheses below
 **Lemmas in build order.**
 
 ```coq
-(* over `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} {X : Type} `{IsSigmaAlgebra X}
+(* over `{HasTrChoice 0 nat} {X : Type} `{IsSigmaAlgebra X}
    (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P} (l1 l2 l3 : R -> R -> R) (th0 delta : R)
    (f : nat -> X -> R) measurable, IndependentRVSeq P f, identically distributed;
    hd2/hd3 : l2, l3 the θ-derivatives of l1, l2; M integrable with |l3 th y| ≤ M y near th0;
@@ -2953,7 +2953,7 @@ it `μ`-a.e. (the printed (7.15) writes `L(θ₁; X)` in its last line for
 **Lemmas in build order.**
 
 ```coq
-(* over `{Univalence} `{ExcludedMiddle} {X : Type} `{IsSigmaAlgebra X}
+(* over {X : Type} `{IsSigmaAlgebra X}
    (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu} (p0 p1 : X -> R), measurable, integrable,
    non-negative, each of integral 1 *)
 Definition IsTest (phi : X -> R) : Type
@@ -3072,7 +3072,7 @@ of rank `rᵢ` summing to `I`, the `YᵀAᵢY` are independent noncentral
 **Lemmas in build order.**
 
 ```coq
-(* over `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} *)
+(* over `{HasTrChoice 0 nat} *)
 (* proposed *)
 Definition chi2 (k : nat) (hk : 0 < INR k / 2) (x : R) : R
   := match LEM (Build_HProp (0 < x)) _ with
@@ -3587,8 +3587,8 @@ Theorem negbin_conv (p : R) (m n u : nat)
   : mass_conv (negbin_mass p m) (negbin_mass p n) u = negbin_mass p (m + n) u.
 ```
 
-L10–L15, the variables (`Section MassAdd`, over `` `{Univalence}
-`{ExcludedMiddle} ``, a probability space `P`, and from L11 on
+L10–L15, the variables (`Section MassAdd`, over
+a probability space `P`, and from L11 on
 `` `{HasTrChoice 0 nat} `` and `N : nat -> Ω -> nat` with
 `hm : forall k, IsMeasurableMap (fun w => INR (N k w))` and
 `hi : IndependentRVSeq P (fun k w => INR (N k w))`).
@@ -3626,7 +3626,7 @@ Bernoulli is `r k = 1` in `binomial_sum`, geometric is `r k = 1` in
 which each right side is (`pow 0 0 = 1`, `binp p 0`, `negbin_mass p 0`).
 
 L16–L17, Durrett's Theorem 2.1.16, in a section
-over `` `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} ``, a
+over `` `{HasTrChoice 0 nat} ``, a
 probability space `P`, measurable `X Y` with `hi : IndependentRV P X Y`,
 measurable `fX fY` with `mXp : IsMeasurableMap (fun p : R * R => fX
 (snd p - fst p))`, `hfX`, `hfY` non-negative and `lX`, `lY` the laws
@@ -3643,8 +3643,8 @@ Corollary rv_plus_density (q : R -> R) (hq : forall u, rv_plus_dens_e u = of_rea
   : pmeasure P (preimage (fun x => X x + Y x) B) = with_density lebesgue q B.
 ```
 
-L18–L21, F4 and F5 (over `` `{Univalence} `{ExcludedMiddle}
-`{HasTrChoice 0 nat} `` and a probability space `P`). L18 is the
+L18–L21, F4 and F5 (over
+`` `{HasTrChoice 0 nat} `` and a probability space `P`). L18 is the
 convolution; L19 two variables; L20 χ²; L20b `n + 1` variables; L21 the
 exponential as `Γ(1, b)`.
 
@@ -3807,7 +3807,7 @@ the determinant (see Faults). F2 adds the shift `μ`, as (d2b1) does.
 **Lemmas in build order.**
 
 L1–L2, in `Differential/`, a section over
-`` `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} ``,
+`` `{HasTrChoice 0 nat} ``,
 `U V : fvec n -> HProp`, `g h`, `Dg Dh` with
 `` `{!IsC1DiffeoOn U V g h Dg Dh} ``, and measurable `p` with
 `hp : forall x, 0 ≤ p x`. The density of `g(W)` is
@@ -3834,7 +3834,7 @@ Qed.
 ```
 
 L3–L4, in `Statistics/`, over
-`` `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} ``. With
+`` `{HasTrChoice 0 nat} ``. With
 `B = A⁻¹`, `A W + μ` has the density `|det B| f(B(y − μ))`:
 
 ```coq
@@ -4044,7 +4044,7 @@ Lemma mn_density_mvn {n m : nat} (Psi Pi : matrix (R := R) m m) (Sigma S : matri
   : mn_density Psi Pi Sigma S M x = mvn_density (kron Psi Sigma) (kron Pi S) (mat_vec M) x.
 ```
 
-L11–L13, over `` `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} ``
+L11–L13, over `` `{HasTrChoice 0 nat} ``
 and the hypotheses of `gaussian_vector_mvn` (`Z`, `hm`, `hi`, `hZ`). F1:
 `vec X = (B ⊗ A) vec Z + vec M` has Gentle's density. F2: the
 covariance. L13: the covariance of `A Z + μ`.
@@ -4269,7 +4269,7 @@ stronger form than Durrett's, by letting `xᵢ → ∞`
 (`MeasureContinuity.measure_continuous_below`). L7 is F2 for every `n`.
 
 **Lemmas in build order** (section over
-`` `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} ``, a probability
+`` `{HasTrChoice 0 nat} ``, a probability
 space `P`, `f : nat -> X -> R` with `hm`).
 
 ```coq
@@ -4388,8 +4388,8 @@ L0: `/ / y = y` for every real `y`.
 Lemma Rinv_involutive `{ExcludedMiddle} (y : R) : / / y = y.
 ```
 
-L1–L2, F1, in a section over `` `{Univalence} `{ExcludedMiddle}
-`{HasTrChoice 0 nat} ``, a probability space `P`, measurable `X Y` with
+L1–L2, F1, in a section over
+`` `{HasTrChoice 0 nat} ``, a probability space `P`, measurable `X Y` with
 `hi : IndependentRV P X Y`, measurable `fX fY`,
 `mip : IsMeasurableMap (fun p : R * R => / fst p)`,
 `mXp : IsMeasurableMap (fun p : R * R => fX (/ fst p * snd p))`, `hfX`,
@@ -4524,7 +4524,7 @@ variance (d3a2)" is right; the noncentral moments above are this row's.
 
 **Lemmas in build order**.
 
-L1–L4, in a section over `` `{Univalence} `{ExcludedMiddle} ``,
+L1–L4, in a section over
 `nu : nat`, `hnu : 0 < INR nu / 2`. The series' term and prefactor
 (proposed), QuotientMap's density at `X = Z + λ`, summability, and the
 series:
@@ -4698,7 +4698,7 @@ Dembo and Zeitouni, chapter 2, was not read.
 **Lemmas in build order.**
 
 ```coq
-(* over `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} {X : Type} `{IsSigmaAlgebra X}
+(* over `{HasTrChoice 0 nat} {X : Type} `{IsSigmaAlgebra X}
    (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}
    (f : nat -> X -> R) (hm : forall k, IsMeasurableMap (f k)) (hi : IndependentRVSeq P f)
    (hlaw : forall k, law P (f k) = law P (f 0))
@@ -4871,7 +4871,7 @@ Definition mgf_deriv `{Univalence} `{ExcludedMiddle} {X : Type} `{Measurable X}
   (P : (X -> HProp) -> R) (g : X -> R) (k : nat) (lam : R) : R
   := expectation P (fun x => pow (g x) k * exp (lam * g x)).
 
-(* over `{Univalence} `{ExcludedMiddle} {X : Type} `{IsSigmaAlgebra X}
+(* over {X : Type} `{IsSigmaAlgebra X}
    (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P} (g : X -> R) `{!IsMeasurableMap g}
    (hexp : forall lam, IsIntegrable (pmeasure P) (fun x => exp (lam * g x))) *)
 (* test, with its proof *)
@@ -5124,7 +5124,7 @@ By `ExcludedMiddle` every `a` falls in F2, F3 or F4 (given
 **Lemmas in build order.**
 
 ```coq
-(* over `{Univalence} `{ExcludedMiddle} {X : Type} `{IsSigmaAlgebra X}
+(* over {X : Type} `{IsSigmaAlgebra X}
    (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}
    (f : nat -> X -> R) (hm : forall k, IsMeasurableMap (f k))
    (hi : IndependentRVSeq P f) (hlaw : forall k, law P (f k) = law P (f 0%nat))
@@ -5237,7 +5237,7 @@ Definition ecdf `{Univalence} `{ExcludedMiddle} {X : Type} (f : nat -> X -> R) (
 Definition left_limit_cdf (Q : (R -> HProp) -> R) (t : R) : R
   := Q (fun y => Build_HProp (y < t)).
 
-(* over `{Univalence} `{ExcludedMiddle} {X : Type} `{IsSigmaAlgebra X}
+(* over {X : Type} `{IsSigmaAlgebra X}
    (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}
    (f : nat -> X -> R) (hm : forall k, IsMeasurableMap (f k))
    (hind : forall i j, i <> j -> IndependentRV P (f i) (f j))
@@ -5352,7 +5352,7 @@ indicators, so `P(δ + 1/(m+1) < sup |Fₙ - F|) ≤ 4m e^{-2(n+1)δ²}` (D2).
 This is not the row; it does not give the constant.
 
 ```coq
-(* over `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} {X : Type} `{IsSigmaAlgebra X}
+(* over `{HasTrChoice 0 nat} {X : Type} `{IsSigmaAlgebra X}
    (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}
    (f : nat -> X -> R) (hm : forall k, IsMeasurableMap (f k))
    (hlaw : forall k, law P (f k) = law P (f 0%nat)),
@@ -5594,7 +5594,7 @@ was not read, and its statement is not given here.
 **Lemmas in build order.**
 
 ```coq
-(* over `{ExcludedMiddle} *)
+(* `{ExcludedMiddle} on each declaration that uses it *)
 (* proposed *)
 Definition beta_kernel (a b th : R) : R
   := match LEM (Build_HProp (prod (0 < th) (th < 1))) _ with
@@ -5606,7 +5606,7 @@ Theorem beta_binomial_conjugate (a b : R) (n k : nat) (th : R) (h0 : 0 < th) (h1
   : beta_kernel a b th * (pow th k * pow (1 - th) (n - k)%nat)
     = beta_kernel (a + INR k) (b + INR (n - k)%nat) th.
 
-(* over `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} {X Th : Type} `{IsSigmaAlgebra X}
+(* over `{HasTrChoice 0 nat} {X Th : Type} `{IsSigmaAlgebra X}
    `{Finite Th} `{DecidablePaths Th} (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}
    (prior : Th -> R) (hprior : forall th, 0 < prior th)
    (d : Th -> Density) (th0 : Th) `{forall th, IsMeasurableMap (dens (d th))}
@@ -5741,7 +5741,7 @@ The Bernoulli–beta and Poisson–gamma rows of Table 4.1 are in Quince
 **Lemmas in build order.**
 
 ```coq
-(* over `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} {Obs : Type} {d : nat}
+(* over `{HasTrChoice 0 nat} {Obs : Type} {d : nat}
    (Theta : R -> HProp) (eta : Fin d -> R -> R) (xi : R -> R) (T : Obs -> Fin d -> R)
    (h : Obs -> R) *)
 (* H1, proposed: (4.22) *)
@@ -5801,7 +5801,7 @@ Definition exponential_lik (n : nat) (x : nat -> R) (th : R) : R
 Definition uniform_lik `{ExcludedMiddle} (n : nat) (x : nat -> R) (th : R) : R
   := prod_range (fun i => rind (fun t => Build_HProp ((0 ≤ x i) * (x i ≤ t))) th * / th) n.
 
-(* over `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} *)
+(* over `{HasTrChoice 0 nat} *)
 (* L1, proposed: the inverted gamma density, shape a and b = 1/β *)
 Definition inv_gamma_dens (a b : R) (ha : 0 < a) (th : R) : R
   := Rpower b a / gamma a ha

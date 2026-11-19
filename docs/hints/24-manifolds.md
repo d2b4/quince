@@ -135,7 +135,7 @@ Lemma hasderivativeat_local {n m : nat} (f g : fvec (R := R) n -> fvec (R := R) 
   (h : forall k, dot k k < r -> f (x + k) = g (x + k))
   : HasDerivativeAt f x L -> HasDerivativeAt g x L.
 
-(* in a section over `{ExcludedMiddle} `{Funext} *)
+(* in a section over `{Funext} *)
 Theorem deriv_of_partials_on {n m : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
   (f : fvec (R := R) n -> fvec (R := R) m) (D : fvec n -> matrix (R := R) m n)
   (hD : forall y, U y -> forall i j, rpartial (fun z => f z i) y j (D y i j))
@@ -494,7 +494,7 @@ Class IsC1DiffeoOn {n : nat} (U V : fvec (R := R) n -> HProp) (g h : fvec (R := 
 Definition cube `{Funext} {n : nat} (c : fvec (R := R) n) (r : R) : fvec (R := R) n -> HProp
   := vec_box (fun i => c i - r) (fun i => c i + r).
 
-(* in a section over `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat},
+(* in a section over `{HasTrChoice 0 nat},
    n, U, V, g, h, Dg, Dh and `{!IsC1DiffeoOn U V g h Dg Dh} *)
 Lemma det_jacobian_inverse (x : fvec n) (u : U x) : det (Dg x) * det (Dh (g x)) = 1.
 Lemma measurable_vec_open (W : fvec (R := R) n -> HProp) (oW : IsOpenVec W)
@@ -903,7 +903,7 @@ Lemma ext_deriv_alternating {n k : nat} (U : fvec (R := R) n -> HProp)
   (hP : IsFormPartialsOn U 1 w P) (x : fvec (R := R) n) (u : U x)
   : IsAlternating (ext_deriv (fun j => P (j :: nil)) x).
 
-(* adding `{ExcludedMiddle} *)
+(* from here, `{ExcludedMiddle} on each declaration that uses it *)
 Theorem ext_deriv_ext_deriv {n k : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
   (w : form n k) (P : list (Fin n) -> form n k) (hP : IsFormPartialsOn U 2 w P)
   (y : fvec n) (u : U y)
@@ -1131,7 +1131,7 @@ Definition face_jacobian {n k : nat} (J : fvec (R := R) k.+1 -> matrix (R := R) 
   (i : Fin k.+1) (e : R) : fvec (R := R) k -> matrix (R := R) n k
   := fun t r q => J (vec_insert k i e t) r (fin_skip k i q).
 
-(* in a section over `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} *)
+(* in a section over `{HasTrChoice 0 nat} *)
 Definition unit_cube (k : nat) : fvec (R := R) k -> HProp := vec_box (fun _ => 0) (fun _ => 1).
 Definition cube_integral {n k : nat} (c : fvec (R := R) k -> fvec (R := R) n)
   (J : fvec (R := R) k -> matrix (R := R) n k) (w : form n k) : R
@@ -1388,7 +1388,7 @@ Lemma green_flux (f g : fvec (R := R) 2 -> R)
   : (fun x u => f x * dx (n := 2) (inl (inr tt)) x u + g x * dx (n := 2) (inr tt) x u)
     = flux_form (k := 1) (fun l x => match l with inl _ => g x | inr _ => - f x end).
 
-(* in a section over `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} *)
+(* in a section over `{HasTrChoice 0 nat} *)
 Theorem gauss_chain {k : nat} (U : fvec (R := R) k.+1 -> HProp) (oU : IsOpenVec U)
   (F : Fin k.+1 -> fvec (R := R) k.+1 -> R)
   (PF : Fin k.+1 -> list (Fin k.+1) -> fvec (R := R) k.+1 -> R)
@@ -1508,7 +1508,7 @@ Definition IsHomotopyOp {n k : nat} (U : fvec (R := R) n -> HProp) (x0 : fvec (R
   := forall x, U x -> forall v,
      is_integral (fun t => pow t k * w (x0 + scalar t (x - x0)) (fprepend (x - x0) v)) 0 1 (Kw x v).
 
-(* in a section over `{ExcludedMiddle} `{Funext} *)
+(* in a section over `{Funext} *)
 Lemma homotopy_op_exists {n k : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
   (x0 : fvec (R := R) n) (sU : IsStarShaped U x0) (w : form n k.+1)
   (P : list (Fin n) -> form n k.+1) (hP : IsFormPartialsOn U 1 w P)
@@ -1693,7 +1693,7 @@ Definition chart_derivation (i : I) (p : M) (u : Uc i p) (j : Fin n)
   (D : smooth_function -> R)
   (hD : forall f : smooth_function, rpartial (fun y => f.1 (psi i y)) (phi i p) j (D f))
   : tangent_space p.
-(* adding `{ExcludedMiddle} *)
+(* from here, `{ExcludedMiddle} on each declaration that uses it *)
 Theorem tangent_space_chart (i : I) (p : M) (u : Uc i p)
   : merely {e : tangent_space p -> fvec (R := R) n & IsEquiv e}.
 Theorem smooth_partition_of_unity `{HasTrChoice 0 nat} {J : Type} (W : J -> M -> HProp)
@@ -1974,7 +1974,7 @@ Definition IsSeparableMetrizable (M : Type) `{Open M} : Type
   := merely {d : M -> M -> R & prod (IsMetricFor d) (merely {e : nat -> option M
        & IsDense d (fun y => Build_HProp (merely {k : nat & e k = Some y}))})}.
 
-(* in a section over `{ExcludedMiddle} `{PropResizing} `{Univalence} `{HasTrChoice 0 nat},
+(* in a section over `{PropResizing} `{HasTrChoice 0 nat},
    M with `{IsTopology M} and `{!IsSmoothAtlas Uc phi psi Vc} *)
 Theorem isseparablemetrizable_atlas `{!IsHausdorff M} `{!IsSecondCountable M}
   : IsSeparableMetrizable M.
@@ -2177,7 +2177,7 @@ L1. Densities, the law `μᵢ(y) = |det J_{ij}(y)| μⱼ(τᵢⱼ y)`, and the
 pieces of the integral.
 
 ```coq
-  Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} {M : Type} `{Open M} {n : nat}
+  Context `{HasTrChoice 0 nat} {M : Type} `{Open M} {n : nat}
     {I : Type} (Uc : I -> M -> HProp) (phi : I -> M -> fvec (R := R) n)
     (psi : I -> fvec (R := R) n -> M) (Vc : I -> fvec (R := R) n -> HProp)
     `{A : !IsSmoothAtlas Uc phi psi Vc}.
@@ -2235,7 +2235,7 @@ L3. Two partitions give one value.
 L4. The integral `∫_M μ` (F2), under the hypotheses of `PartitionExists`.
 
 ```coq
-  Context `{ExcludedMiddle} `{PropResizing} `{Univalence} `{HasTrChoice 0 nat} {M : Type}
+  Context `{PropResizing} `{HasTrChoice 0 nat} {M : Type}
     `{IsTopology M} `{!IsHausdorff M} `{!IsSecondCountable M} {n : nat} {I : Type} `{IsHSet I}
     (Uc : I -> M -> HProp) (phi : I -> M -> fvec (R := R) n) (psi : I -> fvec (R := R) n -> M)
     (Vc : I -> fvec (R := R) n -> HProp) `{A : !IsSmoothAtlas Uc phi psi Vc}.
@@ -2445,7 +2445,7 @@ Continues "Manifolds with boundary", after (c).
 L1. The sum of two atlases with boundary, and their compatibility.
 
 ```coq
-  Context `{ExcludedMiddle} `{Funext} {M : Type} `{Open M} {n : nat} {I J : Type}
+  Context `{Funext} {M : Type} `{Open M} {n : nat} {I J : Type}
     (Uc : I -> M -> HProp) (phi : I -> M -> fvec (R := R) n.+1)
     (psi : I -> fvec (R := R) n.+1 -> M) (Vc : I -> fvec (R := R) n.+1 -> HProp)
     (Uc' : J -> M -> HProp) (phi' : J -> M -> fvec (R := R) n.+1)
@@ -3228,7 +3228,7 @@ Definition IsInvolutiveOn {n k : nat} (U : fvec (R := R) n -> HProp)
               (forall x, U x -> lie_bracket (DX i) (DX j) (X i) (X j) x
                                  = sum_fin k (fun l => scalar (c l x) (X l x)))}.
 
-(* in a section over `{ExcludedMiddle} `{Funext} *)
+(* in a section over `{Funext} *)
 Theorem flows_commute {n : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
   (X Y : fvec (R := R) n -> fvec (R := R) n) (DX DY : fvec (R := R) n -> matrix (R := R) n n)
   (hX : IsSmoothMapOn U X) (hY : IsSmoothMapOn U Y)
@@ -3443,7 +3443,7 @@ Definition cohomologous {n : nat} (U : fvec (R := R) n -> HProp) (k : nat)
 Definition derham {n : nat} (U : fvec (R := R) n -> HProp) (k : nat) : Type
   := Quotient (cohomologous U k).
 
-(* in a section over `{Funext} `{ExcludedMiddle} *)
+(* in a section over `{Funext} *)
 Lemma exact_closed {n k : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
   (w : form n k) (hw : IsSmoothFormOn U w) (he : IsExactOn U w) : IsClosedOn U w.
 Lemma pullback_smooth {n m k : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
@@ -3593,7 +3593,7 @@ L21. A closed `0`-form is locally constant.
 L22. `H⁰(U)` is the locally constant functions (F2).
 
 ```coq
-(* section over `{ExcludedMiddle} `{Funext} {n} (U : fvec n -> HProp) (oU : IsOpenVec U) (k : nat) *)
+(* section over `{Funext} {n} (U : fvec n -> HProp) (oU : IsOpenVec U) (k : nat) *)
 Definition closed_plus (a b : closed_form U k) : closed_form U k.
 Definition closed_neg (a : closed_form U k) : closed_form U k.
 Definition closed_scale (c : R) (a : closed_form U k) : closed_form U k.
@@ -3609,13 +3609,13 @@ Definition derham_equiv_qm : derham U k <~> derham_qm.
 Lemma derham_equiv_qm_class (a : closed_form U k)
   : derham_equiv_qm (class_of _ a) = qm_class (fun a : closed_form U k => IsExactOn U a.1) a.
 
-(* section over `{ExcludedMiddle} `{Univalence}, U oU V oV, phi hphi sphi J hJ as in DeRhamPullback *)
+(* section over U oU V oV, phi hphi sphi J hJ as in DeRhamPullback *)
 Global Instance ismodulehom_derham_pullback (k : nat)
   : IsModuleHom (R := R) (fun a : derham_qm V oV k =>
       derham_equiv_qm U oU k
         (derham_pullback U oU V oV phi hphi sphi J hJ k ((derham_equiv_qm V oV k)^-1 a))).
 
-(* section over `{ExcludedMiddle} `{Funext} {n} U oU *)
+(* section over `{Funext} {n} U oU *)
 Definition form_plus {k : nat} (a b : form n k) : form n k := fun x v => a x v + b x v.
 Lemma issmoothformon_wedge {k l : nat} (a : form n k) (b : form n l)
   (ha : IsSmoothFormOn U a) (hb : IsSmoothFormOn U b) : IsSmoothFormOn U (wedge a b).
@@ -3653,13 +3653,13 @@ Theorem derham_wedge_assoc {k l m : nat} (a : derham U k) (b : derham U l) (c : 
 Theorem derham_wedge_unit_l {k : nat} (b : derham U k)
   : derham_wedge (class_of _ (closed_const U oU 1)) b = transport (derham U) (nat_add_zero_r k)^ b.
 
-(* section over `{ExcludedMiddle} `{Funext}, U oU V oV, phi hphi sphi J hJ as in DeRhamPullback *)
+(* section over `{Funext}, U oU V oV, phi hphi sphi J hJ as in DeRhamPullback *)
 Theorem derham_pullback_wedge {k l : nat} (a : derham V k) (b : derham V l)
   : derham_pullback U oU V oV phi hphi sphi J hJ (l + k) (derham_wedge V oV a b)
     = derham_wedge U oU (derham_pullback U oU V oV phi hphi sphi J hJ k a)
         (derham_pullback U oU V oV phi hphi sphi J hJ l b).
 
-(* section over `{ExcludedMiddle} `{Univalence} {n} U oU *)
+(* section over {n} U oU *)
 Definition IsLocallyConstantOn (f : {x : fvec (R := R) n & U x} -> R) : Type
   := forall p : {x : fvec (R := R) n & U x},
      merely {r : R & prod (0 < r) (forall q : {x : fvec (R := R) n & U x},
@@ -3758,7 +3758,7 @@ restrict to it, and endpoint derivatives need no boundary.
 **Typechecked statements.**
 
 ```coq
-(* section over `{ExcludedMiddle} `{Funext} {n} U oU *)
+(* section over `{Funext} {n} U oU *)
 Theorem cylinder_formula {k : nat} (eta : form n.+1 k.+1)
   (he : IsSmoothFormOn (cyl_over U) eta)
   (De : Fin n.+1 -> form n.+1 k.+1) (hDe : IsFormDerivOn (cyl_over U) eta De)
@@ -4160,7 +4160,7 @@ Example mprod_phi_first {M N : Type} {I J : Type}
   : mprod_phi phi phi' ij q (inl (inr tt)) = phi' (snd ij) (snd q) (inr tt)
   := idpath.
 
-(* section over `{ExcludedMiddle} `{Funext} {m n : nat} *)
+(* section over `{Funext} {m n : nat} *)
 Lemma isopenvec_blocks (V : fvec (R := R) m -> HProp) (W : fvec (R := R) n -> HProp)
   (oV : IsOpenVec V) (oW : IsOpenVec W)
   : IsOpenVec (fun z : fvec (R := R) (m + n) =>
@@ -4172,7 +4172,7 @@ Lemma issmoothmapon_block_r (U : fvec (R := R) (m + n) -> HProp) (oU : IsOpenVec
   : IsSmoothMapOn U (fun z : fvec (R := R) (m + n) => (fun b => z (fin_r m n b)) : fvec (R := R) n).
 Proof. intro b. exact (issmoothon_coord _ oU (fin_r m n b)). Qed.
 
-(* section over `{ExcludedMiddle} `{PropResizing} `{Univalence}, `{IsTopology M} `{IsTopology N},
+(* section over `{PropResizing}, `{IsTopology M} `{IsTopology N},
    `{A : !IsSmoothAtlas Uc phi psi Vc} on M (dimension m, index I),
    `{A' : !IsSmoothAtlas Uc' phi' psi' Vc'} on N (dimension n, index J),
    #[local] Hint Extern 0 (Open (M * N)) => exact open_prod : typeclass_instances,

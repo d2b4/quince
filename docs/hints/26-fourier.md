@@ -338,7 +338,7 @@ completeness already, so F8 is a corollary of norm convergence and costs no
 Fubini.
 
 **Lemmas in build order.** L2 to L14 and L16 to L25 sit in a section with
-`` `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} ``, after
+`` `{HasTrChoice 0 nat} ``, after
 `#[local] Existing Instance measurable_R.` and
 `#[local] Existing Instance issigmaalgebra_R.`, as `Fourier/PartialSums`
 does.
@@ -794,7 +794,7 @@ and the function, where the notes and Axler assert existence.
 
 **Lemmas in build order.** L1 to L9 need only `` `{ExcludedMiddle} `` where
 shown. L10 to L18 sit in a section with
-`` `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} ``, after the two
+`` `{HasTrChoice 0 nat} ``, after the two
 local instances named under (b4).
 
 L1. `g_N`, with a test by computation.
@@ -1097,7 +1097,7 @@ the Riemann–Lebesgue lemma (his 11.8.9), and leaves 11.8.11 as an exercise
    `C_cv_of_parts`.
 
 **Lemmas in build order.** In a section with
-`` `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} `` and the two local
+`` `{HasTrChoice 0 nat} `` and the two local
 instances.
 
 L1. F1. L2. F2.
@@ -1321,7 +1321,7 @@ the limit of the subsequence is `f` with no further argument. Follow that.
    of the norms is the convergence of the values.
 
 **Lemmas in build order.** In a section with
-`` `{Univalence} `{ExcludedMiddle} {X : Type} `{Measurable X} `{!IsSigmaAlgebra X} (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu} ``,
+`` {X : Type} `{Measurable X} `{!IsSigmaAlgebra X} (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu} ``,
 as `Measure/L1Subsequence` has. All four proofs compiled in a scratch file; the two short ones are shown.
 
 L1. `Σ_{j<K} |d_j| ∈ Lᵖ`.
@@ -1414,7 +1414,7 @@ A short section: the source gives complete computations.
 Conventions for this hint and the five after it, through "Fourier transform (b3b)": a complex function is `R -> C` with
 `IsCIntegrable lebesgue f`; `fourier_char t x` is `e^{−2πitx}`;
 `fourier_transform f t` is `Cintegral lebesgue (fun x => f x * fourier_char t x)`.
-Sections take `` `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} ``
+Sections take `` `{HasTrChoice 0 nat} ``
 unless a row says otherwise, as `Fourier/Transform.v` does. Each numbers its own forms (F1, …) and lemmas (L1, …).
 
 **Statements.** Axler, section 11C.
@@ -2526,7 +2526,7 @@ Lemma l2c_rot_inner (u v : L2C mu)
 L20–L24 (F3), with `Fourier/PlancherelL2.v`'s local notations
 `L2 := (L2C lebesgue)`, `d2 := (inner_dist (l2c_inner lebesgue))`,
 `ip := (l2c_inner lebesgue)` and `cl ch := (choice_lift (ch := ch))`,
-in a section with `` `{Univalence} `{ExcludedMiddle} ``.
+with `` `{Univalence} `{ExcludedMiddle} `` on each lemma that uses them.
 
 ```coq
 Theorem fourier_l2_plus `{ch : HasTrChoice 0 nat} (u v : L2)

@@ -433,7 +433,7 @@ Theorem C_ps_deriv_radius_inv (a : nat -> C) (rho : R)
 Lemma ps_entire_of_deriv (a : nat -> C) (ha : ps_entire (C_ps_deriv_coef a)) : ps_entire a.
 ```
 
-L7. F3, in a section with `` `{ExcludedMiddle} ``.
+L7. F3, with `` `{ExcludedMiddle} `` on each lemma that uses it.
 
 ```coq
 Theorem C_radius_holomorphic (a : nat -> C) (rho : R)
@@ -774,7 +774,7 @@ Corollary Ccos_entire : holomorphic_on (fun _ => Unit) Ccos (fun z => - Csin z).
 
 Lemma Csin2_Ccos2 (z : C) : Csin z * Csin z + Ccos z * Ccos z = 1.
 
-(* in a section with `{ExcludedMiddle} *)
+(* `{ExcludedMiddle} on each declaration that uses it *)
 Lemma Csin_C_of_R (x : R) : Csin (C_of_R x) = C_of_R (sin x).
 Lemma Ccos_C_of_R (x : R) : Ccos (C_of_R x) = C_of_R (cos x).
 ```
@@ -802,8 +802,8 @@ Lemma Cslit_ball (z : C) (hz : Cslit z)
   : {d : R & ((0 < d) * (forall w, Cmod (w - z) < d -> Cslit w))%type}.
 ```
 
-L11 to L14. F4 and F5. L15 to L17. F6 and F7. All in a section with
-`` `{ExcludedMiddle} ``, since `arctan` is defined under it.
+L11 to L14. F4 and F5. L15 to L17. F6 and F7. All with
+`` `{ExcludedMiddle} `` on each lemma that uses it, since `arctan` is defined under it.
 
 ```coq
 Definition CArg (z : C) : R := 2 * arctan (Im z / (Cmod z + Re z)).
@@ -1002,7 +1002,7 @@ Lemma Cdisc_convex (c z w : C) (r t : R) (hz : Cdisc c r z) (hw : Cdisc c r w)
   (t0 : 0 ≤ t) (t1 : t ≤ 1) : Cdisc c r (Csegment z w t).
 Lemma Csegment_C1 (z w : C) : IsC1On (Csegment z w) (Csegment' z w) 0 1.
 
-(* in a section with `{ExcludedMiddle} *)
+(* `{ExcludedMiddle} on each declaration that uses it *)
 Theorem goursat (f f' : C -> C) (c p : C) (r : R)
   (hf : forall z, Cdisc c r z -> z <> p -> C_derivable_pt_lim f z (f' z))
   (hp : C_continuous_at f p)
@@ -1388,7 +1388,7 @@ holomorphic, `C_slope_holomorphic`).
 
    ```coq
    Section Star.
-     Context `{ExcludedMiddle} (U : C -> Type) (f f' : C -> C) (c : C)
+     Context (U : C -> Type) (f f' : C -> C) (c : C)
        (hopen : C_open U) (hstar : C_star_shaped U c) (hf : holomorphic_on U f f').
 
    Lemma star_continuous (z : C) (hz : merely (U z)) : C_continuous_at f z.
@@ -1593,7 +1593,7 @@ criterion wait for (a3).
 
    ```coq
    Section Winding.
-     Context `{ExcludedMiddle} (U : C -> Type) (g g' : R -> C) (a b : R) (ts : list R)
+     Context (U : C -> Type) (g g' : R -> C) (a b : R) (ts : list R)
        (hg : IsPiecewiseC1 g g' a ts b) (hcl : g b = g a)
        (hin : forall t, a ≤ t -> t ≤ b -> U (g t))
        (cauchy : forall h h' : C -> C, holomorphic_on U h h' -> has_path_integral h g g' a b 0).
@@ -1866,8 +1866,8 @@ F5 and F6 are in the form the proof gives, which is Beck's bound.
    are `2πi a_k` (F2 and `C_ps_unique`), and `cauchy_estimate` gives
    `|a_k| rᵏ ≤ M`. L11 passes to `r = R₀`. F6: F4 with F5.
 
-**Lemmas in build order.** All in a section with `` `{ExcludedMiddle} ``,
-as the files they rest on are. All are `Admitted` in a scratch file.
+**Lemmas in build order.** All with `` `{ExcludedMiddle} `` on each lemma that uses it,
+as in the files they rest on. All are `Admitted` in a scratch file.
 
 L1. F1. L2. F2.
 
@@ -2122,7 +2122,7 @@ Theorem C_ps_identity (a : nat -> C) (r : R) (c : C) (f : C -> C)
   (hf : forall z, Cmod (z - c) < r -> C_infinite_sum (C_ps_term a (z - c)) (f z))
   (u : nat -> C) (hu : C_cv u c) (hne : forall n, u n <> c) (hin : forall n, Cmod (u n - c) < r)
   (hz : forall n, f (u n) = 0) (k : nat) : a k = 0.
-(* in a section with `{ExcludedMiddle} *)
+(* `{ExcludedMiddle} on each declaration that uses it *)
 Theorem liouville (f f' : C -> C) (hf : forall z, C_derivable_pt_lim f z (f' z)) (M : R)
   (hM : forall z, Cmod (f z) ≤ M) (z : C) : f z = f 0.
 Theorem identity_disc (f f' : C -> C) (c : C) (R0 : R) (hf : holomorphic_on (Cdisc c R0) f f')
@@ -2278,7 +2278,7 @@ Lemma Cchain_mono (U V : C -> Type) (h : forall z, U z -> V z) (p z : C) (c : Cc
 ```
 
 L4. If `f = 0` on a ball about `p`, then `f = 0` on the disc of a link from
-`p`. In a section with `` `{ExcludedMiddle} ``, as are L5–L11.
+`p`. With `` `{ExcludedMiddle} `` on each lemma that uses it, as are L5–L11.
 
 ```coq
 Lemma Clink_vanish (U : C -> Type) (f f' : C -> C) (hf : holomorphic_on U f f') (p z : C)
@@ -2374,7 +2374,7 @@ L12. The metric of `C`, with the discs as its balls, and its topology.
 Definition Cdist (z w : C) : R := Cmod (w - z).
 Example ball_Cdist (c : C) (r : R) (z : C) : ball Cdist c r z = Build_HProp (Cdisc c r z) := idpath.
 Global Instance ismetric_Cdist : IsMetric Cdist.
-(* in a section with `{ExcludedMiddle}, as are L13-L16 *)
+(* `{ExcludedMiddle} on each declaration that uses it, as for L13-L16 *)
 #[local] Instance open_C : Open C := open_metric Cdist.
 ```
 
@@ -2585,7 +2585,7 @@ Lemma Cboundary_of_closure (G : C -> Type) (z : C) (c : Cclosure G z) (n : G z -
 ```
 
 L2. From a point of a bounded open set, the ray to the right first leaves
-the set at a boundary point. In a section with `` `{ExcludedMiddle} ``, as
+the set at a boundary point. With `` `{ExcludedMiddle} `` on each lemma that uses it, as
 are L3–L9.
 
 ```coq
@@ -2816,7 +2816,7 @@ Example isharmonicat_xy (x y : R)
 ```
 
 L4. `g` is holomorphic on an open set where `u` is harmonic, with
-derivative `u_xx - i u_xy`. In a section with `` `{ExcludedMiddle} ``, as
+derivative `u_xx - i u_xy`. With `` `{ExcludedMiddle} `` on each lemma that uses it, as
 are L5–L9.
 
 ```coq
@@ -3417,7 +3417,7 @@ Lemma C_ps_holomorphic (a : nat -> C) (r : R) (hb : ps_bounded (fun k => Cmod (a
 ```
 
 L4. The two halves are bounded: `a` at every `rho < R₂`, `b` at `1 / sigma`
-for every `sigma > R₁`. In a section with `` `{ExcludedMiddle} ``, as are
+for every `sigma > R₁`. With `` `{ExcludedMiddle} `` on each lemma that uses it, as are
 L5–L8.
 
 ```coq
@@ -3632,8 +3632,8 @@ This hint does not propose homotopy. The forms below avoid all three.
 **Lemmas in build order.**
 
 L1. A set with no accumulation point in a disc has finitely many points in
-a smaller closed disc. In a section with `` `{Funext} `` and
-`` `{ExcludedMiddle} ``, as are L2–L5.
+a smaller closed disc. In a section with `` `{Funext} ``, and
+`` `{ExcludedMiddle} `` on each lemma that uses it, as are L2–L5.
 
 ```coq
 Definition Cdiscrete_in (c : C) (R0 : R) (S : C -> HProp) : Type
@@ -3821,7 +3821,7 @@ series in `1 / (z - p)` by a primitive past its first term, not termwise as step
 **Lemmas in build order.**
 
 ```coq
-(* in a section with `{ExcludedMiddle} *)
+(* `{ExcludedMiddle} on each declaration that uses it *)
 Definition zero_poly_fun (zs : list C) (z : C) : C := fold_right (fun a s => (z - a) * s) 1 zs.
 Theorem argument_principle_circle (g g' : C -> C) (c : C) (R0 r : R) (hr : 0 < r) (hrR : r < R0)
   (hg : holomorphic_on (Cdisc c R0) g g') (hg0 : forall z, Cdisc c R0 z -> g z <> 0)
@@ -3957,7 +3957,7 @@ Definition IsZeroPoleCount (f : C -> C) (c : C) (r : R) (n m : nat) : Type
 ```
 
 L3. F1 on a circle for a given factorization. In a section with
-`` `{Funext} `` and `` `{ExcludedMiddle} ``, as are L4–L7.
+`` `{Funext} ``, and `` `{ExcludedMiddle} `` on each lemma that uses it, as are L4–L7.
 
 ```coq
 Theorem argument_principle_poles (g g' : C -> C) (c : C) (R0 r : R) (hr : 0 < r) (hrR : r < R0)

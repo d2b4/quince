@@ -935,7 +935,7 @@ is a case. "Finite measure" is `hfin : forall U, mu U <> infty`, as in
    set, against `μ(X) ≠ 0`.
 
 **Lemmas in build order.** In a section with
-`` `{Univalence} `{ExcludedMiddle} {X : Type} `{Measurable X} `{!IsSigmaAlgebra X} (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu} ``,
+`` {X : Type} `{Measurable X} `{!IsSigmaAlgebra X} (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu} ``,
 as `Measure/EssentialSup` has; L1 comes before the section. The
 imports add `Hierarchy/Subsets` (for `⊤` on `X -> HProp`),
 `Analysis/LimitAtInfinity` and `Measure/IntegralScaling` (for
@@ -1129,7 +1129,7 @@ row's map entry then cites it. What remains of (a4c) is (a4c2), 7.20 for
 
 **Lemmas in build order.** L1 comes before the section; the rest are in a
 section with
-`` `{Univalence} `{ExcludedMiddle} {X : Type} `{Measurable X} `{!IsSigmaAlgebra X} (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu} ``,
+`` {X : Type} `{Measurable X} `{!IsSigmaAlgebra X} (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu} ``,
 importing `Measure/L1Subsequence` and what it imports, plus
 `Analysis/Continuity`, `RealPower`, `PowerContinuity`.
 
@@ -1385,7 +1385,7 @@ Theorem nonneg_supermartingale_convergence
 The walk's context, then L3 to L5 and F2.
 
 ```coq
-Context `{Univalence} `{ExcludedMiddle} {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
+Context {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
   (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu} (hone : mu ⊤ = 1)
   (F : nat -> (X -> HProp) -> Type) `{!IsFiltration F}
   (b : nat -> X -> Bool)
@@ -1507,7 +1507,7 @@ Departures, on purpose.
    gives the bound.
 
 **Lemmas in build order.** In a section with
-`` `{Univalence} `{ExcludedMiddle} {X : Type} `{IsSigmaAlgebra X} (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P} ``,
+`` {X : Type} `{IsSigmaAlgebra X} (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P} ``,
 as `Probability/Hoeffding` has, importing it and `Analysis/Ln`.
 
 ```coq
@@ -1627,7 +1627,7 @@ Departures, on purpose.
    `Azuma.azuma_hoeffding`.
 
 **Lemmas in build order.** In a section with
-`` `{Univalence} `{ExcludedMiddle} {X : Type} `{IsSigmaAlgebra X} (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P} (F : nat -> (X -> HProp) -> Type) `{!IsFiltration F} ``,
+`` {X : Type} `{IsSigmaAlgebra X} (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P} (F : nat -> (X -> HProp) -> Type) `{!IsFiltration F} ``,
 as `Probability/Azuma` has; the definition comes first.
 
 ```coq
@@ -1771,7 +1771,7 @@ Departures, on purpose.
 
 **Lemmas in build order.** L1 and the two definitions come before the
 section; the rest are in a section with
-`` `{Univalence} `{ExcludedMiddle} {X : Type} `{IsSigmaAlgebra X} (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P} ``.
+`` {X : Type} `{IsSigmaAlgebra X} (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P} ``.
 
 ```coq
 Lemma exp_remainder_scale (y u s : R) (hs0 : 0 ≤ s) (hs1 : s ≤ 1) (hy : Rabs y ≤ s * u)
@@ -1948,7 +1948,7 @@ gives it (L2).
 
 **Lemmas in build order.** L1 comes before the section; the section has
 `McDiarmidSharp`'s context without `hc`:
-`` `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} {X : Type} `{IsSigmaAlgebra X} (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P} {Z : Type} `{IsSigmaAlgebra Z} (f : nat -> X -> Z) (hm : forall k, IsMeasurableMap (f k)) (hi : IndependentSeq P f) (n : nat) (c : nat -> R) (g : (nat -> Z) -> R) (mg : IsMeasurableMap g) (gn : ...) (gc : ...) ``,
+`` `{HasTrChoice 0 nat} {X : Type} `{IsSigmaAlgebra X} (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P} {Z : Type} `{IsSigmaAlgebra Z} (f : nat -> X -> Z) (hm : forall k, IsMeasurableMap (f k)) (hi : IndependentSeq P f) (n : nat) (c : nat -> R) (g : (nat -> Z) -> R) (mg : IsMeasurableMap g) (gn : ...) (gc : ...) ``,
 with the same local instances (`measurable_seq` and the rest).
 
 ```coq
@@ -2217,7 +2217,7 @@ Corollary converges_expectation_of_probability (f : nat -> X -> R)
   : Un_cv (fun n => expectation P (fun x => g (f n x))) (expectation P (fun x => g (f0 x))).
 ```
 
-All four sit in a section with `` `{Univalence} `{ExcludedMiddle} {X : Type}
+All four sit in a section with `` {X : Type}
 `{IsSigmaAlgebra X} (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P} ``,
 as `Probability/ConvergenceInProbability` has. No cheap `Example` was
 found; `ConvergenceInProbability`'s `close_in_probability_at` is the
@@ -2319,8 +2319,7 @@ an indicator, so that the row is not blocked on section 22.
    is F2; item 2 ⇒ item 3 is immediate; item 3 ⇒ item 4 is F1; item 4 ⇒
    item 1 is L2 and L1 with `A = ray_le t`.
 
-**Lemmas in build order.** In a section with `` `{Univalence}
-`{ExcludedMiddle} ``; from L5 on, also
+**Lemmas in build order.** With `` `{Univalence} `{ExcludedMiddle} `` on each lemma that uses them; from L5 on, in a section with
 `` (Q : nat -> (R -> HProp) -> R) `{forall n, IsProbabilityMeasure (Q n)}
 (Q0 : (R -> HProp) -> R) `{!IsProbabilityMeasure Q0} (w : weak_conv Q Q0) ``.
 
@@ -2511,8 +2510,8 @@ shown, in a scratch file outside the repository.
    (c)'s L1, `atom_zero_of_continuity`, gives `Q{x} = 0`. F2 is not
    needed for F3.
 
-**Lemmas in build order.** In a section with `` `{Univalence}
-`{ExcludedMiddle} (mu : (R -> HProp) -> R) `{!IsFiniteMeasure mu} ``.
+**Lemmas in build order.** In a section with
+`` (mu : (R -> HProp) -> R) `{!IsFiniteMeasure mu} ``.
 
 1. F1.
 
@@ -2639,7 +2638,7 @@ The row adds all five: Quince's `SteinBounded` has `2 M` for `|g|` and
    `w` (by L6's identities; checked numerically in
    `stein_kernel_check.py`), so `‖f''‖ ≤ 2 ‖h'‖`.
 
-**Lemmas in build order.** Under `` `{ExcludedMiddle} ``. Item 1 in the
+**Lemmas in build order.** With `` `{ExcludedMiddle} `` on each lemma that uses it. Item 1 in the
 contexts of `NormalTail`'s `stein_tail` and of `SteinBounded`'s section
 `Bounded`; item 2 in a section with
 `(Phi : R -> R) (dPhi : forall x, derivable_pt_lim Phi x (std_normal x))
@@ -2876,8 +2875,8 @@ zero-bias laws `Qz` in place of variables on one space.
     measure (`with_density`); total mass `1` and the identity by Tonelli
     over `(w, x)`.
 
-**Lemmas in build order.** In a section with `` `{Univalence}
-`{ExcludedMiddle} {X : Type} `{IsSigmaAlgebra X} (P : (X -> HProp) -> R)
+**Lemmas in build order.** In a section with
+`` {X : Type} `{IsSigmaAlgebra X} (P : (X -> HProp) -> R)
 `{!IsProbabilityMeasure P} ``; for x2 add `` `{HasTrChoice 0 nat} `` and
 `SteinStep`'s hypotheses on `f`, plus fourth moments.
 
