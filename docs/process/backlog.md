@@ -640,17 +640,6 @@ maintain status columns. Pitfalls met while proving are in
   use (Facts 20, 25, Theorem 34, pp. 11-13), was not read: both its
   publisher and the Saarland repository refused the download behind a bot
   check. Read it, check those numbers and pages, and cite it in the header.
-- 2026-11-18: question for the owner on the Dedekind-cut reals
-  (docs/process/decisions.md, 2026-11-18). His decision says no
-  `Context` binds `ExcludedMiddle` across a whole file and a section
-  that binds it holds only theorems that use it; steps (1)-(10) of the
-  gap put about 1,400 files' statements in a `Section Classical` with
-  `` Context `{lem : ExcludedMiddle} `{ua : Univalence} ``. Rocq gives
-  the variable only to the theorems that use it, so no theorem takes it
-  needlessly; but the wording forbids the section. Either it stands (the
-  sections are allowed as they are), or each file's statements that use
-  `lem` move into their own sections, or take `` `{ExcludedMiddle} ``
-  one by one. `Fourier/` waits for the answer.
 - 2026-11-18: opacity of the operations of `Reals/Dedekind` (step (11))
   did not remove the out-of-memory elaboration it was meant to remove.
   `Analysis/PowLimit`'s step `refine (transport (fun w => Un_cv _ w) _
@@ -678,7 +667,18 @@ maintain status columns. Pitfalls met while proving are in
   input and output) cannot bring down. Tried at the step: the
   hypothesis itself, `integrable_lift` with and without
   `choice_relevel`, and the proof of `section_cv` inlined (its
-  `translate_mod_cv` call fails the same way). Next to try: state the
-  local lemmas with explicit universe binders so that minimization
-  leaves those positions free, or compare with the statements' levels
-  under the axioms. `Fourier/` rests on it.
+  `translate_mod_cv` call fails the same way). With `ce` proved first in
+  `plane_iterated_cv`, `section_cv` takes the theorem's own
+  `IsIntegrable0`, but then `mm`'s `integrable_plane_diff` (with or
+  without `choice_relevel`, whose statement fixes `Tr@{R_cut_structure.u774}`)
+  wants that hypothesis at a higher level: each local lemma's statement
+  fixes its own levels. `choice_relevel` cannot help: it changes only
+  the first level of `HasOChoice`, and the one that must rise is
+  `Tr`'s, which the theorem's own `HasTrChoice` binder has at
+  `R_cut_structure.u774` (its statement minimized), and choice does not
+  pass to a higher level. Next to try: give `plane_iterated_cv`'s
+  choice binder and `IsIntegrable` binders explicit universes
+  (`@{... | +}`, which minimization leaves free), and see what its
+  callers in `Fourier/` then need; under the axioms
+  `IsIntegrable` had about 100 universe parameters, on the cuts 27, so
+  the levels the file was tuned to are gone. `Fourier/` rests on it.

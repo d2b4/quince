@@ -191,9 +191,12 @@ an opaque pair with its path to the cuts' operations (`path_R0` ...
 unchanged, since it takes excluded middle. The trial over every ready
 file (3,230) compiles on the cuts, `Statistics/MLENormal` with an
 instance given by hand. Opacity did not remove the out-of-memory
-elaboration of `Analysis/PowLimit` (backlog). Not yet: whether the
-`Section Classical` of steps (1)-(10) meets the decision's rule on
-sections, a question for the owner (backlog); `Fourier/` waits for it.
+elaboration of `Analysis/PowLimit` (backlog). The owner's answer on
+sections, 2026-11-18 (docs/process/decisions.md): "Per theorem,
+strictly". The `Section Classical` of steps (1)-(10) is replaced by a
+binding on each theorem that needs excluded middle, directory by
+directory, as further steps; a theorem that needs only `Univalence`
+takes only that, and `Fourier/` is made ready the same way.
 Step (12), 2026-11-18: `bound` and `completeness` of `Reals/Dedekind`
 are universe polymorphic, as the axioms were (`completeness` opaque, so
 its proof's universes stay private); monomorphic, they had fixed every
@@ -206,12 +209,12 @@ search for it running out of memory). Not yet:
 `lebesgue` that `ShearedPlane`'s relevel lemmas do not reach (backlog).
 Left: two
 `R`s cannot meet in one file, so the switch moves every file on
-`Reals/Axioms` (about 1,430) at once. Before it, the 40 files of
-`Fourier/` are made
-ready, as the owner's answer on sections allows, and checked by the same trial: `#[export] Hint`,
-`Ltac` and `Module` stay outside the section, and a `Hint Resolve` of a
-lemma that takes the hypotheses becomes `Hint Extern ... simple apply`
-(`auto` drops it otherwise). Done when the audit lists no axiom
+`Reals/Axioms` (about 1,430) at once. Before it, the `Section
+Classical` of every directory is replaced by per-theorem bindings, the
+40 files of `Fourier/` are made ready with such bindings, and
+`Measure/ShearedPlaneLimit` compiles (backlog), each checked by the same
+trial; a `Hint Resolve` of a lemma that takes the hypotheses becomes
+`Hint Extern ... simple apply` (`auto` drops it otherwise). Done when the audit lists no axiom
 of the reals and the Axioms paragraph of `docs/standards/proofs.md`
 says so.
 

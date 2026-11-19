@@ -154,6 +154,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Analysis/ImproperAbsolute.v` | original over `Analysis/ImproperComparison`, `ImproperLeft` and `ImproperShift`, under `ExcludedMiddle` [120] |
 | `theories/Analysis/GammaComplex.v` | original over `Analysis/GammaReal`, `ImproperAbsolute`, `TrigBounds` and `Complex`, under `ExcludedMiddle` [121] |
 | `theories/Analysis/GammaComplexRecurrence.v` | original over `Analysis/GammaComplex`, `ImproperPower`, `ImproperPiecewise` and `ExpPolyDecay`, under `ExcludedMiddle` [122] |
+| `theories/Analysis/ImproperComplex.v` | original over `Analysis/ImproperAbsolute`, `ImproperLeft` and `ComplexModulus`; improper integrals of maps `R → C` by parts, lemmas 9 and 10 of docs/hints/05-analysis.md (route A of "The Gamma function (b4b)"); no source, under `ExcludedMiddle` |
 | `theories/Analysis/GammaHalf.v` | original over `Analysis/GammaReal`, `Gaussian` and `IntegrationRules`, under `ExcludedMiddle` [56] |
 | `theories/Analysis/GammaConvex.v` | original over `Analysis/GammaReal`, `Young` and `ImproperLeft`, under `ExcludedMiddle` [57]; `exp_affine_convex`, the pointwise bound for any exponent affine in `x`, added 2026-10-23 |
 | `theories/Analysis/LogConvexUnique.v` | original over `Analysis/Ln` [58] |
@@ -531,6 +532,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Complex/Kneser.v` | original over `Complex/KneserMain`, `CPolySum`, `CRoot`; Geuvers, Wiedijk and Zwanenburg (preprint) Lemma 4, with their `q` |
 | `theories/Complex/KneserSeq.v` | original over `Algebra/PolyTranslate`, `Complex/CLimit`, `KneserTop`; Geuvers, Wiedijk and Zwanenburg (preprint) Lemma 5, the sequence of translates and the root at its limit |
 | `theories/Complex/KneserFta.v` | original over `Complex/KneserSeq`, `Kneser`, `CDerivativeRational`, `Analysis/ComplexSeries`; Geuvers, Wiedijk and Zwanenburg (preprint) Lemma 5 and Theorem 1, a comparison with a geometric series for the limit, the top nonzero coefficient divided out in place of their Lemma 6, reversal and induction on length |
+| `theories/Complex/CImproperDerivative.v` | original over `Analysis/ImproperComplex` and `Complex/CPowerDerivative`; differentiation under an improper integral in a complex parameter by a dominated second-order remainder, lemma 11 of docs/hints/05-analysis.md (route A of "The Gamma function (b4b)"); no source, under `ExcludedMiddle` |
 | `theories/Functional/Normed.v` | original over `Algebra/Module`, `Topology/CompleteMetric`; Axler (2020), 6.33 (p. 163), 6.36 (p. 164), 6.37 (p. 165), for the statements |
 | `theories/Functional/NormedInstances.v` | original over `Functional/Normed`, `Topology/InnerNorm`, `Hilbert`, `Analysis/ComplexCauchy` |
 | `theories/Functional/BoundedLinear.v` | original over `Functional/NormedInstances`, `Algebra/ModuleHom`, `Topology/MetricLimit`, `LinearFunctional`; Axler (2020), 6.42 (p. 167), 6.48 (p. 169), for the statements, over `R` and `C`; continuous ⇒ bounded under `IsAbsSurjective`, which they satisfy, and 6.43's boundedness, a finite unit-ball supremum, is `IsBoundedLinear` there (`bound_of_scaled`) |

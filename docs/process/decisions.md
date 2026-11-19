@@ -110,3 +110,15 @@ commit message says how each was met):
   use it, which the decision's wording forbids. The backlog has the
   question for the owner; until it is answered, `Fourier/` is not put in
   such a section.
+
+The answer to the second conflict, relayed by another session on
+2026-11-18 (the copy of 17:30 was lost when its session ended): the rule
+applies to the work already landed. The owner's words, asked again after
+steps (6) to (10): "Per theorem, strictly". The `Section Classical` of
+steps (1)–(10), which binds `ExcludedMiddle` and `Univalence`, is
+replaced by a binding on each theorem that needs excluded middle,
+directory by directory, as further steps of the foundation gap, ordered
+against the remaining steps as the session judges best. A theorem that
+needs only `Univalence` takes only that. New files bind per theorem from
+the start (first: `Analysis/ImproperComplex` and
+`Complex/CImproperDerivative`, 2026-11-18).

@@ -1572,7 +1572,8 @@ the repository.
 
 ## The Gamma function (b4a)
 
-Ready, in two sessions, (b4a1) and (b4a2). This row is the fact that
+Ready, in two sessions, (b4a1) and (b4a2); (b4a1a) landed on 2026-11-18,
+and (b4a1b) and (b4a2) remain (see "Split" below). This row is the fact that
 (b4b), (c2c) and the last three parts of (d3) wait on: `Γ` is holomorphic
 on `Re s > 0`, with `Γ' (s) = ∫₀^∞ tˢ⁻¹ ln t · e⁻ᵗ dt`. Flajolet and
 Sedgewick's appendix B.3 (p. 744) continues `Γ` from that half-plane and
@@ -2094,8 +2095,16 @@ exponential; complex improper integrals as one notion; `Γ` at complex
 are this row.
 
 - (b4a1): lemmas 1–11; statements F1's tools. No source: written here.
-  Lands `Analysis/ImproperComplex` (lemmas 9, 10), `Complex/CGammaPower`
-  (1–8), `Complex/CImproperDerivative` (11).
+  Split on 2026-11-18 into (b4a1a), lemmas 9–11, which landed as
+  `Analysis/ImproperComplex` (9, 10, with linearity) and
+  `Complex/CImproperDerivative` (11, through `CPowerDerivative`'s
+  `C_derivable_of_quadratic`, with the remainder's bound `2 |h|² L`), and
+  (b4a1b), lemmas 1–8, to land as `Complex/CGammaPower`. Lemma 5 needs a
+  bound valid for every `w`, not only near `0` (`C_ps_quadratic` gives
+  only a local one): the series route is `Cexp w − 1 − w` as the sum of
+  the terms from index 2, its parts bounded by the moduli
+  (`C_infinite_sum_Re`, `Rabs_Re_le`), and `|w|ᵏ⁺² / (k + 2)! ≤
+  |w|² |w|ᵏ / k!`; a constant `2` in the bound is harmless downstream.
 - (b4a2): lemmas 12–20; F1. FS (10), p. 744, for the integral.
   Lands `Complex/CGammaDerivative`.
 - (b4b1): lemmas 21–25; F2, F3. FS p. 744, S3, first half.
