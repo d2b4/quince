@@ -23,4 +23,12 @@ In this repository, repeatedly fill gaps in docs/concept-map.md until no gap can
 
 ## Current batch
 
-(none)
+Foundation gap "The Dedekind cuts as the reals", step (16) (item 3 of
+docs/process/selecting-sources.md, the owner's order: finish the
+switch). State: step (15) landed; `Fourier/GaussL2` fails on the cuts
+at `pairing_cv` (an `IsLp` at pinned levels), holding back it and the
+four `Plancherel` files. Files: theories/Fourier/GaussL2.v,
+Plancherel.v, PlancherelDamped.v, PlancherelL2.v, PlancherelLimit.v
+(and a lemma in theories/Measure/ if needed). Sources: none (original).
+Why: the switch needs every file on `Reals/Axioms` to compile on the
+cuts.
