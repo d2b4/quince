@@ -41,34 +41,6 @@ maintain status columns. Pitfalls met while proving are in
   of `Reals/` left (`Rsqr_pos`, `Rle_0_sqr`, `Rmult_sqr_nonneg`,
   `Rle_of_lt_plus`, `Rle_of_le_plus`) stay classical: the route is
   paused (owner, 2026-11-19).
-- 2026-11-19: the `PropExt` trial (owner, 2026-11-19, item 3), for the
-  owner: landed in part, the rest not mechanical. Landed:
-  `Hierarchy/PropExt` (the class, at the propositions of `Set`, with
-  its instance from `Univalence`), and the cuts of `Numbers/` on
-  `PropExt` and `Funext` (`path_cut`; `ishset_cut` now by
-  `ishset_hrel_subpaths`, since the predicates' type is a set only under
-  univalence); `Reals/Dedekind` keeps `Univalence` and reaches them by
-  the instance. Counts (`make verify`): univalence 2,821 → 2,801 (the
-  20 audited theorems of the cuts), funext 3,898 unchanged; the audit
-  does not list `PropExt`, a class rather than an axiom. Not landed,
-  tried in a scratch build: `Reals/Dedekind` on `PropExt` and `Funext`.
-  (1) The structure and `Rinv` then take `Funext`, so in a file that
-  binds a `Funext` of its own beside `Univalence`, `x / 2` in a goal and
-  in a lemma carry two `Funext` instances that are not convertible: 22
-  files failed (rewrites, `linarith`), with no section `Context`
-  changed; 577 files bind `Funext` beside the reals' hypotheses, and the
-  owner's design would put a second one in each. (2) The strict order
-  of `R` lies one universe above `Set`, so `path_Rlt` needs
-  propositional extensionality there too; a second field at a
-  monomorphic universe worked (`ap trunctype_type` of it, with
-  `IsHProp (Rlt x y)` from `equiv_Rlt`). Choices: (a) one class giving
-  propositional extensionality at both universes and function
-  extensionality, so the reals' statements name one hypothesis and a
-  file's own `Funext` meets no other; (b) `PropExt` and `Funext` as
-  decided, each file's own `Funext` dropped where the reals' is in
-  scope (statements change in up to 577 files); (c) the reals keep
-  `Univalence`. Sections dissolved meanwhile bind `Univalence` by name,
-  so (a) or (b) would edit them theorem by theorem, found by the build.
 - 2026-10-22: the rocq MCP server's `rocq_start` by theorem fails for a
   theorem inside a `Section` whose `Context` it uses ("The reference X
   was not found"), and by position returned no goals in

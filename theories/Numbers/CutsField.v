@@ -1,5 +1,5 @@
 (** Dedekind cuts are an Archimedean ordered field, under the section
-    hypotheses [ExcludedMiddle], [PropExt] and [Funext]. Hierarchy/OrderedRing's
+    hypotheses [ExcludedMiddle] and [Univalence]. Hierarchy/OrderedRing's
     ordered fields carry decidable trichotomy, which is classical for
     cuts. The cuts are a constructive ordered field
     (CutsConstructiveField), and under excluded middle a constructive
@@ -13,7 +13,7 @@
     Original. The HoTT Book, first edition, Theorem 11.2.8, p. 381, says
     that the Dedekind reals form an ordered archimedean field in the
     sense of Definition 11.2.7, with the proof omitted. This file proves
-    instead, under [ExcludedMiddle], [PropExt] and [Funext], a decidable field and
+    instead, under [ExcludedMiddle] and Univalence, a decidable field and
     an Archimedean strictly ordered ring; the constructive form, with
     apartness, is CutsConstructiveField's. The proofs are written fresh.
 
@@ -28,7 +28,6 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import PropExt.
 From Quince.Hierarchy Require Import Operations Notations Field OrderedRing ClassicalOrderedField.
 From Quince.Numbers Require Import Cuts CutsMult CutsOrder CutsOrderAlg CutsInv CutsRing CutsApart
   CutsMinMax CutsConstructiveField.
@@ -36,7 +35,7 @@ Local Open Scope hierarchy_scope.
 
 Section Field.
 
-  Context `{ExcludedMiddle} `{PropExt} `{Funext}.
+  Context `{ExcludedMiddle} `{Univalence}.
 
   (** * 1. Trichotomy and the inverse *)
 

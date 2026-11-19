@@ -339,7 +339,7 @@ elsewhere), and the rest have inner sections whose `Context` needs the
 hypotheses.
 Step (26), 2026-11-19: the `PropExt` trial, landed for the cuts of
 `Numbers/` only (`Hierarchy/PropExt`); `Reals/Dedekind` keeps
-`Univalence`, and what broke there is in the backlog for the owner.
+`Univalence`, and what broke there went to the owner (answered: step (28)).
 Step (27), 2026-11-19: the simple sections outside `Analysis/`,
 `Reals/` and `Measure/` dissolved as in step (25): 62 files (`Complex/`,
 `DeepLearning/`, `Complexity/`, `Probability/`, `MDP/`, `Differential/`,
@@ -351,6 +351,11 @@ and after agrees on every one but `Tensor/VectorBackprop`'s eliminator
 eliminator does; `Build_Density` and `VectorBackprop`'s constructors
 keep them implicit by an `Arguments` line. Left as simple: `Analysis/`
 99, `Reals/` 12, `Measure/` 12.
+Step (28), 2026-11-19, by the owner's decision of that day
+(docs/process/decisions.md, "unwind the `PropExt` trial"): step (26)
+undone, the cuts of `Numbers/` on `Univalence` again and
+`Hierarchy/PropExt` removed; the finding is in
+`docs/plans/reals-constructive-route.md`.
 Owner request, 2026-11-18 (docs/process/decisions.md, "split the
 reals' structure"): finish the switch first, then split `Reals/Dedekind`
 into a constructive layer (ring, strict order, apartness, Archimedean
@@ -373,8 +378,8 @@ route planned in `docs/plans/`, assessing stable goals first; every
 file as the route reaches it; the stale "no `ExcludedMiddle`" rows and
 `README.md` lines 36–39 reworded within the gap's batches (the
 README's, in step (17)). Left, by the owner's decisions of 2026-11-19:
-the `Section Classical` blocks dissolved into per-theorem bindings, and
-the `PropExt` trial; the constructive route (step (20)) is paused after
+the `Section Classical` blocks dissolved into per-theorem bindings (the
+`PropExt` trial was undone in step (28)); the constructive route (step (20)) is paused after
 piece 1 (the check landed in step (19)); a `Hint Resolve` of a lemma that takes the
 hypotheses becomes `Hint Extern ... simple apply` (`auto` drops it
 otherwise). Since the switch, every map row's note "no `ExcludedMiddle`" (about fifty, in

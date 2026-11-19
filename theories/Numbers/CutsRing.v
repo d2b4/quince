@@ -1,7 +1,7 @@
 (** Dedekind cuts as a commutative ring on the hierarchy: the operation
     and order instances on [Cut], the additive group and multiplicative
     monoid from the laws of CutsAddLaws and CutsMultLaws, and the
-    commutative ring, all under [PropExt] and [Funext]. The rational cuts preserve
+    commutative ring, all under Univalence. The rational cuts preserve
     addition, so the image of a natural number is the cut of its image
     in the rationals.
 
@@ -17,7 +17,6 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Truncations.Core.
-From Quince.Hierarchy Require Import PropExt.
 From Quince.Hierarchy Require Import Operations Notations Monoid Ring OrderedRing.
 From Quince.Numbers Require Import Rationals
  RationalsOrderedField RationalsMinMax Linarith Cuts CutsAdd CutsAddLaws CutsMult CutsMultLaws
@@ -40,7 +39,7 @@ Example plus_cut_unfold (x y : Cut) : x + y = cut_plus x y := idpath.
 
 Section Ring.
 
-  Context `{PropExt} `{Funext}.
+  Context `{Univalence}.
 
   Global Instance isabgroup_plus_cut : IsAbGroup (A := Cut) plus zero neg.
   Proof.
@@ -78,7 +77,7 @@ End Ring.
 
 (** * 3. Rational cuts and the naturals *)
 
-Lemma Q_cut_plus `{PropExt} `{Funext} (a b : Q) : Q_cut (a + b) = cut_plus (Q_cut a) (Q_cut b).
+Lemma Q_cut_plus `{Univalence} (a b : Q) : Q_cut (a + b) = cut_plus (Q_cut a) (Q_cut b).
 Proof.
   apply cut_eq_sep.
   - intros q l u. refine (Trunc_rec _ u). intros [r [s [[ur us] e]]].
@@ -89,7 +88,7 @@ Proof.
     destruct e^. linarith.
 Qed.
 
-Lemma of_nat_cut `{PropExt} `{Funext} (n : nat) : of_nat (A := Cut) n = Q_cut (of_nat n).
+Lemma of_nat_cut `{Univalence} (n : nat) : of_nat (A := Cut) n = Q_cut (of_nat n).
 Proof.
   induction n as [| n IH]; [reflexivity |].
   change (cut_plus cut_one (of_nat n) = Q_cut (1 + of_nat n)).

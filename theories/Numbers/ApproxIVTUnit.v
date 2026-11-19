@@ -13,7 +13,7 @@
     Original. HoTT Book (first edition, current online build) Exercise
     11.13, page 424, statement only, there for [f : [0, 1] → ℝ]; here
     over any Archimedean constructive ordered field [F], and at the
-    Dedekind cuts under [PropExt] and [Funext] ([approx_ivt_unit_cut]), the
+    Dedekind cuts under [Univalence] ([approx_ivt_unit_cut]), the
     Book's [ℝ_d]. The Book's hint (a piecewise linear approximation of
     [f]) is not followed; ApproxIVT.v walks a finite partition.
 
@@ -27,7 +27,6 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core.
-From Quince.Hierarchy Require Import PropExt.
 From Quince.Hierarchy Require Import Operations Notations Orders Monoid Ring ApartRing
  PseudoOrder PseudoOrderedRing LatticeOfOrder ConstructiveOrderedField.
 From Quince.Numbers Require Import Rationals RationalsConstructive
@@ -132,7 +131,7 @@ Section ApproxIVTUnit.
 End ApproxIVTUnit.
 
 (** The Book's statement, at the Dedekind reals. *)
-Theorem approx_ivt_unit_cut `{PropExt} `{Funext} (f : UnitInterval (F := Cut) -> Cut)
+Theorem approx_ivt_unit_cut `{Univalence} (f : UnitInterval (F := Cut) -> Cut)
   (hf : IsUniformlyContinuousUnit f) (h0 : f unit_interval_zero < 0)
   (h1 : 0 < f unit_interval_one) (e : Qpos)
   : merely { x : UnitInterval (F := Cut) & close e.1 (f x) 0 }.

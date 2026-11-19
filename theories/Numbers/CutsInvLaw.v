@@ -19,7 +19,6 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Truncations.Core.
-From Quince.Hierarchy Require Import PropExt.
 From Quince.Hierarchy Require Import Operations Notations.
 From Quince.Numbers Require Import Rationals RationalsRing RationalsOrder
  RationalsOrderedField RationalsTactic RationalsMinMax Linarith Cuts CutsAdd CutsBox CutsMult
@@ -28,7 +27,7 @@ Local Open Scope hierarchy_scope.
 
 (** * 1. The product with the reciprocal *)
 
-Theorem cut_mult_inv_pos `{PropExt} `{Funext} (x : Cut) (px : cut_lt cut_zero x)
+Theorem cut_mult_inv_pos `{Univalence} (x : Cut) (px : cut_lt cut_zero x)
   : cut_mult x (cut_inv_pos x px) = cut_one.
 Proof.
   set (y := cut_inv_pos x px).

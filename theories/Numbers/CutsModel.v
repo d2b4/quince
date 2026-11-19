@@ -1,5 +1,5 @@
 (** The Dedekind cuts as a [RealsModel] of Hierarchy/CompleteField.v,
-    under [ExcludedMiddle], [PropExt] and [Funext]. The cuts are an Archimedean
+    under [ExcludedMiddle] and [Univalence]. The cuts are an Archimedean
     field over their own order [cut_le] (CutsField) with least upper
     bounds (CutsComplete), so a complete field; [iscompletefield_lt_or_eq]
     moves the structure to "[<] or [=]", the order the record asks for,
@@ -26,7 +26,6 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import PropExt.
 From Quince.Hierarchy Require Import Operations Notations OrderedRing CompleteField.
 From Quince.Numbers Require Import Cuts CutsRing CutsField CutsComplete.
 Local Open Scope hierarchy_scope.
@@ -35,7 +34,7 @@ Local Open Scope hierarchy_scope.
 
 Section Model.
 
-  Context `{ExcludedMiddle} `{PropExt} `{Funext}.
+  Context `{ExcludedMiddle} `{Univalence}.
 
   #[local] Existing Instance inv_cut.
 

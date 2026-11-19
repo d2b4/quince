@@ -1,5 +1,5 @@
-(** Dedekind cuts are a constructive ordered field, under [PropExt]
-    and [Funext] alone: a cut apart from zero has a reciprocal, and with the apartness
+(** Dedekind cuts are a constructive ordered field, under [Univalence]
+    alone: a cut apart from zero has a reciprocal, and with the apartness
     ring of CutsApartRing and the lattice of CutsMinMax the cuts are an
     instance of Hierarchy/ConstructiveOrderedField. No excluded middle
     is used; the classical field of CutsField decides trichotomy
@@ -25,7 +25,6 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Truncations.Core.
-From Quince.Hierarchy Require Import PropExt.
 From Quince.Hierarchy Require Import Operations Notations Orders Apartness Monoid Ring Field
   ApartRing PseudoOrder PseudoOrderedRing LatticeOfOrder ConstructiveOrderedField.
 From Quince.Numbers Require Import Rationals RationalsOrderedField Linarith Cuts CutsAdd CutsMult
@@ -44,7 +43,7 @@ Definition cut_recip (x : Cut) (a : x ≶ 0) : Cut
 #[export] Instance recip_cut : Recip Cut := cut_recip.
 
 Section Univalent.
-  Context `{PropExt} `{Funext}.
+  Context `{Univalence}.
 
   Theorem cut_mult_recip (x : Cut) (a : x ≶ 0) : x * cut_recip x a = 1.
   Proof.

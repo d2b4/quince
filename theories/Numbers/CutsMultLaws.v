@@ -18,7 +18,6 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Truncations.Core.
-From Quince.Hierarchy Require Import PropExt.
 From Quince.Hierarchy Require Import Operations Notations.
 From Quince.Numbers Require Import Rationals RationalsRing RationalsOrder
  RationalsOrderedField RationalsTactic RationalsMinMax Linarith Cuts CutsAdd CutsAddLaws
@@ -58,7 +57,7 @@ Qed.
 
 Section Laws.
 
-  Context `{PropExt} `{Funext}.
+  Context `{Univalence}.
 
   (** * 1. One *)
 

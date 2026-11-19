@@ -19,7 +19,6 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Truncations.Core.
-From Quince.Hierarchy Require Import PropExt.
 From Quince.Hierarchy Require Import Operations Notations.
 From Quince.Numbers Require Import Rationals RationalsRing
  RationalsOrderedField RationalsTactic RationalsMinMax Cuts CutsBox CutsBoxDecide.
@@ -103,7 +102,7 @@ Proof.
          (Q_lt_rewrite_l (Q_mult_comm _ _) g2, Q_lt_rewrite_l (Q_mult_comm _ _) g4)).
 Qed.
 
-Theorem cut_mult_comm `{PropExt} `{Funext} (x y : Cut) : cut_mult x y = cut_mult y x.
+Theorem cut_mult_comm `{Univalence} (x y : Cut) : cut_mult x y = cut_mult y x.
 Proof.
   apply path_cut; intro q; split; first [apply mult_lower_swap | apply mult_upper_swap].
 Qed.

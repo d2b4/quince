@@ -1,4 +1,4 @@
-(** Dedekind cuts are the constructive reals, under [PropExt] and [Funext].
+(** Dedekind cuts are the constructive reals, under [Univalence] alone.
     Over the constructive ordered field of CutsConstructiveField, the
     rationals of the field are the rational cuts, closeness reads off
     rational points, the field is Archimedean in the rationals' form
@@ -29,7 +29,6 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Truncations.Core Colimits.Quotient Spaces.Int.
-From Quince.Hierarchy Require Import PropExt.
 From Quince.Hierarchy Require Import Operations Notations Monoid Ring ConstructiveField
   ConstructiveOrderedField CRingTactic.
 From Quince.Numbers Require Import Int Rationals RationalsOrderedField Linarith OfInt OfQ OfQConstructive QPos Premetric ConstructiveReals Cuts CutsAdd CutsMult CutsOrder CutsApprox CutsRing CutsApart CutsMinMax CutsApartRing CutsConstructiveField CutsRationals.
@@ -45,7 +44,7 @@ Qed.
 
 Section ConstructiveReals.
 
-  Context `{PropExt} `{Funext}.
+  Context `{Univalence}.
 
   (** The field's image of a rational is its rational cut. *)
   Lemma cof_of_Q_cut (q : Q) : cof_of_Q q = Q_cut q.
@@ -192,30 +191,30 @@ End ConstructiveReals.
 
 (** The constant approximation at a cut, its closeness that of the
     field. *)
-Local Definition const_cut `{PropExt} `{Funext} (a : Cut) : Approximation Cut
+Local Definition const_cut `{Univalence} `{Funext} (a : Cut) : Approximation Cut
   := @const_approximation Cut _ ispremetric_cr a.
 
 (** The limit of the constant approximation at the cut of zero has
     [- 3] in its lower cut and [3] in its upper cut. *)
-Example cut_lim_const_lower `{PropExt} `{Funext}
+Example cut_lim_const_lower `{Univalence} `{Funext}
   : lower (cut_lim (const_cut (Q_cut 0))) (- 3).
 Proof.
   apply tr. exists qpos_one, qpos_one. cbn. linarith.
 Qed.
 
-Example cut_lim_const_upper `{PropExt} `{Funext}
+Example cut_lim_const_upper `{Univalence} `{Funext}
   : upper (cut_lim (const_cut (Q_cut 0))) 3.
 Proof.
   apply tr. exists qpos_one, qpos_one. cbn. linarith.
 Qed.
 
 (** In the cuts the limit of a constant approximation is its value. *)
-Example cr_limit_const_cut `{PropExt} `{Funext}
+Example cr_limit_const_cut `{Univalence} `{Funext}
   : (cr_limit (const_cut (Q_cut 0))).1 = Q_cut 0
   := cr_limit_const (Q_cut 0).
 
 (** Closeness of rational cuts at [1]: [0] and [1/2]. *)
-Example close_cut_zero_half `{PropExt} `{Funext} : close 1 (Q_cut 0) (Q_cut (1 / 2)).
+Example close_cut_zero_half `{Univalence} : close 1 (Q_cut 0) (Q_cut (1 / 2)).
 Proof.
   apply (snd (close_cut _ _ _)). split; apply tr.
   - exists (1 / 4). split; cbn; linarith.

@@ -318,3 +318,18 @@ order are candidates for LPO or WLPO instead of excluded middle
 (addendum, item 4): `Rle_lt_dec` and trichotomy are LPO for the cuts,
 and what the extended reals' operations decide is to be read when
 piece 5 is planned. Noted for the owner; no work planned.
+
+## Univalence on the cuts: propositional and function extensionality (2026-11-19)
+
+The owner's trial of 2026-11-19 (step (26) of the gap, `bde7d5eb`),
+unwound by the owner's decision of the same day
+([decisions.md](../process/decisions.md), "unwind the `PropExt`
+trial"; step (28)). The finding: propositional and function
+extensionality suffice for the cuts, so `path_cut` and the cuts of
+`Numbers/` carry them cleanly (univalence 2,821 → 2,801 theorems,
+the 20 of the cuts). On the reals they do not: the structure and
+`Rinv` then take a `Funext` that clashes with a file's own (two
+instances, not convertible, in one goal), and the strict order of `R`,
+one universe above `Set`, needs propositional extensionality there too.
+The reals keep `Univalence`, and the cuts with them. Revisit only as
+part of a redesign of the reals, not as a retrofit.
