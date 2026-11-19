@@ -26,17 +26,13 @@ From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel MeasurableRe
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 
 (** * 1. Constants into any σ-algebra, and finite sums *)
 
 (** A constant map is measurable for any σ-algebra on its source. *)
-Lemma measurable_const_map {X Y : Type} `{IsSigmaAlgebra X}
+Lemma measurable_const_map `{lem : ExcludedMiddle} `{ua : Univalence}
+  {X Y : Type} `{IsSigmaAlgebra X}
   `{Measurable Y} (c : Y)
   : IsMeasurableMap (fun _ : X => c).
 Proof.
@@ -47,7 +43,8 @@ Qed.
 
 (** A finite sum of measurable real maps is measurable, by induction on
     the number of terms over one source. *)
-Lemma measurable_sum_fin_real {X : Type} `{IsSigmaAlgebra X}
+Lemma measurable_sum_fin_real `{lem : ExcludedMiddle} `{ua : Univalence}
+  {X : Type} `{IsSigmaAlgebra X}
   (n : nat) (h : Fin n -> X -> R) (mh : forall l, IsMeasurableMap (h l))
   : IsMeasurableMap (fun x => sum_fin n (fun l => h l x)).
 Proof.
@@ -64,9 +61,7 @@ Example sum_fin_real_zero {X : Type} (h : Fin 0 -> X -> R)
   : sum_fin 0 (fun l => h l x) = 0
   := idpath.
 
-Example measurable_sum_fin_const {X : Type}
+Example measurable_sum_fin_const `{lem : ExcludedMiddle} `{ua : Univalence} {X : Type}
   `{IsSigmaAlgebra X} (c : R)
   : IsMeasurableMap (fun x : X => sum_fin 2 (fun _ => c))
   := measurable_sum_fin_real 2 (fun _ _ => c) (fun _ => measurable_const_map c).
-
-End Classical.

@@ -21,11 +21,6 @@ From Quince.Hierarchy Require Import Operations Notations OrderedRing OrderedFie
 From Quince.Reals Require Import Axioms Derived Ring Order.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * Rewriting with the order *)
 
 Lemma Rlt_rewrite_l {x x' y : R} (p : x = x') : x < y -> x' < y.
@@ -46,10 +41,10 @@ Qed.
 
 (** * Addition *)
 
-Lemma Rplus_lt_compat_r (x y z : R) : x < y -> x + z < y + z.
+Lemma Rplus_lt_compat_r `{ua : Univalence} (x y z : R) : x < y -> x + z < y + z.
 Proof. exact (strict_ordered_ring_plus_lt_r x y z). Qed.
 
-Lemma Rplus_lt_reg_l (x y z : R) : x + y < x + z -> y < z.
+Lemma Rplus_lt_reg_l `{ua : Univalence} (x y z : R) : x + y < x + z -> y < z.
 Proof.
   intro H. pose proof (Rplus_lt_compat_l (- x) _ _ H) as H'.
   assert (p : - x + (x + y) = y) by cring_paths.
@@ -57,21 +52,21 @@ Proof.
   exact (Rlt_rewrite_l p (Rlt_rewrite_r q H')).
 Qed.
 
-Lemma Rlt_plus_pos (x d : R) : 0 < d -> x < x + d.
+Lemma Rlt_plus_pos `{ua : Univalence} (x d : R) : 0 < d -> x < x + d.
 Proof. exact (strict_ordered_ring_lt_plus_pos x d). Qed.
 
-Lemma Rplus_lt_0_compat (x y : R) : 0 < x -> 0 < y -> 0 < x + y.
+Lemma Rplus_lt_0_compat `{ua : Univalence} (x y : R) : 0 < x -> 0 < y -> 0 < x + y.
 Proof.
   intros Hx Hy. exact (Rlt_trans 0 x (x + y) Hx (Rlt_plus_pos x y Hy)).
 Qed.
 
-Lemma Rlt_minus_pos (x y : R) : x < y -> 0 < y - x.
+Lemma Rlt_minus_pos `{ua : Univalence} (x y : R) : x < y -> 0 < y - x.
 Proof. exact (sub_pos_of_lt x y). Qed.
 
-Lemma Ropp_lt_0 (x : R) : x < 0 -> 0 < - x.
+Lemma Ropp_lt_0 `{ua : Univalence} (x : R) : x < 0 -> 0 < - x.
 Proof. exact (neg_pos_of_neg x). Qed.
 
-Lemma Ropp_0_lt (x : R) : 0 < x -> - x < 0.
+Lemma Ropp_0_lt `{ua : Univalence} (x : R) : 0 < x -> - x < 0.
 Proof.
   intro H. pose proof (Rplus_lt_compat_l (- x) 0 x H) as H'.
   assert (p : - x + 0 = - x) by cring_paths.
@@ -81,12 +76,12 @@ Qed.
 
 (** * Multiplication *)
 
-Lemma Rmult_lt_0_compat (x y : R) : 0 < x -> 0 < y -> 0 < x * y.
+Lemma Rmult_lt_0_compat `{ua : Univalence} (x y : R) : 0 < x -> 0 < y -> 0 < x * y.
 Proof. exact (strict_ordered_ring_mult_pos x y). Qed.
 
 (** From the sign of a positive product (Reals/Dedekind's
     [Rmult_pos_apart]), not by trichotomy. *)
-Lemma Rmult_lt_reg_l (x y z : R) : 0 < x -> x * y < x * z -> y < z.
+Lemma Rmult_lt_reg_l `{ua : Univalence} (x y z : R) : 0 < x -> x * y < x * z -> y < z.
 Proof.
   intros Hx H.
   assert (p : x * z - x * y = (z - y) * x) by cring_paths.
@@ -99,24 +94,24 @@ Qed.
 
 (** By the inverse of a positive real (Reals/Dedekind's [Rpos_inverse]),
     not [Rinv], which takes excluded middle. *)
-Lemma Rmult_eq_reg_l (x y z : R) : 0 < x -> x * y = x * z -> y = z.
+Lemma Rmult_eq_reg_l `{ua : Univalence} (x y z : R) : 0 < x -> x * y = x * z -> y = z.
 Proof.
   intros Hx e. destruct (Rpos_inverse x Hx) as [w pw].
   refine ((Rmult_1_l y)^ @ ap (fun t => t * y) pw^ @ _ @ ap (mult w) e @ _
           @ ap (fun t => t * z) pw @ Rmult_1_l z); cring_paths.
 Qed.
 
-Lemma Rmult_le_compat_l (x y z : R) : 0 ≤ x -> y ≤ z -> x * y ≤ x * z.
+Lemma Rmult_le_compat_l `{ua : Univalence} (x y z : R) : 0 ≤ x -> y ≤ z -> x * y ≤ x * z.
 Proof. exact (mult_le_l x y z). Qed.
 
 (** From the constructive strictly ordered ring, not by trichotomy. *)
-Lemma Rlt_0_1 : 0 < (1 : R).
+Lemma Rlt_0_1 `{ua : Univalence} : 0 < (1 : R).
 Proof. exact strict_ordered_ring_zero_lt_one. Qed.
 
-Lemma Rlt_0_2 : 0 < (2 : R).
+Lemma Rlt_0_2 `{ua : Univalence} : 0 < (2 : R).
 Proof. exact (Rplus_lt_0_compat 1 1 Rlt_0_1 Rlt_0_1). Qed.
 
-Lemma Rsqr_pos (x : R) : x <> 0 -> 0 < x * x.
+Lemma Rsqr_pos `{lem : ExcludedMiddle} `{ua : Univalence} (x : R) : x <> 0 -> 0 < x * x.
 Proof.
   intro Hne.
   destruct (Rlt_trichotomy 0 x) as [[H | H] | H].
@@ -128,24 +123,24 @@ Proof.
     exact (Rlt_rewrite_r p H2).
 Qed.
 
-Lemma Rinv_pos (x : R) : 0 < x -> 0 < / x.
+Lemma Rinv_pos `{lem : ExcludedMiddle} `{ua : Univalence} (x : R) : 0 < x -> 0 < / x.
 Proof. exact (inv_pos x). Qed.
 
-Lemma Rdiv_pos (x y : R) : 0 < x -> 0 < y -> 0 < x / y.
+Lemma Rdiv_pos `{lem : ExcludedMiddle} `{ua : Univalence} (x y : R) : 0 < x -> 0 < y -> 0 < x / y.
 Proof.
   intros Hx Hy. exact (Rmult_lt_0_compat x (/ y) Hx (Rinv_pos y Hy)).
 Qed.
 
 (** * The naturals *)
 
-Lemma INR_nonneg (n : nat) : 0 ≤ INR n.
+Lemma INR_nonneg `{ua : Univalence} (n : nat) : 0 ≤ INR n.
 Proof. exact (transport (fun r => 0 ≤ r) (INR_of_nat n)^ (of_nat_nonneg n)). Qed.
 
-Lemma INR_S_pos (n : nat) : 0 < INR (S n).
+Lemma INR_S_pos `{ua : Univalence} (n : nat) : 0 < INR (S n).
 Proof. exact (transport (fun r => 0 < r) (INR_of_nat (S n))^ (of_nat_pos n)). Qed.
 
 (** A positive natural is a positive real. *)
-Lemma INR_pos (n : nat) : (0 < n)%nat -> 0 < INR n.
+Lemma INR_pos `{ua : Univalence} (n : nat) : (0 < n)%nat -> 0 < INR n.
 Proof.
   intro h. destruct n as [| n]; [elim (not_lt_zero_r _ h) | exact (INR_S_pos n)].
 Qed.
@@ -160,104 +155,104 @@ Proof. intro H. exact (transport (fun w => x ≤ w) p H). Qed.
 
 (** * Opposites *)
 
-Lemma Ropp_involutive (x : R) : - - x = x.
+Lemma Ropp_involutive `{ua : Univalence} (x : R) : - - x = x.
 Proof. cring_paths. Qed.
 
-Lemma Ropp_0 : - (0 : R) = 0.
+Lemma Ropp_0 `{ua : Univalence} : - (0 : R) = 0.
 Proof. cring_paths. Qed.
 
-Lemma Ropp_eq_0 (x : R) : - x = 0 -> x = 0.
+Lemma Ropp_eq_0 `{ua : Univalence} (x : R) : - x = 0 -> x = 0.
 Proof. intro e. exact ((Ropp_involutive x)^ @ ap Ropp e @ Ropp_0). Qed.
 
-Lemma Ropp_lt_contravar (x y : R) : x < y -> - y < - x.
+Lemma Ropp_lt_contravar `{ua : Univalence} (x y : R) : x < y -> - y < - x.
 Proof.
   intro H.
   refine (Rlt_rewrite_l _ (Rlt_rewrite_r _ (Rplus_lt_compat_l (- x - y) x y H))); cring_paths.
 Qed.
 
-Lemma Ropp_le_contravar (x y : R) : x ≤ y -> - y ≤ - x.
+Lemma Ropp_le_contravar `{ua : Univalence} (x y : R) : x ≤ y -> - y ≤ - x.
 Proof.
   intros [H | e].
   - left. exact (Ropp_lt_contravar x y H).
   - right. exact (ap Ropp e^).
 Qed.
 
-Lemma Ropp_le_0 (x : R) : 0 ≤ x -> - x ≤ 0.
+Lemma Ropp_le_0 `{ua : Univalence} (x : R) : 0 ≤ x -> - x ≤ 0.
 Proof. intro H. exact (Rle_rewrite_r Ropp_0 (Ropp_le_contravar 0 x H)). Qed.
 
-Lemma Ropp_0_le (x : R) : x ≤ 0 -> 0 ≤ - x.
+Lemma Ropp_0_le `{ua : Univalence} (x : R) : x ≤ 0 -> 0 ≤ - x.
 Proof. intro H. exact (Rle_rewrite_l Ropp_0 (Ropp_le_contravar x 0 H)). Qed.
 
-Lemma Rminus_le_self (a y : R) : 0 ≤ y -> a - y ≤ a.
+Lemma Rminus_le_self `{ua : Univalence} (a y : R) : 0 ≤ y -> a - y ≤ a.
 Proof. intro H. exact (Rle_rewrite_r (Rplus_0_r a) (Rplus_le_compat_l a (- y) 0 (Ropp_le_0 y H))). Qed.
 
-Lemma Rminus_lt_self (c d : R) : 0 < d -> c - d < c.
+Lemma Rminus_lt_self `{ua : Univalence} (c d : R) : 0 < d -> c - d < c.
 Proof. intro H. exact (Rlt_rewrite_r (Rplus_0_r c) (Rplus_lt_compat_l c (- d) 0 (Ropp_0_lt d H))). Qed.
 
 (** * Two-sided addition, right multiplication *)
 
-Lemma Rplus_le_compat (x y z w : R) (H1 : x ≤ y) (H2 : z ≤ w) : x + z ≤ y + w.
+Lemma Rplus_le_compat `{ua : Univalence} (x y z w : R) (H1 : x ≤ y) (H2 : z ≤ w) : x + z ≤ y + w.
 Proof. exact (ordered_ring_plus_le x y z w H1 H2). Qed.
 
-Lemma Rplus_lt_le_compat (x y z w : R) (H1 : x < y) (H2 : z ≤ w) : x + z < y + w.
+Lemma Rplus_lt_le_compat `{ua : Univalence} (x y z w : R) (H1 : x < y) (H2 : z ≤ w) : x + z < y + w.
 Proof. exact (Rlt_le_trans _ _ _ (Rplus_lt_compat_r x y z H1) (Rplus_le_compat_l y z w H2)). Qed.
 
-Lemma Rplus_le_lt_compat (x y z w : R) (H1 : x ≤ y) (H2 : z < w) : x + z < y + w.
+Lemma Rplus_le_lt_compat `{ua : Univalence} (x y z w : R) (H1 : x ≤ y) (H2 : z < w) : x + z < y + w.
 Proof. exact (Rle_lt_trans _ _ _ (Rplus_le_compat_r x y z H1) (Rplus_lt_compat_l y z w H2)). Qed.
 
-Lemma Rplus_lt_compat (x y z w : R) (H1 : x < y) (H2 : z < w) : x + z < y + w.
+Lemma Rplus_lt_compat `{ua : Univalence} (x y z w : R) (H1 : x < y) (H2 : z < w) : x + z < y + w.
 Proof. exact (Rlt_trans _ _ _ (Rplus_lt_compat_r x y z H1) (Rplus_lt_compat_l y z w H2)). Qed.
 
-Lemma Rmult_le_pos (x y : R) : 0 ≤ x -> 0 ≤ y -> 0 ≤ x * y.
+Lemma Rmult_le_pos `{ua : Univalence} (x y : R) : 0 ≤ x -> 0 ≤ y -> 0 ≤ x * y.
 Proof.
   intros Hx Hy. refine (Rle_rewrite_l _ (Rmult_le_compat_l x 0 y Hx Hy)). cring_paths.
 Qed.
 
-Lemma Rmult_le_compat_r (x y z : R) : 0 ≤ x -> y ≤ z -> y * x ≤ z * x.
+Lemma Rmult_le_compat_r `{ua : Univalence} (x y z : R) : 0 ≤ x -> y ≤ z -> y * x ≤ z * x.
 Proof. exact (mult_le_r x y z). Qed.
 
-Lemma Rmult_lt_compat_r (x y z : R) : 0 < x -> y < z -> y * x < z * x.
+Lemma Rmult_lt_compat_r `{ua : Univalence} (x y z : R) : 0 < x -> y < z -> y * x < z * x.
 Proof.
   intros Hx H.
   refine (Rlt_rewrite_l _ (Rlt_rewrite_r _ (Rmult_lt_compat_l x y z Hx H))); cring_paths.
 Qed.
 
-Lemma Rmult_le_reg_l (x y z : R) : 0 < x -> x * y ≤ x * z -> y ≤ z.
+Lemma Rmult_le_reg_l `{ua : Univalence} (x y z : R) : 0 < x -> x * y ≤ x * z -> y ≤ z.
 Proof.
   intros Hx [H | e].
   - exact (inl (Rmult_lt_reg_l x y z Hx H)).
   - exact (inr (Rmult_eq_reg_l x y z Hx e)).
 Qed.
 
-Lemma Rmult_le_reg_r (a b c : R) : 0 < c -> a * c ≤ b * c -> a ≤ b.
+Lemma Rmult_le_reg_r `{ua : Univalence} (a b c : R) : 0 < c -> a * c ≤ b * c -> a ≤ b.
 Proof.
   intros Hc H. refine (Rmult_le_reg_l c a b Hc _).
   exact (transport (fun t => t ≤ c * b) (Rmult_comm a c)
            (transport (fun t => a * c ≤ t) (Rmult_comm b c) H)).
 Qed.
 
-Lemma Rle_0_sqr (x : R) : 0 ≤ x * x.
+Lemma Rle_0_sqr `{lem : ExcludedMiddle} `{ua : Univalence} (x : R) : 0 ≤ x * x.
 Proof. exact (square_nonneg x). Qed.
 
 (** * Halves and bounds up to every [ε] *)
 
-Lemma Rhalf_lt_self (d : R) : 0 < d -> d / 2 < d.
+Lemma Rhalf_lt_self `{lem : ExcludedMiddle} `{ua : Univalence} (d : R) : 0 < d -> d / 2 < d.
 Proof.
   intro h. refine (Rlt_rewrite_r _ (Rlt_plus_pos (d / 2) _ (Rdiv_pos d 2 h Rlt_0_2))).
   refine (_ @ ap (mult d) (Rinv_l_left 2 (Rlt_neq 2 Rlt_0_2)) @ Rmult_1_r d). cring_paths.
 Qed.
 
-Lemma Rle_of_lt_plus (x y : R) : (forall eps, 0 < eps -> x < y + eps) -> x ≤ y.
+Lemma Rle_of_lt_plus `{lem : ExcludedMiddle} `{ua : Univalence}
+  (x y : R) : (forall eps, 0 < eps -> x < y + eps) -> x ≤ y.
 Proof.
   intro h. destruct (Rle_lt_dec x y) as [p | p]; [exact p |].
   refine (Empty_rec (Rlt_irrefl x (Rlt_rewrite_r _ (h _ (Rlt_minus_pos _ _ p))))). cring_paths.
 Qed.
 
-Lemma Rle_of_le_plus (x y : R) : (forall eps, 0 < eps -> x ≤ y + eps) -> x ≤ y.
+Lemma Rle_of_le_plus `{lem : ExcludedMiddle} `{ua : Univalence}
+  (x y : R) : (forall eps, 0 < eps -> x ≤ y + eps) -> x ≤ y.
 Proof.
   intro h. apply Rle_of_lt_plus. intros eps he.
   exact (Rle_lt_trans _ _ _ (h _ (Rdiv_pos eps 2 he Rlt_0_2))
            (Rplus_lt_compat_l y _ _ (Rhalf_lt_self eps he))).
 Qed.
-
-End Classical.

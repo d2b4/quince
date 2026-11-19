@@ -40,20 +40,17 @@ From Quince.Measure Require Import SigmaAlgebra MeasurableMap ExtendedReal Exten
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_ennreal.
 
 (** * 1. The determinant of an invertible matrix *)
 
-Lemma det_inverse_mult `{Funext} {n : nat} (A B : matrix (R := R) n n) (inv : matrix_inverse A B)
+Lemma det_inverse_mult `{ua : Univalence}
+  `{Funext} {n : nat} (A B : matrix (R := R) n n) (inv : matrix_inverse A B)
   : det A * det B = 1.
 Proof. rewrite <- det_mult, (fst inv). exact (det_identity n). Qed.
 
-Lemma abs_det_invertible_pos `{Funext} {n : nat} (A B : matrix (R := R) n n)
+Lemma abs_det_invertible_pos `{lem : ExcludedMiddle} `{ua : Univalence}
+  `{Funext} {n : nat} (A B : matrix (R := R) n n)
   (inv : matrix_inverse A B) : 0 < Rabs (det A).
 Proof.
   apply Rabs_pos_lt. intros q. pose proof (det_inverse_mult A B inv) as p. rewrite q in p.
@@ -62,7 +59,7 @@ Qed.
 
 (** * 2. The change of variables *)
 
-Theorem lintegral_linear `{HasTrChoice 0 nat} (n : nat)
+Theorem lintegral_linear `{lem : ExcludedMiddle} `{ua : Univalence} `{HasTrChoice 0 nat} (n : nat)
   (A B : matrix (R := R) n n) (inv : matrix_inverse A B)
   (f : (Fin n -> R) -> ennreal) (mf : IsMeasurableMap f)
   : lintegral (lebesgue_vec n) (fun x => f (matrix_apply A x))
@@ -85,7 +82,8 @@ Proof.
 Qed.
 
 (** [∫ f(B x) dx = |det A| ∫ f] for the inverse [B] of [A]. *)
-Corollary lintegral_linear_image `{HasTrChoice 0 nat} (n : nat)
+Corollary lintegral_linear_image `{lem : ExcludedMiddle} `{ua : Univalence}
+  `{HasTrChoice 0 nat} (n : nat)
   (A B : matrix (R := R) n n) (inv : matrix_inverse A B)
   (f : (Fin n -> R) -> ennreal) (mf : IsMeasurableMap f)
   : lintegral (lebesgue_vec n) (fun x => f (matrix_apply B x))
@@ -100,5 +98,3 @@ Proof.
   - rewrite p. cring_paths.
   - cfield_paths. intros q. rewrite q in hB. exact (Rlt_irrefl _ hB).
 Qed.
-
-End Classical.

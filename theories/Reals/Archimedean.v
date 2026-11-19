@@ -24,14 +24,9 @@ From Quince.Hierarchy Require Import Operations Notations OrderedRing
 From Quince.Reals Require Import Axioms Derived Order Inequalities Pow.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. [INR] is monotone, reflects order, and keeps products and powers *)
 
-Lemma INR_le (n m : nat) : (n <= m)%nat -> INR n ≤ INR m.
+Lemma INR_le `{ua : Univalence} (n m : nat) : (n <= m)%nat -> INR n ≤ INR m.
 Proof.
   intro p. induction p as [| m p IH].
   - exact (Rle_refl _).
@@ -40,7 +35,7 @@ Proof.
     cbn. cring_paths.
 Qed.
 
-Lemma INR_lt (n m : nat) : (n < m)%nat -> INR n < INR m.
+Lemma INR_lt `{ua : Univalence} (n m : nat) : (n < m)%nat -> INR n < INR m.
 Proof.
   intro p.
   refine (Rlt_le_trans _ (INR (S n)) _ _ (INR_le (S n) m p)).
@@ -48,31 +43,31 @@ Proof.
 Qed.
 
 (** Order in [nat] is reflected by [INR]. *)
-Lemma INR_le_inv (n m : nat) : INR n ≤ INR m -> (n <= m)%nat.
+Lemma INR_le_inv `{ua : Univalence} (n m : nat) : INR n ≤ INR m -> (n <= m)%nat.
 Proof.
   intro h. destruct (leq_dichotomy n m) as [l | l]; [exact l |].
   exact (Empty_rec (Rlt_irrefl _ (Rle_lt_trans _ _ _ h (INR_lt m n l)))).
 Qed.
 
-Lemma INR_lt_inv (n m : nat) (h : INR n < INR m) : (n < m)%nat.
+Lemma INR_lt_inv `{ua : Univalence} (n m : nat) (h : INR n < INR m) : (n < m)%nat.
 Proof.
   destruct (leq_dichotomy m n) as [l | l]; [destruct (Rlt_not_le _ _ h (INR_le _ _ l)) | exact l].
 Qed.
 
-Lemma INR_inj (n m : nat) (e : INR n = INR m) : n = m.
+Lemma INR_inj `{ua : Univalence} (n m : nat) (e : INR n = INR m) : n = m.
 Proof.
   exact (leq_antisym (INR_le_inv n m (transport (fun t => INR n ≤ t) e (Rle_refl _)))
            (INR_le_inv m n (transport (fun t => t ≤ INR n) e (Rle_refl _)))).
 Qed.
 
-Lemma INR_mul_nat (n m : nat) : INR (n * m) = INR n * INR m.
+Lemma INR_mul_nat `{ua : Univalence} (n m : nat) : INR (n * m) = INR n * INR m.
 Proof. rewrite !INR_of_nat. exact (of_nat_mul n m). Qed.
 
-Lemma INR_2 : INR 2 = 2.
+Lemma INR_2 `{ua : Univalence} : INR 2 = 2.
 Proof. cbn. cring_paths. Qed.
 
 (** [INR] turns powers in [nat] into powers in [R]. *)
-Lemma INR_nat_pow (b k : nat) : INR (nat_pow b k) = pow (INR b) k.
+Lemma INR_nat_pow `{ua : Univalence} (b k : nat) : INR (nat_pow b k) = pow (INR b) k.
 Proof.
   induction k as [| k IH].
   - cbn. cring_paths.
@@ -82,7 +77,7 @@ Qed.
 
 (** * 2. The inverse on positives *)
 
-Lemma Rinv_involutive_pos (x : R) : 0 < x -> / / x = x.
+Lemma Rinv_involutive_pos `{lem : ExcludedMiddle} `{ua : Univalence} (x : R) : 0 < x -> / / x = x.
 Proof.
   intro Hx.
   pose proof (Rinv_l x (Rlt_neq x Hx)) as H1.
@@ -92,7 +87,8 @@ Proof.
   rewrite H2. cring_paths.
 Qed.
 
-Lemma Rinv_lt_contravar (x y : R) : 0 < x -> x < y -> / y < / x.
+Lemma Rinv_lt_contravar `{lem : ExcludedMiddle} `{ua : Univalence}
+  (x y : R) : 0 < x -> x < y -> / y < / x.
 Proof.
   intros Hx Hxy.
   pose proof (Rlt_trans 0 x y Hx Hxy) as Hy.
@@ -100,7 +96,8 @@ Proof.
   refine (Rlt_rewrite_l _ (Rlt_rewrite_r _ Hxy)); cfield_lra.
 Qed.
 
-Lemma Rinv_le_contravar (x y : R) : 0 < x -> x ≤ y -> / y ≤ / x.
+Lemma Rinv_le_contravar `{lem : ExcludedMiddle} `{ua : Univalence}
+  (x y : R) : 0 < x -> x ≤ y -> / y ≤ / x.
 Proof.
   intros Hx [Hxy | e].
   - left. exact (Rinv_lt_contravar x y Hx Hxy).
@@ -110,7 +107,8 @@ Qed.
 (** * 3. Archimedean bounds *)
 
 (** Some [/ INR (S N)] lies below any positive [eps]. *)
-Lemma archimedes_inv (eps : R) : 0 < eps -> merely {N : nat & / INR (S N) < eps}.
+Lemma archimedes_inv `{lem : ExcludedMiddle} `{ua : Univalence}
+  (eps : R) : 0 < eps -> merely {N : nat & / INR (S N) < eps}.
 Proof.
   intro Heps.
   refine (Trunc_rec _ (archimedes (/ eps))). intros [N HN].
@@ -121,7 +119,7 @@ Proof.
 Qed.
 
 (** And so do all the later terms. *)
-Lemma Rinv_INR_lt (eps : R)
+Lemma Rinv_INR_lt `{lem : ExcludedMiddle} `{ua : Univalence} (eps : R)
   : 0 < eps -> merely {N : nat & forall n : nat, (N <= n)%nat -> / INR (S n) < eps}.
 Proof.
   intro Heps.
@@ -130,5 +128,3 @@ Proof.
   refine (Rle_lt_trans _ _ _ _ HN).
   exact (Rinv_le_contravar _ _ (INR_S_pos N) (INR_le (S N) (S n) (leq_succ Hn))).
 Qed.
-
-End Classical.

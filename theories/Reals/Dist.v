@@ -23,61 +23,63 @@ From Quince.Hierarchy Require Import Operations Notations CRingTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. [Rdist], a metric *)
 
-Definition Rdist (x y : R) : R := Rabs (x - y).
+Definition Rdist `{lem : ExcludedMiddle} `{ua : Univalence} (x y : R) : R := Rabs (x - y).
 
-Lemma Rdist_pos (x y : R) : 0 ≤ Rdist x y.
+Lemma Rdist_pos `{lem : ExcludedMiddle} `{ua : Univalence} (x y : R) : 0 ≤ Rdist x y.
 Proof. exact (Rabs_pos (x - y)). Qed.
 
-Lemma Rdist_sym (x y : R) : Rdist x y = Rdist y x.
+Lemma Rdist_sym `{lem : ExcludedMiddle} `{ua : Univalence} (x y : R) : Rdist x y = Rdist y x.
 Proof. exact (Rabs_minus_sym x y). Qed.
 
-Lemma Rdist_eq (x : R) : Rdist x x = 0.
+Lemma Rdist_eq `{lem : ExcludedMiddle} `{ua : Univalence} (x : R) : Rdist x x = 0.
 Proof. unfold Rdist. refine (ap Rabs _ @ Rabs_R0). cring_paths. Qed.
 
-Lemma Rdist_refl (x y : R) : Rdist x y = 0 <-> x = y.
+Lemma Rdist_refl `{lem : ExcludedMiddle} `{ua : Univalence} (x y : R) : Rdist x y = 0 <-> x = y.
 Proof.
   split.
   - intro e. refine (_ @ ap (fun w => w + y) (Rabs_eq_0 (x - y) e) @ _); cring_paths.
   - intro e. destruct e. exact (Rdist_eq x).
 Qed.
 
-Lemma Rdist_tri (x y z : R) : Rdist x y ≤ Rdist x z + Rdist z y.
+Lemma Rdist_tri `{lem : ExcludedMiddle} `{ua : Univalence}
+  (x y z : R) : Rdist x y ≤ Rdist x z + Rdist z y.
 Proof.
   unfold Rdist. refine (Rle_rewrite_l (ap Rabs _) (Rabs_triang (x - z) (z - y))). cring_paths.
 Qed.
 
-Lemma Rdist_plus (a b c d : R) : Rdist (a + c) (b + d) ≤ Rdist a b + Rdist c d.
+Lemma Rdist_plus `{lem : ExcludedMiddle} `{ua : Univalence}
+  (a b c d : R) : Rdist (a + c) (b + d) ≤ Rdist a b + Rdist c d.
 Proof.
   unfold Rdist. refine (Rle_rewrite_l (ap Rabs _) (Rabs_triang (a - b) (c - d))). cring_paths.
 Qed.
 
-Lemma Rdist_mult_l (a b c : R) : Rdist (a * b) (a * c) = Rabs a * Rdist b c.
+Lemma Rdist_mult_l `{lem : ExcludedMiddle} `{ua : Univalence}
+  (a b c : R) : Rdist (a * b) (a * c) = Rabs a * Rdist b c.
 Proof. unfold Rdist. refine (ap Rabs _ @ Rabs_mult a (b - c)). cring_paths. Qed.
 
-Lemma Rdist_opp (x y : R) : Rdist (- x) (- y) = Rdist x y.
+Lemma Rdist_opp `{lem : ExcludedMiddle} `{ua : Univalence}
+  (x y : R) : Rdist (- x) (- y) = Rdist x y.
 Proof. unfold Rdist. refine (ap Rabs _ @ Rabs_Ropp (x - y)). cring_paths. Qed.
 
-Lemma Rdist_0_r (x : R) : Rdist x 0 = Rabs x.
+Lemma Rdist_0_r `{lem : ExcludedMiddle} `{ua : Univalence} (x : R) : Rdist x 0 = Rabs x.
 Proof. unfold Rdist. apply ap. cring_paths. Qed.
 
-Lemma Rdist_shift (c h : R) : Rdist (c + h) c = Rdist h 0.
+Lemma Rdist_shift `{lem : ExcludedMiddle} `{ua : Univalence}
+  (c h : R) : Rdist (c + h) c = Rdist h 0.
 Proof. unfold Rdist. apply ap. cring_paths. Qed.
 
-Lemma Rdist_add_r (x a : R) : Rdist (x + a) x = Rabs a.
+Lemma Rdist_add_r `{lem : ExcludedMiddle} `{ua : Univalence} (x a : R) : Rdist (x + a) x = Rabs a.
 Proof. exact (Rdist_shift x a @ Rdist_0_r a). Qed.
 
-Lemma Rdist_plus_same (x y z : R) : Rdist (x + z) (y + z) = Rdist x y.
+Lemma Rdist_plus_same `{lem : ExcludedMiddle} `{ua : Univalence}
+  (x y z : R) : Rdist (x + z) (y + z) = Rdist x y.
 Proof. unfold Rdist. apply ap. cring_paths. Qed.
 
 (** Two steps each shorter than [e / 2] make one shorter than [e]. *)
-Lemma Rdist_halves (x y z e : R) : Rdist x y < e / 2 -> Rdist y z < e / 2 -> Rdist x z < e.
+Lemma Rdist_halves `{lem : ExcludedMiddle} `{ua : Univalence}
+  (x y z e : R) : Rdist x y < e / 2 -> Rdist y z < e / 2 -> Rdist x z < e.
 Proof.
   intros h1 h2. refine (Rle_lt_trans _ _ _ (Rdist_tri x z y) _).
   refine (Rlt_rewrite_r _ (Rplus_lt_compat _ _ _ _ h1 h2)).
@@ -86,21 +88,24 @@ Qed.
 
 (** * 2. Two-sided bounds and products *)
 
-Lemma Rdist_lt_bounds (x y e : R) : Rdist x y < e -> (y - e < x) * (x < y + e).
+Lemma Rdist_lt_bounds `{lem : ExcludedMiddle} `{ua : Univalence}
+  (x y e : R) : Rdist x y < e -> (y - e < x) * (x < y + e).
 Proof.
   intro H. destruct (Rabs_def2 (x - y) e H) as [H1 H2]. split.
   - refine (Rlt_rewrite_l _ (Rlt_rewrite_r _ (Rplus_lt_compat_r _ _ y H2))); cring_paths.
   - refine (Rlt_rewrite_l _ (Rlt_rewrite_r _ (Rplus_lt_compat_r _ _ y H1))); cring_paths.
 Qed.
 
-Lemma Rdist_lt_of_bounds (x y e : R) : y - e < x -> x < y + e -> Rdist x y < e.
+Lemma Rdist_lt_of_bounds `{lem : ExcludedMiddle} `{ua : Univalence}
+  (x y e : R) : y - e < x -> x < y + e -> Rdist x y < e.
 Proof.
   intros H1 H2. unfold Rdist. apply Rabs_def1.
   - refine (Rlt_rewrite_l _ (Rlt_rewrite_r _ (Rplus_lt_compat_r _ _ (- y) H2))); cring_paths.
   - refine (Rlt_rewrite_l _ (Rlt_rewrite_r _ (Rplus_lt_compat_r _ _ (- y) H1))); cring_paths.
 Qed.
 
-Lemma Rdist_le_of_bounds (x y e : R) : y - e ≤ x -> x ≤ y + e -> Rdist x y ≤ e.
+Lemma Rdist_le_of_bounds `{lem : ExcludedMiddle} `{ua : Univalence}
+  (x y e : R) : y - e ≤ x -> x ≤ y + e -> Rdist x y ≤ e.
 Proof.
   intros h1 h2. apply Rabs_le.
   - refine (Rle_rewrite_l (x := y - e - y) _ (Rplus_le_compat_r _ _ (- y) h1)). cring_paths.
@@ -108,7 +113,7 @@ Proof.
 Qed.
 
 (** The distance of two products, as the algebra of limits splits it. *)
-Lemma Rdist_mult_bound (a b c d : R)
+Lemma Rdist_mult_bound `{lem : ExcludedMiddle} `{ua : Univalence} (a b c d : R)
   : Rdist (a * b) (c * d) ≤ Rabs a * Rdist b d + Rabs d * Rdist a c.
 Proof.
   unfold Rdist.
@@ -120,7 +125,5 @@ Qed.
 
 (** * 3. Example *)
 
-Example Rdist_example : Rdist 1 0 = 1.
+Example Rdist_example `{lem : ExcludedMiddle} `{ua : Univalence} : Rdist 1 0 = 1.
 Proof. unfold Rdist. refine (ap Rabs _ @ Rabs_R1). cring_paths. Qed.
-
-End Classical.

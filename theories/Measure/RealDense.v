@@ -24,26 +24,24 @@ From Quince.Measure Require Import RealGrid.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Grid points *)
 
-Definition grid_point3 (k N n : nat) : R := (INR k - INR N) * / INR (S n).
+Definition grid_point3 `{lem : ExcludedMiddle} `{ua : Univalence}
+  (k N n : nat) : R := (INR k - INR N) * / INR (S n).
 
-Definition grid_point (i : nat) : R
+Definition grid_point `{lem : ExcludedMiddle} `{ua : Univalence} (i : nat) : R
   := let (k, j) := diag_pair i in let (N, n) := diag_pair j in grid_point3 k N n.
 
-Lemma grid_point_index (k N n : nat) : grid_point (grid_index k N n) = grid_point3 k N n.
+Lemma grid_point_index `{lem : ExcludedMiddle} `{ua : Univalence}
+  (k N n : nat) : grid_point (grid_index k N n) = grid_point3 k N n.
 Proof. unfold grid_point, grid_index. rewrite !diag_pair_surjective. reflexivity. Qed.
 
-Example grid_point_zero : grid_point 0 = grid_point3 0 0 0 := idpath.
+Example grid_point_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+  : grid_point 0 = grid_point3 0 0 0 := idpath.
 
 (** * 2. Density *)
 
-Theorem grid_point_between (y x : R) (p : y < x)
+Theorem grid_point_between `{lem : ExcludedMiddle} `{ua : Univalence} (y x : R) (p : y < x)
   : merely {i : nat & (y < grid_point i) * (grid_point i < x)}%type.
 Proof.
   assert (pe : 0 < x - y) by linarith.
@@ -67,11 +65,10 @@ Proof.
   refine (tr (grid_index (S k) N n; _)). rewrite eg. split; linarith.
 Qed.
 
-Corollary grid_point_above (x : R) : merely {i : nat & x < grid_point i}.
+Corollary grid_point_above `{lem : ExcludedMiddle} `{ua : Univalence}
+  (x : R) : merely {i : nat & x < grid_point i}.
 Proof.
   assert (p : x < x + 1) by linarith.
   pose proof (grid_point_between x (x + 1) p) as g. strip_truncations.
   exact (tr (g.1; fst g.2)).
 Qed.
-
-End Classical.

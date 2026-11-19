@@ -18,13 +18,9 @@ From Quince.Hierarchy Require Import Operations Notations.
 From Quince.Reals Require Import Axioms Derived.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** Paths in [R] are decidable, by trichotomy. *)
-Definition R_decidable_paths (x y : R) : Decidable (x = y).
+Definition R_decidable_paths `{lem : ExcludedMiddle} `{ua : Univalence}
+  (x y : R) : Decidable (x = y).
 Proof.
   destruct (Rlt_trichotomy x y) as [[l | e] | g].
   - right. intro e. exact (Rlt_irrefl x (transport (fun w => x < w) e^ l)).
@@ -32,16 +28,16 @@ Proof.
   - right. intro e. exact (Rlt_irrefl y (transport (fun w => y < w) e g)).
 Defined. (* data: its value is computed with *)
 
-Lemma Rmult_plus_distr_r : forall x y z : R, (x + y) * z = x * z + y * z.
+Lemma Rmult_plus_distr_r `{ua : Univalence} : forall x y z : R, (x + y) * z = x * z + y * z.
 Proof.
   intros. exact (Rmult_comm _ z @ Rmult_plus_distr_l z x y @
                  ap (fun w => w + _) (Rmult_comm z x) @
                  ap (fun w => _ + w) (Rmult_comm z y)).
 Qed.
 
-Lemma Rinv_l_left : forall x : R, x <> 0 -> (/ x) * x = 1.
+Lemma Rinv_l_left `{lem : ExcludedMiddle} `{ua : Univalence}
+  : forall x : R, x <> 0 -> (/ x) * x = 1.
 Proof. intros x H. exact (Rmult_comm (/ x) x @ Rinv_l x H). Qed.
 
-Example Rinv_l_left_one : (/ 1) * 1 = 1 := Rinv_l_left 1 R1_neq_R0.
-
-End Classical.
+Example Rinv_l_left_one `{lem : ExcludedMiddle} `{ua : Univalence}
+  : (/ 1) * 1 = 1 := Rinv_l_left 1 R1_neq_R0.

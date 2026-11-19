@@ -47,11 +47,6 @@ From Quince.Measure Require Import ExtendedArith SigmaAlgebra MeasurableMap Bore
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 #[local] Existing Instance measurable_ennreal.
@@ -60,7 +55,8 @@ Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Upper triangular matrices on [(y, t)] *)
 
-Lemma upper_apply_snoc `{Funext} (n : nat) (U : matrix (R := R) n.+1 n.+1)
+Lemma upper_apply_snoc `{lem : ExcludedMiddle} `{ua : Univalence}
+  `{Funext} (n : nat) (U : matrix (R := R) n.+1 n.+1)
   (u : is_upper_triangular U) (y : Fin n -> R) (t : R)
   : matrix_apply U (vec_snoc (y, t))
     = vec_snoc (fun i => matrix_apply (matrix_top U) y i + U (inl i) (inr tt) * t,
@@ -71,12 +67,14 @@ Proof.
   - exact (upper_triangular_last U u _).
 Qed.
 
-Example upper_apply_snoc_last `{Funext} (n : nat) (U : matrix (R := R) n.+1 n.+1)
+Example upper_apply_snoc_last `{lem : ExcludedMiddle} `{ua : Univalence}
+  `{Funext} (n : nat) (U : matrix (R := R) n.+1 n.+1)
   (u : is_upper_triangular U) (y : Fin n -> R) (t : R)
   : matrix_apply U (vec_snoc (y, t)) (inr tt) = U (inr tt) (inr tt) * t
   := ap10 (upper_apply_snoc n U u y t) (inr tt).
 
-Lemma det_upper_snoc `{Funext} (n : nat) (U : matrix (R := R) n.+1 n.+1) (u : is_upper_triangular U)
+Lemma det_upper_snoc `{ua : Univalence}
+  `{Funext} (n : nat) (U : matrix (R := R) n.+1 n.+1) (u : is_upper_triangular U)
   : det U = det (matrix_top U) * U (inr tt) (inr tt).
 Proof.
   rewrite (det_upper_triangular U u), (det_upper_triangular _ (is_upper_triangular_top U u)).
@@ -87,7 +85,7 @@ Qed.
 
 (** The scaled image of [λⁿ⁺¹] under [U] gives a box its volume, given
     the theorem for the top left block. *)
-Lemma upper_box `{HasTrChoice 0 nat} (n : nat)
+Lemma upper_box `{lem : ExcludedMiddle} `{ua : Univalence} `{HasTrChoice 0 nat} (n : nat)
   (U : matrix (R := R) n.+1 n.+1) (u : is_upper_triangular U) (d : diagonal_nonzero U)
   (IH : forall E, is_measurable E
         -> lebesgue_vec n (preimage (matrix_apply (matrix_top U)) E)
@@ -158,7 +156,7 @@ Qed.
 
 (** * 3. The theorem *)
 
-Theorem lebesgue_vec_upper `{HasTrChoice 0 nat} (n : nat)
+Theorem lebesgue_vec_upper `{lem : ExcludedMiddle} `{ua : Univalence} `{HasTrChoice 0 nat} (n : nat)
   (U : matrix (R := R) n n) (u : is_upper_triangular U) (d : diagonal_nonzero U)
   (E : (Fin n -> R) -> HProp) (mE : is_measurable E)
   : lebesgue_vec n (preimage (matrix_apply U) E) = of_real (/ Rabs (det U)) * lebesgue_vec n E.
@@ -189,5 +187,3 @@ Proof.
     refine ((of_real_inv_cancel _ hk' _)^ @ ap _ _).
     exact (IH (matrix_top U) (is_upper_triangular_top U u) (diagonal_nonzero_top U d) F mF hU' hk').
 Qed.
-
-End Classical.

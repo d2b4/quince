@@ -356,6 +356,13 @@ Step (28), 2026-11-19, by the owner's decision of that day
 undone, the cuts of `Numbers/` on `Univalence` again and
 `Hierarchy/PropExt` removed; the finding is in
 `docs/plans/reals-constructive-route.md`.
+Step (29), 2026-11-19: the simple sections of `Reals/` (12 files) and
+`Measure/` (12) dissolved as in step (27), in one batch so the library
+rebuilt once: of 365 declarations, 242 bind both hypotheses, 90 only
+`Univalence`, 1 only `ExcludedMiddle` (`Measure/Borel`'s `borel_closed`)
+and 32 neither; `About` before and after agrees on every one.
+`Reals/Sum` drops its `ExcludedMiddle` import. Left as simple:
+`Analysis/` 99.
 Owner request, 2026-11-18 (docs/process/decisions.md, "split the
 reals' structure"): finish the switch first, then split `Reals/Dedekind`
 into a constructive layer (ring, strict order, apartness, Archimedean

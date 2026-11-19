@@ -38,42 +38,40 @@ From Quince.Measure Require Import ExtendedReal ExtendedSeries ExtendedArith Ext
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Steps *)
 
 (** [level_step t a] is [1] when [t < a], else [0]. *)
-Definition level_step (t a : R) : R
+Definition level_step `{lem : ExcludedMiddle} `{ua : Univalence} (t a : R) : R
   := match Rle_lt_dec a t with inl _ => 0 | inr _ => 1 end.
 
-Lemma level_step_in (t a : R) (p : t < a) : level_step t a = 1.
+Lemma level_step_in `{lem : ExcludedMiddle} `{ua : Univalence}
+  (t a : R) (p : t < a) : level_step t a = 1.
 Proof.
   unfold level_step. destruct (Rle_lt_dec a t) as [l | l]; [| reflexivity].
   apply Empty_rec. linarith.
 Qed.
 
-Lemma level_step_out (t a : R) (p : a ≤ t) : level_step t a = 0.
+Lemma level_step_out `{lem : ExcludedMiddle} `{ua : Univalence}
+  (t a : R) (p : a ≤ t) : level_step t a = 0.
 Proof.
   unfold level_step. destruct (Rle_lt_dec a t) as [l | l]; [reflexivity |].
   apply Empty_rec. linarith.
 Qed.
 
-Lemma level_step_nonneg (t a : R) : 0 ≤ level_step t a.
+Lemma level_step_nonneg `{lem : ExcludedMiddle} `{ua : Univalence} (t a : R) : 0 ≤ level_step t a.
 Proof.
   unfold level_step.
   destruct (Rle_lt_dec a t); [exact (Rle_refl 0) | exact (Rlt_le_incl _ _ Rlt_0_1)].
 Qed.
 
-Lemma level_step_le_one (t a : R) : level_step t a ≤ 1.
+Lemma level_step_le_one `{lem : ExcludedMiddle} `{ua : Univalence} (t a : R) : level_step t a ≤ 1.
 Proof.
   unfold level_step.
   destruct (Rle_lt_dec a t); [exact (Rlt_le_incl _ _ Rlt_0_1) | exact (Rle_refl 1)].
 Qed.
 
-Lemma level_step_anti (t t' a : R) (p : t ≤ t') : level_step t' a ≤ level_step t a.
+Lemma level_step_anti `{lem : ExcludedMiddle} `{ua : Univalence}
+  (t t' a : R) (p : t ≤ t') : level_step t' a ≤ level_step t a.
 Proof.
   destruct (Rle_lt_dec a t) as [l | l].
   - rewrite (level_step_out t' a (Rle_trans _ _ _ l p)), (level_step_out t a l).
@@ -86,20 +84,23 @@ Fixpoint dyadic_count (m : nat) : nat
   := match m with 0%nat => 1%nat | S m => nat_double (nat_double (dyadic_count m)) end.
 
 (** The first [N] levels [(k + 1) 2⁻ᵐ], each of weight [2⁻ᵐ]. *)
-Definition step_sum (m : nat) (a : R) (N : nat) : R
+Definition step_sum `{lem : ExcludedMiddle} `{ua : Univalence} (m : nat) (a : R) (N : nat) : R
   := sum_range (fun k => half_pow m * level_step (dyadic (S k) m) a) N.
 
-Definition dyadic_step (m : nat) (a : R) : R := step_sum m a (dyadic_count m).
+Definition dyadic_step `{lem : ExcludedMiddle} `{ua : Univalence}
+  (m : nat) (a : R) : R := step_sum m a (dyadic_count m).
 
 (** * 2. Bounds *)
 
-Lemma step_sum_nonneg (m : nat) (a : R) (N : nat) : 0 ≤ step_sum m a N.
+Lemma step_sum_nonneg `{lem : ExcludedMiddle} `{ua : Univalence}
+  (m : nat) (a : R) (N : nat) : 0 ≤ step_sum m a N.
 Proof.
   apply sum_range_nonneg. intros k _.
   exact (Rmult_le_pos _ _ (Rlt_le_incl _ _ (half_pow_pos m)) (level_step_nonneg _ _)).
 Qed.
 
-Lemma step_sum_le_dyadic (m : nat) (a : R) (N : nat) : step_sum m a N ≤ dyadic N m.
+Lemma step_sum_le_dyadic `{lem : ExcludedMiddle} `{ua : Univalence}
+  (m : nat) (a : R) (N : nat) : step_sum m a N ≤ dyadic N m.
 Proof.
   induction N as [| N IH].
   - change (0 ≤ INR 0 * half_pow m). assert (e : INR 0 * half_pow m = 0) by (cbn; cring_paths).
@@ -110,7 +111,8 @@ Proof.
     assert (e : half_pow m * 1 = half_pow m) by cring_paths. rewrite e in l2. linarith.
 Qed.
 
-Lemma step_sum_le (m : nat) (a : R) (N : nat) (ha : 0 ≤ a) : step_sum m a N ≤ a.
+Lemma step_sum_le `{lem : ExcludedMiddle} `{ua : Univalence}
+  (m : nat) (a : R) (N : nat) (ha : 0 ≤ a) : step_sum m a N ≤ a.
 Proof.
   induction N as [| N IH]; [exact ha |].
   change (step_sum m a N + half_pow m * level_step (dyadic (S N) m) a ≤ a).
@@ -122,15 +124,17 @@ Proof.
     rewrite e. linarith.
 Qed.
 
-Corollary dyadic_step_nonneg (m : nat) (a : R) : 0 ≤ dyadic_step m a.
+Corollary dyadic_step_nonneg `{lem : ExcludedMiddle} `{ua : Univalence}
+  (m : nat) (a : R) : 0 ≤ dyadic_step m a.
 Proof. exact (step_sum_nonneg m a _). Qed.
 
-Corollary dyadic_step_le (m : nat) (a : R) (ha : 0 ≤ a) : dyadic_step m a ≤ a.
+Corollary dyadic_step_le `{lem : ExcludedMiddle} `{ua : Univalence}
+  (m : nat) (a : R) (ha : 0 ≤ a) : dyadic_step m a ≤ a.
 Proof. exact (step_sum_le m a _ ha). Qed.
 
 (** Either every level so far lies below [a], or the sum is within one
     step of [a]. *)
-Lemma step_sum_lower (m : nat) (a : R) (N : nat)
+Lemma step_sum_lower `{lem : ExcludedMiddle} `{ua : Univalence} (m : nat) (a : R) (N : nat)
   : (dyadic N m ≤ step_sum m a N) + (a - half_pow m ≤ step_sum m a N).
 Proof.
   induction N as [| N IH].
@@ -148,7 +152,7 @@ Qed.
 
 (** * 3. Increase with the level *)
 
-Lemma sum_range_double (f : nat -> R) (N : nat)
+Lemma sum_range_double `{ua : Univalence} (f : nat -> R) (N : nat)
   : sum_range f (nat_double N) = sum_range (fun k => f (nat_double k) + f (S (nat_double k))) N.
 Proof.
   induction N as [| N IH]; [reflexivity |].
@@ -160,7 +164,8 @@ Qed.
 
 (** Level [k] of stage [m] is level [2k + 1] of stage [m + 1], and level
     [2k] there lies below it. *)
-Theorem dyadic_step_mono (m : nat) (a : R) : dyadic_step m a ≤ dyadic_step (S m) a.
+Theorem dyadic_step_mono `{lem : ExcludedMiddle} `{ua : Univalence}
+  (m : nat) (a : R) : dyadic_step m a ≤ dyadic_step (S m) a.
 Proof.
   unfold dyadic_step, step_sum.
   refine (transitivity _ (sum_range_le_length _ _ _ _
@@ -189,7 +194,8 @@ Qed.
 (** * 4. Approximation and the supremum *)
 
 (** The top level [2ᵐ] of stage [m] is at least [m + 1]. *)
-Lemma dyadic_count_top (m : nat) : 1 + INR m ≤ dyadic (dyadic_count m) m.
+Lemma dyadic_count_top `{lem : ExcludedMiddle} `{ua : Univalence}
+  (m : nat) : 1 + INR m ≤ dyadic (dyadic_count m) m.
 Proof.
   induction m as [| m IH].
   - unfold dyadic. cbn. assert (e : (1 + 0) * 1 = 1 + (0 : R)) by cring_paths.
@@ -204,14 +210,16 @@ Proof.
     rewrite e. change (2 : R) with (1 + 1 : R). linarith.
 Qed.
 
-Lemma half_pow_add_le (n k : nat) : half_pow (n + k) ≤ half_pow k.
+Lemma half_pow_add_le `{lem : ExcludedMiddle} `{ua : Univalence}
+  (n k : nat) : half_pow (n + k) ≤ half_pow k.
 Proof.
   induction n as [| n IH]; [exact (Rle_refl _) |].
   pose proof (half_pow_halves (n + k)) as e. pose proof (half_pow_pos (S (n + k))).
   change (half_pow (S (n + k)) ≤ half_pow k). linarith.
 Qed.
 
-Theorem dyadic_step_approx (a : R) (ha : 0 ≤ a) (eps : R) (pe : 0 < eps)
+Theorem dyadic_step_approx `{lem : ExcludedMiddle} `{ua : Univalence}
+  (a : R) (ha : 0 ≤ a) (eps : R) (pe : 0 < eps)
   : merely {m : nat & a - eps ≤ dyadic_step m a}.
 Proof.
   pose proof (half_pow_small eps pe) as s. pose proof (archimedes a) as t.
@@ -224,7 +232,7 @@ Proof.
 Qed.
 
 (** [a] is the supremum of its dyadic steps, in [ennreal]. *)
-Theorem le_sup_dyadic_step `{Funext} (a : R) (ha : 0 ≤ a)
+Theorem le_sup_dyadic_step `{lem : ExcludedMiddle} `{ua : Univalence} `{Funext} (a : R) (ha : 0 ≤ a)
   : of_real a ≤ sup_seq (fun m => of_real (dyadic_step m a)).
 Proof.
   apply le_of_frac. intros k.
@@ -243,13 +251,13 @@ Qed.
 
 (** * 5. Examples *)
 
-Example level_step_below : level_step 0 1 = 1 := level_step_in 0 1 Rlt_0_1.
+Example level_step_below `{lem : ExcludedMiddle} `{ua : Univalence}
+  : level_step 0 1 = 1 := level_step_in 0 1 Rlt_0_1.
 
 Example dyadic_count_two : dyadic_count 2 = 16%nat := idpath.
 
-Example step_sum_one (m : nat) (a : R)
+Example step_sum_one `{lem : ExcludedMiddle} `{ua : Univalence} (m : nat) (a : R)
   : step_sum m a 1 = 0 + half_pow m * level_step (dyadic 1 m) a := idpath.
 
-Example dyadic_step_zero (a : R) : dyadic_step 0 a = step_sum 0 a 1 := idpath.
-
-End Classical.
+Example dyadic_step_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+  (a : R) : dyadic_step 0 a = step_sum 0 a 1 := idpath.

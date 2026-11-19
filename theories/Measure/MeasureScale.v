@@ -26,14 +26,10 @@ From Quince.Measure Require Import ExtendedArith SigmaAlgebra ExtendedReal Exten
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Scaled measures *)
 
-Lemma ismeasure_scale `{Funext} {X : Type} `{Measurable X}
+Lemma ismeasure_scale `{lem : ExcludedMiddle} `{ua : Univalence}
+  `{Funext} {X : Type} `{Measurable X}
   (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu} (c : ennreal) (hc : c <> infty)
   : IsMeasure (fun A => c * mu A).
 Proof.
@@ -49,11 +45,9 @@ Qed.
 
 (** * 2. Examples *)
 
-Example of_real_one_at : of_real 1 = 1 := of_real_one.
+Example of_real_one_at `{lem : ExcludedMiddle} `{ua : Univalence} : of_real 1 = 1 := of_real_one.
 
-Example scale_bot `{Funext} {X : Type} `{Measurable X}
+Example scale_bot `{lem : ExcludedMiddle} `{ua : Univalence} `{Funext} {X : Type} `{Measurable X}
   (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu} (c : ennreal) (hc : c <> infty)
   : (fun A => c * mu A) ⊥ = 0
   := emeasure_bot (IsMeasure := ismeasure_scale mu c hc).
-
-End Classical.

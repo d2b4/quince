@@ -19,16 +19,11 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Spaces.Nat.Core ExcludedMiddle.
+From HoTT Require Import Basics Types Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders Monoid Ring OrderedRing
   RangeSum.
 From Quince.Reals Require Import Axioms.
 Local Open Scope hierarchy_scope.
-
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. The sum and its recursion *)
 
@@ -39,7 +34,7 @@ Definition tech5 (f : nat -> R) (N : nat) : sum_f_R0 f (S N) = sum_f_R0 f N + f 
 
 Example sum_f_R0_zero (f : nat -> R) : sum_f_R0 f O = 0 + f O := idpath.
 
-Lemma decomp_sum (f : nat -> R) (N : nat) (h : (0 < N)%nat)
+Lemma decomp_sum `{ua : Univalence} (f : nat -> R) (N : nat) (h : (0 < N)%nat)
   : sum_f_R0 f N = f O + sum_f_R0 (fun i => f (S i)) (nat_pred N).
 Proof.
   destruct N as [| M].
@@ -53,44 +48,44 @@ Definition sum_eq (f g : nat -> R) (N : nat) (h : forall i, (i <= N)%nat -> f i 
   : sum_f_R0 f N = sum_f_R0 g N
   := fold_range_ext plus zero f g (S N) (fun i p => h i (leq_pred' p)).
 
-Definition plus_sum (f g : nat -> R) (N : nat)
+Definition plus_sum `{ua : Univalence} (f g : nat -> R) (N : nat)
   : sum_f_R0 (fun i => f i + g i) N = sum_f_R0 f N + sum_f_R0 g N
   := fold_range_op f g (S N).
 
-Definition minus_sum (f g : nat -> R) (N : nat)
+Definition minus_sum `{ua : Univalence} (f g : nat -> R) (N : nat)
   : sum_f_R0 (fun i => f i - g i) N = sum_f_R0 f N - sum_f_R0 g N
   := sum_range_minus f g (S N).
 
-Definition scal_sum (f : nat -> R) (N : nat) (x : R)
+Definition scal_sum `{ua : Univalence} (f : nat -> R) (N : nat) (x : R)
   : x * sum_f_R0 f N = sum_f_R0 (fun i => f i * x) N
   := Rmult_comm x _ @ sum_range_mult_r x f (S N).
 
-Definition sum_f_R0_scal (f : nat -> R) (N : nat) (c : R)
+Definition sum_f_R0_scal `{ua : Univalence} (f : nat -> R) (N : nat) (c : R)
   : sum_f_R0 (fun i => c * f i) N = c * sum_f_R0 f N
   := (sum_range_mult_l c f (S N))^.
 
-Definition sum_cte (x : R) (N : nat) : sum_f_R0 (fun _ => x) N = x * INR (S N)
+Definition sum_cte `{ua : Univalence} (x : R) (N : nat) : sum_f_R0 (fun _ => x) N = x * INR (S N)
   := sum_range_const x (S N) @ Rmult_comm _ x @ ap (mult x) (INR_of_nat (S N))^.
 
 (** * 3. Order *)
 
-Definition cond_pos_sum (f : nat -> R) (N : nat) (h : forall n, 0 ≤ f n) : 0 ≤ sum_f_R0 f N
+Definition cond_pos_sum `{ua : Univalence}
+  (f : nat -> R) (N : nat) (h : forall n, 0 ≤ f n) : 0 ≤ sum_f_R0 f N
   := sum_range_nonneg f (S N) (fun i _ => h i).
 
-Definition sum_f_R0_nonneg_bounded (f : nat -> R) (N : nat)
+Definition sum_f_R0_nonneg_bounded `{ua : Univalence} (f : nat -> R) (N : nat)
   (h : forall i, (i <= N)%nat -> 0 ≤ f i)
   : 0 ≤ sum_f_R0 f N
   := sum_range_nonneg f (S N) (fun i p => h i (leq_pred' p)).
 
 (** Non-negative terms summing to [0] all vanish. *)
-Definition sum_nonneg_zero_le (f : nat -> R) (n : nat)
+Definition sum_nonneg_zero_le `{ua : Univalence} (f : nat -> R) (n : nat)
   (h : forall i, (i <= n)%nat -> 0 ≤ f i) (z : sum_f_R0 f n = 0)
   (i : nat) (p : (i <= n)%nat)
   : f i = 0
   := sum_range_nonneg_zero f (S n) (fun j q => h j (leq_pred' q)) z i (leq_succ p).
 
-Definition sum_Rle (f g : nat -> R) (N : nat) (h : forall n, (n <= N)%nat -> f n ≤ g n)
+Definition sum_Rle `{ua : Univalence}
+  (f g : nat -> R) (N : nat) (h : forall n, (n <= N)%nat -> f n ≤ g n)
   : sum_f_R0 f N ≤ sum_f_R0 g N
   := sum_range_le f g (S N) (fun i p => h i (leq_pred' p)).
-
-End Classical.

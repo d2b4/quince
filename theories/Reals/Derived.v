@@ -21,20 +21,15 @@ From Quince.Hierarchy Require Import Operations Notations Orders OrderedRing Ord
 From Quince.Reals Require Import Axioms.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Derived ring properties *)
 
-Lemma Rplus_0_r : forall x : R, x + 0 = x.
+Lemma Rplus_0_r `{ua : Univalence} : forall x : R, x + 0 = x.
 Proof. intro x. exact (Rplus_comm x 0 @ Rplus_0_l x). Qed.
 
-Lemma Rplus_opp_r : forall x : R, x + - x = 0.
+Lemma Rplus_opp_r `{ua : Univalence} : forall x : R, x + - x = 0.
 Proof. intro x. exact (Rplus_comm x (-x) @ Rplus_opp_l x). Qed.
 
-Lemma Rmult_1_r : forall x : R, x * 1 = x.
+Lemma Rmult_1_r `{ua : Univalence} : forall x : R, x * 1 = x.
 Proof. intro x. exact (Rmult_comm x one @ Rmult_1_l x). Qed.
 
 (** * 2. The non-strict order is a proposition *)
@@ -56,7 +51,7 @@ Proof. intros x y H. left. exact H. Qed.
     proof, instance search fails in [Measure/AELimit] and
     [Probability/SmallNoise], [Hoeffding] and [Etemadi] (checked
     2026-10-20). *)
-Lemma Rle_lt_dec : forall x y : R, (x ≤ y) + (y < x).
+Lemma Rle_lt_dec `{lem : ExcludedMiddle} `{ua : Univalence} : forall x y : R, (x ≤ y) + (y < x).
 Proof.
   intros x y.
   destruct (Rlt_trichotomy x y) as [[Hlt | Heq] | Hgt].
@@ -83,30 +78,28 @@ Proof.
   - right. exact (Exy @ Eyz).
 Qed.
 
-Lemma Rle_lt_trans : forall x y z : R, x ≤ y -> y < z -> x < z.
+Lemma Rle_lt_trans `{ua : Univalence} : forall x y z : R, x ≤ y -> y < z -> x < z.
 Proof. exact le_lt_trans. Qed.
 
-Lemma Rlt_le_trans : forall x y z : R, x < y -> y ≤ z -> x < z.
+Lemma Rlt_le_trans `{ua : Univalence} : forall x y z : R, x < y -> y ≤ z -> x < z.
 Proof. exact lt_le_trans. Qed.
 
-Lemma Rplus_le_compat_l : forall x y z : R, y ≤ z -> x + y ≤ x + z.
+Lemma Rplus_le_compat_l `{ua : Univalence} : forall x y z : R, y ≤ z -> x + y ≤ x + z.
 Proof.
   intros x y z [Hlt | Heq].
   - left. exact (Rplus_lt_compat_l x y z Hlt).
   - right. exact (ap (fun w => x + w) Heq).
 Qed.
 
-Lemma Rplus_le_compat_r : forall x y z : R, x ≤ y -> x + z ≤ y + z.
+Lemma Rplus_le_compat_r `{ua : Univalence} : forall x y z : R, x ≤ y -> x + z ≤ y + z.
 Proof. exact ordered_ring_plus_le_r. Qed.
 
-Lemma Rle_plus_nonneg : forall x y : R, 0 ≤ y -> x ≤ x + y.
+Lemma Rle_plus_nonneg `{ua : Univalence} : forall x y : R, 0 ≤ y -> x ≤ x + y.
 Proof.
   intros x y Hy.
   pose proof (Rplus_le_compat_l x 0 y Hy) as H.
   refine (transport (fun w => w ≤ _) (Rplus_0_r x) H).
 Qed.
 
-Lemma Rplus_le_0_compat : forall x y : R, 0 ≤ x -> 0 ≤ y -> 0 ≤ x + y.
+Lemma Rplus_le_0_compat `{ua : Univalence} : forall x y : R, 0 ≤ x -> 0 ≤ y -> 0 ≤ x + y.
 Proof. exact ordered_ring_plus_nonneg. Qed.
-
-End Classical.

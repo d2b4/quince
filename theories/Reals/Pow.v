@@ -34,11 +34,6 @@ From Quince.Hierarchy Require Import Operations Notations Monoid Ring Field Orde
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The facade over [npow] *)
 
 Definition pow : R -> nat -> R := npow.
@@ -51,33 +46,34 @@ Proof. reflexivity. Qed.
 Lemma pow_S (x : R) (n : nat) : pow x (S n) = x * pow x n.
 Proof. reflexivity. Qed.
 
-Lemma pow_1 (x : R) : pow x 1 = x.
+Lemma pow_1 `{ua : Univalence} (x : R) : pow x 1 = x.
 Proof. exact (npow_one_r x). Qed.
 
-Lemma pow_1_l (n : nat) : pow 1 n = 1.
+Lemma pow_1_l `{ua : Univalence} (n : nat) : pow 1 n = 1.
 Proof. exact (npow_one_l n). Qed.
 
-Lemma pow_plus (x : R) (n m : nat) : pow x (n + m)%nat = pow x n * pow x m.
+Lemma pow_plus `{ua : Univalence} (x : R) (n m : nat) : pow x (n + m)%nat = pow x n * pow x m.
 Proof. exact (npow_add x n m). Qed.
 
-Lemma pow_mult (x : R) (n m : nat) : pow x (n * m)%nat = pow (pow x m) n.
+Lemma pow_mult `{ua : Univalence} (x : R) (n m : nat) : pow x (n * m)%nat = pow (pow x m) n.
 Proof. exact (npow_mul x n m). Qed.
 
-Lemma pow_lt (x : R) (n : nat) : 0 < x -> 0 < pow x n.
+Lemma pow_lt `{ua : Univalence} (x : R) (n : nat) : 0 < x -> 0 < pow x n.
 Proof. exact (npow_pos x n). Qed.
 
-Lemma pow_le (x : R) (n : nat) : 0 ≤ x -> 0 ≤ pow x n.
+Lemma pow_le `{ua : Univalence} (x : R) (n : nat) : 0 ≤ x -> 0 ≤ pow x n.
 Proof. exact (npow_nonneg x n). Qed.
 
 (** * 2. Products, absolute values, order *)
 
-Lemma pow_mult_distrib (x y : R) (n : nat) : pow (x * y) n = pow x n * pow y n.
+Lemma pow_mult_distrib `{ua : Univalence} (x y : R) (n : nat) : pow (x * y) n = pow x n * pow y n.
 Proof. exact (@npow_mult_distrib R _ _ iscommutativemonoid_mult_iscommutativering x y n). Qed.
 
-Lemma pow_abs (x : R) (n : nat) : Rabs (pow x n) = pow (Rabs x) n.
+Lemma pow_abs `{lem : ExcludedMiddle} `{ua : Univalence}
+  (x : R) (n : nat) : Rabs (pow x n) = pow (Rabs x) n.
 Proof. exact (npow_map Rabs Rabs_mult Rabs_R1 x n). Qed.
 
-Lemma pow_incr (x y : R) (n : nat) : 0 ≤ x -> x ≤ y -> pow x n ≤ pow y n.
+Lemma pow_incr `{ua : Univalence} (x y : R) (n : nat) : 0 ≤ x -> x ≤ y -> pow x n ≤ pow y n.
 Proof.
   intros Hx Hxy. induction n as [| n IH].
   - exact (Rle_refl _).
@@ -85,7 +81,7 @@ Proof.
              (Rmult_le_compat_r (pow y n) x y (pow_le y n (Rle_trans 0 x y Hx Hxy)) Hxy)).
 Qed.
 
-Lemma pow_R1_Rle (x : R) (n : nat) : 1 ≤ x -> 1 ≤ pow x n.
+Lemma pow_R1_Rle `{ua : Univalence} (x : R) (n : nat) : 1 ≤ x -> 1 ≤ pow x n.
 Proof.
   intro Hx. induction n as [| n IH].
   - exact (Rle_refl _).
@@ -94,7 +90,7 @@ Proof.
 Qed.
 
 (** Between [0] and [1], a power shrinks as the exponent grows. *)
-Lemma pow_le_pow_le_one (x : R) (i k : nat) (h0 : 0 ≤ x) (h1 : x ≤ 1)
+Lemma pow_le_pow_le_one `{ua : Univalence} (x : R) (i k : nat) (h0 : 0 ≤ x) (h1 : x ≤ 1)
   (hik : (i <= k)%nat)
   : pow x k ≤ pow x i.
 Proof.
@@ -105,14 +101,15 @@ Proof.
 Qed.
 
 (** Between [0] and [1], every power is at most [1]. *)
-Lemma pow_le_one (x : R) (n : nat) (h0 : 0 ≤ x) (h1 : x ≤ 1) : pow x n ≤ 1.
+Lemma pow_le_one `{ua : Univalence} (x : R) (n : nat) (h0 : 0 ≤ x) (h1 : x ≤ 1) : pow x n ≤ 1.
 Proof. exact (pow_le_pow_le_one x 0 n h0 h1 (leq_zero_l n)). Qed.
 
-Lemma pow_succ_le (x : R) (n : nat) (h0 : 0 ≤ x) (h1 : x ≤ 1) : pow x (S n) ≤ pow x n.
+Lemma pow_succ_le `{ua : Univalence}
+  (x : R) (n : nat) (h0 : 0 ≤ x) (h1 : x ≤ 1) : pow x (S n) ≤ pow x n.
 Proof. exact (pow_le_pow_le_one x n (S n) h0 h1 (leq_succ_r (leq_refl n))). Qed.
 
 (** Bernoulli's inequality. *)
-Lemma pow_bernoulli (h : R) (n : nat) : 0 ≤ h -> 1 + INR n * h ≤ pow (1 + h) n.
+Lemma pow_bernoulli `{ua : Univalence} (h : R) (n : nat) : 0 ≤ h -> 1 + INR n * h ≤ pow (1 + h) n.
 Proof.
   intro Hh. induction n as [| n IH].
   - right. cbn. cring_paths.
@@ -122,5 +119,3 @@ Proof.
               (Rmult_le_pos _ _ (INR_nonneg n) (Rmult_le_pos h h Hh Hh)))).
     cbn. cring_paths.
 Qed.
-
-End Classical.

@@ -39,11 +39,6 @@ From Quince.Measure Require Import SigmaAlgebra SigmaGenerated MeasurableMap Bor
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 #[local] Existing Instance measurable_ennreal.
@@ -71,7 +66,7 @@ Example vec_scale_last_last {n : nat} (c : R) (x : Fin n.+1 -> R)
     the map takes preimages of to that of [R], and [lebesgue_vec] can
     then not be pushed forward along the map inside a statement whose
     universes are its own. *)
-Lemma measurable_linear_form (n : nat) (a : Fin n -> R)
+Lemma measurable_linear_form `{lem : ExcludedMiddle} `{ua : Univalence} (n : nat) (a : Fin n -> R)
   : IsMeasurableMap (fun x : Fin n -> R => sum_fin n (fun l => a l * x l)).
 Proof.
   apply (measurable_sum_fin_real n (fun l x => a l * x l)). intros l.
@@ -79,12 +74,12 @@ Proof.
   exact (measurable_compose (fun x : Fin n -> R => x l) (fun t => a l * t)).
 Qed.
 
-Global Instance measurable_matrix_apply (n : nat)
+Global Instance measurable_matrix_apply `{lem : ExcludedMiddle} `{ua : Univalence} (n : nat)
   (A : matrix (R := R) n n)
   : IsMeasurableMap (fun x : Fin n -> R => matrix_apply A x).
 Proof. apply measurable_into_vec. intros i. exact (measurable_linear_form n (A i)). Qed.
 
-Global Instance measurable_snoc_at (n : nat) (c : R)
+Global Instance measurable_snoc_at `{lem : ExcludedMiddle} `{ua : Univalence} (n : nat) (c : R)
   : IsMeasurableMap (fun z : Fin n -> R => vec_snoc (z, c)).
 Proof.
   apply measurable_into_vec. intros [i|[]].
@@ -92,7 +87,8 @@ Proof.
   - exact (measurable_const_map c).
 Qed.
 
-Global Instance measurable_vec_scale_last (n : nat) (c : R)
+Global Instance measurable_vec_scale_last `{lem : ExcludedMiddle} `{ua : Univalence}
+  (n : nat) (c : R)
   : IsMeasurableMap (@vec_scale_last n c).
 Proof.
   apply measurable_into_vec. intros [i|[]].
@@ -104,14 +100,15 @@ Qed.
 
 (** * 2. Real arithmetic *)
 
-Lemma prod_fin_neq_0 (n : nat) (f : Fin n -> R) (h : forall i, f i <> 0) : prod_fin n f <> 0.
+Lemma prod_fin_neq_0 `{lem : ExcludedMiddle} `{ua : Univalence}
+  (n : nat) (f : Fin n -> R) (h : forall i, f i <> 0) : prod_fin n f <> 0.
 Proof.
   induction n as [|n IH].
   - exact R1_neq_R0.
   - exact (decfield_mult_nonzero _ _ (IH (fun i => f (inl i)) (fun i => h (inl i))) (h (inr tt))).
 Qed.
 
-Lemma Rabs_inv_mult (a b : R) (ha : a <> 0) (hb : b <> 0)
+Lemma Rabs_inv_mult `{lem : ExcludedMiddle} `{ua : Univalence} (a b : R) (ha : a <> 0) (hb : b <> 0)
   : Rabs (/ (a * b)) = Rabs (/ a) * Rabs (/ b).
 Proof.
   refine (ap Rabs (_ : / (a * b) = / a * / b) @ Rabs_mult _ _).
@@ -120,7 +117,7 @@ Qed.
 
 (** * 3. Scaling the integral *)
 
-Lemma lintegral_scale_of_real {X : Type} `{Measurable X}
+Lemma lintegral_scale_of_real `{lem : ExcludedMiddle} `{ua : Univalence} {X : Type} `{Measurable X}
   `{!IsSigmaAlgebra X} (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu} (r : R) (hr : 0 ≤ r)
   (f : X -> ennreal) `{!IsMeasurableMap f}
   : lintegral mu (fun x => of_real r * f x) = of_real r * lintegral mu f.
@@ -131,7 +128,7 @@ Proof. rewrite (of_real_fin r hr). exact (lintegral_scale mu (r; hr) f). Qed.
 (** The integral over [λⁿ⁺¹] with the first [n] coordinates integrated
     first; Measure/IteratedVec's [lintegral_lebesgue_vec_S] integrates
     the last one first. *)
-Theorem lintegral_lebesgue_vec_S_r `{HasTrChoice 0 nat}
+Theorem lintegral_lebesgue_vec_S_r `{lem : ExcludedMiddle} `{ua : Univalence} `{HasTrChoice 0 nat}
   (n : nat) (h : (Fin n.+1 -> R) -> ennreal) `{!IsMeasurableMap h}
   : lintegral (lebesgue_vec n.+1) h
     = lintegral lebesgue (fun t => lintegral (lebesgue_vec n) (fun y => h (vec_snoc (y, t)))).
@@ -148,7 +145,8 @@ Qed.
 
 (** Cavalieri's principle: the measure of a set in [R]ⁿ⁺¹ is the integral
     over the last coordinate of the measures of its sections. *)
-Theorem lebesgue_vec_sections `{HasTrChoice 0 nat} (n : nat)
+Theorem lebesgue_vec_sections `{lem : ExcludedMiddle} `{ua : Univalence}
+  `{HasTrChoice 0 nat} (n : nat)
   (S : (Fin n.+1 -> R) -> HProp) (mS : is_measurable S)
   : lebesgue_vec n.+1 S
     = lintegral lebesgue (fun t => lebesgue_vec n (fun y => S (vec_snoc (y, t)))).
@@ -158,5 +156,3 @@ Proof.
   exact (iterated_indicator_sf (lebesgue_vec n) (exhaustion_lebesgue_vec n) lebesgue
            exhaustion_lebesgue (preimage vec_snoc S) (ms S mS))^.
 Qed.
-
-End Classical.

@@ -51,17 +51,13 @@ From Quince.Measure Require Import SigmaAlgebra MeasurableMap ExtendedReal Exten
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Integrals against a completion *)
 
 (** A simple function measurable for the completion lies above one measurable
     for [mu] with the same integral: each set is replaced by a measurable set
     inside it that agrees with it off a null set. *)
-Lemma srep_completion_inner {X : Type} `{IsSigmaAlgebra X}
+Lemma srep_completion_inner `{lem : ExcludedMiddle} `{ua : Univalence}
+  {X : Type} `{IsSigmaAlgebra X}
   (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu}
   (l : srep X) (ml : @srep_measurable X (measurable_completion mu) l)
   : merely {l' : srep X & ((srep_measurable l' * (forall x, srep_value l' x ≤ srep_value l x))
@@ -87,7 +83,7 @@ Proof.
 Qed.
 
 (** A simple function measurable for [mu] is measurable for its completion. *)
-Lemma srep_measurable_completion {X : Type} `{IsSigmaAlgebra X}
+Lemma srep_measurable_completion `{ua : Univalence} {X : Type} `{IsSigmaAlgebra X}
   (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu} (l : srep X) (ml : srep_measurable l)
   : @srep_measurable X (measurable_completion mu) l.
 Proof.
@@ -97,7 +93,7 @@ Qed.
 
 (** The integral against the completion is the integral against [mu], for
     every [f : X -> [0, ∞]]. *)
-Theorem lintegral_completion {X : Type}
+Theorem lintegral_completion `{lem : ExcludedMiddle} `{ua : Univalence} {X : Type}
   `{IsSigmaAlgebra X} (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu} (f : X -> ennreal)
   : @lintegral _ _ X (measurable_completion mu) (completion_measure mu) f = lintegral mu f.
 Proof.
@@ -115,7 +111,8 @@ Proof.
 Qed.
 
 (** On [Rⁿ]: the integral against [λ̄ⁿ] is the integral against [λⁿ]. *)
-Corollary lintegral_lebesgue_vec_complete `{HasTrChoice 0 nat}
+Corollary lintegral_lebesgue_vec_complete `{lem : ExcludedMiddle} `{ua : Univalence}
+  `{HasTrChoice 0 nat}
   (n : nat)
   (f : (Fin n -> R) -> ennreal)
   : @lintegral _ _ _ (measurable_lebesgue_vec n) (lebesgue_vec_complete n) f
@@ -125,7 +122,8 @@ Proof. exact (lintegral_completion (lebesgue_vec n) f (IsMeasure0 := ismeasure_l
 (** * 2. Lebesgue measurable maps under a matrix *)
 
 (** An invertible matrix is measurable from the Lebesgue σ-algebra to itself. *)
-Lemma measurable_lebesgue_matrix_apply `{HasTrChoice 0 nat}
+Lemma measurable_lebesgue_matrix_apply `{lem : ExcludedMiddle} `{ua : Univalence}
+  `{HasTrChoice 0 nat}
   (n : nat) (A B : matrix (R := R) n n) (inv : matrix_inverse A B)
   : @IsMeasurableMap (Fin n -> R) (Fin n -> R) (measurable_lebesgue_vec n)
       (measurable_lebesgue_vec n) (fun x => matrix_apply A x).
@@ -134,7 +132,8 @@ Proof. intros E mE. exact (fst (lebesgue_vec_complete_linear n A B inv E mE)). Q
 (** * 3. The change of variables *)
 
 (** Tao's Exercise 1.3.16, second form: [∫ f(A x) dx = |det A|⁻¹ ∫ f]. *)
-Theorem lintegral_linear_complete `{HasTrChoice 0 nat} (n : nat)
+Theorem lintegral_linear_complete `{lem : ExcludedMiddle} `{ua : Univalence}
+  `{HasTrChoice 0 nat} (n : nat)
   (A B : matrix (R := R) n n) (inv : matrix_inverse A B)
   (f : (Fin n -> R) -> ennreal)
   (mf : @IsMeasurableMap _ _ (measurable_lebesgue_vec n) measurable_ennreal f)
@@ -165,7 +164,8 @@ Qed.
 
 (** Tao's Exercise 1.3.16, first form: [∫ f(B x) dx = |det A| ∫ f] for the
     inverse [B] of [A]. *)
-Corollary lintegral_linear_complete_image `{HasTrChoice 0 nat}
+Corollary lintegral_linear_complete_image `{lem : ExcludedMiddle} `{ua : Univalence}
+  `{HasTrChoice 0 nat}
   (n : nat) (A B : matrix (R := R) n n) (inv : matrix_inverse A B)
   (f : (Fin n -> R) -> ennreal)
   (mf : @IsMeasurableMap _ _ (measurable_lebesgue_vec n) measurable_ennreal f)
@@ -183,5 +183,3 @@ Proof.
   - rewrite p. cring_paths.
   - cfield_paths. intros q. rewrite q in hB. exact (Rlt_irrefl _ hB).
 Qed.
-
-End Classical.

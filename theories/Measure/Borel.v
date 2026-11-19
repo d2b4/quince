@@ -28,11 +28,6 @@ From Quince.Measure Require Import SigmaAlgebra SigmaGenerated MeasurableMap.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The Borel σ-algebra *)
 
 Definition borel (X : Type) `{Open X} : Measurable X := measurable_generated is_open.
@@ -43,7 +38,7 @@ Definition issigmaalgebra_borel `{Funext} (X : Type) `{Open X} : @IsSigmaAlgebra
 Definition borel_open {X : Type} `{Open X} (U : X -> HProp) (oU : is_open U) : borel X U
   := generated_base is_open U oU.
 
-Lemma borel_closed `{Funext} {X : Type} `{Open X} (K : X -> HProp)
+Lemma borel_closed `{lem : ExcludedMiddle} `{Funext} {X : Type} `{Open X} (K : X -> HProp)
   (cK : closed K)
   : borel X K.
 Proof.
@@ -73,26 +68,28 @@ Definition borel_continuous `{Funext} {X Y : Type} `{Open X, Open Y} (f : X -> Y
 
 #[local] Existing Instance open_R.
 
-Definition measurable_R : Measurable R := borel R.
+Definition measurable_R `{lem : ExcludedMiddle} `{ua : Univalence} : Measurable R := borel R.
 
-Definition issigmaalgebra_R `{Funext} : @IsSigmaAlgebra R measurable_R := issigmaalgebra_borel R.
+Definition issigmaalgebra_R `{lem : ExcludedMiddle} `{ua : Univalence}
+  `{Funext} : @IsSigmaAlgebra R measurable_R := issigmaalgebra_borel R.
 
-Definition borel_continuous_R `{Funext} (g : R -> R) `{!IsContinuous g}
+Definition borel_continuous_R `{lem : ExcludedMiddle} `{ua : Univalence}
+  `{Funext} (g : R -> R) `{!IsContinuous g}
   : @IsMeasurableMap R R measurable_R measurable_R g
   := borel_continuous g.
 
-Lemma borel_closed_interval `{Funext} (a b : R)
+Lemma borel_closed_interval `{lem : ExcludedMiddle} `{ua : Univalence} `{Funext} (a b : R)
   : borel R (closed_interval a b).
 Proof. exact (borel_closed _ (closed_closed_interval a b)). Qed.
 
-Definition ray_le (t : R) : R -> HProp := fun x => Build_HProp (x ≤ t).
+Definition ray_le `{ua : Univalence} (t : R) : R -> HProp := fun x => Build_HProp (x ≤ t).
 
-Example ray_le_at (t x : R) : ray_le t x = Build_HProp (x ≤ t) := idpath.
+Example ray_le_at `{ua : Univalence} (t x : R) : ray_le t x = Build_HProp (x ≤ t) := idpath.
 
-Lemma closed_ray_le `{Funext} (t : R) : closed (ray_le t).
+Lemma closed_ray_le `{lem : ExcludedMiddle} `{ua : Univalence}
+  `{Funext} (t : R) : closed (ray_le t).
 Proof. exact (closed_sublevel Rdist idmap continuous_idmap t). Qed.
 
-Lemma borel_ray_le `{Funext} (t : R) : measurable_R (ray_le t).
+Lemma borel_ray_le `{lem : ExcludedMiddle} `{ua : Univalence}
+  `{Funext} (t : R) : measurable_R (ray_le t).
 Proof. exact (borel_closed _ (closed_ray_le t)). Qed.
-
-End Classical.
