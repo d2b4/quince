@@ -43,11 +43,6 @@ From Quince.Tensor Require Import Shape TensorArray JacobianArray.
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Flattening an array *)
 
 Definition array_flat {s : shape} (a : tensor_array (R := R) s) : fvec (R := R) (shape_size s)
@@ -67,13 +62,11 @@ Example array_flat_at {s : shape} (a : tensor_array (R := R) s) (k : Fin (shape_
 
 Section Flat.
 
-  Context `{Funext}.
-
-  Theorem array_unflat_flat {s : shape} (a : tensor_array (R := R) s)
+  Theorem array_unflat_flat `{H : Funext} {s : shape} (a : tensor_array (R := R) s)
     : array_unflat (array_flat a) = a.
   Proof. apply path_forall; intro ix. exact (ap a (eissect (equiv_idx_fin s) ix)). Qed.
 
-  Theorem array_flat_unflat {s : shape} (theta : fvec (R := R) (shape_size s))
+  Theorem array_flat_unflat `{H : Funext} {s : shape} (theta : fvec (R := R) (shape_size s))
     : array_flat (array_unflat theta) = theta.
   Proof. apply path_forall; intro k. exact (ap theta (eisretr (equiv_idx_fin s) k)). Qed.
 
@@ -83,7 +76,8 @@ Section Flat.
     (a G : tensor_array (R := R) s) : Type
     := HasGradientAt (fun theta => f (array_unflat theta)) (array_flat a) (array_flat G).
 
-  Theorem array_grad_unique {s : shape} (f : tensor_array (R := R) s -> R)
+  Theorem array_grad_unique `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {s : shape} (f : tensor_array (R := R) s -> R)
     (a G G' : tensor_array (R := R) s)
     (hG : HasArrayGradientAt f a G) (hG' : HasArrayGradientAt f a G')
     : G = G'.
@@ -93,7 +87,7 @@ Section Flat.
   Qed.
 
   (** A gradient of the flattened map, read entrywise, is the gradient. *)
-  Theorem array_grad_of_flat {s : shape} (f : tensor_array (R := R) s -> R)
+  Theorem array_grad_of_flat `{H : Funext} {s : shape} (f : tensor_array (R := R) s -> R)
     (a G : tensor_array (R := R) s) (g : fvec (R := R) (shape_size s))
     (hg : HasGradientAt (fun theta => f (array_unflat theta)) (array_flat a) g)
     (e : forall ix, g (equiv_idx_fin s ix) = G ix)
@@ -105,7 +99,7 @@ Section Flat.
 
   (** A descent step on the flattened parameters is the step taken
       entrywise on the array. *)
-  Theorem array_descent_step {s : shape} (a G : tensor_array (R := R) s) (eta : R)
+  Theorem array_descent_step `{H : Funext} {s : shape} (a G : tensor_array (R := R) s) (eta : R)
     : array_unflat (array_flat a - scalar eta (array_flat G))
       = (fun ix => a ix - eta * G ix).
   Proof.
@@ -119,7 +113,8 @@ Section Flat.
   (** * 3. The gradient through an affine map *)
 
   (** [∇(θ ↦ ℓ (M θ + c))] has entry [δ · M eₖ] at [k]. *)
-  Theorem grad_compose_affine {p m : nat} (M : fvec (R := R) p -> fvec (R := R) m)
+  Theorem grad_compose_affine `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {p m : nat} (M : fvec (R := R) p -> fvec (R := R) m)
     `{!IsModuleHom (R := R) M} (c : fvec m) (l : fvec m -> R) (theta : fvec p) (delta : fvec m)
     (hl : HasGradientAt l (M theta + c) delta)
     : HasGradientAt (fun t => l (M t + c)) theta (fun k => dot delta (M (fbasis p k))).
@@ -133,5 +128,3 @@ Section Flat.
   Qed.
 
 End Flat.
-
-End Classical.

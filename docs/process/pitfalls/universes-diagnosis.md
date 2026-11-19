@@ -179,3 +179,15 @@ is written and when to add one.
   have type "Ring.IsCommutativeRing Cuts.Cut"". Read them from the first
   `{...}` group of the `Arguments` line, which names both; ask `About` with
   enough lines (`--lines 60`) that the line is printed (2026-11-19).
+- **Moving an inner section's `Context` onto each declaration.** An
+  anonymous generalized binder such as `` Context {X : Type} `{IsSigmaAlgebra X} ``
+  binds two variables, `H : Measurable X` (generalized from the class's
+  parameter) and `H0 : IsSigmaAlgebra X`, and anonymous section variables
+  are named `H`, `H0`, ... while a declaration's own anonymous binders are
+  named after their class (`IsMeasurableMap0`). Copied onto a declaration,
+  such a binder gives `About` other names (`{H0 H}` for `{H H0}`), or an
+  extra argument when the declaration had taken only the parameter
+  (`Differential/LocalSum`'s `lf_sum` gained `{H : Open M}`), and a caller's
+  `(H := ...)` breaks. Name each generated variable as `About`'s `Arguments`
+  line names it, and compare `About` before and after; files whose
+  comparison failed were left for a later step (2026-11-19).

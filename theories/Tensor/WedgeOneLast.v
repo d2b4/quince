@@ -33,19 +33,12 @@ From Quince.Tensor Require Import Multilinear Alternating Wedge PermExtend.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Signs of extensions and transpositions *)
 
 Section Signs.
 
-  Context `{Funext}.
-
   (** [t +E 1] is [PermExtend]'s extension of [t] to the low block. *)
-  Lemma sign_ring_extend {k : nat} (t : perm (Fin k))
+  Lemma sign_ring_extend `{ua : Univalence} `{H : Funext} {k : nat} (t : perm (Fin k))
     : sign_ring (R := R) (t +E 1 : perm (Fin k.+1)) = sign_ring t.
   Proof.
     assert (e : (t +E 1 : perm (Fin k.+1)) = perm_ext_r 1 k t).
@@ -53,7 +46,7 @@ Section Signs.
     rewrite e. exact (sign_ring_perm_ext_r 1 k t).
   Qed.
 
-  Lemma sign_ring_tlw_last (k : nat)
+  Lemma sign_ring_tlw_last `{H : Funext} (k : nat)
     : sign_ring (R := R) (fin_transpose_last_with k (inr tt)) = 1.
   Proof.
     assert (e : fin_transpose_last_with k (inr tt) = perm_id)
@@ -61,7 +54,7 @@ Section Signs.
     rewrite e. unfold sign_ring. rewrite sign_id. reflexivity.
   Qed.
 
-  Lemma sign_ring_tlw_inl (k : nat) (i : Fin k)
+  Lemma sign_ring_tlw_inl `{H : Funext} (k : nat) (i : Fin k)
     : sign_ring (R := R) (fin_transpose_last_with k (inl i)) = - 1.
   Proof.
     assert (e : fin_transpose_last_with k (inl i)
@@ -76,10 +69,9 @@ End Signs.
 
 Section Transposition.
 
-  Context `{Funext} {V : Type} `{Plus V} `{Scalar R V}.
-
   (** [b ∧ a] reads [b] on the [k] low places and [a] on the last. *)
-  Lemma wedge_alt_one_last {k : nat} (b : (Fin k -> V) -> R)
+  Lemma wedge_alt_one_last `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {V : Type} `{H0 : Plus V} `{H1 : Scalar R V} {k : nat} (b : (Fin k -> V) -> R)
     `{!IsMultilinear (R := R) (M := fun _ => V) b} `{!IsAlternating b}
     (a : (Fin 1 -> V) -> R) (v : Fin k.+1 -> V)
     : wedge_alt (k := k) (l := 1) b a v
@@ -113,5 +105,3 @@ Section Transposition.
   Qed.
 
 End Transposition.
-
-End Classical.

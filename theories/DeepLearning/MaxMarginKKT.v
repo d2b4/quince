@@ -46,13 +46,8 @@ From Quince.DeepLearning Require Import MaxMargin ExpSystem.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** [s = 1 / (1 + A + B)] has [s A ≤ 1] and [s B ≤ 1]. *)
-Lemma inv_sum_le (A B : R) (hA : 0 ≤ A) (hB : 0 ≤ B)
+Lemma inv_sum_le `{lem : ExcludedMiddle} `{ua : Univalence} (A B : R) (hA : 0 ≤ A) (hB : 0 ≤ B)
   : prod (0 < / (1 + A + B)) (prod (/ (1 + A + B) * A ≤ 1) (/ (1 + A + B) * B ≤ 1)).
 Proof.
   assert (hD : 0 < 1 + A + B) by (pose proof Rlt_0_1; linarith).
@@ -69,21 +64,22 @@ Qed.
 
 Section KKT.
 
-  Context `{Funext} {d N : nat} (X : Fin N -> fvec (R := R) d)
-    (wh : fvec (R := R) d) (hwh : IsMaxMargin X wh).
-
   (** * 1. The first-order condition *)
 
   (** How far point [i] lets a step along [v] go, as [1/s]: [0] if
       [⟨xᵢ, v⟩ ≥ 0], else [-⟨xᵢ, v⟩ / (⟨xᵢ, ŵ⟩ - 1)]. *)
-  Definition slack_step (v : fvec (R := R) d) (i : Fin N) : R
+  Definition slack_step `{lem : ExcludedMiddle} `{ua : Univalence}
+      {d N : nat} (X : Fin N -> fvec (R := R) d) (wh : fvec (R := R) d)
+      (v : fvec (R := R) d) (i : Fin N) : R
     := match Rle_lt_dec 0 (dot (X i) v) with
        | inl _ => 0
        | inr _ => - dot (X i) v * / (dot (X i) wh - 1)
        end.
 
   (** A point with [⟨xᵢ, v⟩ < 0] is off the support set. *)
-  Lemma inactive_gap (v : fvec (R := R) d)
+  Lemma inactive_gap `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {d N : nat} (X : Fin N -> fvec (R := R) d) (wh : fvec (R := R) d)
+      (hwh : IsMaxMargin X wh) (v : fvec (R := R) d)
     (hv : forall i, dot (X i) wh = 1 -> 0 ≤ dot (X i) v)
     (i : Fin N) (k : dot (X i) v < 0)
     : 0 < dot (X i) wh - 1.
@@ -95,19 +91,23 @@ Section KKT.
     - linarith.
   Qed.
 
-  Lemma slack_step_nonneg (v : fvec (R := R) d)
+  Lemma slack_step_nonneg `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {d N : nat} (X : Fin N -> fvec (R := R) d) (wh : fvec (R := R) d)
+      (hwh : IsMaxMargin X wh) (v : fvec (R := R) d)
     (hv : forall i, dot (X i) wh = 1 -> 0 ≤ dot (X i) v) (i : Fin N)
-    : 0 ≤ slack_step v i.
+    : 0 ≤ (slack_step X wh) v i.
   Proof.
     unfold slack_step. destruct (Rle_lt_dec 0 (dot (X i) v)) as [k | k].
     - exact (Rle_refl 0).
-    - pose proof (Rinv_pos _ (inactive_gap v hv i k)) as g.
+    - pose proof (Rinv_pos _ (inactive_gap X wh hwh v hv i k)) as g.
       apply Rlt_le_incl. apply Rmult_lt_0_compat; [linarith | exact g].
   Qed.
 
-  Lemma step_feasible (v : fvec (R := R) d)
+  Lemma step_feasible `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {d N : nat} (X : Fin N -> fvec (R := R) d) (wh : fvec (R := R) d)
+      (hwh : IsMaxMargin X wh) (v : fvec (R := R) d)
     (hv : forall i, dot (X i) wh = 1 -> 0 ≤ dot (X i) v)
-    (s : R) (hs : 0 ≤ s) (hk : forall i, s * slack_step v i ≤ 1)
+    (s : R) (hs : 0 ≤ s) (hk : forall i, s * (slack_step X wh) v i ≤ 1)
     : margin_set X (wh + scalar s v).
   Proof.
     intro i. cbn. rewrite dot_plus_r, dot_scalar_r.
@@ -115,7 +115,7 @@ Section KKT.
     pose proof (hk i) as k. unfold slack_step in k.
     destruct (Rle_lt_dec 0 (dot (X i) v)) as [c | c].
     - pose proof (Rmult_le_pos _ _ hs c). linarith.
-    - pose proof (inactive_gap v hv i c) as g.
+    - pose proof (inactive_gap X wh hwh v hv i c) as g.
       pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ g) k) as k2.
       assert (e : (dot (X i) wh - 1) * (s * (- dot (X i) v * / (dot (X i) wh - 1)))
                   = - (s * dot (X i) v))
@@ -123,23 +123,25 @@ Section KKT.
       rewrite e in k2. linarith.
   Qed.
 
-  Theorem max_margin_first_order (v : fvec (R := R) d)
+  Theorem max_margin_first_order `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {d N : nat} (X : Fin N -> fvec (R := R) d) (wh : fvec (R := R) d)
+      (hwh : IsMaxMargin X wh) (v : fvec (R := R) d)
     (hv : forall i, dot (X i) wh = 1 -> 0 ≤ dot (X i) v)
     : 0 ≤ dot wh v.
   Proof.
     destruct (Rle_lt_dec 0 (dot wh v)) as [k | g]; [exact k |].
     set (G := dot wh v) in *.
-    set (A := sum_fin N (slack_step v)).
+    set (A := sum_fin N (slack_step X wh v)).
     set (B := dot v v * / (- G)).
-    assert (hA : 0 ≤ A) by exact (sum_fin_nonneg N _ (slack_step_nonneg v hv)).
+    assert (hA : 0 ≤ A) by exact (sum_fin_nonneg N _ (slack_step_nonneg X wh hwh v hv)).
     assert (gi : 0 < / (- G)) by (apply Rinv_pos; linarith).
     assert (hB : 0 ≤ B) by exact (Rmult_le_pos _ _ (dot_self_nonneg v) (Rlt_le_incl _ _ gi)).
     destruct (inv_sum_le A B hA hB) as [hs [sA sB]].
     set (s := / (1 + A + B)) in *.
-    assert (hk : forall i, s * slack_step v i ≤ 1).
-    { intro i. pose proof (sum_fin_term_le N _ (slack_step_nonneg v hv) i) as t.
+    assert (hk : forall i, s * (slack_step X wh) v i ≤ 1).
+    { intro i. pose proof (sum_fin_term_le N _ (slack_step_nonneg X wh hwh v hv) i) as t.
       pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ hs) t). unfold A in sA. linarith. }
-    pose proof (snd hwh _ (step_feasible v hv s (Rlt_le_incl _ _ hs) hk)) as ho.
+    pose proof (snd hwh _ (step_feasible X wh hwh v hv s (Rlt_le_incl _ _ hs) hk)) as ho.
     rewrite !dot_plus_l, !dot_plus_r, !dot_scalar_l, !dot_scalar_r, (dot_comm v wh) in ho.
     change (dot wh v) with G in ho.
     assert (sq : s * dot v v ≤ - G).
@@ -162,20 +164,24 @@ Section KKT.
   #[local] Existing Instance R_decpaths.
 
   (** The support points, the others replaced by [0]. *)
-  Definition support_points (i : Fin N) : fvec (R := R) d
+  Definition support_points `{lem : ExcludedMiddle} `{ua : Univalence}
+      {d N : nat} (X : Fin N -> fvec (R := R) d) (wh : fvec (R := R) d)
+      (i : Fin N) : fvec (R := R) d
     := match dec (dot (X i) wh = 1) with
        | inl _ => X i
        | inr _ => 0
        end.
 
   (** The KKT conditions of the hard-margin problem. *)
-  Theorem max_margin_kkt
+  Theorem max_margin_kkt `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {d N : nat} (X : Fin N -> fvec (R := R) d) (wh : fvec (R := R) d)
+      (hwh : IsMaxMargin X wh)
     : {alpha : Fin N -> R
        & (forall i, 0 ≤ alpha i)
          * (forall i, ~ (dot (X i) wh = 1) -> alpha i = 0)
          * (wh = fvec_rec N X alpha)}%type.
   Proof.
-    destruct (cone_alternative support_points wh) as [[a [ha e]] | [v [hv k]]].
+    destruct (cone_alternative (support_points X wh) wh) as [[a [ha e]] | [v [hv k]]].
     - set (alpha := fun i => match dec (dot (X i) wh = 1) with
                              | inl _ => a i
                              | inr _ => 0
@@ -191,7 +197,7 @@ Section KKT.
     - assert (h : forall i, dot (X i) wh = 1 -> 0 ≤ dot (X i) v).
       { intros i p. pose proof (hv i) as q. unfold support_points in q.
         destruct (dec (dot (X i) wh = 1)) as [_ | n]; [exact q | destruct (n p)]. }
-      pose proof (max_margin_first_order v h). assert (z : Empty) by linarith. destruct z.
+      pose proof (max_margin_first_order X wh hwh v h). assert (z : Empty) by linarith. destruct z.
   Qed.
 
 End KKT.
@@ -200,20 +206,20 @@ End KKT.
 
 Section Examples.
 
-  Context `{Funext} {d N : nat} (X : Fin N -> fvec (R := R) d) (wh : fvec (R := R) d).
-
   #[local] Existing Instance R_decpaths.
 
   (** A point with [⟨xᵢ, v⟩ ≥ 0] does not limit the step. *)
-  Example slack_step_free (v : fvec (R := R) d) (i : Fin N) (k : 0 ≤ dot (X i) v)
+  Example slack_step_free `{lem : ExcludedMiddle} `{ua : Univalence}
+      {d N : nat} (X : Fin N -> fvec (R := R) d) (wh : fvec (R := R) d)
+      (v : fvec (R := R) d) (i : Fin N) (k : 0 ≤ dot (X i) v)
     : slack_step X wh v i = 0.
   Proof. unfold slack_step. destruct (Rle_lt_dec 0 (dot (X i) v)); [reflexivity |]. linarith. Qed.
 
-  Example support_points_on (i : Fin N) (p : dot (X i) wh = 1)
+  Example support_points_on `{lem : ExcludedMiddle} `{ua : Univalence}
+      {d N : nat} (X : Fin N -> fvec (R := R) d) (wh : fvec (R := R) d)
+      (i : Fin N) (p : dot (X i) wh = 1)
     : support_points X wh i = X i.
   Proof. unfold support_points. destruct (dec (dot (X i) wh = 1)) as [_ | n]; [reflexivity |].
     destruct (n p). Qed.
 
 End Examples.
-
-End Classical.

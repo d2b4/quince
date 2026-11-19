@@ -44,24 +44,18 @@ From Quince.Measure Require Import SigmaAlgebra SigmaGenerated PiLambda VecSigma
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The π-system of open sets *)
 
-Global Instance ispisystem_isopenvec {n : nat} : IsPiSystem (IsOpenVec (n := n)).
+Global Instance ispisystem_isopenvec `{lem : ExcludedMiddle} `{ua : Univalence}
+    {n : nat} : IsPiSystem (IsOpenVec (n := n)).
 Proof. intros U V oU oV. exact (isopenvec_meet U V oU oV). Qed.
 
 (** * 2. Boxes *)
 
 Section Boxes.
 
-  Context {n : nat}.
-
   (** The complement of a closed box is open. *)
-  Lemma isopenvec_box_compl (a b : Fin n -> R)
+  Lemma isopenvec_box_compl `{lem : ExcludedMiddle} `{ua : Univalence} {n : nat} (a b : Fin n -> R)
     : IsOpenVec (fun x : fvec (R := R) n => Build_HProp (~ vec_box a b x)).
   Proof.
     intros y ny.
@@ -89,7 +83,8 @@ Section Boxes.
   Qed.
 
   (** Every box lies in the σ-algebra the open sets generate. *)
-  Lemma generated_isopenvec_box (B : fvec (R := R) n -> HProp) (hB : is_vec_box B)
+  Lemma generated_isopenvec_box `{lem : ExcludedMiddle} `{ua : Univalence}
+      {n : nat} (B : fvec (R := R) n -> HProp) (hB : is_vec_box B)
     : measurable_generated (IsOpenVec (n := n)) B.
   Proof.
     pose proof (issigmaalgebra_generated (IsOpenVec (n := n))).
@@ -107,7 +102,7 @@ End Boxes.
 
 (** Every measurable subset of [R]ⁿ lies in the σ-algebra the open sets
     generate. *)
-Theorem generated_isopenvec (n : nat)
+Theorem generated_isopenvec `{lem : ExcludedMiddle} `{ua : Univalence} (n : nat)
   (E : fvec (R := R) n -> HProp) (mE : is_measurable E)
   : measurable_generated (IsOpenVec (n := n)) E.
 Proof.
@@ -119,8 +114,6 @@ Qed.
 
 (** * 4. Examples *)
 
-Example generated_isopenvec_bot (n : nat)
+Example generated_isopenvec_bot `{lem : ExcludedMiddle} `{ua : Univalence} (n : nat)
   : measurable_generated (IsOpenVec (n := n)) ⊥
   := generated_isopenvec_box ⊥ (inr idpath).
-
-End Classical.

@@ -38,17 +38,14 @@ From Quince.Analysis Require Import VectorBounds FrechetDerivative
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Squares and boxes *)
 
-Lemma sq_le_of_abs_le_abs (a b : R) (h : Rabs a ≤ Rabs b) : a * a ≤ b * b.
+Lemma sq_le_of_abs_le_abs `{lem : ExcludedMiddle} `{ua : Univalence}
+    (a b : R) (h : Rabs a ≤ Rabs b) : a * a ≤ b * b.
 Proof. rewrite <- (Rabs_square b). exact (sq_le_of_abs_le a _ h). Qed.
 
-Lemma box_dot_le {n : nat} (x h y : fvec (R := R) n) (hy : in_box x h y)
+Lemma box_dot_le `{lem : ExcludedMiddle} `{ua : Univalence}
+    {n : nat} (x h y : fvec (R := R) n) (hy : in_box x h y)
   : dot (y - x) (y - x) ≤ dot h h.
 Proof. exact (sum_fin_le n _ _ (fun j => sq_le_of_abs_le_abs _ _ (hy j))). Qed.
 
@@ -58,7 +55,8 @@ Definition ones (n : nat) : fvec (R := R) n := fun _ => 1.
 
 Example ones_at (n : nat) (j : Fin n) : ones n j = 1 := idpath.
 
-Lemma abs_sum_sq `{Funext} {n : nat} (h : fvec (R := R) n)
+Lemma abs_sum_sq `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{Funext} {n : nat} (h : fvec (R := R) n)
   : sum_fin n (fun j => Rabs (h j)) * sum_fin n (fun j => Rabs (h j))
     ≤ dot (ones n) (ones n) * dot h h.
 Proof.
@@ -74,9 +72,8 @@ Qed.
 
 Section ContinuousPartials.
 
-  Context `{Funext}.
-
-  Theorem continuous_partials_gradient {n : nat} (f : fvec (R := R) n -> R) (x : fvec n)
+  Theorem continuous_partials_gradient `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {n : nat} (f : fvec (R := R) n -> R) (x : fvec n)
     (D : fvec n -> fvec n) (r : R) (pr : 0 < r)
     (hD : forall k, dot k k < r -> forall j, rpartial f (x + k) j (D (x + k) j))
     (hc : continuous_at_vec D x)
@@ -146,7 +143,7 @@ Section ContinuousPartials.
   (** * 4. Maps into [Rᵐ], coordinate by coordinate *)
 
   (** Finitely many radii have a common one. *)
-  Lemma uniform_radius {m : nat} (P : Fin m -> R -> Type)
+  Lemma uniform_radius `{lem : ExcludedMiddle} `{ua : Univalence} {m : nat} (P : Fin m -> R -> Type)
     (mono : forall i d d', 0 < d' -> d' ≤ d -> P i d -> P i d')
     (hP : forall i, merely {d : R & prod (0 < d) (P i d)})
     : merely {d : R & prod (0 < d) (forall i, P i d)}.
@@ -165,7 +162,8 @@ Section ContinuousPartials.
 
   (** A map whose coordinates have the rows of [J] as gradients has the
       derivative [J]. *)
-  Theorem deriv_of_coordinates {n m : nat} (f : fvec (R := R) n -> fvec (R := R) m)
+  Theorem deriv_of_coordinates `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {n m : nat} (f : fvec (R := R) n -> fvec (R := R) m)
     (x : fvec n) (J : matrix (R := R) m n)
     (hf : forall i, HasGradientAt (fun y => f y i) x (J i))
     : HasDerivativeAt f x (matrix_apply J).
@@ -209,7 +207,8 @@ Section ContinuousPartials.
   (** Spivak's theorem 2-8: partials that exist near [x] and are
       continuous at [x] give the derivative, the Jacobian of the
       partials at [x]. *)
-  Corollary continuous_partials_deriv {n m : nat} (f : fvec (R := R) n -> fvec (R := R) m)
+  Corollary continuous_partials_deriv `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {n m : nat} (f : fvec (R := R) n -> fvec (R := R) m)
     (x : fvec n) (D : fvec n -> matrix (R := R) m n) (r : R) (pr : 0 < r)
     (hD : forall k, dot k k < r
           -> forall i j, rpartial (fun y => f y i) (x + k) j (D (x + k) i j))
@@ -222,5 +221,3 @@ Section ContinuousPartials.
   Qed.
 
 End ContinuousPartials.
-
-End Classical.

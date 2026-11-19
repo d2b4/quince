@@ -34,11 +34,6 @@ From Quince.Probability Require Import FiniteSelection Independence FibreSelecti
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 
@@ -66,10 +61,9 @@ Qed.
 
 Section Reindex.
 
-  Context {X : Type} (P : (X -> HProp) -> R) (Z : nat -> X -> R)
-    (hi : IndependentRVSeq P Z).
-
-  Theorem independent_seq_reindex (σ τ : nat -> nat) (hστ : forall k, τ (σ k) = k)
+  Theorem independent_seq_reindex `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} (P : (X -> HProp) -> R) (Z : nat -> X -> R) (hi : IndependentRVSeq P Z)
+      (σ τ : nat -> nat) (hστ : forall k, τ (σ k) = k)
     : IndependentRVSeq P (fun k => Z (σ k)).
   Proof.
     intros B mB s N.
@@ -100,7 +94,9 @@ Section Reindex.
   Qed.
 
   (** With excluded middle, an injective [σ] has a left inverse. *)
-  Corollary independent_seq_inj (σ : nat -> nat)
+  Corollary independent_seq_inj `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} (P : (X -> HProp) -> R) (Z : nat -> X -> R) (hi : IndependentRVSeq P Z)
+      (σ : nat -> nat)
     (inj : forall k k', σ k = σ k' -> k = k')
     : IndependentRVSeq P (fun k => Z (σ k)).
   Proof.
@@ -111,12 +107,10 @@ Section Reindex.
                        | inl w => w.1
                        | inr _ => O
                        end).
-    refine (independent_seq_reindex σ τ _).
+    refine (independent_seq_reindex P Z hi σ τ _).
     intros k. unfold τ. destruct (LEM {k' : nat & σ k' = σ k} (hp (σ k))) as [[k' p] | nw].
     - exact (inj _ _ p).
     - destruct (nw (k; idpath)).
   Qed.
 
 End Reindex.
-
-End Classical.

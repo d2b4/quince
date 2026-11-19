@@ -19,7 +19,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import ExcludedMiddle Types.Universe.
+From HoTT Require Import Types.Universe.
 From HoTT Require Import Basics Types Spaces.Nat.Core.
 From Quince.Hierarchy Require Import FinSets Operations Notations Monoid Power CRingTactic.
 From Quince.Reals Require Import Axioms Pow.
@@ -29,16 +29,9 @@ From Quince.LinearAlgebra Require Import PermSum.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The block exchange and conjugation *)
 
 Section Exchange.
-
-  Context `{Funext}.
 
   (** The places of [Fin (k + l)] carried to [Fin (l + k)] with the two
       blocks exchanged: the [l] low places go to the high ones, in order,
@@ -62,7 +55,7 @@ Section Exchange.
 
   (** Conjugating by an equivalence between two finite types of the same
       size keeps the sign. *)
-  Definition equiv_conj {X Y : Type} (G : X <~> Y) : (X <~> X) <~> (Y <~> Y).
+  Definition equiv_conj `{H : Funext} {X Y : Type} (G : X <~> Y) : (X <~> X) <~> (Y <~> Y).
   Proof.
     refine (equiv_adjointify (fun t => G oE t oE G^-1) (fun s => G^-1 oE s oE G) _ _);
       intro t; apply path_equiv; apply path_forall; intro x; cbn.
@@ -70,7 +63,8 @@ Section Exchange.
     - rewrite !eissect. reflexivity.
   Defined. (* computes: [equiv_conj_swap_id] evaluates it *)
 
-  Lemma sign_ring_conj {m n : nat} (p : m = n) (G : Fin m <~> Fin n) (t : perm (Fin m))
+  Lemma sign_ring_conj `{ua : Univalence}
+      `{H : Funext} {m n : nat} (p : m = n) (G : Fin m <~> Fin n) (t : perm (Fin m))
     : sign_ring (R := R) (equiv_conj G t) = sign_ring t.
   Proof.
     destruct p.
@@ -130,8 +124,6 @@ Section Block.
     - destruct a; exact (Empty_rec (false_ne_true h)).
     - destruct a as [| a]; [reflexivity | exact (IH a h)].
   Qed.
-
-  Context `{Funext}.
 
   (** The block exchange read back in [Fin (k + l)] by the
       order-preserving comparison of [k + l] with [l + k]. *)
@@ -206,14 +198,14 @@ Section Block.
     exact (monoid_unit_l (op := plus) _).
   Qed.
 
-  Lemma sign_npow (b : Bool) (n : nat)
+  Lemma sign_npow `{ua : Univalence} (b : Bool) (n : nat)
     : (if @npow Bool plus zero b n then - (1 : R) else 1) = pow (if b then - 1 else 1) n.
   Proof.
     induction n as [| n IH]; [reflexivity |].
     rewrite pow_S, <- IH. cbn. destruct b, (@npow Bool plus zero _ n); cbn; cring_paths.
   Qed.
 
-  Lemma sign_ring_fin_add_block (k l : nat)
+  Lemma sign_ring_fin_add_block `{ua : Univalence} (k l : nat)
     : sign_ring (R := R) (fin_add_block k l) = pow (- 1) (k * l)%nat.
   Proof.
     unfold sign_ring. rewrite sign_fin_add_block, !sum_fin_const_npow, !sign_npow.
@@ -226,15 +218,13 @@ End Block.
 
 Section Examples.
 
-  Context `{Funext}.
-
   (** In [Fin (2 + 1)] the one low place goes to the top of [Fin (1 + 2)],
       and the high places [1, 2] to [0, 1]. *)
   Example fin_add_swap_2_1_low : fin_to_nat (fin_add_swap 2 1 fin_zero) = 2%nat := idpath.
   Example fin_add_swap_2_1_top : fin_to_nat (fin_add_swap 2 1 fin_last) = 1%nat := idpath.
 
   (** Conjugation, computed. *)
-  Example equiv_conj_swap_id
+  Example equiv_conj_swap_id `{H : Funext}
     : fin_to_nat (equiv_conj (fin_add_swap 2 1) perm_id fin_zero) = 0%nat := idpath.
 
   (** Exchanging blocks of sizes [1] and [1] is a transposition, odd;
@@ -243,5 +233,3 @@ Section Examples.
   Example sign_fin_add_block_2_3 : sign (fin_add_block 2 3) = false := idpath.
 
 End Examples.
-
-End Classical.

@@ -28,11 +28,6 @@ From Quince.Measure Require Import ExtendedReal ExtendedSup.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Suprema of predicates *)
 
 Definition is_sup_set (P : ennreal -> Type) (s : ennreal) : Type
@@ -42,11 +37,11 @@ Example is_sup_set_at (P : ennreal -> Type) (s : ennreal)
   : is_sup_set P s = prod (forall a, P a -> a ≤ s) (forall t, (forall a, P a -> a ≤ t) -> s ≤ t)
   := idpath.
 
-Lemma sup_set_unique (P : ennreal -> Type) (s s' : ennreal) (h : is_sup_set P s)
+Lemma sup_set_unique `{ua : Univalence} (P : ennreal -> Type) (s s' : ennreal) (h : is_sup_set P s)
   (h' : is_sup_set P s') : s = s'.
 Proof. exact (antisymmetry _ _ _ (snd h s' (fst h')) (snd h' s (fst h))). Qed.
 
-Global Instance ishprop_sup_set `{Funext} (P : ennreal -> Type)
+Global Instance ishprop_sup_set `{ua : Univalence} `{Funext} (P : ennreal -> Type)
   : IsHProp {s : ennreal & is_sup_set P s}.
 Proof.
   apply hprop_allpath. intros [s h] [s' h'].
@@ -57,9 +52,8 @@ Qed.
 
 Section Exists.
 
-  Context `{Funext}.
-
-  Theorem sup_set_exists (P : ennreal -> Type) : {s : ennreal & is_sup_set P s}.
+  Theorem sup_set_exists `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} (P : ennreal -> Type) : {s : ennreal & is_sup_set P s}.
   Proof.
     destruct (LEM (merely {a : ennreal & P a}) _) as [ne | em].
     2:{ refine (0; (fun a p => _, fun t _ => zero_le t)). elim (em (tr (a; p))). }
@@ -83,18 +77,24 @@ Section Exists.
       elim (nb (tr (y; fun a pa => below_le a y hy (ht a pa)))).
   Qed.
 
-  Definition sup_set (P : ennreal -> Type) : ennreal := (sup_set_exists P).1.
+  Definition sup_set `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} (P : ennreal -> Type) : ennreal := (sup_set_exists P).1.
 
-  Example sup_set_at (P : ennreal -> Type) : sup_set P = (sup_set_exists P).1 := idpath.
+  Example sup_set_at `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} (P : ennreal -> Type) : sup_set P = (sup_set_exists P).1 := idpath.
 
-  Lemma le_sup_set (P : ennreal -> Type) (a : ennreal) (p : P a) : a ≤ sup_set P.
+  Lemma le_sup_set `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} (P : ennreal -> Type) (a : ennreal) (p : P a) : a ≤ sup_set P.
   Proof. exact (fst (sup_set_exists P).2 a p). Qed.
 
-  Lemma sup_set_le (P : ennreal -> Type) (t : ennreal) (h : forall a, P a -> a ≤ t)
+  Lemma sup_set_le `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} (P : ennreal -> Type) (t : ennreal) (h : forall a, P a -> a ≤ t)
     : sup_set P ≤ t.
   Proof. exact (snd (sup_set_exists P).2 t h). Qed.
 
-  Lemma sup_set_mono (P Q : ennreal -> Type) (h : forall a, P a -> merely {b : ennreal & (Q b * (a ≤ b))%type})
+  Lemma sup_set_mono `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext}
+      (P Q : ennreal -> Type) (h : forall a, P a -> merely {b : ennreal & (Q b * (a ≤ b))%type})
     : sup_set P ≤ sup_set Q.
   Proof.
     apply sup_set_le. intros a pa. pose proof (h a pa) as hb. strip_truncations.
@@ -104,26 +104,30 @@ Section Exists.
   (** * 3. Infima and lower limits of sequences *)
 
   (** The infimum, as the supremum of the lower bounds. *)
-  Definition inf_e (u : nat -> ennreal) : ennreal := sup_set (fun a => forall n, a ≤ u n).
+  Definition inf_e `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} (u : nat -> ennreal) : ennreal := sup_set (fun a => forall n, a ≤ u n).
 
-  Example inf_e_at (u : nat -> ennreal) : inf_e u = sup_set (fun a => forall n, a ≤ u n)
+  Example inf_e_at `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} (u : nat -> ennreal) : inf_e u = sup_set (fun a => forall n, a ≤ u n)
     := idpath.
 
-  Lemma inf_e_le (u : nat -> ennreal) (n : nat) : inf_e u ≤ u n.
+  Lemma inf_e_le `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} (u : nat -> ennreal) (n : nat) : inf_e u ≤ u n.
   Proof. exact (sup_set_le _ _ (fun a h => h n)). Qed.
 
-  Lemma le_inf_e (u : nat -> ennreal) (t : ennreal) (h : forall n, t ≤ u n) : t ≤ inf_e u.
+  Lemma le_inf_e `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} (u : nat -> ennreal) (t : ennreal) (h : forall n, t ≤ u n) : t ≤ inf_e u.
   Proof. exact (le_sup_set _ t h). Qed.
 
-  Lemma inf_e_mono (u v : nat -> ennreal) (h : forall n, u n ≤ v n) : inf_e u ≤ inf_e v.
+  Lemma inf_e_mono `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} (u v : nat -> ennreal) (h : forall n, u n ≤ v n) : inf_e u ≤ inf_e v.
   Proof. exact (le_inf_e v _ (fun n => transitivity (inf_e_le u n) (h n))). Qed.
 
-  Definition liminf_e (u : nat -> ennreal) : ennreal
+  Definition liminf_e `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} (u : nat -> ennreal) : ennreal
     := sup_seq (fun n => inf_e (fun k => u (k + n)%nat)).
 
-  Example liminf_e_at (u : nat -> ennreal)
+  Example liminf_e_at `{lem : ExcludedMiddle} `{ua : Univalence} `{H : Funext} (u : nat -> ennreal)
     : liminf_e u = sup_seq (fun n => inf_e (fun k => u (k + n)%nat)) := idpath.
 
 End Exists.
-
-End Classical.

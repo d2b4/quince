@@ -36,14 +36,9 @@ From Quince.MDP Require Import Pmf PmfExpectation PmfVariance.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Stationary distributions, the chain's action, the weighted norm *)
 
-Definition is_stationary {X : Type} (d : Pmf X) (t : X -> Pmf X) : Type
+Definition is_stationary `{ua : Univalence} {X : Type} (d : Pmf X) (t : X -> Pmf X) : Type
   := forall f : X -> R, pmf_expect (pmf_bind d t) f = pmf_expect d f.
 
 (** [(P v) s]: the expectation of [v] one step on from [s]. *)
@@ -55,39 +50,42 @@ Definition wnorm2 {X : Type} (d : Pmf X) (v : X -> R) : R := pmf_expect d (fun s
 
 Section Stationary.
 
-  Context {X : Type} (d : Pmf X) (t : X -> Pmf X).
-
-  Lemma wnorm2_nonneg (v : X -> R) : 0 ≤ wnorm2 d v.
+  Lemma wnorm2_nonneg `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} (d : Pmf X) (v : X -> R) : 0 ≤ wnorm2 d v.
   Proof. apply pmf_expect_nonneg. intro s. exact (Rle_0_sqr _). Qed.
 
-  Lemma stationary_expect (hst : is_stationary d t) (f : X -> R)
+  Lemma stationary_expect `{ua : Univalence}
+      {X : Type} (d : Pmf X) (t : X -> Pmf X) (hst : is_stationary d t) (f : X -> R)
     : pmf_expect d (chain_expect t f) = pmf_expect d f.
   Proof. exact ((pmf_expect_bind d t f)^ @ hst f). Qed.
 
-  Lemma chain_expect_minus (v w : X -> R) (s : X)
+  Lemma chain_expect_minus `{ua : Univalence} {X : Type} (t : X -> Pmf X) (v w : X -> R) (s : X)
     : chain_expect t (fun x => v x - w x) s = chain_expect t v s - chain_expect t w s.
   Proof. exact (pmf_expect_minus (t s) v w). Qed.
 
   (** * 2. Jensen row by row; the chain non-expansive *)
 
-  Lemma chain_jensen (v : X -> R) (s : X)
+  Lemma chain_jensen `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} (t : X -> Pmf X) (v : X -> R) (s : X)
     : chain_expect t v s * chain_expect t v s ≤ chain_expect t (fun x => v x * v x) s.
   Proof.
     pose proof (pmf_variance_nonneg (t s) v) as h. rewrite pmf_variance_eq in h.
     unfold chain_expect. linarith.
   Qed.
 
-  Theorem wnorm2_chain_le (hst : is_stationary d t) (v : X -> R)
+  Theorem wnorm2_chain_le `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} (d : Pmf X) (t : X -> Pmf X) (hst : is_stationary d t) (v : X -> R)
     : wnorm2 d (chain_expect t v) ≤ wnorm2 d v.
   Proof.
-    unfold wnorm2. rewrite <- (stationary_expect hst (fun x => v x * v x)).
-    exact (pmf_expect_le d _ _ (chain_jensen v)).
+    unfold wnorm2. rewrite <- (stationary_expect d t hst (fun x => v x * v x)).
+    exact (pmf_expect_le d _ _ (chain_jensen t v)).
   Qed.
 
-  Theorem wdot_chain_le (hst : is_stationary d t) (u : X -> R)
+  Theorem wdot_chain_le `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} (d : Pmf X) (t : X -> Pmf X) (hst : is_stationary d t) (u : X -> R)
     : pmf_expect d (fun s => u s * chain_expect t u s) ≤ wnorm2 d u.
   Proof.
-    pose proof (wnorm2_chain_le hst u) as h1.
+    pose proof (wnorm2_chain_le d t hst u) as h1.
     assert (h2 : pmf_expect d (fun s => 2 * (u s * chain_expect t u s))
                  ≤ pmf_expect d (fun s => u s * u s + chain_expect t u s * chain_expect t u s)).
     { apply pmf_expect_le. intro s.
@@ -105,10 +103,10 @@ End Stationary.
 
 (** At a point mass the weighted norm is the square at the point, and the chain that stays put
     acts as the identity. *)
-Example wnorm2_ret (a : nat) (v : nat -> R) : wnorm2 (pmf_ret a) v = v a * v a * 1 + 0
+Example wnorm2_ret `{ua : Univalence}
+    (a : nat) (v : nat -> R) : wnorm2 (pmf_ret a) v = v a * v a * 1 + 0
   := idpath.
 
-Example chain_expect_ret (v : nat -> R) (s : nat) : chain_expect pmf_ret v s = v s * 1 + 0
+Example chain_expect_ret `{ua : Univalence}
+    (v : nat -> R) (s : nat) : chain_expect pmf_ret v s = v s * 1 + 0
   := idpath.
-
-End Classical.

@@ -41,27 +41,22 @@ From Quince.Differential Require Import CkOn CkOnCompose SmoothBump Chart.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The ball *)
 
-Definition vec_closed_ball {n : nat} (c : fvec (R := R) n) (r : R) : fvec (R := R) n -> HProp
+Definition vec_closed_ball `{ua : Univalence}
+    {n : nat} (c : fvec (R := R) n) (r : R) : fvec (R := R) n -> HProp
   := fun y => Build_HProp (dot (y - c) (y - c) ≤ r * r).
 
-Example vec_closed_ball_at {n : nat} (c y : fvec (R := R) n) (r : R)
+Example vec_closed_ball_at `{ua : Univalence} {n : nat} (c y : fvec (R := R) n) (r : R)
   : vec_closed_ball c r y = Build_HProp (dot (y - c) (y - c) ≤ r * r)
   := idpath.
 
 Section ClosedBall.
 
-  Context `{Funext}.
-
   (** * 2. Its complement is open *)
 
-  Theorem isopenvec_closed_ball_compl {n : nat} (c : fvec (R := R) n) (r : R)
+  Theorem isopenvec_closed_ball_compl `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {n : nat} (c : fvec (R := R) n) (r : R)
     : IsOpenVec (fun y => Build_HProp (~ vec_closed_ball c r y)).
   Proof.
     intros y hy.
@@ -81,7 +76,8 @@ Section ClosedBall.
 
   (** * 3. It is compact *)
 
-  Lemma abs_le_one_plus_sq (a : R) : (a ≤ 1 + a * a) * (- (1 + a * a) ≤ a).
+  Lemma abs_le_one_plus_sq `{lem : ExcludedMiddle} `{ua : Univalence}
+      (a : R) : (a ≤ 1 + a * a) * (- (1 + a * a) ≤ a).
   Proof.
     pose proof (Rle_0_sqr (a - 1)) as h1. pose proof (Rle_0_sqr (a + 1)) as h2.
     assert (e1 : (a - 1) * (a - 1) = a * a - 2 * a + 1) by cring_paths.
@@ -90,7 +86,8 @@ Section ClosedBall.
   Qed.
 
   (** The ball lies in the box [c ± (1 + r²)]. *)
-  Lemma vec_closed_ball_box {n : nat} (c : fvec (R := R) n) (r : R) (x : fvec (R := R) n)
+  Lemma vec_closed_ball_box `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {n : nat} (c : fvec (R := R) n) (r : R) (x : fvec (R := R) n)
     (hx : vec_closed_ball c r x)
     : vec_box (fun i => c i - (1 + r * r)) (fun i => c i + (1 + r * r)) x.
   Proof.
@@ -99,7 +96,8 @@ Section ClosedBall.
     destruct (abs_le_one_plus_sq (x i - c i)) as [h1 h2]. split; linarith.
   Qed.
 
-  Theorem vec_closed_ball_compact {n : nat} (c : fvec (R := R) n) (r : R)
+  Theorem vec_closed_ball_compact `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {n : nat} (c : fvec (R := R) n) (r : R)
     : @IsCompact _ (open_fvec n) (vec_closed_ball c r).
   Proof.
     apply (compact_of_coarser (open_metric sup_dist) (open_fvec n)).
@@ -123,10 +121,9 @@ Example vec_open_ball_at {n : nat} (c y : fvec (R := R) n) (r : R)
 
 Section OpenBall.
 
-  Context `{Funext}.
-
   (** The preimage of the half-line [s < r²] under [y ↦ |y - c|²]. *)
-  Theorem isopenvec_open_ball {n : nat} (c : fvec (R := R) n) (r : R)
+  Theorem isopenvec_open_ball `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {n : nat} (c : fvec (R := R) n) (r : R)
     : IsOpenVec (vec_open_ball c r).
   Proof.
     intros y hy.
@@ -141,7 +138,8 @@ Section OpenBall.
     intros k hk. exact (snd (he k hk)).
   Qed.
 
-  Theorem isstarshaped_open_ball {n : nat} (c : fvec (R := R) n) (r : R) (pr : 0 < r)
+  Theorem isstarshaped_open_ball `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {n : nat} (c : fvec (R := R) n) (r : R) (pr : 0 < r)
     : IsStarShaped (vec_open_ball c r) c.
   Proof.
     split.
@@ -162,12 +160,14 @@ Section OpenBall.
       refine (Rle_lt_trans _ _ _ (Rle_rewrite_l _ (Rle_rewrite_r _ a)) hy); cring_paths.
   Qed.
 
-  Lemma closed_ball_sub_open_ball {n : nat} (c : fvec (R := R) n) (r s : R) (h : r * r < s * s)
+  Lemma closed_ball_sub_open_ball `{ua : Univalence}
+      {n : nat} (c : fvec (R := R) n) (r s : R) (h : r * r < s * s)
     : subset (vec_closed_ball c r) (vec_open_ball c s).
   Proof. intros y hy. exact (Rle_lt_trans _ _ _ hy h). Qed.
 
   (** An open set holds an open ball around each of its points. *)
-  Lemma open_ball_inside {n : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
+  Lemma open_ball_inside `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {n : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
     (c : fvec (R := R) n) (uc : U c)
     : merely {r : R & prod (0 < r) (subset (vec_open_ball c r) U)}.
   Proof.
@@ -185,5 +185,3 @@ Section OpenBall.
   Qed.
 
 End OpenBall.
-
-End Classical.

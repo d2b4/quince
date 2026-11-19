@@ -37,21 +37,18 @@ From Quince.Numbers Require Import Linarith.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Partial derivatives of real-valued maps; the box *)
 
-Definition rpartial {n : nat} (f : fvec (R := R) n -> R) (y : fvec n) (j : Fin n) (l : R)
+Definition rpartial `{lem : ExcludedMiddle} `{ua : Univalence}
+    {n : nat} (f : fvec (R := R) n -> R) (y : fvec n) (j : Fin n) (l : R)
   : Type
   := derivable_pt_lim (fun t => f (y + scalar t (fbasis n j))) 0 l.
 
 (** Maps equal on a ball [dot k k < r] around [y] have the same
     partials at [y]: the line [t ↦ y + t e_j] stays in the ball while
     [|t| < min 1 r]. *)
-Lemma rpartial_local {n : nat} (f g : fvec (R := R) n -> R) (y : fvec n) (j : Fin n) (l r : R)
+Lemma rpartial_local `{lem : ExcludedMiddle} `{ua : Univalence}
+    {n : nat} (f g : fvec (R := R) n -> R) (y : fvec n) (j : Fin n) (l r : R)
   (pr : 0 < r) (h : forall k, dot k k < r -> f (y + k) = g (y + k))
   : rpartial f y j l -> rpartial g y j l.
 Proof.
@@ -65,24 +62,25 @@ Proof.
   rewrite Rmult_1_r in h3. rewrite e. exact (Rle_lt_trans _ _ _ h3 h2).
 Qed.
 
-Definition in_box {n : nat} (x h y : fvec (R := R) n) : Type
+Definition in_box `{lem : ExcludedMiddle} `{ua : Univalence}
+    {n : nat} (x h y : fvec (R := R) n) : Type
   := forall j, Rabs (y j - x j) ≤ Rabs (h j).
 
-Example rpartial_at {n : nat} (f : fvec (R := R) n -> R) (y : fvec n) (j : Fin n) (l : R)
+Example rpartial_at `{lem : ExcludedMiddle} `{ua : Univalence}
+    {n : nat} (f : fvec (R := R) n -> R) (y : fvec n) (j : Fin n) (l : R)
   : rpartial f y j l = partial (as_vec1 f) y j fin_last l
   := idpath.
 
-Example in_box_at {n : nat} (x h y : fvec (R := R) n)
+Example in_box_at `{lem : ExcludedMiddle} `{ua : Univalence} {n : nat} (x h y : fvec (R := R) n)
   : in_box x h y = forall j, Rabs (y j - x j) ≤ Rabs (h j)
   := idpath.
 
 Section Increment.
 
-  Context `{Funext}.
-
   (** * 2. One variable *)
 
-  Lemma mvt_bound (phi : R -> R) (a b c eta : R) (hab : a < b)
+  Lemma mvt_bound `{lem : ExcludedMiddle} `{ua : Univalence}
+      (phi : R -> R) (a b c eta : R) (hab : a < b)
     (hd : forall t, a ≤ t -> t ≤ b
           -> {l : R & prod (derivable_pt_lim phi t l) (Rabs (l - c) ≤ eta)})
     : Rabs ((phi b - phi a) / (b - a) - c) ≤ eta.
@@ -97,7 +95,7 @@ Section Increment.
     rewrite (uniqueness_limite _ _ _ _ ht hl). exact bl.
   Qed.
 
-  Theorem segment_increment (phi : R -> R) (b c eta : R)
+  Theorem segment_increment `{lem : ExcludedMiddle} `{ua : Univalence} (phi : R -> R) (b c eta : R)
     (hd : forall t, Rabs t ≤ Rabs b
           -> {l : R & prod (derivable_pt_lim phi t l) (Rabs (l - c) ≤ eta)})
     : Rabs (phi b - phi 0 - b * c) ≤ eta * Rabs b.
@@ -122,7 +120,7 @@ Section Increment.
   Qed.
 
   (** A derivative at [t] is the derivative at [0] of the shifted map. *)
-  Lemma derivable_unshift (p : R -> R) (t l : R)
+  Lemma derivable_unshift `{lem : ExcludedMiddle} `{ua : Univalence} (p : R -> R) (t l : R)
     (hp : derivable_pt_lim (fun s => p (t + s)) 0 l)
     : derivable_pt_lim p t l.
   Proof.
@@ -136,13 +134,14 @@ Section Increment.
   Definition embed {n : nat} (y : fvec (R := R) n) : fvec (R := R) n.+1
     := fin_snoc y 0.
 
-  Lemma embed_plus {n : nat} (u v : fvec (R := R) n) : embed (u + v) = embed u + embed v.
+  Lemma embed_plus `{ua : Univalence}
+      `{H : Funext} {n : nat} (u v : fvec (R := R) n) : embed (u + v) = embed u + embed v.
   Proof. apply path_forall; intros [j | []]; [reflexivity | change (0 = 0 + 0 :> R); cring_paths]. Qed.
 
-  Lemma embed_zero {n : nat} : embed (0 : fvec (R := R) n) = 0.
+  Lemma embed_zero `{H : Funext} {n : nat} : embed (0 : fvec (R := R) n) = 0.
   Proof. apply path_forall; intros [j | []]; reflexivity. Qed.
 
-  Lemma embed_scalar_basis {n : nat} (t : R) (j : Fin n)
+  Lemma embed_scalar_basis `{ua : Univalence} `{H : Funext} {n : nat} (t : R) (j : Fin n)
     : embed (scalar t (fbasis n j)) = scalar t (fbasis n.+1 (inl j)).
   Proof.
     apply path_forall; intros [i | []].
@@ -153,21 +152,22 @@ Section Increment.
   Qed.
 
   (** The point [x + h' + t e_n] in coordinates. *)
-  Lemma last_step_inl {n : nat} (x : fvec (R := R) n.+1) (h' : fvec n) (t : R) (j : Fin n)
+  Lemma last_step_inl `{ua : Univalence}
+      {n : nat} (x : fvec (R := R) n.+1) (h' : fvec n) (t : R) (j : Fin n)
     : (x + embed h' + scalar t (fbasis n.+1 (inr tt))) (inl j) = x (inl j) + h' j.
   Proof.
     change (x (inl j) + h' j + t * kronecker (R := R) n.+1 (inl j) (inr tt) = x (inl j) + h' j).
     rewrite kronecker_inl_inr. cring_paths.
   Qed.
 
-  Lemma last_step_inr {n : nat} (x : fvec (R := R) n.+1) (h' : fvec n) (t : R)
+  Lemma last_step_inr `{ua : Univalence} {n : nat} (x : fvec (R := R) n.+1) (h' : fvec n) (t : R)
     : (x + embed h' + scalar t (fbasis n.+1 (inr tt))) (inr tt) = x (inr tt) + t.
   Proof.
     change (x (inr tt) + 0 + t * kronecker (R := R) n.+1 (inr tt) (inr tt) = x (inr tt) + t).
     rewrite kronecker_refl. cring_paths.
   Qed.
 
-  Lemma split_last {n : nat} (x h : fvec (R := R) n.+1)
+  Lemma split_last `{ua : Univalence} `{H : Funext} {n : nat} (x h : fvec (R := R) n.+1)
     : x + h = x + embed (fun j => h (inl j)) + scalar (h (inr tt)) (fbasis n.+1 (inr tt)).
   Proof.
     apply path_forall; intros [j | []]; [exact (last_step_inl x _ _ j)^ | exact (last_step_inr x _ _)^].
@@ -175,7 +175,8 @@ Section Increment.
 
   (** * 4. The increment *)
 
-  Theorem partial_increment (n : nat) (f : fvec (R := R) n -> R) (x h c : fvec n) (eta : R)
+  Theorem partial_increment `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} (n : nat) (f : fvec (R := R) n -> R) (x h c : fvec n) (eta : R)
     (D : fvec n -> fvec n)
     (hD : forall y, in_box x h y -> forall j, rpartial f y j (D y j))
     (hb : forall y, in_box x h y -> forall j, Rabs (D y j - c j) ≤ eta)
@@ -245,5 +246,3 @@ Section Increment.
   Qed.
 
 End Increment.
-
-End Classical.

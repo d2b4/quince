@@ -383,16 +383,6 @@ maintain status columns. Pitfalls met while proving are in
   states Gentle's exercise on p. 222 of *Theory of Statistics* from its
   candidate line; whether it needs a dominated family was not read, since
   the book is not in the library. Read p. 222 and state the hypotheses.
-- 2026-11-12: map row The Gamma function (b4b) in
-  `docs/concept-map/05-analysis.md` is blocked: a meromorphic continuation
-  needs `Γ` holomorphic on `Re s > 0`, and no map row holds that.
-  `Analysis/GammaComplex`'s `gamma_C` is only defined and has its functional
-  equation. Two routes: the addition law `Cexp (z + w) = Cexp z Cexp w`
-  (present since batch 181, `Complex/CExpAdd.Cexp_add`) to write
-  `tˢ = Cexp (s ln t)`, then `|eʷ - 1 - w| ≤ |w|² e^|w|` under the integral; or `Complex/CauchyRiemann`'s converse, with partial
-  derivatives of the two parts by differentiation under an improper
-  integral (`Analysis/ParamDerivative` covers proper integrals only).
-  Either is a row of its own, for the owner, before (b4b).
 - 2026-11-13: map row The Gamma function (d3) in
   `docs/concept-map/05-analysis.md` is blocked: `B (p, q) = Γ p Γ q / Γ (p + q)`
   for complex `p, q` has no complex `B` to state it on, and neither proof
@@ -402,36 +392,15 @@ maintain status columns. Pitfalls met while proving are in
   (backlog, 2026-11-12). The classical proof writes `Γ p Γ q` as a double
   integral over `(0, ∞)²`, substitutes `t = s w` and swaps the order; that
   needs `GammaComplex`'s improper integrals read as Lebesgue integrals on
-  the half-line, with `Measure/ComplexFubini` for the swap. Either is a row
-  of its own, for the owner, before (d3).
+  the half-line, with `Measure/ComplexFubini` for the swap. By the owner's
+  decision of 2026-11-19 (`decisions.md`) it stays blocked until (b4b)
+  lands; either route is then a row for the owner, if still needed.
 - 2026-11-13: map row The Gamma function (c2c) in
   `docs/concept-map/05-analysis.md`, the duplication formula for complex
   `s`, is blocked with (b4b) and (d3): the real proof goes through
   Bohr–Mollerup, which has no complex form, and continuation from the
-  reals needs `Γ` holomorphic on `Re s > 0`, which no row holds.
-- 2026-11-13: the first seven absent rows of
-  `docs/concept-map/06-probability.md`, Probability axioms and elementary
-  theorems (b), Expectation and variance identities (b), Moments of a
-  random variable (b), Correlation (b), Covariance (b), Model evidence (b)
-  and (b2), are blocked: each states a StatProofBook page for events of a
-  probability space or for random variables, which `Probability/` and
-  `Measure/` hold (`ProbabilityMeasure`'s `ProbabilitySpace`,
-  `Probability/Expectation`). A formal proof of a StatProofBook page is a
-  share-alike adaptation that stays in `theories/StatsBook/`
-  (`docs/standards/licensing.md`), and `StatsBook/` may not import
-  `Probability/` or `Measure/` (`docs/standards/imports-and-layers.md`).
-  For the owner: let `StatsBook/` import `Measure/` and `Probability/`
-  (neither imports `StatsBook/`, so no cycle), or take these statements
-  from a permissive source (Mathlib, statements only, which licensing.md
-  allows as original MIT) and prove them in `Probability/`. Batch 192
-  took Logistic regression (b), the first row after them that needs only
-  real arithmetic. The mean as minimiser (b) (StatProofBook P469, the
-  expectation of a random variable) is blocked by the same rule (batch
-  193), and so is Goodness of fit and maximum log-likelihood (b)
-  (P443, P14, P444, P63): its regression model is
-  `Statistics/LinearRegression` over `LinearAlgebra/`, which `StatsBook/`
-  may not import either; so is F-statistic and R² (b2), added by batch
-  194.
+  reals needs `Γ` holomorphic on `Re s > 0` ((b4a2)). By the owner's
+  decision of 2026-11-19 it stays blocked until (b4b) lands.
 - 2026-11-12: `scripts/verify.py` took 526 s of its 570 s bound in batch
   118, after header-only edits to 17 `theories/Numbers/` files (batch
   117's run, after new Analysis files, took about 490 s). Most of it is

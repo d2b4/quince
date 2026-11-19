@@ -47,21 +47,15 @@ From Quince.Analysis Require Import Continuity Derivatives ExtremeValue Integral
 From Quince.Differential Require Import FundamentalLemma Lagrangian.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section EulerLagrange.
-
-  Context (a b : R) (hab : a < b) (Lag Ly Lz : R -> R -> R -> R)
-    (hL : forall x u z, HasDeriv2 (Lag x) u z (Ly x u z) (Lz x u z))
-    (hLc : forall x u z, cont3_at Lag x u z) (hLy : forall x u z, cont3_at Ly x u z)
-    (hLz : forall x u z, cont3_at Lz x u z).
 
   (** * 1. The first variation *)
 
-  Theorem first_variation (y dy : R -> R) (hy : forall x, derivable_pt_lim y x (dy x))
+  Theorem first_variation `{lem : ExcludedMiddle} `{ua : Univalence}
+      (a b : R) (hab : a < b) (Lag Ly Lz : R -> R -> R -> R)
+      (hL : forall x u z, HasDeriv2 (Lag x) u z (Ly x u z) (Lz x u z))
+      (hLy : forall x u z, cont3_at Ly x u z) (hLz : forall x u z, cont3_at Lz x u z)
+      (y dy : R -> R) (hy : forall x, derivable_pt_lim y x (dy x))
     (hdy : continuous_on dy a b) (eta deta : R -> R) (he : IsVariation a b eta deta)
     (pr : forall s, Riemann_integrable
             (fun x => Lag x (y x + s * eta x) (dy x + s * deta x)) a b)
@@ -103,7 +97,12 @@ Section EulerLagrange.
 
   (** * 2. The Euler–Lagrange equation *)
 
-  Theorem euler_lagrange (y dy : R -> R) (hy : forall x, derivable_pt_lim y x (dy x))
+  Theorem euler_lagrange `{lem : ExcludedMiddle} `{ua : Univalence}
+      (a b : R) (hab : a < b) (Lag Ly Lz : R -> R -> R -> R)
+      (hL : forall x u z, HasDeriv2 (Lag x) u z (Ly x u z) (Lz x u z))
+      (hLc : forall x u z, cont3_at Lag x u z) (hLy : forall x u z, cont3_at Ly x u z)
+      (hLz : forall x u z, cont3_at Lz x u z)
+      (y dy : R -> R) (hy : forall x, derivable_pt_lim y x (dy x))
     (hdy : forall x, continuity_pt dy x)
     (hmin : forall eta deta, IsVariation a b eta deta
             -> merely {d : R & prod (0 < d) (forall s, Rabs s < d -> forall p0 p1,
@@ -130,7 +129,7 @@ Section EulerLagrange.
       pose (pr := fun s => continuity_implies_RiemannInt _ a b ab
                     (fun x x1 x2 => cont2_slice _ s x (cont2_along Lag hLc y dy eta deta s x (cy x)
                                      (hdy x) (ce x) (snd (fst hv) x x1 x2)))).
-      pose proof (first_variation y dy hy (fun x _ _ => hdy x) eta deta hv pr pv) as D.
+      pose proof (first_variation a b hab Lag Ly Lz hL hLy hLz y dy hy (fun x _ _ => hdy x) eta deta hv pr pv) as D.
       refine (Trunc_rec _ (hmin eta deta hv)). intros [d [pd hd]].
       refine (deriv_local_min _ 0 _ d D pd (fun s hs => _)).
       pose (p0 := continuity_implies_RiemannInt (fun x => Lag x (y x) (dy x)) a b ab
@@ -182,5 +181,3 @@ Section EulerLagrange.
   Qed.
 
 End EulerLagrange.
-
-End Classical.

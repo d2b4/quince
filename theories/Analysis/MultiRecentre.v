@@ -39,11 +39,6 @@ From Quince.Analysis Require Import Sequences Series LimitAlgebra LimitOrder Abs
   MultiBinomial.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The recentred coefficients *)
 
 (** The part of degree [d] of the series of [b_β]. *)
@@ -60,11 +55,13 @@ Example rterm_one_variable (a : (Fin 1 -> nat) -> R) (c : Fin 1 -> R)
   := idpath.
 
 (** [b] is the family of recentred coefficients of [a] at [c]. *)
-Definition mps_recentre {n : nat} (a : (Fin n -> nat) -> R) (c : Fin n -> R)
+Definition mps_recentre `{lem : ExcludedMiddle} `{ua : Univalence}
+    {n : nat} (a : (Fin n -> nat) -> R) (c : Fin n -> R)
   (b : (Fin n -> nat) -> R) : Type
   := forall β, infinite_sum (fun d => rterm a c β d) (b β).
 
-Lemma mchoose_nonneg {n : nat} : forall (α β : Fin n -> nat), 0 ≤ mchoose α β.
+Lemma mchoose_nonneg `{lem : ExcludedMiddle} `{ua : Univalence}
+    {n : nat} : forall (α β : Fin n -> nat), 0 ≤ mchoose α β.
 Proof.
   induction n as [| n IH]; intros α β.
   - change (0 ≤ 1). linarith.
@@ -73,14 +70,15 @@ Proof.
     exact (Rmult_le_pos _ _ (IH _ _) (INR_nonneg _)).
 Qed.
 
-Lemma mbinom_abs {n : nat} (c h : Fin n -> R) (α β : Fin n -> nat)
+Lemma mbinom_abs `{lem : ExcludedMiddle} `{ua : Univalence}
+    {n : nat} (c h : Fin n -> R) (α β : Fin n -> nat)
   : Rabs (mbinom c h α β) = mbinom (fun i => Rabs (c i)) (fun i => Rabs (h i)) α β.
 Proof.
   unfold mbinom. rewrite !Rabs_mult, !mpow_abs, (Rabs_right _ (mchoose_nonneg α β)).
   reflexivity.
 Qed.
 
-Lemma sum_fin_plus_R (n : nat) (x z : Fin n -> R)
+Lemma sum_fin_plus_R `{ua : Univalence} (n : nat) (x z : Fin n -> R)
   : sum_fin n (fun i => x i + z i) = sum_fin n x + sum_fin n z.
 Proof.
   induction n as [| n IH].
@@ -93,12 +91,11 @@ Qed.
 
 Section Recentre.
 
-  Context {n : nat} (a : (Fin n -> nat) -> R) (r M : R) (hr : 0 < r)
-    (hM : forall α, Rabs (a α) * pow r (mdeg α) ≤ M) (c : Fin n -> R).
-
   (** * 2. Convergence and the bound *)
 
-  Lemma rterm_abs_le (y : Fin n -> R) (hy : forall i, 0 ≤ y i) (β : Fin n -> nat) (d : nat)
+  Lemma rterm_abs_le `{lem : ExcludedMiddle} `{ua : Univalence}
+      {n : nat} (a : (Fin n -> nat) -> R) (c : Fin n -> R)
+      (y : Fin n -> R) (hy : forall i, 0 ≤ y i) (β : Fin n -> nat) (d : nat)
     : Rabs (rterm a c β d) * mpow y β
       ≤ mhom (fun α => Rabs (a α)) d (fun i => Rabs (Rabs (c i) + y i)).
   Proof.
@@ -116,7 +113,10 @@ Section Recentre.
   Qed.
 
   (** H1's bound, at any [y]. *)
-  Theorem mps_recentre_bounded (y : Fin n -> R) (hy : forall i, 0 ≤ y i)
+  Theorem mps_recentre_bounded `{lem : ExcludedMiddle} `{ua : Univalence}
+      {n : nat} (a : (Fin n -> nat) -> R) (r M : R) (hr : 0 < r)
+      (hM : forall α, Rabs (a α) * pow r (mdeg α) ≤ M) (c : Fin n -> R)
+      (y : Fin n -> R) (hy : forall i, 0 ≤ y i)
     (hyr : sum_fin n (fun i => Rabs (Rabs (c i) + y i)) < r)
     (b : (Fin n -> nat) -> R) (hb : mps_recentre a c b) (β : Fin n -> nat)
     : Rabs (b β) * mpow y β
@@ -129,11 +129,14 @@ Section Recentre.
     refine (Rle_trans _ _ _ (Rmult_le_compat_l _ _ _ (mpow_nonneg y β hy)
                                 (sum_f_R0_abs_le _ _)) _).
     rewrite <- sum_f_R0_scal. apply sum_Rle; intros d _.
-    rewrite Rmult_comm. exact (rterm_abs_le y hy β d).
+    rewrite Rmult_comm. exact (rterm_abs_le a c y hy β d).
   Qed.
 
   (** The series of each recentred coefficient converges. *)
-  Lemma rterm_cv (hc : sum_fin n (fun i => Rabs (c i)) < r) (β : Fin n -> nat)
+  Lemma rterm_cv `{lem : ExcludedMiddle} `{ua : Univalence}
+      {n : nat} (a : (Fin n -> nat) -> R) (r M : R) (hr : 0 < r)
+      (hM : forall α, Rabs (a α) * pow r (mdeg α) ≤ M) (c : Fin n -> R)
+      (hc : sum_fin n (fun i => Rabs (c i)) < r) (β : Fin n -> nat)
     : {B : R & infinite_sum (fun d => rterm a c β d) B}.
   Proof.
     set (κ := sum_fin n (fun i => Rabs (c i))) in *.
@@ -158,16 +161,19 @@ Section Recentre.
     refine (sum_cv_compare _ (fun d => / P * mhom (fun α => Rabs (a α)) d
                                           (fun i => Rabs (Rabs (c i) + s))) (fun d => _) (/ P * S)
               (infinite_sum_scal _ _ _ hS)).
-    pose proof (rterm_abs_le (fun _ => s) (fun _ => Rlt_le_incl _ _ s0) β d) as B.
+    pose proof (rterm_abs_le a c (fun _ => s) (fun _ => Rlt_le_incl _ _ s0) β d) as B.
     fold P in B.
     assert (e : Rabs (rterm a c β d) = / P * (Rabs (rterm a c β d) * P))
       by (cfield_paths; exact Pn).
     rewrite e. exact (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ (Rinv_pos _ P0)) B).
   Qed.
 
-  Theorem mps_recentre_cv (hc : sum_fin n (fun i => Rabs (c i)) < r)
+  Theorem mps_recentre_cv `{lem : ExcludedMiddle} `{ua : Univalence}
+      {n : nat} (a : (Fin n -> nat) -> R) (r M : R) (hr : 0 < r)
+      (hM : forall α, Rabs (a α) * pow r (mdeg α) ≤ M) (c : Fin n -> R)
+      (hc : sum_fin n (fun i => Rabs (c i)) < r)
     : {b : (Fin n -> nat) -> R & mps_recentre a c b}.
-  Proof. exact ((fun β => pr1 (rterm_cv hc β)); fun β => pr2 (rterm_cv hc β)). Qed.
+  Proof. exact ((fun β => pr1 (rterm_cv a r M hr hM c hc β)); fun β => pr2 (rterm_cv a r M hr hM c hc β)). Qed.
 
 End Recentre.
 
@@ -175,7 +181,8 @@ End Recentre.
 
 (** H1's equality: at [c + h], the series of [a] sums to the sum of the
     series of [b] at [h]. *)
-Theorem mps_recentre_sum {n : nat} (a : (Fin n -> nat) -> R) (r M : R) (hr : 0 < r)
+Theorem mps_recentre_sum `{lem : ExcludedMiddle} `{ua : Univalence}
+    {n : nat} (a : (Fin n -> nat) -> R) (r M : R) (hr : 0 < r)
   (hM : forall α, Rabs (a α) * pow r (mdeg α) ≤ M) (c h : Fin n -> R)
   (hh : sum_fin n (fun i => Rabs (Rabs (c i) + Rabs (h i))) < r)
   (b : (Fin n -> nat) -> R) (hb : mps_recentre a c b)
@@ -224,5 +231,3 @@ Proof.
                 (transport (infinite_sum _) (Rmult_comm _ _) (infinite_sum_scal _ _ _ (hb β)))). }
   exact (tri_series_swap T hT K hK _ col L (infinite_sum_ext _ _ _ (fun d => (row d)^) hL)).
 Qed.
-
-End Classical.

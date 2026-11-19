@@ -33,41 +33,41 @@ From Quince.Numbers Require Import Linarith.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Integrals tending to a limit *)
 
 Section MovingEnd.
 
-  Context (lo hi : R -> R) (A : R -> Type) (ok : R -> Type) (near : R -> R -> Type).
-
   (** In the neighbourhood [d], every integral of [f] is within [eps] of [l]. *)
-  Definition near_close (f : R -> R) (l eps d : R) : Type
+  Definition near_close `{lem : ExcludedMiddle} `{ua : Univalence}
+      (lo hi : R -> R) (near : R -> R -> Type) (f : R -> R) (l eps d : R) : Type
     := forall c (pr : Riemann_integrable f (lo c) (hi c)), near d c
        -> Rdist (RiemannInt f (lo c) (hi c) pr) l < eps.
 
-  Definition tends_integral (f : R -> R) (l : R) : Type
+  Definition tends_integral `{lem : ExcludedMiddle} `{ua : Univalence}
+      (lo hi : R -> R) (A : R -> Type) (ok : R -> Type) (near : R -> R -> Type)
+      (f : R -> R) (l : R) : Type
     := prod (forall c, A c -> Riemann_integrable f (lo c) (hi c))
-            (forall eps, 0 < eps -> merely {d : R & prod (ok d) (near_close f l eps d)}).
+            (forall eps, 0 < eps -> merely {d : R & prod (ok d) (near_close lo hi near f l eps d)}).
 
   (** Two neighbourhoods contain a third. *)
-  Definition meets_near : Type
+  Definition meets_near (ok : R -> Type) (near : R -> R -> Type) : Type
     := forall d1 d2, ok d1 -> ok d2
        -> {d : R & prod (ok d) (forall c, near d c -> prod (near d1 c) (near d2 c))}.
 
   (** Every neighbourhood holds a point of [A]. *)
-  Definition inhabited_near : Type := forall d, ok d -> {c : R & prod (near d c) (A c)}.
+  Definition inhabited_near
+      (A : R -> Type) (ok : R -> Type) (near : R -> R -> Type)
+      : Type := forall d, ok d -> {c : R & prod (near d c) (A c)}.
 
   (** A near point whose interval is ordered lies in [A]. *)
-  Definition near_in : Type := forall d c, near d c -> lo c ≤ hi c -> A c.
+  Definition near_in
+      (lo hi : R -> R) (A : R -> Type) (near : R -> R -> Type)
+      : Type := forall d c, near d c -> lo c ≤ hi c -> A c.
 
 End MovingEnd.
 
 (** The integrals from [0] up to [c ≥ 0], as [c] grows past [d]. *)
-Example tends_integral_from_zero (f : R -> R) (l : R)
+Example tends_integral_from_zero `{lem : ExcludedMiddle} `{ua : Univalence} (f : R -> R) (l : R)
   : tends_integral (fun _ => 0) (fun c => c) (fun c => 0 ≤ c) (fun _ => Unit)
       (fun d c => d ≤ c) f l
     = prod (forall c, 0 ≤ c -> Riemann_integrable f 0 c)
@@ -94,9 +94,9 @@ Example near_in_unfold (lo hi : R -> R) (A : R -> Type) (near : R -> R -> Type)
 
 Section Laws.
 
-  Context {lo hi : R -> R} {A : R -> Type} {ok : R -> Type} {near : R -> R -> Type}.
-
-  Lemma tends_integral_unique (hm : meets_near ok near) (hp : inhabited_near A ok near)
+  Lemma tends_integral_unique `{lem : ExcludedMiddle} `{ua : Univalence}
+      {lo hi : R -> R} {A : R -> Type} {ok : R -> Type} {near : R -> R -> Type}
+      (hm : meets_near ok near) (hp : inhabited_near A ok near)
     (f : R -> R) (l m : R)
     : tends_integral lo hi A ok near f l -> tends_integral lo hi A ok near f m -> l = m.
   Proof.
@@ -111,7 +111,9 @@ Section Laws.
   Qed.
 
   (** The limit keeps the order of integrands ordered on every interval of [A]. *)
-  Lemma tends_integral_le (hm : meets_near ok near) (hp : inhabited_near A ok near)
+  Lemma tends_integral_le `{lem : ExcludedMiddle} `{ua : Univalence}
+      {lo hi : R -> R} {A : R -> Type} {ok : R -> Type} {near : R -> R -> Type}
+      (hm : meets_near ok near) (hp : inhabited_near A ok near)
     (f g : R -> R) (l m : R)
     (hfg : forall c, A c -> forall y, lo c ≤ y -> y ≤ hi c -> f y ≤ g y)
     : tends_integral lo hi A ok near f l -> tends_integral lo hi A ok near g m -> l ≤ m.
@@ -129,7 +131,9 @@ Section Laws.
 
 (** * 3. Sums and scalars *)
 
-  Lemma tends_integral_plus (hm : meets_near ok near) (hn : near_in lo hi A near)
+  Lemma tends_integral_plus `{lem : ExcludedMiddle} `{ua : Univalence}
+      {lo hi : R -> R} {A : R -> Type} {ok : R -> Type} {near : R -> R -> Type}
+      (hm : meets_near ok near) (hn : near_in lo hi A near)
     (f g : R -> R) (l m : R)
     : tends_integral lo hi A ok near f l -> tends_integral lo hi A ok near g m
       -> tends_integral lo hi A ok near (fun y => f y + g y) (l + m).
@@ -147,7 +151,9 @@ Section Laws.
     refine (Rlt_rewrite_r (Rhalf_sum eps) (Rplus_lt_compat _ _ _ _ (h1 c _ n1) (h2 c _ n2))).
   Qed.
 
-  Lemma tends_integral_scal (hn : near_in lo hi A near) (k : R) (f : R -> R) (l : R)
+  Lemma tends_integral_scal `{lem : ExcludedMiddle} `{ua : Univalence}
+      {lo hi : R -> R} {A : R -> Type} {ok : R -> Type} {near : R -> R -> Type}
+      (hn : near_in lo hi A near) (k : R) (f : R -> R) (l : R)
     : tends_integral lo hi A ok near f l
       -> tends_integral lo hi A ok near (fun y => k * f y) (k * l).
   Proof.
@@ -163,5 +169,3 @@ Section Laws.
   Qed.
 
 End Laws.
-
-End Classical.

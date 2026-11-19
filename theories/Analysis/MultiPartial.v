@@ -42,14 +42,10 @@ From Quince.Analysis Require Import Sequences Series AbsoluteSeries GeometricSer
   MultiMajorant MultiDeriv.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The coefficients of the derivative *)
 
-Lemma mps_deriv_bound (n : nat) (i : Fin n) (a : (Fin n -> nat) -> R) (B : nat -> R)
+Lemma mps_deriv_bound `{lem : ExcludedMiddle} `{ua : Univalence}
+    (n : nat) (i : Fin n) (a : (Fin n -> nat) -> R) (B : nat -> R)
   (hB0 : forall m, 0 ≤ B m) (hB : forall β, Rabs (a β) ≤ B (mdeg β)) (α : Fin n -> nat)
   : Rabs (mps_deriv n i a α) ≤ INR (S (mdeg α)) * B (S (mdeg α)).
 Proof.
@@ -81,7 +77,8 @@ Proof.
       rewrite INR_add. pose proof (INR_nonneg (mdeg (fun j => α (inl j)))). linarith.
 Qed.
 
-Lemma INR_S_pow_le (q : R) (h0 : 0 ≤ q) (h1 : q < 1) (m : nat)
+Lemma INR_S_pow_le `{lem : ExcludedMiddle} `{ua : Univalence}
+    (q : R) (h0 : 0 ≤ q) (h1 : q < 1) (m : nat)
   : INR (S m) * pow q m ≤ / (1 - q).
 Proof.
   assert (hq : Rabs q < 1) by (rewrite (Rabs_right _ h0); exact h1).
@@ -91,7 +88,8 @@ Proof.
   - exact (sum_range_le_lim _ (fun k => pow_le q k h0) _ (GP_infinite q hq) (S m)).
 Qed.
 
-Lemma bound_nonneg {n : nat} (a : (Fin n -> nat) -> R) (r M : R) (hr : 0 < r)
+Lemma bound_nonneg `{lem : ExcludedMiddle} `{ua : Univalence}
+    {n : nat} (a : (Fin n -> nat) -> R) (r M : R) (hr : 0 < r)
   (hM : forall α, Rabs (a α) * pow r (mdeg α) ≤ M)
   : 0 ≤ M.
 Proof.
@@ -100,7 +98,8 @@ Proof.
   pose proof (Rmult_le_pos _ _ X X0). linarith.
 Qed.
 
-Theorem mps_deriv_coef_bound {n : nat} (a : (Fin n -> nat) -> R) (r M rho : R)
+Theorem mps_deriv_coef_bound `{lem : ExcludedMiddle} `{ua : Univalence}
+    {n : nat} (a : (Fin n -> nat) -> R) (r M rho : R)
   (hrho : 0 < rho) (hrr : rho < r) (hM : forall α, Rabs (a α) * pow r (mdeg α) ≤ M)
   (i : Fin n) (α : Fin n -> nat)
   : Rabs (mps_deriv n i a α) * pow rho (mdeg α) ≤ M / (r - rho).
@@ -148,7 +147,8 @@ Qed.
 (** * 2. Series with a term [0] in front *)
 
 (** A series with a term [0] put in front has the same sum. *)
-Lemma infinite_sum_cons0 (h : nat -> R) (l : R) (hl : infinite_sum h l)
+Lemma infinite_sum_cons0 `{lem : ExcludedMiddle} `{ua : Univalence}
+    (h : nat -> R) (l : R) (hl : infinite_sum h l)
   : infinite_sum (fun d => match d with O => 0 | S m => h m end) l.
 Proof.
   apply Un_cv_unshift_S. refine (Un_cv_ext (fun N => sum_f_R0 h N) _ _ _ hl).
@@ -160,9 +160,8 @@ Qed.
 
 Section Partial.
 
-  Context `{Funext}.
-
-  Theorem mps_partial {n : nat} (a : (Fin n -> nat) -> R) (r M : R) (hr : 0 < r)
+  Theorem mps_partial `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {n : nat} (a : (Fin n -> nat) -> R) (r M : R) (hr : 0 < r)
     (hM : forall α, Rabs (a α) * pow r (mdeg α) ≤ M) (i : Fin n)
     (f g : fvec (R := R) n -> R)
     (hf : forall x, sum_fin n (fun j => Rabs (x j)) < r -> mps_sum a x (f x))
@@ -237,5 +236,3 @@ Section Partial.
   Qed.
 
 End Partial.
-
-End Classical.

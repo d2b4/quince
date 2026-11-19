@@ -34,33 +34,31 @@ From Quince.Differential Require Import CkOn SmoothOn SmoothOne SmoothLocal Atla
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The step's values *)
 
-Lemma smooth_step_nonpos (t : R) (ht : t ≤ 0) : smooth_step t = 0.
+Lemma smooth_step_nonpos `{lem : ExcludedMiddle} `{ua : Univalence}
+    (t : R) (ht : t ≤ 0) : smooth_step t = 0.
 Proof. rewrite smooth_step_deriv. exact (step_deriv_nonpos 0 t ht). Qed.
 
-Lemma smooth_step_pos_eq (t : R) (ht : 0 < t) : smooth_step t = exp (- / t).
+Lemma smooth_step_pos_eq `{lem : ExcludedMiddle} `{ua : Univalence}
+    (t : R) (ht : 0 < t) : smooth_step t = exp (- / t).
 Proof.
   unfold smooth_step. destruct (Rle_lt_dec t 0) as [h | _]; [|reflexivity].
   destruct (Rlt_not_le _ _ ht h).
 Qed.
 
-Lemma smooth_step_pos (t : R) (ht : 0 < t) : 0 < smooth_step t.
+Lemma smooth_step_pos `{lem : ExcludedMiddle} `{ua : Univalence}
+    (t : R) (ht : 0 < t) : 0 < smooth_step t.
 Proof. rewrite (smooth_step_pos_eq t ht). exact (exp_pos _). Qed.
 
-Lemma smooth_step_nonneg (t : R) : 0 ≤ smooth_step t.
+Lemma smooth_step_nonneg `{lem : ExcludedMiddle} `{ua : Univalence} (t : R) : 0 ≤ smooth_step t.
 Proof.
   destruct (Rle_lt_dec t 0) as [h | h].
   - rewrite (smooth_step_nonpos t h). exact (Rle_refl 0).
   - exact (Rlt_le_incl _ _ (smooth_step_pos t h)).
 Qed.
 
-Lemma smooth_step_le_one (t : R) : smooth_step t ≤ 1.
+Lemma smooth_step_le_one `{lem : ExcludedMiddle} `{ua : Univalence} (t : R) : smooth_step t ≤ 1.
 Proof.
   destruct (Rle_lt_dec t 0) as [h | h].
   - rewrite (smooth_step_nonpos t h). exact (Rlt_le_incl _ _ Rlt_0_1).
@@ -69,7 +67,8 @@ Proof.
 Qed.
 
 (** [h] is positive only where its argument is. *)
-Lemma smooth_step_pos_inv (t : R) (ht : 0 < smooth_step t) : 0 < t.
+Lemma smooth_step_pos_inv `{lem : ExcludedMiddle} `{ua : Univalence}
+    (t : R) (ht : 0 < smooth_step t) : 0 < t.
 Proof.
   destruct (Rle_lt_dec t 0) as [h | h]; [|exact h].
   rewrite (smooth_step_nonpos t h) in ht. destruct (Rlt_irrefl _ ht).
@@ -77,18 +76,19 @@ Qed.
 
 (** * 2. The bump *)
 
-Definition ball_bump {n : nat} (c : fvec (R := R) n) (r : R) (x : fvec (R := R) n) : R
+Definition ball_bump `{lem : ExcludedMiddle} `{ua : Univalence}
+    {n : nat} (c : fvec (R := R) n) (r : R) (x : fvec (R := R) n) : R
   := smooth_step (r * r - dot (x - c) (x - c)).
 
-Example ball_bump_center {n : nat} (c : fvec (R := R) n) (r : R)
+Example ball_bump_center `{lem : ExcludedMiddle} `{ua : Univalence}
+    {n : nat} (c : fvec (R := R) n) (r : R)
   : ball_bump c r c = smooth_step (r * r - dot (c - c) (c - c))
   := idpath.
 
 Section Bump.
 
-  Context `{Funext}.
-
-  Lemma issmoothon_dot_sub {n : nat} (c : fvec (R := R) n)
+  Lemma issmoothon_dot_sub `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {n : nat} (c : fvec (R := R) n)
     : IsSmoothOn (fun _ => Build_HProp Unit) (fun x : fvec (R := R) n => dot (x - c) (x - c)).
   Proof.
     apply (issmoothon_of_isckon _ isopenvec_full). intro K.
@@ -100,7 +100,8 @@ Section Bump.
   Qed.
 
   (** Michor's [h(ε² - |u(z)|²)], on [Rⁿ]. *)
-  Theorem ball_bump_smooth {n : nat} (c : fvec (R := R) n) (r : R) (U : fvec (R := R) n -> HProp)
+  Theorem ball_bump_smooth `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {n : nat} (c : fvec (R := R) n) (r : R) (U : fvec (R := R) n -> HProp)
     : IsSmoothOn U (ball_bump c r).
   Proof.
     apply (issmoothon_subset (fun _ => Build_HProp Unit) U (fun _ _ => tt)).
@@ -117,26 +118,29 @@ Section Bump.
 
 End Bump.
 
-Lemma ball_bump_nonneg {n : nat} (c : fvec (R := R) n) (r : R) (x : fvec (R := R) n)
+Lemma ball_bump_nonneg `{lem : ExcludedMiddle} `{ua : Univalence}
+    {n : nat} (c : fvec (R := R) n) (r : R) (x : fvec (R := R) n)
   : 0 ≤ ball_bump c r x.
 Proof. exact (smooth_step_nonneg _). Qed.
 
-Lemma ball_bump_le_one {n : nat} (c : fvec (R := R) n) (r : R) (x : fvec (R := R) n)
+Lemma ball_bump_le_one `{lem : ExcludedMiddle} `{ua : Univalence}
+    {n : nat} (c : fvec (R := R) n) (r : R) (x : fvec (R := R) n)
   : ball_bump c r x ≤ 1.
 Proof. exact (smooth_step_le_one _). Qed.
 
 (** Positive on the open ball [|x - c|² < r²] … *)
-Lemma ball_bump_pos {n : nat} (c : fvec (R := R) n) (r : R) (x : fvec (R := R) n)
+Lemma ball_bump_pos `{lem : ExcludedMiddle} `{ua : Univalence}
+    {n : nat} (c : fvec (R := R) n) (r : R) (x : fvec (R := R) n)
   (hx : dot (x - c) (x - c) < r * r) : 0 < ball_bump c r x.
 Proof. apply smooth_step_pos. linarith. Qed.
 
 (** … and only there. *)
-Lemma ball_bump_pos_inv {n : nat} (c : fvec (R := R) n) (r : R) (x : fvec (R := R) n)
+Lemma ball_bump_pos_inv `{lem : ExcludedMiddle} `{ua : Univalence}
+    {n : nat} (c : fvec (R := R) n) (r : R) (x : fvec (R := R) n)
   (hx : 0 < ball_bump c r x) : dot (x - c) (x - c) < r * r.
 Proof. pose proof (smooth_step_pos_inv _ hx). linarith. Qed.
 
-Lemma ball_bump_zero {n : nat} (c : fvec (R := R) n) (r : R) (x : fvec (R := R) n)
+Lemma ball_bump_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+    {n : nat} (c : fvec (R := R) n) (r : R) (x : fvec (R := R) n)
   (hx : r * r ≤ dot (x - c) (x - c)) : ball_bump c r x = 0.
 Proof. apply smooth_step_nonpos. linarith. Qed.
-
-End Classical.

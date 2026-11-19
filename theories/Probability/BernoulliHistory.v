@@ -36,11 +36,6 @@ From Quince.Combinatorics Require Import FiniteTypes FiniteClosure FiniteSum
 From Quince.Probability Require Import FiniteSpace.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Histories and their masses *)
 
 (** The histories of [t] draws, the last draw on the right. *)
@@ -69,18 +64,18 @@ Fixpoint hist_mass (p : R) (t : nat) : hist t -> R :=
 
 Section Masses.
 
-  Context (p : R) (hp0 : 0 ≤ p) (hp1 : p ≤ 1).
-
-  Lemma draw_mass_nonneg (b : Bool) : 0 ≤ draw_mass p b.
+  Lemma draw_mass_nonneg `{lem : ExcludedMiddle} `{ua : Univalence}
+      (p : R) (hp0 : 0 ≤ p) (hp1 : p ≤ 1) (b : Bool) : 0 ≤ draw_mass p b.
   Proof.
     destruct b; cbn; linarith.
   Qed.
 
-  Lemma hist_mass_nonneg (t : nat) (w : hist t) : 0 ≤ hist_mass p t w.
+  Lemma hist_mass_nonneg `{lem : ExcludedMiddle} `{ua : Univalence}
+      (p : R) (hp0 : 0 ≤ p) (hp1 : p ≤ 1) (t : nat) (w : hist t) : 0 ≤ hist_mass p t w.
   Proof.
     induction t as [| t IH]; cbn.
     - linarith.
-    - exact (Rmult_le_pos _ _ (IH (fst w)) (draw_mass_nonneg (snd w))).
+    - exact (Rmult_le_pos _ _ (IH (fst w)) (draw_mass_nonneg p hp0 hp1 (snd w))).
   Qed.
 
 End Masses.
@@ -89,14 +84,14 @@ End Masses.
 
 (** A sum over [t + 1] draws is the sum over [t] draws of the two ways
     to extend them. *)
-Lemma fsum_hist_succ (t : nat) (g : hist (S t) -> R)
+Lemma fsum_hist_succ `{ua : Univalence} (t : nat) (g : hist (S t) -> R)
   : fsum g = fsum (fun w : hist t => g (w, true) + g (w, false)).
 Proof.
   refine (fsum_prod (X := hist t) (Y := Bool) g @ _).
   apply fsum_ext; intro w. exact (fsum_bool _).
 Qed.
 
-Lemma hist_mass_sum (p : R) (t : nat) : fsum (hist_mass p t) = 1.
+Lemma hist_mass_sum `{ua : Univalence} (p : R) (t : nat) : fsum (hist_mass p t) = 1.
 Proof.
   induction t as [| t IH].
   - exact (fsum_contr (X := Unit) _).
@@ -105,7 +100,8 @@ Proof.
 Qed.
 
 (** The histories of [t] draws under [p], as a finite probability space. *)
-Definition hist_space (p : R) (hp0 : 0 ≤ p) (hp1 : p ≤ 1) (t : nat) : FinProbSpace
+Definition hist_space `{lem : ExcludedMiddle} `{ua : Univalence}
+    (p : R) (hp0 : 0 ≤ p) (hp1 : p ≤ 1) (t : nat) : FinProbSpace
   := Build_FinProbSpace (hist t) _ (hist_mass p t)
        {| fin_mass_nonneg := hist_mass_nonneg p hp0 hp1 t ;
           fin_mass_sum := hist_mass_sum p t |}.
@@ -113,9 +109,10 @@ Definition hist_space (p : R) (hp0 : 0 ≤ p) (hp1 : p ≤ 1) (t : nat) : FinPro
 (** * 3. The affinity of two masses *)
 
 (** The affinity of two success probabilities. *)
-Definition affinity (p q : R) : R := sqrt (p * q) + sqrt ((1 - p) * (1 - q)).
+Definition affinity `{lem : ExcludedMiddle} `{ua : Univalence}
+    (p q : R) : R := sqrt (p * q) + sqrt ((1 - p) * (1 - q)).
 
-Lemma affinity_nonneg (p q : R) : 0 ≤ affinity p q.
+Lemma affinity_nonneg `{lem : ExcludedMiddle} `{ua : Univalence} (p q : R) : 0 ≤ affinity p q.
 Proof.
   unfold affinity. pose proof (sqrt_pos (p * q)). pose proof (sqrt_pos ((1 - p) * (1 - q))).
   linarith.
@@ -123,11 +120,10 @@ Qed.
 
 Section Affinity.
 
-  Context (p q : R) (hp0 : 0 ≤ p) (hp1 : p ≤ 1) (hq0 : 0 ≤ q) (hq1 : q ≤ 1).
-
   (** The square roots of the products of two histories' masses sum to
       the [t]-th power of the affinity. *)
-  Lemma hist_affinity_sum (t : nat)
+  Lemma hist_affinity_sum `{lem : ExcludedMiddle} `{ua : Univalence}
+      (p q : R) (hp0 : 0 ≤ p) (hp1 : p ≤ 1) (hq0 : 0 ≤ q) (hq1 : q ≤ 1) (t : nat)
     : fsum (fun w : hist t => sqrt (hist_mass p t w * hist_mass q t w)) = pow (affinity p q) t.
   Proof.
     induction t as [| t IH].
@@ -162,9 +158,9 @@ Example draw_mass_success (p : R) : draw_mass p true = p := idpath.
 
 Example hist_one_draw (p : R) : hist_mass p 1 (tt, true) = 1 * p := idpath.
 
-Example hist_space_outcome (p : R) (hp0 : 0 ≤ p) (hp1 : p ≤ 1)
+Example hist_space_outcome `{lem : ExcludedMiddle} `{ua : Univalence}
+    (p : R) (hp0 : 0 ≤ p) (hp1 : p ≤ 1)
   : fp_outcome (hist_space p hp0 hp1 2) = ((Unit * Bool) * Bool)%type := idpath.
 
-Example affinity_self_zero : affinity 0 0 = sqrt (0 * 0) + sqrt ((1 - 0) * (1 - 0)) := idpath.
-
-End Classical.
+Example affinity_self_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+    : affinity 0 0 = sqrt (0 * 0) + sqrt ((1 - 0) * (1 - 0)) := idpath.

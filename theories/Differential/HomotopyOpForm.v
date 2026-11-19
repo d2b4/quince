@@ -32,20 +32,14 @@ From Quince.Differential Require Import Forms FormPartials VecPrepend PrependAlt
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Integrals of forms *)
 
 Section IntegralForm.
 
-  Context `{Funext} {n k : nat}.
-
   (** [I u = ∫₀¹ F t u dt], with each [F t] multilinear and alternating
       on [[0, 1]], is multilinear and alternating. *)
-  Lemma integral_isform (F : R -> (Fin k -> fvec (R := R) n) -> R)
+  Lemma integral_isform `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {n k : nat} (F : R -> (Fin k -> fvec (R := R) n) -> R)
     (I : (Fin k -> fvec (R := R) n) -> R)
     (hF : forall t, 0 ≤ t -> t ≤ 1
           -> IsMultilinear (R := R) (M := fun _ => fvec (R := R) n) (F t) * IsAlternating (F t))
@@ -78,24 +72,24 @@ End IntegralForm.
 
 Section Partials.
 
-  Context `{Funext} {n k : nat} (U : fvec (R := R) n -> HProp)
-    (oU : IsOpenVec U) (x0 : fvec (R := R) n) (sU : IsStarShaped U x0)
-    (w : form n k.+1) (hw : IsFormOn U w)
-    (P : list (Fin n) -> form n k.+1) (hP : IsFormPartialsOn U 1 w P).
-
   (** The integrand of [K w]'s partial along [j] at [x]. *)
-  Definition homotopy_op_partial_integrand (j : Fin n) (x : fvec (R := R) n)
+  Definition homotopy_op_partial_integrand
+      {n k : nat} (x0 : fvec (R := R) n) (w : form n k.+1) (P : list (Fin n) -> form n k.+1)
+      (j : Fin n) (x : fvec (R := R) n)
     (v : Fin k -> fvec (R := R) n) (t : R) : R
     := pow t k * (t * P [j] (radial_point x0 x t) (fprepend (x - x0) v)
                   + w (radial_point x0 x t) (fprepend (fbasis n j) v)).
 
-  Lemma homotopy_op_partials_isform (Q : Fin n -> form n k)
+  Lemma homotopy_op_partials_isform `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {n k : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
+      (x0 : fvec (R := R) n) (sU : IsStarShaped U x0) (w : form n k.+1) (hw : IsFormOn U w)
+      (P : list (Fin n) -> form n k.+1) (hP : IsFormPartialsOn U 1 w P) (Q : Fin n -> form n k)
     (hQ : forall x, U x -> forall v j,
-            is_integral (homotopy_op_partial_integrand j x v) 0 1 (Q j x v))
+            is_integral (homotopy_op_partial_integrand x0 w P j x v) 0 1 (Q j x v))
     (j : Fin n) : IsFormOn U (Q j).
   Proof.
     intros x ux.
-    refine (integral_isform (fun t u => homotopy_op_partial_integrand j x u t) (Q j x) _
+    refine (integral_isform (fun t u => (homotopy_op_partial_integrand x0 w P) j x u t) (Q j x) _
               (fun u => homotopy_op_partial_integrable U oU x0 sU w P hP x ux u j)
               (fun u => hQ x ux u j)).
     intros t h0 h1.
@@ -122,11 +116,15 @@ Section Partials.
   Qed.
 
   (** A [Q] that gives [K w]'s partials on [U] has the integrals as values. *)
-  Lemma homotopy_op_partials_value (Kw : form n k) (hK : IsHomotopyOp U x0 w Kw)
+  Lemma homotopy_op_partials_value `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {n k : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
+      (x0 : fvec (R := R) n) (sU : IsStarShaped U x0) (w : form n k.+1) (hw : IsFormOn U w)
+      (P : list (Fin n) -> form n k.+1) (hP : IsFormPartialsOn U 1 w P)
+      (Kw : form n k) (hK : IsHomotopyOp U x0 w Kw)
     (Q : Fin n -> form n k)
     (hQ : forall x, U x -> forall v j, rpartial (fun y => Kw y v) x j (Q j x v))
     : forall x, U x -> forall v j,
-      is_integral (homotopy_op_partial_integrand j x v) 0 1 (Q j x v).
+      is_integral (homotopy_op_partial_integrand x0 w P j x v) 0 1 (Q j x v).
   Proof.
     intros x ux v j.
     destruct (homotopy_op_partials_exist U oU x0 sU w P hP) as [Q' hQ'].
@@ -146,5 +144,3 @@ Example homotopy_op_partial_integrand_at {n k : nat} (x0 : fvec (R := R) n) (w :
     = pow 0 k * (0 * P [j] (radial_point x0 x 0) (fprepend (x - x0) v)
                  + w (radial_point x0 x 0) (fprepend (fbasis n j) v))
   := idpath.
-
-End Classical.

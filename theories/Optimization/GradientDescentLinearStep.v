@@ -50,11 +50,6 @@ From Quince.Optimization Require Import Smooth GradientDescent GradientDescentLi
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The step and its iterates *)
 
 (** [x - γ g x]. *)
@@ -71,9 +66,8 @@ Fixpoint gds_iter {n : nat} (gamma : R) (g : fvec (R := R) n -> fvec n) (x0 : fv
 
 Section GradientDescentLinearStep.
 
-  Context `{Funext}.
-
-  Lemma gds_step_sub {n : nat} (gamma : R) (g : fvec (R := R) n -> fvec n) (x z : fvec n)
+  Lemma gds_step_sub `{ua : Univalence}
+      `{H : Funext} {n : nat} (gamma : R) (g : fvec (R := R) n -> fvec n) (x z : fvec n)
     : gds_step gamma g x - z = scalar 1 (x - z) + scalar (- gamma) (g x).
   Proof.
     apply path_forall; intro i.
@@ -82,7 +76,8 @@ Section GradientDescentLinearStep.
   Qed.
 
   (** [γ ≤ 1/L] as [L γ ≤ 1]. *)
-  Lemma step_mul_le_one (L gamma : R) (hL : 0 < L) (hgL : gamma ≤ / L) : L * gamma ≤ 1.
+  Lemma step_mul_le_one `{lem : ExcludedMiddle} `{ua : Univalence}
+      (L gamma : R) (hL : 0 < L) (hgL : gamma ≤ / L) : L * gamma ≤ 1.
   Proof.
     pose proof (Rmult_le_compat_l L _ _ (Rlt_le_incl _ _ hL) hgL) as h.
     assert (e : L * / L = 1) by (cfield_paths; repeat split; positivity).
@@ -93,7 +88,8 @@ Section GradientDescentLinearStep.
 
   (** The descent lemma at [x⁺] gives
       [f x⁺ ≤ f x - γ/2 |g x|² - γ/2 (1 - L γ) |g x|²]. *)
-  Theorem gds_decrease {n : nat} (L gamma : R) (hL : 0 < L) (hg0 : 0 ≤ gamma)
+  Theorem gds_decrease `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {n : nat} (L gamma : R) (hL : 0 < L) (hg0 : 0 ≤ gamma)
     (hgL : gamma ≤ / L) (f : fvec (R := R) n -> R) (g : fvec n -> fvec n)
     (hf : IsSmoothVec L f g) (x : fvec n)
     : f (gds_step gamma g x) ≤ f x - gamma / 2 * dot (g x) (g x).
@@ -119,7 +115,8 @@ Section GradientDescentLinearStep.
 
   (** * 3. The rate under PL *)
 
-  Lemma rate_step_nonneg (L mu gamma : R) (hL : 0 < L) (hg0 : 0 ≤ gamma)
+  Lemma rate_step_nonneg `{lem : ExcludedMiddle} `{ua : Univalence}
+      (L mu gamma : R) (hL : 0 < L) (hg0 : 0 ≤ gamma)
     (hgL : gamma ≤ / L) (hmuL : mu ≤ L)
     : 0 ≤ 1 - gamma * mu.
   Proof.
@@ -129,7 +126,8 @@ Section GradientDescentLinearStep.
     rewrite e in h2. linarith.
   Qed.
 
-  Theorem gds_step_pl {n : nat} (L mu fs gamma : R) (hL : 0 < L) (hg0 : 0 ≤ gamma)
+  Theorem gds_step_pl `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {n : nat} (L mu fs gamma : R) (hL : 0 < L) (hg0 : 0 ≤ gamma)
     (hgL : gamma ≤ / L) (f : fvec (R := R) n -> R) (g : fvec n -> fvec n)
     (hf : IsSmoothVec L f g) (hpl : IsPLVec mu f g fs) (x : fvec n)
     : f (gds_step gamma g x) - fs ≤ (1 - gamma * mu) * (f x - fs).
@@ -144,7 +142,8 @@ Section GradientDescentLinearStep.
   Qed.
 
   (** Theorem 3.9 of Garrigos and Gower, at any level [fs]. *)
-  Theorem gds_linear_pl {n : nat} (L mu fs gamma : R) (hL : 0 < L) (hg0 : 0 ≤ gamma)
+  Theorem gds_linear_pl `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {n : nat} (L mu fs gamma : R) (hL : 0 < L) (hg0 : 0 ≤ gamma)
     (hgL : gamma ≤ / L) (hmuL : mu ≤ L) (f : fvec (R := R) n -> R) (g : fvec n -> fvec n)
     (hf : IsSmoothVec L f g) (hpl : IsPLVec mu f g fs) (x0 : fvec n) (t : nat)
     : f (gds_iter gamma g x0 t) - fs ≤ pow (1 - gamma * mu) t * (f x0 - fs).
@@ -159,7 +158,8 @@ Section GradientDescentLinearStep.
       refine (Rle_rewrite_r _ (Rle_trans _ _ _ h h2)). cring_paths.
   Qed.
 
-  Corollary gds_linear_strongly_convex {n : nat} (L mu gamma : R) (hL : 0 < L)
+  Corollary gds_linear_strongly_convex `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {n : nat} (L mu gamma : R) (hL : 0 < L)
     (hmu : 0 < mu) (hg0 : 0 ≤ gamma) (hgL : gamma ≤ / L) (hmuL : mu ≤ L)
     (f : fvec (R := R) n -> R) (g : fvec n -> fvec n) (hf : IsSmoothVec L f g)
     (hs : IsStronglyConvexVec mu f g) (x0 xs : fvec n) (t : nat)
@@ -176,7 +176,8 @@ Section GradientDescentLinearStep.
       [2γ A + γ² B + 2γ (1 - L γ) D] for [A = a - D - μ/2 b ≥ 0], by
       strong convexity, and [B = 2L D - c ≥ 0], by the decrease at the
       step [1/L] and minimality: the first-order proof of Theorem 3.6. *)
-  Theorem gds_step_contract {n : nat} (L mu gamma : R) (hL : 0 < L) (hg0 : 0 ≤ gamma)
+  Theorem gds_step_contract `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {n : nat} (L mu gamma : R) (hL : 0 < L) (hg0 : 0 ≤ gamma)
     (hgL : gamma ≤ / L) (f : fvec (R := R) n -> R) (g : fvec n -> fvec n)
     (hf : IsSmoothVec L f g) (hs : IsStronglyConvexVec mu f g)
     (xs : fvec n) (hmin : forall y, f xs ≤ f y) (x : fvec n)
@@ -217,7 +218,8 @@ Section GradientDescentLinearStep.
   Qed.
 
   (** Theorem 3.6 of Garrigos and Gower. *)
-  Corollary gds_linear_distance {n : nat} (L mu gamma : R) (hL : 0 < L) (hg0 : 0 ≤ gamma)
+  Corollary gds_linear_distance `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {n : nat} (L mu gamma : R) (hL : 0 < L) (hg0 : 0 ≤ gamma)
     (hgL : gamma ≤ / L) (hmuL : mu ≤ L) (f : fvec (R := R) n -> R) (g : fvec n -> fvec n)
     (hf : IsSmoothVec L f g) (hs : IsStronglyConvexVec mu f g) (xs : fvec n)
     (hmin : forall y, f xs ≤ f y) (x0 : fvec n) (t : nat)
@@ -240,7 +242,8 @@ End GradientDescentLinearStep.
 (** * 5. The step [1/L] *)
 
 (** At [γ = 1/L] the iterates are [gd_iter]'s. *)
-Lemma gds_iter_inv {n : nat} (L : R) (g : fvec (R := R) n -> fvec n) (x0 : fvec n) (t : nat)
+Lemma gds_iter_inv `{lem : ExcludedMiddle} `{ua : Univalence}
+    {n : nat} (L : R) (g : fvec (R := R) n -> fvec n) (x0 : fvec n) (t : nat)
   : gds_iter (/ L) g x0 t = gd_iter L g x0 t.
 Proof.
   induction t as [| t IH].
@@ -250,15 +253,15 @@ Qed.
 
 Section StepInv.
 
-  Context `{Funext}.
-
-  Local Lemma inv_le_inv (L : R) (hL : 0 < L) : 0 ≤ / L.
+  Local Lemma inv_le_inv `{lem : ExcludedMiddle} `{ua : Univalence} (L : R) (hL : 0 < L) : 0 ≤ / L.
   Proof. exact (Rlt_le_incl _ _ (Rinv_pos _ hL)). Qed.
 
-  Local Lemma rate_inv (L mu : R) : 1 - / L * mu = 1 - mu / L.
+  Local Lemma rate_inv `{lem : ExcludedMiddle} `{ua : Univalence}
+      (L mu : R) : 1 - / L * mu = 1 - mu / L.
   Proof. cring_paths. Qed.
 
-  Theorem gd_step_pl {n : nat} (L mu fs : R) (hL : 0 < L) (f : fvec (R := R) n -> R)
+  Theorem gd_step_pl `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {n : nat} (L mu fs : R) (hL : 0 < L) (f : fvec (R := R) n -> R)
     (g : fvec n -> fvec n) (hf : IsSmoothVec L f g) (hpl : IsPLVec mu f g fs) (x : fvec n)
     : f (gd_step L g x) - fs ≤ (1 - mu / L) * (f x - fs).
   Proof.
@@ -266,14 +269,16 @@ Section StepInv.
     exact (gds_step_pl L mu fs (/ L) hL (inv_le_inv L hL) (Rle_refl _) f g hf hpl x).
   Qed.
 
-  Lemma rate_nonneg (L mu : R) (hL : 0 < L) (hmuL : mu ≤ L) : 0 ≤ 1 - mu / L.
+  Lemma rate_nonneg `{lem : ExcludedMiddle} `{ua : Univalence}
+      (L mu : R) (hL : 0 < L) (hmuL : mu ≤ L) : 0 ≤ 1 - mu / L.
   Proof.
     rewrite <- rate_inv. exact (rate_step_nonneg L mu (/ L) hL (inv_le_inv L hL) (Rle_refl _) hmuL).
   Qed.
 
   (** Theorem 3.9 at Remark 3.7's step, and Karimi, Nutini and Schmidt's
       Theorem 1. *)
-  Theorem gd_linear_pl {n : nat} (L mu fs : R) (hL : 0 < L) (hmuL : mu ≤ L)
+  Theorem gd_linear_pl `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {n : nat} (L mu fs : R) (hL : 0 < L) (hmuL : mu ≤ L)
     (f : fvec (R := R) n -> R) (g : fvec n -> fvec n) (hf : IsSmoothVec L f g)
     (hpl : IsPLVec mu f g fs) (x0 : fvec n) (t : nat)
     : f (gd_iter L g x0 t) - fs ≤ pow (1 - mu / L) t * (f x0 - fs).
@@ -282,7 +287,8 @@ Section StepInv.
     exact (gds_linear_pl L mu fs (/ L) hL (inv_le_inv L hL) (Rle_refl _) hmuL f g hf hpl x0 t).
   Qed.
 
-  Corollary gd_linear_strongly_convex {n : nat} (L mu : R) (hL : 0 < L) (hmu : 0 < mu)
+  Corollary gd_linear_strongly_convex `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {n : nat} (L mu : R) (hL : 0 < L) (hmu : 0 < mu)
     (hmuL : mu ≤ L) (f : fvec (R := R) n -> R) (g : fvec n -> fvec n)
     (hf : IsSmoothVec L f g) (hs : IsStronglyConvexVec mu f g) (x0 xs : fvec n) (t : nat)
     : f (gd_iter L g x0 t) - f xs ≤ pow (1 - mu / L) t * (f x0 - f xs).
@@ -290,7 +296,8 @@ Section StepInv.
     exact (gd_linear_pl L mu (f xs) hL hmuL f g hf (pl_of_strongly_convex mu hmu f g hs xs) x0 t).
   Qed.
 
-  Theorem gd_step_contract {n : nat} (L mu : R) (hL : 0 < L) (f : fvec (R := R) n -> R)
+  Theorem gd_step_contract `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {n : nat} (L mu : R) (hL : 0 < L) (f : fvec (R := R) n -> R)
     (g : fvec n -> fvec n) (hf : IsSmoothVec L f g) (hs : IsStronglyConvexVec mu f g)
     (xs : fvec n) (hmin : forall y, f xs ≤ f y) (x : fvec n)
     : dot (gd_step L g x - xs) (gd_step L g x - xs) ≤ (1 - mu / L) * dot (x - xs) (x - xs).
@@ -300,7 +307,8 @@ Section StepInv.
   Qed.
 
   (** Theorem 3.6 at Remark 3.7's step. *)
-  Corollary gd_linear_distance {n : nat} (L mu : R) (hL : 0 < L) (hmuL : mu ≤ L)
+  Corollary gd_linear_distance `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {n : nat} (L mu : R) (hL : 0 < L) (hmuL : mu ≤ L)
     (f : fvec (R := R) n -> R) (g : fvec n -> fvec n) (hf : IsSmoothVec L f g)
     (hs : IsStronglyConvexVec mu f g) (xs : fvec n) (hmin : forall y, f xs ≤ f y)
     (x0 : fvec n) (t : nat)
@@ -321,16 +329,15 @@ Example gds_iter_two {n : nat} (gamma : R) (g : fvec (R := R) n -> fvec n) (x0 :
   := idpath.
 
 (** At [γ = 1/L] the step is [gd_step]. *)
-Example gds_step_inv {n : nat} (L : R) (g : fvec (R := R) n -> fvec n) (x : fvec n)
+Example gds_step_inv `{lem : ExcludedMiddle} `{ua : Univalence}
+    {n : nat} (L : R) (g : fvec (R := R) n -> fvec n) (x : fvec n)
   : gds_step (/ L) g x = gd_step L g x
   := idpath.
 
 (** On [f x = |x|² / 2], with gradient [x], the step [γ] scales by [1 - γ]. *)
-Example gds_step_quadratic `{Funext} {n : nat} (gamma : R) (x : fvec (R := R) n)
+Example gds_step_quadratic `{ua : Univalence} `{Funext} {n : nat} (gamma : R) (x : fvec (R := R) n)
   : gds_step gamma (fun y => y) x = scalar (1 - gamma) x.
 Proof.
   apply path_forall; intro i.
   change (x i + - (gamma * x i) = (1 - gamma) * x i). cring_paths.
 Qed.
-
-End Classical.

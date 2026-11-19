@@ -57,23 +57,18 @@ From Quince.Complexity Require Import Asymptotic AkraBazziExponent LeightonLemma
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. [T] bounded on a compact *)
 
 Section Bounded.
-  Context (k : nat) (a : nat -> R) (y : nat -> R -> R) (g T : R -> R) (x0 m0 M0 Mg Y : R)
-    (ha : forall i, (i < k)%nat -> 0 < a i) (hA : 0 < sum_range a k)
-    (hg0 : forall x, 1 ≤ x -> 0 ≤ g x) (hgY : forall x, 1 ≤ x -> x ≤ Y -> g x ≤ Mg)
-    (hm0 : 0 < m0) (hbase : forall x, 1 ≤ x -> x ≤ x0 -> prod (m0 ≤ T x) (T x ≤ M0))
-    (hy : forall x i, x0 < x -> (i < k)%nat -> prod (1 ≤ y i x) (y i x ≤ x - 1))
-    (hrec : forall x, x0 < x -> T x = sum_range (fun i => a i * T (y i x)) k + g x).
 
   (** On [[1, x₀ + n] ∩ (-∞, Y]], [T] lies between positive constants. *)
-  Lemma recurrence_bounded (n : nat)
+  Lemma recurrence_bounded `{lem : ExcludedMiddle} `{ua : Univalence}
+      (k : nat) (a : nat -> R) (y : nat -> R -> R) (g T : R -> R) (x0 m0 M0 Mg Y : R)
+      (ha : forall i, (i < k)%nat -> 0 < a i) (hA : 0 < sum_range a k)
+      (hg0 : forall x, 1 ≤ x -> 0 ≤ g x) (hgY : forall x, 1 ≤ x -> x ≤ Y -> g x ≤ Mg) (hm0 : 0 < m0)
+      (hbase : forall x, 1 ≤ x -> x ≤ x0 -> prod (m0 ≤ T x) (T x ≤ M0))
+      (hy : forall x i, x0 < x -> (i < k)%nat -> prod (1 ≤ y i x) (y i x ≤ x - 1))
+      (hrec : forall x, x0 < x -> T x = sum_range (fun i => a i * T (y i x)) k + g x) (n : nat)
     : {m : R & {M : R & prod (0 < m) (forall x, 1 ≤ x -> x ≤ x0 + INR n -> x ≤ Y
         -> prod (m ≤ T x) (T x ≤ M))}}.
   Proof.
@@ -105,7 +100,8 @@ Section Bounded.
 End Bounded.
 
 (** [Σ_{i<k} a i b i^p = 1] with every [a i > 0] forces [Σ_{i<k} a i > 0]. *)
-Lemma ab_sum_a_pos (k : nat) (a b : nat -> R) (p : R) (ha : forall i, (i < k)%nat -> 0 < a i)
+Lemma ab_sum_a_pos `{lem : ExcludedMiddle} `{ua : Univalence}
+    (k : nat) (a b : nat -> R) (p : R) (ha : forall i, (i < k)%nat -> 0 < a i)
   (hp : ab_sum k a b p = 1) : 0 < sum_range a k.
 Proof.
   destruct (range_bounds k (fun i => Rpower (b i) p) (fun i _ => Rpower_pos (b i) p))
@@ -122,7 +118,7 @@ Qed.
 (** * 2. [g] bounded on a compact *)
 
 (** An integrable [g(u) / u^(p+1)] on [[1, Y]] bounds [g] there. *)
-Lemma ab_g_bounded (p : R) (g : R -> R) (Y : R)
+Lemma ab_g_bounded `{lem : ExcludedMiddle} `{ua : Univalence} (p : R) (g : R -> R) (Y : R)
   (pr : Riemann_integrable (ab_integrand g p) 1 Y)
   : merely {Mg : R & forall x, 1 ≤ x -> x ≤ Y -> g x ≤ Mg}.
 Proof.
@@ -143,28 +139,26 @@ Qed.
 (** * 3. The theorem *)
 
 Section Theorem2.
-  Context (k : nat) (a b : nat -> R) (h : nat -> R -> R) (p eps : R) (g T G : R -> R)
-    (x0 c1 c2 m0 M0 : R)
-    (ha : forall i, (i < k)%nat -> 0 < a i)
-    (hb0 : forall i, (i < k)%nat -> 0 < b i) (hb1 : forall i, (i < k)%nat -> b i < 1)
-    (hp : ab_sum k a b p = 1)
-    (hg0 : forall x, 1 ≤ x -> 0 ≤ g x)
-    (hint : forall x, 1 ≤ x -> Riemann_integrable (ab_integrand g p) 1 x)
-    (hG : forall x (h : Riemann_integrable (ab_integrand g p) 1 x),
-      G x = RiemannInt _ 1 x h)
-    (hx0 : 1 ≤ x0)
-    (hy : forall x i, x0 < x -> (i < k)%nat
-      -> prod (1 ≤ b i * x + h i x) (b i * x + h i x ≤ x - 1))
-    (heps : 0 < eps)
-    (hh : forall x i, x0 ≤ x -> (i < k)%nat -> Rabs (h i x) ≤ x * Rpower (ln x) (- (1 + eps)))
-    (hc1 : 0 < c1) (hc2 : 0 < c2)
-    (hg : forall x i u, x0 < x -> (i < k)%nat -> b i * x + h i x ≤ u -> u ≤ x
-      -> prod (c1 * g x ≤ g u) (g u ≤ c2 * g x))
-    (hm0 : 0 < m0) (hbase : forall x, 1 ≤ x -> x ≤ x0 -> prod (m0 ≤ T x) (T x ≤ M0))
-    (hrec : forall x, x0 < x -> T x = sum_range (fun i => a i * T (b i * x + h i x)) k + g x).
 
   (** Leighton's Theorem 2. *)
-  Theorem leighton_theorem2
+  Theorem leighton_theorem2 `{lem : ExcludedMiddle} `{ua : Univalence}
+      (k : nat) (a b : nat -> R) (h : nat -> R -> R) (p eps : R) (g T G : R -> R)
+      (x0 c1 c2 m0 M0 : R) (ha : forall i, (i < k)%nat -> 0 < a i)
+      (hb0 : forall i, (i < k)%nat -> 0 < b i) (hb1 : forall i, (i < k)%nat -> b i < 1)
+      (hp : ab_sum k a b p = 1) (hg0 : forall x, 1 ≤ x -> 0 ≤ g x)
+      (hint : forall x, 1 ≤ x -> Riemann_integrable (ab_integrand g p) 1 x)
+      (hG : forall x (h : Riemann_integrable (ab_integrand g p) 1 x),
+      G x = RiemannInt _ 1 x h)
+      (hx0 : 1 ≤ x0)
+      (hy : forall x i, x0 < x -> (i < k)%nat
+      -> prod (1 ≤ b i * x + h i x) (b i * x + h i x ≤ x - 1))
+      (heps : 0 < eps)
+      (hh : forall x i, x0 ≤ x -> (i < k)%nat -> Rabs (h i x) ≤ x * Rpower (ln x) (- (1 + eps)))
+      (hc1 : 0 < c1) (hc2 : 0 < c2)
+      (hg : forall x i u, x0 < x -> (i < k)%nat -> b i * x + h i x ≤ u -> u ≤ x
+      -> prod (c1 * g x ≤ g u) (g u ≤ c2 * g x))
+      (hm0 : 0 < m0) (hbase : forall x, 1 ≤ x -> x ≤ x0 -> prod (m0 ≤ T x) (T x ≤ M0))
+      (hrec : forall x, x0 < x -> T x = sum_range (fun i => a i * T (b i * x + h i x)) k + g x)
     : big_theta (fun n => T (INR n)) (fun n => ab_bound p G (INR n)).
   Proof.
     destruct (range_bounds k b hb0) as [mb [Mb [[hmb _] hrb]]].
@@ -223,5 +217,3 @@ Section Theorem2.
               (fun x hx => hrec x ltac:(linarith))).
   Qed.
 End Theorem2.
-
-End Classical.

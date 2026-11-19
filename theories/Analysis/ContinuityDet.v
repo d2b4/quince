@@ -25,20 +25,14 @@ From Quince.Analysis Require Import FrechetDerivative ContinuityVec.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section ContinuityDet.
-
-  Context `{Funext}.
 
   (** * 1. Products *)
 
   (** A finite product of real maps continuous at [x] is continuous at
       [x]. *)
-  Lemma continuous_at_vec_prod_fin {n k : nat} (F : Fin k -> fvec (R := R) n -> R)
+  Lemma continuous_at_vec_prod_fin `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {n k : nat} (F : Fin k -> fvec (R := R) n -> R)
     (x : fvec n) (cF : forall l, continuous_at_vec (fun z (_ : Fin 1) => F l z) x)
     : continuous_at_vec (fun z (_ : Fin 1) => prod_fin k (fun l => F l z)) x.
   Proof.
@@ -51,7 +45,8 @@ Section ContinuityDet.
   (** * 2. The determinant *)
 
   (** [z ↦ det (M z)] is continuous at [x] when every row of [M] is. *)
-  Theorem continuous_at_vec_det {n m : nat} (M : fvec (R := R) m -> matrix (R := R) n n)
+  Theorem continuous_at_vec_det `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {n m : nat} (M : fvec (R := R) m -> matrix (R := R) n n)
     (x : fvec m) (cM : forall i, continuous_at_vec (fun z => M z i) x)
     : continuous_at_vec (fun z (_ : Fin 1) => det (M z)) x.
   Proof.
@@ -71,9 +66,8 @@ End ContinuityDet.
 
 (** * 3. Examples *)
 
-Example continuous_at_vec_det_const `{Funext} {n m : nat} (A : matrix (R := R) n n)
+Example continuous_at_vec_det_const `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{Funext} {n m : nat} (A : matrix (R := R) n n)
   (x : fvec (R := R) m)
   : continuous_at_vec (fun _ (_ : Fin 1) => det A) x
   := continuous_at_vec_det (fun _ => A) x (fun i => continuous_at_vec_const (A i) x).
-
-End Classical.

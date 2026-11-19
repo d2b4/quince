@@ -31,11 +31,6 @@ From Quince.LinearAlgebra Require Import VectorSpace DotProduct Householder Inve
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** Natural numbers as a commutative monoid under addition, here only;
     Numbers registers the same operations globally, one layer up. *)
 #[local] Instance plus_nat_rank_conj : Plus nat := nat_add.
@@ -101,11 +96,10 @@ Qed.
 
 Section Conjugates.
 
-  Context `{Funext}.
-
   #[local] Existing Instance R_decpaths.
 
-  Lemma orthogonal_col_nonzero {n : nat} (Q : matrix (R := R) n n) (hQ : matrix_orthogonal Q)
+  Lemma orthogonal_col_nonzero `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {n : nat} (Q : matrix (R := R) n n) (hQ : matrix_orthogonal Q)
     (j : Fin n) : ~ (forall u, matrix_col Q j u = 0).
   Proof.
     intro z. apply R1_neq_R0.
@@ -116,7 +110,8 @@ Section Conjugates.
 
   (** [M qⱼ = wⱼ qⱼ] for the columns of an orthogonal [Q] gives
       [M = Q diag(w) Qᵀ]. *)
-  Lemma conj_diag_of_cols {n : nat} (Q : matrix (R := R) n n) (hQ : matrix_orthogonal Q)
+  Lemma conj_diag_of_cols `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {n : nat} (Q : matrix (R := R) n n) (hQ : matrix_orthogonal Q)
     (w : fvec n) (M : matrix n n)
     (h : forall u j, matrix_apply M (matrix_col Q j) u = w j * Q u j)
     : M = matrix_mult Q (matrix_mult (matrix_diag w) (matrix_transpose Q)).
@@ -130,7 +125,8 @@ Section Conjugates.
     apply sum_fin_ext; intro m. rewrite h. cring_paths.
   Qed.
 
-  Lemma rank_le_span {m n l : nat} (B : matrix (R := R) m n) (ws : Fin l -> fvec m)
+  Lemma rank_le_span `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {m n l : nat} (B : matrix (R := R) m n) (ws : Fin l -> fvec m)
     (h : forall x, span ws (matrix_apply B x)) : (matrix_rank B <= l)%nat.
   Proof.
     refine (lin_indep_le_span (mb_image _ (bases B)) ws (fst (mb_image_basis _ (bases B))) _).
@@ -139,7 +135,8 @@ Section Conjugates.
   Qed.
 
   (** [c q qᵀ] has rank at most one, and [0 · q qᵀ] rank zero. *)
-  Lemma rank_outer_le_one {n : nat} (c : R) (q : fvec (R := R) n)
+  Lemma rank_outer_le_one `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {n : nat} (c : R) (q : fvec (R := R) n)
     : leq (matrix_rank (fun u v => c * (q u * q v))) 1.
   Proof.
     apply (rank_le_span _ (fun _ : Fin 1 => q)). intro x.
@@ -153,7 +150,8 @@ Section Conjugates.
     rewrite e. apply submodule_scalar; [exact _ |]. exact (span_in (fun _ : Fin 1 => q) (inr tt)).
   Qed.
 
-  Lemma rank_outer_zero {n : nat} (q : fvec (R := R) n)
+  Lemma rank_outer_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {n : nat} (q : fvec (R := R) n)
     : leq (matrix_rank (fun u v => 0 * (q u * q v))) 0.
   Proof.
     apply (rank_le_span _ (fun j : Fin 0 => Empty_rec j)). intro x.
@@ -166,7 +164,8 @@ Section Conjugates.
   Qed.
 
   (** [Q Dᵢ Qᵀ] has rank at most the size of [b⁻¹(i)]. *)
-  Lemma rank_conj_indicator {k n : nat} (Q : matrix (R := R) n n) (b : Fin n -> Fin k) (i : Fin k)
+  Lemma rank_conj_indicator `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {k n : nat} (Q : matrix (R := R) n n) (b : Fin n -> Fin k) (i : Fin k)
     : (matrix_rank (matrix_mult Q (matrix_mult (matrix_diag (fun j => kronecker k (b j) i))
                                                 (matrix_transpose Q)))
        <= sum_fin n (fun j => kronecker (R := nat) k (b j) i))%nat.
@@ -181,5 +180,3 @@ Section Conjugates.
   Qed.
 
 End Conjugates.
-
-End Classical.

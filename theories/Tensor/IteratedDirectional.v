@@ -41,11 +41,6 @@ From Quince.Tensor Require Import Shape TensorArray ArrayForm IteratedPartials H
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** The vectors [v, ..., v], [k] times. *)
 Definition repeat_vec {n : nat} (k : nat) (v : fvec (R := R) n) : Fin k -> fvec n := fun _ => v.
 
@@ -55,13 +50,11 @@ Example repeat_vec_at {n : nat} (k : nat) (v : fvec (R := R) n) (l : Fin k)
 
 Section IteratedDirectional.
 
-  Context `{fe : Funext}.
-
   (** * 1. Combinations of arrays under a derivative *)
 
   (** When every entry of a family of arrays has a derivative, the
       form of the arrays has the form of the derivatives. *)
-  Theorem derivable_array_form {n : nat} (k : nat)
+  Theorem derivable_array_form `{lem : ExcludedMiddle} `{ua : Univalence} {n : nat} (k : nat)
     (A : R -> tensor_array (R := R) (shape_repeat k n)) (B : tensor_array (shape_repeat k n))
     (t : R) (hA : forall a, derivable_pt_lim (fun s => A s a) t (B a)) (v : Fin k -> fvec n)
     : derivable_pt_lim (fun s => array_form k (A s) v) t (array_form k B v).
@@ -77,7 +70,8 @@ Section IteratedDirectional.
 
   (** A partial of order below [K] has, along [v], the directional
       derivative [Σ vᵢ ∂ᵢ P w]. *)
-  Theorem partials_directional {n : nat} (K : nat) (f : fvec (R := R) n -> R)
+  Theorem partials_directional `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{fe : Funext} {n : nat} (K : nat) (f : fvec (R := R) n -> R)
     (P : list (Fin n) -> fvec (R := R) n -> R) (hP : IsIteratedPartials K f P)
     (hc : PartialsContinuous K P) (w : list (Fin n)) (hw : (length w < K)%nat) (y v : fvec n)
     : derivable_pt_lim (fun t => P w (y + scalar t v)) 0 (dot (fun i => P (i :: w) y) v).
@@ -92,7 +86,8 @@ Section IteratedDirectional.
   (** For [k < K], the derivative form of order [k] on [v₁, ..., vₖ]
       has, along [v], the derivative form of order [k + 1] on
       [v₁, ..., vₖ, v]. *)
-  Theorem derivative_form_directional {n : nat} (K : nat) (f : fvec (R := R) n -> R)
+  Theorem derivative_form_directional `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{fe : Funext} {n : nat} (K : nat) (f : fvec (R := R) n -> R)
     (P : list (Fin n) -> fvec (R := R) n -> R) (hP : IsIteratedPartials K f P)
     (hc : PartialsContinuous K P) (k : nat) (hk : (k < K)%nat) (y : fvec n)
     (v : Fin (S k) -> fvec n)
@@ -111,7 +106,8 @@ Section IteratedDirectional.
 
   (** Of order zero: [f] has, along [v], the derivative form of order
       one. *)
-  Corollary derivative_form_one_directional {n : nat} (K : nat) (f : fvec (R := R) n -> R)
+  Corollary derivative_form_one_directional `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{fe : Funext} {n : nat} (K : nat) (f : fvec (R := R) n -> R)
     (P : list (Fin n) -> fvec (R := R) n -> R) (hP : IsIteratedPartials K f P)
     (hc : PartialsContinuous K P) (hK : (0 < K)%nat) (y v : fvec n)
     : derivable_pt_lim (fun t => f (y + scalar t v)) 0 (derivative_form P 1%nat y (repeat_vec 1 v)).
@@ -124,7 +120,8 @@ Section IteratedDirectional.
 
   (** For [k < K], the derivative of [t ↦ D^k f(y + t v)(v, ..., v)] at
       [t] is [D^{k+1} f(y + t v)(v, ..., v)]. *)
-  Theorem derivative_form_line {n : nat} (K : nat) (f : fvec (R := R) n -> R)
+  Theorem derivative_form_line `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{fe : Funext} {n : nat} (K : nat) (f : fvec (R := R) n -> R)
     (P : list (Fin n) -> fvec (R := R) n -> R) (hP : IsIteratedPartials K f P)
     (hc : PartialsContinuous K P) (k : nat) (hk : (k < K)%nat) (y v : fvec n) (t : R)
     : derivable_pt_lim (fun s => derivative_form P k (line_point y v s) (repeat_vec k v)) t
@@ -137,5 +134,3 @@ Section IteratedDirectional.
   Qed.
 
 End IteratedDirectional.
-
-End Classical.

@@ -40,29 +40,24 @@ From Quince.Topology Require Import Space Compact Connected IntervalConnected
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section Component.
-
-  Context {X : Type} `{Open X}.
 
   (** * 1. The component of a point *)
 
-  Definition connected_component (x : X) : X -> HProp
+  Definition connected_component {X : Type} `{H : Open X} (x : X) : X -> HProp
     := fun y => Build_HProp (merely {S : X -> HProp & (IsPreconnected S * S x * S y)%type}).
 
-  Lemma component_center (x : X) : connected_component x x.
+  Lemma component_center {X : Type} `{H : Open X} (x : X) : connected_component x x.
   Proof. exact (tr (point_subset x; (snd (connected_point x), tr idpath, tr idpath))). Qed.
 
   (** The largest preconnected subset through [x]. *)
-  Definition subset_component (S : X -> HProp) (c : IsPreconnected S) (x : X) (s : S x)
+  Definition subset_component
+      {X : Type} `{H : Open X} (S : X -> HProp) (c : IsPreconnected S) (x : X) (s : S x)
     : subset S (connected_component x)
     := fun y sy => tr (S; (c, s, sy)).
 
-  Theorem preconnected_component (x : X) : IsPreconnected (connected_component x).
+  Theorem preconnected_component
+      {X : Type} `{H : Open X} (x : X) : IsPreconnected (connected_component x).
   Proof.
     intros U V oU oV cov disj a b ca cb u v. strip_truncations.
     destruct ca as [S [[cS sx] sa]], cb as [T [[cT tx] tb]].
@@ -75,18 +70,19 @@ Section Component.
              x b tx tb ux v).
   Qed.
 
-  Corollary connected_component_connected (x : X)
+  Corollary connected_component_connected {X : Type} `{H : Open X} (x : X)
     : IsConnectedSubset (connected_component x).
   Proof. exact (tr (x; component_center x), preconnected_component x). Qed.
 
   (** * 2. Equal or disjoint *)
 
-  Lemma component_symm (x y : X) (c : connected_component x y) : connected_component y x.
+  Lemma component_symm
+      {X : Type} `{H : Open X} (x y : X) (c : connected_component x y) : connected_component y x.
   Proof.
     strip_truncations. destruct c as [S [[cS sx] sy]]. exact (tr (S; (cS, sy, sx))).
   Qed.
 
-  Lemma component_trans (x y z : X) (cxy : connected_component x y)
+  Lemma component_trans {X : Type} `{H : Open X} (x y z : X) (cxy : connected_component x y)
     (cyz : connected_component y z)
     : connected_component x z.
   Proof.
@@ -94,11 +90,12 @@ Section Component.
     exact (tr (S ⊔ T; (preconnected_join S T y sy ty cS cT, tr (inl sx), tr (inr tz)))).
   Qed.
 
-  Lemma component_subset (x y : X) (c : connected_component x y)
+  Lemma component_subset {X : Type} `{H : Open X} (x y : X) (c : connected_component x y)
     : subset (connected_component y) (connected_component x).
   Proof. intros z cz. exact (component_trans x y z c cz). Qed.
 
-  Theorem component_eq (x y : X) (c : connected_component x y)
+  Theorem component_eq `{ua : Univalence}
+      {X : Type} `{H : Open X} (x y : X) (c : connected_component x y)
     : connected_component x = connected_component y.
   Proof.
     apply path_subset.
@@ -107,14 +104,15 @@ Section Component.
   Qed.
 
   (** Components that meet are equal. *)
-  Corollary component_disjoint (x y z : X) (cx : connected_component x z)
+  Corollary component_disjoint `{ua : Univalence}
+      {X : Type} `{H : Open X} (x y z : X) (cx : connected_component x z)
     (cy : connected_component y z)
     : connected_component x = connected_component y.
   Proof. exact (component_eq x y (component_trans x z y cx (component_symm y z cy))). Qed.
 
   (** * 3. Continuous images and preconnected spaces *)
 
-  Theorem preconnected_iff_component
+  Theorem preconnected_iff_component {X : Type} `{H : Open X}
     : IsPreconnected (⊤ : X -> HProp) <-> forall x y, connected_component x y.
   Proof.
     split.
@@ -135,18 +133,17 @@ Proof.
                                  tr (y; (sy, idpath))))).
 Qed.
 
-Example real_component (x y : R) : connected_component x y
+Example real_component `{lem : ExcludedMiddle} `{ua : Univalence}
+    (x y : R) : connected_component x y
   := fst preconnected_iff_component (snd real_line_connected) x y.
 
 (** * 4. Maps to discrete types and the space of components *)
 
 Section Discrete.
 
-  Context {X : Type} `{Open X}.
-
   (** The same for a discrete type with decidable paths, through the
       indicator of a value. *)
-  Theorem preconnected_discrete_const {D : Type} `{DecidablePaths D}
+  Theorem preconnected_discrete_const {X : Type} `{H : Open X} {D : Type} `{DecidablePaths D}
     (S : X -> HProp) (c : IsPreconnected S) (f : X -> D)
     (cf : @IsContinuous X D _ (open_discrete D) f) (x y : X) (sx : S x) (sy : S y)
     : f x = f y.
@@ -159,7 +156,8 @@ Section Discrete.
     destruct (dec_paths (f y) (f x)) as [p | _]; [exact p^ | elim (true_ne_false e)].
   Qed.
 
-  Corollary component_discrete_const {D : Type} `{DecidablePaths D} (f : X -> D)
+  Corollary component_discrete_const
+      {X : Type} `{H : Open X} {D : Type} `{DecidablePaths D} (f : X -> D)
     (cf : @IsContinuous X D _ (open_discrete D) f) (x y : X) (c : connected_component x y)
     : f x = f y.
   Proof.
@@ -169,17 +167,19 @@ Section Discrete.
 
   (** The space of components: the quotient by lying in a common
       component, with the quotient topology. *)
-  Definition component_relation : Relation X := fun x y => connected_component x y.
+  Definition component_relation
+      {X : Type} `{H : Open X} : Relation X := fun x y => connected_component x y.
 
-  Definition components_space `{!IsTopology X} : TopologicalSpace
+  Definition components_space {X : Type} `{H : Open X} `{!IsTopology X} : TopologicalSpace
     := quotient_space component_relation.
 
-  Definition components_lift {D : Type} `{DecidablePaths D} (f : X -> D)
+  Definition components_lift {X : Type} `{H : Open X} {D : Type} `{DecidablePaths D} (f : X -> D)
     (cf : @IsContinuous X D _ (open_discrete D) f)
     : Quotient component_relation -> D
     := Quotient_rec component_relation D f (component_discrete_const f cf).
 
-  Definition continuous_components_lift `{!IsTopology X} {D : Type} `{DecidablePaths D}
+  Definition continuous_components_lift
+      {X : Type} `{H : Open X} `{!IsTopology X} {D : Type} `{DecidablePaths D}
     (f : X -> D) (cf : @IsContinuous X D _ (open_discrete D) f)
     : @IsContinuous _ D (open_quotient component_relation) (open_discrete D)
         (components_lift f cf)
@@ -191,5 +191,3 @@ Example components_lift_class {X : Type} `{Open X} {D : Type} `{DecidablePaths D
   (f : X -> D) (cf : @IsContinuous X D _ (open_discrete D) f) (x : X)
   : components_lift f cf (class_of _ x) = f x
   := idpath.
-
-End Classical.

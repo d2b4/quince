@@ -34,10 +34,6 @@ From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation In
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 #[local] Existing Instance measurable_R.
 
 (** * 1. Samples *)
@@ -68,23 +64,26 @@ Qed.
 
 Section Sample.
 
-  Context {X Z : Type} `{Measurable Z} (P : (X -> HProp) -> R) (z : nat -> X -> Z)
-    (hi : IndependentSeq P z).
-
   (** Measurable maps [g k] applied pointwise keep a sample independent. *)
-  Lemma independent_seq_map {W : Type} `{Measurable W} (g : nat -> Z -> W)
+  Lemma independent_seq_map
+      {X Z : Type} `{H : Measurable Z} (P : (X -> HProp) -> R) (z : nat -> X -> Z)
+      (hi : IndependentSeq P z) {W : Type} `{Measurable W} (g : nat -> Z -> W)
     (hg : forall k, IsMeasurableMap (g k))
     : IndependentSeq P (fun k x => g k (z k x)).
   Proof. intros A mA. exact (hi (fun k => preimage (g k) (A k)) (fun k => hg k _ (mA k))). Qed.
 
   (** Real-valued measurable maps give an [IndependentRVSeq]. *)
-  Lemma independent_seq_real (g : nat -> Z -> R) (hg : forall k, IsMeasurableMap (g k))
+  Lemma independent_seq_real `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X Z : Type} `{H : Measurable Z} (P : (X -> HProp) -> R) (z : nat -> X -> Z)
+      (hi : IndependentSeq P z) (g : nat -> Z -> R) (hg : forall k, IsMeasurableMap (g k))
     : IndependentRVSeq P (fun k x => g k (z k x)).
   Proof. intros A mA. exact (hi (fun k => preimage (g k) (A k)) (fun k => hg k _ (mA k))). Qed.
 
   (** With one law, the first [m] points all lie in [A] with probability
       [P (z 0 ∈ A)^m]. *)
-  Lemma prob_sample_all (hl : IdenticalLaws P z) (A : Z -> HProp) (mA : is_measurable A)
+  Lemma prob_sample_all
+      {X Z : Type} `{H : Measurable Z} (P : (X -> HProp) -> R) (z : nat -> X -> Z)
+      (hi : IndependentSeq P z) (hl : IdenticalLaws P z) (A : Z -> HProp) (mA : is_measurable A)
     (m : nat)
     : P (sel_inter (fun k => preimage (z k) A) (fun _ => true) m)
       = prod_range (fun _ => P (preimage (z 0%nat) A)) m.
@@ -105,7 +104,8 @@ End Sample.
     has the expectation it has at the first: the laws agree as measures
     on [Z], so by the change of variables and [integral_agree] the
     integrals do. *)
-Lemma expectation_identical {X Z : Type} `{IsSigmaAlgebra X}
+Lemma expectation_identical `{lem : ExcludedMiddle} `{ua : Univalence}
+    {X Z : Type} `{IsSigmaAlgebra X}
   `{IsSigmaAlgebra Z} (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}
   (z : nat -> X -> Z) (mz : forall k, IsMeasurableMap (z k)) (hl : IdenticalLaws P z)
   (g : Z -> R) (mg : IsMeasurableMap g) (k : nat)
@@ -122,11 +122,10 @@ Qed.
 
 Section PointMass.
 
-  Context {X : Type} (x0 : X).
-
   (** A point mass is multiplicative on intersections: both sides are
       [1] when [x0] lies in both sets and [0] otherwise. *)
-  Lemma dirac_meet (U V : X -> HProp) : dirac x0 (U ⊓ V) = dirac x0 U * dirac x0 V.
+  Lemma dirac_meet `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} (x0 : X) (U V : X -> HProp) : dirac x0 (U ⊓ V) = dirac x0 U * dirac x0 V.
   Proof.
     destruct (LEM (U x0) _) as [hu | hu].
     - destruct (LEM (V x0) _) as [hv | hv].
@@ -138,7 +137,8 @@ Section PointMass.
       cring_paths.
   Qed.
 
-  Lemma dirac_mutually_independent (U : nat -> X -> HProp)
+  Lemma dirac_mutually_independent `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} (x0 : X) (U : nat -> X -> HProp)
     : MutuallyIndependent (dirac x0) U.
   Proof.
     intros s N. induction N as [| N IH].
@@ -146,17 +146,16 @@ Section PointMass.
     - change (dirac x0 (sel_inter U s N ⊓ (if s N then U N else ⊤))
               = sel_prod (fun k => dirac x0 (U k)) s N
                 * (if s N then dirac x0 (U N) else 1)).
-      rewrite dirac_meet, IH.
+      rewrite (dirac_meet x0), IH.
       destruct (s N).
       + reflexivity.
       + rewrite (dirac_in x0 ⊤ tt). reflexivity.
   Qed.
 
   (** Under a point mass every sample is independent. *)
-  Example independent_seq_dirac {Z : Type} `{Measurable Z} (z : nat -> X -> Z)
+  Example independent_seq_dirac `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} (x0 : X) {Z : Type} `{Measurable Z} (z : nat -> X -> Z)
     : IndependentSeq (dirac x0) z
-    := fun A _ => dirac_mutually_independent (fun k => preimage (z k) (A k)).
+    := fun A _ => (dirac_mutually_independent x0) (fun k => preimage (z k) (A k)).
 
 End PointMass.
-
-End Classical.

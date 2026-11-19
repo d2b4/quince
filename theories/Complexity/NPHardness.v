@@ -31,11 +31,6 @@ From Quince.Complexity Require Import WeakCbv WeakCbvMeasures ScottEncoding LCom
 Local Open Scope nat_scope.
 Local Open Scope list_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Running a program on a pair's first component *)
 
 (** [λu. λc. c u b], with [b] the variable [var0] of the scope [S n]. *)
@@ -72,19 +67,18 @@ Definition subst_abs2 {m n : nat} (t : Ter (S (S m))) (σ : Fin m -> Ter n)
 
 Section MapFst.
 
-  Context `{Funext}.
-
-  Lemma subst_wk0_any {m n : nat} (t : Ter 0) (σ : Fin m -> Ter n) : subst (wk0 t) σ = wk0 t.
+  Lemma subst_wk0_any
+      `{H : Funext} {m n : nat} (t : Ter 0) (σ : Fin m -> Ter n) : subst (wk0 t) σ = wk0 t.
   Proof.
     unfold wk0. refine (subst_rename _ _ _ @ _ @ (rename_as_subst _ _)^).
     apply subst_ext. intros [].
   Qed.
 
-  Lemma rename_enc_list_at (x : list Bool) {m n : nat} (ρ : Fin m -> Fin n)
+  Lemma rename_enc_list_at `{H : Funext} (x : list Bool) {m n : nat} (ρ : Fin m -> Fin n)
     : rename (enc_list_at x) ρ = enc_list_at x.
   Proof. exact (rename_as_subst _ _ @ subst_enc_list_at x _). Qed.
 
-  Lemma subst_lam_run_fst {m n : nat} (s : Ter 1) (σ : Fin m -> Ter n)
+  Lemma subst_lam_run_fst `{H : Funext} {m n : nat} (s : Ter 1) (σ : Fin m -> Ter n)
     : subst (lam_run_fst s) σ = lam_run_fst s.
   Proof.
     unfold lam_run_fst. refine (subst_abs2 _ _ @ ap (fun u => lam_abs (lam_abs u)) _).
@@ -98,7 +92,7 @@ Section MapFst.
   (** The program runs [λ s_g] on the first component in its own time
       and five steps more: into the program, into the pair, twice into
       [λab. _], and into [λu. λc. c u ⌜y⌝]. *)
-  Theorem lcomputable_map_fst {g : list Bool -> list Bool} {T : nat -> nat}
+  Theorem lcomputable_map_fst `{H : Funext} {g : list Bool -> list Bool} {T : nat -> nat}
     (hmono : forall n m, n <= m -> T n <= T m)
     (cg : IsLComputableIn enc_list enc_list length g T)
     : IsLComputableIn enc_pair enc_pair pair_size (map_fst g) (fun n => 5 + T n).
@@ -148,7 +142,8 @@ Section MapFst.
 
   (** With [g] in polynomial time, so is [map_fst g]; its results are
       bounded by [r(n) + n] for a monotone bound [r] of [g]'s. *)
-  Lemma polytime_map_fst {g : list Bool -> list Bool}
+  Lemma polytime_map_fst `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {g : list Bool -> list Bool}
     : IsPolyTime enc_list enc_list length length g
       -> IsPolyTime enc_pair enc_pair pair_size pair_size (map_fst g).
   Proof.
@@ -170,12 +165,11 @@ End MapFst.
 
 Section Closure.
 
-  Context `{Funext}.
-
   (** If [q] is in NP and [p] reduces to [q] by [g], then [p] is in NP
       (Lemma 7.1): the verifier of [p] runs [g] on the instance and then
       [q]'s verifier, and a certificate for [g x] serves for [x]. *)
-  Theorem inNP_polyreduces (p q : list Bool -> Type) : InNP q -> PolyReduces p q -> InNP p.
+  Theorem inNP_polyreduces `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} (p q : list Bool -> Type) : InNP q -> PolyReduces p q -> InNP p.
   Proof.
     intros hq hpq. strip_truncations.
     destruct hq as [R [b [[[vq hR] hc] hb]]], hpq as [g [cg hg]].
@@ -198,33 +192,34 @@ End Closure.
 
 (** [p] is NP-hard when every problem in NP reduces to it, and
     NP-complete when it is moreover in NP (Definition 6). *)
-Definition NPHard (p : list Bool -> Type) : Type
+Definition NPHard `{lem : ExcludedMiddle} `{ua : Univalence} (p : list Bool -> Type) : Type
   := forall q : list Bool -> Type, InNP q -> PolyReduces q p.
 
-Definition NPComplete (p : list Bool -> Type) : Type := NPHard p * InNP p.
+Definition NPComplete `{lem : ExcludedMiddle} `{ua : Univalence}
+    (p : list Bool -> Type) : Type := NPHard p * InNP p.
 
-Example npcomplete_nphard (p : list Bool -> Type) : NPComplete p -> NPHard p := fst.
+Example npcomplete_nphard `{lem : ExcludedMiddle} `{ua : Univalence}
+    (p : list Bool -> Type) : NPComplete p -> NPHard p := fst.
 
 Section Hardness.
 
-  Context `{Funext}.
-
   (** Hardness passes along a reduction (Lemma 7.2). *)
-  Theorem nphard_polyreduces (p q : list Bool -> Type)
+  Theorem nphard_polyreduces `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} (p q : list Bool -> Type)
     : NPHard p -> PolyReduces p q -> NPHard q.
   Proof. exact (fun hp hpq s hs => polyreduces_trans s p q (hp s hs) hpq). Qed.
 
   (** An NP-complete problem reducing to a problem in NP makes that
       problem NP-complete. *)
-  Corollary npcomplete_polyreduces (p q : list Bool -> Type)
+  Corollary npcomplete_polyreduces `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} (p q : list Bool -> Type)
     : NPComplete p -> InNP q -> PolyReduces p q -> NPComplete q.
   Proof. exact (fun hp hq hpq => (nphard_polyreduces p q (fst hp) hpq, hq)). Qed.
 
   (** An NP-hard problem in P puts every problem in NP into P. *)
-  Corollary nphard_inP (p : list Bool -> Type)
+  Corollary nphard_inP `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} (p : list Bool -> Type)
     : NPHard p -> InP p -> forall q, InNP q -> InP q.
   Proof. exact (fun hp hpP q hq => inP_polyreduces q p hpP (hp q hq)). Qed.
 
 End Hardness.
-
-End Classical.

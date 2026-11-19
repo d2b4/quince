@@ -27,19 +27,12 @@ From Quince.Analysis Require Import Exp.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section Gronwall.
 
-  Context (phi h z : nat -> R)
-    (hh : forall t, 0 ≤ h t) (hz : forall t, 0 ≤ z t)
-    (hstep : forall t, phi (S t) * phi (S t) ≤ z t + h t * phi t + phi t * phi t).
-
   (** [φ(t+1)² ≤ (z(t) + h(t)) + (1 + h(t)) φ(t)²], as [φ ≤ 1 + φ²]. *)
-  Lemma gronwall_step (t : nat)
+  Lemma gronwall_step `{lem : ExcludedMiddle} `{ua : Univalence}
+      (phi h z : nat -> R) (hh : forall t, 0 ≤ h t)
+      (hstep : forall t, phi (S t) * phi (S t) ≤ z t + h t * phi t + phi t * phi t) (t : nat)
     : phi (S t) * phi (S t) ≤ (z t + h t) + (1 + h t) * (phi t * phi t).
   Proof.
     pose proof (Rle_0_sqr (phi t - 1)) as q.
@@ -56,7 +49,9 @@ Section Gronwall.
   Qed.
 
   (** [φ(T)² ≤ e^{Σ_{t<T} h(t)} (φ(0)² + Σ_{t<T} (z(t) + h(t)))]. *)
-  Lemma gronwall_exp (T : nat)
+  Lemma gronwall_exp `{lem : ExcludedMiddle} `{ua : Univalence}
+      (phi h z : nat -> R) (hh : forall t, 0 ≤ h t) (hz : forall t, 0 ≤ z t)
+      (hstep : forall t, phi (S t) * phi (S t) ≤ z t + h t * phi t + phi t * phi t) (T : nat)
     : phi T * phi T
       ≤ exp (sum_range h T) * (phi 0%nat * phi 0%nat + sum_range (fun t => z t + h t) T).
   Proof.
@@ -79,7 +74,7 @@ Section Gronwall.
         pose proof (sum_range_nonneg h T (fun i _ => hh i)). unfold E. linarith. }
       pose proof (exp_ineq1_le (h T)) as x1.
       set (F := exp (h T)) in *.
-      pose proof (gronwall_step T) as st.
+      pose proof (gronwall_step phi h z hh hstep T) as st.
       assert (p0 : 0 ≤ 1 + h T) by (pose proof (hh T); linarith).
       pose proof (Rmult_le_compat_l _ _ _ p0 IH) as m1.
       assert (EB : 0 ≤ E * B) by (apply Rmult_le_pos; [linarith | exact B0]).
@@ -99,10 +94,13 @@ Section Gronwall.
   Qed.
 
   (** Lemma 15: [φ(T)² ≤ e^C (φ(0)² + C + Σ_{t<T} z(t))]. *)
-  Theorem discrete_gronwall (C : R) (hC : forall T, sum_range h T ≤ C) (T : nat)
+  Theorem discrete_gronwall `{lem : ExcludedMiddle} `{ua : Univalence}
+      (phi h z : nat -> R) (hh : forall t, 0 ≤ h t) (hz : forall t, 0 ≤ z t)
+      (hstep : forall t, phi (S t) * phi (S t) ≤ z t + h t * phi t + phi t * phi t)
+      (C : R) (hC : forall T, sum_range h T ≤ C) (T : nat)
     : phi T * phi T ≤ exp C * (phi 0%nat * phi 0%nat + C + sum_range z T).
   Proof.
-    pose proof (gronwall_exp T) as g.
+    pose proof (gronwall_exp phi h z hh hz hstep T) as g.
     assert (e : sum_range (fun t => z t + h t) T = sum_range z T + sum_range h T)
       by exact (fold_range_op z h T).
     rewrite e in g.
@@ -123,7 +121,7 @@ End Gronwall.
 
 (** The constant sequence [φ = 1] with [h = z = 0] and [C = 0]: the
     bound reads [1 ≤ e⁰ (1 + 0 + 0)]. *)
-Example discrete_gronwall_const (T : nat)
+Example discrete_gronwall_const `{lem : ExcludedMiddle} `{ua : Univalence} (T : nat)
   : (1 : R) * 1 ≤ exp 0 * (1 * 1 + 0 + sum_range (fun _ : nat => (0 : R)) T).
 Proof.
   refine (discrete_gronwall (fun _ => 1) (fun _ => 0) (fun _ => 0)
@@ -131,5 +129,3 @@ Proof.
   - intro t. apply Rle_of_eq. cring_paths.
   - intro n. rewrite (sum_range_zeros _ n (fun _ _ => idpath)). apply Rle_refl.
 Qed.
-
-End Classical.

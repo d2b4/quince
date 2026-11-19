@@ -21,17 +21,12 @@ From Quince.Topology Require Import Space Metric RealMetric Compact CompactInter
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Definition C_of_pair (p : R * R) : C := Build_C (fst p) (snd p).
 
 Example C_of_pair_at (x y : R) : C_of_pair (x, y) = Build_C x y := idpath.
 
 (** The modulus is at most twice the max metric. *)
-Lemma Cmod_pair_le (p q : R * R)
+Lemma Cmod_pair_le `{lem : ExcludedMiddle} `{ua : Univalence} (p q : R * R)
   : Cmod (C_of_pair p - C_of_pair q) ≤ 2 * max_dist Rdist Rdist p q.
 Proof.
   pose proof (Cmod_le_parts (C_of_pair p - C_of_pair q)) as P.
@@ -44,15 +39,14 @@ Qed.
 
 Section DiscCompact.
 
-  Context `{Funext}.
-
   #[local] Existing Instance open_R.
-  #[local] Instance open_RR : Open (R * R) := open_metric (max_dist Rdist Rdist).
+  #[local] Instance open_RR `{lem : ExcludedMiddle} `{ua : Univalence}
+      : Open (R * R) := open_metric (max_dist Rdist Rdist).
   #[local] Existing Instance ismetric_max_dist.
 
   (** A point [q] whose max distance from [p] is below half of [e] moves the modulus
       by less than [e]. *)
-  Lemma pair_move (p q : R * R) (a : C) (e : R)
+  Lemma pair_move `{lem : ExcludedMiddle} `{ua : Univalence} (p q : R * R) (a : C) (e : R)
     (h : max_dist Rdist Rdist p q < e / 2)
     : (Cmod (C_of_pair q - a) < Cmod (C_of_pair p - a) + e)
       * (Cmod (C_of_pair p - a) < Cmod (C_of_pair q - a) + e).
@@ -70,7 +64,7 @@ Section DiscCompact.
     split; linarith.
   Qed.
 
-  Lemma open_pair_ball (a : C) (e : R)
+  Lemma open_pair_ball `{lem : ExcludedMiddle} `{ua : Univalence} (a : C) (e : R)
     : is_open (fun p : R * R => Build_HProp (Cmod (C_of_pair p - a) < e)).
   Proof.
     apply (snd (open_metric_iff _ _)). intros p hp.
@@ -79,7 +73,7 @@ Section DiscCompact.
     pose proof (fst (pair_move p q a _ hq)) as M. cbn. linarith.
   Qed.
 
-  Lemma closed_pair_disc (c : C) (r : R)
+  Lemma closed_pair_disc `{lem : ExcludedMiddle} `{ua : Univalence} `{H : Funext} (c : C) (r : R)
     : closed (fun p : R * R => Build_HProp (Cmod (C_of_pair p - c) ≤ r)).
   Proof.
     apply (snd (open_metric_iff _ _)). intros p hp.
@@ -93,7 +87,8 @@ Section DiscCompact.
   Qed.
 
   (** A cover of a closed disc by balls has a finite subcover. *)
-  Theorem Cdisc_cover (c : C) (r : R) (I : Type) (cen : I -> C) (rad : I -> R)
+  Theorem Cdisc_cover `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} (c : C) (r : R) (I : Type) (cen : I -> C) (rad : I -> R)
     (cov : forall z, Cmod (z - c) ≤ r -> merely {i : I & Cmod (z - cen i) < rad i})
     : merely {l : list I & forall z, Cmod (z - c) ≤ r
                            -> merely {i : I & (InList i l * (Cmod (z - cen i) < rad i))%type}}.
@@ -124,5 +119,3 @@ Section DiscCompact.
   Qed.
 
 End DiscCompact.
-
-End Classical.

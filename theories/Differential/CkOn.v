@@ -45,59 +45,63 @@ From Quince.Tensor Require Import IteratedPartialsOpen.
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. [Cᴷ] and smooth maps on an open set *)
 
 (** [f] is [Cᴷ] on [U]: its iterated partials up to order [K] exist on
     [U] and are continuous there. *)
-Definition IsCkOn {n : nat} (U : fvec (R := R) n -> HProp) (K : nat)
+Definition IsCkOn `{lem : ExcludedMiddle} `{ua : Univalence}
+    {n : nat} (U : fvec (R := R) n -> HProp) (K : nat)
   (f : fvec (R := R) n -> R) : Type
   := merely {P : list (Fin n) -> fvec (R := R) n -> R
              & prod (IsIteratedPartialsOn U K f P) (PartialsContinuousOn U K P)}.
 
 (** [f] is smooth on [U]: one family of iterated partials serves for
     every order. *)
-Definition IsSmoothOn {n : nat} (U : fvec (R := R) n -> HProp) (f : fvec (R := R) n -> R) : Type
+Definition IsSmoothOn `{lem : ExcludedMiddle} `{ua : Univalence}
+    {n : nat} (U : fvec (R := R) n -> HProp) (f : fvec (R := R) n -> R) : Type
   := merely {P : list (Fin n) -> fvec (R := R) n -> R
              & forall K, prod (IsIteratedPartialsOn U K f P) (PartialsContinuousOn U K P)}.
 
 (** Maps into [Rᵐ], coordinate by coordinate. *)
-Definition IsCkMapOn {n m : nat} (U : fvec (R := R) n -> HProp) (K : nat)
+Definition IsCkMapOn `{lem : ExcludedMiddle} `{ua : Univalence}
+    {n m : nat} (U : fvec (R := R) n -> HProp) (K : nat)
   (f : fvec (R := R) n -> fvec (R := R) m) : Type
   := forall i, IsCkOn U K (fun y => f y i).
 
-Definition IsSmoothMapOn {n m : nat} (U : fvec (R := R) n -> HProp)
+Definition IsSmoothMapOn `{lem : ExcludedMiddle} `{ua : Univalence}
+    {n m : nat} (U : fvec (R := R) n -> HProp)
   (f : fvec (R := R) n -> fvec (R := R) m) : Type
   := forall i, IsSmoothOn U (fun y => f y i).
 
-Example isckon_at {n : nat} (U : fvec (R := R) n -> HProp) (K : nat) (f : fvec (R := R) n -> R)
+Example isckon_at `{lem : ExcludedMiddle} `{ua : Univalence}
+    {n : nat} (U : fvec (R := R) n -> HProp) (K : nat) (f : fvec (R := R) n -> R)
   : IsCkOn U K f
     = merely {P : list (Fin n) -> fvec (R := R) n -> R
               & prod (IsIteratedPartialsOn U K f P) (PartialsContinuousOn U K P)}
   := idpath.
 
-Example issmoothon_at {n : nat} (U : fvec (R := R) n -> HProp) (f : fvec (R := R) n -> R)
+Example issmoothon_at `{lem : ExcludedMiddle} `{ua : Univalence}
+    {n : nat} (U : fvec (R := R) n -> HProp) (f : fvec (R := R) n -> R)
   : IsSmoothOn U f
     = merely {P : list (Fin n) -> fvec (R := R) n -> R
               & forall K, prod (IsIteratedPartialsOn U K f P) (PartialsContinuousOn U K P)}
   := idpath.
 
-Example isckmapon_at {n m : nat} (U : fvec (R := R) n -> HProp) (K : nat)
+Example isckmapon_at `{lem : ExcludedMiddle} `{ua : Univalence}
+    {n m : nat} (U : fvec (R := R) n -> HProp) (K : nat)
   (f : fvec (R := R) n -> fvec (R := R) m)
   : IsCkMapOn U K f = forall i, IsCkOn U K (fun y => f y i)
   := idpath.
 
-Example issmoothmapon_at {n m : nat} (U : fvec (R := R) n -> HProp)
+Example issmoothmapon_at `{lem : ExcludedMiddle} `{ua : Univalence}
+    {n m : nat} (U : fvec (R := R) n -> HProp)
   (f : fvec (R := R) n -> fvec (R := R) m)
   : IsSmoothMapOn U f = forall i, IsSmoothOn U (fun y => f y i)
   := idpath.
 
 (** Every map is [C⁰]: the constant family serves. *)
-Lemma isckon_zero {n : nat} (U : fvec (R := R) n -> HProp) (f : fvec (R := R) n -> R)
+Lemma isckon_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+    {n : nat} (U : fvec (R := R) n -> HProp) (f : fvec (R := R) n -> R)
   : IsCkOn U 0 f.
 Proof.
   apply tr. exists (fun _ => f). split; [split|].
@@ -107,19 +111,19 @@ Proof.
 Qed.
 
 (** A smooth map is [Cᴷ] for every [K]. *)
-Lemma issmoothon_isckon {n : nat} (U : fvec (R := R) n -> HProp) (f : fvec (R := R) n -> R)
+Lemma issmoothon_isckon `{lem : ExcludedMiddle} `{ua : Univalence}
+    {n : nat} (U : fvec (R := R) n -> HProp) (f : fvec (R := R) n -> R)
   (hf : IsSmoothOn U f) (K : nat) : IsCkOn U K f.
 Proof. strip_truncations. destruct hf as [P hP]. exact (tr (P; hP K)). Qed.
 
 Section CkOn.
 
-  Context `{Funext}.
-
   (** * 2. The recursion through first partials *)
 
   (** The first partials of a [C^{K+1}] map exist and are continuous
       on [U]. *)
-  Lemma partials_of_isckon {n : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U) (K : nat)
+  Lemma partials_of_isckon `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {n : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U) (K : nat)
     (f : fvec (R := R) n -> R) (hf : IsCkOn U (S K) f)
     : merely {D : Fin n -> fvec (R := R) n -> R
               & prod (forall y, U y -> forall j, rpartial f y j (D j y))
@@ -135,7 +139,8 @@ Section CkOn.
 
   (** Lebl's Definition 8.6.1 one order at a time, downwards: the first
       partials of a [C^{K+1}] map are [Cᴷ]. *)
-  Lemma partials_isckon {n : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U) (K : nat)
+  Lemma partials_isckon `{lem : ExcludedMiddle} `{ua : Univalence}
+      {n : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U) (K : nat)
     (f : fvec (R := R) n -> R) (hf : IsCkOn U (S K) f) (D : Fin n -> fvec (R := R) n -> R)
     (hD : forall y, U y -> forall j, rpartial f y j (D j y))
     : forall j, IsCkOn U K (D j).
@@ -156,7 +161,8 @@ Section CkOn.
   Qed.
 
   (** A [C^{K+1}] map is [Cᴷ], with the same family. *)
-  Lemma isckon_le {n : nat} (U : fvec (R := R) n -> HProp) (K : nat)
+  Lemma isckon_le `{lem : ExcludedMiddle} `{ua : Univalence}
+      {n : nat} (U : fvec (R := R) n -> HProp) (K : nat)
     (f : fvec (R := R) n -> R) (hf : IsCkOn U (S K) f) : IsCkOn U K f.
   Proof.
     strip_truncations. destruct hf as [P [hP hc]].
@@ -166,13 +172,15 @@ Section CkOn.
     - intros w hw. exact (hc w (leq_succ_r hw)).
   Qed.
 
-  Lemma isckmapon_le {n m : nat} (U : fvec (R := R) n -> HProp) (K : nat)
+  Lemma isckmapon_le `{lem : ExcludedMiddle} `{ua : Univalence}
+      {n m : nat} (U : fvec (R := R) n -> HProp) (K : nat)
     (f : fvec (R := R) n -> fvec (R := R) m) (hf : IsCkMapOn U (S K) f) : IsCkMapOn U K f.
   Proof. intro i. exact (isckon_le U K _ (hf i)). Qed.
 
   (** And upwards: a map whose first partials exist, are continuous and
       are [Cᴷ] on [U] is [C^{K+1}] there. *)
-  Theorem isckon_of_partials {n : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
+  Theorem isckon_of_partials `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {n : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
     (K : nat) (f : fvec (R := R) n -> R) (D : Fin n -> fvec (R := R) n -> R)
     (hD : forall y, U y -> forall j, rpartial f y j (D j y))
     (hc : forall y, U y -> continuous_at_vec (fun z j => D j z) y)
@@ -205,7 +213,8 @@ Section CkOn.
 
   (** * 3. Constants, coordinates and sums *)
 
-  Lemma isckon_const {n : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U) (K : nat)
+  Lemma isckon_const `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {n : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U) (K : nat)
     (c : R) : IsCkOn U K (fun _ : fvec (R := R) n => c).
   Proof.
     revert c. induction K as [| K IH]; intro c; [exact (isckon_zero U _)|].
@@ -217,7 +226,8 @@ Section CkOn.
 
   (** The [j]th partial of the [i]th coordinate is the constant
       [fbasis n i j]. *)
-  Lemma rpartial_coord {n : nat} (i : Fin n) (y : fvec (R := R) n) (j : Fin n)
+  Lemma rpartial_coord `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {n : nat} (i : Fin n) (y : fvec (R := R) n) (j : Fin n)
     : rpartial (fun z => z i) y j (fbasis n i j).
   Proof.
     rewrite rpartial_at.
@@ -228,7 +238,8 @@ Section CkOn.
     change (dot (fbasis n i) z = z i). rewrite dot_comm. exact (dot_fbasis_r z i).
   Qed.
 
-  Lemma isckon_coord {n : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U) (K : nat)
+  Lemma isckon_coord `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {n : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U) (K : nat)
     (i : Fin n) : IsCkOn U K (fun y => y i).
   Proof.
     destruct K as [| K]; [exact (isckon_zero U _)|].
@@ -238,7 +249,8 @@ Section CkOn.
     - intro j. exact (isckon_const U oU K _).
   Qed.
 
-  Lemma isckon_plus {n : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U) (K : nat)
+  Lemma isckon_plus `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {n : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U) (K : nat)
     (f g : fvec (R := R) n -> R) (hf : IsCkOn U K f) (hg : IsCkOn U K g)
     : IsCkOn U K (fun y => f y + g y).
   Proof.
@@ -253,7 +265,8 @@ Section CkOn.
                        (partials_isckon U oU K g (tr hg) Dg hDg j)).
   Qed.
 
-  Lemma isckon_sum {n : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U) (K : nat)
+  Lemma isckon_sum `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {n : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U) (K : nat)
     {k : nat} (F : Fin k -> fvec (R := R) n -> R) (hF : forall l, IsCkOn U K (F l))
     : IsCkOn U K (fun y => sum_fin k (fun l => F l y)).
   Proof.
@@ -263,5 +276,3 @@ Section CkOn.
   Qed.
 
 End CkOn.
-
-End Classical.

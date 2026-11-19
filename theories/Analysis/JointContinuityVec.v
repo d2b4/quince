@@ -33,14 +33,10 @@ From Quince.Analysis Require Import Continuity FrechetDerivative ContinuityVec P
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Sums and slices *)
 
-Lemma cont2_sum_fin (n : nat) (F : Fin n -> R -> R -> R) (s0 t0 : R)
+Lemma cont2_sum_fin `{lem : ExcludedMiddle} `{ua : Univalence}
+    (n : nat) (F : Fin n -> R -> R -> R) (s0 t0 : R)
   (hF : forall i, cont2_at (F i) s0 t0)
   : cont2_at (fun s t => sum_fin n (fun i => F i s t)) s0 t0.
 Proof.
@@ -50,7 +46,8 @@ Proof.
 Qed.
 
 (** Holding the first variable at [s0] leaves a function continuous at [t0]. *)
-Lemma cont2_slice_snd (f : R -> R -> R) (s0 t0 : R) (hf : cont2_at f s0 t0)
+Lemma cont2_slice_snd `{lem : ExcludedMiddle} `{ua : Univalence}
+    (f : R -> R -> R) (s0 t0 : R) (hf : cont2_at f s0 t0)
   : continuity_pt (f s0) t0.
 Proof.
   apply continuity_pt_of_full. intros eps he.
@@ -58,16 +55,16 @@ Proof.
   exists r. exact (pr, fun t ht => hr s0 t (Rlt_rewrite_l (Rdist_eq s0)^ pr) ht).
 Qed.
 
-Example cont2_slice_snd_const (k s0 t0 : R) : continuity_pt (fun _ => k) t0
+Example cont2_slice_snd_const `{lem : ExcludedMiddle} `{ua : Univalence}
+    (k s0 t0 : R) : continuity_pt (fun _ => k) t0
   := cont2_slice_snd (fun _ _ => k) s0 t0 (cont2_const k s0 t0).
 
 (** * 2. Composition through [R]ⁿ *)
 
 Section ComposeVec.
 
-  Context `{Funext}.
-
-  Lemma cont2_compose_vec {n : nat} (h : fvec (R := R) n -> R) (Phi : R -> R -> fvec (R := R) n)
+  Lemma cont2_compose_vec `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {n : nat} (h : fvec (R := R) n -> R) (Phi : R -> R -> fvec (R := R) n)
     (s0 t0 : R) (hPhi : forall i, cont2_at (fun s t => Phi s t i) s0 t0)
     (hh : continuous_at_vec (fun z (_ : Fin 1) => h z) (Phi s0 t0))
     : cont2_at (fun s t => h (Phi s t)) s0 t0.
@@ -94,7 +91,8 @@ Section ComposeVec.
   Qed.
 
   (** Along a path [phi] continuous at [t0], coordinate by coordinate. *)
-  Lemma continuity_pt_compose_vec {n : nat} (h : fvec (R := R) n -> R)
+  Lemma continuity_pt_compose_vec `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {n : nat} (h : fvec (R := R) n -> R)
     (phi : R -> fvec (R := R) n) (t0 : R) (hphi : forall i, continuity_pt (fun t => phi t i) t0)
     (hh : continuous_at_vec (fun z (_ : Fin 1) => h z) (phi t0))
     : continuity_pt (fun t => h (phi t)) t0.
@@ -105,5 +103,3 @@ Section ComposeVec.
   Qed.
 
 End ComposeVec.
-
-End Classical.

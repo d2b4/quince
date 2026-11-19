@@ -32,18 +32,12 @@ From Quince.Differential Require Import Forms ExtDeriv.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. [d] on a family of vectors *)
 
 Section Expand.
 
-  Context `{Funext}.
-
-  Theorem ext_deriv_expand {n k : nat} (U : fvec (R := R) n -> HProp) (D : Fin n -> form n k)
+  Theorem ext_deriv_expand `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {n k : nat} (U : fvec (R := R) n -> HProp) (D : Fin n -> form n k)
     (hD : forall j, IsFormOn U (D j)) (x : fvec (R := R) n) (ux : U x)
     (v : Fin k.+1 -> fvec (R := R) n)
     : ext_deriv D x v
@@ -60,7 +54,8 @@ Section Expand.
 
   (** On the standard basis only the partial along the skipped place
       survives. *)
-  Corollary ext_deriv_basis {k : nat} (U : fvec (R := R) k.+1 -> HProp)
+  Corollary ext_deriv_basis `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {k : nat} (U : fvec (R := R) k.+1 -> HProp)
     (D : Fin k.+1 -> form k.+1 k) (hD : forall j, IsFormOn U (D j))
     (x : fvec (R := R) k.+1) (ux : U x)
     : ext_deriv D x (fun i => fbasis k.+1 i)
@@ -79,5 +74,3 @@ Section Expand.
   Qed.
 
 End Expand.
-
-End Classical.

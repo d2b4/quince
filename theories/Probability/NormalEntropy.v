@@ -20,16 +20,10 @@ From Quince.Analysis Require Import Exp Ln Sqrt Pi GaussianDerivative GaussianTa
 From Quince.Probability Require Import Density DiffEntropy NormalDensity.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section NormalEntropy.
 
-  Context (mu sigma : R) (hs : 0 < sigma).
-
-  Lemma normal_entropy_integrand (x : R)
+  Lemma normal_entropy_integrand `{lem : ExcludedMiddle} `{ua : Univalence}
+      (mu sigma : R) (hs : 0 < sigma) (x : R)
     : - xlogx (normal mu sigma x)
       = (ln (sqrt pi) + ln (normal_scale sigma)) * normal mu sigma x
         + / (normal_scale sigma * normal_scale sigma)
@@ -45,7 +39,7 @@ Section NormalEntropy.
     cfield_paths; repeat split; apply Rlt_neq; assumption.
   Qed.
 
-  Lemma normal_entropy_value
+  Lemma normal_entropy_value `{lem : ExcludedMiddle} `{ua : Univalence} (sigma : R) (hs : 0 < sigma)
     : (ln (sqrt pi) + ln (normal_scale sigma)) * 1
       + / (normal_scale sigma * normal_scale sigma) * (sigma * sigma)
       = ln (2 * pi * exp 1 * (sigma * sigma)) / 2.
@@ -61,15 +55,13 @@ Section NormalEntropy.
     rewrite e, sqrt2_sq. cfield_paths; repeat split; apply Rlt_neq; assumption.
   Qed.
 
-  Theorem normal_entropy
+  Theorem normal_entropy `{lem : ExcludedMiddle} `{ua : Univalence} (mu sigma : R) (hs : 0 < sigma)
     : is_diff_entropy (normal_density mu sigma hs) (ln (2 * pi * exp 1 * (sigma * sigma)) / 2).
   Proof.
-    refine (transport (is_diff_entropy (normal_density mu sigma hs)) normal_entropy_value
-              (improper_ext _ _ _ (fun x => (normal_entropy_integrand x)^)
+    refine (transport (is_diff_entropy (normal_density mu sigma hs)) (normal_entropy_value sigma hs)
+              (improper_ext _ _ _ (fun x => (normal_entropy_integrand mu sigma hs x)^)
                  (improper_plus _ _ _ _ (improper_scal _ _ _ (normal_total mu sigma hs))
                     (improper_scal _ _ _ (snd (normal_variance mu sigma hs)))))).
   Qed.
 
 End NormalEntropy.
-
-End Classical.

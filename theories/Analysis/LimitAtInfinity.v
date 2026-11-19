@@ -25,19 +25,16 @@ From Quince.Analysis Require Import Sequences CauchyComplete ImproperComparison.
 From Quince.Numbers Require Import Linarith.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Limits at infinity *)
 
-Definition limit_top (F : R -> R) (l : R) : Type
+Definition limit_top `{lem : ExcludedMiddle} `{ua : Univalence} (F : R -> R) (l : R) : Type
   := forall eps, 0 < eps -> merely {B : R & forall y, B ≤ y -> Rdist (F y) l < eps}.
 
-Definition limit_bot (F : R -> R) (l : R) : Type := limit_top (fun y => F (- y)) l.
+Definition limit_bot `{lem : ExcludedMiddle} `{ua : Univalence}
+    (F : R -> R) (l : R) : Type := limit_top (fun y => F (- y)) l.
 
-Lemma limit_top_bound (F : R -> R) (l x c : R) (h : limit_top F l)
+Lemma limit_top_bound `{lem : ExcludedMiddle} `{ua : Univalence}
+    (F : R -> R) (l x c : R) (h : limit_top F l)
   (hb : forall y, x ≤ y -> Rdist (F y) (F x) ≤ c)
   : Rdist l (F x) ≤ c.
 Proof.
@@ -49,7 +46,8 @@ Proof.
   pose proof (hb _ m1). linarith.
 Qed.
 
-Lemma limit_top_unique (F : R -> R) (l m : R) : limit_top F l -> limit_top F m -> l = m.
+Lemma limit_top_unique `{lem : ExcludedMiddle} `{ua : Univalence}
+    (F : R -> R) (l m : R) : limit_top F l -> limit_top F m -> l = m.
 Proof.
   intros hl hm. apply (fst (Rdist_refl l m)). apply Rle_antisym; [| exact (Rdist_pos l m)].
   apply Rle_of_lt_plus. intros eps he.
@@ -63,10 +61,10 @@ Qed.
 
 Section Cauchy.
 
-  Context (F e : R -> R) (he : forall x y, 0 ≤ x -> x ≤ y -> Rdist (F y) (F x) ≤ e x)
-    (hv : forall eps, 0 < eps -> merely {K : R & forall x, K ≤ x -> e x < eps}).
-
-  Lemma cauchy_nat : Cauchy_crit (fun n => F (INR n)).
+  Lemma cauchy_nat `{lem : ExcludedMiddle} `{ua : Univalence}
+      (F e : R -> R) (he : forall x y, 0 ≤ x -> x ≤ y -> Rdist (F y) (F x) ≤ e x)
+      (hv : forall eps, 0 < eps -> merely {K : R & forall x, K ≤ x -> e x < eps})
+      : Cauchy_crit (fun n => F (INR n)).
   Proof.
     intros eps hp.
     refine (Trunc_rec _ (hv (eps / 2) (Rhalf_pos eps hp))). intros [K hK].
@@ -78,9 +76,12 @@ Section Cauchy.
     rewrite Rdist_sym in b. pose proof (Rdist_tri (F (INR n)) (F (INR m)) (F (INR N))). linarith.
   Qed.
 
-  Theorem limit_top_of_cauchy : {l : R & limit_top F l}.
+  Theorem limit_top_of_cauchy `{lem : ExcludedMiddle} `{ua : Univalence}
+      (F e : R -> R) (he : forall x y, 0 ≤ x -> x ≤ y -> Rdist (F y) (F x) ≤ e x)
+      (hv : forall eps, 0 < eps -> merely {K : R & forall x, K ≤ x -> e x < eps})
+      : {l : R & limit_top F l}.
   Proof.
-    destruct (R_complete _ cauchy_nat) as [l hl]. exists l.
+    destruct (R_complete _ (cauchy_nat F e he hv)) as [l hl]. exists l.
     intros eps hp.
     refine (Trunc_rec _ (hl (eps / 2) (Rhalf_pos eps hp))). intros [N1 h1].
     refine (Trunc_rec _ (hv (eps / 2) (Rhalf_pos eps hp))). intros [K hK].
@@ -99,9 +100,9 @@ End Cauchy.
 (** * 3. Examples *)
 
 (** A constant function tends to its value at both ends. *)
-Example limit_top_const (c : R) : limit_top (fun _ => c) c
+Example limit_top_const `{lem : ExcludedMiddle} `{ua : Univalence}
+    (c : R) : limit_top (fun _ => c) c
   := fun eps he => tr (0; fun y _ => Rlt_rewrite_l (Rdist_eq c)^ he).
 
-Example limit_bot_const (c : R) : limit_bot (fun _ => c) c := limit_top_const c.
-
-End Classical.
+Example limit_bot_const `{lem : ExcludedMiddle} `{ua : Univalence}
+    (c : R) : limit_bot (fun _ => c) c := limit_top_const c.

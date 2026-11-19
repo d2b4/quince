@@ -39,34 +39,34 @@ From Quince.Numbers Require Import Linarith.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Directional and partial derivatives *)
 
-Definition directional {n m : nat} (f : fvec (R := R) n -> fvec (R := R) m) (x v : fvec n)
+Definition directional `{lem : ExcludedMiddle} `{ua : Univalence}
+    {n m : nat} (f : fvec (R := R) n -> fvec (R := R) m) (x v : fvec n)
   (i : Fin m) (l : R) : Type
   := derivable_pt_lim (fun t => f (x + scalar t v) i) 0 l.
 
-Definition partial {n m : nat} (f : fvec (R := R) n -> fvec (R := R) m) (x : fvec n)
+Definition partial `{lem : ExcludedMiddle} `{ua : Univalence}
+    {n m : nat} (f : fvec (R := R) n -> fvec (R := R) m) (x : fvec n)
   (j : Fin n) (i : Fin m) (l : R) : Type
   := directional f x (fbasis n j) i l.
 
-Example directional_at {n m : nat} (f : fvec (R := R) n -> fvec (R := R) m) (x v : fvec n)
+Example directional_at `{lem : ExcludedMiddle} `{ua : Univalence}
+    {n m : nat} (f : fvec (R := R) n -> fvec (R := R) m) (x v : fvec n)
   (i : Fin m) (l : R)
   : directional f x v i l = derivable_pt_lim (fun t => f (x + scalar t v) i) 0 l
   := idpath.
 
-Example partial_at {n m : nat} (f : fvec (R := R) n -> fvec (R := R) m) (x : fvec n)
+Example partial_at `{lem : ExcludedMiddle} `{ua : Univalence}
+    {n m : nat} (f : fvec (R := R) n -> fvec (R := R) m) (x : fvec n)
   (j : Fin n) (i : Fin m) (l : R)
   : partial f x j i l = derivable_pt_lim (fun t => f (x + scalar t (fbasis n j)) i) 0 l
   := idpath.
 
 (** * 2. Squares and absolute values *)
 
-Lemma abs_le_of_sq_le (a b : R) (hb : 0 ≤ b) (h : a * a ≤ b * b) : Rabs a ≤ b.
+Lemma abs_le_of_sq_le `{lem : ExcludedMiddle} `{ua : Univalence}
+    (a b : R) (hb : 0 ≤ b) (h : a * a ≤ b * b) : Rabs a ≤ b.
 Proof.
   apply le_of_square_le; [exact hb |].
   refine (Rle_rewrite_l _ h).
@@ -74,7 +74,8 @@ Proof.
 Qed.
 
 (** A real within [min 1 a] of [0] has square below [a]. *)
-Lemma sq_lt_of_abs_lt (t a : R) (pa : 0 < a) (ht : Rabs t < Rmin 1 a) : t * t < a.
+Lemma sq_lt_of_abs_lt `{lem : ExcludedMiddle} `{ua : Univalence}
+    (t a : R) (pa : 0 < a) (ht : Rabs t < Rmin 1 a) : t * t < a.
 Proof.
   pose proof (Rabs_pos t) as p0.
   pose proof (Rlt_le_trans _ _ _ ht (Rmin_l _ _)) as h1.
@@ -88,12 +89,12 @@ Qed.
 
 Section Directional.
 
-  Context `{Funext}.
-
-  Lemma add_scalar_zero {n : nat} (x v : fvec (R := R) n) : x + scalar 0 v = x.
+  Lemma add_scalar_zero `{ua : Univalence}
+      `{H : Funext} {n : nat} (x v : fvec (R := R) n) : x + scalar 0 v = x.
   Proof. apply path_forall; intro i. change (x i + 0 * v i = x i). cring_paths. Qed.
 
-  Theorem deriv_directional {n m : nat} (f : fvec (R := R) n -> fvec (R := R) m) (x : fvec n)
+  Theorem deriv_directional `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {n m : nat} (f : fvec (R := R) n -> fvec (R := R) m) (x : fvec n)
     (L : fvec n -> fvec m) (hf : HasDerivativeAt f x L) (v : fvec n) (i : Fin m)
     : directional f x v i (L v i).
   Proof.
@@ -150,7 +151,8 @@ Section Directional.
 
   (** * 4. Uniqueness and the Jacobian *)
 
-  Corollary deriv_unique {n m : nat} (f : fvec (R := R) n -> fvec (R := R) m) (x : fvec n)
+  Corollary deriv_unique `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {n m : nat} (f : fvec (R := R) n -> fvec (R := R) m) (x : fvec n)
     (L L' : fvec n -> fvec m) (hL : HasDerivativeAt f x L) (hL' : HasDerivativeAt f x L')
     : L = L'.
   Proof.
@@ -159,13 +161,15 @@ Section Directional.
              (deriv_directional f x L' hL' v i)).
   Qed.
 
-  Corollary deriv_partial {n m : nat} (f : fvec (R := R) n -> fvec (R := R) m) (x : fvec n)
+  Corollary deriv_partial `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {n m : nat} (f : fvec (R := R) n -> fvec (R := R) m) (x : fvec n)
     (L : fvec n -> fvec m) (hf : HasDerivativeAt f x L) (j : Fin n) (i : Fin m)
     : partial f x j i (matrix_of_hom L i j).
   Proof. exact (deriv_directional f x L hf (fbasis n j) i). Qed.
 
   (** A derivative is the matrix of the partial derivatives. *)
-  Theorem deriv_jacobian {n m : nat} (f : fvec (R := R) n -> fvec (R := R) m) (x : fvec n)
+  Theorem deriv_jacobian `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {n m : nat} (f : fvec (R := R) n -> fvec (R := R) m) (x : fvec n)
     (L : fvec n -> fvec m) (hf : HasDerivativeAt f x L) (J : matrix (R := R) m n)
     (hJ : forall i j, partial f x j i (J i j))
     : forall v, L v = matrix_apply J v.
@@ -177,7 +181,8 @@ Section Directional.
     destruct e. exact (matrix_of_hom_apply L v).
   Qed.
 
-  Corollary partial_matrix_apply {n m : nat} (A : matrix (R := R) m n) (x : fvec n)
+  Corollary partial_matrix_apply `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {n m : nat} (A : matrix (R := R) m n) (x : fvec n)
     (j : Fin n) (i : Fin m)
     : partial (matrix_apply A) x j i (A i j).
   Proof.
@@ -187,5 +192,3 @@ Section Directional.
   Qed.
 
 End Directional.
-
-End Classical.

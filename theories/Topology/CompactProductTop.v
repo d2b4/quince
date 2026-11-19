@@ -43,11 +43,6 @@ From Quince.Topology Require Import Space ProductTopology Metric RealMetric Comp
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Finite meets along a list *)
 
 (** Hierarchy/LatticeHom's [list_meet], in the lattice [X -> HProp]. *)
@@ -81,14 +76,14 @@ Qed.
 
 Section Tube.
 
-  Context {X Y : Type} `{Open X, Open Y}.
-
   (** The members of a list [l] of indices hold the tube [W × L]. *)
-  Definition tube_top_covered {I : Type} (U : I -> X * Y -> HProp) (L : Y -> HProp)
+  Definition tube_top_covered {X Y : Type} {I : Type} (U : I -> X * Y -> HProp) (L : Y -> HProp)
     (W : X -> HProp) (l : list I) : Type
     := forall x' y, W x' -> L y -> merely {i : I & (InList i l * U i (x', y))%type}.
 
-  Lemma tube_top `{!IsTopology X} {I : Type} (U : I -> X * Y -> HProp)
+  Lemma tube_top
+      {X Y : Type} `{H : Open X} `{H0 : Open Y}
+      `{!IsTopology X} {I : Type} (U : I -> X * Y -> HProp)
     (oU : forall i, @is_open (X * Y) open_prod (U i))
     (L : Y -> HProp) (cL : IsCompact L) (x : X)
     (c : forall y, L y -> merely {i : I & U i (x, y)})
@@ -111,7 +106,8 @@ Section Tube.
 
   (** * 3. Products of compact subsets *)
 
-  Theorem compact_prod_top `{!IsTopology X} (K : X -> HProp) (L : Y -> HProp)
+  Theorem compact_prod_top
+      {X Y : Type} `{H : Open X} `{H0 : Open Y} `{!IsTopology X} (K : X -> HProp) (L : Y -> HProp)
     (cK : IsCompact K) (cL : IsCompact L)
     : @IsCompact (X * Y) open_prod (prod_subset K L).
   Proof.
@@ -191,7 +187,7 @@ Example fin_prod_two (X : Fin 2 -> Type)
 (** The product of two closed intervals of [R] is compact in the product
     topology: [compact_prod_top] applies to Topology's compact sets at
     their own universes. *)
-Example compact_square `{Funext} (a b c d : R)
+Example compact_square `{lem : ExcludedMiddle} `{ua : Univalence} `{Funext} (a b c d : R)
   : @IsCompact (R * R) (@open_prod R R open_R open_R)
       (prod_subset (closed_interval a b) (closed_interval c d))
   := @compact_prod_top R R open_R open_R (istopology_metric Rdist) _ _
@@ -206,5 +202,3 @@ Example tube_top_covered_at {X Y I : Type} (U : I -> X * Y -> HProp) (L : Y -> H
 Example open_fin_prod_one (X : Fin 1 -> Type) (oX : forall i, Open (X i))
   : open_fin_prod 1 X oX = @open_prod Unit (X (inr tt)) (open_discrete Unit) (oX (inr tt))
   := idpath.
-
-End Classical.

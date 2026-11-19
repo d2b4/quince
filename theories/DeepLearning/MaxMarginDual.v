@@ -46,39 +46,40 @@ From Quince.DeepLearning Require Import MaxMargin MaxMarginKKT ExpSystem.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section Dual.
-
-  Context `{Funext} {d N : nat} (X : Fin N -> fvec (R := R) d)
-    (wh : fvec (R := R) d) (hwh : IsMaxMargin X wh).
 
   #[local] Existing Instance R_decpaths.
 
   (** * 1. The dual solutions *)
 
-  Definition IsDualSol (alpha : Fin N -> R) : Type
+  Definition IsDualSol
+      {d N : nat} (X : Fin N -> fvec (R := R) d) (wh : fvec (R := R) d) (alpha : Fin N -> R) : Type
     := (forall i, 0 ≤ alpha i) * (forall i, ~ (dot (X i) wh = 1) -> alpha i = 0)
        * (wh = fvec_rec N X alpha).
 
-  Definition dual_sol0 : {alpha : Fin N -> R & IsDualSol alpha} := max_margin_kkt X wh hwh.
+  Definition dual_sol0 `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {d N : nat} (X : Fin N -> fvec (R := R) d) (wh : fvec (R := R) d)
+      (hwh : IsMaxMargin X wh)
+      : {alpha : Fin N -> R & (IsDualSol X wh) alpha} := max_margin_kkt X wh hwh.
 
   (** [⟨ŵ, u⟩ = Σ αᵢ ⟨xᵢ, u⟩]. *)
-  Lemma dot_wh_dual (alpha : Fin N -> R) (ha : IsDualSol alpha) (u : fvec (R := R) d)
+  Lemma dot_wh_dual `{ua : Univalence}
+      {d N : nat} (X : Fin N -> fvec (R := R) d) (wh : fvec (R := R) d)
+      (alpha : Fin N -> R) (ha : IsDualSol X wh alpha) (u : fvec (R := R) d)
     : dot wh u = sum_fin N (fun i => alpha i * dot (X i) u).
   Proof.
     rewrite (snd ha). exact (dot_fvec_rec_l N X alpha u).
   Qed.
 
   (** A direction nonnegative on the support set. *)
-  Definition NonnegSupp (u : fvec (R := R) d) : Type
+  Definition NonnegSupp
+      {d N : nat} (X : Fin N -> fvec (R := R) d) (wh : fvec (R := R) d) (u : fvec (R := R) d) : Type
     := forall i, dot (X i) wh = 1 -> 0 ≤ dot (X i) u.
 
-  Lemma dual_term_nonneg (alpha : Fin N -> R) (ha : IsDualSol alpha) (u : fvec (R := R) d)
-    (hu : NonnegSupp u) (i : Fin N)
+  Lemma dual_term_nonneg `{lem : ExcludedMiddle} `{ua : Univalence}
+      {d N : nat} (X : Fin N -> fvec (R := R) d) (wh : fvec (R := R) d)
+      (alpha : Fin N -> R) (ha : IsDualSol X wh alpha) (u : fvec (R := R) d)
+    (hu : NonnegSupp X wh u) (i : Fin N)
     : 0 ≤ alpha i * dot (X i) u.
   Proof.
     destruct (dec (dot (X i) wh = 1)) as [e | n].
@@ -88,53 +89,66 @@ Section Dual.
   Qed.
 
   (** If moreover [⟨ŵ, u⟩ ≤ 0], every term of [Σ αᵢ ⟨xᵢ, u⟩] is [0]. *)
-  Lemma dual_term_zero (alpha : Fin N -> R) (ha : IsDualSol alpha) (u : fvec (R := R) d)
-    (hu : NonnegSupp u) (h0 : dot wh u ≤ 0) (i : Fin N)
+  Lemma dual_term_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+      {d N : nat} (X : Fin N -> fvec (R := R) d) (wh : fvec (R := R) d)
+      (alpha : Fin N -> R) (ha : IsDualSol X wh alpha) (u : fvec (R := R) d)
+    (hu : NonnegSupp X wh u) (h0 : dot wh u ≤ 0) (i : Fin N)
     : alpha i * dot (X i) u = 0.
   Proof.
-    pose proof (sum_fin_nonneg N _ (dual_term_nonneg alpha ha u hu)) as s.
-    rewrite <- (dot_wh_dual alpha ha u) in s.
-    apply (sum_fin_nonneg_zero N _ (dual_term_nonneg alpha ha u hu)).
-    rewrite <- (dot_wh_dual alpha ha u). exact (Rle_antisym _ _ h0 s).
+    pose proof (sum_fin_nonneg N _ (dual_term_nonneg X wh alpha ha u hu)) as s.
+    rewrite <- (dot_wh_dual X wh alpha ha u) in s.
+    apply (sum_fin_nonneg_zero N _ (dual_term_nonneg X wh alpha ha u hu)).
+    rewrite <- (dot_wh_dual X wh alpha ha u). exact (Rle_antisym _ _ h0 s).
   Qed.
 
   (** * 2. The alternative for one support point *)
 
   (** A dual solution weighting [n]. *)
-  Definition PosDual (n : Fin N) : Type
-    := {alpha : Fin N -> R & IsDualSol alpha * (0 < alpha n)}%type.
+  Definition PosDual
+      {d N : nat} (X : Fin N -> fvec (R := R) d) (wh : fvec (R := R) d) (n : Fin N) : Type
+    := {alpha : Fin N -> R & (IsDualSol X wh) alpha * (0 < alpha n)}%type.
 
   (** A direction that separates [n] from the other support points
       along the face [⟨ŵ, u⟩ = 0]. *)
-  Definition ZeroDir (n : Fin N) : Type
-    := {u : fvec (R := R) d & NonnegSupp u * (0 < dot (X n) u) * (dot wh u = 0)}%type.
+  Definition ZeroDir
+      {d N : nat} (X : Fin N -> fvec (R := R) d) (wh : fvec (R := R) d) (n : Fin N) : Type
+    := {u : fvec (R := R) d & (NonnegSupp X wh) u * (0 < dot (X n) u) * (dot wh u = 0)}%type.
 
-  Lemma pos_dual_not_zero_dir (n : Fin N) (p : PosDual n) (z : ZeroDir n) : Empty.
+  Lemma pos_dual_not_zero_dir `{lem : ExcludedMiddle} `{ua : Univalence}
+      {d N : nat} (X : Fin N -> fvec (R := R) d) (wh : fvec (R := R) d)
+      (n : Fin N) (p : PosDual X wh n) (z : ZeroDir X wh n) : Empty.
   Proof.
     destruct p as [alpha [ha pn]], z as [u [[hu un] e]].
-    pose proof (dual_term_zero alpha ha u hu ltac:(rewrite e; exact (Rle_refl 0)) n) as t.
+    pose proof (dual_term_zero X wh alpha ha u hu ltac:(rewrite e; exact (Rle_refl 0)) n) as t.
     pose proof (Rmult_lt_0_compat _ _ pn un). linarith.
   Qed.
 
   (** The support points other than [n], the others replaced by [0]. *)
-  Definition supp_others (n i : Fin N) : fvec (R := R) d
+  Definition supp_others `{lem : ExcludedMiddle} `{ua : Univalence}
+      {d N : nat} (X : Fin N -> fvec (R := R) d) (wh : fvec (R := R) d)
+      (n i : Fin N) : fvec (R := R) d
     := match dec (dot (X i) wh = 1), dec (i = n) with
        | inl _, inr _ => X i
        | _, _ => 0
        end.
 
   (** Those, and [-ŵ]. *)
-  Definition alt_gen (n : Fin N) (l : Fin N.+1) : fvec (R := R) d
+  Definition alt_gen `{lem : ExcludedMiddle} `{ua : Univalence}
+      {d N : nat} (X : Fin N -> fvec (R := R) d) (wh : fvec (R := R) d)
+      (n : Fin N) (l : Fin N.+1) : fvec (R := R) d
     := match l with
-       | inl i => supp_others n i
+       | inl i => (supp_others X wh) n i
        | inr _ => - wh
        end.
 
-  Theorem dual_pos_alternative (n : Fin N) (en : dot (X n) wh = 1) : PosDual n + ZeroDir n.
+  Theorem dual_pos_alternative `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {d N : nat} (X : Fin N -> fvec (R := R) d) (wh : fvec (R := R) d)
+      (hwh : IsMaxMargin X wh)
+      (n : Fin N) (en : dot (X n) wh = 1) : PosDual X wh n + (ZeroDir X wh) n.
   Proof.
-    destruct (cone_alternative (alt_gen n) (- X n)) as [[beta [hb e]] | [v [hv k]]].
+    destruct (cone_alternative (alt_gen X wh n) (- X n)) as [[beta [hb e]] | [v [hv k]]].
     2: { right. pose proof (hv (inr tt)) as hw. cbn in hw. rewrite dot_neg_l in hw, k.
-         assert (hu : NonnegSupp v).
+         assert (hu : NonnegSupp X wh v).
          { intros i ei. destruct (dec (i = n)) as [p | p].
            - destruct p. linarith.
            - pose proof (hv (inl i)) as q. cbn in q. unfold supp_others in q.
@@ -144,7 +158,7 @@ Section Dual.
          assert (p1 : 0 < dot (X n) v) by linarith.
          assert (p2 : dot wh v = 0) by (apply Rle_antisym; linarith).
          exact (v; ((hu, p1), p2)). }
-    left. destruct dual_sol0 as [a0 ha0].
+    left. destruct (dual_sol0 X wh hwh) as [a0 ha0].
     (* [xₙ + Σ b'ᵢ xᵢ = s ŵ], that is [Σ gᵢ xᵢ = s ŵ] *)
     set (s := beta (inr tt)).
     set (b' := fun i => match dec (dot (X i) wh = 1), dec (i = n) with
@@ -154,8 +168,8 @@ Section Dual.
     set (g := fun i => (if dec (i = n) then 1 else 0) + b' i).
     assert (hg : forall j, fvec_rec N X g j = s * wh j).
     { intro j. pose proof (e j) as ej.
-      change (sum_fin N (fun k => beta (inl k) * supp_others n k j) + s * (- wh j) = - X n j) in ej.
-      assert (e1 : sum_fin N (fun k => beta (inl k) * supp_others n k j)
+      change (sum_fin N (fun k => beta (inl k) * (supp_others X wh) n k j) + s * (- wh j) = - X n j) in ej.
+      assert (e1 : sum_fin N (fun k => beta (inl k) * (supp_others X wh) n k j)
                    = sum_fin N (fun k => b' k * X k j)).
       { apply sum_fin_ext. intro k. unfold b', supp_others.
         destruct (dec (dot (X k) wh = 1)) as [c1 | c1]; destruct (dec (k = n)) as [c2 | c2].
@@ -203,32 +217,35 @@ End Dual.
 
 Section Examples.
 
-  Context `{Funext} {d N : nat} (X : Fin N -> fvec (R := R) d)
-    (wh : fvec (R := R) d) (hwh : IsMaxMargin X wh).
-
   #[local] Existing Instance R_decpaths.
 
-  Example is_dual_sol_at (alpha : Fin N -> R)
+  Example is_dual_sol_at
+      {d N : nat} (X : Fin N -> fvec (R := R) d) (wh : fvec (R := R) d) (alpha : Fin N -> R)
     : IsDualSol X wh alpha
       = ((forall i, 0 ≤ alpha i) * (forall i, ~ (dot (X i) wh = 1) -> alpha i = 0)
          * (wh = fvec_rec N X alpha))%type
     := idpath.
 
-  Example dual_sol0_nonneg (i : Fin N) : 0 ≤ (dual_sol0 X wh hwh).1 i
+  Example dual_sol0_nonneg `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {d N : nat} (X : Fin N -> fvec (R := R) d) (wh : fvec (R := R) d)
+      (hwh : IsMaxMargin X wh) (i : Fin N) : 0 ≤ (dual_sol0 X wh hwh).1 i
     := fst (fst (dual_sol0 X wh hwh).2) i.
 
-  Example nonneg_supp_zero : NonnegSupp X wh 0.
+  Example nonneg_supp_zero `{ua : Univalence}
+      {d N : nat} (X : Fin N -> fvec (R := R) d) (wh : fvec (R := R) d) : NonnegSupp X wh 0.
   Proof. intros i _. rewrite dot_zero_r. exact (Rle_refl 0). Qed.
 
   (** The generators for [n] leave [xₙ] out. *)
-  Example supp_others_self (n : Fin N) : supp_others X wh n n = 0.
+  Example supp_others_self `{lem : ExcludedMiddle} `{ua : Univalence}
+      {d N : nat} (X : Fin N -> fvec (R := R) d) (wh : fvec (R := R) d)
+      (n : Fin N) : supp_others X wh n n = 0.
   Proof.
     unfold supp_others. destruct (dec (n = n)) as [_ | c]; [| destruct (c idpath)].
     destruct (dec (dot (X n) wh = 1)); reflexivity.
   Qed.
 
-  Example alt_gen_last (n : Fin N) : alt_gen X wh n (inr tt) = - wh := idpath.
+  Example alt_gen_last `{lem : ExcludedMiddle} `{ua : Univalence}
+      {d N : nat} (X : Fin N -> fvec (R := R) d) (wh : fvec (R := R) d)
+      (n : Fin N) : alt_gen X wh n (inr tt) = - wh := idpath.
 
 End Examples.
-
-End Classical.

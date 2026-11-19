@@ -37,11 +37,6 @@ From Quince.Optimization Require Import ConvexVec.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The supporting gradient of the residual sum of squares *)
 
 (** [2 Aᵀ (A x - b)]. *)
@@ -54,10 +49,10 @@ Example rss_grad_at {m n : nat} (A : matrix (R := R) m n) (b : fvec m) (x : fvec
 
 Section LeastSquaresConvex.
 
-  Context `{Funext} {m n : nat} (A : matrix (R := R) m n) (b : fvec (R := R) m).
-
   (** Section 11's [rss A b x = |b - A x|²] is [|A x - b|²]. *)
-  Lemma rss_flip (x : fvec n) : rss A b x = dot (matrix_apply A x - b) (matrix_apply A x - b).
+  Lemma rss_flip `{ua : Univalence}
+      `{H : Funext} {m n : nat} (A : matrix (R := R) m n) (b : fvec (R := R) m)
+      (x : fvec n) : rss A b x = dot (matrix_apply A x - b) (matrix_apply A x - b).
   Proof.
     assert (e : b - matrix_apply A x = - (matrix_apply A x - b)).
     { apply path_forall. intros k. change (b k + - matrix_apply A x k
@@ -65,9 +60,11 @@ Section LeastSquaresConvex.
     unfold rss. rewrite e, dot_neg_l, (dot_comm _ (- _)), dot_neg_l. cring_paths.
   Qed.
 
-  Lemma rss_supported : IsSupportedOnVec ⊤ (rss A b) (rss_grad A b).
+  Lemma rss_supported `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {m n : nat} (A : matrix (R := R) m n) (b : fvec (R := R) m)
+      : IsSupportedOnVec ⊤ (rss A b) (rss_grad A b).
   Proof.
-    intros x y _ _. rewrite (rss_flip x), (rss_flip y).
+    intros x y _ _. rewrite (rss_flip A b x), (rss_flip A b y).
     pose (r := matrix_apply A x - b). pose (d := matrix_apply A (y - x)).
     assert (ey : matrix_apply A y - b = r + d).
     { unfold r, d. rewrite matrix_apply_plus, (modulehom_neg (matrix_apply A)).
@@ -87,12 +84,16 @@ Section LeastSquaresConvex.
 
   (** * 2. Convexity, gradient and minimisers *)
 
-  Theorem rss_convex : IsConvexOnVec ⊤ (rss A b).
-  Proof. exact (convex_of_supported_vec ⊤ (convex_top R) _ _ rss_supported). Qed.
+  Theorem rss_convex `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {m n : nat} (A : matrix (R := R) m n) (b : fvec (R := R) m)
+      : IsConvexOnVec ⊤ (rss A b).
+  Proof. exact (convex_of_supported_vec ⊤ (convex_top R) _ _ (rss_supported A b)). Qed.
 
-  Theorem rss_gradient (x : fvec n) : HasGradientAt (rss A b) x (rss_grad A b x).
+  Theorem rss_gradient `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {m n : nat} (A : matrix (R := R) m n) (b : fvec (R := R) m)
+      (x : fvec n) : HasGradientAt (rss A b) x (rss_grad A b x).
   Proof.
-    rewrite (path_forall (rss A b) _ rss_flip).
+    rewrite (path_forall (rss A b) _ (rss_flip A b)).
     pose proof (deriv_plus (matrix_apply A) (fun _ => - b) x (matrix_apply A) (fun _ => 0)
                   (deriv_linear (matrix_apply A) x) (deriv_const (- b) x)) as ha.
     pose proof (deriv_compose _ (as_vec1 (fun y => dot y y)) x _ _ ha
@@ -111,7 +112,8 @@ Section LeastSquaresConvex.
 
   (** A solution of the normal equations minimises: section 11's
       [least_squares_iff_normal], over the reals' decidable paths. *)
-  Theorem rss_min_of_normal (x : fvec n)
+  Theorem rss_min_of_normal `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {m n : nat} (A : matrix (R := R) m n) (b : fvec (R := R) m) (x : fvec n)
     (hx : matrix_apply (matrix_transpose A) (matrix_apply A x - b) = 0)
     : forall y, rss A b x ≤ rss A b y.
   Proof.
@@ -121,5 +123,3 @@ Section LeastSquaresConvex.
   Qed.
 
 End LeastSquaresConvex.
-
-End Classical.

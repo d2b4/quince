@@ -35,20 +35,14 @@ From Quince.Topology Require Import Metric RealMetric MetricCompact CompactInter
 From Quince.Differential Require Import Lagrangian.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. From local to uniform on a closed interval *)
 
 Section Uniform.
 
-  Context `{Funext}.
-
   #[local] Existing Instance open_R.
 
-  Lemma interval_uniform (a b : R) (Q : R -> R -> Type) (hQ : forall x d, IsHProp (Q x d))
+  Lemma interval_uniform `{lem : ExcludedMiddle} `{ua : Univalence}
+      (a b : R) (Q : R -> R -> Type) (hQ : forall x d, IsHProp (Q x d))
     (mono : forall x d d', 0 < d' -> d' ≤ d -> Q x d -> Q x d')
     (loc : forall x0, a ≤ x0 -> x0 ≤ b
            -> merely {r : R & {d : R & prod (prod (0 < r) (0 < d))
@@ -69,7 +63,8 @@ Section Uniform.
   Qed.
 
   (** [G] is uniformly continuous along the curve [(x, p x, q x)] over [[a, b]]. *)
-  Lemma uniform_along (G : R -> R -> R -> R) (hG : forall x u z, cont3_at G x u z)
+  Lemma uniform_along `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} (G : R -> R -> R -> R) (hG : forall x u z, cont3_at G x u z)
     (p q : R -> R) (hp : forall x, continuity_pt p x) (hq : forall x, continuity_pt q x)
     (a b eps : R) (he : 0 < eps)
     : merely {d : R & prod (0 < d) (forall x, a ≤ x -> x ≤ b -> forall h k, Rabs h < d
@@ -109,7 +104,7 @@ End Uniform.
 
 (** * 2. The increment along a segment *)
 
-Lemma increment_line (F Fu Fz : R -> R -> R)
+Lemma increment_line `{lem : ExcludedMiddle} `{ua : Univalence} (F Fu Fz : R -> R -> R)
   (hF : forall u z, HasDeriv2 F u z (Fu u z) (Fz u z))
   (u z h k e : R)
   (hu : forall t, 0 ≤ t -> t ≤ 1 -> Rabs (Fu (u + t * h) (z + t * k) - Fu u z) ≤ e)
@@ -169,5 +164,3 @@ Proof.
   rewrite E1, E3 in up. rewrite E2, E4 in dn.
   apply Rabs_le; linarith.
 Qed.
-
-End Classical.

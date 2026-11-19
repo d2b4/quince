@@ -35,15 +35,11 @@ From Quince.Analysis Require Import Sequences LimitAlgebra MonotoneConvergence
 Local Open Scope hierarchy_scope.
 Local Open Scope type_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Bounds *)
 
 (** A sequence bounded in absolute value has its terms bounded above. *)
-Lemma bound_EUn_abs (v : nat -> R) (M : R) (hb : forall n, Rabs (v n) ≤ M) : bound (EUn v).
+Lemma bound_EUn_abs `{lem : ExcludedMiddle} `{ua : Univalence}
+    (v : nat -> R) (M : R) (hb : forall n, Rabs (v n) ≤ M) : bound (EUn v).
 Proof.
   apply tr. exists M. intros x hx. strip_truncations. destruct hx as [n e].
   destruct e^. exact (Rle_trans _ _ _ (Rle_abs _) (hb n)).
@@ -53,9 +49,8 @@ Qed.
 
 Section Line.
 
-  Context `{Funext}.
-
-  Theorem bolzano_weierstrass (u : nat -> R) (M : R) (hb : forall n, Rabs (u n) ≤ M)
+  Theorem bolzano_weierstrass `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} (u : nat -> R) (M : R) (hb : forall n, Rabs (u n) ≤ M)
     : {φ : nat -> nat & increasing_index φ * {l : R & Un_cv (fun k => u (φ k)) l}}.
   Proof.
     destruct (monotone_subsequence u) as [φ [hφ [g | d]]]; exists φ; split; try exact hφ.
@@ -72,7 +67,7 @@ End Line.
 
 (** * 3. In [R]ⁿ, coordinatewise *)
 
-Theorem bolzano_weierstrass_fvec `{Funext} (n : nat)
+Theorem bolzano_weierstrass_fvec `{lem : ExcludedMiddle} `{ua : Univalence} `{Funext} (n : nat)
   (w : nat -> fvec (R := R) n) (M : R) (hb : forall k i, Rabs (w k i) ≤ M)
   : {φ : nat -> nat & increasing_index φ
                       * {l : fvec (R := R) n & forall i, Un_cv (fun k => w (φ k) i) (l i)}}.
@@ -87,5 +82,3 @@ Proof.
     + exact (Un_cv_subseq _ _ ψ (increasing_index_ge ψ hψ) (hl i)).
     + exact ha.
 Qed.
-
-End Classical.

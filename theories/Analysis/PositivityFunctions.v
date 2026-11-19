@@ -59,37 +59,34 @@ Ltac positivity_linarith :=
 
 (** * 2. Examples *)
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section Examples.
 
-  Context (x g : R) (hx : 0 < x) (hg : g < 1) (n : nat) (f : Fin n -> R).
-
-  Example positivity_discount : 0 < x / (1 - g).
+  Example positivity_discount `{lem : ExcludedMiddle} `{ua : Univalence}
+      (x g : R) (hx : 0 < x) (hg : g < 1) : 0 < x / (1 - g).
   Proof. positivity. Qed.
 
-  Example positivity_exp : 0 < exp (- x) * sqrt x + Rpower x g.
+  Example positivity_exp `{lem : ExcludedMiddle} `{ua : Univalence}
+      (x g : R) : 0 < exp (- x) * sqrt x + Rpower x g.
   Proof. positivity. Qed.
 
-  Example positivity_sum : 0 ≤ sum_fin n (fun i => f i * f i + exp (f i)).
+  Example positivity_sum `{lem : ExcludedMiddle} `{ua : Univalence}
+      (n : nat) (f : Fin n -> R) : 0 ≤ sum_fin n (fun i => f i * f i + exp (f i)).
   Proof. positivity. Qed.
 
-  Example positivity_sum_range (k : nat) (u : nat -> R) :
+  Example positivity_sum_range `{lem : ExcludedMiddle} `{ua : Univalence} (k : nat) (u : nat -> R) :
     0 ≤ sum_range (fun i => u i * u i) k.
   Proof. positivity. Qed.
 
-  Example positivity_nonzero_discount : 1 - g <> 0.
+  Example positivity_nonzero_discount `{lem : ExcludedMiddle} `{ua : Univalence}
+      (x g : R) (hx : 0 < x) (hg : g < 1) : 1 - g <> 0.
   Proof. positivity. Qed.
 
-  Example positivity_negative_nonzero : g - 1 <> 0.
+  Example positivity_negative_nonzero `{lem : ExcludedMiddle} `{ua : Univalence}
+      (x g : R) (hx : 0 < x) (hg : g < 1) : g - 1 <> 0.
   Proof. positivity. Qed.
 
-  Example positivity_mixed (y : R) (hy : 0 ≤ y) : 0 < x * y + (1 - g).
+  Example positivity_mixed `{lem : ExcludedMiddle} `{ua : Univalence}
+      (x g : R) (hx : 0 < x) (hg : g < 1) (y : R) (hy : 0 ≤ y) : 0 < x * y + (1 - g).
   Proof. positivity. Qed.
 
 End Examples.
-
-End Classical.

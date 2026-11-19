@@ -44,19 +44,13 @@ From Quince.Tensor Require Import IteratedPartials IteratedPartialsOpen.
 
 Local Open Scope list_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section Permute.
-
-  Context `{fe : Funext}.
 
   (** * 1. Permutations of a word *)
 
   (** After any prefix [u], the letters may be permuted. *)
-  Theorem partials_perm_app_on {n : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
+  Theorem partials_perm_app_on `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{fe : Funext} {n : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
     (K : nat) (f : fvec (R := R) n -> R) (P : list (Fin n) -> fvec (R := R) n -> R)
     (hP : IsIteratedPartialsOn U K f P) (hc : PartialsContinuousOn U K P)
     {l l' : list (Fin n)} (p : Permutation l l')
@@ -74,7 +68,8 @@ Section Permute.
 
   (** Two words that are permutations of each other have the same
       partial at each point of [U]. *)
-  Corollary partials_perm_on {n : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
+  Corollary partials_perm_on `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{fe : Funext} {n : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
     (K : nat) (f : fvec (R := R) n -> R) (P : list (Fin n) -> fvec (R := R) n -> R)
     (hP : IsIteratedPartialsOn U K f P) (hc : PartialsContinuousOn U K P)
     {l l' : list (Fin n)} (p : Permutation l l') (hl : (length l <= K)%nat)
@@ -87,7 +82,8 @@ Section Permute.
   (** Lebl's Exercise 8.6.3: permuting the positions of a word of
       length [k ≤ K] by [σ] leaves its partial at a point of [U]
       unchanged. *)
-  Theorem partials_permute_on {n : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
+  Theorem partials_permute_on `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{fe : Funext} {n : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
     (K : nat) (f : fvec (R := R) n -> R) (P : list (Fin n) -> fvec (R := R) n -> R)
     (hP : IsIteratedPartialsOn U K f P) (hc : PartialsContinuousOn U K P)
     (k : nat) (hk : (k <= K)%nat) (ℓ : Fin k -> Fin n) (σ : Fin k <~> Fin k)
@@ -100,7 +96,8 @@ Section Permute.
 
   (** * 3. Over the whole space *)
 
-  Corollary partials_perm {n : nat} (K : nat) (f : fvec (R := R) n -> R)
+  Corollary partials_perm `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{fe : Funext} {n : nat} (K : nat) (f : fvec (R := R) n -> R)
     (P : list (Fin n) -> fvec (R := R) n -> R) (hP : IsIteratedPartials K f P)
     (hc : PartialsContinuous K P)
     {l l' : list (Fin n)} (p : Permutation l l') (hl : (length l <= K)%nat) (y : fvec n)
@@ -110,7 +107,8 @@ Section Permute.
              (partialscontinuous_on_full K P hc) p hl y tt).
   Qed.
 
-  Corollary partials_permute {n : nat} (K : nat) (f : fvec (R := R) n -> R)
+  Corollary partials_permute `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{fe : Funext} {n : nat} (K : nat) (f : fvec (R := R) n -> R)
     (P : list (Fin n) -> fvec (R := R) n -> R) (hP : IsIteratedPartials K f P)
     (hc : PartialsContinuous K P)
     (k : nat) (hk : (k <= K)%nat) (ℓ : Fin k -> Fin n) (σ : Fin k <~> Fin k) (y : fvec n)
@@ -123,7 +121,8 @@ Section Permute.
   (** * 4. Example *)
 
   (** Exchanging the two positions of a word of length 2. *)
-  Example partials_permute_two {n : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
+  Example partials_permute_two `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{fe : Funext} {n : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
     (f : fvec (R := R) n -> R) (P : list (Fin n) -> fvec (R := R) n -> R)
     (hP : IsIteratedPartialsOn U 2 f P) (hc : PartialsContinuousOn U 2 P)
     (i j : Fin n) (y : fvec n) (v : U y)
@@ -135,5 +134,3 @@ Section Permute.
   Qed.
 
 End Permute.
-
-End Classical.

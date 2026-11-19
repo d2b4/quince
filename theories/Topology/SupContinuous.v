@@ -32,21 +32,16 @@ From Quince.Topology Require Import Space Metric MetricLimit RealMetric SupMetri
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance open_R.
-#[local] Instance open_vec (n : nat) : Open (Fin n -> R) := open_metric sup_dist.
+#[local] Instance open_vec `{lem : ExcludedMiddle} `{ua : Univalence}
+    (n : nat) : Open (Fin n -> R) := open_metric sup_dist.
 
 (** * 1. Continuity for the sup metric *)
 
 Section Continuity.
 
-  Context `{Funext}.
-
-  Lemma iscontinuous_of_continuous_at_vec {n : nat} (f : (Fin n -> R) -> R)
+  Lemma iscontinuous_of_continuous_at_vec `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {n : nat} (f : (Fin n -> R) -> R)
     (hf : forall x, continuous_at_vec (fun z (_ : Fin 1) => f z) x)
     : IsContinuous f.
   Proof.
@@ -65,7 +60,8 @@ Section Continuity.
     rewrite Rabs_square. refine (transport (fun r => r < e * e) _ h1). cring_paths.
   Qed.
 
-  Lemma continuous_vec_permute {n : nat} (e : Fin n <~> Fin n)
+  Lemma continuous_vec_permute `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {n : nat} (e : Fin n <~> Fin n)
     : IsContinuous (fun x : Fin n -> R => fun i => x (e i)).
   Proof.
     apply (continuous_of_continuous_at sup_dist). intro x.
@@ -77,7 +73,8 @@ Section Continuity.
 
   (** Partials [D y j] along every place at every point, continuous in
       [y], make [f] continuous. *)
-  Lemma iscontinuous_of_partials {n : nat} (f : (Fin n -> R) -> R)
+  Lemma iscontinuous_of_partials `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {n : nat} (f : (Fin n -> R) -> R)
     (D : fvec (R := R) n -> fvec (R := R) n) (hD : forall y j, rpartial f y j (D y j))
     (hc : forall y, continuous_at_vec D y)
     : IsContinuous f.
@@ -91,8 +88,6 @@ Section Continuity.
 End Continuity.
 
 (** The identity map is continuous at every point. *)
-Example continuous_vec_permute_id `{Funext} (n : nat)
+Example continuous_vec_permute_id `{lem : ExcludedMiddle} `{ua : Univalence} `{Funext} (n : nat)
   : IsContinuous (fun x : Fin n -> R => fun i => x (equiv_idmap (Fin n) i))
   := continuous_vec_permute (equiv_idmap (Fin n)).
-
-End Classical.

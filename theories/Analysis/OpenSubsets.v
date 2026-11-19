@@ -44,11 +44,6 @@ From Quince.Analysis Require Import FrechetDerivative VecChainRule
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** [f] sends the points of [U] into [V]. *)
 Definition MapsInto {n m : nat} (U : fvec (R := R) n -> HProp) (V : fvec (R := R) m -> HProp)
   (f : fvec (R := R) n -> fvec (R := R) m) : Type
@@ -62,7 +57,8 @@ Example mapsinto_at {n m : nat} (U : fvec (R := R) n -> HProp) (V : fvec (R := R
 (** * 1. Open sets: meets and preimages *)
 
 (** The meet of two open sets is open: the smaller radius serves. *)
-Lemma isopenvec_meet {n : nat} (U V : fvec (R := R) n -> HProp)
+Lemma isopenvec_meet `{lem : ExcludedMiddle} `{ua : Univalence}
+    {n : nat} (U V : fvec (R := R) n -> HProp)
   (oU : IsOpenVec U) (oV : IsOpenVec V) : IsOpenVec (U ⊓ V).
 Proof.
   intros y [u v].
@@ -78,12 +74,11 @@ Qed.
 
 Section OpenSubsets.
 
-  Context `{Funext}.
-
   (** [U ⊓ f⁻¹ V] is open when [U] and [V] are and [f] is continuous at
       each point of [U]: continuity at [y] for the radius of [V] at
       [f y] gives the radius. *)
-  Lemma isopenvec_preimage {n m : nat} (U : fvec (R := R) n -> HProp)
+  Lemma isopenvec_preimage `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {n m : nat} (U : fvec (R := R) n -> HProp)
     (V : fvec (R := R) m -> HProp) (f : fvec (R := R) n -> fvec (R := R) m)
     (oU : IsOpenVec U) (oV : IsOpenVec V) (hc : forall x, U x -> continuous_at_vec f x)
     : IsOpenVec (U ⊓ preimage f V).
@@ -109,7 +104,8 @@ Section OpenSubsets.
 
   (** Maps equal on a ball [dot k k < r] around [x] have the same
       derivatives at [x]: the remainders agree for [dot h h < r]. *)
-  Lemma hasderivativeat_local {n m : nat} (f g : fvec (R := R) n -> fvec (R := R) m)
+  Lemma hasderivativeat_local `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {n m : nat} (f g : fvec (R := R) n -> fvec (R := R) m)
     (x : fvec n) (L : fvec n -> fvec m) (r : R) (pr : 0 < r)
     (h : forall k, dot k k < r -> f (x + k) = g (x + k))
     : HasDerivativeAt f x L -> HasDerivativeAt g x L.
@@ -134,14 +130,13 @@ End OpenSubsets.
 
 Section PartialsOn.
 
-  Context `{Funext}.
-
   (** * 3. Continuous partials on an open set *)
 
   (** Partials that exist and are continuous on an open [U] form the
       derivative at each point of [U]: [continuous_partials_deriv] on a
       ball inside [U]. *)
-  Theorem deriv_of_partials_on {n m : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
+  Theorem deriv_of_partials_on `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {n m : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
     (f : fvec (R := R) n -> fvec (R := R) m) (D : fvec n -> matrix (R := R) m n)
     (hD : forall y, U y -> forall i j, rpartial (fun z => f z i) y j (D y i j))
     (hc : forall y, U y -> forall i, continuous_at_vec (fun z => D z i) y)
@@ -155,7 +150,8 @@ Section PartialsOn.
   Qed.
 
   (** So such a map is continuous at each point of [U]. *)
-  Lemma continuous_of_partials_on {n m : nat} (U : fvec (R := R) n -> HProp)
+  Lemma continuous_of_partials_on `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {n m : nat} (U : fvec (R := R) n -> HProp)
     (oU : IsOpenVec U) (f : fvec (R := R) n -> fvec (R := R) m)
     (D : fvec n -> matrix (R := R) m n)
     (hD : forall y, U y -> forall i j, rpartial (fun z => f z i) y j (D y i j))
@@ -167,7 +163,8 @@ Section PartialsOn.
 
   (** The same for a map into [R]: its vector of partials is its
       gradient at each point of [U]. *)
-  Lemma grad_of_partials_on {n : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
+  Lemma grad_of_partials_on `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {n : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
     (g : fvec (R := R) n -> R) (D : fvec n -> fvec (R := R) n)
     (hD : forall y, U y -> forall j, rpartial g y j (D y j))
     (hc : forall y, U y -> continuous_at_vec D y)
@@ -185,7 +182,8 @@ Section PartialsOn.
   (** For [f] with continuous partials [Df] on [U], mapping [U] into
       [V], and [g] with continuous partials [Dg] on [V],
       [∂ⱼ(g ∘ f) x = Σₗ Dg (f x) l · Df x l j] at each [x] in [U]. *)
-  Lemma rpartial_compose_on {n m : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
+  Lemma rpartial_compose_on `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {n m : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
     (V : fvec (R := R) m -> HProp) (oV : IsOpenVec V)
     (f : fvec (R := R) n -> fvec (R := R) m) (g : fvec (R := R) m -> R)
     (hfU : MapsInto U V f) (Df : fvec n -> matrix (R := R) m n) (Dg : fvec m -> fvec (R := R) m)
@@ -210,5 +208,3 @@ Section PartialsOn.
   Qed.
 
 End PartialsOn.
-
-End Classical.

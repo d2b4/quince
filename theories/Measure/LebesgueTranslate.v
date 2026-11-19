@@ -39,11 +39,6 @@ From Quince.Measure Require Import ExtendedArith IntervalLength OuterMeasure Ext
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Translates and dilates *)
 
 Definition translate (t : R) (A : R -> HProp) : R -> HProp := fun x => A (x - t).
@@ -55,11 +50,10 @@ Definition dilate (c : R) (A : R -> HProp) : R -> HProp
 
 Section Translate.
 
-  Context `{Funext}.
-
   (** If every outer bound [s] of [A] gives the bound [k s] of [B], then
       [|B| ≤ k |A|]. *)
-  Lemma lebesgue_outer_le_mult (A B : R -> HProp) (k : R) (pk : 0 < k)
+  Lemma lebesgue_outer_le_mult `{lem : ExcludedMiddle} `{ua : Univalence}
+      (A B : R -> HProp) (k : R) (pk : 0 < k)
     (h : forall s, outer_bound A s -> outer_bound B (k * s))
     : lebesgue_outer B ≤ fin k (Rlt_le_incl _ _ pk) * lebesgue_outer A.
   Proof.
@@ -79,7 +73,8 @@ Section Translate.
       rewrite (mult_fin_infty k pk). exact (le_infty _).
   Qed.
 
-  Lemma outer_bound_translate (t : R) (A : R -> HProp) (s : R) (b : outer_bound A s)
+  Lemma outer_bound_translate `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} (t : R) (A : R -> HProp) (s : R) (b : outer_bound A s)
     : outer_bound (translate t A) s.
   Proof.
     strip_truncations. destruct b as [I [[le cv] bs]].
@@ -92,11 +87,13 @@ Section Translate.
       unfold interval_length. cbn. cring_paths.
   Qed.
 
-  Lemma lebesgue_outer_ext (A B : R -> HProp) (p : subset A B) (q : subset B A)
+  Lemma lebesgue_outer_ext `{lem : ExcludedMiddle} `{ua : Univalence}
+      (A B : R -> HProp) (p : subset A B) (q : subset B A)
     : lebesgue_outer A = lebesgue_outer B.
   Proof. exact (antisymmetry (≤) _ _ (lebesgue_outer_mono A B p) (lebesgue_outer_mono B A q)). Qed.
 
-  Lemma lebesgue_outer_le_bounds (A B : R -> HProp) (h : forall s, outer_bound A s -> outer_bound B s)
+  Lemma lebesgue_outer_le_bounds `{lem : ExcludedMiddle} `{ua : Univalence}
+      (A B : R -> HProp) (h : forall s, outer_bound A s -> outer_bound B s)
     : lebesgue_outer B ≤ lebesgue_outer A.
   Proof.
     rewrite <- (ennreal_mult_one_l (lebesgue_outer A)).
@@ -104,7 +101,8 @@ Section Translate.
              (fun s b => transport (outer_bound B) (Rmult_1_l s)^ (h s b))).
   Qed.
 
-  Theorem lebesgue_outer_translate (t : R) (A : R -> HProp)
+  Theorem lebesgue_outer_translate `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} (t : R) (A : R -> HProp)
     : lebesgue_outer (translate t A) = lebesgue_outer A.
   Proof.
     apply (antisymmetry (≤)).
@@ -114,7 +112,8 @@ Section Translate.
       intros x u. unfold translate. refine (transport A _ u). cring_paths.
   Qed.
 
-  Lemma outer_bound_reflect (A : R -> HProp) (s : R) (b : outer_bound A s)
+  Lemma outer_bound_reflect `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} (A : R -> HProp) (s : R) (b : outer_bound A s)
     : outer_bound (dilate (-1) A) s.
   Proof.
     strip_truncations. destruct b as [I [[le cv] bs]].
@@ -129,7 +128,8 @@ Section Translate.
       unfold interval_length. cbn. cring_paths.
   Qed.
 
-  Lemma lebesgue_outer_reflect (A : R -> HProp)
+  Lemma lebesgue_outer_reflect `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} (A : R -> HProp)
     : lebesgue_outer (dilate (-1) A) = lebesgue_outer A.
   Proof.
     apply (antisymmetry (≤)).
@@ -139,7 +139,8 @@ Section Translate.
       intros a u. refine (tr (-1 * a; (tr (a; (u, idpath)), _))). cring_paths.
   Qed.
 
-  Lemma outer_bound_dilate_pos (c : R) (pc : 0 < c) (A : R -> HProp) (s : R)
+  Lemma outer_bound_dilate_pos `{ua : Univalence}
+      `{H : Funext} (c : R) (pc : 0 < c) (A : R -> HProp) (s : R)
     (b : outer_bound A s)
     : outer_bound (dilate c A) (c * s).
   Proof.
@@ -159,7 +160,8 @@ Section Translate.
       unfold interval_length. cbn. cring_paths.
   Qed.
 
-  Lemma lebesgue_outer_dilate_pos (c : R) (pc : 0 < c) (A : R -> HProp)
+  Lemma lebesgue_outer_dilate_pos `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} (c : R) (pc : 0 < c) (A : R -> HProp)
     : lebesgue_outer (dilate c A) = fin c (Rlt_le_incl _ _ pc) * lebesgue_outer A.
   Proof.
     apply (antisymmetry (≤)).
@@ -180,7 +182,8 @@ Section Translate.
   Qed.
 
   (** Axler's Exercise 2A.2: [|cA| = |c| |A|], with [0 · ∞ = 0]. *)
-  Theorem lebesgue_outer_dilate (c : R) (A : R -> HProp)
+  Theorem lebesgue_outer_dilate `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} (c : R) (A : R -> HProp)
     : lebesgue_outer (dilate c A) = fin (Rabs c) (Rabs_pos c) * lebesgue_outer A.
   Proof.
     destruct (Rle_lt_dec c 0) as [nc | pc].
@@ -214,5 +217,3 @@ Example dilate_at (c : R) (A : R -> HProp) (x : R)
 
 Example dilate_zero_point (A : R -> HProp) (a : R) (u : A a) : dilate 0 A (0 * a)
   := tr (a; (u, idpath)).
-
-End Classical.

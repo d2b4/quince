@@ -32,18 +32,12 @@ From Quince.Measure Require Import ExtendedArith ExtendedReal ExtendedSup Extend
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section Limits.
-
-  Context `{Funext}.
 
   (** * 1. Suprema and terms *)
 
-  Lemma lt_sup_seq (w : nat -> ennreal) (a : ennreal) (h : ~ (sup_seq w ≤ a))
+  Lemma lt_sup_seq `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} (w : nat -> ennreal) (a : ennreal) (h : ~ (sup_seq w ≤ a))
     : merely {n : nat & ~ (w n ≤ a)}.
   Proof.
     destruct (LEM (merely {n : nat & ~ (w n ≤ a)}) _) as [p | p]; [exact p |].
@@ -52,16 +46,19 @@ Section Limits.
     exact (Empty_rec (p (tr (n; q)))).
   Qed.
 
-  Lemma lt_inf_e (w : nat -> ennreal) (a : ennreal) (h : ~ (inf_e w ≤ a)) (k : nat)
+  Lemma lt_inf_e `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} (w : nat -> ennreal) (a : ennreal) (h : ~ (inf_e w ≤ a)) (k : nat)
     : ~ (w k ≤ a).
   Proof. intros q. exact (h (transitivity (inf_e_le w k) q)). Qed.
 
-  Example lt_sup_seq_const (a : ennreal) (h : ~ (a ≤ 0)) : merely {n : nat & ~ ((fun _ => a) n ≤ 0)}.
+  Example lt_sup_seq_const `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} (a : ennreal) (h : ~ (a ≤ 0)) : merely {n : nat & ~ ((fun _ => a) n ≤ 0)}.
   Proof. refine (lt_sup_seq _ 0 _). rewrite sup_seq_const. exact h. Qed.
 
   (** * 2. Lower limits of real sequences *)
 
-  Theorem of_real_le_liminf (a : nat -> R) (L : R)
+  Theorem of_real_le_liminf `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} (a : nat -> R) (L : R)
     (h : forall eps, 0 < eps -> merely {N : nat & forall k, L - eps ≤ a (k + N)%nat})
     : of_real L ≤ liminf_e (fun n => of_real (a n)).
   Proof.
@@ -77,7 +74,8 @@ Section Limits.
     apply le_inf_e. intros k. exact (of_real_le _ _ (hN k)).
   Qed.
 
-  Corollary of_real_le_liminf_cv (a : nat -> R) (L : R) (c : Un_cv a L)
+  Corollary of_real_le_liminf_cv `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} (a : nat -> R) (L : R) (c : Un_cv a L)
     : of_real L ≤ liminf_e (fun n => of_real (a n)).
   Proof.
     apply of_real_le_liminf. intros eps pe.
@@ -88,7 +86,8 @@ Section Limits.
     apply Rlt_le_incl. linarith.
   Qed.
 
-  Theorem liminf_ge_of_real (a : nat -> R) (ha : forall n, 0 ≤ a n) (L : R)
+  Theorem liminf_ge_of_real `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} (a : nat -> R) (ha : forall n, 0 ≤ a n) (L : R)
     (h : of_real L ≤ liminf_e (fun n => of_real (a n))) (eps : R) (pe : 0 < eps)
     : merely {N : nat & forall k, L - eps < a (k + N)%nat}.
   Proof.
@@ -107,5 +106,3 @@ Section Limits.
   Qed.
 
 End Limits.
-
-End Classical.

@@ -32,28 +32,27 @@ From Quince.Differential Require Import SmoothOn Forms FormSums ClosedForms.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. [derham] *)
 
 Section Definitions.
 
-  Context `{Funext} {n : nat} (U : fvec (R := R) n -> HProp).
-
-  Definition closed_form (k : nat) : Type
+  Definition closed_form `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {n : nat} (U : fvec (R := R) n -> HProp) (k : nat) : Type
     := {w : form n k & prod (IsSmoothFormOn U w) (IsClosedOn U w)}.
 
-  Definition cohomologous (k : nat) (a b : closed_form k) : Type
+  Definition cohomologous `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {n : nat} (U : fvec (R := R) n -> HProp)
+      (k : nat) (a b : closed_form U k) : Type
     := IsExactOn U (form_sub a.1 b.1).
 
-  Definition derham (k : nat) : Type := Quotient (cohomologous k).
+  Definition derham `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {n : nat} (U : fvec (R := R) n -> HProp)
+      (k : nat) : Type := Quotient (cohomologous U k).
 
   (** In degree [0], cohomologous means equal on [U]. *)
-  Example cohomologous_zero (a b : closed_form 0)
-    : cohomologous 0 a b = forall x, U x -> (fun v => a.1 x v - b.1 x v) = fun _ => 0
+  Example cohomologous_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {n : nat} (U : fvec (R := R) n -> HProp) (a b : closed_form U 0)
+    : cohomologous U 0 a b = forall x, U x -> (fun v => a.1 x v - b.1 x v) = fun _ => 0
     := idpath.
 
 End Definitions.
@@ -62,22 +61,26 @@ End Definitions.
 
 Section Relation.
 
-  Context `{Funext} {n : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U).
-
-  Lemma cohomologous_refl (k : nat) (a : closed_form U k) : cohomologous U k a a.
+  Lemma cohomologous_refl `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {n : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
+      (k : nat) (a : closed_form U k) : cohomologous U k a a.
   Proof.
     refine (isexacton_ext U _ _ (fun y v _ => _) (isexacton_zero U oU)).
     change (0 = a.1 y v - a.1 y v). cring_paths.
   Qed.
 
-  Lemma cohomologous_sym (k : nat) (a b : closed_form U k) (h : cohomologous U k a b)
+  Lemma cohomologous_sym `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {n : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
+      (k : nat) (a b : closed_form U k) (h : cohomologous U k a b)
     : cohomologous U k b a.
   Proof.
     refine (isexacton_ext U _ _ (fun y v _ => _) (isexacton_sub U oU _ _ (isexacton_zero U oU) h)).
     change (0 - (a.1 y v - b.1 y v) = b.1 y v - a.1 y v). cring_paths.
   Qed.
 
-  Lemma cohomologous_trans (k : nat) (a b c : closed_form U k) (h : cohomologous U k a b)
+  Lemma cohomologous_trans `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {n : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
+      (k : nat) (a b c : closed_form U k) (h : cohomologous U k a b)
     (h' : cohomologous U k b c) : cohomologous U k a c.
   Proof.
     refine (isexacton_ext U _ _ (fun y v _ => _)
@@ -86,18 +89,26 @@ Section Relation.
   Qed.
 
   (** The zero class. *)
-  Definition closed_zero (k : nat) : closed_form U k
+  Definition closed_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {n : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
+      (k : nat) : closed_form U k
     := ((fun _ _ => 0); (issmoothformon_zero U oU, exact_closed U oU _ (isexacton_zero U oU))).
 
-  Definition derham_zero (k : nat) : derham U k := class_of _ (closed_zero k).
+  Definition derham_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {n : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
+      (k : nat) : derham U k := class_of _ (closed_zero U oU k).
 
-  Example closed_zero_at (k : nat) (x : fvec (R := R) n) (v : Fin k -> fvec (R := R) n)
-    : (closed_zero k).1 x v = 0
+  Example closed_zero_at `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {n : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
+      (k : nat) (x : fvec (R := R) n) (v : Fin k -> fvec (R := R) n)
+    : (closed_zero U oU k).1 x v = 0
     := idpath.
 
   (** An exact closed form has the zero class. *)
-  Theorem derham_exact {k : nat} (a : closed_form U k) (he : IsExactOn U a.1)
-    : class_of (cohomologous U k) a = derham_zero k.
+  Theorem derham_exact `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {n : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
+      {k : nat} (a : closed_form U k) (he : IsExactOn U a.1)
+    : class_of (cohomologous U k) a = (derham_zero U oU) k.
   Proof.
     refine (qglue _). refine (isexacton_ext U _ _ (fun y v _ => _) he).
     change (a.1 y v = a.1 y v - 0). cring_paths.
@@ -106,7 +117,8 @@ Section Relation.
 End Relation.
 
 (** Two closed forms have one class exactly when they are cohomologous. *)
-Theorem path_derham {n : nat} (U : fvec (R := R) n -> HProp)
+Theorem path_derham `{lem : ExcludedMiddle} `{ua : Univalence}
+    {n : nat} (U : fvec (R := R) n -> HProp)
   (oU : IsOpenVec U) (k : nat) (a b : closed_form U k)
   : cohomologous U k a b <~> class_of (cohomologous U k) a = class_of (cohomologous U k) b.
 Proof.
@@ -118,10 +130,10 @@ Qed.
 
 Section DegreeZero.
 
-  Context `{Funext} {n : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U).
-
   (** A constant function is a closed [0]-form. *)
-  Definition closed_const (c : R) : closed_form U 0.
+  Definition closed_const `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {n : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
+      (c : R) : closed_form U 0.
   Proof.
     refine ((fun _ _ => c); ((_, fun v => issmoothon_const U oU c), _)).
     - intros _ _. split.
@@ -134,15 +146,18 @@ Section DegreeZero.
       apply path_forall; intro v. exact (ext_deriv_const_zero x v).
   Defined. (* data: the form must compute, as closed_const_at shows *)
 
-  Example closed_const_at (c : R) (x : fvec (R := R) n) (v : Fin 0 -> fvec (R := R) n)
-    : (closed_const c).1 x v = c
+  Example closed_const_at `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {n : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
+      (c : R) (x : fvec (R := R) n) (v : Fin 0 -> fvec (R := R) n)
+    : (closed_const U oU c).1 x v = c
     := idpath.
 
 End DegreeZero.
 
 (** On an inhabited [U], different constants have different classes, so the
     relation does not collapse [H⁰]. *)
-Theorem derham_const_inj {n : nat} (U : fvec (R := R) n -> HProp)
+Theorem derham_const_inj `{lem : ExcludedMiddle} `{ua : Univalence}
+    {n : nat} (U : fvec (R := R) n -> HProp)
   (oU : IsOpenVec U) (x : fvec (R := R) n) (ux : U x) (c d : R)
   (h : class_of (cohomologous U 0) (closed_const U oU c)
        = class_of (cohomologous U 0) (closed_const U oU d))
@@ -154,5 +169,3 @@ Proof.
   - cring_paths.
   - change (0 + d = d). cring_paths.
 Qed.
-
-End Classical.

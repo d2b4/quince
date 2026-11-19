@@ -32,28 +32,23 @@ From Quince.Differential Require Import CkOn SmoothOn C1On Atlas.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The half-space and its open subsets *)
 
-Definition halfspace (n : nat) : fvec (R := R) n.+1 -> HProp
+Definition halfspace `{ua : Univalence} (n : nat) : fvec (R := R) n.+1 -> HProp
   := fun x => Build_HProp (x fin_zero ≤ 0).
 
-Example halfspace_at (n : nat) (x : fvec (R := R) n.+1)
+Example halfspace_at `{ua : Univalence} (n : nat) (x : fvec (R := R) n.+1)
   : halfspace n x = Build_HProp (x fin_zero ≤ 0)
   := idpath.
 
 (** [A] lies in the half-space, and each of its points has a ball whose part
     in the half-space lies in [A]. *)
-Definition IsOpenHalf {n : nat} (A : fvec (R := R) n.+1 -> HProp) : Type
+Definition IsOpenHalf `{ua : Univalence} {n : nat} (A : fvec (R := R) n.+1 -> HProp) : Type
   := prod (forall y, A y -> halfspace n y)
        (forall y, A y -> merely {r : R & prod (0 < r)
           (forall k, dot k k < r -> halfspace n (y + k) -> A (y + k))}).
 
-Example isopenhalf_at {n : nat} (A : fvec (R := R) n.+1 -> HProp)
+Example isopenhalf_at `{ua : Univalence} {n : nat} (A : fvec (R := R) n.+1 -> HProp)
   : IsOpenHalf A
     = prod (forall y, A y -> halfspace n y)
         (forall y, A y -> merely {r : R & prod (0 < r)
@@ -63,14 +58,16 @@ Example isopenhalf_at {n : nat} (A : fvec (R := R) n.+1 -> HProp)
 (** * 2. Smooth maps *)
 
 (** Near each point of [A], [f] is the restriction of a smooth map. *)
-Definition IsSmoothHalf {n m : nat} (A : fvec (R := R) n.+1 -> HProp)
+Definition IsSmoothHalf `{lem : ExcludedMiddle} `{ua : Univalence}
+    {n m : nat} (A : fvec (R := R) n.+1 -> HProp)
   (f : fvec (R := R) n.+1 -> fvec (R := R) m) : Type
   := forall y, A y -> merely {W : fvec (R := R) n.+1 -> HProp
        & {F : fvec (R := R) n.+1 -> fvec (R := R) m
           & prod (prod (IsOpenVec W) (W y))
               (prod (IsSmoothMapOn W F) (forall z, W z -> A z -> F z = f z))}}.
 
-Example issmoothhalf_at {n m : nat} (A : fvec (R := R) n.+1 -> HProp)
+Example issmoothhalf_at `{lem : ExcludedMiddle} `{ua : Univalence}
+    {n m : nat} (A : fvec (R := R) n.+1 -> HProp)
   (f : fvec (R := R) n.+1 -> fvec (R := R) m)
   : IsSmoothHalf A f
     = forall y, A y -> merely {W : fvec (R := R) n.+1 -> HProp
@@ -81,11 +78,10 @@ Example issmoothhalf_at {n m : nat} (A : fvec (R := R) n.+1 -> HProp)
 
 Section HalfSpace.
 
-  Context `{Funext}.
-
   (** ** Open subsets *)
 
-  Lemma coord_sq_le_dot {n : nat} (k : fvec (R := R) n) (j : Fin n) : k j * k j ≤ dot k k.
+  Lemma coord_sq_le_dot `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {n : nat} (k : fvec (R := R) n) (j : Fin n) : k j * k j ≤ dot k k.
   Proof.
     pose proof (cauchy_schwarz k (fbasis n j)) as h.
     rewrite (dot_fbasis_r k j), (dot_fbasis_r (fbasis n j) j) in h.
@@ -95,7 +91,8 @@ Section HalfSpace.
   Qed.
 
   (** A point off the boundary has a ball inside [A]. *)
-  Lemma isopenhalf_interior {n : nat} (A : fvec (R := R) n.+1 -> HProp) (oA : IsOpenHalf A)
+  Lemma isopenhalf_interior `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {n : nat} (A : fvec (R := R) n.+1 -> HProp) (oA : IsOpenHalf A)
     (y : fvec (R := R) n.+1) (ay : A y) (hy : y fin_zero < 0)
     : merely {r : R & prod (0 < r) (forall k, dot k k < r -> A (y + k))}.
   Proof.
@@ -117,7 +114,8 @@ Section HalfSpace.
   (** ** Smooth maps *)
 
   (** Michor's form: one smooth map on an open neighbourhood of [A]. *)
-  Theorem issmoothhalf_restrict {n m : nat} (A : fvec (R := R) n.+1 -> HProp)
+  Theorem issmoothhalf_restrict `{lem : ExcludedMiddle} `{ua : Univalence}
+      {n m : nat} (A : fvec (R := R) n.+1 -> HProp)
     (W : fvec (R := R) n.+1 -> HProp) (oW : IsOpenVec W) (sAW : forall y, A y -> W y)
     (F f : fvec (R := R) n.+1 -> fvec (R := R) m) (hF : IsSmoothMapOn W F)
     (e : forall z, A z -> F z = f z)
@@ -126,7 +124,8 @@ Section HalfSpace.
     intros y ay. apply tr. exists W, F. exact ((oW, sAW y ay), (hF, fun z _ az => e z az)).
   Qed.
 
-  Theorem issmoothhalf_idmap {n : nat} (A : fvec (R := R) n.+1 -> HProp)
+  Theorem issmoothhalf_idmap `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {n : nat} (A : fvec (R := R) n.+1 -> HProp)
     : IsSmoothHalf A idmap.
   Proof.
     refine (issmoothhalf_restrict A (fun _ => Build_HProp Unit) isopenvec_full
@@ -134,7 +133,8 @@ Section HalfSpace.
     intro i. exact (issmoothon_coord _ isopenvec_full i).
   Qed.
 
-  Lemma issmoothmapon_continuous {n m : nat} (W : fvec (R := R) n -> HProp) (oW : IsOpenVec W)
+  Lemma issmoothmapon_continuous `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {n m : nat} (W : fvec (R := R) n -> HProp) (oW : IsOpenVec W)
     (F : fvec (R := R) n -> fvec (R := R) m) (hF : IsSmoothMapOn W F)
     (x : fvec (R := R) n) (wx : W x)
     : continuous_at_vec F x.
@@ -144,7 +144,8 @@ Section HalfSpace.
     exact (deriv_continuous F x _ (hD x wx)).
   Qed.
 
-  Theorem issmoothhalf_compose {n m k : nat} (A : fvec (R := R) n.+1 -> HProp)
+  Theorem issmoothhalf_compose `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {n m k : nat} (A : fvec (R := R) n.+1 -> HProp)
     (B : fvec (R := R) m.+1 -> HProp) (f : fvec (R := R) n.+1 -> fvec (R := R) m.+1)
     (g : fvec (R := R) m.+1 -> fvec (R := R) k) (hAB : forall y, A y -> B (f y))
     (hf : IsSmoothHalf A f) (hg : IsSmoothHalf B g)
@@ -167,5 +168,3 @@ Section HalfSpace.
   Qed.
 
 End HalfSpace.
-
-End Classical.

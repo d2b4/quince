@@ -38,17 +38,14 @@ From Quince.Analysis Require Import Derivatives VectorBounds FrechetDerivative
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** The second-order remainder [f (x + h) - f x - g · h - ½ hᵀ A h]. *)
-Definition taylor2_remainder {n : nat} (f : fvec (R := R) n -> R) (x g : fvec n)
+Definition taylor2_remainder `{lem : ExcludedMiddle} `{ua : Univalence}
+    {n : nat} (f : fvec (R := R) n -> R) (x g : fvec n)
   (A : matrix (R := R) n n) `{Funext} (h : fvec n) : R
   := f (x + h) - f x - dot g h - quad_form A h / 2.
 
-Example taylor2_remainder_at `{Funext} {n : nat} (f : fvec (R := R) n -> R) (x g : fvec n)
+Example taylor2_remainder_at `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{Funext} {n : nat} (f : fvec (R := R) n -> R) (x g : fvec n)
   (A : matrix (R := R) n n) (h : fvec n)
   : taylor2_remainder f x g A h = f (x + h) - f x - dot g h - dot h (matrix_apply A h) / 2
   := idpath.
@@ -57,9 +54,7 @@ Example taylor2_remainder_at `{Funext} {n : nat} (f : fvec (R := R) n -> R) (x g
 
 Section Taylor2.
 
-  Context `{fe : Funext}.
-
-  Lemma quad_form_minus {n : nat} (A B : matrix (R := R) n n) (h : fvec n)
+  Lemma quad_form_minus `{ua : Univalence} {n : nat} (A B : matrix (R := R) n n) (h : fvec n)
     : quad_form A h - quad_form B h = quad_form (fun i => A i - B i) h.
   Proof.
     unfold quad_form, dot, matrix_apply. rewrite sum_fin_minus. apply sum_fin_ext; intro i.
@@ -70,7 +65,8 @@ Section Taylor2.
     rewrite <- e. cring_paths.
   Qed.
 
-  Lemma quad_form_bound {n : nat} (M : matrix (R := R) n n) (h : fvec n) (e : R) (pe : 0 ≤ e)
+  Lemma quad_form_bound `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{fe : Funext} {n : nat} (M : matrix (R := R) n n) (h : fvec n) (e : R) (pe : 0 ≤ e)
     (hM : matrix_bound M ≤ e * e)
     : Rabs (quad_form M h) ≤ e * dot h h.
   Proof.
@@ -86,7 +82,8 @@ Section Taylor2.
 
   (** * 2. Along a line *)
 
-  Theorem taylor2_line {n : nat} (f : fvec (R := R) n -> R) (x h : fvec n)
+  Theorem taylor2_line `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{fe : Funext} {n : nat} (f : fvec (R := R) n -> R) (x h : fvec n)
     (D : fvec n -> fvec n) (H : fvec n -> matrix (R := R) n n) (c eta : R)
     (hD : forall t, Rabs t ≤ 1 -> HasGradientAt f (line_point x h t) (D (line_point x h t)))
     (hH : forall t, Rabs t ≤ 1
@@ -134,7 +131,8 @@ Section Taylor2.
 
   (** * 3. Taylor's theorem to second order *)
 
-  Theorem taylor2 {n : nat} (f : fvec (R := R) n -> R) (x : fvec n)
+  Theorem taylor2 `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{fe : Funext} {n : nat} (f : fvec (R := R) n -> R) (x : fvec n)
     (D : fvec n -> fvec n) (H : fvec n -> matrix (R := R) n n) (r : R) (pr : 0 < r)
     (hD : forall k, dot k k < r -> HasGradientAt f (x + k) (D (x + k)))
     (hH : forall k, dot k k < r -> forall j, HasGradientAt (fun y => D y j) (x + k) (H (x + k) j))
@@ -189,5 +187,3 @@ Section Taylor2.
   Qed.
 
 End Taylor2.
-
-End Classical.

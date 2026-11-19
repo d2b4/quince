@@ -29,24 +29,20 @@ From Quince.Complex Require Import CDerivative CDerivativeRational CPath CPathIn
   CIntegral CCoefficient CWinding CIntegralFormula CPolyBound.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section Fta.
-  Context `{Funext}.
 
   (** * 1. The reciprocal of a polynomial with no root *)
 
-  Lemma C_inv_eval_derivable (P : poly (R := C)) (nz : forall z, eval P z <> 0)
+  Lemma C_inv_eval_derivable `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} (P : poly (R := C)) (nz : forall z, eval P z <> 0)
     : {f' : C -> C & forall z, C_derivable_pt_lim (fun w => / eval P w) z (f' z)}.
   Proof.
     refine (fun z => - ((C_derivable_eval P z).1 * / (eval P z * eval P z)); fun z => _).
     exact (C_derivable_pt_lim_inv (eval P) z _ (nz z) (C_derivable_eval P z).2).
   Qed.
 
-  Lemma inv_small (K v r A : R) (hK : 0 < K) (hv : 0 < v) (hr : / (K * v) < r) (hrA : r ≤ A)
+  Lemma inv_small `{lem : ExcludedMiddle} `{ua : Univalence}
+      (K v r A : R) (hK : 0 < K) (hv : 0 < v) (hr : / (K * v) < r) (hrA : r ≤ A)
     : / (K * A) < v.
   Proof.
     pose proof (Rmult_lt_0_compat _ _ hK hv) as Q.
@@ -67,7 +63,8 @@ Section Fta.
   (** * 2. The theorem *)
 
   (** Beck's Theorem 5.3.2. *)
-  Theorem fta_estimate (P : poly (R := C)) (n : nat) (hd : deg_lt P (S (S n)))
+  Theorem fta_estimate `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} (P : poly (R := C)) (n : nat) (hd : deg_lt P (S (S n)))
     (hc : pcoeff P (S n) <> 0)
     : merely {z : C & eval P z = 0}.
   Proof.
@@ -121,5 +118,3 @@ Section Fta.
     exact (Rlt_irrefl _ (Rle_lt_trans _ _ _ E S)).
   Qed.
 End Fta.
-
-End Classical.

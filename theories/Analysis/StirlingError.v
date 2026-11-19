@@ -40,24 +40,21 @@ From Quince.Analysis Require Import Exp Ln Rpower Sqrt Continuity LnDerivative S
 From Quince.Numbers Require Import Linarith.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The function μ and its step *)
 
 Section StirlingError.
 
 (** [μ s = ln Γ (s + 1) - (s + 1/2) ln s + s]. *)
-Definition stirling_mu (s : R) : R := ln (gamma_ext (s + 1)) - (s + / 2) * ln s + s.
+Definition stirling_mu `{lem : ExcludedMiddle} `{ua : Univalence}
+    (s : R) : R := ln (gamma_ext (s + 1)) - (s + / 2) * ln s + s.
 
-Example stirling_mu_one : stirling_mu 1 = 1.
+Example stirling_mu_one `{lem : ExcludedMiddle} `{ua : Univalence} : stirling_mu 1 = 1.
 Proof.
   unfold stirling_mu. rewrite gamma_ext_two, ln_1. cring_paths.
 Qed.
 
-Lemma stirling_mu_step (x : R) (hx : 0 < x) : stirling_mu x - stirling_mu (x + 1) = stirling_step x.
+Lemma stirling_mu_step `{lem : ExcludedMiddle} `{ua : Univalence}
+    (x : R) (hx : 0 < x) : stirling_mu x - stirling_mu (x + 1) = stirling_step x.
 Proof.
   assert (hx1 : 0 < x + 1) by linarith.
   pose proof (gamma_ext_pos (x + 1) hx1) as hg.
@@ -67,13 +64,14 @@ Proof.
   rewrite e, (ln_div _ _ hx1 hx). cring_paths.
 Qed.
 
-Lemma stirling_mu_nat (n : nat) : stirling_mu (INR (S n)) = stirling_log n.
+Lemma stirling_mu_nat `{lem : ExcludedMiddle} `{ua : Univalence}
+    (n : nat) : stirling_mu (INR (S n)) = stirling_log n.
 Proof.
   unfold stirling_mu, stirling_log. rewrite (gamma_ext_nat_succ (S n)). reflexivity.
 Qed.
 
 (** [g s ≤ μ s - μ (s + n + 1) ≤ g s + 1/(12 (s + 1)) - 1/(12 (s + n + 1))]. *)
-Lemma stirling_mu_partial (s : R) (hs : 0 < s) (n : nat)
+Lemma stirling_mu_partial `{lem : ExcludedMiddle} `{ua : Univalence} (s : R) (hs : 0 < s) (n : nat)
   : (stirling_step s ≤ stirling_mu s - stirling_mu (s + INR (S n)))
     * (stirling_mu s - stirling_mu (s + INR (S n))
        ≤ stirling_step s + / (12 * (s + 1)) - / (12 * (s + INR (S n)))).
@@ -93,7 +91,8 @@ Qed.
 
 (** * 2. The limit along s + n *)
 
-Lemma stirling_log_limit : Un_cv stirling_log (ln (sqrt (2 * pi))).
+Lemma stirling_log_limit `{lem : ExcludedMiddle} `{ua : Univalence}
+    : Un_cv stirling_log (ln (sqrt (2 * pi))).
 Proof.
   pose proof (sqrt_lt_pos _ (Rmult_lt_0_compat _ _ Rlt_0_2 pi_pos)) as hq.
   refine (Un_cv_ext _ _ _ (fun n => _)
@@ -102,7 +101,7 @@ Proof.
 Qed.
 
 (** [(s + n + 1/2) ln (1 + s/n) - s → 0], as [0 ≤] it [≤ s (s + 1/2) / n]. *)
-Lemma stirling_ln_ratio_cv (s : R) (hs : 0 < s)
+Lemma stirling_ln_ratio_cv `{lem : ExcludedMiddle} `{ua : Univalence} (s : R) (hs : 0 < s)
   : Un_cv (fun n => (s + INR (S n) + / 2) * (ln (s + INR (S n)) - ln (INR (S n))) - s) 0.
 Proof.
   pose proof (CV_scal (s * (s + / 2)) _ _ Un_cv_inv_INR) as hw.
@@ -133,10 +132,9 @@ Proof.
     linarith.
 Qed.
 
-Context `{Funext}.
-
 (** [ln Γ (s + n + 1) - ln Γ (n + 1) - s ln n → 0], by Gauss's formula. *)
-Lemma stirling_gauss_cv (s : R) (hs : 0 < s)
+Lemma stirling_gauss_cv `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{H : Funext} (s : R) (hs : 0 < s)
   : Un_cv (fun n => ln (gamma_ext (s + INR (S n) + 1)) - ln (gamma_ext (INR (S n) + 1))
                     - s * ln (INR (S n))) 0.
 Proof.
@@ -161,7 +159,8 @@ Proof.
   rewrite el. cring_paths.
 Qed.
 
-Lemma stirling_mu_gap_cv (s : R) (hs : 0 < s)
+Lemma stirling_mu_gap_cv `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{H : Funext} (s : R) (hs : 0 < s)
   : Un_cv (fun n => stirling_mu (s + INR (S n)) - stirling_mu (INR (S n))) 0.
 Proof.
   pose proof (CV_minus _ _ _ _ (stirling_gauss_cv s hs) (stirling_ln_ratio_cv s hs)) as k.
@@ -170,7 +169,7 @@ Proof.
   unfold stirling_mu. cring_paths.
 Qed.
 
-Lemma stirling_mu_cv (s : R) (hs : 0 < s)
+Lemma stirling_mu_cv `{lem : ExcludedMiddle} `{ua : Univalence} `{H : Funext} (s : R) (hs : 0 < s)
   : Un_cv (fun n => stirling_mu (s + INR (S n))) (ln (sqrt (2 * pi))).
 Proof.
   pose proof (CV_plus _ _ _ _ (stirling_mu_gap_cv s hs)
@@ -182,7 +181,8 @@ Qed.
 (** * 3. The theorem *)
 
 (** [0 < μ s - ln √(2π) < 1/(12 s)]. *)
-Theorem stirling_mu_bounds (s : R) (hs : 0 < s)
+Theorem stirling_mu_bounds `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{H : Funext} (s : R) (hs : 0 < s)
   : (0 < stirling_mu s - ln (sqrt (2 * pi))) * (stirling_mu s - ln (sqrt (2 * pi)) < / (12 * s)).
 Proof.
   pose proof (CV_minus _ _ _ _ (Un_cv_const (stirling_mu s)) (stirling_mu_cv s hs)) as k.
@@ -201,7 +201,8 @@ Qed.
 
 (** Stirling's formula with its error: [Γ (s + 1) = sˢ e⁻ˢ √(2πs) e^(θ/(12s))]
     for some [0 < θ < 1]. *)
-Theorem stirling_error (s : R) (hs : 0 < s) (hs1 : 0 < s + 1)
+Theorem stirling_error `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{H : Funext} (s : R) (hs : 0 < s) (hs1 : 0 < s + 1)
   : {θ : R & prod (prod (0 < θ) (θ < 1))
                (gamma (s + 1) hs1
                 = Rpower s s * exp (- s) * sqrt (2 * pi * s) * exp (θ / (12 * s)))}.
@@ -232,5 +233,3 @@ Proof.
 Qed.
 
 End StirlingError.
-
-End Classical.

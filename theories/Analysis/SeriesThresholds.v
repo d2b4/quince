@@ -35,14 +35,10 @@ From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Exp Sqrt Sequences LimitAlgebra LimitOrder Series HarmonicSeries AbsoluteSeries.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The square root, continuous at zero *)
 
-Lemma sqrt_lim_0 (u : nat -> R) (hu0 : forall n, 0 ≤ u n) (hu : Un_cv u 0)
+Lemma sqrt_lim_0 `{lem : ExcludedMiddle} `{ua : Univalence}
+    (u : nat -> R) (hu0 : forall n, 0 ≤ u n) (hu : Un_cv u 0)
   : Un_cv (fun n => sqrt (u n)) 0.
 Proof.
   intros eps he. pose proof (hu (eps * eps) (Rmult_lt_0_compat _ _ he he)) as w.
@@ -59,102 +55,113 @@ Qed.
 (** * 2. Thresholds *)
 
 Section Thresholds.
-  Context (p : nat -> R) (hp : forall n, 0 ≤ p n) (l : R) (hs : infinite_sum p l).
 
-  Definition series_rest (n : nat) : R := l - sum_range p n.
+  Definition series_rest (p : nat -> R) (l : R) (n : nat) : R := l - sum_range p n.
 
-  Lemma series_rest_step (n : nat) : series_rest n = p n + series_rest (S n).
+  Lemma series_rest_step `{ua : Univalence}
+      (p : nat -> R) (l : R) (n : nat) : series_rest p l n = p n + (series_rest p l) (S n).
   Proof. unfold series_rest. change (sum_range p (S n)) with (sum_range p n + p n). cring_paths. Qed.
 
-  Lemma series_rest_nonneg (n : nat) : 0 ≤ series_rest n.
+  Lemma series_rest_nonneg `{lem : ExcludedMiddle} `{ua : Univalence}
+      (p : nat -> R) (hp : forall n, 0 ≤ p n) (l : R) (hs : infinite_sum p l)
+      (n : nat) : 0 ≤ (series_rest p l) n.
   Proof. exact (infinite_sum_nonneg _ _ (fun k => hp _) (infinite_sum_tail p l hs n)). Qed.
 
-  Lemma series_rest_lim : Un_cv series_rest 0.
+  Lemma series_rest_lim `{lem : ExcludedMiddle} `{ua : Univalence}
+      (p : nat -> R) (l : R) (hs : infinite_sum p l) : Un_cv (series_rest p l) 0.
   Proof.
     assert (e : l - l = 0) by cring_paths. rewrite <- e.
     exact (CV_minus _ _ _ _ (Un_cv_const l) (Un_cv_unshift_S _ _ hs)).
   Qed.
 
-  Definition threshold_sq (n : nat) : R := sqrt (series_rest n) + / INR (S n).
+  Definition threshold_sq `{lem : ExcludedMiddle} `{ua : Univalence}
+      (p : nat -> R) (l : R) (n : nat) : R := sqrt (series_rest p l n) + / INR (S n).
 
-  Definition threshold (n : nat) : R := sqrt (threshold_sq n).
+  Definition threshold `{lem : ExcludedMiddle} `{ua : Univalence}
+      (p : nat -> R) (l : R) (n : nat) : R := sqrt (threshold_sq p l n).
 
-  Lemma threshold_sq_pos (n : nat) : 0 < threshold_sq n.
+  Lemma threshold_sq_pos `{lem : ExcludedMiddle} `{ua : Univalence}
+      (p : nat -> R) (l : R) (n : nat) : 0 < (threshold_sq p l) n.
   Proof.
-    pose proof (sqrt_pos (series_rest n)). pose proof (Rinv_pos _ (INR_S_pos n)).
+    pose proof (sqrt_pos (series_rest p l n)). pose proof (Rinv_pos _ (INR_S_pos n)).
     unfold threshold_sq. linarith.
   Qed.
 
-  Lemma threshold_pos (n : nat) : 0 < threshold n.
-  Proof. exact (sqrt_lt_pos _ (threshold_sq_pos n)). Qed.
+  Lemma threshold_pos `{lem : ExcludedMiddle} `{ua : Univalence}
+      (p : nat -> R) (l : R) (n : nat) : 0 < (threshold p l) n.
+  Proof. exact (sqrt_lt_pos _ (threshold_sq_pos p l n)). Qed.
 
-  Lemma threshold_sqr (n : nat) : threshold n * threshold n = threshold_sq n.
-  Proof. exact (sqrt_sqrt _ (Rlt_le_incl _ _ (threshold_sq_pos n))). Qed.
+  Lemma threshold_sqr `{lem : ExcludedMiddle} `{ua : Univalence}
+      (p : nat -> R) (l : R) (n : nat) : threshold p l n * (threshold p l) n = (threshold_sq p l) n.
+  Proof. exact (sqrt_sqrt _ (Rlt_le_incl _ _ (threshold_sq_pos p l n))). Qed.
 
-  Theorem threshold_lim : Un_cv threshold 0.
+  Theorem threshold_lim `{lem : ExcludedMiddle} `{ua : Univalence}
+      (p : nat -> R) (hp : forall n, 0 ≤ p n) (l : R) (hs : infinite_sum p l)
+      : Un_cv (threshold p l) 0.
   Proof.
-    refine (sqrt_lim_0 _ (fun n => Rlt_le_incl _ _ (threshold_sq_pos n)) _).
+    refine (sqrt_lim_0 _ (fun n => Rlt_le_incl _ _ (threshold_sq_pos p l n)) _).
     assert (e : 0 + 0 = 0) by cring_paths. rewrite <- e.
-    exact (CV_plus _ _ _ _ (sqrt_lim_0 _ series_rest_nonneg series_rest_lim) Un_cv_inv_INR).
+    exact (CV_plus _ _ _ _ (sqrt_lim_0 _ (series_rest_nonneg p hp l hs) (series_rest_lim p l hs)) Un_cv_inv_INR).
   Qed.
 
-  Lemma threshold_term (n : nat)
-    : p n / (threshold n * threshold n)
-      ≤ 2 * (sqrt (series_rest n) - sqrt (series_rest (S n))).
+  Lemma threshold_term `{lem : ExcludedMiddle} `{ua : Univalence}
+      (p : nat -> R) (hp : forall n, 0 ≤ p n) (l : R) (hs : infinite_sum p l) (n : nat)
+    : p n / (threshold p l n * (threshold p l) n)
+      ≤ 2 * (sqrt (series_rest p l n) - sqrt (series_rest p l (S n))).
   Proof.
-    unfold threshold. rewrite (sqrt_sqrt _ (Rlt_le_incl _ _ (threshold_sq_pos n))).
-    pose proof (threshold_sq_pos n) as q. pose proof (series_rest_step n) as st.
-    pose proof (series_rest_nonneg (S n)) as r1. pose proof (hp n) as p0.
-    assert (r : series_rest (S n) ≤ series_rest n) by (rewrite st; linarith).
+    unfold threshold. rewrite (sqrt_sqrt _ (Rlt_le_incl _ _ (threshold_sq_pos p l n))).
+    pose proof (threshold_sq_pos p l n) as q. pose proof (series_rest_step p l n) as st.
+    pose proof (series_rest_nonneg p hp l hs (S n)) as r1. pose proof (hp n) as p0.
+    assert (r : series_rest p l (S n) ≤ (series_rest p l) n) by (rewrite st; linarith).
     pose proof (sqrt_le_mono _ _ r1 r) as m.
-    pose proof (sqrt_sqrt _ (series_rest_nonneg n)) as ea. pose proof (sqrt_sqrt _ r1) as eb.
-    pose proof (sqrt_pos (series_rest (S n))) as b0.
-    assert (hq : sqrt (series_rest n) ≤ threshold_sq n)
+    pose proof (sqrt_sqrt _ (series_rest_nonneg p hp l hs n)) as ea. pose proof (sqrt_sqrt _ r1) as eb.
+    pose proof (sqrt_pos (series_rest p l (S n))) as b0.
+    assert (hq : sqrt (series_rest p l n) ≤ (threshold_sq p l) n)
       by (unfold threshold_sq; pose proof (Rinv_pos _ (INR_S_pos n)); linarith).
-    set (a := sqrt (series_rest n)) in *. set (b := sqrt (series_rest (S n))) in *.
+    set (a := sqrt (series_rest p l n)) in *. set (b := sqrt (series_rest p l (S n))) in *.
     (* [pₙ = a² - b² = (a - b) (a + b) ≤ 2 (a - b) qₙ] *)
     assert (e : p n = (a - b) * (a + b)).
     { rewrite st in ea. rewrite <- eb in ea.
       assert (e' : p n = a * a - b * b) by (rewrite ea; cring_paths). rewrite e'. cring_paths. }
     assert (d0 : 0 ≤ a - b) by linarith.
-    assert (k : p n ≤ (a - b) * (2 * threshold_sq n)).
+    assert (k : p n ≤ (a - b) * (2 * (threshold_sq p l) n)).
     { rewrite e. apply Rmult_le_compat_l; [exact d0 | linarith]. }
     pose proof (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ (Rinv_pos _ q)) k) as k2.
     refine (Rle_rewrite_r _ k2). cfield_paths. exact (Rlt_neq _ q).
   Qed.
 
-  Theorem threshold_sum_bound (N : nat)
-    : sum_range (fun n => p n / (threshold n * threshold n)) N ≤ 2 * sqrt l.
+  Theorem threshold_sum_bound `{lem : ExcludedMiddle} `{ua : Univalence}
+      (p : nat -> R) (hp : forall n, 0 ≤ p n) (l : R) (hs : infinite_sum p l) (N : nat)
+    : sum_range (fun n => p n / (threshold p l n * (threshold p l) n)) N ≤ 2 * sqrt l.
   Proof.
     (* the terms telescope against [2 √rₙ] *)
-    assert (t : forall M, sum_range (fun n => p n / (threshold n * threshold n)) M
-                          ≤ 2 * (sqrt (series_rest 0) - sqrt (series_rest M))).
+    assert (t : forall M, sum_range (fun n => p n / (threshold p l n * (threshold p l) n)) M
+                          ≤ 2 * (sqrt (series_rest p l 0) - sqrt (series_rest p l M))).
     { induction M as [| M IH].
-      - change (0 ≤ 2 * (sqrt (series_rest 0) - sqrt (series_rest 0))).
-        assert (z : 2 * (sqrt (series_rest 0) - sqrt (series_rest 0)) = 0) by cring_paths.
+      - change (0 ≤ 2 * (sqrt (series_rest p l 0) - sqrt (series_rest p l 0))).
+        assert (z : 2 * (sqrt (series_rest p l 0) - sqrt (series_rest p l 0)) = 0) by cring_paths.
         rewrite z. exact (Rle_refl 0).
-      - change (sum_range (fun n => p n / (threshold n * threshold n)) M
-                + p M / (threshold M * threshold M)
-                ≤ 2 * (sqrt (series_rest 0) - sqrt (series_rest (S M)))).
-        pose proof (threshold_term M). linarith. }
-    assert (e : series_rest 0 = l) by (unfold series_rest; change (l - 0 = l); cring_paths).
-    pose proof (t N) as tN. rewrite e in tN. pose proof (sqrt_pos (series_rest N)). linarith.
+      - change (sum_range (fun n => p n / (threshold p l n * (threshold p l) n)) M
+                + p M / (threshold p l M * (threshold p l) M)
+                ≤ 2 * (sqrt (series_rest p l 0) - sqrt (series_rest p l (S M)))).
+        pose proof (threshold_term p hp l hs M). linarith. }
+    assert (e : series_rest p l 0 = l) by (unfold series_rest; change (l - 0 = l); cring_paths).
+    pose proof (t N) as tN. rewrite e in tN. pose proof (sqrt_pos (series_rest p l N)). linarith.
   Qed.
 End Thresholds.
 
 (** * 3. Examples *)
 
-Example series_rest_zero : series_rest (fun _ => 0) 0 2 = 0.
+Example series_rest_zero `{ua : Univalence} : series_rest (fun _ => 0) 0 2 = 0.
 Proof. unfold series_rest. change (0 - ((0 + 0) + 0) = 0). cring_paths. Qed.
 
-Example threshold_sq_zero : threshold_sq (fun _ => 0) 0 0 = 1.
+Example threshold_sq_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+    : threshold_sq (fun _ => 0) 0 0 = 1.
 Proof.
   unfold threshold_sq, series_rest. change (sqrt (0 - 0) + / INR 1 = 1).
   assert (e : 0 - 0 = 0) by cring_paths. rewrite e, sqrt_0. change (0 + / (1 + 0) = 1).
   cfield_paths. apply Rlt_neq; pose proof Rlt_0_1; linarith.
 Qed.
 
-Example threshold_zero : threshold (fun _ => 0) 0 0 = 1.
+Example threshold_zero `{lem : ExcludedMiddle} `{ua : Univalence} : threshold (fun _ => 0) 0 0 = 1.
 Proof. unfold threshold. rewrite threshold_sq_zero. exact sqrt_1. Qed.
-
-End Classical.

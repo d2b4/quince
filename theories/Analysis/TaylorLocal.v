@@ -27,22 +27,16 @@ From Quince.Analysis Require Import Derivatives ChainRule PartialIncrement.
 From Quince.Numbers Require Import Linarith.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The local bound *)
 
 Section TaylorLocal.
 
-  Context (l l' l'' : R -> R) (a delta M : R)
-    (hd1 : forall t, Rabs (t - a) < delta -> derivable_pt_lim l t (l' t))
-    (hd2 : forall t, Rabs (t - a) < delta -> derivable_pt_lim l' t (l'' t))
-    (hb : forall t, Rabs (t - a) < delta -> Rabs (l'' t) ≤ M).
-
   (** The derivative moves by at most [M |s|] from [a] to [a + s]. *)
-  Lemma derivative_local (s : R) (hs : Rabs s < delta) : Rabs (l' (a + s) - l' a) ≤ M * Rabs s.
+  Lemma derivative_local `{lem : ExcludedMiddle} `{ua : Univalence}
+      (l' l'' : R -> R) (a delta M : R)
+      (hd2 : forall t, Rabs (t - a) < delta -> derivable_pt_lim l' t (l'' t))
+      (hb : forall t, Rabs (t - a) < delta -> Rabs (l'' t) ≤ M)
+      (s : R) (hs : Rabs s < delta) : Rabs (l' (a + s) - l' a) ≤ M * Rabs s.
   Proof.
     assert (e : forall u, a + u - a = u) by (intro u; cring_paths).
     pose proof (segment_increment (fun u => l' (a + u)) s 0 M) as k. cbv beta in k.
@@ -55,7 +49,11 @@ Section TaylorLocal.
       apply hb. rewrite e. exact (Rle_lt_trans _ _ _ hu hs).
   Qed.
 
-  Theorem taylor_local (t : R) (ht : Rabs (t - a) < delta)
+  Theorem taylor_local `{lem : ExcludedMiddle} `{ua : Univalence}
+      (l l' l'' : R -> R) (a delta M : R)
+      (hd1 : forall t, Rabs (t - a) < delta -> derivable_pt_lim l t (l' t))
+      (hd2 : forall t, Rabs (t - a) < delta -> derivable_pt_lim l' t (l'' t))
+      (hb : forall t, Rabs (t - a) < delta -> Rabs (l'' t) ≤ M) (t : R) (ht : Rabs (t - a) < delta)
     : Rabs (l t - l a - (t - a) * l' a) ≤ M * ((t - a) * (t - a)).
   Proof.
     assert (e : forall u, a + u - a = u) by (intro u; cring_paths).
@@ -74,7 +72,7 @@ Section TaylorLocal.
     rewrite <- sq. apply k.
     intros u hu. exists (l' (a + u)). split.
     - apply derivable_pt_lim_shift. apply hd1. rewrite e. exact (Rle_lt_trans _ _ _ hu ht).
-    - refine (Rle_trans _ _ _ (derivative_local u (Rle_lt_trans _ _ _ hu ht)) _).
+    - refine (Rle_trans _ _ _ (derivative_local l' l'' a delta M hd2 hb u (Rle_lt_trans _ _ _ hu ht)) _).
       exact (Rmult_le_compat_l _ _ _ hM hu).
   Qed.
 
@@ -83,11 +81,10 @@ End TaylorLocal.
 (** * 2. Examples *)
 
 (** At the centre the bound reads [|l a - l a - 0 · l' a| ≤ M · 0]. *)
-Example taylor_local_centre (l l' l'' : R -> R) (a delta M : R)
+Example taylor_local_centre `{lem : ExcludedMiddle} `{ua : Univalence}
+    (l l' l'' : R -> R) (a delta M : R)
   (hd1 : forall t, Rabs (t - a) < delta -> derivable_pt_lim l t (l' t))
   (hd2 : forall t, Rabs (t - a) < delta -> derivable_pt_lim l' t (l'' t))
   (hb : forall t, Rabs (t - a) < delta -> Rabs (l'' t) ≤ M) (ha : Rabs (a - a) < delta)
   : Rabs (l a - l a - (a - a) * l' a) ≤ M * ((a - a) * (a - a))
   := taylor_local l l' l'' a delta M hd1 hd2 hb a ha.
-
-End Classical.

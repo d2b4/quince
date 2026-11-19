@@ -37,14 +37,10 @@ From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Exp InfiniteProduct ProductDivergent ProductBounds.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The Weierstrass product inequality *)
 
-Lemma prod_one_minus_ge (a : nat -> R) (h0 : forall k, 0 ≤ a k) (h1 : forall k, a k ≤ 1) (n : nat)
+Lemma prod_one_minus_ge `{lem : ExcludedMiddle} `{ua : Univalence}
+    (a : nat -> R) (h0 : forall k, 0 ≤ a k) (h1 : forall k, a k ≤ 1) (n : nat)
   : 1 - sum_range a n ≤ prod_range (fun k => 1 - a k) n.
 Proof.
   induction n as [| n IH].
@@ -61,9 +57,9 @@ Qed.
 (** * 2. Products of [1 - yᵏ⁺¹] *)
 
 Section Powers.
-  Context (y : R) (hy0 : 0 ≤ y) (hy1 : y < 1).
 
-  Lemma pow_succ_bounds (k : nat) : (0 ≤ pow y (S k)) * (pow y (S k) ≤ y).
+  Lemma pow_succ_bounds `{lem : ExcludedMiddle} `{ua : Univalence}
+      (y : R) (hy0 : 0 ≤ y) (hy1 : y < 1) (k : nat) : (0 ≤ pow y (S k)) * (pow y (S k) ≤ y).
   Proof.
     refine (pow_le _ _ hy0, _). rewrite pow_S.
     pose proof (pow_le_one y k hy0 (ltac:(linarith))) as p.
@@ -71,7 +67,8 @@ Section Powers.
   Qed.
 
   (** [Σₖ₍ₙ yᵏ⁺¹ (1 - y) = y - yⁿ⁺¹]. *)
-  Lemma sum_pow_succ_closed (n : nat) : sum_range (fun k => pow y (S k)) n * (1 - y) = y - pow y (S n).
+  Lemma sum_pow_succ_closed `{ua : Univalence}
+      (y : R) (n : nat) : sum_range (fun k => pow y (S k)) n * (1 - y) = y - pow y (S n).
   Proof.
     induction n as [| n IH].
     - change (0 * (1 - y) = y - pow y 1). rewrite pow_1. cring_paths.
@@ -82,34 +79,38 @@ Section Powers.
       rewrite e, IH. cring_paths.
   Qed.
 
-  Lemma sum_pow_succ_le (n : nat) : sum_range (fun k => pow y (S k)) n ≤ y / (1 - y).
+  Lemma sum_pow_succ_le `{lem : ExcludedMiddle} `{ua : Univalence}
+      (y : R) (hy0 : 0 ≤ y) (hy1 : y < 1)
+      (n : nat) : sum_range (fun k => pow y (S k)) n ≤ y / (1 - y).
   Proof.
     assert (q : 0 < 1 - y) by linarith.
     assert (e : sum_range (fun k => pow y (S k)) n
                 = sum_range (fun k => pow y (S k)) n * (1 - y) * / (1 - y))
       by (cfield_paths; exact (Rlt_neq _ q)).
-    rewrite e, sum_pow_succ_closed.
+    rewrite e, (sum_pow_succ_closed y).
     assert (e2 : (y - pow y (S n)) * / (1 - y) = y / (1 - y) - pow y (S n) * / (1 - y)) by cring_paths.
     rewrite e2.
-    pose proof (Rmult_le_pos _ _ (fst (pow_succ_bounds n)) (Rlt_le_incl _ _ (Rinv_pos _ q))). linarith.
+    pose proof (Rmult_le_pos _ _ (fst (pow_succ_bounds y hy0 hy1 n)) (Rlt_le_incl _ _ (Rinv_pos _ q))). linarith.
   Qed.
 
-  Theorem prod_pow_bounds (n : nat)
+  Theorem prod_pow_bounds `{lem : ExcludedMiddle} `{ua : Univalence}
+      (y : R) (hy0 : 0 ≤ y) (hy1 : y < 1) (n : nat)
     : (1 - y / (1 - y) ≤ prod_range (fun k => 1 - pow y (S k)) n)
       * (prod_range (fun k => 1 - pow y (S k)) n ≤ 1).
   Proof.
-    assert (h0 : forall k, 0 ≤ pow y (S k)) by exact (fun k => fst (pow_succ_bounds k)).
+    assert (h0 : forall k, 0 ≤ pow y (S k)) by exact (fun k => fst (pow_succ_bounds y hy0 hy1 k)).
     assert (h1 : forall k, pow y (S k) ≤ 1)
-      by exact (fun k => Rle_trans _ _ _ (snd (pow_succ_bounds k)) (Rlt_le_incl _ _ hy1)).
+      by exact (fun k => Rle_trans _ _ _ (snd (pow_succ_bounds y hy0 hy1 k)) (Rlt_le_incl _ _ hy1)).
     split.
-    - pose proof (prod_one_minus_ge _ h0 h1 n) as p. pose proof (sum_pow_succ_le n). cbv beta in p. linarith.
+    - pose proof (prod_one_minus_ge _ h0 h1 n) as p. pose proof (sum_pow_succ_le y hy0 hy1 n). cbv beta in p. linarith.
     - exact (prod_range_le_1 (fun k => 1 - pow y (S k)) (fun k => ltac:(pose proof (h1 k); linarith))
                (fun k => ltac:(pose proof (h0 k); linarith)) n).
   Qed.
 End Powers.
 
 (** Every product is at least [1 - δ] once [0 ≤ y ≤ δ/(1 + δ)]. *)
-Theorem prod_pow_near_one (delta y : R) (hd : 0 < delta) (hy0 : 0 ≤ y) (hy : y ≤ delta / (1 + delta))
+Theorem prod_pow_near_one `{lem : ExcludedMiddle} `{ua : Univalence}
+    (delta y : R) (hd : 0 < delta) (hy0 : 0 ≤ y) (hy : y ≤ delta / (1 + delta))
   (n : nat) : 1 - delta ≤ prod_range (fun k => 1 - pow y (S k)) n.
 Proof.
   assert (p : 0 < 1 + delta) by linarith.
@@ -124,7 +125,8 @@ Proof.
   rewrite <- e in r. pose proof (fst (prod_pow_bounds y hy0 hy1 n)). linarith.
 Qed.
 
-Example prod_pow_two_half : prod_range (fun k => 1 - pow (/ 2) (S k)) 2 = (1 - / 2) * (1 - / 2 * / 2).
+Example prod_pow_two_half `{lem : ExcludedMiddle} `{ua : Univalence}
+    : prod_range (fun k => 1 - pow (/ 2) (S k)) 2 = (1 - / 2) * (1 - / 2 * / 2).
 Proof.
   change (1 * (1 - pow (/ 2) 1) * (1 - pow (/ 2) 2) = (1 - / 2) * (1 - / 2 * / 2)).
   rewrite !pow_S, pow_0. cring_paths.
@@ -133,7 +135,8 @@ Qed.
 (** * 3. Exponential bounds *)
 
 (** For [0 ≤ y ≤ 1/2], [exp (-2s) ≤ ∏ₖ₍ₙ (1 - yᵏ⁺¹) ≤ exp (-s)] with [s = Σₖ₍ₙ yᵏ⁺¹]. *)
-Theorem prod_pow_exp_bounds (y : R) (hy0 : 0 ≤ y) (hy1 : y ≤ / 2) (n : nat)
+Theorem prod_pow_exp_bounds `{lem : ExcludedMiddle} `{ua : Univalence}
+    (y : R) (hy0 : 0 ≤ y) (hy1 : y ≤ / 2) (n : nat)
   : (exp (- (2 * sum_range (fun k => pow y (S k)) n)) ≤ prod_range (fun k => 1 - pow y (S k)) n)
     * (prod_range (fun k => 1 - pow y (S k)) n ≤ exp (- sum_range (fun k => pow y (S k)) n)).
 Proof.
@@ -153,5 +156,3 @@ Proof.
     exact (exp_neg_two_le _ (h0 k) (hh k)).
   - exact (prod_one_minus_le_exp (fun k => pow y (S k)) h1 n).
 Qed.
-
-End Classical.

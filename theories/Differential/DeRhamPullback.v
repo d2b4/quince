@@ -30,39 +30,44 @@ From Quince.Differential Require Import CkOn SmoothOn SmoothSum ChartJacobian Fo
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The induced map *)
 
 Section PullbackMap.
 
-  Context `{Funext} {n m : nat}
-    (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
-    (V : fvec (R := R) m -> HProp) (oV : IsOpenVec V)
-    (phi : fvec (R := R) n -> fvec (R := R) m) (hphi : MapsInto U V phi)
-    (sphi : IsSmoothMapOn U phi) (J : fvec (R := R) n -> matrix (R := R) m n)
-    (hJ : forall y, U y -> forall l j, rpartial (fun z => phi z l) y j (J y l j)).
-
-  Lemma issmoothon_jacobian (l : Fin m) (j : Fin n) : IsSmoothOn U (fun y => J y l j).
+  Lemma issmoothon_jacobian `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {n m : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
+      (phi : fvec (R := R) n -> fvec (R := R) m) (sphi : IsSmoothMapOn U phi)
+      (J : fvec (R := R) n -> matrix (R := R) m n)
+      (hJ : forall y, U y -> forall l j, rpartial (fun z => phi z l) y j (J y l j))
+      (l : Fin m) (j : Fin n) : IsSmoothOn U (fun y => J y l j).
   Proof.
     exact (issmoothon_partial U oU _ (sphi l) (fun j' y => J y l j')
              (fun y uy j' => hJ y uy l j') j).
   Qed.
 
-  Theorem pullback_smooth {k : nat} (w : form m k) (hw : IsSmoothFormOn V w)
+  Theorem pullback_smooth `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {n m : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
+      (V : fvec (R := R) m -> HProp) (oV : IsOpenVec V) (phi : fvec (R := R) n -> fvec (R := R) m)
+      (hphi : MapsInto U V phi) (sphi : IsSmoothMapOn U phi)
+      (J : fvec (R := R) n -> matrix (R := R) m n)
+      (hJ : forall y, U y -> forall l j, rpartial (fun z => phi z l) y j (J y l j))
+      {k : nat} (w : form m k) (hw : IsSmoothFormOn V w)
     : IsSmoothFormOn U (pullback phi J w).
   Proof.
     refine (isformon_pullback U V phi J hphi w (fst hw), fun v => _).
     unfold pullback.
     refine (issmoothon_form_family U oU V oV phi hphi sphi w (fst hw) (fun g => snd hw _) _ _).
     intros a b. refine (issmoothon_sum_fin U oU _ _). intro l.
-    exact (issmoothon_mult U oU _ _ (issmoothon_jacobian b l) (issmoothon_const U oU _)).
+    exact (issmoothon_mult U oU _ _ (issmoothon_jacobian U oU phi sphi J hJ b l) (issmoothon_const U oU _)).
   Qed.
 
-  Theorem pullback_closed {k : nat} (w : form m k) (hw : IsSmoothFormOn V w) (cw : IsClosedOn V w)
+  Theorem pullback_closed `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {n m : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
+      (V : fvec (R := R) m -> HProp) (oV : IsOpenVec V) (phi : fvec (R := R) n -> fvec (R := R) m)
+      (hphi : MapsInto U V phi) (sphi : IsSmoothMapOn U phi)
+      (J : fvec (R := R) n -> matrix (R := R) m n)
+      (hJ : forall y, U y -> forall l j, rpartial (fun z => phi z l) y j (J y l j))
+      {k : nat} (w : form m k) (hw : IsSmoothFormOn V w) (cw : IsClosedOn V w)
     : IsClosedOn U (pullback phi J w).
   Proof.
     intros D hD y uy.
@@ -73,13 +78,19 @@ Section PullbackMap.
     exact (ap10 (cw _ (isformderivon_form_family V oV w hw) (phi y) (hphi y uy)) _).
   Qed.
 
-  Theorem pullback_exact {k : nat} (w : form m k) (he : IsExactOn V w)
+  Theorem pullback_exact `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {n m : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
+      (V : fvec (R := R) m -> HProp) (oV : IsOpenVec V) (phi : fvec (R := R) n -> fvec (R := R) m)
+      (hphi : MapsInto U V phi) (sphi : IsSmoothMapOn U phi)
+      (J : fvec (R := R) n -> matrix (R := R) m n)
+      (hJ : forall y, U y -> forall l j, rpartial (fun z => phi z l) y j (J y l j))
+      {k : nat} (w : form m k) (he : IsExactOn V w)
     : IsExactOn U (pullback phi J w).
   Proof.
     destruct k as [|k].
     - intros x ux. apply path_forall; intro v. exact (ap10 (he (phi x) (hphi x ux)) _).
     - cbn in *. refine (Trunc_functor (-1) _ he). intros [eta [heta e]].
-      refine (pullback phi J eta; (pullback_smooth eta heta, fun D hD x ux => _)).
+      refine (pullback phi J eta; (pullback_smooth U oU V oV phi hphi sphi J hJ eta heta, fun D hD x ux => _)).
       refine (ext_deriv_of_pullback_on U oU V oV phi hphi sphi J hJ eta (fst heta)
                 (form_family V oV eta (snd heta))
                 (isformpartialson_form_family V oV eta (snd heta) 1)
@@ -88,20 +99,44 @@ Section PullbackMap.
       exact (ap10 (e _ (isformderivon_form_family V oV eta heta) (phi x) (hphi x ux)) _).
   Qed.
 
-  Definition closed_pullback {k : nat} (a : closed_form V k) : closed_form U k
-    := (pullback phi J a.1; (pullback_smooth a.1 (fst a.2), pullback_closed a.1 (fst a.2) (snd a.2))).
+  Definition closed_pullback `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {n m : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
+      (V : fvec (R := R) m -> HProp) (oV : IsOpenVec V) (phi : fvec (R := R) n -> fvec (R := R) m)
+      (hphi : MapsInto U V phi) (sphi : IsSmoothMapOn U phi)
+      (J : fvec (R := R) n -> matrix (R := R) m n)
+      (hJ : forall y, U y -> forall l j, rpartial (fun z => phi z l) y j (J y l j))
+      {k : nat} (a : closed_form V k) : closed_form U k
+    := (pullback phi J a.1; (pullback_smooth U oU V oV phi hphi sphi J hJ a.1 (fst a.2), (pullback_closed U oU V oV phi hphi sphi J hJ) a.1 (fst a.2) (snd a.2))).
 
-  Definition derham_pullback (k : nat) : derham V k -> derham U k
-    := Quotient_rec _ _ (fun a => class_of _ (closed_pullback a))
-         (fun a b h => qglue (pullback_exact (form_sub a.1 b.1) h)).
+  Definition derham_pullback `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {n m : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
+      (V : fvec (R := R) m -> HProp) (oV : IsOpenVec V) (phi : fvec (R := R) n -> fvec (R := R) m)
+      (hphi : MapsInto U V phi) (sphi : IsSmoothMapOn U phi)
+      (J : fvec (R := R) n -> matrix (R := R) m n)
+      (hJ : forall y, U y -> forall l j, rpartial (fun z => phi z l) y j (J y l j))
+      (k : nat) : derham V k -> derham U k
+    := Quotient_rec _ _ (fun a => class_of _ (closed_pullback U oU V oV phi hphi sphi J hJ a))
+         (fun a b h => qglue (pullback_exact U oU V oV phi hphi sphi J hJ (form_sub a.1 b.1) h)).
 
-  Example closed_pullback_at {k : nat} (a : closed_form V k) (x : fvec (R := R) n)
+  Example closed_pullback_at `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {n m : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
+      (V : fvec (R := R) m -> HProp) (oV : IsOpenVec V) (phi : fvec (R := R) n -> fvec (R := R) m)
+      (hphi : MapsInto U V phi) (sphi : IsSmoothMapOn U phi)
+      (J : fvec (R := R) n -> matrix (R := R) m n)
+      (hJ : forall y, U y -> forall l j, rpartial (fun z => phi z l) y j (J y l j))
+      {k : nat} (a : closed_form V k) (x : fvec (R := R) n)
     (v : Fin k -> fvec (R := R) n)
-    : (closed_pullback a).1 x v = a.1 (phi x) (fun i => matrix_apply (J x) (v i))
+    : (closed_pullback U oU V oV phi hphi sphi J hJ a).1 x v = a.1 (phi x) (fun i => matrix_apply (J x) (v i))
     := idpath.
 
-  Example derham_pullback_class {k : nat} (a : closed_form V k)
-    : derham_pullback k (class_of _ a) = class_of _ (closed_pullback a)
+  Example derham_pullback_class `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {n m : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
+      (V : fvec (R := R) m -> HProp) (oV : IsOpenVec V) (phi : fvec (R := R) n -> fvec (R := R) m)
+      (hphi : MapsInto U V phi) (sphi : IsSmoothMapOn U phi)
+      (J : fvec (R := R) n -> matrix (R := R) m n)
+      (hJ : forall y, U y -> forall l j, rpartial (fun z => phi z l) y j (J y l j))
+      {k : nat} (a : closed_form V k)
+    : derham_pullback U oU V oV phi hphi sphi J hJ k (class_of _ a) = class_of _ (closed_pullback U oU V oV phi hphi sphi J hJ a)
     := idpath.
 
 End PullbackMap.
@@ -110,13 +145,12 @@ End PullbackMap.
 
 Section Classes.
 
-  Context `{Funext} {n m : nat}
-    (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
-    (V : fvec (R := R) m -> HProp) (oV : IsOpenVec V).
-
   (** The induced map depends on the map only on [U]: the Jacobians then agree
       there as well. *)
-  Theorem derham_pullback_ext (phi phi' : fvec (R := R) n -> fvec (R := R) m)
+  Theorem derham_pullback_ext `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {n m : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
+      (V : fvec (R := R) m -> HProp) (oV : IsOpenVec V)
+      (phi phi' : fvec (R := R) n -> fvec (R := R) m)
     (hphi : MapsInto U V phi) (hphi' : MapsInto U V phi')
     (sphi : IsSmoothMapOn U phi) (sphi' : IsSmoothMapOn U phi')
     (J J' : fvec (R := R) n -> matrix (R := R) m n)
@@ -141,13 +175,10 @@ End Classes.
 
 Section Functor.
 
-  Context `{Funext} {n m p : nat}
-    (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
-    (V : fvec (R := R) m -> HProp) (oV : IsOpenVec V)
-    (W : fvec (R := R) p -> HProp) (oW : IsOpenVec W).
-
   (** The identity induces the identity. *)
-  Theorem derham_pullback_id (hi : MapsInto U U (fun y => y)) (si : IsSmoothMapOn U (fun y => y))
+  Theorem derham_pullback_id `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {n : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
+      (hi : MapsInto U U (fun y => y)) (si : IsSmoothMapOn U (fun y => y))
     (J : fvec (R := R) n -> matrix (R := R) n n)
     (hJ : forall y, U y -> forall l j, rpartial (fun z => z l) y j (J y l j))
     (k : nat) (c : derham U k)
@@ -165,7 +196,10 @@ Section Functor.
   Qed.
 
   (** Contravariant: for any Jacobian of the composite, by the chain rule. *)
-  Theorem derham_pullback_compose (phi : fvec (R := R) n -> fvec (R := R) m)
+  Theorem derham_pullback_compose `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {n m p : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
+      (V : fvec (R := R) m -> HProp) (oV : IsOpenVec V) (W : fvec (R := R) p -> HProp)
+      (oW : IsOpenVec W) (phi : fvec (R := R) n -> fvec (R := R) m)
     (hphi : MapsInto U V phi) (sphi : IsSmoothMapOn U phi)
     (J : fvec (R := R) n -> matrix (R := R) m n)
     (hJ : forall y, U y -> forall l j, rpartial (fun z => phi z l) y j (J y l j))
@@ -192,5 +226,3 @@ Section Functor.
   Qed.
 
 End Functor.
-
-End Classical.

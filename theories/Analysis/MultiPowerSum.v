@@ -30,11 +30,6 @@ From Quince.Analysis Require Import Sequences Series MultiIndex MultiPowerSeries
   MultiCauchyProduct MultiPower MultiDelta.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Monomials and the unit family *)
 
 Lemma mdelta_sym {n : nat} : forall (β γ : Fin n -> nat), mdelta β γ = mdelta γ β.
@@ -53,7 +48,7 @@ Proof.
   change (mdeg (fun _ : Fin n => 0%nat) + 0 = 0)%nat. rewrite IH. reflexivity.
 Qed.
 
-Lemma mpow_zero {n : nat} (x : Fin n -> R) : mpow x (fun _ => 0%nat) = 1.
+Lemma mpow_zero `{ua : Univalence} {n : nat} (x : Fin n -> R) : mpow x (fun _ => 0%nat) = 1.
 Proof.
   induction n as [| n IH]; [reflexivity |].
   rewrite mpow_succ. change (mpow (fun i => x (inl i)) (fun _ => 0%nat) * 1 = 1).
@@ -62,7 +57,7 @@ Qed.
 
 (** The series of the monomial [x^β] is [x^β] in degree [|β|] and [0]
     in every other degree. *)
-Lemma mhom_mdelta {n : nat} (β : Fin n -> nat) (d : nat) (x : Fin n -> R)
+Lemma mhom_mdelta `{ua : Univalence} {n : nat} (β : Fin n -> nat) (d : nat) (x : Fin n -> R)
   : mhom (mdelta β) d x = if dec (mdeg β = d) then mpow x β else 0.
 Proof.
   unfold mhom. rewrite <- msum_mdelta.
@@ -70,7 +65,7 @@ Proof.
   - intros α α' h. apply prod_fin_ext; intros i. rewrite h. reflexivity.
 Qed.
 
-Lemma mhom_mone {n : nat} (d : nat) (x : Fin n -> R)
+Lemma mhom_mone `{ua : Univalence} {n : nat} (d : nat) (x : Fin n -> R)
   : mhom mone d x = if dec (0 = d)%nat then 1 else 0.
 Proof.
   transitivity (mhom (mdelta (fun _ => 0%nat)) d x).
@@ -78,7 +73,8 @@ Proof.
   - rewrite mhom_mdelta, mpow_zero, mdeg_zero. reflexivity.
 Qed.
 
-Lemma infinite_sum_first (c : R) : infinite_sum (fun d => if dec (0 = d)%nat then c else 0) c.
+Lemma infinite_sum_first `{lem : ExcludedMiddle} `{ua : Univalence}
+    (c : R) : infinite_sum (fun d => if dec (0 = d)%nat then c else 0) c.
 Proof.
   refine (Un_cv_ext (fun _ => c) _ _ (fun m => _) (Un_cv_const c)).
   rewrite sum_f_R0_single. destruct (dec (0 <= m)%nat) as [_ | nl];
@@ -86,10 +82,11 @@ Proof.
 Qed.
 
 (** The constant series [1] sums to [1], absolutely. *)
-Lemma mps_sum_mone {n : nat} (x : Fin n -> R) : mps_sum mone x 1.
+Lemma mps_sum_mone `{lem : ExcludedMiddle} `{ua : Univalence}
+    {n : nat} (x : Fin n -> R) : mps_sum mone x 1.
 Proof. exact (infinite_sum_ext _ _ _ (fun d => (mhom_mone d x)^) (infinite_sum_first 1)). Qed.
 
-Lemma mps_sum_mone_abs {n : nat} (x : Fin n -> R)
+Lemma mps_sum_mone_abs `{lem : ExcludedMiddle} `{ua : Univalence} {n : nat} (x : Fin n -> R)
   : infinite_sum (fun d => mhom (fun α => Rabs (mone α)) d (fun i => Rabs (x i))) 1.
 Proof.
   refine (infinite_sum_ext _ _ _ (fun d => _) (mps_sum_mone (fun i => Rabs (x i)))).
@@ -101,12 +98,11 @@ Qed.
 
 Section Pow.
 
-  Context {n : nat} (a : (Fin n -> nat) -> R) (x : Fin n -> R) (U A' : R)
-    (hU : mps_sum a x U)
-    (hA' : infinite_sum (fun d => mhom (fun α => Rabs (a α)) d (fun i => Rabs (x i))) A').
-
   (** [a^k] sums to [U^k], absolutely. *)
-  Lemma mps_pow_sum (k : nat)
+  Lemma mps_pow_sum `{lem : ExcludedMiddle} `{ua : Univalence}
+      {n : nat} (a : (Fin n -> nat) -> R) (x : Fin n -> R) (U A' : R) (hU : mps_sum a x U)
+      (hA' : infinite_sum (fun d => mhom (fun α => Rabs (a α)) d (fun i => Rabs (x i))) A')
+      (k : nat)
     : mps_sum (mps_pow a k) x (pow U k)
       * {s : R & infinite_sum (fun d => mhom (fun α => Rabs (mps_pow a k α)) d
                                          (fun i => Rabs (x i))) s}.
@@ -125,7 +121,8 @@ End Pow.
 
 (** [g^β] sums to [u^β], absolutely, when each [g_i] sums to [u_i]
     absolutely. *)
-Theorem mhom_mpower_sum (N : nat) {n : nat} (x : Fin n -> R)
+Theorem mhom_mpower_sum `{lem : ExcludedMiddle} `{ua : Univalence}
+    (N : nat) {n : nat} (x : Fin n -> R)
   : forall (g : Fin N -> (Fin n -> nat) -> R) (u : Fin N -> R),
     (forall i, mps_sum (g i) x (u i))
     -> (forall i, {s : R & infinite_sum (fun d => mhom (fun α => Rabs (g i α)) d
@@ -148,8 +145,7 @@ Proof.
 Qed.
 
 (** [g^0] is the unit family: its series sums to [1]. *)
-Example mhom_mpower_sum_zero {n : nat} (g : Fin 1 -> (Fin n -> nat) -> R) (x : Fin n -> R)
+Example mhom_mpower_sum_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+    {n : nat} (g : Fin 1 -> (Fin n -> nat) -> R) (x : Fin n -> R)
   : mps_sum (mps_mpower 0 (fun i => g (inl i)) (fun _ => 0%nat)) x 1
   := mps_sum_mone x.
-
-End Classical.

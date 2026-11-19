@@ -29,29 +29,25 @@ From Quince.Analysis Require Import Exp Ln ImproperExp ImproperLine ImproperAlge
 From Quince.Probability Require Import Density ExponentialDensity.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The divergence *)
 
-Definition kl_integrand (f g : R -> R) (x : R) : R
+Definition kl_integrand `{lem : ExcludedMiddle} `{ua : Univalence} (f g : R -> R) (x : R) : R
   := if Rle_lt_dec (f x) 0 then 0 else f x * ln (f x / g x).
 
-Example kl_integrand_unfold (f g : R -> R) (x : R)
+Example kl_integrand_unfold `{lem : ExcludedMiddle} `{ua : Univalence} (f g : R -> R) (x : R)
   : kl_integrand f g x = if Rle_lt_dec (f x) 0 then 0 else f x * ln (f x / g x) := idpath.
 
-Definition is_kl (d e : Density) (k : R) : Type
+Definition is_kl `{lem : ExcludedMiddle} `{ua : Univalence} (d e : Density) (k : R) : Type
   := is_improper (kl_integrand (dens d) (dens e)) k.
 
-Example is_kl_unfold (d e : Density) (k : R)
+Example is_kl_unfold `{lem : ExcludedMiddle} `{ua : Univalence} (d e : Density) (k : R)
   : is_kl d e k = is_improper (kl_integrand (dens d) (dens e)) k := idpath.
 
-Lemma kl_unique (d e : Density) (k k' : R) : is_kl d e k -> is_kl d e k' -> k = k'.
+Lemma kl_unique `{lem : ExcludedMiddle} `{ua : Univalence}
+    (d e : Density) (k k' : R) : is_kl d e k -> is_kl d e k' -> k = k'.
 Proof. exact (improper_unique _ k k'). Qed.
 
-Theorem kl_self (d : Density) : is_kl d d 0.
+Theorem kl_self `{lem : ExcludedMiddle} `{ua : Univalence} (d : Density) : is_kl d d 0.
 Proof.
   refine (transport (is_kl d d) _ (improper_ext _ _ _ (fun x => _)
             (improper_scal 0 _ _ (dens_total d)))).
@@ -63,7 +59,8 @@ Qed.
 
 (** * 2. Gibbs' inequality *)
 
-Lemma kl_integrand_ge (f g : R -> R) (x : R) (hf : 0 ≤ f x) (hg : 0 < g x)
+Lemma kl_integrand_ge `{lem : ExcludedMiddle} `{ua : Univalence}
+    (f g : R -> R) (x : R) (hf : 0 ≤ f x) (hg : 0 < g x)
   : f x - g x ≤ kl_integrand f g x.
 Proof.
   unfold kl_integrand. destruct (Rle_lt_dec (f x) 0) as [h | h].
@@ -78,7 +75,8 @@ Proof.
       cring_paths.
 Qed.
 
-Theorem kl_nonneg (d e : Density) (he : forall x, 0 < dens e x) (k : R)
+Theorem kl_nonneg `{lem : ExcludedMiddle} `{ua : Univalence}
+    (d e : Density) (he : forall x, 0 < dens e x) (k : R)
   : is_kl d e k -> 0 ≤ k.
 Proof.
   intro h.
@@ -94,9 +92,8 @@ Qed.
 
 Section Exponential.
 
-  Context (lam mu : R) (hl : 0 < lam) (hm : 0 < mu).
-
-  Lemma exponential_kl_integrand (x : R)
+  Lemma exponential_kl_integrand `{lem : ExcludedMiddle} `{ua : Univalence}
+      (lam mu : R) (hl : 0 < lam) (hm : 0 < mu) (x : R)
     : kl_integrand (expo lam) (expo mu) x
       = ln (lam / mu) * expo lam x + (mu - lam) * (x * expo lam x).
   Proof.
@@ -114,16 +111,15 @@ Section Exponential.
       exact (Empty_rec (Rlt_irrefl _ h)).
   Qed.
 
-  Theorem exponential_kl
+  Theorem exponential_kl `{lem : ExcludedMiddle} `{ua : Univalence}
+      (lam mu : R) (hl : 0 < lam) (hm : 0 < mu)
     : is_kl (exponential lam hl) (exponential mu hm) (ln (lam / mu) + mu / lam - 1).
   Proof.
     refine (transport (is_kl (exponential lam hl) (exponential mu hm)) _
-              (improper_ext _ _ _ (fun x => (exponential_kl_integrand x)^)
+              (improper_ext _ _ _ (fun x => (exponential_kl_integrand lam mu hl hm x)^)
                  (improper_plus _ _ _ _ (improper_scal (ln (lam / mu)) _ _ (expo_total lam hl))
                     (improper_scal (mu - lam) _ _ (exponential_mean lam hl))))).
     cfield_paths. exact (Rlt_neq _ hl).
   Qed.
 
 End Exponential.
-
-End Classical.

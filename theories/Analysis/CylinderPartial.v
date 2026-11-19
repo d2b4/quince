@@ -23,19 +23,14 @@ From Quince.Analysis Require Import Derivatives ChainRule Integral IntegralRel
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section Partial.
-
-  Context `{Funext} {n : nat} (U : fvec (R := R) n -> HProp).
 
   (** For [c] with continuous partials [Dc] on the cylinder, and [Kc] its
       integral over the segment at each point of [U], the partial of [Kc] along
       [j] at [x] is the integral of [∂ⱼ c]. *)
-  Theorem cylinder_partial (oU : IsOpenVec U) (c : fvec (R := R) n.+1 -> R)
+  Theorem cylinder_partial `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {n : nat} (U : fvec (R := R) n -> HProp)
+      (oU : IsOpenVec U) (c : fvec (R := R) n.+1 -> R)
     (Dc : fvec (R := R) n.+1 -> fvec (R := R) n.+1)
     (hD : forall z, cyl_over U z -> forall j, rpartial c z j (Dc z j))
     (hcD : forall z, cyl_over U z -> continuous_at_vec Dc z) (Kc : fvec (R := R) n -> R)
@@ -134,5 +129,3 @@ Section Partial.
   Qed.
 
 End Partial.
-
-End Classical.

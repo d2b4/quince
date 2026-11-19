@@ -31,11 +31,6 @@ From Quince.Numbers Require Import Linarith.
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Open intervals and total lengths *)
 
 Definition open_interval (c d : R) : R -> HProp := fun x => Build_HProp ((c < x) * (x < d)).
@@ -48,7 +43,8 @@ Definition length_sum (l : list (R * R)) : R := fold_right (fun p s => (snd p - 
 Example length_sum_cons (p : R * R) (l : list (R * R))
   : length_sum (p :: l) = (snd p - fst p) + length_sum l := idpath.
 
-Lemma length_sum_app (l l' : list (R * R)) : length_sum (l ++ l') = length_sum l + length_sum l'.
+Lemma length_sum_app `{ua : Univalence}
+    (l l' : list (R * R)) : length_sum (l ++ l') = length_sum l + length_sum l'.
 Proof.
   induction l as [| p l IH].
   - exact (Rplus_0_l _)^.
@@ -57,7 +53,8 @@ Proof.
     rewrite IH. cring_paths.
 Qed.
 
-Lemma length_sum_nonneg (l : list (R * R)) (h : forall p, InList p l -> fst p ≤ snd p)
+Lemma length_sum_nonneg `{ua : Univalence}
+    (l : list (R * R)) (h : forall p, InList p l -> fst p ≤ snd p)
   : 0 ≤ length_sum l.
 Proof.
   induction l as [| p l IH].
@@ -83,13 +80,14 @@ Example inlist_split_head (x : nat) (l : list nat)
 
 Section Middle.
 
-  Context {A : Type} (l1 l2 : list A) (m : A).
-
-  Definition inlist_mid_skip (q : A) (i : InList q (l1 ++ l2)) : InList q (l1 ++ m :: l2)
+  Definition inlist_mid_skip
+      {A : Type} (l1 l2 : list A) (m : A)
+      (q : A) (i : InList q (l1 ++ l2)) : InList q (l1 ++ m :: l2)
     := equiv_inlist_app l1 (m :: l2) q
          (sum_rec _ inl (fun j => inr (inr j)) ((equiv_inlist_app l1 l2 q)^-1 i)).
 
-  Definition inlist_mid_cases (q : A) (i : InList q (l1 ++ m :: l2))
+  Definition inlist_mid_cases
+      {A : Type} (l1 l2 : list A) (m : A) (q : A) (i : InList q (l1 ++ m :: l2))
     : (m = q) + InList q (l1 ++ l2).
   Proof.
     destruct ((equiv_inlist_app l1 (m :: l2) q)^-1 i) as [j | [e | j]].
@@ -98,7 +96,8 @@ Section Middle.
     - exact (inr (equiv_inlist_app l1 l2 q (inr j))).
   Defined. (* data: its value is computed with *)
 
-  Lemma length_mid : length (l1 ++ m :: l2) = S (length (l1 ++ l2)).
+  Lemma length_mid
+      {A : Type} (l1 l2 : list A) (m : A) : length (l1 ++ m :: l2) = S (length (l1 ++ l2)).
   Proof.
     refine (length_app _ _ @ _ @ ap S (length_app _ _)^). exact (nat_add_succ_r _ _).
   Qed.
@@ -107,7 +106,7 @@ End Middle.
 
 (** * 3. The length of a finite cover *)
 
-Lemma Rminus_neg (a b : R) (p : b < a) : b - a < 0.
+Lemma Rminus_neg `{ua : Univalence} (a b : R) (p : b < a) : b - a < 0.
 Proof. refine (Rlt_rewrite_l _ (Rlt_rewrite_r _ (Rplus_lt_compat_r _ _ (- a) p))); cring_paths. Qed.
 
 Definition covers_interval (l : list (R * R)) (a b : R) : Type
@@ -134,7 +133,8 @@ Qed.
 
 (** The two cases at the interval [(c, d)] holding [b]: if [a ≤ c],
     the rest covers [[a, c]]; if [c < a], [(c, d)] alone is longer. *)
-Lemma cover_length_cases (l1 l2 : list (R * R)) (a b c d : R)
+Lemma cover_length_cases `{lem : ExcludedMiddle} `{ua : Univalence}
+    (l1 l2 : list (R * R)) (a b c d : R)
   (h : forall p, InList p (l1 ++ l2) -> fst p ≤ snd p) (bd : b < d)
   (rest : a ≤ c -> c - a ≤ length_sum (l1 ++ l2))
   : b - a ≤ length_sum l1 + ((d - c) + length_sum l2).
@@ -147,7 +147,8 @@ Proof.
 Qed.
 
 (** The theorem for lists of length at most [n], by induction on [n]. *)
-Lemma finite_cover_length_le (n : nat) (l : list (R * R)) (len : (length l <= n)%nat)
+Lemma finite_cover_length_le `{lem : ExcludedMiddle} `{ua : Univalence}
+    (n : nat) (l : list (R * R)) (len : (length l <= n)%nat)
   (h : forall p, InList p l -> fst p ≤ snd p) (a b : R) (cv : covers_interval l a b)
   : b - a ≤ length_sum l.
 Proof.
@@ -165,9 +166,8 @@ Proof.
     intros _. exact (IH _ (leq_pred' len) h' a c (covers_interval_drop l1 l2 a b c d cv cb)).
 Qed.
 
-Theorem finite_cover_length (l : list (R * R)) (h : forall p, InList p l -> fst p ≤ snd p)
+Theorem finite_cover_length `{lem : ExcludedMiddle} `{ua : Univalence}
+    (l : list (R * R)) (h : forall p, InList p l -> fst p ≤ snd p)
   (a b : R) (c : covers_interval l a b)
   : b - a ≤ length_sum l.
 Proof. exact (finite_cover_length_le _ l (leq_refl _) h a b c). Qed.
-
-End Classical.

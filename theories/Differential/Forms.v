@@ -41,11 +41,6 @@ From Quince.Tensor Require Import Multilinear Alternating IteratedPartialsOpen W
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Forms *)
 
 Definition form (n k : nat) : Type
@@ -59,7 +54,8 @@ Definition IsFormOn {n k : nat} (U : fvec (R := R) n -> HProp) (w : form n k) : 
 
 (** One family [P] of iterated partials, up to order [K] and continuous
     on [U], serves the coefficient [y ↦ w y v] along every family [v]. *)
-Definition IsFormPartialsOn {n k : nat} (U : fvec (R := R) n -> HProp) (K : nat)
+Definition IsFormPartialsOn `{lem : ExcludedMiddle} `{ua : Univalence}
+    {n k : nat} (U : fvec (R := R) n -> HProp) (K : nat)
   (w : form n k) (P : list (Fin n) -> form n k) : Type
   := forall v, prod (IsIteratedPartialsOn U K (fun y => w y v) (fun u y => P u y v))
                     (PartialsContinuousOn U K (fun u y => P u y v)).
@@ -82,12 +78,12 @@ Qed.
 
 Section Wedge.
 
-  Context `{Funext}.
-
-  Definition wedge {n k l : nat} (a : form n k) (b : form n l) : form n (l + k)%nat
+  Definition wedge `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {n k l : nat} (a : form n k) (b : form n l) : form n (l + k)%nat
     := fun x => wedge_alt (a x) (b x).
 
-  Lemma isformon_wedge {n k l : nat} (U : fvec (R := R) n -> HProp) (a : form n k)
+  Lemma isformon_wedge `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {n k l : nat} (U : fvec (R := R) n -> HProp) (a : form n k)
     (b : form n l) (ha : IsFormOn U a) (hb : IsFormOn U b)
     : IsFormOn U (wedge a b).
   Proof.
@@ -97,14 +93,16 @@ Section Wedge.
   Qed.
 
   (** Graded commutativity at each point, Sjamaar's Proposition 2.1. *)
-  Theorem wedge_comm {n k l : nat} (a : form n k) (b : form n l) (x : fvec (R := R) n)
+  Theorem wedge_comm `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {n k l : nat} (a : form n k) (b : form n l) (x : fvec (R := R) n)
     (v : Fin (l + k)%nat -> fvec (R := R) n)
     : wedge b a x (fun i => v (transport Fin (nat_add_comm k l) i))
       = pow (- 1) (k * l)%nat * wedge a b x v.
   Proof. exact (wedge_alt_comm (a x) (b x) v). Qed.
 
   (** The wedge is associative at each point. *)
-  Theorem wedge_assoc {n k l m : nat} (a : form n k) (b : form n l) (c : form n m)
+  Theorem wedge_assoc `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {n k l m : nat} (a : form n k) (b : form n l) (c : form n m)
     (x : fvec (R := R) n) (v : Fin (m + (l + k))%nat -> fvec (R := R) n)
     : wedge a (wedge b c) x (fun i => v (transport Fin (nat_add_assoc m l k)^ i))
       = wedge (wedge a b) c x v.
@@ -116,14 +114,13 @@ End Wedge.
 
 Section Examples.
 
-  Context `{Funext}.
-
   (** [dx j] reads the [j]-th coordinate of its one vector. *)
   Example dx_apply (x : fvec (R := R) 2) (v : Fin 1 -> fvec (R := R) 2)
     : dx fin_last x v = v fin_zero fin_last := idpath.
 
   (** Every form is its own family of partials of order [0]. *)
-  Example isformpartialson_zero {n k : nat} (U : fvec (R := R) n -> HProp) (w : form n k)
+  Example isformpartialson_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+      {n k : nat} (U : fvec (R := R) n -> HProp) (w : form n k)
     : IsFormPartialsOn U 0 w (fun _ => w).
   Proof.
     intro v. split; [split |].
@@ -133,7 +130,8 @@ Section Examples.
   Qed.
 
   (** The wedge of two [0]-forms is their product. *)
-  Example wedge_zero_zero {n : nat} (f g : form n 0) (x : fvec (R := R) n)
+  Example wedge_zero_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {n : nat} (f g : form n 0) (x : fvec (R := R) n)
     (v : Fin 0 -> fvec (R := R) n)
     : wedge f g x v = f x v * g x v.
   Proof.
@@ -147,11 +145,10 @@ Section Examples.
   Qed.
 
   (** [dx 0 ∧ dx 1 = - (dx 1 ∧ dx 0)] after reordering the two vectors. *)
-  Example wedge_dx_anticomm (x : fvec (R := R) 2) (v : Fin 2 -> fvec (R := R) 2)
+  Example wedge_dx_anticomm `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} (x : fvec (R := R) 2) (v : Fin 2 -> fvec (R := R) 2)
     : wedge (dx fin_last) (dx fin_zero) x (fun i => v (transport Fin (nat_add_comm 1 1) i))
       = - wedge (dx fin_zero) (dx fin_last) x v.
   Proof. rewrite wedge_comm. cbn. cring_paths. Qed.
 
 End Examples.
-
-End Classical.

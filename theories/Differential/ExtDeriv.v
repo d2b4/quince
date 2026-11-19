@@ -52,24 +52,19 @@ From Quince.Differential Require Import Forms FormPartials.
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The exterior derivative *)
 
 Section ExtDeriv.
 
-  Context `{Funext}.
-
   (** [d w = Σⱼ dxⱼ ∧ D j], for [D j] the partial of [w] along [j]. *)
-  Definition ext_deriv {n k : nat} (D : Fin n -> form n k) : form n k.+1
+  Definition ext_deriv `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {n k : nat} (D : Fin n -> form n k) : form n k.+1
     := fun x v => sum_fin n (fun j => wedge (dx j) (D j) x
                                         (fun i => v (transport Fin (nat_add_comm k 1) i))).
 
   (** [d] of a family of forms on [U] is a form on [U]. *)
-  Lemma isformon_ext_deriv {n k : nat} (U : fvec (R := R) n -> HProp)
+  Lemma isformon_ext_deriv `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {n k : nat} (U : fvec (R := R) n -> HProp)
     (D : Fin n -> form n k) (hD : forall j, IsFormOn U (D j))
     : IsFormOn U (ext_deriv D).
   Proof.
@@ -87,7 +82,8 @@ Section ExtDeriv.
   Qed.
 
   (** [d w] at [x] reads [D] only at [x]. *)
-  Lemma ext_deriv_at {n k : nat} (D D' : Fin n -> form n k) (x : fvec (R := R) n)
+  Lemma ext_deriv_at `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {n k : nat} (D D' : Fin n -> form n k) (x : fvec (R := R) n)
     (h : forall j, D j x = D' j x)
     : ext_deriv D x = ext_deriv D' x.
   Proof.
@@ -96,7 +92,8 @@ Section ExtDeriv.
   Qed.
 
   (** [d] is linear in [D], so it carries partials of [D] to partials. *)
-  Lemma rpartial_ext_deriv {n k : nat} (D D' : Fin n -> form n k) (y : fvec (R := R) n)
+  Lemma rpartial_ext_deriv `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {n k : nat} (D D' : Fin n -> form n k) (y : fvec (R := R) n)
     (i : Fin n) (v : Fin k.+1 -> fvec (R := R) n)
     (h : forall j u, rpartial (fun z => D j z u) y i (D' j y u))
     : rpartial (fun z => ext_deriv D z v) y i (ext_deriv D' y v).
@@ -109,7 +106,8 @@ Section ExtDeriv.
     exact (h j _).
   Qed.
 
-  Lemma continuous_at_vec_ext_deriv {n k m : nat} (D : Fin m -> Fin n -> form n k)
+  Lemma continuous_at_vec_ext_deriv `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {n k m : nat} (D : Fin m -> Fin n -> form n k)
     (y : fvec (R := R) n) (v : Fin k.+1 -> fvec (R := R) n)
     (h : forall j u, continuous_at_vec (fun z i => D i j z u) y)
     : continuous_at_vec (fun z i => ext_deriv (D i) z v) y.
@@ -125,7 +123,8 @@ Section ExtDeriv.
   Qed.
 
   (** [d w] of a form [w] of class [C¹] on [U] is a form on [U]. *)
-  Corollary isformon_ext_deriv_partials {n k : nat} (U : fvec (R := R) n -> HProp)
+  Corollary isformon_ext_deriv_partials `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {n k : nat} (U : fvec (R := R) n -> HProp)
     (oU : IsOpenVec U) (w : form n k) (P : list (Fin n) -> form n k) (hw : IsFormOn U w)
     (hP : IsFormPartialsOn U 1 w P)
     : IsFormOn U (ext_deriv (fun j => P [j])).
@@ -136,7 +135,8 @@ Section ExtDeriv.
   (** * 2. The partials of [d w] *)
 
   (** The partials of [d w] along [u] are [d] of [j ↦ P (u ++ [j])]. *)
-  Theorem ext_deriv_partials {n k : nat} (U : fvec (R := R) n -> HProp) (K : nat)
+  Theorem ext_deriv_partials `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {n k : nat} (U : fvec (R := R) n -> HProp) (K : nat)
     (w : form n k) (P : list (Fin n) -> form n k) (hP : IsFormPartialsOn U (S K) w P)
     : IsFormPartialsOn U K (ext_deriv (fun j => P [j]))
         (fun u => ext_deriv (fun j => P (u ++ [j]))).
@@ -158,10 +158,9 @@ End ExtDeriv.
 
 Section ExtDerivExtDeriv.
 
-  Context `{Funext}.
-
   (** [dx_l ∧ dx_j = - dx_j ∧ dx_l]. *)
-  Lemma wedge_alt_dx_anti {n : nat} (l j : Fin n) (u : Fin (1 + 1)%nat -> fvec (R := R) n)
+  Lemma wedge_alt_dx_anti `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {n : nat} (l j : Fin n) (u : Fin (1 + 1)%nat -> fvec (R := R) n)
     : wedge_alt (fun a : Fin 1 -> fvec (R := R) n => a fin_zero l)
         (fun b : Fin 1 -> fvec (R := R) n => b fin_zero j) u
       = - wedge_alt (fun a : Fin 1 -> fvec (R := R) n => a fin_zero j)
@@ -176,7 +175,8 @@ Section ExtDerivExtDeriv.
 
   (** Sjamaar's Proposition 2.6 at a point of [U], for the second
       partials [P [l, j]] of a form of class [C²]. *)
-  Theorem ext_deriv_ext_deriv {n k : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
+  Theorem ext_deriv_ext_deriv `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {n k : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
     (w : form n k) (P : list (Fin n) -> form n k) (hP : IsFormPartialsOn U 2 w P)
     (y : fvec (R := R) n) (uy : U y)
     : ext_deriv (fun l => ext_deriv (fun j => P [l, j])) y = fun _ => 0.
@@ -214,7 +214,8 @@ Section ExtDerivExtDeriv.
   Qed.
 
   (** The same for any family [Q] of first partials of [d w] on [U]. *)
-  Corollary ext_deriv_ext_deriv_on {n k : nat} (U : fvec (R := R) n -> HProp)
+  Corollary ext_deriv_ext_deriv_on `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {n k : nat} (U : fvec (R := R) n -> HProp)
     (oU : IsOpenVec U) (w : form n k) (P : list (Fin n) -> form n k)
     (hP : IsFormPartialsOn U 2 w P) (Q : list (Fin n) -> form n k.+1)
     (hQ : IsFormPartialsOn U 1 (ext_deriv (fun j => P [j])) Q)
@@ -234,10 +235,9 @@ End ExtDerivExtDeriv.
 
 Section Examples.
 
-  Context `{Funext}.
-
   (** On [0]-forms, [d f = Σⱼ Dⱼ f · dxⱼ]. *)
-  Example ext_deriv_zero_form {n : nat} (D : Fin n -> form n 0) (x : fvec (R := R) n)
+  Example ext_deriv_zero_form `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {n : nat} (D : Fin n -> form n 0) (x : fvec (R := R) n)
     (v : Fin 1 -> fvec (R := R) n)
     : ext_deriv D x v = sum_fin n (fun j => v fin_zero j * D j x (fun i => Empty_rec i)).
   Proof.
@@ -255,5 +255,3 @@ Section Examples.
   Qed.
 
 End Examples.
-
-End Classical.

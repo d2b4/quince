@@ -28,14 +28,10 @@ From Quince.Analysis Require Import Continuity Derivatives ExtremeValue DarbouxS
 From Quince.Analysis Require Import IntegralContinuous IntegralAdditive IntegralDerivative.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The integral over a point *)
 
-Lemma RiemannInt_degenerate (f : R -> R) (a : R) (pr : Riemann_integrable f a a)
+Lemma RiemannInt_degenerate `{lem : ExcludedMiddle} `{ua : Univalence}
+    (f : R -> R) (a : R) (pr : Riemann_integrable f a a)
   : RiemannInt f a a pr = 0.
 Proof.
   refine (RiemannInt_unique f a a 0 pr (_, _)).
@@ -45,75 +41,83 @@ Qed.
 
 Section Primitive.
 
-  Context (f : R -> R) (hc : forall x, continuity_pt f x).
-
   (** * 2. The primitive and its increments *)
 
-  Definition cont_integrable (u v : R) (uv : u ≤ v) : Riemann_integrable f u v
+  Definition cont_integrable `{lem : ExcludedMiddle} `{ua : Univalence}
+      (f : R -> R) (hc : forall x, continuity_pt f x)
+      (u v : R) (uv : u ≤ v) : Riemann_integrable f u v
     := continuity_implies_RiemannInt f u v uv (fun x _ _ => hc x).
 
-  Definition primitive (a x : R) : R
+  Definition primitive `{lem : ExcludedMiddle} `{ua : Univalence}
+      (f : R -> R) (hc : forall x, continuity_pt f x) (a x : R) : R
     := match Rle_lt_dec a x with
-       | inl ax => RiemannInt f a x (cont_integrable a x ax)
-       | inr xa => - RiemannInt f x a (cont_integrable x a (Rlt_le_incl _ _ xa))
+       | inl ax => RiemannInt f a x (cont_integrable f hc a x ax)
+       | inr xa => - RiemannInt f x a (cont_integrable f hc x a (Rlt_le_incl _ _ xa))
        end.
 
-  Lemma primitive_le (a x : R) (ax : a ≤ x) (pr : Riemann_integrable f a x)
-    : primitive a x = RiemannInt f a x pr.
+  Lemma primitive_le `{lem : ExcludedMiddle} `{ua : Univalence}
+      (f : R -> R) (hc : forall x, continuity_pt f x)
+      (a x : R) (ax : a ≤ x) (pr : Riemann_integrable f a x)
+    : primitive f hc a x = RiemannInt f a x pr.
   Proof.
     unfold primitive. destruct (Rle_lt_dec a x) as [p | p].
     - exact (RiemannInt_P_indep f a x _ _).
     - exact (Empty_rec (Rlt_not_le _ _ p ax)).
   Qed.
 
-  Lemma primitive_lt (a x : R) (xa : x < a) (pr : Riemann_integrable f x a)
-    : primitive a x = - RiemannInt f x a pr.
+  Lemma primitive_lt `{lem : ExcludedMiddle} `{ua : Univalence}
+      (f : R -> R) (hc : forall x, continuity_pt f x)
+      (a x : R) (xa : x < a) (pr : Riemann_integrable f x a)
+    : primitive f hc a x = - RiemannInt f x a pr.
   Proof.
     unfold primitive. destruct (Rle_lt_dec a x) as [p | p].
     - exact (Empty_rec (Rlt_not_le _ _ xa p)).
     - exact (ap neg (RiemannInt_P_indep f x a _ _)).
   Qed.
 
-  Lemma primitive_a (a : R) : primitive a a = 0.
+  Lemma primitive_a `{lem : ExcludedMiddle} `{ua : Univalence}
+      (f : R -> R) (hc : forall x, continuity_pt f x) (a : R) : primitive f hc a a = 0.
   Proof.
-    exact (primitive_le a a (Rle_refl a) (cont_integrable a a (Rle_refl a))
+    exact (primitive_le f hc a a (Rle_refl a) (cont_integrable f hc a a (Rle_refl a))
            @ RiemannInt_degenerate f a _).
   Qed.
 
-  Lemma primitive_increment (a u v : R) (uv : u ≤ v) (pr : Riemann_integrable f u v)
-    : primitive a v - primitive a u = RiemannInt f u v pr.
+  Lemma primitive_increment `{lem : ExcludedMiddle} `{ua : Univalence}
+      (f : R -> R) (hc : forall x, continuity_pt f x)
+      (a u v : R) (uv : u ≤ v) (pr : Riemann_integrable f u v)
+    : primitive f hc a v - (primitive f hc) a u = RiemannInt f u v pr.
   Proof.
     destruct (Rle_lt_dec a u) as [au | hua].
     - pose proof (Rle_trans _ _ _ au uv) as av.
-      rewrite (primitive_le a v av (cont_integrable a v av)),
-        (primitive_le a u au (cont_integrable a u au)).
-      rewrite <- (RiemannInt_Chasles f a u v (cont_integrable a u au) pr).
+      rewrite (primitive_le f hc a v av (cont_integrable f hc a v av)),
+        (primitive_le f hc a u au (cont_integrable f hc a u au)).
+      rewrite <- (RiemannInt_Chasles f a u v (cont_integrable f hc a u au) pr).
       cring_paths.
     - pose proof (Rlt_le_incl _ _ hua) as hua'.
-      rewrite (primitive_lt a u hua (cont_integrable u a hua')).
+      rewrite (primitive_lt f hc a u hua (cont_integrable f hc u a hua')).
       destruct (Rle_lt_dec a v) as [av | va].
-      + rewrite (primitive_le a v av (cont_integrable a v av)),
-          <- (RiemannInt_Chasles f u a v (cont_integrable u a hua') (cont_integrable a v av) pr).
+      + rewrite (primitive_le f hc a v av (cont_integrable f hc a v av)),
+          <- (RiemannInt_Chasles f u a v (cont_integrable f hc u a hua') (cont_integrable f hc a v av) pr).
         cring_paths.
       + pose proof (Rlt_le_incl _ _ va) as va'.
-        rewrite (primitive_lt a v va (cont_integrable v a va')),
-          <- (RiemannInt_Chasles f u v a pr (cont_integrable v a va') (cont_integrable u a hua')).
+        rewrite (primitive_lt f hc a v va (cont_integrable f hc v a va')),
+          <- (RiemannInt_Chasles f u v a pr (cont_integrable f hc v a va') (cont_integrable f hc u a hua')).
         cring_paths.
   Qed.
 
   (** * 3. The derivative of the primitive *)
 
-  Theorem derivable_pt_lim_primitive (a x : R) : derivable_pt_lim (primitive a) x (f x).
+  Theorem derivable_pt_lim_primitive `{lem : ExcludedMiddle} `{ua : Univalence}
+      (f : R -> R) (hc : forall x, continuity_pt f x)
+      (a x : R) : derivable_pt_lim (primitive f hc a) x (f x).
   Proof.
-    refine (derivable_pt_lim_of_increments (primitive a) f x 1 Rlt_0_1 _ (hc x)).
-    intros u v _ uv _. exists (cont_integrable u v uv).
-    exact (primitive_increment a u v uv _).
+    refine (derivable_pt_lim_of_increments (primitive f hc a) f x 1 Rlt_0_1 _ (hc x)).
+    intros u v _ uv _. exists (cont_integrable f hc u v uv).
+    exact (primitive_increment f hc a u v uv _).
   Qed.
 
 End Primitive.
 
-Example primitive_const_a (c a : R)
+Example primitive_const_a `{lem : ExcludedMiddle} `{ua : Univalence} (c a : R)
   : primitive (fun _ => c) (fun x => continuity_pt_const c x) a a = 0
   := primitive_a _ _ a.
-
-End Classical.

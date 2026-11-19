@@ -41,25 +41,24 @@ From Quince.Analysis Require Import Sequences Series AbsoluteSeries GeometricSer
   MultiIndex Multinomial MultiPowerSeries MultiCauchyProduct.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Majorants *)
 
-Definition mps_majorises {n : nat} (A a : (Fin n -> nat) -> R) : Type
+Definition mps_majorises `{lem : ExcludedMiddle} `{ua : Univalence}
+    {n : nat} (A a : (Fin n -> nat) -> R) : Type
   := forall α, Rabs (a α) ≤ A α.
 
-Example mps_majorises_abs {n : nat} (a : (Fin n -> nat) -> R)
+Example mps_majorises_abs `{lem : ExcludedMiddle} `{ua : Univalence}
+    {n : nat} (a : (Fin n -> nat) -> R)
   : mps_majorises (fun α => Rabs (a α)) a
   := fun α => Rle_refl _.
 
-Lemma mps_majorises_nonneg {n : nat} (A a : (Fin n -> nat) -> R) (h : mps_majorises A a) α
+Lemma mps_majorises_nonneg `{lem : ExcludedMiddle} `{ua : Univalence}
+    {n : nat} (A a : (Fin n -> nat) -> R) (h : mps_majorises A a) α
   : 0 ≤ A α.
 Proof. exact (Rle_trans _ _ _ (Rabs_pos _) (h α)). Qed.
 
-Lemma mps_majorises_plus {n : nat} (A a B b : (Fin n -> nat) -> R)
+Lemma mps_majorises_plus `{lem : ExcludedMiddle} `{ua : Univalence}
+    {n : nat} (A a B b : (Fin n -> nat) -> R)
   (ha : mps_majorises A a) (hb : mps_majorises B b)
   : mps_majorises (fun α => A α + B α) (fun α => a α + b α).
 Proof.
@@ -67,7 +66,7 @@ Proof.
   pose proof (ha α). pose proof (hb α). linarith.
 Qed.
 
-Lemma mconv_le (n : nat) (a A b B : (Fin n -> nat) -> R)
+Lemma mconv_le `{ua : Univalence} (n : nat) (a A b B : (Fin n -> nat) -> R)
   (ha0 : forall α, 0 ≤ a α) (ha : forall α, a α ≤ A α)
   (hb0 : forall β, 0 ≤ b β) (hb : forall β, b β ≤ B β) (g : Fin n -> nat)
   : mconv n a b g ≤ mconv n A B g.
@@ -80,7 +79,8 @@ Proof.
   - apply sum_Rle; intros j _. apply IH; intros; [apply ha0 | apply ha | apply hb0 | apply hb].
 Qed.
 
-Lemma mps_majorises_mult {n : nat} (A a B b : (Fin n -> nat) -> R)
+Lemma mps_majorises_mult `{lem : ExcludedMiddle} `{ua : Univalence}
+    {n : nat} (A a B b : (Fin n -> nat) -> R)
   (ha : mps_majorises A a) (hb : mps_majorises B b)
   : mps_majorises (mconv n A B) (mconv n a b).
 Proof.
@@ -92,11 +92,9 @@ Qed.
 
 Section FromMajorant.
 
-  Context {n : nat} (A a : (Fin n -> nat) -> R) (hA : mps_majorises A a)
-    (y : Fin n -> R) (hy : forall i, 0 ≤ y i) (S : R) (hS : mps_sum A y S)
-    (x : Fin n -> R) (hx : forall i, Rabs (x i) ≤ y i).
-
-  Lemma mhom_majorises_le (d : nat)
+  Lemma mhom_majorises_le `{lem : ExcludedMiddle} `{ua : Univalence}
+      {n : nat} (A a : (Fin n -> nat) -> R) (hA : mps_majorises A a) (y : Fin n -> R)
+      (x : Fin n -> R) (hx : forall i, Rabs (x i) ≤ y i) (d : nat)
     : mhom (fun α => Rabs (a α)) d (fun i => Rabs (x i)) ≤ mhom A d y.
   Proof.
     apply msum_le; intros α.
@@ -107,19 +105,24 @@ Section FromMajorant.
   Qed.
 
   (** F5: absolute convergence, with the sum of the majorant as bound. *)
-  Theorem mps_majorises_cv
+  Theorem mps_majorises_cv `{lem : ExcludedMiddle} `{ua : Univalence}
+      {n : nat} (A a : (Fin n -> nat) -> R) (hA : mps_majorises A a) (y : Fin n -> R) (S : R)
+      (hS : mps_sum A y S) (x : Fin n -> R) (hx : forall i, Rabs (x i) ≤ y i)
     : {s : R & (infinite_sum (fun d => mhom (fun α => Rabs (a α)) d (fun i => Rabs (x i))) s
                 * (s ≤ S))%type}.
   Proof.
     destruct (sum_cv_compare _ _ (fun d => transport (fun t => t ≤ _)
-                (Rabs_right _ (mhom_abs_nonneg a d x))^ (mhom_majorises_le d)) _ hS) as [s hs].
+                (Rabs_right _ (mhom_abs_nonneg a d x))^ (mhom_majorises_le A a hA y x hx d)) _ hS) as [s hs].
     exists s. split; [exact hs |].
-    exact (infinite_sum_le _ _ _ _ mhom_majorises_le hs hS).
+    exact (infinite_sum_le _ _ _ _ (mhom_majorises_le A a hA y x hx) hs hS).
   Qed.
 
-  Theorem mps_majorises_sum_le (t : R) (ht : mps_sum a x t) : Rabs t ≤ S.
+  Theorem mps_majorises_sum_le `{lem : ExcludedMiddle} `{ua : Univalence}
+      {n : nat} (A a : (Fin n -> nat) -> R) (hA : mps_majorises A a) (y : Fin n -> R) (S : R)
+      (hS : mps_sum A y S) (x : Fin n -> R) (hx : forall i, Rabs (x i) ≤ y i)
+      (t : R) (ht : mps_sum a x t) : Rabs t ≤ S.
   Proof.
-    destruct mps_majorises_cv as [s [hs le]].
+    destruct (mps_majorises_cv A a hA y S hS x hx) as [s [hs le]].
     destruct (sum_cv_compare (fun d => Rabs (mhom a d x)) _
                 (fun d => transport (fun u => u ≤ _) (Rabs_Rabsolu _)^ (mhom_abs_le a d x)) s hs)
       as [l hl].
@@ -129,7 +132,8 @@ Section FromMajorant.
 
 End FromMajorant.
 
-Lemma sum_f_R0_term_le (f : nat -> R) (hf : forall i, 0 ≤ f i) (d k : nat) (hk : (k <= d)%nat)
+Lemma sum_f_R0_term_le `{lem : ExcludedMiddle} `{ua : Univalence}
+    (f : nat -> R) (hf : forall i, 0 ≤ f i) (d k : nat) (hk : (k <= d)%nat)
   : f k ≤ sum_f_R0 f d.
 Proof.
   induction d as [| d IH].
@@ -141,10 +145,9 @@ Qed.
 
 Section CoefficientBound.
 
-  Context `{Funext}.
-
   (** One term of a non-negative sum over one degree is at most the sum. *)
-  Lemma msum_single_le (n : nat) (F : (Fin n -> nat) -> R) (hF : forall β, 0 ≤ F β)
+  Lemma msum_single_le `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} (n : nat) (F : (Fin n -> nat) -> R) (hF : forall β, 0 ≤ F β)
     (α : Fin n -> nat)
     : F α ≤ msum n (mdeg α) F.
   Proof.
@@ -161,7 +164,8 @@ Section CoefficientBound.
 
   (** A non-negative family whose series converges at [(s, ..., s)] to
       [K] has [A_α s^|α| ≤ K]: Gantumur's (29) read off a majorant. *)
-  Theorem mps_coef_bound {n : nat} (A : (Fin n -> nat) -> R) (hA : forall α, 0 ≤ A α)
+  Theorem mps_coef_bound `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {n : nat} (A : (Fin n -> nat) -> R) (hA : forall α, 0 ≤ A α)
     (s : R) (hs : 0 ≤ s) (K : R) (hK : mps_sum A (fun _ => s) K) (α : Fin n -> nat)
     : A α * pow s (mdeg α) ≤ K.
   Proof.
@@ -190,14 +194,15 @@ Example mlin_one_one (v : nat -> R) (lam : Fin 2 -> R)
     = v 2%nat * INR 2 * ((1 * pow (lam (inl (inr tt))) 1) * pow (lam (inr tt)) 1)
   := idpath.
 
-Lemma mhom_mlin {n : nat} (v : nat -> R) (lam x : Fin n -> R) (d : nat)
+Lemma mhom_mlin `{ua : Univalence} {n : nat} (v : nat -> R) (lam x : Fin n -> R) (d : nat)
   : mhom (mlin v lam) d x = v d * pow (sum_fin n (fun i => lam i * x i)) d.
 Proof.
   rewrite <- msum_multinomial, <- msum_scal. apply msum_ext; intros α hα.
   unfold mlin. rewrite hα, mpow_mult. cring_paths.
 Qed.
 
-Lemma mpow_ge_1 {n : nat} (lam : Fin n -> R) (h : forall i, 1 ≤ lam i) (α : Fin n -> nat)
+Lemma mpow_ge_1 `{lem : ExcludedMiddle} `{ua : Univalence}
+    {n : nat} (lam : Fin n -> R) (h : forall i, 1 ≤ lam i) (α : Fin n -> nat)
   : 1 ≤ mpow lam α.
 Proof.
   refine (Rle_trans _ (mpow (fun _ => 1) α) _ _ _).
@@ -205,7 +210,8 @@ Proof.
   - apply mpow_le; [intros; change (0 ≤ 1); linarith | exact h].
 Qed.
 
-Theorem mlin_majorises {n : nat} (a : (Fin n -> nat) -> R) (r M : R) (hr : 0 < r)
+Theorem mlin_majorises `{lem : ExcludedMiddle} `{ua : Univalence}
+    {n : nat} (a : (Fin n -> nat) -> R) (r M : R) (hr : 0 < r)
   (hM : forall α, Rabs (a α) * pow r (mdeg α) ≤ M) (lam : Fin n -> R)
   (hlam : forall i, 1 ≤ lam i)
   : mps_majorises (mlin (fun k => M / pow r k) lam) a.
@@ -228,7 +234,8 @@ Proof.
 Qed.
 
 (** F6: the sum [M r / (r - (λ_1 x_1 + ... + λ_n x_n))]. *)
-Theorem mlin_geom_sum {n : nat} (r M : R) (hr : 0 < r) (lam x : Fin n -> R)
+Theorem mlin_geom_sum `{lem : ExcludedMiddle} `{ua : Univalence}
+    {n : nat} (r M : R) (hr : 0 < r) (lam x : Fin n -> R)
   (hx : Rabs (sum_fin n (fun i => lam i * x i)) < r)
   : mps_sum (mlin (fun k => M / pow r k) lam) x
       (M * r / (r - sum_fin n (fun i => lam i * x i))).
@@ -252,5 +259,3 @@ Proof.
   change (pow (sum_fin n (fun i => lam i * x i)) d) with (pow L d).
   cfield_paths. intros p. pose proof (pow_lt r d hr) as X. rewrite p in X. linarith.
 Qed.
-
-End Classical.

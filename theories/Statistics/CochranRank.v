@@ -34,11 +34,6 @@ From Quince.Statistics Require Import Cochran.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Instance plus_nat_cochran_rank : Plus nat := nat_add.
 #[local] Instance zero_nat_cochran_rank : Zero nat := O.
 
@@ -68,11 +63,10 @@ Qed.
 
 Section CochranRank.
 
-  Context `{Funext}.
-
   #[local] Existing Instance R_decpaths.
 
-  Theorem cochran_rank_idempotent {k n : nat} (A : Fin k -> matrix (R := R) n n)
+  Theorem cochran_rank_idempotent `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {k n : nat} (A : Fin k -> matrix (R := R) n n)
     (hsum : forall u v, sum_fin k (fun i => A i u v) = identity_matrix n u v)
     (hr : sum_fin k (fun i => matrix_rank (A i)) = n) (j : Fin k)
     : idempotent (A j).
@@ -103,7 +97,8 @@ Section CochranRank.
   Qed.
 
   (** Gentle's remark after Theorem 5.12, with [A = I]. *)
-  Theorem cochran_rank {k n : nat} (A : Fin k -> matrix (R := R) n n)
+  Theorem cochran_rank `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {k n : nat} (A : Fin k -> matrix (R := R) n n)
     (hs : forall i, matrix_symmetric (A i))
     (hsum : forall u v, sum_fin k (fun i => A i u v) = identity_matrix n u v)
     (hr : sum_fin k (fun i => matrix_rank (A i)) = n)
@@ -115,5 +110,3 @@ Section CochranRank.
   Qed.
 
 End CochranRank.
-
-End Classical.

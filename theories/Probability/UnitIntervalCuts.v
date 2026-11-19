@@ -22,36 +22,31 @@ From Quince.Measure Require Import IndicatorReal LebesgueIntervals LebesgueRiema
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section UnitIntervalCuts.
 
 
   (** The cuts are [[uend n, 1 - uend n)], with [uend n = 1/(n+3)]. *)
-  Definition uend (n : nat) : R := / INR (S (S (S n))).
+  Definition uend `{lem : ExcludedMiddle} `{ua : Univalence} (n : nat) : R := / INR (S (S (S n))).
 
-  Example uend_zero : uend 0 = / INR 3 := idpath.
+  Example uend_zero `{lem : ExcludedMiddle} `{ua : Univalence} : uend 0 = / INR 3 := idpath.
 
-  Lemma uend_pos (n : nat) : 0 < uend n.
+  Lemma uend_pos `{lem : ExcludedMiddle} `{ua : Univalence} (n : nat) : 0 < uend n.
   Proof. exact (Rinv_pos _ (INR_S_pos _)). Qed.
 
-  Lemma uend_lt_half (n : nat) : uend n < / 2.
+  Lemma uend_lt_half `{lem : ExcludedMiddle} `{ua : Univalence} (n : nat) : uend n < / 2.
   Proof.
     unfold uend. apply (Rinv_lt_contravar 2 _ Rlt_0_2). pose proof (INR_nonneg n). cbn [INR].
     linarith.
   Qed.
 
-  Lemma uend_anti (n : nat) : uend (S n) ≤ uend n.
+  Lemma uend_anti `{lem : ExcludedMiddle} `{ua : Univalence} (n : nat) : uend (S n) ≤ uend n.
   Proof. exact (Rinv_le_contravar _ _ (INR_S_pos _) (INR_le _ _ (leq_succ_r (leq_refl _)))). Qed.
 
-  Lemma uend_le_hi (n : nat) : uend n ≤ 1 - uend n.
+  Lemma uend_le_hi `{lem : ExcludedMiddle} `{ua : Univalence} (n : nat) : uend n ≤ 1 - uend n.
   Proof. pose proof (uend_lt_half n). linarith. Qed.
 
   (** Every [0 < x < 1] lies in all cuts from some [N] on. *)
-  Lemma unit_around (x : R) (h0 : 0 < x) (h1 : x < 1)
+  Lemma unit_around `{lem : ExcludedMiddle} `{ua : Univalence} (x : R) (h0 : 0 < x) (h1 : x < 1)
     : merely {N : nat & forall n, leq N n -> (uend n ≤ x) * (x < 1 - uend n)}.
   Proof.
     assert (h1' : 0 < 1 - x) by linarith.
@@ -71,13 +66,13 @@ Section UnitIntervalCuts.
 
   Example unit_open_at (x : R) : unit_open x = Build_HProp ((0 < x) * (x < 1)) := idpath.
 
-  Definition unit_cut (g : R -> R) (x : R) : R := rind unit_open x * g x.
+  Definition unit_cut `{lem : ExcludedMiddle} (g : R -> R) (x : R) : R := rind unit_open x * g x.
 
-  Example unit_cut_at (g : R -> R) (x : R) : unit_cut g x = rind unit_open x * g x := idpath.
+  Example unit_cut_at `{lem : ExcludedMiddle}
+      (g : R -> R) (x : R) : unit_cut g x = rind unit_open x * g x := idpath.
 
-  Context (g : R -> R) (hn : forall x, 0 < x -> x < 1 -> 0 ≤ g x).
-
-  Lemma unit_cut_nonneg (x : R) : 0 ≤ unit_cut g x.
+  Lemma unit_cut_nonneg `{lem : ExcludedMiddle} `{ua : Univalence}
+      (g : R -> R) (hn : forall x, 0 < x -> x < 1 -> 0 ≤ g x) (x : R) : 0 ≤ unit_cut g x.
   Proof.
     unfold unit_cut. destruct (LEM (unit_open x) _) as [[p q] | p].
     - rewrite (rind_in _ x (p, q)), Rmult_1_l. exact (hn x p q).
@@ -85,17 +80,21 @@ Section UnitIntervalCuts.
       exact (Rle_refl 0).
   Qed.
 
-  Definition piece_unit (n : nat) : R -> R := piece g (uend n) (1 - uend n).
+  Definition piece_unit `{lem : ExcludedMiddle} `{ua : Univalence}
+      (g : R -> R) (n : nat) : R -> R := piece g (uend n) (1 - uend n).
 
-  Example piece_unit_at (n : nat) (x : R)
-    : piece_unit n x = rind (ico (uend n) (1 - uend n)) x * g x := idpath.
+  Example piece_unit_at `{lem : ExcludedMiddle} `{ua : Univalence} (g : R -> R) (n : nat) (x : R)
+    : piece_unit g n x = rind (ico (uend n) (1 - uend n)) x * g x := idpath.
 
-  Lemma ico_unit (n : nat) (x : R) (p : ico (uend n) (1 - uend n) x) : unit_open x.
+  Lemma ico_unit `{lem : ExcludedMiddle} `{ua : Univalence}
+      (n : nat) (x : R) (p : ico (uend n) (1 - uend n) x) : unit_open x.
   Proof.
     destruct p as [l u]. pose proof (uend_pos n). split; linarith.
   Qed.
 
-  Lemma piece_unit_nonneg (n : nat) (x : R) : 0 ≤ piece_unit n x.
+  Lemma piece_unit_nonneg `{lem : ExcludedMiddle} `{ua : Univalence}
+      (g : R -> R) (hn : forall x, 0 < x -> x < 1 -> 0 ≤ g x)
+      (n : nat) (x : R) : 0 ≤ (piece_unit g) n x.
   Proof.
     unfold piece_unit, piece. destruct (LEM (ico (uend n) (1 - uend n) x) _) as [p | p].
     - rewrite (rind_in _ x p), Rmult_1_l. destruct (ico_unit n x p) as [p0 p1].
@@ -104,7 +103,9 @@ Section UnitIntervalCuts.
       exact (Rle_refl 0).
   Qed.
 
-  Lemma piece_unit_inc (n : nat) (x : R) : piece_unit n x ≤ piece_unit (S n) x.
+  Lemma piece_unit_inc `{lem : ExcludedMiddle} `{ua : Univalence}
+      (g : R -> R) (hn : forall x, 0 < x -> x < 1 -> 0 ≤ g x)
+      (n : nat) (x : R) : piece_unit g n x ≤ (piece_unit g) (S n) x.
   Proof.
     pose proof (uend_anti n).
     destruct (LEM (ico (uend n) (1 - uend n) x) _) as [[l u] | no].
@@ -112,12 +113,13 @@ Section UnitIntervalCuts.
       unfold piece_unit, piece.
       rewrite (rind_in _ x (l, u)), (rind_in (ico (uend (S n)) (1 - uend (S n))) x (l1, l2)).
       exact (Rle_refl _).
-    - refine (Rle_trans _ _ _ _ (piece_unit_nonneg (S n) x)). unfold piece_unit, piece.
+    - refine (Rle_trans _ _ _ _ (piece_unit_nonneg g hn (S n) x)). unfold piece_unit, piece.
       rewrite (rind_out _ x no). assert (e : 0 * g x = 0) by cring_paths. rewrite e.
       exact (Rle_refl 0).
   Qed.
 
-  Lemma piece_unit_cv (x : R) : Un_cv (fun n => piece_unit n x) (unit_cut g x).
+  Lemma piece_unit_cv `{lem : ExcludedMiddle} `{ua : Univalence}
+      (g : R -> R) (x : R) : Un_cv (fun n => (piece_unit g) n x) (unit_cut g x).
   Proof.
     apply cv_eventually. unfold piece_unit, piece, unit_cut.
     destruct (LEM (unit_open x) _) as [[p q] | no].
@@ -131,5 +133,3 @@ Section UnitIntervalCuts.
 
 
 End UnitIntervalCuts.
-
-End Classical.

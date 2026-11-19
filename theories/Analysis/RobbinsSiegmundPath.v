@@ -31,17 +31,13 @@ From Quince.Numbers Require Import Linarith.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Increasing bounded sequences *)
 
 Section Path.
 
   (** An increasing sequence bounded above converges. *)
-  Lemma growing_bounded_cv (u : nat -> R) (g : forall t, u t ≤ u (S t)) (C : R)
+  Lemma growing_bounded_cv `{lem : ExcludedMiddle} `{ua : Univalence}
+      (u : nat -> R) (g : forall t, u t ≤ u (S t)) (C : R)
     (hC : forall t, u t ≤ C)
     : {l : R & Un_cv u l}.
   Proof.
@@ -51,12 +47,11 @@ Section Path.
 
   (** * 2. The path of the Robbins-Siegmund lemma *)
 
-  Context (v z c : nat -> R) (hv : forall t, 0 ≤ v t) (hz : forall t, 0 ≤ z t)
-    (hc : forall t, 0 ≤ c t) (C : R) (hC : forall t, sum_range c t ≤ C).
-
   (** When [Σ_{k<t} c k - v t - Σ_{k<t} z k] converges, [v] converges and
       [Σ z] is finite. *)
-  Theorem rs_path (w : R)
+  Theorem rs_path `{lem : ExcludedMiddle} `{ua : Univalence}
+      (v z c : nat -> R) (hv : forall t, 0 ≤ v t) (hz : forall t, 0 ≤ z t) (hc : forall t, 0 ≤ c t)
+      (C : R) (hC : forall t, sum_range c t ≤ C) (w : R)
     (hw : Un_cv (fun t => sum_range c t - v t - sum_range z t) w)
     : ({l : R & Un_cv v l} * {s : R & infinite_sum z s})%type.
   Proof.
@@ -77,7 +72,8 @@ Section Path.
   (** A non-negative sequence [y] with a limit, whose weighted sums
       [Σ_{k<t} a k y k] are bounded for weights [a] of divergent sum,
       tends to 0. *)
-  Theorem rs_path_zero (y a : nat -> R) (hy : forall t, 0 ≤ y t) (hpos : forall t, 0 ≤ a t)
+  Theorem rs_path_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+      (y a : nat -> R) (hy : forall t, 0 ≤ y t) (hpos : forall t, 0 ≤ a t)
     (l B : R) (hly : Un_cv y l) (hB : forall t, sum_range (fun k => a k * y k) t ≤ B)
     (hdiv : cv_infty (sum_range a))
     : l = 0.
@@ -113,5 +109,3 @@ Section Path.
   Qed.
 
 End Path.
-
-End Classical.

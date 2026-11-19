@@ -32,15 +32,10 @@ From Quince.Measure Require Import IntervalLength.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. An integer floor *)
 
 (** Every real lies in some [[k - N, k - N + 1)]. *)
-Lemma int_floor (y : R)
+Lemma int_floor `{lem : ExcludedMiddle} `{ua : Univalence} (y : R)
   : merely {kN : nat * nat
             & prod (INR (fst kN) - INR (snd kN) ≤ y) (y < INR (fst kN) - INR (snd kN) + 1)}.
 Proof.
@@ -53,27 +48,30 @@ Qed.
 (** * 2. The grid intervals *)
 
 (** The interval [((k - N - 1) / (n + 1), (k - N + 1) / (n + 1))]. *)
-Definition grid3 (k N n : nat) : R * R
+Definition grid3 `{lem : ExcludedMiddle} `{ua : Univalence} (k N n : nat) : R * R
   := ((INR k - INR N - 1) * / INR (S n), (INR k - INR N + 1) * / INR (S n)).
 
-Definition grid (i : nat) : R * R
+Definition grid `{lem : ExcludedMiddle} `{ua : Univalence} (i : nat) : R * R
   := let (k, j) := diag_pair i in let (N, n) := diag_pair j in grid3 k N n.
 
 Definition grid_index (k N n : nat) : nat := (k + tri (k + (N + tri (N + n))))%nat.
 
-Lemma grid_grid_index (k N n : nat) : grid (grid_index k N n) = grid3 k N n.
+Lemma grid_grid_index `{lem : ExcludedMiddle} `{ua : Univalence}
+    (k N n : nat) : grid (grid_index k N n) = grid3 k N n.
 Proof. unfold grid, grid_index. rewrite !diag_pair_surjective. reflexivity. Qed.
 
-Example grid_zero : grid 0 = grid3 0 0 0 := idpath.
+Example grid_zero `{lem : ExcludedMiddle} `{ua : Univalence} : grid 0 = grid3 0 0 0 := idpath.
 
-Definition grid_interval (i : nat) : R -> HProp := open_interval (fst (grid i)) (snd (grid i)).
+Definition grid_interval `{lem : ExcludedMiddle} `{ua : Univalence}
+    (i : nat) : R -> HProp := open_interval (fst (grid i)) (snd (grid i)).
 
 (** * 3. Grid intervals near a point *)
 
-Lemma Rinv_INR_S_mult (n : nat) : INR (S n) * / INR (S n) = 1.
+Lemma Rinv_INR_S_mult `{lem : ExcludedMiddle} `{ua : Univalence}
+    (n : nat) : INR (S n) * / INR (S n) = 1.
 Proof. exact (Rinv_l _ (fun e => Rlt_irrefl 0 (transport (fun w => 0 < w) e (INR_S_pos n)))). Qed.
 
-Lemma grid_near (x eps : R) (pe : 0 < eps)
+Lemma grid_near `{lem : ExcludedMiddle} `{ua : Univalence} (x eps : R) (pe : 0 < eps)
   : merely {i : nat & grid_interval i x * subset (grid_interval i) (ball Rdist x eps)}%type.
 Proof.
   pose proof (archimedes_inv (eps / 2) (Rhalf_pos _ pe)) as an.
@@ -105,19 +103,21 @@ Qed.
 
 Section Pieces.
 
-  Context `{Funext}.
-
   (** The [i]-th grid interval when it lies inside [U], else empty. *)
-  Definition grid_piece (U : R -> HProp) (i : nat) : R -> HProp
+  Definition grid_piece `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} (U : R -> HProp) (i : nat) : R -> HProp
     := fun x => Build_HProp (grid_interval i x * subset (grid_interval i) U)%type.
 
-  Example grid_piece_at (U : R -> HProp) (i : nat) (x : R)
+  Example grid_piece_at `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} (U : R -> HProp) (i : nat) (x : R)
     : grid_piece U i x = Build_HProp (grid_interval i x * subset (grid_interval i) U)%type := idpath.
 
-  Lemma subset_sup_grid_piece (U : R -> HProp) : subset (sup (grid_piece U)) U.
+  Lemma subset_sup_grid_piece `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} (U : R -> HProp) : subset (sup (grid_piece U)) U.
   Proof. intros x w. strip_truncations. destruct w as [i [g s]]. exact (s x g). Qed.
 
-  Theorem open_sup_grid_piece (U : R -> HProp) (oU : is_open U)
+  Theorem open_sup_grid_piece `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} (U : R -> HProp) (oU : is_open U)
     : subset U (sup (grid_piece U)).
   Proof.
     intros x u. pose proof (fst (open_metric_iff Rdist U) oU x u) as b.
@@ -127,5 +127,3 @@ Section Pieces.
   Qed.
 
 End Pieces.
-
-End Classical.

@@ -40,18 +40,12 @@ From Quince.Analysis Require Import Sequences Integral IntegralLinear ParamCover
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The moved segment *)
 
 Section Shift.
 
-  Context `{Funext} {n : nat}.
-
-  Lemma radial_point_shift (x0 x k : fvec (R := R) n) (t t1 : R)
+  Lemma radial_point_shift `{ua : Univalence}
+      `{H : Funext} {n : nat} (x0 x k : fvec (R := R) n) (t t1 : R)
     : radial_point x0 (x + k) t
       = radial_point x0 x t1 + (scalar t k + scalar (t - t1) (x - x0)).
   Proof.
@@ -61,11 +55,13 @@ Section Shift.
     cring_paths.
   Qed.
 
-  Example radial_point_shift_zero (x0 x : fvec (R := R) n) (t : R)
+  Example radial_point_shift_zero `{ua : Univalence}
+      `{H : Funext} {n : nat} (x0 x : fvec (R := R) n) (t : R)
     : radial_point x0 (x + 0) t = radial_point x0 x t + (scalar t 0 + scalar (t - t) (x - x0))
     := radial_point_shift x0 x 0 t t.
 
-  Lemma radial_shift_bound (x0 x k : fvec (R := R) n) (t t1 : R) (h0 : 0 ≤ t) (h1 : t ≤ 1)
+  Lemma radial_shift_bound `{lem : ExcludedMiddle} `{ua : Univalence}
+      {n : nat} (x0 x k : fvec (R := R) n) (t t1 : R) (h0 : 0 ≤ t) (h1 : t ≤ 1)
     (k0 : 0 ≤ t1) (k1 : t1 ≤ 1)
     : dot (scalar t k + scalar (t - t1) (x - x0)) (scalar t k + scalar (t - t1) (x - x0))
       ≤ 2 * dot k k + 2 * (Rdist t t1 * dot (x - x0) (x - x0)).
@@ -98,11 +94,9 @@ End Shift.
 
 Section Radial.
 
-  Context `{Funext} {n : nat} (U : fvec (R := R) n -> HProp)
-    (x0 : fvec (R := R) n) (sU : IsStarShaped U x0).
-
   (** Continuity at a point, as a bound on distances. *)
-  Lemma continuous_at_vec_dist (c : fvec (R := R) n -> R) (q : fvec (R := R) n)
+  Lemma continuous_at_vec_dist `{lem : ExcludedMiddle} `{ua : Univalence}
+      {n : nat} (c : fvec (R := R) n -> R) (q : fvec (R := R) n)
     (cq : continuous_at_vec (fun z (_ : Fin 1) => c z) q) (e : R) (he : 0 < e)
     : merely {d : R & prod (0 < d) (forall v, dot v v < d -> Rdist (c (q + v)) (c q) < e)}.
   Proof.
@@ -115,7 +109,9 @@ Section Radial.
 
   (** For [c] continuous on [U], one radius serves the whole segment
       from [x₀] to [x]. *)
-  Lemma radial_uniform (c : fvec (R := R) n -> R)
+  Lemma radial_uniform `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {n : nat} (U : fvec (R := R) n -> HProp) (x0 : fvec (R := R) n)
+      (sU : IsStarShaped U x0) (c : fvec (R := R) n -> R)
     (cc : forall y, U y -> continuous_at_vec (fun z (_ : Fin 1) => c z) y)
     (x : fvec (R := R) n) (ux : U x) (e : R) (he : 0 < e)
     : merely {d : R & prod (0 < d) (forall k t, dot k k < d -> 0 ≤ t -> t ≤ 1
@@ -164,7 +160,9 @@ Section Radial.
 
   (** * 3. Continuity of the radial integral *)
 
-  Theorem radial_integral_continuous (oU : IsOpenVec U) (c : fvec (R := R) n -> R)
+  Theorem radial_integral_continuous `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {n : nat} (U : fvec (R := R) n -> HProp) (x0 : fvec (R := R) n)
+      (sU : IsStarShaped U x0) (oU : IsOpenVec U) (c : fvec (R := R) n -> R)
     (cc : forall y, U y -> continuous_at_vec (fun z (_ : Fin 1) => c z) y) (m : nat)
     (Kc : fvec (R := R) n -> R)
     (hK : forall y, U y -> is_integral (fun t => pow t m * c (radial_point x0 y t)) 0 1 (Kc y))
@@ -180,7 +178,7 @@ Section Radial.
       pose proof (Rmult_le_compat_l e e 1 (Rlt_le_incl _ _ pe) ltac:(unfold e; linarith)) as a.
       assert (e < eps) by (unfold e; linarith). linarith. }
     refine (Trunc_rec _ (oU x ux)). intros [r [pr hr]].
-    refine (Trunc_functor (-1) _ (radial_uniform c cc x ux e pe)). intros [d [pd hd]].
+    refine (Trunc_functor (-1) _ (radial_uniform U x0 sU c cc x ux e pe)). intros [d [pd hd]].
     exists (Rmin r d). refine (Rmin_pos _ _ pr pd, fun k hk => _).
     assert (uk : U (x + k)) by exact (hr k (Rlt_le_trans _ _ _ hk (Rmin_l r d))).
     pose proof (radial_integrable U x0 sU c m cc _ uk) as p1.
@@ -207,5 +205,3 @@ Section Radial.
   Qed.
 
 End Radial.
-
-End Classical.

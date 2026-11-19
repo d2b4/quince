@@ -42,20 +42,17 @@ From Quince.Learning Require Import SignAverage.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The empirical Rademacher complexity of a countable class *)
 
 (** [R = (1/m) E_σ sup_i Σ_j σ_j a_ij], the supremum taken with [0]. *)
-Definition rad_count `{Funext} (m : nat) (a : nat -> Fin m -> R) : R
+Definition rad_count `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{Funext} (m : nat) (a : nat -> Fin m -> R) : R
   := expect (sign_space m)
        (fun s => to_real (sup_seq (fun i => of_real (signed_sum s (a i))))) / INR m.
 
 (** The supremum of terms at most [c ≥ 0], read back, is at most [c]. *)
-Lemma to_real_sup_le_of `{Funext} (u : nat -> R) (c : R) (hc0 : 0 ≤ c)
+Lemma to_real_sup_le_of `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{Funext} (u : nat -> R) (c : R) (hc0 : 0 ≤ c)
   (hc : forall i, u i ≤ c)
   : to_real (sup_seq (fun i => of_real (u i))) ≤ c.
 Proof.
@@ -66,7 +63,8 @@ Qed.
 
 (** The class of the constant [1] on one point: as for [rad_fin_one],
     the supremum is [1] or [0], and its average is [1/2]. *)
-Example rad_count_one `{Funext} : rad_count 1 (fun _ _ => 1) = / 2.
+Example rad_count_one `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{Funext} : rad_count 1 (fun _ _ => 1) = / 2.
 Proof.
   unfold rad_count. rewrite expect_sign_succ.
   assert (e1 : forall t : Fin 0 -> Bool,
@@ -91,7 +89,8 @@ Qed.
 (** * 2. Averages over the signs *)
 
 (** An average commutes with a finite sum. *)
-Lemma expect_sum_fin {P : FinProbSpace} (d : nat) (f : Fin d -> fp_outcome P -> R)
+Lemma expect_sum_fin `{ua : Univalence}
+    {P : FinProbSpace} (d : nat) (f : Fin d -> fp_outcome P -> R)
   : expect P (fun w => sum_fin d (fun k => f k w)) = sum_fin d (fun k => expect P (f k)).
 Proof.
   induction d as [| d IH].
@@ -102,7 +101,7 @@ Proof.
 Qed.
 
 (** [E_σ (Σ_j σ_j y_j)² = Σ_j y_j²]: the cross terms average to [0]. *)
-Lemma sign_square `{Funext} (m : nat) (y : Fin m -> R)
+Lemma sign_square `{lem : ExcludedMiddle} `{ua : Univalence} `{Funext} (m : nat) (y : Fin m -> R)
   : expect (sign_space m) (fun s => signed_sum s y * signed_sum s y)
     = sum_fin m (fun j => y j * y j).
 Proof.
@@ -124,7 +123,8 @@ Proof.
 Qed.
 
 (** Jensen's inequality for the square root: [E √g ≤ √(E g)]. *)
-Lemma expect_sqrt_le {P : FinProbSpace} (g : fp_outcome P -> R) (hg : forall w, 0 ≤ g w)
+Lemma expect_sqrt_le `{lem : ExcludedMiddle} `{ua : Univalence}
+    {P : FinProbSpace} (g : fp_outcome P -> R) (hg : forall w, 0 ≤ g w)
   : expect P (fun w => sqrt (g w)) ≤ sqrt (expect P g).
 Proof.
   (* [(E h)² ≤ E h²] for [h = √g], since [E (h - E h)² ≥ 0]. *)
@@ -145,19 +145,19 @@ Qed.
 
 Section Linear.
 
-  Context `{Funext} (m d : nat) (x : Fin m -> fvec (R := R) d).
-
   (** The signed sum of the points, [Σ_j σ_j x_j]. *)
-  Definition signed_point (s : Fin m -> Bool) : fvec (R := R) d
+  Definition signed_point
+      (m d : nat) (x : Fin m -> fvec (R := R) d) (s : Fin m -> Bool) : fvec (R := R) d
     := fun k => signed_sum s (fun j => x j k).
 
   (** [E_σ ‖Σ_j σ_j x_j‖² = Σ_j ‖x_j‖²]. *)
-  Lemma sign_orthogonal
-    : expect (sign_space m) (fun s => dot (signed_point s) (signed_point s))
+  Lemma sign_orthogonal `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} (m d : nat) (x : Fin m -> fvec (R := R) d)
+    : expect (sign_space m) (fun s => dot (signed_point m d x s) (signed_point m d x s))
       = sum_fin m (fun j => dot (x j) (x j)).
   Proof.
     transitivity (expect (sign_space m)
-      (fun s => sum_fin d (fun k => signed_point s k * signed_point s k))).
+      (fun s => sum_fin d (fun k => (signed_point m d x) s k * (signed_point m d x) s k))).
     { apply ap, path_forall; intro s. exact (dot_at _ _). }
     rewrite expect_sum_fin.
     transitivity (sum_fin d (fun k => sum_fin m (fun j => x j k * x j k))).
@@ -167,8 +167,10 @@ Section Linear.
   Qed.
 
   (** [Σ_j σ_j ⟨w, x_j⟩ = ⟨w, Σ_j σ_j x_j⟩]. *)
-  Lemma signed_sum_dot (w : fvec (R := R) d) (s : Fin m -> Bool)
-    : signed_sum s (fun j => dot w (x j)) = dot w (signed_point s).
+  Lemma signed_sum_dot `{ua : Univalence}
+      `{H : Funext} (m d : nat) (x : Fin m -> fvec (R := R) d)
+      (w : fvec (R := R) d) (s : Fin m -> Bool)
+    : signed_sum s (fun j => dot w (x j)) = dot w (signed_point m d x s).
   Proof.
     unfold signed_sum, signed_point. rewrite dot_at.
     transitivity (sum_fin m (fun j => sum_fin d (fun k => rsign (s j) * (w k * x j k)))).
@@ -179,12 +181,14 @@ Section Linear.
   Qed.
 
   (** Lemma 26.10 for a sequence of predictors in the unit ball. *)
-  Theorem linear_rademacher (hm : (0 < m)%nat) (c : R) (hc0 : 0 ≤ c)
+  Theorem linear_rademacher `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} (m d : nat) (x : Fin m -> fvec (R := R) d)
+      (hm : (0 < m)%nat) (c : R) (hc0 : 0 ≤ c)
     (hx : forall j, dot (x j) (x j) ≤ c * c)
     (w : nat -> fvec (R := R) d) (hw : forall i, dot (w i) (w i) ≤ 1)
     : rad_count m (fun i j => dot (w i) (x j)) ≤ c / sqrt (INR m).
   Proof.
-    set (v := signed_point).
+    set (v := signed_point m d x).
     set (n := fun s => dot (v s) (v s)).
     assert (hn : forall s, 0 ≤ n s).
     { intro s. unfold n. rewrite dot_at. apply sum_fin_nonneg; intro k. exact (Rle_0_sqr _). }
@@ -207,9 +211,9 @@ Section Linear.
             ≤ sqrt (INR m) * c).
     { refine (Rle_trans _ (expect (sign_space m) (fun s => sqrt (n s))) _ _ _).
       - apply expect_le; intro s. apply to_real_sup_le_of; [exact (sqrt_pos _) |].
-        intro i. rewrite signed_sum_dot. exact (hpt s i).
+        intro i. rewrite (signed_sum_dot m d x). exact (hpt s i).
       - refine (Rle_trans _ _ _ (expect_sqrt_le (P := sign_space m) n hn) _).
-        unfold n, v. rewrite sign_orthogonal.
+        unfold n, v. rewrite (sign_orthogonal m d x).
         assert (hs0 : 0 ≤ sum_fin m (fun j => dot (x j) (x j))).
         { apply sum_fin_nonneg; intro j. rewrite dot_at.
           apply sum_fin_nonneg; intro k. exact (Rle_0_sqr _). }
@@ -227,5 +231,3 @@ Section Linear.
   Qed.
 
 End Linear.
-
-End Classical.

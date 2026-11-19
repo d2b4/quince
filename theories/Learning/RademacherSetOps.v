@@ -40,18 +40,11 @@ From Quince.Learning Require Import SignAverage RademacherSet.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section RademacherSetOps.
-
-  Context `{Funext} {n : nat}.
 
   (** * 1. Images of a set *)
 
-  Definition image_set (f : (Fin n -> R) -> Fin n -> R) (V : (Fin n -> R) -> HProp)
+  Definition image_set {n : nat} (f : (Fin n -> R) -> Fin n -> R) (V : (Fin n -> R) -> HProp)
     : (Fin n -> R) -> HProp
     := fun v => merely {u : Fin n -> R & (V u * (v = f u))%type}.
 
@@ -65,33 +58,35 @@ Section RademacherSetOps.
     - intros b hb. apply (snd h). intros t ht. exact (hb t (hAB t ht)).
   Qed.
 
-  Lemma signed_sum_neg (s : Fin n -> Bool) (u : Fin n -> R)
+  Lemma signed_sum_neg `{ua : Univalence} {n : nat} (s : Fin n -> Bool) (u : Fin n -> R)
     : signed_sum s (fun i => - u i) = signed_sum (sign_flip s) u.
   Proof.
     rewrite signed_sum_flip. unfold signed_sum. rewrite <- sum_fin_neg. apply sum_fin_ext.
     intro i. cring_paths.
   Qed.
 
-  Lemma signed_sum_plus (s : Fin n -> Bool) (u a : Fin n -> R)
+  Lemma signed_sum_plus `{ua : Univalence} {n : nat} (s : Fin n -> Bool) (u a : Fin n -> R)
     : signed_sum s (fun i => u i + a i) = signed_sum s u + signed_sum s a.
   Proof.
     unfold signed_sum. rewrite <- sum_fin_plus. apply sum_fin_ext. intro i. cring_paths.
   Qed.
 
-  Lemma signed_sum_scale (s : Fin n -> Bool) (c : R) (u : Fin n -> R)
+  Lemma signed_sum_scale `{ua : Univalence} {n : nat} (s : Fin n -> Bool) (c : R) (u : Fin n -> R)
     : signed_sum s (fun i => c * u i) = c * signed_sum s u.
   Proof.
     unfold signed_sum. rewrite sum_fin_mult_l. apply sum_fin_ext. intro i. cring_paths.
   Qed.
 
-  Lemma signed_sum_zero (s : Fin n -> Bool) : signed_sum s (fun _ => 0) = 0.
+  Lemma signed_sum_zero `{ua : Univalence}
+      {n : nat} (s : Fin n -> Bool) : signed_sum s (fun _ => 0) = 0.
   Proof. unfold signed_sum. refine (_ @ sum_fin_zero n). apply sum_fin_ext. intro i. cring_paths. Qed.
 
   (** * 2. Negation, translation and scaling *)
 
   (** Telgarsky's Lemma 14.1 (5): the supremum at [σ] over [-V] is the
       supremum at [-σ] over [V]. *)
-  Theorem urad_neg (V : (Fin n -> R) -> HProp) (r : R) (hr : IsURad V r)
+  Theorem urad_neg `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {n : nat} (V : (Fin n -> R) -> HProp) (r : R) (hr : IsURad V r)
     : IsURad (image_set (fun u i => - u i) V) r.
   Proof.
     destruct hr as [S [hS e]].
@@ -105,7 +100,8 @@ Section RademacherSetOps.
   Qed.
 
   (** Translation adds [⟨σ, a⟩], which averages to [0]. *)
-  Theorem urad_shift (V : (Fin n -> R) -> HProp) (a : Fin n -> R) (r : R) (hr : IsURad V r)
+  Theorem urad_shift `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {n : nat} (V : (Fin n -> R) -> HProp) (a : Fin n -> R) (r : R) (hr : IsURad V r)
     : IsURad (image_set (fun u i => u i + a i) V) r.
   Proof.
     destruct hr as [S [hS e]].
@@ -125,7 +121,8 @@ Section RademacherSetOps.
     - rewrite expect_plus, expect_signed_sum, e. cring_paths.
   Qed.
 
-  Theorem urad_scale (V : (Fin n -> R) -> HProp) (c : R) (hc : 0 < c) (r : R)
+  Theorem urad_scale `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {n : nat} (V : (Fin n -> R) -> HProp) (c : R) (hc : 0 < c) (r : R)
     (hr : IsURad V r)
     : IsURad (image_set (fun u i => c * u i) V) (c * r).
   Proof.
@@ -152,12 +149,13 @@ Section RademacherSetOps.
 
   (** The combinations [Σ_j w_j u_j] of finitely many [u_j ∈ V] with
       [Σ_j |w_j| ≤ B]. *)
-  Definition l1_hull (B : R) (V : (Fin n -> R) -> HProp) : (Fin n -> R) -> HProp
+  Definition l1_hull `{lem : ExcludedMiddle} `{ua : Univalence}
+      {n : nat} (B : R) (V : (Fin n -> R) -> HProp) : (Fin n -> R) -> HProp
     := fun v => merely {m : nat & {w : Fin m -> R & {us : Fin m -> Fin n -> R &
          prod (prod (sum_fin m (fun j => Rabs (w j)) ≤ B) (forall j, V (us j)))
            (v = fun i => sum_fin m (fun j => w j * us j i))}}}.
 
-  Lemma signed_sum_comb (s : Fin n -> Bool) (m : nat) (w : Fin m -> R)
+  Lemma signed_sum_comb `{ua : Univalence} {n : nat} (s : Fin n -> Bool) (m : nat) (w : Fin m -> R)
     (us : Fin m -> Fin n -> R)
     : signed_sum s (fun i => sum_fin m (fun j => w j * us j i))
       = sum_fin m (fun j => w j * signed_sum s (us j)).
@@ -169,7 +167,8 @@ Section RademacherSetOps.
     rewrite sum_fin_swap. apply sum_fin_ext. intro j. rewrite sum_fin_mult_l. reflexivity.
   Qed.
 
-  Theorem urad_l1_hull (B : R) (hB : 0 ≤ B) (V : (Fin n -> R) -> HProp)
+  Theorem urad_l1_hull `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {n : nat} (B : R) (hB : 0 ≤ B) (V : (Fin n -> R) -> HProp)
     (h0 : V (fun _ => 0)) (r r' : R) (hr : IsURad V r) (hr' : IsURad (l1_hull B V) r')
     : r' ≤ 2 * B * r.
   Proof.
@@ -206,11 +205,10 @@ Example image_set_member `{Funext} {n : nat} (f : (Fin n -> R) -> Fin n -> R)
   := tr (u; (hu, idpath)).
 
 (** The empty combination puts [0] in every hull of radius [B ≥ 0]. *)
-Example l1_hull_zero `{Funext} {n : nat} (B : R) (hB : 0 ≤ B) (V : (Fin n -> R) -> HProp)
+Example l1_hull_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{Funext} {n : nat} (B : R) (hB : 0 ≤ B) (V : (Fin n -> R) -> HProp)
   : l1_hull B V (fun _ => 0).
 Proof.
   refine (tr (0%nat; (Empty_rec; (Empty_rec; ((_, Empty_ind _), idpath))))).
   exact hB.
 Qed.
-
-End Classical.

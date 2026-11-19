@@ -31,18 +31,12 @@ From Quince.Numbers Require Import Linarith.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section ChainRule.
-
-  Context `{Funext}.
 
   (** * 1. The increment of a differentiable map *)
 
-  Lemma remainder_split {n m : nat} (f : fvec (R := R) n -> fvec (R := R) m) (x : fvec n)
+  Lemma remainder_split `{ua : Univalence}
+      `{H : Funext} {n m : nat} (f : fvec (R := R) n -> fvec (R := R) m) (x : fvec n)
     (L : fvec n -> fvec m) (h : fvec n)
     : f (x + h) - f x = remainder f x L h + L h.
   Proof.
@@ -50,7 +44,8 @@ Section ChainRule.
     change (f (x + h) i - f x i = f (x + h) i - f x i - L h i + L h i :> R). cring_paths.
   Qed.
 
-  Theorem deriv_increment {n m : nat} (f : fvec (R := R) n -> fvec (R := R) m) (x : fvec n)
+  Theorem deriv_increment `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {n m : nat} (f : fvec (R := R) n -> fvec (R := R) m) (x : fvec n)
     (L : fvec n -> fvec m) (hf : HasDerivativeAt f x L)
     : merely {d : R & {C : R & prod (prod (0 < d) (0 ≤ C))
         (forall h, dot h h < d -> dot (f (x + h) - f x) (f (x + h) - f x) ≤ C * dot h h)}}.
@@ -70,7 +65,8 @@ Section ChainRule.
 
   (** * 2. The chain rule *)
 
-  Lemma quarter_bound (S A B p q u v E : R) (hS : S ≤ 2 * A + 2 * B) (hA : A ≤ p) (hB : B ≤ q)
+  Lemma quarter_bound `{lem : ExcludedMiddle} `{ua : Univalence}
+      (S A B p q u v E : R) (hS : S ≤ 2 * A + 2 * B) (hA : A ≤ p) (hB : B ≤ q)
     (hu : 0 ≤ u) (hv : 0 ≤ v) (hp : p + u ≤ E / 4) (hq : q + v ≤ E / 4)
     : S ≤ E.
   Proof.
@@ -88,7 +84,8 @@ Section ChainRule.
              (Rmult_le_compat_l _ _ _ p2 (Rle_trans _ _ _ hB hq'))).
   Qed.
 
-  Lemma remainder_compose {n m k : nat} (f : fvec (R := R) n -> fvec (R := R) m)
+  Lemma remainder_compose `{ua : Univalence}
+      `{H : Funext} {n m k : nat} (f : fvec (R := R) n -> fvec (R := R) m)
     (g : fvec (R := R) m -> fvec (R := R) k) (x : fvec n)
     (L : fvec (R := R) n -> fvec (R := R) m) (M : fvec (R := R) m -> fvec (R := R) k)
     `{!IsModuleHom (R := R) M} (h : fvec n)
@@ -107,7 +104,8 @@ Section ChainRule.
     cring_paths.
   Qed.
 
-  Theorem deriv_compose {n m k : nat} (f : fvec (R := R) n -> fvec (R := R) m)
+  Theorem deriv_compose `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {n m k : nat} (f : fvec (R := R) n -> fvec (R := R) m)
     (g : fvec (R := R) m -> fvec (R := R) k) (x : fvec n)
     (L : fvec (R := R) n -> fvec (R := R) m) (M : fvec (R := R) m -> fvec (R := R) k)
     (hf : HasDerivativeAt f x L) (hg : HasDerivativeAt g (f x) M)
@@ -162,5 +160,3 @@ Section ChainRule.
   Qed.
 
 End ChainRule.
-
-End Classical.

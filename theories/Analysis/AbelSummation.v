@@ -30,14 +30,9 @@ From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences CauchyComplete AbsoluteSeries.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Summation by parts *)
 
-Lemma sum_by_parts (d w : nat -> R) (n : nat)
+Lemma sum_by_parts `{ua : Univalence} (d w : nat -> R) (n : nat)
   : sum_range (fun j => d j * w j) n
     = sum_range d n * w n + sum_range (fun j => sum_range d (S j) * (w j - w (S j))) n.
 Proof.
@@ -50,7 +45,7 @@ Proof.
     rewrite IH. cring_paths.
 Qed.
 
-Lemma sum_range_telescope (w : nat -> R) (n : nat)
+Lemma sum_range_telescope `{ua : Univalence} (w : nat -> R) (n : nat)
   : sum_range (fun j => w j - w (S j)) n = w 0%nat - w n.
 Proof.
   induction n as [| n IH]; [change (0 = w 0%nat - w 0%nat); cring_paths |].
@@ -60,7 +55,8 @@ Qed.
 
 (** * 2. Abel's inequality *)
 
-Theorem abel_ineq (d w : nat -> R) (eta : R) (hw0 : forall j, 0 ≤ w j)
+Theorem abel_ineq `{lem : ExcludedMiddle} `{ua : Univalence}
+    (d w : nat -> R) (eta : R) (hw0 : forall j, 0 ≤ w j)
   (hw : forall j, w (S j) ≤ w j) (hS : forall i, Rabs (sum_range d i) ≤ eta) (n : nat)
   : Rabs (sum_range (fun j => d j * w j) n) ≤ eta * w 0%nat.
 Proof.
@@ -80,12 +76,12 @@ Qed.
 (** * 3. Weighted Cauchy sums *)
 
 Section Weighted.
-  Context (d w : nat -> R) (hw0 : forall j, 0 ≤ w j) (hw : forall j, w (S j) ≤ w j)
-    (hw1 : forall j, w j ≤ 1) (hd : Cauchy_crit (sum_range d)).
 
   (** From an index [m] where the partial sums of [d] vary by at most [η],
       those of [d w] vary by at most [η]. *)
-  Lemma weighted_tail (eta : R) (m : nat)
+  Lemma weighted_tail `{lem : ExcludedMiddle} `{ua : Univalence}
+      (d w : nat -> R) (hw0 : forall j, 0 ≤ w j) (hw : forall j, w (S j) ≤ w j)
+      (hw1 : forall j, w j ≤ 1) (eta : R) (m : nat)
     (h : forall i, Rabs (sum_range d (i + m) - sum_range d m) ≤ eta) (i : nat)
     : Rdist (sum_range (fun j => d j * w j) (i + m)) (sum_range (fun j => d j * w j) m) ≤ eta.
   Proof.
@@ -106,14 +102,17 @@ Section Weighted.
       refine (Rle_rewrite_l _ (Rle_refl eta)). cring_paths.
   Qed.
 
-  Theorem weighted_cauchy : Cauchy_crit (sum_range (fun j => d j * w j)).
+  Theorem weighted_cauchy `{lem : ExcludedMiddle} `{ua : Univalence}
+      (d w : nat -> R) (hw0 : forall j, 0 ≤ w j) (hw : forall j, w (S j) ≤ w j)
+      (hw1 : forall j, w j ≤ 1) (hd : Cauchy_crit (sum_range d))
+      : Cauchy_crit (sum_range (fun j => d j * w j)).
   Proof.
     intros e he. pose proof (Rhalf_pos _ (Rhalf_pos e he)) as he4.
     refine (Trunc_functor (-1) _ (hd _ he4)). intros [N hN]. exists N. intros n m hn hm.
     assert (t : forall k, (N <= k)%nat
                 -> Rdist (sum_range (fun j => d j * w j) k) (sum_range (fun j => d j * w j) N) ≤ e / 2 / 2).
     { intros k hk. rewrite <- (nat_add_sub_l_cancel hk).
-      refine (weighted_tail _ N (fun i => Rlt_le_incl _ _ (hN (i + N)%nat N (leq_add_l N i) (leq_refl N))) _). }
+      refine (weighted_tail d w hw0 hw hw1 _ N (fun i => Rlt_le_incl _ _ (hN (i + N)%nat N (leq_add_l N i) (leq_refl N))) _). }
     refine (Rle_lt_trans _ _ _ (Rdist_tri _ _ (sum_range (fun j => d j * w j) N)) _).
     rewrite (Rdist_sym _ (sum_range (fun j => d j * w j) m)).
     pose proof (t n hn). pose proof (t m hm). pose proof (Rhalf_sum e). pose proof (Rhalf_sum (e / 2)).
@@ -123,8 +122,6 @@ End Weighted.
 
 (** * 4. Examples *)
 
-Example sum_by_parts_one (d w : nat -> R)
+Example sum_by_parts_one `{ua : Univalence} (d w : nat -> R)
   : sum_range (fun j => d j * w j) 1 = d 0%nat * w 1%nat + d 0%nat * (w 0%nat - w 1%nat).
 Proof. rewrite sum_by_parts. cbn. cring_paths. Qed.
-
-End Classical.

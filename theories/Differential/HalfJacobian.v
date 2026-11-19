@@ -33,11 +33,6 @@ From Quince.Differential Require Import CkOn C1On HalfSpace.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The Jacobian *)
 
 (** [J] is the derivative at [y] of a map agreeing with [f] on [A] near [y]. *)
@@ -59,11 +54,10 @@ Example hashalfjacobian_at {n m : nat} (A : fvec (R := R) n.+1 -> HProp)
 
 Section HalfJacobian.
 
-  Context `{Funext}.
-
   (** * 2. Uniqueness *)
 
-  Lemma limit_le_frequent (q q' : R -> R) (l l' : R) (hq : limit_pt q 0 l) (hq' : limit_pt q' 0 l')
+  Lemma limit_le_frequent `{lem : ExcludedMiddle} `{ua : Univalence}
+      (q q' : R -> R) (l l' : R) (hq : limit_pt q 0 l) (hq' : limit_pt q' 0 l')
     (hf : forall d, 0 < d -> merely {t : R & prod (t <> 0) (prod (Rdist t 0 < d) (q t = q' t))})
     : l ≤ l'.
   Proof.
@@ -78,7 +72,8 @@ Section HalfJacobian.
     rewrite et in b1. linarith.
   Qed.
 
-  Lemma limit_eq_frequent (q q' : R -> R) (l l' : R) (hq : limit_pt q 0 l) (hq' : limit_pt q' 0 l')
+  Lemma limit_eq_frequent `{lem : ExcludedMiddle} `{ua : Univalence}
+      (q q' : R -> R) (l l' : R) (hq : limit_pt q 0 l) (hq' : limit_pt q' 0 l')
     (hf : forall d, 0 < d -> merely {t : R & prod (t <> 0) (prod (Rdist t 0 < d) (q t = q' t))})
     : l = l'.
   Proof.
@@ -91,7 +86,8 @@ Section HalfJacobian.
 
   (** Two functions agreeing on [A] near [y] have one partial there: a line
       through [y] stays in the half-space on one side of [0]. *)
-  Theorem rpartial_half_unique {n : nat} (A : fvec (R := R) n.+1 -> HProp)
+  Theorem rpartial_half_unique `{lem : ExcludedMiddle} `{ua : Univalence}
+      {n : nat} (A : fvec (R := R) n.+1 -> HProp)
     (oA : IsOpenHalf A) (f g : fvec (R := R) n.+1 -> R) (y : fvec (R := R) n.+1)
     (ay : A y) (j : Fin n.+1) (l l' : R) (r : R) (pr : 0 < r)
     (e : forall k, dot k k < r -> A (y + k) -> f (y + k) = g (y + k))
@@ -158,7 +154,8 @@ Section HalfJacobian.
         rewrite e0. exact hy.
   Qed.
 
-  Theorem hashalfjacobian_unique {n m : nat} (A : fvec (R := R) n.+1 -> HProp)
+  Theorem hashalfjacobian_unique `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {n m : nat} (A : fvec (R := R) n.+1 -> HProp)
     (oA : IsOpenHalf A) (f : fvec (R := R) n.+1 -> fvec (R := R) m) (y : fvec (R := R) n.+1)
     (ay : A y) (J J' : matrix (R := R) m n.+1)
     (hJ : HasHalfJacobian A f y J) (hJ' : HasHalfJacobian A f y J')
@@ -175,7 +172,8 @@ Section HalfJacobian.
 
   (** * 3. Existence and the chain rule *)
 
-  Theorem hashalfjacobian_of_smooth {n m : nat} (A : fvec (R := R) n.+1 -> HProp)
+  Theorem hashalfjacobian_of_smooth `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {n m : nat} (A : fvec (R := R) n.+1 -> HProp)
     (f : fvec (R := R) n.+1 -> fvec (R := R) m) (hf : IsSmoothHalf A f)
     (y : fvec (R := R) n.+1) (ay : A y)
     : merely {J : matrix (R := R) m n.+1 & HasHalfJacobian A f y J}.
@@ -189,7 +187,8 @@ Section HalfJacobian.
     exact (pr, (fun k hk ak => eF _ (hr k hk) ak, hD y wy)).
   Qed.
 
-  Lemma hashalfjacobian_at_point {n m : nat} (A : fvec (R := R) n.+1 -> HProp)
+  Lemma hashalfjacobian_at_point `{ua : Univalence}
+      `{H : Funext} {n m : nat} (A : fvec (R := R) n.+1 -> HProp)
     (F f : fvec (R := R) n.+1 -> fvec (R := R) m) (y : fvec (R := R) n.+1) (ay : A y) (r : R)
     (pr : 0 < r) (e : forall k, dot k k < r -> A (y + k) -> F (y + k) = f (y + k))
     : F y = f y.
@@ -200,7 +199,8 @@ Section HalfJacobian.
     pose proof (e 0 h0 (transport A z^ ay)) as h. rewrite z in h. exact h.
   Qed.
 
-  Theorem hashalfjacobian_compose {n m k : nat} (A : fvec (R := R) n.+1 -> HProp)
+  Theorem hashalfjacobian_compose `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {n m k : nat} (A : fvec (R := R) n.+1 -> HProp)
     (B : fvec (R := R) m.+1 -> HProp) (f : fvec (R := R) n.+1 -> fvec (R := R) m.+1)
     (g : fvec (R := R) m.+1 -> fvec (R := R) k) (hAB : forall y, A y -> B (f y))
     (y : fvec (R := R) n.+1) (ay : A y) (J : matrix (R := R) m.+1 n.+1)
@@ -230,5 +230,3 @@ Section HalfJacobian.
   Qed.
 
 End HalfJacobian.
-
-End Classical.

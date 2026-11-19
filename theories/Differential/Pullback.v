@@ -39,11 +39,6 @@ From Quince.Differential Require Import Forms FormPartials ExtDeriv.
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The pullback *)
 
 (** Each vector of the family is carried by [J x]. *)
@@ -55,11 +50,10 @@ Definition pullback {n m k : nat} (phi : fvec (R := R) n -> fvec (R := R) m)
 
 Section Forms.
 
-  Context `{Funext}.
-
   (** Updating a family, then applying [g] to each entry, updates the
       image family. *)
-  Lemma update_map {X Y : Type} {k : nat} (g : X -> Y) (v : Fin k -> X) (a : Fin k) (p : X)
+  Lemma update_map
+      `{H : Funext} {X Y : Type} {k : nat} (g : X -> Y) (v : Fin k -> X) (a : Fin k) (p : X)
     : (fun i => g (update (X := fun _ => X) v a p i))
       = update (X := fun _ => Y) (fun i => g (v i)) a (g p).
   Proof.
@@ -71,7 +65,7 @@ Section Forms.
 
   (** A multilinear map read through a linear map in every place is
       multilinear. *)
-  Lemma ismultilinear_map_hom {k p q : nat} (f : (Fin k -> fvec (R := R) q) -> R)
+  Lemma ismultilinear_map_hom `{H : Funext} {k p q : nat} (f : (Fin k -> fvec (R := R) q) -> R)
     `{!IsMultilinear (R := R) (M := fun _ => fvec (R := R) q) f}
     (g : fvec (R := R) p -> fvec (R := R) q) `{!IsModuleHom (R := R) g}
     : IsMultilinear (R := R) (M := fun _ => fvec (R := R) p) (fun v => f (fun i => g (v i))).
@@ -83,7 +77,8 @@ Section Forms.
       exact (@multilinear_scalar R k (fun _ => fvec q) _ _ R _ _ f _ _ a r (g x)).
   Qed.
 
-  Theorem isformon_pullback {n m k : nat} (U : fvec (R := R) n -> HProp)
+  Theorem isformon_pullback `{ua : Univalence}
+      `{H : Funext} {n m k : nat} (U : fvec (R := R) n -> HProp)
     (V : fvec (R := R) m -> HProp) (phi : fvec (R := R) n -> fvec (R := R) m)
     (J : fvec (R := R) n -> matrix (R := R) m n) (hphi : forall x, U x -> V (phi x))
     (w : form m k) (hw : IsFormOn V w)
@@ -109,14 +104,16 @@ Section Forms.
   Proof. reflexivity. Qed.
 
   (** Proposition 3.10(ii): [φ* (a ∧ b) = φ* a ∧ φ* b]. *)
-  Theorem pullback_wedge {n m k l : nat} (phi : fvec (R := R) n -> fvec (R := R) m)
+  Theorem pullback_wedge `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {n m k l : nat} (phi : fvec (R := R) n -> fvec (R := R) m)
     (J : fvec (R := R) n -> matrix (R := R) m n) (a : form m k) (b : form m l)
     : pullback phi J (wedge a b) = wedge (pullback phi J a) (pullback phi J b).
   Proof. reflexivity. Qed.
 
   (** Proposition 3.10(iii): [φ* (ψ* w) = (ψ ∘ φ)* w], the matrices
       multiplied as the chain rule multiplies Jacobians. *)
-  Theorem pullback_compose {n m p k : nat} (phi : fvec (R := R) n -> fvec (R := R) m)
+  Theorem pullback_compose `{ua : Univalence}
+      `{H : Funext} {n m p k : nat} (phi : fvec (R := R) n -> fvec (R := R) m)
     (J : fvec (R := R) n -> matrix (R := R) m n) (psi : fvec (R := R) m -> fvec (R := R) p)
     (L : fvec (R := R) m -> matrix (R := R) p m) (w : form p k)
     : pullback phi J (pullback psi L w)
@@ -129,7 +126,8 @@ Section Forms.
   (** * 4. The pullback of [dyᵢ] *)
 
   (** [φ* (dyᵢ)] is [d] of the [0]-forms [x ↦ J x i j]. *)
-  Lemma pullback_dx {n m : nat} (phi : fvec (R := R) n -> fvec (R := R) m)
+  Lemma pullback_dx `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {n m : nat} (phi : fvec (R := R) n -> fvec (R := R) m)
     (J : fvec (R := R) n -> matrix (R := R) m n) (i : Fin m)
     : pullback phi J (dx i) = ext_deriv (fun j x _ => J x i j).
   Proof.
@@ -140,7 +138,8 @@ Section Forms.
 
   (** When [J]'s rows are [φ]'s partials on [U], [φ* (dyᵢ) = dφᵢ] on [U],
       for any family [P] of partials of the [0]-form [φᵢ]. *)
-  Theorem pullback_dx_on {n m : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
+  Theorem pullback_dx_on `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {n m : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
     (phi : fvec (R := R) n -> fvec (R := R) m) (J : fvec (R := R) n -> matrix (R := R) m n)
     (i : Fin m)
     (hJ : forall y, U y -> forall j, rpartial (fun z => phi z i) y j (J y i j))
@@ -160,10 +159,8 @@ End Forms.
 
 Section Examples.
 
-  Context `{Funext}.
-
   (** Along the identity, with the identity matrix, nothing changes. *)
-  Example pullback_id {n k : nat} (w : form n k)
+  Example pullback_id `{ua : Univalence} `{H : Funext} {n k : nat} (w : form n k)
     : pullback (fun x => x) (fun _ => identity_matrix n) w = w.
   Proof.
     apply path_forall. intro x. apply path_forall. intro v. unfold pullback.
@@ -171,12 +168,10 @@ Section Examples.
   Qed.
 
   (** A [0]-form pulls back to its composite with [φ]. *)
-  Example pullback_zero_form {n m : nat} (phi : fvec (R := R) n -> fvec (R := R) m)
+  Example pullback_zero_form `{H : Funext} {n m : nat} (phi : fvec (R := R) n -> fvec (R := R) m)
     (J : fvec (R := R) n -> matrix (R := R) m n) (f : form m 0) (x : fvec (R := R) n)
     (v : Fin 0 -> fvec (R := R) n)
     : pullback phi J f x v = f (phi x) (fun i => Empty_rec i).
   Proof. unfold pullback. apply ap. apply path_forall. intros []. Qed.
 
 End Examples.
-
-End Classical.

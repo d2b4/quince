@@ -28,47 +28,45 @@ From Quince.Analysis Require Import FunctionLimits Continuity Derivatives Extrem
   TaylorPoly.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The auxiliary function *)
 
 Section Auxiliary.
 
-  Context (D : nat -> R -> R) (n : nat) (a x : R).
-
-  Definition taylor_K : R
+  Definition taylor_K `{lem : ExcludedMiddle} `{ua : Univalence}
+      (D : nat -> R -> R) (n : nat) (a x : R) : R
     := (D O x - taylor D n a x) * Rfact (S n) / pow (x - a) (S n).
 
-  Definition taylor_aux (t : R) : R
-    := D O x - taylor D n t x - taylor_K * pow (x - t) (S n) / Rfact (S n).
+  Definition taylor_aux `{lem : ExcludedMiddle} `{ua : Univalence}
+      (D : nat -> R -> R) (n : nat) (a x : R) (t : R) : R
+    := D O x - taylor D n t x - (taylor_K D n a x) * pow (x - t) (S n) / Rfact (S n).
 
-  Lemma taylor_aux_a (hax : a < x) : taylor_aux a = 0.
+  Lemma taylor_aux_a `{lem : ExcludedMiddle} `{ua : Univalence}
+      (D : nat -> R -> R) (n : nat) (a x : R) (hax : a < x) : taylor_aux D n a x a = 0.
   Proof.
     unfold taylor_aux, taylor_K.
     pose proof (pow_lt _ (S n) (Rlt_minus_pos _ _ hax)) as pp.
     cfield_paths. split; [exact (Rlt_neq _ pp) | exact (Rlt_neq _ (Rfact_pos _))].
   Qed.
 
-  Lemma taylor_aux_x : taylor_aux x = 0.
+  Lemma taylor_aux_x `{lem : ExcludedMiddle} `{ua : Univalence}
+      (D : nat -> R -> R) (n : nat) (a x : R) : taylor_aux D n a x x = 0.
   Proof.
     unfold taylor_aux. rewrite taylor_centre, pow_S, (Rplus_opp_r x). cring_paths.
   Qed.
 
-  Lemma derivable_pt_lim_taylor_aux (t : R)
+  Lemma derivable_pt_lim_taylor_aux `{lem : ExcludedMiddle} `{ua : Univalence}
+      (D : nat -> R -> R) (n : nat) (a x : R) (t : R)
     (hD : forall k, (k <= n)%nat -> derivable_pt_lim (D k) t (D (S k) t))
-    : derivable_pt_lim taylor_aux t
+    : derivable_pt_lim (taylor_aux D n a x) t
         (- (D (S n) t * pow (x - t) n / Rfact n)
-         + taylor_K * (INR (S n) * pow (x - t) n) / Rfact (S n)).
+         + (taylor_K D n a x) * (INR (S n) * pow (x - t) n) / Rfact (S n)).
   Proof.
     refine (derivable_pt_lim_value _ _ _ _ _
               (derivable_pt_lim_minus _ _ t _ _
                  (derivable_pt_lim_minus _ _ t _ _ (derivable_pt_lim_const (D O x) t)
                     (derivable_pt_lim_taylor D n x t hD))
-                 (derivable_pt_lim_ext (fun s => (taylor_K / Rfact (S n)) * pow (x - s) (S n))
-                    (fun s => taylor_K * pow (x - s) (S n) / Rfact (S n)) t _
+                 (derivable_pt_lim_ext (fun s => (taylor_K D n a x / Rfact (S n)) * pow (x - s) (S n))
+                    (fun s => (taylor_K D n a x) * pow (x - s) (S n) / Rfact (S n)) t _
                     (fun s => ltac:(cbv beta; cring_paths))
                     (derivable_pt_lim_scal _ _ t _ (derivable_pt_lim_pow_sub x t n))))).
     cring_paths.
@@ -78,7 +76,8 @@ End Auxiliary.
 
 (** * 2. Taylor's theorem *)
 
-Theorem taylor_lagrange (D : nat -> R -> R) (n : nat) (a x : R)
+Theorem taylor_lagrange `{lem : ExcludedMiddle} `{ua : Univalence}
+    (D : nat -> R -> R) (n : nat) (a x : R)
   (hax : a < x) (hD : derivs_upto D n a x)
   : merely {c : R & prod (prod (a < c) (c < x))
       (D O x - taylor D n a x = D (S n) c * pow (x - a) (S n) / Rfact (S n))}.
@@ -110,13 +109,13 @@ Qed.
 
 (** * 3. Examples *)
 
-Example taylor_K_unfold (D : nat -> R -> R) (n : nat) (a x : R)
+Example taylor_K_unfold `{lem : ExcludedMiddle} `{ua : Univalence}
+    (D : nat -> R -> R) (n : nat) (a x : R)
   : taylor_K D n a x = (D O x - taylor D n a x) * Rfact (S n) / pow (x - a) (S n)
   := idpath.
 
-Example taylor_aux_unfold (D : nat -> R -> R) (n : nat) (a x t : R)
+Example taylor_aux_unfold `{lem : ExcludedMiddle} `{ua : Univalence}
+    (D : nat -> R -> R) (n : nat) (a x t : R)
   : taylor_aux D n a x t
     = D O x - taylor D n t x - taylor_K D n a x * pow (x - t) (S n) / Rfact (S n)
   := idpath.
-
-End Classical.

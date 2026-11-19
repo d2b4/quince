@@ -26,11 +26,6 @@ From Quince.Measure Require Import SigmaAlgebra FiniteMeasure.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The differences of consecutive terms *)
 
 Definition seq_diff `{Funext} {X : Type} (U : nat -> X -> HProp) (n : nat) : X -> HProp
@@ -43,22 +38,25 @@ Example seq_diff_succ `{Funext} {X : Type} (U : nat -> X -> HProp) (k : nat)
 
 Section Increasing.
 
-  Context `{Funext} {X : Type} (U : nat -> X -> HProp) (inc : forall n, subset (U n) (U (S n))).
-
-  Lemma increasing_le (m n : nat) (p : (m <= n)%nat) : subset (U m) (U n).
+  Lemma increasing_le
+      {X : Type} (U : nat -> X -> HProp) (inc : forall n, subset (U n) (U (S n)))
+      (m n : nat) (p : (m <= n)%nat) : subset (U m) (U n).
   Proof.
     induction p as [| n p IH].
     - exact (subset_refl _).
     - exact (subset_trans _ _ _ IH (inc n)).
   Qed.
 
-  Lemma subset_seq_diff (n : nat) : subset (seq_diff U n) (U n).
+  Lemma subset_seq_diff
+      `{H : Funext} {X : Type} (U : nat -> X -> HProp) (n : nat) : subset (seq_diff U n) (U n).
   Proof. destruct n as [| k]; [exact (subset_refl _) | exact (fun x w => fst w)]. Qed.
 
-  Lemma disjoint_seq_diff : Disjoint (seq_diff U).
+  Lemma disjoint_seq_diff
+      `{H : Funext} {X : Type} (U : nat -> X -> HProp) (inc : forall n, subset (U n) (U (S n)))
+      : Disjoint (seq_diff U).
   Proof.
     assert (h : forall m k x, (m <= k)%nat -> seq_diff U m x -> seq_diff U (S k) x -> Empty).
-    { intros m k x p dm [_ nk]. exact (nk (increasing_le m k p x (subset_seq_diff m x dm))). }
+    { intros m k x p dm [_ nk]. exact (nk (increasing_le U inc m k p x (subset_seq_diff U m x dm))). }
     intros m n x dm dn.
     destruct (nat_trichotomy m n) as [[mn | e] | nm].
     - destruct n as [| k]; [destruct (not_lt_zero_r _ mn) |].
@@ -69,7 +67,9 @@ Section Increasing.
   Qed.
 
 
-  Lemma seq_diff_cover (n : nat) (x : X) (u : U n x) : merely {k : nat & seq_diff U k x}.
+  Lemma seq_diff_cover `{lem : ExcludedMiddle}
+      `{H : Funext} {X : Type} (U : nat -> X -> HProp)
+      (n : nat) (x : X) (u : U n x) : merely {k : nat & seq_diff U k x}.
   Proof.
     induction n as [| n IH].
     - exact (tr (0%nat; u)).
@@ -82,9 +82,7 @@ End Increasing.
 
 (** * 3. Measurability *)
 
-Lemma measurable_seq_diff {X : Type} `{IsSigmaAlgebra X}
+Lemma measurable_seq_diff `{lem : ExcludedMiddle} `{ua : Univalence} {X : Type} `{IsSigmaAlgebra X}
   (U : nat -> X -> HProp) (mU : forall n, is_measurable (U n)) (n : nat)
   : is_measurable (seq_diff U n).
 Proof. destruct n as [| k]; [exact (mU 0%nat) | exact (measurable_diff _ _ (mU _) (mU _))]. Qed.
-
-End Classical.

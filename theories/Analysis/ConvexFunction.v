@@ -25,11 +25,6 @@ From Quince.Algebra Require Import Module Convex.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Convex functions *)
 
 (** Convexity of a real function is Algebra/Convex's [IsConvexFun] at
@@ -60,14 +55,13 @@ Definition convex_on_at {C : R -> HProp} {f : R -> R} (hf : IsConvexOn C f) (x y
 
 Section Operations.
 
-  Context (C : R -> HProp).
-
-  Definition convex_on_subset (D : R -> HProp) (p : subset D C) (f : R -> R)
+  Definition convex_on_subset (C : R -> HProp) (D : R -> HProp) (p : subset D C) (f : R -> R)
     (hf : IsConvexOn C f)
     : IsConvexOn D f
     := fun x y t dx dy => hf x y t (p x dx) (p y dy).
 
-  Lemma convex_plus (f g : R -> R) (hf : IsConvexOn C f) (hg : IsConvexOn C g)
+  Lemma convex_plus `{ua : Univalence}
+      (C : R -> HProp) (f g : R -> R) (hf : IsConvexOn C f) (hg : IsConvexOn C g)
     : IsConvexOn C (fun x => f x + g x).
   Proof.
     intros x y t cx cy p q.
@@ -75,7 +69,8 @@ Section Operations.
     cring_paths.
   Qed.
 
-  Lemma convex_scal (c : R) (pc : 0 ≤ c) (f : R -> R) (hf : IsConvexOn C f)
+  Lemma convex_scal `{ua : Univalence}
+      (C : R -> HProp) (c : R) (pc : 0 ≤ c) (f : R -> R) (hf : IsConvexOn C f)
     : IsConvexOn C (fun x => c * f x).
   Proof.
     intros x y t cx cy p q.
@@ -86,10 +81,10 @@ End Operations.
 
 (** * 3. Examples *)
 
-Lemma convex_affine (a b : R) : IsConvexOn ⊤ (fun x => a * x + b).
+Lemma convex_affine `{ua : Univalence} (a b : R) : IsConvexOn ⊤ (fun x => a * x + b).
 Proof. apply convex_on_intro; intros x y t _ _ _ _. right. cring_paths. Qed.
 
-Lemma convex_square : IsConvexOn ⊤ (fun x => x * x).
+Lemma convex_square `{lem : ExcludedMiddle} `{ua : Univalence} : IsConvexOn ⊤ (fun x => x * x).
 Proof.
   apply convex_on_intro; intros x y t _ _ p q.
   refine (Rle_rewrite_r _ (Rle_plus_nonneg _ ((t * (1 - t)) * ((x - y) * (x - y)))
@@ -97,12 +92,10 @@ Proof.
   cring_paths.
 Qed.
 
-Lemma convex_abs : IsConvexOn ⊤ Rabs.
+Lemma convex_abs `{lem : ExcludedMiddle} `{ua : Univalence} : IsConvexOn ⊤ Rabs.
 Proof.
   apply convex_on_intro; intros x y t _ _ p q.
   refine (Rle_trans _ _ _ (Rabs_triang _ _) (Rle_rewrite_r _ (Rle_refl _))).
   rewrite Rabs_mult, Rabs_mult, (Rabs_pos_eq t p), (Rabs_pos_eq (1 - t) (sub_nonneg_of_le _ _ q)).
   reflexivity.
 Qed.
-
-End Classical.

@@ -44,27 +44,22 @@ From Quince.Differential Require Import FDeriv StrictDeriv FDerivEuclid InverseF
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section Rn.
-
-  Context `{Funext}.
 
   #[local] Existing Instance isinnerproduct_dot.
 
   (** * 1. Squared distances and distances *)
 
-  Lemma dot_lt_of_norm_lt {n : nat} (v : fvec (R := R) n) (d : R) (pd : 0 < d)
+  Lemma dot_lt_of_norm_lt `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {n : nat} (v : fvec (R := R) n) (d : R) (pd : 0 < d)
     (h : inner_norm dot v < sqrt d) : dot v v < d.
   Proof.
     pose proof (sqr_lt_compat _ _ (inner_norm_nonneg dot v) h) as q.
     rewrite (sqrt_sqrt d (Rlt_le_incl _ _ pd)), dot_norm_square in q. exact q.
   Qed.
 
-  Lemma norm_lt_of_dot_lt {n : nat} (v : fvec (R := R) n) (s : R) (ps : 0 < s)
+  Lemma norm_lt_of_dot_lt `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {n : nat} (v : fvec (R := R) n) (s : R) (ps : 0 < s)
     (h : dot v v < s * s) : inner_norm dot v < s.
   Proof.
     rewrite <- (dot_norm_square v) in h.
@@ -72,13 +67,15 @@ Section Rn.
     rewrite (Rabs_pos_eq _ (inner_norm_nonneg dot v)) in q. exact q.
   Qed.
 
-  Lemma dot_le_of_norm_le {n : nat} (v : fvec (R := R) n) (r : R)
+  Lemma dot_le_of_norm_le `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {n : nat} (v : fvec (R := R) n) (r : R)
     (h : inner_norm dot v ≤ r) : dot v v ≤ r * r.
   Proof.
     rewrite <- (dot_norm_square v). exact (square_le _ _ (inner_norm_nonneg dot v) h).
   Qed.
 
-  Lemma norm_le_of_dot_le {n : nat} (v : fvec (R := R) n) (r : R) (pr : 0 ≤ r)
+  Lemma norm_le_of_dot_le `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {n : nat} (v : fvec (R := R) n) (r : R) (pr : 0 ≤ r)
     (h : dot v v ≤ r * r) : inner_norm dot v ≤ r.
   Proof.
     rewrite <- (dot_norm_square v) in h.
@@ -87,7 +84,8 @@ Section Rn.
 
   (** Derivatives tending to [A] in squared distances tend to it in
       distances: given [ε], ask the squared form for [ε²] and take [√d]. *)
-  Lemma deriv_near_norm {n m : nat} (L : fvec (R := R) n -> fvec (R := R) n -> fvec (R := R) m)
+  Lemma deriv_near_norm `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {n m : nat} (L : fvec (R := R) n -> fvec (R := R) n -> fvec (R := R) m)
     (A : fvec n -> fvec m) (x0 : fvec n)
     (hc : forall eps, 0 < eps
           -> merely {d : R & prod (0 < d)
@@ -112,7 +110,8 @@ Section Rn.
 
   (** * 2. The inverse function theorem on Rⁿ *)
 
-  Theorem inverse_function_rn {n : nat} (f : fvec (R := R) n -> fvec (R := R) n)
+  Theorem inverse_function_rn `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {n : nat} (f : fvec (R := R) n -> fvec (R := R) n)
     (L : fvec n -> fvec n -> fvec n) (B : fvec n -> fvec n) `{!IsModuleHom (R := R) B}
     (x0 : fvec n) (hBA : forall v, B (L x0 v) = v) (hAB : forall w, L x0 (B w) = w)
     (r0 : R) (pr0 : 0 < r0)
@@ -149,5 +148,3 @@ Section Rn.
   Qed.
 
 End Rn.
-
-End Classical.

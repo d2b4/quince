@@ -54,17 +54,12 @@ From Quince.Analysis Require Import Sequences LimitAlgebra Series AbsoluteSeries
   InfiniteProduct Sqrt.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Products over a segment *)
 
 (** The [k] factors [a m], ..., [a (m + k - 1)]. *)
 Definition prod_seg (a : nat -> R) (m k : nat) : R := prod_range (fun i => a (i + m)%nat) k.
 
-Lemma prod_seg_S_front (a : nat -> R) (m k : nat)
+Lemma prod_seg_S_front `{ua : Univalence} (a : nat -> R) (m k : nat)
   : prod_seg a m (S k) = a m * prod_seg a (S m) k.
 Proof.
   induction k as [| k IH].
@@ -75,10 +70,12 @@ Proof.
     cring_paths.
 Qed.
 
-Lemma prod_seg_nonneg (a : nat -> R) (h : forall k, 0 ≤ a k) (m k : nat) : 0 ≤ prod_seg a m k.
+Lemma prod_seg_nonneg `{ua : Univalence}
+    (a : nat -> R) (h : forall k, 0 ≤ a k) (m k : nat) : 0 ≤ prod_seg a m k.
 Proof. exact (prod_range_nonneg _ (fun i => h _) k). Qed.
 
-Lemma prod_seg_le_1 (a : nat -> R) (h0 : forall k, 0 ≤ a k) (h1 : forall k, a k ≤ 1) (m k : nat)
+Lemma prod_seg_le_1 `{ua : Univalence}
+    (a : nat -> R) (h0 : forall k, 0 ≤ a k) (h1 : forall k, a k ≤ 1) (m k : nat)
   : prod_seg a m k ≤ 1.
 Proof. exact (prod_range_le_1 _ (fun i => h0 _) (fun i => h1 _) k). Qed.
 
@@ -93,10 +90,10 @@ Fixpoint noise_sum (G s : nat -> R) (m k : nat) : R :=
   end.
 
 Section Unroll.
-  Context (G s V : nat -> R) (hG : forall n, 0 ≤ G n)
-    (hV : forall n, V (S n) ≤ G n * V n + s n).
 
-  Lemma recursion_unroll (k m : nat) : V (k + m)%nat ≤ prod_seg G m k * V m + noise_sum G s m k.
+  Lemma recursion_unroll `{ua : Univalence}
+      (G s V : nat -> R) (hG : forall n, 0 ≤ G n) (hV : forall n, V (S n) ≤ G n * V n + s n)
+      (k m : nat) : V (k + m)%nat ≤ prod_seg G m k * V m + noise_sum G s m k.
   Proof.
     induction k as [| k IH] in m |- *.
     - change (V m ≤ 1 * V m + 0). refine (Rle_rewrite_r _ (Rle_refl _)). cring_paths.
@@ -111,7 +108,7 @@ End Unroll.
 
 (** With the segment products at most [A], the weighted noise is at most
     [A] times the tail of the sum. *)
-Lemma noise_sum_le (G s : nat -> R) (A : R) (hs : forall n, 0 ≤ s n)
+Lemma noise_sum_le `{ua : Univalence} (G s : nat -> R) (A : R) (hs : forall n, 0 ≤ s n)
   (hA : forall m k, prod_seg G m k ≤ A) (m k : nat)
   : noise_sum G s m k ≤ A * (sum_range s (k + m) - sum_range s m).
 Proof.
@@ -130,14 +127,12 @@ Qed.
 (** * 3. The limit *)
 
 Section Limit.
-  Context (G s V : nat -> R) (A l : R) (hG : forall n, 0 < G n) (hs : forall n, 0 ≤ s n)
-    (hV0 : forall n, 0 ≤ V n) (hA : forall m k, prod_seg G m k ≤ A)
-    (hV : forall n, V (S n) ≤ G n * V n + s n)
-    (hP : Un_cv (prod_range G) 0) (hsum : infinite_sum s l).
 
   (** From [m] on, [V] is at most the product from [m] times [V m], plus
       [A] times the tail of the sum. *)
-  Lemma recursion_tail_bound (m k : nat)
+  Lemma recursion_tail_bound `{ua : Univalence}
+      (G s V : nat -> R) (A : R) (hG : forall n, 0 < G n) (hs : forall n, 0 ≤ s n)
+      (hA : forall m k, prod_seg G m k ≤ A) (hV : forall n, V (S n) ≤ G n * V n + s n) (m k : nat)
     : V (k + m)%nat ≤ prod_seg G m k * V m + A * (sum_range s (k + m) - sum_range s m).
   Proof.
     refine (Rle_trans _ _ _ (recursion_unroll G s V (fun n => Rlt_le_incl _ _ (hG n)) hV k m) _).
@@ -145,12 +140,15 @@ Section Limit.
   Qed.
 
   (** A small product from [m] and a small tail make [V] small. *)
-  Lemma recursion_tail_small (e : R) (m k : nat) (hA1 : 0 < A)
+  Lemma recursion_tail_small `{lem : ExcludedMiddle} `{ua : Univalence}
+      (G s V : nat -> R) (A : R) (hG : forall n, 0 < G n) (hs : forall n, 0 ≤ s n)
+      (hV0 : forall n, 0 ≤ V n) (hA : forall m k, prod_seg G m k ≤ A)
+      (hV : forall n, V (S n) ≤ G n * V n + s n) (e : R) (m k : nat) (hA1 : 0 < A)
     (h1 : prod_seg G m k < e / 2 / (V m + 1))
     (h2 : Rabs (sum_range s (k + m) - sum_range s m) < e / 2 / A)
     : V (k + m)%nat < e.
   Proof.
-    pose proof (recursion_tail_bound m k) as hb.
+    pose proof (recursion_tail_bound G s V A hG hs hA hV m k) as hb.
     pose proof (prod_seg_nonneg G (fun n => Rlt_le_incl _ _ (hG n)) m k) as hp0.
     pose proof (hV0 m) as hv.
     assert (hm : 0 < V m + 1) by linarith. assert (hm' : V m ≤ V m + 1) by linarith.
@@ -162,7 +160,11 @@ Section Limit.
     pose proof (Rhalf_sum e). linarith.
   Qed.
 
-  Theorem recursion_lim_0 : Un_cv V 0.
+  Theorem recursion_lim_0 `{lem : ExcludedMiddle} `{ua : Univalence}
+      (G s V : nat -> R) (A l : R) (hG : forall n, 0 < G n) (hs : forall n, 0 ≤ s n)
+      (hV0 : forall n, 0 ≤ V n) (hA : forall m k, prod_seg G m k ≤ A)
+      (hV : forall n, V (S n) ≤ G n * V n + s n) (hP : Un_cv (prod_range G) 0)
+      (hsum : infinite_sum s l) : Un_cv V 0.
   Proof.
     intros e he.
     pose proof (Rlt_le_trans _ _ _ Rlt_0_1 (hA 0%nat 0%nat)) as hA1.
@@ -175,7 +177,7 @@ Section Limit.
     apply tr. exists (K + S N)%nat. intros n hn.
     rewrite <- (nat_add_sub_l_cancel (leq_trans (leq_add_l (S N) K) hn)).
     rewrite Rdist_0_r, Rabs_pos_eq by exact (hV0 _).
-    refine (recursion_tail_small e (S N) _ hA1 _ _).
+    refine (recursion_tail_small G s V A hG hs hV0 hA hV e (S N) _ hA1 _ _).
     - pose proof (hK _ (leq_moveL_nV (S N) hn)) as h1. rewrite Rdist_0_r in h1.
       exact (Rle_lt_trans _ _ _ (Rle_abs _) h1).
     - rewrite nat_add_succ_r. exact (hN (n - S N + N)%nat N (leq_add_l N _) (leq_refl N)).
@@ -184,7 +186,8 @@ End Limit.
 
 (** * 4. Factors at most 1, and squares *)
 
-Theorem recursion_lim_0_le_1 (G s V : nat -> R) (l : R) (hG : forall n, 0 < G n)
+Theorem recursion_lim_0_le_1 `{lem : ExcludedMiddle} `{ua : Univalence}
+    (G s V : nat -> R) (l : R) (hG : forall n, 0 < G n)
   (hG1 : forall n, G n ≤ 1) (hs : forall n, 0 ≤ s n) (hV0 : forall n, 0 ≤ V n)
   (hV : forall n, V (S n) ≤ G n * V n + s n) (hP : Un_cv (prod_range G) 0)
   (hsum : infinite_sum s l)
@@ -195,7 +198,8 @@ Proof.
 Qed.
 
 (** A sequence whose squares tend to zero tends to zero. *)
-Lemma sqr_lim_0 (u : nat -> R) (h : Un_cv (fun n => u n * u n) 0) : Un_cv u 0.
+Lemma sqr_lim_0 `{lem : ExcludedMiddle} `{ua : Univalence}
+    (u : nat -> R) (h : Un_cv (fun n => u n * u n) 0) : Un_cv u 0.
 Proof.
   intros e he. refine (Trunc_functor (-1) _ (h (e * e) (Rmult_lt_0_compat _ _ he he))).
   intros [N hN]. exists N. intros n hn.
@@ -207,11 +211,12 @@ Qed.
 (** The squared recursion [Vₙ₊₁² ≤ Fₙ² Vₙ² + σₙ²], with [0 < Fₙ ≤ 1],
     [∏ Fₙ → 0] and [Σ σₙ²] convergent. *)
 Section Squares.
-  Context (F sigma V : nat -> R) (l : R) (hF : forall n, 0 < F n) (hF1 : forall n, F n ≤ 1)
-    (hV : forall n, V (S n) * V (S n) ≤ (F n * F n) * (V n * V n) + sigma n * sigma n)
-    (hP : Un_cv (prod_range F) 0) (hsum : infinite_sum (fun n => sigma n * sigma n) l).
 
-  Theorem recursion_sqr_lim_0 : Un_cv (fun n => V n * V n) 0.
+  Theorem recursion_sqr_lim_0 `{lem : ExcludedMiddle} `{ua : Univalence}
+      (F sigma V : nat -> R) (l : R) (hF : forall n, 0 < F n) (hF1 : forall n, F n ≤ 1)
+      (hV : forall n, V (S n) * V (S n) ≤ (F n * F n) * (V n * V n) + sigma n * sigma n)
+      (hP : Un_cv (prod_range F) 0) (hsum : infinite_sum (fun n => sigma n * sigma n) l)
+      : Un_cv (fun n => V n * V n) 0.
   Proof.
     refine (recursion_lim_0_le_1 (fun n => F n * F n) _ _ l (fun n => Rmult_lt_0_compat _ _ (hF n) (hF n))
               (fun n => _) (fun n => Rle_0_sqr _) (fun n => Rle_0_sqr _) hV (prod_lim_sqr F hP) hsum).
@@ -219,19 +224,22 @@ Section Squares.
     refine (Rle_rewrite_r _ (mult_le_both _ _ _ _ h0 h0 (hF1 n) (hF1 n))). cring_paths.
   Qed.
 
-  Theorem recursion_sqr_root_lim_0 : Un_cv V 0.
-  Proof. exact (sqr_lim_0 V recursion_sqr_lim_0). Qed.
+  Theorem recursion_sqr_root_lim_0 `{lem : ExcludedMiddle} `{ua : Univalence}
+      (F sigma V : nat -> R) (l : R) (hF : forall n, 0 < F n) (hF1 : forall n, F n ≤ 1)
+      (hV : forall n, V (S n) * V (S n) ≤ (F n * F n) * (V n * V n) + sigma n * sigma n)
+      (hP : Un_cv (prod_range F) 0) (hsum : infinite_sum (fun n => sigma n * sigma n) l)
+      : Un_cv V 0.
+  Proof. exact (sqr_lim_0 V (recursion_sqr_lim_0 F sigma V l hF hF1 hV hP hsum)). Qed.
 End Squares.
 
 (** * 5. Examples *)
 
-Example prod_seg_two (a : nat -> R) : prod_seg a 1 2 = a 1%nat * a 2%nat.
+Example prod_seg_two `{ua : Univalence} (a : nat -> R) : prod_seg a 1 2 = a 1%nat * a 2%nat.
 Proof. cbn. cring_paths. Qed.
 
-Example noise_sum_one (G s : nat -> R) : noise_sum G s 3 1 = s 3%nat.
+Example noise_sum_one `{ua : Univalence} (G s : nat -> R) : noise_sum G s 3 1 = s 3%nat.
 Proof. cbn. cring_paths. Qed.
 
-Example noise_sum_two (G s : nat -> R) : noise_sum G s 0 2 = s 0%nat * G 1%nat + s 1%nat.
+Example noise_sum_two `{ua : Univalence}
+    (G s : nat -> R) : noise_sum G s 0 2 = s 0%nat * G 1%nat + s 1%nat.
 Proof. cbn. cring_paths. Qed.
-
-End Classical.

@@ -35,11 +35,6 @@ From Quince.Numbers Require Import Linarith.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Splices *)
 
 (** [y] below [k], [y'] from [k] on. *)
@@ -50,27 +45,28 @@ Example splice_example : splice (fun _ => 1%nat) (fun _ => 0%nat) 2 1 = 1%nat :=
 
 Section Splices.
 
-  Context {A : Type} (y y' : nat -> A).
-
-  Lemma splice_below (k j : nat) (l : (j < k)%nat) : splice y y' k j = y j.
+  Lemma splice_below
+      {A : Type} (y y' : nat -> A) (k j : nat) (l : (j < k)%nat) : splice y y' k j = y j.
   Proof. unfold splice. destruct (dec (j < k)%nat) as [_ | q]; [reflexivity | destruct (q l)]. Qed.
 
-  Lemma splice_above (k j : nat) (l : (k <= j)%nat) : splice y y' k j = y' j.
+  Lemma splice_above
+      {A : Type} (y y' : nat -> A) (k j : nat) (l : (k <= j)%nat) : splice y y' k j = y' j.
   Proof.
     unfold splice. destruct (dec (j < k)%nat) as [q | _]; [| reflexivity].
     destruct (lt_irrefl j (leq_trans q l)).
   Qed.
 
-  Lemma splice_zero `{Funext} : splice y y' 0 = y'.
-  Proof. apply path_forall. intros j. exact (splice_above 0 j (leq_zero_l j)). Qed.
+  Lemma splice_zero {A : Type} (y y' : nat -> A) `{Funext} : splice y y' 0 = y'.
+  Proof. apply path_forall. intros j. exact (splice_above y y' 0 j (leq_zero_l j)). Qed.
 
   (** [splice y y' (S k)] and [splice y y' k] differ only at [k]. *)
-  Lemma splice_succ_ne (k j : nat) (q : j <> k) : splice y y' (S k) j = splice y y' k j.
+  Lemma splice_succ_ne
+      {A : Type} (y y' : nat -> A) (k j : nat) (q : j <> k) : splice y y' (S k) j = splice y y' k j.
   Proof.
     destruct (dec (j < k)%nat) as [l | l].
-    - rewrite (splice_below k j l). exact (splice_below (S k) j (leq_succ_r l)).
+    - rewrite (splice_below y y' k j l). exact (splice_below y y' (S k) j (leq_succ_r l)).
     - assert (le : (k <= j)%nat) by exact (fst geq_iff_not_lt l).
-      rewrite (splice_above k j le). apply splice_above.
+      rewrite (splice_above y y' k j le). apply (splice_above y y').
       destruct (equiv_leq_lt_or_eq le) as [lt | e]; [exact lt | destruct (q e^)].
   Qed.
 
@@ -80,11 +76,10 @@ End Splices.
 
 Section BoundedDifferences.
 
-  Context {A : Type} (n : nat) (c : nat -> R) (g : (nat -> A) -> R)
-    (gn : forall y y', (forall j, (j < n)%nat -> y j = y' j) -> g y = g y')
-    (gc : forall i y y', (forall j, j <> i -> y j = y' j) -> Rabs (g y - g y') ≤ c i).
-
-  Lemma bounded_splice `{Funext} (m : nat) (y y' : nat -> A)
+  Lemma bounded_splice `{lem : ExcludedMiddle} `{ua : Univalence}
+      {A : Type} (c : nat -> R) (g : (nat -> A) -> R)
+      (gc : forall i y y', (forall j, j <> i -> y j = y' j) -> Rabs (g y - g y') ≤ c i)
+      `{Funext} (m : nat) (y y' : nat -> A)
     : Rabs (g (splice y y' m) - g y') ≤ sum_range c m.
   Proof.
     induction m as [| m IH].
@@ -98,21 +93,27 @@ Section BoundedDifferences.
       rewrite e in t. change (sum_range c (S m)) with (sum_range c m + c m). linarith.
   Qed.
 
-  Lemma bounded_diff `{Funext} (y y' : nat -> A) : Rabs (g y - g y') ≤ sum_range c n.
+  Lemma bounded_diff `{lem : ExcludedMiddle} `{ua : Univalence}
+      {A : Type} (n : nat) (c : nat -> R) (g : (nat -> A) -> R)
+      (gn : forall y y', (forall j, (j < n)%nat -> y j = y' j) -> g y = g y')
+      (gc : forall i y y', (forall j, j <> i -> y j = y' j) -> Rabs (g y - g y') ≤ c i)
+      `{Funext} (y y' : nat -> A) : Rabs (g y - g y') ≤ sum_range c n.
   Proof.
     rewrite (gn y (splice y y' n) (fun j l => (splice_below y y' n j l)^)).
-    exact (bounded_splice n y y').
+    exact (bounded_splice c g gc n y y').
   Qed.
 
-  Lemma bounded_abs `{Funext} (z0 : A) (y : nat -> A)
+  Lemma bounded_abs `{lem : ExcludedMiddle} `{ua : Univalence}
+      {A : Type} (n : nat) (c : nat -> R) (g : (nat -> A) -> R)
+      (gn : forall y y', (forall j, (j < n)%nat -> y j = y' j) -> g y = g y')
+      (gc : forall i y y', (forall j, j <> i -> y j = y' j) -> Rabs (g y - g y') ≤ c i)
+      `{Funext} (z0 : A) (y : nat -> A)
     : Rabs (g y) ≤ Rabs (g (fun _ => z0)) + sum_range c n.
   Proof.
-    pose proof (bounded_diff y (fun _ => z0)) as d.
+    pose proof (bounded_diff n c g gn gc y (fun _ => z0)) as d.
     pose proof (Rabs_triang (g y - g (fun _ => z0)) (g (fun _ => z0))) as t.
     assert (e : g y - g (fun _ => z0) + g (fun _ => z0) = g y) by cring_paths.
     rewrite e in t. linarith.
   Qed.
 
 End BoundedDifferences.
-
-End Classical.

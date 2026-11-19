@@ -50,20 +50,13 @@ From Quince.Differential Require Import FDeriv FDerivEuclid ImplicitFunction Inv
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section Rn.
-
-  Context `{Funext}.
 
   #[local] Existing Instance isinnerproduct_dot.
 
   (** * 1. The implicit function theorem on Rⁿ × Rᵐ *)
 
-  Theorem implicit_function_rn {n m : nat}
+  Theorem implicit_function_rn `{lem : ExcludedMiddle} `{ua : Univalence} `{H : Funext} {n m : nat}
     (f : fvec (R := R) n * fvec (R := R) m -> fvec (R := R) m)
     (L : fvec n * fvec m -> fvec n * fvec m -> fvec m) (C : fvec m -> fvec m)
     `{!IsModuleHom (R := R) C} (a : fvec n) (b : fvec m)
@@ -101,5 +94,3 @@ Section Rn.
   Qed.
 
 End Rn.
-
-End Classical.

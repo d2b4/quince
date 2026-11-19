@@ -26,24 +26,19 @@ From Quince.Measure Require Import ExtendedArith ExtendedReal ExtendedSup RealGr
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Scaling suprema *)
 
 Section Scaling.
 
-  Context `{Funext}.
-
-  Lemma Rinv_mult_cancel (c y : R) (pc : 0 < c) : c * y * / c = y.
+  Lemma Rinv_mult_cancel `{lem : ExcludedMiddle} `{ua : Univalence}
+      (c y : R) (pc : 0 < c) : c * y * / c = y.
   Proof.
     pose proof (Rinv_l c (fun e => Rlt_irrefl 0 (transport (fun w => 0 < w) e pc))) as e.
     refine (_ @ ap (fun t => y * t) e @ _); cring_paths.
   Qed.
 
-  Lemma sup_seq_mult_l (c : nonneg_real) (u : nat -> ennreal)
+  Lemma sup_seq_mult_l `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} (c : nonneg_real) (u : nat -> ennreal)
     : sup_seq (fun n => inl c * u n) = inl c * sup_seq u.
   Proof.
     apply sup_seq_of_is_sup. split.
@@ -72,13 +67,14 @@ Section Scaling.
   (** * 2. Fractions below one *)
 
   (** The fractions [m / (m + 1)], below [1] and tending to it. *)
-  Definition frac (m : nat) : nonneg_real
+  Definition frac `{lem : ExcludedMiddle} `{ua : Univalence} (m : nat) : nonneg_real
     := (INR m * / INR (S m);
         Rmult_le_pos _ _ (INR_nonneg m) (Rlt_le_incl _ _ (Rinv_pos _ (INR_S_pos m)))).
 
-  Example frac_at (m : nat) : (frac m).1 = INR m * / INR (S m) := idpath.
+  Example frac_at `{lem : ExcludedMiddle} `{ua : Univalence}
+      (m : nat) : (frac m).1 = INR m * / INR (S m) := idpath.
 
-  Lemma frac_eq (m : nat) : (frac m).1 = 1 - / INR (S m).
+  Lemma frac_eq `{lem : ExcludedMiddle} `{ua : Univalence} (m : nat) : (frac m).1 = 1 - / INR (S m).
   Proof.
     pose proof (Rinv_INR_S_mult m) as e.
     change ((frac m).1) with (INR m * / INR (S m)).
@@ -90,7 +86,8 @@ Section Scaling.
   Qed.
 
   (** What [frac m] times [a] stays below, [a] does. *)
-  Lemma le_of_frac (a s : ennreal) (h : forall m, inl (frac m) * a ≤ s) : a ≤ s.
+  Lemma le_of_frac `{lem : ExcludedMiddle} `{ua : Univalence}
+      (a s : ennreal) (h : forall m, inl (frac m) * a ≤ s) : a ≤ s.
   Proof.
     destruct s as [s | []]; [| exact (le_infty _)].
     destruct a as [i | []].
@@ -115,5 +112,3 @@ Section Scaling.
   Qed.
 
 End Scaling.
-
-End Classical.

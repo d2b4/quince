@@ -37,47 +37,53 @@ From Quince.Topology Require Import Space Metric RealMetric CompactInterval Conn
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance open_R.
 
 (** * 1. A split interval *)
 
 Section Split.
 
-  Context (U V : R -> HProp) (oU : is_open U) (oV : is_open V) (x y : R) (hxy : x ≤ y)
-    (cov : forall t, x ≤ t -> t ≤ y -> (U ⊔ V) t)
-    (disj : forall t, x ≤ t -> t ≤ y -> U t -> V t -> Empty).
-
-  Definition split_side (t : R) : U (clamp x y t) + V (clamp x y t).
+  Definition split_side `{lem : ExcludedMiddle} `{ua : Univalence}
+      (U V : R -> HProp) (x y : R) (hxy : x ≤ y) (cov : forall t, x ≤ t -> t ≤ y -> (U ⊔ V) t)
+      (disj : forall t, x ≤ t -> t ≤ y -> U t -> V t -> Empty)
+      (t : R) : U (clamp x y t) + V (clamp x y t).
   Proof.
     pose proof (cov _ (clamp_lo x y t) (clamp_hi x y t hxy)) as w.
     pose proof (ishprop_sum _ _ (disj _ (clamp_lo x y t) (clamp_hi x y t hxy))).
     strip_truncations. exact w.
   Defined. (* data: the indicator below matches on it *)
 
-  Definition split_ind (t : R) : R := match split_side t with inl _ => 0 | inr _ => 1 end.
+  Definition split_ind `{lem : ExcludedMiddle} `{ua : Univalence}
+      (U V : R -> HProp) (x y : R) (hxy : x ≤ y) (cov : forall t, x ≤ t -> t ≤ y -> (U ⊔ V) t)
+      (disj : forall t, x ≤ t -> t ≤ y -> U t -> V t -> Empty)
+      (t : R) : R := match (split_side U V x y hxy cov disj) t with inl _ => 0 | inr _ => 1 end.
 
-  Lemma split_ind_U (t : R) (u : U (clamp x y t)) : split_ind t = 0.
+  Lemma split_ind_U `{lem : ExcludedMiddle} `{ua : Univalence}
+      (U V : R -> HProp) (x y : R) (hxy : x ≤ y) (cov : forall t, x ≤ t -> t ≤ y -> (U ⊔ V) t)
+      (disj : forall t, x ≤ t -> t ≤ y -> U t -> V t -> Empty)
+      (t : R) (u : U (clamp x y t)) : split_ind U V x y hxy cov disj t = 0.
   Proof.
-    unfold split_ind. destruct (split_side t) as [_ | v]; [reflexivity |].
+    unfold split_ind. destruct (split_side U V x y hxy cov disj t) as [_ | v]; [reflexivity |].
     elim (disj _ (clamp_lo x y t) (clamp_hi x y t hxy) u v).
   Qed.
 
-  Lemma split_ind_V (t : R) (v : V (clamp x y t)) : split_ind t = 1.
+  Lemma split_ind_V `{lem : ExcludedMiddle} `{ua : Univalence}
+      (U V : R -> HProp) (x y : R) (hxy : x ≤ y) (cov : forall t, x ≤ t -> t ≤ y -> (U ⊔ V) t)
+      (disj : forall t, x ≤ t -> t ≤ y -> U t -> V t -> Empty)
+      (t : R) (v : V (clamp x y t)) : split_ind U V x y hxy cov disj t = 1.
   Proof.
-    unfold split_ind. destruct (split_side t) as [u | _]; [| reflexivity].
+    unfold split_ind. destruct (split_side U V x y hxy cov disj t) as [u | _]; [| reflexivity].
     elim (disj _ (clamp_lo x y t) (clamp_hi x y t hxy) u v).
   Qed.
 
   (** Where the clamp lands in an open on which the indicator is
       constant, the indicator is continuous. *)
-  Lemma split_ind_locally (W : R -> HProp) (oW : is_open W) (t : R) (w : W (clamp x y t))
-    (hW : forall s, W (clamp x y s) -> split_ind s = split_ind t)
-    : continuity_pt split_ind t.
+  Lemma split_ind_locally `{lem : ExcludedMiddle} `{ua : Univalence}
+      (U V : R -> HProp) (x y : R) (hxy : x ≤ y) (cov : forall t, x ≤ t -> t ≤ y -> (U ⊔ V) t)
+      (disj : forall t, x ≤ t -> t ≤ y -> U t -> V t -> Empty)
+      (W : R -> HProp) (oW : is_open W) (t : R) (w : W (clamp x y t))
+    (hW : forall s, W (clamp x y s) -> (split_ind U V x y hxy cov disj) s = (split_ind U V x y hxy cov disj) t)
+    : continuity_pt (split_ind U V x y hxy cov disj) t.
   Proof.
     intros eps peps.
     pose proof (fst (open_metric_iff Rdist W) oW _ w) as b. strip_truncations.
@@ -88,25 +94,32 @@ Section Split.
     exact peps.
   Qed.
 
-  Lemma split_ind_continuous : continuous_on split_ind x y.
+  Lemma split_ind_continuous `{lem : ExcludedMiddle} `{ua : Univalence}
+      (U V : R -> HProp) (oU : is_open U) (oV : is_open V) (x y : R) (hxy : x ≤ y)
+      (cov : forall t, x ≤ t -> t ≤ y -> (U ⊔ V) t)
+      (disj : forall t, x ≤ t -> t ≤ y -> U t -> V t -> Empty)
+      : continuous_on (split_ind U V x y hxy cov disj) x y.
   Proof.
-    intros t _ _. destruct (split_side t) as [u | v].
-    - apply (split_ind_locally U oU t u). intros s us.
-      exact (split_ind_U s us @ (split_ind_U t u)^).
-    - apply (split_ind_locally V oV t v). intros s vs.
-      exact (split_ind_V s vs @ (split_ind_V t v)^).
+    intros t _ _. destruct (split_side U V x y hxy cov disj t) as [u | v].
+    - apply (split_ind_locally U V x y hxy cov disj U oU t u). intros s us.
+      exact (split_ind_U U V x y hxy cov disj s us @ (split_ind_U U V x y hxy cov disj t u)^).
+    - apply (split_ind_locally U V x y hxy cov disj V oV t v). intros s vs.
+      exact (split_ind_V U V x y hxy cov disj s vs @ (split_ind_V U V x y hxy cov disj t v)^).
   Qed.
 
-  Theorem split_interval_empty (u : U x) (v : V y) : Empty.
+  Theorem split_interval_empty `{lem : ExcludedMiddle} `{ua : Univalence}
+      (U V : R -> HProp) (oU : is_open U) (oV : is_open V) (x y : R) (hxy : x ≤ y)
+      (cov : forall t, x ≤ t -> t ≤ y -> (U ⊔ V) t)
+      (disj : forall t, x ≤ t -> t ≤ y -> U t -> V t -> Empty) (u : U x) (v : V y) : Empty.
   Proof.
-    assert (e0 : split_ind x = 0).
-    { apply split_ind_U. exact (transport U (clamp_id x y x (Rle_refl x) hxy)^ u). }
-    assert (e1 : split_ind y = 1).
-    { apply split_ind_V. exact (transport V (clamp_id x y y hxy (Rle_refl y))^ v). }
-    assert (h0 : split_ind x ≤ 1 / 2) by (rewrite e0; linarith).
-    assert (h1 : 1 / 2 ≤ split_ind y) by (rewrite e1; linarith).
-    destruct (ivt_value split_ind x y (1 / 2) hxy split_ind_continuous h0 h1) as [c [_ e]].
-    revert e. unfold split_ind. destruct (split_side c); intro e.
+    assert (e0 : split_ind U V x y hxy cov disj x = 0).
+    { apply (split_ind_U U V x y hxy cov disj). exact (transport U (clamp_id x y x (Rle_refl x) hxy)^ u). }
+    assert (e1 : split_ind U V x y hxy cov disj y = 1).
+    { apply (split_ind_V U V x y hxy cov disj). exact (transport V (clamp_id x y y hxy (Rle_refl y))^ v). }
+    assert (h0 : split_ind U V x y hxy cov disj x ≤ 1 / 2) by (rewrite e0; linarith).
+    assert (h1 : 1 / 2 ≤ (split_ind U V x y hxy cov disj) y) by (rewrite e1; linarith).
+    destruct (ivt_value (split_ind U V x y hxy cov disj) x y (1 / 2) hxy (split_ind_continuous U V oU oV x y hxy cov disj) h0 h1) as [c [_ e]].
+    revert e. unfold split_ind. destruct (split_side U V x y hxy cov disj c); intro e.
     - refine (Rlt_irrefl 0 _). linarith.
     - refine (Rlt_irrefl 0 _). linarith.
   Qed.
@@ -118,10 +131,11 @@ End Split.
 Definition is_interval (S : R -> HProp) : Type
   := forall x y z, S x -> S y -> x ≤ z -> z ≤ y -> S z.
 
-Example is_interval_closed (a b : R) : is_interval (closed_interval a b)
+Example is_interval_closed `{ua : Univalence} (a b : R) : is_interval (closed_interval a b)
   := fun x y z sx sy p q => (Rle_trans _ _ _ (fst sx) p, Rle_trans _ _ _ q (snd sy)).
 
-Theorem interval_preconnected (S : R -> HProp) (hS : is_interval S) : IsPreconnected S.
+Theorem interval_preconnected `{lem : ExcludedMiddle} `{ua : Univalence}
+    (S : R -> HProp) (hS : is_interval S) : IsPreconnected S.
 Proof.
   intros U V oU oV cov disj x y sx sy u v.
   destruct (Rle_lt_dec x y) as [h | h].
@@ -132,29 +146,32 @@ Proof.
              (fun t a b q p => disj t (hS y x t sy sx a b) p q) v u).
 Qed.
 
-Corollary closed_interval_connected (a b : R) (hab : a ≤ b)
+Corollary closed_interval_connected `{lem : ExcludedMiddle} `{ua : Univalence}
+    (a b : R) (hab : a ≤ b)
   : IsConnectedSubset (closed_interval a b).
 Proof.
   exact (tr (a; (Rle_refl a, hab)), interval_preconnected _ (is_interval_closed a b)).
 Qed.
 
-Corollary real_line_connected : IsConnectedSubset (⊤ : R -> HProp).
+Corollary real_line_connected `{lem : ExcludedMiddle} `{ua : Univalence}
+    : IsConnectedSubset (⊤ : R -> HProp).
 Proof. exact (tr (0; tt), interval_preconnected ⊤ (fun _ _ _ _ _ _ _ => tt)). Qed.
 
 (** * 3. Path-connected subsets *)
 
 Section PathConnected.
 
-  Context {X : Type} `{Open X}.
-
-  Definition is_path (S : X -> HProp) (x y : X) (g : R -> X) : Type
+  Definition is_path `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Open X} (S : X -> HProp) (x y : X) (g : R -> X) : Type
     := IsContinuous g * (g 0 = x) * (g 1 = y) * (forall t, 0 ≤ t -> t ≤ 1 -> S (g t)).
 
-  Definition IsPathConnected (S : X -> HProp) : Type
+  Definition IsPathConnected `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Open X} (S : X -> HProp) : Type
     := merely {x : X & S x}
        * (forall x y, S x -> S y -> merely {g : R -> X & is_path S x y g}).
 
-  Theorem path_connected_connected (S : X -> HProp) (p : IsPathConnected S) : IsConnectedSubset S.
+  Theorem path_connected_connected `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Open X} (S : X -> HProp) (p : IsPathConnected S) : IsConnectedSubset S.
   Proof.
     refine (fst p, _). intros U V oU oV cov disj x y sx sy u v.
     pose proof (snd p x y sx sy) as g. strip_truncations.
@@ -171,13 +188,15 @@ Section PathConnected.
 End PathConnected.
 
 (** The clamped segment from [x] to [y]. *)
-Definition real_segment (x y : R) (t : R) : R := clamp (Rmin x y) (Rmax x y) (x + t * (y - x)).
+Definition real_segment `{lem : ExcludedMiddle} `{ua : Univalence}
+    (x y : R) (t : R) : R := clamp (Rmin x y) (Rmax x y) (x + t * (y - x)).
 
-Example real_segment_zero (x y : R)
+Example real_segment_zero `{lem : ExcludedMiddle} `{ua : Univalence} (x y : R)
   : real_segment x y 0 = clamp (Rmin x y) (Rmax x y) (x + 0 * (y - x))
   := idpath.
 
-Theorem interval_path_connected `{Funext} (S : R -> HProp) (hS : is_interval S)
+Theorem interval_path_connected `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{Funext} (S : R -> HProp) (hS : is_interval S)
   (i : merely {x : R & S x})
   : IsPathConnected S.
 Proof.
@@ -198,5 +217,3 @@ Proof.
     exact (hS _ _ _ (Rmin_case S x y sx sy) (Rmax_case S x y sx sy)
              (clamp_lo _ _ _) (clamp_hi _ _ _ le)).
 Qed.
-
-End Classical.

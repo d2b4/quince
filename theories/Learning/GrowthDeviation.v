@@ -40,19 +40,13 @@ From Quince.Learning Require Import SignAverage SignMassart Symmetrisation
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Labellings of the [2m] points *)
 
 Section Labellings.
 
-  Context {Z : Type} (err : nat -> Z -> HProp).
-
   (** [h_i] as a map to [Bool]: [true] on its error set. *)
-  Definition err_bool (i : nat) (w : Z) : Bool
+  Definition err_bool `{lem : ExcludedMiddle}
+      {Z : Type} (err : nat -> Z -> HProp) (i : nat) (w : Z) : Bool
     := match LEM (err i w) _ with inl _ => true | inr _ => false end.
 
   (** A label as a real number. *)
@@ -60,19 +54,24 @@ Section Labellings.
 
   Example bval_true : bval true = 1 := idpath.
 
-  Lemma loss01_bval (i : nat) (w : Z) : loss01 err i w = bval (err_bool i w).
+  Lemma loss01_bval `{lem : ExcludedMiddle}
+      {Z : Type} (err : nat -> Z -> HProp)
+      (i : nat) (w : Z) : loss01 err i w = bval (err_bool err i w).
   Proof. unfold loss01, rind, err_bool. destruct (LEM (err i w) _); reflexivity. Qed.
 
   (** The first [2m] points of the sample [y]. *)
-  Definition points (m : nat) (y : nat -> Z) : Fin (m + m) -> Z := fun j => y (fin_to_nat j).
+  Definition points
+      {Z : Type} (m : nat) (y : nat -> Z) : Fin (m + m) -> Z := fun j => y (fin_to_nat j).
 
   (** The labelling of those points by [h_i]. *)
-  Definition labelling (m : nat) (y : nat -> Z) (i : nat) : Fin (m + m) -> Bool
-    := fun j => err_bool i (points m y j).
+  Definition labelling `{lem : ExcludedMiddle}
+      {Z : Type} (err : nat -> Z -> HProp) (m : nat) (y : nat -> Z) (i : nat) : Fin (m + m) -> Bool
+    := fun j => (err_bool err) i (points m y j).
 
   (** The labellings the class realises on them, decided. *)
-  Definition realised_on (m : nat) (y : nat -> Z) (u : Fin (m + m) -> Bool) : Bool
-    := match LEM (realised err_bool (points m y) u) _ with inl _ => true | inr _ => false end.
+  Definition realised_on `{lem : ExcludedMiddle}
+      {Z : Type} (err : nat -> Z -> HProp) (m : nat) (y : nat -> Z) (u : Fin (m + m) -> Bool) : Bool
+    := match LEM (realised (err_bool err) (points m y) u) _ with inl _ => true | inr _ => false end.
 
   (** The vector [ℓ(z k) - ℓ(z (m + k))], [k < m], of a labelling. *)
   Definition gap_vec (m : nat) (u : Fin (m + m) -> Bool) (j : Fin m) : R
@@ -80,23 +79,28 @@ Section Labellings.
 
   (** Every realised set of labellings of [n] points has at most [T]
       members: the growth function bounded by a real number. *)
-  Definition GrowthBound (n : nat) (T : R) : Type
+  Definition GrowthBound `{lem : ExcludedMiddle}
+      {Z : Type} (err : nat -> Z -> HProp) (n : nat) (T : R) : Type
     := forall (c : Fin n -> Z) (A : (Fin n -> Bool) -> Bool),
-       (forall u, A u = true -> realised err_bool c u) -> INR (npatterns n A) ≤ T.
+       (forall u, A u = true -> realised (err_bool err) c u) -> INR (npatterns n A) ≤ T.
 
-  Example points_def (m : nat) (y : nat -> Z) (j : Fin (m + m)) : points m y j = y (fin_to_nat j)
+  Example points_def
+      {Z : Type} (m : nat) (y : nat -> Z) (j : Fin (m + m)) : points m y j = y (fin_to_nat j)
     := idpath.
 
-  Example labelling_def (m : nat) (y : nat -> Z) (i : nat) (j : Fin (m + m))
-    : labelling m y i j = err_bool i (y (fin_to_nat j))
+  Example labelling_def `{lem : ExcludedMiddle}
+      {Z : Type} (err : nat -> Z -> HProp) (m : nat) (y : nat -> Z) (i : nat) (j : Fin (m + m))
+    : labelling err m y i j = (err_bool err) i (y (fin_to_nat j))
     := idpath.
 
   (** With every point labelled [true], the gap vector is [1 - 1]. *)
   Example gap_vec_true : gap_vec 1 (fun _ => true) (inr tt) = 1 - 1 := idpath.
 
   (** Any bound at least [2^n] bounds the growth on [n] points. *)
-  Example growth_bound_all `{Funext} (n : nat) (T : R) (hT : INR (npatterns n (fun _ => true)) ≤ T)
-    : GrowthBound n T.
+  Example growth_bound_all `{lem : ExcludedMiddle} `{ua : Univalence}
+      {Z : Type} (err : nat -> Z -> HProp)
+      `{Funext} (n : nat) (T : R) (hT : INR (npatterns n (fun _ => true)) ≤ T)
+    : GrowthBound err n T.
   Proof.
     intros c A hA. refine (Rle_trans _ _ _ (INR_le _ _ _) hT).
     exact (npatterns_le n A _ (fun u _ => idpath)).
@@ -113,36 +117,44 @@ Section Labellings.
   Lemma fin_to_nat_finnat {n : nat} (u : FinNat n) : fin_to_nat (finnat_to_fin u) = u.1.
   Proof. exact (ap pr1 (path_finnat_to_fin_to_finnat u)). Qed.
 
-  Lemma labelling_at (m : nat) (y : nat -> Z) (i k : nat) (l : (k < m + m)%nat)
-    : sign_seq (labelling m y i) k = err_bool i (y k).
+  Lemma labelling_at `{lem : ExcludedMiddle}
+      {Z : Type} (err : nat -> Z -> HProp)
+      (m : nat) (y : nat -> Z) (i k : nat) (l : (k < m + m)%nat)
+    : sign_seq (labelling err m y i) k = (err_bool err) i (y k).
   Proof. rewrite (sign_seq_lt _ k l). unfold labelling, points. rewrite fin_to_nat_finnat. reflexivity. Qed.
 
   (** The gap vector of [h_i]'s labelling is that of its losses. *)
-  Lemma gap_vec_labelling (m : nat) (y : nat -> Z) (i : nat) (j : Fin m)
-    : gap_vec m (labelling m y i) j
+  Lemma gap_vec_labelling `{lem : ExcludedMiddle}
+      {Z : Type} (err : nat -> Z -> HProp) (m : nat) (y : nat -> Z) (i : nat) (j : Fin m)
+    : gap_vec m (labelling err m y i) j
       = loss01 err i (y (fin_to_nat j)) - loss01 err i (y (m + fin_to_nat j)%nat).
   Proof.
     pose proof (is_bounded_fin_to_nat j) as hj. unfold gap_vec.
-    rewrite (labelling_at m y i (fin_to_nat j)), (labelling_at m y i (m + fin_to_nat j)%nat), !loss01_bval;
+    rewrite (labelling_at err m y i (fin_to_nat j)), (labelling_at err m y i (m + fin_to_nat j)%nat), !(loss01_bval err);
       [reflexivity | exact _ | exact _].
   Qed.
 
-  Lemma bval_unit (b : Bool) : (0 ≤ bval b) * (bval b ≤ 1).
+  Lemma bval_unit `{ua : Univalence} (b : Bool) : (0 ≤ bval b) * (bval b ≤ 1).
   Proof.
     destruct b; cbn; split; first [exact Rlt_0_1 | exact (Rle_refl _) | exact (Rlt_le_incl _ _ Rlt_0_1)].
   Qed.
 
-  Lemma gap_vec_unit (m : nat) (u : Fin (m + m) -> Bool) (j : Fin m) : Rabs (gap_vec m u j) ≤ 1.
+  Lemma gap_vec_unit `{lem : ExcludedMiddle} `{ua : Univalence}
+      (m : nat) (u : Fin (m + m) -> Bool) (j : Fin m) : Rabs (gap_vec m u j) ≤ 1.
   Proof.
     unfold gap_vec. destruct (bval_unit (sign_seq u (fin_to_nat j))) as [a0 a1].
     destruct (bval_unit (sign_seq u (m + fin_to_nat j)%nat)) as [b0 b1]. apply Rabs_le; linarith.
   Qed.
 
-  Lemma labelling_realised (m : nat) (y : nat -> Z) (i : nat) : realised_on m y (labelling m y i) = true.
+  Lemma labelling_realised `{lem : ExcludedMiddle}
+      {Z : Type} (err : nat -> Z -> HProp)
+      (m : nat) (y : nat -> Z) (i : nat) : realised_on err m y (labelling err m y i) = true.
   Proof. unfold realised_on. destruct (LEM _ _) as [_ | n]; [reflexivity |]. elim (n (tr (i; fun j => idpath))). Qed.
 
-  Lemma realised_on_true (m : nat) (y : nat -> Z) (u : Fin (m + m) -> Bool) (h : realised_on m y u = true)
-    : realised err_bool (points m y) u.
+  Lemma realised_on_true `{lem : ExcludedMiddle}
+      {Z : Type} (err : nat -> Z -> HProp)
+      (m : nat) (y : nat -> Z) (u : Fin (m + m) -> Bool) (h : realised_on err m y u = true)
+    : realised (err_bool err) (points m y) u.
   Proof. unfold realised_on in h. destruct (LEM _ _) as [r | _]; [exact r | elim (false_ne_true h)]. Qed.
 
 End Labellings.
@@ -156,7 +168,8 @@ Qed.
 
 (** * 2. The sign average for one sample *)
 
-Lemma sqrt_over (a L : R) (ha : 0 < a) (hL : 0 ≤ L) : / a * sqrt (2 * a * L) = sqrt (2 * L / a).
+Lemma sqrt_over `{lem : ExcludedMiddle} `{ua : Univalence}
+    (a L : R) (ha : 0 < a) (hL : 0 ≤ L) : / a * sqrt (2 * a * L) = sqrt (2 * L / a).
 Proof.
   assert (hq : 0 ≤ 2 * L / a)
     by exact (Rmult_le_pos _ _ (Rmult_le_pos _ _ (Rlt_le_incl _ _ Rlt_0_2) hL) (Rlt_le_incl _ _ (Rinv_pos _ ha))).
@@ -170,14 +183,13 @@ Qed.
 
 Section Sample.
 
-  Context {Z : Type} (err : nat -> Z -> HProp).
-
   (** For one sample [y], the signed gap averaged over the signs is at
       most [√(2 ln (2T) / m)] when the class realises at most [T]
       labellings of [y 0, ..., y (2m - 1)]: the signed vectors are the
       [gap_vec] of those labellings, and Massart's inequality bounds
       their maximum. *)
-  Theorem signed_growth (m : nat) (hm : (0 < m)%nat) (y : nat -> Z) (T : R)
+  Theorem signed_growth `{lem : ExcludedMiddle} `{ua : Univalence}
+      {Z : Type} (err : nat -> Z -> HProp) (m : nat) (hm : (0 < m)%nat) (y : nat -> Z) (T : R)
     (hT : GrowthBound err (m + m) T)
     : expect (sign_space m) (fun t => seq_signed (loss01 err) Rabs m t y) ≤ sqrt (2 * ln (2 * T) / INR m).
   Proof.
@@ -220,15 +232,17 @@ Section Sample.
 
   (** Lemma 6.10 as a real bound: VC dimension [0 < d <= n] bounds the
       growth on [n] points by [(en/d)^d]. *)
-  Lemma growth_bound_of_vcdim (d : nat) (hv : VCdimLe (err_bool err) d) (n : nat) (hd : (0 < d)%nat)
+  Lemma growth_bound_of_vcdim `{lem : ExcludedMiddle} `{ua : Univalence}
+      {Z : Type} (err : nat -> Z -> HProp)
+      (d : nat) (hv : VCdimLe (err_bool err) d) (n : nat) (hd : (0 < d)%nat)
     (hdn : (d <= n)%nat)
     : GrowthBound err n (pow (exp 1 * INR n / INR d) d).
   Proof. intros c A hA. exact (growth_of_vcdim_pow (err_bool err) d hv n hd hdn c A hA). Qed.
 
   (** A bound on the growth function in [nat] is a real one. *)
-  Lemma growth_bound_of_le (n t : nat) (hg : GrowthLe (err_bool err) n t) : GrowthBound err n (INR t).
+  Lemma growth_bound_of_le `{lem : ExcludedMiddle} `{ua : Univalence}
+      {Z : Type} (err : nat -> Z -> HProp)
+      (n t : nat) (hg : GrowthLe (err_bool err) n t) : GrowthBound err n (INR t).
   Proof. intros c A hA. exact (INR_le _ _ (hg c A hA)). Qed.
 
 End Sample.
-
-End Classical.

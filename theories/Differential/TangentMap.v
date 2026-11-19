@@ -26,51 +26,77 @@ From Quince.Differential Require Import Atlas SmoothMap Tangent.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section TangentMap.
-
-  Context `{Funext} {M N : Type} `{Open M} `{Open N} {n m : nat} {I J : Type}
-    (Uc : I -> M -> HProp) (phi : I -> M -> fvec (R := R) n) (psi : I -> fvec (R := R) n -> M)
-    (Vc : I -> fvec (R := R) n -> HProp) `{AM : !IsSmoothAtlas Uc phi psi Vc}
-    (Uc' : J -> N -> HProp) (phi' : J -> N -> fvec (R := R) m) (psi' : J -> fvec (R := R) m -> N)
-    (Vc' : J -> fvec (R := R) m -> HProp) `{AN : !IsSmoothAtlas Uc' phi' psi' Vc'}
-    (F : M -> N) (hF : IsSmoothMap psi Vc Uc' phi' F).
 
   (** * 1. Smooth functions along a smooth map *)
 
-  Definition smooth_after (g : smooth_function psi' Vc') : smooth_function psi Vc
+  Definition smooth_after `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {M N : Type} `{H0 : Open M} `{H1 : Open N} {n m : nat} {I J : Type}
+      (Uc : I -> M -> HProp) (phi : I -> M -> fvec (R := R) n) (psi : I -> fvec (R := R) n -> M)
+      (Vc : I -> fvec (R := R) n -> HProp) `{AM : !IsSmoothAtlas Uc phi psi Vc}
+      (Uc' : J -> N -> HProp) (phi' : J -> N -> fvec (R := R) m) (psi' : J -> fvec (R := R) m -> N)
+      (Vc' : J -> fvec (R := R) m -> HProp) `{AN : !IsSmoothAtlas Uc' phi' psi' Vc'} (F : M -> N)
+      (hF : IsSmoothMap psi Vc Uc' phi' F) (g : smooth_function psi' Vc') : smooth_function psi Vc
     := (fun x => g.1 (F x); issmoothfunction_compose Uc phi psi Vc Uc' phi' psi' Vc' F hF g.1 g.2).
 
-  Example smooth_after_at (g : smooth_function psi' Vc') (x : M)
-    : (smooth_after g).1 x = g.1 (F x)
+  Example smooth_after_at `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {M N : Type} `{H0 : Open M} `{H1 : Open N} {n m : nat} {I J : Type}
+      (Uc : I -> M -> HProp) (phi : I -> M -> fvec (R := R) n) (psi : I -> fvec (R := R) n -> M)
+      (Vc : I -> fvec (R := R) n -> HProp) `{AM : !IsSmoothAtlas Uc phi psi Vc}
+      (Uc' : J -> N -> HProp) (phi' : J -> N -> fvec (R := R) m) (psi' : J -> fvec (R := R) m -> N)
+      (Vc' : J -> fvec (R := R) m -> HProp) `{AN : !IsSmoothAtlas Uc' phi' psi' Vc'} (F : M -> N)
+      (hF : IsSmoothMap psi Vc Uc' phi' F) (g : smooth_function psi' Vc') (x : M)
+    : (smooth_after Uc phi psi Vc Uc' phi' psi' Vc' F hF g).1 x = g.1 (F x)
     := idpath.
 
   (** * 2. The tangent map *)
 
   (** [T_p F X = (g ↦ X (g ∘ F))]. *)
-  Definition tangent_map (p : M) (X : tangent_space psi Vc p) : tangent_space psi' Vc' (F p).
+  Definition tangent_map `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {M N : Type} `{H0 : Open M} `{H1 : Open N} {n m : nat} {I J : Type}
+      (Uc : I -> M -> HProp) (phi : I -> M -> fvec (R := R) n) (psi : I -> fvec (R := R) n -> M)
+      (Vc : I -> fvec (R := R) n -> HProp) `{AM : !IsSmoothAtlas Uc phi psi Vc}
+      (Uc' : J -> N -> HProp) (phi' : J -> N -> fvec (R := R) m) (psi' : J -> fvec (R := R) m -> N)
+      (Vc' : J -> fvec (R := R) m -> HProp) `{AN : !IsSmoothAtlas Uc' phi' psi' Vc'} (F : M -> N)
+      (hF : IsSmoothMap psi Vc Uc' phi' F)
+      (p : M) (X : tangent_space psi Vc p) : tangent_space psi' Vc' (F p).
   Proof.
-    exists (fun g => X.1 (smooth_after g)). split.
-    - intros f g a b hfg. exact (fst X.2 (smooth_after f) (smooth_after g) a b _).
-    - intros f g hfg. exact (snd X.2 (smooth_after f) (smooth_after g) _).
+    exists (fun g => X.1 (smooth_after Uc phi psi Vc Uc' phi' psi' Vc' F hF g)). split.
+    - intros f g a b hfg. exact (fst X.2 (smooth_after Uc phi psi Vc Uc' phi' psi' Vc' F hF f) (smooth_after Uc phi psi Vc Uc' phi' psi' Vc' F hF g) a b _).
+    - intros f g hfg. exact (snd X.2 (smooth_after Uc phi psi Vc Uc' phi' psi' Vc' F hF f) (smooth_after Uc phi psi Vc Uc' phi' psi' Vc' F hF g) _).
   Defined. (* computes: the Example tangent_map_at *)
 
-  Example tangent_map_at (p : M) (X : tangent_space psi Vc p) (g : smooth_function psi' Vc')
-    : (tangent_map p X).1 g = X.1 (smooth_after g)
+  Example tangent_map_at `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {M N : Type} `{H0 : Open M} `{H1 : Open N} {n m : nat} {I J : Type}
+      (Uc : I -> M -> HProp) (phi : I -> M -> fvec (R := R) n) (psi : I -> fvec (R := R) n -> M)
+      (Vc : I -> fvec (R := R) n -> HProp) `{AM : !IsSmoothAtlas Uc phi psi Vc}
+      (Uc' : J -> N -> HProp) (phi' : J -> N -> fvec (R := R) m) (psi' : J -> fvec (R := R) m -> N)
+      (Vc' : J -> fvec (R := R) m -> HProp) `{AN : !IsSmoothAtlas Uc' phi' psi' Vc'} (F : M -> N)
+      (hF : IsSmoothMap psi Vc Uc' phi' F)
+      (p : M) (X : tangent_space psi Vc p) (g : smooth_function psi' Vc')
+    : (tangent_map Uc phi psi Vc Uc' phi' psi' Vc' F hF p X).1 g = X.1 (smooth_after Uc phi psi Vc Uc' phi' psi' Vc' F hF g)
     := idpath.
 
-  Lemma tangent_map_plus (p : M) (X Y : tangent_space psi Vc p)
-    : tangent_map p (tangent_plus psi Vc p X Y)
-      = tangent_plus psi' Vc' (F p) (tangent_map p X) (tangent_map p Y).
+  Lemma tangent_map_plus `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {M N : Type} `{H0 : Open M} `{H1 : Open N} {n m : nat} {I J : Type}
+      (Uc : I -> M -> HProp) (phi : I -> M -> fvec (R := R) n) (psi : I -> fvec (R := R) n -> M)
+      (Vc : I -> fvec (R := R) n -> HProp) `{AM : !IsSmoothAtlas Uc phi psi Vc}
+      (Uc' : J -> N -> HProp) (phi' : J -> N -> fvec (R := R) m) (psi' : J -> fvec (R := R) m -> N)
+      (Vc' : J -> fvec (R := R) m -> HProp) `{AN : !IsSmoothAtlas Uc' phi' psi' Vc'} (F : M -> N)
+      (hF : IsSmoothMap psi Vc Uc' phi' F) (p : M) (X Y : tangent_space psi Vc p)
+    : tangent_map Uc phi psi Vc Uc' phi' psi' Vc' F hF p (tangent_plus psi Vc p X Y)
+      = tangent_plus psi' Vc' (F p) (tangent_map Uc phi psi Vc Uc' phi' psi' Vc' F hF p X) (tangent_map Uc phi psi Vc Uc' phi' psi' Vc' F hF p Y).
   Proof. apply path_tangent_space. intro g. reflexivity. Qed.
 
-  Lemma tangent_map_scale (p : M) (c : R) (X : tangent_space psi Vc p)
-    : tangent_map p (tangent_scale psi Vc p c X)
-      = tangent_scale psi' Vc' (F p) c (tangent_map p X).
+  Lemma tangent_map_scale `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {M N : Type} `{H0 : Open M} `{H1 : Open N} {n m : nat} {I J : Type}
+      (Uc : I -> M -> HProp) (phi : I -> M -> fvec (R := R) n) (psi : I -> fvec (R := R) n -> M)
+      (Vc : I -> fvec (R := R) n -> HProp) `{AM : !IsSmoothAtlas Uc phi psi Vc}
+      (Uc' : J -> N -> HProp) (phi' : J -> N -> fvec (R := R) m) (psi' : J -> fvec (R := R) m -> N)
+      (Vc' : J -> fvec (R := R) m -> HProp) `{AN : !IsSmoothAtlas Uc' phi' psi' Vc'} (F : M -> N)
+      (hF : IsSmoothMap psi Vc Uc' phi' F) (p : M) (c : R) (X : tangent_space psi Vc p)
+    : tangent_map Uc phi psi Vc Uc' phi' psi' Vc' F hF p (tangent_scale psi Vc p c X)
+      = tangent_scale psi' Vc' (F p) c (tangent_map Uc phi psi Vc Uc' phi' psi' Vc' F hF p X).
   Proof. apply path_tangent_space. intro g. reflexivity. Qed.
 
 End TangentMap.
@@ -79,17 +105,11 @@ End TangentMap.
 
 Section Functorial.
 
-  Context `{Funext} {M N P : Type} `{Open M} `{Open N} `{Open P}
-    {n m l : nat} {I J L : Type}
-    (Uc : I -> M -> HProp) (phi : I -> M -> fvec (R := R) n) (psi : I -> fvec (R := R) n -> M)
-    (Vc : I -> fvec (R := R) n -> HProp) `{AM : !IsSmoothAtlas Uc phi psi Vc}
-    (Uc' : J -> N -> HProp) (phi' : J -> N -> fvec (R := R) m) (psi' : J -> fvec (R := R) m -> N)
-    (Vc' : J -> fvec (R := R) m -> HProp) `{AN : !IsSmoothAtlas Uc' phi' psi' Vc'}
-    (Uc'' : L -> P -> HProp) (phi'' : L -> P -> fvec (R := R) l)
-    (psi'' : L -> fvec (R := R) l -> P) (Vc'' : L -> fvec (R := R) l -> HProp)
-    `{AP : !IsSmoothAtlas Uc'' phi'' psi'' Vc''}.
-
-  Lemma tangent_map_idmap (hid : IsSmoothMap psi Vc Uc phi idmap) (p : M)
+  Lemma tangent_map_idmap `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {M : Type} `{H0 : Open M} {n : nat} {I : Type} (Uc : I -> M -> HProp)
+      (phi : I -> M -> fvec (R := R) n) (psi : I -> fvec (R := R) n -> M)
+      (Vc : I -> fvec (R := R) n -> HProp) `{AM : !IsSmoothAtlas Uc phi psi Vc}
+      (hid : IsSmoothMap psi Vc Uc phi idmap) (p : M)
     (X : tangent_space psi Vc p)
     : tangent_map Uc phi psi Vc Uc phi psi Vc idmap hid p X = X.
   Proof.
@@ -98,7 +118,17 @@ Section Functorial.
   Qed.
 
   (** [T_p (G ∘ F) = T_{F p} G ∘ T_p F]. *)
-  Theorem tangent_map_compose (F : M -> N) (G : N -> P) (hF : IsSmoothMap psi Vc Uc' phi' F)
+  Theorem tangent_map_compose `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {M N P : Type} `{H0 : Open M} `{H1 : Open N} `{H2 : Open P} {n m l : nat}
+      {I J L : Type} (Uc : I -> M -> HProp) (phi : I -> M -> fvec (R := R) n)
+      (psi : I -> fvec (R := R) n -> M) (Vc : I -> fvec (R := R) n -> HProp)
+      `{AM : !IsSmoothAtlas Uc phi psi Vc} (Uc' : J -> N -> HProp)
+      (phi' : J -> N -> fvec (R := R) m) (psi' : J -> fvec (R := R) m -> N)
+      (Vc' : J -> fvec (R := R) m -> HProp) `{AN : !IsSmoothAtlas Uc' phi' psi' Vc'}
+      (Uc'' : L -> P -> HProp) (phi'' : L -> P -> fvec (R := R) l)
+      (psi'' : L -> fvec (R := R) l -> P) (Vc'' : L -> fvec (R := R) l -> HProp)
+      `{AP : !IsSmoothAtlas Uc'' phi'' psi'' Vc''}
+      (F : M -> N) (G : N -> P) (hF : IsSmoothMap psi Vc Uc' phi' F)
     (hG : IsSmoothMap psi' Vc' Uc'' phi'' G)
     (hGF : IsSmoothMap psi Vc Uc'' phi'' (fun x => G (F x))) (p : M)
     (X : tangent_space psi Vc p)
@@ -111,5 +141,3 @@ Section Functorial.
   Qed.
 
 End Functorial.
-
-End Classical.

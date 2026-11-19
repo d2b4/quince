@@ -46,14 +46,10 @@ From Quince.Differential Require Import CkOn CkOnCompose.
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Lowering the order of a family *)
 
-Lemma isiteratedpartialson_le {n : nat} (U : fvec (R := R) n -> HProp) (K L : nat)
+Lemma isiteratedpartialson_le `{lem : ExcludedMiddle} `{ua : Univalence}
+    {n : nat} (U : fvec (R := R) n -> HProp) (K L : nat)
   (f : fvec (R := R) n -> R) (P : list (Fin n) -> fvec (R := R) n -> R)
   (hL : (L <= K)%nat) (hP : IsIteratedPartialsOn U K f P) : IsIteratedPartialsOn U L f P.
 Proof. split; [exact (fst hP)|]. intros w hw. exact (snd hP w (lt_lt_leq_trans hw hL)). Qed.
@@ -62,12 +58,14 @@ Proof. split; [exact (fst hP)|]. intros w hw. exact (snd hP w (lt_lt_leq_trans h
 
 (** The values at [w] and [y] of the families of [f] of order
     [length w]. *)
-Definition SmoothValue {n : nat} (U : fvec (R := R) n -> HProp) (f : fvec (R := R) n -> R)
+Definition SmoothValue `{lem : ExcludedMiddle} `{ua : Univalence}
+    {n : nat} (U : fvec (R := R) n -> HProp) (f : fvec (R := R) n -> R)
   (w : list (Fin n)) (y : fvec (R := R) n) : Type
   := {v : R & merely {P : list (Fin n) -> fvec (R := R) n -> R
                       & prod (IsIteratedPartialsOn U (length w) f P) (P w y = v)}}.
 
-Example smoothvalue_at {n : nat} (U : fvec (R := R) n -> HProp) (f : fvec (R := R) n -> R)
+Example smoothvalue_at `{lem : ExcludedMiddle} `{ua : Univalence}
+    {n : nat} (U : fvec (R := R) n -> HProp) (f : fvec (R := R) n -> R)
   (w : list (Fin n)) (y : fvec (R := R) n)
   : SmoothValue U f w y
     = {v : R & merely {P : list (Fin n) -> fvec (R := R) n -> R
@@ -75,7 +73,8 @@ Example smoothvalue_at {n : nat} (U : fvec (R := R) n -> HProp) (f : fvec (R := 
   := idpath.
 
 (** On [U] there is at most one such value. *)
-Lemma ishprop_smoothvalue {n : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
+Lemma ishprop_smoothvalue `{lem : ExcludedMiddle} `{ua : Univalence}
+    {n : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
   (f : fvec (R := R) n -> R) (w : list (Fin n)) (y : fvec n) (u : U y)
   : IsHProp (SmoothValue U f w y).
 Proof.
@@ -87,14 +86,16 @@ Proof.
 Qed.
 
 (** And at least one, when [f] is [Cᴷ] for every [K]. *)
-Definition smooth_value {n : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
+Definition smooth_value `{lem : ExcludedMiddle} `{ua : Univalence}
+    {n : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
   (f : fvec (R := R) n -> R) (hall : forall K, IsCkOn U K f) (w : list (Fin n))
   (y : fvec (R := R) n) (u : U y) : SmoothValue U f w y
   := @Trunc_rec _ _ _ (ishprop_smoothvalue U oU f w y u)
        (fun hP => (hP.1 w y; tr (hP.1; (fst hP.2, idpath)))) (hall (length w)).
 
 (** A family given outright gives its own value. *)
-Example smooth_value_tr {n : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
+Example smooth_value_tr `{lem : ExcludedMiddle} `{ua : Univalence}
+    {n : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
   (f : fvec (R := R) n -> R) (P : list (Fin n) -> fvec (R := R) n -> R)
   (hP : forall K, prod (IsIteratedPartialsOn U K f P) (PartialsContinuousOn U K P))
   (w : list (Fin n)) (y : fvec (R := R) n) (u : U y)
@@ -103,10 +104,9 @@ Example smooth_value_tr {n : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec
 
 Section SmoothOn.
 
-  Context `{Funext}.
-
   (** The glued family: [smooth_value] on [U], [0] off it. *)
-  Definition smooth_family {n : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
+  Definition smooth_family `{lem : ExcludedMiddle} `{ua : Univalence}
+      {n : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
     (f : fvec (R := R) n -> R) (hall : forall K, IsCkOn U K f)
     : list (Fin n) -> fvec (R := R) n -> R
     := fun w y => match LEM (U y) _ with
@@ -114,7 +114,8 @@ Section SmoothOn.
                   | inr _ => 0
                   end.
 
-  Example smooth_family_at {n : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
+  Example smooth_family_at `{lem : ExcludedMiddle} `{ua : Univalence}
+      {n : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
     (f : fvec (R := R) n -> R) (hall : forall K, IsCkOn U K f) (w : list (Fin n))
     (y : fvec (R := R) n)
     : smooth_family U oU f hall w y
@@ -125,7 +126,8 @@ Section SmoothOn.
     := idpath.
 
   (** On [U] the glued family agrees with every family up to its order. *)
-  Lemma smooth_family_agree {n : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
+  Lemma smooth_family_agree `{lem : ExcludedMiddle} `{ua : Univalence}
+      {n : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
     (f : fvec (R := R) n -> R) (hall : forall K, IsCkOn U K f) (K : nat)
     (P : list (Fin n) -> fvec (R := R) n -> R) (hP : IsIteratedPartialsOn U K f P)
     (w : list (Fin n)) (hw : (length w <= K)%nat) (y : fvec n) (u : U y)
@@ -141,7 +143,8 @@ Section SmoothOn.
   (** A map that is [Cᴷ] on [U] for every [K] is smooth there: the
       glued family serves for every order, since near each point of
       [U] it agrees with a family of that order. *)
-  Theorem smooth_family_spec {n : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
+  Theorem smooth_family_spec `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {n : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
     (f : fvec (R := R) n -> R) (hall : forall K, IsCkOn U K f) (K : nat)
     : prod (IsIteratedPartialsOn U K f (smooth_family U oU f hall))
            (PartialsContinuousOn U K (smooth_family U oU f hall)).
@@ -167,25 +170,30 @@ Section SmoothOn.
       exact (smooth_family_agree U oU f hall K P hP (i :: w) hw (y + k) (hr k hk))^.
   Qed.
 
-  Theorem issmoothon_of_isckon {n : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
+  Theorem issmoothon_of_isckon `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {n : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
     (f : fvec (R := R) n -> R) (hall : forall K, IsCkOn U K f) : IsSmoothOn U f.
   Proof. exact (tr (smooth_family U oU f hall; smooth_family_spec U oU f hall)). Qed.
 
-  Theorem issmoothon_iff_isckon {n : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
+  Theorem issmoothon_iff_isckon `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {n : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
     (f : fvec (R := R) n -> R) : IsSmoothOn U f <-> forall K, IsCkOn U K f.
   Proof. split; [exact (issmoothon_isckon U f) | exact (issmoothon_of_isckon U oU f)]. Qed.
 
   (** * 3. Closure of smooth maps *)
 
-  Lemma issmoothon_const {n : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U) (c : R)
+  Lemma issmoothon_const `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {n : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U) (c : R)
     : IsSmoothOn U (fun _ : fvec (R := R) n => c).
   Proof. exact (issmoothon_of_isckon U oU _ (fun K => isckon_const U oU K c)). Qed.
 
-  Lemma issmoothon_coord {n : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
+  Lemma issmoothon_coord `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {n : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
     (i : Fin n) : IsSmoothOn U (fun y => y i).
   Proof. exact (issmoothon_of_isckon U oU _ (fun K => isckon_coord U oU K i)). Qed.
 
-  Lemma issmoothon_plus {n : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
+  Lemma issmoothon_plus `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {n : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
     (f g : fvec (R := R) n -> R) (hf : IsSmoothOn U f) (hg : IsSmoothOn U g)
     : IsSmoothOn U (fun y => f y + g y).
   Proof.
@@ -193,7 +201,8 @@ Section SmoothOn.
              (issmoothon_isckon U f hf K) (issmoothon_isckon U g hg K))).
   Qed.
 
-  Lemma issmoothon_mult {n : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
+  Lemma issmoothon_mult `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {n : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
     (f g : fvec (R := R) n -> R) (hf : IsSmoothOn U f) (hg : IsSmoothOn U g)
     : IsSmoothOn U (fun y => f y * g y).
   Proof.
@@ -203,7 +212,8 @@ Section SmoothOn.
 
   (** Sjamaar's Theorem B.2 for [C^∞]: [g ∘ f] is smooth on [U] for [f]
       smooth on [U] mapping it into [V] and [g] smooth on [V]. *)
-  Theorem issmoothon_compose {n m : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
+  Theorem issmoothon_compose `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {n m : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
     (V : fvec (R := R) m -> HProp) (oV : IsOpenVec V)
     (f : fvec (R := R) n -> fvec (R := R) m) (g : fvec (R := R) m -> R)
     (hfU : MapsInto U V f) (hf : IsSmoothMapOn U f) (hg : IsSmoothOn V g)
@@ -213,7 +223,8 @@ Section SmoothOn.
              (fun i => issmoothon_isckon U _ (hf i) K) (issmoothon_isckon V g hg K))).
   Qed.
 
-  Theorem issmoothmapon_compose {n m k : nat} (U : fvec (R := R) n -> HProp)
+  Theorem issmoothmapon_compose `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {n m k : nat} (U : fvec (R := R) n -> HProp)
     (oU : IsOpenVec U) (V : fvec (R := R) m -> HProp) (oV : IsOpenVec V)
     (f : fvec (R := R) n -> fvec (R := R) m) (g : fvec (R := R) m -> fvec (R := R) k)
     (hfU : MapsInto U V f) (hf : IsSmoothMapOn U f) (hg : IsSmoothMapOn V g)
@@ -221,5 +232,3 @@ Section SmoothOn.
   Proof. intro i. exact (issmoothon_compose U oU V oV f (fun w => g w i) hfU hf (hg i)). Qed.
 
 End SmoothOn.
-
-End Classical.

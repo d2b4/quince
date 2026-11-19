@@ -59,24 +59,19 @@ From Quince.DeepLearning Require Import ExpSystem ExpPotential.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance isinnerproduct_dot.
 
 (** * 1. The quadratic form on the span *)
 
 Section Existence.
 
-  Context `{Funext} {d N : nat} (X : Fin N -> fvec (R := R) d)
-    (alpha beta : Fin N -> R) (ha : forall i, 0 < alpha i) (hb : forall i, 0 < beta i).
-
-  #[local] Instance open_E : Open (fvec (R := R) d) := open_metric (inner_dist dot).
+  #[local] Instance open_E `{lem : ExcludedMiddle} `{ua : Univalence}
+      {d : nat} : Open (fvec (R := R) d) := open_metric (inner_dist dot).
   #[local] Existing Instance open_R.
 
-  Lemma continuous_dot_r (z : fvec (R := R) d) : IsContinuous (fun w : fvec (R := R) d => dot w z).
+  Lemma continuous_dot_r `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {d : nat}
+      (z : fvec (R := R) d) : IsContinuous (fun w : fvec (R := R) d => dot w z).
   Proof.
     apply (continuous_of_gradient _ (fun _ => z)). intro w.
     assert (e : (fun y : fvec (R := R) d => dot z y) = (fun y => dot y z))
@@ -84,14 +79,17 @@ Section Existence.
     rewrite <- e. exact (grad_dot z w).
   Qed.
 
-  Lemma continuous_dot_self : IsContinuous (fun w : fvec (R := R) d => dot w w).
+  Lemma continuous_dot_self `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {d : nat} : IsContinuous (fun w : fvec (R := R) d => dot w w).
   Proof. exact (continuous_of_gradient _ _ (fun w => grad_sq w)). Qed.
 
   #[local] Existing Instance R_decpaths.
 
   (** The span is the set of vectors orthogonal to every [z] orthogonal
       to the points, an intersection of closed sets. *)
-  Lemma closed_span : closed (fun w => Build_HProp (span X w)).
+  Lemma closed_span `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {d N : nat} (X : Fin N -> fvec (R := R) d)
+      : closed (fun w => Build_HProp (span X w)).
   Proof.
     refine (closed_iff (inner_dist dot) _ _
               (closed_forall (inner_dist dot)
@@ -102,7 +100,8 @@ Section Existence.
   Qed.
 
   (** A vector with [⟨w, w⟩ ≤ r] lies in the ball of radius [|r| + 1]. *)
-  Lemma ball_of_dot_le (w : fvec (R := R) d) (r : R) (h : dot w w ≤ r)
+  Lemma ball_of_dot_le `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {d : nat} (w : fvec (R := R) d) (r : R) (h : dot w w ≤ r)
     : ball (inner_dist dot) (fun _ => 0) (Rabs r + 1) w.
   Proof.
     change (inner_norm dot ((fun _ => 0) + - w) < Rabs r + 1).
@@ -119,22 +118,24 @@ Section Existence.
     linarith.
   Qed.
 
-  Lemma compact_span_ball (r : R)
+  Lemma compact_span_ball `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {d N : nat} (X : Fin N -> fvec (R := R) d) (r : R)
     : IsCompact (fun w => Build_HProp (span X w * (dot w w ≤ r))).
   Proof.
     apply (snd (heine_borel_euclid d _)). split.
-    - exact (closed_and (inner_dist dot) _ _ closed_span
+    - exact (closed_and (inner_dist dot) _ _ (closed_span X)
                (closed_sublevel (inner_dist dot) _ continuous_dot_self r)).
     - refine (tr (Rabs r + 1; fun w k => ball_of_dot_le w r (snd k))).
   Qed.
 
-  Theorem span_quad_lower
+  Theorem span_quad_lower `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {d N : nat} (X : Fin N -> fvec (R := R) d)
     : merely {c : R & (0 < c) * (forall w, span X w -> c * dot w w ≤ data_quad X w)}%type.
   Proof.
     set (S := fun w => Build_HProp (span X w * (dot w w = 1))).
     assert (cS : IsCompact S).
     { apply (snd (heine_borel_euclid d _)). split.
-      - exact (closed_and (inner_dist dot) _ _ closed_span
+      - exact (closed_and (inner_dist dot) _ _ (closed_span X)
                  (closed_level_eq (inner_dist dot) _ continuous_dot_self 1)).
       - refine (tr (Rabs 1 + 1; fun w k => ball_of_dot_le w 1 _)).
         rewrite (snd k). exact (Rle_refl _). }
@@ -182,11 +183,13 @@ Section Existence.
 
   (** * 2. Sublevel sets are bounded *)
 
-  Theorem pot_sublevel_bounded
+  Theorem pot_sublevel_bounded `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {d N : nat} (X : Fin N -> fvec (R := R) d) (alpha beta : Fin N -> R)
+      (ha : forall i, 0 < alpha i) (hb : forall i, 0 < beta i)
     : merely {r : R & forall w, span X w -> exp_pot X alpha beta w ≤ exp_pot X alpha beta 0
                               -> dot w w ≤ r}.
   Proof.
-    pose proof span_quad_lower as e. strip_truncations. destruct e as [c [hc lc]].
+    pose proof (span_quad_lower X) as e. strip_truncations. destruct e as [c [hc lc]].
     set (B := exp_pot X alpha beta 0 + sum_fin N (fun i => term_const (alpha i) (beta i))).
     set (Q := sum_fin N (fun i => B / alpha i * (B / alpha i))).
     refine (tr (/ c * Q; fun w sw hF => _)).
@@ -224,18 +227,20 @@ Section Existence.
 
   (** * 3. The minimum and Lemma 17 *)
 
-  Theorem pot_min_exists
+  Theorem pot_min_exists `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {d N : nat} (X : Fin N -> fvec (R := R) d) (alpha beta : Fin N -> R)
+      (ha : forall i, 0 < alpha i) (hb : forall i, 0 < beta i)
     : merely {m : fvec (R := R) d & span X m
                 * (forall w, span X w -> exp_pot X alpha beta m ≤ exp_pot X alpha beta w)}%type.
   Proof.
-    pose proof pot_sublevel_bounded as e. strip_truncations. destruct e as [r hr].
+    pose proof (pot_sublevel_bounded X alpha beta ha hb) as e. strip_truncations. destruct e as [r hr].
     set (K := fun w => Build_HProp (span X w * (dot w w ≤ Rabs r))).
     assert (cF : IsContinuous (exp_pot X alpha beta))
       by exact (continuous_of_gradient _ _ (exp_pot_gradient X alpha beta)).
     assert (k0 : K 0).
     { split; [exact (subgroup_unit (span X)) |]. rewrite dot_zero_l. exact (Rabs_pos r). }
     pose proof (compact_attains_min (inner_dist dot) (exp_pot X alpha beta) cF K
-                  (compact_span_ball (Rabs r)) (tr (exist K 0 k0))) as e.
+                  (compact_span_ball X (Rabs r)) (tr (exist K 0 k0))) as e.
     strip_truncations. destruct e as [m [km lm]].
     refine (tr (m; (fst km, fun w sw => _))).
     (* Outside the ball, [F] exceeds [F(0) ≥ F(m)]. *)
@@ -244,7 +249,9 @@ Section Existence.
     - pose proof (lm 0 k0) as l0. linarith.
   Qed.
 
-  Theorem pot_min_grad (m : fvec (R := R) d) (hm : span X m)
+  Theorem pot_min_grad `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {d N : nat} (X : Fin N -> fvec (R := R) d) (alpha beta : Fin N -> R)
+      (m : fvec (R := R) d) (hm : span X m)
     (hmin : forall w, span X w -> exp_pot X alpha beta m ≤ exp_pot X alpha beta w)
     : exp_pot_grad X alpha beta m = 0.
   Proof.
@@ -268,19 +275,20 @@ Section Existence.
       [w̃] in the span of the points solves eq. 103. It is the only one
       by [ExpSystem.exp_comb_unique], which the proof uses to leave the
       truncation; the statement does not say so. *)
-  Theorem lemma17 (wh : fvec (R := R) d) (hw : wh = fvec_rec N X alpha)
+  Theorem lemma17 `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {d N : nat} (X : Fin N -> fvec (R := R) d) (alpha beta : Fin N -> R)
+      (ha : forall i, 0 < alpha i) (hb : forall i, 0 < beta i)
+      (wh : fvec (R := R) d) (hw : wh = fvec_rec N X alpha)
     : {w : fvec (R := R) d & span X w * (exp_comb X beta w = wh)}%type.
   Proof.
     assert (hp : IsHProp {w : fvec (R := R) d & span X w * (exp_comb X beta w = wh)}%type).
     { apply hprop_allpath. intros [w1 [s1 e1]] [w2 [s2 e2]].
       apply path_sigma_hprop. exact (exp_comb_unique X beta hb w1 w2 s1 s2 (e1 @ e2^)). }
-    refine (Trunc_rec _ pot_min_exists). intros [m [sm hmin]].
+    refine (Trunc_rec _ (pot_min_exists X alpha beta ha hb)). intros [m [sm hmin]].
     exists m. split; [exact sm |].
-    pose proof (pot_min_grad m sm hmin) as g0. rewrite exp_pot_grad_split in g0.
+    pose proof (pot_min_grad X alpha beta m sm hmin) as g0. rewrite exp_pot_grad_split in g0.
     rewrite hw. apply path_forall; intro j. pose proof (ap10 g0 j) as gj.
     change (fvec_rec N X alpha j + - exp_comb X beta m j = 0) in gj. linarith.
   Qed.
 
 End Existence.
-
-End Classical.

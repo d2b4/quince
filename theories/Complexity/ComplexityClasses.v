@@ -38,11 +38,6 @@ From Quince.Complexity Require Import WeakCbv ScottEncoding LComputable PolyBoun
 Local Open Scope nat_scope.
 Local Open Scope list_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Pairs of bit strings *)
 
 (** The Scott encoding of a pair, [λc. c ⌜x⌝ ⌜y⌝], at every scope. *)
@@ -71,11 +66,10 @@ Example lam_tree_fst
 
 Section Fst.
 
-  Context `{Funext}.
-
   (** The first projection takes four steps: into the program, into the
       pair, and twice into [λab. a]. *)
-  Theorem lcomputable_fst : IsLComputableIn enc_pair enc_list pair_size fst (fun _ => 4).
+  Theorem lcomputable_fst
+      `{H : Funext} : IsLComputableIn enc_pair enc_list pair_size fst (fun _ => 4).
   Proof.
     exists lam_fst. intros [x y]. exists 4. split; [split|].
     2: exact (isabs_enc_list x). 2: exact (leq_refl 4).
@@ -99,14 +93,16 @@ End Fst.
 (** [f] is computable in polynomial time (Gäher and Kunze, Definition
     2): within a polynomially bounded time [T], with the size of its
     results bounded by a polynomially bounded [r]. *)
-Definition IsPolyTime {X Y : Type} (encX : X -> Ter 0) (encY : Y -> Ter 0)
+Definition IsPolyTime `{lem : ExcludedMiddle} `{ua : Univalence}
+    {X Y : Type} (encX : X -> Ter 0) (encY : Y -> Ter 0)
   (sizeX : X -> nat) (sizeY : Y -> nat) (f : X -> Y) : HProp
   := Build_HProp (merely {T : nat -> nat & {r : nat -> nat &
        (IsLComputableIn encX encY sizeX f T * poly_bounded T * poly_bounded r
         * forall x, sizeY (f x) <= r (sizeX x))%type}}).
 
 (** The identity takes one step and keeps the size. *)
-Lemma polytime_id {X : Type} (encX : X -> Ter 0) (size : X -> nat)
+Lemma polytime_id `{lem : ExcludedMiddle} `{ua : Univalence}
+    {X : Type} (encX : X -> Ter 0) (size : X -> nat)
   (a : forall x, IsAbs (encX x))
   : IsPolyTime encX encX size size idmap.
 Proof.
@@ -116,12 +112,11 @@ Qed.
 
 Section Compose.
 
-  Context `{Funext}.
-
   (** Polynomial-time functions compose. The bounds of [f] are first
       raised to monotone polynomials, so that they may be applied to
       the bound [r_g] on the size of [g]'s results. *)
-  Theorem polytime_compose {X Y Z : Type} {encX : X -> Ter 0} {encY : Y -> Ter 0}
+  Theorem polytime_compose `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {X Y Z : Type} {encX : X -> Ter 0} {encY : Y -> Ter 0}
     {encZ : Z -> Ter 0} {sizeX : X -> nat} {sizeY : Y -> nat} {sizeZ : Z -> nat}
     {f : Y -> Z} {g : X -> Y} (a : forall x, IsAbs (encX x))
     : IsPolyTime encY encZ sizeY sizeZ f -> IsPolyTime encX encY sizeX sizeY g
@@ -149,19 +144,21 @@ End Compose.
 
 (** [p] is decided in polynomial time on inputs encoded by [encX] and
     measured by [sizeX] (Definition 3). *)
-Definition InPOn {X : Type} (encX : X -> Ter 0) (sizeX : X -> nat) (p : X -> Type) : HProp
+Definition InPOn `{lem : ExcludedMiddle} `{ua : Univalence}
+    {X : Type} (encX : X -> Ter 0) (sizeX : X -> nat) (p : X -> Type) : HProp
   := Build_HProp (merely {f : X -> Bool &
        (IsPolyTime encX enc_bool sizeX (fun _ => 0) f * forall x, p x <-> f x = true)%type}).
 
 (** P, on bit strings measured by their length. *)
-Definition InP (p : list Bool -> Type) : HProp := InPOn enc_list length p.
+Definition InP `{lem : ExcludedMiddle} `{ua : Univalence}
+    (p : list Bool -> Type) : HProp := InPOn enc_list length p.
 
 (** NP by verifiers (Definition 4): a relation decided in polynomial
     time on pairs, which implies [p], with a certificate of polynomially
     bounded length for each instance of [p]. Gäher and Kunze's item 3
     bounds the certificate by [f ‖⌜y⌝‖]; the input [x] is meant. Their
     certificates are L-terms; here they are bit strings. *)
-Definition InNP (p : list Bool -> Type) : HProp
+Definition InNP `{lem : ExcludedMiddle} `{ua : Univalence} (p : list Bool -> Type) : HProp
   := Build_HProp (merely {R : list Bool -> list Bool -> Type & {b : nat -> nat &
        (InPOn enc_pair pair_size (fun z => R (fst z) (snd z))
         * (forall x y, R x y -> p x)
@@ -169,19 +166,19 @@ Definition InNP (p : list Bool -> Type) : HProp
         * poly_bounded b)%type}}).
 
 (** Polynomial-time many-one reductions (Definition 5). *)
-Definition PolyReduces (p q : list Bool -> Type) : HProp
+Definition PolyReduces `{lem : ExcludedMiddle} `{ua : Univalence} (p q : list Bool -> Type) : HProp
   := Build_HProp (merely {g : list Bool -> list Bool &
        (IsPolyTime enc_list enc_list length length g * forall x, p x <-> q (g x))%type}).
 
-Lemma polyreduces_refl (p : list Bool -> Type) : PolyReduces p p.
+Lemma polyreduces_refl `{lem : ExcludedMiddle} `{ua : Univalence}
+    (p : list Bool -> Type) : PolyReduces p p.
 Proof. exact (tr (idmap; (polytime_id enc_list length isabs_enc_list, fun x => (idmap, idmap)))). Qed.
 
 Section Classes.
 
-  Context `{Funext}.
-
   (** Reductions compose (Lemma 7.3). *)
-  Theorem polyreduces_trans (p q r : list Bool -> Type)
+  Theorem polyreduces_trans `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} (p q r : list Bool -> Type)
     : PolyReduces p q -> PolyReduces q r -> PolyReduces p r.
   Proof.
     intros hpq hqr. strip_truncations.
@@ -191,7 +188,8 @@ Section Classes.
   Qed.
 
   (** P is closed under reductions. *)
-  Theorem inP_polyreduces (p q : list Bool -> Type) : InP q -> PolyReduces p q -> InP p.
+  Theorem inP_polyreduces `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} (p q : list Bool -> Type) : InP q -> PolyReduces p q -> InP p.
   Proof.
     intros hq hpq. strip_truncations.
     destruct hq as [f [cf hf]], hpq as [g [cg hg]].
@@ -200,7 +198,8 @@ Section Classes.
   Qed.
 
   (** The first projection is computable in polynomial time. *)
-  Lemma polytime_fst : IsPolyTime enc_pair enc_list pair_size length fst.
+  Lemma polytime_fst `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} : IsPolyTime enc_pair enc_list pair_size length fst.
   Proof.
     exact (tr (fun _ => 4; (idmap; (lcomputable_fst, poly_bounded_const 4, poly_bounded_id,
                                     fun z => leq_add_r _ _)))).
@@ -208,7 +207,8 @@ Section Classes.
 
   (** Every problem in P is in NP: the verifier ignores the
       certificate, and the empty certificate serves. *)
-  Theorem inP_inNP (p : list Bool -> Type) : InP p -> InNP p.
+  Theorem inP_inNP `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} (p : list Bool -> Type) : InP p -> InNP p.
   Proof.
     intro hp. strip_truncations. destruct hp as [f [cf hf]].
     refine (tr (fun x _ => p x; (fun _ => 0; (_, fun x y h => h, fun x h => (nil; (leq_refl 0, h)),
@@ -218,7 +218,7 @@ Section Classes.
 
   (** The empty string is recognised in polynomial time, by [is_nil] in
       at most five steps; so it is in NP. *)
-  Example inP_nil : InP (fun x => x = nil).
+  Example inP_nil `{lem : ExcludedMiddle} `{ua : Univalence} `{H : Funext} : InP (fun x => x = nil).
   Proof.
     refine (tr (is_nil; (tr (fun _ => 5; (fun _ => 0; (lcomputable_is_nil, poly_bounded_const 5,
                                                       poly_bounded_const 0, fun _ => leq_refl 0))),
@@ -228,8 +228,7 @@ Section Classes.
     - exact (ap is_nil, fun h => Empty_rec (false_ne_true h)).
   Qed.
 
-  Example inNP_nil : InNP (fun x => x = nil) := inP_inNP _ inP_nil.
+  Example inNP_nil `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} : InNP (fun x => x = nil) := inP_inNP _ inP_nil.
 
 End Classes.
-
-End Classical.

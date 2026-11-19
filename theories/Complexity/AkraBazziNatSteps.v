@@ -28,15 +28,10 @@ From Quince.Analysis Require Import Exp Ln Rpower.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. [ln² x ≤ x] *)
 
 (** [ln L ≤ L / 2]: with [s = √L], [ln L = 2 ln s ≤ 2 s - 2 ≤ s² / 2]. *)
-Lemma ln_le_half (L : R) (hL : 0 < L) : ln L ≤ L / 2.
+Lemma ln_le_half `{lem : ExcludedMiddle} `{ua : Univalence} (L : R) (hL : 0 < L) : ln L ≤ L / 2.
 Proof.
   pose (s := Rpower L (1 / 2)).
   assert (hs : 0 < s) by exact (Rpower_pos _ _).
@@ -51,7 +46,8 @@ Proof.
 Qed.
 
 (** Leighton's bound with [ε = 1] is at least [1] past [1]. *)
-Lemma one_le_ln_sq (x : R) (hx : 1 < x) : 1 ≤ x * Rpower (ln x) (- (1 + 1)).
+Lemma one_le_ln_sq `{lem : ExcludedMiddle} `{ua : Univalence}
+    (x : R) (hx : 1 < x) : 1 ≤ x * Rpower (ln x) (- (1 + 1)).
 Proof.
   pose proof (ln_increasing 1 x Rlt_0_1 hx) as hL. rewrite ln_1 in hL.
   pose proof (ln_le_half (ln x) hL) as q.
@@ -63,17 +59,17 @@ Qed.
 (** * 2. A recurrence over the naturals is bounded on [[1, N]] *)
 
 Section NatBounded.
-  Context (k : nat) (a : nat -> R) (y : nat -> nat -> nat) (gn : nat -> R) (T : nat -> R)
-    (n0 Y : nat) (m0 M0 Mg : R)
-    (ha : forall i, (i < k)%nat -> 0 < a i) (hA : 0 < sum_range a k)
-    (hg0 : forall n, (n0 < n)%nat -> 0 ≤ gn n)
-    (hgY : forall n, (n0 < n)%nat -> (n <= Y)%nat -> gn n ≤ Mg)
-    (hm0 : 0 < m0) (hbase : forall n, (1 <= n)%nat -> (n <= n0)%nat -> prod (m0 ≤ T n) (T n ≤ M0))
-    (hy : forall n i, (n0 < n)%nat -> (i < k)%nat -> prod (1 <= y i n)%nat (y i n < n)%nat)
-    (hrec : forall n, (n0 < n)%nat -> T n = sum_range (fun i => a i * T (y i n)) k + gn n).
 
   (** On [[1, j] ∩ [0, Y]], [T] lies between positive constants. *)
-  Lemma nat_recurrence_bounded (j : nat)
+  Lemma nat_recurrence_bounded `{lem : ExcludedMiddle} `{ua : Univalence}
+      (k : nat) (a : nat -> R) (y : nat -> nat -> nat) (gn : nat -> R) (T : nat -> R) (n0 Y : nat)
+      (m0 M0 Mg : R) (ha : forall i, (i < k)%nat -> 0 < a i) (hA : 0 < sum_range a k)
+      (hg0 : forall n, (n0 < n)%nat -> 0 ≤ gn n)
+      (hgY : forall n, (n0 < n)%nat -> (n <= Y)%nat -> gn n ≤ Mg) (hm0 : 0 < m0)
+      (hbase : forall n, (1 <= n)%nat -> (n <= n0)%nat -> prod (m0 ≤ T n) (T n ≤ M0))
+      (hy : forall n i, (n0 < n)%nat -> (i < k)%nat -> prod (1 <= y i n)%nat (y i n < n)%nat)
+      (hrec : forall n, (n0 < n)%nat -> T n = sum_range (fun i => a i * T (y i n)) k + gn n)
+      (j : nat)
     : {m : R & {M : R & prod (0 < m) (forall n, (1 <= n)%nat -> (n <= j)%nat -> (n <= Y)%nat
         -> prod (m ≤ T n) (T n ≤ M))}}.
   Proof.
@@ -108,5 +104,3 @@ Section NatBounded.
           rewrite (hrec n b). split; linarith.
   Qed.
 End NatBounded.
-
-End Classical.

@@ -44,26 +44,23 @@ From Quince.DeepLearning Require Import ExpSystem.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The potential and its gradient *)
 
 Section Potential.
 
-  Context `{Funext} {d N : nat} (X : Fin N -> fvec (R := R) d)
-    (alpha beta : Fin N -> R).
-
-  Definition exp_pot (w : fvec (R := R) d) : R
+  Definition exp_pot `{lem : ExcludedMiddle} `{ua : Univalence}
+      {d N : nat} (X : Fin N -> fvec (R := R) d) (alpha beta : Fin N -> R) (w : fvec (R := R) d) : R
     := sum_fin N (fun i => beta i * exp (- dot (X i) w) + alpha i * dot (X i) w).
 
-  Definition exp_pot_grad (w : fvec (R := R) d) : fvec (R := R) d
+  Definition exp_pot_grad `{lem : ExcludedMiddle} `{ua : Univalence}
+      {d N : nat} (X : Fin N -> fvec (R := R) d) (alpha beta : Fin N -> R)
+      (w : fvec (R := R) d) : fvec (R := R) d
     := fvec_rec N X (fun i => alpha i - beta i * exp (- dot (X i) w)).
 
-  Theorem exp_pot_gradient (w : fvec (R := R) d)
-    : HasGradientAt exp_pot w (exp_pot_grad w).
+  Theorem exp_pot_gradient `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {d N : nat} (X : Fin N -> fvec (R := R) d) (alpha beta : Fin N -> R)
+      (w : fvec (R := R) d)
+    : HasGradientAt (exp_pot X alpha beta) w (exp_pot_grad X alpha beta w).
   Proof.
     assert (dphi : forall i u, derivable_pt_lim (fun y => beta i * exp (- y) + alpha i * y) u
                                  (alpha i - beta i * exp (- u))).
@@ -83,11 +80,12 @@ Section Potential.
   Qed.
 
   (** [Σ ⟨xₙ, w⟩²]. *)
-  Definition data_quad (w : fvec (R := R) d) : R
+  Definition data_quad {d N : nat} (X : Fin N -> fvec (R := R) d) (w : fvec (R := R) d) : R
     := sum_fin N (fun i => dot (X i) w * dot (X i) w).
 
-  Theorem data_quad_gradient (w : fvec (R := R) d)
-    : HasGradientAt data_quad w (fvec_rec N X (fun i => 2 * dot (X i) w)).
+  Theorem data_quad_gradient `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {d N : nat} (X : Fin N -> fvec (R := R) d) (w : fvec (R := R) d)
+    : HasGradientAt (data_quad X) w (fvec_rec N X (fun i => 2 * dot (X i) w)).
   Proof.
     assert (dphi : forall u, derivable_pt_lim (fun y => y * y) u (2 * u)).
     { intro u.
@@ -102,8 +100,10 @@ Section Potential.
   Qed.
 
   (** The gradient is [ŵ] less the left side of eq. 103. *)
-  Lemma exp_pot_grad_split (w : fvec (R := R) d)
-    : exp_pot_grad w = fvec_rec N X alpha + - exp_comb X beta w.
+  Lemma exp_pot_grad_split `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {d N : nat} (X : Fin N -> fvec (R := R) d) (alpha beta : Fin N -> R)
+      (w : fvec (R := R) d)
+    : exp_pot_grad X alpha beta w = fvec_rec N X alpha + - exp_comb X beta w.
   Proof.
     apply path_forall; intro j. unfold exp_pot_grad, exp_comb.
     change (fvec_rec N X (fun i => alpha i - beta i * exp (- dot (X i) w)) j
@@ -117,9 +117,11 @@ End Potential.
 (** * 2. Growth of each term *)
 
 (** [b e^(-z) + a z ≥ a |z| - C] with [C = 2 a |1 - ln (2 a / b)|]. *)
-Definition term_const (a b : R) : R := 2 * a * Rabs (1 - ln (2 * a / b)).
+Definition term_const `{lem : ExcludedMiddle} `{ua : Univalence}
+    (a b : R) : R := 2 * a * Rabs (1 - ln (2 * a / b)).
 
-Lemma exp_term_lower (a b z : R) (ha : 0 < a) (hb : 0 < b)
+Lemma exp_term_lower `{lem : ExcludedMiddle} `{ua : Univalence}
+    (a b z : R) (ha : 0 < a) (hb : 0 < b)
   : a * Rabs z - term_const a b ≤ b * exp (- z) + a * z.
 Proof.
   unfold term_const. set (u0 := ln (2 * a / b)).
@@ -148,13 +150,15 @@ Qed.
 
 (** * 3. Examples *)
 
-Example exp_pot_at `{Funext} {d N : nat} (X : Fin N -> fvec (R := R) d)
+Example exp_pot_at `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{Funext} {d N : nat} (X : Fin N -> fvec (R := R) d)
   (alpha beta : Fin N -> R) (w : fvec (R := R) d)
   : exp_pot X alpha beta w
     = sum_fin N (fun i => beta i * exp (- dot (X i) w) + alpha i * dot (X i) w)
   := idpath.
 
-Example exp_pot_grad_at `{Funext} {d N : nat} (X : Fin N -> fvec (R := R) d)
+Example exp_pot_grad_at `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{Funext} {d N : nat} (X : Fin N -> fvec (R := R) d)
   (alpha beta : Fin N -> R) (w : fvec (R := R) d) (j : Fin d)
   : exp_pot_grad X alpha beta w j
     = sum_fin N (fun i => (alpha i - beta i * exp (- dot (X i) w)) * X i j)
@@ -165,7 +169,8 @@ Example data_quad_at `{Funext} {d N : nat} (X : Fin N -> fvec (R := R) d) (w : f
   := idpath.
 
 (** At [2a = b] the tangent point is [0] and the constant is [2a]. *)
-Example term_const_at (a : R) (ha : 0 < a) : term_const a (2 * a) = 2 * a.
+Example term_const_at `{lem : ExcludedMiddle} `{ua : Univalence}
+    (a : R) (ha : 0 < a) : term_const a (2 * a) = 2 * a.
 Proof.
   unfold term_const.
   assert (p : 2 * a / (2 * a) = 1)
@@ -173,5 +178,3 @@ Proof.
   rewrite p, ln_1. assert (q : 1 - 0 = 1) by cring_paths. rewrite q.
   pose proof (Rabs_right 1 (Rlt_le_incl _ _ Rlt_0_1)) as r1. rewrite r1. cring_paths.
 Qed.
-
-End Classical.

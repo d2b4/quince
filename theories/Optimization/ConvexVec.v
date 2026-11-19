@@ -35,11 +35,6 @@ From Quince.Analysis Require Import ConvexSet ConvexFunction ConvexTangent.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Convex sets and convex functions *)
 
 (** Convexity of a set is Algebra/Convex's [IsConvex] at [K := R]. *)
@@ -71,11 +66,10 @@ Example issupportedonvec_at {n : nat} (C : fvec (R := R) n -> HProp) (f : fvec n
 
 Section ConvexVec.
 
-  Context `{Funext}.
-
   (** * 2. Supported functions are convex *)
 
-  Lemma combination_offsets {n : nat} (x y : fvec (R := R) n) (t : R)
+  Lemma combination_offsets `{ua : Univalence}
+      `{H : Funext} {n : nat} (x y : fvec (R := R) n) (t : R)
     : scalar t (x - (scalar t x + scalar (1 - t) y))
       + scalar (1 - t) (y - (scalar t x + scalar (1 - t) y)) = 0.
   Proof.
@@ -85,7 +79,8 @@ Section ConvexVec.
     cring_paths.
   Qed.
 
-  Theorem convex_of_supported_vec {n : nat} (C : fvec (R := R) n -> HProp)
+  Theorem convex_of_supported_vec `{ua : Univalence}
+      `{H : Funext} {n : nat} (C : fvec (R := R) n -> HProp)
     (hC : IsConvex R C) (f : fvec n -> R) (g : fvec n -> fvec n)
     (hs : IsSupportedOnVec C f g)
     : IsConvexOnVec C f.
@@ -105,7 +100,8 @@ Section ConvexVec.
 
   (** * 3. Convex functions are supported by their gradients *)
 
-  Lemma line_point_combination {n : nat} (x h : fvec (R := R) n) (s1 s2 t : R)
+  Lemma line_point_combination `{ua : Univalence}
+      `{H : Funext} {n : nat} (x h : fvec (R := R) n) (s1 s2 t : R)
     : line_point x h (t * s1 + (1 - t) * s2)
       = scalar t (line_point x h s1) + scalar (1 - t) (line_point x h s2).
   Proof.
@@ -115,25 +111,30 @@ Section ConvexVec.
     cring_paths.
   Qed.
 
-  Lemma line_point_segment {n : nat} (x y : fvec (R := R) n) (s : R)
+  Lemma line_point_segment `{ua : Univalence}
+      `{H : Funext} {n : nat} (x y : fvec (R := R) n) (s : R)
     : line_point x (y - x) s = scalar s y + scalar (1 - s) x.
   Proof.
     apply path_forall. intros k.
     change (x k + s * (y k + - x k) = s * y k + (1 - s) * x k). cring_paths.
   Qed.
 
-  Lemma line_point_one {n : nat} (x y : fvec (R := R) n) : line_point x (y - x) 1 = y.
+  Lemma line_point_one `{ua : Univalence}
+      `{H : Funext} {n : nat} (x y : fvec (R := R) n) : line_point x (y - x) 1 = y.
   Proof.
     apply path_forall. intros k. change (x k + 1 * (y k + - x k) = y k). cring_paths.
   Qed.
 
   (** The segment from [x] to [y], parametrised by [[0, 1]]. *)
-  Definition unit_interval : R -> HProp := fun s => Build_HProp ((0 ≤ s) * (s ≤ 1)).
+  Definition unit_interval `{ua : Univalence}
+      : R -> HProp := fun s => Build_HProp ((0 ≤ s) * (s ≤ 1)).
 
-  Example unit_interval_at (s : R) : unit_interval s = Build_HProp ((0 ≤ s) * (s ≤ 1))
+  Example unit_interval_at `{ua : Univalence}
+      (s : R) : unit_interval s = Build_HProp ((0 ≤ s) * (s ≤ 1))
     := idpath.
 
-  Lemma convex_on_segment {n : nat} (C : fvec (R := R) n -> HProp) (hC : IsConvex R C)
+  Lemma convex_on_segment `{ua : Univalence}
+      `{H : Funext} {n : nat} (C : fvec (R := R) n -> HProp) (hC : IsConvex R C)
     (f : fvec n -> R) (hf : IsConvexOnVec C f) (x y : fvec n) (cx : C x) (cy : C y)
     : IsConvexOn unit_interval (fun s => f (line_point x (y - x) s)).
   Proof.
@@ -144,7 +145,8 @@ Section ConvexVec.
     - rewrite line_point_segment. exact (hC y x s2 cy cx (fst c2) (snd c2)).
   Qed.
 
-  Theorem tangent_of_convex_vec {n : nat} (C : fvec (R := R) n -> HProp)
+  Theorem tangent_of_convex_vec `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {n : nat} (C : fvec (R := R) n -> HProp)
     (hC : IsConvex R C) (f : fvec n -> R) (hf : IsConvexOnVec C f) (x y g : fvec n)
     (cx : C x) (cy : C y) (hg : HasGradientAt f x g)
     : f x + dot g (y - x) ≤ f y.
@@ -161,7 +163,8 @@ Section ConvexVec.
                                                                   = dot g (y - x))) h).
   Qed.
 
-  Corollary supported_of_convex_vec {n : nat} (C : fvec (R := R) n -> HProp)
+  Corollary supported_of_convex_vec `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {n : nat} (C : fvec (R := R) n -> HProp)
     (hC : IsConvex R C) (f : fvec n -> R) (hf : IsConvexOnVec C f) (g : fvec n -> fvec n)
     (hg : forall x, C x -> HasGradientAt f x (g x))
     : IsSupportedOnVec C f g.
@@ -171,7 +174,8 @@ Section ConvexVec.
 
   (** * 4. Stationary points *)
 
-  Corollary convex_stationary_min_vec {n : nat} (C : fvec (R := R) n -> HProp)
+  Corollary convex_stationary_min_vec `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {n : nat} (C : fvec (R := R) n -> HProp)
     (hC : IsConvex R C) (f : fvec n -> R) (hf : IsConvexOnVec C f) (x : fvec n)
     (cx : C x) (hg : HasGradientAt f x 0)
     : forall y, C y -> f x ≤ f y.
@@ -181,5 +185,3 @@ Section ConvexVec.
   Qed.
 
 End ConvexVec.
-
-End Classical.

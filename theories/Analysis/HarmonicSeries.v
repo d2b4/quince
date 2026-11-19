@@ -50,14 +50,10 @@ From Quince.Analysis Require Import Exp Ln Sequences LimitAlgebra LimitOrder Ser
   AbsoluteSeries SquareSums InverseSquares InfiniteProduct ProductDivergent.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The harmonic series *)
 
-Lemma ln_succ_step (n : nat) : ln (INR (S (S n))) - ln (INR (S n)) ≤ / INR (S n).
+Lemma ln_succ_step `{lem : ExcludedMiddle} `{ua : Univalence}
+    (n : nat) : ln (INR (S (S n))) - ln (INR (S n)) ≤ / INR (S n).
 Proof.
   pose proof (INR_S_pos n) as p. pose proof (INR_S_pos (S n)) as q.
   rewrite <- (ln_div _ _ q p).
@@ -66,7 +62,8 @@ Proof.
   cfield_paths. exact (Rlt_neq _ p).
 Qed.
 
-Lemma harmonic_ln (n : nat) : ln (INR (S n)) ≤ sum_range (fun k => / INR (S k)) n.
+Lemma harmonic_ln `{lem : ExcludedMiddle} `{ua : Univalence}
+    (n : nat) : ln (INR (S n)) ≤ sum_range (fun k => / INR (S k)) n.
 Proof.
   induction n as [| n IH].
   - change (ln (1 + 0) ≤ 0). rewrite Rplus_0_r, ln_1. exact (Rle_refl _).
@@ -77,7 +74,8 @@ Qed.
 (** From above: [ln (n + 2) - ln (n + 1) ≥ 1/(n + 2)], from
     [ln x ≤ x - 1] at [(n + 1)/(n + 2)], so the harmonic sums without
     their first term are at most [ln (n + 1)]. *)
-Lemma ln_succ_lower (n : nat) : / INR (S (S n)) ≤ ln (INR (S (S n))) - ln (INR (S n)).
+Lemma ln_succ_lower `{lem : ExcludedMiddle} `{ua : Univalence}
+    (n : nat) : / INR (S (S n)) ≤ ln (INR (S (S n))) - ln (INR (S n)).
 Proof.
   pose proof (INR_S_pos n) as p. pose proof (INR_S_pos (S n)) as q.
   pose proof (ln_le_sub1 _ (Rdiv_pos _ _ p q)) as h.
@@ -88,7 +86,8 @@ Proof.
   rewrite e in h. linarith.
 Qed.
 
-Lemma harmonic_ln_upper (n : nat) : sum_range (fun k => / INR (S (S k))) n ≤ ln (INR (S n)).
+Lemma harmonic_ln_upper `{lem : ExcludedMiddle} `{ua : Univalence}
+    (n : nat) : sum_range (fun k => / INR (S (S k))) n ≤ ln (INR (S n)).
 Proof.
   induction n as [| n IH].
   - change (0 ≤ ln (1 + 0)). rewrite Rplus_0_r, ln_1. exact (Rle_refl _).
@@ -96,7 +95,8 @@ Proof.
     pose proof (ln_succ_lower n). linarith.
 Qed.
 
-Theorem harmonic_series : cv_infty (sum_range (fun k => / INR (S k))).
+Theorem harmonic_series `{lem : ExcludedMiddle} `{ua : Univalence}
+    : cv_infty (sum_range (fun k => / INR (S k))).
 Proof.
   intros M. refine (Trunc_functor (-1) _ (archimedes (exp M))). intros [N hN]. exists N.
   intros n hn. refine (Rlt_le_trans _ _ _ _ (harmonic_ln n)).
@@ -106,13 +106,15 @@ Qed.
 
 (** * 2. Comparison, scaling and shifting *)
 
-Lemma cv_infty_le (u v : nat -> R) (h : forall n, u n ≤ v n) : cv_infty u -> cv_infty v.
+Lemma cv_infty_le `{ua : Univalence}
+    (u v : nat -> R) (h : forall n, u n ≤ v n) : cv_infty u -> cv_infty v.
 Proof.
   intros hu M. refine (Trunc_functor (-1) _ (hu M)). intros [N hN]. exists N. intros n hn.
   exact (Rlt_le_trans _ _ _ (hN n hn) (h n)).
 Qed.
 
-Lemma cv_infty_scal (c : R) (u : nat -> R) (hc : 0 < c) : cv_infty u -> cv_infty (fun n => c * u n).
+Lemma cv_infty_scal `{lem : ExcludedMiddle} `{ua : Univalence}
+    (c : R) (u : nat -> R) (hc : 0 < c) : cv_infty u -> cv_infty (fun n => c * u n).
 Proof.
   intros hu M. refine (Trunc_functor (-1) _ (hu (M / c))). intros [N hN]. exists N. intros n hn.
   refine (transport (fun x => x < _) _ (Rmult_lt_compat_l _ _ _ hc (hN n hn))).
@@ -120,7 +122,7 @@ Proof.
 Qed.
 
 (** The sums of [f] started at [j] diverge once those of [f] do. *)
-Lemma cv_infty_shift (f : nat -> R) (j : nat)
+Lemma cv_infty_shift `{lem : ExcludedMiddle} `{ua : Univalence} (f : nat -> R) (j : nat)
   : cv_infty (sum_range f) -> cv_infty (sum_range (fun n => f (j + n)%nat)).
 Proof.
   intros hu M. refine (Trunc_functor (-1) _ (hu (M + sum_range f j))). intros [N hN]. exists N.
@@ -129,7 +131,7 @@ Proof.
 Qed.
 
 (** So do those of [f (n + N)], the same tail indexed on the right. *)
-Lemma cv_infty_shift_r (f : nat -> R) (N : nat)
+Lemma cv_infty_shift_r `{lem : ExcludedMiddle} `{ua : Univalence} (f : nat -> R) (N : nat)
   : cv_infty (sum_range f) -> cv_infty (sum_range (fun n => f (n + N)%nat)).
 Proof.
   intros hu M. refine (Trunc_functor (-1) _ (hu (M + sum_range f N))). intros [K hK]. exists K.
@@ -140,9 +142,10 @@ Qed.
 (** * 3. The generalised harmonic series *)
 
 Section General.
-  Context (b c : R) (hb : 0 ≤ b) (hc : 0 < c).
 
-  Lemma genharmonic_lower (k : nat) : / (b + c) * / INR (S k) ≤ / (b + c * INR (S k)).
+  Lemma genharmonic_lower `{lem : ExcludedMiddle} `{ua : Univalence}
+      (b c : R) (hb : 0 ≤ b) (hc : 0 < c)
+      (k : nat) : / (b + c) * / INR (S k) ≤ / (b + c * INR (S k)).
   Proof.
     pose proof (INR_S_pos k) as p. pose proof (INR_nonneg k) as p0.
     assert (q1 : 1 ≤ INR (S k)) by (change (1 ≤ 1 + INR k); linarith).
@@ -155,16 +158,18 @@ Section General.
     - rewrite Rmult_plus_distr_r. linarith.
   Qed.
 
-  Theorem genharmonic_series : cv_infty (sum_range (fun k => / (b + c * INR (S k)))).
+  Theorem genharmonic_series `{lem : ExcludedMiddle} `{ua : Univalence}
+      (b c : R) (hb : 0 ≤ b) (hc : 0 < c) : cv_infty (sum_range (fun k => / (b + c * INR (S k)))).
   Proof.
     assert (hbc : 0 < b + c) by linarith.
     refine (cv_infty_le _ _ (fun n => _) (cv_infty_scal _ _ (Rinv_pos _ hbc) harmonic_series)).
-    rewrite sum_range_mult_l. exact (sum_range_le _ _ n (fun k _ => genharmonic_lower k)).
+    rewrite sum_range_mult_l. exact (sum_range_le _ _ n (fun k _ => (genharmonic_lower b c hb hc) k)).
   Qed.
 
   (** * 4. Its squares *)
 
-  Lemma genharmonic_upper (k : nat) : / (b + c * INR (S k)) ≤ / c * / INR (S k).
+  Lemma genharmonic_upper `{lem : ExcludedMiddle} `{ua : Univalence}
+      (b c : R) (hb : 0 ≤ b) (hc : 0 < c) (k : nat) : / (b + c * INR (S k)) ≤ / c * / INR (S k).
   Proof.
     pose proof (INR_S_pos k) as p. pose proof (Rmult_lt_0_compat _ _ hc p) as r.
     refine (Rle_rewrite_r _ (Rinv_le_contravar _ _ r (_ : c * INR (S k) ≤ _))).
@@ -172,7 +177,8 @@ Section General.
     - linarith.
   Qed.
 
-  Theorem genharmonic_sqr_series
+  Theorem genharmonic_sqr_series `{lem : ExcludedMiddle} `{ua : Univalence}
+      (b c : R) (hb : 0 ≤ b) (hc : 0 < c)
     : {l : R & infinite_sum (fun k => / ((b + c * INR (S k)) * (b + c * INR (S k)))) l}.
   Proof.
     destruct inverse_squares_summable as [s hs].
@@ -189,15 +195,17 @@ Section General.
     cfield_paths. split; refine (Rlt_neq _ _); assumption.
   Qed.
 
-  Theorem genharmonic_sqr_lim_0
+  Theorem genharmonic_sqr_lim_0 `{lem : ExcludedMiddle} `{ua : Univalence}
+      (b c : R) (hb : 0 ≤ b) (hc : 0 < c)
     : Un_cv (fun k => / ((b + c * INR (S k)) * (b + c * INR (S k)))) 0.
-  Proof. exact (infinite_sum_cv_0 _ _ genharmonic_sqr_series.2). Qed.
+  Proof. exact (infinite_sum_cv_0 _ _ (genharmonic_sqr_series b c hb hc).2). Qed.
 
-  Theorem genharmonic_lim_0 : Un_cv (fun k => / (b + c * INR (S k))) 0.
+  Theorem genharmonic_lim_0 `{lem : ExcludedMiddle} `{ua : Univalence}
+      (b c : R) (hb : 0 ≤ b) (hc : 0 < c) : Un_cv (fun k => / (b + c * INR (S k))) 0.
   Proof.
     assert (e : / c * 0 = 0) by cring_paths.
     refine (Un_cv_squeeze (fun _ => 0) _ _ 0 (Un_cv_const 0)
-              (transport (Un_cv _) e (CV_scal (/ c) _ _ Un_cv_inv_INR)) (fun k => _) genharmonic_upper).
+              (transport (Un_cv _) e (CV_scal (/ c) _ _ Un_cv_inv_INR)) (fun k => _) (genharmonic_upper b c hb hc)).
     pose proof (Rmult_lt_0_compat _ _ hc (INR_S_pos k)).
     refine (Rlt_le_incl _ _ (Rinv_pos _ _)). linarith.
   Qed.
@@ -205,13 +213,13 @@ End General.
 
 (** * 5. Examples *)
 
-Example harmonic_two : sum_range (fun k => / INR (S k)) 2 = 1 + / 2.
+Example harmonic_two `{lem : ExcludedMiddle} `{ua : Univalence}
+    : sum_range (fun k => / INR (S k)) 2 = 1 + / 2.
 Proof.
   change (0 + / (1 + 0) + / (1 + (1 + 0)) = 1 + / 2).
   cfield_paths. pose proof Rlt_0_1. repeat split; apply Rlt_neq; linarith.
 Qed.
 
-Example genharmonic_one (b c : R) : sum_range (fun k => / (b + c * INR (S k))) 1 = / (b + c * 1).
+Example genharmonic_one `{lem : ExcludedMiddle} `{ua : Univalence}
+    (b c : R) : sum_range (fun k => / (b + c * INR (S k))) 1 = / (b + c * 1).
 Proof. change (0 + / (b + c * (1 + 0)) = / (b + c * 1)). rewrite Rplus_0_r. cring_paths. Qed.
-
-End Classical.

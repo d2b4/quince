@@ -45,35 +45,29 @@ From Quince.MDP Require Import Pmf PmfFunctor PmfExpectation.
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Variance *)
 
 Definition pmf_variance {A : Type} (p : Pmf A) (f : A -> R) : R
   := pmf_expect p (fun a => (f a - pmf_expect p f) * (f a - pmf_expect p f)).
 
-Example pmf_variance_ret_compute (a : nat) (f : nat -> R)
+Example pmf_variance_ret_compute `{ua : Univalence} (a : nat) (f : nat -> R)
   : pmf_variance (pmf_ret a) f = (f a - (f a * 1 + 0)) * (f a - (f a * 1 + 0)) * 1 + 0
   := idpath.
 
 Section Variance.
 
-  Context {A : Type} (p : Pmf A).
-
-  Lemma pmf_variance_nonneg (f : A -> R) : 0 ≤ pmf_variance p f.
+  Lemma pmf_variance_nonneg `{lem : ExcludedMiddle} `{ua : Univalence}
+      {A : Type} (p : Pmf A) (f : A -> R) : 0 ≤ pmf_variance p f.
   Proof. apply pmf_expect_nonneg. intro a. exact (Rle_0_sqr _). Qed.
 
-  Lemma pmf_variance_ext (f g : A -> R) (h : forall a, f a = g a)
+  Lemma pmf_variance_ext {A : Type} (p : Pmf A) (f g : A -> R) (h : forall a, f a = g a)
     : pmf_variance p f = pmf_variance p g.
   Proof.
     unfold pmf_variance. rewrite (pmf_expect_ext p f g h).
     apply pmf_expect_ext. intro a. rewrite h. reflexivity.
   Qed.
 
-  Theorem pmf_variance_eq (f : A -> R)
+  Theorem pmf_variance_eq `{ua : Univalence} {A : Type} (p : Pmf A) (f : A -> R)
     : pmf_variance p f
       = pmf_expect p (fun a => f a * f a) - pmf_expect p f * pmf_expect p f.
   Proof.
@@ -84,20 +78,21 @@ Section Variance.
     change (pmf_expect p f) with m. cring_paths.
   Qed.
 
-  Corollary pmf_variance_le_second_moment (f : A -> R)
+  Corollary pmf_variance_le_second_moment `{lem : ExcludedMiddle} `{ua : Univalence}
+      {A : Type} (p : Pmf A) (f : A -> R)
     : pmf_variance p f ≤ pmf_expect p (fun a => f a * f a).
   Proof.
-    rewrite pmf_variance_eq. pose proof (Rle_0_sqr (pmf_expect p f)). linarith.
+    rewrite (pmf_variance_eq p). pose proof (Rle_0_sqr (pmf_expect p f)). linarith.
   Qed.
 
-  Lemma pmf_variance_shift (f : A -> R) (d : R)
+  Lemma pmf_variance_shift `{ua : Univalence} {A : Type} (p : Pmf A) (f : A -> R) (d : R)
     : pmf_variance p (fun a => f a + d) = pmf_variance p f.
   Proof.
     unfold pmf_variance. rewrite pmf_expect_plus, pmf_expect_const.
     apply pmf_expect_ext. intro a. cring_paths.
   Qed.
 
-  Lemma pmf_variance_scal (c : R) (f : A -> R)
+  Lemma pmf_variance_scal `{ua : Univalence} {A : Type} (p : Pmf A) (c : R) (f : A -> R)
     : pmf_variance p (fun a => c * f a) = c * c * pmf_variance p f.
   Proof.
     unfold pmf_variance. refine (_ @ (pmf_expect_scal p (c * c)
@@ -107,15 +102,16 @@ Section Variance.
 
 End Variance.
 
-Theorem pmf_variance_ret {A : Type} (a : A) (f : A -> R) : pmf_variance (pmf_ret a) f = 0.
+Theorem pmf_variance_ret `{ua : Univalence}
+    {A : Type} (a : A) (f : A -> R) : pmf_variance (pmf_ret a) f = 0.
 Proof. unfold pmf_variance. rewrite !pmf_expect_ret. cring_paths. Qed.
 
-Theorem pmf_variance_map {A B : Type} (h : A -> B) (p : Pmf A) (f : B -> R)
+Theorem pmf_variance_map `{ua : Univalence} {A B : Type} (h : A -> B) (p : Pmf A) (f : B -> R)
   : pmf_variance (pmf_map h p) f = pmf_variance p (fun a => f (h a)).
 Proof. unfold pmf_variance. rewrite !pmf_expect_map. reflexivity. Qed.
 
 (** The law of total variance. *)
-Theorem pmf_variance_bind {A B : Type} (p : Pmf A) (k : A -> Pmf B) (f : B -> R)
+Theorem pmf_variance_bind `{ua : Univalence} {A B : Type} (p : Pmf A) (k : A -> Pmf B) (f : B -> R)
   : pmf_variance (pmf_bind p k) f
     = pmf_expect p (fun a => pmf_variance (k a) f)
       + pmf_variance p (fun a => pmf_expect (k a) f).
@@ -130,7 +126,8 @@ Qed.
 (** * 2. Comparing variances *)
 
 (** The mean absolute deviation is at most the standard deviation. *)
-Lemma pmf_expect_abs_dev_le {A : Type} (p : Pmf A) (f : A -> R)
+Lemma pmf_expect_abs_dev_le `{lem : ExcludedMiddle} `{ua : Univalence}
+    {A : Type} (p : Pmf A) (f : A -> R)
   : pmf_expect p (fun a => Rabs (f a - pmf_expect p f)) ≤ sqrt (pmf_variance p f).
 Proof.
   set (m := pmf_expect p f).
@@ -144,7 +141,8 @@ Proof.
   rewrite <- (sqrt_square _ h0). apply sqrt_le_mono; [exact (Rle_0_sqr _) | linarith].
 Qed.
 
-Theorem pmf_sd_triangle {A : Type} (p : Pmf A) (f g : A -> R) (D : R) (hD : 0 ≤ D)
+Theorem pmf_sd_triangle `{lem : ExcludedMiddle} `{ua : Univalence}
+    {A : Type} (p : Pmf A) (f g : A -> R) (D : R) (hD : 0 ≤ D)
   (h : forall a, Rabs (f a - g a) ≤ D)
   : sqrt (pmf_variance p f) ≤ sqrt (pmf_variance p g) + D.
 Proof.
@@ -193,7 +191,8 @@ Proof.
 Qed.
 
 (** The variances of one bounded function under two mass functions. *)
-Theorem pmf_variance_model {A : Type} (p q : Pmf A) (f : A -> R) (D : R)
+Theorem pmf_variance_model `{lem : ExcludedMiddle} `{ua : Univalence}
+    {A : Type} (p q : Pmf A) (f : A -> R) (D : R)
   (hf : forall a, Rabs (f a) ≤ D)
   : Rabs (pmf_variance p f - pmf_variance q f)
     ≤ Rabs (pmf_expect p (fun a => f a * f a) - pmf_expect q (fun a => f a * f a))
@@ -221,7 +220,7 @@ Definition pmf_total_variance {A : Type} (l : list (Pmf A * (A -> R))) : R
 
 Example pmf_total_variance_nil (A : Type) : pmf_total_variance (A := A) nil = 0 := idpath.
 
-Theorem pmf_total_variance_eq {A : Type} (l : list (Pmf A * (A -> R)))
+Theorem pmf_total_variance_eq `{ua : Univalence} {A : Type} (l : list (Pmf A * (A -> R)))
   : pmf_total_variance l
     = list_sum (list_map (fun pf => pmf_expect (fst pf) (fun a => snd pf a * snd pf a)) l)
       - list_sum (list_map (fun pf => pmf_expect (fst pf) (snd pf)
@@ -238,7 +237,8 @@ Proof.
   rewrite IH, pmf_variance_eq. cring_paths.
 Qed.
 
-Corollary pmf_total_variance_le {A : Type} (l : list (Pmf A * (A -> R)))
+Corollary pmf_total_variance_le `{lem : ExcludedMiddle} `{ua : Univalence}
+    {A : Type} (l : list (Pmf A * (A -> R)))
   : pmf_total_variance l
     ≤ list_sum (list_map (fun pf => pmf_expect (fst pf) (fun a => snd pf a * snd pf a)) l).
 Proof.
@@ -248,5 +248,3 @@ Proof.
     by exact (list_sum_map_nonneg _ l (fun pf _ => Rle_0_sqr (pmf_expect (fst pf) (snd pf)))).
   linarith.
 Qed.
-
-End Classical.

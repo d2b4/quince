@@ -40,14 +40,9 @@ From Quince.Analysis Require Import Sequences Series AbsoluteSeries GeometricSer
   MultiIndex Multinomial.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Finite sums over the variables *)
 
-Lemma sum_fin_scal_R (n : nat) (c : R) (x : Fin n -> R)
+Lemma sum_fin_scal_R `{ua : Univalence} (n : nat) (c : R) (x : Fin n -> R)
   : sum_fin n (fun i => c * x i) = c * sum_fin n x.
 Proof.
   induction n as [| n IH].
@@ -57,7 +52,8 @@ Proof.
     rewrite IH. cring_paths.
 Qed.
 
-Lemma sum_fin_nonneg_R (n : nat) (x : Fin n -> R) (h : forall i, 0 ≤ x i)
+Lemma sum_fin_nonneg_R `{lem : ExcludedMiddle} `{ua : Univalence}
+    (n : nat) (x : Fin n -> R) (h : forall i, 0 ≤ x i)
   : 0 ≤ sum_fin n x.
 Proof.
   induction n as [| n IH].
@@ -68,36 +64,39 @@ Qed.
 
 Section MultiPowerSeries.
 
-  Context {n : nat}.
-
   (** * 2. The parts of each degree *)
 
-  Definition mhom (a : (Fin n -> nat) -> R) (d : nat) (x : Fin n -> R) : R
+  Definition mhom {n : nat} (a : (Fin n -> nat) -> R) (d : nat) (x : Fin n -> R) : R
     := msum n d (fun α => a α * mpow x α).
 
-  Definition mps_sum (a : (Fin n -> nat) -> R) (x : Fin n -> R) (s : R) : Type
+  Definition mps_sum `{lem : ExcludedMiddle} `{ua : Univalence}
+      {n : nat} (a : (Fin n -> nat) -> R) (x : Fin n -> R) (s : R) : Type
     := infinite_sum (fun d => mhom a d x) s.
 
   (** The coefficients are bounded by [M / r^|α|], the shape of
       [Radius.ps_bounded]. *)
-  Definition mps_bounded (a : (Fin n -> nat) -> R) (r : R) : Type
+  Definition mps_bounded `{lem : ExcludedMiddle} `{ua : Univalence}
+      {n : nat} (a : (Fin n -> nat) -> R) (r : R) : Type
     := merely {M : R & forall α, Rabs (a α) * pow r (mdeg α) ≤ M}.
 
-  Lemma mhom_abs_le (a : (Fin n -> nat) -> R) (d : nat) (x : Fin n -> R)
+  Lemma mhom_abs_le `{lem : ExcludedMiddle} `{ua : Univalence}
+      {n : nat} (a : (Fin n -> nat) -> R) (d : nat) (x : Fin n -> R)
     : Rabs (mhom a d x) ≤ mhom (fun α => Rabs (a α)) d (fun i => Rabs (x i)).
   Proof.
     refine (Rle_trans _ _ _ (msum_abs_le _ _ _) _). apply msum_le; intros α.
     rewrite Rabs_mult, mpow_abs. exact (Rle_refl _).
   Qed.
 
-  Lemma mhom_abs_nonneg (a : (Fin n -> nat) -> R) (d : nat) (x : Fin n -> R)
+  Lemma mhom_abs_nonneg `{lem : ExcludedMiddle} `{ua : Univalence}
+      {n : nat} (a : (Fin n -> nat) -> R) (d : nat) (x : Fin n -> R)
     : 0 ≤ mhom (fun α => Rabs (a α)) d (fun i => Rabs (x i)).
   Proof.
     apply msum_nonneg; intros α.
     apply Rmult_le_pos; [apply Rabs_pos | apply mpow_nonneg; intros i; apply Rabs_pos].
   Qed.
 
-  Lemma mhom_scal_x (a : (Fin n -> nat) -> R) (d : nat) (t : R) (x : Fin n -> R)
+  Lemma mhom_scal_x `{ua : Univalence}
+      {n : nat} (a : (Fin n -> nat) -> R) (d : nat) (t : R) (x : Fin n -> R)
     : mhom a d (fun i => t * x i) = pow t d * mhom a d x.
   Proof.
     unfold mhom. rewrite <- msum_scal. apply msum_ext; intros α hα.
@@ -106,7 +105,8 @@ Section MultiPowerSeries.
 
   (** * 3. Convergence on the diamond *)
 
-  Lemma mhom_abs_bound (a : (Fin n -> nat) -> R) (r M : R) (hr : 0 < r)
+  Lemma mhom_abs_bound `{lem : ExcludedMiddle} `{ua : Univalence}
+      {n : nat} (a : (Fin n -> nat) -> R) (r M : R) (hr : 0 < r)
     (hM : forall α, Rabs (a α) * pow r (mdeg α) ≤ M) (d : nat) (x : Fin n -> R)
     : mhom (fun α => Rabs (a α)) d (fun i => Rabs (x i))
       ≤ M * pow (sum_fin n (fun i => Rabs (x i)) / r) d.
@@ -138,7 +138,8 @@ Section MultiPowerSeries.
   Qed.
 
   (** F2: absolute convergence on the diamond, with the geometric bound. *)
-  Theorem mps_abs_cv (a : (Fin n -> nat) -> R) (r M : R) (hr : 0 < r)
+  Theorem mps_abs_cv `{lem : ExcludedMiddle} `{ua : Univalence}
+      {n : nat} (a : (Fin n -> nat) -> R) (r M : R) (hr : 0 < r)
     (hM : forall α, Rabs (a α) * pow r (mdeg α) ≤ M) (x : Fin n -> R)
     (hx : sum_fin n (fun i => Rabs (x i)) < r)
     : {s : R & (infinite_sum (fun d => mhom (fun α => Rabs (a α)) d (fun i => Rabs (x i))) s
@@ -164,7 +165,8 @@ Section MultiPowerSeries.
     exact (infinite_sum_le _ _ _ _ (fun d => mhom_abs_bound a r M hr hM d x) hs G).
   Qed.
 
-  Theorem mps_cv (a : (Fin n -> nat) -> R) (r M : R) (hr : 0 < r)
+  Theorem mps_cv `{lem : ExcludedMiddle} `{ua : Univalence}
+      {n : nat} (a : (Fin n -> nat) -> R) (r M : R) (hr : 0 < r)
     (hM : forall α, Rabs (a α) * pow r (mdeg α) ≤ M) (x : Fin n -> R)
     (hx : sum_fin n (fun i => Rabs (x i)) < r)
     : {s : R & mps_sum a x s}.
@@ -173,7 +175,8 @@ Section MultiPowerSeries.
     exact (sum_cv_compare _ _ (fun d => mhom_abs_le a d x) l hl).
   Qed.
 
-  Theorem mps_cv_bounded (a : (Fin n -> nat) -> R) (r : R) (hr : 0 < r)
+  Theorem mps_cv_bounded `{lem : ExcludedMiddle} `{ua : Univalence}
+      {n : nat} (a : (Fin n -> nat) -> R) (r : R) (hr : 0 < r)
     (hb : mps_bounded a r) (x : Fin n -> R) (hx : sum_fin n (fun i => Rabs (x i)) < r)
     : merely {s : R & mps_sum a x s}.
   Proof.
@@ -182,19 +185,22 @@ Section MultiPowerSeries.
 
   (** * 4. Linearity *)
 
-  Lemma mhom_plus (a b : (Fin n -> nat) -> R) (d : nat) (x : Fin n -> R)
+  Lemma mhom_plus `{ua : Univalence}
+      {n : nat} (a b : (Fin n -> nat) -> R) (d : nat) (x : Fin n -> R)
     : mhom (fun α => a α + b α) d x = mhom a d x + mhom b d x.
   Proof.
     unfold mhom. rewrite <- msum_plus. apply msum_ext; intros α _. cring_paths.
   Qed.
 
-  Lemma mhom_scal (c : R) (a : (Fin n -> nat) -> R) (d : nat) (x : Fin n -> R)
+  Lemma mhom_scal `{ua : Univalence}
+      {n : nat} (c : R) (a : (Fin n -> nat) -> R) (d : nat) (x : Fin n -> R)
     : mhom (fun α => c * a α) d x = c * mhom a d x.
   Proof.
     unfold mhom. rewrite <- msum_scal. apply msum_ext; intros α _. cring_paths.
   Qed.
 
-  Lemma mps_sum_plus (a b : (Fin n -> nat) -> R) (x : Fin n -> R) (s t : R)
+  Lemma mps_sum_plus `{lem : ExcludedMiddle} `{ua : Univalence}
+      {n : nat} (a b : (Fin n -> nat) -> R) (x : Fin n -> R) (s t : R)
     (ha : mps_sum a x s) (hb : mps_sum b x t)
     : mps_sum (fun α => a α + b α) x (s + t).
   Proof.
@@ -202,7 +208,8 @@ Section MultiPowerSeries.
     exact (infinite_sum_plus _ _ _ _ ha hb).
   Qed.
 
-  Lemma mps_sum_scal (c : R) (a : (Fin n -> nat) -> R) (x : Fin n -> R) (s : R)
+  Lemma mps_sum_scal `{lem : ExcludedMiddle} `{ua : Univalence}
+      {n : nat} (c : R) (a : (Fin n -> nat) -> R) (x : Fin n -> R) (s : R)
     (ha : mps_sum a x s)
     : mps_sum (fun α => c * a α) x (c * s).
   Proof.
@@ -216,5 +223,3 @@ End MultiPowerSeries.
 Example mhom_one_variable (a : (Fin 1 -> nat) -> R) (x : Fin 1 -> R)
   : mhom a 1 x = 0 + 0 + a (fin_snoc (fun i : Fin 0 => Empty_rec i) 1%nat) * (1 * pow (x (inr tt)) 1)
   := idpath.
-
-End Classical.

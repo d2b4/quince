@@ -35,18 +35,12 @@ From Quince.Numbers Require Import Linarith.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section SecondPartials.
-
-  Context `{fe : Funext}.
 
   (** * 1. Small squares *)
 
-  Lemma plane_point_offset {n : nat} (x : fvec (R := R) n) (i j : Fin n) (a b : R)
+  Lemma plane_point_offset `{ua : Univalence}
+      `{fe : Funext} {n : nat} (x : fvec (R := R) n) (i j : Fin n) (a b : R)
     : plane_point x i j a b = x + (scalar a (fbasis n i) + scalar b (fbasis n j)).
   Proof.
     apply path_forall; intro k.
@@ -55,7 +49,8 @@ Section SecondPartials.
     cring_paths.
   Qed.
 
-  Lemma plane_offset_small {n : nat} (i j : Fin n) (a b rho : R)
+  Lemma plane_offset_small `{lem : ExcludedMiddle} `{ua : Univalence}
+      {n : nat} (i j : Fin n) (a b rho : R)
     (ha : Rabs a ≤ rho) (hb : Rabs b ≤ rho)
     : dot (scalar a (fbasis n i) + scalar b (fbasis n j))
           (scalar a (fbasis n i) + scalar b (fbasis n j)) ≤ 4 * (rho * rho).
@@ -67,7 +62,8 @@ Section SecondPartials.
     refine (Rle_trans _ _ _ p _). clear p ha hb. linarith.
   Qed.
 
-  Lemma entry_bound {n : nat} (u v : fvec (R := R) n) (i : Fin n) (eta : R) (pe : 0 < eta)
+  Lemma entry_bound `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{fe : Funext} {n : nat} (u v : fvec (R := R) n) (i : Fin n) (eta : R) (pe : 0 < eta)
     (h : dot (u - v) (u - v) < eta * eta)
     : Rabs (u i - v i) ≤ eta.
   Proof.
@@ -77,10 +73,10 @@ Section SecondPartials.
 
   (** Small facts, kept out of the large contexts below, where [linarith]
       would take every order hypothesis. *)
-  Lemma quarter_pos (e : R) (pe : 0 < e) : 0 < e / 4.
+  Lemma quarter_pos `{lem : ExcludedMiddle} `{ua : Univalence} (e : R) (pe : 0 < e) : 0 < e / 4.
   Proof. linarith. Qed.
 
-  Lemma side_bounds (m : R) (pm : 0 < m)
+  Lemma side_bounds `{lem : ExcludedMiddle} `{ua : Univalence} (m : R) (pm : 0 < m)
     : prod (0 < Rmin 1 (m / 4 / 2)) (4 * (Rmin 1 (m / 4 / 2) * Rmin 1 (m / 4 / 2)) < m).
   Proof.
     assert (p8 : 0 < m / 4 / 2) by linarith.
@@ -93,7 +89,8 @@ Section SecondPartials.
 
   (** * 2. The Hessian is symmetric *)
 
-  Theorem hessian_symmetric {n : nat} (f : fvec (R := R) n -> R) (x : fvec n)
+  Theorem hessian_symmetric `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{fe : Funext} {n : nat} (f : fvec (R := R) n -> R) (x : fvec n)
     (D : fvec n -> fvec n) (H : fvec n -> matrix (R := R) n n) (r : R) (pr : 0 < r)
     (hD : forall k, dot k k < r -> forall j, rpartial f (x + k) j (D (x + k) j))
     (hH : forall k, dot k k < r
@@ -161,5 +158,3 @@ Section SecondPartials.
   Qed.
 
 End SecondPartials.
-
-End Classical.

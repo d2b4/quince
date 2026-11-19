@@ -46,12 +46,8 @@ From Quince.Analysis Require Import Series AbsoluteSeries CauchyProduct TaylorPo
 From Quince.Complex Require Import CSeriesAlgebra.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
-#[local] Instance C_issemiring : IsSemiRing C := issemiring_isring.
+#[local] Instance C_issemiring `{lem : ExcludedMiddle} `{ua : Univalence}
+    : IsSemiRing C := issemiring_isring.
 
 (** * 1. The Cauchy product of complex series *)
 
@@ -63,7 +59,7 @@ Definition C_cauchy_coef (a b : nat -> C) (n : nat) : C
 Example C_cauchy_coef_0 (a b : nat -> C) : C_cauchy_coef a b 0 = 0 + a 0%nat * b 0%nat.
 Proof. reflexivity. Qed.
 
-Lemma Re_C_cauchy_coef (a b : nat -> C) (n : nat)
+Lemma Re_C_cauchy_coef `{ua : Univalence} (a b : nat -> C) (n : nat)
   : Re (C_cauchy_coef a b n)
     = cauchy_coef (fun k => Re (a k)) (fun k => Re (b k)) n
       - cauchy_coef (fun k => Im (a k)) (fun k => Im (b k)) n.
@@ -72,7 +68,7 @@ Proof.
   rewrite Re_sum_range. exact (sum_range_minus _ _ _).
 Qed.
 
-Lemma Im_C_cauchy_coef (a b : nat -> C) (n : nat)
+Lemma Im_C_cauchy_coef `{ua : Univalence} (a b : nat -> C) (n : nat)
   : Im (C_cauchy_coef a b n)
     = cauchy_coef (fun k => Re (a k)) (fun k => Im (b k)) n
       + cauchy_coef (fun k => Im (a k)) (fun k => Re (b k)) n.
@@ -83,7 +79,8 @@ Qed.
 
 (** Mertens' theorem for complex series, the first absolutely
     convergent. *)
-Theorem C_cauchy_product (a b : nat -> C) (A' : R) (A B : C)
+Theorem C_cauchy_product `{lem : ExcludedMiddle} `{ua : Univalence}
+    (a b : nat -> C) (A' : R) (A B : C)
   (ha' : infinite_sum (fun k => Cmod (a k)) A') (ha : C_infinite_sum a A)
   (hb : C_infinite_sum b B)
   : C_infinite_sum (C_cauchy_coef a b) (A * B).
@@ -109,14 +106,14 @@ Qed.
 
 (** * 2. The binomial identity for the exponential series *)
 
-Lemma Cexp_term_0 (z : C) : Cexp_term z 0 = 1.
+Lemma Cexp_term_0 `{lem : ExcludedMiddle} `{ua : Univalence} (z : C) : Cexp_term z 0 = 1.
 Proof.
   unfold Cexp_term, C_ps_term, Cexp_coef, exp_coef. rewrite Rfact_O.
   apply path_C; cbn; cfield_paths; exact (Rlt_neq _ Rlt_0_1).
 Qed.
 
 (** [(k + 1) zᵏ⁺¹/(k + 1)! = z zᵏ/k!]. *)
-Lemma Cexp_term_S (z : C) (k : nat)
+Lemma Cexp_term_S `{lem : ExcludedMiddle} `{ua : Univalence} (z : C) (k : nat)
   : C_of_R (INR (S k)) * Cexp_term z (S k) = z * Cexp_term z k.
 Proof.
   unfold Cexp_term, C_ps_term, Cexp_coef.
@@ -130,7 +127,7 @@ Proof.
 Qed.
 
 (** A nonzero real factor cancels. *)
-Lemma C_of_R_cancel (r : R) (hr : 0 < r) (u v : C)
+Lemma C_of_R_cancel `{lem : ExcludedMiddle} `{ua : Univalence} (r : R) (hr : 0 < r) (u v : C)
   (h : C_of_R r * u = C_of_R r * v) : u = v.
 Proof.
   assert (e : C_of_R (/ r) * C_of_R r = 1).
@@ -142,14 +139,13 @@ Qed.
 
 Section Binomial.
 
-  Context (z w : C).
-
   (** The [n]-th coefficient of the Cauchy product of the two series. *)
-  Definition Cexp_cc (n : nat) : C := C_cauchy_coef (Cexp_term z) (Cexp_term w) n.
+  Definition Cexp_cc `{lem : ExcludedMiddle} `{ua : Univalence}
+      (z w : C) (n : nat) : C := C_cauchy_coef (Cexp_term z) (Cexp_term w) n.
 
-  Lemma Cexp_cc_part_z (n : nat)
+  Lemma Cexp_cc_part_z `{lem : ExcludedMiddle} `{ua : Univalence} (z w : C) (n : nat)
     : Csum (fun k => C_of_R (INR k) * (Cexp_term z k * Cexp_term w (S n - k)%nat)) (S n)
-      = z * Cexp_cc n.
+      = z * (Cexp_cc z w) n.
   Proof.
     unfold Csum. rewrite sum_range_shift.
     change (INR 0) with (0 : R).
@@ -164,10 +160,10 @@ Section Binomial.
     - cring_paths.
   Qed.
 
-  Lemma Cexp_cc_part_w (n : nat)
+  Lemma Cexp_cc_part_w `{lem : ExcludedMiddle} `{ua : Univalence} (z w : C) (n : nat)
     : Csum (fun k => C_of_R (INR (S n - k)%nat) * (Cexp_term z k * Cexp_term w (S n - k)%nat))
         (S n)
-      = w * Cexp_cc n.
+      = w * (Cexp_cc z w) n.
   Proof.
     unfold Csum. rewrite sum_range_succ, nat_sub_cancel.
     change (INR 0) with (0 : R).
@@ -183,34 +179,37 @@ Section Binomial.
     - cring_paths.
   Qed.
 
-  Lemma Cexp_cc_rec (n : nat)
-    : C_of_R (INR (S n)) * Cexp_cc (S n) = (z + w) * Cexp_cc n.
+  Lemma Cexp_cc_rec `{lem : ExcludedMiddle} `{ua : Univalence} (z w : C) (n : nat)
+    : C_of_R (INR (S n)) * (Cexp_cc z w) (S n) = (z + w) * (Cexp_cc z w) n.
   Proof.
     unfold Cexp_cc at 1, C_cauchy_coef, Csum. rewrite sum_range_mult_l.
-    refine (_ @ ap011 plus (Cexp_cc_part_z n) (Cexp_cc_part_w n) @ _); [| cring_paths].
+    refine (_ @ ap011 plus (Cexp_cc_part_z z w n) (Cexp_cc_part_w z w n) @ _); [| cring_paths].
     unfold Csum. rewrite <- sum_range_plus. apply sum_range_ext. intros k p.
     rewrite (INR_split (S n) k (leq_pred' p)), C_of_R_plus. cring_paths.
   Qed.
 
   (** [Σ_{k ≤ n} (zᵏ/k!) (wⁿ⁻ᵏ/(n - k)!) = (z + w)ⁿ/n!]. *)
-  Theorem Cexp_cauchy_coef (n : nat) : Cexp_cc n = Cexp_term (z + w) n.
+  Theorem Cexp_cauchy_coef `{lem : ExcludedMiddle} `{ua : Univalence}
+      (z w : C) (n : nat) : Cexp_cc z w n = Cexp_term (z + w) n.
   Proof.
     induction n as [| n IH].
     - change (0 + Cexp_term z 0 * Cexp_term w 0 = Cexp_term (z + w) 0).
       rewrite !Cexp_term_0. cring_paths.
     - apply (C_of_R_cancel (INR (S n)) (INR_S_pos n)).
-      rewrite Cexp_cc_rec, IH. exact (Cexp_term_S (z + w) n)^.
+      rewrite (Cexp_cc_rec z w), IH. exact (Cexp_term_S (z + w) n)^.
   Qed.
 
 End Binomial.
 
-Example Cexp_cc_0 (z w : C) : Cexp_cc z w 0 = 0 + Cexp_term z 0 * Cexp_term w 0.
+Example Cexp_cc_0 `{lem : ExcludedMiddle} `{ua : Univalence}
+    (z w : C) : Cexp_cc z w 0 = 0 + Cexp_term z 0 * Cexp_term w 0.
 Proof. reflexivity. Qed.
 
 (** * 3. The addition law and the exponential of [x + iy] *)
 
 (** Beck et al., Proposition 3.4.2 (a). *)
-Theorem Cexp_add (z w : C) : Cexp (z + w) = Cexp z * Cexp w.
+Theorem Cexp_add `{lem : ExcludedMiddle} `{ua : Univalence}
+    (z w : C) : Cexp (z + w) = Cexp z * Cexp w.
 Proof.
   destruct (Cexp_abs z) as [A' ha].
   apply Cexp_unique.
@@ -219,14 +218,15 @@ Proof.
 Qed.
 
 (** Proposition 3.4.2 (b), [1 / exp z = exp (-z)], as a product. *)
-Corollary Cexp_mult_neg (z : C) : Cexp z * Cexp (- z) = 1.
+Corollary Cexp_mult_neg `{lem : ExcludedMiddle} `{ua : Univalence}
+    (z : C) : Cexp z * Cexp (- z) = 1.
 Proof.
   refine ((Cexp_add z (- z))^ @ ap Cexp (_ : z + - z = 0) @ Cexp_0).
   apply path_C; cbn; cring_paths.
 Qed.
 
 (** Beck et al.'s Definition 3.4.1: [exp (x + iy) = eˣ (cos y + i sin y)]. *)
-Theorem Cexp_x_iy (x y : R)
+Theorem Cexp_x_iy `{lem : ExcludedMiddle} `{ua : Univalence} (x y : R)
   : Cexp (C_of_R x + Ci * C_of_R y) = C_of_R (exps x) * (C_of_R (cos y) + Ci * C_of_R (sin y)).
 Proof.
   rewrite Cexp_add, Cexp_C_of_R, Cexp_Ci. apply ap.
@@ -234,7 +234,7 @@ Proof.
 Qed.
 
 (** The same for [z = Re z + i Im z]. *)
-Corollary Cexp_Re_Im (z : C)
+Corollary Cexp_Re_Im `{lem : ExcludedMiddle} `{ua : Univalence} (z : C)
   : Cexp z = C_of_R (exps (Re z)) * Build_C (cos (Im z)) (sin (Im z)).
 Proof.
   refine (ap Cexp (C_parts z) @ Cexp_x_iy _ _ @ _). apply ap.
@@ -243,7 +243,8 @@ Qed.
 
 (** * 4. Conjugation *)
 
-Lemma Cconj_C_infinite_sum (f : nat -> C) (l : C) (h : C_infinite_sum f l)
+Lemma Cconj_C_infinite_sum `{lem : ExcludedMiddle} `{ua : Univalence}
+    (f : nat -> C) (l : C) (h : C_infinite_sum f l)
   : C_infinite_sum (fun k => Cconj (f k)) (Cconj l).
 Proof.
   apply C_infinite_sum_of_parts.
@@ -251,10 +252,10 @@ Proof.
   - exact (infinite_sum_opp _ _ (C_infinite_sum_Im f l h)).
 Qed.
 
-Lemma Cconj_C_of_R (x : R) : Cconj (C_of_R x) = C_of_R x.
+Lemma Cconj_C_of_R `{ua : Univalence} (x : R) : Cconj (C_of_R x) = C_of_R x.
 Proof. apply path_C; cbn; cring_paths. Qed.
 
-Lemma Cconj_npow (z : C) (n : nat) : Cconj (npow z n) = npow (Cconj z) n.
+Lemma Cconj_npow `{ua : Univalence} (z : C) (n : nat) : Cconj (npow z n) = npow (Cconj z) n.
 Proof.
   induction n as [| n IH].
   - exact (Cconj_C_of_R 1).
@@ -262,7 +263,8 @@ Proof.
 Qed.
 
 (** The exponential series has real coefficients. *)
-Theorem Cexp_conj (z : C) : Cexp (Cconj z) = Cconj (Cexp z).
+Theorem Cexp_conj `{lem : ExcludedMiddle} `{ua : Univalence}
+    (z : C) : Cexp (Cconj z) = Cconj (Cexp z).
 Proof.
   apply Cexp_unique.
   refine (C_infinite_sum_ext _ _ _ _ (Cconj_C_infinite_sum _ _ (Cexp_sum z))).
@@ -271,9 +273,8 @@ Proof.
 Qed.
 
 (** Beck et al., Proposition 1.3.3 (i): [conj (e^{iφ}) = e^{-iφ}]. *)
-Theorem Cconj_Cexp_Ci (phi : R) : Cconj (Cexp (Ci * C_of_R phi)) = Cexp (- (Ci * C_of_R phi)).
+Theorem Cconj_Cexp_Ci `{lem : ExcludedMiddle} `{ua : Univalence}
+    (phi : R) : Cconj (Cexp (Ci * C_of_R phi)) = Cexp (- (Ci * C_of_R phi)).
 Proof.
   rewrite <- Cexp_conj. apply ap. apply path_C; cbn; cring_paths.
 Qed.
-
-End Classical.

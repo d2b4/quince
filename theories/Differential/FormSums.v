@@ -34,19 +34,13 @@ From Quince.Differential Require Import Forms ExtDeriv.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Products, sums and partials *)
 
 Section Sums.
 
-  Context `{Funext}.
-
   (** The product rule for [k] factors. *)
-  Lemma derivable_pt_lim_prod_fin {k : nat} (f : Fin k -> R -> R) (d : Fin k -> R) (t : R)
+  Lemma derivable_pt_lim_prod_fin `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {k : nat} (f : Fin k -> R -> R) (d : Fin k -> R) (t : R)
     (h : forall a, derivable_pt_lim (f a) t (d a))
     : derivable_pt_lim (fun s => prod_fin k (fun a => f a s)) t
         (sum_fin k (fun a => prod_fin k (update (X := fun _ => R) (fun b => f b t) a (d a)))).
@@ -82,7 +76,8 @@ Section Sums.
   Qed.
 
   (** A multilinear map is linear in each place. *)
-  Lemma multilinear_update_sum {k m n : nat} (M : (Fin k -> fvec (R := R) m) -> R)
+  Lemma multilinear_update_sum `{ua : Univalence}
+      `{H : Funext} {k m n : nat} (M : (Fin k -> fvec (R := R) m) -> R)
     `{!IsMultilinear (R := R) (M := fun _ => fvec (R := R) m) M}
     (W : Fin k -> fvec (R := R) m) (a : Fin k) (p : Fin n -> R) (h : Fin n -> fvec (R := R) m)
     : sum_fin n (fun j => p j * M (update W a (h j)))
@@ -116,7 +111,8 @@ Section Sums.
   Qed.
 
   (** A partial on an open set passes to a map equal to it there. *)
-  Lemma rpartial_eq_on {n : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
+  Lemma rpartial_eq_on `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {n : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
     (f g : fvec (R := R) n -> R) (y : fvec n) (u : U y) (j : Fin n) (l : R)
     (hfg : forall z, U z -> f z = g z) (hf : rpartial f y j l)
     : rpartial g y j l.
@@ -129,7 +125,8 @@ Section Sums.
 
   (** An alternating sum of a map fixed by a transposition is [0]:
       reindexing by [s ↦ s ∘ τ] negates it. *)
-  Lemma alt_sum_swap_zero {N : nat} {V : Type} (F : (Fin N -> V) -> R) (a b : Fin N)
+  Lemma alt_sum_swap_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {N : nat} {V : Type} (F : (Fin N -> V) -> R) (a b : Fin N)
     (nab : a <> b) (hF : forall x, F (fun i => x (swap a b i)) = F x) (u : Fin N -> V)
     : fsum (fun s : perm (Fin N) => sign_ring s * F (fun i => u (s i))) = 0.
   Proof.
@@ -143,7 +140,8 @@ Section Sums.
 
   (** A combination of left factors, each with its weight moved from the
       right factor. *)
-  Lemma wedge_alt_combine {V : Type} {N k l : nat} (A : Fin N -> (Fin k -> V) -> R)
+  Lemma wedge_alt_combine `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {V : Type} {N k l : nat} (A : Fin N -> (Fin k -> V) -> R)
     (c : Fin N -> R) (b : (Fin l -> V) -> R) (v : Fin (l + k)%nat -> V)
     : sum_fin N (fun j => wedge_alt (A j) (fun u => c j * b u) v)
       = wedge_alt (fun a => sum_fin N (fun j => c j * A j a)) b v.
@@ -154,7 +152,8 @@ Section Sums.
   Qed.
 
   (** [d] is additive in [D]. *)
-  Lemma ext_deriv_plus {n k : nat} (D D' : Fin n -> form n k) (x : fvec (R := R) n)
+  Lemma ext_deriv_plus `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {n k : nat} (D D' : Fin n -> form n k) (x : fvec (R := R) n)
     (v : Fin k.+1 -> fvec (R := R) n)
     : ext_deriv (fun j y u => D j y u + D' j y u) x v = ext_deriv D x v + ext_deriv D' x v.
   Proof.
@@ -163,7 +162,8 @@ Section Sums.
   Qed.
 
   (** [d] of the zero family is zero. *)
-  Lemma ext_deriv_const_zero {n k : nat} (x : fvec (R := R) n) (v : Fin k.+1 -> fvec (R := R) n)
+  Lemma ext_deriv_const_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {n k : nat} (x : fvec (R := R) n) (v : Fin k.+1 -> fvec (R := R) n)
     : ext_deriv (n := n) (k := k) (fun _ _ _ => 0) x v = 0.
   Proof.
     assert (e : ext_deriv (n := n) (k := k) (fun _ _ _ => 0) x v
@@ -179,7 +179,8 @@ Section Sums.
   Qed.
 
   (** [d] of a difference. *)
-  Lemma ext_deriv_sub {n k : nat} (D D' : Fin n -> form n k) (x : fvec (R := R) n)
+  Lemma ext_deriv_sub `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {n k : nat} (D D' : Fin n -> form n k) (x : fvec (R := R) n)
     (v : Fin k.+1 -> fvec (R := R) n)
     : ext_deriv (fun j y u => D j y u - D' j y u) x v = ext_deriv D x v - ext_deriv D' x v.
   Proof.
@@ -200,8 +201,6 @@ End Sums.
 
 Section Examples.
 
-  Context `{Funext}.
-
   (** Updating a family, then reading it at [g], computed at a point. *)
   Example update_eval_at (x : fvec (R := R) 2)
     : update (X := fun _ => fvec (R := R) 2) (fun _ : Fin 2 => fbasis 2 fin_zero) fin_zero x
@@ -209,5 +208,3 @@ Section Examples.
       = x fin_last := idpath.
 
 End Examples.
-
-End Classical.

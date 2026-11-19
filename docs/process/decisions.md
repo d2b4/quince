@@ -383,3 +383,40 @@ unwind it.
 Recorded on 2026-11-19, while step (27) (the dissolved sections outside
 `Analysis/`, `Reals/` and `Measure/`) was in progress; the unwind is the
 batch after it.
+
+## 2026-11-19: the blocked StatsBook rows, and the Gamma function's complex rows
+
+Relayed by another session on 2026-11-19, answering two questions for
+the owner in `docs/process/backlog.md`.
+
+1. **The blocked StatsBook rows** (backlog, 2026-11-13: the first seven
+   absent rows of `docs/concept-map/06-probability.md`, and the rows
+   blocked by the same rule since, such as The mean as minimiser (b) and
+   Goodness of fit and maximum log-likelihood (b)). The second choice:
+   each result goes in `Probability/`, proved there, with its statement
+   taken from Mathlib (statements only, as `licensing.md` allows) or
+   written as original. `StatsBook/` keeps its import rule: it may not
+   import `Measure/` or `Probability/`.
+   - Each blocked row's map line points at the `Probability/` theorem,
+     and says the StatProofBook page is not adapted.
+   - The rows are taken in the map's order, when selection reaches them,
+     not as a batch of their own.
+   - If a row's StatProofBook statement has no Mathlib counterpart and
+     cannot be written originally without adapting the page, record it
+     in the backlog and skip it.
+2. **The Gamma function's complex rows** (backlog, 2026-11-12 and
+   2026-11-13: (b4b), (d3), (c2c)). The prerequisite row on the first
+   route is approved: `Γ` holomorphic on `Re s > 0`, by writing
+   `tˢ = Cexp (s ln t)` with `Complex/CExpAdd.Cexp_add` and bounding
+   `|eʷ - 1 - w| ≤ |w|² e^|w|` under the integral, as the row before
+   (b4b) in `docs/concept-map/05-analysis.md`, taken when selection
+   reaches it. (d3) and (c2c) stay blocked until (b4b) lands; their own
+   routes are rows for the owner then, if still needed.
+   - When this was recorded the map already held that row: (b4a2), with
+     (b4a1a) and (b4a1b) under it, split from (b4a) on 2026-11-18 and
+     following the hint's lemmas on this route, so no row was added.
+3. **Unchanged:** `StatsBook/`'s import rule and `licensing.md`; the
+   selection order; everything decided earlier that day.
+
+Recorded on 2026-11-19, in the batch of step (33) of the gap "The
+Dedekind cuts as the reals".

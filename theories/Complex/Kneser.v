@@ -30,16 +30,11 @@ From Quince.Analysis Require Import Complex ComplexModulus ComplexSeries Complex
 From Quince.Complex Require Import CRoot KneserTop KneserMain CPolySum.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance CRoot.C_mult_commonoid.
 
 (** * 1. The unit part of a nonzero number *)
 
-Lemma unit_part (w : C) (hw : w <> 0)
+Lemma unit_part `{lem : ExcludedMiddle} `{ua : Univalence} (w : C) (hw : w <> 0)
   : {u : C & ((Cmod u = 1) * (w = (C_of_R (Cmod w) * u)%hierarchy))%type}.
 Proof.
   pose proof (Cmod_pos _ hw) as hp.
@@ -53,7 +48,8 @@ Proof.
     rewrite C_of_R_mult. cring_paths.
 Qed.
 
-Lemma R_pow_eq_1 (x : R) (k : nat) (hx : 0 ≤ x) (e : pow x (S k) = 1) : x = 1.
+Lemma R_pow_eq_1 `{lem : ExcludedMiddle} `{ua : Univalence}
+    (x : R) (k : nat) (hx : 0 ≤ x) (e : pow x (S k) = 1) : x = 1.
 Proof.
   destruct (Rlt_trichotomy x 1) as [[l | e0] | g].
   - pose proof (pow_lt_base x 1 k hx l) as K.
@@ -66,7 +62,8 @@ Qed.
 (** * 2. The Kneser Lemma *)
 
 (** The arithmetic that ends the proof, with [w = / pow 3 n] and [v = / pow 3 E]. *)
-Lemma kneser_arith (a0 A s w v c : R) (hw : 0 < w) (hL : a0 * v ≤ A) (hs : s - A ≤ (1 - w) * A)
+Lemma kneser_arith `{lem : ExcludedMiddle} `{ua : Univalence}
+    (a0 A s w v c : R) (hw : 0 < w) (hL : a0 * v ≤ A) (hs : s - A ≤ (1 - w) * A)
     (hq : 0 < 1 - v * w) (hc : a0 < c)
   : a0 - A + (s - A) < (1 - v * w) * c.
 Proof.
@@ -78,7 +75,7 @@ Proof.
   rewrite E1 in K1. rewrite E2 in hs. rewrite E3 in K2. linarith.
 Qed.
 
-Lemma inv_le_1 (x : R) (h : 1 ≤ x) : / x ≤ 1.
+Lemma inv_le_1 `{lem : ExcludedMiddle} `{ua : Univalence} (x : R) (h : 1 ≤ x) : / x ≤ 1.
 Proof.
   assert (hx : 0 < x) by (pose proof Rlt_0_1; linarith).
   pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ (Rinv_pos _ hx)) h) as K.
@@ -86,7 +83,7 @@ Proof.
   rewrite e, Rmult_1_r in K. exact K.
 Qed.
 
-Lemma inv_lt_1 (x : R) (h : 1 < x) : / x < 1.
+Lemma inv_lt_1 `{lem : ExcludedMiddle} `{ua : Univalence} (x : R) (h : 1 < x) : / x < 1.
 Proof.
   assert (hx : 0 < x) by (pose proof Rlt_0_1; linarith).
   pose proof (Rmult_lt_compat_l _ _ _ (Rinv_pos _ hx) h) as K.
@@ -94,14 +91,15 @@ Proof.
   rewrite e, Rmult_1_r in K. exact K.
 Qed.
 
-Lemma one_lt_pow3_S (n : nat) : 1 < pow 3 (S n).
+Lemma one_lt_pow3_S `{lem : ExcludedMiddle} `{ua : Univalence} (n : nat) : 1 < pow 3 (S n).
 Proof.
   rewrite pow_S. pose proof (one_le_pow3 n) as K.
   pose proof Rlt_0_1. linarith.
 Qed.
 
 (** The factor [q] lies strictly between [0] and [1]. *)
-Lemma kneser_q_pos (E n : nat) : 0 < 1 - / pow 3 E * / pow 3 (S n).
+Lemma kneser_q_pos `{lem : ExcludedMiddle} `{ua : Univalence}
+    (E n : nat) : 0 < 1 - / pow 3 E * / pow 3 (S n).
 Proof.
   pose proof (inv_le_1 _ (one_le_pow3 E)) as v1.
   pose proof (inv_lt_1 _ (one_lt_pow3_S n)) as w1.
@@ -110,17 +108,18 @@ Proof.
   rewrite Rmult_1_l in K. linarith.
 Qed.
 
-Lemma kneser_q_lt (E n : nat) : 1 - / pow 3 E * / pow 3 (S n) < 1.
+Lemma kneser_q_lt `{lem : ExcludedMiddle} `{ua : Univalence}
+    (E n : nat) : 1 - / pow 3 E * / pow 3 (S n) < 1.
 Proof.
   pose proof (Rmult_lt_0_compat _ _ (Rinv_pos _ (pow3_pos E)) (Rinv_pos _ (pow3_pos (S n)))).
   linarith.
 Qed.
 
 Section Kneser.
-  Context `{Funext}.
 
   (** The step when [f 0 <> 0]. *)
-  Lemma kneser_step (n : nat) (P : poly (R := C)) (hP : IsMonicDeg P (S n)) (c : R)
+  Lemma kneser_step `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} (n : nat) (P : poly (R := C)) (hP : IsMonicDeg P (S n)) (c : R)
       (h0 : 0 < Cmod (pcoeff P 0)) (hc : Cmod (pcoeff P 0) < c)
     : {z : C & ((pow (Cmod z) (S n) < c)
         * (Cmod (eval P z) < (1 - / pow 3 (2 * (S n * S n))%nat * / pow 3 (S n)) * c)%hierarchy)%type}.
@@ -208,7 +207,7 @@ Section Kneser.
 
   (** Geuvers, Wiedijk and Zwanenburg's Lemma 4, for degree [S n], with their
       [q = 1 - 3^(-2 (S n)^2 - S n)]. *)
-  Theorem kneser_lemma (n : nat)
+  Theorem kneser_lemma `{lem : ExcludedMiddle} `{ua : Univalence} `{H : Funext} (n : nat)
     : {q : R & ((0 < q) * (q < 1) * (forall (P : poly (R := C)), IsMonicDeg P (S n)
         -> forall c : R, Cmod (eval P 0) < c
         -> {z : C & ((pow (Cmod z) (S n) < c) * (Cmod (eval P z) < q * c)%hierarchy)%type}))%type}.
@@ -226,5 +225,3 @@ Section Kneser.
     - destruct (Rlt_irrefl _ (Rlt_le_trans _ _ _ g (Cmod_nonneg _))).
   Qed.
 End Kneser.
-
-End Classical.

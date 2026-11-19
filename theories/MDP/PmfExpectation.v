@@ -42,11 +42,6 @@ From Quince.MDP Require Import Pmf PmfFunctor.
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Expectation over outcome lists *)
 
 Definition outcome_expect {A : Type} (l : list (R * A)) (f : A -> R) : R
@@ -59,21 +54,22 @@ Example outcome_expect_two (a b : nat) (f : nat -> R)
   : outcome_expect ((1, a) :: (0, b) :: nil) f = f a * 1 + (f b * 0 + 0)
   := idpath.
 
-Example pmf_expect_ret_compute (a : nat) (f : nat -> R) : pmf_expect (pmf_ret a) f = f a * 1 + 0
+Example pmf_expect_ret_compute `{ua : Univalence}
+    (a : nat) (f : nat -> R) : pmf_expect (pmf_ret a) f = f a * 1 + 0
   := idpath.
 
 Definition outcome_expect_cons {A : Type} (y : R * A) (l : list (R * A)) (f : A -> R)
   : outcome_expect (y :: l) f = f (snd y) * fst y + outcome_expect l f
   := idpath.
 
-Lemma outcome_expect_app {A : Type} (l l' : list (R * A)) (f : A -> R)
+Lemma outcome_expect_app `{ua : Univalence} {A : Type} (l l' : list (R * A)) (f : A -> R)
   : outcome_expect (l ++ l') f = outcome_expect l f + outcome_expect l' f.
 Proof.
   induction l as [| y l IH]; [exact (Rplus_0_l _)^ |].
   refine (outcome_expect_cons y (l ++ l') f @ _). rewrite IH, outcome_expect_cons. cring_paths.
 Qed.
 
-Lemma outcome_expect_scale {A : Type} (c : R) (l : list (R * A)) (f : A -> R)
+Lemma outcome_expect_scale `{ua : Univalence} {A : Type} (c : R) (l : list (R * A)) (f : A -> R)
   : outcome_expect (list_map (scale_outcome c) l) f = c * outcome_expect l f.
 Proof.
   induction l as [| y l IH]; [cbn; cring_paths |].
@@ -82,7 +78,7 @@ Proof.
   rewrite !outcome_expect_cons, IH. cbn. cring_paths.
 Qed.
 
-Lemma outcome_expect_const {A : Type} (l : list (R * A)) (c : R)
+Lemma outcome_expect_const `{ua : Univalence} {A : Type} (l : list (R * A)) (c : R)
   : outcome_expect l (fun _ => c) = c * weight_sum l.
 Proof.
   induction l as [| y l IH]; [cbn; cring_paths |].
@@ -96,7 +92,8 @@ Proof.
   apply list_sum_map_ext. intros y _. exact (ap (fun t => t * _) (e (snd y))).
 Qed.
 
-Lemma outcome_expect_perm {A : Type} {l l' : list (R * A)} (h : Permutation l l') (f : A -> R)
+Lemma outcome_expect_perm `{ua : Univalence}
+    {A : Type} {l l' : list (R * A)} (h : Permutation l l') (f : A -> R)
   : outcome_expect l f = outcome_expect l' f.
 Proof. exact (perm_list_sum (perm_map _ h)). Qed.
 
@@ -108,52 +105,53 @@ Proof. exact (outcome_expect_ext _ f g e). Qed.
 
 Section Laws.
 
-  Context {A : Type} (p : Pmf A).
-
-  Lemma pmf_expect_plus (f g : A -> R)
+  Lemma pmf_expect_plus `{ua : Univalence} {A : Type} (p : Pmf A) (f g : A -> R)
     : pmf_expect p (fun a => f a + g a) = pmf_expect p f + pmf_expect p g.
   Proof.
     unfold pmf_expect. induction (pmf_outcomes p) as [| y l IH]; [cbn; cring_paths |].
     rewrite !outcome_expect_cons, IH. cring_paths.
   Qed.
 
-  Lemma pmf_expect_scal (c : R) (f : A -> R)
+  Lemma pmf_expect_scal `{ua : Univalence} {A : Type} (p : Pmf A) (c : R) (f : A -> R)
     : pmf_expect p (fun a => c * f a) = c * pmf_expect p f.
   Proof.
     unfold pmf_expect. induction (pmf_outcomes p) as [| y l IH]; [cbn; cring_paths |].
     rewrite !outcome_expect_cons, IH. cring_paths.
   Qed.
 
-  Lemma pmf_expect_scal_r (c : R) (f : A -> R)
+  Lemma pmf_expect_scal_r `{ua : Univalence} {A : Type} (p : Pmf A) (c : R) (f : A -> R)
     : pmf_expect p (fun a => f a * c) = c * pmf_expect p f.
   Proof.
-    refine (pmf_expect_ext p _ _ (fun a => Rmult_comm _ _) @ pmf_expect_scal c f).
+    refine (pmf_expect_ext p _ _ (fun a => Rmult_comm _ _) @ (pmf_expect_scal p) c f).
   Qed.
 
-  Lemma pmf_expect_zero : pmf_expect p (fun _ => 0) = 0.
-  Proof. refine (pmf_expect_ext p _ _ (fun a => _) @ pmf_expect_scal 0 (fun _ => 0) @ _); cring_paths. Qed.
+  Lemma pmf_expect_zero `{ua : Univalence} {A : Type} (p : Pmf A) : pmf_expect p (fun _ => 0) = 0.
+  Proof. refine (pmf_expect_ext p _ _ (fun a => _) @ (pmf_expect_scal p) 0 (fun _ => 0) @ _); cring_paths. Qed.
 
   (** The expectation of a sum over [Fin n] is the sum of the expectations. *)
-  Lemma pmf_expect_sum_fin (n : nat) (f : Fin n -> A -> R)
+  Lemma pmf_expect_sum_fin `{ua : Univalence} {A : Type} (p : Pmf A) (n : nat) (f : Fin n -> A -> R)
     : pmf_expect p (fun a => sum_fin n (fun j => f j a)) = sum_fin n (fun j => pmf_expect p (f j)).
-  Proof. exact (sum_fin_hom_pointwise (pmf_expect p) pmf_expect_zero pmf_expect_plus n f). Qed.
+  Proof. exact (sum_fin_hom_pointwise (pmf_expect p) (pmf_expect_zero p) (pmf_expect_plus p) n f). Qed.
 
-  Lemma pmf_expect_opp (f : A -> R) : pmf_expect p (fun a => - f a) = - pmf_expect p f.
+  Lemma pmf_expect_opp `{ua : Univalence}
+      {A : Type} (p : Pmf A) (f : A -> R) : pmf_expect p (fun a => - f a) = - pmf_expect p f.
   Proof.
     unfold pmf_expect. induction (pmf_outcomes p) as [| y l IH]; [cbn; cring_paths |].
     rewrite !outcome_expect_cons, IH. cring_paths.
   Qed.
 
-  Lemma pmf_expect_minus (f g : A -> R)
+  Lemma pmf_expect_minus `{ua : Univalence} {A : Type} (p : Pmf A) (f g : A -> R)
     : pmf_expect p (fun a => f a - g a) = pmf_expect p f - pmf_expect p g.
-  Proof. rewrite pmf_expect_plus, pmf_expect_opp. reflexivity. Qed.
+  Proof. rewrite (pmf_expect_plus p), (pmf_expect_opp p). reflexivity. Qed.
 
-  Lemma pmf_expect_const (c : R) : pmf_expect p (fun _ => c) = c.
+  Lemma pmf_expect_const `{ua : Univalence}
+      {A : Type} (p : Pmf A) (c : R) : pmf_expect p (fun _ => c) = c.
   Proof.
     exact (outcome_expect_const _ c @ ap (fun t => c * t) (pmf_sum p) @ Rmult_1_r c).
   Qed.
 
-  Lemma pmf_expect_le (f g : A -> R) (h : forall a, f a ≤ g a)
+  Lemma pmf_expect_le `{ua : Univalence}
+      {A : Type} (p : Pmf A) (f g : A -> R) (h : forall a, f a ≤ g a)
     : pmf_expect p f ≤ pmf_expect p g.
   Proof.
     unfold pmf_expect. generalize (pmf_nonneg p).
@@ -164,34 +162,42 @@ Section Laws.
 
   (** * 3. Bounds *)
 
-  Lemma pmf_expect_upper (D : R) (f : A -> R) (h : forall a, f a ≤ D) : pmf_expect p f ≤ D.
-  Proof. exact (Rle_rewrite_r (pmf_expect_const D) (pmf_expect_le _ _ h)). Qed.
+  Lemma pmf_expect_upper `{ua : Univalence}
+      {A : Type} (p : Pmf A) (D : R) (f : A -> R) (h : forall a, f a ≤ D) : pmf_expect p f ≤ D.
+  Proof. exact (Rle_rewrite_r (pmf_expect_const p D) (pmf_expect_le p _ _ h)). Qed.
 
-  Lemma pmf_expect_lower (D : R) (f : A -> R) (h : forall a, D ≤ f a) : D ≤ pmf_expect p f.
-  Proof. exact (Rle_rewrite_l (pmf_expect_const D) (pmf_expect_le _ _ h)). Qed.
+  Lemma pmf_expect_lower `{ua : Univalence}
+      {A : Type} (p : Pmf A) (D : R) (f : A -> R) (h : forall a, D ≤ f a) : D ≤ pmf_expect p f.
+  Proof. exact (Rle_rewrite_l (pmf_expect_const p D) (pmf_expect_le p _ _ h)). Qed.
 
-  Lemma pmf_expect_nonneg (f : A -> R) (h : forall a, 0 ≤ f a) : 0 ≤ pmf_expect p f.
-  Proof. exact (pmf_expect_lower 0 f h). Qed.
+  Lemma pmf_expect_nonneg `{ua : Univalence}
+      {A : Type} (p : Pmf A) (f : A -> R) (h : forall a, 0 ≤ f a) : 0 ≤ pmf_expect p f.
+  Proof. exact (pmf_expect_lower p 0 f h). Qed.
 
-  Lemma pmf_expect_abs (f : A -> R) : Rabs (pmf_expect p f) ≤ pmf_expect p (fun a => Rabs (f a)).
+  Lemma pmf_expect_abs `{lem : ExcludedMiddle} `{ua : Univalence}
+      {A : Type} (p : Pmf A)
+      (f : A -> R) : Rabs (pmf_expect p f) ≤ pmf_expect p (fun a => Rabs (f a)).
   Proof.
     apply Rabs_le.
-    - rewrite <- pmf_expect_opp. apply pmf_expect_le. intro a. exact (Rabs_opp_le (f a)).
-    - apply pmf_expect_le. intro a. exact (Rle_abs (f a)).
+    - rewrite <- (pmf_expect_opp p). apply (pmf_expect_le p). intro a. exact (Rabs_opp_le (f a)).
+    - apply (pmf_expect_le p). intro a. exact (Rle_abs (f a)).
   Qed.
 
-  Lemma pmf_expect_abs_bound (D : R) (f : A -> R) (h : forall a, Rabs (f a) ≤ D)
+  Lemma pmf_expect_abs_bound `{lem : ExcludedMiddle} `{ua : Univalence}
+      {A : Type} (p : Pmf A) (D : R) (f : A -> R) (h : forall a, Rabs (f a) ≤ D)
     : Rabs (pmf_expect p f) ≤ D.
-  Proof. exact (Rle_trans _ _ _ (pmf_expect_abs f) (pmf_expect_upper D _ h)). Qed.
+  Proof. exact (Rle_trans _ _ _ (pmf_expect_abs p f) (pmf_expect_upper p D _ h)). Qed.
 
 End Laws.
 
 (** * 4. Return, bind, map and product *)
 
-Theorem pmf_expect_ret {A : Type} (a : A) (f : A -> R) : pmf_expect (pmf_ret a) f = f a.
+Theorem pmf_expect_ret `{ua : Univalence}
+    {A : Type} (a : A) (f : A -> R) : pmf_expect (pmf_ret a) f = f a.
 Proof. change (f a * 1 + 0 = f a). cring_paths. Qed.
 
-Lemma outcome_expect_bind {A B : Type} (g : A -> list (R * B)) (l : list (R * A)) (f : B -> R)
+Lemma outcome_expect_bind `{ua : Univalence}
+    {A B : Type} (g : A -> list (R * B)) (l : list (R * A)) (f : B -> R)
   : outcome_expect (bind_outcomes g l) f = outcome_expect l (fun a => outcome_expect (g a) f).
 Proof.
   induction l as [| y l IH]; [reflexivity |].
@@ -199,25 +205,25 @@ Proof.
   cring_paths.
 Qed.
 
-Theorem pmf_expect_bind {A B : Type} (p : Pmf A) (g : A -> Pmf B) (f : B -> R)
+Theorem pmf_expect_bind `{ua : Univalence} {A B : Type} (p : Pmf A) (g : A -> Pmf B) (f : B -> R)
   : pmf_expect (pmf_bind p g) f = pmf_expect p (fun a => pmf_expect (g a) f).
 Proof. exact (outcome_expect_bind _ _ f). Qed.
 
-Corollary pmf_expect_bind_ret {A B : Type} (a : A) (g : A -> Pmf B) (f : B -> R)
+Corollary pmf_expect_bind_ret `{ua : Univalence} {A B : Type} (a : A) (g : A -> Pmf B) (f : B -> R)
   : pmf_expect (pmf_bind (pmf_ret a) g) f = pmf_expect (g a) f.
 Proof. rewrite pmf_bind_ret_l. reflexivity. Qed.
 
-Corollary pmf_expect_expect_ret {A : Type} (p : Pmf A) (f : A -> R)
+Corollary pmf_expect_expect_ret `{ua : Univalence} {A : Type} (p : Pmf A) (f : A -> R)
   : pmf_expect p (fun a => pmf_expect (pmf_ret a) f) = pmf_expect p f.
 Proof. exact (pmf_expect_ext p _ _ (fun a => pmf_expect_ret a f)). Qed.
 
-Theorem pmf_expect_map {A B : Type} (h : A -> B) (p : Pmf A) (f : B -> R)
+Theorem pmf_expect_map `{ua : Univalence} {A B : Type} (h : A -> B) (p : Pmf A) (f : B -> R)
   : pmf_expect (pmf_map h p) f = pmf_expect p (fun a => f (h a)).
 Proof.
   refine (pmf_expect_bind _ _ _ @ pmf_expect_ext p _ _ (fun a => _)). exact (pmf_expect_ret _ _).
 Qed.
 
-Theorem pmf_expect_prod {A B : Type} (p : Pmf A) (q : Pmf B) (f : A -> B -> R)
+Theorem pmf_expect_prod `{ua : Univalence} {A B : Type} (p : Pmf A) (q : Pmf B) (f : A -> B -> R)
   : pmf_expect (pmf_prod p q) (fun ab => f (fst ab) (snd ab))
     = pmf_expect p (fun a => pmf_expect q (f a)).
 Proof.
@@ -226,7 +232,7 @@ Proof.
   exact (pmf_expect_ret _ _).
 Qed.
 
-Theorem pmf_expect_fubini {A B : Type} (p : Pmf A) (q : Pmf B) (f : A -> B -> R)
+Theorem pmf_expect_fubini `{ua : Univalence} {A B : Type} (p : Pmf A) (q : Pmf B) (f : A -> B -> R)
   : pmf_expect p (fun a => pmf_expect q (f a))
     = pmf_expect q (fun b => pmf_expect p (fun a => f a b)).
 Proof.
@@ -235,5 +241,3 @@ Proof.
              (fun ba => f (snd ba) (fst ba)))^ @ _).
   exact (outcome_expect_perm (pmf_prod_swap p q) _).
 Qed.
-
-End Classical.

@@ -40,14 +40,10 @@ From Quince.Differential Require Import CkOn SmoothOn.
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Restriction and agreement *)
 
-Lemma isiteratedpartialson_subset {n : nat} (U V : fvec (R := R) n -> HProp)
+Lemma isiteratedpartialson_subset `{lem : ExcludedMiddle} `{ua : Univalence}
+    {n : nat} (U V : fvec (R := R) n -> HProp)
   (sVU : subset V U) (K : nat) (f : fvec (R := R) n -> R)
   (P : list (Fin n) -> fvec (R := R) n -> R) (hP : IsIteratedPartialsOn U K f P)
   : IsIteratedPartialsOn V K f P.
@@ -59,7 +55,8 @@ Qed.
 
 (** A map agreeing on [U] with a smooth one is smooth there, with the
     same family. *)
-Lemma issmoothon_ext {n : nat} (U : fvec (R := R) n -> HProp) (f g : fvec (R := R) n -> R)
+Lemma issmoothon_ext `{lem : ExcludedMiddle} `{ua : Univalence}
+    {n : nat} (U : fvec (R := R) n -> HProp) (f g : fvec (R := R) n -> R)
   (hfg : forall y, U y -> f y = g y) (hf : IsSmoothOn U f) : IsSmoothOn U g.
 Proof.
   strip_truncations. destruct hf as [P hP]. apply tr. exists P. intro K.
@@ -70,12 +67,14 @@ Qed.
 
 (** The values at [w] and [y] of the families of [f] of order
     [length w] on open neighbourhoods of [y]. *)
-Definition LocalValue {n : nat} (f : fvec (R := R) n -> R) (w : list (Fin n))
+Definition LocalValue `{lem : ExcludedMiddle} `{ua : Univalence}
+    {n : nat} (f : fvec (R := R) n -> R) (w : list (Fin n))
   (y : fvec (R := R) n) : Type
   := {v : R & merely {V : fvec (R := R) n -> HProp & {P : list (Fin n) -> fvec (R := R) n -> R
        & (IsOpenVec V * V y * IsIteratedPartialsOn V (length w) f P * (P w y = v))%type}}}.
 
-Example localvalue_at {n : nat} (f : fvec (R := R) n -> R) (w : list (Fin n))
+Example localvalue_at `{lem : ExcludedMiddle} `{ua : Univalence}
+    {n : nat} (f : fvec (R := R) n -> R) (w : list (Fin n))
   (y : fvec (R := R) n)
   : LocalValue f w y
     = {v : R & merely {V : fvec (R := R) n -> HProp & {P : list (Fin n) -> fvec (R := R) n -> R
@@ -84,7 +83,8 @@ Example localvalue_at {n : nat} (f : fvec (R := R) n -> R) (w : list (Fin n))
 
 (** There is at most one: two families agree on the meet of their
     neighbourhoods. *)
-Global Instance ishprop_localvalue {n : nat} (f : fvec (R := R) n -> R) (w : list (Fin n))
+Global Instance ishprop_localvalue `{lem : ExcludedMiddle} `{ua : Univalence}
+    {n : nat} (f : fvec (R := R) n -> R) (w : list (Fin n))
   (y : fvec (R := R) n) : IsHProp (LocalValue f w y).
 Proof.
   apply hprop_allpath. intros [v p] [v' p']. apply path_sigma_hprop; cbn.
@@ -97,12 +97,14 @@ Proof.
 Qed.
 
 (** [f] is smooth near every point of [U], inside [U]. *)
-Definition IsSmoothNear {n : nat} (U : fvec (R := R) n -> HProp) (f : fvec (R := R) n -> R)
+Definition IsSmoothNear `{lem : ExcludedMiddle} `{ua : Univalence}
+    {n : nat} (U : fvec (R := R) n -> HProp) (f : fvec (R := R) n -> R)
   : Type
   := forall y, U y -> merely {V : fvec (R := R) n -> HProp
        & (IsOpenVec V * V y * subset V U * IsSmoothOn V f)%type}.
 
-Example issmoothnear_at {n : nat} (U : fvec (R := R) n -> HProp) (f : fvec (R := R) n -> R)
+Example issmoothnear_at `{lem : ExcludedMiddle} `{ua : Univalence}
+    {n : nat} (U : fvec (R := R) n -> HProp) (f : fvec (R := R) n -> R)
   : IsSmoothNear U f
     = forall y, U y -> merely {V : fvec (R := R) n -> HProp
         & (IsOpenVec V * V y * subset V U * IsSmoothOn V f)%type}
@@ -110,7 +112,8 @@ Example issmoothnear_at {n : nat} (U : fvec (R := R) n -> HProp) (f : fvec (R :=
 
 (** And at least one, on [U], when [f] is smooth near every point of
     [U]. *)
-Definition local_value {n : nat} (U : fvec (R := R) n -> HProp) (f : fvec (R := R) n -> R)
+Definition local_value `{lem : ExcludedMiddle} `{ua : Univalence}
+    {n : nat} (U : fvec (R := R) n -> HProp) (f : fvec (R := R) n -> R)
   (hloc : IsSmoothNear U f) (w : list (Fin n)) (y : fvec (R := R) n) (u : U y)
   : LocalValue f w y.
 Proof.
@@ -123,17 +126,17 @@ Defined. (* data: local_family reads its value *)
 
 Section Glue.
 
-  Context `{Funext}.
-
   (** The glued family: [local_value] on [U], [0] off it. *)
-  Definition local_family {n : nat} (U : fvec (R := R) n -> HProp) (f : fvec (R := R) n -> R)
+  Definition local_family `{lem : ExcludedMiddle} `{ua : Univalence}
+      {n : nat} (U : fvec (R := R) n -> HProp) (f : fvec (R := R) n -> R)
     (hloc : IsSmoothNear U f) : list (Fin n) -> fvec (R := R) n -> R
     := fun w y => match LEM (U y) _ with
                   | inl u => (local_value U f hloc w y u).1
                   | inr _ => 0
                   end.
 
-  Example local_family_at {n : nat} (U : fvec (R := R) n -> HProp) (f : fvec (R := R) n -> R)
+  Example local_family_at `{lem : ExcludedMiddle} `{ua : Univalence}
+      {n : nat} (U : fvec (R := R) n -> HProp) (f : fvec (R := R) n -> R)
     (hloc : IsSmoothNear U f) (w : list (Fin n)) (y : fvec (R := R) n)
     : local_family U f hloc w y
       = match LEM (U y) _ with
@@ -144,7 +147,8 @@ Section Glue.
 
   (** On an open [V] inside [U] the glued family agrees with every
       family on [V] up to its order. *)
-  Lemma local_family_agree {n : nat} (U : fvec (R := R) n -> HProp) (f : fvec (R := R) n -> R)
+  Lemma local_family_agree `{lem : ExcludedMiddle} `{ua : Univalence}
+      {n : nat} (U : fvec (R := R) n -> HProp) (f : fvec (R := R) n -> R)
     (hloc : IsSmoothNear U f) (V : fvec (R := R) n -> HProp) (oV : IsOpenVec V)
     (sVU : subset V U) (K : nat) (P : list (Fin n) -> fvec (R := R) n -> R)
     (hP : IsIteratedPartialsOn V K f P) (w : list (Fin n)) (hw : (length w <= K)%nat)
@@ -164,7 +168,8 @@ Section Glue.
   (** Smoothness is local: the glued family serves on [U] for every
       order, since near each point of [U] it agrees with a family on a
       neighbourhood. *)
-  Theorem issmoothon_local {n : nat} (U : fvec (R := R) n -> HProp) (f : fvec (R := R) n -> R)
+  Theorem issmoothon_local `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {n : nat} (U : fvec (R := R) n -> HProp) (f : fvec (R := R) n -> R)
     (hloc : IsSmoothNear U f) : IsSmoothOn U f.
   Proof.
     set (G := local_family U f hloc).
@@ -192,7 +197,8 @@ Section Glue.
   Qed.
 
   (** The same for maps into [Rᵐ], coordinate by coordinate. *)
-  Theorem issmoothmapon_local {n m : nat} (U : fvec (R := R) n -> HProp)
+  Theorem issmoothmapon_local `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {n m : nat} (U : fvec (R := R) n -> HProp)
     (f : fvec (R := R) n -> fvec (R := R) m)
     (hloc : forall y, U y -> merely {V : fvec (R := R) n -> HProp
               & (IsOpenVec V * V y * subset V U * IsSmoothMapOn V f)%type})
@@ -204,5 +210,3 @@ Section Glue.
   Qed.
 
 End Glue.
-
-End Classical.

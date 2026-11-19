@@ -40,11 +40,6 @@ From Quince.Numbers Require Import Linarith.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Local minima *)
 
 (** [f] takes its least value near [x] at [x]. *)
@@ -56,7 +51,7 @@ Example islocalmin_at {n : nat} (f : fvec (R := R) n -> R) (x : fvec n)
   := idpath.
 
 (** Small facts in one variable, kept out of the large contexts below. *)
-Lemma small_square (V m : R) (pV : 0 ≤ V) (pm : 0 < m)
+Lemma small_square `{lem : ExcludedMiddle} `{ua : Univalence} (V m : R) (pV : 0 ≤ V) (pm : 0 < m)
   : {t : R & prod (0 < t) (t * (t * V) < m)}.
 Proof.
   assert (pV1 : 0 < V + 1) by linarith.
@@ -76,7 +71,8 @@ Proof.
   refine (Rle_lt_trans _ _ _ (Rle_rewrite_l _ q2) q1). cring_paths.
 Qed.
 
-Lemma nonneg_of_approx (q V : R) (pV : 0 ≤ V) (h : forall eps, 0 < eps -> 0 ≤ q / 2 + eps * V)
+Lemma nonneg_of_approx `{lem : ExcludedMiddle} `{ua : Univalence}
+    (q V : R) (pV : 0 ≤ V) (h : forall eps, 0 < eps -> 0 ≤ q / 2 + eps * V)
   : 0 ≤ q.
 Proof.
   destruct (Rle_lt_dec 0 q) as [p | p]. { exact p. }
@@ -94,7 +90,8 @@ Proof.
   rewrite k1 in k. clear h k1. clearbody e. linarith.
 Qed.
 
-Lemma lower_of_remainder (a b q N c : R) (h1 : Rabs (a - b - 0 - q / 2) ≤ c / 4 * N)
+Lemma lower_of_remainder `{lem : ExcludedMiddle} `{ua : Univalence}
+    (a b q N c : R) (h1 : Rabs (a - b - 0 - q / 2) ≤ c / 4 * N)
   (h2 : c * N ≤ q)
   : b + c / 4 * N ≤ a.
 Proof.
@@ -105,7 +102,7 @@ Proof.
   rewrite e in k' |- *. set (P := c * N) in *. clearbody P. linarith.
 Qed.
 
-Lemma min_step (a b t q e V : R) (pt : 0 < t)
+Lemma min_step `{lem : ExcludedMiddle} `{ua : Univalence} (a b t q e V : R) (pt : 0 < t)
   (h1 : Rabs (a - b - 0 - t * (t * q) / 2) ≤ e * (t * (t * V))) (h2 : b ≤ a)
   : 0 ≤ q / 2 + e * V.
 Proof.
@@ -122,9 +119,8 @@ Qed.
 
 Section SecondOrder.
 
-  Context `{fe : Funext}.
-
-  Lemma quad_form_scalar {n : nat} (A : matrix (R := R) n n) (t : R) (v : fvec n)
+  Lemma quad_form_scalar `{ua : Univalence}
+      `{fe : Funext} {n : nat} (A : matrix (R := R) n n) (t : R) (v : fvec n)
     : quad_form A (scalar t v) = t * (t * quad_form A v).
   Proof.
     unfold quad_form.
@@ -137,7 +133,8 @@ Section SecondOrder.
 
   (** * 2. The gradient vanishes at a local minimum *)
 
-  Theorem local_min_gradient {n : nat} (f : fvec (R := R) n -> R) (x g : fvec n)
+  Theorem local_min_gradient `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{fe : Funext} {n : nat} (f : fvec (R := R) n -> R) (x g : fvec n)
     (hm : IsLocalMin f x) (hg : HasGradientAt f x g)
     : g = 0.
   Proof.
@@ -152,7 +149,8 @@ Section SecondOrder.
 
   (** * 3. The Hessian is positive semidefinite at a local minimum *)
 
-  Theorem local_min_hessian {n : nat} (f : fvec (R := R) n -> R) (x : fvec n)
+  Theorem local_min_hessian `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{fe : Funext} {n : nat} (f : fvec (R := R) n -> R) (x : fvec n)
     (D : fvec n -> fvec n) (H : fvec n -> matrix (R := R) n n) (r : R) (pr : 0 < r)
     (hD : forall k, dot k k < r -> HasGradientAt f (x + k) (D (x + k)))
     (hH : forall k, dot k k < r -> forall j, HasGradientAt (fun y => D y j) (x + k) (H (x + k) j))
@@ -187,7 +185,8 @@ Section SecondOrder.
 
   (** * 4. A positive definite Hessian gives a strict local minimum *)
 
-  Theorem hessian_local_min {n : nat} (f : fvec (R := R) n -> R) (x : fvec n)
+  Theorem hessian_local_min `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{fe : Funext} {n : nat} (f : fvec (R := R) n -> R) (x : fvec n)
     (D : fvec n -> fvec n) (H : fvec n -> matrix (R := R) n n) (r : R) (pr : 0 < r)
     (hD : forall k, dot k k < r -> HasGradientAt f (x + k) (D (x + k)))
     (hH : forall k, dot k k < r -> forall j, HasGradientAt (fun y => D y j) (x + k) (H (x + k) j))
@@ -201,7 +200,8 @@ Section SecondOrder.
     exact (lower_of_remainder _ _ _ _ _ k1 (hq h)).
   Qed.
 
-  Corollary hessian_strict_min {n : nat} (f : fvec (R := R) n -> R) (x : fvec n)
+  Corollary hessian_strict_min `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{fe : Funext} {n : nat} (f : fvec (R := R) n -> R) (x : fvec n)
     (D : fvec n -> fvec n) (H : fvec n -> matrix (R := R) n n) (r : R) (pr : 0 < r)
     (hD : forall k, dot k k < r -> HasGradientAt f (x + k) (D (x + k)))
     (hH : forall k, dot k k < r -> forall j, HasGradientAt (fun y => D y j) (x + k) (H (x + k) j))
@@ -217,5 +217,3 @@ Section SecondOrder.
   Qed.
 
 End SecondOrder.
-
-End Classical.

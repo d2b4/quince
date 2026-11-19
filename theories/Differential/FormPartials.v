@@ -33,18 +33,12 @@ From Quince.Differential Require Import Forms.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Finite sums of continuous maps *)
 
 Section FiniteSums.
 
-  Context `{Funext}.
-
-  Lemma continuous_at_vec_fsum {X : Type} `{Finite X} {n m : nat}
+  Lemma continuous_at_vec_fsum `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {X : Type} `{Finite X} {n m : nat}
     (F : X -> fvec (R := R) n -> fvec (R := R) m) (x : fvec n)
     (cF : forall s, continuous_at_vec (F s) x)
     : continuous_at_vec (fun z i => fsum (fun s => F s z i)) x.
@@ -62,10 +56,9 @@ End FiniteSums.
 
 Section FormPartials.
 
-  Context `{Funext}.
-
   (** Two maps equal on [U] have the same partials at points of [U]. *)
-  Lemma rpartial_unique_on {n : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
+  Lemma rpartial_unique_on `{lem : ExcludedMiddle} `{ua : Univalence}
+      {n : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
     (f g : fvec (R := R) n -> R) (y : fvec n) (u : U y) (i : Fin n) (l l' : R)
     (hfg : forall z, U z -> f z = g z) (hf : rpartial f y i l) (hg : rpartial g y i l')
     : l = l'.
@@ -75,7 +68,8 @@ Section FormPartials.
              (rpartial_local f g y i l r pr (fun k hk => hfg _ (hr k hk)) hf) hg).
   Qed.
 
-  Lemma isformon_partials {n k : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
+  Lemma isformon_partials `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {n k : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
     (K : nat) (w : form n k) (P : list (Fin n) -> form n k) (hw : IsFormOn U w)
     (hP : IsFormPartialsOn U K w P)
     : forall u, (length u <= K)%nat -> IsFormOn U (P u).
@@ -108,5 +102,3 @@ Section FormPartials.
   Qed.
 
 End FormPartials.
-
-End Classical.

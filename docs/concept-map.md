@@ -390,6 +390,25 @@ the section's `P : nat -> Type` gave them all. 1,006 files still hold a
 `Section Classical`; in each, an inner section has a `Context` of its
 own, which, kept in the inner section, would come before the hypotheses
 in the declarations' arguments, where it now comes after.
+Step (33), 2026-11-19: the inner sections' `Context`s moved onto the
+declarations too, in the section's order after the hypotheses, so that
+`About` is unchanged: in 184 files whose inner sections hold only
+`Context`s and declarations (`Analysis/` 50, `Differential/` 39,
+`Probability/` 13, `DeepLearning/` 12, `Measure/` 11, `Tensor/` 11, others
+58), each declaration binds the hypotheses and the section variables
+`About`'s `Arguments` line showed it took, a section's own anonymous
+instance named as there (`` `{H : Funext} ``), and each later use inside the
+section applies it to the explicit ones (1,367 uses). Of 1,991
+declarations, 1,308 bind both hypotheses, 252 only `Univalence`, 13 only
+`ExcludedMiddle` and 418 neither; 1,113 bind section variables. `About`
+before and after agrees on every one up to universes (256 have fewer, 6
+more); 6 files drop the `ExcludedMiddle` import. Left for later: 822
+files, among them 6 whose `About` changed under this method (an anonymous
+generalized binder, pitfall in `universes-diagnosis.md`), 169 that failed
+to compile under it (the commonest errors: "Unbound and ungeneralizable
+variable" in a generalized binder, "The reference ... was not found",
+and a missing `HasTrChoice 0 nat` instance), and those with inner
+`Let`s, `Fixpoint`s, `Notation`s, instances or nested sections.
 Owner request, 2026-11-18 (docs/process/decisions.md, "split the
 reals' structure"): finish the switch first, then split `Reals/Dedekind`
 into a constructive layer (ring, strict order, apartness, Archimedean

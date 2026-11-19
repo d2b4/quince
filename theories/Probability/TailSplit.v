@@ -28,25 +28,20 @@ From Quince.Analysis Require Import Derivatives DerivativeBound.
 From Quince.Numbers Require Import Linarith.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The event [|f| > ε] *)
 
 (** The event [|f| > ε]. *)
-Definition abs_exceeds {X : Type} (f : X -> R) (eps : R) : X -> HProp
+Definition abs_exceeds `{lem : ExcludedMiddle} `{ua : Univalence}
+    {X : Type} (f : X -> R) (eps : R) : X -> HProp
   := fun x => Build_HProp (eps < Rabs (f x)).
 
 (** * 2. The bounds *)
 
 Section Bounds.
 
-  Context {X : Type}.
-
   (** [|y| ≤ ε + y² 1[|y| > ε] / ε]. *)
-  Lemma abs_le_tail (f : X -> R) (eps : R) (he : 0 < eps) (x : X)
+  Lemma abs_le_tail `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} (f : X -> R) (eps : R) (he : 0 < eps) (x : X)
     : Rabs (f x) ≤ eps + / eps * (f x * f x * rind (abs_exceeds f eps) x).
   Proof.
     assert (sq : f x * f x = Rabs (f x) * Rabs (f x))
@@ -65,7 +60,8 @@ Section Bounds.
   Qed.
 
   (** The remainder of Taylor's bound, split at [ε]. *)
-  Lemma taylor_remainder_split (g g1 g2 : R -> R) (B1 B2 : R)
+  Lemma taylor_remainder_split `{lem : ExcludedMiddle} `{ua : Univalence}
+      (g g1 g2 : R -> R) (B1 B2 : R)
     (hd0 : forall w, derivable_pt_lim g w (g1 w)) (hd1 : forall w, derivable_pt_lim g1 w (g2 w))
     (b1 : forall w, Rabs (g1 w) ≤ B1) (b2 : forall w, Rabs (g2 w) ≤ B2)
     (eps : R) (he : 0 < eps) (w t I : R) (hI : eps < Rabs t -> I = 1) (hI0 : 0 ≤ I)
@@ -111,9 +107,8 @@ End Bounds.
 (** * 3. Examples *)
 
 (** The zero variable never exceeds a level [ε ≥ 0]. *)
-Example rind_exceeds_zero {X : Type} (eps : R) (he : 0 ≤ eps) (x : X)
+Example rind_exceeds_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+    {X : Type} (eps : R) (he : 0 ≤ eps) (x : X)
   : rind (abs_exceeds (fun _ : X => 0) eps) x = 0.
 Proof. apply rind_out. intro a. change (eps < Rabs 0) in a. rewrite Rabs_R0 in a.
   exact (Rlt_not_le _ _ a he). Qed.
-
-End Classical.

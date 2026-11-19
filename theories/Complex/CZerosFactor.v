@@ -30,20 +30,17 @@ From Quince.Complex Require Import CLimit CDerivative CDerivativeRational CInteg
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** [f] has [n] zeros inside the circle of radius [r] about [c], counted by repetition. *)
-Definition IsZeroCount (f : C -> C) (c : C) (r : R) (n : nat) : Type
+Definition IsZeroCount `{lem : ExcludedMiddle} `{ua : Univalence}
+    (f : C -> C) (c : C) (r : R) (n : nat) : Type
   := merely {zs : list C & {r' : R & {g : C -> C & {g' : C -> C &
        ((r < r') * (length zs = n) * (forall a, InList a zs -> Cmod (a - c) < r)
         * holomorphic_on (Cdisc c r') g g' * (forall z, Cdisc c r' z -> g z <> 0)
         * (forall z, Cdisc c r' z -> f z = (zero_poly_fun zs z * g z)%hierarchy))%type}}}}.
 
 (** A constant [1] has no zeros. *)
-Example zero_count_one_fun (c : C) (r : R) : IsZeroCount (fun _ => 1) c r 0.
+Example zero_count_one_fun `{lem : ExcludedMiddle} `{ua : Univalence}
+    (c : C) (r : R) : IsZeroCount (fun _ => 1) c r 0.
 Proof.
   assert (lt : r < r + 1) by (pose proof Rlt_0_1; linarith).
   refine (tr (nil; (r + 1; (fun _ => 1; (fun _ => 0; (lt, idpath, fun a ia => _,
@@ -54,7 +51,8 @@ Proof.
 Qed.
 
 (** One linear factor is one zero. *)
-Example zero_count_linear (c a : C) (r : R) (ha : Cmod (a - c) < r)
+Example zero_count_linear `{lem : ExcludedMiddle} `{ua : Univalence}
+    (c a : C) (r : R) (ha : Cmod (a - c) < r)
   : IsZeroCount (fun z => z - a) c r 1.
 Proof.
   assert (lt : r < r + 1) by (pose proof Rlt_0_1; linarith).
@@ -66,7 +64,7 @@ Proof.
 Qed.
 
 (** Linear factors at [a], [k] of them, in front of those of a list. *)
-Lemma zero_poly_npow (a : C) (k : nat) (l : list C)
+Lemma zero_poly_npow `{lem : ExcludedMiddle} `{ua : Univalence} (a : C) (k : nat) (l : list C)
   : {zs : list C & ((forall b, InList b zs -> (a = b) + InList b l)
        * forall z, zero_poly_fun zs z = (npow (z - a) k * zero_poly_fun l z)%hierarchy)%type}.
 Proof.
@@ -82,7 +80,8 @@ Proof.
 Qed.
 
 (** A radius past [r], and below every listed modulus past [r]. *)
-Lemma radius_gap (c : C) (r r2 : R) (hr : r < r2) (L : list C)
+Lemma radius_gap `{lem : ExcludedMiddle} `{ua : Univalence}
+    (c : C) (r r2 : R) (hr : r < r2) (L : list C)
   : {r' : R & ((r < r') * (r' ≤ r2)
        * forall a, InList a L -> (Cmod (a - c) ≤ r) + (r' ≤ Cmod (a - c)))%type}.
 Proof.
@@ -106,10 +105,9 @@ Qed.
 
 Section ZerosFactor.
 
-  Context `{Funext}.
-
   (** The zeros in a closed disc lie in a finite list. *)
-  Theorem zeros_finite (f f' : C -> C) (c w : C) (R0 r : R) (hrR : r < R0)
+  Theorem zeros_finite `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} (f f' : C -> C) (c w : C) (R0 r : R) (hrR : r < R0)
     (hf : holomorphic_on (Cdisc c R0) f f') (hw : Cdisc c R0 w) (nw : f w <> 0)
     : merely {L : list C & forall z, Cmod (z - c) ≤ r -> f z = 0 -> merely (InList z L)}.
   Proof.
@@ -131,7 +129,8 @@ Section ZerosFactor.
   Qed.
 
   (** Divide out the zeros, down a list that contains them. *)
-  Lemma zeros_divide (c : C) (R0 r1 : R) (hr1 : r1 ≤ R0) (L : list C)
+  Lemma zeros_divide `{lem : ExcludedMiddle} `{ua : Univalence}
+      (c : C) (R0 r1 : R) (hr1 : r1 ≤ R0) (L : list C)
     : forall (f f' : C -> C) (w : C), holomorphic_on (Cdisc c R0) f f' -> Cdisc c R0 w -> f w <> 0
       -> (forall z, Cmod (z - c) < r1 -> f z = 0 -> merely (InList z L))
       -> merely {zs : list C & {g : C -> C & {g' : C -> C &
@@ -180,7 +179,8 @@ Section ZerosFactor.
   Qed.
 
   (** With no zero on the circle, the zeros inside it can be counted. *)
-  Theorem zeros_factor (f f' : C -> C) (c : C) (R0 r : R) (hr : 0 < r) (hrR : r < R0)
+  Theorem zeros_factor `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} (f f' : C -> C) (c : C) (R0 r : R) (hr : 0 < r) (hrR : r < R0)
     (hf : holomorphic_on (Cdisc c R0) f f')
     (hcirc : forall z, Cmod (z - c) = r -> f z <> 0)
     : merely {n : nat & IsZeroCount f c r n}.
@@ -211,7 +211,8 @@ Section ZerosFactor.
   Qed.
 
   (** The count is the integral of [f'/f] over [2πi]: Beck, Theorem 9.3.2. *)
-  Theorem zero_count_integral (f f' : C -> C) (c : C) (R0 r : R) (hr : 0 < r) (hrR : r < R0)
+  Theorem zero_count_integral `{lem : ExcludedMiddle} `{ua : Univalence}
+      (f f' : C -> C) (c : C) (R0 r : R) (hr : 0 < r) (hrR : r < R0)
     (hf : holomorphic_on (Cdisc c R0) f f') (n : nat) (hn : IsZeroCount f c r n)
     : merely (has_path_integral (fun z => f' z / f z) (Ccircle c r) (Ccircle' r) 0 (2 * pi)
                 (C_of_R (2 * pi) * Ci * C_of_R (INR n))).
@@ -231,7 +232,8 @@ Section ZerosFactor.
              (fun z hz => hf z (s2 z hz))).
   Qed.
 
-  Theorem zero_count_unique (f f' : C -> C) (c : C) (R0 r : R) (hr : 0 < r) (hrR : r < R0)
+  Theorem zero_count_unique `{lem : ExcludedMiddle} `{ua : Univalence}
+      (f f' : C -> C) (c : C) (R0 r : R) (hr : 0 < r) (hrR : r < R0)
     (hf : holomorphic_on (Cdisc c R0) f f') (n m : nat)
     (hn : IsZeroCount f c r n) (hm : IsZeroCount f c r m)
     : n = m.
@@ -243,7 +245,8 @@ Section ZerosFactor.
   Qed.
 
   (** Beck, Theorem 9.3.3, on a circle. *)
-  Theorem rouche_circle (f f' g g' : C -> C) (c : C) (R0 r : R) (hr : 0 < r) (hrR : r < R0)
+  Theorem rouche_circle `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} (f f' g g' : C -> C) (c : C) (R0 r : R) (hr : 0 < r) (hrR : r < R0)
     (hf : holomorphic_on (Cdisc c R0) f f') (hg : holomorphic_on (Cdisc c R0) g g')
     (hlt : forall z, Cmod (z - c) = r -> Cmod (g z) < Cmod (f z)) (n : nat)
     (hn : IsZeroCount f c r n)
@@ -267,7 +270,7 @@ Section ZerosFactor.
 End ZerosFactor.
 
 (** Beck, Example 9.3.4: [z⁵ + z⁴ + z³ + z² + z + 1] has five zeros of modulus below [2]. *)
-Example zero_count_beck `{Funext}
+Example zero_count_beck `{lem : ExcludedMiddle} `{ua : Univalence} `{Funext}
   : IsZeroCount (fun z => npow z 5 + (npow z 4 + npow z 3 + npow z 2 + z + 1)) 0 2 5.
 Proof.
   assert (lt23 : (2 : R) < 2 + 1) by (pose proof Rlt_0_1; linarith).
@@ -310,5 +313,3 @@ Proof.
     + exact (R1_neq_R0 (ap Re e)).
     + cbn. cring_paths.
 Qed.
-
-End Classical.

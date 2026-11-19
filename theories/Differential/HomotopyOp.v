@@ -48,11 +48,6 @@ From Quince.Differential Require Import Forms FormPartials FormSums VecPrepend P
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The operator [K] *)
 
 (** [Kw] is [K w] on [U]: at each [x] of [U] and each [v], [Kw x v] is
@@ -64,17 +59,20 @@ Definition IsHomotopyOp {n k : nat} (U : fvec (R := R) n -> HProp) (x0 : fvec (R
 
 Section Operator.
 
-  Context `{Funext} {n k : nat} (U : fvec (R := R) n -> HProp)
-    (oU : IsOpenVec U) (x0 : fvec (R := R) n) (sU : IsStarShaped U x0)
-    (w : form n k.+1) (P : list (Fin n) -> form n k.+1) (hP : IsFormPartialsOn U 1 w P).
-
   (** The first partials of [w] are continuous on [U]. *)
-  Lemma continuous_at_form_partial_on (j : Fin n) (u : Fin k.+1 -> fvec (R := R) n)
+  Lemma continuous_at_form_partial_on `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {n k : nat} (U : fvec (R := R) n -> HProp) (w : form n k.+1)
+      (P : list (Fin n) -> form n k.+1) (hP : IsFormPartialsOn U 1 w P)
+      (j : Fin n) (u : Fin k.+1 -> fvec (R := R) n)
     (y : fvec (R := R) n) (uy : U y)
     : continuous_at_vec (fun z (_ : Fin 1) => P [j] z u) y.
   Proof. exact (continuous_at_vec_coord _ y j (snd (hP u) nil _ y uy)). Qed.
 
-  Lemma homotopy_op_exists : {Kw : form n k & IsHomotopyOp U x0 w Kw}.
+  Lemma homotopy_op_exists `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {n k : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
+      (x0 : fvec (R := R) n) (sU : IsStarShaped U x0) (w : form n k.+1)
+      (P : list (Fin n) -> form n k.+1) (hP : IsFormPartialsOn U 1 w P)
+      : {Kw : form n k & IsHomotopyOp U x0 w Kw}.
   Proof.
     pose proof (integral_choice (fun xv : fvec (R := R) n * (Fin k -> fvec (R := R) n) => U (fst xv))
                   (fun xv t => pow t k * w (radial_point x0 (fst xv) t)
@@ -86,7 +84,11 @@ Section Operator.
   Qed.
 
   (** The integrand of [K w]'s partial along [j] at [x] is integrable. *)
-  Lemma homotopy_op_partial_integrable (x : fvec (R := R) n) (ux : U x)
+  Lemma homotopy_op_partial_integrable `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {n k : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
+      (x0 : fvec (R := R) n) (sU : IsStarShaped U x0) (w : form n k.+1)
+      (P : list (Fin n) -> form n k.+1) (hP : IsFormPartialsOn U 1 w P)
+      (x : fvec (R := R) n) (ux : U x)
     (v : Fin k -> fvec (R := R) n) (j : Fin n)
     : Riemann_integrable
         (fun t => pow t k * (t * P [j] (radial_point x0 x t) (fprepend (x - x0) v)
@@ -94,7 +96,7 @@ Section Operator.
   Proof.
     pose proof (Riemann_integrable_plus _ _ 0 1
       (radial_integrable U x0 sU _ k.+1
-         (fun y uy => continuous_at_form_partial_on j (fprepend (x - x0) v) y uy) x ux)
+         (fun y uy => (continuous_at_form_partial_on U w P hP) j (fprepend (x - x0) v) y uy) x ux)
       (radial_integrable U x0 sU _ k
          (fun y uy => continuous_at_form_coeff_on U oU w P hP (fprepend (fbasis n j) v) y uy)
          x ux)) as p.
@@ -108,7 +110,10 @@ Section Operator.
   Qed.
 
   (** The integrals that give [K w]'s partials exist. *)
-  Lemma homotopy_op_partials_exist
+  Lemma homotopy_op_partials_exist `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {n k : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
+      (x0 : fvec (R := R) n) (sU : IsStarShaped U x0) (w : form n k.+1)
+      (P : list (Fin n) -> form n k.+1) (hP : IsFormPartialsOn U 1 w P)
     : {Q : Fin n -> form n k & forall x, U x -> forall v j,
          is_integral (fun t => pow t k * (t * P [j] (radial_point x0 x t) (fprepend (x - x0) v)
                                           + w (radial_point x0 x t) (fprepend (fbasis n j) v)))
@@ -120,14 +125,18 @@ Section Operator.
                    let j := snd xvj in
                    pow t k * (t * P [j] (radial_point x0 x t) (fprepend (x - x0) v)
                               + w (radial_point x0 x t) (fprepend (fbasis n j) v))) 0 1
-                (fun xvj ux => homotopy_op_partial_integrable _ ux _ _)) as [I hI].
+                (fun xvj ux => (homotopy_op_partial_integrable U oU x0 sU w P hP) _ ux _ _)) as [I hI].
     exists (fun j x v => I (x, v, j)). intros x ux v j. exact (hI (x, v, j) ux).
   Qed.
 
   (** * 2. The partials of [K w] *)
 
   (** The partial of [K w] along [j] at [x]. *)
-  Theorem homotopy_op_partials (hw : IsFormOn U w) (Kw : form n k) (hK : IsHomotopyOp U x0 w Kw)
+  Theorem homotopy_op_partials `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {n k : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
+      (x0 : fvec (R := R) n) (sU : IsStarShaped U x0) (w : form n k.+1)
+      (P : list (Fin n) -> form n k.+1) (hP : IsFormPartialsOn U 1 w P)
+      (hw : IsFormOn U w) (Kw : form n k) (hK : IsHomotopyOp U x0 w Kw)
     (x : fvec (R := R) n) (ux : U x) (v : Fin k -> fvec (R := R) n) (j : Fin n) (q : R)
     (hq : is_integral (fun t => pow t k * (t * P [j] (radial_point x0 x t) (fprepend (x - x0) v)
                                            + w (radial_point x0 x t) (fprepend (fbasis n j) v)))
@@ -149,7 +158,7 @@ Section Operator.
                 (fun ly t => pow t k * w (radial_point x0 (snd ly) t) (u (fst ly))) 0 1
                 (fun ly uy => radial_integrable U x0 sU _ k (cc (fst ly)) (snd ly) uy)) as [Kc hKc].
     pose proof (fun l => radial_integrable U x0 sU (fun z => P [j] z (u l)) k.+1
-                  (fun y uy => continuous_at_form_partial_on j (u l) y uy) x ux) as pJ.
+                  (fun y uy => (continuous_at_form_partial_on U w P hP) j (u l) y uy) x ux) as pJ.
     set (J := fun l => RiemannInt _ 0 1 (pJ l)).
     assert (dKc : forall l, rpartial (fun y => Kc (l, y)) x j (J l)).
     { intro l.
@@ -209,7 +218,7 @@ Section Operator.
                             (is_integral_scal _ _ 0 1 _ (pl l) (hKc (l, x) ux))
                             (is_integral_scal _ _ 0 1 _ (pJ l) (RiemannInt_is_integral _ 0 1 (pJ l)))))
       as [pg hg].
-    pose proof (homotopy_op_partial_integrable x ux v j) as pf.
+    pose proof (homotopy_op_partial_integrable U oU x0 sU w P hP x ux v j) as pf.
     refine (is_integral_unique _ 0 1 _ _ pf (is_integral_ext_on _ _ 0 1 _ pg pf _ hg) hq).
     intros t h0 h1. cbn beta.
     pose proof (snd sU x ux t h0 h1) as ut.
@@ -233,7 +242,8 @@ Example ishomotopyop_at {n k : nat} (U : fvec (R := R) n -> HProp) (x0 : fvec (R
   := idpath.
 
 (** [K] sends the zero form to the zero form. *)
-Example ishomotopyop_zero `{Funext} {n k : nat} (U : fvec (R := R) n -> HProp)
+Example ishomotopyop_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{Funext} {n k : nat} (U : fvec (R := R) n -> HProp)
   (x0 : fvec (R := R) n)
   : IsHomotopyOp (k := k) U x0 (fun _ _ => 0) (fun _ _ => 0).
 Proof.
@@ -244,5 +254,3 @@ Proof.
   - intro t. cring_paths.
   - refine (RiemannInt_const 0 0 1 p @ _). change (0 * (1 - 0) = 0 :> R). cring_paths.
 Qed.
-
-End Classical.

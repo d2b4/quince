@@ -31,18 +31,13 @@ From Quince.MDP Require Import Pmf PmfExpectation PmfSelect.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Finite sums over a finite type *)
 
 Section FiniteSelect.
 
-  Context `{Funext} {Y : Type} `{Finite Y}.
-
-  Lemma fsum_select (f : Y -> R) (y : Y) : f y = fsum (fun x => f x * point_ind y x).
+  Lemma fsum_select `{ua : Univalence}
+      `{H : Funext} {Y : Type} `{H0 : Finite Y}
+      (f : Y -> R) (y : Y) : f y = fsum (fun x => f x * point_ind y x).
   Proof.
     symmetry. refine (fsum_single _ y _ @ _).
     - intros x nx. unfold point_ind. destruct (dec (y = x)) as [p | _].
@@ -53,7 +48,8 @@ Section FiniteSelect.
       + destruct (np idpath).
   Qed.
 
-  Lemma pmf_expect_fselect (p : Pmf Y) (f : Y -> R)
+  Lemma pmf_expect_fselect `{ua : Univalence}
+      `{H : Funext} {Y : Type} `{H0 : Finite Y} (p : Pmf Y) (f : Y -> R)
     : pmf_expect p f = fsum (fun x => f x * pmf_expect p (fun y => point_ind y x)).
   Proof.
     pose proof (merely_equiv_fin Y) as e. strip_truncations.
@@ -65,7 +61,8 @@ End FiniteSelect.
 (** * 2. Dot products *)
 
 (** [|u · v| ≤ |u|² + |v|²], from [2 |a b| ≤ a² + b²]. *)
-Lemma dot_abs_le {n : nat} (u v : Fin n -> R) : Rabs (dot u v) ≤ dot u u + dot v v.
+Lemma dot_abs_le `{lem : ExcludedMiddle} `{ua : Univalence}
+    {n : nat} (u v : Fin n -> R) : Rabs (dot u v) ≤ dot u u + dot v v.
 Proof.
   apply Rabs_le.
   - assert (e : - (dot u u + dot v v) = sum_fin n (fun j => - (u j * u j + v j * v j))).
@@ -85,18 +82,19 @@ Proof.
 Qed.
 
 (** The squared norm after a step [w + a G]. *)
-Lemma dot_step {n : nat} (w G : Fin n -> R) (a : R)
+Lemma dot_step `{ua : Univalence} {n : nat} (w G : Fin n -> R) (a : R)
   : dot (fun i => w i + a * G i) (fun i => w i + a * G i)
     = dot w w + (a + a) * dot w G + a * a * dot G G.
 Proof.
   unfold dot. rewrite !sum_fin_mult_l, <- !sum_fin_plus. apply sum_fin_ext. intro i. cring_paths.
 Qed.
 
-Lemma dot_minus_r {n : nat} (u v w : Fin n -> R)
+Lemma dot_minus_r `{ua : Univalence} {n : nat} (u v w : Fin n -> R)
   : dot u (fun j => v j - w j) = dot u v - dot u w.
 Proof. unfold dot. rewrite sum_fin_minus. apply sum_fin_ext. intro j. cring_paths. Qed.
 
-Lemma dot_plus_sq_le `{Funext} {n : nat} (u v : Fin n -> R)
+Lemma dot_plus_sq_le `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{Funext} {n : nat} (u v : Fin n -> R)
   : dot (fun j => u j + v j) (fun j => u j + v j) ≤ 3 * dot u u + 3 * dot v v.
 Proof.
   pose proof (dot_step u v 1) as e.
@@ -109,5 +107,3 @@ Proof.
     by cring_paths.
   rewrite <- (Rplus_assoc (dot u u)), e2. linarith.
 Qed.
-
-End Classical.

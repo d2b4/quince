@@ -28,18 +28,13 @@ From Quince.Differential Require Import CkOn SmoothOn.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section SmoothSum.
-
-  Context `{Funext} {n : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U).
 
   (** * 1. Finite sums and products *)
 
-  Lemma issmoothon_sum_fin {k : nat} (f : Fin k -> fvec (R := R) n -> R)
+  Lemma issmoothon_sum_fin `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {n : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
+      {k : nat} (f : Fin k -> fvec (R := R) n -> R)
     (hf : forall a, IsSmoothOn U (f a)) : IsSmoothOn U (fun y => sum_fin k (fun a => f a y)).
   Proof.
     induction k as [| k IH].
@@ -47,7 +42,9 @@ Section SmoothSum.
     - exact (issmoothon_plus U oU _ _ (IH (fun a => f (inl a)) (fun a => hf (inl a))) (hf (inr tt))).
   Qed.
 
-  Lemma issmoothon_prod_fin {k : nat} (f : Fin k -> fvec (R := R) n -> R)
+  Lemma issmoothon_prod_fin `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {n : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
+      {k : nat} (f : Fin k -> fvec (R := R) n -> R)
     (hf : forall a, IsSmoothOn U (f a)) : IsSmoothOn U (fun y => prod_fin k (fun a => f a y)).
   Proof.
     induction k as [| k IH].
@@ -55,20 +52,24 @@ Section SmoothSum.
     - exact (issmoothon_mult U oU _ _ (IH (fun a => f (inl a)) (fun a => hf (inl a))) (hf (inr tt))).
   Qed.
 
-  Lemma issmoothon_fsum {X : Type} `{Finite X} `{!IsCommutativeMonoid (A := R) plus zero}
+  Lemma issmoothon_fsum `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {n : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
+      {X : Type} `{Finite X} `{!IsCommutativeMonoid (A := R) plus zero}
     (f : X -> fvec (R := R) n -> R) (hf : forall a, IsSmoothOn U (f a))
     : IsSmoothOn U (fun y => fsum (fun a => f a y)).
   Proof.
     pose proof (merely_equiv_fin X) as en. strip_truncations.
     assert (e : (fun y => fsum (fun a => f a y)) = fun y => sum_fin (fcard X) (fun b => f (en^-1 b) y)).
     { apply path_forall; intro y. exact (fsum_enum _ en _). }
-    rewrite e. exact (issmoothon_sum_fin _ (fun b => hf (en^-1 b))).
+    rewrite e. exact (issmoothon_sum_fin U oU _ (fun b => hf (en^-1 b))).
   Qed.
 
   (** * 2. Partials *)
 
   (** Smooth functions are closed under [∂ⱼ]: [partials_isckon] at each [K]. *)
-  Theorem issmoothon_partial (f : fvec (R := R) n -> R) (hf : IsSmoothOn U f)
+  Theorem issmoothon_partial `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {n : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
+      (f : fvec (R := R) n -> R) (hf : IsSmoothOn U f)
     (D : Fin n -> fvec (R := R) n -> R)
     (hD : forall y, U y -> forall j, rpartial f y j (D j y)) (j : Fin n)
     : IsSmoothOn U (D j).
@@ -78,5 +79,3 @@ Section SmoothSum.
   Qed.
 
 End SmoothSum.
-
-End Classical.

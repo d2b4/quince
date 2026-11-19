@@ -29,11 +29,6 @@ From Quince.Analysis Require Import Complex ComplexModulus ComplexSeries.
 From Quince.Complex Require Import CRoot.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The largest term *)
 
 (** [k] is an index in [1, ..., n] where the term [a i * s ^ i] is largest. *)
@@ -41,13 +36,13 @@ Definition IsTop (a : nat -> R) (n : nat) (s : R) (k : nat) : Type
   := ((1 <= k)%nat * (k <= n)%nat
       * (forall i, (1 <= i)%nat -> (i <= n)%nat -> a i * pow s i ≤ a k * pow s k))%type.
 
-Example IsTop_one : IsTop (fun _ => 1) 1 1 1.
+Example IsTop_one `{ua : Univalence} : IsTop (fun _ => 1) 1 1 1.
 Proof.
   refine (leq_refl _, leq_refl _, fun i _ _ => _).
   rewrite !pow_1_l. exact (Rle_refl _).
 Qed.
 
-Lemma exists_top (f : nat -> R) (m : nat)
+Lemma exists_top `{lem : ExcludedMiddle} `{ua : Univalence} (f : nat -> R) (m : nat)
   : {k : nat & ((1 <= k)%nat * (k <= S m)%nat
       * (forall i, (1 <= i)%nat -> (i <= S m)%nat -> f i ≤ f k))%type}.
 Proof.
@@ -73,16 +68,16 @@ Qed.
 
 (** * 2. Scaling the radius by three *)
 
-Lemma Rlt_0_3 : (0 : R) < 3.
+Lemma Rlt_0_3 `{lem : ExcludedMiddle} `{ua : Univalence} : (0 : R) < 3.
 Proof. linarith. Qed.
 
-Lemma pow3_pos (d : nat) : 0 < pow 3 d.
+Lemma pow3_pos `{lem : ExcludedMiddle} `{ua : Univalence} (d : nat) : 0 < pow 3 d.
 Proof. exact (pow_lt _ _ Rlt_0_3). Qed.
 
-Lemma one_le_pow3 (d : nat) : 1 ≤ pow 3 d.
+Lemma one_le_pow3 `{lem : ExcludedMiddle} `{ua : Univalence} (d : nat) : 1 ≤ pow 3 d.
 Proof. refine (pow_R1_Rle _ _ _). linarith. Qed.
 
-Lemma pow_3_mult (u : R) (i : nat) : pow (3 * u) i = pow 3 i * pow u i.
+Lemma pow_3_mult `{ua : Univalence} (u : R) (i : nat) : pow (3 * u) i = pow 3 i * pow u i.
 Proof. exact (pow_mult_distrib _ _ _). Qed.
 
 Lemma leq_witness {m n : nat} (h : (m <= n)%nat) : {d : nat & (m + d)%nat = n}.
@@ -92,13 +87,15 @@ Proof.
 Defined. (* data: the witness is the index in [top_step] *)
 
 Section Scale.
-  Context (a : nat -> R) (hpos : forall i, 0 ≤ a i) (u : R) (hu : 0 < u).
 
-  Lemma term_nonneg (i : nat) : 0 ≤ a i * pow u i.
+  Lemma term_nonneg `{ua : Univalence}
+      (a : nat -> R) (hpos : forall i, 0 ≤ a i) (u : R) (hu : 0 < u) (i : nat) : 0 ≤ a i * pow u i.
   Proof. exact (Rmult_le_pos _ _ (hpos i) (pow_le _ _ (Rlt_le_incl _ _ hu))). Qed.
 
   (** From the top at [3 * u] to an index above [k], at [u]. *)
-  Lemma top_above (k d : nat) (h : a (k + d)%nat * pow (3 * u) (k + d)%nat ≤ a k * pow (3 * u) k)
+  Lemma top_above `{lem : ExcludedMiddle} `{ua : Univalence}
+      (a : nat -> R) (u : R)
+      (k d : nat) (h : a (k + d)%nat * pow (3 * u) (k + d)%nat ≤ a k * pow (3 * u) k)
     : pow 3 d * (a (k + d)%nat * pow u (k + d)%nat) ≤ a k * pow u k.
   Proof.
     rewrite !pow_3_mult, pow_plus in h.
@@ -108,7 +105,8 @@ Section Scale.
   Qed.
 
   (** From the top at [u] to an index below [k], at [3 * u]. *)
-  Lemma top_below (i d : nat) (h : a i * pow u i ≤ a (i + d)%nat * pow u (i + d)%nat)
+  Lemma top_below `{lem : ExcludedMiddle} `{ua : Univalence}
+      (a : nat -> R) (u : R) (i d : nat) (h : a i * pow u i ≤ a (i + d)%nat * pow u (i + d)%nat)
     : pow 3 d * (a i * pow (3 * u) i) ≤ a (i + d)%nat * pow (3 * u) (i + d)%nat.
   Proof.
     rewrite !pow_3_mult, pow_plus.
@@ -119,7 +117,9 @@ Section Scale.
   Qed.
 
   (** The top at [3 * u] gives a top at [u] with no larger index. *)
-  Lemma top_step (n k : nat) (hk : IsTop a n (3 * u) k)
+  Lemma top_step `{lem : ExcludedMiddle} `{ua : Univalence}
+      (a : nat -> R) (hpos : forall i, 0 ≤ a i) (u : R) (hu : 0 < u)
+      (n k : nat) (hk : IsTop a n (3 * u) k)
     : {k' : nat & ((k' <= k)%nat * IsTop a n u k')%type}.
   Proof.
     destruct hk as [[h1 h2] B].
@@ -131,24 +131,25 @@ Section Scale.
     { exact (M i hi l). }
     destruct (leq_witness (leq_succ_l l : ((S k) <= i)%nat)) as [d e].
     refine (Rle_trans _ _ _ _ (M (S k) h1 (leq_refl _))).
-    pose proof (top_above (S k) d) as T.
+    pose proof (top_above a u (S k) d) as T.
     rewrite <- e in hn.
     specialize (T (B _ (leq_trans h1 (leq_add_r _ _)) hn)).
     cbn beta. rewrite <- e.
     refine (Rle_trans _ _ _ _ T).
-    pose proof (Rmult_le_compat_r _ _ _ (term_nonneg ((S k) + d)%nat) (one_le_pow3 d)) as K.
+    pose proof (Rmult_le_compat_r _ _ _ (term_nonneg a hpos u hu ((S k) + d)%nat) (one_le_pow3 d)) as K.
     linarith.
   Qed.
 End Scale.
 
-Lemma Rdiv_3_mult (s : R) : 3 * (s / 3) = s.
+Lemma Rdiv_3_mult `{lem : ExcludedMiddle} `{ua : Univalence} (s : R) : 3 * (s / 3) = s.
 Proof.
   transitivity (3 * / 3 * s).
   { cring_paths. }
   rewrite (Rinv_l _ (Rlt_neq _ Rlt_0_3)). exact (Rmult_1_l _).
 Qed.
 
-Lemma top_two (a : nat -> R) (hpos : forall i, 0 ≤ a i) (n : nat) (s : R) (k : nat)
+Lemma top_two `{lem : ExcludedMiddle} `{ua : Univalence}
+    (a : nat -> R) (hpos : forall i, 0 ≤ a i) (n : nat) (s : R) (k : nat)
     (hs : 0 < s) (hk : IsTop a n s k)
   : {u : R & {k' : nat & ((0 < u) * ((3 * (3 * u))%hierarchy = s) * (k' <= k)%nat
       * IsTop a n u k')%type}}.
@@ -168,7 +169,8 @@ Qed.
 (** Going down by nine at a time, the index falls until it holds still: the top
     at [u] is the top at [3 * (3 * u)], which is the starting radius divided by
     [J] threes for some [J <= m + m]. *)
-Lemma top_stable (a : nat -> R) (hpos : forall i, 0 ≤ a i) (n m : nat)
+Lemma top_stable `{lem : ExcludedMiddle} `{ua : Univalence}
+    (a : nat -> R) (hpos : forall i, 0 ≤ a i) (n m : nat)
   : forall (s : R) (k : nat), 0 < s -> IsTop a n s k -> (k <= S m)%nat
     -> {u : R & {J : nat & {k' : nat & ((0 < u) * (J <= m + m)%nat
          * ((pow 3 J * (3 * (3 * u)))%hierarchy = s) * IsTop a n u k'
@@ -195,7 +197,8 @@ Qed.
 
 (** * 3. Choosing the first radius *)
 
-Lemma pow_lt_base (x y : R) (k : nat) (hx : 0 ≤ x) (l : x < y) : pow x (S k) < pow y (S k).
+Lemma pow_lt_base `{ua : Univalence}
+    (x y : R) (k : nat) (hx : 0 ≤ x) (l : x < y) : pow x (S k) < pow y (S k).
 Proof.
   pose proof (Rle_lt_trans _ _ _ hx l) as hy.
   rewrite !pow_S.
@@ -203,7 +206,7 @@ Proof.
   exact (Rmult_lt_compat_r _ _ _ (pow_lt _ k hy) l).
 Qed.
 
-Lemma R_pos_root `{Funext} (k : nat) (x : R) (hx : 0 < x)
+Lemma R_pos_root `{lem : ExcludedMiddle} `{ua : Univalence} `{Funext} (k : nat) (x : R) (hx : 0 < x)
   : {y : R & ((0 < y) * (pow y (S k) = x))%type}.
 Proof.
   destruct (C_root_exists k (C_of_R x)) as [z e].
@@ -218,7 +221,8 @@ Qed.
 
 (** GWZ's invariant in their proof of Lemma 2, for the indices from [e] to
     [S m], in the exact form. *)
-Lemma top_init `{Funext} (a : nat -> R) (hpos : forall i, 0 ≤ a i) (m : nat)
+Lemma top_init `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{Funext} (a : nat -> R) (hpos : forall i, 0 ≤ a i) (m : nat)
     (han : a (S m) = 1) (b : R) (hb : 0 < b) (d : nat)
   : forall e, (e + d)%nat = S m -> (1 <= e)%nat
     -> {r : R & {k : nat & ((0 < r) * (1 <= k)%nat * (k <= S m)%nat
@@ -273,5 +277,3 @@ Proof.
       * rewrite (leq_antisym x l1). exact (Rlt_le_incl _ _ g').
       * exact (B l x l2).
 Qed.
-
-End Classical.

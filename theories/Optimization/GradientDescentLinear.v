@@ -35,41 +35,38 @@ From Quince.Optimization Require Import ConvexVec Smooth.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Strong convexity and the PL inequality *)
 
-Definition IsStronglyConvexVec {n : nat} (mu : R) (f : fvec (R := R) n -> R)
+Definition IsStronglyConvexVec `{lem : ExcludedMiddle} `{ua : Univalence}
+    {n : nat} (mu : R) (f : fvec (R := R) n -> R)
   (g : fvec n -> fvec n) : Type
   := forall x y, f x + dot (g x) (y - x) + mu / 2 * dot (y - x) (y - x) ≤ f y.
 
-Example isstronglyconvexvec_at {n : nat} (mu : R) (f : fvec (R := R) n -> R)
+Example isstronglyconvexvec_at `{lem : ExcludedMiddle} `{ua : Univalence}
+    {n : nat} (mu : R) (f : fvec (R := R) n -> R)
   (g : fvec n -> fvec n)
   : IsStronglyConvexVec mu f g
     = forall x y, f x + dot (g x) (y - x) + mu / 2 * dot (y - x) (y - x) ≤ f y
   := idpath.
 
-Definition IsPLVec {n : nat} (mu : R) (f : fvec (R := R) n -> R) (g : fvec n -> fvec n)
+Definition IsPLVec `{lem : ExcludedMiddle} `{ua : Univalence}
+    {n : nat} (mu : R) (f : fvec (R := R) n -> R) (g : fvec n -> fvec n)
   (fs : R) : Type
   := forall x, mu * (f x - fs) ≤ dot (g x) (g x) / 2.
 
-Example isplvec_at {n : nat} (mu : R) (f : fvec (R := R) n -> R) (g : fvec n -> fvec n)
+Example isplvec_at `{lem : ExcludedMiddle} `{ua : Univalence}
+    {n : nat} (mu : R) (f : fvec (R := R) n -> R) (g : fvec n -> fvec n)
   (fs : R)
   : IsPLVec mu f g fs = forall x, mu * (f x - fs) ≤ dot (g x) (g x) / 2
   := idpath.
 
 Section GradientDescentLinear.
 
-  Context `{Funext}.
-
-  Lemma dot_swap_sub {n : nat} (u x xs : fvec (R := R) n)
+  Lemma dot_swap_sub `{ua : Univalence} {n : nat} (u x xs : fvec (R := R) n)
     : dot u (xs - x) = - dot u (x - xs).
   Proof. rewrite !dot_plus_r, !dot_neg_r. cring_paths. Qed.
 
-  Lemma dot_self_swap_sub {n : nat} (x xs : fvec (R := R) n)
+  Lemma dot_self_swap_sub `{ua : Univalence} {n : nat} (x xs : fvec (R := R) n)
     : dot (xs - x) (xs - x) = dot (x - xs) (x - xs).
   Proof.
     rewrite !dot_plus_l, !dot_plus_r, !dot_neg_l, !dot_neg_r, (dot_comm x xs). cring_paths.
@@ -77,7 +74,8 @@ Section GradientDescentLinear.
 
   (** Strong convexity gives the PL inequality at [f xs] for every
       [xs]: [f x - f xs ≤ ⟨g x, x - xs⟩ - μ/2 |x - xs|² ≤ |g x|² / 2μ]. *)
-  Theorem pl_of_strongly_convex {n : nat} (mu : R) (hmu : 0 < mu) (f : fvec (R := R) n -> R)
+  Theorem pl_of_strongly_convex `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {n : nat} (mu : R) (hmu : 0 < mu) (f : fvec (R := R) n -> R)
     (g : fvec n -> fvec n) (hs : IsStronglyConvexVec mu f g) (xs : fvec n)
     : IsPLVec mu f g (f xs).
   Proof.
@@ -104,12 +102,11 @@ End GradientDescentLinear.
 (** * 2. Examples *)
 
 (** Every function satisfies the PL inequality with [μ = 0]. *)
-Example isplvec_zero {n : nat} (f : fvec (R := R) n -> R) (g : fvec n -> fvec n) (fs : R)
+Example isplvec_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+    {n : nat} (f : fvec (R := R) n -> R) (g : fvec n -> fvec n) (fs : R)
   : IsPLVec 0 f g fs.
 Proof.
   intro x. pose proof (dot_self_nonneg (g x)) as h.
   refine (Rle_rewrite_l (ltac:(cring_paths) : 0 = 0 * (f x - fs)) _).
   exact (Rmult_le_pos _ _ h (Rlt_le_incl _ _ (Rinv_pos _ Rlt_0_2))).
 Qed.
-
-End Classical.

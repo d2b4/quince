@@ -36,21 +36,15 @@ From Quince.Combinatorics Require Import FiniteTypes FiniteSum FiniteSumRing.
 From Quince.Probability Require Import BernoulliHistory TwoPointBound.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The two-point bound for two finite laws *)
 
 Section MassTwoPoint.
 
-  Context {X : Type} `{Finite X} (P Q : X -> R) (hP0 : forall x, 0 ≤ P x)
-    (hQ0 : forall x, 0 ≤ Q x) (hP : fsum P = 1) (hQ : fsum Q = 1).
-
   (** A test answering [Q] on [A] and [P] off it errs with probability
       at least half the square of the affinity [Σ_x √(P x Q x)]. *)
-  Theorem mass_two_point (A : X -> Bool)
+  Theorem mass_two_point `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Finite X} (P Q : X -> R) (hP0 : forall x, 0 ≤ P x) (hQ0 : forall x, 0 ≤ Q x)
+      (hP : fsum P = 1) (hQ : fsum Q = 1) (A : X -> Bool)
     : fsum (fun x => sqrt (P x * Q x)) * fsum (fun x => sqrt (P x * Q x))
       ≤ 2 * fsum (fun x => if A x then Q x else P x).
   Proof.
@@ -88,7 +82,8 @@ End MassTwoPoint.
 
 (** For weights [w] summing to [1], [exp (Σ w a) ≤ Σ w exp a]: each
     [exp (a x)] lies above the tangent at the mean. *)
-Lemma exp_mean_le {X : Type} `{Finite X} (w a : X -> R) (h0 : forall x, 0 ≤ w x)
+Lemma exp_mean_le `{lem : ExcludedMiddle} `{ua : Univalence}
+    {X : Type} `{Finite X} (w a : X -> R) (h0 : forall x, 0 ≤ w x)
   (h1 : fsum w = 1)
   : exp (fsum (fun x => w x * a x)) ≤ fsum (fun x => w x * exp (a x)).
 Proof.
@@ -105,19 +100,22 @@ Qed.
 (** * 3. The log ratio of one draw *)
 
 (** The chi-square divergence of the draw at [p] from the draw at [q]. *)
-Definition chi2 (p q : R) : R := (q - p) * (q - p) / (q * (1 - q)).
+Definition chi2 `{lem : ExcludedMiddle} `{ua : Univalence}
+    (p q : R) : R := (q - p) * (q - p) / (q * (1 - q)).
 
-Lemma chi2_same (p : R) : chi2 p p = 0.
+Lemma chi2_same `{lem : ExcludedMiddle} `{ua : Univalence} (p : R) : chi2 p p = 0.
 Proof. unfold chi2. cring_paths. Qed.
 
-Lemma ln_ge_one_minus_inv (x : R) (hx : 0 < x) : 1 - / x ≤ ln x.
+Lemma ln_ge_one_minus_inv `{lem : ExcludedMiddle} `{ua : Univalence}
+    (x : R) (hx : 0 < x) : 1 - / x ≤ ln x.
 Proof.
   pose proof (ln_le_sub1 (/ x) (Rinv_pos _ hx)) as k. rewrite (ln_Rinv x hx) in k. linarith.
 Qed.
 
 (** One draw at [p] lowers the expected log ratio by at most the
     chi-square divergence. *)
-Lemma draw_log_ratio (p q : R) (hp : 0 < p) (hp1 : p < 1) (hq : 0 < q) (hq1 : q < 1)
+Lemma draw_log_ratio `{lem : ExcludedMiddle} `{ua : Univalence}
+    (p q : R) (hp : 0 < p) (hp1 : p < 1) (hq : 0 < q) (hq1 : q < 1)
   : - chi2 p q ≤ p * ln (q / p) + (1 - p) * ln ((1 - q) / (1 - p)).
 Proof.
   assert (hp' : 0 < 1 - p) by linarith. assert (hq' : 0 < 1 - q) by linarith.
@@ -138,9 +136,9 @@ Qed.
 
 (** * 4. Examples *)
 
-Example chi2_value (p q : R) : chi2 p q = (q - p) * (q - p) / (q * (1 - q)) := idpath.
+Example chi2_value `{lem : ExcludedMiddle} `{ua : Univalence}
+    (p q : R) : chi2 p q = (q - p) * (q - p) / (q * (1 - q)) := idpath.
 
 (** Equal draws diverge by nothing. *)
-Example chi2_half : chi2 (/ 2) (/ 2) = 0 := chi2_same (/ 2).
-
-End Classical.
+Example chi2_half `{lem : ExcludedMiddle} `{ua : Univalence}
+    : chi2 (/ 2) (/ 2) = 0 := chi2_same (/ 2).

@@ -43,14 +43,10 @@ From Quince.Analysis Require Import Exp Ln LnDerivative Sequences LimitAlgebra
   LimitOrder Series AbsoluteSeries SquareSums InfiniteProduct ProductLogSum.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The exponential below [1 - y] *)
 
-Lemma exp_neg_two_le (y : R) (h0 : 0 ≤ y) (h1 : y ≤ / 2) : exp (- (2 * y)) ≤ 1 - y.
+Lemma exp_neg_two_le `{lem : ExcludedMiddle} `{ua : Univalence}
+    (y : R) (h0 : 0 ≤ y) (h1 : y ≤ / 2) : exp (- (2 * y)) ≤ 1 - y.
 Proof.
   assert (p : 0 < 1 - y) by linarith.
   pose proof (ln_ineq_lower (1 - y) p) as l.
@@ -62,7 +58,8 @@ Proof.
   rewrite <- (exp_ln (1 - y) p). apply exp_le. linarith.
 Qed.
 
-Lemma ln_one_minus_bound (y : R) (h0 : 0 ≤ y) (h1 : y ≤ / 2) : Rabs (ln (1 - y)) ≤ 2 * y.
+Lemma ln_one_minus_bound `{lem : ExcludedMiddle} `{ua : Univalence}
+    (y : R) (h0 : 0 ≤ y) (h1 : y ≤ / 2) : Rabs (ln (1 - y)) ≤ 2 * y.
 Proof.
   assert (p : 0 < 1 - y) by linarith.
   assert (p1 : 1 - y ≤ 1) by linarith. pose proof (ln_le_0 (1 - y) p p1) as u.
@@ -72,7 +69,8 @@ Qed.
 
 (** * 2. Products of [1 + aₙ] *)
 
-Lemma prod_one_plus_le_exp (a : nat -> R) (h0 : forall k, 0 ≤ a k) (n : nat)
+Lemma prod_one_plus_le_exp `{lem : ExcludedMiddle} `{ua : Univalence}
+    (a : nat -> R) (h0 : forall k, 0 ≤ a k) (n : nat)
   : prod_range (fun k => 1 + a k) n ≤ exp (sum_range a n).
 Proof.
   rewrite exp_sum_range.
@@ -80,7 +78,8 @@ Proof.
   pose proof (h0 k). linarith.
 Qed.
 
-Theorem prod_one_plus_bounded (a : nat -> R) (h0 : forall k, 0 ≤ a k) (l : R)
+Theorem prod_one_plus_bounded `{lem : ExcludedMiddle} `{ua : Univalence}
+    (a : nat -> R) (h0 : forall k, 0 ≤ a k) (l : R)
   (hs : infinite_sum a l) (n : nat)
   : prod_range (fun k => 1 + a k) n ≤ exp l.
 Proof. exact (Rle_trans _ _ _ (prod_one_plus_le_exp a h0 n) (exp_le _ _ (sum_range_le_lim a h0 l hs n))). Qed.
@@ -88,11 +87,11 @@ Proof. exact (Rle_trans _ _ _ (prod_one_plus_le_exp a h0 n) (exp_le _ _ (sum_ran
 (** * 3. Products of [1 - aₙ] *)
 
 Section OneMinus.
-  Context (a : nat -> R) (h0 : forall k, 0 ≤ a k) (h1 : forall k, a k < 1) (l : R)
-    (hs : infinite_sum a l).
 
   (** From an index where the terms are at most [1/2], the log sums converge. *)
-  Lemma log_sum_tail_cv (N : nat) (hN : forall k, a (k + N)%nat ≤ / 2)
+  Lemma log_sum_tail_cv `{lem : ExcludedMiddle} `{ua : Univalence}
+      (a : nat -> R) (h0 : forall k, 0 ≤ a k) (l : R) (hs : infinite_sum a l)
+      (N : nat) (hN : forall k, a (k + N)%nat ≤ / 2)
     : {s : R & Un_cv (sum_range (fun k => ln (1 - a (k + N)%nat))) s}.
   Proof.
     destruct (sum_cv_compare (fun k => ln (1 - a (k + N)%nat)) (fun k => 2 * a (k + N)%nat)
@@ -101,7 +100,9 @@ Section OneMinus.
     exact (s; Un_cv_unshift_S _ _ c).
   Qed.
 
-  Theorem prod_one_minus_lim_pos
+  Theorem prod_one_minus_lim_pos `{lem : ExcludedMiddle} `{ua : Univalence}
+      (a : nat -> R) (h0 : forall k, 0 ≤ a k) (h1 : forall k, a k < 1) (l : R)
+      (hs : infinite_sum a l)
     : merely {c : R & prod (0 < c) (Un_cv (prod_range (fun k => 1 - a k)) c)}.
   Proof.
     assert (pa : forall k, 0 < 1 - a k) by (intros k; pose proof (h1 k); linarith).
@@ -110,7 +111,7 @@ Section OneMinus.
     assert (hb : forall k, a (k + N)%nat ≤ / 2).
     { intros k. pose proof (hN (k + N)%nat (leq_add_l N k)) as d. rewrite Rdist_0_r in d.
       exact (Rlt_le_incl _ _ (Rle_lt_trans _ _ _ (Rle_abs _) d)). }
-    destruct (log_sum_tail_cv N hb) as [s c].
+    destruct (log_sum_tail_cv a h0 l hs N hb) as [s c].
     pose proof (log_sum_lim_prod (fun k => 1 - a (k + N)%nat) (fun k => pa _) s c) as q.
     exists (prod_range (fun k => 1 - a k) N * exp s). split.
     - exact (Rmult_lt_0_compat _ _ (prod_range_pos _ pa N) (exp_pos s)).
@@ -122,7 +123,5 @@ End OneMinus.
 (** * 4. Examples *)
 
 (** [exp (-2y) ≤ 1 - y] at [y = 0]. *)
-Example exp_neg_two_le_zero : exp (- (2 * 0)) ≤ 1 - 0 :=
+Example exp_neg_two_le_zero `{lem : ExcludedMiddle} `{ua : Univalence} : exp (- (2 * 0)) ≤ 1 - 0 :=
   exp_neg_two_le 0 (Rle_refl 0) (Rlt_le_incl _ _ (Rinv_pos 2 Rlt_0_2)).
-
-End Classical.

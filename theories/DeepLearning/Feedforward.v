@@ -43,28 +43,25 @@ From Quince.Tensor Require Import AffineLayer.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. ReLU and activation layers *)
 
 (** ReLU is the positive part; Reals/Parts gives it non-negative, equal
     to [z] for [z ≥ 0] and to [0] for [z ≤ 0]. *)
-Definition relu (z : R) : R := pos_part z.
+Definition relu `{lem : ExcludedMiddle} `{ua : Univalence} (z : R) : R := pos_part z.
 
-Example relu_at (z : R) : relu z = Rmax z 0 := idpath.
+Example relu_at `{lem : ExcludedMiddle} `{ua : Univalence} (z : R) : relu z = Rmax z 0 := idpath.
 
-Lemma relu_sub_opp (z : R) : relu z - relu (- z) = z.
+Lemma relu_sub_opp `{lem : ExcludedMiddle} `{ua : Univalence} (z : R) : relu z - relu (- z) = z.
 Proof. exact (pos_part_minus_neg_part z). Qed.
 
-Lemma relu_homogeneous (c z : R) (hc : 0 ≤ c) : relu (c * z) = c * relu z.
+Lemma relu_homogeneous `{lem : ExcludedMiddle} `{ua : Univalence}
+    (c z : R) (hc : 0 ≤ c) : relu (c * z) = c * relu z.
 Proof.
   unfold relu, pos_part. refine (_ @ Rmax_mult_l c z 0 hc). apply ap. cring_paths.
 Qed.
 
-Lemma relu_lipschitz (y z : R) : Rdist (relu y) (relu z) ≤ Rdist y z.
+Lemma relu_lipschitz `{lem : ExcludedMiddle} `{ua : Univalence}
+    (y z : R) : Rdist (relu y) (relu z) ≤ Rdist y z.
 Proof.
   unfold relu, pos_part. rewrite (Rmax_comm y 0), (Rmax_comm z 0).
   exact (Rmax_dist 0 y z).
@@ -194,9 +191,8 @@ Qed.
 
 Section Networks.
 
-  Context `{Funext}.
-
-  Lemma ffnet_pre_eval (sigma : R -> R) {n k m : nat} (W1 : matrix (R := R) k n)
+  Lemma ffnet_pre_eval `{ua : Univalence}
+      `{H : Funext} (sigma : R -> R) {n k m : nat} (W1 : matrix (R := R) k n)
     (b1 : fvec (R := R) k) (N2 : ffnet k m) (x : fvec (R := R) n)
     : ffnet_eval sigma (ffnet_pre W1 b1 N2) x = ffnet_eval sigma N2 (affine W1 b1 x).
   Proof.
@@ -206,7 +202,8 @@ Section Networks.
   Qed.
 
   (** The composite computes the composite function. *)
-  Theorem ffnet_comp_eval (sigma : R -> R) {n k m : nat} (N1 : ffnet n k) (N2 : ffnet k m)
+  Theorem ffnet_comp_eval `{ua : Univalence}
+      `{H : Funext} (sigma : R -> R) {n k m : nat} (N1 : ffnet n k) (N2 : ffnet k m)
     (x : fvec (R := R) n)
     : ffnet_eval sigma (ffnet_comp N1 N2) x = ffnet_eval sigma N2 (ffnet_eval sigma N1 x).
   Proof.
@@ -242,7 +239,7 @@ Proof. reflexivity. Qed.
 
 (** The sum of two shallow networks is the shallow network with the
     hidden units of both, joined by [fin_app]. *)
-Theorem shallow_plus (sigma : R -> R) {n m1 m2 : nat}
+Theorem shallow_plus `{ua : Univalence} (sigma : R -> R) {n m1 m2 : nat}
   (a1 : fvec (R := R) m1) (W1 : matrix (R := R) m1 n) (b1 : fvec (R := R) m1) (c1 : R)
   (a2 : fvec (R := R) m2) (W2 : matrix (R := R) m2 n) (b2 : fvec (R := R) m2) (c2 : R)
   (x : fvec (R := R) n)
@@ -276,7 +273,8 @@ Example relu_id_out_at (n : nat) (i k : Fin n)
     = (kronecker n i k, - kronecker n i k).
 Proof. unfold relu_id_out. rewrite fin_app_l, fin_app_r. reflexivity. Qed.
 
-Theorem relu_identity_layer `{Funext} {n : nat} (x : fvec (R := R) n)
+Theorem relu_identity_layer `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{Funext} {n : nat} (x : fvec (R := R) n)
   : matrix_apply (relu_id_out n) (act_vec relu (matrix_apply (relu_id_in n) x)) = x.
 Proof.
   apply path_forall; intro i. unfold matrix_apply. rewrite sum_fin_split.
@@ -297,5 +295,3 @@ Proof.
   rewrite (sum_kronecker n (fun k => relu (x k)) i), (sum_kronecker n (fun k => - relu (- x k)) i).
   exact (relu_sub_opp (x i)).
 Qed.
-
-End Classical.

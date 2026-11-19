@@ -29,18 +29,15 @@ From Quince.Analysis Require Import Sequences LimitAlgebra LimitOrder FunctionLi
 From Quince.Numbers Require Import Linarith.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section UniformDerivative.
 
   (** * 1. Difference quotients *)
 
-  Definition quotient (f : R -> R) (x h : R) : R := (f (x + h) - f x) / h.
+  Definition quotient `{lem : ExcludedMiddle} `{ua : Univalence}
+      (f : R -> R) (x h : R) : R := (f (x + h) - f x) / h.
 
-  Lemma quotient_dist_le (f1 f2 : R -> R) (x h c : R) (hh : h <> 0)
+  Lemma quotient_dist_le `{lem : ExcludedMiddle} `{ua : Univalence}
+      (f1 f2 : R -> R) (x h c : R) (hh : h <> 0)
     (b : Rabs ((f1 (x + h) - f2 (x + h)) - (f1 x - f2 x)) ≤ c * Rabs h)
     : Rdist (quotient f1 x h) (quotient f2 x h) ≤ c.
   Proof.
@@ -53,12 +50,11 @@ Section UniformDerivative.
 
   (** * 2. The theorem *)
 
-  Context (fn fn' : nat -> R -> R) (f g : R -> R) (lo hi : R)
-    (hd : forall n y, lo ≤ y -> y ≤ hi -> derivable_pt_lim (fn n) y (fn' n y))
-    (hp : forall y, lo ≤ y -> y ≤ hi -> Un_cv (fun n => fn n y) (f y))
-    (hu : cvu fn' g lo hi).
-
-  Theorem derivable_pt_lim_cvu (x : R) (lx : lo < x) (xh : x < hi)
+  Theorem derivable_pt_lim_cvu `{lem : ExcludedMiddle} `{ua : Univalence}
+      (fn fn' : nat -> R -> R) (f g : R -> R) (lo hi : R)
+      (hd : forall n y, lo ≤ y -> y ≤ hi -> derivable_pt_lim (fn n) y (fn' n y))
+      (hp : forall y, lo ≤ y -> y ≤ hi -> Un_cv (fun n => fn n y) (f y)) (hu : cvu fn' g lo hi)
+      (x : R) (lx : lo < x) (xh : x < hi)
     : derivable_pt_lim f x (g x).
   Proof.
     intros eps he.
@@ -110,7 +106,6 @@ Section UniformDerivative.
 
 End UniformDerivative.
 
-Example quotient_unfold (f : R -> R) (x h : R) : quotient f x h = (f (x + h) - f x) / h
+Example quotient_unfold `{lem : ExcludedMiddle} `{ua : Univalence}
+    (f : R -> R) (x h : R) : quotient f x h = (f (x + h) - f x) / h
   := idpath.
-
-End Classical.

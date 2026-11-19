@@ -41,11 +41,6 @@ From Quince.Optimization Require Import ConvexVec.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Lipschitz gradients and smooth functions *)
 
 (** [|g x - g y|² ≤ L² |x - y|²]. *)
@@ -67,7 +62,8 @@ Example issmoothvec_at {n : nat} (L : R) (f : fvec (R := R) n -> R) (g : fvec n 
   := idpath.
 
 (** A Lipschitz or smoothness constant may be raised. *)
-Lemma islipschitzvec_mono {n : nat} (L L' : R) (g : fvec (R := R) n -> fvec n)
+Lemma islipschitzvec_mono `{lem : ExcludedMiddle} `{ua : Univalence}
+    {n : nat} (L L' : R) (g : fvec (R := R) n -> fvec n)
   (h0 : 0 ≤ L) (hL : L ≤ L') (hg : IsLipschitzVec L g) : IsLipschitzVec L' g.
 Proof.
   intros x y. refine (Rle_trans _ _ _ (hg x y) _).
@@ -76,17 +72,17 @@ Proof.
   exact (Rle_trans _ _ _ h0 hL).
 Qed.
 
-Lemma issmoothvec_mono {n : nat} (L L' : R) (f : fvec (R := R) n -> R) (g : fvec n -> fvec n)
+Lemma issmoothvec_mono `{lem : ExcludedMiddle} `{ua : Univalence}
+    {n : nat} (L L' : R) (f : fvec (R := R) n -> R) (g : fvec n -> fvec n)
   (h0 : 0 ≤ L) (hL : L ≤ L') (hf : IsSmoothVec L f g) : IsSmoothVec L' f g.
 Proof. exact (fst hf, islipschitzvec_mono L L' g h0 hL (snd hf)). Qed.
 
 Section Smooth.
 
-  Context `{Funext}.
-
   (** * 2. Young's inequality for the dot product *)
 
-  Lemma dot_young {n : nat} (c : R) (u v : fvec (R := R) n)
+  Lemma dot_young `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {n : nat} (c : R) (u v : fvec (R := R) n)
     : (c + c) * dot u v ≤ dot u u + c * c * dot v v.
   Proof.
     pose proof (dot_self_nonneg (scalar 1 u + scalar (- c) v)) as h.
@@ -98,7 +94,8 @@ Section Smooth.
 
   (** If [|u|² ≤ k² |d|²] with [k ≥ 0], then [⟨u, d⟩ ≤ k |d|²]: Young's
       inequality at [c = k] when [k > 0], and [u = 0] when [k = 0]. *)
-  Lemma dot_le_of_sq {n : nat} (k : R) (hk : 0 ≤ k) (u d : fvec (R := R) n)
+  Lemma dot_le_of_sq `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {n : nat} (k : R) (hk : 0 ≤ k) (u d : fvec (R := R) n)
     (h : dot u u ≤ k * k * dot d d)
     : dot u d ≤ k * dot d d.
   Proof.
@@ -116,13 +113,14 @@ Section Smooth.
 
   (** * 3. The descent lemma *)
 
-  Lemma line_point_sub {n : nat} (x d : fvec (R := R) n) (t : R)
+  Lemma line_point_sub `{ua : Univalence} `{H : Funext} {n : nat} (x d : fvec (R := R) n) (t : R)
     : line_point x d t - x = scalar t d.
   Proof. apply path_forall; intro i. change (x i + t * d i + - x i = t * d i). cring_paths. Qed.
 
   (** Along [x + t d], the gradient's change in the direction [d] is at
       most [L t |d|²]. *)
-  Lemma gradient_increment {n : nat} (L : R) (hL : 0 ≤ L) (g : fvec (R := R) n -> fvec n)
+  Lemma gradient_increment `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {n : nat} (L : R) (hL : 0 ≤ L) (g : fvec (R := R) n -> fvec n)
     (hg : IsLipschitzVec L g) (x d : fvec n) (t : R) (ht : 0 ≤ t)
     : dot (g (line_point x d t)) d - dot (g x) d ≤ L * t * dot d d.
   Proof.
@@ -136,7 +134,8 @@ Section Smooth.
       refine (Rle_rewrite_r _ h). cring_paths.
   Qed.
 
-  Theorem descent_lemma {n : nat} (L : R) (hL : 0 ≤ L) (f : fvec (R := R) n -> R)
+  Theorem descent_lemma `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {n : nat} (L : R) (hL : 0 ≤ L) (f : fvec (R := R) n -> R)
     (g : fvec n -> fvec n) (hf : IsSmoothVec L f g) (x y : fvec n)
     : f y ≤ f x + dot (g x) (y - x) + L / 2 * dot (y - x) (y - x).
   Proof.
@@ -167,10 +166,8 @@ End Smooth.
 (** * 4. Examples *)
 
 (** The identity is [1]-Lipschitz. *)
-Example islipschitzvec_id {n : nat} : IsLipschitzVec (n := n) 1 (fun x => x).
+Example islipschitzvec_id `{ua : Univalence} {n : nat} : IsLipschitzVec (n := n) 1 (fun x => x).
 Proof.
   intros x y. exact (Rle_rewrite_r (ltac:(cring_paths) : dot (x - y) (x - y) = 1 * 1 * _)
                        (Rle_refl _)).
 Qed.
-
-End Classical.

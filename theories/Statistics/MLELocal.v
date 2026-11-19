@@ -38,20 +38,17 @@ From Quince.Statistics Require Import FisherInformation WaldSample.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 
 (** * 1. The factor *)
 
 (** [(- d + (s₀ + Δ d) / Δ) / c²]; at [Δ = 0] the quotient is [0]. *)
-Definition mle_factor (s0 d dl c : R) : R := (- d + (s0 + dl * d) * / dl) * / (c * c).
+Definition mle_factor `{lem : ExcludedMiddle} `{ua : Univalence}
+    (s0 d dl c : R) : R := (- d + (s0 + dl * d) * / dl) * / (c * c).
 
-Lemma mle_factor_mult (s0 d dl c : R) (hc : c <> 0) (h0 : dl = 0 -> s0 = 0)
+Lemma mle_factor_mult `{lem : ExcludedMiddle} `{ua : Univalence}
+    (s0 d dl c : R) (hc : c <> 0) (h0 : dl = 0 -> s0 = 0)
   : c * dl * mle_factor s0 d dl c = s0 * / c.
 Proof.
   unfold mle_factor. destruct (dec (dl = 0)) as [z | z].
@@ -66,7 +63,7 @@ Proof.
     rewrite e2, e1, (Rinv_l dl z), e3, e4, (Rinv_l _ cc). cring_paths.
 Qed.
 
-Lemma mle_factor_dist (s0 d dl c r : R) (hr : 0 ≤ r)
+Lemma mle_factor_dist `{lem : ExcludedMiddle} `{ua : Univalence} (s0 d dl c r : R) (hr : 0 ≤ r)
   (ht : Rabs (s0 + dl * d) ≤ dl * dl * r)
   : Rdist (mle_factor s0 d dl c) 1 ≤ Rdist (- d * / (c * c)) 1 + Rabs dl * (r * / (c * c)).
 Proof.
@@ -99,7 +96,8 @@ Proof.
   exact (Rmult_le_compat_r _ _ _ ic hq).
 Qed.
 
-Lemma measurable_mle_factor {Om : Type} `{IsSigmaAlgebra Om}
+Lemma measurable_mle_factor `{lem : ExcludedMiddle} `{ua : Univalence}
+    {Om : Type} `{IsSigmaAlgebra Om}
   (a b e : Om -> R) `{!IsMeasurableMap a} `{!IsMeasurableMap b} `{!IsMeasurableMap e} (c : R)
   : IsMeasurableMap (fun w => mle_factor (a w) (b w) (e w) c).
 Proof.
@@ -114,7 +112,7 @@ Qed.
 
 (** Mutual independence of the observations gives the pairwise form of
     WaldSample's strong law. *)
-Lemma pairwise_of_independent_seq {Om X : Type} `{Measurable X}
+Lemma pairwise_of_independent_seq `{ua : Univalence} {Om X : Type} `{Measurable X}
   `{!IsSigmaAlgebra X} (P : (Om -> HProp) -> R) (Y : nat -> Om -> X) (hind : IndependentSeq P Y)
   : PairwiseIndependentObs P Y.
 Proof.
@@ -138,16 +136,14 @@ Qed.
 
 Section ScoreTaylor.
 
-  Context {X : Type} (p p' : R -> X -> R) (th0 : R)
-    (l2 l3 : R -> X -> R) (M : X -> R) (delta : R)
-    (hd1 : forall th x, Rabs (th - th0) < delta -> derivable_pt_lim (fun s => score p p' s x) th (l2 th x))
-    (hd2 : forall th x, Rabs (th - th0) < delta -> derivable_pt_lim (fun s => l2 s x) th (l3 th x))
-    (hM : forall th x, Rabs (th - th0) < delta -> Rabs (l3 th x) ≤ M x)
-    {Om : Type} (Y : nat -> Om -> X).
-
   (** Near [θ₀], the score sum is within [(θ - θ₀)² Σ M(Y k)] of its
       tangent line at [θ₀]. *)
-  Lemma score_sum_taylor (n : nat) (th : R) (ht : Rabs (th - th0) < delta) (w : Om)
+  Lemma score_sum_taylor `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} (p p' : R -> X -> R) (th0 : R) (l2 l3 : R -> X -> R) (M : X -> R) (delta : R)
+      (hd1 : forall th x, Rabs (th - th0) < delta -> derivable_pt_lim (fun s => score p p' s x) th (l2 th x))
+      (hd2 : forall th x, Rabs (th - th0) < delta -> derivable_pt_lim (fun s => l2 s x) th (l3 th x))
+      (hM : forall th x, Rabs (th - th0) < delta -> Rabs (l3 th x) ≤ M x) {Om : Type}
+      (Y : nat -> Om -> X) (n : nat) (th : R) (ht : Rabs (th - th0) < delta) (w : Om)
     : Rabs (sum_range (fun k => score p p' th (Y k w)) (S n)
             - sum_range (fun k => score p p' th0 (Y k w)) (S n)
             - (th - th0) * sum_range (fun k => l2 th0 (Y k w)) (S n))
@@ -167,7 +163,6 @@ End ScoreTaylor.
 (** * 3. Examples *)
 
 (** At [Δ = 0] the factor is [- d / c²]. *)
-Example mle_factor_zero (s0 d c : R) : mle_factor s0 d 0 c = - d * / (c * c).
+Example mle_factor_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+    (s0 d c : R) : mle_factor s0 d 0 c = - d * / (c * c).
 Proof. unfold mle_factor. rewrite Rinv_0. cring_paths. Qed.
-
-End Classical.

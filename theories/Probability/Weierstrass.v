@@ -30,18 +30,12 @@ From Quince.Probability Require Import Bernstein.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section Weierstrass.
-
-  Context `{Funext}.
 
   (** * 1. Bounded continuous functions *)
 
-  Lemma continuity_ab_abs_bound (f : R -> R) (a b : R) (hab : a ≤ b) (hc : continuous_on f a b)
+  Lemma continuity_ab_abs_bound `{lem : ExcludedMiddle} `{ua : Univalence}
+      (f : R -> R) (a b : R) (hab : a ≤ b) (hc : continuous_on f a b)
     : merely {M : R & forall y, a ≤ y -> y ≤ b -> Rabs (f y) ≤ M}.
   Proof.
     pose proof (continuity_ab_bound f a b hab hc) as h1.
@@ -56,7 +50,8 @@ Section Weierstrass.
 
   (** * 2. The Weierstrass approximation theorem *)
 
-  Theorem weierstrass_unit (f : R -> R) (hc : continuous_on f 0 1) (eps : R) (he : 0 < eps)
+  Theorem weierstrass_unit `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} (f : R -> R) (hc : continuous_on f 0 1) (eps : R) (he : 0 < eps)
     : merely {g : R -> R & (IsPolyFun g * forall x, 0 ≤ x -> x ≤ 1 -> Rabs (g x - f x) < eps)%type}.
   Proof.
     assert (e2 : 0 < eps / 2) by exact (Rmult_lt_0_compat _ _ he (Rinv_pos _ Rlt_0_2)).
@@ -86,7 +81,8 @@ Section Weierstrass.
     exact (Rlt_rewrite_r e (Rle_lt_trans _ _ _ q (Rplus_lt_compat_l _ _ _ t))).
   Qed.
 
-  Theorem weierstrass (a b : R) (hab : a < b) (f : R -> R) (hc : continuous_on f a b)
+  Theorem weierstrass `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} (a b : R) (hab : a < b) (f : R -> R) (hc : continuous_on f a b)
     (eps : R) (he : 0 < eps)
     : merely {g : R -> R & (IsPolyFun g * forall x, a ≤ x -> x ≤ b -> Rabs (g x - f x) < eps)%type}.
   Proof.
@@ -115,5 +111,3 @@ Section Weierstrass.
   Qed.
 
 End Weierstrass.
-
-End Classical.

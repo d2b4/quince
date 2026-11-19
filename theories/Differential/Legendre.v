@@ -37,14 +37,9 @@ From Quince.Analysis Require Import Sequences Continuity Derivatives ExtremeValu
 From Quince.Differential Require Import FundamentalLemma Lagrangian SecondVariation Plateau.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The cross term *)
 
-Lemma cross_term_bound (B u v dl : R) (pd : 0 < dl)
+Lemma cross_term_bound `{lem : ExcludedMiddle} `{ua : Univalence} (B u v dl : R) (pd : 0 < dl)
   : 2 * (B * (Rabs u * Rabs v)) ≤ 2 * (B * B) / dl * (u * u) + dl / 2 * (v * v).
 Proof.
   pose proof (Rmult_le_pos (2 / dl) _ (Rlt_le_incl _ _ (Rdiv_pos _ _ Rlt_0_2 pd))
@@ -61,15 +56,15 @@ Qed.
 
 Section Legendre.
 
-  Context (a b : R) (hab : a < b) (Lag Ly Lz Lyy Lyz Lzz : R -> R -> R -> R)
-    (hL : forall x u z, HasDeriv2 (Lag x) u z (Ly x u z) (Lz x u z))
-    (hLy : forall x u z, HasDeriv2 (Ly x) u z (Lyy x u z) (Lyz x u z))
-    (hLz : forall x u z, HasDeriv2 (Lz x) u z (Lyz x u z) (Lzz x u z))
-    (cL : forall x u z, cont3_at Lag x u z) (cLy : forall x u z, cont3_at Ly x u z)
-    (cLz : forall x u z, cont3_at Lz x u z) (cLyy : forall x u z, cont3_at Lyy x u z)
-    (cLyz : forall x u z, cont3_at Lyz x u z) (cLzz : forall x u z, cont3_at Lzz x u z).
-
-  Theorem legendre_condition (y dy : R -> R) (hy : forall x, derivable_pt_lim y x (dy x))
+  Theorem legendre_condition `{lem : ExcludedMiddle} `{ua : Univalence}
+      (a b : R) (hab : a < b) (Lag Ly Lz Lyy Lyz Lzz : R -> R -> R -> R)
+      (hL : forall x u z, HasDeriv2 (Lag x) u z (Ly x u z) (Lz x u z))
+      (hLy : forall x u z, HasDeriv2 (Ly x) u z (Lyy x u z) (Lyz x u z))
+      (hLz : forall x u z, HasDeriv2 (Lz x) u z (Lyz x u z) (Lzz x u z))
+      (cL : forall x u z, cont3_at Lag x u z) (cLy : forall x u z, cont3_at Ly x u z)
+      (cLz : forall x u z, cont3_at Lz x u z) (cLyy : forall x u z, cont3_at Lyy x u z)
+      (cLyz : forall x u z, cont3_at Lyz x u z) (cLzz : forall x u z, cont3_at Lzz x u z)
+      (y dy : R -> R) (hy : forall x, derivable_pt_lim y x (dy x))
     (hdy : continuous_on dy a b)
     (hmin : forall eta deta, IsVariation a b eta deta
             -> merely {d : R & prod (0 < d) (forall s, Rabs s < d -> forall p0 p1,
@@ -237,5 +232,3 @@ Section Legendre.
   Qed.
 
 End Legendre.
-
-End Classical.

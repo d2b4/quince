@@ -40,16 +40,12 @@ From Quince.Optimization Require Import ConvexVec Smooth GradientDescent Gradien
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Two recursions on real sequences *)
 
 (** If [d (t+1) ≤ d t - c a t + e] and [d ≥ 0], then
     [c Σ_{t < T} a t ≤ d 0 + T e]. *)
-Lemma recursion_sum (d a : nat -> R) (c e : R) (h : forall t, d (S t) ≤ d t - c * a t + e)
+Lemma recursion_sum `{lem : ExcludedMiddle} `{ua : Univalence}
+    (d a : nat -> R) (c e : R) (h : forall t, d (S t) ≤ d t - c * a t + e)
   (hd : forall t, 0 ≤ d t) (T : nat)
   : c * sum_range a T ≤ d O + INR T * e.
 Proof.
@@ -68,7 +64,8 @@ Qed.
 
 (** If [d (t+1) ≤ q d t + e] with [0 ≤ q < 1] and [0 ≤ e], then
     [d t ≤ q^t d 0 + e / (1 - q)]. *)
-Lemma recursion_linear (d : nat -> R) (q e : R) (hq : 0 ≤ q) (hq1 : q < 1) (he : 0 ≤ e)
+Lemma recursion_linear `{lem : ExcludedMiddle} `{ua : Univalence}
+    (d : nat -> R) (q e : R) (hq : 0 ≤ q) (hq1 : q < 1) (he : 0 ≤ e)
   (h : forall t, d (S t) ≤ q * d t + e) (t : nat)
   : d t ≤ pow q t * d O + e / (1 - q).
 Proof.
@@ -85,11 +82,10 @@ Qed.
 
 Section StochasticStep.
 
-  Context `{Funext}.
-
   (** * 2. The squared distance after one step *)
 
-  Lemma sgd_dist_identity {n : nat} (gam : R) (x xs u v : fvec (R := R) n)
+  Lemma sgd_dist_identity `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {n : nat} (gam : R) (x xs u v : fvec (R := R) n)
     : dot (x - scalar gam (u + v) - xs) (x - scalar gam (u + v) - xs)
       = dot (x - xs) (x - xs)
         + (gam * gam * dot v v - (gam + gam) * dot v (x - xs))
@@ -107,7 +103,8 @@ Section StochasticStep.
   Qed.
 
   (** At a minimiser of an [L]-smooth function, [|g x|² ≤ 2L (f x - f xs)]. *)
-  Lemma grad_sq_le {n : nat} (L : R) (hL : 0 < L) (f : fvec (R := R) n -> R)
+  Lemma grad_sq_le `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {n : nat} (L : R) (hL : 0 < L) (f : fvec (R := R) n -> R)
     (g : fvec n -> fvec n) (hf : IsSmoothVec L f g) (xs : fvec n) (hmin : forall y, f xs ≤ f y)
     (x : fvec n)
     : dot (g x) (g x) ≤ (L + L) * (f x - f xs).
@@ -122,7 +119,8 @@ Section StochasticStep.
   (** The bound inside the expectation for a smooth convex function:
       [|x - xs|² + γ² |g x|² - 2γ ⟨g x, x - xs⟩ ≤ |x - xs|² - γ (f x - f xs)]
       when [2γL ≤ 1]. *)
-  Lemma sgd_inner_convex {n : nat} (L : R) (hL : 0 < L) (f : fvec (R := R) n -> R)
+  Lemma sgd_inner_convex `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {n : nat} (L : R) (hL : 0 < L) (f : fvec (R := R) n -> R)
     (g : fvec n -> fvec n) (hf : IsSmoothVec L f g) (hc : IsSupportedOnVec ⊤ f g)
     (xs : fvec n) (hmin : forall y, f xs ≤ f y) (gam : R) (hg0 : 0 ≤ gam)
     (hgL : gam * (L + L) ≤ 1) (x : fvec n)
@@ -152,7 +150,8 @@ Section StochasticStep.
   (** The bound inside the expectation for a smooth strongly convex
       function: [|x - xs|² + γ² |g x|² - 2γ ⟨g x, x - xs⟩ ≤ (1 - γμ) |x - xs|²]
       when [γL ≤ 1]. *)
-  Lemma sgd_inner_strongly_convex {n : nat} (L mu : R) (hL : 0 < L)
+  Lemma sgd_inner_strongly_convex `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {n : nat} (L mu : R) (hL : 0 < L)
     (f : fvec (R := R) n -> R) (g : fvec n -> fvec n) (hf : IsSmoothVec L f g)
     (hs : IsStronglyConvexVec mu f g) (xs : fvec n) (hmin : forall y, f xs ≤ f y)
     (gam : R) (hg0 : 0 ≤ gam) (hgL : gam * L ≤ 1) (x : fvec n)
@@ -183,5 +182,3 @@ Section StochasticStep.
   Qed.
 
 End StochasticStep.
-
-End Classical.

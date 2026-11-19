@@ -34,11 +34,6 @@ From Quince.Measure Require Import IntervalLength.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Interval covers and outer bounds *)
 
 Definition interval_length (I : nat -> R * R) (n : nat) : R := snd (I n) - fst (I n).
@@ -65,7 +60,7 @@ Example outer_bound_at (A : R -> HProp) (s : R)
       (IsIntervalCover A I * forall N, sum_f_R0 (interval_length I) N ≤ s)%type})
   := idpath.
 
-Lemma outer_bound_nonneg (A : R -> HProp) (s : R) (b : outer_bound A s) : 0 ≤ s.
+Lemma outer_bound_nonneg `{ua : Univalence} (A : R -> HProp) (s : R) (b : outer_bound A s) : 0 ≤ s.
 Proof.
   strip_truncations. destruct b as [I [[le _] bs]].
   refine (Rle_trans _ _ _ (cond_pos_sum _ 0 _) (bs 0%nat)).
@@ -98,15 +93,15 @@ Example is_outer_measure_at (A : R -> HProp) (r : R)
 
 Section Relation.
 
-  Context (A : R -> HProp).
-
-  Lemma outer_measure_nonneg (r : R) (m : is_outer_measure A r) : 0 ≤ r.
+  Lemma outer_measure_nonneg `{lem : ExcludedMiddle} `{ua : Univalence}
+      (A : R -> HProp) (r : R) (m : is_outer_measure A r) : 0 ≤ r.
   Proof.
     apply Rle_of_le_plus. intros eps pe.
     exact (outer_bound_nonneg A _ (snd m eps pe)).
   Qed.
 
-  Theorem outer_measure_unique (r r' : R) (m : is_outer_measure A r)
+  Theorem outer_measure_unique `{lem : ExcludedMiddle} `{ua : Univalence}
+      (A : R -> HProp) (r r' : R) (m : is_outer_measure A r)
     (m' : is_outer_measure A r')
     : r = r'.
   Proof.
@@ -115,7 +110,8 @@ Section Relation.
     - exact (fst m' _ (snd m eps pe)).
   Qed.
 
-  Theorem outer_measure_mono (B : R -> HProp) (p : subset A B) (r s : R)
+  Theorem outer_measure_mono `{lem : ExcludedMiddle} `{ua : Univalence}
+      (A : R -> HProp) (B : R -> HProp) (p : subset A B) (r s : R)
     (m : is_outer_measure A r) (n : is_outer_measure B s)
     : r ≤ s.
   Proof.
@@ -125,7 +121,8 @@ Section Relation.
 
   (** * 3. Existence, under excluded middle *)
 
-  Theorem outer_measure_exists (b : merely {s : R & outer_bound A s})
+  Theorem outer_measure_exists `{lem : ExcludedMiddle} `{ua : Univalence}
+      (A : R -> HProp) (b : merely {s : R & outer_bound A s})
     : {r : R & is_outer_measure A r}.
   Proof.
     pose (E := fun x => outer_bound A (- x)).
@@ -160,7 +157,7 @@ Definition point_cover (x e : R) (n : nat) : R * R
 
 Example point_cover_one (x e : R) : point_cover x e 1 = (x, x) := idpath.
 
-Lemma sum_point_cover (x e : R) (N : nat)
+Lemma sum_point_cover `{ua : Univalence} (x e : R) (N : nat)
   : sum_f_R0 (interval_length (point_cover x e)) N = e + e.
 Proof.
   induction N as [| N IH].
@@ -169,7 +166,8 @@ Proof.
     change (e + e + (x - x) = e + e). cring_paths.
 Qed.
 
-Theorem outer_measure_point (x : R) : is_outer_measure (fun y => Build_HProp (y = x)) 0.
+Theorem outer_measure_point `{lem : ExcludedMiddle} `{ua : Univalence}
+    (x : R) : is_outer_measure (fun y => Build_HProp (y = x)) 0.
 Proof.
   split.
   - exact (outer_bound_nonneg _).
@@ -185,5 +183,3 @@ Proof.
     + intro N. right. refine (sum_point_cover x e N @ _ @ (Rplus_0_l eps)^).
       exact (Rhalf_sum eps).
 Qed.
-
-End Classical.

@@ -43,30 +43,24 @@ From Quince.Learning Require Import SignAverage RademacherSet RademacherSetOps.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section RademacherContract.
-
-  Context `{Funext} {n : nat}.
 
   (** * 1. Flipping one sign *)
 
   (** The sign vector [s] with its sign at [k] flipped. *)
-  Definition equiv_flip_at (k : Fin n) : (Fin n -> Bool) <~> (Fin n -> Bool)
+  Definition equiv_flip_at `{H : Funext} {n : nat} (k : Fin n) : (Fin n -> Bool) <~> (Fin n -> Bool)
     := equiv_functor_forall_id
          (fun i => match dec_paths i k with inl _ => equiv_negb | inr _ => equiv_idmap end).
 
-  Lemma flip_at_at (k : Fin n) (s : Fin n -> Bool) : equiv_flip_at k s k = negb (s k).
+  Lemma flip_at_at
+      `{H : Funext} {n : nat} (k : Fin n) (s : Fin n -> Bool) : equiv_flip_at k s k = negb (s k).
   Proof.
     change ((match dec_paths k k with inl _ => equiv_negb | inr _ => equiv_idmap end
              : Bool <~> Bool) (s k) = negb (s k)).
     destruct (dec_paths k k) as [_ | ne]; [reflexivity | elim (ne idpath)].
   Qed.
 
-  Lemma flip_at_ne (k i : Fin n) (s : Fin n -> Bool) (h : i <> k)
+  Lemma flip_at_ne `{H : Funext} {n : nat} (k i : Fin n) (s : Fin n -> Bool) (h : i <> k)
     : equiv_flip_at k s i = s i.
   Proof.
     change ((match dec_paths i k with inl _ => equiv_negb | inr _ => equiv_idmap end
@@ -74,34 +68,37 @@ Section RademacherContract.
     destruct (dec_paths i k) as [e | _]; [elim (h e) | reflexivity].
   Qed.
 
-  Lemma expect_flip_at (k : Fin n) (g : (Fin n -> Bool) -> R)
+  Lemma expect_flip_at `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {n : nat} (k : Fin n) (g : (Fin n -> Bool) -> R)
     : expect (sign_space n) (fun s => g (equiv_flip_at k s)) = expect (sign_space n) g.
   Proof.
     unfold expect. exact (fsum_equiv (equiv_flip_at k) (fun s => g s * fp_mass (sign_space n) s)).
   Qed.
 
   (** The signed sum without its term at [k]. *)
-  Definition signed_rest (k : Fin n) (s : Fin n -> Bool) (u : Fin n -> R) : R
+  Definition signed_rest {n : nat} (k : Fin n) (s : Fin n -> Bool) (u : Fin n -> R) : R
     := sum_fin_rest n (fun i => rsign (s i) * u i) k.
 
-  Lemma signed_sum_pick (k : Fin n) (s : Fin n -> Bool) (u : Fin n -> R)
+  Lemma signed_sum_pick `{ua : Univalence}
+      {n : nat} (k : Fin n) (s : Fin n -> Bool) (u : Fin n -> R)
     : signed_sum s u = rsign (s k) * u k + signed_rest k s u.
   Proof. exact (sum_fin_pick n _ k). Qed.
 
-  Lemma signed_rest_flip (k : Fin n) (s : Fin n -> Bool) (u : Fin n -> R)
+  Lemma signed_rest_flip `{H : Funext} {n : nat} (k : Fin n) (s : Fin n -> Bool) (u : Fin n -> R)
     : signed_rest k (equiv_flip_at k s) u = signed_rest k s u.
   Proof.
     apply sum_fin_rest_ext. intros i h. rewrite (flip_at_ne k i s h). reflexivity.
   Qed.
 
-  Lemma signed_rest_ext (k : Fin n) (s : Fin n -> Bool) (u v : Fin n -> R)
+  Lemma signed_rest_ext {n : nat} (k : Fin n) (s : Fin n -> Bool) (u v : Fin n -> R)
     (h : forall i, i <> k -> u i = v i)
     : signed_rest k s u = signed_rest k s v.
   Proof.
     apply sum_fin_rest_ext. intros i hi. rewrite (h i hi). reflexivity.
   Qed.
 
-  Lemma signed_sum_flip_at (k : Fin n) (s : Fin n -> Bool) (u : Fin n -> R)
+  Lemma signed_sum_flip_at `{ua : Univalence}
+      `{H : Funext} {n : nat} (k : Fin n) (s : Fin n -> Bool) (u : Fin n -> R)
     : signed_sum (equiv_flip_at k s) u = - rsign (s k) * u k + signed_rest k s u.
   Proof.
     rewrite (signed_sum_pick k), flip_at_at, rsign_negb, signed_rest_flip. reflexivity.
@@ -110,7 +107,8 @@ Section RademacherContract.
   (** * 2. Replacing one coordinate *)
 
   (** [F] and [F'] agree off [k], and at [k] [F] moves no more than [F']. *)
-  Theorem urad_coord_step (V : (Fin n -> R) -> HProp) (F F' : (Fin n -> R) -> Fin n -> R)
+  Theorem urad_coord_step `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {n : nat} (V : (Fin n -> R) -> HProp) (F F' : (Fin n -> R) -> Fin n -> R)
     (k : Fin n) (hk : forall u i, i <> k -> F u i = F' u i)
     (hL : forall u w, V u -> V w -> Rabs (F u k - F w k) ≤ Rabs (F' u k - F' w k))
     (r r' : R) (hr : IsURad (image_set F V) r) (hr' : IsURad (image_set F' V) r')
@@ -157,11 +155,12 @@ Section RademacherContract.
   (** * 3. Replacing every coordinate *)
 
   (** [F'] on the coordinates in [l], [F] on the others. *)
-  Definition coord_hybrid (F F' : (Fin n -> R) -> Fin n -> R) (l : list (Fin n))
+  Definition coord_hybrid {n : nat} (F F' : (Fin n -> R) -> Fin n -> R) (l : list (Fin n))
     : (Fin n -> R) -> Fin n -> R
     := fun u i => if fin_memb i l then F' u i else F u i.
 
-  Theorem urad_compare (V : (Fin n -> R) -> HProp) (F F' : (Fin n -> R) -> Fin n -> R)
+  Theorem urad_compare `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {n : nat} (V : (Fin n -> R) -> HProp) (F F' : (Fin n -> R) -> Fin n -> R)
     (M : R) (hF : forall u, V u -> forall i, Rabs (F u i) ≤ M)
     (hF' : forall u, V u -> forall i, Rabs (F' u i) ≤ M)
     (h0 : merely {u : Fin n -> R & V u})
@@ -198,7 +197,8 @@ Section RademacherContract.
   (** * 4. The contraction lemma *)
 
   (** Telgarsky's Lemma 13.3: [URad(φ ∘ V) ≤ ρ URad(V)]. *)
-  Theorem urad_contract (V : (Fin n -> R) -> HProp) (M : R)
+  Theorem urad_contract `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {n : nat} (V : (Fin n -> R) -> HProp) (M : R)
     (hV : forall u, V u -> forall i, Rabs (u i) ≤ M) (h0 : merely {u : Fin n -> R & V u})
     (phi : Fin n -> R -> R) (rho : R) (hrho : 0 ≤ rho)
     (hphi : forall i y z, Rabs (phi i y - phi i z) ≤ rho * Rabs (y - z))
@@ -253,5 +253,3 @@ Example signed_rest_one `{Funext} (u : Fin 1 -> R)
 (** On no coordinates the coord_hybrid is the first map. *)
 Example coord_hybrid_nil `{Funext} {n : nat} (F F' : (Fin n -> R) -> Fin n -> R) (u : Fin n -> R)
   (i : Fin n) : coord_hybrid F F' nil u i = F u i := idpath.
-
-End Classical.
