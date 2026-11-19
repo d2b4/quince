@@ -25,25 +25,37 @@ is written and when to add one.
   (kronecker (R := R) n i l)` (2026-11-06).
 - `rewrite <- !assoc` in a category, then a later `rewrite` or `set` of a
   constant, "Found no subterm matching": the rewrite also went inside a
-  constant whose body is a `cat_comp`, such as `glue_plus` (`cwf_glue_pair
-  · ρ⁻¹`), and unfolded it. Reassociate with `refine (assoc' _ _ _ @ ap
-  (cat_comp _) ... @ _)` chains instead. The same holds for `rewrite
-  (ty_subst_hom_comp M)` and `tm_along_comp`, which split `pm_pi_cmp_iso`
-  (an `iso_comp`) even when it is `set` first: give the first morphism,
-  `rewrite (ty_subst_hom_comp M s f)`, or the second,
-  `(ty_subst_hom_comp M s _ (tymor _ _))` (2026-11-15).
+  constant whose body is a `cat_comp` (`glue_plus`, `cwf_glue_pair ·
+  ρ⁻¹`) and unfolded it. Reassociate with `refine (assoc' _ _ _ @ ap
+  (cat_comp _) ... @ _)` chains instead. `rewrite (ty_subst_hom_comp M)`
+  and `tm_along_comp` split an `iso_comp` such as `pm_pi_cmp_iso` the
+  same way, even after `set`: give the first morphism, `rewrite
+  (ty_subst_hom_comp M s f)`, or the second, `(ty_subst_hom_comp M s _
+  (tymor _ _))` (2026-11-15).
+- `rewrite`, "Found no subterm matching", on a goal that is a β-redex
+  `(fun x => P x) (class_of _ f)`, as after `refine (ff_hom_ind …)` or
+  `srapply Quotient_ind_hprop; intro f`: `rewrite` does not see through
+  it; `cbv beta` first (2026-11-16).
 - `rewrite (e : (2 : R) = 1 + 1)`, "subgoal identical to the original
   goal": `2` already is `1 + 1` (2026-11-01).
 - `rewrite` leaving goals after the main one: `rewrite update_update in h1`
-  a `Funext`, and `rewrite (integral_scal mu c)` or `rewrite (integral_plus
+  a `Funext`; `rewrite (integral_scal mu c)` or `rewrite (integral_plus
   mu)` the `IsMeasurableMap` and `IsIntegrable` arguments, though the
-  hypotheses are in context. Name the arguments, or close the goals by
-  number, `2: exact m.`, before the next tactic (2026-11-06).
+  hypotheses are in context; a lemma whose `lem` or `ua` moved after its
+  explicit arguments, the moved binder. Name the arguments, by position
+  (`@lemma _ t r _ φ ua`) where `(ua := ua)` is refused, or close the
+  goals by number, `2: exact m.`, before the next tactic (2026-11-19).
 - `rewrite` of a term it fails to elaborate though the same term checks
   elsewhere: `rewrite (_ : P) by tac`, "Cannot infer this placeholder";
   `rewrite (lemma ... (fun _ _ _ b => b)) in h`, "`⊥ a` expected `⊥ a0`",
   a term `pose proof` accepts. State the equation first, `assert (E : P)
   by tac` or `pose proof`, then `rewrite E` (2026-11-13).
+- In an `Ltac` definition, a hypothesis named in a tactic's term,
+  `rewrite ?(lemma f)` or `revert c h` ("Hypothesis c was not found in
+  the current environment"), is resolved where the tactic is defined,
+  not where it runs. Write `rewrite ?lemma` and let unification find the
+  argument, or take the names as arguments, `Local Ltac reduce c h :=
+  revert c h; …` (2026-11-16).
 
 ## cbn and change
 
@@ -107,19 +119,12 @@ is written and when to add one.
 
 ## Order names, computation and arithmetic
 
-- `transitivity a b`, `antisymmetry`, `irreflexivity` or `reflexivity _`
-  on an order failing after an import changes. `transitivity a b` for `≤`
-  in `[0, ∞]`, "Unable to satisfy the following constraints" over an
-  unfolded `match`, and `apply (antisymmetry (≤))`, "Unable to unify Type
-  with Prop": Stdlib's `Setoid` shadows HoTT's `transitivity`,
-  `irreflexivity` and `antisymmetry`. Drop the import when nothing needs
-  it (`linarith` does not), or write `Overture.transitivity`,
-  `pseudo_order_antisym _ _ (r, r)`; `Overture.transitivity` then
-  failing, "Could not find an instance for Overture.Transitive le", needs
-  `Hierarchy/Orders` imported. `irreflexivity lt b' r'`, "of type Empty
-  cannot be applied": a kernel module loading Coq-HoTT's `Classes`
-  changes `Arguments` in every importer; write `irreflexivity (R := lt)
-  x`. The term `reflexivity _` for `a ≤ a` in `[0, ∞]` fails the same way,
+- `transitivity`, `irreflexivity` or `reflexivity _` on an order failing.
+  `Overture.transitivity`, "Could not find an instance for
+  Overture.Transitive le": import `Hierarchy/Orders`. `irreflexivity lt
+  b' r'`, "of type Empty cannot be applied": a kernel module loading
+  Coq-HoTT's `Classes` changes `Arguments` in every importer; write
+  `irreflexivity (R := lt) x`. `reflexivity _` for `a ≤ a` in `[0, ∞]`,
   "Unable to satisfy ... relation_equivalence": close it with
   `ennreal_solve` (2026-11-14).
 - `Example ... := idpath` failing or exponential. A component of a lemma's
@@ -135,13 +140,3 @@ is written and when to add one.
 - `nat_cring` failing on an identity of naturals written with the
   hierarchy's `+` on `nat`: it reads `+`, `*`, `S` and numerals only as
   `nat_add`, `nat_mul` (`%nat`) (2026-10-22).
-- `rewrite` failing with "Found no subterm matching" after `refine
-  (ff_hom_ind …)` or `srapply Quotient_ind_hprop; intro f`: the goal is
-  the β-redex `(fun x => P x) (class_of _ f)`, which `rewrite` does not
-  see through; `cbv beta` first. In an `Ltac` definition, a hypothesis
-  named inside a `rewrite` term (`rewrite ?(lemma f)`) is resolved when
-  the tactic is defined, not where it runs; write `rewrite ?lemma` and
-  let unification find the argument. Likewise `revert c h` in an `Ltac`
-  body fails with "Hypothesis c was not found in the current
-  environment" at the definition; take the names as arguments,
-  `Local Ltac reduce c h := revert c h; …` (2026-11-16).

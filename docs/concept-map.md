@@ -676,3 +676,71 @@ step (18), the check in step (19)).
 ## Known defects, in the order the process takes them
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
+
+**S26-12.** The entry "The Dedekind cuts as the reals" under "Open foundation gaps"
+is a log of its steps (1) to (53), each with its date, files and counts, about 38,000
+characters and most of this file, rather than the gap's goal, its current state and
+what is left, as the map's preamble and the owner's decision of 2026-11-19 (later),
+"reviews detect history in the concept map's shared entries", ask. Its last count,
+"Left: 82 files with a `Section Classical`", is stale (78 today). What is left is
+spread over its last paragraph and omits one item: besides the `Section Classical`
+blocks, 32 files bind `lem` or `ua` in the `Context` of another section (five in
+`Fourier/`: `Fejer`, `Parseval`, `PartialSums`, `Periodic`, `PeriodicExtend`; step
+(13) left them for the owner's question on inner sections, which the decision of
+2026-11-19 (later), "narrow the dissolving of sections", item 1, answered: the
+classical binders move onto the declarations, with the `Context` only when it names
+a definition taking them). Found by the review of section 26 on 2026-11-19.
+
+What fixing it gains: planning reads this file every session, and the entry is most
+of it. What builds on it: every step of the gap reads the entry. Fix: one batch,
+rewriting the entry to its goal, its state and what is left, each "left" item with
+the command that counts it (`grep -l 'Section Classical'` over `git ls-files
+'theories/*.v'`, and the same for a `Context` naming `ExcludedMiddle`), and the
+condition for closing; history stays in the commit messages. Each trap the entry
+records (an elaboration that unfolds the cut operations and runs out of memory, a
+`Hint Resolve` of a lemma taking the hypotheses, `strip_truncations` on `Rlt`, the
+script copies' stale calls) goes to its pitfalls file if it is not there already.
+
+**S26-13.** Ten hint files prescribe sections that bind excluded middle or
+univalence in a `Context`, as "L10 to L18 sit in a section with `` `{Univalence}
+`{ExcludedMiddle} `{HasTrChoice 0 nat} ``" (`docs/hints/26-fourier.md`, line 796):
+78 places, in the hints of sections 5, 6, 13, 21, 22, 23, 24, 25, 26 (lines 340, 796,
+1099, 1323, 2529) and 32. Since the decisions of 2026-11-18 and 2026-11-19
+(`docs/standards/proofs.md`, "never bound across a whole file"; "bind per
+declaration") each declaration binds them itself, so a session that follows such a
+hint writes what the gap "The Dedekind cuts as the reals" is undoing. Found by the
+review of section 26 on 2026-11-19.
+
+What fixing it gains: hints that agree with the standards. What builds on it: every
+absent row whose hint has such a section. Fix: one small batch: a line in
+`docs/hints/README.md` saying that a hint's section binders `ExcludedMiddle` and
+`Univalence` are bound per declaration instead, and the 78 places reworded to name
+the other binders only (the line alone keeps them stale; rewording keeps them right
+with no line to remember).
+
+**S26-14.** 711 files under `theories/` carry the line `From HoTT Require Import
+ExcludedMiddle Types.Universe.` while another of their `From HoTT` lines already
+imports both `ExcludedMiddle` and `Types` (which re-exports `Types.Universe`), so the
+line imports nothing; 1,277 files carry it, added by the gap "The Dedekind cuts as
+the reals" (it is in `Measure/Fubini` from step (6), `3ce66628`). `Measure/Fubini`,
+the audit's file, compiles without it under a 2G cap with `fubini`'s `About` and
+`Print Assumptions` unchanged. Found by the review of section 26 on 2026-11-19.
+
+What fixing it gains: imports that say what each file uses
+(`docs/standards/imports-and-layers.md`). What builds on it: nothing; each file is
+independent. Fix: one batch: delete the line where another `From HoTT` line names
+both `ExcludedMiddle` and `Types` (or `HoTT`), and in the other 566 files merge what
+the line adds into the file's main `From HoTT` line; the build is the check.
+
+**S26-15.** `Fourier/GaussL1` (line 49, `ismeasure_prod_lebesgue`) and
+`Fourier/GaussPlane` (line 38, `ismeasure_prod_lebesgue2`) each declare a local
+instance `IsMeasure (prod_measure lebesgue lebesgue)` by
+`ismeasure_prod_measure_sf lebesgue lebesgue exhaustion_lebesgue`, the instance
+`Measure/ShearedPlane` declares at line 60; both files import `ShearedPlane`, and
+`Measure/ShearedPlaneLimit` (line 42) reuses it by `#[local] Existing Instance
+ShearedPlane.ismeasure_prod_lebesgue`. Found by the review of section 26 on
+2026-11-19.
+
+What fixing it gains: the instance stated once. What builds on it: nothing outside
+the three files. Fix: one small batch: replace both copies by the `Existing
+Instance` line, as `ShearedPlaneLimit` has, and fix any use of the copies' names.
