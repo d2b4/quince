@@ -49,8 +49,11 @@ is written and when to add one.
 - `intros [v [q _]]`, "This variable is used in conclusion": `_` clears a
   variable the goal mentions. Name it (2026-10-30).
 - `induction l` on a `Hierarchy/List` list with a goal `_ <= _`, warning
-  "Cannot remove l", leaving `l` in both cases: use `simple_list_induction l
-  h t IH`, or `induction l as [| h t IH] using list_rect` (2026-10-30).
+  "Cannot remove l", leaving `l` in both cases, or, when the pattern names
+  `l` again, "l is already used": use `simple_list_induction l
+  h t IH`, or `induction l as [| h t IH] using list_rect`. Met again in
+  the scratch trial of a stable `Rle` (a `Set`-valued `≤`), where
+  `revert`ing the later binders first also worked (2026-11-19).
 - `generalize (F x)` then `destruct`, for a path `F x = x` built by
   recursion, ill-typed: after `cbn`, `F x` is an unfolded `fix` in implicit
   arguments that `generalize` misses. State each transport lemma over a

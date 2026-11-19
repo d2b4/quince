@@ -87,7 +87,8 @@ says so and the owner is asked before the next.
    than a mechanical rewrite fixes, `Rle` stays and the owner is asked
    (addendum, item 3). Cost: unknown until the trial; the rebuild alone
    is the whole library (about 3,000 files, three `dune build -j4` calls
-   of up to 580 s).
+   of up to 580 s). Tried 2026-11-19: see "Piece 0: the trial" below; it
+   waits for the owner.
 1. **Classical proofs of constructive facts in `Reals/`**: `Rlt_0_1` and
    the like, reproved from the constructive instances of step (18).
    First measure them: the lemmas of `Reals/` that reach
@@ -118,6 +119,81 @@ says so and the owner is asked before the next.
    whose operations decide which). Their excluded middle is in their
    definitions; they wait for pieces 0–3 and a measurement of what they
    still use.
+
+## Piece 0: the trial (2026-11-19, at `c334e415`)
+
+A scratch clone outside the repository, built with dune over a copy of
+`_build`; nothing of it is committed. `rocq dep` counts 1,433 files
+depending on `Reals/Dedekind` (not the 3,000 guessed above).
+
+**The change in `Reals/Dedekind`** (about 90 lines):
+
+- `Rle` is read off the type of `R_cut_structure`, now the cuts'
+  `isarchimedeanfield_cut` (`Numbers/CutsField`, order `cut_le`), as the
+  operations are. Declared with a type, `R -> R -> Type`, it failed on
+  universes (the cuts' order lies in `Set`).
+- `R_ordered_ring` is constructive (`Univalence` only): the cuts'
+  `pseudo_plus_le_l`, `pseudo_zero_le_one`, `pseudo_mult_nonneg` and
+  `ispartialorder_fullpseudo`, carried along the operations' path; `R_ring`
+  and `R_partial_order` are its projections, `R_strict_order` is
+  `R_strict_order_cut`.
+- `R_strict_ordered_ring` takes `ExcludedMiddle`. Its field
+  `strict_ordered_ring_lt_iff` needs `x < y` from `x ≤ y` and
+  `~ (y ≤ x)`, that is from `~ ~ (x < y)`: Markov's principle for the
+  cuts. `Hierarchy/ClassicalOrderedField.isstrictorderedring_pseudo` uses
+  decidability there and only there. So at a stable `≤` the constructive
+  layer carries an ordered ring and a pseudo-order, not a strictly
+  ordered ring, and `Rplus_lt_compat_l` and `Rmult_lt_compat_l`, stated
+  over it, took the hypothesis in the trial.
+- `R1_neq_R0` from `cut_zero_lt_one`; `completeness` is
+  `cut_complete_pred`; three bridges: `Rle_of_lt` and `Rle_of_eq`
+  (constructive) and `Rle_cases : x ≤ y -> (x < y) + (x = y)`
+  (trichotomy, so excluded middle).
+- `Reals/Derived`: seven proofs rewritten over `cut_le`.
+
+**What broke downstream**, over 17 builds, each fixing the files that
+failed: 90 files, 157 lines. A script applied the rewrites at each
+reported error:
+
+| Rewrite | Sites |
+| --- | --- |
+| a hypothesis `x ≤ y` split by `Rle_cases` (`destruct`, `intros [_ \| _]`) | 42 |
+| `right`, `inr` into `≤` replaced by `Rle_of_eq` | 58 |
+| `left`, `inl` into `≤` replaced by `Rle_of_lt` | 21 |
+| an automatic name kept by `as X` (a `≤` hypothesis is now named `H`, not `X`) | 26 |
+| `induction ... using list_rect`, or `revert` before it (`≤` lies in `Set`) | 10 |
+
+Not fixed mechanically, 4 files (admitted in the scratch copy to finish
+the build):
+
+- `Reals/Model`: `RealsModel` (`Hierarchy/CompleteField`) fixes the
+  order to `lt_or_eq`; the record needs an order field, or the model a
+  transport under excluded middle.
+- `LinearAlgebra/CourantFischer` (2 lemmas) and
+  `Differential/ActionDerivative` (1): unification no longer finds an
+  `IsOrderedField R` (or `IsBoundedLinear` over it) from `R_ring`, since
+  `R_ordered_ring` is no longer a projection of the classical chain.
+- `Complexity/AkraBazziExponent` (1): `cbn in *` unfolds `≤` into the
+  cuts' inclusion before `linarith`; `cbn -[R_le]` did not help.
+
+A record around `cut_le`, as `Rlt` is, would remove the naming,
+`induction` and `cbn` kinds; tried, it failed on the universe of the
+order in the transports (`Set` against the structure's level) and was
+not finished.
+
+**Counts** (`make`'s audit and `lem_conclusions.py --list` on the
+scratch build): theorems taking excluded middle 2,577 → 2,580, using
+it 2,575 → 2,578: four StatsBook theorems that split a `≤` now take it
+(`BoolIneq.bool_ineq`, `MeanMono.mean_mono`, `ProbMon.prob_mon`,
+`ProbRange.prob_range`), and `ActionDerivative.action_fderiv` left the
+list (admitted). Proof only 197 → 201, statement 2,378 → 2,377.
+Univalence 2,821 → 2,820. The stable `≤` frees nothing alone; it is a
+prerequisite of piece 2.
+
+**Verdict.** More than a mechanical rewrite: the strictly ordered ring
+turning classical, the model's record, the instance chain and the
+record-or-product choice are decisions. `Rle` stays; the owner is asked
+(backlog, 2026-11-19).
 
 ## Weaker principles (not asked now)
 

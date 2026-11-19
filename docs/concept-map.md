@@ -283,6 +283,19 @@ their statement, through 1,059 distinct classical definitions (`Rinv`
 `Rle` trial; classical proofs of constructive facts (`Rlt_0_1`);
 `Rabs`, `Rmax`, `Rmin` from the cuts' maximum; division by an apart
 element; `linarith` on stable goals; the measures later.
+Step (21), 2026-11-19: piece 0, the scratch trial of a stable `Rle`
+(`cut_le`, read off the cuts' structure), recorded in the plan's
+section "Piece 0: the trial". Of the 1,433 files that depend on
+`Reals/Dedekind`, 90 needed a change (157 lines), almost all by a
+scripted rewrite of three kinds (a split of `x ≤ y` by excluded
+middle, `inl`/`inr` into ≤, hypothesis names); 4 needed more (the
+`RealsModel` record fixes "`<` or `=`"; two unification failures that
+the new instance chain causes; a `linarith` after `cbn in *`). The
+strictly ordered ring at a stable `≤` needs Markov's principle, so it
+takes excluded middle and the constructive layer would carry a
+pseudo-ordered ring instead. No theorem is freed by the change alone;
+4 more take excluded middle. Per the addendum, `Rle` stays and the
+owner is asked (backlog, 2026-11-19).
 Owner request, 2026-11-18 (docs/process/decisions.md, "split the
 reals' structure"): finish the switch first, then split `Reals/Dedekind`
 into a constructive layer (ring, strict order, apartness, Archimedean
@@ -305,8 +318,8 @@ route planned in `docs/plans/`, assessing stable goals first; every
 file as the route reaches it; the stale "no `ExcludedMiddle`" rows and
 `README.md` lines 36–39 reworded within the gap's batches (the
 README's, in step (17)). Left: the constructive route, by its plan
-(step (20)), starting with the stable `Rle` trial (the check landed in
-step (19)); a `Hint Resolve` of a lemma that takes the
+(step (20)): piece 0 waits for the owner's answer to the trial
+(step (21)), so piece 1 comes next (the check landed in step (19)); a `Hint Resolve` of a lemma that takes the
 hypotheses becomes `Hint Extern ... simple apply` (`auto` drops it
 otherwise). Since the switch, every map row's note "no `ExcludedMiddle`" (about fifty, in
 sections 2, 4, 5, 6, 14, 15, 23 and 25) is checked against its theorems'

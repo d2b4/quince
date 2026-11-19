@@ -38,18 +38,24 @@ maintain status columns. Pitfalls met while proving are in
   directly (at most 94 for `Rabs` and `Rinv` together). Not a stop: the
   plan goes ahead by the owner's order; this line records what the
   counts predict.
-- 2026-11-18: the stable `Rle` (`cut_le`, or `~ (y < x)`), which the
-  owner's addendum of 2026-11-18 puts in the split's scratch trial, was
-  not tried in step (18): the split's trial took the session. It needs
-  more than a definition change: `R_structure`, `completeness` and
-  `Hierarchy/LtOrEqOrderedRing` are stated at `lt_or_eq`, so a stable
-  `Rle` needs the cuts' strictly ordered ring and Archimedean field
-  under it (for `~ (y < x)`, from the pseudo-order's
-  `le_iff_not_lt_flip`, `Hierarchy/PseudoOrder`), and every proof that
-  destructs a hypothesis `x ≤ y` into its two cases breaks. Try it in a
-  scratch copy as the first step of the constructive route's plan, and
-  record what breaks and how much; if more than a mechanical rewrite
-  fixes, keep `Rle` and ask the owner.
+- 2026-11-19: for the owner, the stable `Rle` trial (piece 0 of
+  `docs/plans/reals-constructive-route.md`, its section "Piece 0: the
+  trial"). `Rle := cut_le` broke 95 of the 1,433 files over
+  `Reals/Dedekind`: `Reals/Derived` (seven proofs), 90 that a scripted
+  rewrite fixed (157 lines), and 4 that it did not. It needs decisions, so `Rle` stays as it is, by the addendum.
+  Asked: (a) at a stable `≤` the strictly ordered ring needs Markov's
+  principle, so it takes excluded middle and the constructive layer
+  carries an ordered ring and a pseudo-order: accept? (b) `RealsModel`
+  (`Hierarchy/CompleteField`) fixes "`<` or `=`": give the record an
+  order field, or drop `Reals/Model`? (c) `≤` as a record around
+  `cut_le`, as `Rlt` is (avoids the naming, `induction` and `cbn`
+  breaks; needs universe work in the transports), or as `cut_le`
+  itself? With answers, the change is one batch of about 95 files plus
+  the two unification failures (`CourantFischer`, `ActionDerivative`).
+  Until then piece 2 (`Rabs`) waits; pieces 1, 3 and 4 do not need it.
+  Counts after the trial (scratch build): excluded middle 2,577 → 2,580
+  taken, 2,575 → 2,578 used (four StatsBook theorems now split a `≤` by
+  excluded middle), univalence 2,821 → 2,820.
 - 2026-11-06: decision for the owner on the import rule. `imports-and-layers.md`
   says each import names a module the file uses, and also that a file that still
   compiles without an import does not need it; these disagree for a module a file
