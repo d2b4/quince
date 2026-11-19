@@ -42,68 +42,72 @@ From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 
 Section CondExpSets.
 
-  Context `{HasTrChoice 0 nat} {X : Type} `{Measurable X}
-    `{!IsSigmaAlgebra X} (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu}
-    (hfin : forall U, mu U <> infty)
-    (G : (X -> HProp) -> Type) (sG : @IsSigmaAlgebra X G) (sub : forall U, G U -> is_measurable U).
+  Context `{HasTrChoice 0 nat} {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
+    (mu : (X -> HProp) -> ennreal) (hfin : forall U, mu U <> infty) (G : (X -> HProp) -> Type)
+    (sG : @IsSigmaAlgebra X G) (sub : forall U, G U -> is_measurable U).
 
   Local Notation E := (cond_exp mu G sG sub).
 
   (** * 1. Indicators and constants in [L²] *)
 
-  Definition lpf_rind (A : X -> HProp) (mA : is_measurable A) : LpFun mu 2
+  Definition lpf_rind `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu} (A : X -> HProp) (mA : is_measurable A) : LpFun mu 2
     := Build_LpFun mu 2 (rind A) (islp_rind mu A mA (hfin A)).
 
-  Example lpf_rind_at (A : X -> HProp) (mA : is_measurable A) (x : X)
+  Example lpf_rind_at `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu} (A : X -> HProp) (mA : is_measurable A) (x : X)
     : lpf_rind A mA x = rind A x := idpath.
 
-  Lemma rind_top (x : X) : rind ⊤ x = 1.
+  Lemma rind_top `{lem : ExcludedMiddle} (x : X) : rind ⊤ x = 1.
   Proof.
     exact (rind_in ⊤ x tt).
   Qed.
 
-  Global Instance integrable_l2 (f : X -> R) `{!IsLp mu 2 f} : IsIntegrable mu f.
+  Global Instance integrable_l2 `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu} (f : X -> R) `{!IsLp mu 2 f} : IsIntegrable mu f.
   Proof.
     pose proof (islp_rind mu ⊤ measurable_top (hfin ⊤)).
     refine (integrable_ext mu (fun x => f x * rind ⊤ x) f _). intros x. rewrite rind_top. cring_paths.
   Qed.
 
-  Global Instance islp_const (c : R) : IsLp mu 2 (fun _ : X => c).
+  Global Instance islp_const `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu} (c : R) : IsLp mu 2 (fun _ : X => c).
   Proof.
     pose proof (islp_rind mu ⊤ measurable_top (hfin ⊤)).
     apply islp_two_of_square; [exact _ |].
     refine (integrable_ext mu (fun x => c * c * rind ⊤ x) _ _). intros x. rewrite rind_top. cring_paths.
   Qed.
 
-  Definition lpf_const (c : R) : LpFun mu 2 := Build_LpFun mu 2 (fun _ => c) _.
+  Definition lpf_const `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu} (c : R) : LpFun mu 2 := Build_LpFun mu 2 (fun _ => c) _.
 
-  Example lpf_const_at (c : R) (x : X) : lpf_const c x = c := idpath.
+  Example lpf_const_at `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu} (c : R) (x : X) : lpf_const c x = c := idpath.
 
   (** * 2. The integrals over the sets of [G] *)
 
-  Lemma l2_sub_rind (A : X -> HProp) (gA : G A) : l2_sub mu G (lp_class mu 2 (lpf_rind A (sub A gA))).
+  Lemma l2_sub_rind `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu}
+      (A : X -> HProp) (gA : G A) : l2_sub mu G (lp_class mu 2 (lpf_rind A (sub A gA))).
   Proof.
     apply (snd (l2_sub_iff mu G _)).
     exact (tr (lpf_rind A (sub A gA); (measurable_rind (H := G) A gA, idpath))).
   Qed.
 
-  Theorem cond_exp_set (u : Lp mu 2) (A : X -> HProp) (gA : G A)
+  Theorem cond_exp_set `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu} (u : Lp mu 2) (A : X -> HProp) (gA : G A)
     : l2_qinner mu (E u) (lp_class mu 2 (lpf_rind A (sub A gA)))
       = l2_qinner mu u (lp_class mu 2 (lpf_rind A (sub A gA))).
   Proof.
     exact (cond_exp_inner mu G sG sub u _ (l2_sub_rind A gA))^.
   Qed.
 
-  Lemma ae_nonpos_of_sets (h : LpFun mu 2) (mh : @IsMeasurableMap X R G _ h)
+  Lemma ae_nonpos_of_sets `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu} (h : LpFun mu 2) (mh : @IsMeasurableMap X R G _ h)
     (p : forall A (gA : G A), l2_qinner mu (lp_class mu 2 h) (lp_class mu 2 (lpf_rind A (sub A gA))) = 0)
     : ae mu (fun x => h x ≤ 0).
   Proof.
@@ -125,7 +129,8 @@ Section CondExpSets.
     rewrite e in l. destruct (Rlt_irrefl _ l).
   Qed.
 
-  Theorem l2_zero_of_sets (d : Lp mu 2) (hd : l2_sub mu G d)
+  Theorem l2_zero_of_sets `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu} (d : Lp mu 2) (hd : l2_sub mu G d)
     (p : forall A (gA : G A), l2_qinner mu d (lp_class mu 2 (lpf_rind A (sub A gA))) = 0)
     : d = 0.
   Proof.
@@ -141,7 +146,8 @@ Section CondExpSets.
     intros x [l l1]. cbn in l1. change (h x = 0). apply Rle_antisym; [exact l | linarith].
   Qed.
 
-  Theorem cond_exp_unique_sets (u v : Lp mu 2) (hv : l2_sub mu G v)
+  Theorem cond_exp_unique_sets `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu} (u v : Lp mu 2) (hv : l2_sub mu G v)
     (p : forall A (gA : G A), l2_qinner mu v (lp_class mu 2 (lpf_rind A (sub A gA)))
                               = l2_qinner mu u (lp_class mu 2 (lpf_rind A (sub A gA))))
     : E u = v.
@@ -154,13 +160,16 @@ Section CondExpSets.
 
   (** * 3. Constants, the integral and the [L¹] norm *)
 
-  Theorem cond_exp_const (c : R) : E (lp_class mu 2 (lpf_const c)) = lp_class mu 2 (lpf_const c).
+  Theorem cond_exp_const `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu}
+      (c : R) : E (lp_class mu 2 (lpf_const c)) = lp_class mu 2 (lpf_const c).
   Proof.
     exact (cond_exp_of_mem mu G sG sub _
              (l2_sub_class mu G (lpf_const c) (measurable_real_const (H := G) c))).
   Qed.
 
-  Theorem cond_exp_integral (f g : LpFun mu 2) (hg : lp_class mu 2 g = E (lp_class mu 2 f))
+  Theorem cond_exp_integral `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu} (f g : LpFun mu 2) (hg : lp_class mu 2 g = E (lp_class mu 2 f))
     : integral mu g = integral mu f.
   Proof.
     pose (gT := @measurable_top X G sG : G ⊤).
@@ -171,7 +180,8 @@ Section CondExpSets.
     rewrite !e in q. exact q.
   Qed.
 
-  Theorem cond_exp_l1 (f g : LpFun mu 2) (hg : lp_class mu 2 g = E (lp_class mu 2 f))
+  Theorem cond_exp_l1 `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu} (f g : LpFun mu 2) (hg : lp_class mu 2 g = E (lp_class mu 2 f))
     : integral mu (fun x => Rabs (g x)) ≤ integral mu (fun x => Rabs (f x)).
   Proof.
     assert (ex : forall w : Lp mu 2, w = E (lp_class mu 2 (lpf_abs mu f))
@@ -184,5 +194,3 @@ Section CondExpSets.
   Qed.
 
 End CondExpSets.
-
-End Classical.

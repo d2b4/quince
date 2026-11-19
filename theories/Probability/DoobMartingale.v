@@ -185,7 +185,7 @@ Section Doob.
       : sint mu A (doob P f g (S k)) = sint mu A (doob P f g k).
     Proof.
       pose proof (issigmaalgebra_generated (select_event f (fun _ => true) k)) as sG.
-      pose proof (@measurable_rind _ _ X (past_sigma k) sG A a) as mA.
+      pose proof (@measurable_rind X (past_sigma k) sG _ _ A a) as mA.
       pose proof (@measurable_pair _ _ X R (nat -> Z) (past_sigma k) sG _ _ (rind A) (first_terms f z0 k)
                     mA (measurable_past f z0 k)) as mW.
       pose proof (generated_least _ (measurable_select_event f hm _ k) A a) as mAX.

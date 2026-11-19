@@ -89,7 +89,7 @@ Section Density.
   Lemma measurable_sgn : @IsMeasurableMap X R G _ sgn.
   Proof.
     pose proof (fst (fst s)) as mk.
-    pose proof (@measurable_rind _ _ X G sG _ (@measurable_real_le _ _ X G _ mk 0)) as mr.
+    pose proof (@measurable_rind X G sG _ _ _ (@measurable_real_le _ _ X G _ mk 0)) as mr.
     exact (@measurable_real_plus _ _ X G sG _ _ (@measurable_real_const _ _ X G sG 1)
              (@measurable_real_opp _ _ X G sG _
                 (@measurable_real_mult _ _ X G sG _ _ (@measurable_real_const _ _ X G sG 2) mr))).
@@ -114,7 +114,7 @@ Section Density.
   Lemma measurable_trunc_density (n : nat) : @IsMeasurableMap X R G _ (trunc g n).
   Proof.
     pose proof (@measurable_real_abs _ _ X G sG _ mgG) as ma.
-    pose proof (@measurable_rind _ _ X G sG _ (@measurable_real_le _ _ X G _ ma (INR n))) as mr.
+    pose proof (@measurable_rind X G sG _ _ _ (@measurable_real_le _ _ X G _ ma (INR n))) as mr.
     exact (@measurable_real_mult _ _ X G sG _ _ mgG mr).
   Qed.
 
@@ -199,7 +199,7 @@ Section Density.
     rewrite (integral_with_density nu g g0 (fun x => T0 x * rind A x)),
       (integral_with_density nu g g0 (fun x => k x * rind A x)).
     assert (mWG : @IsMeasurableMap X R G _ (fun x => rind A x * g x))
-      by exact (@measurable_real_mult _ _ X G sG _ _ (@measurable_rind _ _ X G sG A hA) mgG).
+      by exact (@measurable_real_mult _ _ X G sG _ _ (@measurable_rind X G sG _ _ A hA) mgG).
     pose proof (integrable_plus nu T0 (fun x => - k x)) as iD.
     pose proof (integral_factor_of_sets nu G sG sub _ (cond_exp_of_diff nu G sub T0 k s) _ mWG)
       as zero.

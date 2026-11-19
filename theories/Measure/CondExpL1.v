@@ -39,45 +39,46 @@ From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 
 Section CondExpL1.
 
-  Context `{HasTrChoice 0 nat} {X : Type} `{Measurable X}
-    `{!IsSigmaAlgebra X} (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu}
-    (hfin : forall U, mu U <> infty)
-    (G : (X -> HProp) -> Type) (sG : @IsSigmaAlgebra X G) (sub : forall U, G U -> is_measurable U).
+  Context `{HasTrChoice 0 nat} {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
+    (mu : (X -> HProp) -> ennreal) (hfin : forall U, mu U <> infty) (G : (X -> HProp) -> Type)
+    (sG : @IsSigmaAlgebra X G) (sub : forall U, G U -> is_measurable U).
 
   (** * 1. Integrals over sets on [L¹] *)
 
-  Definition l1_sub (u : Lp mu 1) : HProp
+  Definition l1_sub `{lem : ExcludedMiddle} `{ua : Univalence} (u : Lp mu 1) : HProp
     := Build_HProp (merely {f : LpFun mu 1
                             & (@IsMeasurableMap X R G _ f * (lp_class mu 1 f = u))%type}).
 
-  Example l1_sub_class (f : LpFun mu 1) (m : @IsMeasurableMap X R G _ f)
+  Example l1_sub_class `{lem : ExcludedMiddle} `{ua : Univalence}
+      (f : LpFun mu 1) (m : @IsMeasurableMap X R G _ f)
     : l1_sub (lp_class mu 1 f) := tr (f; (m, idpath)).
 
-  Definition set_int (A : X -> HProp) : Lp mu 1 -> R
+  Definition set_int `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu} (A : X -> HProp) : Lp mu 1 -> R
     := Quotient_rec (lp_rel mu 1) R (fun f => integral mu (fun x => f x * rind A x))
          (fun f f' e => integral_ae_eq mu _ _ (ae_mono mu _ _ (fun x q => ap (fun t => t * rind A x) q) e)).
 
-  Example set_int_class (A : X -> HProp) (f : LpFun mu 1)
+  Example set_int_class `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu} (A : X -> HProp) (f : LpFun mu 1)
     : set_int A (lp_class mu 1 f) = integral mu (fun x => f x * rind A x) := idpath.
 
-  Definition is_cond_exp1 (u v : Lp mu 1) : Type
+  Definition is_cond_exp1 `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu} (u v : Lp mu 1) : Type
     := l1_sub v * forall A, G A -> set_int A v = set_int A u.
 
-  Global Instance ishprop_is_cond_exp1 (u v : Lp mu 1) : IsHProp (is_cond_exp1 u v).
+  Global Instance ishprop_is_cond_exp1 `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu} (u v : Lp mu 1) : IsHProp (is_cond_exp1 u v).
   Proof. unfold is_cond_exp1. exact _. Qed.
 
   (** * 2. The conditional expectation *)
 
-  Theorem is_cond_exp1_unique (u v w : Lp mu 1) (hv : is_cond_exp1 u v) (hw : is_cond_exp1 u w)
+  Theorem is_cond_exp1_unique `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu}
+      (u v w : Lp mu 1) (hv : is_cond_exp1 u v) (hw : is_cond_exp1 u w)
     : v = w.
   Proof.
     destruct hv as [sv pv], hw as [sw pw]. strip_truncations.
@@ -86,7 +87,8 @@ Section CondExpL1.
     exact (ae_eq_of_sets mu G sG sub f g mf mg (fun A gA => pv A gA @ (pw A gA)^)).
   Qed.
 
-  Theorem is_cond_exp1_exists (u : Lp mu 1) : merely {v : Lp mu 1 & is_cond_exp1 u v}.
+  Theorem is_cond_exp1_exists `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu} (u : Lp mu 1) : merely {v : Lp mu 1 & is_cond_exp1 u v}.
   Proof.
     revert u. srapply Quotient_ind_hprop. intros f. pose proof (integrable_of_islp_one mu f).
     pose proof (cond_exp_l1_exists mu hfin G sG sub f) as c. strip_truncations.
@@ -95,38 +97,48 @@ Section CondExpL1.
     exact (tr (lp_class mu 1 g1; (tr (g1; (mg, idpath)), pg))).
   Qed.
 
-  Global Instance ishprop_cond_exp1_sig (u : Lp mu 1) : IsHProp {v : Lp mu 1 & is_cond_exp1 u v}.
+  Global Instance ishprop_cond_exp1_sig `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu} (u : Lp mu 1) : IsHProp {v : Lp mu 1 & is_cond_exp1 u v}.
   Proof.
     apply hprop_allpath. intros [v hv] [w hw]. apply path_sigma_hprop.
     exact (is_cond_exp1_unique u v w hv hw).
   Defined. (* data: an instance whose fields are computed with *)
 
-  Definition cond_exp1_sig (u : Lp mu 1) : {v : Lp mu 1 & is_cond_exp1 u v}
+  Definition cond_exp1_sig `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu} (u : Lp mu 1) : {v : Lp mu 1 & is_cond_exp1 u v}
     := Trunc_rec idmap (is_cond_exp1_exists u).
 
-  Definition cond_exp1 (u : Lp mu 1) : Lp mu 1 := (cond_exp1_sig u).1.
+  Definition cond_exp1 `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu} (u : Lp mu 1) : Lp mu 1 := (cond_exp1_sig u).1.
 
-  Example cond_exp1_at (u : Lp mu 1) : cond_exp1 u = (cond_exp1_sig u).1 := idpath.
+  Example cond_exp1_at `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu} (u : Lp mu 1) : cond_exp1 u = (cond_exp1_sig u).1 := idpath.
 
-  Theorem cond_exp1_spec (u : Lp mu 1) : is_cond_exp1 u (cond_exp1 u).
+  Theorem cond_exp1_spec `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu} (u : Lp mu 1) : is_cond_exp1 u (cond_exp1 u).
   Proof. exact (cond_exp1_sig u).2. Qed.
 
-  Theorem cond_exp1_unique (u v : Lp mu 1) (h : is_cond_exp1 u v) : cond_exp1 u = v.
+  Theorem cond_exp1_unique `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu} (u v : Lp mu 1) (h : is_cond_exp1 u v) : cond_exp1 u = v.
   Proof. exact (is_cond_exp1_unique u _ v (cond_exp1_spec u) h). Qed.
 
   (** * 3. On [G]-measurable classes and on [L²] *)
 
-  Theorem cond_exp1_of_sub (u : Lp mu 1) (h : l1_sub u) : cond_exp1 u = u.
+  Theorem cond_exp1_of_sub `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu} (u : Lp mu 1) (h : l1_sub u) : cond_exp1 u = u.
   Proof.
     exact (cond_exp1_unique u u (h, fun A gA => idpath)).
   Qed.
 
-  Definition lpf_l1 (f : LpFun mu 2) : LpFun mu 1
+  Definition lpf_l1 `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu} (f : LpFun mu 2) : LpFun mu 1
     := Build_LpFun mu 1 f (islp_one_of_integrable mu f (IsIntegrable0 := integrable_l2 mu hfin f)).
 
-  Example lpf_l1_at (f : LpFun mu 2) (x : X) : lpf_l1 f x = f x := idpath.
+  Example lpf_l1_at `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu} (f : LpFun mu 2) (x : X) : lpf_l1 f x = f x := idpath.
 
-  Theorem cond_exp1_l2 (f g : LpFun mu 2)
+  Theorem cond_exp1_l2 `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu} (f g : LpFun mu 2)
     (hg : lp_class mu 2 g = cond_exp mu G sG sub (lp_class mu 2 f))
     : cond_exp1 (lp_class mu 1 (lpf_l1 f)) = lp_class mu 1 (lpf_l1 g).
   Proof.
@@ -140,5 +152,3 @@ Section CondExpL1.
   Qed.
 
 End CondExpL1.
-
-End Classical.

@@ -68,7 +68,7 @@ Section Cube.
   Proof.
     intro J. unfold cube_integral.
     set (P := pullback_partials c Pc w Pw).
-    pose proof (isformpartialson_pullback W oW U oU c hc Pc hPc w Pw hw hPw) as hP.
+    pose proof (isformpartialson_pullback W oW U oU c hc Pc w Pw hw hPc hPw) as hP.
     transitivity (integral (lebesgue_vec k.+1)
                     (fun t => rind (unit_cube k.+1) t
                               * ext_deriv (fun j => P [j]) t (fun q => fbasis k.+1 q))).
@@ -76,7 +76,7 @@ Section Cube.
       destruct (LEM (unit_cube k.+1 t) _) as [ct | ct];
         [| rewrite (rind_out _ _ ct); cring_paths].
       apply ap.
-      exact (ap10 (pullback_ext_deriv_on W oW U oU c hc Pc hPc w Pw hw hPw P hP t (hW t ct))^ _). }
+      exact (ap10 (pullback_ext_deriv_on W oW U oU c hc Pc w Pw hw hPc hPw P hP t (hW t ct))^ _). }
     rewrite (stokes_unit_cube_on W oW hW (pullback c J w) P (isformon_pullback W U c J hc w hw) hP).
     apply sum_fin_ext. intro i. apply ap.
     set (f := fun y => pullback c J w y (fun l => fbasis k.+1 (fskip k i l))).

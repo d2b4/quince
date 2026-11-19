@@ -107,7 +107,7 @@ Section Scale.
   (** The scale is adapted when the iterates are. *)
   Lemma ts_scale_adapted (mx : forall i, IsAdapted F (fun t => x t i)) : IsAdapted F G.
   Proof.
-    refine (scale_adapted F m _ _ _ hG0 heps).
+    refine (scale_adapted F m _ _ hG0 heps _).
     intros t. exact (measurable_vmax_abs (H := F t) n (fun j z => x t j z) (fun j => mx j t)).
   Qed.
 

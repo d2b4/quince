@@ -33,18 +33,14 @@ From Quince.Differential Require Import C1On HalfSpace HalfJacobian VecInsert De
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section TopRow.
 
   Context `{Funext}.
 
   (** * 1. A derivative with a maximum from the left *)
 
-  Lemma deriv_nonneg_left_max (f : R -> R) (c l d : R) (Hd : derivable_pt_lim f c l) (pd : 0 < d)
+  Lemma deriv_nonneg_left_max `{lem : ExcludedMiddle} `{ua : Univalence}
+      (f : R -> R) (c l d : R) (Hd : derivable_pt_lim f c l) (pd : 0 < d)
     (hm : forall t, 0 < t -> t < d -> f (c + - t) ≤ f c) : 0 ≤ l.
   Proof.
     destruct (Rle_lt_dec 0 l) as [h | h]; [exact h |].
@@ -71,7 +67,8 @@ Section TopRow.
 
   (** Along a line from [y], points staying in the half-space lie in [A], and
       there the map [F] with derivative [J] agrees with [f]. *)
-  Lemma halfjacobian_line {n m : nat} (A : fvec (R := R) n.+1 -> HProp) (oA : IsOpenHalf A)
+  Lemma halfjacobian_line `{lem : ExcludedMiddle} `{ua : Univalence}
+      {n m : nat} (A : fvec (R := R) n.+1 -> HProp) (oA : IsOpenHalf A)
     (F f : fvec (R := R) n.+1 -> fvec (R := R) m) (y : fvec (R := R) n.+1) (ay : A y) (r : R)
     (pr : 0 < r) (eF : forall k, dot k k < r -> A (y + k) -> F (y + k) = f (y + k)) (j : Fin n.+1)
     : merely {d : R & prod (0 < d) (forall t : R, Rabs t < d
@@ -100,15 +97,14 @@ Section TopRow.
     rewrite fbasis_at. exact (kronecker_neq _ _ _ (fun e => fskip_neq n fin_zero q e^)).
   Qed.
 
-  Context {n : nat} (A : fvec (R := R) n.+1 -> HProp) (oA : IsOpenHalf A)
-    (f : fvec (R := R) n.+1 -> fvec (R := R) n.+1)
+  Context {n : nat} (A : fvec (R := R) n.+1 -> HProp) (f : fvec (R := R) n.+1 -> fvec (R := R) n.+1)
     (hb : forall z, A z -> z fin_zero = 0 -> f z fin_zero = 0)
-    (hA : forall z, A z -> f z fin_zero ≤ 0)
-    (y : fvec (R := R) n.+1) (ay : A y) (y0 : y fin_zero = 0)
-    (J : matrix (R := R) n.+1 n.+1) (hJ : HasHalfJacobian A f y J).
+    (hA : forall z, A z -> f z fin_zero ≤ 0) (y : fvec (R := R) n.+1) (ay : A y)
+    (y0 : y fin_zero = 0) (J : matrix (R := R) n.+1 n.+1) (hJ : HasHalfJacobian A f y J).
 
   (** [J₀ⱼ = 0] for [j ≠ 0]: along the boundary [f₀] stays [0]. *)
-  Theorem halfjacobian_top_zero (q : Fin n) : J fin_zero (fskip n fin_zero q) = 0.
+  Theorem halfjacobian_top_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+      (oA : IsOpenHalf A) (q : Fin n) : J fin_zero (fskip n fin_zero q) = 0.
   Proof.
     strip_truncations. destruct hJ as [F [r [pr [eF dF]]]].
     pose proof (halfjacobian_line A oA F f y ay r pr eF (fskip n fin_zero q)) as hl.
@@ -130,7 +126,8 @@ Section TopRow.
   Qed.
 
   (** [J₀₀ ≥ 0]: going in along [- e₀], [f₀ ≤ 0 = f₀ y]. *)
-  Theorem halfjacobian_top_nonneg : 0 ≤ J fin_zero fin_zero.
+  Theorem halfjacobian_top_nonneg `{lem : ExcludedMiddle} `{ua : Univalence}
+      (oA : IsOpenHalf A) : 0 ≤ J fin_zero fin_zero.
   Proof.
     strip_truncations. destruct hJ as [F [r [pr [eF dF]]]].
     pose proof (halfjacobian_line A oA F f y ay r pr eF fin_zero) as hl.
@@ -157,16 +154,17 @@ Section TopRow.
     refine (transport (fun c => _ ≤ c) at0^ _). cbn beta. rewrite ez, e1. exact (hA _ az).
   Qed.
 
-  Theorem det_halfjacobian
+  Theorem det_halfjacobian `{lem : ExcludedMiddle} `{ua : Univalence} (oA : IsOpenHalf A)
     : det J = J fin_zero fin_zero * det (fun l k => J (fskip n fin_zero l) (fskip n fin_zero k)).
-  Proof. exact (det_first_row J halfjacobian_top_zero). Qed.
+  Proof. exact (det_first_row J (halfjacobian_top_zero oA)). Qed.
 
   (** If [det J > 0], both factors are positive. *)
-  Theorem halfjacobian_factors_pos (p : 0 < det J)
+  Theorem halfjacobian_factors_pos `{lem : ExcludedMiddle} `{ua : Univalence}
+      (oA : IsOpenHalf A) (p : 0 < det J)
     : prod (0 < J fin_zero fin_zero)
         (0 < det (fun l k => J (fskip n fin_zero l) (fskip n fin_zero k))).
   Proof.
-    pose proof det_halfjacobian as e. pose proof halfjacobian_top_nonneg as h.
+    pose proof (det_halfjacobian oA) as e. pose proof (halfjacobian_top_nonneg oA) as h.
     rewrite e in p.
     set (D := det (fun l k => J (fskip n fin_zero l) (fskip n fin_zero k))) in *.
     destruct (Rle_lt_dec D 0) as [a | a].
@@ -181,5 +179,3 @@ Section TopRow.
   Qed.
 
 End TopRow.
-
-End Classical.

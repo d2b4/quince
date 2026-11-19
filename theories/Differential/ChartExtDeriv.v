@@ -122,7 +122,7 @@ Proof.
   assert (eP : forall (c : form m k.+1), pullback tau J c y = pullback tau (fun x l j => Ptau l [j] x) c y).
   { intro c. apply path_forall; intro v. unfold pullback. rewrite (eJ y uy). reflexivity. }
   rewrite eP.
-  refine (pullback_ext_deriv U oU V oV tau htau Ptau hPtau b Pb hb hPb Q y uy _).
+  refine (pullback_ext_deriv U oU V oV tau htau Ptau b Pb hb hPtau hPb Q y uy _).
   intros v j.
   refine (rpartial_eq_on U oU (fun z => a z v) _ y uy j _ _ (hQ v j)).
   intros z uz. rewrite (hab z uz v). unfold pullback. rewrite (eJ z uz). reflexivity.

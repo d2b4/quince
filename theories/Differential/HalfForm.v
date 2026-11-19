@@ -35,15 +35,11 @@ From Quince.Differential Require Import CkOn SmoothOn Atlas Forms HalfJacobian H
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Forms through the charts *)
 
 (** A pointwise multiple of a form on [U] is a form on [U]. *)
-Lemma isformon_scale `{Funext} {n k : nat} (U : fvec (R := R) n -> HProp) (c : fvec (R := R) n -> R)
+Lemma isformon_scale `{ua : Univalence}
+    `{Funext} {n k : nat} (U : fvec (R := R) n -> HProp) (c : fvec (R := R) n -> R)
   (w : form n k) (hw : IsFormOn U w) : IsFormOn U (fun y v => c y * w y v).
 Proof.
   intros y uy. destruct (hw y uy) as [hm ha]. split.
@@ -56,7 +52,8 @@ Proof.
   - intros v a b q e. cbn beta. rewrite (alternating_eq (w y) v a b q e). cring_paths.
 Qed.
 
-Lemma isformon_sum `{Funext} {n k : nat} (U : fvec (R := R) n -> HProp) (a b : form n k)
+Lemma isformon_sum `{ua : Univalence}
+    `{Funext} {n k : nat} (U : fvec (R := R) n -> HProp) (a b : form n k)
   (ha : IsFormOn U a) (hb : IsFormOn U b) : IsFormOn U (fun y v => a y v + b y v).
 Proof.
   intros y uy. destruct (ha y uy) as [ma aa], (hb y uy) as [mb ab]. split.
@@ -76,10 +73,9 @@ Qed.
 
 Section HalfForm.
 
-  Context `{Funext} {M : Type} `{Open M} {n : nat} {I : Type}
-    (Uc : I -> M -> HProp) (phi : I -> M -> fvec (R := R) n.+1)
-    (psi : I -> fvec (R := R) n.+1 -> M) (Vc : I -> fvec (R := R) n.+1 -> HProp)
-    `{A : !IsHalfAtlas Uc phi psi Vc}.
+  Context `{Funext} {M : Type} `{Open M} {n : nat} {I : Type} (Uc : I -> M -> HProp)
+    (phi : I -> M -> fvec (R := R) n.+1) (psi : I -> fvec (R := R) n.+1 -> M)
+    (Vc : I -> fvec (R := R) n.+1 -> HProp).
 
   Local Notation vec := (fvec (R := R) n.+1).
   Local Notation dom := (half_transition_dom Uc psi Vc).
@@ -94,7 +90,7 @@ Section HalfForm.
          (forall i j y, dom i j y -> forall J, HasHalfJacobian (dom i j) (tau i j) y J
             -> forall v : Fin k -> vec, w i y v = w j (tau i j y) (fun a => matrix_apply J (v a))).
 
-  Example ishalfform_zero {k : nat} : IsHalfForm (k := k) (fun _ _ _ => 0).
+  Example ishalfform_zero `{ua : Univalence} {k : nat} : IsHalfForm (k := k) (fun _ _ _ => 0).
   Proof.
     refine (fun i y _ => _, fun _ _ _ _ _ _ _ => idpath). split.
     - constructor; intros; cbn beta; [cring_paths | change (0 = r * 0 :> R); cring_paths].
@@ -103,33 +99,39 @@ Section HalfForm.
 
   (** * 2. Smooth functions and smooth forms *)
 
-  Definition IsHalfSmoothFunction (f : M -> R) : Type
+  Definition IsHalfSmoothFunction `{lem : ExcludedMiddle} `{ua : Univalence} (f : M -> R) : Type
     := forall i, IsSmoothHalfFun (Vc i) (fun y => f (psi i y)).
 
-  Example ishalfsmoothfunction_const (c : R) : IsHalfSmoothFunction (fun _ => c)
+  Example ishalfsmoothfunction_const `{lem : ExcludedMiddle} `{ua : Univalence}
+      (c : R) : IsHalfSmoothFunction (fun _ => c)
     := fun i => issmoothhalffun_const (Vc i) c.
 
-  Lemma ishalfsmoothfunction_mult (f g : M -> R) (hf : IsHalfSmoothFunction f)
+  Lemma ishalfsmoothfunction_mult `{lem : ExcludedMiddle} `{ua : Univalence}
+      (f g : M -> R) (hf : IsHalfSmoothFunction f)
     (hg : IsHalfSmoothFunction g) : IsHalfSmoothFunction (fun z => f z * g z).
   Proof. exact (fun i => issmoothhalffun_mult (Vc i) _ _ (hf i) (hg i)). Qed.
 
-  Lemma ishalfsmoothfunction_one_minus (g : M -> R) (hg : IsHalfSmoothFunction g)
+  Lemma ishalfsmoothfunction_one_minus `{lem : ExcludedMiddle} `{ua : Univalence}
+      (g : M -> R) (hg : IsHalfSmoothFunction g)
     : IsHalfSmoothFunction (fun z => 1 - g z).
   Proof. exact (fun i => issmoothhalffun_one_minus (Vc i) _ (hg i)). Qed.
 
   (** Near each point of the chart's image, the reading is the restriction of a form on an open set
       of [Rⁿ⁺¹] with smooth coefficients. *)
-  Definition IsHalfSmoothAt {k : nat} (a : form n.+1 k) (B : vec -> HProp) (y : vec)
+  Definition IsHalfSmoothAt `{lem : ExcludedMiddle} `{ua : Univalence}
+      {k : nat} (a : form n.+1 k) (B : vec -> HProp) (y : vec)
     (W : vec -> HProp) (F : form n.+1 k) : Type
     := prod (prod (IsOpenVec W) (W y))
          (prod (prod (IsFormOn W F) (forall v, IsSmoothOn W (fun z => F z v)))
             (forall z v, W z -> B z -> F z v = a z v)).
 
-  Definition IsSmoothHalfForm {k : nat} (w : half_form k) : Type
+  Definition IsSmoothHalfForm `{lem : ExcludedMiddle} `{ua : Univalence}
+      {k : nat} (w : half_form k) : Type
     := forall i y, Vc i y -> merely {W : vec -> HProp & {F : form n.+1 k
          & IsHalfSmoothAt (w i) (Vc i) y W F}}.
 
-  Example issmoothhalfform_zero {k : nat} : IsSmoothHalfForm (k := k) (fun _ _ _ => 0).
+  Example issmoothhalfform_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+      {k : nat} : IsSmoothHalfForm (k := k) (fun _ _ _ => 0).
   Proof.
     intros i y _. refine (tr ((fun _ => Build_HProp Unit); ((fun _ _ => 0); ((isopenvec_full, tt), _)))).
     refine ((fun _ _ => _, fun v => issmoothon_const _ isopenvec_full 0), fun _ _ _ _ => idpath).
@@ -156,7 +158,8 @@ Section HalfForm.
     : hform_mult f w i y v = f (psi i y) * w i y v
     := idpath.
 
-  Lemma ishalfform_plus {k : nat} (a b : half_form k) (ha : IsHalfForm a) (hb : IsHalfForm b)
+  Lemma ishalfform_plus `{ua : Univalence}
+      {k : nat} (a b : half_form k) (ha : IsHalfForm a) (hb : IsHalfForm b)
     : IsHalfForm (hform_plus a b).
   Proof.
     refine (fun i => isformon_sum (Vc i) _ _ (fst ha i) (fst hb i), _).
@@ -165,10 +168,13 @@ Section HalfForm.
   Qed.
 
   (** The two charts name one point. *)
-  Lemma half_psi_tau (i j : I) (y : vec) (hy : dom i j y) : psi j (tau i j y) = psi i y.
+  Lemma half_psi_tau `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{A : !IsHalfAtlas Uc phi psi Vc}
+      (i j : I) (y : vec) (hy : dom i j y) : psi j (tau i j y) = psi i y.
   Proof. exact (hchart_left (IsHalfChart := hatlas_chart j) _ (snd hy)). Qed.
 
-  Lemma ishalfform_mult {k : nat} (f : M -> R) (w : half_form k) (hw : IsHalfForm w)
+  Lemma ishalfform_mult `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{A : !IsHalfAtlas Uc phi psi Vc} {k : nat} (f : M -> R) (w : half_form k) (hw : IsHalfForm w)
     : IsHalfForm (hform_mult f w).
   Proof.
     refine (fun i => isformon_scale (Vc i) _ _ (fst hw i), _).
@@ -176,7 +182,8 @@ Section HalfForm.
     rewrite (snd hw i j y hy J hJ v), (half_psi_tau i j y hy). reflexivity.
   Qed.
 
-  Lemma issmoothhalfform_plus {k : nat} (a b : half_form k) (ha : IsSmoothHalfForm a)
+  Lemma issmoothhalfform_plus `{lem : ExcludedMiddle} `{ua : Univalence}
+      {k : nat} (a b : half_form k) (ha : IsSmoothHalfForm a)
     (hb : IsSmoothHalfForm b) : IsSmoothHalfForm (hform_plus a b).
   Proof.
     intros i y vy. pose proof (ha i y vy) as h1. pose proof (hb i y vy) as h2. strip_truncations.
@@ -190,7 +197,8 @@ Section HalfForm.
       rewrite (eF z v wz vz), (eG z v wz' vz). reflexivity.
   Qed.
 
-  Lemma issmoothhalfform_mult {k : nat} (f : M -> R) (hf : IsHalfSmoothFunction f)
+  Lemma issmoothhalfform_mult `{lem : ExcludedMiddle} `{ua : Univalence}
+      {k : nat} (f : M -> R) (hf : IsHalfSmoothFunction f)
     (w : half_form k) (hw : IsSmoothHalfForm w) : IsSmoothHalfForm (hform_mult f w).
   Proof.
     intros i y vy. pose proof (hf i y vy) as h1. pose proof (hw i y vy) as h2. strip_truncations.
@@ -218,12 +226,11 @@ Section HalfForm.
     := fun _ _ _ _ _ => idpath.
 
   (** A multiple vanishes where the function does. *)
-  Lemma ishalfsupportedin_mult {k : nat} (f : M -> R) (w : half_form k) (O : M -> HProp)
+  Lemma ishalfsupportedin_mult `{ua : Univalence}
+      {k : nat} (f : M -> R) (w : half_form k) (O : M -> HProp)
     (hf : forall z, ~ O z -> f z = 0) : IsHalfSupportedIn (hform_mult f w) O.
   Proof.
     intros i y _ ny v. unfold hform_mult. rewrite (hf _ ny). cring_paths.
   Qed.
 
 End HalfForm.
-
-End Classical.

@@ -43,24 +43,20 @@ From Quince.Measure Require Import ExtendedArith SigmaAlgebra MeasurableMap Bore
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance measurable_ennreal.
 
 Section CondExpPosExists.
 
-  Context `{HasTrChoice 0 nat} {X : Type} `{Measurable X}
-    `{!IsSigmaAlgebra X} (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu}
-    (hfin : forall U, mu U <> infty)
-    (G : (X -> HProp) -> Type) (sG : @IsSigmaAlgebra X G) (sub : forall U, G U -> is_measurable U).
+  Context `{HasTrChoice 0 nat} {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
+    (mu : (X -> HProp) -> ennreal) (hfin : forall U, mu U <> infty) (G : (X -> HProp) -> Type)
+    (sG : @IsSigmaAlgebra X G) (sub : forall U, G U -> is_measurable U).
 
   (** * 1. Integrals of non-negative real functions over sets *)
 
-  Lemma lintegral_of_real_ae (f : X -> R) `{!IsIntegrable mu f} (h : ae mu (fun x => 0 ≤ f x))
+  Lemma lintegral_of_real_ae `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu}
+      (f : X -> R) `{!IsIntegrable mu f} (h : ae mu (fun x => 0 ≤ f x))
     : lintegral mu (fun x => of_real (f x)) = of_real (integral mu f).
   Proof.
     assert (z : forall x, 0 ≤ f x -> of_real (- f x) = 0)
@@ -75,7 +71,8 @@ Section CondExpPosExists.
     exact (antisymmetry (≤) _ _ (le_infty _) l).
   Qed.
 
-  Lemma of_real_mult_indicator (y : R) (A : X -> HProp) (x : X)
+  Lemma of_real_mult_indicator `{lem : ExcludedMiddle} `{ua : Univalence}
+      (y : R) (A : X -> HProp) (x : X)
     : of_real y * indicator A x = of_real (y * rind A x).
   Proof.
     rewrite <- of_real_rind, ennreal_mult_comm, (of_real_mult_nonneg _ _ (rind_nonneg A x)).
@@ -84,7 +81,8 @@ Section CondExpPosExists.
 
   (** A [G]-measurable conditional expectation [g] of a non-negative integrable [f] has the
       integrals of [f] over the sets of [G] in [[0, ∞]] too. *)
-  Lemma lset_of_real (f g : X -> R) `{!IsIntegrable mu f} `{!IsIntegrable mu g}
+  Lemma lset_of_real `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu} (f g : X -> R) `{!IsIntegrable mu f} `{!IsIntegrable mu g}
     (hf : forall x, 0 ≤ f x) (mg : @IsMeasurableMap X R G _ g)
     (p : forall A (gA : G A), integral mu (fun x => g x * rind A x) = integral mu (fun x => f x * rind A x))
     (A : X -> HProp) (gA : G A)
@@ -105,12 +103,14 @@ Section CondExpPosExists.
 
   (** * 2. The simple approximations *)
 
-  Fixpoint approx_cap (n : nat) : R
+  Fixpoint approx_cap `{lem : ExcludedMiddle} `{ua : Univalence} (n : nat) : R
     := match n with O => grid_level 0 | S n => Rmax (approx_cap n) (grid_level (S n)) end.
 
-  Example approx_cap_zero : approx_cap 0 = grid_level 0 := idpath.
+  Example approx_cap_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+      : approx_cap 0 = grid_level 0 := idpath.
 
-  Lemma approx_le_cap (a : ennreal) (n : nat) : approx a n ≤ approx_cap n.
+  Lemma approx_le_cap `{lem : ExcludedMiddle} `{ua : Univalence}
+      (a : ennreal) (n : nat) : approx a n ≤ approx_cap n.
   Proof.
     assert (st : forall i, step (grid_level i) a ≤ grid_level i).
     { intros i. destruct (step_cases (grid_level i) a) as [e | e]; rewrite e;
@@ -119,7 +119,8 @@ Section CondExpPosExists.
     exact (Rmax_lub _ _ _ (Rle_trans _ _ _ IH (Rmax_l _ _)) (Rle_trans _ _ _ (st _) (Rmax_r _ _))).
   Qed.
 
-  Lemma islp_bounded (f : X -> R) `{!IsMeasurableMap f} (c : R) (c0 : 0 ≤ c)
+  Lemma islp_bounded `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu} (f : X -> R) `{!IsMeasurableMap f} (c : R) (c0 : 0 ≤ c)
     (b : forall x, Rabs (f x) ≤ c) : IsLp mu 2 f.
   Proof.
     pose proof (integrable_square_l2 mu (fun _ : X => c) (IsLp0 := islp_const mu hfin c)).
@@ -130,14 +131,16 @@ Section CondExpPosExists.
              (Rmult_le_compat_r _ _ _ c0 (b x))).
   Qed.
 
-  Global Instance islp_approx (f : X -> ennreal) `{!IsMeasurableMap f} (n : nat)
+  Global Instance islp_approx `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu} (f : X -> ennreal) `{!IsMeasurableMap f} (n : nat)
     : IsLp mu 2 (fun x => approx (f x) n).
   Proof.
     refine (islp_bounded _ (approx_cap n) (Rle_trans _ _ _ (approx_nonneg 0 n) (approx_le_cap 0 n)) _).
     intros x. rewrite (Rabs_pos_eq _ (approx_nonneg _ _)). exact (approx_le_cap _ _).
   Qed.
 
-  Lemma sup_seq_mult_indicator (u : nat -> ennreal) (A : X -> HProp) (x : X)
+  Lemma sup_seq_mult_indicator `{lem : ExcludedMiddle} `{ua : Univalence}
+      (u : nat -> ennreal) (A : X -> HProp) (x : X)
     : sup_seq (fun n => u n * indicator A x) = sup_seq u * indicator A x.
   Proof.
     destruct (LEM (A x) _) as [a | a].
@@ -149,19 +152,24 @@ Section CondExpPosExists.
 
   (** * 3. Existence *)
 
-  Fixpoint run_max (g : nat -> X -> R) (n : nat) (x : X) : R
+  Fixpoint run_max `{lem : ExcludedMiddle} `{ua : Univalence}
+      (g : nat -> X -> R) (n : nat) (x : X) : R
     := match n with O => g 0%nat x | S n => Rmax (run_max g n x) (g (S n) x) end.
 
-  Example run_max_zero (g : nat -> X -> R) (x : X) : run_max g 0 x = g 0%nat x := idpath.
+  Example run_max_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+      (g : nat -> X -> R) (x : X) : run_max g 0 x = g 0%nat x := idpath.
 
-  Lemma measurable_run_max (g : nat -> X -> R) (mg : forall n, @IsMeasurableMap X R G _ (g n))
+  Lemma measurable_run_max `{lem : ExcludedMiddle} `{ua : Univalence}
+      (g : nat -> X -> R) (mg : forall n, @IsMeasurableMap X R G _ (g n))
     (n : nat) : @IsMeasurableMap X R G _ (run_max g n).
   Proof.
     induction n as [| n IH]; [exact (mg 0%nat) |].
     exact (@measurable_real_max _ _ X G sG (run_max g n) (g (S n)) IH (mg (S n))).
   Qed.
 
-  Lemma run_max_ae (g : nat -> X -> R) (inc : forall n, ae mu (fun x => g n x ≤ g (S n) x)) (n : nat)
+  Lemma run_max_ae `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu}
+      (g : nat -> X -> R) (inc : forall n, ae mu (fun x => g n x ≤ g (S n) x)) (n : nat)
     : ae mu (fun x => run_max g n x = g n x).
   Proof.
     induction n as [| n IH]; [exact (ae_of_all mu _ (fun x => idpath)) |].
@@ -169,7 +177,8 @@ Section CondExpPosExists.
     exact (Rmax_right _ _ l).
   Qed.
 
-  Theorem cond_exp_pos_exists (f : X -> ennreal) `{!IsMeasurableMap f}
+  Theorem cond_exp_pos_exists `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu} (f : X -> ennreal) `{!IsMeasurableMap f}
     : merely {g : X -> ennreal & prod (@IsMeasurableMap X ennreal G _ g)
                (forall A (gA : G A), lintegral mu (fun x => g x * indicator A x)
                                      = lintegral mu (fun x => f x * indicator A x))}.
@@ -235,5 +244,3 @@ Section CondExpPosExists.
   Qed.
 
 End CondExpPosExists.
-
-End Classical.

@@ -164,13 +164,13 @@ Section Cube.
     intro J. unfold cube_integral.
     set (P := pullback_partials c Pc w Pw).
     pose proof (isformpartialson_pullback _ isopenvec_full _ isopenvec_full c (fun _ _ => tt)
-                  Pc hPc w Pw hw hPw) as hP.
+                  Pc w Pw hw hPc hPw) as hP.
     transitivity (integral (lebesgue_vec k.+1)
                     (fun t => rind (unit_cube k.+1) t
                               * ext_deriv (fun j => P [j]) t (fun q => fbasis k.+1 q))).
     { apply ap, path_forall. intro t. apply ap.
       exact (ap10 (pullback_ext_deriv_on _ isopenvec_full _ isopenvec_full c (fun _ _ => tt)
-                     Pc hPc w Pw hw hPw P hP t tt)^ _). }
+                     Pc w Pw hw hPc hPw P hP t tt)^ _). }
     rewrite (stokes_unit_cube (pullback c J w) P
                (isformon_pullback _ _ c J (fun _ _ => tt) w hw) hP).
     apply sum_fin_ext. intro i. apply ap.

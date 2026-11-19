@@ -37,23 +37,19 @@ From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation In
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 
 Section Independent.
 
-  Context `{HasTrChoice 0 nat} {X : Type} `{IsSigmaAlgebra X}
-    (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}
+  Context `{HasTrChoice 0 nat} {X : Type} `{IsSigmaAlgebra X} (P : (X -> HProp) -> R)
     (G : (X -> HProp) -> Type) (sG : @IsSigmaAlgebra X G) (sub : forall U, G U -> is_measurable U).
 
   Local Notation mu := (pmeasure P).
 
   (** Stated once, so that instance search does not take [sG] for the σ-algebra of [X]. *)
-  #[local] Instance ismeasure_mu : IsMeasure mu := ismeasure_pmeasure (X := X) P.
+  #[local] Instance ismeasure_mu `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+      : IsMeasure mu := ismeasure_pmeasure (X := X) P.
 
   Local Notation hfin := (fun U => of_real_ne_infty (P U)).
   Local Notation E := (cond_exp mu G sG sub).
@@ -62,12 +58,16 @@ Section Independent.
   (** * 1. Sums of classes in [L²] *)
 
   (** The class does not depend on the proof of membership. *)
-  Lemma lp_class_irr (f : X -> R) (l l' : IsLp mu 2 f) : class f l = class f l'.
+  Lemma lp_class_irr `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+      (f : X -> R) (l l' : IsLp mu 2 f) : class f l = class f l'.
   Proof.
     exact (lp_class_eq mu 2 (Build_LpFun mu 2 f l) (Build_LpFun mu 2 f l') (ae_of_all mu _ (fun x => idpath))).
   Qed.
 
-  Lemma islp_sum_fin (m : nat) (f : Fin m -> X -> R) (l : forall j, IsLp mu 2 (f j))
+  Lemma islp_sum_fin `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+      (m : nat) (f : Fin m -> X -> R) (l : forall j, IsLp mu 2 (f j))
     : IsLp mu 2 (fun x => sum_fin m (fun j => f j x)).
   Proof.
     induction m as [| m IH].
@@ -76,7 +76,9 @@ Section Independent.
       exact (islp_plus mu 2 one_le_two _ _).
   Qed.
 
-  Lemma lp_class_sum_fin (m : nat) (f : Fin m -> X -> R) (l : forall j, IsLp mu 2 (f j))
+  Lemma lp_class_sum_fin `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+      (m : nat) (f : Fin m -> X -> R) (l : forall j, IsLp mu 2 (f j))
     (l' : IsLp mu 2 (fun x => sum_fin m (fun j => f j x)))
     : class (fun x => sum_fin m (fun j => f j x)) l'
       = @sum_fin (Lp mu 2) _ _ m (fun j => class (f j) (l j)).
@@ -87,7 +89,8 @@ Section Independent.
       refine (lp_class_eq mu 2 (Build_LpFun mu 2 _ l') _ _). exact (ae_of_all mu _ (fun x => idpath)).
   Qed.
 
-  Lemma cond_exp_sum_fin (m : nat) (u : Fin m -> Lp mu 2)
+  Lemma cond_exp_sum_fin `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (m : nat) (u : Fin m -> Lp mu 2)
     : E (@sum_fin (Lp mu 2) _ _ m u) = @sum_fin (Lp mu 2) _ _ m (fun j => E (u j)).
   Proof.
     refine (sum_fin_hom E _ (fun v w => cond_exp_plus mu G sG sub v w) m u).
@@ -97,7 +100,8 @@ Section Independent.
 
   (** * 2. An independent event *)
 
-  Theorem cond_exp_indep_rind (B : X -> HProp) (mB : is_measurable B)
+  Theorem cond_exp_indep_rind `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (B : X -> HProp) (mB : is_measurable B)
     (hB : forall A, G A -> P (A ⊓ B) = P A * P B)
     : E (class (rind B) (islp_rind mu B mB (hfin B))) = class (fun _ => P B) (islp_const mu hfin (P B)).
   Proof.
@@ -105,11 +109,11 @@ Section Independent.
     - exact (snd (l2_sub_iff mu G _) (tr (lpf_const mu hfin (P B); (measurable_real_const (H := G) (P B), idpath)))).
     - intros A gA. pose proof (sub A gA) as mA.
       change (integral mu (fun x => P B * rind A x) = integral mu (fun x => rind B x * rind A x)).
-      pose proof (@measurable_rind _ _ X H H0 A mA) as mrA.
+      pose proof (@measurable_rind X H H0 _ _ A mA) as mrA.
       rewrite (@integral_scal _ _ X H H0 mu _ (P B) (rind A) mrA).
       rewrite (ap (integral mu) (path_forall _ _ (rind_meet B A))).
-      rewrite (@integral_rind _ _ X H H0 mu _ A mA),
-        (@integral_rind _ _ X H H0 mu _ (B ⊓ A) (measurable_meet _ _ mB mA)).
+      rewrite (@integral_rind X H H0 mu _ _ _ A mA),
+        (@integral_rind X H H0 mu _ _ _ (B ⊓ A) (measurable_meet _ _ mB mA)).
       change (P B * to_real (of_real (P A)) = to_real (of_real (P (B ⊓ A)))).
       rewrite (to_real_of_real _ (measure_nonneg A mA)),
         (to_real_of_real _ (measure_nonneg _ (measurable_meet _ _ mB mA))).
@@ -117,7 +121,8 @@ Section Independent.
   Qed.
 
   (** A bounded [G]-measurable factor comes out: [E(g 1_B | G) = P(B) g]. *)
-  Theorem cond_exp_indep_factor (B : X -> HProp) (mB : is_measurable B)
+  Theorem cond_exp_indep_factor `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (B : X -> HProp) (mB : is_measurable B)
     (hB : forall A, G A -> P (A ⊓ B) = P A * P B)
     (g : X -> R) (mg : @IsMeasurableMap X R G _ g) (c : R) (hg : forall x, Rabs (g x) ≤ c)
     (l : IsLp mu 2 (fun x => g x * rind B x)) (l' : IsLp mu 2 (fun x => g x * P B))
@@ -130,7 +135,9 @@ Section Independent.
 
   (** * 3. Finite sums *)
 
-  Lemma islp_sum_rind (m : nat) (B : Fin m -> X -> HProp) (mB : forall j, is_measurable (B j))
+  Lemma islp_sum_rind `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+      (m : nat) (B : Fin m -> X -> HProp) (mB : forall j, is_measurable (B j))
     (g : Fin m -> X -> R) (mg : forall j, @IsMeasurableMap X R G _ (g j)) (c : R)
     (hg : forall j x, Rabs (g j x) ≤ c)
     : IsLp mu 2 (fun x => sum_fin m (fun j => g j x * rind (B j) x)).
@@ -139,7 +146,8 @@ Section Independent.
                                          (IsLp0 := islp_rind mu (B j) (mB j) (hfin (B j))))).
   Qed.
 
-  Lemma islp_sum_prob (m : nat) (B : Fin m -> X -> HProp)
+  Lemma islp_sum_prob `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (m : nat) (B : Fin m -> X -> HProp)
     (g : Fin m -> X -> R) (mg : forall j, @IsMeasurableMap X R G _ (g j)) (c : R)
     (hg : forall j x, Rabs (g j x) ≤ c)
     : IsLp mu 2 (fun x => sum_fin m (fun j => g j x * P (B j))).
@@ -148,7 +156,9 @@ Section Independent.
                                          (IsLp0 := islp_const mu hfin (P (B j))))).
   Qed.
 
-  Theorem cond_exp_indep_sum (m : nat) (B : Fin m -> X -> HProp) (mB : forall j, is_measurable (B j))
+  Theorem cond_exp_indep_sum `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+      (m : nat) (B : Fin m -> X -> HProp) (mB : forall j, is_measurable (B j))
     (hB : forall j A, G A -> P (A ⊓ B j) = P A * P (B j))
     (g : Fin m -> X -> R) (mg : forall j, @IsMeasurableMap X R G _ (g j)) (c : R)
     (hg : forall j x, Rabs (g j x) ≤ c)
@@ -168,5 +178,3 @@ Section Independent.
   Qed.
 
 End Independent.
-
-End Classical.

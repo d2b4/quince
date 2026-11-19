@@ -30,17 +30,11 @@ From Quince.Differential Require Import CkOn SmoothOn Chart Atlas TransitionJaco
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section ReflectedAtlas.
 
-  Context {M : Type} `{Open M} {n : nat} {I : Type}
-    (Uc : I -> M -> HProp) (phi : I -> M -> fvec (R := R) n) (psi : I -> fvec (R := R) n -> M)
-    (Vc : I -> fvec (R := R) n -> HProp) `{A : !IsSmoothAtlas Uc phi psi Vc}
-    (s : I -> fvec (R := R) n -> R) (hs : IsOrientation Uc phi psi Vc s) (r : Fin n).
+  Context {M : Type} `{Open M} {n : nat} {I : Type} (Uc : I -> M -> HProp)
+    (phi : I -> M -> fvec (R := R) n) (psi : I -> fvec (R := R) n -> M)
+    (Vc : I -> fvec (R := R) n -> HProp) (s : I -> fvec (R := R) n -> R) (r : Fin n).
 
   Local Notation refl := (reflect_coord r).
   Local Notation fl := (flip_coord r).
@@ -48,10 +42,10 @@ Section ReflectedAtlas.
   (** * 1. The reflected charts *)
 
   (** The part of chart [i]'s image where the sign is that of [b]. *)
-  Definition sign_part (p : I * Bool) : fvec (R := R) n -> HProp
+  Definition sign_part `{ua : Univalence} (p : I * Bool) : fvec (R := R) n -> HProp
     := Vc (fst p) ⊓ (fun y => Build_HProp (s (fst p) y = bool_sign (snd p))).
 
-  Definition reflected_dom (p : I * Bool) : M -> HProp
+  Definition reflected_dom `{ua : Univalence} (p : I * Bool) : M -> HProp
     := Uc (fst p) ⊓ preimage (phi (fst p)) (sign_part p).
 
   Definition reflected_phi (p : I * Bool) (x : M) : fvec (R := R) n
@@ -60,18 +54,18 @@ Section ReflectedAtlas.
   Definition reflected_psi (p : I * Bool) (y : fvec (R := R) n) : M
     := psi (fst p) (refl (snd p) y).
 
-  Definition reflected_cod (p : I * Bool) : fvec (R := R) n -> HProp
+  Definition reflected_cod `{ua : Univalence} (p : I * Bool) : fvec (R := R) n -> HProp
     := preimage (refl (snd p)) (sign_part p).
 
   Example reflected_phi_true (i : I) (x : M) (a : Fin n)
     : reflected_phi (i, true) x a = flip_coord r true a * phi i x a
     := idpath.
 
-  Example sign_part_at (i : I) (b : Bool) (y : fvec (R := R) n) (hv : Vc i y)
+  Example sign_part_at `{ua : Univalence} (i : I) (b : Bool) (y : fvec (R := R) n) (hv : Vc i y)
     (e : s i y = bool_sign b) : sign_part (i, b) y
     := (hv, e).
 
-  Example reflected_dom_at (p : I * Bool) (x : M)
+  Example reflected_dom_at `{ua : Univalence} (p : I * Bool) (x : M)
     : reflected_dom p x
       = (Uc (fst p) ⊓ preimage (phi (fst p)) (sign_part p)) x
     := idpath.
@@ -80,11 +74,13 @@ Section ReflectedAtlas.
     : reflected_psi p y = psi (fst p) (refl (snd p) y)
     := idpath.
 
-  Example reflected_cod_at (p : I * Bool) (y : fvec (R := R) n)
+  Example reflected_cod_at `{ua : Univalence} (p : I * Bool) (y : fvec (R := R) n)
     : reflected_cod p y = sign_part p (refl (snd p) y)
     := idpath.
 
-  Lemma isopenvec_sign_part (p : I * Bool) : IsOpenVec (sign_part p).
+  Lemma isopenvec_sign_part `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{A : !IsSmoothAtlas Uc phi psi Vc} (hs : IsOrientation Uc phi psi Vc s)
+      (p : I * Bool) : IsOpenVec (sign_part p).
   Proof.
     destruct p as [i b]. intros y [vy ey].
     pose proof (atlas_open_cod Uc phi psi Vc i y vy) as hV.
@@ -109,13 +105,14 @@ Section ReflectedAtlas.
     apply tr. exists e. exact (he, fun k hk => h _ (hb k hk)).
   Qed.
 
-  Global Instance ischart_reflected (p : I * Bool)
+  Global Instance ischart_reflected `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{A : !IsSmoothAtlas Uc phi psi Vc} (hs : IsOrientation Uc phi psi Vc s) (p : I * Bool)
     : IsChart (reflected_dom p) (reflected_phi p) (reflected_psi p) (reflected_cod p).
   Proof.
     destruct p as [i b]. pose proof (atlas_chart (Uc := Uc) (phi := phi) (psi := psi) (Vc := Vc) i) as ci.
     snapply Build_IsChart.
-    - exact (chart_open_preimage (IsChart := ci) _ (isopenvec_sign_part (i, b))).
-    - exact (isopenvec_reflect_coord r b _ (isopenvec_sign_part (i, b))).
+    - exact (chart_open_preimage (IsChart := ci) _ (isopenvec_sign_part hs (i, b))).
+    - exact (isopenvec_reflect_coord r b _ (isopenvec_sign_part hs (i, b))).
     - intros x [ux hx]. change (sign_part (i, b) (refl b (refl b (phi i x)))).
       rewrite (reflect_coord_reflect_coord r). exact hx.
     - intros y hy. refine (chart_maps_from (IsChart := ci) _ (fst hy), _).
@@ -126,13 +123,13 @@ Section ReflectedAtlas.
     - intros y hy. change (refl b (phi i (psi i (refl b y))) = y).
       rewrite (chart_right (IsChart := ci) _ (fst hy)). exact (reflect_coord_reflect_coord r b y).
     - intros O oO.
-      pose proof (isopenvec_reflect_coord r b _ (isopenvec_meet _ _ (isopenvec_sign_part (i, b))
+      pose proof (isopenvec_reflect_coord r b _ (isopenvec_meet _ _ (isopenvec_sign_part hs (i, b))
                                              (chart_open_image (IsChart := ci) O oO))) as hU.
       exact (isopenvec_iff _ _ (fun y hy => (fst hy, snd (snd hy)))
                (fun y hy => (fst hy, (fst (fst hy), snd hy))) hU).
     - intros W oW.
       pose proof (chart_open_preimage (IsChart := ci) (sign_part (i, b) ⊓ preimage (refl b) W)
-                    (isopenvec_meet _ _ (isopenvec_sign_part (i, b)) (isopenvec_reflect_coord r b W oW))) as ho.
+                    (isopenvec_meet _ _ (isopenvec_sign_part hs (i, b)) (isopenvec_reflect_coord r b W oW))) as ho.
       refine (transport is_open _ ho).
       apply path_forall; intro x. apply path_iff_hprop.
       + exact (fun h => ((fst h, fst (snd h)), snd (snd h))).
@@ -141,7 +138,9 @@ Section ReflectedAtlas.
 
   (** * 2. The reflected atlas *)
 
-  Lemma reflected_cover (x : M) : merely {p : I * Bool & reflected_dom p x}.
+  Lemma reflected_cover `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{A : !IsSmoothAtlas Uc phi psi Vc} (hs : IsOrientation Uc phi psi Vc s)
+      (x : M) : merely {p : I * Bool & reflected_dom p x}.
   Proof.
     pose proof (atlas_cover (Uc := Uc) (phi := phi) (psi := psi) (Vc := Vc) x) as h.
     strip_truncations. destruct h as [i ux]. apply tr.
@@ -150,18 +149,20 @@ Section ReflectedAtlas.
     exact ((i, b); (ux, (v, e))).
   Qed.
 
-  Lemma reflected_maps (p q : I * Bool)
+  Lemma reflected_maps `{ua : Univalence} (p q : I * Bool)
     : MapsInto (reflected_cod p ⊓ preimage (reflected_psi p) (reflected_dom q))
         (transition_dom Uc psi Vc (fst p) (fst q)) (refl (snd p)).
   Proof. intros y hy. exact (fst (fst hy), fst (snd hy)). Qed.
 
-  Lemma reflected_dom_open (p q : I * Bool)
+  Lemma reflected_dom_open `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{A : !IsSmoothAtlas Uc phi psi Vc} (hs : IsOrientation Uc phi psi Vc s) (p q : I * Bool)
     : IsOpenVec (reflected_cod p ⊓ preimage (reflected_psi p) (reflected_dom q)).
   Proof.
-    exact (chart_transition_open _ _ _ _ _ _ _ _ (ci := ischart_reflected p) (cj := ischart_reflected q)).
+    exact (chart_transition_open _ _ _ _ _ _ _ _ (ci := ischart_reflected hs p) (cj := ischart_reflected hs q)).
   Qed.
 
-  Lemma reflected_read_smooth (p : I * Bool) (j : I) (a : Fin n)
+  Lemma reflected_read_smooth `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{A : !IsSmoothAtlas Uc phi psi Vc} (p : I * Bool) (j : I) (a : Fin n)
     (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
     (hU : MapsInto U (transition_dom Uc psi Vc (fst p) j) (refl (snd p)))
     : IsSmoothOn U (fun y => phi j (psi (fst p) (refl (snd p) y)) a).
@@ -171,17 +172,16 @@ Section ReflectedAtlas.
              (issmoothmap_reflect_coord r U oU (snd p)) (atlas_smooth (fst p) j a)).
   Qed.
 
-  Definition reflected_atlas
+  Definition reflected_atlas `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{A : !IsSmoothAtlas Uc phi psi Vc} (hs : IsOrientation Uc phi psi Vc s)
     : IsSmoothAtlas reflected_dom reflected_phi reflected_psi reflected_cod.
   Proof.
     snapply Build_IsSmoothAtlas.
-    - exact ischart_reflected.
-    - exact reflected_cover.
-    - intros p q a. pose proof (reflected_dom_open p q) as oU.
+    - exact (ischart_reflected hs).
+    - exact (reflected_cover hs).
+    - intros p q a. pose proof (reflected_dom_open hs p q) as oU.
       exact (issmoothon_mult _ oU _ _ (issmoothon_const _ oU (fl (snd q) a))
                (reflected_read_smooth p (fst q) a _ oU (reflected_maps p q))).
   Qed.
 
 End ReflectedAtlas.
-
-End Classical.

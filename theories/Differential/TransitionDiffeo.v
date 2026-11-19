@@ -29,16 +29,11 @@ From Quince.Differential Require Import CkOn CkOnCompose Chart Atlas SmoothMap
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section TransitionDiffeo.
 
-  Context {M : Type} `{Open M} {n : nat} {I : Type}
-    (Uc : I -> M -> HProp) (phi : I -> M -> fvec (R := R) n) (psi : I -> fvec (R := R) n -> M)
-    (Vc : I -> fvec (R := R) n -> HProp) `{A : !IsSmoothAtlas Uc phi psi Vc}.
+  Context {M : Type} `{Open M} {n : nat} {I : Type} (Uc : I -> M -> HProp)
+    (phi : I -> M -> fvec (R := R) n) (psi : I -> fvec (R := R) n -> M)
+    (Vc : I -> fvec (R := R) n -> HProp).
 
   Local Notation dom := (transition_dom Uc psi Vc).
   Local Notation tau := (transition_map phi psi).
@@ -46,7 +41,8 @@ Section TransitionDiffeo.
 
   (** * 1. The Jacobian is continuous *)
 
-  Lemma continuous_transition_jacobian (i j : I) (y : fvec (R := R) n) (hy : dom i j y)
+  Lemma continuous_transition_jacobian `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{A : !IsSmoothAtlas Uc phi psi Vc} (i j : I) (y : fvec (R := R) n) (hy : dom i j y)
     (l : Fin n) : continuous_at_vec (fun z => jac i j z l) y.
   Proof.
     apply continuous_at_vec_of_coords; intro k.
@@ -58,7 +54,8 @@ Section TransitionDiffeo.
 
   (** * 2. The diffeomorphism *)
 
-  Lemma hasderivative_transition (i j : I) (y : fvec (R := R) n) (hy : dom i j y)
+  Lemma hasderivative_transition `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{A : !IsSmoothAtlas Uc phi psi Vc} (i j : I) (y : fvec (R := R) n) (hy : dom i j y)
     : HasDerivativeAt (tau i j) y (matrix_apply (jac i j y)).
   Proof.
     exact (deriv_of_partials_on (dom i j) (transition_dom_open Uc phi psi Vc i j) (tau i j)
@@ -66,17 +63,20 @@ Section TransitionDiffeo.
              (continuous_transition_jacobian i j) y hy).
   Qed.
 
-  Lemma transition_map_inv (i j : I) (y : fvec (R := R) n) (hy : dom i j y)
+  Lemma transition_map_inv `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{A : !IsSmoothAtlas Uc phi psi Vc} (i j : I) (y : fvec (R := R) n) (hy : dom i j y)
     : tau j i (tau i j y) = y.
   Proof.
     exact (chart_transition_inv _ _ _ _ _ _ _ _ (ci := atlas_chart i) (cj := atlas_chart j) y hy).
   Qed.
 
-  Lemma transition_dom_swap (i j : I) (y : fvec (R := R) n) (hy : dom i j y)
+  Lemma transition_dom_swap `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{A : !IsSmoothAtlas Uc phi psi Vc} (i j : I) (y : fvec (R := R) n) (hy : dom i j y)
     : dom j i (tau i j y).
   Proof. exact (transition_dom_next Uc phi psi Vc i j i y hy (transition_dom_self Uc phi psi Vc i y (fst hy))). Qed.
 
-  Global Instance isc1diffeoon_transition (i j : I)
+  Global Instance isc1diffeoon_transition `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{A : !IsSmoothAtlas Uc phi psi Vc} (i j : I)
     : IsC1DiffeoOn (dom i j) (dom j i) (tau i j) (tau j i) (jac i j) (jac j i).
   Proof.
     snapply Build_IsC1DiffeoOn.
@@ -95,7 +95,7 @@ Section TransitionDiffeo.
 End TransitionDiffeo.
 
 (** The one chart of [Rⁿ]: its transition is the identity, a diffeomorphism. *)
-Example isc1diffeoon_transition_id (n : nat)
+Example isc1diffeoon_transition_id `{lem : ExcludedMiddle} `{ua : Univalence} (n : nat)
   : IsC1DiffeoOn (n := n)
       (transition_dom (fun _ _ => Build_HProp Unit) (fun _ => idmap) (fun _ _ => Build_HProp Unit) tt tt)
       (transition_dom (fun _ _ => Build_HProp Unit) (fun _ => idmap) (fun _ _ => Build_HProp Unit) tt tt)
@@ -103,5 +103,3 @@ Example isc1diffeoon_transition_id (n : nat)
       (transition_map (fun _ => idmap) (fun _ => idmap) tt tt) _ _
   := isc1diffeoon_transition (M := fvec n) (H := open_fvec n) (n := n) (I := Unit) _ _ _ _
        (A := issmoothatlas_id n) tt tt.
-
-End Classical.

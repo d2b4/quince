@@ -40,50 +40,50 @@ Local Open Scope list_scope.
 #[local] Existing Instance measurable_ennreal.
 #[local] Existing Instance measurable_R.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section Indicator.
 
   Context {X : Type}.
 
   (** * 1. The real indicator *)
 
-  Definition rind (A : X -> HProp) (x : X) : R
+  Definition rind `{lem : ExcludedMiddle} (A : X -> HProp) (x : X) : R
     := match LEM (A x) _ with inl _ => 1 | inr _ => 0 end.
 
-  Example rind_at (A : X -> HProp) (x : X)
+  Example rind_at `{lem : ExcludedMiddle} (A : X -> HProp) (x : X)
     : rind A x = match LEM (A x) _ with inl _ => 1 | inr _ => 0 end := idpath.
 
-  Lemma rind_in (A : X -> HProp) (x : X) (a : A x) : rind A x = 1.
+  Lemma rind_in `{lem : ExcludedMiddle} (A : X -> HProp) (x : X) (a : A x) : rind A x = 1.
   Proof. unfold rind. destruct (LEM (A x) _) as [_ | n]; [reflexivity | elim (n a)]. Qed.
 
-  Lemma rind_out (A : X -> HProp) (x : X) (n : ~ A x) : rind A x = 0.
+  Lemma rind_out `{lem : ExcludedMiddle} (A : X -> HProp) (x : X) (n : ~ A x) : rind A x = 0.
   Proof. unfold rind. destruct (LEM (A x) _) as [a | _]; [elim (n a) | reflexivity]. Qed.
 
-  Lemma rind_nonneg (A : X -> HProp) (x : X) : 0 ≤ rind A x.
+  Lemma rind_nonneg `{lem : ExcludedMiddle} `{ua : Univalence}
+      (A : X -> HProp) (x : X) : 0 ≤ rind A x.
   Proof.
     unfold rind. destruct (LEM (A x) _); [exact (Rlt_le_incl _ _ Rlt_0_1) | exact (Rle_refl 0)].
   Qed.
 
-  Lemma rind_le_one (A : X -> HProp) (x : X) : rind A x ≤ 1.
+  Lemma rind_le_one `{lem : ExcludedMiddle} `{ua : Univalence}
+      (A : X -> HProp) (x : X) : rind A x ≤ 1.
   Proof.
     unfold rind. destruct (LEM (A x) _); [exact (Rle_refl _) | exact (Rlt_le_incl _ _ Rlt_0_1)].
   Qed.
 
-  Lemma rind_abs (A : X -> HProp) (x : X) : Rabs (rind A x) ≤ 1.
+  Lemma rind_abs `{lem : ExcludedMiddle} `{ua : Univalence}
+      (A : X -> HProp) (x : X) : Rabs (rind A x) ≤ 1.
   Proof. rewrite (Rabs_pos_eq _ (rind_nonneg A x)). exact (rind_le_one A x). Qed.
 
-  Lemma rind_square (A : X -> HProp) (x : X) : rind A x * rind A x = rind A x.
+  Lemma rind_square `{lem : ExcludedMiddle} `{ua : Univalence}
+      (A : X -> HProp) (x : X) : rind A x * rind A x = rind A x.
   Proof.
     destruct (LEM (A x) _) as [a | na].
     - rewrite (rind_in A x a). cring_paths.
     - rewrite (rind_out A x na). cring_paths.
   Qed.
 
-  Lemma rind_meet (A B : X -> HProp) (x : X) : rind A x * rind B x = rind (A ⊓ B) x.
+  Lemma rind_meet `{lem : ExcludedMiddle} `{ua : Univalence}
+      (A B : X -> HProp) (x : X) : rind A x * rind B x = rind (A ⊓ B) x.
   Proof.
     destruct (LEM (A x) _) as [a | na].
     - destruct (LEM (B x) _) as [b | nb].
@@ -93,7 +93,7 @@ Section Indicator.
   Qed.
 
   (** [χ] of a union is the sum less [χ] of the meet. *)
-  Lemma rind_join (U V : X -> HProp) (x : X)
+  Lemma rind_join `{lem : ExcludedMiddle} `{ua : Univalence} (U V : X -> HProp) (x : X)
     : rind (U ⊔ V) x = rind U x + rind V x - rind (U ⊓ V) x.
   Proof.
     destruct (LEM (U x) _) as [u | u], (LEM (V x) _) as [v | v].
@@ -112,7 +112,8 @@ Section Indicator.
       intro w. strip_truncations. destruct w as [w | w]; [exact (u w) | exact (v w)].
   Qed.
 
-  Lemma rind_ext (U V : X -> HProp) (x : X) (f : U x -> V x) (g : V x -> U x)
+  Lemma rind_ext `{lem : ExcludedMiddle}
+      (U V : X -> HProp) (x : X) (f : U x -> V x) (g : V x -> U x)
     : rind U x = rind V x.
   Proof.
     destruct (LEM (U x) _) as [u | u].
@@ -120,7 +121,8 @@ Section Indicator.
     - rewrite (rind_out U x u). exact (rind_out V x (fun v => u (g v)))^.
   Qed.
 
-  Lemma rind_mono (U V : X -> HProp) (x : X) (f : U x -> V x) : rind U x ≤ rind V x.
+  Lemma rind_mono `{lem : ExcludedMiddle} `{ua : Univalence}
+      (U V : X -> HProp) (x : X) (f : U x -> V x) : rind U x ≤ rind V x.
   Proof.
     destruct (LEM (U x) _) as [u | u].
     - rewrite (rind_in U x u), (rind_in V x (f u)). exact (Rle_refl 1).
@@ -128,7 +130,7 @@ Section Indicator.
   Qed.
 
   (** [|χ_A - χ_E| ≤ χ_(A Δ E)]. *)
-  Lemma rind_sym_diff (A E : X -> HProp) (x : X)
+  Lemma rind_sym_diff `{lem : ExcludedMiddle} `{ua : Univalence} (A E : X -> HProp) (x : X)
     : Rabs (rind A x - rind E x) ≤ rind ((A ⊓ complement E) ⊔ (E ⊓ complement A)) x.
   Proof.
     destruct (LEM (A x) _) as [a | a], (LEM (E x) _) as [e | e].
@@ -145,7 +147,8 @@ Section Indicator.
   Qed.
 
 
-  Lemma of_real_rind (A : X -> HProp) (x : X) : of_real (rind A x) = indicator A x.
+  Lemma of_real_rind `{lem : ExcludedMiddle} `{ua : Univalence}
+      (A : X -> HProp) (x : X) : of_real (rind A x) = indicator A x.
   Proof.
     unfold rind, indicator. destruct (LEM (A x) _).
     - exact (of_real_fin 1 _).
@@ -156,7 +159,8 @@ Section Indicator.
 
   Context `{Measurable X} `{!IsSigmaAlgebra X}.
 
-  Lemma measurable_rind (A : X -> HProp) (mA : is_measurable A) : IsMeasurableMap (rind A).
+  Lemma measurable_rind `{lem : ExcludedMiddle} `{ua : Univalence}
+      (A : X -> HProp) (mA : is_measurable A) : IsMeasurableMap (rind A).
   Proof.
     apply measurable_real_of_le. intros t.
     destruct (Rle_lt_dec 1 t) as [l1 | l1].
@@ -174,9 +178,10 @@ Section Indicator.
 
   (** * 3. The integral of an indicator *)
 
-  Context (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu}.
+  Context (mu : (X -> HProp) -> ennreal).
 
-  Lemma lintegral_rind (A : X -> HProp) (mA : is_measurable A)
+  Lemma lintegral_rind `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu} (A : X -> HProp) (mA : is_measurable A)
     : lintegral mu (fun x => of_real (rind A x)) = mu A.
   Proof.
     rewrite (lintegral_ext mu _ (srep_value (((1; Rlt_le_incl _ _ Rlt_0_1) : nonneg_real, A) :: nil))).
@@ -185,7 +190,8 @@ Section Indicator.
       rewrite ennreal_plus_zero_r. exact (ennreal_mult_one_l _)^.
   Qed.
 
-  Lemma integrable_rind (A : X -> HProp) (mA : is_measurable A) (h : mu A <> infty)
+  Lemma integrable_rind `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu} (A : X -> HProp) (mA : is_measurable A) (h : mu A <> infty)
     : IsIntegrable mu (rind A).
   Proof.
     pose proof (measurable_rind A mA). split; [exact _ |].
@@ -194,11 +200,13 @@ Section Indicator.
     - intros x. rewrite (Rabs_pos_eq _ (rind_nonneg A x)). reflexivity.
   Qed.
 
-  Lemma integral_rind (A : X -> HProp) (mA : is_measurable A)
+  Lemma integral_rind `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu} (A : X -> HProp) (mA : is_measurable A)
     : integral mu (rind A) = to_real (mu A).
   Proof. rewrite (integral_nonneg_eq mu _ (rind_nonneg A)). exact (ap to_real (lintegral_rind A mA)). Qed.
 
-  Lemma integrable_rind_mult (A : X -> HProp) (mA : is_measurable A) (h : mu A <> infty)
+  Lemma integrable_rind_mult `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu} (A : X -> HProp) (mA : is_measurable A) (h : mu A <> infty)
     (f : X -> R) `{!IsMeasurableMap f} (B : R) (hB : forall x, A x -> Rabs (f x) ≤ B)
     : IsIntegrable mu (fun x => rind A x * f x).
   Proof.
@@ -214,17 +222,13 @@ Section Indicator.
 
 End Indicator.
 
-End Classical.
-
 (** [rind_nonneg] takes excluded middle and univalence once [R] is the
     cuts, which its conclusion does not determine, so [auto] would drop
     a [Hint Resolve] of it. *)
 #[export] Hint Extern 1 (le zero (rind _ _)) => simple apply rind_nonneg : positivity.
 
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
-Example positivity_rind {X : Type} (A : X -> HProp) (x : X)
+Example positivity_rind `{lem : ExcludedMiddle} `{ua : Univalence}
+    {X : Type} (A : X -> HProp) (x : X)
   : 0 ≤ rind A x * rind A x + rind A x.
 Proof. positivity. Qed.
 
@@ -234,7 +238,8 @@ Proof. positivity. Qed.
 
 (** A bounded measurable function is integrable against a finite
     measure, as [rind ⊤ * F]. *)
-Lemma integrable_bounded_finite {Y : Type} `{IsSigmaAlgebra Y}
+Lemma integrable_bounded_finite `{lem : ExcludedMiddle} `{ua : Univalence}
+    {Y : Type} `{IsSigmaAlgebra Y}
   (lam : (Y -> HProp) -> ennreal) `{!IsMeasure lam} (hl : lam ⊤ <> infty)
   (F : Y -> R) `{!IsMeasurableMap F} (B : R) (hB : forall y, Rabs (F y) ≤ B)
   : IsIntegrable lam F.
@@ -243,5 +248,3 @@ Proof.
   refine (transport (IsIntegrable lam) _ i). apply path_forall. intros y.
   rewrite (rind_in ⊤ y tt). cring_paths.
 Qed.
-
-End Classical.

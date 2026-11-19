@@ -155,7 +155,7 @@ Section Upward.
     (** Integrals of functions measurable for [F∞] are the same over [F∞]. *)
     assert (sint_inf : forall (k : X -> R) (mk : @IsMeasurableMap X R Finf _ k) A (a : Finf A),
                @sint _ _ X Finf mu A k = sint mu A k).
-    { intros k mk A a. unfold sint. pose proof (@measurable_rind _ _ X Finf sinf A a) as mr.
+    { intros k mk A a. unfold sint. pose proof (@measurable_rind X Finf sinf _ _ A a) as mr.
       exact (@integral_sub _ _ X Finf sinf H IsSigmaAlgebra0 subinf mu IsMeasure0 _
                (@measurable_real_mult _ _ X Finf sinf _ _ mk mr))^. }
     assert (hgh : forall n A, F n A -> @sint _ _ X Finf mu A (g n) = @sint _ _ X Finf mu A h).

@@ -33,17 +33,13 @@ From Quince.Differential Require Import Chart SmoothPlateau ClosedBall HalfSpace
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** The half-space is closed, so a closed half-ball is compact. *)
 Section HalfBallCompact.
 
   Context {n : nat}.
 
-  Lemma halfspace_closed : @closed _ _ (open_fvec n.+1) (halfspace n).
+  Lemma halfspace_closed `{lem : ExcludedMiddle} `{ua : Univalence}
+      : @closed _ _ (open_fvec n.+1) (halfspace n).
   Proof.
     intros x nx.
     assert (px : 0 < x fin_zero).
@@ -64,7 +60,8 @@ Section HalfBallCompact.
     refine (Rle_lt_trans _ _ _ (Rle_trans _ _ _ q1 q2) q3).
   Qed.
 
-  Lemma half_ball_compact (c : fvec (R := R) n.+1) (r : R)
+  Lemma half_ball_compact `{lem : ExcludedMiddle} `{ua : Univalence}
+      (c : fvec (R := R) n.+1) (r : R)
     : @IsCompact _ (open_fvec n.+1) (half_ball c r).
   Proof.
     exact (@compact_meet_closed _ _ _ (open_fvec n.+1) _ _ (vec_closed_ball_compact c r)
@@ -75,17 +72,17 @@ End HalfBallCompact.
 
 Section HalfBump.
 
-  Context `{PropResizing} {M : Type} `{IsTopology M}
-    `{!IsHausdorff M} {n : nat} {I : Type}
-    (Uc : I -> M -> HProp) (phi : I -> M -> fvec (R := R) n.+1)
-    (psi : I -> fvec (R := R) n.+1 -> M) (Vc : I -> fvec (R := R) n.+1 -> HProp)
-    `{A : !IsHalfAtlas Uc phi psi Vc}.
+  Context `{PropResizing} {M : Type} `{IsTopology M} `{!IsHausdorff M} {n : nat} {I : Type}
+    (Uc : I -> M -> HProp) (phi : I -> M -> fvec (R := R) n.+1) (psi : I -> fvec (R := R) n.+1 -> M)
+    (Vc : I -> fvec (R := R) n.+1 -> HProp).
 
   Local Notation vec := (fvec (R := R) n.+1).
 
   (** * 1. The image of a compact set *)
 
-  Theorem half_image_compact (i : I) (K : vec -> HProp) (cK : @IsCompact _ (open_fvec n.+1) K)
+  Theorem half_image_compact `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{A : !IsHalfAtlas Uc phi psi Vc}
+      (i : I) (K : vec -> HProp) (cK : @IsCompact _ (open_fvec n.+1) K)
     (sK : subset K (Vc i))
     : IsCompact (subset_image (psi i) K).
   Proof.
@@ -105,21 +102,25 @@ Section HalfBump.
   Qed.
 
   (** [ψᵢ] of a closed half-ball. *)
-  Definition half_ball_image (i : I) (c : vec) (r : R) : M -> HProp
+  Definition half_ball_image `{ua : Univalence} (i : I) (c : vec) (r : R) : M -> HProp
     := subset_image (psi i) (half_ball c r).
 
-  Example half_ball_image_at (i : I) (c : vec) (r : R) (z : M)
+  Example half_ball_image_at `{ua : Univalence} (i : I) (c : vec) (r : R) (z : M)
     : half_ball_image i c r z
       = Build_HProp (merely {y : vec & (half_ball c r y * (psi i y = z))%type})
     := idpath.
 
-  Lemma half_ball_image_closed (i : I) (c : vec) (r : R) (sB : subset (half_ball c r) (Vc i))
+  Lemma half_ball_image_closed `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{A : !IsHalfAtlas Uc phi psi Vc}
+      (i : I) (c : vec) (r : R) (sB : subset (half_ball c r) (Vc i))
     : closed (half_ball_image i c r).
   Proof.
     exact (compact_closed_hausdorff _ (half_image_compact i _ (half_ball_compact c r) sB)).
   Qed.
 
-  Lemma half_ball_image_sub (i : I) (c : vec) (r : R) (sB : subset (half_ball c r) (Vc i))
+  Lemma half_ball_image_sub `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{A : !IsHalfAtlas Uc phi psi Vc}
+      (i : I) (c : vec) (r : R) (sB : subset (half_ball c r) (Vc i))
     : subset (half_ball_image i c r) (Uc i).
   Proof.
     intros z hz. strip_truncations. destruct hz as [y [k p]]. destruct p.
@@ -129,46 +130,54 @@ Section HalfBump.
   (** * 2. The plateau *)
 
   (** [1] where [|φᵢ z - c|² ≤ a], [0] off the image of the half-ball of squared radius [r²]. *)
-  Definition half_plateau (i : I) (c : vec) (a r : R) (z : M) : R
+  Definition half_plateau `{lem : ExcludedMiddle} `{ua : Univalence}
+      (i : I) (c : vec) (a r : R) (z : M) : R
     := match LEM (Uc i z) _ with
        | inl _ => ball_plateau c a (r * r) (phi i z)
        | inr _ => 0
        end.
 
-  Example half_plateau_off (i : I) (c : vec) (a r : R) (z : M) (nu : ~ Uc i z)
+  Example half_plateau_off `{lem : ExcludedMiddle} `{ua : Univalence}
+      (i : I) (c : vec) (a r : R) (z : M) (nu : ~ Uc i z)
     : half_plateau i c a r z = 0.
   Proof.
     unfold half_plateau. destruct (LEM (Uc i z) _) as [u | _]; [destruct (nu u) | reflexivity].
   Qed.
 
-  Lemma half_plateau_on (i : I) (c : vec) (a r : R) (z : M) (u : Uc i z)
+  Lemma half_plateau_on `{lem : ExcludedMiddle} `{ua : Univalence}
+      (i : I) (c : vec) (a r : R) (z : M) (u : Uc i z)
     : half_plateau i c a r z = ball_plateau c a (r * r) (phi i z).
   Proof.
     unfold half_plateau. destruct (LEM (Uc i z) _) as [_ | nu]; [reflexivity | destruct (nu u)].
   Qed.
 
-  Lemma half_plateau_nonneg (i : I) (c : vec) (a r : R) (har : a < r * r) (z : M)
+  Lemma half_plateau_nonneg `{lem : ExcludedMiddle} `{ua : Univalence}
+      (i : I) (c : vec) (a r : R) (har : a < r * r) (z : M)
     : 0 ≤ half_plateau i c a r z.
   Proof.
     unfold half_plateau. destruct (LEM (Uc i z) _);
       [exact (ball_plateau_nonneg _ _ _ har _) | exact (Rle_refl 0)].
   Qed.
 
-  Lemma half_plateau_le_one (i : I) (c : vec) (a r : R) (har : a < r * r) (z : M)
+  Lemma half_plateau_le_one `{lem : ExcludedMiddle} `{ua : Univalence}
+      (i : I) (c : vec) (a r : R) (har : a < r * r) (z : M)
     : half_plateau i c a r z ≤ 1.
   Proof.
     unfold half_plateau. destruct (LEM (Uc i z) _);
       [exact (ball_plateau_le_one _ _ _ har _) | exact (Rlt_le_incl _ _ Rlt_0_1)].
   Qed.
 
-  Lemma half_plateau_one (i : I) (c : vec) (a r : R) (har : a < r * r) (z : M) (u : Uc i z)
+  Lemma half_plateau_one `{lem : ExcludedMiddle} `{ua : Univalence}
+      (i : I) (c : vec) (a r : R) (har : a < r * r) (z : M) (u : Uc i z)
     (hz : dot (phi i z - c) (phi i z - c) ≤ a)
     : half_plateau i c a r z = 1.
   Proof.
     rewrite (half_plateau_on i c a r z u). exact (ball_plateau_one c a _ har _ hz).
   Qed.
 
-  Lemma half_plateau_zero (i : I) (c : vec) (a r : R) (z : M) (hz : ~ half_ball_image i c r z)
+  Lemma half_plateau_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{A : !IsHalfAtlas Uc phi psi Vc}
+      (i : I) (c : vec) (a r : R) (z : M) (hz : ~ half_ball_image i c r z)
     : half_plateau i c a r z = 0.
   Proof.
     unfold half_plateau. destruct (LEM (Uc i z) _) as [u | _]; [|reflexivity].
@@ -183,7 +192,8 @@ Section HalfBump.
 
   (** * 3. Smoothness *)
 
-  Theorem half_plateau_smooth (i : I) (c : vec) (a r : R) (har : a < r * r)
+  Theorem half_plateau_smooth `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{A : !IsHalfAtlas Uc phi psi Vc} (i : I) (c : vec) (a r : R) (har : a < r * r)
     (sB : subset (half_ball c r) (Vc i))
     : IsHalfSmoothFunction psi Vc (half_plateau i c a r).
   Proof.
@@ -208,11 +218,13 @@ Section HalfBump.
   (** * 4. Bumps *)
 
   (** A smooth function, [≥ 0], that is [0] off a closed set inside [O]. *)
-  Definition IsHalfBumpIn (O : M -> HProp) (f : M -> R) : Type
+  Definition IsHalfBumpIn `{lem : ExcludedMiddle} `{ua : Univalence}
+      (O : M -> HProp) (f : M -> R) : Type
     := (IsHalfSmoothFunction psi Vc f * (forall z, 0 ≤ f z)
         * merely {K : M -> HProp & (closed K * subset K O * (forall z, ~ K z -> f z = 0))%type})%type.
 
-  Theorem half_plateau_bump (i : I) (c : vec) (a r : R) (har : a < r * r)
+  Theorem half_plateau_bump `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{A : !IsHalfAtlas Uc phi psi Vc} (i : I) (c : vec) (a r : R) (har : a < r * r)
     (sB : subset (half_ball c r) (Vc i))
     : IsHalfBumpIn (Uc i) (half_plateau i c a r).
   Proof.
@@ -223,5 +235,3 @@ Section HalfBump.
   Qed.
 
 End HalfBump.
-
-End Classical.

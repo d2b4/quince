@@ -28,11 +28,6 @@ From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance measurable_ennreal.
 
@@ -43,13 +38,14 @@ Section IntegrableFinite.
   (** * 1. Measurability of the real value *)
 
   (** Where [h] is infinite. *)
-  Definition infinite_set (h : X -> ennreal) : X -> HProp
+  Definition infinite_set `{ua : Univalence} (h : X -> ennreal) : X -> HProp
     := inf_seq (fun n => level_above h (inl (nat_level n))).
 
-  Example infinite_set_at (h : X -> ennreal) (x : X)
+  Example infinite_set_at `{ua : Univalence} (h : X -> ennreal) (x : X)
     : infinite_set h x = Build_HProp (forall n, level_above h (inl (nat_level n)) x) := idpath.
 
-  Lemma infinite_set_iff (h : X -> ennreal) (x : X) : infinite_set h x <-> h x = infty.
+  Lemma infinite_set_iff `{ua : Univalence}
+      (h : X -> ennreal) (x : X) : infinite_set h x <-> h x = infty.
   Proof.
     unfold infinite_set, inf_seq, level_above, complement. cbn. split.
     - destruct (h x) as [[s hs] | []]; intros w; [| reflexivity].
@@ -58,11 +54,13 @@ Section IntegrableFinite.
     - intros e n. rewrite e. exact idmap.
   Qed.
 
-  Lemma measurable_infinite_set (h : X -> ennreal) `{!IsMeasurableMap h}
+  Lemma measurable_infinite_set `{lem : ExcludedMiddle} `{ua : Univalence}
+      (h : X -> ennreal) `{!IsMeasurableMap h}
     : is_measurable (infinite_set h).
   Proof. apply measurable_inf_seq. intros n. exact (measurable_level_above h _). Qed.
 
-  Global Instance measurable_to_real (h : X -> ennreal) `{!IsMeasurableMap h}
+  Global Instance measurable_to_real `{lem : ExcludedMiddle} `{ua : Univalence}
+      (h : X -> ennreal) `{!IsMeasurableMap h}
     : IsMeasurableMap (fun x => to_real (h x)).
   Proof.
     apply measurable_real_of_le. intros t.
@@ -84,9 +82,10 @@ Section IntegrableFinite.
 
   (** * 2. Integrals of the real value *)
 
-  Context (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu}.
+  Context (mu : (X -> HProp) -> ennreal).
 
-  Theorem lintegral_to_real (h : X -> ennreal) `{!IsMeasurableMap h}
+  Theorem lintegral_to_real `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu} (h : X -> ennreal) `{!IsMeasurableMap h}
     (hf : lintegral mu h <> infty)
     : lintegral mu (fun x => of_real (to_real (h x))) = lintegral mu h.
   Proof.
@@ -94,7 +93,8 @@ Section IntegrableFinite.
     exact (ae_mono mu _ _ (fun x ne => of_real_to_real (h x) ne) (ae_finite_of_lintegral mu h hf)).
   Qed.
 
-  Lemma integrable_to_real (h : X -> ennreal) `{!IsMeasurableMap h}
+  Lemma integrable_to_real `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu} (h : X -> ennreal) `{!IsMeasurableMap h}
     (hf : lintegral mu h <> infty)
     : IsIntegrable mu (fun x => to_real (h x)).
   Proof.
@@ -103,7 +103,8 @@ Section IntegrableFinite.
     rewrite (lintegral_to_real h hf). exact hf.
   Qed.
 
-  Theorem integral_to_real (h : X -> ennreal) `{!IsMeasurableMap h}
+  Theorem integral_to_real `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu} (h : X -> ennreal) `{!IsMeasurableMap h}
     (hf : lintegral mu h <> infty)
     : integral mu (fun x => to_real (h x)) = to_real (lintegral mu h).
   Proof.
@@ -112,5 +113,3 @@ Section IntegrableFinite.
   Qed.
 
 End IntegrableFinite.
-
-End Classical.

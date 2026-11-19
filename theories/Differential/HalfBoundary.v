@@ -37,18 +37,14 @@ From Quince.Differential Require Import C1On HalfSpace HalfJacobian HalfAtlas.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section Boundary.
 
   Context `{Funext}.
 
   (** * 1. Smooth inverses preserve the boundary *)
 
-  Lemma hashalfjacobian_identity {n : nat} (A : fvec (R := R) n.+1 -> HProp)
+  Lemma hashalfjacobian_identity `{lem : ExcludedMiddle} `{ua : Univalence}
+      {n : nat} (A : fvec (R := R) n.+1 -> HProp)
     (f : fvec (R := R) n.+1 -> fvec (R := R) n.+1) (y : fvec (R := R) n.+1)
     (e : forall z, A z -> f z = z)
     : HasHalfJacobian A f y (identity_matrix n.+1).
@@ -58,7 +54,8 @@ Section Boundary.
     exact (deriv_linear (matrix_apply (identity_matrix n.+1)) y).
   Qed.
 
-  Theorem half_inverse_boundary {n : nat} (A B : fvec (R := R) n.+1 -> HProp)
+  Theorem half_inverse_boundary `{lem : ExcludedMiddle} `{ua : Univalence}
+      {n : nat} (A B : fvec (R := R) n.+1 -> HProp)
     (oA : IsOpenHalf A) (oB : IsOpenHalf B) (h k : fvec (R := R) n.+1 -> fvec (R := R) n.+1)
     (sh : IsSmoothHalf A h) (sk : IsSmoothHalf B k)
     (hAB : forall x, A x -> B (h x)) (hBA : forall y, B y -> A (k y))
@@ -120,9 +117,10 @@ Section Boundary.
 
   Context {M : Type} `{Open M} {n : nat} {I : Type} (Uc : I -> M -> HProp)
     (phi : I -> M -> fvec (R := R) n.+1) (psi : I -> fvec (R := R) n.+1 -> M)
-    (Vc : I -> fvec (R := R) n.+1 -> HProp) `{!IsHalfAtlas Uc phi psi Vc}.
+    (Vc : I -> fvec (R := R) n.+1 -> HProp).
 
-  Theorem half_transition_boundary (i j : I) (y : fvec (R := R) n.+1)
+  Theorem half_transition_boundary `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsHalfAtlas0 : !IsHalfAtlas Uc phi psi Vc} (i j : I) (y : fvec (R := R) n.+1)
     (hy : half_transition_dom Uc psi Vc i j y) (y0 : y fin_zero = 0)
     : half_transition_map phi psi i j y fin_zero = 0.
   Proof.
@@ -133,7 +131,8 @@ Section Boundary.
              (half_transition_inverse Uc phi psi Vc i j) y hy y0).
   Qed.
 
-  Theorem half_transition_boundary_iff (i j : I) (y : fvec (R := R) n.+1)
+  Theorem half_transition_boundary_iff `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsHalfAtlas0 : !IsHalfAtlas Uc phi psi Vc} (i j : I) (y : fvec (R := R) n.+1)
     (hy : half_transition_dom Uc psi Vc i j y)
     : half_transition_map phi psi i j y fin_zero = 0 <-> y fin_zero = 0.
   Proof.
@@ -153,7 +152,8 @@ Section Boundary.
     : boundary_point x = Build_HProp (merely {i : I & prod (Uc i x) (phi i x fin_zero = 0)})
     := idpath.
 
-  Theorem boundary_point_chart (i : I) (x : M) (u : Uc i x)
+  Theorem boundary_point_chart `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsHalfAtlas0 : !IsHalfAtlas Uc phi psi Vc} (i : I) (x : M) (u : Uc i x)
     : boundary_point x <-> phi i x fin_zero = 0.
   Proof.
     split.
@@ -176,7 +176,7 @@ Section Model.
 
   Context `{Funext} (n : nat).
 
-  Example boundary_point_model (x : half_model n)
+  Example boundary_point_model `{lem : ExcludedMiddle} `{ua : Univalence} (x : half_model n)
     : boundary_point (I := Unit) (fun _ (_ : half_model n) => Build_HProp Unit) (fun _ => pr1) x
       <-> x.1 fin_zero = 0.
   Proof.
@@ -186,5 +186,3 @@ Section Model.
   Qed.
 
 End Model.
-
-End Classical.

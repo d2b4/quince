@@ -38,17 +38,11 @@ From Quince.Differential Require Import SmoothOn SmoothLocal Chart Atlas Forms P
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section Reading.
 
-  Context {M : Type} `{Open M} {n : nat} {I : Type}
-    (Uc : I -> M -> HProp) (phi : I -> M -> fvec (R := R) n.+1)
-    (psi : I -> fvec (R := R) n.+1 -> M) (Vc : I -> fvec (R := R) n.+1 -> HProp)
-    `{A : !IsHalfAtlas Uc phi psi Vc}.
+  Context {M : Type} `{Open M} {n : nat} {I : Type} (Uc : I -> M -> HProp)
+    (phi : I -> M -> fvec (R := R) n.+1) (psi : I -> fvec (R := R) n.+1 -> M)
+    (Vc : I -> fvec (R := R) n.+1 -> HProp).
 
   Local Notation bdom := (boundary_dom Uc phi).
   Local Notation chi := (boundary_phi Uc phi).
@@ -69,7 +63,7 @@ Section Reading.
     : boundary_reading w c t v = w c.1 (fprepend 0 t) (fun a => fprepend 0 (v a))
     := idpath.
 
-  Global Instance ismodulehom_fprepend {l : nat}
+  Global Instance ismodulehom_fprepend `{ua : Univalence} {l : nat}
     : IsModuleHom (R := R) (fun t : fvec (R := R) l => fprepend (0 : R) t).
   Proof.
     constructor.
@@ -77,7 +71,7 @@ Section Reading.
     - exact fprepend_scalar.
   Qed.
 
-  Theorem isformon_boundary_reading {k : nat} (w : half_form (I := I) (n := n) k)
+  Theorem isformon_boundary_reading `{ua : Univalence} {k : nat} (w : half_form (I := I) (n := n) k)
     (hw : IsHalfForm Uc phi psi Vc w) (c : boundary_index Uc phi)
     : IsFormOn (cod c) (boundary_reading w c).
   Proof.
@@ -92,7 +86,8 @@ Section Reading.
 
   (** A half Jacobian at a boundary point keeps the vectors [(0, v)]: its top row vanishes off the
       first place, and the rest is the Jacobian on the boundary. *)
-  Lemma matrix_apply_prepend (c d : boundary_index Uc phi) (t : fvec (R := R) n)
+  Lemma matrix_apply_prepend `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{A : !IsHalfAtlas Uc phi psi Vc} (c d : boundary_index Uc phi) (t : fvec (R := R) n)
     (ht : TransitionJacobian.transition_dom bdom theta cod c d t) (J : matrix (R := R) n.+1 n.+1)
     (hJ : HasHalfJacobian (hdom c.1 d.1) (tau c.1 d.1) (fprepend 0 t) J) (v : fvec (R := R) n)
     : matrix_apply J (fprepend 0 v)
@@ -122,7 +117,8 @@ Section Reading.
   Qed.
 
   (** [τ] at [(0, t)] is [(0, τ' t)], for the transition [τ'] of the boundary. *)
-  Lemma tau_prepend (c d : boundary_index Uc phi) (t : fvec (R := R) n)
+  Lemma tau_prepend `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{A : !IsHalfAtlas Uc phi psi Vc} (c d : boundary_index Uc phi) (t : fvec (R := R) n)
     (ht : TransitionJacobian.transition_dom bdom theta cod c d t)
     : tau c.1 d.1 (fprepend 0 t) = fprepend 0 (transition_map chi theta c d t).
   Proof.
@@ -133,7 +129,8 @@ Section Reading.
     rewrite (boundary_psi_on Uc phi psi Vc c t (fst ht)). reflexivity.
   Qed.
 
-  Theorem boundary_reading_transition {k : nat} (w : half_form (I := I) (n := n) k)
+  Theorem boundary_reading_transition `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{A : !IsHalfAtlas Uc phi psi Vc} {k : nat} (w : half_form (I := I) (n := n) k)
     (hw : IsHalfForm Uc phi psi Vc w) (c d : boundary_index Uc phi) (t : fvec (R := R) n)
     (ht : TransitionJacobian.transition_dom bdom theta cod c d t) (v : Fin k -> fvec (R := R) n)
     : boundary_reading w c t v
@@ -155,11 +152,9 @@ End Reading.
 
 Section BoundaryForm.
 
-  Context `{PropResizing} {M : Type} `{IsTopology M}
-    `{!IsHausdorff M} {n : nat} {I : Type}
-    (Uc : I -> M -> HProp) (phi : I -> M -> fvec (R := R) n.+1)
-    (psi : I -> fvec (R := R) n.+1 -> M) (Vc : I -> fvec (R := R) n.+1 -> HProp)
-    `{A : !IsHalfAtlas Uc phi psi Vc}.
+  Context `{PropResizing} {M : Type} `{IsTopology M} `{!IsHausdorff M} {n : nat} {I : Type}
+    (Uc : I -> M -> HProp) (phi : I -> M -> fvec (R := R) n.+1) (psi : I -> fvec (R := R) n.+1 -> M)
+    (Vc : I -> fvec (R := R) n.+1 -> HProp).
 
   Local Notation bdom := (boundary_dom Uc phi).
   Local Notation chi := (boundary_phi Uc phi).
@@ -169,18 +164,22 @@ Section BoundaryForm.
   Local Notation index := (boundary_index Uc phi).
   Local Notation tchart := (tangent_space_chart bdom chi theta cod).
 
-  #[local] Instance istopology_space : IsTopology space := istopology_sub (boundary_point Uc phi).
+  #[local] Instance istopology_space `{ua : Univalence}
+      : IsTopology space := istopology_sub (boundary_point Uc phi).
   #[local] Instance ishausdorff_space : IsHausdorff space := ishausdorff_boundary Uc phi.
   #[local] Existing Instances plus_tangent scalar_tangent.
 
   (** * 3. The form on the boundary atlas *)
 
   (** The reading in chart [c], on the components of the tangent vectors. *)
-  Definition boundary_read {k : nat} (w : half_form (I := I) (n := n) k) (c : index) (p : space)
+  Definition boundary_read `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{A : !IsHalfAtlas Uc phi psi Vc}
+      {k : nat} (w : half_form (I := I) (n := n) k) (c : index) (p : space)
     (u : bdom c p) (X : Fin k -> tangent_space theta cod p) : R
     := boundary_reading Uc phi w c (chi c p) (fun a => tchart c p u (X a)).
 
-  Theorem boundary_read_chart {k : nat} (w : half_form (I := I) (n := n) k)
+  Theorem boundary_read_chart `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{A : !IsHalfAtlas Uc phi psi Vc} {k : nat} (w : half_form (I := I) (n := n) k)
     (hw : IsHalfForm Uc phi psi Vc w) (c d : index) (p : space) (u : bdom c p) (u' : bdom d p)
     (X : Fin k -> tangent_space theta cod p)
     : boundary_read w c p u X = boundary_read w d p u' X.
@@ -196,11 +195,13 @@ Section BoundaryForm.
   Qed.
 
   (** The value, as the one number that every boundary chart at [p] gives. *)
-  Definition BoundaryValue {k : nat} (w : half_form (I := I) (n := n) k) (p : space)
+  Definition BoundaryValue `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{A : !IsHalfAtlas Uc phi psi Vc} {k : nat} (w : half_form (I := I) (n := n) k) (p : space)
     (X : Fin k -> tangent_space theta cod p) : Type
     := {r : R & forall (c : index) (u : bdom c p), r = boundary_read w c p u X}.
 
-  Global Instance ishprop_boundaryvalue {k : nat} (w : half_form (I := I) (n := n) k) (p : space)
+  Global Instance ishprop_boundaryvalue `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{A : !IsHalfAtlas Uc phi psi Vc} {k : nat} (w : half_form (I := I) (n := n) k) (p : space)
     (X : Fin k -> tangent_space theta cod p) : IsHProp (BoundaryValue w p X).
   Proof.
     apply hprop_allpath. intros [r hr] [r' hr'].
@@ -210,7 +211,8 @@ Section BoundaryForm.
     exact (hr c u @ (hr' c u)^).
   Qed.
 
-  Definition boundary_value {k : nat} (w : half_form (I := I) (n := n) k)
+  Definition boundary_value `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{A : !IsHalfAtlas Uc phi psi Vc} {k : nat} (w : half_form (I := I) (n := n) k)
     (hw : IsHalfForm Uc phi psi Vc w) (p : space) (X : Fin k -> tangent_space theta cod p)
     : BoundaryValue w p X
     := Trunc_rec (fun c : {c : index & bdom c p} =>
@@ -219,24 +221,29 @@ Section BoundaryForm.
          (atlas_cover (IsSmoothAtlas := issmoothatlas_boundary Uc phi psi Vc) p).
 
   (** Michor's [i* ω]. *)
-  Definition boundary_form {k : nat} (w : half_form (I := I) (n := n) k)
+  Definition boundary_form `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{A : !IsHalfAtlas Uc phi psi Vc} {k : nat} (w : half_form (I := I) (n := n) k)
     (hw : IsHalfForm Uc phi psi Vc w) : manifold_form theta cod k
     := fun p X => (boundary_value w hw p X).1.
 
-  Lemma boundary_form_chart {k : nat} (w : half_form (I := I) (n := n) k)
+  Lemma boundary_form_chart `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{A : !IsHalfAtlas Uc phi psi Vc} {k : nat} (w : half_form (I := I) (n := n) k)
     (hw : IsHalfForm Uc phi psi Vc w) (c : index) (p : space) (u : bdom c p)
     (X : Fin k -> tangent_space theta cod p)
     : boundary_form w hw p X = boundary_read w c p u X.
   Proof. exact ((boundary_value w hw p X).2 c u). Qed.
 
-  Local Lemma tchart_chart_vector (c : index) (p : space) (u u' : bdom c p) (x : fvec (R := R) n)
+  Local Lemma tchart_chart_vector `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{A : !IsHalfAtlas Uc phi psi Vc}
+      (c : index) (p : space) (u u' : bdom c p) (x : fvec (R := R) n)
     : tchart c p u (chart_vector bdom chi theta cod c p u' x) = x.
   Proof.
     destruct (path_ishprop u' u). exact (eisretr (tchart c p u') x).
   Qed.
 
   (** Its reading in a boundary chart is the slice of the reading of [ω]. *)
-  Theorem chart_form_boundary_form {k : nat} (w : half_form (I := I) (n := n) k)
+  Theorem chart_form_boundary_form `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{A : !IsHalfAtlas Uc phi psi Vc} {k : nat} (w : half_form (I := I) (n := n) k)
     (hw : IsHalfForm Uc phi psi Vc w) (c : index) (t : fvec (R := R) n) (ht : cod c t)
     (v : Fin k -> fvec (R := R) n)
     : chart_form bdom chi theta cod (boundary_form w hw) c t v = boundary_reading Uc phi w c t v.
@@ -249,7 +256,8 @@ Section BoundaryForm.
     exact (tchart_chart_vector c _ _ _ (v a)).
   Qed.
 
-  Theorem ismanifoldform_boundary_form {k : nat} (w : half_form (I := I) (n := n) k)
+  Theorem ismanifoldform_boundary_form `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{A : !IsHalfAtlas Uc phi psi Vc} {k : nat} (w : half_form (I := I) (n := n) k)
     (hw : IsHalfForm Uc phi psi Vc w) : IsManifoldForm theta cod (boundary_form w hw).
   Proof.
     intro p.
@@ -274,7 +282,8 @@ Section BoundaryForm.
       exact (alternating_eq (boundary_reading Uc phi w c (chi c p)) (fun d => cv (X d)) a b q (ap cv ev)).
   Qed.
 
-  Theorem issmoothform_boundary_form {k : nat} (w : half_form (I := I) (n := n) k)
+  Theorem issmoothform_boundary_form `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{A : !IsHalfAtlas Uc phi psi Vc} {k : nat} (w : half_form (I := I) (n := n) k)
     (hw : IsHalfForm Uc phi psi Vc w) (hs : IsSmoothHalfForm Vc w)
     : IsSmoothForm bdom chi theta cod (boundary_form w hw).
   Proof.
@@ -294,7 +303,8 @@ Section BoundaryForm.
 
   (** * 4. Sums and support *)
 
-  Theorem boundary_form_plus {k : nat} (a b : half_form (I := I) (n := n) k)
+  Theorem boundary_form_plus `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{A : !IsHalfAtlas Uc phi psi Vc} {k : nat} (a b : half_form (I := I) (n := n) k)
     (ha : IsHalfForm Uc phi psi Vc a) (hb : IsHalfForm Uc phi psi Vc b)
     (hc : IsHalfForm Uc phi psi Vc (hform_plus a b)) (p : space)
     (X : Fin k -> tangent_space theta cod p)
@@ -309,7 +319,8 @@ Section BoundaryForm.
   Qed.
 
   (** [i* ω] vanishes at a point where [ω] does. *)
-  Theorem issupportedin_boundary_form {k : nat} (w : half_form (I := I) (n := n) k)
+  Theorem issupportedin_boundary_form `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{A : !IsHalfAtlas Uc phi psi Vc} {k : nat} (w : half_form (I := I) (n := n) k)
     (hw : IsHalfForm Uc phi psi Vc w) (K : M -> HProp) (hK : IsHalfSupportedIn psi Vc w K)
     : IsSupportedIn theta cod (boundary_form w hw) (fun p => K p.1).
   Proof.
@@ -325,7 +336,8 @@ Section BoundaryForm.
   Qed.
 
   (** The boundary is closed: off it, a chart reads [x₀ < 0]. *)
-  Theorem closed_boundary_point : closed (boundary_point Uc phi).
+  Theorem closed_boundary_point `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{A : !IsHalfAtlas Uc phi psi Vc} : closed (boundary_point Uc phi).
   Proof.
     pose proof (isopenvec_half_interior (halfspace n) (isopenhalf_halfspace n)) as oW.
     set (W := half_interior (halfspace n)) in oW.
@@ -346,7 +358,8 @@ Section BoundaryForm.
   Qed.
 
   (** Michor's [∫_{∂M} i* ω] is defined: [i* ω] has compact support, as [ω] has. *)
-  Theorem iscompactlysupported_boundary_form (w : half_form (I := I) (n := n) n)
+  Theorem iscompactlysupported_boundary_form `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{A : !IsHalfAtlas Uc phi psi Vc} (w : half_form (I := I) (n := n) n)
     (hw : IsHalfForm Uc phi psi Vc w) (hc : IsCompactlySupportedHalf psi Vc w)
     : IsCompactlySupported theta cod (boundary_form w hw).
   Proof.
@@ -356,5 +369,3 @@ Section BoundaryForm.
   Qed.
 
 End BoundaryForm.
-
-End Classical.

@@ -35,18 +35,13 @@ From Quince.Probability Require Import BinomialMoments.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section Bernstein.
 
   Context `{Funext}.
 
   (** * 1. Bernstein polynomials are polynomial functions *)
 
-  Lemma binp_polyfun (n k : nat) : IsPolyFun (fun x => binp x n k).
+  Lemma binp_polyfun `{ua : Univalence} (n k : nat) : IsPolyFun (fun x => binp x n k).
   Proof.
     revert k. induction n as [| n IH]; intros [| k].
     - exact (polyfun_const 1).
@@ -56,12 +51,14 @@ Section Bernstein.
                (polyfun_mult _ _ (polyfun_minus _ _ (polyfun_const 1) polyfun_id) (IH (S k)))).
   Qed.
 
-  Definition bernstein (f : R -> R) (n : nat) (x : R) : R
+  Definition bernstein `{lem : ExcludedMiddle} `{ua : Univalence} (f : R -> R) (n : nat) (x : R) : R
     := bin_expect x n (fun k => f (INR k / INR n)).
 
-  Example bernstein_0 (f : R -> R) (x : R) : bernstein f 0 x = 0 + f (0 / 0) * 1 := idpath.
+  Example bernstein_0 `{lem : ExcludedMiddle} `{ua : Univalence}
+      (f : R -> R) (x : R) : bernstein f 0 x = 0 + f (0 / 0) * 1 := idpath.
 
-  Theorem bernstein_polyfun (f : R -> R) (n : nat) : IsPolyFun (bernstein f n).
+  Theorem bernstein_polyfun `{lem : ExcludedMiddle} `{ua : Univalence}
+      (f : R -> R) (n : nat) : IsPolyFun (bernstein f n).
   Proof.
     exact (polyfun_sum (fun k x => f (INR k / INR n) * binp x n k)
              (fun k => polyfun_scal _ _ (binp_polyfun n k)) n).
@@ -71,13 +68,14 @@ Section Bernstein.
 
   Context (x : R) (x0 : 0 ≤ x) (x1 : x ≤ 1).
 
-  Lemma bin_expect_le (n : nat) (g h : nat -> R) (e : forall k, (k <= n)%nat -> g k ≤ h k)
+  Lemma bin_expect_le `{ua : Univalence}
+      (n : nat) (g h : nat -> R) (e : forall k, (k <= n)%nat -> g k ≤ h k)
     : bin_expect x n g ≤ bin_expect x n h.
   Proof.
     apply sum_Rle. intros k hk. exact (Rmult_le_compat_r _ _ _ (binp_nonneg x x0 x1 n k) (e k hk)).
   Qed.
 
-  Lemma bin_expect_minus_const (n : nat) (g : nat -> R) (c : R)
+  Lemma bin_expect_minus_const `{ua : Univalence} (n : nat) (g : nat -> R) (c : R)
     : bin_expect x n (fun k => g k - c) = bin_expect x n g - c.
   Proof.
     transitivity (bin_expect x n g + - c * bin_expect x n (fun _ => 1)).
@@ -85,7 +83,7 @@ Section Bernstein.
     - rewrite bin_total. cring_paths.
   Qed.
 
-  Lemma bin_expect_sq_dev (m : nat)
+  Lemma bin_expect_sq_dev `{lem : ExcludedMiddle} `{ua : Univalence} (m : nat)
     : bin_expect x (S m) (fun k => (INR k / INR (S m) - x) * (INR k / INR (S m) - x))
       = x * (1 - x) / INR (S m).
   Proof.
@@ -99,16 +97,18 @@ Section Bernstein.
 
   (** * 3. The error bound *)
 
-  Context (f : R -> R) (M : R) (hM : forall y, 0 ≤ y -> y ≤ 1 -> Rabs (f y) ≤ M)
-    (eps d : R) (d0 : 0 < d) (hd : modulus_upto f 0 1 eps d).
+  Context (f : R -> R) (M : R) (eps d : R) (d0 : 0 < d).
 
-  Lemma eps_nonneg : 0 ≤ eps.
+  Lemma eps_nonneg `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hd : modulus_upto f 0 1 eps d) : 0 ≤ eps.
   Proof.
     pose proof (hd x x x0 x1 x0 x1) as c. rewrite !Rdist_eq in c. exact (Rlt_le_incl _ _ (c d0)).
   Qed.
 
   (** Near [x] the modulus bounds the difference; far from it, [2 M] does. *)
-  Lemma near_or_far (y : R) (y0 : 0 ≤ y) (y1 : y ≤ 1)
+  Lemma near_or_far `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hM : forall y, 0 ≤ y -> y ≤ 1 -> Rabs (f y) ≤ M) (hd : modulus_upto f 0 1 eps d)
+      (y : R) (y0 : 0 ≤ y) (y1 : y ≤ 1)
     : Rabs (f y - f x) ≤ eps + 2 * M / (d * d) * ((y - x) * (y - x)).
   Proof.
     pose proof (Rle_trans _ _ _ (Rabs_pos _) (hM x x0 x1)) as M0.
@@ -128,11 +128,12 @@ Section Bernstein.
       pose proof (Rmult_le_compat_l _ _ _ K0 s) as u.
       assert (e : 2 * M / (d * d) * (d * d) = 2 * M).
       { cfield_paths. exact (Rlt_neq _ d0). }
-      rewrite e in u. pose proof eps_nonneg. linarith.
+      rewrite e in u. pose proof (eps_nonneg hd). linarith.
     - pose proof (hd y x y0 y1 x0 x1 near) as c. unfold Rdist in c. linarith.
   Qed.
 
-  Theorem bernstein_error (m : nat)
+  Theorem bernstein_error `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hM : forall y, 0 ≤ y -> y ≤ 1 -> Rabs (f y) ≤ M) (hd : modulus_upto f 0 1 eps d) (m : nat)
     : Rabs (bernstein f (S m) x - f x) ≤ eps + 2 * M / (d * d) / INR (S m).
   Proof.
     pose (K := 2 * M / (d * d)). change (Rabs (bernstein f (S m) x - f x) ≤ eps + K / INR (S m)).
@@ -152,7 +153,7 @@ Section Bernstein.
         assert (e : INR (S m) * / INR (S m) = 1) by (cfield_paths; exact (Rlt_neq _ n0)).
         rewrite e in q. exact q. }
       assert (e : eps * 1 = eps) by cring_paths. rewrite e.
-      exact (near_or_far _ y0 y1). }
+      exact (near_or_far hM hd _ y0 y1). }
     assert (sm : bin_expect x (S m) (fun k => eps * 1 + K * s k)
                  = eps + K * (x * (1 - x) / INR (S m))).
     { rewrite (bin_expect_plus x (S m) (fun _ => eps * 1) (fun k => K * s k)),
@@ -182,5 +183,3 @@ Section Bernstein.
   Qed.
 
 End Bernstein.
-
-End Classical.

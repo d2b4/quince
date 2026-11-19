@@ -42,26 +42,21 @@ From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 
 Section CondExpL1Laws.
 
-  Context `{HasTrChoice 0 nat} {X : Type} `{Measurable X}
-    `{!IsSigmaAlgebra X} (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu}
-    (hfin : forall U, mu U <> infty)
-    (G : (X -> HProp) -> Type) (sG : @IsSigmaAlgebra X G) (sub : forall U, G U -> is_measurable U).
+  Context `{HasTrChoice 0 nat} {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
+    (mu : (X -> HProp) -> ennreal) (hfin : forall U, mu U <> infty) (G : (X -> HProp) -> Type)
+    (sG : @IsSigmaAlgebra X G) (sub : forall U, G U -> is_measurable U).
 
   Local Notation E := (cond_exp1 mu hfin G sG sub).
   Local Notation lplus := (lp_plus mu 1 (Rle_refl 1)).
 
   (** * 1. Linearity *)
 
-  Lemma set_int_plus (A : X -> HProp) (mA : is_measurable A) (u v : Lp mu 1)
+  Lemma set_int_plus `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu} (A : X -> HProp) (mA : is_measurable A) (u v : Lp mu 1)
     : set_int mu A (lplus u v) = set_int mu A u + set_int mu A v.
   Proof.
     revert u v. srapply Quotient_ind2_hprop. intros f g.
@@ -73,7 +68,8 @@ Section CondExpL1Laws.
     apply ap. apply path_forall. intros x. cring_paths.
   Qed.
 
-  Lemma set_int_scal (A : X -> HProp) (mA : is_measurable A) (c : R) (u : Lp mu 1)
+  Lemma set_int_scal `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu} (A : X -> HProp) (mA : is_measurable A) (c : R) (u : Lp mu 1)
     : set_int mu A (lp_scal mu 1 c u) = c * set_int mu A u.
   Proof.
     revert u. srapply Quotient_ind_hprop. intros f.
@@ -83,7 +79,9 @@ Section CondExpL1Laws.
     apply ap. apply path_forall. intros x. cring_paths.
   Qed.
 
-  Lemma set_int_neg (A : X -> HProp) (u : Lp mu 1) : set_int mu A (lp_neg mu 1 u) = - set_int mu A u.
+  Lemma set_int_neg `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu}
+      (A : X -> HProp) (u : Lp mu 1) : set_int mu A (lp_neg mu 1 u) = - set_int mu A u.
   Proof.
     revert u. srapply Quotient_ind_hprop. intros f.
     change (integral mu (fun x => - f x * rind A x) = - integral mu (fun x => f x * rind A x)).
@@ -91,26 +89,31 @@ Section CondExpL1Laws.
     apply ap. apply path_forall. intros x. cring_paths.
   Qed.
 
-  Lemma l1_sub_plus (u v : Lp mu 1) (hu : l1_sub mu G u) (hv : l1_sub mu G v)
+  Lemma l1_sub_plus `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu} (u v : Lp mu 1) (hu : l1_sub mu G u) (hv : l1_sub mu G v)
     : l1_sub mu G (lplus u v).
   Proof.
     strip_truncations. destruct hu as [f [mf ef]], hv as [g [mg eg]]. destruct ef, eg.
     exact (tr (lpf_plus mu 1 (Rle_refl 1) f g; (measurable_real_plus (H := G) f g, idpath))).
   Qed.
 
-  Lemma l1_sub_scal (c : R) (u : Lp mu 1) (hu : l1_sub mu G u) : l1_sub mu G (lp_scal mu 1 c u).
+  Lemma l1_sub_scal `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu}
+      (c : R) (u : Lp mu 1) (hu : l1_sub mu G u) : l1_sub mu G (lp_scal mu 1 c u).
   Proof.
     strip_truncations. destruct hu as [f [mf ef]]. destruct ef.
     exact (tr (lpf_scal mu 1 c f; (measurable_real_scal (H := G) c f, idpath))).
   Qed.
 
-  Lemma l1_sub_neg (u : Lp mu 1) (hu : l1_sub mu G u) : l1_sub mu G (lp_neg mu 1 u).
+  Lemma l1_sub_neg `{lem : ExcludedMiddle} `{ua : Univalence}
+      (u : Lp mu 1) (hu : l1_sub mu G u) : l1_sub mu G (lp_neg mu 1 u).
   Proof.
     strip_truncations. destruct hu as [f [mf ef]]. destruct ef.
     exact (tr (lpf_neg mu 1 f; (measurable_real_opp (H := G) f, idpath))).
   Qed.
 
-  Theorem cond_exp1_plus (u v : Lp mu 1) : E (lplus u v) = lplus (E u) (E v).
+  Theorem cond_exp1_plus `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu} (u v : Lp mu 1) : E (lplus u v) = lplus (E u) (E v).
   Proof.
     pose proof (cond_exp1_spec mu hfin G sG sub u) as [su pu].
     pose proof (cond_exp1_spec mu hfin G sG sub v) as [sv pv].
@@ -118,14 +121,17 @@ Section CondExpL1Laws.
     rewrite !(set_int_plus A (sub A gA)), (pu A gA), (pv A gA). reflexivity.
   Qed.
 
-  Theorem cond_exp1_scal (c : R) (u : Lp mu 1) : E (lp_scal mu 1 c u) = lp_scal mu 1 c (E u).
+  Theorem cond_exp1_scal `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu}
+      (c : R) (u : Lp mu 1) : E (lp_scal mu 1 c u) = lp_scal mu 1 c (E u).
   Proof.
     pose proof (cond_exp1_spec mu hfin G sG sub u) as [su pu].
     apply cond_exp1_unique. split; [exact (l1_sub_scal _ _ su) |]. intros A gA.
     rewrite !(set_int_scal A (sub A gA)), (pu A gA). reflexivity.
   Qed.
 
-  Theorem cond_exp1_neg (u : Lp mu 1) : E (lp_neg mu 1 u) = lp_neg mu 1 (E u).
+  Theorem cond_exp1_neg `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu} (u : Lp mu 1) : E (lp_neg mu 1 u) = lp_neg mu 1 (E u).
   Proof.
     pose proof (cond_exp1_spec mu hfin G sG sub u) as [su pu].
     apply cond_exp1_unique. split; [exact (l1_sub_neg _ su) |]. intros A gA.
@@ -134,13 +140,16 @@ Section CondExpL1Laws.
 
   (** * 2. Non-negativity and monotonicity *)
 
-  Definition l1_nonneg (u : Lp mu 1) : HProp
+  Definition l1_nonneg `{lem : ExcludedMiddle} `{ua : Univalence} (u : Lp mu 1) : HProp
     := Build_HProp (merely {f : LpFun mu 1 & (ae mu (fun x => 0 ≤ f x) * (lp_class mu 1 f = u))%type}).
 
-  Example l1_nonneg_class (f : LpFun mu 1) (h : forall x, 0 ≤ f x) : l1_nonneg (lp_class mu 1 f)
+  Example l1_nonneg_class `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu}
+      (f : LpFun mu 1) (h : forall x, 0 ≤ f x) : l1_nonneg (lp_class mu 1 f)
     := tr (f; (ae_of_all mu _ h, idpath)).
 
-  Theorem cond_exp1_nonneg (u : Lp mu 1) (h : l1_nonneg u) : l1_nonneg (E u).
+  Theorem cond_exp1_nonneg `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu} (u : Lp mu 1) (h : l1_nonneg u) : l1_nonneg (E u).
   Proof.
     strip_truncations. destruct h as [f [hf ef]]. destruct ef.
     pose proof (cond_exp1_spec mu hfin G sG sub (lp_class mu 1 f)) as [su pu].
@@ -154,7 +163,8 @@ Section CondExpL1Laws.
     exact (Rmult_le_pos _ _ l (rind_nonneg A x)).
   Qed.
 
-  Theorem cond_exp1_mono (u v : Lp mu 1) (h : l1_nonneg (lplus v (lp_neg mu 1 u)))
+  Theorem cond_exp1_mono `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu} (u v : Lp mu 1) (h : l1_nonneg (lplus v (lp_neg mu 1 u)))
     : l1_nonneg (lplus (E v) (lp_neg mu 1 (E u))).
   Proof.
     rewrite <- cond_exp1_neg, <- cond_exp1_plus. exact (cond_exp1_nonneg _ h).
@@ -162,7 +172,8 @@ Section CondExpL1Laws.
 
   (** * 3. The integral and the [L¹] norm *)
 
-  Theorem cond_exp1_integral (f g : LpFun mu 1) (hg : lp_class mu 1 g = E (lp_class mu 1 f))
+  Theorem cond_exp1_integral `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu} (f g : LpFun mu 1) (hg : lp_class mu 1 g = E (lp_class mu 1 f))
     : integral mu g = integral mu f.
   Proof.
     pose proof (cond_exp1_spec mu hfin G sG sub (lp_class mu 1 f)) as [su pu].
@@ -173,7 +184,8 @@ Section CondExpL1Laws.
     rewrite !et in q. exact q.
   Qed.
 
-  Theorem cond_exp1_norm_le (u : Lp mu 1) : lp_qnorm mu 1 (E u) ≤ lp_qnorm mu 1 u.
+  Theorem cond_exp1_norm_le `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu} (u : Lp mu 1) : lp_qnorm mu 1 (E u) ≤ lp_qnorm mu 1 u.
   Proof.
     revert u. srapply Quotient_ind_hprop. intros f.
     pose proof (cond_exp1_spec mu hfin G sG sub (lp_class mu 1 f)) as [su pu].
@@ -210,7 +222,8 @@ Section CondExpL1Laws.
 
   (** * 4. Constants and the tower law *)
 
-  Theorem cond_exp1_const (c : R)
+  Theorem cond_exp1_const `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu} (c : R)
     : E (lp_class mu 1 (lpf_l1 mu hfin (lpf_const mu hfin c)))
       = lp_class mu 1 (lpf_l1 mu hfin (lpf_const mu hfin c)).
   Proof.
@@ -221,7 +234,8 @@ Section CondExpL1Laws.
   Context (K : (X -> HProp) -> Type) (sK : @IsSigmaAlgebra X K) (subK : forall U, K U -> is_measurable U)
     (KG : forall U, K U -> G U).
 
-  Theorem cond_exp1_tower (u : Lp mu 1)
+  Theorem cond_exp1_tower `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu} (u : Lp mu 1)
     : cond_exp1 mu hfin K sK subK (E u) = cond_exp1 mu hfin K sK subK u.
   Proof.
     pose proof (cond_exp1_spec mu hfin K sK subK u) as [sk pk].
@@ -229,7 +243,8 @@ Section CondExpL1Laws.
     apply cond_exp1_unique. split; [exact sk |]. intros A kA. exact (pk A kA @ (pg A (KG A kA))^).
   Qed.
 
-  Theorem cond_exp1_tower_inner (u : Lp mu 1)
+  Theorem cond_exp1_tower_inner `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu} (u : Lp mu 1)
     : E (cond_exp1 mu hfin K sK subK u) = cond_exp1 mu hfin K sK subK u.
   Proof.
     apply cond_exp1_of_sub. pose proof (fst (cond_exp1_spec mu hfin K sK subK u)) as s.
@@ -237,5 +252,3 @@ Section CondExpL1Laws.
   Qed.
 
 End CondExpL1Laws.
-
-End Classical.

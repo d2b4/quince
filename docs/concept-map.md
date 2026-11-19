@@ -474,7 +474,28 @@ with a `Section Classical`; of the 557 the step examined, 307 were not
 rewritten (a `Local Notation` or `Let` naming a moved variable 183, a
 moved `Context` in a nested section 58, an anonymous binder kept before
 a moved one 31, a `Record` or `Class` taking the hypotheses 20, other
-13) and 89 had no `Context` flagged; two have a `Variables` command.
+15) and 89 had no `Context` flagged; two have a `Variables` command.
+Step (38), 2026-11-19, the exception by binder: in 81 of those 441
+files (`Differential/` 32, `Measure/` 20, `Probability/` 13, `MDP/` 7,
+others 9) the classical block removed, and of each inner `Context` only
+the binders whose type names a definition taking the hypotheses, with the
+later binders of the section naming their variables, moved onto the
+section's declarations with `lem` and `ua` (114 binder groups; 541
+declarations take them, 642 uses inside those sections given them); the
+rest of each `Context` stays, so a `Local Notation` over a variable such
+as `P` still works. Of the files' declarations, 922 bind both
+hypotheses, 72 only `Univalence`, 8 only `ExcludedMiddle`, 89 neither.
+45 calls in 25 other files given their arguments in the new order
+(kept section variables first, then `lem`, `ua` and the moved binders),
+read from each declaration's arguments before the change. Put back: 118
+files that failed to compile (several in chains in `MDP/`: Jaakkola,
+Tsitsiklis, sample complexity), and `Measure/DerivableIntegral` and
+`Measure/CaratheodoryMeasure`, which again broke callers by universes. Left: 360
+files with a `Section Classical`; of the 439 the step examined, 147 were
+not rewritten (a moved binder in a nested section 57, a `Local
+Notation` or `Let` naming a moved variable 44, a `Record` or `Class`
+taking the hypotheses 20, a section variable not matched to `About` 15,
+other 11) and 91 had no binder flagged.
 Owner request, 2026-11-18 (docs/process/decisions.md, "split the
 reals' structure"): finish the switch first, then split `Reals/Dedekind`
 into a constructive layer (ring, strict order, apartness, Archimedean

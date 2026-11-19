@@ -41,15 +41,9 @@ From Quince.Measure Require Import SigmaAlgebra FiniteMeasure ExtendedReal Exten
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section Completion.
 
-  Context {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
-    (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu}.
+  Context {X : Type} `{Measurable X} `{!IsSigmaAlgebra X} (mu : (X -> HProp) -> ennreal).
 
   (** * 1. The completed σ-algebra *)
 
@@ -57,32 +51,35 @@ Section Completion.
   Definition measurable_completion : Measurable X
     := fun E => merely {F : X -> HProp & (is_measurable F * ae mu (fun x => E x <-> F x))%type}.
 
-  Definition completion_of_measurable (E : X -> HProp) (mE : is_measurable E)
+  Definition completion_of_measurable `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu} (E : X -> HProp) (mE : is_measurable E)
     : measurable_completion E
     := tr (E; (mE, ae_of_all mu _ (fun x => (idmap, idmap)))).
 
-  Example measurable_completion_bot : measurable_completion ⊥
+  Example measurable_completion_bot `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu} : measurable_completion ⊥
     := completion_of_measurable ⊥ measurable_bot.
 
   (** A set agreeing with a measurable set off a null set contains a measurable
       set agreeing with it off the same null set. *)
-  Definition inner_rep (E F : X -> HProp) (a : ae mu (fun x => E x <-> F x))
+  Definition inner_rep `{ua : Univalence} (E F : X -> HProp) (a : ae mu (fun x => E x <-> F x))
     : X -> HProp
     := F ⊓ complement (ae_null a).
 
-  Example inner_rep_at (E F : X -> HProp) (a : ae mu (fun x => E x <-> F x))
+  Example inner_rep_at `{ua : Univalence} (E F : X -> HProp) (a : ae mu (fun x => E x <-> F x))
     : inner_rep E F a = F ⊓ complement (ae_null a) := idpath.
 
-  Lemma measurable_inner_rep (E F : X -> HProp) (mF : is_measurable F)
+  Lemma measurable_inner_rep `{lem : ExcludedMiddle} `{ua : Univalence}
+      (E F : X -> HProp) (mF : is_measurable F)
     (a : ae mu (fun x => E x <-> F x))
     : is_measurable (inner_rep E F a).
   Proof. exact (measurable_diff F _ mF (ae_measurable a)). Qed.
 
-  Lemma inner_rep_subset (E F : X -> HProp) (a : ae mu (fun x => E x <-> F x))
+  Lemma inner_rep_subset `{ua : Univalence} (E F : X -> HProp) (a : ae mu (fun x => E x <-> F x))
     : subset (inner_rep E F a) E.
   Proof. intros x [f n]. exact (snd (ae_holds a x n) f). Qed.
 
-  Definition inner_rep_ae (E F : X -> HProp) (a : ae mu (fun x => E x <-> F x))
+  Definition inner_rep_ae `{ua : Univalence} (E F : X -> HProp) (a : ae mu (fun x => E x <-> F x))
     : ae mu (fun x => E x <-> inner_rep E F a x).
   Proof.
     refine (Build_ae mu (ae_null a) (ae_measurable a) (ae_zero a) _).
@@ -91,10 +88,11 @@ Section Completion.
     - exact (inner_rep_subset E F a x).
   Defined. (* data: its null set is read back by ae_null *)
 
-  Example inner_rep_ae_null (E F : X -> HProp) (a : ae mu (fun x => E x <-> F x))
+  Example inner_rep_ae_null `{ua : Univalence} (E F : X -> HProp) (a : ae mu (fun x => E x <-> F x))
     : ae_null (inner_rep_ae E F a) = ae_null a := idpath.
 
-  Lemma measurable_completion_sup `{HasTrChoice 0 nat} (U : nat -> X -> HProp)
+  Lemma measurable_completion_sup `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu} `{HasTrChoice 0 nat} (U : nat -> X -> HProp)
     (mU : forall n, measurable_completion (U n))
     : measurable_completion (sup U).
   Proof.
@@ -108,7 +106,8 @@ Section Completion.
     - intros f. strip_truncations. destruct f as [n f]. exact (tr (n; snd (h n) f)).
   Qed.
 
-  Lemma issigmaalgebra_completion `{HasTrChoice 0 nat}
+  Lemma issigmaalgebra_completion `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu} `{HasTrChoice 0 nat}
     : @IsSigmaAlgebra X measurable_completion.
   Proof.
     snapply Build_IsSigmaAlgebra.
@@ -126,16 +125,18 @@ Section Completion.
 
   (** The inner measure of any subset: the supremum of [mu A] over the
       measurable [A] inside it. *)
-  Definition completion_measure (E : X -> HProp) : ennreal
+  Definition completion_measure `{lem : ExcludedMiddle} `{ua : Univalence}
+      (E : X -> HProp) : ennreal
     := sup_set (fun t => merely {A : X -> HProp & (is_measurable A * subset A E * (mu A = t))%type}).
 
-  Example completion_measure_at (E : X -> HProp)
+  Example completion_measure_at `{lem : ExcludedMiddle} `{ua : Univalence} (E : X -> HProp)
     : completion_measure E
       = sup_set (fun t => merely {A : X -> HProp & (is_measurable A * subset A E * (mu A = t))%type})
     := idpath.
 
   (** A measurable set [F] has the measure of [F] less a null set. *)
-  Lemma emeasure_diff_null (F N : X -> HProp) (mF : is_measurable F) (mN : is_measurable N)
+  Lemma emeasure_diff_null `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu} (F N : X -> HProp) (mF : is_measurable F) (mN : is_measurable N)
     (zN : mu N = 0)
     : mu (F ⊓ complement N) = mu F.
   Proof.
@@ -147,7 +148,8 @@ Section Completion.
   Qed.
 
   (** The inner measure of a set agreeing with [F] off a null set is [mu F]. *)
-  Theorem completion_measure_eq (E F : X -> HProp) (mF : is_measurable F)
+  Theorem completion_measure_eq `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu} (E F : X -> HProp) (mF : is_measurable F)
     (a : ae mu (fun x => E x <-> F x))
     : completion_measure E = mu F.
   Proof.
@@ -168,7 +170,8 @@ Section Completion.
   Qed.
 
   (** On measurable sets the inner measure is [mu]. *)
-  Corollary completion_measure_measurable (E : X -> HProp) (mE : is_measurable E)
+  Corollary completion_measure_measurable `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu} (E : X -> HProp) (mE : is_measurable E)
     : completion_measure E = mu E.
   Proof. exact (completion_measure_eq E E mE (ae_of_all mu _ (fun x => (idmap, idmap)))). Qed.
 
@@ -176,10 +179,12 @@ Section Completion.
 
   Context `{HasTrChoice 0 nat}.
 
-  Lemma completion_measure_bot : completion_measure ⊥ = 0.
+  Lemma completion_measure_bot `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu} : completion_measure ⊥ = 0.
   Proof. rewrite (completion_measure_measurable ⊥ measurable_bot). exact emeasure_bot. Qed.
 
-  Lemma completion_sigma_additive (U : nat -> X -> HProp)
+  Lemma completion_sigma_additive `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu} (U : nat -> X -> HProp)
     (mU : forall n, measurable_completion (U n)) (d : Disjoint U)
     : is_sup (sum_range (fun n => completion_measure (U n))) (completion_measure (sup U)).
   Proof.
@@ -203,7 +208,8 @@ Section Completion.
   Qed.
 
   (** The completion is a measure on the completed σ-algebra. *)
-  Theorem ismeasure_completion
+  Theorem ismeasure_completion `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu}
     : IsMeasure (X := X) (H := measurable_completion) completion_measure.
   Proof.
     snapply Build_IsMeasure.
@@ -212,5 +218,3 @@ Section Completion.
   Qed.
 
 End Completion.
-
-End Classical.

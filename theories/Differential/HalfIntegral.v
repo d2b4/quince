@@ -35,20 +35,13 @@ From Quince.Differential Require Import LabelSum ChartSum HalfAtlas HalfOrientat
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 
 Section HalfIntegral.
 
-  Context `{PropResizing} `{HasTrChoice 0 nat} {M : Type}
-    `{IsTopology M} `{!IsHausdorff M} {n : nat} {I : Type}
-    (Uc : I -> M -> HProp) (phi : I -> M -> fvec (R := R) n.+1)
-    (psi : I -> fvec (R := R) n.+1 -> M) (Vc : I -> fvec (R := R) n.+1 -> HProp)
-    `{A : !IsHalfAtlas Uc phi psi Vc}.
+  Context `{PropResizing} `{HasTrChoice 0 nat} {M : Type} `{IsTopology M} `{!IsHausdorff M} {n : nat}
+    {I : Type} (Uc : I -> M -> HProp) (phi : I -> M -> fvec (R := R) n.+1)
+    (psi : I -> fvec (R := R) n.+1 -> M) (Vc : I -> fvec (R := R) n.+1 -> HProp).
 
   Local Notation hform := (half_form (I := I) (n := n) n.+1).
   Local Notation mult := (hform_mult psi).
@@ -63,7 +56,8 @@ Section HalfIntegral.
 
   (** * 1. A partition exists *)
 
-  Lemma ishalfpartitionof_on (K : M -> HProp) (t : list (I * (M -> R)))
+  Lemma ishalfpartitionof_on `{lem : ExcludedMiddle} `{ua : Univalence}
+      (K : M -> HProp) (t : list (I * (M -> R)))
     (hb : forall e, InList e t -> IsHalfBumpIn psi Vc (Uc (fst e)) (snd e))
     (h1 : forall p, K p -> list_sum (list_map (fun e => snd e p) t) = 1)
     (w : hform) (hw : IsSupp w K)
@@ -75,7 +69,8 @@ Section HalfIntegral.
     - rewrite (hw i y vy nk v). cring_paths.
   Qed.
 
-  Theorem exists_half_partition (w : hform) (hc : IsCS w)
+  Theorem exists_half_partition `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{A : !IsHalfAtlas Uc phi psi Vc} (w : hform) (hc : IsCS w)
     : merely {t : list (I * (M -> R)) & IsPart w t}.
   Proof.
     refine (Trunc_rec _ hc). intros [K [cK hK]].
@@ -86,32 +81,42 @@ Section HalfIntegral.
   (** * 2. The integral *)
 
   (** The number every partition of [w] gives. *)
-  Definition HalfIntegralValue (w : hform) : Type
+  Definition HalfIntegralValue `{lem : ExcludedMiddle} `{ua : Univalence} (w : hform) : Type
     := PartitionValue cint mult IsPart w.
 
-  Lemma ishprop_halfintegralvalue (w : hform) (hc : IsCS w) : IsHProp (HalfIntegralValue w).
+  Lemma ishprop_halfintegralvalue `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{A : !IsHalfAtlas Uc phi psi Vc} (w : hform) (hc : IsCS w) : IsHProp (HalfIntegralValue w).
   Proof. exact (ishprop_partitionvalue cint mult IsPart w (exists_half_partition w hc)). Qed.
 
-  Definition half_integral_value (w : hform) (hw : IsHF w) (hs : IsSHF w) (hc : IsCS w)
+  Definition half_integral_value `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{A : !IsHalfAtlas Uc phi psi Vc} (w : hform) (hw : IsHF w) (hs : IsSHF w) (hc : IsCS w)
     (ho : IsOr) : HalfIntegralValue w
     := partition_value_of cint mult IsPart w (exists_half_partition w hc)
          (fun t u ht hu => half_partition_integral_unique Uc phi psi Vc w hw hs hc ho t u ht hu).
 
   (** [∫_M ω], on an oriented atlas with boundary. *)
-  Definition half_integral (w : hform) (hw : IsHF w) (hs : IsSHF w) (hc : IsCS w) (ho : IsOr) : R
+  Definition half_integral `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{A : !IsHalfAtlas Uc phi psi Vc}
+      (w : hform) (hw : IsHF w) (hs : IsSHF w) (hc : IsCS w) (ho : IsOr) : R
     := (half_integral_value w hw hs hc ho).1.
 
-  Example half_integral_at (w : hform) (hw : IsHF w) (hs : IsSHF w) (hc : IsCS w) (ho : IsOr)
+  Example half_integral_at `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{A : !IsHalfAtlas Uc phi psi Vc}
+      (w : hform) (hw : IsHF w) (hs : IsSHF w) (hc : IsCS w) (ho : IsOr)
     : half_integral w hw hs hc ho = (half_integral_value w hw hs hc ho).1
     := idpath.
 
-  Theorem half_integral_eq (w : hform) (hw : IsHF w) (hs : IsSHF w) (hc : IsCS w) (ho : IsOr)
+  Theorem half_integral_eq `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{A : !IsHalfAtlas Uc phi psi Vc}
+      (w : hform) (hw : IsHF w) (hs : IsSHF w) (hc : IsCS w) (ho : IsOr)
     (t : list (I * (M -> R))) (ht : IsPart w t)
     : half_integral w hw hs hc ho = pint w t.
   Proof. exact (partition_value_of_eq cint mult IsPart w _ _ t ht). Qed.
 
   (** A form that vanishes has integral [0], through the empty partition. *)
-  Example half_integral_vanish (w : hform) (hw : IsHF w) (hs : IsSHF w) (hc : IsCS w) (ho : IsOr)
+  Example half_integral_vanish `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{A : !IsHalfAtlas Uc phi psi Vc}
+      (w : hform) (hw : IsHF w) (hs : IsSHF w) (hc : IsCS w) (ho : IsOr)
     (hz : forall i y v, Vc i y -> w i y v = 0)
     : half_integral w hw hs hc ho = 0.
   Proof.
@@ -121,7 +126,9 @@ Section HalfIntegral.
 
   (** * 3. One chart, and sums *)
 
-  Theorem half_integral_chart (w : hform) (hw : IsHF w) (hs : IsSHF w) (hc : IsCS w) (ho : IsOr)
+  Theorem half_integral_chart `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{A : !IsHalfAtlas Uc phi psi Vc}
+      (w : hform) (hw : IsHF w) (hs : IsSHF w) (hc : IsCS w) (ho : IsOr)
     (i : I) (K : M -> HProp) (cK : IsCompact K) (sK : subset K (Uc i)) (hK : IsSupp w K)
     : half_integral w hw hs hc ho = cint w i.
   Proof.
@@ -129,7 +136,8 @@ Section HalfIntegral.
              (fun t ht => half_partition_integral_chart Uc phi psi Vc w hw hs ho i K cK sK hK t ht)).
   Qed.
 
-  Lemma half_chart_integral_mult_plus (a b : hform) (hsa : IsSHF a) (hsb : IsSHF b) (hca : IsCS a)
+  Lemma half_chart_integral_mult_plus `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{A : !IsHalfAtlas Uc phi psi Vc} (a b : hform) (hsa : IsSHF a) (hsb : IsSHF b) (hca : IsCS a)
     (hcb : IsCS b) (f : M -> R) (i : I) (hf : IsHalfBumpIn psi Vc (Uc i) f)
     : cint (mult f (hform_plus a b)) i = cint (mult f a) i + cint (mult f b) i.
   Proof.
@@ -147,7 +155,8 @@ Section HalfIntegral.
     cring_paths.
   Qed.
 
-  Theorem half_integral_plus (a b : hform) (hwa : IsHF a) (hwb : IsHF b) (hsa : IsSHF a)
+  Theorem half_integral_plus `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{A : !IsHalfAtlas Uc phi psi Vc} (a b : hform) (hwa : IsHF a) (hwb : IsHF b) (hsa : IsSHF a)
     (hsb : IsSHF b) (hca : IsCS a) (hcb : IsCS b) (hw : IsHF (hform_plus a b))
     (hs : IsSHF (hform_plus a b)) (hc : IsCS (hform_plus a b)) (ho : IsOr)
     : half_integral (hform_plus a b) hw hs hc ho
@@ -172,5 +181,3 @@ Section HalfIntegral.
   Qed.
 
 End HalfIntegral.
-
-End Classical.

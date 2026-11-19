@@ -36,11 +36,6 @@ From Quince.Differential Require Import CkOn SmoothOn SmoothLocal SmoothOne Char
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The derivatives of the reciprocal *)
 
 Fixpoint rinv_coef (k : nat) : R
@@ -50,13 +45,17 @@ Fixpoint rinv_coef (k : nat) : R
      end.
 
 (** [c_k (1/t)^(k+1)]. *)
-Definition rinv_deriv (k : nat) (t : R) : R := rinv_coef k * pow (/ t) (S k).
+Definition rinv_deriv `{lem : ExcludedMiddle} `{ua : Univalence}
+    (k : nat) (t : R) : R := rinv_coef k * pow (/ t) (S k).
 
-Example rinv_deriv_zero (t : R) : rinv_deriv 0 t = 1 * (/ t * 1) := idpath.
+Example rinv_deriv_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+    (t : R) : rinv_deriv 0 t = 1 * (/ t * 1) := idpath.
 
-Example rinv_deriv_one (t : R) : rinv_deriv 1 t = - INR 1 * 1 * (/ t * (/ t * 1)) := idpath.
+Example rinv_deriv_one `{lem : ExcludedMiddle} `{ua : Univalence}
+    (t : R) : rinv_deriv 1 t = - INR 1 * 1 * (/ t * (/ t * 1)) := idpath.
 
-Lemma rinv_deriv_derivable (k : nat) (t : R) (ht : t <> 0)
+Lemma rinv_deriv_derivable `{lem : ExcludedMiddle} `{ua : Univalence}
+    (k : nat) (t : R) (ht : t <> 0)
   : derivable_pt_lim (rinv_deriv k) t (rinv_deriv (S k) t).
 Proof.
   pose proof (derivable_pt_lim_inv (fun y => y) t 1 ht (derivable_pt_lim_id t)) as hi.
@@ -79,10 +78,11 @@ Section Smooth.
 
   Context `{Funext}.
 
-  Lemma isopenvec_pos_line : IsOpenVec pos_line.
+  Lemma isopenvec_pos_line `{lem : ExcludedMiddle} `{ua : Univalence} : IsOpenVec pos_line.
   Proof. exact (isopenvec_cylinder fin_last _ (open_R_gt 0)). Qed.
 
-  Theorem rinv_smooth : IsSmoothOn pos_line (fun y => / y fin_last).
+  Theorem rinv_smooth `{lem : ExcludedMiddle} `{ua : Univalence}
+      : IsSmoothOn pos_line (fun y => / y fin_last).
   Proof.
     refine (issmoothon_ext _ _ _ (fun y _ => _)
               (issmoothon_tower_on rinv_deriv pos_line
@@ -92,13 +92,14 @@ Section Smooth.
 
   (** * 3. On a manifold *)
 
-  Context {M : Type} `{Open M} {n : nat} {I : Type}
-    (Uc : I -> M -> HProp) (phi : I -> M -> fvec (R := R) n) (psi : I -> fvec (R := R) n -> M)
-    (Vc : I -> fvec (R := R) n -> HProp) `{A : !IsSmoothAtlas Uc phi psi Vc}.
+  Context {M : Type} `{Open M} {n : nat} {I : Type} (Uc : I -> M -> HProp)
+    (phi : I -> M -> fvec (R := R) n) (psi : I -> fvec (R := R) n -> M)
+    (Vc : I -> fvec (R := R) n -> HProp).
 
   (** A map smooth on an open set [P] of [R], after a smooth function
       with values in [P]. *)
-  Theorem issmoothfunction_post (P : R -> HProp)
+  Theorem issmoothfunction_post `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{A : !IsSmoothAtlas Uc phi psi Vc} (P : R -> HProp)
     (oP : IsOpenVec (fun y : fvec (R := R) 1 => P (y fin_last))) (h : R -> R)
     (hh : IsSmoothOn (fun y : fvec (R := R) 1 => P (y fin_last)) (fun y => h (y fin_last)))
     (f : M -> R) (hf : IsSmoothFunction psi Vc f) (hP : forall z, P (f z))
@@ -110,7 +111,8 @@ Section Smooth.
     intro k. exact (hf i).
   Qed.
 
-  Theorem issmoothfunction_inv (g : M -> R) (hg : IsSmoothFunction psi Vc g)
+  Theorem issmoothfunction_inv `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{A : !IsSmoothAtlas Uc phi psi Vc} (g : M -> R) (hg : IsSmoothFunction psi Vc g)
     (pg : forall z, 0 < g z)
     : IsSmoothFunction psi Vc (fun z => / g z).
   Proof.
@@ -118,7 +120,8 @@ Section Smooth.
              (fun s => / s) rinv_smooth g hg pg).
   Qed.
 
-  Theorem issmoothfunction_div (f g : M -> R) (hf : IsSmoothFunction psi Vc f)
+  Theorem issmoothfunction_div `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{A : !IsSmoothAtlas Uc phi psi Vc} (f g : M -> R) (hf : IsSmoothFunction psi Vc f)
     (hg : IsSmoothFunction psi Vc g) (pg : forall z, 0 < g z)
     : IsSmoothFunction psi Vc (fun z => f z / g z).
   Proof.
@@ -126,7 +129,8 @@ Section Smooth.
   Qed.
 
   (** Michor's [h ∘ f]. *)
-  Theorem issmoothfunction_step (f : M -> R) (hf : IsSmoothFunction psi Vc f)
+  Theorem issmoothfunction_step `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{A : !IsSmoothAtlas Uc phi psi Vc} (f : M -> R) (hf : IsSmoothFunction psi Vc f)
     : IsSmoothFunction psi Vc (fun z => smooth_step (f z)).
   Proof.
     exact (issmoothfunction_post (fun _ => Build_HProp Unit) isopenvec_full smooth_step
@@ -134,5 +138,3 @@ Section Smooth.
   Qed.
 
 End Smooth.
-
-End Classical.

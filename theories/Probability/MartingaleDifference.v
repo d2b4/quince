@@ -36,29 +36,26 @@ From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation Ma
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 
 Section Difference.
 
-  Context {X : Type} `{IsSigmaAlgebra X}
-    (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}
-    (G : (X -> HProp) -> Type) (sG : @IsSigmaAlgebra X G) (sub : forall U, G U -> is_measurable U).
+  Context {X : Type} `{IsSigmaAlgebra X} (P : (X -> HProp) -> R) (G : (X -> HProp) -> Type)
+    (sG : @IsSigmaAlgebra X G) (sub : forall U, G U -> is_measurable U).
 
   Local Notation mu := (pmeasure P).
 
   (** Stated once, so that instance search does not take [sG] for the σ-algebra of [X]. *)
-  #[local] Instance ismeasure_mu : IsMeasure mu := ismeasure_pmeasure (X := X) P.
+  #[local] Instance ismeasure_mu `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+      : IsMeasure mu := ismeasure_pmeasure (X := X) P.
 
   Local Notation hfin := (fun U => of_real_ne_infty (P U)).
 
   (** * 1. Orthogonality to bounded measurable functions *)
 
-  Theorem orthogonal_of_sets (D : X -> R) `{!IsLp mu 2 D}
+  Theorem orthogonal_of_sets `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (D : X -> R) `{!IsLp mu 2 D}
     (hD : forall A, G A -> expectation P (fun x => D x * rind A x) = 0)
     (W : X -> R) (mW : @IsMeasurableMap X R G _ W) (c : R) (c0 : 0 ≤ c)
     (hW : forall x, Rabs (W x) ≤ c)
@@ -70,7 +67,9 @@ Section Difference.
 
   (** * 2. The conditional form of Hoeffding's lemma *)
 
-  Theorem cond_hoeffding (D : X -> R) `{!IsMeasurableMap D} (a b : R) (hab : a < b)
+  Theorem cond_hoeffding `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+      (D : X -> R) `{!IsMeasurableMap D} (a b : R) (hab : a < b)
     (hD : forall x, (a ≤ D x) * (D x ≤ b))
     (hs : forall A, G A -> expectation P (fun x => D x * rind A x) = 0)
     (W : X -> R) (mW : @IsMeasurableMap X R G _ W) (c : R)
@@ -134,5 +133,3 @@ Section Difference.
   Qed.
 
 End Difference.
-
-End Classical.

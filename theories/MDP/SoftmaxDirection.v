@@ -40,11 +40,6 @@ From Quince.MDP Require Import Pmf PmfExpectation Mdp BellmanOptimal
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The value and the Q-values bounded *)
 
 Section Bounds.
@@ -57,7 +52,8 @@ Section Bounds.
   Local Notation V := (pol_value t reward acts pol γ hγ0 hγ1).
   Local Notation Q := (pol_q t reward acts pol γ hγ0 hγ1).
 
-  Lemma pol_value_bounds (x : X) : 0 ≤ V x /\ V x ≤ / (1 - γ).
+  Lemma pol_value_bounds `{lem : ExcludedMiddle} `{ua : Univalence}
+      (x : X) : 0 ≤ V x /\ V x ≤ / (1 - γ).
   Proof.
     assert (hR : forall s, 0 ≤ pol_reward t reward acts pol s /\ pol_reward t reward acts pol s ≤ 1).
     { intros s. unfold pol_reward. split.
@@ -80,7 +76,8 @@ Section Bounds.
     rewrite z0 in h0. rewrite z1 in h1. split; assumption.
   Qed.
 
-  Lemma pol_q_bounds (x : X) (a : A x) : 0 ≤ Q x a /\ Q x a ≤ / (1 - γ).
+  Lemma pol_q_bounds `{lem : ExcludedMiddle} `{ua : Univalence}
+      (x : X) (a : A x) : 0 ≤ Q x a /\ Q x a ≤ / (1 - γ).
   Proof.
     assert (hg : 0 < 1 - γ) by linarith.
     assert (e : γ * / (1 - γ) = / (1 - γ) - 1).
@@ -126,11 +123,11 @@ Section Direction.
   Local Notation ι := (/ (1 - γ)).
 
   (** The integrand of the derivative of the value along [u]. *)
-  Definition softmax_dir (x : X) : R
+  Definition softmax_dir `{lem : ExcludedMiddle} `{ua : Univalence} (x : X) : R
     := list_sum (list_map (fun a => p x a * u x a * (Q x a - V x)) (acts x)).
 
   (** It is the derivative along [u], by the softmax policy gradient. *)
-  Theorem softmax_dir_spec (s : X)
+  Theorem softmax_dir_spec `{lem : ExcludedMiddle} `{ua : Univalence} (s : X)
     : derivable_pt_lim (fun v => pol_value t reward acts (softmax acts ne (line θ u v)) γ hγ0 hγ1 s)
         0 (Dθ s softmax_dir).
   Proof.
@@ -141,17 +138,21 @@ Section Direction.
   Qed.
 
   (** The softmax weights at a state are the bandit's. *)
-  Lemma bandit_pi_softmax (θ1 : forall s, A s -> R) (x : X) (a : A x)
+  Lemma bandit_pi_softmax `{lem : ExcludedMiddle} `{ua : Univalence}
+      (θ1 : forall s, A s -> R) (x : X) (a : A x)
     : bandit_pi (acts x) (θ1 x) a = softmax_weight acts θ1 x a.
   Proof. reflexivity. Qed.
 
-  Lemma softmax_value_mean (x : X) : bandit_mean (acts x) (θ x) (Q x) = V x.
+  Lemma softmax_value_mean `{lem : ExcludedMiddle} `{ua : Univalence}
+      (x : X) : bandit_mean (acts x) (θ x) (Q x) = V x.
   Proof. exact (pol_value_bellman t reward acts pol γ hγ0 hγ1 x)^. Qed.
 
-  Context (m B : R) (hu : forall x a, InList a (acts x) -> Rabs (u x a) ≤ m)
-    (hB : forall x, list_sum (list_map (fun a => u x a * u x a) (acts x)) ≤ B) (hmB : m * m ≤ B).
+  Context (m B : R) (hB : forall x, list_sum (list_map (fun a => u x a * u x a) (acts x)) ≤ B)
+    (hmB : m * m ≤ B).
 
-  Lemma softmax_dir_abs (x : X) : Rabs (softmax_dir x) ≤ m * ι.
+  Lemma softmax_dir_abs `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hu : forall x a, InList a (acts x) -> Rabs (u x a) ≤ m)
+      (x : X) : Rabs (softmax_dir x) ≤ m * ι.
   Proof.
     assert (e : softmax_dir x = bandit_cov (acts x) (θ x) (u x) (Q x)).
     { unfold bandit_cov. rewrite softmax_value_mean. unfold softmax_dir, bandit_mean.
@@ -170,7 +171,7 @@ Section Direction.
 
   (** At each state the change of the averaged Q-values exceeds its
       linear part by at least [-ι B / 2]. *)
-  Lemma state_ascent (x : X)
+  Lemma state_ascent `{lem : ExcludedMiddle} `{ua : Univalence} (x : X)
     : softmax_dir x - ι * B / 2
       ≤ list_sum (list_map (fun a => (p' x a - p x a) * Q x a) (acts x)).
   Proof.
@@ -206,7 +207,7 @@ Section Examples.
 
   (** With rewards [0] and [1] the bounds hold; with the reward [1]
       everywhere the value is at most [1 / (1 - γ)]. *)
-  Example pol_value_le_one_reward (x : X)
+  Example pol_value_le_one_reward `{lem : ExcludedMiddle} `{ua : Univalence} (x : X)
     : pol_value t (fun _ _ _ => 1) acts pol γ hγ0 hγ1 x ≤ / (1 - γ).
   Proof.
     exact (snd (pol_value_bounds t (fun _ _ _ => 1) (fun _ _ _ => Rlt_le_incl _ _ Rlt_0_1)
@@ -223,7 +224,7 @@ Section ExamplesDir.
     (γ : R) (hγ0 : 0 ≤ γ) (hγ1 : γ < 1) (θ : forall s, A s -> R).
 
   (** Along the direction [0] the integrand is 0. *)
-  Example softmax_dir_zero (x : X)
+  Example softmax_dir_zero `{lem : ExcludedMiddle} `{ua : Univalence} (x : X)
     : softmax_dir t reward acts ne γ hγ0 hγ1 θ (fun _ _ => 0) x = 0.
   Proof.
     unfold softmax_dir.
@@ -235,5 +236,3 @@ Section ExamplesDir.
   Qed.
 
 End ExamplesDir.
-
-End Classical.

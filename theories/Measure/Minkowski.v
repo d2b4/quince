@@ -34,24 +34,22 @@ From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 
 Section Minkowski.
 
-  Context {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
-    (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu}
-    (p : R) (hp : 1 ≤ p) (f g : X -> R) `{!IsLp mu p f} `{!IsLp mu p g}.
+  Context {X : Type} `{Measurable X} `{!IsSigmaAlgebra X} (mu : (X -> HProp) -> ennreal) (p : R)
+    (hp : 1 ≤ p) (f g : X -> R).
 
-  Local Instance islp_fg : IsLp mu p (fun x => f x + g x) := islp_plus mu p hp f g.
+  Local Instance islp_fg `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu} `{IsLp0 : !IsLp mu p f} `{IsLp1 : !IsLp mu p g}
+      : IsLp mu p (fun x => f x + g x) := islp_plus mu p hp f g.
 
   (** * 1. The bound above the norms *)
 
-  Lemma minkowski_above (a b : R) (ha : lp_norm mu p f < a) (hb : lp_norm mu p g < b)
+  Lemma minkowski_above `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu} `{IsLp0 : !IsLp mu p f} `{IsLp1 : !IsLp mu p g}
+      (a b : R) (ha : lp_norm mu p f < a) (hb : lp_norm mu p g < b)
     : lp_integral mu p (fun x => f x + g x) ≤ power (a + b) p.
   Proof.
     assert (hp0 : 0 < p) by (pose proof Rlt_0_1; linarith).
@@ -92,7 +90,8 @@ Section Minkowski.
 
   (** * 2. Minkowski's inequality *)
 
-  Theorem minkowski
+  Theorem minkowski `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu} `{IsLp0 : !IsLp mu p f} `{IsLp1 : !IsLp mu p g}
     : lp_norm mu p (fun x => f x + g x) ≤ lp_norm mu p f + lp_norm mu p g.
   Proof.
     assert (hp0 : 0 < p) by (pose proof Rlt_0_1; linarith).
@@ -110,12 +109,10 @@ Section Minkowski.
 
 End Minkowski.
 
-Corollary minkowski_minus {X : Type} `{Measurable X}
+Corollary minkowski_minus `{lem : ExcludedMiddle} `{ua : Univalence} {X : Type} `{Measurable X}
   `{!IsSigmaAlgebra X} (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu}
   (p : R) (hp : 1 ≤ p) (f g : X -> R) `{!IsLp mu p f} `{!IsLp mu p g}
   : lp_norm mu p (fun x => f x - g x) ≤ lp_norm mu p f + lp_norm mu p g.
 Proof.
   rewrite <- (lp_norm_opp mu p g). exact (minkowski mu p hp f (fun x => - g x)).
 Qed.
-
-End Classical.

@@ -35,28 +35,24 @@ From Quince.Probability Require Import Filtration Martingale Upcrossings.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 
 Section UpcrossingStates.
 
-  Context {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
-    (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu} (hfin : forall U, mu U <> infty)
-    (F : nat -> (X -> HProp) -> Type) `{!IsFiltration F}
-    (a b : R) (Y : nat -> X -> R).
+  Context {X : Type} `{Measurable X} `{!IsSigmaAlgebra X} (mu : (X -> HProp) -> ennreal)
+    (hfin : forall U, mu U <> infty) (F : nat -> (X -> HProp) -> Type) `{!IsFiltration F} (a b : R)
+    (Y : nat -> X -> R).
 
   (** * 1. The upcrossing states are predictable *)
 
-  Definition upc_set (n : nat) : X -> HProp
+  Definition upc_set `{lem : ExcludedMiddle} `{ua : Univalence} (n : nat) : X -> HProp
     := fun x => Build_HProp (upc_in a b (fun k => Y k x) n = true).
 
-  Example upc_set_zero (x : X) (h : Y O x ≤ a) : upc_set O x := upc_in_zero a b _ h.
+  Example upc_set_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+      (x : X) (h : Y O x ≤ a) : upc_set O x := upc_in_zero a b _ h.
 
-  Lemma upc_set_measurable (mY : IsAdapted F Y) (n : nat) : F n (upc_set n).
+  Lemma upc_set_measurable `{lem : ExcludedMiddle} `{ua : Univalence}
+      (mY : IsAdapted F Y) (n : nat) : F n (upc_set n).
   Proof.
     induction n as [| n IH].
     - refine (measurable_ext (H := F O) (preimage (Y O) (ray_le a)) _ _ _
@@ -95,14 +91,18 @@ Section UpcrossingStates.
 
   (** * 2. The positive part above [a] *)
 
-  Definition zpart (n : nat) (x : X) : R := upc_z a (fun k => Y k x) n.
+  Definition zpart `{lem : ExcludedMiddle} `{ua : Univalence}
+      (n : nat) (x : X) : R := upc_z a (fun k => Y k x) n.
 
-  Example zpart_at (n : nat) (x : X) : zpart n x = Rmax (Y n x - a) 0 := idpath.
+  Example zpart_at `{lem : ExcludedMiddle} `{ua : Univalence}
+      (n : nat) (x : X) : zpart n x = Rmax (Y n x - a) 0 := idpath.
 
-  Lemma integrable_const_fin (c : R) : IsIntegrable mu (fun _ => c).
+  Lemma integrable_const_fin `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu} (c : R) : IsIntegrable mu (fun _ => c).
   Proof. exact (integrable_l2 mu hfin (fun _ => c) (IsLp0 := islp_const mu hfin c)). Qed.
 
-  Global Instance isprocess_zpart `{!IsProcess mu F Y} : IsProcess mu F zpart.
+  Global Instance isprocess_zpart `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu} `{!IsProcess mu F Y} : IsProcess mu F zpart.
   Proof.
     constructor.
     - intros n. pose proof (process_adapted mu F (Y := Y) n) as m.
@@ -121,7 +121,8 @@ Section UpcrossingStates.
       + rewrite (Rmax_left _ _ (Rlt_le_incl _ _ l)). exact (Rle_refl _).
   Qed.
 
-  Global Instance issubmartingale_zpart `{!IsSubMartingale mu F Y} : IsSubMartingale mu F zpart.
+  Global Instance issubmartingale_zpart `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu} `{!IsSubMartingale mu F Y} : IsSubMartingale mu F zpart.
   Proof.
     constructor; [exact _ |]. intros n A hA.
     pose (B := level_gt (Y n) a).
@@ -166,5 +167,3 @@ Section UpcrossingStates.
   Qed.
 
 End UpcrossingStates.
-
-End Classical.

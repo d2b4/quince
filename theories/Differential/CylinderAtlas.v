@@ -40,14 +40,10 @@ From Quince.Differential Require Import CkOn SmoothOn Chart Atlas SmoothMap Clos
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The charts *)
 
-Definition open_mcyl {M : Type} `{Open M} : Open (M * R) := @open_prod M R _ open_R.
+Definition open_mcyl `{lem : ExcludedMiddle} `{ua : Univalence}
+    {M : Type} `{Open M} : Open (M * R) := @open_prod M R _ open_R.
 
 #[local] Existing Instance open_R.
 
@@ -75,7 +71,8 @@ Section Open.
   Context {n : nat}.
 
   (** The square of the last coordinate is at most the square of the vector. *)
-  Local Lemma last_sqr_le_dot (k : fvec (R := R) n.+1) : k (inr tt) * k (inr tt) ≤ dot k k.
+  Local Lemma last_sqr_le_dot `{lem : ExcludedMiddle} `{ua : Univalence}
+      (k : fvec (R := R) n.+1) : k (inr tt) * k (inr tt) ≤ dot k k.
   Proof.
     pose proof (dot_self_nonneg (fun q => k (inl q))) as a.
     change (k (inr tt) * k (inr tt)
@@ -84,7 +81,7 @@ Section Open.
   Qed.
 
   (** The preimage of an open of [R] under the last coordinate is open. *)
-  Lemma isopenvec_last (B : R -> HProp) (oB : is_open B)
+  Lemma isopenvec_last `{lem : ExcludedMiddle} `{ua : Univalence} (B : R -> HProp) (oB : is_open B)
     : IsOpenVec (fun z : fvec (R := R) n.+1 => B (z (inr tt))).
   Proof.
     intros z bz. refine (Trunc_functor (-1) _ (oB _ bz)). intros [[c e] [hb s]].
@@ -103,21 +100,23 @@ End Open.
 
 Section Atlas.
 
-  Context `{PropResizing} {M : Type} `{IsTopology M} {n : nat}
-    {I : Type} (Uc : I -> M -> HProp) (phi : I -> M -> fvec (R := R) n)
-    (psi : I -> fvec (R := R) n -> M) (Vc : I -> fvec (R := R) n -> HProp)
-    `{A : !IsSmoothAtlas Uc phi psi Vc}.
+  Context `{PropResizing} {M : Type} `{IsTopology M} {n : nat} {I : Type} (Uc : I -> M -> HProp)
+    (phi : I -> M -> fvec (R := R) n) (psi : I -> fvec (R := R) n -> M)
+    (Vc : I -> fvec (R := R) n -> HProp).
 
   #[local] Hint Extern 0 (Open (M * R)) => exact open_mcyl : typeclass_instances.
-  #[local] Instance istopology_R : IsTopology R := istopology_metric Rdist.
+  #[local] Instance istopology_R `{lem : ExcludedMiddle} `{ua : Univalence}
+      : IsTopology R := istopology_metric Rdist.
 
-  Definition istopology_mcyl : IsTopology (M * R) := istopology_prod.
+  Definition istopology_mcyl `{lem : ExcludedMiddle} `{ua : Univalence}
+      : IsTopology (M * R) := istopology_prod.
 
   #[local] Existing Instance istopology_mcyl.
 
   (** * 3. The atlas *)
 
-  Local Lemma mcyl_right (i : I) (z : fvec (R := R) n.+1) (vz : mcyl_Vc Vc i z)
+  Local Lemma mcyl_right `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{A : !IsSmoothAtlas Uc phi psi Vc} (i : I) (z : fvec (R := R) n.+1) (vz : mcyl_Vc Vc i z)
     : mcyl_phi phi i (mcyl_psi psi i z) = z.
   Proof.
     apply path_forall; intros [l | []].
@@ -127,7 +126,9 @@ Section Atlas.
 
   (** [W] open in [Rⁿ⁺¹] pulls back to a neighbourhood of [(p, t)], through a
       rectangle of half the radius. *)
-  Local Lemma mcyl_preimage_open (i : I) (W : fvec (R := R) n.+1 -> HProp) (oW : IsOpenVec W)
+  Local Lemma mcyl_preimage_open `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{A : !IsSmoothAtlas Uc phi psi Vc}
+      (i : I) (W : fvec (R := R) n.+1 -> HProp) (oW : IsOpenVec W)
     : is_open (mcyl_Uc Uc i ⊓ preimage (mcyl_phi phi i) W).
   Proof.
     apply open_of_neighborhood. intros [p t] [up wp].
@@ -154,7 +155,8 @@ Section Atlas.
       rewrite et, (er d r (Rhalf_sum r)). linarith.
   Qed.
 
-  Local Lemma mcyl_image_open (i : I) (O : M * R -> HProp) (oO : is_open O)
+  Local Lemma mcyl_image_open `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{A : !IsSmoothAtlas Uc phi psi Vc} (i : I) (O : M * R -> HProp) (oO : is_open O)
     : IsOpenVec (mcyl_Vc Vc i ⊓ preimage (mcyl_psi psi i) O).
   Proof.
     intros z [vz oz]. pose proof (oO _ oz) as b. strip_truncations.
@@ -166,7 +168,8 @@ Section Atlas.
     destruct (h k hk) as [[v' p'] q']. exact (v', s (mcyl_psi psi i (z + k)) (p', q')).
   Qed.
 
-  Lemma ischart_mcyl (i : I)
+  Lemma ischart_mcyl `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{A : !IsSmoothAtlas Uc phi psi Vc} (i : I)
     : IsChart (mcyl_Uc Uc i) (mcyl_phi phi i) (mcyl_psi psi i) (mcyl_Vc Vc i).
   Proof.
     snapply Build_IsChart.
@@ -185,7 +188,8 @@ Section Atlas.
 
   (** The domain of a transition of the cylinder is the cylinder over the
       domain of the transition. *)
-  Local Lemma mcyl_transition_open (i j : I)
+  Local Lemma mcyl_transition_open `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{A : !IsSmoothAtlas Uc phi psi Vc} (i j : I)
     : IsOpenVec (cyl_over (Vc i ⊓ preimage (psi i) (Uc j))).
   Proof.
     exact (isopenvec_cyl_over _ (chart_transition_open (Uc i) (Uc j) (phi i) (phi j) (psi i) (psi j)
@@ -193,13 +197,15 @@ Section Atlas.
   Qed.
 
   (** A smooth map read on the base is smooth on the cylinder over it. *)
-  Lemma issmoothmapon_cyl_base (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
+  Lemma issmoothmapon_cyl_base `{lem : ExcludedMiddle} `{ua : Univalence}
+      (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
     : IsSmoothMapOn (cyl_over U) (fun z : fvec (R := R) n.+1 => (fun q => z (inl q)) : fvec (R := R) n).
   Proof.
     intro q. exact (issmoothon_coord _ (isopenvec_cyl_over U oU) (inl q)).
   Qed.
 
-  Local Lemma issmoothon_transition_base (i j : I) (a : Fin n)
+  Local Lemma issmoothon_transition_base `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{A : !IsSmoothAtlas Uc phi psi Vc} (i j : I) (a : Fin n)
     : IsSmoothOn (cyl_over (Vc i ⊓ preimage (psi i) (Uc j)))
         (fun z : fvec (R := R) n.+1 => phi j (psi i (fun q => z (inl q))) a).
   Proof.
@@ -210,7 +216,8 @@ Section Atlas.
   Qed.
 
   (** Michor's 1.14, with [R] the second factor. *)
-  Definition issmoothatlas_mcyl
+  Definition issmoothatlas_mcyl `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{A : !IsSmoothAtlas Uc phi psi Vc}
     : IsSmoothAtlas (mcyl_Uc Uc) (mcyl_phi phi) (mcyl_psi psi) (mcyl_Vc Vc).
   Proof.
     snapply Build_IsSmoothAtlas.
@@ -223,7 +230,8 @@ Section Atlas.
 
   (** * 4. Hausdorff *)
 
-  Lemma ishausdorff_mcyl `{!IsHausdorff M} : IsHausdorff (M * R).
+  Lemma ishausdorff_mcyl `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{!IsHausdorff M} : IsHausdorff (M * R).
   Proof.
     intros [x t] [y s] ne.
     destruct (LEM (merely (x = y)) _) as [e | ne'].
@@ -245,7 +253,8 @@ Section Atlas.
   (** * 5. The insertions and the projections *)
 
   (** Michor's [ins_t], with the factors swapped. *)
-  Theorem issmoothmap_mcyl_ins (e : R)
+  Theorem issmoothmap_mcyl_ins `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{A : !IsSmoothAtlas Uc phi psi Vc} (e : R)
     : IsSmoothMap psi Vc (mcyl_Uc Uc) (mcyl_phi phi) (mcyl_ins (M := M) e).
   Proof.
     pose proof (continuous_idmap (X := M)) as c1.
@@ -257,13 +266,15 @@ Section Atlas.
                                    (Vc i) (Vc j) (ci := atlas_chart i) (cj := atlas_chart j)) e).
   Qed.
 
-  Theorem issmoothmap_mcyl_fst
+  Theorem issmoothmap_mcyl_fst `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{A : !IsSmoothAtlas Uc phi psi Vc}
     : IsSmoothMap (mcyl_psi psi) (mcyl_Vc Vc) Uc phi (fst : M * R -> M).
   Proof.
     refine (continuous_fst, _). intros i j a. exact (issmoothon_transition_base i j a).
   Qed.
 
-  Theorem issmoothfunction_mcyl_snd
+  Theorem issmoothfunction_mcyl_snd `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{A : !IsSmoothAtlas Uc phi psi Vc}
     : IsSmoothFunction (mcyl_psi psi) (mcyl_Vc Vc) (snd : M * R -> R).
   Proof.
     intro i. exact (issmoothon_coord _ (isopenvec_cyl_over _ (atlas_open_cod Uc phi psi Vc i)) (inr tt)).
@@ -295,5 +306,3 @@ Example mcyl_Vc_at {n : nat} {I : Type} (Vc : I -> fvec (R := R) n -> HProp) (i 
 
 Example mcyl_ins_at {M : Type} (e : R) (p : M) : mcyl_ins e p = (p, e)
   := idpath.
-
-End Classical.

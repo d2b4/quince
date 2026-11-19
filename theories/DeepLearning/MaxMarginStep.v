@@ -45,11 +45,6 @@ From Quince.DeepLearning Require Import LogisticSeparable MaxMargin MaxMarginDua
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section Step.
 
   Context `{Funext} {d N : nat} (X : Fin N -> fvec (R := R) d).
@@ -58,7 +53,8 @@ Section Step.
 
   (** * 1. Projections onto equal spans *)
 
-  Lemma orth_proj_same_perp {k l : nat} (F : Fin k -> fvec (R := R) d)
+  Lemma orth_proj_same_perp `{lem : ExcludedMiddle} `{ua : Univalence}
+      {k l : nat} (F : Fin k -> fvec (R := R) d)
     (G : Fin l -> fvec (R := R) d)
     (hFG : forall z, (forall i, dot (F i) z = 0) -> forall j, dot (G j) z = 0)
     (hGF : forall z, (forall j, dot (G j) z = 0) -> forall i, dot (F i) z = 0)
@@ -85,62 +81,72 @@ Section Step.
   (** * 2. The next stage *)
 
   (** The points [P̄_T x_{ι k}] of a stage. *)
-  Definition stage_pts {K : nat} (idx : Fin K -> Fin N) (T : Fin N -> Bool) (k : Fin K)
+  Definition stage_pts `{lem : ExcludedMiddle} `{ua : Univalence}
+      {K : nat} (idx : Fin K -> Fin N) (T : Fin N -> Bool) (k : Fin K)
     : fvec (R := R) d
     := cproj X T (X (idx k)).
 
-  Context {K : nat} (idx : Fin K -> Fin N) (T : Fin N -> Bool) (wh : fvec (R := R) d)
-    (hwh : IsMaxMargin (stage_pts idx T) wh).
+  Context {K : nat} (idx : Fin K -> Fin N) (T : Fin N -> Bool) (wh : fvec (R := R) d).
 
   Local Notation Y := (stage_pts idx T).
 
   (** The indices of [S] among the data. *)
-  Definition lift_supp (i : Fin N) : Bool
+  Definition lift_supp `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hwh : IsMaxMargin (stage_pts idx T) wh) (i : Fin N) : Bool
     := fin_any K (fun k => andb (s_supp Y wh hwh k) (if dec (idx k = i) then true else false)).
 
-  Definition next_T (i : Fin N) : Bool := orb (T i) (lift_supp i).
+  Definition next_T `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hwh : IsMaxMargin (stage_pts idx T) wh) (i : Fin N) : Bool := orb (T i) (lift_supp hwh i).
 
-  Definition next_K : nat := sub_count K (s_bar Y wh hwh).
+  Definition next_K `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hwh : IsMaxMargin (stage_pts idx T) wh) : nat := sub_count K (s_bar Y wh hwh).
 
-  Definition next_idx (j : Fin next_K) : Fin N := idx (sub_enum K (s_bar Y wh hwh) j).
+  Definition next_idx `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hwh : IsMaxMargin (stage_pts idx T) wh)
+      (j : Fin (next_K hwh)) : Fin N := idx (sub_enum K (s_bar Y wh hwh) j).
 
-  Theorem next_pts (j : Fin next_K)
-    : cproj Y (s_supp Y wh hwh) (Y (sub_enum K (s_bar Y wh hwh) j)) = stage_pts next_idx next_T j.
+  Theorem next_pts `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hwh : IsMaxMargin (stage_pts idx T) wh) (j : Fin (next_K hwh))
+    : cproj Y (s_supp Y wh hwh) (Y (sub_enum K (s_bar Y wh hwh) j)) = stage_pts (next_idx hwh) (next_T hwh) j.
   Proof.
     set (u := X (idx (sub_enum K (s_bar Y wh hwh) j))).
-    change (cproj Y (s_supp Y wh hwh) (cproj X T u) = cproj X (fun i => orb (T i) (lift_supp i)) u).
-    rewrite (cproj_step X T lift_supp u).
+    change (cproj Y (s_supp Y wh hwh) (cproj X T u) = cproj X (fun i => orb (T i) (lift_supp hwh i)) u).
+    rewrite (cproj_step X T (lift_supp hwh) u).
     change (cproj X T u - orth_proj (mask Y (s_supp Y wh hwh)) (cproj X T u)
-            = cproj X T u - orth_proj (fun i => cproj X T (mask X lift_supp i)) (cproj X T u)).
+            = cproj X T u - orth_proj (fun i => cproj X T (mask X (lift_supp hwh) i)) (cproj X T u)).
     apply (ap (fun p => cproj X T u - p)).
     (* both families are [{P̄_T x_{ι k} : k ∈ S}] and some [0]s *)
     apply orth_proj_same_perp.
-    - intros z hz i. destruct (bool_cases (lift_supp i)) as [t | f].
-      + rewrite (mask_true X lift_supp i t).
+    - intros z hz i. destruct (bool_cases (lift_supp hwh i)) as [t | f].
+      + rewrite (mask_true X (lift_supp hwh) i t).
         destruct (fin_any_witness K _ t) as [k hk].
         destruct (bool_cases (s_supp Y wh hwh k)) as [s | s]; rewrite s in hk; cbn in hk;
           [| destruct (false_ne_true hk)].
         destruct (dec (idx k = i)) as [p | _]; [| destruct (false_ne_true hk)].
         pose proof (hz k) as q. rewrite (mask_true Y _ k s) in q. destruct p. exact q.
-      + rewrite (mask_false X lift_supp i f), (cproj_zero X T 0 (subgroup_unit (span _))).
+      + rewrite (mask_false X (lift_supp hwh) i f), (cproj_zero X T 0 (subgroup_unit (span _))).
         exact (dot_zero_l _).
     - intros z hz k. destruct (bool_cases (s_supp Y wh hwh k)) as [t | f].
       + rewrite (mask_true Y _ k t).
-        assert (l : lift_supp (idx k) = true).
+        assert (l : lift_supp hwh (idx k) = true).
         { apply (fin_any_intro K _ k). rewrite t. cbn.
           destruct (dec (idx k = idx k)) as [_ | c]; [reflexivity | destruct (c idpath)]. }
-        pose proof (hz (idx k)) as q. rewrite (mask_true X lift_supp _ l) in q. exact q.
+        pose proof (hz (idx k)) as q. rewrite (mask_true X (lift_supp hwh) _ l) in q. exact q.
       + rewrite (mask_false Y _ k f). exact (dot_zero_l _).
   Qed.
 
-  Theorem next_separable : IsSeparable (stage_pts next_idx next_T).
+  Theorem next_separable `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hwh : IsMaxMargin (stage_pts idx T) wh)
+      : IsSeparable (stage_pts (next_idx hwh) (next_T hwh)).
   Proof.
     destruct (s_bar_separable Y wh hwh) as [V [_ hV]].
-    refine (V; fun j => _). rewrite <- next_pts.
+    refine (V; fun j => _). rewrite <- (next_pts hwh).
     pose proof (hV _ (sub_enum_mem K _ j)). linarith.
   Qed.
 
-  Lemma supp_exists (k0 : Fin K) : {k : Fin K & s_supp Y wh hwh k = true}.
+  Lemma supp_exists `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hwh : IsMaxMargin (stage_pts idx T) wh)
+      (k0 : Fin K) : {k : Fin K & s_supp Y wh hwh k = true}.
   Proof.
     destruct (bool_cases (fin_any K (s_supp Y wh hwh))) as [t | f];
       [exact (fin_any_witness K _ t) |].
@@ -158,9 +164,10 @@ Section Step.
     assert (z : Empty) by linarith. destruct z.
   Qed.
 
-  Theorem next_K_lt (k0 : Fin K) : (next_K < K)%nat.
+  Theorem next_K_lt `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hwh : IsMaxMargin (stage_pts idx T) wh) (k0 : Fin K) : (next_K hwh < K)%nat.
   Proof.
-    destruct (supp_exists k0) as [k t]. apply (sub_count_lt K _ k).
+    destruct (supp_exists hwh k0) as [k t]. apply (sub_count_lt K _ k).
     unfold s_bar. rewrite t. destruct (s_eq Y wh k); reflexivity.
   Qed.
 
@@ -174,28 +181,35 @@ Section Examples.
 
   #[local] Existing Instance R_decpaths.
 
-  Example stage_pts_at {K : nat} (idx : Fin K -> Fin N) (T : Fin N -> Bool) (k : Fin K)
+  Example stage_pts_at `{lem : ExcludedMiddle} `{ua : Univalence}
+      {K : nat} (idx : Fin K -> Fin N) (T : Fin N -> Bool) (k : Fin K)
     : stage_pts X idx T k = cproj X T (X (idx k))
     := idpath.
 
-  Example orth_proj_same_perp_self {k : nat} (F : Fin k -> fvec (R := R) d) (x : fvec (R := R) d)
+  Example orth_proj_same_perp_self `{lem : ExcludedMiddle} `{ua : Univalence}
+      {k : nat} (F : Fin k -> fvec (R := R) d) (x : fvec (R := R) d)
     : orth_proj F x = orth_proj F x
     := orth_proj_same_perp F F (fun _ h => h) (fun _ h => h) x.
 
-  Context {K : nat} (idx : Fin K -> Fin N) (T : Fin N -> Bool) (wh : fvec (R := R) d)
-    (hwh : IsMaxMargin (stage_pts X idx T) wh).
+  Context {K : nat} (idx : Fin K -> Fin N) (T : Fin N -> Bool) (wh : fvec (R := R) d).
 
   (** The spanned indices only grow. *)
-  Example next_T_old (i : Fin N) (t : T i = true) : next_T X idx T wh hwh i = true.
+  Example next_T_old `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hwh : IsMaxMargin (stage_pts X idx T) wh)
+      (i : Fin N) (t : T i = true) : next_T X idx T wh hwh i = true.
   Proof. unfold next_T. rewrite t. reflexivity. Qed.
 
-  Example next_idx_at (j : Fin (next_K X idx T wh hwh))
+  Example next_idx_at `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hwh : IsMaxMargin (stage_pts X idx T) wh) (j : Fin (next_K X idx T wh hwh))
     : next_idx X idx T wh hwh j = idx (sub_enum K (s_bar (stage_pts X idx T) wh hwh) j)
     := idpath.
 
-  Example next_K_le : (next_K X idx T wh hwh <= K)%nat := sub_count_le K _.
+  Example next_K_le `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hwh : IsMaxMargin (stage_pts X idx T) wh)
+      : (next_K X idx T wh hwh <= K)%nat := sub_count_le K _.
 
-  Example lift_supp_none (i : Fin N) (h : forall k, idx k <> i)
+  Example lift_supp_none `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hwh : IsMaxMargin (stage_pts X idx T) wh) (i : Fin N) (h : forall k, idx k <> i)
     : lift_supp X idx T wh hwh i = false.
   Proof.
     unfold lift_supp.
@@ -208,5 +222,3 @@ Section Examples.
   Qed.
 
 End Examples.
-
-End Classical.

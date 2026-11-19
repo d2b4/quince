@@ -39,33 +39,29 @@ From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation Ma
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 
 (** * 1. The events *)
 
 Section Noise.
-  Context {X : Type} `{IsSigmaAlgebra X}
-    (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}
-    (Y : nat -> X -> R) `{hY : forall n, IsLp (pmeasure P) 2 (Y n)}
-    (l : R) (hs : infinite_sum (fun n => l2_inner (pmeasure P) (Y n) (Y n)) l).
+  Context {X : Type} `{IsSigmaAlgebra X} (P : (X -> HProp) -> R) (Y : nat -> X -> R) (l : R).
 
   Local Notation alpha := (threshold (fun n => l2_inner (pmeasure P) (Y n) (Y n)) l).
 
   (** The event [Yₙ² ≥ αₙ²]. *)
-  Definition noise_event (n : nat) : X -> HProp := ge_event (fun x => Y n x * Y n x) (alpha n * alpha n).
+  Definition noise_event `{lem : ExcludedMiddle} `{ua : Univalence}
+      (n : nat) : X -> HProp := ge_event (fun x => Y n x * Y n x) (alpha n * alpha n).
 
-  Example noise_event_at (n : nat) (x : X)
+  Example noise_event_at `{lem : ExcludedMiddle} `{ua : Univalence} (n : nat) (x : X)
     : noise_event n x = Build_HProp (alpha n * alpha n ≤ Y n x * Y n x) := idpath.
 
-  Lemma measurable_noise_event (n : nat) : is_measurable (noise_event n).
+  Lemma measurable_noise_event `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{hY : forall n, IsLp (pmeasure P) 2 (Y n)} (n : nat) : is_measurable (noise_event n).
   Proof. exact (measurable_ge_event (fun x => Y n x * Y n x) _). Qed.
 
-  Lemma noise_event_le (n : nat)
+  Lemma noise_event_le `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} `{hY : forall n, IsLp (pmeasure P) 2 (Y n)}
+      (n : nat)
     : P (noise_event n) ≤ l2_inner (pmeasure P) (Y n) (Y n) / (alpha n * alpha n).
   Proof.
     pose proof (threshold_pos (fun n => l2_inner (pmeasure P) (Y n) (Y n)) l n) as a0.
@@ -79,7 +75,9 @@ Section Noise.
 
   (** * 2. Eventually below the thresholds *)
 
-  Theorem noise_small
+  Theorem noise_small `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} `{hY : forall n, IsLp (pmeasure P) 2 (Y n)}
+      (hs : infinite_sum (fun n => l2_inner (pmeasure P) (Y n) (Y n)) l)
     : ae (pmeasure P) (fun x => merely {N : nat & forall n, (N <= n)%nat -> Rabs (Y n x) ≤ alpha n}).
   Proof.
     pose proof (fun n => l2_inner_self_nonneg (pmeasure P) (Y n)) as q0.
@@ -100,5 +98,3 @@ Section Noise.
       exact (mult_le_both _ _ _ _ a0 a0 (Rlt_le_incl _ _ c) (Rlt_le_incl _ _ c)).
   Qed.
 End Noise.
-
-End Classical.

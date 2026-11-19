@@ -35,21 +35,12 @@ From Quince.Differential Require Import SmoothPlateau FormSums CkOnCompose HalfS
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section Cutoff.
 
-  Context `{Funext} {n k : nat} (c : fvec (R := R) n) (a b r : R)
-    (hab : a < b) (hbr : b < r)
+  Context `{Funext} {n k : nat} (c : fvec (R := R) n) (a b r : R) (hab : a < b) (hbr : b < r)
     (W : fvec (R := R) n -> HProp) (oW : IsOpenVec W)
-    (hW : forall x, dot (x - c) (x - c) < r -> W x)
-    (F : form n k) (P : list (Fin n) -> form n k)
-    (hF : IsFormOn W F) (hP : IsFormPartialsOn W 1 F P)
-    (Q : list (Fin n) -> fvec (R := R) n -> R)
-    (hQ : IsIteratedPartialsOn (fun _ => Build_HProp Unit) 1 (ball_plateau c a b) Q)
+    (hW : forall x, dot (x - c) (x - c) < r -> W x) (F : form n k) (P : list (Fin n) -> form n k)
+    (hF : IsFormOn W F) (Q : list (Fin n) -> fvec (R := R) n -> R)
     (cQ : PartialsContinuousOn (fun _ => Build_HProp Unit) 1 Q).
 
   Local Notation chi := (ball_plateau c a b).
@@ -57,19 +48,22 @@ Section Cutoff.
   (** * 1. The cut-off and its partials *)
 
   (** [χ F], read as [0] where [χ] is. *)
-  Definition cut_form : form n k := fun x v => chi x * F x v.
+  Definition cut_form `{lem : ExcludedMiddle} `{ua : Univalence}
+      : form n k := fun x v => chi x * F x v.
 
-  Definition cut_partials (u : list (Fin n)) : form n k
+  Definition cut_partials `{lem : ExcludedMiddle} `{ua : Univalence} (u : list (Fin n)) : form n k
     := match u with
        | nil => cut_form
        | i :: _ => fun x v => Q (i :: nil) x * F x v + chi x * P (i :: nil) x v
        end.
 
-  Example cut_form_at (x : fvec (R := R) n) (v : Fin k -> fvec (R := R) n)
+  Example cut_form_at `{lem : ExcludedMiddle} `{ua : Univalence}
+      (x : fvec (R := R) n) (v : Fin k -> fvec (R := R) n)
     : cut_form x v = chi x * F x v
     := idpath.
 
-  Example cut_partials_at (i : Fin n) (w : list (Fin n)) (x : fvec (R := R) n)
+  Example cut_partials_at `{lem : ExcludedMiddle} `{ua : Univalence}
+      (i : Fin n) (w : list (Fin n)) (x : fvec (R := R) n)
     (v : Fin k -> fvec (R := R) n)
     : cut_partials (i :: w) x v = Q (i :: nil) x * F x v + chi x * P (i :: nil) x v
     := idpath.
@@ -79,10 +73,13 @@ Section Cutoff.
 
   (** * 2. Where the plateau is 0 *)
 
-  Lemma chi_far (x : fvec (R := R) n) (hx : (far_set c b) x) : chi x = 0.
+  Lemma chi_far `{lem : ExcludedMiddle} `{ua : Univalence}
+      (x : fvec (R := R) n) (hx : (far_set c b) x) : chi x = 0.
   Proof. exact (ball_plateau_zero c a b x (Rlt_le_incl _ _ hx)). Qed.
 
-  Lemma Q_far (x : fvec (R := R) n) (hx : (far_set c b) x) (i : Fin n) : Q (i :: nil) x = 0.
+  Lemma Q_far `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hQ : IsIteratedPartialsOn (fun _ => Build_HProp Unit) 1 (ball_plateau c a b) Q)
+      (x : fvec (R := R) n) (hx : (far_set c b) x) (i : Fin n) : Q (i :: nil) x = 0.
   Proof.
     assert (h0 : rpartial chi x i (Q (i :: nil) x)).
     { refine (rpartial_eq_on full isopenvec_full (Q nil) chi x tt i _ (fun z uz => fst hQ z uz) _).
@@ -92,24 +89,29 @@ Section Cutoff.
   Qed.
 
   (** Every point is near [W] or far from the ball. *)
-  Lemma in_domain_or_far (x : fvec (R := R) n) : sum (W x) ((far_set c b) x).
+  Lemma in_domain_or_far `{lem : ExcludedMiddle} `{ua : Univalence}
+      (x : fvec (R := R) n) : sum (W x) ((far_set c b) x).
   Proof.
     destruct (Rle_lt_dec r (u x)) as [h | h].
     - right. exact (Rlt_le_trans _ _ _ hbr h).
     - left. exact (hW x h).
   Qed.
 
-  Lemma cut_partials_far (x : fvec (R := R) n) (hx : (far_set c b) x) (i : Fin n)
+  Lemma cut_partials_far `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hQ : IsIteratedPartialsOn (fun _ => Build_HProp Unit) 1 (ball_plateau c a b) Q)
+      (x : fvec (R := R) n) (hx : (far_set c b) x) (i : Fin n)
     (w : list (Fin n)) (v : Fin k -> fvec (R := R) n) : cut_partials (i :: w) x v = 0.
   Proof.
-    cbn. rewrite (Q_far x hx i), (chi_far x hx). cring_paths.
+    cbn. rewrite (Q_far hQ x hx i), (chi_far x hx). cring_paths.
   Qed.
 
-  Lemma cut_form_far (x : fvec (R := R) n) (hx : (far_set c b) x) (v : Fin k -> fvec (R := R) n)
+  Lemma cut_form_far `{lem : ExcludedMiddle} `{ua : Univalence}
+      (x : fvec (R := R) n) (hx : (far_set c b) x) (v : Fin k -> fvec (R := R) n)
     : cut_form x v = 0.
   Proof. unfold cut_form. rewrite (chi_far x hx). cring_paths. Qed.
 
-  Lemma rpartial_form (y : fvec (R := R) n) (hy : W y) (i : Fin n)
+  Lemma rpartial_form `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hP : IsFormPartialsOn W 1 F P) (y : fvec (R := R) n) (hy : W y) (i : Fin n)
     (v : Fin k -> fvec (R := R) n)
     : rpartial (fun z => F z v) y i (P (i :: nil) y v).
   Proof.
@@ -119,10 +121,13 @@ Section Cutoff.
 
   (** * 3. Where the plateau is 1 *)
 
-  Lemma chi_near (x : fvec (R := R) n) (hx : (near_set c a) x) : chi x = 1.
+  Lemma chi_near `{lem : ExcludedMiddle} `{ua : Univalence}
+      (x : fvec (R := R) n) (hx : (near_set c a) x) : chi x = 1.
   Proof. exact (ball_plateau_one c a b hab x (Rlt_le_incl _ _ hx)). Qed.
 
-  Lemma Q_near (x : fvec (R := R) n) (hx : (near_set c a) x) (i : Fin n) : Q (i :: nil) x = 0.
+  Lemma Q_near `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hQ : IsIteratedPartialsOn (fun _ => Build_HProp Unit) 1 (ball_plateau c a b) Q)
+      (x : fvec (R := R) n) (hx : (near_set c a) x) (i : Fin n) : Q (i :: nil) x = 0.
   Proof.
     assert (h0 : rpartial chi x i (Q (i :: nil) x)).
     { refine (rpartial_eq_on full isopenvec_full (Q nil) chi x tt i _ (fun z uz => fst hQ z uz) _).
@@ -131,20 +136,23 @@ Section Cutoff.
              (derivable_pt_lim_const 1 _)).
   Qed.
 
-  Lemma cut_form_near (x : fvec (R := R) n) (hx : (near_set c a) x) (v : Fin k -> fvec (R := R) n)
+  Lemma cut_form_near `{lem : ExcludedMiddle} `{ua : Univalence}
+      (x : fvec (R := R) n) (hx : (near_set c a) x) (v : Fin k -> fvec (R := R) n)
     : cut_form x v = F x v.
   Proof. unfold cut_form. rewrite (chi_near x hx). cring_paths. Qed.
 
-  Lemma cut_partials_near (x : fvec (R := R) n) (hx : (near_set c a) x) (i : Fin n)
+  Lemma cut_partials_near `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hQ : IsIteratedPartialsOn (fun _ => Build_HProp Unit) 1 (ball_plateau c a b) Q)
+      (x : fvec (R := R) n) (hx : (near_set c a) x) (i : Fin n)
     (w : list (Fin n)) (v : Fin k -> fvec (R := R) n)
     : cut_partials (i :: w) x v = P (i :: nil) x v.
   Proof.
-    cbn. rewrite (Q_near x hx i), (chi_near x hx). cring_paths.
+    cbn. rewrite (Q_near hQ x hx i), (chi_near x hx). cring_paths.
   Qed.
 
   (** * 4. A form on all of Rⁿ *)
 
-  Theorem cut_isformon : IsFormOn full cut_form.
+  Theorem cut_isformon `{lem : ExcludedMiddle} `{ua : Univalence} : IsFormOn full cut_form.
   Proof.
     intros x _. destruct (in_domain_or_far x) as [h | h].
     - destruct (hF x h) as [hm ha]. split.
@@ -165,7 +173,10 @@ Section Cutoff.
       + intros v i j q e. reflexivity.
   Qed.
 
-  Theorem cut_ispartials : IsFormPartialsOn full 1 cut_form cut_partials.
+  Theorem cut_ispartials `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hP : IsFormPartialsOn W 1 F P)
+      (hQ : IsIteratedPartialsOn (fun _ => Build_HProp Unit) 1 (ball_plateau c a b) Q)
+      : IsFormPartialsOn full 1 cut_form cut_partials.
   Proof.
     intro v. split; [split|].
     - intros y _. reflexivity.
@@ -174,8 +185,8 @@ Section Cutoff.
       + exact (rpartial_mult chi (fun z => F z v) y i _ _
                  (rpartial_eq_on full isopenvec_full (Q nil) chi y tt i _ (fun z uz => fst hQ z uz)
                     (snd hQ nil (leq_refl 1) y tt i))
-                 (rpartial_form y h i v)).
-      + refine (transport (fun l => rpartial _ y i l) (cut_partials_far y h i nil v)^ _).
+                 (rpartial_form hP y h i v)).
+      + refine (transport (fun l => rpartial _ y i l) (cut_partials_far hQ y h i nil v)^ _).
         refine (rpartial_eq_on (far_set c b) (far_open c b) (fun _ => 0) _ y h i _
                   (fun z hz => (cut_form_far z hz v)^) (derivable_pt_lim_const 0 _)).
     - intros w hw y _. destruct (in_domain_or_far y) as [h | h].
@@ -197,18 +208,18 @@ Section Cutoff.
       + refine (Trunc_rec _ ((far_open c b) y h)). intros [s [ps hs]].
         refine (continuous_at_vec_local (fun _ _ => 0) _ y s ps _ (continuous_at_vec_const _ y)).
         intros k' hk'. apply path_forall; intro i.
-        exact (cut_partials_far _ (hs k' hk') i w v)^.
+        exact (cut_partials_far hQ _ (hs k' hk') i w v)^.
   Qed.
 
   (** The support is bounded. *)
-  Lemma le_one_plus_sq (t : R) : t ≤ 1 + t * t.
+  Lemma le_one_plus_sq `{lem : ExcludedMiddle} `{ua : Univalence} (t : R) : t ≤ 1 + t * t.
   Proof.
     pose proof (Rle_0_sqr (t - 1)) as h. pose proof (Rle_0_sqr t) as h'.
     assert (e : (t - 1) * (t - 1) = t * t - 2 * t + 1) by cring_paths.
     rewrite e in h. linarith.
   Qed.
 
-  Theorem cut_compact : HasCompactSupport cut_form.
+  Theorem cut_compact `{lem : ExcludedMiddle} `{ua : Univalence} : HasCompactSupport cut_form.
   Proof.
     apply tr. exists (2 + b + dot c c). intros x nb v.
     apply cut_form_far. destruct (Rle_lt_dec (u x) b) as [h | h]; [|exact h].
@@ -228,5 +239,3 @@ Section Cutoff.
   Qed.
 
 End Cutoff.
-
-End Classical.

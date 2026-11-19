@@ -88,7 +88,7 @@ Section Ascent.
     (hB : forall x, list_sum (list_map (fun a => u x a * u x a) (acts x)) ≤ B) (hmB : m * m ≤ B).
 
   Local Notation softmax_dir_abs
-    := (SoftmaxDirection.softmax_dir_abs t reward hr0 hr1 acts ne γ hγ0 hγ1 θ u m B hu hmB).
+    := (SoftmaxDirection.softmax_dir_abs t reward hr0 hr1 acts ne γ hγ0 hγ1 θ u m B hmB hu).
   Local Notation state_ascent
     := (SoftmaxDirection.state_ascent t reward hr0 hr1 acts ne γ hγ0 hγ1 θ u m B hB hmB).
 

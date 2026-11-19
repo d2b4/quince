@@ -38,23 +38,18 @@ From Quince.Probability Require Import Filtration.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The running maximum and the scale *)
 
 Section Scale.
   Context (m : nat -> R) (G0 eps : R).
 
-  Fixpoint runmax (t : nat) : R
+  Fixpoint runmax `{lem : ExcludedMiddle} `{ua : Univalence} (t : nat) : R
     := match t with
        | O => m O
        | S s => Rmax (runmax s) (m (S s))
        end.
 
-  Fixpoint scale (t : nat) : R
+  Fixpoint scale `{lem : ExcludedMiddle} `{ua : Univalence} (t : nat) : R
     := match t with
        | O => Rmax (runmax O) G0
        | S s => match Rle_lt_dec (runmax (S s)) ((1 + eps) * scale s) with
@@ -63,15 +58,16 @@ Section Scale.
                 end
        end.
 
-  Lemma runmax_ge (t : nat) : m t ≤ runmax t.
+  Lemma runmax_ge `{lem : ExcludedMiddle} `{ua : Univalence} (t : nat) : m t ≤ runmax t.
   Proof. destruct t as [| t]; [exact (Rle_refl _) | exact (Rmax_r _ _)]. Qed.
 
-  Lemma runmax_step_le (t : nat) (c : R) (h : runmax t ≤ c) (hm : m (S t) ≤ c) : runmax (S t) ≤ c.
+  Lemma runmax_step_le `{lem : ExcludedMiddle} `{ua : Univalence}
+      (t : nat) (c : R) (h : runmax t ≤ c) (hm : m (S t) ≤ c) : runmax (S t) ≤ c.
   Proof. exact (Rmax_lub _ _ _ h hm). Qed.
 
   Context (hG0 : 0 ≤ G0) (heps : 0 ≤ eps).
 
-  Lemma scale_ge (t : nat) : G0 ≤ scale t.
+  Lemma scale_ge `{lem : ExcludedMiddle} `{ua : Univalence} (t : nat) : G0 ≤ scale t.
   Proof.
     induction t as [| t IH]; [exact (Rmax_r _ _) |]. simpl.
     destruct (Rle_lt_dec (Rmax (runmax t) (m (S t))) ((1 + eps) * scale t)) as [l | l];
@@ -82,7 +78,7 @@ Section Scale.
     linarith.
   Qed.
 
-  Lemma scale_mono (t : nat) : scale t ≤ scale (S t).
+  Lemma scale_mono `{lem : ExcludedMiddle} `{ua : Univalence} (t : nat) : scale t ≤ scale (S t).
   Proof.
     simpl. destruct (Rle_lt_dec (Rmax (runmax t) (m (S t))) ((1 + eps) * scale t)) as [l | l];
       [exact (Rle_refl _) |].
@@ -92,7 +88,8 @@ Section Scale.
     linarith.
   Qed.
 
-  Lemma runmax_le_scale (t : nat) : runmax t ≤ (1 + eps) * scale t.
+  Lemma runmax_le_scale `{lem : ExcludedMiddle} `{ua : Univalence}
+      (t : nat) : runmax t ≤ (1 + eps) * scale t.
   Proof.
     pose proof (Rmult_le_compat_l eps _ _ heps (Rle_trans _ _ _ hG0 (scale_ge t))).
     assert (e : eps * 0 = 0) by cring_paths. rewrite e in X.
@@ -107,7 +104,8 @@ Section Scale.
       + linarith.
   Qed.
 
-  Lemma scale_fix (t : nat) (h : runmax (S t) ≤ (1 + eps) * scale t) : scale (S t) = scale t.
+  Lemma scale_fix `{lem : ExcludedMiddle} `{ua : Univalence}
+      (t : nat) (h : runmax (S t) ≤ (1 + eps) * scale t) : scale (S t) = scale t.
   Proof.
     change (match Rle_lt_dec (runmax (S t)) ((1 + eps) * scale t) with
             | inl _ => scale t | inr _ => runmax (S t) end = scale t).
@@ -115,7 +113,8 @@ Section Scale.
       [reflexivity | exact (Empty_rec (Rlt_not_le _ _ l h))].
   Qed.
 
-  Lemma scale_jump (t : nat) (h : scale t < scale (S t)) : runmax (S t) ≤ scale (S t).
+  Lemma scale_jump `{lem : ExcludedMiddle} `{ua : Univalence}
+      (t : nat) (h : scale t < scale (S t)) : runmax (S t) ≤ scale (S t).
   Proof.
     change (scale (S t)) with (match Rle_lt_dec (runmax (S t)) ((1 + eps) * scale t) with
                                | inl _ => scale t | inr _ => runmax (S t) end) in *.
@@ -129,14 +128,14 @@ End Scale.
 #[local] Existing Instance measurable_R.
 
 Section Adapted.
-  Context {X : Type} `{IsSigmaAlgebra X}
-    (F : nat -> (X -> HProp) -> Type) `{!IsFiltration F}
-    (m : nat -> X -> R) (mm : IsAdapted F m) (G0 eps : R) (hG0 : 0 ≤ G0) (heps : 0 ≤ eps).
+  Context {X : Type} `{IsSigmaAlgebra X} (F : nat -> (X -> HProp) -> Type) `{!IsFiltration F}
+    (m : nat -> X -> R) (G0 eps : R) (hG0 : 0 ≤ G0) (heps : 0 ≤ eps).
 
   Local Notation M t := (fun x => runmax (fun s => m s x) t).
   Local Notation G t := (fun x => scale (fun s => m s x) G0 eps t).
 
-  Lemma runmax_adapted : IsAdapted F (fun t x => runmax (fun s => m s x) t).
+  Lemma runmax_adapted `{lem : ExcludedMiddle} `{ua : Univalence}
+      (mm : IsAdapted F m) : IsAdapted F (fun t x => runmax (fun s => m s x) t).
   Proof.
     intros n. induction n as [| n IH]; [exact (mm 0%nat) |].
     pose proof (measurable_filtration_le F n (S n) (leq_succ_r (leq_refl n)) _ IH).
@@ -144,10 +143,10 @@ Section Adapted.
   Qed.
 
   (** The scale rises where [M_{t+1}] passes [(1 + ε) Gₜ]. *)
-  Definition scale_rise (t : nat) : X -> HProp
+  Definition scale_rise `{lem : ExcludedMiddle} `{ua : Univalence} (t : nat) : X -> HProp
     := level_gt (fun x => M (S t) x - (1 + eps) * G t x) 0.
 
-  Lemma scale_step_eq (t : nat) (x : X)
+  Lemma scale_step_eq `{lem : ExcludedMiddle} `{ua : Univalence} (t : nat) (x : X)
     : G (S t) x = Rmax (G t x) (rind (scale_rise t) x * M (S t) x).
   Proof.
     pose proof (scale_ge (fun s => m s x) G0 eps hG0 heps t) as hS.
@@ -172,9 +171,10 @@ Section Adapted.
       symmetry. apply Rmax_right. linarith.
   Qed.
 
-  Lemma scale_adapted : IsAdapted F (fun t x => scale (fun s => m s x) G0 eps t).
+  Lemma scale_adapted `{lem : ExcludedMiddle} `{ua : Univalence}
+      (mm : IsAdapted F m) : IsAdapted F (fun t x => scale (fun s => m s x) G0 eps t).
   Proof.
-    pose proof runmax_adapted as mM.
+    pose proof (runmax_adapted mm) as mM.
     intros n. induction n as [| n IH].
     - exact (measurable_real_max (H := F 0%nat) _ _ (IsMeasurableMap0 := mM 0%nat)
                (IsMeasurableMap1 := measurable_real_const (H := F 0%nat) G0)).
@@ -198,14 +198,16 @@ End Adapted.
 
 (** * 3. Examples *)
 
-Example runmax_const (c : R) (t : nat) : runmax (fun _ => c) t = c.
+Example runmax_const `{lem : ExcludedMiddle} `{ua : Univalence}
+    (c : R) (t : nat) : runmax (fun _ => c) t = c.
 Proof.
   induction t as [| t IH]; [reflexivity |].
   change (Rmax (runmax (fun _ => c) t) c = c). rewrite IH. exact (Rmax_left _ _ (Rle_refl c)).
 Qed.
 
 (** A constant sequence below [G₀] never moves the scale. *)
-Example scale_const (c G0 eps : R) (hG0 : 0 ≤ G0) (heps : 0 ≤ eps) (hc : c ≤ G0) (t : nat)
+Example scale_const `{lem : ExcludedMiddle} `{ua : Univalence}
+    (c G0 eps : R) (hG0 : 0 ≤ G0) (heps : 0 ≤ eps) (hc : c ≤ G0) (t : nat)
   : scale (fun _ => c) G0 eps t = G0.
 Proof.
   induction t as [| t IH].
@@ -214,5 +216,3 @@ Proof.
     pose proof (Rmult_le_pos _ _ heps hG0).
     assert (e : (1 + eps) * G0 = G0 + eps * G0) by cring_paths. rewrite e. linarith.
 Qed.
-
-End Classical.

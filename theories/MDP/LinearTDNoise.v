@@ -122,7 +122,7 @@ Section Noise.
     { refine (integrable_bounded P _ 1 (fun z => _)). exact (rind_sub_prob_abs k xy z). }
     pose proof (@measurable_td_inner _ _ Ω (F k) (filtration_sigma k) X r γ n φ (fun z => td_iter k z)
                   (td_iter_measurable k) θs xy) as mh.
-    pose proof (@measurable_rind _ _ Ω (F k) (filtration_sigma k) U u) as mU.
+    pose proof (@measurable_rind Ω (F k) (filtration_sigma k) _ _ U u) as mU.
     pose proof (@measurable_real_mult _ _ Ω (F k) (filtration_sigma k) _ _ mh mU) as mW.
     (** [1_E - P(E)] has integral zero over every set of [F k], by independence. *)
     assert (hD : forall A, F k A -> integral mu (fun z => (rind E z - P E) * rind A z) = 0).

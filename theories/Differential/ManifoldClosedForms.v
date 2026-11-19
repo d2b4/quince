@@ -37,17 +37,11 @@ From Quince.Differential Require Import SmoothOn SmoothLocal Forms FormSums
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section Closed.
 
-  Context `{PropResizing} {M : Type} `{IsTopology M}
-    `{!IsHausdorff M} {n : nat} {I : Type}
+  Context `{PropResizing} {M : Type} `{IsTopology M} `{!IsHausdorff M} {n : nat} {I : Type}
     (Uc : I -> M -> HProp) (phi : I -> M -> fvec (R := R) n) (psi : I -> fvec (R := R) n -> M)
-    (Vc : I -> fvec (R := R) n -> HProp) `{A : !IsSmoothAtlas Uc phi psi Vc}.
+    (Vc : I -> fvec (R := R) n -> HProp).
 
   #[local] Existing Instances plus_tangent scalar_tangent.
 
@@ -58,23 +52,28 @@ Section Closed.
 
   (** * 1. Differences of forms *)
 
-  Definition mform_sub {k : nat} (a b : mform k) : mform k := fun p v => a p v - b p v.
+  Definition mform_sub `{lem : ExcludedMiddle} `{ua : Univalence}
+      {k : nat} (a b : mform k) : mform k := fun p v => a p v - b p v.
 
-  Example mform_sub_at {k : nat} (a b : mform k) (p : M) (v : Fin k -> tangent_space psi Vc p)
+  Example mform_sub_at `{lem : ExcludedMiddle} `{ua : Univalence}
+      {k : nat} (a b : mform k) (p : M) (v : Fin k -> tangent_space psi Vc p)
     : mform_sub a b p v = a p v - b p v
     := idpath.
 
-  Definition IsSmoothMForm {k : nat} (w : mform k) : Type
+  Definition IsSmoothMForm `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{A : !IsSmoothAtlas Uc phi psi Vc} {k : nat} (w : mform k) : Type
     := prod (IsManifoldForm psi Vc w) (IsSmoothForm Uc phi psi Vc w).
 
-  Lemma mform_sub_plus {k : nat} (a b : mform k)
+  Lemma mform_sub_plus `{lem : ExcludedMiddle} `{ua : Univalence} {k : nat} (a b : mform k)
     : mform_sub a b = mform_plus psi Vc a (mform_mult psi Vc (fun _ => - 1) b).
   Proof.
     apply path_forall; intro p. apply path_forall; intro v.
     change (a p v - b p v = a p v + - 1 * b p v). cring_paths.
   Qed.
 
-  Lemma issmoothmform_sub {k : nat} (a b : mform k) (ha : IsSmoothMForm a) (hb : IsSmoothMForm b)
+  Lemma issmoothmform_sub `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{A : !IsSmoothAtlas Uc phi psi Vc}
+      {k : nat} (a b : mform k) (ha : IsSmoothMForm a) (hb : IsSmoothMForm b)
     : IsSmoothMForm (mform_sub a b).
   Proof.
     rewrite mform_sub_plus. split.
@@ -83,7 +82,9 @@ Section Closed.
                (issmoothform_mult Uc phi psi Vc _ (issmoothfunction_const Uc phi psi Vc _) _ (snd hb))).
   Qed.
 
-  Lemma chart_form_sub {k : nat} (a b : mform k) (i : I) (y : fvec (R := R) n) (hy : Vc i y)
+  Lemma chart_form_sub `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{A : !IsSmoothAtlas Uc phi psi Vc}
+      {k : nat} (a b : mform k) (i : I) (y : fvec (R := R) n) (hy : Vc i y)
     (v : Fin k -> fvec (R := R) n)
     : cform (mform_sub a b) i y v = cform a i y v - cform b i y v.
   Proof.
@@ -92,7 +93,8 @@ Section Closed.
     reflexivity.
   Qed.
 
-  Lemma issmoothmform_zero {k : nat} : IsSmoothMForm (k := k) (fun _ _ => 0).
+  Lemma issmoothmform_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{A : !IsSmoothAtlas Uc phi psi Vc} {k : nat} : IsSmoothMForm (k := k) (fun _ _ => 0).
   Proof.
     split.
     - intro p. split.
@@ -106,7 +108,9 @@ Section Closed.
 
   (** * 2. Linearity of [d] *)
 
-  Lemma isformderivon_chart {k : nat} (w : mform k) (hs : IsSmoothForm Uc phi psi Vc w) (i : I)
+  Lemma isformderivon_chart `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{A : !IsSmoothAtlas Uc phi psi Vc}
+      {k : nat} (w : mform k) (hs : IsSmoothForm Uc phi psi Vc w) (i : I)
     : IsFormDerivOn (Vc i) (cform w i) (fun j => partials w hs i j).
   Proof.
     exact (isformderivon_partials (Vc i) (oV i) 0%nat _ _
@@ -114,7 +118,8 @@ Section Closed.
   Qed.
 
   (** Forms equal everywhere have one [d], whatever the proofs. *)
-  Theorem mform_d_ext {k : nat} (a b : mform k) (ha : IsManifoldForm psi Vc a)
+  Theorem mform_d_ext `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{A : !IsSmoothAtlas Uc phi psi Vc} {k : nat} (a b : mform k) (ha : IsManifoldForm psi Vc a)
     (sa : IsSmoothForm Uc phi psi Vc a) (hb : IsManifoldForm psi Vc b)
     (sb : IsSmoothForm Uc phi psi Vc b) (e : forall p v, a p v = b p v) (p : M)
     (X : Fin k.+1 -> tangent_space psi Vc p)
@@ -130,7 +135,9 @@ Section Closed.
                    (isformderivon_chart a sa i) (isformderivon_chart a sb i) y hy) v).
   Qed.
 
-  Theorem mform_d_sub {k : nat} (a b : mform k) (ha : IsSmoothMForm a) (hb : IsSmoothMForm b)
+  Theorem mform_d_sub `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{A : !IsSmoothAtlas Uc phi psi Vc}
+      {k : nat} (a b : mform k) (ha : IsSmoothMForm a) (hb : IsSmoothMForm b)
     (hab : IsSmoothMForm (mform_sub a b)) (p : M) (X : Fin k.+1 -> tangent_space psi Vc p)
     : mform_d Uc phi psi Vc (mform_sub a b) (fst hab) (snd hab) p X
       = mform_d Uc phi psi Vc a (fst ha) (snd ha) p X
@@ -160,7 +167,8 @@ Section Closed.
   Qed.
 
   (** A form that is zero everywhere has [d] zero. *)
-  Lemma mform_d_vanish {k : nat} (w : mform k) (hw : IsManifoldForm psi Vc w)
+  Lemma mform_d_vanish `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{A : !IsSmoothAtlas Uc phi psi Vc} {k : nat} (w : mform k) (hw : IsManifoldForm psi Vc w)
     (hs : IsSmoothForm Uc phi psi Vc w) (e : forall p v, w p v = 0) (p : M)
     (X : Fin k.+1 -> tangent_space psi Vc p)
     : mform_d Uc phi psi Vc w hw hs p X = 0.
@@ -175,28 +183,34 @@ Section Closed.
 
   (** * 3. Closed and exact forms *)
 
-  Definition IsMClosed {k : nat} (w : mform k) : Type
+  Definition IsMClosed `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{A : !IsSmoothAtlas Uc phi psi Vc} {k : nat} (w : mform k) : Type
     := forall (hw : IsManifoldForm psi Vc w) (hs : IsSmoothForm Uc phi psi Vc w) p X,
        mform_d Uc phi psi Vc w hw hs p X = 0.
 
   (** Forms of degree [-1] are [0], as in Sjamaar. *)
-  Definition IsMExact {k : nat} : mform k -> Type
+  Definition IsMExact `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{A : !IsSmoothAtlas Uc phi psi Vc} {k : nat} : mform k -> Type
     := match k return mform k -> Type with
        | O => fun w => forall p v, w p v = 0
        | S k' => fun w => merely {eta : mform k' & {h : IsSmoothMForm eta
            & forall p X, mform_d Uc phi psi Vc eta (fst h) (snd h) p X = w p X}}
        end.
 
-  Example ismexact_zero_at (w : mform 0) : IsMExact w = forall p v, w p v = 0
+  Example ismexact_zero_at `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{A : !IsSmoothAtlas Uc phi psi Vc} (w : mform 0) : IsMExact w = forall p v, w p v = 0
     := idpath.
 
-  Global Instance ishprop_ismclosed {k : nat} (w : mform k) : IsHProp (IsMClosed w).
+  Global Instance ishprop_ismclosed `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{A : !IsSmoothAtlas Uc phi psi Vc} {k : nat} (w : mform k) : IsHProp (IsMClosed w).
   Proof. unfold IsMClosed. exact _. Qed.
 
-  Global Instance ishprop_ismexact {k : nat} (w : mform k) : IsHProp (IsMExact w).
+  Global Instance ishprop_ismexact `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{A : !IsSmoothAtlas Uc phi psi Vc} {k : nat} (w : mform k) : IsHProp (IsMExact w).
   Proof. destruct k; cbn; exact _. Qed.
 
-  Theorem mexact_closed {k : nat} (w : mform k) (he : IsMExact w) : IsMClosed w.
+  Theorem mexact_closed `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{A : !IsSmoothAtlas Uc phi psi Vc} {k : nat} (w : mform k) (he : IsMExact w) : IsMClosed w.
   Proof.
     destruct k as [|k].
     - intros hw hs p X. exact (mform_d_vanish w hw hs he p X).
@@ -208,7 +222,9 @@ Section Closed.
       exact (mform_d_mform_d Uc phi psi Vc eta (fst h) (snd h) p X).
   Qed.
 
-  Lemma ismexact_ext {k : nat} (a b : mform k) (e : forall p v, a p v = b p v) (ha : IsMExact a)
+  Lemma ismexact_ext `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{A : !IsSmoothAtlas Uc phi psi Vc}
+      {k : nat} (a b : mform k) (e : forall p v, a p v = b p v) (ha : IsMExact a)
     : IsMExact b.
   Proof.
     assert (eab : a = b).
@@ -216,7 +232,8 @@ Section Closed.
     destruct eab. exact ha.
   Qed.
 
-  Lemma ismexact_zero {k : nat} : IsMExact (k := k) (fun _ _ => 0).
+  Lemma ismexact_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{A : !IsSmoothAtlas Uc phi psi Vc} {k : nat} : IsMExact (k := k) (fun _ _ => 0).
   Proof.
     destruct k as [|k].
     - intros _ _. reflexivity.
@@ -224,7 +241,9 @@ Section Closed.
       exact (mform_d_vanish _ _ _ (fun _ _ => idpath) p X).
   Qed.
 
-  Lemma ismexact_sub {k : nat} (a b : mform k) (ha : IsMExact a) (hb : IsMExact b)
+  Lemma ismexact_sub `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{A : !IsSmoothAtlas Uc phi psi Vc}
+      {k : nat} (a b : mform k) (ha : IsMExact a) (hb : IsMExact b)
     : IsMExact (mform_sub a b).
   Proof.
     destruct k as [|k].
@@ -236,5 +255,3 @@ Section Closed.
   Qed.
 
 End Closed.
-
-End Classical.

@@ -50,22 +50,17 @@ From Quince.Measure Require Import ExtendedArith SigmaAlgebra FiniteMeasure Exte
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section SemiringExtension.
 
-  Context {X : Type} (C : (X -> HProp) -> Type)
-    `{!IsSetSemiring C} (mu0 : (X -> HProp) -> ennreal) `{!IsPreMeasure C mu0}.
+  Context {X : Type} (C : (X -> HProp) -> Type) `{!IsSetSemiring C} (mu0 : (X -> HProp) -> ennreal).
 
   Local Notation nu := (hk_outer C mu0).
 
   (** * 1. Members of the semiring *)
 
   (** A member is covered by [E, ⊥, ⊥, ...]. *)
-  Lemma hk_outer_semiring_le (E : X -> HProp) (sE : C E) : nu E ≤ mu0 E.
+  Lemma hk_outer_semiring_le `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsPreMeasure0 : !IsPreMeasure C mu0} (E : X -> HProp) (sE : C E) : nu E ≤ mu0 E.
   Proof.
     refine (transitivity (hk_outer_le_cover C mu0 E (seq_two E ⊥)
                             (fun n => _, fun x u => tr (0%nat; u))) _).
@@ -75,18 +70,21 @@ Section SemiringExtension.
       + intros [| [| n]] p; [destruct (not_lt_zero_r _ p) | exact premeasure_bot | exact premeasure_bot].
   Qed.
 
-  Example hk_outer_semiring_bot : nu ⊥ ≤ 0
+  Example hk_outer_semiring_bot `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsPreMeasure0 : !IsPreMeasure C mu0} : nu ⊥ ≤ 0
     := transport (fun w => nu ⊥ ≤ w) premeasure_bot (hk_outer_semiring_le ⊥ setsemi_bot).
 
   Context `{HasTrChoice 0 nat}.
 
-  Local Instance isoutermeasure_hk_outer_semiring : IsOuterMeasure nu
+  Local Instance isoutermeasure_hk_outer_semiring `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsPreMeasure0 : !IsPreMeasure C mu0} : IsOuterMeasure nu
     := isoutermeasure_hk_outer_of C mu0 setsemi_hprop setsemi_bot premeasure_bot.
 
   (** * 2. The semiring is Carathéodory measurable *)
 
   (** A member [U] splits along a member [E] within [μ₀ U]. *)
-  Lemma hk_outer_split_member (U E : X -> HProp) (sU : C U) (sE : C E)
+  Lemma hk_outer_split_member `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsPreMeasure0 : !IsPreMeasure C mu0} (U E : X -> HProp) (sU : C U) (sE : C E)
     : nu (U ⊓ E) + nu (U ⊓ complement E) ≤ mu0 U.
   Proof.
     refine (Trunc_rec (fun D => _) (setsemi_diff U E sU sE)). destruct D as [D d].
@@ -95,10 +93,13 @@ Section SemiringExtension.
     refine (hk_outer_le_cover C mu0 _ D (fst (fst d), fun x w => snd (snd d x) w)).
   Qed.
 
-  Lemma hk_outer_le_esum (U : nat -> X -> HProp) : nu (sup U) ≤ esum (fun n => nu (U n)).
+  Lemma hk_outer_le_esum `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsPreMeasure0 : !IsPreMeasure C mu0}
+      (U : nat -> X -> HProp) : nu (sup U) ≤ esum (fun n => nu (U n)).
   Proof. exact (outer_sigma_subadditive U _ (le_esum _)). Qed.
 
-  Theorem caratheodory_of_semiring (E : X -> HProp) (sE : C E) : caratheodory nu E.
+  Theorem caratheodory_of_semiring `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsPreMeasure0 : !IsPreMeasure C mu0} (E : X -> HProp) (sE : C E) : caratheodory nu E.
   Proof.
     refine (caratheodory_of_ge nu E _). intro T.
     assert (cases : (nu T <> infty) + (nu T = infty)).
@@ -118,23 +119,25 @@ Section SemiringExtension.
 
   (** * 3. The extension *)
 
-  Context (sub : SigmaSubadditive C mu0).
-
-  Theorem hk_outer_semiring (E : X -> HProp) (sE : C E) : nu E = mu0 E.
+  Theorem hk_outer_semiring `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsPreMeasure0 : !IsPreMeasure C mu0} (sub : SigmaSubadditive C mu0)
+      (E : X -> HProp) (sE : C E) : nu E = mu0 E.
   Proof.
     apply (antisymmetry (≤)); [exact (hk_outer_semiring_le E sE) |].
     apply le_hk_outer. intros F [sF c]. exact (semiring_cover_le C mu0 sub E sE F sF c).
   Qed.
 
-  Theorem semiring_extension
+  Theorem semiring_extension `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsPreMeasure0 : !IsPreMeasure C mu0} (sub : SigmaSubadditive C mu0)
     : (IsMeasure (X := X) (H := (caratheodory nu)) nu
        * (forall E, C E -> caratheodory nu E * (nu E = mu0 E)))%type.
   Proof.
     exact (ismeasure_caratheodory nu,
-           fun E sE => (caratheodory_of_semiring E sE, hk_outer_semiring E sE)).
+           fun E sE => (caratheodory_of_semiring E sE, (hk_outer_semiring sub) E sE)).
   Qed.
 
-  Corollary caratheodory_semiring_generated (E : X -> HProp) (g : measurable_generated C E)
+  Corollary caratheodory_semiring_generated `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsPreMeasure0 : !IsPreMeasure C mu0} (E : X -> HProp) (g : measurable_generated C E)
     : caratheodory nu E.
   Proof.
     exact (@generated_least X C (caratheodory nu) (issigmaalgebra_caratheodory nu)
@@ -142,12 +145,12 @@ Section SemiringExtension.
   Qed.
 
   (** The measure on the σ-algebra [C] generates. *)
-  Corollary ismeasure_hk_semiring_generated : IsMeasure (X := X) (H := (measurable_generated C)) nu.
+  Corollary ismeasure_hk_semiring_generated `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsPreMeasure0 : !IsPreMeasure C mu0}
+      : IsMeasure (X := X) (H := (measurable_generated C)) nu.
   Proof.
     exact (ismeasure_sub (caratheodory nu) (measurable_generated C) nu
              caratheodory_semiring_generated (ismeasure_caratheodory nu)).
   Qed.
 
 End SemiringExtension.
-
-End Classical.

@@ -42,17 +42,10 @@ From Quince.Probability Require Import ProbabilityMeasure FiniteSelection UnionB
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section Realizable.
 
-  Context {X Z : Type} `{IsSigmaAlgebra X}
-    `{IsSigmaAlgebra Z} (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}
-    (z : nat -> X -> Z) (mz : forall k, IsMeasurableMap (z k))
-    (hi : IndependentSeq P z) (hl : IdenticalLaws P z)
+  Context {X Z : Type} `{IsSigmaAlgebra X} `{IsSigmaAlgebra Z} (P : (X -> HProp) -> R) (z : nat -> X -> Z)
+    (mz : forall k, IsMeasurableMap (z k)) (hi : IndependentSeq P z) (hl : IdenticalLaws P z)
     (err : nat -> Z -> HProp) (merr : forall i, is_measurable (err i)).
 
   (** * 1. Risk and consistency *)
@@ -62,27 +55,32 @@ Section Realizable.
   Definition true_risk (i : nat) : R := P (preimage (z 0%nat) (err i)).
 
   (** Hypothesis [i] labels the first [m] points correctly. *)
-  Definition consistent (i m : nat) : X -> HProp
+  Definition consistent `{ua : Univalence} (i m : nat) : X -> HProp
     := sel_inter (fun k => preimage (z k) (complement (err i))) (fun _ => true) m.
 
   (** Every hypothesis is consistent with the empty sample. *)
-  Example consistent_zero (i : nat) (x : X) : consistent i 0 x := tt.
+  Example consistent_zero `{ua : Univalence} (i : nat) (x : X) : consistent i 0 x := tt.
 
   (** A hypothesis that never errs has risk [0]. *)
-  Example true_risk_bot (i : nat) (e : err i = ⊥) : true_risk i = 0.
+  Example true_risk_bot `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+      (i : nat) (e : err i = ⊥) : true_risk i = 0.
   Proof. unfold true_risk. rewrite e. exact (measure_bot (mu := P)). Qed.
 
-  Lemma measurable_consistent (i m : nat) : is_measurable (consistent i m).
+  Lemma measurable_consistent `{lem : ExcludedMiddle} `{ua : Univalence}
+      (i m : nat) : is_measurable (consistent i m).
   Proof.
     exact (measurable_sel_inter _ (fun k => mz k _ (measurable_compl _ (merr i))) _ m).
   Qed.
 
-  Lemma true_risk_le_one (i : nat) : true_risk i ≤ 1.
+  Lemma true_risk_le_one `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (i : nat) : true_risk i ≤ 1.
   Proof. exact (prob_le_one P _ (mz 0%nat _ (merr i))). Qed.
 
   (** Eq. (2.8): consistency on [m] points has probability
       [(1 - L(h_i))^m]. *)
-  Lemma prob_consistent (i m : nat)
+  Lemma prob_consistent `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (i m : nat)
     : P (consistent i m) = prod_range (fun _ => 1 - true_risk i) m.
   Proof.
     unfold consistent.
@@ -93,7 +91,8 @@ Section Realizable.
   Qed.
 
   (** Eq. (2.9), with [1 - L ≤ e^{-L}]. *)
-  Lemma prob_consistent_le (i m : nat)
+  Lemma prob_consistent_le `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (i m : nat)
     : P (consistent i m) ≤ exp (- (INR m * true_risk i)).
   Proof.
     rewrite prob_consistent.
@@ -103,7 +102,8 @@ Section Realizable.
   Qed.
 
   (** A hypothesis of risk [0] is consistent with almost every sample. *)
-  Lemma prob_consistent_realizable (i : nat) (h0 : true_risk i = 0) (m : nat)
+  Lemma prob_consistent_realizable `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (i : nat) (h0 : true_risk i = 0) (m : nat)
     : P (consistent i m) = 1.
   Proof.
     rewrite prob_consistent, h0.
@@ -116,15 +116,16 @@ Section Realizable.
 
   (** The sample misleads about hypothesis [i] when [i] has risk above
       [ε] and is consistent with it. *)
-  Definition misleading (eps : R) (i m : nat) : X -> HProp
+  Definition misleading `{ua : Univalence} (eps : R) (i m : nat) : X -> HProp
     := fun x => Build_HProp (eps < true_risk i) ⊓ consistent i m x.
 
   (** The empty sample misleads about every hypothesis of risk above
       [ε]. *)
-  Example misleading_zero (eps : R) (i : nat) (h : eps < true_risk i) (x : X)
+  Example misleading_zero `{ua : Univalence} (eps : R) (i : nat) (h : eps < true_risk i) (x : X)
     : misleading eps i 0 x := (h, tt).
 
-  Lemma measurable_misleading (eps : R) (i m : nat) : is_measurable (misleading eps i m).
+  Lemma measurable_misleading `{lem : ExcludedMiddle} `{ua : Univalence}
+      (eps : R) (i m : nat) : is_measurable (misleading eps i m).
   Proof.
     destruct (LEM (eps < true_risk i) _) as [h | h].
     - exact (measurable_ext (consistent i m) _ (fun x c => (h, c)) (fun x c => snd c)
@@ -133,7 +134,8 @@ Section Realizable.
                measurable_bot).
   Qed.
 
-  Lemma prob_misleading_le (eps : R) (i m : nat)
+  Lemma prob_misleading_le `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (eps : R) (i m : nat)
     : P (misleading eps i m) ≤ exp (- (INR m * eps)).
   Proof.
     destruct (LEM (eps < true_risk i) _) as [h | h].
@@ -153,7 +155,8 @@ Section Realizable.
   (** Eq. (2.7) with (2.9): outside a set of probability at most
       [(n + 1) e^{-εm}], every hypothesis among [0, ..., n] consistent
       with the sample has risk at most [ε]. *)
-  Theorem realizable_finite (n m : nat) (eps : R)
+  Theorem realizable_finite `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (n m : nat) (eps : R)
     : {B : X -> HProp & prod (is_measurable B)
         (prod (P B ≤ INR (S n) * exp (- (INR m * eps)))
           (forall (x : X) (i : nat), (i <= n)%nat -> ~ B x -> consistent i m x
@@ -170,7 +173,8 @@ Section Realizable.
 
   (** Corollary 2.3: [m ≥ ln ((n + 1)/δ) / ε] makes the exceptional
       set's probability at most [δ]. *)
-  Corollary realizable_sample_complexity (n m : nat) (eps delta : R) (he : 0 < eps)
+  Corollary realizable_sample_complexity `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (n m : nat) (eps delta : R) (he : 0 < eps)
     (hd : 0 < delta) (hm : ln (INR (S n) / delta) / eps ≤ INR m)
     : {B : X -> HProp & prod (is_measurable B) (prod (P B ≤ delta)
         (forall (x : X) (i : nat), (i <= n)%nat -> ~ B x -> consistent i m x
@@ -200,7 +204,9 @@ Section Realizable.
       hypothesis consistent with the sample whenever one of
       [0, ..., n] is, outputs a hypothesis of risk at most [ε] off a
       measurable set of probability at most [δ]. *)
-  Theorem erm_realizable (n m : nat) (eps delta : R) (he : 0 < eps) (hd : 0 < delta)
+  Theorem erm_realizable `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+      (n m : nat) (eps delta : R) (he : 0 < eps) (hd : 0 < delta)
     (hm : ln (INR (S n) / delta) / eps ≤ INR m)
     (istar : nat) (hstar : (istar <= n)%nat) (h0 : true_risk istar = 0)
     (erm : X -> nat) (herm_le : forall x, (erm x <= n)%nat)
@@ -225,5 +231,3 @@ Section Realizable.
   Qed.
 
 End Realizable.
-
-End Classical.

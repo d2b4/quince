@@ -49,11 +49,6 @@ From Quince.MDP Require Import Pmf Mdp BellmanOptimal OptimalPolicy QValues
   SampleBudgetQIterates.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section GreedyQLoss.
 
   Context `{Funext} {X : Type} `{Finite X} {A : X -> Type} `{forall s, Finite (A s)}
@@ -71,7 +66,8 @@ Section GreedyQLoss.
     := forall s, IsArgmax (fun a => W (s; a)) (σ s).
 
   (** [σ]'s action loses at most [2‖W - Q*‖] against the best. *)
-  Lemma greedy_q_gap (W : {s : X & A s} -> R) (σ : DecRule) (g : IsGreedyQ W σ) (s : X)
+  Lemma greedy_q_gap `{lem : ExcludedMiddle} `{ua : Univalence}
+      (W : {s : X & A s} -> R) (σ : DecRule) (g : IsGreedyQ W σ) (s : X)
     : V s - Q (s; σ s) ≤ 2 * sup_dist W Q.
   Proof.
     rewrite <- (ap10 (qmax_opt_q inh t reward γ hγ0 hγ1) s).
@@ -86,7 +82,8 @@ Section GreedyQLoss.
   Qed.
 
   (** Singh and Yee's bound: [‖V^σ - V*‖ ≤ 2‖W - Q*‖/(1 - γ)]. *)
-  Theorem greedy_q_value (W : {s : X & A s} -> R) (σ : DecRule) (g : IsGreedyQ W σ)
+  Theorem greedy_q_value `{lem : ExcludedMiddle} `{ua : Univalence}
+      (W : {s : X & A s} -> R) (σ : DecRule) (g : IsGreedyQ W σ)
     : sup_dist (ltv σ) V ≤ 2 * sup_dist W Q * / (1 - γ).
   Proof.
     pose proof (sup_dist_nonneg W Q) as he. pose proof (sup_dist_nonneg (ltv σ) V) as hd.
@@ -111,7 +108,8 @@ Section GreedyQLoss.
   Qed.
 
   (** And in Q-values, one more [γ]. *)
-  Theorem greedy_q_qvalue (W : {s : X & A s} -> R) (σ : DecRule) (g : IsGreedyQ W σ)
+  Theorem greedy_q_qvalue `{lem : ExcludedMiddle} `{ua : Univalence}
+      (W : {s : X & A s} -> R) (σ : DecRule) (g : IsGreedyQ W σ)
     (s : X) (a : A s)
     : Rabs (qvalue t reward γ hγ0 hγ1 σ s a - Q (s; a)) ≤ γ * (2 * sup_dist W Q * / (1 - γ)).
   Proof.
@@ -122,11 +120,12 @@ Section GreedyQLoss.
 
   (** * 2. Corollary 1 for Q-value iteration *)
 
-  Context (ρ : R) (hρ0 : 0 ≤ ρ) (hρ : forall s a y, Rabs (reward s a y) ≤ ρ).
+  Context (ρ : R) (hρ0 : 0 ≤ ρ).
 
   Local Notation B := (ρ * / (1 - γ)).
 
-  Lemma q_iterate_loss_le (k : nat)
+  Lemma q_iterate_loss_le `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hρ : forall s a y, Rabs (reward s a y) ≤ ρ) (k : nat)
     : 2 * sup_dist (q_iterate inh t reward γ k) Q * / (1 - γ) ≤ 2 * (pow γ k * B) * / (1 - γ).
   Proof.
     apply Rmult_le_compat_r.
@@ -135,18 +134,20 @@ Section GreedyQLoss.
   Qed.
 
   (** Corollary 1 in values: [‖V^{π_k} - V*‖ ≤ 2γᵏB/(1 - γ)]. *)
-  Theorem q_iterate_greedy_value (k : nat) (σ : DecRule)
+  Theorem q_iterate_greedy_value `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hρ : forall s a y, Rabs (reward s a y) ≤ ρ) (k : nat) (σ : DecRule)
     (g : IsGreedyQ (q_iterate inh t reward γ k) σ)
     : sup_dist (ltv σ) V ≤ 2 * (pow γ k * B) * / (1 - γ).
-  Proof. exact (Rle_trans _ _ _ (greedy_q_value _ σ g) (q_iterate_loss_le k)). Qed.
+  Proof. exact (Rle_trans _ _ _ (greedy_q_value _ σ g) (q_iterate_loss_le hρ k)). Qed.
 
   (** Corollary 1 in Q-values: [|Q^{π_k} - Q*| ≤ 2γ^{k+1}B/(1 - γ)]. *)
-  Theorem q_iterate_greedy_q (k : nat) (σ : DecRule)
+  Theorem q_iterate_greedy_q `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hρ : forall s a y, Rabs (reward s a y) ≤ ρ) (k : nat) (σ : DecRule)
     (g : IsGreedyQ (q_iterate inh t reward γ k) σ) (s : X) (a : A s)
     : Rabs (qvalue t reward γ hγ0 hγ1 σ s a - Q (s; a)) ≤ γ * (2 * (pow γ k * B) * / (1 - γ)).
   Proof.
     refine (Rle_trans _ _ _ (greedy_q_qvalue _ σ g s a) _).
-    exact (Rmult_le_compat_l _ _ _ hγ0 (q_iterate_loss_le k)).
+    exact (Rmult_le_compat_l _ _ _ hγ0 (q_iterate_loss_le hρ k)).
   Qed.
 
 End GreedyQLoss.
@@ -159,7 +160,6 @@ Example isgreedyq_unit {X : Type} (W : {s : X & Unit} -> R) (σ : DecRule (A := 
 Proof. intros s []. destruct (σ s). exact (Rle_refl _). Qed.
 
 (** At [k = 0] the bound of [q_iterate_greedy_value] is [2B/(1 - γ)]. *)
-Example q_iterate_greedy_zero (γ B : R) : 2 * (pow γ 0 * B) * / (1 - γ) = 2 * B * / (1 - γ).
+Example q_iterate_greedy_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+    (γ B : R) : 2 * (pow γ 0 * B) * / (1 - γ) = 2 * B * / (1 - γ).
 Proof. change (pow γ 0) with 1. cring_paths. Qed.
-
-End Classical.

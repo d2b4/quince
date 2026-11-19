@@ -79,24 +79,24 @@ Section OrientedHalf.
 
     Theorem half_transition_top_zero (q : Fin n) : J fin_zero (fskip n fin_zero q) = 0.
     Proof.
-      exact (halfjacobian_top_zero (dom i j) (half_transition_dom_open Uc phi psi Vc i j) (tau i j)
-               (half_transition_boundary Uc phi psi Vc i j) y hy y0 J hJ q).
+      exact (halfjacobian_top_zero (dom i j) (tau i j) (half_transition_boundary Uc phi psi Vc i j)
+               y hy y0 J hJ (half_transition_dom_open Uc phi psi Vc i j) q).
     Qed.
 
     Theorem half_transition_top_nonneg : 0 ≤ J fin_zero fin_zero.
     Proof.
-      exact (halfjacobian_top_nonneg (dom i j) (half_transition_dom_open Uc phi psi Vc i j) (tau i j)
-               (half_transition_boundary Uc phi psi Vc i j)
-               (fun z hz => half_transition_nonpos i j z hz) y hy y0 J hJ).
+      exact (halfjacobian_top_nonneg (dom i j) (tau i j) (half_transition_boundary Uc phi psi Vc i j)
+               (fun z hz => half_transition_nonpos i j z hz)
+               y hy y0 J hJ (half_transition_dom_open Uc phi psi Vc i j)).
     Qed.
 
     Theorem half_transition_factors_pos (ho : IsOrientedHalfAtlas)
       : prod (0 < J fin_zero fin_zero)
           (0 < det (fun l k => J (fskip n fin_zero l) (fskip n fin_zero k))).
     Proof.
-      exact (halfjacobian_factors_pos (dom i j) (half_transition_dom_open Uc phi psi Vc i j)
-               (tau i j) (half_transition_boundary Uc phi psi Vc i j)
-               (fun z hz => half_transition_nonpos i j z hz) y hy y0 J hJ
+      exact (halfjacobian_factors_pos (dom i j) (tau i j)
+               (half_transition_boundary Uc phi psi Vc i j) (fun z hz => half_transition_nonpos i j z hz)
+               y hy y0 J hJ (half_transition_dom_open Uc phi psi Vc i j)
                (ho i j y hy J hJ)).
     Qed.
 

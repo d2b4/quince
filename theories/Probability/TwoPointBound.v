@@ -45,15 +45,11 @@ From Quince.Combinatorics Require Import FiniteTypes FiniteSum FiniteSumRing.
 From Quince.Probability Require Import FiniteSpace BernoulliHistory.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. A weighted mean bounds a square root *)
 
 (** For [c² = ab] with [a, b ≥ 0], [2μνc ≤ μ²a + ν²b]. *)
-Lemma mean_sqrt_le (a b c μ ν : R) (ha : 0 ≤ a) (hb : 0 ≤ b) (e : c * c = a * b)
+Lemma mean_sqrt_le `{lem : ExcludedMiddle} `{ua : Univalence}
+    (a b c μ ν : R) (ha : 0 ≤ a) (hb : 0 ≤ b) (e : c * c = a * b)
   : 2 * μ * ν * c ≤ μ * μ * a + ν * ν * b.
 Proof.
   assert (hs : 0 ≤ μ * μ * a + ν * ν * b).
@@ -82,7 +78,7 @@ Section TwoPoint.
   (** A test that answers [q] on [A] and [p] off it errs with
       probability at least half the square of the [t]-th power of the
       affinity. *)
-  Theorem two_point (A : hist t -> Bool)
+  Theorem two_point `{lem : ExcludedMiddle} `{ua : Univalence} (A : hist t -> Bool)
     : pow (affinity p q) t * pow (affinity p q) t
       ≤ 2 * (prob P (ev_not P A) + prob Q A).
   Proof.
@@ -131,10 +127,12 @@ End TwoPoint.
 (** * 3. The affinity of nearby probabilities *)
 
 (** The rate [(q - p)² (1/p + 1/(1-q)) / 8] of the two-point bound. *)
-Definition two_point_rate (p q : R) : R := (q - p) * (q - p) * (/ p + / (1 - q)) / 8.
+Definition two_point_rate `{lem : ExcludedMiddle} `{ua : Univalence}
+    (p q : R) : R := (q - p) * (q - p) * (/ p + / (1 - q)) / 8.
 
 (** For [0 < p ≤ q < 1], [1 - ρ ≤ (q - p)² (1/p + 1/(1-q)) / 8]. *)
-Lemma affinity_lower (p q : R) (hp : 0 < p) (hpq : p ≤ q) (hq : q < 1)
+Lemma affinity_lower `{lem : ExcludedMiddle} `{ua : Univalence}
+    (p q : R) (hp : 0 < p) (hpq : p ≤ q) (hq : q < 1)
   : 1 - two_point_rate p q ≤ affinity p q.
 Proof.
   unfold two_point_rate.
@@ -193,20 +191,22 @@ Qed.
 (** * 4. The two-point bound at the rate, and for an estimator *)
 
 (** The histories on which the estimate [f] misses [c] by more than [ε]. *)
-Definition miss {t : nat} (f : hist t -> R) (c ε : R) (w : hist t) : Bool
+Definition miss `{lem : ExcludedMiddle} `{ua : Univalence}
+    {t : nat} (f : hist t -> R) (c ε : R) (w : hist t) : Bool
   := if Rle_lt_dec (Rabs (c - f w)) ε then false else true.
 
 Section TwoPointRate.
 
-  Context (p q : R) (hp0 : 0 ≤ p) (hp1 : p ≤ 1) (hq0 : 0 ≤ q) (hq1 : q ≤ 1) (t : nat)
-    (hp : 0 < p) (hpq : p ≤ q) (hq : q < 1) (hh : two_point_rate p q ≤ / 2).
+  Context (p q : R) (hp0 : 0 ≤ p) (hp1 : p ≤ 1) (hq0 : 0 ≤ q) (hq1 : q ≤ 1) (t : nat) (hp : 0 < p)
+    (hpq : p ≤ q) (hq : q < 1).
 
   Local Notation P := (hist_space p hp0 hp1 t).
   Local Notation Q := (hist_space q hq0 hq1 t).
 
   (** With the rate [h] at most [1/2], the error is at least
       [exp (-4th) / 2]. *)
-  Theorem two_point_exp (A : hist t -> Bool)
+  Theorem two_point_exp `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hh : two_point_rate p q ≤ / 2) (A : hist t -> Bool)
     : exp (- (4 * INR t * two_point_rate p q))
       ≤ 2 * (prob P (ev_not P A) + prob Q A).
   Proof.
@@ -233,12 +233,13 @@ Section TwoPointRate.
   (** An estimator of the histories misses [c₀] under [p] or [c₁] under
       [q] by more than [ε], when [c₀ + 2ε < c₁], with the two
       probabilities summing to at least [exp (-4th) / 2]. *)
-  Theorem two_point_estimate (f : hist t -> R) (c0 c1 ε : R) (gap : c0 + 2 * ε < c1)
+  Theorem two_point_estimate `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hh : two_point_rate p q ≤ / 2) (f : hist t -> R) (c0 c1 ε : R) (gap : c0 + 2 * ε < c1)
     : exp (- (4 * INR t * two_point_rate p q))
       ≤ 2 * (prob P (miss f c0 ε : event P)
              + prob Q (miss f c1 ε : event Q)).
   Proof.
-    refine (Rle_trans _ _ _ (two_point_exp (ev_not P (miss f c0 ε))) _).
+    refine (Rle_trans _ _ _ (two_point_exp hh (ev_not P (miss f c0 ε))) _).
     apply Rmult_le_compat_l; [linarith |].
     apply Rplus_le_compat.
     - apply prob_mono; intros w; unfold ev_not. destruct (miss f c0 ε w); trivial.
@@ -251,13 +252,14 @@ Section TwoPointRate.
 
   (** So under one of the two laws the estimator misses by more than [ε]
       with probability at least [exp (-4th) / 4]: lemma 16's conclusion. *)
-  Corollary two_point_one_misses (f : hist t -> R) (c0 c1 ε : R) (gap : c0 + 2 * ε < c1)
+  Corollary two_point_one_misses `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hh : two_point_rate p q ≤ / 2) (f : hist t -> R) (c0 c1 ε : R) (gap : c0 + 2 * ε < c1)
     : (exp (- (4 * INR t * two_point_rate p q)) / 4
          ≤ prob P (miss f c0 ε))
       + (exp (- (4 * INR t * two_point_rate p q)) / 4
          ≤ prob Q (miss f c1 ε : event Q)).
   Proof.
-    pose proof (two_point_estimate f c0 c1 ε gap) as b.
+    pose proof (two_point_estimate hh f c0 c1 ε gap) as b.
     destruct (Rle_lt_dec
                 (exp (- (4 * INR t * two_point_rate p q)) / 4)
                 (prob P (miss f c0 ε : event P)))
@@ -270,10 +272,9 @@ End TwoPointRate.
 
 (** * 5. Examples *)
 
-Example two_point_rate_equal (p : R) : two_point_rate p p = (p - p) * (p - p) * (/ p + / (1 - p)) / 8
+Example two_point_rate_equal `{lem : ExcludedMiddle} `{ua : Univalence}
+    (p : R) : two_point_rate p p = (p - p) * (p - p) * (/ p + / (1 - p)) / 8
   := idpath.
 
-Example miss_zero_history (f : hist 0 -> R) (c ε : R)
+Example miss_zero_history `{lem : ExcludedMiddle} `{ua : Univalence} (f : hist 0 -> R) (c ε : R)
   : miss f c ε tt = (if Rle_lt_dec (Rabs (c - f tt)) ε then false else true) := idpath.
-
-End Classical.

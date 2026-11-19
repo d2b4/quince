@@ -38,11 +38,6 @@ From Quince.Measure Require Import SigmaAlgebra SigmaGenerated MeasurableMap Bor
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_prod.
 #[local] Existing Instance issigmaalgebra_prod.
 
@@ -52,20 +47,22 @@ Example swap_pair_at {X Y : Type} (x : X) (y : Y) : swap_pair (y, x) = (x, y) :=
 
 Section ProductUnique.
 
-  Context {X Y : Type} `{IsSigmaAlgebra X} `{IsSigmaAlgebra Y}
-    (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu} (hmu : forall U, is_measurable U -> mu U <> infty)
-    (nu : (Y -> HProp) -> ennreal) `{!IsMeasure nu} (hnu : forall V, is_measurable V -> nu V <> infty).
+  Context {X Y : Type} `{IsSigmaAlgebra X} `{IsSigmaAlgebra Y} (mu : (X -> HProp) -> ennreal)
+    (hmu : forall U, is_measurable U -> mu U <> infty) (nu : (Y -> HProp) -> ennreal)
+    (hnu : forall V, is_measurable V -> nu V <> infty).
 
-  Local Instance ismeasure_prod : IsMeasure (prod_measure mu nu)
+  Local Instance ismeasure_prod `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu} `{IsMeasure1 : !IsMeasure nu} : IsMeasure (prod_measure mu nu)
     := ismeasure_prod_measure mu nu (measurable_section_measure nu hnu).
 
   (** * 1. Finiteness *)
 
-  Lemma rect_top : rect (⊤ : X -> HProp) (⊤ : Y -> HProp) = ⊤.
+  Lemma rect_top `{ua : Univalence} : rect (⊤ : X -> HProp) (⊤ : Y -> HProp) = ⊤.
   Proof. apply path_subset; intros p w; [exact tt | exact (tt, tt)]. Qed.
 
   (** A measure with the product's value on [X × Y] is finite. *)
-  Lemma measure_finite_of_rect (rho : (X * Y -> HProp) -> ennreal) `{!IsMeasure rho}
+  Lemma measure_finite_of_rect `{lem : ExcludedMiddle} `{ua : Univalence}
+      (rho : (X * Y -> HProp) -> ennreal) `{!IsMeasure rho}
     (htop : rho ⊤ = mu ⊤ * nu ⊤) (E : X * Y -> HProp) (mE : measurable_prod E)
     : rho E <> infty.
   Proof.
@@ -73,7 +70,9 @@ Section ProductUnique.
     rewrite htop. exact (mult_ne_infty _ _ (hmu _ measurable_top) (hnu _ measurable_top)).
   Qed.
 
-  Lemma prod_measure_finite (E : X * Y -> HProp) (mE : measurable_prod E)
+  Lemma prod_measure_finite `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu} `{IsMeasure1 : !IsMeasure nu}
+      (E : X * Y -> HProp) (mE : measurable_prod E)
     : prod_measure mu nu E <> infty.
   Proof.
     refine (measure_finite_of_rect _ _ E mE).
@@ -82,7 +81,9 @@ Section ProductUnique.
 
   (** * 2. Uniqueness *)
 
-  Theorem prod_measure_unique `{HasTrChoice 0 nat} (rho : (X * Y -> HProp) -> ennreal) `{!IsMeasure rho}
+  Theorem prod_measure_unique `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu} `{IsMeasure1 : !IsMeasure nu}
+      `{HasTrChoice 0 nat} (rho : (X * Y -> HProp) -> ennreal) `{!IsMeasure rho}
     (hrho : forall A B, is_measurable A -> is_measurable B -> rho (rect A B) = mu A * nu B)
     (E : X * Y -> HProp) (mE : measurable_prod E)
     : rho E = prod_measure mu nu E.
@@ -116,7 +117,9 @@ Section ProductUnique.
       a pair it is the σ-algebra of the product sets whose preimage is
       measurable, which keeps the universe of the product σ-algebra free
       (Probability/Freezing). *)
-  Theorem prod_measure_unique_sub (M : Measurable (X * Y)) (sM : @IsSigmaAlgebra (X * Y) M)
+  Theorem prod_measure_unique_sub `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu} `{IsMeasure1 : !IsMeasure nu}
+      (M : Measurable (X * Y)) (sM : @IsSigmaAlgebra (X * Y) M)
     (Msub : forall E, M E -> measurable_prod E)
     (Mrect : forall A B, is_measurable A -> is_measurable B -> M (rect A B))
     (rho : (X * Y -> HProp) -> ennreal) (irho : IsMeasure (X := (X * Y)) (H := M) rho)
@@ -157,11 +160,11 @@ Section ProductUnique.
 
   (** * 3. The swap of the factors *)
 
-  Lemma rect_swap (A : X -> HProp) (B : Y -> HProp)
+  Lemma rect_swap `{ua : Univalence} (A : X -> HProp) (B : Y -> HProp)
     : preimage swap_pair (rect A B) = rect B A.
   Proof. apply path_subset; intros [y x] [a b]; exact (b, a). Qed.
 
-  Global Instance measurable_swap_pair
+  Global Instance measurable_swap_pair `{ua : Univalence}
     : @IsMeasurableMap (Y * X) (X * Y) measurable_prod measurable_prod swap_pair.
   Proof.
     refine (measurable_into_generated swap_pair is_rectangle _).
@@ -169,5 +172,3 @@ Section ProductUnique.
   Qed.
 
 End ProductUnique.
-
-End Classical.

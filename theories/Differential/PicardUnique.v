@@ -107,7 +107,7 @@ Section PicardUnique.
 
   Context (f : R -> V -> V) (cf : IsContinuousField f) (x0 : V).
 
-  Local Notation K := (picard a b hab f cf x0).
+  Local Notation K := (picard a b hab f x0 cf).
 
   Section Solution.
 

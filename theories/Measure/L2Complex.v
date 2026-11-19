@@ -33,45 +33,46 @@ From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 
 Section L2Complex.
 
-  Context {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
-    (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu}.
+  Context {X : Type} `{Measurable X} `{!IsSigmaAlgebra X} (mu : (X -> HProp) -> ennreal).
 
   (** * 1. The pairs and their operations *)
 
-  Definition L2C : Type := prod (Lp mu 2) (Lp mu 2).
+  Definition L2C `{lem : ExcludedMiddle} `{ua : Univalence} : Type := prod (Lp mu 2) (Lp mu 2).
 
-  Definition l2c_of (g : X -> C) (r : IsLp mu 2 (fun x => Re (g x)))
+  Definition l2c_of `{lem : ExcludedMiddle} `{ua : Univalence}
+      (g : X -> C) (r : IsLp mu 2 (fun x => Re (g x)))
     (i : IsLp mu 2 (fun x => Im (g x))) : L2C
     := (lp_class mu 2 (Build_LpFun mu 2 _ r), lp_class mu 2 (Build_LpFun mu 2 _ i)).
 
   (** [L2C] is a [Definition], which instance search does not unfold, so the general instances of
       [Algebra/ProductRing] and [Algebra/ProductModule] are named again at it. *)
 
-  Global Instance plus_l2c : Plus L2C := plus_prod.
-  Global Instance zero_l2c : Zero L2C := zero_prod.
-  Global Instance neg_l2c : Neg L2C := neg_prod.
-  Global Instance scalar_l2c : Scalar R L2C := scalar_prod.
+  Global Instance plus_l2c `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu} : Plus L2C := plus_prod.
+  Global Instance zero_l2c `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu} : Zero L2C := zero_prod.
+  Global Instance neg_l2c `{lem : ExcludedMiddle} `{ua : Univalence} : Neg L2C := neg_prod.
+  Global Instance scalar_l2c `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu} : Scalar R L2C := scalar_prod.
 
-  Global Instance isleftmodule_l2c : IsLeftModule R L2C.
+  Global Instance isleftmodule_l2c `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu} : IsLeftModule R L2C.
   Proof.
     pose proof (isleftmodule_l2 mu). exact isleftmodule_prod.
   Qed.
 
   (** * 2. The inner product *)
 
-  Definition l2c_inner (u v : L2C) : R
+  Definition l2c_inner `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu} (u v : L2C) : R
     := l2_qinner mu (fst u) (fst v) + l2_qinner mu (snd u) (snd v).
 
-  Global Instance isinnerproduct_l2c : IsInnerProduct L2C l2c_inner.
+  Global Instance isinnerproduct_l2c `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu} : IsInnerProduct L2C l2c_inner.
   Proof.
     pose proof (isinnerproduct_l2 mu) as ip.
     split.
@@ -102,20 +103,23 @@ Section L2Complex.
   Local Notation d1 := (inner_dist (l2_qinner mu)).
   Local Notation d2 := (inner_dist l2c_inner).
 
-  Local Lemma dist_part_le (a b r : R) (ha : 0 ≤ a) (hb : 0 ≤ b) (e : r = sqrt (a + b))
+  Local Lemma dist_part_le `{lem : ExcludedMiddle} `{ua : Univalence}
+      (a b r : R) (ha : 0 ≤ a) (hb : 0 ≤ b) (e : r = sqrt (a + b))
     : sqrt a ≤ r.
   Proof.
     rewrite e. refine (sqrt_le_mono _ _ ha _). linarith.
   Qed.
 
-  Lemma dist_fst_le (u v : L2C) : d1 (fst u) (fst v) ≤ d2 u v.
+  Lemma dist_fst_le `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu} (u v : L2C) : d1 (fst u) (fst v) ≤ d2 u v.
   Proof.
     refine (dist_part_le (l2_qinner mu (fst u - fst v) (fst u - fst v))
               (l2_qinner mu (snd u - snd v) (snd u - snd v)) _
               (inner_self_nonneg (l2_qinner mu) _) (inner_self_nonneg (l2_qinner mu) _) idpath).
   Qed.
 
-  Lemma dist_snd_le (u v : L2C) : d1 (snd u) (snd v) ≤ d2 u v.
+  Lemma dist_snd_le `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu} (u v : L2C) : d1 (snd u) (snd v) ≤ d2 u v.
   Proof.
     refine (dist_part_le (l2_qinner mu (snd u - snd v) (snd u - snd v))
               (l2_qinner mu (fst u - fst v) (fst u - fst v)) _
@@ -123,7 +127,8 @@ Section L2Complex.
     exact (ap sqrt (Rplus_comm _ _)).
   Qed.
 
-  Lemma dist_le_parts (u v : L2C) : d2 u v ≤ d1 (fst u) (fst v) + d1 (snd u) (snd v).
+  Lemma dist_le_parts `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu} (u v : L2C) : d2 u v ≤ d1 (fst u) (fst v) + d1 (snd u) (snd v).
   Proof.
     pose proof (inner_norm_nonneg (l2_qinner mu) (fst u - fst v)) as r0.
     pose proof (inner_norm_nonneg (l2_qinner mu) (snd u - snd v)) as s0.
@@ -152,7 +157,8 @@ Section L2Complex.
     rewrite e. linarith.
   Qed.
 
-  Theorem ishilbert_l2c `{HasTrChoice 0 nat} : IsHilbert L2C l2c_inner.
+  Theorem ishilbert_l2c `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu} `{HasTrChoice 0 nat} : IsHilbert L2C l2c_inner.
   Proof.
     pose proof (ishilbert_l2 mu) as hl.
     split; [exact _ |].
@@ -179,15 +185,15 @@ Section L2Complex.
 
   (** * 4. Examples *)
 
-  Example l2c_inner_at (u v : L2C)
+  Example l2c_inner_at `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu} (u v : L2C)
     : l2c_inner u v = l2_qinner mu (fst u) (fst v) + l2_qinner mu (snd u) (snd v)
     := idpath.
 
-  Example l2c_of_at (g : X -> C) (r : IsLp mu 2 (fun x => Re (g x)))
+  Example l2c_of_at `{lem : ExcludedMiddle} `{ua : Univalence}
+      (g : X -> C) (r : IsLp mu 2 (fun x => Re (g x)))
     (i : IsLp mu 2 (fun x => Im (g x)))
     : fst (l2c_of g r i) = lp_class mu 2 (Build_LpFun mu 2 _ r)
     := idpath.
 
 End L2Complex.
-
-End Classical.

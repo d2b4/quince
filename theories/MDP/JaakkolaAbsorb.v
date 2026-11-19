@@ -48,15 +48,11 @@ From Quince.MDP Require Import TsitsiklisNorm.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Lemma 3's recursion *)
 
 (** [y₀ = v], [yₜ₊₁ = (1 - aₜ) yₜ + γ ‖yₜ‖ bₜ], the recursion of [MDP/JaakkolaLemma3Full]. *)
-Fixpoint lemma3_run (n : nat) (g : R) (a b : nat -> Fin n -> R) (v : Fin n -> R) (t : nat) : Fin n -> R
+Fixpoint lemma3_run `{lem : ExcludedMiddle} `{ua : Univalence}
+    (n : nat) (g : R) (a b : nat -> Fin n -> R) (v : Fin n -> R) (t : nat) : Fin n -> R
   := match t with
      | 0%nat => v
      | S t => fun i => (1 - a t i) * lemma3_run n g a b v t i + g * vmax_abs n (lemma3_run n g a b v t) * b t i
@@ -66,13 +62,14 @@ Fixpoint lemma3_run (n : nat) (g : R) (a b : nat -> Fin n -> R) (v : Fin n -> R)
 
 Section Absorb.
   Context (n : nat) (g C e : R) (hg : 0 ≤ g) (hC : 0 < C) (he : 0 < e) (hgC : g * (C + 1) ≤ C)
-    (a b d : nat -> Fin n -> R)
-    (ha1 : forall t i, a t i ≤ 1) (hb0 : forall t i, 0 ≤ b t i) (hba : forall t i, b t i ≤ a t i)
-    (hstep : forall t i, Rabs (d (S t) i) ≤ (1 - a t i) * Rabs (d t i) + g * b t i * (vmax_abs n (d t) + e)).
+    (a b d : nat -> Fin n -> R) (ha1 : forall t i, a t i ≤ 1) (hb0 : forall t i, 0 ≤ b t i)
+    (hba : forall t i, b t i ≤ a t i).
 
   Local Notation y := (lemma3_run n (g * ((C + 1) / C)) a b (fun i => Rabs (d 0%nat i))).
 
-  Lemma absorb_stay (t : nat) (h : vmax_abs n (d t) ≤ C * e) : vmax_abs n (d (S t)) ≤ C * e.
+  Lemma absorb_stay `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hstep : forall t i, Rabs (d (S t) i) ≤ (1 - a t i) * Rabs (d t i) + g * b t i * (vmax_abs n (d t) + e))
+      (t : nat) (h : vmax_abs n (d t) ≤ C * e) : vmax_abs n (d (S t)) ≤ C * e.
   Proof.
     pose proof (Rmult_lt_0_compat _ _ hC he) as hCe.
     refine (vmax_abs_le n _ (C * e) (Rlt_le_incl _ _ hCe) _). intros i.
@@ -89,7 +86,9 @@ Section Absorb.
     rewrite q1 in e2. rewrite q2 in e3. rewrite <- q3. linarith.
   Qed.
 
-  Lemma absorb_compare (t : nat) (hgt : C * e < vmax_abs n (d t)) (hle : forall i, Rabs (d t i) ≤ y t i) (i : Fin n)
+  Lemma absorb_compare `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hstep : forall t i, Rabs (d (S t) i) ≤ (1 - a t i) * Rabs (d t i) + g * b t i * (vmax_abs n (d t) + e))
+      (t : nat) (hgt : C * e < vmax_abs n (d t)) (hle : forall i, Rabs (d t i) ≤ y t i) (i : Fin n)
     : Rabs (d (S t) i) ≤ y (S t) i.
   Proof.
     change (Rabs (d (S t) i) ≤ (1 - a t i) * y t i + g * ((C + 1) / C) * vmax_abs n (y t) * b t i).
@@ -114,25 +113,31 @@ Section Absorb.
   Qed.
 
   (** At every step [dₜ] is at most [C e] or dominated by [yₜ]. *)
-  Lemma absorb_inv (t : nat) : (vmax_abs n (d t) ≤ C * e) + (forall i, Rabs (d t i) ≤ y t i).
+  Lemma absorb_inv `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hstep : forall t i, Rabs (d (S t) i) ≤ (1 - a t i) * Rabs (d t i) + g * b t i * (vmax_abs n (d t) + e))
+      (t : nat) : (vmax_abs n (d t) ≤ C * e) + (forall i, Rabs (d t i) ≤ y t i).
   Proof.
     induction t as [| t IH]; [right; intros i; exact (Rle_refl _) |].
-    destruct (Rle_lt_dec (vmax_abs n (d t)) (C * e)) as [h | h]; [left; exact (absorb_stay t h) |].
-    destruct IH as [h' | h']; [left; exact (absorb_stay t h') |].
-    right. exact (absorb_compare t h h').
+    destruct (Rle_lt_dec (vmax_abs n (d t)) (C * e)) as [h | h]; [left; exact (absorb_stay hstep t h) |].
+    destruct IH as [h' | h']; [left; exact (absorb_stay hstep t h') |].
+    right. exact (absorb_compare hstep t h h').
   Qed.
 
-  Lemma absorb_after (T : nat) (h : vmax_abs n (d T) ≤ C * e) (m : nat) : vmax_abs n (d (m + T)%nat) ≤ C * e.
-  Proof. induction m as [| m IH]; [exact h | exact (absorb_stay _ IH)]. Qed.
+  Lemma absorb_after `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hstep : forall t i, Rabs (d (S t) i) ≤ (1 - a t i) * Rabs (d t i) + g * b t i * (vmax_abs n (d t) + e))
+      (T : nat) (h : vmax_abs n (d T) ≤ C * e) (m : nat) : vmax_abs n (d (m + T)%nat) ≤ C * e.
+  Proof. induction m as [| m IH]; [exact h | exact (absorb_stay hstep _ IH)]. Qed.
 
-  Theorem absorb (hy : Un_cv (fun t => vmax_abs n (y t)) 0)
+  Theorem absorb `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hstep : forall t i, Rabs (d (S t) i) ≤ (1 - a t i) * Rabs (d t i) + g * b t i * (vmax_abs n (d t) + e))
+      (hy : Un_cv (fun t => vmax_abs n (y t)) 0)
     : merely {T : nat & forall m, vmax_abs n (d (m + T)%nat) ≤ C * e}.
   Proof.
     refine (Trunc_functor _ _ (hy (C * e) (Rmult_lt_0_compat _ _ hC he))). intros [T hT].
-    exists T. refine (absorb_after T _).
+    exists T. refine (absorb_after hstep T _).
     pose proof (hT T (leq_refl T)) as k. rewrite Rdist_0_r in k.
     pose proof (Rle_abs (vmax_abs n (y T))).
-    destruct (absorb_inv T) as [h | h]; [exact h |].
+    destruct (absorb_inv hstep T) as [h | h]; [exact h |].
     pose proof (vmax_abs_mono n (d T) (y T) h). linarith.
   Qed.
 End Absorb.
@@ -140,24 +145,27 @@ End Absorb.
 (** * 3. The margin *)
 
 (** [C = 2γ/(1 - γ)], so that [γ (C + 1)/C = (1 + γ)/2 < 1]. *)
-Definition jaakkola_margin (g : R) : R := 2 * g / (1 - g).
+Definition jaakkola_margin `{lem : ExcludedMiddle} `{ua : Univalence}
+    (g : R) : R := 2 * g / (1 - g).
 
-Example jaakkola_margin_half : jaakkola_margin (/ 2) = 2.
+Example jaakkola_margin_half `{lem : ExcludedMiddle} `{ua : Univalence} : jaakkola_margin (/ 2) = 2.
 Proof. unfold jaakkola_margin. cfield_paths. repeat split; first [positivity | apply Rlt_neq; assumption | apply Rlt_neq; linarith]. Qed.
 
 Section Margin.
   Context (g : R) (hg0 : 0 < g) (hg1 : g < 1).
 
-  Lemma margin_pos : 0 < jaakkola_margin g.
+  Lemma margin_pos `{lem : ExcludedMiddle} `{ua : Univalence} : 0 < jaakkola_margin g.
   Proof. exact (Rdiv_pos (2 * g) (1 - g) (ltac:(linarith)) (ltac:(linarith))). Qed.
 
-  Lemma margin_factor : g * ((jaakkola_margin g + 1) / jaakkola_margin g) = (1 + g) / 2.
+  Lemma margin_factor `{lem : ExcludedMiddle} `{ua : Univalence}
+      : g * ((jaakkola_margin g + 1) / jaakkola_margin g) = (1 + g) / 2.
   Proof.
     unfold jaakkola_margin. cfield_paths.
     repeat split; first [positivity | apply Rlt_neq; assumption | apply Rlt_neq; linarith].
   Qed.
 
-  Lemma margin_le : g * (jaakkola_margin g + 1) ≤ jaakkola_margin g.
+  Lemma margin_le `{lem : ExcludedMiddle} `{ua : Univalence}
+      : g * (jaakkola_margin g + 1) ≤ jaakkola_margin g.
   Proof.
     pose proof margin_pos as hC.
     assert (q : g * (jaakkola_margin g + 1) = jaakkola_margin g * (g * ((jaakkola_margin g + 1) / jaakkola_margin g)))
@@ -172,15 +180,16 @@ End Margin.
 
 Section Pointwise.
   Context (n : nat) (g C : R) (hg : 0 ≤ g) (hC : 0 < C) (hgC : g * (C + 1) ≤ C)
-    (a b d r : nat -> Fin n -> R)
-    (ha1 : forall t i, a t i ≤ 1) (hb0 : forall t i, 0 ≤ b t i) (hba : forall t i, b t i ≤ a t i)
-    (hstep : forall t e, vmax_abs n (r t) ≤ e -> forall i,
-               Rabs (d (S t) i) ≤ (1 - a t i) * Rabs (d t i) + g * b t i * (vmax_abs n (d t) + e))
-    (hr : Un_cv (fun t => vmax_abs n (r t)) 0)
-    (hy : forall N, Un_cv (fun t => vmax_abs n (lemma3_run n (g * ((C + 1) / C)) (fun s => a (s + N)%nat)
-                                                 (fun s => b (s + N)%nat) (fun i => Rabs (d N i)) t)) 0).
+    (a b d r : nat -> Fin n -> R) (ha1 : forall t i, a t i ≤ 1) (hb0 : forall t i, 0 ≤ b t i)
+    (hba : forall t i, b t i ≤ a t i).
 
-  Theorem drift_cv : Un_cv (fun t => vmax_abs n (d t)) 0.
+  Theorem drift_cv `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hstep : forall t e, vmax_abs n (r t) ≤ e -> forall i,
+               Rabs (d (S t) i) ≤ (1 - a t i) * Rabs (d t i) + g * b t i * (vmax_abs n (d t) + e))
+      (hr : Un_cv (fun t => vmax_abs n (r t)) 0)
+      (hy : forall N, Un_cv (fun t => vmax_abs n (lemma3_run n (g * ((C + 1) / C)) (fun s => a (s + N)%nat)
+                                                 (fun s => b (s + N)%nat) (fun i => Rabs (d N i)) t)) 0)
+      : Un_cv (fun t => vmax_abs n (d t)) 0.
   Proof.
     intros eps heps.
     set (e := eps / (2 * C)).
@@ -206,12 +215,12 @@ End Pointwise.
 
 (** * 5. Examples *)
 
-Example lemma3_run_zero (n : nat) (g : R) (a b : nat -> Fin n -> R) (v : Fin n -> R)
+Example lemma3_run_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+    (n : nat) (g : R) (a b : nat -> Fin n -> R) (v : Fin n -> R)
   : lemma3_run n g a b v 0 = v := idpath.
 
 (** With every step size 1 and no growth term, the recursion is 0 after one step. *)
-Example lemma3_run_one (n : nat) (v : Fin n -> R) (i : Fin n)
+Example lemma3_run_one `{lem : ExcludedMiddle} `{ua : Univalence}
+    (n : nat) (v : Fin n -> R) (i : Fin n)
   : lemma3_run n 0 (fun _ _ => 1) (fun _ _ => 0) v 1 i = 0.
 Proof. cbn. cring_paths. Qed.
-
-End Classical.

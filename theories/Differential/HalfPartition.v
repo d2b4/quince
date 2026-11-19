@@ -36,11 +36,6 @@ From Quince.Differential Require Import Chart LabelSum SmoothPlateau HalfAtlas H
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The sweep of a list *)
 
 Section Sweep.
@@ -57,7 +52,7 @@ Section Sweep.
 
   Example half_sweep_nil (h : M -> R) : half_sweep h nil = nil := idpath.
 
-  Lemma half_sweep_zero (h : M -> R) (l : list J) (z : M) (hz : h z = 0)
+  Lemma half_sweep_zero `{ua : Univalence} (h : M -> R) (l : list J) (z : M) (hz : h z = 0)
     : list_sum (list_map (fun e => snd e z) (half_sweep h l)) = 0.
   Proof.
     induction l as [| j m IH] in h, hz |- *.
@@ -70,7 +65,8 @@ Section Sweep.
   Qed.
 
   (** Where one [g] of the list is [1], the sum is all of [h]. *)
-  Theorem half_sweep_sum (h : M -> R) (l : list J) (z : M) (j : J) (ij : InList j l)
+  Theorem half_sweep_sum `{ua : Univalence}
+      (h : M -> R) (l : list J) (z : M) (j : J) (ij : InList j l)
     (h1 : g j z = 1)
     : list_sum (list_map (fun e => snd e z) (half_sweep h l)) = h z.
   Proof.
@@ -106,43 +102,47 @@ End Sweep.
 
 Section Partition.
 
-  Context `{PropResizing} {M : Type} `{IsTopology M}
-    `{!IsHausdorff M} {n : nat} {I : Type}
-    (Uc : I -> M -> HProp) (phi : I -> M -> fvec (R := R) n.+1)
-    (psi : I -> fvec (R := R) n.+1 -> M) (Vc : I -> fvec (R := R) n.+1 -> HProp)
-    `{A : !IsHalfAtlas Uc phi psi Vc}.
+  Context `{PropResizing} {M : Type} `{IsTopology M} `{!IsHausdorff M} {n : nat} {I : Type}
+    (Uc : I -> M -> HProp) (phi : I -> M -> fvec (R := R) n.+1) (psi : I -> fvec (R := R) n.+1 -> M)
+    (Vc : I -> fvec (R := R) n.+1 -> HProp).
 
   Local Notation vec := (fvec (R := R) n.+1).
   Local Notation Bump := (IsHalfBumpIn psi Vc).
   Local Notation image := (half_ball_image psi).
 
   (** A chart at a point, with a half-ball inside it and the caller's condition. *)
-  Definition half_selection (Sel : I -> vec -> R -> Type) : Type
+  Definition half_selection `{ua : Univalence} (Sel : I -> vec -> R -> Type) : Type
     := {i : I & {c : vec & {r : R
          & prod (prod (0 < r) (subset (half_ball c r) (Vc i))) (Sel i c r)}}}.
 
-  Example half_selection_at (Sel : I -> vec -> R -> Type)
+  Example half_selection_at `{ua : Univalence} (Sel : I -> vec -> R -> Type)
     : half_selection Sel
       = {i : I & {c : vec & {r : R
            & prod (prod (0 < r) (subset (half_ball c r) (Vc i))) (Sel i c r)}}}
     := idpath.
 
-  Local Definition sel_a {Sel} (d : half_selection Sel) : R := d.2.2.1 * d.2.2.1 / 2.
+  Local Definition sel_a `{lem : ExcludedMiddle} `{ua : Univalence}
+      {Sel} (d : half_selection Sel) : R := d.2.2.1 * d.2.2.1 / 2.
 
-  Local Lemma sel_a_lt {Sel} (d : half_selection Sel) : sel_a d < d.2.2.1 * d.2.2.1.
+  Local Lemma sel_a_lt `{lem : ExcludedMiddle} `{ua : Univalence}
+      {Sel} (d : half_selection Sel) : sel_a d < d.2.2.1 * d.2.2.1.
   Proof.
     pose proof (Rmult_lt_0_compat _ _ (fst (fst d.2.2.2)) (fst (fst d.2.2.2))) as p.
     exact (Rhalf_lt_self _ p).
   Qed.
 
-  Local Definition sel_g {Sel} (d : half_selection Sel) : M -> R
+  Local Definition sel_g `{lem : ExcludedMiddle} `{ua : Univalence}
+      {Sel} (d : half_selection Sel) : M -> R
     := half_plateau Uc phi d.1 d.2.1 (sel_a d) d.2.2.1.
 
   (** Where the plateau of [d] is [1], as an open set of [M]. *)
-  Local Definition sel_set {Sel} (d : half_selection Sel) : M -> HProp
+  Local Definition sel_set `{lem : ExcludedMiddle} `{ua : Univalence}
+      {Sel} (d : half_selection Sel) : M -> HProp
     := Uc d.1 ⊓ preimage (phi d.1) (near_set d.2.1 (sel_a d)).
 
-  Theorem half_partition_on (K : M -> HProp) (cK : IsCompact K) (Sel : I -> vec -> R -> Type)
+  Theorem half_partition_on `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{A : !IsHalfAtlas Uc phi psi Vc}
+      (K : M -> HProp) (cK : IsCompact K) (Sel : I -> vec -> R -> Type)
     (hs : forall x, K x -> merely {i : I & {u : Uc i x & {r : R
              & prod (prod (0 < r) (subset (half_ball (phi i x) r) (Vc i))) (Sel i (phi i x) r)}}})
     : merely {t : list (I * (M -> R))
@@ -194,7 +194,8 @@ Section Partition.
 
   (** With no condition asked: every compact set has a partition, since each point of a half-open
       set has a closed half-ball inside. *)
-  Theorem half_partition_exists (K : M -> HProp) (cK : IsCompact K)
+  Theorem half_partition_exists `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{A : !IsHalfAtlas Uc phi psi Vc} (K : M -> HProp) (cK : IsCompact K)
     : merely {t : list (I * (M -> R))
         & prod (forall e, InList e t -> Bump (Uc (fst e)) (snd e))
             (forall p, K p -> list_sum (list_map (fun e => snd e p) t) = 1)}.
@@ -209,5 +210,3 @@ Section Partition.
   Qed.
 
 End Partition.
-
-End Classical.

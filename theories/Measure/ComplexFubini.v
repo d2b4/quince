@@ -26,11 +26,6 @@ From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 #[local] Existing Instance measurable_prod.
@@ -38,16 +33,17 @@ Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 Section ComplexFubini.
 
-  Context {X Y : Type} `{IsSigmaAlgebra X} `{IsSigmaAlgebra Y}
-    (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu}
-    (nu : (Y -> HProp) -> ennreal) `{!IsMeasure nu} (en : Exhaustion nu).
+  Context {X Y : Type} `{IsSigmaAlgebra X} `{IsSigmaAlgebra Y} (mu : (X -> HProp) -> ennreal)
+    (nu : (Y -> HProp) -> ennreal) (en : Exhaustion nu).
 
-  Local Instance ismeasure_prod_complex : IsMeasure (prod_measure mu nu)
+  Local Instance ismeasure_prod_complex `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu} `{IsMeasure1 : !IsMeasure nu} : IsMeasure (prod_measure mu nu)
     := ismeasure_prod_measure_sf mu nu en.
 
   (** * 1. Products are integrable *)
 
-  Lemma measurable_prod_mult (a : X -> R) (b : Y -> R) `{!IsMeasurableMap a} `{!IsMeasurableMap b}
+  Lemma measurable_prod_mult `{lem : ExcludedMiddle} `{ua : Univalence}
+      (a : X -> R) (b : Y -> R) `{!IsMeasurableMap a} `{!IsMeasurableMap b}
     : IsMeasurableMap (fun p : X * Y => a (fst p) * b (snd p)).
   Proof.
     pose proof (measurable_fst (X := X) (Y := Y)).
@@ -57,7 +53,9 @@ Section ComplexFubini.
     exact (measurable_real_mult (a o fst) (b o snd)).
   Qed.
 
-  Theorem integrable_prod_mult (a : X -> R) (b : Y -> R) `{!IsIntegrable mu a}
+  Theorem integrable_prod_mult `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu} `{IsMeasure1 : !IsMeasure nu}
+      (a : X -> R) (b : Y -> R) `{!IsIntegrable mu a}
     `{!IsIntegrable nu b}
     : IsIntegrable (prod_measure mu nu) (fun p => a (fst p) * b (snd p)).
   Proof.
@@ -102,7 +100,9 @@ Section ComplexFubini.
 
   (** * 2. Complex products and Fubini *)
 
-  Global Instance cintegrable_prod_mult (f : X -> C) (g : Y -> C) `{!IsCIntegrable mu f}
+  Global Instance cintegrable_prod_mult `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu} `{IsMeasure1 : !IsMeasure nu}
+      (f : X -> C) (g : Y -> C) `{!IsCIntegrable mu f}
     `{!IsCIntegrable nu g}
     : IsCIntegrable (prod_measure mu nu) (fun p => f (fst p) * g (snd p)).
   Proof.
@@ -117,7 +117,9 @@ Section ComplexFubini.
                (IsIntegrable1 := ir)).
   Qed.
 
-  Theorem Cintegral_fubini `{HasTrChoice 0 nat} (em : Exhaustion mu) (F : X * Y -> C)
+  Theorem Cintegral_fubini `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu} `{IsMeasure1 : !IsMeasure nu}
+      `{HasTrChoice 0 nat} (em : Exhaustion mu) (F : X * Y -> C)
     `{!IsCIntegrable (prod_measure mu nu) F}
     : Cintegral mu (fun x => Cintegral nu (fun y => F (x, y)))
       = Cintegral nu (fun y => Cintegral mu (fun x => F (x, y))).
@@ -128,5 +130,3 @@ Section ComplexFubini.
   Qed.
 
 End ComplexFubini.
-
-End Classical.

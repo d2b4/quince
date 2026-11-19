@@ -40,17 +40,11 @@ From Quince.Differential Require Import C1On Chart Atlas ChartJacobian VecPrepen
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section BoundaryOrientation.
 
-  Context {M : Type} `{Open M} {n : nat} {I : Type}
-    (Uc : I -> M -> HProp) (phi : I -> M -> fvec (R := R) n.+1)
-    (psi : I -> fvec (R := R) n.+1 -> M) (Vc : I -> fvec (R := R) n.+1 -> HProp)
-    `{!IsHalfAtlas Uc phi psi Vc}.
+  Context {M : Type} `{Open M} {n : nat} {I : Type} (Uc : I -> M -> HProp)
+    (phi : I -> M -> fvec (R := R) n.+1) (psi : I -> fvec (R := R) n.+1 -> M)
+    (Vc : I -> fvec (R := R) n.+1 -> HProp).
 
   Local Notation bdom := (boundary_dom Uc phi).
   Local Notation chi := (boundary_phi Uc phi).
@@ -62,20 +56,24 @@ Section BoundaryOrientation.
   (** * 1. The boundary's Jacobian *)
 
   (** The slice point of an overlap of boundary charts is in the overlap of [M]. *)
-  Lemma boundary_transition_dom (c d : boundary_index Uc phi) (t : fvec (R := R) n)
+  Lemma boundary_transition_dom `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsHalfAtlas0 : !IsHalfAtlas Uc phi psi Vc}
+      (c d : boundary_index Uc phi) (t : fvec (R := R) n)
     (ht : transition_dom bdom theta cod c d t) : hdom c.1 d.1 (fprepend 0 t).
   Proof.
     refine (fst ht, _).
     exact (transport (Uc d.1) (boundary_psi_on Uc phi psi Vc c t (fst ht)) (snd ht)).
   Qed.
 
-  Lemma prepend_line {k : nat} (t : fvec (R := R) k) (s : R) (q : Fin k)
+  Lemma prepend_line `{ua : Univalence} {k : nat} (t : fvec (R := R) k) (s : R) (q : Fin k)
     : fprepend 0 t + scalar s (fbasis k.+1 (fskip k fin_zero q))
       = fprepend 0 (t + scalar s (fbasis k q)).
   Proof. rewrite fprepend_plus, fprepend_scalar, fprepend_basis. reflexivity. Qed.
 
   (** Dropping the first row and column of [J] gives the boundary's Jacobian. *)
-  Theorem boundary_jacobian_rest (c d : boundary_index Uc phi) (t : fvec (R := R) n)
+  Theorem boundary_jacobian_rest `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsHalfAtlas0 : !IsHalfAtlas Uc phi psi Vc}
+      (c d : boundary_index Uc phi) (t : fvec (R := R) n)
     (ht : transition_dom bdom theta cod c d t) (J : matrix (R := R) n.+1 n.+1)
     (hJ : HasHalfJacobian (hdom c.1 d.1) (tau c.1 d.1) (fprepend 0 t) J)
     : transition_jacobian bdom chi theta cod c d t
@@ -121,7 +119,8 @@ Section BoundaryOrientation.
   (** The conclusion of the proof of Michor's Lemma 10.10: the restricted atlas
       is oriented. That the induced orientation is canonical, the same for
       every oriented atlas of [M]'s orientation, is not proved here. *)
-  Theorem isorientedatlas_boundary (ho : IsOrientedHalfAtlas Uc phi psi Vc)
+  Theorem isorientedatlas_boundary `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsHalfAtlas0 : !IsHalfAtlas Uc phi psi Vc} (ho : IsOrientedHalfAtlas Uc phi psi Vc)
     : IsOrientedAtlas bdom chi theta cod.
   Proof.
     intros c d t ht.
@@ -141,9 +140,10 @@ End BoundaryOrientation.
 Section Examples.
 
 
-  Local Instance open_half_model_inst' (n : nat) : Open (half_model n) := open_half_model n.
+  Local Instance open_half_model_inst' `{ua : Univalence}
+      (n : nat) : Open (half_model n) := open_half_model n.
 
-  Example isorientedatlas_boundary_model (n : nat)
+  Example isorientedatlas_boundary_model `{lem : ExcludedMiddle} `{ua : Univalence} (n : nat)
     : IsOrientedAtlas
         (boundary_dom (I := Unit) (M := half_model n) (fun _ _ => Build_HProp Unit) (fun _ => pr1))
         (boundary_phi (fun _ _ => Build_HProp Unit) (fun _ => pr1))
@@ -153,7 +153,8 @@ Section Examples.
     := isorientedatlas_boundary _ _ _ _ (isorientedhalfatlas_model n).
 
   (** A [0 × 0] determinant is [1]. *)
-  Theorem isorientedatlas_dim_zero {M : Type} `{Open M} {I : Type}
+  Theorem isorientedatlas_dim_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+      {M : Type} `{Open M} {I : Type}
     (Uc : I -> M -> HProp) (phi : I -> M -> fvec (R := R) 0) (psi : I -> fvec (R := R) 0 -> M)
     (Vc : I -> fvec (R := R) 0 -> HProp) `{!IsSmoothAtlas Uc phi psi Vc}
     : IsOrientedAtlas Uc phi psi Vc.
@@ -165,5 +166,3 @@ Section Examples.
   Qed.
 
 End Examples.
-
-End Classical.

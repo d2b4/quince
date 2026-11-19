@@ -38,11 +38,6 @@ From Quince.Measure Require Import ExtendedArith SigmaAlgebra MeasurableMap Bore
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance measurable_ennreal.
 
@@ -51,26 +46,30 @@ Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 Section Approximants.
 
 
-  Lemma approx_real_le (y : R) (hy : 0 ≤ y) (n : nat) : approx (of_real y) n ≤ y.
+  Lemma approx_real_le `{lem : ExcludedMiddle} `{ua : Univalence}
+      (y : R) (hy : 0 ≤ y) (n : nat) : approx (of_real y) n ≤ y.
   Proof.
     assert (q : of_real (approx (of_real y) n) ≤ fin y hy).
     { rewrite <- (of_real_fin y hy). exact (approx_le _ n). }
     rewrite (of_real_fin _ (approx_nonneg _ n)) in q. exact q.
   Qed.
 
-  Lemma approx_real_cv (y : R) (hy : 0 ≤ y) : Un_cv (fun n => approx (of_real y) n) y.
+  Lemma approx_real_cv `{lem : ExcludedMiddle} `{ua : Univalence}
+      (y : R) (hy : 0 ≤ y) : Un_cv (fun n => approx (of_real y) n) y.
   Proof.
     refine (cv_of_is_sup_of_real _ (approx_nonneg _) (approx_succ _) y hy _).
     exact (transport (is_sup _) (sup_seq_approx (of_real y)) (sup_exists _).2).
   Qed.
 
-  Lemma approx_real_nonpos (y : R) (hy : y ≤ 0) (n : nat) : approx (of_real y) n = 0.
+  Lemma approx_real_nonpos `{lem : ExcludedMiddle} `{ua : Univalence}
+      (y : R) (hy : y ≤ 0) (n : nat) : approx (of_real y) n = 0.
   Proof.
     rewrite (of_real_nonpos y hy), <- of_real_zero.
     exact (Rle_antisym _ _ (approx_real_le 0 (Rle_refl 0) n) (approx_nonneg _ n)).
   Qed.
 
-  Lemma approx_of_real_abs (y : R) (n : nat) : Rabs (approx (of_real y) n) ≤ Rabs y.
+  Lemma approx_of_real_abs `{lem : ExcludedMiddle} `{ua : Univalence}
+      (y : R) (n : nat) : Rabs (approx (of_real y) n) ≤ Rabs y.
   Proof.
     rewrite (Rabs_pos_eq _ (approx_nonneg _ n)).
     destruct (Rle_lt_dec 0 y) as [hy | hy].
@@ -80,21 +79,23 @@ Section Approximants.
 
   (** The [n]-th approximant of a real: that of its positive part less
       that of its negative part. *)
-  Definition approx_real (y : R) (n : nat) : R
+  Definition approx_real `{lem : ExcludedMiddle} `{ua : Univalence} (y : R) (n : nat) : R
     := approx (of_real y) n - approx (of_real (- y)) n.
 
-  Lemma approx_real_pos (y : R) (hy : 0 ≤ y) (n : nat) : approx_real y n = approx (of_real y) n.
+  Lemma approx_real_pos `{lem : ExcludedMiddle} `{ua : Univalence}
+      (y : R) (hy : 0 ≤ y) (n : nat) : approx_real y n = approx (of_real y) n.
   Proof.
     unfold approx_real. rewrite (approx_real_nonpos (- y) ltac:(linarith) n). cring_paths.
   Qed.
 
-  Lemma approx_real_neg (y : R) (hy : y ≤ 0) (n : nat)
+  Lemma approx_real_neg `{lem : ExcludedMiddle} `{ua : Univalence} (y : R) (hy : y ≤ 0) (n : nat)
     : approx_real y n = - approx (of_real (- y)) n.
   Proof.
     unfold approx_real. rewrite (approx_real_nonpos y hy n). cring_paths.
   Qed.
 
-  Lemma approx_real_abs (y : R) (n : nat) : Rabs (approx_real y n) ≤ Rabs y.
+  Lemma approx_real_abs `{lem : ExcludedMiddle} `{ua : Univalence}
+      (y : R) (n : nat) : Rabs (approx_real y n) ≤ Rabs y.
   Proof.
     destruct (Rle_lt_dec 0 y) as [hy | hy].
     - rewrite (approx_real_pos y hy n), (Rabs_pos_eq y hy), (Rabs_pos_eq _ (approx_nonneg _ n)).
@@ -104,7 +105,8 @@ Section Approximants.
       exact (approx_real_le (- y) ltac:(linarith) n).
   Qed.
 
-  Lemma approx_real_dist (y : R) (n : nat) : Rabs (y - approx_real y n) ≤ Rabs y.
+  Lemma approx_real_dist `{lem : ExcludedMiddle} `{ua : Univalence}
+      (y : R) (n : nat) : Rabs (y - approx_real y n) ≤ Rabs y.
   Proof.
     destruct (Rle_lt_dec 0 y) as [hy | hy].
     - rewrite (approx_real_pos y hy n), (Rabs_pos_eq y hy).
@@ -116,7 +118,8 @@ Section Approximants.
       rewrite Rabs_left1; linarith.
   Qed.
 
-  Lemma approx_real_cv_signed (y : R) : Un_cv (approx_real y) y.
+  Lemma approx_real_cv_signed `{lem : ExcludedMiddle} `{ua : Univalence}
+      (y : R) : Un_cv (approx_real y) y.
   Proof.
     destruct (Rle_lt_dec 0 y) as [hy | hy].
     - exact (Un_cv_ext _ _ _ (fun n => (approx_real_pos y hy n)^) (approx_real_cv y hy)).
@@ -131,11 +134,11 @@ End Approximants.
 
 Section Dense.
 
-  Context {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
-    (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu}.
+  Context {X : Type} `{Measurable X} `{!IsSigmaAlgebra X} (mu : (X -> HProp) -> ennreal).
 
   (** A measurable function bounded by one in [Lᵖ] is in [Lᵖ]. *)
-  Lemma islp_dominated (p : R) (hp : 0 < p) (f g : X -> R) `{!IsMeasurableMap g}
+  Lemma islp_dominated `{lem : ExcludedMiddle} `{ua : Univalence}
+      (p : R) (hp : 0 < p) (f g : X -> R) `{!IsMeasurableMap g}
     `{!IsLp mu p f} (h : forall x, Rabs (g x) ≤ Rabs (f x))
     : IsLp mu p g.
   Proof.
@@ -147,19 +150,23 @@ Section Dense.
   Qed.
 
   (** The [n]-th simple approximant of [f]. *)
-  Definition simple_approx (f : X -> R) (n : nat) (x : X) : R := approx_real (f x) n.
+  Definition simple_approx `{lem : ExcludedMiddle} `{ua : Univalence}
+      (f : X -> R) (n : nat) (x : X) : R := approx_real (f x) n.
 
-  Global Instance measurable_simple_approx (f : X -> R) `{!IsMeasurableMap f} (n : nat)
+  Global Instance measurable_simple_approx `{lem : ExcludedMiddle} `{ua : Univalence}
+      (f : X -> R) `{!IsMeasurableMap f} (n : nat)
     : IsMeasurableMap (simple_approx f n).
   Proof. unfold simple_approx, approx_real. exact _. Qed.
 
-  Lemma islp_simple_approx (p : R) (hp : 0 < p) (f : X -> R) `{!IsLp mu p f} (n : nat)
+  Lemma islp_simple_approx `{lem : ExcludedMiddle} `{ua : Univalence}
+      (p : R) (hp : 0 < p) (f : X -> R) `{!IsLp mu p f} (n : nat)
     : IsLp mu p (simple_approx f n).
   Proof. exact (islp_dominated p hp f _ (fun x => approx_real_abs (f x) n)). Qed.
 
   (** [|f - simple_approx f n|ᵖ] is bounded by [|f|ᵖ] and tends to [0]
       pointwise, so its integral tends to [0]. *)
-  Theorem lp_norm_simple_approx_cv (p : R) (hp : 0 < p) (f : X -> R) `{!IsLp mu p f}
+  Theorem lp_norm_simple_approx_cv `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu} (p : R) (hp : 0 < p) (f : X -> R) `{!IsLp mu p f}
     : Un_cv (fun n => lp_norm mu p (fun x => f x - simple_approx f n x)) 0.
   Proof.
     pose (u := fun n x => power (Rabs (f x - simple_approx f n x)) p).
@@ -185,7 +192,8 @@ Section Dense.
 
   (** Axler's Exercise 7A.17, for real [f] and [0 < p < ∞]: a difference of two
       simple functions in [Lᵖ] lies within [ε] of [f]. *)
-  Corollary simple_dense_lp (p : R) (hp : 0 < p) (f : X -> R) `{!IsLp mu p f} (eps : R)
+  Corollary simple_dense_lp `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu} (p : R) (hp : 0 < p) (f : X -> R) `{!IsLp mu p f} (eps : R)
     (he : 0 < eps)
     : merely {s : X -> R & {t : X -> R & (IsSimple s * IsSimple t * IsLp mu p s * IsLp mu p t
                 * (lp_norm mu p (fun x => f x - (s x - t x)) < eps))%type}}.
@@ -203,14 +211,13 @@ End Dense.
 
 (** * 3. Examples *)
 
-Example approx_real_zero (n : nat) : approx_real 0 n = 0.
+Example approx_real_zero `{lem : ExcludedMiddle} `{ua : Univalence} (n : nat) : approx_real 0 n = 0.
 Proof.
   rewrite (approx_real_pos 0 (Rle_refl 0) n). exact (approx_real_nonpos 0 (Rle_refl 0) n).
 Qed.
 
-Example simple_approx_at {X : Type} (f : X -> R) (n : nat)
+Example simple_approx_at `{lem : ExcludedMiddle} `{ua : Univalence}
+    {X : Type} (f : X -> R) (n : nat)
   (x : X)
   : simple_approx f n x = approx (of_real (f x)) n - approx (of_real (- f x)) n
   := idpath.
-
-End Classical.

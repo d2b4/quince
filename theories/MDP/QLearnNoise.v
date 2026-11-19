@@ -138,7 +138,7 @@ Section Noise.
 
   Global Instance islp_qnoise (k : nat) (sa : {s : X & A s}) : IsLp (pmeasure P) 2 (qnoise k sa).
   Proof.
-    exact (@islp_bounded _ _ Ω _ _ (pmeasure P) _ (fun U => of_real_ne_infty (P U)) (qnoise k sa)
+    exact (@islp_bounded Ω _ _ (pmeasure P) (fun U => of_real_ne_infty (P U)) _ _ _ (qnoise k sa)
              (measurable_of_sub _ (filtration_sub (S k)) _ (qnoise_measurable k sa))
              (Rabs (B + B)) (Rabs_pos _) (fun z => Rle_trans _ _ _ (qnoise_abs_le k sa z) (Rle_abs _))).
   Qed.

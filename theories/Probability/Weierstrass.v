@@ -70,7 +70,7 @@ Section Weierstrass.
       as hN.
     strip_truncations. destruct hN as [m hm].
     apply tr. exists (bernstein f (S m)). refine (bernstein_polyfun f (S m), _).
-    intros x x0 x1. pose proof (bernstein_error x x0 x1 f M hM (eps / 2) d d0 hd m) as q.
+    intros x x0 x1. pose proof (bernstein_error x x0 x1 f M (eps / 2) d d0 hM hd m) as q.
     assert (t : K / INR (S m) < eps / 2).
     { pose proof (Rlt_le_incl _ _ (Rinv_pos _ (INR_S_pos m))) as n0.
       refine (Rle_lt_trans _ ((K + 1) * / INR (S m)) _ _ _).

@@ -147,7 +147,7 @@ Section Risk.
   Proof.
     pose proof measurable_u_sub as mu'.
     pose proof (@measurable_real_abs _ _ X G sG _ mu') as ma.
-    pose proof (@measurable_rind _ _ X G sG _ (@measurable_real_le _ _ X G _ ma (INR n))) as mr.
+    pose proof (@measurable_rind X G sG _ _ _ (@measurable_real_le _ _ X G _ ma (INR n))) as mr.
     exact (@measurable_real_mult _ _ X G sG _ _ mu' mr).
   Qed.
 

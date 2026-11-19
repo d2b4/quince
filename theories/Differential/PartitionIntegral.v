@@ -34,19 +34,13 @@ From Quince.Differential Require Import Chart Atlas ManifoldForm SmoothForm Orie
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 
 Section PartitionIntegral.
 
-  Context `{HasTrChoice 0 nat} {M : Type} `{Open M} {n : nat}
-    {I : Type} (Uc : I -> M -> HProp) (phi : I -> M -> fvec (R := R) n)
-    (psi : I -> fvec (R := R) n -> M) (Vc : I -> fvec (R := R) n -> HProp)
-    `{A : !IsSmoothAtlas Uc phi psi Vc}.
+  Context `{HasTrChoice 0 nat} {M : Type} `{Open M} {n : nat} {I : Type} (Uc : I -> M -> HProp)
+    (phi : I -> M -> fvec (R := R) n) (psi : I -> fvec (R := R) n -> M)
+    (Vc : I -> fvec (R := R) n -> HProp).
 
   Local Notation mult := (mform_mult psi Vc).
   Local Notation top := (chart_top Uc phi psi Vc).
@@ -55,34 +49,43 @@ Section PartitionIntegral.
   (** * 1. Partitions and their integrals *)
 
   (** A chart with a bump inside it, each; on [w], their sum acts as [1]. *)
-  Definition IsPartitionOf (w : manifold_form psi Vc n) (t : list (I * (M -> R))) : Type
+  Definition IsPartitionOf `{lem : ExcludedMiddle} `{ua : Univalence}
+      (w : manifold_form psi Vc n) (t : list (I * (M -> R))) : Type
     := (forall e, InList e t -> IsBumpIn psi Vc (Uc (fst e)) (snd e))
        * (forall p v, list_sum (list_map (fun e => snd e p) t) * w p v = w p v).
 
-  Definition partition_integral (w : manifold_form psi Vc n) (t : list (I * (M -> R))) : R
+  Definition partition_integral `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{A : !IsSmoothAtlas Uc phi psi Vc} (w : manifold_form psi Vc n) (t : list (I * (M -> R))) : R
     := list_sum (list_map (fun e => cint (mult (snd e) w) (fst e)) t).
 
   (** [w] vanishes off a compact set. *)
-  Definition IsCompactlySupported (w : manifold_form psi Vc n) : Type
+  Definition IsCompactlySupported `{lem : ExcludedMiddle} `{ua : Univalence}
+      (w : manifold_form psi Vc n) : Type
     := merely {K : M -> HProp & (IsCompact K * IsSupportedIn psi Vc w K)%type}.
 
-  Global Instance ishprop_iscompactlysupported (w : manifold_form psi Vc n)
+  Global Instance ishprop_iscompactlysupported `{lem : ExcludedMiddle} `{ua : Univalence}
+      (w : manifold_form psi Vc n)
     : IsHProp (IsCompactlySupported w) := _.
 
-  Example ispartitionof_nil : IsPartitionOf (fun _ _ => 0) nil.
+  Example ispartitionof_nil `{lem : ExcludedMiddle} `{ua : Univalence}
+      : IsPartitionOf (fun _ _ => 0) nil.
   Proof.
     refine (fun _ e => Empty_rec e, fun _ _ => _). change (0 * 0 = 0). cring_paths.
   Qed.
 
-  Example partition_integral_nil (w : manifold_form psi Vc n) : partition_integral w nil = 0
+  Example partition_integral_nil `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{A : !IsSmoothAtlas Uc phi psi Vc}
+      (w : manifold_form psi Vc n) : partition_integral w nil = 0
     := idpath.
 
-  Example iscompactlysupported_zero : IsCompactlySupported (fun _ _ => 0)
+  Example iscompactlysupported_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+      : IsCompactlySupported (fun _ _ => 0)
     := tr (bot; (compact_bot, fun _ _ _ => idpath)).
 
   (** A multiple by a bump inside [Uc i] of a form vanishing off a compact set is integrable
       through [i]. *)
-  Lemma integrable_bump (f : M -> R) (w : manifold_form psi Vc n) (i : I)
+  Lemma integrable_bump `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{A : !IsSmoothAtlas Uc phi psi Vc} (f : M -> R) (w : manifold_form psi Vc n) (i : I)
     (hs : IsSmoothForm Uc phi psi Vc w) (hb : IsBumpIn psi Vc (Uc i) f)
     (hc : IsCompactlySupported w)
     : IsIntegrable (lebesgue_vec n) (fun y => rind (Vc i) y * top (mult f w) i y).
@@ -100,7 +103,8 @@ Section PartitionIntegral.
   (** * 2. One value through two partitions *)
 
   (** The integral through a chart splits over any smooth family that acts as [1] on [w]. *)
-  Lemma chart_integral_split_family (w : manifold_form psi Vc n)
+  Lemma chart_integral_split_family `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{A : !IsSmoothAtlas Uc phi psi Vc} (w : manifold_form psi Vc n)
     (hs : IsSmoothForm Uc phi psi Vc w) (hc : IsCompactlySupported w) (f : M -> R) (i : I)
     (hb : IsBumpIn psi Vc (Uc i) f) {K : Type} (s : K -> M -> R) (l : list K)
     (hf : forall b, InList b l -> IsSmoothFunction psi Vc (s b))
@@ -119,7 +123,9 @@ Section PartitionIntegral.
   Qed.
 
   (** Over a second partition. *)
-  Lemma chart_integral_split (w : manifold_form psi Vc n) (hs : IsSmoothForm Uc phi psi Vc w)
+  Lemma chart_integral_split `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{A : !IsSmoothAtlas Uc phi psi Vc}
+      (w : manifold_form psi Vc n) (hs : IsSmoothForm Uc phi psi Vc w)
     (hc : IsCompactlySupported w) (f : M -> R) (i : I) (hb : IsBumpIn psi Vc (Uc i) f)
     (t : list (I * (M -> R))) (ht : IsPartitionOf w t)
     : cint (mult f w) i = list_sum (list_map (fun e => cint (mult (snd e) (mult f w)) i) t).
@@ -129,7 +135,9 @@ Section PartitionIntegral.
   Qed.
 
   (** Over the overlap of two bumps, one value through both charts. *)
-  Lemma chart_integral_swap (w : manifold_form psi Vc n) (hw : IsManifoldForm psi Vc w)
+  Lemma chart_integral_swap `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{A : !IsSmoothAtlas Uc phi psi Vc}
+      (w : manifold_form psi Vc n) (hw : IsManifoldForm psi Vc w)
     (hs : IsSmoothForm Uc phi psi Vc w) (ho : IsOrientedAtlas Uc phi psi Vc)
     (f g : M -> R) (i j : I) (hf : IsBumpIn psi Vc (Uc i) f) (hg : IsBumpIn psi Vc (Uc j) g)
     : cint (mult g (mult f w)) i = cint (mult f (mult g w)) j.
@@ -150,7 +158,9 @@ Section PartitionIntegral.
   Qed.
 
   (** Michor's double sum. *)
-  Theorem partition_integral_unique (w : manifold_form psi Vc n) (hw : IsManifoldForm psi Vc w)
+  Theorem partition_integral_unique `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{A : !IsSmoothAtlas Uc phi psi Vc}
+      (w : manifold_form psi Vc n) (hw : IsManifoldForm psi Vc w)
     (hs : IsSmoothForm Uc phi psi Vc w) (hc : IsCompactlySupported w)
     (ho : IsOrientedAtlas Uc phi psi Vc) (t u : list (I * (M -> R))) (ht : IsPartitionOf w t)
     (hu : IsPartitionOf w u)
@@ -163,7 +173,9 @@ Section PartitionIntegral.
   Qed.
 
   (** Through one chart, when the form is supported in it. *)
-  Theorem partition_integral_chart (w : manifold_form psi Vc n) (hw : IsManifoldForm psi Vc w)
+  Theorem partition_integral_chart `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{A : !IsSmoothAtlas Uc phi psi Vc}
+      (w : manifold_form psi Vc n) (hw : IsManifoldForm psi Vc w)
     (hs : IsSmoothForm Uc phi psi Vc w) (ho : IsOrientedAtlas Uc phi psi Vc) (i : I)
     (K : M -> HProp) (cK : IsCompact K) (sK : subset K (Uc i)) (hK : IsSupportedIn psi Vc w K)
     (t : list (I * (M -> R))) (ht : IsPartitionOf w t)
@@ -188,5 +200,3 @@ Section PartitionIntegral.
   Qed.
 
 End PartitionIntegral.
-
-End Classical.

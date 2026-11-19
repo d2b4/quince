@@ -30,39 +30,41 @@ From Quince.Measure Require Import SigmaAlgebra MeasurableMap ExtendedReal Measu
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_prod.
 #[local] Existing Instance issigmaalgebra_prod.
 
 Section Fubini.
 
-  Context {X Y : Type} `{IsSigmaAlgebra X} `{IsSigmaAlgebra Y}
-    (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu} (em : Exhaustion mu)
-    (nu : (Y -> HProp) -> ennreal) `{!IsMeasure nu} (en : Exhaustion nu)
-    (f : X * Y -> R) `{!IsIntegrable (prod_measure mu nu) f}.
+  Context {X Y : Type} `{IsSigmaAlgebra X} `{IsSigmaAlgebra Y} (mu : (X -> HProp) -> ennreal)
+    (em : Exhaustion mu) (nu : (Y -> HProp) -> ennreal) (en : Exhaustion nu) (f : X * Y -> R).
 
-  Local Instance ismeasure_prod_fubini : IsMeasure (prod_measure mu nu)
+  Local Instance ismeasure_prod_fubini `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu} `{IsMeasure1 : !IsMeasure nu} : IsMeasure (prod_measure mu nu)
     := ismeasure_prod_measure_sf mu nu en.
 
   (** * 1. Integrating over [Y] first *)
 
-  Theorem fubini_ae_integrable_l : ae mu (fun x => IsIntegrable nu (fun y => f (x, y))).
+  Theorem fubini_ae_integrable_l `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu} `{IsMeasure1 : !IsMeasure nu}
+      `{IsIntegrable0 : !IsIntegrable (prod_measure mu nu) f}
+      : ae mu (fun x => IsIntegrable nu (fun y => f (x, y))).
   Proof.
     exact (ae_integrable_slice (fun x y => (x, y)) measurable_section_l mu nu (prod_measure mu nu)
              (measurable_section_measure_sf nu en) (fun E _ => idpath) f).
   Qed.
 
-  Theorem fubini_integrable_l : IsIntegrable mu (fun x => integral nu (fun y => f (x, y))).
+  Theorem fubini_integrable_l `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu} `{IsMeasure1 : !IsMeasure nu}
+      `{IsIntegrable0 : !IsIntegrable (prod_measure mu nu) f}
+      : IsIntegrable mu (fun x => integral nu (fun y => f (x, y))).
   Proof.
     exact (integrable_slice_integral (fun x y => (x, y)) measurable_section_l mu nu
              (prod_measure mu nu) (measurable_section_measure_sf nu en) (fun E _ => idpath) f).
   Qed.
 
-  Theorem fubini_l
+  Theorem fubini_l `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu} `{IsMeasure1 : !IsMeasure nu}
+      `{IsIntegrable0 : !IsIntegrable (prod_measure mu nu) f}
     : integral mu (fun x => integral nu (fun y => f (x, y))) = integral (prod_measure mu nu) f.
   Proof.
     exact (integral_slice_integral (fun x y => (x, y)) measurable_section_l mu nu
@@ -71,7 +73,9 @@ Section Fubini.
 
   (** * 2. Integrating over [X] first *)
 
-  Theorem fubini_ae_integrable_r `{HasTrChoice 0 nat}
+  Theorem fubini_ae_integrable_r `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu} `{IsMeasure1 : !IsMeasure nu}
+      `{IsIntegrable0 : !IsIntegrable (prod_measure mu nu) f} `{HasTrChoice 0 nat}
     : ae nu (fun y => IsIntegrable mu (fun x => f (x, y))).
   Proof.
     exact (ae_integrable_slice (fun y x => (x, y)) (fun E mE y => measurable_section_r E mE y)
@@ -79,7 +83,9 @@ Section Fubini.
              (fun E mE => iterated_indicator_sf mu em nu en E mE) f).
   Qed.
 
-  Theorem fubini_integrable_r `{HasTrChoice 0 nat}
+  Theorem fubini_integrable_r `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu} `{IsMeasure1 : !IsMeasure nu}
+      `{IsIntegrable0 : !IsIntegrable (prod_measure mu nu) f} `{HasTrChoice 0 nat}
     : IsIntegrable nu (fun y => integral mu (fun x => f (x, y))).
   Proof.
     exact (integrable_slice_integral (fun y x => (x, y))
@@ -88,7 +94,9 @@ Section Fubini.
              (fun E mE => iterated_indicator_sf mu em nu en E mE) f).
   Qed.
 
-  Theorem fubini_r `{HasTrChoice 0 nat}
+  Theorem fubini_r `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu} `{IsMeasure1 : !IsMeasure nu}
+      `{IsIntegrable0 : !IsIntegrable (prod_measure mu nu) f} `{HasTrChoice 0 nat}
     : integral nu (fun y => integral mu (fun x => f (x, y))) = integral (prod_measure mu nu) f.
   Proof.
     exact (integral_slice_integral (fun y x => (x, y))
@@ -97,7 +105,9 @@ Section Fubini.
              (fun E mE => iterated_indicator_sf mu em nu en E mE) f).
   Qed.
 
-  Corollary fubini `{HasTrChoice 0 nat}
+  Corollary fubini `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu} `{IsMeasure1 : !IsMeasure nu}
+      `{IsIntegrable0 : !IsIntegrable (prod_measure mu nu) f} `{HasTrChoice 0 nat}
     : integral mu (fun x => integral nu (fun y => f (x, y)))
       = integral nu (fun y => integral mu (fun x => f (x, y))).
   Proof. exact (fubini_l @ fubini_r^). Qed.
@@ -113,7 +123,8 @@ End Fubini.
 
 (** A bounded measurable function on a product of finite measures has a
     measurable integral over the second factor. *)
-Lemma measurable_param_integral {Y Z : Type} `{IsSigmaAlgebra Y}
+Lemma measurable_param_integral `{lem : ExcludedMiddle} `{ua : Univalence}
+    {Y Z : Type} `{IsSigmaAlgebra Y}
   `{IsSigmaAlgebra Z}
   (lam : (Y -> HProp) -> ennreal) `{!IsMeasure lam} (hl : lam ⊤ <> infty)
   (nu : (Z -> HProp) -> ennreal) `{!IsMeasure nu} (hn : nu ⊤ <> infty)
@@ -130,5 +141,3 @@ Proof.
   pose proof (integrable_bounded_finite (prod_measure lam nu) ht F B hB) as i.
   pose proof (fubini_integrable_l lam nu ez F) as j. exact _.
 Qed.
-
-End Classical.

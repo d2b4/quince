@@ -43,20 +43,14 @@ From Quince.Differential Require Import Chart Atlas Forms ManifoldForm FormChart
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 
 Section StokesManifold.
 
-  Context `{PropResizing} `{HasTrChoice 0 nat} {M : Type}
-    `{IsTopology M} `{!IsHausdorff M} `{!IsSecondCountable M} `{IsHSet M} {n : nat} {I : Type}
-    `{IsHSet I} (Uc : I -> M -> HProp) (phi : I -> M -> fvec (R := R) n.+1)
-    (psi : I -> fvec (R := R) n.+1 -> M) (Vc : I -> fvec (R := R) n.+1 -> HProp)
-    `{A : !IsHalfAtlas Uc phi psi Vc}.
+  Context `{PropResizing} `{HasTrChoice 0 nat} {M : Type} `{IsTopology M} `{!IsHausdorff M}
+    `{!IsSecondCountable M} `{IsHSet M} {n : nat} {I : Type} `{IsHSet I} (Uc : I -> M -> HProp)
+    (phi : I -> M -> fvec (R := R) n.+1) (psi : I -> fvec (R := R) n.+1 -> M)
+    (Vc : I -> fvec (R := R) n.+1 -> HProp).
 
   Local Notation vec := (fvec (R := R) n.+1).
   Local Notation hform := (half_form (I := I) (n := n) n).
@@ -80,7 +74,8 @@ Section StokesManifold.
   Local Notation bform := (boundary_form Uc phi psi Vc).
   Local Notation oV i := (hchart_open_cod (IsHalfChart := hatlas_chart i)).
 
-  #[local] Instance istopology_space' : @IsTopology space (open_boundary_space Uc phi)
+  #[local] Instance istopology_space' `{ua : Univalence}
+      : @IsTopology space (open_boundary_space Uc phi)
     := istopology_sub (boundary_point Uc phi).
   #[local] Instance ishausdorff_space' : IsHausdorff space := ishausdorff_boundary Uc phi.
   #[local] Instance issecondcountable_space : IsSecondCountable space
@@ -92,7 +87,8 @@ Section StokesManifold.
 
   (** * 1. Integrals of forms that agree *)
 
-  Lemma half_chart_integral_mult_ext (a b : tform) (i : I)
+  Lemma half_chart_integral_mult_ext `{lem : ExcludedMiddle} `{ua : Univalence}
+      (a b : tform) (i : I)
     (e : forall i y v, Vc i y -> a i y v = b i y v) (f : M -> R)
     : cint (mult f a) i = cint (mult f b) i.
   Proof.
@@ -102,7 +98,9 @@ Section StokesManifold.
     - rewrite !(rind_out (half_interior (Vc i)) y ny). cring_paths.
   Qed.
 
-  Theorem half_integral_ext (a b : tform) (ha : IsHF a) (sa : IsSHF a) (ca : IsCS a) (hb : IsHF b)
+  Theorem half_integral_ext `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{A : !IsHalfAtlas Uc phi psi Vc}
+      (a b : tform) (ha : IsHF a) (sa : IsSHF a) (ca : IsCS a) (hb : IsHF b)
     (sb : IsSHF b) (cb : IsCS b) (ho : IsOr)
     (e : forall i y v, Vc i y -> a i y v = b i y v)
     : half_integral Uc phi psi Vc a ha sa ca ho = half_integral Uc phi psi Vc b hb sb cb ho.
@@ -117,7 +115,8 @@ Section StokesManifold.
     exact (list_sum_map_ext _ _ t (fun x _ => half_chart_integral_mult_ext a b _ e _)).
   Qed.
 
-  Lemma manifold_integral_congr (a b : manifold_form theta cod n) (e : a = b)
+  Lemma manifold_integral_congr `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{A : !IsHalfAtlas Uc phi psi Vc} (a b : manifold_form theta cod n) (e : a = b)
     (ha : IsManifoldForm theta cod a) (sa : IsSmoothForm bdom chi theta cod a)
     (ca : IsCompactlySupported theta cod a) (hb : IsManifoldForm theta cod b)
     (sb : IsSmoothForm bdom chi theta cod b) (cb : IsCompactlySupported theta cod b)
@@ -130,7 +129,8 @@ Section StokesManifold.
            @ (manifold_integral_eq bdom chi theta cod a hb sb cb ho t ht)^).
   Qed.
 
-  Lemma boundary_form_ext (a b : hform) (ha : IsHF a) (hb : IsHF b)
+  Lemma boundary_form_ext `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{A : !IsHalfAtlas Uc phi psi Vc} (a b : hform) (ha : IsHF a) (hb : IsHF b)
     (e : forall i y v, Vc i y -> a i y v = b i y v)
     : bform a ha = bform b hb.
   Proof.
@@ -145,7 +145,8 @@ Section StokesManifold.
   (** * 2. Forms in one chart *)
 
   (** The statement, for every proof about [w]. *)
-  Definition StokesFor (w : hform) : Type
+  Definition StokesFor `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{A : !IsHalfAtlas Uc phi psi Vc} (w : hform) : Type
     := forall (hw : IsHF w) (hs : IsSHF w) (hc : IsCS w) (ho : IsOr),
          half_integral Uc phi psi Vc (d w hs) (ishalfform_half_d Uc phi psi Vc w hw hs)
            (issmoothhalfform_half_d Uc phi psi Vc w hs)
@@ -158,7 +159,8 @@ Section StokesManifold.
   Local Notation ebdy := (fun q : Fin n => fbasis n.+1 (fskip n fin_zero q)).
 
   (** Through a boundary chart, the boundary's integral is the integral over the slice. *)
-  Lemma chart_integral_boundary (w : hform) (hw : IsHF w) (c : index)
+  Lemma chart_integral_boundary `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{A : !IsHalfAtlas Uc phi psi Vc} (w : hform) (hw : IsHF w) (c : index)
     : chart_integral bdom chi theta cod (bform w hw) c
       = integral (lebesgue_vec n)
           (fun t => rind (fun t' => Vc c.1 (fprepend 0 t')) t * w c.1 (fprepend 0 t) ebdy).
@@ -174,7 +176,8 @@ Section StokesManifold.
       rewrite (rind_out (fun t' : fvec (R := R) n => Vc c.1 (fprepend 0 t')) t nt). cring_paths.
   Qed.
 
-  Theorem stokes_one_chart (w : hform) (i : I) (K : M -> HProp) (cK : IsCompact K)
+  Theorem stokes_one_chart `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{A : !IsHalfAtlas Uc phi psi Vc} (w : hform) (i : I) (K : M -> HProp) (cK : IsCompact K)
     (sK : subset K (Uc i)) (sw : IsSupp w K)
     : StokesFor w.
   Proof.
@@ -218,7 +221,9 @@ Section StokesManifold.
   Qed.
 
   (** A form that is [0] on every chart: both sides are [0]. *)
-  Example stokes_vanish (w : hform) (hz : forall i y v, Vc i y -> w i y v = 0) : StokesFor w.
+  Example stokes_vanish `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{A : !IsHalfAtlas Uc phi psi Vc}
+      (w : hform) (hz : forall i y v, Vc i y -> w i y v = 0) : StokesFor w.
   Proof.
     intros hw hs hc ho.
     refine (half_integral_vanish Uc phi psi Vc (d w hs) _ _ _ ho
@@ -246,7 +251,9 @@ Section StokesManifold.
     exact (K; (cK, fun i y vy nk v => (e i y v vy)^ @ hK i y vy nk v)).
   Qed.
 
-  Lemma stokes_plus (a b : hform) (ha : IsHF a) (sa : IsSHF a) (ca : IsCS a) (hb : IsHF b)
+  Lemma stokes_plus `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{A : !IsHalfAtlas Uc phi psi Vc}
+      (a b : hform) (ha : IsHF a) (sa : IsSHF a) (ca : IsCS a) (hb : IsHF b)
     (sb : IsSHF b) (cb : IsCS b) (Sa : StokesFor a) (Sb : StokesFor b)
     : StokesFor (hform_plus a b).
   Proof.
@@ -292,7 +299,8 @@ Section StokesManifold.
     : partial_sum w nil i y v = 0
     := idpath.
 
-  Lemma partial_sum_value (w : hform) (L : list (I * (M -> R))) (i : I) (y : vec) (v : Fin n -> vec)
+  Lemma partial_sum_value `{ua : Univalence}
+      (w : hform) (L : list (I * (M -> R))) (i : I) (y : vec) (v : Fin n -> vec)
     : partial_sum w L i y v = list_sum (list_map (fun e => snd e (psi i y)) L) * w i y v.
   Proof.
     induction L as [|e L' IH].
@@ -302,7 +310,8 @@ Section StokesManifold.
       rewrite IH. cring_paths.
   Qed.
 
-  Lemma ishalfform_partial_sum (w : hform) (hw : IsHF w) (L : list (I * (M -> R)))
+  Lemma ishalfform_partial_sum `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{A : !IsHalfAtlas Uc phi psi Vc} (w : hform) (hw : IsHF w) (L : list (I * (M -> R)))
     : IsHF (partial_sum w L).
   Proof.
     induction L as [|e L' IH].
@@ -310,7 +319,8 @@ Section StokesManifold.
     - exact (ishalfform_plus Uc phi psi Vc _ _ (ishalfform_mult Uc phi psi Vc _ w hw) IH).
   Qed.
 
-  Lemma issmoothhalfform_partial_sum (w : hform) (hs : IsSHF w) (L : list (I * (M -> R)))
+  Lemma issmoothhalfform_partial_sum `{lem : ExcludedMiddle} `{ua : Univalence}
+      (w : hform) (hs : IsSHF w) (L : list (I * (M -> R)))
     (hb : forall e, InList e L -> Bump (Uc (fst e)) (snd e))
     : IsSHF (partial_sum w L).
   Proof.
@@ -321,20 +331,23 @@ Section StokesManifold.
                (IH (fun e' ie => hb e' (inr ie)))).
   Qed.
 
-  Lemma issupp_mult (f : M -> R) (w : hform) (K : M -> HProp) (sw : IsSupp w K)
+  Lemma issupp_mult `{ua : Univalence} (f : M -> R) (w : hform) (K : M -> HProp) (sw : IsSupp w K)
     : IsSupp (mult f w) K.
   Proof.
     intros i y vy nk v. unfold hform_mult. rewrite (sw i y vy nk v). cring_paths.
   Qed.
 
-  Lemma issupp_partial_sum (w : hform) (K : M -> HProp) (sw : IsSupp w K) (L : list (I * (M -> R)))
+  Lemma issupp_partial_sum `{ua : Univalence}
+      (w : hform) (K : M -> HProp) (sw : IsSupp w K) (L : list (I * (M -> R)))
     : IsSupp (partial_sum w L) K.
   Proof.
     intros i y vy nk v. rewrite partial_sum_value, (sw i y vy nk v). cring_paths.
   Qed.
 
   (** The multiple of [w] by a bump is supported in one chart. *)
-  Lemma stokes_bump (w : hform) (K : M -> HProp) (cK : IsCompact K) (sw : IsSupp w K) (i : I)
+  Lemma stokes_bump `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{A : !IsHalfAtlas Uc phi psi Vc}
+      (w : hform) (K : M -> HProp) (cK : IsCompact K) (sw : IsSupp w K) (i : I)
     (f : M -> R) (hb : Bump (Uc i) f)
     : StokesFor (mult f w).
   Proof.
@@ -349,7 +362,8 @@ Section StokesManifold.
     - rewrite (sw k y vy nk v). cring_paths.
   Qed.
 
-  Theorem stokes_partial_sum (w : hform) (hw : IsHF w) (hs : IsSHF w) (K : M -> HProp)
+  Theorem stokes_partial_sum `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{A : !IsHalfAtlas Uc phi psi Vc} (w : hform) (hw : IsHF w) (hs : IsSHF w) (K : M -> HProp)
     (cK : IsCompact K) (sw : IsSupp w K) (L : list (I * (M -> R)))
     (hb : forall e, InList e L -> Bump (Uc (fst e)) (snd e))
     : StokesFor (partial_sum w L).
@@ -369,7 +383,8 @@ Section StokesManifold.
   (** * 4. The theorem *)
 
   (** Stokes's theorem, Michor's 10.11, on one oriented atlas with boundary. *)
-  Theorem stokes_manifold (w : hform) : StokesFor w.
+  Theorem stokes_manifold `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{A : !IsHalfAtlas Uc phi psi Vc} (w : hform) : StokesFor w.
   Proof.
     intros hw hs hc ho.
     refine (Trunc_rec _ hc). intros [K [cK sw]].
@@ -394,5 +409,3 @@ Section StokesManifold.
   Qed.
 
 End StokesManifold.
-
-End Classical.

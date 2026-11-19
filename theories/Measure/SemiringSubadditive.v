@@ -48,14 +48,10 @@ From Quince.Measure Require Import SigmaAlgebra FiniteMeasure ExtendedReal Exten
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Sums of finite sums *)
 
-Lemma esum_sum_range `{Funext} (u : nat -> nat -> ennreal) (N : nat)
+Lemma esum_sum_range `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{Funext} (u : nat -> nat -> ennreal) (N : nat)
   : esum (fun j => sum_range (fun k => u k j) N) = sum_range (fun k => esum (u k)) N.
 Proof.
   induction N as [| N IH]; [exact esum_zero |].
@@ -91,14 +87,14 @@ Qed.
 
 Section Subadditive.
 
-  Context {X : Type} (C : (X -> HProp) -> Type)
-    `{!IsSetSemiring C} (mu0 : (X -> HProp) -> ennreal) `{!IsPreMeasure C mu0}.
+  Context {X : Type} (C : (X -> HProp) -> Type) `{!IsSetSemiring C} (mu0 : (X -> HProp) -> ennreal).
 
   (** * 2. Disjoint members inside a member *)
 
   (** A member inside the union of disjoint members [Rⱼ] is the sum of
       its meets with them. *)
-  Lemma premeasure_restrict (U : X -> HProp) (sU : C U) (R : nat -> X -> HProp)
+  Lemma premeasure_restrict `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsPreMeasure0 : !IsPreMeasure C mu0} (U : X -> HProp) (sU : C U) (R : nat -> X -> HProp)
     (sR : forall j, C (R j)) (dR : Disjoint R) (c : subset U (sup R))
     : mu0 U = esum (fun j => mu0 (U ⊓ R j)).
   Proof.
@@ -111,7 +107,8 @@ Section Subadditive.
     rewrite e in s. exact (sup_seq_of_is_sup _ _ s)^.
   Qed.
 
-  Theorem premeasure_disjoint_sum_le (N : nat)
+  Theorem premeasure_disjoint_sum_le `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsPreMeasure0 : !IsPreMeasure C mu0} (N : nat)
     : forall (F : X -> HProp) (D : nat -> X -> HProp), C F -> (forall k, C (D k)) -> Disjoint D
       -> (forall k, subset (D k) F) -> sum_range (fun k => mu0 (D k)) N ≤ mu0 F.
   Proof.
@@ -136,7 +133,8 @@ Section Subadditive.
              (fun k x w => snd w)).
   Qed.
 
-  Corollary premeasure_disjoint_esum_le (F : X -> HProp) (D : nat -> X -> HProp) (sF : C F)
+  Corollary premeasure_disjoint_esum_le `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsPreMeasure0 : !IsPreMeasure C mu0} (F : X -> HProp) (D : nat -> X -> HProp) (sF : C F)
     (sD : forall k, C (D k)) (dD : Disjoint D) (p : forall k, subset (D k) F)
     : esum (fun k => mu0 (D k)) ≤ mu0 F.
   Proof. exact (esum_le _ _ (fun N => premeasure_disjoint_sum_le N F D sF sD dD p)). Qed.
@@ -145,7 +143,7 @@ Section Subadditive.
 
   Context `{HasTrChoice 0 nat}.
 
-  Theorem semiring_diff_upto (U : X -> HProp) (sU : C U) (V : nat -> X -> HProp)
+  Theorem semiring_diff_upto `{ua : Univalence} (U : X -> HProp) (sU : C U) (V : nat -> X -> HProp)
     (sV : forall n, C (V n)) (m : nat)
     : merely {D : nat -> X -> HProp & IsSemiringSplit C U (union_upto V m) D}.
   Proof.
@@ -173,7 +171,8 @@ Section Subadditive.
 
   (** The disjoint differences of the unions [F₀ ∪ ... ∪ Fₙ] split
       into disjoint members. *)
-  Lemma semiring_seq_diff_split (F : nat -> X -> HProp) (sF : forall n, C (F n)) (n : nat)
+  Lemma semiring_seq_diff_split `{ua : Univalence}
+      (F : nat -> X -> HProp) (sF : forall n, C (F n)) (n : nat)
     : merely {D : nat -> X -> HProp & ((forall j, C (D j)) * Disjoint D
                 * (forall x, sup D x <-> seq_diff (union_upto F) n x))%type}.
   Proof.
@@ -191,7 +190,8 @@ Section Subadditive.
 
   (** * 4. Countable subadditivity, and the extension *)
 
-  Theorem premeasure_sigma_subadditive : SigmaSubadditive C mu0.
+  Theorem premeasure_sigma_subadditive `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsPreMeasure0 : !IsPreMeasure C mu0} : SigmaSubadditive C mu0.
   Proof.
     intros F sF sE.
     pose (B := fun n => {D : nat -> X -> HProp & ((forall j, C (D j)) * Disjoint D
@@ -227,13 +227,15 @@ Section Subadditive.
   Qed.
 
   (** The Carathéodory extension of every pre-measure on a semiring. *)
-  Theorem semiring_extension_premeasure
+  Theorem semiring_extension_premeasure `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsPreMeasure0 : !IsPreMeasure C mu0}
     : (IsMeasure (X := X) (H := (caratheodory (hk_outer C mu0))) (hk_outer C mu0)
        * (forall E, C E -> caratheodory (hk_outer C mu0) E * (hk_outer C mu0 E = mu0 E)))%type.
   Proof. exact (semiring_extension C mu0 premeasure_sigma_subadditive). Qed.
 
   (** A measure on the σ-algebra [C] generates that extends [μ₀]. *)
-  Corollary ismeasure_semiring_generated
+  Corollary ismeasure_semiring_generated `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsPreMeasure0 : !IsPreMeasure C mu0}
     : (IsMeasure (X := X) (H := (measurable_generated C)) (hk_outer C mu0)
        * (forall E, C E -> hk_outer C mu0 E = mu0 E))%type.
   Proof.
@@ -242,5 +244,3 @@ Section Subadditive.
   Qed.
 
 End Subadditive.
-
-End Classical.

@@ -40,11 +40,6 @@ From Quince.Differential Require Import CkOn CkOnCompose SmoothLocal C1On C1Diff
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 
 Section HalfInterior.
@@ -62,7 +57,8 @@ Section HalfInterior.
     : half_interior A x = (A ⊓ fun x => Build_HProp (x fin_zero < 0)) x
     := idpath.
 
-  Lemma isopenvec_half_interior (A : vec -> HProp) (oA : IsOpenHalf A)
+  Lemma isopenvec_half_interior `{lem : ExcludedMiddle} `{ua : Univalence}
+      (A : vec -> HProp) (oA : IsOpenHalf A)
     : IsOpenVec (half_interior A).
   Proof.
     intros y [ay hy].
@@ -73,7 +69,8 @@ Section HalfInterior.
     exact (hr k (Rlt_le_trans _ _ _ hk (Rmin_l r s)), hs k (Rlt_le_trans _ _ _ hk (Rmin_r r s))).
   Qed.
 
-  Theorem issmoothon_half_interior (A : vec -> HProp) (oA : IsOpenHalf A) (g : vec -> R)
+  Theorem issmoothon_half_interior `{lem : ExcludedMiddle} `{ua : Univalence}
+      (A : vec -> HProp) (oA : IsOpenHalf A) (g : vec -> R)
     (hg : IsSmoothHalfFun A g) : IsSmoothOn (half_interior A) g.
   Proof.
     apply issmoothon_local. intros y [ay hy].
@@ -84,7 +81,8 @@ Section HalfInterior.
              (issmoothon_subset W _ (fun z hz => fst hz) G sG)).
   Qed.
 
-  Lemma isckmapon_half_interior {m : nat} (A : vec -> HProp) (oA : IsOpenHalf A)
+  Lemma isckmapon_half_interior `{lem : ExcludedMiddle} `{ua : Univalence}
+      {m : nat} (A : vec -> HProp) (oA : IsOpenHalf A)
     (T : vec -> fvec (R := R) m) (hT : IsSmoothHalf A T) (K : nat)
     : IsCkMapOn (half_interior A) K T.
   Proof.
@@ -95,7 +93,8 @@ Section HalfInterior.
 
   (** * 2. Bounds on a compact set *)
 
-  Theorem issmoothhalffun_local_bound (A : vec -> HProp) (g : vec -> R) (hg : IsSmoothHalfFun A g)
+  Theorem issmoothhalffun_local_bound `{lem : ExcludedMiddle} `{ua : Univalence}
+      (A : vec -> HProp) (g : vec -> R) (hg : IsSmoothHalfFun A g)
     (y : vec) (ay : A y)
     : merely {O : vec -> HProp & {c : R
         & prod (prod (IsOpenVec O) (O y)) (forall z, O z -> A z -> Rabs (g z) ≤ c)}}.
@@ -124,7 +123,8 @@ Section HalfInterior.
       + rewrite (Rabs_left _ l). linarith.
   Qed.
 
-  Theorem compact_bound_local (K : vec -> HProp) (cK : @IsCompact _ (open_fvec n.+1) K)
+  Theorem compact_bound_local `{lem : ExcludedMiddle} `{ua : Univalence}
+      (K : vec -> HProp) (cK : @IsCompact _ (open_fvec n.+1) K)
     (g : vec -> R)
     (h : forall y, K y -> merely {O : vec -> HProp & {c : R
            & prod (prod (IsOpenVec O) (O y)) (forall z, O z -> K z -> Rabs (g z) ≤ c)}})
@@ -175,7 +175,8 @@ Section Integrable.
 
   Local Notation vec := (fvec (R := R) n.+1).
 
-  Lemma measurable_rind_half (A : vec -> HProp) (oA : IsOpenHalf A) (g : vec -> R)
+  Lemma measurable_rind_half `{lem : ExcludedMiddle} `{ua : Univalence}
+      (A : vec -> HProp) (oA : IsOpenHalf A) (g : vec -> R)
     (hg : IsSmoothHalfFun A g) : IsMeasurableMap (fun x => rind (half_interior A) x * g x).
   Proof.
     pose proof (isopenvec_half_interior A oA) as oI.
@@ -184,7 +185,8 @@ Section Integrable.
                 (issmoothon_isckon _ _ (issmoothon_half_interior A oA g hg) 1))).
   Qed.
 
-  Theorem integrable_half_compact (A : vec -> HProp) (oA : IsOpenHalf A) (g : vec -> R)
+  Theorem integrable_half_compact `{lem : ExcludedMiddle} `{ua : Univalence}
+      (A : vec -> HProp) (oA : IsOpenHalf A) (g : vec -> R)
     (hg : IsSmoothHalfFun A g) (K : vec -> HProp) (cK : @IsCompact _ (open_fvec n.+1) K)
     (sK : subset K A) (hz : forall x, A x -> ~ K x -> g x = 0)
     : IsIntegrable (lebesgue_vec n.+1) (fun x => rind (half_interior A) x * g x).
@@ -219,16 +221,16 @@ End Integrable.
 
 Section Transitions.
 
-  Context {M : Type} `{Open M} {n : nat} {I : Type}
-    (Uc : I -> M -> HProp) (phi : I -> M -> fvec (R := R) n.+1)
-    (psi : I -> fvec (R := R) n.+1 -> M) (Vc : I -> fvec (R := R) n.+1 -> HProp)
-    `{A : !IsHalfAtlas Uc phi psi Vc}.
+  Context {M : Type} `{Open M} {n : nat} {I : Type} (Uc : I -> M -> HProp)
+    (phi : I -> M -> fvec (R := R) n.+1) (psi : I -> fvec (R := R) n.+1 -> M)
+    (Vc : I -> fvec (R := R) n.+1 -> HProp).
 
   Local Notation dom := (half_transition_dom Uc psi Vc).
   Local Notation tau := (half_transition_map phi psi).
 
   (** The boundary goes to the boundary, so the interior to the interior. *)
-  Lemma half_transition_interior (i j : I) (y : fvec (R := R) n.+1)
+  Lemma half_transition_interior `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{A : !IsHalfAtlas Uc phi psi Vc} (i j : I) (y : fvec (R := R) n.+1)
     (hy : half_interior (dom i j) y) : half_interior (dom j i) (tau i j y).
   Proof.
     pose proof (half_transition_maps Uc phi psi Vc i j y (fst hy)) as d.
@@ -242,7 +244,8 @@ Section Transitions.
     destruct (Rlt_irrefl _ h0).
   Qed.
 
-  Theorem half_transition_diffeo (i j : I)
+  Theorem half_transition_diffeo `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{A : !IsHalfAtlas Uc phi psi Vc} (i j : I)
     : merely {Dg : fvec (R := R) n.+1 -> matrix (R := R) n.+1 n.+1
         & {Dh : fvec (R := R) n.+1 -> matrix (R := R) n.+1 n.+1
            & IsC1DiffeoOn (half_interior (dom i j)) (half_interior (dom j i))
@@ -259,12 +262,10 @@ Section Transitions.
   Qed.
 
   (** A derivative is a half Jacobian: the map extends itself. *)
-  Lemma hashalfjacobian_of_deriv {m : nat} (B : fvec (R := R) n.+1 -> HProp)
+  Lemma hashalfjacobian_of_deriv `{ua : Univalence} {m : nat} (B : fvec (R := R) n.+1 -> HProp)
     (f : fvec (R := R) n.+1 -> fvec (R := R) m) (y : fvec (R := R) n.+1)
     (J : matrix (R := R) m n.+1) (d : HasDerivativeAt f y (matrix_apply J))
     : HasHalfJacobian B f y J.
   Proof. exact (tr (f; (1; (Rlt_0_1, (fun _ _ _ => idpath, d))))). Qed.
 
 End Transitions.
-
-End Classical.

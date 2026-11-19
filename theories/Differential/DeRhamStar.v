@@ -54,8 +54,8 @@ Section Star.
         (pullback (fun x => h (cyl_point x 1)) (fun _ => identity_matrix n) w)
         (pullback (fun x => h (cyl_point x 0)) (fun _ _ _ => 0) w)).
   Proof.
-    exact (homotopy_pullback_exact U oU U oU h (star_homotopy_into U x0 sU) (star_homotopy_smooth U oU x0)
-             (smooth_jacobian (cyl_over U) oC h (star_homotopy_smooth U oU x0))
+    exact (homotopy_pullback_exact U oU U oU h (star_homotopy_into U x0 sU) (smooth_jacobian (cyl_over U) oC h (star_homotopy_smooth U oU x0))
+             (star_homotopy_smooth U oU x0)
              (smooth_jacobian_spec (cyl_over U) oC h (star_homotopy_smooth U oU x0))
              w hw cw _ _ (fun y _ l j => star_jacobian_one x0 y l j)
              (fun y _ l j => star_jacobian_zero x0 y l j)).

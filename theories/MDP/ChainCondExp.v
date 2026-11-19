@@ -70,7 +70,7 @@ Section CondExp.
 
   Global Instance islp_chain (j : nat) (f : X -> R) : IsLp mu 2 (fun z => f (s j z)).
   Proof.
-    exact (@islp_bounded _ _ Ω _ _ mu _ (fun U => of_real_ne_infty (P U)) (fun z => f (s j z))
+    exact (@islp_bounded Ω _ _ mu (fun U => of_real_ne_infty (P U)) _ _ _ (fun z => f (s j z))
              (measurable_of_sub _ (filtration_sub j) _ (chain_measurable j f))
              (fsum (fun x => Rabs (f x))) (fsum_nonneg _ (fun x => Rabs_pos _)) (chain_abs_le j f)).
   Qed.

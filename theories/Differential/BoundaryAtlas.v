@@ -35,18 +35,14 @@ From Quince.Differential Require Import CkOn SmoothOn SmoothLocal Chart Atlas Ve
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The smooth atlas *)
 
 Section BoundaryAtlas.
 
   Context `{Funext}.
 
-  Lemma issmoothmapon_fprepend {k : nat} (U : fvec (R := R) k -> HProp) (oU : IsOpenVec U)
+  Lemma issmoothmapon_fprepend `{lem : ExcludedMiddle} `{ua : Univalence}
+      {k : nat} (U : fvec (R := R) k -> HProp) (oU : IsOpenVec U)
     : IsSmoothMapOn U (fun t => fprepend (0 : R) t).
   Proof.
     refine (fskip_cases k fin_zero (fun i => IsSmoothOn U (fun t => fprepend (0 : R) t i)) _ _).
@@ -55,17 +51,17 @@ Section BoundaryAtlas.
       exact (issmoothon_ext U _ _ (fun y _ => (fprepend_skip (0 : R) y q)^) (issmoothon_coord U oU q)).
   Qed.
 
-  Context {M : Type} `{Open M} {n : nat} {I : Type}
-    (Uc : I -> M -> HProp) (phi : I -> M -> fvec (R := R) n.+1)
-    (psi : I -> fvec (R := R) n.+1 -> M) (Vc : I -> fvec (R := R) n.+1 -> HProp)
-    `{!IsHalfAtlas Uc phi psi Vc}.
+  Context {M : Type} `{Open M} {n : nat} {I : Type} (Uc : I -> M -> HProp)
+    (phi : I -> M -> fvec (R := R) n.+1) (psi : I -> fvec (R := R) n.+1 -> M)
+    (Vc : I -> fvec (R := R) n.+1 -> HProp).
 
   Local Notation dom := (boundary_dom Uc phi).
   Local Notation chi := (boundary_phi Uc phi).
   Local Notation theta := (boundary_psi Uc phi psi Vc).
   Local Notation cod := (boundary_cod Uc phi Vc).
 
-  Global Instance issmoothatlas_boundary : IsSmoothAtlas dom chi theta cod.
+  Global Instance issmoothatlas_boundary `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsHalfAtlas0 : !IsHalfAtlas Uc phi psi Vc} : IsSmoothAtlas dom chi theta cod.
   Proof.
     snapply Build_IsSmoothAtlas.
     - exact (ischart_boundary Uc phi psi Vc).
@@ -147,7 +143,7 @@ End Boundary.
 
 (** * 3. The half-space *)
 
-Example boundary_cod_model `{Funext} (n : nat)
+Example boundary_cod_model `{ua : Univalence} `{Funext} (n : nat)
   (c : boundary_index (I := Unit) (fun _ (_ : half_model n) => Build_HProp Unit) (fun _ => pr1))
   (t : fvec (R := R) n)
   : boundary_cod (fun _ (_ : half_model n) => Build_HProp Unit) (fun _ => pr1) (fun _ => halfspace n) c t.
@@ -155,5 +151,3 @@ Proof.
   change (fprepend (0 : R) t fin_zero ≤ 0).
   rewrite (fprepend_zero (0 : R) t). exact (Rle_refl 0).
 Qed.
-
-End Classical.

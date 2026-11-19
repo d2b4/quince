@@ -53,11 +53,6 @@ From Quince.Statistics Require Import GammaLaw ChiSquared.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 #[local] Existing Instance measurable_ennreal.
@@ -70,7 +65,8 @@ Section GammaFacts.
 
 
   (** [c f_{Γ(a,b)}(cx) = f_{Γ(a,bc)}(x)]. *)
-  Lemma gamma_dens_dilate (a b c : R) (ha : 0 < a) (x : R)
+  Lemma gamma_dens_dilate `{lem : ExcludedMiddle} `{ua : Univalence}
+      (a b c : R) (ha : 0 < a) (x : R)
     : gamma_dens a b ha (c * x) * c = gamma_dens a (b * c) ha x.
   Proof.
     unfold gamma_dens.
@@ -83,13 +79,13 @@ End GammaFacts.
 
 Section GammaDiv.
 
-  Context `{HasTrChoice 0 nat} {Ω : Type} `{IsSigmaAlgebra Ω}
-    (P : (Ω -> HProp) -> R) `{!IsProbabilityMeasure P}.
+  Context `{HasTrChoice 0 nat} {Ω : Type} `{IsSigmaAlgebra Ω} (P : (Ω -> HProp) -> R).
 
   Local Notation mu := (pmeasure P).
 
   (** [Y/c] has law [Γ(a, bc)] when [Y] has law [Γ(a, b)]. *)
-  Theorem gamma_law_div (a b : R) (ha : 0 < a) (hb : 0 < b) (Y : Ω -> R)
+  Theorem gamma_law_div `{lem : ExcludedMiddle} `{ua : Univalence}
+      (a b : R) (ha : 0 < a) (hb : 0 < b) (Y : Ω -> R)
     (hY : forall E, is_measurable E -> mu (preimage Y E) = with_density lebesgue (gamma_dens a b ha) E)
     (c : R) (hc : 0 < c) (E : R -> HProp) (mE : is_measurable E)
     : mu (preimage (fun x => Y x / c) E) = with_density lebesgue (gamma_dens a (b * c) ha) E.
@@ -118,15 +114,17 @@ Section GammaRatio.
     (ha : 0 < a1 + a2) (hb1 : 0 < b1) (hb2 : 0 < b2).
 
   (** [K(w) = b₁^{a₁} b₂^{a₂} Γ(a₁+a₂)/(Γ(a₁)Γ(a₂)) · w^{a₁-1} / (b₁w + b₂)^{a₁+a₂}]. *)
-  Definition gamma_ratio_const (w : R) : R
+  Definition gamma_ratio_const `{lem : ExcludedMiddle} `{ua : Univalence} (w : R) : R
     := Rpower b1 a1 * Rpower b2 a2 * gamma (a1 + a2) ha / (gamma a1 ha1 * gamma a2 ha2)
        * Rpower w (a1 - 1) / Rpower (b1 * w + b2) (a1 + a2).
 
   (** The density of the quotient, [K(w)] on [w > 0] and [0] elsewhere. *)
-  Definition gamma_ratio_dens (w : R) : R := half_line gamma_ratio_const w.
+  Definition gamma_ratio_dens `{lem : ExcludedMiddle} `{ua : Univalence}
+      (w : R) : R := half_line gamma_ratio_const w.
 
   (** For [w > 0], [f_X(wv) f_Y(v) v = K(w) f_{Γ(a₁+a₂, b₁w+b₂)}(v)]. *)
-  Lemma gamma_ratio_integrand (w : R) (hw : 0 < w) (v : R)
+  Lemma gamma_ratio_integrand `{lem : ExcludedMiddle} `{ua : Univalence}
+      (w : R) (hw : 0 < w) (v : R)
     : gamma_dens a1 b1 ha1 (w * v) * gamma_dens a2 b2 ha2 v * v
       = gamma_ratio_const w * gamma_dens (a1 + a2) (b1 * w + b2) ha v.
   Proof.
@@ -149,7 +147,8 @@ Section GammaRatio.
     cfield_paths. repeat split; apply Rlt_neq; assumption.
   Qed.
 
-  Lemma gamma_ratio_const_pos (w : R) : 0 < gamma_ratio_const w.
+  Lemma gamma_ratio_const_pos `{lem : ExcludedMiddle} `{ua : Univalence}
+      (w : R) : 0 < gamma_ratio_const w.
   Proof.
     unfold gamma_ratio_const.
     pose proof (gamma_pos a1 ha1) as g1. pose proof (gamma_pos a2 ha2) as g2.
@@ -161,14 +160,15 @@ Section GammaRatio.
     exact (Rmult_lt_0_compat _ _ (Rpower_pos _ _) (Rpower_pos _ _)).
   Qed.
 
-  Lemma gamma_ratio_dens_nonneg (w : R) : 0 ≤ gamma_ratio_dens w.
+  Lemma gamma_ratio_dens_nonneg `{lem : ExcludedMiddle} `{ua : Univalence}
+      (w : R) : 0 ≤ gamma_ratio_dens w.
   Proof.
     exact (Rmult_le_pos _ _ (rind_nonneg _ w) (Rlt_le_incl _ _ (gamma_ratio_const_pos w))).
   Qed.
 
   (** QuotientDensity's inner integral at two gamma densities is the
       density of the quotient. *)
-  Lemma gamma_ratio_quot `{HasTrChoice 0 nat} (w : R)
+  Lemma gamma_ratio_quot `{lem : ExcludedMiddle} `{ua : Univalence} `{HasTrChoice 0 nat} (w : R)
     : quot_dens_e (gamma_dens a1 b1 ha1) (gamma_dens a2 b2 ha2) w = of_real (gamma_ratio_dens w).
   Proof.
     unfold quot_dens_e, gamma_ratio_dens, half_line.
@@ -206,14 +206,15 @@ End GammaRatio.
 
 Section FLaw.
 
-  Context `{HasTrChoice 0 nat} {Ω : Type} `{IsSigmaAlgebra Ω}
-    (P : (Ω -> HProp) -> R) `{!IsProbabilityMeasure P}.
+  Context `{HasTrChoice 0 nat} {Ω : Type} `{IsSigmaAlgebra Ω} (P : (Ω -> HProp) -> R).
 
   Local Notation mu := (pmeasure P).
 
   (** [X/Y] for independent [X] of law [Γ(a₁, b₁)] and [Y] of law
       [Γ(a₂, b₂)]. *)
-  Theorem gamma_ratio_law (a1 b1 a2 b2 : R) (ha1 : 0 < a1) (ha2 : 0 < a2) (ha : 0 < a1 + a2)
+  Theorem gamma_ratio_law `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+      (a1 b1 a2 b2 : R) (ha1 : 0 < a1) (ha2 : 0 < a2) (ha : 0 < a1 + a2)
     (hb1 : 0 < b1) (hb2 : 0 < b2) (X Y : Ω -> R) `{!IsMeasurableMap X} `{!IsMeasurableMap Y}
     (hi : IndependentRV P X Y)
     (lX : forall E, is_measurable E -> mu (preimage X E) = with_density lebesgue (gamma_dens a1 b1 ha1) E)
@@ -241,14 +242,15 @@ End FLaw.
 (** The F density with [m] and [n] degrees of freedom: the quotient
     density at [Γ(m/2, m/(2n))] and [Γ(n/2, 1/2)], the laws of [Y₁/(m/n)]
     and [Y₂]. *)
-Definition f_dens (m n : nat) (hm : 0 < INR m / 2)
+Definition f_dens `{lem : ExcludedMiddle} `{ua : Univalence} (m n : nat) (hm : 0 < INR m / 2)
   (hn : 0 < INR n / 2) (hmn : 0 < INR m / 2 + INR n / 2) : R -> R
   := gamma_ratio_dens (INR m / 2) (/ 2 * (INR m / INR n)) (INR n / 2) (/ 2) hm hn hmn.
 
 (** [(Y₁/m)/(Y₂/n)] has the F density for independent [Y₁] of law
     [χ²_m] and [Y₂] of law [χ²_n].  Stated outside a section so that the
     universe of [Ω]'s events stays free (see the pitfall of 2026-11-04). *)
-Theorem f_law `{HasTrChoice 0 nat} {Ω : Type} `{IsSigmaAlgebra Ω}
+Theorem f_law `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{HasTrChoice 0 nat} {Ω : Type} `{IsSigmaAlgebra Ω}
   (P : (Ω -> HProp) -> R) `{!IsProbabilityMeasure P} (m n : nat) (hm : 0 < INR m / 2)
   (hn : 0 < INR n / 2) (hmn : 0 < INR m / 2 + INR n / 2) (Y1 Y2 : Ω -> R)
   `{!IsMeasurableMap Y1} `{!IsMeasurableMap Y2} (hi : IndependentRV P Y1 Y2)
@@ -282,7 +284,7 @@ Proof.
 Qed.
 
 (** Table A.3's form, with [Γ((m+n)/2)]. *)
-Lemma f_dens_formula (m n : nat) (hm : 0 < INR m / 2)
+Lemma f_dens_formula `{lem : ExcludedMiddle} `{ua : Univalence} (m n : nat) (hm : 0 < INR m / 2)
   (hn : 0 < INR n / 2) (hmn : 0 < INR m / 2 + INR n / 2) (f : R) (hf : 0 < f)
   : f_dens m n hm hn hmn f
     = Rpower (INR m) (INR m / 2) * Rpower (INR n) (INR n / 2)
@@ -319,23 +321,23 @@ Qed.
 
 (** * 5. Examples *)
 
-Example gamma_ratio_const_at (a1 b1 a2 b2 : R) (ha1 : 0 < a1)
+Example gamma_ratio_const_at `{lem : ExcludedMiddle} `{ua : Univalence}
+    (a1 b1 a2 b2 : R) (ha1 : 0 < a1)
   (ha2 : 0 < a2) (ha : 0 < a1 + a2) (w : R)
   : gamma_ratio_const a1 b1 a2 b2 ha1 ha2 ha w
     = Rpower b1 a1 * Rpower b2 a2 * gamma (a1 + a2) ha / (gamma a1 ha1 * gamma a2 ha2)
       * Rpower w (a1 - 1) / Rpower (b1 * w + b2) (a1 + a2)
   := idpath.
 
-Example gamma_ratio_dens_at (a1 b1 a2 b2 : R) (ha1 : 0 < a1)
+Example gamma_ratio_dens_at `{lem : ExcludedMiddle} `{ua : Univalence}
+    (a1 b1 a2 b2 : R) (ha1 : 0 < a1)
   (ha2 : 0 < a2) (ha : 0 < a1 + a2) (w : R)
   : gamma_ratio_dens a1 b1 a2 b2 ha1 ha2 ha w
     = rind (level_gt (fun y => y) 0) w * gamma_ratio_const a1 b1 a2 b2 ha1 ha2 ha w
   := idpath.
 
-Example f_dens_at (m n : nat) (hm : 0 < INR m / 2)
+Example f_dens_at `{lem : ExcludedMiddle} `{ua : Univalence} (m n : nat) (hm : 0 < INR m / 2)
   (hn : 0 < INR n / 2) (hmn : 0 < INR m / 2 + INR n / 2) (f : R)
   : f_dens m n hm hn hmn f
     = gamma_ratio_dens (INR m / 2) (/ 2 * (INR m / INR n)) (INR n / 2) (/ 2) hm hn hmn f
   := idpath.
-
-End Classical.

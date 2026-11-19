@@ -31,11 +31,6 @@ From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance measurable_ennreal.
 
@@ -43,19 +38,19 @@ Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 Section CondExpPosL2.
 
-  Context `{HasTrChoice 0 nat} {X : Type} `{Measurable X}
-    `{!IsSigmaAlgebra X} (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu}
-    (hfin : forall U, mu U <> infty)
-    (G : (X -> HProp) -> Type) (sG : @IsSigmaAlgebra X G) (sub : forall U, G U -> is_measurable U).
+  Context `{HasTrChoice 0 nat} {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
+    (mu : (X -> HProp) -> ennreal) (hfin : forall U, mu U <> infty) (G : (X -> HProp) -> Type)
+    (sG : @IsSigmaAlgebra X G) (sub : forall U, G U -> is_measurable U).
 
   Local Notation E := (cond_exp mu G sG sub).
 
-  Theorem cond_exp_pos_of_l2 (f g : LpFun mu 2) (hf : forall x, 0 ≤ f x)
+  Theorem cond_exp_pos_of_l2 `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu} (f g : LpFun mu 2) (hf : forall x, 0 ≤ f x)
     (mg : @IsMeasurableMap X R G _ g) (hg : lp_class mu 2 g = E (lp_class mu 2 f))
     : is_cond_exp_pos mu G (fun x => of_real (f x)) (fun x => of_real (g x)).
   Proof.
     split; [exact (@measurable_of_real X G sG _ _ g mg) |]. intros A gA.
-    refine (@lset_of_real _ _ X _ _ mu _ G sG sub f g (integrable_l2 mu hfin f) (integrable_l2 mu hfin g)
+    refine (@lset_of_real X _ _ mu G sG sub _ _ _ f g (integrable_l2 mu hfin f) (integrable_l2 mu hfin g)
               hf mg (fun B gB => _) A gA).
     pose proof (cond_exp_set mu hfin G sG sub (lp_class mu 2 f) B gB) as q. rewrite <- hg in q. exact q.
   Qed.
@@ -65,12 +60,12 @@ End CondExpPosL2.
 
 Section Examples.
 
-  Context `{HasTrChoice 0 nat} {X : Type} `{Measurable X}
-    `{!IsSigmaAlgebra X} (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu}
-    (hfin : forall U, mu U <> infty).
+  Context `{HasTrChoice 0 nat} {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
+    (mu : (X -> HProp) -> ennreal) (hfin : forall U, mu U <> infty).
 
   (** Over the whole σ-algebra a non-negative function is its own conditional expectation. *)
-  Example cond_exp_pos_of_l2_self (f : LpFun mu 2) (hf : forall x, 0 ≤ f x)
+  Example cond_exp_pos_of_l2_self `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu} (f : LpFun mu 2) (hf : forall x, 0 ≤ f x)
     : is_cond_exp_pos mu is_measurable (fun x => of_real (f x)) (fun x => of_real (f x)).
   Proof.
     refine (cond_exp_pos_of_l2 mu hfin is_measurable _ (fun U h => h) f f hf _ _).
@@ -79,5 +74,3 @@ Section Examples.
                (snd (l2_sub_iff mu is_measurable _) (tr (f; (ltac:(eapply lp_measurable; exact (lp_fun_islp _ _ f)), idpath)))))^.
   Qed.
 End Examples.
-
-End Classical.

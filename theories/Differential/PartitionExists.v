@@ -32,11 +32,6 @@ From Quince.Differential Require Import Chart Atlas ManifoldForm
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 
 (** * 1. The largest of a list *)
@@ -63,10 +58,10 @@ Qed.
 
 Section Exists.
 
-  Context `{PropResizing} `{HasTrChoice 0 nat} {M : Type}
-    `{IsTopology M} `{!IsHausdorff M} `{!IsSecondCountable M} {n : nat} {I : Type} `{IsHSet I}
-    (Uc : I -> M -> HProp) (phi : I -> M -> fvec (R := R) n) (psi : I -> fvec (R := R) n -> M)
-    (Vc : I -> fvec (R := R) n -> HProp) `{A : !IsSmoothAtlas Uc phi psi Vc}.
+  Context `{PropResizing} `{HasTrChoice 0 nat} {M : Type} `{IsTopology M} `{!IsHausdorff M}
+    `{!IsSecondCountable M} {n : nat} {I : Type} `{IsHSet I} (Uc : I -> M -> HProp)
+    (phi : I -> M -> fvec (R := R) n) (psi : I -> fvec (R := R) n -> M)
+    (Vc : I -> fvec (R := R) n -> HProp).
 
   Local Notation mult := (mform_mult psi Vc).
   Local Notation top := (chart_top Uc phi psi Vc).
@@ -76,7 +71,7 @@ Section Exists.
   Local Notation IsCS := (IsCompactlySupported psi Vc).
 
   (** The bumps of a sequence below [N], dropping those that are [0]. *)
-  Fixpoint bump_list (rho : nat -> M -> R)
+  Fixpoint bump_list `{lem : ExcludedMiddle} `{ua : Univalence} (rho : nat -> M -> R)
     (hb : forall k, (forall z, rho k z = 0) + {j : I & IsBumpIn psi Vc (Uc j) (rho k)}) (N : nat)
     : list (I * (M -> R))
     := match N with
@@ -87,10 +82,11 @@ Section Exists.
                 end
        end.
 
-  Example bump_list_zero : bump_list (fun _ _ => 0) (fun _ => inl (fun _ => idpath)) 2 = nil
+  Example bump_list_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+      : bump_list (fun _ _ => 0) (fun _ => inl (fun _ => idpath)) 2 = nil
     := idpath.
 
-  Lemma bump_list_bump (rho : nat -> M -> R)
+  Lemma bump_list_bump `{lem : ExcludedMiddle} `{ua : Univalence} (rho : nat -> M -> R)
     (hb : forall k, (forall z, rho k z = 0) + {j : I & IsBumpIn psi Vc (Uc j) (rho k)}) (N : nat)
     (e : I * (M -> R)) (ie : InList e (bump_list rho hb N))
     : IsBumpIn psi Vc (Uc (fst e)) (snd e).
@@ -108,7 +104,7 @@ Section Exists.
         * exact (IH ie).
   Qed.
 
-  Lemma bump_list_sum (rho : nat -> M -> R)
+  Lemma bump_list_sum `{lem : ExcludedMiddle} `{ua : Univalence} (rho : nat -> M -> R)
     (hb : forall k, (forall z, rho k z = 0) + {j : I & IsBumpIn psi Vc (Uc j) (rho k)}) (N : nat)
     (p : M) : list_sum (list_map (fun e => snd e p) (bump_list rho hb N)) = sum_range (fun m => rho m p) N.
   Proof.
@@ -126,7 +122,8 @@ Section Exists.
   Qed.
 
   (** On a compact set, finitely many bumps in charts sum to [1]. *)
-  Theorem exists_partition_on (K : M -> HProp) (cK : IsCompact K)
+  Theorem exists_partition_on `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{A : !IsSmoothAtlas Uc phi psi Vc} (K : M -> HProp) (cK : IsCompact K)
     : merely {t : list (I * (M -> R))
         & ((forall e, InList e t -> IsBumpIn psi Vc (Uc (fst e)) (snd e))
            * (forall p, K p -> list_sum (list_map (fun e => snd e p) t) = 1))%type}.
@@ -150,7 +147,8 @@ Section Exists.
     exact (sum_range_stop _ N _ (leq_nat_list_max idmap l N iN) (fun m hm _ => hz m hm) @ h1).
   Qed.
 
-  Lemma ispartitionof_on (K : M -> HProp) (t : list (I * (M -> R)))
+  Lemma ispartitionof_on `{lem : ExcludedMiddle} `{ua : Univalence}
+      (K : M -> HProp) (t : list (I * (M -> R)))
     (hb : forall e, InList e t -> IsBumpIn psi Vc (Uc (fst e)) (snd e))
     (h1 : forall p, K p -> list_sum (list_map (fun e => snd e p) t) = 1)
     (w : manifold_form psi Vc n) (hw : IsSupportedIn psi Vc w K)
@@ -162,7 +160,8 @@ Section Exists.
     - rewrite (hw p nk v). cring_paths.
   Qed.
 
-  Theorem exists_partition (w : manifold_form psi Vc n) (hc : IsCS w)
+  Theorem exists_partition `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{A : !IsSmoothAtlas Uc phi psi Vc} (w : manifold_form psi Vc n) (hc : IsCS w)
     : merely {t : list (I * (M -> R)) & IsPart w t}.
   Proof.
     refine (Trunc_rec _ hc). intros [K [cK hK]].
@@ -171,5 +170,3 @@ Section Exists.
   Qed.
 
 End Exists.
-
-End Classical.

@@ -41,16 +41,11 @@ From Quince.Differential Require Import Forms Pullback Chart Atlas SmoothMap
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section Orientation.
 
-  Context {M : Type} `{Open M} {n : nat} {I : Type}
-    (Uc : I -> M -> HProp) (phi : I -> M -> fvec (R := R) n) (psi : I -> fvec (R := R) n -> M)
-    (Vc : I -> fvec (R := R) n -> HProp) `{A : !IsSmoothAtlas Uc phi psi Vc}.
+  Context {M : Type} `{Open M} {n : nat} {I : Type} (Uc : I -> M -> HProp)
+    (phi : I -> M -> fvec (R := R) n) (psi : I -> fvec (R := R) n -> M)
+    (Vc : I -> fvec (R := R) n -> HProp).
 
   Local Notation dom := (transition_dom Uc psi Vc).
   Local Notation tau := (transition_map phi psi).
@@ -59,27 +54,33 @@ Section Orientation.
   (** * 1. Oriented atlases *)
 
   (** Michor's [det d(u_α ∘ u_β⁻¹)(u_β(x)) > 0] for all [x ∈ U_αβ]. *)
-  Definition IsOrientedAtlas : Type
+  Definition IsOrientedAtlas `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{A : !IsSmoothAtlas Uc phi psi Vc} : Type
     := forall i j y, dom i j y -> 0 < det (jac i j y).
 
-  Global Instance ishprop_isorientedatlas : IsHProp IsOrientedAtlas.
+  Global Instance ishprop_isorientedatlas `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{A : !IsSmoothAtlas Uc phi psi Vc} : IsHProp IsOrientedAtlas.
   Proof. unfold IsOrientedAtlas. exact _. Qed.
 
   (** * 2. Orientations *)
 
   (** A normed section of [Or(M)]: a continuous sign on each chart's image,
       changing with the sign of the transition's determinant. *)
-  Definition IsOrientation (s : I -> fvec (R := R) n -> R) : Type
+  Definition IsOrientation `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{A : !IsSmoothAtlas Uc phi psi Vc} (s : I -> fvec (R := R) n -> R) : Type
     := prod (forall i y, Vc i y -> s i y * s i y = 1)
        (prod (forall i y, Vc i y -> continuous_at_vec (fun z (_ : Fin 1) => s i z) y)
              (forall i j y, dom i j y -> 0 < s j (tau i j y) * det (jac i j y) * s i y)).
 
-  Example isorientation_sign (s : I -> fvec (R := R) n -> R) (hs : IsOrientation s) (i : I)
+  Example isorientation_sign `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{A : !IsSmoothAtlas Uc phi psi Vc}
+      (s : I -> fvec (R := R) n -> R) (hs : IsOrientation s) (i : I)
     (y : fvec (R := R) n) (hy : Vc i y) : s i y * s i y = 1
     := fst hs i y hy.
 
   (** The constant sign [1] is an orientation exactly on an oriented atlas. *)
-  Theorem isorientation_one_iff : IsOrientedAtlas <-> IsOrientation (fun _ _ => 1).
+  Theorem isorientation_one_iff `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{A : !IsSmoothAtlas Uc phi psi Vc} : IsOrientedAtlas <-> IsOrientation (fun _ _ => 1).
   Proof.
     split.
     - intro h. refine ((fun _ _ _ => _), ((fun _ _ _ => _), fun i j y hy => _)).
@@ -93,7 +94,8 @@ Section Orientation.
   Qed.
 
   (** The opposite orientation. *)
-  Theorem isorientation_opp (s : I -> fvec (R := R) n -> R) (hs : IsOrientation s)
+  Theorem isorientation_opp `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{A : !IsSmoothAtlas Uc phi psi Vc} (s : I -> fvec (R := R) n -> R) (hs : IsOrientation s)
     : IsOrientation (fun i y => - s i y).
   Proof.
     destruct hs as [h1 [hc hp]].
@@ -110,7 +112,8 @@ Section Orientation.
   Qed.
 
   (** Two signs whose product has the sign of [1] are equal. *)
-  Lemma sign_eq (a b : R) (ha : a * a = 1) (hb : b * b = 1) (p : 0 < a * b) : a = b.
+  Lemma sign_eq `{lem : ExcludedMiddle} `{ua : Univalence}
+      (a b : R) (ha : a * a = 1) (hb : b * b = 1) (p : 0 < a * b) : a = b.
   Proof.
     (** [(a b - 1) (a b + 1) = 0], and [a b + 1] is positive. *)
     assert (e : (a * b - 1) * (a * b + 1) = 0).
@@ -126,7 +129,9 @@ Section Orientation.
   Qed.
 
   (** Over a transition of positive determinant the sign does not change. *)
-  Theorem orientation_pos (s : I -> fvec (R := R) n -> R) (hs : IsOrientation s) (i j : I)
+  Theorem orientation_pos `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{A : !IsSmoothAtlas Uc phi psi Vc}
+      (s : I -> fvec (R := R) n -> R) (hs : IsOrientation s) (i j : I)
     (y : fvec (R := R) n) (hy : dom i j y) (p : 0 < det (jac i j y))
     : s j (tau i j y) = s i y.
   Proof.
@@ -142,7 +147,9 @@ Section Orientation.
   Qed.
 
   (** Over a transition of negative determinant the sign changes. *)
-  Theorem orientation_neg (s : I -> fvec (R := R) n -> R) (hs : IsOrientation s) (i j : I)
+  Theorem orientation_neg `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{A : !IsSmoothAtlas Uc phi psi Vc}
+      (s : I -> fvec (R := R) n -> R) (hs : IsOrientation s) (i j : I)
     (y : fvec (R := R) n) (hy : dom i j y) (p : det (jac i j y) < 0)
     : s j (tau i j y) = - s i y.
   Proof.
@@ -161,7 +168,9 @@ Section Orientation.
   (** * 3. The reading of a top form *)
 
   (** On the standard basis, [wᵢ(y) = det Jᵢⱼ(y) · wⱼ(τ y)]. *)
-  Theorem chart_form_top_transition (w : manifold_form psi Vc n) (hw : IsManifoldForm psi Vc w)
+  Theorem chart_form_top_transition `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{A : !IsSmoothAtlas Uc phi psi Vc}
+      (w : manifold_form psi Vc n) (hw : IsManifoldForm psi Vc w)
     (i j : I) (y : fvec (R := R) n) (hy : dom i j y)
     : chart_form Uc phi psi Vc w i y (fun a => fbasis n a)
       = det (jac i j y) * chart_form Uc phi psi Vc w j (tau i j y) (fun a => fbasis n a).
@@ -178,7 +187,8 @@ Section Orientation.
   Qed.
 
   (** Over an oriented atlas a positive reading stays positive. *)
-  Corollary chart_form_top_pos (ho : IsOrientedAtlas) (w : manifold_form psi Vc n)
+  Corollary chart_form_top_pos `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{A : !IsSmoothAtlas Uc phi psi Vc} (ho : IsOrientedAtlas) (w : manifold_form psi Vc n)
     (hw : IsManifoldForm psi Vc w) (i j : I) (y : fvec (R := R) n) (hy : dom i j y)
     (p : 0 < chart_form Uc phi psi Vc w j (tau i j y) (fun a => fbasis n a))
     : 0 < chart_form Uc phi psi Vc w i y (fun a => fbasis n a).
@@ -190,11 +200,9 @@ Section Orientation.
 End Orientation.
 
 (** The atlas of [Rⁿ] is oriented. *)
-Example isorientedatlas_id (n : nat)
+Example isorientedatlas_id `{lem : ExcludedMiddle} `{ua : Univalence} (n : nat)
   : IsOrientedAtlas (M := fvec (R := R) n) (H := open_fvec n) (n := n) (I := Unit) (fun _ _ => Build_HProp Unit)
       (fun _ => idmap) (fun _ => idmap) (fun _ _ => Build_HProp Unit) (A := issmoothatlas_id n).
 Proof.
   intros [] [] y hy. rewrite (det_transition_self _ _ _ _ tt y tt). exact Rlt_0_1.
 Qed.
-
-End Classical.

@@ -38,19 +38,13 @@ From Quince.Probability Require Import Filtration Martingale StoppedProcess Upcr
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 
 Section UpcrossingInequality.
 
-  Context {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
-    (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu} (hfin : forall U, mu U <> infty)
-    (F : nat -> (X -> HProp) -> Type) `{!IsFiltration F}
-    (a b : R) (Y : nat -> X -> R).
+  Context {X : Type} `{Measurable X} `{!IsSigmaAlgebra X} (mu : (X -> HProp) -> ennreal)
+    (hfin : forall U, mu U <> infty) (F : nat -> (X -> HProp) -> Type) `{!IsFiltration F} (a b : R)
+    (Y : nat -> X -> R).
 
   Local Notation upc_set := (upc_set a b Y).
   Local Notation zpart := (zpart a Y).
@@ -58,13 +52,16 @@ Section UpcrossingInequality.
 
   (** * 1. The count and the gain *)
 
-  Definition upc_U (n : nat) (x : X) : R := upc_count a b (fun k => Y k x) n.
+  Definition upc_U `{lem : ExcludedMiddle} `{ua : Univalence}
+      (n : nat) (x : X) : R := upc_count a b (fun k => Y k x) n.
 
-  Example upc_U_zero (x : X) : upc_U O x = 0 := idpath.
+  Example upc_U_zero `{lem : ExcludedMiddle} `{ua : Univalence} (x : X) : upc_U O x = 0 := idpath.
 
-  Definition upc_D (n : nat) : X -> HProp := upc_set n ⊓ complement (level_lt (Y (S n)) b).
+  Definition upc_D `{lem : ExcludedMiddle} `{ua : Univalence}
+      (n : nat) : X -> HProp := upc_set n ⊓ complement (level_lt (Y (S n)) b).
 
-  Lemma upc_U_succ (n : nat) (x : X) : upc_U (S n) x = upc_U n x + rind (upc_D n) x.
+  Lemma upc_U_succ `{lem : ExcludedMiddle} `{ua : Univalence}
+      (n : nat) (x : X) : upc_U (S n) x = upc_U n x + rind (upc_D n) x.
   Proof.
     unfold upc_U. cbn. apply ap. destruct (LEM (upc_D n x) _) as [[i l] | nd].
     - rewrite (rind_in (upc_D n) x (i, l)). change (upc_in a b (fun k => Y k x) n = true) in i.
@@ -77,7 +74,7 @@ Section UpcrossingInequality.
       apply Empty_rec. refine (nd (E, _)). intros g. change (Y (S n) x < b) in g. linarith.
   Qed.
 
-  Lemma transform_upc_gain (n : nat) (x : X)
+  Lemma transform_upc_gain `{lem : ExcludedMiddle} `{ua : Univalence} (n : nat) (x : X)
     : transform zpart upc_set n x = zpart O x + upc_gain a b (fun k => Y k x) n.
   Proof.
     induction n as [| n IH]; [cbn; cring_paths |].
@@ -91,14 +88,16 @@ Section UpcrossingInequality.
       rewrite (rind_out (upc_set n) x ns). cring_paths.
   Qed.
 
-  Lemma upc_D_measurable (mY : IsAdapted F Y) (n : nat) : is_measurable (upc_D n).
+  Lemma upc_D_measurable `{lem : ExcludedMiddle} `{ua : Univalence}
+      (mY : IsAdapted F Y) (n : nat) : is_measurable (upc_D n).
   Proof.
     refine (filtration_sub (S n) _ (measurable_meet (H := F (S n)) _ _
               (filtration_succ n _ (upc_set_measurable mY n)) (measurable_compl (H := F (S n)) _
                  (@measurable_real_lt _ _ X (F (S n)) _ (Y (S n)) (mY (S n)) b)))).
   Qed.
 
-  Global Instance integrable_upc_U (mY : IsAdapted F Y) (n : nat) : IsIntegrable mu (upc_U n).
+  Global Instance integrable_upc_U `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu} (mY : IsAdapted F Y) (n : nat) : IsIntegrable mu (upc_U n).
   Proof.
     induction n as [| n IH]; [exact (integrable_zero mu) |].
     assert (e : upc_U (S n) = fun x => upc_U n x + rind (upc_D n) x)
@@ -108,7 +107,8 @@ Section UpcrossingInequality.
 
   (** * 2. The upcrossing inequality *)
 
-  Theorem upcrossing_inequality `{!IsSubMartingale mu F Y} (n : nat)
+  Theorem upcrossing_inequality `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu} `{!IsSubMartingale mu F Y} (n : nat)
     : (b - a) * integral mu (upc_U n) ≤ integral mu (zpart n) - integral mu (zpart O).
   Proof.
     pose proof (issubmartingale_zpart mu hfin F a Y) as sZ.
@@ -147,5 +147,3 @@ Section UpcrossingInequality.
   Qed.
 
 End UpcrossingInequality.
-
-End Classical.

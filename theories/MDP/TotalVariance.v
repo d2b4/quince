@@ -46,11 +46,6 @@ From Quince.MDP Require Import Pmf PmfExpectation PmfVariance Mdp BellmanResidua
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The one-step variance and its discounted sum *)
 
 Section TotalVariance.
@@ -65,13 +60,13 @@ Section TotalVariance.
                           (disc_sq_lt_1 γ hγ0 hγ1) σ).
 
   (** The variance of the backup target over the next state. *)
-  Definition step_var (s : X) : R
+  Definition step_var `{lem : ExcludedMiddle} `{ua : Univalence} (s : X) : R
     := pmf_variance (t s (σ s)) (fun y => reward s (σ s) y + γ * V y).
 
-  Lemma step_var_nonneg (s : X) : 0 ≤ step_var s.
+  Lemma step_var_nonneg `{lem : ExcludedMiddle} `{ua : Univalence} (s : X) : 0 ≤ step_var s.
   Proof. exact (pmf_variance_nonneg _ _). Qed.
 
-  Lemma step_var_eq (s : X)
+  Lemma step_var_eq `{lem : ExcludedMiddle} `{ua : Univalence} (s : X)
     : step_var s = pmf_expect (t s (σ s)) (fun y => (reward s (σ s) y + γ * V y)
                                                   * (reward s (σ s) y + γ * V y))
                    - V s * V s.
@@ -84,33 +79,34 @@ Section TotalVariance.
   Qed.
 
   (** The discounted sum, at discount [γ²], of the one-step variances. *)
-  Definition total_var : X -> R
+  Definition total_var `{lem : ExcludedMiddle} `{ua : Univalence} : X -> R
     := ltv t (fun s _ _ => step_var s) σ (γ * γ) (Rle_0_sqr γ)
          (disc_sq_lt_1 γ hγ0 hγ1).
 
-  Lemma step_reward_step_var (s : X)
+  Lemma step_reward_step_var `{lem : ExcludedMiddle} `{ua : Univalence} (s : X)
     : step_reward t (fun s _ _ => step_var s) σ s = step_var s.
   Proof. exact (pmf_expect_const _ _). Qed.
 
   (** Lemma 6 of Azar, Munos and Kappen. *)
-  Theorem total_var_bellman (s : X)
+  Theorem total_var_bellman `{lem : ExcludedMiddle} `{ua : Univalence} (s : X)
     : total_var s = step_var s + γ * γ * pmf_expect (t s (σ s)) total_var.
   Proof.
     unfold total_var. rewrite ltv_corec, step_reward_step_var. reflexivity.
   Qed.
 
-  Lemma total_var_disc (s : X) : total_var s = D2 s step_var.
+  Lemma total_var_disc `{lem : ExcludedMiddle} `{ua : Univalence}
+      (s : X) : total_var s = D2 s step_var.
   Proof.
     unfold total_var. rewrite ltv_disc_expect. exact (disc_expect_ext _ _ _ _ _ s _ _
                                                       step_reward_step_var).
   Qed.
 
-  Lemma total_var_nonneg (s : X) : 0 ≤ total_var s.
+  Lemma total_var_nonneg `{lem : ExcludedMiddle} `{ua : Univalence} (s : X) : 0 ≤ total_var s.
   Proof.
     rewrite total_var_disc. exact (disc_expect_nonneg _ _ _ _ _ s _ step_var_nonneg).
   Qed.
 
-  Lemma total_var_eq (s : X)
+  Lemma total_var_eq `{lem : ExcludedMiddle} `{ua : Univalence} (s : X)
     : total_var s
       = D2 s (fun x => pmf_expect (t x (σ x))
                          (fun y => reward x (σ x) y * reward x (σ x) y
@@ -131,18 +127,20 @@ Section TotalVariance.
 
   (** * 2. The bounds *)
 
-  Context (ρ : R) (hρ : forall s a y, Rabs (reward s a y) ≤ ρ).
+  Context (ρ : R).
 
   Local Notation B := (ρ * / (1 - γ)).
 
-  Lemma value_abs_bound (s : X) : Rabs (V s) ≤ B.
+  Lemma value_abs_bound `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hρ : forall s a y, Rabs (reward s a y) ≤ ρ) (s : X) : Rabs (V s) ≤ B.
   Proof.
     rewrite ltv_disc_expect. apply disc_expect_abs_bound. intros x.
     exact (pmf_expect_abs_bound _ _ _ (hρ x (σ x))).
   Qed.
 
   (** Bound (16) of Azar, Munos and Kappen, with [- V(s)²] kept. *)
-  Theorem total_var_bound (s : X) : total_var s ≤ B * B - V s * V s.
+  Theorem total_var_bound `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hρ : forall s a y, Rabs (reward s a y) ≤ ρ) (s : X) : total_var s ≤ B * B - V s * V s.
   Proof.
     assert (hp : 0 < 1 - γ) by linarith.
     assert (hρ0 : 0 ≤ ρ) by exact (Rle_trans _ _ _ (Rabs_pos _) (hρ s (σ s) s)).
@@ -154,7 +152,7 @@ Section TotalVariance.
                             ≤ ρ * ρ + 2 * γ * (ρ * B)).
     { intros x. refine (Rle_trans _ _ _ (pmf_expect_le _ _ (fun _ => ρ * ρ + 2 * γ * (ρ * B)) _)
                           (Rle_of_eq _ _ (pmf_expect_const _ _))).
-      intros y. pose proof (hρ x (σ x) y) as hr. pose proof (value_abs_bound y) as hv.
+      intros y. pose proof (hρ x (σ x) y) as hr. pose proof (value_abs_bound hρ y) as hv.
       assert (h1 : reward x (σ x) y * reward x (σ x) y ≤ ρ * ρ).
       { refine (Rle_trans _ _ _ (Rle_abs _) _). rewrite Rabs_mult.
         exact (mult_le_both _ _ _ _ (Rabs_pos _) (Rabs_pos _) hr hr). }
@@ -173,11 +171,12 @@ Section TotalVariance.
     linarith.
   Qed.
 
-  Theorem disc_step_var_bound (s : X) : D s step_var ≤ (1 + γ) * (B * B).
+  Theorem disc_step_var_bound `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hρ : forall s a y, Rabs (reward s a y) ≤ ρ) (s : X) : D s step_var ≤ (1 + γ) * (B * B).
   Proof.
     assert (hp : 0 < 1 - γ) by linarith.
     assert (hΣ : forall x, total_var x ≤ B * B).
-    { intros x. pose proof (total_var_bound x). pose proof (Rle_0_sqr (V x)).
+    { intros x. pose proof (total_var_bound hρ x). pose proof (Rle_0_sqr (V x)).
       linarith. }
     rewrite (disc_expect_ext _ _ _ _ _ s step_var
                (fun x => (total_var x - γ * pmf_expect (t x (σ x)) total_var)
@@ -196,7 +195,8 @@ Section TotalVariance.
 
   (** Bound (17) of Azar, Munos and Kappen, with the constant
       [√((1 + γ) / (1 - γ))] in place of the paper's. *)
-  Theorem disc_sqrt_step_var (s : X)
+  Theorem disc_sqrt_step_var `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hρ : forall s a y, Rabs (reward s a y) ≤ ρ) (s : X)
     : D s (fun x => sqrt (step_var x)) ≤ sqrt ((1 + γ) * / (1 - γ)) * B.
   Proof.
     assert (hp : 0 < 1 - γ) by linarith.
@@ -211,7 +211,7 @@ Section TotalVariance.
     - exact (Rmult_le_pos _ _ (disc_expect_nonneg t γ hγ0 hγ1 σ s _ step_var_nonneg)
                (Rlt_le_incl _ _ (Rinv_pos _ hp))).
     - refine (Rle_trans _ _ _ (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ (Rinv_pos _ hp))
-                                 (disc_step_var_bound s)) (Rle_of_eq _ _ _)).
+                                 (disc_step_var_bound hρ s)) (Rle_of_eq _ _ _)).
       cring_paths.
   Qed.
 
@@ -221,13 +221,15 @@ End TotalVariance.
 
 (** A deterministic transition has no one-step variance, so no total
     variance. *)
-Example step_var_ret {X : Type} `{Finite X} {A : X -> Type} (next : X -> X)
+Example step_var_ret `{lem : ExcludedMiddle} `{ua : Univalence}
+    {X : Type} `{Finite X} {A : X -> Type} (next : X -> X)
   (reward : forall s, A s -> X -> R) (γ : R) (hγ0 : 0 ≤ γ) (hγ1 : γ < 1)
   (σ : DecRule (A := A)) (s : X)
   : step_var (fun s _ => pmf_ret (next s)) reward γ hγ0 hγ1 σ s = 0.
 Proof. exact (pmf_variance_ret _ _). Qed.
 
-Example total_var_ret {X : Type} `{Finite X} {A : X -> Type} (next : X -> X)
+Example total_var_ret `{lem : ExcludedMiddle} `{ua : Univalence}
+    {X : Type} `{Finite X} {A : X -> Type} (next : X -> X)
   (reward : forall s, A s -> X -> R) (γ : R) (hγ0 : 0 ≤ γ) (hγ1 : γ < 1)
   (σ : DecRule (A := A)) (s : X)
   : total_var (fun s _ => pmf_ret (next s)) reward γ hγ0 hγ1 σ s = 0.
@@ -236,5 +238,3 @@ Proof.
                               (step_var_ret next reward γ hγ0 hγ1 σ)).
   rewrite disc_expect_const. cring_paths.
 Qed.
-
-End Classical.

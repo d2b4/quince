@@ -161,7 +161,7 @@ Section ChainNoise.
   Theorem td_chain_noise_sets (k : nat) (U : Ω -> HProp) (u : F k U)
     : sint mu U (td_chain_noise k) = 0.
   Proof.
-    pose proof (@measurable_rind _ _ Ω (F k) (filtration_sigma k) U u) as mU.
+    pose proof (@measurable_rind Ω (F k) (filtration_sigma k) _ _ U u) as mU.
     set (W := fun x y z => td_chain_q (θ k z) x y * rind U z).
     assert (mW : forall x y, @IsMeasurableMap Ω R (F k) _ (W x y)).
     { intros x y.

@@ -145,13 +145,13 @@ Section Moment.
     { intros z. unfold qmoment. rewrite (pmf_expect_select e). apply sum_fin_ext; intros j.
       unfold Bj. rewrite (hdist k sa (e^-1 j)). reflexivity. }
     pose (mq := measurable_of_sub _ (filtration_sub k) _ (qmoment_measurable k sa)).
-    pose (lq := @islp_bounded _ _ Ω _ _ (pmeasure P) _ (fun U => of_real_ne_infty (P U)) (qmoment k sa) mq
+    pose (lq := @islp_bounded Ω _ _ (pmeasure P) (fun U => of_real_ne_infty (P U)) _ _ _ (qmoment k sa) mq
                   (Rabs ((B + B) * (B + B))) (Rabs_pos _)
                   (fun z => ltac:(rewrite (Rabs_pos_eq _ (qmoment_nonneg k sa z));
                                   exact (Rle_trans _ _ _ (qmoment_le k sa z) (Rle_abs _))))).
     pose (mn := measurable_of_sub _ (filtration_sub (S k)) _ (qnoise_measurable inh t reward γ F ns alpha Q0 hns ma k sa)).
     assert (mn2 : IsMeasurableMap (fun z => qn k sa z * qn k sa z)) by exact _.
-    pose (ln := @islp_bounded _ _ Ω _ _ (pmeasure P) _ (fun U => of_real_ne_infty (P U))
+    pose (ln := @islp_bounded Ω _ _ (pmeasure P) (fun U => of_real_ne_infty (P U)) _ _ _
                   (fun z => qn k sa z * qn k sa z) mn2 (Rabs ((B + B) * (B + B))) (Rabs_pos _)
                   (fun z => Rle_trans _ _ _ (dev_sq_abs_le k sa (ns k sa z) z) (Rle_abs _))).
     refine (cond_exp_pos_of_l2 (pmeasure P) (fun U => of_real_ne_infty (P U)) (F k) (filtration_sigma k)

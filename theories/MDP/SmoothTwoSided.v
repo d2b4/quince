@@ -47,11 +47,6 @@ From Quince.MDP Require Import Pmf PmfExpectation Mdp BellmanOptimal BellmanResi
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The bandit *)
 
 Section Bandit.
@@ -60,7 +55,8 @@ Section Bandit.
 
   Local Notation r' := (fun b => 1 - r b).
 
-  Lemma bandit_value_reflect (θ : B -> R) : bandit_value l r' θ = 1 - bandit_value l r θ.
+  Lemma bandit_value_reflect `{lem : ExcludedMiddle} `{ua : Univalence}
+      (θ : B -> R) : bandit_value l r' θ = 1 - bandit_value l r θ.
   Proof.
     unfold bandit_value, bandit_mean.
     transitivity (list_sum (list_map (bandit_pi l θ) l)
@@ -69,14 +65,15 @@ Section Bandit.
     - rewrite (bandit_pi_sum l ne θ). reflexivity.
   Qed.
 
-  Lemma bandit_grad_reflect (θ : B -> R) (a : B) : bandit_grad l r' θ a = - bandit_grad l r θ a.
+  Lemma bandit_grad_reflect `{lem : ExcludedMiddle} `{ua : Univalence}
+      (θ : B -> R) (a : B) : bandit_grad l r' θ a = - bandit_grad l r θ a.
   Proof. unfold bandit_grad. rewrite bandit_value_reflect. cring_paths. Qed.
 
   Context `{Funext}
     (hr0 : forall b, InList b l -> 0 ≤ r b) (hr1 : forall b, InList b l -> r b ≤ 1).
 
   (** The upper half of lemma 2, with the constant 1. *)
-  Theorem bandit_descent (θ u : B -> R)
+  Theorem bandit_descent `{lem : ExcludedMiddle} `{ua : Univalence} (θ u : B -> R)
     : bandit_value l r (fun a => θ a + u a)
       ≤ bandit_value l r θ + list_sum (list_map (fun b => bandit_grad l r θ b * u b) l)
         + list_sum (list_map (fun b => u b * u b) l) / 2.
@@ -93,7 +90,7 @@ Section Bandit.
   Qed.
 
   (** Lemma 2 in the form of (7), with [β = 1]. *)
-  Theorem bandit_smooth (θ u : B -> R)
+  Theorem bandit_smooth `{lem : ExcludedMiddle} `{ua : Univalence} (θ u : B -> R)
     : Rabs (bandit_value l r (fun a => θ a + u a) - bandit_value l r θ
             - list_sum (list_map (fun b => bandit_grad l r θ b * u b) l))
       ≤ list_sum (list_map (fun b => u b * u b) l) / 2.
@@ -116,7 +113,7 @@ Section Mdp.
   Local Notation r' := (fun s a y => 1 - reward s a y).
   Local Notation ι := (/ (1 - γ)).
 
-  Lemma pol_value_reflect (pol : ListPolicy acts) (s : X)
+  Lemma pol_value_reflect `{lem : ExcludedMiddle} `{ua : Univalence} (pol : ListPolicy acts) (s : X)
     : pol_value t r' acts pol γ hγ0 hγ1 s = ι - pol_value t reward acts pol γ hγ0 hγ1 s.
   Proof.
     unfold pol_value. rewrite !ltv_disc_expect.
@@ -130,7 +127,8 @@ Section Mdp.
     - rewrite (pmf_expect_minus (pol_pmf acts pol x) (fun _ => 1)), pmf_expect_const. reflexivity.
   Qed.
 
-  Lemma pol_q_reflect (pol : ListPolicy acts) (x : X) (a : A x)
+  Lemma pol_q_reflect `{lem : ExcludedMiddle} `{ua : Univalence}
+      (pol : ListPolicy acts) (x : X) (a : A x)
     : pol_q t r' acts pol γ hγ0 hγ1 x a = ι - pol_q t reward acts pol γ hγ0 hγ1 x a.
   Proof.
     assert (hg : 0 < 1 - γ) by linarith.
@@ -146,7 +144,8 @@ Section Mdp.
 
   Local Notation dir rw := (softmax_dir t rw acts ne γ hγ0 hγ1 θ u).
 
-  Lemma softmax_dir_reflect (x : X) : dir r' x = - dir reward x.
+  Lemma softmax_dir_reflect `{lem : ExcludedMiddle} `{ua : Univalence}
+      (x : X) : dir r' x = - dir reward x.
   Proof.
     unfold softmax_dir.
     transitivity (-1 * list_sum (list_map (fun a => softmax_weight acts θ x a * u x a
@@ -156,8 +155,7 @@ Section Mdp.
     apply list_sum_map_ext. intros a _. rewrite pol_q_reflect, pol_value_reflect. cring_paths.
   Qed.
 
-  Context (hr0 : forall s a y, 0 ≤ reward s a y) (hr1 : forall s a y, reward s a y ≤ 1)
-    (m B : R) (hu : forall x a, InList a (acts x) -> Rabs (u x a) ≤ m)
+  Context (hr0 : forall s a y, 0 ≤ reward s a y) (hr1 : forall s a y, reward s a y ≤ 1) (m B : R)
     (hB : forall x, list_sum (list_map (fun a => u x a * u x a) (acts x)) ≤ B) (hmB : m * m ≤ B).
 
   Local Notation V := (pol_value t reward acts (softmax acts ne θ) γ hγ0 hγ1).
@@ -165,7 +163,9 @@ Section Mdp.
   Local Notation Dθ := (disc_expect (pol_kernel t acts (softmax acts ne θ)) γ hγ0 hγ1 pol_rule).
 
   (** The upper half of lemma 7, with the constant [4/(1 - γ)³]. *)
-  Theorem softmax_descent (s : X) : V' s ≤ V s + Dθ s (dir reward) + 2 * B * (ι * ι * ι).
+  Theorem softmax_descent `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hu : forall x a, InList a (acts x) -> Rabs (u x a) ≤ m)
+      (s : X) : V' s ≤ V s + Dθ s (dir reward) + 2 * B * (ι * ι * ι).
   Proof.
     pose proof (softmax_ascent t r' (fun s a y => ltac:(pose proof (hr1 s a y); linarith))
                   (fun s a y => ltac:(pose proof (hr0 s a y); linarith)) acts ne γ hγ0 hγ1 θ u
@@ -179,14 +179,13 @@ Section Mdp.
   Qed.
 
   (** Lemma 7 in the form of (7), at each start state. *)
-  Theorem softmax_smooth (s : X)
+  Theorem softmax_smooth `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hu : forall x a, InList a (acts x) -> Rabs (u x a) ≤ m) (s : X)
     : Rabs (V' s - V s - Dθ s (dir reward)) ≤ 2 * B * (ι * ι * ι).
   Proof.
     pose proof (softmax_ascent t reward hr0 hr1 acts ne γ hγ0 hγ1 θ u m B hu hB hmB s) as h1.
-    pose proof (softmax_descent s) as h2.
+    pose proof (softmax_descent hu s) as h2.
     apply Rabs_le; linarith.
   Qed.
 
 End Mdp.
-
-End Classical.

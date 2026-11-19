@@ -39,19 +39,13 @@ From Quince.Differential Require Import Chart LabelSum ChartSum HalfAtlas HalfOr
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 
 Section HalfPartitionIntegral.
 
-  Context `{HasTrChoice 0 nat} {M : Type} `{Open M} {n : nat}
-    {I : Type} (Uc : I -> M -> HProp) (phi : I -> M -> fvec (R := R) n.+1)
-    (psi : I -> fvec (R := R) n.+1 -> M) (Vc : I -> fvec (R := R) n.+1 -> HProp)
-    `{A : !IsHalfAtlas Uc phi psi Vc}.
+  Context `{HasTrChoice 0 nat} {M : Type} `{Open M} {n : nat} {I : Type} (Uc : I -> M -> HProp)
+    (phi : I -> M -> fvec (R := R) n.+1) (psi : I -> fvec (R := R) n.+1 -> M)
+    (Vc : I -> fvec (R := R) n.+1 -> HProp).
 
   Local Notation vec := (fvec (R := R) n.+1).
   Local Notation hform := (half_form (I := I) (n := n) n.+1).
@@ -68,7 +62,9 @@ Section HalfPartitionIntegral.
 
   (** * 1. Integrability *)
 
-  Lemma compact_half_chart_image (i : I) (K : M -> HProp) (cK : IsCompact K) (sK : subset K (Uc i))
+  Lemma compact_half_chart_image `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{A : !IsHalfAtlas Uc phi psi Vc}
+      (i : I) (K : M -> HProp) (cK : IsCompact K) (sK : subset K (Uc i))
     : @IsCompact _ (open_fvec n.+1) (subset_image (phi i) K).
   Proof.
     intros J U oU c.
@@ -80,7 +76,8 @@ Section HalfPartitionIntegral.
       intros [j u]. exact (j; (sK x kx, u)).
   Qed.
 
-  Theorem integrable_half_supported (u : hform) (hs : IsSHF u) (i : I) (K : M -> HProp)
+  Theorem integrable_half_supported `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{A : !IsHalfAtlas Uc phi psi Vc} (u : hform) (hs : IsSHF u) (i : I) (K : M -> HProp)
     (cK : IsCompact K) (sK : subset K (Uc i)) (hu : IsSupp u K) : Int u i.
   Proof.
     refine (integrable_half_compact (Vc i) (hchart_open_cod (IsHalfChart := hatlas_chart i)) _
@@ -94,7 +91,8 @@ Section HalfPartitionIntegral.
   Qed.
 
   (** A multiple by a bump in a chart, of a compactly supported form. *)
-  Lemma integrable_half_bump (f : M -> R) (w : hform) (i : I) (hs : IsSHF w)
+  Lemma integrable_half_bump `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{A : !IsHalfAtlas Uc phi psi Vc} (f : M -> R) (w : hform) (i : I) (hs : IsSHF w)
     (hb : Bump (Uc i) f) (hc : IsCS w) : Int (mult f w) i.
   Proof.
     destruct hb as [[sf _] b]. strip_truncations.
@@ -110,7 +108,7 @@ Section HalfPartitionIntegral.
   (** * 2. Sums of multiples through one chart *)
 
   (** The integral sees a form only on the chart's image. *)
-  Lemma half_chart_integral_ext (a b : hform) (i : I)
+  Lemma half_chart_integral_ext `{lem : ExcludedMiddle} `{ua : Univalence} (a b : hform) (i : I)
     (e : forall y, Vc i y -> top a i y = top b i y) : cint a i = cint b i.
   Proof.
     unfold half_chart_integral. apply ap. apply path_forall; intro y.
@@ -119,7 +117,7 @@ Section HalfPartitionIntegral.
     - rewrite (rind_out _ y ny). cring_paths.
   Qed.
 
-  Lemma hform_mult_comm {k : nat} (f g : M -> R) (a : half_form k)
+  Lemma hform_mult_comm `{ua : Univalence} {k : nat} (f g : M -> R) (a : half_form k)
     : mult f (mult g a) = mult g (mult f a).
   Proof.
     apply path_forall; intro i. apply path_forall; intro y. apply path_forall; intro v.
@@ -128,7 +126,8 @@ Section HalfPartitionIntegral.
   Qed.
 
   (** In one chart, the integral of a sum of multiples is the sum of their integrals. *)
-  Lemma half_chart_integral_sum {J : Type} (s : J -> M -> R) (a : hform) (i : I) (l : list J)
+  Lemma half_chart_integral_sum `{lem : ExcludedMiddle} `{ua : Univalence}
+      {J : Type} (s : J -> M -> R) (a : hform) (i : I) (l : list J)
     (hi : forall j, InList j l -> Int (mult (s j) a) i)
     : Int (mult (fun p => list_sum (list_map (fun j => s j p) l)) a) i
       * (cint (mult (fun p => list_sum (list_map (fun j => s j p) l)) a) i
@@ -172,23 +171,29 @@ Section HalfPartitionIntegral.
 
   (** * 3. Partitions and their integrals *)
 
-  Definition IsHalfPartitionOf (w : hform) (t : list (I * (M -> R))) : Type
+  Definition IsHalfPartitionOf `{lem : ExcludedMiddle} `{ua : Univalence}
+      (w : hform) (t : list (I * (M -> R))) : Type
     := prod (forall e, InList e t -> Bump (Uc (fst e)) (snd e))
          (forall i y v, Vc i y -> list_sum (list_map (fun e => snd e (psi i y)) t) * w i y v = w i y v).
 
-  Definition half_partition_integral (w : hform) (t : list (I * (M -> R))) : R
+  Definition half_partition_integral `{lem : ExcludedMiddle} `{ua : Univalence}
+      (w : hform) (t : list (I * (M -> R))) : R
     := list_sum (list_map (fun e => cint (mult (snd e) w) (fst e)) t).
 
-  Example ishalfpartitionof_nil : IsHalfPartitionOf (fun _ _ _ => 0) nil.
+  Example ishalfpartitionof_nil `{lem : ExcludedMiddle} `{ua : Univalence}
+      : IsHalfPartitionOf (fun _ _ _ => 0) nil.
   Proof.
     refine (fun _ e => Empty_rec e, fun _ _ _ _ => _). change (0 * 0 = 0 :> R). cring_paths.
   Qed.
 
-  Example half_partition_integral_nil (w : hform) : half_partition_integral w nil = 0
+  Example half_partition_integral_nil `{lem : ExcludedMiddle} `{ua : Univalence}
+      (w : hform) : half_partition_integral w nil = 0
     := idpath.
 
   (** A sum of multiples that fixes [w] on the chart's image splits a multiple of it. *)
-  Lemma half_chart_integral_split (w : hform) (hs : IsSHF w) (hc : IsCS w) (f : M -> R) (i : I)
+  Lemma half_chart_integral_split `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{A : !IsHalfAtlas Uc phi psi Vc}
+      (w : hform) (hs : IsSHF w) (hc : IsCS w) (f : M -> R) (i : I)
     (hb : Bump (Uc i) f) (t : list (I * (M -> R))) (ht : IsHalfPartitionOf w t)
     : cint (mult f w) i = list_sum (list_map (fun e => cint (mult (snd e) (mult f w)) i) t).
   Proof.
@@ -208,7 +213,8 @@ Section HalfPartitionIntegral.
   Qed.
 
   (** Over the overlap of two bumps, one value through both charts. *)
-  Lemma half_chart_integral_swap (w : hform) (hw : IsHF w) (hs : IsSHF w)
+  Lemma half_chart_integral_swap `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{A : !IsHalfAtlas Uc phi psi Vc} (w : hform) (hw : IsHF w) (hs : IsSHF w)
     (ho : IsOrientedHalfAtlas Uc phi psi Vc) (f g : M -> R) (i j : I) (hf : Bump (Uc i) f)
     (hg : Bump (Uc j) g)
     : cint (mult g (mult f w)) i = cint (mult f (mult g w)) j.
@@ -230,7 +236,8 @@ Section HalfPartitionIntegral.
 
   (** * 4. One value through two partitions *)
 
-  Theorem half_partition_integral_unique (w : hform) (hw : IsHF w) (hs : IsSHF w) (hc : IsCS w)
+  Theorem half_partition_integral_unique `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{A : !IsHalfAtlas Uc phi psi Vc} (w : hform) (hw : IsHF w) (hs : IsSHF w) (hc : IsCS w)
     (ho : IsOrientedHalfAtlas Uc phi psi Vc) (t u : list (I * (M -> R)))
     (ht : IsHalfPartitionOf w t) (hu : IsHalfPartitionOf w u)
     : half_partition_integral w t = half_partition_integral w u.
@@ -242,7 +249,8 @@ Section HalfPartitionIntegral.
   Qed.
 
   (** A form supported in one chart has the integral through it. *)
-  Theorem half_partition_integral_chart (w : hform) (hw : IsHF w) (hs : IsSHF w)
+  Theorem half_partition_integral_chart `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{A : !IsHalfAtlas Uc phi psi Vc} (w : hform) (hw : IsHF w) (hs : IsSHF w)
     (ho : IsOrientedHalfAtlas Uc phi psi Vc) (i : I) (K : M -> HProp) (cK : IsCompact K)
     (sK : subset K (Uc i)) (hK : IsSupp w K) (t : list (I * (M -> R)))
     (ht : IsHalfPartitionOf w t)
@@ -268,5 +276,3 @@ Section HalfPartitionIntegral.
   Qed.
 
 End HalfPartitionIntegral.
-
-End Classical.

@@ -38,11 +38,6 @@ From Quince.Probability Require Import ProbabilityMeasure Density LebesgueExpect
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 
@@ -52,10 +47,10 @@ Section DensityMeasure.
 
   (** * 1. Pieces on symmetric intervals *)
 
-  Lemma sym_le (n : nat) : - INR n ≤ INR n.
+  Lemma sym_le `{lem : ExcludedMiddle} `{ua : Univalence} (n : nat) : - INR n ≤ INR n.
   Proof. pose proof (INR_nonneg n). linarith. Qed.
 
-  Lemma piece_sym_cv (h : R -> R) (x : R)
+  Lemma piece_sym_cv `{lem : ExcludedMiddle} `{ua : Univalence} (h : R -> R) (x : R)
     : Un_cv (fun n => piece h (- INR n) (INR n) x) (h x).
   Proof.
     intros eps pe. pose proof (archimedes (Rabs x)) as a. strip_truncations.
@@ -67,7 +62,8 @@ Section DensityMeasure.
     unfold Rdist. assert (e : 1 * h x - h x = 0) by cring_paths. rewrite e, Rabs_R0. exact pe.
   Qed.
 
-  Lemma piece_sym_inc (h : R -> R) (hh : forall x, 0 ≤ h x) (n : nat) (x : R)
+  Lemma piece_sym_inc `{lem : ExcludedMiddle} `{ua : Univalence}
+      (h : R -> R) (hh : forall x, 0 ≤ h x) (n : nat) (x : R)
     : piece h (- INR n) (INR n) x ≤ piece h (- INR (S n)) (INR (S n)) x.
   Proof.
     pose proof (INR_le n (S n) (leq_succ_r (leq_refl n))). unfold piece.
@@ -79,14 +75,16 @@ Section DensityMeasure.
       exact (Rmult_le_pos _ _ (rind_nonneg (ico (- INR (S n)) (INR (S n))) x) (hh x)).
   Qed.
 
-  Lemma lebesgue_riemann_sym (h : R -> R) `{!IsMeasurableMap h}
+  Lemma lebesgue_riemann_sym `{lem : ExcludedMiddle} `{ua : Univalence}
+      (h : R -> R) `{!IsMeasurableMap h}
     (hi : forall A B, A ≤ B -> Riemann_integrable h A B) (n : nat)
     : RiemannInt h (- INR n) (INR n) (hi _ _ (sym_le n))
       = integral lebesgue (piece h (- INR n) (INR n)).
   Proof. exact (lebesgue_riemann h (locally_bounded_riemann h hi) _ _ _). Qed.
 
   (** The integrals over [[-n, n)] tend to the improper integral. *)
-  Lemma integral_piece_cv (h : R -> R) `{!IsMeasurableMap h} (l : R) (hl : is_improper h l)
+  Lemma integral_piece_cv `{lem : ExcludedMiddle} `{ua : Univalence}
+      (h : R -> R) `{!IsMeasurableMap h} (l : R) (hl : is_improper h l)
     : Un_cv (fun n => integral lebesgue (piece h (- INR n) (INR n))) l.
   Proof.
     (* [lebesgue_riemann_sym]'s statement fixes the universes of
@@ -97,17 +95,18 @@ Section DensityMeasure.
 
   (** * 2. A density as a probability measure *)
 
-  Context (dd : Density) `{!IsMeasurableMap (dens dd)}.
+  Definition dmeasure `{lem : ExcludedMiddle} `{ua : Univalence}
+      (dd : Density) : (R -> HProp) -> ennreal := with_density lebesgue (dens dd).
 
-  Definition dmeasure : (R -> HProp) -> ennreal := with_density lebesgue (dens dd).
+  Example dmeasure_at `{lem : ExcludedMiddle} `{ua : Univalence} (dd : Density) (U : R -> HProp)
+    : dmeasure dd U = lintegral lebesgue (fun x => of_real (dens dd x * rind U x)) := idpath.
 
-  Example dmeasure_at (U : R -> HProp)
-    : dmeasure U = lintegral lebesgue (fun x => of_real (dens dd x * rind U x)) := idpath.
-
-  Global Instance ismeasure_dmeasure : IsMeasure dmeasure
+  Global Instance ismeasure_dmeasure `{lem : ExcludedMiddle} `{ua : Univalence}
+      (dd : Density) `{IsMeasurableMap0 : !IsMeasurableMap (dens dd)} : IsMeasure (dmeasure dd)
     := ismeasure_with_density lebesgue (dens dd).
 
-  Theorem dmeasure_top : dmeasure ⊤ = of_real 1.
+  Theorem dmeasure_top `{lem : ExcludedMiddle} `{ua : Univalence}
+      (dd : Density) `{IsMeasurableMap0 : !IsMeasurableMap (dens dd)} : dmeasure dd ⊤ = of_real 1.
   Proof.
     pose (u := fun n x => of_real (piece (dens dd) (- INR n) (INR n) x)).
     pose proof (fun n => measurable_rind (ico (- INR n) (INR n)) (measurable_ico _ _)).
@@ -131,9 +130,11 @@ Section DensityMeasure.
     intros n. exact (integral_mono lebesgue _ _ (piece_sym_inc _ (dens_nonneg dd) n)).
   Qed.
 
-  Lemma dmeasure_finite (U : R -> HProp) : dmeasure U <> infty.
+  Lemma dmeasure_finite `{lem : ExcludedMiddle} `{ua : Univalence}
+      (dd : Density) `{IsMeasurableMap0 : !IsMeasurableMap (dens dd)}
+      (U : R -> HProp) : dmeasure dd U <> infty.
   Proof.
-    refine (finite_le _ _ _ (transport (fun t => t <> infty) dmeasure_top^ (of_real_ne_infty 1))).
+    refine (finite_le _ _ _ (transport (fun t => t <> infty) (dmeasure_top dd)^ (of_real_ne_infty 1))).
     apply lintegral_mono. intros x. apply of_real_le.
     rewrite (rind_in ⊤ x tt). pose proof (dens_nonneg dd x).
     assert (r : rind U x ≤ 1).
@@ -141,29 +142,37 @@ Section DensityMeasure.
     exact (Rmult_le_compat_l _ _ _ (dens_nonneg dd x) r).
   Qed.
 
-  Definition dprob (U : R -> HProp) : R := to_real (dmeasure U).
+  Definition dprob `{lem : ExcludedMiddle} `{ua : Univalence}
+      (dd : Density) (U : R -> HProp) : R := to_real (dmeasure dd U).
 
-  Example dprob_at (U : R -> HProp) : dprob U = to_real (dmeasure U) := idpath.
+  Example dprob_at `{lem : ExcludedMiddle} `{ua : Univalence}
+      (dd : Density) (U : R -> HProp) : dprob dd U = to_real (dmeasure dd U) := idpath.
 
-  Global Instance isprobabilitymeasure_dprob : IsProbabilityMeasure dprob.
+  Global Instance isprobabilitymeasure_dprob `{lem : ExcludedMiddle} `{ua : Univalence}
+      (dd : Density) `{IsMeasurableMap0 : !IsMeasurableMap (dens dd)}
+      : IsProbabilityMeasure (dprob dd).
   Proof.
     snapply Build_IsProbabilityMeasure.
-    - exact (isfinitemeasure_to_real dmeasure dmeasure_finite).
-    - exact (ap to_real dmeasure_top @ to_real_of_real _ (Rlt_le_incl _ _ Rlt_0_1)).
+    - exact (isfinitemeasure_to_real (dmeasure dd) (dmeasure_finite dd)).
+    - exact (ap to_real (dmeasure_top dd) @ to_real_of_real _ (Rlt_le_incl _ _ Rlt_0_1)).
   Qed.
 
-  Lemma pmeasure_dprob : pmeasure dprob = dmeasure.
-  Proof. apply path_forall. intros U. exact (of_real_to_real _ (dmeasure_finite U)). Qed.
+  Lemma pmeasure_dprob `{lem : ExcludedMiddle} `{ua : Univalence}
+      (dd : Density) `{IsMeasurableMap0 : !IsMeasurableMap (dens dd)}
+      : pmeasure (dprob dd) = (dmeasure dd).
+  Proof. apply path_forall. intros U. exact (of_real_to_real _ (dmeasure_finite dd U)). Qed.
 
   (** * 3. The expectation under a density *)
 
-  Theorem expectation_density (g : R -> R) `{!IsMeasurableMap g}
-    `{gi : !IsIntegrable (pmeasure dprob) g} (m : R) (hm : is_expectation dd g m)
-    : expectation dprob g = m.
+  Theorem expectation_density `{lem : ExcludedMiddle} `{ua : Univalence}
+      (dd : Density) `{IsMeasurableMap0 : !IsMeasurableMap (dens dd)}
+      (g : R -> R) `{!IsMeasurableMap g}
+    `{gi : !IsIntegrable (pmeasure (dprob dd)) g} (m : R) (hm : is_expectation dd g m)
+    : expectation (dprob dd) g = m.
   Proof.
     assert (gi' : IsIntegrable (with_density lebesgue (dens dd)) g)
-      by exact (transport (fun nu => IsIntegrable nu g) pmeasure_dprob gi).
-    unfold expectation. rewrite pmeasure_dprob. unfold dmeasure.
+      by exact (transport (fun nu => IsIntegrable nu g) (pmeasure_dprob dd) gi).
+    unfold expectation. rewrite (pmeasure_dprob dd). unfold dmeasure.
     rewrite (integral_with_density lebesgue (dens dd) (dens_nonneg dd) g).
     pose proof (integrable_of_with_density lebesgue (dens dd) (dens_nonneg dd) g) as Fi.
     pose (F := fun x => g x * dens dd x).
@@ -181,5 +190,3 @@ Section DensityMeasure.
   Qed.
 
 End DensityMeasure.
-
-End Classical.

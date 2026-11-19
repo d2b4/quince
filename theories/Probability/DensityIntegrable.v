@@ -36,11 +36,6 @@ From Quince.Probability Require Import Density LebesgueExpectation DensityMeasur
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 
@@ -50,7 +45,8 @@ Section DensityIntegrable.
 
   (** * 1. The Lebesgue integral of an improper integral *)
 
-  Lemma lintegral_improper (h : R -> R) `{!IsMeasurableMap h} (hn : forall x, 0 ≤ h x)
+  Lemma lintegral_improper `{lem : ExcludedMiddle} `{ua : Univalence}
+      (h : R -> R) `{!IsMeasurableMap h} (hn : forall x, 0 ≤ h x)
     (l : R) (hl : is_improper h l)
     : lintegral lebesgue (fun x => of_real (h x)) = of_real l.
   Proof.
@@ -61,7 +57,8 @@ Section DensityIntegrable.
              (piece_sym_inc _ hn) (piece_sym_cv _) (integral_piece_cv _ l hl)).
   Qed.
 
-  Lemma integrable_improper (h : R -> R) `{!IsMeasurableMap h} (hn : forall x, 0 ≤ h x)
+  Lemma integrable_improper `{lem : ExcludedMiddle} `{ua : Univalence}
+      (h : R -> R) `{!IsMeasurableMap h} (hn : forall x, 0 ≤ h x)
     (l : R) (hl : is_improper h l)
     : IsIntegrable lebesgue h.
   Proof.
@@ -73,9 +70,9 @@ Section DensityIntegrable.
 
   (** * 2. Integrability under a density *)
 
-  Context (dd : Density) `{!IsMeasurableMap (dens dd)}.
-
-  Theorem integrable_dprob (g : R -> R) `{!IsMeasurableMap g} (hn : forall x, 0 ≤ g x)
+  Theorem integrable_dprob `{lem : ExcludedMiddle} `{ua : Univalence}
+      (dd : Density) `{IsMeasurableMap0 : !IsMeasurableMap (dens dd)}
+      (g : R -> R) `{!IsMeasurableMap g} (hn : forall x, 0 ≤ g x)
     (m : R) (hm : is_expectation dd g m)
     : IsIntegrable (pmeasure (dprob dd)) g.
   Proof.
@@ -90,7 +87,7 @@ End DensityIntegrable.
 (** * 3. Examples *)
 
 (** The density itself is integrable under its own law. *)
-Example integrable_dprob_one `{HasTrChoice 0 nat}
+Example integrable_dprob_one `{lem : ExcludedMiddle} `{ua : Univalence} `{HasTrChoice 0 nat}
   (dd : Density) `{!IsMeasurableMap (dens dd)}
   : IsIntegrable (pmeasure (dprob dd)) (fun _ => 1).
 Proof.
@@ -98,5 +95,3 @@ Proof.
   refine (transport (fun f => is_improper f 1) _ (dens_total dd)).
   apply path_forall. intros x. exact (Rmult_1_l _)^.
 Qed.
-
-End Classical.

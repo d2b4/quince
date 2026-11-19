@@ -47,15 +47,11 @@ From Quince.DeepLearning Require Import LogisticSeparable LossRisk StageChecks
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Sums from an index *)
 
 (** [Σ_{t<T} g(k + t + 1) ≤ Σ_{n < k + T + 1} g(n)] for [g ≥ 0]. *)
-Lemma sum_range_from_le (g : nat -> R) (hg : forall n, 0 ≤ g n) (k T : nat)
+Lemma sum_range_from_le `{lem : ExcludedMiddle} `{ua : Univalence}
+    (g : nat -> R) (hg : forall n, 0 ≤ g n) (k T : nat)
   : sum_range (fun t => g (k + S t)%nat) T ≤ sum_range g (k + S T)%nat.
 Proof.
   induction T as [|T IH].
@@ -72,11 +68,10 @@ Qed.
 
 Section Kappa0.
 
-  Context `{Funext} `{HasTrChoice 0 nat} {d N : nat}
-    (X : Fin N -> fvec (R := R) d) (sep : IsSeparable X) (eta : R) (heta : 0 < eta)
-    (dl : R -> R) (L : R) (w0 : fvec (R := R) d) (Ms : nat) (h0 : 0 < L)
+  Context `{Funext} `{HasTrChoice 0 nat} {d N : nat} (X : Fin N -> fvec (R := R) d) (sep : IsSeparable X)
+    (eta : R) (heta : 0 < eta) (dl : R -> R) (L : R) (w0 : fvec (R := R) d) (Ms : nat) (h0 : 0 < L)
     (f : fvec (R := R) d -> R) (hf : IsSmoothVec L f (loss_grad X dl)) (f0 : forall v, 0 ≤ f v)
-    (t0 : nat) (ht0 : forall r0, (r0 <= Ms)%nat -> 1 ≤ iter_ln r0 (INR t0)).
+    (t0 : nat).
 
   #[local] Existing Instance isinnerproduct_dot.
 
@@ -88,12 +83,14 @@ Section Kappa0.
 
   (** [StageResidual.kappa1_series]' bound on the partial sums of [κ₁]
       along [a + 1, a + 2, …]. *)
-  Definition kappa1_bound (a : R) : R
+  Definition kappa1_bound `{lem : ExcludedMiddle} `{ua : Univalence} (a : R) : R
     := q_const X sep Ms * / a
        + sum_range (fun m => sum_range (fun j => INR (m - j) * nrm (w_check X sep eta heta m j)) m
                              * / iter_ln m a) Ms.
 
-  Lemma levels_from (t : nat) (r0 : nat) (hr : (r0 <= Ms)%nat)
+  Lemma levels_from `{lem : ExcludedMiddle} `{ua : Univalence}
+      (ht0 : forall r0, (r0 <= Ms)%nat -> 1 ≤ iter_ln r0 (INR t0))
+      (t : nat) (r0 : nat) (hr : (r0 <= Ms)%nat)
     : 1 ≤ iter_ln r0 (INR (t0 + S t)).
   Proof.
     pose proof (iter_ln_mono Ms (INR t0) (INR (t0 + S t)) ht0
@@ -101,30 +98,36 @@ Section Kappa0.
     pose proof (ht0 r0 hr). linarith.
   Qed.
 
-  Lemma kappa1_sum_from (T : nat) : sum_range (fun t => k1 (INR (t0 + S t))) T ≤ kappa1_bound (INR t0).
+  Lemma kappa1_sum_from `{lem : ExcludedMiddle} `{ua : Univalence}
+      (ht0 : forall r0, (r0 <= Ms)%nat -> 1 ≤ iter_ln r0 (INR t0))
+      (T : nat) : sum_range (fun t => k1 (INR (t0 + S t))) T ≤ kappa1_bound (INR t0).
   Proof.
     refine (Rle_trans _ _ _ (sum_range_le _ (fun t => k1 (INR t0 + INR (S t))) T
                                (fun t _ => Rle_of_eq _ _ (ap k1 (INR_add t0 (S t))))) _).
     exact (kappa1_series X sep eta heta Ms (INR t0) ht0 T).
   Qed.
 
-  Lemma kappa1_from_nonneg (t : nat) : 0 ≤ k1 (INR (t0 + S t)).
+  Lemma kappa1_from_nonneg `{lem : ExcludedMiddle} `{ua : Univalence}
+      (ht0 : forall r0, (r0 <= Ms)%nat -> 1 ≤ iter_ln r0 (INR t0))
+      (t : nat) : 0 ≤ k1 (INR (t0 + S t)).
   Proof.
-    pose proof (levels_from t 0%nat (leq_zero_l _)) as p. change (1 ≤ INR (t0 + S t)) in p.
+    pose proof (levels_from ht0 t 0%nat (leq_zero_l _)) as p. change (1 ≤ INR (t0 + S t)) in p.
     exact (kappa1_nonneg X sep eta heta Ms 1 1 Rlt_0_1 Rlt_0_1 (INR (t0 + S t)) ltac:(linarith)).
   Qed.
 
   (** Each [κ₁(t₀ + t + 1)] is at most the bound on the partial sums. *)
-  Lemma kappa1_from_le (t : nat) : k1 (INR (t0 + S t)) ≤ kappa1_bound (INR t0).
+  Lemma kappa1_from_le `{lem : ExcludedMiddle} `{ua : Univalence}
+      (ht0 : forall r0, (r0 <= Ms)%nat -> 1 ≤ iter_ln r0 (INR t0))
+      (t : nat) : k1 (INR (t0 + S t)) ≤ kappa1_bound (INR t0).
   Proof.
     refine (Rle_trans _ _ _ (sum_range_term_le (fun t => k1 (INR (t0 + S t)))
-                               kappa1_from_nonneg t (S t) (leq_refl _)) _).
-    exact (kappa1_sum_from (S t)).
+                               (kappa1_from_nonneg ht0) t (S t) (leq_refl _)) _).
+    exact (kappa1_sum_from ht0 (S t)).
   Qed.
 
   (** Lemma 10's summability (eq. 72), with the constant [2 L f(w(0))]
       at step [1/L], here along [t₀ + 1, t₀ + 2, …]. *)
-  Lemma grad_sum_from (T : nat)
+  Lemma grad_sum_from `{lem : ExcludedMiddle} `{ua : Univalence} (T : nat)
     : sum_range (fun t => dot (loss_grad X dl (w (t0 + S t)%nat))
                               (loss_grad X dl (w (t0 + S t)%nat))) T
       ≤ 2 * L * f w0.
@@ -139,7 +142,8 @@ Section Kappa0.
   Qed.
 
   (** [Σ_t 1/(t₀ + t + 1)² ≤ s], with [s = Σ 1/k²]. *)
-  Lemma inv_sq_from (s : R) (hs : infinite_sum (fun k => / (INR (S k) * INR (S k))) s) (T : nat)
+  Lemma inv_sq_from `{lem : ExcludedMiddle} `{ua : Univalence}
+      (s : R) (hs : infinite_sum (fun k => / (INR (S k) * INR (S k))) s) (T : nat)
     : sum_range (fun t => / INR (t0 + S t) * / INR (t0 + S t)) T ≤ s.
   Proof.
     refine (Rle_trans _ _ _ _ (sum_range_le_lim _ _ _ hs T)); [|intro k;
@@ -159,7 +163,9 @@ Section Kappa0.
   (** Eq. 73: the partial sums of [κ₀] over [t₀ + 1, t₀ + 2, …] are at
       most [3 (2 f(w(0))/L + (Σ_m ‖ŵ_m‖)² s + K²)], with [s = Σ 1/k²]
       and [K] the bound on the partial sums of [κ₁]. *)
-  Theorem kappa0_from (s : R) (hs : infinite_sum (fun k => / (INR (S k) * INR (S k))) s) (T : nat)
+  Theorem kappa0_from `{lem : ExcludedMiddle} `{ua : Univalence}
+      (ht0 : forall r0, (r0 <= Ms)%nat -> 1 ≤ iter_ln r0 (INR t0))
+      (s : R) (hs : infinite_sum (fun k => / (INR (S k) * INR (S k))) s) (T : nat)
     : sum_range (fun t => dot (r (S (t0 + S t)) - r (t0 + S t)) (r (S (t0 + S t)) - r (t0 + S t))) T
       ≤ 3 * (2 * / L * f w0 + wh_norms X sep Ms * wh_norms X sep Ms * s
              + kappa1_bound (INR t0) * kappa1_bound (INR t0)).
@@ -175,16 +181,16 @@ Section Kappa0.
     refine (Rle_trans _ _ _ (sum_range_le _ (fun t => 3 * (/ L * / L * gg t + Q * Q * ii t
                                                              + kk t * kk t)) T
                                (fun t _ => inc_sq_le X sep eta heta dl L w0 Ms h0 _
-                                             (levels_from t))) _).
+                                             (levels_from ht0 t))) _).
     rewrite <- sum_range_mult_l, sp, <- !sum_range_mult_l.
     pose proof (grad_sum_from T) as a1. pose proof (inv_sq_from s hs T) as a2.
     assert (a3 : sum_range (fun t => kk t * kk t) T ≤ K * K).
     { refine (Rle_trans _ (sum_range (fun t => K * kk t) T) _ _ _).
       - apply sum_range_le. intros t _.
-        exact (Rmult_le_compat_r _ _ _ (kappa1_from_nonneg t) (kappa1_from_le t)).
+        exact (Rmult_le_compat_r _ _ _ (kappa1_from_nonneg ht0 t) (kappa1_from_le ht0 t)).
       - rewrite <- sum_range_mult_l.
-        pose proof (Rle_trans _ _ _ (kappa1_from_nonneg 0%nat) (kappa1_from_le 0%nat)) as k0.
-        exact (Rmult_le_compat_l _ _ _ k0 (kappa1_sum_from T)). }
+        pose proof (Rle_trans _ _ _ (kappa1_from_nonneg ht0 0%nat) (kappa1_from_le ht0 0%nat)) as k0.
+        exact (Rmult_le_compat_l _ _ _ k0 (kappa1_sum_from ht0 T)). }
     pose proof (Rinv_pos _ h0) as li.
     pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ (Rmult_lt_0_compat _ _ li li)) a1) as b1.
     assert (e : / L * / L * (2 * L * f w0) = 2 * / L * f w0)
@@ -204,9 +210,7 @@ Section Examples.
     (X : Fin N -> fvec (R := R) d) (sep : IsSeparable X) (eta : R) (heta : 0 < eta).
 
   (** With no stages, [κ₁]'s bound is [0 / a + 0]. *)
-  Example kappa1_bound_no_stages (a : R)
+  Example kappa1_bound_no_stages `{lem : ExcludedMiddle} `{ua : Univalence} (a : R)
     : kappa1_bound X sep eta heta 0 a = 0 * / a + 0 := idpath.
 
 End Examples.
-
-End Classical.

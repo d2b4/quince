@@ -39,33 +39,30 @@ From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 
 Section CondExpL1Exists.
 
-  Context `{HasTrChoice 0 nat} {X : Type} `{Measurable X}
-    `{!IsSigmaAlgebra X} (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu}
-    (hfin : forall U, mu U <> infty)
-    (G : (X -> HProp) -> Type) (sG : @IsSigmaAlgebra X G) (sub : forall U, G U -> is_measurable U).
+  Context `{HasTrChoice 0 nat} {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
+    (mu : (X -> HProp) -> ennreal) (hfin : forall U, mu U <> infty) (G : (X -> HProp) -> Type)
+    (sG : @IsSigmaAlgebra X G) (sub : forall U, G U -> is_measurable U).
 
   Local Notation E := (cond_exp mu G sG sub).
 
   (** * 1. The conditional expectations of the truncations *)
 
-  Definition lpf_trunc (f : X -> R) `{!IsIntegrable mu f} (n : nat) : LpFun mu 2
+  Definition lpf_trunc `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu} (f : X -> R) `{!IsIntegrable mu f} (n : nat) : LpFun mu 2
     := Build_LpFun mu 2 (trunc f n) (islp_trunc mu f hfin n).
 
-  Example lpf_trunc_at (f : X -> R) `{!IsIntegrable mu f} (n : nat) (x : X)
+  Example lpf_trunc_at `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu} (f : X -> R) `{!IsIntegrable mu f} (n : nat) (x : X)
     : lpf_trunc f n x = f x * rind (trunc_set f n) x := idpath.
 
   (** For representatives of the conditional expectations of two classes, [∫ |g - g'|]
       is at most [∫ |f - f'|]. *)
-  Lemma cond_exp_l1_dist (f f' g g' : LpFun mu 2)
+  Lemma cond_exp_l1_dist `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu} (f f' g g' : LpFun mu 2)
     (hg : lp_class mu 2 g = E (lp_class mu 2 f)) (hg' : lp_class mu 2 g' = E (lp_class mu 2 f'))
     : integral mu (fun x => Rabs (g x - g' x)) ≤ integral mu (fun x => Rabs (f x - f' x)).
   Proof.
@@ -86,7 +83,8 @@ Section CondExpL1Exists.
 
   (** * 2. Existence *)
 
-  Theorem cond_exp_l1_exists (f : X -> R) `{!IsIntegrable mu f}
+  Theorem cond_exp_l1_exists `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu} (f : X -> R) `{!IsIntegrable mu f}
     : merely {g : X -> R & prod (@IsMeasurableMap X R G _ g) (prod (IsIntegrable mu g)
                (forall A (gA : G A),
                   integral mu (fun x => g x * rind A x) = integral mu (fun x => f x * rind A x)))}.
@@ -145,5 +143,3 @@ Section CondExpL1Exists.
   Qed.
 
 End CondExpL1Exists.
-
-End Classical.

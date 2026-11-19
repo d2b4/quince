@@ -32,10 +32,6 @@ From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation In
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 #[local] Existing Instance measurable_R.
 
 (** * 1. The swap and its cases *)
@@ -122,16 +118,17 @@ End Involution.
 
 Section Exchange.
 
-  Context `{HasTrChoice 0 nat} {X Z : Type}
-    `{IsSigmaAlgebra X} `{IsSigmaAlgebra Z} (P : (X -> HProp) -> R)
-    `{!IsProbabilityMeasure P} (z : nat -> X -> Z) (mz : forall k, IsMeasurableMap (z k))
+  Context `{HasTrChoice 0 nat} {X Z : Type} `{IsSigmaAlgebra X} `{IsSigmaAlgebra Z}
+    (P : (X -> HProp) -> R) (z : nat -> X -> Z) (mz : forall k, IsMeasurableMap (z k))
     (hi : IndependentSeq P z) (hl : IdenticalLaws P z).
 
   #[local] Existing Instance measurable_seq.
 
   (** Swapping the points [k] and [m + k] chosen by [s] leaves the
       expectation of a measurable function of the sample unchanged. *)
-  Theorem exchange (m : nat) (s : nat -> Bool) (G : (nat -> Z) -> R) (mG : IsMeasurableMap G)
+  Theorem exchange `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+      (m : nat) (s : nat -> Bool) (G : (nat -> Z) -> R) (mG : IsMeasurableMap G)
     : expectation P (fun x => G (fun k => z (swap_halves m s k) x))
       = expectation P (fun x => G (fun k => z k x)).
   Proof.
@@ -140,5 +137,3 @@ Section Exchange.
   Qed.
 
 End Exchange.
-
-End Classical.

@@ -126,7 +126,7 @@ Section Chart.
   Proof.
     exact (isformon_partials full isopenvec_full 1 G D
              (cut_isformon c a0 b0 r hbr W hW F hF)
-             (cut_ispartials c a0 b0 r hbr W oW hW F P hP Q hQ cQ) (j :: nil) (leq_refl 1)).
+             (cut_ispartials c a0 b0 r hbr W oW hW F P Q cQ hP hQ) (j :: nil) (leq_refl 1)).
   Qed.
 
   Lemma d_far (x : fvec (R := R) n.+1) (hx : far_set c b0 x)
@@ -229,7 +229,7 @@ Section OneChart.
                Q hQ1 cQ1 hDa x).
     - exact (stokes_halfspace (cut_form c a0 b0 F) (cut_partials c a0 b0 F P Q)
                (cut_isformon c a0 b0 r hbr W hW F hF)
-               (cut_ispartials c a0 b0 r hbr W oW hW F P hP Q hQ1 cQ1)
+               (cut_ispartials c a0 b0 r hbr W oW hW F P Q cQ1 hP hQ1)
                (cut_compact c a0 b0 r hab hbr F)).
     - exact (integrand_boundary Vc a W F hFa c s r hW hV hsupp a0 b0 hsa hab hbr t).
   Qed.

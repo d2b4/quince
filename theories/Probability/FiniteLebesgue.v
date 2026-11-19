@@ -37,19 +37,16 @@ From Quince.Probability Require Import ProbabilityMeasure FiniteSpace Expectatio
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 
 (** * 1. Finite sums of measures and of integrals *)
 
-Definition issig_isfinitemeasure {X : Type} `{Measurable X} (mu : (X -> HProp) -> R)
+Definition issig_isfinitemeasure `{lem : ExcludedMiddle} `{ua : Univalence}
+    {X : Type} `{Measurable X} (mu : (X -> HProp) -> R)
   : _ <~> IsFiniteMeasure mu := ltac:(issig).
 
-Global Instance ishprop_isfinitemeasure `{Funext} {X : Type} `{Measurable X}
+Global Instance ishprop_isfinitemeasure `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{Funext} {X : Type} `{Measurable X}
   (mu : (X -> HProp) -> R)
   : IsHProp (IsFiniteMeasure mu)
   := istrunc_equiv_istrunc _ (issig_isfinitemeasure mu).
@@ -58,7 +55,8 @@ Section FiniteSums.
 
   Context {X : Type} `{IsSigmaAlgebra X}.
 
-  Lemma isfinitemeasure_sum_fin (n : nat) (m : Fin n -> (X -> HProp) -> R)
+  Lemma isfinitemeasure_sum_fin `{lem : ExcludedMiddle} `{ua : Univalence}
+      (n : nat) (m : Fin n -> (X -> HProp) -> R)
     (hm : forall k, IsFiniteMeasure (m k))
     : IsFiniteMeasure (fun U => sum_fin n (fun k => m k U)).
   Proof.
@@ -68,7 +66,8 @@ Section FiniteSums.
       exact (isfinitemeasure_plus _ _).
   Qed.
 
-  Lemma isfinitemeasure_fsum `{Funext} {I : Type} `{Finite I} (m : I -> (X -> HProp) -> R)
+  Lemma isfinitemeasure_fsum `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{Funext} {I : Type} `{Finite I} (m : I -> (X -> HProp) -> R)
     (hm : forall i, IsFiniteMeasure (m i))
     : IsFiniteMeasure (fun U => fsum (fun i => m i U)).
   Proof.
@@ -78,9 +77,10 @@ Section FiniteSums.
     exact (isfinitemeasure_sum_fin _ (fun k => m (e^-1 k)) (fun k => hm _)).
   Qed.
 
-  Context (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu}.
+  Context (mu : (X -> HProp) -> ennreal).
 
-  Lemma integrable_fsum {I : Type} `{Finite I} (h : I -> X -> R)
+  Lemma integrable_fsum `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu} {I : Type} `{Finite I} (h : I -> X -> R)
     (hi : forall i, IsIntegrable mu (h i))
     : IsIntegrable mu (fun x => fsum (fun i => h i x)).
   Proof.
@@ -97,7 +97,8 @@ Section FiniteSums.
       unfold sum_along. exact (integrable_finite _).
   Qed.
 
-  Theorem integral_fsum {I : Type} `{Finite I} (h : I -> X -> R)
+  Theorem integral_fsum `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu} {I : Type} `{Finite I} (h : I -> X -> R)
     (hi : forall i, IsIntegrable mu (h i))
     : integral mu (fun x => fsum (fun i => h i x)) = fsum (fun i => integral mu (h i)).
   Proof.
@@ -113,22 +114,26 @@ End FiniteSums.
 
 Section FiniteSpace.
 
-  Context (S : FinProbSpace).
-
-  #[local] Instance measurable_outcome : Measurable (fp_outcome S)
+  #[local] Instance measurable_outcome `{ua : Univalence}
+      (S : FinProbSpace) : Measurable (fp_outcome S)
     := measurable_discrete (fp_outcome S).
-  #[local] Instance issigmaalgebra_outcome : IsSigmaAlgebra (fp_outcome S)
+  #[local] Instance issigmaalgebra_outcome `{ua : Univalence}
+      (S : FinProbSpace) : IsSigmaAlgebra (fp_outcome S)
     := issigmaalgebra_discrete (fp_outcome S).
-  #[local] Instance measurable_outcome_map (f : fp_outcome S -> R) : IsMeasurableMap f
+  #[local] Instance measurable_outcome_map `{lem : ExcludedMiddle} `{ua : Univalence}
+      (S : FinProbSpace) (f : fp_outcome S -> R) : IsMeasurableMap f
     := measurable_from_discrete (fp_outcome S) f.
 
-  Definition fin_prob (U : fp_outcome S -> HProp) : R
+  Definition fin_prob `{lem : ExcludedMiddle} `{ua : Univalence}
+      (S : FinProbSpace) (U : fp_outcome S -> HProp) : R
     := fsum (fun w => fp_mass S w * dirac w U).
 
-  Example fin_prob_at (U : fp_outcome S -> HProp)
-    : fin_prob U = fsum (fun w => fp_mass S w * dirac w U) := idpath.
+  Example fin_prob_at `{lem : ExcludedMiddle} `{ua : Univalence}
+      (S : FinProbSpace) (U : fp_outcome S -> HProp)
+    : fin_prob S U = fsum (fun w => fp_mass S w * dirac w U) := idpath.
 
-  Global Instance isprobabilitymeasure_fin_prob : IsProbabilityMeasure fin_prob.
+  Global Instance isprobabilitymeasure_fin_prob `{lem : ExcludedMiddle} `{ua : Univalence}
+      (S : FinProbSpace) : IsProbabilityMeasure (fin_prob S).
   Proof.
     snapply Build_IsProbabilityMeasure.
     - refine (isfinitemeasure_fsum (fun w U => fp_mass S w * dirac w U) (fun w => _)).
@@ -138,8 +143,8 @@ Section FiniteSpace.
   Qed.
 
   (** On an event, [fin_prob] is the event's probability. *)
-  Theorem fin_prob_event (E : event S)
-    : fin_prob (fun w => Build_HProp (E w = true)) = prob S E.
+  Theorem fin_prob_event `{lem : ExcludedMiddle} `{ua : Univalence} (S : FinProbSpace) (E : event S)
+    : fin_prob S (fun w => Build_HProp (E w = true)) = prob S E.
   Proof.
     apply fsum_ext. intros w.
     pose (b := E w). assert (p : E w = b) by reflexivity. clearbody b. destruct b.
@@ -149,50 +154,54 @@ Section FiniteSpace.
 
   (** * 3. The two expectations agree *)
 
-  Definition single (w : fp_outcome S) : fp_outcome S -> HProp
+  Definition single `{ua : Univalence} (S : FinProbSpace) (w : fp_outcome S) : fp_outcome S -> HProp
     := fun x => Build_HProp (x = w).
 
-  Example single_at (w x : fp_outcome S) : single w x = Build_HProp (x = w) := idpath.
+  Example single_at `{ua : Univalence}
+      (S : FinProbSpace) (w x : fp_outcome S) : single S w x = Build_HProp (x = w) := idpath.
 
-  Lemma fin_prob_single (w : fp_outcome S) : fin_prob (single w) = fp_mass S w.
+  Lemma fin_prob_single `{lem : ExcludedMiddle} `{ua : Univalence}
+      (S : FinProbSpace) (w : fp_outcome S) : fin_prob S (single S w) = fp_mass S w.
   Proof.
     unfold fin_prob. rewrite (fsum_single _ w).
-    - rewrite (dirac_in w (single w) idpath). cring_paths.
-    - intros x nx. rewrite (dirac_out x (single w) nx). cring_paths.
+    - rewrite (dirac_in w (single S w) idpath). cring_paths.
+    - intros x nx. rewrite (dirac_out x (single S w) nx). cring_paths.
   Qed.
 
-  Lemma sum_single (f : fp_outcome S -> R) (x : fp_outcome S)
-    : f x = fsum (fun w => f w * rind (single w) x).
+  Lemma sum_single `{lem : ExcludedMiddle} `{ua : Univalence}
+      (S : FinProbSpace) (f : fp_outcome S -> R) (x : fp_outcome S)
+    : f x = fsum (fun w => f w * rind (single S w) x).
   Proof.
     symmetry. rewrite (fsum_single _ x).
-    - rewrite (rind_in (single x) x idpath). cring_paths.
-    - intros w nw. rewrite (rind_out (single w) x (fun p => nw p^)). cring_paths.
+    - rewrite (rind_in (single S x) x idpath). cring_paths.
+    - intros w nw. rewrite (rind_out (single S w) x (fun p => nw p^)). cring_paths.
   Qed.
 
-  Lemma integrable_single_scal (f : fp_outcome S -> R) (w : fp_outcome S)
-    : IsIntegrable (pmeasure fin_prob) (fun x => f w * rind (single w) x).
+  Lemma integrable_single_scal `{lem : ExcludedMiddle} `{ua : Univalence}
+      (S : FinProbSpace) (f : fp_outcome S -> R) (w : fp_outcome S)
+    : IsIntegrable (pmeasure (fin_prob S)) (fun x => f w * rind (single S w) x).
   Proof.
-    pose proof (integrable_prind fin_prob (single w) tt). exact (integrable_scal _ _ _).
+    pose proof (integrable_prind (fin_prob S) (single S w) tt). exact (integrable_scal _ _ _).
   Qed.
 
-  Global Instance integrable_fin (f : fp_outcome S -> R) : IsIntegrable (pmeasure fin_prob) f.
+  Global Instance integrable_fin `{lem : ExcludedMiddle} `{ua : Univalence}
+      (S : FinProbSpace) (f : fp_outcome S -> R) : IsIntegrable (pmeasure (fin_prob S)) f.
   Proof.
-    refine (transport (IsIntegrable (pmeasure fin_prob))
-              (path_forall _ _ (fun x => (sum_single f x)^)) _).
-    exact (integrable_fsum _ (fun w x => f w * rind (single w) x)
-             (integrable_single_scal f)).
+    refine (transport (IsIntegrable (pmeasure (fin_prob S)))
+              (path_forall _ _ (fun x => (sum_single S f x)^)) _).
+    exact (integrable_fsum _ (fun w x => f w * rind (single S w) x)
+             (integrable_single_scal S f)).
   Qed.
 
-  Theorem expectation_finite (f : fp_outcome S -> R) : expectation fin_prob f = expect S f.
+  Theorem expectation_finite `{lem : ExcludedMiddle} `{ua : Univalence}
+      (S : FinProbSpace) (f : fp_outcome S -> R) : expectation (fin_prob S) f = expect S f.
   Proof.
-    refine (ap (expectation fin_prob) (path_forall f _ (sum_single f)) @ _).
-    refine (integral_fsum (pmeasure fin_prob) (fun w x => f w * rind (single w) x)
-              (integrable_single_scal f) @ _).
+    refine (ap (expectation (fin_prob S)) (path_forall f _ (sum_single S f)) @ _).
+    refine (integral_fsum (pmeasure (fin_prob S)) (fun w x => f w * rind (single S w) x)
+              (integrable_single_scal S f) @ _).
     apply fsum_ext. intros w.
-    refine (expectation_scal fin_prob (f w) (rind (single w)) @ _).
-    rewrite (expectation_rind fin_prob (single w) tt), fin_prob_single. reflexivity.
+    refine (expectation_scal (fin_prob S) (f w) (rind (single S w)) @ _).
+    rewrite (expectation_rind (fin_prob S) (single S w) tt), (fin_prob_single S). reflexivity.
   Qed.
 
 End FiniteSpace.
-
-End Classical.

@@ -47,11 +47,6 @@ From Quince.Statistics Require Import GammaLaw ChiSquared.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 
@@ -64,38 +59,44 @@ Section ChiSquaredNormal.
   Local Notation root x := (Rpower x (/ 2)).
 
   (** [Φ y = ∫₀ʸ φ]. *)
-  Definition std_Phi (y : R) : R := primitive std_normal continuity_std_normal 0 y.
+  Definition std_Phi `{lem : ExcludedMiddle} `{ua : Univalence}
+      (y : R) : R := primitive std_normal continuity_std_normal 0 y.
 
-  Example std_Phi_0 : std_Phi 0 = 0 := primitive_a _ _ 0.
+  Example std_Phi_0 `{lem : ExcludedMiddle} `{ua : Univalence} : std_Phi 0 = 0 := primitive_a _ _ 0.
 
   (** [H x = Φ (√x) - Φ (-√x)]. *)
-  Definition sq_cdf (x : R) : R := std_Phi (root x) - std_Phi (- root x).
+  Definition sq_cdf `{lem : ExcludedMiddle} `{ua : Univalence}
+      (x : R) : R := std_Phi (root x) - std_Phi (- root x).
 
-  Example sq_cdf_at (x : R)
+  Example sq_cdf_at `{lem : ExcludedMiddle} `{ua : Univalence} (x : R)
     : sq_cdf x = std_Phi (Rpower x (/ 2)) - std_Phi (- Rpower x (/ 2)) := idpath.
 
   (** Gentle's (1.126): [x^{-1/2} φ (√x)]. *)
-  Definition sq_dens (x : R) : R := Rpower x (/ 2 - 1) * std_normal (root x).
+  Definition sq_dens `{lem : ExcludedMiddle} `{ua : Univalence}
+      (x : R) : R := Rpower x (/ 2 - 1) * std_normal (root x).
 
-  Example sq_dens_at (x : R)
+  Example sq_dens_at `{lem : ExcludedMiddle} `{ua : Univalence} (x : R)
     : sq_dens x = Rpower x (/ 2 - 1) * normal 0 1 (Rpower x (/ 2)) := idpath.
 
-  Lemma sq_dens_nonneg (x : R) : 0 ≤ sq_dens x.
+  Lemma sq_dens_nonneg `{lem : ExcludedMiddle} `{ua : Univalence} (x : R) : 0 ≤ sq_dens x.
   Proof.
     exact (Rlt_le_incl _ _ (Rmult_lt_0_compat _ _ (Rpower_pos _ _) (std_normal_pos _))).
   Qed.
 
-  Lemma continuity_sq_dens (x : R) (hx : 0 < x) : continuity_pt sq_dens x.
+  Lemma continuity_sq_dens `{lem : ExcludedMiddle} `{ua : Univalence}
+      (x : R) (hx : 0 < x) : continuity_pt sq_dens x.
   Proof.
     refine (continuity_pt_mult _ _ x (continuity_Rpower _ x hx) _).
     exact (continuity_pt_comp _ std_normal x (continuity_Rpower _ x hx)
              (continuity_std_normal _)).
   Qed.
 
-  Lemma derivable_std_Phi (y : R) : derivable_pt_lim std_Phi y (std_normal y).
+  Lemma derivable_std_Phi `{lem : ExcludedMiddle} `{ua : Univalence}
+      (y : R) : derivable_pt_lim std_Phi y (std_normal y).
   Proof. exact (derivable_pt_lim_primitive std_normal continuity_std_normal 0 y). Qed.
 
-  Lemma derivable_sq_cdf (x : R) (hx : 0 < x) : derivable_pt_lim sq_cdf x (sq_dens x).
+  Lemma derivable_sq_cdf `{lem : ExcludedMiddle} `{ua : Univalence}
+      (x : R) (hx : 0 < x) : derivable_pt_lim sq_cdf x (sq_dens x).
   Proof.
     pose proof (derivable_pt_lim_Rpower (/ 2) x hx) as d.
     pose proof (derivable_pt_lim_comp _ std_Phi x _ _ d (derivable_std_Phi _)) as a.
@@ -106,15 +107,17 @@ Section ChiSquaredNormal.
   Qed.
 
   (** [∫_{-√t}^{√t} φ = H t]. *)
-  Lemma riemann_sq_cdf (t : R) (pr : Riemann_integrable std_normal (- root t) (root t))
+  Lemma riemann_sq_cdf `{lem : ExcludedMiddle} `{ua : Univalence}
+      (t : R) (pr : Riemann_integrable std_normal (- root t) (root t))
     : RiemannInt std_normal _ _ pr = sq_cdf t.
   Proof. exact (FTC_Riemann std_Phi std_normal _ _ pr (fun y _ _ => derivable_std_Phi y)). Qed.
 
-  Lemma continuity_std_Phi_0 : continuity_pt std_Phi 0.
+  Lemma continuity_std_Phi_0 `{lem : ExcludedMiddle} `{ua : Univalence} : continuity_pt std_Phi 0.
   Proof. exact (derivable_continuous_pt _ 0 _ (derivable_std_Phi 0)). Qed.
 
   (** [∫_c^t x^{-1/2} φ (√x) dx → H t] as [c → 0⁺]. *)
-  Theorem improper_sq_dens (t : R) (ht : 0 < t) : is_improper_left sq_dens 0 t (sq_cdf t).
+  Theorem improper_sq_dens `{lem : ExcludedMiddle} `{ua : Univalence}
+      (t : R) (ht : 0 < t) : is_improper_left sq_dens 0 t (sq_cdf t).
   Proof.
     refine (fun c h1 h2 => continuity_implies_RiemannInt _ c t h2
                              (fun x l _ => continuity_sq_dens x (Rlt_le_trans _ _ _ h1 l)),
@@ -139,7 +142,8 @@ Section ChiSquaredNormal.
   (** * 2. The [χ²₁] density *)
 
   (** [χ²₁]'s density is Gentle's (1.126), cut to [x > 0]. *)
-  Theorem chi2_one_dens (hk : 0 < INR 1 / 2) (x : R) : chi2_dens 1 hk x = half_line sq_dens x.
+  Theorem chi2_one_dens `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hk : 0 < INR 1 / 2) (x : R) : chi2_dens 1 hk x = half_line sq_dens x.
   Proof.
     destruct (Rle_lt_dec x 0) as [l | l].
     - unfold chi2_dens, gamma_dens, half_line.
@@ -169,13 +173,12 @@ Section ChiSquaredNormal.
 
   (** * 3. Both distribution functions *)
 
-  Context `{!IsMeasurableMap (dens (normal_density 0 1 Rlt_0_1))}.
-
-  #[local] Instance measurable_std_normal : IsMeasurableMap std_normal
+  #[local] Instance measurable_std_normal `{lem : ExcludedMiddle} `{ua : Univalence}
+      : IsMeasurableMap std_normal
     := measurable_f _ continuity_std_normal.
 
   (** For [t > 0], [P(Z² ≤ t) = H t]. *)
-  Lemma normal_sq_le (t : R) (ht : 0 < t)
+  Lemma normal_sq_le `{lem : ExcludedMiddle} `{ua : Univalence} (t : R) (ht : 0 < t)
     : dprob (normal_density 0 1 Rlt_0_1) (fun z => Build_HProp (z * z ≤ t)) = sq_cdf t.
   Proof.
     pose proof (Rpower_pos t (/ 2)) as p0.
@@ -208,7 +211,7 @@ Section ChiSquaredNormal.
   Qed.
 
   (** Gentle's Example 1.13: [Z²] has the law [χ²₁ = Γ(1/2, 1/2)]. *)
-  Theorem chi2_one_law (hk : 0 < INR 1 / 2) (t : R)
+  Theorem chi2_one_law `{lem : ExcludedMiddle} `{ua : Univalence} (hk : 0 < INR 1 / 2) (t : R)
     : distribution_function (law (dprob (normal_density 0 1 Rlt_0_1)) (fun z => z * z)) t
       = distribution_function (fun U => to_real (gamma_law (INR 1 / 2) (/ 2) hk U)) t.
   Proof.
@@ -244,5 +247,3 @@ Section ChiSquaredNormal.
   Qed.
 
 End ChiSquaredNormal.
-
-End Classical.

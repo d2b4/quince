@@ -36,11 +36,6 @@ From Quince.Probability Require Import ProbabilityMeasure DistributionFunction.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 
@@ -52,30 +47,35 @@ Definition ray_lt (t : R) : R -> HProp := fun y => Build_HProp (y < t).
 (** [F(t-) = Q(-∞, t)]. *)
 Definition left_distribution (Q : (R -> HProp) -> R) (t : R) : R := Q (ray_lt t).
 
-Lemma borel_ray_lt `{Funext} (t : R) : measurable_R (ray_lt t).
+Lemma borel_ray_lt `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{Funext} (t : R) : measurable_R (ray_lt t).
 Proof. exact (borel_open _ (open_R_lt t)). Qed.
 
 (** * 2. The left limit *)
 
 Section Left.
 
-  Context (Q : (R -> HProp) -> R) `{!IsProbabilityMeasure Q}.
+  Context (Q : (R -> HProp) -> R).
 
   Local Notation F := (distribution_function Q).
 
-  Lemma left_distribution_le (t : R) : left_distribution Q t ≤ F t.
+  Lemma left_distribution_le `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure Q} (t : R) : left_distribution Q t ≤ F t.
   Proof.
     exact (measure_mono Q _ _ (borel_ray_lt t) (borel_ray_le t) (fun y q => Rlt_le_incl _ _ q)).
   Qed.
 
-  Lemma distribution_le_left (s t : R) (p : s < t) : F s ≤ left_distribution Q t.
+  Lemma distribution_le_left `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure Q}
+      (s t : R) (p : s < t) : F s ≤ left_distribution Q t.
   Proof.
     exact (measure_mono Q _ _ (borel_ray_le s) (borel_ray_lt t)
              (fun y q => Rle_lt_trans _ _ _ q p)).
   Qed.
 
   (** [F(t - 1/(n+1)) → F(t-)], by continuity from below. *)
-  Theorem distribution_left_limit (t : R)
+  Theorem distribution_left_limit `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure Q} (t : R)
     : Un_cv (fun n => F (t - / INR (S n))) (left_distribution Q t).
   Proof.
     pose (U := fun n => ray_le (t - / INR (S n))).
@@ -97,13 +97,14 @@ End Left.
 
 Section Quantile.
 
-  Context (Q : (R -> HProp) -> R) `{!IsProbabilityMeasure Q}.
+  Context (Q : (R -> HProp) -> R).
 
   Local Notation F := (distribution_function Q).
   Local Notation L := (left_distribution Q).
 
   (** [F(s-) ≤ u ≤ F(s)] at [s = inf {y : u ≤ F(y)}], for [0 < u < 1]. *)
-  Theorem quantile_exists (u : R) (h0 : 0 < u) (h1 : u < 1)
+  Theorem quantile_exists `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure Q} (u : R) (h0 : 0 < u) (h1 : u < 1)
     : {s : R & prod (L s ≤ u) (u ≤ F s)}.
   Proof.
     (* [T y] says [-y] lies in [{y : u ≤ F(y)}]; [s = - sup T]. *)
@@ -147,7 +148,8 @@ Section Quantile.
   Qed.
 
   (** A point for every level, meeting the bounds when [0 < u < 1]. *)
-  Lemma quantile_total (u : R)
+  Lemma quantile_total `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure Q} (u : R)
     : {s : R & 0 < u -> u < 1 -> prod (L s ≤ u) (u ≤ F s)}.
   Proof.
     destruct (Rle_lt_dec u 0) as [a | a].
@@ -165,5 +167,3 @@ Example ray_lt_at (t y : R) : ray_lt t y = Build_HProp (y < t) := idpath.
 
 Example left_distribution_at (Q : (R -> HProp) -> R) (t : R)
   : left_distribution Q t = Q (fun y => Build_HProp (y < t)) := idpath.
-
-End Classical.

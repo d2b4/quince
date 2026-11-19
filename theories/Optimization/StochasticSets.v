@@ -119,7 +119,7 @@ Section StochasticSets.
     { apply path_forall. intros w. rewrite (dot_scalar_r (R := R)). cring_paths. }
     rewrite e. refine (noise_orthogonal P g X G F t hn hg _ (fun i => _) _).
     - exact (@measurable_real_mult _ _ Om (F t) (filtration_sigma t) _ _
-               (@measurable_rind _ _ Om (F t) (filtration_sigma t) A a) (mY i)).
+               (@measurable_rind Om (F t) (filtration_sigma t) _ _ A a) (mY i)).
     - pose proof (integrable_mult_rind pm _ A mA (IsIntegrable0 := hY)).
       refine (integrable_ext pm (fun w => dot (Y w) (Y w) * rind A w) _ _). intros w.
       rewrite (dot_scalar_l (R := R)), (dot_scalar_r (R := R)).

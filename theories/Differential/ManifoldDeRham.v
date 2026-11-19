@@ -33,17 +33,11 @@ From Quince.Differential Require Import SmoothOn SmoothLocal Forms FormSums Clos
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section MDeRham.
 
-  Context `{PropResizing} {M : Type} `{IsTopology M}
-    `{!IsHausdorff M} {n : nat} {I : Type}
+  Context `{PropResizing} {M : Type} `{IsTopology M} `{!IsHausdorff M} {n : nat} {I : Type}
     (Uc : I -> M -> HProp) (phi : I -> M -> fvec (R := R) n) (psi : I -> fvec (R := R) n -> M)
-    (Vc : I -> fvec (R := R) n -> HProp) `{A : !IsSmoothAtlas Uc phi psi Vc}.
+    (Vc : I -> fvec (R := R) n -> HProp).
 
   #[local] Existing Instances plus_tangent scalar_tangent.
 
@@ -58,30 +52,39 @@ Section MDeRham.
 
   (** * 1. The quotient *)
 
-  Definition mclosed_form (k : nat) : Type := {w : mform k & prod (SM w) (CL w)}.
+  Definition mclosed_form `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{A : !IsSmoothAtlas Uc phi psi Vc} (k : nat) : Type := {w : mform k & prod (SM w) (CL w)}.
 
-  Definition mcohomologous (k : nat) (a b : mclosed_form k) : Type := EX (sub a.1 b.1).
+  Definition mcohomologous `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{A : !IsSmoothAtlas Uc phi psi Vc}
+      (k : nat) (a b : mclosed_form k) : Type := EX (sub a.1 b.1).
 
-  Definition mderham (k : nat) : Type := Quotient (mcohomologous k).
+  Definition mderham `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{A : !IsSmoothAtlas Uc phi psi Vc} (k : nat) : Type := Quotient (mcohomologous k).
 
-  Example mcohomologous_zero (a b : mclosed_form 0)
+  Example mcohomologous_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{A : !IsSmoothAtlas Uc phi psi Vc} (a b : mclosed_form 0)
     : mcohomologous 0 a b = forall p v, a.1 p v - b.1 p v = 0
     := idpath.
 
-  Lemma mcohomologous_refl (k : nat) (a : mclosed_form k) : mcohomologous k a a.
+  Lemma mcohomologous_refl `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{A : !IsSmoothAtlas Uc phi psi Vc} (k : nat) (a : mclosed_form k) : mcohomologous k a a.
   Proof.
     refine (ex_ext _ _ (fun p v => _) ex_zero).
     change (0 = a.1 p v - a.1 p v). cring_paths.
   Qed.
 
-  Lemma mcohomologous_sym (k : nat) (a b : mclosed_form k) (h : mcohomologous k a b)
+  Lemma mcohomologous_sym `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{A : !IsSmoothAtlas Uc phi psi Vc} (k : nat) (a b : mclosed_form k) (h : mcohomologous k a b)
     : mcohomologous k b a.
   Proof.
     refine (ex_ext _ _ (fun p v => _) (ex_sub _ _ ex_zero h)).
     change (0 - (a.1 p v - b.1 p v) = b.1 p v - a.1 p v). cring_paths.
   Qed.
 
-  Lemma mcohomologous_trans (k : nat) (a b c : mclosed_form k) (h : mcohomologous k a b)
+  Lemma mcohomologous_trans `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{A : !IsSmoothAtlas Uc phi psi Vc}
+      (k : nat) (a b c : mclosed_form k) (h : mcohomologous k a b)
     (h' : mcohomologous k b c) : mcohomologous k a c.
   Proof.
     refine (ex_ext _ _ (fun p v => _) (ex_sub _ _ h (ex_sub _ _ ex_zero h'))).
@@ -89,18 +92,22 @@ Section MDeRham.
   Qed.
 
   (** The zero class. *)
-  Definition mclosed_zero (k : nat) : mclosed_form k
+  Definition mclosed_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{A : !IsSmoothAtlas Uc phi psi Vc} (k : nat) : mclosed_form k
     := ((fun _ _ => 0);
         (issmoothmform_zero Uc phi psi Vc, mexact_closed Uc phi psi Vc _ ex_zero)).
 
-  Definition mderham_zero (k : nat) : mderham k := class_of _ (mclosed_zero k).
+  Definition mderham_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{A : !IsSmoothAtlas Uc phi psi Vc} (k : nat) : mderham k := class_of _ (mclosed_zero k).
 
-  Example mclosed_zero_at (k : nat) (p : M) (v : Fin k -> tangent_space psi Vc p)
+  Example mclosed_zero_at `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{A : !IsSmoothAtlas Uc phi psi Vc} (k : nat) (p : M) (v : Fin k -> tangent_space psi Vc p)
     : (mclosed_zero k).1 p v = 0
     := idpath.
 
   (** An exact closed form has the zero class. *)
-  Theorem mderham_exact {k : nat} (a : mclosed_form k) (he : EX a.1)
+  Theorem mderham_exact `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{A : !IsSmoothAtlas Uc phi psi Vc} {k : nat} (a : mclosed_form k) (he : EX a.1)
     : class_of (mcohomologous k) a = mderham_zero k.
   Proof.
     refine (qglue _). refine (ex_ext _ _ (fun p v => _) he).
@@ -109,7 +116,8 @@ Section MDeRham.
 
   (** * 2. Its equality *)
 
-  Theorem path_mderham (k : nat) (a b : mclosed_form k)
+  Theorem path_mderham `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{A : !IsSmoothAtlas Uc phi psi Vc} (k : nat) (a b : mclosed_form k)
     : mcohomologous k a b <~> class_of (mcohomologous k) a = class_of (mcohomologous k) b.
   Proof.
     exact (@path_quotient _ _ (mcohomologous k) (fun c d => _) (mcohomologous_trans k)
@@ -119,7 +127,8 @@ Section MDeRham.
   (** * 3. Degree zero *)
 
   (** A constant function is a closed [0]-form. *)
-  Definition mclosed_const (c : R) : mclosed_form 0.
+  Definition mclosed_const `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{A : !IsSmoothAtlas Uc phi psi Vc} (c : R) : mclosed_form 0.
   Proof.
     refine ((fun _ _ => c); ((_, _), _)).
     - intro p. split.
@@ -146,12 +155,14 @@ Section MDeRham.
       exact (ext_deriv_const_zero y v).
   Defined. (* data: the form must compute, as mclosed_const_at shows *)
 
-  Example mclosed_const_at (c : R) (p : M) (v : Fin 0 -> tangent_space psi Vc p)
+  Example mclosed_const_at `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{A : !IsSmoothAtlas Uc phi psi Vc} (c : R) (p : M) (v : Fin 0 -> tangent_space psi Vc p)
     : (mclosed_const c).1 p v = c
     := idpath.
 
   (** On a nonempty manifold, distinct constants have distinct classes. *)
-  Theorem mderham_const_inj (p : M) (c d : R)
+  Theorem mderham_const_inj `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{A : !IsSmoothAtlas Uc phi psi Vc} (p : M) (c d : R)
     (h : class_of (mcohomologous 0) (mclosed_const c)
          = class_of (mcohomologous 0) (mclosed_const d))
     : c = d.
@@ -164,5 +175,3 @@ Section MDeRham.
   Qed.
 
 End MDeRham.
-
-End Classical.

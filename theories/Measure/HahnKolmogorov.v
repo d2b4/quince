@@ -42,11 +42,6 @@ From Quince.Measure Require Import ExtendedArith SigmaAlgebra FiniteMeasure Exte
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section Covers.
 
   Context {X : Type} (A : (X -> HProp) -> Type)
@@ -60,20 +55,22 @@ Section Covers.
   Example algebra_cover_at (E : X -> HProp) (F : nat -> X -> HProp)
     : IsAlgebraCover E F = ((forall n, A (F n)) * subset E (sup F))%type := idpath.
 
-  Definition hk_outer (E : X -> HProp) : ennreal
+  Definition hk_outer `{lem : ExcludedMiddle} `{ua : Univalence} (E : X -> HProp) : ennreal
     := sup_set (fun a => forall F, IsAlgebraCover E F -> a ≤ esum (fun n => mu0 (F n))).
 
-  Lemma hk_outer_le_cover (E : X -> HProp) (F : nat -> X -> HProp) (c : IsAlgebraCover E F)
+  Lemma hk_outer_le_cover `{lem : ExcludedMiddle} `{ua : Univalence}
+      (E : X -> HProp) (F : nat -> X -> HProp) (c : IsAlgebraCover E F)
     : hk_outer E ≤ esum (fun n => mu0 (F n)).
   Proof. apply sup_set_le. intros a h. exact (h F c). Qed.
 
-  Lemma le_hk_outer (E : X -> HProp) (t : ennreal)
+  Lemma le_hk_outer `{lem : ExcludedMiddle} `{ua : Univalence} (E : X -> HProp) (t : ennreal)
     (h : forall F, IsAlgebraCover E F -> t ≤ esum (fun n => mu0 (F n)))
     : t ≤ hk_outer E.
   Proof. exact (le_sup_set _ t h). Qed.
 
   (** A finite [hk_outer E] is approached by covers within any [ε]. *)
-  Lemma hk_outer_approx (E : X -> HProp) (fE : hk_outer E <> infty) (eps : R) (pe : 0 < eps)
+  Lemma hk_outer_approx `{lem : ExcludedMiddle} `{ua : Univalence}
+      (E : X -> HProp) (fE : hk_outer E <> infty) (eps : R) (pe : 0 < eps)
     : merely {F : nat -> X -> HProp
               & (IsAlgebraCover E F * (esum (fun n => mu0 (F n)) ≤ hk_outer E + of_real eps))%type}.
   Proof.
@@ -86,7 +83,8 @@ Section Covers.
 
   (** * 2. An outer measure *)
 
-  Lemma hk_outer_mono (E E' : X -> HProp) (p : subset E E') : hk_outer E ≤ hk_outer E'.
+  Lemma hk_outer_mono `{lem : ExcludedMiddle} `{ua : Univalence}
+      (E E' : X -> HProp) (p : subset E E') : hk_outer E ≤ hk_outer E'.
   Proof.
     apply le_hk_outer. intros F [aF c].
     exact (hk_outer_le_cover E F (aF, fun x u => c x (p x u))).
@@ -104,7 +102,8 @@ Section Covers.
     refine (tr ((k + tri (k + j))%nat; _)). rewrite (diag_pair_surjective k j). exact oj.
   Qed.
 
-  Lemma diag_partial_le (u : nat -> nat -> ennreal) (b : nat -> ennreal)
+  Lemma diag_partial_le `{lem : ExcludedMiddle} `{ua : Univalence}
+      (u : nat -> nat -> ennreal) (b : nat -> ennreal)
     (row : forall k, esum (u k) ≤ b k) (N : nat)
     : sum_range (fun m => u (fst (diag_pair m)) (snd (diag_pair m))) N ≤ sum_range b (S N).
   Proof.
@@ -119,7 +118,8 @@ Section Covers.
 
   Context `{HasTrChoice 0 nat} (hA : forall U, IsHProp (A U)).
 
-  Theorem hk_outer_sigma_subadditive (U : nat -> X -> HProp) (t : ennreal)
+  Theorem hk_outer_sigma_subadditive `{lem : ExcludedMiddle} `{ua : Univalence}
+      (U : nat -> X -> HProp) (t : ennreal)
     (h : forall n, sum_range (fun k => hk_outer (U k)) n ≤ t)
     : hk_outer (sup U) ≤ t.
   Proof.
@@ -146,7 +146,8 @@ Section Covers.
   (** The laws ask of [A] and [μ₀] only that membership is a
       proposition, [A ⊥] and [μ₀ ⊥ = 0], so [SemiringExtension] uses
       them for semirings. *)
-  Lemma isoutermeasure_hk_outer_of (ab : A ⊥) (mb : mu0 ⊥ = 0) : IsOuterMeasure hk_outer.
+  Lemma isoutermeasure_hk_outer_of `{lem : ExcludedMiddle} `{ua : Univalence}
+      (ab : A ⊥) (mb : mu0 ⊥ = 0) : IsOuterMeasure hk_outer.
   Proof.
     snapply Build_IsOuterMeasure.
     - apply (antisymmetry (≤)); [| exact (zero_le _)].
@@ -160,8 +161,7 @@ End Covers.
 
 Section HahnKolmogorov.
 
-  Context {X : Type} (A : (X -> HProp) -> Type)
-    `{!IsSetAlgebra A} (mu0 : (X -> HProp) -> ennreal) `{!IsPreMeasure A mu0}.
+  Context {X : Type} (A : (X -> HProp) -> Type) `{!IsSetAlgebra A} (mu0 : (X -> HProp) -> ennreal).
 
   Local Notation hk_outer := (hk_outer A mu0).
   Local Notation IsAlgebraCover := (IsAlgebraCover A).
@@ -170,7 +170,8 @@ Section HahnKolmogorov.
 
   (** [μ₀] on a member of [A] covered by [E, ⊥, ⊥, ...]; [hk_outer] is
       [μ₀] on [A]. *)
-  Theorem hk_outer_algebra (E : X -> HProp) (aE : A E) : hk_outer E = mu0 E.
+  Theorem hk_outer_algebra `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsPreMeasure0 : !IsPreMeasure A mu0} (E : X -> HProp) (aE : A E) : hk_outer E = mu0 E.
   Proof.
     apply (antisymmetry (≤)).
     - refine (transitivity (hk_outer_le_cover A mu0 E (seq_two E ⊥)
@@ -181,14 +182,18 @@ Section HahnKolmogorov.
     - apply (le_hk_outer A mu0). intros F [aF c]. exact (premeasure_countable_subadditive A mu0 E aE F aF c).
   Qed.
 
-  Example hk_outer_bot : hk_outer ⊥ = 0 := hk_outer_algebra ⊥ setalg_bot @ premeasure_bot.
+  Example hk_outer_bot `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsPreMeasure0 : !IsPreMeasure A mu0}
+      : hk_outer ⊥ = 0 := hk_outer_algebra ⊥ setalg_bot @ premeasure_bot.
 
   Context `{HasTrChoice 0 nat}.
 
-  Global Instance isoutermeasure_hk_outer : IsOuterMeasure hk_outer
+  Global Instance isoutermeasure_hk_outer `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsPreMeasure0 : !IsPreMeasure A mu0} : IsOuterMeasure hk_outer
     := isoutermeasure_hk_outer_of A mu0 setalg_hprop setalg_bot premeasure_bot.
 
-  Lemma algebra_cover_meet (T E : X -> HProp) (aE : A E) (F : nat -> X -> HProp)
+  Lemma algebra_cover_meet `{lem : ExcludedMiddle} `{ua : Univalence}
+      (T E : X -> HProp) (aE : A E) (F : nat -> X -> HProp)
     (c : IsAlgebraCover T F)
     : IsAlgebraCover (T ⊓ E) (fun n => F n ⊓ E).
   Proof.
@@ -196,7 +201,8 @@ Section HahnKolmogorov.
     intros x [t e]. pose proof (snd c x t) as w. strip_truncations. exact (tr (w.1; (w.2, e))).
   Qed.
 
-  Theorem caratheodory_of_algebra (E : X -> HProp) (aE : A E) : caratheodory hk_outer E.
+  Theorem caratheodory_of_algebra `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsPreMeasure0 : !IsPreMeasure A mu0} (E : X -> HProp) (aE : A E) : caratheodory hk_outer E.
   Proof.
     refine (caratheodory_of_ge hk_outer E _). intro T.
     assert (cases : (hk_outer T <> infty) + (hk_outer T = infty)).
@@ -214,7 +220,8 @@ Section HahnKolmogorov.
 
   (** * 4. The extension *)
 
-  Theorem hahn_kolmogorov
+  Theorem hahn_kolmogorov `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsPreMeasure0 : !IsPreMeasure A mu0}
     : (IsMeasure (X := X) (H := caratheodory hk_outer) hk_outer
        * (forall E, A E -> caratheodory hk_outer E * (hk_outer E = mu0 E)))%type.
   Proof.
@@ -222,7 +229,8 @@ Section HahnKolmogorov.
            fun E aE => (caratheodory_of_algebra E aE, hk_outer_algebra E aE)).
   Qed.
 
-  Corollary caratheodory_generated (E : X -> HProp) (g : measurable_generated A E)
+  Corollary caratheodory_generated `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsPreMeasure0 : !IsPreMeasure A mu0} (E : X -> HProp) (g : measurable_generated A E)
     : caratheodory hk_outer E.
   Proof.
     exact (@generated_least X A (caratheodory hk_outer) (issigmaalgebra_caratheodory hk_outer)
@@ -230,12 +238,12 @@ Section HahnKolmogorov.
   Qed.
 
   (** Tao's Theorem 1.7.8 on the σ-algebra [A] generates. *)
-  Corollary ismeasure_hk_generated : IsMeasure (X := X) (H := (measurable_generated A)) hk_outer.
+  Corollary ismeasure_hk_generated `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsPreMeasure0 : !IsPreMeasure A mu0}
+      : IsMeasure (X := X) (H := (measurable_generated A)) hk_outer.
   Proof.
     exact (ismeasure_sub (caratheodory hk_outer) (measurable_generated A) hk_outer
              caratheodory_generated (ismeasure_caratheodory hk_outer)).
   Qed.
 
 End HahnKolmogorov.
-
-End Classical.

@@ -153,7 +153,7 @@ Section HalfD.
       { intro l. exact (smooth_family_spec U oU _ (issmoothon_isckon U _ (sU l)) 2). }
       set (Jac := fun z : vec => (fun l c => Pt l [c] z) : matrix (R := R) n.+1 n.+1).
       assert (into : MapsInto U W1 G) by exact (fun z uz => snd (fst uz)).
-      pose proof (isformpartialson_pullback U oU W1 oW1 G into Pt hPt F1 P1 fF1 hP1) as hPb.
+      pose proof (isformpartialson_pullback U oU W1 oW1 G into Pt F1 P1 fF1 hPt hP1) as hPb.
       set (Pb := pullback_partials G Pt F1 P1) in hPb.
       assert (hE : IsHalfExtension (Vc i) (w i) y U (pullback G Jac F1) Pb).
       { refine ((oU, uy), ((isformon_pullback U W1 G Jac into F1 fF1, hPb), _)).
@@ -183,7 +183,7 @@ Section HalfD.
         exact (tr (G; (s; (ps, (fun q hq aq => eG _ (hs' q hq) aq, dG))))). }
       unfold half_d.
       rewrite (half_ext_deriv_value (Vc i) (oV i) (w i) (hs i) y (fst hy) U _ Pb hE).
-      rewrite (pullback_ext_deriv_on U oU W1 oW1 G into Pt hPt F1 P1 fF1 hP1 Pb hPb y uy).
+      rewrite (pullback_ext_deriv_on U oU W1 oW1 G into Pt F1 P1 fF1 hPt hP1 Pb hPb y uy).
       rewrite (half_ext_deriv_value (Vc j) (oV j) (w j) (hs j) _ vj W1 F1 _
                  (ishalfextension_smooth_at h1)).
       unfold pullback. rewrite Gy.

@@ -70,7 +70,7 @@ Section PicardBounds.
 
   Local Notation G := (integrand a b hab f).
   Local Notation P := (picard_int a b hab f cf).
-  Local Notation K := (picard a b hab f cf x0).
+  Local Notation K := (picard a b hab f x0 cf).
 
   (** * 1. Integrals of the integrand *)
 
@@ -187,7 +187,7 @@ Section FixedPoint.
   Local Notation dI := (sub_dist Rdist (closed_interval a b)).
   Local Notation C := (CMap dI (inner_norm (dot (n := n)))).
   Local Notation P := (picard_int a b hab f cf).
-  Local Notation K := (picard a b hab f cf x0).
+  Local Notation K := (picard a b hab f x0 cf).
 
   Definition picard_sol (x : C) (s : R) : fvec (R := R) n := x0 + P x s.
 

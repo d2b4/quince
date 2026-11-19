@@ -40,11 +40,6 @@ From Quince.Differential Require Import Forms FormPartials FormSums Pullback Pul
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** Two [fsum]s over [R] that differ only in the proof that [R] is a
     commutative monoid are equal. *)
 Local Ltac fsum_instance :=
@@ -61,7 +56,8 @@ Section FormApply.
       [U] into a set [V] on which [θ] is multilinear, [f] and the
       entries of [X] are continuous at [y], and the coefficients of [θ]
       on the standard basis are continuous at [f y]. *)
-  Lemma continuous_at_form_apply {n m k : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
+  Lemma continuous_at_form_apply `{lem : ExcludedMiddle} `{ua : Univalence}
+      {n m k : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
     (V : fvec (R := R) m -> HProp) (theta : form m k)
     (htheta : forall p, V p -> IsMultilinear (R := R) (M := fun _ => fvec (R := R) m) (theta p))
     (f : fvec (R := R) n -> fvec (R := R) m) (hf : MapsInto U V f)
@@ -94,7 +90,8 @@ Section FormApply.
 
   (** A coefficient of a form of class [C¹] on an open [U] is
       continuous at each point of [U]. *)
-  Lemma continuous_at_form_coeff_on {n k : nat} (U : fvec (R := R) n -> HProp)
+  Lemma continuous_at_form_coeff_on `{lem : ExcludedMiddle} `{ua : Univalence}
+      {n k : nat} (U : fvec (R := R) n -> HProp)
     (oU : IsOpenVec U) (w : form n k) (P : list (Fin n) -> form n k)
     (hP : IsFormPartialsOn U 1 w P) (u : Fin k -> fvec (R := R) n) (y : fvec (R := R) n)
     (uy : U y)
@@ -114,15 +111,10 @@ End FormApply.
 
 Section PullbackPartials.
 
-  Context `{Funext} {n m k : nat}
-    (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
-    (V : fvec (R := R) m -> HProp) (oV : IsOpenVec V)
-    (phi : fvec (R := R) n -> fvec (R := R) m) (hphi : MapsInto U V phi)
-    (Pphi : Fin m -> list (Fin n) -> fvec (R := R) n -> R)
-    (hPphi : forall i, prod (IsIteratedPartialsOn U 2 (fun y => phi y i) (Pphi i))
-                            (PartialsContinuousOn U 2 (Pphi i)))
-    (w : form m k) (Pw : list (Fin m) -> form m k) (hw : IsFormOn V w)
-    (hPw : IsFormPartialsOn V 1 w Pw).
+  Context `{Funext} {n m k : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
+    (V : fvec (R := R) m -> HProp) (oV : IsOpenVec V) (phi : fvec (R := R) n -> fvec (R := R) m)
+    (hphi : MapsInto U V phi) (Pphi : Fin m -> list (Fin n) -> fvec (R := R) n -> R) (w : form m k)
+    (Pw : list (Fin m) -> form m k) (hw : IsFormOn V w).
 
   (** The Jacobian read from the partials of [φ], and [H_j], the
       partials of [u ↦ J · u] along [j], as in PullbackExtDeriv. *)
@@ -144,16 +136,22 @@ Section PullbackPartials.
 
   (** The coefficients of [w] and of its partials, and [φ], [J] and
       [H_j], are continuous where they should be. *)
-  Local Lemma continuous_w_coeff (u : Fin k -> fvec (R := R) m) (p : fvec (R := R) m) (vp : V p)
+  Local Lemma continuous_w_coeff `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hPw : IsFormPartialsOn V 1 w Pw)
+      (u : Fin k -> fvec (R := R) m) (p : fvec (R := R) m) (vp : V p)
     : continuous_at_vec (fun q (_ : Fin 1) => w q u) p.
   Proof. exact (continuous_at_form_coeff_on V oV w Pw hPw u p vp). Qed.
 
-  Local Lemma continuous_Pw_coeff (l : Fin m) (u : Fin k -> fvec (R := R) m)
+  Local Lemma continuous_Pw_coeff `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hPw : IsFormPartialsOn V 1 w Pw) (l : Fin m) (u : Fin k -> fvec (R := R) m)
     (p : fvec (R := R) m) (vp : V p)
     : continuous_at_vec (fun q (_ : Fin 1) => Pw [l] q u) p.
   Proof. exact (continuous_at_vec_coord _ p l (snd (hPw u) nil _ p vp)). Qed.
 
-  Local Lemma continuous_phi (y : fvec (R := R) n) (uy : U y) : continuous_at_vec phi y.
+  Local Lemma continuous_phi `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hPphi : forall i, prod (IsIteratedPartialsOn U 2 (fun y => phi y i) (Pphi i))
+                            (PartialsContinuousOn U 2 (Pphi i)))
+      (y : fvec (R := R) n) (uy : U y) : continuous_at_vec phi y.
   Proof.
     refine (continuous_of_partials_on U oU phi Jac _ _ y uy).
     - intros x ux i c.
@@ -162,7 +160,10 @@ Section PullbackPartials.
     - intros x ux i. exact (snd (hPphi i) nil _ x ux).
   Qed.
 
-  Local Lemma continuous_Jac_apply (y : fvec (R := R) n) (uy : U y) (u : fvec (R := R) n)
+  Local Lemma continuous_Jac_apply `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hPphi : forall i, prod (IsIteratedPartialsOn U 2 (fun y => phi y i) (Pphi i))
+                            (PartialsContinuousOn U 2 (Pphi i)))
+      (y : fvec (R := R) n) (uy : U y) (u : fvec (R := R) n)
     (i : Fin m)
     : continuous_at_vec (fun z (_ : Fin 1) => matrix_apply (Jac z) u i) y.
   Proof.
@@ -173,7 +174,10 @@ Section PullbackPartials.
              (continuous_at_vec_const _ y)).
   Qed.
 
-  Local Lemma continuous_hess (y : fvec (R := R) n) (uy : U y) (j : Fin n) (u : fvec (R := R) n)
+  Local Lemma continuous_hess `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hPphi : forall i, prod (IsIteratedPartialsOn U 2 (fun y => phi y i) (Pphi i))
+                            (PartialsContinuousOn U 2 (Pphi i)))
+      (y : fvec (R := R) n) (uy : U y) (j : Fin n) (u : fvec (R := R) n)
     (i : Fin m)
     : continuous_at_vec (fun z (_ : Fin 1) => hess j z u i) y.
   Proof.
@@ -185,13 +189,16 @@ Section PullbackPartials.
   Qed.
 
   (** [φ* w] is of class [C¹] on [U], with partials [pullback_partials]. *)
-  Theorem isformpartialson_pullback
+  Theorem isformpartialson_pullback `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hPphi : forall i, prod (IsIteratedPartialsOn U 2 (fun y => phi y i) (Pphi i))
+                            (PartialsContinuousOn U 2 (Pphi i)))
+      (hPw : IsFormPartialsOn V 1 w Pw)
     : IsFormPartialsOn U 1 (pullback phi Jac w) pullback_partials.
   Proof.
     intro v. split; [split|].
     - intros y _. reflexivity.
     - intros [| j u] hu y uy i.
-      + exact (rpartial_pullback_at U oU V oV phi hphi Pphi hPphi w Pw hw hPw y uy i v).
+      + exact (rpartial_pullback_at U oU V oV phi hphi Pphi w Pw hw hPphi hPw y uy i v).
       + destruct (not_lt_zero_r _ (leq_pred' hu)).
     - intros [| j u] hu y uy; [| destruct (not_lt_zero_r _ (leq_pred' hu))].
       apply continuous_at_vec_of_coords. intro i.
@@ -209,19 +216,19 @@ Section PullbackPartials.
         refine (continuous_at_form_apply U oU V (Pw [l])
                   (fun p vp => fst (isformon_partials V oV 1 w Pw hw hPw [l] (leq_refl _) p vp))
                   phi hphi (fun z b => matrix_apply (Jac z) (v b)) y uy
-                  (fun g => continuous_Pw_coeff l _ _ (hphi y uy)) (continuous_phi y uy) _).
-        intros b r. exact (continuous_Jac_apply y uy (v b) r).
+                  (fun g => (continuous_Pw_coeff hPw) l _ _ (hphi y uy)) (continuous_phi hPphi y uy) _).
+        intros b r. exact (continuous_Jac_apply hPphi y uy (v b) r).
       + refine (continuous_at_vec_sum _ y _). intro a.
         refine (continuous_at_form_apply U oU V w (fun p vp => fst (hw p vp)) phi hphi
                   (fun z => update (fun b => matrix_apply (Jac z) (v b)) a (hess i z (v a))) y uy
-                  (fun g => continuous_w_coeff _ _ (hphi y uy)) (continuous_phi y uy) _).
+                  (fun g => (continuous_w_coeff hPw) _ _ (hphi y uy)) (continuous_phi hPphi y uy) _).
         intros b r. destruct (dec_paths a b) as [p | np].
         * destruct p.
-          refine (transport (fun F => continuous_at_vec F y) _ (continuous_hess y uy i (v a) r)).
+          refine (transport (fun F => continuous_at_vec F y) _ (continuous_hess hPphi y uy i (v a) r)).
           apply path_forall; intro z. apply path_forall; intros _.
           exact (ap10 (update_same (fun _ => fvec (R := R) m) _ a _) r)^.
         * refine (transport (fun F => continuous_at_vec F y) _
-                    (continuous_Jac_apply y uy (v b) r)).
+                    (continuous_Jac_apply hPphi y uy (v b) r)).
           apply path_forall; intro z. apply path_forall; intros _.
           exact (ap10 (update_other (fun _ => fvec (R := R) m) _ a b _ np) r)^.
   Qed.
@@ -236,5 +243,3 @@ Example pullback_partials_nil {n m k : nat} (phi : fvec (R := R) n -> fvec (R :=
   (Pw : list (Fin m) -> form m k)
   : pullback_partials phi Pphi w Pw nil = pullback phi (fun x i j => Pphi i [j] x) w.
 Proof. reflexivity. Qed.
-
-End Classical.

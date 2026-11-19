@@ -46,11 +46,6 @@ From Quince.Differential Require Import Forms FormPartials ExtDeriv Pullback For
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** Two [fsum]s over [R] that differ only in the proof that [R] is a
     commutative monoid are equal. *)
 Local Ltac fsum_instance :=
@@ -61,15 +56,10 @@ Local Ltac fsum_instance :=
 
 Section PullbackPartials.
 
-  Context `{Funext} {n m k : nat}
-    (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
-    (V : fvec (R := R) m -> HProp) (oV : IsOpenVec V)
-    (phi : fvec (R := R) n -> fvec (R := R) m) (hphi : MapsInto U V phi)
-    (Pphi : Fin m -> list (Fin n) -> fvec (R := R) n -> R)
-    (hPphi : forall i, prod (IsIteratedPartialsOn U 2 (fun y => phi y i) (Pphi i))
-                            (PartialsContinuousOn U 2 (Pphi i)))
-    (w : form m k) (Pw : list (Fin m) -> form m k) (hw : IsFormOn V w)
-    (hPw : IsFormPartialsOn V 1 w Pw).
+  Context `{Funext} {n m k : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
+    (V : fvec (R := R) m -> HProp) (oV : IsOpenVec V) (phi : fvec (R := R) n -> fvec (R := R) m)
+    (hphi : MapsInto U V phi) (Pphi : Fin m -> list (Fin n) -> fvec (R := R) n -> R) (w : form m k)
+    (Pw : list (Fin m) -> form m k) (hw : IsFormOn V w).
 
   (** [J], the Jacobian read from the partials of [φ], and [H_j], the
       partials of [u ↦ J · u] along [j]. *)
@@ -80,7 +70,10 @@ Section PullbackPartials.
 
   (** The partial of [φ* w] along [j] at [y] exists: it is the chain
       rule's sum plus the sum over the places with [H_j] in place [a]. *)
-  Lemma rpartial_pullback_at (y : fvec (R := R) n) (uy : U y) (j : Fin n)
+  Lemma rpartial_pullback_at `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hPphi : forall i, prod (IsIteratedPartialsOn U 2 (fun y => phi y i) (Pphi i))
+                            (PartialsContinuousOn U 2 (Pphi i)))
+      (hPw : IsFormPartialsOn V 1 w Pw) (y : fvec (R := R) n) (uy : U y) (j : Fin n)
     (v : Fin k -> fvec (R := R) n)
     : rpartial (fun z => pullback phi Jac w z v) y j
         (sum_fin m (fun l => Pphi l [j] y * pullback phi Jac (Pw [l]) y v)
@@ -174,7 +167,10 @@ Section PullbackPartials.
   Qed.
 
   (** So any partial of [φ* w] along [j] at [y] is that sum. *)
-  Lemma rpartial_pullback (y : fvec (R := R) n) (uy : U y) (j : Fin n)
+  Lemma rpartial_pullback `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hPphi : forall i, prod (IsIteratedPartialsOn U 2 (fun y => phi y i) (Pphi i))
+                            (PartialsContinuousOn U 2 (Pphi i)))
+      (hPw : IsFormPartialsOn V 1 w Pw) (y : fvec (R := R) n) (uy : U y) (j : Fin n)
     (v : Fin k -> fvec (R := R) n) (q : R)
     (hq : rpartial (fun z => pullback phi Jac w z v) y j q)
     : q = sum_fin m (fun l => Pphi l [j] y * pullback phi Jac (Pw [l]) y v)
@@ -182,13 +178,16 @@ Section PullbackPartials.
                                   (update (fun b => matrix_apply (Jac y) (v b)) a (hess j y (v a)))).
   Proof.
     exact (rpartial_unique_on U oU _ _ y uy j q _ (fun _ _ => idpath) hq
-             (rpartial_pullback_at y uy j v)).
+             (rpartial_pullback_at hPphi hPw y uy j v)).
   Qed.
 
   (** * 2. The second partials cancel *)
 
   (** The terms with second partials of [φ] cancel in [d]. *)
-  Lemma ext_deriv_hess (y : fvec (R := R) n) (uy : U y)
+  Lemma ext_deriv_hess `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hPphi : forall i, prod (IsIteratedPartialsOn U 2 (fun y => phi y i) (Pphi i))
+                            (PartialsContinuousOn U 2 (Pphi i)))
+      (y : fvec (R := R) n) (uy : U y)
     : ext_deriv (fun j (_ : fvec (R := R) n) u =>
                    sum_fin k (fun a => w (phi y)
                      (update (fun b => matrix_apply (Jac y) (u b)) a (hess j y (u a))))) y
@@ -245,7 +244,10 @@ Section PullbackPartials.
 
   (** Sjamaar's Theorem 3.11: [d (φ* w) = φ* (d w)] at each point of [U],
       for any first partials [Q] of [φ* w]. *)
-  Theorem pullback_ext_deriv (Q : Fin n -> form n k) (y : fvec (R := R) n) (uy : U y)
+  Theorem pullback_ext_deriv `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hPphi : forall i, prod (IsIteratedPartialsOn U 2 (fun y => phi y i) (Pphi i))
+                            (PartialsContinuousOn U 2 (Pphi i)))
+      (hPw : IsFormPartialsOn V 1 w Pw) (Q : Fin n -> form n k) (y : fvec (R := R) n) (uy : U y)
     (hQ : forall v j, rpartial (fun z => pullback phi Jac w z v) y j (Q j y v))
     : ext_deriv Q y = pullback phi Jac (ext_deriv (fun l => Pw [l])) y.
   Proof.
@@ -255,9 +257,9 @@ Section PullbackPartials.
            sum_fin k (fun a => w (phi y)
              (update (fun b => matrix_apply (Jac y) (u b)) a (hess j y (u a))))).
     rewrite (ext_deriv_at Q (fun j x u => Q1 j x u + Q2 j x u) y).
-    2: { intro j. apply path_forall. intro u. exact (rpartial_pullback y uy j u _ (hQ u j)). }
+    2: { intro j. apply path_forall. intro u. exact (rpartial_pullback hPphi hPw y uy j u _ (hQ u j)). }
     apply path_forall. intro v.
-    rewrite ext_deriv_plus, (ext_deriv_hess y uy). cbv beta.
+    rewrite ext_deriv_plus, (ext_deriv_hess hPphi y uy). cbv beta.
     transitivity (ext_deriv Q1 y v); [cring_paths |].
     unfold ext_deriv at 1, wedge, Q1.
     rewrite (sum_fin_ext n _ (fun j => sum_fin m (fun l =>
@@ -269,15 +271,16 @@ Section PullbackPartials.
   Qed.
 
   (** The same for a family [P] of partials of [φ* w] on [U]. *)
-  Corollary pullback_ext_deriv_on (P : list (Fin n) -> form n k)
+  Corollary pullback_ext_deriv_on `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hPphi : forall i, prod (IsIteratedPartialsOn U 2 (fun y => phi y i) (Pphi i))
+                            (PartialsContinuousOn U 2 (Pphi i)))
+      (hPw : IsFormPartialsOn V 1 w Pw) (P : list (Fin n) -> form n k)
     (hP : IsFormPartialsOn U 1 (pullback phi Jac w) P) (y : fvec (R := R) n) (uy : U y)
     : ext_deriv (fun j => P [j]) y = pullback phi Jac (ext_deriv (fun l => Pw [l])) y.
   Proof.
-    apply pullback_ext_deriv; [exact uy |]. intros v j.
+    apply (pullback_ext_deriv hPphi hPw); [exact uy |]. intros v j.
     exact (rpartial_eq_on U oU (fun z => P nil z v) _ y uy j _ (fst (fst (hP v)))
              (snd (fst (hP v)) nil _ y uy j)).
   Qed.
 
 End PullbackPartials.
-
-End Classical.

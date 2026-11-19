@@ -55,11 +55,6 @@ From Quince.DeepLearning Require Import LossRisk MaxMargin ImplicitBias Residual
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance isinnerproduct_dot.
 
 (** * 1. Gradient descent on any loss *)
@@ -67,7 +62,8 @@ Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 (** The residual [r(t) = w(t+1) - ŵ ln (t+1) - w̃] of eq. 21 for the
     gradient-descent iterates of the risk of a loss with derivative
     [dl], the index shifted by one. *)
-Definition loss_residual {d N : nat} (X : Fin N -> fvec (R := R) d) (dl : R -> R) (L : R)
+Definition loss_residual `{lem : ExcludedMiddle} `{ua : Univalence}
+    {d N : nat} (X : Fin N -> fvec (R := R) d) (dl : R -> R) (L : R)
   (w0 wh wt : fvec (R := R) d) (t : nat) : fvec (R := R) d
   := gd_iter L (loss_grad X dl) w0 (S t) - (scalar (ln (INR (S t))) wh + wt).
 
@@ -79,12 +75,12 @@ Section Loss.
   Local Notation w := (gd_iter L (loss_grad X dl) w0).
   Local Notation r := (loss_residual X dl L w0 wh wt).
 
-  Example loss_residual_at (t : nat)
+  Example loss_residual_at `{lem : ExcludedMiddle} `{ua : Univalence} (t : nat)
     : r t = gd_iter L (loss_grad X dl) w0 (S t) - (scalar (ln (INR (S t))) wh + wt)
     := idpath.
 
   (** [r(t+1) - r(t) = -∇L(w(t+1))/L - ŵ (ln (t+2) - ln (t+1))]. *)
-  Lemma loss_residual_step (t : nat)
+  Lemma loss_residual_step `{lem : ExcludedMiddle} `{ua : Univalence} (t : nat)
     : r (S t) - r t
       = scalar (- / L) (loss_grad X dl (w (S t)))
         + scalar (- (ln (INR (S (S t))) - ln (INR (S t)))) wh.
@@ -100,7 +96,8 @@ Section Loss.
 
   (** [⟨ŵ, ∇L(v)⟩ ≤ 0] when [ℓ' ≤ 0] and every margin of [ŵ] is
       nonnegative: eq. 32. *)
-  Lemma dot_wh_loss_grad_nonpos (hdl : forall u, dl u ≤ 0) (hwh : forall i, 0 ≤ dot (X i) wh)
+  Lemma dot_wh_loss_grad_nonpos `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hdl : forall u, dl u ≤ 0) (hwh : forall i, 0 ≤ dot (X i) wh)
     (v : fvec (R := R) d)
     : dot wh (loss_grad X dl v) ≤ 0.
   Proof.
@@ -115,7 +112,8 @@ Section Loss.
   Qed.
 
   (** [‖r(t+1) - r(t)‖² ≤ ‖∇L(w(t+1))‖²/L² + ‖ŵ‖²/(t+1)²]: eq. 31. *)
-  Lemma loss_residual_inc_le (h0 : 0 < L) (hdl : forall u, dl u ≤ 0)
+  Lemma loss_residual_inc_le `{lem : ExcludedMiddle} `{ua : Univalence}
+      (h0 : 0 < L) (hdl : forall u, dl u ≤ 0)
     (hwh : forall i, 0 ≤ dot (X i) wh) (t : nat)
     : dot (r (S t) - r t) (r (S t) - r t)
       ≤ / L * / L * dot (loss_grad X dl (w (S t))) (loss_grad X dl (w (S t)))
@@ -145,7 +143,7 @@ Section Loss.
   (** For a nonnegative [L]-smooth risk [f] with gradient [∇L], the
       squared increments sum to at most [2 f(w(0))/L + ‖ŵ‖² s], with
       [s = Σ 1/k²]: eq. 34. *)
-  Lemma loss_residual_inc_sum (f : fvec (R := R) d -> R)
+  Lemma loss_residual_inc_sum `{lem : ExcludedMiddle} `{ua : Univalence} (f : fvec (R := R) d -> R)
     (hf : IsSmoothVec L f (loss_grad X dl)) (f0 : forall v, 0 ≤ f v) (h0 : 0 < L)
     (hdl : forall u, dl u ≤ 0) (hwh : forall i, 0 ≤ dot (X i) wh) (s : R)
     (hs : infinite_sum (fun k => / (INR (S k) * INR (S k))) s) (T : nat)
@@ -178,13 +176,14 @@ Section Loss.
     rewrite e in k4. linarith.
   Qed.
 
-  Context (f : fvec (R := R) d -> R) (hf : IsSmoothVec L f (loss_grad X dl))
-    (f0 : forall v, 0 ≤ f v) (h0 : 0 < L) (hdl : forall u, dl u ≤ 0) (hwh : IsMaxMargin X wh).
+  Context (f : fvec (R := R) d -> R) (hf : IsSmoothVec L f (loss_grad X dl)) (f0 : forall v, 0 ≤ f v)
+    (h0 : 0 < L) (hdl : forall u, dl u ≤ 0).
 
   (** Theorem 9's bounded residual from eq. 27 in summable form: if
       [⟨r(t+1) - r(t), r(t)⟩ ≤ g(t)] and the partial sums of [g] are
       bounded, then so is [‖r(t)‖²] (eqs. 34-36). *)
-  Theorem loss_residual_sq_bounded (g : nat -> R) (F : R) (hg : forall T, sum_range g T ≤ F)
+  Theorem loss_residual_sq_bounded `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hwh : IsMaxMargin X wh) (g : nat -> R) (F : R) (hg : forall T, sum_range g T ≤ F)
     (hin : forall t, dot (r (S t) - r t) (r t) ≤ g t)
     : {C : R & forall t, dot (r t) (r t) ≤ C}.
   Proof.
@@ -196,19 +195,21 @@ Section Loss.
   Qed.
 
   (** The same, as [‖w(t) - ŵ ln t - w̃‖ ≤ C] for [t ≥ 1]. *)
-  Theorem loss_residual_bounded (g : nat -> R) (F : R) (hg : forall T, sum_range g T ≤ F)
+  Theorem loss_residual_bounded `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hwh : IsMaxMargin X wh) (g : nat -> R) (F : R) (hg : forall T, sum_range g T ≤ F)
     (hin : forall t, dot (r (S t) - r t) (r t) ≤ g t)
     : {C : R & forall t : nat, (1 <= t)%nat ->
         norm sqrt (w t - (scalar (ln (INR t)) wh + wt)) ≤ C}.
   Proof.
-    destruct (loss_residual_sq_bounded g F hg hin) as [C hC].
+    destruct (loss_residual_sq_bounded hwh g F hg hin) as [C hC].
     exists (1 + C). intros [|t] ht; [destruct (not_lt_zero_r 0 ht)|].
     exact (norm_le_of_sq_le (r t) C (hC t)).
   Qed.
 
   (** With one point, a residual bounded by [C] gives the direction
       [w(t)/‖w(t)‖ → ŵ/‖ŵ‖], with [‖w̃‖] folded into the constant. *)
-  Theorem loss_direction_of_bounded (i0 : Fin N) (C : R)
+  Theorem loss_direction_of_bounded `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hwh : IsMaxMargin X wh) (i0 : Fin N) (C : R)
     (hC : forall t : nat, (1 <= t)%nat -> norm sqrt (w t - (scalar (ln (INR t)) wh + wt)) ≤ C)
     (eps : R) (he : 0 < eps)
     : merely {T : nat & forall t, (T <= t)%nat ->
@@ -229,14 +230,15 @@ Section Loss.
   Qed.
 
   (** The direction from eq. 27 in summable form. *)
-  Theorem loss_direction_of_inner (i0 : Fin N) (g : nat -> R) (F : R)
+  Theorem loss_direction_of_inner `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hwh : IsMaxMargin X wh) (i0 : Fin N) (g : nat -> R) (F : R)
     (hg : forall T, sum_range g T ≤ F) (hin : forall t, dot (r (S t) - r t) (r t) ≤ g t)
     (eps : R) (he : 0 < eps)
     : merely {T : nat & forall t, (T <= t)%nat ->
         norm sqrt (scalar (/ norm sqrt (w t)) (w t) - scalar (/ norm sqrt wh) wh) < eps}.
   Proof.
-    destruct (loss_residual_bounded g F hg hin) as [C hC].
-    exact (loss_direction_of_bounded i0 C hC eps he).
+    destruct (loss_residual_bounded hwh g F hg hin) as [C hC].
+    exact (loss_direction_of_bounded hwh i0 C hC eps he).
   Qed.
 
 End Loss.
@@ -253,7 +255,7 @@ Section Points.
 
   (** [⟨xᵢ, w(t+1)⟩ = zᵢ + ⟨xᵢ, ŵ⟩ ln τ + ⟨xᵢ, w̃⟩], with
       [zᵢ = ⟨xᵢ, r(t)⟩] and [τ = t + 1]. *)
-  Lemma loss_margin_split (t : nat) (i : Fin N)
+  Lemma loss_margin_split `{lem : ExcludedMiddle} `{ua : Univalence} (t : nat) (i : Fin N)
     : dot (X i) (w (S t)) = dot (X i) (r t) + ln (INR (S t)) * dot (X i) wh + dot (X i) wt.
   Proof.
     assert (e : w (S t) = r t + scalar (ln (INR (S t))) wh + wt).
@@ -266,7 +268,8 @@ Section Points.
 
   (** Eq. 41: when [ŵ = Σᵢ βᵢ xᵢ], [⟨r(t+1) - r(t), r(t)⟩] is a sum
       over the points. *)
-  Lemma loss_inner_sum (hb : wh = fvec_rec N X beta) (t : nat)
+  Lemma loss_inner_sum `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hb : wh = fvec_rec N X beta) (t : nat)
     : dot (r (S t) - r t) (r t)
       = sum_fin N (fun i => - / L * dl (dot (X i) (w (S t))) * dot (X i) (r t)
           + - (ln (INR (S (S t))) - ln (INR (S t))) * (beta i * dot (X i) (r t))).
@@ -281,5 +284,3 @@ Section Points.
   Qed.
 
 End Points.
-
-End Classical.

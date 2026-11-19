@@ -47,11 +47,6 @@ From Quince.Topology Require Import Space Metric Compact CompleteMetric ClosedLi
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Points near the infimum are near each other *)
 
 Section Approx.
@@ -60,7 +55,8 @@ Section Approx.
     `{!IsInnerProduct V ip}.
 
   (** Two points of [C] close to the infimum are close to each other. *)
-  Lemma approx_close (C : V -> HProp) (cC : IsConvex R C) (x : V) (rho : R) (hr : 0 ≤ rho)
+  Lemma approx_close `{lem : ExcludedMiddle} `{ua : Univalence}
+      (C : V -> HProp) (cC : IsConvex R C) (x : V) (rho : R) (hr : 0 ≤ rho)
     (lb : forall z, C z -> rho ≤ inner_dist ip x z) (z z' : V) (cz : C z) (cz' : C z')
     (a b : R) (ha : 0 ≤ a) (ha1 : a ≤ 1) (hb : 0 ≤ b) (hb1 : b ≤ 1)
     (dz : inner_dist ip x z < rho + a) (dz' : inner_dist ip x z' < rho + b)
@@ -85,7 +81,8 @@ Section Approx.
 
   (** The bound of [approx_close] at [a = 1 / (m + 1)] and [b = 1 / (n + 1)] falls below
       any [e * e] for [m] and [n] large. *)
-  Lemma approx_bound (rho : R) (hr : 0 ≤ rho) (e : R) (he : 0 < e)
+  Lemma approx_bound `{lem : ExcludedMiddle} `{ua : Univalence}
+      (rho : R) (hr : 0 ≤ rho) (e : R) (he : 0 < e)
     : merely {N : nat & forall m n, (N <= m)%nat -> (N <= n)%nat
                         -> (2 * 2 * rho + 2) * (/ INR (S m) + / INR (S n)) < e * e}.
   Proof.
@@ -102,7 +99,8 @@ Section Approx.
   Qed.
 
   (** Points [u n] of [C] within [ρ + 1 / (n + 1)] of [x] form a Cauchy sequence. *)
-  Lemma approx_cauchy (C : V -> HProp) (cC : IsConvex R C) (x : V) (rho : R) (hr : 0 ≤ rho)
+  Lemma approx_cauchy `{lem : ExcludedMiddle} `{ua : Univalence}
+      (C : V -> HProp) (cC : IsConvex R C) (x : V) (rho : R) (hr : 0 ≤ rho)
     (lb : forall z, C z -> rho ≤ inner_dist ip x z) (u : nat -> V) (cu : forall n, C (u n))
     (du : forall n, inner_dist ip x (u n) < rho + / INR (S n))
     : IsCauchy (inner_dist ip) u.
@@ -125,19 +123,22 @@ End Approx.
 
 Section Exists.
 
-  Context `{Funext} `{HasTrChoice 0 nat} {V : Type}
-    `{Plus V, Zero V, Neg V, Scalar R V} (ip : V -> V -> R) `{!IsHilbert V ip}.
+  Context `{Funext} `{HasTrChoice 0 nat} {V : Type} `{Plus V} `{Zero V} `{Neg V} `{Scalar R V}
+    (ip : V -> V -> R).
 
-  #[local] Instance open_V : Open V := open_metric (inner_dist ip).
+  #[local] Instance open_V `{lem : ExcludedMiddle} `{ua : Univalence}
+      : Open V := open_metric (inner_dist ip).
 
   (** The distance from [x] to [C] is approached from above: DistSet's infimum at the
       inner-product distance. *)
-  Definition dist_inf (C : V -> HProp) (x : V) (ne : merely {z : V & C z})
+  Definition dist_inf `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsHilbert0 : !IsHilbert V ip} (C : V -> HProp) (x : V) (ne : merely {z : V & C z})
     : {rho : R & prod (prod (0 ≤ rho) (forall z, C z -> rho ≤ inner_dist ip x z))
                  (forall e, 0 < e -> merely {z : V & prod (C z) (inner_dist ip x z < rho + e)})}
     := dist_set_inf (inner_dist ip) C ne x.
 
-  Theorem nearest_point (C : V -> HProp) (cC : IsConvex R C) (kC : closed C)
+  Theorem nearest_point `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsHilbert0 : !IsHilbert V ip} (C : V -> HProp) (cC : IsConvex R C) (kC : closed C)
     (ne : merely {z : V & C z}) (x : V)
     : {y : V & IsNearest ip C x y}.
   Proof.
@@ -158,5 +159,3 @@ Section Exists.
   Qed.
 
 End Exists.
-
-End Classical.

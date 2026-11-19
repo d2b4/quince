@@ -43,27 +43,15 @@ From Quince.Optimization Require Import ConvexVec Smooth GradientDescentLinear S
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 (** * 1. Almost-sure convergence *)
 
 Section AlmostSure.
 
-  Context {Om : Type} `{IsSigmaAlgebra Om}
-    (P : (Om -> HProp) -> R) `{!IsProbabilityMeasure P}
-    {n : nat} (g : fvec (R := R) n -> fvec (R := R) n) (xs : fvec (R := R) n)
-    (X G : nat -> Om -> fvec (R := R) n)
-    (F : nat -> (Om -> HProp) -> Type) `{!IsFiltration F}
-    `{!IsConditionallyUnbiased P g X G F}
-    (gam : nat -> R) (hstep : forall t w, X (S t) w = X t w - scalar (gam t) (G t w))
-    (sigma2 : R)
-    (hvar : forall t A, F t A
-            -> sint (pmeasure P) A (fun w => dot (sgd_noise g X G t w) (sgd_noise g X G t w))
-               ≤ sigma2 * P A).
+  Context {Om : Type} `{IsSigmaAlgebra Om} (P : (Om -> HProp) -> R) {n : nat}
+    (g : fvec (R := R) n -> fvec (R := R) n) (xs : fvec (R := R) n)
+    (X G : nat -> Om -> fvec (R := R) n) (F : nat -> (Om -> HProp) -> Type) `{!IsFiltration F}
+    (gam : nat -> R) (hstep : forall t w, X (S t) w = X t w - scalar (gam t) (G t w)) (sigma2 : R).
 
   Local Notation pm := (pmeasure P).
   Local Notation D t := (fun w => dot (X t w - xs) (X t w - xs)).
@@ -71,19 +59,28 @@ Section AlmostSure.
   Context (hg0 : forall t, 0 ≤ gam t) (hs2 : 0 ≤ sigma2) (S2 : R)
     (hS2 : forall T, sum_range (fun t => gam t * gam t) T ≤ S2).
 
-  Lemma sgd_noise_sum_le (T : nat) : sum_range (fun t => gam t * gam t * sigma2) T ≤ S2 * sigma2.
+  Lemma sgd_noise_sum_le `{ua : Univalence}
+      (T : nat) : sum_range (fun t => gam t * gam t * sigma2) T ≤ S2 * sigma2.
   Proof.
     rewrite <- (sum_range_mult_r sigma2 (fun t => gam t * gam t) T).
     exact (Rmult_le_compat_r _ _ _ hs2 (hS2 T)).
   Qed.
 
-  Lemma isprocess_dist (hd : forall t, IsIntegrable pm (D t)) : IsProcess pm F (fun t => D t).
+  Lemma isprocess_dist `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsConditionallyUnbiased0 : !IsConditionallyUnbiased P g X G F}
+      (hd : forall t, IsIntegrable pm (D t)) : IsProcess pm F (fun t => D t).
   Proof. exact {| process_adapted := measurable_dist P g xs X G F ; process_integrable := hd |}. Qed.
 
   (** For [f] [L]-smooth and convex with minimiser [xs], [f (X t)] known
       at time [t], [2 γ t L ≤ 1] and [Σ γ t²] finite, almost surely
       [|X t - xs|²] converges and [Σ γ t (f (X t) - f xs)] is finite. *)
-  Theorem sgd_almost_sure_convex (L : R) (hL : 0 < L) (f : fvec (R := R) n -> R)
+  Theorem sgd_almost_sure_convex `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+      `{IsConditionallyUnbiased0 : !IsConditionallyUnbiased P g X G F}
+      (hvar : forall t A, F t A
+            -> sint (pmeasure P) A (fun w => dot (sgd_noise g X G t w) (sgd_noise g X G t w))
+               ≤ sigma2 * P A)
+      (L : R) (hL : 0 < L) (f : fvec (R := R) n -> R)
     `{!IsSGDIntegrable P g xs X G f} (hfm : forall t, @IsMeasurableMap Om R (F t) _ (fun w => f (X t w)))
     (hf : IsSmoothVec L f g) (hc : IsSupportedOnVec ⊤ f g) (hmin : forall y, f xs ≤ f y)
     (hgL : forall t, gam t * (L + L) ≤ 1)
@@ -108,7 +105,13 @@ Section AlmostSure.
 
   (** For [f] also [μ]-strongly convex, [γ t L ≤ 1], [Σ γ t²] finite and
       [Σ γ t] divergent, [X t → xs] almost surely: [|X t - xs|² → 0]. *)
-  Theorem sgd_almost_sure_strongly_convex (L mu : R) (hL : 0 < L) (hmu : 0 < mu)
+  Theorem sgd_almost_sure_strongly_convex `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+      `{IsConditionallyUnbiased0 : !IsConditionallyUnbiased P g X G F}
+      (hvar : forall t A, F t A
+            -> sint (pmeasure P) A (fun w => dot (sgd_noise g X G t w) (sgd_noise g X G t w))
+               ≤ sigma2 * P A)
+      (L mu : R) (hL : 0 < L) (hmu : 0 < mu)
     (f : fvec (R := R) n -> R) `{!IsSGDIntegrable P g xs X G f} (hf : IsSmoothVec L f g)
     (hs : IsStronglyConvexVec mu f g) (hmin : forall y, f xs ≤ f y)
     (hgL : forall t, gam t * L ≤ 1) (hdiv : cv_infty (sum_range gam))
@@ -132,5 +135,3 @@ Section AlmostSure.
   Qed.
 
 End AlmostSure.
-
-End Classical.

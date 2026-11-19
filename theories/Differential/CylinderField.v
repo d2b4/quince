@@ -32,17 +32,11 @@ From Quince.Differential Require Import Chart Atlas FormSums Tangent ChartDeriva
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section Field.
 
-  Context `{PropResizing} {M : Type} `{IsTopology M}
-    `{!IsHausdorff M} {n : nat} {I : Type}
+  Context `{PropResizing} {M : Type} `{IsTopology M} `{!IsHausdorff M} {n : nat} {I : Type}
     (Uc : I -> M -> HProp) (phi : I -> M -> fvec (R := R) n) (psi : I -> fvec (R := R) n -> M)
-    (Vc : I -> fvec (R := R) n -> HProp) `{A : !IsSmoothAtlas Uc phi psi Vc}.
+    (Vc : I -> fvec (R := R) n -> HProp).
 
   #[local] Hint Extern 0 (Open (M * R)) => exact open_mcyl : typeclass_instances.
   #[local] Hint Extern 0 (IsSmoothAtlas (mcyl_Uc Uc) (mcyl_phi phi) (mcyl_psi psi) (mcyl_Vc Vc))
@@ -58,7 +52,8 @@ Section Field.
   (** * 1. Along the line *)
 
   (** The chart reads the line through [(p, t)] as the last coordinate. *)
-  Local Lemma mcyl_psi_line (i : I) (p : M) (u : Uc i p) (t s : R)
+  Local Lemma mcyl_psi_line `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{A : !IsSmoothAtlas Uc phi psi Vc} (i : I) (p : M) (u : Uc i p) (t s : R)
     : psiX i (phiX i (p, t) + scalar s (fbasis n.+1 last)) = (p, t + s).
   Proof.
     refine (path_prod' _ _).
@@ -69,7 +64,9 @@ Section Field.
   Qed.
 
   (** The last partial in any chart is the derivative along the line. *)
-  Lemma mcyl_line_deriv (f : smooth_function psiX VcX) (i : I) (p : M) (t : R) (u : Uc i p)
+  Lemma mcyl_line_deriv `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{A : !IsSmoothAtlas Uc phi psi Vc}
+      (f : smooth_function psiX VcX) (i : I) (p : M) (t : R) (u : Uc i p)
     (v : VcX i (phiX i (p, t)))
     : derivable_pt_lim (fun s => f.1 (p, t + s)) 0
         (chart_partial UcX phiX psiX VcX f i (phiX i (p, t)) v last).
@@ -81,7 +78,9 @@ Section Field.
 
   (** * 2. The vector *)
 
-  Local Lemma mcyl_field_indep (p : M) (t : R) (i j : I) (u : UcX i (p, t)) (u' : UcX j (p, t))
+  Local Lemma mcyl_field_indep `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{A : !IsSmoothAtlas Uc phi psi Vc}
+      (p : M) (t : R) (i j : I) (u : UcX i (p, t)) (u' : UcX j (p, t))
     : chart_vector UcX phiX psiX VcX i (p, t) u (fbasis n.+1 last)
       = chart_vector UcX phiX psiX VcX j (p, t) u' (fbasis n.+1 last).
   Proof.
@@ -90,33 +89,39 @@ Section Field.
     exact (uniqueness_limite _ _ _ _ (mcyl_line_deriv f i p t u _) (mcyl_line_deriv f j p t u' _)).
   Qed.
 
-  Definition MCylField (p : M) (t : R) : Type
+  Definition MCylField `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{A : !IsSmoothAtlas Uc phi psi Vc} (p : M) (t : R) : Type
     := {X : tangent_space psiX VcX (p, t)
         & forall (i : I) (u : UcX i (p, t)),
           X = chart_vector UcX phiX psiX VcX i (p, t) u (fbasis n.+1 last)}.
 
-  Global Instance ishprop_mcylfield (p : M) (t : R) : IsHProp (MCylField p t).
+  Global Instance ishprop_mcylfield `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{A : !IsSmoothAtlas Uc phi psi Vc} (p : M) (t : R) : IsHProp (MCylField p t).
   Proof.
     apply hprop_allpath. intros [X hX] [Y hY]. apply path_sigma_hprop. cbn.
     pose proof (atlas_cover p) as c. strip_truncations. destruct c as [i u].
     exact (hX i u @ (hY i u)^).
   Qed.
 
-  Definition mcyl_field_value (p : M) (t : R) : MCylField p t
+  Definition mcyl_field_value `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{A : !IsSmoothAtlas Uc phi psi Vc} (p : M) (t : R) : MCylField p t
     := Trunc_rec (fun c : {i : I & Uc i p} =>
          (chart_vector UcX phiX psiX VcX c.1 (p, t) c.2 (fbasis n.+1 last);
           fun i u => mcyl_field_indep p t c.1 i c.2 u)) (atlas_cover p).
 
   (** Michor's [T = ∂/∂t]. *)
-  Definition mcyl_field (p : M) (t : R) : tangent_space psiX VcX (p, t)
+  Definition mcyl_field `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{A : !IsSmoothAtlas Uc phi psi Vc} (p : M) (t : R) : tangent_space psiX VcX (p, t)
     := (mcyl_field_value p t).1.
 
-  Lemma mcyl_field_chart (p : M) (t : R) (i : I) (u : UcX i (p, t))
+  Lemma mcyl_field_chart `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{A : !IsSmoothAtlas Uc phi psi Vc} (p : M) (t : R) (i : I) (u : UcX i (p, t))
     : mcyl_field p t = chart_vector UcX phiX psiX VcX i (p, t) u (fbasis n.+1 last).
   Proof. exact ((mcyl_field_value p t).2 i u). Qed.
 
   (** [∂ₜ] applied to a function is its derivative along the line. *)
-  Theorem mcyl_field_deriv (p : M) (t : R) (f : smooth_function psiX VcX)
+  Theorem mcyl_field_deriv `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{A : !IsSmoothAtlas Uc phi psi Vc} (p : M) (t : R) (f : smooth_function psiX VcX)
     : derivable_pt_lim (fun s => f.1 (p, t + s)) 0 ((mcyl_field p t).1 f).
   Proof.
     pose proof (atlas_cover p) as c. strip_truncations. destruct c as [i u].
@@ -129,14 +134,16 @@ Section Field.
   Local Notation ins e := (mcyl_ins (M := M) e).
   Local Notation hins e := (issmoothmap_mcyl_ins Uc phi psi Vc e).
 
-  Lemma mcyl_read_map (e : R) (i : I) (y : fvec (R := R) n) (hy : Vc i y)
+  Lemma mcyl_read_map `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{A : !IsSmoothAtlas Uc phi psi Vc} (e : R) (i : I) (y : fvec (R := R) n) (hy : Vc i y)
     : read_map psi phiX (ins e) i i y = cyl_point y e.
   Proof.
     change (cyl_point (phi i (psi i y)) e = cyl_point y e).
     rewrite (chart_right (IsChart := atlas_chart i) y hy). reflexivity.
   Qed.
 
-  Theorem mcyl_read_jacobian (e : R) (i : I) (y : fvec (R := R) n)
+  Theorem mcyl_read_jacobian `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{A : !IsSmoothAtlas Uc phi psi Vc} (e : R) (i : I) (y : fvec (R := R) n)
     (hy : read_dom psi Vc UcX (ins e) i i y)
     : read_jacobian Uc phi psi Vc UcX phiX psiX VcX (ins e) (hins e) i i y = cyl_jacobian.
   Proof.
@@ -150,7 +157,8 @@ Section Field.
   Qed.
 
   (** [T insₑ] on the components is [cyl_jacobian]. *)
-  Theorem mcyl_ins_chart_vector (e : R) (i : I) (p : M) (u : Uc i p) (c : fvec (R := R) n)
+  Theorem mcyl_ins_chart_vector `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{A : !IsSmoothAtlas Uc phi psi Vc} (e : R) (i : I) (p : M) (u : Uc i p) (c : fvec (R := R) n)
     : tangent_map Uc phi psi Vc UcX phiX psiX VcX (ins e) (hins e) p
         (chart_vector Uc phi psi Vc i p u c)
       = chart_vector UcX phiX psiX VcX i (p, e) u (matrix_apply cyl_jacobian c).
@@ -162,5 +170,3 @@ Section Field.
   Qed.
 
 End Field.
-
-End Classical.

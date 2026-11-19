@@ -33,19 +33,11 @@ From Quince.Differential Require Import CkOn SmoothOn ChartJacobian Forms Pullba
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section Homotopy.
 
-  Context `{Funext} {n m : nat}
-    (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
-    (V : fvec (R := R) m -> HProp) (oV : IsOpenVec V)
-    (h : fvec (R := R) n.+1 -> fvec (R := R) m) (hh : MapsInto (cyl_over U) V h)
-    (sh : IsSmoothMapOn (cyl_over U) h) (Jh : fvec (R := R) n.+1 -> matrix (R := R) m n.+1)
-    (hJh : forall z, cyl_over U z -> forall l j, rpartial (fun y => h y l) z j (Jh z l j)).
+  Context `{Funext} {n m : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
+    (V : fvec (R := R) m -> HProp) (oV : IsOpenVec V) (h : fvec (R := R) n.+1 -> fvec (R := R) m)
+    (hh : MapsInto (cyl_over U) V h) (Jh : fvec (R := R) n.+1 -> matrix (R := R) m n.+1).
 
   Local Notation oC := (isopenvec_cyl_over U oU).
 
@@ -54,7 +46,8 @@ Section Homotopy.
   Lemma homotopy_end_into (e : R) : MapsInto U V (fun x => h (cyl_point x e)).
   Proof. intros x ux. exact (hh _ ux). Qed.
 
-  Lemma homotopy_end_smooth (e : R) : IsSmoothMapOn U (fun x => h (cyl_point x e)).
+  Lemma homotopy_end_smooth `{lem : ExcludedMiddle} `{ua : Univalence}
+      (sh : IsSmoothMapOn (cyl_over U) h) (e : R) : IsSmoothMapOn U (fun x => h (cyl_point x e)).
   Proof.
     intro l.
     exact (issmoothon_compose U oU (cyl_over U) oC (fun x => cyl_point x e) (fun z => h z l)
@@ -63,7 +56,10 @@ Section Homotopy.
 
   (** The restriction of [h* w] at height [e] is [φₑ* w], for any Jacobian of
       [φₑ]. *)
-  Lemma pullback_cyl_point {k : nat} (e : R) (Je : fvec (R := R) n -> matrix (R := R) m n)
+  Lemma pullback_cyl_point `{lem : ExcludedMiddle} `{ua : Univalence}
+      (sh : IsSmoothMapOn (cyl_over U) h)
+      (hJh : forall z, cyl_over U z -> forall l j, rpartial (fun y => h y l) z j (Jh z l j))
+      {k : nat} (e : R) (Je : fvec (R := R) n -> matrix (R := R) m n)
     (hJe : forall y, U y -> forall l j, rpartial (fun z => h (cyl_point z e) l) y j (Je y l j))
     (w : form m k) (y : fvec (R := R) n) (uy : U y) (v : Fin k -> fvec (R := R) n)
     : pullback (fun x => cyl_point x e) (fun _ => cyl_jacobian) (pullback h Jh w) y v
@@ -81,7 +77,10 @@ Section Homotopy.
 
   (** * 2. Homotopy invariance *)
 
-  Theorem homotopy_pullback_exact {k : nat} (w : form m k) (hw : IsSmoothFormOn V w)
+  Theorem homotopy_pullback_exact `{lem : ExcludedMiddle} `{ua : Univalence}
+      (sh : IsSmoothMapOn (cyl_over U) h)
+      (hJh : forall z, cyl_over U z -> forall l j, rpartial (fun y => h y l) z j (Jh z l j))
+      {k : nat} (w : form m k) (hw : IsSmoothFormOn V w)
     (cw : IsClosedOn V w) (J1 J0 : fvec (R := R) n -> matrix (R := R) m n)
     (hJ1 : forall y, U y -> forall l j, rpartial (fun z => h (cyl_point z 1) l) y j (J1 y l j))
     (hJ0 : forall y, U y -> forall l j, rpartial (fun z => h (cyl_point z 0) l) y j (J0 y l j))
@@ -92,21 +91,22 @@ Section Homotopy.
     pose proof (pullback_closed (cyl_over U) oC V oV h hh sh Jh hJh w hw cw) as c.
     refine (isexacton_ext U _ _ (fun y v uy => _) (cylinder_exact U oU _ s c)).
     unfold form_sub.
-    rewrite (pullback_cyl_point 1 J1 hJ1 w y uy v), (pullback_cyl_point 0 J0 hJ0 w y uy v).
+    rewrite (pullback_cyl_point sh hJh 1 J1 hJ1 w y uy v), (pullback_cyl_point sh hJh 0 J0 hJ0 w y uy v).
     reflexivity.
   Qed.
 
-  Theorem derham_homotopy (J1 J0 : fvec (R := R) n -> matrix (R := R) m n)
+  Theorem derham_homotopy `{lem : ExcludedMiddle} `{ua : Univalence}
+      (sh : IsSmoothMapOn (cyl_over U) h)
+      (hJh : forall z, cyl_over U z -> forall l j, rpartial (fun y => h y l) z j (Jh z l j))
+      (J1 J0 : fvec (R := R) n -> matrix (R := R) m n)
     (hJ1 : forall y, U y -> forall l j, rpartial (fun z => h (cyl_point z 1) l) y j (J1 y l j))
     (hJ0 : forall y, U y -> forall l j, rpartial (fun z => h (cyl_point z 0) l) y j (J0 y l j))
     (k : nat) (c : derham V k)
-    : derham_pullback U oU V oV _ (homotopy_end_into 1) (homotopy_end_smooth 1) J1 hJ1 k c
-      = derham_pullback U oU V oV _ (homotopy_end_into 0) (homotopy_end_smooth 0) J0 hJ0 k c.
+    : derham_pullback U oU V oV _ (homotopy_end_into 1) (homotopy_end_smooth sh 1) J1 hJ1 k c
+      = derham_pullback U oU V oV _ (homotopy_end_into 0) (homotopy_end_smooth sh 0) J0 hJ0 k c.
   Proof.
     revert c. refine (Quotient_ind_hprop _ _ _). intro a. refine (qglue _).
-    exact (homotopy_pullback_exact a.1 (fst a.2) (snd a.2) J1 J0 hJ1 hJ0).
+    exact (homotopy_pullback_exact sh hJh a.1 (fst a.2) (snd a.2) J1 J0 hJ1 hJ0).
   Qed.
 
 End Homotopy.
-
-End Classical.
