@@ -5,6 +5,442 @@ Hints for the absent original nodes of section 15 of the
 hint holds. The statements below typecheck, with their proofs
 `Admitted`, against `05b6a89`.
 
+## Stochastic approximation (b4d2)
+
+**Statements.** Tsitsiklis, *Machine Learning* 16 (1994). Notation
+(p. 189): `x ≤ y` means `xᵢ ≤ yᵢ` for all `i`, and `e` is the vector
+of ones.
+
+- (F1) Theorem 2, p. 189: if Assumptions 1, 2, 3 and 4 hold and `x(t)`
+  is bounded with probability 1, then `x(t) → x*` with probability 1.
+- Assumption 4, p. 189: (a) `F` is monotone (`x ≤ y` implies
+  `F(x) ≤ F(y)`); (b) `F` is continuous; (c) `F` has a unique fixed
+  point `x*`; (d) for every positive scalar `r`,
+  `F(x) - re ≤ F(x - re) ≤ F(x + re) ≤ F(x) + re` (eq. (7)).
+- The iteration is eq. (2), p. 187:
+  `xᵢ(t+1) = xᵢ(t) + αᵢ(t)(Fᵢ(xⁱ(t)) - xᵢ(t) + wᵢ(t))` for `t ∈ Tⁱ`,
+  with `αᵢ(t) ∈ [0, 1]`. Assumptions 1–3 are on p. 188: Assumption 3
+  is `Σ_t αᵢ(t) = ∞` (eq. (4)) and `Σ_t αᵢ²(t) ≤ C` (eq. (5)), both
+  with probability 1.
+- The proof (Section 5, pp. 193–195): eqs. (16)–(17) define
+  `Uᵏ⁺¹ = (Uᵏ + F(Uᵏ))/2` and `Lᵏ⁺¹ = (Lᵏ + F(Lᵏ))/2` from
+  `U⁰ = x* + re` and `L⁰ = x* - re`. Lemma 4 (p. 193):
+  `F(Uᵏ) ≤ Uᵏ⁺¹ ≤ Uᵏ` and `F(Lᵏ) ≥ Lᵏ⁺¹ ≥ Lᵏ`. Lemma 5 (p. 193): both
+  sequences converge to `x*`. Eq. (18) (p. 193): for each `k` there is
+  a `t_k` with `Lᵏ ≤ x(t) ≤ Uᵏ` for `t ≥ t_k`. Lemma 6 (p. 194):
+  `xᵢ(t) ≤ Xᵢ(t) + Wᵢ(t; t'_k)`. Lemma 7 (p. 195): `xᵢ(t) ≤ Uᵢᵏ⁺¹` for
+  `t ≥ t''_k`.
+
+In Quince the theorem takes the setting of (b4d): no outdated
+components (`τʲᵢ(t) = t`, so `t'_k = t_k`), coordinates `Fin n`, one
+step size `α` (the paper's eq. (2)), and noise as in
+`TsitsiklisTheorem3.tsitsiklis_theorem3_fixed`. Continuity is
+sequential continuity, coordinate by coordinate, which is equivalent
+on `Rⁿ`. These are departures from the source.
+
+```coq
+Class IsMonotoneMap {n : nat} (F : (Fin n -> R) -> (Fin n -> R)) : Type := {
+  monotone_map_mono : forall x y, vle x y -> vle (F x) (F y) ;
+  monotone_map_cont : forall (u : nat -> Fin n -> R) (v : Fin n -> R),
+      (forall i, Un_cv (fun k => u k i) (v i)) -> forall i, Un_cv (fun k => F (u k) i) (F v i) ;
+  monotone_map_shift : forall x r, 0 < r -> forall i,
+      (F x i - r ≤ F (fun j => x j - r) i) * (F (fun j => x j + r) i ≤ F x i + r) }.
+(* vle x y := forall i, x i ≤ y i.  The fixed point and its uniqueness are section
+   hypotheses: (fix_xs : forall i, F xs i = xs i)
+   (uniq : forall y, (forall i, F y i = y i) -> forall i, y i = xs i). *)
+
+(* (F1), in the context of TsitsiklisTheorem3's section Instances with the filtration
+   renamed Fl, beta = alpha, and
+   (hrec : forall t i z, x (S t) i z = x t i z
+            + alpha t i z * (F (fun j => x t j z) i - x t i z + w t i z)) *)
+Theorem tsitsiklis_theorem2 : ae (pmeasure P) (fun z => forall i, Un_cv (fun t => x t i z) (xs i)).
+```
+
+**Route.** The theorem splits into a probabilistic part, which Quince
+already has, and a deterministic part on one sample path, as
+`TsitsiklisTheorem3` splits into `noise_runs_cv` and
+`TsitsiklisContract.contract_cv`.
+
+1. Lemma 4, by induction on `k`. The base case uses eq. (7) and
+   `F(x*) = x*`. The step uses monotonicity.
+2. Lemma 5. `Uᵏ` decreases and stays `≥ x*` (by monotonicity), so it
+   converges coordinatewise. Apply `MonotoneConvergence.growing_cv` to
+   `-Uᵏ`; this needs `ExcludedMiddle`. The limit `U` satisfies
+   `U = (U + F(U))/2` by continuity, so `U = x*` by uniqueness. `Lᵏ`
+   is symmetric.
+3. Lemma 6, one coordinate: compare `x` with the run `X` that averages
+   towards the constant `Fᵢ(Uᵏ)`, plus the restarted noise run. This
+   uses `αᵢ(t) ∈ [0, 1]` and monotonicity at `x(t) ≤ Uᵏ`.
+4. Lemma 7. `X` in closed form is `π Uᵢᵏ + (1 - π) Fᵢ(Uᵏ)`, with
+   `π = ∏ (1 - α)` from the start time (`AveragingLimit.averaging_closed`).
+   `π → 0` by `ProductDivergent.prod_one_minus_lim_0`. Once `π ≤ 1/4`,
+   `X ≤ Uᵢᵏ/4 + 3Fᵢ(Uᵏ)/4 = Uᵢᵏ⁺¹ - (Uᵢᵏ - Fᵢ(Uᵏ))/4`. The restarted
+   run tends to 0 by `TsitsiklisLemma2.restart_split` and the runs
+   from 0. In place of the paper's single `δ_k` (a minimum over the
+   coordinates with `Uᵢᵏ > Fᵢ(Uᵏ)`), work one coordinate at a time:
+   either `Uᵢᵏ = Fᵢ(Uᵏ)`, and then `Uᵢᵏ⁺¹ = Uᵢᵏ`, or the gap is
+   positive. Combine the finitely many times by finite choice, as
+   `contract_cv` does.
+5. Eq. (18) by induction on `k`, with times that merely exist. On the
+   path, take `r = c + ‖x*‖ + 1` from the bound `c` on the iterates.
+   Then `Uᵏ → x*` and `Lᵏ → x*` give convergence.
+6. The theorem: off the null set of `noise_runs_cv` (with `β = α`),
+   apply step 5 on each path, as `tsitsiklis_theorem3` does.
+
+**Lemmas in build order.**
+
+(L1) Lemma 4, upper half: from `F(U⁰) ≤ U⁰`, `F(Uᵏ) ≤ Uᵏ⁺¹ ≤ Uᵏ`.
+(L1') The lower half, the same for `Lᵏ` with the inequalities reversed.
+
+```coq
+Fixpoint midpoint_iter (U0 : Fin n -> R) (k : nat) : Fin n -> R
+  := match k with
+     | 0%nat => U0
+     | S k => fun i => (midpoint_iter U0 k i + F (midpoint_iter U0 k) i) / 2
+     end.
+Lemma midpoint_iter_down (U0 : Fin n -> R) (h0 : vle (F U0) U0) (k : nat)
+  : vle (F (midpoint_iter U0 k)) (midpoint_iter U0 (S k))
+    * vle (midpoint_iter U0 (S k)) (midpoint_iter U0 k).
+Lemma midpoint_iter_up (L0 : Fin n -> R) (h0 : vle L0 (F L0)) (k : nat)
+  : vle (midpoint_iter L0 k) (midpoint_iter L0 (S k))
+    * vle (midpoint_iter L0 (S k)) (F (midpoint_iter L0 k)).
+```
+
+(L2) `x* + re` is a valid start for (L1), and Lemma 5:
+
+```coq
+Lemma midpoint_iter_start_upper (r : R) (hr : 0 < r)
+  : vle (F (fun j => xs j + r)) (fun j => xs j + r).
+Lemma midpoint_iter_cv_upper `{ExcludedMiddle} (r : R) (hr : 0 < r) (i : Fin n)
+  : Un_cv (fun k => midpoint_iter (fun j => xs j + r) k i) (xs i).
+Lemma midpoint_iter_cv_lower `{ExcludedMiddle} (r : R) (hr : 0 < r) (i : Fin n)
+  : Un_cv (fun k => midpoint_iter (fun j => xs j - r) k i) (xs i).
+```
+
+(L3) Lemma 6, one coordinate: if `x_{t+1} ≤ (1 - αₜ) xₜ + αₜ (c + wₜ)`,
+then `xₜ ≤ Xₜ + Wₜ`. This one is proved in a scratch file:
+
+```coq
+Lemma averaging_upper (x X W alpha w : nat -> R) (c : R) (ha1 : forall t, alpha t ≤ 1)
+  (hx : forall t, x (S t) ≤ (1 - alpha t) * x t + alpha t * (c + w t))
+  (hX : forall t, X (S t) = (1 - alpha t) * X t + alpha t * c)
+  (hW : forall t, W (S t) = (1 - alpha t) * W t + alpha t * w t)
+  (h0 : x 0%nat ≤ X 0%nat + W 0%nat) (t : nat)
+  : x t ≤ X t + W t.
+Proof.
+  induction t as [| t IH]; [exact h0 |].
+  rewrite hX, hW. pose proof (hx t).
+  assert (p : 0 ≤ 1 - alpha t) by (pose proof (ha1 t); linarith).
+  pose proof (Rmult_le_compat_l (1 - alpha t) _ _ p IH).
+  assert (e : (1 - alpha t) * X t + alpha t * c + ((1 - alpha t) * W t + alpha t * w t)
+              = (1 - alpha t) * (X t + W t) + alpha t * (c + w t)) by ring_paths.
+  rewrite e. linarith.
+Qed.
+```
+
+(L4) Lemma 7's inequality: with `0 ≤ π ≤ 1/4` and `c ≤ U`,
+`π U + (1 - π) c ≤ U/4 + 3c/4`. The scratch file holds an `Example`
+at `π = 1/4, U = 1, c = 0`, proved by `ring_paths`, where both sides
+are `1/4`:
+
+```coq
+Lemma averaging_quarter (p U c : R) (hp0 : 0 ≤ p) (hp : p ≤ / 4) (hc : c ≤ U)
+  : p * U + (1 - p) * c ≤ U / 4 + 3 * c / 4.
+Example averaging_quarter_case : (/ 4) * 1 + (1 - / 4) * 0 = 1 / 4 + 3 * 0 / 4.
+Proof. ring_paths. Qed.
+```
+
+(L5) The deterministic theorem, on one path, in the shape of
+`contract_cv`:
+
+```coq
+Theorem monotone_cv `{ExcludedMiddle} {n : nat} (F : (Fin n -> R) -> (Fin n -> R))
+  `{!IsMonotoneMap F} (xs : Fin n -> R) (fix_xs : forall i, F xs i = xs i)
+  (uniq : forall y, (forall i, F y i = y i) -> forall i, y i = xs i)
+  (x alpha w : nat -> Fin n -> R) (W : Fin n -> nat -> nat -> R)
+  (hx : forall t i, x (S t) i = x t i + alpha t i * (F (x t) i - x t i + w t i))
+  (ha0 : forall t i, 0 ≤ alpha t i) (ha1 : forall t i, alpha t i ≤ 1)
+  (hdiv : forall i, cv_infty (sum_range (fun t => alpha t i)))
+  (hW0 : forall i t0, W i 0%nat t0 = 0)
+  (hW : forall i t0 t, W i (S t) t0 = (1 - alpha (t + t0)%nat i) * W i t t0
+                                      + alpha (t + t0)%nat i * w (t + t0)%nat i)
+  (hc : forall i, Un_cv (fun t => W i t 0%nat) 0)
+  (hbd : merely {c : R & forall t i, Rabs (x t i) ≤ c}) (i : Fin n)
+  : Un_cv (fun t => x t i) (xs i).
+```
+
+(L6) `tsitsiklis_theorem2`, as stated above.
+
+**Already in Quince.** `MDP/TsitsiklisTheorem3`: `ts_noise_runs`,
+`noise_runs_cv`, and `tsitsiklis_theorem3_fixed` as the model of the
+context. `MDP/TsitsiklisContract`: `contract_cv`, the model for (L5).
+`MDP/TsitsiklisLemma2`: `restart_split`. `Analysis/AveragingLimit`:
+`averaging_closed` (`f n - C = (f 0 - C) ∏ (1 - αₖ)`).
+`Analysis/ProductDivergent`: `prod_one_minus_lim_0`.
+`Analysis/MonotoneConvergence`: `growing_cv`. `MDP/TsitsiklisSandwich`'s
+`sandwich_upper` is the two-sided relative of (L3), but its target is
+`b · D` with `|x 0| ≤ D`, which does not fit Lemma 6's start
+`Xᵢ(t_k) = Uᵢᵏ`; hence (L3). What the row lacks: (L1)–(L6). The
+row is over (b4d), which is present.
+
+**Obstacles.**
+
+- `ExcludedMiddle` enters through monotone convergence (Lemma 5) and
+  the case split `Uᵢᵏ = Fᵢ(Uᵏ)` or `Uᵢᵏ > Fᵢ(Uᵏ)` (`Rle_lt_dec`).
+  `HasTrChoice 0 nat` and `Univalence` enter through `noise_runs_cv`,
+  as in (b4d).
+- The times `t_k` merely exist. Combine coordinates by finite choice,
+  as `contract_cv` does; the induction on `k` produces mere existence
+  at each `k`, which is enough for convergence.
+- Outdated components (Assumption 1) are left to (b4g), as in (b4d).
+
+**Split.**
+
+- (b4d2x1) (L1), (L2): `MDP/MonotoneIterates`, deterministic.
+  Locators: eqs. (16)–(17) and Lemmas 4–5, p. 193; Assumption 4,
+  p. 189.
+- (b4d2x2) (L3)–(L5): `MDP/MonotoneConverge`, deterministic.
+  Locators: eqs. (18)–(21) and Lemmas 6–7, pp. 193–195.
+- (b4d2x3) (L6): `MDP/TsitsiklisTheorem2`. Locator: Theorem 2, p. 189.
+
+**Faults in the source.** None found. I checked Lemmas 4–7 on the
+rendered pp. 193–195. Lemma 7's identity
+`¼U + ¾F = ½U + ½F - ¼(U - F)` holds by expanding the right side.
+
+**Checked against.** Tsitsiklis, Machine Learning 16 (1994), pp. 187–189,
+193–195 (rendered pages). The Quince declarations named were found by `git
+grep` at `5b0ed38c`; the statements typecheck at `f34319d0`, with their
+proofs `Admitted` unless a proof is shown, in a scratch file outside the
+repository.
+
+## Q-learning (d2)
+
+This row is partly blocked; see "Blocked" below. Lemma 9's
+deterministic core is ready now.
+
+**Statements.** Tsitsiklis, *Machine Learning* 16 (1994), Section 7,
+with costs to be minimised. State 1 is cost-free and absorbing:
+`p₁₁(u) = 1` and `c₁ᵤ = 0` (p. 197).
+
+- Q-learning, eq. (26), p. 198:
+  `Q_iu(t+1) = Q_iu(t) + α_iu(t)[c_iu + β min_{v ∈ U(s(i,u))} Q_{s(i,u),v}(t) - Q_iu(t)]`.
+  `F_iu(Q) = E[c_iu] + β E[min_v Q_{s(i,u),v}]` is eq. (27), p. 198.
+- Assumption 7, p. 197: (a) at least one stationary policy is proper;
+  (b) every improper stationary policy yields infinite expected cost
+  for at least one initial state.
+- (F1) Theorem 4, pp. 199–200. With
+  `Q*_iu = E[c_iu] + β Σ_j p_ij(u) V*_j`, `Q_iu(t) → Q*_iu` with
+  probability 1 in three cases: (a) `β < 1`; (b) `β = 1`,
+  `Q_1u(0) = 0`, and all policies proper; (c) `β = 1`, Assumption 7,
+  `Q_1u(0) = 0`, and `Q(t)` bounded with probability 1.
+- (F2) Lemma 9, p. 200: if `β = 1`, Assumption 7 holds, `Q_1u(0) = 0`,
+  all `c_iu ≥ 0` with probability 1 and `Q(0) ≥ 0`, then `Q(t)` is
+  bounded with probability 1.
+- The errata (December 2, 2008) says the proof of Lemma 9 is incorrect
+  as written, and replaces the definition of `F^π` on p. 200 with
+  `F^π_iu(Q) = E[c_iu] + Σ_{j≠1} p_ij(u) Q_{j,π(j)}` for `i ≠ 1`,
+  `u ∈ U(i)`. It then shows
+  `Σ_{j≠1} p_ij(u) w_{j,π(j)} ≤ γ w_{i,u}` for a positive `w` and
+  `γ ∈ [0, 1)`, so `F^π` is a contraction in the weighted maximum norm
+  with weights `w_{i,u}`. "The rest of the argument remains as given in
+  the paper." This hint follows the corrected proof.
+
+**Restated for Quince.** Quince's Q-learning (`MDP/QLearnIterates`)
+maximises rewards that depend on the sampled next state:
+`Qₖ₊₁ = (1 - α) Qₖ + α (r(s, a, s') + γ max_b Qₖ(s', b))`. Lemma 9
+therefore becomes: `γ = 1`, rewards `≤ 0`, `Q₀ ≤ 0`, `Q₀(x₁, ·) = 0`,
+and a terminal state `x₁` that is absorbing with reward 0. Signs flip
+throughout: the iterates stay `≤ 0` and need a lower bound. The
+rewards are deterministic functions of the next state, so this is a
+special case of the paper's random costs (Q-learning (d) holds the
+general case).
+
+**Route for Lemma 9.**
+
+1. `Q(t) ≤ 0` for all `t`, by induction from eq. (26) in reward form,
+   with `α ∈ [0, 1]`. `Q(t)(x₁, ·) = 0` by induction, since `x₁` is
+   absorbing with reward 0 and `max_b Q(x₁, b) = 0`.
+2. Fix a proper decision rule `σ`. Let `h(s)` be the expected number of
+   steps to `x₁` under `σ`: `h(x₁) = 0` and
+   `h(s) = 1 + E_{t s (σ s)} h` for `s ≠ x₁`. Set
+   `w(s, a) = 1 + E_{t s a} h`. This replaces the errata's appeal to
+   Perron–Frobenius with an explicit weight vector; the hint's
+   suggestion, following, from memory, the construction in Bertsekas
+   and Tsitsiklis's stochastic shortest path analysis. Then
+   `E_{t s a} h ≤ γ w(s, a)` with `γ = max (w - 1)/w < 1` (L1), and
+   `w(j, σ j) = h(j)` off `x₁` (L2). This is the errata's inequality
+   with weights `w_{i,u}`.
+3. The corrected `F^π` contracts in that weighted norm (L3).
+4. For `Q ≤ 0`, the mean target `F̃(Q)` lies between `F^π(Q)` and 0
+   (L4): `Q(j, σ j) ≤ max_b Q(j, b) ≤ 0` and the rewards are `≤ 0`.
+   This is the reward-form version of the errata's `F̃(Q) ≤ F^π(Q)`
+   for `Q ≥ 0`.
+5. `|F̃(Q)| ≤ (γ c + (1 + γ) c_π) w` when `|Q| ≤ c w` and
+   `|Q^π| ≤ c_π w`, where `Q^π` is the fixed point of `F^π` (L5). The
+   paper's bound is `γ‖Q‖ + 2‖Q^π‖` (p. 201); `1 + γ ≤ 2`, so this
+   form is sharper. This is Assumption 6 at the iterates.
+6. Theorem 1 in the weighted norm, by rescaling coordinate `i` by
+   `1/wᵢ`, as `MDP/JaakkolaWeighted` rescales the theorem of Jaakkola
+   et al. Quince's `tsitsiklis_theorem1` bounds `Fd t i z` only at the
+   iterates (`hF`), which is all step 5 gives.
+7. The noise moment. `MDP/QLearnMoment.qnoise_moment` assumes an
+   invariant ball, `Rm + γ B ≤ B` (`QLearnNoise`, line 66), which fails
+   at `γ = 1` unless the rewards are 0. Prove instead the paper's
+   Assumption 2(e) form, `E[w² | Fₜ] ≤ A + B max_{τ≤t} ‖Q(τ)‖²`, which
+   is the `hv` that `tsitsiklis_theorem1` takes. The deviation is at
+   most twice `Rm + max |Q|`, so its square is at most
+   `8 Rm² + 8 max |Q|²`.
+
+**Lemmas in build order.** In the context of `MDP/QValues`, without
+`γ`, as typechecked in a scratch file:
+
+(L1) A finite family of `e ≥ 0` has one `γ < 1` with `e ≤ γ (1 + e)`.
+Tested by hand at `e = (1, 3)`: `γ = 3/4` works, since
+`1 ≤ (3/4)·2` and `3 ≤ (3/4)·4`.
+
+```coq
+Lemma hitting_weight_factor {I : Type} `{Finite I} (e : I -> R) (he : forall i, 0 ≤ e i)
+  : merely {g : R & (0 ≤ g) * (g < 1) * (forall i, e i ≤ g * (1 + e i))}%type.
+```
+
+(L2)–(L5), with the section context
+`(inh : forall s, merely (A s)) (t : forall s, A s -> Pmf X) (reward : forall s, A s -> X -> R) (x1 : X) (σ : forall s, A s) (h : X -> R) (h0 : forall j, 0 ≤ h j) (h1 : h x1 = 0) (hrec : forall s, s <> x1 -> h s = 1 + pmf_expect (t s (σ s)) h)`:
+
+```coq
+Definition ssp_weight (sa : {s : X & A s}) : R := 1 + pmf_expect (t sa.1 sa.2) h.
+Definition ssp_policy_backup (Q : {s : X & A s} -> R) (sa : {s : X & A s}) : R
+  := pmf_expect (t sa.1 sa.2) (fun j => reward sa.1 sa.2 j + Q (j; σ j)).
+
+Lemma ssp_weight_policy (j : X) (nj : j <> x1) : ssp_weight (j; σ j) = h j.
+Proof. unfold ssp_weight. cbn. exact (hrec j nj)^. Qed.
+
+Lemma ssp_policy_backup_contract (g : R)
+  (hg : forall sa, pmf_expect (t sa.1 sa.2) h ≤ g * ssp_weight sa)
+  (Q Q' : {s : X & A s} -> R) (c : R) (hc : 0 ≤ c)
+  (hQ : forall sa, Rabs (Q sa - Q' sa) ≤ c * ssp_weight sa)
+  (hQ1 : Q (x1; σ x1) = 0) (hQ1' : Q' (x1; σ x1) = 0) (sa : {s : X & A s})
+  : Rabs (ssp_policy_backup Q sa - ssp_policy_backup Q' sa) ≤ g * c * ssp_weight sa.
+
+Lemma ssp_target_between (Q : {s : X & A s} -> R) (hQ : forall sa, Q sa ≤ 0)
+  (hr : forall s a j, reward s a j ≤ 0) (sa : {s : X & A s})
+  : (ssp_policy_backup Q sa
+     ≤ pmf_expect (t sa.1 sa.2) (fun j => reward sa.1 sa.2 j + qmax inh Q j))
+    * (pmf_expect (t sa.1 sa.2) (fun j => reward sa.1 sa.2 j + qmax inh Q j) ≤ 0).
+
+Lemma ssp_target_bound (g : R) (hg0 : 0 ≤ g)
+  (hg : forall sa, pmf_expect (t sa.1 sa.2) h ≤ g * ssp_weight sa)
+  (Qp : {s : X & A s} -> R) (hfix : forall sa, ssp_policy_backup Qp sa = Qp sa)
+  (hQp1 : Qp (x1; σ x1) = 0) (cp : R) (hcp : 0 ≤ cp)
+  (hQp : forall sa, Rabs (Qp sa) ≤ cp * ssp_weight sa)
+  (hr : forall s a j, reward s a j ≤ 0)
+  (Q : {s : X & A s} -> R) (hQ0 : forall sa, Q sa ≤ 0) (hQ1 : Q (x1; σ x1) = 0)
+  (c : R) (hc : 0 ≤ c) (hQ : forall sa, Rabs (Q sa) ≤ c * ssp_weight sa) (sa : {s : X & A s})
+  : Rabs (pmf_expect (t sa.1 sa.2) (fun j => reward sa.1 sa.2 j + qmax inh Q j))
+    ≤ (g * c + (1 + g) * cp) * ssp_weight sa.
+```
+
+`ssp_policy_backup_contract` uses `ssp_weight_policy` off `x₁` and
+`hQ1`, `hQ1'` at `x₁`. It needs decidable paths on `X`, which `Finite`
+gives. `ssp_target_bound` follows from the two lemmas before it and the
+triangle inequality: `|Q - Qp| ≤ (c + cp) w`.
+
+The following steps are mathematical statements, not typechecked: I
+did not attempt them, for lack of time.
+
+- (L0) A proper `σ` gives `h`: if, under `σ`, the probability of being
+  at `x₁` after `m` steps is at least `ρ > 0` from every state, then
+  `h = Σ_t Pᵗ 1` on the non-terminal states converges geometrically
+  and satisfies `hrec`. The fixed point `Q^π` of `ssp_policy_backup` is
+  the policy's Q-value, `Σ_t` of the expected rewards; it vanishes at
+  `(x₁, σ x₁)`.
+- (L6) Theorem 1 with positive weights `v`, by rescaling.
+- (L7) The noise moment in Assumption 2(e) form at `γ = 1`.
+- (L8) Lemma 9 in reward form.
+
+**Already in Quince.** `MDP/QLearnIterates`: `qlearn`, `qtarget`.
+`MDP/QValues`: `qmax`. `Analysis/FiniteArgmax`: `amax_ge`, `amax_le`.
+`MDP/PmfExpectation`: `pmf_expect_le`, `pmf_expect_abs`,
+`pmf_expect_const`. `MDP/TsitsiklisTheorem1`: `tsitsiklis_theorem1`
+(unit weights; `hF` at the iterates). `MDP/JaakkolaWeighted` is the
+model for rescaling. Quince has no stochastic shortest path theory:
+in `theories/MDP`, a search for "proper polic", "shortest path" and
+"absorbing" finds only `HardChain`, a discounted example chain with an absorbing
+sink.
+
+**Blocked.**
+
+- Theorem 4(c) needs (b4d2) (Theorem 2, absent; hint above). It also
+  needs `F̃` to satisfy Assumption 4. Monotonicity, continuity and
+  eq. (7) are short. The unique fixed point is not: it is the
+  stochastic shortest path theorem that, under Assumption 7, `T` has a
+  unique fixed point with `V₁ = 0`, equal to `V*` (p. 197, citing
+  Bertsekas et al., 1989 and 1991). That theorem is not in Quince and
+  not stored. Far target.
+- Theorem 4(b) rests on Bertsekas et al. (1989), pp. 325–327, cited
+  on p. 199 and not stored. Far target.
+- Theorem 4(a) with random costs of finite variance is Q-learning (d)'s
+  first half. With deterministic rewards it is Q-learning (c), which is
+  present.
+- The row's "over (d)" names (d), which is absent. Lemma 9 does not
+  need (d) when rewards are deterministic, as here. Only the paper's
+  random costs need (d)'s first half. The row's prerequisite is
+  therefore questionable: Lemma 9 rests on (c) and (b4b), and
+  Theorem 4(c) on (b4d2). This draft reports that and does not reword
+  the row.
+
+**Obstacles.**
+
+- The undiscounted operator is not a contraction in the plain maximum
+  norm, so every bound must be weighted, and the weights depend on the
+  action (`w_{i,u}`, not `w_i`). That dependence is the point of the
+  errata.
+- Lemma 9 uses only Assumption 7(a), a proper policy, plus
+  nonnegative costs; 7(b) is not used. I checked this by reading the
+  corrected proof (errata and pp. 200–201).
+- `γ = 1` breaks the invariant ball behind `QLearnIterates.qlearn_bounds`
+  and `QLearnNoise`/`QLearnMoment` (`Rm + γ B ≤ B`); see route step 7.
+- `ExcludedMiddle`, `Univalence` and `HasTrChoice 0 nat` enter through
+  Theorem 1, as in (b4b).
+
+**Split.**
+
+- (d2x1) (L0)–(L5): `MDP/SspWeights`, deterministic and ready now.
+  Locators: errata (the corrected `F^π` and the weight inequality);
+  Lemma 9's proof, pp. 200–201.
+- (d2x2) (L6): `MDP/TsitsiklisWeighted`, Theorem 1 in a weighted norm
+  by rescaling. Locator: Assumption 6 and Theorem 1, p. 189. This
+  overlaps (b4g)'s weighted norm without its outdated components.
+- (d2x3) (L7), (L8): `MDP/QLearnUndiscountedBound`, Lemma 9. Locator:
+  Lemma 9, p. 200, and the errata.
+- (d2x4) Theorem 4(c), after (b4d2) and a stochastic shortest path
+  row: a far target. Locator: Theorem 4, pp. 199–200.
+- (d2x5) Theorem 4(b): a far target, its source not stored.
+
+**Faults in the source.**
+
+- Lemma 9's proof as published (p. 200) defines
+  `F^π_iu(Q) = E[c_iu] + Σ_{j≠1} p_ij(π(i)) Q_{j,π(j)}`, using
+  `π(i)` in place of `u`. Then `F̃(Q) ≤ F^π(Q)` for `Q ≥ 0` (p. 201)
+  fails. I checked this by hand on two states: `{1, 2}` with actions
+  `a, b` at 2, `p₂₂(a) = 1`, `p₂₁(b) = 1`, `π(2) = b`. Then
+  `F^π_{2a}(Q) = E[c_{2a}]`, but `F̃_{2a}(Q) = E[c_{2a}] + min(Q_{2a}, Q_{2b})`,
+  which is larger when `Q > 0`. The errata's corrected definition
+  restores the inequality.
+- The errata's last display has the denominator `w_{j,v}` under a
+  maximum over `u ∈ U(j)`; it should be `w_{j,u}`. Checked on the
+  rendered errata page.
+- A gap on p. 201: `F̃` satisfies the bound of Assumption 6 only for
+  `Q ≥ 0`, but Theorem 1 (p. 189) asks for eq. (9) at every `x`. The
+  proof of Theorem 1 uses the bound only at the iterates, which stay
+  `≥ 0`, so the conclusion stands. Quince's `tsitsiklis_theorem1`
+  already takes the bound at the iterates.
+
+**Checked against.** Tsitsiklis, Machine Learning 16 (1994), pp. 1, 188–189,
+197–201 (rendered pages), p. 1 (page text). The Quince declarations named
+were found by `git grep` at `5b0ed38c`; the statements typecheck at
+`f34319d0`, with their proofs `Admitted` unless a proof is shown, in a
+scratch file outside the repository.
+
 ## The total-variance lemma (landed: route record)
 
 All its rows are present. It stays because `MDP/TotalVariance`,
