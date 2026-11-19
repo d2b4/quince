@@ -293,6 +293,671 @@ completeness, step 7. Each is one batch.
 **Checked against.** Axler, pp. 163–169 (text); the statements
 typechecked at `05b6a89`, and section 23's eight scratch files over them.
 
+## Normed spaces (a1b)
+
+**Statements.** Axler, *Measure, Integration & Real Analysis* (2020).
+`ℓ¹` is defined in the last bullet of 6.32, p. 161. A Banach space is
+6.37, p. 165. Axler gives no proofs here: 6.34's bullets end "as you
+should verify", and a margin note on p. 165 leaves the verifications of
+6.38 and 6.39 to the reader, so the route below is written here.
+
+- F1. 6.34, first bullet, p. 163: for `n ∈ Z⁺`, `‖a‖₁ = |a₁| + ⋯ + |aₙ|`
+  and `‖a‖∞ = max{|a₁|, …, |aₙ|}` are norms on `Fⁿ`. *Departures:* scalars
+  are any `K` with an absolute value (`IsAbsValue`), and `n = 0` is
+  allowed, where `fmax` of the empty family is 0.
+- F2. 6.34, third bullet, p. 163: for a nonempty set `X`,
+  `‖f‖ = sup{|f(x)| : x ∈ X}` is a norm on the bounded functions
+  `b(X) ⊆ F^X`. *Departures:* the values lie in any normed `K`-module, and
+  `X` may be empty. The supremum is taken over `{0}` together with the
+  values (`cmap_sup_set`), which is Axler's supremum when `X` is nonempty.
+- F3. 6.34, second bullet, p. 163: `‖a‖₁ = Σ_(k=1)^∞ |a_k|` is a norm on
+  `ℓ¹`. *Departures:* any `K` with an absolute value, indices from 0.
+- F4. 6.38, second bullet, p. 165: `ℓ¹` with `‖·‖₁` is a Banach space.
+  *Departure:* over any `K` whose absolute value is complete; `R` is the
+  test instance.
+- F5. 6.34, fourth bullet, p. 163: `‖f‖ = ∫₀¹ |f|` is a norm on `C([0, 1])`.
+  *Departure:* real-valued `f` only. `C([0, 1])` is Quince's `CMap` on the
+  subspace `[0, 1]` of `R`.
+- F6. 6.39, first bullet, p. 165: `C([0, 1])` with `∫₀¹ |f|` is not a
+  Banach space. Real-valued, as in F5.
+- F7. 6.39, second bullet, p. 165: `ℓ¹` with
+  `‖a‖∞ = sup_(k∈Z⁺) |a_k|` is not a Banach space. Real scalars.
+- 6.38's first bullet, `C([0, 1])` with the sup norm, is already
+  `isbanach_c_interval`.
+
+**Route.**
+
+1. (x1) For `‖·‖₁`, sum the absolute value's triangle inequality and
+   homogeneity over `sum_fin`. A zero sum of non-negative terms has every
+   term zero. For `‖·‖∞` use `fmax_ge`, `fmax_le` and `fmax_eq_0`. L5 is
+   `fmax_le` with `|aᵢ| ≤ ‖a‖₁`.
+2. (x2) The bounded maps form a submodule: bounds add, and scale by
+   `abs c`. The norm is the least upper bound from the axiom
+   `completeness`, over `cmap_sup_set`, built as `ContinuousMaps` builds
+   `sup_norm`. Its norm laws follow `sup_norm_triangle` and its
+   neighbours. L14 and L15 show that both sups are the least upper bound
+   of the same set, so they are equal. This agreement lemma is what
+   `docs/standards/hierarchy.md` asks for when a second structure covers
+   an existing one.
+3. (x3) `ℓ¹` is closed under addition by `sum_cv_compare` against
+   `Σ|a_k| + Σ|b_k|` (`infinite_sum_plus`). The norm is taken out of the
+   truncation by L19 (`infinite_sum_unique`), and its laws hold in the
+   limit of partial sums (`sum_range_le_lim` for the bounds).
+4. (x3) Completeness without `growing_cv`, which needs `ExcludedMiddle`.
+   A Cauchy sequence `uₘ` in `ℓ¹` is Cauchy in each coordinate, so it has
+   a coordinate limit `a` in `K`. On any finite range,
+   `Σ_(N ≤ k < N′) |a_k| ≤ Σ |a_k − u_(m,k)| + Σ_(k ≥ N) |u_(m,k)|`. The
+   first sum is at most `ε` for large `m`, being a limit of the
+   `‖u_(m′) − uₘ‖₁` bounds over a finite range. The second is a tail
+   (`infinite_sum_tail`). So the partial sums of `|a_k|` are Cauchy, and
+   `R_complete` sums them. The same estimate gives `‖a − uₘ‖₁ → 0`.
+5. (x3) Each `|a_k| ≤ ‖a‖₁` (`sum_range_le_lim`), so `ℓ¹ ⊆ b(ℕ)` (L25).
+   This needs `K` normed over itself (`IsNormedModule K abs abs`), as `R`
+   and `C` are.
+6. (x4) F7: let `a⁽ᵐ⁾_k = 1/(k+1)` for `k < m` and 0 otherwise. For
+   `m ≤ m′`, `‖a⁽ᵐ⁾ − a⁽ᵐ′⁾‖∞ ≤ 1/(m+1)`, so the sequence is Cauchy. A
+   sup-norm limit `a` would have `a_k = 1/(k+1)` for every `k`, because
+   `|a_k − a⁽ᵐ⁾_k| ≤ ‖a − a⁽ᵐ⁾‖∞`. Then `a ∈ ℓ¹` contradicts
+   `harmonic_series`. The goal is a negation, so the limit can be taken
+   out of the truncation.
+7. (x5) `c01_extend` composes `f` with `clamp 0 1` (`clamp_dist`), so it is
+   continuous on `R`. `continuity_implies_RiemannInt` then gives L31.
+   F5's laws follow from `RiemannInt_le`, `RiemannInt_plus`,
+   `RiemannInt_scal` and `RiemannInt_P_indep`. Definiteness follows from
+   `RiemannInt_nonneg_zero`.
+8. (x5) F6: let `u_k(x) = clamp 0 1 ((k+1)(x − 1/2))`. For `j ≤ k`,
+   `|u_k − u_j| ≤ 1` and it vanishes off `[1/2, 1/2 + 1/(j+1)]`, so
+   `‖u_k − u_j‖ ≤ 1/(j+1)`. Suppose a continuous `f` had
+   `‖u_k − f‖ → 0`. On `[0, 1/2]` every `u_k` is 0, so
+   `∫₀^(1/2) |f| = 0`, and `f = 0` there (`RiemannInt_Chasles`,
+   `RiemannInt_nonneg_zero`). On `[1/2 + δ, 1]`, `u_k = 1` once
+   `k + 1 ≥ 1/δ`, so `f = 1` there. That contradicts continuity at `1/2`.
+
+Tested by hand: for `a = (3, −4)` over `R`, `‖a‖₁ = 7`, `‖a‖∞ = 4 ≤ 7`.
+In (x4), `a⁽¹⁾ = (1, 0, 0, …)` and `a⁽³⁾ = (1, 1/2, 1/3, 0, …)` are at
+sup distance `1/2 = 1/(1+1)`. In (x5), for `1 ≤ j ≤ k`,
+`∫₀¹ (u_k − u_j) = (1/2)(1/(j+1) − 1/(k+1))`, within the bound `1/(j+1)`.
+The formula fails at `j = 0`, where `u₀ ≤ 1/2`. The bound still holds
+there.
+
+**Lemmas in build order.**
+
+(x1), with a test that the empty sum is 0:
+
+```coq
+From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
+From Quince.Hierarchy Require Import FinSets Operations Notations Subsets Monoid Group Ring.
+From Quince.Combinatorics Require Import ListSum FiniteTypes.
+From Quince.Reals Require Import Axioms Derived Order Abs Dist MinMax Completeness Sum.
+From Quince.Analysis Require Import Sequences Series FiniteMax Integral.
+From Quince.Algebra Require Import Module ModuleHom Submodule FreeModule.
+From Quince.Topology Require Import Space Metric CompleteMetric RealMetric Compact ContinuousMap
+  CompactInterval CompactSubspace.
+From Quince.Functional Require Import Normed NormedInstances ContinuousMaps.
+
+Local Open Scope hierarchy_scope.
+
+Section FinNorms.
+
+  Context `{Funext} {K : Type} `{IsRing K} (abs : K -> R) `{!IsAbsValue abs} (n : nat).
+```
+
+L1. `‖a‖₁ = |a₁| + ⋯ + |aₙ|`.
+
+```coq
+Definition fvec_sum_norm (a : fvec (R := K) n) : R := sum_fin n (fun i => abs (a i)).
+```
+
+L2. `‖a‖∞ = max |aᵢ|`, 0 when `n = 0`.
+
+```coq
+Definition fvec_max_norm (a : fvec (R := K) n) : R := fmax (fun i : Fin n => abs (a i)).
+```
+
+L3, L4 (F1). Both are norms.
+
+```coq
+Global Instance isnormedmodule_fvec_sum : IsNormedModule (fvec (R := K) n) abs fvec_sum_norm.
+Admitted.
+
+Global Instance isnormedmodule_fvec_max : IsNormedModule (fvec (R := K) n) abs fvec_max_norm.
+Admitted.
+```
+
+L5. `‖a‖∞ ≤ ‖a‖₁`.
+
+```coq
+Lemma fvec_max_le_sum (a : fvec (R := K) n) : fvec_max_norm a ≤ fvec_sum_norm a.
+Admitted.
+```
+
+The empty sum, outside the section:
+
+```coq
+Example fvec_sum_norm_zero {K : Type} `{Plus K, Mult K, Zero K} (abs : K -> R)
+  (a : fvec (R := K) 0) : fvec_sum_norm abs 0 a = 0 := idpath.
+```
+
+(x2):
+
+```coq
+Section BoundedMaps.
+
+  Context `{Funext} {K : Type} `{IsRing K} (abs : K -> R) `{!IsAbsValue abs}
+    (X : Type) {F : Type} `{Plus F, Zero F, Neg F, Scalar K F} (nF : F -> R)
+    `{!IsNormedModule F abs nF}.
+```
+
+L6–L8. Bounded maps, a submodule `b(X)` of `X → F`.
+
+```coq
+Definition is_bounded_map (f : X -> F) : Type := merely {c : R & forall x, nF (f x) ≤ c}.
+
+Global Instance issubmodule_bounded_map : IsSubmodule (R := K) is_bounded_map.
+Admitted.
+
+Definition bounded_maps : Type := submodule_carrier is_bounded_map.
+```
+
+L9, L10. `‖f‖ = sup({0} ∪ {‖f x‖ : x ∈ X})`.
+
+```coq
+Lemma bounded_sup_set_bound (f : bounded_maps) : bound (cmap_sup_set nF f.1).
+Admitted.
+
+Definition bounded_sup_norm (f : bounded_maps) : R
+  := (completeness (cmap_sup_set nF f.1) (bounded_sup_set_bound f)
+        (tr (0; tr (inl idpath)))).1.
+```
+
+L11, L12. `‖f x‖ ≤ ‖f‖`, and `‖f‖` is the least non-negative bound.
+
+```coq
+Lemma bounded_sup_norm_ge (f : bounded_maps) (x : X) : nF (f.1 x) ≤ bounded_sup_norm f.
+Admitted.
+
+Lemma bounded_sup_norm_least (f : bounded_maps) (c : R) (hc : 0 ≤ c)
+  (h : forall x, nF (f.1 x) ≤ c) : bounded_sup_norm f ≤ c.
+Admitted.
+```
+
+L13 (F2). The sup norm is a norm on `b(X)`.
+
+```coq
+Global Instance isnormedmodule_bounded_maps
+  : IsNormedModule bounded_maps abs bounded_sup_norm.
+Admitted.
+```
+
+L14, L15. A continuous map on a compact metric space is bounded, and the
+two sup norms agree.
+
+```coq
+Section SupAgree.
+
+  Context `{Funext} {K : Type} `{IsRing K} (abs : K -> R) `{!IsAbsValue abs}
+    {X : Type} (dX : X -> X -> R) `{!IsMetric dX}
+    {F : Type} `{Plus F, Zero F, Neg F, Scalar K F} (nF : F -> R) `{!IsNormedModule F abs nF}.
+
+  #[local] Instance open_X : Open X := open_metric dX.
+
+  Context (cX : IsCompact (⊤ : X -> HProp)).
+
+Lemma is_bounded_cmap (f : CMap dX nF) : is_bounded_map X nF f.
+Admitted.
+
+Theorem sup_norm_bounded (f : CMap dX nF)
+  : sup_norm abs dX nF cX f = bounded_sup_norm abs X nF (f : X -> F; is_bounded_cmap f).
+Admitted.
+```
+
+(x3):
+
+```coq
+Section Ell1.
+
+  Context `{Funext} {K : Type} `{IsRing K} (abs : K -> R) `{!IsAbsValue abs}.
+```
+
+L16–L18. `ℓ¹`, a submodule of the sequences.
+
+```coq
+Definition is_ell1 (a : nat -> K) : Type
+  := merely {l : R & infinite_sum (fun k => abs (a k)) l}.
+
+Global Instance issubmodule_ell1 : IsSubmodule (R := K) is_ell1.
+Admitted.
+
+Definition ell1 : Type := submodule_carrier is_ell1.
+```
+
+L19–L21. The sum is unique, so the norm is data. `‖a‖₁ = Σ |a_k|`.
+
+```coq
+Global Instance ishprop_abs_sum (a : nat -> K)
+  : IsHProp {l : R & infinite_sum (fun k => abs (a k)) l}.
+Admitted.
+
+Definition ell1_norm (a : ell1) : R
+  := (Trunc_rec (n := -1) idmap a.2 : {l : R & infinite_sum (fun k => abs (a.1 k)) l}).1.
+
+Lemma ell1_norm_sum (a : ell1) : infinite_sum (fun k => abs (a.1 k)) (ell1_norm a).
+Admitted.
+```
+
+L22 (F3). A norm.
+
+```coq
+Global Instance isnormedmodule_ell1 : IsNormedModule ell1 abs ell1_norm.
+Admitted.
+```
+
+L23, L24 (F4). Complete when the scalars are.
+
+```coq
+Global Instance iscomplete_ell1 `{!IsComplete (norm_dist abs)}
+  : IsComplete (norm_dist ell1_norm).
+Admitted.
+
+Global Instance isbanachmodule_ell1 `{!IsComplete (norm_dist abs)}
+  : IsBanachModule ell1 abs ell1_norm.
+Admitted.
+```
+
+L25–L27. `ℓ¹ ⊆ b(ℕ)`, and the sup norm on `ℓ¹`.
+
+```coq
+Context `{!IsNormedModule K abs abs}.
+
+Lemma is_bounded_ell1 (a : ell1) : is_bounded_map nat abs a.1.
+Admitted.
+
+Definition ell1_sup_norm (a : ell1) : R
+  := bounded_sup_norm abs nat abs (a.1; is_bounded_ell1 a).
+
+Global Instance isnormedmodule_ell1_sup : IsNormedModule ell1 abs ell1_sup_norm.
+Admitted.
+```
+
+The real instance, found by instance search, outside the section:
+
+```coq
+Example isbanach_ell1_R `{Funext} : IsBanach (ell1 Rabs) (ell1_norm Rabs) := _.
+```
+
+(x4) F7. `ℓ¹` with the sup norm is not complete.
+
+```coq
+Theorem not_complete_ell1_sup `{Funext} : ~ IsComplete (norm_dist (ell1_sup_norm Rabs)).
+Admitted.
+```
+
+(x5):
+
+```coq
+Section IntNorm.
+
+  Context `{Funext} `{ExcludedMiddle}.
+```
+
+L28–L30. `C([0, 1])`, and `f` extended to `R` as a constant off `[0, 1]`.
+The name `clamp_unit` is taken (`Numbers/ApproxIVTUnit`), hence L29's
+name.
+
+```coq
+Definition c01 : Type := CMap (sub_dist Rdist (closed_interval 0 1)) Rabs.
+
+Lemma clamp_unit_interval (x : R) : closed_interval 0 1 (clamp 0 1 x).
+Admitted.
+
+Definition c01_extend (f : c01) (x : R) : R := f (clamp 0 1 x; clamp_unit_interval x).
+```
+
+L31, L32. `|f|` is integrable on `[0, 1]`, and `‖f‖ = ∫₀¹ |f|`.
+
+```coq
+Lemma integrable_c01 (f : c01) : Riemann_integrable (fun x => Rabs (c01_extend f x)) 0 1.
+Admitted.
+
+Definition int_norm (f : c01) : R
+  := RiemannInt (fun x => Rabs (c01_extend f x)) 0 1 (integrable_c01 f).
+```
+
+L33 (F5). A norm.
+
+```coq
+Global Instance isnormed_int_norm : IsNormed c01 int_norm.
+Admitted.
+```
+
+F6. Not complete.
+
+```coq
+Theorem not_complete_int_norm : ~ IsComplete (norm_dist int_norm).
+Admitted.
+```
+
+**Already in Quince.**
+
+- `Functional/Normed`: `IsAbsValue`, `IsNormedModule`, `IsNormed`
+  (`IsNormedModule V Rabs nrm`), `norm_dist`, `ismetric_norm_dist`,
+  `normed_minus_split`, `IsBanachModule`, `IsBanach`.
+  `Functional/NormedInstances`: `isnormed_Rabs`, `isbanach_Rabs`,
+  `isnormedmodule_C_self`, `isbanachmodule_C_self`.
+- `Functional/ContinuousMaps`: `CMap dX nF`, `cmap_sup_set` (any
+  `f : X → F`; the set contains 0), `cmap_sup_set_le`, `sup_norm abs dX nF cX`,
+  `sup_norm_ge`, `sup_norm_least`. `Functional/ContinuousMapsComplete`:
+  `isbanachmodule_cmap`, `compact_c_interval`, `isbanach_c_interval`
+  (both under `ExcludedMiddle`), `cmap_pointwise_cauchy`.
+- `Topology/CompleteMetric`: `IsCauchy`, `IsComplete` (merely a limit),
+  `lim_complete`, `lim_unique`, `cauchy_of_lim`, `ishprop_lim`.
+- `Analysis/Series`: `infinite_sum`, `infinite_sum_unique`,
+  `infinite_sum_plus`. `Analysis/AbsoluteSeries`: `sum_cv_compare`,
+  `sum_cv_abs`, `sum_range_le_lim`, `infinite_sum_tail`, `cv_cauchy`,
+  `partial_sums_dist_le`. `Analysis/CauchyComplete`: `R_complete`.
+  `Analysis/HarmonicSeries`: `harmonic_series` (`cv_infty` of the partial
+  sums of `1/(k+1)`).
+- `Analysis/FiniteMax`: `fmax`, `fmax_ge`, `fmax_le`, `fmax_eq_0`.
+  `Combinatorics/ListSum`: `sum_fin`. `Reals/Completeness`: the axiom
+  `completeness`.
+- `Analysis/Integral`: `RiemannInt`, `Riemann_integrable`,
+  `RiemannInt_P_indep`. `Analysis/IntegralContinuous`:
+  `continuity_implies_RiemannInt` (`ExcludedMiddle`).
+  `Analysis/IntegralPositive`: `RiemannInt_nonneg_zero`.
+  `Analysis/IntegralLinear`: `RiemannInt_plus`, `RiemannInt_scal`,
+  `RiemannInt_le`. `Analysis/IntegralAdditive`: `RiemannInt_Chasles`.
+- `Reals/MinMax`: `clamp`, `clamp_lo`, `clamp_hi`, `clamp_dist`.
+  `Topology/CompactInterval`: `closed_interval`.
+  `Topology/CompactSubspace`: `sub_dist`. `Algebra/Module`:
+  `plus_pointwise`, `isleftmodule_pointwise`.
+- To avoid: `Analysis/MonotoneConvergence`'s `growing_cv`, which needs
+  `ExcludedMiddle`.
+
+Quince lacks all of the row except 6.38's first bullet.
+
+**Obstacles.** (x5) is under `ExcludedMiddle`, through
+`continuity_implies_RiemannInt`. (x1)–(x4) need no classical axiom; (x3)'s
+completeness goes through `R_complete`, as step 4 says. Pitfalls:
+
+- "Instance search: missing or wrong instances". The scratch files needed
+  `Topology` `Compact` for `IsCompact`, `Reals` `Dist` for `Rdist`,
+  `FilterConstructions` for `eventually`, and HoTT's `Spaces.Nat.Core`
+  for `≤` on `nat`. `Algebra/Module`'s pointwise scalar did not take
+  `(R := K)`, so the sections write the scalar instance by hand as
+  `fun c f x => scalar c (f x)`.
+- "Notations", section "Names that clash", for L29's name.
+
+**Split.**
+
+- (x1) `Fⁿ`: L1–L5, F1; 6.34, first bullet, p. 163.
+- (x2) `b(X)`: L6–L15, F2; 6.34, third bullet, p. 163. Row (a2b) reuses it.
+- (x3) `ℓ¹`: L16–L27, F3, F4; 6.32, p. 161, 6.34, second bullet, p. 163,
+  and 6.38, second bullet, p. 165. L25–L27 need (x2).
+- (x4) F7; 6.39, second bullet, p. 165. Needs (x2) and (x3).
+- (x5) `C([0, 1])`: L28–L33, F5, F6; 6.34, fourth bullet, p. 163, and 6.39,
+  first bullet, p. 165. Independent of the others.
+
+**Faults in the source.** None found. Axler gives no proofs to check;
+the statements were read on the rendered pages.
+
+**Checked against.** Axler, *Measure, Integration & Real Analysis* (2020),
+pp. 161, 165 (page text), pp. 163, 165 (rendered pages). The Quince
+declarations named were found by `git grep` at `5b0ed38c`; the statements
+typecheck at `f34319d0`, with their proofs `Admitted` unless a proof is
+shown, in a scratch file outside the repository.
+
+## Normed spaces (a1c)
+
+Short hint. Axler, *Measure, Integration & Real Analysis* (2020), gives a
+complete proof of 6.41 on p. 166. A session can follow it. 6.40, on the
+same page, defines `Σ g_k` as the limit of the partial sums.
+
+**Statement.** 6.41, p. 166: a normed vector space `V` is a Banach space
+if and only if `Σ_(k=1)^∞ g_k` converges for every sequence `g_k` in `V`
+with `Σ_(k=1)^∞ ‖g_k‖ < ∞`. *Departures:* scalars are any `K` with an
+absolute value, indices start at 0, and `sum_range g n` is
+`g 0 + ⋯ + g (n − 1)`.
+
+**Gaps in the book's proof.**
+
+- The reverse direction passes to a subsequence whose consecutive
+  differences have summable norms. To get one, pick for each `j` an index
+  past which the distances are below `2^(−j)`. `IsCauchy` gives each such
+  index merely, so picking the whole sequence of indices needs
+  `HasTrChoice 0 nat`. F2 assumes it. Make the indices increasing by
+  taking running maxima plus `j`. Then `sum_cv_compare` gives the
+  summable norms.
+- The proof cites Exercise 14 of section 6A, p. 154: a Cauchy sequence
+  with a convergent subsequence converges. Quince has no metric-space
+  form of it. `Analysis/SubsequenceLimit`'s `Un_cv_of_subseq` is a
+  different statement, on `R` and under `ExcludedMiddle`. L1 supplies the
+  missing form, and needs only `m ≤ φ m`.
+- The forward direction needs no choice. `lim_complete` turns
+  `IsComplete`'s mere limit into one.
+- Checked: in the forward direction, for `k > j ≥ n`, the book bounds
+  `‖g_(j+1) + ⋯ + g_k‖` by the tail `Σ_(m=n)^∞ ‖g_m‖`. This holds because
+  `j + 1 > n`. No fault.
+
+**Starting declarations.** `Topology/CompleteMetric` (`IsCauchy`,
+`IsComplete`, `lim_complete`, `cauchy_of_lim`, `lim_unique`),
+`Topology/MetricLimit` (`is_lim_sequence_metric_iff`),
+`Functional/Normed` (`norm_dist`, `normed_minus_split`),
+`Hierarchy/RangeSum` (`sum_range`), `Analysis/Series` (`infinite_sum`),
+`Analysis/AbsoluteSeries` (`sum_cv_compare`, `partial_sums_dist_le`).
+
+**Typechecked statements.**
+
+```coq
+From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
+From Quince.Hierarchy Require Import Operations Notations Subsets Monoid Group Ring RangeSum
+  Projective.
+From Quince.Reals Require Import Axioms Derived Order Abs Dist Completeness Sum.
+From Quince.Analysis Require Import Sequences Series.
+From Quince.Algebra Require Import Module ModuleHom Submodule.
+From Quince.Topology Require Import Space FilterConstructions FilterLimit Metric MetricLimit CompleteMetric.
+From Quince.Functional Require Import Normed NormedInstances BoundedLinear ContinuousMaps.
+
+Local Open Scope hierarchy_scope.
+```
+
+L1. A Cauchy sequence with a convergent subsequence converges (Exercise
+6A.14).
+
+```coq
+Lemma lim_of_cauchy_subseq {X : Type} (d : X -> X -> R) `{!IsMetric d}
+  (u : nat -> X) (c : IsCauchy d u) (phi : nat -> nat) (hphi : forall m, (m <= phi m)%nat)
+  (x : X) (l : @is_lim _ _ (open_metric d) (fun m => u (phi m)) eventually x)
+  : @is_lim _ _ (open_metric d) u eventually x.
+Admitted.
+```
+
+```coq
+Section AbsSeries.
+
+  Context `{Funext} {K : Type} `{IsRing K} (abs : K -> R) `{!IsAbsValue abs}
+    {V : Type} `{Plus V, Zero V, Neg V, Scalar K V} (nrm : V -> R)
+    `{!IsNormedModule V abs nrm}.
+
+  #[local] Instance open_V : Open V := open_metric (norm_dist nrm).
+```
+
+L2. `‖g₀ + ⋯ + g_(n−1)‖ ≤ ‖g₀‖ + ⋯ + ‖g_(n−1)‖`.
+
+```coq
+Lemma normed_sum_range_le (g : nat -> V) (n : nat)
+  : nrm (sum_range g n) ≤ sum_range (fun k => nrm (g k)) n.
+Admitted.
+```
+
+F1, F2, F3. 6.41: the forward direction, the reverse direction, and the
+equivalence.
+
+```coq
+Theorem abs_series_lim `{!IsComplete (norm_dist nrm)} (g : nat -> V) (l : R)
+  (h : infinite_sum (fun k => nrm (g k)) l)
+  : {s : V & is_lim (sum_range g) eventually s}.
+Admitted.
+
+Theorem complete_of_abs_series `{HasTrChoice 0 nat}
+  (h : forall (g : nat -> V) (l : R), infinite_sum (fun k => nrm (g k)) l
+       -> merely {s : V & is_lim (sum_range g) eventually s})
+  : IsComplete (norm_dist nrm).
+Admitted.
+
+Corollary complete_iff_abs_series `{HasTrChoice 0 nat}
+  : IsComplete (norm_dist nrm)
+    <-> (forall (g : nat -> V) (l : R), infinite_sum (fun k => nrm (g k)) l
+         -> merely {s : V & is_lim (sum_range g) eventually s}).
+Admitted.
+```
+
+**Split.** One session: L1, L2, F1–F3; 6.40–6.41, p. 166, and Exercise
+6A.14, p. 154.
+
+**Checked against.** Axler, *Measure, Integration & Real Analysis* (2020),
+p. 166 (rendered pages), p. 154 (page text). The Quince declarations named
+were found by `git grep` at `5b0ed38c`; the statements typecheck at
+`f34319d0`, with their proofs `Admitted` unless a proof is shown, in a
+scratch file outside the repository.
+
+## Normed spaces (a2b)
+
+**Statements.** Axler, *Measure, Integration & Real Analysis* (2020),
+Example 6.45, p. 168. Bounded linear maps are 6.43, p. 167. Let `V` be the
+sequences `(a₁, a₂, …)` in `F` with `a_k = 0` for all but finitely many
+`k`, normed by `‖a‖∞ = max_k |a_k|`. Define
+`T(a₁, a₂, a₃, …) = (a₁, 2a₂, 3a₃, …)`.
+
+- F1. `T` is linear.
+- F2. `T` is not bounded.
+
+*Departures:* real scalars (`Rabs`). Indices start at 0, so
+`(T a)_k = (k+1) a_k`. `V` is a submodule of (a1b)'s `b(ℕ)`, normed by
+its sup norm, which equals Axler's max on finitely supported sequences.
+That equality is not stated and is not needed. Axler gives no proof
+("as you should verify"), so the route below is written here.
+
+**Route.**
+
+1. `V` is the finitely supported members of `b(ℕ)` (L1–L5). Build it after
+   (a1b)'s (x2), which supplies `bounded_maps` and `bounded_sup_norm`. If
+   this row lands first, it defines them and (x2) reuses them.
+2. `T` is well defined: if `a_k = 0` for `k ≥ N`, then
+   `|(k+1) a_k| ≤ N ‖a‖`, and `T a` vanishes from `N` on (L6, L7). `T` is
+   linear pointwise (L9).
+3. The unit sequence `e_j` has norm 1, by `bounded_sup_norm_ge` at `j` and
+   `bounded_sup_norm_least` at 1. `T e_j = (j+1) e_j`, and the paths in
+   the truncated components are trivial (L10–L13).
+4. F2: `IsBoundedLinear` gives merely `c ≥ 0` with `‖T v‖ ≤ c ‖v‖`. Take
+   `j` with `c < INR j` from `archimedes`. Then
+   `‖T e_j‖ = (j+1) ‖e_j‖ = j + 1 > c`, a contradiction. The goal is a
+   negation, so the truncation can be eliminated.
+
+Tested by hand: `e₂ = (0, 0, 1, 0, …)` has `T e₂ = (0, 0, 3, 0, …)`, so the
+ratio `‖T e₂‖ / ‖e₂‖ = 3`, and it grows without bound in `j`. The
+computation rule `c00_weight_at` is checked by `idpath` below.
+
+**Lemmas in build order.** The (x2) block of (a1b) is restated in the
+scratch file. Here it is used through `bounded_maps nat Rabs`:
+
+```coq
+Section Weight.
+
+  Context `{Funext}.
+
+  Local Notation bseq := (bounded_maps nat Rabs).
+```
+
+L1–L3. Finitely supported, a submodule, and `V` as a carrier.
+
+```coq
+Definition finitely_supported (f : bseq) : Type
+  := merely {N : nat & forall k, (N <= k)%nat -> f.1 k = 0}.
+
+Global Instance issubmodule_finitely_supported : IsSubmodule (R := R) finitely_supported.
+Admitted.
+
+Definition c00 : Type := submodule_carrier finitely_supported.
+```
+
+L4, L5. The sup norm of `b(ℕ)` on `V`.
+
+```coq
+Definition c00_norm (a : c00) : R := bounded_sup_norm Rabs nat Rabs a.1.
+
+Global Instance isnormed_c00 : IsNormed c00 c00_norm.
+Admitted.
+```
+
+L6–L8. `k ↦ (k+1) a_k` is bounded and finitely supported, and `T`, with
+its computation rule.
+
+```coq
+Lemma weight_bounded (a : c00) : is_bounded_map nat Rabs (fun k => INR (S k) * a.1.1 k).
+Admitted.
+
+Lemma weight_supported (a : c00)
+  : finitely_supported ((fun k => INR (S k) * a.1.1 k); weight_bounded a).
+Admitted.
+
+Definition c00_weight (a : c00) : c00
+  := (((fun k => INR (S k) * a.1.1 k); weight_bounded a); weight_supported a).
+
+Example c00_weight_at (a : c00) (k : nat) : (c00_weight a).1.1 k = INR (S k) * a.1.1 k
+  := idpath.
+```
+
+L9 (F1). `T` is linear.
+
+```coq
+Global Instance ismodulehom_c00_weight : IsModuleHom (R := R) c00_weight.
+Admitted.
+```
+
+L10–L13. `e_j`, its entries, `‖e_j‖ = 1`, and `T e_j = (j+1) e_j`.
+
+```coq
+Definition c00_unit (j : nat) : c00.
+Admitted.
+
+Lemma c00_unit_at (j k : nat) : (c00_unit j).1.1 k = if dec_paths j k then 1 else 0.
+Admitted.
+
+Lemma c00_norm_unit (j : nat) : c00_norm (c00_unit j) = 1.
+Admitted.
+
+Lemma c00_weight_unit (j : nat) : c00_weight (c00_unit j) = scalar (INR (S j)) (c00_unit j).
+Admitted.
+```
+
+F2. `T` is not bounded.
+
+```coq
+Theorem c00_weight_unbounded : ~ IsBoundedLinear c00_norm c00_norm c00_weight.
+Admitted.
+```
+
+**Already in Quince.** `Functional/BoundedLinear`: `IsBoundedLinear nE nF A`
+(fields `bounded_hom` and `bounded_const`, the latter
+`merely {c & prod (0 ≤ c) (forall v, nF (A v) ≤ c * nE v)}`).
+`Functional/Normed`: `IsNormed`. `Reals/Axioms`: `INR`, `archimedes`. The
+rest comes from (a1b)'s (x2), which is proposed. Quince lacks any
+unbounded linear map.
+
+**Obstacles.** Nothing classical. `c00_unit` decides `j = k` on `nat`.
+Row (a2) is present.
+
+**Split.** One session, after (a1b)'s (x2): L1–L13, F1, F2; 6.45,
+p. 168, with 6.43, p. 167.
+
+**Faults in the source.** None found.
+
+**Checked against.** Axler, *Measure, Integration & Real Analysis* (2020),
+p. 168 (rendered pages), p. 167 (page text). The Quince declarations named
+were found by `git grep` at `5b0ed38c`; the statements typecheck at
+`f34319d0`, with their proofs `Admitted` unless a proof is shown, in a
+scratch file outside the repository.
+
 ## Normed spaces (b)
 
 **Statements.**

@@ -393,6 +393,272 @@ the basis by `lin_indep_snoc`.
 pp. 107 and 111 rendered); Treil, p. 64 (rendered) for step 6; the
 statements typechecked at `05b6a89`.
 
+## Dual spaces (b2)
+
+**Statements.** Axler, *Linear Algebra Done Right*, 4th ed. (2024). The
+dual space is 3.110 (p. 105), the dual map 3.118 (p. 107), the annihilator
+`U⁰` 3.121 (p. 109), and the quotient map `π : V → V/U` 3.104 (p. 101).
+
+- F1. Exercise 3F.31(a), p. 117: for a subspace `U` of `V` with inclusion
+  `i : U → V`, so that `i′ ∈ L(V′, U′)`, `null i′ = U⁰`. *Departure:* stated
+  for a submodule `P` of any module `M` over a commutative ring `R`, as
+  `LinearAlgebra/Functionals` states the dual; the proof uses no field
+  and no finiteness.
+- F2. Exercise 3F.31(b), p. 117: if `V` is finite-dimensional, then
+  `range i′ = U′`. *Departure:* stated for a subspace `P` of `Fⁿ` over a
+  field with decidable equality, the setting of `LinearAlgebra/Annihilator`.
+  A finite-dimensional `V` is isomorphic to `Fⁿ`; transporting F2 along
+  that isomorphism is not part of this row.
+- F3. Exercise 3F.33, p. 118: with `π′ ∈ L((V/U)′, V′)`, (a) `π′` is
+  injective, (b) `range π′ = U⁰`, (c) `π′` is an isomorphism from `(V/U)′`
+  onto `U⁰`. Axler notes there that no space need be finite-dimensional.
+  *Departure:* any module over a commutative ring, as in F1.
+- Not stated: Exercise 3F.31(c), p. 117 (`ĩ′` an isomorphism from `V′/U⁰`
+  onto `U′`). The row leaves it out, and so does this hint.
+
+**Route.**
+
+1. Define the annihilator of `P` inside `functionals M` (L1). This is
+   Axler's 3.121 for any module. Prove that it is a submodule (L2) with
+   `issubmodule_criterion`. At `M = Fⁿ`, L4 says it agrees with
+   `Annihilator`'s `annihilator P a` through `functional_of a`. The two
+   sides are the same type, and L4's proof is `(idmap, idmap)`.
+2. F1: a functional on `submodule_carrier P` is zero exactly when it
+   vanishes at every `(m; p)`. Both directions are `path_functionals`
+   and `ap` of evaluation. The scratch file proves F1.
+3. F3(a): two functionals on `qm_carrier P` that agree after `qm_class P`
+   agree everywhere, by `Quotient_ind_hprop` (a path of reals is an
+   h-proposition). The scratch file proves it.
+4. F3(b): in the forward direction, `ψ ∘ qm_class` vanishes on `P` by
+   `qm_class_sub` and the linearity of `ψ`. In the reverse direction,
+   `φ ∈ U⁰` lifts through `qm_rec` (L3), and L3's computation rule
+   `dual_qm_lift_class` holds by `idpath`.
+5. F3(c): the forward map sends `ψ` to `dual_hom (qm_class P) ψ` with
+   F3(b)'s proof of membership. The inverse is L3. One round trip is L3's
+   computation rule; the other is F3(a). Linearity comes from
+   `ismodulehom_dual_hom`. Once the equivalence is defined from its forward
+   map, `equiv_dual_quotient_apply` holds by `idpath`.
+6. F2: the goal `image …` is a mere proposition, so take a basis
+   `vs : Fin d → Fⁿ` of `P` out of `has_dim P d`. L5: the `d × n` matrix
+   whose rows are `vs` has rank `d`. Its transpose has the independent
+   `vs j` as columns, so `has_dim_image` and `has_dim_unique` give rank
+   `d`, and `rank_transpose` carries that over. `has_dim_annihilator`
+   proves the same step inside its proof (an `assert` named `er`), but
+   does not export it. L6: the image of `matrix_apply vs` in `Fᵈ` then has
+   dimension `d`, and `has_dim_sub_eq` against `has_dim_full` puts every
+   `c` in it. Take `c j = ψ (vs j)` and `a` with `matrix_apply vs a = c`,
+   that is `dot (vs j) a = ψ (vs j)`. L7: for `u = Σ c_j vs_j`,
+   `ψ u = Σ c_j ψ (vs j)`, by `sum_fin_hom`. So `functional_of a` agrees
+   with `ψ` on `P`, and `path_functionals` closes the goal.
+
+Tested by hand: `n = 2` and `P = span e₁`. The matrix is `[1 0]`, of rank
+1, and `ψ e₁ = 3` is extended by `a = (3, t)` for any `t`. A functional `φ`
+has `i′ φ = 0` exactly when `φ e₁ = 0`, which is `φ ∈ U⁰`, as F1 says.
+
+**Lemmas in build order.** Imports and contexts:
+
+```coq
+From HoTT Require Import Basics Types Truncations.Core Colimits.Quotient.
+From Quince.Hierarchy Require Import FinSets Operations Notations Monoid Group Ring Field DecField.
+From Quince.Combinatorics Require Import ListSum.
+From Quince.Algebra Require Import KernelImage Module ModuleHom Submodule QuotientModule
+  FreeModule FreeModuleRec Matrix MatrixRing.
+From Quince.LinearAlgebra Require Import VectorSpace LinearMap DotProduct Dual Functionals
+  Dimension RankNullity Annihilator.
+
+Local Open Scope hierarchy_scope.
+
+Section AnyModule.
+
+  Context `{Funext} {R : Type} `{IsCommutativeRing R}
+    {M : Type} `{Plus M, Zero M, Neg M, Scalar R M} `{!IsLeftModule R M}
+    (P : M -> Type) `{!IsSubmodule (R := R) P}.
+```
+
+L1. `U⁰ = {φ ∈ M′ : φ m = 0 for m ∈ P}`, with a test that `0 ∈ U⁰`.
+
+```coq
+Definition functional_annihilator (phi : functionals M) : Type
+  := forall m, P m -> phi.1 m = 0.
+
+Example functional_annihilator_zero : functional_annihilator 0
+  := fun m _ => idpath.
+```
+
+L2. `U⁰` is a submodule of `M′`.
+
+```coq
+Global Instance issubmodule_functional_annihilator
+  : IsSubmodule (R := R) functional_annihilator.
+Admitted.
+```
+
+F1. `i′ φ = 0 ⇔ φ ∈ U⁰` (proved).
+
+```coq
+Theorem kernel_dual_hom_incl (phi : functionals M)
+  : dual_hom (pr1 : submodule_carrier P -> M) phi = 0 <-> functional_annihilator phi.
+Proof.
+  split.
+  - intros e m p. exact (ap (fun psi => psi.1 (m; p)) e).
+  - intro h. apply path_functionals. intro u. exact (h u.1 u.2).
+Qed.
+```
+
+L3. The functional on `M/P` induced by `φ ∈ U⁰`, with its computation rule.
+
+```coq
+Definition dual_qm_lift (phi : functionals M) (h : functional_annihilator phi)
+  : functionals (qm_carrier P)
+  := (qm_rec P phi.1 (IsModuleHom0 := phi.2) h;
+      ismodulehom_qm_rec P phi.1 (IsModuleHom0 := phi.2) h).
+
+Example dual_qm_lift_class (phi : functionals M) (h : functional_annihilator phi) (m : M)
+  : (dual_qm_lift phi h).1 (qm_class P m) = phi.1 m := idpath.
+```
+
+F3(a). `π′` is injective (proved).
+
+```coq
+Theorem dual_hom_qm_class_injective (psi psi' : functionals (qm_carrier P))
+  (e : dual_hom (qm_class P) psi = dual_hom (qm_class P) psi') : psi = psi'.
+Proof.
+  apply path_functionals. srapply Quotient_ind_hprop. intro m.
+  exact (ap (fun phi => phi.1 m) e).
+Qed.
+```
+
+F3(b). `range π′ = U⁰`.
+
+```coq
+Theorem image_dual_hom_qm_class (phi : functionals M)
+  : image (dual_hom (qm_class P)) phi <-> functional_annihilator phi.
+Admitted.
+```
+
+F3(c). `π′ : (M/P)′ ≅ U⁰`, linear, acting as `π′`.
+
+```coq
+Theorem equiv_dual_quotient
+  : functionals (qm_carrier P) <~> submodule_carrier functional_annihilator.
+Admitted.
+
+Example equiv_dual_quotient_apply (psi : functionals (qm_carrier P))
+  : (equiv_dual_quotient psi).1 = dual_hom (qm_class P) psi.
+Admitted.
+
+Global Instance ismodulehom_equiv_dual_quotient
+  : IsModuleHom (R := R) equiv_dual_quotient.
+Admitted.
+```
+
+From here on the field is decidable and `M = Fⁿ`:
+
+```coq
+Section FiniteDim.
+
+  Context `{Funext} {F : Type} `{IsDecField F} `{!DecidablePaths F}.
+```
+
+L4. At `Fⁿ`, `functional_of a ∈ U⁰ ⇔ a ∈ annihilator P` (proved).
+
+```coq
+Lemma functional_annihilator_dot {n : nat} (P : fvec (R := F) n -> Type) (a : fvec (R := F) n)
+  : functional_annihilator P (functional_of a) <-> annihilator P a.
+Proof. exact (idmap, idmap). Qed.
+```
+
+L5. The `d × n` matrix whose rows are a basis of `P` has rank `d`.
+
+```coq
+Lemma matrix_rank_basis_rows {n d : nat} (P : fvec (R := F) n -> Type)
+  (vs : Fin d -> fvec (R := F) n) (b : is_basis P vs)
+  : matrix_rank (vs : matrix d n) = d.
+Admitted.
+```
+
+L6. That matrix maps `Fⁿ` onto `Fᵈ`.
+
+```coq
+Lemma matrix_apply_basis_rows_surj {n d : nat} (P : fvec (R := F) n -> Type)
+  (vs : Fin d -> fvec (R := F) n) (b : is_basis P vs) (c : fvec (R := F) d)
+  : image (matrix_apply (vs : matrix d n)) c.
+Admitted.
+```
+
+L7. `ψ u = Σ_j c_j ψ(v_j)` for `u = Σ_j c_j v_j`.
+
+```coq
+Context {n : nat} (P : fvec (R := F) n -> Type) `{!IsSubmodule (R := F) P}.
+
+Lemma functional_basis_expand {d : nat} (vs : Fin d -> fvec (R := F) n) (b : is_basis P vs)
+  (psi : functionals (submodule_carrier P)) (u : submodule_carrier P) (c : fvec (R := F) d)
+  (e : u.1 = fvec_rec d vs c)
+  : psi.1 u = sum_fin d (fun j => c j * psi.1 (vs j; snd (snd b (vs j)) (span_in vs j))).
+Admitted.
+```
+
+F2. `range i′ = U′` for a subspace of `Fⁿ`.
+
+```coq
+Theorem image_dual_hom_incl (d : nat) (h : has_dim P d)
+  (psi : functionals (submodule_carrier P))
+  : image (dual_hom (pr1 : submodule_carrier P -> fvec (R := F) n)) psi.
+Admitted.
+```
+
+**Already in Quince.**
+
+- `LinearAlgebra/Functionals`: `functionals M` (linear maps to `R` as a
+  sigma type), `path_functionals`, `dual_hom` (the dual map, `T′`),
+  `ismodulehom_dual_hom`, `dual_hom_compose`.
+- `Algebra/Submodule`: `submodule_carrier`, `ismodulehom_submodule_incl`,
+  `issubmodule_criterion`.
+- `Algebra/QuotientModule`: `qm_carrier`, `qm_class`, `qm_rec`,
+  `ismodulehom_qm_rec`, `qm_class_sub` (`P m → qm_class m = 0`),
+  `qm_rec_unique`. `kernel_qm_class`, the converse, needs `Univalence`,
+  and this route does not need it.
+- `Algebra/KernelImage`: `image f y`, merely a preimage.
+- `LinearAlgebra/Dual`: `functional_of`.
+- `LinearAlgebra/Annihilator`: `annihilator` (vectors `a` of `Fⁿ`, through
+  `dot`), `has_dim_sub_eq`, `rank_transpose`, `has_dim_annihilator`,
+  `annihilator_kernel`.
+- `LinearAlgebra/RankNullity`: `matrix_rank`, `has_dim_image`,
+  `has_dim_kernel`. `LinearAlgebra/Dimension`: `has_dim` (merely a
+  basis), `is_basis`, `has_dim_full`, `has_dim_unique`.
+- `LinearAlgebra/VectorSpace`: `span_in`. `Algebra/FreeModuleRec`:
+  `fvec_rec`. `Combinatorics/ListSum`: `sum_fin`, `sum_fin_hom`.
+- `LinearAlgebra/DualDimension`: `functionals_fvec_rec_at`, L7's pattern
+  for a sum of functionals evaluated at a vector, and `has_dim_dual`.
+
+Quince lacks an annihilator inside the dual of an arbitrary module (the
+present one is a set of vectors of `Fⁿ`), and any statement about the dual
+of an inclusion or of a quotient map.
+
+**Obstacles.** Nothing classical. F2 needs decidable equality on `F`, as
+all of `Annihilator` does. `has_dim` gives the basis merely, which is
+enough because `image` is a mere proposition. Pitfalls: "Instance search:
+missing or wrong instances". `qm_rec P phi.1` did not find
+`IsModuleHom phi.1` from the sigma type, so pass `(IsModuleHom0 := phi.2)`,
+as L3 does. `Quotient_ind_hprop` needs HoTT's `Colimits.Quotient`
+imported.
+
+**Split.**
+
+- (x1) Any module: L1–L3, F1, F3; Exercises 3F.31(a) and 3F.33(a)–(c),
+  pp. 117–118, with 3.121, p. 109.
+- (x2) Subspaces of `Fⁿ`: L4–L7, F2; Exercise 3F.31(b), p. 117. Needs (x1)
+  for L1.
+
+**Faults in the source.** None found. The note under 3F.33 says no space
+need be finite-dimensional, and (x1)'s route is consistent with it.
+
+**Checked against.** Axler, *Linear Algebra Done Right*, 4th ed. (2024), pp.
+101, 105, 107, 109 (page text), pp. 117–118 (rendered pages). The Quince
+declarations named were found by `git grep` at `5b0ed38c`; the statements
+typecheck at `f34319d0`, with their proofs `Admitted` unless a proof is
+shown, in a scratch file outside the repository.
+
 ## The spectral theorem for real symmetric matrices (landed: route record)
 
 **Statements.** Axler, 4th ed.:
@@ -632,6 +898,340 @@ p. 245 rendered); Treil, p. 211 (rendered); Axler, *Measure,
 Integration & Real Analysis*, pp. 326–329 (text; p. 326 rendered).
 Steps 2 and 4 are this hint's argument, not from a text. The statements
 typechecked at `05b6a89`.
+
+## The spectral theorem for real symmetric matrices (b2)
+
+**Statements.** Axler, *Linear Algebra Done Right*, 4th ed. (2024),
+Exercise 7B.17, p. 249: suppose `F = R` and `E ⊆ L(V)`. There is an
+orthonormal basis of `V` with respect to which every element of `E` has a
+diagonal matrix if and only if `S` and `T` are commuting self-adjoint
+operators for all `S, T ∈ E`. The standing assumptions of chapter 7
+(PDF p. 241, an unnumbered page) make `V` a nonzero finite-dimensional
+inner product space. The note after 7.29, p. 245, points to this
+exercise.
+
+*Departure, for all three forms:* operators are real `n × n` matrices
+with the standard inner product of `Rⁿ`, as in `SpectralSymmetric`. An
+orthonormal basis is the columns of an orthogonal `Q`, and "diagonal in
+that basis" is `Qᵀ A Q = diag d`. `n = 0` is allowed.
+
+- F1. The forward direction for two matrices: symmetric `A`, `B` with
+  `AB = BA` have an orthogonal `Q` with `Qᵀ A Q` and `Qᵀ B Q` diagonal.
+- F2. The reverse direction for two matrices: if one orthogonal `Q`
+  diagonalises `A` and `B`, both are symmetric and `AB = BA`.
+- F3. The forward direction for a finite family `A₀, …, A_(k−1)`.
+  *Departure:* Axler's `E` is any subset. A `Q` that diagonalises finitely
+  many elements of `E` spanning `span E` diagonalises every element of `E`,
+  because diagonal matrices form a subspace. This reduction is this hint's
+  reasoning, not Axler's text, and is not stated in Rocq.
+
+**Route.** The route follows the structure of `spectral_symmetric`'s
+proof: one eigenvector, then deflation by `orthogonal_with_col` and
+`block_corner`.
+
+1. Spectral projector (L1–L3, L9). Take `Q`, `d` from `spectral_symmetric`
+   and set `P = Q diag(χ) Qᵀ`, where `χ_j = 1` if `d_j = μ` and `0`
+   otherwise. `P` is symmetric and idempotent. With `w = Qᵀ v` and
+   `Q Qᵀ = I` (`left_inverse_invertible`), `P v = v` holds exactly when
+   `w_j = 0` wherever `d_j ≠ μ`, which is exactly `A v = μ v`. If
+   `CA = AC`, then `QᵀCQ` commutes with `diag d`, so its entries vanish off
+   the level sets of `d` (L1). Hence it commutes with `diag χ` (L3), and
+   `C` commutes with `P`.
+2. An eigenvector inside a projector (L4, L5). Let `B` be symmetric and
+   commute with a symmetric idempotent `P`, and let `Pe = e ≠ 0`. Put
+   `M = B + cI` with `c = 2 + tr(BᵀB)`. L4 is `quad_form_le_trace` applied
+   to `−B`, and it gives `vᵀ M v ≥ |v|²`. `N = PM = MP` is symmetric.
+   `symmetric_top_eigen` gives `N u = ν u` with `u ≠ 0` and
+   `ν = rayleigh_sup N`. Testing at `e` gives `ν ≥ 1 > 0`, by
+   `quad_form_le_sup`. Then `P u = P N u / ν = N u / ν = u` and
+   `M u = M P u = N u = ν u`, so `B u = (ν − c) u`.
+3. A common eigenvector of a pair (L10). `P` is `A`'s projector at
+   `μ = rayleigh_sup A`, and `e` is `A`'s top eigenvector. `B` commutes
+   with `P` by step 1. Step 2 gives `u` with `P u = u`, so `u` is an
+   eigenvector of both `A` and `B`.
+4. Deflation (L6, L7, F1). Induct on `n`. Normalise `u` with the
+   section's `sqrt`, and take `Q₁` from `orthogonal_with_col` with last
+   column `u`. Then `Q₁ᵀ A Q₁` and `Q₁ᵀ B Q₁` are symmetric
+   (`symmetric_congr`), and their last columns are multiples of the last
+   basis vector. So `block_corner_of_col` splits both. They commute (L7),
+   so their top blocks commute (L6) and are symmetric (`symmetric_top`).
+   The induction gives `Q′`, and `Q = Q₁ · block_corner Q′ 1` works by
+   `orthogonal_block_corner`, `orthogonal_mult`, `block_corner_mult` and
+   `block_corner_diag`.
+5. F2 (L8). `A = Q diag(d) Qᵀ` is symmetric. Diagonal matrices commute,
+   and `Qᵀ(AB)Q = diag d · diag e`.
+6. Family (L11, L12, F3). Prove L12 by induction on `k`, with `P`
+   general. Step 2 on the last matrix gives `u` fixed by `P` with
+   eigenvalue `μ`. Let `P′` be `P` times the last matrix's projector at
+   `μ`. `P` commutes with that projector by step 1, so `P′` is symmetric
+   and idempotent (L11), commutes with every `Aᵢ`, and fixes `u`. Recurse
+   on the first `k` matrices with `P′` and `u`. The result `u′` is fixed
+   by `P′`, hence by the last projector, so it is also an eigenvector of
+   the last matrix. L12 keeps `P u = u` in its conclusion for this reason.
+   F3 is step 4 with L12 at `P = I`.
+
+Tested by hand: `A = I` and `B = [[0, 1], [1, 0]]` commute, and `(1, 1)/√2`,
+`(1, −1)/√2` diagonalise both. `A = diag(1, 2)` and the same `B` do not
+commute (`AB = [[0, 1], [2, 0]]`, `BA = [[0, 2], [1, 0]]`). `A`'s only
+eigenvectors are multiples of `e₁` and `e₂`, and neither is an eigenvector
+of `B`, as F2 predicts. Step 2's constant for this `B`: `tr(BᵀB) = 2`, so
+`c = 4`, and `B + 4I` has eigenvalues 3 and 5, both at least 1.
+
+**Lemmas in build order.** Imports and context. The square root is a
+section hypothesis from L9 on, as in `SpectralSymmetric`:
+
+```coq
+From HoTT Require Import Basics Types Spaces.Nat.Core.
+From Quince.Hierarchy Require Import FinSets FinSnoc FinNat Operations
+  Notations Monoid Ring Field OrderedRing OrderedField CRingTactic.
+From Quince.Combinatorics Require Import ListSum FiniteSumRing.
+From Quince.Algebra Require Import Module FreeModule Matrix MatrixRing
+  MatrixTranspose.
+From Quince.Reals Require Import Axioms Derived Order.
+From Quince.LinearAlgebra Require Import VectorSpace Dual Symmetric
+  DotProduct EuclideanNorm Semidefinite TraceBounds Rayleigh Householder BlockCorner
+  Eigenvalues SpectralSymmetric SymmetricIdempotent.
+
+Local Open Scope hierarchy_scope.
+
+Section Commuting.
+
+  Context `{Funext}.
+
+  #[local] Existing Instance R_decpaths.
+```
+
+L1. `C diag(d) = diag(d) C` and `d_i ≠ d_j` give `C_ij = 0`.
+
+```coq
+Lemma commute_diag_entry {n : nat} (C : matrix (R := R) n n) (d : fvec (R := R) n)
+  (hc : matrix_mult C (matrix_diag d) = matrix_mult (matrix_diag d) C)
+  (i j : Fin n) (hij : d i <> d j) : C i j = 0.
+Admitted.
+```
+
+L2. The indicator `χ_j = [d_j = μ]` of a level set.
+
+```coq
+Definition level_indicator {n : nat} (d : fvec (R := R) n) (mu : R) : fvec (R := R) n
+  := fun j => if dec_paths (d j) mu then 1 else 0.
+```
+
+L3. A matrix commuting with `diag d` commutes with `diag χ`.
+
+```coq
+Lemma commute_level_indicator {n : nat} (C : matrix (R := R) n n) (d : fvec (R := R) n)
+  (hc : matrix_mult C (matrix_diag d) = matrix_mult (matrix_diag d) C) (mu : R)
+  : matrix_mult C (matrix_diag (level_indicator d mu))
+    = matrix_mult (matrix_diag (level_indicator d mu)) C.
+Admitted.
+```
+
+L4. `−(1 + tr(BᵀB)) |v|² ≤ vᵀ B v`.
+
+```coq
+Lemma quad_form_ge_neg_trace {n : nat} (B : matrix (R := R) n n) (v : fvec (R := R) n)
+  : - ((1 + matrix_trace (gram B)) * dot v v) ≤ quad_form B v.
+Admitted.
+```
+
+L5. Symmetric `B` and `P`, `P² = P`, `BP = PB` and `Pe = e ≠ 0` give `u ≠ 0`
+with `Pu = u` and `Bu = μu`.
+
+```coq
+Theorem projector_eigen {n : nat} (B P : matrix (R := R) (S n) (S n))
+  (hB : matrix_symmetric B) (hP : matrix_symmetric P) (hi : idempotent P)
+  (hc : matrix_mult B P = matrix_mult P B)
+  (e : fvec (R := R) (S n)) (he : matrix_apply P e = e) (ne : e <> 0)
+  : {u : fvec (R := R) (S n) & {mu : R &
+      ((u <> 0) * (matrix_apply P u = u) * is_eigenvector B mu u)%type}}.
+Admitted.
+```
+
+L6. If the block matrices `[[M, 0], [0, a]]` and `[[N, 0], [0, b]]` commute,
+then `MN = NM`.
+
+```coq
+Lemma block_corner_commute {n : nat} (M N : matrix (R := R) n n) (a b : R)
+  (h : matrix_mult (block_corner M a) (block_corner N b)
+       = matrix_mult (block_corner N b) (block_corner M a))
+  : matrix_mult M N = matrix_mult N M.
+Admitted.
+```
+
+L7. `AB = BA` gives `(QᵀAQ)(QᵀBQ) = (QᵀBQ)(QᵀAQ)` for orthogonal `Q`.
+
+```coq
+Lemma commute_congr {n : nat} (A B Q : matrix (R := R) n n) (hQ : matrix_orthogonal Q)
+  (h : matrix_mult A B = matrix_mult B A)
+  : matrix_mult (matrix_mult (matrix_transpose Q) (matrix_mult A Q))
+                (matrix_mult (matrix_transpose Q) (matrix_mult B Q))
+    = matrix_mult (matrix_mult (matrix_transpose Q) (matrix_mult B Q))
+                  (matrix_mult (matrix_transpose Q) (matrix_mult A Q)).
+Admitted.
+```
+
+L8. `Qᵀ A Q = diag d` with `Q` orthogonal makes `A` symmetric. This is row
+(b1)'s "(b) ⇒ (a)". Whichever row lands first owns it.
+
+```coq
+Lemma symmetric_of_orthogonal_diag {n : nat} (A Q : matrix (R := R) n n) (d : fvec (R := R) n)
+  (hQ : matrix_orthogonal Q)
+  (hd : matrix_mult (matrix_transpose Q) (matrix_mult A Q) = matrix_diag d)
+  : matrix_symmetric A.
+Admitted.
+```
+
+F2. 7B.17 (⇐) for two matrices.
+
+```coq
+Theorem commuting_of_diag {n : nat} (A B Q : matrix (R := R) n n) (d e : fvec (R := R) n)
+  (hQ : matrix_orthogonal Q)
+  (hd : matrix_mult (matrix_transpose Q) (matrix_mult A Q) = matrix_diag d)
+  (he : matrix_mult (matrix_transpose Q) (matrix_mult B Q) = matrix_diag e)
+  : (matrix_symmetric A * matrix_symmetric B * (matrix_mult A B = matrix_mult B A))%type.
+Admitted.
+```
+
+From here on, the section has `sqrt`:
+
+```coq
+Context (sqrt : R -> R) (sqrt_square : forall x, 0 ≤ x -> sqrt x * sqrt x = x).
+```
+
+L9. The spectral projector of `A` at `μ`. Its fixed vectors are the
+`μ`-eigenvectors, and it commutes with whatever commutes with `A`.
+
+```coq
+Theorem spectral_projector {n : nat} (A : matrix (R := R) n n) (hA : matrix_symmetric A)
+  (mu : R)
+  : {P : matrix (R := R) n n &
+      (matrix_symmetric P * idempotent P
+       * (forall v, matrix_apply P v = v <-> is_eigenvector A mu v)
+       * (forall C, matrix_mult C A = matrix_mult A C -> matrix_mult C P = matrix_mult P C))%type}.
+Admitted.
+```
+
+L10. Commuting symmetric `A`, `B` have a common eigenvector.
+
+```coq
+Theorem common_eigen_pair {n : nat} (A B : matrix (R := R) (S n) (S n))
+  (hA : matrix_symmetric A) (hB : matrix_symmetric B)
+  (hc : matrix_mult A B = matrix_mult B A)
+  : {u : fvec (R := R) (S n) & {lam : R & {mu : R &
+      ((u <> 0) * is_eigenvector A lam u * is_eigenvector B mu u)%type}}}.
+Admitted.
+```
+
+F1. 7B.17 (⇒) for two matrices.
+
+```coq
+Theorem spectral_commuting {n : nat} (A B : matrix (R := R) n n)
+  (hA : matrix_symmetric A) (hB : matrix_symmetric B)
+  (hc : matrix_mult A B = matrix_mult B A)
+  : {Q : matrix (R := R) n n & {d : fvec (R := R) n & {e : fvec (R := R) n &
+      (matrix_orthogonal Q
+       * (matrix_mult (matrix_transpose Q) (matrix_mult A Q) = matrix_diag d)
+       * (matrix_mult (matrix_transpose Q) (matrix_mult B Q) = matrix_diag e))%type}}}.
+Admitted.
+```
+
+L11. `PP′` is a symmetric idempotent for commuting symmetric idempotents
+`P`, `P′`.
+
+```coq
+Lemma idempotent_mult_commute {n : nat} (P P' : matrix (R := R) n n)
+  (hP : matrix_symmetric P) (hP' : matrix_symmetric P') (hi : idempotent P)
+  (hi' : idempotent P') (hc : matrix_mult P P' = matrix_mult P' P)
+  : (matrix_symmetric (matrix_mult P P') * idempotent (matrix_mult P P'))%type.
+Admitted.
+```
+
+L12. A commuting symmetric family has a common eigenvector fixed by a
+symmetric idempotent `P` that commutes with the family and fixes some
+`e ≠ 0`.
+
+```coq
+Theorem common_eigen_family {n k : nat} (As : Fin k -> matrix (R := R) (S n) (S n))
+  (hs : forall i, matrix_symmetric (As i))
+  (hc : forall i j, matrix_mult (As i) (As j) = matrix_mult (As j) (As i))
+  (P : matrix (R := R) (S n) (S n)) (hP : matrix_symmetric P) (hi : idempotent P)
+  (hPc : forall i, matrix_mult (As i) P = matrix_mult P (As i))
+  (e : fvec (R := R) (S n)) (he : matrix_apply P e = e) (ne : e <> 0)
+  : {u : fvec (R := R) (S n) & {mus : fvec (R := R) k &
+      ((u <> 0) * (matrix_apply P u = u)
+       * (forall i, is_eigenvector (As i) (mus i) u))%type}}.
+Admitted.
+```
+
+F3. 7B.17 (⇒) for a finite family.
+
+```coq
+Theorem spectral_commuting_family {n k : nat} (As : Fin k -> matrix (R := R) n n)
+  (hs : forall i, matrix_symmetric (As i))
+  (hc : forall i j, matrix_mult (As i) (As j) = matrix_mult (As j) (As i))
+  : {Q : matrix (R := R) n n & {ds : Fin k -> fvec (R := R) n &
+      (matrix_orthogonal Q
+       * (forall i, matrix_mult (matrix_transpose Q) (matrix_mult (As i) Q)
+                    = matrix_diag (ds i)))%type}}.
+Admitted.
+```
+
+**Already in Quince.**
+
+- `LinearAlgebra/SpectralSymmetric`: `spectral_symmetric`
+  (`{Q & {d & orthogonal Q * Qᵀ A Q = diag d * d ascending}}`, with `sqrt`
+  and `sqrt_square` as section hypotheses and `R_decpaths` a local
+  instance), `orthogonal_block_corner`, `orthogonal_diag_eigen` (the
+  columns of a diagonalising `Q` are eigenvectors), `spectral_eigenbasis`.
+- `LinearAlgebra/BlockCorner`: `block_corner`, `block_corner_mult`,
+  `block_corner_transpose`, `block_corner_diag`, `block_corner_of_col`
+  (a symmetric matrix whose last column is `a eₙ` equals
+  `block_corner (matrix_top M) a`), `symmetric_top`.
+- `LinearAlgebra/Householder`: `matrix_orthogonal`,
+  `orthogonal_with_col` (a unit `u` is column `j` of some orthogonal
+  matrix), `orthogonal_mult`.
+- `LinearAlgebra/Rayleigh`: `rayleigh_sup`, `quad_form_le_sup`,
+  `symmetric_top_eigen` (`eigenvector_nonzero A (rayleigh_sup A)` at size
+  `S n`). `LinearAlgebra/TraceBounds`: `quad_form_le_trace`
+  (`quad_form A v ≤ (1 + tr(gram A)) |v|²`).
+- `LinearAlgebra/Eigenvalues`: `is_eigenvector`, `eigenvector_nonzero`.
+  `LinearAlgebra/SymmetricIdempotent`: `idempotent`, `matrix_ext_apply`.
+  `LinearAlgebra/Symmetric`: `matrix_symmetric`, `symmetric_congr`
+  (`Bᵀ W B` symmetric for symmetric `W`), `gram`.
+- `LinearAlgebra/Invertible`: `left_inverse_invertible`.
+  `Algebra/MatrixTranspose`: `matrix_diag`, `matrix_trace`.
+  `LinearAlgebra/Semidefinite`: `quad_form`. `Reals/Order`: `R_decpaths`.
+
+Quince lacks spectral projectors, any statement about commuting
+matrices, and row (b1)'s converse.
+
+**Obstacles.** Nothing classical: the square root is a section hypothesis,
+as in `SpectralSymmetric`. L2 decides `d_j = μ` with `R_decpaths`, which
+must be a local instance (`#[local] Existing Instance R_decpaths`), as in
+`SpectralSymmetric`. Pitfalls: "Notations". A product of propositions
+inside `{…}` needs `(… * …)%type`, and `%type` must not reach into a matrix
+product. Write `matrix_mult` explicitly, as the statements above do.
+
+**Split.**
+
+- (x1) Projectors: L1–L4, L9. Locator: 7B.17, p. 249, as background; L9
+  is a tool for (x2).
+- (x2) Pairs: L5–L8, L10, F1, F2; 7B.17, p. 249. Needs (x1). L8 overlaps
+  row (b1).
+- (x3) Families: L11, L12, F3; 7B.17, p. 249. Needs (x2).
+
+**Faults in the source.** None in the book. The row's Sources cell has
+the wrong page. It cites "after 7.29, p. 245 (Exercise 17)", but p. 245
+carries only the pointer sentence after 7.29. Exercise 17 is 7B.17 on
+p. 249 (PDF 263). Both pages were read rendered. The cell should cite
+Exercise 7B.17, p. 249. This is reported, not reworded.
+
+**Checked against.** Axler, *Linear Algebra Done Right*, 4th ed. (2024), pp.
+245, 249 (rendered pages), p. 227 (page text). The Quince declarations named
+were found by `git grep` at `5b0ed38c`; the statements typecheck at
+`f34319d0`, with their proofs `Admitted` unless a proof is shown, in a
+scratch file outside the repository.
 
 ## The singular value decomposition (landed: route record)
 
