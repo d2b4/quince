@@ -30,6 +30,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import List Notations CRingTactic.
 From Quince.Reals Require Import Axioms Derived Inequalities Abs AbsTriangle MinMax.
@@ -41,6 +42,11 @@ From Quince.Topology Require Import Space Metric RealMetric Compact RealContinuo
 
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. A lowest point of a list *)
 
@@ -61,7 +67,7 @@ Defined. (* computes: [list_argmin_single] reads the point it picks *)
 
 Section CompactMin.
 
-  Context `{Funext} `{ExcludedMiddle} {X : Type} (d : X -> X -> R) `{!IsMetric d}.
+  Context `{Funext} {X : Type} (d : X -> X -> R) `{!IsMetric d}.
 
   #[local] Instance open_X : Open X := open_metric d.
   #[local] Existing Instance open_R.
@@ -158,3 +164,5 @@ Example list_argmin_single (a : R)
 Example isminon_at `{Funext} {X : Type} (f : X -> R) (K : X -> HProp) (m : X)
   : IsMinOn f K m = (K m * (forall y, K y -> f m ≤ f y))%type
   := idpath.
+
+End Classical.

@@ -17,6 +17,7 @@
 
     License: MIT (this repository's LICENSE). *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Spaces.Nat.Core Truncations.Core.
 From Quince.Hierarchy Require Import Operations Notations Monoid Ring
   CRingTactic.
@@ -25,6 +26,11 @@ From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences LimitAlgebra Complex ComplexModulus ComplexCauchy
   ComplexSeries.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Sums, opposites, constant factors *)
 
@@ -132,3 +138,5 @@ Proof.
   apply Cmod_zero_eq.
   exact (Rle_antisym _ _ (Rle_0_epsilon _ h) (Cmod_nonneg z)).
 Qed.
+
+End Classical.

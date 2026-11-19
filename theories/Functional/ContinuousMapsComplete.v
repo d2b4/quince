@@ -26,6 +26,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Truncations.Core Spaces.Nat.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Subsets Ring.
 From Quince.Reals Require Import Axioms Derived Inequalities Abs Dist.
@@ -37,6 +38,11 @@ From Quince.Topology Require Import Space FilterConstructions FilterLimit Metric
 From Quince.Functional Require Import Normed NormedInstances ContinuousNormed ContinuousMaps.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. The pointwise limit *)
 
@@ -152,11 +158,13 @@ Example isbanachmodule_cmap_C `{Funext} {X : Type} (dX : X -> X -> R) `{!IsMetri
   := isbanachmodule_cmap Cmod dX Cmod cX.
 
 (** Axler's 6.38: [C([a, b])], over the closed interval as a subspace of [R]. *)
-Definition compact_c_interval `{ExcludedMiddle} (a b : R)
+Definition compact_c_interval (a b : R)
   : @IsCompact _ (open_metric (sub_dist Rdist (closed_interval a b))) ⊤
   := compact_subspace Rdist (closed_interval a b) (compact_interval a b).
 
-Example isbanach_c_interval `{Funext} `{ExcludedMiddle} (a b : R)
+Example isbanach_c_interval `{Funext} (a b : R)
   : IsBanach (CMap (sub_dist Rdist (closed_interval a b)) Rabs)
       (sup_norm Rabs _ Rabs (compact_c_interval a b))
   := isbanach_cmap_R _ (compact_c_interval a b).
+
+End Classical.

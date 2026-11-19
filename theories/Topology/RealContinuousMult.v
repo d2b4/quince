@@ -21,6 +21,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics.
 From Quince.Hierarchy Require Import Notations CFieldTactic.
 From Quince.Reals Require Import Axioms Order Inequalities Dist.
@@ -28,6 +29,11 @@ From Quince.Analysis Require Import Continuity Reciprocal.
 From Quince.Topology Require Import Space FilterLimit Metric MetricLimit RealMetric RealContinuous.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 Section RealContinuousMult.
 
@@ -87,3 +93,5 @@ End RealContinuousMult.
 Example continuous_square `{Funext}
   : @IsContinuous R R open_R open_R (fun t => t * t)
   := @continuous_real_sq _ R Rdist _ idmap _.
+
+End Classical.

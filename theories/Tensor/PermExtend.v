@@ -21,6 +21,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import FinSets Operations Notations Monoid Ring.
 From Quince.Reals Require Import Axioms.
@@ -32,6 +33,11 @@ From Quince.Analysis Require Import TaylorPoly.
 From Quince.Tensor Require Import BlockSign.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Extending a permutation of one block *)
 
@@ -173,3 +179,5 @@ Section Examples.
     : sign (perm_ext_l 2 3 (swap (X := Fin 2) fin_zero fin_last)) = true := idpath.
 
 End Examples.
+
+End Classical.

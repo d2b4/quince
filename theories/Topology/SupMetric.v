@@ -25,6 +25,7 @@
 
     License: MIT (this repository's LICENSE). *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Truncations.Core Spaces.Nat.Core.
 From Quince.Hierarchy Require Import FinSets Notations.
 From Quince.Combinatorics Require Import FiniteTypes.
@@ -33,6 +34,11 @@ From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import FiniteMax.
 From Quince.Topology Require Import Metric MetricLimit RealMetric CompleteMetric.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 Section SupMetric.
 
@@ -103,3 +109,5 @@ End SupMetric.
 Example sup_dist_fin_one (a b : R)
   : sup_dist (fun _ : Fin 1 => a) (fun _ => b) = Rdist a b.
 Proof. exact (fmax_const _ (Rdist_pos a b)). Qed.
+
+End Classical.

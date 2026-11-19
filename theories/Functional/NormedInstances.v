@@ -21,6 +21,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Truncations.Core.
 From Quince.Hierarchy Require Import Operations Notations Monoid Ring CRingTactic.
 From Quince.Reals Require Import Axioms Derived Inequalities Abs AbsTriangle.
@@ -31,6 +32,11 @@ From Quince.Topology Require Import MetricLimit CompleteMetric InnerNorm Hilbert
 From Quince.Functional Require Import Normed.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Absolute values *)
 
@@ -165,3 +171,5 @@ Qed.
 
 (** [Rabs] takes the value [2]. *)
 Example absval_surjective_two : merely {c : R & Rabs c = 2} := absval_surjective 2 Rlt_0_2.
+
+End Classical.

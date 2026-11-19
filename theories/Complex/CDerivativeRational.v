@@ -15,6 +15,7 @@
 
     License: MIT (this repository's LICENSE). *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core Colimits.Quotient.
 From Quince.Hierarchy Require Import List Notations Field DecField Power
   CRingTactic.
@@ -23,6 +24,11 @@ From Quince.Algebra Require Import Polynomial PolyEval.
 From Quince.Analysis Require Import Sequences Complex ComplexModulus.
 From Quince.Complex Require Import CLimit CLimitAlgebra CDerivative.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Reciprocals and quotients *)
 
@@ -121,3 +127,5 @@ Section Polynomials.
     revert P. srapply Quotient_ind_hprop. intro p. exact (C_derivable_leval p z).
   Qed.
 End Polynomials.
+
+End Classical.

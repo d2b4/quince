@@ -28,6 +28,7 @@
 
     License: MIT (this repository's LICENSE). *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import List Notations Field DecField Power
   CRingTactic CFieldTactic.
@@ -40,8 +41,12 @@ From Quince.Complex Require Import CLimit CDerivative CIntegral CPath CPathInteg
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 Section Analytic.
-  Context `{ExcludedMiddle}.
 
   (** * 1. A bound of a continuous map on the circle *)
 
@@ -249,3 +254,5 @@ Section Analytic.
              (cauchy_integral_formula f f' c R0 r hrR hf z hz)).
   Qed.
 End Analytic.
+
+End Classical.

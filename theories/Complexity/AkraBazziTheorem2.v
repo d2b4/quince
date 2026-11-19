@@ -46,6 +46,7 @@
 
     License: MIT (this repository's LICENSE). *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Notations Ring RangeSum CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities MinMax Abs.
@@ -55,6 +56,11 @@ From Quince.Complexity Require Import Asymptotic AkraBazziExponent LeightonLemma
   AkraBazziPerturbed AkraBazziCorrection.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. [T] bounded on a compact *)
 
@@ -200,7 +206,7 @@ Section Theorem2.
       pose proof (Rmult_le_compat_r _ _ _ hpos
                     (ltac:(linarith) : beta ≤ 1)) as q.
       rewrite Rmult_1_l in q. linarith. }
-    refine (Trunc_rec _ (Axioms.archimedes (x0' - x0))). intros [n hn].
+    refine (Trunc_rec _ (archimedes (x0' - x0))). intros [n hn].
     assert (h1x0' : 1 ≤ x0') by linarith.
     refine (Trunc_rec _ (ab_g_bounded p g x0' (hint x0' h1x0'))). intros [Mg hMg].
     destruct (recurrence_bounded k a (fun i x => b i * x + h i x) g T x0 m0 M0 Mg x0'
@@ -217,3 +223,5 @@ Section Theorem2.
               (fun x hx => hrec x ltac:(linarith))).
   Qed.
 End Theorem2.
+
+End Classical.

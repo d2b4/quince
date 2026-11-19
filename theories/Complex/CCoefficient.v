@@ -19,6 +19,7 @@
 
     License: MIT (this repository's LICENSE). *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics ExcludedMiddle.
 From Quince.Hierarchy Require Import List Notations Field Power CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Pow.
@@ -28,6 +29,11 @@ From Quince.Complex Require Import CLimit CLimitAlgebra CDerivative CDerivativeR
   CPath CPathIntegral CCircle CWinding.
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. The integral exists *)
 
@@ -42,7 +48,6 @@ Proof.
 Qed.
 
 Section Coefficient.
-  Context `{ExcludedMiddle}.
 
   Lemma two_pi_i_neq_0 : C_of_R (2 * pi) * Ci <> 0.
   Proof.
@@ -96,7 +101,7 @@ Section Coefficient.
   Qed.
 End Coefficient.
 
-Example cauchy_estimate_zero `{ExcludedMiddle} (c : C) (r : R) (hr : 0 < r) (k : nat)
+Example cauchy_estimate_zero (c : C) (r : R) (hr : 0 < r) (k : nat)
   (ha : has_path_integral (fun z => (fun _ => 0) z / npow (z - c) (S k)) (Ccircle c r) (Ccircle' r)
           0 (2 * pi) (C_of_R (2 * pi) * Ci * 0))
   : Cmod (0 : C) ≤ 0 / pow r k.
@@ -104,3 +109,5 @@ Proof.
   refine (cauchy_estimate (fun _ => 0) c r 0 hr k 0 ha (fun _ _ _ => _)).
   rewrite Cmod_0. exact (Rle_refl 0).
 Qed.
+
+End Classical.

@@ -21,6 +21,7 @@
 
     License: MIT (this repository's LICENSE). *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics ExcludedMiddle.
 From Quince.Hierarchy Require Import List Notations Field DecField CRingTactic.
 From Quince.Reals Require Import Axioms Derived Inequalities MinMax Dist.
@@ -31,9 +32,13 @@ From Quince.Complex Require Import CDerivative CIntegral CPath CPathIntegral CPa
   CAnnulus CCircleJoint.
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 Section Radius.
 
-  Context `{ExcludedMiddle}.
 
   (** * 1. The mean of a holomorphic map *)
 
@@ -245,3 +250,5 @@ Section Radius.
   Qed.
 
 End Radius.
+
+End Classical.

@@ -23,6 +23,7 @@
 
     License: MIT (this repository's LICENSE). *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Monoid Ring Field
   CRingTactic CFieldTactic.
@@ -32,6 +33,11 @@ From Quince.Analysis Require Import Sequences FunctionLimits Continuity Derivati
   MeanValue ParamContinuity Complex ComplexModulus.
 From Quince.Complex Require Import CLimit CDerivative CPath.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Cauchy–Riemann *)
 
@@ -61,7 +67,6 @@ Qed.
 (** * 2. An increment by the mean value theorem *)
 
 Section Converse.
-  Context `{ExcludedMiddle}.
 
   Lemma increment_mvt (g g' : R -> R) (x a rho : R) (ha : Rabs a < rho)
     (hg : forall s, Rdist s x < rho -> derivable_pt_lim g s (g' s))
@@ -218,3 +223,5 @@ Section Converse.
     - linarith.
   Qed.
 End Converse.
+
+End Classical.

@@ -27,12 +27,18 @@
 
     License: MIT (this repository's LICENSE). *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Truncations.Core.
 From Quince.Hierarchy Require Import Notations CRingTactic.
 From Quince.Reals Require Import Axioms Derived Inequalities Abs MinMax.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences Complex ComplexModulus.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Punctured neighbourhoods *)
 
@@ -200,3 +206,5 @@ Proof.
   - assert (e0 : z - z0 - 0 = z - z0) by cring_paths.
     rewrite e0. exact Hz.
 Qed.
+
+End Classical.

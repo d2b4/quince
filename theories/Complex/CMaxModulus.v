@@ -26,6 +26,7 @@
 
     License: MIT (this repository's LICENSE). *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types ExcludedMiddle.
 From Quince.Hierarchy Require Import List Notations Field CRingTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities.
@@ -34,6 +35,11 @@ From Quince.Analysis Require Import Pi Complex ComplexModulus ComplexCauchy Inte
 From Quince.Complex Require Import CLimit CLimitAlgebra CDerivative CIntegral CPath CPathIntegral
   CCircle CWinding CCoefficient CIntegralFormula CPsIdentity CIdentityDisc.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Algebra of the modulus *)
 
@@ -79,7 +85,6 @@ Lemma Ccircle'_eq (c : C) (r t : R) : Ccircle' r t = Ci * (Ccircle c r t - c).
 Proof. unfold Ccircle, Ccircle'. apply path_C; cbn; cring_paths. Qed.
 
 Section MaxModulus.
-  Context `{ExcludedMiddle}.
 
   (** Beck, Corollary 4.4.2's equation for [f], with the factor [2π] on the right;
       those for [Re f] and [Im f] are not stated. *)
@@ -164,9 +169,11 @@ Section MaxModulus.
   Qed.
 End MaxModulus.
 
-Example max_modulus_const `{ExcludedMiddle} (a c z : C) (R0 : R) (hz : Cdisc c R0 z)
+Example max_modulus_const (a c z : C) (R0 : R) (hz : Cdisc c R0 z)
   : (fun _ : C => a) z = (fun _ : C => a) c.
 Proof.
   exact (max_modulus_disc _ (fun _ => 0) c R0 (fun w _ => C_derivable_pt_lim_const a w)
            (fun _ _ => Rle_refl _) z hz).
 Qed.
+
+End Classical.

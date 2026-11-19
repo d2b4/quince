@@ -37,6 +37,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import List ListPaths Notations Projective.
 From Quince.Reals Require Import Axioms Archimedean.
@@ -49,11 +50,16 @@ From Quince.Topology Require Import Space FilterConstructions FilterLimit Metric
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 (** * 1. Stages and their centers *)
 
 Section Stages.
 
-  Context `{Funext} `{ExcludedMiddle} {X : Type} (d : X -> X -> R) `{!IsMetric d}.
+  Context `{Funext} {X : Type} (d : X -> X -> R) `{!IsMetric d}.
   Context (K : X -> HProp) (u : nat -> X) (hu : forall n, K (u n)) (net : nat -> list X)
     (net_in : forall k y, InList y (net k) -> K y)
     (net_cov : forall k x, K x -> merely {y : X & (InList y (net k) * (d y x < / INR (S k)))%type}).
@@ -132,7 +138,7 @@ End Stages.
 
 Section CompleteTotallyBounded.
 
-  Context `{Funext} `{ExcludedMiddle} {X : Type} (d : X -> X -> R) `{!IsMetric d}.
+  Context `{Funext} {X : Type} (d : X -> X -> R) `{!IsMetric d}.
 
   #[local] Instance open_X : Open X := open_metric d.
 
@@ -179,17 +185,19 @@ End CompleteTotallyBounded.
 (** * 3. Examples *)
 
 (** Stage [0] holds every index. *)
-Example stage_zero `{Funext} `{ExcludedMiddle} {X : Type} (d : X -> X -> R) `{!IsMetric d}
+Example stage_zero `{Funext} {X : Type} (d : X -> X -> R) `{!IsMetric d}
   (K : X -> HProp) (u : nat -> X) (hu : forall n, K (u n)) (net : nat -> list X)
   (net_cov : forall k x, K x -> merely {y : X & (InList y (net k) * (d y x < / INR (S k)))%type})
   (n : nat)
   : (stage d K u hu net net_cov 0).1 n = Unit := idpath.
 
 (** Stage [1] keeps the indices within [1] of the first center. *)
-Example stage_one `{Funext} `{ExcludedMiddle} {X : Type} (d : X -> X -> R) `{!IsMetric d}
+Example stage_one `{Funext} {X : Type} (d : X -> X -> R) `{!IsMetric d}
   (K : X -> HProp) (u : nat -> X) (hu : forall n, K (u n)) (net : nat -> list X)
   (net_cov : forall k x, K x -> merely {y : X & (InList y (net k) * (d y x < / INR (S k)))%type})
   (n : nat)
   : (stage d K u hu net net_cov 1).1 n
     = (Unit * (d (center d K u hu net net_cov 0) (u n) < / INR 1))%type
   := idpath.
+
+End Classical.

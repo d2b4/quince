@@ -15,6 +15,7 @@
 
     License: MIT (this repository's LICENSE). *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics ExcludedMiddle.
 From Quince.Hierarchy Require Import Notations CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs.
@@ -22,6 +23,11 @@ From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences Complex ComplexModulus.
 From Quince.Complex Require Import CLimit CSegment CSegmentSplit.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Triangles *)
 
@@ -57,7 +63,7 @@ Proof.
 Qed.
 
 Section Quarter.
-  Context `{ExcludedMiddle} (f : C -> C) (X : C -> Type)
+  Context (f : C -> C) (X : C -> Type)
     (conv : forall a b t, X a -> X b -> 0 ≤ t -> t ≤ 1 -> X (Csegment a b t))
     (hc : forall z, X z -> C_continuous_at f z).
 
@@ -123,7 +129,7 @@ Qed.
 (** * 3. One step down *)
 
 Section Step.
-  Context `{ExcludedMiddle} (f : C -> C) (X : C -> Type)
+  Context (f : C -> C) (X : C -> Type)
     (conv : forall a b t, X a -> X b -> 0 ≤ t -> t ≤ 1 -> X (Csegment a b t))
     (hc : forall z, X z -> C_continuous_at f z).
 
@@ -193,6 +199,12 @@ Section Step.
   Qed.
 End Step.
 
-Arguments ga {f X e} _. Arguments gb {f X e} _. Arguments gc {f X e} _. Arguments gI {f X e} _.
-Arguments gSa {f X e} _. Arguments gSb {f X e} _. Arguments gSc {f X e} _.
-Arguments gT {f X e} _. Arguments gsides {f X e} _.
+(** Global, so that they hold after the section, which adds its
+    hypotheses in front where a constant uses them. *)
+#[global] Arguments ga {f X e} _. #[global] Arguments gb {f X e} _.
+#[global] Arguments gc {f X e} _. #[global] Arguments gI {f X e} _.
+#[global] Arguments gSa {f X e} _. #[global] Arguments gSb {f X e} _.
+#[global] Arguments gSc {f X e} _.
+#[global] Arguments gT {f X e} _. #[global] Arguments gsides {f X e} _.
+
+End Classical.

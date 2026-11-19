@@ -20,6 +20,7 @@
 
     License: MIT (this repository's LICENSE). *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Notations Ring CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Pow.
@@ -27,6 +28,11 @@ From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Complex ComplexModulus ComplexSeries.
 From Quince.Complex Require Import CRoot.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. The largest term *)
 
@@ -267,3 +273,5 @@ Proof.
       * rewrite (leq_antisym x l1). exact (Rlt_le_incl _ _ g').
       * exact (B l x l2).
 Qed.
+
+End Classical.

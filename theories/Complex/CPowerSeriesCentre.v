@@ -37,6 +37,7 @@
 
     License: MIT (this repository's LICENSE). *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Notations RangeSum CRingTactic.
 From Quince.Reals Require Import Axioms Derived Inequalities Abs Dist Pow Sum.
@@ -44,6 +45,11 @@ From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Series AbsoluteSeries Radius Complex ComplexModulus
   ComplexSeries ComplexPowerSeries ComplexExp.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Power series at a centre *)
 
@@ -63,7 +69,7 @@ Theorem C_radius_outside_at (a : nat -> C) (rho : R) (h : is_radius (fun k => Cm
   : C_infinite_sum (C_ps_term_at a z0 z) l -> Empty.
 Proof. exact (C_radius_outside a rho h (z - z0) hz l). Qed.
 
-Theorem C_radius_inside_at `{ExcludedMiddle} (a : nat -> C) (rho : R)
+Theorem C_radius_inside_at (a : nat -> C) (rho : R)
   (h : is_radius (fun k => Cmod (a k)) rho) (z0 z : C) (hz : Cmod (z - z0) < rho)
   : {s : R & infinite_sum (fun k => Cmod (C_ps_term_at a z0 z k)) s}.
 Proof. exact (C_radius_inside a rho h (z - z0) hz). Qed.
@@ -150,7 +156,7 @@ Proof.
   exact (C_ps_cvu_of_sum a r s hs z0 f hf).
 Qed.
 
-Theorem C_radius_cvu `{ExcludedMiddle} (a : nat -> C) (rho : R)
+Theorem C_radius_cvu (a : nat -> C) (rho : R)
   (h : is_radius (fun k => Cmod (a k)) rho) (r : R) (hr0 : 0 ≤ r) (hr : r < rho)
   (z0 : C) (f : C -> C)
   (hf : forall z, Cmod (z - z0) ≤ r -> C_infinite_sum (C_ps_term_at a z0 z) (f z))
@@ -186,3 +192,5 @@ Example Cexp_series_cvu (r : R) (hr0 : 0 ≤ r) (z0 : C) (f : C -> C)
   (hf : forall z, Cmod (z - z0) ≤ r -> C_infinite_sum (C_ps_term_at Cexp_coef z0 z) (f z))
   : C_cvu (fun n z => Csum (C_ps_term_at Cexp_coef z0 z) n) f (fun z => Cmod (z - z0) ≤ r)
   := C_ps_entire_cvu Cexp_coef Cexp_bounded r hr0 z0 f hf.
+
+End Classical.

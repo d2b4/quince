@@ -24,6 +24,7 @@
 
     License: MIT (this repository's LICENSE). *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types ExcludedMiddle.
 From Quince.Hierarchy Require Import List Operations Notations Monoid Ring
   Field DecField CRingTactic.
@@ -34,6 +35,11 @@ From Quince.Analysis Require Import Sequences Continuity Derivatives Integral In
 From Quince.Complex Require Import CLimit CDerivative CDerivativeRational CIntegral CPath CPathIntegral CPathPrimitive.
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. The circle *)
 
@@ -52,7 +58,6 @@ Proof.
 Qed.
 
 Section Circle.
-  Context `{ExcludedMiddle}.
 
   (** * 2. C¹ and closed *)
 
@@ -205,3 +210,5 @@ Section Circle.
     rewrite <- e' in p2. exact (Rlt_irrefl _ p2).
   Qed.
 End Circle.
+
+End Classical.

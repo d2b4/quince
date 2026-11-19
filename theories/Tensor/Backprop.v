@@ -37,6 +37,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics.
 From Quince.Hierarchy Require Import FinSets Notations CRingTactic.
 From Quince.Reals Require Import Axioms.
@@ -46,6 +47,11 @@ From Quince.Analysis Require Import Derivatives FrechetDerivative Gradient Gradi
   Exp ExpDerivative.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Primitives and expressions *)
 
@@ -66,11 +72,11 @@ Inductive sexpr (n : nat) : Type :=
   | sx_mul : sexpr n -> sexpr n -> sexpr n
   | sx_prim : Primitive -> sexpr n -> sexpr n.
 
-Arguments sx_var {n} i.
-Arguments sx_const {n} c.
-Arguments sx_add {n} u v.
-Arguments sx_mul {n} u v.
-Arguments sx_prim {n} p u.
+#[global] Arguments sx_var {n} i.
+#[global] Arguments sx_const {n} c.
+#[global] Arguments sx_add {n} u v.
+#[global] Arguments sx_mul {n} u v.
+#[global] Arguments sx_prim {n} p u.
 
 (** * 2. Evaluation, the backward pass and the forward pass *)
 
@@ -228,3 +234,5 @@ Proof.
   - rewrite IHu, IHv. reflexivity.
   - rewrite IHu. reflexivity.
 Qed.
+
+End Classical.

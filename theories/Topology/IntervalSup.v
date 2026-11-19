@@ -17,6 +17,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Notations CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle Completeness.
@@ -24,9 +25,13 @@ From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import ExtremeValue.
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 Section IntervalSup.
 
-  Context `{ExcludedMiddle}.
 
   (** * 1. The maximum and its two bounds *)
 
@@ -115,10 +120,12 @@ Section IntervalSup.
 
 End IntervalSup.
 
-Example sup_abs_const `{ExcludedMiddle} (k a b : R) (hab : a ≤ b)
+Example sup_abs_const (k a b : R) (hab : a ≤ b)
   : sup_abs (fun _ => k) a b hab (continuous_on_const k a b) = Rabs k.
 Proof.
   apply Rle_antisym.
   - apply sup_abs_le. intros. exact (Rle_refl _).
   - exact (sup_abs_ge _ a b hab _ a (Rle_refl a) hab).
 Qed.
+
+End Classical.

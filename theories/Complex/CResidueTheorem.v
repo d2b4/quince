@@ -16,6 +16,7 @@
 
     License: MIT (this repository's LICENSE). *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types ExcludedMiddle.
 From Quince.Hierarchy Require Import List Notations CRingTactic.
 From Quince.Reals Require Import Axioms Derived Inequalities MinMax.
@@ -26,9 +27,13 @@ From Quince.Complex Require Import CDerivative CIntegral CPathIntegral CCircle C
   CPowerDerivative CPrincipalPart CResidue CPoleRemoved CIsolatedSplit.
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 Section ResidueTheorem.
 
-  Context `{ExcludedMiddle}.
 
   (** A point off a finite list is a positive distance from all of it. *)
   Lemma list_isolated (p : C) (ps : list C) (hn : forall q, InList q ps -> q <> p)
@@ -131,7 +136,7 @@ Section ResidueTheorem.
 End ResidueTheorem.
 
 (** One simple pole: the integral of [1 / (z - p)] is [2πi]. *)
-Example residue_theorem_inv `{ExcludedMiddle} (c p : C) (r : R) (hr : 0 < r)
+Example residue_theorem_inv (c p : C) (r : R) (hr : 0 < r)
   (hp : Cmod (p - c) < r)
   : has_path_integral (fun z => / (z - p)) (Ccircle c r) (Ccircle' r) 0 (2 * pi)
       (C_of_R (2 * pi) * Ci * fold_right (fun _ s => 1 + s) 0 (p :: nil)).
@@ -146,7 +151,7 @@ Proof.
 Qed.
 
 (** One essential singularity: the integral of [exp (1 / (z - p))] is [2πi]. *)
-Example residue_theorem_exp_inv `{ExcludedMiddle} (c p : C) (r : R) (hr : 0 < r)
+Example residue_theorem_exp_inv (c p : C) (r : R) (hr : 0 < r)
   (hp : Cmod (p - c) < r)
   : has_path_integral (fun z => Cexp (/ (z - p))) (Ccircle c r) (Ccircle' r) 0 (2 * pi)
       (C_of_R (2 * pi) * Ci * fold_right (fun _ s => 1 + s) 0 (p :: nil)).
@@ -161,3 +166,5 @@ Proof.
     exact (_; C_derivable_pt_lim_comp _ Cexp z _ _ hl (C_derivable_pt_lim_Cexp _)).
   - intros q [e | []]. destruct e. exact (isresidue_exp_inv p).
 Qed.
+
+End Classical.

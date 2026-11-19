@@ -19,6 +19,7 @@
 
     License: MIT (this repository's LICENSE). *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import List Notations Field Power CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Pow.
@@ -29,6 +30,11 @@ From Quince.Complex Require Import CLimit CDerivative CPath CPathIntegral CCircl
   CPowerDerivative CCoefficient CIntegralFormula CAnalytic.
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. A choice of value on a disc *)
 
@@ -67,7 +73,6 @@ Qed.
 (** * 3. The derivative of a holomorphic function *)
 
 Section Deriv.
-  Context `{ExcludedMiddle}.
 
   (** The coefficients on a circle are bounded at its radius, by Cauchy's estimate. *)
   Lemma analytic_coef_bounded (f : C -> C) (c : C) (r : R) (hr : 0 < r) (a : nat -> C)
@@ -129,8 +134,10 @@ Section Deriv.
   Qed.
 End Deriv.
 
-Example holomorphic_deriv_id `{ExcludedMiddle} (c : C) (R0 : R)
+Example holomorphic_deriv_id (c : C) (R0 : R)
   : {f'' : C -> C & holomorphic_on (Cdisc c R0) (fun _ => 1) f''}.
 Proof.
   exact (holomorphic_deriv_holomorphic _ _ c R0 (fun z _ => C_derivable_pt_lim_id z)).
 Qed.
+
+End Classical.

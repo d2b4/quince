@@ -29,6 +29,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Spaces.Nat.Core.
 From Quince.Hierarchy Require Import FinSets FinNat Operations Notations Monoid Ring Update
   FinTranspose FinEquiv CRingTactic.
@@ -40,6 +41,11 @@ From Quince.Tensor Require Import Multilinear Alternating Wedge WedgeComm
   WedgeOneLast.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Skipping a place *)
 
@@ -206,3 +212,5 @@ Example fskip_one_three
   : (fin_to_nat (fskip 2 (inl (inr tt)) (inl (inr tt))) = 0%nat)
     * (fin_to_nat (fskip 2 (inl (inr tt)) (inr tt)) = 2%nat).
 Proof. split; reflexivity. Qed.
+
+End Classical.

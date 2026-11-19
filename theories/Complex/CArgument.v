@@ -14,6 +14,7 @@
 
     License: MIT (this repository's LICENSE). *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types ExcludedMiddle.
 From Quince.Hierarchy Require Import List Notations Field DecField CRingTactic.
 From Quince.Reals Require Import Axioms Derived Inequalities Archimedean.
@@ -23,6 +24,11 @@ From Quince.Complex Require Import CLimit CDerivative CDerivativeRational CInteg
   CCircle CWinding CCoefficient CAnalyticDeriv CPrincipalPart CResidue.
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** The monic polynomial with the listed zeros, and its derivative. *)
 Definition zero_poly_fun (zs : list C) (z : C) : C := fold_right (fun a s => (z - a) * s) 1 zs.
@@ -88,7 +94,6 @@ Qed.
 
 Section Argument.
 
-  Context `{ExcludedMiddle}.
 
   (** Two maps equal on the circle have the same integral around it. *)
   Lemma Ccircle_integral_ext (f k : C -> C) (c : C) (r : R) (I : C)
@@ -198,7 +203,7 @@ Section Argument.
 End Argument.
 
 (** A simple zero at the centre of the unit circle, with [g] constant. *)
-Example argument_principle_id `{ExcludedMiddle} (c : C)
+Example argument_principle_id (c : C)
   : has_path_integral (fun z => 1 / (z - c)) (Ccircle c 1) (Ccircle' 1) 0 (2 * pi)
       (C_of_R (2 * pi) * Ci * C_of_R (INR (length (c :: nil)))).
 Proof.
@@ -213,3 +218,5 @@ Proof.
                           (C_derivable_pt_lim_id z) (C_derivable_pt_lim_const c z))).
     cring_paths.
 Qed.
+
+End Classical.

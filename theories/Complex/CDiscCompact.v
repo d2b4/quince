@@ -9,6 +9,7 @@
 
     License: MIT (this repository's LICENSE). *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import List Notations HPropLattice Subsets
   CRingTactic.
@@ -19,6 +20,11 @@ From Quince.Topology Require Import Space Metric RealMetric Compact CompactInter
   ProductTopology CompactProduct.
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 Definition C_of_pair (p : R * R) : C := Build_C (fst p) (snd p).
 
@@ -38,7 +44,7 @@ Qed.
 
 Section DiscCompact.
 
-  Context `{Funext} `{ExcludedMiddle}.
+  Context `{Funext}.
 
   #[local] Existing Instance open_R.
   #[local] Instance open_RR : Open (R * R) := open_metric (max_dist Rdist Rdist).
@@ -118,3 +124,5 @@ Section DiscCompact.
   Qed.
 
 End DiscCompact.
+
+End Classical.

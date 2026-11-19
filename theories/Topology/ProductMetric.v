@@ -21,6 +21,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Truncations.Core.
 From Quince.Hierarchy Require Import Notations.
 From Quince.Reals Require Import Axioms MinMax.
@@ -29,6 +30,11 @@ From Quince.Topology Require Import Space ProductTopology Metric Compact Compact
   CompactProductTop.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Compactness in a coarser topology *)
 
@@ -92,3 +98,5 @@ Example open_max_dist_ball {X Y : Type} (dX : X -> X -> R) `{!IsMetric dX}
   : @is_open (X * Y) (@open_prod X Y (open_metric dX) (open_metric dY))
       (ball (max_dist dX dY) p e)
   := fst (open_max_dist_iff dX dY _) (open_ball _ p e).
+
+End Classical.

@@ -18,6 +18,7 @@
 
     License: MIT (this repository's LICENSE). *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics ExcludedMiddle.
 From Quince.Hierarchy Require Import Notations CRingTactic.
 From Quince.Reals Require Import Axioms Derived Inequalities Abs MinMax.
@@ -27,6 +28,11 @@ From Quince.Analysis Require Import Continuity Derivatives ChainRule Primitive C
 From Quince.Complex Require Import CLimit CDerivative CIntegral CPath CPathIntegral CPathPrimitive.
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Segments *)
 
@@ -107,7 +113,6 @@ Proof.
 Qed.
 
 Section Line.
-  Context `{ExcludedMiddle}.
 
   (** * 2. The primitive along a line *)
 
@@ -176,3 +181,5 @@ Section Line.
     apply path_C; cbn; cring_paths.
   Qed.
 End Line.
+
+End Classical.

@@ -17,6 +17,7 @@
 
     License: MIT (this repository's LICENSE). *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types ExcludedMiddle.
 From Quince.Hierarchy Require Import List Notations Field Power CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Pow.
@@ -26,8 +27,12 @@ From Quince.Complex Require Import CDerivative CSeriesAlgebra CPathIntegral CCir
   CCoefficient CAnalytic CPsIdentity.
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 Section Liouville.
-  Context `{ExcludedMiddle}.
 
   (** * 1. The expansion of an entire function *)
 
@@ -120,9 +125,11 @@ Section Liouville.
   Qed.
 End Liouville.
 
-Example liouville_const `{ExcludedMiddle} (c z : C)
+Example liouville_const (c z : C)
   : (fun _ : C => c) z = (fun _ : C => c) 0.
 Proof.
   exact (liouville _ (fun _ => 0) (C_derivable_pt_lim_const c) (Cmod c)
            (fun _ => Rle_refl _) z).
 Qed.
+
+End Classical.

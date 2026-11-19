@@ -33,6 +33,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import List ListLength ListPairs FinSets.
 From Quince.Combinatorics Require Import Permutation PermutationFin.
@@ -43,9 +44,14 @@ From Quince.Tensor Require Import IteratedPartials IteratedPartialsOpen.
 
 Local Open Scope list_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 Section Permute.
 
-  Context `{em : ExcludedMiddle} `{fe : Funext}.
+  Context `{fe : Funext}.
 
   (** * 1. Permutations of a word *)
 
@@ -129,3 +135,5 @@ Section Permute.
   Qed.
 
 End Permute.
+
+End Classical.

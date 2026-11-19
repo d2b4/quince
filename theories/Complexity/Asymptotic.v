@@ -28,6 +28,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Notations CRingTactic.
 From Quince.Reals Require Import Axioms Derived Inequalities Abs AbsTriangle MinMax Pow.
@@ -35,6 +36,11 @@ From Quince.Numbers Require Import Linarith.
 From Quince.Topology Require Import Filter FilterConstructions.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Eventually, two at a time *)
 
@@ -216,3 +222,5 @@ Proof.
   intro b. strip_truncations. destruct b as [c e]. strip_truncations. destruct e as [N e].
   exact (tr (c; eventually_map _ _ (fun n hn => e (h n) hn) (hh N))).
 Qed.
+
+End Classical.

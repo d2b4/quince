@@ -23,6 +23,7 @@
 
     License: MIT (this repository's LICENSE). *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Monoid Ring Field
   CRingTactic.
@@ -32,6 +33,11 @@ From Quince.Analysis Require Import Sequences FunctionLimits Continuity ExtremeV
   IntegralLinear IntegralAdditive IntegralPiecewise IntegralContinuous Complex ComplexModulus.
 From Quince.Complex Require Import CLimit.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. The integral *)
 
@@ -165,7 +171,6 @@ Qed.
 (** * 4. Continuous maps *)
 
 Section Continuous.
-  Context `{ExcludedMiddle}.
 
   Lemma C_continuous_integrable (g : R -> C) (a b : R) (hab : a ≤ b)
     (hc : C_continuous_on g a b) : C_integrable g a b.
@@ -227,3 +232,5 @@ Proof.
   refine (Rle_rewrite_r (RiemannInt_const M a b pM) _).
   exact (C_has_integral_mod_le g a b I h _ pM hab hM).
 Qed.
+
+End Classical.

@@ -18,6 +18,7 @@
 
     License: MIT (this repository's LICENSE). *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import List Notations Field DecField Power
   CRingTactic.
@@ -30,6 +31,11 @@ From Quince.Complex Require Import CDerivative CDerivativeRational CPathIntegral
   CPathPrimitive CCircle CSeriesAlgebra CPowerDerivative CPsIdentity CLaurent
   CPrincipalPart.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Series bounded at every radius *)
 
@@ -146,7 +152,7 @@ Qed.
 
 (** * 2. The inverse as an inner map *)
 
-Lemma C_derivable_inv_comp `{ExcludedMiddle} (E E' : C -> C)
+Lemma C_derivable_inv_comp (E E' : C -> C)
   (hE : forall w, C_derivable_pt_lim E w (E' w)) (p z : C) (n : z <> p)
   : C_derivable_pt_lim (fun w => E (/ (w - p))) z
       (E' (/ (z - p)) * - (1 / ((z - p) * (z - p)))).
@@ -159,7 +165,6 @@ Qed.
 
 Section PrincipalSeries.
 
-  Context `{ExcludedMiddle}.
 
   Theorem principal_series (b : nat -> C) (hb : ps_entire b) (p : C)
     : {P : C -> C & (IsPrincipalPart p P (b 0%nat)
@@ -219,3 +224,5 @@ Section PrincipalSeries.
   Qed.
 
 End PrincipalSeries.
+
+End Classical.

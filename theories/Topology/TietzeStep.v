@@ -22,6 +22,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Notations DependentChoice CRingTactic.
 From Quince.Reals Require Import Axioms Derived Inequalities Abs AbsTriangle.
@@ -30,6 +31,11 @@ From Quince.Topology Require Import Space Compact RealMetric Normal UrysohnStage
   RealSpace Subspace.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** A multiple of [t] in [[0, 1]] by [c ≥ 0] lies in [[0, c]]. *)
 Lemma mult_unit_bounds (c t : R) (hc : 0 ≤ c) (t0 : 0 ≤ t) (t1 : t ≤ 1)
@@ -42,7 +48,7 @@ Qed.
 
 Section TietzeStep.
 
-  Context `{PropResizing} `{Univalence} `{ExcludedMiddle} {X : Type} `{IsTopology X}
+  Context `{PropResizing} {X : Type} `{IsTopology X}
     (A : X -> HProp) (cA : closed A).
 
   #[local] Instance open_A : Open {x : X & A x} := open_sub A.
@@ -109,3 +115,5 @@ End TietzeStep.
 
 Example mult_unit_bounds_half : ((0 ≤ 2 * (1 / 2)) * (2 * (1 / 2) ≤ 2))%type.
 Proof. apply mult_unit_bounds; linarith. Qed.
+
+End Classical.

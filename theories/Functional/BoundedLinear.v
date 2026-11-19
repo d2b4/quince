@@ -35,6 +35,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Truncations.Core.
 From Quince.Hierarchy Require Import Operations Notations Monoid Group Ring OrderedRing CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities Abs.
@@ -46,6 +47,11 @@ From Quince.Functional Require Import Normed.
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 (** * 1. Bounded linear maps *)
 
 Class IsBoundedLinear {K E F : Type} `{Plus E, Scalar K E} `{Plus F, Scalar K F}
@@ -53,7 +59,7 @@ Class IsBoundedLinear {K E F : Type} `{Plus E, Scalar K E} `{Plus F, Scalar K F}
   bounded_hom :: IsModuleHom (R := K) A ;
   bounded_const : merely {c : R & prod (0 ≤ c) (forall v : E, nF (A v) ≤ c * nE v)} }.
 
-Arguments bounded_const {K E F _ _ _ _} nE nF A {_}.
+#[global] Arguments bounded_const {K E F _ _ _ _} nE nF A {_}.
 
 (** * 2. Operations *)
 
@@ -248,3 +254,5 @@ Qed.
 
 (** The identity of [R] is bounded, by the instance at [IsNormed R Rabs]. *)
 Example isboundedlinear_idmap_R : IsBoundedLinear (K := R) Rabs Rabs (idmap : R -> R) := _.
+
+End Classical.

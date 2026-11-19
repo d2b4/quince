@@ -24,6 +24,7 @@
 
     License: MIT (this repository's LICENSE). *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Notations Ring DecField CRingTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Pow.
@@ -34,6 +35,11 @@ From Quince.Analysis Require Import Sequences Series AbsoluteSeries PowLimit Com
   ComplexModulus ComplexSeries.
 From Quince.Complex Require Import CDerivative CDerivativeRational KneserTop Kneser KneserSeq.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 Section Fta.
 
@@ -141,3 +147,5 @@ End Fta.
 (** The coefficient of [var] at one is one, so [var] is nonconstant. *)
 Example fta_nonconstant_var `{Funext} : {z : C & eval var z = 0}
   := fta_nonconstant var O (fun e => Rlt_neq _ Rlt_0_1 (ap Re e)).
+
+End Classical.

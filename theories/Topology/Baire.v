@@ -36,6 +36,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Notations Subsets DependentChoice.
 From Quince.Reals Require Import Axioms Derived Inequalities Archimedean MinMax.
@@ -45,6 +46,11 @@ From Quince.Topology Require Import Space FilterConstructions FilterLimit Metric
   CompleteMetric ClosedLimit Dense.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 Section Baire.
 
@@ -167,7 +173,7 @@ Section Baire.
   Qed.
 
   (** A closed set with empty interior has a dense complement. *)
-  Lemma dense_complement `{Funext} `{ExcludedMiddle} (F : X -> HProp) (iF : empty_interior d F)
+  Lemma dense_complement `{Funext} (F : X -> HProp) (iF : empty_interior d F)
     : IsDense d (complement F).
   Proof.
     intros x e he.
@@ -180,7 +186,7 @@ Section Baire.
 
   (** Axler's (a): an inhabited complete metric space is not covered by
       countably many closed sets with empty interior. *)
-  Theorem baire_closed `{Funext} `{ExcludedMiddle} `{!IsComplete d}
+  Theorem baire_closed `{Funext} `{!IsComplete d}
     `{HasDependentChoice (nat * (X * R))} (h : merely X)
     (F : nat -> X -> HProp) (cF : forall n, closed (F n)) (iF : forall n, empty_interior d (F n))
     : ~ (forall x, merely {n : nat & F n x}).
@@ -194,3 +200,5 @@ Section Baire.
   Qed.
 
 End Baire.
+
+End Classical.

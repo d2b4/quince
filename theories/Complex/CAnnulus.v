@@ -11,6 +11,7 @@
 
     License: MIT (this repository's LICENSE). *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics ExcludedMiddle.
 From Quince.Hierarchy Require Import Notations CRingTactic.
 From Quince.Reals Require Import Axioms Derived Inequalities MinMax.
@@ -18,6 +19,11 @@ From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Complex ComplexModulus.
 From Quince.Complex Require Import CLimit CDerivative CCircle CWinding CAnalyticDeriv.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 Definition Cannulus (c : C) (r1 r2 : R) (z : C) : Type
   := (r1 < Cmod (z - c)) * (Cmod (z - c) < r2).
@@ -43,7 +49,6 @@ Qed.
 
 Section Annulus.
 
-  Context `{ExcludedMiddle}.
 
   Lemma Cannulus_circle (c : C) (r1 r2 r t : R) (h0 : 0 ≤ r) (h1 : r1 < r) (h2 : r < r2)
     : Cannulus c r1 r2 (Ccircle c r t).
@@ -65,10 +70,12 @@ Section Annulus.
 
 End Annulus.
 
-Example Cannulus_Ccircle_at_0 `{ExcludedMiddle} (c : C) (r : R) (hr : 0 < r)
+Example Cannulus_Ccircle_at_0 (c : C) (r : R) (hr : 0 < r)
   : Cannulus c 0 (r + 1) (c + C_of_R r).
 Proof.
   rewrite <- Ccircle_at_0.
   refine (Cannulus_circle c 0 (r + 1) r 0 (Rlt_le_incl _ _ hr) hr _).
   pose proof Rlt_0_1. linarith.
 Qed.
+
+End Classical.

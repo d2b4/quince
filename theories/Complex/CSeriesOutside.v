@@ -19,6 +19,7 @@
 
     License: MIT (this repository's LICENSE). *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Notations Power CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Pow Archimedean.
@@ -28,9 +29,13 @@ From Quince.Complex Require Import CLimit CDerivative CIntegral CPathIntegral CC
   CSeriesAlgebra CAnalytic.
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 Section Outside.
 
-  Context `{ExcludedMiddle}.
 
   (** * 1. The circle stays away from [z] *)
 
@@ -192,7 +197,7 @@ Section Outside.
   Qed.
 End Outside.
 
-Example Ccircle_series_outside_zero `{ExcludedMiddle} (c z : C) (r : R) (hr : 0 < r)
+Example Ccircle_series_outside_zero (c z : C) (r : R) (hr : 0 < r)
   (hz : r < Cmod (z - c)) : C_infinite_sum (C_ps_term (fun _ => 0) (/ (z - c))) 0.
 Proof.
   intros eps he. apply tr. exists 0%nat. intros n _.
@@ -204,3 +209,5 @@ Proof.
   assert (z0 : (0 : C) - 0 = 0) by cring_paths.
   rewrite z0, Cmod_0. exact he.
 Qed.
+
+End Classical.

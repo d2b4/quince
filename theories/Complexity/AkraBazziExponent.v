@@ -28,6 +28,7 @@
 
     License: MIT (this repository's LICENSE). *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations RangeSum.
 From Quince.Reals Require Import Axioms Derived Inequalities MinMax Abs.
@@ -36,6 +37,11 @@ From Quince.Analysis Require Import Continuity IntermediateValue Exp ExpDerivati
   Rpower RealPower.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. The sum and its terms *)
 
@@ -219,3 +225,5 @@ Proof.
   refine (ab_sum_inj 2 _ leighton_a leighton_b _ _ _ p 1 (e @ leighton_exponent_one^)).
   all: intros [| [| i]] hi; cbn; linarith.
 Qed.
+
+End Classical.

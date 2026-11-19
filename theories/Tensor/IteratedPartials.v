@@ -25,6 +25,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Spaces.Nat.Core.
 From Quince.Hierarchy Require Import List ListTheory FinSets Operations
   Notations Orders.
@@ -35,6 +36,11 @@ From Quince.Tensor Require Import Shape TensorArray.
 
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Words and iterated partials *)
 
@@ -95,3 +101,5 @@ Example partials_array_at_entry {n : nat} (P : list (Fin n) -> fvec (R := R) n -
   (a i j : Fin n)
   : partials_array_at P 1%nat 0%nat y (a, (i, (j, tt))) = P (a :: i :: j :: nil) y
   := idpath.
+
+End Classical.

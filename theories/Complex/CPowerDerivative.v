@@ -28,6 +28,7 @@
 
     License: MIT (this repository's LICENSE). *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core.
 From Quince.Hierarchy Require Import Operations Notations Monoid Ring Field
   Power RangeSum CRingTactic CFieldTactic.
@@ -37,6 +38,11 @@ From Quince.Analysis Require Import Sequences Series AbsoluteSeries Radius Power
   TrigDerivative Complex ComplexModulus ComplexCauchy ComplexSeries ComplexPowerSeries ComplexExp.
 From Quince.Complex Require Import CLimit CDerivative CSeriesAlgebra CPowerRemainder.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. The derived coefficients; bounded at a smaller radius *)
 
@@ -247,3 +253,5 @@ Qed.
 
 Corollary Cexp_entire : holomorphic_on (fun _ => Unit) Cexp Cexp.
 Proof. intros z _. exact (C_derivable_pt_lim_Cexp z). Qed.
+
+End Classical.

@@ -18,6 +18,7 @@
 
     License: MIT (this repository's LICENSE). *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import List ListLength Notations Field DecField
   Power CRingTactic.
@@ -28,6 +29,11 @@ From Quince.Complex Require Import CLimit CDerivative CDerivativeRational CInteg
   CCircle CWinding CResidue CArgument CRouche CDiscCompact CZeroOrder.
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** [f] has [n] zeros inside the circle of radius [r] about [c], counted by repetition. *)
 Definition IsZeroCount (f : C -> C) (c : C) (r : R) (n : nat) : Type
@@ -100,7 +106,7 @@ Qed.
 
 Section ZerosFactor.
 
-  Context `{Funext} `{ExcludedMiddle}.
+  Context `{Funext}.
 
   (** The zeros in a closed disc lie in a finite list. *)
   Theorem zeros_finite (f f' : C -> C) (c w : C) (R0 r : R) (hrR : r < R0)
@@ -261,7 +267,7 @@ Section ZerosFactor.
 End ZerosFactor.
 
 (** Beck, Example 9.3.4: [z⁵ + z⁴ + z³ + z² + z + 1] has five zeros of modulus below [2]. *)
-Example zero_count_beck `{Funext} `{ExcludedMiddle}
+Example zero_count_beck `{Funext}
   : IsZeroCount (fun z => npow z 5 + (npow z 4 + npow z 3 + npow z 2 + z + 1)) 0 2 5.
 Proof.
   assert (lt23 : (2 : R) < 2 + 1) by (pose proof Rlt_0_1; linarith).
@@ -304,3 +310,5 @@ Proof.
     + exact (R1_neq_R0 (ap Re e)).
     + cbn. cring_paths.
 Qed.
+
+End Classical.

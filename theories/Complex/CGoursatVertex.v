@@ -18,6 +18,7 @@
 
     License: MIT (this repository's LICENSE). *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Notations CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs MinMax.
@@ -27,8 +28,13 @@ From Quince.Complex Require Import CLimit CDerivative CSegment CSegmentSplit CTr
   CGoursatConvex CHalfBall.
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 Section Exceptional.
-  Context `{ExcludedMiddle} (f f' : C -> C) (c p : C) (r : R)
+  Context (f f' : C -> C) (c p : C) (r : R)
     (hf : forall z, Cdisc c r z -> z <> p -> C_derivable_pt_lim f z (f' z))
     (hp : C_continuous_at f p).
 
@@ -228,3 +234,5 @@ Section Exceptional.
     - exact (vertex_cut v w I1 I2 I3 dp dv dw h1 h2 h3 q).
   Qed.
 End Exceptional.
+
+End Classical.

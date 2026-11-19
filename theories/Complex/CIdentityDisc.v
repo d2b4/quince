@@ -22,6 +22,7 @@
 
     License: MIT (this repository's LICENSE). *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import List Notations Field Power CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Pow MinMax.
@@ -31,6 +32,11 @@ From Quince.Analysis Require Import Sequences Pi Complex ComplexModulus ComplexC
 From Quince.Complex Require Import CDerivative CSeriesAlgebra CCircle CWinding CSegment CCoefficient
   CAnalytic CPsIdentity.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. The segment stays in a smaller disc *)
 
@@ -59,7 +65,6 @@ Proof.
 Qed.
 
 Section IdentityDisc.
-  Context `{ExcludedMiddle}.
 
   (** * 2. Zero on a ball about a limit of zeros *)
 
@@ -189,7 +194,7 @@ Section IdentityDisc.
 End IdentityDisc.
 
 (** The zero map is zero, from zeros on any sequence. *)
-Example identity_disc_zero `{ExcludedMiddle} (c z : C) (R0 : R) (hz : Cdisc c R0 z)
+Example identity_disc_zero (c z : C) (R0 : R) (hz : Cdisc c R0 z)
   (u : nat -> C) (hu : C_cv u c) (hne : forall n, u n <> c)
   (hc : Cdisc c R0 c)
   : (fun _ : C => 0 : C) z = 0.
@@ -197,3 +202,5 @@ Proof.
   exact (identity_disc _ (fun _ => 0) c R0 (fun w _ => C_derivable_pt_lim_const 0 w) c hc u hu hne
            (fun _ => idpath) z hz).
 Qed.
+
+End Classical.

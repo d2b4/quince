@@ -26,6 +26,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Spaces.Nat.Core.
 From Quince.Hierarchy Require Import FinSets Notations CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Order.
@@ -37,6 +38,11 @@ From Quince.Analysis Require Import TaylorPoly.
 From Quince.Tensor Require Import Wedge BlockSign PermExtend.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** [cring_paths] compares its atoms syntactically, and the factors here
     differ in hidden [Fin] indices ([nat_add l k] against [l + k]); the
@@ -270,3 +276,5 @@ Section Examples.
     := wedge_alt_assoc a b c v.
 
 End Examples.
+
+End Classical.

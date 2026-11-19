@@ -27,6 +27,7 @@
     Layer: Topology.
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core.
 From Quince.Hierarchy Require Import Notations HPropLattice Subsets.
 From Quince.Reals Require Import Axioms Derived MinMax Dist.
@@ -35,6 +36,11 @@ From Quince.Numbers Require Import Linarith.
 From Quince.Topology Require Import Space Metric RealMetric CompactInterval Connected.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 #[local] Existing Instance open_R.
 
@@ -192,3 +198,5 @@ Proof.
     exact (hS _ _ _ (Rmin_case S x y sx sy) (Rmax_case S x y sx sy)
              (clamp_lo _ _ _) (clamp_hi _ _ _ le)).
 Qed.
+
+End Classical.

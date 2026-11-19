@@ -31,6 +31,7 @@
     Layer: Topology.
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core Colimits.Quotient.
 From Quince.Hierarchy Require Import Notations Subsets.
 From Quince.Reals Require Import Axioms.
@@ -38,6 +39,11 @@ From Quince.Topology Require Import Space Compact Connected IntervalConnected
   QuotientTopology.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 Section Component.
 
@@ -92,7 +98,7 @@ Section Component.
     : subset (connected_component y) (connected_component x).
   Proof. intros z cz. exact (component_trans x y z c cz). Qed.
 
-  Theorem component_eq `{Univalence} (x y : X) (c : connected_component x y)
+  Theorem component_eq (x y : X) (c : connected_component x y)
     : connected_component x = connected_component y.
   Proof.
     apply path_subset.
@@ -101,7 +107,7 @@ Section Component.
   Qed.
 
   (** Components that meet are equal. *)
-  Corollary component_disjoint `{Univalence} (x y z : X) (cx : connected_component x z)
+  Corollary component_disjoint (x y z : X) (cx : connected_component x z)
     (cy : connected_component y z)
     : connected_component x = connected_component y.
   Proof. exact (component_eq x y (component_trans x z y cx (component_symm y z cy))). Qed.
@@ -185,3 +191,5 @@ Example components_lift_class {X : Type} `{Open X} {D : Type} `{DecidablePaths D
   (f : X -> D) (cf : @IsContinuous X D _ (open_discrete D) f) (x : X)
   : components_lift f cf (class_of _ x) = f x
   := idpath.
+
+End Classical.

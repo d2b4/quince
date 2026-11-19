@@ -177,7 +177,20 @@ is written and when to add one.
   `auto` ("No applicable tactic" from the tactic using the database),
   since its conclusion does not determine them: write
   `Hint Extern 1 (<conclusion pattern>) => simple apply <lemma>`, as
-  Reals/Positivity does (2026-11-18).
+  Reals/Positivity does. On the cuts, a top-level `Arguments c {f X e} _`
+  after the section fails with "Flag "rename" expected to rename lem
+  into f", since `c` now takes `lem` first: write it inside the section
+  as `#[global] Arguments c {f X e} _`, which holds after `End` with the
+  hypotheses in front where `c` uses them (Complex/CTriangle). Other
+  failures of the trial: a named binder `` `{em : ExcludedMiddle} `` gives
+  "has type @P em ua … while it is expected to have type @P lem ua …"
+  (drop it for the section's); `Axioms.archimedes`, qualified, is not
+  found once `Reals/Axioms` only re-exports `Reals/Dedekind` (write it
+  unqualified); `@lemma _ _ inst _ y` shifts once the lemma takes `lem`
+  and `ua` (give the instance by name, `(IsMetric0 := inst)`); and a
+  `refine` that left a `Decidable (… < …)` goal for `Rle_lt_dec` gets it
+  from `lem` by search, leaving no goal for the next tactic
+  (Topology/SeqCompact) (2026-11-18).
 - `clear - h1 h2` before `linarith` over `R` in a section over
   `ExcludedMiddle` and `Univalence` clears the two hypotheses, and
   `linarith` then finds no `IsOrderedField R`. Keep them, `clear - lem ua

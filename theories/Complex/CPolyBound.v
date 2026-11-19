@@ -16,6 +16,7 @@
 
     License: MIT (this repository's LICENSE). *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core Colimits.Quotient Spaces.Nat.Core.
 From Quince.Hierarchy Require Import List Notations Monoid Ring Field Power
   CRingTactic CFieldTactic.
@@ -25,6 +26,11 @@ From Quince.Algebra Require Import RingHom Polynomial PolyCongruence PolyList
   PolyEval PolyDegree.
 From Quince.Analysis Require Import Complex ComplexModulus ComplexSeries.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. The top term dominates *)
 
@@ -134,3 +140,5 @@ Proof.
   - linarith.
   - rewrite e4. linarith.
 Qed.
+
+End Classical.

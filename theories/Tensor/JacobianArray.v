@@ -29,6 +29,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics.
 From Quince.Hierarchy Require Import List FinSets Notations Ring CRingNormal
   CRingTactic.
@@ -43,6 +44,11 @@ From Quince.Tensor Require Import TensorArray Contraction.
 
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. The Jacobian array *)
 
@@ -199,3 +205,5 @@ Section Jacobian.
   Qed.
 
 End Jacobian.
+
+End Classical.

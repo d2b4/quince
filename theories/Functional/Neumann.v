@@ -28,6 +28,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Truncations.Core Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Monoid Group CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities Abs.
@@ -36,6 +37,11 @@ From Quince.Algebra Require Import Module ModuleHom.
 From Quince.Topology Require Import FilterConstructions FilterLimit Metric Contraction.
 From Quince.Functional Require Import Normed NormedInstances BoundedLinear.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 Section Neumann.
 
@@ -151,3 +157,5 @@ Qed.
 Example neumann_partial_two `{Funext} (c y : R)
   : neumann_partial (fun v => c * v) y 2 = y + c * (y + c * 0)
   := idpath.
+
+End Classical.

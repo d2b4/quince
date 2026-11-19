@@ -27,6 +27,7 @@
 
     License: MIT (this repository's LICENSE). *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
 From Quince.Combinatorics Require Import NatDivModLaws.
 From Quince.Hierarchy Require Import Notations RangeSum CRingTactic CFieldTactic.
@@ -37,6 +38,11 @@ From Quince.Topology Require Import FilterConstructions.
 From Quince.Complexity Require Import Asymptotic DivideConquer.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Signs *)
 
@@ -170,3 +176,5 @@ Proof.
     contradiction (Rlt_irrefl _ (Rlt_le_trans _ _ _ h2 h1)).
   - pose proof (hg (S m)). linarith.
 Qed.
+
+End Classical.

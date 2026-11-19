@@ -8,6 +8,7 @@
 
     License: MIT (this repository's LICENSE). *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Notations CRingTactic.
 From Quince.Reals Require Import Axioms Derived MinMax Abs Dist.
@@ -16,6 +17,11 @@ From Quince.Analysis Require Import Sequences Derivatives ParamContinuity JointC
   TrigSeries TrigDerivative Complex ComplexModulus.
 From Quince.Complex Require Import CLimit CPath CSegment CCircle.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 Lemma Ccircle_radius_deriv (c : C) (s t : R)
   : path_deriv (fun r => Ccircle c r t) s (Build_C (cos t) (sin t)).
@@ -58,7 +64,6 @@ Qed.
 
 Section Joint.
 
-  Context `{ExcludedMiddle}.
 
   Lemma cont2_sin (t0 x0 : R) : cont2_at (fun _ x => sin x) t0 x0.
   Proof.
@@ -110,3 +115,5 @@ Section Joint.
   Qed.
 
 End Joint.
+
+End Classical.

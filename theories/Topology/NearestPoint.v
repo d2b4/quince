@@ -24,6 +24,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import Operations Notations Monoid Group OrderedSquares CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities.
@@ -34,6 +35,11 @@ From Quince.LinearAlgebra Require Import InnerProduct.
 From Quince.Topology Require Import Metric InnerNorm Parallelogram.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Nearest points are unique *)
 
@@ -70,7 +76,7 @@ Section Nearest.
     apply (group_eq_of_op_inv (op := plus)). apply (inner_self_zero ip).
     apply Rle_antisym; [| exact (inner_self_nonneg ip (y - y'))].
     pose proof (Rle_of_eq _ _ m) as ma. pose proof (Rle_of_eq _ _ m^) as mb.
-    clear -ma mb hm. linarith.
+    clear - lem ua ma mb hm. linarith.
   Qed.
 
   Global Instance ishprop_nearest (C : V -> HProp) (cC : IsConvex R C) (x : V)
@@ -93,7 +99,7 @@ Section Nearest.
                 = ip (x - y) (x - y) - 2 * ip (x - y) (z - y) + ip (z - y) (z - y)).
     { inner_expand ip. rewrite ?(inner_sym ip y x), ?(inner_sym ip z x), ?(inner_sym ip z y).
       cring_paths. }
-    pose proof (Rle_of_eq _ _ e^). clear -hz q X. linarith.
+    pose proof (Rle_of_eq _ _ e^). clear - lem ua hz q X. linarith.
   Qed.
 
   (** A number below [t q] for every [t] in [(0, 1]], with [0 ≤ q], is
@@ -113,7 +119,7 @@ Section Nearest.
     pose proof (Rle_of_eq _ _ (ltac:(unfold D; cfield_paths; exact (Rlt_neq _ hD))
                                 : (q + 1) / D = 1 - eps / D)) as e2.
     pose proof (h (eps / D) ht ltac:(linarith)) as k.
-    clear -k h1 e1. linarith.
+    clear - lem ua k h1 e1. linarith.
   Qed.
 
   (** The square distance from [x] to a point of the segment from [y] to [z]. *)
@@ -139,7 +145,7 @@ Section Nearest.
     refine (Rle_rewrite_r (ltac:(cring_paths)
               : t * (t * ip (z - y) (z - y)) - t * (2 * ip (x - y) (z - y))
                 = t * (t * ip (z - y) (z - y) - 2 * ip (x - y) (z - y))) _).
-    clear -hs. linarith.
+    clear - lem ua hs. linarith.
   Qed.
 
   Lemma inner_of_nearest (C : V -> HProp) (cC : IsConvex R C) (x y : V) (h : IsNearest C x y)
@@ -152,3 +158,5 @@ Section Nearest.
   Qed.
 
 End Nearest.
+
+End Classical.

@@ -23,6 +23,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Truncations.Core Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Monoid Group Ring CRingTactic.
 From Quince.Reals Require Import Axioms Derived Inequalities Abs.
@@ -34,6 +35,11 @@ From Quince.Topology Require Import FilterConstructions FilterLimit Metric Metri
 From Quince.Functional Require Import Normed NormedInstances BoundedLinear BoundedLinearSpace.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. The pointwise limit *)
 
@@ -177,3 +183,5 @@ Qed.
 
 (** [L(R, R)] is a real Banach space. *)
 Example isbanach_bl_R `{Funext} : IsBanach (BoundedLinear R Rabs Rabs) (bl_norm Rabs Rabs) := _.
+
+End Classical.

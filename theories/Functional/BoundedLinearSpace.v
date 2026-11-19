@@ -16,6 +16,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Universes.HSet.
 From Quince.Hierarchy Require Import Operations Notations Monoid Ring CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities Abs.
@@ -25,6 +26,11 @@ From Quince.LinearAlgebra Require Import LinearMap.
 From Quince.Functional Require Import Normed NormedInstances BoundedLinear OperatorNorm.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. The module of bounded linear maps *)
 
@@ -163,8 +169,8 @@ Section Space.
 
 End Space.
 
-Arguments BoundedLinear K {E F _ _ _ _} nE nF.
-Arguments bl_norm {K E F _ _ _ _} nE nF A.
+#[global] Arguments BoundedLinear K {E F _ _ _ _} nE nF.
+#[global] Arguments bl_norm {K E F _ _ _ _} nE nF A.
 
 (** * 3. Examples *)
 
@@ -176,3 +182,5 @@ Example bl_scalar_at (k x : R) : scalar k bl_id_R x = k * x := idpath.
 
 (** The identity of [R] has norm [1] as an element of [L(R, R)]. *)
 Example bl_norm_id_R : bl_norm Rabs Rabs bl_id_R = 1 := op_norm_idmap_R.
+
+End Classical.

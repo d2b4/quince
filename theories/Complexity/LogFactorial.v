@@ -18,6 +18,7 @@
 
     License: MIT (this repository's LICENSE). *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Notations.
 From Quince.Reals Require Import Axioms Derived Inequalities Abs Archimedean Pow.
@@ -27,6 +28,11 @@ From Quince.Analysis Require Import Ln TaylorPoly.
 From Quince.Complexity Require Import Asymptotic SortingBound.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. The two bounds *)
 
@@ -82,3 +88,5 @@ Qed.
 (** [ln 0! = ln 1 = 0]. *)
 Example ln_Rfact_zero : ln (Rfact 0) = 0.
 Proof. change (Rfact 0) with (1 + 0). rewrite Rplus_0_r. exact ln_1. Qed.
+
+End Classical.

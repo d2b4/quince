@@ -35,6 +35,7 @@
 
     License: MIT (this repository's LICENSE). *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Monoid Ring Power
   RangeSum CRingTactic CFieldTactic.
@@ -44,6 +45,11 @@ From Quince.Analysis Require Import Series AbsoluteSeries CauchyProduct TaylorPo
   ComplexPowerSeries ComplexExp.
 From Quince.Complex Require Import CSeriesAlgebra.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 #[local] Instance C_issemiring : IsSemiRing C := issemiring_isring.
 
@@ -269,3 +275,5 @@ Theorem Cconj_Cexp_Ci (phi : R) : Cconj (Cexp (Ci * C_of_R phi)) = Cexp (- (Ci *
 Proof.
   rewrite <- Cexp_conj. apply ap. apply path_C; cbn; cring_paths.
 Qed.
+
+End Classical.

@@ -13,6 +13,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Truncations.Core.
 From Quince.Hierarchy Require Import Operations Notations Monoid Group Ring.
 From Quince.Reals Require Import Axioms Derived Inequalities Abs MinMax.
@@ -24,6 +25,11 @@ From Quince.Topology Require Import Space Metric MetricLimit RealMetric RealCont
 From Quince.Functional Require Import Normed.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 Section Continuity.
 
@@ -122,3 +128,5 @@ Example continuous_normed_at_at `{Funext} {X : Type} (dX : X -> X -> R) (f : X -
     = forall e : R, 0 < e
       -> merely {r : R & (0 < r) * (forall y, dX x y < r -> Rabs (f x - f y) < e)}%type
   := idpath.
+
+End Classical.

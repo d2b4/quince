@@ -18,6 +18,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import FinSets Notations CRingTactic.
 From Quince.Combinatorics Require Import FiniteTypes.
@@ -30,6 +31,11 @@ From Quince.Topology Require Import Space Metric MetricLimit RealMetric SupMetri
   EuclideanCompact.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 #[local] Existing Instance open_R.
 #[local] Instance open_vec (n : nat) : Open (Fin n -> R) := open_metric sup_dist.
@@ -71,7 +77,7 @@ Section Continuity.
 
   (** Partials [D y j] along every place at every point, continuous in
       [y], make [f] continuous. *)
-  Lemma iscontinuous_of_partials `{ExcludedMiddle} {n : nat} (f : (Fin n -> R) -> R)
+  Lemma iscontinuous_of_partials {n : nat} (f : (Fin n -> R) -> R)
     (D : fvec (R := R) n -> fvec (R := R) n) (hD : forall y j, rpartial f y j (D y j))
     (hc : forall y, continuous_at_vec D y)
     : IsContinuous f.
@@ -88,3 +94,5 @@ End Continuity.
 Example continuous_vec_permute_id `{Funext} (n : nat)
   : IsContinuous (fun x : Fin n -> R => fun i => x (equiv_idmap (Fin n) i))
   := continuous_vec_permute (equiv_idmap (Fin n)).
+
+End Classical.

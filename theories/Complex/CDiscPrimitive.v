@@ -21,6 +21,7 @@
 
     License: MIT (this repository's LICENSE). *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import List Notations Field CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities MinMax.
@@ -30,8 +31,13 @@ From Quince.Complex Require Import CLimit CDerivative CPath CPathIntegral CPathP
   CSegmentSplit CGoursatVertex CGoursat.
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 Section Primitive.
-  Context `{ExcludedMiddle} (f f' : C -> C) (c p : C) (r : R)
+  Context (f f' : C -> C) (c p : C) (r : R)
     (hf : forall z, Cdisc c r z -> z <> p -> C_derivable_pt_lim f z (f' z))
     (hp : C_continuous_at f p).
 
@@ -140,9 +146,11 @@ Section Primitive.
 End Primitive.
 
 (** The integral of [z] round a triangle in any disc is zero. *)
-Example goursat_id `{ExcludedMiddle} (c a b e I1 I2 I3 : C) (r : R)
+Example goursat_id (c a b e I1 I2 I3 : C) (r : R)
   (da : Cdisc c r a) (db : Cdisc c r b) (de : Cdisc c r e)
   (h1 : has_segment_integral (fun z => z) a b I1) (h2 : has_segment_integral (fun z => z) b e I2)
   (h3 : has_segment_integral (fun z => z) e a I3) : I1 + I2 + I3 = 0
   := goursat (fun z => z) (fun _ => 1) c c r (fun z _ _ => C_derivable_pt_lim_id z)
        (C_limit_id c) a b e I1 I2 I3 da db de h1 h2 h3.
+
+End Classical.

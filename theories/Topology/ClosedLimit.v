@@ -24,6 +24,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle
   Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Notations Subsets Projective CFieldTactic.
@@ -34,6 +35,11 @@ From Quince.Topology Require Import Space FilterConstructions FilterLimit Metric
   Compact CompleteMetric.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Reciprocals of successors *)
 
@@ -53,7 +59,7 @@ Proof. exact (Rinv_le_contravar _ _ (INR_S_pos m) (INR_le (S m) (S n) (leq_succ 
 
 Section Closed.
 
-  Context `{ExcludedMiddle} `{Funext} {X : Type} (d : X -> X -> R) `{!IsMetric d}.
+  Context `{Funext} {X : Type} (d : X -> X -> R) `{!IsMetric d}.
 
   #[local] Instance open_X : Open X := open_metric d.
 
@@ -134,3 +140,5 @@ Section Closed.
   Qed.
 
 End Closed.
+
+End Classical.

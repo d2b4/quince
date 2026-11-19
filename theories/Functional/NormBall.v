@@ -23,6 +23,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Truncations.Core.
 From Quince.Hierarchy Require Import Operations Notations.
 From Quince.Reals Require Import Axioms Derived Abs.
@@ -32,6 +33,11 @@ From Quince.Topology Require Import Space FilterConstructions FilterLimit Metric
 From Quince.Functional Require Import Normed NormedInstances.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. The closed ball *)
 
@@ -97,3 +103,5 @@ Example cball_dist_at (x0 x y : R) (r : R) (hx : Rabs (x0 - x) ≤ r) (hy : Rabs
 
 Example cball_center_at (x0 r : R) (pr : 0 ≤ r) : (cball_center Rabs x0 r pr).1 = x0
   := idpath.
+
+End Classical.

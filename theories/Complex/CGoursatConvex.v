@@ -15,6 +15,7 @@
 
     License: MIT (this repository's LICENSE). *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Notations CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities.
@@ -23,6 +24,11 @@ From Quince.Analysis Require Import Complex ComplexModulus ComplexCauchy.
 From Quince.Complex Require Import CLimit CDerivative CPathIntegral CSegment CSegmentSplit
   CTriangle CGoursatNested.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Near the limit point *)
 
@@ -85,7 +91,7 @@ Proof.
 Qed.
 
 Section Near.
-  Context `{ExcludedMiddle} (f : C -> C) (z0 l : C) (eps e r : R) (heps : 0 < eps)
+  Context (f : C -> C) (z0 l : C) (eps e r : R) (heps : 0 < eps)
     (he : 3 * e < r)
     (Hr : forall z, Cmod (z - z0) < r
           -> Cmod (f z - (f z0 + l * (z - z0))) ≤ eps * Cmod (z - z0)).
@@ -141,7 +147,7 @@ End Near.
 (** * 2. The theorem *)
 
 Section Main.
-  Context `{ExcludedMiddle} (f : C -> C) (X : C -> Type)
+  Context (f : C -> C) (X : C -> Type)
     (conv : forall a b t, X a -> X b -> 0 ≤ t -> t ≤ 1 -> X (Csegment a b t))
     (closed : forall (u : nat -> C) (l : C), (forall n, X (u n)) -> C_cv u l -> X l)
     (hd : forall z, X z -> {l : C & C_derivable_pt_lim f z l}).
@@ -197,3 +203,5 @@ Section Main.
     rewrite (e _ Pn) in K. linarith.
   Qed.
 End Main.
+
+End Classical.

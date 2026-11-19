@@ -29,6 +29,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Notations Subsets.
 From Quince.Reals Require Import Axioms Dist.
@@ -37,6 +38,11 @@ From Quince.Topology Require Import Space Compact Metric RealMetric RealContinuo
   MetricUrysohn.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Normal spaces and separating opens *)
 
@@ -61,7 +67,7 @@ Section Separates.
   Context {X : Type} `{IsTopology X}.
 
   (** What is separated from [Q] lies in [Q]. *)
-  Lemma separates_subset `{ExcludedMiddle} (W P Q : X -> HProp) (s : separates W P Q)
+  Lemma separates_subset (W P Q : X -> HProp) (s : separates W P Q)
     : subset P Q.
   Proof.
     intros x p. destruct (LEM (Q x) _) as [q | nq]; [exact q |].
@@ -69,7 +75,7 @@ Section Separates.
   Qed.
 
   (** The empty open separates anything from the whole space. *)
-  Lemma separates_top `{Univalence} (P Q : X -> HProp) (hQ : forall x, Q x)
+  Lemma separates_top (P Q : X -> HProp) (hQ : forall x, Q x)
     : separates ⊥ P Q.
   Proof.
     refine ((open_bot, fun _ _ e => e), fun x n => n (hQ x)).
@@ -84,7 +90,7 @@ Section Separates.
 
   (** * 2. Interpolation *)
 
-  Context `{ExcludedMiddle} `{!IsNormal X}.
+  Context `{!IsNormal X}.
 
   (** Badzioch's Lemma 10.3, applied to the closed complement of [W], which lies between
       [P] and [Q]: an open [M] around it whose closure lies in [Q]. *)
@@ -124,7 +130,7 @@ End Separates.
 
 (** Badzioch's 9.14: the metric Urysohn function of the two complements is below [1/2] on
     one and above it on the other. *)
-Global Instance isnormal_metric `{Funext} `{ExcludedMiddle} {X : Type} (d : X -> X -> R)
+Global Instance isnormal_metric `{Funext} {X : Type} (d : X -> X -> R)
   `{!IsMetric d}
   : @IsNormal X (open_metric d).
 Proof.
@@ -150,4 +156,6 @@ Proof.
 Qed.
 
 (** The real line is normal. *)
-Example isnormal_R `{Funext} `{ExcludedMiddle} : @IsNormal R open_R := isnormal_metric Rdist.
+Example isnormal_R `{Funext} : @IsNormal R open_R := isnormal_metric Rdist.
+
+End Classical.

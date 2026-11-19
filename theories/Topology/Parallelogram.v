@@ -22,6 +22,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics.
 From Quince.Hierarchy Require Import Operations Notations CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities.
@@ -35,6 +36,11 @@ Local Open Scope hierarchy_scope.
 Ltac inner_expand ip :=
   rewrite ?(inner_plus_l ip), ?(inner_plus_r ip), ?(inner_neg_l ip), ?(inner_neg_r ip),
     ?(inner_scalar_l ip), ?(inner_scalar_r ip).
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Midpoints *)
 
@@ -108,3 +114,5 @@ Proof.
   unfold midpoint. change (1 / 2 * 0 + 1 / 2 * 2 = (1 : R)).
   cfield_paths. exact (Rlt_neq _ Rlt_0_2).
 Qed.
+
+End Classical.

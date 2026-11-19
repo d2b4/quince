@@ -28,6 +28,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Truncations.Core.
 From Quince.Hierarchy Require Import Operations Notations Ring OrderedRing OrderedSquares CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Completeness.
@@ -35,6 +36,11 @@ From Quince.Algebra Require Import Module ModuleHom.
 From Quince.Functional Require Import Normed NormedInstances BoundedLinear.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. The operator norm *)
 
@@ -78,9 +84,9 @@ Section OpNorm.
 
 End OpNorm.
 
-Arguments op_norm {K E F _ _ _ _} nE nF A {_}.
-Arguments op_norm_nonneg {K E F _ _ _ _} nE nF A {_}.
-Arguments op_norm_least {K E F _ _ _ _} nE nF A {_} c hc h.
+#[global] Arguments op_norm {K E F _ _ _ _} nE nF A {_}.
+#[global] Arguments op_norm_nonneg {K E F _ _ _ _} nE nF A {_}.
+#[global] Arguments op_norm_least {K E F _ _ _ _} nE nF A {_} c hc h.
 
 (** * 2. The least bound *)
 
@@ -189,3 +195,5 @@ Proof.
     rewrite Rabs_R0. refine (Rle_rewrite_r _ (Rle_refl 0)). cring_paths.
   - exact (op_norm_nonneg _ _ _).
 Qed.
+
+End Classical.

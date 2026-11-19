@@ -23,12 +23,18 @@
 
     License: MIT (this repository's LICENSE). *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics.
 From Quince.Hierarchy Require Import Notations Field CRingTactic.
 From Quince.Reals Require Import Axioms.
 From Quince.Analysis Require Import Complex ComplexModulus.
 From Quince.Complex Require Import CLimit CLimitAlgebra.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. The definitions *)
 
@@ -210,3 +216,5 @@ Proof.
             (C_derivable_pt_lim_mult _ _ z 1 1 (C_derivable_pt_lim_id z) (C_derivable_pt_lim_id z))).
   cring_paths.
 Qed.
+
+End Classical.

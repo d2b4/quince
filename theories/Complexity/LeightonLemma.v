@@ -32,6 +32,7 @@
 
     License: MIT (this repository's LICENSE). *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Notations CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities MinMax Archimedean.
@@ -39,6 +40,11 @@ From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Exp Ln Rpower Integral IntegralLinear.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Polynomial growth and the constants *)
 
@@ -242,3 +248,5 @@ Proof.
   transitivity ((Rpower x (-1) * x) * (1 - b)); [cring_paths |].
   rewrite <- h. cring_paths.
 Qed.
+
+End Classical.

@@ -28,6 +28,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core.
 From Quince.Hierarchy Require Import Operations Notations Subsets Monoid Ring CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities Abs Completeness.
@@ -37,6 +38,11 @@ From Quince.Topology Require Import Space Metric RealContinuous Compact Continuo
 From Quince.Functional Require Import Normed NormedInstances ContinuousNormed.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. The module of continuous maps *)
 
@@ -194,7 +200,7 @@ Section Space.
 
 End Space.
 
-Arguments CMap {X} dX {F _ _} nF.
+#[global] Arguments CMap {X} dX {F _ _} nF.
 
 (** * 3. Examples *)
 
@@ -218,3 +224,5 @@ Example sup_norm_zero `{Funext} {X : Type} (dX : X -> X -> R) `{!IsMetric dX}
   (cX : @IsCompact X (open_metric dX) ⊤)
   : sup_norm Rabs dX Rabs cX 0 = 0
   := normed_norm_zero Rabs (sup_norm Rabs dX Rabs cX).
+
+End Classical.

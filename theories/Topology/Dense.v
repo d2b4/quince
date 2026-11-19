@@ -18,12 +18,18 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Truncations.Core.
 From Quince.Hierarchy Require Import Notations Subsets.
 From Quince.Reals Require Import Axioms.
 From Quince.Topology Require Import Metric.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 Section Dense.
 
@@ -67,3 +73,5 @@ Example empty_interior_at {X : Type} (d : X -> X -> R) (F : X -> HProp)
 (** The whole space is dense: each ball holds its center. *)
 Example isdense_top {X : Type} (d : X -> X -> R) `{!IsMetric d} : IsDense d (⊤ : X -> HProp).
 Proof. intros x e he. exact (tr (x; (ball_center d x e he, tt))). Qed.
+
+End Classical.

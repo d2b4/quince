@@ -20,6 +20,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Notations Projective.
 From Quince.Reals Require Import Axioms Derived Inequalities Dist Archimedean.
@@ -28,6 +29,11 @@ From Quince.Numbers Require Import Linarith.
 From Quince.Topology Require Import Metric MetricLimit RealMetric CompleteMetric.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 Section IsometricExtension.
 
@@ -190,3 +196,5 @@ Example isometric_extension_id `{Funext} {X : Type} (d : X -> X -> R) `{!IsMetri
   : isometric_extension_map d d idmap idmap (fun _ _ => idpath)
       (fun v e p => tr (v; Rlt_rewrite_l (dist_self _)^ p)) u = u
   := isometric_extension_at d d idmap idmap (fun _ _ => idpath) _ u.
+
+End Classical.

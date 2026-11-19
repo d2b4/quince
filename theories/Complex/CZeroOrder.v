@@ -14,6 +14,7 @@
 
     License: MIT (this repository's LICENSE). *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import List Notations Field DecField Power
   CRingTactic.
@@ -27,6 +28,11 @@ From Quince.Complex Require Import CLimit CLimitAlgebra CDerivative CIntegral CP
   CArgument.
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 (** A ball about a point of a disc that reaches no further than the disc's edge. *)
 Lemma Cdisc_ball (c a z : C) (R0 : R) (h : Cmod (z - a) < R0 - Cmod (a - c)) : Cdisc c R0 z.
 Proof.
@@ -37,7 +43,6 @@ Qed.
 
 Section ZeroOrder.
 
-  Context `{ExcludedMiddle}.
 
   (** Divide once more by [z - a] at a zero of the cofactor. *)
   Lemma zero_factor_step (f g g' : C -> C) (c a : C) (R0 : R) (ha : Cdisc c R0 a) (k : nat)
@@ -144,3 +149,5 @@ Section ZeroOrder.
   Qed.
 
 End ZeroOrder.
+
+End Classical.

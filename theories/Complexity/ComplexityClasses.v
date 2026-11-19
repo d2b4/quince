@@ -29,6 +29,7 @@
 
     License: MIT (this repository's LICENSE). *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
 From Quince.Hierarchy Require Import List.
 From Quince.TypeTheory Require Import Binding Substitution.
@@ -36,6 +37,11 @@ From Quince.Complexity Require Import WeakCbv ScottEncoding LComputable PolyBoun
 
 Local Open Scope nat_scope.
 Local Open Scope list_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Pairs of bit strings *)
 
@@ -225,3 +231,5 @@ Section Classes.
   Example inNP_nil : InNP (fun x => x = nil) := inP_inNP _ inP_nil.
 
 End Classes.
+
+End Classical.

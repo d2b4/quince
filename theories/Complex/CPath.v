@@ -17,6 +17,7 @@
 
     License: MIT (this repository's LICENSE). *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core.
 From Quince.Hierarchy Require Import List Operations Notations Monoid Ring
   Field CRingTactic.
@@ -27,6 +28,11 @@ From Quince.Analysis Require Import Sequences FunctionLimits Continuity Derivati
 From Quince.Complex Require Import CLimit CDerivative CIntegral.
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. The derivative of a path *)
 
@@ -167,3 +173,5 @@ Proof.
   - exact (fst h).
   - exact (Rle_trans _ _ _ (fst (fst h)) (IH t b (snd h))).
 Qed.
+
+End Classical.

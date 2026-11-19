@@ -27,6 +27,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import List ListTheory FinSets Operations
   Notations Orders.
@@ -40,6 +41,11 @@ From Quince.Tensor Require Import Shape TensorArray ArrayForm IteratedPartials H
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 (** The vectors [v, ..., v], [k] times. *)
 Definition repeat_vec {n : nat} (k : nat) (v : fvec (R := R) n) : Fin k -> fvec n := fun _ => v.
 
@@ -49,7 +55,7 @@ Example repeat_vec_at {n : nat} (k : nat) (v : fvec (R := R) n) (l : Fin k)
 
 Section IteratedDirectional.
 
-  Context `{em : ExcludedMiddle} `{fe : Funext}.
+  Context `{fe : Funext}.
 
   (** * 1. Combinations of arrays under a derivative *)
 
@@ -131,3 +137,5 @@ Section IteratedDirectional.
   Qed.
 
 End IteratedDirectional.
+
+End Classical.

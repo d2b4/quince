@@ -27,6 +27,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics.
 From Quince.Hierarchy Require Import List FinSets Notations CRingTactic.
 From Quince.Reals Require Import Axioms.
@@ -40,6 +41,11 @@ From Quince.Tensor Require Import TensorArray JacobianArray Backprop
 
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 (** * 4. The backward pass is the vector-Jacobian product with the Jacobian *)
 
 (** The backward pass weighs the coordinates' gradients by the seed. *)
@@ -189,3 +195,5 @@ Section Jacobian.
 
 
 End Jacobian.
+
+End Classical.

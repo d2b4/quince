@@ -16,6 +16,7 @@
 
     License: MIT (this repository's LICENSE). *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics.
 From Quince.Hierarchy Require Import Notations Field CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Archimedean.
@@ -23,6 +24,11 @@ From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences LimitAlgebra Complex ComplexModulus.
 From Quince.Complex Require Import CLimit.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Local bounds and products *)
 
@@ -105,3 +111,5 @@ Proof.
   - assert (e2 : forall k : R, 0 < k -> k * eps / k = eps) by (intros k pk; cfield_lra).
     exact (Rlt_rewrite_r (e2 _ Pk) (Rmult_lt_compat_r _ _ _ (Rinv_pos _ Pk) Hb)).
 Qed.
+
+End Classical.

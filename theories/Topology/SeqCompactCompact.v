@@ -38,6 +38,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import List Notations Subsets Projective.
 From Quince.Reals Require Import Axioms Derived Archimedean.
@@ -48,6 +49,11 @@ From Quince.Topology Require Import Space Metric MetricLimit Compact CompleteMet
 
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Choice along a finite list *)
 
@@ -68,7 +74,7 @@ Qed.
 
 Section SeqCompactCompact.
 
-  Context `{Funext} `{ExcludedMiddle} {X : Type} (d : X -> X -> R) `{!IsMetric d}.
+  Context `{Funext} {X : Type} (d : X -> X -> R) `{!IsMetric d}.
 
   #[local] Instance open_X : Open X := open_metric d.
 
@@ -229,3 +235,5 @@ Example greedy_one {X : Type} (d : X -> X -> R) (K : X -> HProp) (e : R)
   (f : forall l : list X, (forall y, InList y l -> K y)
                          -> {x : X & (K x * forall y, InList y l -> e ≤ d y x)%type})
   : (greedy d K e f 1).1 = greedy_pt d K e f 0 :: nil := idpath.
+
+End Classical.

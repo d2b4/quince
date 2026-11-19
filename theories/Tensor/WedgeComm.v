@@ -18,6 +18,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Spaces.Nat.Core.
 From Quince.Hierarchy Require Import FinSets Notations Ring CRingTactic.
 From Quince.Reals Require Import Axioms Pow.
@@ -28,6 +29,11 @@ From Quince.Analysis Require Import TaylorPoly.
 From Quince.Tensor Require Import Wedge BlockSign.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Exchanging the two blocks *)
 
@@ -98,3 +104,5 @@ Section Examples.
   Proof. rewrite wedge_alt_comm. cbn. cring_paths. Qed.
 
 End Examples.
+
+End Classical.

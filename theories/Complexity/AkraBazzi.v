@@ -27,6 +27,7 @@
 
     License: MIT (this repository's LICENSE). *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Notations RangeSum CRingTactic.
 From Quince.Reals Require Import Axioms Derived Inequalities MinMax.
@@ -35,6 +36,11 @@ From Quince.Analysis Require Import Exp Ln Rpower Integral IntegralLinear Integr
 From Quince.Complexity Require Import AkraBazziExponent.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. The bound *)
 
@@ -146,3 +152,5 @@ Lemma ab_sum_scale (k : nat) (a b : nat -> R) (p : R) (hp : ab_sum k a b p = 1) 
 Proof.
   rewrite <- sum_range_mult_r. change (ab_sum k a b p * Q = Q). rewrite hp. exact (Rmult_1_l Q).
 Qed.
+
+End Classical.

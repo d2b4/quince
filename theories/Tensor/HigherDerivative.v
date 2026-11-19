@@ -20,6 +20,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import List ListTheory FinSets Operations
   Notations Orders.
@@ -34,6 +35,11 @@ From Quince.Tensor Require Import Shape TensorArray Multilinear MultilinearExpan
 
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. The derivative form of order [k] *)
 
@@ -80,7 +86,7 @@ End DerivativeForm.
 
 Section Symmetry.
 
-  Context `{em : ExcludedMiddle} `{fe : Funext}.
+  Context `{fe : Funext}.
 
   (** With continuous partials of order at most [K], the derivative
       form of order [p + 2 + k ≤ K] is unchanged by exchanging the
@@ -98,3 +104,5 @@ Section Symmetry.
   Qed.
 
 End Symmetry.
+
+End Classical.

@@ -31,6 +31,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Truncations.Core.
 From Quince.Hierarchy Require Import List ListTheory Notations Subsets.
 From Quince.Reals Require Import Axioms.
@@ -40,6 +41,11 @@ From Quince.Topology Require Import Space Metric Compact MetricCompact.
 
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** A point listed by the first projection of a list of points of [K]
     is in [K]. *)
@@ -154,3 +160,5 @@ Example uniformly_continuous_at {X Y : Type} (dX : X -> X -> R) (dY : Y -> Y -> 
 (** The identity of a metric space is uniformly continuous, with [δ = e]. *)
 Example uniformly_continuous_id {X : Type} (d : X -> X -> R) : uniformly_continuous d d idmap
   := fun e p => tr (e; (p, fun x y b => b)).
+
+End Classical.

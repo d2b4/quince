@@ -37,6 +37,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import FinSets FinSnoc Notations Subsets.
 From Quince.Combinatorics Require Import FiniteTypes.
@@ -46,6 +47,11 @@ From Quince.Topology Require Import Space Metric MetricLimit RealMetric Compact 
   CompactInterval SupMetric ProductTopology CompactProduct.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Compactness along equal subsets *)
 
@@ -94,7 +100,7 @@ Section Box.
 
   (** * 3. Boxes are compact *)
 
-  Theorem compact_box `{ExcludedMiddle} (n : nat) (a b : Fin n -> R) : IsCompact (vec_box a b).
+  Theorem compact_box (n : nat) (a b : Fin n -> R) : IsCompact (vec_box a b).
   Proof.
     induction n as [| n IH].
     - refine (compact_ext _ _ (compact_point (fun i : Fin 0 => Empty_rec i)) _ _).
@@ -123,7 +129,7 @@ Section Box.
     destruct (Rdist_lt_bounds _ _ _ hi). split; linarith.
   Qed.
 
-  Theorem heine_borel `{ExcludedMiddle} (n : nat) (K : (Fin n -> R) -> HProp)
+  Theorem heine_borel (n : nat) (K : (Fin n -> R) -> HProp)
     : IsCompact K <-> closed K * vec_bounded K.
   Proof.
     split.
@@ -148,3 +154,5 @@ Example vec_snoc_last `{Funext} (n : nat) (x : Fin n -> R) (t : R)
 Example vec_snoc_init `{Funext} (n : nat) (x : Fin n -> R) (t : R) (i : Fin n)
   : vec_snoc (x, t) (inl i) = x i
   := idpath.
+
+End Classical.

@@ -29,6 +29,7 @@
 
     License: MIT (this repository's LICENSE). *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
 From Quince.Combinatorics Require Import NatDivModLaws DigitCount.
 From Quince.Hierarchy Require Import Notations RangeSum CRingTactic CFieldTactic.
@@ -38,6 +39,11 @@ From Quince.Analysis Require Import Exp Ln RealPower.
 From Quince.Complexity Require Import Asymptotic DivideConquer MasterTheorem.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. The digit form *)
 
@@ -178,3 +184,5 @@ Proof.
   refine (big_o_trans _ _ _ hO _).
   rewrite <- er. exact (snd (pow_digits_theta r (exp_pos _) b hb)).
 Qed.
+
+End Classical.

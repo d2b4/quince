@@ -19,6 +19,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core.
 From Quince.Hierarchy Require Import Notations Subsets CFieldTactic.
 From Quince.Reals Require Import Axioms Order Inequalities Abs Dist.
@@ -28,9 +29,14 @@ From Quince.Topology Require Import Space Metric RealMetric RealContinuous RealS
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 Section RealSpaceMult.
 
-  Context `{Univalence} {X : Type} `{IsTopology X}.
+  Context {X : Type} `{IsTopology X}.
 
   #[local] Existing Instance open_R.
 
@@ -101,6 +107,8 @@ Section RealSpaceMult.
 End RealSpaceMult.
 
 (** On [R] itself, the absolute value is continuous. *)
-Example continuous_space_abs_R `{Univalence}
+Example continuous_space_abs_R
   : IsContinuous (fun t : R => Rabs t)
   := continuous_space_abs idmap continuous_idmap.
+
+End Classical.

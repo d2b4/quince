@@ -51,6 +51,7 @@
 
     License: MIT (this repository's LICENSE). *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Notations RangeSum CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities MinMax Archimedean Abs.
@@ -60,6 +61,11 @@ From Quince.Complexity Require Import Asymptotic AkraBazziExponent LeightonLemma
   AkraBazziPerturbedSteps AkraBazzi.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 Section Perturbed.
   Context (k : nat) (a b : nat -> R) (h : nat -> R -> R) (p : R) (g T G phi : R -> R)
@@ -229,3 +235,5 @@ End Perturbed.
 Example perturbed_unperturbed (b x p : R) (hb : 0 < b) (hx : 0 < x)
   : Rpower b p * Rpower x p * (1 + 0) = Rpower (b * x + 0) p * (1 + 0).
 Proof. rewrite !Rplus_0_r, (Rpower_mult_base b x p hb hx). reflexivity. Qed.
+
+End Classical.

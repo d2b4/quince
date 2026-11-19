@@ -34,6 +34,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle
   Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations OrderedSquares Projective CRingTactic CFieldTactic.
@@ -45,6 +46,11 @@ From Quince.Topology Require Import Space Metric Compact CompleteMetric ClosedLi
   Hilbert Parallelogram NearestPoint DistSet.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Points near the infimum are near each other *)
 
@@ -74,7 +80,7 @@ Section Approx.
       as eb.
     refine (Rle_rewrite_r (_ : 2 * 2 * (rho * a) + 2 * 2 * (rho * b) + 2 * a + 2 * b = _) _).
     - cring_paths.
-    - clear -ma mb hm hz hz' ha2 hb2 ea eb. linarith.
+    - clear - lem ua ma mb hm hz hz' ha2 hb2 ea eb. linarith.
   Qed.
 
   (** The bound of [approx_close] at [a = 1 / (m + 1)] and [b = 1 / (n + 1)] falls below
@@ -119,7 +125,7 @@ End Approx.
 
 Section Exists.
 
-  Context `{Funext} `{ExcludedMiddle} `{HasTrChoice 0 nat} {V : Type}
+  Context `{Funext} `{HasTrChoice 0 nat} {V : Type}
     `{Plus V, Zero V, Neg V, Scalar R V} (ip : V -> V -> R) `{!IsHilbert V ip}.
 
   #[local] Instance open_V : Open V := open_metric (inner_dist ip).
@@ -152,3 +158,5 @@ Section Exists.
   Qed.
 
 End Exists.
+
+End Classical.

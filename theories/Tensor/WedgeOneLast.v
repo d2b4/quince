@@ -20,6 +20,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import FinSets FinNat Operations Notations Monoid Ring
   FinTranspose FinEquiv CRingTactic CFieldTactic.
@@ -31,6 +32,11 @@ From Quince.Analysis Require Import TaylorPoly.
 From Quince.Tensor Require Import Multilinear Alternating Wedge PermExtend.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Signs of extensions and transpositions *)
 
@@ -107,3 +113,5 @@ Section Transposition.
   Qed.
 
 End Transposition.
+
+End Classical.

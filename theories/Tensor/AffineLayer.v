@@ -30,6 +30,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics.
 From Quince.Hierarchy Require Import List FinSets Notations CRingTactic.
 From Quince.Reals Require Import Axioms.
@@ -41,6 +42,11 @@ From Quince.Tensor Require Import Shape TensorArray ArrayGradient VectorBackprop
 
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. The affine layer *)
 
@@ -183,3 +189,5 @@ Section Layer.
   Proof. rewrite array_descent_step. reflexivity. Qed.
 
 End Layer.
+
+End Classical.

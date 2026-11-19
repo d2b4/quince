@@ -26,6 +26,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Notations Subsets.
 From Quince.Reals Require Import Axioms Derived Abs Dist.
@@ -34,9 +35,14 @@ From Quince.Topology Require Import Space Metric RealMetric Compact RealContinuo
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 Section MetricClosed.
 
-  Context `{Funext} `{ExcludedMiddle} {X : Type} (d : X -> X -> R) `{!IsMetric d}.
+  Context `{Funext} {X : Type} (d : X -> X -> R) `{!IsMetric d}.
 
   #[local] Instance open_X : Open X := open_metric d.
   #[local] Existing Instance open_R.
@@ -151,3 +157,5 @@ Example closed_sublevel_R `{Funext} (c : R)
 Example closed_superlevel_R `{Funext} (c : R)
   : closed (H0 := open_R) (fun x : R => Build_HProp (c ≤ x))
   := closed_superlevel Rdist idmap continuous_idmap c.
+
+End Classical.

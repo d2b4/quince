@@ -27,6 +27,7 @@
 
     License: MIT (this repository's LICENSE). *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Notations RangeSum CRingTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities MinMax.
@@ -35,6 +36,11 @@ From Quince.Analysis Require Import Rpower Integral IntegralAdditive.
 From Quince.Complexity Require Import AkraBazziExponent LeightonLemma LeightonLemma2 AkraBazzi.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 #[local] Set Default Proof Using "All".
 
@@ -263,3 +269,5 @@ Section Perturbed.
   Qed.
 
 End Perturbed.
+
+End Classical.

@@ -38,6 +38,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import List ListTheory FinSets Operations
   Notations Orders.
@@ -50,6 +51,11 @@ From Quince.Tensor Require Import Shape TensorArray IteratedPartials.
 
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Iterated partials on an open set *)
 
@@ -114,7 +120,7 @@ Qed.
 
 Section Swap.
 
-  Context `{em : ExcludedMiddle} `{fe : Funext}.
+  Context `{fe : Funext}.
 
   (** At the front: Schwarz's theorem on a ball inside [U]. *)
   Lemma partials_swap_front_on {n : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
@@ -158,7 +164,7 @@ End Swap.
 
 Section Symmetric.
 
-  Context `{em : ExcludedMiddle} `{fe : Funext}.
+  Context `{fe : Funext}.
 
   (** The array of partials of order [p + 2 + k ≤ K] at a point of [U]
       is fixed by the transposition of its indices [p] and [p + 1]. *)
@@ -200,7 +206,7 @@ End Symmetric.
     ones on [U]. *)
 Section Full.
 
-  Context `{em : ExcludedMiddle} `{fe : Funext}.
+  Context `{fe : Funext}.
 
   Theorem partials_swap {n : nat} (K : nat) (f : fvec (R := R) n -> R)
     (P : list (Fin n) -> fvec (R := R) n -> R) (hP : IsIteratedPartials K f P)
@@ -236,3 +242,5 @@ Section Full.
   Proof. exact (partials_array_at_symmetric K f P hP hc 0 k hl y). Qed.
 
 End Full.
+
+End Classical.

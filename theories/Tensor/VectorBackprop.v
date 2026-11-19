@@ -33,6 +33,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics.
 From Quince.Hierarchy Require Import FinSets Notations.
 From Quince.Reals Require Import Axioms.
@@ -43,6 +44,11 @@ From Quince.Tensor Require Import TensorArray JacobianArray Backprop.
 
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 (** * 1. Vector expressions *)
 
 Inductive vexpr (n : nat) : nat -> Type :=
@@ -54,13 +60,13 @@ Inductive vexpr (n : nat) : nat -> Type :=
   | vx_map {m : nat} : Primitive -> vexpr n m -> vexpr n m
   | vx_sum {m : nat} : vexpr n m -> vexpr n 1.
 
-Arguments vx_input {n}.
-Arguments vx_const {n m} c.
-Arguments vx_matvec {n m k} A u.
-Arguments vx_add {n m} u v.
-Arguments vx_hadamard {n m} u v.
-Arguments vx_map {n m} p u.
-Arguments vx_sum {n m} u.
+#[global] Arguments vx_input {n}.
+#[global] Arguments vx_const {n m} c.
+#[global] Arguments vx_matvec {n m k} A u.
+#[global] Arguments vx_add {n m} u v.
+#[global] Arguments vx_hadamard {n m} u v.
+#[global] Arguments vx_map {n m} p u.
+#[global] Arguments vx_sum {n m} u.
 
 (** * 2. Evaluation, the backward pass and the forward pass *)
 
@@ -199,3 +205,5 @@ Proof.
   - rewrite IHu. reflexivity.
   - rewrite sx_sum_fin_eval. apply sum_fin_ext; intro l. exact (IHu l).
 Qed.
+
+End Classical.

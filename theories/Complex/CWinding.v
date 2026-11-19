@@ -19,6 +19,7 @@
 
     License: MIT (this repository's LICENSE). *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import List Notations Field CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Archimedean.
@@ -29,8 +30,12 @@ From Quince.Complex Require Import CLimit CLimitAlgebra CDerivative CDerivativeR
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 Section Winding.
-  Context `{ExcludedMiddle}.
 
   (** * 1. Points of the circle are away from the points inside *)
 
@@ -260,9 +265,11 @@ Section Winding.
   Qed.
 End Winding.
 
-Example winding_circle_at_center `{ExcludedMiddle} (c : C) (r : R) (hr : 0 < r)
+Example winding_circle_at_center (c : C) (r : R) (hr : 0 < r)
   : has_path_integral (fun z => / (z - c)) (Ccircle c r) (Ccircle' r) 0 (2 * pi)
       (C_of_R (2 * pi) * Ci).
 Proof.
   refine (winding_circle c c r _). rewrite Cmod_sub_self. exact hr.
 Qed.
+
+End Classical.

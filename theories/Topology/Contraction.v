@@ -30,6 +30,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Notations CRingTactic.
 From Quince.Reals Require Import Axioms Derived Inequalities Abs Dist Pow.
@@ -38,6 +39,11 @@ From Quince.Topology Require Import Space FilterConstructions FilterLimit Metric
   RealMetric CompleteMetric.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Contractions *)
 
@@ -231,3 +237,5 @@ Proof.
   - unfold half_plus_one. pose proof (Rhalf_sum 1) as h.
     refine (concat _ (concat (ap (fun t => t + 1) h) _)); cring_paths.
 Qed.
+
+End Classical.

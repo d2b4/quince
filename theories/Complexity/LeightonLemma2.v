@@ -18,6 +18,7 @@
 
     License: MIT (this repository's LICENSE). *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import Notations CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities MinMax.
@@ -26,6 +27,11 @@ From Quince.Analysis Require Import Rpower Integral IntegralLinear.
 From Quince.Complexity Require Import LeightonLemma.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** Leighton's Lemma 2 for one window [[y, x]] with [β x ≤ y ≤ β' x],
     with its explicit constants. *)
@@ -72,3 +78,5 @@ Proof.
   - refine (Rle_trans _ _ _ (Rle_of_eq _ _ _) lo'). cfield_lra.
   - refine (Rle_trans _ _ _ hi' (Rle_of_eq _ _ _)). cfield_lra.
 Qed.
+
+End Classical.

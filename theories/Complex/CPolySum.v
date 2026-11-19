@@ -12,6 +12,7 @@
 
     License: MIT (this repository's LICENSE). *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Colimits.Quotient Spaces.Nat.Core.
 From Quince.Hierarchy Require Import List Notations Ring RangeSum Power
   CRingTactic.
@@ -21,6 +22,11 @@ From Quince.Algebra Require Import RingHom Polynomial PolyList PolyEval
   PolyDegree.
 From Quince.Analysis Require Import Complex ComplexModulus.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. A polynomial as a sum of terms *)
 
@@ -116,3 +122,5 @@ Proof.
       rewrite Z.
       pose proof (Cmod_triangle (sum_range g n - g k) (g n)). linarith.
 Qed.
+
+End Classical.

@@ -13,6 +13,7 @@
 
     License: MIT (this repository's LICENSE). *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Truncations.Core Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Notations CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities.
@@ -21,6 +22,11 @@ From Quince.Analysis Require Import Sequences LimitAlgebra LimitOrder Complex Co
   ComplexCauchy.
 From Quince.Complex Require Import CSegment.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. A ball on one side of a line *)
 
@@ -95,3 +101,5 @@ Proof.
   - transitivity ((bx * cy - by_ * cx) * / k); [cring_paths |].
     rewrite <- ek. exact (Rinv_l k nk).
 Qed.
+
+End Classical.

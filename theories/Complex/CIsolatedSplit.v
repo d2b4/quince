@@ -20,6 +20,7 @@
 
     License: MIT (this repository's LICENSE). *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import List Notations Field CRingTactic.
 From Quince.Reals Require Import Axioms Derived Inequalities Archimedean Abs.
@@ -32,9 +33,13 @@ From Quince.Complex Require Import CLimit CDerivative CIntegral CPathIntegral CC
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 Section Isolated.
 
-  Context `{ExcludedMiddle}.
 
   (** * 1. The Laurent coefficients *)
 
@@ -195,3 +200,5 @@ Section Isolated.
   Qed.
 
 End Isolated.
+
+End Classical.

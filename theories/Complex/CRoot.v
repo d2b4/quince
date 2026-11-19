@@ -23,6 +23,7 @@
 
     License: MIT (this repository's LICENSE). *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Spaces.Nat.Core.
 From Quince.Hierarchy Require Import List Operations Notations Monoid Ring
   Field DecField OrderedRing OrderedField Power CRingTactic CFieldTactic.
@@ -36,6 +37,11 @@ From Quince.Combinatorics Require Import NatDouble.
 From Quince.Complex Require Import CPolyBound CSqrt COddRoot.
 Local Open Scope list_scope.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 #[local] Instance C_mult_commonoid : IsCommutativeMonoid (A := C) mult one
   := iscommutativemonoid_mult_iscommutativering.
@@ -266,3 +272,5 @@ Proof.
     assert (a : (S (S (j + j)) = S j + S j)%nat) by exact (ap S (nat_add_succ_r j j)^).
     rewrite a, npow_add, p. exact q.
 Qed.
+
+End Classical.

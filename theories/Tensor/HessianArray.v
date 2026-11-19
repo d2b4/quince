@@ -25,6 +25,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import List Notations.
 From Quince.Reals Require Import Axioms Abs.
@@ -37,6 +38,11 @@ From Quince.Tensor Require Import TensorArray Contraction JacobianArray.
 
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. The pairing and the quadratic form as contractions *)
 
@@ -81,7 +87,7 @@ End Hessian.
 
 Section Symmetric.
 
-  Context `{em : ExcludedMiddle} `{fe : Funext}.
+  Context `{fe : Funext}.
 
   (** Schwarz's theorem: with continuous second partials near [x], the
       Hessian array is fixed by exchanging its two indices. *)
@@ -113,3 +119,5 @@ Section Symmetric.
   Proof. exact (taylor2 f x D H r pr hD hH hc). Qed.
 
 End Symmetric.
+
+End Classical.

@@ -20,6 +20,7 @@
 
     License: MIT (this repository's LICENSE). *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import Operations Notations Monoid Ring Power
   CRingTactic.
@@ -28,6 +29,11 @@ From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Complex ComplexModulus ComplexSeries.
 From Quince.Complex Require Import CDerivative CDerivativeRational.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. The remainder *)
 
@@ -92,3 +98,5 @@ Proof.
     { rewrite pow_S. cring_paths. }
     rewrite e. linarith.
 Qed.
+
+End Classical.

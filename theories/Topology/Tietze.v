@@ -33,6 +33,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle
   Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Notations DependentChoice CRingTactic.
@@ -43,6 +44,11 @@ From Quince.Topology Require Import Space Compact ContinuousMap RealMetric Norma
   UrysohnStages RealSpace Subspace TietzeStep.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Triangle inequalities *)
 
@@ -79,7 +85,7 @@ Qed.
 
 Section TietzeLimit.
 
-  Context `{Univalence} `{ExcludedMiddle} {X : Type} `{IsTopology X} (u : nat -> X -> R)
+  Context {X : Type} `{IsTopology X} (u : nat -> X -> R)
     (step : forall n x, Rabs (u (S n) x - u n x) ≤ tietze_bound n / 3).
 
   #[local] Existing Instance open_R.
@@ -133,7 +139,7 @@ End TietzeLimit.
 
 Section Tietze.
 
-  Context `{PropResizing} `{Univalence} `{ExcludedMiddle} {X : Type} `{IsTopology X}
+  Context `{PropResizing} {X : Type} `{IsTopology X}
     (A : X -> HProp) (cA : closed A) (f : {x : X & A x} -> R).
 
   #[local] Instance open_A : Open {x : X & A x} := open_sub A.
@@ -228,3 +234,5 @@ Section Tietze.
   Qed.
 
 End Tietze.
+
+End Classical.

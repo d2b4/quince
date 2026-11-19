@@ -21,6 +21,7 @@
 
     License: MIT (this repository's LICENSE). *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
 From Quince.Hierarchy Require Import List Notations Field DecField Power
   CRingTactic CFieldTactic.
@@ -30,6 +31,11 @@ From Quince.Analysis Require Import Sequences PowLimit Radius Complex ComplexMod
   ComplexSeries ComplexPowerSeries.
 From Quince.Complex Require Import CLimit CDerivative CSeriesAlgebra CPowerDerivative CAnalyticDeriv.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. A series with its first coefficient removed *)
 
@@ -223,3 +229,5 @@ Qed.
 Example C_ps_center_const (a : C) (l : C)
   (h : C_infinite_sum (C_ps_term (fun _ => a) 0) l) : l = a.
 Proof. exact (C_ps_center _ l h). Qed.
+
+End Classical.

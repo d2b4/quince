@@ -35,6 +35,7 @@
 
     License: MIT (this repository's LICENSE). *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Notations RangeSum CFieldTactic.
 From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities.
@@ -44,6 +45,11 @@ From Quince.Complexity Require Import Asymptotic AkraBazziExponent LeightonLemma
   AkraBazziPerturbed.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. The window *)
 
@@ -164,3 +170,5 @@ Section AkraBazzi.
   Qed.
 
 End AkraBazzi.
+
+End Classical.

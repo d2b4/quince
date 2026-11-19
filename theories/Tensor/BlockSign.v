@@ -19,6 +19,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Spaces.Nat.Core.
 From Quince.Hierarchy Require Import FinSets Operations Notations Monoid Power CRingTactic.
 From Quince.Reals Require Import Axioms Pow.
@@ -27,6 +28,11 @@ From Quince.Algebra Require Import SymmetricGroup Sign PairSums.
 From Quince.LinearAlgebra Require Import PermSum.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. The block exchange and conjugation *)
 
@@ -237,3 +243,5 @@ Section Examples.
   Example sign_fin_add_block_2_3 : sign (fin_add_block 2 3) = false := idpath.
 
 End Examples.
+
+End Classical.

@@ -21,6 +21,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Spaces.Nat.Core.
 From Quince.Hierarchy Require Import FinSets Operations Notations CRingTactic.
 From Quince.Reals Require Import Axioms.
@@ -30,6 +31,11 @@ From Quince.Analysis Require Import TaylorPoly.
 From Quince.Tensor Require Import Multilinear Alternating Wedge.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Reindexing along paths of sizes *)
 
@@ -168,3 +174,5 @@ Section AlternatingClosure.
   Proof. destruct p. exact _. Qed.
 
 End AlternatingClosure.
+
+End Classical.

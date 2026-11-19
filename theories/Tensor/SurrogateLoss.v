@@ -35,6 +35,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics.
 From Quince.Hierarchy Require Import List Operations Notations CRingTactic.
 From Quince.Reals Require Import Axioms Order.
@@ -44,6 +45,11 @@ From Quince.Tensor Require Import StochasticGraph.
 
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 Section SurrogateLoss.
 
@@ -132,3 +138,5 @@ Section Examples.
     := idpath.
 
 End Examples.
+
+End Classical.

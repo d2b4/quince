@@ -15,6 +15,7 @@
 
     License: MIT (this repository's LICENSE). *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics ExcludedMiddle.
 From Quince.Hierarchy Require Import List Notations CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities MinMax.
@@ -25,8 +26,12 @@ From Quince.Complex Require Import CLimit CDerivative CIntegral CPathIntegral CP
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 Section Split.
-  Context `{ExcludedMiddle}.
 
   (** * 1. Reversing, splitting, collinear points *)
 
@@ -192,3 +197,5 @@ Section Split.
              (fun t _ _ => hF _) (fun t _ _ => C_limit_const k _)).
   Qed.
 End Split.
+
+End Classical.

@@ -15,6 +15,7 @@
 
     License: MIT (this repository's LICENSE). *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Notations CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Archimedean.
@@ -22,6 +23,11 @@ From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences Complex ComplexModulus ComplexCauchy.
 From Quince.Complex Require Import CLimit CSegment CTriangle.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Halving *)
 
@@ -73,7 +79,7 @@ Qed.
 (** * 2. The nested triangles *)
 
 Section Nested.
-  Context `{ExcludedMiddle} (f : C -> C) (X : C -> Type)
+  Context (f : C -> C) (X : C -> Type)
     (conv : forall a b t, X a -> X b -> 0 ≤ t -> t ≤ 1 -> X (Csegment a b t))
     (hc : forall z, X z -> C_continuous_at f z).
 
@@ -188,3 +194,4 @@ Section Nested.
   Qed.
 End Nested.
 
+End Classical.

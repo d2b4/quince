@@ -17,6 +17,7 @@
 
     License: MIT (this repository's LICENSE). *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import List Notations Monoid Ring Field Power
   CRingTactic CFieldTactic.
@@ -28,8 +29,13 @@ From Quince.Complex Require Import CDerivative CDerivativeRational CPath CPathIn
   CIntegral CCoefficient CWinding CIntegralFormula CPolyBound.
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 Section Fta.
-  Context `{ExcludedMiddle} `{Funext}.
+  Context `{Funext}.
 
   (** * 1. The reciprocal of a polynomial with no root *)
 
@@ -115,3 +121,5 @@ Section Fta.
     exact (Rlt_irrefl _ (Rle_lt_trans _ _ _ E S)).
   Qed.
 End Fta.
+
+End Classical.

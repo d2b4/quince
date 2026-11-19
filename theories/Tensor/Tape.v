@@ -33,6 +33,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics.
 From Quince.Hierarchy Require Import FinSets FinSnoc Notations CRingTactic.
 From Quince.Reals Require Import Axioms.
@@ -43,6 +44,11 @@ From Quince.Tensor Require Import Backprop.
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 (** * 1. Tapes *)
 
 (** Steps over [k] slots, then the output slot. *)
@@ -50,8 +56,8 @@ Inductive tape (k : nat) : Type :=
   | tp_out : Fin k -> tape k
   | tp_step : sexpr k -> tape k.+1 -> tape k.
 
-Arguments tp_out {k} i.
-Arguments tp_step {k} s t.
+#[global] Arguments tp_out {k} i.
+#[global] Arguments tp_step {k} s t.
 
 Section Tape.
 
@@ -215,3 +221,5 @@ Section Tape.
   Qed.
 
 End Tape.
+
+End Classical.

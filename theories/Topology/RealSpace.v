@@ -25,6 +25,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Notations Subsets.
 From Quince.Reals Require Import Axioms Abs Dist.
@@ -33,11 +34,16 @@ From Quince.Topology Require Import Space Metric RealMetric RealContinuous DistS
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 #[local] Existing Instance open_R.
 
 Section RealSpace.
 
-  Context `{Univalence} {X : Type} `{IsTopology X}.
+  Context {X : Type} `{IsTopology X}.
 
   (** * 1. Continuity from strict level sets *)
 
@@ -113,7 +119,7 @@ Section RealSpace.
   (** Badzioch's Proposition 11.6, with one [n] for each [e]: if [f n] is within [e] of [f]
       everywhere, [{f n < a - e}] lies in [{f < a}]. The bound is resized so that the
       index of the union is a small type. *)
-  Lemma continuous_uniform_lim `{ExcludedMiddle} (fn : nat -> X -> R)
+  Lemma continuous_uniform_lim (fn : nat -> X -> R)
     (cf : forall n, IsContinuous (fn n)) (f : X -> R)
     (h : forall e, 0 < e -> merely {n : nat & forall x, Rabs (fn n x - f x) < e})
     : IsContinuous f.
@@ -145,6 +151,8 @@ Section RealSpace.
 End RealSpace.
 
 (** On [R] itself, a level set of the identity is a ray. *)
-Example open_level_lt_R `{Univalence} (a : R)
+Example open_level_lt_R (a : R)
   : is_open (fun y : R => Build_HProp (y < a))
   := open_level_lt idmap continuous_idmap a.
+
+End Classical.

@@ -25,12 +25,18 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Notations Subsets DependentChoice.
 From Quince.Combinatorics Require Import NatDouble ChoiceBelow.
 From Quince.Topology Require Import Space Compact Normal Dyadic.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. The stages *)
 
@@ -39,7 +45,7 @@ Definition dyadic_stage (X : Type) : Type := (nat -> X -> HProp) * (nat -> X -> 
 
 Section Stages.
 
-  Context `{Univalence} `{ExcludedMiddle} {X : Type} `{IsTopology X}.
+  Context {X : Type} `{IsTopology X}.
 
   (** At level [n] the opens are separated in turn and the whole space past [2^n]. *)
   Definition dyadic_stage_good (n : nat) (s : dyadic_stage X) : Type
@@ -142,7 +148,7 @@ End Stages.
 
 Section Sequence.
 
-  Context `{Univalence} `{ExcludedMiddle} {X : Type} `{IsTopology X}.
+  Context {X : Type} `{IsTopology X}.
 
   (** Level zero: [U] around [A], then the complement of [B], then the whole space. *)
   Definition dyadic_stage_zero (U V B : X -> HProp) : dyadic_stage X
@@ -196,3 +202,5 @@ Section Sequence.
   Qed.
 
 End Sequence.
+
+End Classical.

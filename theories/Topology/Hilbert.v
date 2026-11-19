@@ -31,6 +31,7 @@
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Truncations.Core.
 From Quince.Hierarchy Require Import FinSets Operations Notations CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Dist.
@@ -42,6 +43,11 @@ From Quince.Topology Require Import Space Filter FilterConstructions Metric Metr
   CompleteMetric InnerNorm.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Hilbert spaces *)
 
@@ -118,3 +124,5 @@ Section Rn.
 End Rn.
 
 Example ishilbert_plane `{Funext} : IsHilbert (fvec (R := R) 2) dot := _.
+
+End Classical.

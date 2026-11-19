@@ -27,6 +27,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Notations CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Positivity Derived Ring Order Inequalities Abs AbsTriangle Dist
@@ -37,6 +38,11 @@ From Quince.Topology Require Import FilterConstructions.
 From Quince.Complexity Require Import Asymptotic.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Little [o] against big [O] *)
 
@@ -181,3 +187,5 @@ Qed.
 (** A multiple of [o(g)] is [o(g)] (Lemma 14.7.2, (14.29)). *)
 Lemma little_o_scal (c : R) (f g : nat -> R) : little_o f g -> little_o (fun n => c * f n) g.
 Proof. exact (big_o_little_o_trans _ _ _ (big_o_scal_l c f)). Qed.
+
+End Classical.

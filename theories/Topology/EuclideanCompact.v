@@ -34,6 +34,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import FinSets Notations OrderedRing OrderedField DecField Subsets CRingTactic.
 From Quince.Reals Require Import Axioms Derived Inequalities AbsTriangle MinMax Dist.
@@ -46,6 +47,11 @@ From Quince.Topology Require Import Space Metric RealMetric InnerNorm Hilbert Su
   Compact MetricCompact CompactBox.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 #[local] Existing Instance isinnerproduct_dot.
 
@@ -166,7 +172,7 @@ Proof. intros I U oU c. exact (cK I U (fun i => h _ (oU i)) c). Qed.
 
 (** * 4. Heine-Borel for the Euclidean metric *)
 
-Theorem heine_borel_euclid `{Funext} `{ExcludedMiddle} (n : nat) (K : fvec (R := R) n -> HProp)
+Theorem heine_borel_euclid `{Funext} (n : nat) (K : fvec (R := R) n -> HProp)
   : @IsCompact _ (open_metric (inner_dist dot)) K
     <-> @closed _ _ (open_metric (inner_dist dot)) K
         * merely {M : R & subset K (ball (inner_dist dot) (fun _ => 0) M)}.
@@ -187,3 +193,5 @@ Qed.
 Example open_sup_ball `{Funext} (n : nat) (x : fvec (R := R) n) (r : R)
   : @is_open _ (open_metric (inner_dist dot)) (ball sup_dist x r)
   := fst (open_sup_iff_inner _) (open_ball sup_dist x r).
+
+End Classical.

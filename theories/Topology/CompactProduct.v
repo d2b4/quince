@@ -29,6 +29,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core.
 From Quince.Hierarchy Require Import List ListTheory Notations Subsets.
 From Quince.Combinatorics Require Import ListConcat.
@@ -38,6 +39,11 @@ From Quince.Topology Require Import Space ProductTopology Metric Compact MetricC
 
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. The max metric *)
 
@@ -128,3 +134,5 @@ End Tube.
 Example max_dist_at {X Y : Type} (dX : X -> X -> R) (dY : Y -> Y -> R) (x x' : X) (y y' : Y)
   : max_dist dX dY (x, y) (x', y') = Rmax (dX x x') (dY y y')
   := idpath.
+
+End Classical.

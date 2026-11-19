@@ -26,6 +26,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Notations DependentChoice CRingTactic.
 From Quince.Reals Require Import Axioms Derived.
@@ -36,11 +37,16 @@ From Quince.Topology Require Import Space Compact RealMetric DistSet Normal Dyad
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 (** * 1. The function of a sequence of stages *)
 
 Section DyadicInf.
 
-  Context `{Univalence} `{ExcludedMiddle} {X : Type} `{IsTopology X}
+  Context {X : Type} `{IsTopology X}
     (u : nat -> dyadic_stage X) (gu : forall n, dyadic_stage_good n (u n))
     (ru : forall n, dyadic_stage_refines (u n) (u (S n))).
 
@@ -195,7 +201,7 @@ End DyadicInf.
 
 Section Urysohn.
 
-  Context `{Univalence} `{ExcludedMiddle} {X : Type} `{IsTopology X} `{!IsNormal X}.
+  Context {X : Type} `{IsTopology X} `{!IsNormal X}.
 
   #[local] Existing Instance open_R.
 
@@ -215,3 +221,5 @@ Section Urysohn.
   Qed.
 
 End Urysohn.
+
+End Classical.

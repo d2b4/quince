@@ -23,6 +23,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Truncations.Core.
 From Quince.Hierarchy Require Import Notations Subsets.
 From Quince.Reals Require Import Axioms Inequalities Dist.
@@ -30,6 +31,11 @@ From Quince.Analysis Require Import Sequences Continuity.
 From Quince.Topology Require Import Space FilterConstructions FilterLimit Metric MetricLimit.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. [Rdist], a metric *)
 
@@ -97,3 +103,5 @@ Proof.
   exact (continuity_pt_plus (fun x => 2 * x) (fun _ => 1) x
            (continuity_pt_scal 2 (fun x => x) x (continuity_pt_id x)) (continuity_pt_const 1 x)).
 Qed.
+
+End Classical.

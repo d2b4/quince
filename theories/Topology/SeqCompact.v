@@ -32,6 +32,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import List ListTheory Notations Subsets.
 From Quince.Reals Require Import Axioms Derived Inequalities Archimedean.
@@ -43,6 +44,11 @@ From Quince.Topology Require Import Space FilterConstructions FilterLimit Metric
 
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 Section SeqCompact.
 
@@ -71,10 +77,7 @@ Section SeqCompact.
     Definition next_near (N k : nat)
       : {n : nat & ((N <= n)%nat * (d x (u n) < / INR (S k)))%type}.
     Proof.
-      refine (minimal_n _ (fun n => decidable_prod) (hx _ N (Rinv_INR_S_pos k))).
-      destruct (Rle_lt_dec (/ INR (S k)) (d x (u n))) as [l | g].
-      - right. intros g. linarith.
-      - left. exact g.
+      exact (minimal_n _ (fun n => decidable_prod) (hx _ N (Rinv_INR_S_pos k))).
     Defined. (* computes: by the search of [minimal_n] *)
 
     Fixpoint close_index (k : nat) : nat
@@ -100,7 +103,7 @@ Section SeqCompact.
 
   (** * 3. Compact subsets are sequentially compact *)
 
-  Theorem compact_cluster `{ExcludedMiddle} (K : X -> HProp) (cK : IsCompact K)
+  Theorem compact_cluster (K : X -> HProp) (cK : IsCompact K)
     (u : nat -> X) (hu : forall n, K (u n))
     : merely {x : X & (K x * is_cluster u x)%type}.
   Proof.
@@ -126,7 +129,7 @@ Section SeqCompact.
     exact (snd j.2.2.2 M (inlist_le_max _ _ (inlist_map _ l j h)) v).
   Qed.
 
-  Theorem compact_seq_compact `{ExcludedMiddle} (K : X -> HProp) (cK : IsCompact K)
+  Theorem compact_seq_compact (K : X -> HProp) (cK : IsCompact K)
     : IsSeqCompact K.
   Proof.
     intros u hu. refine (Trunc_functor (-1) _ (compact_cluster K cK u hu)).
@@ -152,7 +155,7 @@ Section SeqCompact.
     pose proof (dist_tri x (u (φ (nat_max N1 N2))) (u n)). cbn in a. linarith.
   Qed.
 
-  Theorem compact_complete `{ExcludedMiddle} (cX : IsCompact (⊤ : X -> HProp))
+  Theorem compact_complete (cX : IsCompact (⊤ : X -> HProp))
     : IsComplete d.
   Proof.
     intros u cu. refine (Trunc_functor (-1) _ (compact_seq_compact ⊤ cX u (fun _ => tt))).
@@ -184,3 +187,5 @@ Example close_index_const {X : Type} (d : X -> X -> R) `{!IsMetric d} (x : X)
   : close_index d (fun _ => x) x (is_cluster_const d x) 0
     = (next_near d (fun _ => x) x (is_cluster_const d x) 0 0).1
   := idpath.
+
+End Classical.

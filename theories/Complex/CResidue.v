@@ -15,6 +15,7 @@
 
     License: MIT (this repository's LICENSE). *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import List Notations DecField Power CRingTactic.
 From Quince.Reals Require Import Axioms Derived Inequalities MinMax.
@@ -24,9 +25,13 @@ From Quince.Complex Require Import CDerivative CIntegral CPathIntegral CCircle C
   CDiscPrimitive CCoefficient CAnalyticDeriv CPrincipalPart.
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 Section Residue.
 
-  Context `{ExcludedMiddle}.
 
   (** * 1. Poles and residues *)
 
@@ -125,3 +130,5 @@ Section Residue.
   Qed.
 
 End Residue.
+
+End Classical.

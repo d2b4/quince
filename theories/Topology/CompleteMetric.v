@@ -24,6 +24,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core Universes.HSet Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Notations.
 From Quince.Reals Require Import Axioms Derived Inequalities Dist.
@@ -32,6 +33,11 @@ From Quince.Topology Require Import Space FilterConstructions FilterLimit Metric
   RealMetric.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 Section Complete.
 
@@ -123,3 +129,5 @@ Global Instance iscomplete_R : IsComplete Rdist.
 Proof.
   intros u c. destruct (R_complete u c) as [l h]. exact (tr (l; fst (Un_cv_iff u l) h)).
 Qed.
+
+End Classical.

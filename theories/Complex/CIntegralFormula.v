@@ -21,6 +21,7 @@
 
     License: MIT (this repository's LICENSE). *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics ExcludedMiddle.
 From Quince.Hierarchy Require Import List Notations CRingTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities.
@@ -30,6 +31,11 @@ From Quince.Complex Require Import CLimit CDerivative CDerivativeRational CInteg
   CPathIntegral CCircle CDiscPrimitive CWinding.
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. The slope is differentiable off the point *)
 
@@ -68,7 +74,6 @@ Qed.
 (** * 2. The formula *)
 
 Section Formula.
-  Context `{ExcludedMiddle}.
 
   Theorem cauchy_integral_formula (f f' : C -> C) (c : C) (R0 r : R) (hrR : r < R0)
     (hf : holomorphic_on (Cdisc c R0) f f') (w : C) (hw : Cmod (w - c) < r)
@@ -104,3 +109,5 @@ Section Formula.
     rewrite Cmod_sub_self. exact hr.
   Qed.
 End Formula.
+
+End Classical.

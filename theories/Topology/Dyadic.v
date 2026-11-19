@@ -21,6 +21,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Notations CRingTactic CFieldTactic.
 From Quince.Combinatorics Require Import NatDouble.
@@ -29,6 +30,11 @@ From Quince.Analysis Require Import HalfPow.
 From Quince.Numbers Require Import Linarith.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Dyadic rationals *)
 
@@ -118,3 +124,5 @@ Proof. exact (ap (sum_rec Y e f) (fst (nat_split_double k))). Qed.
 Lemma interleave_odd {Y : Type} (e f : nat -> Y) (k : nat)
   : interleave e f (S (nat_double k)) = f k.
 Proof. exact (ap (sum_rec Y e f) (snd (nat_split_double k))). Qed.
+
+End Classical.

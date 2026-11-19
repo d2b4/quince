@@ -35,6 +35,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations OrderedRing Projective CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Order Abs.
@@ -45,6 +46,11 @@ From Quince.Topology Require Import CompleteMetric InnerNorm Hilbert OrthoProjec
   LinearFunctional.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Representing vectors are unique *)
 
@@ -119,7 +125,7 @@ End Representer.
 
 Section Riesz.
 
-  Context `{Funext} `{ExcludedMiddle} `{HasTrChoice 0 nat} {V : Type}
+  Context `{Funext} `{HasTrChoice 0 nat} {V : Type}
     `{Plus V, Zero V, Neg V, Scalar R V} (ip : V -> V -> R) `{!IsHilbert V ip}.
 
   (** The kernel's orthogonal vector: [x0] less its projection onto the
@@ -163,3 +169,5 @@ Section Riesz.
   Proof. rewrite ((riesz f bf).2 x). exact (inner_abs_le_norm ip _ _). Qed.
 
 End Riesz.
+
+End Classical.

@@ -22,6 +22,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Notations CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Dist.
@@ -31,9 +32,14 @@ From Quince.Topology Require Import Space Compact Metric RealMetric RealContinuo
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 Section MetricUrysohn.
 
-  Context `{Funext} `{ExcludedMiddle} {X : Type} (d : X -> X -> R) `{!IsMetric d}.
+  Context `{Funext} {X : Type} (d : X -> X -> R) `{!IsMetric d}.
 
   #[local] Instance open_X : Open X := open_metric d.
   #[local] Existing Instance open_R.
@@ -156,7 +162,7 @@ Section MetricUrysohn.
 End MetricUrysohn.
 
 (** On [R], the Urysohn function of [{0}] and [{1}] is [|x| / (|x| + |x - 1|)]. *)
-Example urysohn_fun_R `{Funext} `{ExcludedMiddle} (x : R)
+Example urysohn_fun_R `{Funext} (x : R)
   : urysohn_fun Rdist (fun y => Build_HProp (y = 0)) (fun y => Build_HProp (y = 1)) x
     = Rdist x 0 / (Rdist x 0 + Rdist x 1).
 Proof.
@@ -166,3 +172,5 @@ Proof.
     (dist_set_point Rdist _ 1 (fun y => (idmap, idmap)) n1 x).
   reflexivity.
 Qed.
+
+End Classical.

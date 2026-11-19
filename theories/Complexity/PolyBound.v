@@ -23,11 +23,17 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
 From Quince.Combinatorics Require Import ChoiceBelow.
 From Quince.Complexity Require Import Asymptotic AsymptoticSmall.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. The largest value below a bound
 
@@ -167,3 +173,5 @@ Proof.
   refine (nat_add_monotone (nat_mul_l_monotone c1 (nat_pow_l_monotone _ (leq_add_r _ _)))
             (nat_mul_l_monotone c2 (nat_pow_l_monotone _ (leq_add_l _ _)))).
 Qed.
+
+End Classical.

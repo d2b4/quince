@@ -22,6 +22,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core.
 From Quince.Hierarchy Require Import Notations Subsets.
 From Quince.Reals Require Import Axioms.
@@ -29,6 +30,11 @@ From Quince.Numbers Require Import Linarith.
 From Quince.Topology Require Import Space Metric Compact.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. The subspace metric *)
 
@@ -79,3 +85,5 @@ Section Subspace.
   Qed.
 
 End Subspace.
+
+End Classical.

@@ -27,6 +27,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Notations CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Order Inequalities Abs AbsTriangle.
@@ -34,6 +35,11 @@ From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import PolyFun.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Function algebras *)
 
@@ -145,7 +151,7 @@ Section FunctionAlgebra.
     - cfield_paths. exact nz.
   Qed.
 
-  Theorem falg_interpolate `{ExcludedMiddle} (sep : separates_points) (f : X -> R) (x y : X)
+  Theorem falg_interpolate (sep : separates_points) (f : X -> R) (x y : X)
     : merely {h : X -> R & (A h * (h x = f x) * (h y = f y))%type}.
   Proof.
     destruct (LEM (merely (x = y)) _) as [e | n].
@@ -181,3 +187,5 @@ Defined. (* data: an instance whose fields are computed with *)
 
 Example separates_points_polyfun : separates_points (fun f => Build_HProp (merely (IsPolyFun f)))
   := fun x y ne => tr (idmap; (tr polyfun_id, ne)).
+
+End Classical.

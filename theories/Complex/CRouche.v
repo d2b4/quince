@@ -13,6 +13,7 @@
 
     License: MIT (this repository's LICENSE). *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types ExcludedMiddle.
 From Quince.Hierarchy Require Import List Notations Field DecField CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities.
@@ -21,6 +22,11 @@ From Quince.Analysis Require Import Pi Complex ComplexModulus.
 From Quince.Complex Require Import CLimit CDerivative CDerivativeRational CIntegral CPathIntegral
   CPathPrimitive CCircle CDiscPrimitive CAnalyticDeriv CResidue CArgument.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** The derivative of [Log (1 + v / u)], with [i = / u] and [j = / (u + v)]. *)
 Lemma rouche_algebra_inv (u v du dv i j : C) (hi : u * i = 1) (hj : (u + v) * j = 1)
@@ -52,7 +58,6 @@ Qed.
 
 Section Rouche.
 
-  Context `{ExcludedMiddle}.
 
   Lemma Cdisc_one_neq (w : C) (hw : Cdisc 1 1 w) : w <> 0.
   Proof.
@@ -165,3 +170,5 @@ Section Rouche.
   Qed.
 
 End Rouche.
+
+End Classical.

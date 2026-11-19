@@ -33,6 +33,7 @@
 
     License: MIT (this repository's LICENSE). *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations RangeSum CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Archimedean.
@@ -42,6 +43,11 @@ From Quince.Complexity Require Import Asymptotic AkraBazziExponent LeightonLemma
   AkraBazziTheorem2 AkraBazziNatSteps.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. The theorem for a rounding [r] *)
 
@@ -235,3 +241,5 @@ Section Floor.
              ha hb0 hb1 hp hg0 hint hG hy hc1 hc2 hg hm0 hbase hrec).
   Qed.
 End Floor.
+
+End Classical.

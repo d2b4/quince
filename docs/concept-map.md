@@ -143,9 +143,19 @@ had two). Step (4), 2026-11-18: the kernel too unfolded them first, at a
 (`ExpBounds`, `IteratedLogTerm`) the trial compiles all 242 files of
 `LinearAlgebra/` and `Analysis/` on `Reals/`. Opaque operations, equal to
 the cuts' by a path, would end the hunt for such steps at the cost of
-their computing: an owner's call (backlog). Left: two
+their computing: an owner's call (backlog). Step (5), 2026-11-18: the
+52 files of `Topology/`, 60 of `Complex/`, 13 of `Functional/`, 25 of
+`Tensor/` and 22 of `Complexity/` on `Reals/` in the same section, and
+the trial compiles all of them on the cuts (fixes: `clear - lem ua`,
+top-level `Arguments` as `#[global] Arguments` inside the section, named
+binders `` `{em : ExcludedMiddle} `` dropped, one qualified
+`Axioms.archimedes` and one positional `@` call; pitfall in
+`instances-missing.md`). Left: two
 `R`s cannot meet in one file, so the switch moves every file on
-`Reals/Axioms` (about 1,400) at once. Before it, each directory is made
+`Reals/Axioms` (about 1,430) at once. Before it, the files of
+`Measure/` (187), `Differential/` (173), `MDP/` (165), `Probability/`
+(140), `StatsBook/` (110), `Statistics/` (66), `DeepLearning/` (65),
+`Learning/` (41), `Fourier/` (40) and `Optimization/` (13) are made
 ready the same way and checked by the same trial: `#[export] Hint`,
 `Ltac` and `Module` stay outside the section, and a `Hint Resolve` of a
 lemma that takes the hypotheses becomes `Hint Extern ... simple apply`

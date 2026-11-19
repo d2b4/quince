@@ -19,6 +19,7 @@
 
     License: MIT (this repository's LICENSE). *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Notations Ring RangeSum DecField Power
   CRingTactic CFieldTactic.
@@ -28,6 +29,11 @@ From Quince.Algebra Require Import Polynomial PolyEval PolyDegree.
 From Quince.Analysis Require Import Complex ComplexModulus ComplexSeries ComplexExp.
 From Quince.Complex Require Import CRoot KneserTop KneserMain CPolySum.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 #[local] Existing Instance CRoot.C_mult_commonoid.
 
@@ -220,3 +226,5 @@ Section Kneser.
     - destruct (Rlt_irrefl _ (Rlt_le_trans _ _ _ g (Cmod_nonneg _))).
   Qed.
 End Kneser.
+
+End Classical.

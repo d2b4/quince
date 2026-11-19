@@ -35,6 +35,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Truncations.Core.
 From Quince.Hierarchy Require Import Operations Notations Monoid Group Ring CRingTactic.
 From Quince.Reals Require Import Axioms Derived Inequalities Abs Dist.
@@ -43,6 +44,11 @@ From Quince.Algebra Require Import Module.
 From Quince.Topology Require Import Metric CompleteMetric.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Absolute values *)
 
@@ -66,7 +72,14 @@ Class IsNormedModule {K : Type} (V : Type) `{Plus K, Mult K, One K}
   normed_scalar : forall (c : K) (v : V), nrm (scalar c v) = abs c * nrm v ;
   normed_triangle : forall u v : V, nrm (u + v) ≤ nrm u + nrm v }.
 
+End Classical.
+
 Notation IsNormed V nrm := (IsNormedModule V Rabs nrm).
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 Definition norm_dist {V : Type} `{Plus V, Neg V} (nrm : V -> R) (u v : V) : R := nrm (u - v).
 
@@ -173,10 +186,19 @@ Class IsBanachModule {K : Type} (V : Type) `{Plus K, Mult K, Zero K, One K, Neg 
   banach_normed :: IsNormedModule V abs nrm ;
   banach_complete :: IsComplete (norm_dist nrm) }.
 
+End Classical.
+
 Notation IsBanach V nrm := (IsBanachModule V Rabs nrm).
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 5. Examples
 
     On the reals, the distance of the absolute value is [Rdist]. *)
 
 Example norm_dist_Rabs (x y : R) : norm_dist Rabs x y = Rdist x y := idpath.
+
+End Classical.

@@ -29,6 +29,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Truncations.Core.
 From Quince.Hierarchy Require Import Operations Notations Monoid Group OrderedRing CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle Dist.
@@ -43,6 +44,11 @@ Local Open Scope hierarchy_scope.
 (** Side conditions of [cfield_paths] from positivity hypotheses. *)
 Ltac nonzero :=
   repeat split; first [apply Rlt_neq; assumption | exact (Rlt_neq _ Rlt_0_2)].
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** A small bound used twice below. *)
 Lemma mult_lt_of_lt_div (c a d : R) (hc : 0 ≤ c) (ha : 0 < a) (hd : d < a / (c + 1))
@@ -167,3 +173,5 @@ Section Inner.
   Qed.
 
 End Inner.
+
+End Classical.

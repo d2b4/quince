@@ -25,6 +25,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import List Notations Subsets.
 From Quince.Reals Require Import Axioms Derived Inequalities MinMax Abs Dist Completeness.
@@ -34,6 +35,11 @@ From Quince.Topology Require Import Metric RealMetric Compact MetricCompact Real
 
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 #[local] Existing Instance open_R.
 
@@ -48,7 +54,6 @@ Example closed_interval_at (a b x : R)
 
 Section HeineBorel.
 
-  Context `{ExcludedMiddle}.
 
   (** The start: one open holding [a] covers [[a, a]]. *)
   Lemma cover_point {I : Type} (U : I -> R -> HProp) (a : R) (i : I) (u : U i a)
@@ -130,3 +135,5 @@ Section HeineBorel.
   Qed.
 
 End HeineBorel.
+
+End Classical.

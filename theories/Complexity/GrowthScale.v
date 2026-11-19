@@ -26,6 +26,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Notations CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Positivity Derived Ring Order Inequalities Abs AbsTriangle
@@ -35,6 +36,11 @@ From Quince.Analysis Require Import Ln Rpower RealPower ExpPolyDecay.
 From Quince.Complexity Require Import Asymptotic AsymptoticSmall.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Powers *)
 
@@ -177,3 +183,5 @@ Proof.
     Rmult_1_l, <- (Rpower_pow _ _ hx), <- (power_pos_base _ _ hx).
   exact (power_le_exp _ _ _ h1 (Rlt_le_incl _ _ hk)).
 Qed.
+
+End Classical.

@@ -18,6 +18,7 @@
 
     License: MIT (this repository's LICENSE). *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core Colimits.Quotient Spaces.Nat.Core.
 From Quince.Hierarchy Require Import List Notations Monoid Ring Field
   OrderedRing OrderedField Power CRingTactic CFieldTactic.
@@ -31,6 +32,11 @@ From Quince.Analysis Require Import Continuity ExtremeValue IntermediateValue Po
 From Quince.Combinatorics Require Import BoundedSearch.
 From Quince.Complex Require Import CPolyBound.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. A sign change gives a root *)
 
@@ -172,3 +178,5 @@ Proof.
   { intro x. refine (Trunc_rec _ (polyfun_eval P)). intro hf. exact (polyfun_continuous _ hf x). }
   exact (sign_change_root (eval P) cont (INR N) h0 b a).
 Qed.
+
+End Classical.

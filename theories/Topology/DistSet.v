@@ -31,6 +31,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Notations.
 From Quince.Reals Require Import Axioms Derived Inequalities Abs Dist Completeness.
@@ -40,29 +41,34 @@ From Quince.Topology Require Import Space Compact Metric RealMetric RealContinuo
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 (** * 1. Resizing a proposition *)
 
 (** Under excluded middle a proposition is equivalent to [Unit] or [Empty], so it has a
     copy in the lowest universe; [fun_inf] uses it to apply the completeness axiom,
     whose predicates live in one fixed universe, to the values of a function on a large
     type. *)
-Definition resize_hprop `{ExcludedMiddle} (P : HProp) : HProp
+Definition resize_hprop (P : HProp) : HProp
   := match LEM P _ with inl _ => Build_HProp Unit | inr _ => Build_HProp Empty end.
 
-Lemma resize_hprop_iff `{ExcludedMiddle} (P : HProp) : resize_hprop P <-> P.
+Lemma resize_hprop_iff (P : HProp) : resize_hprop P <-> P.
 Proof.
   unfold resize_hprop. destruct (LEM P _) as [p | n].
   - exact (fun _ => p, fun _ => tt).
   - exact (Empty_rec, fun p => n p).
 Qed.
 
-Example resize_hprop_unit `{ExcludedMiddle} : resize_hprop (Build_HProp Unit).
+Example resize_hprop_unit : resize_hprop (Build_HProp Unit).
 Proof. exact (snd (resize_hprop_iff _) tt). Qed.
 
 (** A real function bounded below on an inhabited type has an infimum,
     approached from above: the least upper bound of the resized set of
     the values [- J y], negated. *)
-Lemma fun_inf `{ExcludedMiddle} {Y : Type} (J : Y -> R) (ne : merely Y)
+Lemma fun_inf {Y : Type} (J : Y -> R) (ne : merely Y)
   (lb : merely {m : R & forall y, m ≤ J y})
   : {m : R & (forall y, m ≤ J y) * (forall e, 0 < e -> merely {y : Y & J y < m + e})}%type.
 Proof.
@@ -84,7 +90,7 @@ Qed.
 
 Section DistSet.
 
-  Context `{ExcludedMiddle} {X : Type} (d : X -> X -> R) `{!IsMetric d}.
+  Context {X : Type} (d : X -> X -> R) `{!IsMetric d}.
 
   (** * 2. The distance to a subset *)
 
@@ -194,6 +200,8 @@ Section DistSet.
 End DistSet.
 
 (** On [R], the distance to [{0}] is the absolute value. *)
-Example dist_set_R_zero `{ExcludedMiddle} (x : R)
+Example dist_set_R_zero (x : R)
   : dist_set Rdist (fun y => Build_HProp (y = 0)) (tr (0; idpath)) x = Rabs x.
 Proof. exact (dist_set_point Rdist _ 0 (fun y => (idmap, idmap)) _ x @ Rdist_0_r x). Qed.
+
+End Classical.

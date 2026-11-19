@@ -39,6 +39,7 @@
 
     License: MIT (this repository's LICENSE). *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities MinMax Archimedean Abs
@@ -48,6 +49,11 @@ From Quince.Analysis Require Import Exp Ln Rpower.
 From Quince.Complexity Require Import LeightonLemma.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. The correction *)
 
@@ -400,3 +406,5 @@ Proof.
            (Rle_trans _ _ _ hphi hc1) (Rle_trans _ _ _ hphi hc2) (Rle_trans _ _ _ hphi hc3)
            hp4 hp5 (hh x i hx0 hi)).
 Qed.
+
+End Classical.

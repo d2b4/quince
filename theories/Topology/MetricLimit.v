@@ -25,12 +25,18 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Truncations.Core Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Notations Subsets.
 From Quince.Reals Require Import Axioms.
 From Quince.Topology Require Import Space Filter FilterConstructions FilterLimit Metric.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Limits along filters *)
 
@@ -102,3 +108,5 @@ Section Continuous.
     := (fun c x => continuous_at_of_continuous f x, continuous_of_continuous_at f).
 
 End Continuous.
+
+End Classical.

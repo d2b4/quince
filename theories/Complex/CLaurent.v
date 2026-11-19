@@ -23,6 +23,7 @@
 
     License: MIT (this repository's LICENSE). *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics ExcludedMiddle.
 From Quince.Hierarchy Require Import List Notations Field Power CRingTactic.
 From Quince.Reals Require Import Axioms Derived.
@@ -32,6 +33,11 @@ From Quince.Complex Require Import CLimit CDerivative CDerivativeRational CInteg
   CCircle CWinding CDiscPrimitive CIntegralFormula CCoefficient CAnalytic CAnalyticDeriv CAnnulus
   CCircleRadius CSeriesOutside.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** The derivative of [w ↦ (w - c)ᵏ]. *)
 Definition npow_sub_deriv (c : C) (k : nat) (w : C) : C
@@ -63,7 +69,6 @@ Qed.
 
 Section Laurent.
 
-  Context `{ExcludedMiddle}.
 
   (** * 1. The slope on a set holding a disc about its point *)
 
@@ -234,3 +239,5 @@ Section Laurent.
   Qed.
 
 End Laurent.
+
+End Classical.

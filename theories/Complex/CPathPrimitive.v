@@ -21,6 +21,7 @@
 
     License: MIT (this repository's LICENSE). *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import List Operations Notations Monoid Ring
   Field CRingTactic.
@@ -31,8 +32,12 @@ From Quince.Complex Require Import CLimit CDerivative CIntegral CPath CPathInteg
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 Section Primitive.
-  Context `{ExcludedMiddle}.
 
   (** * 1. The fundamental theorem for [R -> C] *)
 
@@ -133,3 +138,5 @@ Proof.
   - rewrite (RiemannInt_scal M _ a b pr pw), eL. reflexivity.
   - rewrite Cmod_mult. exact (Rmult_le_compat_r _ _ _ (Cmod_nonneg _) (hM t t1 t2)).
 Qed.
+
+End Classical.

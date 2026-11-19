@@ -27,6 +27,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Notations DependentChoice CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle Dist.
@@ -35,6 +36,11 @@ From Quince.Topology Require Import Space Compact Metric RealMetric Normal Uryso
   RealSpace RealSpaceMult Subspace Tietze.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. A homeomorphism of [R] with [(-1, 1)] *)
 
@@ -71,7 +77,6 @@ Qed.
 
 Section Squash.
 
-  Context `{Univalence}.
 
   #[local] Existing Instance open_R.
   #[local] Instance istopology_R : IsTopology R := istopology_metric Rdist.
@@ -88,7 +93,7 @@ End Squash.
 
 Section TietzeUnbounded.
 
-  Context `{PropResizing} `{Univalence} `{ExcludedMiddle} {X : Type} `{IsTopology X}
+  Context `{PropResizing} {X : Type} `{IsTopology X}
     `{!IsNormal X} `{HasDependentChoice (nat * dyadic_stage X)}
     `{HasDependentChoice (nat * (X -> R))} (A : X -> HProp) (cA : closed A).
 
@@ -149,3 +154,5 @@ Section TietzeUnbounded.
   Qed.
 
 End TietzeUnbounded.
+
+End Classical.

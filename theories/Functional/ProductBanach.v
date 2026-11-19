@@ -17,6 +17,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Truncations.Core Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations.
 From Quince.Reals Require Import Axioms Derived MinMax Abs.
@@ -25,6 +26,11 @@ From Quince.Topology Require Import Metric MetricLimit CompleteMetric.
 From Quince.Functional Require Import Normed NormedInstances ProductNorm.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Completeness of the product *)
 
@@ -59,8 +65,8 @@ Section ProductBanach.
     pose proof (banach_complete (fun n => snd (u n)) (iscauchy_snd u c)) as b.
     strip_truncations. destruct a as [y ly], b as [z lz]. refine (tr ((y, z); _)).
     apply (snd (is_lim_sequence_metric_iff (norm_dist (prod_norm nE nF)) u (y, z))). intros e pe.
-    pose proof (fst (@is_lim_sequence_metric_iff _ _ (ismetric_norm_dist Rabs nE) _ y) ly e pe) as hy.
-    pose proof (fst (@is_lim_sequence_metric_iff _ _ (ismetric_norm_dist Rabs nF) _ z) lz e pe) as hz.
+    pose proof (fst (is_lim_sequence_metric_iff (norm_dist nE) (IsMetric0 := ismetric_norm_dist Rabs nE) _ y) ly e pe) as hy.
+    pose proof (fst (is_lim_sequence_metric_iff (norm_dist nF) (IsMetric0 := ismetric_norm_dist Rabs nF) _ z) lz e pe) as hz.
     strip_truncations. destruct hy as [N hy], hz as [M hz].
     refine (tr (nat_max N M; fun n hn => Rmax_lub_lt _ _ _ _ _)).
     - exact (hy n (leq_trans (leq_nat_max_l N M) hn)).
@@ -78,3 +84,5 @@ Example norm_dist_prod_pair {E F : Type} `{Plus E, Neg E} `{Plus F, Neg F} (nE :
   (nF : F -> R) (u u' : E) (v v' : F)
   : norm_dist (prod_norm nE nF) (u, v) (u', v') = Rmax (nE (u - u')) (nF (v - v'))
   := idpath.
+
+End Classical.

@@ -19,6 +19,7 @@
 
     License: MIT (this repository's LICENSE). *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import List Operations Notations Monoid Ring
   Field CRingTactic.
@@ -27,6 +28,11 @@ From Quince.Analysis Require Import Sequences Continuity Integral IntegralAdditi
 From Quince.Complex Require Import CLimit CIntegral CPath.
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. The integral along a path *)
 
@@ -59,7 +65,6 @@ Proof. exact (C_has_integral_Chasles _ a c b I J h1 h2). Qed.
 (** * 2. Existence *)
 
 Section Exists.
-  Context `{ExcludedMiddle}.
 
   (** On a C¹ path the integrand is continuous, since [f] is at each point of
       the path. *)
@@ -135,3 +140,5 @@ Section Exists.
     exact (C_RiemannInt _ a b pr; (pr; idpath)).
   Qed.
 End Exists.
+
+End Classical.
