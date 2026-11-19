@@ -42,25 +42,21 @@ From Quince.Differential Require Import FDeriv FDerivChain.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section MeanValueCurve.
 
-  Context {F : Type} `{Plus F, Zero F, Neg F, Scalar R F} (nF : F -> R) `{!IsNormed F nF}.
+  Context {F : Type} `{Plus F} `{Zero F} `{Neg F} `{Scalar R F} (nF : F -> R).
 
   Section Curve.
 
-    Context (g : R -> F) (D : R -> R -> F) (M : R)
-      (hd : forall t, 0 ≤ t -> t ≤ 1 -> HasFDerivAt Rabs nF g t (D t))
-      (hM : forall t, 0 ≤ t -> t ≤ 1 -> nF (D t 1) ≤ M).
+    Context (g : R -> F) (D : R -> R -> F) (M : R) (hM : forall t, 0 ≤ t -> t ≤ 1 -> nF (D t 1) ≤ M).
 
     (** * 1. The increment near a point *)
 
     (** Near [c] the increment of [g] is at most [(M + ε) |s - c|]. *)
-    Lemma curve_increment (eps : R) (pe : 0 < eps) (c : R) (c0 : 0 ≤ c) (c1 : c ≤ 1)
+    Lemma curve_increment `{lem : ExcludedMiddle} `{ua : Univalence}
+        `{IsNormed0 : !IsNormed F nF}
+        (hd : forall t, 0 ≤ t -> t ≤ 1 -> HasFDerivAt Rabs nF g t (D t))
+        (eps : R) (pe : 0 < eps) (c : R) (c0 : 0 ≤ c) (c1 : c ≤ 1)
       : merely {d : R & prod (0 < d)
           (forall s, Rabs (s - c) < d -> nF (g s - g c) ≤ (M + eps) * Rabs (s - c))}.
     Proof.
@@ -93,7 +89,8 @@ Section MeanValueCurve.
       Let S (t : R) : HProp
         := Build_HProp (merely (prod (prod (0 ≤ t) (t ≤ 1)) (forall s, 0 ≤ s -> s ≤ t -> P s))).
 
-      Lemma curve_start (s : R) (s0 : 0 ≤ s) (s1 : s ≤ 0) : P s.
+      Lemma curve_start `{lem : ExcludedMiddle} `{ua : Univalence}
+          `{IsNormed0 : !IsNormed F nF} (s : R) (s0 : 0 ≤ s) (s1 : s ≤ 0) : P s.
       Proof.
         unfold P. rewrite (Rle_antisym _ _ s1 s0), (group_inv_r (op := plus) (g 0)),
           (normed_norm_zero Rabs nF).
@@ -101,7 +98,8 @@ Section MeanValueCurve.
       Qed.
 
       (** A failure at [s] would make [s] an upper bound of [S]. *)
-      Lemma below_lub (c : R) (hc : is_lub_pred S c) (s : R) (s0 : 0 ≤ s) (sc : s < c) : P s.
+      Lemma below_lub `{lem : ExcludedMiddle} `{ua : Univalence}
+          (c : R) (hc : is_lub_pred S c) (s : R) (s0 : 0 ≤ s) (sc : s < c) : P s.
       Proof.
         destruct (Rle_lt_dec (nF (g s - g 0)) ((M + eps) * s)) as [ok | bad]; [exact ok |].
         apply Empty_rec.
@@ -112,7 +110,10 @@ Section MeanValueCurve.
         pose proof (snd hc s ub). linarith.
       Qed.
 
-      Lemma mvi_curve_eps (t : R) (t0 : 0 ≤ t) (t1 : t ≤ 1) : P t.
+      Lemma mvi_curve_eps `{lem : ExcludedMiddle} `{ua : Univalence}
+          `{IsNormed0 : !IsNormed F nF}
+          (hd : forall t, 0 ≤ t -> t ≤ 1 -> HasFDerivAt Rabs nF g t (D t))
+          (t : R) (t0 : 0 ≤ t) (t1 : t ≤ 1) : P t.
       Proof.
         assert (S0 : S 0).
         { refine (tr ((Rle_refl _, Rlt_le_incl _ _ Rlt_0_1), fun s s0 s1 => curve_start s s0 s1)). }
@@ -122,7 +123,7 @@ Section MeanValueCurve.
         pose proof (fst hc 0 S0) as c0.
         assert (c1 : c ≤ 1).
         { refine (snd hc 1 _). intros u hu. refine (Trunc_rec _ hu). intros [[_ u1] _]. exact u1. }
-        refine (Trunc_rec _ (curve_increment eps pe c c0 c1)). intros [d [pd hd']].
+        refine (Trunc_rec _ (curve_increment hd eps pe c c0 c1)). intros [d [pd hd']].
         assert (Pc : P c).
         { destruct (Rle_lt_dec c 0) as [cn | cp]; [exact (curve_start c c0 cn) |].
           pose proof (Rmin_pos _ _ pd cp) as pm.
@@ -159,12 +160,15 @@ Section MeanValueCurve.
     End Eps.
 
     (** [‖g t - g 0‖ ≤ (M + ε) t ≤ M t + ε] for every [ε > 0]. *)
-    Theorem mvi_curve (t : R) (t0 : 0 ≤ t) (t1 : t ≤ 1) : nF (g t - g 0) ≤ M * t.
+    Theorem mvi_curve `{lem : ExcludedMiddle} `{ua : Univalence}
+        `{IsNormed0 : !IsNormed F nF}
+        (hd : forall t, 0 ≤ t -> t ≤ 1 -> HasFDerivAt Rabs nF g t (D t))
+        (t : R) (t0 : 0 ≤ t) (t1 : t ≤ 1) : nF (g t - g 0) ≤ M * t.
     Proof.
       assert (e : nF (g t - g 0) - M * t ≤ 0).
       { apply Rle_0_epsilon. intros e pe.
         assert (pe2 : 0 < e / 2) by linarith.
-        pose proof (mvi_curve_eps (e / 2) pe2 t t0 t1) as b.
+        pose proof (mvi_curve_eps (e / 2) pe2 hd t t0 t1) as b.
         pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ pe2) t1) as q.
         assert (k : (M + e / 2) * t = M * t + e / 2 * t) by cring_paths.
         cbn beta in b. rewrite k in b. linarith. }
@@ -178,9 +182,8 @@ End MeanValueCurve.
 (** * 3. Example *)
 
 (** A constant curve has derivative [0], so its increments vanish. *)
-Example mvi_curve_const (c t : R) (t0 : 0 ≤ t) (t1 : t ≤ 1)
+Example mvi_curve_const `{lem : ExcludedMiddle} `{ua : Univalence}
+    (c t : R) (t0 : 0 ≤ t) (t1 : t ≤ 1)
   : Rabs ((fun _ : R => c) t - (fun _ : R => c) 0) ≤ 0 * t
-  := mvi_curve Rabs (fun _ => c) (fun _ _ => 0) 0 (fun t _ _ => fderiv_const Rabs Rabs c t)
-       (fun _ _ _ => ltac:(rewrite Rabs_R0; exact (Rle_refl _))) t t0 t1.
-
-End Classical.
+  := mvi_curve Rabs (fun _ => c) (fun _ _ => 0) 0 (fun _ _ _ => ltac:(rewrite Rabs_R0; exact (Rle_refl _)))
+       (fun t _ _ => fderiv_const Rabs Rabs c t) t t0 t1.

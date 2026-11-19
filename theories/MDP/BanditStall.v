@@ -82,7 +82,7 @@ Section Absurd.
     Local Notation M := (list_sum (list_map (fun b => Rabs (th t0 b - th t0 astar)) l)
                          + η * (K * Ψ t0 / κ)).
     Local Notation lo_cases
-      := (BanditPotential.lo_cases l ne r hr0 hr1 η hη0 hη2 astar ia hopt θ1 ρ hρ hV t0 ε hε hε1 hlo).
+      := (BanditPotential.lo_cases l ne r hr0 hr1 η hη0 hη2 astar ia hopt θ1 ρ hρ t0 ε hε hε1 hV hlo).
     Local Notation κ_pos
       := (BanditTrail.κ_pos l ne r hr0 hr1 η hη0 hη2 astar ia hopt θ1 ρ hρ hV t0 ε hε hε1 hlo).
     Local Notation pL_sum

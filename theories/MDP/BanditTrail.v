@@ -77,15 +77,15 @@ Section Trail.
     Local Notation X t := (list_sum (list_map (fun a => lo a * exp (th t a - th t astar) * p t a) l)).
     Local Notation κ := (η * ε * Δ / 3).
     Local Notation lo_cases
-      := (BanditPotential.lo_cases l ne r hr0 hr1 η hη0 hη2 astar ia hopt θ1 ρ hρ hV t0 ε hε hε1 hlo).
+      := (BanditPotential.lo_cases l ne r hr0 hr1 η hη0 hη2 astar ia hopt θ1 ρ hρ t0 ε hε hε1 hV hlo).
     Local Notation gap_le_pL
-      := (BanditPotential.gap_le_pL l ne r hr0 hr1 η hη0 hη2 astar ia hopt θ1 ρ hρ hV t0 ε hε hε1 hlo).
+      := (BanditPotential.gap_le_pL l ne r hr0 hr1 η hη0 hη2 astar ia hopt θ1 ρ hρ t0 ε hε hε1 hV hlo).
     Local Notation Ψ_nonneg
-      := (BanditPotential.Ψ_nonneg l ne r hr0 hr1 η hη0 hη2 astar ia hopt θ1 ρ hρ hV t0 ε hε hε1 hlo).
+      := (BanditPotential.Ψ_nonneg l ne r hr0 hr1 η hη0 hη2 astar ia hopt θ1 ρ hρ t0 ε hε hε1 hV hlo).
     Local Notation Ψ_step
-      := (BanditPotential.Ψ_step l ne r hr0 hr1 η hη0 hη2 astar ia hopt θ1 ρ hρ hV t0 ε hε hε1 hlo).
+      := (BanditPotential.Ψ_step l ne r hr0 hr1 η hη0 hη2 astar ia hopt θ1 ρ hρ t0 ε hε hε1 hV hlo).
     Local Notation X_lower
-      := (BanditPotential.X_lower l ne r hr0 hr1 η hη0 hη2 astar ia hopt θ1 ρ hρ hV t0 ε hε hε1 hlo).
+      := (BanditPotential.X_lower l ne r hr0 hr1 η hη0 hη2 astar ia hopt θ1 ρ hρ t0 ε hε hε1 hV hlo).
 
     Lemma κ_pos : 0 < κ.
     Proof.

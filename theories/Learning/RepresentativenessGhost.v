@@ -171,7 +171,7 @@ Section Symmetrise.
     : expectation P (fun x => rep_of loss riskl m (fun k => z k x))
       ≤ expectation P (fun x => expect (sign_space m) (fun t => signed_dev z loss (fun a => Rmax 0 a) m t x)).
   Proof.
-    rewrite <- (ghost_signed P z mz hi hl loss mloss hloss (fun a => Rmax 0 a) measurable_max0 max0_unit m hm).
+    rewrite <- (ghost_signed P z mz hi hl loss hloss (fun a => Rmax 0 a) mloss measurable_max0 max0_unit m hm).
     exact (rep_symmetrisation mloss).
   Qed.
 

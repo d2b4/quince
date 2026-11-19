@@ -106,7 +106,7 @@ Section Sharp.
       : IsMeasurableMap (deviation P f g).
   Proof.
     rewrite (path_forall _ _ deviation_end).
-    exact (measurable_real_plus _ _ (IsMeasurableMap0 := measurable_doob P f hm z0 n c g mg gn gc n)).
+    exact (measurable_real_plus _ _ (IsMeasurableMap0 := measurable_doob P f hm z0 n c g gn mg gc n)).
   Qed.
 
   Theorem mcdiarmid_subgaussian `{lem : ExcludedMiddle} `{ua : Univalence}
@@ -117,10 +117,10 @@ Section Sharp.
     intros lam. rewrite (path_forall _ _ deviation_end).
     pose proof (measurable_exp_scal lam (fun x => D n x - EZ)
                   (IsMeasurableMap0 := measurable_real_plus _ _
-                     (IsMeasurableMap0 := measurable_doob P f hm z0 n c g mg gn gc n))) as m.
+                     (IsMeasurableMap0 := measurable_doob P f hm z0 n c g gn mg gc n))) as m.
     refine (integrable_between P _ 0 (exp (lam * (- gB - EZ)) + exp (lam * (gB - EZ))) _,
             (mcdiarmid_mgf mg gc) lam n).
-    intros x. pose proof (doob_at_bounded P f hm z0 n c g mg gn gc n (sample f x)).
+    intros x. pose proof (doob_at_bounded P f hm z0 n c g gn mg gc n (sample f x)).
     pose proof (Rle_abs (D n x)). pose proof (Rle_abs (- D n x)). rewrite Rabs_Ropp in *.
     split; [exact (Rlt_le_incl _ _ (exp_pos _)) |]. apply exp_between; unfold doob in *; linarith.
   Qed.

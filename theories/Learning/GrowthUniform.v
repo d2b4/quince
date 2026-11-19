@@ -108,12 +108,12 @@ Section Deviation.
       refine (Rle_trans _ _ _ (symmetrisation_ghost P z mz hi hl (loss01 err) (measurable_loss01 err merr)
                                  (loss01_unit err) m hm) _).
       change (expectation P (fun x => seq_gap (loss01 err) Rabs m (fun k => z k x)) ≤ sqrt (2 * ln (2 * T) / INR m)).
-      rewrite (ghost_signed P z mz hi hl (loss01 err) (measurable_loss01 err merr) (loss01_unit err) Rabs mabs
+      rewrite (ghost_signed P z mz hi hl (loss01 err) (loss01_unit err) Rabs (measurable_loss01 err merr) mabs
                  abs_unit m hm).
       assert (hf : forall t : Fin m -> Bool, IsIntegrable mu (fun x => signed_dev z (loss01 err) Rabs m t x * sign_mass m)).
-      { intros t. pose proof (measurable_signed_dev z mz (loss01 err) (measurable_loss01 err merr) Rabs mabs m hm t).
+      { intros t. pose proof (measurable_signed_dev z mz (loss01 err) Rabs m hm (measurable_loss01 err merr) mabs t).
         refine (integrable_bounded P _ (sign_mass m) _). intros x. rewrite Rabs_mult.
-        destruct (signed_dev_unit z (loss01 err) (loss01_unit err) Rabs abs_unit m hm t x) as [a0 a1].
+        destruct (signed_dev_unit z (loss01 err) (loss01_unit err) Rabs m hm abs_unit t x) as [a0 a1].
         rewrite (Rabs_pos_eq _ (sign_mass_nonneg m)), (Rabs_pos_eq _ a0).
         refine (Rle_trans _ (1 * sign_mass m) _ (Rmult_le_compat_r _ _ _ (sign_mass_nonneg m) a1) _).
         rewrite Rmult_1_l. exact (Rle_refl _). }

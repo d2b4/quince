@@ -35,11 +35,6 @@ From Quince.Learning Require Import MeasurableArgmax UCB.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 
 (** * 1. A value at a bounded level *)
@@ -50,7 +45,8 @@ Section Level.
 
   (** [x ↦ h (f x) x] is measurable when [f] is bounded, its levels are
       measurable, and each [h v] is. *)
-  Lemma measurable_at_level (f : X -> nat) (N : nat) (hf : forall x, (f x <= N)%nat)
+  Lemma measurable_at_level `{lem : ExcludedMiddle} `{ua : Univalence}
+      (f : X -> nat) (N : nat) (hf : forall x, (f x <= N)%nat)
     (mf : forall v, is_measurable (fun x => Build_HProp (f x = v)))
     (h : nat -> X -> R) (mh : forall v, IsMeasurableMap (h v))
     : IsMeasurableMap (fun x => h (f x) x).
@@ -68,16 +64,15 @@ End Level.
 
 Section Counts.
 
-  Context {X : Type} `{IsSigmaAlgebra X}
-    (k : nat) (delta : R) (rw : Fin (S k) -> nat -> X -> R)
-    (mrw : forall i s, IsMeasurableMap (rw i s)).
+  Context {X : Type} `{IsSigmaAlgebra X} (k : nat) (delta : R) (rw : Fin (S k) -> nat -> X -> R).
 
   (** The table of rewards at the outcome [x]: arm [i]'s [s]-th reward is [rw i s x]. *)
   Definition table (x : X) : Fin (S k) -> nat -> R := fun i s => rw i s x.
 
   Example table_at (x : X) (i : Fin (S k)) (s : nat) : table x i s = rw i s x := idpath.
 
-  Lemma measurable_index (j : Fin (S k)) (v : nat)
+  Lemma measurable_index `{lem : ExcludedMiddle} `{ua : Univalence}
+      (mrw : forall i s, IsMeasurableMap (rw i s)) (j : Fin (S k)) (v : nat)
     : IsMeasurableMap (fun x => ucb_index delta (table x) j v).
   Proof.
     unfold ucb_index, stack_mean, table.
@@ -89,7 +84,8 @@ Section Counts.
 
   (** The arm played in round [t + 1] is measurable once the counts
       after [t] rounds are. *)
-  Lemma measurable_ucb_arm (t : nat)
+  Lemma measurable_ucb_arm `{lem : ExcludedMiddle} `{ua : Univalence}
+      (mrw : forall i s, IsMeasurableMap (rw i s)) (t : nat)
     (hl : forall j v, is_measurable (fun x => Build_HProp (ucb_counts delta (table x) t j = v)))
     (a : Fin (S k))
     : is_measurable (fun x => Build_HProp (ucb_arm delta (table x) t = a)).
@@ -98,7 +94,7 @@ Section Counts.
     assert (mg : forall j, IsMeasurableMap (fun x => ucb_index delta (table x) j (c x j))).
     { intro j. exact (measurable_at_level (fun x => c x j) t
                         (fun x => ucb_counts_le delta (table x) t j) (hl j)
-                        (fun v x => ucb_index delta (table x) j v) (measurable_index j)). }
+                        (fun v x => ucb_index delta (table x) j v) (measurable_index mrw j)). }
     assert (mz : forall j, IsMeasurableMap (fun x => unplayed (c x) j)).
     { intro j. exact (measurable_at_level (fun x => c x j) t
                         (fun x => ucb_counts_le delta (table x) t j) (hl j)
@@ -133,7 +129,8 @@ Section Counts.
   Qed.
 
   (** The levels of the counts are measurable. *)
-  Lemma measurable_counts (t : nat) (j : Fin (S k)) (v : nat)
+  Lemma measurable_counts `{lem : ExcludedMiddle} `{ua : Univalence}
+      (mrw : forall i s, IsMeasurableMap (rw i s)) (t : nat) (j : Fin (S k)) (v : nat)
     : is_measurable (fun x => Build_HProp (ucb_counts delta (table x) t j = v)).
   Proof.
     revert j v. induction t as [| t IH]; intros j v.
@@ -142,7 +139,7 @@ Section Counts.
         split; intros _; [reflexivity | exact tt].
       + refine (measurable_iff _ _ measurable_bot _). intro x. split; [intros [] |].
         intro e. elim (neq_nat_zero_succ v e).
-    - pose proof (measurable_ucb_arm t IH j) as ma.
+    - pose proof (measurable_ucb_arm mrw t IH j) as ma.
       assert (ms : is_measurable (fun x => Build_HProp (S (ucb_counts delta (table x) t j) = v))).
       { destruct v as [| v].
         - refine (measurable_iff _ _ measurable_bot _). intro x. split; [intros [] |].
@@ -164,14 +161,13 @@ Section Counts.
   Qed.
 
   (** [T_i(n)] is measurable. *)
-  Lemma measurable_count (n : nat) (i : Fin (S k))
+  Lemma measurable_count `{lem : ExcludedMiddle} `{ua : Univalence}
+      (mrw : forall i s, IsMeasurableMap (rw i s)) (n : nat) (i : Fin (S k))
     : IsMeasurableMap (fun x => INR (ucb_counts delta (table x) n i)).
   Proof.
     exact (measurable_at_level (fun x => ucb_counts delta (table x) n i) n
-             (fun x => ucb_counts_le delta (table x) n i) (measurable_counts n i)
+             (fun x => ucb_counts_le delta (table x) n i) (measurable_counts mrw n i)
              (fun v _ => INR v) (fun v => measurable_real_const _)).
   Qed.
 
 End Counts.
-
-End Classical.

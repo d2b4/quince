@@ -85,7 +85,7 @@ Section Decomposition.
     pose proof (integrable_etc_gt P k Z mZ enc arm m n i s). pose proof (iZ i s).
     (* As in [UCBDecomposition]: the identity through continuity. *)
     simple refine (let q := independent_product P _ _
-                     (etc_gt_independent P k Z mZ hZ enc henc arm m hcount n i s
+                     (etc_gt_independent P k Z enc henc arm m hcount mZ hZ n i s
                         (fun y => y) (fun y => y) _ _) in _).
     2: exact (fst q, snd q @ ap _ (hmu i s)).
     exact (measurable_of_continuity_pt (fun y => y) continuity_pt_id).

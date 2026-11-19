@@ -321,11 +321,11 @@ Section Bound.
     set (A := fun x => expect (sign_space m) (fun t => signed_dev z loss (fun a => Rmax 0 a) m t x)).
     assert (mA : IsMeasurableMap A).
     { unfold A, expect.
-      pose proof (fun t => measurable_signed_dev z mz loss mloss (fun a => Rmax 0 a) measurable_max0 m hm t).
+      pose proof (fun t => measurable_signed_dev z mz loss (fun a => Rmax 0 a) m hm mloss measurable_max0 t).
       exact (measurable_fsum_sign m (fun t x => signed_dev z loss (fun a => Rmax 0 a) m t x
                                                 * fp_mass (sign_space m) t) (fun t => _)). }
     assert (bA : forall x, Rabs (A x) ≤ 1).
-    { intros x. pose proof (fun t => signed_dev_unit z loss hloss (fun a => Rmax 0 a) max0_unit m hm t x) as b.
+    { intros x. pose proof (fun t => signed_dev_unit z loss hloss (fun a => Rmax 0 a) m hm max0_unit t x) as b.
       apply unit_abs. split.
       - exact (expect_nonneg (sign_space m) _ (fun t => fst (b t))).
       - refine (Rle_trans _ _ _ (expect_le (sign_space m) _ (fun _ => 1) (fun t => snd (b t))) _).

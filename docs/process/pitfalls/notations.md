@@ -37,6 +37,11 @@ is written and when to add one.
   fails with "`Plus nat`" even where the same file's `Lemma` statements parse
   it, and `(n + m)%nat` fails the same way: write `Fin (Core.nat_add n m)`
   there; the statements that use `f` may keep `n + m` (2026-11-17).
+  A section variable moved onto its declarations loses the argument
+  scopes it had as a section variable: `hQ (length w).+1`, `hQ 0` and
+  `hQ 1` with `hQ : forall K, ...` read `.+1` as `trunc_index` and the
+  numerals as the field's; write `hQ ((length w).+1)%nat` and `hQ 0%nat`
+  (Differential/Hadamard, 2026-11-19, step (51)).
 - A numeral alone on a side of `=`: it reads as `idpath` ("a term of type
   `?a = ?a`" expected to be `R`), or, with `Analysis/Complex` imported, an
   equation between numerals alone such as `assert (z : 2 * 1 = 2) by

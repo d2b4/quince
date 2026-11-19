@@ -130,8 +130,8 @@ Section MeanValueIneq.
     { intros t t0 t1. rewrite scalar_one. exact (hM t (y - x) t0 t1). }
     pose proof (mvi_curve nF (fun s => f (x + scalar s (y - x)))
                   (fun t s => L (x + scalar t (y - x)) (scalar s (y - x))) (M * nE (y - x))
-                  (fun t t0 t1 => (fderiv_segment nE nF) f x y t _ (hd t t0 t1))
-                  hb 1 (Rlt_le_incl _ _ Rlt_0_1) (Rle_refl _)) as b.
+                  hb
+                  (fun t t0 t1 => (fderiv_segment nE nF) f x y t _ (hd t t0 t1)) 1 (Rlt_le_incl _ _ Rlt_0_1) (Rle_refl _)) as b.
     cbn beta in b. rewrite scalar_one, scalar_zero_l, (abgroup_op_inv_cancel (op := plus) x y),
       (monoid_unit_r (op := plus) x), Rmult_1_r in b.
     exact b.

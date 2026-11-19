@@ -78,7 +78,7 @@ Section McDiarmid.
     pose proof (azuma P (fun k => measurable_generated (select_event f (fun _ => true) k))
                   (doob P f g) (IsFiltration0 := isfiltration_doob f hm)
                   (IsMartingale0 := ismartingale_doob P f hm hi z0 n c g mg gn gc)
-                  c hc (doob_increment P f hm z0 n c g mg gn gc) n hw t ht) as q.
+                  c hc (doob_increment P f hm z0 n c g gn mg gc) n hw t ht) as q.
     refine (transport (fun h => P (ge_event h t) ≤ _) _ q).
     exact (path_forall _ _ (doob_deviation P f n g gn)).
   Qed.

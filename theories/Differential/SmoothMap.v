@@ -39,22 +39,19 @@ From Quince.Differential Require Import CkOn SmoothOn SmoothLocal Chart Atlas.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Smooth maps *)
 
 (** [F] is continuous and smooth read through every pair of charts. *)
-Definition IsSmoothMap {M N : Type} `{Open M} `{Open N} {n m : nat} {I J : Type}
+Definition IsSmoothMap `{lem : ExcludedMiddle} `{ua : Univalence}
+    {M N : Type} `{Open M} `{Open N} {n m : nat} {I J : Type}
   (psi : I -> fvec (R := R) n -> M) (Vc : I -> fvec (R := R) n -> HProp)
   (Uc' : J -> N -> HProp) (phi' : J -> N -> fvec (R := R) m) (F : M -> N) : Type
   := IsContinuous F
      * forall i j, IsSmoothMapOn (Vc i ⊓ preimage (psi i) (preimage F (Uc' j)))
                      (fun y => phi' j (F (psi i y))).
 
-Example issmoothmap_at {M N : Type} `{Open M} `{Open N} {n m : nat} {I J : Type}
+Example issmoothmap_at `{lem : ExcludedMiddle} `{ua : Univalence}
+    {M N : Type} `{Open M} `{Open N} {n m : nat} {I J : Type}
   (psi : I -> fvec (R := R) n -> M) (Vc : I -> fvec (R := R) n -> HProp)
   (Uc' : J -> N -> HProp) (phi' : J -> N -> fvec (R := R) m) (F : M -> N)
   : IsSmoothMap psi Vc Uc' phi' F
@@ -64,7 +61,8 @@ Example issmoothmap_at {M N : Type} `{Open M} `{Open N} {n m : nat} {I J : Type}
   := idpath.
 
 (** The identity reads as the transitions. *)
-Lemma issmoothmap_idmap `{Funext} {M : Type} `{Open M} {n : nat} {I : Type}
+Lemma issmoothmap_idmap `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{Funext} {M : Type} `{Open M} {n : nat} {I : Type}
   (Uc : I -> M -> HProp) (phi : I -> M -> fvec (R := R) n) (psi : I -> fvec (R := R) n -> M)
   (Vc : I -> fvec (R := R) n -> HProp) `{!IsSmoothAtlas Uc phi psi Vc}
   : IsSmoothMap psi Vc Uc phi idmap.
@@ -74,28 +72,31 @@ Proof. exact (fun V oV => oV, fun i j => atlas_smooth i j). Qed.
 
 Section Compose.
 
-  Context `{Funext} {M N P : Type} `{Open M} `{Open N} `{Open P}
-    {n m p : nat} {I J L : Type}
+  Context `{Funext} {M N P : Type} `{Open M} `{Open N} `{Open P} {n m p : nat} {I J L : Type}
     (Uc : I -> M -> HProp) (phi : I -> M -> fvec (R := R) n) (psi : I -> fvec (R := R) n -> M)
-    (Vc : I -> fvec (R := R) n -> HProp) `{AM : !IsSmoothAtlas Uc phi psi Vc}
-    (Uc' : J -> N -> HProp) (phi' : J -> N -> fvec (R := R) m) (psi' : J -> fvec (R := R) m -> N)
-    (Vc' : J -> fvec (R := R) m -> HProp) `{AN : !IsSmoothAtlas Uc' phi' psi' Vc'}.
+    (Vc : I -> fvec (R := R) n -> HProp) (Uc' : J -> N -> HProp) (phi' : J -> N -> fvec (R := R) m)
+    (psi' : J -> fvec (R := R) m -> N) (Vc' : J -> fvec (R := R) m -> HProp).
 
   (** The domain of a reading of [F] through charts is open. *)
-  Lemma smoothmap_domain_open (F : M -> N) (cF : IsContinuous F) (i : I) (O : N -> HProp)
+  Lemma smoothmap_domain_open `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{AM : !IsSmoothAtlas Uc phi psi Vc}
+      (F : M -> N) (cF : IsContinuous F) (i : I) (O : N -> HProp)
     (oO : is_open O) : IsOpenVec (Vc i ⊓ preimage (psi i) (preimage F O)).
   Proof. exact (chart_open_image (IsChart := atlas_chart i) _ (cF O oO)). Qed.
 
   (** Near [y], read through a chart [j] of [N] at [F (ψᵢ y)]: on
       [Vcᵢ ∩ ψᵢ⁻¹ F⁻¹ Uc'ⱼ], [g ∘ F ∘ ψᵢ] is [g ∘ ψ'ⱼ] after the reading
       of [F]. *)
-  Lemma smoothmap_read (F : M -> N) (i : I) (j : J) {X : Type} (g : N -> X)
+  Lemma smoothmap_read `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{AN : !IsSmoothAtlas Uc' phi' psi' Vc'} (F : M -> N) (i : I) (j : J) {X : Type} (g : N -> X)
     (y : fvec (R := R) n) (hy : (Vc i ⊓ preimage (psi i) (preimage F (Uc' j))) y)
     : g (psi' j (phi' j (F (psi i y)))) = g (F (psi i y)).
   Proof. exact (ap g (chart_left (IsChart := atlas_chart j) _ (snd hy))). Qed.
 
   (** A smooth function after a smooth map is smooth. *)
-  Theorem issmoothfunction_compose (F : M -> N) (hF : IsSmoothMap psi Vc Uc' phi' F)
+  Theorem issmoothfunction_compose `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{AM : !IsSmoothAtlas Uc phi psi Vc} `{AN : !IsSmoothAtlas Uc' phi' psi' Vc'}
+      (F : M -> N) (hF : IsSmoothMap psi Vc Uc' phi' F)
     (f : N -> R) (hf : IsSmoothFunction psi' Vc' f)
     : IsSmoothFunction psi Vc (fun x => f (F x)).
   Proof.
@@ -111,13 +112,15 @@ Section Compose.
     intros z hz. exact (chart_maps_to (IsChart := atlas_chart j) _ (snd hz)).
   Qed.
 
-  Context (Uc'' : L -> P -> HProp) (phi'' : L -> P -> fvec (R := R) p)
-    (psi'' : L -> fvec (R := R) p -> P) (Vc'' : L -> fvec (R := R) p -> HProp)
-    `{AP : !IsSmoothAtlas Uc'' phi'' psi'' Vc''}.
+  Context (Uc'' : L -> P -> HProp) (phi'' : L -> P -> fvec (R := R) p) (psi'' : L -> fvec (R := R) p -> P)
+    (Vc'' : L -> fvec (R := R) p -> HProp).
 
   (** Smooth maps compose: near each point, through a chart of [N],
       the reading of [G ∘ F] is the reading of [G] after that of [F]. *)
-  Theorem issmoothmap_compose (F : M -> N) (G : N -> P) (hF : IsSmoothMap psi Vc Uc' phi' F)
+  Theorem issmoothmap_compose `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{AM : !IsSmoothAtlas Uc phi psi Vc} `{AN : !IsSmoothAtlas Uc' phi' psi' Vc'}
+      `{AP : !IsSmoothAtlas Uc'' phi'' psi'' Vc''}
+      (F : M -> N) (G : N -> P) (hF : IsSmoothMap psi Vc Uc' phi' F)
     (hG : IsSmoothMap psi' Vc' Uc'' phi'' G)
     : IsSmoothMap psi Vc Uc'' phi'' (fun x => G (F x)).
   Proof.
@@ -154,11 +157,9 @@ End Compose.
 (** * 3. Examples *)
 
 (** The identity of [Rⁿ], with its one chart, is smooth. *)
-Example issmoothmap_idmap_fvec `{Funext} (n : nat)
-  : @IsSmoothMap (fvec (R := R) n) (fvec (R := R) n) (open_fvec n) (open_fvec n) n n Unit Unit
+Example issmoothmap_idmap_fvec `{lem : ExcludedMiddle} `{ua : Univalence} `{Funext} (n : nat)
+  : @IsSmoothMap _ _ (fvec (R := R) n) (fvec (R := R) n) (open_fvec n) (open_fvec n) n n Unit Unit
       (fun _ => idmap) (fun _ _ => Build_HProp Unit) (fun _ _ => Build_HProp Unit)
       (fun _ => idmap) idmap
   := issmoothmap_idmap (M := fvec n) (n := n) (I := Unit) _ _ _ _
        (IsSmoothAtlas0 := issmoothatlas_id n).
-
-End Classical.

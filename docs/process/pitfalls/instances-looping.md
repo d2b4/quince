@@ -72,3 +72,9 @@ search, check the entry on records at a product's structure below.
   by `beta a b ha hb` or `gamma a ha`, ran out of 2 GB; under the axioms
   they took no time. Give the instance: `exact (measurable_real_scal _
   _)` (Statistics/BetaLaw and GammaLaw, 2026-11-18).
+- A `_` left for a `Local Instance` that now takes a moved binder that
+  is not a class (`gc : forall i y y', ...`) can run out of memory
+  instead of failing: `@measurable_compose ... (measurable_past k) _`
+  in Probability/DoobProcess `measurable_doob_sigma` used 2 GB once
+  `measurable_doob_at` took `mg gc`. Give the instance by name,
+  `(measurable_doob_at mg gc k)` (2026-11-19, step (51)).

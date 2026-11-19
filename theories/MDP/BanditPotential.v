@@ -40,11 +40,6 @@ Local Open Scope list_scope.
 
 #[local] Set Default Proof Using "All".
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The arms below [ρ] *)
 
 Section Potential.
@@ -69,50 +64,60 @@ Section Potential.
 
   Section Stall.
 
-    Context (ρ : R) (hρ : ρ < r astar) (hV : forall t, V t ≤ ρ) (t0 : nat) (ε : R)
-      (hε : 0 < ε) (hε1 : ε ≤ 1) (hlo : forall a, InList a l -> r a < ρ -> r a + ε ≤ V t0).
+    Context (ρ : R) (hρ : ρ < r astar) (t0 : nat) (ε : R) (hε : 0 < ε) (hε1 : ε ≤ 1).
 
     Local Notation lo a := (match Rle_lt_dec ρ (r a) with inl _ => 0 | inr _ => 1 end).
     Local Notation pL t := (list_sum (list_map (fun a => lo a * p t a) l)).
     Local Notation Ψ t := (list_sum (list_map (fun a => lo a * exp (th t a - th t astar)) l)).
     Local Notation Δ := (r astar - ρ).
 
-    Lemma lo_cases (a : B) : ((lo a = 0) * (ρ ≤ r a)) + ((lo a = 1) * (r a < ρ)).
+    Lemma lo_cases `{lem : ExcludedMiddle} `{ua : Univalence}
+        (hV : forall t, V t ≤ ρ) (hlo : forall a, InList a l -> r a < ρ -> r a + ε ≤ V t0)
+        (a : B) : ((lo a = 0) * (ρ ≤ r a)) + ((lo a = 1) * (r a < ρ)).
     Proof. destruct (Rle_lt_dec ρ (r a)) as [h | h]; [left | right]; exact (idpath, h). Qed.
 
-    Lemma lo_nonneg (a : B) : 0 ≤ lo a.
+    Lemma lo_nonneg `{lem : ExcludedMiddle} `{ua : Univalence}
+        (hV : forall t, V t ≤ ρ) (hlo : forall a, InList a l -> r a < ρ -> r a + ε ≤ V t0)
+        (a : B) : 0 ≤ lo a.
     Proof.
-      destruct (lo_cases a) as [[e _] | [e _]]; rewrite e; [exact (Rle_refl _) |].
+      destruct (lo_cases hV hlo a) as [[e _] | [e _]]; rewrite e; [exact (Rle_refl _) |].
       exact (Rlt_le_incl _ _ Rlt_0_1).
     Qed.
 
-    Lemma lo_sq (a : B) : lo a * lo a = lo a.
-    Proof. destruct (lo_cases a) as [[e _] | [e _]]; rewrite e; cring_paths. Qed.
+    Lemma lo_sq `{lem : ExcludedMiddle} `{ua : Univalence}
+        (hV : forall t, V t ≤ ρ) (hlo : forall a, InList a l -> r a < ρ -> r a + ε ≤ V t0)
+        (a : B) : lo a * lo a = lo a.
+    Proof. destruct (lo_cases hV hlo a) as [[e _] | [e _]]; rewrite e; cring_paths. Qed.
 
-    Lemma lo_astar : lo astar = 0.
+    Lemma lo_astar `{lem : ExcludedMiddle} `{ua : Univalence}
+        (hV : forall t, V t ≤ ρ) (hlo : forall a, InList a l -> r a < ρ -> r a + ε ≤ V t0)
+        : lo astar = 0.
     Proof.
-      destruct (lo_cases astar) as [[e _] | [_ k]]; [exact e |].
+      destruct (lo_cases hV hlo astar) as [[e _] | [_ k]]; [exact e |].
       destruct (Rlt_not_le _ _ (Rlt_le_trans _ _ _ k (Rlt_le_incl _ _ hρ)) (Rle_refl _)).
     Qed.
 
-    Lemma rho_le_one : ρ ≤ 1.
+    Lemma rho_le_one `{lem : ExcludedMiddle} `{ua : Univalence}
+        (hV : forall t, V t ≤ ρ) (hlo : forall a, InList a l -> r a < ρ -> r a + ε ≤ V t0) : ρ ≤ 1.
     Proof. pose proof (hr1 astar ia). linarith. Qed.
 
     (** [ρ - V_t + (r(a⋆) - ρ) π_t(a⋆) ≤ π_t(L)]. *)
-    Lemma gap_lo (t : nat) : ρ - V t + Δ * p t astar ≤ pL t.
+    Lemma gap_lo `{lem : ExcludedMiddle} `{ua : Univalence}
+        (hV : forall t, V t ≤ ρ) (hlo : forall a, InList a l -> r a < ρ -> r a + ε ≤ V t0)
+        (t : nat) : ρ - V t + Δ * p t astar ≤ pL t.
     Proof.
       set (h := fun a => lo a * p t a - p t a * (ρ - r a)).
       assert (hn : forall a, InList a l -> 0 ≤ h a).
       { intros a i. unfold h. pose proof (bandit_pi_nonneg l ne (th t) a) as q.
-        pose proof (hr0 a i). pose proof rho_le_one.
-        destruct (lo_cases a) as [[e k] | [e k]]; rewrite e.
+        pose proof (hr0 a i). pose proof (rho_le_one hV hlo).
+        destruct (lo_cases hV hlo a) as [[e k] | [e k]]; rewrite e.
         - refine (Rle_rewrite_r _ (Rmult_le_pos _ _ q (_ : 0 ≤ r a - ρ))); [cring_paths |].
           linarith.
         - refine (Rle_rewrite_r _ (Rmult_le_pos _ _ q (_ : 0 ≤ 1 - ρ + r a))); [cring_paths |].
           linarith. }
       pose proof (list_sum_map_inlist_le h l hn astar ia) as k.
       assert (ea : h astar = p t astar * Δ).
-      { unfold h. rewrite lo_astar. cring_paths. }
+      { unfold h. rewrite (lo_astar hV hlo). cring_paths. }
       assert (es : list_sum (list_map h l) = pL t - (ρ - V t)).
       { unfold h. rewrite list_sum_map_minus.
         assert (e1 : list_sum (list_map (fun a => p t a * (ρ - r a)) l) = ρ - V t).
@@ -127,33 +132,41 @@ Section Potential.
       linarith.
     Qed.
 
-    Lemma pL_lower (t : nat) : Δ * p t astar ≤ pL t.
-    Proof. pose proof (gap_lo t). pose proof (hV t). linarith. Qed.
+    Lemma pL_lower `{lem : ExcludedMiddle} `{ua : Univalence}
+        (hV : forall t, V t ≤ ρ) (hlo : forall a, InList a l -> r a < ρ -> r a + ε ≤ V t0)
+        (t : nat) : Δ * p t astar ≤ pL t.
+    Proof. pose proof (gap_lo hV hlo t). pose proof (hV t). linarith. Qed.
 
-    Lemma gap_le_pL (t : nat) : ρ - V t ≤ pL t.
+    Lemma gap_le_pL `{lem : ExcludedMiddle} `{ua : Univalence}
+        (hV : forall t, V t ≤ ρ) (hlo : forall a, InList a l -> r a < ρ -> r a + ε ≤ V t0)
+        (t : nat) : ρ - V t ≤ pL t.
     Proof.
-      pose proof (gap_lo t).
+      pose proof (gap_lo hV hlo t).
       pose proof (Rmult_le_pos _ _ (ltac:(linarith) : 0 ≤ Δ) (bandit_pi_nonneg l ne (th t) astar)).
       linarith.
     Qed.
 
-    Lemma Ψ_nonneg (t : nat) : 0 ≤ Ψ t.
+    Lemma Ψ_nonneg `{lem : ExcludedMiddle} `{ua : Univalence}
+        (hV : forall t, V t ≤ ρ) (hlo : forall a, InList a l -> r a < ρ -> r a + ε ≤ V t0)
+        (t : nat) : 0 ≤ Ψ t.
     Proof.
       apply list_sum_map_nonneg. intros a _.
-      exact (Rmult_le_pos _ _ (lo_nonneg a) (Rlt_le_incl _ _ (exp_pos _))).
+      exact (Rmult_le_pos _ _ (lo_nonneg hV hlo a) (Rlt_le_incl _ _ (exp_pos _))).
     Qed.
 
     (** * 2. The potential falls after [t₀] *)
 
     Local Notation X t := (list_sum (list_map (fun a => lo a * exp (th t a - th t astar) * p t a) l)).
 
-    Lemma step_lo (k : nat) (a : B) (i : InList a l)
+    Lemma step_lo `{lem : ExcludedMiddle} `{ua : Univalence}
+        (hV : forall t, V t ≤ ρ) (hlo : forall a, InList a l -> r a < ρ -> r a + ε ≤ V t0)
+        (k : nat) (a : B) (i : InList a l)
       : lo a * exp (th (S (k + t0)) a - th (S (k + t0)) astar)
         ≤ lo a * exp (th (k + t0) a - th (k + t0) astar)
           - η * ε / 3 * (lo a * exp (th (k + t0) a - th (k + t0) astar) * p (k + t0) a).
     Proof.
       set (t := (k + t0)%nat).
-      destruct (lo_cases a) as [[e _] | [e q]]; rewrite e;
+      destruct (lo_cases hV hlo a) as [[e _] | [e q]]; rewrite e;
         [refine (Rle_rewrite_r _ (Rle_rewrite_l _ (Rle_refl 0))); cring_paths |].
       pose proof (hlo a i q) as h0.
       pose proof (value_mono_le t0 t (leq_add_l t0 k)) as h1. clearbody t.
@@ -189,13 +202,17 @@ Section Potential.
       refine (Rle_rewrite_l _ (Rle_rewrite_r _ (Rle_trans _ _ _ k1 k2))); cring_paths.
     Qed.
 
-    Lemma Ψ_step (k : nat) : Ψ (S (k + t0)) ≤ Ψ (k + t0) - η * ε / 3 * X (k + t0).
+    Lemma Ψ_step `{lem : ExcludedMiddle} `{ua : Univalence}
+        (hV : forall t, V t ≤ ρ) (hlo : forall a, InList a l -> r a < ρ -> r a + ε ≤ V t0)
+        (k : nat) : Ψ (S (k + t0)) ≤ Ψ (k + t0) - η * ε / 3 * X (k + t0).
     Proof.
-      refine (Rle_trans _ _ _ (list_sum_map_le _ _ l (step_lo k)) (Rle_rewrite_l _ (Rle_refl _))).
+      refine (Rle_trans _ _ _ (list_sum_map_le _ _ l (step_lo hV hlo k)) (Rle_rewrite_l _ (Rle_refl _))).
       rewrite list_sum_map_minus, list_sum_map_mult_l. reflexivity.
     Qed.
 
-    Lemma X_lower (t : nat) : Δ * pL t ≤ K * X t.
+    Lemma X_lower `{lem : ExcludedMiddle} `{ua : Univalence}
+        (hV : forall t, V t ≤ ρ) (hlo : forall a, InList a l -> r a < ρ -> r a + ε ≤ V t0)
+        (t : nat) : Δ * pL t ≤ K * X t.
     Proof.
       pose proof (bandit_pi_pos l ne (th t) astar) as ps.
       apply (Rmult_le_reg_l (p t astar)); [exact ps |].
@@ -204,11 +221,11 @@ Section Potential.
         rewrite (bandit_pi_ratio l (th t) a astar).
         transitivity ((lo a * lo a) * (exp (th t a - th t astar) * p t astar)
                       * (exp (th t a - th t astar) * p t astar)); [| cring_paths].
-        rewrite lo_sq. cring_paths. }
+        rewrite (lo_sq hV hlo). cring_paths. }
       pose proof (list_sum_sq_le l (fun a => lo a * p t a)) as cs.
       rewrite <- e in cs.
       pose proof (Rmult_le_compat_r _ _ _ (Rle_trans _ _ _ (Rmult_le_pos _ _ (ltac:(linarith) : 0 ≤ Δ)
-                    (Rlt_le_incl _ _ ps)) (pL_lower t)) (pL_lower t)) as k.
+                    (Rlt_le_incl _ _ ps)) (pL_lower hV hlo t)) (pL_lower hV hlo t)) as k.
       refine (Rle_trans _ _ _ (Rle_rewrite_r _ (Rle_rewrite_l _ (Rle_trans _ _ _ k cs))) (Rle_refl _));
         cring_paths.
     Qed.
@@ -216,5 +233,3 @@ Section Potential.
   End Stall.
 
 End Potential.
-
-End Classical.

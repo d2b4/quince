@@ -64,10 +64,10 @@ Section Doob.
   Local Notation past_sigma k := (measurable_generated (select_event f (fun _ => true) k)).
 
   Local Instance measurable_doob_at_here (k : nat) : IsMeasurableMap (doob_at P f g k)
-    := measurable_doob_at P f hm z0 n c g mg gn gc k.
+    := measurable_doob_at P f hm z0 n c g gn mg gc k.
 
   Local Instance integrable_doob_here (k : nat) : IsIntegrable mu (doob P f g k)
-    := integrable_doob P f hm z0 n c g mg gn gc k.
+    := integrable_doob P f hm z0 n c g gn mg gc k.
 
   (** * 1. The martingale step *)
 
@@ -171,7 +171,7 @@ Section Doob.
       : doob_at P f g k y = integral mu (fun v => doob_next (y, f k v)).
     Proof.
       pose proof (transport (fun h => IsIntegrable mu h) (path_forall _ _ (frozen_at y))^
-                    (integrable_g_splice P f hm z0 n c g mg gn gc y k)) as i.
+                    (integrable_g_splice P f hm z0 n c g gn mg gc y k)) as i.
       unfold doob_at, expectation.
       rewrite <- (path_forall _ _ (frozen_at y)).
       refine (freeze_r P f hm hi (sel_drop (fun _ => true) k) n k
@@ -228,7 +228,7 @@ Section Doob.
   Global Instance ismartingale_doob : IsMartingale mu (fun k => past_sigma k) (doob P f g).
   Proof.
     constructor.
-    - constructor; [exact (measurable_doob_sigma P f hm z0 n c g mg gn gc) | exact _].
+    - constructor; [exact (measurable_doob_sigma P f hm z0 n c g gn mg gc) | exact _].
     - exact doob_step.
   Qed.
 

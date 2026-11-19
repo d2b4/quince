@@ -40,11 +40,6 @@ From Quince.Learning Require Import ExploreCommit MeasurableArgmax UCB StackRun 
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 
@@ -52,11 +47,11 @@ Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 Section Level.
 
-  Context {X : Type} `{IsSigmaAlgebra X}
-    {k : nat} (arm : nat -> Fin (S k)) (m : nat) (rw : Fin (S k) -> nat -> X -> R)
-    (mrw : forall i s, IsMeasurableMap (rw i s)).
+  Context {X : Type} `{IsSigmaAlgebra X} {k : nat} (arm : nat -> Fin (S k)) (m : nat)
+    (rw : Fin (S k) -> nat -> X -> R).
 
-  Lemma measurable_stack_mean_at (i : Fin (S k))
+  Lemma measurable_stack_mean_at `{lem : ExcludedMiddle} `{ua : Univalence}
+      (mrw : forall i s, IsMeasurableMap (rw i s)) (i : Fin (S k))
     : IsMeasurableMap (fun x => stack_mean (fun j r => rw j r x) i m).
   Proof.
     unfold stack_mean.
@@ -67,7 +62,8 @@ Section Level.
 
   (** [1{s < T_i(n)}] for ETC on the table [rw] is measurable: it is a
       function of the commit, whose levels are measurable. *)
-  Lemma measurable_etc_gt (n : nat) (i : Fin (S k)) (s : nat)
+  Lemma measurable_etc_gt `{lem : ExcludedMiddle} `{ua : Univalence}
+      (mrw : forall i s, IsMeasurableMap (rw i s)) (n : nat) (i : Fin (S k)) (s : nat)
     : IsMeasurableMap
         (fun x => ind (s < play_counts (etc_choice arm m (fun j r => rw j r x)) n i)%nat).
   Proof.
@@ -77,7 +73,7 @@ Section Level.
               (fun j => measurable_real_const _)).
     intro d.
     refine (measurable_iff _ _ (measurable_fin_argmax k (fun i x => stack_mean (fun j r => rw j r x) i m)
-                                  measurable_stack_mean_at d) _).
+                                  (measurable_stack_mean_at mrw) d) _).
     intro x. split; exact idmap.
   Qed.
 
@@ -87,17 +83,14 @@ End Level.
 
 Section Entry.
 
-  Context `{HasTrChoice 0 nat} {X : Type} `{IsSigmaAlgebra X}
-    (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}
-    (k : nat) (Z : nat -> X -> R) (mZ : forall j, IsMeasurableMap (Z j))
-    (hZ : IndependentRVSeq P Z)
-    (enc : Fin (S k) -> nat -> nat)
-    (henc : forall i s j r, enc i s = enc j r -> ((i = j) * (s = r))%type)
-    (arm : nat -> Fin (S k)) (m : nat)
-    (hcount : forall i, sum_range (fun t => ind (arm t = i)) (m * S k)%nat = INR m).
+  Context `{HasTrChoice 0 nat} {X : Type} `{IsSigmaAlgebra X} (P : (X -> HProp) -> R) (k : nat)
+    (Z : nat -> X -> R) (enc : Fin (S k) -> nat -> nat)
+    (henc : forall i s j r, enc i s = enc j r -> ((i = j) * (s = r))%type) (arm : nat -> Fin (S k))
+    (m : nat) (hcount : forall i, sum_range (fun t => ind (arm t = i)) (m * S k)%nat = INR m).
 
   (** [1{s < T_i(n)}] for ETC at the outcome [x]. *)
-  Definition etc_gt (n : nat) (i : Fin (S k)) (s : nat) (x : X) : R
+  Definition etc_gt `{lem : ExcludedMiddle} `{ua : Univalence}
+      (n : nat) (i : Fin (S k)) (s : nat) (x : X) : R
     := ind (s < play_counts (etc_choice arm m (fun j r => Z (enc j r) x)) n i)%nat.
 
   (** The entries below [m], and [0] elsewhere. *)
@@ -105,7 +98,8 @@ Section Entry.
     := if dec (r < m)%nat then Z (enc j r) x else 0.
 
   (** ETC's run reads the table only below [m]. *)
-  Lemma etc_gt_off (n : nat) (i : Fin (S k)) (s : nat) (x : X)
+  Lemma etc_gt_off `{lem : ExcludedMiddle} `{ua : Univalence}
+      (n : nat) (i : Fin (S k)) (s : nat) (x : X)
     : etc_gt n i s x
       = ind (s < play_counts (etc_choice arm m (fun j r => etc_off j r x)) n i)%nat.
   Proof.
@@ -127,7 +121,8 @@ Section Entry.
   Qed.
 
   (** For [s < m] the event does not depend on the outcome. *)
-  Lemma etc_gt_const (n : nat) (i : Fin (S k)) (s : nat) (hs : (s < m)%nat) (x : X)
+  Lemma etc_gt_const `{lem : ExcludedMiddle} `{ua : Univalence}
+      (n : nat) (i : Fin (S k)) (s : nat) (hs : (s < m)%nat) (x : X)
     : etc_gt n i s x = ind (s < play_counts (etc_choice arm m (fun _ _ => (0 : R))) n i)%nat.
   Proof.
     unfold etc_gt. destruct (leq_dichotomy n (m * S k)) as [l | l].
@@ -140,7 +135,7 @@ Section Entry.
 
   (** Measurability for the σ-algebra of the terms of [Z] other than
       [enc i s]: in lemmas of their own, as in [UCBEntry]. *)
-  Lemma measurable_const_off (j N : nat) (a : R)
+  Lemma measurable_const_off `{lem : ExcludedMiddle} `{ua : Univalence} (j N : nat) (a : R)
     : @IsMeasurableMap X R (measurable_generated (select_event Z (all_but j) N)) _ (fun _ => a).
   Proof.
     pose proof (issigmaalgebra_generated (select_event Z (all_but j) N)) as sG.
@@ -149,7 +144,8 @@ Section Entry.
       intro x; cbn; split; intro w; first [exact tt | exact h | elim (nh w) | elim w].
   Qed.
 
-  Lemma measurable_etc_off (i : Fin (S k)) (s N : nat) (hs : (m <= s)%nat)
+  Lemma measurable_etc_off `{lem : ExcludedMiddle} `{ua : Univalence}
+      (i : Fin (S k)) (s N : nat) (hs : (m <= s)%nat)
     (hN : forall j r, (r < m)%nat -> (enc j r < N)%nat) (j : Fin (S k)) (r : nat)
     : @IsMeasurableMap X R (measurable_generated (select_event Z (all_but (enc i s)) N)) _
         (etc_off j r).
@@ -163,18 +159,21 @@ Section Entry.
     - exact (measurable_const_off (enc i s) N 0).
   Qed.
 
-  Lemma measurable_etc_gt_off (n : nat) (i : Fin (S k)) (s N : nat) (hs : (m <= s)%nat)
+  Lemma measurable_etc_gt_off `{lem : ExcludedMiddle} `{ua : Univalence}
+      (n : nat) (i : Fin (S k)) (s N : nat) (hs : (m <= s)%nat)
     (hN : forall j r, (r < m)%nat -> (enc j r < N)%nat)
     : @IsMeasurableMap X R (measurable_generated (select_event Z (all_but (enc i s)) N)) _
         (fun x => ind (s < play_counts (etc_choice arm m (fun j r => etc_off j r x)) n i)%nat).
   Proof.
     pose proof (issigmaalgebra_generated (select_event Z (all_but (enc i s)) N)) as sG.
-    exact (@measurable_etc_gt X _ sG k arm m etc_off (measurable_etc_off i s N hs hN) n i s).
+    exact (@measurable_etc_gt X _ sG k arm m etc_off _ _ (measurable_etc_off i s N hs hN) n i s).
   Qed.
 
   (** The event that ETC reads arm [i]'s [s]-th entry is independent of
       that entry; [u] and [v] as in [UCBEntry.gt_ind_independent]. *)
-  Theorem etc_gt_independent (n : nat) (i : Fin (S k)) (s : nat) (u v : R -> R)
+  Theorem etc_gt_independent `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (mZ : forall j, IsMeasurableMap (Z j))
+      (hZ : IndependentRVSeq P Z) (n : nat) (i : Fin (S k)) (s : nat) (u v : R -> R)
     (mu_u : IsMeasurableMap u) (mv : IsMeasurableMap v)
     : IndependentRV P (fun x => u (etc_gt n i s x)) (fun x => v (Z (enc i s) x)).
   Proof.
@@ -211,8 +210,7 @@ Example etc_off_late {X : Type} (k : nat) (Z : nat -> X -> R) (enc : Fin (S k) -
 Proof. unfold etc_off. destruct (dec (m < m)%nat) as [l | _]; [elim (lt_irrefl _ l) | reflexivity]. Qed.
 
 (** One arm, explored once: after two rounds it has been played twice. *)
-Example etc_gt_one_arm {X : Type} (Z : nat -> X -> R) (enc : Fin 1 -> nat -> nat) (x : X)
+Example etc_gt_one_arm `{lem : ExcludedMiddle} `{ua : Univalence}
+    {X : Type} (Z : nat -> X -> R) (enc : Fin 1 -> nat -> nat) (x : X)
   : etc_gt 0 Z enc (fun _ => inr tt) 1 2 (inr tt) 1 x = 1.
 Proof. reflexivity. Qed.
-
-End Classical.

@@ -153,10 +153,10 @@ Section Entry.
         (fun x => ind (s < ucb_counts delta (table k (table_off i s n) x) n i)%nat).
   Proof.
     pose proof (issigmaalgebra_generated (select_event Z (all_but (enc i s)) N)) as sG.
-    exact (@measurable_at_level _ _ X _ sG
+    exact (@measurable_at_level X _ sG _ _
              (fun x => ucb_counts delta (table k (table_off i s n) x) n i) n
              (fun x => ucb_counts_le delta (table k (table_off i s n) x) n i)
-             (@measurable_counts _ _ X _ sG k delta (table_off i s n)
+             (@measurable_counts X _ sG k delta (table_off i s n) _ _
                 (measurable_table_off i s n N hN) n i)
              (fun v _ => ind (s < v)%nat)
              (fun v => @measurable_real_const X _ sG _ _ _)).

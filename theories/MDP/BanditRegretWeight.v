@@ -46,11 +46,6 @@ From Quince.MDP Require Import BanditSoftmax BanditAscent.
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The summed squared gaps *)
 
 Section Weight.
@@ -65,7 +60,7 @@ Section Weight.
   Local Notation pw s := (bandit_pi l (bandit_iter l r η θ1 s) astar).
 
   (** One step: [a c² δ_s² ≤ δ_s - δ_{s+1}] where [π_s(a⋆) ≥ c]. *)
-  Lemma bandit_gap_step_weight (s : nat) (hs : c ≤ pw s)
+  Lemma bandit_gap_step_weight `{lem : ExcludedMiddle} `{ua : Univalence} (s : nat) (hs : c ≤ pw s)
     : ascent_coef η * (c * c) * (δ s * δ s) ≤ δ s - δ (S s).
   Proof.
     pose proof (bandit_gap_step l ne r hr0 hr1 η hη0 hη2 astar ia (bandit_iter l r η θ1 s)) as h.
@@ -83,10 +78,11 @@ Section Weight.
     refine (Rle_trans _ _ _ (Rle_rewrite_l _ k) _); [cring_paths |]. clearbody p d d' a. linarith.
   Qed.
 
-  Context (T : nat) (hT : forall s, (s < T)%nat -> c ≤ pw s).
+  Context (T : nat).
 
   (** Summed and telescoped, with [δ_0 ≤ 1] and [δ_T ≥ 0]. *)
-  Theorem bandit_gap_sq_sum_weight
+  Theorem bandit_gap_sq_sum_weight `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hT : forall s, (s < T)%nat -> c ≤ pw s)
     : ascent_coef η * (c * c) * sum_range (fun s => δ s * δ s) T ≤ 1.
   Proof.
     rewrite sum_range_mult_l.
@@ -98,14 +94,15 @@ Section Weight.
   Qed.
 
   (** Cauchy–Schwarz: [a c² (Σ_{s<T} δ_s)² ≤ T]. *)
-  Theorem bandit_regret_sq_weight
+  Theorem bandit_regret_sq_weight `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hT : forall s, (s < T)%nat -> c ≤ pw s)
     : ascent_coef η * (c * c) * (sum_range (fun s => δ s) T * sum_range (fun s => δ s) T)
       ≤ INR T.
   Proof.
     pose proof (fst (ascent_coef_bounds η hη0 hη2)) as ha.
     assert (hac : 0 ≤ ascent_coef η * (c * c)) by exact (Rmult_le_pos _ _ ha (Rle_0_sqr c)).
     pose proof (Rmult_le_compat_l _ _ _ hac (sum_square_le (fun s => δ s) T)) as q1.
-    pose proof (Rmult_le_compat_l _ _ _ (INR_nonneg T) bandit_gap_sq_sum_weight) as q2.
+    pose proof (Rmult_le_compat_l _ _ _ (INR_nonneg T) (bandit_gap_sq_sum_weight hT)) as q2.
     refine (Rle_trans _ _ _ q1 (Rle_rewrite_l _ (Rle_rewrite_r _ q2))); cring_paths.
   Qed.
 
@@ -123,9 +120,9 @@ Section Mei.
   Local Notation δ s := (bandit_gap l r astar (bandit_iter l r (2 / 5) θ1 s)).
   Local Notation pw s := (bandit_pi l (bandit_iter l r (2 / 5) θ1 s) astar).
 
-  Let hη0 : 0 ≤ 2 / 5. Proof. linarith. Qed.
-  Let hη2 : 2 / 5 ≤ 2. Proof. linarith. Qed.
-  Let ha : ascent_coef (2 / 5) = 8 / 25.
+  Let hη0 `{lem : ExcludedMiddle} `{ua : Univalence} : (0 : R) ≤ 2 / 5. Proof. linarith. Qed.
+  Let hη2 `{lem : ExcludedMiddle} `{ua : Univalence} : (2 / 5 : R) ≤ 2. Proof. linarith. Qed.
+  Let ha `{lem : ExcludedMiddle} `{ua : Univalence} : ascent_coef (2 / 5) = 8 / 25.
   Proof.
     unfold ascent_coef. cfield_paths.
     split; [| split]; apply Rlt_neq;
@@ -133,7 +130,8 @@ Section Mei.
   Qed.
 
   (** [Σ_{s<T} δ_s ≤ √(5T) / c]. *)
-  Theorem bandit_regret_sqrt_weight (T : nat) (hT : forall s, (s < T)%nat -> c ≤ pw s)
+  Theorem bandit_regret_sqrt_weight `{lem : ExcludedMiddle} `{ua : Univalence}
+      (T : nat) (hT : forall s, (s < T)%nat -> c ≤ pw s)
     : sum_range (fun s => δ s) T ≤ sqrt (5 * INR T) * / c.
   Proof.
     pose proof (bandit_regret_sq_weight l ne r hr0 hr1 _ hη0 hη2 astar ia hopt θ1 c hc T hT) as h.
@@ -149,7 +147,8 @@ Section Mei.
   Qed.
 
   (** [δ_{s+1} ≤ 5 / (c² (s + 2))] where [c ≤ π_j] for [j ≤ s]. *)
-  Lemma bandit_gap_succ_weight (s : nat) (hs : forall j, (j < S s)%nat -> c ≤ pw j)
+  Lemma bandit_gap_succ_weight `{lem : ExcludedMiddle} `{ua : Univalence}
+      (s : nat) (hs : forall j, (j < S s)%nat -> c ≤ pw j)
     : δ (S s) ≤ 5 * / (c * c) * / INR (S (S s)).
   Proof.
     pose proof (Rle_trans _ _ _ (hs O _) (bandit_pi_le_one l ne (bandit_iter l r (2 / 5) θ1 O) astar ia))
@@ -184,7 +183,8 @@ Section Mei.
   Qed.
 
   (** [Σ_{s≤T} δ_s ≤ 5 ln (T + 1) / c² + 1]. *)
-  Theorem bandit_regret_log_weight (T : nat) (hT : forall s, (s < T)%nat -> c ≤ pw s)
+  Theorem bandit_regret_log_weight `{lem : ExcludedMiddle} `{ua : Univalence}
+      (T : nat) (hT : forall s, (s < T)%nat -> c ≤ pw s)
     : sum_range (fun s => δ s) (S T) ≤ 5 * / (c * c) * ln (INR (S T)) + 1.
   Proof.
     unfold sum_range. rewrite fold_range_shift.
@@ -205,7 +205,8 @@ Section Mei.
 
   (** Mei et al.'s lemma 4, the bound on the sum of the gaps, for any
       lower bound [c] on the weights before [T + 1]. *)
-  Corollary bandit_regret_lemma4 (T : nat) (hT : forall s, (s < S T)%nat -> c ≤ pw s)
+  Corollary bandit_regret_lemma4 `{lem : ExcludedMiddle} `{ua : Univalence}
+      (T : nat) (hT : forall s, (s < S T)%nat -> c ≤ pw s)
     : sum_range (fun s => δ s) (S T)
       ≤ Rmin (sqrt (5 * INR (S T)) * / c) (5 * / (c * c) * ln (INR (S T)) + 1).
   Proof.
@@ -214,5 +215,3 @@ Section Mei.
   Qed.
 
 End Mei.
-
-End Classical.

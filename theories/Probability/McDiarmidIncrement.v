@@ -86,7 +86,7 @@ Section Increment.
       := measurable_doob_next P f hm z0 n c g mg gn gc k.
 
     Lemma next_bounded (p : (nat -> Z) * Z) : Rabs (next p) ≤ gB.
-    Proof. exact (doob_at_bounded P f hm z0 n c g mg gn gc (S k) _). Qed.
+    Proof. exact (doob_at_bounded P f hm z0 n c g gn mg gc (S k) _). Qed.
 
     (** [D_{k+1}] from the past and the [k]-th variable. *)
     Lemma next_sample (x : X) : D (S k) x = next (first_terms f z0 k x, f k x).
@@ -130,8 +130,8 @@ Section Increment.
     Proof.
       unfold doob_next, doob_at; cbn.
       refine (Rle_trans _ _ _ (expectation_dist_le P _ _ (fun _ => c k)
-                (IsIntegrable0 := integrable_g_splice P f hm z0 n c g mg gn gc _ (S k))
-                (IsIntegrable1 := integrable_g_splice P f hm z0 n c g mg gn gc _ (S k))
+                (IsIntegrable0 := integrable_g_splice P f hm z0 n c g gn mg gc _ (S k))
+                (IsIntegrable1 := integrable_g_splice P f hm z0 n c g gn mg gc _ (S k))
                 (IsIntegrable2 := integrable_const _ _) _) _).
       - intros w. apply gc. intros j q. unfold splice, update.
         destruct (dec (j < S k)%nat); [| reflexivity].
@@ -146,7 +146,7 @@ Section Increment.
       { intros w. unfold increment_at.
         pose proof (Rle_abs (next (y, f k w))). pose proof (next_bounded (y, f k w)).
         pose proof (Rle_abs (- doob_at P f g k y)).
-        pose proof (doob_at_bounded P f hm z0 n c g mg gn gc k y).
+        pose proof (doob_at_bounded P f hm z0 n c g gn mg gc k y).
         rewrite Rabs_Ropp in *. linarith. }
       assert (ho : forall w w', increment_at y w - increment_at y w' ≤ c k).
       { intros w w'. unfold increment_at.
@@ -213,7 +213,7 @@ Section Increment.
                       => K * exp (lam * (doob_at P f g k (fst p) - EZ)) - mgf_phi lam p).
       pose proof (measurable_compose (fun p : (nat -> Z) * Z => fst p) (doob_at P f g k)
                     (IsMeasurableMap0 := measurable_fst)
-                    (IsMeasurableMap1 := measurable_doob_at P f hm z0 n c g mg gn gc k)) as m0.
+                    (IsMeasurableMap1 := measurable_doob_at P f hm z0 n c g gn mg gc k)) as m0.
       pose proof (measurable_real_scal K _
                     (IsMeasurableMap0 := measurable_exp_scal lam
                                            (fun p : (nat -> Z) * Z => doob_at P f g k (fst p) - EZ)))
@@ -221,14 +221,14 @@ Section Increment.
       pose proof (measurable_real_plus _ (fun p => - mgf_phi lam p) (IsMeasurableMap0 := m1)) as mphi2.
       pose proof (measurable_exp_scal lam (fun x => D (S k) x - EZ)
                     (IsMeasurableMap0 := measurable_real_plus _ _
-                       (IsMeasurableMap0 := measurable_doob P f hm z0 n c g mg gn gc (S k)))) as mA.
+                       (IsMeasurableMap0 := measurable_doob P f hm z0 n c g gn mg gc (S k)))) as mA.
       pose proof (measurable_exp_scal lam (fun x => D k x - EZ)
                     (IsMeasurableMap0 := measurable_real_plus _ _
-                       (IsMeasurableMap0 := measurable_doob P f hm z0 n c g mg gn gc k))) as mB.
+                       (IsMeasurableMap0 := measurable_doob P f hm z0 n c g gn mg gc k))) as mB.
       assert (bA : forall x, (0 ≤ exp (lam * (D (S k) x - EZ))) * (exp (lam * (D (S k) x - EZ)) ≤ lo)).
       { intros x. rewrite next_sample. exact (mgf_phi_between lam _). }
       assert (bB : forall x, (0 ≤ exp (lam * (D k x - EZ))) * (exp (lam * (D k x - EZ)) ≤ lo)).
-      { intros x. pose proof (doob_at_bounded P f hm z0 n c g mg gn gc k (sample f x)).
+      { intros x. pose proof (doob_at_bounded P f hm z0 n c g gn mg gc k (sample f x)).
         pose proof (Rle_abs (D k x)). pose proof (Rle_abs (- D k x)). rewrite Rabs_Ropp in *.
         split; [exact (Rlt_le_incl _ _ (exp_pos _)) |]. apply exp_between; unfold doob in *; linarith. }
       pose proof (integrable_between P _ 0 lo bA) as iA.
