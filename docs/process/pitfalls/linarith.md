@@ -52,3 +52,11 @@ is written and when to add one.
   `apply inl`) on a goal `x ≤ y` over `R`: `Rle` is `Rlt x y + (x = y)`,
   and the goal `left` leaves is not one `linarith` reads. `assert (h : x <
   y) by linarith` and give `exact (inl h)` (2026-11-17).
+- "Attempt to save an incomplete proof" at a `cfield_lra`, `lra` or
+  `linarith` proof once a section's `Let H : 0 < x := ...` binds
+  `` `{ua : Univalence} `` itself: the `Let` is now a function of `ua`,
+  not a hypothesis the tactic reads. Add `pose proof H.` at the proof's
+  start, for only the `Let`s the proof needs: a `pose proof` of one it
+  does not need makes the lemma take that `Let`'s section variables, and
+  callers break (StatsBook/Anova2Means, BetaMome, SlrOlsvar, 2026-11-19,
+  step (48) of the gap "The Dedekind cuts as the reals").

@@ -27,11 +27,6 @@ From Quince.Functional Require Import Normed NormedInstances BoundedLinear Opera
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The module of bounded linear maps *)
 
 Section Space.
@@ -45,19 +40,20 @@ Section Space.
     bl_map :> E -> F ;
     bl_bounded :: IsBoundedLinear (K := K) nE nF bl_map }.
 
-  Global Instance plus_bl : Plus BoundedLinear
+  Global Instance plus_bl `{lem : ExcludedMiddle} `{ua : Univalence} : Plus BoundedLinear
     := fun A B => Build_BoundedLinear (fun v => A v + B v) (isboundedlinear_plus abs nE nF A B).
 
-  Global Instance zero_bl : Zero BoundedLinear
+  Global Instance zero_bl `{ua : Univalence} : Zero BoundedLinear
     := Build_BoundedLinear (fun _ => 0) (isboundedlinear_zero abs nE nF).
 
-  Global Instance neg_bl : Neg BoundedLinear
+  Global Instance neg_bl `{lem : ExcludedMiddle} `{ua : Univalence} : Neg BoundedLinear
     := fun A => Build_BoundedLinear (fun v => - A v) (isboundedlinear_neg abs nE nF A).
 
-  Global Instance scalar_bl : Scalar K BoundedLinear
+  Global Instance scalar_bl `{ua : Univalence} : Scalar K BoundedLinear
     := fun k A => Build_BoundedLinear (fun v => scalar k (A v)) (isboundedlinear_scalar abs nE nF k A).
 
-  Definition bl_norm (A : BoundedLinear) : R := op_norm nE nF A.
+  Definition bl_norm `{lem : ExcludedMiddle} `{ua : Univalence}
+      (A : BoundedLinear) : R := op_norm nE nF A.
 
   Context `{Funext}.
 
@@ -80,7 +76,8 @@ Section Space.
               (fun A v => idpath) _ path_bounded_linear).
   Qed.
 
-  Global Instance isleftmodule_bl : IsLeftModule K BoundedLinear.
+  Global Instance isleftmodule_bl `{lem : ExcludedMiddle} `{ua : Univalence}
+      : IsLeftModule K BoundedLinear.
   Proof.
     snrefine (Build_IsLeftModule _ _ _ _ _ _ _ _ _ (Build_IsAbGroup _ _ _ _
       (Build_IsGroup _ _ _ _ (Build_IsMonoid _ _ _ (Build_IsSemiGroup _ _ _ _) _ _) _ _) _) _ _ _ _).
@@ -100,18 +97,22 @@ Section Space.
 
   (** * 2. The operator norm is a norm *)
 
-  Lemma bl_le (A : BoundedLinear) (v : E) : nF (A v) ≤ bl_norm A * nE v.
+  Lemma bl_le `{lem : ExcludedMiddle} `{ua : Univalence}
+      (A : BoundedLinear) (v : E) : nF (A v) ≤ bl_norm A * nE v.
   Proof. exact (op_norm_le abs nE nF A v). Qed.
 
-  Lemma bl_norm_nonneg (A : BoundedLinear) : 0 ≤ bl_norm A.
+  Lemma bl_norm_nonneg `{lem : ExcludedMiddle} `{ua : Univalence}
+      (A : BoundedLinear) : 0 ≤ bl_norm A.
   Proof. exact (op_norm_nonneg nE nF A). Qed.
 
-  Lemma bl_norm_least (A : BoundedLinear) (c : R) (hc : 0 ≤ c) (h : forall v : E, nF (A v) ≤ c * nE v)
+  Lemma bl_norm_least `{lem : ExcludedMiddle} `{ua : Univalence}
+      (A : BoundedLinear) (c : R) (hc : 0 ≤ c) (h : forall v : E, nF (A v) ≤ c * nE v)
     : bl_norm A ≤ c.
   Proof. exact (op_norm_least nE nF A c hc h). Qed.
 
   (** Axler's 6.46: the triangle inequality. *)
-  Lemma bl_norm_triangle (A B : BoundedLinear) : bl_norm (A + B) ≤ bl_norm A + bl_norm B.
+  Lemma bl_norm_triangle `{lem : ExcludedMiddle} `{ua : Univalence}
+      (A B : BoundedLinear) : bl_norm (A + B) ≤ bl_norm A + bl_norm B.
   Proof.
     pose proof (bl_norm_nonneg A). pose proof (bl_norm_nonneg B).
     apply bl_norm_least; [linarith | intro v].
@@ -123,7 +124,8 @@ Section Space.
 
   (** Axler's 6.46: homogeneity. Each direction is the least-bound
       property; the second divides by [abs k] where that is positive. *)
-  Lemma bl_norm_scalar (k : K) (A : BoundedLinear) : bl_norm (scalar k A) = abs k * bl_norm A.
+  Lemma bl_norm_scalar `{lem : ExcludedMiddle} `{ua : Univalence}
+      (k : K) (A : BoundedLinear) : bl_norm (scalar k A) = abs k * bl_norm A.
   Proof.
     pose proof (absval_nonneg (abs := abs) k) as hk.
     apply Rle_antisym.
@@ -147,7 +149,8 @@ Section Space.
         refine (Rle_rewrite_l _ (bl_norm_nonneg (scalar k A))). cring_paths.
   Qed.
 
-  Lemma bl_norm_zero_eq (A : BoundedLinear) (e : bl_norm A = 0) : A = 0.
+  Lemma bl_norm_zero_eq `{lem : ExcludedMiddle} `{ua : Univalence}
+      (A : BoundedLinear) (e : bl_norm A = 0) : A = 0.
   Proof.
     apply path_bounded_linear. intro v.
     apply (normed_zero (abs := abs) (nrm := nF)).
@@ -157,7 +160,8 @@ Section Space.
     - exact (normed_nonneg (abs := abs) (nrm := nF) _).
   Qed.
 
-  Global Instance isnormedmodule_bl : IsNormedModule BoundedLinear abs bl_norm.
+  Global Instance isnormedmodule_bl `{lem : ExcludedMiddle} `{ua : Univalence}
+      : IsNormedModule BoundedLinear abs bl_norm.
   Proof.
     split.
     - exact isleftmodule_bl.
@@ -170,17 +174,19 @@ Section Space.
 End Space.
 
 #[global] Arguments BoundedLinear K {E F _ _ _ _} nE nF.
-#[global] Arguments bl_norm {K E F _ _ _ _} nE nF A.
+#[global] Arguments bl_norm {K E F _ _ _ _} nE nF {lem ua} A.
 
 (** * 3. Examples *)
 
-Definition bl_id_R : BoundedLinear R Rabs Rabs := Build_BoundedLinear Rabs Rabs idmap _.
+Definition bl_id_R `{lem : ExcludedMiddle} `{ua : Univalence}
+    : BoundedLinear R Rabs Rabs := Build_BoundedLinear Rabs Rabs idmap _.
 
-Example bl_plus_at (x : R) : (bl_id_R + bl_id_R) x = x + x := idpath.
+Example bl_plus_at `{lem : ExcludedMiddle} `{ua : Univalence}
+    (x : R) : (bl_id_R + bl_id_R) x = x + x := idpath.
 
-Example bl_scalar_at (k x : R) : scalar k bl_id_R x = k * x := idpath.
+Example bl_scalar_at `{lem : ExcludedMiddle} `{ua : Univalence}
+    (k x : R) : scalar k bl_id_R x = k * x := idpath.
 
 (** The identity of [R] has norm [1] as an element of [L(R, R)]. *)
-Example bl_norm_id_R : bl_norm Rabs Rabs bl_id_R = 1 := op_norm_idmap_R.
-
-End Classical.
+Example bl_norm_id_R `{lem : ExcludedMiddle} `{ua : Univalence}
+    : bl_norm Rabs Rabs bl_id_R = 1 := op_norm_idmap_R.

@@ -37,11 +37,6 @@ From Quince.Functional Require Import Normed NormedInstances BoundedLinear.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The operator norm *)
 
 Section OpNorm.
@@ -49,13 +44,15 @@ Section OpNorm.
   Context {K E F : Type} `{Plus E, Scalar K E} `{Plus F, Scalar K F}
     (nE : E -> R) (nF : F -> R).
 
-  Definition op_set (A : E -> F) : R -> HProp
+  Definition op_set `{lem : ExcludedMiddle} `{ua : Univalence} (A : E -> F) : R -> HProp
     := fun r => Build_HProp (merely ((r = 0) + {v : E & prod (0 < nE v) (r = nF (A v) / nE v)})).
 
-  Lemma op_set_inhabited (A : E -> F) : merely {r : R & op_set A r}.
+  Lemma op_set_inhabited `{lem : ExcludedMiddle} `{ua : Univalence}
+      (A : E -> F) : merely {r : R & op_set A r}.
   Proof. exact (tr (0; tr (inl idpath))). Qed.
 
-  Lemma op_set_le (A : E -> F) (c : R) (hc : 0 ≤ c) (h : forall v : E, nF (A v) ≤ c * nE v)
+  Lemma op_set_le `{lem : ExcludedMiddle} `{ua : Univalence}
+      (A : E -> F) (c : R) (hc : 0 ≤ c) (h : forall v : E, nF (A v) ≤ c * nE v)
     : is_upper_bound (op_set A) c.
   Proof.
     intros r p. strip_truncations. destruct p as [p | [v [hv p]]].
@@ -65,28 +62,30 @@ Section OpNorm.
 
   Context (A : E -> F) `{!IsBoundedLinear (K := K) nE nF A}.
 
-  Lemma op_set_bound : bound (op_set A).
+  Lemma op_set_bound `{lem : ExcludedMiddle} `{ua : Univalence} : bound (op_set A).
   Proof.
     pose proof (bounded_const nE nF A) as b. strip_truncations. destruct b as [c [hc h]].
     exact (tr (c; op_set_le A c hc h)).
   Qed.
 
-  Definition op_norm : R := (completeness (op_set A) op_set_bound (op_set_inhabited A)).1.
+  Definition op_norm `{lem : ExcludedMiddle} `{ua : Univalence}
+      : R := (completeness (op_set A) op_set_bound (op_set_inhabited A)).1.
 
-  Definition op_norm_is_lub : is_lub (op_set A) op_norm
+  Definition op_norm_is_lub `{lem : ExcludedMiddle} `{ua : Univalence} : is_lub (op_set A) op_norm
     := (completeness (op_set A) op_set_bound (op_set_inhabited A)).2.
 
-  Lemma op_norm_nonneg : 0 ≤ op_norm.
+  Lemma op_norm_nonneg `{lem : ExcludedMiddle} `{ua : Univalence} : 0 ≤ op_norm.
   Proof. exact (fst op_norm_is_lub 0 (tr (inl idpath))). Qed.
 
-  Lemma op_norm_least (c : R) (hc : 0 ≤ c) (h : forall v : E, nF (A v) ≤ c * nE v) : op_norm ≤ c.
+  Lemma op_norm_least `{lem : ExcludedMiddle} `{ua : Univalence}
+      (c : R) (hc : 0 ≤ c) (h : forall v : E, nF (A v) ≤ c * nE v) : op_norm ≤ c.
   Proof. exact (snd op_norm_is_lub c (op_set_le A c hc h)). Qed.
 
 End OpNorm.
 
-#[global] Arguments op_norm {K E F _ _ _ _} nE nF A {_}.
-#[global] Arguments op_norm_nonneg {K E F _ _ _ _} nE nF A {_}.
-#[global] Arguments op_norm_least {K E F _ _ _ _} nE nF A {_} c hc h.
+#[global] Arguments op_norm {K E F _ _ _ _} nE nF A {_} {lem ua}.
+#[global] Arguments op_norm_nonneg {K E F _ _ _ _} nE nF A {_} {lem ua}.
+#[global] Arguments op_norm_least {K E F _ _ _ _} nE nF A {_} {lem ua} c hc h.
 
 (** * 2. The least bound *)
 
@@ -99,7 +98,8 @@ Section LeastBound.
 
   Context (A : E -> F) `{!IsBoundedLinear (K := K) nE nF A}.
 
-  Lemma op_norm_le (v : E) : nF (A v) ≤ op_norm nE nF A * nE v.
+  Lemma op_norm_le `{lem : ExcludedMiddle} `{ua : Univalence}
+      (v : E) : nF (A v) ≤ op_norm nE nF A * nE v.
   Proof.
     destruct (ordered_field_trichotomy 0 (nE v)) as [[l | e] | g].
     - apply le_mult_of_div_le; [exact l |].
@@ -109,7 +109,8 @@ Section LeastBound.
     - elim (Rlt_not_le _ _ g (normed_nonneg (abs := abs) (nrm := nE) v)).
   Qed.
 
-  Lemma op_norm_unit (v : E) (h : nE v ≤ 1) : nF (A v) ≤ op_norm nE nF A.
+  Lemma op_norm_unit `{lem : ExcludedMiddle} `{ua : Univalence}
+      (v : E) (h : nE v ≤ 1) : nF (A v) ≤ op_norm nE nF A.
   Proof.
     refine (Rle_trans _ _ _ (op_norm_le v) _).
     refine (Rle_rewrite_r _ (Rmult_le_compat_l _ _ _ (op_norm_nonneg nE nF A) h)).
@@ -118,7 +119,8 @@ Section LeastBound.
 
 End LeastBound.
 
-Lemma op_norm_compose {K : Type} `{IsRing K} (abs : K -> R) `{!IsAbsValue abs}
+Lemma op_norm_compose `{lem : ExcludedMiddle} `{ua : Univalence}
+    {K : Type} `{IsRing K} (abs : K -> R) `{!IsAbsValue abs}
   {E F G : Type} `{Plus E, Zero E, Neg E, Scalar K E} `{Plus F, Zero F, Neg F, Scalar K F}
   `{Plus G, Zero G, Neg G, Scalar K G} (nE : E -> R) (nF : F -> R) (nG : G -> R)
   `{!IsNormedModule E abs nE} `{!IsNormedModule F abs nF} `{!IsNormedModule G abs nG}
@@ -148,7 +150,8 @@ Section UnitBall.
 
   (** Axler's 6.43: the operator norm is the supremum over the unit ball,
       under [IsAbsSurjective], which [R] and [C] satisfy. *)
-  Theorem op_norm_lub (A : E -> F) `{!IsBoundedLinear (K := K) nE nF A}
+  Theorem op_norm_lub `{lem : ExcludedMiddle} `{ua : Univalence}
+      (A : E -> F) `{!IsBoundedLinear (K := K) nE nF A}
     : is_lub (op_unit_set A) (op_norm nE nF A).
   Proof.
     split.
@@ -170,7 +173,7 @@ End UnitBall.
 (** * 4. Examples *)
 
 (** The ratio at [1] lies in the set for the identity of [R]. *)
-Example op_set_idmap_R : op_set Rabs Rabs idmap 1.
+Example op_set_idmap_R `{lem : ExcludedMiddle} `{ua : Univalence} : op_set Rabs Rabs idmap 1.
 Proof.
   refine (tr (inr (1; (_, _)))).
   - rewrite (Rabs_pos_eq 1 (Rlt_le_incl _ _ Rlt_0_1)). exact Rlt_0_1.
@@ -179,7 +182,8 @@ Proof.
 Qed.
 
 (** The identity of [R] has norm [1]. *)
-Example op_norm_idmap_R : op_norm (K := R) Rabs Rabs idmap = 1.
+Example op_norm_idmap_R `{lem : ExcludedMiddle} `{ua : Univalence}
+    : op_norm (K := R) Rabs Rabs idmap = 1.
 Proof.
   apply Rle_antisym.
   - apply op_norm_least; [exact (Rlt_le_incl _ _ Rlt_0_1) |].
@@ -188,12 +192,11 @@ Proof.
 Qed.
 
 (** The zero map has norm [0]. *)
-Example op_norm_zero_R : op_norm (K := R) Rabs Rabs (fun _ : R => 0) = 0.
+Example op_norm_zero_R `{lem : ExcludedMiddle} `{ua : Univalence}
+    : op_norm (K := R) Rabs Rabs (fun _ : R => 0) = 0.
 Proof.
   apply Rle_antisym.
   - apply op_norm_least; [exact (Rle_refl 0) | intro v].
     rewrite Rabs_R0. refine (Rle_rewrite_r _ (Rle_refl 0)). cring_paths.
   - exact (op_norm_nonneg _ _ _).
 Qed.
-
-End Classical.

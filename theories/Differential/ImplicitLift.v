@@ -35,31 +35,31 @@ From Quince.Differential Require Import FDeriv StrictDeriv InverseFunctionDeriv.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The lift and its derivative *)
 
 Definition implicit_lift {E F G : Type} (f : E * F -> G) (p : E * F) : E * G := (fst p, f p).
 
 Section ImplicitLift.
 
-  Context {E F G : Type} `{Plus E, Zero E, Neg E, Scalar R E} `{Plus F, Zero F, Neg F, Scalar R F}
-    `{Plus G, Zero G, Neg G, Scalar R G} (nE : E -> R) (nF : F -> R) (nG : G -> R)
-    `{!IsNormed E nE} `{!IsNormed F nF} `{!IsNormed G nG}.
+  Context {E F G : Type} `{Plus E} `{Zero E} `{Neg E} `{Scalar R E} `{Plus F} `{Zero F} `{Neg F}
+    `{Scalar R F} `{Plus G} `{Zero G} `{Neg G} `{Scalar R G} (nE : E -> R) (nF : F -> R)
+    (nG : G -> R).
 
-  Lemma prod_norm_zero_fst (x : E) (hx : x = 0) (z : G) : prod_norm nE nG (x, z) = nG z.
+  Lemma prod_norm_zero_fst `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsNormed0 : !IsNormed E nE} `{IsNormed2 : !IsNormed G nG}
+      (x : E) (hx : x = 0) (z : G) : prod_norm nE nG (x, z) = nG z.
   Proof.
     unfold prod_norm; cbn. rewrite hx, (normed_norm_zero Rabs nE).
     exact (Rmax_right _ _ (normed_nonneg (abs := Rabs) z)).
   Qed.
 
-  Lemma lift_first_zero (a h : E) : (a + h) - a - h = 0.
+  Lemma lift_first_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsNormed0 : !IsNormed E nE} (a h : E) : (a + h) - a - h = 0.
   Proof. rewrite plus_minus_cancel_l. exact (group_inv_r (op := plus) h). Qed.
 
-  Theorem fderiv_implicit_lift (f : E * F -> G) (p : E * F) (L : E * F -> G)
+  Theorem fderiv_implicit_lift `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsNormed0 : !IsNormed E nE} `{IsNormed1 : !IsNormed F nF} `{IsNormed2 : !IsNormed G nG}
+      (f : E * F -> G) (p : E * F) (L : E * F -> G)
     (hf : HasFDerivAt (prod_norm nE nF) nG f p L)
     : HasFDerivAt (prod_norm nE nF) (prod_norm nE nG) (implicit_lift f) p (fun v => (fst v, L v)).
   Proof.
@@ -71,7 +71,9 @@ Section ImplicitLift.
     rewrite (prod_norm_zero_fst _ (lift_first_zero _ _)). exact (hd h hh).
   Qed.
 
-  Theorem strict_implicit_lift (f : E * F -> G) (D : E * F -> G) (p0 : E * F)
+  Theorem strict_implicit_lift `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsNormed0 : !IsNormed E nE} `{IsNormed2 : !IsNormed G nG}
+      (f : E * F -> G) (D : E * F -> G) (p0 : E * F)
     (hs : IsStrictAt (prod_norm nE nF) nG f D p0)
     : IsStrictAt (prod_norm nE nF) (prod_norm nE nG) (implicit_lift f) (fun v => (fst v, D v)) p0.
   Proof.
@@ -84,7 +86,8 @@ Section ImplicitLift.
   Qed.
 
   (** The section [x ↦ (x, c)] has derivative [u ↦ (u, 0)]. *)
-  Theorem fderiv_pair_const (c : G) (a : E)
+  Theorem fderiv_pair_const `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsNormed0 : !IsNormed E nE} `{IsNormed2 : !IsNormed G nG} (c : G) (a : E)
     : HasFDerivAt nE (prod_norm nE nG) (fun x => (x, c)) a (fun u => (u, 0)).
   Proof.
     refine (isboundedlinear_pair Rabs nE nG nE idmap (fun _ => 0), _).
@@ -97,13 +100,14 @@ Section ImplicitLift.
 
   (** * 2. The inverse of the derivative *)
 
-  Context (D : E * F -> G) (C : G -> F) `{!IsBoundedLinear (K := R) (prod_norm nE nF) nG D}
-    `{!IsBoundedLinear (K := R) nG nF C} (hCD : forall w, C (D (0, w)) = w)
-    (hDC : forall z, D (0, C z) = z).
+  Context (D : E * F -> G) (C : G -> F) `{IsBoundedLinear1 : !IsBoundedLinear (K := R) nG nF C}
+    (hCD : forall w, C (D (0, w)) = w) (hDC : forall z, D (0, C z) = z).
 
   Definition lift_inverse (q : E * G) : E * F := (fst q, C (snd q - D (fst q, 0))).
 
-  Global Instance isboundedlinear_lift_inverse
+  Global Instance isboundedlinear_lift_inverse `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsNormed0 : !IsNormed E nE} `{IsNormed1 : !IsNormed F nF} `{IsNormed2 : !IsNormed G nG}
+      `{IsBoundedLinear0 : !IsBoundedLinear (K := R) (prod_norm nE nF) nG D}
     : IsBoundedLinear (K := R) (prod_norm nE nG) (prod_norm nE nF) lift_inverse.
   Proof.
     pose proof (isboundedlinear_pair Rabs nE nF (prod_norm nE nG) fst (fun _ => 0)) as i1.
@@ -114,19 +118,27 @@ Section ImplicitLift.
     exact (isboundedlinear_pair Rabs nE nF (prod_norm nE nG) fst _ (IsBoundedLinear1 := i5)).
   Qed.
 
-  Lemma minus_pair_fst (v : E * F) : v - (fst v, 0) = (0, snd v).
+  Lemma minus_pair_fst `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsNormed0 : !IsNormed E nE} `{IsNormed1 : !IsNormed F nF}
+      (v : E * F) : v - (fst v, 0) = (0, snd v).
   Proof.
     change ((fst v - fst v, snd v - 0) = (0, snd v)).
     exact (path_prod' (group_inv_r (op := plus) (fst v))
              (ap (plus (snd v)) (group_inv_unit (op := plus)) @ monoid_unit_r (op := plus) _)).
   Qed.
 
-  Lemma lift_inverse_left (v : E * F) : lift_inverse (fst v, D v) = v.
+  Lemma lift_inverse_left `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsNormed0 : !IsNormed E nE} `{IsNormed1 : !IsNormed F nF} `{IsNormed2 : !IsNormed G nG}
+      `{IsBoundedLinear0 : !IsBoundedLinear (K := R) (prod_norm nE nF) nG D}
+      (v : E * F) : lift_inverse (fst v, D v) = v.
   Proof.
     unfold lift_inverse; cbn. rewrite <- (modulehom_minus D), minus_pair_fst, hCD. reflexivity.
   Qed.
 
-  Lemma lift_inverse_right (q : E * G) : (fst (lift_inverse q), D (lift_inverse q)) = q.
+  Lemma lift_inverse_right `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsNormed0 : !IsNormed E nE} `{IsNormed1 : !IsNormed F nF} `{IsNormed2 : !IsNormed G nG}
+      `{IsBoundedLinear0 : !IsBoundedLinear (K := R) (prod_norm nE nF) nG D}
+      (q : E * G) : (fst (lift_inverse q), D (lift_inverse q)) = q.
   Proof.
     unfold lift_inverse; cbn.
     assert (e : (fst q, C (snd q - D (fst q, 0))) = (fst q, 0) + (0, C (snd q - D (fst q, 0)))).
@@ -145,5 +157,3 @@ Example implicit_lift_at (f : R * R -> R) (x y : R) : implicit_lift f (x, y) = (
 Example lift_inverse_at (D : R * R -> R) (C : R -> R) (u z : R)
   : lift_inverse D C (u, z) = (u, C (z - D (u, 0)))
   := idpath.
-
-End Classical.

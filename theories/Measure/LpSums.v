@@ -35,11 +35,6 @@ From Quince.Measure Require Import ExtendedArith SigmaAlgebra MeasurableMap Bore
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance measurable_ennreal.
 
@@ -50,18 +45,20 @@ Context `{lem : ExcludedMiddle} `{ua : Univalence}.
     section 1 recurses through these bounds instead. *)
 Section Helpers.
 
-  Context {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
-    (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu} (p : R) (hp : 1 ≤ p).
+  Context {X : Type} `{Measurable X} `{!IsSigmaAlgebra X} (mu : (X -> HProp) -> ennreal) (p : R)
+    (hp : 1 ≤ p).
 
-  Let hp0 : 0 < p.
+  Let hp0 `{lem : ExcludedMiddle} `{ua : Univalence} : 0 < p.
   Proof. pose proof Rlt_0_1. linarith. Qed.
 
-  Lemma islp_ext (f g : X -> R) (h : forall x, f x = g x) `{!IsLp mu p f} : IsLp mu p g.
+  Lemma islp_ext `{lem : ExcludedMiddle} `{ua : Univalence}
+      (f g : X -> R) (h : forall x, f x = g x) `{!IsLp mu p f} : IsLp mu p g.
   Proof. exact (transport (IsLp mu p) (path_forall _ _ h) _). Qed.
 
   (** A measurable function whose [p]-th power has integral at most [c]
       in [[0, ∞]] is in [Lᵖ], with [∫ |f|ᵖ ≤ c]. *)
-  Lemma islp_of_lintegral (f : X -> R) `{!IsMeasurableMap f} (c : R) (hc : 0 ≤ c)
+  Lemma islp_of_lintegral `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu} (f : X -> R) `{!IsMeasurableMap f} (c : R) (hc : 0 ≤ c)
     (h : lintegral mu (fun x => of_real (power (Rabs (f x)) p)) ≤ of_real c)
     : {_ : IsLp mu p f & lp_integral mu p f ≤ c}.
   Proof.
@@ -78,7 +75,8 @@ Section Helpers.
     rewrite q in h. exact (fst (of_real_le_iff _ (c; hc)) h).
   Qed.
 
-  Lemma lp_norm_le_of_lintegral (f : X -> R) `{!IsMeasurableMap f} (c : R) (hc : 0 ≤ c)
+  Lemma lp_norm_le_of_lintegral `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu} (f : X -> R) `{!IsMeasurableMap f} (c : R) (hc : 0 ≤ c)
     (h : lintegral mu (fun x => of_real (power (Rabs (f x)) p)) ≤ of_real (power c p))
     : {_ : IsLp mu p f & lp_norm mu p f ≤ c}.
   Proof.
@@ -95,16 +93,20 @@ Section AbsSum.
 
   Context {X : Type}.
 
-  Definition abs_sum (d : nat -> X -> R) (K : nat) (x : X) : R
+  Definition abs_sum `{lem : ExcludedMiddle} `{ua : Univalence}
+      (d : nat -> X -> R) (K : nat) (x : X) : R
     := sum_range (fun j => Rabs (d j x)) K.
 
-  Example abs_sum_succ (d : nat -> X -> R) (K : nat) (x : X)
+  Example abs_sum_succ `{lem : ExcludedMiddle} `{ua : Univalence}
+      (d : nat -> X -> R) (K : nat) (x : X)
     : abs_sum d (S K) x = abs_sum d K x + Rabs (d K x) := idpath.
 
-  Lemma abs_sum_nonneg (d : nat -> X -> R) (K : nat) (x : X) : 0 ≤ abs_sum d K x.
+  Lemma abs_sum_nonneg `{lem : ExcludedMiddle} `{ua : Univalence}
+      (d : nat -> X -> R) (K : nat) (x : X) : 0 ≤ abs_sum d K x.
   Proof. exact (sum_range_nonneg _ K (fun j _ => Rabs_pos _)). Qed.
 
-  Lemma abs_sum_le_succ (d : nat -> X -> R) (K : nat) (x : X) : abs_sum d K x ≤ abs_sum d (S K) x.
+  Lemma abs_sum_le_succ `{lem : ExcludedMiddle} `{ua : Univalence}
+      (d : nat -> X -> R) (K : nat) (x : X) : abs_sum d K x ≤ abs_sum d (S K) x.
   Proof.
     change (abs_sum d K x ≤ abs_sum d K x + Rabs (d K x)). pose proof (Rabs_pos (d K x)).
     linarith.
@@ -114,15 +116,16 @@ End AbsSum.
 
 Section LpSums.
 
-  Context {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
-    (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu} (p : R) (hp : 1 ≤ p).
+  Context {X : Type} `{Measurable X} `{!IsSigmaAlgebra X} (mu : (X -> HProp) -> ennreal) (p : R)
+    (hp : 1 ≤ p).
 
-  Let hp0 : 0 < p.
+  Let hp0 `{lem : ExcludedMiddle} `{ua : Univalence} : 0 < p.
   Proof. pose proof Rlt_0_1. linarith. Qed.
 
   (** Minkowski's inequality for finite sums, as a bound on the integral
       of the [p]-th power. *)
-  Lemma abs_sum_lintegral (d : nat -> X -> R) (hd : forall j, IsLp mu p (d j)) (K : nat)
+  Lemma abs_sum_lintegral `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu} (d : nat -> X -> R) (hd : forall j, IsLp mu p (d j)) (K : nat)
     : IsMeasurableMap (abs_sum d K)
       * (lintegral mu (fun x => of_real (power (Rabs (abs_sum d K x)) p))
          ≤ of_real (power (sum_range (fun j => lp_norm mu p (d j)) K) p)).
@@ -151,5 +154,3 @@ Section LpSums.
   Qed.
 
 End LpSums.
-
-End Classical.

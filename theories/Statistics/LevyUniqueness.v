@@ -40,11 +40,6 @@ From Quince.Statistics Require Import CharacteristicFunction CharFnContinuity Ch
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 
@@ -53,22 +48,25 @@ Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 (** [0] up to [-(M + 1)], [1] on [[-M, x]], [0] from [x + h] on, linear
     between: the ramp down from [x] to [x + h] times one minus the ramp
     down from [-(M + 1)] to [-M]. *)
-Definition plateau (M x h y : R) : R := ramp x (x + h) y * (1 - ramp (- (M + 1)) (- M) y).
+Definition plateau `{lem : ExcludedMiddle} `{ua : Univalence}
+    (M x h y : R) : R := ramp x (x + h) y * (1 - ramp (- (M + 1)) (- M) y).
 
 Section Plateau.
 
   Context (M x h : R) (hh : 0 < h).
 
-  Let hx : x < x + h := ltac:(linarith).
-  Let hM : - (M + 1) < - M := ltac:(pose proof Rlt_0_1; linarith).
+  Let hx `{lem : ExcludedMiddle} `{ua : Univalence} : x < x + h := ltac:(linarith).
+  Let hM `{lem : ExcludedMiddle} `{ua : Univalence} : - (M + 1) < - M := ltac:(pose proof Rlt_0_1; linarith).
 
-  Lemma plateau_continuous (y : R) : continuity_pt (plateau M x h) y.
+  Lemma plateau_continuous `{lem : ExcludedMiddle} `{ua : Univalence}
+      (y : R) : continuity_pt (plateau M x h) y.
   Proof.
     exact (continuity_pt_mult _ _ y (continuity_pt_ramp _ _ y)
              (continuity_pt_minus _ _ y (continuity_pt_const 1 y) (continuity_pt_ramp _ _ y))).
   Qed.
 
-  Lemma plateau_bounds (y : R) : (0 ≤ plateau M x h y) * (plateau M x h y ≤ 1).
+  Lemma plateau_bounds `{lem : ExcludedMiddle} `{ua : Univalence}
+      (y : R) : (0 ≤ plateau M x h y) * (plateau M x h y ≤ 1).
   Proof.
     unfold plateau.
     pose proof (ramp_nonneg x (x + h) y) as a0. pose proof (ramp_le_one x (x + h) y) as a1.
@@ -81,19 +79,23 @@ Section Plateau.
     linarith.
   Qed.
 
-  Lemma plateau_zero_right (y : R) (p : x + h ≤ y) : plateau M x h y = 0.
+  Lemma plateau_zero_right `{lem : ExcludedMiddle} `{ua : Univalence}
+      (y : R) (p : x + h ≤ y) : plateau M x h y = 0.
   Proof. unfold plateau. rewrite (ramp_right x (x + h) hx y p). cring_paths. Qed.
 
-  Lemma plateau_zero_left (y : R) (p : y ≤ - (M + 1)) : plateau M x h y = 0.
+  Lemma plateau_zero_left `{lem : ExcludedMiddle} `{ua : Univalence}
+      (y : R) (p : y ≤ - (M + 1)) : plateau M x h y = 0.
   Proof. unfold plateau. rewrite (ramp_left _ _ hM y p). cring_paths. Qed.
 
-  Lemma plateau_one (y : R) (p : - M ≤ y) (q : y ≤ x) : plateau M x h y = 1.
+  Lemma plateau_one `{lem : ExcludedMiddle} `{ua : Univalence}
+      (y : R) (p : - M ≤ y) (q : y ≤ x) : plateau M x h y = 1.
   Proof.
     unfold plateau. rewrite (ramp_left x (x + h) hx y q), (ramp_right _ _ hM y p). cring_paths.
   Qed.
 
   (** Vanishing outside [[-L, L]], for [L = |M + 1| + |x + h|]. *)
-  Lemma plateau_support (y : R) (p : Rabs (M + 1) + Rabs (x + h) < Rabs y)
+  Lemma plateau_support `{lem : ExcludedMiddle} `{ua : Univalence}
+      (y : R) (p : Rabs (M + 1) + Rabs (x + h) < Rabs y)
     : plateau M x h y = 0.
   Proof.
     pose proof (Rabs_pos (M + 1)). pose proof (Rabs_pos (x + h)).
@@ -109,12 +111,13 @@ End Plateau.
 
 Section Shift.
 
-  Context (Q1 Q2 : (R -> HProp) -> R)
-    `{!IsProbabilityMeasure Q1} `{!IsProbabilityMeasure Q2}
-    (hphi : forall t, char_fn Q1 t = char_fn Q2 t).
+  Context (Q1 Q2 : (R -> HProp) -> R).
 
   (** [F₁(x) ≤ F₂(x + h)]: [F₁(x) - ε < E₁ r = E₂ r ≤ F₂(x + h)]. *)
-  Lemma distribution_le_shift (x h : R) (hh : 0 < h)
+  Lemma distribution_le_shift `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure Q1}
+      `{IsProbabilityMeasure1 : !IsProbabilityMeasure Q2}
+      (hphi : forall t, char_fn Q1 t = char_fn Q2 t) (x h : R) (hh : 0 < h)
     : distribution_function Q1 x ≤ distribution_function Q2 (x + h).
   Proof.
     assert (small : forall eps, 0 < eps
@@ -183,7 +186,7 @@ End Shift.
 
 (** Lévy's uniqueness theorem: equal characteristic functions give
     equal distribution functions. *)
-Theorem levy_uniqueness (Q1 Q2 : (R -> HProp) -> R)
+Theorem levy_uniqueness `{lem : ExcludedMiddle} `{ua : Univalence} (Q1 Q2 : (R -> HProp) -> R)
   `{!IsProbabilityMeasure Q1} `{!IsProbabilityMeasure Q2}
   (hphi : forall t, char_fn Q1 t = char_fn Q2 t) (x : R)
   : distribution_function Q1 x = distribution_function Q2 x.
@@ -201,19 +204,17 @@ Qed.
 Section Examples.
 
 
-  Example plateau_at (M x h y : R)
+  Example plateau_at `{lem : ExcludedMiddle} `{ua : Univalence} (M x h y : R)
     : plateau M x h y = ramp x (x + h) y * (1 - ramp (- (M + 1)) (- M) y) := idpath.
 
   (** The plateau for [M = 0], [x = 0], [h = 1] is [1] at [0] and [0] at [1]. *)
-  Example plateau_at_0 : plateau 0 0 1 0 = 1.
+  Example plateau_at_0 `{lem : ExcludedMiddle} `{ua : Univalence} : plateau 0 0 1 0 = 1.
   Proof. apply plateau_one; [exact Rlt_0_1 | rewrite Ropp_0 | ]; apply Rle_refl. Qed.
 
-  Example plateau_at_1 : plateau 0 0 1 1 = 0.
+  Example plateau_at_1 `{lem : ExcludedMiddle} `{ua : Univalence} : plateau 0 0 1 1 = 0.
   Proof.
     apply plateau_zero_right; [exact Rlt_0_1|].
     assert (e : (0 : R) + 1 = 1) by cring_paths. rewrite e. apply Rle_refl.
   Qed.
 
 End Examples.
-
-End Classical.

@@ -30,11 +30,6 @@ From Quince.Topology Require Import Space FilterLimit Metric MetricLimit RealMet
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section RealContinuousMult.
 
   Context `{Funext} {X : Type} (d : X -> X -> R) `{!IsMetric d}.
@@ -44,7 +39,8 @@ Section RealContinuousMult.
 
   (** * 1. Composition with a map of [R] *)
 
-  Lemma continuous_real_comp (h : R -> R) (f : X -> R) (cf : IsContinuous f)
+  Lemma continuous_real_comp `{lem : ExcludedMiddle} `{ua : Univalence}
+      (h : R -> R) (f : X -> R) (cf : IsContinuous f)
     (ch : forall x, continuity_pt h (f x))
     : IsContinuous (fun x => h (f x)).
   Proof.
@@ -55,14 +51,16 @@ Section RealContinuousMult.
 
   (** * 2. Products *)
 
-  Lemma continuous_real_sq (f : X -> R) (cf : IsContinuous f)
+  Lemma continuous_real_sq `{lem : ExcludedMiddle} `{ua : Univalence}
+      (f : X -> R) (cf : IsContinuous f)
     : IsContinuous (fun x => f x * f x).
   Proof.
     exact (continuous_real_comp (fun t => t * t) f cf
              (fun x => continuity_pt_mult _ _ (f x) (continuity_pt_id _) (continuity_pt_id _))).
   Qed.
 
-  Lemma continuous_real_mult (f g : X -> R) (cf : IsContinuous f) (cg : IsContinuous g)
+  Lemma continuous_real_mult `{lem : ExcludedMiddle} `{ua : Univalence}
+      (f g : X -> R) (cf : IsContinuous f) (cg : IsContinuous g)
     : IsContinuous (fun x => f x * g x).
   Proof.
     assert (e : (fun x => / 2 * ((f x + g x) * (f x + g x) - f x * f x - g x * g x))
@@ -75,14 +73,16 @@ Section RealContinuousMult.
 
   (** * 3. Reciprocals and quotients *)
 
-  Lemma continuous_real_inv (f : X -> R) (cf : IsContinuous f) (hf : forall x, f x <> 0)
+  Lemma continuous_real_inv `{lem : ExcludedMiddle} `{ua : Univalence}
+      (f : X -> R) (cf : IsContinuous f) (hf : forall x, f x <> 0)
     : IsContinuous (fun x => / f x).
   Proof.
     exact (continuous_real_comp (fun t => / t) f cf
              (fun x => continuity_pt_inv (fun t => t) (f x) (hf x) (continuity_pt_id _))).
   Qed.
 
-  Lemma continuous_real_div (f g : X -> R) (cf : IsContinuous f) (cg : IsContinuous g)
+  Lemma continuous_real_div `{lem : ExcludedMiddle} `{ua : Univalence}
+      (f g : X -> R) (cf : IsContinuous f) (cg : IsContinuous g)
     (hg : forall x, g x <> 0)
     : IsContinuous (fun x => f x / g x).
   Proof. exact (continuous_real_mult f _ cf (continuous_real_inv g cg hg)). Qed.
@@ -90,8 +90,6 @@ Section RealContinuousMult.
 End RealContinuousMult.
 
 (** The square function of [R] is continuous on [R] with its own metric. *)
-Example continuous_square `{Funext}
+Example continuous_square `{lem : ExcludedMiddle} `{ua : Univalence} `{Funext}
   : @IsContinuous R R open_R open_R (fun t => t * t)
-  := @continuous_real_sq _ R Rdist _ idmap _.
-
-End Classical.
+  := @continuous_real_sq _ R Rdist _ _ _ idmap _.

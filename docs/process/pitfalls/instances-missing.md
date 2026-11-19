@@ -291,3 +291,10 @@ is written and when to add one.
   it ("Could not find an instance for "IsMeasurableMap ..."", as in
   Measure/IteratedIntegrable). Such a file keeps its `Context` for now
   (2026-11-19, step (47)).
+- "Flag "rename" expected to rename lem into c" (or `lem` and `ua` made
+  explicit, "The term "nE v" has type "R" while it is expected to have
+  type "ExcludedMiddle"") at an `Arguments op_norm {K E F _ _ _ _} nE nF
+  A {_} c hc h.` written after the section: once the declaration binds
+  `lem` and `ua` itself they come after the section's variables, so the
+  list needs `{lem ua}` there, also on a line that ends before them
+  (Functional/OperatorNorm, BoundedLinearSpace, 2026-11-19, step (48)).
