@@ -36,8 +36,6 @@ Local Open Scope hierarchy_scope.
 
 Section GaussL2.
 
-  Context `{Univalence} `{ExcludedMiddle}.
-
   Local Notation en n := (/ INR (S n)).
 
   Local Notation lift_m h I
@@ -47,7 +45,8 @@ Section GaussL2.
 
   (** [G] and the average [S] stay abstract, so that each keeps its own universe levels
       (pitfalls.md, Universes). *)
-  Theorem integrable_pairing `{HasTrChoice 0 nat} (h G : R -> R) `{!IsIntegrable lebesgue h}
+  Theorem integrable_pairing `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{HasTrChoice 0 nat} (h G : R -> R) `{!IsIntegrable lebesgue h}
     `{!IsLp lebesgue 2 h} (iG : IsIntegrable lebesgue G) (mG1 mG2 : IsMeasurableMap G)
     (ng : forall u, 0 ≤ G u) (e : R) (S : R -> R)
     (hS : forall x, S x = integral lebesgue (fun u => h (x - e * u) * G u))
@@ -60,7 +59,8 @@ Section GaussL2.
     exact (plane_left h G (lift_m h _) mG2 e x @ ap (fun v => h x * v) (hS x)^).
   Qed.
 
-  Local Lemma pairing_fubini `{HasTrChoice 0 nat} (h G : R -> R) `{!IsIntegrable lebesgue h}
+  Local Lemma pairing_fubini `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{HasTrChoice 0 nat} (h G : R -> R) `{!IsIntegrable lebesgue h}
     `{!IsLp lebesgue 2 h} (iG : IsIntegrable lebesgue G) (mG1 mG2 : IsMeasurableMap G)
     (ng : forall u, 0 ≤ G u) (e : R) (S : R -> R)
     (hS : forall x, S x = integral lebesgue (fun u => h (x - e * u) * G u))
@@ -78,7 +78,8 @@ Section GaussL2.
   Qed.
 
   (** The dominated limit of the average. *)
-  Local Lemma average_cv `{HasTrChoice 0 nat} (G : R -> R) (C : nat -> R -> R) (q : R)
+  Local Lemma average_cv `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{HasTrChoice 0 nat} (G : R -> R) (C : nat -> R -> R) (q : R)
     `{!IsIntegrable lebesgue G} (ng : forall u, 0 ≤ G u)
     (i1 : integral lebesgue G = 1)
     (mm : forall n, IsMeasurableMap (fun u => G u * C n u))
@@ -100,7 +101,8 @@ Section GaussL2.
     assert (e1 : q * 1 = q) by cring_paths. rewrite e1 in t. exact t.
   Qed.
 
-  Local Lemma corr_measurable `{HasTrChoice 0 nat} (h G : R -> R) `{!IsIntegrable lebesgue h}
+  Local Lemma corr_measurable `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{HasTrChoice 0 nat} (h G : R -> R) `{!IsIntegrable lebesgue h}
     `{!IsLp lebesgue 2 h} (iG : IsIntegrable lebesgue G) (mG : IsMeasurableMap G)
     (ng : forall u, 0 ≤ G u) (e : R)
     : IsMeasurableMap (fun u => G u * translate_corr h (e * u)).
@@ -114,7 +116,8 @@ Section GaussL2.
     exact (integrable_measurable lebesgue (IsIntegrable := iw)).
   Qed.
 
-  Local Lemma average_levels `{HasTrChoice 0 nat} (G : R -> R) (C C1 C2 : nat -> R -> R)
+  Local Lemma average_levels `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{HasTrChoice 0 nat} (G : R -> R) (C C1 C2 : nat -> R -> R)
     (q q1 q2 : R) `{!IsIntegrable lebesgue G} (ng : forall u, 0 ≤ G u)
     (i1 : integral lebesgue G = 1)
     (e1 : forall n u, C1 n u = C n u) (e2 : forall n u, C2 n u = C n u) (f1 : q1 = q) (f2 : q2 = q)
@@ -128,7 +131,8 @@ Section GaussL2.
     - rewrite <- f2, <- e2. exact (hb n u).
   Qed.
 
-  Local Lemma corr_relevel `{HasTrChoice 0 nat} (h : R -> R) (I : IsIntegrable lebesgue h)
+  Local Lemma corr_relevel `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{HasTrChoice 0 nat} (h : R -> R) (I : IsIntegrable lebesgue h)
     (L : IsLp lebesgue 2 h) (v : R)
     : translate_corr h v = translate_corr h v.
   Proof.
@@ -137,14 +141,16 @@ Section GaussL2.
     exact (integral_relevel _ (integrable_measurable lebesgue (IsIntegrable := i3))).
   Qed.
 
-  Local Lemma square_relevel `{HasTrChoice 0 nat} (h : R -> R) (L : IsLp lebesgue 2 h)
+  Local Lemma square_relevel `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{HasTrChoice 0 nat} (h : R -> R) (L : IsLp lebesgue 2 h)
     : integral lebesgue (fun x => h x * h x) = integral lebesgue (fun x => h x * h x).
   Proof.
     pose proof (integrable_square_l2 lebesgue h (IsLp0 := L)) as i3.
     exact (integral_relevel _ (integrable_measurable lebesgue (IsIntegrable := i3))).
   Qed.
 
-  Local Lemma pairing_aux `{ch1 : HasTrChoice 0 nat} `{ch2 : HasTrChoice 0 nat}
+  Local Lemma pairing_aux `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{ch1 : HasTrChoice 0 nat} `{ch2 : HasTrChoice 0 nat}
     `{ch3 : HasTrChoice 0 nat} `{ch4 : HasTrChoice 0 nat} `{ch5 : HasTrChoice 0 nat}
     `{ch6 : HasTrChoice 0 nat} `{ch7 : HasTrChoice 0 nat} `{ch8 : HasTrChoice 0 nat}
     (h G : R -> R) (I1 I2 I3 : IsIntegrable lebesgue h) (L1 L2 L3 L4 L5 L6 L7 : IsLp lebesgue 2 h)
@@ -168,7 +174,8 @@ Section GaussL2.
   Qed.
 
   (** The same [IsLp], at another universe level (pitfalls.md, Universes). *)
-  Lemma islp_lift `{HasTrChoice 0 nat} (h : R -> R) (I : IsIntegrable lebesgue h)
+  Lemma islp_lift `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{HasTrChoice 0 nat} (h : R -> R) (I : IsIntegrable lebesgue h)
     (L : IsLp lebesgue 2 h)
     : IsLp lebesgue 2 h.
   Proof.
@@ -179,9 +186,12 @@ Section GaussL2.
 
   Local Notation cl ch := (choice_lift (ch := ch)).
   Local Notation il h I ch := (integrable_lift h I (HasTrChoice0 := cl ch)).
-  Local Notation ll h I L ch := (islp_lift h I L (HasTrChoice0 := cl ch)).
+  Local Notation ll h I L ch := (islp_two_of_square lebesgue h (IsMeasurableMap0 := lift_m h I)
+    (IsIntegrable0 := integrable_relevel _ (integrable_square_l2 lebesgue h (IsLp0 := L))
+      (ch1 := cl ch) (ch2 := cl ch))).
 
-  Theorem pairing_cv `{ch : HasTrChoice 0 nat} (h G : R -> R) `{I : !IsIntegrable lebesgue h}
+  Theorem pairing_cv `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{ch : HasTrChoice 0 nat} (h G : R -> R) `{I : !IsIntegrable lebesgue h}
     `{L : !IsLp lebesgue 2 h} (iG : IsIntegrable lebesgue G) (mG1 mG2 mG3 : IsMeasurableMap G)
     (ng : forall u, 0 ≤ G u)
     (i1 : integral lebesgue G = 1) (S : nat -> R -> R)

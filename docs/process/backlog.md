@@ -656,30 +656,3 @@ maintain status columns. Pitfalls met while proving are in
   `cipher_cross_lt` and `cipher_cross_diag`, but `CipherCross` imports `CipherMask`
   (for `vec_one` and `digit_cross_lt`), which uses `cipher_mul_digits`; moving it means
   reordering those imports.
-- 2026-11-18: `Fourier/GaussL2` line 204 fails on the cuts (foundation
-  gap "The Dedekind cuts as the reals", step (13)), as
-  `Measure/ShearedPlaneLimit` did: `pairing_cv` gives `pairing_aux` an
-  `IsLp` from the local notation `ll` (`islp_lift`), whose statement
-  fixes `IsLp`'s last two levels at `R.u0`, where `pairing_aux`'s
-  statement fixes them at `R_cut_structure.u774` and `R_cut_lt.u0`
-  (and `lebesgue`'s positions 1 and 6-9 likewise). `Plancherel`,
-  `PlancherelDamped`, `PlancherelL2` and `PlancherelLimit` rest on it.
-  These five keep their sections' anonymous
-  `` `{Univalence} `{ExcludedMiddle} `` until they compile on the cuts.
-  Step (14) found why the levels cannot meet: on the cuts `Set < R.u0 < R_cut_structure.u774 = R_cut_lt.u0 <
-  Rle.u0` (`Print Universes Subgraph` in a scratch file over the trial),
-  so an `IsLp` whose statement was minimized to `R.u0` never equals one
-  minimized to `u774`. `IsLp` made `#[universes(cumulative)]`
-  (`Measure/LpIntegrable`) gave the same error: those positions are
-  invariant. Step (15) tried, as `ShearedPlaneLimit`'s fix
-  (`integrable_relevel`, `Measure/ShearedPlane`) suggested, an `IsLp`
-  rebuilt from `lp_measurable` and `integrable_relevel` of
-  `lp_integrable`: as a lemma, its statement fixed its output's
-  `IsIntegrable` position 5 below position 21, which the rebuilt record
-  needs above it (`Cannot enforce 5570 = 5586 because 5570 < 5588 <
-  5586`); inline, as the notation `ll`, the same with
-  `integrable_relevel`'s output, whose statement ties positions 5, 21
-  and 22. Next to try: an `integrable_relevel` whose output's
-  `IsIntegrable` levels are named (`@{... | +}`), so that minimization
-  does not tie them, or a statement of `islp_lift` with those two levels
-  bound explicitly and above `u774`.

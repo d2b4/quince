@@ -181,3 +181,98 @@ in summary (the order of its parts approved by the owner the same day):
    `Statistics/MLENormal`, `BetaLaw` and `GammaLaw` may come from search
    unfolding the transparent `Rinv`; `#[export] Typeclasses Opaque Rinv`
    in `Reals/Dedekind` may stop them, to try when a batch touches them.
+
+## 2026-11-18 (late): the route for the reals, and four process items
+
+Relayed by another session after a review of Quince's status checked
+against the repository at `b8ab883e`. It answers the stop clause and the
+`Section Classical` question of the split request above; everything not
+named here stands (opaque operations, no axioms, no global instances,
+the selection order).
+
+1. **The universe pins.** If `Fourier/GaussL2`'s and
+   `Measure/ShearedPlaneLimit`'s pins still resist after three more
+   batches, stop work on them, record the diagnosis and the options in
+   the backlog, and ask the owner. (Both compiled on the cuts in steps
+   (15) and (16), the same day.)
+2. **The split goes ahead, whatever the count.** The review estimates
+   excluded middle will stay on about 93–98% of the theorems over the
+   reals (through `linarith`, `Rabs`/`Rmax`/`Rmin`, `Rle` as "less or
+   equal", the total `Rinv`); do not stop for that. Try the split in a
+   scratch copy first, then land it with the check of item 3 of the split
+   request, and record in the backlog, with the command, how many
+   theorems take `ExcludedMiddle` and how many take `Univalence`, before
+   and after.
+3. **Then the constructive route**: excluded middle off the theorems
+   over the reals that do not need it, not only off the ring laws. Plan
+   it first in `docs/plans/`, piece by piece with a rough cost: a
+   constructive `Rle` (the negation of `Rlt` the other way, or inclusion
+   of cuts); constructive `Rabs`, `Rmax`, `Rmin`; division by an apart
+   element where a statement can take it, the total `Rinv` kept in the
+   classical layer; a `linarith` that proves what it can without
+   trichotomy. Order the pieces by how many theorems each frees,
+   measured as you go; after each lands, record the counts of item 2
+   again; if a piece costs far more than planned, say so in the backlog
+   and ask the owner before the next.
+4. **Dissolve every `Section Classical` block**, answering the split
+   request's question: each theorem binds `` `{ExcludedMiddle} `` and
+   `` `{Univalence} `` itself, including in inner sections whose
+   `Context` names classical definitions. "Per theorem, strictly"
+   stands. Do it file by file as the constructive route reaches a file,
+   so each file is reworked once, and finish the rest after the route;
+   the check of item 3 of the split request guards every binder.
+5. **The audit's run time** (`verify.py` at about 520–560 s of 570 s):
+   a plain `make build` skips the audit (`@@theories/default`); each
+   shard gets its own rule, still built one at a time (`audit/dune`
+   explains the 5.9 GB limit), so a timeout keeps the shards that
+   finished; shards are cut on a stable key, so a new theorem file does
+   not shift every boundary.
+6. **One checks batch**: `check_standards.py` catches
+   `Monomorphic Axiom`, `Parameter`, `Conjecture` and multi-line Stdlib
+   imports; `check_assumptions.py` also audits `Corollary` and
+   `Proposition`; the concept map's State cells are validated (the review
+   found 13 malformed rows in section 17); try removing `Stdlib` from
+   `theories/dune`; each with a fixture in the checks' tests.
+7. **Reword the stale statements over `R`**: the map rows that say "no
+   `ExcludedMiddle`" for results over `R` (the review counted 41) and
+   `README.md` lines 36–39, stating what each theorem takes today,
+   within the gap's batches.
+8. **The import rule** (pending since 2026-11-06): an import names a
+   module the file uses. Remove an import only when nothing in the file
+   uses it; no more pruning of imports that are used.
+
+## 2026-11-18 (late): addendum, stable goals before rewrites
+
+An addendum to item 3 above, suggested by the monitoring session and
+approved by the owner; it changes what the route's plan assesses first.
+
+1. **The idea.** (a) `¬¬(P + ¬P)` holds without axioms, so a proof of a
+   stable goal (`¬¬G -> G`; negations are stable) may case-split on
+   `P + ¬P` with no `ExcludedMiddle`. (b) The reals' `≤` and `=` can be
+   stable: today `Rle x y := (Rlt x y) + (x = y)` (`Reals/Dedekind`),
+   which is not; `Numbers/CutsOrder.cut_le` (inclusion of lower cuts) is,
+   for located cuts, equivalent to `¬(y < x)`; equality of cuts is tight
+   (`¬(x < y)` and `¬(y < x)` give `x = y` by locatedness, univalence
+   only for the cuts' equality). With `≤` as `cut_le` or `¬(y < x)`, a
+   theorem concluding an inequality or an equality may use trichotomy,
+   `Rabs` by cases and a `linarith` that negates its goal without
+   `ExcludedMiddle`, through a lemma such as
+   `stable_trichotomy : Stable G -> ((x < y) + (x = y) + (y < x) -> G) -> G`
+   or a tactic around it.
+2. **What the plan assesses first**, before the rewrites of `Rabs`,
+   `Rmax`, `Rmin`, division and `linarith`: count, with the command, how
+   many theorems taking `ExcludedMiddle` conclude `≤`, `=` or another
+   stable statement, and how many conclude something positive (`<`,
+   apartness, a disjunction, an existence); trial, in a scratch copy, a
+   stable `Rle`, the tightness lemma, a stable trichotomy lemma or
+   tactic, and `linarith` under it on a stable goal; convert a handful of
+   theorems of a file that uses the reals heavily and record whether they
+   drop `ExcludedMiddle`. Then order the pieces of item 3 by these
+   counts; the rewrites are needed only where positive conclusions use
+   them.
+3. **Changing `Rle`'s definition is part of the split**, tried in the
+   split's scratch trial. If a stable `Rle` breaks more than a mechanical
+   rewrite can fix, record what breaks and how much in the backlog, keep
+   `Rle` as it is, and ask the owner.
+4. **Not asked now:** naming weaker principles (LPO, for example) for
+   the positive theorems that remain; note candidates in the plan.

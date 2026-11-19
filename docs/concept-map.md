@@ -233,6 +233,13 @@ lowering the choice to the level the output needs; `Fourier/GaussL1`
 and `Fourier/InversionAE` bind both per theorem (every declaration
 names `lebesgue`) and compile there, `InversionAE`'s
 `fourier_inversion_aux` passing its instances through the same lemma.
+Step (16), 2026-11-18: `Fourier/GaussL2` compiles on the cuts, its
+notation `ll` building the `IsLp` inline from `islp_two_of_square` and
+`integrable_relevel` (a lemma's statement would fix its levels), and
+`GaussL2`, `Plancherel`, `PlancherelDamped`, `PlancherelL2` and
+`PlancherelLimit` bind both per theorem (all but `PlancherelLimit`'s
+`pair_path`, which takes neither, by the trial) and compile there:
+every file on `Reals/Axioms` now compiles on the cuts.
 Owner request, 2026-11-18 (docs/process/decisions.md, "split the
 reals' structure"): finish the switch first, then split `Reals/Dedekind`
 into a constructive layer (ring, strict order, apartness, Archimedean
@@ -243,12 +250,20 @@ uses `LEM`, with counts before and after; the `Section Classical`
 blocks stay until the owner answers a backlog question on inner
 sections. Order of what is left, by that request: finish the switch
 (below), then the split, then the check, then the counts and the owner's
-question in the backlog. Left: two
+question in the backlog. Owner decisions, 2026-11-18 late
+(docs/process/decisions.md, "the route for the reals" and its addendum
+"stable goals"): the split goes ahead whatever the count, tried in a
+scratch copy first, with a stable `Rle` tried in the same trial (kept
+as it is, and the owner asked, if it breaks more than a mechanical
+rewrite fixes); counts of theorems taking `ExcludedMiddle` and
+`Univalence` before and after, with the command; then a constructive
+route planned in `docs/plans/`, assessing stable goals first; every
+`Section Classical` block dissolved into per-theorem bindings, file by
+file as the route reaches it; the stale "no `ExcludedMiddle`" rows and
+`README.md` lines 36–39 reworded within the gap's batches. Left: two
 `R`s cannot meet in one file, so the switch moves every file on
-`Reals/Axioms` (about 1,430) at once. Before it, the
-five files of `Fourier/` left (`GaussL2` and the four `Plancherel` files
-on it, backlog) are made ready, binding per theorem, each checked by
-the same trial; a `Hint Resolve` of a lemma that takes the hypotheses becomes
+`Reals/Axioms` (about 1,430) at once; the trial compiles all of them
+on the cuts since step (16); a `Hint Resolve` of a lemma that takes the hypotheses becomes
 `Hint Extern ... simple apply` (`auto` drops it otherwise). With the
 switch, every map row's note "no `ExcludedMiddle`" (about fifty, in
 sections 2, 4, 5, 6, 14, 15, 23 and 25) is checked against its theorems'

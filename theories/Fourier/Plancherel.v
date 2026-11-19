@@ -41,8 +41,6 @@ Local Open Scope hierarchy_scope.
 
 Section Plancherel.
 
-  Context `{Univalence} `{ExcludedMiddle}.
-
   Local Notation en n := (/ INR (S n)).
 
   Local Notation cl ch := (choice_lift (ch := ch)).
@@ -52,7 +50,8 @@ Section Plancherel.
   (** * 1. The increasing limit *)
 
   (** The damping by [G(t / (n + 1))] increases with [n]. *)
-  Local Lemma gaussian_damp_le (n : nat) (t : R)
+  Local Lemma gaussian_damp_le `{lem : ExcludedMiddle} `{ua : Univalence}
+      (n : nat) (t : R)
     : gaussian (en n * t) ≤ gaussian (en (S n) * t).
   Proof.
     pose proof (Rinv_pos _ (INR_S_pos (S n))) as p1.
@@ -70,7 +69,8 @@ Section Plancherel.
 
   (** A bounded non-negative function whose damped integrals converge is integrable, with the limit
       as its integral. *)
-  Local Lemma damped_increasing_limit `{HasTrChoice 0 nat} (N : R -> R) (mN : IsMeasurableMap N)
+  Local Lemma damped_increasing_limit `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{HasTrChoice 0 nat} (N : R -> R) (mN : IsMeasurableMap N)
     (ng : forall t, 0 ≤ N t) (B : R) (hB : forall t, N t ≤ B) (l : R)
     (cl : Un_cv (fun n => integral lebesgue (fun t => N t * gaussian (en n * t))) l)
     : IsIntegrable lebesgue N * (integral lebesgue N = l).
@@ -108,7 +108,8 @@ Section Plancherel.
 
   (** * 2. Plancherel's theorem *)
 
-  Local Lemma measurable_fourier_norm `{HasTrChoice 0 nat} (f : R -> C) `{!IsCIntegrable lebesgue f}
+  Local Lemma measurable_fourier_norm `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{HasTrChoice 0 nat} (f : R -> C) `{!IsCIntegrable lebesgue f}
     : IsMeasurableMap (fun t => C_norm_sq (fourier_transform f t)).
   Proof.
     pose proof (measurable_fourier_re f) as mr.
@@ -118,7 +119,8 @@ Section Plancherel.
     exact (measurable_real_plus _ _ (IsMeasurableMap0 := a) (IsMeasurableMap1 := b)).
   Qed.
 
-  Local Lemma fourier_norm_bound `{HasTrChoice 0 nat} (f : R -> C) `{!IsCIntegrable lebesgue f}
+  Local Lemma fourier_norm_bound `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{HasTrChoice 0 nat} (f : R -> C) `{!IsCIntegrable lebesgue f}
     (t : R)
     : C_norm_sq (fourier_transform f t)
       ≤ integral lebesgue (fun x => Cmod (f x)) * integral lebesgue (fun x => Cmod (f x)).
@@ -131,7 +133,8 @@ Section Plancherel.
   Qed.
 
   (** [|f̂|²] is integrable, with the integral of [|f|²] split in parts. *)
-  Theorem fourier_norm_integrable `{ch : HasTrChoice 0 nat} (f : R -> C)
+  Theorem fourier_norm_integrable `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{ch : HasTrChoice 0 nat} (f : R -> C)
     `{I : !IsCIntegrable lebesgue f}
     `{r : !IsLp lebesgue 2 (fun x => Re (f x))} `{i : !IsLp lebesgue 2 (fun x => Im (f x))}
     : IsIntegrable lebesgue (fun t => C_norm_sq (fourier_transform f t))
@@ -149,7 +152,8 @@ Section Plancherel.
   Qed.
 
   (** The two parts of [f̂] are in [L²]. *)
-  Local Lemma islp_part_of_norm `{ch : HasTrChoice 0 nat} (N p : R -> R)
+  Local Lemma islp_part_of_norm `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{ch : HasTrChoice 0 nat} (N p : R -> R)
     (iN : IsIntegrable lebesgue N) (mp : IsMeasurableMap p) (q : R -> R)
     (e : forall t, N t = p t * p t + q t * q t)
     : IsLp lebesgue 2 p.
@@ -163,7 +167,8 @@ Section Plancherel.
     exact l.
   Qed.
 
-  Theorem plancherel_re `{ch : HasTrChoice 0 nat} (f : R -> C)
+  Theorem plancherel_re `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{ch : HasTrChoice 0 nat} (f : R -> C)
     `{I : !IsCIntegrable lebesgue f}
     `{r : !IsLp lebesgue 2 (fun x => Re (f x))} `{i : !IsLp lebesgue 2 (fun x => Im (f x))}
     : IsLp lebesgue 2 (fun t => Re (fourier_transform f t)).
@@ -175,7 +180,8 @@ Section Plancherel.
              (fun t => Im (fourier_transform f t)) (fun t => idpath)).
   Qed.
 
-  Theorem plancherel_im `{ch : HasTrChoice 0 nat} (f : R -> C)
+  Theorem plancherel_im `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{ch : HasTrChoice 0 nat} (f : R -> C)
     `{I : !IsCIntegrable lebesgue f}
     `{r : !IsLp lebesgue 2 (fun x => Re (f x))} `{i : !IsLp lebesgue 2 (fun x => Im (f x))}
     : IsLp lebesgue 2 (fun t => Im (fourier_transform f t)).
@@ -189,7 +195,8 @@ Section Plancherel.
   Qed.
 
   (** Plancherel's theorem on [L¹ ∩ L²]. *)
-  Theorem plancherel `{ch : HasTrChoice 0 nat} (f : R -> C)
+  Theorem plancherel `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{ch : HasTrChoice 0 nat} (f : R -> C)
     `{I : !IsCIntegrable lebesgue f}
     `{r : !IsLp lebesgue 2 (fun x => Re (f x))} `{i : !IsLp lebesgue 2 (fun x => Im (f x))}
     : integral lebesgue (fun t => C_norm_sq (fourier_transform f t))
@@ -212,7 +219,8 @@ Section Plancherel.
 
   (** * 3. Examples *)
 
-  Example gaussian_damp_le_zero (t : R) : gaussian (en 0 * t) ≤ gaussian (en 1 * t)
+  Example gaussian_damp_le_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+      (t : R) : gaussian (en 0 * t) ≤ gaussian (en 1 * t)
     := gaussian_damp_le 0 t.
 
 End Plancherel.

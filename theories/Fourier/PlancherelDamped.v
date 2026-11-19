@@ -31,13 +31,12 @@ Local Open Scope hierarchy_scope.
 
 Section PlancherelDamped.
 
-  Context `{Univalence} `{ExcludedMiddle}.
-
   Local Notation en n := (/ INR (S n)).
 
   (** * 1. The transform is measurable *)
 
-  Local Lemma continuity_part (f : R -> C) `{!IsCIntegrable lebesgue f} `{HasTrChoice 0 nat}
+  Local Lemma continuity_part `{lem : ExcludedMiddle} `{ua : Univalence}
+      (f : R -> C) `{!IsCIntegrable lebesgue f} `{HasTrChoice 0 nat}
     (p : C -> R) (hp : forall z w, Rdist (p z) (p w) ≤ Cmod (z - w)) (t : R)
     : continuity_pt (fun s => p (fourier_transform f s)) t.
   Proof.
@@ -48,14 +47,16 @@ Section PlancherelDamped.
     exact (Rle_lt_trans _ _ _ (hp _ _) (kd s t hs)).
   Qed.
 
-  Lemma measurable_fourier_re `{HasTrChoice 0 nat} (f : R -> C) `{!IsCIntegrable lebesgue f}
+  Lemma measurable_fourier_re `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{HasTrChoice 0 nat} (f : R -> C) `{!IsCIntegrable lebesgue f}
     : IsMeasurableMap (fun t => Re (fourier_transform f t)).
   Proof.
     refine (measurable_of_continuity_pt _ (continuity_part f Re _)).
     intros z w. exact (Rabs_Re_le (z - w)).
   Qed.
 
-  Lemma measurable_fourier_im `{HasTrChoice 0 nat} (f : R -> C) `{!IsCIntegrable lebesgue f}
+  Lemma measurable_fourier_im `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{HasTrChoice 0 nat} (f : R -> C) `{!IsCIntegrable lebesgue f}
     : IsMeasurableMap (fun t => Im (fourier_transform f t)).
   Proof.
     refine (measurable_of_continuity_pt _ (continuity_part f Im _)).
@@ -65,7 +66,8 @@ Section PlancherelDamped.
   (** * 2. The damped identity *)
 
   (** The conjugate of a complex integral. *)
-  Local Lemma Cconj_Cintegral (g : R -> C)
+  Local Lemma Cconj_Cintegral `{lem : ExcludedMiddle} `{ua : Univalence}
+      (g : R -> C)
     : Cconj (Cintegral lebesgue g) = Cintegral lebesgue (fun t => Cconj (g t)).
   Proof.
     apply path_C.
@@ -73,22 +75,27 @@ Section PlancherelDamped.
     - cbn. exact (integral_opp lebesgue _)^.
   Qed.
 
-  Local Lemma damped_conj (a b : C) (r : R)
+  Local Lemma damped_conj `{lem : ExcludedMiddle} `{ua : Univalence}
+      (a b : C) (r : R)
     : Cconj (a * C_of_R r * Cconj b) = C_of_R r * Cconj a * b.
   Proof. apply path_C; cbn; cring_paths. Qed.
 
-  Local Lemma damped_re (a : C) (r : R)
+  Local Lemma damped_re `{lem : ExcludedMiddle} `{ua : Univalence}
+      (a : C) (r : R)
     : Re (a * (C_of_R r * Cconj a)) = C_norm_sq a * r.
   Proof. unfold C_norm_sq. cbn. cring_paths. Qed.
 
-  Local Lemma pair_re (a b : C) : Re (a * Cconj b) = Re a * Re b + Im a * Im b.
+  Local Lemma pair_re `{lem : ExcludedMiddle} `{ua : Univalence}
+      (a b : C) : Re (a * Cconj b) = Re a * Re b + Im a * Im b.
   Proof. cbn. cring_paths. Qed.
 
   (** The function that [fourier_multiplication] pairs with [f̂]. *)
-  Local Definition damp (f : R -> C) (e t : R) : C
+  Local Definition damp `{lem : ExcludedMiddle} `{ua : Univalence}
+      (f : R -> C) (e t : R) : C
     := C_of_R (gaussian (e * t)) * Cconj (fourier_transform f t).
 
-  Local Lemma cintegrable_damp `{HasTrChoice 0 nat} (f : R -> C) `{!IsCIntegrable lebesgue f}
+  Local Lemma cintegrable_damp `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{HasTrChoice 0 nat} (f : R -> C) `{!IsCIntegrable lebesgue f}
     (e : R) (he : 0 < e)
     : IsCIntegrable lebesgue (damp f e).
   Proof.
@@ -104,7 +111,8 @@ Section PlancherelDamped.
     rewrite Cmod_conj. exact (fourier_transform_bound f t).
   Qed.
 
-  Local Lemma fourier_damp `{HasTrChoice 0 nat} (f : R -> C) `{!IsCIntegrable lebesgue f}
+  Local Lemma fourier_damp `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{HasTrChoice 0 nat} (f : R -> C) `{!IsCIntegrable lebesgue f}
     (e x : R) (he : 0 < e)
     : fourier_transform (damp f e) x = Cconj (gauss_smooth f e x).
   Proof.
@@ -113,7 +121,8 @@ Section PlancherelDamped.
     rewrite damped_conj, (fourier_char_comm t x). reflexivity.
   Qed.
 
-  Theorem plancherel_damped `{HasTrChoice 0 nat} (f : R -> C) `{!IsCIntegrable lebesgue f}
+  Theorem plancherel_damped `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{HasTrChoice 0 nat} (f : R -> C) `{!IsCIntegrable lebesgue f}
     (e : R) (he : 0 < e)
     : integral lebesgue (fun t => C_norm_sq (fourier_transform f t) * gaussian (e * t))
       = integral lebesgue
@@ -130,7 +139,8 @@ Section PlancherelDamped.
 
   (** * 3. Examples *)
 
-  Example damp_at (f : R -> C) (e t : R)
+  Example damp_at `{lem : ExcludedMiddle} `{ua : Univalence}
+      (f : R -> C) (e t : R)
     : damp f e t = C_of_R (gaussian (e * t)) * Cconj (fourier_transform f t)
     := idpath.
 

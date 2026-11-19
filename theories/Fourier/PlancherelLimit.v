@@ -31,15 +31,14 @@ Local Open Scope hierarchy_scope.
 
 Section PlancherelLimit.
 
-  Context `{Univalence} `{ExcludedMiddle}.
-
   Local Notation en n := (/ INR (S n)).
 
   (** * 1. The limit *)
 
   (** The sum of two limits of integrals, with every function abstract, so that each hypothesis can
       sit at its own universe levels (pitfalls.md, Universes). *)
-  Local Lemma sum_limit `{HasTrChoice 0 nat} (u v : nat -> R -> R) (k : nat -> R) (A B : R)
+  Local Lemma sum_limit `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{HasTrChoice 0 nat} (u v : nat -> R -> R) (k : nat -> R) (A B : R)
     (iu : forall n, IsIntegrable lebesgue (u n)) (iv : forall n, IsIntegrable lebesgue (v n))
     (hk : forall n, k n = integral lebesgue (fun x => u n x + v n x))
     (cu : Un_cv (fun n => integral lebesgue (u n)) A)
@@ -53,7 +52,8 @@ Section PlancherelLimit.
 
 
   (** A smoothing integral at two universe levels, by a third above both. *)
-  Local Lemma kernel_relevel `{ch1 : HasTrChoice 0 nat} `{ch2 : HasTrChoice 0 nat} (w : R -> R)
+  Local Lemma kernel_relevel `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{ch1 : HasTrChoice 0 nat} `{ch2 : HasTrChoice 0 nat} (w : R -> R)
     (m1 m2 : IsMeasurableMap w) (e x : R) (he : 0 < e)
     : integral lebesgue (fun s => w s * gauss_kernel e (x - s))
       = integral lebesgue (fun s => w s * gauss_kernel e (x - s)).
@@ -67,7 +67,8 @@ Section PlancherelLimit.
   Qed.
 
   (** The smoothing as an average of translates. *)
-  Local Lemma smooth_re_average `{ch1 : HasTrChoice 0 nat} `{ch2 : HasTrChoice 0 nat}
+  Local Lemma smooth_re_average `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{ch1 : HasTrChoice 0 nat} `{ch2 : HasTrChoice 0 nat}
     `{ch3 : HasTrChoice 0 nat} (f : R -> C) (m1 m2 m3 : IsMeasurableMap (fun s => Re (f s)))
     (e x : R) (he : 0 < e)
     : Re (gauss_smooth f e x) = integral lebesgue (fun u => Re (f (x - e * u)) * gaussian u).
@@ -78,7 +79,8 @@ Section PlancherelLimit.
                (fun s => Re (f s)) e x he).
   Qed.
 
-  Local Lemma smooth_im_average `{ch1 : HasTrChoice 0 nat} `{ch2 : HasTrChoice 0 nat}
+  Local Lemma smooth_im_average `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{ch1 : HasTrChoice 0 nat} `{ch2 : HasTrChoice 0 nat}
     `{ch3 : HasTrChoice 0 nat} (f : R -> C) (m1 m2 m3 : IsMeasurableMap (fun s => Im (f s)))
     (e x : R) (he : 0 < e)
     : Im (gauss_smooth f e x) = integral lebesgue (fun u => Im (f (x - e * u)) * gaussian u).
@@ -92,7 +94,8 @@ Section PlancherelLimit.
   Local Notation cl ch := (choice_lift (ch := ch)).
 
   (** The same [IsCIntegrable], at another universe level. *)
-  Lemma cintegrable_lift `{HasTrChoice 0 nat} (f : R -> C) (I : IsCIntegrable lebesgue f)
+  Lemma cintegrable_lift `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{HasTrChoice 0 nat} (f : R -> C) (I : IsCIntegrable lebesgue f)
     : IsCIntegrable lebesgue f.
   Proof.
     pose proof (cintegrable_re lebesgue (IsCIntegrable := I)) as ir.
@@ -101,7 +104,8 @@ Section PlancherelLimit.
   Qed.
 
   (** Every hypothesis has its own universe levels, and the density and the average are abstract. *)
-  Local Lemma damped_cv_aux `{ch : HasTrChoice 0 nat} (f : R -> C) (k : nat -> R) (G : R -> R)
+  Local Lemma damped_cv_aux `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{ch : HasTrChoice 0 nat} (f : R -> C) (k : nat -> R) (G : R -> R)
     (ir : IsIntegrable lebesgue (fun x => Re (f x)))
     (ii : IsIntegrable lebesgue (fun x => Im (f x)))
     (r : IsLp lebesgue 2 (fun x => Re (f x))) (i : IsLp lebesgue 2 (fun x => Im (f x)))
@@ -141,7 +145,8 @@ Section PlancherelLimit.
 
   (** [plancherel_damped] with the smoothing abstract, so that the outer integral does not fix the
       levels of the smoothing. *)
-  Local Lemma plancherel_damped_abs `{HasTrChoice 0 nat} (f : R -> C) `{!IsCIntegrable lebesgue f}
+  Local Lemma plancherel_damped_abs `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{HasTrChoice 0 nat} (f : R -> C) `{!IsCIntegrable lebesgue f}
     (e : R) (he : 0 < e) (SR SI : R -> R)
     (hR : forall x, Re (gauss_smooth f e x) = SR x) (hI : forall x, Im (gauss_smooth f e x) = SI x)
     : integral lebesgue (fun t => C_norm_sq (fourier_transform f t) * gaussian (e * t))
@@ -151,7 +156,8 @@ Section PlancherelLimit.
     exact (pair_path _ _ _ _ _ _ (hR x) (hI x)).
   Qed.
 
-  Theorem plancherel_damped_cv `{ch : HasTrChoice 0 nat} (f : R -> C)
+  Theorem plancherel_damped_cv `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{ch : HasTrChoice 0 nat} (f : R -> C)
     `{I : !IsCIntegrable lebesgue f}
     `{r : !IsLp lebesgue 2 (fun x => Re (f x))} `{i : !IsLp lebesgue 2 (fun x => Im (f x))}
     : Un_cv (fun n => integral lebesgue

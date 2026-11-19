@@ -208,5 +208,7 @@ is written and when to add one.
   `ch1`'s levels and a translation by `0` gives the output at `ch2`'s, which `choice_lift` lowers
   to what the next lemma wants. In a monomorphic file the same lemmas clash instead on the
   ordering of a choice level and an `IsIntegrable` level between two lemmas' fixed universes, and
-  `Constraint a = b` lines after the statements (with the proof `Admitted`) name the pair
-  (2026-11-18).
+  `Constraint a = b` lines after the statements (with the proof `Admitted`) name the pair. For an
+  `IsLp` wanted at another level, build it inline (a notation over `islp_two_of_square` and
+  `integrable_relevel`, `Fourier/GaussL2`'s `ll`): a lemma's statement fixes its output's levels
+  at their lower bounds (2026-11-18).

@@ -39,24 +39,26 @@ Local Open Scope hierarchy_scope.
 
 Section PlancherelL2.
 
-  Context `{Univalence} `{ExcludedMiddle}.
-
   Local Notation L2 := (L2C lebesgue).
   Local Notation d2 := (inner_dist (l2c_inner lebesgue)).
 
   (** * 1. The part *)
 
-  Definition L1L2 : Type
+  Definition L1L2 `{lem : ExcludedMiddle} `{ua : Univalence}
+      : Type
     := {g : R -> C & {_ : IsCIntegrable lebesgue g
         & {_ : IsLp lebesgue 2 (fun x => Re (g x)) & IsLp lebesgue 2 (fun x => Im (g x))}}}.
 
-  Definition l1l2_class (a : L1L2) : L2 := l2c_of lebesgue a.1 a.2.2.1 a.2.2.2.
+  Definition l1l2_class `{lem : ExcludedMiddle} `{ua : Univalence}
+      (a : L1L2) : L2 := l2c_of lebesgue a.1 a.2.2.1 a.2.2.2.
 
   (** The pair of a cut of each part of a pair of [L²] functions. *)
-  Local Definition cut_part (f1 f2 : R -> R) (n m : nat) (x : R) : C
+  Local Definition cut_part `{lem : ExcludedMiddle} `{ua : Univalence}
+      (f1 f2 : R -> R) (n m : nat) (x : R) : C
     := Build_C (cutoff f1 n x) (cutoff f2 m x).
 
-  Theorem l1_l2_dense `{HasTrChoice 0 nat} (u : L2) (e : R) (he : 0 < e)
+  Theorem l1_l2_dense `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{HasTrChoice 0 nat} (u : L2) (e : R) (he : 0 < e)
     : merely {a : L1L2 & d2 u (l1l2_class a) < e}.
   Proof.
     destruct u as [u1 u2]. revert u1.
@@ -87,7 +89,8 @@ Section PlancherelL2.
           (IsIntegrable0 := integrable_lift _ (integrable_square_l2 lebesgue h (IsLp0 := L))
              (HasTrChoice0 := cl ch))).
 
-  Lemma fourier_part_re `{ch : HasTrChoice 0 nat} (g : R -> C) (c : IsCIntegrable lebesgue g)
+  Lemma fourier_part_re `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{ch : HasTrChoice 0 nat} (g : R -> C) (c : IsCIntegrable lebesgue g)
     (r : IsLp lebesgue 2 (fun x => Re (g x))) (i : IsLp lebesgue 2 (fun x => Im (g x)))
     : IsLp lebesgue 2 (fun t => Re (fourier_transform g t)).
   Proof.
@@ -98,7 +101,8 @@ Section PlancherelL2.
                      (cintegrable_im lebesgue (IsCIntegrable := c)) i)).
   Qed.
 
-  Lemma fourier_part_im `{ch : HasTrChoice 0 nat} (g : R -> C) (c : IsCIntegrable lebesgue g)
+  Lemma fourier_part_im `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{ch : HasTrChoice 0 nat} (g : R -> C) (c : IsCIntegrable lebesgue g)
     (r : IsLp lebesgue 2 (fun x => Re (g x))) (i : IsLp lebesgue 2 (fun x => Im (g x)))
     : IsLp lebesgue 2 (fun t => Im (fourier_transform g t)).
   Proof.
@@ -109,14 +113,16 @@ Section PlancherelL2.
                      (cintegrable_im lebesgue (IsCIntegrable := c)) i)).
   Qed.
 
-  Definition l1l2_fourier `{ch : HasTrChoice 0 nat} (a : L1L2) : L2
+  Definition l1l2_fourier `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{ch : HasTrChoice 0 nat} (a : L1L2) : L2
     := l2c_of lebesgue (fourier_transform a.1)
          (fourier_part_re a.1 a.2.1 a.2.2.1 a.2.2.2) (fourier_part_im a.1 a.2.1 a.2.2.1 a.2.2.2).
 
   Local Notation ip := (l2c_inner lebesgue).
 
   (** The inner product of a difference, as one integral. *)
-  Local Lemma l2c_minus_inner `{HasTrChoice 0 nat} (p q : R -> C)
+  Local Lemma l2c_minus_inner `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{HasTrChoice 0 nat} (p q : R -> C)
     (r1 : IsLp lebesgue 2 (fun x => Re (p x))) (i1 : IsLp lebesgue 2 (fun x => Im (p x)))
     (r2 : IsLp lebesgue 2 (fun x => Re (q x))) (i2 : IsLp lebesgue 2 (fun x => Im (q x)))
     : ip (l2c_of lebesgue p r1 i1 - l2c_of lebesgue q r2 i2)
@@ -130,7 +136,8 @@ Section PlancherelL2.
     exact (integral_plus lebesgue _ _ (IsIntegrable0 := sa) (IsIntegrable1 := sb))^.
   Qed.
 
-  Local Lemma l2c_self_inner `{HasTrChoice 0 nat} (p : R -> C)
+  Local Lemma l2c_self_inner `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{HasTrChoice 0 nat} (p : R -> C)
     (r : IsLp lebesgue 2 (fun x => Re (p x))) (i : IsLp lebesgue 2 (fun x => Im (p x)))
     : ip (l2c_of lebesgue p r i) (l2c_of lebesgue p r i)
       = integral lebesgue (fun x => C_norm_sq (p x)).
@@ -142,7 +149,8 @@ Section PlancherelL2.
 
   (** One integral at two levels of its position 4, the level of the sets: [integral_dilate] at [1]
       lowers it, and no [integral_relevel] does (pitfalls.md, Universes). *)
-  Local Lemma integral_lower `{HasTrChoice 0 nat} (f : R -> R) (m : IsMeasurableMap f)
+  Local Lemma integral_lower `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{HasTrChoice 0 nat} (f : R -> R) (m : IsMeasurableMap f)
     : integral lebesgue f = integral lebesgue f.
   Proof.
     assert (n : (1 : R) <> 0) by exact R1_neq_R0.
@@ -151,7 +159,8 @@ Section PlancherelL2.
     refine (ap (fun t => t * _) (_ @ i) @ _); cring_paths.
   Qed.
 
-  Local Lemma measurable_norm_parts (p : R -> C) (a : IsMeasurableMap (fun x => Re (p x)))
+  Local Lemma measurable_norm_parts `{lem : ExcludedMiddle} `{ua : Univalence}
+      (p : R -> C) (a : IsMeasurableMap (fun x => Re (p x)))
     (b : IsMeasurableMap (fun x => Im (p x)))
     : IsMeasurableMap (fun x => C_norm_sq (p x)).
   Proof.
@@ -159,7 +168,8 @@ Section PlancherelL2.
              (IsMeasurableMap1 := measurable_real_mult _ _)).
   Qed.
 
-  Local Lemma cintegrable_minus' `{HasTrChoice 0 nat} (p q : R -> C)
+  Local Lemma cintegrable_minus' `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{HasTrChoice 0 nat} (p q : R -> C)
     `{!IsCIntegrable lebesgue p} `{!IsCIntegrable lebesgue q}
     : IsCIntegrable lebesgue (fun x => p x - q x).
   Proof.
@@ -173,7 +183,8 @@ Section PlancherelL2.
   Qed.
 
   (** Plancherel for a difference. *)
-  Local Lemma plancherel_minus `{ch : HasTrChoice 0 nat} (p q P Q : R -> C)
+  Local Lemma plancherel_minus `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{ch : HasTrChoice 0 nat} (p q P Q : R -> C)
     (c : IsCIntegrable lebesgue (fun x => p x - q x))
     (r : IsLp lebesgue 2 (fun x => Re (p x - q x))) (i : IsLp lebesgue 2 (fun x => Im (p x - q x)))
     (m m1 : IsMeasurableMap (fun x => C_norm_sq (p x - q x)))
@@ -188,7 +199,8 @@ Section PlancherelL2.
     apply ap, path_forall. intros t. apply ap. exact (h t)^.
   Qed.
 
-  Theorem fourier_part_iso `{ch : HasTrChoice 0 nat} (a b : L1L2)
+  Theorem fourier_part_iso `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{ch : HasTrChoice 0 nat} (a b : L1L2)
     : d2 (l1l2_fourier a) (l1l2_fourier b) = d2 (l1l2_class a) (l1l2_class b).
   Proof.
     destruct a as [p [ca [ra ia]]], b as [q [cb [rb ib]]].
@@ -223,35 +235,42 @@ Section PlancherelL2.
 
   (** * 3. The extension *)
 
-  Local Lemma iscomplete_l2c `{HasTrChoice 0 nat} : IsComplete d2.
+  Local Lemma iscomplete_l2c `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{HasTrChoice 0 nat} : IsComplete d2.
   Proof. exact (hilbert_complete (IsHilbert := ishilbert_l2c lebesgue)). Qed.
 
-  Local Lemma ismetric_d2 `{HasTrChoice 0 nat} : IsMetric d2.
+  Local Lemma ismetric_d2 `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{HasTrChoice 0 nat} : IsMetric d2.
   Proof. exact _. Qed.
 
-  Definition fourier_l2_map `{ch : HasTrChoice 0 nat} : L2 -> L2
+  Definition fourier_l2_map `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{ch : HasTrChoice 0 nat} : L2 -> L2
     := isometric_extension_map d2 d2 l1l2_class (l1l2_fourier (ch := cl ch))
          (fourier_part_iso (ch := cl ch)) (l1_l2_dense (HasTrChoice0 := cl ch))
          (IsMetric0 := ismetric_d2 (HasTrChoice0 := cl ch))
          (IsMetric1 := ismetric_d2 (HasTrChoice0 := cl ch))
          (HasTrChoice0 := cl ch) (IsComplete0 := iscomplete_l2c (HasTrChoice0 := cl ch)).
 
-  Theorem fourier_l2_at `{ch : HasTrChoice 0 nat} (a : L1L2)
+  Theorem fourier_l2_at `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{ch : HasTrChoice 0 nat} (a : L1L2)
     : fourier_l2_map (ch := ch) (l1l2_class a) = l1l2_fourier a (ch := cl ch).
   Proof. exact (isometric_extension_at _ _ _ _ _ _ _). Qed.
 
-  Theorem fourier_l2_iso `{ch : HasTrChoice 0 nat} (u v : L2)
+  Theorem fourier_l2_iso `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{ch : HasTrChoice 0 nat} (u v : L2)
     : let _ : HasTrChoice 0 nat := cl ch in
       d2 (fourier_l2_map (ch := ch) u) (fourier_l2_map (ch := ch) v) = d2 u v.
   Proof. intros c. exact (isometric_extension_iso _ _ _ _ _ _ _ _). Qed.
 
   (** The zero function is a point of the part, with transform zero. *)
-  Local Definition l1l2_zero `{HasTrChoice 0 nat} : L1L2
+  Local Definition l1l2_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{HasTrChoice 0 nat} : L1L2
     := ((fun _ => (0 : C)) ; (Build_IsCIntegrable lebesgue (fun _ => (0 : C))
                                 (integrable_zero lebesgue) (integrable_zero lebesgue) ;
                               (islp_zero lebesgue 2 ; islp_zero lebesgue 2))).
 
-  Local Lemma class_zero `{HasTrChoice 0 nat} : l1l2_class l1l2_zero = 0.
+  Local Lemma class_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{HasTrChoice 0 nat} : l1l2_class l1l2_zero = 0.
   Proof.
     apply (inner_self_zero ip). unfold l1l2_class.
     refine (l2c_self_inner _ _ _ @ _).
@@ -259,7 +278,8 @@ Section PlancherelL2.
     apply ap, path_forall. intros x. unfold C_norm_sq. cbn. cring_paths.
   Qed.
 
-  Local Lemma fourier_zero `{ch : HasTrChoice 0 nat} : l1l2_fourier l1l2_zero = 0.
+  Local Lemma fourier_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{ch : HasTrChoice 0 nat} : l1l2_fourier l1l2_zero = 0.
   Proof.
     apply (inner_self_zero ip). unfold l1l2_fourier.
     refine (l2c_self_inner _ _ _ @ _).
@@ -269,7 +289,8 @@ Section PlancherelL2.
     apply ap, path_forall. intros x. unfold C_norm_sq. cbn. cring_paths.
   Qed.
 
-  Local Lemma minus_zero `{HasTrChoice 0 nat} (u : L2) : u - 0 = u.
+  Local Lemma minus_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{HasTrChoice 0 nat} (u : L2) : u - 0 = u.
   Proof.
     pose proof (isleftmodule_l2c lebesgue) as m.
     assert (n : - (0 : L2) = 0).
@@ -277,7 +298,8 @@ Section PlancherelL2.
     rewrite n. exact (monoid_unit_r u).
   Qed.
 
-  Local Lemma fourier_l2_zero `{ch : HasTrChoice 0 nat}
+  Local Lemma fourier_l2_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{ch : HasTrChoice 0 nat}
     : let _ : HasTrChoice 0 nat := cl ch in fourier_l2_map (ch := ch) 0 = 0.
   Proof.
     intros c0.
@@ -285,7 +307,8 @@ Section PlancherelL2.
   Qed.
 
   (** The map keeps the norm. *)
-  Theorem fourier_l2_norm `{ch : HasTrChoice 0 nat} (u : L2)
+  Theorem fourier_l2_norm `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{ch : HasTrChoice 0 nat} (u : L2)
     : let _ : HasTrChoice 0 nat := cl ch in
       ip (fourier_l2_map (ch := ch) u) (fourier_l2_map (ch := ch) u) = ip u u.
   Proof.
@@ -298,7 +321,8 @@ Section PlancherelL2.
   Qed.
 
   (** The Fourier transform on [L²(R)] agrees with [f̂] on [L¹ ∩ L²]. *)
-  Theorem fourier_l2 `{ch : HasTrChoice 0 nat} (g : R -> C) (c : IsCIntegrable lebesgue g)
+  Theorem fourier_l2 `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{ch : HasTrChoice 0 nat} (g : R -> C) (c : IsCIntegrable lebesgue g)
     (r : IsLp lebesgue 2 (fun x => Re (g x))) (i : IsLp lebesgue 2 (fun x => Im (g x)))
     : fourier_l2_map (ch := ch) (l2c_of lebesgue g r i)
       = l2c_of lebesgue (fourier_transform g) (fourier_part_re g c r i (ch := cl ch))
@@ -307,20 +331,24 @@ Section PlancherelL2.
 
   (** * 4. Examples *)
 
-  Example l1l2_class_at (a : L1L2) : l1l2_class a = l2c_of lebesgue a.1 a.2.2.1 a.2.2.2
+  Example l1l2_class_at `{lem : ExcludedMiddle} `{ua : Univalence}
+      (a : L1L2) : l1l2_class a = l2c_of lebesgue a.1 a.2.2.1 a.2.2.2
     := idpath.
 
-  Example cut_part_at (f1 f2 : R -> R) (n m : nat) (x : R)
+  Example cut_part_at `{lem : ExcludedMiddle} `{ua : Univalence}
+      (f1 f2 : R -> R) (n m : nat) (x : R)
     : Re (cut_part f1 f2 n m x) = cutoff f1 n x
     := idpath.
 
-  Example l1l2_fourier_at `{ch : HasTrChoice 0 nat} (a : L1L2)
+  Example l1l2_fourier_at `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{ch : HasTrChoice 0 nat} (a : L1L2)
     : l1l2_fourier a
       = l2c_of lebesgue (fourier_transform a.1) (fourier_part_re a.1 a.2.1 a.2.2.1 a.2.2.2)
           (fourier_part_im a.1 a.2.1 a.2.2.1 a.2.2.2)
     := idpath.
 
-  Example fourier_l2_map_at `{ch : HasTrChoice 0 nat} (u : L2)
+  Example fourier_l2_map_at `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{ch : HasTrChoice 0 nat} (u : L2)
     : fourier_l2_map (ch := ch) u
       = isometric_extension_map d2 d2 l1l2_class (l1l2_fourier (ch := cl ch))
           (fourier_part_iso (ch := cl ch)) (l1_l2_dense (HasTrChoice0 := cl ch))
