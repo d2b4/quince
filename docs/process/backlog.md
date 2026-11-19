@@ -4,6 +4,35 @@ Open work, dated when added. Remove a line when it lands; do not
 maintain status columns. Pitfalls met while proving are in
 [pitfalls.md](pitfalls.md), not here.
 
+- 2026-11-18: counts of the split of `Reals/Dedekind` (step (18) of the
+  gap "The Dedekind cuts as the reals"), for the owner. Command:
+  `make verify` (or `OPAM_SWITCH=$PWD python3 scripts/check_assumptions.py`
+  after a build), whose summary counts the audited theorems (`Theorem`
+  only) resting on each axiom group: `lem` is `ExcludedMiddle` or `LEM`,
+  `univalence` is `Univalence` and its axioms. Of 4,425 audited
+  theorems, before the split (at `dfb6fa59`) 2,655 took excluded middle
+  and 2,821 univalence; after it, 2,577 and 2,821. So the split freed
+  78 theorems, about 3%, as the review of 2026-11-18 estimated (93–98%
+  keep it): a theorem in a `Section Classical` of steps (1)–(10) keeps
+  excluded middle when its proof reaches any classical instance
+  (`linarith`, `Rle` lemmas through the ordered field, `Rinv`,
+  `Rabs`/`Rmax`/`Rmin` by trichotomy), and the per-theorem binders of
+  `Fourier/` keep it whether used or not (the check of item 3 of the
+  split request will find those). Next, by the owner's order: the check
+  in `scripts/check_assumptions.py`, then the constructive route's plan
+  in `docs/plans/`, assessing stable goals first.
+- 2026-11-18: the stable `Rle` (`cut_le`, or `~ (y < x)`), which the
+  owner's addendum of 2026-11-18 puts in the split's scratch trial, was
+  not tried in step (18): the split's trial took the session. It needs
+  more than a definition change: `R_structure`, `completeness` and
+  `Hierarchy/LtOrEqOrderedRing` are stated at `lt_or_eq`, so a stable
+  `Rle` needs the cuts' strictly ordered ring and Archimedean field
+  under it (for `~ (y < x)`, from the pseudo-order's
+  `le_iff_not_lt_flip`, `Hierarchy/PseudoOrder`), and every proof that
+  destructs a hypothesis `x ≤ y` into its two cases breaks. Try it in a
+  scratch copy as the first step of the constructive route's plan, and
+  record what breaks and how much; if more than a mechanical rewrite
+  fixes, keep `Rle` and ask the owner.
 - 2026-11-06: decision for the owner on the import rule. `imports-and-layers.md`
   says each import names a module the file uses, and also that a file that still
   compiles without an import does not need it; these disagree for a module a file

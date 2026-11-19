@@ -621,6 +621,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/SyntheticHomotopy/HomotopyLESGroups.v` | original (the connecting map of the long exact sequence of homotopy groups a homomorphism from `π_2` on, as `ploops_fun` of a map, and the sequence exact as groups at its inner places; Coq-HoTT's `PiLES` stops at pointed sets) |
 | `theories/Hierarchy/DependentChoice.v` | original [161] |
 | `theories/Hierarchy/ClassicalOrderedField.v` | original [162] |
+| `theories/Hierarchy/LtOrEqOrderedRing.v` | original (a constructive ordered field is a strictly ordered ring under "`<` or `=`", case by case, with no excluded middle; the partial order over any strict order on a set; for the split of `Reals/Dedekind`, 2026-11-18) |
 | `theories/Hierarchy/LatticeHom.v` | original [163] |
 | `theories/Hierarchy/ListPairs.v` | original [164] |
 | `theories/Hierarchy/ListSnoc.v` | original (`last_split`, `nil_or_snoc`, `length_snoc`, and `snoc_family`, a family on words from families on their last letter, for `Differential/CkOn`) |

@@ -164,12 +164,12 @@ Section PairAverage.
                   (Rle_of_eq _ _ (fsum_ext _ _ (fun w => fsum_fprod (fun _ => Bool) (hit_mass w)))) _).
         refine (Rle_trans _ (fsum (fun w : pair_hist t => fprod (fun z => mass_max (t z) (w z)))) _ _ _).
         + apply fsum_le; intro w. apply fprod_le_R.
-          * intro z. apply fsum_nonneg. exact (hit_mass_nonneg w z).
+          * intro z. exact (fsum_nonneg (H5 := R_ordered_ring) _ (hit_mass_nonneg w z)).
           * exact (hit_mass_le w).
         + refine (Rle_trans _ _ _ (Rle_of_eq _ _ (@fsum_fprod R _ _ _ _ _ _ _ Z _ (fun z => hist (t z))
                                                   _ (finite_pair_hist t) (fun z => mass_max (t z)))) _).
           apply fprod_le_R.
-          * intro z. apply fsum_nonneg. intro v. pose proof (mass_max_ge (t z) v) as [m0 _].
+          * intro z. apply (fsum_nonneg (H5 := R_ordered_ring)). intro v. pose proof (mass_max_ge (t z) v) as [m0 _].
             pose proof (hist_mass_nonneg _ hp00 hp01 (t z) v). linarith.
           * intro z. exact (mass_max_sum hp hpq hq hh (t z)).
       - rewrite <- fprod_mult. apply Rle_of_eq. apply fprod_ext; intro z.

@@ -230,3 +230,16 @@ is written and when to add one.
   `path_forall _ _ _` and lemma argument `_` were both left to
   unification overflowed the stack on the cuts; giving both functions
   explicitly fixed it (Fourier/Transform, 2026-11-18).
+- `apply fsum_nonneg` (any lemma whose statement reaches an instance of
+  `R` through a projection of an instance argument, here `fsum`'s monoid
+  through `ordered_ring_ring ?H`) fails with "Unable to unify "?H4 0
+  (fsum ?M)" with "(Rlt 0 ... + (0 = ...))"" when the term's instance
+  does not unfold to that projection: unification solves `?H` only by
+  unfolding the term's instance to `ordered_ring_ring R_ordered_ring`.
+  `Reals/Dedekind` keeps each instance of `R` defined as a projection of
+  the one above it (`R_ring := ordered_ring_ring R_ordered_ring`, ...)
+  for this reason; where a chain cannot (the constructive
+  `R_strict_ordered_ring` is not a projection of the classical
+  `R_ordered_field`), give the instance by name:
+  `apply (fsum_nonneg (H5 := R_ordered_ring))`
+  (Probability/PairAverage, 2026-11-18).

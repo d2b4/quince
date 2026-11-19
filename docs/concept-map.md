@@ -248,6 +248,20 @@ empty, and the 55 names `scripts/duplicate_names.txt` listed for the
 two copies are gone. The whole library (3,295 files) compiles on the
 cuts, and the audit's 4,425 theorems rest only on the kernel's axioms
 (2,655 on excluded middle, 2,821 on univalence).
+Step (18), 2026-11-18: the split of `Reals/Dedekind`. Constructive:
+the commutative ring, the strict order, the ordered and strictly
+ordered ring (a new `Hierarchy/LtOrEqOrderedRing`: a constructive
+ordered field is a strictly ordered ring under "`<` or `=`"),
+`R1_neq_R0`, the ring and order laws, `INR_add` and `archimedes` take
+at most `Univalence`, `Rlt_trans` and `Rlt_irrefl` nothing. Classical:
+`Rinv`, the decidable, ordered and Archimedean field, `Rlt_trichotomy`
+and `completeness` take both, built over the constructive instances,
+each instance defined as a projection of the one above it as on the
+axioms (pitfall in `tactics-unification.md`; one file,
+`Probability/PairAverage`, given the instance by name). Tried in a
+scratch copy first; the audit's theorems on excluded middle went from
+2,655 to 2,577 of 4,425, on univalence unchanged at 2,821 (backlog,
+with the command). The stable `Rle` was not tried (backlog).
 Owner request, 2026-11-18 (docs/process/decisions.md, "split the
 reals' structure"): finish the switch first, then split `Reals/Dedekind`
 into a constructive layer (ring, strict order, apartness, Archimedean
@@ -269,8 +283,8 @@ route planned in `docs/plans/`, assessing stable goals first; every
 `Section Classical` block dissolved into per-theorem bindings, file by
 file as the route reaches it; the stale "no `ExcludedMiddle`" rows and
 `README.md` lines 36–39 reworded within the gap's batches (the
-README's, in step (17)). Left: the split, then the check, the counts
-and the constructive route; a `Hint Resolve` of a lemma that takes the
+README's, in step (17)). Left: the check, the stable `Rle` trial and
+the constructive route; a `Hint Resolve` of a lemma that takes the
 hypotheses becomes `Hint Extern ... simple apply` (`auto` drops it
 otherwise). Since the switch, every map row's note "no `ExcludedMiddle`" (about fifty, in
 sections 2, 4, 5, 6, 14, 15, 23 and 25) is checked against its theorems'
@@ -279,8 +293,8 @@ bindings on the cuts, where `R_archimedean_field` and `Rinv` take
 reworded, as S25-7's fix did for section 25 (2026-11-18). The audit
 lists no axiom of the reals and the Axioms paragraph of
 `docs/standards/proofs.md` says so since step (17); the gap is done
-when, in addition, the split, the check and the reworded rows have
-landed.
+when, in addition, the check and the reworded rows have landed (the
+split landed in step (18)).
 
 ## Known defects, in the order the process takes them
 

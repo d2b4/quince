@@ -1,28 +1,36 @@
 (** The real numbers as the Dedekind cuts, under the names of
-    Reals/Axioms and Reals/Completeness. [R] is the type [Cut] of
-    Numbers/Cuts, a definition, not an axiom; its zero, one, sum,
-    product and negation are the cuts', and need nothing. Its strict
-    order [Rlt] is the cuts' order wrapped in a record (section 1), so
-    that [x < y] is not a truncation that [strip_truncations] strips.
-    The inverse, the structure [R_archimedean_field] and [completeness]
-    are the cuts' under excluded middle and univalence, which each of
-    them takes as instance arguments, with no global instance of either:
-    a theorem that uses them states both as hypotheses, and a theorem
-    that does not, does not. [Rle] is "[<] or [=]", as in Reals/Axioms,
-    so the structure is [Numbers/CutsModel]'s [cuts_model] read at [R].
+    Reals/Axioms and Reals/Completeness, which re-export this file. [R]
+    is the type [Cut] of Numbers/Cuts, a definition, not an axiom; its
+    zero, one, sum, product and negation are the cuts', opaque constants
+    each with a path to the cut operation it stands for, and need
+    nothing. Its strict order [Rlt] is the cuts' order wrapped in a
+    record (section 1), so that [x < y] is not a truncation that
+    [strip_truncations] strips. [Rle] is "[<] or [=]", as in
+    Reals/Axioms.
 
-    This file is the first step of the foundation gap "The Dedekind
+    The structure is in two layers (the owner's request of 2026-11-18,
+    docs/process/decisions.md). Constructive: the commutative ring, the
+    strict order, the ordered and strictly ordered ring (through
+    Hierarchy/LtOrEqOrderedRing), [R1_neq_R0], the ring and strict-order
+    laws, [INR_add] and [archimedes] take at most [Univalence], for the
+    cuts' equality, and the strict order's laws nothing. Classical: the
+    inverse with [Rinv 0 = 0], the decidable field, the ordered field
+    with its trichotomy, the Archimedean field [R_archimedean_field] and
+    [completeness] take [ExcludedMiddle] and [Univalence], as instance
+    arguments, with no global instance of either. The classical
+    instances are built over the constructive ones, so the ring reached
+    through any of them is the same.
+
+    This file was the first step of the foundation gap "The Dedekind
     cuts as the reals" of the concept map: it gives every name that
-    Reals/Axioms and Reals/Completeness declare or define, with the same
-    statements up to the two hypotheses, so a file moves onto the cuts
-    by changing its import and stating the hypotheses
-    (Experiments/SpecEquiv is the first). Differences from Reals/Axioms:
+    Reals/Axioms and Reals/Completeness declared, with the same
+    statements up to the two hypotheses. Differences from the axioms:
     [R] is monomorphic as there, but its universe is the one just
     above [Set], not a fresh universe (section 1); [R_ishset] needs
     only univalence; [Rlt_ishprop] needs nothing. [R] is opaque to
     instance search, so the cuts' own order [le_cut] is not found at
-    [R]. The structure [R_structure] is opaque, as the axiom was: a
-    failed unification over [R] does not reduce its decisions.
+    [R]. The classical structure [R_structure] is opaque, as the axiom
+    was: a failed unification over [R] does not reduce its decisions.
 
     Original. The construction is the HoTT Book's (first edition,
     section 11.2), cited for its statements by Numbers/Cuts and
@@ -41,8 +49,9 @@
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From HoTT Require Import Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders Monoid Ring Field
-  OrderedRing OrderedField CompleteField.
-From Quince.Numbers Require Import Cuts CutsRing CutsField CutsModel.
+  OrderedRing OrderedField CompleteField LtOrEqOrderedRing.
+From Quince.Numbers Require Import Rationals Cuts CutsOrder CutsOrderAlg CutsRing CutsApart
+  CutsMinMax CutsConstructiveField CutsField CutsModel.
 Local Open Scope hierarchy_scope.
 
 (** Every constant of this file is monomorphic, as the axioms of
@@ -153,9 +162,50 @@ Definition path_Rlt `{Univalence} : R_cut_lt = Rlt
   := path_forall _ _ (fun x => path_forall _ _ (fun y =>
        path_universe_uncurried (equiv_Rlt x y))).
 
+(** ** The constructive structure *)
+
+(** The cuts' commutative ring, read at the operations of [R]: it takes
+    univalence, for the cuts' equality, and no excluded middle. *)
+Definition R_cut_cring `{Univalence}
+  : @IsCommutativeRing R R_cut_plus R_cut_mult R_cut0 R_cut1 R_cut_opp
+  := iscommutativering_cut.
+
+(** Carried along the path of the operations; opaque, as the structure
+    below is, so the instances built on it share one ring. *)
+Lemma R_cring_proof `{Univalence} : @IsCommutativeRing R Rplus Rmult R0 R1 Ropp.
+Proof.
+  exact (transport (fun ops : R_operations_type =>
+           @IsCommutativeRing R (fst (fst (fst (fst ops)))) (snd (fst (fst (fst ops))))
+             (snd (fst (fst ops))) (snd (fst ops)) (snd ops))
+         R_operations.2^ R_cut_cring).
+Qed.
+
+(** The cuts' strictly ordered ring under "[<] or [=]", from their
+    constructive ordered field (Hierarchy/LtOrEqOrderedRing), with no
+    excluded middle. *)
+Definition R_cut_strict_ordered_ring `{Univalence}
+  : @IsStrictOrderedRing R R_cut_plus R_cut_mult R_cut0 R_cut1 R_cut_opp
+      (@lt_or_eq R R_cut_lt) R_cut_lt
+  := isstrictorderedring_lt_or_eq (A := Cut).
+
+Lemma R_strict_ordered_ring_proof `{Univalence}
+  : @IsStrictOrderedRing R Rplus Rmult R0 R1 Ropp (@lt_or_eq R Rlt) Rlt.
+Proof.
+  refine (transport (fun L : R -> R -> Type =>
+            @IsStrictOrderedRing R Rplus Rmult R0 R1 Ropp (@lt_or_eq R L) L) path_Rlt _).
+  exact (transport (fun ops : R_operations_type =>
+           @IsStrictOrderedRing R (fst (fst (fst (fst ops)))) (snd (fst (fst (fst ops))))
+             (snd (fst (fst ops))) (snd (fst ops)) (snd ops) (@lt_or_eq R R_cut_lt) R_cut_lt)
+         R_operations.2^ R_cut_strict_ordered_ring).
+Qed.
+
+(** ** The classical structure *)
+
 (** The cuts' structure carried along the path of the operations, then
     along [path_Rlt]; the inverse stays the cuts', which takes excluded
-    middle. *)
+    middle. Only its inverse, its decisions and its trichotomy are used:
+    the instances of section 2 take their ring and order from the
+    constructive structure above. *)
 Definition R_structure_operations `{ExcludedMiddle} `{Univalence}
   : @IsArchimedeanField R Rplus Rmult R0 R1 Ropp _ lt_or_eq R_cut_lt
   := transport (fun ops : R_operations_type =>
@@ -169,15 +219,13 @@ Definition R_structure_open `{ExcludedMiddle} `{Univalence}
                   @IsArchimedeanField R Rplus Rmult R0 R1 Ropp _ (@lt_or_eq R L) L)
        path_Rlt R_structure_operations.
 
-(** The same structure, opaque, as the axiom it replaces was: the
-    operations are read off its type and compute, while its proofs and
-    decisions do not unfold, so a unification that fails over [R] fails
-    at once instead of reducing a decision of the order through the
-    cuts. *)
+(** The same structure, opaque, as the axiom it replaces was: its proofs
+    and decisions do not unfold, so a unification that fails over [R]
+    fails at once instead of reducing a decision of the order through
+    the cuts. *)
 Lemma R_structure `{lem : ExcludedMiddle} `{ua : Univalence}
   : ltac:(let t := type of (@R_structure_open lem ua) in exact t).
 Proof. exact R_structure_open. Qed.
-
 
 (** The inverse, with [Rinv 0 = 0], decides the order: it takes
     excluded middle. *)
@@ -207,32 +255,90 @@ Example Rplus_cut (x y : R) : x + y = plus (A := Cut) x y
 
 Example Rle_refl_zero : (0 : R) ≤ 0 := inr idpath.
 
+#[export] Instance R_ishset `{Univalence} : IsHSet R := ishset_cut.
+
+#[export] Instance Rlt_ishprop : forall x y, IsHProp (Rlt x y)
+  := fun x y => istrunc_equiv_istrunc _ (equiv_Rlt x y).
+
 (** * 2. The structure, its parts, and the [Hint Cut] list *)
 
-#[export] Instance R_archimedean_field `{ExcludedMiddle} `{Univalence}
-  : IsArchimedeanField R
-  := R_structure.
+(** The strict order of the cuts, which needs nothing. *)
+Definition R_strict_order_cut : IsStrictOrder R.
+Proof.
+  snapply Build_IsStrictOrder.
+  - exact Rlt_ishprop.
+  - intros x [l]. exact (cut_lt_irrefl x l).
+  - intros x y z [l] [m]. exact (Build_Rlt (cut_lt_trans x y z l m)).
+Defined. (* data: an instance whose fields are computed with *)
 
-(** The substructures, as in Reals/Axioms: named once, at low priority,
-    and reached by search only directly, not through a projection of
-    the hierarchy. *)
+(** The instances, each named once, at low priority, and reached by
+    search only directly, not through a projection of the hierarchy.
+    Each unfolds to a projection of the one above it, as on the axioms
+    of Reals/Axioms, so that unification can solve an instance of a
+    lemma stated over a larger structure: [R_ring] unfolds to
+    [ordered_ring_ring R_ordered_ring], for instance. The chain is
+    constructive up to [R_strict_ordered_ring], which takes univalence
+    and no excluded middle, built from [R_cring_proof],
+    [R_strict_order_cut] and [R_strict_ordered_ring_proof]; the
+    classical [R_archimedean_field] is built over it, and
+    [R_ordered_field] and [R_decfield] are its projections. *)
+#[export] Instance R_strict_ordered_ring `{Univalence} : IsStrictOrderedRing R | 100.
+Proof.
+  pose (s := R_strict_ordered_ring_proof).
+  snapply Build_IsStrictOrderedRing.
+  - snapply Build_IsOrderedRing.
+    + exact (cring_ring (IsCommutativeRing := R_cring_proof)).
+    + exact (ispartialorder_lt_or_eq (A := R) (IsStrictOrder0 := R_strict_order_cut)).
+    + exact (ordered_ring_plus_le_l (IsOrderedRing := strict_ordered_ring_ordered_ring)).
+    + exact (ordered_ring_zero_le_one (IsOrderedRing := strict_ordered_ring_ordered_ring)).
+    + exact (ordered_ring_mult_nonneg (IsOrderedRing := strict_ordered_ring_ordered_ring)).
+  - exact R_strict_order_cut.
+  - exact (strict_ordered_ring_lt_iff (IsStrictOrderedRing := s)).
+  - exact (strict_ordered_ring_zero_lt_one (IsStrictOrderedRing := s)).
+  - exact (strict_ordered_ring_mult_lt_l (IsStrictOrderedRing := s)).
+  - exact (strict_ordered_ring_mult_lt_r (IsStrictOrderedRing := s)).
+Defined. (* data: an instance whose fields are computed with *)
+#[export] Instance R_ordered_ring `{Univalence} : IsOrderedRing R | 100
+  := strict_ordered_ring_ordered_ring (IsStrictOrderedRing := R_strict_ordered_ring).
+#[export] Instance R_strict_order `{Univalence} : IsStrictOrder R | 100
+  := strict_ordered_ring_strict_order (IsStrictOrderedRing := R_strict_ordered_ring).
+#[export] Instance R_partial_order `{Univalence} : IsPartialOrder R | 100
+  := ordered_ring_partial_order (IsOrderedRing := R_ordered_ring).
+#[export] Instance R_ring `{Univalence} : IsRing R | 100
+  := ordered_ring_ring (IsOrderedRing := R_ordered_ring).
+#[export] Instance R_cring `{Univalence} : IsCommutativeRing R | 100
+  := Build_IsCommutativeRing R _ _ _ _ _ R_ring
+       (cring_mult_comm (IsCommutativeRing := R_cring_proof)).
+
+Definition R1_neq_R0 `{Univalence} : ~ ((1 : R) = 0)
+  := fun p => irreflexivity (0 : R)
+       (transport (fun w : R => 0 < w) p strict_ordered_ring_zero_lt_one).
+
+(** The classical instances: the decidable field over [R_cring], the
+    ordered field over it and [R_strict_ordered_ring], and the
+    Archimedean field over that; the inverse's laws, the trichotomy and
+    the Archimedean property are [R_structure]'s. *)
+#[export] Instance R_archimedean_field `{lem : ExcludedMiddle} `{ua : Univalence}
+  : IsArchimedeanField R.
+Proof.
+  pose (f := archimedean_field_ordered_field (IsArchimedeanField := @R_structure lem ua)).
+  pose (d := ordered_field_decfield (IsOrderedField := f)).
+  snapply Build_IsArchimedeanField.
+  - snapply Build_IsOrderedField.
+    + snapply Build_IsDecField.
+      * exact R_cring.
+      * exact R1_neq_R0.
+      * exact (decfield_inv_0 (IsDecField := d)).
+      * exact (decfield_mult_inv (IsDecField := d)).
+    + exact R_strict_ordered_ring.
+    + exact (ordered_field_trichotomy (IsOrderedField := f)).
+  - exact (archimedean_field_archimedean (IsArchimedeanField := @R_structure lem ua)).
+Defined. (* data: an instance whose fields are computed with *)
 #[export] Instance R_ordered_field `{ExcludedMiddle} `{Univalence}
-  : IsOrderedField R | 100 := _.
-#[export] Instance R_strict_ordered_ring `{ExcludedMiddle} `{Univalence}
-  : IsStrictOrderedRing R | 100 := _.
-#[export] Instance R_ordered_ring `{ExcludedMiddle} `{Univalence}
-  : IsOrderedRing R | 100 := _.
-#[export] Instance R_strict_order `{ExcludedMiddle} `{Univalence}
-  : IsStrictOrder R | 100 := _.
-#[export] Instance R_partial_order `{ExcludedMiddle} `{Univalence}
-  : IsPartialOrder R | 100 := _.
+  : IsOrderedField R | 100 := archimedean_field_ordered_field.
 #[export] Instance R_decfield `{ExcludedMiddle} `{Univalence}
-  : IsDecField R | 100 := _.
-#[export] Instance R_ring `{ExcludedMiddle} `{Univalence}
-  : IsRing R | 100 := ordered_ring_ring.
-#[export] Instance R_cring `{ExcludedMiddle} `{Univalence}
-  : IsCommutativeRing R | 100
-  := Build_IsCommutativeRing R _ _ _ _ _ R_ring cring_mult_comm.
+  : IsDecField R | 100 := ordered_field_decfield.
+
 #[export] Hint Cut [ _* (ordered_field_decfield | ordered_field_strict_ordered_ring
   | strict_ordered_ring_ordered_ring | strict_ordered_ring_strict_order
   | ordered_ring_ring | ordered_ring_partial_order | strict_order_mere
@@ -242,19 +348,15 @@ Example Rle_refl_zero : (0 : R) ≤ 0 := inr idpath.
   (R_ordered_field | R_strict_ordered_ring | R_ordered_ring | R_strict_order
   | R_partial_order | R_decfield | R_cring | R_ring) ] : typeclass_instances.
 
-Section Parts.
-
-  Context `{ExcludedMiddle} `{Univalence}.
-
-  Definition R_plus_group : IsAbGroup (A := R) plus zero neg := ring_plus_group.
-  Definition R_plus_monoid : IsMonoid (A := R) plus zero
-    := group_monoid (IsGroup := abgroup_group (IsAbGroup := R_plus_group)).
-  Definition R_mult_monoid : IsMonoid (A := R) mult one := ring_mult_monoid.
-
-End Parts.
+Definition R_plus_group `{Univalence} : IsAbGroup (A := R) plus zero neg
+  := ring_plus_group.
+Definition R_plus_monoid `{Univalence} : IsMonoid (A := R) plus zero
+  := group_monoid (IsGroup := abgroup_group (IsAbGroup := R_plus_group)).
+Definition R_mult_monoid `{Univalence} : IsMonoid (A := R) mult one
+  := ring_mult_monoid.
 
 (** The reals as a semiring, as in Reals/Axioms. *)
-#[export] Instance issemiring_R `{ExcludedMiddle} `{Univalence} : IsSemiRing R
+#[export] Instance issemiring_R `{Univalence} : IsSemiRing R
   := issemiring_isring.
 #[export] Hint Cut [ _* semiring_plus_monoid issemiring_R ] : typeclass_instances.
 #[export] Hint Cut [ _* semiring_mult_monoid issemiring_R ] : typeclass_instances.
@@ -263,54 +365,45 @@ End Parts.
 
 (** * 3. The laws of Raxioms.v *)
 
-#[export] Instance R_ishset `{Univalence} : IsHSet R := ishset_cut.
+(** Each takes univalence where the cuts' equality needs it, and
+    excluded middle only for the inverse and trichotomy. *)
+Definition Rplus_comm `{Univalence} : forall x y : R, x + y = y + x
+  := abgroup_comm (IsAbGroup := R_plus_group).
+Definition Rplus_assoc `{Univalence} : forall x y z : R, x + (y + z) = (x + y) + z
+  := sg_assoc (IsSemiGroup := monoid_semigroup (IsMonoid := R_plus_monoid)).
+Definition Rplus_0_l `{Univalence} : forall x : R, 0 + x = x
+  := monoid_unit_l (IsMonoid := R_plus_monoid).
+Definition Rplus_opp_l `{Univalence} : forall x : R, - x + x = 0
+  := group_inv_l (IsGroup := abgroup_group (IsAbGroup := R_plus_group)).
 
-#[export] Instance Rlt_ishprop : forall x y, IsHProp (Rlt x y)
-  := fun x y => istrunc_equiv_istrunc _ (equiv_Rlt x y).
+Definition Rmult_comm `{Univalence} : forall x y : R, x * y = y * x
+  := cring_mult_comm (IsCommutativeRing := R_cring).
+Definition Rmult_assoc `{Univalence} : forall x y z : R, x * (y * z) = (x * y) * z
+  := sg_assoc (IsSemiGroup := monoid_semigroup (IsMonoid := R_mult_monoid)).
+Definition Rmult_1_l `{Univalence} : forall x : R, 1 * x = x
+  := monoid_unit_l (IsMonoid := R_mult_monoid).
 
-Section Laws.
+Definition Rmult_plus_distr_l `{Univalence} : forall x y z : R, x * (y + z) = x * y + x * z
+  := ring_distr_l (IsRing := R_ring).
 
-  Context `{ExcludedMiddle} `{Univalence}.
+Definition Rinv_0 `{ExcludedMiddle} `{Univalence} : / (0 : R) = 0
+  := decfield_inv_0 (IsDecField := R_decfield).
+Definition Rinv_l `{ExcludedMiddle} `{Univalence} : forall x : R, x <> 0 -> x / x = 1
+  := decfield_mult_inv (IsDecField := R_decfield).
 
-  Definition Rplus_comm : forall x y : R, x + y = y + x
-    := abgroup_comm (IsAbGroup := R_plus_group).
-  Definition Rplus_assoc : forall x y z : R, x + (y + z) = (x + y) + z
-    := sg_assoc (IsSemiGroup := monoid_semigroup (IsMonoid := R_plus_monoid)).
-  Definition Rplus_0_l : forall x : R, 0 + x = x
-    := monoid_unit_l (IsMonoid := R_plus_monoid).
-  Definition Rplus_opp_l : forall x : R, - x + x = 0
-    := group_inv_l (IsGroup := abgroup_group (IsAbGroup := R_plus_group)).
+Definition Rlt_trans : Transitive (A:=R) (<)
+  := strict_order_transitive (IsStrictOrder := R_strict_order_cut).
+Definition Rlt_irrefl : Irreflexive (A:=R) (<)
+  := strict_order_irreflexive (IsStrictOrder := R_strict_order_cut).
+Definition Rlt_trichotomy `{ExcludedMiddle} `{Univalence}
+  : forall x y : R, (x < y) + (x = y) + (y < x)
+  := ordered_field_trichotomy (IsOrderedField := R_ordered_field).
 
-  Definition Rmult_comm : forall x y : R, x * y = y * x
-    := cring_mult_comm (IsCommutativeRing := R_cring).
-  Definition Rmult_assoc : forall x y z : R, x * (y * z) = (x * y) * z
-    := sg_assoc (IsSemiGroup := monoid_semigroup (IsMonoid := R_mult_monoid)).
-  Definition Rmult_1_l : forall x : R, 1 * x = x
-    := monoid_unit_l (IsMonoid := R_mult_monoid).
-
-  Definition Rmult_plus_distr_l : forall x y z : R, x * (y + z) = x * y + x * z
-    := ring_distr_l (IsRing := R_ring).
-
-  Definition R1_neq_R0 : ~ ((1 : R) = 0)
-    := decfield_nontrivial (IsDecField := R_decfield).
-  Definition Rinv_0 : / (0 : R) = 0
-    := decfield_inv_0 (IsDecField := R_decfield).
-  Definition Rinv_l : forall x : R, x <> 0 -> x / x = 1
-    := decfield_mult_inv (IsDecField := R_decfield).
-
-  Definition Rlt_trans : Transitive (A:=R) (<)
-    := strict_order_transitive (IsStrictOrder := R_strict_order).
-  Definition Rlt_irrefl : Irreflexive (A:=R) (<)
-    := strict_order_irreflexive (IsStrictOrder := R_strict_order).
-  Definition Rlt_trichotomy : forall x y : R, (x < y) + (x = y) + (y < x)
-    := ordered_field_trichotomy (IsOrderedField := R_ordered_field).
-
-  Definition Rplus_lt_compat_l : forall x y z : R, y < z -> x + y < x + z
-    := strict_ordered_ring_plus_lt_l.
-  Definition Rmult_lt_compat_l : forall x y z : R, 0 < x -> y < z -> x * y < x * z
-    := strict_ordered_ring_mult_lt_l (IsStrictOrderedRing := R_strict_ordered_ring).
-
-End Laws.
+Definition Rplus_lt_compat_l `{Univalence} : forall x y z : R, y < z -> x + y < x + z
+  := strict_ordered_ring_plus_lt_l.
+Definition Rmult_lt_compat_l `{Univalence}
+  : forall x y z : R, 0 < x -> y < z -> x * y < x * z
+  := strict_ordered_ring_mult_lt_l (IsStrictOrderedRing := R_strict_ordered_ring).
 
 Fixpoint INR (n : nat) : R :=
   match n with
@@ -327,21 +420,28 @@ Proof.
   - exact (ap (plus 1) IH).
 Qed.
 
-Lemma INR_add `{ExcludedMiddle} `{Univalence} (n m : nat)
-  : INR (n + m) = INR n + INR m.
+Lemma INR_add `{Univalence} (n m : nat) : INR (n + m) = INR n + INR m.
 Proof.
   induction n as [| n IH].
   - exact (Rplus_0_l _)^.
   - change (1 + INR (n + m) = (1 + INR n) + INR m). rewrite IH. exact (Rplus_assoc _ _ _).
 Qed.
 
-Lemma archimedes `{ExcludedMiddle} `{Univalence}
-  : forall x : R, merely (sig (fun n : nat => x < INR n)).
+(** The Archimedean property is the cuts' (Numbers/CutsOrderAlg), with
+    no excluded middle: [INR n] is [of_nat n] at [R], which is the cuts'
+    [of_nat n] along the operations' path, which is the cut of the
+    rational [n] (Numbers/CutsRing's [of_nat_cut]). *)
+Lemma archimedes `{Univalence} : forall x : R, merely (sig (fun n : nat => x < INR n)).
 Proof.
   intro x.
-  refine (Trunc_rec _ (archimedean_field_archimedean x)). intros [n p].
-  apply tr. exists n.
-  exact (transport (fun w => x < w) (INR_of_nat n)^ p).
+  refine (Trunc_functor (-1) _ (cut_archimedean x)). intros [n p].
+  exists n. refine (transport (fun w => x < w) (INR_of_nat n)^ _).
+  refine (transport (fun w : R => x < w)
+            (ap (fun ops : R_operations_type =>
+                   @of_nat R (fst (fst (fst (fst ops)))) (snd (fst (fst ops))) (snd (fst ops)) n)
+                R_operations.2)^ _).
+  refine (transport (fun w : R => x < w) (of_nat_cut n)^ _).
+  exact (Build_Rlt p).
 Qed.
 
 (** * 4. Completeness *)
