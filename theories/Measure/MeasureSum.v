@@ -25,6 +25,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import List Operations Notations Orders RangeSum HPropLattice Subsets.
 From Quince.Reals Require Import Axioms Derived Abs.
@@ -36,6 +37,11 @@ From Quince.Measure Require Import ExtendedArith SigmaAlgebra MeasurableMap Exte
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 #[local] Existing Instance measurable_ennreal.
 #[local] Existing Instance measurable_R.
 
@@ -43,7 +49,7 @@ Local Open Scope hierarchy_scope.
 
 Section Series.
 
-  Context `{Funext} `{ExcludedMiddle}.
+  Context `{Funext}.
 
   Lemma sup_seq_zero : sup_seq (fun _ : nat => 0 : ennreal) = 0.
   Proof. apply le_zero_eq. apply sup_seq_le. intros _. exact (zero_le 0). Qed.
@@ -90,11 +96,11 @@ End Series.
 
 (** * 2. The sum of a sequence of measures *)
 
-Definition measure_sum `{Funext} `{ExcludedMiddle} {X : Type} (m : nat -> (X -> HProp) -> ennreal)
+Definition measure_sum `{Funext} {X : Type} (m : nat -> (X -> HProp) -> ennreal)
   (U : X -> HProp) : ennreal
   := esum (fun i => m i U).
 
-Lemma srep_integral_measure_sum `{Funext} `{ExcludedMiddle} {X : Type}
+Lemma srep_integral_measure_sum `{Funext} {X : Type}
   (m : nat -> (X -> HProp) -> ennreal) (l : srep X)
   : srep_integral (measure_sum m) l = esum (fun i => srep_integral (m i) l).
 Proof.
@@ -105,7 +111,7 @@ Qed.
 
 Section MeasureSum.
 
-  Context `{Univalence} `{ExcludedMiddle} {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
+  Context {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
     (m : nat -> (X -> HProp) -> ennreal) `{forall i, IsMeasure (m i)}.
 
   Global Instance ismeasure_sum : IsMeasure (measure_sum m).
@@ -205,11 +211,13 @@ End MeasureSum.
 
 (** * 4. Examples *)
 
-Example measure_sum_bot `{Univalence} `{ExcludedMiddle} {X : Type} `{Measurable X}
+Example measure_sum_bot {X : Type} `{Measurable X}
   `{!IsSigmaAlgebra X} (m : nat -> (X -> HProp) -> ennreal) `{forall i, IsMeasure (m i)}
   : measure_sum m ⊥ = 0
   := emeasure_bot (mu := measure_sum m).
 
-Example measure_sum_zero `{Funext} `{ExcludedMiddle} {X : Type} (U : X -> HProp)
+Example measure_sum_zero `{Funext} {X : Type} (U : X -> HProp)
   : measure_sum (fun _ _ => 0) U = 0
   := esum_zero.
+
+End Classical.

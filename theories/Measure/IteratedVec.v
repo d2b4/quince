@@ -24,6 +24,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types ExcludedMiddle.
 From Quince.Hierarchy Require Import Fin Operations Notations Projective CRingTactic.
 From Quince.Reals Require Import Axioms Derived Inequalities.
@@ -35,6 +36,11 @@ From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ProductSigma
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 #[local] Existing Instance measurable_ennreal.
@@ -43,7 +49,7 @@ Local Open Scope hierarchy_scope.
 
 Section IteratedVec.
 
-  Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat}.
+  Context `{HasTrChoice 0 nat}.
 
   Local Instance ismeasure_prod_vec (n : nat)
     : IsMeasure (prod_measure (lebesgue_vec n) lebesgue)
@@ -56,7 +62,7 @@ Section IteratedVec.
     : lintegral (lebesgue_vec n.+1) f
       = lintegral (lebesgue_vec n) (fun y => lintegral lebesgue (fun t => f (vec_snoc (y, t)))).
   Proof.
-    refine (lintegral_pushforward (H1 := measurable_prod) vec_snoc
+    refine (lintegral_pushforward (H := measurable_prod) vec_snoc
               (prod_measure (lebesgue_vec n) lebesgue) f @ _).
     pose proof (measurable_compose vec_snoc f).
     exact (tonelli_l (lebesgue_vec n) lebesgue exhaustion_lebesgue
@@ -71,9 +77,9 @@ Section IteratedVec.
       = integral (lebesgue_vec n) (fun y => integral lebesgue (fun t => f (vec_snoc (y, t)))).
   Proof.
     pose proof (@integrable_measurable _ _ _ _ _ _ IsIntegrable0) as mf.
-    pose proof (integrable_of_pushforward (H1 := measurable_prod) vec_snoc
+    pose proof (integrable_of_pushforward (H := measurable_prod) vec_snoc
                   (prod_measure (lebesgue_vec n) lebesgue) f).
-    refine (integral_pushforward (H1 := measurable_prod) vec_snoc
+    refine (integral_pushforward (H := measurable_prod) vec_snoc
               (prod_measure (lebesgue_vec n) lebesgue) f @ _).
     exact (fubini_l (lebesgue_vec n) lebesgue exhaustion_lebesgue (fun p => f (vec_snoc p)))^.
   Qed.
@@ -82,7 +88,7 @@ End IteratedVec.
 
 (** * 3. Examples *)
 
-Example lebesgue_vec_unit_square `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat}
+Example lebesgue_vec_unit_square `{HasTrChoice 0 nat}
   : lebesgue_vec 2 (vec_box (fun _ => 0) (fun _ => 1)) = 1.
 Proof.
   rewrite (lebesgue_vec_box 2 _ _ (fun _ => Rlt_le_incl _ _ Rlt_0_1)).
@@ -90,3 +96,5 @@ Proof.
   - change ((1 * (1 - 0)) * (1 - 0) = (1 : R)). cring_paths.
   - rewrite (of_real_fin _ (Rlt_le_incl _ _ Rlt_0_1)). apply path_fin. reflexivity.
 Qed.
+
+End Classical.

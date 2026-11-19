@@ -134,7 +134,7 @@ Section Adapted.
   Theorem qlearn_adapted (sa : {s : X & A s}) : IsAdapted F (fun k => qlearn inh reward γ ns alpha Q0 k sa).
   Proof.
     intros k. revert sa. induction k as [| k IH]; intros sa.
-    - exact (measurable_real_const (H1 := F 0%nat) (Q0 sa)).
+    - exact (measurable_real_const (H := F 0%nat) (Q0 sa)).
     - cbn.
       pose proof (fun f mf => measurable_filtration_le F k (S k) (leq_succ_r (leq_refl k)) f mf) as up.
       pose proof (fun sa' => up _ (IH sa')) as mq.
@@ -148,11 +148,11 @@ Section Adapted.
         pose proof (@measurable_amax _ _ Ω (F (S k)) (filtration_sigma (S k)) (A x) _
                       (fun a z => qlearn inh reward γ ns alpha Q0 k (x; a) z) (fun a => mq (x; a)) (inh x)) as mm.
         unfold qtarget, qmax.
-        exact (@measurable_real_plus _ _ Ω (F (S k)) _ _ _ (measurable_real_const (H1 := F (S k)) _)
+        exact (@measurable_real_plus _ _ Ω (F (S k)) _ _ _ (measurable_real_const (H := F (S k)) _)
                  (@measurable_real_scal _ _ Ω (F (S k)) _ γ _ mm)). }
       exact (@measurable_real_plus _ _ Ω (F (S k)) _ _ _
                (@measurable_real_mult _ _ Ω (F (S k)) _ _ _
-                  (@measurable_real_plus _ _ Ω (F (S k)) _ _ _ (measurable_real_const (H1 := F (S k)) 1)
+                  (@measurable_real_plus _ _ Ω (F (S k)) _ _ _ (measurable_real_const (H := F (S k)) 1)
                      (@measurable_real_opp _ _ Ω (F (S k)) _ _ mak)) (mq sa))
                (@measurable_real_mult _ _ Ω (F (S k)) _ _ _ mak mt)).
   Qed.

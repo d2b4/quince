@@ -38,6 +38,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Notations Orders HPropLattice Subsets Projective.
 From Quince.Measure Require Import SigmaAlgebra ExtendedReal ExtendedArith Measure
@@ -45,10 +46,15 @@ From Quince.Measure Require Import SigmaAlgebra ExtendedReal ExtendedArith Measu
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 Section CompletionUnique.
 
-  Context `{Univalence} `{ExcludedMiddle} {X : Type} {HM : Measurable X}
-    `{!@IsSigmaAlgebra X HM} (mu : (X -> HProp) -> ennreal) `{!@IsMeasure X HM mu}.
+  Context {X : Type} {HM : Measurable X}
+    `{!@IsSigmaAlgebra X HM} (mu : (X -> HProp) -> ennreal) `{!IsMeasure (X := X) (H := HM) mu}.
 
   (** * 1. Null and subnull sets, and Tao's form of the completion *)
 
@@ -170,7 +176,7 @@ Section CompletionUnique.
   (** Tao's Exercise 1.4.26: the completion lies inside every complete
       refinement, whose measure is the completed one there. *)
   Theorem completion_coarsest (M' : (X -> HProp) -> Type) `{!@IsSigmaAlgebra X M'}
-    (nu : (X -> HProp) -> ennreal) `{!@IsMeasure X M' nu}
+    (nu : (X -> HProp) -> ennreal) `{!IsMeasure (X := X) (H := M') nu}
     (r : IsRefinement M' nu) (c : IsCompleteMeasure M' nu)
     (E : X -> HProp) (mE : measurable_completion mu E)
     : (M' E * (nu E = completion_measure mu E))%type.
@@ -184,12 +190,12 @@ Section CompletionUnique.
     assert (mEN : M' (E ⊓ N)) by exact (c _ N (fst r N mN) zN' (subset_meet_r E N)).
     assert (zEN : nu (E ⊓ N) = 0).
     { apply le_zero_eq. rewrite <- zN'.
-      exact (@emeasure_mono X M' _ nu _ _ _ _ _ mEN (fst r N mN) (subset_meet_r E N)). }
+      exact (@emeasure_mono _ _ X M' _ nu _ _ _ mEN (fst r N mN) (subset_meet_r E N)). }
     rewrite (completion_measure_eq mu E F mF a).
     rewrite (completion_split E F a).
     split.
     - exact (@measurable_join X M' _ _ _ _ (fst r _ mI) mEN).
-    - rewrite (@emeasure_join X M' _ nu _ _ _ _ (fst r _ mI) mEN).
+    - rewrite (emeasure_join (X := X) (H := M') nu _ _ (fst r _ mI) mEN).
       + rewrite zEN, ennreal_plus_zero_r, (snd r _ mI).
         exact (emeasure_diff_null mu F N mF mN zN).
       + intros x [_ n] [_ k]. exact (n k).
@@ -198,7 +204,7 @@ Section CompletionUnique.
   (** The completion is unique: a complete refinement inside the completion
       is the completion, in its sets and its measure. *)
   Theorem completion_unique (M' : (X -> HProp) -> Type) `{!@IsSigmaAlgebra X M'}
-    (nu : (X -> HProp) -> ennreal) `{!@IsMeasure X M' nu}
+    (nu : (X -> HProp) -> ennreal) `{!IsMeasure (X := X) (H := M') nu}
     (r : IsRefinement M' nu) (c : IsCompleteMeasure M' nu)
     (sub : forall E, M' E -> measurable_completion mu E)
     : forall E, (M' E <-> measurable_completion mu E)
@@ -210,3 +216,5 @@ Section CompletionUnique.
   Qed.
 
 End CompletionUnique.
+
+End Classical.

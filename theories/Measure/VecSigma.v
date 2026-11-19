@@ -36,6 +36,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types ExcludedMiddle.
 From Quince.Hierarchy Require Import Fin Operations Notations HPropLattice Subsets.
 From Quince.Reals Require Import Axioms.
@@ -44,6 +45,11 @@ From Quince.Measure Require Import SigmaAlgebra SigmaGenerated MeasurableMap Bor
   SequenceSigma.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
@@ -64,14 +70,13 @@ Definition vec_generated (n : nat) : Measurable (Fin n -> R)
     lies a universe above the product σ-algebra on [(Fin n -> R) * R],
     which lies above the one on [Fin n -> R], and no statement proved by
     induction on [n] could use both. *)
-Global Instance measurable_vec `{Funext} `{ExcludedMiddle} (n : nat) : Measurable (Fin n -> R)
+Global Instance measurable_vec `{Funext} (n : nat) : Measurable (Fin n -> R)
   := fun E => resize_hprop
                 (@Build_HProp (vec_generated n E)
                    (@measurable_hprop _ _ (issigmaalgebra_generated is_vec_cylinder) E)).
 
 Section Vectors.
 
-  Context `{Univalence} `{ExcludedMiddle}.
 
   Lemma measurable_vec_iff (n : nat) (E : (Fin n -> R) -> HProp)
     : measurable_vec n E <-> vec_generated n E.
@@ -114,9 +119,9 @@ Section Vectors.
   Global Instance measurable_vec_snoc (n : nat) : IsMeasurableMap (@vec_snoc n).
   Proof.
     apply measurable_into_vec. intros [i | []].
-    - pose proof (measurable_vec_coord n i). pose proof (@measurable_fst (Fin n -> R) R _ _ _ _).
+    - pose proof (measurable_vec_coord n i). pose proof (measurable_fst (X := Fin n -> R) (Y := R)).
       exact (measurable_compose (@fst (Fin n -> R) R) (fun y : Fin n -> R => y i)).
-    - exact (@measurable_snd (Fin n -> R) R _ _ _ _).
+    - exact (measurable_snd (X := Fin n -> R) (Y := R)).
   Qed.
 
   Global Instance measurable_vec_unsnoc (n : nat) : IsMeasurableMap (@vec_unsnoc n).
@@ -158,7 +163,7 @@ End Vectors.
 (** Measurability on [Fin n -> R] read at another universe instance: the
     resized σ-algebra contains the cylinders, so it contains every set
     they generate. *)
-Lemma measurable_vec_change `{Univalence} `{ExcludedMiddle} (n : nat)
+Lemma measurable_vec_change (n : nat)
   (E : (Fin n -> R) -> HProp) (h : measurable_vec n E)
   : measurable_vec n E.
 Proof.
@@ -173,7 +178,7 @@ Qed.
     of [lebesgue_vec n] is a measure at the instance of [lebesgue_vec n]
     itself, and the invariance theorems built on it hold with both sides
     at one instance. *)
-Lemma measurable_vec_map_change `{Univalence} `{ExcludedMiddle} (m n : nat)
+Lemma measurable_vec_map_change (m n : nat)
   (f : (Fin m -> R) -> (Fin n -> R)) (h : IsMeasurableMap f)
   : IsMeasurableMap f.
 Proof.
@@ -185,12 +190,14 @@ Qed.
 Example vec_generated_at (n : nat) (E : (Fin n -> R) -> HProp)
   : vec_generated n E = measurable_generated is_vec_cylinder E := idpath.
 
-Example measurable_vec_cylinder `{Univalence} `{ExcludedMiddle} (n : nat) (i : Fin n)
+Example measurable_vec_cylinder (n : nat) (i : Fin n)
   (U : R -> HProp) (mU : measurable_R U)
   : measurable_vec n (fun x => U (x i)) := measurable_vec_coord n i U mU.
 
 Example vec_cylinder_at (n : nat) (i : Fin n) (U : R -> HProp) (mU : measurable_R U)
   : is_vec_cylinder (fun x : Fin n -> R => U (x i)) := (i; (U; (mU; idpath))).
 
-Example vec_unsnoc_at `{Univalence} (n : nat) (x : Fin n.+1 -> R)
+Example vec_unsnoc_at (n : nat) (x : Fin n.+1 -> R)
   : vec_unsnoc x = (vec_init x, x (inr tt)) := idpath.
+
+End Classical.

@@ -38,11 +38,17 @@
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations HPropLattice Subsets.
 From Quince.Measure Require Import SigmaAlgebra SigmaGenerated PiLambda.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. The generated λ-system *)
 
@@ -92,7 +98,7 @@ Example meet_swap_at {X : Type} (U V : X -> HProp) (x : X) (u : U x) (v : V x)
 
 Section Pi.
 
-  Context `{Univalence} `{ExcludedMiddle} {X : Type} (C : (X -> HProp) -> Type)
+  Context {X : Type} (C : (X -> HProp) -> Type)
     `{!IsPiSystem C}.
 
   Lemma lambda_generated_meet_base (A B : X -> HProp) (cA : C A) (gB : lambda_generated C B)
@@ -127,7 +133,7 @@ Section Pi.
 
 End Pi.
 
-Example issigmaalgebra_lambda_generated_bot `{Univalence} `{ExcludedMiddle} {X : Type}
+Example issigmaalgebra_lambda_generated_bot {X : Type}
   (C : (X -> HProp) -> Type) `{!IsPiSystem C}
   : @measurable_bot X _ (issigmaalgebra_lambda_generated C) = lambda_bot (lambda_generated C)
   := idpath.
@@ -141,8 +147,10 @@ Proof. intros M s hC. exact (g M (@islambdasystem_sigma X M s) hC). Qed.
 
 (** A λ-system that contains a π-system contains the σ-algebra it
     generates. *)
-Theorem dynkin `{Univalence} `{ExcludedMiddle} {X : Type} (C : (X -> HProp) -> Type)
+Theorem dynkin {X : Type} (C : (X -> HProp) -> Type)
   `{!IsPiSystem C} (D : (X -> HProp) -> Type) `{!IsLambdaSystem D} (hC : forall V, C V -> D V)
   (U : X -> HProp) (g : measurable_generated C U)
   : D U.
 Proof. exact (lambda_of_generated C U g D _ hC). Qed.
+
+End Classical.

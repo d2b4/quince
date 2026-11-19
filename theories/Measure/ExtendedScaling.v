@@ -17,6 +17,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Orders CRingTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Archimedean.
@@ -25,11 +26,16 @@ From Quince.Measure Require Import ExtendedArith ExtendedReal ExtendedSup RealGr
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 (** * 1. Scaling suprema *)
 
 Section Scaling.
 
-  Context `{Funext} `{ExcludedMiddle}.
+  Context `{Funext}.
 
   Lemma Rinv_mult_cancel (c y : R) (pc : 0 < c) : c * y * / c = y.
   Proof.
@@ -109,3 +115,5 @@ Section Scaling.
   Qed.
 
 End Scaling.
+
+End Classical.

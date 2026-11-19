@@ -24,6 +24,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core Universes.TruncType ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations BoundedLattice HPropLattice CompleteLattice Subsets CRingTactic.
 From Quince.Reals Require Import Axioms Derived Inequalities Sum.
@@ -31,6 +32,11 @@ From Quince.Analysis Require Import Sequences LimitAlgebra.
 From Quince.Measure Require Import SigmaAlgebra.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Disjoint sequences and finite measures *)
 
@@ -63,7 +69,7 @@ Section Additivity.
 
   (** * 2. Extensionality *)
 
-  Lemma measure_ext `{Univalence} (U V : X -> HProp) (p : subset U V) (q : subset V U)
+  Lemma measure_ext (U V : X -> HProp) (p : subset U V) (q : subset V U)
     : mu U = mu V.
   Proof. exact (ap mu (path_subset U V p q)). Qed.
 
@@ -114,7 +120,7 @@ Section Examples.
   Qed.
 
   (** Restriction to a measurable subset [W]: [U ↦ mu (U ⊓ W)]. *)
-  Definition isfinitemeasure_restrict `{Univalence} `{ExcludedMiddle} `{!IsSigmaAlgebra X}
+  Definition isfinitemeasure_restrict `{!IsSigmaAlgebra X}
     (W : X -> HProp) (mW : is_measurable W) (mu : (X -> HProp) -> R) `{!IsFiniteMeasure mu}
     : IsFiniteMeasure (fun U => mu (U ⊓ W)).
   Proof.
@@ -131,3 +137,5 @@ End Examples.
 
 Example finite_measure_zero_at {X : Type} (U : X -> HProp)
   : (fun _ : X -> HProp => 0 : R) U = 0 := idpath.
+
+End Classical.

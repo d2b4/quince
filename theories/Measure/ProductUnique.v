@@ -28,6 +28,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations HPropLattice Subsets Projective.
 From Quince.Reals Require Import Axioms.
@@ -36,6 +37,11 @@ From Quince.Measure Require Import SigmaAlgebra SigmaGenerated MeasurableMap Bor
   ProductSigma ProductMeasure.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 #[local] Existing Instance measurable_prod.
 #[local] Existing Instance issigmaalgebra_prod.
@@ -46,7 +52,7 @@ Example swap_pair_at {X Y : Type} (x : X) (y : Y) : swap_pair (y, x) = (x, y) :=
 
 Section ProductUnique.
 
-  Context `{Univalence} `{ExcludedMiddle} {X Y : Type} `{IsSigmaAlgebra X} `{IsSigmaAlgebra Y}
+  Context {X Y : Type} `{IsSigmaAlgebra X} `{IsSigmaAlgebra Y}
     (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu} (hmu : forall U, is_measurable U -> mu U <> infty)
     (nu : (Y -> HProp) -> ennreal) `{!IsMeasure nu} (hnu : forall V, is_measurable V -> nu V <> infty).
 
@@ -113,7 +119,7 @@ Section ProductUnique.
   Theorem prod_measure_unique_sub (M : Measurable (X * Y)) (sM : @IsSigmaAlgebra (X * Y) M)
     (Msub : forall E, M E -> measurable_prod E)
     (Mrect : forall A B, is_measurable A -> is_measurable B -> M (rect A B))
-    (rho : (X * Y -> HProp) -> ennreal) (irho : @IsMeasure (X * Y) M rho)
+    (rho : (X * Y -> HProp) -> ennreal) (irho : IsMeasure (X := (X * Y)) (H := M) rho)
     (hrho : forall A B, is_measurable A -> is_measurable B -> rho (rect A B) = mu A * nu B)
     (E : X * Y -> HProp) (mE : measurable_generated is_rectangle E)
     : rho E = prod_measure mu nu E.
@@ -123,17 +129,17 @@ Section ProductUnique.
     assert (hprod : forall A B, is_measurable A -> is_measurable B
                     -> prod_measure mu nu (rect A B) = mu A * nu B).
     { intros A B mA mB. exact (prod_measure_rect mu nu A B mA (hnu B mB)). }
-    pose (ip := @Build_IsMeasure (X * Y) M (prod_measure mu nu) emeasure_bot
+    pose (ip := Build_IsMeasure (X * Y) M (prod_measure mu nu) emeasure_bot
                   (fun U mU d => emeasure_sigma_additive U (fun n => Msub _ (mU n)) d)).
     assert (frho : forall U, M U -> rho U <> infty).
     { intros U mU.
-      refine (finite_le _ _ (@emeasure_mono (X * Y) M sM rho irho _ _ U ⊤ mU
+      refine (finite_le _ _ (@emeasure_mono _ _ (X * Y) M sM rho irho U ⊤ mU
                                (@measurable_top _ M sM) (fun _ _ => tt)) _).
       rewrite htop. exact (mult_ne_infty _ _ (hmu _ measurable_top) (hnu _ measurable_top)). }
     assert (fprod : forall U, M U -> prod_measure mu nu U <> infty)
       by (intros U mU; exact (prod_measure_finite U (Msub U mU))).
-    pose proof (@isfinitemeasure_to_real_measurable _ _ (X * Y) M sM rho irho frho).
-    pose proof (@isfinitemeasure_to_real_measurable _ _ (X * Y) M sM _ ip fprod).
+    pose proof (isfinitemeasure_to_real_measurable (X := X * Y) (H0 := M) (H1 := sM) rho (IsMeasure0 := irho) frho).
+    pose proof (isfinitemeasure_to_real_measurable (X := X * Y) (H0 := M) (H1 := sM) _ (IsMeasure0 := ip) fprod).
     assert (mC : forall V : X * Y -> HProp, is_rectangle V -> M V).
     { intros V [A [B [mA [mB p]]]]. destruct p. exact (Mrect A B mA mB). }
     assert (hC : forall V : X * Y -> HProp,
@@ -163,3 +169,5 @@ Section ProductUnique.
   Qed.
 
 End ProductUnique.
+
+End Classical.

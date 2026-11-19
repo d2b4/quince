@@ -22,6 +22,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Orders CRingTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities.
@@ -32,6 +33,11 @@ From Quince.Measure Require Import ExtendedArith SigmaAlgebra MeasurableMap Exte
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 #[local] Existing Instance measurable_ennreal.
 
 (** * 1. Finite multiples of the integral *)
@@ -41,7 +47,7 @@ Proof. rewrite (of_real_scale c 0). apply ap. exact of_real_zero. Qed.
 
 Section Scaling.
 
-  Context `{Univalence} `{ExcludedMiddle} {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
+  Context {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
     (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu}.
 
   Lemma lintegral_simple_scale (c : nonneg_real) (g : X -> R) `{!IsSimple g}
@@ -159,3 +165,5 @@ Proof.
   rewrite <- (of_real_to_real a fa).
   rewrite (Rle_antisym _ _ l (to_real_nonneg a)). exact of_real_zero.
 Qed.
+
+End Classical.

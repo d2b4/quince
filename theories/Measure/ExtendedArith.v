@@ -24,6 +24,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import Operations Notations Orders RangeSum CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities.
@@ -32,6 +33,11 @@ From Quince.Numbers Require Import Linarith.
 From Quince.Measure Require Import ExtendedReal ExtendedSeries.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Order and arithmetic *)
 
@@ -238,3 +244,5 @@ Proof.
   rewrite (of_real_plus 1 1 (Rlt_le_incl _ _ Rlt_0_1) (Rlt_le_incl _ _ Rlt_0_1)), of_real_one.
   reflexivity.
 Qed.
+
+End Classical.

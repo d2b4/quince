@@ -85,8 +85,8 @@ Section Azuma.
     pose proof (process_adapted mu F (Y := Y) n) as mn.
     pose proof (measurable_filtration_le F 0 n (leq_zero_l n) (Y 0) (process_adapted mu F (Y := Y) 0))
       as m0.
-    pose proof (measurable_real_opp (H1 := F n) (IsMeasurableMap0 := m0) (Y 0)) as m0'.
-    exact (measurable_real_plus (H1 := F n) (IsMeasurableMap0 := mn) (IsMeasurableMap1 := m0')
+    pose proof (measurable_real_opp (H := F n) (IsMeasurableMap0 := m0) (Y 0)) as m0'.
+    exact (measurable_real_plus (H := F n) (IsMeasurableMap0 := mn) (IsMeasurableMap1 := m0')
              (Y n) (fun x => - Y 0 x)).
   Qed.
 

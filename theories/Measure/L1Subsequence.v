@@ -15,6 +15,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders RangeSum CRingTactic.
 From Quince.Combinatorics Require Import BoundedSearch.
@@ -26,9 +27,14 @@ From Quince.Measure Require Import SigmaAlgebra ExtendedReal Measure Integrable 
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 Section L1Subsequence.
 
-  Context `{Univalence} `{ExcludedMiddle} {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
+  Context {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
     (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu}.
 
   (** * 1. The subsequence *)
@@ -97,3 +103,5 @@ Section L1Subsequence.
   Qed.
 
 End L1Subsequence.
+
+End Classical.

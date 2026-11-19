@@ -22,6 +22,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import List Operations Notations Orders
   HPropLattice CompleteLattice Subsets.
@@ -36,12 +37,17 @@ From Quince.Measure Require Import ExtendedArith SigmaAlgebra MeasurableMap Bore
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance measurable_ennreal.
 
 Section IntegralAE.
 
-  Context `{Univalence} `{ExcludedMiddle} {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
+  Context {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
     (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu}.
 
   (** * 1. Markov's inequality in [[0, ∞]] *)
@@ -197,3 +203,5 @@ Section IntegralAE.
   Qed.
 
 End IntegralAE.
+
+End Classical.

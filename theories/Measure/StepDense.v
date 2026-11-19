@@ -23,6 +23,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders Subsets Projective List CRingTactic.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Dist
@@ -37,6 +38,11 @@ From Quince.Measure Require Import ExtendedReal ExtendedSeries SigmaAlgebra Bore
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 #[local] Existing Instance open_R.
@@ -46,7 +52,7 @@ Local Open Scope list_scope.
 
 Section Dense.
 
-  Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat}.
+  Context `{HasTrChoice 0 nat}.
 
   (** The estimate the density theorems share: for [ε > 0] there is
       [a > 0], and for each [B ≥ 0] a [δ > 0], such that
@@ -205,3 +211,5 @@ Section Dense.
   Qed.
 
 End Dense.
+
+End Classical.

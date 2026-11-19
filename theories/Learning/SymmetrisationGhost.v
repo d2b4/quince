@@ -90,7 +90,7 @@ Section Ghost.
   Proof.
     pose proof (issigmaalgebra_generated (block_event z m)) as sG.
     pose proof (measurable_emp_block z loss mloss m i) as me.
-    exact (@measurable_real_plus _ _ X G sG _ _ me (measurable_real_const (H1 := G) _)).
+    exact (@measurable_real_plus _ _ X G sG _ _ me (measurable_real_const (H := G) _)).
   Qed.
 
   Lemma measurable_adev_block (i : nat) : @IsMeasurableMap X R G _ (adev i).

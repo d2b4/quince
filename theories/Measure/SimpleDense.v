@@ -25,6 +25,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders CRingTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Dist.
@@ -37,6 +38,11 @@ From Quince.Measure Require Import ExtendedArith SigmaAlgebra MeasurableMap Bore
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance measurable_ennreal.
 
@@ -44,7 +50,6 @@ Local Open Scope hierarchy_scope.
 
 Section Approximants.
 
-  Context `{Univalence} `{ExcludedMiddle}.
 
   Lemma approx_real_le (y : R) (hy : 0 ≤ y) (n : nat) : approx (of_real y) n ≤ y.
   Proof.
@@ -126,7 +131,7 @@ End Approximants.
 
 Section Dense.
 
-  Context `{Univalence} `{ExcludedMiddle} {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
+  Context {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
     (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu}.
 
   (** A measurable function bounded by one in [Lᵖ] is in [Lᵖ]. *)
@@ -198,12 +203,14 @@ End Dense.
 
 (** * 3. Examples *)
 
-Example approx_real_zero `{Univalence} `{ExcludedMiddle} (n : nat) : approx_real 0 n = 0.
+Example approx_real_zero (n : nat) : approx_real 0 n = 0.
 Proof.
   rewrite (approx_real_pos 0 (Rle_refl 0) n). exact (approx_real_nonpos 0 (Rle_refl 0) n).
 Qed.
 
-Example simple_approx_at `{Univalence} `{ExcludedMiddle} {X : Type} (f : X -> R) (n : nat)
+Example simple_approx_at {X : Type} (f : X -> R) (n : nat)
   (x : X)
   : simple_approx f n x = approx (of_real (f x)) n - approx (of_real (- f x)) n
   := idpath.
+
+End Classical.

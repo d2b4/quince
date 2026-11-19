@@ -104,8 +104,8 @@ Section Symmetrise.
   Proof.
     pose proof (issigmaalgebra_generated (block_event z m)) as sG.
     pose proof (measurable_emp_block z loss mloss m i) as me.
-    exact (@measurable_real_max _ _ X G sG _ _ (measurable_real_const (H1 := G) 0)
-             (@measurable_real_plus _ _ X G sG _ _ (measurable_real_const (H1 := G) _)
+    exact (@measurable_real_max _ _ X G sG _ _ (measurable_real_const (H := G) 0)
+             (@measurable_real_plus _ _ X G sG _ _ (measurable_real_const (H := G) _)
                 (@measurable_real_opp _ _ X G sG _ me))).
   Qed.
 

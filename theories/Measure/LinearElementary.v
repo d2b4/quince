@@ -31,6 +31,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Fin FinNat Operations Notations Subsets Projective List CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle.
@@ -43,6 +44,11 @@ From Quince.Measure Require Import ExtendedArith SigmaAlgebra MeasurableMap Exte
   LebesgueVecInvariant MeasureScale LinearChange LinearUpper.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Permutations and switches *)
 
@@ -58,7 +64,7 @@ Qed.
 Example switch_row_matrix_refl_zero `{Funext} : switch_row_matrix (R := R) (fin_zero : Fin 1) fin_zero = identity_matrix 1
   := switch_row_matrix_refl 1 fin_zero.
 
-Theorem lebesgue_vec_switch `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} (n : nat)
+Theorem lebesgue_vec_switch `{HasTrChoice 0 nat} (n : nat)
   (r1 r2 : Fin n) (E : (Fin n -> R) -> HProp) (mE : is_measurable E)
   : lebesgue_vec n (preimage (matrix_apply (switch_row_matrix r1 r2)) E) = lebesgue_vec n E.
 Proof.
@@ -94,7 +100,7 @@ Proof.
     + rewrite (kronecker_neq _ _ _ p). intros e. apply R1_neq_R0. refine (_ @ e). cring_paths.
 Qed.
 
-Theorem lebesgue_vec_clear `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} (n : nat)
+Theorem lebesgue_vec_clear `{HasTrChoice 0 nat} (n : nat)
   (c : Fin n -> R) (k : Fin n) (h : c k = 0) (E : (Fin n -> R) -> HProp) (mE : is_measurable E)
   : lebesgue_vec n (preimage (matrix_apply (clear_matrix c k)) E) = lebesgue_vec n E.
 Proof.
@@ -141,7 +147,7 @@ Proof.
     rewrite det_mult, Rabs_mult, (abs_det_switch_or_clear n M aM), (IH al). cring_paths.
 Qed.
 
-Theorem lebesgue_vec_product `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} (n : nat)
+Theorem lebesgue_vec_product `{HasTrChoice 0 nat} (n : nat)
   (l : list (matrix (R := R) n n)) (al : all_switch_or_clear l)
   (E : (Fin n -> R) -> HProp) (mE : is_measurable E)
   : lebesgue_vec n (preimage (matrix_apply (matrix_product l)) E) = lebesgue_vec n E.
@@ -167,7 +173,7 @@ Qed.
 
 (** * 4. Invertible matrices *)
 
-Theorem lebesgue_vec_linear `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} (n : nat)
+Theorem lebesgue_vec_linear `{HasTrChoice 0 nat} (n : nat)
   (A B : matrix (R := R) n n) (inv : matrix_inverse A B)
   (E : (Fin n -> R) -> HProp) (mE : is_measurable E)
   : lebesgue_vec n (preimage (matrix_apply A) E) = of_real (/ Rabs (det A)) * lebesgue_vec n E.
@@ -187,7 +193,7 @@ Qed.
 
 (** [λⁿ(A E) = |det A| λⁿ(E)]: the image [A E] is the preimage under the
     inverse [B]. *)
-Corollary lebesgue_vec_linear_image `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} (n : nat)
+Corollary lebesgue_vec_linear_image `{HasTrChoice 0 nat} (n : nat)
   (A B : matrix (R := R) n n) (inv : matrix_inverse A B)
   (E : (Fin n -> R) -> HProp) (mE : is_measurable E)
   : lebesgue_vec n (preimage (matrix_apply B) E) = of_real (Rabs (det A)) * lebesgue_vec n E.
@@ -202,3 +208,5 @@ Proof.
   - rewrite p. cring_paths.
   - cfield_paths. exact (hB).
 Qed.
+
+End Classical.

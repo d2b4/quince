@@ -17,6 +17,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle
   Spaces.Nat.Core.
 From Quince.Hierarchy Require Import List Operations Notations Orders
@@ -28,6 +29,11 @@ From Quince.Measure Require Import ExtendedArith SigmaAlgebra Borel MeasurableMa
 
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance measurable_ennreal.
@@ -54,7 +60,7 @@ Example srep_scale_nil {X : Type} (a : nonneg_real) : srep_scale a (nil : srep X
 
 Section Representations.
 
-  Context `{Univalence} `{ExcludedMiddle} {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}.
+  Context {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}.
 
   (** * 1. Measurable values *)
 
@@ -62,7 +68,10 @@ Section Representations.
     : is_measurable (fun x => Build_HProp (g x ≤ a)).
   Proof.
     destruct a as [t | []].
-    - exact (measurable_ennreal_le g t).
+    - (* Not [exact]: on the cuts the predicate of [measurable_ennreal_le]
+         lives in the fixed universe of [Rle], and [transport] moves it. *)
+      refine (transport is_measurable _ (measurable_ennreal_le g t)).
+      apply path_subset; intros x; exact idmap.
     - exact (measurable_ext ⊤ _ (fun x _ => le_infty _) (fun _ _ => tt) measurable_top).
   Qed.
 
@@ -219,3 +228,5 @@ Section Representations.
   Qed.
 
 End Representations.
+
+End Classical.

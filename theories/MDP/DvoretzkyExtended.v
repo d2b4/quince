@@ -180,8 +180,8 @@ Section Theta.
 
   Lemma adapted_minus (Z : nat -> X -> R) (mZ : IsAdapted F Z) : IsAdapted F (fun n x => Z n x - theta).
   Proof.
-    intros n. exact (measurable_real_plus (H1 := F n) _ _ (IsMeasurableMap0 := mZ n)
-                       (IsMeasurableMap1 := measurable_real_const (H1 := F n) (- theta))).
+    intros n. exact (measurable_real_plus (H := F n) _ _ (IsMeasurableMap0 := mZ n)
+                       (IsMeasurableMap1 := measurable_real_const (H := F n) (- theta))).
   Qed.
 
   Theorem dvoretzky_theta_ae (alpha beta gamma : nat -> X -> R)

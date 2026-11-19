@@ -138,3 +138,11 @@ is written and when to add one.
   unify mult_cut and R_mult"). Define the structure first, monomorphic,
   and read each operation off its type with `context [...]`, as
   Reals/Dedekind's `structure_operation` does (2026-11-18).
+- On the cuts of Reals/Dedekind, "The term "il" has type "IsLp@{...}
+  lebesgue@{... R_cut_lt.u0 R_cut_lt.u0 R_cut_lt.u0} ..." while it is
+  expected to have type "IsLp@{...} lebesgue@{... bound.u2 _ bound.u2}"":
+  each lemma's statement fixes a universe of a constant at the one
+  global level below it, here `R_cut_lt.u0` (the order) in one lemma and
+  `bound.u2` (the predicates of `bound`) in the other, and two global
+  levels do not unify. A constraint between them in Reals/Dedekind does
+  not help (backlog, 2026-11-18, Measure/ContinuousDense).

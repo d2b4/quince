@@ -32,6 +32,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core Universes.TruncType ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Orders RangeSum Subsets
   Projective.
@@ -40,9 +41,14 @@ From Quince.Measure Require Import SigmaAlgebra FiniteMeasure ExtendedReal Exten
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 Section Completion.
 
-  Context `{Univalence} `{ExcludedMiddle} {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
+  Context {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
     (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu}.
 
   (** * 1. The completed σ-algebra *)
@@ -198,7 +204,7 @@ Section Completion.
 
   (** The completion is a measure on the completed σ-algebra. *)
   Theorem ismeasure_completion
-    : @IsMeasure X measurable_completion completion_measure.
+    : IsMeasure (X := X) (H := measurable_completion) completion_measure.
   Proof.
     snapply Build_IsMeasure.
     - exact completion_measure_bot.
@@ -206,3 +212,5 @@ Section Completion.
   Qed.
 
 End Completion.
+
+End Classical.

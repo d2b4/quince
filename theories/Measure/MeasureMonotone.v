@@ -23,6 +23,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core Universes.TruncType ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Lattice HPropLattice Subsets CRingTactic.
 From Quince.Reals Require Import Axioms Derived Inequalities.
@@ -31,13 +32,18 @@ From Quince.Measure Require Import ExtendedArith SigmaAlgebra FiniteMeasure Exte
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 Section Monotone.
 
   Context {X : Type} `{IsSigmaAlgebra X} (mu : (X -> HProp) -> R) `{!IsFiniteMeasure mu}.
 
   (** * 1. Finite additivity *)
 
-  Theorem measure_join `{Univalence} (U V : X -> HProp) (mU : is_measurable U)
+  Theorem measure_join (U V : X -> HProp) (mU : is_measurable U)
     (mV : is_measurable V) (d : forall x, U x -> V x -> Empty)
     : mu (U ⊔ V) = mu U + mu V.
   Proof.
@@ -47,7 +53,6 @@ Section Monotone.
     exact (of_real_plus _ _ (measure_nonneg _ mU) (measure_nonneg _ mV))^.
   Qed.
 
-  Context `{Univalence} `{ExcludedMiddle}.
 
   (** * 2. Splitting along a measurable subset *)
 
@@ -120,3 +125,5 @@ Section Monotone.
   Qed.
 
 End Monotone.
+
+End Classical.

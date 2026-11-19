@@ -86,7 +86,7 @@ Section Independent.
   Proof.
     refine (sum_fin_hom E _ (fun v w => cond_exp_plus mu G sG sub v w) m u).
     refine (cond_exp_of_mem mu G sG sub _ _).
-    exact (snd (l2_sub_iff mu G _) (tr (lpf_zero mu 2; (measurable_real_const (H1 := G) 0, idpath)))).
+    exact (snd (l2_sub_iff mu G _) (tr (lpf_zero mu 2; (measurable_real_const (H := G) 0, idpath)))).
   Qed.
 
   (** * 2. An independent event *)
@@ -96,7 +96,7 @@ Section Independent.
     : E (class (rind B) (islp_rind mu B mB (hfin B))) = class (fun _ => P B) (islp_const mu hfin (P B)).
   Proof.
     apply (cond_exp_unique_sets mu hfin G sG sub).
-    - exact (snd (l2_sub_iff mu G _) (tr (lpf_const mu hfin (P B); (measurable_real_const (H1 := G) (P B), idpath)))).
+    - exact (snd (l2_sub_iff mu G _) (tr (lpf_const mu hfin (P B); (measurable_real_const (H := G) (P B), idpath)))).
     - intros A gA. pose proof (sub A gA) as mA.
       change (integral mu (fun x => P B * rind A x) = integral mu (fun x => rind B x * rind A x)).
       pose proof (@measurable_rind _ _ X H1 H2 A mA) as mrA.

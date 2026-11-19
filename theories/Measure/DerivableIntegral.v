@@ -29,6 +29,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders Projective CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle Dist MinMax
@@ -40,11 +41,15 @@ From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal
   MeasurableReal Integral Integrable IntegralLinear DominatedConvergence.
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 #[local] Existing Instance measurable_R.
 
 Section DerivableIntegral.
 
-  Context `{ExcludedMiddle}.
 
   (** * 1. Limits along sequences *)
 
@@ -102,7 +107,7 @@ End DerivableIntegral.
 
 Section Integral.
 
-  Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} {X : Type} `{Measurable X}
+  Context `{HasTrChoice 0 nat} {X : Type} `{Measurable X}
     `{!IsSigmaAlgebra X} (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu}.
 
   Theorem derivable_integral (f f' : R -> X -> R) (th : R)
@@ -176,3 +181,5 @@ Section Integral.
   Qed.
 
 End Integral.
+
+End Classical.

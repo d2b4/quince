@@ -32,6 +32,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Fin Operations Notations Orders HPropLattice Subsets
   Projective.
@@ -42,6 +43,11 @@ From Quince.Measure Require Import SigmaAlgebra SigmaGenerated MeasurableMap Bor
   ExtendedReal Measure MeasurableReal SigmaFinite VecSigma LebesgueVec SigmaFiniteUnique.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
@@ -55,7 +61,6 @@ Definition is_vec_box `{Funext} {n : nat} (E : (Fin n -> R) -> HProp) : Type
 
 Section VecBoxUnique.
 
-  Context `{Univalence} `{ExcludedMiddle}.
 
   Example is_vec_box_bot (n : nat) : is_vec_box (⊥ : (Fin n -> R) -> HProp) := inr idpath.
 
@@ -206,3 +211,5 @@ Section VecBoxUnique.
   Qed.
 
 End VecBoxUnique.
+
+End Classical.

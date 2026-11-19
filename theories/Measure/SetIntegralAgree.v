@@ -22,6 +22,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Subsets CRingTactic.
 From Quince.Reals Require Import Axioms Abs Dist.
@@ -32,11 +33,16 @@ From Quince.Measure Require Import SigmaAlgebra SigmaGenerated Borel ExtendedRea
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 #[local] Existing Instance measurable_R.
 
 Section SetIntegralAgree.
 
-  Context `{Univalence} `{ExcludedMiddle} {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
+  Context {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
     (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu}
     (f g : X -> R) `{!IsIntegrable mu f} `{!IsIntegrable mu g}.
 
@@ -144,3 +150,5 @@ Section SetIntegralAgree.
   Qed.
 
 End SetIntegralAgree.
+
+End Classical.

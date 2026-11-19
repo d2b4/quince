@@ -28,6 +28,7 @@
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Orders.
 From Quince.Reals Require Import Axioms Abs.
@@ -38,6 +39,11 @@ From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance measurable_ennreal.
 
@@ -45,9 +51,9 @@ Section SubSigma.
 
   (** [F] is given at the type [Measurable X] unfolds to, so that it is not an instance:
       unannotated terms below are over [G], the section's instance. *)
-  Context `{Univalence} `{ExcludedMiddle} {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
+  Context {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
     (F : (X -> HProp) -> Type) (sF : @IsSigmaAlgebra X F) (sub : forall U, is_measurable U -> F U)
-    (mu : (X -> HProp) -> ennreal) (mF : @IsMeasure X F mu).
+    (mu : (X -> HProp) -> ennreal) (mF : IsMeasure (X := X) (H := F) mu).
 
   (** * 1. Measures and measurable maps *)
 
@@ -74,12 +80,12 @@ Section SubSigma.
       apply sup_seq_le. intros n.
       pose proof (simple_srep (fun x => approx (f x) n)) as r. strip_truncations.
       destruct r as [l [ml el]].
-      rewrite <- (lintegral_ext (H1 := F) mu _ _ el).
-      rewrite (lintegral_srep (H1 := F) (IsSigmaAlgebra0 := sF) mu l (srep_measurable_sub l ml)).
+      rewrite <- (lintegral_ext (H := F) mu _ _ el).
+      rewrite (lintegral_srep (H := F) (IsSigmaAlgebra0 := sF) mu l (srep_measurable_sub l ml)).
       refine (le_lintegral mu f l ml (fun x => _)).
       rewrite el. exact (approx_le (f x) n).
     - apply lintegral_le. intros l ml hl.
-      exact (le_lintegral (H1 := F) mu f l (srep_measurable_sub l ml) hl).
+      exact (le_lintegral (H := F) mu f l (srep_measurable_sub l ml) hl).
   Qed.
 
   Theorem integral_sub (f : X -> R) `{!IsMeasurableMap f}
@@ -103,7 +109,7 @@ Section SubSigma.
     : IsIntegrable mu f.
   Proof.
     split; [exact _ |].
-    rewrite <- (lintegral_sub (fun x => of_real (Rabs (f x)))). apply (integrable_finite (H1 := F)). exact i.
+    rewrite <- (lintegral_sub (fun x => of_real (Rabs (f x)))). apply (integrable_finite (H := F)). exact i.
   Qed.
 
   Lemma islp_sub (p : R) (f : X -> R) `{!IsLp mu p f} : @IsLp _ _ X F mu p f.
@@ -114,7 +120,7 @@ Section SubSigma.
     : IsLp mu p f.
   Proof.
     pose proof (measurable_power p hp f).
-    split; [exact _ | exact (integrable_of_sub _ (lp_integrable (H1 := F) mu (IsLp := i)))].
+    split; [exact _ | exact (integrable_of_sub _ (lp_integrable (H := F) mu (IsLp := i)))].
   Qed.
 
   Theorem lp_norm_sub (p : R) (hp : 0 < p) (f : X -> R) `{!IsMeasurableMap f}
@@ -126,3 +132,5 @@ Section SubSigma.
   Qed.
 
 End SubSigma.
+
+End Classical.

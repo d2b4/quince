@@ -16,12 +16,18 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Universes.TruncType.
 From Quince.Hierarchy Require Import Operations Notations HPropLattice CompleteLattice Subsets.
 From Quince.Reals Require Import Axioms.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap FiniteMeasure.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. The image measure *)
 
@@ -62,3 +68,5 @@ Example pushforward_idmap {X : Type} (mu : (X -> HProp) -> R)
 
 Example pushforward_compose {X Y Z : Type} (f : X -> Y) (g : Y -> Z) (mu : (X -> HProp) -> R)
   : pushforward (g o f) mu = pushforward g (pushforward f mu) := idpath.
+
+End Classical.

@@ -91,7 +91,7 @@ Section Moment.
     { intros x. rewrite (of_real_mult_nonneg _ _ (Rle_0_sqr (w x))). apply ap. cring_paths. }
     rewrite (lintegral_ext _ _ _ e).
     pose proof (@measurable_of_real _ _ X G sG (fun x => b x * b x)
-                  (measurable_real_mult (H1 := G) b b)) as mh.
+                  (measurable_real_mult (H := G) b b)) as mh.
     pose proof (cond_exp_pos_factor_le (pmeasure P) G sG sub _ g hg _ mh c hc) as q.
     pose proof (@integrable_finite _ _ X _ (pmeasure P) _ ib) as fin.
     rewrite (lintegral_ext _ _ (fun x => of_real (b x * b x))

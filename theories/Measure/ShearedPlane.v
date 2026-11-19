@@ -22,6 +22,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Notations Projective CRingTactic.
 From Quince.Reals Require Import Axioms Derived Inequalities Abs AbsTriangle Dist.
@@ -34,6 +35,11 @@ From Quince.Measure Require Import MeasurableMap Borel ExtendedReal ExtendedArit
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 #[local] Existing Instance measurable_ennreal.
@@ -42,7 +48,6 @@ Local Open Scope hierarchy_scope.
 
 Section ShearedPlane.
 
-  Context `{Univalence} `{ExcludedMiddle}.
 
   Local Notation en n := (/ INR (S n)).
 
@@ -55,8 +60,8 @@ Section ShearedPlane.
   Local Lemma measurable_shear `{HasTrChoice 0 nat} (e : R)
     : IsMeasurableMap (fun p : R * R => fst p - e * snd p).
   Proof.
-    pose proof (@measurable_fst R R _ _ _ _) as a.
-    pose proof (@measurable_snd R R _ _ _ _) as b.
+    pose proof (measurable_fst (X := R) (Y := R)) as a.
+    pose proof (measurable_snd (X := R) (Y := R)) as b.
     pose proof (measurable_real_scal e (@snd R R)) as c.
     pose proof (measurable_real_opp (fun p : R * R => e * snd p)) as d.
     exact (measurable_real_plus (@fst R R) (fun p : R * R => - (e * snd p))).
@@ -66,7 +71,7 @@ Section ShearedPlane.
     `{!IsMeasurableMap g} (e : R)
     : IsMeasurableMap (fun p : R * R => h (fst p - e * snd p) * g (snd p)).
   Proof.
-    pose proof (@measurable_snd R R _ _ _ _) as b.
+    pose proof (measurable_snd (X := R) (Y := R)) as b.
     pose proof (measurable_shear e).
     pose proof (measurable_compose (fun p : R * R => fst p - e * snd p) h) as m1.
     pose proof (measurable_compose (@snd R R) g) as m2.
@@ -193,3 +198,5 @@ Section ShearedPlane.
   Qed.
 
 End ShearedPlane.
+
+End Classical.

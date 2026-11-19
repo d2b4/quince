@@ -21,11 +21,17 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core Universes.TruncType ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations HPropLattice Subsets.
 From Quince.Measure Require Import SigmaAlgebra SigmaGenerated MeasurableMap PiLambda.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Rectangles *)
 
@@ -62,7 +68,7 @@ Section Rectangles.
     (mB : is_measurable B)
     : (rectangle_of A B mA mB).1 = A := idpath.
 
-  Global Instance ispisystem_rectangle `{Univalence} `{ExcludedMiddle} : IsPiSystem is_rectangle.
+  Global Instance ispisystem_rectangle : IsPiSystem is_rectangle.
   Proof.
     intros E F [A [B [mA [mB p]]]] [A' [B' [mA' [mB' q]]]]. destruct p, q.
     refine (A ⊓ A'; (B ⊓ B'; (measurable_meet _ _ mA mA'; (measurable_meet _ _ mB mB'; _)))).
@@ -93,7 +99,6 @@ Section Rectangles.
   Example measurable_prod_at (E : X * Y -> HProp)
     : measurable_prod E = measurable_generated is_rectangle E := idpath.
 
-  Context `{Univalence}.
 
   Lemma measurable_fst : @IsMeasurableMap (X * Y) X measurable_prod _ fst.
   Proof.
@@ -109,7 +114,6 @@ Section Rectangles.
 
   (** * 3. Sections *)
 
-  Context `{ExcludedMiddle}.
 
   Lemma measurable_section_l_rect (A : X -> HProp) (B : Y -> HProp) (mB : is_measurable B) (x : X)
     : is_measurable (section_l (rect A B) x).
@@ -169,3 +173,5 @@ Section Rectangles.
   Qed.
 
 End Rectangles.
+
+End Classical.

@@ -657,3 +657,16 @@ maintain status columns. Pitfalls met while proving are in
   `cipher_cross_lt` and `cipher_cross_diag`, but `CipherCross` imports `CipherMask`
   (for `vec_one` and `digit_cross_lt`), which uses `cipher_mul_digits`; moving it means
   reordering those imports.
+- 2026-11-18: the trial switch to the cuts (foundation gap "The Dedekind
+  cuts as the reals", step (6)) fails at `Measure/ContinuousDense`'s
+  first theorem (line 178, and the one after it): `tent_near`'s
+  statement fixes three universe levels of `lebesgue` at `bound.u2` (its
+  `lp_integral`), `step_dense_lp`'s at `R_cut_lt.u0`, and two global
+  levels do not unify, so `il` of the one is not of the other's type. Tried: a
+  `Constraint bound.u2 = R_cut_lt.u0` in `Reals/Dedekind` (inconsistent
+  with `Integral`'s `lintegral_sup_seq`) and `R_cut_lt.u0 <= bound.u2`
+  (no change here, and three Tonelli calls then fail). Not checked on
+  the cuts behind it: `ComplexDense`, `ShearedPlane`, `ShearedPlaneLimit`,
+  `TranslateContinuous` and 12 files of `Fourier/`. Next to try: state
+  `step_dense_lp` with the `lp_integral` bound `tent_near` takes, so the
+  two statements fix the same level.

@@ -21,11 +21,17 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations HPropLattice Subsets.
 From Quince.Measure Require Import SigmaAlgebra SigmaGenerated MeasurableMap ProductSigma.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Sequences *)
 
@@ -38,7 +44,7 @@ Section Sequences.
 
   Definition measurable_seq : Measurable (nat -> A) := measurable_generated is_cylinder.
 
-  Context `{Univalence} `{!IsSigmaAlgebra A}.
+  Context `{!IsSigmaAlgebra A}.
 
   Lemma measurable_coord (k : nat) : @IsMeasurableMap (nat -> A) A measurable_seq _ (fun h => h k).
   Proof. intros U mU. exact (generated_base is_cylinder _ (k; (U; (mU; idpath)))). Qed.
@@ -56,7 +62,7 @@ End Sequences.
 (** * 2. Pairs *)
 
 Section Pair.
-  Context `{Univalence} `{ExcludedMiddle} {X A B : Type} `{IsSigmaAlgebra X} `{Measurable A}
+  Context {X A B : Type} `{IsSigmaAlgebra X} `{Measurable A}
     `{Measurable B}.
 
   Lemma measurable_pair (f : X -> A) (g : X -> B) `{!IsMeasurableMap f} `{!IsMeasurableMap g}
@@ -75,3 +81,5 @@ Example measurable_seq_at {A : Type} `{Measurable A} (E : (nat -> A) -> HProp)
 
 Example cylinder_at {A : Type} `{Measurable A} (U : A -> HProp) (mU : is_measurable U) (k : nat)
   : is_cylinder (fun h => U (h k)) := (k; (U; (mU; idpath))).
+
+End Classical.

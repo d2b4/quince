@@ -129,7 +129,7 @@ Section Upward.
 
   (** The measure and the filtration over [F∞]. *)
   Local Definition mu_inf : @IsMeasure X Finf mu
-    := ismeasure_of_sub_sigma (H1 := Finf) _ subinf mu _.
+    := ismeasure_of_sub_sigma (H := Finf) _ subinf mu _.
 
   Local Definition filt_inf : @IsFiltration X Finf F
     := Build_IsFiltration (H1 := Finf) F filtration_sigma hinc filtration_succ.

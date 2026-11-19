@@ -20,6 +20,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core Universes.TruncType ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Orders
  HPropLattice CompleteLattice Subsets OrderedSquares Projective.
@@ -32,11 +33,16 @@ From Quince.Measure Require Import SigmaAlgebra SigmaGenerated Borel IntervalLen
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 #[local] Existing Instance open_R.
 
 Section Borel.
 
-  Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat}.
+  Context `{HasTrChoice 0 nat}.
 
   #[local] Instance measurable_lebesgue_outer : Measurable R := caratheodory lebesgue_outer.
 
@@ -99,7 +105,7 @@ Section Borel.
 
   Example lebesgue_at (U : R -> HProp) : lebesgue U = lebesgue_outer U := idpath.
 
-  Global Instance ismeasure_lebesgue : @IsMeasure R measurable_R lebesgue
+  Global Instance ismeasure_lebesgue : IsMeasure (X := R) (H := measurable_R) lebesgue
     := ismeasure_sub _ _ _ caratheodory_borel (ismeasure_caratheodory lebesgue_outer).
 
   (** * 4. The length of an interval *)
@@ -138,3 +144,5 @@ Section Borel.
   Qed.
 
 End Borel.
+
+End Classical.

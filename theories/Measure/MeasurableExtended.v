@@ -18,6 +18,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice
   CompleteLattice Subsets.
@@ -26,6 +27,11 @@ From Quince.Measure Require Import ExtendedArith SigmaAlgebra SigmaGenerated Bor
   ExtendedReal ExtendedSup ExtendedSeries.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 #[local] Existing Instance measurable_R.
 
@@ -55,7 +61,7 @@ Example measurable_ennreal_ray (t : nonneg_real)
 
 Section Extended.
 
-  Context `{Univalence} `{ExcludedMiddle} {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}.
+  Context {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}.
 
   Theorem measurable_ennreal_of_le (f : X -> ennreal)
     (h : forall t, is_measurable (preimage f (ray_e t))) : IsMeasurableMap f.
@@ -91,3 +97,5 @@ Section Extended.
   Qed.
 
 End Extended.
+
+End Classical.

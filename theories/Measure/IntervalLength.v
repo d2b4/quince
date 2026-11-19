@@ -20,6 +20,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core Universes.TruncType
   Spaces.Nat.Core.
 From Quince.Hierarchy Require Import List ListTheory Operations Notations
@@ -29,6 +30,11 @@ From Quince.Numbers Require Import Linarith.
 
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Open intervals and total lengths *)
 
@@ -163,3 +169,5 @@ Theorem finite_cover_length (l : list (R * R)) (h : forall p, InList p l -> fst 
   (a b : R) (c : covers_interval l a b)
   : b - a ≤ length_sum l.
 Proof. exact (finite_cover_length_le _ l (leq_refl _) h a b c). Qed.
+
+End Classical.

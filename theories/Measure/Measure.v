@@ -25,6 +25,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core Universes.TruncType ExcludedMiddle
   Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders RangeSum HPropLattice CompleteLattice
@@ -34,6 +35,11 @@ From Quince.Measure Require Import SigmaAlgebra FiniteMeasure ExtendedReal Exten
   ExtendedSeries.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Measures *)
 
@@ -47,18 +53,18 @@ Section Additivity.
 
   Context {X : Type} `{IsSigmaAlgebra X} (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu}.
 
-  Lemma emeasure_sigma_esum `{Funext} `{ExcludedMiddle} (U : nat -> X -> HProp)
+  Lemma emeasure_sigma_esum `{Funext} (U : nat -> X -> HProp)
     (mU : forall n, is_measurable (U n)) (d : Disjoint U)
     : mu (sup U) = esum (fun n => mu (U n)).
   Proof. exact (sup_seq_of_is_sup _ _ (emeasure_sigma_additive U mU d))^. Qed.
 
   (** * 2. Finite additivity *)
 
-  Lemma emeasure_ext `{Univalence} (U V : X -> HProp) (p : subset U V) (q : subset V U)
+  Lemma emeasure_ext (U V : X -> HProp) (p : subset U V) (q : subset V U)
     : mu U = mu V.
   Proof. exact (ap mu (path_subset U V p q)). Qed.
 
-  Theorem emeasure_join `{Univalence} (U V : X -> HProp) (mU : is_measurable U)
+  Theorem emeasure_join (U V : X -> HProp) (mU : is_measurable U)
     (mV : is_measurable V) (d : forall x, U x -> V x -> Empty)
     : mu (U ⊔ V) = mu U + mu V.
   Proof.
@@ -74,7 +80,6 @@ Section Additivity.
 
   (** * 3. Splitting, monotonicity and subadditivity *)
 
-  Context `{Univalence} `{ExcludedMiddle}.
 
   Lemma emeasure_split (T B : X -> HProp) (mT : is_measurable T) (mB : is_measurable B)
     : mu T = mu (T ⊓ B) + mu (T ⊓ complement B).
@@ -148,11 +153,13 @@ Example of_finite_at {X : Type} (mu : (X -> HProp) -> R) (U : X -> HProp)
 
 (** A measure on a σ-algebra is a measure on any smaller one. *)
 Definition ismeasure_sub {X : Type} (M M' : Measurable X) (mu : (X -> HProp) -> ennreal)
-  (h : forall U, M' U -> M U) (m : @IsMeasure X M mu)
-  : @IsMeasure X M' mu
+  (h : forall U, M' U -> M U) (m : IsMeasure (X := X) (H := M) mu)
+  : IsMeasure (X := X) (H := M') mu
   := Build_IsMeasure X M' mu (@emeasure_bot X M mu m)
        (fun U mU d => @emeasure_sigma_additive X M mu m U (fun n => h _ (mU n)) d).
 
 Example ismeasure_sub_bot {X : Type} (M M' : Measurable X) (mu : (X -> HProp) -> ennreal)
-  (h : forall U, M' U -> M U) (m : @IsMeasure X M mu)
+  (h : forall U, M' U -> M U) (m : IsMeasure (X := X) (H := M) mu)
   : @emeasure_bot X M' mu (ismeasure_sub M M' mu h m) = @emeasure_bot X M mu m := idpath.
+
+End Classical.

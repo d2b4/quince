@@ -26,6 +26,7 @@
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders Projective CRingTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Dist.
@@ -38,11 +39,16 @@ From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 #[local] Existing Instance measurable_R.
 
 Section CondExpL1Exists.
 
-  Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} {X : Type} `{Measurable X}
+  Context `{HasTrChoice 0 nat} {X : Type} `{Measurable X}
     `{!IsSigmaAlgebra X} (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu}
     (hfin : forall U, mu U <> infty)
     (G : (X -> HProp) -> Type) (sG : @IsSigmaAlgebra X G) (sub : forall U, G U -> is_measurable U).
@@ -98,27 +104,27 @@ Section CondExpL1Exists.
     assert (iA : forall n, IsIntegrable mu (F n))
       by (intros n; exact (integrable_l2 mu hfin (F n) (IsLp0 := lF n))).
     assert (iF : forall n, @IsLp _ _ X G mu 1 (F n)).
-    { intros n. exact (islp_of_sub (H1 := G) _ _ sub mu _ 1 Rlt_0_1 (F n) (IsMeasurableMap0 := mF n)
+    { intros n. exact (islp_of_sub (H := G) _ _ sub mu _ 1 Rlt_0_1 (F n) (IsMeasurableMap0 := mF n)
                          (islp_one_of_integrable mu (F n) (IsIntegrable0 := iA n))). }
     assert (mD : forall a b : X -> R, @IsMeasurableMap X R G _ a -> @IsMeasurableMap X R G _ b
                  -> @IsMeasurableMap X R G _ (fun x => a x - b x)).
-    { intros a b ma mb. exact (measurable_real_plus (H1 := G) a (fun x => - b x)
-                                 (IsMeasurableMap1 := measurable_real_opp (H1 := G) b)). }
+    { intros a b ma mb. exact (measurable_real_plus (H := G) a (fun x => - b x)
+                                 (IsMeasurableMap1 := measurable_real_opp (H := G) b)). }
     assert (nD : forall a b : X -> R, @IsMeasurableMap X R G _ a -> @IsMeasurableMap X R G _ b
                -> @lp_norm _ _ X G mu 1 (fun x => a x - b x) = integral mu (fun x => Rabs (a x - b x))).
     { intros a b ma mb.
-      rewrite <- (lp_norm_sub (H1 := G) _ _ sub mu _ 1 Rlt_0_1 _ (IsMeasurableMap0 := mD _ _ ma mb)).
+      rewrite <- (lp_norm_sub (H := G) _ _ sub mu _ 1 Rlt_0_1 _ (IsMeasurableMap0 := mD _ _ ma mb)).
       exact (lp_norm_one mu _). }
     assert (cF : @IsLpCauchy _ _ X G mu 1 F).
     { intros e he. pose proof (trunc_cauchy mu f e he) as c. strip_truncations. destruct c as [N hN].
       refine (tr (N; fun m n hm hn => _)). rewrite (nD _ _ (mF m) (mF n)).
       exact (Rle_lt_trans _ _ _ (cond_exp_l1_dist (lpf_trunc f m) (lpf_trunc f n) (r m).1 (r n).1
                                    (eF m) (eF n)) (hN m n hm hn)). }
-    pose proof (ismeasure_of_sub_sigma (H1 := G) _ sub mu _) as muG.
-    destruct (lp_cauchy_limit (H1 := G) (IsMeasure0 := muG) mu 1 (Rle_refl 1) F cF (hF := iF))
+    pose proof (ismeasure_of_sub_sigma (H := G) _ sub mu _) as muG.
+    destruct (lp_cauchy_limit (H := G) (IsMeasure0 := muG) mu 1 (Rle_refl 1) F cF (hF := iF))
       as [g [ig lg]].
     assert (mg : @IsMeasurableMap X R G _ g) by (destruct ig as [a b]; exact a).
-    pose proof (integrable_of_islp_one mu g (IsLp0 := islp_sub (H1 := G) _ _ sub mu _ 1 g (IsLp0 := ig)))
+    pose proof (integrable_of_islp_one mu g (IsLp0 := islp_sub (H := G) _ _ sub mu _ 1 g (IsLp0 := ig)))
       as iga.
     refine (tr (g; (mg, (iga, fun A gA => _)))).
     assert (cvF : Un_cv (fun n => integral mu (fun x => Rabs (F n x - g x))) 0).
@@ -139,3 +145,5 @@ Section CondExpL1Exists.
   Qed.
 
 End CondExpL1Exists.
+
+End Classical.

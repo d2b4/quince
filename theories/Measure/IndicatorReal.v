@@ -23,6 +23,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import List Operations Notations Orders Subsets CRingTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs.
@@ -39,9 +40,14 @@ Local Open Scope list_scope.
 #[local] Existing Instance measurable_ennreal.
 #[local] Existing Instance measurable_R.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 Section Indicator.
 
-  Context `{Univalence} `{ExcludedMiddle} {X : Type}.
+  Context {X : Type}.
 
   (** * 1. The real indicator *)
 
@@ -208,9 +214,17 @@ Section Indicator.
 
 End Indicator.
 
-#[export] Hint Resolve rind_nonneg : positivity.
+End Classical.
 
-Example positivity_rind `{Univalence} `{ExcludedMiddle} {X : Type} (A : X -> HProp) (x : X)
+(** [rind_nonneg] takes excluded middle and univalence once [R] is the
+    cuts, which its conclusion does not determine, so [auto] would drop
+    a [Hint Resolve] of it. *)
+#[export] Hint Extern 1 (le zero (rind _ _)) => simple apply rind_nonneg : positivity.
+
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
+Example positivity_rind {X : Type} (A : X -> HProp) (x : X)
   : 0 ≤ rind A x * rind A x + rind A x.
 Proof. positivity. Qed.
 
@@ -220,7 +234,7 @@ Proof. positivity. Qed.
 
 (** A bounded measurable function is integrable against a finite
     measure, as [rind ⊤ * F]. *)
-Lemma integrable_bounded_finite `{Univalence} `{ExcludedMiddle} {Y : Type} `{IsSigmaAlgebra Y}
+Lemma integrable_bounded_finite {Y : Type} `{IsSigmaAlgebra Y}
   (lam : (Y -> HProp) -> ennreal) `{!IsMeasure lam} (hl : lam ⊤ <> infty)
   (F : Y -> R) `{!IsMeasurableMap F} (B : R) (hB : forall y, Rabs (F y) ≤ B)
   : IsIntegrable lam F.
@@ -229,3 +243,5 @@ Proof.
   refine (transport (IsIntegrable lam) _ i). apply path_forall. intros y.
   rewrite (rind_in ⊤ y tt). cring_paths.
 Qed.
+
+End Classical.

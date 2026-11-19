@@ -107,9 +107,9 @@ Section AlmostSure.
   Lemma measurable_step_sign (n : nat) : @IsMeasurableMap X R (F n) _ (step_sign n).
   Proof.
     pose proof (mT n) as m. unfold step_sign, clamp.
-    refine (measurable_real_max (H1 := F n) _ _ (IsMeasurableMap1 := measurable_real_min (H1 := F n) _ _
-              (IsMeasurableMap1 := measurable_real_scal (H1 := F n) _ _ (IsMeasurableMap0 := m)))).
-    all: exact (measurable_real_const (H1 := F n) _).
+    refine (measurable_real_max (H := F n) _ _ (IsMeasurableMap1 := measurable_real_min (H := F n) _ _
+              (IsMeasurableMap1 := measurable_real_scal (H := F n) _ _ (IsMeasurableMap0 := m)))).
+    all: exact (measurable_real_const (H := F n) _).
   Qed.
 
   Lemma measurable_noise_succ (n : nat) : @IsMeasurableMap X R (F (S n)) _ (Ys n).
@@ -117,15 +117,15 @@ Section AlmostSure.
     assert (e : Ys n = fun x => Xs (S n) x + - T n x).
     { apply path_forall. intros x. rewrite hrec. cring_paths. }
     rewrite e.
-    exact (measurable_real_plus (H1 := F (S n)) _ _ (IsMeasurableMap0 := mX (S n))
-             (IsMeasurableMap1 := measurable_real_opp (H1 := F (S n)) _
+    exact (measurable_real_plus (H := F (S n)) _ _ (IsMeasurableMap0 := mX (S n))
+             (IsMeasurableMap1 := measurable_real_opp (H := F (S n)) _
                 (IsMeasurableMap0 := measurable_filtration_le F n (S n) (leq_succ_r (leq_refl n)) _
                                        (mT n)))).
   Qed.
 
   Lemma measurable_signed_noise (n : nat) : @IsMeasurableMap X R (F (S n)) _ (signed_noise n).
   Proof.
-    exact (measurable_real_mult (H1 := F (S n)) _ _ (IsMeasurableMap0 := measurable_noise_succ n)
+    exact (measurable_real_mult (H := F (S n)) _ _ (IsMeasurableMap0 := measurable_noise_succ n)
              (IsMeasurableMap1 := measurable_filtration_le F n (S n) (leq_succ_r (leq_refl n)) _
                                     (measurable_step_sign n))).
   Qed.
@@ -148,7 +148,7 @@ Section AlmostSure.
     (mg : @IsMeasurableMap X R (F n) _ g)
     : l2_inner (pmeasure P) (signed_noise n) g = 0.
   Proof.
-    pose proof (measurable_real_mult (H1 := F n) _ _ (IsMeasurableMap0 := measurable_step_sign n)
+    pose proof (measurable_real_mult (H := F n) _ _ (IsMeasurableMap0 := measurable_step_sign n)
                   (IsMeasurableMap1 := mg)) as mz.
     pose proof (islp_two_dominated (pmeasure P) (fun x => step_sign n x * g x) g
                   (IsMeasurableMap0 := measurable_of_filtration F n _ mz)

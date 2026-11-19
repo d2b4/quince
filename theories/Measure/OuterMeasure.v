@@ -25,6 +25,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core Universes.TruncType ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Subsets OrderedSquares CRingTactic.
 From Quince.Reals Require Import Axioms Derived Inequalities Sum Completeness.
@@ -32,6 +33,11 @@ From Quince.Analysis Require Import Sequences.
 From Quince.Measure Require Import IntervalLength.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Interval covers and outer bounds *)
 
@@ -119,7 +125,7 @@ Section Relation.
 
   (** * 3. Existence, under excluded middle *)
 
-  Theorem outer_measure_exists `{ExcludedMiddle} (b : merely {s : R & outer_bound A s})
+  Theorem outer_measure_exists (b : merely {s : R & outer_bound A s})
     : {r : R & is_outer_measure A r}.
   Proof.
     pose (E := fun x => outer_bound A (- x)).
@@ -179,3 +185,5 @@ Proof.
     + intro N. right. refine (sum_point_cover x e N @ _ @ (Rplus_0_l eps)^).
       exact (Rhalf_sum eps).
 Qed.
+
+End Classical.

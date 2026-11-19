@@ -19,6 +19,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Orders CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle.
@@ -28,6 +29,11 @@ From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal
   MeasurableReal Integrable IntegralLinear LpIntegrable.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 #[local] Existing Instance measurable_R.
 
@@ -71,7 +77,7 @@ Qed.
 
 Section Holder.
 
-  Context `{Univalence} `{ExcludedMiddle} {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
+  Context {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
     (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu}
     (p q : R) (hp : 0 < p) (hq : 0 < q) (hpq : / p + / q = 1)
     (f g : X -> R) `{!IsLp mu p f} `{!IsLp mu q g}.
@@ -142,3 +148,5 @@ Section Holder.
   Qed.
 
 End Holder.
+
+End Classical.

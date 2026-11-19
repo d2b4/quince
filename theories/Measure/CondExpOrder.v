@@ -25,6 +25,7 @@
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle
   Colimits.Quotient.
 From Quince.Hierarchy Require Import Operations Notations Orders Projective CRingTactic.
@@ -39,11 +40,16 @@ From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 #[local] Existing Instance measurable_R.
 
 Section CondExpOrder.
 
-  Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} {X : Type} `{Measurable X}
+  Context `{HasTrChoice 0 nat} {X : Type} `{Measurable X}
     `{!IsSigmaAlgebra X} (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu}
     (G : (X -> HProp) -> Type) (sG : @IsSigmaAlgebra X G) (sub : forall U, G U -> is_measurable U).
 
@@ -70,8 +76,8 @@ Section CondExpOrder.
     apply (snd (l2_sub_iff mu G _)). apply (fst (l2_sub_iff mu G _)) in h.
     strip_truncations. destruct h as [k [mk ek]].
     refine (tr (lpf_neg_part k; (_, _))).
-    - pose proof (measurable_real_opp (H1 := G) k). pose proof (measurable_real_const (H1 := G) 0).
-      exact (measurable_real_max (H1 := G) (fun x => - k x) (fun _ => 0)).
+    - pose proof (measurable_real_opp (H := G) k). pose proof (measurable_real_const (H := G) 0).
+      exact (measurable_real_max (H := G) (fun x => - k x) (fun _ => 0)).
     - apply lp_class_eq. refine (ae_mono mu _ _ _ (ae_eq_of_lp_class mu 2 one_le_two _ _ ek)). intros x q.
       unfold lpf_neg_part. cbn. rewrite q. reflexivity.
   Qed.
@@ -150,3 +156,5 @@ Section CondExpOrder.
   Qed.
 
 End CondExpOrder.
+
+End Classical.

@@ -91,12 +91,12 @@ Section Block.
     assert (ms : forall n, (n <= m)%nat -> @IsMeasurableMap X R (measurable_generated (block_event z m)) _
                                           (fun x => sum_range (fun k => loss i (z k x)) n)).
     { intros n. induction n as [| n IH]; intros le.
-      - exact (measurable_real_const (H1 := measurable_generated (block_event z m)) 0).
+      - exact (measurable_real_const (H := measurable_generated (block_event z m)) 0).
       - exact (@measurable_real_plus _ _ X (measurable_generated (block_event z m)) sG _ _
                  (IH (leq_succ_l le)) (ml n le)). }
     unfold emp_risk, emp_sum.
     exact (@measurable_real_mult _ _ X (measurable_generated (block_event z m)) sG _ (fun _ => / INR m)
-             (ms m (leq_refl m)) (measurable_real_const (H1 := measurable_generated (block_event z m)) _)).
+             (ms m (leq_refl m)) (measurable_real_const (H := measurable_generated (block_event z m)) _)).
   Qed.
 
   (** * 2. Expectations on a set of the block *)
@@ -155,14 +155,14 @@ Section Block.
     : G (C ⊓ preimage h (ray_le 0)).
   Proof.
     pose proof (issigmaalgebra_generated (block_event z m)) as sG.
-    exact (measurable_meet _ _ gC (measurable_real_le (H1 := G) h 0)).
+    exact (measurable_meet _ _ gC (measurable_real_le (H := G) h 0)).
   Qed.
 
   Lemma block_cut_gt (C : X -> HProp) (gC : G C) (h : X -> R) (mh : @IsMeasurableMap X R G _ h)
     : G (C ⊓ level_gt h 0).
   Proof.
     pose proof (issigmaalgebra_generated (block_event z m)) as sG.
-    exact (measurable_meet _ _ gC (measurable_real_gt (H1 := G) h 0)).
+    exact (measurable_meet _ _ gC (measurable_real_gt (H := G) h 0)).
   Qed.
 
   (** * 3. The ghost risk on a set of the block *)

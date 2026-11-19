@@ -157,11 +157,11 @@ Section Converse.
     : merely {f : X -> R & (@IsMeasurableMap X R G _ f * (forall x, 0 ≤ f x)
         * (forall B, is_measurable B -> mu th B = with_density (mu th0) f B))%type}.
   Proof.
-    pose proof (ismeasure_of_sub_sigma (H1 := G) _ sub (mu th) _) as mG.
-    pose proof (ismeasure_of_sub_sigma (H1 := G) _ sub (mu th0) _) as m0G.
+    pose proof (ismeasure_of_sub_sigma (H := G) _ sub (mu th) _) as mG.
+    pose proof (ismeasure_of_sub_sigma (H := G) _ sub (mu th0) _) as m0G.
     assert (acG : @abs_cont X G (mu th) (mu th0)) by exact (fun U hU z => dom th U (sub U hU) z).
     pose proof (@radon_nikodym _ _ X G sG (mu th0) (mu th) m0G mG
-                  (@exhaustion_finite _ X G sG (mu th0) (hfin th0 ⊤)) (hfin th ⊤) _ acG) as r.
+                  (@exhaustion_finite X G sG (mu th0) (hfin th0 ⊤)) (hfin th ⊤) _ acG) as r.
     strip_truncations. destruct r as [f [[mfG f0] ef]].
     assert (mf : IsMeasurableMap f) by (intros V mV; exact (sub _ (mfG V mV))).
     (* For [G]-measurable [k]: [∫ k dP_θ = ∫ k f dP_θ₀], through the integrals on [G]. *)
@@ -169,19 +169,19 @@ Section Converse.
               -> IsIntegrable (mu th0) (fun x => k x * f x)
                  * (integral (mu th) k = integral (mu th0) (fun x => k x * f x))).
     { intros k mkG ik.
-      pose proof (integrable_of_sub (H1 := G) _ _ sub (mu th) _ k (IsMeasurableMap0 := mkG) ik)
+      pose proof (integrable_of_sub (H := G) _ _ sub (mu th) _ k (IsMeasurableMap0 := mkG) ik)
         as ikG.
-      pose proof (integrable_agree (H1 := G) (IsSigmaAlgebra0 := sG) (mu th) _ ef k
+      pose proof (integrable_agree (H := G) (IsSigmaAlgebra0 := sG) (mu th) _ ef k
                     (IsIntegrable0 := ikG)) as ikW.
-      pose proof (integrable_of_with_density (H1 := G) (IsSigmaAlgebra0 := sG) (mu th0) f f0 k
+      pose proof (integrable_of_with_density (H := G) (IsSigmaAlgebra0 := sG) (mu th0) f f0 k
                     (IsIntegrable0 := ikW)) as ikfG.
-      refine (integrable_sub (H1 := G) _ _ sub (mu th0) _ (fun x => k x * f x)
+      refine (integrable_sub (H := G) _ _ sub (mu th0) _ (fun x => k x * f x)
                 (IsIntegrable0 := ikfG), _).
-      rewrite (integral_sub (H1 := G) _ _ sub (mu th) _ k (IsMeasurableMap0 := mkG)),
-        (integral_agree (H1 := G) (IsSigmaAlgebra0 := sG) (mu th) _ ef k),
-        (integral_with_density (H1 := G) (IsSigmaAlgebra0 := sG) (mu th0) f f0 k
+      rewrite (integral_sub (H := G) _ _ sub (mu th) _ k (IsMeasurableMap0 := mkG)),
+        (integral_agree (H := G) (IsSigmaAlgebra0 := sG) (mu th) _ ef k),
+        (integral_with_density (H := G) (IsSigmaAlgebra0 := sG) (mu th0) f f0 k
            (IsMeasurableMap1 := mkG)).
-      exact (integral_sub (H1 := G) _ _ sub (mu th0) _ _
+      exact (integral_sub (H := G) _ _ sub (mu th0) _ _
                (IsMeasurableMap0 := @measurable_real_mult _ _ X G sG _ _ mkG mfG))^. }
     apply tr. exists f. refine (mfG, f0, fun B mB => _).
     pose proof (suff B mB) as c. strip_truncations. destruct c as [k sk].

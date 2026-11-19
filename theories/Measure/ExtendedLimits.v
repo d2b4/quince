@@ -20,6 +20,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders CRingTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Dist.
@@ -31,9 +32,14 @@ From Quince.Measure Require Import ExtendedArith ExtendedReal ExtendedSup Extend
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 Section Limits.
 
-  Context `{Funext} `{ExcludedMiddle}.
+  Context `{Funext}.
 
   (** * 1. Suprema and terms *)
 
@@ -101,3 +107,5 @@ Section Limits.
   Qed.
 
 End Limits.
+
+End Classical.

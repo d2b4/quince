@@ -19,6 +19,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations HPropLattice Subsets Projective.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap ExtendedReal Measure
@@ -27,13 +28,18 @@ From Quince.Measure Require Import SigmaAlgebra MeasurableMap ExtendedReal Measu
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 #[local] Existing Instance measurable_ennreal.
 #[local] Existing Instance measurable_prod.
 #[local] Existing Instance issigmaalgebra_prod.
 
 Section Tonelli.
 
-  Context `{Univalence} `{ExcludedMiddle} {X Y : Type} `{IsSigmaAlgebra X} `{IsSigmaAlgebra Y}
+  Context {X Y : Type} `{IsSigmaAlgebra X} `{IsSigmaAlgebra Y}
     (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu} (em : Exhaustion mu)
     (nu : (Y -> HProp) -> ennreal) `{!IsMeasure nu} (en : Exhaustion nu)
     (f : X * Y -> ennreal) `{!IsMeasurableMap f}.
@@ -91,3 +97,5 @@ Section Tonelli.
   Proof. exact (tonelli_l @ tonelli_r^). Qed.
 
 End Tonelli.
+
+End Classical.

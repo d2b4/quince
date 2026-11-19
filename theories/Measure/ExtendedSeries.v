@@ -23,6 +23,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Spaces.Nat.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Orders Monoid RangeSum.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Sum.
@@ -31,6 +32,11 @@ From Quince.Numbers Require Import Linarith.
 From Quince.Measure Require Import ExtendedReal ExtendedSup.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Addition as a commutative monoid; partial sums *)
 
@@ -101,7 +107,7 @@ Qed.
 
 Section Sums.
 
-  Context `{Funext} `{ExcludedMiddle}.
+  Context `{Funext}.
 
   (** * 2. Suprema of sums of increasing sequences *)
 
@@ -250,7 +256,9 @@ Proof.
     exact hn.
 Qed.
 
-Corollary esum_of_real `{Funext} `{ExcludedMiddle} (a : nat -> R) (ha : forall n, 0 ≤ a n)
+Corollary esum_of_real `{Funext} (a : nat -> R) (ha : forall n, 0 ≤ a n)
   (l : R) (c : Un_cv (sum_f_R0 a) l)
   : esum (fun n => of_real (a n)) = of_real l.
 Proof. exact (sup_seq_of_is_sup _ _ (is_sup_of_real a ha l c)). Qed.
+
+End Classical.

@@ -17,6 +17,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Subsets Fin.
 From Quince.Combinatorics Require Import ListSum.
@@ -25,12 +26,17 @@ From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel MeasurableRe
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 #[local] Existing Instance measurable_R.
 
 (** * 1. Constants into any σ-algebra, and finite sums *)
 
 (** A constant map is measurable for any σ-algebra on its source. *)
-Lemma measurable_const_map `{Univalence} `{ExcludedMiddle} {X Y : Type} `{IsSigmaAlgebra X}
+Lemma measurable_const_map {X Y : Type} `{IsSigmaAlgebra X}
   `{Measurable Y} (c : Y)
   : IsMeasurableMap (fun _ : X => c).
 Proof.
@@ -41,7 +47,7 @@ Qed.
 
 (** A finite sum of measurable real maps is measurable, by induction on
     the number of terms over one source. *)
-Lemma measurable_sum_fin_real `{Univalence} `{ExcludedMiddle} {X : Type} `{IsSigmaAlgebra X}
+Lemma measurable_sum_fin_real {X : Type} `{IsSigmaAlgebra X}
   (n : nat) (h : Fin n -> X -> R) (mh : forall l, IsMeasurableMap (h l))
   : IsMeasurableMap (fun x => sum_fin n (fun l => h l x)).
 Proof.
@@ -53,12 +59,14 @@ Qed.
 
 (** * 2. Examples *)
 
-Example sum_fin_real_zero `{Univalence} `{ExcludedMiddle} {X : Type} (h : Fin 0 -> X -> R)
+Example sum_fin_real_zero {X : Type} (h : Fin 0 -> X -> R)
   (x : X)
   : sum_fin 0 (fun l => h l x) = 0
   := idpath.
 
-Example measurable_sum_fin_const `{Univalence} `{ExcludedMiddle} {X : Type}
+Example measurable_sum_fin_const {X : Type}
   `{IsSigmaAlgebra X} (c : R)
   : IsMeasurableMap (fun x : X => sum_fin 2 (fun _ => c))
   := measurable_sum_fin_real 2 (fun _ _ => c) (fun _ => measurable_const_map c).
+
+End Classical.

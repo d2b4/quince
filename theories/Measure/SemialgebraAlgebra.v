@@ -28,11 +28,17 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Subsets SeqApp.
 From Quince.Measure Require Import FiniteMeasure SetAlgebra SetSemialgebra.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Finite disjoint unions *)
 
@@ -61,7 +67,7 @@ Example finite_disjoint_unions_bot {X : Type}
 
 Section FiniteUnions.
 
-  Context `{Univalence} {X : Type} (C : (X -> HProp) -> Type) `{!IsSetSemialgebra C}
+  Context {X : Type} (C : (X -> HProp) -> Type) `{!IsSetSemialgebra C}
     (b : C ⊥).
 
   Local Notation fdu := (finite_disjoint_unions C).
@@ -209,7 +215,7 @@ Section FiniteUnions.
                  (IH _ (fun n => sD (S n)) (fun n l => zD (S n) (leq_succ l)))).
   Qed.
 
-  Lemma fdu_complement `{ExcludedMiddle} (U V : X -> HProp) (fU : fdu U) (h : forall x, V x <-> ~ U x)
+  Lemma fdu_complement (U V : X -> HProp) (fU : fdu U) (h : forall x, V x <-> ~ U x)
     : fdu V.
   Proof.
     strip_truncations. destruct fU as [N [D [[[sD dD] zD] eD]]].
@@ -221,7 +227,7 @@ Section FiniteUnions.
   (** * 3. The algebra of finite disjoint unions *)
 
   (** Durrett's Lemma 1.1.7: [U ∪ V] is the disjoint union of [U] and [V \ U]. *)
-  Global Instance issetalgebra_finite_disjoint_unions `{ExcludedMiddle}
+  Global Instance issetalgebra_finite_disjoint_unions
     : IsSetAlgebra (finite_disjoint_unions C).
   Proof.
     snapply Build_IsSetAlgebra.
@@ -243,3 +249,5 @@ Section FiniteUnions.
   Proof. exact (fdu_member U sU). Qed.
 
 End FiniteUnions.
+
+End Classical.

@@ -23,6 +23,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import List Operations Notations Lattice Orders
   Monoid HPropLattice CompleteLattice Subsets.
@@ -32,11 +33,16 @@ From Quince.Measure Require Import ExtendedArith SigmaAlgebra ExtendedReal Exten
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 (** * 1. Indicators *)
 
 Section Indicators.
 
-  Context `{ExcludedMiddle} {X : Type}.
+  Context {X : Type}.
 
   Definition indicator (A : X -> HProp) (x : X) : ennreal
     := match LEM (A x) _ with inl _ => 1 | inr _ => 0 end.
@@ -65,7 +71,7 @@ Fixpoint srep_measurable {X : Type} `{Measurable X} (l : srep X) : Type
 Example srep_measurable_nil {X : Type} `{Measurable X}
   : srep_measurable (nil : srep X) = Unit := idpath.
 
-Fixpoint srep_value `{ExcludedMiddle} {X : Type} (l : srep X) (x : X) : ennreal
+Fixpoint srep_value {X : Type} (l : srep X) (x : X) : ennreal
   := match l with
      | nil => 0
      | (c, A) :: l => inl c * indicator A x + srep_value l x
@@ -88,7 +94,7 @@ Example srep_integral_cons {X : Type} (mu : (X -> HProp) -> ennreal) (c : nonneg
   (A : X -> HProp) (l : srep X)
   : srep_integral mu ((c, A) :: l) = inl c * mu (A ⊓ ⊤) + srep_integral mu l := idpath.
 
-Example srep_value_nil `{ExcludedMiddle} {X : Type} (x : X) : srep_value (nil : srep X) x = 0
+Example srep_value_nil {X : Type} (x : X) : srep_value (nil : srep X) x = 0
   := idpath.
 
 (** Rearrangements in [[0, ∞]]. *)
@@ -110,7 +116,7 @@ Qed.
 
 Section Integral.
 
-  Context `{Univalence} `{ExcludedMiddle} {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
+  Context {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
     (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu}.
 
   (** * 3. Splitting along a subset *)
@@ -205,3 +211,5 @@ Section Integral.
   Qed.
 
 End Integral.
+
+End Classical.

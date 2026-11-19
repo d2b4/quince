@@ -19,6 +19,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Orders.
 From Quince.Reals Require Import Axioms Order.
@@ -29,11 +30,16 @@ From Quince.Measure Require Import SigmaAlgebra MeasurableMap Measure ExtendedRe
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 (** * 1. Increasing limits *)
 
 Section IncreasingLimit.
 
-  Context `{Univalence} `{ExcludedMiddle} {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
+  Context {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
     (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu}.
 
   Theorem lintegral_increasing_cv (u : nat -> X -> R) (F : X -> R) (l : R)
@@ -56,3 +62,5 @@ Section IncreasingLimit.
   Qed.
 
 End IncreasingLimit.
+
+End Classical.

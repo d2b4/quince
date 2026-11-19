@@ -32,6 +32,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types ExcludedMiddle.
 From Quince.Hierarchy Require Import Fin Notations Subsets Projective.
 From Quince.Reals Require Import Axioms.
@@ -43,6 +44,11 @@ From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ProductSigma
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 #[local] Existing Instance measurable_ennreal.
@@ -53,7 +59,7 @@ Local Open Scope hierarchy_scope.
 
 Section Sections.
 
-  Context `{Univalence} `{ExcludedMiddle} (n m : nat).
+  Context (n m : nat).
 
   (** Tao's Exercise 1.7.18 (iii), along the split. *)
   Theorem measurable_vec_section_l (E : (Fin (n + m) -> R) -> HProp) (mE : is_measurable E)
@@ -83,7 +89,7 @@ End Sections.
 
 Section IteratedVecSplit.
 
-  Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} (n m : nat).
+  Context `{HasTrChoice 0 nat} (n m : nat).
 
   Local Instance ismeasure_prod_vec_split
     : IsMeasure (prod_measure (lebesgue_vec n) (lebesgue_vec m))
@@ -129,7 +135,8 @@ Section IteratedVecSplit.
             (fun y => lintegral (lebesgue_vec n) (fun x => f (vec_append (x, y)))).
     Proof.
       exact (lintegral_vec_split
-             @ (tonelli_r (lebesgue_vec n) (exhaustion_lebesgue_vec n) (lebesgue_vec m)
+             @ (tonelli_r (HasTrChoice0 := HasTrChoice0) (lebesgue_vec n)
+                  (exhaustion_lebesgue_vec n) (lebesgue_vec m)
                   (exhaustion_lebesgue_vec m) (fun p => f (vec_append p)))^).
     Qed.
 
@@ -191,7 +198,9 @@ Section IteratedVecSplit.
       : ae (lebesgue_vec m)
           (fun y => IsIntegrable (lebesgue_vec n) (fun x => f (vec_append (x, y)))).
     Proof.
-      exact (fubini_ae_integrable_r (lebesgue_vec n) (exhaustion_lebesgue_vec n) (lebesgue_vec m)
+      pose proof (ismeasure_lebesgue_vec n). pose proof (ismeasure_lebesgue_vec m).
+      exact (fubini_ae_integrable_r (HasTrChoice0 := HasTrChoice0) (lebesgue_vec n)
+               (exhaustion_lebesgue_vec n) (lebesgue_vec m)
                (exhaustion_lebesgue_vec m) (fun p => f (vec_append p))).
     Qed.
 
@@ -199,7 +208,9 @@ Section IteratedVecSplit.
       : IsIntegrable (lebesgue_vec m)
           (fun y => integral (lebesgue_vec n) (fun x => f (vec_append (x, y)))).
     Proof.
-      exact (fubini_integrable_r (lebesgue_vec n) (exhaustion_lebesgue_vec n) (lebesgue_vec m)
+      pose proof (ismeasure_lebesgue_vec n). pose proof (ismeasure_lebesgue_vec m).
+      exact (fubini_integrable_r (HasTrChoice0 := HasTrChoice0) (lebesgue_vec n)
+               (exhaustion_lebesgue_vec n) (lebesgue_vec m)
                (exhaustion_lebesgue_vec m) (fun p => f (vec_append p))).
     Qed.
 
@@ -208,8 +219,10 @@ Section IteratedVecSplit.
         = integral (lebesgue_vec m)
             (fun y => integral (lebesgue_vec n) (fun x => f (vec_append (x, y)))).
     Proof.
+      pose proof (ismeasure_lebesgue_vec n). pose proof (ismeasure_lebesgue_vec m).
       exact (integral_vec_split
-             @ (fubini_r (lebesgue_vec n) (exhaustion_lebesgue_vec n) (lebesgue_vec m)
+             @ (fubini_r (HasTrChoice0 := HasTrChoice0) (lebesgue_vec n)
+                  (exhaustion_lebesgue_vec n) (lebesgue_vec m)
                   (exhaustion_lebesgue_vec m) (fun p => f (vec_append p)))^).
     Qed.
 
@@ -220,16 +233,18 @@ End IteratedVecSplit.
 (** * 4. Examples *)
 
 (** A section of a box in [R]³ split as [R]¹ × [R]², over [R]². *)
-Example measurable_vec_box_section `{Univalence} `{ExcludedMiddle}
+Example measurable_vec_box_section
   (a b : Fin 3 -> R) (x : Fin 1 -> R)
   : is_measurable (fun y : Fin 2 -> R => vec_box a b (vec_append (x, y)))
   := measurable_vec_section_l 1 2 _ (measurable_vec_box 3 a b) x.
 
 (** The integral of a non-negative map over [R]³, as [R]¹ outside and
     [R]² inside. *)
-Example lintegral_vec_split_3 `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat}
+Example lintegral_vec_split_3 `{HasTrChoice 0 nat}
   (f : (Fin 3 -> R) -> ennreal) `{!IsMeasurableMap f}
   : lintegral (lebesgue_vec 3) f
     = lintegral (lebesgue_vec 1)
         (fun x => lintegral (lebesgue_vec 2) (fun y => f (vec_append (x, y))))
   := lintegral_lebesgue_vec_split_l 1 2 f.
+
+End Classical.

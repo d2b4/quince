@@ -135,10 +135,10 @@ Section AlphaBeta.
   Lemma step_adapted : IsAdapted F (fun n x => (1 - alpha n x) * W n x).
   Proof.
     intros n. pose proof (ma n) as m1. pose proof (mW n) as m2.
-    exact (measurable_real_mult (H1 := F n) _ _
-             (IsMeasurableMap0 := measurable_real_plus (H1 := F n) _ _
-                (IsMeasurableMap0 := measurable_real_const (H1 := F n) 1)
-                (IsMeasurableMap1 := measurable_real_opp (H1 := F n) _))).
+    exact (measurable_real_mult (H := F n) _ _
+             (IsMeasurableMap0 := measurable_real_plus (H := F n) _ _
+                (IsMeasurableMap0 := measurable_real_const (H := F n) 1)
+                (IsMeasurableMap1 := measurable_real_opp (H := F n) _))).
   Qed.
 
   Lemma step_bound (n : nat)

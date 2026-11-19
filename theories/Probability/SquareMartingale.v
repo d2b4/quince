@@ -65,8 +65,8 @@ Section SquareMartingale.
   Lemma measurable_psum (n : nat) : @IsMeasurableMap X R (F n) _ (psum n).
   Proof.
     induction n as [| n IH].
-    - exact (measurable_real_const (H1 := F 0%nat) 0).
-    - exact (measurable_real_plus (H1 := F (S n)) (psum n) (Z n)
+    - exact (measurable_real_const (H := F 0%nat) 0).
+    - exact (measurable_real_plus (H := F (S n)) (psum n) (Z n)
                (IsMeasurableMap0 := measurable_filtration_le F n (S n) (leq_succ_r (leq_refl n)) _ IH)
                (IsMeasurableMap1 := mZ n)).
   Qed.
@@ -105,7 +105,7 @@ Section SquareMartingale.
       exact (integrable_of_islp P 2 ltac:(linarith) (psum n)).
     - intros n A a. pose proof (filtration_sub n A a) as mA.
       pose proof (islp_rind (pmeasure P) A mA (of_real_ne_infty (P A))) as lA.
-      pose proof (horth n (rind A) lA (measurable_rind (H1 := F n) A a)) as e0. clear horth mZ.
+      pose proof (horth n (rind A) lA (measurable_rind (H := F n) A a)) as e0. clear horth mZ.
       unfold sint. unfold l2_inner in e0.
       refine (_ @ ap (fun t => integral (pmeasure P) (fun x => psum n x * rind A x) + t) e0 @ _).
       + refine (_ @ integral_plus (pmeasure P) (fun x => psum n x * rind A x)

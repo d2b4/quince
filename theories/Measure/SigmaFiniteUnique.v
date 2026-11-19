@@ -20,6 +20,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations HPropLattice Subsets Projective.
 From Quince.Reals Require Import Axioms.
@@ -28,9 +29,14 @@ From Quince.Measure Require Import SigmaAlgebra SigmaGenerated PiLambda FiniteMe
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 Section SigmaFiniteUnique.
 
-  Context `{Univalence} `{ExcludedMiddle} {X : Type} `{IsSigmaAlgebra X}.
+  Context {X : Type} `{IsSigmaAlgebra X}.
 
   (** * 1. Uniqueness *)
 
@@ -79,3 +85,5 @@ Section SigmaFiniteUnique.
   Qed.
 
 End SigmaFiniteUnique.
+
+End Classical.

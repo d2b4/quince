@@ -26,6 +26,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Subsets CRingTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle Pow
@@ -36,6 +37,11 @@ From Quince.Measure Require Import ExtendedArith SigmaAlgebra MeasurableMap Bore
   IntegralLinear LpIntegrable L2Inner MeasurePlus VonNeumann SimpleFunction.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 #[local] Existing Instance measurable_R.
 
@@ -62,7 +68,7 @@ Qed.
 
 Section Measurable.
 
-  Context `{Univalence} `{ExcludedMiddle} {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}.
+  Context {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}.
 
   Lemma measurable_pow_map (f : X -> R) `{!IsMeasurableMap f} (n : nat)
     : IsMeasurableMap (fun x => pow (f x) n).
@@ -89,7 +95,7 @@ End Measurable.
 
 Section Decomposition.
 
-  Context `{Univalence} `{ExcludedMiddle} {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
+  Context {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
     (mu nu : (X -> HProp) -> ennreal) `{!IsMeasure mu} `{!IsMeasure nu}
     (hmu : mu ⊤ <> infty) (hnu : nu ⊤ <> infty).
 
@@ -226,3 +232,5 @@ Proof. change (0 + pow 0 0 = 1). rewrite pow_0. cring_paths. Qed.
 Example test_bound_at_zero (n : nat)
   : sum_f_R0 (fun i => pow 0 i) n ≤ sum_f_R0 (fun i => pow 1 i) n
   := sum_pow_le 0 n (Rle_refl 0) (Rlt_le_incl _ _ Rlt_0_1).
+
+End Classical.

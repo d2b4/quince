@@ -11,6 +11,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders
  HPropLattice CompleteLattice Subsets.
@@ -21,11 +22,16 @@ From Quince.Measure Require Import SigmaAlgebra Borel MeasurableMap MeasurableRe
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 #[local] Existing Instance measurable_R.
 
 Section Limit.
 
-  Context `{Univalence} `{ExcludedMiddle} {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}.
+  Context {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}.
 
   Theorem measurable_real_lim (u : nat -> X -> R) (hu : forall n, IsMeasurableMap (u n))
     (f : X -> R) (c : forall x, Un_cv (fun n => u n x) (f x)) : IsMeasurableMap f.
@@ -54,3 +60,5 @@ Section Limit.
   Qed.
 
 End Limit.
+
+End Classical.

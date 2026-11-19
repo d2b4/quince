@@ -35,11 +35,17 @@
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core Universes.TruncType ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations HPropLattice CompleteLattice Subsets.
 From Quince.Measure Require Import SigmaAlgebra FiniteMeasure DisjointDifferences.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. π-systems and λ-systems *)
 
@@ -75,7 +81,7 @@ Proof.
   - intros U mU _. exact (measurable_sup U mU).
 Qed.
 
-Global Instance ispisystem_sigma `{Univalence} `{ExcludedMiddle} {X : Type} `{IsSigmaAlgebra X}
+Global Instance ispisystem_sigma {X : Type} `{IsSigmaAlgebra X}
   : IsPiSystem (@is_measurable X _)
   := measurable_meet.
 
@@ -90,7 +96,7 @@ Global Instance ispisystem_sigma `{Univalence} `{ExcludedMiddle} {X : Type} `{Is
 
 Section Lambda.
 
-  Context `{Univalence} {X : Type} (L : (X -> HProp) -> Type) `{!IsLambdaSystem L}.
+  Context {X : Type} (L : (X -> HProp) -> Type) `{!IsLambdaSystem L}.
 
   Lemma lambda_ext (U V : X -> HProp) (lU : L U) (p : subset U V) (q : subset V U) : L V.
   Proof. exact (transport L (path_subset U V p q) lU). Qed.
@@ -112,7 +118,6 @@ Section Lambda.
     intros [|[|n]]; [exact lU | exact lV | exact lambda_bot].
   Qed.
 
-  Context `{ExcludedMiddle}.
 
   Definition islambdasystem_meet_l (A : X -> HProp) (lA : L A)
     : IsLambdaSystem (fun V => L (A ⊓ V)).
@@ -142,7 +147,7 @@ End Lambda.
 
 Section PiLambda.
 
-  Context `{Univalence} `{ExcludedMiddle} {X : Type} (L : (X -> HProp) -> Type)
+  Context {X : Type} (L : (X -> HProp) -> Type)
     `{!IsPiSystem L} `{!IsLambdaSystem L}.
 
   (** The union of two members is the complement of the intersection of
@@ -184,11 +189,13 @@ Section PiLambda.
 
 End PiLambda.
 
-Example issigmaalgebra_pi_lambda_bot `{Univalence} `{ExcludedMiddle} {X : Type}
+Example issigmaalgebra_pi_lambda_bot {X : Type}
   (L : (X -> HProp) -> Type) `{!IsPiSystem L} `{!IsLambdaSystem L}
   : @measurable_bot X L (issigmaalgebra_pi_lambda L) = lambda_bot L := idpath.
 
-Example islambdasystem_meet_l_top `{Univalence} `{ExcludedMiddle} {X : Type}
+Example islambdasystem_meet_l_top {X : Type}
   (L : (X -> HProp) -> Type) `{!IsLambdaSystem L} (A : X -> HProp) (lA : L A)
   : @lambda_top X _ (islambdasystem_meet_l L A lA)
     = lambda_ext L A _ lA (fun x a => (a, tt)) (fun x => fst) := idpath.
+
+End Classical.

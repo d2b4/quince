@@ -100,10 +100,10 @@ Section UpcrossingStates.
   Proof.
     constructor.
     - intros n. pose proof (process_adapted mu F (Y := Y) n) as m.
-      pose proof (measurable_real_plus (H1 := F n) (Y n) (fun _ => - a)
-                    (IsMeasurableMap1 := measurable_real_const (H1 := F n) (- a))).
-      exact (measurable_real_max (H1 := F n) (fun x => Y n x - a) (fun _ => 0)
-               (IsMeasurableMap1 := measurable_real_const (H1 := F n) 0)).
+      pose proof (measurable_real_plus (H := F n) (Y n) (fun _ => - a)
+                    (IsMeasurableMap1 := measurable_real_const (H := F n) (- a))).
+      exact (measurable_real_max (H := F n) (fun x => Y n x - a) (fun _ => 0)
+               (IsMeasurableMap1 := measurable_real_const (H := F n) 0)).
     - intros n. pose proof (integrable_const_fin (- a)).
       pose proof (integrable_plus mu (Y n) (fun _ => - a)) as i.
       assert (mA : @IsMeasurableMap X R _ measurable_R (Y n))

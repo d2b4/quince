@@ -29,6 +29,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types ExcludedMiddle.
 From Quince.Hierarchy Require Import Notations.
 From Quince.Reals Require Import Axioms.
@@ -36,6 +37,11 @@ From Quince.Measure Require Import ExtendedReal ExtendedSeries SigmaAlgebra Meas
   MeasurableReal MeasurableExtended Measure Integral Integrable IntegralScaling.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. The extended real line *)
 
@@ -92,7 +98,6 @@ Global Instance measurable_efin : IsMeasurableMap efin := measurable_to_image ef
 
 Section Parts.
 
-  Context `{Univalence} `{ExcludedMiddle}.
 
   Global Instance measurable_epos : IsMeasurableMap epos.
   Proof.
@@ -110,7 +115,7 @@ End Parts.
 
 Section EIntegral.
 
-  Context `{Univalence} `{ExcludedMiddle} {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
+  Context {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
     (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu}.
 
   (** [∫ f⁺] or [∫ f⁻] finite, Axler's condition for [∫ f]. *)
@@ -144,13 +149,15 @@ Example ediff_infty_fin (x : nonneg_real) : ediff infty (inl x) = epinf := idpat
 Example measurable_ereal_at (V : ereal -> HProp)
   : measurable_ereal V = measurable_R (fun x => V (efin x)) := idpath.
 
-Example has_eintegral_at `{Univalence} `{ExcludedMiddle} {X : Type} `{Measurable X}
+Example has_eintegral_at {X : Type} `{Measurable X}
   (mu : (X -> HProp) -> ennreal) (f : X -> ereal)
   : has_eintegral mu f
     = ((lintegral mu (fun x => epos (f x)) <> infty)
        + (lintegral mu (fun x => eneg (f x)) <> infty)) := idpath.
 
-Example eintegral_at `{Univalence} `{ExcludedMiddle} {X : Type} `{Measurable X}
+Example eintegral_at {X : Type} `{Measurable X}
   (mu : (X -> HProp) -> ennreal) (f : X -> ereal)
   : eintegral mu f
     = ediff (lintegral mu (fun x => epos (f x))) (lintegral mu (fun x => eneg (f x))) := idpath.
+
+End Classical.

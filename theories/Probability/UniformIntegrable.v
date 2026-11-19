@@ -254,8 +254,8 @@ Section UniformIntegrable.
     Theorem tail_int_cond_exp_le (M : R) (hM : 0 ≤ M)
       : tail_int g M ≤ integral mu (fun x => Rabs (f x) * rind (tail_set g M) x).
     Proof.
-      pose proof (hg _ (measurable_real_gt (H1 := G) g M)) as ep.
-      pose proof (hg _ (measurable_real_lt (H1 := G) g (- M))) as en.
+      pose proof (hg _ (measurable_real_gt (H := G) g M)) as ep.
+      pose proof (hg _ (measurable_real_lt (H := G) g (- M))) as en.
       pose proof (measurable_real_gt g M) as mp. pose proof (measurable_real_lt g (- M)) as mn.
       pose proof (integrable_mult_rind mu g _ mp). pose proof (integrable_mult_rind mu g _ mn).
       pose proof (integrable_mult_rind mu f _ mp). pose proof (integrable_mult_rind mu f _ mn).

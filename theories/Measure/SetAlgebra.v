@@ -32,6 +32,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core Universes.TruncType ExcludedMiddle
   Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders RangeSum HPropLattice
@@ -40,6 +41,11 @@ From Quince.Measure Require Import SigmaAlgebra FiniteMeasure ExtendedReal Exten
   ExtendedSeries Measure DisjointDifferences MeasureLimits.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Algebras of sets *)
 
@@ -56,7 +62,7 @@ Global Instance issetalgebra_all {X : Type} : IsSetAlgebra (fun _ : X -> HProp =
 Example setalg_join_all {X : Type} (U V : X -> HProp)
   : setalg_join (A := fun _ : X -> HProp => Unit) U V tt tt = tt := idpath.
 
-Global Instance issetalgebra_sigma `{Univalence} {X : Type} `{IsSigmaAlgebra X}
+Global Instance issetalgebra_sigma {X : Type} `{IsSigmaAlgebra X}
   : IsSetAlgebra (@is_measurable X _).
 Proof.
   snapply Build_IsSetAlgebra.
@@ -81,7 +87,6 @@ Section Laws.
   Lemma setalg_seq_two (U V : X -> HProp) (aU : A U) (aV : A V) (n : nat) : A (seq_two U V n).
   Proof. destruct n as [|[|n]]; [exact aU | exact aV | exact setalg_bot]. Qed.
 
-  Context `{Univalence}.
 
   Lemma setalg_ext (U V : X -> HProp) (p : subset U V) (q : subset V U) (aU : A U) : A V.
   Proof. exact (transport A (path_subset U V p q) aU). Qed.
@@ -90,7 +95,6 @@ Section Laws.
     : A (union_upto F n).
   Proof. induction n as [| n IH]; [exact (aF 0%nat) | exact (setalg_join _ _ IH (aF _))]. Qed.
 
-  Context `{ExcludedMiddle}.
 
   Lemma setalg_meet (U V : X -> HProp) (aU : A U) (aV : A V) : A (U ⊓ V).
   Proof.
@@ -141,7 +145,7 @@ Example premeasure_zero_at {X : Type} (U : X -> HProp)
 Section PreMeasure.
 
   Context {X : Type} (A : (X -> HProp) -> Type) `{!IsSetAlgebra A}
-    (mu0 : (X -> HProp) -> ennreal) `{!IsPreMeasure A mu0} `{Univalence}.
+    (mu0 : (X -> HProp) -> ennreal) `{!IsPreMeasure A mu0}.
 
   (** * 4. Finite additivity and monotonicity *)
 
@@ -160,7 +164,6 @@ Section PreMeasure.
     - exact (ap (fun w => w + mu0 V) (ennreal_plus_zero_l _)).
   Qed.
 
-  Context `{ExcludedMiddle}.
 
   Lemma premeasure_split (T B : X -> HProp) (aT : A T) (aB : A B)
     : mu0 T = mu0 (T ⊓ B) + mu0 (T ⊓ complement B).
@@ -212,3 +215,5 @@ Section PreMeasure.
   Qed.
 
 End PreMeasure.
+
+End Classical.

@@ -45,8 +45,8 @@ Section GaussPlane.
     (mh1 mh2 : IsMeasurableMap h) `{!IsMeasurableMap g} (e : R)
     : IsMeasurableMap (fun p : R * R => h (fst p) * (h (fst p - e * snd p) * g (snd p))).
   Proof.
-    pose proof (@measurable_fst R R _ _ _ _) as a.
-    pose proof (@measurable_snd R R _ _ _ _) as b.
+    pose proof (measurable_fst (X := R) (Y := R)) as a.
+    pose proof (measurable_snd (X := R) (Y := R)) as b.
     pose proof (measurable_real_scal e (@snd R R)) as c.
     pose proof (measurable_real_opp (fun p : R * R => e * snd p)) as d.
     pose proof (measurable_real_plus (@fst R R) (fun p : R * R => - (e * snd p))) as s.

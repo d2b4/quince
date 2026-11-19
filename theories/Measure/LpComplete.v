@@ -31,6 +31,7 @@
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders RangeSum CRingTactic.
 From Quince.Combinatorics Require Import BoundedSearch.
@@ -41,6 +42,11 @@ From Quince.Measure Require Import SigmaAlgebra ExtendedReal Measure LpIntegrabl
   LpTelescope.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Geometric gaps *)
 
@@ -85,7 +91,7 @@ Qed.
 
 Section Cauchy.
 
-  Context `{Univalence} `{ExcludedMiddle} {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
+  Context {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
     (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu} (p : R) (hp : 1 ≤ p)
     (F : nat -> X -> R) `{hF : forall n, IsLp mu p (F n)}.
 
@@ -139,3 +145,5 @@ Section Cauchy.
   Qed.
 
 End Cauchy.
+
+End Classical.

@@ -18,6 +18,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Orders.
 From Quince.Reals Require Import Axioms Derived Order Inequalities MinMax.
@@ -27,12 +28,16 @@ From Quince.Measure Require Import ExtendedArith SigmaAlgebra Borel MeasurableMa
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance measurable_ennreal.
 
 Section Supremum.
 
-  Context `{Univalence} `{ExcludedMiddle}.
 
   (** * 1. The supremum of the approximants *)
 
@@ -80,3 +85,5 @@ Section Supremum.
 
 
 End Supremum.
+
+End Classical.

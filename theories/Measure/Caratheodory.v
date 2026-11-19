@@ -29,6 +29,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core Universes.TruncType ExcludedMiddle
   Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders RangeSum HPropLattice
@@ -36,6 +37,11 @@ From Quince.Hierarchy Require Import Operations Notations Orders RangeSum HPropL
 From Quince.Measure Require Import SigmaAlgebra ExtendedReal ExtendedSup ExtendedSeries.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Outer measures *)
 
@@ -62,7 +68,7 @@ Section Outer.
 
   (** * 2. Finite subadditivity *)
 
-  Theorem outer_join_le `{Univalence} (A B : X -> HProp) : nu (A ⊔ B) ≤ nu A + nu B.
+  Theorem outer_join_le (A B : X -> HProp) : nu (A ⊔ B) ≤ nu A + nu B.
   Proof.
     assert (z : forall k, (2 <= k)%nat -> nu (seq_two A B k) = 0).
     { intros [| [| k]] p; [destruct (not_lt_zero_r _ p) | destruct (not_lt_zero_r _ (leq_pred' p))
@@ -72,7 +78,7 @@ Section Outer.
     exact (transport (fun w => w + nu B ≤ _) (ennreal_plus_zero_l _)^ (reflexivity _)).
   Qed.
 
-  Corollary outer_le_join `{Univalence} (A B C : X -> HProp) (p : subset A (B ⊔ C))
+  Corollary outer_le_join (A B C : X -> HProp) (p : subset A (B ⊔ C))
     : nu A ≤ nu B + nu C.
   Proof. exact (transitivity (outer_mono _ _ p) (outer_join_le B C)). Qed.
 
@@ -85,7 +91,6 @@ Section Outer.
     : caratheodory E = forall A : X -> HProp, nu A = nu (A ⊓ E) + nu (A ⊓ complement E)
     := idpath.
 
-  Context `{Univalence} `{ExcludedMiddle}.
 
   Lemma outer_split_le (A E : X -> HProp) : nu A ≤ nu (A ⊓ E) + nu (A ⊓ complement E).
   Proof.
@@ -155,3 +160,5 @@ Section Outer.
   Qed.
 
 End Outer.
+
+End Classical.

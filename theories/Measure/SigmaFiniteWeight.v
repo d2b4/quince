@@ -25,6 +25,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Subsets RangeSum CRingTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Pow.
@@ -36,6 +37,11 @@ From Quince.Measure Require Import ExtendedArith SigmaAlgebra MeasurableMap Bore
   MeasurableExtended.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 #[local] Existing Instance measurable_ennreal.
 #[local] Existing Instance measurable_R.
@@ -84,7 +90,7 @@ Qed.
 
 Section Weight.
 
-  Context `{Univalence} `{ExcludedMiddle} {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
+  Context {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
     (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu} (em : Exhaustion mu).
 
   (** * 2. The piece of a point *)
@@ -220,3 +226,5 @@ Example sf_half_sum_zero : sum_range sf_half 0 = 0 := idpath.
 
 Example sf_half_zero_le : sf_half 0 ≤ 1.
 Proof. pose proof (sf_half_sum_le 1) as h. change (0 + sf_half 0 ≤ 1) in h. linarith. Qed.
+
+End Classical.

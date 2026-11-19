@@ -94,7 +94,7 @@ Section Truncation.
        end.
 
   Lemma measurable_rind_below (k t : nat) : @IsMeasurableMap X R (F t) _ (rind (E k t)).
-  Proof. exact (measurable_rind (H1 := F t) _ (below_mem F B mB (INR k) t)). Qed.
+  Proof. exact (measurable_rind (H := F t) _ (below_mem F B mB (INR k) t)). Qed.
 
   Local Instance measurable_w (n : nat) : IsMeasurableMap (w n) := _.
 
@@ -106,7 +106,7 @@ Section Truncation.
 
   Lemma measurable_trunc_noise (k t : nat) : @IsMeasurableMap X R (F (S t)) _ (trunc_noise k t).
   Proof.
-    exact (measurable_real_mult (H1 := F (S t)) _ _ (IsMeasurableMap0 := mw t)
+    exact (measurable_real_mult (H := F (S t)) _ _ (IsMeasurableMap0 := mw t)
              (IsMeasurableMap1 := measurable_filtration_le F t (S t) (leq_succ_r (leq_refl t)) _
                                     (measurable_rind_below k t))).
   Qed.
@@ -133,7 +133,7 @@ Section Truncation.
     destruct (hv t) as [g [[mg pg] hg]].
     pose proof (below_mem F B mB (INR k) t) as mE.
     exists (fun x => g x * indicator (E k t) x). split; [split |].
-    - exact (measurable_mult_indicator (H1 := F t) (IsSigmaAlgebra0 := filtration_sigma t) g
+    - exact (measurable_mult_indicator (H := F t) (IsSigmaAlgebra0 := filtration_sigma t) g
                (IsMeasurableMap0 := mg) _ mE).
     - intros A gA.
       assert (e1 : forall x, g x * indicator (E k t) x * indicator A x = g x * indicator (E k t ⊓ A) x).
@@ -232,7 +232,7 @@ Theorem tsitsiklis_lemma1_alt `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 na
 Proof.
   pose (B := fun n x => to_real ((hv n).1 x)).
   assert (mB : IsAdapted F B).
-  { intros n. exact (measurable_to_real (H1 := F n) (IsSigmaAlgebra0 := filtration_sigma n) _
+  { intros n. exact (measurable_to_real (H := F n) (IsSigmaAlgebra0 := filtration_sigma n) _
                        (IsMeasurableMap0 := fst (fst (hv n).2))). }
   refine (tsitsiklis_lemma1_random P F W w alpha beta B m0 mw ma mb mB ha0 ha1 hb0 hb1 hce (fun n => _) _ ha
             hrec A hA).

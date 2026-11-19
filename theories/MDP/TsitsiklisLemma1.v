@@ -70,12 +70,12 @@ Section Adapted.
     pose proof (measurable_filtration_le F n (S n) (leq_succ_r (leq_refl n)) _ (ma n)).
     pose proof (measurable_filtration_le F n (S n) (leq_succ_r (leq_refl n)) _ (mb n)).
     pose proof (mu n).
-    exact (measurable_real_plus (H1 := F (S n)) _ _
-             (IsMeasurableMap0 := measurable_real_mult (H1 := F (S n)) _ _
-                (IsMeasurableMap0 := measurable_real_plus (H1 := F (S n)) _ _
-                   (IsMeasurableMap0 := measurable_real_const (H1 := F (S n)) 1)
-                   (IsMeasurableMap1 := measurable_real_opp (H1 := F (S n)) _)))
-             (IsMeasurableMap1 := measurable_real_mult (H1 := F (S n)) _ _)).
+    exact (measurable_real_plus (H := F (S n)) _ _
+             (IsMeasurableMap0 := measurable_real_mult (H := F (S n)) _ _
+                (IsMeasurableMap0 := measurable_real_plus (H := F (S n)) _ _
+                   (IsMeasurableMap0 := measurable_real_const (H := F (S n)) 1)
+                   (IsMeasurableMap1 := measurable_real_opp (H := F (S n)) _)))
+             (IsMeasurableMap1 := measurable_real_mult (H := F (S n)) _ _)).
   Qed.
 End Adapted.
 

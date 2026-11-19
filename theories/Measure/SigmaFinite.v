@@ -22,6 +22,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations BoundedLattice Orders HPropLattice Subsets.
 From Quince.Reals Require Import Axioms Derived Order.
@@ -29,6 +30,11 @@ From Quince.Measure Require Import SigmaAlgebra FiniteMeasure DisjointDifference
   ExtendedSup ExtendedScaling Measure MeasureLimits.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Products with a supremum *)
 
@@ -41,7 +47,7 @@ Proof.
     rewrite (path_ishprop hx (Rlt_le_incl _ _ l)). exact (mult_fin_infty x l).
 Qed.
 
-Lemma sup_seq_mult_r `{Funext} `{ExcludedMiddle} (u : nat -> ennreal) (c : ennreal)
+Lemma sup_seq_mult_r `{Funext} (u : nat -> ennreal) (c : ennreal)
   : sup_seq (fun k => u k * c) = sup_seq u * c.
 Proof.
   destruct c as [c | []].
@@ -64,7 +70,7 @@ Qed.
 
 Section Restriction.
 
-  Context `{Univalence} `{ExcludedMiddle} {X : Type} `{IsSigmaAlgebra X}
+  Context {X : Type} `{IsSigmaAlgebra X}
     (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu}.
 
   (** * 2. Restrictions *)
@@ -118,7 +124,7 @@ Section Restriction.
 
 End Restriction.
 
-Record Exhaustion `{Univalence} {X : Type} `{IsSigmaAlgebra X}
+Record Exhaustion {X : Type} `{IsSigmaAlgebra X}
   (mu : (X -> HProp) -> ennreal) := {
   exh_set : nat -> X -> HProp ;
   exh_measurable : forall k, is_measurable (exh_set k) ;
@@ -126,14 +132,14 @@ Record Exhaustion `{Univalence} {X : Type} `{IsSigmaAlgebra X}
   exh_cover : forall x, merely {k : nat & exh_set k x} ;
   exh_finite : forall k, mu (exh_set k) <> infty }.
 
-Arguments exh_set {_ X _ _ mu} _ _.
-Arguments exh_measurable {_ X _ _ mu} _ _.
-Arguments exh_increasing {_ X _ _ mu} _ _.
-Arguments exh_cover {_ X _ _ mu} _ _.
-Arguments exh_finite {_ X _ _ mu} _ _.
+#[global] Arguments exh_set {X _ _ mu} _ _.
+#[global] Arguments exh_measurable {X _ _ mu} _ _.
+#[global] Arguments exh_increasing {X _ _ mu} _ _.
+#[global] Arguments exh_cover {X _ _ mu} _ _.
+#[global] Arguments exh_finite {X _ _ mu} _ _.
 
 (** A finite measure is σ-finite, by the constant exhaustion. *)
-Definition exhaustion_finite `{Univalence} {X : Type} `{IsSigmaAlgebra X}
+Definition exhaustion_finite {X : Type} `{IsSigmaAlgebra X}
   (mu : (X -> HProp) -> ennreal) (htop : mu ⊤ <> infty)
   : Exhaustion mu
   := {| exh_set := fun _ => ⊤ ;
@@ -142,6 +148,8 @@ Definition exhaustion_finite `{Univalence} {X : Type} `{IsSigmaAlgebra X}
         exh_cover := fun x => tr (O; tt) ;
         exh_finite := fun _ => htop |}.
 
-Example exhaustion_finite_set `{Univalence} {X : Type} `{IsSigmaAlgebra X}
+Example exhaustion_finite_set {X : Type} `{IsSigmaAlgebra X}
   (mu : (X -> HProp) -> ennreal) (htop : mu ⊤ <> infty) (k : nat)
   : exh_set (exhaustion_finite mu htop) k = ⊤ := idpath.
+
+End Classical.

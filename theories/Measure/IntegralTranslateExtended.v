@@ -24,6 +24,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types ExcludedMiddle.
 From Quince.Hierarchy Require Import Notations Projective.
 From Quince.Reals Require Import Axioms.
@@ -32,6 +33,11 @@ From Quince.Measure Require Import MeasurableMap Borel MeasurableExtended Integr
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 #[local] Existing Instance measurable_ennreal.
@@ -39,7 +45,7 @@ Local Open Scope hierarchy_scope.
 
 Section TranslateExtended.
 
-  Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat}.
+  Context `{HasTrChoice 0 nat}.
 
   (** * 1. Functions into [[-∞, ∞]] *)
 
@@ -79,7 +85,9 @@ End TranslateExtended.
 (** * 2. Examples *)
 
 (** At [t = 0]. *)
-Example eintegral_translate_zero `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat}
+Example eintegral_translate_zero `{HasTrChoice 0 nat}
   (f : R -> ereal) `{!IsMeasurableMap f}
   : eintegral lebesgue (fun x => f (x - 0)) = eintegral lebesgue f
   := eintegral_translate 0 f.
+
+End Classical.

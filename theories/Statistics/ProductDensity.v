@@ -101,7 +101,7 @@ Section ProductDensity.
       pose proof (ismeasure_lebesgue_vec n).
       pose proof (ismeasure_prod_measure_sf (lebesgue_vec n) lebesgue exhaustion_lebesgue).
       pose proof (measurable_vec_snoc n).
-      refine (lintegral_pushforward (H1 := measurable_prod) vec_snoc
+      refine (lintegral_pushforward (H := measurable_prod) vec_snoc
                 (prod_measure (lebesgue_vec n) lebesgue) _ @ _).
       pose (c := fun y => vec_density f n y * rind (vec_box (vec_init a) (vec_init b)) y).
       pose (k := fun t => f n t * rind I t).
@@ -116,8 +116,8 @@ Section ProductDensity.
       pose proof (measurable_vec_density f hd n).
       pose proof (measurable_rind (vec_box (vec_init a) (vec_init b)) (measurable_vec_box _ _ _)).
       pose proof (measurable_real_mult (vec_density f n) (rind (vec_box (vec_init a) (vec_init b)))).
-      pose proof (@measurable_fst (Fin n -> R) R _ _ _ _).
-      pose proof (@measurable_snd (Fin n -> R) R _ _ _ _).
+      pose proof (measurable_fst (X := (Fin n -> R)) (Y := R)).
+      pose proof (measurable_snd (X := (Fin n -> R)) (Y := R)).
       pose proof (measurable_compose (@fst (Fin n -> R) R) c).
       pose proof (measurable_compose (@snd (Fin n -> R) R) k).
       pose proof (measurable_real_mult (c o fst) (k o snd)).

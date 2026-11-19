@@ -20,6 +20,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core Universes.TruncType
   ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import List ListTheory Operations Notations
@@ -32,6 +33,11 @@ From Quince.Measure Require Import IntervalLength OuterMeasure.
 
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 #[local] Existing Instance open_R.
 
@@ -102,7 +108,7 @@ Proof.
     change ((b - a) + (e + e) + (a - a) = (b - a) + (e + e)). cring_paths.
 Qed.
 
-Theorem outer_measure_interval `{ExcludedMiddle} `{Funext} (a b : R) (p : a ≤ b)
+Theorem outer_measure_interval `{Funext} (a b : R) (p : a ≤ b)
   : is_outer_measure (closed_interval a b) (b - a).
 Proof.
   split.
@@ -130,3 +136,5 @@ Proof.
       exact (Rlt_le_trans _ _ _ lo ax, Rle_lt_trans _ _ _ xb hi).
     + intro N. right. refine (sum_wide_cover a b e N @ _). exact (ap _ (Rhalf_sum eps)).
 Qed.
+
+End Classical.

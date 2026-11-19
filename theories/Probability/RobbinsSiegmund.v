@@ -83,8 +83,8 @@ Section RobbinsSiegmund.
   Lemma measurable_zsum (t : nat) : @IsMeasurableMap X R (F t) _ (rs_zsum t).
   Proof.
     induction t as [| t IH].
-    - exact (measurable_real_const (H1 := F 0%nat) 0).
-    - exact (measurable_real_plus (H1 := F (S t)) (rs_zsum t) (Z t)
+    - exact (measurable_real_const (H := F 0%nat) 0).
+    - exact (measurable_real_plus (H := F (S t)) (rs_zsum t) (Z t)
                (IsMeasurableMap0 := measurable_filtration_le F t (S t) (leq_succ_r (leq_refl t)) _ IH)
                (IsMeasurableMap1 := measurable_filtration_le F t (S t) (leq_succ_r (leq_refl t)) _
                                       (process_adapted mu F (Y := Z) t))).
@@ -97,12 +97,12 @@ Section RobbinsSiegmund.
   Proof.
     constructor.
     - intros t.
-      pose proof (measurable_real_opp (H1 := F t) (IsMeasurableMap0 := process_adapted mu F (Y := V) t) (V t)).
-      pose proof (measurable_real_opp (H1 := F t) (IsMeasurableMap0 := measurable_zsum t)
+      pose proof (measurable_real_opp (H := F t) (IsMeasurableMap0 := process_adapted mu F (Y := V) t) (V t)).
+      pose proof (measurable_real_opp (H := F t) (IsMeasurableMap0 := measurable_zsum t)
                     (rs_zsum t)).
-      exact (measurable_real_plus (H1 := F t) _ _
-               (IsMeasurableMap0 := measurable_real_plus (H1 := F t) _ _
-                                      (IsMeasurableMap0 := measurable_real_const (H1 := F t) _))).
+      exact (measurable_real_plus (H := F t) _ _
+               (IsMeasurableMap0 := measurable_real_plus (H := F t) _ _
+                                      (IsMeasurableMap0 := measurable_real_const (H := F t) _))).
     - intros t. unfold rs_sub. exact _.
   Qed.
 

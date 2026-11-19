@@ -25,6 +25,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders OrderedRing RangeSum CRingTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Archimedean.
@@ -36,6 +37,11 @@ From Quince.Measure Require Import ExtendedReal ExtendedSeries ExtendedArith Ext
   ExtendedScaling.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Steps *)
 
@@ -218,7 +224,7 @@ Proof.
 Qed.
 
 (** [a] is the supremum of its dyadic steps, in [ennreal]. *)
-Theorem le_sup_dyadic_step `{Funext} `{ExcludedMiddle} (a : R) (ha : 0 ≤ a)
+Theorem le_sup_dyadic_step `{Funext} (a : R) (ha : 0 ≤ a)
   : of_real a ≤ sup_seq (fun m => of_real (dyadic_step m a)).
 Proof.
   apply le_of_frac. intros k.
@@ -245,3 +251,5 @@ Example step_sum_one (m : nat) (a : R)
   : step_sum m a 1 = 0 + half_pow m * level_step (dyadic 1 m) a := idpath.
 
 Example dyadic_step_zero (a : R) : dyadic_step 0 a = step_sum 0 a 1 := idpath.
+
+End Classical.

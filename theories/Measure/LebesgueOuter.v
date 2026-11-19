@@ -24,6 +24,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core Universes.TruncType ExcludedMiddle
   Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders Ring Monoid RangeSum
@@ -35,6 +36,11 @@ From Quince.Measure Require Import IntervalLength OuterMeasure ExtendedReal Exte
   ExtendedSeries Caratheodory.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Finite values and outer bounds *)
 
@@ -50,7 +56,7 @@ Example ennreal_finite_at (x y : R) (hx : 0 ≤ x) (hy : 0 ≤ y) (p : x ≤ y)
 
 Section Subadditive.
 
-  Context `{Funext} `{ExcludedMiddle}.
+  Context `{Funext}.
 
   Lemma lebesgue_outer_le_fin (A : R -> HProp) (T : R) (hT : 0 ≤ T)
     (h : forall eps, 0 < eps -> outer_bound A (T + eps))
@@ -146,3 +152,5 @@ Section Subadditive.
   Qed.
 
 End Subadditive.
+
+End Classical.

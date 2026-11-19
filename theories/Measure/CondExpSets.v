@@ -27,6 +27,7 @@
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle
   Colimits.Quotient.
 From Quince.Hierarchy Require Import Operations Notations Orders Monoid OrderedRing HPropLattice
@@ -41,11 +42,16 @@ From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 #[local] Existing Instance measurable_R.
 
 Section CondExpSets.
 
-  Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} {X : Type} `{Measurable X}
+  Context `{HasTrChoice 0 nat} {X : Type} `{Measurable X}
     `{!IsSigmaAlgebra X} (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu}
     (hfin : forall U, mu U <> infty)
     (G : (X -> HProp) -> Type) (sG : @IsSigmaAlgebra X G) (sub : forall U, G U -> is_measurable U).
@@ -87,7 +93,7 @@ Section CondExpSets.
   Lemma l2_sub_rind (A : X -> HProp) (gA : G A) : l2_sub mu G (lp_class mu 2 (lpf_rind A (sub A gA))).
   Proof.
     apply (snd (l2_sub_iff mu G _)).
-    exact (tr (lpf_rind A (sub A gA); (measurable_rind (H1 := G) A gA, idpath))).
+    exact (tr (lpf_rind A (sub A gA); (measurable_rind (H := G) A gA, idpath))).
   Qed.
 
   Theorem cond_exp_set (u : Lp mu 2) (A : X -> HProp) (gA : G A)
@@ -129,7 +135,7 @@ Section CondExpSets.
                l2_qinner mu (lp_class mu 2 (lpf_neg mu 2 h)) (lp_class mu 2 (lpf_rind A (sub A gA))) = 0).
     { intros A gA. change (l2_qinner mu (- lp_class mu 2 h) (lp_class mu 2 (lpf_rind A (sub A gA))) = 0).
       rewrite (inner_neg_l (l2_qinner mu)), p. cring_paths. }
-    assert (mn : @IsMeasurableMap X R G _ (lpf_neg mu 2 h)) by exact (measurable_real_opp (H1 := G) h).
+    assert (mn : @IsMeasurableMap X R G _ (lpf_neg mu 2 h)) by exact (measurable_real_opp (H := G) h).
     pose proof (ae_nonpos_of_sets _ mn p1) as b.
     refine (lp_class_eq mu 2 h (lpf_zero mu 2) (ae_mono mu _ _ _ (ae_and mu _ _ a b))).
     intros x [l l1]. cbn in l1. change (h x = 0). apply Rle_antisym; [exact l | linarith].
@@ -151,7 +157,7 @@ Section CondExpSets.
   Theorem cond_exp_const (c : R) : E (lp_class mu 2 (lpf_const c)) = lp_class mu 2 (lpf_const c).
   Proof.
     exact (cond_exp_of_mem mu G sG sub _
-             (l2_sub_class mu G (lpf_const c) (measurable_real_const (H1 := G) c))).
+             (l2_sub_class mu G (lpf_const c) (measurable_real_const (H := G) c))).
   Qed.
 
   Theorem cond_exp_integral (f g : LpFun mu 2) (hg : lp_class mu 2 g = E (lp_class mu 2 f))
@@ -178,3 +184,5 @@ Section CondExpSets.
   Qed.
 
 End CondExpSets.
+
+End Classical.

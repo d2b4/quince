@@ -26,6 +26,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Orders Subsets.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Completeness.
@@ -33,6 +34,11 @@ From Quince.Numbers Require Import Linarith.
 From Quince.Measure Require Import OuterMeasure ExtendedReal.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Suprema of sequences *)
 
@@ -86,7 +92,7 @@ Proof. destruct a as [x | []]; [exact (transport (fun t => 0 ≤ t) v x.2) | des
 
 Section Exists.
 
-  Context `{Funext} `{ExcludedMiddle}.
+  Context `{Funext}.
 
   Theorem sup_exists (u : nat -> ennreal) : {s : ennreal & is_sup u s}.
   Proof.
@@ -179,3 +185,5 @@ Section Exists.
   Proof. exact (fst (lebesgue_outer_iff _ 0 (Rle_refl 0)) (outer_measure_point x)). Qed.
 
 End Exists.
+
+End Classical.

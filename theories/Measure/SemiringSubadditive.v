@@ -37,6 +37,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core Universes.TruncType ExcludedMiddle
   Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders Monoid RangeSum DiagonalSum
@@ -47,9 +48,14 @@ From Quince.Measure Require Import SigmaAlgebra FiniteMeasure ExtendedReal Exten
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 (** * 1. Sums of finite sums *)
 
-Lemma esum_sum_range `{Funext} `{ExcludedMiddle} (u : nat -> nat -> ennreal) (N : nat)
+Lemma esum_sum_range `{Funext} (u : nat -> nat -> ennreal) (N : nat)
   : esum (fun j => sum_range (fun k => u k j) N) = sum_range (fun k => esum (u k)) N.
 Proof.
   induction N as [| N IH]; [exact esum_zero |].
@@ -85,7 +91,7 @@ Qed.
 
 Section Subadditive.
 
-  Context `{Univalence} `{ExcludedMiddle} {X : Type} (C : (X -> HProp) -> Type)
+  Context {X : Type} (C : (X -> HProp) -> Type)
     `{!IsSetSemiring C} (mu0 : (X -> HProp) -> ennreal) `{!IsPreMeasure C mu0}.
 
   (** * 2. Disjoint members inside a member *)
@@ -222,13 +228,13 @@ Section Subadditive.
 
   (** The Carathéodory extension of every pre-measure on a semiring. *)
   Theorem semiring_extension_premeasure
-    : (@IsMeasure X (caratheodory (hk_outer C mu0)) (hk_outer C mu0)
+    : (IsMeasure (X := X) (H := (caratheodory (hk_outer C mu0))) (hk_outer C mu0)
        * (forall E, C E -> caratheodory (hk_outer C mu0) E * (hk_outer C mu0 E = mu0 E)))%type.
   Proof. exact (semiring_extension C mu0 premeasure_sigma_subadditive). Qed.
 
   (** A measure on the σ-algebra [C] generates that extends [μ₀]. *)
   Corollary ismeasure_semiring_generated
-    : (@IsMeasure X (measurable_generated C) (hk_outer C mu0)
+    : (IsMeasure (X := X) (H := (measurable_generated C)) (hk_outer C mu0)
        * (forall E, C E -> hk_outer C mu0 E = mu0 E))%type.
   Proof.
     exact (ismeasure_hk_semiring_generated C mu0,
@@ -236,3 +242,5 @@ Section Subadditive.
   Qed.
 
 End Subadditive.
+
+End Classical.

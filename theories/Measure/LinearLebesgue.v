@@ -31,6 +31,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types ExcludedMiddle Truncations.Core.
 From Quince.Hierarchy Require Import Fin Notations Subsets Projective.
 From Quince.Reals Require Import Axioms Abs.
@@ -44,11 +45,16 @@ From Quince.Measure Require Import SigmaAlgebra ExtendedReal ExtendedArith Exten
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 (** * 1. Completions along a map that scales measure *)
 
 (** If preimages along [g] scale measurable sets by [c], from [nu] to [mu],
     they carry the completion of [nu] into that of [mu], scaling it by [c]. *)
-Lemma completion_preimage `{Univalence} `{ExcludedMiddle} {X Y : Type}
+Lemma completion_preimage {X Y : Type}
   `{IsSigmaAlgebra X} `{IsSigmaAlgebra Y}
   (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu} (nu : (Y -> HProp) -> ennreal) `{!IsMeasure nu}
   (g : X -> Y) (mg : forall F, is_measurable F -> is_measurable (preimage g F)) (c : ennreal)
@@ -72,33 +78,33 @@ Qed.
 (** * 2. The Lebesgue σ-algebra and measure on [Rⁿ] *)
 
 (** The completion of the Borel σ-algebra under [λⁿ]. *)
-Definition measurable_lebesgue_vec `{Univalence} `{ExcludedMiddle} (n : nat)
+Definition measurable_lebesgue_vec (n : nat)
   : Measurable (Fin n -> R)
   := measurable_completion (lebesgue_vec n).
 
 (** The completed measure [λ̄ⁿ]. *)
-Definition lebesgue_vec_complete `{Univalence} `{ExcludedMiddle} (n : nat)
+Definition lebesgue_vec_complete (n : nat)
   : ((Fin n -> R) -> HProp) -> ennreal
   := completion_measure (lebesgue_vec n).
 
-Example measurable_lebesgue_vec_bot `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} (n : nat)
+Example measurable_lebesgue_vec_bot `{HasTrChoice 0 nat} (n : nat)
   : measurable_lebesgue_vec n ⊥
   := completion_of_measurable (lebesgue_vec n) ⊥ measurable_bot.
 
-Example lebesgue_vec_complete_at `{Univalence} `{ExcludedMiddle} (n : nat)
+Example lebesgue_vec_complete_at (n : nat)
   (E : (Fin n -> R) -> HProp)
   : lebesgue_vec_complete n E = completion_measure (lebesgue_vec n) E := idpath.
 
-Lemma issigmaalgebra_lebesgue_vec `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} (n : nat)
+Lemma issigmaalgebra_lebesgue_vec `{HasTrChoice 0 nat} (n : nat)
   : @IsSigmaAlgebra (Fin n -> R) (measurable_lebesgue_vec n).
 Proof. exact (issigmaalgebra_completion (lebesgue_vec n)). Qed.
 
-Lemma ismeasure_lebesgue_vec_complete `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} (n : nat)
-  : @IsMeasure (Fin n -> R) (measurable_lebesgue_vec n) (lebesgue_vec_complete n).
+Lemma ismeasure_lebesgue_vec_complete `{HasTrChoice 0 nat} (n : nat)
+  : IsMeasure (X := (Fin n -> R)) (H := (measurable_lebesgue_vec n)) (lebesgue_vec_complete n).
 Proof. exact (ismeasure_completion (lebesgue_vec n)). Qed.
 
 (** On Borel sets [λ̄ⁿ] is [λⁿ]. *)
-Lemma lebesgue_vec_complete_borel `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} (n : nat)
+Lemma lebesgue_vec_complete_borel `{HasTrChoice 0 nat} (n : nat)
   (E : (Fin n -> R) -> HProp) (mE : is_measurable E)
   : lebesgue_vec_complete n E = lebesgue_vec n E.
 Proof. exact (completion_measure_measurable (lebesgue_vec n) E mE). Qed.
@@ -106,7 +112,7 @@ Proof. exact (completion_measure_measurable (lebesgue_vec n) E mE). Qed.
 (** * 3. Invertible matrices *)
 
 (** [A⁻¹ E] is Lebesgue measurable, with [λ̄ⁿ(A⁻¹ E) = |det A|⁻¹ λ̄ⁿ(E)]. *)
-Theorem lebesgue_vec_complete_linear `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} (n : nat)
+Theorem lebesgue_vec_complete_linear `{HasTrChoice 0 nat} (n : nat)
   (A B : matrix (R := R) n n) (inv : matrix_inverse A B)
   (E : (Fin n -> R) -> HProp) (mE : measurable_lebesgue_vec n E)
   : prod (measurable_lebesgue_vec n (preimage (matrix_apply A) E))
@@ -120,7 +126,7 @@ Qed.
 
 (** Tao's Exercise 1.2.21 for invertible [A]: [A E] is Lebesgue measurable,
     with [λ̄ⁿ(A E) = |det A| λ̄ⁿ(E)]. *)
-Theorem lebesgue_vec_complete_image `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} (n : nat)
+Theorem lebesgue_vec_complete_image `{HasTrChoice 0 nat} (n : nat)
   (A B : matrix (R := R) n n) (inv : matrix_inverse A B)
   (E : (Fin n -> R) -> HProp) (mE : measurable_lebesgue_vec n E)
   : prod (measurable_lebesgue_vec n (subset_image (matrix_apply A) E))
@@ -137,7 +143,7 @@ Qed.
 
 (** Tao's Exercise 1.2.21 for singular [T]: the image of any subset is
     Lebesgue measurable, of measure [0 = |det T| λ̄ⁿ(E)]. *)
-Theorem lebesgue_vec_complete_singular `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat}
+Theorem lebesgue_vec_complete_singular `{HasTrChoice 0 nat}
   (n : nat)
   (T : matrix (R := R) n n) (d : det T = 0)
   (E : (Fin n -> R) -> HProp)
@@ -153,3 +159,5 @@ Proof.
   refine (m, z @ _).
   rewrite d, Rabs_R0, of_real_zero. exact (ennreal_mult_zero_l _)^.
 Qed.
+
+End Classical.

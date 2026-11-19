@@ -31,6 +31,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Fin Operations Notations Orders Subsets.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle.
@@ -43,6 +44,11 @@ From Quince.Measure Require Import SigmaAlgebra SigmaGenerated PiLambda VecSigma
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 (** * 1. The π-system of open sets *)
 
 Global Instance ispisystem_isopenvec {n : nat} : IsPiSystem (IsOpenVec (n := n)).
@@ -52,7 +58,7 @@ Proof. intros U V oU oV. exact (isopenvec_meet U V oU oV). Qed.
 
 Section Boxes.
 
-  Context `{Univalence} `{ExcludedMiddle} {n : nat}.
+  Context {n : nat}.
 
   (** The complement of a closed box is open. *)
   Lemma isopenvec_box_compl (a b : Fin n -> R)
@@ -101,7 +107,7 @@ End Boxes.
 
 (** Every measurable subset of [R]ⁿ lies in the σ-algebra the open sets
     generate. *)
-Theorem generated_isopenvec `{Univalence} `{ExcludedMiddle} (n : nat)
+Theorem generated_isopenvec (n : nat)
   (E : fvec (R := R) n -> HProp) (mE : is_measurable E)
   : measurable_generated (IsOpenVec (n := n)) E.
 Proof.
@@ -113,6 +119,8 @@ Qed.
 
 (** * 4. Examples *)
 
-Example generated_isopenvec_bot `{Univalence} `{ExcludedMiddle} (n : nat)
+Example generated_isopenvec_bot (n : nat)
   : measurable_generated (IsOpenVec (n := n)) ⊥
   := generated_isopenvec_box ⊥ (inr idpath).
+
+End Classical.

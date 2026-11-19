@@ -22,6 +22,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations.
 From Quince.Reals Require Import Axioms Abs.
@@ -31,12 +32,17 @@ From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance measurable_ennreal.
 
 Section IteratedIntegrable.
 
-  Context `{Univalence} `{ExcludedMiddle} {X Y Z : Type} `{IsSigmaAlgebra X} `{IsSigmaAlgebra Y}
+  Context {X Y Z : Type} `{IsSigmaAlgebra X} `{IsSigmaAlgebra Y}
     `{IsSigmaAlgebra Z} (g : X -> Y -> Z)
     (hg : forall V, is_measurable V -> forall x, is_measurable (fun y => V (g x y)))
     (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu}
@@ -106,3 +112,5 @@ Section IteratedIntegrable.
   Qed.
 
 End IteratedIntegrable.
+
+End Classical.

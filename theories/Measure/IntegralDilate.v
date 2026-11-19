@@ -28,6 +28,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Subsets HPropLattice Projective CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Ring Order Abs AbsTriangle.
@@ -39,6 +40,11 @@ From Quince.Measure Require Import ExtendedReal SigmaAlgebra MeasurableMap Borel
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 #[local] Existing Instance measurable_ennreal.
@@ -47,7 +53,6 @@ Local Open Scope hierarchy_scope.
 
 Section Dilate.
 
-  Context `{Univalence} `{ExcludedMiddle}.
 
   Global Instance measurable_scale (c : R) : IsMeasurableMap (fun x : R => c * x)
     := measurable_of_continuity_pt _
@@ -104,7 +109,7 @@ End Dilate.
 
 Section DilateIntegral.
 
-  Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat}.
+  Context `{HasTrChoice 0 nat}.
 
   (** The image of Lebesgue measure under [x ↦ c x], for [c ≠ 0], is
       [|c⁻¹|] times Lebesgue measure. *)
@@ -171,3 +176,5 @@ End DilateIntegral.
 Example epushforward_scale_at (c : R) (mu : (R -> HProp) -> ennreal) (V : R -> HProp)
   : epushforward (fun x : R => c * x) mu V = mu (fun x => V (c * x))
   := idpath.
+
+End Classical.

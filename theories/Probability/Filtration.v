@@ -58,7 +58,7 @@ Section Filtration.
   Definition IsAdapted (Y : nat -> X -> R) : Type := forall n, @IsMeasurableMap X R (F n) _ (Y n).
 
   Example isadapted_const (c : R) : IsAdapted (fun _ _ => c)
-    := fun n => measurable_real_const (H1 := F n) c.
+    := fun n => measurable_real_const (H := F n) c.
 
   Lemma measurable_filtration_le (m n : nat) (h : (m <= n)%nat) (f : X -> R)
     (mf : @IsMeasurableMap X R (F m) _ f) : @IsMeasurableMap X R (F n) _ f.

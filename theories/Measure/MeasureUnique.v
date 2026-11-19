@@ -32,6 +32,7 @@
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations HPropLattice Subsets Projective CRingTactic.
 From Quince.Reals Require Import Axioms.
@@ -41,9 +42,14 @@ From Quince.Measure Require Import SigmaAlgebra SigmaGenerated FiniteMeasure Mea
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 Section Unique.
 
-  Context `{Univalence} `{ExcludedMiddle} {X : Type} `{IsSigmaAlgebra X}
+  Context {X : Type} `{IsSigmaAlgebra X}
     (mu nu : (X -> HProp) -> R) `{!IsFiniteMeasure mu} `{!IsFiniteMeasure nu}.
 
   (** * 1. The subsets on which two measures agree *)
@@ -75,8 +81,8 @@ Section Unique.
     : measure_agree (sup U).
   Proof.
     pose (mU := fun n => fst (aU n)).
-    pose proof (@measure_sigma_additive X _ mu _ U mU d) as cm.
-    pose proof (@measure_sigma_additive X _ nu _ U mU d) as cn.
+    pose proof (measure_sigma_additive (X := X) (mu := mu) U mU d) as cm.
+    pose proof (measure_sigma_additive (X := X) (mu := nu) U mU d) as cn.
     assert (q : (fun n => mu (U n)) = (fun n => nu (U n))).
     { apply path_forall. intros n. exact (snd (aU n)). }
     rewrite q in cm. exact (measurable_sup U mU, UL_sequence _ _ _ cm cn).
@@ -129,6 +135,8 @@ Section Unique.
 
 End Unique.
 
-Example islambdasystem_agree_top `{Univalence} `{ExcludedMiddle} {X : Type} `{IsSigmaAlgebra X}
+Example islambdasystem_agree_top {X : Type} `{IsSigmaAlgebra X}
   (mu nu : (X -> HProp) -> R) `{!IsFiniteMeasure mu} `{!IsFiniteMeasure nu} (htop : mu ⊤ = nu ⊤)
   : @lambda_top X _ (islambdasystem_agree mu nu htop) = (measurable_top, htop) := idpath.
+
+End Classical.

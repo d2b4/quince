@@ -83,9 +83,9 @@ Section StoppedProcess.
     pose proof (process_adapted mu F (Y := Y) (S n)) as m1.
     pose proof (measurable_filtration_le F n (S n) (leq_succ_r (leq_refl n)) (Y n)
                   (process_adapted mu F (Y := Y) n)) as m0.
-    pose proof (measurable_rind (H1 := F (S n)) (B n) (filtration_succ n _ (hB n))) as mB.
-    exact (measurable_real_mult (H1 := F (S n)) _ _ (IsMeasurableMap0 := measurable_real_plus
-             (H1 := F (S n)) _ _ (IsMeasurableMap1 := measurable_real_opp (H1 := F (S n)) _))).
+    pose proof (measurable_rind (H := F (S n)) (B n) (filtration_succ n _ (hB n))) as mB.
+    exact (measurable_real_mult (H := F (S n)) _ _ (IsMeasurableMap0 := measurable_real_plus
+             (H := F (S n)) _ _ (IsMeasurableMap1 := measurable_real_opp (H := F (S n)) _))).
   Qed.
 
   Global Instance isprocess_transform `{!IsProcess mu F Y} : IsProcess mu F (transform Y B).
@@ -93,7 +93,7 @@ Section StoppedProcess.
     constructor.
     - intros n. induction n as [| n IH]; [exact (process_adapted mu F (Y := Y) O) |].
       pose proof (measurable_filtration_le F n (S n) (leq_succ_r (leq_refl n)) _ IH).
-      pose proof (measurable_increment n). exact (measurable_real_plus (H1 := F (S n)) _ _).
+      pose proof (measurable_increment n). exact (measurable_real_plus (H := F (S n)) _ _).
     - intros n. induction n as [| n IH]; [change (IsIntegrable mu (Y O)); exact _ |].
       pose proof (integrable_mult_rind mu (fun x => Y (S n) x - Y n x) (B n)
                     (filtration_sub n _ (hB n))).

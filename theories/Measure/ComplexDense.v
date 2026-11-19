@@ -20,6 +20,7 @@
     Layer: Measure.
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Notations Projective.
 From Quince.Reals Require Import Axioms Derived Abs MinMax.
@@ -29,6 +30,11 @@ From Quince.Measure Require Import SigmaAlgebra Borel ExtendedReal Measure Lebes
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 
@@ -36,7 +42,7 @@ Local Open Scope hierarchy_scope.
 
 Section Simple.
 
-  Context `{Univalence} `{ExcludedMiddle} {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
+  Context {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
     (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu}.
 
   (** The complex function with parts [u] and [v], within [ε] of [f] once each part is
@@ -81,7 +87,7 @@ End Simple.
 
 Section Continuous.
 
-  Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat}.
+  Context `{HasTrChoice 0 nat}.
 
   Theorem continuous_dense_clp (p : R) (hp : 0 < p) (f : R -> C) `{!IsCLp lebesgue p f}
     (eps : R) (he : 0 < eps)
@@ -107,3 +113,5 @@ Section Continuous.
   Qed.
 
 End Continuous.
+
+End Classical.

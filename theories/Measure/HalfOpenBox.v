@@ -18,6 +18,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Fin Operations Notations Orders HPropLattice Subsets
   OrderedSquares Projective.
@@ -29,6 +30,11 @@ From Quince.Measure Require Import SigmaAlgebra Borel ProductSigma ExtendedReal 
   LebesgueVec.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
@@ -51,7 +57,7 @@ End Boxes.
 
 Section HalfOpenBox.
 
-  Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat}.
+  Context `{HasTrChoice 0 nat}.
 
   Lemma vec_ico_box_snoc (n : nat) (a b : Fin n.+1 -> R)
     : preimage vec_snoc (vec_ico_box a b)
@@ -100,3 +106,5 @@ End HalfOpenBox.
 
 Example vec_ico_box_at `{Funext} {n : nat} (a b x : Fin n -> R)
   : vec_ico_box a b x = Build_HProp (forall i, (a i ≤ x i) * (x i < b i)) := idpath.
+
+End Classical.

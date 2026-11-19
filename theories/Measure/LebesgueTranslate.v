@@ -29,6 +29,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core Universes.TruncType ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Subsets CRingTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Sum.
@@ -37,6 +38,11 @@ From Quince.Measure Require Import ExtendedArith IntervalLength OuterMeasure Ext
   ExtendedSup LebesgueOuter.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Translates and dilates *)
 
@@ -49,7 +55,7 @@ Definition dilate (c : R) (A : R -> HProp) : R -> HProp
 
 Section Translate.
 
-  Context `{Funext} `{ExcludedMiddle}.
+  Context `{Funext}.
 
   (** If every outer bound [s] of [A] gives the bound [k s] of [B], then
       [|B| ≤ k |A|]. *)
@@ -208,3 +214,5 @@ Example dilate_at (c : R) (A : R -> HProp) (x : R)
 
 Example dilate_zero_point (A : R -> HProp) (a : R) (u : A a) : dilate 0 A (0 * a)
   := tr (a; (u, idpath)).
+
+End Classical.

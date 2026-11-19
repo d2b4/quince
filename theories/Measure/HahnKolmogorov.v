@@ -28,6 +28,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core Universes.TruncType ExcludedMiddle
   Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders Monoid RangeSum DiagonalSum
@@ -41,9 +42,14 @@ From Quince.Measure Require Import ExtendedArith SigmaAlgebra FiniteMeasure Exte
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 Section Covers.
 
-  Context `{Univalence} `{ExcludedMiddle} {X : Type} (A : (X -> HProp) -> Type)
+  Context {X : Type} (A : (X -> HProp) -> Type)
     (mu0 : (X -> HProp) -> ennreal).
 
   (** * 1. The outer measure of covers *)
@@ -154,7 +160,7 @@ End Covers.
 
 Section HahnKolmogorov.
 
-  Context `{Univalence} `{ExcludedMiddle} {X : Type} (A : (X -> HProp) -> Type)
+  Context {X : Type} (A : (X -> HProp) -> Type)
     `{!IsSetAlgebra A} (mu0 : (X -> HProp) -> ennreal) `{!IsPreMeasure A mu0}.
 
   Local Notation hk_outer := (hk_outer A mu0).
@@ -209,7 +215,7 @@ Section HahnKolmogorov.
   (** * 4. The extension *)
 
   Theorem hahn_kolmogorov
-    : (@IsMeasure X (caratheodory hk_outer) hk_outer
+    : (IsMeasure (X := X) (H := caratheodory hk_outer) hk_outer
        * (forall E, A E -> caratheodory hk_outer E * (hk_outer E = mu0 E)))%type.
   Proof.
     exact (ismeasure_caratheodory hk_outer,
@@ -224,10 +230,12 @@ Section HahnKolmogorov.
   Qed.
 
   (** Tao's Theorem 1.7.8 on the σ-algebra [A] generates. *)
-  Corollary ismeasure_hk_generated : @IsMeasure X (measurable_generated A) hk_outer.
+  Corollary ismeasure_hk_generated : IsMeasure (X := X) (H := (measurable_generated A)) hk_outer.
   Proof.
     exact (ismeasure_sub (caratheodory hk_outer) (measurable_generated A) hk_outer
              caratheodory_generated (ismeasure_caratheodory hk_outer)).
   Qed.
 
 End HahnKolmogorov.
+
+End Classical.

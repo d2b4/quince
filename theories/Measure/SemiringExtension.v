@@ -38,6 +38,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core Universes.TruncType ExcludedMiddle
   Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders Projective HPropLattice
@@ -49,9 +50,14 @@ From Quince.Measure Require Import ExtendedArith SigmaAlgebra FiniteMeasure Exte
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 Section SemiringExtension.
 
-  Context `{Univalence} `{ExcludedMiddle} {X : Type} (C : (X -> HProp) -> Type)
+  Context {X : Type} (C : (X -> HProp) -> Type)
     `{!IsSetSemiring C} (mu0 : (X -> HProp) -> ennreal) `{!IsPreMeasure C mu0}.
 
   Local Notation nu := (hk_outer C mu0).
@@ -121,7 +127,7 @@ Section SemiringExtension.
   Qed.
 
   Theorem semiring_extension
-    : (@IsMeasure X (caratheodory nu) nu
+    : (IsMeasure (X := X) (H := (caratheodory nu)) nu
        * (forall E, C E -> caratheodory nu E * (nu E = mu0 E)))%type.
   Proof.
     exact (ismeasure_caratheodory nu,
@@ -136,10 +142,12 @@ Section SemiringExtension.
   Qed.
 
   (** The measure on the σ-algebra [C] generates. *)
-  Corollary ismeasure_hk_semiring_generated : @IsMeasure X (measurable_generated C) nu.
+  Corollary ismeasure_hk_semiring_generated : IsMeasure (X := X) (H := (measurable_generated C)) nu.
   Proof.
     exact (ismeasure_sub (caratheodory nu) (measurable_generated C) nu
              caratheodory_semiring_generated (ismeasure_caratheodory nu)).
   Qed.
 
 End SemiringExtension.
+
+End Classical.

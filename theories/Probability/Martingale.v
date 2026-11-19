@@ -88,7 +88,7 @@ Section Martingale.
     : IsProcess (fun n x => - Y n x).
   Proof.
     constructor; [| exact _].
-    intros n. exact (measurable_real_opp (H1 := F n) (IsMeasurableMap0 := process_adapted n) (Y n)).
+    intros n. exact (measurable_real_opp (H := F n) (IsMeasurableMap0 := process_adapted n) (Y n)).
   Qed.
 
   Class IsSubMartingale (Y : nat -> X -> R) := {
@@ -204,8 +204,8 @@ Section Martingale.
                   (l1c (Y (S n)))) as [su pu].
     strip_truncations. destruct su as [k [mk ek]]. rewrite <- ek.
     pose proof (integrable_of_islp_one mu k). pose proof (process_adapted (Y := Y) n) as mY.
-    pose (mh := measurable_real_plus (H1 := F n) k (fun x => - Y n x) (IsMeasurableMap0 := mk)
-                  (IsMeasurableMap1 := measurable_real_opp (H1 := F n) (Y n) (IsMeasurableMap0 := mY))).
+    pose (mh := measurable_real_plus (H := F n) k (fun x => - Y n x) (IsMeasurableMap0 := mk)
+                  (IsMeasurableMap1 := measurable_real_opp (H := F n) (Y n) (IsMeasurableMap0 := mY))).
     refine (tr (Build_LpFun mu 1 (fun x => k x - Y n x) (islp_one_of_integrable mu _); (_, _))).
     - refine (ae_nonneg_of_sets mu (F n) (filtration_sigma n) (filtration_sub n) _ mh _).
       intros A a. pose proof (pu A a) as q. rewrite <- ek in q.

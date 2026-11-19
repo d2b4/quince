@@ -26,6 +26,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders Subsets Projective.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Dist Sum.
@@ -37,6 +38,11 @@ From Quince.Measure Require Import ExtendedArith IntervalLength OuterMeasure Ext
   LebesgueBorel.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
@@ -54,7 +60,6 @@ Definition interval_cover_union (I : nat -> R * R) : R -> HProp
 
 Section Unions.
 
-  Context `{Univalence} `{ExcludedMiddle}.
 
   #[local] Instance istopology_R : IsTopology R := istopology_metric Rdist.
 
@@ -77,7 +82,7 @@ End Unions.
 
 Section Approx.
 
-  Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat}.
+  Context `{HasTrChoice 0 nat}.
 
   (** The union [G] of a cover of [A] by open intervals of total length
       at most [r + e], for [λ(A) = r], exceeds [A] by at most [e]. *)
@@ -167,3 +172,5 @@ Example interval_cover_union_in (I : nat -> R * R) (n : nat) (x : R)
   (w : open_interval (fst (I n)) (snd (I n)) x)
   : interval_cover_union I x
   := tr (n; w).
+
+End Classical.

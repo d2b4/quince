@@ -114,7 +114,7 @@ Section Setting.
     Lemma ds_adapted : IsAdapted F Xs.
     Proof.
       intros n. induction n as [| n IH]; [exact m0 |].
-      exact (measurable_real_plus (H1 := F (S n)) _ _
+      exact (measurable_real_plus (H := F (S n)) _ _
                (IsMeasurableMap0 := up n (ds_step_measurable n IH)) (IsMeasurableMap1 := mY n)).
     Qed.
 
@@ -173,7 +173,7 @@ Section Setting.
     Proof.
       revert k. induction n as [| n IH]; intros k; [exact m0 |].
       cbn. destruct (dec (k <= n)%nat) as [c | c]; [exact (up n (IH k)) |].
-      exact (measurable_real_plus (H1 := F (S n)) _ _
+      exact (measurable_real_plus (H := F (S n)) _ _
                (IsMeasurableMap0 := up n (history_step_measurable n IH))
                (IsMeasurableMap1 := mY n)).
     Qed.

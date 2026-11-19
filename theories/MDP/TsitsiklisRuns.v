@@ -93,7 +93,7 @@ Section Converge.
     (ha : forall i, ae (pmeasure P) (fun z => cv_infty (sum_range (fun t => alpha t i z)))).
 
   Local Lemma inv_G_measurable (t : nat) : @IsMeasurableMap X R (F t) _ (fun z => / G t z).
-  Proof. exact (measurable_real_inv (H1 := F t) (G t) (IsMeasurableMap0 := mG t)). Qed.
+  Proof. exact (measurable_real_inv (H := F t) (G t) (IsMeasurableMap0 := mG t)). Qed.
 
   Local Lemma inv_G_bound (t : nat) (z : X) : Rabs (/ G t z) ≤ 1.
   Proof.
@@ -109,7 +109,7 @@ Section Converge.
   Local Lemma mww (i : Fin n) (t : nat) : @IsMeasurableMap X R (F (S t)) _ (ts_ww w G t i).
   Proof.
     pose proof (measurable_filtration_le F t (S t) (leq_succ_r (leq_refl t)) _ (inv_G_measurable t)).
-    exact (measurable_real_mult (H1 := F (S t)) _ _ (IsMeasurableMap1 := mw t i)).
+    exact (measurable_real_mult (H := F (S t)) _ _ (IsMeasurableMap1 := mw t i)).
   Qed.
 
   Local Lemma hce_ww (i : Fin n) (t : nat)
@@ -150,7 +150,7 @@ Section Converge.
   Proof.
     refine (ae_forall_fin (pmeasure P) n _ _). intros i.
     exact (tsitsiklis_lemma1 P F (fun t => ts_runs alpha beta w G i t 0) (fun t => ts_ww w G t i)
-             (fun t => alpha t i) (fun t => beta t i) (measurable_real_const (H1 := F 0%nat) 0) (mww i)
+             (fun t => alpha t i) (fun t => beta t i) (measurable_real_const (H := F 0%nat) 0) (mww i)
              (ma i) (mb i) (fun t => ha0 t i) (fun t => ha1 t i) (fun t => hb0 t i) (fun t => hb1 t i)
              (hce_ww i) K (hv_ww i) (ha i) (hrec_runs i) C (hC i)).
   Qed.
@@ -163,7 +163,7 @@ Section Converge.
   Proof.
     refine (ae_forall_fin (pmeasure P) n _ _). intros i.
     exact (tsitsiklis_lemma1_uniform P F (fun t => ts_runs alpha beta w G i t 0) (fun t => ts_ww w G t i)
-             (fun t => alpha t i) (fun t => beta t i) (measurable_real_const (H1 := F 0%nat) 0) (mww i)
+             (fun t => alpha t i) (fun t => beta t i) (measurable_real_const (H := F 0%nat) 0) (mww i)
              (ma i) (mb i) (fun t => ha0 t i) (fun t => ha1 t i) (fun t => hb0 t i) (fun t => hb1 t i)
              (hce_ww i) K (hv_ww i) (ha i) (hrec_runs i) eps N (hT i)).
   Qed.

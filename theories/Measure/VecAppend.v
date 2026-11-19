@@ -30,6 +30,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types ExcludedMiddle.
 From Quince.Hierarchy Require Import Fin Notations Subsets Projective CRingTactic.
 From Quince.Reals Require Import Axioms.
@@ -42,6 +43,11 @@ From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ProductSigma
   SequenceSigma VecSigma LebesgueVec VecBoxUnique.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
@@ -95,17 +101,16 @@ End Split.
 
 Section Measurable.
 
-  Context `{Univalence} `{ExcludedMiddle}.
 
   Global Instance measurable_vec_append (n m : nat) : IsMeasurableMap (@vec_append n m).
   Proof.
     apply measurable_into_vec. intros k. unfold vec_append.
     destruct ((equiv_fin_add n m)^-1 k) as [i | j]; cbn.
     - pose proof (measurable_vec_coord n i).
-      pose proof (@measurable_fst (Fin n -> R) (Fin m -> R) _ _ _ _).
+      pose proof (measurable_fst (X := (Fin n -> R)) (Y := (Fin m -> R))).
       exact (measurable_compose (@fst (Fin n -> R) (Fin m -> R)) (fun x : Fin n -> R => x i)).
     - pose proof (measurable_vec_coord m j).
-      pose proof (@measurable_snd (Fin n -> R) (Fin m -> R) _ _ _ _).
+      pose proof (measurable_snd (X := (Fin n -> R)) (Y := (Fin m -> R))).
       exact (measurable_compose (@snd (Fin n -> R) (Fin m -> R)) (fun y : Fin m -> R => y j)).
   Qed.
 
@@ -131,7 +136,6 @@ Definition vec_rect {n m : nat} (E : (Fin n -> R) -> HProp) (F : (Fin m -> R) ->
 
 Section Boxes.
 
-  Context `{Univalence}.
 
   Lemma vec_box_rect (n m : nat) (a b : Fin (n + m) -> R)
     : vec_box a b = vec_rect (vec_box (vec_left a) (vec_left b))
@@ -173,7 +177,7 @@ End Boxes.
 
 Section Product.
 
-  Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat}.
+  Context `{HasTrChoice 0 nat}.
 
   Local Instance ismeasure_prod_vec_vec (n m : nat)
     : IsMeasure (prod_measure (lebesgue_vec n) (lebesgue_vec m))
@@ -270,3 +274,5 @@ Example vec_rect_at {n m : nat} (E : (Fin n -> R) -> HProp) (F : (Fin m -> R) ->
 Example vec_left_append_at `{Funext} (x : Fin 1 -> R) (y : Fin 2 -> R)
   : vec_left (vec_append (x, y)) = x
   := vec_left_append x y.
+
+End Classical.

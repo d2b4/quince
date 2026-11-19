@@ -27,11 +27,17 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Notations Subsets.
 From Quince.Measure Require Import SigmaAlgebra FiniteMeasure SetAlgebra SetSemiring.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Semialgebras of sets *)
 
@@ -50,7 +56,7 @@ Class IsSetSemialgebra {X : Type} (C : (X -> HProp) -> Type) := {
 
 Section Semialgebra.
 
-  Context `{Univalence} {X : Type} (C : (X -> HProp) -> Type) `{!IsSetSemialgebra C}.
+  Context {X : Type} (C : (X -> HProp) -> Type) `{!IsSetSemialgebra C}.
 
   Theorem semialgebra_diff (U V : X -> HProp) (sU : C U) (sV : C V)
     : merely {N : nat & {D : nat -> X -> HProp & IsFiniteSplit C U V N D}}.
@@ -81,7 +87,7 @@ End Semialgebra.
 
 (** * 3. Algebras of sets *)
 
-Global Instance issetsemialgebra_algebra `{Univalence} `{ExcludedMiddle} {X : Type}
+Global Instance issetsemialgebra_algebra {X : Type}
   (A : (X -> HProp) -> Type) `{!IsSetAlgebra A}
   : IsSetSemialgebra A.
 Proof.
@@ -99,7 +105,9 @@ Proof.
 Qed.
 
 (** Every algebra holds [⊥], so it is a semiring through the semialgebra. *)
-Example issetsemiring_semialgebra_algebra `{Univalence} `{ExcludedMiddle} {X : Type}
+Example issetsemiring_semialgebra_algebra {X : Type}
   (A : (X -> HProp) -> Type) `{!IsSetAlgebra A}
   : IsSetSemiring A
   := issetsemiring_semialgebra A setalg_bot.
+
+End Classical.

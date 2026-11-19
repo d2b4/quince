@@ -31,6 +31,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types ExcludedMiddle.
 From Quince.Hierarchy Require Import Fin FinSnoc Operations Notations Subsets Projective List CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle.
@@ -45,6 +46,11 @@ From Quince.Measure Require Import ExtendedArith SigmaAlgebra MeasurableMap Bore
   LebesgueVec VecBoxUnique MeasureScale LinearChange.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
@@ -81,7 +87,7 @@ Qed.
 
 (** The scaled image of [λⁿ⁺¹] under [U] gives a box its volume, given
     the theorem for the top left block. *)
-Lemma upper_box `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} (n : nat)
+Lemma upper_box `{HasTrChoice 0 nat} (n : nat)
   (U : matrix (R := R) n.+1 n.+1) (u : is_upper_triangular U) (d : diagonal_nonzero U)
   (IH : forall E, is_measurable E
         -> lebesgue_vec n (preimage (matrix_apply (matrix_top U)) E)
@@ -152,7 +158,7 @@ Qed.
 
 (** * 3. The theorem *)
 
-Theorem lebesgue_vec_upper `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} (n : nat)
+Theorem lebesgue_vec_upper `{HasTrChoice 0 nat} (n : nat)
   (U : matrix (R := R) n n) (u : is_upper_triangular U) (d : diagonal_nonzero U)
   (E : (Fin n -> R) -> HProp) (mE : is_measurable E)
   : lebesgue_vec n (preimage (matrix_apply U) E) = of_real (/ Rabs (det U)) * lebesgue_vec n E.
@@ -183,3 +189,5 @@ Proof.
     refine ((of_real_inv_cancel _ hk' _)^ @ ap _ _).
     exact (IH (matrix_top U) (is_upper_triangular_top U u) (diagonal_nonzero_top U d) F mF hU' hk').
 Qed.
+
+End Classical.

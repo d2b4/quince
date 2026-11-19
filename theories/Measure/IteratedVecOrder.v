@@ -30,6 +30,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types ExcludedMiddle.
 From Quince.Hierarchy Require Import Fin Projective.
 From Quince.Reals Require Import Axioms.
@@ -40,6 +41,11 @@ From Quince.Measure Require Import MeasurableMap Borel ProductSigma ExtendedReal
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 #[local] Existing Instance measurable_ennreal.
@@ -48,7 +54,7 @@ Local Open Scope hierarchy_scope.
 
 Section IteratedVecOrder.
 
-  Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat}.
+  Context `{HasTrChoice 0 nat}.
 
   Local Instance ismeasure_prod_vec_order (n : nat)
     : IsMeasure (prod_measure (lebesgue_vec n) lebesgue)
@@ -75,8 +81,9 @@ Section IteratedVecOrder.
     Theorem measurable_vec_partial_r
       : IsMeasurableMap (fun t => lintegral (lebesgue_vec n) (fun y => f (vec_snoc (y, t)))).
     Proof.
-      exact (tonelli_measurable_r (lebesgue_vec n) (exhaustion_lebesgue_vec n) lebesgue
-               exhaustion_lebesgue (fun p => f (vec_snoc p))).
+      pose proof (ismeasure_lebesgue_vec n). pose proof ismeasure_lebesgue.
+      exact (tonelli_measurable_r (HasTrChoice0 := HasTrChoice0) (lebesgue_vec n)
+               (exhaustion_lebesgue_vec n) lebesgue exhaustion_lebesgue (fun p => f (vec_snoc p))).
     Qed.
 
   End Partial.
@@ -91,7 +98,7 @@ Section IteratedVecOrder.
       : IsIntegrable (prod_measure (lebesgue_vec n) lebesgue) (fun p => f (vec_snoc p)).
     Proof.
       pose proof (@integrable_measurable _ _ _ _ _ _ IsIntegrable0).
-      exact (integrable_of_pushforward (H1 := measurable_prod) vec_snoc
+      exact (integrable_of_pushforward (H := measurable_prod) vec_snoc
                (prod_measure (lebesgue_vec n) lebesgue) f).
     Qed.
 
@@ -114,14 +121,18 @@ Section IteratedVecOrder.
     Theorem ae_integrable_vec_r
       : ae lebesgue (fun t => IsIntegrable (lebesgue_vec n) (fun y => f (vec_snoc (y, t)))).
     Proof.
-      exact (fubini_ae_integrable_r (lebesgue_vec n) (exhaustion_lebesgue_vec n) lebesgue
+      pose proof (ismeasure_lebesgue_vec n). pose proof ismeasure_lebesgue.
+      exact (fubini_ae_integrable_r (HasTrChoice0 := HasTrChoice0) (lebesgue_vec n)
+               (exhaustion_lebesgue_vec n) lebesgue
                exhaustion_lebesgue (fun p => f (vec_snoc p))).
     Qed.
 
     Theorem integrable_vec_partial_r
       : IsIntegrable lebesgue (fun t => integral (lebesgue_vec n) (fun y => f (vec_snoc (y, t)))).
     Proof.
-      exact (fubini_integrable_r (lebesgue_vec n) (exhaustion_lebesgue_vec n) lebesgue
+      pose proof (ismeasure_lebesgue_vec n). pose proof ismeasure_lebesgue.
+      exact (fubini_integrable_r (HasTrChoice0 := HasTrChoice0) (lebesgue_vec n)
+               (exhaustion_lebesgue_vec n) lebesgue
                exhaustion_lebesgue (fun p => f (vec_snoc p))).
     Qed.
 
@@ -129,12 +140,16 @@ Section IteratedVecOrder.
       : integral (lebesgue_vec n.+1) f
         = integral lebesgue (fun t => integral (lebesgue_vec n) (fun y => f (vec_snoc (y, t)))).
     Proof.
-      refine (integral_pushforward (H1 := measurable_prod) vec_snoc
+      refine (integral_pushforward (H := measurable_prod) vec_snoc
                 (prod_measure (lebesgue_vec n) lebesgue) f @ _).
-      exact (fubini_r (lebesgue_vec n) (exhaustion_lebesgue_vec n) lebesgue exhaustion_lebesgue
+      pose proof (ismeasure_lebesgue_vec n). pose proof ismeasure_lebesgue.
+      exact (fubini_r (HasTrChoice0 := HasTrChoice0) (lebesgue_vec n) (exhaustion_lebesgue_vec n)
+               lebesgue exhaustion_lebesgue
                (fun p => f (vec_snoc p)))^.
     Qed.
 
   End Sections.
 
 End IteratedVecOrder.
+
+End Classical.

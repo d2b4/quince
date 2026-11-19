@@ -11,6 +11,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types ExcludedMiddle.
 From Quince.Hierarchy Require Import Notations Projective CRingTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle.
@@ -20,12 +21,16 @@ From Quince.Measure Require Import MeasurableMap Borel MeasurableReal IndicatorR
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 
 Section RealSign.
 
-  Context `{Univalence} `{ExcludedMiddle}.
 
   (** * 1. The sign *)
 
@@ -99,7 +104,6 @@ End RealSign.
 
 Section Examples.
 
-  Context `{Univalence} `{ExcludedMiddle}.
 
   Example real_pos_part_at_one : real_pos_part 1 = 1.
   Proof. exact (rind_in (level_gt (fun v => v) 0) 1 Rlt_0_1). Qed.
@@ -113,3 +117,5 @@ Section Examples.
   Proof. exact (real_sign_pos 1 Rlt_0_1). Qed.
 
 End Examples.
+
+End Classical.

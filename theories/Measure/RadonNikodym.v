@@ -31,6 +31,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Subsets
   Projective CRingTactic.
@@ -42,6 +43,11 @@ From Quince.Measure Require Import ExtendedArith SigmaAlgebra MeasurableMap Bore
   LebesgueDecompositionFinite.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 #[local] Existing Instance measurable_ennreal.
 #[local] Existing Instance measurable_R.
@@ -58,7 +64,7 @@ Definition mutually_singular `{Funext} {X : Type} `{Measurable X} (nu mu : (X ->
 
 Section RadonNikodym.
 
-  Context `{Univalence} `{ExcludedMiddle} {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
+  Context {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
     (mu nu : (X -> HProp) -> ennreal) `{!IsMeasure mu} `{!IsMeasure nu}
     (em : Exhaustion mu) (hnu : nu ⊤ <> infty).
 
@@ -125,10 +131,12 @@ Example abs_cont_refl {X : Type} `{Measurable X} (mu : (X -> HProp) -> ennreal)
   : abs_cont mu mu
   := fun U _ z => z.
 
-Example mutually_singular_zero `{Univalence} {X : Type} `{IsSigmaAlgebra X}
+Example mutually_singular_zero {X : Type} `{IsSigmaAlgebra X}
   (nu : (X -> HProp) -> ennreal) `{!IsMeasure nu}
   : mutually_singular nu (fun _ => 0).
 Proof.
   apply tr. exists ⊤. refine (measurable_top, idpath, _).
   refine (ap nu (path_subset _ ⊥ (fun x p => p tt) (fun x e => Empty_rec e)) @ emeasure_bot).
 Qed.
+
+End Classical.

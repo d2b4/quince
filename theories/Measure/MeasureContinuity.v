@@ -18,6 +18,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core Universes.TruncType ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations HPropLattice CompleteLattice Subsets CRingTactic.
 From Quince.Reals Require Import Axioms.
@@ -27,10 +28,15 @@ From Quince.Measure Require Import SigmaAlgebra FiniteMeasure MeasureMonotone Ex
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 Section Continuity.
 
   Context {X : Type} `{IsSigmaAlgebra X} (mu : (X -> HProp) -> R) `{!IsFiniteMeasure mu}
-    `{Univalence} `{ExcludedMiddle}.
+.
 
   (** * 1. Continuity from below *)
 
@@ -80,3 +86,5 @@ Section Continuity.
   Qed.
 
 End Continuity.
+
+End Classical.

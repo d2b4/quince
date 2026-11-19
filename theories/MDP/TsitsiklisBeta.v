@@ -101,13 +101,13 @@ Section Beta.
     pose proof (measurable_filtration_le F t (S t) (leq_succ_r (leq_refl t)) _ (ma i t)).
     pose proof (measurable_filtration_le F t (S t) (leq_succ_r (leq_refl t)) _ (mb i t)).
     pose proof (mF t i). pose proof (mw t i).
-    exact (measurable_real_plus (H1 := F (S t)) _ _
-             (IsMeasurableMap0 := measurable_real_mult (H1 := F (S t)) _ _
-                (IsMeasurableMap0 := measurable_real_plus (H1 := F (S t)) _ _
-                   (IsMeasurableMap0 := measurable_real_const (H1 := F (S t)) 1)
-                   (IsMeasurableMap1 := measurable_real_opp (H1 := F (S t)) _)))
-             (IsMeasurableMap1 := measurable_real_mult (H1 := F (S t)) _ _
-                (IsMeasurableMap1 := measurable_real_plus (H1 := F (S t)) _ _))).
+    exact (measurable_real_plus (H := F (S t)) _ _
+             (IsMeasurableMap0 := measurable_real_mult (H := F (S t)) _ _
+                (IsMeasurableMap0 := measurable_real_plus (H := F (S t)) _ _
+                   (IsMeasurableMap0 := measurable_real_const (H := F (S t)) 1)
+                   (IsMeasurableMap1 := measurable_real_opp (H := F (S t)) _)))
+             (IsMeasurableMap1 := measurable_real_mult (H := F (S t)) _ _
+                (IsMeasurableMap1 := measurable_real_plus (H := F (S t)) _ _))).
   Qed.
 
   Local Notation G_adapted_beta := (ts_scale_adapted F x rho D hr0 hr1 hD x_adapted_beta).

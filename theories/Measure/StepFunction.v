@@ -25,6 +25,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders Subsets Projective List CRingTactic.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Dist
@@ -38,6 +39,11 @@ From Quince.Measure Require Import IntervalLength ExtendedReal SigmaAlgebra Meas
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 #[local] Existing Instance open_R.
@@ -46,7 +52,6 @@ Local Open Scope list_scope.
 
 Section Step.
 
-  Context `{Univalence} `{ExcludedMiddle}.
 
   (** The step function [Σ cₖ χ_(aₖ, bₖ)] of a list of triples
       [(cₖ, (aₖ, bₖ))]. *)
@@ -133,7 +138,7 @@ End Step.
 
 Section Bounds.
 
-  Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat}.
+  Context `{HasTrChoice 0 nat}.
 
   (** The union of the intervals [[aₖ, bₖ)] of a step function, of finite
       measure, and the sum of the [|cₖ|]. *)
@@ -201,7 +206,6 @@ End Bounds.
 
 Section Examples.
 
-  Context `{Univalence} `{ExcludedMiddle}.
 
   Example step_fun_nil (x : R) : step_fun nil x = 0 := idpath.
 
@@ -224,3 +228,5 @@ Section Examples.
   Proof. cbn. rewrite Rmult_1_l. exact (Rplus_0_r _). Qed.
 
 End Examples.
+
+End Classical.

@@ -69,12 +69,12 @@ Section Noise.
     : is_cond_exp_pos mu G (fun x => of_real (phi x * w x * (phi x * w x)))
         (fun x => of_real (phi x * phi x) * g x).
   Proof.
-    pose proof (measurable_of_real (H1 := G) _ (IsMeasurableMap0 := measurable_real_mult (H1 := G) phi phi))
+    pose proof (measurable_of_real (H := G) _ (IsMeasurableMap0 := measurable_real_mult (H := G) phi phi))
       as mp.
     split.
-    - exact (measurable_ennreal_mult (H1 := G) _ g (IsMeasurableMap0 := mp) (IsMeasurableMap1 := fst hg)).
+    - exact (measurable_ennreal_mult (H := G) _ g (IsMeasurableMap0 := mp) (IsMeasurableMap1 := fst hg)).
     - intros A gA.
-      pose proof (measurable_mult_indicator (H1 := G) _ A gA (IsMeasurableMap0 := mp)) as mh.
+      pose proof (measurable_mult_indicator (H := G) _ A gA (IsMeasurableMap0 := mp)) as mh.
       pose proof (cond_exp_pos_factor mu G sG sub (fun x => of_real (w x * w x)) g hg _ mh) as q.
       refine (_ @ q @ _); apply (ap (lintegral mu)); apply path_forall; intros x.
       + rewrite ennreal_mult_assoc, (ennreal_mult_comm (g x)). reflexivity.

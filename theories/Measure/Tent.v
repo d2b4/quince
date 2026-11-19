@@ -20,6 +20,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Orders Subsets Projective List CRingTactic.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle MinMax.
@@ -30,6 +31,11 @@ From Quince.Measure Require Import ExtendedReal ExtendedSeries SigmaAlgebra Bore
 
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
@@ -64,7 +70,7 @@ Qed.
 
 Section Tent.
 
-  Context `{ExcludedMiddle} (a b w : R) (hw : 0 < w).
+  Context (a b w : R) (hw : 0 < w).
 
   Local Lemma scaled_nonpos (y : R) (h : y ≤ 0) : / w * y ≤ 0.
   Proof.
@@ -128,7 +134,6 @@ End Tent.
 
 Section TentStep.
 
-  Context `{Univalence} `{ExcludedMiddle}.
 
   (** [Σ cₖ tentₖ] for a step function [Σ cₖ χ_(aₖ, bₖ)], and the union
       [G] of the intervals where they differ. *)
@@ -242,7 +247,6 @@ End TentStep.
 
 Section Examples.
 
-  Context `{Univalence} `{ExcludedMiddle}.
 
   Example tent_step_nil (w x : R) : tent_step w nil x = 0 := idpath.
 
@@ -267,3 +271,5 @@ Section Examples.
   Qed.
 
 End Examples.
+
+End Classical.

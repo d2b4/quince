@@ -34,6 +34,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types ExcludedMiddle Truncations.Core Universes.TruncType.
 From Quince.Hierarchy Require Import Operations Notations Orders Subsets Projective.
 From Quince.Reals Require Import Axioms Derived Inequalities Archimedean.
@@ -43,8 +44,13 @@ From Quince.Measure Require Import SigmaAlgebra ExtendedReal ExtendedSeries Exte
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 (** A finite supremum of a set containing [0] is approached within any [ε]. *)
-Lemma sup_set_approx `{Funext} `{ExcludedMiddle} (P : ennreal -> Type) (p0 : P 0)
+Lemma sup_set_approx `{Funext} (P : ennreal -> Type) (p0 : P 0)
   (fb : sup_set P <> infty) (eps : R) (pe : 0 < eps)
   : merely {a : ennreal & (P a * (sup_set P ≤ a + of_real eps))%type}.
 Proof.
@@ -65,7 +71,7 @@ Qed.
 
 Section LebesgueDecompositionAny.
 
-  Context `{Univalence} `{ExcludedMiddle} {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
+  Context {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
     (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu}.
 
   (** * 1. Absolutely continuous and singular *)
@@ -210,3 +216,5 @@ Section LebesgueDecompositionAny.
   Qed.
 
 End LebesgueDecompositionAny.
+
+End Classical.

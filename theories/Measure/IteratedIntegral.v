@@ -27,6 +27,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations HPropLattice Subsets.
 From Quince.Reals Require Import Axioms Derived Order Inequalities.
@@ -36,6 +37,11 @@ From Quince.Measure Require Import ExtendedArith SigmaAlgebra MeasurableMap Exte
   SimpleIntegral SimpleRep SimpleStandard Integral IntegralAdditive IntegralScaling.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 #[local] Existing Instance measurable_ennreal.
 
@@ -48,7 +54,7 @@ Example inl_one_nn : inl one_nn = (1 : ennreal) := idpath.
 
 Section Measurable.
 
-  Context `{Univalence} `{ExcludedMiddle} {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}.
+  Context {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}.
 
   Theorem measurable_ennreal_scale (c : nonneg_real) (f : X -> ennreal) `{!IsMeasurableMap f}
     : IsMeasurableMap (fun x => inl c * f x).
@@ -93,11 +99,11 @@ Proof. intros V mV. exact (hg (preimage f V) (measurable_preimage V mV) x). Qed.
 (** * 3. The iterated integral *)
 
 (** The integral of [f(g(x, ·))] against [ν]. *)
-Definition slice_lintegral `{Univalence} `{ExcludedMiddle} {X Y Z : Type} `{Measurable Y}
+Definition slice_lintegral {X Y Z : Type} `{Measurable Y}
   (nu : (Y -> HProp) -> ennreal) (g : X -> Y -> Z) (f : Z -> ennreal) (x : X) : ennreal
   := lintegral nu (fun y => f (g x y)).
 
-Example slice_lintegral_at `{Univalence} `{ExcludedMiddle} {X Y Z : Type} `{Measurable Y}
+Example slice_lintegral_at {X Y Z : Type} `{Measurable Y}
   (nu : (Y -> HProp) -> ennreal) (g : X -> Y -> Z) (f : Z -> ennreal) (x : X)
   : slice_lintegral nu g f x = lintegral nu (fun y => f (g x y)) := idpath.
 
@@ -106,7 +112,7 @@ Example slice_lintegral_at `{Univalence} `{ExcludedMiddle} {X Y Z : Type} `{Meas
     [E ↦ ∫ μ(E^y) dν]. *)
 Section Iterated.
 
-  Context `{Univalence} `{ExcludedMiddle} {X Y Z : Type} `{IsSigmaAlgebra X} `{IsSigmaAlgebra Y}
+  Context {X Y Z : Type} `{IsSigmaAlgebra X} `{IsSigmaAlgebra Y}
     `{IsSigmaAlgebra Z} (g : X -> Y -> Z)
     (hg : forall V, is_measurable V -> forall x, is_measurable (fun y => V (g x y)))
     (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu}
@@ -221,3 +227,5 @@ Section Iterated.
   Proof. exact (snd (good_measurable f)). Qed.
 
 End Iterated.
+
+End Classical.

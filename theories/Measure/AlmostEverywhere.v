@@ -25,6 +25,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core Universes.TruncType ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Subsets Fin.
 From Quince.Combinatorics Require Import FiniteType.
@@ -34,9 +35,14 @@ From Quince.Measure Require Import ExtendedArith SigmaAlgebra ExtendedReal Measu
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 Section AlmostEverywhere.
 
-  Context `{Univalence} `{ExcludedMiddle} {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
+  Context {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
     (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu}.
 
   (** * 1. Almost everywhere *)
@@ -179,8 +185,10 @@ Section AlmostEverywhere.
 
 End AlmostEverywhere.
 
-Arguments Build_ae {X _} mu {P} ae_null ae_measurable ae_zero ae_holds.
-Arguments ae_null {X _ mu P} a _.
-Arguments ae_measurable {X _ mu P} a.
-Arguments ae_zero {X _ mu P} a.
-Arguments ae_holds {X _ mu P} a x _.
+#[global] Arguments Build_ae {X _} mu {P} ae_null ae_measurable ae_zero ae_holds.
+#[global] Arguments ae_null {X _ mu P} a _.
+#[global] Arguments ae_measurable {X _ mu P} a.
+#[global] Arguments ae_zero {X _ mu P} a.
+#[global] Arguments ae_holds {X _ mu P} a x _.
+
+End Classical.

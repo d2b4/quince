@@ -60,9 +60,9 @@ Section Events.
   Lemma below_mem (k : R) (t : nat) : F t (below B k t).
   Proof.
     induction t as [| t IH].
-    - exact (measurable_real_le (H1 := F O) (B O) (IsMeasurableMap0 := mB O) k).
+    - exact (measurable_real_le (H := F O) (B O) (IsMeasurableMap0 := mB O) k).
     - exact (@measurable_meet X (F (S t)) _ _ _ _ _ (filtration_succ t _ IH)
-               (measurable_real_le (H1 := F (S t)) (B (S t)) (IsMeasurableMap0 := mB (S t)) k)).
+               (measurable_real_le (H := F (S t)) (B (S t)) (IsMeasurableMap0 := mB (S t)) k)).
   Qed.
 
   (** * 2. Indicators *)

@@ -36,6 +36,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core Universes.TruncType ExcludedMiddle
   Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders NatSeq HPropLattice
@@ -44,6 +45,11 @@ From Quince.Measure Require Import SigmaAlgebra FiniteMeasure ExtendedReal Exten
   ExtendedSeries SetAlgebra.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Semirings of sets *)
 
@@ -59,7 +65,7 @@ Class IsSetSemiring {X : Type} (C : (X -> HProp) -> Type) := {
   setsemi_diff : forall U V : X -> HProp, C U -> C V
                  -> merely {D : nat -> X -> HProp & IsSemiringSplit C U V D} }.
 
-Global Instance issetsemiring_algebra `{Univalence} `{ExcludedMiddle} {X : Type}
+Global Instance issetsemiring_algebra {X : Type}
   (A : (X -> HProp) -> Type) `{!IsSetAlgebra A}
   : IsSetSemiring A.
 Proof.
@@ -76,7 +82,7 @@ Proof.
 Qed.
 
 (** All subsets: the difference of [U] and [V] is [U \ V, ⊥, ⊥, ...]. *)
-Example setsemi_diff_all `{Univalence} `{ExcludedMiddle} {X : Type} (U V : X -> HProp)
+Example setsemi_diff_all {X : Type} (U V : X -> HProp)
   : merely {D : nat -> X -> HProp & IsSemiringSplit (fun _ => Unit) U V D}
   := setsemi_diff (C := fun _ : X -> HProp => Unit) U V tt tt.
 
@@ -84,7 +90,7 @@ Example setsemi_diff_all `{Univalence} `{ExcludedMiddle} {X : Type} (U V : X -> 
 
 Section Split.
 
-  Context `{Univalence} `{ExcludedMiddle} {X : Type} (C : (X -> HProp) -> Type)
+  Context {X : Type} (C : (X -> HProp) -> Type)
     `{!IsSetSemiring C} (mu0 : (X -> HProp) -> ennreal) `{!IsPreMeasure C mu0}.
 
   (** [U] is the disjoint union of [U ⊓ E] and the pieces of [U \ E]. *)
@@ -130,19 +136,19 @@ End Split.
 (** A member that is the union of a sequence of members has at most
     the sum of their values. *)
 Definition SigmaSubadditive {X : Type} (C : (X -> HProp) -> Type)
-  (mu0 : (X -> HProp) -> ennreal) `{Funext} `{ExcludedMiddle} : Type
+  (mu0 : (X -> HProp) -> ennreal) `{Funext} : Type
   := forall F : nat -> X -> HProp, (forall n, C (F n)) -> C (sup F)
      -> mu0 (sup F) ≤ esum (fun n => mu0 (F n)).
 
 (** The zero function is countably subadditive on any family. *)
-Example sigma_subadditive_zero `{Funext} `{ExcludedMiddle} {X : Type}
+Example sigma_subadditive_zero `{Funext} {X : Type}
   (C : (X -> HProp) -> Type)
   : SigmaSubadditive C (fun _ => 0)
   := fun _ _ _ => zero_le _.
 
 Section Subadditive.
 
-  Context `{Univalence} `{ExcludedMiddle} {X : Type} (C : (X -> HProp) -> Type)
+  Context {X : Type} (C : (X -> HProp) -> Type)
     `{!IsSetSemiring C} (mu0 : (X -> HProp) -> ennreal) `{!IsPreMeasure C mu0}
     (sub : SigmaSubadditive C mu0).
 
@@ -161,3 +167,5 @@ Section Subadditive.
   Qed.
 
 End Subadditive.
+
+End Classical.

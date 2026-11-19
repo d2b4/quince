@@ -75,11 +75,11 @@ Section LikelihoodRatio.
     pose proof (measurable_ln_pos (p th) (hpos th)) as l1.
     pose proof (measurable_ln_pos (p th0) (hpos th0)) as l0.
     (* Explicit arguments: instance search for this map runs out of memory. *)
-    pose proof (@measurable_real_max H H0 X H1 IsSigmaAlgebra0 (fun _ => ln c)
+    pose proof (@measurable_real_max H0 H X H1 IsSigmaAlgebra0 (fun _ => ln c)
                   (fun x => ln (p th x) - ln (p th0 x))
-                  (@measurable_real_const H H0 X H1 IsSigmaAlgebra0 (ln c))
-                  (@measurable_real_plus H H0 X H1 IsSigmaAlgebra0 _ _ l1
-                     (@measurable_real_opp H H0 X H1 IsSigmaAlgebra0 _ l0))) as mg.
+                  (@measurable_real_const H0 H X H1 IsSigmaAlgebra0 (ln c))
+                  (@measurable_real_plus H0 H X H1 IsSigmaAlgebra0 _ _ l1
+                     (@measurable_real_opp H0 H X H1 IsSigmaAlgebra0 _ l0))) as mg.
     change (IsMeasurableMap g) in mg.
     pose proof (integrable_truncated mu (p th) (p th0) (hpos th) (hpos th0) c hc) as ig.
     change (IsIntegrable mu (fun x => g x * p th0 x)) in ig.

@@ -9,6 +9,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations HPropLattice Subsets.
 From Quince.Reals Require Import Axioms Derived Order Inequalities.
@@ -18,6 +19,11 @@ From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel MeasurableRe
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 
@@ -25,7 +31,7 @@ Local Open Scope hierarchy_scope.
 
 Section SqrtMeasurable.
 
-  Context `{Univalence} `{ExcludedMiddle} {X : Type} `{IsSigmaAlgebra X}.
+  Context {X : Type} `{IsSigmaAlgebra X}.
 
   (** [√x ≤ t] is [x ≤ t²] for [t ≥ 0] and never holds for [t < 0]. *)
   Lemma measurable_sqrt (f : X -> R) `{!IsMeasurableMap f}
@@ -50,3 +56,5 @@ Section SqrtMeasurable.
   Qed.
 
 End SqrtMeasurable.
+
+End Classical.

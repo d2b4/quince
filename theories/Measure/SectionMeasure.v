@@ -21,6 +21,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations HPropLattice Subsets RangeSum CRingTactic.
 From Quince.Reals Require Import Axioms Sum.
@@ -30,10 +31,15 @@ From Quince.Measure Require Import SigmaAlgebra SigmaGenerated MeasurableMap Bor
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 #[local] Existing Instance measurable_R.
 
 (** The measure of a subset with the complement's members. *)
-Lemma measure_complement_of `{Univalence} `{ExcludedMiddle} {Y : Type} `{IsSigmaAlgebra Y}
+Lemma measure_complement_of {Y : Type} `{IsSigmaAlgebra Y}
   (nu : (Y -> HProp) -> R) `{!IsFiniteMeasure nu} (U V : Y -> HProp) (mU : is_measurable U)
   (c : forall y, V y <-> ~ U y)
   : nu V = nu ⊤ - nu U.
@@ -50,7 +56,7 @@ Qed.
 
 Section Slices.
 
-  Context `{Univalence} `{ExcludedMiddle} {X Y Z : Type} `{IsSigmaAlgebra X} `{IsSigmaAlgebra Y}
+  Context {X Y Z : Type} `{IsSigmaAlgebra X} `{IsSigmaAlgebra Y}
     (nu : (Y -> HProp) -> R) `{!IsFiniteMeasure nu} (g : X -> Y -> Z).
 
   Definition slice (E : Z -> HProp) (x : X) : Y -> HProp := fun y => E (g x y).
@@ -124,7 +130,7 @@ End Slices.
 
 Section Sections.
 
-  Context `{Univalence} `{ExcludedMiddle} {X Y : Type} `{IsSigmaAlgebra X} `{IsSigmaAlgebra Y}.
+  Context {X Y : Type} `{IsSigmaAlgebra X} `{IsSigmaAlgebra Y}.
 
   Lemma measure_section_l_rect (nu : (Y -> HProp) -> R) `{!IsFiniteMeasure nu}
     (A : X -> HProp) (B : Y -> HProp)
@@ -149,7 +155,7 @@ Section Sections.
 End Sections.
 
 (** For a finite measure [ν] on [Y], [x ↦ ν(E_x)] is measurable. *)
-Theorem measurable_measure_section_l `{Univalence} `{ExcludedMiddle} {X Y : Type}
+Theorem measurable_measure_section_l {X Y : Type}
   `{IsSigmaAlgebra X} `{IsSigmaAlgebra Y} (nu : (Y -> HProp) -> R) `{!IsFiniteMeasure nu}
   (E : X * Y -> HProp) (mE : measurable_prod E)
   : IsMeasurableMap (fun x => nu (section_l E x)).
@@ -162,7 +168,7 @@ Proof.
 Qed.
 
 (** For a finite measure [μ] on [X], [y ↦ μ(E^y)] is measurable. *)
-Theorem measurable_measure_section_r `{Univalence} `{ExcludedMiddle} {X Y : Type}
+Theorem measurable_measure_section_r {X Y : Type}
   `{IsSigmaAlgebra X} `{IsSigmaAlgebra Y} (mu : (X -> HProp) -> R) `{!IsFiniteMeasure mu}
   (E : X * Y -> HProp) (mE : measurable_prod E)
   : IsMeasurableMap (fun y => mu (section_r E y)).
@@ -174,3 +180,4 @@ Proof.
            (fst (measure_section_r_rect mu A B)) (snd (measure_section_r_rect mu A B))).
 Qed.
 
+End Classical.

@@ -150,10 +150,18 @@ the trial compiles all of them on the cuts (fixes: `clear - lem ua`,
 top-level `Arguments` as `#[global] Arguments` inside the section, named
 binders `` `{em : ExcludedMiddle} `` dropped, one qualified
 `Axioms.archimedes` and one positional `@` call; pitfall in
-`instances-missing.md`). Left: two
+`instances-missing.md`). Step (6), 2026-11-18: the 187 files of
+`Measure/` on `Reals/` in the same section, and the calls into them
+from other directories given the renamed binders (`(H := m)` for
+`(H1 := m)`) or arguments by name; the trial compiles 182 of them on the
+cuts (fixes: `HasTrChoice0` given by name to the Tonelli and Fubini
+lemmas, a `transport` in `SimpleRep`, arguments by name). Not yet:
+`ContinuousDense`, whose two lemmas fix universes of `lebesgue` at two
+global levels of Reals/Dedekind (backlog), and the four files of
+`Measure/` and 12 of `Fourier/` on it. Left: two
 `R`s cannot meet in one file, so the switch moves every file on
 `Reals/Axioms` (about 1,430) at once. Before it, the files of
-`Measure/` (187), `Differential/` (173), `MDP/` (165), `Probability/`
+`Differential/` (173), `MDP/` (165), `Probability/`
 (140), `StatsBook/` (110), `Statistics/` (66), `DeepLearning/` (65),
 `Learning/` (41), `Fourier/` (40) and `Optimization/` (13) are made
 ready the same way and checked by the same trial: `#[export] Hint`,

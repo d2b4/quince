@@ -169,11 +169,11 @@ Section Theorem1.
     pose proof (measurable_filtration_le F t (S t) (leq_succ_r (leq_refl t)) _ (ma i t)).
     pose proof (measurable_filtration_le F t (S t) (leq_succ_r (leq_refl t)) _ (mF i t)).
     pose proof (mw t i).
-    exact (measurable_real_plus (H1 := F (S t)) _ _
-             (IsMeasurableMap1 := measurable_real_mult (H1 := F (S t)) _ _
-                (IsMeasurableMap1 := measurable_real_plus (H1 := F (S t)) _ _
-                   (IsMeasurableMap0 := measurable_real_plus (H1 := F (S t)) _ _
-                      (IsMeasurableMap1 := measurable_real_opp (H1 := F (S t)) _))))).
+    exact (measurable_real_plus (H := F (S t)) _ _
+             (IsMeasurableMap1 := measurable_real_mult (H := F (S t)) _ _
+                (IsMeasurableMap1 := measurable_real_plus (H := F (S t)) _ _
+                   (IsMeasurableMap0 := measurable_real_plus (H := F (S t)) _ _
+                      (IsMeasurableMap1 := measurable_real_opp (H := F (S t)) _))))).
   Qed.
 
   (** Tsitsiklis's theorem 1: the iterates are bounded almost surely. *)

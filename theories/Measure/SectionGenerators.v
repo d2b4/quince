@@ -28,12 +28,18 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core Universes.TruncType ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Subsets DiagonalSum
   Projective.
 From Quince.Measure Require Import SigmaAlgebra SigmaGenerated ProductSigma.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. The σ-algebra a sequence generates *)
 
@@ -88,7 +94,7 @@ Qed.
 
 Section SlicesLeft.
 
-  Context {X Y : Type} `{IsSigmaAlgebra X} `{IsSigmaAlgebra Y} `{Univalence}.
+  Context {X Y : Type} `{IsSigmaAlgebra X} `{IsSigmaAlgebra Y}.
 
   (** The sequence [A] of measurable subsets of [Y] generates every slice [E_x]. *)
   Definition slices_seq_l (E : X * Y -> HProp) (A : nat -> Y -> HProp) : Type
@@ -122,13 +128,12 @@ Section SlicesLeft.
              (fun y => c (x, y))).
   Qed.
 
-  Context `{ExcludedMiddle}.
 
   Lemma slices_generated_l_rect (A : X -> HProp) (B : Y -> HProp) (mB : is_measurable B)
     : slices_generated_l (rect A B).
   Proof.
     refine (tr (fun _ => B; (fun _ => mB, fun x => _))).
-    exact (@measurable_section_l_rect X Y _ (issigmaalgebra_seq _) _ _ A B
+    exact (@measurable_section_l_rect _ _ X Y _ (issigmaalgebra_seq _) A B
              (measurable_seq_gen_term (fun _ => B) 0%nat) x).
   Qed.
 
@@ -170,7 +175,7 @@ End SlicesLeft.
 
 Section SlicesRight.
 
-  Context {X Y : Type} `{IsSigmaAlgebra X} `{IsSigmaAlgebra Y} `{Univalence}.
+  Context {X Y : Type} `{IsSigmaAlgebra X} `{IsSigmaAlgebra Y}.
 
   (** The sequence [A] of measurable subsets of [X] generates every slice [E^y]. *)
   Definition slices_seq_r (E : X * Y -> HProp) (A : nat -> X -> HProp) : Type
@@ -204,13 +209,12 @@ Section SlicesRight.
              (fun x => c (x, y))).
   Qed.
 
-  Context `{ExcludedMiddle}.
 
   Lemma slices_generated_r_rect (A : X -> HProp) (B : Y -> HProp) (mA : is_measurable A)
     : slices_generated_r (rect A B).
   Proof.
     refine (tr (fun _ => A; (fun _ => mA, fun y => _))).
-    exact (@measurable_section_r_rect X Y _ (issigmaalgebra_seq _) _ _ A B
+    exact (@measurable_section_r_rect _ _ X Y _ (issigmaalgebra_seq _) A B
              (measurable_seq_gen_term (fun _ => A) 0%nat) y).
   Qed.
 
@@ -246,3 +250,5 @@ Section SlicesRight.
   Qed.
 
 End SlicesRight.
+
+End Classical.

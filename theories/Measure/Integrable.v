@@ -22,6 +22,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Orders CRingTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle MinMax.
@@ -31,6 +32,11 @@ From Quince.Measure Require Import ExtendedArith SigmaAlgebra MeasurableMap Bore
   SimpleFunction SimpleIntegral SimpleRep Integral IntegralAdditive IntegralScaling.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 #[local] Existing Instance measurable_ennreal.
 #[local] Existing Instance measurable_R.
@@ -59,7 +65,7 @@ Proof. exact (of_real_abs _). Qed.
 
 Section Integrable.
 
-  Context `{Univalence} `{ExcludedMiddle} {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
+  Context {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
     (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu}.
 
   Global Instance measurable_real_abs (f : X -> R) `{!IsMeasurableMap f}
@@ -198,7 +204,7 @@ End Integrable.
     its integral by [c]. *)
 Section MeasureScale.
 
-  Context `{Univalence} `{ExcludedMiddle} {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
+  Context {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
     (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu}.
 
   Lemma integrable_measure_scale (c : nonneg_real) (g : X -> R) `{!IsIntegrable mu g}
@@ -206,7 +212,7 @@ Section MeasureScale.
   Proof.
     split; [exact _ |].
     rewrite (lintegral_measure_scale mu c (fun x => of_real (Rabs (g x)))).
-    exact (finite_scale c _ (@integrable_finite _ _ _ _ mu g _)).
+    exact (finite_scale c _ (integrable_finite mu (f := g))).
   Qed.
 
   Theorem integral_measure_scale (c : nonneg_real) (g : X -> R) `{!IsMeasurableMap g}
@@ -219,3 +225,5 @@ Section MeasureScale.
   Qed.
 
 End MeasureScale.
+
+End Classical.

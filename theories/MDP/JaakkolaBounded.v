@@ -104,10 +104,10 @@ Section Bounded.
     intros t.
     pose proof (measurable_vmax_abs (H1 := F t) n (fun j z => x t j z)
                   (fun j => x_adapted_beta F x alpha beta w Fd mx0 ma mb mF mw hrec j t)) as m.
-    pose proof (measurable_real_plus (H1 := F t) _ _ (IsMeasurableMap0 := measurable_real_const (H1 := F t) 1)
+    pose proof (measurable_real_plus (H := F t) _ _ (IsMeasurableMap0 := measurable_real_const (H := F t) 1)
                   (IsMeasurableMap1 := m)) as m1.
-    exact (measurable_real_scal (H1 := F t) A _
-             (IsMeasurableMap0 := measurable_real_mult (H1 := F t) _ _ (IsMeasurableMap0 := m1)
+    exact (measurable_real_scal (H := F t) A _
+             (IsMeasurableMap0 := measurable_real_mult (H := F t) _ _ (IsMeasurableMap0 := m1)
                                     (IsMeasurableMap1 := m1))).
   Qed.
 
@@ -149,7 +149,7 @@ Section Bounded.
     (i : Fin n) : ae (pmeasure P) (fun z => Un_cv (fun t => r t i z) 0).
   Proof.
     exact (tsitsiklis_lemma1_random P F (fun t => r t i) (fun t => w t i) (fun t => alpha t i) (fun t => beta t i)
-             B (hw := fun t => hw t i) (measurable_real_const (H1 := F 0%nat) 0) (fun t => mw t i) (ma i) (mb i)
+             B (hw := fun t => hw t i) (measurable_real_const (H := F 0%nat) 0) (fun t => mw t i) (ma i) (mb i)
              moment_adapted (ha0_i i) (ha1_i i) (hb0_i i) (hb1_i i) (fun t => hce t i) (fun t => hv t i)
              moment_bounded (ha_i i) (fun t z => idpath) Cb (hC i)).
   Qed.
@@ -161,7 +161,7 @@ Section Bounded.
     (i : Fin n) : ae (pmeasure P) (fun z => Un_cv (fun t => r t i z) 0).
   Proof.
     exact (tsitsiklis_lemma1_random_uniform P F (fun t => r t i) (fun t => w t i) (fun t => alpha t i)
-             (fun t => beta t i) B (hw := fun t => hw t i) (measurable_real_const (H1 := F 0%nat) 0)
+             (fun t => beta t i) B (hw := fun t => hw t i) (measurable_real_const (H := F 0%nat) 0)
              (fun t => mw t i) (ma i) (mb i) moment_adapted (ha0_i i) (ha1_i i) (hb0_i i) (hb1_i i)
              (fun t => hce t i) (fun t => hv t i) moment_bounded (ha_i i) (fun t z => idpath) eps N (hT i)).
   Qed.

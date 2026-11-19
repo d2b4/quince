@@ -30,6 +30,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Fin Operations Notations Orders HPropLattice Subsets
   DiagonalSum.
@@ -44,6 +45,11 @@ From Quince.Measure Require Import SigmaAlgebra SigmaGenerated MeasurableMap Bor
   LebesgueInterval RealGrid VecSigma.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 #[local] Existing Instance open_R.
 #[local] Existing Instance measurable_R.
@@ -73,7 +79,6 @@ Qed.
 
 Section VecGrid.
 
-  Context `{Univalence} `{ExcludedMiddle}.
 
   (** * 2. Grid boxes *)
 
@@ -159,5 +164,7 @@ End VecGrid.
 
 Example vec_index_last (n m : nat) : vec_index n.+1 m (inr tt) = snd (diag_pair m) := idpath.
 
-Example vec_grid_box_at `{Univalence} (n : nat) (j : Fin n -> nat) (x : Fin n -> R)
+Example vec_grid_box_at (n : nat) (j : Fin n -> nat) (x : Fin n -> R)
   : vec_grid_box j x = Build_HProp (forall i, grid_interval (j i) (x i)) := idpath.
+
+End Classical.

@@ -191,6 +191,27 @@ is written and when to add one.
   `refine` that left a `Decidable (… < …)` goal for `Rle_lt_dec` gets it
   from `lem` by search, leaving no goal for the next tactic
   (Topology/SeqCompact) (2026-11-18).
+- Dropping an anonymous `` `{Univalence} `` or `` `{ExcludedMiddle} ``
+  binder for the section's named `lem` and `ua` renames the anonymous
+  binders after it (`(H1 := m)` gives "Wrong argument name H1 (possible
+  names: lem ua X H ...)": write `(H := m)`), and moves the two to the
+  front (`@lemma X Y _ _ _ _` gives "The term "X" has type "Type" while
+  it is expected to have type "ExcludedMiddle""). Every file that calls
+  the lemma so breaks too, in directories not yet in a section: grep
+  them for `(H1 := ` and for `@` calls of the moved lemmas, and give
+  arguments by name, `(measurable_fst (X := A) (Y := B))`, rather than by
+  position, which moves again on the cuts. A file-level
+  `#[local] Existing Instance` inside the section is lost where the
+  section closes around a `Hint`: put it before `Section Classical`
+  (Measure/IndicatorReal). On the cuts, an instance in the context,
+  `` `{HasTrChoice 0 nat} ``, is not found for `tonelli_r` ("Could not find
+  an instance for "HasTrChoice 0 nat""; its universe differs): give it,
+  `(HasTrChoice0 := HasTrChoice0)`, and `pose proof` the `IsMeasure`
+  instances first (Measure/LinearChange, IteratedVecOrder,
+  IteratedVecSplit); and `exact` of a lemma whose predicate lives at the
+  universe of `Rle` fails ("Unable to unify "H (preimage g (ray_e t))""):
+  `refine (transport is_measurable _ h)` and `path_subset`
+  (Measure/SimpleRep) (2026-11-18).
 - `clear - h1 h2` before `linarith` over `R` in a section over
   `ExcludedMiddle` and `Univalence` clears the two hypotheses, and
   `linarith` then finds no `IsOrderedField R`. Keep them, `clear - lem ua

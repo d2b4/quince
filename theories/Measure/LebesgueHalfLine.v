@@ -22,6 +22,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core Universes.TruncType ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Orders RangeSum
  HPropLattice CompleteLattice Subsets OrderedSquares Projective CRingTactic.
@@ -32,6 +33,11 @@ From Quince.Measure Require Import ExtendedArith IntervalLength OuterMeasure Ext
   ExtendedSup ExtendedSeries Caratheodory LebesgueOuter.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Lengths in [[0, ∞]] *)
 
@@ -45,7 +51,7 @@ Qed.
 
 Section HalfLine.
 
-  Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat}.
+  Context `{HasTrChoice 0 nat}.
 
   Lemma lebesgue_outer_interval (c d : R) (p : c ≤ d)
     : lebesgue_outer (open_interval c d) ≤ of_real (d - c).
@@ -180,3 +186,5 @@ Section HalfLine.
   Qed.
 
 End HalfLine.
+
+End Classical.

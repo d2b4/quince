@@ -17,6 +17,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Orders Subsets Projective CRingTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs.
@@ -27,6 +28,11 @@ From Quince.Measure Require Import ExtendedReal SigmaAlgebra MeasurableMap Borel
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 
@@ -34,7 +40,7 @@ Local Open Scope hierarchy_scope.
 
 Section Bounds.
 
-  Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat}.
+  Context `{HasTrChoice 0 nat}.
 
   Lemma power_rind_mult (B p : R) (hB : 0 ≤ B) (hp : 0 < p) (D : R -> HProp) (x : R)
     : power (B * rind D x) p = power B p * rind D x.
@@ -86,7 +92,7 @@ End Bounds.
 (** * 2. Examples *)
 
 (** The indicator of [[a, c)], bounded by [1 χ_[a, c)]. *)
-Example islp_rind_ico `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} (p a c : R)
+Example islp_rind_ico `{HasTrChoice 0 nat} (p a c : R)
   (hp : 0 < p)
   : IsLp lebesgue p (rind (ico a c)).
 Proof.
@@ -95,3 +101,5 @@ Proof.
             (lebesgue_ico_finite a c) (fun x => _)).
   rewrite (Rabs_pos_eq _ (rind_nonneg _ x)), Rmult_1_l. exact (Rle_refl _).
 Qed.
+
+End Classical.

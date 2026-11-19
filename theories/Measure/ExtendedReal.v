@@ -31,12 +31,18 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import Operations Notations Orders CRingTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities.
 From Quince.Numbers Require Import Linarith.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. The carrier *)
 
@@ -110,10 +116,16 @@ Example fin_plus (x y : R) (hx : 0 ≤ x) (hy : 0 ≤ y)
 Example plus_infty_at (a : ennreal) : a + infty = infty
   := match a with inl _ => idpath | inr _ => idpath end.
 
+End Classical.
+
+(** Tactics outlive only a section they are defined outside. *)
 Ltac ennreal_cases :=
   repeat match goal with
          | a : ennreal |- _ => destruct a as [[?x ?hx] | []]
          end; cbn.
+
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 Lemma ennreal_plus_comm (a b : ennreal) : a + b = b + a.
 Proof. ennreal_cases; try reflexivity. apply path_fin. cring_paths. Qed.
@@ -154,6 +166,8 @@ Proof. exact (Rle_antisym _ _ l hx). Qed.
 Lemma mult_pos_le_zero (x y : R) (hx : 0 < x) (hy : 0 < y) (l : x * y ≤ 0) : Empty.
 Proof. exact (Rlt_not_le _ _ (Rmult_lt_0_compat _ _ hx hy) l). Qed.
 
+End Classical.
+
 Ltac ennreal_decide :=
   repeat match goal with
          | |- context [Rle_lt_dec ?u ?v] => destruct (Rle_lt_dec u v)
@@ -179,6 +193,9 @@ Ltac ennreal_solve :=
   ennreal_cases; cbn in *; repeat (unfold scale_infty; cbn; ennreal_decide; ennreal_zeros);
   try reflexivity; try exact tt; try contradiction;
   try (apply path_fin; cring_paths); try ennreal_contra; try linarith.
+
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 Example mult_infty_zero : (0 : ennreal) * infty = 0.
 Proof. ennreal_solve. Qed.
@@ -231,3 +248,5 @@ Qed.
 
 Lemma finite_scale (c : nonneg_real) (a : ennreal) (ha : a <> infty) : inl c * a <> infty.
 Proof. exact (mult_ne_infty (inl c) a (inl_ne_inr _ _) ha). Qed.
+
+End Classical.

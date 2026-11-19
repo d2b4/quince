@@ -17,6 +17,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Subsets RangeSum.
 From Quince.Reals Require Import Axioms Derived Order Inequalities.
@@ -25,9 +26,14 @@ From Quince.Measure Require Import ExtendedArith SigmaAlgebra ExtendedReal Exten
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 (** * 1. Scaled measures *)
 
-Lemma ismeasure_scale `{Funext} `{ExcludedMiddle} {X : Type} `{Measurable X}
+Lemma ismeasure_scale `{Funext} {X : Type} `{Measurable X}
   (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu} (c : ennreal) (hc : c <> infty)
   : IsMeasure (fun A => c * mu A).
 Proof.
@@ -45,7 +51,9 @@ Qed.
 
 Example of_real_one_at : of_real 1 = 1 := of_real_one.
 
-Example scale_bot `{Funext} `{ExcludedMiddle} {X : Type} `{Measurable X}
+Example scale_bot `{Funext} {X : Type} `{Measurable X}
   (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu} (c : ennreal) (hc : c <> infty)
   : (fun A => c * mu A) ⊥ = 0
-  := @emeasure_bot _ _ _ (ismeasure_scale mu c hc).
+  := emeasure_bot (IsMeasure := ismeasure_scale mu c hc).
+
+End Classical.

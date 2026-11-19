@@ -22,6 +22,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle
   Spaces.Nat.Core.
 From Quince.Hierarchy Require Import List Operations Notations Orders RangeSum
@@ -38,22 +39,27 @@ From Quince.Measure Require Import ExtendedArith SigmaAlgebra MeasurableMap Bore
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 #[local] Existing Instance measurable_ennreal.
 #[local] Existing Instance measurable_R.
 
 (** * 1. The measure with a density *)
 
-Definition with_density `{Univalence} `{ExcludedMiddle} {X : Type} `{Measurable X}
+Definition with_density {X : Type} `{Measurable X}
   (mu : (X -> HProp) -> ennreal) (d : X -> R) (U : X -> HProp) : ennreal
   := lintegral mu (fun x => of_real (d x * rind U x)).
 
-Example with_density_at `{Univalence} `{ExcludedMiddle} {X : Type} `{Measurable X}
+Example with_density_at {X : Type} `{Measurable X}
   (mu : (X -> HProp) -> ennreal) (d : X -> R) (U : X -> HProp)
   : with_density mu d U = lintegral mu (fun x => of_real (d x * rind U x)) := idpath.
 
 Section WithDensity.
 
-  Context `{Univalence} `{ExcludedMiddle} {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
+  Context {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
     (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu} (d : X -> R) `{!IsMeasurableMap d}
     (hd : forall x, 0 ≤ d x).
 
@@ -224,3 +230,5 @@ Section WithDensity.
   Qed.
 
 End WithDensity.
+
+End Classical.

@@ -41,6 +41,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders Subsets RangeSum
   Projective SeqApp.
@@ -49,6 +50,11 @@ From Quince.Measure Require Import SigmaAlgebra SigmaGenerated FiniteMeasure Ext
   SigmaFiniteCover SetSemialgebra SemialgebraAlgebra.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Conditions (i) and (ii) *)
 
@@ -59,7 +65,7 @@ Definition FinitelyAdditive {X : Type} (C : (X -> HProp) -> Type)
      C S -> IsFiniteUnion C S N D -> mu S = sum_range (fun n => mu (D n)) N.
 
 (** Durrett's (ii): [μ S ≤ Σᵢ μ(Sᵢ)] when [S] is a countable disjoint union of members [Sᵢ]. *)
-Definition DisjointSubadditive `{Funext} `{ExcludedMiddle} {X : Type} (C : (X -> HProp) -> Type)
+Definition DisjointSubadditive `{Funext} {X : Type} (C : (X -> HProp) -> Type)
   (mu : (X -> HProp) -> ennreal) : Type
   := forall (S : X -> HProp) (D : nat -> X -> HProp),
      C S -> (forall n, C (D n)) -> Disjoint D -> (forall x, sup D x <-> S x)
@@ -73,13 +79,13 @@ Proof.
   exact ((ennreal_plus_zero_l 0)^ @ ap (fun w => w + 0) IH).
 Qed.
 
-Example disjoint_subadditive_zero `{Funext} `{ExcludedMiddle} {X : Type}
+Example disjoint_subadditive_zero `{Funext} {X : Type}
   : DisjointSubadditive (fun _ : X -> HProp => Unit) (fun _ => 0).
 Proof. intros S D _ _ _ _. exact (zero_le _). Qed.
 
 Section Extension.
 
-  Context `{Univalence} `{ExcludedMiddle} {X : Type} (C : (X -> HProp) -> Type)
+  Context {X : Type} (C : (X -> HProp) -> Type)
     `{!IsSetSemialgebra C} (b : C ⊥) (mu : (X -> HProp) -> ennreal) (mu_bot : mu ⊥ = 0)
     (add : FinitelyAdditive C mu).
 
@@ -158,13 +164,13 @@ Section Extension.
     exact (measurable_sup _ (fun n => generated_base C _ (sD n))).
   Qed.
 
-  Lemma ispremeasure_fdu (nu : (X -> HProp) -> ennreal) (m : @IsMeasure X (measurable_generated C) nu)
+  Lemma ispremeasure_fdu (nu : (X -> HProp) -> ennreal) (m : IsMeasure (X := X) (H := (measurable_generated C)) nu)
     : IsPreMeasure (finite_disjoint_unions C) nu.
   Proof.
     pose proof (issigmaalgebra_generated C).
-    snapply Build_IsPreMeasure; [exact (@emeasure_bot _ (measurable_generated C) nu m) |].
+    snapply Build_IsPreMeasure; [exact (emeasure_bot (H := measurable_generated C) (mu := nu) (IsMeasure := m)) |].
     intros E fE dE _.
-    exact (@emeasure_sigma_additive _ (measurable_generated C) nu m E (fun n => fdu_generated _ (fE n)) dE).
+    exact (emeasure_sigma_additive (H := measurable_generated C) (mu := nu) (IsMeasure := m) E (fun n => fdu_generated _ (fE n)) dE).
   Qed.
 
   (** Two pre-measures on the algebra agreeing with [μ] on [C] agree. *)
@@ -205,15 +211,15 @@ Section Extension.
   Theorem semialgebra_extension (F : nat -> X -> HProp)
     (fF : forall n, finite_disjoint_unions C (F n)) (iF : forall n, hk_outer C mu (F n) <> infty)
     (cF : forall x, merely {n : nat & F n x})
-    : (@IsMeasure X (measurable_generated C) (hk_outer C mu)
+    : (IsMeasure (X := X) (H := (measurable_generated C)) (hk_outer C mu)
        * (forall S, C S -> hk_outer C mu S = mu S)
-       * (forall nu, @IsMeasure X (measurable_generated C) nu -> (forall S, C S -> nu S = mu S)
+       * (forall nu, IsMeasure (X := X) (H := (measurable_generated C)) nu -> (forall S, C S -> nu S = mu S)
           -> forall E, measurable_generated C E -> nu E = hk_outer C mu E))%type.
   Proof.
     destruct (ismeasure_semiring_generated C mu) as [m a].
     destruct semialgebra_extension_algebra as [[p _] u].
     pose proof (issigmaalgebra_generated C).
-    assert (h : forall nu, @IsMeasure X (measurable_generated C) nu -> (forall S, C S -> nu S = mu S)
+    assert (h : forall nu, IsMeasure (X := X) (H := (measurable_generated C)) nu -> (forall S, C S -> nu S = mu S)
                -> forall E, measurable_generated C E
                -> nu E = hk_outer (finite_disjoint_unions C) (hk_outer C mu) E).
     { intros nu mn an E g.
@@ -224,3 +230,5 @@ Section Extension.
   Qed.
 
 End Extension.
+
+End Classical.

@@ -24,6 +24,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import List Operations Notations Orders
   HPropLattice Subsets.
@@ -34,6 +35,11 @@ From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel FiniteMeasur
 
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 #[local] Existing Instance measurable_ennreal.
 #[local] Existing Instance measurable_R.
@@ -81,7 +87,7 @@ Section Pullback.
 
   Context {X Y : Type} (f : X -> Y).
 
-  Lemma srep_value_pullback `{ExcludedMiddle} (l : srep Y) (x : X)
+  Lemma srep_value_pullback (l : srep Y) (x : X)
     : srep_value (srep_pullback f l) x = srep_value l (f x).
   Proof.
     induction l as [| [c A] l IH]; [reflexivity |].
@@ -109,7 +115,7 @@ End Pullback.
 
 Section ChangeOfVariables.
 
-  Context `{Univalence} `{ExcludedMiddle} {X Y : Type} `{Measurable X} `{!IsSigmaAlgebra X}
+  Context {X Y : Type} `{Measurable X} `{!IsSigmaAlgebra X}
     `{Measurable Y} `{!IsSigmaAlgebra Y} (f : X -> Y) `{!IsMeasurableMap f}
     (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu}.
 
@@ -156,3 +162,5 @@ Section ChangeOfVariables.
   Qed.
 
 End ChangeOfVariables.
+
+End Classical.

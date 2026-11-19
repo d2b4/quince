@@ -28,6 +28,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Subsets Projective.
 From Quince.Reals Require Import Axioms Abs.
@@ -38,6 +39,11 @@ From Quince.Measure Require Import ExtendedReal SigmaAlgebra MeasurableMap Borel
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 (** * 1. Lebesgue measure and the integral *)
 
 #[local] Existing Instance measurable_R.
@@ -46,7 +52,7 @@ Local Open Scope hierarchy_scope.
 
 Section TranslateIntegral.
 
-  Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat}.
+  Context `{HasTrChoice 0 nat}.
 
   Corollary lebesgue_translate (t : R) (A : R -> HProp)
     : lebesgue (translate t A) = lebesgue A.
@@ -109,3 +115,5 @@ Example epushforward_translate_at (t : R) (mu : (R -> HProp) -> ennreal)
   (V : R -> HProp)
   : epushforward (fun x : R => x - t) mu V = mu (translate t V)
   := idpath.
+
+End Classical.

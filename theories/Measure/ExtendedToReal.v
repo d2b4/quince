@@ -18,6 +18,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types ExcludedMiddle.
 From Quince.Hierarchy Require Import List Operations Notations Orders RangeSum
   Subsets.
@@ -31,22 +32,27 @@ From Quince.Measure Require Import ExtendedArith SigmaAlgebra MeasurableMap Bore
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 #[local] Existing Instance measurable_R.
 
 (** * 1. Products and values of representations *)
 
-Fixpoint srep_rvalue `{ExcludedMiddle} {X : Type} (l : srep X) (x : X) : R
+Fixpoint srep_rvalue {X : Type} (l : srep X) (x : X) : R
   := match l with
      | nil => 0
      | (c, A) :: l => c.1 * rind A x + srep_rvalue l x
      end.
 
-Example srep_rvalue_nil `{ExcludedMiddle} {X : Type} (x : X)
+Example srep_rvalue_nil {X : Type} (x : X)
   : srep_rvalue (nil : srep X) x = 0 := idpath.
 
 Section RealValue.
 
-  Context `{Univalence} `{ExcludedMiddle} {X : Type}.
+  Context {X : Type}.
 
   Lemma srep_rvalue_nonneg (l : srep X) (x : X) : 0 ≤ srep_rvalue l x.
   Proof.
@@ -74,7 +80,7 @@ End RealValue.
 
 (** * 2. Finite measures from measures with finite values *)
 
-Lemma isfinitemeasure_to_real_measurable `{Funext} `{ExcludedMiddle} {X : Type} `{IsSigmaAlgebra X}
+Lemma isfinitemeasure_to_real_measurable `{Funext} {X : Type} `{IsSigmaAlgebra X}
   (nu : (X -> HProp) -> ennreal) `{!IsMeasure nu} (hfin : forall U, is_measurable U -> nu U <> infty)
   : IsFiniteMeasure (fun U => to_real (nu U)).
 Proof.
@@ -96,7 +102,9 @@ Proof.
              _ (to_real_nonneg _) s).
 Qed.
 
-Lemma isfinitemeasure_to_real `{Funext} `{ExcludedMiddle} {X : Type} `{IsSigmaAlgebra X}
+Lemma isfinitemeasure_to_real `{Funext} {X : Type} `{IsSigmaAlgebra X}
   (nu : (X -> HProp) -> ennreal) `{!IsMeasure nu} (hfin : forall U, nu U <> infty)
   : IsFiniteMeasure (fun U => to_real (nu U)).
 Proof. exact (isfinitemeasure_to_real_measurable nu (fun U _ => hfin U)). Qed.
+
+End Classical.

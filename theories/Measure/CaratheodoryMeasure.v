@@ -25,6 +25,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core Universes.TruncType ExcludedMiddle
   Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders RangeSum HPropLattice
@@ -34,10 +35,15 @@ From Quince.Measure Require Import SigmaAlgebra FiniteMeasure DisjointDifference
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 Section CaratheodoryTheorem.
 
   Context {X : Type} (nu : (X -> HProp) -> ennreal) `{!IsOuterMeasure nu}
-    `{Univalence} `{ExcludedMiddle}.
+.
 
   (** * 1. Finite unions of a disjoint sequence *)
 
@@ -124,7 +130,7 @@ Section CaratheodoryTheorem.
     - exact caratheodory_sup.
   Qed.
 
-  Theorem ismeasure_caratheodory : @IsMeasure X (caratheodory nu) nu.
+  Theorem ismeasure_caratheodory : IsMeasure (X := X) (H := caratheodory nu) nu.
   Proof.
     snapply Build_IsMeasure; [exact outer_bot |].
     intros E mE d.
@@ -150,3 +156,5 @@ End CaratheodoryTheorem.
 Example caratheodory_zero `{Funext} {X : Type} (E : X -> HProp)
   : caratheodory (fun _ : X -> HProp => 0 : ennreal) E
   := fun A => (ennreal_plus_zero_l 0)^.
+
+End Classical.

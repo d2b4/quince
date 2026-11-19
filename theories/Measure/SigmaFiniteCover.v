@@ -24,6 +24,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Notations Subsets Projective.
 From Quince.Measure Require Import ExtendedReal SigmaAlgebra SigmaGenerated Measure SetAlgebra
@@ -31,9 +32,14 @@ From Quince.Measure Require Import ExtendedReal SigmaAlgebra SigmaGenerated Meas
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 Section Cover.
 
-  Context `{Univalence} `{ExcludedMiddle} {X : Type} (A : (X -> HProp) -> Type)
+  Context {X : Type} (A : (X -> HProp) -> Type)
     `{!IsSetAlgebra A} (mu0 : (X -> HProp) -> ennreal) `{!IsPreMeasure A mu0}.
 
   (** * 1. Finite unions of members of finite measure *)
@@ -94,3 +100,5 @@ Section Cover.
   Proof. exact (hk_unique_generated A mu0 mu hA agree (exhaustion_of_cover F aF fF cF) E g). Qed.
 
 End Cover.
+
+End Classical.

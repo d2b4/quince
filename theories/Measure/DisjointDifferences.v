@@ -18,12 +18,18 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core Universes.TruncType ExcludedMiddle
   Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations HPropLattice Subsets.
 From Quince.Measure Require Import SigmaAlgebra FiniteMeasure.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. The differences of consecutive terms *)
 
@@ -62,7 +68,6 @@ Section Increasing.
       destruct (h n k x (leq_pred' nm) dn dm).
   Qed.
 
-  Context `{ExcludedMiddle}.
 
   Lemma seq_diff_cover (n : nat) (x : X) (u : U n x) : merely {k : nat & seq_diff U k x}.
   Proof.
@@ -77,7 +82,9 @@ End Increasing.
 
 (** * 3. Measurability *)
 
-Lemma measurable_seq_diff {X : Type} `{IsSigmaAlgebra X} `{Univalence} `{ExcludedMiddle}
+Lemma measurable_seq_diff {X : Type} `{IsSigmaAlgebra X}
   (U : nat -> X -> HProp) (mU : forall n, is_measurable (U n)) (n : nat)
   : is_measurable (seq_diff U n).
 Proof. destruct n as [| k]; [exact (mU 0%nat) | exact (measurable_diff _ _ (mU _) (mU _))]. Qed.
+
+End Classical.

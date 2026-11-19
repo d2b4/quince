@@ -87,7 +87,7 @@ Section Noise.
                   (fun a z => qlearn inh reward γ ns alpha Q0 k (x; a) z)
                   (fun a => qlearn_adapted inh reward γ F ns alpha Q0 hns ma (x; a) k) (inh x)) as mm.
     unfold qtarget, qmax.
-    exact (@measurable_real_plus _ _ Ω (F k) _ _ _ (measurable_real_const (H1 := F k) _)
+    exact (@measurable_real_plus _ _ Ω (F k) _ _ _ (measurable_real_const (H := F k) _)
              (@measurable_real_scal _ _ Ω (F k) _ γ _ mm)).
   Qed.
 

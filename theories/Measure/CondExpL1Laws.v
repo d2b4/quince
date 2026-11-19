@@ -30,6 +30,7 @@
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle
   Colimits.Quotient.
 From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Subsets Projective CRingTactic.
@@ -41,11 +42,16 @@ From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 #[local] Existing Instance measurable_R.
 
 Section CondExpL1Laws.
 
-  Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} {X : Type} `{Measurable X}
+  Context `{HasTrChoice 0 nat} {X : Type} `{Measurable X}
     `{!IsSigmaAlgebra X} (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu}
     (hfin : forall U, mu U <> infty)
     (G : (X -> HProp) -> Type) (sG : @IsSigmaAlgebra X G) (sub : forall U, G U -> is_measurable U).
@@ -89,19 +95,19 @@ Section CondExpL1Laws.
     : l1_sub mu G (lplus u v).
   Proof.
     strip_truncations. destruct hu as [f [mf ef]], hv as [g [mg eg]]. destruct ef, eg.
-    exact (tr (lpf_plus mu 1 (Rle_refl 1) f g; (measurable_real_plus (H1 := G) f g, idpath))).
+    exact (tr (lpf_plus mu 1 (Rle_refl 1) f g; (measurable_real_plus (H := G) f g, idpath))).
   Qed.
 
   Lemma l1_sub_scal (c : R) (u : Lp mu 1) (hu : l1_sub mu G u) : l1_sub mu G (lp_scal mu 1 c u).
   Proof.
     strip_truncations. destruct hu as [f [mf ef]]. destruct ef.
-    exact (tr (lpf_scal mu 1 c f; (measurable_real_scal (H1 := G) c f, idpath))).
+    exact (tr (lpf_scal mu 1 c f; (measurable_real_scal (H := G) c f, idpath))).
   Qed.
 
   Lemma l1_sub_neg (u : Lp mu 1) (hu : l1_sub mu G u) : l1_sub mu G (lp_neg mu 1 u).
   Proof.
     strip_truncations. destruct hu as [f [mf ef]]. destruct ef.
-    exact (tr (lpf_neg mu 1 f; (measurable_real_opp (H1 := G) f, idpath))).
+    exact (tr (lpf_neg mu 1 f; (measurable_real_opp (H := G) f, idpath))).
   Qed.
 
   Theorem cond_exp1_plus (u v : Lp mu 1) : E (lplus u v) = lplus (E u) (E v).
@@ -209,7 +215,7 @@ Section CondExpL1Laws.
       = lp_class mu 1 (lpf_l1 mu hfin (lpf_const mu hfin c)).
   Proof.
     apply cond_exp1_of_sub.
-    exact (tr (lpf_l1 mu hfin (lpf_const mu hfin c); (measurable_real_const (H1 := G) c, idpath))).
+    exact (tr (lpf_l1 mu hfin (lpf_const mu hfin c); (measurable_real_const (H := G) c, idpath))).
   Qed.
 
   Context (K : (X -> HProp) -> Type) (sK : @IsSigmaAlgebra X K) (subK : forall U, K U -> is_measurable U)
@@ -231,3 +237,5 @@ Section CondExpL1Laws.
   Qed.
 
 End CondExpL1Laws.
+
+End Classical.

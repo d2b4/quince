@@ -53,8 +53,8 @@ Section Multiplication.
   Local Lemma measurable_plane_mult
     : IsMeasurableMap (fun p : R * R => snd p * fst p).
   Proof.
-    pose proof (@measurable_fst R R _ _ _ _) as a.
-    pose proof (@measurable_snd R R _ _ _ _) as b.
+    pose proof (measurable_fst (X := R) (Y := R)) as a.
+    pose proof (measurable_snd (X := R) (Y := R)) as b.
     exact (measurable_real_mult (@snd R R) (@fst R R)).
   Qed.
 

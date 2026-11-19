@@ -134,7 +134,7 @@ Section Adapted.
   Proof.
     intros n. induction n as [| n IH]; [exact (mm 0%nat) |].
     pose proof (measurable_filtration_le F n (S n) (leq_succ_r (leq_refl n)) _ IH).
-    exact (measurable_real_max (H1 := F (S n)) _ _ (IsMeasurableMap1 := mm (S n))).
+    exact (measurable_real_max (H := F (S n)) _ _ (IsMeasurableMap1 := mm (S n))).
   Qed.
 
   (** The scale rises where [M_{t+1}] passes [(1 + ε) Gₜ]. *)
@@ -170,22 +170,22 @@ Section Adapted.
   Proof.
     pose proof runmax_adapted as mM.
     intros n. induction n as [| n IH].
-    - exact (measurable_real_max (H1 := F 0%nat) _ _ (IsMeasurableMap0 := mM 0%nat)
-               (IsMeasurableMap1 := measurable_real_const (H1 := F 0%nat) G0)).
+    - exact (measurable_real_max (H := F 0%nat) _ _ (IsMeasurableMap0 := mM 0%nat)
+               (IsMeasurableMap1 := measurable_real_const (H := F 0%nat) G0)).
     - refine (transport (@IsMeasurableMap X R (F (S n)) _)
                 (path_forall _ _ (fun x => (scale_step_eq n x)^)) _).
       pose proof (measurable_filtration_le F n (S n) (leq_succ_r (leq_refl n)) _ IH) as mG.
       pose proof (measurable_filtration_le F n (S n) (leq_succ_r (leq_refl n)) _ (mM n)) as mMn.
       assert (mA : F (S n) (scale_rise n)).
-      { exact (measurable_real_gt (H1 := F (S n)) _ 0
-                 (IsMeasurableMap0 := measurable_real_plus (H1 := F (S n)) _ _
+      { exact (measurable_real_gt (H := F (S n)) _ 0
+                 (IsMeasurableMap0 := measurable_real_plus (H := F (S n)) _ _
                     (IsMeasurableMap0 := mM (S n))
-                    (IsMeasurableMap1 := measurable_real_opp (H1 := F (S n)) _
-                       (IsMeasurableMap0 := measurable_real_scal (H1 := F (S n)) (1 + eps) _
+                    (IsMeasurableMap1 := measurable_real_opp (H := F (S n)) _
+                       (IsMeasurableMap0 := measurable_real_scal (H := F (S n)) (1 + eps) _
                           (IsMeasurableMap0 := mG))))). }
-      exact (measurable_real_max (H1 := F (S n)) _ _ (IsMeasurableMap0 := mG)
-               (IsMeasurableMap1 := measurable_real_mult (H1 := F (S n)) _ _
-                  (IsMeasurableMap0 := measurable_rind (H1 := F (S n)) _ mA)
+      exact (measurable_real_max (H := F (S n)) _ _ (IsMeasurableMap0 := mG)
+               (IsMeasurableMap1 := measurable_real_mult (H := F (S n)) _ _
+                  (IsMeasurableMap0 := measurable_rind (H := F (S n)) _ mA)
                   (IsMeasurableMap1 := mM (S n)))).
   Qed.
 End Adapted.

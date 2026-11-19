@@ -22,6 +22,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import List Operations Notations Orders HPropLattice.
 From Quince.Reals Require Import Axioms Abs.
@@ -31,12 +32,17 @@ From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 #[local] Existing Instance measurable_ennreal.
 #[local] Existing Instance measurable_R.
 
 Section MeasureAgree.
 
-  Context `{Univalence} `{ExcludedMiddle} {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
+  Context {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
     (mu nu : (X -> HProp) -> ennreal)
     (agree : forall U, is_measurable U -> mu U = nu U).
 
@@ -78,7 +84,9 @@ End MeasureAgree.
 
 (** A measure agrees with itself; the integral of the zero function
     under it, read through [integral_agree]. *)
-Example integral_agree_refl `{Univalence} `{ExcludedMiddle} {X : Type} `{Measurable X}
+Example integral_agree_refl {X : Type} `{Measurable X}
   `{!IsSigmaAlgebra X} (mu : (X -> HProp) -> ennreal) (f : X -> R)
   : integral mu f = integral mu f
   := integral_agree mu mu (fun _ _ => idpath) f.
+
+End Classical.

@@ -32,6 +32,7 @@
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import List Operations Notations Orders.
 From Quince.Reals Require Import Axioms.
@@ -44,12 +45,17 @@ From Quince.Measure Require Import ExtendedArith SigmaAlgebra MeasurableMap Bore
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance measurable_ennreal.
 
 Section Factor.
 
-  Context `{Univalence} `{ExcludedMiddle} {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
+  Context {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
     (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu}
     (G : (X -> HProp) -> Type) (sG : @IsSigmaAlgebra X G) (sub : forall U, G U -> is_measurable U).
 
@@ -150,7 +156,7 @@ Section Factor.
     rewrite (lintegral_sup_seq mu _ (mk g _) (inc g)), (lintegral_sup_seq mu _ (mk f _) (inc f)).
     apply ap. apply path_forall. intros n.
     pose proof (@simple_srep _ _ X G sG (fun x => approx (h x) n)
-                  (issimple_approx (H1 := G) (IsSigmaAlgebra0 := sG) h (IsMeasurableMap0 := mh) n)) as r. strip_truncations.
+                  (issimple_approx (H := G) (IsSigmaAlgebra0 := sG) h (IsMeasurableMap0 := mh) n)) as r. strip_truncations.
     destruct r as [l [ml el]].
     rewrite <- (lintegral_ext mu _ _ (fun x => ap (mult (g x)) (el x))),
       <- (lintegral_ext mu _ _ (fun x => ap (mult (f x)) (el x))).
@@ -202,9 +208,11 @@ Section Factor.
 End Factor.
 
 (** The indicator of a set of [G] as the factor gives back the defining property. *)
-Example cond_exp_pos_factor_indicator `{Univalence} `{ExcludedMiddle} {X : Type} `{Measurable X}
+Example cond_exp_pos_factor_indicator {X : Type} `{Measurable X}
   `{!IsSigmaAlgebra X} (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu}
   (G : (X -> HProp) -> Type) (f g : X -> ennreal) (hg : is_cond_exp_pos mu G f g) (A : X -> HProp)
   (gA : G A)
   : lintegral mu (fun x => g x * indicator A x) = lintegral mu (fun x => f x * indicator A x)
   := snd hg A gA.
+
+End Classical.

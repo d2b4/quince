@@ -30,6 +30,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Fin Operations Notations Orders Subsets Projective CRingTactic.
 From Quince.Combinatorics Require Import FiniteTypes.
@@ -44,6 +45,11 @@ From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 #[local] Existing Instance open_R.
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
@@ -51,7 +57,7 @@ Local Open Scope hierarchy_scope.
 
 Section BoxContinuous.
 
-  Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat}.
+  Context `{HasTrChoice 0 nat}.
 
   (** * 1. Sections along the last coordinate *)
 
@@ -151,9 +157,11 @@ End BoxContinuous.
 
 (** * 4. Examples *)
 
-Example rind_box_snoc_zero `{Univalence} `{ExcludedMiddle} (a b : Fin 1 -> R) (y : Fin 0 -> R)
+Example rind_box_snoc_zero (a b : Fin 1 -> R) (y : Fin 0 -> R)
   (t : R)
   : rind (vec_box a b) (vec_snoc (y, t)) = rind (closed_interval (a (inr tt)) (b (inr tt))) t.
 Proof.
   rewrite rind_box_snoc, (rind_in _ y (fun i => Empty_rec i)). cring_paths.
 Qed.
+
+End Classical.

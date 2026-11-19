@@ -13,6 +13,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types ExcludedMiddle.
 From Quince.Hierarchy Require Import Notations Projective.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle.
@@ -25,6 +26,11 @@ From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 #[local] Existing Instance measurable_prod.
@@ -32,7 +38,7 @@ Local Open Scope hierarchy_scope.
 
 Section ComplexFubini.
 
-  Context `{Univalence} `{ExcludedMiddle} {X Y : Type} `{IsSigmaAlgebra X} `{IsSigmaAlgebra Y}
+  Context {X Y : Type} `{IsSigmaAlgebra X} `{IsSigmaAlgebra Y}
     (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu}
     (nu : (Y -> HProp) -> ennreal) `{!IsMeasure nu} (en : Exhaustion nu).
 
@@ -44,8 +50,8 @@ Section ComplexFubini.
   Lemma measurable_prod_mult (a : X -> R) (b : Y -> R) `{!IsMeasurableMap a} `{!IsMeasurableMap b}
     : IsMeasurableMap (fun p : X * Y => a (fst p) * b (snd p)).
   Proof.
-    pose proof (@measurable_fst X Y _ _ _ _).
-    pose proof (@measurable_snd X Y _ _ _ _).
+    pose proof (measurable_fst (X := X) (Y := Y)).
+    pose proof (measurable_snd (X := X) (Y := Y)).
     pose proof (measurable_compose (@fst X Y) a).
     pose proof (measurable_compose (@snd X Y) b).
     exact (measurable_real_mult (a o fst) (b o snd)).
@@ -122,3 +128,5 @@ Section ComplexFubini.
   Qed.
 
 End ComplexFubini.
+
+End Classical.

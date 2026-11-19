@@ -171,13 +171,13 @@ Section Converge.
   Proof. linarith. Qed.
 
   Lemma qerr0_measurable (i : Fin n) : @IsMeasurableMap Ω R (F 0%nat) _ (xq 0%nat i).
-  Proof. exact (measurable_real_const (H1 := F 0%nat) (Q0 (e^-1 i) - Qs (e^-1 i))). Qed.
+  Proof. exact (measurable_real_const (H := F 0%nat) (Q0 (e^-1 i) - Qs (e^-1 i))). Qed.
 
   Lemma drift_measurable (k : nat) (i : Fin n) : @IsMeasurableMap Ω R (F (S k)) _ (Fq k i).
   Proof.
     pose proof (measurable_filtration_le F k (S k) (leq_succ_r (leq_refl k)) _
                   (bellman_measurable inh t reward γ F ns alpha Q0 hns ma k (e^-1 i))) as m.
-    exact (@measurable_real_plus _ _ Ω (F (S k)) _ _ _ m (measurable_real_const (H1 := F (S k)) (- Qs (e^-1 i)))).
+    exact (@measurable_real_plus _ _ Ω (F (S k)) _ _ _ m (measurable_real_const (H := F (S k)) (- Qs (e^-1 i)))).
   Qed.
 
   Lemma steps_diverge : ae (pmeasure P) (fun z => forall i, cv_infty (sum_range (fun k => aq k i z))).

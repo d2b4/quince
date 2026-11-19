@@ -25,6 +25,7 @@
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import List Operations Notations Orders
   HPropLattice CompleteLattice Subsets CRingTactic.
@@ -37,11 +38,16 @@ From Quince.Measure Require Import ExtendedArith SigmaAlgebra MeasurableMap Exte
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 #[local] Existing Instance measurable_ennreal.
 
 Section ExtendedSets.
 
-  Context `{Univalence} `{ExcludedMiddle} {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
+  Context {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
     (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu}.
 
   (** * 1. Integrals over a set *)
@@ -119,8 +125,8 @@ Section ExtendedSets.
   Lemma cmp_set_sub (g h : X -> ennreal) (mg : @IsMeasurableMap X ennreal G _ g)
     (mh : @IsMeasurableMap X ennreal G _ h) (i j : nat) : G (cmp_set g h i j).
   Proof.
-    exact (@measurable_meet X G sG _ _ _ _ (@measurable_ennreal_le X G h mh _)
-             (@measurable_level_above _ X G sG g mg _)).
+    exact (@measurable_meet X G sG _ _ _ _ (measurable_ennreal_le (H := G) h _)
+             (measurable_level_above (H := G) g _)).
   Qed.
 
   Lemma null_cmp_set (g h : X -> ennreal) (mg : @IsMeasurableMap X ennreal G _ g)
@@ -196,3 +202,5 @@ Section ExtendedSets.
   Qed.
 
 End ExtendedSets.
+
+End Classical.

@@ -20,12 +20,18 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders.
 From Quince.Reals Require Import Axioms Derived Order Completeness.
 From Quince.Measure Require Import ExtendedReal ExtendedSup.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Suprema of predicates *)
 
@@ -51,7 +57,7 @@ Qed.
 
 Section Exists.
 
-  Context `{Funext} `{ExcludedMiddle}.
+  Context `{Funext}.
 
   Theorem sup_set_exists (P : ennreal -> Type) : {s : ennreal & is_sup_set P s}.
   Proof.
@@ -119,3 +125,5 @@ Section Exists.
     : liminf_e u = sup_seq (fun n => inf_e (fun k => u (k + n)%nat)) := idpath.
 
 End Exists.
+
+End Classical.

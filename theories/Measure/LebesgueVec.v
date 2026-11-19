@@ -30,6 +30,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Fin Operations Notations Orders HPropLattice Subsets
   OrderedSquares Projective CRingTactic.
@@ -43,6 +44,11 @@ From Quince.Measure Require Import ExtendedArith SigmaAlgebra MeasurableMap Bore
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 #[local] Existing Instance measurable_prod.
@@ -52,12 +58,12 @@ Local Open Scope hierarchy_scope.
 
 Definition vec_zero : Fin 0 -> R := fun i => Empty_rec i.
 
-Definition vec_point_mass `{ExcludedMiddle} (E : (Fin 0 -> R) -> HProp) : ennreal
+Definition vec_point_mass (E : (Fin 0 -> R) -> HProp) : ennreal
   := match LEM (E vec_zero) _ with inl _ => 1 | inr _ => 0 end.
 
 Section LebesgueVec.
 
-  Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat}.
+  Context `{HasTrChoice 0 nat}.
 
   Lemma vec_point_mass_in (E : (Fin 0 -> R) -> HProp) (e : E vec_zero) : vec_point_mass E = 1.
   Proof.
@@ -91,7 +97,7 @@ Section LebesgueVec.
       rewrite (of_real_fin _ (sub_nonneg_of_le _ _ (Rlt_le_incl _ _ Rlt_0_1))).
       apply path_fin. cring_paths.
     - rewrite (vec_point_mass_out E ne).
-      refine ((@emeasure_bot _ _ lebesgue _)^ @ ap lebesgue _).
+      refine ((emeasure_bot (mu := lebesgue))^ @ ap lebesgue _).
       apply path_subset; [intros t [] | intros t h; exact (ne (fst h))].
   Qed.
 
@@ -143,7 +149,8 @@ Section LebesgueVec.
     induction n as [| n IH].
     - exact ismeasure_vec_point_mass.
     - pose proof (ismeasure_prod_measure_sf (lebesgue_vec n) lebesgue exhaustion_lebesgue).
-      exact (@ismeasure_epushforward _ _ measurable_prod _ vec_snoc (measurable_vec_snoc n) _ X).
+      exact (ismeasure_epushforward (H := measurable_prod) vec_snoc
+               (IsMeasurableMap0 := measurable_vec_snoc n) _ (IsMeasure0 := X)).
   Qed.
 
   (** * 3. Boxes *)
@@ -207,13 +214,15 @@ End LebesgueVec.
 
 (** * 5. Examples *)
 
-Example vec_point_mass_top `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat}
+Example vec_point_mass_top `{HasTrChoice 0 nat}
   : vec_point_mass ⊤ = 1 := vec_point_mass_in ⊤ tt.
 
-Example lebesgue_vec_succ `{Univalence} `{ExcludedMiddle} (n : nat)
+Example lebesgue_vec_succ (n : nat)
   (E : (Fin n.+1 -> R) -> HProp)
   : lebesgue_vec n.+1 E
     = prod_measure (lebesgue_vec n) lebesgue (fun p => E (vec_snoc p)) := idpath.
 
-Example vec_cube_origin `{Univalence} (n k : nat) : vec_cube n k (fun _ => 0).
+Example vec_cube_origin (n k : nat) : vec_cube n k (fun _ => 0).
 Proof. intros i. pose proof (INR_nonneg (S k)). split; linarith. Qed.
+
+End Classical.

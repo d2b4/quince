@@ -110,7 +110,7 @@ Section Theorem3.
     refine (ae_forall_fin (pmeasure P) n _ _). intros i.
     exact (tsitsiklis_lemma1_random P F (fun t => ts_noise_runs alpha beta w i t 0) (fun t => w t i)
              (fun t => alpha t i) (fun t => beta t i) (fun t => Bd t i)
-             (measurable_real_const (H1 := F 0%nat) 0) (fun t => mw t i) (ma i) (mb i) (mB i)
+             (measurable_real_const (H := F 0%nat) 0) (fun t => mw t i) (ma i) (mb i) (mB i)
              (fun t => ae_mono _ _ _ (fun z h => fst (h t i)) ha01)
              (fun t => ae_mono _ _ _ (fun z h => snd (h t i)) ha01)
              (fun t => ae_mono _ _ _ (fun z h => h t i) hb0)

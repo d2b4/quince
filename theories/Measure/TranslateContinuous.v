@@ -20,6 +20,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Projective CRingTactic.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Dist MinMax.
@@ -31,6 +32,11 @@ From Quince.Measure Require Import ExtendedReal SigmaAlgebra MeasurableMap Borel
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 
@@ -38,7 +44,7 @@ Local Open Scope hierarchy_scope.
 
 Section Continuous.
 
-  Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat}.
+  Context `{HasTrChoice 0 nat}.
 
   Lemma translate_small_continuous (p : R) (hp : 0 < p) (g : R -> R) `{!IsMeasurableMap g}
     (cg : forall x, continuity_pt g x) (M : R) (hM : forall x, M ≤ Rabs x -> g x = 0)
@@ -114,7 +120,7 @@ End Continuous.
 
 Section Translate.
 
-  Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat}.
+  Context `{HasTrChoice 0 nat}.
 
   (** [‖f - f_h‖ₚ → 0] as [h → 0], for [1 ≤ p]. *)
   Theorem lp_translate_small (p : R) (hp : 1 ≤ p) (f : R -> R) `{!IsLp lebesgue p f}
@@ -184,3 +190,5 @@ Section Translate.
   Qed.
 
 End Translate.
+
+End Classical.

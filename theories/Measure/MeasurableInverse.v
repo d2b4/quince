@@ -18,6 +18,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations OrderedSquares CRingTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities.
@@ -26,6 +27,11 @@ From Quince.Numbers Require Import Linarith.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel MeasurableReal MeasurableLimit.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 #[local] Existing Instance measurable_R.
 
@@ -44,7 +50,7 @@ Proof.
                                        (continuity_pt_id y)) (continuity_pt_const c y)).
 Qed.
 
-Lemma inv_approx_cv `{ExcludedMiddle} (y : R)
+Lemma inv_approx_cv (y : R)
   : Un_cv (fun k => inv_approx (/ INR (S k)) y) (/ y).
 Proof.
   unfold inv_approx. destruct (dec (y = 0)) as [z | z].
@@ -67,7 +73,7 @@ Qed.
 
 Section Reciprocal.
 
-  Context `{Univalence} `{ExcludedMiddle} {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}.
+  Context {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}.
 
   Lemma measurable_real_inv (f : X -> R) `{!IsMeasurableMap f}
     : IsMeasurableMap (fun x => / f x).
@@ -86,3 +92,5 @@ End Reciprocal.
 (** At [0] every approximant is [0]. *)
 Example inv_approx_zero (c : R) : inv_approx c 0 = 0.
 Proof. unfold inv_approx. cring_paths. Qed.
+
+End Classical.

@@ -20,6 +20,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders Subsets Projective List CRingTactic.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Dist
@@ -35,6 +36,11 @@ From Quince.Measure Require Import ExtendedArith IntervalLength ExtendedReal
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 #[local] Existing Instance open_R.
@@ -44,7 +50,7 @@ Local Open Scope list_scope.
 
 Section Simple.
 
-  Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat}.
+  Context `{HasTrChoice 0 nat}.
 
   (** The sum of the coefficients of a representation, and the
       finiteness of [λ(Aₖ)] where [cₖ > 0]. *)
@@ -97,7 +103,7 @@ Section Simple.
         rewrite Rmult_assoc,
           (Rinv_l_left _ (fun e => Rlt_irrefl 0 (transport (fun y => 0 < y) e pc))).
         exact (Rmult_1_l _). }
-      pose proof (@integrable_finite _ _ _ _ lebesgue _ iA) as fA.
+      pose proof (integrable_finite lebesgue (IsIntegrable := iA)) as fA.
       intro e. apply fA.
       rewrite <- e, <- (lintegral_rind lebesgue A mA).
       apply (ap (lintegral lebesgue)), path_forall. intro x.
@@ -183,7 +189,6 @@ End Simple.
 
 Section Examples.
 
-  Context `{Univalence} `{ExcludedMiddle}.
 
   Example srep_mass_one (c : nonneg_real) (A : R -> HProp) : srep_mass [(c, A)] = c.1 + 0
     := idpath.
@@ -191,3 +196,5 @@ Section Examples.
   Example srep_finite_nil : srep_finite nil = Unit := idpath.
 
 End Examples.
+
+End Classical.

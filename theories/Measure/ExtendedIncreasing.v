@@ -16,6 +16,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Dist.
@@ -25,11 +26,15 @@ From Quince.Measure Require Import ExtendedReal ExtendedSup ExtendedSeries.
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 (** * 1. Increasing real sequences *)
 
 Section Increasing.
 
-  Context `{ExcludedMiddle}.
 
   Lemma increasing_le_add (a : nat -> R) (inc : forall n, a n ≤ a (S n)) (N k : nat)
     : a N ≤ a (k + N)%nat.
@@ -78,3 +83,5 @@ Section Increasing.
   Qed.
 
 End Increasing.
+
+End Classical.
