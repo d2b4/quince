@@ -23,4 +23,25 @@ In this repository, repeatedly fill gaps in docs/concept-map.md until no gap can
 
 ## Current batch
 
-(none)
+Foundation gap "The Dedekind cuts as the reals", step (18): the split
+of `Reals/Dedekind`, item 2 of the split request and item 2 of "the
+route for the reals" (`docs/process/decisions.md`). State: since step
+(17) `R` is the cuts, and every law of `R`, the ring laws included, is
+projected from the one opaque structure `R_structure`, which takes
+`ExcludedMiddle` and `Univalence` (2,655 of 4,425 audited theorems take
+excluded middle, 2,821 univalence). Files: a new
+`theories/Hierarchy/LtOrEqOrderedRing.v` (a constructive ordered
+field is a strictly ordered ring under "`<` or `=`", no excluded
+middle); `theories/Reals/Dedekind.v`, whose commutative ring, strict
+order, ordered and strictly ordered ring, `R1_neq_R0`, the ring and
+strict-order laws, `INR_add` and `archimedes` take at most
+`Univalence`, and whose decidable field, ordered field, Archimedean
+field, `Rinv`, `Rlt_trichotomy` and `completeness` take both, built
+over the constructive instances so the ring instances stay
+convertible; downstream call sites the changed arities break. Tried in
+a scratch copy first; the stable `Rle` probed in the same trial (kept
+as it is if it breaks more than a mechanical rewrite fixes, with a
+backlog line). Counts before and after, with the command, in the
+backlog. Sources: the HoTT Book, first edition, section 11.2 (already
+cited by `Numbers/Cuts`). Why: the owner's order puts the split right
+after the switch.
