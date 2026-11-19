@@ -659,6 +659,103 @@ declarations named were found by `git grep` at `5b0ed38c`; the statements
 typecheck at `f34319d0`, with their proofs `Admitted` unless a proof is
 shown, in a scratch file outside the repository.
 
+## Dual spaces (b3)
+
+**Statements.**
+
+- F1. Over the reals, `rank (A Aᵀ) = rank A` for any matrix `A`.
+  Soudry et al., arXiv 1710.10345v7, Appendix C.5, proof of Lemma 18,
+  p. 42, uses it without proof ("for any matrix A"). The paper states no
+  field; the statement holds over any ordered field and fails over the
+  two-element field (Example below).
+- F2. The step under it, here: `null (Aᵀ A) = null A` over an ordered
+  field, since `vᵀ Aᵀ A v = ‖A v‖²`.
+
+**Route.**
+
+1. `dot v ((AᵀA) v) = dot (A v) (A v)` (`dot_gram_apply`), from
+   `DotProduct.dot_matrix_apply`-style transposition.
+2. F2 (`kernel_gram`): if `AᵀA v = 0` then `‖A v‖² = 0`, so `A v = 0`
+   by `EuclideanNorm.dot_self_zero`; the converse is linearity.
+3. `rank (AᵀA) = rank A` (`rank_gram`): equal kernels have equal
+   nullity (`has_dim_kernel`, `has_dim_unique` through
+   `Dimension.is_basis_iff`), and both matrices have `n` columns, so
+   `nullity_plus_rank` gives equal ranks.
+4. F1 (`rank_mult_transpose`): `A Aᵀ = gram Aᵀ` up to
+   `matrix_transpose_transpose`; then `rank_gram Aᵀ` and
+   `Annihilator.rank_transpose`.
+
+**Lemmas in build order.** In a section over
+`` `{Funext} {F : Type} `{IsOrderedField F} `{!DecidablePaths F} ``.
+
+L1. `vᵀ (AᵀA) v = ‖A v‖²`; L2. F2; L3. `rank (AᵀA) = rank A`; L4. F1.
+
+```coq
+Lemma dot_gram_apply {m n : nat} (A : matrix (R := F) m n) (v : fvec n)
+  : dot v (matrix_apply (gram A) v) = dot (matrix_apply A v) (matrix_apply A v).
+Lemma kernel_gram {m n : nat} (A : matrix (R := F) m n) (v : fvec n)
+  : kernel (eB := 0) (matrix_apply (gram A)) v <-> kernel (eB := 0) (matrix_apply A) v.
+Theorem rank_gram {m n : nat} (A : matrix (R := F) m n)
+  : matrix_rank (gram A) = matrix_rank A.
+Theorem rank_mult_transpose {m n : nat} (A : matrix (R := F) m n)
+  : matrix_rank (matrix_mult A (matrix_transpose A)) = matrix_rank A.
+```
+
+Test, typechecked with a real proof: over the two-element field,
+`A = (1 1)` has rank `1` and `A Aᵀ = (1 + 1) = (0)` has rank `0`, so the
+ordered field is needed.
+
+```coq
+(* in RankNullity's Bool section, with its Local Existing Instances *)
+Example rank_mult_transpose_bool `{Funext}
+  : (matrix_rank (F := Bool) (fun (_ : Fin 1) (_ : Fin 2) => true),
+     matrix_rank (F := Bool) (matrix_mult (fun (_ : Fin 1) (_ : Fin 2) => true)
+                                (matrix_transpose (fun (_ : Fin 1) (_ : Fin 2) => true))))
+    = (1, 0)%nat
+  := idpath.
+```
+
+**Already in Quince** (confirmed at `5b0ed38c`).
+
+- `LinearAlgebra/Symmetric.v`: `gram` (`Bᵀ B`), `gram_symmetric`.
+- `LinearAlgebra/EuclideanNorm.v`: `dot_self_zero`.
+- `LinearAlgebra/RankNullity.v`: `matrix_rank`, `matrix_nullity`,
+  `has_dim_kernel`, `nullity_plus_rank`.
+- `LinearAlgebra/Dimension.v`: `has_dim_unique`, `is_basis_iff`.
+- `LinearAlgebra/Annihilator.v`: `rank_transpose`.
+- `Algebra/MatrixTranspose.v`: `matrix_transpose_transpose`.
+- Lacking: only L1–L4. `DeepLearning/QuadSystem` proves Lemma 18 by
+  least squares and does not need F1; F1 is a stand-alone fact.
+
+**Obstacles.** None classical: every step is constructive over a
+decidable ordered field. `matrix_rank` needs `IsDecField`; the scratch
+file got it from `IsOrderedField` without further instances.
+
+**Split.** One session: (b3) L1–L4 and the example, in a new
+`LinearAlgebra/RankGram.v` (or appended to `Annihilator.v`).
+
+**Faults in the source.** Soudry et al., p. 42, below eq. 118: the
+chain `rank [E X_{S_k} Q_k W_{k,m}] = rank [X_{S_k} Q_k W_{k,m}] = d_k`
+drops two transposes. `X_{S_k}` is `d × |S_k|` (its columns are the
+`xₙ`, p. 41) and `E_k` is `|S_k| × |S_k|`, so neither product is
+defined; eq. 116 (p. 41) has `X_{S_k}^⊤ Q_k W_{k,m}`, and the intended
+chain is `rank [E_k X_{S_k}^⊤ Q_k W_{k,m}] = rank [X_{S_k}^⊤ Q_k W_{k,m}]
+= d_k`. Checked by counting dimensions on the rendered pages 41–42.
+
+**Checked against.** Soudry et al., pp. 41–42 (rendered p. 42, text
+p. 41); the statements typechecked at `f34319d0`.
+
+---
+
+The sections below go in `docs/hints/21-deep-networks.md`, each at the
+place its row has in map order.
+
+**Checked against.** Soudry, Hoffer, Nacson, Gunasekar and Srebro, arXiv
+1710.10345v7, p. 42 (rendered pages), p. 41 (page text). The Quince
+declarations named were found by `git grep` at `5b0ed38c`; the statements
+typecheck at `f34319d0`, with their proofs `Admitted` unless a proof is
+shown, in a scratch file outside the repository.
+
 ## The spectral theorem for real symmetric matrices (landed: route record)
 
 **Statements.** Axler, 4th ed.:

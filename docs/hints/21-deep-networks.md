@@ -16,6 +16,130 @@ The layer `DeepLearning` and the row "Feedforward networks" landed on
 `DeepLearning/FeedforwardGradient`. The rows below import them, and a
 scratch copy of their shapes below is replaced by the import.
 
+## ReLU networks in one dimension (b3)
+
+This starts a new section before "Universal approximation (a)": the
+hint file has no section for the landed rows (a)–(b2). The row has two
+parts of different weight. The one-dimensional part (x1) is ready; the
+`d`-dimensional part (x2) is a far target.
+
+**Statements.** Bach, *Learning Theory from First Principles* (PDF of
+May 26, 2025), section 9.3.1, printed p. 257 (PDF p. 273), paragraph
+"Universal approximation properties":
+
+- F1. Piecewise affine functions approximate any function in `L₂` of
+  `[-R, R]`, Lebesgue measure. Bach cites Rudin (1987) and gives no
+  proof. Stated here for ReLU sums on any `(u, v)`: for `f ∈ L²(R)`
+  zero off `(u, v)` and `ε > 0` there are a ReLU sum `N` and a constant
+  `c` with `‖f − χ_(u,v) (N + c)‖₂ < ε`. "`L²` of an interval" is read as
+  Quince's `ContinuousDense` reads it, as the `f ∈ L²(R)` zero off the
+  interval; that is a restatement, not Bach's wording.
+- F2. A helper: if `|g − h| ≤ δ` on `[u, v]` then
+  `‖χ_(u,v) (g − h)‖_p ≤ δ (v − u)^{1/p}`.
+- F3 (far target). The extension to `R`ᵈ: Bach, same paragraph, p. 257,
+  writes `f(x) = (2π)^{-d} ∫ f̂(ω) e^{iωᵀx} dω` and approximates the
+  one-dimensional sine and cosine by ReLU superpositions; the
+  quantitative form is section 9.3.4, printed pp. 263–264 (PDF
+  pp. 279–280), eqs. (9.12)–(9.14), where `γ₁(f) ≤ (2π)^{-d} (2/R)
+  ∫ |f̂(ω)| (1 + 2R²‖ω‖²) dω` on the ball of radius `R` (read in the page
+  text only, not rendered). Bach's transform has no `2π` in the
+  exponent; Quince's `Fourier/Transform.fourier_transform` uses
+  `e^{−2πitx}`, so the constants change with the convention.
+
+**Route** (for F1).
+
+1. `ContinuousDense.continuous_dense_lp_interval` with `p = 2` and
+   `ε/2` gives a continuous `g`, zero off `(u, v)`, with
+   `‖f − g‖₂ < ε/2`.
+2. `ReluDensity.relu_universal_1d` on `[u, v]` with
+   `δ = ε / (4 (v − u)^{1/2})` gives `ns`, `c` with
+   `|relu_sum ns x + c − g x| < δ` on `[u, v]`.
+3. F2 (`lp_norm_cut_le`): the cut-down difference is bounded by
+   `δ χ_(u,v)`, so it is in `L²` (`LpIndicatorBound.islp_of_rind_bound`)
+   with norm at most `δ (v − u)^{1/2} = ε/4`. Since `g = χ_(u,v) g`,
+   `χ_(u,v) (N + c) − g = χ_(u,v) (N + c − g)`.
+4. `Minkowski.minkowski` (or `minkowski_minus`) adds the two errors:
+   `ε/2 + ε/4 < ε`.
+
+**Lemmas in build order.** In a section over
+`` `{Univalence} `{ExcludedMiddle} `` with the instances
+`measurable_R` and `issigmaalgebra_R`, as in `ContinuousDense`.
+
+L1. F2. L2. F1.
+
+```coq
+Lemma lp_norm_cut_le (p : R) (hp : 0 < p) (u v : R) (huv : u < v) (g h : R -> R)
+  `{!IsMeasurableMap g} `{!IsMeasurableMap h} (delta : R) (hd : 0 ≤ delta)
+  (hgh : forall x, u ≤ x -> x ≤ v -> Rabs (g x - h x) ≤ delta)
+  : lp_norm lebesgue p (fun x => rind (open_interval u v) x * (g x - h x))
+    ≤ delta * power (v - u) (/ p).
+
+Theorem relu_dense_l2_interval (u v : R) (huv : u < v) (f : R -> R)
+  `{!IsLp lebesgue 2 f} (hf : forall x, (x ≤ u) + (v ≤ x) -> f x = 0)
+  (eps : R) (he : 0 < eps)
+  : merely {ns : list (R * R * R) & {c : R &
+      (IsLp lebesgue 2 (fun x => f x - rind (open_interval u v) x * (relu_sum ns x + c))
+       * (lp_norm lebesgue 2 (fun x => f x - rind (open_interval u v) x * (relu_sum ns x + c))
+          < eps))%type}}.
+```
+
+Test by hand of F2's constant: `g − h ≡ δ` on `[u, v]` gives
+`∫ χ_(u,v) δ² = δ² (v − u)`, so the norm is `δ (v − u)^{1/2}`, equal to
+the bound at `p = 2`.
+
+**Already in Quince** (confirmed at `5b0ed38c`).
+
+- `Measure/ContinuousDense.v`: `continuous_dense_lp_interval` (any
+  `0 < p`, `f` zero off `(u, v)`; under `Univalence`, `ExcludedMiddle`).
+- `DeepLearning/ReluDensity.v`: `relu_universal_1d` (a `relu_sum` plus a
+  constant within `ε` on `[a, b]`), `relu_universal_1d_shallow`,
+  `pwl_interpolant`; `DeepLearning/ReluRepresent.v`: `relu_sum`.
+- `Measure/LpIndicatorBound.v`: `islp_of_rind_bound`;
+  `Measure/Minkowski.v`: `minkowski`, `minkowski_minus`;
+  `Measure/LpIntegrable.v`: `IsLp`, `lp_norm`;
+  `Measure/IndicatorReal.v`: `rind`; `Measure/IntervalLength.v`:
+  `open_interval`.
+- Lacking for F1: only L1 and L2. Lacking for F3: any Fourier transform
+  on `R`ᵈ. Section 26's rows and `theories/Fourier/` are on the line
+  only (`fourier_transform : (R -> C) -> R -> C`, `fourier_inversion_at`
+  for `f : R -> C`); no row of section 26 states the transform on `R`ᵈ.
+
+**Obstacles.**
+
+- F1 inherits `ExcludedMiddle` from `relu_universal_1d` and
+  `Univalence`, `ExcludedMiddle` from `continuous_dense_lp_interval`.
+- L1 needs measurability of `rind (open_interval u v) · (g − h)`; the
+  measurability of `relu_sum ns` (continuous) must be found or proved.
+  This was not checked.
+- F3 is blocked on the transform on `R`ᵈ, its inversion, and the
+  variation norm `γ₁` of section 9.3.2. An alternative not through
+  Fourier (from memory, not Bach's route): `L²(R`ᵈ`)` density of
+  continuous compactly supported functions, then section 21's
+  `UniversalApproximation` on a box. Quince has the first only on `R`
+  (`continuous_dense_lp`), so this route also needs a new
+  `Measure` row.
+
+**Split.**
+
+- (b3x1) L1, L2, in `DeepLearning/ReluL2.v`; Bach §9.3.1, printed p. 257
+  (PDF p. 273). One session.
+- (b3x2) far target, F3; Bach §9.3.1, p. 257, and §9.3.4, pp. 263–264
+  (PDF pp. 279–280). Blocked on a Fourier transform on `R`ᵈ (section
+  26) or on `L²(R`ᵈ`)` density of continuous functions (section 6's
+  measure rows).
+
+**Faults in the source.** None found.
+
+**Checked against.** Bach, p. 257 (rendered), pp. 263–264 (text); the
+statements typechecked at `f34319d0`.
+
+**Checked against.** Bach, *Learning Theory from First Principles*, PDF of
+May 26, 2025, p. 257 (rendered pages). Not read: Bach, *Learning Theory from
+First Principles*, PDF of May 26, 2025, section 9.3.4, eqs. (9.12)-(9.14).
+The Quince declarations named were found by `git grep` at `5b0ed38c`; the
+statements typecheck at `f34319d0`, with their proofs `Admitted` unless a
+proof is shown, in a scratch file outside the repository.
+
 ## Universal approximation (a)
 
 **Statements.** Costarelli and Spigler, "Constructive approximation by
@@ -518,6 +642,114 @@ Lemma 2.3 and Theorem 2.3 (pp. 13–14, rendered p. 14); Bach, section
 Theorem F.1, p. 53 (rendered); the statements typechecked at
 `05b6a89`.
 
+## Universal approximation (b1b)
+
+This continues "Universal approximation (b)". Telgarsky's proof of
+Lemma 2.2 is complete, and Quince's `DeepLearning/ExpSpan` already
+follows its twin, Lemma 2.3, so this is a short section (short hint).
+
+**Statement.** Telgarsky, *Deep learning theory lecture notes* (version
+2021-10-27 v0.0-e7150f2d), Lemma 2.2, p. 13: `F_cos,d` is universal.
+`F_cos,d` is the span of `x ↦ cos(wᵀx + b)` (definition of `F_σ,d`,
+p. 12; universality, Definition 2.1, p. 12, on a compact set). The
+proof checks Stone–Weierstrass (Theorem 2.2, p. 13); the separator for
+`x ≠ x'` is `f(z) = cos((z − x')ᵀ(x − x')/‖x − x'‖²)`, with
+`f(x) = cos(1) ≠ cos(0) = f(x')`. Products close under
+`2 cos y cos z = cos(y + z) + cos(y − z)` (p. 12).
+
+**Proof to follow.** Lemma 2.2's four steps, p. 13, in the layout of
+`ExpSpan`: a list of `(c, (a, b))` stands for `Σ c cos(a · x + b)`;
+closure under products by `CosineSum.cos_mult_cos`; continuity by
+`TrigDerivative.continuity_pt_cos` composed with `ExpSpan.continuous_dot`
+plus a constant; separation by the normalised separator above, with
+`cos 1 < cos 0` from `CosZero.cos_decreasing_02`; density by
+`stone_weierstrass` with the compactness term given inline, as in
+`exp_span_dense`.
+
+**Gaps.** The notes write `∈ F_d` for the separator (p. 13) where
+`F_cos,d` is meant, and the separator needs `‖x − x'‖² ≠ 0`, which a
+session gets from `x ≠ x'` through `dot_self_zero`, as
+`exp_span_separates` does. Nothing else is missing.
+
+**Lemmas** (typechecked; section over `` `{Funext} {d : nat} (lo hi :
+fvec d) ``, `ExcludedMiddle` from L5 on, as `cos_mult_cos` and
+`cos_decreasing_02` take it). L1 the sum, L2 `cos_ridge_sum_app`, L3
+the product lists, L4 `cos_ridge_sum_scale`, L5 `cos_ridge_sum_mult`,
+L6 the algebra, L7 continuity, L8 the separator's values, L9
+`cos 1 < cos 0`, L10 separation, L11 density.
+
+```coq
+Fixpoint cos_ridge_sum (l : list (R * (fvec (R := R) d * R))) (x : fvec (R := R) d) : R
+  := match l with
+     | nil => 0
+     | (c, (a, b)) :: l' => c * cos (dot a x + b) + cos_ridge_sum l' x
+     end.
+Example cos_ridge_sum_one (c b : R) (a x : fvec (R := R) d)
+  : cos_ridge_sum ((c, (a, b)) :: nil) x = c * cos (dot a x + b) + 0
+  := idpath.
+Definition cos_ridge_span (g : box_space lo hi -> R) : HProp
+  := Build_HProp (merely {l : list (R * (fvec (R := R) d * R)) &
+                            forall x, g x = cos_ridge_sum l x.1}).
+Lemma cos_ridge_sum_app (l1 l2 : list (R * (fvec (R := R) d * R))) (x : fvec (R := R) d)
+  : cos_ridge_sum (l1 ++ l2) x = cos_ridge_sum l1 x + cos_ridge_sum l2 x.
+Fixpoint cos_ridge_scale (c : R) (a : fvec (R := R) d) (b : R)
+  (l : list (R * (fvec (R := R) d * R))) : list (R * (fvec (R := R) d * R))
+  := match l with
+     | nil => nil
+     | (c', (a', b')) :: l' =>
+         (/ 2 * (c * c'), (a + a', b + b')) :: (/ 2 * (c * c'), (a - a', b - b'))
+           :: cos_ridge_scale c a b l'
+     end.
+Fixpoint cos_ridge_pairs (l1 l2 : list (R * (fvec (R := R) d * R)))
+  : list (R * (fvec (R := R) d * R))
+  := match l1 with
+     | nil => nil
+     | (c, (a, b)) :: l1' => cos_ridge_scale c a b l2 ++ cos_ridge_pairs l1' l2
+     end.
+Lemma cos_ridge_sum_scale (c : R) (a : fvec (R := R) d) (b : R)
+  (l : list (R * (fvec (R := R) d * R))) (x : fvec (R := R) d)
+  : cos_ridge_sum (cos_ridge_scale c a b l) x = c * cos (dot a x + b) * cos_ridge_sum l x.
+Lemma cos_ridge_sum_mult (l1 l2 : list (R * (fvec (R := R) d * R))) (x : fvec (R := R) d)
+  : cos_ridge_sum l1 x * cos_ridge_sum l2 x = cos_ridge_sum (cos_ridge_pairs l1 l2) x.
+Global Instance isfunctionalgebra_cos_ridge_span : IsFunctionAlgebra cos_ridge_span.
+Lemma cos_ridge_span_continuous (g : box_space lo hi -> R) (hg : cos_ridge_span g)
+  : IsContinuous g.
+Lemma cos_ridge_separator (x x' : fvec (R := R) d) (hxx : dot (x - x') (x - x') <> 0)
+  : (cos_ridge_sum ((1, (scalar (/ dot (x - x') (x - x')) (x - x'),
+                        - (dot x' (x - x') / dot (x - x') (x - x')))) :: nil) x = cos 1 + 0)
+    * (cos_ridge_sum ((1, (scalar (/ dot (x - x') (x - x')) (x - x'),
+                        - (dot x' (x - x') / dot (x - x') (x - x')))) :: nil) x' = cos 0 + 0).
+Lemma cos_one_lt : cos 1 < cos 0.
+Lemma cos_ridge_span_separates : separates_points cos_ridge_span.
+Theorem cos_ridge_span_dense (f : box_space lo hi -> R) (cf : IsContinuous f)
+  : uniform_closure cos_ridge_span f.
+```
+
+The names avoid `TrigSeries.cos_sum` and `CosineSum.cos_scale`,
+`cos_pairs`, which exist. Hand test of L8: `x = (2, 1)`, `x' = (1, 1)`
+give `x − x' = (1, 0)`, norm `1`, bias `−1`, so `f(x) = cos 1`,
+`f(x') = cos 0`.
+
+**Starts from** (confirmed at `5b0ed38c`): `DeepLearning/ExpSpan.v`
+(`box_space`, `box_dist`, `continuous_dot`, `continuous_sum_fin`, and
+`exp_span_dense` as the template), `Analysis/CosineSum.v`
+(`cos_mult_cos`), `Analysis/CosZero.v` (`cos_decreasing_02`),
+`Analysis/TrigDerivative.v` (`continuity_pt_cos`),
+`Analysis/TrigSeries.v` (`cos_0`), `Topology/FunctionAlgebra.v`
+(`IsFunctionAlgebra`, `separates_points`), `Probability/StoneWeierstrass.v`
+(`stone_weierstrass`), `LinearAlgebra/EuclideanNorm.v`
+(`dot_self_zero`). One session: (b1b) L1–L11 in
+`DeepLearning/CosSpan.v`.
+
+**Checked against.** Telgarsky, pp. 12–13 (rendered p. 13, text
+p. 12); typechecked at `f34319d0`.
+
+**Checked against.** Telgarsky, *Deep learning theory lecture notes*,
+2021-10-27 v0.0-e7150f2d, p. 13 (rendered pages), p. 12 (page text). The
+Quince declarations named were found by `git grep` at `5b0ed38c`; the
+statements typecheck at `f34319d0`, with their proofs `Admitted` unless a
+proof is shown, in a scratch file outside the repository.
+
 ## Depth separation
 
 **Statements.** Two versions, the second used here:
@@ -1007,6 +1239,219 @@ Rakhlin and Shamir, arXiv 1712.06541v5, Lemma 1 (p. 6, text),
 Theorem 1 (p. 7, rendered) and its proof, eqs. (9)-(10) (p. 8, rendered), Lemma 2 and Theorem 2 (p. 9, text); Bach,
 Exercise 9.2, p. 256 (rendered), for a comparison bound; the
 statements typechecked at `05b6a89`.
+
+## Generalisation of norm-bounded networks (a1c)
+
+This continues "Generalisation of norm-bounded networks". The row says
+"over (a1b)", but the route below does not need (a1b): Bartlett and
+Mendelson's complexity has an absolute value, and with it the convex
+hull, the scale `c` and the shift reduce to Quince's present
+`RademacherSet`, `RademacherSetOps` and `RademacherContract`. The row is
+ready.
+
+**Statements.** Bartlett and Mendelson, JMLR 3 (2002). The empirical
+complexity is `R̂_n(F) = E[sup_{f∈F} |(2/n) Σᵢ σᵢ f(Xᵢ)| | X₁, …, Xₙ]`
+and `R_n(F) = E R̂_n(F)` (Definition 2, p. 464). Theorem 12, p. 469,
+parts used here:
+
+- (2) `R_n(F) = R_n(conv F) = R_n(absconv F)`.
+- (3) For every `c ∈ R`, `R_n(cF) = |c| R_n(F)`.
+- (5) For uniformly bounded `h`, `R_n(F + h) ≤ R_n(F) + ‖h‖∞/√n`
+  (false as printed; see Faults).
+- (6) For `1 ≤ q < ∞`, `L_{F,h,q} = {|f − h|^q : f ∈ F}`, `h` uniformly
+  bounded; if `‖f − h‖∞ ≤ 1` for every `f ∈ F`, then
+  `R_n(L_{F,h,q}) ≤ 2q (R_n(F) + ‖h‖∞/√n)`.
+- (7) `R_n(Σᵢ₌₁ᵏ Fᵢ) ≤ Σᵢ₌₁ᵏ R_n(Fᵢ)`.
+
+Their proofs are on p. 470. Part (4), `R_n(φ ∘ F) ≤ 2L_φ R_n(F)` for
+`φ(0) = 0`, is cited to Ledoux and Talagrand; (6) uses it.
+
+Here, as in row (a1), a class restricted to the sample is a set
+`V ⊆ R`ⁿ, and the unnormalised complexity with the absolute value is
+`URad (V ∪ −V)`, since `sup_V |⟨σ, u⟩| = sup_{V ∪ −V} ⟨σ, u⟩`. So
+`R̂_n(F) = (2/n) URad(sym_set V)`. The forms below are per sample (for
+`R̂_n`), unnormalised; `R_n` follows by averaging over the sample, which
+Quince does not state for sets. These are restatements, not the
+paper's notation.
+
+- F1 (2, conv). `URad(sym(conv V)) = URad(sym V)`, `V` inhabited.
+- F2 (2, absconv). `URad(l1_hull 1 V) = URad(sym V)`: the `ℓ¹` hull of
+  radius `1` is `absconv V` and is symmetric.
+- F3 (3). `URad(sym(cV)) = |c| URad(sym V)` for every real `c`.
+- F4 (5, corrected). `URad(sym(V + a)) ≤ URad(sym V) + √(Σᵢ aᵢ²)`; so
+  `R̂_n(F + h) ≤ R̂_n(F) + 2‖h‖∞/√n`. The `√(Σ aᵢ²)` form is the proof's
+  (p. 470) and is sharper than `√n ‖h‖∞`.
+- F5 (4, absolute form). `URad(sym(φ ∘ V)) ≤ 2ρ URad(sym V)` for
+  `ρ`-Lipschitz `φᵢ` with `φᵢ(0) = 0`, `V` bounded and inhabited.
+- F6 (6, corrected). With `|uᵢ − aᵢ| ≤ 1` on `V`:
+  `URad(sym{|u − a|^q}) ≤ 2q (URad(sym V) + √(Σ aᵢ²))`; so
+  `R̂_n(L_{F,h,q}) ≤ 2q (R̂_n(F) + 2‖h‖∞/√n)`. Stated for whole `q ≥ 1`
+  through `pow`; real `q` needs `RealPower.power`.
+- F7 (7). `URad(sym(V + W)) ≤ URad(sym V) + URad(sym W)` for the
+  Minkowski sum; `k` classes by induction.
+
+**Route.**
+
+1. `sym_set V` is `V ∪ −V`. For each sign vector its supremum is
+   `sup_V |⟨σ, u⟩| ≥ 0` when `V` is inhabited.
+2. F2: `l1_hull 1 V` contains `sym_set V` (weights `±1` on one point),
+   and each combination's correlation is
+   `Σ wⱼ ⟨σ, uⱼ⟩ ≤ (Σ |wⱼ|) sup |⟨σ, u⟩|`. So the two sets have the same
+   least upper bound at each `σ` (`RademacherSetOps.is_lub_same`
+   pattern), hence the same `IsURad`. `l1_hull` is symmetric
+   (`sym_set_l1_hull`, negate the weights).
+3. F1: `sym V ⊆ sym(conv V) ⊆ l1_hull 1 V`; `urad_mono` twice and F2.
+4. F3: decide `c` by `Reals/Derived.Rle_lt_dec` (no excluded middle).
+   For `c ≠ 0`, `sym(cV) = sym(|c| V)` as sets, then
+   `RademacherSetOps.urad_scale` with `|c| > 0`; for `c = 0` the set is
+   `{0}` and both sides are `0`.
+5. F4: `|⟨σ, u + a⟩| ≤ |⟨σ, u⟩| + |⟨σ, a⟩|` (`AbsTriangle.Rabs_triang`)
+   bounds each supremum (`urad_le_of`); then
+   `E |⟨σ, a⟩| ≤ √(E ⟨σ, a⟩²) = √(Σ aᵢ²)` by
+   `RademacherLinear.expect_sqrt_le` and `sign_square`
+   (`expect_abs_signed_sum`).
+6. F5: `|t| ≤ max(t, 0) + max(−t, 0)`, so
+   `URad(sym A) ≤ 2 URad(A ∪ {0})`, the second half by
+   `RademacherSet.expect_sign_flip`. With `A = φ ∘ V` and `φ(0) = 0`,
+   `A ∪ {0} = φ ∘ (V ∪ {0})`, and `RademacherContract.urad_contract`
+   gives `≤ ρ URad(V ∪ {0}) ≤ ρ URad(sym V)`.
+7. F6: F5 with `φᵢ(t) = |clamp(−1, 1, t)|^q`, which is `q`-Lipschitz on
+   all of `R` and agrees with `|t|^q` on `[−1, 1]`, applied to
+   `V − a`; then F4 with `−a`.
+8. F7: `|⟨σ, v + w⟩| ≤ |⟨σ, v⟩| + |⟨σ, w⟩|`, suprema add, expectation is
+   linear (`expect_plus`).
+
+**Lemmas in build order.** In a section over `` `{Funext} {n : nat} ``;
+names checked against `naming.md` and by `git grep` at `5b0ed38c` (no
+clash).
+
+L1 `sym_set`, L2 `conv_hull`, L3 `set_sum`; L4 `sym_set_l1_hull`;
+L5 F2; L6 F1; L7 F3; L8 `expect_abs_signed_sum`; L9 F4; L10 F5;
+L11 F6; L12 F7.
+
+```coq
+Definition sym_set (V : (Fin n -> R) -> HProp) : (Fin n -> R) -> HProp
+  := fun u => merely (V u + V (fun i => - u i))%type.
+Definition conv_hull (V : (Fin n -> R) -> HProp) : (Fin n -> R) -> HProp
+  := fun v => merely {m : nat & {w : Fin m -> R & {us : Fin m -> Fin n -> R &
+       prod (prod (prod (forall j, 0 ≤ w j) (sum_fin m w = 1)) (forall j, V (us j)))
+         (v = fun i => sum_fin m (fun j => w j * us j i))}}}.
+Definition set_sum (V W : (Fin n -> R) -> HProp) : (Fin n -> R) -> HProp
+  := fun u => merely {v : Fin n -> R & {w : Fin n -> R &
+       prod (prod (V v) (W w)) (u = fun i => v i + w i)}}.
+Lemma sym_set_l1_hull (B : R) (V : (Fin n -> R) -> HProp) (u : Fin n -> R)
+  : sym_set (l1_hull B V) u <-> l1_hull B V u.
+Theorem urad_sym_l1_hull (V : (Fin n -> R) -> HProp) (h0 : merely {u : Fin n -> R & V u})
+  (r : R) (hr : IsURad (sym_set V) r)
+  : IsURad (l1_hull 1 V) r.
+Theorem urad_sym_conv (V : (Fin n -> R) -> HProp) (h0 : merely {u : Fin n -> R & V u})
+  (r r' : R) (hr : IsURad (sym_set V) r) (hr' : IsURad (sym_set (conv_hull V)) r')
+  : r' = r.
+Theorem urad_sym_scale (V : (Fin n -> R) -> HProp) (h0 : merely {u : Fin n -> R & V u})
+  (c : R) (r : R) (hr : IsURad (sym_set V) r)
+  : IsURad (sym_set (image_set (fun u i => c * u i) V)) (Rabs c * r).
+Lemma expect_abs_signed_sum (a : Fin n -> R)
+  : expect (sign_space n) (fun s => Rabs (signed_sum s a))
+    ≤ sqrt (sum_fin n (fun i => a i * a i)).
+Theorem urad_sym_shift (V : (Fin n -> R) -> HProp) (a : Fin n -> R) (r r' : R)
+  (hr : IsURad (sym_set V) r) (hr' : IsURad (sym_set (image_set (fun u i => u i + a i) V)) r')
+  : r' ≤ r + sqrt (sum_fin n (fun i => a i * a i)).
+Theorem urad_sym_contract (V : (Fin n -> R) -> HProp) (M : R)
+  (hV : forall u, V u -> forall i, Rabs (u i) ≤ M) (h0 : merely {u : Fin n -> R & V u})
+  (phi : Fin n -> R -> R) (rho : R) (hrho : 0 ≤ rho) (hphi0 : forall i, phi i 0 = 0)
+  (hphi : forall i y z, Rabs (phi i y - phi i z) ≤ rho * Rabs (y - z))
+  (r r' : R) (hr : IsURad (sym_set V) r)
+  (hr' : IsURad (sym_set (image_set (fun u i => phi i (u i)) V)) r')
+  : r' ≤ 2 * rho * r.
+Theorem urad_sym_loss (V : (Fin n -> R) -> HProp) (h0 : merely {u : Fin n -> R & V u})
+  (a : Fin n -> R) (q : nat) (hq : 0 < INR q)
+  (hb : forall u, V u -> forall i, Rabs (u i - a i) ≤ 1)
+  (r r' : R) (hr : IsURad (sym_set V) r)
+  (hr' : IsURad (sym_set (image_set (fun u i => pow (Rabs (u i - a i)) q) V)) r')
+  : r' ≤ 2 * INR q * (r + sqrt (sum_fin n (fun i => a i * a i))).
+Theorem urad_sym_set_sum (V W : (Fin n -> R) -> HProp) (r s t : R)
+  (hr : IsURad (sym_set V) r) (hs : IsURad (sym_set W) s)
+  (ht : IsURad (sym_set (set_sum V W)) t)
+  : t ≤ r + s.
+```
+
+Tests by hand. F4 at `n = 1`, `V = {0}`, `a = (1)`: `URad(sym{1}) =
+E |σ| = 1 = 0 + √1`, so F4 is tight there. F6 at `n = 1`, `V = {0}`,
+`a = (1)`, `q = 1`: the loss set is `{1}`, complexity `1 ≤ 2 (0 + 1)`.
+F3 at `c = −2`, `V = {(1)}`: `sym(cV) = {±2}`, complexity `2 = |−2| · 1`.
+
+**Already in Quince** (confirmed at `5b0ed38c`).
+
+- `Learning/RademacherSet.v`: `IsURad`, `corr_set`, `urad_le_of`,
+  `urad_ge_of`, `urad_exists`, `urad_mono`, `urad_unique`,
+  `urad_nonneg`, `expect_sign_flip`, `expect_signed_sum`,
+  `rsign_mult_le_abs`.
+- `Learning/RademacherSetOps.v`: `image_set`, `is_lub_same`,
+  `urad_neg`, `urad_shift`, `urad_scale` (`0 < c` only), `l1_hull`,
+  `urad_l1_hull` (`≤ 2B URad V`, needs `0 ∈ V`; F2 is the sharper
+  statement for `sym_set V`).
+- `Learning/RademacherContract.v`: `urad_contract` (no absolute value,
+  factor `ρ`).
+- `Learning/RademacherLinear.v`: `sign_square`, `expect_sqrt_le`.
+- `Learning/SignAverage.v`: `signed_sum`, `rsign`, `sign_space`.
+- `DeepLearning/NetworkRademacher.v`: `add_zero` is `V ∪ {0}`; it is in
+  a higher layer, so F5 in `Learning/` needs its own union (or the
+  definition moved down).
+- `Reals/Derived.v`: `Rle_lt_dec`; `Reals/AbsTriangle.v`: `Rabs_triang`.
+- Lacking: L1–L12. Nothing in Quince states a convex hull of a set of
+  vectors or a Minkowski sum of sets; row (a1b)'s hint, being drafted
+  in another tranche, may also name a convex hull, and the two should
+  share one definition.
+
+**Obstacles.**
+
+- Normalisation. Quince's `URad` has no `2/n` and no absolute value;
+  Bartlett and Mendelson's `R̂_n` has both. State the unnormalised forms
+  and give the normalised constants in the headers, as the (a) rows do.
+- `R_n` is an expectation over the sample; the theorems hold for each
+  sample, which is what Quince's sets express. No row averages over
+  samples.
+- F5 needs the intermediate complexities to exist: `V` bounded and
+  inhabited, as in `urad_contract`.
+- F6 for real `q ≥ 1` needs `|t|^q` through `RealPower.power` and its
+  Lipschitz bound on `[0, 1]`; the whole-`q` form avoids it.
+- No step is classical; `Rle_lt_dec` decides `c`'s sign.
+
+**Split.**
+
+- (a1cx1) L1–L7: the symmetric set, both hulls, the scale; Theorem 12
+  (2), (3), p. 469; proof p. 470. One session, in
+  `Learning/RademacherAbs.v`.
+- (a1cx2) L8–L12: the shift, the absolute contraction, the loss
+  class, sums; Theorem 12 (4)–(7), p. 469; proofs p. 470. One session,
+  in `Learning/RademacherAbsOps.v`.
+
+**Faults in the source.**
+
+- Theorem 12 (5), p. 469, misses a factor `2`. With `R̂_n`'s `2/n`
+  (Definition 2, p. 464), the proof's last step (p. 470) gives
+  `(2/n)(Σ h(xᵢ)²)^{1/2} ≤ 2‖h‖∞/√n`, not `‖h‖∞/√n`. Counterexample:
+  `n = 1`, `F = {0}`, `h ≡ 1`: `R̂₁(F + h) = E|2σ₁| = 2` while
+  `R̂₁(F) + ‖h‖∞/√1 = 1`. Corrected: `R_n(F + h) ≤ R_n(F) + 2‖h‖∞/√n`.
+  Checked by hand against the rendered pp. 464, 469, 470.
+- Theorem 12 (6), p. 469, rests on (5), so its proof gives
+  `2q (R_n(F) + 2‖h‖∞/√n)`. The printed bound was not refuted (the
+  example above is tight for it at `q = 1`), but its proof does not
+  give it.
+- Proof of (6), p. 470: `φ(x) = |x|^q` is called Lipschitz with constant
+  `q`; that holds on `[−1, 1]` only, for `q > 1`. Part (4) needs `φ` on
+  all of `R`, so `φ` must be truncated (`|clamp(−1, 1, x)|^q`), which
+  agrees with `|x|^q` on the range that `‖f − h‖∞ ≤ 1` allows. Checked
+  by hand.
+
+**Checked against.** Bartlett and Mendelson, pp. 464, 469, 470
+(rendered); the statements typechecked at `f34319d0`.
+
+**Checked against.** Bartlett and Mendelson, JMLR 3 (2002), pp. 464, 469–470
+(rendered pages). The Quince declarations named were found by `git grep` at
+`5b0ed38c`; the statements typecheck at `f34319d0`, with their proofs
+`Admitted` unless a proof is shown, in a scratch file outside the
+repository.
 
 ## Implicit bias
 
@@ -1739,6 +2184,154 @@ Lemma 16 (p. 30, rendered), C.4-C.5 with Lemmas 17-18 (pp. 38-42,
 rendered), C.6
 (pp. 42-43, rendered); the statements
 typechecked at `05b6a89`.
+
+## Implicit bias (c1b)
+
+This continues "Implicit bias", after its "(c1)" material. The row is
+ready: it needs only (c1)'s present files.
+
+**Statements.** Soudry et al., arXiv 1710.10345v7, footnote 2, p. 3:
+the exponential loss has no global smoothness parameter `β`, but with
+`η < 1/L(w(0))` the iterates "maintain bounded local smoothness"; the
+footnote gives no proof. Lemma 1, p. 3, is the conclusion it serves:
+`L(w(t)) → 0`, `‖w(t)‖ → ∞`, `w(t)ᵀxₙ → ∞`. The paper writes `L` for
+the risk `Σₙ ℓ(w ᵀ xₙ)` (eq. 1, p. 2, as cited by `LossRisk`'s header; p. 2 not reread here) and the step as eq. (2), p. 3.
+
+As printed, the footnote is false without a scale on the data (see
+Faults). The forms here assume a bound in terms of `D = Σₙ ‖xₙ‖²`
+(Quince's `data_sq`), and use the step `1/K` of
+`GradientDescent.gd_step`:
+
+- F1. Exponential loss `ℓ(u) = e^{−u}`, `ℓ'(u) = −e^{−u}`.
+- F2 (one step). If `0 < K` and `D L(w) ≤ K`, then
+  `L(w − ∇L(w)/K) ≤ L(w) − ‖∇L(w)‖²/(4K)`.
+- F3 (telescoped). If `D L(w(0)) ≤ K`, the risk never increases and
+  `Σ_{t<T} ‖∇L(w(t))‖² + 4K L(w(T)) ≤ 4K L(w(0))`.
+- F4 (Lemma 1 (1), (3)). On separable data, `L(w(t)) → 0` and every
+  margin `w(t)ᵀxₙ → ∞`.
+
+`D L(w(0)) ≤ K` is `η D L(w(0)) ≤ 1`: the footnote's condition when
+`D ≤ 1`, with `≤` for `<`. `max ‖xₙ‖²` in place of `D` also works
+(the proof uses only `Σ eₙ ‖xₙ‖² ≤ L max ‖xₙ‖²` and `‖∇L‖ ≤ L √D`); `D` is
+used because Quince has it.
+
+**Route.**
+
+1. Write `eₙ = e^{−⟨xₙ, w⟩}`, `g = ∇L(w) = −Σ eₙ xₙ`, `bₙ = ⟨g, xₙ⟩`.
+   After the step, `eₙ` becomes `eₙ e^{bₙ/K}`.
+2. `‖g‖ ≤ Σ eₙ ‖xₙ‖ ≤ L √D` (Cauchy–Schwarz), so
+   `|bₙ/K| ≤ ‖g‖ ‖xₙ‖/K ≤ L D/K ≤ 1`.
+3. `Analysis/ExpBernsteinBound.exp_bernstein_bound` at `|z| ≤ 1` gives
+   `e^z ≤ 1 + z + (3/4) z²`.
+4. Sum: `Σ eₙ bₙ = −‖g‖²`, and
+   `Σ eₙ bₙ² ≤ ‖g‖² Σ eₙ ‖xₙ‖² ≤ ‖g‖² L D`. So
+   `L⁺ ≤ L − ‖g‖²/K + (3/4) ‖g‖² L D/K² ≤ L − ‖g‖²/(4K)`: F2.
+5. F2 keeps `L` from growing, so `D L(w(t)) ≤ K` for every `t`
+   (induction), and the decreases telescope: F3. This replaces
+   `GradientDescent.gd_grad_sum`, with `4K` for `2L`.
+6. F4: run `LossDescent`'s arguments with F3 in place of
+   `gd_grad_sum` and F2 in place of `gd_iter_antitone`. The slope bound
+   `slope_below` is immediate for `e^{−u}`: `−ℓ' ≥ e^{−M}` on `(−∞, M]`.
+
+**Lemmas in build order.** L1 `exp_loss`, `exp_loss_deriv`; L2
+derivative; L3 F2; L4 antitone; L5 F3; L6, L7 F4. In a section over
+`` `{Funext} {d N : nat} (X : Fin N -> fvec d) ``, then
+`(K : R) (hK : 0 < K) (w0 : fvec d) (h0 : data_sq X * loss_risk X
+exp_loss w0 ≤ K)`, and `` `{ExcludedMiddle} `` for L6, L7 as in
+`LossDescent`.
+
+```coq
+Definition exp_loss (u : R) : R := exp (- u).
+Definition exp_loss_deriv (u : R) : R := - exp (- u).
+Example exp_loss_0 : exp_loss 0 = exp (- 0) := idpath.
+
+Lemma exp_loss_has_deriv (u : R) : derivable_pt_lim exp_loss u (exp_loss_deriv u).
+Lemma exp_step_decrease (K : R) (hK : 0 < K) (w : fvec (R := R) d)
+  (hw : data_sq X * loss_risk X exp_loss w ≤ K)
+  : loss_risk X exp_loss (gd_step K (loss_grad X exp_loss_deriv) w)
+    ≤ loss_risk X exp_loss w
+      - / K / 4 * dot (loss_grad X exp_loss_deriv w) (loss_grad X exp_loss_deriv w).
+
+(* with Local Notation wt t := (gd_iter K (loss_grad X exp_loss_deriv) w0 t) *)
+Lemma exp_gd_antitone (t : nat)
+  : loss_risk X exp_loss (wt t.+1) ≤ loss_risk X exp_loss (wt t).
+Theorem exp_gd_grad_sum (T : nat)
+  : sum_range (fun t => dot (loss_grad X exp_loss_deriv (wt t))
+                            (loss_grad X exp_loss_deriv (wt t))) T
+    + 4 * K * loss_risk X exp_loss (wt T) ≤ 4 * K * loss_risk X exp_loss w0.
+Theorem exp_gd_risk_to_zero (sep : IsSeparable X) (eps : R) (he : 0 < eps)
+  : merely {T : nat & forall t, (T <= t)%nat -> loss_risk X exp_loss (wt t) < eps}.
+Theorem exp_gd_margins_diverge (sep : IsSeparable X) (M : R)
+  : merely {T : nat & forall t i, (T <= t)%nat -> M ≤ dot (X i) (wt t)}.
+```
+
+Tests. F2 was tested numerically (floating point, not exact): 2,000
+random separable data sets in `R²` with `‖xₙ‖ ≤ 1`, 2 to 6 points,
+random `w(0)`, `η = 0.99/L(w(0))`, 100 steps each; the risk never
+increased. Step 4's arithmetic was checked by hand: `1 − (3/4) η L D ≥
+1/4` when `η L D ≤ 1`.
+
+**Already in Quince** (confirmed at `5b0ed38c`).
+
+- `DeepLearning/LossRisk.v`: `loss_risk`, `loss_grad`,
+  `loss_risk_gradient`, `dot_loss_grad`; `slope_below` (not needed for
+  `e^{−u}`).
+- `DeepLearning/LossDescent.v`: `sep_const`, `loss_antitone`,
+  `loss_risk_term_le`, `slope_sq_le`, `loss_gd_grad_small`,
+  `loss_gd_risk_to_zero`, `loss_gd_margins_diverge`,
+  `loss_gd_norm_diverges`. Their section assumes `hlip` (a global
+  `β`) and derives `IsSmoothVec` from it (`hsm`); `loss_gd_grad_small`
+  uses only `gd_grad_sum`, and by the file's header the later theorems use descent (`gd_iter_antitone`); their proofs were not read.
+- `DeepLearning/LogisticSmooth.v`: `data_sq`.
+- `DeepLearning/LogisticSeparable.v`: `IsSeparable`.
+- `Optimization/GradientDescent.v`: `gd_step`, `gd_iter`,
+  `gd_grad_sum` (the form F3 imitates).
+- `Analysis/ExpBernsteinBound.v`: `exp_bernstein_bound`
+  (`|z| < 3 → e^z ≤ 1 + z + (z²/2)/(1 − |z|/3)`); `Analysis/Exp.v`:
+  `exp_plus`, `exp_pos`.
+- `LinearAlgebra/EuclideanNorm.v`: `cauchy_schwarz`.
+- Lacking: L1–L7.
+
+**Obstacles.**
+
+- `LossDescent`'s theorems take `hlip`. Either copy their arguments
+  (lines 74–230 of the file) with F2 and F3, or, better, restate them in a
+  section over two hypotheses, "the risk is antitone along the
+  iterates" and "F3 for some constant", and derive both the present
+  instance and this one. The second changes a present file; a session
+  should decide and say so in the commit.
+- F4 under `ExcludedMiddle` only because `LossDescent` uses it; the
+  exponential case itself needs no classical step.
+- The paper's "bounded local smoothness" is not stated here as a
+  Lipschitz bound on `∇L` along the path; F2 is what Lemma 1's proof
+  uses from smoothness, and is the honest form.
+
+**Split.**
+
+- (c1bx1) L1–L5, in `DeepLearning/ExpLossDescent.v`: footnote 2, p. 3;
+  eq. (2), p. 3. One session.
+- (c1bx2) L6, L7 (and `exp_gd_norm_diverges` if wanted), by the
+  refactor or the copy above: Lemma 1, p. 3. One session.
+
+**Faults in the source.** Footnote 2, p. 3: `η < 1/L(w(0))` alone does
+not keep gradient descent stable on the exponential loss, because the
+condition does not scale with the data. With `x₁ = (3, 0.1)`,
+`x₂ = (−3, 0.1)` (separable by `(0, 1)`), `w(0) = (0.3, 0)` and
+`η = 0.99/L(w(0))`: `L(w(0)) ≈ 2.866`, `η ≈ 0.345`, and one step gives
+`w(1) ≈ (−1.83, 0.099)` with `L(w(1)) ≈ 238`; the run then diverges.
+Checked by hand for the first step (`L(w(1)) ≥ e^{3 · 1.82} > 200`) and
+in floating point. With `‖xₙ‖ ≤ 1` (or `η L(w(0)) Σ ‖xₙ‖² ≤ 1`) the
+statement holds, by Route steps 1–4.
+
+**Checked against.** Soudry et al., p. 3 (rendered), for footnote 2,
+Lemma 1 and eq. (2); the statements typechecked at `f34319d0`.
+
+**Checked against.** Soudry, Hoffer, Nacson, Gunasekar and Srebro, arXiv
+1710.10345v7, p. 3 (rendered pages). Not read: Soudry, Hoffer, Nacson,
+Gunasekar and Srebro, arXiv 1710.10345v7, eq. (1). The Quince declarations
+named were found by `git grep` at `5b0ed38c`; the statements typecheck at
+`f34319d0`, with their proofs `Admitted` unless a proof is shown, in a
+scratch file outside the repository.
 
 ## Attention and gradient descent
 
