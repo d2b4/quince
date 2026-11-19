@@ -178,7 +178,7 @@ Section PicardUnique.
     (bX : forall t, a ≤ t -> t ≤ b -> nV (X t - x0) ≤ delta)
     (x : C) (hx : K x = x) (bx : InBall a b x0 delta x)
     (t : R) (t1 : a ≤ t) (t2 : t ≤ b)
-    : X t = picard_sol a b hab f cf x0 x t.
+    : X t = picard_sol a b hab f x0 cf x t.
   Proof.
     destruct (fixed_in_ball (sol_cmap X hX) (sol_fixed X hX)
                 (fun s => bX s.1 (fst s.2) (snd s.2))) as [p [ep fp]].
@@ -186,7 +186,7 @@ Section PicardUnique.
     pose proof (ap pr1 (fixed_point_unique (cball_dist _ (picard_center a b x0) delta) _ Kb
                           (IsContraction0 := iscontraction_picard_ball a b hab f cf x0 delta
                                                delta0 M L M0 L0 hM hL hT hk) p q fp fq)) as e.
-    rewrite (picard_sol_at a b hab f cf x0 x hx (t; (t1, t2))), <- eq, <- e, ep.
+    rewrite (picard_sol_at a b hab f x0 cf x hx (t; (t1, t2))), <- eq, <- e, ep.
     reflexivity.
   Qed.
 

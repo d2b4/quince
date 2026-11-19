@@ -64,7 +64,7 @@ Section HalfD.
 
   Theorem issmoothhalfform_half_d {k : nat} (w : half_form (I := I) (n := n) k)
     (hs : IsSmoothHalfForm Vc w) : IsSmoothHalfForm Vc (half_d w hs).
-  Proof. exact (fun i => issmoothhalfreading_half_ext_deriv (Vc i) (oV i) (w i) (hs i)). Qed.
+  Proof. exact (fun i => issmoothhalfreading_half_ext_deriv (Vc i) (w i) (oV i) (hs i)). Qed.
 
   (** [d (a + b) = d a + d b], on each chart's image. *)
   Theorem half_d_plus {k : nat} (a b c : half_form (I := I) (n := n) k) (ha : IsSmoothHalfForm Vc a)
@@ -85,7 +85,7 @@ Section HalfD.
     pose proof (snd (hchart_open_image (IsHalfChart := hatlas_chart i)
                        (fun x => Build_HProp (~ K x)) cK) y (vy, nk)) as h.
     strip_truncations. destruct h as [r [pr hr]].
-    refine (half_ext_deriv_vanish (Vc i) (oV i) (w i) (hs i) y vy r pr _ v).
+    refine (half_ext_deriv_vanish (Vc i) (w i) (oV i) (hs i) y vy r pr _ v).
     intros h u hh ah.
     exact (hK i _ ah (snd (hr h hh (fst (oV i) _ ah))) u).
   Qed.
@@ -182,9 +182,9 @@ Section HalfD.
         strip_truncations. destruct c as [s [ps hs']].
         exact (tr (G; (s; (ps, (fun q hq aq => eG _ (hs' q hq) aq, dG))))). }
       unfold half_d.
-      rewrite (half_ext_deriv_value (Vc i) (oV i) (w i) (hs i) y (fst hy) U _ Pb hE).
+      rewrite (half_ext_deriv_value (Vc i) (w i) (oV i) (hs i) y (fst hy) U _ Pb hE).
       rewrite (pullback_ext_deriv_on U oU W1 oW1 G into Pt F1 P1 fF1 hPt hP1 Pb hPb y uy).
-      rewrite (half_ext_deriv_value (Vc j) (oV j) (w j) (hs j) _ vj W1 F1 _
+      rewrite (half_ext_deriv_value (Vc j) (w j) (oV j) (hs j) _ vj W1 F1 _
                  (ishalfextension_smooth_at h1)).
       unfold pullback. rewrite Gy.
       change (ext_deriv (fun l => P1 [l]) (tau i j y) (fun a => matrix_apply (Jac y) (v a))
@@ -198,7 +198,7 @@ Section HalfD.
     (hw : IsHalfForm Uc phi psi Vc w) (hs : IsSmoothHalfForm Vc w)
     : IsHalfForm Uc phi psi Vc (half_d w hs).
   Proof.
-    refine (fun i => isformon_half_ext_deriv (Vc i) (oV i) (w i) (hs i), _).
+    refine (fun i => isformon_half_ext_deriv (Vc i) (w i) (oV i) (hs i), _).
     intros i j y hy J hJ v. exact (half_d_transition w hw hs i j y hy J hJ v).
   Qed.
 

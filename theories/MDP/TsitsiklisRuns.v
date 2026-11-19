@@ -156,9 +156,9 @@ Section Converge.
   Proof.
     refine (ae_forall_fin (pmeasure P) n _ _). intros i.
     exact (tsitsiklis_lemma1 P F (fun t => ts_runs alpha beta w G i t 0) (fun t => ts_ww w G t i)
-             (fun t => alpha t i) (fun t => beta t i) (measurable_real_const (H := F 0%nat) 0) (mww i)
-             (ma i) (mb i) (fun t => ha0 t i) (fun t => ha1 t i) (fun t => hb0 t i) (fun t => hb1 t i)
-             (hce_ww i) K (hv_ww i) (ha i) (hrec_runs i) C (hC i)).
+             (fun t => alpha t i) (fun t => beta t i) K (hrec_runs i)
+             (measurable_real_const (H := F 0%nat) 0) (mww i) (ma i) (mb i) (fun t => ha0 t i) (fun t => ha1 t i)
+             (fun t => hb0 t i) (fun t => hb1 t i) (hce_ww i) (hv_ww i) (ha i) C (hC i)).
   Qed.
 
   (** The same when the tails of [Σ βₜ²] from [N] on are bounded. *)
@@ -169,9 +169,9 @@ Section Converge.
   Proof.
     refine (ae_forall_fin (pmeasure P) n _ _). intros i.
     exact (tsitsiklis_lemma1_uniform P F (fun t => ts_runs alpha beta w G i t 0) (fun t => ts_ww w G t i)
-             (fun t => alpha t i) (fun t => beta t i) (measurable_real_const (H := F 0%nat) 0) (mww i)
-             (ma i) (mb i) (fun t => ha0 t i) (fun t => ha1 t i) (fun t => hb0 t i) (fun t => hb1 t i)
-             (hce_ww i) K (hv_ww i) (ha i) (hrec_runs i) eps N (hT i)).
+             (fun t => alpha t i) (fun t => beta t i) K (hrec_runs i)
+             (measurable_real_const (H := F 0%nat) 0) (mww i) (ma i) (mb i) (fun t => ha0 t i) (fun t => ha1 t i)
+             (fun t => hb0 t i) (fun t => hb1 t i) (hce_ww i) (hv_ww i) (ha i) eps N (hT i)).
   Qed.
 End Converge.
 

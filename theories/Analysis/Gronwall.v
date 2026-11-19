@@ -30,27 +30,23 @@ From Quince.Analysis Require Import Exp Continuity Derivatives MeanValue Primiti
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section Gronwall.
 
-  Context (phi : R -> R) (cphi : forall x, continuity_pt phi x)
-    (a b alpha beta : R) (beta0 : 0 ≤ beta)
-    (h : forall t, a ≤ t -> t ≤ b -> phi t ≤ alpha + beta * primitive phi cphi a t).
+  Context (phi : R -> R) (a b alpha beta : R) (beta0 : 0 ≤ beta).
 
-  Local Notation psi := (fun s => alpha + beta * primitive phi cphi a s).
+  Local Notation psi cphi := (fun s => alpha + beta * primitive phi cphi a s).
 
   (** * 1. The weighted function decreases *)
 
-  Lemma gronwall_weighted (t : R) (t1 : a ≤ t) (t2 : t ≤ b)
-    : exp_decay beta t * psi t ≤ exp_decay beta a * alpha.
+  Lemma gronwall_weighted `{lem : ExcludedMiddle} `{ua : Univalence}
+      (cphi : forall x, continuity_pt phi x)
+      (h : forall t, a ≤ t -> t ≤ b -> phi t ≤ alpha + beta * primitive phi cphi a t)
+      (t : R) (t1 : a ≤ t) (t2 : t ≤ b)
+    : exp_decay beta t * (psi cphi) t ≤ exp_decay beta a * alpha.
   Proof.
-    pose (g' := fun s => exp_decay beta s * - (beta * 1) * psi s
+    pose (g' := fun s => exp_decay beta s * - (beta * 1) * (psi cphi) s
                          + exp_decay beta s * (0 + beta * phi s)).
-    assert (hd : forall s, derivable_pt_lim (fun s => exp_decay beta s * psi s) s (g' s)).
+    assert (hd : forall s, derivable_pt_lim (fun s => exp_decay beta s * (psi cphi) s) s (g' s)).
     { intro s.
       exact (derivable_pt_lim_mult _ _ s _ _ (derivable_pt_lim_exp_decay beta s)
                (derivable_pt_lim_plus _ _ s _ _ (derivable_pt_lim_const alpha s)
@@ -58,13 +54,13 @@ Section Gronwall.
     assert (hn : forall s, a < s -> s < t -> 0 ≤ - g' s).
     { intros s s1 s2.
       pose proof (h s (Rlt_le_incl _ _ s1) (Rle_trans _ _ _ (Rlt_le_incl _ _ s2) t2)) as hs.
-      assert (q : 0 ≤ exp_decay beta s * (beta * (psi s - phi s))).
+      assert (q : 0 ≤ exp_decay beta s * (beta * ((psi cphi) s - phi s))).
       { refine (Rmult_le_pos _ _ (Rlt_le_incl _ _ (exp_pos _)) (Rmult_le_pos _ _ beta0 _)).
         cbn beta. linarith. }
-      assert (e : - g' s = exp_decay beta s * (beta * (psi s - phi s))).
+      assert (e : - g' s = exp_decay beta s * (beta * ((psi cphi) s - phi s))).
       { unfold g'. cbn beta. cring_paths. }
       rewrite e. exact q. }
-    pose proof (increasing_of_deriv_on (fun s => - (exp_decay beta s * psi s)) (fun s => - g' s)
+    pose proof (increasing_of_deriv_on (fun s => - (exp_decay beta s * (psi cphi) s)) (fun s => - g' s)
                   a t (fun s _ _ => derivable_pt_lim_opp _ s _ (hd s)) hn t1) as k.
     cbn beta in k. rewrite (primitive_a phi cphi a) in k.
     assert (e : alpha + beta * 0 = alpha) by cring_paths. rewrite e in k. linarith.
@@ -72,12 +68,15 @@ Section Gronwall.
 
   (** * 2. Gronwall's inequality *)
 
-  Theorem gronwall (t : R) (t1 : a ≤ t) (t2 : t ≤ b) : phi t ≤ alpha * exp (beta * (t - a)).
+  Theorem gronwall `{lem : ExcludedMiddle} `{ua : Univalence}
+      (cphi : forall x, continuity_pt phi x)
+      (h : forall t, a ≤ t -> t ≤ b -> phi t ≤ alpha + beta * primitive phi cphi a t)
+      (t : R) (t1 : a ≤ t) (t2 : t ≤ b) : phi t ≤ alpha * exp (beta * (t - a)).
   Proof.
     pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ (exp_pos (beta * t)))
-                  (gronwall_weighted t t1 t2)) as w.
-    assert (l : exp (beta * t) * (exp_decay beta t * psi t)
-                = (exp (beta * t) * exp (- (beta * t))) * psi t).
+                  (gronwall_weighted cphi h t t1 t2)) as w.
+    assert (l : exp (beta * t) * (exp_decay beta t * (psi cphi) t)
+                = (exp (beta * t) * exp (- (beta * t))) * (psi cphi) t).
     { unfold exp_decay. cring_paths. }
     rewrite (exp_mult_opp (beta * t)) in l.
     assert (r : exp (beta * t) * (exp_decay beta a * alpha)
@@ -91,14 +90,13 @@ Section Gronwall.
 End Gronwall.
 
 (** The case [α = 0]: [φ ≤ β ∫ₐᵗ φ] forces [φ ≤ 0] on [[a, b]]. *)
-Example gronwall_zero (phi : R -> R) (cphi : forall x, continuity_pt phi x)
+Example gronwall_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+    (phi : R -> R) (cphi : forall x, continuity_pt phi x)
   (a b beta : R) (beta0 : 0 ≤ beta)
   (h : forall t, a ≤ t -> t ≤ b -> phi t ≤ 0 + beta * primitive phi cphi a t)
   (t : R) (t1 : a ≤ t) (t2 : t ≤ b)
   : phi t ≤ 0.
 Proof.
-  pose proof (gronwall phi cphi a b 0 beta beta0 h t t1 t2) as k.
+  pose proof (gronwall phi a b 0 beta beta0 cphi h t t1 t2) as k.
   assert (e : 0 * exp (beta * (t - a)) = 0) by cring_paths. rewrite e in k. exact k.
 Qed.
-
-End Classical.

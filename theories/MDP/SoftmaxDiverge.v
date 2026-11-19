@@ -35,44 +35,40 @@ From Quince.MDP Require Import Pmf SoftmaxStep SoftmaxRate SoftmaxLimits Softmax
   SoftmaxTrail.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The score of [a] tends to [-∞] *)
 
-Lemma half_opp_pos (l : R) (h : l < 0) : 0 < - l / 2.
+Lemma half_opp_pos `{lem : ExcludedMiddle} `{ua : Univalence} (l : R) (h : l < 0) : 0 < - l / 2.
 Proof. linarith. Qed.
 
-Lemma lt_half_opp (q l : R) (h : q < l / 2) : q < - (- l / 2).
+Lemma lt_half_opp `{lem : ExcludedMiddle} `{ua : Univalence}
+    (q l : R) (h : q < l / 2) : q < - (- l / 2).
 Proof. linarith. Qed.
 
 Section Tends.
 
-  Context `{Funext} {X : Type} `{Finite X} {A : X -> Type}
-    (t : forall s, A s -> Pmf X) (reward : forall s, A s -> X -> R)
-    (hr0 : forall s a y, 0 ≤ reward s a y) (hr1 : forall s a y, reward s a y ≤ 1)
-    (acts : forall s, list (A s)) (ne : forall s, acts s <> nil)
-    (γ : R) (hγ0 : 0 ≤ γ) (hγ1 : γ < 1) (μ : X -> R) (hμ0 : forall s, 0 ≤ μ s)
-    (hμ1 : fsum μ = 1) (η : R) (hη0 : 0 < η) (hη1 : η ≤ step_size γ)
-    (θ1 : forall s, A s -> R) (x : X) (hμ : 0 < μ x)
+  Context `{Funext} {X : Type} `{Finite X} {A : X -> Type} (t : forall s, A s -> Pmf X)
+    (reward : forall s, A s -> X -> R) (hr0 : forall s a y, 0 ≤ reward s a y)
+    (hr1 : forall s a y, reward s a y ≤ 1) (acts : forall s, list (A s))
+    (ne : forall s, acts s <> nil) (γ : R) (hγ0 : 0 ≤ γ) (hγ1 : γ < 1) (μ : X -> R)
+    (hμ0 : forall s, 0 ≤ μ s) (η : R) (hη0 : 0 < η) (θ1 : forall s, A s -> R) (x : X) (hμ : 0 < μ x)
     (ap : A x) (ip : InList ap (acts x)).
 
   Local Notation th k := (softmax_iter_at t reward acts ne γ hγ0 hγ1 μ η θ1 k).
-  Local Notation Al := (adv_lim t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 η hη0 θ1 hμ1 hη1).
+  Local Notation Al hμ1 hη1 := (adv_lim t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 η hη0 θ1 hμ1 hη1).
 
-  Context (hp : 0 < Al x ap) (a : A x) (hn : Al x a < 0).
+  Context (a : A x).
 
-  Theorem score_tends_down (L : R)
+  Theorem score_tends_down `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hμ1 : fsum μ = 1) (hη1 : η ≤ step_size γ) (hp : 0 < (Al hμ1 hη1) x ap)
+      (hn : (Al hμ1 hη1) x a < 0) (L : R)
     : merely {K : nat & forall k, (K <= k)%nat -> th k x a < L}.
   Proof.
-    set (c := - Al x a / 2). pose proof (half_opp_pos _ hn) as hc.
+    set (c := - (Al hμ1 hη1) x a / 2). pose proof (half_opp_pos _ hn) as hc.
     pose proof (adv_eventually_neg t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 η hη0 θ1 hμ1 hη1 x a
         hn) as hT.
     strip_truncations. destruct hT as [T hT].
     pose proof (fun k hk => lt_half_opp _ _ (hT k hk)) as hA.
-    pose proof (score_falls t reward acts ne γ hγ0 hγ1 μ hμ0 hμ1 η hη0 hη1 θ1 x a c hc T hA)
+    pose proof (score_falls t reward acts ne γ hγ0 hγ1 μ hμ0 η hη0 θ1 x a c hc T hμ1 hη1 hA)
       as hf.
     destruct (LEM (merely {K : nat & forall k, (K <= k)%nat -> th k x a < L}) _) as [y | no];
       [exact y |].
@@ -81,12 +77,12 @@ Section Tends.
     { intros k hk. destruct (Rle_lt_dec L (th k x a)) as [h | h]; [exact h |].
       refine (Empty_rec (no (tr (k; fun j hj => Rle_lt_trans _ _ _ _ h)))).
       exact (shrinking_from (fun k => th k x a) k (fun i hi => hf i (leq_trans hk hi)) j hj). }
-    destruct (scores_bounded t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 η hη0 hη1 θ1 x hμ a c
-        hc T hA L
+    destruct (scores_bounded t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 η hη0 θ1 x hμ a c hc T
+        L hμ1 hη1 hA
                 hL) as [B hB].
-    pose proof (scores_unbounded_below t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 η hη0 hη1 θ1
-        x hμ ap
-                  ip hp B) as hK.
+    pose proof (scores_unbounded_below t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 η hη0 θ1 x hμ
+        ap ip hμ1
+                  hη1 hp B) as hK.
     strip_truncations. destruct hK as [K hK].
     destruct (hK (nat_max K T) (leq_nat_max_l K T)) as [b [i hb]].
     destruct (Rlt_not_le _ _ hb (hB b _ i (leq_nat_max_r K T))).
@@ -98,26 +94,23 @@ End Tends.
 
 Section Examples.
 
-  Context `{Funext} {X : Type} `{Finite X} {A : X -> Type}
-    (t : forall s, A s -> Pmf X) (reward : forall s, A s -> X -> R)
-    (hr0 : forall s a y, 0 ≤ reward s a y) (hr1 : forall s a y, reward s a y ≤ 1)
-    (acts : forall s, list (A s)) (ne : forall s, acts s <> nil)
-    (γ : R) (hγ0 : 0 ≤ γ) (hγ1 : γ < 1) (μ : X -> R) (hμ0 : forall s, 0 ≤ μ s)
-    (hμ1 : fsum μ = 1) (η : R) (hη0 : 0 < η) (hη1 : η ≤ step_size γ)
-    (θ1 : forall s, A s -> R) (x : X) (hμ : 0 < μ x)
-    (ap : A x) (ip : InList ap (acts x))
-    (hp : 0 < adv_lim t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 η hη0 θ1 hμ1 hη1 x ap) (a : A x)
-    (hn : adv_lim t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 η hη0 θ1 hμ1 hη1 x a < 0).
+  Context `{Funext} {X : Type} `{Finite X} {A : X -> Type} (t : forall s, A s -> Pmf X)
+    (reward : forall s, A s -> X -> R) (hr0 : forall s a y, 0 ≤ reward s a y)
+    (hr1 : forall s a y, reward s a y ≤ 1) (acts : forall s, list (A s))
+    (ne : forall s, acts s <> nil) (γ : R) (hγ0 : 0 ≤ γ) (hγ1 : γ < 1) (μ : X -> R)
+    (hμ0 : forall s, 0 ≤ μ s) (η : R) (hη0 : 0 < η) (θ1 : forall s, A s -> R) (x : X) (hμ : 0 < μ x)
+    (ap : A x) (ip : InList ap (acts x)) (a : A x).
 
-  Example score_passes_start
+  Example score_passes_start `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hμ1 : fsum μ = 1) (hη1 : η ≤ step_size γ)
+      (hp : 0 < adv_lim t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 η hη0 θ1 hμ1 hη1 x ap)
+      (hn : adv_lim t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 η hη0 θ1 hμ1 hη1 x a < 0)
     : merely {K : nat & forall k, (K <= k)%nat
                          -> softmax_iter_at t reward acts ne γ hγ0 hγ1 μ η θ1 k x a < θ1 x a}.
   Proof.
-    exact (score_tends_down t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 η hη0 hη1 θ1 x hμ ap ip
-        hp a hn
+    exact (score_tends_down t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 η hη0 θ1 x hμ ap ip a hμ1
+        hη1 hp hn
              _).
   Qed.
 
 End Examples.
-
-End Classical.

@@ -35,17 +35,11 @@ From Quince.Differential Require Import Forms Pullback ClosedForms Chart Atlas S
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section Exact.
 
-  Context `{PropResizing} {M : Type} `{IsTopology M}
-    `{!IsHausdorff M} {n : nat} {I : Type}
+  Context `{PropResizing} {M : Type} `{IsTopology M} `{!IsHausdorff M} {n : nat} {I : Type}
     (Uc : I -> M -> HProp) (phi : I -> M -> fvec (R := R) n) (psi : I -> fvec (R := R) n -> M)
-    (Vc : I -> fvec (R := R) n -> HProp) `{A : !IsSmoothAtlas Uc phi psi Vc}.
+    (Vc : I -> fvec (R := R) n -> HProp).
 
   #[local] Hint Extern 0 (Open (M * R)) => exact open_mcyl : typeclass_instances.
   #[local] Hint Extern 0 (IsTopology (M * R)) => exact istopology_mcyl : typeclass_instances.
@@ -67,7 +61,8 @@ Section Exact.
 
   (** The reading of [insₑ* θ] is the pullback of the reading of [θ] along
       [y ↦ (y, e)]. *)
-  Theorem chart_form_ins {k : nat} (w : manifold_form psiX VcX k) (e : R) (i : I)
+  Theorem chart_form_ins `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{A : !IsSmoothAtlas Uc phi psi Vc} {k : nat} (w : manifold_form psiX VcX k) (e : R) (i : I)
     (y : fvec (R := R) n) (hy : Vc i y) (v : Fin k -> fvec (R := R) n)
     : chart_form Uc phi psi Vc (pb e w) i y v
       = pullback (fun x => cyl_point x e) (fun _ => cyl_jacobian) (cformX w i) y v.
@@ -83,7 +78,8 @@ Section Exact.
   (** * 2. The difference is exact *)
 
   (** Michor's [ins₁* φ - ins₀* φ = d I₀¹ i_T φ] for closed [φ]. *)
-  Theorem mcylinder_exact {k : nat} (w : manifold_form psiX VcX k)
+  Theorem mcylinder_exact `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{A : !IsSmoothAtlas Uc phi psi Vc} {k : nat} (w : manifold_form psiX VcX k)
     (hw : IsSmoothMForm UcX phiX psiX VcX w) (cw : IsMClosed UcX phiX psiX VcX w)
     : IsMExact Uc phi psi Vc (mform_sub psi Vc (pb 1 w) (pb 0 w)).
   Proof.
@@ -115,12 +111,11 @@ End Exact.
 
 Section Homotopy.
 
-  Context `{PropResizing} {M N : Type} `{IsTopology M}
-    `{!IsHausdorff M} `{IsTopology N} `{!IsHausdorff N} {n m : nat} {I J : Type}
-    (Uc : I -> M -> HProp) (phi : I -> M -> fvec (R := R) n) (psi : I -> fvec (R := R) n -> M)
-    (Vc : I -> fvec (R := R) n -> HProp) `{AM : !IsSmoothAtlas Uc phi psi Vc}
-    (Uc' : J -> N -> HProp) (phi' : J -> N -> fvec (R := R) m) (psi' : J -> fvec (R := R) m -> N)
-    (Vc' : J -> fvec (R := R) m -> HProp) `{AN : !IsSmoothAtlas Uc' phi' psi' Vc'}.
+  Context `{PropResizing} {M N : Type} `{IsTopology M} `{!IsHausdorff M} `{IsTopology N} `{!IsHausdorff N}
+    {n m : nat} {I J : Type} (Uc : I -> M -> HProp) (phi : I -> M -> fvec (R := R) n)
+    (psi : I -> fvec (R := R) n -> M) (Vc : I -> fvec (R := R) n -> HProp) (Uc' : J -> N -> HProp)
+    (phi' : J -> N -> fvec (R := R) m) (psi' : J -> fvec (R := R) m -> N)
+    (Vc' : J -> fvec (R := R) m -> HProp).
 
   #[local] Hint Extern 0 (Open (M * R)) => exact open_mcyl : typeclass_instances.
   #[local] Hint Extern 0 (IsTopology (M * R)) => exact istopology_mcyl : typeclass_instances.
@@ -135,14 +130,17 @@ Section Homotopy.
   Local Notation ins e := (mcyl_ins (M := M) e).
   Local Notation hins e := (issmoothmap_mcyl_ins Uc phi psi Vc e).
 
-  Context (Hm : M * R -> N) (hH : IsSmoothMap psiX VcX Uc' phi' Hm).
+  Context (Hm : M * R -> N).
 
   (** * 3. Homotopies *)
 
-  Local Notation pH w := (mform_pullback UcX phiX psiX VcX Uc' phi' psi' Vc' Hm hH w).
+  Local Notation pH hH w := (mform_pullback UcX phiX psiX VcX Uc' phi' psi' Vc' Hm hH w).
 
   (** [F₁* w - F₀* w] is exact for closed [w], whichever proofs say [Fₑ] is smooth. *)
-  Theorem ismexact_homotopy {k : nat} (h1 : IsSmoothMap psi Vc Uc' phi' (fun p => Hm (p, 1)))
+  Theorem ismexact_homotopy `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{AM : !IsSmoothAtlas Uc phi psi Vc} `{AN : !IsSmoothAtlas Uc' phi' psi' Vc'}
+      (hH : IsSmoothMap psiX VcX Uc' phi' Hm)
+      {k : nat} (h1 : IsSmoothMap psi Vc Uc' phi' (fun p => Hm (p, 1)))
     (h0 : IsSmoothMap psi Vc Uc' phi' (fun p => Hm (p, 0)))
     (w : manifold_form psi' Vc' k) (hw : IsSmoothMForm Uc' phi' psi' Vc' w)
     (cw : IsMClosed Uc' phi' psi' Vc' w)
@@ -151,7 +149,7 @@ Section Homotopy.
            (mform_pullback Uc phi psi Vc Uc' phi' psi' Vc' (fun p => Hm (p, 0)) h0 w)).
   Proof.
     refine (ismexact_ext Uc phi psi Vc _ _ (fun p v => _)
-              (mcylinder_exact Uc phi psi Vc (pH w)
+              (mcylinder_exact Uc phi psi Vc (pH hH w)
                  (issmoothmform_pullback UcX phiX psiX VcX Uc' phi' psi' Vc' Hm hH w hw)
                  (ismclosed_pullback UcX phiX psiX VcX Uc' phi' psi' Vc' Hm hH w hw cw))).
     unfold mform_sub.
@@ -163,7 +161,9 @@ Section Homotopy.
   Qed.
 
   (** Michor's [f* = g* : H(N) → H(M)]. *)
-  Theorem mderham_homotopy (F0 F1 : M -> N) (h0 : IsSmoothMap psi Vc Uc' phi' F0)
+  Theorem mderham_homotopy `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{AM : !IsSmoothAtlas Uc phi psi Vc} `{AN : !IsSmoothAtlas Uc' phi' psi' Vc'}
+      (hH : IsSmoothMap psiX VcX Uc' phi' Hm) (F0 F1 : M -> N) (h0 : IsSmoothMap psi Vc Uc' phi' F0)
     (h1 : IsSmoothMap psi Vc Uc' phi' F1) (e0 : forall p, Hm (p, 0) = F0 p)
     (e1 : forall p, Hm (p, 1) = F1 p) (k : nat) (c : mderham Uc' phi' psi' Vc' k)
     : mderham_pullback Uc phi psi Vc Uc' phi' psi' Vc' F1 h1 k c
@@ -173,7 +173,7 @@ Section Homotopy.
     destruct (path_forall (fun p => Hm (p, 1)) F1 e1).
     revert c. refine (Quotient_ind_hprop _ _ _). intro a.
     refine (qglue _).
-    exact (ismexact_homotopy h1 h0 a.1 (fst a.2) (snd a.2)).
+    exact (ismexact_homotopy hH h1 h0 a.1 (fst a.2) (snd a.2)).
   Qed.
 
 End Homotopy.
@@ -182,10 +182,9 @@ End Homotopy.
 
 Section Ends.
 
-  Context `{PropResizing} {M : Type} `{IsTopology M}
-    `{!IsHausdorff M} {n : nat} {I : Type}
+  Context `{PropResizing} {M : Type} `{IsTopology M} `{!IsHausdorff M} {n : nat} {I : Type}
     (Uc : I -> M -> HProp) (phi : I -> M -> fvec (R := R) n) (psi : I -> fvec (R := R) n -> M)
-    (Vc : I -> fvec (R := R) n -> HProp) `{A : !IsSmoothAtlas Uc phi psi Vc}.
+    (Vc : I -> fvec (R := R) n -> HProp).
 
   #[local] Hint Extern 0 (Open (M * R)) => exact open_mcyl : typeclass_instances.
   #[local] Hint Extern 0 (IsTopology (M * R)) => exact istopology_mcyl : typeclass_instances.
@@ -194,7 +193,8 @@ Section Ends.
     => exact (issmoothatlas_mcyl Uc phi psi Vc) : typeclass_instances.
 
   (** The two ends of the cylinder induce one map, the case [H = id]. *)
-  Theorem mderham_ins_path (k : nat)
+  Theorem mderham_ins_path `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{A : !IsSmoothAtlas Uc phi psi Vc} (k : nat)
     (c : mderham (mcyl_Uc Uc) (mcyl_phi phi) (mcyl_psi psi) (mcyl_Vc Vc) k)
     : mderham_pullback Uc phi psi Vc (mcyl_Uc Uc) (mcyl_phi phi) (mcyl_psi psi) (mcyl_Vc Vc)
         (mcyl_ins 1) (issmoothmap_mcyl_ins Uc phi psi Vc 1) k c
@@ -208,5 +208,3 @@ Section Ends.
   Qed.
 
 End Ends.
-
-End Classical.

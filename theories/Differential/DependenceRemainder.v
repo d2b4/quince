@@ -49,21 +49,17 @@ From Quince.Differential Require Import PicardMap PicardBounds PicardUnique Pica
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Uniform linearization along a solution *)
 
 (** Within distance [r] of [X t], [f t] is [A t] up to [e] times the distance, for every [t] in
     [[a, b]]. *)
-Definition linearizes_along `{Funext} {n : nat} (f A : R -> fvec (R := R) n -> fvec (R := R) n)
+Definition linearizes_along `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{Funext} {n : nat} (f A : R -> fvec (R := R) n -> fvec (R := R) n)
   (X : R -> fvec (R := R) n) (a b e r : R) : Type
   := forall t u, a ≤ t -> t ≤ b -> inner_norm dot (u - X t) ≤ r
      -> inner_norm dot (f t u - f t (X t) - A t (u - X t)) ≤ e * inner_norm dot (u - X t).
 
-Definition uniformly_linearized `{Funext} {n : nat}
+Definition uniformly_linearized `{lem : ExcludedMiddle} `{ua : Univalence} `{Funext} {n : nat}
   (f A : R -> fvec (R := R) n -> fvec (R := R) n) (X : R -> fvec (R := R) n) (a b : R) : Type
   := forall e, 0 < e -> merely {r : R & prod (0 < r) (linearizes_along f A X a b e r)}.
 
@@ -74,12 +70,8 @@ Section DependenceRemainder.
   Local Notation V := (fvec (R := R) n).
   Local Notation nV := (inner_norm (dot (n := n))).
 
-  Context (f : R -> V -> V) (cf : IsContinuousField f) (L : R) (L0 : 0 ≤ L)
-    (hL : forall t y z, a ≤ t -> t ≤ b -> nV (f t y - f t z) ≤ L * nV (y - z))
-    (A : R -> V -> V) (hA : forall t, IsModuleHom (A t)) (cA : IsContinuousField A)
-    (K : R) (K0 : 0 ≤ K) (hK : forall t v, a ≤ t -> t ≤ b -> nV (A t v) ≤ K * nV v)
-    (phi : V -> R -> V) (hphi : forall y, solves_ivp f a b y (phi y)) (x0 : V)
-    (Psi : V -> R -> V) (hPsi : forall v, solves_ivp A a b v (Psi v)).
+  Context (f : R -> V -> V) (L : R) (L0 : 0 ≤ L) (A : R -> V -> V) (hA : forall t, IsModuleHom (A t))
+    (K : R) (K0 : 0 ≤ K) (phi : V -> R -> V) (x0 : V) (Psi : V -> R -> V).
 
   Local Notation E := (exp (of_nat n * L * (b - a))).
 
@@ -87,20 +79,23 @@ Section DependenceRemainder.
 
   Section Remainder.
 
-    Context (e r : R) (e0 : 0 ≤ e) (hr : linearizes_along f A (phi x0) a b e r) (h : V)
-      (hh : nV h * E ≤ r).
+    Context (e r : R) (e0 : 0 ≤ e) (h : V).
 
     Local Notation Y := (phi (x0 + h)).
     Local Notation X := (phi x0).
-    Local Notation xY := (sol_cmap a b hab f (x0 + h) Y (hphi (x0 + h))).
-    Local Notation xX := (sol_cmap a b hab f x0 X (hphi x0)).
-    Local Notation xP := (sol_cmap a b hab A h (Psi h) (hPsi h)).
-    Local Notation th := (ext_dist a b hab (xY - xX) xP).
-    Local Notation cth := (ext_dist_continuous a b hab (xY - xX) xP).
+    Local Notation xY hphi := (sol_cmap a b hab f (x0 + h) Y (hphi (x0 + h))).
+    Local Notation xX hphi := (sol_cmap a b hab f x0 X (hphi x0)).
+    Local Notation xP hPsi := (sol_cmap a b hab A h (Psi h) (hPsi h)).
+    Local Notation th hphi hPsi := (ext_dist a b hab ((xY hphi) - (xX hphi)) (xP hPsi)).
+    Local Notation cth hphi hPsi := (ext_dist_continuous a b hab ((xY hphi) - (xX hphi)) (xP hPsi)).
 
-    Lemma dep_close (s : R) (s1 : a ≤ s) (s2 : s ≤ b) : nV (Y s - X s) ≤ nV h * E.
+    Lemma dep_close `{lem : ExcludedMiddle} `{ua : Univalence}
+        (cf : IsContinuousField f)
+        (hL : forall t y z, a ≤ t -> t ≤ b -> nV (f t y - f t z) ≤ L * nV (y - z))
+        (hphi : forall y, solves_ivp f a b y (phi y)) (hh : nV h * E ≤ r)
+        (s : R) (s1 : a ≤ s) (s2 : s ≤ b) : nV (Y s - X s) ≤ nV h * E.
     Proof.
-      pose proof (lipschitz_dependence a b hab f cf L L0 hL (x0 + h) x0 Y X (hphi _) (hphi _)
+      pose proof (lipschitz_dependence a b hab f L L0 (x0 + h) x0 Y X cf hL (hphi _) (hphi _)
                     s s1 s2) as k.
       assert (e1 : (x0 + h) - x0 = h).
       { apply path_forall. intro i. change (x0 i + h i + - x0 i = h i). cring_paths. }
@@ -110,14 +105,20 @@ Section DependenceRemainder.
       exact (Rle_trans _ _ _ k (Rmult_le_compat_l _ _ _ (inner_norm_nonneg dot h) (exp_le _ _ q))).
     Qed.
 
-    Lemma dep_integrand_le (s : R) (s1 : a ≤ s) (s2 : s ≤ b)
-      : nV (integrand a b hab f xY s - integrand a b hab f xX s - integrand a b hab A xP s)
-        ≤ e * (nV h * E) + K * th s.
+    Lemma dep_integrand_le `{lem : ExcludedMiddle} `{ua : Univalence}
+        (cf : IsContinuousField f)
+        (hL : forall t y z, a ≤ t -> t ≤ b -> nV (f t y - f t z) ≤ L * nV (y - z))
+        (hK : forall t v, a ≤ t -> t ≤ b -> nV (A t v) ≤ K * nV v)
+        (hphi : forall y, solves_ivp f a b y (phi y)) (hPsi : forall v, solves_ivp A a b v (Psi v))
+        (hr : linearizes_along f A (phi x0) a b e r) (hh : nV h * E ≤ r)
+        (s : R) (s1 : a ≤ s) (s2 : s ≤ b)
+      : nV (integrand a b hab f (xY hphi) s - integrand a b hab f (xX hphi) s - integrand a b hab A (xP hPsi) s)
+        ≤ e * (nV h * E) + K * (th hphi hPsi) s.
     Proof.
-      rewrite (ext_dist_at a b hab (xY - xX) xP s s1 s2).
+      rewrite (ext_dist_at a b hab ((xY hphi) - (xX hphi)) (xP hPsi) s s1 s2).
       unfold integrand.
-      rewrite (ext_at a b hab xY (s; (s1, s2))), (ext_at a b hab xX (s; (s1, s2))),
-        (ext_at a b hab xP (s; (s1, s2))).
+      rewrite (ext_at a b hab (xY hphi) (s; (s1, s2))), (ext_at a b hab (xX hphi) (s; (s1, s2))),
+        (ext_at a b hab (xP hPsi) (s; (s1, s2))).
       change (nV (f s (Y s) - f s (X s) - A s (Psi h s))
               ≤ e * (nV h * E) + K * nV (Y s - X s - Psi h s)).
       assert (q : f s (Y s) - f s (X s) - A s (Psi h s)
@@ -128,52 +129,58 @@ Section DependenceRemainder.
                   + (A s (Y s) i + - A s (X s) i + - A s (Psi h s) i)).
         cring_paths. }
       rewrite q. refine (Rle_trans _ _ _ (inner_norm_triangle dot _ _) _).
-      pose proof (dep_close s s1 s2) as c.
+      pose proof (dep_close cf hL hphi hh s s1 s2) as c.
       pose proof (hr s (Y s) s1 s2 (Rle_trans _ _ _ c hh)) as k1.
       pose proof (Rmult_le_compat_l _ _ _ e0 c) as k2.
       pose proof (hK s (Y s - X s - Psi h s) s1 s2) as k3.
       linarith.
     Qed.
 
-    Lemma dep_coord_le (t : R) (t1 : a ≤ t) (t2 : t ≤ b) (i : Fin n)
-      : Rabs (picard_int a b hab f cf xY t i - picard_int a b hab f cf xX t i
-              - picard_int a b hab A cA xP t i)
-        ≤ e * (nV h * E) * (t - a) + K * primitive th cth a t.
+    Lemma dep_coord_le `{lem : ExcludedMiddle} `{ua : Univalence}
+        (cf : IsContinuousField f)
+        (hL : forall t y z, a ≤ t -> t ≤ b -> nV (f t y - f t z) ≤ L * nV (y - z))
+        (cA : IsContinuousField A) (hK : forall t v, a ≤ t -> t ≤ b -> nV (A t v) ≤ K * nV v)
+        (hphi : forall y, solves_ivp f a b y (phi y)) (hPsi : forall v, solves_ivp A a b v (Psi v))
+        (hr : linearizes_along f A (phi x0) a b e r) (hh : nV h * E ≤ r)
+        (t : R) (t1 : a ≤ t) (t2 : t ≤ b) (i : Fin n)
+      : Rabs (picard_int a b hab f cf (xY hphi) t i - picard_int a b hab f cf (xX hphi) t i
+              - picard_int a b hab A cA (xP hPsi) t i)
+        ≤ e * (nV h * E) * (t - a) + K * primitive (th hphi hPsi) (cth hphi hPsi) a t.
     Proof.
       set (c := e * (nV h * E)).
       set (G := integrand a b hab f). set (GA := integrand a b hab A).
-      assert (cb : forall s, continuity_pt (fun s => c + K * th s) s).
+      assert (cb : forall s, continuity_pt (fun s => c + K * (th hphi hPsi) s) s).
       { intro s. exact (continuity_pt_plus _ _ s (continuity_pt_const c s)
-                          (continuity_pt_scal K _ s (cth s))). }
-      assert (cnb : forall s, continuity_pt (fun s => - (c + K * th s)) s).
+                          (continuity_pt_scal K _ s ((cth hphi hPsi) s))). }
+      assert (cnb : forall s, continuity_pt (fun s => - (c + K * (th hphi hPsi) s)) s).
       { intro s. exact (continuity_pt_opp _ s (cb s)). }
-      pose proof (cont_integrable _ cth a t t1) as pth.
+      pose proof (cont_integrable _ (cth hphi hPsi) a t t1) as pth.
       pose proof (cont_integrable _ (fun s => continuity_pt_const c s) a t t1) as pc.
-      pose proof (cont_integrable _ (fun s => continuity_pt_scal K _ s (cth s)) a t t1) as pK.
+      pose proof (cont_integrable _ (fun s => continuity_pt_scal K _ s ((cth hphi hPsi) s)) a t t1) as pK.
       pose proof (cont_integrable _ cb a t t1) as pb.
       pose proof (cont_integrable _ cnb a t t1) as pnb.
-      pose proof (cont_integrable _ (integrand_coord_continuous a b hab f cf xY i) a t t1) as py.
-      pose proof (cont_integrable _ (integrand_coord_continuous a b hab f cf xX i) a t t1) as px.
-      pose proof (cont_integrable _ (integrand_coord_continuous a b hab A cA xP i) a t t1) as pp.
-      rewrite (picard_int_riemann a b hab f cf xY i t t1 py),
-        (picard_int_riemann a b hab f cf xX i t t1 px),
-        (picard_int_riemann a b hab A cA xP i t t1 pp), (primitive_le _ cth a t t1 pth).
-      assert (eb : RiemannInt (fun s => c + K * th s) a t pb = c * (t - a) + K * RiemannInt th a t pth).
+      pose proof (cont_integrable _ (integrand_coord_continuous a b hab f cf (xY hphi) i) a t t1) as py.
+      pose proof (cont_integrable _ (integrand_coord_continuous a b hab f cf (xX hphi) i) a t t1) as px.
+      pose proof (cont_integrable _ (integrand_coord_continuous a b hab A cA (xP hPsi) i) a t t1) as pp.
+      rewrite (picard_int_riemann a b hab f cf (xY hphi) i t t1 py),
+        (picard_int_riemann a b hab f cf (xX hphi) i t t1 px),
+        (picard_int_riemann a b hab A cA (xP hPsi) i t t1 pp), (primitive_le _ (cth hphi hPsi) a t t1 pth).
+      assert (eb : RiemannInt (fun s => c + K * (th hphi hPsi) s) a t pb = c * (t - a) + K * RiemannInt (th hphi hPsi) a t pth).
       { rewrite (RiemannInt_plus _ _ a t pc pK pb), (RiemannInt_const c a t pc),
-          (RiemannInt_scal K th a t pth pK). reflexivity. }
-      assert (hb : forall s, a ≤ s -> s ≤ t -> Rabs (G xY s i - G xX s i - GA xP s i) ≤ c + K * th s).
+          (RiemannInt_scal K (th hphi hPsi) a t pth pK). reflexivity. }
+      assert (hb : forall s, a ≤ s -> s ≤ t -> Rabs (G (xY hphi) s i - G (xX hphi) s i - GA (xP hPsi) s i) ≤ c + K * (th hphi hPsi) s).
       { intros s s1 s2.
-        refine (Rle_trans _ _ _ (coord_le_norm (G xY s - G xX s - GA xP s) i) _).
-        exact (dep_integrand_le s s1 (Rle_trans _ _ _ s2 t2)). }
+        refine (Rle_trans _ _ _ (coord_le_norm (G (xY hphi) s - G (xX hphi) s - GA (xP hPsi) s) i) _).
+        exact (dep_integrand_le cf hL hK hphi hPsi hr hh s s1 (Rle_trans _ _ _ s2 t2)). }
       pose proof (Riemann_integrable_minus _ _ a t (Riemann_integrable_minus _ _ a t py px) pp)
         as pg.
       pose proof (RiemannInt_le _ _ a t pg pb
                     (fun s s1 s2 => Rle_trans _ _ _ (Rle_abs _) (hb s s1 s2))) as k1.
       pose proof (RiemannInt_le _ _ a t pnb pg
                     (fun s s1 s2 => ltac:(cbn beta; unfold G, GA in hb; pose proof (hb s s1 s2);
-                       pose proof (Rabs_opp_le (integrand a b hab f xY s i
-                                                - integrand a b hab f xX s i
-                                                - integrand a b hab A xP s i)); linarith))) as k2.
+                       pose proof (Rabs_opp_le (integrand a b hab f (xY hphi) s i
+                                                - integrand a b hab f (xX hphi) s i
+                                                - integrand a b hab A (xP hPsi) s i)); linarith))) as k2.
       rewrite (RiemannInt_opp _ a t pb pnb) in k2.
       rewrite (RiemannInt_minus _ _ a t (Riemann_integrable_minus _ _ a t py px) pp),
         (RiemannInt_minus _ _ a t py px) in k1, k2.
@@ -181,29 +188,35 @@ Section DependenceRemainder.
       apply Rabs_le; linarith.
     Qed.
 
-    Lemma dep_theta_le (t : R) (t1 : a ≤ t) (t2 : t ≤ b)
-      : th t ≤ of_nat n * (e * (nV h * E)) * (b - a) + of_nat n * K * primitive th cth a t.
+    Lemma dep_theta_le `{lem : ExcludedMiddle} `{ua : Univalence}
+        (cf : IsContinuousField f)
+        (hL : forall t y z, a ≤ t -> t ≤ b -> nV (f t y - f t z) ≤ L * nV (y - z))
+        (cA : IsContinuousField A) (hK : forall t v, a ≤ t -> t ≤ b -> nV (A t v) ≤ K * nV v)
+        (hphi : forall y, solves_ivp f a b y (phi y)) (hPsi : forall v, solves_ivp A a b v (Psi v))
+        (hr : linearizes_along f A (phi x0) a b e r) (hh : nV h * E ≤ r)
+        (t : R) (t1 : a ≤ t) (t2 : t ≤ b)
+      : (th hphi hPsi) t ≤ of_nat n * (e * (nV h * E)) * (b - a) + of_nat n * K * primitive (th hphi hPsi) (cth hphi hPsi) a t.
     Proof.
-      rewrite (ext_dist_at a b hab (xY - xX) xP t t1 t2).
-      pose proof (picard_sol_at a b hab f cf (x0 + h) xY
+      rewrite (ext_dist_at a b hab ((xY hphi) - (xX hphi)) (xP hPsi) t t1 t2).
+      pose proof (picard_sol_at a b hab f (x0 + h) cf (xY hphi)
                     (sol_fixed a b hab f cf (x0 + h) Y (hphi _)) (t; (t1, t2))) as eY.
-      pose proof (picard_sol_at a b hab f cf x0 xX (sol_fixed a b hab f cf x0 X (hphi _))
+      pose proof (picard_sol_at a b hab f x0 cf (xX hphi) (sol_fixed a b hab f cf x0 X (hphi _))
                     (t; (t1, t2))) as eX.
-      pose proof (picard_sol_at a b hab A cA h xP (sol_fixed a b hab A cA h (Psi h) (hPsi h))
+      pose proof (picard_sol_at a b hab A h cA (xP hPsi) (sol_fixed a b hab A cA h (Psi h) (hPsi h))
                     (t; (t1, t2))) as eP.
-      change (nV (xY (t; (t1, t2)) - xX (t; (t1, t2)) - xP (t; (t1, t2)))
-              ≤ of_nat n * (e * (nV h * E)) * (b - a) + of_nat n * K * primitive th cth a t).
+      change (nV ((xY hphi) (t; (t1, t2)) - (xX hphi) (t; (t1, t2)) - (xP hPsi) (t; (t1, t2)))
+              ≤ of_nat n * (e * (nV h * E)) * (b - a) + of_nat n * K * primitive (th hphi hPsi) (cth hphi hPsi) a t).
       rewrite <- eY, <- eX, <- eP. unfold picard_sol.
-      set (PY := picard_int a b hab f cf xY t). set (PX := picard_int a b hab f cf xX t).
-      set (PP := picard_int a b hab A cA xP t).
+      set (PY := picard_int a b hab f cf (xY hphi) t). set (PX := picard_int a b hab f cf (xX hphi) t).
+      set (PP := picard_int a b hab A cA (xP hPsi) t).
       assert (q : x0 + h + PY - (x0 + PX) - (h + PP) = PY - PX - PP).
       { apply path_forall. intro i.
         change (x0 i + h i + PY i + - (x0 i + PX i) + - (h i + PP i) = PY i + - PX i + - PP i).
         cring_paths. }
       rewrite q. refine (Rle_trans _ _ _ (norm_le_sum_coord _) _).
       assert (sc : sum_fin n (fun i => Rabs ((PY - PX - PP) i))
-                   ≤ sum_fin n (fun _ => e * (nV h * E) * (t - a) + K * primitive th cth a t)).
-      { apply sum_fin_le. intro i. exact (dep_coord_le t t1 t2 i). }
+                   ≤ sum_fin n (fun _ => e * (nV h * E) * (t - a) + K * primitive (th hphi hPsi) (cth hphi hPsi) a t)).
+      { apply sum_fin_le. intro i. exact (dep_coord_le cf hL cA hK hphi hPsi hr hh t t1 t2 i). }
       refine (Rle_trans _ _ _ sc _). rewrite sum_fin_const.
       pose proof (Rmult_le_compat_l _ _ _
                     (Rmult_le_pos _ _ (of_nat_nonneg n)
@@ -211,19 +224,25 @@ Section DependenceRemainder.
                                                 (Rlt_le_incl _ _
                                                    (exp_pos (of_nat n * L * (b - a)))))))
                     (ltac:(linarith) : t - a ≤ b - a)) as k.
-      assert (z : of_nat n * (e * (nV h * E) * (t - a) + K * primitive th cth a t)
-                  = of_nat n * (e * (nV h * E)) * (t - a) + of_nat n * K * primitive th cth a t)
+      assert (z : of_nat n * (e * (nV h * E) * (t - a) + K * primitive (th hphi hPsi) (cth hphi hPsi) a t)
+                  = of_nat n * (e * (nV h * E)) * (t - a) + of_nat n * K * primitive (th hphi hPsi) (cth hphi hPsi) a t)
         by cring_paths.
       rewrite z. linarith.
     Qed.
 
-    Theorem dep_remainder_le (t : R) (t1 : a ≤ t) (t2 : t ≤ b)
+    Theorem dep_remainder_le `{lem : ExcludedMiddle} `{ua : Univalence}
+        (cf : IsContinuousField f)
+        (hL : forall t y z, a ≤ t -> t ≤ b -> nV (f t y - f t z) ≤ L * nV (y - z))
+        (cA : IsContinuousField A) (hK : forall t v, a ≤ t -> t ≤ b -> nV (A t v) ≤ K * nV v)
+        (hphi : forall y, solves_ivp f a b y (phi y)) (hPsi : forall v, solves_ivp A a b v (Psi v))
+        (hr : linearizes_along f A (phi x0) a b e r) (hh : nV h * E ≤ r)
+        (t : R) (t1 : a ≤ t) (t2 : t ≤ b)
       : nV (Y t - X t - Psi h t)
         ≤ of_nat n * (e * (nV h * E)) * (b - a) * exp (of_nat n * K * (t - a)).
     Proof.
-      pose proof (gronwall th cth a b _ (of_nat n * K) (Rmult_le_pos _ _ (of_nat_nonneg n) K0)
-                    dep_theta_le t t1 t2) as g.
-      rewrite (ext_dist_at a b hab (xY - xX) xP t t1 t2) in g. exact g.
+      pose proof (gronwall (th hphi hPsi) a b _ (of_nat n * K) (Rmult_le_pos _ _ (of_nat_nonneg n) K0) (cth hphi hPsi)
+                    (dep_theta_le cf hL cA hK hphi hPsi hr hh) t t1 t2) as g.
+      rewrite (ext_dist_at a b hab ((xY hphi) - (xX hphi)) (xP hPsi) t t1 t2) in g. exact g.
     Qed.
 
   End Remainder.
@@ -233,17 +252,16 @@ End DependenceRemainder.
 
 (** * 4. Examples *)
 
-Example linearizes_along_at `{Funext} {n : nat} (f A : R -> fvec (R := R) n -> fvec (R := R) n)
+Example linearizes_along_at `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{Funext} {n : nat} (f A : R -> fvec (R := R) n -> fvec (R := R) n)
   (X : R -> fvec (R := R) n) (a b e r : R)
   : linearizes_along f A X a b e r
     = forall t u, a ≤ t -> t ≤ b -> inner_norm dot (u - X t) ≤ r
       -> inner_norm dot (f t u - f t (X t) - A t (u - X t)) ≤ e * inner_norm dot (u - X t)
   := idpath.
 
-Example uniformly_linearized_at `{Funext} {n : nat}
+Example uniformly_linearized_at `{lem : ExcludedMiddle} `{ua : Univalence} `{Funext} {n : nat}
   (f A : R -> fvec (R := R) n -> fvec (R := R) n) (X : R -> fvec (R := R) n) (a b : R)
   : uniformly_linearized f A X a b
     = forall e, 0 < e -> merely {r : R & prod (0 < r) (linearizes_along f A X a b e r)}
   := idpath.
-
-End Classical.

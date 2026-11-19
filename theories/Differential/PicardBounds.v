@@ -47,11 +47,6 @@ From Quince.Differential Require Import PicardMap.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section PicardBounds.
 
   Context `{Funext} {n : nat} (a b : R) (hab : a ≤ b).
@@ -62,59 +57,67 @@ Section PicardBounds.
   Local Notation dI := (sub_dist Rdist (closed_interval a b)).
   Local Notation C := (CMap dI nV).
 
-  #[local] Instance isnormed_V : IsNormed V nV := isnormed_inner dot.
+  #[local] Instance isnormed_V `{lem : ExcludedMiddle} `{ua : Univalence}
+      : IsNormed V nV := isnormed_inner dot.
 
   Local Notation nC := (sup_norm Rabs dI nV (compact_c_interval a b)).
 
-  Context (f : R -> V -> V) (cf : IsContinuousField f) (x0 : V).
+  Context (f : R -> V -> V) (x0 : V).
 
   Local Notation G := (integrand a b hab f).
-  Local Notation P := (picard_int a b hab f cf).
-  Local Notation K := (picard a b hab f x0 cf).
+  Local Notation P cf := (picard_int a b hab f cf).
+  Local Notation K cf := (picard a b hab f x0 cf).
 
   (** * 1. Integrals of the integrand *)
 
-  Lemma picard_int_riemann (x : C) (i : Fin n) (t : R) (ht : a ≤ t)
+  Lemma picard_int_riemann `{lem : ExcludedMiddle} `{ua : Univalence}
+      (cf : IsContinuousField f) (x : C) (i : Fin n) (t : R) (ht : a ≤ t)
     (pr : Riemann_integrable (fun s => G x s i) a t)
-    : P x t i = RiemannInt (fun s => G x s i) a t pr.
+    : (P cf) x t i = RiemannInt (fun s => G x s i) a t pr.
   Proof.
     rewrite <- (primitive_increment _ (integrand_coord_continuous a b hab f cf x i) a a t ht pr).
-    refine ((Rplus_0_r _)^ @ ap (fun w => P x t i + w) _).
+    refine ((Rplus_0_r _)^ @ ap (fun w => (P cf) x t i + w) _).
     refine (_ @ ap neg (primitive_a _ (integrand_coord_continuous a b hab f cf x i) a)^).
     exact Ropp_0^.
   Qed.
 
-  Lemma picard_minus (x y : C) (t : I) : K x t - K y t = P x t.1 - P y t.1.
+  Lemma picard_minus `{lem : ExcludedMiddle} `{ua : Univalence}
+      (cf : IsContinuousField f)
+      (x y : C) (t : I) : (K cf) x t - (K cf) y t = (P cf) x t.1 - (P cf) y t.1.
   Proof.
-    change ((x0 + P x t.1) - (x0 + P y t.1) = P x t.1 - P y t.1).
+    change ((x0 + (P cf) x t.1) - (x0 + (P cf) y t.1) = (P cf) x t.1 - (P cf) y t.1).
     rewrite (abgroup_minus_interchange (op := plus)), (group_inv_r (op := plus)).
     exact (monoid_unit_l (op := plus) _).
   Qed.
 
   (** * 2. The a priori bound and the Lipschitz estimate *)
 
-  Context (delta M L : R) (M0 : 0 ≤ M) (L0 : 0 ≤ L)
-    (hM : forall t y, a ≤ t -> t ≤ b -> nV (y - x0) ≤ delta -> nV (f t y) ≤ M)
-    (hL : forall t y z, a ≤ t -> t ≤ b -> nV (y - x0) ≤ delta -> nV (z - x0) ≤ delta
-          -> nV (f t y - f t z) ≤ L * nV (y - z)).
+  Context (delta M L : R) (M0 : 0 ≤ M) (L0 : 0 ≤ L).
 
-  Definition InBall (x : C) : Type := forall t : I, nV (x t - x0) ≤ delta.
+  Definition InBall `{lem : ExcludedMiddle} `{ua : Univalence}
+      (x : C) : Type := forall t : I, nV (x t - x0) ≤ delta.
 
   (** Teschl's (2.15), with the factor [n]. *)
-  Theorem picard_bound (x : C) (hx : InBall x) (t : I)
-    : nV (K x t - x0) ≤ of_nat n * (M * (t.1 - a)).
+  Theorem picard_bound `{lem : ExcludedMiddle} `{ua : Univalence}
+      (cf : IsContinuousField f)
+      (hM : forall t y, a ≤ t -> t ≤ b -> nV (y - x0) ≤ delta -> nV (f t y) ≤ M)
+      (x : C) (hx : InBall x) (t : I)
+    : nV ((K cf) x t - x0) ≤ of_nat n * (M * (t.1 - a)).
   Proof.
     destruct t as [t [t1 t2]].
-    assert (e : K x (t; (t1, t2)) - x0 = P x t - P x a).
-    { rewrite (picard_int_a a b hab f cf x). change (x0 + P x t - x0 = P x t - 0).
-      apply path_forall. intro i. change (x0 i + P x t i + - x0 i = P x t i + - 0). cring_paths. }
+    assert (e : (K cf) x (t; (t1, t2)) - x0 = (P cf) x t - (P cf) x a).
+    { rewrite (picard_int_a a b hab f cf x). change (x0 + (P cf) x t - x0 = (P cf) x t - 0).
+      apply path_forall. intro i. change (x0 i + (P cf) x t i + - x0 i = (P cf) x t i + - 0). cring_paths. }
     rewrite e.
     refine (Rle_trans _ _ _ (picard_int_norm_le a b hab f cf x M
               (fun s h1 h2 => hM s _ h1 h2 (hx _)) a t (Rle_refl a) hab t1 t2) _).
     rewrite (Rabs_pos_eq (t - a)) by linarith. exact (Rle_refl _).
   Qed.
 
-  Lemma integrand_diff_le (x y : C) (hx : InBall x) (hy : InBall y) (s : R) (h1 : a ≤ s)
+  Lemma integrand_diff_le `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hL : forall t y z, a ≤ t -> t ≤ b -> nV (y - x0) ≤ delta -> nV (z - x0) ≤ delta
+          -> nV (f t y - f t z) ≤ L * nV (y - z))
+      (x y : C) (hx : InBall x) (hy : InBall y) (s : R) (h1 : a ≤ s)
     (h2 : s ≤ b) (i : Fin n)
     : Rabs (G x s i - G y s i) ≤ L * nC (x - y).
   Proof.
@@ -125,41 +128,52 @@ Section PicardBounds.
   Qed.
 
   (** Teschl's (2.19), with the factor [n]. *)
-  Theorem picard_lipschitz (x y : C) (hx : InBall x) (hy : InBall y) (t : I)
-    : nV (K x t - K y t) ≤ of_nat n * (L * nC (x - y) * (t.1 - a)).
+  Theorem picard_lipschitz `{lem : ExcludedMiddle} `{ua : Univalence}
+      (cf : IsContinuousField f)
+      (hL : forall t y z, a ≤ t -> t ≤ b -> nV (y - x0) ≤ delta -> nV (z - x0) ≤ delta
+          -> nV (f t y - f t z) ≤ L * nV (y - z))
+      (x y : C) (hx : InBall x) (hy : InBall y) (t : I)
+    : nV ((K cf) x t - (K cf) y t) ≤ of_nat n * (L * nC (x - y) * (t.1 - a)).
   Proof.
-    rewrite picard_minus. destruct t as [t [t1 t2]]. cbn.
+    rewrite (picard_minus cf). destruct t as [t [t1 t2]]. cbn.
     refine (Rle_trans _ _ _ (norm_le_sum_coord _) _).
     rewrite <- (sum_fin_const (L * nC (x - y) * (t - a)) n).
     apply sum_fin_le. intro i.
     pose proof (cont_integrable _ (integrand_coord_continuous a b hab f cf x i) a t t1) as px.
     pose proof (cont_integrable _ (integrand_coord_continuous a b hab f cf y i) a t t1) as py.
-    change (Rabs (P x t i - P y t i) ≤ L * nC (x - y) * (t - a)).
-    rewrite (picard_int_riemann x i t t1 px), (picard_int_riemann y i t t1 py).
+    change (Rabs ((P cf) x t i - (P cf) y t i) ≤ L * nC (x - y) * (t - a)).
+    rewrite (picard_int_riemann cf x i t t1 px), (picard_int_riemann cf y i t t1 py).
     rewrite <- (RiemannInt_minus _ _ a t px py (Riemann_integrable_minus _ _ a t px py)).
     apply RiemannInt_abs_bound. intros s h1 h2.
-    exact (integrand_diff_le x y hx hy s h1 (Rle_trans _ _ _ h2 t2) i).
+    exact (integrand_diff_le hL x y hx hy s h1 (Rle_trans _ _ _ h2 t2) i).
   Qed.
 
-  Corollary picard_maps_ball (hT : of_nat n * (M * (b - a)) ≤ delta) (x : C) (hx : InBall x)
-    : InBall (K x).
+  Corollary picard_maps_ball `{lem : ExcludedMiddle} `{ua : Univalence}
+      (cf : IsContinuousField f)
+      (hM : forall t y, a ≤ t -> t ≤ b -> nV (y - x0) ≤ delta -> nV (f t y) ≤ M)
+      (hT : of_nat n * (M * (b - a)) ≤ delta) (x : C) (hx : InBall x)
+    : InBall ((K cf) x).
   Proof.
-    intro t. refine (Rle_trans _ _ _ (picard_bound x hx t) (Rle_trans _ _ _ _ hT)).
+    intro t. refine (Rle_trans _ _ _ (picard_bound cf hM x hx t) (Rle_trans _ _ _ _ hT)).
     destruct t as [t [t1 t2]]. cbn.
     refine (Rmult_le_compat_l _ _ _ (of_nat_nonneg n) (Rmult_le_compat_l _ _ _ M0 _)).
     linarith.
   Qed.
 
   (** Teschl's (2.20), with the factor [n]. *)
-  Corollary picard_sup_lipschitz (x y : C) (hx : InBall x) (hy : InBall y)
-    : nC (K x - K y) ≤ of_nat n * (L * (b - a)) * nC (x - y).
+  Corollary picard_sup_lipschitz `{lem : ExcludedMiddle} `{ua : Univalence}
+      (cf : IsContinuousField f)
+      (hL : forall t y z, a ≤ t -> t ≤ b -> nV (y - x0) ≤ delta -> nV (z - x0) ≤ delta
+          -> nV (f t y - f t z) ≤ L * nV (y - z))
+      (x y : C) (hx : InBall x) (hy : InBall y)
+    : nC ((K cf) x - (K cf) y) ≤ of_nat n * (L * (b - a)) * nC (x - y).
   Proof.
     pose proof (normed_nonneg (abs := Rabs) (nrm := nC) (x - y)) as S0.
     assert (c0 : 0 ≤ of_nat n * (L * (b - a)) * nC (x - y)).
     { refine (Rmult_le_pos _ _ (Rmult_le_pos _ _ (of_nat_nonneg n) (Rmult_le_pos _ _ L0 _)) S0).
       linarith. }
     apply (sup_norm_least Rabs dI nV (compact_c_interval a b)); [exact c0 | intro t].
-    refine (Rle_trans _ _ _ (picard_lipschitz x y hx hy t) _).
+    refine (Rle_trans _ _ _ (picard_lipschitz cf hL x y hx hy t) _).
     destruct t as [t [t1 t2]]. cbn.
     assert (q : forall N S : R, N * (L * S * (b - a)) = N * (L * (b - a)) * S)
       by (intros; cring_paths).
@@ -174,35 +188,40 @@ End PicardBounds.
 (** * 3. Fixed points solve the initial value problem *)
 
 (** [X' = f (t, X)] on [[a, b]], with two-sided derivatives, and [X a = x₀]. *)
-Definition solves_ivp `{Funext} {n : nat} (f : R -> fvec (R := R) n -> fvec (R := R) n)
+Definition solves_ivp `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{Funext} {n : nat} (f : R -> fvec (R := R) n -> fvec (R := R) n)
   (a b : R) (x0 : fvec (R := R) n) (X : R -> fvec (R := R) n) : Type
   := (X a = x0)
      * (forall (t : R) (i : Fin n), a ≤ t -> t ≤ b -> derivable_pt_lim (fun s => X s i) t (f t (X t) i)).
 
 Section FixedPoint.
 
-  Context `{Funext} {n : nat} (a b : R) (hab : a ≤ b)
-    (f : R -> fvec (R := R) n -> fvec (R := R) n) (cf : IsContinuousField f) (x0 : fvec (R := R) n).
+  Context `{Funext} {n : nat} (a b : R) (hab : a ≤ b) (f : R -> fvec (R := R) n -> fvec (R := R) n)
+    (x0 : fvec (R := R) n).
 
   Local Notation dI := (sub_dist Rdist (closed_interval a b)).
   Local Notation C := (CMap dI (inner_norm (dot (n := n)))).
-  Local Notation P := (picard_int a b hab f cf).
-  Local Notation K := (picard a b hab f x0 cf).
+  Local Notation P cf := (picard_int a b hab f cf).
+  Local Notation K cf := (picard a b hab f x0 cf).
 
-  Definition picard_sol (x : C) (s : R) : fvec (R := R) n := x0 + P x s.
+  Definition picard_sol `{lem : ExcludedMiddle} `{ua : Univalence}
+      (cf : IsContinuousField f) (x : C) (s : R) : fvec (R := R) n := x0 + (P cf) x s.
 
-  Lemma picard_sol_at (x : C) (hx : K x = x) (t : {s : R & closed_interval a b s})
-    : picard_sol x t.1 = x t.
+  Lemma picard_sol_at `{lem : ExcludedMiddle} `{ua : Univalence}
+      (cf : IsContinuousField f) (x : C) (hx : (K cf) x = x) (t : {s : R & closed_interval a b s})
+    : picard_sol cf x t.1 = x t.
   Proof. exact (ap (fun z : C => z t) hx). Qed.
 
-  Theorem picard_fixed_solves (x : C) (hx : K x = x) : solves_ivp f a b x0 (picard_sol x).
+  Theorem picard_fixed_solves `{lem : ExcludedMiddle} `{ua : Univalence}
+      (cf : IsContinuousField f)
+      (x : C) (hx : (K cf) x = x) : solves_ivp f a b x0 (picard_sol cf x).
   Proof.
     split.
     - unfold picard_sol. rewrite (picard_int_a a b hab f cf x).
       exact (monoid_unit_r (op := plus) x0).
     - intros t i t1 t2.
-      assert (e : f t (picard_sol x t) i = 0 + integrand a b hab f x t i).
-      { rewrite (picard_sol_at x hx (t; (t1, t2))), <- (ext_at a b hab x (t; (t1, t2))).
+      assert (e : f t (picard_sol cf x t) i = 0 + integrand a b hab f x t i).
+      { rewrite (picard_sol_at cf x hx (t; (t1, t2))), <- (ext_at a b hab x (t; (t1, t2))).
         exact (Rplus_0_l _)^. }
       rewrite e.
       exact (derivable_pt_lim_plus _ _ t _ _ (derivable_pt_lim_const (x0 i) t)
@@ -213,12 +232,11 @@ End FixedPoint.
 
 (** * 4. Examples *)
 
-Example solves_ivp_at `{Funext} (f : R -> fvec (R := R) 1 -> fvec (R := R) 1) (x0 : fvec 1)
+Example solves_ivp_at `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{Funext} (f : R -> fvec (R := R) 1 -> fvec (R := R) 1) (x0 : fvec 1)
   (X : R -> fvec 1)
   : solves_ivp f 0 1 x0 X
     = ((X 0 = x0)
        * (forall (t : R) (i : Fin 1), 0 ≤ t -> t ≤ 1
           -> derivable_pt_lim (fun s => X s i) t (f t (X t) i)))%type
   := idpath.
-
-End Classical.

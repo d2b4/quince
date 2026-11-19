@@ -54,11 +54,6 @@ From Quince.MDP Require Import HardChain HardChainParams HardChainRate
   HardChainPairs.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** The side conditions of [cfield_paths] here: positive by the context,
     or a product of [2]s. *)
 Local Ltac nonzero := repeat split; apply Rlt_neq;
@@ -73,7 +68,8 @@ Definition only_high {Z : Type} `{DecidablePaths Z} (z : Z) : Z -> Bool
   := fun z' => if dec (z' = z) then true else false.
 
 (** The chi-square cost of [m₀] against [m_z] counts the draws from [z]. *)
-Lemma chi_cost_only_high {Z : Type} `{DecidablePaths Z} (p0 p1 : R) (sel : sampler Z) (z : Z)
+Lemma chi_cost_only_high `{lem : ExcludedMiddle} `{ua : Univalence}
+    {Z : Type} `{DecidablePaths Z} (p0 p1 : R) (sel : sampler Z) (z : Z)
   (t : nat) (w : hist t)
   : chi_cost (model_law p0 p1 all_low) (model_law p0 p1 (only_high z)) sel t w
     = chi2 p0 p1 * visits sel z t w.
@@ -86,36 +82,39 @@ Qed.
 
 Section HardAdaptive.
 
-  Context (γ ε : R) (hγ : / 2 ≤ γ) (hγ1 : γ < 1) (hε : 0 < ε)
-    (hεu : 4 * 4 * 4 * 4 * (ε * (1 - γ)) ≤ 1).
+  Context (γ ε : R) (hγ1 : γ < 1) (hε : 0 < ε) (hεu : 4 * 4 * 4 * 4 * (ε * (1 - γ)) ≤ 1).
 
   Local Notation u := (1 - γ).
   Local Notation p0 := (hard_p γ).
   Local Notation α := (hard_alpha γ ε).
 
-  Context {S Ac : Type} `{Finite S} `{Finite Ac} (inhA : merely Ac) `{Funext}
-    (hq0 : 0 ≤ p0) (hq1 : p0 ≤ 1) (hr0 : 0 ≤ p0 + α) (hr1 : p0 + α ≤ 1) (hγ0 : 0 ≤ γ).
+  Context {S Ac : Type} `{Finite S} `{Finite Ac} (inhA : merely Ac) (hγ0 : 0 ≤ γ).
 
   Local Notation law m := (model_law p0 (p0 + α) m).
-  Local Notation space sel T m
+  Local Notation space hq0 hq1 hr0 hr1 sel T m
     := (adapt_space (law m) (model_law_nonneg p0 (p0 + α) hq0 hr0 m)
           (model_law_le p0 (p0 + α) hq1 hr1 m) sel T).
-  Local Notation target := (hard_target γ ε hγ1 inhA hγ0 hq0 hq1 hr0 hr1).
+  Local Notation target hq0 hq1 hr0 hr1 := (hard_target γ ε hγ1 inhA hγ0 hq0 hq1 hr0 hr1).
 
-  Lemma hard_law_pos (m : S * Ac -> Bool) (z : S * Ac) : 0 < law m z.
+  Lemma hard_law_pos `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hγ : / 2 ≤ γ) (hq0 : 0 ≤ p0) (hq1 : p0 ≤ 1) (hr0 : 0 ≤ p0 + α) (hr1 : p0 + α ≤ 1)
+      (m : S * Ac -> Bool) (z : S * Ac) : 0 < law m z.
   Proof.
     pose proof (hard_p0_pos γ ε hγ1 hε hεu hγ). pose proof (hard_p0_le γ ε hγ1 hε hεu hγ).
     unfold model_law. destruct (m z); linarith.
   Qed.
 
-  Lemma hard_law_lt (m : S * Ac -> Bool) (z : S * Ac) : law m z < 1.
+  Lemma hard_law_lt `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hγ : / 2 ≤ γ) (hq0 : 0 ≤ p0) (hq1 : p0 ≤ 1) (hr0 : 0 ≤ p0 + α) (hr1 : p0 + α ≤ 1)
+      (m : S * Ac -> Bool) (z : S * Ac) : law m z < 1.
   Proof.
     pose proof (hard_p1_lt γ ε hγ1 hε hεu hγ). pose proof (hard_p0_le γ ε hγ1 hε hεu hγ).
     unfold model_law. destruct (m z); linarith.
   Qed.
 
   (** [χ²(p₀, p₀ + α) ≤ 8 h ≤ 2048 ε² u³], [h] the two-point rate. *)
-  Lemma hard_chi2_le
+  Lemma hard_chi2_le `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hγ : / 2 ≤ γ) (hq0 : 0 ≤ p0) (hq1 : p0 ≤ 1) (hr0 : 0 ≤ p0 + α) (hr1 : p0 + α ≤ 1)
     : chi2 p0 (p0 + α) ≤ 2 * (4 * 4 * 4 * 4 * 4 * (ε * ε * (u * u * u))).
   Proof.
     pose proof (hard_p0_pos γ ε hγ1 hε hεu hγ) as a0.
@@ -137,8 +136,10 @@ Section HardAdaptive.
   Qed.
 
   (** The optimal Q-value of [m] at the start of [z], by [m z]. *)
-  Lemma hard_target_eq (m : S * Ac -> Bool) (z : S * Ac)
-    : target m z = γ / (1 - γ * (if m z then p0 + α else p0)).
+  Lemma hard_target_eq `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H1 : Funext} (hq0 : 0 ≤ p0) (hq1 : p0 ≤ 1) (hr0 : 0 ≤ p0 + α) (hr1 : p0 + α ≤ 1)
+      (m : S * Ac -> Bool) (z : S * Ac)
+    : (target hq0 hq1 hr0 hr1) m z = γ / (1 - γ * (if m z then p0 + α else p0)).
   Proof.
     destruct z as [s a]. unfold hard_target, hard_model.
     refine (hc_opt_q inhA _ _ _ γ hγ0 hγ1 s a @ _).
@@ -150,17 +151,19 @@ Section HardAdaptive.
   (** The estimate at [z] misses under [m₀] or [m_z], with the two
       probabilities summing to at least
       [exp (-2048 ε² u³ E₀[T_z]) / 2]. *)
-  Theorem hard_adaptive_lemma16 (sel : sampler (S * Ac)) (T : nat)
+  Theorem hard_adaptive_lemma16 `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hγ : / 2 ≤ γ) `{H1 : Funext} (hq0 : 0 ≤ p0) (hq1 : p0 ≤ 1) (hr0 : 0 ≤ p0 + α)
+      (hr1 : p0 + α ≤ 1) (sel : sampler (S * Ac)) (T : nat)
     (f : hist T -> S * Ac -> R) (z : S * Ac)
     : exp (- (2 * (4 * 4 * 4 * 4 * 4 * (ε * ε * (u * u * u))) * mean_visits (law all_low) sel z T))
-      ≤ 2 * (prob (space sel T all_low) (miss (fun w => f w z) (target all_low z) ε)
-             + prob (space sel T (only_high z)) (miss (fun w => f w z) (target (only_high z) z) ε)).
+      ≤ 2 * (prob (space hq0 hq1 hr0 hr1 sel T all_low) (miss (fun w => f w z) ((target hq0 hq1 hr0 hr1) all_low z) ε)
+             + prob (space hq0 hq1 hr0 hr1 sel T (only_high z)) (miss (fun w => f w z) ((target hq0 hq1 hr0 hr1) (only_high z) z) ε)).
   Proof.
     pose proof (adapt_two_point_estimate (law all_low) (law (only_high z))
-                  (hard_law_pos all_low) (hard_law_lt all_low)
-                  (hard_law_pos (only_high z)) (hard_law_lt (only_high z)) sel T
+                  (hard_law_pos hγ hq0 hq1 hr0 hr1 all_low) (hard_law_lt hγ hq0 hq1 hr0 hr1 all_low)
+                  (hard_law_pos hγ hq0 hq1 hr0 hr1 (only_high z)) (hard_law_lt hγ hq0 hq1 hr0 hr1 (only_high z)) sel T
                   (fun w => f w z) _ _ ε (hard_gap γ ε hγ1 hε hεu hγ)) as k.
-    rewrite (hard_target_eq all_low z), (hard_target_eq (only_high z) z).
+    rewrite (hard_target_eq hq0 hq1 hr0 hr1 all_low z), (hard_target_eq hq0 hq1 hr0 hr1 (only_high z) z).
     assert (eh : only_high z z = true).
     { unfold only_high. destruct (dec (z = z)) as [_ | n]; [reflexivity | destruct (n idpath)]. }
     rewrite eh. unfold all_low.
@@ -171,7 +174,7 @@ Section HardAdaptive.
       rewrite chi_cost_only_high. cring_paths. }
     rewrite ec in k.
     refine (Rle_trans _ _ _ _ k). apply exp_le, Ropp_le_contravar.
-    apply Rmult_le_compat_r; [| exact hard_chi2_le].
+    apply Rmult_le_compat_r; [| exact (hard_chi2_le hγ hq0 hq1 hr0 hr1)].
     exact (mean_visits_nonneg sel _ (model_law_nonneg _ _ hq0 hr0 all_low)
              (model_law_le _ _ hq1 hr1 all_low) z T).
   Qed.
@@ -181,10 +184,12 @@ Section HardAdaptive.
   (** An algorithm that misses each pair by more than [ε] with
       probability at most [δ] under every model draws
       [T ≥ N ln (1/(4δ)) / (2048 ε² u³)] times in all. *)
-  Theorem hard_adaptive_theorem3 (sel : sampler (S * Ac)) (T : nat)
+  Theorem hard_adaptive_theorem3 `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hγ : / 2 ≤ γ) `{H1 : Funext} (hq0 : 0 ≤ p0) (hq1 : p0 ≤ 1) (hr0 : 0 ≤ p0 + α)
+      (hr1 : p0 + α ≤ 1) (sel : sampler (S * Ac)) (T : nat)
     (f : hist T -> S * Ac -> R) (δ : R) (hδ0 : 0 < δ) (hN : 0 < INR (fcard (S * Ac)))
     (hδ : forall (m : S * Ac -> Bool) (z : S * Ac),
-        prob (space sel T m) (miss (fun w => f w z) (target m z) ε) ≤ δ)
+        prob (space hq0 hq1 hr0 hr1 sel T m) (miss (fun w => f w z) ((target hq0 hq1 hr0 hr1) m z) ε) ≤ δ)
     : INR (fcard (S * Ac)) * ln (/ (4 * δ))
         / (2 * (4 * 4 * 4 * 4 * 4 * (ε * ε * (u * u * u))))
       ≤ INR T.
@@ -200,7 +205,7 @@ Section HardAdaptive.
     set (E := fun z => mean_visits (law all_low) sel z T).
     (* Each pair: [exp (-c E₀[T_z]) ≤ 4δ]. *)
     assert (each : forall z, exp (- (c * E z)) ≤ 4 * δ).
-    { intro z. pose proof (hard_adaptive_lemma16 sel T f z) as l.
+    { intro z. pose proof (hard_adaptive_lemma16 hγ hq0 hq1 hr0 hr1 sel T f z) as l.
       pose proof (hδ all_low z). pose proof (hδ (only_high z) z).
       unfold E, c, K. linarith. }
     (* Jensen's inequality at the uniform weights. *)
@@ -244,5 +249,3 @@ Example only_high_value {Z : Type} `{DecidablePaths Z} (z z' : Z)
 
 (** On the pairs of [Bool], the model moving [true] leaves [false] low. *)
 Example only_high_other : only_high true false = false := idpath.
-
-End Classical.

@@ -42,24 +42,20 @@ From Quince.MDP Require Import Pmf StationaryNorm ChainMixing LinearTDSample
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 
 (** * 1. Measurability of the perturbation *)
 
 Section Measurability.
 
-  Context {Ω : Type} `{Measurable Ω} `{!IsSigmaAlgebra Ω}
-    {X : Type} `{Finite X} (t : X -> Pmf X) {m : nat} {δ : R} {ν : Pmf X}
-    (hd : doeblin t m δ ν) (hm : (1 <= m)%nat) (hδ : 0 < δ) (hδ1 : δ ≤ 1) (d : Pmf X)
-    (hst : is_stationary d t) (r : X -> R) (γ : R) {n : nat} (φ : X -> Fin n -> R)
-    (θs : Fin n -> R) (Θ : Ω -> Fin n -> R) (mΘ : forall j, IsMeasurableMap (fun z => Θ z j)).
+  Context {Ω : Type} `{Measurable Ω} `{!IsSigmaAlgebra Ω} {X : Type} `{Finite X} (t : X -> Pmf X)
+    {m : nat} {δ : R} {ν : Pmf X} (hd : doeblin t m δ ν) (hm : (1 <= m)%nat) (hδ : 0 < δ)
+    (hδ1 : δ ≤ 1) (d : Pmf X) (r : X -> R) (γ : R) {n : nat} (φ : X -> Fin n -> R) (θs : Fin n -> R)
+    (Θ : Ω -> Fin n -> R).
 
-  Lemma measurable_td_H (y : X) : IsMeasurableMap (fun z => td_H t hd hm hδ hδ1 d hst r γ φ θs (Θ z) y).
+  Lemma measurable_td_H `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hst : is_stationary d t) (mΘ : forall j, IsMeasurableMap (fun z => Θ z j))
+      (y : X) : IsMeasurableMap (fun z => td_H t hd hm hδ hδ1 d r γ φ θs hst (Θ z) y).
   Proof.
     pose proof (fun j => measurable_sum_fin_real n
                   (fun i z => poisson_centred t hd hm hδ hδ1 d hst (td_coef_A t γ φ j i) y * Θ z i)
@@ -75,25 +71,25 @@ Definition chain_pair {Ω X : Type} (s : nat -> Ω -> X) (k : nat) (z : Ω) : X 
 
 Section ChainIterates.
 
-  Context {X : Type} `{Finite X} (t : X -> Pmf X) {m : nat} {δ : R}
-    {ν : Pmf X} (hd : doeblin t m δ ν) (hm : (1 <= m)%nat) (hδ : 0 < δ) (hδ1 : δ ≤ 1) (d : Pmf X)
-    (hst : is_stationary d t) (r : X -> R) (γ : R) {n : nat} (φ : X -> Fin n -> R)
-    (θs : Fin n -> R).
-  Context {Ω : Type} `{IsSigmaAlgebra Ω} (P : (Ω -> HProp) -> R) `{!IsProbabilityMeasure P}
-    (F : nat -> (Ω -> HProp) -> Type) `{!IsFiltration F} (s : nat -> Ω -> X)
-    (hs : forall k x, F k (chain_event s k x)) (alpha : nat -> R) (θ0 : Fin n -> R)
+  Context {X : Type} `{Finite X} (t : X -> Pmf X) {m : nat} {δ : R} {ν : Pmf X} (hd : doeblin t m δ ν)
+    (hm : (1 <= m)%nat) (hδ : 0 < δ) (hδ1 : δ ≤ 1) (d : Pmf X) (r : X -> R) (γ : R) {n : nat}
+    (φ : X -> Fin n -> R) (θs : Fin n -> R).
+  Context {Ω : Type} `{IsSigmaAlgebra Ω} (P : (Ω -> HProp) -> R) (F : nat -> (Ω -> HProp) -> Type)
+    `{!IsFiltration F} (s : nat -> Ω -> X) (alpha : nat -> R) (θ0 : Fin n -> R)
     (ha0 : forall k, 0 ≤ alpha k).
 
   Local Notation ev := (chain_event s).
-  Local Notation HH := (td_H t hd hm hδ hδ1 d hst r γ φ θs).
+  Local Notation HH hst := (td_H t hd hm hδ hδ1 d r γ φ θs hst).
   Local Notation θ := (td_iter r γ φ (chain_pair s) alpha θ0).
-  Local Notation KH := (td_KH t hd hm hδ hδ1 d hst r γ φ θs).
+  Local Notation KH hst := (td_KH t hd hm hδ hδ1 d hst r γ φ θs).
   Local Notation mu := (pmeasure P).
 
   (** * 2. The iterates along the chain *)
 
   (** The event [(sₖ, sₖ₊₁) = (x, y)] is known at time [k + 1]. *)
-  Lemma chain_pair_event (k : nat) (xy : X * X) : F (S k) (td_event (chain_pair s) k xy).
+  Lemma chain_pair_event `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hs : forall k x, F k (chain_event s k x))
+      (k : nat) (xy : X * X) : F (S k) (td_event (chain_pair s) k xy).
   Proof.
     destruct xy as [x y].
     assert (e : td_event (chain_pair s) k (x, y) = ev k x ⊓ ev (S k) y).
@@ -105,12 +101,15 @@ Section ChainIterates.
              (filtration_le F k (S k) (leq_succ_r (leq_refl k)) _ (hs k x)) (hs (S k) y)).
   Qed.
 
-  Lemma chain_iter_measurable (k : nat) (j : Fin n) : @IsMeasurableMap Ω R (F k) _ (fun z => θ k z j).
-  Proof. exact (td_iter_measurable r γ φ F (chain_pair s) alpha θ0 chain_pair_event k j). Qed.
+  Lemma chain_iter_measurable `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hs : forall k x, F k (chain_event s k x))
+      (k : nat) (j : Fin n) : @IsMeasurableMap Ω R (F k) _ (fun z => θ k z j).
+  Proof. exact (td_iter_measurable r γ φ F (chain_pair s) alpha θ0 (chain_pair_event hs) k j). Qed.
 
   (** * 3. The perturbation along the chain is integrable *)
 
-  Lemma td_KH_nonneg : 0 ≤ KH.
+  Lemma td_KH_nonneg `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hst : is_stationary d t) : 0 ≤ (KH hst).
   Proof.
     pose proof (td_KA_nonneg t hd hm hδ hδ1 d hst γ φ). pose proof (td_KG_nonneg t hd hm hδ hδ1 d hst r γ φ θs).
     unfold td_KH.
@@ -118,7 +117,8 @@ Section ChainIterates.
     linarith.
   Qed.
 
-  Lemma td_KR_nonneg : 0 ≤ td_KR t hd hm hδ hδ1 d hst r γ φ θs.
+  Lemma td_KR_nonneg `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hst : is_stationary d t) : 0 ≤ td_KR t hd hm hδ hδ1 d hst r γ φ θs.
   Proof.
     pose proof (td_KA_nonneg t hd hm hδ hδ1 d hst γ φ). pose proof (td_KG_nonneg t hd hm hδ hδ1 d hst r γ φ θs).
     pose proof (td_K0_nonneg r γ φ θs). pose proof (td_K1_nonneg γ φ).
@@ -130,15 +130,18 @@ Section ChainIterates.
   Qed.
 
   (** [H(θₖ, sₖ)] is bounded and measurable, so integrable. *)
-  Lemma td_chain_H_integrable (k : nat) : IsIntegrable mu (fun z => HH (θ k z) (s k z)).
+  Lemma td_chain_H_integrable `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hst : is_stationary d t) `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+      (hs : forall k x, F k (chain_event s k x))
+      (k : nat) : IsIntegrable mu (fun z => (HH hst) (θ k z) (s k z)).
   Proof.
-    pose proof (td_iter_measurable_all r γ φ F (chain_pair s) alpha θ0 chain_pair_event k) as mθ.
-    pose proof (measurable_select (s k) (chain_event_measurable F s hs k) (fun x z => HH (θ k z) x)
-                  (fun x => measurable_td_H t hd hm hδ hδ1 d hst r γ φ θs (fun z => θ k z) mθ x)) as mH.
-    refine (integrable_bounded P _ (KH * (1 + td_bound r γ φ alpha θ0 θs k))
+    pose proof (td_iter_measurable_all r γ φ F (chain_pair s) alpha θ0 (chain_pair_event hs) k) as mθ.
+    pose proof (measurable_select (s k) (chain_event_measurable F s hs k) (fun x z => (HH hst) (θ k z) x)
+                  (fun x => measurable_td_H t hd hm hδ hδ1 d r γ φ θs (fun z => θ k z) hst mθ x)) as mH.
+    refine (integrable_bounded P _ ((KH hst) * (1 + td_bound r γ φ alpha θ0 θs k))
               (fun z => _)).
     refine (Rle_trans _ _ _ (td_H_bound t hd hm hδ hδ1 d hst r γ φ θs (θ k z) (s k z)) _).
-    apply Rmult_le_compat_l; [exact td_KH_nonneg |].
+    apply Rmult_le_compat_l; [exact (td_KH_nonneg hst) |].
     pose proof (td_bound_ge r γ φ (chain_pair s) alpha θ0 θs ha0 k z). linarith.
   Qed.
 
@@ -148,5 +151,3 @@ End ChainIterates.
 
 Example chain_pair_at {Ω X : Type} (s : nat -> Ω -> X) (z : Ω) : chain_pair s 2%nat z = (s 2%nat z, s 3%nat z)
   := idpath.
-
-End Classical.

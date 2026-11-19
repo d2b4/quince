@@ -38,17 +38,11 @@ From Quince.Differential Require Import CkOn SmoothOn Chart Atlas SmoothMap Char
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section OrientationAtlas.
 
-  Context {M : Type} `{Open M} {n : nat} {I : Type}
-    (Uc : I -> M -> HProp) (phi : I -> M -> fvec (R := R) n) (psi : I -> fvec (R := R) n -> M)
-    (Vc : I -> fvec (R := R) n -> HProp) `{A : !IsSmoothAtlas Uc phi psi Vc}
-    (s : I -> fvec (R := R) n -> R) (hs : IsOrientation Uc phi psi Vc s) (r : Fin n).
+  Context {M : Type} `{Open M} {n : nat} {I : Type} (Uc : I -> M -> HProp)
+    (phi : I -> M -> fvec (R := R) n) (psi : I -> fvec (R := R) n -> M)
+    (Vc : I -> fvec (R := R) n -> HProp) (s : I -> fvec (R := R) n -> R) (r : Fin n).
 
   Local Notation refl := (reflect_coord r).
   Local Notation fl := (flip_coord r).
@@ -56,18 +50,20 @@ Section OrientationAtlas.
   Local Notation rP := (reflected_phi phi r).
   Local Notation rG := (reflected_psi psi r).
   Local Notation rV := (reflected_cod Vc s r).
-  Local Notation rA := (reflected_atlas Uc phi psi Vc s r hs).
+  Local Notation rA hs := (reflected_atlas Uc phi psi Vc s r hs).
 
   (** * 1. Its Jacobians and its orientation *)
 
   Local Notation rdom := (transition_dom rU rG rV).
-  Local Notation rjac := (transition_jacobian rU rP rG
-                            rV (A := rA)).
+  Local Notation rjac hs := (transition_jacobian rU rP rG
+                            rV (A := (rA hs))).
   Local Notation jac := (transition_jacobian Uc phi psi Vc).
 
   (** [J'(y) = F_c · J(reflect_coord y) · F_b], entry by entry. *)
-  Theorem reflected_jacobian (p q : I * Bool) (y : fvec (R := R) n) (hy : rdom p q y) (l k : Fin n)
-    : rjac p q y l k
+  Theorem reflected_jacobian `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{A : !IsSmoothAtlas Uc phi psi Vc} (hs : IsOrientation Uc phi psi Vc s)
+      (p q : I * Bool) (y : fvec (R := R) n) (hy : rdom p q y) (l k : Fin n)
+    : (rjac hs) p q y l k
       = fl (snd q) l * jac (fst p) (fst q) (refl (snd p) y) l k * fl (snd p) k.
   Proof.
     pose proof ((reflected_dom_open Uc phi psi Vc s r hs) p q) as oU.
@@ -80,7 +76,7 @@ Section OrientationAtlas.
               (fun a => fl (snd p) a * kronecker n k a)
               (fun a => rpartial_scale _ _ _ _ _ (rpartial_coord a y k))
               _ (transition_jacobian_spec rU rP rG rV
-                   (A := rA) p q y hy l k) @ _).
+                   (A := (rA hs)) p q y hy l k) @ _).
     - refine (issmoothon_mult _ (transition_dom_open Uc phi psi Vc (fst p) (fst q)) _ _
                 (issmoothon_const _ (transition_dom_open Uc phi psi Vc (fst p) (fst q)) _)
                 (atlas_smooth (fst p) (fst q) l)).
@@ -89,21 +85,24 @@ Section OrientationAtlas.
       intro a. cring_paths.
   Qed.
 
-  Theorem det_reflected_jacobian (p q : I * Bool) (y : fvec (R := R) n) (hy : rdom p q y)
-    : det (rjac p q y)
+  Theorem det_reflected_jacobian `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{A : !IsSmoothAtlas Uc phi psi Vc} (hs : IsOrientation Uc phi psi Vc s)
+      (p q : I * Bool) (y : fvec (R := R) n) (hy : rdom p q y)
+    : det ((rjac hs) p q y)
       = bool_sign (snd q) * det (jac (fst p) (fst q) (refl (snd p) y)) * bool_sign (snd p).
   Proof.
     refine (_ @ det_flip_coord r (snd q) (snd p) _). apply ap.
     apply path_forall; intro l. apply path_forall; intro k.
-    exact (reflected_jacobian p q y hy l k).
+    exact (reflected_jacobian hs p q y hy l k).
   Qed.
 
   (** Michor's [det d(u_α ∘ u_β⁻¹)(u_β(x)) > 0]. *)
-  Theorem isorientedatlas_reflected
+  Theorem isorientedatlas_reflected `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{A : !IsSmoothAtlas Uc phi psi Vc} (hs : IsOrientation Uc phi psi Vc s)
     : IsOrientedAtlas rU rP rG rV
-        (A := rA).
+        (A := (rA hs)).
   Proof.
-    intros p q y hy. rewrite (det_reflected_jacobian p q y hy).
+    intros p q y hy. rewrite (det_reflected_jacobian hs p q y hy).
     pose proof (snd (snd hs) (fst p) (fst q) (refl (snd p) y) ((reflected_maps Uc phi psi Vc s r) p q y hy)) as h.
     assert (ej : s (fst q) (transition_map phi psi (fst p) (fst q) (refl (snd p) y)) = bool_sign (snd q))
       by exact (snd (snd (snd hy))).
@@ -112,24 +111,30 @@ Section OrientationAtlas.
   Qed.
 
   (** On a new chart the given sign is that of [b]. *)
-  Lemma reflected_sign (p : I * Bool) (y : fvec (R := R) n) (hy : rV p y)
+  Lemma reflected_sign `{ua : Univalence} (p : I * Bool) (y : fvec (R := R) n) (hy : rV p y)
     : s (fst p) (refl (snd p) y) = bool_sign (snd p).
   Proof. exact (snd hy). Qed.
 
   (** * 2. The same smooth structure *)
 
-  Local Lemma reflected_dom_isopen (q : I * Bool) : is_open (rU q).
+  Local Lemma reflected_dom_isopen `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{A : !IsSmoothAtlas Uc phi psi Vc} (hs : IsOrientation Uc phi psi Vc s)
+      (q : I * Bool) : is_open (rU q).
   Proof. exact (chart_open_dom (IsChart := (ischart_reflected Uc phi psi Vc s r hs) q)). Qed.
 
-  Theorem issmoothmap_reflected_to : IsSmoothMap psi Vc rU rP idmap.
+  Theorem issmoothmap_reflected_to `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{A : !IsSmoothAtlas Uc phi psi Vc} (hs : IsOrientation Uc phi psi Vc s)
+      : IsSmoothMap psi Vc rU rP idmap.
   Proof.
     refine (fun V oV => oV, fun i q a => _).
-    pose proof (chart_open_image (IsChart := atlas_chart i) _ (reflected_dom_isopen q)) as oU.
+    pose proof (chart_open_image (IsChart := atlas_chart i) _ (reflected_dom_isopen hs q)) as oU.
     exact (issmoothon_mult _ oU _ _ (issmoothon_const _ oU (fl (snd q) a))
              (issmoothon_subset _ _ (fun y hy => (fst hy, fst (snd hy))) _ (atlas_smooth i (fst q) a))).
   Qed.
 
-  Theorem issmoothmap_reflected_from : IsSmoothMap rG rV Uc phi idmap.
+  Theorem issmoothmap_reflected_from `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{A : !IsSmoothAtlas Uc phi psi Vc} (hs : IsOrientation Uc phi psi Vc s)
+      : IsSmoothMap rG rV Uc phi idmap.
   Proof.
     refine (fun V oV => oV, fun p j a => _).
     pose proof (chart_open_image (IsChart := (ischart_reflected Uc phi psi Vc s r hs) p) _
@@ -143,7 +148,8 @@ End OrientationAtlas.
 
 (** An orientation of an atlas gives an oriented atlas for the same smooth
     structure. *)
-Theorem oriented_atlas_of_orientation {M : Type} `{Open M} {n : nat}
+Theorem oriented_atlas_of_orientation `{lem : ExcludedMiddle} `{ua : Univalence}
+    {M : Type} `{Open M} {n : nat}
   {I : Type} (Uc : I -> M -> HProp) (phi : I -> M -> fvec (R := R) n)
   (psi : I -> fvec (R := R) n -> M) (Vc : I -> fvec (R := R) n -> HProp)
   `{A : !IsSmoothAtlas Uc phi psi Vc} (s : I -> fvec (R := R) n -> R)
@@ -161,18 +167,16 @@ Proof.
     { apply path_forall; intros []. }
     rewrite e, det_identity. exact Rlt_0_1.
   - refine (_; _; _; _; _; reflected_atlas Uc phi psi Vc s fin_last hs;
-            ((isorientedatlas_reflected Uc phi psi Vc s hs fin_last,
-              issmoothmap_reflected_to Uc phi psi Vc s hs fin_last),
-             issmoothmap_reflected_from Uc phi psi Vc s hs fin_last)).
+            ((isorientedatlas_reflected Uc phi psi Vc s fin_last hs,
+              issmoothmap_reflected_to Uc phi psi Vc s fin_last hs),
+             issmoothmap_reflected_from Uc phi psi Vc s fin_last hs)).
 Qed.
 
 (** The atlas of [Rⁿ⁺¹] with the constant sign: the part of sign [1] is everything,
     the part of sign [-1] is empty, and the new atlas is oriented. *)
-Example isorientedatlas_reflected_id (m : nat)
+Example isorientedatlas_reflected_id `{lem : ExcludedMiddle} `{ua : Univalence} (m : nat)
   : let s := fun (_ : Unit) (_ : fvec (R := R) m.+1) => (1 : R) in
     let hs := fst (@isorientation_one_iff _ (open_fvec m.+1) _ _ _ _ _ _ _ _ (issmoothatlas_id m.+1))
                 (isorientedatlas_id m.+1) in
     IsOrientedAtlas _ _ _ _ (A := reflected_atlas _ _ _ _ s fin_last hs).
-Proof. intros s hs. exact (isorientedatlas_reflected _ _ _ _ s hs fin_last). Qed.
-
-End Classical.
+Proof. intros s hs. exact (isorientedatlas_reflected _ _ _ _ s fin_last hs). Qed.

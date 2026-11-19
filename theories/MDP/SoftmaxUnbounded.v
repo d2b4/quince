@@ -41,37 +41,32 @@ From Quince.MDP Require Import Pmf SoftmaxPolicy SoftmaxStep SoftmaxRate Softmax
   SoftmaxVanish SoftmaxScores BanditLists.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section Unbounded.
 
-  Context `{Funext} {X : Type} `{Finite X} {A : X -> Type}
-    (t : forall s, A s -> Pmf X) (reward : forall s, A s -> X -> R)
-    (hr0 : forall s a y, 0 ≤ reward s a y) (hr1 : forall s a y, reward s a y ≤ 1)
-    (acts : forall s, list (A s)) (ne : forall s, acts s <> nil)
-    (γ : R) (hγ0 : 0 ≤ γ) (hγ1 : γ < 1) (μ : X -> R) (hμ0 : forall s, 0 ≤ μ s)
-    (hμ1 : fsum μ = 1) (η : R) (hη0 : 0 < η) (hη1 : η ≤ step_size γ)
-    (θ1 : forall s, A s -> R) (x : X) (hμ : 0 < μ x).
+  Context `{Funext} {X : Type} `{Finite X} {A : X -> Type} (t : forall s, A s -> Pmf X)
+    (reward : forall s, A s -> X -> R) (hr0 : forall s a y, 0 ≤ reward s a y)
+    (hr1 : forall s a y, reward s a y ≤ 1) (acts : forall s, list (A s))
+    (ne : forall s, acts s <> nil) (γ : R) (hγ0 : 0 ≤ γ) (hγ1 : γ < 1) (μ : X -> R)
+    (hμ0 : forall s, 0 ≤ μ s) (η : R) (hη0 : 0 < η) (θ1 : forall s, A s -> R) (x : X) (hμ : 0 < μ x).
 
   Local Notation th k := (softmax_iter_at t reward acts ne γ hγ0 hγ1 μ η θ1 k).
   Local Notation p k := (softmax_weight acts (th k)).
   Local Notation Z k := (softmax_Z acts (th k) x).
-  Local Notation Al := (adv_lim t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 η hη0 θ1 hμ1 hη1).
+  Local Notation Al hμ1 hη1 := (adv_lim t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 η hη0 θ1 hμ1 hη1).
   Local Notation n := (INR (length (acts x))).
 
   (** * 1. Weights and the normaliser *)
 
-  Lemma weight_le_one (k : nat) (b : A x) (i : InList b (acts x)) : p k x b ≤ 1.
+  Lemma weight_le_one `{lem : ExcludedMiddle} `{ua : Univalence}
+      (k : nat) (b : A x) (i : InList b (acts x)) : p k x b ≤ 1.
   Proof.
     rewrite <- (softmax_sum acts ne (th k) x).
     exact (list_sum_map_inlist_le (p k x) (acts x) (fun c _ => softmax_nonneg acts ne (th k) x c)
              b i).
   Qed.
 
-  Lemma exp_weight (k : nat) (b : A x) : exp (th k x b) = p k x b * Z k.
+  Lemma exp_weight `{lem : ExcludedMiddle} `{ua : Univalence}
+      (k : nat) (b : A x) : exp (th k x b) = p k x b * Z k.
   Proof.
     unfold softmax_weight. rewrite <- Rmult_assoc.
     rewrite (Rinv_l_left _ (Rlt_neq _ (softmax_Z_pos acts ne (th k) x))). cring_paths.
@@ -79,18 +74,20 @@ Section Unbounded.
 
   (** * 2. The normaliser is unbounded *)
 
-  Context (ap : A x) (ip : InList ap (acts x)) (hp : 0 < Al x ap).
+  Context (ap : A x) (ip : InList ap (acts x)).
 
-  Theorem Z_unbounded (M : R) : merely {K : nat & forall k, (K <= k)%nat -> M < Z k}.
+  Theorem Z_unbounded `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hμ1 : fsum μ = 1) (hη1 : η ≤ step_size γ) (hp : 0 < (Al hμ1 hη1) x ap)
+      (M : R) : merely {K : nat & forall k, (K <= k)%nat -> M < Z k}.
   Proof.
-    pose proof (score_up_from t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 η hη0 hη1 θ1 x hμ ap
+    pose proof (score_up_from t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 η hη0 θ1 x hμ ap hμ1 hη1
         hp) as hT.
     set (c := Rmax M 1).
     assert (hc : 0 < c) by exact (Rlt_le_trans _ _ _ Rlt_0_1 (Rmax_r M 1)).
     strip_truncations. destruct hT as [T hT].
     pose proof (exp_pos (th T x ap)) as he.
-    refine (Trunc_functor (-1) _ (weight_vanish t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 η
-        hη0 hη1 θ1
+    refine (Trunc_functor (-1) _ (weight_vanish t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 η hη0
+        θ1 hμ1 hη1
                                     x hμ ap ip (Rlt_neq _ hp) (exp (th T x ap) / c)
                                     (Rmult_lt_0_compat _ _ he (Rinv_pos _ hc)))).
     intros [N hN]. exists (nat_max N T). intros k hk.
@@ -109,7 +106,9 @@ Section Unbounded.
 
   (** * 3. Scores beyond any bound *)
 
-  Theorem share_scores_unbounded (w : A x -> R) (hw0 : forall b, 0 ≤ w b)
+  Theorem share_scores_unbounded `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hμ1 : fsum μ = 1) (hη1 : η ≤ step_size γ) (hp : 0 < (Al hμ1 hη1) x ap)
+      (w : A x -> R) (hw0 : forall b, 0 ≤ w b)
     (hw1 : forall b, w b ≤ 1)
     (hw : Un_cv (fun k => list_sum (list_map (fun b => w b * p k x b) (acts x))) 1) (M : R)
     : merely {K : nat & forall k, (K <= k)%nat
@@ -121,7 +120,7 @@ Section Unbounded.
     assert (hB : 0 ≤ 2 * (n * exp M)).
     { apply Rmult_le_pos; [linarith |].
       exact (Rmult_le_pos _ _ (INR_nonneg _) (Rlt_le_incl _ _ hE)). }
-    pose proof (hw _ h2) as hN1. pose proof (Z_unbounded (2 * (n * exp M))) as hN2.
+    pose proof (hw _ h2) as hN1. pose proof (Z_unbounded hμ1 hη1 hp (2 * (n * exp M))) as hN2.
     strip_truncations. destruct hN1 as [N1 hN1], hN2 as [N2 hN2]. apply tr.
     exists (nat_max N1 N2). intros k hk.
     pose proof (fst (Rdist_lt_bounds _ _ _ (hN1 k (leq_trans (leq_nat_max_l N1 N2) hk)))) as hS.
@@ -152,30 +151,32 @@ Section Unbounded.
   Qed.
 
   (** The actions of limit advantage 0 hold scores beyond any bound. *)
-  Corollary zero_scores_unbounded (M : R)
+  Corollary zero_scores_unbounded `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hμ1 : fsum μ = 1) (hη1 : η ≤ step_size γ) (hp : 0 < (Al hμ1 hη1) x ap) (M : R)
     : merely {K : nat & forall k, (K <= k)%nat
-                         -> {b : A x & (InList b (acts x) * (Al x b = 0) * (M < th k x b))%type}}.
+                         -> {b : A x & (InList b (acts x) * ((Al hμ1 hη1) x b = 0) * (M < th k x b))%type}}.
   Proof.
-    set (w := adv_zero_ind t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 η hη0 hη1 θ1 x).
-    pose proof (adv_zero_cases t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 η hη0 hη1 θ1 x) as hc.
+    set (w := adv_zero_ind t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 η hη0 θ1 hμ1 hη1 x).
+    pose proof (adv_zero_cases t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 η hη0 θ1 hμ1 hη1 x) as hc.
     assert (hw0 : forall b, 0 ≤ w b).
     { intros b. destruct (hc b) as [[e _] | [e _]]; unfold w; rewrite e; linarith. }
     assert (hw1 : forall b, w b ≤ 1).
     { intros b. destruct (hc b) as [[e _] | [e _]]; unfold w; rewrite e; linarith. }
-    refine (Trunc_functor (-1) _ (share_scores_unbounded w hw0 hw1
-              (zero_share_lim t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 η hη0 hη1 θ1 x hμ) M)).
+    refine (Trunc_functor (-1) _ (share_scores_unbounded hμ1 hη1 hp w hw0 hw1
+              (zero_share_lim t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 η hη0 θ1 hμ1 hη1 x hμ) M)).
     intros [K hK]. exists K. intros k hk. destruct (hK k hk) as [b [[i hb0] hb]].
     exists b. refine ((i, _), hb). destruct (hc b) as [[_ e] | [e _]]; [exact e |].
     unfold w in hb0. rewrite e in hb0. destruct (Rlt_not_le _ _ hb0 (Rle_refl 0)).
   Qed.
 
   (** Some score falls below any bound. *)
-  Theorem scores_unbounded_below (L : R)
+  Theorem scores_unbounded_below `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hμ1 : fsum μ = 1) (hη1 : η ≤ step_size γ) (hp : 0 < (Al hμ1 hη1) x ap) (L : R)
     : merely {K : nat & forall k, (K <= k)%nat
                          -> {b : A x & (InList b (acts x) * (th k x b < L))%type}}.
   Proof.
     set (c0 := list_sum (list_map (θ1 x) (acts x))).
-    refine (Trunc_functor (-1) _ (zero_scores_unbounded (c0 - n * L + L))). intros [K hK].
+    refine (Trunc_functor (-1) _ (zero_scores_unbounded hμ1 hη1 hp (c0 - n * L + L))). intros [K hK].
     exists K. intros k hk. destruct (hK k hk) as [a0 [[i0 _] h0]].
     destruct (list_find_gt (acts x) (fun b => - th k x b) (- L)) as [hl | [b [i hb]]].
     - (** Were every score at least [L], the summed score would exceed [c0]. *)
@@ -197,15 +198,14 @@ Section Examples.
   Context `{Funext} {X : Type} {A : X -> Type} (acts : forall s, list (A s))
     (ne : forall s, acts s <> nil) (θ : forall s, A s -> R) (x : X).
 
-  Example start_Z_pos : 0 < softmax_Z acts θ x.
+  Example start_Z_pos `{lem : ExcludedMiddle} `{ua : Univalence} : 0 < softmax_Z acts θ x.
   Proof. exact (softmax_Z_pos acts ne θ x). Qed.
 
-  Example weight_start_le_one (b : A x) (i : InList b (acts x)) : softmax_weight acts θ x b ≤ 1.
+  Example weight_start_le_one `{lem : ExcludedMiddle} `{ua : Univalence}
+      (b : A x) (i : InList b (acts x)) : softmax_weight acts θ x b ≤ 1.
   Proof.
     rewrite <- (softmax_sum acts ne θ x).
     exact (list_sum_map_inlist_le _ (acts x) (fun c _ => softmax_nonneg acts ne θ x c) b i).
   Qed.
 
 End Examples.
-
-End Classical.

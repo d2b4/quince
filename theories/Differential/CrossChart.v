@@ -36,38 +36,38 @@ From Quince.Differential Require Import CkOn CkOnCompose Forms Pullback Chart At
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 
 (** * 1. The two readings are inverse *)
 
 Section Inverse.
 
-  Context {M N : Type} `{Open M} `{Open N} {n : nat} {I J : Type}
-    (Uc : I -> M -> HProp) (phi : I -> M -> fvec (R := R) n) (psi : I -> fvec (R := R) n -> M)
-    (Vc : I -> fvec (R := R) n -> HProp) `{AM : !IsSmoothAtlas Uc phi psi Vc}
-    (Uc' : J -> N -> HProp) (phi' : J -> N -> fvec (R := R) n) (psi' : J -> fvec (R := R) n -> N)
-    (Vc' : J -> fvec (R := R) n -> HProp) `{AN : !IsSmoothAtlas Uc' phi' psi' Vc'}
-    (F : M -> N) (G : N -> M) (hGF : forall p, G (F p) = p).
+  Context {M N : Type} `{Open M} `{Open N} {n : nat} {I J : Type} (Uc : I -> M -> HProp)
+    (phi : I -> M -> fvec (R := R) n) (psi : I -> fvec (R := R) n -> M)
+    (Vc : I -> fvec (R := R) n -> HProp) (Uc' : J -> N -> HProp) (phi' : J -> N -> fvec (R := R) n)
+    (psi' : J -> fvec (R := R) n -> N) (Vc' : J -> fvec (R := R) n -> HProp) (F : M -> N)
+    (G : N -> M) (hGF : forall p, G (F p) = p).
 
-  Lemma cross_back (i : I) (j : J) (y : fvec (R := R) n) (hy : read_dom psi Vc Uc' F i j y)
+  Lemma cross_back `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{AN : !IsSmoothAtlas Uc' phi' psi' Vc'}
+      (i : I) (j : J) (y : fvec (R := R) n) (hy : read_dom psi Vc Uc' F i j y)
     : G (psi' j (read_map psi phi' F i j y)) = psi i y.
   Proof.
     unfold read_map. rewrite (chart_left (IsChart := atlas_chart j) _ (snd hy)). exact (hGF _).
   Qed.
 
-  Lemma cross_map_inv (i : I) (j : J) (y : fvec (R := R) n) (hy : read_dom psi Vc Uc' F i j y)
+  Lemma cross_map_inv `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{AM : !IsSmoothAtlas Uc phi psi Vc} `{AN : !IsSmoothAtlas Uc' phi' psi' Vc'}
+      (i : I) (j : J) (y : fvec (R := R) n) (hy : read_dom psi Vc Uc' F i j y)
     : read_map psi' phi G j i (read_map psi phi' F i j y) = y.
   Proof.
     unfold read_map at 1. rewrite (cross_back i j y hy).
     exact (chart_right (IsChart := atlas_chart i) y (fst hy)).
   Qed.
 
-  Lemma cross_dom_swap (i : I) (j : J) (y : fvec (R := R) n) (hy : read_dom psi Vc Uc' F i j y)
+  Lemma cross_dom_swap `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{AM : !IsSmoothAtlas Uc phi psi Vc} `{AN : !IsSmoothAtlas Uc' phi' psi' Vc'}
+      (i : I) (j : J) (y : fvec (R := R) n) (hy : read_dom psi Vc Uc' F i j y)
     : read_dom psi' Vc' Uc G j i (read_map psi phi' F i j y).
   Proof.
     refine (read_map_into psi Vc Uc' phi' psi' Vc' F i j y hy, _).
@@ -81,18 +81,19 @@ End Inverse.
 
 Section Derivative.
 
-  Context {M N : Type} `{Open M} `{Open N} {n : nat} {I J : Type}
-    (Uc : I -> M -> HProp) (phi : I -> M -> fvec (R := R) n) (psi : I -> fvec (R := R) n -> M)
-    (Vc : I -> fvec (R := R) n -> HProp) `{AM : !IsSmoothAtlas Uc phi psi Vc}
-    (Uc' : J -> N -> HProp) (phi' : J -> N -> fvec (R := R) n) (psi' : J -> fvec (R := R) n -> N)
-    (Vc' : J -> fvec (R := R) n -> HProp) `{AN : !IsSmoothAtlas Uc' phi' psi' Vc'}
-    (F : M -> N) (hF : IsSmoothMap psi Vc Uc' phi' F).
+  Context {M N : Type} `{Open M} `{Open N} {n : nat} {I J : Type} (Uc : I -> M -> HProp)
+    (phi : I -> M -> fvec (R := R) n) (psi : I -> fvec (R := R) n -> M)
+    (Vc : I -> fvec (R := R) n -> HProp) (Uc' : J -> N -> HProp) (phi' : J -> N -> fvec (R := R) n)
+    (psi' : J -> fvec (R := R) n -> N) (Vc' : J -> fvec (R := R) n -> HProp) (F : M -> N).
 
   Local Notation dom := (read_dom psi Vc Uc' F).
-  Local Notation jac := (read_jacobian Uc phi psi Vc Uc' phi' psi' Vc' F hF).
+  Local Notation jac hF := (read_jacobian Uc phi psi Vc Uc' phi' psi' Vc' F hF).
 
-  Lemma continuous_read_jacobian (i : I) (j : J) (y : fvec (R := R) n) (hy : dom i j y) (l : Fin n)
-    : continuous_at_vec (fun z => jac i j z l) y.
+  Lemma continuous_read_jacobian `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{AM : !IsSmoothAtlas Uc phi psi Vc} `{AN : !IsSmoothAtlas Uc' phi' psi' Vc'}
+      (hF : IsSmoothMap psi Vc Uc' phi' F)
+      (i : I) (j : J) (y : fvec (R := R) n) (hy : dom i j y) (l : Fin n)
+    : continuous_at_vec (fun z => (jac hF) i j z l) y.
   Proof.
     apply continuous_at_vec_of_coords; intro k.
     exact (isckon_continuous _ (read_dom_open Uc phi psi Vc Uc' phi' psi' Vc' F hF i j) 0 _
@@ -100,23 +101,28 @@ Section Derivative.
                 (issmoothon_read_jacobian Uc phi psi Vc Uc' phi' psi' Vc' F hF i j l k) 1) y hy).
   Qed.
 
-  Lemma hasderivative_read_map (i : I) (j : J) (y : fvec (R := R) n) (hy : dom i j y)
-    : HasDerivativeAt (read_map psi phi' F i j) y (matrix_apply (jac i j y)).
+  Lemma hasderivative_read_map `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{AM : !IsSmoothAtlas Uc phi psi Vc} `{AN : !IsSmoothAtlas Uc' phi' psi' Vc'}
+      (hF : IsSmoothMap psi Vc Uc' phi' F) (i : I) (j : J) (y : fvec (R := R) n) (hy : dom i j y)
+    : HasDerivativeAt (read_map psi phi' F i j) y (matrix_apply ((jac hF) i j y)).
   Proof.
     exact (deriv_of_partials_on (dom i j) (read_dom_open Uc phi psi Vc Uc' phi' psi' Vc' F hF i j)
-             (read_map psi phi' F i j) (jac i j)
+             (read_map psi phi' F i j) ((jac hF) i j)
              (fun z hz l k => read_jacobian_spec Uc phi psi Vc Uc' phi' psi' Vc' F hF i j z hz l k)
-             (continuous_read_jacobian i j) y hy).
+             (continuous_read_jacobian hF i j) y hy).
   Qed.
 
   (** [F] preserves orientation, read in the charts of the two atlases. *)
-  Definition IsOrientationPreserving : Type
-    := forall i j y, dom i j y -> 0 < det (jac i j y).
+  Definition IsOrientationPreserving `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{AM : !IsSmoothAtlas Uc phi psi Vc} `{AN : !IsSmoothAtlas Uc' phi' psi' Vc'}
+      (hF : IsSmoothMap psi Vc Uc' phi' F) : Type
+    := forall i j y, dom i j y -> 0 < det ((jac hF) i j y).
 
 End Derivative.
 
 (** On an oriented atlas, the identity preserves orientation. *)
-Example isorientationpreserving_idmap {M : Type} `{Open M} {n : nat}
+Example isorientationpreserving_idmap `{lem : ExcludedMiddle} `{ua : Univalence}
+    {M : Type} `{Open M} {n : nat}
   {I : Type} (Uc : I -> M -> HProp) (phi : I -> M -> fvec (R := R) n)
   (psi : I -> fvec (R := R) n -> M) (Vc : I -> fvec (R := R) n -> HProp)
   `{A : !IsSmoothAtlas Uc phi psi Vc} (ho : IsOrientedAtlas Uc phi psi Vc)
@@ -125,26 +131,24 @@ Example isorientationpreserving_idmap {M : Type} `{Open M} {n : nat}
 
 Section Cross.
 
-  Context `{HasTrChoice 0 nat} {M N : Type} `{Open M} `{Open N}
-    {n : nat} {I J : Type}
+  Context `{HasTrChoice 0 nat} {M N : Type} `{Open M} `{Open N} {n : nat} {I J : Type}
     (Uc : I -> M -> HProp) (phi : I -> M -> fvec (R := R) n) (psi : I -> fvec (R := R) n -> M)
-    (Vc : I -> fvec (R := R) n -> HProp) `{AM : !IsSmoothAtlas Uc phi psi Vc}
-    (Uc' : J -> N -> HProp) (phi' : J -> N -> fvec (R := R) n) (psi' : J -> fvec (R := R) n -> N)
-    (Vc' : J -> fvec (R := R) n -> HProp) `{AN : !IsSmoothAtlas Uc' phi' psi' Vc'}
-    (F : M -> N) (G : N -> M) (hF : IsSmoothMap psi Vc Uc' phi' F)
-    (hG : IsSmoothMap psi' Vc' Uc phi G) (hGF : forall p, G (F p) = p)
-    (hFG : forall q, F (G q) = q).
+    (Vc : I -> fvec (R := R) n -> HProp) (Uc' : J -> N -> HProp) (phi' : J -> N -> fvec (R := R) n)
+    (psi' : J -> fvec (R := R) n -> N) (Vc' : J -> fvec (R := R) n -> HProp) (F : M -> N)
+    (G : N -> M) (hGF : forall p, G (F p) = p) (hFG : forall q, F (G q) = q).
 
   Local Notation dom := (read_dom psi Vc Uc' F).
   Local Notation dom' := (read_dom psi' Vc' Uc G).
   Local Notation tau := (read_map psi phi' F).
   Local Notation tau' := (read_map psi' phi G).
-  Local Notation jac := (read_jacobian Uc phi psi Vc Uc' phi' psi' Vc' F hF).
-  Local Notation jac' := (read_jacobian Uc' phi' psi' Vc' Uc phi psi Vc G hG).
-  Local Notation pb := (mform_pullback Uc phi psi Vc Uc' phi' psi' Vc' F hF).
+  Local Notation jac hF := (read_jacobian Uc phi psi Vc Uc' phi' psi' Vc' F hF).
+  Local Notation jac' hG := (read_jacobian Uc' phi' psi' Vc' Uc phi psi Vc G hG).
+  Local Notation pb hF := (mform_pullback Uc phi psi Vc Uc' phi' psi' Vc' F hF).
 
-  Global Instance isc1diffeoon_cross (i : I) (j : J)
-    : IsC1DiffeoOn (dom i j) (dom' j i) (tau i j) (tau' j i) (jac i j) (jac' j i).
+  Global Instance isc1diffeoon_cross `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{AM : !IsSmoothAtlas Uc phi psi Vc} `{AN : !IsSmoothAtlas Uc' phi' psi' Vc'}
+      (hF : IsSmoothMap psi Vc Uc' phi' F) (hG : IsSmoothMap psi' Vc' Uc phi G) (i : I) (j : J)
+    : IsC1DiffeoOn (dom i j) (dom' j i) (tau i j) (tau' j i) ((jac hF) i j) ((jac' hG) j i).
   Proof.
     snapply Build_IsC1DiffeoOn.
     - exact (read_dom_open Uc phi psi Vc Uc' phi' psi' Vc' F hF i j).
@@ -161,10 +165,13 @@ Section Cross.
 
   (** * 3. The reading of a top form *)
 
-  Theorem chart_top_pullback (w : manifold_form psi' Vc' n) (hw : IsManifoldForm psi' Vc' w)
+  Theorem chart_top_pullback `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{AM : !IsSmoothAtlas Uc phi psi Vc} `{AN : !IsSmoothAtlas Uc' phi' psi' Vc'}
+      (hF : IsSmoothMap psi Vc Uc' phi' F)
+      (w : manifold_form psi' Vc' n) (hw : IsManifoldForm psi' Vc' w)
     (i : I) (j : J) (y : fvec (R := R) n) (hy : dom i j y)
-    : chart_top Uc phi psi Vc (pb w) i y
-      = det (jac i j y) * chart_top Uc' phi' psi' Vc' w j (tau i j y).
+    : chart_top Uc phi psi Vc ((pb hF) w) i y
+      = det ((jac hF) i j y) * chart_top Uc' phi' psi' Vc' w j (tau i j y).
   Proof.
     unfold chart_top.
     rewrite (chart_form_pullback Uc phi psi Vc Uc' phi' psi' Vc' F hF w i j y hy).
@@ -172,24 +179,27 @@ Section Cross.
     pose proof (read_map_into psi Vc Uc' phi' psi' Vc' F i j y hy) as hj.
     destruct (isformon_chart_form Uc' phi' psi' Vc' w hw j (tau i j y) hj) as [mw aw].
     refine (alternating_det (chart_form Uc' phi' psi' Vc' w j (tau i j y)) _ @ _).
-    assert (e : det (fun a => matrix_apply (jac i j y) (fbasis n a)) = det (jac i j y)).
-    { refine (_ @ det_transpose (jac i j y)). apply ap.
-      apply path_forall; intro a. exact (matrix_apply_fbasis (jac i j y) a). }
+    assert (e : det (fun a => matrix_apply ((jac hF) i j y) (fbasis n a)) = det ((jac hF) i j y)).
+    { refine (_ @ det_transpose ((jac hF) i j y)). apply ap.
+      apply path_forall; intro a. exact (matrix_apply_fbasis ((jac hF) i j y) a). }
     rewrite e. reflexivity.
   Qed.
 
   (** * 4. One value through two charts *)
 
-  Local Lemma cross_arith (a D c : R) (e : a = D * c) : 1 * a = 1 * (1 * c * D).
+  Local Lemma cross_arith `{ua : Univalence} (a D c : R) (e : a = D * c) : 1 * a = 1 * (1 * c * D).
   Proof. rewrite e. cring_paths. Qed.
 
   (** Michor's step through [|det d(u_α ∘ v_β⁻¹)|], between two atlases: [w] is supported where
       both charts reach. *)
-  Theorem chart_integral_pullback (w : manifold_form psi' Vc' n) (hw : IsManifoldForm psi' Vc' w)
+  Theorem chart_integral_pullback `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{AM : !IsSmoothAtlas Uc phi psi Vc} `{AN : !IsSmoothAtlas Uc' phi' psi' Vc'}
+      (hF : IsSmoothMap psi Vc Uc' phi' F) (hG : IsSmoothMap psi' Vc' Uc phi G)
+      (w : manifold_form psi' Vc' n) (hw : IsManifoldForm psi' Vc' w)
     (hs : IsSmoothForm Uc' phi' psi' Vc' w)
     (ho : IsOrientationPreserving Uc phi psi Vc Uc' phi' psi' Vc' F hF) (i : I) (j : J)
     (hO : IsSupportedIn psi' Vc' w (preimage G (Uc i) ⊓ Uc' j))
-    : chart_integral Uc phi psi Vc (pb w) i = chart_integral Uc' phi' psi' Vc' w j.
+    : chart_integral Uc phi psi Vc ((pb hF) w) i = chart_integral Uc' phi' psi' Vc' w j.
   Proof.
     pose (f := fun y => rind (Vc' j) y * chart_top Uc' phi' psi' Vc' w j y).
     assert (ej : (fun y => rind (Vc' j) y * chart_top Uc' phi' psi' Vc' w j y)
@@ -202,25 +212,23 @@ Section Cross.
         + rewrite (chart_top_out Uc' phi' psi' Vc' w _ hO j y
                      (fun ou => nd (v, fst ou))). cring_paths.
         + rewrite (rind_out (Vc' j) y nv). cring_paths. }
-    assert (sp : IsSupportedIn psi Vc (pb w) (fun p => Uc' j (F p))).
+    assert (sp : IsSupportedIn psi Vc ((pb hF) w) (fun p => Uc' j (F p))).
     { intros p np v. exact (hO (F p) (fun ou => np (snd ou)) _). }
-    assert (ei : (fun x => rind (Vc i) x * chart_top Uc phi psi Vc (pb w) i x)
-                 = fun x => rind (dom i j) x * (f (tau i j x) * Rabs (det (jac i j x)))).
+    assert (ei : (fun x => rind (Vc i) x * chart_top Uc phi psi Vc ((pb hF) w) i x)
+                 = fun x => rind (dom i j) x * (f (tau i j x) * Rabs (det ((jac hF) i j x)))).
     { apply path_forall; intro x. unfold f.
       destruct (LEM (dom i j x) _) as [d | nd].
       - rewrite (rind_in (dom i j) x d), (rind_in (Vc i) x (fst d)).
         rewrite (rind_in (Vc' j) _ (read_map_into psi Vc Uc' phi' psi' Vc' F i j x d)).
         rewrite (Rabs_pos_eq _ (Rlt_le_incl _ _ (ho i j x d))).
-        exact (cross_arith _ _ _ (chart_top_pullback w hw i j x d)).
+        exact (cross_arith _ _ _ (chart_top_pullback hF w hw i j x d)).
       - rewrite (rind_out (dom i j) x nd).
         destruct (LEM (Vc i x) _) as [v | nv].
-        + rewrite (chart_top_out Uc phi psi Vc (pb w) _ sp i x (fun u => nd (v, u))). cring_paths.
+        + rewrite (chart_top_out Uc phi psi Vc ((pb hF) w) _ sp i x (fun u => nd (v, u))). cring_paths.
         + rewrite (rind_out (Vc i) x nv). cring_paths. }
     unfold chart_integral. rewrite ei, ej.
-    exact (integral_diffeo (dom i j) (dom' j i) (tau i j) (tau' j i) (jac i j) (jac' j i) f
+    exact (integral_diffeo (dom i j) (dom' j i) (tau i j) (tau' j i) ((jac hF) i j) ((jac' hG) j i) f
              (IsMeasurableMap0 := measurable_chart_top Uc' phi' psi' Vc' w hs j))^.
   Qed.
 
 End Cross.
-
-End Classical.

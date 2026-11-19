@@ -42,23 +42,14 @@ From Quince.MDP Require Import Pmf StochasticPolicy SoftmaxPolicy
   SoftmaxScores SoftmaxOrder SoftmaxLead SoftmaxRestTerms.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section NoGain.
 
-  Context `{Funext} {X : Type} `{Finite X} {A : X -> Type}
-    (t : forall s, A s -> Pmf X) (reward : forall s, A s -> X -> R)
-    (hr0 : forall s a y, 0 ≤ reward s a y) (hr1 : forall s a y, reward s a y ≤ 1)
-    (acts : forall s, list (A s)) (ne : forall s, acts s <> nil)
-    (γ : R) (hγ0 : 0 ≤ γ) (hγ1 : γ < 1) (μ : X -> R) (hμ0 : forall s, 0 ≤ μ s)
-    (hμ1 : fsum μ = 1) (η : R) (hη0 : 0 < η) (hη1 : η ≤ step_size γ)
-    (θ1 : forall s, A s -> R) (x : X) (hμ : 0 < μ x)
-    (ap : A x) (ip : InList ap (acts x))
-    (hp : 0 < adv_lim t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 η hη0 θ1 hμ1 hη1 x ap)
-    (T : nat) (hT : IsLeadTime t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 η hη0 hη1 θ1 x ap T).
+  Context `{Funext} {X : Type} `{Finite X} {A : X -> Type} (t : forall s, A s -> Pmf X)
+    (reward : forall s, A s -> X -> R) (hr0 : forall s a y, 0 ≤ reward s a y)
+    (hr1 : forall s a y, reward s a y ≤ 1) (acts : forall s, list (A s))
+    (ne : forall s, acts s <> nil) (γ : R) (hγ0 : 0 ≤ γ) (hγ1 : γ < 1) (μ : X -> R)
+    (hμ0 : forall s, 0 ≤ μ s) (η : R) (hη0 : 0 < η) (θ1 : forall s, A s -> R) (x : X) (hμ : 0 < μ x)
+    (ap : A x) (ip : InList ap (acts x)) (T : nat).
 
   Local Notation th k := (softmax_iter_at t reward acts ne γ hγ0 hγ1 μ η θ1 k).
   Local Notation V k := (pol_value t reward acts (softmax acts ne (th k)) γ hγ0 hγ1).
@@ -70,7 +61,10 @@ Section NoGain.
 
   (** * 1. The marked actions' summed score does not rise *)
 
-  Theorem lead_sum_falls
+  Theorem lead_sum_falls `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hμ1 : fsum μ = 1) (hη1 : η ≤ step_size γ)
+      (hp : 0 < adv_lim t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 η hη0 θ1 hμ1 hη1 x ap)
+      (hT : IsLeadTime t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 η hη0 hη1 θ1 x ap T)
     : merely {K : nat & forall k, (K <= k)%nat
                          -> list_sum (list_map (fun b => w b * th (S k) x b) (acts x))
                             ≤ list_sum (list_map (fun b => w b * th k x b) (acts x))}.
@@ -100,13 +94,16 @@ Section NoGain.
 
   (** * 2. The contradiction *)
 
-  Theorem no_gain : Empty.
+  Theorem no_gain `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hμ1 : fsum μ = 1) (hη1 : η ≤ step_size γ)
+      (hp : 0 < adv_lim t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 η hη0 θ1 hμ1 hη1 x ap)
+      (hT : IsLeadTime t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 η hη0 hη1 θ1 x ap T) : Empty.
   Proof.
-    pose proof lead_sum_falls as hf. strip_truncations. destruct hf as [K1 hf].
+    pose proof (lead_sum_falls hμ1 hη1 hp hT) as hf. strip_truncations. destruct hf as [K1 hf].
     set (u := fun k => list_sum (list_map (fun b => w b * th k x b) (acts x))).
-    pose proof (lead_scores_unbounded t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 η hη0 hη1 θ1
-        x hμ ap ip
-                  hp T hT (u K1)) as hK.
+    pose proof (lead_scores_unbounded t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 η hη0 θ1 x hμ
+        ap ip T hμ1
+                  hη1 hp hT (u K1)) as hK.
     strip_truncations. destruct hK as [K2 hK].
     pose proof (hK (nat_max K1 K2) (leq_nat_max_r K1 K2)) as b.
     exact (Rlt_not_le _ _ b (shrinking_from u K1 hf _ (leq_nat_max_l K1 K2))).
@@ -116,33 +113,32 @@ End NoGain.
 
 Section Nonpositive.
 
-  Context `{Funext} {X : Type} `{Finite X} {A : X -> Type}
-    (t : forall s, A s -> Pmf X) (reward : forall s, A s -> X -> R)
-    (hr0 : forall s a y, 0 ≤ reward s a y) (hr1 : forall s a y, reward s a y ≤ 1)
-    (acts : forall s, list (A s)) (ne : forall s, acts s <> nil)
-    (γ : R) (hγ0 : 0 ≤ γ) (hγ1 : γ < 1) (μ : X -> R) (hμ0 : forall s, 0 ≤ μ s)
-    (hμ1 : fsum μ = 1) (η : R) (hη0 : 0 < η) (hη1 : η ≤ step_size γ)
-    (θ1 : forall s, A s -> R).
+  Context `{Funext} {X : Type} `{Finite X} {A : X -> Type} (t : forall s, A s -> Pmf X)
+    (reward : forall s, A s -> X -> R) (hr0 : forall s a y, 0 ≤ reward s a y)
+    (hr1 : forall s a y, reward s a y ≤ 1) (acts : forall s, list (A s))
+    (ne : forall s, acts s <> nil) (γ : R) (hγ0 : 0 ≤ γ) (hγ1 : γ < 1) (μ : X -> R)
+    (hμ0 : forall s, 0 ≤ μ s) (η : R) (hη0 : 0 < η) (θ1 : forall s, A s -> R).
 
-  Local Notation Al := (adv_lim t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 η hη0 θ1 hμ1 hη1).
+  Local Notation Al hμ1 hη1 := (adv_lim t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 η hη0 θ1 hμ1 hη1).
 
-  Theorem adv_lim_nonpos (x : X) (hμ : 0 < μ x) (a : A x) (i : InList a (acts x))
-    : Al x a ≤ 0.
+  Theorem adv_lim_nonpos `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hμ1 : fsum μ = 1) (hη1 : η ≤ step_size γ)
+      (x : X) (hμ : 0 < μ x) (a : A x) (i : InList a (acts x))
+    : (Al hμ1 hη1) x a ≤ 0.
   Proof.
-    destruct (Rle_lt_dec (Al x a) 0) as [h | hp]; [exact h |].
+    destruct (Rle_lt_dec ((Al hμ1 hη1) x a) 0) as [h | hp]; [exact h |].
     pose proof (lead_time t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 η hη0 hη1 θ1 x a hp) as hT.
     refine (Empty_rec _). strip_truncations. destruct hT as [T hT].
-    exact (no_gain t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 η hη0 hη1 θ1 x hμ a i hp T
+    exact (no_gain t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 η hη0 θ1 x hμ a i T hμ1 hη1 hp
              hT).
   Qed.
 
   (** * 3. Examples *)
 
   (** The first listed action at a state of positive weight. *)
-  Example adv_lim_nonpos_head (x : X) (hμ : 0 < μ x) (a : A x) (l : list (A x))
-    (e : acts x = (a :: l)%list) : Al x a ≤ 0.
-  Proof. refine (adv_lim_nonpos x hμ a _). rewrite e. exact (inl idpath). Qed.
+  Example adv_lim_nonpos_head `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hμ1 : fsum μ = 1) (hη1 : η ≤ step_size γ) (x : X) (hμ : 0 < μ x) (a : A x) (l : list (A x))
+    (e : acts x = (a :: l)%list) : (Al hμ1 hη1) x a ≤ 0.
+  Proof. refine (adv_lim_nonpos hμ1 hη1 x hμ a _). rewrite e. exact (inl idpath). Qed.
 
 End Nonpositive.
-
-End Classical.

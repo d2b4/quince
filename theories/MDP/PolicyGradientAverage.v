@@ -64,33 +64,27 @@ From Quince.MDP Require Import Pmf PmfExpectation StationaryNorm ChainMixing
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section PolicyGradientAverage.
 
   Context `{Funext} {X : Type} `{Finite X} {A : X -> Type} (t : forall s, A s -> Pmf X)
-    (reward : forall s, A s -> X -> R) (acts : forall s, list (A s))
-    (pol : R -> ListPolicy acts) (d : R -> Pmf X)
-    (hst : forall v, is_stationary (d v) (pol_chain t acts (pol v))).
+    (reward : forall s, A s -> X -> R) (acts : forall s, list (A s)) (pol : R -> ListPolicy acts)
+    (d : R -> Pmf X).
 
   Local Notation w v := (@lp_weight _ _ acts (pol v)).
   Local Notation P v := (pol_chain t acts (pol v)).
   Local Notation r v := (pol_reward t reward acts (pol v)).
   Local Notation ρ v := (avg_reward t reward acts (pol v) (d v)).
 
-  Context (u : R) {m : nat} {δ : R} {ν : Pmf X} (hd : doeblin (P u) m δ ν)
-    (hm : (1 <= m)%nat) (hδ : 0 < δ) (hδ1 : δ ≤ 1).
+  Context (u : R) {m : nat} {δ : R} {ν : Pmf X} (hm : (1 <= m)%nat) (hδ : 0 < δ) (hδ1 : δ ≤ 1).
 
-  Local Notation Q := (diff_q t reward acts pol d u hm hδ hδ1 hst hd).
+  Local Notation Q hst hd := (diff_q t reward acts pol d u hm hδ hδ1 hst hd).
 
   (** * 1. Continuity of the stationary expectations *)
 
   (** Along [d_{u+h}], the expectation of [F h] tends to 0 when every
       [F h x] does: it is at most [Σ_x |F h x|]. *)
-  Lemma pmf_expect_small (F : R -> X -> R) (hF : forall x, limit_pt (fun h => F h x) 0 0)
+  Lemma pmf_expect_small `{lem : ExcludedMiddle} `{ua : Univalence}
+      (F : R -> X -> R) (hF : forall x, limit_pt (fun h => F h x) 0 0)
     : limit_pt (fun h => pmf_expect (d (u + h)) (F h)) 0 0.
   Proof.
     refine (limit_squeeze_zero _ (fun h => fsum (fun x => Rabs (F h x))) 0 (fun h => _) _).
@@ -102,7 +96,9 @@ Section PolicyGradientAverage.
 
   (** With [H] the centred Poisson solution of [P_u] for [g],
       [E_{d_v} g - E_{d_u} g = E_{d_v} (P_v H - P_u H)]. *)
-  Lemma stationary_expect_difference (g : X -> R) (v : R)
+  Lemma stationary_expect_difference `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hst : forall v, is_stationary (d v) (pol_chain t acts (pol v))) (hd : doeblin (P u) m δ ν)
+      (g : X -> R) (v : R)
     : pmf_expect (d v) g - pmf_expect (d u) g
       = pmf_expect (d v) (fun x => list_sum (list_map
           (fun a => (w v x a - w u x a)
@@ -129,7 +125,8 @@ Section PolicyGradientAverage.
   Qed.
 
   (** [Σ_a (π_{u+h}(a | x) - π_u(a | x)) c(a)] tends to 0 with [h]. *)
-  Lemma weight_change_small (hw : forall x a, limit_pt (fun h => w (u + h) x a) 0 (w u x a))
+  Lemma weight_change_small `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hw : forall x a, limit_pt (fun h => w (u + h) x a) 0 (w u x a))
     (c : forall x, A x -> R) (x : X)
     : limit_pt (fun h => list_sum (list_map (fun a => (w (u + h) x a - w u x a) * c x a) (acts x)))
         0 0.
@@ -146,11 +143,12 @@ Section PolicyGradientAverage.
 
   (** The stationary expectations are continuous at [u] when the
       weights are. *)
-  Theorem stationary_expect_continuous
+  Theorem stationary_expect_continuous `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hst : forall v, is_stationary (d v) (pol_chain t acts (pol v))) (hd : doeblin (P u) m δ ν)
     (hw : forall x a, limit_pt (fun h => w (u + h) x a) 0 (w u x a)) (g : X -> R)
     : limit_pt (fun h => pmf_expect (d (u + h)) g) 0 (pmf_expect (d u) g).
   Proof.
-    pose proof (stationary_expect_difference g) as e.
+    pose proof (stationary_expect_difference hst hd g) as e.
     set (Hg := poisson_centred (P u) hd hm hδ hδ1 (d u) (hst u) g) in e.
     assert (e2 : forall h, (pmf_expect (d (u + h)) g - pmf_expect (d u) g) + pmf_expect (d u) g
                            = pmf_expect (d (u + h)) g) by (intros h; cring_paths).
@@ -163,27 +161,35 @@ Section PolicyGradientAverage.
 
   (** * 2. The policy gradient theorem *)
 
-  Context (w' : forall s, A s -> R) (hdw : forall s a, derivable_pt_lim (fun v => w v s a) u (w' s a)).
+  Context (w' : forall s, A s -> R).
 
-  Definition avg_pg_integrand (x : X) : R
-    := list_sum (list_map (fun a => w' x a * Q x a) (acts x)).
+  Definition avg_pg_integrand `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hst : forall v, is_stationary (d v) (pol_chain t acts (pol v))) (hd : doeblin (P u) m δ ν)
+      (x : X) : R
+    := list_sum (list_map (fun a => w' x a * (Q hst hd) x a) (acts x)).
 
-  Definition avg_quotient_integrand (h : R) (x : X) : R
-    := list_sum (list_map (fun a => (w (u + h) x a - w u x a) / h * Q x a) (acts x)).
+  Definition avg_quotient_integrand `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hst : forall v, is_stationary (d v) (pol_chain t acts (pol v))) (hd : doeblin (P u) m δ ν)
+      (h : R) (x : X) : R
+    := list_sum (list_map (fun a => (w (u + h) x a - w u x a) / h * (Q hst hd) x a) (acts x)).
 
-  Lemma avg_quotient_identity (h : R)
-    : (ρ (u + h) - ρ u) / h = pmf_expect (d (u + h)) (avg_quotient_integrand h).
+  Lemma avg_quotient_identity `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hst : forall v, is_stationary (d v) (pol_chain t acts (pol v))) (hd : doeblin (P u) m δ ν)
+      (h : R)
+    : (ρ (u + h) - ρ u) / h = pmf_expect (d (u + h)) (avg_quotient_integrand hst hd h).
   Proof.
     rewrite (avg_reward_difference t reward acts pol d u hm hδ hδ1 hst hd).
     transitivity (pmf_expect (d (u + h)) (fun x => / h * list_sum (list_map
-                    (fun a => (w (u + h) x a - w u x a) * Q x a) (acts x)))).
+                    (fun a => (w (u + h) x a - w u x a) * (Q hst hd) x a) (acts x)))).
     - rewrite pmf_expect_scal. cring_paths.
     - apply pmf_expect_ext. intros x. unfold avg_quotient_integrand.
       rewrite <- list_sum_map_mult_l. apply list_sum_map_ext. intros a _. cring_paths.
   Qed.
 
-  Lemma avg_quotient_limit (x : X)
-    : limit_pt (fun h => avg_quotient_integrand h x) 0 (avg_pg_integrand x).
+  Lemma avg_quotient_limit `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hst : forall v, is_stationary (d v) (pol_chain t acts (pol v))) (hd : doeblin (P u) m δ ν)
+      (hdw : forall s a, derivable_pt_lim (fun v => w v s a) u (w' s a)) (x : X)
+    : limit_pt (fun h => (avg_quotient_integrand hst hd) h x) 0 (avg_pg_integrand hst hd x).
   Proof.
     refine (limit_list_sum _ _ _ 0 (fun a => _)).
     exact (limit_mult _ _ 0 _ _ (hdw x a) (limit_const _ 0)).
@@ -191,24 +197,26 @@ Section PolicyGradientAverage.
 
   (** Theorem 1 of Sutton, McAllester, Singh and Mansour, average-reward
       formulation: [∂ρ/∂θ = Σ_x d(x) Σ_a ∂π(a | x)/∂θ Q(x, a)]. *)
-  Theorem avg_policy_gradient
-    : derivable_pt_lim (fun v => ρ v) u (pmf_expect (d u) avg_pg_integrand).
+  Theorem avg_policy_gradient `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hst : forall v, is_stationary (d v) (pol_chain t acts (pol v))) (hd : doeblin (P u) m δ ν)
+      (hdw : forall s a, derivable_pt_lim (fun v => w v s a) u (w' s a))
+    : derivable_pt_lim (fun v => ρ v) u (pmf_expect (d u) (avg_pg_integrand hst hd)).
   Proof.
     unfold derivable_pt_lim.
-    refine (limit_ext _ _ _ _ (fun h => (avg_quotient_identity h)^) _).
-    assert (e : forall h, pmf_expect (d (u + h)) (avg_quotient_integrand h)
+    refine (limit_ext _ _ _ _ (fun h => (avg_quotient_identity hst hd h)^) _).
+    assert (e : forall h, pmf_expect (d (u + h)) (avg_quotient_integrand hst hd h)
                           = pmf_expect (d (u + h))
-                              (fun x => avg_quotient_integrand h x - avg_pg_integrand x)
-                            + pmf_expect (d (u + h)) avg_pg_integrand).
+                              (fun x => (avg_quotient_integrand hst hd) h x - (avg_pg_integrand hst hd) x)
+                            + pmf_expect (d (u + h)) (avg_pg_integrand hst hd)).
     { intros h. rewrite pmf_expect_minus. cring_paths. }
     refine (limit_ext _ _ _ _ (fun h => (e h)^) _).
-    refine (limit_value _ _ (0 + pmf_expect (d u) avg_pg_integrand) _ ltac:(cring_paths) _).
+    refine (limit_value _ _ (0 + pmf_expect (d u) (avg_pg_integrand hst hd)) _ ltac:(cring_paths) _).
     refine (limit_plus _ _ 0 _ _ (pmf_expect_small _ _)
-              (stationary_expect_continuous
+              (stationary_expect_continuous hst hd
                  (fun x a => derivable_limit_shift _ u _ (hdw x a)) _)).
     intros x.
-    refine (limit_value _ _ (avg_pg_integrand x - avg_pg_integrand x) _ _ _); [cring_paths |].
-    exact (limit_minus _ _ 0 _ _ (avg_quotient_limit x) (limit_const _ 0)).
+    refine (limit_value _ _ (avg_pg_integrand hst hd x - (avg_pg_integrand hst hd) x) _ _ _); [cring_paths |].
+    exact (limit_minus _ _ 0 _ _ (avg_quotient_limit hst hd hdw x) (limit_const _ 0)).
   Qed.
 
 End PolicyGradientAverage.
@@ -217,19 +225,18 @@ End PolicyGradientAverage.
 
 (** A family constant in [v]: the integrand is 0, and so is the
     derivative of the average reward. *)
-Example avg_policy_gradient_constant `{Funext} {X : Type} `{Finite X} {A : X -> Type}
+Example avg_policy_gradient_constant `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{Funext} {X : Type} `{Finite X} {A : X -> Type}
   (t : forall s, A s -> Pmf X) (reward : forall s, A s -> X -> R) (acts : forall s, list (A s))
   (q : ListPolicy acts) (d0 : Pmf X) (hst : is_stationary d0 (pol_chain t acts q)) (u : R)
   {m : nat} {δ : R} {ν : Pmf X} (hd : doeblin (pol_chain t acts q) m δ ν)
   (hm : (1 <= m)%nat) (hδ : 0 < δ) (hδ1 : δ ≤ 1)
   : derivable_pt_lim (fun _ : R => avg_reward t reward acts q d0) u 0.
 Proof.
-  pose proof (avg_policy_gradient t reward acts (fun _ => q) (fun _ => d0) (fun _ => hst) u hd hm
-                hδ hδ1 (fun _ _ => 0) (fun _ _ => derivable_pt_lim_const _ u)) as g.
+  pose proof (avg_policy_gradient t reward acts (fun _ => q) (fun _ => d0) u hm hδ hδ1
+                (fun _ _ => 0) (fun _ => hst) hd (fun _ _ => derivable_pt_lim_const _ u)) as g.
   refine (transport (derivable_pt_lim _ u) _ g).
   transitivity (pmf_expect d0 (fun _ => 0)); [| exact (pmf_expect_zero _)].
   apply pmf_expect_ext. intros x. unfold avg_pg_integrand.
   rewrite list_sum_map_mult_l. cring_paths.
 Qed.
-
-End Classical.

@@ -582,6 +582,20 @@ taking the hypotheses 26, an `Existing Instance` of a moved declaration
 8, other 33), 3 it cannot read, and 76 that do not compile alone (20 of
 them nested, each at a different proof step). Left: 212 files with a
 `Section Classical`.
+Step (43), 2026-11-19, as step (42) with one more rewrite: a `Local
+Notation` naming a moved binder takes the moved binders it names as
+leading parameters, and its uses in the section pass them. Run on the
+55 files skipped for such a notation: 34 rewritten (`MDP/` 15,
+`Differential/` 14, others 5), with 68 notations given parameters and
+145 binder groups moved; 23 other files given arguments in the new
+order, three of them by hand (bullets after a `refine` reordered in
+`Analysis/BetaHalfLine` and `BetaWallis`; a call with a named argument
+in `MDP/TsitsiklisTruncation`). Not rewritten: 16 that do not compile
+alone and 5 the script still skips (3 notations with parameters the
+rewrite does not settle in `MDP/OptimalVarianceBound`, `RuleLossBound`
+and `SampleBudgetPolicyIteration`, a `Context` naming a section
+declaration, a section variable not matched). Left: 178 files with a
+`Section Classical`.
 Owner request, 2026-11-18 (docs/process/decisions.md, "split the
 reals' structure"): finish the switch first, then split `Reals/Dedekind`
 into a constructive layer (ring, strict order, apartness, Archimedean

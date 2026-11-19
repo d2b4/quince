@@ -100,7 +100,7 @@ Section PicardBall.
   (** [K] restricted to the ball. *)
   Definition picard_ball (p : Ball) : Ball
     := (K p.1; snd (cball_pred_iff nC picard_center delta _) (fst (inball_cball (K p.1))
-                 (picard_maps_ball a b hab f cf x0 delta M L M0 L0 hM hT p.1
+                 (picard_maps_ball a b hab f x0 delta M L M0 L0 cf hM hT p.1
                     (snd (inball_cball p.1) (fst (cball_pred_iff nC picard_center delta _) p.2))))).
 
   #[local] Instance iscontraction_picard_ball
@@ -111,7 +111,7 @@ Section PicardBall.
     - exact (Rmult_le_pos _ _ (of_nat_nonneg n) (Rmult_le_pos _ _ L0 ba)).
     - exact hk.
     - intros p q.
-      exact (picard_sup_lipschitz a b hab f cf x0 delta M L M0 L0 hL p.1 q.1
+      exact (picard_sup_lipschitz a b hab f x0 delta M L M0 L0 cf hL p.1 q.1
                (snd (inball_cball p.1) (fst (cball_pred_iff nC picard_center delta _) p.2))
                (snd (inball_cball q.1) (fst (cball_pred_iff nC picard_center delta _) q.2))).
   Qed.
@@ -131,8 +131,8 @@ Section PicardBall.
                     * (forall t, a ≤ t -> t ≤ b -> nV (X t - x0) ≤ delta)}%type.
   Proof.
     destruct picard_fixed_point as [x [e hx]].
-    refine (picard_sol a b hab f cf x0 x; (picard_fixed_solves a b hab f cf x0 x e, _)).
-    intros t t1 t2. rewrite (picard_sol_at a b hab f cf x0 x e (t; (t1, t2))).
+    refine (picard_sol a b hab f x0 cf x; (picard_fixed_solves a b hab f x0 cf x e, _)).
+    intros t t1 t2. rewrite (picard_sol_at a b hab f x0 cf x e (t; (t1, t2))).
     exact (hx (t; (t1, t2))).
   Qed.
 

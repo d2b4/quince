@@ -48,42 +48,43 @@ From Quince.Differential Require Import FDeriv Gateaux Lagrangian MultiplierPlan
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Functionals on planes *)
 
 Section Plane.
 
-  Context {E : Type} `{Plus E, Zero E, Neg E, Scalar R E} (nE : E -> R) `{!IsNormed E nE}.
+  Context {E : Type} `{Plus E} `{Zero E} `{Neg E} `{Scalar R E} (nE : E -> R).
 
   (** The point [y + α h + β h₀]. *)
   Definition plane (y h h0 : E) (al be : R) : E := y + (scalar al h + scalar be h0).
 
-  Lemma plane_zero (y h h0 : E) : plane y h h0 0 0 = y.
+  Lemma plane_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsNormed0 : !IsNormed E nE} (y h h0 : E) : plane y h h0 0 0 = y.
   Proof.
     unfold plane. rewrite !scalar_zero_l, (monoid_unit_l (0 : E)). exact (monoid_unit_r y).
   Qed.
 
-  Example plane_one_zero (y h h0 : E) : plane y h h0 1 0 = y + (h + 0).
+  Example plane_one_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsNormed0 : !IsNormed E nE} (y h h0 : E) : plane y h h0 1 0 = y + (h + 0).
   Proof. unfold plane. rewrite scalar_one, scalar_zero_l. reflexivity. Qed.
 
-  Lemma plane_shift (y h h0 : E) (al be t : R)
+  Lemma plane_shift `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsNormed0 : !IsNormed E nE} (y h h0 : E) (al be t : R)
     : plane y h h0 al (be + t) = plane y h h0 al be + scalar t h0.
   Proof.
     unfold plane. rewrite scalar_plus_l, (sg_assoc (scalar al h)), (sg_assoc y). reflexivity.
   Qed.
 
-  Lemma plane_norm (h h0 : E) (al be : R)
+  Lemma plane_norm `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsNormed0 : !IsNormed E nE} (h h0 : E) (al be : R)
     : nE (scalar al h + scalar be h0) ≤ Rabs al * nE h + Rabs be * nE h0.
   Proof.
     rewrite <- (normed_scalar (abs := Rabs) al h), <- (normed_scalar (abs := Rabs) be h0).
     exact (normed_triangle _ _).
   Qed.
 
-  Theorem fderiv_plane (J : E -> R) (y h h0 : E) (L : E -> R) (hJ : HasFDerivAt nE Rabs J y L)
+  Theorem fderiv_plane `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsNormed0 : !IsNormed E nE}
+      (J : E -> R) (y h h0 : E) (L : E -> R) (hJ : HasFDerivAt nE Rabs J y L)
     : HasDeriv2 (fun al be => J (plane y h h0 al be)) 0 0 (L h) (L h0).
   Proof.
     destruct hJ as [bl s].
@@ -127,7 +128,8 @@ Section Plane.
   Qed.
 
   (** A functional differentiable everywhere is continuous along lines in a plane. *)
-  Lemma fderiv_plane_cont (C : E -> R) (dC : E -> E -> R)
+  Lemma fderiv_plane_cont `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsNormed0 : !IsNormed E nE} (C : E -> R) (dC : E -> E -> R)
     (hC : forall z, HasFDerivAt nE Rabs C z (dC z)) (y h h0 : E) (al be0 : R)
     : continuity_pt (fun be => C (plane y h h0 al be)) be0.
   Proof.
@@ -147,7 +149,8 @@ Section Plane.
 
   (** * 2. The multiplier in a normed space *)
 
-  Theorem fderiv_multiplier (J C : E -> R) (dC : E -> E -> R) (y h h0 : E) (L : E -> R)
+  Theorem fderiv_multiplier `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsNormed0 : !IsNormed E nE} (J C : E -> R) (dC : E -> E -> R) (y h h0 : E) (L : E -> R)
     (hJ : HasFDerivAt nE Rabs J y L) (hC : forall z, HasFDerivAt nE Rabs C z (dC z))
     (hreg : dC y h0 <> 0)
     (hmin : merely {d : R & prod (0 < d) (forall al be, Rabs al < d -> Rabs be < d
@@ -178,29 +181,28 @@ Section Constraint.
 
   Local Notation nrm := (c1_norm a b hab).
 
-  Context (Lag Ly Lz : R -> R -> R -> R)
-    (hL : forall x u z, HasDeriv2 (Lag x) u z (Ly x u z) (Lz x u z))
-    (hLc : forall x u z, cont3_at Lag x u z) (hLy : forall x u z, cont3_at Ly x u z)
-    (hLz : forall x u z, cont3_at Lz x u z)
-    (Mg My Mz : R -> R -> R -> R)
-    (hM : forall x u z, HasDeriv2 (Mg x) u z (My x u z) (Mz x u z))
-    (hMc : forall x u z, cont3_at Mg x u z) (hMy : forall x u z, cont3_at My x u z)
-    (hMz : forall x u z, cont3_at Mz x u z).
+  Context (Lag Ly Lz : R -> R -> R -> R) (Mg My Mz : R -> R -> R -> R).
 
-  Local Notation J := (c1_action a b hab Lag hLc).
-  Local Notation C := (c1_action a b hab Mg hMc).
-  Local Notation dJ := (first_var a b hab Ly Lz hLy hLz).
-  Local Notation dC := (first_var a b hab My Mz hMy hMz).
+  Local Notation J hLc := (c1_action a b hab Lag hLc).
+  Local Notation C hMc := (c1_action a b hab Mg hMc).
+  Local Notation dJ hLy hLz := (first_var a b hab Ly Lz hLy hLz).
+  Local Notation dC hMy hMz := (first_var a b hab My Mz hMy hMz).
 
-  Theorem lagrange_multiplier (y eta0 : C1ab a b) (e0a : c1_fun eta0 a = 0)
-    (e0b : c1_fun eta0 b = 0) (hreg : dC y eta0 <> 0)
+  Theorem lagrange_multiplier `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hL : forall x u z, HasDeriv2 (Lag x) u z (Ly x u z) (Lz x u z))
+      (hLc : forall x u z, cont3_at Lag x u z) (hLy : forall x u z, cont3_at Ly x u z)
+      (hLz : forall x u z, cont3_at Lz x u z)
+      (hM : forall x u z, HasDeriv2 (Mg x) u z (My x u z) (Mz x u z))
+      (hMc : forall x u z, cont3_at Mg x u z) (hMy : forall x u z, cont3_at My x u z)
+      (hMz : forall x u z, cont3_at Mz x u z) (y eta0 : C1ab a b) (e0a : c1_fun eta0 a = 0)
+    (e0b : c1_fun eta0 b = 0) (hreg : (dC hMy hMz) y eta0 <> 0)
     (hmin : merely {d : R & prod (0 < d) (forall u : C1ab a b, nrm (u - y) < d
-              -> c1_fun u a = c1_fun y a -> c1_fun u b = c1_fun y b -> C u = C y -> J y ≤ J u)})
+              -> c1_fun u a = c1_fun y a -> c1_fun u b = c1_fun y b -> (C hMc) u = (C hMc) y -> (J hLc) y ≤ (J hLc) u)})
     : {lam : R & forall eta : C1ab a b, c1_fun eta a = 0 -> c1_fun eta b = 0
-         -> dJ y eta + lam * dC y eta = 0}.
+         -> (dJ hLy hLz) y eta + lam * (dC hMy hMz) y eta = 0}.
   Proof.
-    exists (- dJ y eta0 / dC y eta0). intros eta ea eb.
-    refine (fderiv_multiplier nrm J C dC y eta eta0 (dJ y)
+    exists (- (dJ hLy hLz) y eta0 / (dC hMy hMz) y eta0). intros eta ea eb.
+    refine (fderiv_multiplier nrm (J hLc) (C hMc) (dC hMy hMz) y eta eta0 ((dJ hLy hLz) y)
               (action_fderiv a b hab Lag Ly Lz hL hLc hLy hLz y)
               (action_fderiv a b hab Mg My Mz hM hMc hMy hMz) hreg _).
     refine (Trunc_functor (-1) _ hmin). intros [d [pd hd]].
@@ -230,5 +232,3 @@ Section Constraint.
   Qed.
 
 End Constraint.
-
-End Classical.

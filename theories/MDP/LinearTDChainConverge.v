@@ -72,7 +72,7 @@ Section ChainConverge.
     (alpha : nat -> R) (θ0 : Fin n -> R) (ha0 : forall k, 0 ≤ alpha k)
     (hmon : forall k, alpha (S k) ≤ alpha k) (ha1 : forall k, alpha k ≤ 1).
 
-  Local Notation HH := (td_H t hd hm hδ hδ1 d hst r γ φ θs).
+  Local Notation HH := (td_H t hd hm hδ hδ1 d r γ φ θs hst).
   Local Notation θ := (td_iter r γ φ (chain_pair s) alpha θ0).
   Local Notation V k z := (dot (fun i => θ k z i - θs i) (fun i => θ k z i - θs i)).
   Local Notation W := (td_chain_W t hd hm hδ hδ1 d hst r γ φ θs s alpha θ0).
@@ -106,7 +106,7 @@ Section ChainConverge.
   Proof.
     assert (hκ : 0 < (1 - γ) * c) by (apply Rmult_lt_0_compat; linarith).
     set (κ := (1 - γ) * c) in *.
-    pose proof (td_KH_nonneg t hd hm hδ hδ1 d hst r γ φ θs) as kh0.
+    pose proof (td_KH_nonneg t hd hm hδ hδ1 d r γ φ θs hst) as kh0.
     assert (pU : IsProcess mu F U)
       by (constructor; [exact (td_chain_U_adapted t hd hm hδ hδ1 d hst r γ φ θs F s hs alpha θ0)
                        | intros k; exact _]).

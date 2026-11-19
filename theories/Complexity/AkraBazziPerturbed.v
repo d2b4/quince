@@ -62,37 +62,16 @@ From Quince.Complexity Require Import Asymptotic AkraBazziExponent LeightonLemma
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section Perturbed.
   Context (k : nat) (a b : nat -> R) (h : nat -> R -> R) (p : R) (g T G phi : R -> R)
-    (x0 x1 beta beta' c1 c2 m0 M0 : R)
-    (ha : forall i, (i < k)%nat -> 0 < a i)
-    (hp : ab_sum k a b p = 1)
-    (hg0 : forall x, 1 ≤ x -> 0 ≤ g x) (hc1 : 0 < c1) (hc2 : 0 < c2)
-    (hbeta : 0 < beta) (hbb : beta ≤ beta') (hbeta' : beta' < 1)
-    (hg : forall x i u, x0 < x -> (i < k)%nat -> b i * x + h i x ≤ u -> u ≤ x
-      -> prod (c1 * g x ≤ g u) (g u ≤ c2 * g x))
-    (hint : forall x, 1 ≤ x -> Riemann_integrable (ab_integrand g p) 1 x)
-    (hG : forall x (h : Riemann_integrable (ab_integrand g p) 1 x),
-      G x = RiemannInt _ 1 x h)
-    (hx1 : 1 ≤ x1) (hx1b : x1 ≤ beta * x0) (hx01 : 1 ≤ (1 - beta') * x0)
-    (hwin : forall x i, x0 < x -> (i < k)%nat
-      -> prod (beta * x ≤ b i * x + h i x) (b i * x + h i x ≤ beta' * x))
-    (hphi : forall x, x1 ≤ x -> prod (0 ≤ phi x) (phi x ≤ 1 / 2))
-    (h4a : forall x i, x0 < x -> (i < k)%nat
-      -> Rpower (b i) p * Rpower x p * (1 + phi x)
-         ≤ Rpower (b i * x + h i x) p * (1 + phi (b i * x + h i x)))
-    (h4b : forall x i, x0 < x -> (i < k)%nat
-      -> Rpower (b i * x + h i x) p * (1 - phi (b i * x + h i x))
-         ≤ Rpower (b i) p * Rpower x p * (1 - phi x))
-    (hm0 : 0 < m0) (hbase : forall x, x1 ≤ x -> x ≤ x0 -> prod (m0 ≤ T x) (T x ≤ M0))
+    (x0 x1 beta beta' c1 c2 m0 M0 : R) (ha : forall i, (i < k)%nat -> 0 < a i)
+    (hg0 : forall x, 1 ≤ x -> 0 ≤ g x) (hc1 : 0 < c1) (hc2 : 0 < c2) (hbeta : 0 < beta)
+    (hbb : beta ≤ beta') (hbeta' : beta' < 1) (hx1 : 1 ≤ x1) (hx1b : x1 ≤ beta * x0)
+    (hx01 : 1 ≤ (1 - beta') * x0) (hm0 : 0 < m0)
+    (hbase : forall x, x1 ≤ x -> x ≤ x0 -> prod (m0 ≤ T x) (T x ≤ M0))
     (hrec : forall x, x0 < x -> T x = sum_range (fun i => a i * T (b i * x + h i x)) k + g x).
 
-  Local Notation steps f := (f k a b h p g T G phi x0 x1 beta beta' c1 c2 m0 M0 ha hp hg0
+  Local Notation steps hp hg hint hG hwin hphi h4a h4b f := (f k a b h p g T G phi x0 x1 beta beta' c1 c2 m0 M0 ha hp hg0
     hc1 hc2 hbeta hbb hbeta' hg hint hG hx1 hx1b hx01 hwin hphi h4a h4b hm0 hbase hrec)
     (only parsing).
 
@@ -100,11 +79,26 @@ Section Perturbed.
 
   (** Leighton's Theorem 2, from the conditions on [x₀]: [T x] between
       positive multiples of [x^p (1 + G x)] for every [x ≥ x₁]. *)
-  Theorem akra_bazzi_perturbed_bounds
+  Theorem akra_bazzi_perturbed_bounds `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hp : ab_sum k a b p = 1)
+      (hg : forall x i u, x0 < x -> (i < k)%nat -> b i * x + h i x ≤ u -> u ≤ x
+      -> prod (c1 * g x ≤ g u) (g u ≤ c2 * g x))
+      (hint : forall x, 1 ≤ x -> Riemann_integrable (ab_integrand g p) 1 x)
+      (hG : forall x (h : Riemann_integrable (ab_integrand g p) 1 x),
+      G x = RiemannInt _ 1 x h)
+      (hwin : forall x i, x0 < x -> (i < k)%nat
+      -> prod (beta * x ≤ b i * x + h i x) (b i * x + h i x ≤ beta' * x))
+      (hphi : forall x, x1 ≤ x -> prod (0 ≤ phi x) (phi x ≤ 1 / 2))
+      (h4a : forall x i, x0 < x -> (i < k)%nat
+      -> Rpower (b i) p * Rpower x p * (1 + phi x)
+         ≤ Rpower (b i * x + h i x) p * (1 + phi (b i * x + h i x)))
+      (h4b : forall x i, x0 < x -> (i < k)%nat
+      -> Rpower (b i * x + h i x) p * (1 - phi (b i * x + h i x))
+         ≤ Rpower (b i) p * Rpower x p * (1 - phi x))
     : {c5 : R & {c6 : R & prod (prod (0 < c5) (0 < c6))
         (forall x, x1 ≤ x -> prod (c5 * ab_bound p G x ≤ T x) (T x ≤ c6 * ab_bound p G x))}}.
   Proof.
-    destruct (steps perturbed_x0) as [x01 x10].
+    destruct (steps hp hg hint hG hwin hphi h4a h4b perturbed_x0) as [x01 x10].
     pose (c3 := (1 - beta') * c1 / Rmax 1 (Rpower beta (p + 1))).
     pose (c4 := leighton_c4 beta p c2).
     assert (hc3 : 0 < c3)
@@ -139,8 +133,8 @@ Section Perturbed.
       { cfield_paths. apply Rlt_neq. exact hc3. }
       fold c6 in e. linarith. }
     assert (hlow : forall z, x1 ≤ z -> c5 * (1 + phi z) * ab_bound p G z ≤ T z).
-    { refine ((steps perturbed_lower_all) c4
-               (fun i z hz hi pr => snd ((steps perturbed_lemma2) z hz i hi pr))
+    { refine ((steps hp hg hint hG hwin hphi h4a h4b perturbed_lower_all) c4
+               (fun i z hz hi pr => snd ((steps hp hg hint hG hwin hphi h4a h4b perturbed_lemma2) z hz i hi pr))
                (Rlt_le_incl _ _ hc4) c5 (Rlt_le_incl _ _ h5) h54 (fun z h1 h2 => _)).
       destruct (hphi z h1) as [f0 f1].
       destruct (ab_bound_base p g G hg0 hint hG x0 z ltac:(linarith) h2) as [_ u].
@@ -162,8 +156,8 @@ Section Perturbed.
       assert (e' : c5 * 2 * ab_bound p G z = c5 * (2 * ab_bound p G z)) by cring_paths.
       linarith. }
     assert (hup : forall z, x1 ≤ z -> T z ≤ c6 * (1 - phi z) * ab_bound p G z).
-    { refine ((steps perturbed_upper_all) c3
-               (fun i z hz hi pr => fst ((steps perturbed_lemma2) z hz i hi pr))
+    { refine ((steps hp hg hint hG hwin hphi h4a h4b perturbed_upper_all) c3
+               (fun i z hz hi pr => fst ((steps hp hg hint hG hwin hphi h4a h4b perturbed_lemma2) z hz i hi pr))
                c6 (Rlt_le_incl _ _ h6) h63 (fun z h1 h2 => _)).
       destruct (hphi z h1) as [f0 f1].
       destruct (ab_bound_base p g G hg0 hint hG x0 z ltac:(linarith) h2) as [l _].
@@ -201,10 +195,25 @@ Section Perturbed.
 
   (** Along the naturals, [T n = Θ(n^p (1 + G n))] in the notation of
       [Complexity/Asymptotic]. *)
-  Corollary akra_bazzi_perturbed_theta
+  Corollary akra_bazzi_perturbed_theta `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hp : ab_sum k a b p = 1)
+      (hg : forall x i u, x0 < x -> (i < k)%nat -> b i * x + h i x ≤ u -> u ≤ x
+      -> prod (c1 * g x ≤ g u) (g u ≤ c2 * g x))
+      (hint : forall x, 1 ≤ x -> Riemann_integrable (ab_integrand g p) 1 x)
+      (hG : forall x (h : Riemann_integrable (ab_integrand g p) 1 x),
+      G x = RiemannInt _ 1 x h)
+      (hwin : forall x i, x0 < x -> (i < k)%nat
+      -> prod (beta * x ≤ b i * x + h i x) (b i * x + h i x ≤ beta' * x))
+      (hphi : forall x, x1 ≤ x -> prod (0 ≤ phi x) (phi x ≤ 1 / 2))
+      (h4a : forall x i, x0 < x -> (i < k)%nat
+      -> Rpower (b i) p * Rpower x p * (1 + phi x)
+         ≤ Rpower (b i * x + h i x) p * (1 + phi (b i * x + h i x)))
+      (h4b : forall x i, x0 < x -> (i < k)%nat
+      -> Rpower (b i * x + h i x) p * (1 - phi (b i * x + h i x))
+         ≤ Rpower (b i) p * Rpower x p * (1 - phi x))
     : big_theta (fun n => T (INR n)) (fun n => ab_bound p G (INR n)).
   Proof.
-    destruct akra_bazzi_perturbed_bounds as [c5 [c6 [[h5 h6] hB]]].
+    destruct (akra_bazzi_perturbed_bounds hp hg hint hG hwin hphi h4a h4b) as [c5 [c6 [[h5 h6] hB]]].
     refine (Trunc_rec _ (archimedes x1)). intros [N hN].
     assert (pos : forall n, (N <= n)%nat
       -> prod (x1 ≤ INR n) (prod (0 < ab_bound p G (INR n)) (0 < T (INR n)))).
@@ -232,8 +241,7 @@ End Perturbed.
 
 (** Without perturbation, [h = 0] and [φ = 0], both conditions hold
     with equality: [(b x)^p = b^p x^p]. *)
-Example perturbed_unperturbed (b x p : R) (hb : 0 < b) (hx : 0 < x)
+Example perturbed_unperturbed `{lem : ExcludedMiddle} `{ua : Univalence}
+    (b x p : R) (hb : 0 < b) (hx : 0 < x)
   : Rpower b p * Rpower x p * (1 + 0) = Rpower (b * x + 0) p * (1 + 0).
 Proof. rewrite !Rplus_0_r, (Rpower_mult_base b x p hb hx). reflexivity. Qed.
-
-End Classical.

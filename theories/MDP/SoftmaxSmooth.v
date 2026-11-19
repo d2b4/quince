@@ -53,11 +53,6 @@ From Quince.MDP Require Import Pmf PmfExpectation Mdp BellmanResidual
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The ascent inequality *)
 
 Section Ascent.
@@ -84,16 +79,18 @@ Section Ascent.
 
   Local Notation softmax_dir := (SoftmaxDirection.softmax_dir t reward acts ne γ hγ0 hγ1 θ u).
 
-  Context (m B : R) (hu : forall x a, InList a (acts x) -> Rabs (u x a) ≤ m)
-    (hB : forall x, list_sum (list_map (fun a => u x a * u x a) (acts x)) ≤ B) (hmB : m * m ≤ B).
+  Context (m B : R) (hB : forall x, list_sum (list_map (fun a => u x a * u x a) (acts x)) ≤ B)
+    (hmB : m * m ≤ B).
 
-  Local Notation softmax_dir_abs
+  Local Notation softmax_dir_abs hu
     := (SoftmaxDirection.softmax_dir_abs t reward hr0 hr1 acts ne γ hγ0 hγ1 θ u m B hmB hu).
   Local Notation state_ascent
     := (SoftmaxDirection.state_ascent t reward hr0 hr1 acts ne γ hγ0 hγ1 θ u m B hB hmB).
 
   (** The discounted gradient term moves by at most [2 γ m² ι³]. *)
-  Lemma dir_shift (s : X) : - (2 * γ * (m * m) * (ι * ι * ι)) ≤ D' s softmax_dir - Dθ s softmax_dir.
+  Lemma dir_shift `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hu : forall x a, InList a (acts x) -> Rabs (u x a) ≤ m)
+      (s : X) : - (2 * γ * (m * m) * (ι * ι * ι)) ≤ D' s softmax_dir - Dθ s softmax_dir.
   Proof.
     assert (hg : 0 < 1 - γ) by linarith.
     pose proof (Rinv_pos _ hg) as hi.
@@ -112,7 +109,7 @@ Section Ascent.
       rewrite !pol_kernel_expect, <- list_sum_map_minus.
       apply list_sum_map_ext. intros a _. unfold Hq, W, rg. cbn. cring_paths. }
     assert (hW : forall y, Rabs (W y) ≤ m * ι * ι).
-    { intros y. unfold W. rewrite lv. exact (disc_expect_abs_bound _ _ _ _ _ _ _ _ softmax_dir_abs). }
+    { intros y. unfold W. rewrite lv. exact (disc_expect_abs_bound _ _ _ _ _ _ _ _ (softmax_dir_abs hu)). }
     assert (hH : forall x a, Rabs (Hq x a - softmax_dir x) ≤ γ * (m * ι * ι)).
     { intros x a. unfold Hq.
       rewrite pmf_expect_plus, pmf_expect_const, pmf_expect_scal.
@@ -136,7 +133,9 @@ Section Ascent.
   Qed.
 
   (** Mei et al.'s lemma 7, the ascent half, with the constant [4 ι³]. *)
-  Theorem softmax_ascent (s : X) : V s + Dθ s softmax_dir - 2 * B * (ι * ι * ι) ≤ V' s.
+  Theorem softmax_ascent `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hu : forall x a, InList a (acts x) -> Rabs (u x a) ≤ m)
+      (s : X) : V s + Dθ s softmax_dir - 2 * B * (ι * ι * ι) ≤ V' s.
   Proof.
     assert (hg : 0 < 1 - γ) by linarith.
     pose proof (Rinv_pos _ hg) as hi.
@@ -157,7 +156,7 @@ Section Ascent.
                   (fun x => ltac:(pose proof (state_ascent x); unfold Δ; linarith))) as h1.
     rewrite disc_expect_const, disc_expect_minus in h1.
     (* The second term. *)
-    pose proof (dir_shift s) as h2.
+    pose proof (dir_shift hu s) as h2.
     set (T := B * (ι * ι * ι)).
     assert (hT : 0 ≤ T).
     { apply Rmult_le_pos; [exact hB0 |].
@@ -186,5 +185,3 @@ Section Ascent.
   Qed.
 
 End Ascent.
-
-End Classical.

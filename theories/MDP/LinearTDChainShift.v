@@ -63,7 +63,7 @@ Section ChainShift.
     (alpha : nat -> R) (θ0 : Fin n -> R) (ha0 : forall k, 0 ≤ alpha k)
     (hmon : forall k, alpha (S k) ≤ alpha k) (ha1 : forall k, alpha k ≤ 1).
 
-  Local Notation HH := (td_H t hd hm hδ hδ1 d hst r γ φ θs).
+  Local Notation HH := (td_H t hd hm hδ hδ1 d r γ φ θs hst).
   Local Notation θ := (td_iter r γ φ (chain_pair s) alpha θ0).
   Local Notation V k z := (dot (fun i => θ k z i - θs i) (fun i => θ k z i - θs i)).
   Local Notation W := (td_chain_W t hd hm hδ hδ1 d hst r γ φ θs s alpha θ0).
@@ -82,8 +82,8 @@ Section ChainShift.
   Lemma td_chain_beta_nonneg (k : nat) : 0 ≤ β k.
   Proof.
     pose proof (td_K0_nonneg r γ φ θs) as k0. pose proof (td_K1_nonneg γ φ) as k1.
-    pose proof (td_KR_nonneg t hd hm hδ hδ1 d hst r γ φ θs) as kr.
-    pose proof (td_KH_nonneg t hd hm hδ hδ1 d hst r γ φ θs) as kh.
+    pose proof (td_KR_nonneg t hd hm hδ hδ1 d r γ φ θs hst) as kr.
+    pose proof (td_KH_nonneg t hd hm hδ hδ1 d r γ φ θs hst) as kh.
     pose proof (ha0 k) as a0. pose proof (ha0 (S k)) as a1. pose proof (hmon k) as am.
     unfold td_chain_beta.
     set (q0 := td_K0 r γ φ θs) in *. set (q1 := td_K1 γ φ) in *.
@@ -101,7 +101,7 @@ Section ChainShift.
   Proof.
     pose proof (td_H_bound t hd hm hδ hδ1 d hst r γ φ θs (θ k z) (s k z)) as hb.
     pose proof (dot_self_nonneg (fun i => θ k z i - θs i)) as v0.
-    pose proof (td_KH_nonneg t hd hm hδ hδ1 d hst r γ φ θs) as kh0.
+    pose proof (td_KH_nonneg t hd hm hδ hδ1 d r γ φ θs hst) as kh0.
     pose proof (ha0 k) as a0. pose proof (hsmall k) as hk.
     unfold td_chain_U, td_chain_W.
     set (h := HH (θ k z) (s k z)) in *. set (v := V k z) in *. set (a := alpha k) in *.
@@ -133,22 +133,22 @@ Section ChainShift.
 
   #[local] Instance td_chain_U_integrable (k : nat) : IsIntegrable mu (U k).
   Proof.
-    pose proof (td_chain_H_integrable t hd hm hδ hδ1 d hst r γ φ θs P F s hs alpha θ0 ha0 k).
+    pose proof (td_chain_H_integrable t hd hm hδ hδ1 d r γ φ θs P F s alpha θ0 ha0 hst hs k).
     unfold td_chain_U, td_chain_W. exact _.
   Qed.
 
   Lemma td_chain_V_adapted (k : nat) : @IsMeasurableMap Ω R (F k) _ (fun z => V k z).
   Proof.
     exact (@measurable_td_dist _ _ Ω (F k) (filtration_sigma k) n (fun z => θ k z)
-             (chain_iter_measurable r γ φ F s hs alpha θ0 k) θs).
+             (chain_iter_measurable r γ φ F s alpha θ0 hs k) θs).
   Qed.
 
   Lemma td_chain_U_adapted (k : nat) : @IsMeasurableMap Ω R (F k) _ (U k).
   Proof.
     pose proof (@measurable_select Ω (F k) (filtration_sigma k) _ _ X _ (s k) (hs k)
                   (fun x z => HH (θ k z) x)
-                  (fun x => @measurable_td_H _ _ Ω (F k) (filtration_sigma k) X _ t m δ ν hd hm hδ hδ1 d hst
-                              r γ n φ θs (fun z => θ k z) (chain_iter_measurable r γ φ F s hs alpha θ0 k) x))
+                  (fun x => @measurable_td_H Ω (F k) (filtration_sigma k) X _ t m δ ν hd hm hδ hδ1 d r γ n
+                              φ θs (fun z => θ k z) _ _ hst (chain_iter_measurable r γ φ F s alpha θ0 hs k) x))
       as mH.
     exact (@measurable_real_plus _ _ Ω (F k) (filtration_sigma k) (W k) (fun _ => 2 * KH * alpha k)
              (@measurable_real_plus _ _ Ω (F k) (filtration_sigma k) (fun z => V k z)
@@ -174,7 +174,7 @@ Section ChainShift.
                 : sint mu A (W (S k))
                   ≤ sint mu A (fun z => W k z - 2 * alpha k * ((1 - γ) * c) * V k z + b * (1 + V k z)))
       as h.
-    pose proof (td_chain_H_integrable t hd hm hδ hδ1 d hst r γ φ θs P F s hs alpha θ0 ha0).
+    pose proof (td_chain_H_integrable t hd hm hδ hδ1 d r γ φ θs P F s alpha θ0 ha0 hst hs).
     set (f := fun z => W k z - 2 * alpha k * ((1 - γ) * c) * V k z + b * (1 + V k z)) in *.
     set (e := 2 * KH * alpha (S k)).
     assert (iW : IsIntegrable mu (W (S k))) by (unfold td_chain_W; exact _).
@@ -190,7 +190,7 @@ Section ChainShift.
       refine (integral_mono mu _ _ (fun z => Rmult_le_compat_r _ _ _ (rind_nonneg A z) _)).
       pose proof (dot_self_nonneg (fun i => θ k z i - θs i)) as v0.
       pose proof (Rmult_le_compat_r _ _ _ v0 hb) as q1.
-      pose proof (td_KH_nonneg t hd hm hδ hδ1 d hst r γ φ θs) as kh0.
+      pose proof (td_KH_nonneg t hd hm hδ hδ1 d r γ φ θs hst) as kh0.
       pose proof (Rmult_le_compat_l _ _ _ kh0 (hmon k)) as q2.
       unfold f, e, td_chain_U.
       set (v := V k z) in *. set (w := W k z). set (κ := (1 - γ) * c) in *.

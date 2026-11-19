@@ -189,9 +189,9 @@ Section Truncation.
     : ae (pmeasure P) (fun x => Un_cv (fun n => W n x) 0).
   Proof.
     refine (random_bound_lim (fun k => _)).
-    exact (tsitsiklis_lemma1 P F (trunc_process k) (trunc_noise k) alpha beta (hw := islp_trunc_noise k) m0
-             (measurable_trunc_noise k) ma mb ha0 ha1 hb0 hb1 (trunc_cond_exp k) (INR k; INR_nonneg k)
-             (trunc_moment k) ha (fun n x => idpath) A hA).
+    exact (tsitsiklis_lemma1 P F (trunc_process k) (trunc_noise k) alpha beta (INR k; INR_nonneg k)
+             (fun n x => idpath) (hw := islp_trunc_noise k) m0 (measurable_trunc_noise k) ma mb ha0 ha1
+             hb0 hb1 (trunc_cond_exp k) (trunc_moment k) ha A hA).
   Qed.
 
   (** With the tails of [Σ βₙ²] from [N] on bounded almost surely. *)
@@ -202,8 +202,8 @@ Section Truncation.
   Proof.
     refine (random_bound_lim (fun k => _)).
     exact (tsitsiklis_lemma1_uniform P F (trunc_process k) (trunc_noise k) alpha beta
-             (hw := islp_trunc_noise k) m0 (measurable_trunc_noise k) ma mb ha0 ha1 hb0 hb1 (trunc_cond_exp k)
-             (INR k; INR_nonneg k) (trunc_moment k) ha (fun n x => idpath) eps N hT).
+             (INR k; INR_nonneg k) (fun n x => idpath) (hw := islp_trunc_noise k) m0 (measurable_trunc_noise k)
+             ma mb ha0 ha1 hb0 hb1 (trunc_cond_exp k) (trunc_moment k) ha eps N hT).
   Qed.
 
   (** * 3. Examples *)

@@ -104,7 +104,7 @@ Section VariationalEquation.
       (hPsi : forall v, solves_ivp A a b v (Psi v)) (v : V) (t : R) (t1 : a ≤ t) (t2 : t ≤ b)
     : nV (Psi v t) ≤ nV v * exp (of_nat n * K * (t - a)).
   Proof.
-    pose proof (lipschitz_dependence a b hab A cA K K0 (linfield_lipschitz A hA K hK) v 0 (Psi v) (Psi 0)
+    pose proof (lipschitz_dependence a b hab A K K0 v 0 (Psi v) (Psi 0) cA (linfield_lipschitz A hA K hK)
                   (hPsi v) (hPsi 0) t t1 t2) as k.
     assert (z : Psi 0 t = 0).
     { pose proof (@modulehom_scalar _ _ _ _ _ _ _ _ (variational_hom A hA cA K K0 hK hPsi t t1 t2) 0 0) as e. cbn beta in e.

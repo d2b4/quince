@@ -77,7 +77,7 @@ Section Step.
       transitivity (η * η * (sqrt (G θ) * sqrt (G θ))); [cring_paths |].
       rewrite (sqrt_sqrt _ hG). reflexivity. }
     pose proof (fun s => softmax_ascent t reward hr0 hr1 acts ne γ hγ0 hγ1 θ u
-                  (η * sqrt (G θ)) (η * η * G θ) hu hB hmB s) as h.
+                  (η * sqrt (G θ)) (η * η * G θ) hB hmB hu s) as h.
     pose proof (fsum_le _ _ (fun s => Rmult_le_compat_l _ _ _ (hμ0 s) (h s))) as k.
     unfold softmax_objective.
     change (fun s a => θ s a + u s a) with (softmax_update η θ) in k.

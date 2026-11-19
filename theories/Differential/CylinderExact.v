@@ -34,23 +34,19 @@ From Quince.Differential Require Import Forms ExtDeriv FormPartials Pullback Cha
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Along the segment *)
 
 Section Segment.
 
-  Context `{Funext} {n k : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
-    (eta : form n.+1 k) (he : IsSmoothFormOn (cyl_over U) eta).
+  Context `{Funext} {n k : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U) (eta : form n.+1 k).
 
-  Local Notation D := (fun i => form_family (cyl_over U) (isopenvec_cyl_over U oU) eta (snd he) [i]).
+  Local Notation D he := (fun i => form_family (cyl_over U) (isopenvec_cyl_over U oU) eta (snd he) [i]).
 
   (** Along the segment over [x], [η]'s coefficient has derivative [∂ₜ η]. *)
-  Lemma cyl_last_deriv (x : fvec (R := R) n) (ux : U x) (u : Fin k -> fvec (R := R) n.+1) (t : R)
-    : derivable_pt_lim (fun s => eta (cyl_point x s) u) t (D (inr tt) (cyl_point x t) u).
+  Lemma cyl_last_deriv `{lem : ExcludedMiddle} `{ua : Univalence}
+      (he : IsSmoothFormOn (cyl_over U) eta)
+      (x : fvec (R := R) n) (ux : U x) (u : Fin k -> fvec (R := R) n.+1) (t : R)
+    : derivable_pt_lim (fun s => eta (cyl_point x s) u) t ((D he) (inr tt) (cyl_point x t) u).
   Proof.
     set (q := cyl_point x t).
     pose proof (isformderivon_form_family (cyl_over U) (isopenvec_cyl_over U oU) eta he q ux u
@@ -64,17 +60,19 @@ Section Segment.
                     (derivable_pt_lim_const t t)) as e.
       refine (transport (derivable_pt_lim _ t) _ e). cring_paths. }
     assert (hg : derivable_pt_lim (fun s => eta (q + scalar s (fbasis n.+1 (inr tt))) u) (t - t)
-                   (D (inr tt) q u)).
+                   ((D he) (inr tt) q u)).
     { refine (transport (fun z => derivable_pt_lim _ z _) _ r). cring_paths. }
     pose proof (derivable_pt_lim_comp _ _ t _ _ hf hg) as e.
     refine (transport (fun F => derivable_pt_lim F t _) (path_forall _ _ (fun s => _))
               (transport (derivable_pt_lim _ t) _ e)).
     - cbn beta. rewrite <- key. reflexivity.
-    - change (D (inr tt) q u * 1 = D (inr tt) q u). cring_paths.
+    - change ((D he) (inr tt) q u * 1 = (D he) (inr tt) q u). cring_paths.
   Qed.
 
-  Lemma cyl_last_integrable (x : fvec (R := R) n) (ux : U x) (u : Fin k -> fvec (R := R) n.+1)
-    : Riemann_integrable (fun t => D (inr tt) (cyl_point x t) u) 0 1.
+  Lemma cyl_last_integrable `{lem : ExcludedMiddle} `{ua : Univalence}
+      (he : IsSmoothFormOn (cyl_over U) eta)
+      (x : fvec (R := R) n) (ux : U x) (u : Fin k -> fvec (R := R) n.+1)
+    : Riemann_integrable (fun t => (D he) (inr tt) (cyl_point x t) u) 0 1.
   Proof.
     refine (cyl_integrable U _ (fun z uz => _) x ux).
     exact (continuous_at_vec_coord (cyl_gradient U oU (fun y => eta y u) (snd he u)) z (inr tt)
@@ -82,14 +80,16 @@ Section Segment.
   Qed.
 
   (** The fundamental theorem along the segment. *)
-  Lemma cyl_ftc (x : fvec (R := R) n) (ux : U x) (u : Fin k -> fvec (R := R) n.+1)
-    : is_integral (fun t => D (inr tt) (cyl_point x t) u) 0 1
+  Lemma cyl_ftc `{lem : ExcludedMiddle} `{ua : Univalence}
+      (he : IsSmoothFormOn (cyl_over U) eta)
+      (x : fvec (R := R) n) (ux : U x) (u : Fin k -> fvec (R := R) n.+1)
+    : is_integral (fun t => (D he) (inr tt) (cyl_point x t) u) 0 1
         (eta (cyl_point x 1) u - eta (cyl_point x 0) u).
   Proof.
-    pose proof (cyl_last_integrable x ux u) as p.
+    pose proof (cyl_last_integrable he x ux u) as p.
     refine (transport (is_integral _ 0 1) _ (RiemannInt_is_integral _ 0 1 p)).
     exact (FTC_Riemann (fun s => eta (cyl_point x s) u) _ 0 1 p
-             (fun t _ _ => cyl_last_deriv x ux u t)).
+             (fun t _ _ => (cyl_last_deriv he) x ux u t)).
   Qed.
 
 End Segment.
@@ -104,7 +104,8 @@ Section Exact.
 
   (** Closedness in degree [k + 1]: [∂ₜ η] on [v] in [Rⁿ] is the sum of the
       partials along [Rⁿ] with [∂/∂t] put in the first slot. *)
-  Lemma cyl_closed_identity {k : nat} (eta : form n.+1 k.+1) (he : IsSmoothFormOn (cyl_over U) eta)
+  Lemma cyl_closed_identity `{lem : ExcludedMiddle} `{ua : Univalence}
+      {k : nat} (eta : form n.+1 k.+1) (he : IsSmoothFormOn (cyl_over U) eta)
     (ce : IsClosedOn (cyl_over U) eta) (z : fvec (R := R) n.+1) (uz : cyl_over U z)
     (v : Fin k.+1 -> fvec (R := R) n)
     : form_family (cyl_over U) oC eta (snd he) [inr tt] z (fun i => matrix_apply cyl_jacobian (v i))
@@ -138,7 +139,8 @@ Section Exact.
 
   (** [d (κ η) = ins₁* η - ins₀* η] for a closed [η], whichever [κ η] and whichever
       first partials of it are given. *)
-  Theorem cylinder_op_deriv {k : nat} (eta : form n.+1 k.+1) (he : IsSmoothFormOn (cyl_over U) eta)
+  Theorem cylinder_op_deriv `{lem : ExcludedMiddle} `{ua : Univalence}
+      {k : nat} (eta : form n.+1 k.+1) (he : IsSmoothFormOn (cyl_over U) eta)
     (ce : IsClosedOn (cyl_over U) eta) (kap : form n k) (hk : IsCylinderOp U eta kap)
     (Dk : Fin n -> form n k) (hD : IsFormDerivOn U kap Dk) (x : fvec (R := R) n) (ux : U x)
     : ext_deriv Dk x
@@ -180,7 +182,8 @@ Section Exact.
     intros t _ _. exact (cyl_closed_identity eta he ce (cyl_point x t) ux v)^.
   Qed.
 
-  Theorem cylinder_exact {k : nat} (eta : form n.+1 k) (he : IsSmoothFormOn (cyl_over U) eta)
+  Theorem cylinder_exact `{lem : ExcludedMiddle} `{ua : Univalence}
+      {k : nat} (eta : form n.+1 k) (he : IsSmoothFormOn (cyl_over U) eta)
     (ce : IsClosedOn (cyl_over U) eta)
     : IsExactOn U (form_sub (pullback (fun x => cyl_point x 1) (fun _ => cyl_jacobian) eta)
                     (pullback (fun x => cyl_point x 0) (fun _ => cyl_jacobian) eta)).
@@ -206,5 +209,3 @@ Section Exact.
   Qed.
 
 End Exact.
-
-End Classical.

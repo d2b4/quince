@@ -32,77 +32,86 @@ From Quince.Differential Require Import Chart Atlas SmoothMap Tangent ManifoldFo
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section PullbackMap.
 
-  Context `{PropResizing} {M N : Type} `{IsTopology M}
-    `{!IsHausdorff M} `{IsTopology N} `{!IsHausdorff N} {n m : nat} {I J : Type}
-    (Uc : I -> M -> HProp) (phi : I -> M -> fvec (R := R) n) (psi : I -> fvec (R := R) n -> M)
-    (Vc : I -> fvec (R := R) n -> HProp) `{AM : !IsSmoothAtlas Uc phi psi Vc}
-    (Uc' : J -> N -> HProp) (phi' : J -> N -> fvec (R := R) m) (psi' : J -> fvec (R := R) m -> N)
-    (Vc' : J -> fvec (R := R) m -> HProp) `{AN : !IsSmoothAtlas Uc' phi' psi' Vc'}
-    (F : M -> N) (hF : IsSmoothMap psi Vc Uc' phi' F).
+  Context `{PropResizing} {M N : Type} `{IsTopology M} `{!IsHausdorff M} `{IsTopology N} `{!IsHausdorff N}
+    {n m : nat} {I J : Type} (Uc : I -> M -> HProp) (phi : I -> M -> fvec (R := R) n)
+    (psi : I -> fvec (R := R) n -> M) (Vc : I -> fvec (R := R) n -> HProp) (Uc' : J -> N -> HProp)
+    (phi' : J -> N -> fvec (R := R) m) (psi' : J -> fvec (R := R) m -> N)
+    (Vc' : J -> fvec (R := R) m -> HProp) (F : M -> N).
 
   #[local] Existing Instances plus_tangent scalar_tangent.
 
-  Local Notation pb := (mform_pullback Uc phi psi Vc Uc' phi' psi' Vc' F hF).
+  Local Notation pb hF := (mform_pullback Uc phi psi Vc Uc' phi' psi' Vc' F hF).
 
   (** * 1. Pullback of closed and exact forms *)
 
-  Lemma issmoothmform_pullback {k : nat} (w : manifold_form psi' Vc' k)
-    (hw : IsSmoothMForm Uc' phi' psi' Vc' w) : IsSmoothMForm Uc phi psi Vc (pb w).
+  Lemma issmoothmform_pullback `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{AM : !IsSmoothAtlas Uc phi psi Vc} `{AN : !IsSmoothAtlas Uc' phi' psi' Vc'}
+      (hF : IsSmoothMap psi Vc Uc' phi' F) {k : nat} (w : manifold_form psi' Vc' k)
+    (hw : IsSmoothMForm Uc' phi' psi' Vc' w) : IsSmoothMForm Uc phi psi Vc ((pb hF) w).
   Proof.
     exact (ismanifoldform_pullback Uc phi psi Vc Uc' phi' psi' Vc' F hF w (fst hw),
            issmoothform_pullback Uc phi psi Vc Uc' phi' psi' Vc' F hF w (fst hw) (snd hw)).
   Qed.
 
-  Theorem ismclosed_pullback {k : nat} (w : manifold_form psi' Vc' k)
+  Theorem ismclosed_pullback `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{AM : !IsSmoothAtlas Uc phi psi Vc} `{AN : !IsSmoothAtlas Uc' phi' psi' Vc'}
+      (hF : IsSmoothMap psi Vc Uc' phi' F) {k : nat} (w : manifold_form psi' Vc' k)
     (hw : IsSmoothMForm Uc' phi' psi' Vc' w) (cw : IsMClosed Uc' phi' psi' Vc' w)
-    : IsMClosed Uc phi psi Vc (pb w).
+    : IsMClosed Uc phi psi Vc ((pb hF) w).
   Proof.
     intros hpw hps p X.
     refine (mform_d_pullback Uc phi psi Vc Uc' phi' psi' Vc' F hF w (fst hw) (snd hw) hpw hps p X @ _).
     exact (cw (fst hw) (snd hw) (F p) _).
   Qed.
 
-  Theorem ismexact_pullback {k : nat} (w : manifold_form psi' Vc' k)
-    (he : IsMExact Uc' phi' psi' Vc' w) : IsMExact Uc phi psi Vc (pb w).
+  Theorem ismexact_pullback `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{AM : !IsSmoothAtlas Uc phi psi Vc} `{AN : !IsSmoothAtlas Uc' phi' psi' Vc'}
+      (hF : IsSmoothMap psi Vc Uc' phi' F) {k : nat} (w : manifold_form psi' Vc' k)
+    (he : IsMExact Uc' phi' psi' Vc' w) : IsMExact Uc phi psi Vc ((pb hF) w).
   Proof.
     destruct k as [|k].
     - intros p v. exact (he (F p) _).
     - cbn in he. strip_truncations. destruct he as [eta [h e]].
-      refine (tr (pb eta; (issmoothmform_pullback eta h; fun p X => _))).
+      refine (tr ((pb hF) eta; (issmoothmform_pullback hF eta h; fun p X => _))).
       refine (mform_d_pullback Uc phi psi Vc Uc' phi' psi' Vc' F hF eta (fst h) (snd h) _ _ p X @ _).
       exact (e (F p) _).
   Qed.
 
   (** * 2. The map on classes *)
 
-  Definition mclosed_pullback {k : nat} (a : mclosed_form Uc' phi' psi' Vc' k)
+  Definition mclosed_pullback `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{AM : !IsSmoothAtlas Uc phi psi Vc} `{AN : !IsSmoothAtlas Uc' phi' psi' Vc'}
+      (hF : IsSmoothMap psi Vc Uc' phi' F) {k : nat} (a : mclosed_form Uc' phi' psi' Vc' k)
     : mclosed_form Uc phi psi Vc k
-    := (pb a.1; (issmoothmform_pullback a.1 (fst a.2), ismclosed_pullback a.1 (fst a.2) (snd a.2))).
+    := ((pb hF) a.1; (issmoothmform_pullback hF a.1 (fst a.2), (ismclosed_pullback hF) a.1 (fst a.2) (snd a.2))).
 
-  Definition mderham_pullback (k : nat)
+  Definition mderham_pullback `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{AM : !IsSmoothAtlas Uc phi psi Vc} `{AN : !IsSmoothAtlas Uc' phi' psi' Vc'}
+      (hF : IsSmoothMap psi Vc Uc' phi' F) (k : nat)
     : mderham Uc' phi' psi' Vc' k -> mderham Uc phi psi Vc k
-    := Quotient_rec _ _ (fun a => class_of _ (mclosed_pullback a))
-         (fun a b h => qglue (ismexact_pullback (mform_sub psi' Vc' a.1 b.1) h)).
+    := Quotient_rec _ _ (fun a => class_of _ (mclosed_pullback hF a))
+         (fun a b h => qglue (ismexact_pullback hF (mform_sub psi' Vc' a.1 b.1) h)).
 
-  Example mclosed_pullback_at {k : nat} (a : mclosed_form Uc' phi' psi' Vc' k) (p : M)
+  Example mclosed_pullback_at `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{AM : !IsSmoothAtlas Uc phi psi Vc} `{AN : !IsSmoothAtlas Uc' phi' psi' Vc'}
+      (hF : IsSmoothMap psi Vc Uc' phi' F) {k : nat} (a : mclosed_form Uc' phi' psi' Vc' k) (p : M)
     (v : Fin k -> tangent_space psi Vc p)
-    : (mclosed_pullback a).1 p v = pb a.1 p v
+    : (mclosed_pullback hF a).1 p v = (pb hF) a.1 p v
     := idpath.
 
-  Example mderham_pullback_class {k : nat} (a : mclosed_form Uc' phi' psi' Vc' k)
-    : mderham_pullback k (class_of _ a) = class_of _ (mclosed_pullback a)
+  Example mderham_pullback_class `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{AM : !IsSmoothAtlas Uc phi psi Vc} `{AN : !IsSmoothAtlas Uc' phi' psi' Vc'}
+      (hF : IsSmoothMap psi Vc Uc' phi' F) {k : nat} (a : mclosed_form Uc' phi' psi' Vc' k)
+    : mderham_pullback hF k (class_of _ a) = class_of _ (mclosed_pullback hF a)
     := idpath.
 
   (** A constant pulls back to the same constant. *)
-  Theorem mderham_pullback_const (c : R)
-    : mderham_pullback 0 (class_of _ (mclosed_const Uc' phi' psi' Vc' c))
+  Theorem mderham_pullback_const `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{AM : !IsSmoothAtlas Uc phi psi Vc} `{AN : !IsSmoothAtlas Uc' phi' psi' Vc'}
+      (hF : IsSmoothMap psi Vc Uc' phi' F) (c : R)
+    : mderham_pullback hF 0 (class_of _ (mclosed_const Uc' phi' psi' Vc' c))
       = class_of _ (mclosed_const Uc phi psi Vc c).
   Proof.
     refine (qglue _). intros p v. change (c - c = 0). cring_paths.
@@ -114,19 +123,17 @@ End PullbackMap.
 
 Section Functor.
 
-  Context `{PropResizing} {M N P : Type} `{IsTopology M}
-    `{!IsHausdorff M} `{IsTopology N} `{!IsHausdorff N} `{IsTopology P} `{!IsHausdorff P}
-    {n m l : nat} {I J L : Type}
+  Context `{PropResizing} {M N P : Type} `{IsTopology M} `{!IsHausdorff M} `{IsTopology N}
+    `{!IsHausdorff N} `{IsTopology P} `{!IsHausdorff P} {n m l : nat} {I J L : Type}
     (Uc : I -> M -> HProp) (phi : I -> M -> fvec (R := R) n) (psi : I -> fvec (R := R) n -> M)
-    (Vc : I -> fvec (R := R) n -> HProp) `{AM : !IsSmoothAtlas Uc phi psi Vc}
-    (Uc' : J -> N -> HProp) (phi' : J -> N -> fvec (R := R) m) (psi' : J -> fvec (R := R) m -> N)
-    (Vc' : J -> fvec (R := R) m -> HProp) `{AN : !IsSmoothAtlas Uc' phi' psi' Vc'}
-    (Uc'' : L -> P -> HProp) (phi'' : L -> P -> fvec (R := R) l)
-    (psi'' : L -> fvec (R := R) l -> P) (Vc'' : L -> fvec (R := R) l -> HProp)
-    `{AP : !IsSmoothAtlas Uc'' phi'' psi'' Vc''}.
+    (Vc : I -> fvec (R := R) n -> HProp) (Uc' : J -> N -> HProp) (phi' : J -> N -> fvec (R := R) m)
+    (psi' : J -> fvec (R := R) m -> N) (Vc' : J -> fvec (R := R) m -> HProp)
+    (Uc'' : L -> P -> HProp) (phi'' : L -> P -> fvec (R := R) l) (psi'' : L -> fvec (R := R) l -> P)
+    (Vc'' : L -> fvec (R := R) l -> HProp).
 
   (** The identity induces the identity. *)
-  Theorem mderham_pullback_idmap (hid : IsSmoothMap psi Vc Uc phi idmap) (k : nat)
+  Theorem mderham_pullback_idmap `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{AM : !IsSmoothAtlas Uc phi psi Vc} (hid : IsSmoothMap psi Vc Uc phi idmap) (k : nat)
     (c : mderham Uc phi psi Vc k)
     : mderham_pullback Uc phi psi Vc Uc phi psi Vc idmap hid k c = c.
   Proof.
@@ -138,7 +145,9 @@ Section Functor.
   Qed.
 
   (** Contravariant: [(G ∘ F)* = F* ∘ G*]. *)
-  Theorem mderham_pullback_compose (F : M -> N) (G : N -> P)
+  Theorem mderham_pullback_compose `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{AM : !IsSmoothAtlas Uc phi psi Vc} `{AN : !IsSmoothAtlas Uc' phi' psi' Vc'}
+      `{AP : !IsSmoothAtlas Uc'' phi'' psi'' Vc''} (F : M -> N) (G : N -> P)
     (hF : IsSmoothMap psi Vc Uc' phi' F) (hG : IsSmoothMap psi' Vc' Uc'' phi'' G)
     (hGF : IsSmoothMap psi Vc Uc'' phi'' (fun x => G (F x))) (k : nat)
     (c : mderham Uc'' phi'' psi'' Vc'' k)
@@ -157,5 +166,3 @@ Section Functor.
   Qed.
 
 End Functor.
-
-End Classical.

@@ -121,7 +121,7 @@ Section StokesReading.
       pose proof (fst (fst (heine_borel_euclid n.+1 C) (compact_euclid C cC))) as cl.
       pose proof (snd (isopenvec_iff_open _) cl x nc) as b.
       strip_truncations. destruct b as [r [pr hr]].
-      exact (half_ext_deriv_vanish A oA a ha x ax r pr
+      exact (half_ext_deriv_vanish A a oA ha x ax r pr
                (fun h u hh ah => hz _ u ah (hr h hh)) v).
     Qed.
 
@@ -131,7 +131,7 @@ Section StokesReading.
     Proof.
       refine (integrable_half_compact A oA _ _ C cC sC
                 (fun x ax nc => half_ext_deriv_off_compact x ax nc etop)).
-      intros y ay. refine (Trunc_functor (-1) _ (issmoothhalfreading_half_ext_deriv A oA a ha y ay)).
+      intros y ay. refine (Trunc_functor (-1) _ (issmoothhalfreading_half_ext_deriv A a oA ha y ay)).
       intros [W [F [[oW wy] [[_ sF] eF]]]].
       exact (W; (fun z => F z etop; ((oW, wy), (sF etop, fun z wz az => eF z etop wz az)))).
     Qed.
@@ -214,7 +214,7 @@ Section StokesReading.
     unfold StokesReading.
     assert (e1 : (fun x => rind (half_interior A) x * half_ext_deriv A oA a ha x etop) = fun _ => 0).
     { apply path_forall; intro x. destruct (LEM (half_interior A x) _) as [ix | nx].
-      - rewrite (half_ext_deriv_vanish A oA a ha x (fst ix) 1 Rlt_0_1
+      - rewrite (half_ext_deriv_vanish A a oA ha x (fst ix) 1 Rlt_0_1
                    (fun h u _ ah => hz _ u ah) etop). cring_paths.
       - rewrite (rind_out (half_interior A) x nx). cring_paths. }
     assert (e2 : (fun t => rind slice t * a (fprepend 0 t) ebdy) = fun _ => 0).
@@ -250,7 +250,7 @@ Section StokesReading.
   Proof.
     unfold StokesReading.
     rewrite <- (integral_half_interior A (fst oA)).
-    exact (stokes_half_chart A oA a _ (ishalfextderiv_half_ext_deriv A oA a ha) W oW F
+    exact (stokes_half_chart A oA a _ (ishalfextderiv_half_ext_deriv A a oA ha) W oW F
              (form_family W oW F sF) hF (isformpartialson_form_family W oW F sF 1) hFa c s r hsr
              hW hV hsupp).
   Qed.

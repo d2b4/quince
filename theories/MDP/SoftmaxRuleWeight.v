@@ -94,7 +94,7 @@ Section RuleWeight.
   Local Notation th k := (softmax_iter t reward acts ne γ hγ0 hγ1 μ θ1 k).
   Local Notation p k := (softmax_weight acts (th k)).
   Local Notation Al := (adv_lim t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 η hη0 θ1 hμ1 hη1).
-  Local Notation ind := (adv_zero_ind t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 η hη0 hη1 θ1).
+  Local Notation ind := (adv_zero_ind t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 η hη0 θ1 hμ1 hη1).
 
   (** * 1. Actions of limit advantage 0 *)
 
@@ -118,14 +118,14 @@ Section RuleWeight.
   Proof.
     pose proof (list_length_ge_one (acts x) (ne x)) as hn.
     pose proof (Rhalf_pos _ Rlt_0_1) as h2.
-    refine (Trunc_functor (-1) _ (zero_share_lim t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 η
-        hη0 hη1 θ1
+    refine (Trunc_functor (-1) _ (zero_share_lim t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 η hη0
+        θ1 hμ1 hη1
                                     x (hμ x) _ h2)).
     intros [K hK]. exists K. intros k hk.
     pose proof (fst (Rdist_lt_bounds _ _ _ (hK k hk))) as b.
     assert (hl : forall a, InList a (acts x) -> ind x a * p k x a ≤ p k x (σ x)).
-    { intros a i. destruct (adv_zero_cases t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 η hη0
-        hη1 θ1 x a)
+    { intros a i. destruct (adv_zero_cases t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 η hη0 θ1
+        hμ1 hη1 x a)
         as [[e z] | [e _]]; rewrite e.
       - destruct (adv_zero_rule x a i z). refine (Rle_rewrite_l _ (Rle_refl _)). cring_paths.
       - assert (e0 : 0 * p k x a = 0) by cring_paths. rewrite e0.

@@ -169,7 +169,7 @@ Section Mdp.
   Proof.
     pose proof (softmax_ascent t r' (fun s a y => ltac:(pose proof (hr1 s a y); linarith))
                   (fun s a y => ltac:(pose proof (hr0 s a y); linarith)) acts ne γ hγ0 hγ1 θ u
-                  m B hu hB hmB s) as h.
+                  m B hB hmB hu s) as h.
     rewrite !pol_value_reflect in h.
     assert (e : Dθ s (dir r') = - Dθ s (dir reward)).
     { assert (e0 : forall x, dir r' x = -1 * dir reward x)
@@ -183,7 +183,7 @@ Section Mdp.
       (hu : forall x a, InList a (acts x) -> Rabs (u x a) ≤ m) (s : X)
     : Rabs (V' s - V s - Dθ s (dir reward)) ≤ 2 * B * (ι * ι * ι).
   Proof.
-    pose proof (softmax_ascent t reward hr0 hr1 acts ne γ hγ0 hγ1 θ u m B hu hB hmB s) as h1.
+    pose proof (softmax_ascent t reward hr0 hr1 acts ne γ hγ0 hγ1 θ u m B hB hmB hu s) as h1.
     pose proof (softmax_descent hu s) as h2.
     apply Rabs_le; linarith.
   Qed.

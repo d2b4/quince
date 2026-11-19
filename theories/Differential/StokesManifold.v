@@ -227,7 +227,7 @@ Section StokesManifold.
   Proof.
     intros hw hs hc ho.
     refine (half_integral_vanish Uc phi psi Vc (d w hs) _ _ _ ho
-              (fun i y v vy => half_ext_deriv_vanish (Vc i) (oV i) (w i) (hs i) y vy 1 Rlt_0_1
+              (fun i y v vy => half_ext_deriv_vanish (Vc i) (w i) (oV i) (hs i) y vy 1 Rlt_0_1
                                  (fun h v' _ a => hz i _ v' a) v) @ _).
     refine ((manifold_integral_eq bdom chi theta cod _ _ _ _ _ nil
                (fun _ e => Empty_rec e, fun p v => _))^).

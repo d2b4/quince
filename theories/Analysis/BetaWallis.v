@@ -161,14 +161,14 @@ Proof.
   assert (h21 : / 2 < (1 : R)) by linarith.
   refine (RiemannInt_subst_on (fun x => / 2 * beta_integrand q p x) (fun t => sin t * sin t)
             (fun t => cos t * sin t + sin t * cos t) (wallis p q) c (pi / 4) (sin c * sin c) (/ 2)
-            hhalf _ _ _ _ _ c4 (sin c * sin c) (/ 2) idpath sin_sq_quarter hhalf pr qr).
+            hhalf _ _ _ c4 _ _ (sin c * sin c) (/ 2) idpath sin_sq_quarter hhalf pr qr).
+  - intros t h1 h3. exact (sin_sq_mono c t ltac:(linarith) h1 ltac:(linarith)).
+  - intros t h1 h3. rewrite <- sin_sq_quarter. exact (sin_sq_mono t (pi / 4) ltac:(linarith) h3 b).
+  - intros t h1 h3. exact (wallis_sin_sq p q t ltac:(linarith) ltac:(linarith)).
   - intros x h1 h3. refine (continuity_pt_mult _ _ x (continuity_pt_const _ x) _).
     refine (continuity_beta_integrand q p x _ _); linarith.
   - intros t h1 h3.
     exact (derivable_pt_lim_mult sin sin t _ _ (derivable_pt_lim_sin t) (derivable_pt_lim_sin t)).
-  - intros t h1 h3. exact (sin_sq_mono c t ltac:(linarith) h1 ltac:(linarith)).
-  - intros t h1 h3. rewrite <- sin_sq_quarter. exact (sin_sq_mono t (pi / 4) ltac:(linarith) h3 b).
-  - intros t h1 h3. exact (wallis_sin_sq p q t ltac:(linarith) ltac:(linarith)).
 Qed.
 
 (** [∫₀^(π/4) cos^(2p-1) θ sin^(2q-1) θ dθ] is half the head at [q, p]. *)
@@ -216,15 +216,15 @@ Proof.
   pose proof (RiemannInt_subst_on_rev (fun x => / 2 * beta_integrand p q x)
                 (fun t => cos t * cos t) (fun t => - sin t * cos t + cos t * - sin t)
                 (fun t => - wallis p q t) (pi / 4) b (cos b * cos b) (/ 2) hhalf
-                (fun x h1 h3 => continuity_pt_mult _ _ x (continuity_pt_const _ x)
-                                  (continuity_beta_integrand p q x ltac:(linarith) ltac:(linarith)))
-                (fun t h1 h3 => derivable_pt_lim_mult cos cos t _ _ (derivable_pt_lim_cos t)
-                                  (derivable_pt_lim_cos t))
                 (fun t h1 h3 => cos_sq_anti t b ltac:(linarith) h3 hb)
                 (fun t h1 h3 => Rle_rewrite_r cos_sq_quarter
                                   (cos_sq_anti (pi / 4) t ltac:(linarith) h1 ltac:(linarith)))
                 (fun t h1 h3 => wallis_cos_sq p q t ltac:(linarith) ltac:(linarith))
-                b4 (/ 2) (cos b * cos b) cos_sq_quarter idpath hhalf pn qr) as e.
+                b4
+                (fun x h1 h3 => continuity_pt_mult _ _ x (continuity_pt_const _ x)
+                                  (continuity_beta_integrand p q x ltac:(linarith) ltac:(linarith)))
+                (fun t h1 h3 => derivable_pt_lim_mult cos cos t _ _ (derivable_pt_lim_cos t)
+                                  (derivable_pt_lim_cos t)) (/ 2) (cos b * cos b) cos_sq_quarter idpath hhalf pn qr) as e.
   rewrite (RiemannInt_opp (wallis p q) (pi / 4) b pr pn) in e.
   rewrite <- (Ropp_involutive (RiemannInt (wallis p q) (pi / 4) b pr)), e.
   exact (Ropp_involutive _).

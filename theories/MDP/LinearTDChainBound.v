@@ -55,7 +55,7 @@ Section Bounds.
     (θs : Fin n -> R).
 
   Local Notation G := (td_poisson t hd hm hδ hδ1 d hst r γ φ).
-  Local Notation HH := (td_H t hd hm hδ hδ1 d hst r γ φ θs).
+  Local Notation HH := (td_H t hd hm hδ hδ1 d r γ φ θs hst).
   Local Notation dir := (td_dir r γ φ).
   Local Notation err θ := (fun i => θ i - θs i).
   Local Notation V θ := (dot (err θ) (err θ)).
@@ -230,7 +230,7 @@ Example td_H_at_fixed `{Funext} {X : Type} `{Finite X} (t : X -> Pmf X) {m : nat
   {ν : Pmf X} (hd : doeblin t m δ ν) (hm : (1 <= m)%nat) (hδ : 0 < δ) (hδ1 : δ ≤ 1) (d : Pmf X)
   (hst : is_stationary d t) (r : X -> R) (γ : R) {n : nat} (φ : X -> Fin n -> R)
   (θs : Fin n -> R) (x : X)
-  : td_H t hd hm hδ hδ1 d hst r γ φ θs θs x = 0.
+  : td_H t hd hm hδ hδ1 d r γ φ θs hst θs x = 0.
 Proof.
   unfold td_H, dot. transitivity (sum_fin n (fun _ : Fin n => 0)); [| exact (sum_fin_zero n)].
   apply sum_fin_ext. intro j. cring_paths.

@@ -207,13 +207,13 @@ Section Theorem2.
                 ha (ab_sum_a_pos k a b p ha hp) hg0 hMg hm0 hbase hy hrec n)
       as [m [M [hm hTb]]].
     refine (akra_bazzi_perturbed_theta k a b h p g T G (ab_phi eps) x0' X beta beta'
-              c1 c2 m M ha hp hg0 hc1 hc2 hbeta (Rlt_le_incl _ _ hbb) hbeta'
-              (fun x i u hx hi => hg x i u ltac:(linarith) hi) hint hG hX1 hx1b hx01
+              c1 c2 m M ha hg0 hc1 hc2 hbeta (Rlt_le_incl _ _ hbb) hbeta' hX1
+              hx1b hx01 hm (fun x h1 h2 => hTb x ltac:(linarith) ltac:(linarith) h2) (fun x hx => hrec x ltac:(linarith)) hp
+              (fun x i u hx hi => hg x i u ltac:(linarith) hi)
+              hint
+              hG
               (fun x i hx hi => fst (snd (hX x ltac:(linarith)) i hi))
-              (fun x hx => fst (hX x hx))
-              (fun x i hx hi => fst (snd (snd (hX x ltac:(linarith)) i hi)))
-              (fun x i hx hi => snd (snd (snd (hX x ltac:(linarith)) i hi)))
-              hm (fun x h1 h2 => hTb x ltac:(linarith) ltac:(linarith) h2)
-              (fun x hx => hrec x ltac:(linarith))).
+              (fun x hx => fst (hX x hx)) (fun x i hx hi => fst (snd (snd (hX x ltac:(linarith)) i hi)))
+              (fun x i hx hi => snd (snd (snd (hX x ltac:(linarith)) i hi)))).
   Qed.
 End Theorem2.

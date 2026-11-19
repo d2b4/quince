@@ -91,8 +91,8 @@ Section DifferentiableDependence.
       assert (z : r * exp (- (of_nat n * L * (b - a))) * E = r * (E * exp (- (of_nat n * L * (b - a)))))
         by cring_paths.
       rewrite z, eo in k. linarith. }
-    pose proof (dep_remainder_le a b hab f cf L L0 hL A hA cA K K0 hK phi hphi x0 Psi hPsi
-                  _ r (Rlt_le_incl _ _ pe') hr h hh' t t1 t2) as k.
+    pose proof (dep_remainder_le a b hab f L L0 A hA K K0 phi x0 Psi _ r (Rlt_le_incl _ _ pe') h cf hL
+                  cA hK hphi hPsi hr hh' t t1 t2) as k.
     assert (q : of_nat n * K * (t - a) ≤ of_nat n * K * (b - a)).
     { refine (Rmult_le_compat_l _ _ _ (Rmult_le_pos _ _ (of_nat_nonneg n) K0) _). linarith. }
     set (B := eps / (Q + 1) * nV h).

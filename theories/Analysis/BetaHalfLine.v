@@ -156,13 +156,13 @@ Proof.
   { rewrite <- frac_at_one. exact (frac_mono c 1 (Rlt_le_incl _ _ hc) c1). }
   pose proof (Rdiv_pos c (1 + c) hc ltac:(linarith)) as hpos.
   refine (RiemannInt_subst_on (beta_integrand p q) (fun y => y / (1 + y)) frac_deriv
-            (beta_line p q) c 1 (c / (1 + c)) (/ 2) hhalf _ _ _ _ _ c1 (c / (1 + c)) (/ 2)
+            (beta_line p q) c 1 (c / (1 + c)) (/ 2) hhalf _ _ _ c1 _ _ (c / (1 + c)) (/ 2)
             idpath frac_at_one hhalf pr qr).
-  - intros t h1 h2. refine (continuity_beta_integrand p q t ltac:(linarith) _). linarith.
-  - intros t h1 h2. exact (derivable_frac t ltac:(linarith)).
   - intros t h1 h2. exact (frac_mono c t (Rlt_le_incl _ _ hc) h1).
   - intros t h1 h2. rewrite <- frac_at_one. exact (frac_mono t 1 ltac:(linarith) h2).
   - intros t h1 h2. exact (beta_line_frac p q t ltac:(linarith)).
+  - intros t h1 h2. refine (continuity_beta_integrand p q t ltac:(linarith) _). linarith.
+  - intros t h1 h2. exact (derivable_frac t ltac:(linarith)).
 Qed.
 
 (** [∫₀¹ y^(p-1) (1 + y)^(-(p+q)) dy] is the first head of [B (p, q)]. *)
@@ -210,9 +210,9 @@ Proof.
   { intros t h1 h2. rewrite (beta_line_inv p q t ltac:(linarith)). cring_paths. }
   pose proof (RiemannInt_subst_on_rev (beta_line q p) (fun y => / y) (fun y => - 1 / (y * y))
                 (fun y => - beta_line p q y) 1 b (/ b) 1 hib
-                (fun t h1 h2 => continuity_beta_line q p t (Rlt_le_trans _ _ _ (Rinv_pos _ hb0) h1))
-                hphi (fun t h1 h2 => Rinv_le_contravar t b ltac:(linarith) h2)
-                hd hh b1 1 (/ b) DecField.decfield_inv_one idpath hib pn qr) as e.
+                (fun t h1 h2 => Rinv_le_contravar t b ltac:(linarith) h2)
+                hd hh
+                b1 (fun t h1 h2 => continuity_beta_line q p t (Rlt_le_trans _ _ _ (Rinv_pos _ hb0) h1)) hphi 1 (/ b) DecField.decfield_inv_one idpath hib pn qr) as e.
   rewrite (RiemannInt_opp (beta_line p q) 1 b pr pn) in e.
   rewrite <- (Ropp_involutive (RiemannInt (beta_line p q) 1 b pr)), e.
   exact (Ropp_involutive _).

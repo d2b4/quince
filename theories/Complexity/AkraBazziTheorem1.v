@@ -187,8 +187,8 @@ Section AkraBazzi.
   Proof.
     destruct (theorem1_consts k a b p g T x0 c1 c2 m0 ha hb0 hp hc1 hc2 hg hx0 hx0b hx01 hm0 hrec) as [[c1' c2'] [c3' [c4' c5']]].
     exact (akra_bazzi_perturbed_bounds k a b h0 p g T G phi0 x0 1 (/ x0) (1 - / x0)
-      c1 c2 m0 M0 ha hp hg0 hc1 hc2 c1' c2' c3' (theorem1_growth k b g x0 c1 c2 m0 hc1 hc2 hg hx0 hm0) hint hG (Rle_refl 1) c4' c5'
-      (theorem1_win k b x0 c1 c2 m0 hc1 hc2 hx0 hx0b hx01 hm0) (theorem1_phi x0 c1 c2 m0 hc1 hc2 hx0 hm0) (theorem1_4a k b p x0 c1 c2 m0 hb0 hc1 hc2 hx0 hm0) (theorem1_4b k b p x0 c1 c2 m0 hb0 hc1 hc2 hx0 hm0) hm0 hbase (theorem1_rec k a b g T x0 hrec)).
+      c1 c2 m0 M0 ha hg0 hc1 hc2 c1' c2' c3' (Rle_refl 1) c4' c5' hm0 hbase (theorem1_rec k a b g T x0 hrec) hp
+      (theorem1_growth k b g x0 c1 c2 m0 hc1 hc2 hg hx0 hm0) hint hG (theorem1_win k b x0 c1 c2 m0 hc1 hc2 hx0 hx0b hx01 hm0) (theorem1_phi x0 c1 c2 m0 hc1 hc2 hx0 hm0) (theorem1_4a k b p x0 c1 c2 m0 hb0 hc1 hc2 hx0 hm0) (theorem1_4b k b p x0 c1 c2 m0 hb0 hc1 hc2 hx0 hm0)).
   Qed.
 
   Corollary akra_bazzi_theta `{lem : ExcludedMiddle} `{ua : Univalence}
@@ -207,8 +207,8 @@ Section AkraBazzi.
   Proof.
     destruct (theorem1_consts k a b p g T x0 c1 c2 m0 ha hb0 hp hc1 hc2 hg hx0 hx0b hx01 hm0 hrec) as [[c1' c2'] [c3' [c4' c5']]].
     exact (akra_bazzi_perturbed_theta k a b h0 p g T G phi0 x0 1 (/ x0) (1 - / x0)
-      c1 c2 m0 M0 ha hp hg0 hc1 hc2 c1' c2' c3' (theorem1_growth k b g x0 c1 c2 m0 hc1 hc2 hg hx0 hm0) hint hG (Rle_refl 1) c4' c5'
-      (theorem1_win k b x0 c1 c2 m0 hc1 hc2 hx0 hx0b hx01 hm0) (theorem1_phi x0 c1 c2 m0 hc1 hc2 hx0 hm0) (theorem1_4a k b p x0 c1 c2 m0 hb0 hc1 hc2 hx0 hm0) (theorem1_4b k b p x0 c1 c2 m0 hb0 hc1 hc2 hx0 hm0) hm0 hbase (theorem1_rec k a b g T x0 hrec)).
+      c1 c2 m0 M0 ha hg0 hc1 hc2 c1' c2' c3' (Rle_refl 1) c4' c5' hm0 hbase (theorem1_rec k a b g T x0 hrec) hp
+      (theorem1_growth k b g x0 c1 c2 m0 hc1 hc2 hg hx0 hm0) hint hG (theorem1_win k b x0 c1 c2 m0 hc1 hc2 hx0 hx0b hx01 hm0) (theorem1_phi x0 c1 c2 m0 hc1 hc2 hx0 hm0) (theorem1_4a k b p x0 c1 c2 m0 hb0 hc1 hc2 hx0 hm0) (theorem1_4b k b p x0 c1 c2 m0 hb0 hc1 hc2 hx0 hm0)).
   Qed.
 
 End AkraBazzi.

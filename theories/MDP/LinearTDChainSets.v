@@ -67,10 +67,10 @@ Section ChainSets.
     (alpha : nat -> R) (θ0 : Fin n -> R) (ha0 : forall k, 0 ≤ alpha k)
     (hmon : forall k, alpha (S k) ≤ alpha k) (ha1 : forall k, alpha k ≤ 1).
 
-  Local Notation HH := (td_H t hd hm hδ hδ1 d hst r γ φ θs).
+  Local Notation HH := (td_H t hd hm hδ hδ1 d r γ φ θs hst).
   Local Notation θ := (td_iter r γ φ (chain_pair s) alpha θ0).
   Local Notation V k z := (dot (fun i => θ k z i - θs i) (fun i => θ k z i - θs i)).
-  Local Notation N := (td_chain_noise t hd hm hδ hδ1 d hst r γ φ θs s alpha θ0).
+  Local Notation N := (td_chain_noise t hd hm hδ hδ1 d r γ φ θs s alpha θ0 hst).
   Local Notation K0 := (td_K0 r γ φ θs).
   Local Notation K1 := (td_K1 γ φ).
   Local Notation KR := (td_KR t hd hm hδ hδ1 d hst r γ φ θs).
@@ -94,7 +94,7 @@ Section ChainSets.
 
   #[local] Instance td_chain_W_integrable (k : nat) : IsIntegrable mu (W k).
   Proof.
-    pose proof (td_chain_H_integrable t hd hm hδ hδ1 d hst r γ φ θs P F s hs alpha θ0 ha0 k). unfold td_chain_W. exact _. Qed.
+    pose proof (td_chain_H_integrable t hd hm hδ hδ1 d r γ φ θs P F s alpha θ0 ha0 hst hs k). unfold td_chain_W. exact _. Qed.
 
   (** * 2. One step, pointwise *)
 
@@ -104,7 +104,7 @@ Section ChainSets.
   Theorem td_chain_pointwise (k : nat) (z : Ω)
     : W (S k) z ≤ W k z - 2 * alpha k * ((1 - γ) * c) * V k z + β k * (1 + V k z) + 2 * alpha k * N k z.
   Proof.
-    pose proof (td_chain_step t hd hm hδ hδ1 d hst r γ φ θs (alpha k) (alpha (S k)) (θ k z) (s k z)
+    pose proof (td_chain_step t hd hm hδ hδ1 d r γ φ θs hst (alpha k) (alpha (S k)) (θ k z) (s k z)
                   (s (S k) z)) as e.
     pose proof (td_drift d t r γ φ hst hγ hγ1 c hc θs hfix (θ k z)) as hdr.
     pose proof (td_dir_bound r γ φ θs (θ k z) (s k z, s (S k) z)) as hb.
@@ -124,7 +124,7 @@ Section ChainSets.
     set (Rm := a' * HH (td_next r γ φ a (θ k z) (s k z) (s (S k) z)) (s (S k) z)
                - a * HH (θ k z) (s (S k) z)) in *.
     set (M := td_M1 t r γ φ θs (θ k z) (s k z) (s (S k) z)
-              + td_M2 t hd hm hδ hδ1 d hst r γ φ θs (θ k z) (s k z) (s (S k) z)) in *.
+              + td_M2 t hd hm hδ hδ1 d r γ φ θs hst (θ k z) (s k z) (s (S k) z)) in *.
     set (Hx := HH (θ k z) (s k z)) in *.
     set (κ := (1 - γ) * c) in *. set (kr := KR) in *. set (kh := KH) in *.
     set (q0 := K0) in *. set (q1 := K1) in *.
@@ -151,9 +151,9 @@ Section ChainSets.
   Proof.
     pose proof (filtration_sub k A a) as mA.
     set (f := fun z => W k z - 2 * alpha k * ((1 - γ) * c) * V k z + β k * (1 + V k z)).
-    pose proof (td_chain_noise_integrable t hd hm hδ hδ1 d hst r γ φ θs P F s hs alpha θ0 ha0 k) as iN.
+    pose proof (td_chain_noise_integrable t hd hm hδ hδ1 d r γ φ θs P F s alpha θ0 ha0 hst hs k) as iN.
     assert (if_ : IsIntegrable mu f) by (unfold f; exact _).
-    pose proof (td_chain_noise_sets t hd hm hδ hδ1 d hst r γ φ θs P F s hs hmk alpha θ0 ha0 k A a) as z0.
+    pose proof (td_chain_noise_sets t hd hm hδ hδ1 d r γ φ θs P F s alpha θ0 ha0 hst hs hmk k A a) as z0.
     assert (e : sint mu A (fun z => f z + 2 * alpha k * N k z) = sint mu A f + 2 * alpha k * sint mu A (N k)).
     { pose proof (integrable_mult_rind mu f A mA). pose proof (integrable_mult_rind mu (N k) A mA).
       unfold sint.
@@ -180,8 +180,8 @@ Section ChainSets.
     : sum_range β T ≤ (K0 + K1 + 2 * KR) * S2 + 2 * KH * alpha 0%nat.
   Proof.
     pose proof (td_K0_nonneg r γ φ θs) as k0. pose proof (td_K1_nonneg γ φ) as k1.
-    pose proof (td_KR_nonneg t hd hm hδ hδ1 d hst r γ φ θs) as kr0.
-    pose proof (td_KH_nonneg t hd hm hδ hδ1 d hst r γ φ θs) as kh0.
+    pose proof (td_KR_nonneg t hd hm hδ hδ1 d r γ φ θs hst) as kr0.
+    pose proof (td_KH_nonneg t hd hm hδ hδ1 d r γ φ θs hst) as kh0.
     set (q0 := K0) in *. set (q1 := K1) in *. set (kr := KR) in *. set (kh := KH) in *.
     set (Q := fun k => alpha k * alpha k).
     (** [Σ_{k<T} βₖ ≤ (K₀ + K₁ + 2 KR) Σ_{k<T} αₖ² + 2 KH (α₀ - α_T)]. *)
@@ -235,7 +235,7 @@ Section Examples.
   Example td_chain_W_start {Ω : Type} (s : nat -> Ω -> X) (alpha : nat -> R) (θ0 : Fin n -> R) (z : Ω)
     : td_chain_W t hd hm hδ hδ1 d hst r γ φ θs s alpha θ0 0 z
       = dot (fun i => θ0 i - θs i) (fun i => θ0 i - θs i)
-        + 2 * alpha 0%nat * td_H t hd hm hδ hδ1 d hst r γ φ θs θ0 (s 0%nat z)
+        + 2 * alpha 0%nat * td_H t hd hm hδ hδ1 d r γ φ θs hst θ0 (s 0%nat z)
     := idpath.
 
 End Examples.

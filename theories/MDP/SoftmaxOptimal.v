@@ -100,7 +100,7 @@ Section Optimal.
     : act_value t reward γ Vl x a ≤ Vl x.
   Proof.
     rewrite <- q_lim_act.
-    pose proof (adv_lim_nonpos t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 η hη0 hη1 θ1 x
+    pose proof (adv_lim_nonpos t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 η hη0 θ1 hμ1 hη1 x
                   (hμ x) a i) as h.
     unfold adv_lim in h. linarith.
   Qed.

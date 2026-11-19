@@ -36,20 +36,13 @@ From Quince.MDP Require Import Pmf StochasticPolicy SoftmaxPolicy
   SoftmaxLimits SoftmaxUnbounded BanditLists.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section Trail.
 
-  Context `{Funext} {X : Type} `{Finite X} {A : X -> Type}
-    (t : forall s, A s -> Pmf X) (reward : forall s, A s -> X -> R)
-    (hr0 : forall s a y, 0 ≤ reward s a y) (hr1 : forall s a y, reward s a y ≤ 1)
-    (acts : forall s, list (A s)) (ne : forall s, acts s <> nil)
-    (γ : R) (hγ0 : 0 ≤ γ) (hγ1 : γ < 1) (μ : X -> R) (hμ0 : forall s, 0 ≤ μ s)
-    (hμ1 : fsum μ = 1) (η : R) (hη0 : 0 < η) (hη1 : η ≤ step_size γ)
-    (θ1 : forall s, A s -> R) (x : X) (hμ : 0 < μ x).
+  Context `{Funext} {X : Type} `{Finite X} {A : X -> Type} (t : forall s, A s -> Pmf X)
+    (reward : forall s, A s -> X -> R) (hr0 : forall s a y, 0 ≤ reward s a y)
+    (hr1 : forall s a y, reward s a y ≤ 1) (acts : forall s, list (A s))
+    (ne : forall s, acts s <> nil) (γ : R) (hγ0 : 0 ≤ γ) (hγ1 : γ < 1) (μ : X -> R)
+    (hμ0 : forall s, 0 ≤ μ s) (η : R) (hη0 : 0 < η) (θ1 : forall s, A s -> R) (x : X) (hμ : 0 < μ x).
 
   Local Notation ι := (/ (1 - γ)).
   Local Notation th k := (softmax_iter_at t reward acts ne γ hγ0 hγ1 μ η θ1 k).
@@ -58,18 +51,18 @@ Section Trail.
   Local Notation p k := (softmax_weight acts (th k)).
   Local Notation g k := (softmax_grad t reward acts ne γ hγ0 hγ1 μ (th k)).
   Local Notation d k := (softmax_visits t acts ne γ hγ0 hγ1 μ (th k)).
-  Local Notation Al := (adv_lim t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 η hη0 θ1 hμ1 hη1).
+  Local Notation Al hμ1 hη1 := (adv_lim t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 η hη0 θ1 hμ1 hη1).
 
   (** The most a score at or below [a]'s falls in one step, per unit of
       [a]'s weight. *)
-  Definition fall_coef : R := η * (ι * ι).
+  Definition fall_coef `{lem : ExcludedMiddle} `{ua : Univalence} : R := η * (ι * ι).
 
   (** * 1. One step of a listed score, and of [a]'s *)
 
-  Lemma iota_pos : 0 < ι.
+  Lemma iota_pos `{lem : ExcludedMiddle} `{ua : Univalence} : 0 < ι.
   Proof. exact (Rinv_pos _ (Rlt_minus_pos _ _ hγ1)). Qed.
 
-  Lemma fall_coef_nonneg : 0 ≤ fall_coef.
+  Lemma fall_coef_nonneg `{lem : ExcludedMiddle} `{ua : Univalence} : 0 ≤ fall_coef.
   Proof.
     pose proof iota_pos as hi. unfold fall_coef.
     exact (Rlt_le_incl _ _ (Rmult_lt_0_compat _ _ hη0
@@ -77,7 +70,9 @@ Section Trail.
   Qed.
 
   (** A listed score falls by at most [fall_coef] times its weight. *)
-  Lemma score_fall_le (k : nat) (b : A x) : th k x b - fall_coef * p k x b ≤ th (S k) x b.
+  Lemma score_fall_le `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hμ1 : fsum μ = 1) (hη1 : η ≤ step_size γ)
+      (k : nat) (b : A x) : th k x b - fall_coef * p k x b ≤ th (S k) x b.
   Proof.
     clear hμ.
     destruct (visits_bounds t acts ne γ hγ0 hγ1 μ hμ0 (th k) hμ1 x) as [hd0 hd1].
@@ -96,11 +91,11 @@ Section Trail.
     refine (Rle_rewrite_l _ (Rle_rewrite_r _ (Ropp_le_contravar _ _ h2))); cring_paths.
   Qed.
 
-  Context (a : A x) (c : R) (hc : 0 < c) (T : nat)
-    (hA : forall k, (T <= k)%nat -> Q k x a - V k x < - c).
+  Context (a : A x) (c : R) (hc : 0 < c) (T : nat).
 
   (** A score at or below [a]'s has weight at most [a]'s. *)
-  Lemma weight_mono (k : nat) (b : A x) (h : th k x b ≤ th k x a) : p k x b ≤ p k x a.
+  Lemma weight_mono `{lem : ExcludedMiddle} `{ua : Univalence}
+      (k : nat) (b : A x) (h : th k x b ≤ th k x a) : p k x b ≤ p k x a.
   Proof.
     unfold softmax_weight.
     exact (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ (Rinv_pos _ (softmax_Z_pos acts ne (th k) x)))
@@ -108,9 +103,9 @@ Section Trail.
   Qed.
 
   (** The fall of [a]'s score pays for [fall_coef] times its weight. *)
-  Definition pay_coef : R := ι * ι / (μ x * c).
+  Definition pay_coef `{lem : ExcludedMiddle} `{ua : Univalence} : R := ι * ι / (μ x * c).
 
-  Lemma pay_coef_nonneg : 0 ≤ pay_coef.
+  Lemma pay_coef_nonneg `{lem : ExcludedMiddle} `{ua : Univalence} : 0 ≤ pay_coef.
   Proof.
     pose proof iota_pos as hi. unfold pay_coef.
     apply Rmult_le_pos; [exact (Rlt_le_incl _ _ (Rmult_lt_0_compat _ _ hi hi)) |].
@@ -118,7 +113,7 @@ Section Trail.
   Qed.
 
   (** The fall of [a]'s score in one step. *)
-  Lemma score_fall_eq (k : nat)
+  Lemma score_fall_eq `{lem : ExcludedMiddle} `{ua : Univalence} (k : nat)
     : th k x a - th (S k) x a = η * (d k x * (p k x a * - (Q k x a - V k x))).
   Proof.
     change (th k x a - (th k x a + η * g k x a)
@@ -126,7 +121,9 @@ Section Trail.
     unfold softmax_grad. cring_paths.
   Qed.
 
-  Lemma score_fall_lower (k : nat) (hk : (T <= k)%nat)
+  Lemma score_fall_lower `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hμ1 : fsum μ = 1) (hη1 : η ≤ step_size γ)
+      (hA : forall k, (T <= k)%nat -> Q k x a - V k x < - c) (k : nat) (hk : (T <= k)%nat)
     : η * (μ x * (p k x a * c)) ≤ th k x a - th (S k) x a.
   Proof.
     rewrite score_fall_eq.
@@ -140,19 +137,24 @@ Section Trail.
     pose proof (hA k hk). clear hμ. linarith.
   Qed.
 
-  Lemma score_fall_pays (k : nat) (hk : (T <= k)%nat)
+  Lemma score_fall_pays `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hμ1 : fsum μ = 1) (hη1 : η ≤ step_size γ)
+      (hA : forall k, (T <= k)%nat -> Q k x a - V k x < - c) (k : nat) (hk : (T <= k)%nat)
     : fall_coef * p k x a ≤ pay_coef * (th k x a - th (S k) x a).
   Proof.
     assert (e : pay_coef * (η * (μ x * (p k x a * c))) = fall_coef * p k x a).
     { unfold pay_coef, fall_coef.
       transitivity (η * (ι * ι) * p k x a * (/ (μ x * c) * (μ x * c))); [cring_paths |].
       rewrite (Rinv_l_left _ (Rlt_neq _ (Rmult_lt_0_compat _ _ hμ hc))). cring_paths. }
-    rewrite <- e. exact (Rmult_le_compat_l _ _ _ pay_coef_nonneg (score_fall_lower k hk)).
+    rewrite <- e. exact (Rmult_le_compat_l _ _ _ pay_coef_nonneg (score_fall_lower hμ1 hη1 hA k hk)).
   Qed.
 
-  Lemma score_falls (k : nat) (hk : (T <= k)%nat) : th (S k) x a ≤ th k x a.
+  Lemma score_falls `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hμ1 : fsum μ = 1) (hη1 : η ≤ step_size γ)
+      (hA : forall k, (T <= k)%nat -> Q k x a - V k x < - c)
+      (k : nat) (hk : (T <= k)%nat) : th (S k) x a ≤ th k x a.
   Proof.
-    apply le_of_sub_nonneg. refine (Rle_trans _ _ _ _ (score_fall_lower k hk)).
+    apply le_of_sub_nonneg. refine (Rle_trans _ _ _ _ (score_fall_lower hμ1 hη1 hA k hk)).
     pose proof (Rlt_le_incl _ _ hη0) as he.
     pose proof (softmax_nonneg acts ne (th k) x a) as hp.
     exact (Rmult_le_pos _ _ he (Rmult_le_pos _ _ (hμ0 x) (Rmult_le_pos _ _ hp (Rlt_le_incl _ _
@@ -161,20 +163,24 @@ Section Trail.
 
   (** * 2. Every score bounded while [a]'s stays above [L] *)
 
-  Context (L : R) (hL : forall k, (T <= k)%nat -> L ≤ th k x a).
+  Context (L : R).
 
-  Lemma score_trail (b : A x) (i : InList b (acts x)) (k : nat) (hk : (T <= k)%nat)
+  Lemma score_trail `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hμ1 : fsum μ = 1) (hη1 : η ≤ step_size γ)
+      (hA : forall k, (T <= k)%nat -> Q k x a - V k x < - c)
+      (hL : forall k, (T <= k)%nat -> L ≤ th k x a)
+      (b : A x) (i : InList b (acts x)) (k : nat) (hk : (T <= k)%nat)
     : Rmin L (th T x b) - fall_coef - pay_coef * (th T x a - th k x a) ≤ th k x b.
   Proof.
     induction hk as [| k hk IH].
     - pose proof (Rmin_r L (th T x b)). pose proof fall_coef_nonneg.
       assert (e : pay_coef * (th T x a - th T x a) = 0) by cring_paths. rewrite e. linarith.
-    - pose proof (score_fall_le k b) as h1.
+    - pose proof (score_fall_le hμ1 hη1 k b) as h1.
       destruct (Rle_lt_dec (th k x b) L) as [hb | hb].
       + (** At or below [L], the fall of [b] is paid by that of [a]. *)
         pose proof (weight_mono k b (Rle_trans _ _ _ hb (hL k hk))) as hw.
         pose proof (Rmult_le_compat_l _ _ _ fall_coef_nonneg hw) as h2.
-        pose proof (score_fall_pays k hk) as h3.
+        pose proof (score_fall_pays hμ1 hη1 hA k hk) as h3.
         assert (e : pay_coef * (th T x a - th k.+1 x a)
                     = pay_coef * (th T x a - th k x a) + pay_coef * (th k x a - th k.+1 x a))
           by cring_paths.
@@ -183,17 +189,20 @@ Section Trail.
         pose proof (Rmult_le_compat_l _ _ _ fall_coef_nonneg
                       (weight_le_one t reward acts ne γ hγ0 hγ1 μ η θ1 x k b i)) as h2.
         assert (e : fall_coef * 1 = fall_coef) by cring_paths. rewrite e in h2.
-        pose proof (shrinking_from (fun k => th k x a) T score_falls (S k) (leq_succ_r hk)) as h5.
+        pose proof (shrinking_from (fun k => th k x a) T (score_falls hμ1 hη1 hA) (S k) (leq_succ_r hk)) as h5.
         pose proof (Rmult_le_pos _ _ pay_coef_nonneg (sub_nonneg_of_le _ _ h5)) as h6.
         pose proof (Rmin_l L (th T x b)). linarith.
   Qed.
 
-  Theorem scores_bounded
+  Theorem scores_bounded `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hμ1 : fsum μ = 1) (hη1 : η ≤ step_size γ)
+      (hA : forall k, (T <= k)%nat -> Q k x a - V k x < - c)
+      (hL : forall k, (T <= k)%nat -> L ≤ th k x a)
     : {B : R & forall b k, InList b (acts x) -> (T <= k)%nat -> B ≤ th k x b}.
   Proof.
     destruct (list_lower (acts x) (th T x)) as [m0 hm0].
     exists (Rmin L m0 - fall_coef - pay_coef * (th T x a - L)). intros b k i hk.
-    refine (Rle_trans _ _ _ _ (score_trail b i k hk)).
+    refine (Rle_trans _ _ _ _ (score_trail hμ1 hη1 hA hL b i k hk)).
     pose proof (Rmin_glb _ _ _ (Rmin_l L m0) (Rle_trans _ _ _ (Rmin_r _ _) (hm0 b i))) as h1.
     assert (h2 : th T x a - th k x a ≤ th T x a - L) by (pose proof (hL k hk); linarith).
     pose proof (Rmult_le_compat_l _ _ _ pay_coef_nonneg h2). linarith.
@@ -203,11 +212,10 @@ End Trail.
 
 (** * 3. Examples *)
 
-Example fall_coef_unfold (γ η : R) : fall_coef γ η = η * (/ (1 - γ) * / (1 - γ)).
+Example fall_coef_unfold `{lem : ExcludedMiddle} `{ua : Univalence}
+    (γ η : R) : fall_coef γ η = η * (/ (1 - γ) * / (1 - γ)).
 Proof. reflexivity. Qed.
 
-Example pay_coef_unfold (γ : R) (μ : Unit -> R) (c : R)
+Example pay_coef_unfold `{lem : ExcludedMiddle} `{ua : Univalence} (γ : R) (μ : Unit -> R) (c : R)
   : pay_coef γ μ tt c = / (1 - γ) * / (1 - γ) / (μ tt * c).
 Proof. reflexivity. Qed.
-
-End Classical.

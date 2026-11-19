@@ -31,16 +31,12 @@ From Quince.Analysis Require Import Continuity Derivatives ChainRule ExtremeValu
 From Quince.Analysis Require Import Primitive FTC ImproperShift.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The clamped integrand *)
 
 (** A map continuous on [[a, b]], read through the clamp onto [[a, b]], is continuous
     everywhere, and agrees with the map on [[a, b]]. *)
-Lemma continuity_pt_clamped (xi : R -> R) (a b : R) (hab : a ≤ b) (hc : continuous_on xi a b)
+Lemma continuity_pt_clamped `{lem : ExcludedMiddle} `{ua : Univalence}
+    (xi : R -> R) (a b : R) (hab : a ≤ b) (hc : continuous_on xi a b)
   (x : R) : continuity_pt (fun t => xi (clamp a b t)) x.
 Proof.
   exact (continuity_pt_comp (clamp a b) xi x (continuity_pt_clamp a b x)
@@ -49,35 +45,37 @@ Qed.
 
 Section SubstitutionOn.
 
-  Context (f phi phi' h : R -> R) (a b c d : R) (cd : c ≤ d)
-    (hf : forall t, c ≤ t -> t ≤ d -> continuity_pt f t)
-    (hphi : forall t, a ≤ t -> t ≤ b -> derivable_pt_lim phi t (phi' t))
-    (hc : forall t, a ≤ t -> t ≤ b -> c ≤ phi t)
+  Context (f phi phi' h : R -> R) (a b c d : R) (cd : c ≤ d) (hc : forall t, a ≤ t -> t ≤ b -> c ≤ phi t)
     (hd : forall t, a ≤ t -> t ≤ b -> phi t ≤ d)
     (hh : forall t, a ≤ t -> t ≤ b -> h t = f (phi t) * phi' t).
 
   Local Notation g := (fun t => f (clamp c d t)).
-  Local Notation hg := (continuity_pt_clamped f c d cd hf).
+  Local Notation hg hf := (continuity_pt_clamped f c d cd hf).
 
   (** * 2. Substitution against the primitive *)
 
-  Theorem RiemannInt_subst_primitive (p : Riemann_integrable h a b)
-    : RiemannInt h a b p = primitive g hg (phi a) (phi b).
+  Theorem RiemannInt_subst_primitive `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hf : forall t, c ≤ t -> t ≤ d -> continuity_pt f t)
+      (hphi : forall t, a ≤ t -> t ≤ b -> derivable_pt_lim phi t (phi' t))
+      (p : Riemann_integrable h a b)
+    : RiemannInt h a b p = primitive g (hg hf) (phi a) (phi b).
   Proof.
-    refine (FTC_Riemann (fun t => primitive g hg (phi a) (phi t)) h a b p (fun t h1 h2 => _)
+    refine (FTC_Riemann (fun t => primitive g (hg hf) (phi a) (phi t)) h a b p (fun t h1 h2 => _)
             @ _).
     - refine (transport (derivable_pt_lim _ t) _
-                (derivable_pt_lim_comp phi (primitive g hg (phi a)) t _ _ (hphi t h1 h2)
-                   (derivable_pt_lim_primitive g hg (phi a) (phi t)))).
+                (derivable_pt_lim_comp phi (primitive g (hg hf) (phi a)) t _ _ (hphi t h1 h2)
+                   (derivable_pt_lim_primitive g (hg hf) (phi a) (phi t)))).
       exact (ap (fun z => f z * phi' t) (clamp_id c d (phi t) (hc t h1 h2) (hd t h1 h2))
              @ (hh t h1 h2)^).
-    - rewrite (primitive_a g hg (phi a)). cring_paths.
+    - rewrite (primitive_a g (hg hf) (phi a)). cring_paths.
   Qed.
 
   (** [g] and [f] agree on [[c, d]], so on any interval inside it. *)
-  Lemma RiemannInt_clamped (u v : R) (uv : u ≤ v) (cu : c ≤ u) (vd : v ≤ d)
+  Lemma RiemannInt_clamped `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hf : forall t, c ≤ t -> t ≤ d -> continuity_pt f t)
+      (u v : R) (uv : u ≤ v) (cu : c ≤ u) (vd : v ≤ d)
     (q : Riemann_integrable f u v)
-    : RiemannInt g u v (cont_integrable g hg u v uv) = RiemannInt f u v q.
+    : RiemannInt g u v (cont_integrable g (hg hf) u v uv) = RiemannInt f u v q.
   Proof.
     refine (RiemannInt_ext_on g f u v _ q (fun y h1 h2 => _)).
     exact (ap f (clamp_id c d y (Rle_trans _ _ _ cu h1) (Rle_trans _ _ _ h2 vd))).
@@ -88,26 +86,32 @@ Section SubstitutionOn.
   Context (ab : a ≤ b).
 
   (** When [phi a ≤ phi b], the integral of [f] over [[phi a, phi b]]. *)
-  Theorem RiemannInt_subst_on (al be : R) (ea : phi a = al) (eb : phi b = be) (le : al ≤ be)
+  Theorem RiemannInt_subst_on `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hf : forall t, c ≤ t -> t ≤ d -> continuity_pt f t)
+      (hphi : forall t, a ≤ t -> t ≤ b -> derivable_pt_lim phi t (phi' t))
+      (al be : R) (ea : phi a = al) (eb : phi b = be) (le : al ≤ be)
     (p : Riemann_integrable h a b) (q : Riemann_integrable f al be)
     : RiemannInt h a b p = RiemannInt f al be q.
   Proof.
     destruct ea, eb.
-    refine (RiemannInt_subst_primitive p
-            @ primitive_le g hg (phi a) (phi b) le (cont_integrable g hg _ _ le) @ _).
-    exact (RiemannInt_clamped _ _ le (hc a (Rle_refl a) ab) (hd b ab (Rle_refl b)) q).
+    refine (RiemannInt_subst_primitive hf hphi p
+            @ primitive_le g (hg hf) (phi a) (phi b) le (cont_integrable g (hg hf) _ _ le) @ _).
+    exact (RiemannInt_clamped hf _ _ le (hc a (Rle_refl a) ab) (hd b ab (Rle_refl b)) q).
   Qed.
 
   (** When [phi b ≤ phi a], minus the integral over [[phi b, phi a]]. *)
-  Theorem RiemannInt_subst_on_rev (al be : R) (ea : phi a = al) (eb : phi b = be) (le : be ≤ al)
+  Theorem RiemannInt_subst_on_rev `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hf : forall t, c ≤ t -> t ≤ d -> continuity_pt f t)
+      (hphi : forall t, a ≤ t -> t ≤ b -> derivable_pt_lim phi t (phi' t))
+      (al be : R) (ea : phi a = al) (eb : phi b = be) (le : be ≤ al)
     (p : Riemann_integrable h a b) (q : Riemann_integrable f be al)
     : RiemannInt h a b p = - RiemannInt f be al q.
   Proof.
     destruct ea, eb.
-    pose proof (primitive_increment g hg (phi a) (phi b) (phi a) le (cont_integrable g hg _ _ le))
+    pose proof (primitive_increment g (hg hf) (phi a) (phi b) (phi a) le (cont_integrable g (hg hf) _ _ le))
       as e.
-    rewrite (primitive_a g hg (phi a)) in e.
-    rewrite (RiemannInt_subst_primitive p), <- (RiemannInt_clamped _ _ le
+    rewrite (primitive_a g (hg hf) (phi a)) in e.
+    rewrite (RiemannInt_subst_primitive hf hphi p), <- (RiemannInt_clamped hf _ _ le
                (hc b ab (Rle_refl b)) (hd a (Rle_refl a) ab) q), <- e.
     cring_paths.
   Qed.
@@ -117,7 +121,6 @@ End SubstitutionOn.
 (** * 4. Example *)
 
 (** The clamp itself, as [f ∘ clamp 0 1] with [f] the identity. *)
-Example continuity_clamp_01 (x : R) : continuity_pt (fun t => clamp 0 1 t) x
+Example continuity_clamp_01 `{lem : ExcludedMiddle} `{ua : Univalence}
+    (x : R) : continuity_pt (fun t => clamp 0 1 t) x
   := continuity_pt_clamped (fun t => t) 0 1 (Rlt_le_incl _ _ Rlt_0_1) (fun t _ _ => continuity_pt_id t) x.
-
-End Classical.

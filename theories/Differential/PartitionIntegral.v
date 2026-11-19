@@ -143,8 +143,8 @@ Section PartitionIntegral.
     : cint (mult g (mult f w)) i = cint (mult f (mult g w)) j.
   Proof.
     rewrite (mform_mult_comm psi Vc f g w).
-    refine (chart_integral_transition Uc phi psi Vc _
-              (ismanifoldform_mult psi Vc g _ (ismanifoldform_mult psi Vc f w hw)) i j _ ho
+    refine (chart_integral_transition Uc phi psi Vc i
+              j _ (ismanifoldform_mult psi Vc g _ (ismanifoldform_mult psi Vc f w hw)) _ ho
               (issmoothform_mult Uc phi psi Vc g (fst (fst hg)) _
                  (issmoothform_mult Uc phi psi Vc f (fst (fst hf)) w hs))).
     pose proof (snd hf) as bf. pose proof (snd hg) as bg. strip_truncations.
@@ -186,7 +186,7 @@ Section PartitionIntegral.
     refine (_ @ ap (fun u => cint u i) e).
     refine (_ @ (snd (chart_integral_sum Uc phi psi Vc snd w i t (fun b ib => _)))^).
     - refine (list_sum_map_ext _ _ t (fun b ib => _)).
-      refine (chart_integral_transition Uc phi psi Vc _ (ismanifoldform_mult psi Vc _ w hw) _ i _ ho
+      refine (chart_integral_transition Uc phi psi Vc _ i _ (ismanifoldform_mult psi Vc _ w hw) _ ho
                 (issmoothform_mult Uc phi psi Vc _ (fst (fst (fst ht b ib))) w hs)).
       pose proof (snd (fst ht b ib)) as bb. strip_truncations. destruct bb as [C [[_ sC] hC]].
       intros p np v. change (snd b p * w p v = 0).

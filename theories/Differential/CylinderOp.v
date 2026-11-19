@@ -34,11 +34,6 @@ From Quince.Differential Require Import CkOn SmoothOn Forms Pullback ChartExtDer
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The inclusion at height [e] *)
 
 Section Inclusion.
@@ -51,7 +46,8 @@ Section Inclusion.
 
   Example cyl_jacobian_last (j : Fin n) : cyl_jacobian (inr tt) j = 0 := idpath.
 
-  Lemma matrix_apply_cyl_jacobian (u : fvec (R := R) n) : matrix_apply cyl_jacobian u = cyl_point u 0.
+  Lemma matrix_apply_cyl_jacobian `{ua : Univalence}
+      (u : fvec (R := R) n) : matrix_apply cyl_jacobian u = cyl_point u 0.
   Proof.
     apply path_forall; intros [q | []].
     - change (sum_fin n (fun j => kronecker n q j * u j) = u q).
@@ -60,7 +56,8 @@ Section Inclusion.
       refine (_ @ sum_fin_zero n). apply sum_fin_ext; intro j. cring_paths.
   Qed.
 
-  Lemma rpartial_cyl_point (e : R) (y : fvec (R := R) n) (l : Fin n.+1) (j : Fin n)
+  Lemma rpartial_cyl_point `{lem : ExcludedMiddle} `{ua : Univalence}
+      (e : R) (y : fvec (R := R) n) (l : Fin n.+1) (j : Fin n)
     : rpartial (fun z => cyl_point z e l) y j (cyl_jacobian l j).
   Proof.
     destruct l as [q | []].
@@ -69,7 +66,7 @@ Section Inclusion.
   Qed.
 
   (** Summing against [∂/∂t] reads off the last coordinate. *)
-  Lemma sum_fbasis_last (X : Fin n.+1 -> R)
+  Lemma sum_fbasis_last `{ua : Univalence} (X : Fin n.+1 -> R)
     : sum_fin n.+1 (fun j => fbasis n.+1 (inr tt) j * X j) = X (inr tt).
   Proof.
     rewrite fbasis_cyl_last.
@@ -80,7 +77,7 @@ Section Inclusion.
   Qed.
 
   (** A vector of [Rⁿ] in [Rⁿ⁺¹] has no last coordinate. *)
-  Lemma sum_cyl_vec (a : fvec (R := R) n) (X : Fin n.+1 -> R)
+  Lemma sum_cyl_vec `{ua : Univalence} (a : fvec (R := R) n) (X : Fin n.+1 -> R)
     : sum_fin n.+1 (fun j => matrix_apply cyl_jacobian a j * X j)
       = sum_fin n (fun q => a q * X (inl q)).
   Proof.
@@ -96,7 +93,8 @@ Section Inclusion'.
 
   Context `{Funext} {n : nat}.
 
-  Lemma issmoothmapon_cyl_point (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U) (e : R)
+  Lemma issmoothmapon_cyl_point `{lem : ExcludedMiddle} `{ua : Univalence}
+      (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U) (e : R)
     : IsSmoothMapOn U (fun x => cyl_point x e).
   Proof.
     intros [q | []].
@@ -122,7 +120,8 @@ Definition IsCylinderOp `{Funext} {n k : nat} (U : fvec (R := R) n -> HProp) (et
   := forall x, U x -> forall v, is_integral (fun t => eta (cyl_point x t) (cyl_slot v)) 0 1 (kap x v).
 
 (** [κ] sends the zero form to the zero form. *)
-Example iscylinderop_zero `{Funext} {n k : nat} (U : fvec (R := R) n -> HProp)
+Example iscylinderop_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{Funext} {n k : nat} (U : fvec (R := R) n -> HProp)
   : IsCylinderOp (k := k) U (fun _ _ => 0) (fun _ _ => 0).
 Proof.
   intros x ux v. assert (h01 : (0 : R) ≤ 1) by linarith.
@@ -132,10 +131,10 @@ Qed.
 
 Section Operator.
 
-  Context `{Funext} {n k : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
-    (eta : form n.+1 k.+1) (he : IsSmoothFormOn (cyl_over U) eta).
+  Context `{Funext} {n k : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U) (eta : form n.+1 k.+1).
 
-  Lemma cyl_op_exists : {kap : form n k & IsCylinderOp U eta kap}.
+  Lemma cyl_op_exists `{lem : ExcludedMiddle} `{ua : Univalence}
+      (he : IsSmoothFormOn (cyl_over U) eta) : {kap : form n k & IsCylinderOp U eta kap}.
   Proof.
     destruct (integral_choice (fun xv : fvec (R := R) n * (Fin k -> fvec (R := R) n) => U (fst xv))
                 (fun xv t => eta (cyl_point (fst xv) t) (cyl_slot (snd xv))) 0 1
@@ -144,7 +143,9 @@ Section Operator.
     exists (fun x v => I (x, v)). intros x ux v. exact (hI (x, v) ux).
   Qed.
 
-  Lemma isformon_cyl_op (kap : form n k) (hk : IsCylinderOp U eta kap) : IsFormOn U kap.
+  Lemma isformon_cyl_op `{lem : ExcludedMiddle} `{ua : Univalence}
+      (he : IsSmoothFormOn (cyl_over U) eta)
+      (kap : form n k) (hk : IsCylinderOp U eta kap) : IsFormOn U kap.
   Proof.
     intros x ux.
     refine (integral_isform (fun t u => eta (cyl_point x t) (cyl_slot u)) (kap x) (fun t _ _ => _)
@@ -158,22 +159,24 @@ Section Operator.
              (fun y uy => uy) _ hw x ux).
   Qed.
 
-  Lemma issmoothformon_cyl_op (kap : form n k) (hk : IsCylinderOp U eta kap)
+  Lemma issmoothformon_cyl_op `{lem : ExcludedMiddle} `{ua : Univalence}
+      (he : IsSmoothFormOn (cyl_over U) eta) (kap : form n k) (hk : IsCylinderOp U eta kap)
     : IsSmoothFormOn U kap.
   Proof.
-    exact (isformon_cyl_op kap hk,
+    exact (isformon_cyl_op he kap hk,
            fun v => issmoothon_cylinder_integral U oU _ (snd he _) (fun y => kap y v)
                       (fun y uy => hk y uy v)).
   Qed.
 
   (** The first partials of [η]. *)
-  Local Notation D := (fun i => form_family (cyl_over U) (isopenvec_cyl_over U oU) eta (snd he) [i]).
+  Local Notation D he := (fun i => form_family (cyl_over U) (isopenvec_cyl_over U oU) eta (snd he) [i]).
 
   (** Any first partial of [κ η] is the integral of a first partial of [η]. *)
-  Lemma cyl_op_partial_value (kap : form n k) (hk : IsCylinderOp U eta kap)
+  Lemma cyl_op_partial_value `{lem : ExcludedMiddle} `{ua : Univalence}
+      (he : IsSmoothFormOn (cyl_over U) eta) (kap : form n k) (hk : IsCylinderOp U eta kap)
     (Dk : Fin n -> form n k) (hD : IsFormDerivOn U kap Dk) (x : fvec (R := R) n) (ux : U x)
     (u : Fin k -> fvec (R := R) n) (j : Fin n)
-    : is_integral (fun t => D (inl j) (cyl_point x t) (cyl_slot u)) 0 1 (Dk j x u).
+    : is_integral (fun t => (D he) (inl j) (cyl_point x t) (cyl_slot u)) 0 1 (Dk j x u).
   Proof.
     set (c := fun z => eta z (cyl_slot u)).
     pose proof (cyl_integrable U _ (fun z uz =>
@@ -188,5 +191,3 @@ Section Operator.
   Qed.
 
 End Operator.
-
-End Classical.

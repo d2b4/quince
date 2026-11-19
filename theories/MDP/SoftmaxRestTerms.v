@@ -102,12 +102,12 @@ Section Terms.
   Lemma weight_ratio_small (a : A x) (ha : Al x a < 0) (c : R) (hc : 0 < c)
     : merely {K : nat & forall k, (K <= k)%nat -> p k x a ≤ p k x ap * c}.
   Proof.
-    pose proof (score_up_from t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 η hη0 hη1 θ1 x hμ ap
+    pose proof (score_up_from t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 η hη0 θ1 x hμ ap hμ1 hη1
         hp) as hL.
     strip_truncations. destruct hL as [T1 hL]. set (L := th T1 x ap) in hL.
-    pose proof (score_tends_down t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 η hη0 hη1 θ1 x hμ
-        ap ip hp
-                  a ha (L + - / c)) as hK.
+    pose proof (score_tends_down t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 η hη0 θ1 x hμ ap ip
+        a hμ1 hη1
+                  hp ha (L + - / c)) as hK.
     strip_truncations. destruct hK as [K hK]. apply tr.
     exists (nat_max K T1). intros k hk.
     pose proof (exp_le _ _ (Rlt_le_incl _ _ (hK k (leq_trans (leq_nat_max_l K T1) hk)))) as b1.
