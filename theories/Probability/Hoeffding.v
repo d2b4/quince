@@ -41,30 +41,26 @@ From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation In
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 (** The centred sum [Σ_{k < n} (f k - E f k)]. *)
-Definition centred_sum {X : Type} `{Measurable X}
+Definition centred_sum `{lem : ExcludedMiddle} `{ua : Univalence} {X : Type} `{Measurable X}
   (P : (X -> HProp) -> R) (f : nat -> X -> R) (n : nat) (x : X) : R
   := sum_range (fun k => f k x - expectation P (f k)) n.
 
-Example centred_sum_zero {X : Type} `{Measurable X}
+Example centred_sum_zero `{lem : ExcludedMiddle} `{ua : Univalence} {X : Type} `{Measurable X}
   (P : (X -> HProp) -> R) (f : nat -> X -> R) (x : X)
   : centred_sum P f 0 x = 0 := idpath.
 
 Section Hoeffding.
 
-  Context {X : Type} `{IsSigmaAlgebra X}
-    (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}.
+  Context {X : Type} `{IsSigmaAlgebra X} (P : (X -> HProp) -> R).
 
   (** * 1. Sums of independent sub-Gaussian variables *)
 
-  Theorem subgaussian_sum (f : nat -> X -> R) (hm : forall k, IsMeasurableMap (f k))
+  Theorem subgaussian_sum `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+      (f : nat -> X -> R) (hm : forall k, IsMeasurableMap (f k))
     (hi : IndependentRVSeq P f) (s2 : nat -> R) (hs : forall k, SubGaussian P (f k) (s2 k))
     (n : nat)
     : SubGaussian P (fun x => sum_range (fun k => f k x) n) (sum_range s2 n).
@@ -92,19 +88,21 @@ Section Hoeffding.
 
   Section Bounded.
 
-    Context (f : nat -> X -> R) (hm : forall k, IsMeasurableMap (f k))
-      (hi : IndependentRVSeq P f) (a b : nat -> R) (hab : forall k, a k < b k)
+    Context (f : nat -> X -> R) (a b : nat -> R) (hab : forall k, a k < b k)
       (hf : forall k x, (a k ≤ f k x) * (f k x ≤ b k)).
 
     Definition hoeffding_width (n : nat) : R
       := sum_range (fun k => (b k - a k) * (b k - a k)) n.
 
-    Lemma measurable_centred_sum (n : nat) : IsMeasurableMap (centred_sum P f n).
+    Lemma measurable_centred_sum `{lem : ExcludedMiddle} `{ua : Univalence}
+        (hm : forall k, IsMeasurableMap (f k)) (n : nat) : IsMeasurableMap (centred_sum P f n).
     Proof.
       exact (measurable_sum_range (fun k x => f k x - expectation P (f k)) (fun k => _) n).
     Qed.
 
-    Theorem subgaussian_centred_sum (n : nat)
+    Theorem subgaussian_centred_sum `{lem : ExcludedMiddle} `{ua : Univalence}
+        `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (hm : forall k, IsMeasurableMap (f k))
+        (hi : IndependentRVSeq P f) (n : nat)
       : SubGaussian P (centred_sum P f n) (hoeffding_width n / 4).
     Proof.
       pose (mu := fun k => expectation P (f k)).
@@ -127,25 +125,29 @@ Section Hoeffding.
       rewrite z in q. exact q.
     Qed.
 
-    Theorem hoeffding (n : nat) (hw : 0 < hoeffding_width n) (t : R) (ht : 0 ≤ t)
+    Theorem hoeffding `{lem : ExcludedMiddle} `{ua : Univalence}
+        `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (hm : forall k, IsMeasurableMap (f k))
+        (hi : IndependentRVSeq P f) (n : nat) (hw : 0 < hoeffding_width n) (t : R) (ht : 0 ≤ t)
       : P (ge_event (centred_sum P f n) t) ≤ exp (- (2 * (t * t)) / hoeffding_width n).
     Proof.
-      pose proof (measurable_centred_sum n). assert (p4 : (0 : R) < 4) by linarith.
+      pose proof (measurable_centred_sum hm n). assert (p4 : (0 : R) < 4) by linarith.
       assert (h4 : 0 < hoeffding_width n / 4) by exact (Rmult_lt_0_compat _ _ hw (Rinv_pos _ p4)).
-      pose proof (subgaussian_tail P _ _ h4 (subgaussian_centred_sum n) t ht) as q.
+      pose proof (subgaussian_tail P _ _ h4 (subgaussian_centred_sum hm hi n) t ht) as q.
       assert (z : - (t * t) / (2 * (hoeffding_width n / 4)) = - (2 * (t * t)) / hoeffding_width n).
       { cfield_paths. repeat split; first [exact (Rlt_neq _ hw) | apply Rlt_neq;
           repeat apply Rmult_lt_0_compat; first [exact Rlt_0_2 | exact p4]]. }
       rewrite z in q. exact q.
     Qed.
 
-    Theorem hoeffding_abs (n : nat) (hw : 0 < hoeffding_width n) (t : R) (ht : 0 ≤ t)
+    Theorem hoeffding_abs `{lem : ExcludedMiddle} `{ua : Univalence}
+        `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (hm : forall k, IsMeasurableMap (f k))
+        (hi : IndependentRVSeq P f) (n : nat) (hw : 0 < hoeffding_width n) (t : R) (ht : 0 ≤ t)
       : P (abs_ge_event (centred_sum P f n) t)
         ≤ 2 * exp (- (2 * (t * t)) / hoeffding_width n).
     Proof.
-      pose proof (measurable_centred_sum n). assert (p4 : (0 : R) < 4) by linarith.
+      pose proof (measurable_centred_sum hm n). assert (p4 : (0 : R) < 4) by linarith.
       assert (h4 : 0 < hoeffding_width n / 4) by exact (Rmult_lt_0_compat _ _ hw (Rinv_pos _ p4)).
-      pose proof (subgaussian_tail_abs P _ _ h4 (subgaussian_centred_sum n) t ht) as q.
+      pose proof (subgaussian_tail_abs P _ _ h4 (subgaussian_centred_sum hm hi n) t ht) as q.
       assert (z : - (t * t) / (2 * (hoeffding_width n / 4)) = - (2 * (t * t)) / hoeffding_width n).
       { cfield_paths. repeat split; first [exact (Rlt_neq _ hw) | apply Rlt_neq;
           repeat apply Rmult_lt_0_compat; first [exact Rlt_0_2 | exact p4]]. }
@@ -156,7 +158,9 @@ Section Hoeffding.
 
   (** * 3. Many sums: the union bound *)
 
-  Theorem hoeffding_union (F : nat -> nat -> X -> R) (hm : forall i k, IsMeasurableMap (F i k))
+  Theorem hoeffding_union `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+      (F : nat -> nat -> X -> R) (hm : forall i k, IsMeasurableMap (F i k))
     (hi : forall i, IndependentRVSeq P (F i)) (a b : nat -> R) (hab : forall k, a k < b k)
     (hf : forall i k x, (a k ≤ F i k x) * (F i k x ≤ b k))
     (n : nat) (hw : 0 < hoeffding_width a b n) (t : R) (ht : 0 ≤ t) (m : nat)
@@ -169,9 +173,7 @@ Section Hoeffding.
       exact (measurable_ge_event (fun x => Rabs (centred_sum P (F i) n x)) t). }
     refine (Rle_trans _ _ _ (prob_union_upto_le P U mU m) _).
     rewrite Rmult_comm, <- sum_cte. apply sum_Rle. intros i _.
-    exact (hoeffding_abs (F i) (hm i) (hi i) a b hab (hf i) n hw t ht).
+    exact (hoeffding_abs (F i) a b hab (hf i) (hm i) (hi i) n hw t ht).
   Qed.
 
 End Hoeffding.
-
-End Classical.

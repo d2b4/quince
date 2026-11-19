@@ -64,7 +64,7 @@ Section Weak.
   Definition measurable_continuous_R `{lem : ExcludedMiddle} `{ua : Univalence}
     (g : R -> R) (cg : forall x, continuity_pt g x)
     : IsMeasurableMap g
-    := @measurable_real_continuous _ _ R _ _ idmap _ g (iscontinuous_of_pt g cg).
+    := @measurable_real_continuous R _ _ _ _ idmap _ g (iscontinuous_of_pt g cg).
 
   (** * 2. The continuous mapping theorem *)
 
@@ -104,7 +104,7 @@ Section Weak.
     rewrite (expectation_law P f0 g).
     refine (transport (fun s => Un_cv s _) (path_forall _ _ (fun n => (expectation_law P (f n) g)^)) _).
     exact (dominated_convergence (pmeasure P) (fun n x => g (f n x))
-             (fun n => @measurable_real_continuous _ _ X _ _ (f n) _ g (iscontinuous_of_pt g cg))
+             (fun n => @measurable_real_continuous X _ _ _ _ (f n) _ g (iscontinuous_of_pt g cg))
              (fun x => g (f0 x)) (fun x => continuity_seq g _ (f0 x) (cg (f0 x)) (hf x))
              (fun _ => c) (fun n x => bg (f n x))).
   Qed.

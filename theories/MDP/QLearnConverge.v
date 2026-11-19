@@ -188,7 +188,7 @@ Section Converge.
   Proof.
     pose proof (measurable_filtration_le F k (S k) (leq_succ_r (leq_refl k)) _
                   (bellman_measurable inh t reward γ F ns alpha Q0 hns ma k (e^-1 i))) as m.
-    exact (@measurable_real_plus _ _ Ω (F (S k)) _ _ _ m (measurable_real_const (H := F (S k)) (- Qs (e^-1 i)))).
+    exact (@measurable_real_plus Ω (F (S k)) _ _ _ _ _ m (measurable_real_const (H := F (S k)) (- Qs (e^-1 i)))).
   Qed.
 
   Lemma steps_diverge `{lem : ExcludedMiddle} `{ua : Univalence}

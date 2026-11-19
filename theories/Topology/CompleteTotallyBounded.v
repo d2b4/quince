@@ -50,42 +50,46 @@ From Quince.Topology Require Import Space FilterConstructions FilterLimit Metric
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Stages and their centers *)
 
 Section Stages.
 
   Context `{Funext} {X : Type} (d : X -> X -> R) `{!IsMetric d}.
   Context (K : X -> HProp) (u : nat -> X) (hu : forall n, K (u n)) (net : nat -> list X)
-    (net_in : forall k y, InList y (net k) -> K y)
-    (net_cov : forall k x, K x -> merely {y : X & (InList y (net k) * (d y x < / INR (S k)))%type}).
+    (net_in : forall k y, InList y (net k) -> K y).
 
   #[local] Instance open_stages : Open X := open_metric d.
 
-  Definition stage_step (k : nat) (T : {T : nat -> Type & infinitely T})
+  Definition stage_step `{lem : ExcludedMiddle} `{ua : Univalence}
+      (net_cov : forall k x, K x -> merely {y : X & (InList y (net k) * (d y x < / INR (S k)))%type})
+      (k : nat) (T : {T : nat -> Type & infinitely T})
     : {y : X & (InList y (net k)
                 * infinitely (fun n => (T.1 n * (d y (u n) < / INR (S k)))%type))%type}
     := first_infinite (fun y n => d y (u n) < / INR (S k)) (net k) T.1 T.2
          (fun n _ => net_cov k (u n) (hu n)).
 
-  Fixpoint stage (k : nat) : {T : nat -> Type & infinitely T}.
+  Fixpoint stage `{lem : ExcludedMiddle} `{ua : Univalence}
+      (net_cov : forall k x, K x -> merely {y : X & (InList y (net k) * (d y x < / INR (S k)))%type})
+      (k : nat) : {T : nat -> Type & infinitely T}.
   Proof.
     destruct k as [| k].
     - exists (fun _ => Unit). exact (fun M => tr (M; (leq_refl M, tt))).
-    - pose (s := stage_step k (stage k)).
-      exact ((fun n => ((stage k).1 n * (d s.1 (u n) < / INR (S k)))%type); snd s.2).
+    - pose (s := stage_step net_cov k (stage lem ua net_cov k)).
+      exact ((fun n => ((stage lem ua net_cov k).1 n * (d s.1 (u n) < / INR (S k)))%type); snd s.2).
   Defined. (* computes: stage [k + 1] from stage [k] and its step *)
 
-  Definition center (k : nat) : X := (stage_step k (stage k)).1.
+  Definition center `{lem : ExcludedMiddle} `{ua : Univalence}
+      (net_cov : forall k x, K x -> merely {y : X & (InList y (net k) * (d y x < / INR (S k)))%type})
+      (k : nat) : X := (stage_step net_cov k (stage net_cov k)).1.
 
-  Lemma center_in (k : nat) : K (center k).
-  Proof. exact (net_in k _ (fst (stage_step k (stage k)).2)). Qed.
+  Lemma center_in `{lem : ExcludedMiddle} `{ua : Univalence}
+      (net_cov : forall k x, K x -> merely {y : X & (InList y (net k) * (d y x < / INR (S k)))%type})
+      (k : nat) : K (center net_cov k).
+  Proof. exact (net_in k _ (fst (stage_step net_cov k (stage net_cov k)).2)). Qed.
 
-  Lemma stage_mono (j k : nat) (p : (j <= k)%nat) (n : nat) : (stage k).1 n -> (stage j).1 n.
+  Lemma stage_mono `{lem : ExcludedMiddle} `{ua : Univalence}
+      (net_cov : forall k x, K x -> merely {y : X & (InList y (net k) * (d y x < / INR (S k)))%type})
+      (j k : nat) (p : (j <= k)%nat) (n : nat) : (stage net_cov k).1 n -> (stage net_cov j).1 n.
   Proof.
     induction p as [| k p IH].
     - exact idmap.
@@ -94,41 +98,47 @@ Section Stages.
 
   (** A late index of stage [k + 1] is within the radii of both
       centers. *)
-  Lemma center_close (j k : nat) (p : (j <= k)%nat)
-    : d (center j) (center k) < / INR (S j) + / INR (S k).
+  Lemma center_close `{lem : ExcludedMiddle} `{ua : Univalence}
+      (net_cov : forall k x, K x -> merely {y : X & (InList y (net k) * (d y x < / INR (S k)))%type})
+      (j k : nat) (p : (j <= k)%nat)
+    : d (center net_cov j) (center net_cov k) < / INR (S j) + / INR (S k).
   Proof.
-    pose proof ((stage (S k)).2 0%nat) as h. strip_truncations. destruct h as [n [_ t]].
-    pose proof (snd (stage_mono (S j) (S k) (leq_succ p) n t)) as a.
+    pose proof ((stage net_cov (S k)).2 0%nat) as h. strip_truncations. destruct h as [n [_ t]].
+    pose proof (snd (stage_mono net_cov (S j) (S k) (leq_succ p) n t)) as a.
     pose proof (snd t) as b.
-    pose proof (dist_tri (center j) (u n) (center k)).
-    pose proof (dist_sym (u n) (center k)). cbn in *. unfold center in *. linarith.
+    pose proof (dist_tri (center net_cov j) (u n) (center net_cov k)).
+    pose proof (dist_sym (u n) (center net_cov k)). cbn in *. unfold center in *. linarith.
   Qed.
 
-  Lemma center_cauchy : IsCauchy d center.
+  Lemma center_cauchy `{lem : ExcludedMiddle} `{ua : Univalence}
+      (net_cov : forall k x, K x -> merely {y : X & (InList y (net k) * (d y x < / INR (S k)))%type})
+      : IsCauchy d (center net_cov).
   Proof.
     intros e p.
     refine (Trunc_functor (-1) _ (Rinv_INR_lt (e / 2 / 2) (Rhalf_pos _ (Rhalf_pos e p)))).
     intros [N h]. exists N. intros m n hm hn.
-    pose proof (center_close N m hm). pose proof (center_close N n hn).
+    pose proof (center_close net_cov N m hm). pose proof (center_close net_cov N n hn).
     pose proof (h N (leq_refl N)). pose proof (h m hm). pose proof (h n hn).
-    pose proof (dist_tri (center m) (center N) (center n)).
-    pose proof (dist_sym (center m) (center N)). linarith.
+    pose proof (dist_tri (center net_cov m) (center net_cov N) (center net_cov n)).
+    pose proof (dist_sym (center net_cov m) (center net_cov N)). linarith.
   Qed.
 
   (** A limit of the centers is a cluster point of [u]: beyond any
       index, stage [j + 1] has a term within the [j]-th radius of the
       [j]-th center. *)
-  Theorem center_cluster (x : X) (l : is_lim center eventually x) : is_cluster d u x.
+  Theorem center_cluster `{lem : ExcludedMiddle} `{ua : Univalence}
+      (net_cov : forall k x, K x -> merely {y : X & (InList y (net k) * (d y x < / INR (S k)))%type})
+      (x : X) (l : is_lim (center net_cov) eventually x) : is_cluster d u x.
   Proof.
     intros e N p.
     pose proof (fst (is_lim_sequence_metric_iff d _ x) l (e / 2) (Rhalf_pos e p)) as a1.
     pose proof (Rinv_INR_lt (e / 2) (Rhalf_pos e p)) as a2.
     strip_truncations. destruct a1 as [N1 a1], a2 as [N2 a2].
     pose (j := nat_max N1 N2).
-    refine (Trunc_functor (-1) _ ((stage (S j)).2 N)). intros [n [hn t]].
+    refine (Trunc_functor (-1) _ ((stage net_cov (S j)).2 N)). intros [n [hn t]].
     refine (n; (hn, _)).
     pose proof (a1 j (leq_nat_max_l _ _)). pose proof (a2 j (leq_nat_max_r _ _)).
-    pose proof (snd t). pose proof (dist_tri x (center j) (u n)).
+    pose proof (snd t). pose proof (dist_tri x (center net_cov j) (u n)).
     cbn in *. unfold center in *. linarith.
   Qed.
 
@@ -142,7 +152,8 @@ Section CompleteTotallyBounded.
 
   #[local] Instance open_X : Open X := open_metric d.
 
-  Theorem totally_bounded_cluster `{HasTrChoice 0 nat} `{!IsComplete d} (K : X -> HProp)
+  Theorem totally_bounded_cluster `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{HasTrChoice 0 nat} `{!IsComplete d} (K : X -> HProp)
     (kK : closed K) (tK : IsTotallyBounded d K) (u : nat -> X) (hu : forall n, K (u n))
     : merely {x : X & (K x * is_cluster d u x)%type}.
   Proof.
@@ -161,7 +172,8 @@ Section CompleteTotallyBounded.
     exact (center_in d K u hu (fun k => (g k).1) (fun k => fst (g k).2) (fun k => snd (g k).2)).
   Qed.
 
-  Theorem totally_bounded_seq_compact `{HasTrChoice 0 nat} `{!IsComplete d} (K : X -> HProp)
+  Theorem totally_bounded_seq_compact `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{HasTrChoice 0 nat} `{!IsComplete d} (K : X -> HProp)
     (kK : closed K) (tK : IsTotallyBounded d K) : IsSeqCompact d K.
   Proof.
     intros u hu. refine (Trunc_functor (-1) _ (totally_bounded_cluster K kK tK u hu)).
@@ -170,7 +182,8 @@ Section CompleteTotallyBounded.
   Qed.
 
   (** Lebl's Exercise 7.4.12, with the nets' points in [K]. *)
-  Theorem compact_iff_closed_totally_bounded `{HasTrChoice 0 nat} `{!IsComplete d}
+  Theorem compact_iff_closed_totally_bounded `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{HasTrChoice 0 nat} `{!IsComplete d}
     (K : X -> HProp)
     : IsCompact K <-> (closed K * IsTotallyBounded d K).
   Proof.
@@ -185,19 +198,19 @@ End CompleteTotallyBounded.
 (** * 3. Examples *)
 
 (** Stage [0] holds every index. *)
-Example stage_zero `{Funext} {X : Type} (d : X -> X -> R) `{!IsMetric d}
+Example stage_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{Funext} {X : Type} (d : X -> X -> R) `{!IsMetric d}
   (K : X -> HProp) (u : nat -> X) (hu : forall n, K (u n)) (net : nat -> list X)
   (net_cov : forall k x, K x -> merely {y : X & (InList y (net k) * (d y x < / INR (S k)))%type})
   (n : nat)
   : (stage d K u hu net net_cov 0).1 n = Unit := idpath.
 
 (** Stage [1] keeps the indices within [1] of the first center. *)
-Example stage_one `{Funext} {X : Type} (d : X -> X -> R) `{!IsMetric d}
+Example stage_one `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{Funext} {X : Type} (d : X -> X -> R) `{!IsMetric d}
   (K : X -> HProp) (u : nat -> X) (hu : forall n, K (u n)) (net : nat -> list X)
   (net_cov : forall k x, K x -> merely {y : X & (InList y (net k) * (d y x < / INR (S k)))%type})
   (n : nat)
   : (stage d K u hu net net_cov 1).1 n
     = (Unit * (d (center d K u hu net net_cov 0) (u n) < / INR 1))%type
   := idpath.
-
-End Classical.

@@ -178,9 +178,9 @@ Section SampleComplexity.
     { rewrite w. pose proof (Rmult_lt_0_compat _ _ hB hB). apply (Rmult_lt_0_compat _ _ hN).
       apply Rmult_lt_0_compat; linarith. }
     rewrite (abs_ge_deviation hYe).
-    refine (Rle_trans _ _ _ (hoeffding_abs P (draw s) (fun k => hYm s (σ s) (target s) k)
-                               (hYi s (σ s) (target s)) (fun _ => - B) (fun _ => B) bound_lt
-                               (draw_between hρ s) (S n) hw (N * τ)
+    refine (Rle_trans _ _ _ (hoeffding_abs P (draw s) (fun _ => - B)
+                               (fun _ => B) bound_lt (draw_between hρ s) (fun k => hYm s (σ s) (target s) k)
+                               (hYi s (σ s) (target s)) (S n) hw (N * τ)
                                (Rmult_le_pos _ _ (Rlt_le_incl _ _ hN) hτ)) _).
     rewrite w. unfold hoeffding_exponent.
     set (b := B) in *. clearbody b. set (m := N) in *. clearbody m.

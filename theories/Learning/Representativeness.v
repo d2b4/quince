@@ -189,11 +189,11 @@ Section Concentration.
     { rewrite sum_range_const, <- INR_of_nat. cfield_paths. repeat split; positivity. }
     assert (hw : 0 < sum_range (fun k => / INR m * / INR m) m) by (rewrite w; exact (Rinv_pos _ pm)).
     pose proof (mcdiarmid P z mz hi m (fun _ => / INR m) (rep m)
-                  (measurable_rep_of loss mloss (risk P z loss) m)
                   (rep_of_agree loss (risk P z loss) m)
+                  hc
+                  (measurable_rep_of loss mloss (risk P z loss) m)
                   (fun k y y' a => rep_bounded_difference loss hloss (risk P z loss)
-                                       (risk_unit P z mz loss hloss mloss) m hm y y' k a)
-                  hc hw t ht) as q.
+                                       (risk_unit P z mz loss hloss mloss) m hm y y' k a) hw t ht) as q.
     rewrite w in q.
     assert (e : - (2 * (t * t)) / / INR m = - (2 * (INR m * (t * t)))).
     { cfield_paths. repeat split; positivity. }

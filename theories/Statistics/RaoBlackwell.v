@@ -136,8 +136,8 @@ Section Risk.
   Lemma measurable_u_sub : @IsMeasurableMap X R G _ (fun x => k x - c).
   Proof.
     pose proof (fst (fst s)) as mk.
-    exact (@measurable_real_plus _ _ X G sG k (fun _ => - c) mk
-             (@measurable_real_const _ _ X G sG (- c))).
+    exact (@measurable_real_plus X G sG _ _ k (fun _ => - c) mk
+             (@measurable_real_const X G sG _ _ (- c))).
   Qed.
 
   (** The truncation [uₙ] of [u = k - c] at level [n] is
@@ -147,8 +147,8 @@ Section Risk.
   Proof.
     pose proof measurable_u_sub as mu'.
     pose proof (@measurable_real_abs _ _ X G sG _ mu') as ma.
-    pose proof (@measurable_rind X G sG _ _ _ (@measurable_real_le _ _ X G _ ma (INR n))) as mr.
-    exact (@measurable_real_mult _ _ X G sG _ _ mu' mr).
+    pose proof (@measurable_rind X G sG _ _ _ (@measurable_real_le X G _ _ _ ma (INR n))) as mr.
+    exact (@measurable_real_mult X G sG _ _ _ _ mu' mr).
   Qed.
 
   Lemma integrable_mult_bounded (f w : X -> R) `{!IsIntegrable mu f} `{!IsMeasurableMap w}

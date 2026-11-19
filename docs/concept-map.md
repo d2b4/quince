@@ -609,6 +609,14 @@ the hypotheses, bullets after a `refine` reordered in
 `MDP/DvoretzkyExtended` is left: two of its `Context`s have the same
 binders, and the script cannot tell which an error names. Left: 172
 files with a `Section Classical`.
+Steps (45)–(48), 2026-11-19: files whose rewrite fails at one step,
+fixed by hand with their callers (each commit lists them). Step (49),
+2026-11-19: ten more (`Probability/McDiarmidSharp`, `Hoeffding`,
+`LindebergBound`, `LevyUpward`, `Statistics/DensityVersion`,
+`NeymanPearsonLaws`, `MDP/BanditRegret`, `ChainCondExp`,
+`Measure/MeasurableReal`, `Topology/CompleteTotallyBounded`), with
+the calls in 39 other files given the new order. Left: 110 files with a
+`Section Classical`.
 Owner request, 2026-11-18 (docs/process/decisions.md, "split the
 reals' structure"): finish the switch first, then split `Reals/Dedekind`
 into a constructive layer (ring, strict order, apartness, Archimedean

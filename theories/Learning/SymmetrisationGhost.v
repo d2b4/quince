@@ -96,7 +96,7 @@ Section Ghost.
   Proof.
     pose proof (issigmaalgebra_generated (block_event z m)) as sG.
     pose proof (measurable_emp_block z loss m mloss i) as me.
-    exact (@measurable_real_plus _ _ X G sG _ _ me (measurable_real_const (H := G) _)).
+    exact (@measurable_real_plus X G sG _ _ _ _ me (measurable_real_const (H := G) _)).
   Qed.
 
   Lemma measurable_adev_block (i : nat) : @IsMeasurableMap X R G _ (adev i).
@@ -104,7 +104,7 @@ Section Ghost.
     pose proof (issigmaalgebra_generated (block_event z m)) as sG.
     pose proof (measurable_dev_block i) as md.
     exact (transport (@IsMeasurableMap X R G _) (path_forall _ _ (fun x => (Rabs_Rmax _)^))
-             (@measurable_real_max _ _ X G sG _ _ md (@measurable_real_opp _ _ X G sG _ md))).
+             (@measurable_real_max X G sG _ _ _ _ md (@measurable_real_opp X G sG _ _ _ md))).
   Qed.
 
   #[local] Instance measurable_adev (i : nat) : IsMeasurableMap (adev i).
@@ -187,7 +187,7 @@ Section Ghost.
     Proof.
       pose proof (issigmaalgebra_generated (block_event z m)) as sG.
       induction n as [| n IH]; [exact (md 0) |].
-      exact (@measurable_real_max _ _ X G sG _ _ IH (md (S n))).
+      exact (@measurable_real_max X G sG _ _ _ _ IH (md (S n))).
     Qed.
 
     Lemma ec_dmax (n : nat) : forall C, G C -> EC C (dmax n) ≤ EC C F.
@@ -198,8 +198,8 @@ Section Ghost.
       pose proof (issigmaalgebra_generated (block_event z m)) as sG.
       set (h := fun x => d (S n) x - dmax n x).
       assert (mhG : @IsMeasurableMap X R G _ h).
-      { exact (@measurable_real_plus _ _ X G sG _ _ (md (S n))
-                 (@measurable_real_opp _ _ X G sG _ (measurable_dmax_block n))). }
+      { exact (@measurable_real_plus X G sG _ _ _ _ (md (S n))
+                 (@measurable_real_opp X G sG _ _ _ (measurable_dmax_block n))). }
       assert (mh : IsMeasurableMap h) by (unfold h; exact _).
       pose proof (fun x => unit_abs _ (dmax_unit (S n) x)) as bS.
       rewrite (ec_split P C mC h (dmax (S n)) bS), (ec_split P C mC h F bF).

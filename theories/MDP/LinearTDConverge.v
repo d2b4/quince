@@ -185,7 +185,7 @@ Section Converge.
                (td_iter_measurable k) θs). }
     assert (pZ : IsProcess mu F (fun k z => alpha k * ((1 - γ) * c) * V k z)).
     { constructor; [| intros k; exact _]. intros k.
-      exact (@measurable_real_scal _ _ Ω (F k) (filtration_sigma k) (alpha k * ((1 - γ) * c)) _
+      exact (@measurable_real_scal Ω (F k) (filtration_sigma k) _ _ (alpha k * ((1 - γ) * c)) _
                (@measurable_td_dist _ _ Ω (F k) (filtration_sigma k) n (fun z => td_iter k z)
                   (td_iter_measurable k) θs)). }
     assert (ha : forall k, 0 ≤ alpha k * ((1 - γ) * c)) by (intros k; exact (Rmult_le_pos _ _ (ha0 k) hκ')).

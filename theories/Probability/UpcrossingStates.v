@@ -56,7 +56,7 @@ Section UpcrossingStates.
   Proof.
     induction n as [| n IH].
     - refine (measurable_ext (H := F O) (preimage (Y O) (ray_le a)) _ _ _
-                (@measurable_real_le _ _ X (F O) (Y O) (mY O) a)).
+                (@measurable_real_le X (F O) (Y O) _ _ (mY O) a)).
       + intros x l. change (Y O x ≤ a) in l. exact (upc_in_zero a b _ l).
       + intros x e. change ((if Rle_lt_dec (Y O x) a then true else false) = true) in e.
         destruct (Rle_lt_dec (Y O x) a) as [l | l]; [exact l | destruct (false_ne_true e)].
@@ -66,9 +66,9 @@ Section UpcrossingStates.
                  ⊔ (complement (upc_set n) ⊓ preimage (Y (S n)) (ray_le a))) _ _ _
                 (measurable_join (H := F (S n)) _ _
                    (measurable_meet (H := F (S n)) _ _ IH'
-                      (@measurable_real_lt _ _ X (F (S n)) _ (Y (S n)) (mY (S n)) b))
+                      (@measurable_real_lt X (F (S n)) _ (Y (S n)) _ _ (mY (S n)) b))
                    (measurable_meet (H := F (S n)) _ _ (measurable_compl (H := F (S n)) _ IH')
-                      (@measurable_real_le _ _ X (F (S n)) (Y (S n)) (mY (S n)) a)))).
+                      (@measurable_real_le X (F (S n)) (Y (S n)) _ _ (mY (S n)) a)))).
       + intros x s. strip_truncations. change (upc_in a b (fun k => Y k x) (S n) = true). cbn.
         destruct s as [[i l] | [ni l]].
         * change (upc_in a b (fun k => Y k x) n = true) in i. rewrite i.
@@ -126,7 +126,7 @@ Section UpcrossingStates.
   Proof.
     constructor; [exact _ |]. intros n A hA.
     pose (B := level_gt (Y n) a).
-    pose proof (@measurable_real_gt _ _ X (F n) _ (Y n) (process_adapted mu F (Y := Y) n) a) as hB.
+    pose proof (@measurable_real_gt X (F n) _ (Y n) _ _ (process_adapted mu F (Y := Y) n) a) as hB.
     pose proof (measurable_meet (H := F n) A B hA hB) as hAB.
     pose proof (submartingale_step mu F (Y := Y) n (A ⊓ B) hAB) as s. unfold sint in s |- *.
     pose proof (filtration_sub n _ hAB) as mAB. pose proof (filtration_sub n _ hA) as mA.

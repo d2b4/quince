@@ -103,7 +103,7 @@ Section IntegrableSets.
     (p : forall A (gA : G A), 0 ≤ integral mu (fun x => h x * rind A x))
     : ae mu (fun x => 0 ≤ h x).
   Proof.
-    pose (A := level_lt h 0). pose (gA := @measurable_real_lt _ _ X G sG h mh 0 : G A).
+    pose (A := level_lt h 0). pose (gA := @measurable_real_lt X G sG h _ _ mh 0 : G A).
     pose proof (p A gA) as q. pose proof (integrable_mult_rind mu h A (sub A gA)).
     pose (k := fun x => - (h x * rind A x)).
     assert (nn : forall x, 0 ≤ k x).

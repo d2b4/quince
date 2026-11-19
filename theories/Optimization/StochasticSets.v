@@ -94,8 +94,8 @@ Section StochasticSets.
   Lemma measurable_iter_sub (t : nat) (i : Fin n)
     : @IsMeasurableMap Om R (F t) _ (fun w => (X t w - xs) i).
   Proof.
-    exact (@measurable_real_plus _ _ Om (F t) (filtration_sigma t) _ _ (sgd_adapted_iter P g X G F t i)
-             (@measurable_real_const _ _ Om (F t) (filtration_sigma t) _)).
+    exact (@measurable_real_plus Om (F t) (filtration_sigma t) _ _ _ _ (sgd_adapted_iter P g X G F t i)
+             (@measurable_real_const Om (F t) (filtration_sigma t) _ _ _)).
   Qed.
 
   Lemma measurable_dist (t : nat) : @IsMeasurableMap Om R (F t) _ (D t).
@@ -118,7 +118,7 @@ Section StochasticSets.
                 = fun w => dot (N t w) (scalar (rind A w) (Y w))).
     { apply path_forall. intros w. rewrite (dot_scalar_r (R := R)). cring_paths. }
     rewrite e. refine (noise_orthogonal P g X G F t hn hg _ (fun i => _) _).
-    - exact (@measurable_real_mult _ _ Om (F t) (filtration_sigma t) _ _
+    - exact (@measurable_real_mult Om (F t) (filtration_sigma t) _ _ _ _
                (@measurable_rind Om (F t) (filtration_sigma t) _ _ A a) (mY i)).
     - pose proof (integrable_mult_rind pm _ A mA (IsIntegrable0 := hY)).
       refine (integrable_ext pm (fun w => dot (Y w) (Y w) * rind A w) _ _). intros w.

@@ -112,7 +112,7 @@ Section ChainConverge.
                        | intros k; exact _]).
     assert (pZ : IsProcess mu F (fun k z => alpha k * κ * V k z)).
     { constructor; [| intros k; exact _]. intros k.
-      exact (@measurable_real_scal _ _ Ω (F k) (filtration_sigma k) (alpha k * κ) _ (td_chain_V_adapted k)). }
+      exact (@measurable_real_scal Ω (F k) (filtration_sigma k) _ _ (alpha k * κ) _ (td_chain_V_adapted k)). }
     assert (hZ : forall k z, 0 ≤ alpha k * κ * V k z).
     { intros k z. exact (Rmult_le_pos _ _ (Rmult_le_pos _ _ (ha0 k) (Rlt_le_incl _ _ hκ)) (dot_self_nonneg _)). }
     pose proof (robbins_siegmund P F U (fun k z => alpha k * κ * V k z) td_chain_U_nonneg hZ β

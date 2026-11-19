@@ -120,16 +120,16 @@ Section LeaveOut.
   Proof.
     pose proof (issigmaalgebra_generated (select_event f (all_but i) n)) as sG.
     induction m as [| m IH].
-    - exact (@measurable_real_const _ _ X _ sG 0).
+    - exact (@measurable_real_const X _ sG _ _ 0).
     - assert (lm : (m < n)%nat) by exact le.
       assert (mt : @IsMeasurableMap X R (measurable_generated (select_event f (all_but i) n)) _
                      (fun x => if all_but i m then h m (f m x) else 0)).
       { destruct (dec (m = i)) as [e | ne].
-        - destruct e^. rewrite all_but_i. exact (@measurable_real_const _ _ X _ sG 0).
+        - destruct e^. rewrite all_but_i. exact (@measurable_real_const X _ sG _ _ 0).
         - rewrite (all_but_ne m ne).
           exact (@measurable_compose X R R _ _ _ (f m) (h m) (measurable_select_term f (all_but i) n m lm (all_but_ne m ne))
                    (hh m)). }
-      exact (@measurable_real_plus _ _ X _ sG _ _
+      exact (@measurable_real_plus X _ sG _ _ _ _
                (IH (leq_trans (leq_succ_r (leq_refl m)) le)) mt).
   Qed.
 

@@ -164,7 +164,7 @@ Section CondExpPosExists.
     (n : nat) : @IsMeasurableMap X R G _ (run_max g n).
   Proof.
     induction n as [| n IH]; [exact (mg 0%nat) |].
-    exact (@measurable_real_max _ _ X G sG (run_max g n) (g (S n)) IH (mg (S n))).
+    exact (@measurable_real_max X G sG _ _ (run_max g n) (g (S n)) IH (mg (S n))).
   Qed.
 
   Lemma run_max_ae `{lem : ExcludedMiddle} `{ua : Univalence}
@@ -200,8 +200,8 @@ Section CondExpPosExists.
     assert (inc : forall n, ae mu (fun x => g n x ≤ g (S n) x)).
     { intros n.
       assert (mD : @IsMeasurableMap X R G _ (fun x => g (S n) x - g n x))
-        by exact (@measurable_real_plus _ _ X G sG (g (S n)) (fun x => - g n x) (mg (S n))
-                    (@measurable_real_opp _ _ X G sG (g n) (mg n))).
+        by exact (@measurable_real_plus X G sG _ _ (g (S n)) (fun x => - g n x) (mg (S n))
+                    (@measurable_real_opp X G sG _ _ (g n) (mg n))).
       refine (ae_mono mu _ _ _ (ae_nonneg_of_sets mu G sG sub (fun x => g (S n) x - g n x) mD _)).
       - intros x l. cbn in l. linarith.
       - intros A gA. pose proof (integrable_mult_rind mu (g n) A (sub A gA)).

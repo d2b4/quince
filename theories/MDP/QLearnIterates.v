@@ -158,13 +158,13 @@ Section Adapted.
         pose proof (@measurable_amax Ω (F (S k)) (filtration_sigma (S k)) _ _ (A x) _
                       (fun a z => qlearn inh reward γ ns alpha Q0 k (x; a) z) (fun a => mq (x; a)) (inh x)) as mm.
         unfold qtarget, qmax.
-        exact (@measurable_real_plus _ _ Ω (F (S k)) _ _ _ (measurable_real_const (H := F (S k)) _)
-                 (@measurable_real_scal _ _ Ω (F (S k)) _ γ _ mm)). }
-      exact (@measurable_real_plus _ _ Ω (F (S k)) _ _ _
-               (@measurable_real_mult _ _ Ω (F (S k)) _ _ _
-                  (@measurable_real_plus _ _ Ω (F (S k)) _ _ _ (measurable_real_const (H := F (S k)) 1)
-                     (@measurable_real_opp _ _ Ω (F (S k)) _ _ mak)) (mq sa))
-               (@measurable_real_mult _ _ Ω (F (S k)) _ _ _ mak mt)).
+        exact (@measurable_real_plus Ω (F (S k)) _ _ _ _ _ (measurable_real_const (H := F (S k)) _)
+                 (@measurable_real_scal Ω (F (S k)) _ _ _ γ _ mm)). }
+      exact (@measurable_real_plus Ω (F (S k)) _ _ _ _ _
+               (@measurable_real_mult Ω (F (S k)) _ _ _ _ _
+                  (@measurable_real_plus Ω (F (S k)) _ _ _ _ _ (measurable_real_const (H := F (S k)) 1)
+                     (@measurable_real_opp Ω (F (S k)) _ _ _ _ mak)) (mq sa))
+               (@measurable_real_mult Ω (F (S k)) _ _ _ _ _ mak mt)).
   Qed.
 
 End Adapted.

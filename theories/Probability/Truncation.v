@@ -67,7 +67,7 @@ Section Truncation.
   Lemma measurable_truncate `{lem : ExcludedMiddle} `{ua : Univalence}
       (t : R) : IsMeasurableMap (truncate t).
   Proof.
-    exact (@measurable_real_mult _ _ R _ _ idmap (rind (level_lt idmap t)) _
+    exact (@measurable_real_mult R _ _ _ _ idmap (rind (level_lt idmap t)) _
              (measurable_rind _ (measurable_real_lt idmap t))).
   Qed.
 

@@ -93,7 +93,7 @@ Section UpcrossingInequality.
   Proof.
     refine (filtration_sub (S n) _ (measurable_meet (H := F (S n)) _ _
               (filtration_succ n _ (upc_set_measurable mY n)) (measurable_compl (H := F (S n)) _
-                 (@measurable_real_lt _ _ X (F (S n)) _ (Y (S n)) (mY (S n)) b)))).
+                 (@measurable_real_lt X (F (S n)) _ (Y (S n)) _ _ (mY (S n)) b)))).
   Qed.
 
   Global Instance integrable_upc_U `{lem : ExcludedMiddle} `{ua : Univalence}

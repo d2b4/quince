@@ -93,9 +93,9 @@ Section Moment.
       (ma : forall sa, IsAdapted F (fun k => alpha k sa)) (k : nat) (sa : {s : X & A s}) (x : X)
     : @IsMeasurableMap Ω R (F k) _ (fun z => dev k sa x z * dev k sa x z).
   Proof.
-    pose proof (@measurable_real_plus _ _ Ω (F k) _ _ _ (qtarget_measurable inh reward γ F ns alpha Q0 hns ma k sa x)
-                  (@measurable_real_opp _ _ Ω (F k) _ _ (bellman_measurable inh t reward γ F ns alpha Q0 hns ma k sa))) as m.
-    exact (@measurable_real_mult _ _ Ω (F k) _ _ _ m m).
+    pose proof (@measurable_real_plus Ω (F k) _ _ _ _ _ (qtarget_measurable inh reward γ F ns alpha Q0 hns ma k sa x)
+                  (@measurable_real_opp Ω (F k) _ _ _ _ (bellman_measurable inh t reward γ F ns alpha Q0 hns ma k sa))) as m.
+    exact (@measurable_real_mult Ω (F k) _ _ _ _ _ m m).
   Qed.
 
   Lemma qmoment_measurable `{lem : ExcludedMiddle} `{ua : Univalence}

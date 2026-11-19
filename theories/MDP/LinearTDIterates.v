@@ -101,7 +101,7 @@ Section Iterates.
     : @IsMeasurableMap Ω R (F k) _ (fun z => td_iter k z j).
   Proof.
     revert j. induction k as [| k IH]; intro j.
-    - exact (@measurable_real_const _ _ Ω (F 0) (filtration_sigma 0) (θ0 j)).
+    - exact (@measurable_real_const Ω (F 0) (filtration_sigma 0) _ _ (θ0 j)).
     - pose proof (fun i => measurable_filtration_le F k (S k) (leq_succ_r (leq_refl k)) _ (IH i)) as IH'.
       pose proof (@measurable_select Ω (F (S k)) (filtration_sigma (S k)) _ _ (X * X) _ (smp k)
                     (fun xy => transport (F (S k))
@@ -110,8 +110,8 @@ Section Iterates.
                     (fun xy z => td_dir r γ φ (td_iter k z) xy j)
                     (fun xy => @measurable_td_dir Ω (F (S k)) (filtration_sigma (S k)) X r γ n φ
                                  (fun z => td_iter k z) IH' xy j)) as ms.
-      exact (@measurable_real_plus _ _ Ω (F (S k)) (filtration_sigma (S k)) _ _ (IH' j)
-               (@measurable_real_scal _ _ Ω (F (S k)) (filtration_sigma (S k)) (alpha k) _ ms)).
+      exact (@measurable_real_plus Ω (F (S k)) (filtration_sigma (S k)) _ _ _ _ (IH' j)
+               (@measurable_real_scal Ω (F (S k)) (filtration_sigma (S k)) _ _ (alpha k) _ ms)).
   Qed.
 
   Lemma td_iter_measurable_all (k : nat) (j : Fin n) : IsMeasurableMap (fun z => td_iter k z j).

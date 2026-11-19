@@ -147,7 +147,7 @@ Section ChainNoise.
                   ((chain_iter_measurable hs) k) θs (x, y)) as h1.
     pose proof (@measurable_td_H Ω (F k) (filtration_sigma k) X _ t m δ ν hd hm hδ hδ1 d r γ n φ θs (fun z => θ k z) _
                   _ hst ((chain_iter_measurable hs) k) y) as h2.
-    exact (@measurable_real_plus _ _ Ω (F k) (filtration_sigma k) _ _ h1 h2).
+    exact (@measurable_real_plus Ω (F k) (filtration_sigma k) _ _ _ _ h1 h2).
   Qed.
 
   Lemma td_chain_noise_integrable `{lem : ExcludedMiddle} `{ua : Univalence}
@@ -172,7 +172,7 @@ Section ChainNoise.
     set (W := fun x y z => (td_chain_q hst) (θ k z) x y * rind U z).
     assert (mW : forall x y, @IsMeasurableMap Ω R (F k) _ (W x y)).
     { intros x y.
-      exact (@measurable_real_mult _ _ Ω (F k) (filtration_sigma k) _ _ (td_chain_q_measurable hst hs k x y) mU). }
+      exact (@measurable_real_mult Ω (F k) (filtration_sigma k) _ _ _ _ (td_chain_q_measurable hst hs k x y) mU). }
     assert (hW : forall x y z, Rabs (W x y z) ≤ (td_chain_q_bound hst) k).
     { intros x y z. unfold W. rewrite Rabs_mult.
       pose proof (Rmult_le_compat_l _ _ _ (Rabs_pos (td_chain_q hst (θ k z) x y)) (rind_abs U z)) as h.

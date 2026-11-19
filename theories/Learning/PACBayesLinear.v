@@ -111,8 +111,8 @@ Section PACBayes.
       transitivity (sum_range (fun _ : nat => 1) m).
       - apply ap011; [| reflexivity]. apply path_forall. intros k. cring_paths.
       - rewrite sum_range_const, <- INR_of_nat. cring_paths. }
-    pose proof (subgaussian_centred_sum P F mF iF (fun _ => 0) (fun _ => 1) (fun _ => Rlt_0_1)
-                  (fun k x => hloss i (z k x)) m) as hs.
+    pose proof (subgaussian_centred_sum P F (fun _ => 0) (fun _ => 1) (fun _ => Rlt_0_1) (fun k x => hloss i (z k x)) mF
+                  iF m) as hs.
     pose proof (subgaussian_opp P _ _ hs) as ho. rewrite w in ho.
     refine (transport (fun f => SubGaussian P f _)
               (path_forall _ _ (fun x => (scaled_gap P z mz hl loss mloss i m hm x)^)) _).

@@ -191,7 +191,7 @@ Section CondExpL1Laws.
     pose proof (cond_exp1_spec mu hfin G sG sub (lp_class mu 1 f)) as [su pu].
     strip_truncations. destruct su as [k [mk ek]]. rewrite <- ek.
     change (lp_norm mu 1 k ≤ lp_norm mu 1 f). rewrite (lp_norm_one mu k), (lp_norm_one mu f).
-    pose (A := level_lt k 0). pose (gA := @measurable_real_lt _ _ X G sG k mk 0 : G A).
+    pose (A := level_lt k 0). pose (gA := @measurable_real_lt X G sG k _ _ mk 0 : G A).
     pose proof (integrable_of_islp_one mu f). pose proof (integrable_of_islp_one mu k).
     pose proof (integrable_mult_rind mu f A (sub A gA)). pose proof (integrable_mult_rind mu k A (sub A gA)).
     assert (lin : forall h : X -> R, IsIntegrable mu h -> IsIntegrable mu (fun x => h x * rind A x)

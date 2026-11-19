@@ -53,7 +53,7 @@ Section IdenticallyDistributed.
     (k : nat)
     : IsIntegrable (pmeasure P) (fun x => f k x * f k x).
   Proof.
-    pose proof (@measurable_real_mult _ _ R _ _ idmap idmap _ _) as msq.
+    pose proof (@measurable_real_mult R _ _ _ _ idmap idmap _ _) as msq.
     pose proof (integrable_square_of_fourth (f 0%nat) (IsMeasurableMap0 := hm 0%nat) h4) as i0.
     pose proof (@integrable_law _ _ _ _ _ P _ (f 0%nat) (hm 0%nat) (fun y => y * y) msq i0) as l0.
     rewrite <- (hlaw k) in l0.
@@ -76,8 +76,8 @@ Section IdenticallyDistributed.
     : variance P (f k) = variance P (f 0%nat).
   Proof.
     unfold variance. rewrite (mean_iid hm hlaw k). set (mu := expectation P (f 0%nat)).
-    pose proof (@measurable_real_plus _ _ R _ _ idmap (fun _ => - mu) _ _) as m1.
-    pose proof (@measurable_real_mult _ _ R _ _ (fun y => y + - mu) (fun y => y + - mu) m1 m1)
+    pose proof (@measurable_real_plus R _ _ _ _ idmap (fun _ => - mu) _ _) as m1.
+    pose proof (@measurable_real_mult R _ _ _ _ (fun y => y + - mu) (fun y => y + - mu) m1 m1)
       as mg.
     set (g := fun y => (y + - mu) * (y + - mu)) in mg. change (IsMeasurableMap g) in mg.
     refine ((@expectation_law _ _ _ _ _ P _ (f k) (hm k) g mg)^ @ _

@@ -156,9 +156,9 @@ Section PluginMean.
     assert (hw : 0 < hoeffding_width (fun _ => lo) (fun _ => hi) (S n)).
     { rewrite w. exact (Rmult_lt_0_compat _ _ hN (Rmult_lt_0_compat _ _ hd hd)). }
     rewrite (abs_ge_pair_mean_dev hYe).
-    refine (Rle_trans _ _ _ (hoeffding_abs P _ (fun k => hYm x a g k)
-                               (hYi x a g) (fun _ => lo) (fun _ => hi) (fun _ => hlh)
-                               (fun k ω => hg (Y x a k ω)) (S n) hw (N * τ)
+    refine (Rle_trans _ _ _ (hoeffding_abs P _ (fun _ => lo)
+                               (fun _ => hi) (fun _ => hlh) (fun k ω => hg (Y x a k ω)) (fun k => hYm x a g k)
+                               (hYi x a g) (S n) hw (N * τ)
                                (Rmult_le_pos _ _ (Rlt_le_incl _ _ hN) hτ)) _).
     rewrite w.
     set (d := hi - lo) in *. clearbody d. set (m := N) in *. clearbody m.

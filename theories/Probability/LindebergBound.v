@@ -47,39 +47,34 @@ From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation In
 From Quince.Numbers Require Import Linarith.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 
 Section Row.
 
-  Context `{HasTrChoice 0 nat} {X : Type} `{IsSigmaAlgebra X}
-    (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}.
+  Context `{HasTrChoice 0 nat} {X : Type} `{IsSigmaAlgebra X} (P : (X -> HProp) -> R).
 
   (** * 1. The Lindeberg sum *)
 
   (** [Σ E [Xᵢ² 1[|Xᵢ| > ε]]]. *)
-  Definition lindeberg_sum (f : nat -> X -> R) (n : nat) (eps : R) : R
+  Definition lindeberg_sum `{lem : ExcludedMiddle} `{ua : Univalence}
+      (f : nat -> X -> R) (n : nat) (eps : R) : R
     := sum_range (fun k => expectation P (fun x => f k x * f k x * rind (abs_exceeds (f k) eps) x)) n.
 
   (** * 2. One term *)
 
   Section Step.
 
-    Context (f : nat -> X -> R) (hm : forall k, IsMeasurableMap (f k)) (hi : IndependentRVSeq P f)
-      (hint1 : forall k, IsIntegrable (pmeasure P) (f k))
-      (hint2 : forall k, IsIntegrable (pmeasure P) (fun x => f k x * f k x))
-      (hmean : forall k, expectation P (f k) = 0)
-      (g g1 g2 : R -> R) (B0 B1 B2 : R)
-      (hd0 : forall w, derivable_pt_lim g w (g1 w)) (hd1 : forall w, derivable_pt_lim g1 w (g2 w))
-      (b0 : forall w, Rabs (g w) ≤ B0) (b1 : forall w, Rabs (g1 w) ≤ B1)
-      (b2 : forall w, Rabs (g2 w) ≤ B2) (n : nat) (eps : R) (he : 0 < eps).
+    Context (f : nat -> X -> R) (g g1 g2 : R -> R) (B0 B1 B2 : R) (n : nat) (eps : R) (he : 0 < eps).
 
-    Lemma row_term_bound (i : nat) (lt : (i < n)%nat)
+    Lemma row_term_bound `{lem : ExcludedMiddle} `{ua : Univalence}
+        `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (hm : forall k, IsMeasurableMap (f k))
+        (hi : IndependentRVSeq P f) (hint1 : forall k, IsIntegrable (pmeasure P) (f k))
+        (hint2 : forall k, IsIntegrable (pmeasure P) (fun x => f k x * f k x))
+        (hmean : forall k, expectation P (f k) = 0) (hd0 : forall w, derivable_pt_lim g w (g1 w))
+        (hd1 : forall w, derivable_pt_lim g1 w (g2 w)) (b0 : forall w, Rabs (g w) ≤ B0)
+        (b1 : forall w, Rabs (g1 w) ≤ B1) (b2 : forall w, Rabs (g2 w) ≤ B2)
+        (i : nat) (lt : (i < n)%nat)
       (hv1 : expectation P (fun x => f i x * f i x) ≤ 1)
       : Rabs (expectation P (fun x => f i x * g (row_sum f n x))
               - expectation P (fun x => f i x * f i x) * expectation P (fun x => g1 (row_sum f n x)))
@@ -130,7 +125,14 @@ Section Row.
 
     (** * 3. The row *)
 
-    Theorem row_step (hvar : sum_range (fun k => expectation P (fun x => f k x * f k x)) n = 1)
+    Theorem row_step `{lem : ExcludedMiddle} `{ua : Univalence}
+        `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (hm : forall k, IsMeasurableMap (f k))
+        (hi : IndependentRVSeq P f) (hint1 : forall k, IsIntegrable (pmeasure P) (f k))
+        (hint2 : forall k, IsIntegrable (pmeasure P) (fun x => f k x * f k x))
+        (hmean : forall k, expectation P (f k) = 0) (hd0 : forall w, derivable_pt_lim g w (g1 w))
+        (hd1 : forall w, derivable_pt_lim g1 w (g2 w)) (b0 : forall w, Rabs (g w) ≤ B0)
+        (b1 : forall w, Rabs (g1 w) ≤ B1) (b2 : forall w, Rabs (g2 w) ≤ B2)
+        (hvar : sum_range (fun k => expectation P (fun x => f k x * f k x)) n = 1)
       : Rabs (expectation P (fun x => g1 (row_sum f n x))
               - expectation P (fun x => row_sum f n x * g (row_sum f n x)))
         ≤ B2 * (3 * eps / 2 + / eps * lindeberg_sum f n eps) + 2 * B1 * lindeberg_sum f n eps.
@@ -149,7 +151,7 @@ Section Row.
       assert (er : forall p q, B2 * eps / 2 * p + 2 * B1 * q + B2 * (eps * p + / eps * q)
                                = al * p + be * q) by (intros p q; unfold al, be; cring_paths).
       pose proof (stein_row_sum P f hm hint1 g g1 B0 hd0 b0 n (fun k => al * V k + be * T k)
-                    (fun k lk => transport (fun r => _ ≤ r) (er _ _) (row_term_bound k lk (vle k lk))))
+                    (fun k lk => transport (fun r => _ ≤ r) (er _ _) (row_term_bound hm hi hint1 hint2 hmean hd0 hd1 b0 b1 b2 k lk (vle k lk))))
         as t.
       fold V in t. rewrite hvar in t.
       unfold sum_range in t. rewrite fold_range_op in t.
@@ -167,7 +169,9 @@ Section Row.
   End Step.
 
   (** The bound for [E h (W)]. *)
-  Theorem row_bound (f : nat -> X -> R) (hm : forall k, IsMeasurableMap (f k))
+  Theorem row_bound `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+      (f : nat -> X -> R) (hm : forall k, IsMeasurableMap (f k))
     (hi : IndependentRVSeq P f)
     (hint1 : forall k, IsIntegrable (pmeasure P) (f k))
     (hint2 : forall k, IsIntegrable (pmeasure P) (fun x => f k x * f k x))
@@ -183,8 +187,8 @@ Section Row.
     pose proof (measurable_sum_range f hm n).
     pose proof (integrable_sum_range P f hint1 n).
     exact (stein_transfer P (row_sum f n) h h' hd Hb Hd hb hb1 c hN _
-             (fun g g1 g2 d0 d1 b0 b1 b2 => row_step f hm hi hint1 hint2 hmean g g1 g2 _ _ _
-                                              d0 d1 b0 b1 b2 n eps he hvar)).
+             (fun g g1 g2 d0 d1 b0 b1 b2 => row_step f g g1 g2 _ _ _ n eps he hm hi hint1 hint2 hmean
+                                              d0 d1 b0 b1 b2 hvar)).
   Qed.
 
 End Row.
@@ -192,10 +196,8 @@ End Row.
 (** * 4. Examples *)
 
 (** An empty row has no tail. *)
-Example lindeberg_sum_nil `{HasTrChoice 0 nat} {X : Type}
+Example lindeberg_sum_nil `{lem : ExcludedMiddle} `{ua : Univalence} `{HasTrChoice 0 nat} {X : Type}
   `{IsSigmaAlgebra X} (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}
   (f : nat -> X -> R) (eps : R)
   : lindeberg_sum P f 0 eps = 0
   := idpath.
-
-End Classical.

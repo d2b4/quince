@@ -110,7 +110,7 @@ Section Factor.
   Proof.
     pose proof (measurable_of_sub G sub W mW).
     pose proof (@measurable_of_real X G sG _ _ W mW) as mp.
-    pose proof (@measurable_of_real X G sG _ _ _ (@measurable_real_opp _ _ X G sG W mW)) as mn.
+    pose proof (@measurable_of_real X G sG _ _ _ (@measurable_real_opp X G sG _ _ W mW)) as mn.
     pose proof (lintegral_factor_of_sets mu G sG sub (Dp D) (Dn D) (lintegral_parts_of_sets mu G sub D hD) _ mp)
       as ep.
     pose proof (lintegral_factor_of_sets mu G sG sub (Dp D) (Dn D) (lintegral_parts_of_sets mu G sub D hD) _ mn)

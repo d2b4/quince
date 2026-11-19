@@ -111,7 +111,7 @@ Section CondExpSets.
     (p : forall A (gA : G A), l2_qinner mu (lp_class mu 2 h) (lp_class mu 2 (lpf_rind A (sub A gA))) = 0)
     : ae mu (fun x => h x ≤ 0).
   Proof.
-    pose (A := level_gt h 0). pose (gA := @measurable_real_gt _ _ X G sG h mh 0 : G A).
+    pose (A := level_gt h 0). pose (gA := @measurable_real_gt X G sG h _ _ mh 0 : G A).
     pose proof (p A gA) as q. change (integral mu (fun x => h x * rind A x) = 0) in q.
     pose proof (islp_rind mu A (sub A gA) (hfin A)).
     assert (nn : forall x, 0 ≤ h x * rind A x).

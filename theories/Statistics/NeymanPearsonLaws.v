@@ -41,51 +41,55 @@ From Quince.Statistics Require Import NeymanPearson NeymanPearsonUnique.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 
 Section NeymanPearsonLaws.
 
-  Context {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
-    (P0 P1 : (X -> HProp) -> R) `{!IsProbabilityMeasure P0} `{!IsProbabilityMeasure P1}.
+  Context {X : Type} `{Measurable X} `{!IsSigmaAlgebra X} (P0 P1 : (X -> HProp) -> R).
 
   (** * 1. The dominating measure and law densities *)
 
   (** [μ = P₀ + P₁]. *)
-  Definition np_dominating : (X -> HProp) -> ennreal
+  Definition np_dominating `{lem : ExcludedMiddle} `{ua : Univalence} : (X -> HProp) -> ennreal
     := measure_plus (pmeasure P0) (pmeasure P1).
 
-  Example np_dominating_at (U : X -> HProp)
+  Example np_dominating_at `{lem : ExcludedMiddle} `{ua : Univalence} (U : X -> HProp)
     : np_dominating U = of_real (P0 U) + of_real (P1 U) := idpath.
 
-  #[local] Instance ismeasure_np_dominating : IsMeasure np_dominating.
+  #[local] Instance ismeasure_np_dominating `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P0}
+      `{IsProbabilityMeasure1 : !IsProbabilityMeasure P1} : IsMeasure np_dominating.
   Proof. unfold np_dominating. exact _. Qed.
 
-  Lemma np_dominating_finite : np_dominating top <> infty.
+  Lemma np_dominating_finite `{lem : ExcludedMiddle} `{ua : Univalence}
+      : np_dominating top <> infty.
   Proof. apply measure_plus_finite; apply of_real_ne_infty. Qed.
 
-  Lemma abs_cont_np_dominating_0 : abs_cont (pmeasure P0) np_dominating.
+  Lemma abs_cont_np_dominating_0 `{lem : ExcludedMiddle} `{ua : Univalence}
+      : abs_cont (pmeasure P0) np_dominating.
   Proof. intros U _ z. exact (ennreal_plus_eq_zero_l _ _ z). Qed.
 
-  Lemma abs_cont_np_dominating_1 : abs_cont (pmeasure P1) np_dominating.
+  Lemma abs_cont_np_dominating_1 `{lem : ExcludedMiddle} `{ua : Univalence}
+      : abs_cont (pmeasure P1) np_dominating.
   Proof. intros U _ z. exact (ennreal_plus_eq_zero_r _ _ z). Qed.
 
   (** [p] is a density of the law [P] over [μ]. *)
-  Definition IsLawDensity (P : (X -> HProp) -> R) (p : X -> R) : Type
+  Definition IsLawDensity `{lem : ExcludedMiddle} `{ua : Univalence}
+      (P : (X -> HProp) -> R) (p : X -> R) : Type
     := IsMeasurableMap p * (forall x, 0 ≤ p x)
        * (forall U, is_measurable U -> pmeasure P U = with_density np_dominating p U).
 
-  Example islawdensity_at (P : (X -> HProp) -> R) (p : X -> R)
+  Example islawdensity_at `{lem : ExcludedMiddle} `{ua : Univalence}
+      (P : (X -> HProp) -> R) (p : X -> R)
     : IsLawDensity P p
       = prod (prod (IsMeasurableMap p) (forall x, 0 ≤ p x))
           (forall U, is_measurable U -> of_real (P U) = with_density np_dominating p U)
     := idpath.
 
-  Theorem law_density_exists `{HasTrChoice 0 nat} (P : (X -> HProp) -> R)
+  Theorem law_density_exists `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P0}
+      `{IsProbabilityMeasure1 : !IsProbabilityMeasure P1}
+      `{HasTrChoice 0 nat} (P : (X -> HProp) -> R)
     `{!IsProbabilityMeasure P} (ac : abs_cont (pmeasure P) np_dominating)
     : merely {p : X -> R & IsLawDensity P p}.
   Proof.
@@ -94,7 +98,9 @@ Section NeymanPearsonLaws.
     strip_truncations. destruct r as [p [[m n] e]]. exact (tr (p; ((m, n), e))).
   Qed.
 
-  Corollary np_densities_exist `{HasTrChoice 0 nat}
+  Corollary np_densities_exist `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P0}
+      `{IsProbabilityMeasure1 : !IsProbabilityMeasure P1} `{HasTrChoice 0 nat}
     : merely {p0 : X -> R & {p1 : X -> R & prod (IsLawDensity P0 p0) (IsLawDensity P1 p1)}}.
   Proof.
     pose proof (law_density_exists P0 abs_cont_np_dominating_0) as r0.
@@ -107,17 +113,23 @@ Section NeymanPearsonLaws.
 
   Section Density.
 
-    Context (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P} (p : X -> R)
-      (hp : IsLawDensity P p).
+    Context (P : (X -> HProp) -> R) (p : X -> R).
 
-    Lemma law_density_expectation (g : X -> R) `{!IsMeasurableMap g}
+    Lemma law_density_expectation `{lem : ExcludedMiddle} `{ua : Univalence}
+        `{IsProbabilityMeasure0 : !IsProbabilityMeasure P0}
+        `{IsProbabilityMeasure1 : !IsProbabilityMeasure P1} (hp : IsLawDensity P p)
+        (g : X -> R) `{!IsMeasurableMap g}
       : expectation P g = integral np_dominating (fun x => g x * p x).
     Proof.
       destruct hp as [[m n] e].
       exact (integral_agree _ _ e g @ integral_with_density np_dominating p n g).
     Qed.
 
-    Lemma integrable_law_density : IsIntegrable np_dominating p.
+    Lemma integrable_law_density `{lem : ExcludedMiddle} `{ua : Univalence}
+        `{IsProbabilityMeasure0 : !IsProbabilityMeasure P0}
+        `{IsProbabilityMeasure1 : !IsProbabilityMeasure P1}
+        `{IsProbabilityMeasure2 : !IsProbabilityMeasure P} (hp : IsLawDensity P p)
+        : IsIntegrable np_dominating p.
     Proof.
       destruct hp as [[m n] e].
       pose proof (integrable_agree _ _ e (fun _ => 1)) as i.
@@ -132,20 +144,29 @@ Section NeymanPearsonLaws.
 
   Section Laws.
 
-    Context (p0 p1 : X -> R) (h0 : IsLawDensity P0 p0) (h1 : IsLawDensity P1 p1)
-      (c gam : R) (hc : 0 ≤ c) (hg : 0 ≤ gam) (hg1 : gam ≤ 1)
-      (phi : X -> R) (tphi : IsTest phi).
+    Context (p0 p1 : X -> R) (c gam : R) (hc : 0 ≤ c) (hg : 0 ≤ gam) (hg1 : gam ≤ 1) (phi : X -> R).
 
-    #[local] Instance integrable_p0 : IsIntegrable np_dominating p0
+    #[local] Instance integrable_p0 `{lem : ExcludedMiddle} `{ua : Univalence}
+        `{IsProbabilityMeasure0 : !IsProbabilityMeasure P0}
+        `{IsProbabilityMeasure1 : !IsProbabilityMeasure P1} (h0 : IsLawDensity P0 p0)
+        : IsIntegrable np_dominating p0
       := integrable_law_density P0 p0 h0.
-    #[local] Instance integrable_p1 : IsIntegrable np_dominating p1
+    #[local] Instance integrable_p1 `{lem : ExcludedMiddle} `{ua : Univalence}
+        `{IsProbabilityMeasure0 : !IsProbabilityMeasure P0}
+        `{IsProbabilityMeasure1 : !IsProbabilityMeasure P1} (h1 : IsLawDensity P1 p1)
+        : IsIntegrable np_dominating p1
       := integrable_law_density P1 p1 h1.
 
     Local Notation delta := (np_test p0 p1 c gam).
 
-    Theorem neyman_pearson_laws (hlev : expectation P0 phi ≤ expectation P0 delta)
+    Theorem neyman_pearson_laws `{lem : ExcludedMiddle} `{ua : Univalence}
+        `{IsProbabilityMeasure0 : !IsProbabilityMeasure P0}
+        `{IsProbabilityMeasure1 : !IsProbabilityMeasure P1} (h0 : IsLawDensity P0 p0)
+        (h1 : IsLawDensity P1 p1) (tphi : IsTest phi)
+        (hlev : expectation P0 phi ≤ expectation P0 delta)
       : expectation P1 phi ≤ expectation P1 delta.
     Proof.
+      pose proof (integrable_p0 h0). pose proof (integrable_p1 h1).
       pose proof (fst (np_test_is_test np_dominating p0 p1 c gam hg hg1)).
       pose proof (fst tphi).
       rewrite (law_density_expectation P0 p0 h0 phi),
@@ -154,10 +175,15 @@ Section NeymanPearsonLaws.
       exact (neyman_pearson np_dominating p0 p1 c gam hc hg hg1 phi tphi hlev).
     Qed.
 
-    Theorem np_unique_laws (hlev : expectation P0 phi ≤ expectation P0 delta)
+    Theorem np_unique_laws `{lem : ExcludedMiddle} `{ua : Univalence}
+        `{IsProbabilityMeasure0 : !IsProbabilityMeasure P0}
+        `{IsProbabilityMeasure1 : !IsProbabilityMeasure P1} (h0 : IsLawDensity P0 p0)
+        (h1 : IsLawDensity P1 p1) (tphi : IsTest phi)
+        (hlev : expectation P0 phi ≤ expectation P0 delta)
       (hpow : expectation P1 delta ≤ expectation P1 phi)
       : ae np_dominating (fun x => np_gap p0 p1 c x <> 0 -> phi x = delta x).
     Proof.
+      pose proof (integrable_p0 h0). pose proof (integrable_p1 h1).
       pose proof (fst (np_test_is_test np_dominating p0 p1 c gam hg hg1)).
       pose proof (fst tphi).
       rewrite (law_density_expectation P0 p0 h0 phi),
@@ -170,5 +196,3 @@ Section NeymanPearsonLaws.
   End Laws.
 
 End NeymanPearsonLaws.
-
-End Classical.

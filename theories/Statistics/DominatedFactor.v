@@ -85,9 +85,9 @@ Section Clamp.
       exact (integral_nonneg mu _
                (fun x => Rmult_le_pos _ _ (rind_nonneg B x) (rind_nonneg A x))). }
     assert (hi : ae mu (fun x => 0 ≤ 1 - k x)).
-    { pose proof (@measurable_real_opp _ _ X G sG k mk) as mo.
+    { pose proof (@measurable_real_opp X G sG _ _ k mk) as mo.
       refine (ae_nonneg_of_sets mu G sG sub (fun x => 1 - k x)
-                (@measurable_real_plus _ _ X G sG _ _ (@measurable_real_const _ _ X G sG 1) mo)
+                (@measurable_real_plus X G sG _ _ _ _ (@measurable_real_const X G sG _ _ 1) mo)
                 (fun A gA => _)).
       pose proof (integrable_rind mu A (sub A gA) (hfin A)).
       pose proof (integrable_mult_rind mu k A (sub A gA)).
@@ -239,8 +239,8 @@ Section HSMeasure.
     pose proof (integrable_ext (mu (ths i)) (fun x => hs_const i * rind B x)
                   (fun x => rind B x * hs_const i)
                   (fun x => Rmult_comm _ _)).
-    exact (snd (cond_exp_of_density (mu (ths i)) G sG sub (rind B) k (c i) (fun _ => hs_const i)
-                  (@measurable_real_const _ _ X G sG _) (fun _ => hs_const_nonneg i)) A gA).
+    exact (snd (cond_exp_of_density (mu (ths i)) G sG sub (rind B) k (fun _ => hs_const i)
+                  (fun _ => hs_const_nonneg i) (c i) (@measurable_real_const X G sG _ _ _)) A gA).
   Qed.
 
 End HSMeasure.

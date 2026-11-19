@@ -159,7 +159,7 @@ Section Entry.
              (@measurable_counts _ _ X _ sG k delta (table_off i s n)
                 (measurable_table_off i s n N hN) n i)
              (fun v _ => ind (s < v)%nat)
-             (fun v => @measurable_real_const _ _ X _ sG _)).
+             (fun v => @measurable_real_const X _ sG _ _ _)).
   Qed.
 
   (** The event that arm [i] reads its [s]-th entry is independent of

@@ -95,10 +95,10 @@ Section Block.
                                           (fun x => sum_range (fun k => loss i (z k x)) n)).
     { intros n. induction n as [| n IH]; intros le.
       - exact (measurable_real_const (H := measurable_generated (block_event z m)) 0).
-      - exact (@measurable_real_plus _ _ X (measurable_generated (block_event z m)) sG _ _
+      - exact (@measurable_real_plus X (measurable_generated (block_event z m)) sG _ _ _ _
                  (IH (leq_succ_l le)) (ml n le)). }
     unfold emp_risk, emp_sum.
-    exact (@measurable_real_mult _ _ X (measurable_generated (block_event z m)) sG _ (fun _ => / INR m)
+    exact (@measurable_real_mult X (measurable_generated (block_event z m)) sG _ _ _ (fun _ => / INR m)
              (ms m (leq_refl m)) (measurable_real_const (H := measurable_generated (block_event z m)) _)).
   Qed.
 

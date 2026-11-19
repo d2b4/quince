@@ -112,9 +112,9 @@ Section Symmetrise.
   Proof.
     pose proof (issigmaalgebra_generated (block_event z m)) as sG.
     pose proof (measurable_emp_block z loss m mloss i) as me.
-    exact (@measurable_real_max _ _ X G sG _ _ (measurable_real_const (H := G) 0)
-             (@measurable_real_plus _ _ X G sG _ _ (measurable_real_const (H := G) _)
-                (@measurable_real_opp _ _ X G sG _ me))).
+    exact (@measurable_real_max X G sG _ _ _ _ (measurable_real_const (H := G) 0)
+             (@measurable_real_plus X G sG _ _ _ _ (measurable_real_const (H := G) _)
+                (@measurable_real_opp X G sG _ _ _ me))).
   Qed.
 
   (** [E[1_C max (0, L_D(h_i) - L_S(h_i))] ≤ E[1_C sup_j max (0, L_{S'}(h_j) - L_S(h_j))]]. *)

@@ -298,3 +298,12 @@ is written and when to add one.
   `lem` and `ua` itself they come after the section's variables, so the
   list needs `{lem ua}` there, also on a line that ends before them
   (Functional/OperatorNorm, BoundedLinearSpace, 2026-11-19, step (48)).
+- The same error, or "The following term contains unresolved implicit
+  arguments" at a `Definition` whose body leaves an instance as `_`,
+  when a `Local Instance` now takes a moved binder that is not a class
+  (`hs : forall k x, F k ...`, `hg : is_cond_exp_pos ...`): in a proof,
+  `pose proof (inst hg).` before the step puts it where instance search
+  looks; in a term, `let i := inst hg in ...` does the same
+  (MDP/ChainCondExp, Statistics/QuantileLaw, Measure/CondExpPosFactor,
+  2026-11-19, step (49)). A binder whose type is a class
+  (`mg : IsMeasurableMap g`) needs nothing: search fills it from context.

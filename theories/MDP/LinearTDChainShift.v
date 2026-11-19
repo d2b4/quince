@@ -150,11 +150,11 @@ Section ChainShift.
                   (fun x => @measurable_td_H Ω (F k) (filtration_sigma k) X _ t m δ ν hd hm hδ hδ1 d r γ n
                               φ θs (fun z => θ k z) _ _ hst (chain_iter_measurable r γ φ F s alpha θ0 hs k) x))
       as mH.
-    exact (@measurable_real_plus _ _ Ω (F k) (filtration_sigma k) (W k) (fun _ => 2 * KH * alpha k)
-             (@measurable_real_plus _ _ Ω (F k) (filtration_sigma k) (fun z => V k z)
+    exact (@measurable_real_plus Ω (F k) (filtration_sigma k) _ _ (W k) (fun _ => 2 * KH * alpha k)
+             (@measurable_real_plus Ω (F k) (filtration_sigma k) _ _ (fun z => V k z)
                 (fun z => 2 * alpha k * HH (θ k z) (s k z)) (td_chain_V_adapted k)
-                (@measurable_real_scal _ _ Ω (F k) (filtration_sigma k) (2 * alpha k) _ mH))
-             (@measurable_real_const _ _ Ω (F k) (filtration_sigma k) _)).
+                (@measurable_real_scal Ω (F k) (filtration_sigma k) _ _ (2 * alpha k) _ mH))
+             (@measurable_real_const Ω (F k) (filtration_sigma k) _ _ _)).
   Qed.
 
   (** * 2. One step, on the sets of the past *)

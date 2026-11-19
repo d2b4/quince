@@ -139,7 +139,7 @@ Section EtemadiBounds.
 
   Lemma measurable_deviation (j : nat) (e : R) (n : nat) : is_measurable (deviation j e n).
   Proof.
-    pose proof (@measurable_real_plus _ _ X _ _ (total (index j n))
+    pose proof (@measurable_real_plus X _ _ _ _ (total (index j n))
                   (fun _ => - expectation P (total (index j n))) _ (measurable_real_const _)) as m.
     exact (@measurable_ge_event _ _ _ _ _ _ (@measurable_real_abs _ _ _ _ _ _ m) _).
   Qed.
@@ -205,7 +205,7 @@ Section EtemadiBounds.
               (sum_range_le _ (fun m => g m * (tail_constant j * / (INR (S m) * INR (S m)))) M
                  (fun m _ => Rmult_le_compat_l _ _ _ (g0 m) (tail_sum_bound j m N))) _).
     assert (mt : forall t, IsMeasurableMap (fun y => truncate t y * truncate t y))
-      by (intro t; exact (@measurable_real_mult _ _ R _ _ (truncate t) (truncate t)
+      by (intro t; exact (@measurable_real_mult R _ _ _ _ (truncate t) (truncate t)
                             (measurable_truncate t) (measurable_truncate t))).
     assert (eg : forall m, g m = expectation P (fun x => truncate (INR (S m)) (f 0%nat x)
                                                        * truncate (INR (S m)) (f 0%nat x))).

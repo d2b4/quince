@@ -163,7 +163,7 @@ Section Conditional.
     (hg : IsIntegrable mu (fun w => dot (g (X t w)) (g (X t w)))) (c : fvec (R := R) n)
     : expectation P (fun w => dot (N t w) c) = 0
     := noise_orthogonal t hn hg (fun _ => c)
-         (fun i => @measurable_real_const _ _ Om (F t) (filtration_sigma t) (c i)) (integrable_const P _).
+         (fun i => @measurable_real_const Om (F t) (filtration_sigma t) _ _ (c i)) (integrable_const P _).
 
   (** Conditional unbiasedness gives the unbiasedness of the rates. *)
   Theorem sgd_unbiased_of_conditional
@@ -174,8 +174,8 @@ Section Conditional.
   Proof.
     split; intros t.
     - refine (noise_orthogonal t (hn t) (hg t) (fun w => X t w - xs) (fun i => _) (hd t)).
-      exact (@measurable_real_plus _ _ Om (F t) (filtration_sigma t) _ _ (sgd_adapted_iter t i)
-               (@measurable_real_const _ _ Om (F t) (filtration_sigma t) _)).
+      exact (@measurable_real_plus Om (F t) (filtration_sigma t) _ _ _ _ (sgd_adapted_iter t i)
+               (@measurable_real_const Om (F t) (filtration_sigma t) _ _ _)).
     - exact (noise_orthogonal t (hn t) (hg t) (fun w => g (X t w)) (sgd_adapted_grad t) (hg t)).
   Qed.
 

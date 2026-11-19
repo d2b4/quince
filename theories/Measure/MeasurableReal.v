@@ -35,11 +35,6 @@ From Quince.Measure Require Import SigmaAlgebra SigmaGenerated Borel MeasurableM
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance open_R.
 #[local] Existing Instance measurable_R.
 
@@ -59,7 +54,8 @@ Section Real.
   Example level_lt_at (f : X -> R) (t : R) (x : X) : level_lt f t x = Build_HProp (f x < t)
     := idpath.
 
-  Lemma measurable_gt_of_le (f : X -> R) (h : forall t, is_measurable (preimage f (ray_le t)))
+  Lemma measurable_gt_of_le `{lem : ExcludedMiddle} `{ua : Univalence}
+      (f : X -> R) (h : forall t, is_measurable (preimage f (ray_le t)))
     (t : R) : is_measurable (level_gt f t).
   Proof.
     refine (measurable_complement_of _ _ (h t) _). intros x; split.
@@ -67,7 +63,8 @@ Section Real.
     - intros n. destruct (Rle_lt_dec (f x) t) as [l | l]; [exact (Empty_rec (n l)) | exact l].
   Qed.
 
-  Lemma measurable_le_of_gt (f : X -> R) (h : forall t, is_measurable (level_gt f t))
+  Lemma measurable_le_of_gt `{lem : ExcludedMiddle} `{ua : Univalence}
+      (f : X -> R) (h : forall t, is_measurable (level_gt f t))
     (t : R) : is_measurable (preimage f (ray_le t)).
   Proof.
     refine (measurable_complement_of _ _ (h t) _). intros x; split.
@@ -75,7 +72,8 @@ Section Real.
     - intros n. destruct (Rle_lt_dec (f x) t) as [l | l]; [exact l | exact (Empty_rec (n l))].
   Qed.
 
-  Lemma measurable_lt_of_le (f : X -> R) (h : forall t, is_measurable (preimage f (ray_le t)))
+  Lemma measurable_lt_of_le `{lem : ExcludedMiddle} `{ua : Univalence}
+      (f : X -> R) (h : forall t, is_measurable (preimage f (ray_le t)))
     (t : R) : is_measurable (level_lt f t).
   Proof.
     refine (measurable_ext (sup (fun n => preimage f (ray_le (t - / INR (S n))))) _ _ _
@@ -89,7 +87,7 @@ Section Real.
       refine (tr (n; _)). change (f x ≤ t - / INR (S n)). linarith.
   Qed.
 
-  Theorem measurable_real_of_le (f : X -> R)
+  Theorem measurable_real_of_le `{lem : ExcludedMiddle} `{ua : Univalence} (f : X -> R)
     (h : forall t, is_measurable (preimage f (ray_le t))) : IsMeasurableMap f.
   Proof.
     refine (measurable_into_generated f is_open _). intros V oV.
@@ -110,26 +108,31 @@ Section Real.
 
   Section Measurable.
 
-    Context (f : X -> R) `{!IsMeasurableMap f}.
+    Context (f : X -> R).
 
-    Lemma measurable_real_le (t : R) : is_measurable (preimage f (ray_le t)).
+    Lemma measurable_real_le `{lem : ExcludedMiddle} `{ua : Univalence}
+        `{IsMeasurableMap0 : !IsMeasurableMap f} (t : R) : is_measurable (preimage f (ray_le t)).
     Proof. exact (measurable_preimage _ (borel_ray_le t)). Qed.
 
-    Lemma measurable_real_gt (t : R) : is_measurable (level_gt f t).
+    Lemma measurable_real_gt `{lem : ExcludedMiddle} `{ua : Univalence}
+        `{IsMeasurableMap0 : !IsMeasurableMap f} (t : R) : is_measurable (level_gt f t).
     Proof. exact (measurable_gt_of_le f measurable_real_le t). Qed.
 
-    Lemma measurable_real_lt (t : R) : is_measurable (level_lt f t).
+    Lemma measurable_real_lt `{lem : ExcludedMiddle} `{ua : Univalence}
+        `{IsMeasurableMap0 : !IsMeasurableMap f} (t : R) : is_measurable (level_lt f t).
     Proof. exact (measurable_lt_of_le f measurable_real_le t). Qed.
 
   End Measurable.
 
-  Corollary measurable_real_of_gt (f : X -> R) (h : forall t, is_measurable (level_gt f t))
+  Corollary measurable_real_of_gt `{lem : ExcludedMiddle} `{ua : Univalence}
+      (f : X -> R) (h : forall t, is_measurable (level_gt f t))
     : IsMeasurableMap f.
   Proof. exact (measurable_real_of_le f (measurable_le_of_gt f h)). Qed.
 
   (** * 2. Constants, continuous images, maxima and minima *)
 
-  Global Instance measurable_real_const (c : R) : IsMeasurableMap (fun _ : X => c).
+  Global Instance measurable_real_const `{lem : ExcludedMiddle} `{ua : Univalence}
+      (c : R) : IsMeasurableMap (fun _ : X => c).
   Proof.
     apply measurable_real_of_le. intros t. destruct (Rle_lt_dec c t) as [l | l].
     - exact (measurable_ext ⊤ _ (fun _ _ => l) (fun _ _ => tt) measurable_top).
@@ -140,7 +143,8 @@ Section Real.
   (** By closed preimages of rays: [borel_continuous_R] puts its target's Borel sets a
       universe above its source's, so composites with it cannot share [f]'s universes.
       The instances below keep the priority they had before this proof used LEM. *)
-  Lemma measurable_real_continuous (f : X -> R) `{!IsMeasurableMap f} (g : R -> R)
+  Lemma measurable_real_continuous `{lem : ExcludedMiddle} `{ua : Univalence}
+      (f : X -> R) `{!IsMeasurableMap f} (g : R -> R)
     `{!IsContinuous g} : IsMeasurableMap (fun x => g (f x)).
   Proof.
     apply measurable_real_of_le. intros t.
@@ -148,36 +152,42 @@ Section Real.
              (borel_closed _ (@continuous_preimage R R open_R open_R g _ _ (closed_ray_le t)))).
   Qed.
 
-  Lemma iscontinuous_of_pt (g : R -> R) (h : forall x, continuity_pt g x) : IsContinuous g.
+  Lemma iscontinuous_of_pt `{lem : ExcludedMiddle} `{ua : Univalence}
+      (g : R -> R) (h : forall x, continuity_pt g x) : IsContinuous g.
   Proof. exact (fst (continuity_iff g) h). Qed.
 
-  Lemma measurable_of_continuity_pt (f : R -> R) (hf : forall x, continuity_pt f x)
+  Lemma measurable_of_continuity_pt `{lem : ExcludedMiddle} `{ua : Univalence}
+      (f : R -> R) (hf : forall x, continuity_pt f x)
     : IsMeasurableMap f.
   Proof. pose proof (iscontinuous_of_pt f hf). exact (borel_continuous_R f). Qed.
 
-  Global Instance measurable_real_scal (c : R) (f : X -> R) `{!IsMeasurableMap f}
+  Global Instance measurable_real_scal `{lem : ExcludedMiddle} `{ua : Univalence}
+      (c : R) (f : X -> R) `{!IsMeasurableMap f}
     : IsMeasurableMap (fun x => c * f x) | 2.
   Proof.
-    refine (@measurable_real_continuous f _ (fun y => c * y) _).
+    refine (@measurable_real_continuous _ _ f _ (fun y => c * y) _).
     exact (iscontinuous_of_pt _ (fun x0 => continuity_pt_scal c _ x0 (continuity_pt_id x0))).
   Qed.
 
-  Global Instance measurable_real_opp (f : X -> R) `{!IsMeasurableMap f}
+  Global Instance measurable_real_opp `{lem : ExcludedMiddle} `{ua : Univalence}
+      (f : X -> R) `{!IsMeasurableMap f}
     : IsMeasurableMap (fun x => - f x) | 2.
   Proof.
-    refine (@measurable_real_continuous f _ (fun y => - y) _).
+    refine (@measurable_real_continuous _ _ f _ (fun y => - y) _).
     exact (iscontinuous_of_pt _ (fun x0 => continuity_pt_opp _ x0 (continuity_pt_id x0))).
   Qed.
 
-  Global Instance measurable_real_square (f : X -> R) `{!IsMeasurableMap f}
+  Global Instance measurable_real_square `{lem : ExcludedMiddle} `{ua : Univalence}
+      (f : X -> R) `{!IsMeasurableMap f}
     : IsMeasurableMap (fun x => f x * f x) | 2.
   Proof.
-    refine (@measurable_real_continuous f _ (fun y => y * y) _).
+    refine (@measurable_real_continuous _ _ f _ (fun y => y * y) _).
     exact (iscontinuous_of_pt _ (fun x0 => continuity_pt_mult _ _ x0 (continuity_pt_id x0)
                                               (continuity_pt_id x0))).
   Qed.
 
-  Global Instance measurable_real_max (f g : X -> R) `{!IsMeasurableMap f} `{!IsMeasurableMap g}
+  Global Instance measurable_real_max `{lem : ExcludedMiddle} `{ua : Univalence}
+      (f g : X -> R) `{!IsMeasurableMap f} `{!IsMeasurableMap g}
     : IsMeasurableMap (fun x => Rmax (f x) (g x)).
   Proof.
     apply measurable_real_of_le. intros t.
@@ -188,7 +198,8 @@ Section Real.
       exact (Rle_trans _ _ _ (Rmax_l _ _) m, Rle_trans _ _ _ (Rmax_r _ _) m).
   Qed.
 
-  Global Instance measurable_real_min (f g : X -> R) `{!IsMeasurableMap f} `{!IsMeasurableMap g}
+  Global Instance measurable_real_min `{lem : ExcludedMiddle} `{ua : Univalence}
+      (f g : X -> R) `{!IsMeasurableMap f} `{!IsMeasurableMap g}
     : IsMeasurableMap (fun x => Rmin (f x) (g x)).
   Proof.
     apply measurable_real_of_gt. intros t.
@@ -201,7 +212,8 @@ Section Real.
 
   (** * 3. Sums and products *)
 
-  Global Instance measurable_real_plus (f g : X -> R) `{!IsMeasurableMap f} `{!IsMeasurableMap g}
+  Global Instance measurable_real_plus `{lem : ExcludedMiddle} `{ua : Univalence}
+      (f g : X -> R) `{!IsMeasurableMap f} `{!IsMeasurableMap g}
     : IsMeasurableMap (fun x => f x + g x).
   Proof.
     apply measurable_real_of_gt. intros t.
@@ -219,12 +231,13 @@ Section Real.
   Qed.
 
   (** The quarter, inverse to [INR 4]. *)
-  Lemma Rinv_four_mult : / INR 4 * INR 4 = 1.
+  Lemma Rinv_four_mult `{lem : ExcludedMiddle} `{ua : Univalence} : / INR 4 * INR 4 = 1.
   Proof.
     refine (_ @ Rinv_INR_S_mult 3). exact (Rmult_comm _ _).
   Qed.
 
-  Global Instance measurable_real_mult (f g : X -> R) `{!IsMeasurableMap f} `{!IsMeasurableMap g}
+  Global Instance measurable_real_mult `{lem : ExcludedMiddle} `{ua : Univalence}
+      (f g : X -> R) `{!IsMeasurableMap f} `{!IsMeasurableMap g}
     : IsMeasurableMap (fun x => f x * g x).
   Proof.
     pose (h := fun x => / INR 4 * ((f x + g x) * (f x + g x)
@@ -237,7 +250,8 @@ Section Real.
     rewrite <- e. unfold h. exact _.
   Qed.
 
-  Lemma measurable_sum_range (h : nat -> X -> R) (hm : forall k, IsMeasurableMap (h k))
+  Lemma measurable_sum_range `{lem : ExcludedMiddle} `{ua : Univalence}
+      (h : nat -> X -> R) (hm : forall k, IsMeasurableMap (h k))
     (n : nat)
     : IsMeasurableMap (fun x => sum_range (fun k => h k x) n).
   Proof.
@@ -246,5 +260,3 @@ Section Real.
   Qed.
 
 End Real.
-
-End Classical.

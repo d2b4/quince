@@ -95,8 +95,8 @@ Section Sufficient.
       rewrite Rabs_mult, (Rabs_pos_eq (rind B x) (rind_nonneg B x)).
       pose proof (Rmult_le_compat_r (Rabs (g th x)) _ _ (Rabs_pos _) (rind_le_one B x)) as q.
       rewrite Rmult_1_l in q. exact q. }
-    exact (cond_exp_of_density nu G sG sub (rind B) k ((mk, ik), fun A hA => (ek A hA)^)
-             (g th) (mg th) (g0 th)).
+    exact (cond_exp_of_density nu G sG sub (rind B) k (g th)
+             (g0 th) ((mk, ik), fun A hA => (ek A hA)^) (mg th)).
   Qed.
 
   (** Gentle's form [dP_θ/dμ = g_θ · h], here with [h] integrable: then
@@ -187,7 +187,7 @@ Section Converse.
         (integral_with_density (H := G) (IsSigmaAlgebra0 := sG) (mu th0) f f0 k
            (IsMeasurableMap1 := mkG)).
       exact (integral_sub (H := G) _ _ sub (mu th0) _ _
-               (IsMeasurableMap0 := @measurable_real_mult _ _ X G sG _ _ mkG mfG))^. }
+               (IsMeasurableMap0 := @measurable_real_mult X G sG _ _ _ _ mkG mfG))^. }
     apply tr. exists f. refine (mfG, f0, fun B mB => _).
     pose proof (suff B mB) as c. strip_truncations. destruct c as [k sk].
     pose proof (fst (fst (sk th))) as mkG.
@@ -197,7 +197,7 @@ Section Converse.
     destruct (key k mkG (snd (fst (sk th)))) as [ikf ek].
     assert (if0 : IsIntegrable (mu th0) f).
     { pose proof (integrable_const_of_fin (mu th) (hfin th) 1) as i1.
-      pose proof (fst (key (fun _ => 1) (@measurable_real_const _ _ X G sG 1) i1)).
+      pose proof (fst (key (fun _ => 1) (@measurable_real_const X G sG _ _ 1) i1)).
       exact (integrable_ext (mu th0) _ f (fun x => Rmult_1_l (f x))). }
     pose proof (measurable_rind B mB).
     assert (iBf : IsIntegrable (mu th0) (fun x => rind B x * f x)).

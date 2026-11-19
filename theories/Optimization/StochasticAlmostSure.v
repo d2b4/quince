@@ -90,9 +90,9 @@ Section AlmostSure.
     pose proof (isprocess_dist (fun t => _)).
     assert (pz : IsProcess pm F (fun t w => gam t * (f (X t w) - f xs))).
     { constructor; [| intros t; exact _]. intros t.
-      exact (@measurable_real_scal _ _ Om (F t) (filtration_sigma t) (gam t) _
-               (@measurable_real_plus _ _ Om (F t) (filtration_sigma t) _ _ (hfm t)
-                  (@measurable_real_const _ _ Om (F t) (filtration_sigma t) (- f xs)))). }
+      exact (@measurable_real_scal Om (F t) (filtration_sigma t) _ _ (gam t) _
+               (@measurable_real_plus Om (F t) (filtration_sigma t) _ _ _ _ (hfm t)
+                  (@measurable_real_const Om (F t) (filtration_sigma t) _ _ (- f xs)))). }
     assert (hz : forall t w, 0 ≤ gam t * (f (X t w) - f xs)).
     { intros t w. pose proof (hmin (X t w)).
       assert (d : 0 ≤ f (X t w) - f xs) by linarith. exact (Rmult_le_pos _ _ (hg0 t) d). }
@@ -120,7 +120,7 @@ Section AlmostSure.
     pose proof (isprocess_dist (fun t => _)).
     assert (pz : IsProcess pm F (fun t w => gam t * mu * D t w)).
     { constructor; [| intros t; exact _]. intros t.
-      exact (@measurable_real_scal _ _ Om (F t) (filtration_sigma t) (gam t * mu) _
+      exact (@measurable_real_scal Om (F t) (filtration_sigma t) _ _ (gam t * mu) _
                (measurable_dist P g xs X G F t)). }
     assert (ha : forall t, 0 ≤ gam t * mu)
       by (intros t; exact (Rmult_le_pos _ _ (hg0 t) (Rlt_le_incl _ _ hmu))).

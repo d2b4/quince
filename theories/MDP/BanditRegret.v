@@ -42,11 +42,6 @@ From Quince.MDP Require Import BanditSoftmax BanditAscent BanditRanked BanditReg
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The summed squared gaps *)
 
 Section Regret.
@@ -60,17 +55,17 @@ Section Regret.
   Local Notation δ s := (bandit_gap l r astar (bandit_iter l r η θ1 s)).
   Local Notation K := (INR (length l)).
 
-  Let hK : 0 < K.
+  Let hK `{lem : ExcludedMiddle} `{ua : Univalence} : 0 < K.
   Proof.
     pose proof (bandit_arms_ge_one l ne r hr0 hr1 η hη0 hη2 astar ia hopt θ1 hθ1). linarith.
   Qed.
 
-  Let hc : 0 < / K := Rinv_pos _ hK.
-  Let hpw (s : nat) := bandit_iter_pi_inv l ne r hr0 hr1 η hη0 hη2 astar ia hopt θ1 hθ1 s.
+  Let hc `{lem : ExcludedMiddle} `{ua : Univalence} : 0 < / K := Rinv_pos _ hK.
+  Let hpw `{lem : ExcludedMiddle} `{ua : Univalence} (s : nat) := bandit_iter_pi_inv l ne r hr0 hr1 η hη0 hη2 astar ia hopt θ1 hθ1 s.
 
   (** Mei et al.'s lemma 4, one step: [c δ_s² ≤ K² (δ_s - δ_{s+1})],
       BanditRegretWeight's step at [c = 1/K]. *)
-  Lemma bandit_gap_step_ranked (s : nat)
+  Lemma bandit_gap_step_ranked `{lem : ExcludedMiddle} `{ua : Univalence} (s : nat)
     : ascent_coef η * (δ s * δ s) ≤ K * K * (δ s - δ (S s)).
   Proof.
     pose proof (bandit_gap_step_weight l ne r hr0 hr1 η hη0 hη2 astar ia hopt θ1 (/ K) hc s
@@ -80,7 +75,7 @@ Section Regret.
   Qed.
 
   (** Summed and telescoped: [c Σ_{s<T} δ_s² ≤ K²]. *)
-  Theorem bandit_gap_sq_sum (T : nat)
+  Theorem bandit_gap_sq_sum `{lem : ExcludedMiddle} `{ua : Univalence} (T : nat)
     : ascent_coef η * sum_range (fun s => δ s * δ s) T ≤ K * K.
   Proof.
     pose proof (bandit_gap_sq_sum_weight l ne r hr0 hr1 η hη0 hη2 astar ia hopt θ1 (/ K) hc T
@@ -90,7 +85,7 @@ Section Regret.
   Qed.
 
   (** Cauchy–Schwarz: [c (Σ_{s<T} δ_s)² ≤ K² T]. *)
-  Theorem bandit_regret_sq (T : nat)
+  Theorem bandit_regret_sq `{lem : ExcludedMiddle} `{ua : Univalence} (T : nat)
     : ascent_coef η * (sum_range (fun s => δ s) T * sum_range (fun s => δ s) T)
       ≤ K * K * INR T.
   Proof.
@@ -114,18 +109,18 @@ Section Mei.
   Local Notation δ s := (bandit_gap l r astar (bandit_iter l r (2 / 5) θ1 s)).
   Local Notation K := (INR (length l)).
 
-  Let hη0 : 0 ≤ 2 / 5. Proof. linarith. Qed.
-  Let hη2 : 2 / 5 ≤ 2. Proof. linarith. Qed.
+  Let hη0 `{lem : ExcludedMiddle} `{ua : Univalence} : 0 ≤ 2 / 5. Proof. linarith. Qed.
+  Let hη2 `{lem : ExcludedMiddle} `{ua : Univalence} : 2 / 5 ≤ 2. Proof. linarith. Qed.
 
-  Let hK : 0 < K.
+  Let hK `{lem : ExcludedMiddle} `{ua : Univalence} : 0 < K.
   Proof.
     pose proof (bandit_arms_ge_one l ne r hr0 hr1 _ hη0 hη2 astar ia hopt θ1 hθ1). linarith.
   Qed.
 
-  Let hc : 0 < / K := Rinv_pos _ hK.
+  Let hc `{lem : ExcludedMiddle} `{ua : Univalence} : 0 < / K := Rinv_pos _ hK.
 
   (** [Σ_{s<T} δ_s ≤ K √(5T)], BanditRegretWeight's bound at [c = 1/K]. *)
-  Theorem bandit_regret_sqrt (T : nat)
+  Theorem bandit_regret_sqrt `{lem : ExcludedMiddle} `{ua : Univalence} (T : nat)
     : sum_range (fun s => δ s) T ≤ K * sqrt (5 * INR T).
   Proof.
     pose proof (bandit_regret_sqrt_weight l ne r hr0 hr1 astar ia hopt θ1 (/ K) hc T
@@ -137,7 +132,7 @@ Section Mei.
 
   (** [Σ_{s≤T} δ_s ≤ 5K² ln (T + 1) + 1], BanditRegretWeight's bound at
       [c = 1/K]. *)
-  Theorem bandit_regret_log (T : nat)
+  Theorem bandit_regret_log `{lem : ExcludedMiddle} `{ua : Univalence} (T : nat)
     : sum_range (fun s => δ s) (S T) ≤ 5 * (K * K) * ln (INR (S T)) + 1.
   Proof.
     pose proof (bandit_regret_log_weight l ne r hr0 hr1 astar ia hopt θ1 (/ K) hc T
@@ -148,7 +143,7 @@ Section Mei.
   Qed.
 
   (** Mei et al.'s theorem 3, the bound on the sum of the gaps. *)
-  Corollary bandit_regret_mei (T : nat)
+  Corollary bandit_regret_mei `{lem : ExcludedMiddle} `{ua : Univalence} (T : nat)
     : sum_range (fun s => δ s) (S T)
       ≤ Rmin (K * sqrt (5 * INR (S T))) (5 * (K * K) * ln (INR (S T)) + 1).
   Proof.
@@ -164,10 +159,8 @@ Section Examples.
   Context {B : Type} (b : B).
 
   (** With no steps, the summed gaps are empty. *)
-  Example bandit_regret_empty (θ : B -> R)
+  Example bandit_regret_empty `{lem : ExcludedMiddle} `{ua : Univalence} (θ : B -> R)
     : sum_range (fun s => bandit_gap [b] θ b (bandit_iter [b] θ (2 / 5) θ s)) O = 0.
   Proof. reflexivity. Qed.
 
 End Examples.
-
-End Classical.

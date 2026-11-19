@@ -82,21 +82,21 @@ Section Weighted.
       (mx0 : forall i, @IsMeasurableMap X R (F 0%nat) _ (x 0%nat i))
       (i : Fin n) : @IsMeasurableMap X R (F 0%nat) _ (fun z => W i * x 0%nat i z).
   Proof.
-    exact (@measurable_real_scal _ _ X (F 0%nat) (filtration_sigma 0%nat) (W i) (x 0%nat i) (mx0 i)).
+    exact (@measurable_real_scal X (F 0%nat) (filtration_sigma 0%nat) _ _ (W i) (x 0%nat i) (mx0 i)).
   Qed.
 
   Lemma weighted_mF `{lem : ExcludedMiddle} `{ua : Univalence}
       (mF : forall t i, @IsMeasurableMap X R (F (S t)) _ (Fd t i))
       (t : nat) (i : Fin n) : @IsMeasurableMap X R (F (S t)) _ (fun z => W i * Fd t i z).
   Proof.
-    exact (@measurable_real_scal _ _ X (F (S t)) (filtration_sigma (S t)) (W i) (Fd t i) (mF t i)).
+    exact (@measurable_real_scal X (F (S t)) (filtration_sigma (S t)) _ _ (W i) (Fd t i) (mF t i)).
   Qed.
 
   Lemma weighted_mw `{lem : ExcludedMiddle} `{ua : Univalence}
       (mw : forall t i, @IsMeasurableMap X R (F (S t)) _ (w t i))
       (t : nat) (i : Fin n) : @IsMeasurableMap X R (F (S t)) _ (fun z => W i * w t i z).
   Proof.
-    exact (@measurable_real_scal _ _ X (F (S t)) (filtration_sigma (S t)) (W i) (w t i) (mw t i)).
+    exact (@measurable_real_scal X (F (S t)) (filtration_sigma (S t)) _ _ (W i) (w t i) (mw t i)).
   Qed.
 
   Lemma weighted_hce `{lem : ExcludedMiddle} `{ua : Univalence}

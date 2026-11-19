@@ -172,7 +172,7 @@ Section VecBoxUnique.
     : @IsMeasurableMap _ _ (box_generated n) _ (fun x : Fin n -> R => x i).
   Proof.
     pose proof (issigmaalgebra_box_generated n).
-    refine (@measurable_real_of_le _ _ _ (box_generated n) _ _ _). intros t.
+    refine (@measurable_real_of_le _ (box_generated n) _ _ _ _ _). intros t.
     rewrite ray_box_sup. refine (@measurable_sup _ (box_generated n) _ _ _).
     intros k. exact (snd (box_generated_iff n _) (generated_base _ _ (is_vec_box_any n _ _))).
   Qed.

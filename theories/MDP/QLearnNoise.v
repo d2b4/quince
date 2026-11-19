@@ -93,8 +93,8 @@ Section Noise.
                   (fun a z => qlearn inh reward γ ns alpha Q0 k (x; a) z)
                   (fun a => qlearn_adapted inh reward γ F ns alpha Q0 hns ma (x; a) k) (inh x)) as mm.
     unfold qtarget, qmax.
-    exact (@measurable_real_plus _ _ Ω (F k) _ _ _ (measurable_real_const (H := F k) _)
-             (@measurable_real_scal _ _ Ω (F k) _ γ _ mm)).
+    exact (@measurable_real_plus Ω (F k) _ _ _ _ _ (measurable_real_const (H := F k) _)
+             (@measurable_real_scal Ω (F k) _ _ _ γ _ mm)).
   Qed.
 
   Lemma qtarget_bounds_at (k : nat) (sa : {s : X & A s}) (x : X) (z : Ω)
@@ -121,10 +121,10 @@ Section Noise.
   Lemma qnoise_measurable (k : nat) (sa : {s : X & A s}) : @IsMeasurableMap Ω R (F (S k)) _ (qnoise k sa).
   Proof.
     pose proof (fun f mf => measurable_filtration_le F k (S k) (leq_succ_r (leq_refl k)) f mf) as up.
-    exact (@measurable_real_plus _ _ Ω (F (S k)) _ _ _
+    exact (@measurable_real_plus Ω (F (S k)) _ _ _ _ _
              (@measurable_select Ω (F (S k)) (filtration_sigma (S k)) _ _ X _ (ns k sa) (hns k sa)
                 (fun x z => qtarget inh reward γ (Q k z) sa x) (fun x => up _ (qtarget_measurable k sa x)))
-             (@measurable_real_opp _ _ Ω (F (S k)) _ _ (up _ (bellman_measurable k sa)))).
+             (@measurable_real_opp Ω (F (S k)) _ _ _ _ (up _ (bellman_measurable k sa)))).
   Qed.
 
   Lemma qnoise_abs_le (k : nat) (sa : {s : X & A s}) (z : Ω) : Rabs (qnoise k sa z) ≤ B + B.
