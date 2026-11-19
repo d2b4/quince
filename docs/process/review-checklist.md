@@ -33,8 +33,9 @@ Before a commit to `main`:
 - The commit touches the `.v` file, its ledger row, and the concept map
   together.
 - A `Review:` commit ([reviewing.md](reviewing.md)) changes no `.v`
-  file, and each finding in its message has an entry under "Known
-  defects" in the concept map.
+  file except to delete a stale derivable reference from a comment
+  (owner, 2026-11-19), and each finding in its message has an entry
+  under "Known defects" in the concept map.
 - A commit that fixes a finding removes its "Known defects" entry and
   names in its message the statements that changed.
 

@@ -1,7 +1,8 @@
 # Entry: review and audit
 
 A review reads one landed section of the map and records what it finds
-as known defects; it edits no `.v` file. The audit checks one file
+as known defects; it edits no `.v` file but to delete a stale derivable
+reference from a comment. The audit checks one file
 against its source to estimate the rate of undetected errors; it rides
 with whichever batch comes next when due, so any kind of batch may
 carry one. The steps common to every batch are in the

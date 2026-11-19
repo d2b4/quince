@@ -26,9 +26,10 @@ through another file's unneeded import breaks when that import goes.
 
 - A new file starts from the imports it fails without, not from a
   neighbour's list.
-- When in doubt, remove the import and compile the file, or a scratch
-  copy of it against the built tree, which takes seconds. A file that
-  still compiles does not need the import.
+- Remove an import only when nothing in the file uses it (owner,
+  2026-11-18, [decisions.md](../process/decisions.md), item 8). A file
+  that still compiles without an import may use it through another
+  file's; that import stays, and imports that are used are not pruned.
 - A `Require Export` line in a facade is not judged this way: it serves
   the files that import the facade, so those decide whether it stays.
 - After removing an import, build the whole library, not only the edited

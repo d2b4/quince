@@ -1,6 +1,6 @@
 (** Division of natural numbers, whole: a facade that re-exports the
-    eight files re-proving Coq-HoTT's Spaces.Nat.Division, for the files
-    that used the kernel's module whole. It declares nothing.
+    files re-proving Coq-HoTT's Spaces.Nat.Division. It declares
+    nothing.
 
     Re-proved from Coq-HoTT (commit fd312335), module
     Spaces.Nat.Division; the Coq-HoTT contributors. The parts, in

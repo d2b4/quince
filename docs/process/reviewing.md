@@ -80,7 +80,9 @@ Start from cheap signals, then read only what they point at:
   the result in the source and compare;
 - backlog lines that name the section;
 - a map row over about 500 characters;
-- an import of a section's file that the file compiles without: remove it
+- an import of a section's file that the file compiles without (a finding
+  only if nothing in the file uses it, item 8 of the decisions of
+  2026-11-18 (late)): remove it
   from a scratch copy and compile that against the built tree, starting
   with the files many others load. Compiling is not enough: an import
   can supply an instance the statements elaborate with, so compare their
@@ -119,7 +121,8 @@ batch, and a review whose only finding was that counts as empty (owner,
 
 ## What a review produces
 
-A review edits no `.v` file. Each finding becomes an entry under "Known
+A review edits no `.v` file, except to delete a stale derivable
+reference from a comment (owner, 2026-11-19). Each finding becomes an entry under "Known
 defects" in the concept map, headed by its ID, saying what is wrong, the files involved,
 what fixing it gains, what builds on it (so the cost of waiting is
 visible), and a fix sized to one batch. A fix that moves a
