@@ -1,4 +1,5 @@
-(** The fundamental theorem of algebra as a value, with no [ExcludedMiddle]: a monic
+(** The fundamental theorem of algebra as a value, with no [ExcludedMiddle] while [R]
+    is [Reals/Axioms]: a monic
     polynomial of positive degree has a root ([fta_monic]), so does a polynomial with a
     nonzero top coefficient ([fta]), and so does one with any nonzero coefficient past
     the constant ([fta_nonconstant]).
@@ -14,7 +15,11 @@
     their Lemma 6, reversal and an induction on length, since they cannot know that the
     top coefficient is apart from zero. Here paths in [C] are decidable, so the top
     nonzero coefficient is found and divided out, and that coefficient is unique, so a
-    mere bound on the degree is enough for a value.
+    mere bound on the degree is enough for a value. That decision, like [Rle_lt_dec] in
+    [KneserSeq], is free only while [R] is [Reals/Axioms]; on the cuts it comes from
+    [R_archimedean_field], which takes [ExcludedMiddle]. There [fta] still gives a root
+    as a value, where [CFta.fta_estimate] gives one merely, but no longer without
+    [ExcludedMiddle]; that needs the apartness form of their Theorem 1.
 
     Contents:
     1. The monic case

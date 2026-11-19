@@ -1,6 +1,7 @@
-(** [k]-th roots in [C] as values, with no [ExcludedMiddle]: for odd [n], a root of
-    any [w] ([C_odd_root]); for every [k], a root of [w] of order [k + 1]
-    ([C_root_exists]).
+(** [k]-th roots in [C] as values, with no [ExcludedMiddle] while [R] is
+    [Reals/Axioms], whose order is decidable (on the cuts deciding it takes
+    [ExcludedMiddle]): for odd [n], a root of any [w] ([C_odd_root]); for every [k], a
+    root of [w] of order [k + 1] ([C_root_exists]).
 
     Original; the route is the one written in the concept map's hint, not taken
     from Geuvers, Wiedijk and Zwanenburg's sources, which were not read. For odd

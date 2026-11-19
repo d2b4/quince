@@ -2999,7 +2999,8 @@ The forms to prove:
 
 Departure. Beck's paragraph has no statement with a number; F1–F3 are
 this hint's. F1 takes the degree as data and returns a list as a value,
-with no `ExcludedMiddle`; the leading coefficient is `pcoeff P n`. The
+with no `ExcludedMiddle` while `R` is `Reals/Axioms` (on the cuts,
+`KneserFta`'s decisions take it); the leading coefficient is `pcoeff P n`. The
 constant polynomials, `n = 0`, are included.
 
 **Route.**
@@ -3055,7 +3056,8 @@ lemma 2's claim on the top coefficient.
 
 **Already in Quince.**
 
-- `Complex/KneserFta.v`, with `Funext` and no `ExcludedMiddle`: `fta`
+- `Complex/KneserFta.v`, with `Funext` and, while `R` is `Reals/Axioms`,
+  no `ExcludedMiddle` (on the cuts its decisions take it): `fta`
   (for `deg_lt P (S (S n))` and `pcoeff P (S n) <> 0`, a root as a
   value, `{z : C & eval P z = 0}`), `fta_monic`, `fta_nonconstant`
   (the same from one nonzero coefficient past the constant),
