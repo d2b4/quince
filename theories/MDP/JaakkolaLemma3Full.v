@@ -41,11 +41,6 @@ From Quince.MDP Require Import TsitsiklisNorm JaakkolaClip JaakkolaLemma2 Jaakko
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 
 (** * 1. The update and the clipped run *)
@@ -54,35 +49,40 @@ Section Update.
   Context {X : Type} (n : nat) (g : R) (alpha beta : nat -> Fin n -> X -> R).
 
   (** [v ↦ (1 - αₜ) v + γ ‖v‖ βₜ]. *)
-  Definition lemma3_update (t : nat) (z : X) (v : Fin n -> R) : Fin n -> R
+  Definition lemma3_update `{lem : ExcludedMiddle} `{ua : Univalence}
+      (t : nat) (z : X) (v : Fin n -> R) : Fin n -> R
     := fun i => (1 - alpha t i z) * v i + g * vmax_abs n v * beta t i z.
 
-  Lemma lemma3_update_scale (t : nat) (z : X) (b : R) (v : Fin n -> R) (hb : 0 ≤ b) (i : Fin n)
+  Lemma lemma3_update_scale `{lem : ExcludedMiddle} `{ua : Univalence}
+      (t : nat) (z : X) (b : R) (v : Fin n -> R) (hb : 0 ≤ b) (i : Fin n)
     : lemma3_update t z (fun j => b * v j) i = b * lemma3_update t z v i.
   Proof. unfold lemma3_update. rewrite vmax_abs_scale, (Rabs_pos_eq b hb). cring_paths. Qed.
 
   (** The run clipped to the unit ball. *)
-  Fixpoint clipped_run (x0 : Fin n -> X -> R) (t : nat) : Fin n -> X -> R
+  Fixpoint clipped_run `{lem : ExcludedMiddle} `{ua : Univalence}
+      (x0 : Fin n -> X -> R) (t : nat) : Fin n -> X -> R
     := match t with
        | 0%nat => fun i z => clip n 1 (fun j => x0 j z) i
        | S t => fun i z => clip n 1 (lemma3_update t z (fun j => clipped_run x0 t j z)) i
        end.
 End Update.
 
-Example lemma3_update_one (g : R) (v : Fin 1 -> R) (i : Fin 1)
+Example lemma3_update_one `{lem : ExcludedMiddle} `{ua : Univalence}
+    (g : R) (v : Fin 1 -> R) (i : Fin 1)
   : lemma3_update 1 g (fun _ _ (_ : Unit) => 1) (fun _ _ _ => 0) 0 tt v i = 0.
 Proof. unfold lemma3_update. cring_paths. Qed.
 
-Example clipped_run_zero (g : R) (alpha beta : nat -> Fin 1 -> Unit -> R) (i : Fin 1)
+Example clipped_run_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+    (g : R) (alpha beta : nat -> Fin 1 -> Unit -> R) (i : Fin 1)
   : clipped_run 1 g alpha beta (fun _ _ => 0) 0 i tt = 0.
 Proof. simpl. unfold clip. cring_paths. Qed.
 
 Section Measurable.
-  Context {X : Type} `{IsSigmaAlgebra X} (n : nat) (g : R)
-    (alpha beta : nat -> Fin n -> X -> R) (ma : forall t i, IsMeasurableMap (alpha t i))
-    (mb : forall t i, IsMeasurableMap (beta t i)).
+  Context {X : Type} `{IsSigmaAlgebra X} (n : nat) (g : R) (alpha beta : nat -> Fin n -> X -> R).
 
-  Lemma measurable_clipped_run (y0 : Fin n -> X -> R) (my : forall i, IsMeasurableMap (y0 i)) (t : nat) (i : Fin n)
+  Lemma measurable_clipped_run `{lem : ExcludedMiddle} `{ua : Univalence}
+      (ma : forall t i, IsMeasurableMap (alpha t i)) (mb : forall t i, IsMeasurableMap (beta t i))
+      (y0 : Fin n -> X -> R) (my : forall i, IsMeasurableMap (y0 i)) (t : nat) (i : Fin n)
     : IsMeasurableMap (clipped_run n g alpha beta y0 t i).
   Proof.
     revert i. induction t as [| t IH]; intros i; [exact (measurable_clip n 1 y0 my i) |].
@@ -97,18 +97,19 @@ End Measurable.
 (** * 2. Lemma 3 without clipping *)
 
 Section Lemma3Full.
-  Context {X : Type} `{IsSigmaAlgebra X}
-    (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}.
-  Context (n : nat) (g : R) (hg : 0 < g) (hg1 : g < 1) (alpha beta x : nat -> Fin n -> X -> R)
-    (ma : forall t i, IsMeasurableMap (alpha t i)) (mb : forall t i, IsMeasurableMap (beta t i))
-    (mx0 : forall i, IsMeasurableMap (x 0%nat i))
-    (ha : ae (pmeasure P) (fun z => forall t i, (0 ≤ alpha t i z) * (alpha t i z ≤ 1)))
-    (hb0 : ae (pmeasure P) (fun z => forall t i, 0 ≤ beta t i z))
-    (hba : ae (pmeasure P) (fun z => forall t i, beta t i z ≤ alpha t i z))
-    (hd : ae (pmeasure P) (fun z => forall i, cv_infty (sum_range (fun t => alpha t i z))))
-    (hrec : forall t i z, x (S t) i z = (1 - alpha t i z) * x t i z + g * vmax_abs n (fun j => x t j z) * beta t i z).
+  Context {X : Type} `{IsSigmaAlgebra X} (P : (X -> HProp) -> R).
+  Context (n : nat) (g : R) (hg : 0 < g) (hg1 : g < 1) (alpha beta x : nat -> Fin n -> X -> R).
 
-  Theorem jaakkola_lemma3 : ae (pmeasure P) (fun z => Un_cv (fun t => vmax_abs n (fun j => x t j z)) 0).
+  Theorem jaakkola_lemma3 `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+      (ma : forall t i, IsMeasurableMap (alpha t i)) (mb : forall t i, IsMeasurableMap (beta t i))
+      (mx0 : forall i, IsMeasurableMap (x 0%nat i))
+      (ha : ae (pmeasure P) (fun z => forall t i, (0 ≤ alpha t i z) * (alpha t i z ≤ 1)))
+      (hb0 : ae (pmeasure P) (fun z => forall t i, 0 ≤ beta t i z))
+      (hba : ae (pmeasure P) (fun z => forall t i, beta t i z ≤ alpha t i z))
+      (hd : ae (pmeasure P) (fun z => forall i, cv_infty (sum_range (fun t => alpha t i z))))
+      (hrec : forall t i z, x (S t) i z = (1 - alpha t i z) * x t i z + g * vmax_abs n (fun j => x t j z) * beta t i z)
+      : ae (pmeasure P) (fun z => Un_cv (fun t => vmax_abs n (fun j => x t j z)) 0).
   Proof.
     pose (xc := clipped_run n g alpha beta (x 0%nat)).
     refine (jaakkola_lemma2 (pmeasure P) n 1 Rlt_0_1 (lemma3_update n g alpha beta)
@@ -119,5 +120,3 @@ Section Lemma3Full.
              (fun z => clip_le n 1 Rlt_0_1 _) (fun t i z => idpath)).
   Qed.
 End Lemma3Full.
-
-End Classical.

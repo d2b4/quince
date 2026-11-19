@@ -125,7 +125,7 @@ Section RuleSampleBudget.
               (prob_join_le P _ _
                  (measurable_opt_union_event P inh t reward γ hγ0 hγ1 n Y hYm hYe ρ _ _ _ _)
                  (measurable_rules_bad_event P inh t reward γ hγ0 hγ1 n Y hYm hYe _)) _).
-    pose proof (prob_budget_event P inh t reward γ hγ0 hγ1 n Y hYm hYi hYe ρ hρ0 hρ
+    pose proof (prob_budget_event P inh t reward γ hγ0 hγ1 n Y ρ hρ0 hYm hYi hYe hρ
                   (δ / 2) h2 h2' s0) as h1.
     pose proof (prob_rules_bad_event_level P inh t reward γ hγ0 hγ1 n Y hYm hYi hYe
                   (rlevel δ) (Rlt_le_incl _ _ hL')) as hr.

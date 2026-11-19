@@ -37,21 +37,16 @@ From Quince.Learning Require Import SignAverage.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section Massart.
 
   Context `{Funext} {I : Type} `{Finite I} (m : nat)
     (a : I -> Fin m -> R) (hI : (0 < fcard I)%nat).
 
   (** The largest absolute signed sum. *)
-  Let M (s : Fin m -> Bool) : R := fmax (fun i => Rabs (signed_sum s (a i))).
+  Let M `{lem : ExcludedMiddle} `{ua : Univalence} (s : Fin m -> Bool) : R := fmax (fun i => Rabs (signed_sum s (a i))).
 
   (** For each [λ > 0], the bound before [λ] is chosen. *)
-  Lemma massart_abs_lam (r lam : R) (hl : 0 < lam)
+  Lemma massart_abs_lam `{lem : ExcludedMiddle} `{ua : Univalence} (r lam : R) (hl : 0 < lam)
     (hr : forall i, sum_fin m (fun j => a i j * a i j) ≤ r * r)
     : expect (sign_space m) M ≤ (ln (2 * INR (fcard I)) + lam * lam * (r * r) / 2) / lam.
   Proof.
@@ -126,7 +121,7 @@ Section Massart.
   Qed.
 
   (** Lemma 26.8 for the vectors [± a_i]. *)
-  Theorem massart_abs (r : R) (hr0 : 0 ≤ r)
+  Theorem massart_abs `{lem : ExcludedMiddle} `{ua : Univalence} (r : R) (hr0 : 0 ≤ r)
     (hr : forall i, sum_fin m (fun j => a i j * a i j) ≤ r * r)
     : expect (sign_space m) (fun s => fmax (fun i => Rabs (signed_sum s (a i))))
       ≤ r * sqrt (2 * ln (2 * INR (fcard I))).
@@ -168,7 +163,8 @@ Section Massart.
 End Massart.
 
 (** With every [|a_ij| ≤ c], [E_σ max_i |Σ_j σ_j a_ij| ≤ c √(2 m ln (2N))]. *)
-Theorem sign_max_abs `{Funext} {I : Type} `{Finite I} (m : nat)
+Theorem sign_max_abs `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{Funext} {I : Type} `{Finite I} (m : nat)
   (a : I -> Fin m -> R) (c : R) (hI : (0 < fcard I)%nat)
   (hc : forall i j, Rabs (a i j) ≤ c)
   : expect (sign_space m) (fun s => fmax (fun i => Rabs (signed_sum s (a i))))
@@ -217,5 +213,3 @@ Proof.
     rewrite e, (sqrt_mult_nonneg _ _ hk (Rmult_le_pos _ _ (Rlt_le_incl _ _ Rlt_0_2) hL)).
     cring_paths.
 Qed.
-
-End Classical.

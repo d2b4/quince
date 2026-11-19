@@ -59,7 +59,7 @@ Section Local.
     : sum_range (ucb_reward y) n
       = sum_fin (S k) (fun i => sum_range (fun s => ind (s < ucb_counts delta y n i)%nat * y i s) n).
   Proof.
-    rewrite (path_forall _ _ (ucb_reward_stack y)), stack_reward_below.
+    rewrite (path_forall _ _ (ucb_reward_stack y)), (stack_reward_below _).
     apply sum_fin_ext. intro i. rewrite ucb_counts_play. reflexivity.
   Qed.
 

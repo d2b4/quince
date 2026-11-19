@@ -38,25 +38,21 @@ From Quince.Measure Require Import ExtendedArith SigmaAlgebra MeasurableMap Exte
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_ennreal.
 
 (** * 1. Measurable maps into [[0, ∞]] *)
 
 (** The non-negative real [1], so that [inl one_nn] is [1]. *)
-Definition one_nn : nonneg_real := (1; Rlt_le_incl _ _ Rlt_0_1).
+Definition one_nn `{ua : Univalence} : nonneg_real := (1; Rlt_le_incl _ _ Rlt_0_1).
 
-Example inl_one_nn : inl one_nn = (1 : ennreal) := idpath.
+Example inl_one_nn `{ua : Univalence} : inl one_nn = (1 : ennreal) := idpath.
 
 Section Measurable.
 
   Context {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}.
 
-  Theorem measurable_ennreal_scale (c : nonneg_real) (f : X -> ennreal) `{!IsMeasurableMap f}
+  Theorem measurable_ennreal_scale `{lem : ExcludedMiddle} `{ua : Univalence}
+      (c : nonneg_real) (f : X -> ennreal) `{!IsMeasurableMap f}
     : IsMeasurableMap (fun x => inl c * f x).
   Proof.
     assert (e : forall x, sup_seq (fun n => of_real (c.1 * approx (f x) n)) = inl c * f x).
@@ -67,7 +63,8 @@ Section Measurable.
              (measurable_sup_seq (fun n x => of_real (c.1 * approx (f x) n)) (fun n => _))).
   Qed.
 
-  Lemma measurable_indicator (A : X -> HProp) (mA : is_measurable A)
+  Lemma measurable_indicator `{lem : ExcludedMiddle} `{ua : Univalence}
+      (A : X -> HProp) (mA : is_measurable A)
     : IsMeasurableMap (indicator A).
   Proof.
     exact (transport IsMeasurableMap
@@ -75,7 +72,8 @@ Section Measurable.
              (measurable_scaled_indicator one_nn A mA)).
   Qed.
 
-  Lemma lintegral_indicator_one (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu}
+  Lemma lintegral_indicator_one `{lem : ExcludedMiddle} `{ua : Univalence}
+      (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu}
     (A : X -> HProp) (mA : is_measurable A)
     : lintegral mu (indicator A) = mu A.
   Proof.
@@ -99,11 +97,11 @@ Proof. intros V mV. exact (hg (preimage f V) (measurable_preimage V mV) x). Qed.
 (** * 3. The iterated integral *)
 
 (** The integral of [f(g(x, ·))] against [ν]. *)
-Definition slice_lintegral {X Y Z : Type} `{Measurable Y}
+Definition slice_lintegral `{lem : ExcludedMiddle} `{ua : Univalence} {X Y Z : Type} `{Measurable Y}
   (nu : (Y -> HProp) -> ennreal) (g : X -> Y -> Z) (f : Z -> ennreal) (x : X) : ennreal
   := lintegral nu (fun y => f (g x y)).
 
-Example slice_lintegral_at {X Y Z : Type} `{Measurable Y}
+Example slice_lintegral_at `{lem : ExcludedMiddle} `{ua : Univalence} {X Y Z : Type} `{Measurable Y}
   (nu : (Y -> HProp) -> ennreal) (g : X -> Y -> Z) (f : Z -> ennreal) (x : X)
   : slice_lintegral nu g f x = lintegral nu (fun y => f (g x y)) := idpath.
 
@@ -112,29 +110,25 @@ Example slice_lintegral_at {X Y Z : Type} `{Measurable Y}
     [E ↦ ∫ μ(E^y) dν]. *)
 Section Iterated.
 
-  Context {X Y Z : Type} `{IsSigmaAlgebra X} `{IsSigmaAlgebra Y}
-    `{IsSigmaAlgebra Z} (g : X -> Y -> Z)
-    (hg : forall V, is_measurable V -> forall x, is_measurable (fun y => V (g x y)))
-    (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu}
-    (nu : (Y -> HProp) -> ennreal) `{!IsMeasure nu}
-    (rho : (Z -> HProp) -> ennreal) `{!IsMeasure rho}
-    (hsec : forall E : Z -> HProp, is_measurable E
-            -> IsMeasurableMap (fun x => nu (fun y => E (g x y))))
-    (hrho : forall E : Z -> HProp, is_measurable E
-            -> lintegral mu (fun x => nu (fun y => E (g x y))) = rho E).
+  Context {X Y Z : Type} `{IsSigmaAlgebra X} `{IsSigmaAlgebra Y} `{IsSigmaAlgebra Z} (g : X -> Y -> Z)
+    (mu : (X -> HProp) -> ennreal) (nu : (Y -> HProp) -> ennreal) (rho : (Z -> HProp) -> ennreal).
 
   (** The functions for which the theorem holds. *)
   Local Notation good f := (prod (prod (IsMeasurableMap f)
                                        (IsMeasurableMap (slice_lintegral nu g f)))
                                  (lintegral mu (slice_lintegral nu g f) = lintegral rho f)).
 
-  Local Instance ishprop_good (f : Z -> ennreal) : IsHProp (good f).
+  Local Instance ishprop_good `{lem : ExcludedMiddle} `{ua : Univalence}
+      (f : Z -> ennreal) : IsHProp (good f).
   Proof. exact _. Qed.
 
-  Lemma good_ext (f f' : Z -> ennreal) (h : forall p, f p = f' p) (gf : good f) : good f'.
+  Lemma good_ext `{lem : ExcludedMiddle} `{ua : Univalence}
+      (f f' : Z -> ennreal) (h : forall p, f p = f' p) (gf : good f) : good f'.
   Proof. destruct (path_forall _ _ h). exact gf. Qed.
 
-  Lemma good_zero : good (fun _ : Z => (0 : ennreal)).
+  Lemma good_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu} `{IsMeasure1 : !IsMeasure nu} `{IsMeasure2 : !IsMeasure rho}
+      : good (fun _ : Z => (0 : ennreal)).
   Proof.
     refine (measurable_const_e 0, _, _).
     - refine (transport IsMeasurableMap _ (measurable_const_e 0)).
@@ -143,7 +137,14 @@ Section Iterated.
       apply (lintegral_ext mu). intros x. exact (lintegral_zero nu).
   Qed.
 
-  Lemma good_indicator (E : Z -> HProp) (mE : is_measurable E) : good (indicator E).
+  Lemma good_indicator `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hg : forall V, is_measurable V -> forall x, is_measurable (fun y => V (g x y)))
+      `{IsMeasure1 : !IsMeasure nu} `{IsMeasure2 : !IsMeasure rho}
+      (hsec : forall E : Z -> HProp, is_measurable E
+            -> IsMeasurableMap (fun x => nu (fun y => E (g x y))))
+      (hrho : forall E : Z -> HProp, is_measurable E
+            -> lintegral mu (fun x => nu (fun y => E (g x y))) = rho E)
+      (E : Z -> HProp) (mE : is_measurable E) : good (indicator E).
   Proof.
     assert (e : slice_lintegral nu g (indicator E) = fun x => nu (fun y => E (g x y))).
     { apply path_forall. intros x.
@@ -153,7 +154,10 @@ Section Iterated.
     - exact (hrho E mE @ (lintegral_indicator_one rho E mE)^).
   Qed.
 
-  Lemma good_scale (c : nonneg_real) (f : Z -> ennreal) (gf : good f)
+  Lemma good_scale `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hg : forall V, is_measurable V -> forall x, is_measurable (fun y => V (g x y)))
+      `{IsMeasure0 : !IsMeasure mu} `{IsMeasure1 : !IsMeasure nu} `{IsMeasure2 : !IsMeasure rho}
+      (c : nonneg_real) (f : Z -> ennreal) (gf : good f)
     : good (fun p => inl c * f p).
   Proof.
     destruct gf as [[mf ms] ef].
@@ -167,7 +171,10 @@ Section Iterated.
       rewrite ef. reflexivity.
   Qed.
 
-  Lemma good_plus (f h : Z -> ennreal) (gf : good f) (gh : good h)
+  Lemma good_plus `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hg : forall V, is_measurable V -> forall x, is_measurable (fun y => V (g x y)))
+      `{IsMeasure0 : !IsMeasure mu} `{IsMeasure1 : !IsMeasure nu} `{IsMeasure2 : !IsMeasure rho}
+      (f h : Z -> ennreal) (gf : good f) (gh : good h)
     : good (fun p => f p + h p).
   Proof.
     destruct gf as [[mf sf] ef], gh as [[mh sh] eh].
@@ -183,7 +190,10 @@ Section Iterated.
       rewrite ef, eh. reflexivity.
   Qed.
 
-  Lemma good_sup (u : nat -> Z -> ennreal) (gu : forall n, good (u n))
+  Lemma good_sup `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hg : forall V, is_measurable V -> forall x, is_measurable (fun y => V (g x y)))
+      `{IsMeasure0 : !IsMeasure mu} `{IsMeasure1 : !IsMeasure nu} `{IsMeasure2 : !IsMeasure rho}
+      (u : nat -> Z -> ennreal) (gu : forall n, good (u n))
     (inc : forall n p, u n p ≤ u (S n) p)
     : good (fun p => sup_seq (fun n => u n p)).
   Proof.
@@ -201,31 +211,57 @@ Section Iterated.
       apply ap. apply path_forall. intros n. exact (snd (gu n)).
   Qed.
 
-  Lemma good_srep (l : srep Z) (ml : srep_measurable l) : good (srep_value l).
+  Lemma good_srep `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hg : forall V, is_measurable V -> forall x, is_measurable (fun y => V (g x y)))
+      `{IsMeasure0 : !IsMeasure mu} `{IsMeasure1 : !IsMeasure nu} `{IsMeasure2 : !IsMeasure rho}
+      (hsec : forall E : Z -> HProp, is_measurable E
+            -> IsMeasurableMap (fun x => nu (fun y => E (g x y))))
+      (hrho : forall E : Z -> HProp, is_measurable E
+            -> lintegral mu (fun x => nu (fun y => E (g x y))) = rho E)
+      (l : srep Z) (ml : srep_measurable l) : good (srep_value l).
   Proof.
     induction l as [| [c A] l IH]; [exact good_zero |].
     destruct ml as [mA ml].
-    apply good_plus; [apply good_scale; exact (good_indicator A mA) | exact (IH ml)].
+    apply (good_plus hg); [apply (good_scale hg); exact (good_indicator hg hsec hrho A mA) | exact (IH ml)].
   Qed.
 
-  Theorem good_measurable (f : Z -> ennreal) `{!IsMeasurableMap f} : good f.
+  Theorem good_measurable `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hg : forall V, is_measurable V -> forall x, is_measurable (fun y => V (g x y)))
+      `{IsMeasure0 : !IsMeasure mu} `{IsMeasure1 : !IsMeasure nu} `{IsMeasure2 : !IsMeasure rho}
+      (hsec : forall E : Z -> HProp, is_measurable E
+            -> IsMeasurableMap (fun x => nu (fun y => E (g x y))))
+      (hrho : forall E : Z -> HProp, is_measurable E
+            -> lintegral mu (fun x => nu (fun y => E (g x y))) = rho E)
+      (f : Z -> ennreal) `{!IsMeasurableMap f} : good f.
   Proof.
     assert (ga : forall n, good (fun p => of_real (approx (f p) n))).
     { intros n. pose proof (simple_srep (fun p => approx (f p) n)) as r.
       strip_truncations. destruct r as [l [ml el]].
-      exact (good_ext _ _ el (good_srep l ml)). }
-    refine (good_ext _ _ (fun p => sup_seq_approx (f p)) (good_sup _ ga _)).
+      exact (good_ext _ _ el (good_srep hg hsec hrho l ml)). }
+    refine (good_ext _ _ (fun p => sup_seq_approx (f p)) (good_sup hg _ ga _)).
     intros n p. exact (approx_succ_e (f p) n).
   Qed.
 
-  Theorem measurable_slice_lintegral (f : Z -> ennreal) `{!IsMeasurableMap f}
+  Theorem measurable_slice_lintegral `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hg : forall V, is_measurable V -> forall x, is_measurable (fun y => V (g x y)))
+      `{IsMeasure0 : !IsMeasure mu} `{IsMeasure1 : !IsMeasure nu} `{IsMeasure2 : !IsMeasure rho}
+      (hsec : forall E : Z -> HProp, is_measurable E
+            -> IsMeasurableMap (fun x => nu (fun y => E (g x y))))
+      (hrho : forall E : Z -> HProp, is_measurable E
+            -> lintegral mu (fun x => nu (fun y => E (g x y))) = rho E)
+      (f : Z -> ennreal) `{!IsMeasurableMap f}
     : IsMeasurableMap (fun x => lintegral nu (fun y => f (g x y))).
-  Proof. exact (snd (fst (good_measurable f))). Qed.
+  Proof. exact (snd (fst (good_measurable hg hsec hrho f))). Qed.
 
-  Theorem lintegral_iterated (f : Z -> ennreal) `{!IsMeasurableMap f}
+  Theorem lintegral_iterated `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hg : forall V, is_measurable V -> forall x, is_measurable (fun y => V (g x y)))
+      `{IsMeasure0 : !IsMeasure mu} `{IsMeasure1 : !IsMeasure nu} `{IsMeasure2 : !IsMeasure rho}
+      (hsec : forall E : Z -> HProp, is_measurable E
+            -> IsMeasurableMap (fun x => nu (fun y => E (g x y))))
+      (hrho : forall E : Z -> HProp, is_measurable E
+            -> lintegral mu (fun x => nu (fun y => E (g x y))) = rho E)
+      (f : Z -> ennreal) `{!IsMeasurableMap f}
     : lintegral mu (fun x => lintegral nu (fun y => f (g x y))) = lintegral rho f.
-  Proof. exact (snd (good_measurable f)). Qed.
+  Proof. exact (snd (good_measurable hg hsec hrho f)). Qed.
 
 End Iterated.
-
-End Classical.

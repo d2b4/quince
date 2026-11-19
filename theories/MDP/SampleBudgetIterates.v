@@ -167,7 +167,7 @@ Section PluginIterates.
           * forall ω, E ω -> forall s,
               Rabs (value_iterate inh (plugin n Y ω) reward γ k s - Vt s) ≤ 2 * ε)%type }.
   Proof.
-    destruct (opt_value_budget P inh t reward γ hγ0 hγ1 n Y hYm hYi hYe ρ hρ0 hρ δ ε hδ0 hδ1
+    destruct (opt_value_budget P inh t reward γ hγ0 hγ1 n Y ρ hρ0 hYm hYi hYe hρ δ ε hδ0 hδ1
                 hε s0 hN hNε) as [E [[mE pE] hE]].
     refine (E; (mE, pE, _)). intros ω hω s.
     pose proof (hE ω hω s) as h2. set (u := plugin n Y ω) in *.

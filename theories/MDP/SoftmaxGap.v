@@ -36,11 +36,6 @@ From Quince.MDP Require Import Pmf PmfExpectation Mdp BellmanPolicy
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Softmax policies below an optimal rule *)
 
 Section Optimal.
@@ -53,7 +48,7 @@ Section Optimal.
 
   Local Notation Vσ := (ltv t reward σ γ hγ0 hγ1).
 
-  Lemma ltv_le_bound (s : X) : Vσ s ≤ / (1 - γ).
+  Lemma ltv_le_bound `{lem : ExcludedMiddle} `{ua : Univalence} (s : X) : Vσ s ≤ / (1 - γ).
   Proof.
     rewrite ltv_disc_expect.
     pose proof (disc_expect_le t γ hγ0 hγ1 σ s _ (fun _ => 1)
@@ -63,7 +58,8 @@ Section Optimal.
 
   (** A function [W] that no listed action improves on bounds the value
       of every policy on the listed actions. *)
-  Theorem pol_value_le_super (pol : ListPolicy acts) (W : X -> R)
+  Theorem pol_value_le_super `{lem : ExcludedMiddle} `{ua : Univalence}
+      (pol : ListPolicy acts) (W : X -> R)
     (hW : forall x a, InList a (acts x) -> act_value t reward γ W x a ≤ W x) (s : X)
     : pol_value t reward acts pol γ hγ0 hγ1 s ≤ W s.
   Proof.
@@ -89,9 +85,9 @@ Section Optimal.
   Qed.
 
 
-  Context (hopt : forall x a, InList a (acts x) -> act_value t reward γ Vσ x a ≤ Vσ x).
-
-  Theorem softmax_le_optimal (θ : forall s, A s -> R) (s : X)
+  Theorem softmax_le_optimal `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hopt : forall x a, InList a (acts x) -> act_value t reward γ Vσ x a ≤ Vσ x)
+      (θ : forall s, A s -> R) (s : X)
     : pol_value t reward acts (softmax acts ne θ) γ hγ0 hγ1 s ≤ Vσ s.
   Proof. exact (pol_value_le_super (softmax acts ne θ) Vσ hopt s). Qed.
 
@@ -101,15 +97,11 @@ End Optimal.
 
 Section Gap.
 
-  Context {X : Type} `{Finite X} {A : X -> Type}
-    (t : forall s, A s -> Pmf X) (reward : forall s, A s -> X -> R)
-    (hr0 : forall s a y, 0 ≤ reward s a y) (hr1 : forall s a y, reward s a y ≤ 1)
-    (acts : forall s, list (A s)) (ne : forall s, acts s <> nil)
-    (γ : R) (hγ0 : 0 ≤ γ) (hγ1 : γ < 1) (μ : X -> R) (hμ : forall x, 0 < μ x)
-    (hμ1 : fsum μ = 1) (σ : DecRule (A := A)) (hσ : forall s, InList (σ s) (acts s))
-    (hopt : forall x a, InList a (acts x)
-                        -> act_value t reward γ (ltv t reward σ γ hγ0 hγ1) x a
-                           ≤ ltv t reward σ γ hγ0 hγ1 x).
+  Context {X : Type} `{Finite X} {A : X -> Type} (t : forall s, A s -> Pmf X)
+    (reward : forall s, A s -> X -> R) (hr0 : forall s a y, 0 ≤ reward s a y)
+    (hr1 : forall s a y, reward s a y ≤ 1) (acts : forall s, list (A s))
+    (ne : forall s, acts s <> nil) (γ : R) (hγ0 : 0 ≤ γ) (hγ1 : γ < 1) (μ : X -> R)
+    (hμ : forall x, 0 < μ x) (σ : DecRule (A := A)) (hσ : forall s, InList (σ s) (acts s)).
 
   Local Notation ι := (/ (1 - γ)).
   Local Notation Vσ := (ltv t reward σ γ hγ0 hγ1).
@@ -123,16 +115,22 @@ Section Gap.
   Local Notation hμ0 s := (Rlt_le_incl _ _ (hμ s)).
 
   (** The gap to [σ] from [μ]. *)
-  Definition softmax_gap (θ : forall s, A s -> R) : R := fsum (fun s => μ s * Vσ s) - J θ.
+  Definition softmax_gap `{lem : ExcludedMiddle} `{ua : Univalence}
+      (θ : forall s, A s -> R) : R := fsum (fun s => μ s * Vσ s) - J θ.
 
-  Lemma softmax_gap_sum (θ : forall s, A s -> R)
+  Lemma softmax_gap_sum `{lem : ExcludedMiddle} `{ua : Univalence} (θ : forall s, A s -> R)
     : softmax_gap θ = fsum (fun s => μ s * (Vσ s - V θ s)).
   Proof.
     unfold softmax_gap, softmax_objective.
     rewrite <- fsum_neg, <- fsum_plus. apply fsum_ext. intros s. cring_paths.
   Qed.
 
-  Lemma softmax_gap_bounds (θ : forall s, A s -> R) : 0 ≤ softmax_gap θ /\ softmax_gap θ ≤ ι.
+  Lemma softmax_gap_bounds `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hμ1 : fsum μ = 1)
+      (hopt : forall x a, InList a (acts x)
+                        -> act_value t reward γ (ltv t reward σ γ hγ0 hγ1) x a
+                           ≤ ltv t reward σ γ hγ0 hγ1 x)
+      (θ : forall s, A s -> R) : 0 ≤ softmax_gap θ /\ softmax_gap θ ≤ ι.
   Proof.
     rewrite softmax_gap_sum. split.
     - apply fsum_nonneg. intros s. apply Rmult_le_pos; [exact (hμ0 s) |].
@@ -161,12 +159,10 @@ Section Examples.
 
   (** The gap and the objective add up to the optimal rule's weighted
       value. *)
-  Example softmax_gap_plus_objective
+  Example softmax_gap_plus_objective `{lem : ExcludedMiddle} `{ua : Univalence}
     : softmax_gap t reward acts ne γ hγ0 hγ1 μ σ θ1
       + softmax_objective t reward acts ne γ hγ0 hγ1 μ θ1
       = fsum (fun s => μ s * ltv t reward σ γ hγ0 hγ1 s).
   Proof. unfold softmax_gap. cring_paths. Qed.
 
 End Examples.
-
-End Classical.

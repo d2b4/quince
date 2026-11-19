@@ -100,17 +100,17 @@ Section HardAdaptive.
   Local Notation space sel T m
     := (adapt_space (law m) (model_law_nonneg p0 (p0 + α) hq0 hr0 m)
           (model_law_le p0 (p0 + α) hq1 hr1 m) sel T).
-  Local Notation target := (hard_target γ ε hγ1 inhA hq0 hq1 hr0 hr1 hγ0).
+  Local Notation target := (hard_target γ ε hγ1 inhA hγ0 hq0 hq1 hr0 hr1).
 
   Lemma hard_law_pos (m : S * Ac -> Bool) (z : S * Ac) : 0 < law m z.
   Proof.
-    pose proof (hard_p0_pos γ ε hγ hγ1 hε hεu). pose proof (hard_p0_le γ ε hγ hγ1 hε hεu).
+    pose proof (hard_p0_pos γ ε hγ1 hε hεu hγ). pose proof (hard_p0_le γ ε hγ1 hε hεu hγ).
     unfold model_law. destruct (m z); linarith.
   Qed.
 
   Lemma hard_law_lt (m : S * Ac -> Bool) (z : S * Ac) : law m z < 1.
   Proof.
-    pose proof (hard_p1_lt γ ε hγ hγ1 hε hεu). pose proof (hard_p0_le γ ε hγ hγ1 hε hεu).
+    pose proof (hard_p1_lt γ ε hγ1 hε hεu hγ). pose proof (hard_p0_le γ ε hγ1 hε hεu hγ).
     unfold model_law. destruct (m z); linarith.
   Qed.
 
@@ -118,10 +118,10 @@ Section HardAdaptive.
   Lemma hard_chi2_le
     : chi2 p0 (p0 + α) ≤ 2 * (4 * 4 * 4 * 4 * 4 * (ε * ε * (u * u * u))).
   Proof.
-    pose proof (hard_p0_pos γ ε hγ hγ1 hε hεu) as a0.
-    pose proof (hard_p0_le γ ε hγ hγ1 hε hεu) as a1.
-    pose proof (hard_p1_lt γ ε hγ hγ1 hε hεu) as a2.
-    pose proof (hard_rate_le γ ε hγ hγ1 hε hεu) as r.
+    pose proof (hard_p0_pos γ ε hγ1 hε hεu hγ) as a0.
+    pose proof (hard_p0_le γ ε hγ1 hε hεu hγ) as a1.
+    pose proof (hard_p1_lt γ ε hγ1 hε hεu hγ) as a2.
+    pose proof (hard_rate_le γ ε hγ1 hε hεu hγ) as r.
     assert (hd : 0 < 1 - (p0 + α)) by linarith.
     assert (e : chi2 p0 (p0 + α) = (p0 + α - p0) * (p0 + α - p0) * (/ (p0 + α) + / (1 - (p0 + α)))).
     { unfold chi2. cfield_paths; nonzero. }
@@ -159,7 +159,7 @@ Section HardAdaptive.
     pose proof (adapt_two_point_estimate (law all_low) (law (only_high z))
                   (hard_law_pos all_low) (hard_law_lt all_low)
                   (hard_law_pos (only_high z)) (hard_law_lt (only_high z)) sel T
-                  (fun w => f w z) _ _ ε (hard_gap γ ε hγ hγ1 hε hεu)) as k.
+                  (fun w => f w z) _ _ ε (hard_gap γ ε hγ1 hε hεu hγ)) as k.
     rewrite (hard_target_eq all_low z), (hard_target_eq (only_high z) z).
     assert (eh : only_high z z = true).
     { unfold only_high. destruct (dec (z = z)) as [_ | n]; [reflexivity | destruct (n idpath)]. }

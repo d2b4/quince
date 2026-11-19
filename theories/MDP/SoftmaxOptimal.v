@@ -82,17 +82,17 @@ Section Optimal.
 
   Local Notation th k := (softmax_iter_at t reward acts ne γ hγ0 hγ1 μ η θ1 k).
   Local Notation V k := (pol_value t reward acts (softmax acts ne (th k)) γ hγ0 hγ1).
-  Local Notation Vl := (value_lim t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 η hη0 hη1 θ1).
-  Local Notation Ql := (q_lim t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 η hη0 hη1 θ1).
+  Local Notation Vl := (value_lim t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 η hη0 θ1 hμ1 hη1).
+  Local Notation Ql := (q_lim t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 η hη0 θ1 hμ1 hη1).
 
   Lemma q_lim_act (x : X) (a : A x) : Ql x a = act_value t reward γ Vl x a.
   Proof.
-    refine (UL_sequence _ _ _ (q_lim_spec t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 η hη0 hη1
-        θ1 x a) _).
+    refine (UL_sequence _ _ _ (q_lim_spec t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 η hη0 θ1 hμ1
+        hη1 x a) _).
     exact (CV_plus _ _ _ _ (Un_cv_const _)
              (CV_mult _ _ _ _ (Un_cv_const γ)
                 (pmf_expect_limit (t x a) (fun k => V k) Vl
-                   (value_lim_spec t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 η hη0 hη1 θ1)))).
+                   (value_lim_spec t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 η hη0 θ1 hμ1 hη1)))).
   Qed.
 
   (** No listed action improves on the limit value. *)
@@ -122,8 +122,8 @@ Section Optimal.
     : Vl x = ltv t reward σ γ hγ0 hγ1 x.
   Proof.
     apply Rle_antisym; [| exact (lim_ge_rule σ hσ x)].
-    exact (Un_cv_le_const _ _ _ (value_lim_spec t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 η
-        hη0 hη1 θ1 x)
+    exact (Un_cv_le_const _ _ _ (value_lim_spec t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 η hη0
+        θ1 hμ1 hη1 x)
              (fun k => softmax_le_optimal t reward acts ne γ hγ0 hγ1 σ hopt (th k) x)).
   Qed.
 
@@ -135,7 +135,7 @@ Section Optimal.
     : Un_cv (fun k => V k x) (ltv t reward σ γ hγ0 hγ1 x).
   Proof.
     rewrite <- (value_lim_rule σ hσ hopt x).
-    exact (value_lim_spec t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 η hη0 hη1 θ1 x).
+    exact (value_lim_spec t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 η hη0 θ1 hμ1 hη1 x).
   Qed.
 
 End Optimal.
@@ -200,7 +200,7 @@ Section Examples.
   (** The start policy's value is at most the limit value. *)
   Example start_le_lim (x : X)
     : pol_value t reward acts (softmax acts ne θ1) γ hγ0 hγ1 x
-      ≤ value_lim t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 η hη0 hη1 θ1 x.
+      ≤ value_lim t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 η hη0 θ1 hμ1 hη1 x.
   Proof.
     exact (lim_ge_policy t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 hμ η hη0 hη1 θ1
              (softmax acts ne θ1) x).

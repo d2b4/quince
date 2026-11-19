@@ -44,14 +44,10 @@ From Quince.MDP Require Import BanditSoftmax BanditSmooth.
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. A rate for a quadratic recurrence *)
 
-Lemma quadratic_recurrence_rate (a : R) (ha0 : 0 ≤ a) (ha1 : 2 * a ≤ 1) (δ : nat -> R)
+Lemma quadratic_recurrence_rate `{lem : ExcludedMiddle} `{ua : Univalence}
+    (a : R) (ha0 : 0 ≤ a) (ha1 : 2 * a ≤ 1) (δ : nat -> R)
   (hδ : forall s, 0 ≤ δ s) (h0 : δ O ≤ 1) (T : nat)
   (hs : forall s, (s < T)%nat -> δ (S s) ≤ δ s - a * (δ s * δ s))
   : δ T * (1 + a * INR T) ≤ 1.
@@ -89,15 +85,17 @@ Section Update.
     (η : R) (hη0 : 0 ≤ η) (hη2 : η ≤ 2).
 
   (** Mei et al.'s update 1. *)
-  Definition bandit_update (θ : B -> R) : B -> R := fun a => θ a + η * bandit_grad l r θ a.
+  Definition bandit_update `{lem : ExcludedMiddle} `{ua : Univalence}
+      (θ : B -> R) : B -> R := fun a => θ a + η * bandit_grad l r θ a.
 
-  Fixpoint bandit_iter (θ1 : B -> R) (t : nat) : B -> R
+  Fixpoint bandit_iter `{lem : ExcludedMiddle} `{ua : Univalence} (θ1 : B -> R) (t : nat) : B -> R
     := match t with O => θ1 | S t => bandit_update (bandit_iter θ1 t) end.
 
   (** The guaranteed ascent per unit of squared gradient. *)
-  Definition ascent_coef : R := η * (1 - η / 2).
+  Definition ascent_coef `{lem : ExcludedMiddle} `{ua : Univalence} : R := η * (1 - η / 2).
 
-  Lemma ascent_coef_bounds : 0 ≤ ascent_coef /\ 2 * ascent_coef ≤ 1.
+  Lemma ascent_coef_bounds `{lem : ExcludedMiddle} `{ua : Univalence}
+      : 0 ≤ ascent_coef /\ 2 * ascent_coef ≤ 1.
   Proof.
     unfold ascent_coef. split.
     - refine (Rmult_le_pos _ _ hη0 _). linarith.
@@ -106,9 +104,9 @@ Section Update.
       rewrite e. pose proof (Rle_0_sqr (η - 1)). linarith.
   Qed.
 
-  Let G (θ : B -> R) : R := list_sum (list_map (fun b => bandit_grad l r θ b * bandit_grad l r θ b) l).
+  Let G `{lem : ExcludedMiddle} `{ua : Univalence} (θ : B -> R) : R := list_sum (list_map (fun b => bandit_grad l r θ b * bandit_grad l r θ b) l).
 
-  Theorem bandit_update_improves (θ : B -> R)
+  Theorem bandit_update_improves `{lem : ExcludedMiddle} `{ua : Univalence} (θ : B -> R)
     : bandit_value l r θ + ascent_coef * G θ ≤ bandit_value l r (bandit_update θ).
   Proof.
     refine (Rle_rewrite_l _ (bandit_ascent l ne r hr0 hr1 θ (fun a => η * bandit_grad l r θ a))).
@@ -129,9 +127,11 @@ Section Update.
   Context (astar : B) (ia : InList astar l) (hopt : forall b, InList b l -> r b ≤ r astar).
 
   (** The gap to the optimal arm. *)
-  Definition bandit_gap (θ : B -> R) : R := r astar - bandit_value l r θ.
+  Definition bandit_gap `{lem : ExcludedMiddle} `{ua : Univalence}
+      (θ : B -> R) : R := r astar - bandit_value l r θ.
 
-  Lemma bandit_gap_bounds (θ : B -> R) : 0 ≤ bandit_gap θ /\ bandit_gap θ ≤ 1.
+  Lemma bandit_gap_bounds `{lem : ExcludedMiddle} `{ua : Univalence}
+      (θ : B -> R) : 0 ≤ bandit_gap θ /\ bandit_gap θ ≤ 1.
   Proof.
     clear G hη0 hη2.
     unfold bandit_gap. split.
@@ -145,13 +145,13 @@ Section Update.
 
   (** The non-uniform Łojasiewicz inequality, squared: the squared
       gradient is at least [(π(a⋆) δ)²]. *)
-  Theorem bandit_lojasiewicz (θ : B -> R)
+  Theorem bandit_lojasiewicz `{lem : ExcludedMiddle} `{ua : Univalence} (θ : B -> R)
     : (bandit_pi l θ astar * bandit_gap θ) * (bandit_pi l θ astar * bandit_gap θ) ≤ G θ.
   Proof.
     exact (list_sum_map_inlist_le (fun b => bandit_grad l r θ b * bandit_grad l r θ b) l (fun b _ => Rle_0_sqr _) astar ia).
   Qed.
 
-  Theorem bandit_gap_step (θ : B -> R)
+  Theorem bandit_gap_step `{lem : ExcludedMiddle} `{ua : Univalence} (θ : B -> R)
     : bandit_gap (bandit_update θ)
       ≤ bandit_gap θ - ascent_coef * ((bandit_pi l θ astar * bandit_gap θ)
                                        * (bandit_pi l θ astar * bandit_gap θ)).
@@ -167,7 +167,8 @@ Section Update.
 
   (** The first bound of Mei et al.'s lemma 4: a lower bound [m] on
       [π_s(a⋆)] before [T] gives [δ_T ≤ 1 / (1 + c m² T)]. *)
-  Theorem bandit_pseudo_rate (m : R) (hm0 : 0 ≤ m) (hm1 : m ≤ 1) (T : nat)
+  Theorem bandit_pseudo_rate `{lem : ExcludedMiddle} `{ua : Univalence}
+      (m : R) (hm0 : 0 ≤ m) (hm1 : m ≤ 1) (T : nat)
     (hm : forall s, (s < T)%nat -> m ≤ bandit_pi l (bandit_iter θ1 s) astar)
     : bandit_gap (bandit_iter θ1 T) * (1 + ascent_coef * (m * m) * INR T) ≤ 1.
   Proof.
@@ -206,20 +207,21 @@ Section Examples.
 
   (** On a one-arm support the gradient vanishes, so the update leaves
       the scores unchanged and the gap to the arm is 0. *)
-  Example bandit_update_one : bandit_update [b] r η θ b = θ b.
+  Example bandit_update_one `{lem : ExcludedMiddle} `{ua : Univalence}
+      : bandit_update [b] r η θ b = θ b.
   Proof. unfold bandit_update. rewrite bandit_grad_one. cring_paths. Qed.
 
-  Example bandit_iter_zero : bandit_iter [b] r η θ O = θ := idpath.
+  Example bandit_iter_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+      : bandit_iter [b] r η θ O = θ := idpath.
 
-  Example bandit_gap_one : bandit_gap [b] r b θ = 0.
+  Example bandit_gap_one `{lem : ExcludedMiddle} `{ua : Univalence} : bandit_gap [b] r b θ = 0.
   Proof. unfold bandit_gap. rewrite bandit_value_one. cring_paths. Qed.
 
   (** At [η = 2/5], [c = 8/25]. *)
-  Example ascent_coef_mei : ascent_coef (2 / (4 + 1)) * ((4 + 1) * (4 + 1)) = 4 + 4.
+  Example ascent_coef_mei `{lem : ExcludedMiddle} `{ua : Univalence}
+      : ascent_coef (2 / (4 + 1)) * ((4 + 1) * (4 + 1)) = 4 + 4.
   Proof.
     unfold ascent_coef. cfield_paths. repeat split; positivity.
   Qed.
 
 End Examples.
-
-End Classical.

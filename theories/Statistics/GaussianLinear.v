@@ -44,11 +44,6 @@ From Quince.Statistics Require Import CharacteristicFunction CharFnNormal LevyUn
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 
@@ -63,12 +58,11 @@ Example linear_form_0 {X : Type} (a : nat -> R) (Z : nat -> X -> R) (x : X)
 
 Section GaussianLinear.
 
-  Context `{HasTrChoice 0 nat} {X : Type} `{IsSigmaAlgebra X}
-    (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}
-    (Z : nat -> X -> R) (hm : forall k, IsMeasurableMap (Z k)) (hi : IndependentRVSeq P Z)
-    (hZ : forall k, law P (Z k) = dprob (normal_density 0 1 Rlt_0_1)).
+  Context `{HasTrChoice 0 nat} {X : Type} `{IsSigmaAlgebra X} (P : (X -> HProp) -> R) (Z : nat -> X -> R).
 
-  Lemma linear_form_measurable (a : nat -> R) (n : nat) : IsMeasurableMap (linear_form a Z n).
+  Lemma linear_form_measurable `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hm : forall k, IsMeasurableMap (Z k))
+      (a : nat -> R) (n : nat) : IsMeasurableMap (linear_form a Z n).
   Proof.
     induction n as [| n IH].
     - exact (measurable_real_const 0).
@@ -78,10 +72,12 @@ Section GaussianLinear.
 
   (** The partial sum [Σ_{k<n} aₖ Zₖ] is independent of [aₙ Zₙ]: it is
       the sum over the first [n + 1] indices with [n] left out. *)
-  Lemma indep_next (a : nat -> R) (n : nat)
+  Lemma indep_next `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (hm : forall k, IsMeasurableMap (Z k))
+      (hi : IndependentRVSeq P Z) (a : nat -> R) (n : nat)
     : IndependentRV P (linear_form a Z n) (fun x => a n * Z n x).
   Proof.
-    pose proof (leave_out_sum_independent P Z hm hi (S n) n (fun k y => a k * y)
+    pose proof (leave_out_sum_independent P Z (S n) n (fun k y => a k * y) hm hi
                   (fun k => measurable_real_scal (a k) idmap) idmap (fun y => a n * y)
                   measurable_idmap (IsMeasurableMap0 := measurable_real_scal (a n) idmap)) as ind.
     assert (cancel : forall u v w : R, u + w = v + w -> v = u).
@@ -96,7 +92,9 @@ Section GaussianLinear.
   (** * 2. Their characteristic functions *)
 
   (** [φ_{c Zₖ}(t) = e^{-c²t²/2}]. *)
-  Lemma char_fn_scaled_normal (c : R) (k : nat) (t : R)
+  Lemma char_fn_scaled_normal `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (hm : forall k, IsMeasurableMap (Z k))
+      (hZ : forall k, law P (Z k) = dprob (normal_density 0 1 Rlt_0_1)) (c : R) (k : nat) (t : R)
     : char_fn (law P (fun x => c * Z k x)) t = Build_C (normal_damp c t) 0.
   Proof.
     rewrite (char_fn_scale P (Z k) c t), (hZ k), (char_fn_normal (t * c)).
@@ -104,7 +102,10 @@ Section GaussianLinear.
   Qed.
 
   (** [φ(t) = e^{-(Σ aₖ²) t²/2}] for [Σ_{k<n} aₖ Zₖ]. *)
-  Theorem char_fn_linear_form (a : nat -> R) (n : nat) (t : R)
+  Theorem char_fn_linear_form `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (hm : forall k, IsMeasurableMap (Z k))
+      (hi : IndependentRVSeq P Z) (hZ : forall k, law P (Z k) = dprob (normal_density 0 1 Rlt_0_1))
+      (a : nat -> R) (n : nat) (t : R)
     : char_fn (law P (linear_form a Z n)) t
       = Build_C (exp (- (sum_range (fun k => a k * a k) n * (t * t) / 2))) 0.
   Proof.
@@ -116,10 +117,10 @@ Section GaussianLinear.
       rewrite z in e0. rewrite e0, (hZ 0%nat), (char_fn_normal (t * 0)).
       apply path_C; cbn [Re Im]; [apply ap; cbn; cring_paths | reflexivity].
     - change (linear_form a Z (S n)) with (fun x => linear_form a Z n x + a n * Z n x).
-      pose proof (linear_form_measurable a n).
+      pose proof (linear_form_measurable hm a n).
       rewrite (char_fn_add P (linear_form a Z n) (fun x => a n * Z n x)
-                 (IsMeasurableMap1 := measurable_real_scal (a n) (Z n)) (indep_next a n) t),
-        IH, char_fn_scaled_normal.
+                 (IsMeasurableMap1 := measurable_real_scal (a n) (Z n)) (indep_next hm hi a n) t),
+        IH, (char_fn_scaled_normal hm hZ).
       unfold normal_damp. apply path_C; cbn [Re Im mult C_mult].
       + change (sum_range (fun k => a k * a k) n.+1)
           with (sum_range (fun k => a k * a k) n + a n * a n).
@@ -134,17 +135,20 @@ Section GaussianLinear.
 
   (** [m + Σ_{k<n} aₖ Zₖ] has the distribution function of [N(m, s²)]
       for [s² = Σ_{k<n} aₖ²]. *)
-  Theorem linear_form_normal (a : nat -> R) (n : nat) (m s : R) (hs : 0 < s)
+  Theorem linear_form_normal `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (hm : forall k, IsMeasurableMap (Z k))
+      (hi : IndependentRVSeq P Z) (hZ : forall k, law P (Z k) = dprob (normal_density 0 1 Rlt_0_1))
+      (a : nat -> R) (n : nat) (m s : R) (hs : 0 < s)
     (hs2 : s * s = sum_range (fun k => a k * a k) n) (t : R)
     : distribution_function (law P (fun x => m + linear_form a Z n x)) t
       = distribution_function (dprob (normal_density m s hs)) t.
   Proof.
-    pose proof (linear_form_measurable a n).
+    pose proof (linear_form_measurable hm a n).
     apply levy_uniqueness.
     1: exact (isprobabilitymeasure_law P _).
     1: exact _.
     intro u.
-    rewrite (char_fn_shift P (linear_form a Z n) m u), char_fn_linear_form, char_fn_normal_affine.
+    rewrite (char_fn_shift P (linear_form a Z n) m u), (char_fn_linear_form hm hi hZ), char_fn_normal_affine.
     unfold phase, normal_damp.
     assert (ex : s * u * (s * u) = s * s * (u * u)) by cring_paths.
     rewrite ex, hs2.
@@ -158,5 +162,3 @@ End GaussianLinear.
 (** A form over [n + 1] terms adds the last term to the form over [n]. *)
 Example linear_form_succ {X : Type} (a : nat -> R) (Z : nat -> X -> R) (n : nat) (x : X)
   : linear_form a Z (S n) x = linear_form a Z n x + a n * Z n x := idpath.
-
-End Classical.

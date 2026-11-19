@@ -39,11 +39,6 @@ From Quince.Learning Require Import ExploreCommit UCB UCBCounts UCBRegret.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 
 (** The side conditions [cfield_paths] leaves: numerals and the named
@@ -55,12 +50,8 @@ Local Ltac nonzero :=
 
 Section GapFree.
 
-  Context {X : Type} `{IsSigmaAlgebra X}
-    (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}
-    (k : nat) (mu : Fin (S k) -> R) (best : Fin (S k)) (hbest : forall j, mu j ≤ mu best)
-    (rw : Fin (S k) -> nat -> X -> R) (mrw : forall i s, IsMeasurableMap (rw i s))
-    (hind : forall i, IndependentRVSeq P (rw i))
-    (hsg : forall i s, SubGaussian P (fun x => rw i s x - mu i) 1).
+  Context {X : Type} `{IsSigmaAlgebra X} (P : (X -> HProp) -> R) (k : nat) (mu : Fin (S k) -> R)
+    (best : Fin (S k)) (hbest : forall j, mu j ≤ mu best) (rw : Fin (S k) -> nat -> X -> R).
 
   (** * 1. The pseudo-regret below and above a threshold *)
 
@@ -69,7 +60,10 @@ Section GapFree.
     := (expectation P (fun x => INR (ucb_counts (/ (INR n * INR n)) (table k rw x) n i))).
 
   (** The expected counts sum to [n]. *)
-  Lemma expect_counts_sum (n : nat) : sum_fin (S k) (fun i => ET n i) = INR n.
+  Lemma expect_counts_sum `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+      (mrw : forall i s, IsMeasurableMap (rw i s))
+      (n : nat) : sum_fin (S k) (fun i => ET n i) = INR n.
   Proof.
     assert (hi : forall i, IsIntegrable (pmeasure P)
         (fun x => INR (ucb_counts (/ (INR n * INR n)) (table k rw x) n i))).
@@ -83,7 +77,11 @@ Section GapFree.
 
   (** One arm, for any threshold [D > 0]:
       [Δ_i E T_i(n) ≤ D E T_i(n) + 3 Δ_i + 16 ln n / D]. *)
-  Lemma ucb_arm_threshold (n : nat) (hn : (1 < n)%nat) (D : R) (hD : 0 < D) (i : Fin (S k))
+  Lemma ucb_arm_threshold `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+      (mrw : forall i s, IsMeasurableMap (rw i s)) (hind : forall i, IndependentRVSeq P (rw i))
+      (hsg : forall i s, SubGaussian P (fun x => rw i s x - mu i) 1)
+      (n : nat) (hn : (1 < n)%nat) (D : R) (hD : 0 < D) (i : Fin (S k))
     : gap mu best i * ET n i ≤ D * ET n i + (3 * gap mu best i + 4 * 4 * ln (INR n) / D).
   Proof.
     set (G := gap mu best i). set (E := ET n i). set (L := ln (INR n)).
@@ -111,13 +109,17 @@ Section GapFree.
 
   (** All arms, for any threshold [D > 0]:
       [Σ_i Δ_i E T_i(n) ≤ n D + 16 K ln n / D + 3 Σ_i Δ_i]. *)
-  Theorem ucb_regret_threshold (n : nat) (hn : (1 < n)%nat) (D : R) (hD : 0 < D)
+  Theorem ucb_regret_threshold `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+      (mrw : forall i s, IsMeasurableMap (rw i s)) (hind : forall i, IndependentRVSeq P (rw i))
+      (hsg : forall i s, SubGaussian P (fun x => rw i s x - mu i) 1)
+      (n : nat) (hn : (1 < n)%nat) (D : R) (hD : 0 < D)
     : sum_fin (S k) (fun i => gap mu best i * ET n i)
       ≤ INR n * D + INR (S k) * (4 * 4 * ln (INR n) / D) + 3 * sum_fin (S k) (gap mu best).
   Proof.
-    refine (Rle_trans _ _ _ (sum_fin_le _ _ _ (ucb_arm_threshold n hn D hD)) _).
+    refine (Rle_trans _ _ _ (sum_fin_le _ _ _ (ucb_arm_threshold mrw hind hsg n hn D hD)) _).
     rewrite (sum_fin_plus _ (fun i => D * ET n i)), (sum_fin_plus _ (fun i => 3 * gap mu best i)).
-    rewrite <- (sum_fin_mult_l D), <- (sum_fin_mult_l 3), sum_fin_const, expect_counts_sum,
+    rewrite <- (sum_fin_mult_l D), <- (sum_fin_mult_l 3), sum_fin_const, (expect_counts_sum mrw),
       <- (INR_of_nat (S k)).
     refine (Rle_rewrite_l
               (x := INR n * D + INR (S k) * (4 * 4 * ln (INR n) / D)
@@ -129,7 +131,10 @@ Section GapFree.
 
   (** Theorem 7.2, for the pseudo-regret: with [δ = 1/n²],
       [Σ_i Δ_i E T_i(n) ≤ 8 √(n K ln n) + 3 Σ_i Δ_i]. *)
-  Theorem ucb_regret_gap_free (n : nat) (hn : (1 < n)%nat)
+  Theorem ucb_regret_gap_free `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+      (mrw : forall i s, IsMeasurableMap (rw i s)) (hind : forall i, IndependentRVSeq P (rw i))
+      (hsg : forall i s, SubGaussian P (fun x => rw i s x - mu i) 1) (n : nat) (hn : (1 < n)%nat)
     : sum_fin (S k) (fun i => gap mu best i * ET n i)
       ≤ 8 * sqrt (INR n * INR (S k) * ln (INR n)) + 3 * sum_fin (S k) (gap mu best).
   Proof.
@@ -149,7 +154,7 @@ Section GapFree.
     set (D := 4 * s / N).
     assert (hD : 0 < D).
     { apply Rmult_lt_0_compat; [apply Rmult_lt_0_compat; assumption | exact (Rinv_pos _ hN0)]. }
-    refine (Rle_trans _ _ _ (ucb_regret_threshold n hn D hD) _).
+    refine (Rle_trans _ _ _ (ucb_regret_threshold mrw hind hsg n hn D hD) _).
     pose proof (Rlt_neq _ hN0) as hN0'. pose proof (Rlt_neq _ hs0) as hs0'.
     assert (e1 : N * D = 4 * s) by (unfold D; cfield_paths; exact hN0').
     assert (e2 : K * (4 * 4 * L / D) = 4 * s).
@@ -162,5 +167,3 @@ Section GapFree.
   Qed.
 
 End GapFree.
-
-End Classical.

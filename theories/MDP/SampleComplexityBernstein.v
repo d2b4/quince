@@ -49,13 +49,9 @@ From Quince.MDP Require Import Pmf PmfExpectation PmfVariance Mdp
   PairBernstein.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** [√a ≤ √b + √e] when [a] and [b] differ by at most [e]. *)
-Lemma sqrt_le_add_abs (a b e : R) (ha : 0 ≤ a) (hb : 0 ≤ b) (h : Rabs (a - b) ≤ e)
+Lemma sqrt_le_add_abs `{lem : ExcludedMiddle} `{ua : Univalence}
+    (a b e : R) (ha : 0 ≤ a) (hb : 0 ≤ b) (h : Rabs (a - b) ≤ e)
   : sqrt a ≤ sqrt b + sqrt e.
 Proof.
   assert (he : 0 ≤ e) by (pose proof (Rabs_pos (a - b)); linarith).
@@ -72,20 +68,15 @@ Qed.
 #[local] Existing Instance issigmaalgebra_R.
 Section SampleComplexityBernstein.
 
-  Context {Ω : Type} `{IsSigmaAlgebra Ω}
-    (P : (Ω -> HProp) -> R) `{!IsProbabilityMeasure P}.
+  Context {Ω : Type} `{IsSigmaAlgebra Ω} (P : (Ω -> HProp) -> R).
 
   Context {X : Type} `{Finite X} {A : X -> Type} (t : forall s, A s -> Pmf X)
     (reward : forall s, A s -> X -> R) (γ : R) (hγ0 : 0 ≤ γ) (hγ1 : γ < 1)
     (σ : DecRule (A := A)).
 
-  Context (n : nat) (Y : forall s, A s -> nat -> Ω -> X)
-    (hYm : forall s a (g : X -> R) k, IsMeasurableMap (fun ω => g (Y s a k ω)))
-    (hYi : forall s a (g : X -> R), IndependentRVSeq P (fun k ω => g (Y s a k ω)))
-    (hYe : forall s a (g : X -> R) k,
-           expectation P (fun ω => g (Y s a k ω)) = pmf_expect (t s a) g).
+  Context (n : nat) (Y : forall s, A s -> nat -> Ω -> X).
 
-  Context (ρ : R) (hρ0 : 0 < ρ) (hρ : forall s a y, Rabs (reward s a y) ≤ ρ).
+  Context (ρ : R) (hρ0 : 0 < ρ).
 
   Local Notation V := (ltv t reward σ γ hγ0 hγ1).
   Local Notation N := (INR (S n)).
@@ -96,9 +87,17 @@ Section SampleComplexityBernstein.
 
   (** * 1. Bernstein's inequality for one backup *)
 
-  Definition bernstein_radius (v L : R) : R := sqrt (2 * v * L / N) + 4 * B * L / (3 * N).
+  Definition bernstein_radius `{lem : ExcludedMiddle} `{ua : Univalence}
+      (v L : R) : R := sqrt (2 * v * L / N) + 4 * B * L / (3 * N).
 
-  Theorem prob_dev_bernstein (s : X) (v L : R) (hv : sv s ≤ v) (hv0 : 0 < v) (hL : 0 ≤ L)
+  Theorem prob_dev_bernstein `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+      (hYm : forall s a (g : X -> R) k, IsMeasurableMap (fun ω => g (Y s a k ω)))
+      (hYi : forall s a (g : X -> R), IndependentRVSeq P (fun k ω => g (Y s a k ω)))
+      (hYe : forall s a (g : X -> R) k,
+           expectation P (fun ω => g (Y s a k ω)) = pmf_expect (t s a) g)
+      (hρ : forall s a y, Rabs (reward s a y) ≤ ρ)
+      (s : X) (v L : R) (hv : sv s ≤ v) (hv0 : 0 < v) (hL : 0 ≤ L)
     : P (abs_ge_event (dev s) (bernstein_radius v L)) ≤ 2 * exp (- L).
   Proof.
     exact (prob_pair_mean_dev_bernstein P t n Y hYm hYi hYe (tg s) s (σ s) B
@@ -111,7 +110,8 @@ Section SampleComplexityBernstein.
   (** The bound holds for any nonnegative [w] in place of [σ_V]: the
       radius may be taken at [σ_V + η], as Bernstein's inequality needs a
       positive variance. *)
-  Theorem plugin_value_variance_bound_at (w : X -> R) (hw : forall x, 0 ≤ w x) (ω : Ω)
+  Theorem plugin_value_variance_bound_at `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hρ : forall s a y, Rabs (reward s a y) ≤ ρ) (w : X -> R) (hw : forall x, 0 ≤ w x) (ω : Ω)
     (L e1 e2 : R) (hL : 0 ≤ L)
     (hdev : forall x, Rabs (dev x ω) ≤ bernstein_radius (w x) L)
     (he1 : forall x, Rabs (w x - pmf_variance (plugin n Y ω x (σ x)) (tg x)) ≤ e1)
@@ -184,7 +184,8 @@ Section SampleComplexityBernstein.
     rewrite eR. apply Rabs_le; linarith.
   Qed.
 
-  Corollary plugin_value_variance_bound (ω : Ω) (L e1 e2 : R) (hL : 0 ≤ L)
+  Corollary plugin_value_variance_bound `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hρ : forall s a y, Rabs (reward s a y) ≤ ρ) (ω : Ω) (L e1 e2 : R) (hL : 0 ≤ L)
     (hdev : forall x, Rabs (dev x ω) ≤ bernstein_radius (sv x) L)
     (he1 : forall x, Rabs (sv x - pmf_variance (plugin n Y ω x (σ x)) (tg x)) ≤ e1)
     (he2 : forall x, Rabs (ltv (plugin n Y ω) reward σ γ hγ0 hγ1 x - V x) ≤ e2) (s : X)
@@ -192,14 +193,13 @@ Section SampleComplexityBernstein.
       ≤ sqrt (2 * L / N) * (sqrt ((1 + γ) * / (1 - γ)) * B + (sqrt e1 + γ * e2) * / (1 - γ))
         + 4 * B * L / (3 * N) * / (1 - γ).
   Proof.
-    exact (plugin_value_variance_bound_at sv (step_var_nonneg t reward γ hγ0 hγ1 σ) ω L e1 e2 hL
+    exact (plugin_value_variance_bound_at hρ sv (step_var_nonneg t reward γ hγ0 hγ1 σ) ω L e1 e2 hL
              hdev he1 he2 s).
   Qed.
 
   (** The radius at variance 0 and level 0 is 0. *)
-  Example bernstein_radius_zero : bernstein_radius 0 0 = sqrt (2 * 0 * 0 / N) + 4 * B * 0 / (3 * N).
+  Example bernstein_radius_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+      : bernstein_radius 0 0 = sqrt (2 * 0 * 0 / N) + 4 * B * 0 / (3 * N).
   Proof. reflexivity. Qed.
 
 End SampleComplexityBernstein.
-
-End Classical.

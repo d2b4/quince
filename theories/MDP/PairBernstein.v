@@ -38,31 +38,27 @@ From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation In
 From Quince.MDP Require Import Pmf PmfExpectation PmfVariance PluginMean.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 Section PairBernstein.
 
-  Context {Ω : Type} `{IsSigmaAlgebra Ω}
-    (P : (Ω -> HProp) -> R) `{!IsProbabilityMeasure P}.
+  Context {Ω : Type} `{IsSigmaAlgebra Ω} (P : (Ω -> HProp) -> R).
 
   Context {X : Type} {A : X -> Type} (t : forall s, A s -> Pmf X).
 
-  Context (n : nat) (Y : forall s, A s -> nat -> Ω -> X)
-    (hYm : forall s a (g : X -> R) k, IsMeasurableMap (fun ω => g (Y s a k ω)))
-    (hYi : forall s a (g : X -> R), IndependentRVSeq P (fun k ω => g (Y s a k ω)))
-    (hYe : forall s a (g : X -> R) k,
-           expectation P (fun ω => g (Y s a k ω)) = pmf_expect (t s a) g).
+  Context (n : nat) (Y : forall s, A s -> nat -> Ω -> X).
 
   Local Notation N := (INR (S n)).
 
   (** * 1. Bernstein's inequality for one pair *)
 
-  Theorem prob_pair_mean_dev_bernstein (g : X -> R) (x : X) (a : A x) (K : R) (hK : 0 ≤ K)
+  Theorem prob_pair_mean_dev_bernstein `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+      (hYm : forall s a (g : X -> R) k, IsMeasurableMap (fun ω => g (Y s a k ω)))
+      (hYi : forall s a (g : X -> R), IndependentRVSeq P (fun k ω => g (Y s a k ω)))
+      (hYe : forall s a (g : X -> R) k,
+           expectation P (fun ω => g (Y s a k ω)) = pmf_expect (t s a) g)
+      (g : X -> R) (x : X) (a : A x) (K : R) (hK : 0 ≤ K)
     (hg : forall y, Rabs (g y) ≤ K) (v L : R) (hv : pmf_variance (t x a) g ≤ v)
     (hv0 : 0 < v) (hL : 0 ≤ L)
     : P (abs_ge_event (pair_mean_dev t n Y g x a)
@@ -153,10 +149,8 @@ End PairBernstein.
 (** * 2. Examples *)
 
 (** At [L = 0] the radius is [0], and the bound [2] says nothing. *)
-Example pair_bernstein_radius_zero (n : nat) (v K : R)
+Example pair_bernstein_radius_zero `{lem : ExcludedMiddle} `{ua : Univalence} (n : nat) (v K : R)
   : sqrt (2 * v * 0 / INR (S n)) + 4 * K * 0 / (3 * INR (S n)) = 0.
 Proof.
   rewrite (ltac:(cring_paths) : 2 * v * 0 / INR (S n) = 0), sqrt_0. cring_paths.
 Qed.
-
-End Classical.

@@ -84,7 +84,7 @@ Section PolicyGradientAverage.
   Context (u : R) {m : nat} {δ : R} {ν : Pmf X} (hd : doeblin (P u) m δ ν)
     (hm : (1 <= m)%nat) (hδ : 0 < δ) (hδ1 : δ ≤ 1).
 
-  Local Notation Q := (diff_q t reward acts pol d hst u hd hm hδ hδ1).
+  Local Notation Q := (diff_q t reward acts pol d u hm hδ hδ1 hst hd).
 
   (** * 1. Continuity of the stationary expectations *)
 
@@ -174,7 +174,7 @@ Section PolicyGradientAverage.
   Lemma avg_quotient_identity (h : R)
     : (ρ (u + h) - ρ u) / h = pmf_expect (d (u + h)) (avg_quotient_integrand h).
   Proof.
-    rewrite (avg_reward_difference t reward acts pol d hst u hd hm hδ hδ1).
+    rewrite (avg_reward_difference t reward acts pol d u hm hδ hδ1 hst hd).
     transitivity (pmf_expect (d (u + h)) (fun x => / h * list_sum (list_map
                     (fun a => (w (u + h) x a - w u x a) * Q x a) (acts x)))).
     - rewrite pmf_expect_scal. cring_paths.

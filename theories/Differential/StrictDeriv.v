@@ -30,11 +30,6 @@ From Quince.Differential Require Import FDeriv MeanValueIneq.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Strict differentiability *)
 
 Definition IsStrictAt {E F : Type} `{Plus E, Neg E} `{Plus F, Neg F} (nE : E -> R) (nF : F -> R)
@@ -46,10 +41,12 @@ Definition IsStrictAt {E F : Type} `{Plus E, Neg E} `{Plus F, Neg F} (nE : E -> 
 
 Section Strict.
 
-  Context {E F : Type} `{Plus E, Zero E, Neg E, Scalar R E} `{Plus F, Zero F, Neg F, Scalar R F}
-    (nE : E -> R) (nF : F -> R) `{!IsNormed E nE} `{!IsNormed F nF}.
+  Context {E F : Type} `{Plus E} `{Zero E} `{Neg E} `{Scalar R E} `{Plus F} `{Zero F} `{Neg F}
+    `{Scalar R F} (nE : E -> R) (nF : F -> R).
 
-  Theorem strict_of_deriv (f : E -> F) (L : E -> E -> F) (A : E -> F)
+  Theorem strict_of_deriv `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsNormed0 : !IsNormed E nE} `{IsNormed1 : !IsNormed F nF}
+      (f : E -> F) (L : E -> E -> F) (A : E -> F)
     `{!IsBoundedLinear (K := R) nE nF A} (x0 : E) (r0 : R) (pr0 : 0 < r0)
     (hd : forall z, nE (z - x0) < r0 -> HasFDerivAt nE nF f z (L z))
     (hc : forall eps, 0 < eps
@@ -68,12 +65,10 @@ End Strict.
 
 (** * 2. Example *)
 
-Example isstrictat_unfold (f A : R -> R) (x0 : R)
+Example isstrictat_unfold `{lem : ExcludedMiddle} `{ua : Univalence} (f A : R -> R) (x0 : R)
   : IsStrictAt Rabs Rabs f A x0
     = forall eps : R, 0 < eps
       -> merely {d : R & prod (0 < d)
            (forall u w, Rabs (u - x0) < d -> Rabs (w - x0) < d
             -> Rabs ((f u - A u) - (f w - A w)) ≤ eps * Rabs (u - w))}
   := idpath.
-
-End Classical.

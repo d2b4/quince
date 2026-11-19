@@ -35,11 +35,6 @@ From Quince.Learning Require Import ExploreCommit UCB StackRun.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The policy *)
 
 Section Policy.
@@ -50,16 +45,19 @@ Section Policy.
   Definition sched_choice (t : nat) (c : Fin (S k) -> nat) : Fin (S k) := arm t.
 
   (** The commit: an arm whose mean over its first [m] entries is largest. *)
-  Definition stack_commit (y : Fin (S k) -> nat -> R) : Fin (S k)
+  Definition stack_commit `{lem : ExcludedMiddle} `{ua : Univalence}
+      (y : Fin (S k) -> nat -> R) : Fin (S k)
     := (fin_argmax k (fun i => stack_mean y i m)).1.
 
   (** ETC: the schedule for [m (k + 1)] rounds, then the commit. *)
-  Definition etc_choice (y : Fin (S k) -> nat -> R) (t : nat) (c : Fin (S k) -> nat)
+  Definition etc_choice `{lem : ExcludedMiddle} `{ua : Univalence}
+      (y : Fin (S k) -> nat -> R) (t : nat) (c : Fin (S k) -> nat)
     : Fin (S k)
     := if dec (t < m * S k)%nat then arm t else stack_commit y.
 
   (** In the explore phase ETC's counts are the schedule's. *)
-  Lemma etc_counts_explore (y : Fin (S k) -> nat -> R) (t : nat) (lt : (t <= m * S k)%nat)
+  Lemma etc_counts_explore `{lem : ExcludedMiddle} `{ua : Univalence}
+      (y : Fin (S k) -> nat -> R) (t : nat) (lt : (t <= m * S k)%nat)
     : play_counts (etc_choice y) t = play_counts sched_choice t.
   Proof.
     apply play_counts_ext. intros t' c l. unfold etc_choice, sched_choice.
@@ -69,11 +67,13 @@ Section Policy.
   Context (hcount : forall i, sum_range (fun t => ind (arm t = i)) (m * S k)%nat = INR m).
 
   (** The schedule plays each arm [m] times. *)
-  Lemma sched_counts_end (i : Fin (S k)) : play_counts sched_choice (m * S k) i = m.
-  Proof. apply INR_inj. rewrite play_counts_ind. exact (hcount i). Qed.
+  Lemma sched_counts_end `{ua : Univalence}
+      (i : Fin (S k)) : play_counts sched_choice (m * S k) i = m.
+  Proof. apply INR_inj. rewrite (play_counts_ind _). exact (hcount i). Qed.
 
   (** After the explore phase ETC has played each arm at least [m] times. *)
-  Lemma etc_counts_ge (y : Fin (S k) -> nat -> R) (n : nat) (hn : (m * S k <= n)%nat)
+  Lemma etc_counts_ge `{lem : ExcludedMiddle} `{ua : Univalence}
+      (y : Fin (S k) -> nat -> R) (n : nat) (hn : (m * S k <= n)%nat)
     (i : Fin (S k))
     : (m <= play_counts (etc_choice y) n i)%nat.
   Proof.
@@ -118,7 +118,7 @@ Section Explore.
   Context (hcount : forall i, sum_range (fun t => ind (arm t = i)) (m * S k)%nat = INR m).
 
   (** [μ̂_i] is the mean of arm [i]'s first [m] entries. *)
-  Lemma explore_mean_stack (i : Fin (S k)) (x : X)
+  Lemma explore_mean_stack `{lem : ExcludedMiddle} `{ua : Univalence} (i : Fin (S k)) (x : X)
     : explore_mean k arm sched_reward m i x = stack_mean (fun i s => Z (enc i s) x) i m.
   Proof.
     unfold explore_mean, stack_mean.
@@ -126,10 +126,10 @@ Section Explore.
                                 * stack_reward (sched_choice arm) (fun i s => Z (enc i s) x) t)
               (m * S k) / INR m
             = sum_range (fun s => Z (enc i s) x) m / INR m).
-    rewrite stack_reward_arm, (sched_counts_end arm m hcount). reflexivity.
+    rewrite (stack_reward_arm _), (sched_counts_end arm m hcount). reflexivity.
   Qed.
 
-  Lemma commit_stack (x : X)
+  Lemma commit_stack `{lem : ExcludedMiddle} `{ua : Univalence} (x : X)
     : commit k arm sched_reward m x = stack_commit m (fun i s => Z (enc i s) x).
   Proof.
     unfold commit, stack_commit.
@@ -137,11 +137,11 @@ Section Explore.
   Qed.
 
   (** [ExploreCommit]'s [T_i(n)] is ETC's count on the stacks. *)
-  Lemma etc_count_stack (n : nat) (i : Fin (S k)) (x : X)
+  Lemma etc_count_stack `{lem : ExcludedMiddle} `{ua : Univalence} (n : nat) (i : Fin (S k)) (x : X)
     : etc_count k arm m (commit k arm sched_reward m) n i x
       = INR (play_counts (etc_choice arm m (fun i s => Z (enc i s) x)) n i).
   Proof.
-    rewrite play_counts_ind. unfold etc_count. apply fold_range_ext; intros t _.
+    rewrite (play_counts_ind _). unfold etc_count. apply fold_range_ext; intros t _.
     unfold play_arm, etc_choice, etc_action. rewrite commit_stack. reflexivity.
   Qed.
 
@@ -155,11 +155,12 @@ Example sched_choice_at : sched_choice (k := 1) (fun t => if dec (t = 0%nat) the
 Proof. reflexivity. Qed.
 
 (** With one arm, the commit is that arm. *)
-Example stack_commit_one (m : nat) (y : Fin 1 -> nat -> R) : stack_commit m y = inr tt.
+Example stack_commit_one `{lem : ExcludedMiddle} `{ua : Univalence}
+    (m : nat) (y : Fin 1 -> nat -> R) : stack_commit m y = inr tt.
 Proof. reflexivity. Qed.
 
 (** One arm, explored once: round [3] is past the explore phase. *)
-Example etc_choice_commit (y : Fin 1 -> nat -> R)
+Example etc_choice_commit `{lem : ExcludedMiddle} `{ua : Univalence} (y : Fin 1 -> nat -> R)
   : etc_choice (k := 0) (fun _ => inr tt) 1 y 2 (fun _ => 0%nat) = stack_commit 1 y.
 Proof. reflexivity. Qed.
 
@@ -168,5 +169,3 @@ Example sched_reward_one_arm
   : sched_reward (X := Unit) (k := 0) (fun _ => inr tt) (fun j _ => INR j) (fun _ s => s) 2 tt
     = INR 2.
 Proof. reflexivity. Qed.
-
-End Classical.

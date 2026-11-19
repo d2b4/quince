@@ -39,14 +39,10 @@ From Quince.Analysis Require Import Continuity ExtremeValue IntermediateValue.
 From Quince.Differential Require Import Lagrangian.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Derivatives at the origin *)
 
-Lemma hasderiv2_origin (F : R -> R -> R) (p q : R) (hF : HasDeriv2 F 0 0 p q) (eps : R)
+Lemma hasderiv2_origin `{lem : ExcludedMiddle} `{ua : Univalence}
+    (F : R -> R -> R) (p q : R) (hF : HasDeriv2 F 0 0 p q) (eps : R)
   (pe : 0 < eps)
   : merely {d : R & prod (0 < d) (forall h k, Rabs h < d -> Rabs k < d
       -> Rabs (F h k - F 0 0 - (p * h + q * k)) ≤ eps * (Rabs h + Rabs k))}.
@@ -58,7 +54,8 @@ Proof.
   rewrite e1, e2 in E. exact E.
 Qed.
 
-Lemma hasderiv2_opp (F : R -> R -> R) (u z p q : R) (hF : HasDeriv2 F u z p q)
+Lemma hasderiv2_opp `{lem : ExcludedMiddle} `{ua : Univalence}
+    (F : R -> R -> R) (u z p q : R) (hF : HasDeriv2 F u z p q)
   : HasDeriv2 (fun s t => - F s t) u z (- p) (- q).
 Proof.
   intros eps pe. refine (Trunc_functor (-1) _ (hF eps pe)). intros [d [pd hd]].
@@ -68,40 +65,41 @@ Proof.
   rewrite E, Rabs_Ropp. exact (hd h k hh hk).
 Qed.
 
-Example hasderiv2_opp_linear (c e : R)
+Example hasderiv2_opp_linear `{lem : ExcludedMiddle} `{ua : Univalence} (c e : R)
   : HasDeriv2 (fun s t => - (c * s + e * t)) 0 0 (- c) (- e)
   := hasderiv2_opp _ 0 0 c e (hasderiv2_linear c e 0 0).
 
-Lemma abs_bound_lo (X Y : R) (h : Rabs X ≤ Y) : - Y ≤ X.
+Lemma abs_bound_lo `{lem : ExcludedMiddle} `{ua : Univalence} (X Y : R) (h : Rabs X ≤ Y) : - Y ≤ X.
 Proof. pose proof (Rle_abs (- X)) as A. rewrite Rabs_Ropp in A. linarith. Qed.
 
-Lemma abs_bound_hi (X Y : R) (h : Rabs X ≤ Y) : X ≤ Y.
+Lemma abs_bound_hi `{lem : ExcludedMiddle} `{ua : Univalence} (X Y : R) (h : Rabs X ≤ Y) : X ≤ Y.
 Proof. pose proof (Rle_abs X). linarith. Qed.
 
 (** * 2. Points of the level set *)
 
 Section Level.
 
-  Context (G : R -> R -> R) (qa qb : R) (hq : 0 < qb) (hG : HasDeriv2 G 0 0 qa qb)
-    (hc : forall al be, continuity_pt (G al) be).
+  Context (G : R -> R -> R) (qa qb : R) (hq : 0 < qb).
 
   (** The slope of the cone the level set stays in. *)
-  Definition level_slope : R := 2 * (Rabs qa + 1) / qb.
+  Definition level_slope `{lem : ExcludedMiddle} `{ua : Univalence} : R := 2 * (Rabs qa + 1) / qb.
 
   Local Notation K := level_slope.
 
-  Example level_slope_value : qa = 0 -> qb = 1 -> K = 2.
+  Example level_slope_value `{lem : ExcludedMiddle} `{ua : Univalence} : qa = 0 -> qb = 1 -> K = 2.
   Proof.
     intros e0 e1. unfold level_slope. rewrite e0, e1, Rabs_R0. cfield_paths.
   Qed.
 
-  Lemma level_slope_pos : 0 < K.
+  Lemma level_slope_pos `{lem : ExcludedMiddle} `{ua : Univalence} : 0 < K.
   Proof.
     unfold level_slope. pose proof (Rabs_pos qa).
     assert (t : 0 < 2 * (Rabs qa + 1)) by linarith. exact (Rdiv_pos _ _ t hq).
   Qed.
 
-  Lemma level_point (e1 : R) (pe1 : 0 < e1) (he1 : e1 * (1 + K) ≤ 1)
+  Lemma level_point `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hG : HasDeriv2 G 0 0 qa qb) (hc : forall al be, continuity_pt (G al) be)
+      (e1 : R) (pe1 : 0 < e1) (he1 : e1 * (1 + K) ≤ 1)
     : merely {s : R & prod (0 < s) (forall al, Rabs al < s
         -> {be : R & prod (prod (Rabs be ≤ K * Rabs al) (G al be = G 0 0))
                        (Rabs (qa * al + qb * be) ≤ e1 * (1 + K) * Rabs al)})}.
@@ -166,12 +164,13 @@ End Level.
 
 Section Rule.
 
-  Context (Psi G : R -> R -> R) (pa pb qa qb : R) (hP : HasDeriv2 Psi 0 0 pa pb)
-    (hc : forall al be, continuity_pt (G al) be)
-    (hmin : merely {d : R & prod (0 < d) (forall al be, Rabs al < d -> Rabs be < d
-              -> G al be = G 0 0 -> Psi 0 0 ≤ Psi al be)}).
+  Context (Psi G : R -> R -> R) (pa pb qa qb : R).
 
-  Lemma multiplier_plane_pos (hq : 0 < qb) (hG : HasDeriv2 G 0 0 qa qb) : pa * qb = pb * qa.
+  Lemma multiplier_plane_pos `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hP : HasDeriv2 Psi 0 0 pa pb) (hc : forall al be, continuity_pt (G al) be)
+      (hmin : merely {d : R & prod (0 < d) (forall al be, Rabs al < d -> Rabs be < d
+              -> G al be = G 0 0 -> Psi 0 0 ≤ Psi al be)})
+      (hq : 0 < qb) (hG : HasDeriv2 G 0 0 qa qb) : pa * qb = pb * qa.
   Proof.
     set (D := pa * qb - pb * qa).
     assert (D0 : D = 0).
@@ -262,7 +261,8 @@ Section Rule.
 
 End Rule.
 
-Theorem multiplier_plane (Psi G : R -> R -> R) (pa pb qa qb : R) (hP : HasDeriv2 Psi 0 0 pa pb)
+Theorem multiplier_plane `{lem : ExcludedMiddle} `{ua : Univalence}
+    (Psi G : R -> R -> R) (pa pb qa qb : R) (hP : HasDeriv2 Psi 0 0 pa pb)
   (hG : HasDeriv2 G 0 0 qa qb) (hq : qb <> 0) (hc : forall al be, continuity_pt (G al) be)
   (hmin : merely {d : R & prod (0 < d) (forall al be, Rabs al < d -> Rabs be < d
             -> G al be = G 0 0 -> Psi 0 0 ≤ Psi al be)})
@@ -283,5 +283,3 @@ Proof.
     assert (Z : pa * qb = - (pa * - qb)) by cring_paths. rewrite Z, Y. cring_paths.
   - exact (multiplier_plane_pos Psi G pa pb qa qb hP hc hmin p hG).
 Qed.
-
-End Classical.

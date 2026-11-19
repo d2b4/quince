@@ -45,24 +45,18 @@ From Quince.MDP Require Import Pmf BellmanPolicy BellmanResidual OptimalPolicy
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The discounted visits bounded *)
 
 Section Visits.
 
   Context `{Funext} {X : Type} `{Finite X} {A : X -> Type} (t : forall s, A s -> Pmf X)
-    (acts : forall s, list (A s)) (ne : forall s, acts s <> nil)
-    (γ : R) (hγ0 : 0 ≤ γ) (hγ1 : γ < 1) (μ : X -> R) (hμ0 : forall s, 0 ≤ μ s)
-    (hμ1 : fsum μ = 1) (θ : forall s, A s -> R).
+    (acts : forall s, list (A s)) (ne : forall s, acts s <> nil) (γ : R) (hγ0 : 0 ≤ γ) (hγ1 : γ < 1)
+    (μ : X -> R) (hμ0 : forall s, 0 ≤ μ s) (θ : forall s, A s -> R).
 
   Local Notation Dθ := (disc_expect (pol_kernel t acts (softmax acts ne θ)) γ hγ0 hγ1 pol_rule).
 
   (** The visits to [x] lie in [[0, 1/(1 - γ)]]. *)
-  Lemma visits_bounds (x : X)
+  Lemma visits_bounds `{lem : ExcludedMiddle} `{ua : Univalence} (hμ1 : fsum μ = 1) (x : X)
     : 0 ≤ softmax_visits t acts ne γ hγ0 hγ1 μ θ x
       /\ softmax_visits t acts ne γ hγ0 hγ1 μ θ x ≤ / (1 - γ).
   Proof.
@@ -90,12 +84,11 @@ End Visits.
 
 Section Improve.
 
-  Context `{Funext} {X : Type} `{Finite X} {A : X -> Type}
-    (t : forall s, A s -> Pmf X) (reward : forall s, A s -> X -> R)
-    (hr0 : forall s a y, 0 ≤ reward s a y) (hr1 : forall s a y, reward s a y ≤ 1)
-    (acts : forall s, list (A s)) (ne : forall s, acts s <> nil)
-    (γ : R) (hγ0 : 0 ≤ γ) (hγ1 : γ < 1) (μ : X -> R) (hμ0 : forall s, 0 ≤ μ s)
-    (hμ1 : fsum μ = 1) (η : R) (hη0 : 0 ≤ η) (hη1 : η ≤ 2 * ((1 - γ) * (1 - γ)))
+  Context `{Funext} {X : Type} `{Finite X} {A : X -> Type} (t : forall s, A s -> Pmf X)
+    (reward : forall s, A s -> X -> R) (hr0 : forall s a y, 0 ≤ reward s a y)
+    (hr1 : forall s a y, reward s a y ≤ 1) (acts : forall s, list (A s))
+    (ne : forall s, acts s <> nil) (γ : R) (hγ0 : 0 ≤ γ) (hγ1 : γ < 1) (μ : X -> R)
+    (hμ0 : forall s, 0 ≤ μ s) (η : R) (hη0 : 0 ≤ η) (hη1 : η ≤ 2 * ((1 - γ) * (1 - γ)))
     (θ : forall s, A s -> R).
 
   Local Notation ι := (/ (1 - γ)).
@@ -113,7 +106,8 @@ Section Improve.
 
   (** At each state the new weights average the old Q-values to at
       least the old value. *)
-  Lemma state_improve (x : X) : V x ≤ list_sum (list_map (fun a => p' x a * Q x a) (acts x)).
+  Lemma state_improve `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hμ1 : fsum μ = 1) (x : X) : V x ≤ list_sum (list_map (fun a => p' x a * Q x a) (acts x)).
   Proof.
     assert (hg : 0 < 1 - γ) by linarith.
     pose proof (Rinv_pos _ hg) as hι.
@@ -141,7 +135,7 @@ Section Improve.
     rewrite e1, e2 in h.
     assert (hS : 0 ≤ S).
     { apply list_sum_map_nonneg. intros a _. apply Rle_0_sqr. }
-    destruct (visits_bounds t acts ne γ hγ0 hγ1 μ hμ0 hμ1 θ x) as [n0 n1].
+    destruct (visits_bounds t acts ne γ hγ0 hγ1 μ hμ0 θ hμ1 x) as [n0 n1].
     assert (hk0 : 0 ≤ k) by exact (Rmult_le_pos _ _ hη0 n0).
     assert (hk : k ≤ 2 * ((1 - γ) * (1 - γ)) * ι).
     { exact (Rle_trans _ _ _ (Rmult_le_compat_l _ _ _ hη0 n1)
@@ -160,24 +154,27 @@ Section Improve.
   Qed.
 
   (** The values rise at every state. *)
-  Theorem softmax_improve_value (x : X) : V x ≤ V' x.
+  Theorem softmax_improve_value `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hμ1 : fsum μ = 1) (x : X) : V x ≤ V' x.
   Proof.
     refine (contraction_coinduction_le
               (pol_bellman t reward acts pol' γ) γ
               (IsContraction0 := iscontraction_bellman_op _ _ γ hγ0 hγ1 _)
               (fun W W' h => bellman_op_mono _ _ γ hγ0 _ W W' h) V'
               (ltv_bellman_fixed _ _ γ hγ0 hγ1 _) V _ x).
-    intros y. rewrite pol_bellman_expand. exact (state_improve y).
+    intros y. rewrite pol_bellman_expand. exact (state_improve hμ1 y).
   Qed.
 
   (** So do the Q-values. *)
-  Theorem softmax_improve_q (x : X) (a : A x) : Q x a ≤ Q' x a.
-  Proof. exact (act_value_mono t reward γ hγ0 V V' softmax_improve_value x a). Qed.
+  Theorem softmax_improve_q `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hμ1 : fsum μ = 1) (x : X) (a : A x) : Q x a ≤ Q' x a.
+  Proof. exact (act_value_mono t reward γ hγ0 V V' (softmax_improve_value hμ1) x a). Qed.
 
 End Improve.
 
 (** SoftmaxStep's step is admissible. *)
-Lemma step_size_admissible (γ : R) (hγ0 : 0 ≤ γ) (hγ1 : γ < 1)
+Lemma step_size_admissible `{lem : ExcludedMiddle} `{ua : Univalence}
+    (γ : R) (hγ0 : 0 ≤ γ) (hγ1 : γ < 1)
   : 0 ≤ step_size γ /\ step_size γ ≤ 2 * ((1 - γ) * (1 - γ)).
 Proof.
   assert (hg : 0 < 1 - γ) by linarith.
@@ -193,7 +190,8 @@ Proof.
 Qed.
 
 (** So is every step [0 < η ≤ (1 - γ)³ / 4]. *)
-Lemma step_admissible (γ : R) (hγ0 : 0 ≤ γ) (hγ1 : γ < 1) (η : R) (hη0 : 0 < η)
+Lemma step_admissible `{lem : ExcludedMiddle} `{ua : Univalence}
+    (γ : R) (hγ0 : 0 ≤ γ) (hγ1 : γ < 1) (η : R) (hη0 : 0 < η)
   (hη1 : η ≤ step_size γ)
   : 0 ≤ η /\ η ≤ 2 * ((1 - γ) * (1 - γ)).
 Proof.
@@ -204,7 +202,6 @@ Qed.
 (** * 3. Examples *)
 
 (** At [γ = 0] the step [1/4] is within the bound [2]. *)
-Example step_size_admissible_0 : step_size 0 ≤ 2 * ((1 - 0) * (1 - 0)).
+Example step_size_admissible_0 `{lem : ExcludedMiddle} `{ua : Univalence}
+    : step_size 0 ≤ 2 * ((1 - 0) * (1 - 0)).
 Proof. exact (snd (step_size_admissible 0 (Rle_refl 0) Rlt_0_1)). Qed.
-
-End Classical.

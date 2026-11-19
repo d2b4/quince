@@ -39,15 +39,12 @@ From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation In
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 #[local] Existing Instance measurable_R.
 
 (** If [ln (2 N / δ) ≤ a], then [N · 2 e^{-a} ≤ δ]: the step from a
     union bound to a sample size. *)
-Lemma union_bound_le_delta (N delta a : R) (hN : 0 < N) (hd : 0 < delta)
+Lemma union_bound_le_delta `{lem : ExcludedMiddle} `{ua : Univalence}
+    (N delta a : R) (hN : 0 < N) (hd : 0 < delta)
   (h : ln ((1 + 1) * N / delta) ≤ a)
   : N * ((1 + 1) * exp (- a)) ≤ delta.
 Proof.
@@ -66,28 +63,29 @@ Qed.
 
 Section Agnostic.
 
-  Context {X Z : Type} `{IsSigmaAlgebra X}
-    `{IsSigmaAlgebra Z} (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}
-    (z : nat -> X -> Z) (mz : forall k, IsMeasurableMap (z k))
-    (hi : IndependentSeq P z) (hl : IdenticalLaws P z)
-    (loss : nat -> Z -> R) (mloss : forall i, IsMeasurableMap (loss i))
-    (hloss : forall i w, (0 ≤ loss i w) * (loss i w ≤ 1)).
+  Context {X Z : Type} `{IsSigmaAlgebra X} `{IsSigmaAlgebra Z} (P : (X -> HProp) -> R) (z : nat -> X -> Z)
+    (mz : forall k, IsMeasurableMap (z k)) (hi : IndependentSeq P z) (hl : IdenticalLaws P z)
+    (loss : nat -> Z -> R) (hloss : forall i w, (0 ≤ loss i w) * (loss i w ≤ 1)).
 
   (** * 1. Risk and empirical risk *)
 
   (** The risk [L_D(h_i)], the expected loss on a draw. *)
-  Definition risk (i : nat) : R := expectation P (fun x => loss i (z 0%nat x)).
+  Definition risk `{lem : ExcludedMiddle} `{ua : Univalence}
+      (i : nat) : R := expectation P (fun x => loss i (z 0%nat x)).
 
   (** The total loss on the first [m] points. *)
   Definition emp_sum (i m : nat) (x : X) : R := sum_range (fun k => loss i (z k x)) m.
 
   (** The empirical risk [L_S(h_i)] on the first [m] points. *)
-  Definition emp_risk (i m : nat) (x : X) : R := emp_sum i m x / INR m.
+  Definition emp_risk `{lem : ExcludedMiddle} `{ua : Univalence}
+      (i m : nat) (x : X) : R := emp_sum i m x / INR m.
 
   Example emp_sum_one (i : nat) (x : X) : emp_sum i 1 x = 0 + loss i (z 0%nat x)
     := idpath.
 
-  Lemma centred_sum_loss (i m : nat) (x : X)
+  Lemma centred_sum_loss `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+      (mloss : forall i, IsMeasurableMap (loss i)) (i m : nat) (x : X)
     : centred_sum P (fun k x => loss i (z k x)) m x = emp_sum i m x - INR m * risk i.
   Proof.
     unfold centred_sum, emp_sum.
@@ -103,7 +101,10 @@ Section Agnostic.
   (** Eq. (4.2) with the union bound: outside a set of probability at
       most [(n + 1) · 2 e^{-2 m ε²}], the sample is [ε]-representative
       for hypotheses [0, ..., n] (Definition 4.1, strictly). *)
-  Theorem uniform_convergence_finite (n m : nat) (hm : (0 < m)%nat) (eps : R) (he : 0 ≤ eps)
+  Theorem uniform_convergence_finite `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+      (mloss : forall i, IsMeasurableMap (loss i))
+      (n m : nat) (hm : (0 < m)%nat) (eps : R) (he : 0 ≤ eps)
     : {B : X -> HProp & prod (is_measurable B)
         (prod (P B ≤ INR (S n) * ((1 + 1) * exp (- ((1 + 1) * (INR m * (eps * eps))))))
           (forall (x : X) (i : nat), (i <= n)%nat -> ~ B x
@@ -139,7 +140,7 @@ Section Agnostic.
       destruct (Rle_lt_dec (INR m * eps) (Rabs (centred_sum P (F i) m x))) as [hle | hlt].
       + apply Empty_rec, nb. apply (union_upto_mono _ i n hin). apply subset_union_upto_in.
         exact hle.
-      + rewrite (centred_sum_loss i m x) in hlt.
+      + rewrite (centred_sum_loss mloss i m x) in hlt.
         destruct (Rabs_def2 _ _ hlt) as [h1 h2].
         assert (e : emp_risk i m x - risk i = (emp_sum i m x - INR m * risk i) * / INR m)
           by (unfold emp_risk; cfield_paths; apply Rlt_neq; exact hm0).
@@ -158,7 +159,8 @@ Section Agnostic.
 
   (** Lemma 4.2: on an [ε/2]-representative sample, a minimiser [j] of
       the empirical risks [e] has true risk within [ε] of every [r i]. *)
-  Lemma erm_of_representative (n : nat) (e r : nat -> R) (eps : R)
+  Lemma erm_of_representative `{lem : ExcludedMiddle} `{ua : Univalence}
+      (n : nat) (e r : nat -> R) (eps : R)
     (hrep : forall i, (i <= n)%nat -> Rabs (e i - r i) < eps / (1 + 1))
     (j : nat) (hj : (j <= n)%nat) (hmin : forall i, (i <= n)%nat -> e j ≤ e i)
     : forall i, (i <= n)%nat -> r j ≤ r i + eps.
@@ -175,7 +177,10 @@ Section Agnostic.
   (** Corollary 4.6, the agnostic part: outside a set of probability at
       most [(n + 1) · 2 e^{-m ε²/2}], every ERM output [j] over
       [0, ..., n] has risk within [ε] of every hypothesis. *)
-  Theorem agnostic_finite (n m : nat) (hm : (0 < m)%nat) (eps : R) (he : 0 < eps)
+  Theorem agnostic_finite `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+      (mloss : forall i, IsMeasurableMap (loss i))
+      (n m : nat) (hm : (0 < m)%nat) (eps : R) (he : 0 < eps)
     : {B : X -> HProp & prod (is_measurable B)
         (prod (P B ≤ INR (S n) * ((1 + 1) * exp (- (INR m * (eps * eps) / (1 + 1)))))
           (forall (x : X) (j : nat), (j <= n)%nat -> ~ B x
@@ -185,7 +190,7 @@ Section Agnostic.
     pose proof Rlt_0_2 as h2.
     assert (he2 : 0 ≤ eps / (1 + 1))
       by exact (Rlt_le_incl _ _ (Rdiv_pos _ _ he h2)).
-    destruct (uniform_convergence_finite n m hm (eps / (1 + 1)) he2) as [B [mB [hB hc]]].
+    destruct (uniform_convergence_finite mloss n m hm (eps / (1 + 1)) he2) as [B [mB [hB hc]]].
     exists B. refine (mB, (_, _)).
     - assert (e : (1 + 1) * (INR m * (eps / (1 + 1) * (eps / (1 + 1))))
                   = INR m * (eps * eps) / (1 + 1))
@@ -200,14 +205,16 @@ Section Agnostic.
 
   (** Corollary 4.6, uniform convergence: [m ≥ ln (2 (n + 1)/δ) / (2 ε²)]
       makes the exceptional set's probability at most [δ]. *)
-  Corollary uniform_convergence_sample_complexity (n m : nat) (hm : (0 < m)%nat)
+  Corollary uniform_convergence_sample_complexity `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+      (mloss : forall i, IsMeasurableMap (loss i)) (n m : nat) (hm : (0 < m)%nat)
     (eps delta : R) (he : 0 < eps) (hd : 0 < delta)
     (hmc : ln ((1 + 1) * INR (S n) / delta) / ((1 + 1) * (eps * eps)) ≤ INR m)
     : {B : X -> HProp & prod (is_measurable B) (prod (P B ≤ delta)
         (forall (x : X) (i : nat), (i <= n)%nat -> ~ B x
          -> Rabs (emp_risk i m x - risk i) < eps))}.
   Proof.
-    destruct (uniform_convergence_finite n m hm eps (Rlt_le_incl _ _ he)) as [B [mB [hB hc]]].
+    destruct (uniform_convergence_finite mloss n m hm eps (Rlt_le_incl _ _ he)) as [B [mB [hB hc]]].
     exists B. refine (mB, (Rle_trans _ _ _ hB _, hc)).
     apply union_bound_le_delta; [exact (INR_S_pos n) | exact hd |].
     assert (hq : 0 < (1 + 1) * (eps * eps))
@@ -224,7 +231,9 @@ Section Agnostic.
 
   (** Corollary 4.6, agnostic learning: [m ≥ 2 ln (2 (n + 1)/δ) / ε²]
       makes the exceptional set's probability at most [δ]. *)
-  Corollary agnostic_sample_complexity (n m : nat) (hm : (0 < m)%nat)
+  Corollary agnostic_sample_complexity `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+      (mloss : forall i, IsMeasurableMap (loss i)) (n m : nat) (hm : (0 < m)%nat)
     (eps delta : R) (he : 0 < eps) (hd : 0 < delta)
     (hmc : (1 + 1) * ln ((1 + 1) * INR (S n) / delta) / (eps * eps) ≤ INR m)
     : {B : X -> HProp & prod (is_measurable B) (prod (P B ≤ delta)
@@ -232,7 +241,7 @@ Section Agnostic.
          -> (forall i, (i <= n)%nat -> emp_risk j m x ≤ emp_risk i m x)
          -> forall i, (i <= n)%nat -> risk j ≤ risk i + eps))}.
   Proof.
-    destruct (agnostic_finite n m hm eps he) as [B [mB [hB hc]]].
+    destruct (agnostic_finite mloss n m hm eps he) as [B [mB [hB hc]]].
     exists B. refine (mB, (Rle_trans _ _ _ hB _, hc)).
     apply union_bound_le_delta; [exact (INR_S_pos n) | exact hd |].
     assert (hq : 0 < eps * eps / (1 + 1))
@@ -248,5 +257,3 @@ Section Agnostic.
   Qed.
 
 End Agnostic.
-
-End Classical.

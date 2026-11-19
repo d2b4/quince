@@ -79,8 +79,8 @@ Section Bernstein.
     : bin_expect x n (fun k => g k - c) = bin_expect x n g - c.
   Proof.
     transitivity (bin_expect x n g + - c * bin_expect x n (fun _ => 1)).
-    - rewrite <- bin_expect_scal, <- bin_expect_plus. apply bin_expect_ext. intros k. cring_paths.
-    - rewrite bin_total. cring_paths.
+    - rewrite <- (bin_expect_scal _), <- (bin_expect_plus _). apply bin_expect_ext. intros k. cring_paths.
+    - rewrite (bin_total _). cring_paths.
   Qed.
 
   Lemma bin_expect_sq_dev `{lem : ExcludedMiddle} `{ua : Univalence} (m : nat)
@@ -92,7 +92,7 @@ Section Bernstein.
                           = / (INR (S m) * INR (S m))
                             * ((INR k - INR (S m) * x) * (INR k - INR (S m) * x))).
     { intros k. cfield_paths. exact nz. }
-    rewrite (bin_expect_ext x _ _ _ e), bin_expect_scal, bin_variance. cfield_paths. exact nz.
+    rewrite (bin_expect_ext x _ _ _ e), (bin_expect_scal _), (bin_variance _). cfield_paths. exact nz.
   Qed.
 
   (** * 3. The error bound *)
@@ -157,7 +157,7 @@ Section Bernstein.
     assert (sm : bin_expect x (S m) (fun k => eps * 1 + K * s k)
                  = eps + K * (x * (1 - x) / INR (S m))).
     { rewrite (bin_expect_plus x (S m) (fun _ => eps * 1) (fun k => K * s k)),
-        (bin_expect_scal x (S m) eps (fun _ => 1)), (bin_expect_scal x (S m) K s), bin_total.
+        (bin_expect_scal x (S m) eps (fun _ => 1)), (bin_expect_scal x (S m) K s), (bin_total _).
       unfold s. rewrite bin_expect_sq_dev. cring_paths. }
     assert (xb : K * (x * (1 - x) / INR (S m)) ≤ K / INR (S m)).
     { assert (e : K * (x * (1 - x) / INR (S m)) = K / INR (S m) * (x * (1 - x))) by cring_paths.
@@ -176,7 +176,7 @@ Section Bernstein.
       linarith. }
     assert (ng : bin_expect x (S m) (fun k => - g k) = - bin_expect x (S m) g).
     { transitivity (- (1 : R) * bin_expect x (S m) g); [| cring_paths].
-      rewrite <- bin_expect_scal. apply bin_expect_ext. intros k. cring_paths. }
+      rewrite <- (bin_expect_scal _). apply bin_expect_ext. intros k. cring_paths. }
     rewrite ng, sm in lo. rewrite sm in up.
     unfold bernstein. rewrite <- bin_expect_minus_const.
     change (Rabs (bin_expect x (S m) g) ≤ eps + K / INR (S m)). apply Rabs_le; linarith.

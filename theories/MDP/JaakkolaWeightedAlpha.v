@@ -40,58 +40,68 @@ From Quince.MDP Require Import DvoretzkyL2 JaakkolaWeighted.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 
 (** * 1. The form with [α = β] *)
 
 Section AlphaEqualsBeta.
-  Context `{HasTrChoice 0 nat} {X : Type} `{IsSigmaAlgebra X}
-    (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}
+  Context `{HasTrChoice 0 nat} {X : Type} `{IsSigmaAlgebra X} (P : (X -> HProp) -> R)
     (F : nat -> (X -> HProp) -> Type) `{!IsFiltration F}.
-  Context {n : nat} (W : Fin n -> R) (hW : forall i, 0 < W i)
-    (x alpha w Fd : nat -> Fin n -> X -> R) (g A : R)
-    (hg0 : 0 < g) (hg1 : g < 1) (hA : 0 ≤ A)
-    `{hw : forall t i, IsLp (pmeasure P) 2 (w t i)}
-    (mx0 : forall i, @IsMeasurableMap X R (F 0%nat) _ (x 0%nat i))
-    (ma : forall i, IsAdapted F (fun t => alpha t i))
-    (mF : forall t i, @IsMeasurableMap X R (F (S t)) _ (Fd t i))
-    (mw : forall t i, @IsMeasurableMap X R (F (S t)) _ (w t i))
-    (ha0 : ae (pmeasure P) (fun z => forall t i, 0 ≤ alpha t i z))
-    (ha : ae (pmeasure P) (fun z => forall i, cv_infty (sum_range (fun t => alpha t i z))))
-    (hce : forall t i, cond_exp (pmeasure P) (F t) (filtration_sigma t) (filtration_sub t)
-                         (l2_class (pmeasure P) (w t i)) = zero_l2 (pmeasure P))
-    (hv : forall t i, {h : X -> ennreal
-                       & prod (is_cond_exp_pos (pmeasure P) (F t) (fun z => of_real (w t i z * w t i z)) h)
-                           (ae (pmeasure P) (fun z => h z ≤ of_real
-                              (A * ((1 + wmax_abs n W (fun j => x t j z))
-                                    * (1 + wmax_abs n W (fun j => x t j z))))))})
-    (hF : ae (pmeasure P) (fun z => forall t i, Rabs (W i * Fd t i z) ≤ g * wmax_abs n W (fun j => x t j z)))
+  Context {n : nat} (W : Fin n -> R) (hW : forall i, 0 < W i) (x alpha w Fd : nat -> Fin n -> X -> R)
+    (g A : R) (hg0 : 0 < g) (hg1 : g < 1) (hA : 0 ≤ A)
     (hrec : forall t i z, x (S t) i z = (1 - alpha t i z) * x t i z + alpha t i z * (Fd t i z + w t i z)).
 
   Local Notation hab := (ae_of_all (pmeasure P) _ (fun z t i => Rle_refl (alpha t i z))).
 
-  Theorem jaakkola_weighted_alpha_eventually (N : nat) (eps : R)
+  Theorem jaakkola_weighted_alpha_eventually `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+      `{hw : forall t i, IsLp (pmeasure P) 2 (w t i)}
+      (mx0 : forall i, @IsMeasurableMap X R (F 0%nat) _ (x 0%nat i))
+      (ma : forall i, IsAdapted F (fun t => alpha t i))
+      (mF : forall t i, @IsMeasurableMap X R (F (S t)) _ (Fd t i))
+      (mw : forall t i, @IsMeasurableMap X R (F (S t)) _ (w t i))
+      (ha0 : ae (pmeasure P) (fun z => forall t i, 0 ≤ alpha t i z))
+      (ha : ae (pmeasure P) (fun z => forall i, cv_infty (sum_range (fun t => alpha t i z))))
+      (hce : forall t i, cond_exp (pmeasure P) (F t) (filtration_sigma t) (filtration_sub t)
+                         (l2_class (pmeasure P) (w t i)) = zero_l2 (pmeasure P))
+      (hv : forall t i, {h : X -> ennreal
+                       & prod (is_cond_exp_pos (pmeasure P) (F t) (fun z => of_real (w t i z * w t i z)) h)
+                           (ae (pmeasure P) (fun z => h z ≤ of_real
+                              (A * ((1 + wmax_abs n W (fun j => x t j z))
+                                    * (1 + wmax_abs n W (fun j => x t j z))))))})
+      (hF : ae (pmeasure P) (fun z => forall t i, Rabs (W i * Fd t i z) ≤ g * wmax_abs n W (fun j => x t j z)))
+      (N : nat) (eps : R)
     (ha1 : ae (pmeasure P) (fun z => forall t i, (N <= t)%nat -> alpha t i z ≤ 1))
     (hT : forall i, ae (pmeasure P) (fun z => forall M, sum_range (fun k => alpha (k + N)%nat i z
                                                                        * alpha (k + N)%nat i z) M ≤ eps))
     : ae (pmeasure P) (fun z => forall i, Un_cv (fun t => x t i z) 0).
   Proof.
-    exact (jaakkola_weighted_eventually P F W hW x alpha alpha w Fd g A hg0 hg1 hA mx0 ma ma mF mw ha0 ha0 hab
-             ha hce hv hF hrec N eps ha1 hT).
+    exact (jaakkola_weighted_eventually P F W hW x alpha alpha w Fd g A hg0 hg1 hA hrec mx0 ma ma mF mw ha0 ha0
+             hab ha hce hv hF N eps ha1 hT).
   Qed.
 
-  Theorem jaakkola_weighted_alpha_uniformly (La : Fin n -> X -> R)
+  Theorem jaakkola_weighted_alpha_uniformly `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+      `{hw : forall t i, IsLp (pmeasure P) 2 (w t i)}
+      (mx0 : forall i, @IsMeasurableMap X R (F 0%nat) _ (x 0%nat i))
+      (ma : forall i, IsAdapted F (fun t => alpha t i))
+      (mF : forall t i, @IsMeasurableMap X R (F (S t)) _ (Fd t i))
+      (mw : forall t i, @IsMeasurableMap X R (F (S t)) _ (w t i))
+      (ha0 : ae (pmeasure P) (fun z => forall t i, 0 ≤ alpha t i z))
+      (ha : ae (pmeasure P) (fun z => forall i, cv_infty (sum_range (fun t => alpha t i z))))
+      (hce : forall t i, cond_exp (pmeasure P) (F t) (filtration_sigma t) (filtration_sub t)
+                         (l2_class (pmeasure P) (w t i)) = zero_l2 (pmeasure P))
+      (hv : forall t i, {h : X -> ennreal
+                       & prod (is_cond_exp_pos (pmeasure P) (F t) (fun z => of_real (w t i z * w t i z)) h)
+                           (ae (pmeasure P) (fun z => h z ≤ of_real
+                              (A * ((1 + wmax_abs n W (fun j => x t j z))
+                                    * (1 + wmax_abs n W (fun j => x t j z))))))})
+      (hF : ae (pmeasure P) (fun z => forall t i, Rabs (W i * Fd t i z) ≤ g * wmax_abs n W (fun j => x t j z)))
+      (La : Fin n -> X -> R)
     (hLa : forall i, uniform_ae_cv (pmeasure P) (fun m z => sum_range (fun k => alpha k i z * alpha k i z) m) (La i))
     : ae (pmeasure P) (fun z => forall i, Un_cv (fun t => x t i z) 0).
   Proof.
-    exact (jaakkola_weighted_uniformly P F W hW x alpha alpha w Fd g A hg0 hg1 hA mx0 ma ma mF mw ha0 ha0 hab
-             ha hce hv hF hrec La La hLa hLa).
+    exact (jaakkola_weighted_uniformly P F W hW x alpha alpha w Fd g A hg0 hg1 hA hrec mx0 ma ma mF mw ha0 ha0
+             hab ha hce hv hF La La hLa hLa).
   Qed.
 End AlphaEqualsBeta.
-
-End Classical.

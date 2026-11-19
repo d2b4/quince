@@ -29,23 +29,18 @@ From Quince.Statistics Require Import NeymanPearson NeymanPearsonSize.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section Level.
 
-  Context {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
-    (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu}
-    (p0 p1 : X -> R) `{!IsIntegrable mu p0} `{!IsIntegrable mu p1}
-    (hp0 : forall x, 0 ≤ p0 x) (hp1 : forall x, 0 ≤ p1 x) (tot0 : integral mu p0 = 1).
+  Context {X : Type} `{Measurable X} `{!IsSigmaAlgebra X} (mu : (X -> HProp) -> ennreal) (p0 p1 : X -> R)
+    (hp0 : forall x, 0 ≤ p0 x) (hp1 : forall x, 0 ≤ p1 x).
 
   Local Notation G := (np_size mu p0 p1).
   Local Notation E := (np_tie_mass mu p0 p1).
 
   (** At [c = 0] the two regions cover everything. *)
-  Lemma np_size_zero : G 0 + E 0 = 1.
+  Lemma np_size_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu} `{IsIntegrable0 : !IsIntegrable mu p0}
+      `{IsIntegrable1 : !IsIntegrable mu p1} (tot0 : integral mu p0 = 1) : G 0 + E 0 = 1.
   Proof.
     pose proof (integrable_size mu p0 p1 0). pose proof (integrable_tie_mass mu p0 p1 0).
     unfold np_size, np_tie_mass. rewrite <- integral_plus; try exact _. rewrite <- tot0.
@@ -55,7 +50,10 @@ Section Level.
     refine (_ @ ap (fun w => w * p0 x) (np_cover p0 p1 0 x g) @ _); cring_paths.
   Qed.
 
-  Theorem np_level_exists (alpha : R) (ha : 0 < alpha) (ha1 : alpha < 1)
+  Theorem np_level_exists `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu} `{IsIntegrable0 : !IsIntegrable mu p0}
+      `{IsIntegrable1 : !IsIntegrable mu p1} (tot0 : integral mu p0 = 1)
+      (alpha : R) (ha : 0 < alpha) (ha1 : alpha < 1)
     : {c : R & {gam : R & prod (prod (0 ≤ c) (prod (0 ≤ gam) (gam ≤ 1)))
         (integral mu (fun x => np_test p0 p1 c gam x * p0 x) = alpha)}}.
   Proof.
@@ -89,7 +87,7 @@ Section Level.
     (* From the left, [G(c⋆) + E(c⋆) ≥ α]. *)
     assert (left : alpha ≤ G (- m) + E (- m)).
     { destruct (Rle_lt_dec (- m) 0) as [z | z].
-      - assert (e : - m = 0) by exact (Rle_antisym _ _ z hcs). rewrite e, np_size_zero.
+      - assert (e : - m = 0) by exact (Rle_antisym _ _ z hcs). rewrite e, (np_size_zero tot0).
         exact (Rlt_le_incl _ _ ha1).
       - refine (Un_cv_ge_const _ _ _ (np_size_left mu p0 p1 hp0 (- m) z) _). intros n.
         destruct (Rle_lt_dec (G (- m - - m * / INR (S (S n)))) alpha) as [l | l];
@@ -123,5 +121,3 @@ Section Level.
   Qed.
 
 End Level.
-
-End Classical.

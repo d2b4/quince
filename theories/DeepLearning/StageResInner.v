@@ -57,11 +57,6 @@ From Quince.DeepLearning Require Import LogisticSeparable MaxMarginStages StageB
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. [κ₂] summable *)
 
 Section Kappa2.
@@ -74,7 +69,7 @@ Section Kappa2.
   Local Notation P_ m := (stage_plus X sep m).
 
   (** [η Σ_m [Σ_{S_m} supp_series_bound + Σ_{S_m⁺} plus_series_bound]]. *)
-  Definition kappa2_series_bound (a : R) : R
+  Definition kappa2_series_bound `{lem : ExcludedMiddle} `{ua : Univalence} (a : R) : R
     := eta * (sum_range (fun m => sum_fin N (fun i =>
                  if S_ m i then supp_series_bound X sep eta heta Ms mup mum m i a else 0)) Ms
               + sum_range (fun m => sum_fin N (fun i =>
@@ -85,7 +80,8 @@ Section Kappa2.
   Local Notation nrm := (inner_norm (V := fvec (R := R) d) dot).
 
   (** [κ₁(τ) ≥ 0] for [τ > 0]. *)
-  Lemma kappa1_nonneg (t : R) (ht : 0 < t) : 0 ≤ kappa1 X sep eta heta Ms t.
+  Lemma kappa1_nonneg `{lem : ExcludedMiddle} `{ua : Univalence}
+      (t : R) (ht : 0 < t) : 0 ≤ kappa1 X sep eta heta Ms t.
   Proof.
     unfold kappa1.
     assert (q0 : 0 ≤ q_const X sep Ms).
@@ -99,7 +95,8 @@ Section Kappa2.
   Qed.
 
   (** [κ₂(τ) ≥ 0] where the levels [r ≤ Ms] are at least [1]. *)
-  Lemma kappa2_nonneg (t : R) (hx : forall r, (r <= Ms)%nat -> 1 ≤ iter_ln r t)
+  Lemma kappa2_nonneg `{lem : ExcludedMiddle} `{ua : Univalence}
+      (t : R) (hx : forall r, (r <= Ms)%nat -> 1 ≤ iter_ln r t)
     : 0 ≤ kappa2 X sep eta heta Ms mup mum t.
   Proof.
     unfold kappa2.
@@ -127,7 +124,8 @@ Section Kappa2.
   (** Along [a + 1, a + 2, …] from [a] with its levels [r ≤ Ms + 1] at
       least [1], the partial sums of [κ₂] are at most
       [kappa2_series_bound]. *)
-  Theorem kappa2_series (a : R) (ha : forall r, (r <= S Ms)%nat -> 1 ≤ iter_ln r a) (T : nat)
+  Theorem kappa2_series `{lem : ExcludedMiddle} `{ua : Univalence}
+      (a : R) (ha : forall r, (r <= S Ms)%nat -> 1 ≤ iter_ln r a) (T : nat)
     : sum_range (fun t => kappa2 X sep eta heta Ms mup mum (a + INR (S t))) T
       ≤ kappa2_series_bound a.
   Proof.
@@ -161,29 +159,29 @@ End Kappa2.
 
 Section Lemma14.
 
-  Context `{Funext} `{HasTrChoice 0 nat} {d N : nat}
-    (X : Fin N -> fvec (R := R) d) (sep : IsSeparable X) (eta : R) (heta : 0 < eta)
-    (Ms : nat) (M mup mum delta : R) (hmup : 0 < mup) (hmum : 0 < mum) (hM0 : 0 ≤ M)
-    (hdelta0 : 0 < delta)
-    (dl : R -> R) (up um : R) (hneg : forall u, dl u < 0)
-    (htp : forall u, up < u -> - dl u ≤ (1 + exp (- (mup * u))) * exp (- u))
-    (htm : forall u, um < u -> (1 - exp (- (mum * u))) * exp (- u) ≤ - dl u)
-    (hupM : up ≤ M) (humM : um ≤ M) (hMm : exp (- (mum * M)) ≤ / 2)
-    (hdelta : forall u, u ≤ M -> delta ≤ - dl u)
-    (L : R) (w0 : fvec (R := R) d)
-    (hM : st_K X (mm_stage X sep Ms) = 0%nat) (hL : / L = eta)
-    (t0 : nat) (h0 : nat_iter (S Ms) exp (grad_level X sep eta heta Ms M mup mum delta) ≤ INR t0).
+  Context `{Funext} `{HasTrChoice 0 nat} {d N : nat} (X : Fin N -> fvec (R := R) d) (sep : IsSeparable X)
+    (eta : R) (heta : 0 < eta) (Ms : nat) (M mup mum delta : R) (hmup : 0 < mup) (hmum : 0 < mum)
+    (hM0 : 0 ≤ M) (hdelta0 : 0 < delta) (dl : R -> R) (up um : R) (hneg : forall u, dl u < 0)
+    (hupM : up ≤ M) (humM : um ≤ M) (hdelta : forall u, u ≤ M -> delta ≤ - dl u) (L : R)
+    (w0 : fvec (R := R) d) (t0 : nat).
 
   Local Notation nrm := (inner_norm (V := fvec (R := R) d) dot).
   Local Notation r := (stage_res X sep eta heta dl L w0 Ms).
   Local Notation k1 := (kappa1 X sep eta heta Ms).
   Local Notation k2 := (kappa2 X sep eta heta Ms mup mum).
 
-  Lemma levels_t0 (r0 : nat) (hr : (r0 <= S Ms)%nat) : 1 ≤ iter_ln r0 (INR t0).
+  Lemma levels_t0 `{lem : ExcludedMiddle} `{ua : Univalence}
+      (h0 : nat_iter (S Ms) exp (grad_level X sep eta heta Ms M mup mum delta) ≤ INR t0)
+      (r0 : nat) (hr : (r0 <= S Ms)%nat) : 1 ≤ iter_ln r0 (INR t0).
   Proof. exact (levels_ge_1 X sep eta heta Ms M mup mum delta hmup hmum hM0 hdelta0 _ h0 r0 hr). Qed.
 
   (** Eq. 74 at every integer [t ≥ t₀]. *)
-  Theorem res_inner_le (t : nat) (ht : (t0 <= t)%nat)
+  Theorem res_inner_le `{lem : ExcludedMiddle} `{ua : Univalence}
+      (htp : forall u, up < u -> - dl u ≤ (1 + exp (- (mup * u))) * exp (- u))
+      (htm : forall u, um < u -> (1 - exp (- (mum * u))) * exp (- u) ≤ - dl u)
+      (hMm : exp (- (mum * M)) ≤ / 2) (hM : st_K X (mm_stage X sep Ms) = 0%nat) (hL : / L = eta)
+      (h0 : nat_iter (S Ms) exp (grad_level X sep eta heta Ms M mup mum delta) ≤ INR t0)
+      (t : nat) (ht : (t0 <= t)%nat)
     : dot (r (S t) - r t) (r t) ≤ k1 (INR t) * nrm (r t) + k2 (INR t).
   Proof.
     assert (ht' : nat_iter (S Ms) exp (grad_level X sep eta heta Ms M mup mum delta) ≤ INR t)
@@ -197,7 +195,8 @@ Section Lemma14.
   Qed.
 
   (** The partial sums of [κ₁] over [t₀ + 1, t₀ + 2, …]. *)
-  Theorem kappa1_from (T : nat)
+  Theorem kappa1_from `{lem : ExcludedMiddle} `{ua : Univalence}
+      (h0 : nat_iter (S Ms) exp (grad_level X sep eta heta Ms M mup mum delta) ≤ INR t0) (T : nat)
     : sum_range (fun t => k1 (INR (t0 + S t))) T
       ≤ q_const X sep Ms * / INR t0
         + sum_range (fun m => sum_range (fun j => INR (m - j) * nrm (w_check X sep eta heta m j)) m
@@ -205,17 +204,18 @@ Section Lemma14.
   Proof.
     refine (Rle_trans _ _ _ (sum_range_le _ (fun t => k1 (INR t0 + INR (S t))) T
                                (fun t _ => Rle_of_eq _ _ (ap k1 (INR_add t0 (S t))))) _).
-    exact (kappa1_series X sep eta heta Ms (INR t0) (fun r0 hr => levels_t0 r0 (leq_succ_r hr)) T).
+    exact (kappa1_series X sep eta heta Ms (INR t0) (fun r0 hr => (levels_t0 h0) r0 (leq_succ_r hr)) T).
   Qed.
 
   (** The partial sums of [κ₂] over [t₀ + 1, t₀ + 2, …]. *)
-  Theorem kappa2_from (T : nat)
+  Theorem kappa2_from `{lem : ExcludedMiddle} `{ua : Univalence}
+      (h0 : nat_iter (S Ms) exp (grad_level X sep eta heta Ms M mup mum delta) ≤ INR t0) (T : nat)
     : sum_range (fun t => k2 (INR (t0 + S t))) T
       ≤ kappa2_series_bound X sep eta heta Ms mup mum (INR t0).
   Proof.
     refine (Rle_trans _ _ _ (sum_range_le _ (fun t => k2 (INR t0 + INR (S t))) T
                                (fun t _ => Rle_of_eq _ _ (ap k2 (INR_add t0 (S t))))) _).
-    exact (kappa2_series X sep eta heta Ms mup mum hmup hmum (INR t0) levels_t0 T).
+    exact (kappa2_series X sep eta heta Ms mup mum hmup hmum (INR t0) (levels_t0 h0) T).
   Qed.
 
 End Lemma14.
@@ -228,9 +228,7 @@ Section Examples.
     (X : Fin N -> fvec (R := R) d) (sep : IsSeparable X) (eta : R) (heta : 0 < eta).
 
   (** With no stages, [κ₂]'s bound is [η (0 + 0)]. *)
-  Example kappa2_series_bound_no_stages (mup mum a : R)
+  Example kappa2_series_bound_no_stages `{lem : ExcludedMiddle} `{ua : Univalence} (mup mum a : R)
     : kappa2_series_bound X sep eta heta 0 mup mum a = eta * (0 + 0) := idpath.
 
 End Examples.
-
-End Classical.

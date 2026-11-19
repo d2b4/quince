@@ -31,11 +31,6 @@ From Quince.Probability Require Import ProbabilityMeasure RandomVariable Indepen
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 Section Parts.
@@ -45,10 +40,12 @@ Section Parts.
 
   (** [Reals/Parts]' parts are measurable maps of the reals. *)
 
-  #[export] Instance measurable_pos_part : IsMeasurableMap pos_part
+  #[export] Instance measurable_pos_part `{lem : ExcludedMiddle} `{ua : Univalence}
+      : IsMeasurableMap pos_part
     := measurable_real_max (X := R) idmap (fun _ => 0).
 
-  #[export] Instance measurable_neg_part : IsMeasurableMap neg_part
+  #[export] Instance measurable_neg_part `{lem : ExcludedMiddle} `{ua : Univalence}
+      : IsMeasurableMap neg_part
     := @measurable_compose _ _ _ _ _ _ (fun y => - y) pos_part
          (measurable_real_opp (X := R) idmap) measurable_pos_part.
 
@@ -56,14 +53,14 @@ End Parts.
 
 Section Etemadi.
 
-  Context {X : Type} `{IsSigmaAlgebra X}
-    (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}
-    (f : nat -> X -> R) (hm : forall k, IsMeasurableMap (f k)).
+  Context {X : Type} `{IsSigmaAlgebra X} (P : (X -> HProp) -> R) (f : nat -> X -> R).
 
   (** * 2. The law *)
 
   (** A part of each [fₖ] satisfies the hypotheses of the non-negative law. *)
-  Lemma part_law (p : R -> R) `{!IsMeasurableMap p} (p0 : forall y, 0 ≤ p y)
+  Lemma part_law `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (hm : forall k, IsMeasurableMap (f k))
+      (p : R -> R) `{!IsMeasurableMap p} (p0 : forall y, 0 ≤ p y)
     (pa : forall y, Rabs (p y) ≤ Rabs y)
     (hind : forall i j, i <> j -> IndependentRV P (f i) (f j))
     (hlaw : forall k, law P (f k) = law P (f 0)) `{!IsIntegrable (pmeasure P) (f 0%nat)}
@@ -83,15 +80,17 @@ Section Etemadi.
   (** Etemadi's strong law: for pairwise independent, identically
       distributed, integrable [f₀, f₁, ...], off a null set the averages
       [(f₀ + ... + fₙ) / (n + 1)] converge to [E f₀]. *)
-  Theorem etemadi (hind : forall i j, i <> j -> IndependentRV P (f i) (f j))
+  Theorem etemadi `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (hm : forall k, IsMeasurableMap (f k))
+      (hind : forall i j, i <> j -> IndependentRV P (f i) (f j))
     (hlaw : forall k, law P (f k) = law P (f 0)) `{!IsIntegrable (pmeasure P) (f 0%nat)}
     : ae (pmeasure P) (fun x => Un_cv (fun n => sum_range (fun k => f k x) (S n) * / INR (S n))
                                   (expectation P (f 0%nat))).
   Proof.
-    pose proof (part_law pos_part pos_part_nonneg pos_part_abs hind hlaw) as aNg.
+    pose proof (part_law hm pos_part pos_part_nonneg pos_part_abs hind hlaw) as aNg.
     pose proof (ae_measurable aNg) as mNg. pose proof (ae_pmeasure_null P _ aNg) as pNg.
     pose proof (ae_holds aNg) as cg. set (Ng := ae_null aNg) in *.
-    pose proof (part_law neg_part (fun y => pos_part_nonneg (- y)) neg_part_abs hind hlaw) as aNh.
+    pose proof (part_law hm neg_part (fun y => pos_part_nonneg (- y)) neg_part_abs hind hlaw) as aNh.
     pose proof (ae_measurable aNh) as mNh. pose proof (ae_pmeasure_null P _ aNh) as pNh.
     pose proof (ae_holds aNh) as ch. set (Nh := ae_null aNh) in *.
     refine (ae_pmeasure_intro P _ (Ng ⊔ Nh) (measurable_join _ _ mNg mNh)
@@ -117,5 +116,3 @@ Section Etemadi.
   Qed.
 
 End Etemadi.
-
-End Classical.

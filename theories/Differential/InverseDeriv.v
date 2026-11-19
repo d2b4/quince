@@ -42,27 +42,26 @@ From Quince.Functional Require Import Normed NormedInstances BoundedLinear
 From Quince.Differential Require Import OperatorInverse.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section InverseDeriv.
 
-  Context {E F : Type} `{Plus E, Zero E, Neg E, Scalar R E} `{Plus F, Zero F, Neg F, Scalar R F}
-    (nE : E -> R) (nF : F -> R) `{!IsNormed E nE} `{!IsNormed F nF}
-    (A : E -> F) (B : F -> E) `{!IsBoundedLinear (K := R) nE nF A}
-    `{!IsBoundedLinear (K := R) nF nE B} (hBA : forall v, B (A v) = v)
-    (hAB : forall w, A (B w) = w) (KB : R) (hK0 : 0 ≤ KB) (hK : forall w, nE (B w) ≤ KB * nF w).
+  Context {E F : Type} `{Plus E} `{Zero E} `{Neg E} `{Scalar R E} `{Plus F} `{Zero F} `{Neg F}
+    `{Scalar R F} (nE : E -> R) (nF : F -> R) (A : E -> F) (B : F -> E)
+    `{!IsBoundedLinear (K := R) nE nF A} `{!IsBoundedLinear (K := R) nF nE B}
+    (hBA : forall v, B (A v) = v) (hAB : forall w, A (B w) = w) (KB : R) (hK0 : 0 ≤ KB)
+    (hK : forall w, nE (B w) ≤ KB * nF w).
 
   (** * 1. Continuity and the derivative of inversion *)
 
   (** [C⁻¹ w - A⁻¹ w = B ((A - C) (C⁻¹ w))]. *)
-  Lemma inverse_diff (C : E -> F) (B' : F -> E) (hC : IsInverseOp nE nF C B') (w : F)
+  Lemma inverse_diff `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsNormed0 : !IsNormed E nE} `{IsNormed1 : !IsNormed F nF}
+      (C : E -> F) (B' : F -> E) (hC : IsInverseOp nE nF C B') (w : F)
     : B' w - B w = B (A (B' w) - C (B' w)).
   Proof. rewrite (modulehom_minus B), hBA, (snd (snd hC) w). reflexivity. Qed.
 
-  Theorem inverse_continuous (C : E -> F) (B' : F -> E) (hC : IsInverseOp nE nF C B')
+  Theorem inverse_continuous `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsNormed0 : !IsNormed E nE} `{IsNormed1 : !IsNormed F nF}
+      (C : E -> F) (B' : F -> E) (hC : IsInverseOp nE nF C B')
     (c : R) (hc0 : 0 ≤ c) (hc : forall v, nF (C v - A v) ≤ c * nE v) (hcK : c * KB < 1 / 2)
     (w : F) : nE (B' w - B w) ≤ 2 * KB * KB * c * nF w.
   Proof.
@@ -85,7 +84,8 @@ Section InverseDeriv.
     rewrite E1 in b. rewrite E2 in m. linarith.
   Qed.
 
-  Theorem inverse_deriv
+  Theorem inverse_deriv `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsNormed0 : !IsNormed E nE} `{IsNormed1 : !IsNormed F nF}
     : forall eps : R, 0 < eps -> merely {d : R & prod (0 < d)
         (forall (C : E -> F) (B' : F -> E) (c : R), IsInverseOp nE nF C B' -> 0 ≤ c -> c < d
            -> (forall v, nF (C v - A v) ≤ c * nE v)
@@ -154,7 +154,8 @@ Section InverseDeriv.
   Definition inverse_center : L := Build_BoundedLinear nE nF A _.
 
   (** Inversion at [A] has the derivative [H ↦ - A⁻¹ H A⁻¹] for the operator norm. *)
-  Theorem inverse_deriv_norm
+  Theorem inverse_deriv_norm `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsNormed0 : !IsNormed E nE} `{IsNormed1 : !IsNormed F nF}
     : forall eps : R, 0 < eps -> merely {d : R & prod (0 < d)
         (forall (C : L) (B' : F -> E), IsInverseOp nE nF C B' -> nL (C - inverse_center) < d
            -> forall w, nE (B' w - B w + B (C (B w) - A (B w)))
@@ -173,8 +174,6 @@ End InverseDeriv.
 
 (** * 3. Examples *)
 
-Example inverse_center_at `{Funext} (v : R)
+Example inverse_center_at `{lem : ExcludedMiddle} `{ua : Univalence} `{Funext} (v : R)
   : inverse_center Rabs Rabs idmap v = v
   := idpath.
-
-End Classical.

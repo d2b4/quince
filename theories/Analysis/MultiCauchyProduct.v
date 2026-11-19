@@ -37,11 +37,6 @@ From Quince.Analysis Require Import Sequences Series AbsoluteSeries CauchyProduc
   MultiIndex MultiPowerSeries.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Diagonal sums *)
 
 Lemma nat_sub_sub_tri (d j k : nat) (h : (j <= k)%nat) : (d - j - (k - j))%nat = (d - k)%nat.
@@ -61,12 +56,12 @@ Lemma cauchy_coef_ext (f f' g g' : nat -> R) (hf : forall i, f i = f' i)
   : cauchy_coef f g d = cauchy_coef f' g' d.
 Proof. unfold cauchy_coef. apply sum_eq; intros k _. rewrite hf, hg. reflexivity. Qed.
 
-Lemma cauchy_coef_scal (c c' : R) (f g : nat -> R) (d : nat)
+Lemma cauchy_coef_scal `{ua : Univalence} (c c' : R) (f g : nat -> R) (d : nat)
   : cauchy_coef (fun i => c * f i) (fun i => c' * g i) d = c * c' * cauchy_coef f g d.
 Proof. unfold cauchy_coef. rewrite <- sum_f_R0_scal. apply sum_eq; intros k _. cring_paths. Qed.
 
 (** Both sides sum [C j p · C' l q] over [j + p + l + q = d]. *)
-Lemma cauchy_coef_diag (C C' : nat -> nat -> R) (d : nat)
+Lemma cauchy_coef_diag `{ua : Univalence} (C C' : nat -> nat -> R) (d : nat)
   : sum_f_R0 (fun k => sum_f_R0 (fun j => cauchy_coef (C j) (C' (k - j)%nat) (d - k)%nat) k) d
     = cauchy_coef (diag C) (diag C') d.
 Proof.
@@ -94,7 +89,7 @@ Proof.
         rewrite (Rmult_comm (sum_f_R0 _ i)), scal_sum. reflexivity.
 Qed.
 
-Lemma msum_sum (n d m : nat) (F : nat -> (Fin n -> nat) -> R)
+Lemma msum_sum `{ua : Univalence} (n d m : nat) (F : nat -> (Fin n -> nat) -> R)
   : msum n d (fun α => sum_f_R0 (fun j => F j α) m) = sum_f_R0 (fun j => msum n d (F j)) m.
 Proof.
   induction m as [| m IH].
@@ -128,7 +123,8 @@ Example mconv_one_variable (a b : (Fin 1 -> nat) -> R)
           * b (fin_snoc (fun i : Fin 0 => Empty_rec i) 0%nat)
   := idpath.
 
-Lemma mconv_abs_le (n : nat) (a b : (Fin n -> nat) -> R) (g : Fin n -> nat)
+Lemma mconv_abs_le `{lem : ExcludedMiddle} `{ua : Univalence}
+    (n : nat) (a b : (Fin n -> nat) -> R) (g : Fin n -> nat)
   : Rabs (mconv n a b g) ≤ mconv n (fun α => Rabs (a α)) (fun β => Rabs (b β)) g.
 Proof.
   revert a b g; induction n as [| n IH]; intros a b g.
@@ -136,7 +132,7 @@ Proof.
   - refine (Rle_trans _ _ _ (sum_f_R0_abs_le _ _) _). apply sum_Rle; intros j _. apply IH.
 Qed.
 
-Lemma mconv_nonneg (n : nat) (a b : (Fin n -> nat) -> R) (ha : forall α, 0 ≤ a α)
+Lemma mconv_nonneg `{ua : Univalence} (n : nat) (a b : (Fin n -> nat) -> R) (ha : forall α, 0 ≤ a α)
   (hb : forall β, 0 ≤ b β) (g : Fin n -> nat)
   : 0 ≤ mconv n a b g.
 Proof.
@@ -147,7 +143,8 @@ Qed.
 
 (** * 3. The part of each degree *)
 
-Lemma mhom_succ {n : nat} (a : (Fin (S n) -> nat) -> R) (d : nat) (x : Fin (S n) -> R)
+Lemma mhom_succ `{ua : Univalence}
+    {n : nat} (a : (Fin (S n) -> nat) -> R) (d : nat) (x : Fin (S n) -> R)
   : mhom a d x
     = diag (fun j p => pow (x (inr tt)) j * mhom (fun α => a (fin_snoc α j)) p (fun i => x (inl i))) d.
 Proof.
@@ -157,7 +154,8 @@ Proof.
   cring_paths.
 Qed.
 
-Theorem mhom_mult (n : nat) (a b : (Fin n -> nat) -> R) (d : nat) (x : Fin n -> R)
+Theorem mhom_mult `{ua : Univalence}
+    (n : nat) (a b : (Fin n -> nat) -> R) (d : nat) (x : Fin n -> R)
   : mhom (mconv n a b) d x = cauchy_coef (fun i => mhom a i x) (fun j => mhom b j x) d.
 Proof.
   revert a b d x; induction n as [| n IH]; intros a b d x.
@@ -195,11 +193,9 @@ Qed.
 
 Section Sum.
 
-  Context {n : nat} (a b : (Fin n -> nat) -> R) (x : Fin n -> R) (A' B' : R)
-    (ha' : infinite_sum (fun d => mhom (fun α => Rabs (a α)) d (fun i => Rabs (x i))) A')
-    (hb' : infinite_sum (fun d => mhom (fun β => Rabs (b β)) d (fun i => Rabs (x i))) B').
+  Context {n : nat} (a b : (Fin n -> nat) -> R) (x : Fin n -> R) (A' B' : R).
 
-  Let abs_parts_cv (c : (Fin n -> nat) -> R) (C' : R)
+  Let abs_parts_cv `{lem : ExcludedMiddle} `{ua : Univalence} (c : (Fin n -> nat) -> R) (C' : R)
     (hc : infinite_sum (fun d => mhom (fun α => Rabs (c α)) d (fun i => Rabs (x i))) C')
     : infinite_sum (fun d => Rabs (mhom (fun α => Rabs (c α)) d (fun i => Rabs (x i)))) C'.
   Proof.
@@ -207,7 +203,9 @@ Section Sum.
   Qed.
 
   (** F4: the product series has the product of the sums. *)
-  Theorem mps_mult_sum (A B : R) (ha : mps_sum a x A) (hb : mps_sum b x B)
+  Theorem mps_mult_sum `{lem : ExcludedMiddle} `{ua : Univalence}
+      (ha' : infinite_sum (fun d => mhom (fun α => Rabs (a α)) d (fun i => Rabs (x i))) A')
+      (A B : R) (ha : mps_sum a x A) (hb : mps_sum b x B)
     : mps_sum (mconv n a b) x (A * B).
   Proof.
     destruct (sum_cv_compare (fun d => Rabs (mhom a d x)) _
@@ -217,7 +215,9 @@ Section Sum.
     exact (cauchy_product _ _ _ _ _ hA'' ha hb).
   Qed.
 
-  Theorem mps_mult_abs_cv
+  Theorem mps_mult_abs_cv `{lem : ExcludedMiddle} `{ua : Univalence}
+      (ha' : infinite_sum (fun d => mhom (fun α => Rabs (a α)) d (fun i => Rabs (x i))) A')
+      (hb' : infinite_sum (fun d => mhom (fun β => Rabs (b β)) d (fun i => Rabs (x i))) B')
     : {s : R & (infinite_sum (fun d => mhom (fun γ => Rabs (mconv n a b γ)) d (fun i => Rabs (x i))) s
                 * (s ≤ A' * B'))%type}.
   Proof.
@@ -237,5 +237,3 @@ Section Sum.
   Qed.
 
 End Sum.
-
-End Classical.

@@ -58,7 +58,7 @@ Section Trail.
   Local Notation p k := (softmax_weight acts (th k)).
   Local Notation g k := (softmax_grad t reward acts ne γ hγ0 hγ1 μ (th k)).
   Local Notation d k := (softmax_visits t acts ne γ hγ0 hγ1 μ (th k)).
-  Local Notation Al := (adv_lim t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 η hη0 hη1 θ1).
+  Local Notation Al := (adv_lim t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 η hη0 θ1 hμ1 hη1).
 
   (** The most a score at or below [a]'s falls in one step, per unit of
       [a]'s weight. *)
@@ -80,7 +80,7 @@ Section Trail.
   Lemma score_fall_le (k : nat) (b : A x) : th k x b - fall_coef * p k x b ≤ th (S k) x b.
   Proof.
     clear hμ.
-    destruct (visits_bounds t acts ne γ hγ0 hγ1 μ hμ0 hμ1 (th k) x) as [hd0 hd1].
+    destruct (visits_bounds t acts ne γ hγ0 hγ1 μ hμ0 (th k) hμ1 x) as [hd0 hd1].
     destruct (pol_q_bounds t reward hr0 hr1 acts γ hγ0 hγ1 (softmax acts ne (th k)) x b) as [hq0 _].
     destruct (pol_value_bounds t reward hr0 hr1 acts γ hγ0 hγ1 (softmax acts ne (th k)) x)
       as [_ hv1].
@@ -130,7 +130,7 @@ Section Trail.
     : η * (μ x * (p k x a * c)) ≤ th k x a - th (S k) x a.
   Proof.
     rewrite score_fall_eq.
-    pose proof (fst (visits_bounds t acts ne γ hγ0 hγ1 μ hμ0 hμ1 (th k) x)) as hd0.
+    pose proof (fst (visits_bounds t acts ne γ hγ0 hγ1 μ hμ0 (th k) hμ1 x)) as hd0.
     pose proof (softmax_nonneg acts ne (th k) x a) as hp.
     pose proof (Rlt_le_incl _ _ hη0) as he.
     apply (Rmult_le_compat_l _ _ _ he).

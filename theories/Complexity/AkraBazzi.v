@@ -37,27 +37,26 @@ From Quince.Complexity Require Import AkraBazziExponent.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The bound *)
 
 (** The integrand [g(u) / u^(p+1)]. *)
-Definition ab_integrand (g : R -> R) (p u : R) : R := g u / Rpower u (p + 1).
+Definition ab_integrand `{lem : ExcludedMiddle} `{ua : Univalence}
+    (g : R -> R) (p u : R) : R := g u / Rpower u (p + 1).
 
-Example ab_integrand_unfold (g : R -> R) (p u : R)
+Example ab_integrand_unfold `{lem : ExcludedMiddle} `{ua : Univalence} (g : R -> R) (p u : R)
   : ab_integrand g p u = g u * / exp ((p + 1) * ln u) := idpath.
 
 (** [x^p (1 + G x)]. *)
-Definition ab_bound (p : R) (G : R -> R) (x : R) : R := Rpower x p * (1 + G x).
+Definition ab_bound `{lem : ExcludedMiddle} `{ua : Univalence}
+    (p : R) (G : R -> R) (x : R) : R := Rpower x p * (1 + G x).
 
-Example ab_bound_one (p : R) (G : R -> R) : ab_bound p G 1 = 1 + G 1.
+Example ab_bound_one `{lem : ExcludedMiddle} `{ua : Univalence}
+    (p : R) (G : R -> R) : ab_bound p G 1 = 1 + G 1.
 Proof. unfold ab_bound. rewrite Rpower_base_1. cring_paths. Qed.
 
 (** For [1 ≤ x ≤ y], [x^q] lies between [min (1, y^q)] and [max (1, y^q)]. *)
-Lemma Rpower_between (x y q : R) (h1 : 1 ≤ x) (h2 : x ≤ y)
+Lemma Rpower_between `{lem : ExcludedMiddle} `{ua : Univalence}
+    (x y q : R) (h1 : 1 ≤ x) (h2 : x ≤ y)
   : prod (Rmin 1 (Rpower y q) ≤ Rpower x q) (Rpower x q ≤ Rmax 1 (Rpower y q)).
 Proof.
   assert (hx : 0 < x) by linarith.
@@ -81,14 +80,12 @@ Qed.
 (** * 2. The integral [G] *)
 
 Section Integral.
-  Context (p : R) (g G : R -> R) (hg0 : forall x, 1 ≤ x -> 0 ≤ g x)
-    (hint : forall x, 1 ≤ x -> Riemann_integrable (ab_integrand g p) 1 x)
-    (hG : forall x (h : Riemann_integrable (ab_integrand g p) 1 x),
-      G x = RiemannInt _ 1 x h).
+  Context (p : R) (g G : R -> R) (hg0 : forall x, 1 ≤ x -> 0 ≤ g x).
 
   Local Notation F := (ab_integrand g p).
 
-  Lemma ab_integral_nonneg (x y : R) (h : Riemann_integrable F x y) (hx : 1 ≤ x)
+  Lemma ab_integral_nonneg `{lem : ExcludedMiddle} `{ua : Univalence}
+      (x y : R) (h : Riemann_integrable F x y) (hx : 1 ≤ x)
     : 0 ≤ RiemannInt F x y h.
   Proof.
     pose proof (integrable_le _ _ _ h) as hxy.
@@ -98,11 +95,19 @@ Section Integral.
     rewrite RiemannInt_const in e. linarith.
   Qed.
 
-  Lemma ab_G_nonneg (x : R) (hx : 1 ≤ x) : 0 ≤ G x.
+  Lemma ab_G_nonneg `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hint : forall x, 1 ≤ x -> Riemann_integrable (ab_integrand g p) 1 x)
+      (hG : forall x (h : Riemann_integrable (ab_integrand g p) 1 x),
+      G x = RiemannInt _ 1 x h)
+      (x : R) (hx : 1 ≤ x) : 0 ≤ G x.
   Proof. rewrite (hG x (hint x hx)). exact (ab_integral_nonneg 1 x _ (Rle_refl 1)). Qed.
 
   (** [G x = G y + ∫_y^x] for [1 ≤ y ≤ x]. *)
-  Lemma ab_G_split (x y : R) (hy : 1 ≤ y) (hyx : y ≤ x) (h : Riemann_integrable F y x)
+  Lemma ab_G_split `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hint : forall x, 1 ≤ x -> Riemann_integrable (ab_integrand g p) 1 x)
+      (hG : forall x (h : Riemann_integrable (ab_integrand g p) 1 x),
+      G x = RiemannInt _ 1 x h)
+      (x y : R) (hy : 1 ≤ y) (hyx : y ≤ x) (h : Riemann_integrable F y x)
     : G x = G y + RiemannInt F y x h.
   Proof.
     assert (hx : 1 ≤ x) by linarith.
@@ -110,20 +115,28 @@ Section Integral.
     exact (RiemannInt_Chasles F 1 y x _ _ _)^.
   Qed.
 
-  Lemma ab_G_le (x y : R) (hy : 1 ≤ y) (hyx : y ≤ x) : G y ≤ G x.
+  Lemma ab_G_le `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hint : forall x, 1 ≤ x -> Riemann_integrable (ab_integrand g p) 1 x)
+      (hG : forall x (h : Riemann_integrable (ab_integrand g p) 1 x),
+      G x = RiemannInt _ 1 x h)
+      (x y : R) (hy : 1 ≤ y) (hyx : y ≤ x) : G y ≤ G x.
   Proof.
     assert (hx : 1 ≤ x) by linarith.
     pose proof (Riemann_integrable_sub_r F 1 x y hy hyx (hint x hx)) as h.
-    rewrite (ab_G_split x y hy hyx h). pose proof (ab_integral_nonneg y x h hy). linarith.
+    rewrite (ab_G_split hint hG x y hy hyx h). pose proof (ab_integral_nonneg y x h hy). linarith.
   Qed.
 
-  Lemma ab_bound_base (x0 x : R) (h1 : 1 ≤ x) (h2 : x ≤ x0)
+  Lemma ab_bound_base `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hint : forall x, 1 ≤ x -> Riemann_integrable (ab_integrand g p) 1 x)
+      (hG : forall x (h : Riemann_integrable (ab_integrand g p) 1 x),
+      G x = RiemannInt _ 1 x h)
+      (x0 x : R) (h1 : 1 ≤ x) (h2 : x ≤ x0)
     : prod (Rmin 1 (Rpower x0 p) ≤ ab_bound p G x)
         (ab_bound p G x ≤ Rmax 1 (Rpower x0 p) * (1 + G x0)).
   Proof.
     destruct (Rpower_between x x0 p h1 h2) as [l u].
     pose proof (Rpower_pos x p) as hP.
-    pose proof (ab_G_nonneg x h1) as g1. pose proof (ab_G_le x0 x h1 h2) as g2.
+    pose proof (ab_G_nonneg hint hG x h1) as g1. pose proof (ab_G_le hint hG x0 x h1 h2) as g2.
     unfold ab_bound. split.
     - refine (Rle_trans _ _ _ l _).
       pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ hP) (ltac:(linarith) : 1 ≤ 1 + G x)).
@@ -139,7 +152,8 @@ End Integral.
 
 (** Every [x] lies below [x₀ + n] for some [n]; a bound that is a
     proposition may take that [n]. *)
-Lemma below_some_level (l x0 : R) (P : R -> Type) (hP : forall x, IsHProp (P x))
+Lemma below_some_level `{lem : ExcludedMiddle} `{ua : Univalence}
+    (l x0 : R) (P : R -> Type) (hP : forall x, IsHProp (P x))
   (h : forall n x, l ≤ x -> x ≤ x0 + INR n -> P x) (x : R) (hx : l ≤ x) : P x.
 Proof.
   refine (Trunc_rec _ (archimedes (x - x0))). intros [n hn].
@@ -147,10 +161,9 @@ Proof.
 Qed.
 
 (** The sum [Σ a i b i^p Q] is [Q]. *)
-Lemma ab_sum_scale (k : nat) (a b : nat -> R) (p : R) (hp : ab_sum k a b p = 1) (Q : R)
+Lemma ab_sum_scale `{lem : ExcludedMiddle} `{ua : Univalence}
+    (k : nat) (a b : nat -> R) (p : R) (hp : ab_sum k a b p = 1) (Q : R)
   : sum_range (fun i => a i * Rpower (b i) p * Q) k = Q.
 Proof.
   rewrite <- sum_range_mult_r. change (ab_sum k a b p * Q = Q). rewrite hp. exact (Rmult_1_l Q).
 Qed.
-
-End Classical.

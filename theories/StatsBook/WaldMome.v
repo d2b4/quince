@@ -19,37 +19,34 @@ From Quince.Hierarchy Require Import Operations Notations CFieldTactic.
 From Quince.Reals Require Import Axioms Order Inequalities.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+Definition wald_mean `{lem : ExcludedMiddle} `{ua : Univalence}
+    (gamma alpha : R) : R := alpha / gamma.
 
-Definition wald_mean (gamma alpha : R) : R := alpha / gamma.
+Definition wald_var `{lem : ExcludedMiddle} `{ua : Univalence}
+    (gamma alpha : R) : R := alpha / (gamma * gamma * gamma).
 
-Definition wald_var (gamma alpha : R) : R := alpha / (gamma * gamma * gamma).
-
-Example wald_mean_unfold (g a : R) : wald_mean g a = a / g := idpath.
-Example wald_var_unfold (g a : R) : wald_var g a = a / (g * g * g) := idpath.
+Example wald_mean_unfold `{lem : ExcludedMiddle} `{ua : Univalence}
+    (g a : R) : wald_mean g a = a / g := idpath.
+Example wald_var_unfold `{lem : ExcludedMiddle} `{ua : Univalence}
+    (g a : R) : wald_var g a = a / (g * g * g) := idpath.
 
 Section Wald.
   Context (gamma alpha : R) (Hg : 0 < gamma) (Ha : 0 < alpha).
 
-  Let Hg3 : 0 < gamma * gamma * gamma
+  Let Hg3 `{ua : Univalence} : 0 < gamma * gamma * gamma
     := Rmult_lt_0_compat _ _ (Rmult_lt_0_compat _ _ Hg Hg) Hg.
-  Let Hv : 0 < wald_var gamma alpha := Rdiv_pos _ _ Ha Hg3.
+  Let Hv `{lem : ExcludedMiddle} `{ua : Univalence} : 0 < wald_var gamma alpha := Rdiv_pos _ _ Ha Hg3.
 
-  Theorem wald_mome_gamma_sq
+  Theorem wald_mome_gamma_sq `{lem : ExcludedMiddle} `{ua : Univalence}
     : wald_mean gamma alpha / wald_var gamma alpha = gamma * gamma.
   Proof.
     unfold wald_mean, wald_var in *. cfield_lra.
   Qed.
 
-  Theorem wald_mome_alpha_sq
+  Theorem wald_mome_alpha_sq `{lem : ExcludedMiddle} `{ua : Univalence}
     : wald_mean gamma alpha * wald_mean gamma alpha * wald_mean gamma alpha /
       wald_var gamma alpha = alpha * alpha.
   Proof.
     unfold wald_mean, wald_var in *. cfield_lra.
   Qed.
 End Wald.
-
-End Classical.

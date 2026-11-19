@@ -225,5 +225,5 @@ Proof.
         rewrite Rmult_comm, <- msum_scal. apply msum_ext; intros; cring_paths.
     - refine (infinite_sum_ext _ _ _ (fun d => Rmult_comm _ _)
                 (transport (infinite_sum _) (Rmult_comm _ _) (infinite_sum_scal _ _ _ (hb β)))). }
-  exact (tri_series_swap T hT K hK _ col L (infinite_sum_ext _ _ _ (fun d => (row d)^) hL)).
+  exact (tri_series_swap T hT K _ hK col L (infinite_sum_ext _ _ _ (fun d => (row d)^) hL)).
 Qed.

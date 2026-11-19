@@ -45,11 +45,6 @@ From Quince.MDP Require Import TsitsiklisSandwich TsitsiklisStarts.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The comparison sequence and the factor *)
 
 (** [Y₀ = D], [Y_{t+1} = (1 - αₜ) Yₜ + βₜ b D]. *)
@@ -59,22 +54,24 @@ Fixpoint ts_cmp (alpha beta : nat -> R) (b D : R) (t : nat) : R
      | S t => (1 - alpha t) * ts_cmp alpha beta b D t + beta t * (b * D)
      end.
 
-Example ts_cmp_one (b D : R) : ts_cmp (fun _ => 1) (fun _ => 1) b D 1 = b * D.
+Example ts_cmp_one `{ua : Univalence} (b D : R) : ts_cmp (fun _ => 1) (fun _ => 1) b D 1 = b * D.
 Proof. change ((1 - 1) * D + 1 * (b * D) = b * D). cring_paths. Qed.
 
 (** The margin [ε = (1 - ρ)/(4ρ)], so that [ρ (1 + 2ε) = (1 + ρ)/2]. *)
-Definition ts_margin (rho : R) : R := (1 - rho) / (4 * rho).
+Definition ts_margin `{lem : ExcludedMiddle} `{ua : Univalence}
+    (rho : R) : R := (1 - rho) / (4 * rho).
 
 Section Factor.
   Context (rho : R) (hr0 : 0 < rho) (hr1 : rho < 1).
 
-  Lemma ts_margin_pos : 0 < ts_margin rho.
+  Lemma ts_margin_pos `{lem : ExcludedMiddle} `{ua : Univalence} : 0 < ts_margin rho.
   Proof.
     unfold ts_margin. apply Rmult_lt_0_compat; [linarith |].
     apply Rinv_pos. pose proof (Rmult_lt_0_compat 4 rho ltac:(linarith) hr0). exact X.
   Qed.
 
-  Lemma ts_margin_factor : rho * (1 + 2 * ts_margin rho) = (1 + rho) / 2.
+  Lemma ts_margin_factor `{lem : ExcludedMiddle} `{ua : Univalence}
+      : rho * (1 + 2 * ts_margin rho) = (1 + rho) / 2.
   Proof.
     unfold ts_margin. cfield_paths.
     repeat split; apply Rlt_neq; first [assumption | linarith].
@@ -85,23 +82,23 @@ End Factor.
 
 Section Contract.
   Context {I : Type} `{Finite I} (x alpha beta w Fx : nat -> I -> R) (W : I -> nat -> nat -> R)
-    (nrm : nat -> R) (rho : R) (hr0 : 0 < rho) (hr1 : rho < 1)
-    (hx : forall t i, x (S t) i = (1 - alpha t i) * x t i + beta t i * (Fx t i + w t i))
-    (hF : forall t i, Rabs (Fx t i) ≤ rho * nrm t)
-    (hnrm : forall t c, 0 ≤ c -> (forall i, Rabs (x t i) ≤ c) -> nrm t ≤ c)
-    (ha0 : forall t i, 0 ≤ alpha t i) (ha1 : forall t i, alpha t i ≤ 1)
-    (hb0 : forall t i, 0 ≤ beta t i) (hba : forall t i, beta t i ≤ alpha t i)
+    (nrm : nat -> R) (rho : R) (hr0 : 0 < rho) (hr1 : rho < 1) (ha0 : forall t i, 0 ≤ alpha t i)
+    (ha1 : forall t i, alpha t i ≤ 1) (hb0 : forall t i, 0 ≤ beta t i)
+    (hba : forall t i, beta t i ≤ alpha t i)
     (hdiv : forall i, cv_infty (sum_range (fun t => alpha t i)))
-    (hW0 : forall i t0, W i 0%nat t0 = 0)
-    (hW : forall i t0 t, W i (S t) t0 = (1 - alpha (t + t0)%nat i) * W i t t0
-                                        + beta (t + t0)%nat i * w (t + t0)%nat i)
-    (hc : forall i, Un_cv (fun n => W i n 0%nat) 0).
+    (hW0 : forall i t0, W i 0%nat t0 = 0).
 
   Local Notation eps := (ts_margin rho).
 
   (** From a time after which every [|xₜ(i)| ≤ D], a later one after which every
       [|xₜ(i)| ≤ ρ (1 + 2ε) D]. *)
-  Theorem bound_shrinks (D : R) (hD : 0 < D)
+  Theorem bound_shrinks `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hx : forall t i, x (S t) i = (1 - alpha t i) * x t i + beta t i * (Fx t i + w t i))
+      (hF : forall t i, Rabs (Fx t i) ≤ rho * nrm t)
+      (hnrm : forall t c, 0 ≤ c -> (forall i, Rabs (x t i) ≤ c) -> nrm t ≤ c)
+      (hW : forall i t0 t, W i (S t) t0 = (1 - alpha (t + t0)%nat i) * W i t t0
+                                        + beta (t + t0)%nat i * w (t + t0)%nat i)
+      (hc : forall i, Un_cv (fun n => W i n 0%nat) 0) (D : R) (hD : 0 < D)
     (hN : merely {N : nat & forall t i, (N <= t)%nat -> Rabs (x t i) ≤ D})
     : merely {N : nat & forall t i, (N <= t)%nat -> Rabs (x t i) ≤ rho * (1 + 2 * eps) * D}.
   Proof.
@@ -147,7 +144,14 @@ Section Contract.
   (** * 3. Convergence to 0 *)
 
   (** Bounded iterates tend to 0 in every coordinate. *)
-  Theorem contract_cv (hbd : merely {c : R & forall t i, Rabs (x t i) ≤ c}) (i : I)
+  Theorem contract_cv `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hx : forall t i, x (S t) i = (1 - alpha t i) * x t i + beta t i * (Fx t i + w t i))
+      (hF : forall t i, Rabs (Fx t i) ≤ rho * nrm t)
+      (hnrm : forall t c, 0 ≤ c -> (forall i, Rabs (x t i) ≤ c) -> nrm t ≤ c)
+      (hW : forall i t0 t, W i (S t) t0 = (1 - alpha (t + t0)%nat i) * W i t t0
+                                        + beta (t + t0)%nat i * w (t + t0)%nat i)
+      (hc : forall i, Un_cv (fun n => W i n 0%nat) 0)
+      (hbd : merely {c : R & forall t i, Rabs (x t i) ≤ c}) (i : I)
     : Un_cv (fun t => x t i) 0.
   Proof.
     intros r hr. strip_truncations. destruct hbd as [c hc0].
@@ -161,7 +165,7 @@ Section Contract.
       - apply tr. exists 0%nat. intros t j _. change (Rabs (x t j) ≤ c0 * 1).
         assert (e : c0 * 1 = c0) by cring_paths. rewrite e. exact (Rle_trans _ _ _ (hc0 t j) (Rmax_l _ _)).
       - assert (p : 0 < c0 * pow q k) by exact (Rmult_lt_0_compat _ _ hc1 (pow_lt _ k hq0)).
-        refine (Trunc_functor (-1) _ (bound_shrinks _ p IH)). intros [N hN]. exists N. intros t j ht.
+        refine (Trunc_functor (-1) _ (bound_shrinks hx hF hnrm hW hc _ p IH)). intros [N hN]. exists N. intros t j ht.
         change (Rabs (x t j) ≤ c0 * (q * pow q k)).
         assert (e : c0 * (q * pow q k) = rho * (1 + 2 * eps) * (c0 * pow q k)) by (unfold q; cring_paths).
         rewrite e. exact (hN t j ht). }
@@ -174,5 +178,3 @@ Section Contract.
     assert (e2 : x t i - 0 = x t i) by cring_paths. rewrite e2. exact (Rle_lt_trans _ _ _ (hN t i ht) hK').
   Qed.
 End Contract.
-
-End Classical.

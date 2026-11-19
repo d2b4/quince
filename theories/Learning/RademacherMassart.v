@@ -39,20 +39,17 @@ From Quince.Learning Require Import SignAverage.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The empirical Rademacher complexity of a finite set *)
 
 (** [R(A) = (1/m) E_σ max_i Σ_j σ_j a_ij], the maximum taken with [0]. *)
-Definition rad_fin `{Funext} {I : Type} `{Finite I} (m : nat) (a : I -> Fin m -> R) : R
+Definition rad_fin `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{Funext} {I : Type} `{Finite I} (m : nat) (a : I -> Fin m -> R) : R
   := expect (sign_space m) (fun s => fmax (fun i => signed_sum s (a i))) / INR m.
 
 (** One vector [(1)] on one coordinate: the signed sum is [1] or [-1],
     the maximum with [0] is [1] or [0], and its average is [1/2]. *)
-Example rad_fin_one `{Funext} : rad_fin 1 (fun (_ : Fin 1) _ => 1) = / 2.
+Example rad_fin_one `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{Funext} : rad_fin 1 (fun (_ : Fin 1) _ => 1) = / 2.
 Proof.
   unfold rad_fin. rewrite expect_sign_succ.
   assert (e1 : forall t : Fin 0 -> Bool,
@@ -78,7 +75,7 @@ Qed.
 (** A quantity below [(L + λ² r² / 2) / λ] for every [λ > 0], with
     [L > 0] and [r ≥ 0], is below [r √(2 L)]: [λ = √(2 L) / r] when
     [r > 0], and [λ] large when [r = 0]. *)
-Lemma bound_of_lam (E L r : R) (hL : 0 < L) (hr0 : 0 ≤ r)
+Lemma bound_of_lam `{lem : ExcludedMiddle} `{ua : Univalence} (E L r : R) (hL : 0 < L) (hr0 : 0 ≤ r)
   (hb : forall lam, 0 < lam -> E ≤ (L + lam * lam * (r * r) / 2) / lam)
   : E ≤ r * sqrt (2 * L).
 Proof.
@@ -116,10 +113,10 @@ Section Massart.
     (a : I -> Fin m -> R).
 
   (** The largest signed sum, taken with [0]. *)
-  Let M (s : Fin m -> Bool) : R := fmax (fun i => signed_sum s (a i)).
+  Let M `{lem : ExcludedMiddle} `{ua : Univalence} (s : Fin m -> Bool) : R := fmax (fun i => signed_sum s (a i)).
 
   (** For each [λ > 0], the bound before [λ] is chosen. *)
-  Lemma massart_lam (r lam : R) (hl : 0 < lam)
+  Lemma massart_lam `{lem : ExcludedMiddle} `{ua : Univalence} (r lam : R) (hl : 0 < lam)
     (hr : forall i, sum_fin m (fun j => a i j * a i j) ≤ r * r)
     : expect (sign_space m) M ≤ (ln (INR (fcard I) + 1) + lam * lam * (r * r) / 2) / lam.
   Proof.
@@ -191,7 +188,8 @@ Section Massart.
   Qed.
 
   (** Lemma 26.8 for [A ∪ {0}], uncentred. *)
-  Theorem massart (hm : (0 < m)%nat) (hI : (0 < fcard I)%nat) (r : R) (hr0 : 0 ≤ r)
+  Theorem massart `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hm : (0 < m)%nat) (hI : (0 < fcard I)%nat) (r : R) (hr0 : 0 ≤ r)
     (hr : forall i, sum_fin m (fun j => a i j * a i j) ≤ r * r)
     : rad_fin m a ≤ r * sqrt (2 * ln (INR (fcard I) + 1)) / INR m.
   Proof.
@@ -204,5 +202,3 @@ Section Massart.
   Qed.
 
 End Massart.
-
-End Classical.

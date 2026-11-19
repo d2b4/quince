@@ -37,11 +37,6 @@ From Quince.Learning Require Import FiniteAgnostic Symmetrisation.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance measurable_ennreal.
 
@@ -55,13 +50,10 @@ Context `{lem : ExcludedMiddle} `{ua : Univalence}.
     keeps out the universes the proofs of Symmetrisation fixed. *)
 Section Block.
 
-  Context `{HasTrChoice 0 nat} {X Z : Type} `{IsSigmaAlgebra X}
-    `{IsSigmaAlgebra Z} (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}
-    (z : nat -> X -> Z) (mz : forall k, IsMeasurableMap (z k))
-    (hi : IndependentSeq P z) (hl : IdenticalLaws P z)
-    (loss : nat -> Z -> R) (mloss : forall i, IsMeasurableMap (loss i))
-    (hloss : forall i w, (0 ≤ loss i w) * (loss i w ≤ 1))
-    (m : nat) (hm : (0 < m)%nat).
+  Context `{HasTrChoice 0 nat} {X Z : Type} `{IsSigmaAlgebra X} `{IsSigmaAlgebra Z}
+    (P : (X -> HProp) -> R) (z : nat -> X -> Z) (mz : forall k, IsMeasurableMap (z k))
+    (hi : IndependentSeq P z) (hl : IdenticalLaws P z) (loss : nat -> Z -> R)
+    (hloss : forall i w, (0 ≤ loss i w) * (loss i w ≤ 1)) (m : nat) (hm : (0 < m)%nat).
 
   Local Notation mu := (pmeasure P).
   Local Notation riskl := (risk P z loss).
@@ -76,18 +68,23 @@ Section Block.
   (** [E[1_C h]]. *)
   Local Notation EC C h := (expectation P (fun x => rind C x * h x)).
 
-  #[local] Instance measurable_emp_at (i : nat) : IsMeasurableMap (emp i m)
+  #[local] Instance measurable_emp_at `{lem : ExcludedMiddle} `{ua : Univalence}
+      (mloss : forall i, IsMeasurableMap (loss i)) (i : nat) : IsMeasurableMap (emp i m)
     := measurable_emp z mz loss mloss i m.
-  #[local] Instance measurable_ghost_risk_at (i : nat) : IsMeasurableMap (ghost_risk i m)
+  #[local] Instance measurable_ghost_risk_at `{lem : ExcludedMiddle} `{ua : Univalence}
+      (mloss : forall i, IsMeasurableMap (loss i)) (i : nat) : IsMeasurableMap (ghost_risk i m)
     := measurable_ghost_risk z mz loss mloss i m.
-  #[local] Instance measurable_ghost_dev_at : IsMeasurableMap (ghost_dev m)
+  #[local] Instance measurable_ghost_dev_at `{lem : ExcludedMiddle} `{ua : Univalence}
+      (mloss : forall i, IsMeasurableMap (loss i)) : IsMeasurableMap (ghost_dev m)
     := measurable_ghost_dev z mz loss mloss m.
 
-  Lemma measurable_of_block (C : X -> HProp) (g : G C) : is_measurable C.
+  Lemma measurable_of_block `{lem : ExcludedMiddle} `{ua : Univalence}
+      (C : X -> HProp) (g : G C) : is_measurable C.
   Proof. exact (generated_least _ (measurable_block_event z mz m) C g). Qed.
 
   (** The empirical risk is known given the first block. *)
-  Lemma measurable_emp_block (i : nat)
+  Lemma measurable_emp_block `{lem : ExcludedMiddle} `{ua : Univalence}
+      (mloss : forall i, IsMeasurableMap (loss i)) (i : nat)
     : @IsMeasurableMap X R (measurable_generated (block_event z m)) _ (emp i m).
   Proof.
     pose proof (issigmaalgebra_generated (block_event z m)) as sG.
@@ -107,7 +104,9 @@ Section Block.
 
   (** * 2. Expectations on a set of the block *)
 
-  Lemma integrable_cut (C : X -> HProp) (mC : is_measurable C) (F : X -> R) `{!IsMeasurableMap F}
+  Lemma integrable_cut `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+      (C : X -> HProp) (mC : is_measurable C) (F : X -> R) `{!IsMeasurableMap F}
     (hF : forall x, Rabs (F x) ≤ 1) : IsIntegrable mu (fun x => rind C x * F x).
   Proof.
     pose proof (measurable_rind C mC).
@@ -115,14 +114,17 @@ Section Block.
   Qed.
 
   (** Only the values on [C] count. *)
-  Lemma ec_congr (C : X -> HProp) (F F' : X -> R) (e : forall x, C x -> F x = F' x) : EC C F = EC C F'.
+  Lemma ec_congr `{lem : ExcludedMiddle} `{ua : Univalence}
+      (C : X -> HProp) (F F' : X -> R) (e : forall x, C x -> F x = F' x) : EC C F = EC C F'.
   Proof.
     apply ap, path_forall. intros x. destruct (LEM (C x) _) as [c | c].
     - rewrite (e x c). reflexivity.
     - rewrite (rind_out C x c). cring_paths.
   Qed.
 
-  Lemma ec_le (C : X -> HProp) (mC : is_measurable C) (F F' : X -> R) `{!IsMeasurableMap F}
+  Lemma ec_le `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+      (C : X -> HProp) (mC : is_measurable C) (F F' : X -> R) `{!IsMeasurableMap F}
     `{!IsMeasurableMap F'} (hF : forall x, Rabs (F x) ≤ 1) (hF' : forall x, Rabs (F' x) ≤ 1)
     (h : forall x, C x -> F x ≤ F' x)
     : EC C F ≤ EC C F'.
@@ -135,7 +137,7 @@ Section Block.
   Qed.
 
   (** Splitting [C] by the sign of [h]. *)
-  Lemma rind_split (C : X -> HProp) (h : X -> R) (x : X)
+  Lemma rind_split `{lem : ExcludedMiddle} `{ua : Univalence} (C : X -> HProp) (h : X -> R) (x : X)
     : rind C x = rind (C ⊓ preimage h (ray_le 0)) x + rind (C ⊓ level_gt h 0) x.
   Proof.
     rewrite <- !rind_meet.
@@ -146,7 +148,9 @@ Section Block.
       rewrite (rind_in (level_gt h 0) x l). cring_paths.
   Qed.
 
-  Lemma ec_split (C : X -> HProp) (mC : is_measurable C) (h : X -> R) `{!IsMeasurableMap h}
+  Lemma ec_split `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+      (C : X -> HProp) (mC : is_measurable C) (h : X -> R) `{!IsMeasurableMap h}
     (F : X -> R) `{!IsMeasurableMap F} (hF : forall x, Rabs (F x) ≤ 1)
     : EC C F = EC (C ⊓ preimage h (ray_le 0)) F + EC (C ⊓ level_gt h 0) F.
   Proof.
@@ -157,14 +161,16 @@ Section Block.
     apply ap, path_forall. intros x. rewrite (rind_split C h x). cring_paths.
   Qed.
 
-  Lemma block_cut_le (C : X -> HProp) (gC : G C) (h : X -> R) (mh : @IsMeasurableMap X R G _ h)
+  Lemma block_cut_le `{lem : ExcludedMiddle} `{ua : Univalence}
+      (C : X -> HProp) (gC : G C) (h : X -> R) (mh : @IsMeasurableMap X R G _ h)
     : G (C ⊓ preimage h (ray_le 0)).
   Proof.
     pose proof (issigmaalgebra_generated (block_event z m)) as sG.
     exact (measurable_meet _ _ gC (measurable_real_le (H := G) h 0)).
   Qed.
 
-  Lemma block_cut_gt (C : X -> HProp) (gC : G C) (h : X -> R) (mh : @IsMeasurableMap X R G _ h)
+  Lemma block_cut_gt `{lem : ExcludedMiddle} `{ua : Univalence}
+      (C : X -> HProp) (gC : G C) (h : X -> R) (mh : @IsMeasurableMap X R G _ h)
     : G (C ⊓ level_gt h 0).
   Proof.
     pose proof (issigmaalgebra_generated (block_event z m)) as sG.
@@ -173,7 +179,9 @@ Section Block.
 
   (** * 3. The ghost risk on a set of the block *)
 
-  Lemma ec_const (C : X -> HProp) (mC : is_measurable C) (c : R) : EC C (fun _ => c) = P C * c.
+  Lemma ec_const `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+      (C : X -> HProp) (mC : is_measurable C) (c : R) : EC C (fun _ => c) = P C * c.
   Proof.
     pose proof (measurable_rind C mC).
     transitivity (expectation P (fun x => c * rind C x)).
@@ -182,7 +190,9 @@ Section Block.
   Qed.
 
   (** A bounded function of a later point is independent of each set of the block. *)
-  Lemma ec_point (C : X -> HProp) (gC : G C) (f : Z -> R) `{!IsMeasurableMap f}
+  Lemma ec_point `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+      (C : X -> HProp) (gC : G C) (f : Z -> R) `{!IsMeasurableMap f}
     (hf : forall w, Rabs (f w) ≤ 1) (j : nat) (le : (m <= j)%nat)
     : EC C (fun x => f (z j x)) = P C * expectation P (fun x => f (z j x)).
   Proof.
@@ -222,7 +232,10 @@ Section Block.
   Qed.
 
   (** [E[1_C L_{S'}(h_i)] = P(C) L_D(h_i)]: the ghost points are independent of the block. *)
-  Lemma ec_ghost (C : X -> HProp) (gC : G C) (i : nat) : EC C (ghost_risk i m) = P C * riskl i.
+  Lemma ec_ghost `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+      (mloss : forall i, IsMeasurableMap (loss i))
+      (C : X -> HProp) (gC : G C) (i : nat) : EC C (ghost_risk i m) = P C * riskl i.
   Proof.
     pose proof (measurable_of_block C gC) as mC.
     pose proof (fun w => unit_abs _ (hloss i w)) as bl.
@@ -243,7 +256,9 @@ Section Block.
   Qed.
 
   (** On a set of the block, [L_D(h_i)] may be replaced by [L_{S'}(h_i)]. *)
-  Lemma ec_emp_ghost (C : X -> HProp) (gC : G C) (i : nat) (c : R)
+  Lemma ec_emp_ghost `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+      (mloss : forall i, IsMeasurableMap (loss i)) (C : X -> HProp) (gC : G C) (i : nat) (c : R)
     : EC C (fun x => c * (emp i m x - riskl i)) = EC C (fun x => c * (emp i m x - ghost_risk i m x)).
   Proof.
     pose proof (measurable_of_block C gC) as mC. pose proof (measurable_rind C mC).
@@ -267,9 +282,7 @@ Section Block.
       - exact mF.
       - exact _. }
     rewrite (pe (fun _ => riskl i) X3 _), (pe (ghost_risk i m) X2 _).
-    rewrite (ec_const C mC), (ec_ghost C gC). reflexivity.
+    rewrite (ec_const C mC), (ec_ghost mloss C gC). reflexivity.
   Qed.
 
 End Block.
-
-End Classical.

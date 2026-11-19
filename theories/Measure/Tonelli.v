@@ -44,8 +44,8 @@ Section Tonelli.
       : IsMeasurableMap (fun x => lintegral nu (fun y => f (x, y))).
   Proof.
     pose proof (ismeasure_prod_measure_sf mu nu en).
-    exact (measurable_slice_lintegral (fun x y => (x, y)) measurable_section_l mu nu
-             (prod_measure mu nu) (measurable_section_measure_sf nu en) (fun E _ => idpath) f).
+    exact (measurable_slice_lintegral (fun x y => (x, y)) mu nu (prod_measure mu nu)
+             measurable_section_l (measurable_section_measure_sf nu en) (fun E _ => idpath) f).
   Qed.
 
   Theorem tonelli_l `{lem : ExcludedMiddle} `{ua : Univalence}
@@ -56,7 +56,7 @@ Section Tonelli.
     : lintegral mu (fun x => lintegral nu (fun y => f (x, y))) = lintegral (prod_measure mu nu) f.
   Proof.
     pose proof (ismeasure_prod_measure_sf mu nu en).
-    exact (lintegral_iterated (fun x y => (x, y)) measurable_section_l mu nu (prod_measure mu nu)
+    exact (lintegral_iterated (fun x y => (x, y)) mu nu (prod_measure mu nu) measurable_section_l
              (measurable_section_measure_sf nu en) (fun E _ => idpath) f).
   Qed.
 
@@ -84,7 +84,7 @@ Section Tonelli.
   Proof.
     pose proof (ismeasure_prod_measure_sf mu nu en).
     exact (measurable_slice_lintegral (fun y x => (x, y))
-             (fun E mE y => measurable_section_r E mE y) nu mu (prod_measure mu nu)
+             nu mu (prod_measure mu nu) (fun E mE y => measurable_section_r E mE y)
              (measurable_section_measure_r mu em)
              (fun E mE => iterated_indicator_sf mu em nu en E mE) f).
   Qed.
@@ -98,8 +98,8 @@ Section Tonelli.
     : lintegral nu (fun y => lintegral mu (fun x => f (x, y))) = lintegral (prod_measure mu nu) f.
   Proof.
     pose proof (ismeasure_prod_measure_sf mu nu en).
-    exact (lintegral_iterated (fun y x => (x, y)) (fun E mE y => measurable_section_r E mE y)
-             nu mu (prod_measure mu nu) (measurable_section_measure_r mu em)
+    exact (lintegral_iterated (fun y x => (x, y)) nu
+             mu (prod_measure mu nu) (fun E mE y => measurable_section_r E mE y) (measurable_section_measure_r mu em)
              (fun E mE => iterated_indicator_sf mu em nu en E mE) f).
   Qed.
 

@@ -286,9 +286,9 @@ Section Theorem3.
   Proof.
     exact (theorem3_loglog_stop X sep (/ L) (Rinv_pos _ hL0) (ln 2) 1 1 (logistic (- ln 2))
              Rlt_0_1 Rlt_0_1 ln_two_nonneg (logistic_pos _) dlog 0 0 dlog_neg
-             (fun u _ => dlog_upper u) (fun u _ => dlog_lower u) ln_two_nonneg ln_two_nonneg
-             exp_neg_ln_two (dlog_below (ln 2)) L w0 idpath hL0 (emp_loss X) hsm
-             (emp_loss_nonneg X)).
+             ln_two_nonneg ln_two_nonneg (dlog_below (ln 2)) L
+             w0 hL0 (emp_loss X) hsm (emp_loss_nonneg X) (fun u _ => dlog_upper u) (fun u _ => dlog_lower u) exp_neg_ln_two
+             idpath).
   Qed.
 
   (** Theorem 3's direction at the logistic loss, for every separable
@@ -299,9 +299,9 @@ Section Theorem3.
   Proof.
     exact (theorem3_direction X sep (/ L) (Rinv_pos _ hL0) (ln 2) 1 1 (logistic (- ln 2))
              Rlt_0_1 Rlt_0_1 ln_two_nonneg (logistic_pos _) dlog 0 0 dlog_neg
-             (fun u _ => dlog_upper u) (fun u _ => dlog_lower u) ln_two_nonneg ln_two_nonneg
-             exp_neg_ln_two (dlog_below (ln 2)) L w0 idpath hL0 (emp_loss X) hsm
-             (emp_loss_nonneg X) eps he).
+             ln_two_nonneg ln_two_nonneg (dlog_below (ln 2)) L
+             w0 hL0 (emp_loss X) hsm (emp_loss_nonneg X) (fun u _ => dlog_upper u) (fun u _ => dlog_lower u) exp_neg_ln_two
+             idpath eps he).
   Qed.
 
 End Theorem3.

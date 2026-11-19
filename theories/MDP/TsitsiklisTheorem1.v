@@ -54,16 +54,12 @@ From Quince.MDP Require Import DvoretzkyL2 TsitsiklisScale TsitsiklisConstants T
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 
 (** * 1. A nondecreasing sequence that does not diverge is bounded *)
 
-Lemma bounded_of_not_diverge (u : nat -> R) (hu : forall t, u t ≤ u (S t))
+Lemma bounded_of_not_diverge `{lem : ExcludedMiddle} `{ua : Univalence}
+    (u : nat -> R) (hu : forall t, u t ≤ u (S t))
   (h : cv_infty u -> Empty)
   : merely {c : R & forall t, u t ≤ c}.
 Proof.
@@ -76,7 +72,7 @@ Proof.
     destruct (Rle_lt_dec (u t) c) as [l | l]; [exact l |]. exact (Empty_rec (ny2 (tr (t; l)))).
 Qed.
 
-Example bounded_const (c : R)
+Example bounded_const `{lem : ExcludedMiddle} `{ua : Univalence} (c : R)
   : merely {d : R & forall t : nat, (fun _ => c) t ≤ d}.
 Proof.
   refine (bounded_of_not_diverge (fun _ => c) (fun _ => Rle_refl c) _).
@@ -99,19 +95,21 @@ Section Scale.
   Local Notation heps := (ts_eps_nonneg beta D hb0 hb1 hD).
   Local Notation hG0 := (ts_G0_nonneg beta D hb0 hb1 hD).
 
-  Lemma ts_scale_ge_one (t : nat) (z : X) : 1 ≤ G t z.
+  Lemma ts_scale_ge_one `{lem : ExcludedMiddle} `{ua : Univalence} (t : nat) (z : X) : 1 ≤ G t z.
   Proof.
     exact (Rle_trans _ _ _ (ts_G0_ge_one beta D hb0 hb1 hD) (scale_ge (fun s => m s z) _ _ hG0 heps t)).
   Qed.
 
   (** The scale is adapted when the iterates are. *)
-  Lemma ts_scale_adapted (mx : forall i, IsAdapted F (fun t => x t i)) : IsAdapted F G.
+  Lemma ts_scale_adapted `{lem : ExcludedMiddle} `{ua : Univalence}
+      (mx : forall i, IsAdapted F (fun t => x t i)) : IsAdapted F G.
   Proof.
     refine (scale_adapted F m _ _ hG0 heps _).
     intros t. exact (measurable_vmax_abs (H := F t) n (fun j z => x t j z) (fun j => mx j t)).
   Qed.
 
-  Lemma ts_K_nonneg : 0 ≤ A + B * ((1 + eps) * (1 + eps)).
+  Lemma ts_K_nonneg `{lem : ExcludedMiddle} `{ua : Univalence}
+      : 0 ≤ A + B * ((1 + eps) * (1 + eps)).
   Proof.
     pose proof (Rmult_le_pos _ _ hB (Rmult_le_pos _ _ (ltac:(pose proof heps; linarith) : 0 ≤ 1 + eps)
                                        (ltac:(pose proof heps; linarith) : 0 ≤ 1 + eps))).
@@ -119,9 +117,11 @@ Section Scale.
   Qed.
 
   (** The bound on the conditional second moment of the noise divided by the scale. *)
-  Definition ts_K : nonneg_real := (A + B * ((1 + eps) * (1 + eps)); ts_K_nonneg).
+  Definition ts_K `{lem : ExcludedMiddle} `{ua : Univalence}
+      : nonneg_real := (A + B * ((1 + eps) * (1 + eps)); ts_K_nonneg).
 
-  Lemma ts_moment_K (t : nat) (z : X) : / G t z * / G t z * (A + B * (M t z * M t z)) ≤ ts_K.1.
+  Lemma ts_moment_K `{lem : ExcludedMiddle} `{ua : Univalence}
+      (t : nat) (z : X) : / G t z * / G t z * (A + B * (M t z * M t z)) ≤ ts_K.1.
   Proof.
     pose proof (moment_below_scale (fun s => m s z) _ _ (ts_G0_ge_one beta D hb0 hb1 hD) heps
                   (fun s => vmax_abs_nonneg n _) A B hA hB t) as h.
@@ -132,27 +132,11 @@ End Scale.
 (** * 3. Theorem 1 *)
 
 Section Theorem1.
-  Context `{HasTrChoice 0 nat} {X : Type} `{IsSigmaAlgebra X}
-    (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}
+  Context `{HasTrChoice 0 nat} {X : Type} `{IsSigmaAlgebra X} (P : (X -> HProp) -> R)
     (F : nat -> (X -> HProp) -> Type) `{!IsFiltration F}.
-  Context {n : nat} (x alpha w Fd : nat -> Fin n -> X -> R) (beta D A B C : R)
-    (hb0 : 0 ≤ beta) (hb1 : beta < 1) (hD : 0 ≤ D) (hA : 0 ≤ A) (hB : 0 ≤ B)
-    `{hw : forall t i, IsLp (pmeasure P) 2 (w t i)}
-    (mx0 : forall i, @IsMeasurableMap X R (F 0%nat) _ (x 0%nat i))
-    (ma : forall i, IsAdapted F (fun t => alpha t i))
-    (mF : forall i, IsAdapted F (fun t => Fd t i))
-    (mw : forall t i, @IsMeasurableMap X R (F (S t)) _ (w t i))
-    (ha0 : forall t i z, 0 ≤ alpha t i z) (ha1 : forall t i z, alpha t i z ≤ 1)
-    (ha : forall i, ae (pmeasure P) (fun z => cv_infty (sum_range (fun t => alpha t i z))))
-    (hC : forall i, ae (pmeasure P) (fun z => forall N, sum_range (fun t => alpha t i z * alpha t i z) N ≤ C))
-    (hce : forall t i, cond_exp (pmeasure P) (F t) (filtration_sigma t) (filtration_sub t)
-                         (l2_class (pmeasure P) (w t i)) = zero_l2 (pmeasure P))
-    (hv : forall t i, {g : X -> ennreal
-                       & prod (is_cond_exp_pos (pmeasure P) (F t) (fun z => of_real (w t i z * w t i z)) g)
-                           (ae (pmeasure P) (fun z => g z ≤ of_real
-                              (A + B * (runmax (fun s => vmax_abs n (fun j => x s j z)) t
-                                        * runmax (fun s => vmax_abs n (fun j => x s j z)) t))))})
-    (hF : forall t i z, Rabs (Fd t i z) ≤ beta * vmax_abs n (fun j => x t j z) + D)
+  Context {n : nat} (x alpha w Fd : nat -> Fin n -> X -> R) (beta D A B C : R) (hb0 : 0 ≤ beta)
+    (hb1 : beta < 1) (hD : 0 ≤ D) (hA : 0 ≤ A) (hB : 0 ≤ B) (ha0 : forall t i z, 0 ≤ alpha t i z)
+    (ha1 : forall t i z, alpha t i z ≤ 1)
     (hrec : forall t i z, x (S t) i z = x t i z + alpha t i z * (Fd t i z - x t i z + w t i z)).
 
   Local Notation m := (fun t z => vmax_abs n (fun j => x t j z)).
@@ -167,7 +151,12 @@ Section Theorem1.
   Local Notation hK := (ts_moment_K x beta D A B hb0 hb1 hD hA hB).
 
   (** The iterates are adapted. *)
-  Lemma x_adapted (i : Fin n) : IsAdapted F (fun t => x t i).
+  Lemma x_adapted `{lem : ExcludedMiddle} `{ua : Univalence}
+      (mx0 : forall i, @IsMeasurableMap X R (F 0%nat) _ (x 0%nat i))
+      (ma : forall i, IsAdapted F (fun t => alpha t i))
+      (mF : forall i, IsAdapted F (fun t => Fd t i))
+      (mw : forall t i, @IsMeasurableMap X R (F (S t)) _ (w t i))
+      (i : Fin n) : IsAdapted F (fun t => x t i).
   Proof.
     intros t. revert i. induction t as [| t IH]; intros i; [exact (mx0 i) |].
     refine (transport (@IsMeasurableMap X R (F (S t)) _) (path_forall _ _ (fun z => (hrec t i z)^)) _).
@@ -183,11 +172,27 @@ Section Theorem1.
   Qed.
 
   (** Tsitsiklis's theorem 1: the iterates are bounded almost surely. *)
-  Theorem tsitsiklis_theorem1
+  Theorem tsitsiklis_theorem1 `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+      `{hw : forall t i, IsLp (pmeasure P) 2 (w t i)}
+      (mx0 : forall i, @IsMeasurableMap X R (F 0%nat) _ (x 0%nat i))
+      (ma : forall i, IsAdapted F (fun t => alpha t i))
+      (mF : forall i, IsAdapted F (fun t => Fd t i))
+      (mw : forall t i, @IsMeasurableMap X R (F (S t)) _ (w t i))
+      (ha : forall i, ae (pmeasure P) (fun z => cv_infty (sum_range (fun t => alpha t i z))))
+      (hC : forall i, ae (pmeasure P) (fun z => forall N, sum_range (fun t => alpha t i z * alpha t i z) N ≤ C))
+      (hce : forall t i, cond_exp (pmeasure P) (F t) (filtration_sigma t) (filtration_sub t)
+                         (l2_class (pmeasure P) (w t i)) = zero_l2 (pmeasure P))
+      (hv : forall t i, {g : X -> ennreal
+                       & prod (is_cond_exp_pos (pmeasure P) (F t) (fun z => of_real (w t i z * w t i z)) g)
+                           (ae (pmeasure P) (fun z => g z ≤ of_real
+                              (A + B * (runmax (fun s => vmax_abs n (fun j => x s j z)) t
+                                        * runmax (fun s => vmax_abs n (fun j => x s j z)) t))))})
+      (hF : forall t i z, Rabs (Fd t i z) ≤ beta * vmax_abs n (fun j => x t j z) + D)
     : ae (pmeasure P) (fun z => merely {c : R & forall t i, Rabs (x t i z) ≤ c}).
   Proof.
     pose proof (ts_runs_cv P F alpha alpha w G mw ma ma
-                  (ts_scale_adapted F x beta D hb0 hb1 hD x_adapted) hG1
+                  (ts_scale_adapted F x beta D hb0 hb1 hD (x_adapted mx0 ma mF mw)) hG1
                   (fun t i => ae_of_all _ _ (ha0 t i)) (fun t i => ae_of_all _ _ (ha1 t i))
                   (fun t i => ae_of_all _ _ (ha0 t i)) (fun t i => ae_of_all _ _ (ha1 t i)) hce
                   (fun t z => A + B * (M t z * M t z)) hv K hK ha C hC) as hc.
@@ -215,5 +220,3 @@ Section Theorem1.
     - intros t z. exact (scale_jump _ _ _ t).
   Qed.
 End Theorem1.
-
-End Classical.

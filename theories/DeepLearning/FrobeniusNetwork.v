@@ -51,11 +51,6 @@ From Quince.DeepLearning Require Import FrobeniusLayer FrobeniusPeel.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The networks *)
 
 Section Network.
@@ -66,20 +61,23 @@ Section Network.
   (** The outputs of hidden layer [k] on the sample: layer [0] is the
       sample, layer [k + 1] is [σ(W z)] for [z] in layer [k] and
       [‖W‖_F ≤ M_k]. *)
-  Fixpoint hidden_class (k : nat) : (Fin n -> fvec (R := R) (wd k)) -> HProp
+  Fixpoint hidden_class `{lem : ExcludedMiddle} `{ua : Univalence}
+      (k : nat) : (Fin n -> fvec (R := R) (wd k)) -> HProp
     := match k as k0 return (Fin n -> fvec (R := R) (wd k0)) -> HProp with
        | O => fun z => merely (z = X)
        | S k' => layer_set (d := wd k') (h := wd (S k')) sigma (Mf k') (hidden_class k')
        end.
 
-  Example hidden_class_zero : hidden_class O = fun z => merely (z = X) := idpath.
+  Example hidden_class_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+      : hidden_class O = fun z => merely (z = X) := idpath.
 
   (** The networks with [k] hidden layers and a last row [w], [‖w‖ ≤ M_k]. *)
-  Definition frob_outputs (k : nat) : (Fin n -> R) -> HProp
+  Definition frob_outputs `{lem : ExcludedMiddle} `{ua : Univalence}
+      (k : nat) : (Fin n -> R) -> HProp
     := fun a => merely {w : fvec (R := R) (wd k) & {z : Fin n -> fvec (R := R) (wd k) &
          ((inner_norm dot w ≤ Mf k) * hidden_class k z * (a = fun i => dot w (z i)))%type}}.
 
-  Example frob_outputs_zero (hM : 0 ≤ Mf O)
+  Example frob_outputs_zero `{lem : ExcludedMiddle} `{ua : Univalence} (hM : 0 ≤ Mf O)
     : frob_outputs O (fun i => dot 0 (X i)).
   Proof.
     refine (tr (0; (X; (_, tr idpath, idpath)))).
@@ -102,19 +100,20 @@ End Network.
 Section Hidden.
 
   Context `{Funext} {n : nat} (sigma : R -> R) (Mf : nat -> R) (wd : nat -> nat)
-    (X : Fin n -> fvec (R := R) (wd O))
-    (hsa : forall y, Rabs (sigma y) ≤ Rabs y) (hM : forall j, 0 ≤ Mf j).
+    (X : Fin n -> fvec (R := R) (wd O)) (hM : forall j, 0 ≤ Mf j).
 
   Local Notation hid := (hidden_class sigma Mf wd X).
 
-  Lemma mprod_nonneg (k : nat) : 0 ≤ mprod Mf k.
+  Lemma mprod_nonneg `{ua : Univalence} (k : nat) : 0 ≤ mprod Mf k.
   Proof.
     induction k as [| k IH]; cbn;
       [exact (Rlt_le_incl _ _ Rlt_0_1) | exact (Rmult_le_pos _ _ (hM k) IH)].
   Qed.
 
   (** Every output of layer [k] has norm at most [∏_{j < k} M_j Σ_i ‖x_i‖]. *)
-  Lemma hidden_bounded (k : nat) (z : Fin n -> fvec (R := R) (wd k)) (hz : hid k z) (i : Fin n)
+  Lemma hidden_bounded `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hsa : forall y, Rabs (sigma y) ≤ Rabs y)
+      (k : nat) (z : Fin n -> fvec (R := R) (wd k)) (hz : hid k z) (i : Fin n)
     : inner_norm dot (z i) ≤ mprod Mf k * sum_fin n (fun i' => inner_norm dot (X i')).
   Proof.
     revert z hz i. induction k as [| k IH]; intros z hz i.
@@ -128,7 +127,8 @@ Section Hidden.
       cbn. cring_paths.
   Qed.
 
-  Lemma hidden_inhabited (k : nat) : merely {z : Fin n -> fvec (R := R) (wd k) & hid k z}.
+  Lemma hidden_inhabited `{lem : ExcludedMiddle} `{ua : Univalence}
+      (k : nat) : merely {z : Fin n -> fvec (R := R) (wd k) & hid k z}.
   Proof.
     induction k as [| k IH].
     - exact (tr (X; tr idpath)).
@@ -142,7 +142,8 @@ End Hidden.
 (** * 3. Peeling the hidden layers inside [exp] *)
 
 (** [t ↦ exp (a t)] is convex. *)
-Lemma convex_exp_scale (a : R) : IsConvexOn ⊤ (fun t => exp (a * t)).
+Lemma convex_exp_scale `{lem : ExcludedMiddle} `{ua : Univalence}
+    (a : R) : IsConvexOn ⊤ (fun t => exp (a * t)).
 Proof.
   intros x y t _ _ h0 h1. cbn.
   assert (e : a * (t * x + (1 - t) * y) = t * (a * x) + (1 - t) * (a * y)) by cring_paths.
@@ -152,14 +153,15 @@ Qed.
 Section Peel.
 
   Context `{Funext} {n : nat} (sigma : R -> R) (Mf : nat -> R) (wd : nat -> nat)
-    (X : Fin n -> fvec (R := R) (wd O))
-    (hhom : forall c y, 0 ≤ c -> sigma (c * y) = c * sigma y)
-    (hlip : forall y z, Rabs (sigma y - sigma z) ≤ Rabs (y - z)) (hM : forall j, 0 ≤ Mf j).
+    (X : Fin n -> fvec (R := R) (wd O)) (hhom : forall c y, 0 ≤ c -> sigma (c * y) = c * sigma y)
+    (hM : forall j, 0 ≤ Mf j).
 
   Local Notation hid := (hidden_class sigma Mf wd X).
   Local Notation sp := (signed_point n (wd O) X).
 
-  Lemma sigma_hom_abs_le (y : R) : Rabs (sigma y) ≤ Rabs y.
+  Lemma sigma_hom_abs_le `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hlip : forall y z, Rabs (sigma y - sigma z) ≤ Rabs (y - z))
+      (y : R) : Rabs (sigma y) ≤ Rabs y.
   Proof.
     pose proof (hlip y 0) as l. rewrite (sigma_zero sigma hhom) in l.
     rewrite (ap Rabs (ltac:(cring_paths) : sigma y - 0 = sigma y)),
@@ -167,7 +169,9 @@ Section Peel.
   Qed.
 
   (** [E sup_{z ∈ layer k} exp (a ‖Σ σᵢ zᵢ‖) ≤ 2^k E exp (a ∏_{j < k} M_j ‖Σ σᵢ xᵢ‖)]. *)
-  Theorem hidden_peel (k : nat) (a : R) (ha : 0 ≤ a) (r : R)
+  Theorem hidden_peel `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hlip : forall y z, Rabs (sigma y - sigma z) ≤ Rabs (y - z))
+      (k : nat) (a : R) (ha : 0 ≤ a) (r : R)
     (hr : IsGNRad (d := wd k) (fun t => exp (a * t)) (hid k) r)
     : r ≤ pow 2 k * expect (sign_space n) (fun s => exp (a * mprod Mf k * inner_norm dot (sp s))).
   Proof.
@@ -183,11 +187,11 @@ Section Peel.
       (* The complexity of layer [k] inside [t ↦ exp (a M_k t)]. *)
       destruct (gnrad_exists (fun t => exp (a * (Mf k * t)))
                   (fun y z l => hmono a ha _ _ (Rmult_le_compat_l _ _ _ (hM k) l))
-                  (hid k) _ (hidden_bounded sigma Mf wd X sigma_hom_abs_le hM k)
+                  (hid k) _ (hidden_bounded sigma Mf wd X hM (sigma_hom_abs_le hlip) k)
                   (hidden_inhabited sigma Mf wd X hM k)) as [r' hr'].
       pose proof (gnrad_peel (fun t => exp (a * t)) (fun y => Rlt_le_incl _ _ (exp_pos _))
                     (convex_exp_scale a) (hmono a ha) sigma hhom hlip (Mf k) (hM k) (hid k) _
-                    (hidden_bounded sigma Mf wd X sigma_hom_abs_le hM k)
+                    (hidden_bounded sigma Mf wd X hM (sigma_hom_abs_le hlip) k)
                     (hidden_inhabited sigma Mf wd X hM k) r r' hr hr') as h1.
       assert (ef : (fun t => exp (a * (Mf k * t))) = (fun t => exp (a * Mf k * t)))
         by (apply path_forall; intro t; apply ap; cring_paths).
@@ -213,17 +217,18 @@ End Peel.
 
 Section Main.
 
-  Context `{Funext} {n : nat} (sigma : R -> R) (Mf : nat -> R)
-    (wd : nat -> nat) (X : Fin n -> fvec (R := R) (wd O))
-    (hhom : forall c y, 0 ≤ c -> sigma (c * y) = c * sigma y)
-    (hlip : forall y z, Rabs (sigma y - sigma z) ≤ Rabs (y - z)) (hM : forall j, 0 ≤ Mf j).
+  Context `{Funext} {n : nat} (sigma : R -> R) (Mf : nat -> R) (wd : nat -> nat)
+    (X : Fin n -> fvec (R := R) (wd O)) (hhom : forall c y, 0 ≤ c -> sigma (c * y) = c * sigma y)
+    (hM : forall j, 0 ≤ Mf j).
 
   Local Notation hid := (hidden_class sigma Mf wd X).
   Local Notation sp := (signed_point n (wd O) X).
 
   (** Golowich, Rakhlin and Shamir's Theorem 1, for [k + 1] matrices:
       [URad ≤ ∏_{j ≤ k} M_j (√(2 ln 2 (k + 1)) + 1) √(Σ_i ‖x_i‖²)]. *)
-  Theorem urad_frob_outputs (k : nat) (r : R) (hr : IsURad (frob_outputs sigma Mf wd X k) r)
+  Theorem urad_frob_outputs `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hlip : forall y z, Rabs (sigma y - sigma z) ≤ Rabs (y - z))
+      (k : nat) (r : R) (hr : IsURad (frob_outputs sigma Mf wd X k) r)
     : r ≤ mprod Mf (S k) * (sqrt (2 * ln 2 * INR (S k)) + 1)
           * sqrt (sum_fin n (fun i => dot (X i) (X i))).
   Proof.
@@ -236,9 +241,9 @@ Section Main.
       by (intros y z l; exact (exp_le _ _ (Rmult_le_compat_l _ _ _ ha l))).
     (* [E sup exp (λ M_k ‖Σ σᵢ zᵢ‖)] over the last hidden layer. *)
     destruct (gnrad_exists (fun t => exp (a * t)) hmono (hid k) _
-                (hidden_bounded sigma Mf wd X (sigma_hom_abs_le sigma hhom hlip) hM k)
+                (hidden_bounded sigma Mf wd X hM (sigma_hom_abs_le sigma hhom hlip) k)
                 (hidden_inhabited sigma Mf wd X hM k)) as [rho hrho].
-    pose proof (hidden_peel sigma Mf wd X hhom hlip hM k a ha rho hrho) as hp.
+    pose proof (hidden_peel sigma Mf wd X hhom hM hlip k a ha rho hrho) as hp.
     destruct hrho as [T [hT eT]].
     assert (hil : 0 ≤ / lam) by exact (Rlt_le_incl _ _ (Rinv_pos _ hl)).
     pose proof (Rlt_neq _ hl) as hl0.
@@ -302,5 +307,3 @@ Section Main.
   Qed.
 
 End Main.
-
-End Classical.

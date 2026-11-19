@@ -72,7 +72,7 @@ Section Scores.
   Local Notation p k := (softmax_weight acts (th k)).
   Local Notation g k := (softmax_grad t reward acts ne γ hγ0 hγ1 μ (th k)).
   Local Notation d k := (softmax_visits t acts ne γ hγ0 hγ1 μ (th k)).
-  Local Notation Al := (adv_lim t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 η hη0 hη1 θ1).
+  Local Notation Al := (adv_lim t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 η hη0 θ1 hμ1 hη1).
 
   (** * 1. One step, and the positive weights *)
 
@@ -132,7 +132,7 @@ Section Scores.
     : merely {T : nat & forall k, (T <= k)%nat -> th k x a < th (S k) x a}.
   Proof.
     refine (Trunc_functor (-1) _ (adv_eventually_pos t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0
-                                    hμ1 η hη0 hη1 θ1 x a h)).
+                                    η hη0 θ1 hμ1 hη1 x a h)).
     intros [T hT]. exists T. intros k hk.
     pose proof (fst (grad_sign k) (Rlt_trans _ _ _ (Rhalf_pos _ h) (hT k hk))) as b.
     rewrite iter_succ. pose proof (Rmult_lt_0_compat _ _ eta_pos b). linarith.
@@ -142,7 +142,7 @@ Section Scores.
     : merely {T : nat & forall k, (T <= k)%nat -> th (S k) x a < th k x a}.
   Proof.
     refine (Trunc_functor (-1) _ (adv_eventually_neg t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0
-                                    hμ1 η hη0 hη1 θ1 x a h)).
+                                    η hη0 θ1 hμ1 hη1 x a h)).
     intros [T hT]. exists T. intros k hk.
     pose proof (hT k hk) as hk'.
     pose proof (snd (grad_sign k) ltac:(linarith)) as b.

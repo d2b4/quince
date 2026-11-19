@@ -61,11 +61,6 @@ From Quince.Learning Require Import FiniteAgnostic SignAverage RademacherSet Rad
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance measurable_ennreal.
 #[local] Existing Instance measurable_seq.
@@ -73,7 +68,8 @@ Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 (** * 1. Signed sums of values in [[-1, 1]] *)
 
 (** [of_real] reads negative numbers as [0]. *)
-Lemma of_real_max0 (x : R) : of_real (Rmax 0 x) = of_real x.
+Lemma of_real_max0 `{lem : ExcludedMiddle} `{ua : Univalence}
+    (x : R) : of_real (Rmax 0 x) = of_real x.
 Proof.
   destruct (Rle_lt_dec x 0) as [l | l].
   - rewrite (Rmax_left _ _ l). unfold of_real.
@@ -82,7 +78,8 @@ Proof.
   - rewrite (Rmax_right _ _ (Rlt_le_incl _ _ l)). reflexivity.
 Qed.
 
-Lemma signed_sum_le_count (m : nat) (t : Fin m -> Bool) (d : nat -> R) (hd : forall k, Rabs (d k) ≤ 1)
+Lemma signed_sum_le_count `{lem : ExcludedMiddle} `{ua : Univalence}
+    (m : nat) (t : Fin m -> Bool) (d : nat -> R) (hd : forall k, Rabs (d k) ≤ 1)
   : signed_sum t (fun j => d (fin_to_nat j)) ≤ INR m.
 Proof.
   rewrite (signed_sum_range m t d).
@@ -92,7 +89,8 @@ Proof.
 Qed.
 
 (** The functions of a sign vector on [m] places, summed. *)
-Lemma measurable_fsum_sign {X : Type} `{IsSigmaAlgebra X} (m : nat)
+Lemma measurable_fsum_sign `{lem : ExcludedMiddle} `{ua : Univalence}
+    {X : Type} `{IsSigmaAlgebra X} (m : nat)
   (g : (Fin m -> Bool) -> X -> R) (hg : forall t, IsMeasurableMap (g t))
   : IsMeasurableMap (fun x => fsum (fun t => g t x)).
 Proof.
@@ -106,17 +104,18 @@ Qed.
 
 Section Complexity.
 
-  Context {Z : Type} `{IsSigmaAlgebra Z}
-    (loss : nat -> Z -> R) (mloss : forall i, IsMeasurableMap (loss i))
+  Context {Z : Type} `{IsSigmaAlgebra Z} (loss : nat -> Z -> R)
     (hloss : forall i w, (0 ≤ loss i w) * (loss i w ≤ 1)).
 
-  #[local] Instance issigmaalgebra_seq_rad : @IsSigmaAlgebra (nat -> Z) measurable_seq
+  #[local] Instance issigmaalgebra_seq_rad `{ua : Univalence}
+      : @IsSigmaAlgebra (nat -> Z) measurable_seq
     := issigmaalgebra_generated _.
 
   (** [R(ℓ ∘ H ∘ S)] at the places [0, ..., m - 1] of [y], with the zero hypothesis. *)
-  Definition seq_rad (m : nat) (y : nat -> Z) : R := rad_count m (fun i j => loss i (y (fin_to_nat j))).
+  Definition seq_rad `{lem : ExcludedMiddle} `{ua : Univalence}
+      (m : nat) (y : nat -> Z) : R := rad_count m (fun i j => loss i (y (fin_to_nat j))).
 
-  Example seq_rad_at (m : nat) (y : nat -> Z)
+  Example seq_rad_at `{lem : ExcludedMiddle} `{ua : Univalence} (m : nat) (y : nat -> Z)
     : seq_rad m y = expect (sign_space m) (fun s => to_real (sup_seq (fun i =>
                       of_real (signed_sum s (fun j => loss i (y (fin_to_nat j))))))) / INR m
     := idpath.
@@ -125,10 +124,11 @@ Section Complexity.
   Local Notation sign_sup m s y := (to_real (sup_seq (fun i =>
                                      of_real (signed_sum s (fun j : Fin m => loss i (y (fin_to_nat j))))))).
 
-  Lemma loss_abs (i : nat) (w : Z) : Rabs (loss i w) ≤ 1.
+  Lemma loss_abs `{lem : ExcludedMiddle} `{ua : Univalence} (i : nat) (w : Z) : Rabs (loss i w) ≤ 1.
   Proof. exact (unit_abs _ (hloss i w)). Qed.
 
-  Lemma sign_term_unit (m : nat) (s : Fin m -> Bool) (y : nat -> Z) (i : nat)
+  Lemma sign_term_unit `{lem : ExcludedMiddle} `{ua : Univalence}
+      (m : nat) (s : Fin m -> Bool) (y : nat -> Z) (i : nat)
     : (0 ≤ Rmax 0 (signed_sum s (fun j => loss i (y (fin_to_nat j)))))
       * (Rmax 0 (signed_sum s (fun j => loss i (y (fin_to_nat j)))) ≤ INR m).
   Proof.
@@ -136,12 +136,14 @@ Section Complexity.
     exact (Rmax_lub _ _ _ (INR_nonneg m) (signed_sum_le_count m s (fun k => loss i (y k)) (fun k => loss_abs i _))).
   Qed.
 
-  Lemma sign_sup_max0 (m : nat) (s : Fin m -> Bool) (y : nat -> Z)
+  Lemma sign_sup_max0 `{lem : ExcludedMiddle} `{ua : Univalence}
+      (m : nat) (s : Fin m -> Bool) (y : nat -> Z)
     : sign_sup m s y
       = to_real (sup_seq (fun i => of_real (Rmax 0 (signed_sum s (fun j => loss i (y (fin_to_nat j))))))).
   Proof. apply ap, ap, path_forall. intros i. exact (of_real_max0 _)^. Qed.
 
-  Lemma sign_term_le (m : nat) (s : Fin m -> Bool) (y : nat -> Z) (i : nat)
+  Lemma sign_term_le `{lem : ExcludedMiddle} `{ua : Univalence}
+      (m : nat) (s : Fin m -> Bool) (y : nat -> Z) (i : nat)
     : Rmax 0 (signed_sum s (fun j => loss i (y (fin_to_nat j)))) ≤ sign_sup m s y.
   Proof.
     rewrite sign_sup_max0.
@@ -149,14 +151,16 @@ Section Complexity.
              (fun i => fst (sign_term_unit m s y i)) (fun i => snd (sign_term_unit m s y i)) i).
   Qed.
 
-  Lemma sign_sup_unit (m : nat) (s : Fin m -> Bool) (y : nat -> Z)
+  Lemma sign_sup_unit `{lem : ExcludedMiddle} `{ua : Univalence}
+      (m : nat) (s : Fin m -> Bool) (y : nat -> Z)
     : (0 ≤ sign_sup m s y) * (sign_sup m s y ≤ INR m).
   Proof.
     split; [exact (to_real_nonneg _) |]. rewrite sign_sup_max0.
     exact (to_real_sup_le _ _ (INR_nonneg m) (fun i => snd (sign_term_unit m s y i))).
   Qed.
 
-  Lemma seq_rad_unit (m : nat) (hm : (0 < m)%nat) (y : nat -> Z) : (0 ≤ seq_rad m y) * (seq_rad m y ≤ 1).
+  Lemma seq_rad_unit `{lem : ExcludedMiddle} `{ua : Univalence}
+      (m : nat) (hm : (0 < m)%nat) (y : nat -> Z) : (0 ≤ seq_rad m y) * (seq_rad m y ≤ 1).
   Proof.
     pose proof (INR_pos m hm) as pm. unfold seq_rad, rad_count. split.
     - exact (Rmult_le_pos _ _ (expect_nonneg (sign_space m) _ (fun s => fst (sign_sup_unit m s y)))
@@ -170,14 +174,16 @@ Section Complexity.
   Qed.
 
   (** The complexity reads only the first [m] places. *)
-  Lemma seq_rad_agree (m : nat) (y y' : nat -> Z) (h : forall k, (k < m)%nat -> y k = y' k)
+  Lemma seq_rad_agree `{lem : ExcludedMiddle} `{ua : Univalence}
+      (m : nat) (y y' : nat -> Z) (h : forall k, (k < m)%nat -> y k = y' k)
     : seq_rad m y = seq_rad m y'.
   Proof.
     unfold seq_rad. apply (ap (rad_count m)). apply path_forall. intros i. apply path_forall. intros j.
     exact (ap (loss i) (h _ (is_bounded_fin_to_nat j))).
   Qed.
 
-  Global Instance measurable_seq_rad (m : nat) : IsMeasurableMap (seq_rad m).
+  Global Instance measurable_seq_rad `{lem : ExcludedMiddle} `{ua : Univalence}
+      (mloss : forall i, IsMeasurableMap (loss i)) (m : nat) : IsMeasurableMap (seq_rad m).
   Proof.
     unfold seq_rad, rad_count, expect.
     assert (ms : forall (s : Fin m -> Bool) (i : nat),
@@ -198,7 +204,8 @@ Section Complexity.
 
   (** At one sign vector, the one-sided signed gap is at most the
       first block's supremum plus the ghost block's at the flipped signs. *)
-  Lemma signed_gap_le (m : nat) (hm : (0 < m)%nat) (t : Fin m -> Bool) (y : nat -> Z)
+  Lemma signed_gap_le `{lem : ExcludedMiddle} `{ua : Univalence}
+      (m : nat) (hm : (0 < m)%nat) (t : Fin m -> Bool) (y : nat -> Z)
     : seq_signed loss (fun a => Rmax 0 a) m t y
       ≤ (sign_sup m t y + sign_sup m (sign_flip t) (fun k => y (m + k)%nat)) / INR m.
   Proof.
@@ -228,7 +235,8 @@ Section Complexity.
 
   (** The sign average of the one-sided signed gap is at most the
       complexity of the first block plus that of the ghost block. *)
-  Theorem sign_average_le (m : nat) (hm : (0 < m)%nat) (y : nat -> Z)
+  Theorem sign_average_le `{lem : ExcludedMiddle} `{ua : Univalence}
+      (m : nat) (hm : (0 < m)%nat) (y : nat -> Z)
     : expect (sign_space m) (fun t => seq_signed loss (fun a => Rmax 0 a) m t y)
       ≤ seq_rad m y + seq_rad m (fun k => y (m + k)%nat).
   Proof.
@@ -251,39 +259,47 @@ End Complexity.
 
 Section Bound.
 
-  Context `{HasTrChoice 0 nat} {X Z : Type} `{IsSigmaAlgebra X}
-    `{IsSigmaAlgebra Z} (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}
-    (z : nat -> X -> Z) (mz : forall k, IsMeasurableMap (z k))
-    (hi : IndependentSeq P z) (hl : IdenticalLaws P z)
-    (loss : nat -> Z -> R) (mloss : forall i, IsMeasurableMap (loss i))
-    (hloss : forall i w, (0 ≤ loss i w) * (loss i w ≤ 1))
-    (m : nat) (hm : (0 < m)%nat).
+  Context `{HasTrChoice 0 nat} {X Z : Type} `{IsSigmaAlgebra X} `{IsSigmaAlgebra Z}
+    (P : (X -> HProp) -> R) (z : nat -> X -> Z) (mz : forall k, IsMeasurableMap (z k))
+    (hi : IndependentSeq P z) (hl : IdenticalLaws P z) (loss : nat -> Z -> R)
+    (hloss : forall i w, (0 ≤ loss i w) * (loss i w ≤ 1)) (m : nat) (hm : (0 < m)%nat).
 
   Local Notation mu := (pmeasure P).
-  #[local] Instance ismeasure_rad : IsMeasure mu := ismeasure_pmeasure (X := X) P.
-  #[local] Instance issigmaalgebra_seq_bound : @IsSigmaAlgebra (nat -> Z) measurable_seq
+  #[local] Instance ismeasure_rad `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+      : IsMeasure mu := ismeasure_pmeasure (X := X) P.
+  #[local] Instance issigmaalgebra_seq_bound `{ua : Univalence}
+      : @IsSigmaAlgebra (nat -> Z) measurable_seq
     := issigmaalgebra_generated _.
-  #[local] Instance measurable_seq_rad_at : IsMeasurableMap (seq_rad loss m) := measurable_seq_rad loss mloss m.
+  #[local] Instance measurable_seq_rad_at `{lem : ExcludedMiddle} `{ua : Univalence}
+      (mloss : forall i, IsMeasurableMap (loss i))
+      : IsMeasurableMap (seq_rad loss m) := measurable_seq_rad loss mloss m.
 
   (** The representativeness of a sample's first [m] points. *)
   Local Notation rep := (rep_of loss (risk P z loss) m).
 
   (** [R(ℓ ∘ H ∘ S)] for the sample [S] of the first [m] points. *)
-  Definition emp_rad (x : X) : R := seq_rad loss m (fun k => z k x).
+  Definition emp_rad `{lem : ExcludedMiddle} `{ua : Univalence}
+      (x : X) : R := seq_rad loss m (fun k => z k x).
 
-  Example emp_rad_at (x : X) : emp_rad x = rad_count m (fun i j => loss i (z (fin_to_nat j) x)) := idpath.
+  Example emp_rad_at `{lem : ExcludedMiddle} `{ua : Univalence}
+      (x : X) : emp_rad x = rad_count m (fun i j => loss i (z (fin_to_nat j) x)) := idpath.
 
-  Global Instance measurable_emp_rad : IsMeasurableMap emp_rad.
+  Global Instance measurable_emp_rad `{lem : ExcludedMiddle} `{ua : Univalence}
+      (mloss : forall i, IsMeasurableMap (loss i)) : IsMeasurableMap emp_rad.
   Proof.
     pose proof (measurable_into_seq (fun x k => z k x) mz).
     exact (measurable_compose (fun x k => z k x) (seq_rad loss m)).
   Qed.
 
-  Lemma emp_rad_unit (x : X) : (0 ≤ emp_rad x) * (emp_rad x ≤ 1).
+  Lemma emp_rad_unit `{lem : ExcludedMiddle} `{ua : Univalence}
+      (x : X) : (0 ≤ emp_rad x) * (emp_rad x ≤ 1).
   Proof. exact (seq_rad_unit loss hloss m hm _). Qed.
 
   (** The ghost block has the first block's expected complexity. *)
-  Lemma expectation_ghost_rad
+  Lemma expectation_ghost_rad `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+      (mloss : forall i, IsMeasurableMap (loss i))
     : expectation P (fun x => seq_rad loss m (fun k => z (m + k)%nat x)) = expectation P emp_rad.
   Proof.
     refine (_ @ exchange P z mz hi hl m (fun _ => true) (seq_rad loss m) _).
@@ -292,9 +308,12 @@ Section Bound.
   Qed.
 
   (** Lemma 26.2: [E Rep ≤ 2 E R(ℓ ∘ H ∘ S)]. *)
-  Theorem rademacher_symmetrisation : expectation P (fun x => rep (fun k => z k x)) ≤ 2 * expectation P emp_rad.
+  Theorem rademacher_symmetrisation `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+      (mloss : forall i, IsMeasurableMap (loss i))
+      : expectation P (fun x => rep (fun k => z k x)) ≤ 2 * expectation P emp_rad.
   Proof.
-    refine (Rle_trans _ _ _ (rep_signed P z mz hi hl loss mloss hloss m hm) _).
+    refine (Rle_trans _ _ _ (rep_signed P z mz hi hl loss hloss m hm mloss) _).
     set (ghost := fun x => seq_rad loss m (fun k => z (m + k)%nat x)).
     assert (mg : IsMeasurableMap ghost).
     { pose proof (measurable_into_seq (fun x k => z (m + k)%nat x) (fun k => mz _)).
@@ -316,12 +335,14 @@ Section Bound.
     pose proof (integrable_bounded P ghost 1 (fun x => unit_abs _ (seq_rad_unit loss hloss m hm _))).
     refine (Rle_trans _ (expectation P (fun x => emp_rad x + ghost x)) _ (expectation_mono P _ _ _) _).
     - intros x. exact (sign_average_le loss hloss m hm (fun k => z k x)).
-    - rewrite (expectation_plus P emp_rad ghost), expectation_ghost_rad. apply Rle_of_eq. cring_paths.
+    - rewrite (expectation_plus P emp_rad ghost), (expectation_ghost_rad mloss). apply Rle_of_eq. cring_paths.
   Qed.
 
   (** Theorem 26.5 for [c = 1], in tail form:
       [P (Rep ≥ 2 E R(ℓ ∘ H ∘ S) + t) ≤ e^{-2 m t²}]. *)
-  Theorem rademacher_bound (t : R) (ht : 0 ≤ t)
+  Theorem rademacher_bound `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+      (mloss : forall i, IsMeasurableMap (loss i)) (t : R) (ht : 0 ≤ t)
     : P (ge_event (fun x => rep (fun k => z k x)) (2 * expectation P emp_rad + t))
       ≤ exp (- (2 * (INR m * (t * t)))).
   Proof.
@@ -332,12 +353,10 @@ Section Bound.
     assert (md : IsMeasurableMap (deviation P z rep)) by (unfold deviation, sample; exact _).
     refine (Rle_trans _ _ _ _ (rep_concentration P z mz hi loss mloss hloss m hm t ht)).
     refine (measure_mono P _ _ (measurable_ge_event _ _) (measurable_ge_event _ _) _).
-    intros x h. pose proof rademacher_symmetrisation as s.
+    intros x h. pose proof (rademacher_symmetrisation mloss) as s.
     change (2 * expectation P emp_rad + t ≤ rep (fun k => z k x)) in h.
     change (t ≤ rep (fun k => z k x) + - expectation P (fun w => rep (fun k => z k w))).
     linarith.
   Qed.
 
 End Bound.
-
-End Classical.

@@ -158,11 +158,11 @@ Section DependenceSine.
       apply path_forall; intro i. change (cos 0 * v i = v i). rewrite cos_0. cring_paths. }
     pose proof (picard_time_pos (n := 1) 1 1 1 1 Rlt_0_1 Rlt_0_1 (Rlt_le_incl _ _ Rlt_0_1)
                   (Rlt_le_incl _ _ Rlt_0_1)) as p0.
-    refine (differentiable_dependence_deriv 0 sine_time sine_field sine_deriv sine_hasfderiv
-              (Rlt_le_incl _ _ p0) 1 (Rlt_le_incl _ _ Rlt_0_1) iscontinuousfield_sine
-              (fun s y z _ _ => sine_field_lipschitz s y z) sine_sol sine_sol_solves 0
-              (sine_uniform_deriv _ _ _) _ 1 (Rlt_le_incl _ _ Rlt_0_1) _
-              (fun v s => scalar (exp s) v) _ t t1 t2).
+    refine (differentiable_dependence_deriv 0 sine_time sine_field sine_deriv (Rlt_le_incl _ _ p0)
+              1 (Rlt_le_incl _ _ Rlt_0_1) sine_sol 0
+              1 (Rlt_le_incl _ _ Rlt_0_1) (fun v s => scalar (exp s) v) sine_hasfderiv
+              iscontinuousfield_sine (fun s y z _ _ => sine_field_lipschitz s y z) sine_sol_solves (sine_uniform_deriv _ _ _) _
+              _ _ t t1 t2).
     - rewrite eA. intros s y e pe. exact (tr (e; (pe, fun _ z _ hz => hz))).
     - intros s v _ _. rewrite (ap10 (ap10 eA s) v), Rmult_1_l. exact (Rle_refl _).
     - rewrite eA. intro v. split.

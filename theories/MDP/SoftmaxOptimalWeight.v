@@ -70,7 +70,7 @@ Section OptimalWeight.
   Local Notation hη1 := (Rle_refl (step_size γ)).
   Local Notation th k := (softmax_iter t reward acts ne γ hγ0 hγ1 μ θ1 k).
   Local Notation p k := (softmax_weight acts (th k)).
-  Local Notation Al := (adv_lim t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 η hη0 hη1 θ1).
+  Local Notation Al := (adv_lim t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 η hη0 θ1 hμ1 hη1).
   Local Notation oind := (opt_act_ind t reward γ hγ0 hγ1 σ).
   Local Notation optw := (opt_weight t reward acts γ hγ0 hγ1 σ).
   Local Notation ind := (adv_zero_ind t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 η hη0 hη1 θ1).
@@ -82,7 +82,7 @@ Section OptimalWeight.
   Lemma adv_zero_optimal (x : X) (a : A x) (i : InList a (acts x)) (h : Al x a = 0)
     : act_value t reward γ Vσ x a = Vσ x.
   Proof.
-    assert (e : value_lim t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 η hη0 hη1 θ1 = Vσ).
+    assert (e : value_lim t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 η hη0 θ1 hμ1 hη1 = Vσ).
     { apply path_forall. intros y.
       exact (value_lim_rule t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 hμ η hη0 hη1 θ1 σ hσ
           hopt y). }
@@ -143,7 +143,7 @@ Section OptimalWeight.
                        (forall T, gap (th T) * (1 + rate_coef γ m c * INR T) ≤ / (1 - γ))}.
   Proof.
     refine (Trunc_functor (-1) _ opt_weight_lower). intros [c [[hc hc1] hb]].
-    pose proof (gap_sq_le_weight t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ hμ1 σ hσ hopt)
+    pose proof (gap_sq_le_weight t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ σ hσ hμ1 hopt)
       as hl.
     pose proof (total_ge_one acts ne μ hμ hμ1) as hK.
     set (Kt := fsum _) in hK, hl. pose proof (Rlt_le_trans _ _ _ Rlt_0_1 hK) as hK0.
@@ -153,7 +153,7 @@ Section OptimalWeight.
                     (Rle_trans _ _ _ hc1 hK)) as q.
       refine (Rle_rewrite_r _ q). cfield_paths. repeat split; positivity. }
     exists (c / Kt). split; [exact hcK |]. intros T.
-    exact (softmax_pseudo_rate_loj t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ hμ1 σ hopt θ1
+    exact (softmax_pseudo_rate_loj t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ σ hμ1 hopt θ1
              m (c / Kt) hm hcK hm1 hcK1 T (fun k _ => hl (th k) m c hm hc hμm (fun x => hb k x))).
   Qed.
 

@@ -59,7 +59,7 @@ Section Unbounded.
   Local Notation th k := (softmax_iter_at t reward acts ne γ hγ0 hγ1 μ η θ1 k).
   Local Notation p k := (softmax_weight acts (th k)).
   Local Notation Z k := (softmax_Z acts (th k) x).
-  Local Notation Al := (adv_lim t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 η hη0 hη1 θ1).
+  Local Notation Al := (adv_lim t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 η hη0 θ1 hμ1 hη1).
   Local Notation n := (INR (length (acts x))).
 
   (** * 1. Weights and the normaliser *)

@@ -43,11 +43,6 @@ From Quince.MDP Require Import Pmf Mdp BellmanOptimal SoftmaxPolicy
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The iterates *)
 
 Section Iterates.
@@ -58,7 +53,8 @@ Section Iterates.
     (γ : R) (hγ0 : 0 ≤ γ) (hγ1 : γ < 1) (μ : X -> R).
 
   (** The iterates [θ_{k+1} = θ_k + η g(θ_k)] from [θ1], at any step [η]. *)
-  Fixpoint softmax_iter_at (η : R) (θ1 : forall s, A s -> R) (k : nat) : forall s, A s -> R
+  Fixpoint softmax_iter_at `{lem : ExcludedMiddle} `{ua : Univalence}
+      (η : R) (θ1 : forall s, A s -> R) (k : nat) : forall s, A s -> R
     := match k with
        | O => θ1
        | S k => softmax_update t reward acts ne γ hγ0 hγ1 μ η (softmax_iter_at η θ1 k)
@@ -66,28 +62,19 @@ Section Iterates.
 
 End Iterates.
 
-End Classical.
-
 (** The iterates at SoftmaxStep's step [(1 - γ)³ / 4]. *)
 Notation softmax_iter t reward acts ne γ hγ0 hγ1 μ :=
   (softmax_iter_at t reward acts ne γ hγ0 hγ1 μ (step_size γ)).
-
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 2. The pseudo-rate *)
 
 Section PseudoRate.
 
-  Context `{Funext} {X : Type} `{Finite X} {A : X -> Type}
-    (t : forall s, A s -> Pmf X) (reward : forall s, A s -> X -> R)
-    (hr0 : forall s a y, 0 ≤ reward s a y) (hr1 : forall s a y, reward s a y ≤ 1)
-    (acts : forall s, list (A s)) (ne : forall s, acts s <> nil)
-    (γ : R) (hγ0 : 0 ≤ γ) (hγ1 : γ < 1) (μ : X -> R) (hμ : forall x, 0 < μ x)
-    (hμ1 : fsum μ = 1) (σ : DecRule (A := A)) (hσ : forall s, InList (σ s) (acts s))
-    (hopt : forall x a, InList a (acts x)
-                        -> act_value t reward γ (ltv t reward σ γ hγ0 hγ1) x a
-                           ≤ ltv t reward σ γ hγ0 hγ1 x).
+  Context `{Funext} {X : Type} `{Finite X} {A : X -> Type} (t : forall s, A s -> Pmf X)
+    (reward : forall s, A s -> X -> R) (hr0 : forall s a y, 0 ≤ reward s a y)
+    (hr1 : forall s a y, reward s a y ≤ 1) (acts : forall s, list (A s))
+    (ne : forall s, acts s <> nil) (γ : R) (hγ0 : 0 ≤ γ) (hγ1 : γ < 1) (μ : X -> R)
+    (hμ : forall x, 0 < μ x) (σ : DecRule (A := A)) (hσ : forall s, InList (σ s) (acts s)).
 
   Local Notation ι := (/ (1 - γ)).
   Local Notation η := (step_size γ).
@@ -96,7 +83,8 @@ Section PseudoRate.
   Local Notation G θ := (grad_sq t reward acts ne γ hγ0 hγ1 μ θ).
   Local Notation n := (fsum (fun _ : X => 1)).
 
-  Lemma gap_step (θ : forall s, A s -> R)
+  Lemma gap_step `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hμ1 : fsum μ = 1) (θ : forall s, A s -> R)
     : gap (softmax_update t reward acts ne γ hγ0 hγ1 μ η θ) ≤ gap θ - η / 2 * G θ.
   Proof.
     pose proof (softmax_step_improves t reward hr0 hr1 acts ne γ hγ0 hγ1 μ
@@ -109,17 +97,23 @@ Section PseudoRate.
   Qed.
 
   (** At least one state, as [μ] sums to 1. *)
-  Lemma states_ge_one : 1 ≤ n.
+  Lemma states_ge_one `{ua : Univalence} (hμ1 : fsum μ = 1) : 1 ≤ n.
   Proof.
     refine (Rle_rewrite_l hμ1 (fsum_le _ _ (fun x => _))).
     exact (Rle_rewrite_r hμ1 (fsum_term_le μ (fun y => Rlt_le_incl _ _ (hμ y)) x)).
   Qed.
 
-  Definition rate_coef (m c : R) : R := η / 2 * (m * c * (m * c)) * (1 - γ) * / n.
+  Definition rate_coef `{lem : ExcludedMiddle} `{ua : Univalence}
+      (m c : R) : R := η / 2 * (m * c * (m * c)) * (1 - γ) * / n.
 
   (** Mei et al.'s theorem 4, given the squared Łojasiewicz inequality
       with constant [m c] along the first [T] iterates. *)
-  Theorem softmax_pseudo_rate_loj (θ1 : forall s, A s -> R) (m c : R) (hm : 0 < m)
+  Theorem softmax_pseudo_rate_loj `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hμ1 : fsum μ = 1)
+      (hopt : forall x a, InList a (acts x)
+                        -> act_value t reward γ (ltv t reward σ γ hγ0 hγ1) x a
+                           ≤ ltv t reward σ γ hγ0 hγ1 x)
+      (θ1 : forall s, A s -> R) (m c : R) (hm : 0 < m)
     (hc : 0 < c) (hm1 : m ≤ 1) (hc1 : c ≤ 1) (T : nat)
     (hl : forall k, (k < T)%nat
           -> (gap (softmax_iter θ1 k) * ((1 - γ) * (m * c)))
@@ -128,7 +122,7 @@ Section PseudoRate.
     : gap (softmax_iter θ1 T) * (1 + rate_coef m c * INR T) ≤ ι.
   Proof.
     pose proof (Rlt_minus_pos _ _ hγ1) as hg. pose proof (Rinv_pos _ hg) as hi.
-    pose proof states_ge_one as hn1.
+    pose proof (states_ge_one hμ1) as hn1.
     assert (hn : 0 < n) by (pose proof Rlt_0_1; linarith).
     pose proof (Rinv_pos _ hn) as hin.
     assert (hin1 : / n ≤ 1).
@@ -173,10 +167,10 @@ Section PseudoRate.
     set (δ := fun k => r * gap (softmax_iter θ1 k)).
     assert (hδ : forall k, 0 ≤ δ k).
     { intros k. exact (Rmult_le_pos _ _ (Rlt_le_incl _ _ hg)
-        (fst (softmax_gap_bounds t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ hμ1 σ hopt _))). }
+        (fst (softmax_gap_bounds t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ σ hμ1 hopt _))). }
     assert (h0 : δ O ≤ 1).
     { unfold δ.
-      pose proof (snd (softmax_gap_bounds t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ hμ1 σ hopt θ1))
+      pose proof (snd (softmax_gap_bounds t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ σ hμ1 hopt θ1))
         as k.
       rewrite <- er in k. pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ hg) k) as k'.
       rewrite (Rinv_l _ (Rlt_neq _ hg)) in k'. exact k'. }
@@ -186,7 +180,7 @@ Section PseudoRate.
         with (softmax_update t reward acts ne γ hγ0 hγ1 μ η (softmax_iter θ1 k)).
       pose proof (hl k p) as s2.
       set (θk := softmax_iter θ1 k) in *.
-      pose proof (gap_step θk) as s1.
+      pose proof (gap_step hμ1 θk) as s1.
       set (g0 := gap θk) in *.
       set (g1 := gap (softmax_update t reward acts ne γ hγ0 hγ1 μ η θk)) in *.
       set (GG := grad_sq t reward acts ne γ hγ0 hγ1 μ θk) in *.
@@ -216,14 +210,19 @@ Section PseudoRate.
 
   (** Mei et al.'s theorem 4, given the lower bound [c] on the optimal
       actions' probabilities along the first [T] iterates. *)
-  Theorem softmax_pseudo_rate (θ1 : forall s, A s -> R) (m c : R) (hm : 0 < m) (hc : 0 < c)
+  Theorem softmax_pseudo_rate `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hμ1 : fsum μ = 1)
+      (hopt : forall x a, InList a (acts x)
+                        -> act_value t reward γ (ltv t reward σ γ hγ0 hγ1) x a
+                           ≤ ltv t reward σ γ hγ0 hγ1 x)
+      (θ1 : forall s, A s -> R) (m c : R) (hm : 0 < m) (hc : 0 < c)
     (hm1 : m ≤ 1) (hc1 : c ≤ 1) (hμm : forall x, m ≤ μ x) (T : nat)
     (hpc : forall k, (k < T)%nat -> forall x, c ≤ softmax_weight acts (softmax_iter θ1 k) x (σ x))
     : gap (softmax_iter θ1 T) * (1 + rate_coef m c * INR T) ≤ ι.
   Proof.
-    apply (softmax_pseudo_rate_loj θ1 m c hm hc hm1 hc1 T). intros k p.
-    exact (gap_sq_le t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ hμ1 σ hσ hopt
-             (softmax_iter θ1 k) m c hm hc hμm (hpc k p)).
+    apply (softmax_pseudo_rate_loj hμ1 hopt θ1 m c hm hc hm1 hc1 T). intros k p.
+    exact (gap_sq_le t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ σ hσ (softmax_iter θ1 k) m
+             c hm hc hμm hμ1 hopt (hpc k p)).
   Qed.
 
 End PseudoRate.
@@ -239,22 +238,21 @@ Section Examples.
     (θ1 : forall s, A s -> R).
 
   (** Two iterates are two updates. *)
-  Example softmax_iter_two
+  Example softmax_iter_two `{lem : ExcludedMiddle} `{ua : Univalence}
     : softmax_iter t reward acts ne γ hγ0 hγ1 μ θ1 2
       = softmax_update t reward acts ne γ hγ0 hγ1 μ (step_size γ)
           (softmax_update t reward acts ne γ hγ0 hγ1 μ (step_size γ) θ1).
   Proof. reflexivity. Qed.
 
   (** At any step, one iterate is one update. *)
-  Example softmax_iter_at_one (η : R)
+  Example softmax_iter_at_one `{lem : ExcludedMiddle} `{ua : Univalence} (η : R)
     : softmax_iter_at t reward acts ne γ hγ0 hγ1 μ η θ1 1
       = softmax_update t reward acts ne γ hγ0 hγ1 μ η θ1.
   Proof. reflexivity. Qed.
 
   (** With no start weight bound the coefficient is 0. *)
-  Example rate_coef_zero (c : R) : rate_coef (X := X) γ 0 c = 0.
+  Example rate_coef_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+      (c : R) : rate_coef (X := X) γ 0 c = 0.
   Proof. unfold rate_coef. cring_paths. Qed.
 
 End Examples.
-
-End Classical.

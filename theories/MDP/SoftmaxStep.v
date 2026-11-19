@@ -35,31 +35,27 @@ From Quince.MDP Require Import Pmf BellmanResidual StochasticPolicy
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. One step of policy gradient *)
 
 Section Step.
 
-  Context `{Funext} {X : Type} `{Finite X} {A : X -> Type}
-    (t : forall s, A s -> Pmf X) (reward : forall s, A s -> X -> R)
-    (hr0 : forall s a y, 0 ≤ reward s a y) (hr1 : forall s a y, reward s a y ≤ 1)
-    (acts : forall s, list (A s)) (ne : forall s, acts s <> nil)
-    (γ : R) (hγ0 : 0 ≤ γ) (hγ1 : γ < 1) (μ : X -> R) (hμ0 : forall s, 0 ≤ μ s)
-    (hμ1 : fsum μ = 1).
+  Context `{Funext} {X : Type} `{Finite X} {A : X -> Type} (t : forall s, A s -> Pmf X)
+    (reward : forall s, A s -> X -> R) (hr0 : forall s a y, 0 ≤ reward s a y)
+    (hr1 : forall s a y, reward s a y ≤ 1) (acts : forall s, list (A s))
+    (ne : forall s, acts s <> nil) (γ : R) (hγ0 : 0 ≤ γ) (hγ1 : γ < 1) (μ : X -> R)
+    (hμ0 : forall s, 0 ≤ μ s).
 
   Local Notation ι := (/ (1 - γ)).
   Local Notation J := (softmax_objective t reward acts ne γ hγ0 hγ1 μ).
   Local Notation g θ := (softmax_grad t reward acts ne γ hγ0 hγ1 μ θ).
   Local Notation G θ := (grad_sq t reward acts ne γ hγ0 hγ1 μ θ).
 
-  Definition softmax_update (η : R) (θ : forall s, A s -> R) : forall s, A s -> R
+  Definition softmax_update `{lem : ExcludedMiddle} `{ua : Univalence}
+      (η : R) (θ : forall s, A s -> R) : forall s, A s -> R
     := fun s a => θ s a + η * g θ s a.
 
-  Theorem softmax_update_ascent (η : R) (hη : 0 ≤ η) (θ : forall s, A s -> R)
+  Theorem softmax_update_ascent `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hμ1 : fsum μ = 1) (η : R) (hη : 0 ≤ η) (θ : forall s, A s -> R)
     : J θ + η * G θ - 2 * (η * η * G θ) * (ι * ι * ι) ≤ J (softmax_update η θ).
   Proof.
     set (u := fun s a => η * g θ s a).
@@ -102,9 +98,10 @@ Section Step.
   Qed.
 
   (** The step size [(1 - γ)³ / 4]. *)
-  Definition step_size : R := (1 - γ) * (1 - γ) * (1 - γ) / 4.
+  Definition step_size `{lem : ExcludedMiddle} `{ua : Univalence}
+      : R := (1 - γ) * (1 - γ) * (1 - γ) / 4.
 
-  Lemma step_size_pos : 0 < step_size.
+  Lemma step_size_pos `{lem : ExcludedMiddle} `{ua : Univalence} : 0 < step_size.
   Proof.
     pose proof (Rlt_minus_pos _ _ hγ1) as hg.
     unfold step_size. apply Rmult_lt_0_compat.
@@ -113,13 +110,14 @@ Section Step.
   Qed.
 
   (** Every step [0 ≤ η ≤ (1 - γ)³ / 4] gains at least [η G / 2]. *)
-  Corollary softmax_step_improves_le (η : R) (hη0 : 0 ≤ η) (hη1 : η ≤ step_size)
+  Corollary softmax_step_improves_le `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hμ1 : fsum μ = 1) (η : R) (hη0 : 0 ≤ η) (hη1 : η ≤ step_size)
     (θ : forall s, A s -> R)
     : J θ + η / 2 * G θ ≤ J (softmax_update η θ).
   Proof.
     pose proof (Rlt_minus_pos _ _ hγ1) as hg.
     pose proof (grad_sq_nonneg t reward acts ne γ hγ0 hγ1 μ θ) as hG.
-    refine (Rle_trans _ _ _ _ (softmax_update_ascent η hη0 θ)).
+    refine (Rle_trans _ _ _ _ (softmax_update_ascent hμ1 η hη0 θ)).
     assert (hk : step_size * (ι * ι * ι) = / 4).
     { unfold step_size. cfield_paths. repeat split; apply Rlt_neq; first [assumption | linarith]. }
     assert (hk0 : 0 ≤ ι * ι * ι).
@@ -134,10 +132,11 @@ Section Step.
   Qed.
 
   (** In particular the step [η = (1 - γ)³ / 4]. *)
-  Corollary softmax_step_improves (θ : forall s, A s -> R)
+  Corollary softmax_step_improves `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hμ1 : fsum μ = 1) (θ : forall s, A s -> R)
     : J θ + step_size / 2 * G θ ≤ J (softmax_update step_size θ).
   Proof.
-    exact (softmax_step_improves_le step_size (Rlt_le_incl _ _ step_size_pos) (Rle_refl _) θ).
+    exact (softmax_step_improves_le hμ1 step_size (Rlt_le_incl _ _ step_size_pos) (Rle_refl _) θ).
   Qed.
 
 End Step.
@@ -152,16 +151,14 @@ Section Examples.
 
   (** A step of size 0 does not move the scores; at [γ = 0] the step is
       [1/4]. *)
-  Example softmax_update_zero
+  Example softmax_update_zero `{lem : ExcludedMiddle} `{ua : Univalence}
     : softmax_update t reward acts ne γ hγ0 hγ1 (fun _ => 0) 0 φ = φ.
   Proof.
     apply path_forall. intros s. apply path_forall. intros a.
     unfold softmax_update. cring_paths.
   Qed.
 
-  Example step_size_zero : step_size 0 = / 4.
+  Example step_size_zero `{lem : ExcludedMiddle} `{ua : Univalence} : step_size 0 = / 4.
   Proof. unfold step_size. cring_paths. Qed.
 
 End Examples.
-
-End Classical.

@@ -57,7 +57,7 @@ Section NoGain.
     (hμ1 : fsum μ = 1) (η : R) (hη0 : 0 < η) (hη1 : η ≤ step_size γ)
     (θ1 : forall s, A s -> R) (x : X) (hμ : 0 < μ x)
     (ap : A x) (ip : InList ap (acts x))
-    (hp : 0 < adv_lim t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 η hη0 hη1 θ1 x ap)
+    (hp : 0 < adv_lim t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 η hη0 θ1 hμ1 hη1 x ap)
     (T : nat) (hT : IsLeadTime t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 η hη0 hη1 θ1 x ap T).
 
   Local Notation th k := (softmax_iter_at t reward acts ne γ hγ0 hγ1 μ η θ1 k).
@@ -90,7 +90,7 @@ Section NoGain.
       unfold Sr. rewrite <- list_sum_map_mult_l, <- list_sum_map_minus.
       apply list_sum_map_ext. intros b _. unfold SoftmaxGradient.softmax_grad. cring_paths. }
     rewrite e1, e2.
-    pose proof (Rmult_le_pos _ _ (fst (visits_bounds t acts ne γ hγ0 hγ1 μ hμ0 hμ1 (th k) x))
+    pose proof (Rmult_le_pos _ _ (fst (visits_bounds t acts ne γ hγ0 hγ1 μ hμ0 (th k) hμ1 x))
                   (hK k hk)) as h1.
     change (0 ≤ d k x * Sr) in h1.
     assert (h2 : 0 - d k x * Sr ≤ 0) by linarith.
@@ -124,7 +124,7 @@ Section Nonpositive.
     (hμ1 : fsum μ = 1) (η : R) (hη0 : 0 < η) (hη1 : η ≤ step_size γ)
     (θ1 : forall s, A s -> R).
 
-  Local Notation Al := (adv_lim t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 η hη0 hη1 θ1).
+  Local Notation Al := (adv_lim t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 η hη0 θ1 hμ1 hη1).
 
   Theorem adv_lim_nonpos (x : X) (hμ : 0 < μ x) (a : A x) (i : InList a (acts x))
     : Al x a ≤ 0.

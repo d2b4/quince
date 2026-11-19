@@ -41,20 +41,13 @@ From Quince.MDP Require Import Pmf StochasticPolicy SoftmaxPolicy
   SoftmaxDirection SoftmaxStep SoftmaxRate SoftmaxImprove.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section Limits.
 
-  Context `{Funext} {X : Type} `{Finite X} {A : X -> Type}
-    (t : forall s, A s -> Pmf X) (reward : forall s, A s -> X -> R)
-    (hr0 : forall s a y, 0 ≤ reward s a y) (hr1 : forall s a y, reward s a y ≤ 1)
-    (acts : forall s, list (A s)) (ne : forall s, acts s <> nil)
-    (γ : R) (hγ0 : 0 ≤ γ) (hγ1 : γ < 1) (μ : X -> R) (hμ0 : forall s, 0 ≤ μ s)
-    (hμ1 : fsum μ = 1) (η : R) (hη0 : 0 < η) (hη1 : η ≤ step_size γ)
-    (θ1 : forall s, A s -> R).
+  Context `{Funext} {X : Type} `{Finite X} {A : X -> Type} (t : forall s, A s -> Pmf X)
+    (reward : forall s, A s -> X -> R) (hr0 : forall s a y, 0 ≤ reward s a y)
+    (hr1 : forall s a y, reward s a y ≤ 1) (acts : forall s, list (A s))
+    (ne : forall s, acts s <> nil) (γ : R) (hγ0 : 0 ≤ γ) (hγ1 : γ < 1) (μ : X -> R)
+    (hμ0 : forall s, 0 ≤ μ s) (η : R) (hη0 : 0 < η) (θ1 : forall s, A s -> R).
 
   Local Notation th k := (softmax_iter_at t reward acts ne γ hγ0 hγ1 μ η θ1 k).
   Local Notation V k := (pol_value t reward acts (softmax acts ne (th k)) γ hγ0 hγ1).
@@ -62,20 +55,24 @@ Section Limits.
 
   (** * 1. The values and the Q-values increase *)
 
-  Lemma iter_value_step (k : nat) (x : X) : V k x ≤ V (S k) x.
+  Lemma iter_value_step `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hμ1 : fsum μ = 1) (hη1 : η ≤ step_size γ) (k : nat) (x : X) : V k x ≤ V (S k) x.
   Proof.
     destruct (step_admissible γ hγ0 hγ1 η hη0 hη1) as [h0 h1].
-    exact (softmax_improve_value t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 _ h0 h1 (th k) x).
+    exact (softmax_improve_value t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 _ h0 h1 (th k) hμ1 x).
   Qed.
 
-  Lemma iter_q_step (k : nat) (x : X) (a : A x) : Q k x a ≤ Q (S k) x a.
+  Lemma iter_q_step `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hμ1 : fsum μ = 1) (hη1 : η ≤ step_size γ)
+      (k : nat) (x : X) (a : A x) : Q k x a ≤ Q (S k) x a.
   Proof.
     destruct (step_admissible γ hγ0 hγ1 η hη0 hη1) as [h0 h1].
-    exact (softmax_improve_q t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 _ h0 h1 (th k) x a).
+    exact (softmax_improve_q t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 _ h0 h1 (th k) hμ1 x a).
   Qed.
 
   (** An increasing sequence below [c] converges. *)
-  Local Definition growing_lim (u : nat -> R) (g : forall k, u k ≤ u (S k)) (c : R)
+  Local Definition growing_lim `{lem : ExcludedMiddle} `{ua : Univalence}
+      (u : nat -> R) (g : forall k, u k ≤ u (S k)) (c : R)
     (hc : forall k, u k ≤ c) : {l : R & Un_cv u l}.
   Proof.
     refine (growing_cv u g (tr (c; _))). intros y hy. strip_truncations.
@@ -84,73 +81,90 @@ Section Limits.
 
   (** * 2. Their limits *)
 
-  Definition value_lim (x : X) : R
-    := (growing_lim (fun k => V k x) (fun k => iter_value_step k x) (/ (1 - γ))
+  Definition value_lim `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hμ1 : fsum μ = 1) (hη1 : η ≤ step_size γ) (x : X) : R
+    := (growing_lim (fun k => V k x) (fun k => (iter_value_step hμ1 hη1) k x) (/ (1 - γ))
           (fun k => snd (pol_value_bounds t reward hr0 hr1 acts γ hγ0 hγ1 _ x))).1.
 
-  Definition q_lim (x : X) (a : A x) : R
-    := (growing_lim (fun k => Q k x a) (fun k => iter_q_step k x a) (/ (1 - γ))
+  Definition q_lim `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hμ1 : fsum μ = 1) (hη1 : η ≤ step_size γ) (x : X) (a : A x) : R
+    := (growing_lim (fun k => Q k x a) (fun k => (iter_q_step hμ1 hη1) k x a) (/ (1 - γ))
           (fun k => snd (pol_q_bounds t reward hr0 hr1 acts γ hγ0 hγ1 _ x a))).1.
 
-  Definition adv_lim (x : X) (a : A x) : R := q_lim x a - value_lim x.
+  Definition adv_lim `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hμ1 : fsum μ = 1) (hη1 : η ≤ step_size γ)
+      (x : X) (a : A x) : R := q_lim hμ1 hη1 x a - (value_lim hμ1 hη1) x.
 
-  Lemma value_lim_spec (x : X) : Un_cv (fun k => V k x) (value_lim x).
+  Lemma value_lim_spec `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hμ1 : fsum μ = 1) (hη1 : η ≤ step_size γ)
+      (x : X) : Un_cv (fun k => V k x) (value_lim hμ1 hη1 x).
   Proof. exact (growing_lim _ _ _ _).2. Qed.
 
-  Lemma q_lim_spec (x : X) (a : A x) : Un_cv (fun k => Q k x a) (q_lim x a).
+  Lemma q_lim_spec `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hμ1 : fsum μ = 1) (hη1 : η ≤ step_size γ)
+      (x : X) (a : A x) : Un_cv (fun k => Q k x a) (q_lim hμ1 hη1 x a).
   Proof. exact (growing_lim _ _ _ _).2. Qed.
 
   (** An increasing sequence stays below its limit. *)
-  Local Lemma growing_le_lim (u : nat -> R) (l : R) (g : forall k, u k ≤ u (S k))
+  Local Lemma growing_le_lim `{lem : ExcludedMiddle} `{ua : Univalence}
+      (u : nat -> R) (l : R) (g : forall k, u k ≤ u (S k))
     (c : Un_cv u l) (k : nat) : u k ≤ l.
   Proof.
     refine (Un_cv_ge_const _ l (u k) (Un_cv_shift u l k c) _). intros n.
     exact (Un_growing_le u g k (n + k) (leq_add_l k n)).
   Qed.
 
-  Lemma value_le_lim (k : nat) (x : X) : V k x ≤ value_lim x.
-  Proof. exact (growing_le_lim _ _ (fun k => iter_value_step k x) (value_lim_spec x) k). Qed.
+  Lemma value_le_lim `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hμ1 : fsum μ = 1) (hη1 : η ≤ step_size γ) (k : nat) (x : X) : V k x ≤ (value_lim hμ1 hη1) x.
+  Proof. exact (growing_le_lim _ _ (fun k => (iter_value_step hμ1 hη1) k x) (value_lim_spec hμ1 hη1 x) k). Qed.
 
-  Lemma q_le_lim (k : nat) (x : X) (a : A x) : Q k x a ≤ q_lim x a.
-  Proof. exact (growing_le_lim _ _ (fun k => iter_q_step k x a) (q_lim_spec x a) k). Qed.
+  Lemma q_le_lim `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hμ1 : fsum μ = 1) (hη1 : η ≤ step_size γ)
+      (k : nat) (x : X) (a : A x) : Q k x a ≤ (q_lim hμ1 hη1) x a.
+  Proof. exact (growing_le_lim _ _ (fun k => (iter_q_step hμ1 hη1) k x a) (q_lim_spec hμ1 hη1 x a) k). Qed.
 
   (** * 3. The advantages keep the sign of their limits *)
 
-  Lemma adv_lim_spec (x : X) (a : A x) : Un_cv (fun k => Q k x a - V k x) (adv_lim x a).
-  Proof. exact (CV_minus _ _ _ _ (q_lim_spec x a) (value_lim_spec x)). Qed.
+  Lemma adv_lim_spec `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hμ1 : fsum μ = 1) (hη1 : η ≤ step_size γ)
+      (x : X) (a : A x) : Un_cv (fun k => Q k x a - V k x) (adv_lim hμ1 hη1 x a).
+  Proof. exact (CV_minus _ _ _ _ (q_lim_spec hμ1 hη1 x a) (value_lim_spec hμ1 hη1 x)). Qed.
 
   (** A positive limit advantage: eventually the advantage exceeds half of it. *)
-  Theorem adv_eventually_pos (x : X) (a : A x) (h : 0 < adv_lim x a)
-    : merely {T : nat & forall k, (T <= k)%nat -> adv_lim x a / 2 < Q k x a - V k x}.
+  Theorem adv_eventually_pos `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hμ1 : fsum μ = 1) (hη1 : η ≤ step_size γ) (x : X) (a : A x) (h : 0 < (adv_lim hμ1 hη1) x a)
+    : merely {T : nat & forall k, (T <= k)%nat -> (adv_lim hμ1 hη1) x a / 2 < Q k x a - V k x}.
   Proof.
-    refine (Trunc_functor (-1) _ (adv_lim_spec x a _ (Rhalf_pos _ h))). intros [T hT].
+    refine (Trunc_functor (-1) _ (adv_lim_spec hμ1 hη1 x a _ (Rhalf_pos _ h))). intros [T hT].
     exists T. intros k hk. pose proof (fst (Rdist_lt_bounds _ _ _ (hT k hk))) as b.
-    assert (e : adv_lim x a - adv_lim x a / 2 = adv_lim x a / 2).
+    assert (e : adv_lim hμ1 hη1 x a - (adv_lim hμ1 hη1) x a / 2 = (adv_lim hμ1 hη1) x a / 2).
     { cfield_paths. repeat split; positivity. }
     rewrite e in b. exact b.
   Qed.
 
   (** A negative limit advantage: eventually the advantage is below half of it. *)
-  Theorem adv_eventually_neg (x : X) (a : A x) (h : adv_lim x a < 0)
-    : merely {T : nat & forall k, (T <= k)%nat -> Q k x a - V k x < adv_lim x a / 2}.
+  Theorem adv_eventually_neg `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hμ1 : fsum μ = 1) (hη1 : η ≤ step_size γ) (x : X) (a : A x) (h : adv_lim hμ1 hη1 x a < 0)
+    : merely {T : nat & forall k, (T <= k)%nat -> Q k x a - V k x < (adv_lim hμ1 hη1) x a / 2}.
   Proof.
-    assert (h' : 0 < - adv_lim x a) by linarith.
-    refine (Trunc_functor (-1) _ (adv_lim_spec x a _ (Rhalf_pos _ h'))). intros [T hT].
+    assert (h' : 0 < - (adv_lim hμ1 hη1) x a) by linarith.
+    refine (Trunc_functor (-1) _ (adv_lim_spec hμ1 hη1 x a _ (Rhalf_pos _ h'))). intros [T hT].
     exists T. intros k hk. pose proof (snd (Rdist_lt_bounds _ _ _ (hT k hk))) as b.
-    assert (e : adv_lim x a + - adv_lim x a / 2 = adv_lim x a / 2).
+    assert (e : adv_lim hμ1 hη1 x a + - (adv_lim hμ1 hη1) x a / 2 = (adv_lim hμ1 hη1) x a / 2).
     { cfield_paths. repeat split; positivity. }
     rewrite e in b. exact b.
   Qed.
 
   (** * 4. Examples *)
 
-  Example value_start_le_lim (x : X)
-    : pol_value t reward acts (softmax acts ne θ1) γ hγ0 hγ1 x ≤ value_lim x.
-  Proof. exact (value_le_lim 0 x). Qed.
+  Example value_start_le_lim `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hμ1 : fsum μ = 1) (hη1 : η ≤ step_size γ) (x : X)
+    : pol_value t reward acts (softmax acts ne θ1) γ hγ0 hγ1 x ≤ (value_lim hμ1 hη1) x.
+  Proof. exact (value_le_lim hμ1 hη1 0 x). Qed.
 
-  Example adv_lim_unfold (x : X) (a : A x) : adv_lim x a = q_lim x a - value_lim x.
+  Example adv_lim_unfold `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hμ1 : fsum μ = 1) (hη1 : η ≤ step_size γ)
+      (x : X) (a : A x) : adv_lim hμ1 hη1 x a = (q_lim hμ1 hη1) x a - (value_lim hμ1 hη1) x.
   Proof. reflexivity. Qed.
 
 End Limits.
-
-End Classical.

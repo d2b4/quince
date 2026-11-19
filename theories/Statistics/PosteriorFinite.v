@@ -45,14 +45,10 @@ From Quince.Statistics Require Import WaldLocal WaldSample LikelihoodRatio.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Limits of finite sums *)
 
-Lemma sum_fin_cv (m : nat) (u : nat -> Fin m -> R) (l : Fin m -> R)
+Lemma sum_fin_cv `{lem : ExcludedMiddle} `{ua : Univalence}
+    (m : nat) (u : nat -> Fin m -> R) (l : Fin m -> R)
   (h : forall k, Un_cv (fun n => u n k) (l k))
   : Un_cv (fun n => sum_fin m (u n)) (sum_fin m l).
 Proof.
@@ -63,7 +59,8 @@ Proof.
 Qed.
 
 (** A finite sum of convergent sequences converges to the sum of the limits. *)
-Lemma fsum_cv `{Funext} {I : Type} `{Finite I} (u : nat -> I -> R) (l : I -> R)
+Lemma fsum_cv `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{Funext} {I : Type} `{Finite I} (u : nat -> I -> R) (l : I -> R)
   (h : forall i, Un_cv (fun n => u n i) (l i))
   : Un_cv (fun n => fsum (u n)) (fsum l).
 Proof.
@@ -78,17 +75,12 @@ Qed.
 
 Section PosteriorFinite.
 
-  Context {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
-    (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu}
-    {Th : Type} `{Finite Th} (p : Th -> X -> R) (th0 : Th) (hpos : forall th x, 0 < p th x)
-    `{hint : forall th, IsIntegrable mu (p th)} (htot : forall th, integral mu (p th) = 1)
-    {Om : Type} `{Measurable Om} `{!IsSigmaAlgebra Om}
-    (P : (Om -> HProp) -> R) `{!IsProbabilityMeasure P}
-    (Y : nat -> Om -> X) `{hY : forall k, IsMeasurableMap (Y k)}
-    (hind : PairwiseIndependentObs P Y)
-    (hident : forall k, pushforward (Y k) P = pushforward (Y O) P)
-    (hlaw : epushforward (Y O) (pmeasure P) = with_density mu (p th0))
-    (prior : Th -> R) (hprior : forall th, 0 < prior th).
+  Context {X : Type} `{Measurable X} `{!IsSigmaAlgebra X} (mu : (X -> HProp) -> ennreal) {Th : Type}
+    `{Finite Th} (p : Th -> X -> R) (th0 : Th) (hpos : forall th x, 0 < p th x) {Om : Type}
+    `{Measurable Om} `{!IsSigmaAlgebra Om} (P : (Om -> HProp) -> R) (Y : nat -> Om -> X)
+    `{hY : forall k, IsMeasurableMap (Y k)} (hind : PairwiseIndependentObs P Y)
+    (hident : forall k, pushforward (Y k) P = pushforward (Y O) P) (prior : Th -> R)
+    (hprior : forall th, 0 < prior th).
 
   (** The likelihood of the first [n + 1] observations. *)
   Definition lik (th : Th) (n : nat) (w : Om) : R := prod_range (fun k => p th (Y k w)) (S n).
@@ -96,20 +88,22 @@ Section PosteriorFinite.
   Example lik_zero (th : Th) (w : Om) : lik th 0 w = 1 * p th (Y O w) := idpath.
 
   (** The posterior weight of [θ] after [n + 1] observations. *)
-  Definition posterior_fin (th : Th) (n : nat) (w : Om) : R
+  Definition posterior_fin `{lem : ExcludedMiddle} `{ua : Univalence}
+      (th : Th) (n : nat) (w : Om) : R
     := prior th * lik th n w / fsum (fun th' => prior th' * lik th' n w).
 
-  Example posterior_fin_at (th : Th) (n : nat) (w : Om)
+  Example posterior_fin_at `{lem : ExcludedMiddle} `{ua : Univalence} (th : Th) (n : nat) (w : Om)
     : posterior_fin th n w = prior th * lik th n w / fsum (fun th' => prior th' * lik th' n w)
     := idpath.
 
   Local Notation s := (llr_sum p th0 Y).
 
-  Lemma lik_pos (th : Th) (n : nat) (w : Om) : 0 < lik th n w.
+  Lemma lik_pos `{ua : Univalence} (th : Th) (n : nat) (w : Om) : 0 < lik th n w.
   Proof. exact (prod_range_pos _ (fun k => hpos th _) _). Qed.
 
   (** [Lₙ θ = Lₙ θ₀ e^{sₙ θ}]. *)
-  Lemma lik_ratio (th : Th) (n : nat) (w : Om) : lik th n w = lik th0 n w * exp (s th n w).
+  Lemma lik_ratio `{lem : ExcludedMiddle} `{ua : Univalence}
+      (th : Th) (n : nat) (w : Om) : lik th n w = lik th0 n w * exp (s th n w).
   Proof.
     unfold lik, llr_sum. generalize (S n). intro m. induction m as [| m IH].
     - cbn. rewrite exp_0. cring_paths.
@@ -127,7 +121,7 @@ Section PosteriorFinite.
         [rewrite e; reflexivity | unfold llr; cring_paths].
   Qed.
 
-  Lemma llr_sum_self (n : nat) (w : Om) : s th0 n w = 0.
+  Lemma llr_sum_self `{lem : ExcludedMiddle} `{ua : Univalence} (n : nat) (w : Om) : s th0 n w = 0.
   Proof.
     unfold llr_sum. generalize (S n). intro m. induction m as [| m IH]; [reflexivity |].
     change (sum_range ?f (S m)) with (sum_range f m + f m). rewrite IH. unfold llr. cring_paths.
@@ -136,7 +130,8 @@ Section PosteriorFinite.
   (** The denominator, divided by [Lₙ θ₀]. *)
   Local Notation F n w := (fsum (fun th => prior th * exp (s th n w))).
 
-  Lemma posterior_fin_true (n : nat) (w : Om) : posterior_fin th0 n w = prior th0 * / F n w.
+  Lemma posterior_fin_true `{lem : ExcludedMiddle} `{ua : Univalence}
+      (n : nat) (w : Om) : posterior_fin th0 n w = prior th0 * / F n w.
   Proof.
     unfold posterior_fin.
     assert (d : fsum (fun th => prior th * lik th n w) = lik th0 n w * F n w).
@@ -162,7 +157,11 @@ Section PosteriorFinite.
   (** * 3. Consistency *)
 
   (** Off a null event, the posterior weight of the true parameter tends to [1]. *)
-  Theorem posterior_consistent (hid : forall th, th <> th0 -> ~ ae mu (fun x => p th x = p th0 x))
+  Theorem posterior_consistent `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu} `{hint : forall th, IsIntegrable mu (p th)}
+      (htot : forall th, integral mu (p th) = 1) `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+      (hlaw : epushforward (Y O) (pmeasure P) = with_density mu (p th0))
+      (hid : forall th, th <> th0 -> ~ ae mu (fun x => p th x = p th0 x))
     : merely (ae (pmeasure P) (fun w => Un_cv (fun n => posterior_fin th0 n w) 1)).
   Proof.
     pose (Q := fun th w => th <> th0 -> Un_cv (fun n => exp (s th n w)) 0).
@@ -200,5 +199,3 @@ Section PosteriorFinite.
   Qed.
 
 End PosteriorFinite.
-
-End Classical.

@@ -48,11 +48,6 @@ From Quince.Differential Require Import PicardMap PicardBounds VariationalEquati
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section DifferentiableDependence.
 
   Context `{Funext} {n : nat} (a b : R) (hab : a ≤ b).
@@ -60,22 +55,21 @@ Section DifferentiableDependence.
   Local Notation V := (fvec (R := R) n).
   Local Notation nV := (inner_norm (dot (n := n))).
 
-  Context (f : R -> V -> V) (cf : IsContinuousField f) (L : R) (L0 : 0 ≤ L)
-    (hL : forall t y z, a ≤ t -> t ≤ b -> nV (f t y - f t z) ≤ L * nV (y - z))
-    (A : R -> V -> V) (hA : forall t, IsModuleHom (A t)) (cA : IsContinuousField A)
-    (K : R) (K0 : 0 ≤ K) (hK : forall t v, a ≤ t -> t ≤ b -> nV (A t v) ≤ K * nV v)
-    (phi : V -> R -> V) (hphi : forall y, solves_ivp f a b y (phi y)) (x0 : V)
-    (Psi : V -> R -> V) (hPsi : forall v, solves_ivp A a b v (Psi v)).
+  Context (f : R -> V -> V) (L : R) (L0 : 0 ≤ L) (A : R -> V -> V) (hA : forall t, IsModuleHom (A t))
+    (K : R) (K0 : 0 ≤ K) (phi : V -> R -> V) (x0 : V) (Psi : V -> R -> V).
 
   Local Notation E := (exp (of_nat n * L * (b - a))).
 
   (** * 1. The remainder is small *)
 
-  Context (hR : uniformly_linearized f A (phi x0) a b).
-
   Local Notation E2 := (exp (of_nat n * K * (b - a))).
 
-  Theorem dependence_remainder (eps : R) (pe : 0 < eps)
+  Theorem dependence_remainder `{lem : ExcludedMiddle} `{ua : Univalence}
+      (cf : IsContinuousField f)
+      (hL : forall t y z, a ≤ t -> t ≤ b -> nV (f t y - f t z) ≤ L * nV (y - z))
+      (cA : IsContinuousField A) (hK : forall t v, a ≤ t -> t ≤ b -> nV (A t v) ≤ K * nV v)
+      (hphi : forall y, solves_ivp f a b y (phi y)) (hPsi : forall v, solves_ivp A a b v (Psi v))
+      (hR : uniformly_linearized f A (phi x0) a b) (eps : R) (pe : 0 < eps)
     : merely {d : R & prod (0 < d)
         (forall h t, nV h < d -> a ≤ t -> t ≤ b
          -> nV (phi (x0 + h) t - phi x0 t - Psi h t) ≤ eps * nV h)}.
@@ -129,12 +123,17 @@ Section DifferentiableDependence.
   (** The differentiability step of the proof of Teschl's Theorem 2.10 for [k = 1]: [y ↦ φ y t]
       differentiable at [x₀], assuming [uniformly_linearized] and the solutions [φ y], [Ψ v]
       (see the header for what the theorem has that this lacks). *)
-  Theorem differentiable_dependence (t : R) (t1 : a ≤ t) (t2 : t ≤ b)
+  Theorem differentiable_dependence `{lem : ExcludedMiddle} `{ua : Univalence}
+      (cf : IsContinuousField f)
+      (hL : forall t y z, a ≤ t -> t ≤ b -> nV (f t y - f t z) ≤ L * nV (y - z))
+      (cA : IsContinuousField A) (hK : forall t v, a ≤ t -> t ≤ b -> nV (A t v) ≤ K * nV v)
+      (hphi : forall y, solves_ivp f a b y (phi y)) (hPsi : forall v, solves_ivp A a b v (Psi v))
+      (hR : uniformly_linearized f A (phi x0) a b) (t : R) (t1 : a ≤ t) (t2 : t ≤ b)
     : HasDerivativeAt (fun y => phi y t) x0 (fun h => Psi h t).
   Proof.
     pose proof (variational_hom a b hab Psi A hA cA K K0 hK hPsi t t1 t2) as hom.
     apply fderiv_iff_deriv. refine (isboundedlinear_hom _, fun eps pe => _).
-    refine (Trunc_functor (-1) _ (dependence_remainder eps pe)). intros [d [d0 hd]].
+    refine (Trunc_functor (-1) _ (dependence_remainder cf hL cA hK hphi hPsi hR eps pe)). intros [d [d0 hd]].
     exact (d; (d0, fun h hh => hd h t hh t1 t2)).
   Qed.
 
@@ -144,7 +143,8 @@ End DifferentiableDependence.
 
 (** The zero field: [φ y t = y] and [Ψ v t = v], so [y ↦ φ y t] has the identity as its
     derivative. *)
-Example differentiable_dependence_zero `{Funext} {n : nat} (t : R)
+Example differentiable_dependence_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{Funext} {n : nat} (t : R)
   (t1 : 0 ≤ t) (t2 : t ≤ 1)
   : HasDerivativeAt (fun y : fvec (R := R) n => y) 0 (fun h => h).
 Proof.
@@ -152,9 +152,9 @@ Proof.
   { apply path_forall. intro i. change (0 + - 0 = 0 :> R). cring_paths. }
   pose proof (inner_norm_zero (V := fvec (R := R) n) dot) as n0.
   refine (differentiable_dependence 0 1 (Rlt_le_incl _ _ Rlt_0_1) (fun _ _ => 0)
-            iscontinuousfield_zero 0 (Rle_refl 0) _ (fun _ _ => 0) (fun _ => ismodulehom_zero_map)
-            iscontinuousfield_zero 0 (Rle_refl 0) _ (fun y _ => y)
-            (fun y => variational_zero_const 0 1 y) 0 (fun v _ => v)
+            0 (Rle_refl 0) (fun _ _ => 0) (fun _ => ismodulehom_zero_map) 0 (Rle_refl 0)
+            (fun y _ => y) 0 (fun v _ => v) iscontinuousfield_zero _
+            iscontinuousfield_zero _ (fun y => variational_zero_const 0 1 y)
             (fun v => variational_zero_const 0 1 v) _ t t1 t2).
   - intros s y w _ _. rewrite m0, n0.
     assert (q : 0 * inner_norm dot (y - w) = 0) by cring_paths. rewrite q. exact (Rle_refl 0).
@@ -163,5 +163,3 @@ Proof.
   - intros e pe. refine (tr (1; (Rlt_0_1, fun s u _ _ _ => _))). rewrite !m0, n0.
     exact (Rmult_le_pos _ _ (Rlt_le_incl _ _ pe) (inner_norm_nonneg dot _)).
 Qed.
-
-End Classical.

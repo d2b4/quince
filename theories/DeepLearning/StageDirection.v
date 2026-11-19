@@ -44,26 +44,17 @@ From Quince.DeepLearning Require Import LogisticSeparable LossRisk MaxMargin Max
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance isinnerproduct_dot.
 
 (** * 1. Theorem 3's direction *)
 
 Section Theorem3Direction.
 
-  Context `{Funext} `{HasTrChoice 0 nat} {d N : nat}
-    (X : Fin (S N) -> fvec (R := R) d) (sep : IsSeparable X) (eta : R) (heta : 0 < eta)
-    (M mup mum delta : R) (hmup : 0 < mup) (hmum : 0 < mum) (hM0 : 0 ≤ M) (hdelta0 : 0 < delta)
-    (dl : R -> R) (up um : R) (hneg : forall u, dl u < 0)
-    (htp : forall u, up < u -> - dl u ≤ (1 + exp (- (mup * u))) * exp (- u))
-    (htm : forall u, um < u -> (1 - exp (- (mum * u))) * exp (- u) ≤ - dl u)
-    (hupM : up ≤ M) (humM : um ≤ M) (hMm : exp (- (mum * M)) ≤ / 2)
-    (hdelta : forall u, u ≤ M -> delta ≤ - dl u)
-    (L : R) (w0 : fvec (R := R) d) (hL : / L = eta) (hL0 : 0 < L)
+  Context `{Funext} `{HasTrChoice 0 nat} {d N : nat} (X : Fin (S N) -> fvec (R := R) d)
+    (sep : IsSeparable X) (eta : R) (heta : 0 < eta) (M mup mum delta : R) (hmup : 0 < mup)
+    (hmum : 0 < mum) (hM0 : 0 ≤ M) (hdelta0 : 0 < delta) (dl : R -> R) (up um : R)
+    (hneg : forall u, dl u < 0) (hupM : up ≤ M) (humM : um ≤ M)
+    (hdelta : forall u, u ≤ M -> delta ≤ - dl u) (L : R) (w0 : fvec (R := R) d) (hL0 : 0 < L)
     (f : fvec (R := R) d -> R) (hf : IsSmoothVec L f (loss_grad X dl)) (f0 : forall v, 0 ≤ f v).
 
   Local Notation nrm := (inner_norm (dot (n := d))).
@@ -71,7 +62,7 @@ Section Theorem3Direction.
   Local Notation w := (gd_iter L (loss_grad X dl) w0).
 
   (** The first stage's max-margin vector is not [0]. *)
-  Lemma wh0_pos : 0 < nrm wh.
+  Lemma wh0_pos `{lem : ExcludedMiddle} `{ua : Univalence} : 0 < nrm wh.
   Proof.
     rewrite inner_norm_at.
     exact (sqrt_lt_pos _ (max_margin_pos (N := S N) _ (inr tt) _
@@ -80,15 +71,16 @@ Section Theorem3Direction.
 
   (** Theorem 3's direction for every nonempty separable dataset:
       [w(t)/‖w(t)‖ → ŵ/‖ŵ‖]. *)
-  Theorem theorem3_direction (eps : R) (he : 0 < eps)
+  Theorem theorem3_direction `{lem : ExcludedMiddle} `{ua : Univalence}
+      (htp : forall u, up < u -> - dl u ≤ (1 + exp (- (mup * u))) * exp (- u))
+      (htm : forall u, um < u -> (1 - exp (- (mum * u))) * exp (- u) ≤ - dl u)
+      (hMm : exp (- (mum * M)) ≤ / 2) (hL : / L = eta) (eps : R) (he : 0 < eps)
     : merely {T : nat & forall t, (T <= t)%nat ->
         nrm (scalar (/ nrm (w t)) (w t) - scalar (/ nrm wh) wh) < eps}.
   Proof.
     destruct (theorem3_loglog_stop X sep eta heta M mup mum delta hmup hmum hM0 hdelta0 dl up um
-                hneg htp htm hupM humM hMm hdelta L w0 hL hL0 f hf f0) as [A [C [T hT]]].
+                hneg hupM humM hdelta L w0 hL0 f hf f0 htp htm hMm hL) as [A [C [T hT]]].
     exact (direction_of_loglog_residual w wh wh0_pos A C T hT eps he).
   Qed.
 
 End Theorem3Direction.
-
-End Classical.

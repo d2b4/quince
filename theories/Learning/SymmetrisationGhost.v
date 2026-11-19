@@ -95,7 +95,7 @@ Section Ghost.
   Lemma measurable_dev_block (i : nat) : @IsMeasurableMap X R G _ (fun x => emp i m x - riskl i).
   Proof.
     pose proof (issigmaalgebra_generated (block_event z m)) as sG.
-    pose proof (measurable_emp_block z loss mloss m i) as me.
+    pose proof (measurable_emp_block z loss m mloss i) as me.
     exact (@measurable_real_plus _ _ X G sG _ _ me (measurable_real_const (H := G) _)).
   Qed.
 
@@ -136,7 +136,7 @@ Section Ghost.
     apply Rplus_le_compat.
     - assert (e1 : forall x, (C ⊓ preimage h (ray_le 0)) x -> adev i x = - (1 : R) * (emp i m x - riskl i)).
       { intros x [_ l]. unfold adev. rewrite (Rabs_left1 _ l). unfold h. cring_paths. }
-      rewrite (ec_congr P _ _ _ e1), (ec_emp_ghost P z mz hi hl loss mloss hloss m hm _ g1 i).
+      rewrite (ec_congr P _ _ _ e1), (ec_emp_ghost P z mz hi hl loss hloss m hm mloss _ g1 i).
       refine (ec_le P _ m1 _ _ (bd _ n1) ghost_dev_abs _). intros x _.
       assert (q : - (1 : R) * (emp i m x - ghost_risk i m x) = ghost_risk i m x - emp i m x)
         by cring_paths.
@@ -144,7 +144,7 @@ Section Ghost.
     - assert (e2 : forall x, (C ⊓ level_gt h 0) x -> adev i x = 1 * (emp i m x - riskl i)).
       { intros x [_ l]. unfold adev. unfold level_gt, h in l. cbn in l.
         rewrite (Rabs_pos_eq _ (Rlt_le_incl _ _ l)). cring_paths. }
-      rewrite (ec_congr P _ _ _ e2), (ec_emp_ghost P z mz hi hl loss mloss hloss m hm _ g2 i).
+      rewrite (ec_congr P _ _ _ e2), (ec_emp_ghost P z mz hi hl loss hloss m hm mloss _ g2 i).
       refine (ec_le P _ m2 _ _ (bd _ p1) ghost_dev_abs _). intros x _.
       rewrite Rmult_1_l. pose proof (Rle_abs (emp i m x - ghost_risk i m x)) as r.
       rewrite Rabs_minus_sym in r. pose proof (tl x). linarith.

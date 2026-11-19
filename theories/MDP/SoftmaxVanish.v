@@ -67,7 +67,7 @@ Section Vanish.
   Local Notation G k := (grad_sq t reward acts ne γ hγ0 hγ1 μ (th k)).
   Local Notation g k := (softmax_grad t reward acts ne γ hγ0 hγ1 μ (th k)).
   Local Notation d k := (softmax_visits t acts ne γ hγ0 hγ1 μ (th k)).
-  Local Notation Al := (adv_lim t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 η hη0 hη1 θ1).
+  Local Notation Al := (adv_lim t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 η hη0 θ1 hμ1 hη1).
 
   (** * 1. The objective converges and the gradient vanishes *)
 
@@ -126,12 +126,12 @@ Section Vanish.
     destruct (Rle_lt_dec (Al x a) 0) as [h1 | h1].
     - destruct (Rle_lt_dec 0 (Al x a)) as [h2 | h2]; [destruct (h (Rle_antisym _ _ h1 h2)) |].
       refine (Trunc_functor (-1) _ (adv_eventually_neg t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0
-                                      hμ1 η hη0 hη1 θ1 x a h2)).
+                                      η hη0 θ1 hμ1 hη1 x a h2)).
       intros [T hT]. exists T. intros k hk. pose proof (hT k hk) as b.
       assert (hn : Q k x a - V k x < 0) by linarith.
       rewrite (Rabs_left _ h2), (Rabs_left _ hn). linarith.
     - refine (Trunc_functor (-1) _ (adv_eventually_pos t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0
-                                      hμ1 η hη0 hη1 θ1 x a h1)).
+                                      η hη0 θ1 hμ1 hη1 x a h1)).
       intros [T hT]. exists T. intros k hk. pose proof (hT k hk) as b.
       rewrite (Rabs_pos_eq _ (Rlt_le_incl _ _ h1)).
       rewrite (Rabs_pos_eq _ (Rlt_le_incl _ _ (Rlt_trans _ _ _ (Rhalf_pos _ h1) b))). exact b.
@@ -151,7 +151,7 @@ Section Vanish.
     pose proof (hT k (leq_trans (leq_nat_max_r N T) hk)) as b2.
     rewrite Rdist_0_r in b |- *.
     pose proof (softmax_nonneg acts ne (th k) x a) as hp.
-    pose proof (fst (visits_bounds t acts ne γ hγ0 hγ1 μ hμ0 hμ1 (th k) x)) as hd.
+    pose proof (fst (visits_bounds t acts ne γ hγ0 hγ1 μ hμ0 (th k) hμ1 x)) as hd.
     assert (e : Rabs (g k x a) = d k x * (p k x a * Rabs (Q k x a - V k x))).
     { unfold softmax_grad. rewrite Rabs_mult, (Rabs_pos_eq _ hd), Rabs_mult, (Rabs_pos_eq _ hp).
       reflexivity. }

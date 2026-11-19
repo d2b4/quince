@@ -161,7 +161,7 @@ Section PluginQIterates.
     refine (complement (budget_event (level δ)); (_, _, _)).
     - exact (measurable_compl _ (measurable_opt_union_event P inh t reward γ hγ0 hγ1 n Y hYm
                                    hYe ρ _ _ _ _)).
-    - exact (prob_good_budget P inh t reward γ hγ0 hγ1 n Y hYm hYi hYe ρ hρ0 hρ δ hδ0 hδ1 s0).
+    - exact (prob_good_budget P inh t reward γ hγ0 hγ1 n Y ρ hρ0 hYm hYi hYe hρ δ hδ0 hδ1 s0).
     - intros ω hω s a.
       pose proof (opt_q_close inh t (plugin n Y ω) reward γ hγ0 hγ1 ε ε
                     (plugin_opt_value_eps inh t reward γ hγ0 hγ1 n Y ρ hρ0 hρ

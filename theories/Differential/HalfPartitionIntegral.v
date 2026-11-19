@@ -222,8 +222,8 @@ Section HalfPartitionIntegral.
     rewrite (hform_mult_comm f g w).
     refine (half_chart_integral_transition Uc phi psi Vc _
               (ishalfform_mult Uc phi psi Vc g _ (ishalfform_mult Uc phi psi Vc f w hw))
-              (issmoothhalfform_mult psi Vc g (fst (fst hg)) _
-                 (issmoothhalfform_mult psi Vc f (fst (fst hf)) w hs)) i j _ ho).
+              i j _ (issmoothhalfform_mult psi Vc g (fst (fst hg)) _
+                 (issmoothhalfform_mult psi Vc f (fst (fst hf)) w hs)) ho).
     pose proof (snd hf) as bf. pose proof (snd hg) as bg. strip_truncations.
     destruct bf as [C [[_ sC] hC]], bg as [D [[_ sD] hD]].
     intros k y _ np v. change (g (psi k y) * (f (psi k y) * w k y v) = 0).
@@ -262,7 +262,7 @@ Section HalfPartitionIntegral.
     - refine (list_sum_map_ext _ _ t (fun b ib => _)).
       refine (half_chart_integral_transition Uc phi psi Vc _
                 (ishalfform_mult Uc phi psi Vc _ w hw)
-                (issmoothhalfform_mult psi Vc _ (fst (fst (fst ht b ib))) w hs) _ i _ ho).
+                _ i _ (issmoothhalfform_mult psi Vc _ (fst (fst (fst ht b ib))) w hs) ho).
       pose proof (snd (fst ht b ib)) as bb. strip_truncations. destruct bb as [C [[_ sC] hC]].
       intros k y vy np v. change (snd b (psi k y) * w k y v = 0).
       destruct (LEM (Uc (fst b) (psi k y)) _) as [ub | nb].

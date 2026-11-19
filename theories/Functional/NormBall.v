@@ -34,54 +34,57 @@ From Quince.Functional Require Import Normed NormedInstances.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The closed ball *)
 
-Definition cball_pred {E : Type} `{Plus E, Neg E} (nE : E -> R) (x0 : E) (r : R) : E -> HProp
+Definition cball_pred `{ua : Univalence}
+    {E : Type} `{Plus E, Neg E} (nE : E -> R) (x0 : E) (r : R) : E -> HProp
   := closed_ball (norm_dist nE) x0 r.
 
-Definition cball {E : Type} `{Plus E, Neg E} (nE : E -> R) (x0 : E) (r : R) : Type
+Definition cball `{ua : Univalence}
+    {E : Type} `{Plus E, Neg E} (nE : E -> R) (x0 : E) (r : R) : Type
   := {x : E & cball_pred nE x0 r x}.
 
-Definition cball_dist {E : Type} `{Plus E, Neg E} (nE : E -> R) (x0 : E) (r : R)
+Definition cball_dist `{ua : Univalence} {E : Type} `{Plus E, Neg E} (nE : E -> R) (x0 : E) (r : R)
   : cball nE x0 r -> cball nE x0 r -> R
   := sub_dist (norm_dist nE) (cball_pred nE x0 r).
 
 Section NormBall.
 
-  Context {E : Type} `{Plus E, Zero E, Neg E, Scalar R E} (nE : E -> R) `{!IsNormed E nE}.
+  Context {E : Type} `{Plus E} `{Zero E} `{Neg E} `{Scalar R E} (nE : E -> R).
 
-  Global Instance ismetric_cball (x0 : E) (r : R) : IsMetric (cball_dist nE x0 r)
+  Global Instance ismetric_cball `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsNormed0 : !IsNormed E nE} (x0 : E) (r : R) : IsMetric (cball_dist nE x0 r)
     := ismetric_sub_dist (norm_dist nE) (cball_pred nE x0 r).
 
   (** Membership read with the difference the other way round, as
       [nE (x - x0) ≤ r]. *)
-  Lemma cball_pred_iff (x0 : E) (r : R) (x : E) : cball_pred nE x0 r x <-> nE (x - x0) ≤ r.
+  Lemma cball_pred_iff `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsNormed0 : !IsNormed E nE}
+      (x0 : E) (r : R) (x : E) : cball_pred nE x0 r x <-> nE (x - x0) ≤ r.
   Proof.
     change (nE (x0 - x) ≤ r <-> nE (x - x0) ≤ r).
     rewrite (normed_minus_sym Rabs nE x0 x). exact (idmap, idmap).
   Qed.
 
   (** The centre is in the ball when [0 ≤ r]. *)
-  Definition cball_center (x0 : E) (r : R) (pr : 0 ≤ r) : cball nE x0 r
+  Definition cball_center `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsNormed0 : !IsNormed E nE} (x0 : E) (r : R) (pr : 0 ≤ r) : cball nE x0 r
     := (x0; closed_ball_center (norm_dist nE) x0 r pr).
 
   #[local] Instance open_E : Open E := open_metric (norm_dist nE).
 
-  Lemma cball_lim (x0 : E) (r : R) (u : nat -> E) (hu : forall n, cball_pred nE x0 r (u n))
+  Lemma cball_lim `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsNormed0 : !IsNormed E nE}
+      (x0 : E) (r : R) (u : nat -> E) (hu : forall n, cball_pred nE x0 r (u n))
     (y : E) (l : is_lim u eventually y)
     : cball_pred nE x0 r y.
   Proof. exact (dist_le_of_lim (norm_dist nE) u y x0 l O r (fun n _ => hu n)). Qed.
 
   (** * 2. Completeness *)
 
-  Context `{!IsBanach E nE}.
-
-  Global Instance iscomplete_cball (x0 : E) (r : R) : IsComplete (cball_dist nE x0 r).
+  Global Instance iscomplete_cball `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsNormed0 : !IsNormed E nE} `{IsBanach0 : !IsBanach E nE}
+      (x0 : E) (r : R) : IsComplete (cball_dist nE x0 r).
   Proof.
     intros u cu.
     refine (Trunc_functor (-1) _ (banach_complete (fun n => (u n).1) cu)). intros [y l].
@@ -94,14 +97,15 @@ End NormBall.
 
 (** * 3. Examples *)
 
-Example cball_pred_at (x0 r x : R) : cball_pred Rabs x0 r x = Build_HProp (Rabs (x0 - x) ≤ r)
+Example cball_pred_at `{lem : ExcludedMiddle} `{ua : Univalence}
+    (x0 r x : R) : cball_pred Rabs x0 r x = Build_HProp (Rabs (x0 - x) ≤ r)
   := idpath.
 
-Example cball_dist_at (x0 x y : R) (r : R) (hx : Rabs (x0 - x) ≤ r) (hy : Rabs (x0 - y) ≤ r)
+Example cball_dist_at `{lem : ExcludedMiddle} `{ua : Univalence}
+    (x0 x y : R) (r : R) (hx : Rabs (x0 - x) ≤ r) (hy : Rabs (x0 - y) ≤ r)
   : cball_dist Rabs x0 r (x; hx) (y; hy) = Rabs (x - y)
   := idpath.
 
-Example cball_center_at (x0 r : R) (pr : 0 ≤ r) : (cball_center Rabs x0 r pr).1 = x0
+Example cball_center_at `{lem : ExcludedMiddle} `{ua : Univalence}
+    (x0 r : R) (pr : 0 ≤ r) : (cball_center Rabs x0 r pr).1 = x0
   := idpath.
-
-End Classical.

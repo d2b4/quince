@@ -59,15 +59,11 @@ From Quince.MDP Require Import Pmf PmfExpectation PmfSelect QValues
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 
 (** The square in the moment bound is at least 1. *)
-Lemma one_le_square (v : R) (hv : 0 ≤ v) : 1 ≤ (1 + v) * (1 + v).
+Lemma one_le_square `{lem : ExcludedMiddle} `{ua : Univalence}
+    (v : R) (hv : 0 ≤ v) : 1 ≤ (1 + v) * (1 + v).
 Proof.
   assert (q : (1 + v) * (1 + v) = 1 + (v + v) + v * v) by cring_paths.
   rewrite q. pose proof (Rle_0_sqr v). linarith.
@@ -80,21 +76,12 @@ Section Converge.
   Context `{HasTrChoice 0 nat} {X : Type} `{Finite X} {A : X -> Type}
     `{forall s, Finite (A s)} (inh : forall s, merely (A s)) (t : forall s, A s -> Pmf X)
     (reward : forall s, A s -> X -> R) (γ : R).
-  Context {Ω : Type} `{IsSigmaAlgebra Ω} (P : (Ω -> HProp) -> R) `{!IsProbabilityMeasure P}
-    (F : nat -> (Ω -> HProp) -> Type) `{!IsFiltration F}
-    (ns : nat -> {s : X & A s} -> Ω -> X) (alpha : nat -> {s : X & A s} -> Ω -> R) (Q0 : {s : X & A s} -> R)
-    (hns : forall k sa x, F (S k) (fun z => Build_HProp (ns k sa z = x)))
-    (ma : forall sa, IsAdapted F (fun k => alpha k sa))
-    (hind : forall k sa x U, F k U -> P (U ⊓ (fun z => Build_HProp (ns k sa z = x)))
-                                     = P U * P (fun z => Build_HProp (ns k sa z = x)))
-    (hdist : forall k sa x, P (fun z => Build_HProp (ns k sa z = x))
-                            = pmf_expect (t sa.1 sa.2) (fun y => point_ind y x))
-    (Rm B : R) (hγ : 0 ≤ γ) (hγ1 : γ < 1) (hR : forall s a x, Rabs (reward s a x) ≤ Rm)
-    (hQ0 : forall sa, Rabs (Q0 sa) ≤ B) (hB : Rm + γ * B ≤ B)
-    (ha : forall k sa z, (0 ≤ alpha k sa z) * (alpha k sa z ≤ 1))
-    (hdiv : ae (pmeasure P) (fun z => forall sa, cv_infty (sum_range (fun k => alpha k sa z)))).
-  Context {n : nat} (e : {s : X & A s} <~> Fin n)
-    (Qs : {s : X & A s} -> R) (hQs : bellman_q inh t reward γ Qs = Qs).
+  Context {Ω : Type} `{IsSigmaAlgebra Ω} (P : (Ω -> HProp) -> R) (F : nat -> (Ω -> HProp) -> Type)
+    `{!IsFiltration F} (ns : nat -> {s : X & A s} -> Ω -> X)
+    (alpha : nat -> {s : X & A s} -> Ω -> R) (Q0 : {s : X & A s} -> R) (Rm B : R) (hγ : 0 ≤ γ)
+    (hγ1 : γ < 1) (hB : Rm + γ * B ≤ B)
+    (ha : forall k sa z, (0 ≤ alpha k sa z) * (alpha k sa z ≤ 1)).
+  Context {n : nat} (e : {s : X & A s} <~> Fin n) (Qs : {s : X & A s} -> R).
 
   Local Notation Q k z := (fun sa' => qlearn inh reward γ ns alpha Q0 k sa' z).
   (** The error, the step sizes, the noise and the drift, as coordinates over [Fin n]. *)
@@ -104,12 +91,13 @@ Section Converge.
   Local Notation Fq := (fun k i z => bellman_q inh t reward γ (Q k z) (e^-1 i) - Qs (e^-1 i)).
   Local Notation Am := ((B + B) * (B + B)).
 
-  Lemma qerr_rec (k : nat) (i : Fin n) (z : Ω)
+  Lemma qerr_rec `{lem : ExcludedMiddle} `{ua : Univalence} (k : nat) (i : Fin n) (z : Ω)
     : xq (S k) i z = (1 - aq k i z) * xq k i z + aq k i z * (Fq k i z + wq k i z).
   Proof. cbn beta. unfold qnoise. simpl qlearn. cring_paths. Qed.
 
   (** The distance of [Qₖ] from [Q*] is the maximum norm of the error. *)
-  Lemma sup_dist_vmax (k : nat) (z : Ω) : sup_dist (Q k z) Qs = vmax_abs n (fun j => xq k j z).
+  Lemma sup_dist_vmax `{lem : ExcludedMiddle} `{ua : Univalence}
+      (k : nat) (z : Ω) : sup_dist (Q k z) Qs = vmax_abs n (fun j => xq k j z).
   Proof.
     apply Rle_antisym.
     - apply sup_dist_le; [exact (vmax_abs_nonneg n _) |]. intros sa.
@@ -119,7 +107,8 @@ Section Converge.
       exact (coord_le_sup_dist (Q k z) Qs (e^-1 j)).
   Qed.
 
-  Lemma drift_le (k : nat) (i : Fin n) (z : Ω)
+  Lemma drift_le `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hQs : bellman_q inh t reward γ Qs = Qs) (k : nat) (i : Fin n) (z : Ω)
     : Rabs (Fq k i z) ≤ (1 + γ) / 2 * vmax_abs n (fun j => xq k j z).
   Proof.
     cbn beta. rewrite <- (ap10 hQs (e^-1 i)).
@@ -134,7 +123,9 @@ Section Converge.
 
   (** * 2. The hypotheses of the theorem *)
 
-  Lemma qerr_bounded (z : Ω) : merely {c : R & forall k i, Rabs (xq k i z) ≤ c}.
+  Lemma qerr_bounded `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hR : forall s a x, Rabs (reward s a x) ≤ Rm) (hQ0 : forall sa, Rabs (Q0 sa) ≤ B)
+      (z : Ω) : merely {c : R & forall k i, Rabs (xq k i z) ≤ c}.
   Proof.
     refine (tr (B + vmax_abs n (fun j => Qs (e^-1 j)); fun k i => _)).
     pose proof (qlearn_abs_le inh reward γ ns alpha Q0 Rm B hγ hR hQ0 hB ha k (e^-1 i) z) as h1.
@@ -143,7 +134,16 @@ Section Converge.
     apply Rabs_le; linarith.
   Qed.
 
-  Lemma qerr_moment (k : nat) (i : Fin n)
+  Lemma qerr_moment `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+      (hns : forall k sa x, F (S k) (fun z => Build_HProp (ns k sa z = x)))
+      (ma : forall sa, IsAdapted F (fun k => alpha k sa))
+      (hind : forall k sa x U, F k U -> P (U ⊓ (fun z => Build_HProp (ns k sa z = x)))
+                                     = P U * P (fun z => Build_HProp (ns k sa z = x)))
+      (hdist : forall k sa x, P (fun z => Build_HProp (ns k sa z = x))
+                            = pmf_expect (t sa.1 sa.2) (fun y => point_ind y x))
+      (hR : forall s a x, Rabs (reward s a x) ≤ Rm) (hQ0 : forall sa, Rabs (Q0 sa) ≤ B)
+      (k : nat) (i : Fin n)
     : {h : Ω -> ennreal
        & prod (is_cond_exp_pos (pmeasure P) (F k) (fun z => of_real (wq k i z * wq k i z)) h)
            (ae (pmeasure P) (fun z => h z ≤ of_real
@@ -161,7 +161,8 @@ Section Converge.
   (** * 3. Convergence *)
 
   (** The iterates tend to [Q*] once the error tends to 0. *)
-  Lemma qlearn_cv_of_err (h : ae (pmeasure P) (fun z => forall i, Un_cv (fun k => xq k i z) 0))
+  Lemma qlearn_cv_of_err `{lem : ExcludedMiddle} `{ua : Univalence}
+      (h : ae (pmeasure P) (fun z => forall i, Un_cv (fun k => xq k i z) 0))
     : ae (pmeasure P) (fun z => forall sa, Un_cv (fun k => qlearn inh reward γ ns alpha Q0 k sa z) (Qs sa)).
   Proof.
     refine (ae_mono _ _ _ (fun z hz sa => _) h).
@@ -170,31 +171,52 @@ Section Converge.
     cring_paths.
   Qed.
 
-  Lemma factor_pos : 0 < (1 + γ) / 2.
+  Lemma factor_pos `{lem : ExcludedMiddle} `{ua : Univalence} : 0 < (1 + γ) / 2.
   Proof. linarith. Qed.
 
-  Lemma factor_lt_1 : (1 + γ) / 2 < 1.
+  Lemma factor_lt_1 `{lem : ExcludedMiddle} `{ua : Univalence} : (1 + γ) / 2 < 1.
   Proof. linarith. Qed.
 
-  Lemma qerr0_measurable (i : Fin n) : @IsMeasurableMap Ω R (F 0%nat) _ (xq 0%nat i).
+  Lemma qerr0_measurable `{lem : ExcludedMiddle} `{ua : Univalence}
+      (i : Fin n) : @IsMeasurableMap Ω R (F 0%nat) _ (xq 0%nat i).
   Proof. exact (measurable_real_const (H := F 0%nat) (Q0 (e^-1 i) - Qs (e^-1 i))). Qed.
 
-  Lemma drift_measurable (k : nat) (i : Fin n) : @IsMeasurableMap Ω R (F (S k)) _ (Fq k i).
+  Lemma drift_measurable `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hns : forall k sa x, F (S k) (fun z => Build_HProp (ns k sa z = x)))
+      (ma : forall sa, IsAdapted F (fun k => alpha k sa))
+      (k : nat) (i : Fin n) : @IsMeasurableMap Ω R (F (S k)) _ (Fq k i).
   Proof.
     pose proof (measurable_filtration_le F k (S k) (leq_succ_r (leq_refl k)) _
                   (bellman_measurable inh t reward γ F ns alpha Q0 hns ma k (e^-1 i))) as m.
     exact (@measurable_real_plus _ _ Ω (F (S k)) _ _ _ m (measurable_real_const (H := F (S k)) (- Qs (e^-1 i)))).
   Qed.
 
-  Lemma steps_diverge : ae (pmeasure P) (fun z => forall i, cv_infty (sum_range (fun k => aq k i z))).
+  Lemma steps_diverge `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hdiv : ae (pmeasure P) (fun z => forall sa, cv_infty (sum_range (fun k => alpha k sa z))))
+      : ae (pmeasure P) (fun z => forall i, cv_infty (sum_range (fun k => aq k i z))).
   Proof. exact (ae_mono _ _ (fun z => forall i, cv_infty (sum_range (fun k => aq k i z))) (fun z h i => h (e^-1 i)) hdiv). Qed.
 
-  #[local] Instance islp_wq (k : nat) (i : Fin n) : IsLp (pmeasure P) 2 (wq k i)
+  #[local] Instance islp_wq `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+      (hns : forall k sa x, F (S k) (fun z => Build_HProp (ns k sa z = x)))
+      (ma : forall sa, IsAdapted F (fun k => alpha k sa))
+      (hR : forall s a x, Rabs (reward s a x) ≤ Rm) (hQ0 : forall sa, Rabs (Q0 sa) ≤ B)
+      (k : nat) (i : Fin n) : IsLp (pmeasure P) 2 (wq k i)
     := islp_qnoise inh t reward γ P F ns alpha Q0 hns ma Rm B hγ hR hQ0 hB ha k (e^-1 i).
 
   (** Q-learning converges to [Q*] when the tails of [Σ αₜ(s, a)²] from one [N] on are bounded
       almost surely, by [MDP/JaakkolaBounded] applied to the error. *)
-  Theorem qlearn_converges_tails (eps : R) (N : nat)
+  Theorem qlearn_converges_tails `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+      (hns : forall k sa x, F (S k) (fun z => Build_HProp (ns k sa z = x)))
+      (ma : forall sa, IsAdapted F (fun k => alpha k sa))
+      (hind : forall k sa x U, F k U -> P (U ⊓ (fun z => Build_HProp (ns k sa z = x)))
+                                     = P U * P (fun z => Build_HProp (ns k sa z = x)))
+      (hdist : forall k sa x, P (fun z => Build_HProp (ns k sa z = x))
+                            = pmf_expect (t sa.1 sa.2) (fun y => point_ind y x))
+      (hR : forall s a x, Rabs (reward s a x) ≤ Rm) (hQ0 : forall sa, Rabs (Q0 sa) ≤ B)
+      (hdiv : ae (pmeasure P) (fun z => forall sa, cv_infty (sum_range (fun k => alpha k sa z))))
+      (hQs : bellman_q inh t reward γ Qs = Qs) (eps : R) (N : nat)
     (hT : forall sa, ae (pmeasure P) (fun z => forall M, sum_range (fun k => alpha (N + k)%nat sa z
                                                                            * alpha (N + k)%nat sa z) M ≤ eps))
     : ae (pmeasure P) (fun z => forall sa, Un_cv (fun k => qlearn inh reward γ ns alpha Q0 k sa z) (Qs sa)).
@@ -206,29 +228,49 @@ Section Converge.
        (fun k i z => bellman_q inh t reward γ (fun sa' => qlearn inh reward γ ns alpha Q0 k sa' z) (e^-1 i)
                      - Qs (e^-1 i))
        ((1 + γ) / 2) ((B + B) * (B + B)) factor_pos factor_lt_1 (Rle_0_sqr _)
-       qerr0_measurable (fun i => ma (e^-1 i)) (fun i => ma (e^-1 i)) drift_measurable
-       (fun k i => qnoise_measurable inh t reward γ F ns alpha Q0 hns ma k (e^-1 i))
-       (ae_of_all _ _ (fun z k i => ha k (e^-1 i) z)) (ae_of_all _ _ (fun z k i => fst (ha k (e^-1 i) z)))
-       (ae_of_all _ _ (fun z k i => Rle_refl _)) steps_diverge
-       (fun k i => qnoise_cond_exp inh t reward γ P F ns alpha Q0 hns ma hind hdist Rm B hγ hR hQ0 hB ha k (e^-1 i))
-       qerr_moment (ae_of_all _ _ (fun z k i => drift_le k i z)) (ae_of_all _ _ qerr_bounded) qerr_rec
+       qerr_rec qerr0_measurable (fun i => ma (e^-1 i)) (fun i => ma (e^-1 i))
+       (drift_measurable hns ma)
+       (fun k i => qnoise_measurable inh t reward γ F ns alpha Q0 hns ma k (e^-1 i)) (ae_of_all _ _ (fun z k i => ha k (e^-1 i) z))
+       (ae_of_all _ _ (fun z k i => fst (ha k (e^-1 i) z))) (ae_of_all _ _ (fun z k i => Rle_refl _))
+       (steps_diverge hdiv)
+       (fun k i => qnoise_cond_exp inh t reward γ P F ns alpha Q0 hns ma hind hdist Rm B hγ hR hQ0 hB ha k (e^-1 i)) (qerr_moment hns ma hind hdist hR hQ0) (ae_of_all _ _ (fun z k i => (drift_le hQs) k i z)) (ae_of_all _ _ (qerr_bounded hR hQ0))
        eps N (fun i => hT (e^-1 i))).
   Qed.
 
   (** The same when [Σ αₜ(s, a)²] is bounded almost surely: its tails from 0. *)
-  Theorem qlearn_converges (Cb : R)
+  Theorem qlearn_converges `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+      (hns : forall k sa x, F (S k) (fun z => Build_HProp (ns k sa z = x)))
+      (ma : forall sa, IsAdapted F (fun k => alpha k sa))
+      (hind : forall k sa x U, F k U -> P (U ⊓ (fun z => Build_HProp (ns k sa z = x)))
+                                     = P U * P (fun z => Build_HProp (ns k sa z = x)))
+      (hdist : forall k sa x, P (fun z => Build_HProp (ns k sa z = x))
+                            = pmf_expect (t sa.1 sa.2) (fun y => point_ind y x))
+      (hR : forall s a x, Rabs (reward s a x) ≤ Rm) (hQ0 : forall sa, Rabs (Q0 sa) ≤ B)
+      (hdiv : ae (pmeasure P) (fun z => forall sa, cv_infty (sum_range (fun k => alpha k sa z))))
+      (hQs : bellman_q inh t reward γ Qs = Qs) (Cb : R)
     (hC : forall sa, ae (pmeasure P) (fun z => forall N, sum_range (fun k => alpha k sa z * alpha k sa z) N ≤ Cb))
     : ae (pmeasure P) (fun z => forall sa, Un_cv (fun k => qlearn inh reward γ ns alpha Q0 k sa z) (Qs sa)).
-  Proof. exact (qlearn_converges_tails Cb 0%nat hC). Qed.
+  Proof. exact (qlearn_converges_tails hns ma hind hdist hR hQ0 hdiv hQs Cb 0%nat hC). Qed.
 
   (** Upstream's form: the sums of [αₜ(s, a)²] converge uniformly almost everywhere. *)
-  Theorem qlearn_converges_uniformly (L : {s : X & A s} -> Ω -> R)
+  Theorem qlearn_converges_uniformly `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+      (hns : forall k sa x, F (S k) (fun z => Build_HProp (ns k sa z = x)))
+      (ma : forall sa, IsAdapted F (fun k => alpha k sa))
+      (hind : forall k sa x U, F k U -> P (U ⊓ (fun z => Build_HProp (ns k sa z = x)))
+                                     = P U * P (fun z => Build_HProp (ns k sa z = x)))
+      (hdist : forall k sa x, P (fun z => Build_HProp (ns k sa z = x))
+                            = pmf_expect (t sa.1 sa.2) (fun y => point_ind y x))
+      (hR : forall s a x, Rabs (reward s a x) ≤ Rm) (hQ0 : forall sa, Rabs (Q0 sa) ≤ B)
+      (hdiv : ae (pmeasure P) (fun z => forall sa, cv_infty (sum_range (fun k => alpha k sa z))))
+      (hQs : bellman_q inh t reward γ Qs = Qs) (L : {s : X & A s} -> Ω -> R)
     (hU : forall sa, uniform_ae_cv (pmeasure P) (fun m z => sum_range (fun k => alpha k sa z * alpha k sa z) m) (L sa))
     : ae (pmeasure P) (fun z => forall sa, Un_cv (fun k => qlearn inh reward γ ns alpha Q0 k sa z) (Qs sa)).
   Proof.
     pose (u sa := uniform_ae_tail_le (pmeasure P) (fun k z => alpha k sa z) (L sa) (hU sa)).
     set (N := (fin_nat_bound n (fun i => (u (e^-1 i)).1)).1).
-    refine (qlearn_converges_tails 1 N (fun sa => _)).
+    refine (qlearn_converges_tails hns ma hind hdist hR hQ0 hdiv hQs 1 N (fun sa => _)).
     assert (hN : ((u sa).1 <= N)%nat).
     { pose proof ((fin_nat_bound n (fun i => (u (e^-1 i)).1)).2 (e sa)) as l. cbn beta in l.
       rewrite (eissect e sa) in l. exact l. }
@@ -241,11 +283,9 @@ End Converge.
 (** * 4. Examples *)
 
 (** For [γ = 0] the drift is bounded by half the error, the factor [(1 + γ)/2] being [1/2]. *)
-Example factor_at_zero : (1 + 0) / 2 = / 2 :> R.
+Example factor_at_zero `{lem : ExcludedMiddle} `{ua : Univalence} : (1 + 0) / 2 = / 2 :> R.
 Proof. cring_paths. Qed.
 
 (** The square [(1 + v)²] of the moment bound is at least 1, here at [v = 0]. *)
-Example one_le_square_zero : (1 : R) ≤ (1 + 0) * (1 + 0)
+Example one_le_square_zero `{lem : ExcludedMiddle} `{ua : Univalence} : (1 : R) ≤ (1 + 0) * (1 + 0)
   := one_le_square 0 (Rle_refl 0).
-
-End Classical.

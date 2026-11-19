@@ -58,18 +58,13 @@ From Quince.Statistics Require Import Affinity.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 
 (** * 1. Upper semicontinuity through [ln] *)
 
 (** Continuity of [ln] at [y > 0], one-sided: [ln (y + η) < ln y + ε]
     for some [η > 0]. *)
-Lemma ln_shift_lt (y eps : R) (hy : 0 < y) (he : 0 < eps)
+Lemma ln_shift_lt `{lem : ExcludedMiddle} `{ua : Univalence} (y eps : R) (hy : 0 < y) (he : 0 < eps)
   : merely {eta : R & prod (0 < eta) (ln (y + eta) < ln y + eps)}.
 Proof.
   pose proof (continuity_ln y hy eps he) as k. unfold near in k. strip_truncations.
@@ -82,30 +77,30 @@ Qed.
 
 Section WaldLocal.
 
-  Context {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
-    (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu}
-    {Th : Type} (dTh : Th -> Th -> R) (p : Th -> X -> R) (th0 : Th)
-    (hpos : forall th x, 0 < p th x)
-    `{hint : forall th, IsIntegrable mu (p th)}
-    (htot : forall th, integral mu (p th) = 1).
+  Context {X : Type} `{Measurable X} `{!IsSigmaAlgebra X} (mu : (X -> HProp) -> ennreal) {Th : Type}
+    (dTh : Th -> Th -> R) (p : Th -> X -> R) (th0 : Th) (hpos : forall th x, 0 < p th x).
 
   (** * 2. Local suprema *)
 
   (** The log-likelihood ratio [ln p(x, θ) - ln p(x, θ₀)]. *)
-  Definition llr (th : Th) (x : X) : R := ln (p th x) - ln (p th0 x).
+  Definition llr `{lem : ExcludedMiddle} `{ua : Univalence}
+      (th : Th) (x : X) : R := ln (p th x) - ln (p th0 x).
 
   (** [s x] is the least upper bound of [llr θ' x] over [d(θ, θ') < ρ]. *)
-  Definition IsLocalSup (th : Th) (rho : R) (s : X -> R) : Type
+  Definition IsLocalSup `{lem : ExcludedMiddle} `{ua : Univalence}
+      (th : Th) (rho : R) (s : X -> R) : Type
     := prod (forall x th', dTh th th' < rho -> llr th' x ≤ s x)
             (forall x b, (forall th', dTh th th' < rho -> llr th' x ≤ b) -> s x ≤ b).
 
   Context (th : Th) (hself : dTh th th = 0)
     (husc : forall x eps, 0 < eps -> merely {delta : R & prod (0 < delta)
                (forall th', dTh th th' < delta -> p th' x < p th x + eps)})
-    (psi : nat -> X -> R) (hsup : forall n, IsLocalSup th (/ INR (S n)) (psi n)).
+    (psi : nat -> X -> R).
 
   (** As the balls shrink, the local suprema converge to [llr θ]. *)
-  Lemma local_sup_cv (x : X) : Un_cv (fun n => psi n x) (llr th x).
+  Lemma local_sup_cv `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hsup : forall n, IsLocalSup th (/ INR (S n)) (psi n))
+      (x : X) : Un_cv (fun n => psi n x) (llr th x).
   Proof.
     intros eps he. assert (e2 : 0 < eps / 2) by linarith.
     pose proof (ln_shift_lt (p th x) (eps / 2) (hpos th x) e2) as k.
@@ -122,7 +117,9 @@ Section WaldLocal.
   Qed.
 
   (** [|max(ln c, ψ n) p θ₀| ≤ |F p θ₀| + |ln c| p θ₀], as [ψ n ≤ F]. *)
-  Lemma truncated_sup_bound (c : R) (F : X -> R) (hF : forall x th', llr th' x ≤ F x)
+  Lemma truncated_sup_bound `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hsup : forall n, IsLocalSup th (/ INR (S n)) (psi n))
+      (c : R) (F : X -> R) (hF : forall x th', llr th' x ≤ F x)
     : forall n x, Rabs (Rmax (ln c) (psi n x) * p th0 x)
                   ≤ Rabs (F x * p th0 x) + Rabs (ln c) * p th0 x.
   Proof.
@@ -140,19 +137,25 @@ Section WaldLocal.
     rewrite e in k. exact k.
   Qed.
 
-  Lemma truncated_sup_integrable (c : R) (F : X -> R) (hF : forall x th', llr th' x ≤ F x)
+  Lemma truncated_sup_integrable `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu} `{hint : forall th, IsIntegrable mu (p th)}
+      (hsup : forall n, IsLocalSup th (/ INR (S n)) (psi n))
+      (c : R) (F : X -> R) (hF : forall x th', llr th' x ≤ F x)
     `{!IsIntegrable mu (fun x => F x * p th0 x)} `{hpsi : forall n, IsMeasurableMap (psi n)}
     (n : nat) : IsIntegrable mu (fun x => Rmax (ln c) (psi n x) * p th0 x).
   Proof.
     pose proof (@integrable_measurable _ _ _ _ mu (p th0) _) as m0.
     exact (integrable_dominated_seq mu (fun n x => Rmax (ln c) (psi n x) * p th0 x) _
              (fun x => Rabs (F x * p th0 x) + Rabs (ln c) * p th0 x)
-             (truncated_sup_bound c F hF) n).
+             (truncated_sup_bound hsup c F hF) n).
   Qed.
 
   (** * 3. The local step *)
 
-  Theorem local_sup_negative
+  Theorem local_sup_negative `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu} `{hint : forall th, IsIntegrable mu (p th)}
+      (htot : forall th, integral mu (p th) = 1)
+      (hsup : forall n, IsLocalSup th (/ INR (S n)) (psi n))
     (hid : forall th', ae mu (fun x => p th' x = p th0 x) -> th' = th0) (hne : th <> th0)
     (F : X -> R) (hF : forall x th', llr th' x ≤ F x)
     `{!IsIntegrable mu (fun x => F x * p th0 x)}
@@ -166,10 +169,10 @@ Section WaldLocal.
     assert (cv : forall x, Un_cv (fun n => Rmax (ln c) (psi n x) * p th0 x)
                                  (Rmax (ln c) (llr th x) * p th0 x)).
     { intro x. refine (CV_mult _ _ _ _ _ (Un_cv_const _)).
-      intros eps he. pose proof (local_sup_cv x eps he) as k. strip_truncations.
+      intros eps he. pose proof (local_sup_cv hsup x eps he) as k. strip_truncations.
       destruct k as [N hN]. apply tr. exists N. intros n hn.
       exact (Rle_lt_trans _ _ _ (Rmax_dist _ _ _) (hN n hn)). }
-    pose proof (truncated_sup_bound c F hF) as dom.
+    pose proof (truncated_sup_bound hsup c F hF) as dom.
     pose proof (dominated_convergence mu (fun n x => Rmax (ln c) (psi n x) * p th0 x) _
                   (fun x => Rmax (ln c) (llr th x) * p th0 x) cv
                   (fun x => Rabs (F x * p th0 x) + Rabs (ln c) * p th0 x) dom) as k.
@@ -186,11 +189,13 @@ End WaldLocal.
 (** * 4. Examples *)
 
 (** The log-likelihood ratio vanishes at the true parameter. *)
-Example llr_self {X Th : Type} (p : Th -> X -> R) (th0 : Th) (x : X) : llr p th0 th0 x = 0.
+Example llr_self `{lem : ExcludedMiddle} `{ua : Univalence}
+    {X Th : Type} (p : Th -> X -> R) (th0 : Th) (x : X) : llr p th0 th0 x = 0.
 Proof. unfold llr. cring_paths. Qed.
 
 (** In a model that does not depend on [θ], [0] is every local supremum. *)
-Example local_sup_const {X Th : Type} (dTh : Th -> Th -> R) (q : X -> R) (th0 th : Th)
+Example local_sup_const `{lem : ExcludedMiddle} `{ua : Univalence}
+    {X Th : Type} (dTh : Th -> Th -> R) (q : X -> R) (th0 th : Th)
   (rho : R) (hr : 0 < rho) (hself : dTh th th = 0)
   : IsLocalSup dTh (fun _ => q) th0 th rho (fun _ => 0).
 Proof.
@@ -199,5 +204,3 @@ Proof.
   - intros x th' _. rewrite z. exact (Rle_refl 0).
   - intros x b hb. rewrite <- (z th x). apply hb. rewrite hself. exact hr.
 Qed.
-
-End Classical.

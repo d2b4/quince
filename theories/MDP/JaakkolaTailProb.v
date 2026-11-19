@@ -60,33 +60,30 @@ From Quince.MDP Require Import TsitsiklisNorm JaakkolaClip JaakkolaCompare.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 
 (** * 1. Tail events *)
 
 (** [Y (m + k) ≤ c] for every [m]. *)
-Definition tail_le `{Funext} {X : Type} (Y : nat -> X -> R) (c : R) (k : nat) : X -> HProp
+Definition tail_le `{ua : Univalence}
+    `{Funext} {X : Type} (Y : nat -> X -> R) (c : R) (k : nat) : X -> HProp
   := inf_seq (fun m => preimage (Y (m + k)%nat) (ray_le c)).
 
-Lemma tail_le_succ `{Funext} {X : Type} (Y : nat -> X -> R) (c : R) (k : nat)
+Lemma tail_le_succ `{ua : Univalence} `{Funext} {X : Type} (Y : nat -> X -> R) (c : R) (k : nat)
   : subset (tail_le Y c k) (tail_le Y c (S k)).
 Proof.
   intros z h m. change (Y (m + S k)%nat z ≤ c). rewrite nat_add_succ_r. exact (h (S m)).
 Qed.
 
-Example tail_le_const `{Funext} {X : Type} (c : R) (k : nat) (z : X) : tail_le (fun _ _ => c) c k z
+Example tail_le_const `{ua : Univalence}
+    `{Funext} {X : Type} (c : R) (k : nat) (z : X) : tail_le (fun _ _ => c) c k z
   := fun _ => Rle_refl c.
 
 Section Tails.
-  Context {X : Type} `{IsSigmaAlgebra X}
-    (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}.
+  Context {X : Type} `{IsSigmaAlgebra X} (P : (X -> HProp) -> R).
 
-  Lemma measurable_tail_le (Y : nat -> X -> R) (mY : forall t, IsMeasurableMap (Y t)) (c : R) (k : nat)
+  Lemma measurable_tail_le `{lem : ExcludedMiddle} `{ua : Univalence}
+      (Y : nat -> X -> R) (mY : forall t, IsMeasurableMap (Y t)) (c : R) (k : nat)
     : is_measurable (tail_le Y c k).
   Proof.
     refine (measurable_inf_seq _ (fun m => _)).
@@ -95,10 +92,14 @@ Section Tails.
 
   (** * 2. Eventual tails as probabilities *)
 
-  Lemma prob_ae_null (Q : X -> Type) (a : ae (pmeasure P) Q) : P (ae_null a) = 0.
+  Lemma prob_ae_null `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+      (Q : X -> Type) (a : ae (pmeasure P) Q) : P (ae_null a) = 0.
   Proof. exact (of_real_eq_zero _ (measure_nonneg _ (ae_measurable a)) (ae_zero a)). Qed.
 
-  Theorem prob_eventually_inter (B : X -> HProp) (mB : is_measurable B) (A : nat -> X -> HProp)
+  Theorem prob_eventually_inter `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+      (B : X -> HProp) (mB : is_measurable B) (A : nat -> X -> HProp)
     (mA : forall k, is_measurable (A k)) (inc : forall k, subset (A k) (A (S k)))
     (h : ae (pmeasure P) (fun z => B z -> merely {k : nat & A k z})) (d : R) (hd : 0 < d)
     : merely {N : nat & forall k, (N <= k)%nat -> P B - d ≤ P (B ⊓ A k)}.
@@ -125,22 +126,24 @@ Section Tails.
 
   (** * 3. One step and [k] steps *)
 
-  Context (n : nat) (C g : R) (hC : 0 < C) (hg : 0 ≤ g) (hg1 : g < 1) (alpha beta x : nat -> Fin n -> X -> R)
-    (mx : forall t i, IsMeasurableMap (x t i))
-    (ha : ae (pmeasure P) (fun z => forall t i, (0 ≤ alpha t i z) * (alpha t i z ≤ 1)))
-    (hb0 : ae (pmeasure P) (fun z => forall t i, 0 ≤ beta t i z))
-    (hba : ae (pmeasure P) (fun z => forall t i, beta t i z ≤ alpha t i z))
-    (hd : ae (pmeasure P) (fun z => forall i, cv_infty (sum_range (fun t => alpha t i z))))
-    (hx0 : forall z, vmax_abs n (fun j => x 0%nat j z) ≤ C)
-    (hrec : forall t i z, x (S t) i z
-                          = clip n C (fun j => (1 - alpha t j z) * x t j z + g * vmax_abs n (fun j => x t j z) * beta t j z) i).
+  Context (n : nat) (C g : R) (hC : 0 < C) (hg : 0 ≤ g) (hg1 : g < 1)
+    (alpha beta x : nat -> Fin n -> X -> R).
 
   Local Notation T := (tail_le (fun t z => vmax_abs n (fun j => x t j z))).
 
-  Lemma measurable_T (c : R) (k : nat) : is_measurable (T c k).
+  Lemma measurable_T `{lem : ExcludedMiddle} `{ua : Univalence}
+      (mx : forall t i, IsMeasurableMap (x t i)) (c : R) (k : nat) : is_measurable (T c k).
   Proof. exact (measurable_tail_le _ (fun t => measurable_vmax_abs n (x t) (mx t)) c k). Qed.
 
-  Lemma ae_tail_eventually (c c' : R) (hc : g * c < c') (k : nat)
+  Lemma ae_tail_eventually `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+      (ha : ae (pmeasure P) (fun z => forall t i, (0 ≤ alpha t i z) * (alpha t i z ≤ 1)))
+      (hb0 : ae (pmeasure P) (fun z => forall t i, 0 ≤ beta t i z))
+      (hba : ae (pmeasure P) (fun z => forall t i, beta t i z ≤ alpha t i z))
+      (hd : ae (pmeasure P) (fun z => forall i, cv_infty (sum_range (fun t => alpha t i z))))
+      (hrec : forall t i z, x (S t) i z
+                          = clip n C (fun j => (1 - alpha t j z) * x t j z + g * vmax_abs n (fun j => x t j z) * beta t j z) i)
+      (c c' : R) (hc : g * c < c') (k : nat)
     : ae (pmeasure P) (fun z => T c k z -> merely {K : nat & T c' K z}).
   Proof.
     refine (ae_mono _ _ _ _ (ae_and _ _ _ (ae_and _ _ _ ha hb0) (ae_and _ _ _ hba hd))).
@@ -150,29 +153,50 @@ Section Tails.
              (fun t i => hrec t i z) k c c' hc t d).
   Qed.
 
-  Theorem tail_step (c c' : R) (hc : g * c < c') (p e : R) (hp : 0 < p) (he : 0 < e)
+  Theorem tail_step `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (mx : forall t i, IsMeasurableMap (x t i))
+      (ha : ae (pmeasure P) (fun z => forall t i, (0 ≤ alpha t i z) * (alpha t i z ≤ 1)))
+      (hb0 : ae (pmeasure P) (fun z => forall t i, 0 ≤ beta t i z))
+      (hba : ae (pmeasure P) (fun z => forall t i, beta t i z ≤ alpha t i z))
+      (hd : ae (pmeasure P) (fun z => forall i, cv_infty (sum_range (fun t => alpha t i z))))
+      (hrec : forall t i z, x (S t) i z
+                          = clip n C (fun j => (1 - alpha t j z) * x t j z + g * vmax_abs n (fun j => x t j z) * beta t j z) i)
+      (c c' : R) (hc : g * c < c') (p e : R) (hp : 0 < p) (he : 0 < e)
     (h : merely {N : nat & forall k, (N <= k)%nat -> p ≤ P (T c k)})
     : merely {N : nat & forall k, (N <= k)%nat -> p * (1 - e) ≤ P (T c' k)}.
   Proof.
     refine (Trunc_rec _ h). intros [N hN].
-    refine (Trunc_functor _ _ (prob_eventually_inter (T c N) (measurable_T c N) (T c') (measurable_T c')
-                                 (fun k => tail_le_succ _ c' k) (ae_tail_eventually c c' hc N) (p * e)
+    refine (Trunc_functor _ _ (prob_eventually_inter (T c N) (measurable_T mx c N) (T c') (measurable_T mx c')
+                                 (fun k => tail_le_succ _ c' k) (ae_tail_eventually ha hb0 hba hd hrec c c' hc N) (p * e)
                                  (Rmult_lt_0_compat _ _ hp he))).
     intros [M hM]. exists M. intros k hk.
     pose proof (hM k hk). pose proof (hN N (leq_refl N)).
-    pose proof (measure_mono P _ _ (measurable_meet _ _ (measurable_T c N) (measurable_T c' k)) (measurable_T c' k)
+    pose proof (measure_mono P _ _ (measurable_meet _ _ (measurable_T mx c N) (measurable_T mx c' k)) (measurable_T mx c' k)
                   (subset_meet_r _ _)).
     assert (q : p * (1 - e) = p - p * e) by cring_paths. rewrite q. linarith.
   Qed.
 
-  Lemma norm_le_C (t : nat) (z : X) : vmax_abs n (fun j => x t j z) ≤ C.
+  Lemma norm_le_C `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hx0 : forall z, vmax_abs n (fun j => x 0%nat j z) ≤ C)
+      (hrec : forall t i z, x (S t) i z
+                          = clip n C (fun j => (1 - alpha t j z) * x t j z + g * vmax_abs n (fun j => x t j z) * beta t j z) i)
+      (t : nat) (z : X) : vmax_abs n (fun j => x t j z) ≤ C.
   Proof.
     destruct t as [| t]; [exact (hx0 z) |].
     refine (transport (fun v => vmax_abs n v ≤ C) (path_forall _ _ (fun i => (hrec t i z)^)) _).
     exact (clip_le n C hC _).
   Qed.
 
-  Theorem tail_iter (eps : R) (heps : 0 < eps) (hm : g + (1 - g) / 2 ≤ / (1 + eps))
+  Theorem tail_iter `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (mx : forall t i, IsMeasurableMap (x t i))
+      (ha : ae (pmeasure P) (fun z => forall t i, (0 ≤ alpha t i z) * (alpha t i z ≤ 1)))
+      (hb0 : ae (pmeasure P) (fun z => forall t i, 0 ≤ beta t i z))
+      (hba : ae (pmeasure P) (fun z => forall t i, beta t i z ≤ alpha t i z))
+      (hd : ae (pmeasure P) (fun z => forall i, cv_infty (sum_range (fun t => alpha t i z))))
+      (hx0 : forall z, vmax_abs n (fun j => x 0%nat j z) ≤ C)
+      (hrec : forall t i z, x (S t) i z
+                          = clip n C (fun j => (1 - alpha t j z) * x t j z + g * vmax_abs n (fun j => x t j z) * beta t j z) i)
+      (eps : R) (heps : 0 < eps) (hm : g + (1 - g) / 2 ≤ / (1 + eps))
     (e : nat -> R) (he0 : forall j, 0 < e j) (he1 : forall j, e j < 1) (k : nat)
     : merely {N : nat & forall m, (N <= m)%nat
                                   -> prod_range (fun j => 1 - e j) k ≤ P (T (C * pow (/ (1 + eps)) k) m)}.
@@ -180,7 +204,7 @@ Section Tails.
     induction k as [| k IH].
     - refine (tr (0%nat; fun m _ => _)). rewrite pow_0, Rmult_1_r.
       exact (Rle_rewrite_l probability_top
-               (measure_mono P ⊤ _ measurable_top (measurable_T C m) (fun z _ t => norm_le_C _ z))).
+               (measure_mono P ⊤ _ measurable_top (measurable_T mx C m) (fun z _ t => (norm_le_C hx0 hrec) _ z))).
     - pose proof (pow_lt (/ (1 + eps)) k (Rinv_pos _ (ltac:(linarith) : 0 < 1 + eps))) as hk.
       pose proof (Rmult_lt_0_compat _ _ hC hk) as hc.
       assert (lt : g * (C * pow (/ (1 + eps)) k) < C * pow (/ (1 + eps)) (S k)).
@@ -190,12 +214,10 @@ Section Tails.
         refine (Rlt_le_trans _ ((g + (1 - g) / 2) * (C * pow (/ (1 + eps)) k)) _ _
                   (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ hc) hm)).
         exact (Rmult_lt_compat_r _ _ _ hc (ltac:(linarith) : g < g + (1 - g) / 2)). }
-      pose proof (tail_step _ _ lt _ (e k)
+      pose proof (tail_step mx ha hb0 hba hd hrec _ _ lt _ (e k)
                     (prod_range_pos _ (fun j => (ltac:(pose proof (he1 j); linarith) : 0 < 1 - e j)) k)
                     (he0 k) IH) as s.
       refine (Trunc_functor _ _ s). intros [N hN]. exists N. intros m hm'.
       rewrite prod_range_S. exact (hN m hm').
   Qed.
 End Tails.
-
-End Classical.

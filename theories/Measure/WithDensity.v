@@ -39,31 +39,26 @@ From Quince.Measure Require Import ExtendedArith SigmaAlgebra MeasurableMap Bore
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_ennreal.
 #[local] Existing Instance measurable_R.
 
 (** * 1. The measure with a density *)
 
-Definition with_density {X : Type} `{Measurable X}
+Definition with_density `{lem : ExcludedMiddle} `{ua : Univalence} {X : Type} `{Measurable X}
   (mu : (X -> HProp) -> ennreal) (d : X -> R) (U : X -> HProp) : ennreal
   := lintegral mu (fun x => of_real (d x * rind U x)).
 
-Example with_density_at {X : Type} `{Measurable X}
+Example with_density_at `{lem : ExcludedMiddle} `{ua : Univalence} {X : Type} `{Measurable X}
   (mu : (X -> HProp) -> ennreal) (d : X -> R) (U : X -> HProp)
   : with_density mu d U = lintegral mu (fun x => of_real (d x * rind U x)) := idpath.
 
 Section WithDensity.
 
-  Context {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
-    (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu} (d : X -> R) `{!IsMeasurableMap d}
+  Context {X : Type} `{Measurable X} `{!IsSigmaAlgebra X} (mu : (X -> HProp) -> ennreal) (d : X -> R)
     (hd : forall x, 0 ≤ d x).
 
-  Lemma measurable_sum_range (u : nat -> X -> ennreal) (hu : forall n, IsMeasurableMap (u n))
+  Lemma measurable_sum_range `{lem : ExcludedMiddle} `{ua : Univalence}
+      (u : nat -> X -> ennreal) (hu : forall n, IsMeasurableMap (u n))
     (N : nat)
     : IsMeasurableMap (fun x => sum_range (fun n => u n x) N).
   Proof.
@@ -71,7 +66,8 @@ Section WithDensity.
     pose proof (hu N). exact (measurable_ennreal_plus _ _).
   Qed.
 
-  Lemma lintegral_sum_range (u : nat -> X -> ennreal) (hu : forall n, IsMeasurableMap (u n))
+  Lemma lintegral_sum_range `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu} (u : nat -> X -> ennreal) (hu : forall n, IsMeasurableMap (u n))
     (N : nat)
     : lintegral mu (fun x => sum_range (fun n => u n x) N)
       = sum_range (fun n => lintegral mu (u n)) N.
@@ -81,14 +77,16 @@ Section WithDensity.
     exact (lintegral_plus mu _ _ @ ap (fun w => w + _) IH).
   Qed.
 
-  Lemma measurable_density_term (U : X -> HProp) (mU : is_measurable U)
+  Lemma measurable_density_term `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasurableMap0 : !IsMeasurableMap d} (U : X -> HProp) (mU : is_measurable U)
     : IsMeasurableMap (fun x => of_real (d x * rind U x)).
   Proof.
     pose proof (measurable_rind U mU).
     exact (measurable_of_real (fun x => d x * rind U x)).
   Qed.
 
-  Lemma sum_range_zero_e (u : nat -> ennreal) (k : nat) (h : forall n, (n < k)%nat -> u n = 0)
+  Lemma sum_range_zero_e `{ua : Univalence}
+      (u : nat -> ennreal) (k : nat) (h : forall n, (n < k)%nat -> u n = 0)
     : sum_range u k = 0.
   Proof.
     induction k as [| k IH]; [reflexivity |].
@@ -97,7 +95,8 @@ Section WithDensity.
 
   (** At each point the partial sums of the terms on a disjoint sequence
       increase to the term on the union. *)
-  Lemma density_sup_point (U : nat -> X -> HProp) (dU : Disjoint U) (x : X)
+  Lemma density_sup_point `{lem : ExcludedMiddle} `{ua : Univalence}
+      (U : nat -> X -> HProp) (dU : Disjoint U) (x : X)
     : is_sup (sum_range (fun n => of_real (d x * rind (U n) x)))
         (of_real (d x * rind (sup U) x)).
   Proof.
@@ -119,7 +118,9 @@ Section WithDensity.
       rewrite (rind_out (U n) x (fun un => nw (tr (n; un)))). exact z.
   Qed.
 
-  Global Instance ismeasure_with_density : IsMeasure (with_density mu d).
+  Global Instance ismeasure_with_density `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu} `{IsMeasurableMap0 : !IsMeasurableMap d}
+      : IsMeasure (with_density mu d).
   Proof.
     snapply Build_IsMeasure.
     - unfold with_density.
@@ -141,7 +142,9 @@ Section WithDensity.
 
   (** * 2. Integrals against a measure with a density *)
 
-  Lemma srep_integral_with_density (l : srep X) (ml : srep_measurable l)
+  Lemma srep_integral_with_density `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu} `{IsMeasurableMap0 : !IsMeasurableMap d}
+      (l : srep X) (ml : srep_measurable l)
     : srep_integral (with_density mu d) l
       = lintegral mu (fun x => of_real (d x * srep_rvalue l x)).
   Proof.
@@ -172,7 +175,9 @@ Section WithDensity.
         apply (ap of_real). cring_paths.
   Qed.
 
-  Theorem lintegral_with_density (g : X -> ennreal) `{!IsMeasurableMap g}
+  Theorem lintegral_with_density `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu} `{IsMeasurableMap0 : !IsMeasurableMap d}
+      (g : X -> ennreal) `{!IsMeasurableMap g}
     : lintegral (with_density mu d) g = lintegral mu (fun x => of_real (d x) * g x).
   Proof.
     pose (u := fun n x => of_real (d x * approx (g x) n)).
@@ -193,7 +198,9 @@ Section WithDensity.
     exact (to_real_of_real _ (approx_nonneg (g x) n)).
   Qed.
 
-  Theorem integral_with_density (g : X -> R) `{!IsMeasurableMap g}
+  Theorem integral_with_density `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu} `{IsMeasurableMap0 : !IsMeasurableMap d}
+      (g : X -> R) `{!IsMeasurableMap g}
     : integral (with_density mu d) g = integral mu (fun x => g x * d x).
   Proof.
     unfold integral.
@@ -206,7 +213,9 @@ Section WithDensity.
     - intros x. rewrite (of_real_mult_nonneg _ _ (hd x)). apply ap. cring_paths.
   Qed.
 
-  Lemma lintegral_abs_with_density (g : X -> R) `{!IsMeasurableMap g}
+  Lemma lintegral_abs_with_density `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu} `{IsMeasurableMap0 : !IsMeasurableMap d}
+      (g : X -> R) `{!IsMeasurableMap g}
     : lintegral (with_density mu d) (fun x => of_real (Rabs (g x)))
       = lintegral mu (fun x => of_real (Rabs (g x * d x))).
   Proof.
@@ -216,19 +225,21 @@ Section WithDensity.
     apply ap. cring_paths.
   Qed.
 
-  Lemma integrable_with_density (g : X -> R) `{!IsMeasurableMap g}
+  Lemma integrable_with_density `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu} `{IsMeasurableMap0 : !IsMeasurableMap d}
+      (g : X -> R) `{!IsMeasurableMap g}
     `{!IsIntegrable mu (fun x => g x * d x)}
     : IsIntegrable (with_density mu d) g.
   Proof.
     split; [exact _ |]. rewrite (lintegral_abs_with_density g). exact (integrable_finite _).
   Qed.
 
-  Lemma integrable_of_with_density (g : X -> R) `{!IsIntegrable (with_density mu d) g}
+  Lemma integrable_of_with_density `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu} `{IsMeasurableMap0 : !IsMeasurableMap d}
+      (g : X -> R) `{!IsIntegrable (with_density mu d) g}
     : IsIntegrable mu (fun x => g x * d x).
   Proof.
     split; [exact _ |]. rewrite <- (lintegral_abs_with_density g). exact (integrable_finite _).
   Qed.
 
 End WithDensity.
-
-End Classical.

@@ -33,11 +33,6 @@ From Quince.Probability Require Import FiniteSpace BernoulliHistory TwoPointBoun
 From Quince.MDP Require Import QValues HardChain HardChainParams.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** The side conditions of [cfield_paths] here: each denominator is a
     small numeral or positive by a hypothesis in context. *)
 Local Ltac nonzero := repeat split; apply Rlt_neq;
@@ -48,8 +43,7 @@ Local Ltac nonzero := repeat split; apply Rlt_neq;
 
 Section HardRate.
 
-  Context (γ ε : R) (hγ : / 2 ≤ γ) (hγ1 : γ < 1) (hε : 0 < ε)
-    (hεu : 4 * 4 * 4 * 4 * (ε * (1 - γ)) ≤ 1).
+  Context (γ ε : R) (hγ1 : γ < 1) (hε : 0 < ε) (hεu : 4 * 4 * 4 * 4 * (ε * (1 - γ)) ≤ 1).
 
   Local Notation u := (1 - γ).
   Local Notation p0 := (hard_p γ).
@@ -57,33 +51,34 @@ Section HardRate.
 
   (** * 1. The rate *)
 
-  Theorem hard_rate_le : two_point_rate p0 (p0 + α) ≤ 4 * 4 * 4 * 4 * (ε * ε * (u * u * u)).
+  Theorem hard_rate_le `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hγ : / 2 ≤ γ) : two_point_rate p0 (p0 + α) ≤ 4 * 4 * 4 * 4 * (ε * ε * (u * u * u)).
   Proof.
-    pose proof (hard_u_pos γ ε hγ hγ1 hε hεu) as hu.
-    pose proof (hard_alpha_pos γ ε hγ hγ1 hε hεu) as a.
-    pose proof (hard_p0_pos γ ε hγ hγ1 hε hεu) as hp0.
+    pose proof (hard_u_pos γ ε hγ1 hε hεu hγ) as hu.
+    pose proof (hard_alpha_pos γ ε hγ1 hε hεu hγ) as a.
+    pose proof (hard_p0_pos γ ε hγ1 hε hεu hγ) as hp0.
     assert (hiu : 2 ≤ / u).
     { assert (e : 2 = / / 2) by (cfield_paths; nonzero).
-      rewrite e. apply Rinv_le_contravar; [exact hu | exact (hard_u_le γ ε hγ hγ1 hε hεu)]. }
+      rewrite e. apply Rinv_le_contravar; [exact hu | exact (hard_u_le γ ε hγ1 hε hεu hγ)]. }
     assert (i0 : / p0 ≤ 3 / 2).
     { assert (e : 3 / 2 = / (2 / 3)) by
         (cfield_paths; nonzero).
-      rewrite e. apply Rinv_le_contravar; [| exact (hard_p_ge γ ε hγ hγ1 hε hεu)].
+      rewrite e. apply Rinv_le_contravar; [| exact (hard_p_ge γ ε hγ1 hε hεu hγ)].
       apply Rmult_lt_0_compat; [linarith | apply Rinv_pos; linarith]. }
     assert (i1 : / (1 - (p0 + α)) ≤ 4 * / u).
     { assert (e : 4 * / u = / (u / 4)) by
         (cfield_paths; nonzero).
-      rewrite e. apply Rinv_le_contravar; [| exact (hard_p1_gap γ ε hγ hγ1 hε hεu)].
+      rewrite e. apply Rinv_le_contravar; [| exact (hard_p1_gap γ ε hγ1 hε hεu hγ)].
       apply Rmult_lt_0_compat; [exact hu | apply Rinv_pos; linarith]. }
     set (S := / p0 + / (1 - (p0 + α))).
     assert (hS : S ≤ (4 + 1) * / u) by (unfold S; linarith).
     assert (hS0 : 0 ≤ S).
-    { unfold S. pose proof (Rinv_pos _ hp0). pose proof (hard_p1_lt γ ε hγ hγ1 hε hεu).
+    { unfold S. pose proof (Rinv_pos _ hp0). pose proof (hard_p1_lt γ ε hγ1 hε hεu hγ).
       pose proof (Rinv_pos _ (ltac:(linarith) : 0 < 1 - (p0 + α))).
       linarith. }
     set (X := (4 * 4 + 2) * (u * u * ε)).
     assert (hX : α * α ≤ X * X).
-    { pose proof (hard_alpha_le γ ε hγ hγ1 hε hεu) as l.
+    { pose proof (hard_alpha_le γ ε hγ1 hε hεu hγ) as l.
       exact (Rle_trans _ _ _ (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ a) l)
                (Rmult_le_compat_l _ _ _ (Rle_trans _ _ _ (Rlt_le_incl _ _ a) l) l)). }
     assert (k : α * α * S ≤ X * X * ((4 + 1) * / u)).
@@ -100,9 +95,10 @@ Section HardRate.
     linarith.
   Qed.
 
-  Lemma hard_rate_half : 4 * 4 * 4 * 4 * (ε * ε * (u * u * u)) ≤ / 2.
+  Lemma hard_rate_half `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hγ : / 2 ≤ γ) : 4 * 4 * 4 * 4 * (ε * ε * (u * u * u)) ≤ / 2.
   Proof.
-    pose proof (hard_u_pos γ ε hγ hγ1 hε hεu) as hu. pose proof (hard_u_le γ ε hγ hγ1 hε hεu).
+    pose proof (hard_u_pos γ ε hγ1 hε hεu hγ) as hu. pose proof (hard_u_le γ ε hγ1 hε hεu hγ).
     assert (y0 : 0 ≤ ε * u) by (pose proof (Rmult_lt_0_compat _ _ hε hu); linarith).
     assert (y1 : ε * u ≤ 1) by linarith.
     assert (k1 : 4 * 4 * 4 * 4 * (ε * u) * (ε * u * u) ≤ 1 * (ε * u * u)).
@@ -122,7 +118,8 @@ Section HardRate.
       optimal Q-value at [(s, a)] by more than [ε] with probability at
       least [exp (-1024 t ε² u³)/4]. The proofs of the bounds on the two
       probabilities are any. *)
-  Theorem hard_lemma16 (hq0 : 0 ≤ p0) (hq1 : p0 ≤ 1) (hr0 : 0 ≤ p0 + α) (hr1 : p0 + α ≤ 1)
+  Theorem hard_lemma16 `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hγ : / 2 ≤ γ) (hq0 : 0 ≤ p0) (hq1 : p0 ≤ 1) (hr0 : 0 ≤ p0 + α) (hr1 : p0 + α ≤ 1)
     (hγ0 : 0 ≤ γ) (t : nat) (f : hist t -> R) (s : S) (a : Ac)
     : (exp (- (4 * 4 * 4 * 4 * 4 * INR t * (ε * ε * (u * u * u)))) / 4
          ≤ prob (hist_space p0 hq0 hq1 t)
@@ -134,23 +131,21 @@ Section HardRate.
                         hc_reward γ hγ0 hγ1 (hc_start s; a)) ε)).
   Proof.
     rewrite !hc_opt_q.
-    pose proof (Rle_trans _ _ _ hard_rate_le hard_rate_half) as hh.
+    pose proof (Rle_trans _ _ _ (hard_rate_le hγ) (hard_rate_half hγ)) as hh.
     assert (hexp : exp (- (4 * 4 * 4 * 4 * 4 * INR t * (ε * ε * (u * u * u)))) / 4
                    ≤ exp (- (4 * INR t * two_point_rate p0 (p0 + α))) / 4).
     { apply Rmult_le_compat_r; [apply Rlt_le_incl, Rinv_pos; linarith |].
       apply exp_le.
       pose proof (Rmult_le_compat_l _ _ _
-                    (Rmult_le_pos 4 _ ltac:(linarith) (INR_nonneg t)) hard_rate_le) as k.
+                    (Rmult_le_pos 4 _ ltac:(linarith) (INR_nonneg t)) (hard_rate_le hγ)) as k.
       assert (e : 4 * INR t * (4 * 4 * 4 * 4 * (ε * ε * (u * u * u)))
                   = 4 * 4 * 4 * 4 * 4 * INR t * (ε * ε * (u * u * u))) by cring_paths.
       rewrite e in k. linarith. }
     destruct (two_point_one_misses p0 (p0 + α) hq0 hq1 hr0 hr1 t
-                (hard_p0_pos γ ε hγ hγ1 hε hεu) (hard_p0_le γ ε hγ hγ1 hε hεu)
-                (hard_p1_lt γ ε hγ hγ1 hε hεu) hh f _ _ ε (hard_gap γ ε hγ hγ1 hε hεu)) as [l | l].
+                (hard_p0_pos γ ε hγ1 hε hεu hγ) (hard_p0_le γ ε hγ1 hε hεu hγ)
+                (hard_p1_lt γ ε hγ1 hε hεu hγ) hh f _ _ ε (hard_gap γ ε hγ1 hε hεu hγ)) as [l | l].
     - exact (inl (Rle_trans _ _ _ hexp l)).
     - exact (inr (Rle_trans _ _ _ hexp l)).
   Qed.
 
 End HardRate.
-
-End Classical.

@@ -60,16 +60,12 @@ From Quince.DeepLearning Require Import LogisticSeparable LossRisk MaxMarginStag
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Bounded from an index *)
 
 (** A sequence [g ≥ 0] bounded by [C] past [t₀] is bounded by
     [C + Σ_{s ≤ t₀} g(s)]. *)
-Lemma bounded_of_from (g : nat -> R) (hg : forall n, 0 ≤ g n) (t0 : nat) (C : R)
+Lemma bounded_of_from `{lem : ExcludedMiddle} `{ua : Univalence}
+    (g : nat -> R) (hg : forall n, 0 ≤ g n) (t0 : nat) (C : R)
   (hC : forall k, g (t0 + S k)%nat ≤ C) (t : nat)
   : g t ≤ C + sum_range g (S t0).
 Proof.
@@ -86,18 +82,12 @@ Qed.
 
 Section Theorem13.
 
-  Context `{Funext} `{HasTrChoice 0 nat} {d N : nat}
-    (X : Fin N -> fvec (R := R) d) (sep : IsSeparable X) (eta : R) (heta : 0 < eta)
-    (Ms : nat) (M mup mum delta : R) (hmup : 0 < mup) (hmum : 0 < mum) (hM0 : 0 ≤ M)
-    (hdelta0 : 0 < delta)
-    (dl : R -> R) (up um : R) (hneg : forall u, dl u < 0)
-    (htp : forall u, up < u -> - dl u ≤ (1 + exp (- (mup * u))) * exp (- u))
-    (htm : forall u, um < u -> (1 - exp (- (mum * u))) * exp (- u) ≤ - dl u)
-    (hupM : up ≤ M) (humM : um ≤ M) (hMm : exp (- (mum * M)) ≤ / 2)
-    (hdelta : forall u, u ≤ M -> delta ≤ - dl u)
-    (L : R) (w0 : fvec (R := R) d)
-    (hM : st_K X (mm_stage X sep Ms) = 0%nat) (hL : / L = eta) (hL0 : 0 < L)
-    (f : fvec (R := R) d -> R) (hf : IsSmoothVec L f (loss_grad X dl)) (f0 : forall v, 0 ≤ f v).
+  Context `{Funext} `{HasTrChoice 0 nat} {d N : nat} (X : Fin N -> fvec (R := R) d) (sep : IsSeparable X)
+    (eta : R) (heta : 0 < eta) (Ms : nat) (M mup mum delta : R) (hmup : 0 < mup) (hmum : 0 < mum)
+    (hM0 : 0 ≤ M) (hdelta0 : 0 < delta) (dl : R -> R) (up um : R) (hneg : forall u, dl u < 0)
+    (hupM : up ≤ M) (humM : um ≤ M) (hdelta : forall u, u ≤ M -> delta ≤ - dl u) (L : R)
+    (w0 : fvec (R := R) d) (hL0 : 0 < L) (f : fvec (R := R) d -> R)
+    (hf : IsSmoothVec L f (loss_grad X dl)) (f0 : forall v, 0 ≤ f v).
 
   #[local] Existing Instance isinnerproduct_dot.
 
@@ -111,20 +101,21 @@ Section Theorem13.
   Local Notation k2 := (kappa2 X sep eta heta Ms mup mum).
 
   (** Eq. 62's residual. *)
-  Definition rho (t : nat) : vec
+  Definition rho `{lem : ExcludedMiddle} `{ua : Univalence} (t : nat) : vec
     := w t - sum_range (fun m => scalar (iter_ln (S m) (INR t)) (wh m)) Ms.
 
   (** The integer threshold above StageGradLarge's tower. *)
-  Definition t_thr : nat
+  Definition t_thr `{lem : ExcludedMiddle} `{ua : Univalence} : nat
     := ceil_nat (nat_iter (S Ms) exp (grad_level X sep eta heta Ms M mup mum delta)).
 
   (** Eq. 84's bound on [Σ_m ‖h_m‖]. *)
-  Definition h_bound : R
+  Definition h_bound `{lem : ExcludedMiddle} `{ua : Univalence} : R
     := sum_range (fun m => nrm (w_tilde X sep eta heta m)
                            + sum_range (fun j => nrm (w_check X sep eta heta m j)) m) Ms.
 
   (** [ρ(t) = r(t) + Σ_m h_m(t)]. *)
-  Lemma rho_eq (t : nat) : rho t = r t + sum_range (fun m => hs m (INR t)) Ms.
+  Lemma rho_eq `{lem : ExcludedMiddle} `{ua : Univalence}
+      (t : nat) : rho t = r t + sum_range (fun m => hs m (INR t)) Ms.
   Proof.
     apply path_forall; intro j.
     change (w t j + - sum_range (fun m => scalar (iter_ln (S m) (INR t)) (wh m)) Ms j
@@ -137,7 +128,8 @@ Section Theorem13.
   Qed.
 
   (** Eq. 84 summed over the stages, where the levels are at least [1]. *)
-  Lemma h_sum_le (t : R) (hx : forall r0, (r0 <= Ms)%nat -> 1 ≤ iter_ln r0 t)
+  Lemma h_sum_le `{lem : ExcludedMiddle} `{ua : Univalence}
+      (t : R) (hx : forall r0, (r0 <= Ms)%nat -> 1 ≤ iter_ln r0 t)
     : nrm (sum_range (fun m => hs m t) Ms) ≤ h_bound.
   Proof.
     refine (Rle_trans _ _ _ (nrm_sum_range _ _) _).
@@ -146,10 +138,12 @@ Section Theorem13.
     exact (leq_trans hr (leq_trans (leq_succ_r (leq_refl m)) hm)).
   Qed.
 
-  Lemma thr_ge : nat_iter (S Ms) exp (grad_level X sep eta heta Ms M mup mum delta) ≤ INR t_thr.
+  Lemma thr_ge `{lem : ExcludedMiddle} `{ua : Univalence}
+      : nat_iter (S Ms) exp (grad_level X sep eta heta Ms M mup mum delta) ≤ INR t_thr.
   Proof. exact (ceil_nat_ge _). Qed.
 
-  Lemma levels_thr (r0 : nat) (hr : (r0 <= Ms)%nat) : 1 ≤ iter_ln r0 (INR t_thr).
+  Lemma levels_thr `{lem : ExcludedMiddle} `{ua : Univalence}
+      (r0 : nat) (hr : (r0 <= Ms)%nat) : 1 ≤ iter_ln r0 (INR t_thr).
   Proof.
     exact (levels_t0 X sep eta heta Ms M mup mum delta hmup hmum hM0 hdelta0 t_thr thr_ge r0
              (leq_succ_r hr)).
@@ -158,7 +152,11 @@ Section Theorem13.
   (** Appendix C.2: [‖r(t)‖] is bounded past [t₀], by the discrete
       Grönwall bound with [κ₀] (eq. 73), Lemma 14 (eq. 74) and [κ₁, κ₂]
       summable. *)
-  Theorem res_bounded_from : {C : R & forall k, nrm (r (t_thr + S k)%nat) ≤ C}.
+  Theorem res_bounded_from `{lem : ExcludedMiddle} `{ua : Univalence}
+      (htp : forall u, up < u -> - dl u ≤ (1 + exp (- (mup * u))) * exp (- u))
+      (htm : forall u, um < u -> (1 - exp (- (mum * u))) * exp (- u) ≤ - dl u)
+      (hMm : exp (- (mum * M)) ≤ / 2) (hM : st_K X (mm_stage X sep Ms) = 0%nat) (hL : / L = eta)
+      : {C : R & forall k, nrm (r (t_thr + S k)%nat) ≤ C}.
   Proof.
     destruct inverse_squares_summable as [s hs].
     pose proof (levels_from eta heta L Ms hL0 t_thr levels_thr) as lv.
@@ -177,8 +175,8 @@ Section Theorem13.
                   ≤ k1 (INR (t_thr + S t)) * nrm (r (t_thr + S t)%nat) + k2 (INR (t_thr + S t))).
     { intro t. rewrite (nat_add_succ_r t_thr (S t)).
       assert (l : (t_thr <= t_thr + S t)%nat) by exact (leq_add_r _ _).
-      exact (res_inner_le X sep eta heta Ms M mup mum delta hmup hmum hM0 hdelta0 dl up um hneg htp
-               htm hupM humM hMm hdelta L w0 hM hL t_thr thr_ge (t_thr + S t)%nat l). }
+      exact (res_inner_le X sep eta heta Ms M mup mum delta hmup hmum hM0 hdelta0 dl up um hneg hupM
+               humM hdelta L w0 t_thr htp htm hMm hM hL thr_ge (t_thr + S t)%nat l). }
     exact (residual_bounded_kappa (fun t => r (t_thr + S t)%nat)
              (fun t => k1 (INR (t_thr + S t))) (fun t => k2 (INR (t_thr + S t))) _ _ _
              (fun t => kappa1_nonneg X sep eta heta Ms mup mum hmup hmum _ (pos t))
@@ -191,9 +189,13 @@ Section Theorem13.
 
   (** Theorem 13 (eq. 62): [w(t) = Σ_{m<M} ŵ_m ln∘ᵐ⁺¹ t + ρ(t)] with
       [ρ] bounded. *)
-  Theorem theorem13 : {C : R & forall t, nrm (rho t) ≤ C}.
+  Theorem theorem13 `{lem : ExcludedMiddle} `{ua : Univalence}
+      (htp : forall u, up < u -> - dl u ≤ (1 + exp (- (mup * u))) * exp (- u))
+      (htm : forall u, um < u -> (1 - exp (- (mum * u))) * exp (- u) ≤ - dl u)
+      (hMm : exp (- (mum * M)) ≤ / 2) (hM : st_K X (mm_stage X sep Ms) = 0%nat) (hL : / L = eta)
+      : {C : R & forall t, nrm (rho t) ≤ C}.
   Proof.
-    destruct res_bounded_from as [C hC].
+    destruct (res_bounded_from htp htm hMm hM hL) as [C hC].
     exists (C + h_bound + sum_range (fun t => nrm (rho t)) (S t_thr)). intro t.
     refine (bounded_of_from (fun t => nrm (rho t)) (fun n => inner_norm_nonneg dot _) t_thr _ _ t).
     intro k. rewrite rho_eq.
@@ -207,25 +209,24 @@ End Theorem13.
 
 Section Theorem13Stop.
 
-  Context `{Funext} `{HasTrChoice 0 nat} {d N : nat}
-    (X : Fin N -> fvec (R := R) d) (sep : IsSeparable X) (eta : R) (heta : 0 < eta)
-    (M mup mum delta : R) (hmup : 0 < mup) (hmum : 0 < mum) (hM0 : 0 ≤ M) (hdelta0 : 0 < delta)
-    (dl : R -> R) (up um : R) (hneg : forall u, dl u < 0)
-    (htp : forall u, up < u -> - dl u ≤ (1 + exp (- (mup * u))) * exp (- u))
-    (htm : forall u, um < u -> (1 - exp (- (mum * u))) * exp (- u) ≤ - dl u)
-    (hupM : up ≤ M) (humM : um ≤ M) (hMm : exp (- (mum * M)) ≤ / 2)
-    (hdelta : forall u, u ≤ M -> delta ≤ - dl u)
-    (L : R) (w0 : fvec (R := R) d) (hL : / L = eta) (hL0 : 0 < L)
-    (f : fvec (R := R) d -> R) (hf : IsSmoothVec L f (loss_grad X dl)) (f0 : forall v, 0 ≤ f v).
+  Context `{Funext} `{HasTrChoice 0 nat} {d N : nat} (X : Fin N -> fvec (R := R) d) (sep : IsSeparable X)
+    (eta : R) (heta : 0 < eta) (M mup mum delta : R) (hmup : 0 < mup) (hmum : 0 < mum) (hM0 : 0 ≤ M)
+    (hdelta0 : 0 < delta) (dl : R -> R) (up um : R) (hneg : forall u, dl u < 0) (hupM : up ≤ M)
+    (humM : um ≤ M) (hdelta : forall u, u ≤ M -> delta ≤ - dl u) (L : R) (w0 : fvec (R := R) d)
+    (hL0 : 0 < L) (f : fvec (R := R) d -> R) (hf : IsSmoothVec L f (loss_grad X dl))
+    (f0 : forall v, 0 ≤ f v).
 
   (** Theorem 13 at the paper's stopping stage, the least [m] with
       [S̄_m = ∅] (MaxMarginStages' [stop_stage]), for every separable
       dataset. *)
-  Theorem theorem13_stop
+  Theorem theorem13_stop `{lem : ExcludedMiddle} `{ua : Univalence}
+      (htp : forall u, up < u -> - dl u ≤ (1 + exp (- (mup * u))) * exp (- u))
+      (htm : forall u, um < u -> (1 - exp (- (mum * u))) * exp (- u) ≤ - dl u)
+      (hMm : exp (- (mum * M)) ≤ / 2) (hL : / L = eta)
     : {C : R & forall t, inner_norm dot (rho X sep (stop_stage X sep).1 dl L w0 t) ≤ C}.
   Proof.
-    exact (theorem13 X sep eta heta _ M mup mum delta hmup hmum hM0 hdelta0 dl up um hneg htp htm
-             hupM humM hMm hdelta L w0 (snd (fst (stop_stage X sep).2)) hL hL0 f hf f0).
+    exact (theorem13 X sep eta heta _ M mup mum delta hmup hmum hM0 hdelta0 dl up um hneg hupM humM
+             hdelta L w0 hL0 f hf f0 htp htm hMm (snd (fst (stop_stage X sep).2)) hL).
   Qed.
 
 End Theorem13Stop.
@@ -238,12 +239,12 @@ Section Examples.
     (X : Fin N -> fvec (R := R) d) (sep : IsSeparable X) (eta : R) (heta : 0 < eta).
 
   (** With no stages, [ρ] is the iterate itself, less the empty sum. *)
-  Example rho_no_stages (dl : R -> R) (L : R) (w0 : fvec (R := R) d) (t : nat)
+  Example rho_no_stages `{lem : ExcludedMiddle} `{ua : Univalence}
+      (dl : R -> R) (L : R) (w0 : fvec (R := R) d) (t : nat)
     : rho X sep 0 dl L w0 t = gd_iter L (loss_grad X dl) w0 t - 0 := idpath.
 
   (** With no stages, eq. 84's bound is [0]. *)
-  Example h_bound_no_stages : h_bound X sep eta heta 0 = 0 := idpath.
+  Example h_bound_no_stages `{lem : ExcludedMiddle} `{ua : Univalence}
+      : h_bound X sep eta heta 0 = 0 := idpath.
 
 End Examples.
-
-End Classical.

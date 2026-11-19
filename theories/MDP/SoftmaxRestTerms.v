@@ -72,7 +72,7 @@ Section Terms.
     (hμ1 : fsum μ = 1) (η : R) (hη0 : 0 < η) (hη1 : η ≤ step_size γ)
     (θ1 : forall s, A s -> R) (x : X) (hμ : 0 < μ x)
     (ap : A x) (ip : InList ap (acts x))
-    (hp : 0 < adv_lim t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 η hη0 hη1 θ1 x ap)
+    (hp : 0 < adv_lim t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 η hη0 θ1 hμ1 hη1 x ap)
     (T : nat) (hT : IsLeadTime t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 η hη0 hη1 θ1 x ap T).
 
   Local Notation ι := (/ (1 - γ)).
@@ -80,7 +80,7 @@ Section Terms.
   Local Notation V k := (pol_value t reward acts (softmax acts ne (th k)) γ hγ0 hγ1).
   Local Notation Q k := (pol_q t reward acts (softmax acts ne (th k)) γ hγ0 hγ1).
   Local Notation p k := (softmax_weight acts (th k)).
-  Local Notation Al := (adv_lim t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 η hη0 hη1 θ1).
+  Local Notation Al := (adv_lim t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 η hη0 θ1 hμ1 hη1).
   Local Notation w := (lead_ind t reward acts ne γ hγ0 hγ1 μ η θ1 x ap T).
   Local Notation n := (INR (length (acts x))).
 
@@ -139,7 +139,7 @@ Section Terms.
         pose proof (weight_below_lead t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 η hη0 hη1 θ1
             x ap T hT
                       a ha hn) as hK.
-        pose proof (adv_lim_spec t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 η hη0 hη1 θ1 x a ε he)
+        pose proof (adv_lim_spec t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 η hη0 θ1 hμ1 hη1 x a ε he)
           as hN.
         strip_truncations. destruct hK as [K hK], hN as [N hN]. apply tr.
         exists (nat_max K N). intros k hk. rewrite e1.
@@ -163,7 +163,7 @@ Section Terms.
         cfield_paths. apply Rlt_neq. linarith.
     - (** Positive limit advantage: eventually a positive advantage. *)
       refine (Trunc_functor (-1) _ (adv_eventually_pos t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0
-                                      hμ1 η hη0 hη1 θ1 x a ha)).
+                                      η hη0 θ1 hμ1 hη1 x a ha)).
       intros [K hK]. exists K. intros k hk. rewrite e1.
       pose proof (Rhalf_pos _ ha). pose proof (hK k hk).
       assert (hq : 0 ≤ Q k x a - V k x) by linarith.
@@ -181,7 +181,7 @@ Section Terms.
     pose proof (list_common_time (acts x) (fun b K => forall k, (K <= k)%nat
                   -> - (p k x ap * ε) ≤ (1 - w b) * (p k x b * (Q k x b - V k x)))
                   (fun b s u hsu P k hk => P k (leq_trans hsu hk)) term_eventually) as hK.
-    pose proof (adv_eventually_pos t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 η hη0 hη1 θ1 x
+    pose proof (adv_eventually_pos t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 η hη0 θ1 hμ1 hη1 x
         ap hp) as hA.
     strip_truncations. destruct hK as [K hK], hA as [N hA]. apply tr.
     exists (nat_max K N). intros k hk.
@@ -219,8 +219,8 @@ Section Examples.
     (hμ1 : fsum μ = 1) (η : R) (hη0 : 0 < η) (hη1 : η ≤ step_size γ)
     (θ1 : forall s, A s -> R) (x : X) (hμ : 0 < μ x)
     (ap : A x) (ip : InList ap (acts x))
-    (hp : 0 < adv_lim t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 η hη0 hη1 θ1 x ap) (a : A x)
-    (ha : adv_lim t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 η hη0 hη1 θ1 x a < 0).
+    (hp : 0 < adv_lim t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 η hη0 θ1 hμ1 hη1 x ap) (a : A x)
+    (ha : adv_lim t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 η hη0 θ1 hμ1 hη1 x a < 0).
 
   Example weight_eventually_below
     : merely {K : nat & forall k, (K <= k)%nat

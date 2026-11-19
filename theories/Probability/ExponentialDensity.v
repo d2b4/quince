@@ -28,46 +28,43 @@ From Quince.Analysis Require Import Exp ExpPolyDecay ImproperExp Continuity Deri
 From Quince.Probability Require Import Density.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section Exponential.
 
   Context (lam : R) (hl : 0 < lam).
 
   (** * 1. The density *)
 
-  Definition expo (x : R) : R := if Rle_lt_dec 0 x then lam * exp (- (lam * x)) else 0.
+  Definition expo `{lem : ExcludedMiddle} `{ua : Univalence}
+      (x : R) : R := if Rle_lt_dec 0 x then lam * exp (- (lam * x)) else 0.
 
-  Example expo_unfold (x : R)
+  Example expo_unfold `{lem : ExcludedMiddle} `{ua : Univalence} (x : R)
     : expo x = if Rle_lt_dec 0 x then lam * exp (- (lam * x)) else 0 := idpath.
 
-  Lemma expo_below (x : R) : x < 0 -> expo x = 0.
+  Lemma expo_below `{lem : ExcludedMiddle} `{ua : Univalence} (x : R) : x < 0 -> expo x = 0.
   Proof.
     intro h. unfold expo. destruct (Rle_lt_dec 0 x) as [h' | _].
     - exact (Empty_rec (Rlt_not_le _ _ h h')).
     - reflexivity.
   Qed.
 
-  Lemma expo_above (x : R) : 0 ≤ x -> expo x = lam * exp_decay lam x.
+  Lemma expo_above `{lem : ExcludedMiddle} `{ua : Univalence}
+      (x : R) : 0 ≤ x -> expo x = lam * exp_decay lam x.
   Proof.
     intro h. unfold expo. destruct (Rle_lt_dec 0 x) as [_ | h'].
     - reflexivity.
     - exact (Empty_rec (Rlt_not_le _ _ h' h)).
   Qed.
 
-  Lemma expo_nonneg (x : R) : 0 ≤ expo x.
+  Lemma expo_nonneg `{lem : ExcludedMiddle} `{ua : Univalence} (x : R) : 0 ≤ expo x.
   Proof.
     unfold expo. destruct (Rle_lt_dec 0 x); [| exact (Rle_refl 0)].
     exact (Rlt_le_incl _ _ (Rmult_lt_0_compat _ _ hl (exp_pos _))).
   Qed.
 
-  Let agree (x : R) (h : 0 < x) : expo x = lam * exp_decay lam x
+  Let agree `{lem : ExcludedMiddle} `{ua : Univalence} (x : R) (h : 0 < x) : expo x = lam * exp_decay lam x
     := expo_above x (Rlt_le_incl _ _ h).
 
-  Lemma expo_total : is_improper expo 1.
+  Lemma expo_total `{lem : ExcludedMiddle} `{ua : Univalence} : is_improper expo 1.
   Proof.
     pose proof (improper_from_scal lam _ 0 _ (improper_exp_decay lam hl)) as h.
     refine (transport (is_improper expo) _ (improper_of_halves expo 0 0 _
@@ -75,18 +72,21 @@ Section Exponential.
     cfield_paths. exact (Rlt_neq _ hl).
   Qed.
 
-  Definition exponential : Density := Build_Density expo expo_nonneg expo_total.
+  Definition exponential `{lem : ExcludedMiddle} `{ua : Univalence}
+      : Density := Build_Density expo expo_nonneg expo_total.
 
-  Example exponential_dens : dens exponential = expo := idpath.
+  Example exponential_dens `{lem : ExcludedMiddle} `{ua : Univalence}
+      : dens exponential = expo := idpath.
 
   (** * 2. The distribution function *)
 
-  Definition expo_cdf (x : R) : R := if Rle_lt_dec x 0 then 0 else 1 - exp (- (lam * x)).
+  Definition expo_cdf `{lem : ExcludedMiddle} `{ua : Univalence}
+      (x : R) : R := if Rle_lt_dec x 0 then 0 else 1 - exp (- (lam * x)).
 
-  Example expo_cdf_unfold (x : R)
+  Example expo_cdf_unfold `{lem : ExcludedMiddle} `{ua : Univalence} (x : R)
     : expo_cdf x = if Rle_lt_dec x 0 then 0 else 1 - exp (- (lam * x)) := idpath.
 
-  Theorem exponential_cdf : is_cdf exponential expo_cdf.
+  Theorem exponential_cdf `{lem : ExcludedMiddle} `{ua : Univalence} : is_cdf exponential expo_cdf.
   Proof.
     intro x. unfold expo_cdf. destruct (Rle_lt_dec x 0) as [x0 | x0].
     - exact (improper_to_zero expo x (fun y hy => expo_below y (Rlt_le_trans _ _ _ hy x0))).
@@ -103,11 +103,12 @@ Section Exponential.
 
   (** * 3. Mean and variance *)
 
-  Lemma derivable_expo_tail (x : R)
+  Lemma derivable_expo_tail `{lem : ExcludedMiddle} `{ua : Univalence} (x : R)
     : derivable_pt_lim (fun y => lam * exp_decay lam y) x (lam * (exp_decay lam x * - (lam * 1))).
   Proof. exact (derivable_pt_lim_scal lam _ x _ (derivable_pt_lim_exp_decay lam x)). Qed.
 
-  Lemma decay_lim (q : R -> R) (k : nat) (c : R) (hc : 0 ≤ c) (hq : forall b, q b = pow b k + c)
+  Lemma decay_lim `{lem : ExcludedMiddle} `{ua : Univalence}
+      (q : R -> R) (k : nat) (c : R) (hc : 0 ≤ c) (hq : forall b, q b = pow b k + c)
     : forall eps, 0 < eps
       -> merely {B : R & forall b, B ≤ b -> Rdist (- (q b * exp_decay lam b)) 0 < eps}.
   Proof.
@@ -121,7 +122,8 @@ Section Exponential.
 
   (** A continuous [g] with primitive [- q y exp (- λ y)], where
       [q y = y^k + c], has improper integral [q 0] over [[0, ∞)]. *)
-  Lemma moment_from (g q : R -> R) (k : nat) (c : R) (hc : 0 ≤ c) (hq : forall b, q b = pow b k + c)
+  Lemma moment_from `{lem : ExcludedMiddle} `{ua : Univalence}
+      (g q : R -> R) (k : nat) (c : R) (hc : 0 ≤ c) (hq : forall b, q b = pow b k + c)
     (dg : forall x, {l : R & derivable_pt_lim g x l})
     (hP : forall x, derivable_pt_lim (fun y => - (q y * exp_decay lam y)) x (g x))
     : is_improper_from g 0 (q 0).
@@ -133,7 +135,7 @@ Section Exponential.
     rewrite exp_decay_0. cring_paths.
   Qed.
 
-  Theorem exponential_mean : is_mean exponential (/ lam).
+  Theorem exponential_mean `{lem : ExcludedMiddle} `{ua : Univalence} : is_mean exponential (/ lam).
   Proof.
     pose proof (Rlt_le_incl _ _ (Rinv_pos _ hl)) as il.
     set (g := fun y => y * (lam * exp_decay lam y)).
@@ -152,7 +154,8 @@ Section Exponential.
       unfold g. cfield_paths. exact (Rlt_neq _ hl).
   Qed.
 
-  Theorem exponential_variance : is_variance exponential (/ lam) (/ (lam * lam)).
+  Theorem exponential_variance `{lem : ExcludedMiddle} `{ua : Univalence}
+      : is_variance exponential (/ lam) (/ (lam * lam)).
   Proof.
     refine (exponential_mean, _).
     pose proof (Rlt_le_incl _ _ (Rinv_pos _ (Rmult_lt_0_compat _ _ hl hl))) as il.
@@ -181,5 +184,3 @@ Section Exponential.
   Qed.
 
 End Exponential.
-
-End Classical.

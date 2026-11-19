@@ -61,11 +61,11 @@ Section IteratedIntegrable.
   Lemma slice_lintegral_finite (k : Z -> ennreal) `{!IsMeasurableMap k}
     (hk : lintegral rho k <> infty)
     : lintegral mu (fun x => lintegral nu (fun y => k (g x y))) <> infty.
-  Proof. rewrite (lintegral_iterated g hg mu nu rho hsec hrho k). exact hk. Qed.
+  Proof. rewrite (lintegral_iterated g mu nu rho hg hsec hrho k). exact hk. Qed.
 
   Theorem ae_integrable_slice : ae mu (fun x => IsIntegrable nu (fun y => f (g x y))).
   Proof.
-    pose proof (measurable_slice_lintegral g hg mu nu rho hsec hrho
+    pose proof (measurable_slice_lintegral g mu nu rho hg hsec hrho
                   (fun z => of_real (Rabs (f z)))).
     refine (ae_mono mu _ _ _ (ae_finite_of_lintegral mu _
               (slice_lintegral_finite (fun z => of_real (Rabs (f z)))
@@ -80,11 +80,11 @@ Section IteratedIntegrable.
 
   Local Instance measurable_slice_pos
     : IsMeasurableMap (fun x => lintegral nu (fun y => of_real (f (g x y))))
-    := measurable_slice_lintegral g hg mu nu rho hsec hrho (fun z => of_real (f z)).
+    := measurable_slice_lintegral g mu nu rho hg hsec hrho (fun z => of_real (f z)).
 
   Local Instance measurable_slice_neg
     : IsMeasurableMap (fun x => lintegral nu (fun y => of_real (- f (g x y))))
-    := measurable_slice_lintegral g hg mu nu rho hsec hrho (fun z => of_real (- f z)).
+    := measurable_slice_lintegral g mu nu rho hg hsec hrho (fun z => of_real (- f z)).
 
   Local Instance integrable_slice_pos
     : IsIntegrable mu (fun x => to_real (lintegral nu (fun y => of_real (f (g x y)))))
@@ -106,8 +106,8 @@ Section IteratedIntegrable.
             = integral rho f).
     rewrite (integral_plus mu _ _), (integral_opp mu _).
     rewrite (integral_to_real mu _ hp), (integral_to_real mu _ hn).
-    rewrite (lintegral_iterated g hg mu nu rho hsec hrho (fun z => of_real (f z))).
-    rewrite (lintegral_iterated g hg mu nu rho hsec hrho (fun z => of_real (- f z))).
+    rewrite (lintegral_iterated g mu nu rho hg hsec hrho (fun z => of_real (f z))).
+    rewrite (lintegral_iterated g mu nu rho hg hsec hrho (fun z => of_real (- f z))).
     reflexivity.
   Qed.
 

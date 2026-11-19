@@ -47,11 +47,6 @@ From Quince.Differential Require Import FDeriv Gateaux Lagrangian LagrangianUnif
   C1Complete.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The action and the first variation on [C¹ [a, b]] *)
 
 Section Action.
@@ -60,14 +55,17 @@ Section Action.
 
   Local Notation nrm := (c1_norm a b hab).
 
-  Lemma c1_fun_cont (u : C1ab a b) (x : R) : continuity_pt (c1_fun u) x.
+  Lemma c1_fun_cont `{lem : ExcludedMiddle} `{ua : Univalence}
+      (u : C1ab a b) (x : R) : continuity_pt (c1_fun u) x.
   Proof. exact (derivable_continuous_pt _ x _ (fst (fst u.2) x)). Qed.
 
-  Lemma c1_der_cont (u : C1ab a b) (x : R) : continuity_pt (c1_der u) x.
+  Lemma c1_der_cont `{lem : ExcludedMiddle} `{ua : Univalence}
+      (u : C1ab a b) (x : R) : continuity_pt (c1_der u) x.
   Proof. exact (snd (fst u.2) x). Qed.
 
   (** On [[a, b]], [|u x| + |u' x|] is at most the norm. *)
-  Lemma c1_sum_le_norm (u : C1ab a b) (x : R) (x1 : a ≤ x) (x2 : x ≤ b)
+  Lemma c1_sum_le_norm `{lem : ExcludedMiddle} `{ua : Univalence}
+      (u : C1ab a b) (x : R) (x1 : a ≤ x) (x2 : x ≤ b)
     : Rabs (c1_fun u x) + Rabs (c1_der u x) ≤ nrm u.
   Proof.
     unfold c1_norm.
@@ -78,27 +76,28 @@ Section Action.
   Qed.
 
   (** A function of [(x, u, u')] along [u] is integrable. *)
-  Definition along_integrable (F : R -> R -> R -> R) (hF : forall x u z, cont3_at F x u z)
+  Definition along_integrable `{lem : ExcludedMiddle} `{ua : Univalence}
+      (F : R -> R -> R -> R) (hF : forall x u z, cont3_at F x u z)
     (u : C1ab a b) : Riemann_integrable (fun x => F x (c1_fun u x) (c1_der u x)) a b
     := continuity_implies_RiemannInt _ a b hab
          (fun x _ _ => continuity_along F hF (c1_fun u) (c1_der u) x (c1_fun_cont u x)
                          (c1_der_cont u x)).
 
-  Context (Lag Ly Lz : R -> R -> R -> R)
-    (hL : forall x u z, HasDeriv2 (Lag x) u z (Ly x u z) (Lz x u z))
-    (hLc : forall x u z, cont3_at Lag x u z) (hLy : forall x u z, cont3_at Ly x u z)
-    (hLz : forall x u z, cont3_at Lz x u z).
+  Context (Lag Ly Lz : R -> R -> R -> R).
 
   (** The action of [u]. *)
-  Definition c1_action (u : C1ab a b) : R
+  Definition c1_action `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hLc : forall x u z, cont3_at Lag x u z) (u : C1ab a b) : R
     := action Lag a b (c1_fun u) (c1_der u) (along_integrable Lag hLc u).
 
   (** The integrand of the first variation at [y] in the direction [η]. *)
-  Definition var_integrand (y eta : C1ab a b) (x : R) : R
+  Definition var_integrand `{lem : ExcludedMiddle} `{ua : Univalence} (y eta : C1ab a b) (x : R) : R
     := Ly x (c1_fun y x) (c1_der y x) * c1_fun eta x
        + Lz x (c1_fun y x) (c1_der y x) * c1_der eta x.
 
-  Lemma var_integrable (y eta : C1ab a b) : Riemann_integrable (var_integrand y eta) a b.
+  Lemma var_integrable `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hLy : forall x u z, cont3_at Ly x u z) (hLz : forall x u z, cont3_at Lz x u z)
+      (y eta : C1ab a b) : Riemann_integrable (var_integrand y eta) a b.
   Proof.
     refine (continuity_implies_RiemannInt _ a b hab (fun x _ _ => _)).
     refine (continuity_pt_plus _ _ x (continuity_pt_mult _ _ x _ (c1_fun_cont eta x))
@@ -108,27 +107,32 @@ Section Action.
   Qed.
 
   (** The first variation of the action at [y]: [η ↦ ∫ₐᵇ (L_y η + L_z η')]. *)
-  Definition first_var (y eta : C1ab a b) : R
-    := RiemannInt (var_integrand y eta) a b (var_integrable y eta).
+  Definition first_var `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hLy : forall x u z, cont3_at Ly x u z) (hLz : forall x u z, cont3_at Lz x u z)
+      (y eta : C1ab a b) : R
+    := RiemannInt (var_integrand y eta) a b (var_integrable hLy hLz y eta).
 
-  Global Instance ismodulehom_first_var (y : C1ab a b) : IsModuleHom (R := R) (first_var y).
+  Global Instance ismodulehom_first_var `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hLy : forall x u z, cont3_at Ly x u z) (hLz : forall x u z, cont3_at Lz x u z)
+      (y : C1ab a b) : IsModuleHom (R := R) (first_var hLy hLz y).
   Proof.
     split.
     - intros u v. unfold first_var.
       assert (X : forall x, var_integrand y (u + v) x = var_integrand y u x + var_integrand y v x)
         by (intro x; unfold var_integrand; cbn; cring_paths).
       rewrite (RiemannInt_ext _ _ a b _
-                 (Riemann_integrable_plus _ _ a b (var_integrable y u) (var_integrable y v)) X).
+                 (Riemann_integrable_plus _ _ a b (var_integrable hLy hLz y u) (var_integrable hLy hLz y v)) X).
       exact (RiemannInt_plus _ _ a b _ _ _).
     - intros r u. unfold first_var.
       assert (X : forall x, var_integrand y (scalar r u) x = r * var_integrand y u x)
         by (intro x; unfold var_integrand; cbn; cring_paths).
-      rewrite (RiemannInt_ext _ _ a b _ (Riemann_integrable_scal r _ a b (var_integrable y u)) X).
+      rewrite (RiemannInt_ext _ _ a b _ (Riemann_integrable_scal r _ a b (var_integrable hLy hLz y u)) X).
       exact (RiemannInt_scal r _ a b _ _).
   Qed.
 
-  Global Instance isboundedlinear_first_var (y : C1ab a b)
-    : IsBoundedLinear (K := R) nrm Rabs (first_var y).
+  Global Instance isboundedlinear_first_var `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hLy : forall x u z, cont3_at Ly x u z) (hLz : forall x u z, cont3_at Lz x u z) (y : C1ab a b)
+    : IsBoundedLinear (K := R) nrm Rabs (first_var hLy hLz y).
   Proof.
     split; [exact _ |].
     assert (c1 : continuous_on (fun x => Ly x (c1_fun y x) (c1_der y x)) a b)
@@ -158,7 +162,11 @@ Section Action.
 
   (** * 2. The Fréchet derivative of the action *)
 
-  Theorem action_fderiv (y : C1ab a b) : HasFDerivAt nrm Rabs c1_action y (first_var y).
+  Theorem action_fderiv `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hL : forall x u z, HasDeriv2 (Lag x) u z (Ly x u z) (Lz x u z))
+      (hLc : forall x u z, cont3_at Lag x u z) (hLy : forall x u z, cont3_at Ly x u z)
+      (hLz : forall x u z, cont3_at Lz x u z)
+      (y : C1ab a b) : HasFDerivAt nrm Rabs (c1_action hLc) y (first_var hLy hLz y).
   Proof.
     split; [exact _ |].
     intros eps he.
@@ -176,10 +184,10 @@ Section Action.
                          - Lag x (c1_fun y x) (c1_der y x) - var_integrand y eta x).
     pose proof (Riemann_integrable_minus _ _ a b (along_integrable Lag hLc (y + eta))
                   (along_integrable Lag hLc y)) as p2.
-    pose proof (Riemann_integrable_minus _ _ a b p2 (var_integrable y eta)) as pr.
-    assert (E : fremainder c1_action y (first_var y) eta = RiemannInt rem a b pr).
+    pose proof (Riemann_integrable_minus _ _ a b p2 (var_integrable hLy hLz y eta)) as pr.
+    assert (E : fremainder (c1_action hLc) y (first_var hLy hLz y) eta = RiemannInt rem a b pr).
     { unfold fremainder, c1_action, action, first_var, rem.
-      rewrite (RiemannInt_minus _ _ a b p2 (var_integrable y eta) pr).
+      rewrite (RiemannInt_minus _ _ a b p2 (var_integrable hLy hLz y eta) pr).
       rewrite (RiemannInt_minus _ _ a b (along_integrable Lag hLc (y + eta))
                  (along_integrable Lag hLc y) p2).
       reflexivity. }
@@ -205,19 +213,24 @@ Section Action.
   Qed.
 
   (** The first variation is so the Gâteaux derivative of the action. *)
-  Corollary action_gateaux (y : C1ab a b) : HasGateauxAt c1_action y (first_var y).
-  Proof. exact (fderiv_gateaux nrm c1_action y (first_var y) (action_fderiv y)). Qed.
+  Corollary action_gateaux `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hL : forall x u z, HasDeriv2 (Lag x) u z (Ly x u z) (Lz x u z))
+      (hLc : forall x u z, cont3_at Lag x u z) (hLy : forall x u z, cont3_at Ly x u z)
+      (hLz : forall x u z, cont3_at Lz x u z)
+      (y : C1ab a b) : HasGateauxAt (c1_action hLc) y (first_var hLy hLz y).
+  Proof. exact (fderiv_gateaux nrm (c1_action hLc) y (first_var hLy hLz y) (action_fderiv hL hLc hLy hLz y)). Qed.
 
 End Action.
 
 (** * 3. Examples *)
 
-Example c1_action_const `{Funext} (a b : R) (hab : a ≤ b) (c : R)
+Example c1_action_const `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{Funext} (a b : R) (hab : a ≤ b) (c : R)
   (u : C1ab a b)
   : c1_action a b hab (fun _ _ _ => c) (cont3_const c) u = c * (b - a).
 Proof. exact (action_const c a b _ _ _). Qed.
 
-Example first_var_zero `{Funext} (a b : R) (hab : a ≤ b)
+Example first_var_zero `{lem : ExcludedMiddle} `{ua : Univalence} `{Funext} (a b : R) (hab : a ≤ b)
   (y eta : C1ab a b)
   : first_var a b hab (fun _ _ _ => 0) (fun _ _ _ => 0) (cont3_const 0) (cont3_const 0) y eta
     = 0.
@@ -229,5 +242,3 @@ Proof.
              (fun x _ _ => continuity_pt_const 0 x)) X).
   rewrite RiemannInt_const. cring_paths.
 Qed.
-
-End Classical.

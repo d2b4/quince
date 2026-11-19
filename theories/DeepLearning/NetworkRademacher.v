@@ -51,15 +51,11 @@ From Quince.Learning Require Import SignAverage RademacherSet RademacherSetOps
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The nodes of each layer *)
 
 (** The functions computed by the nodes of layer [k]. *)
-Fixpoint layer_class {d : nat} (sigma : R -> R) (B : R) (k : nat)
+Fixpoint layer_class `{lem : ExcludedMiddle} `{ua : Univalence}
+    {d : nat} (sigma : R -> R) (B : R) (k : nat)
   : ((Fin d -> R) -> R) -> HProp
   := match k with
      | O => fun g => merely {j : Fin d & g = fun x => x j}
@@ -84,7 +80,8 @@ Section NetworkRademacher.
 
   (** * 2. Bounded classes *)
 
-  Lemma l1_hull_bounded (B M : R) (hB : 0 ≤ B) (hM : 0 ≤ M) (V : (Fin n -> R) -> HProp)
+  Lemma l1_hull_bounded `{lem : ExcludedMiddle} `{ua : Univalence}
+      (B M : R) (hB : 0 ≤ B) (hM : 0 ≤ M) (V : (Fin n -> R) -> HProp)
     (hV : forall u, V u -> forall i, Rabs (u i) ≤ M)
     : forall v, l1_hull B V v -> forall i, Rabs (v i) ≤ B * M.
   Proof.
@@ -103,7 +100,7 @@ Section NetworkRademacher.
 
   (** The complexity of the coordinates with [0] added: the average of
       the largest correlation of a column, taken with [0]. *)
-  Lemma urad_layer_zero (sigma : R -> R) (B : R)
+  Lemma urad_layer_zero `{lem : ExcludedMiddle} `{ua : Univalence} (sigma : R -> R) (B : R)
     : IsURad (add_zero (restrict_sample (layer_class sigma B 0)))
         (expect (sign_space n) (fun s => fmax (fun j => signed_sum s (fun i => X i j)))).
   Proof.
@@ -121,7 +118,8 @@ Section NetworkRademacher.
 
   (** * 4. Peeling one layer *)
 
-  Lemma restrict_succ_sub (sigma : R -> R) (hs0 : sigma 0 = 0) (B : R) (hB : 0 ≤ B) (k : nat)
+  Lemma restrict_succ_sub `{lem : ExcludedMiddle} `{ua : Univalence}
+      (sigma : R -> R) (hs0 : sigma 0 = 0) (B : R) (hB : 0 ≤ B) (k : nat)
     (u : Fin n -> R) (hu : add_zero (restrict_sample (layer_class sigma B (S k))) u)
     : image_set (fun v i => sigma (v i)) (l1_hull B (add_zero (restrict_sample (layer_class sigma B k))))
         u.
@@ -139,20 +137,22 @@ Section NetworkRademacher.
 
   (** * 5. The bound *)
 
-  Context (sigma : R -> R) (rho B r : R) (hrho : 0 ≤ rho) (hB : 0 ≤ B) (hr0 : 0 ≤ r)
-    (hs0 : sigma 0 = 0) (hs : forall y z, Rabs (sigma y - sigma z) ≤ rho * Rabs (y - z))
+  Context (sigma : R -> R) (rho B r : R) (hrho : 0 ≤ rho) (hB : 0 ≤ B) (hr0 : 0 ≤ r) (hs0 : sigma 0 = 0)
     (hX : forall j, sum_fin n (fun i => X i j * X i j) ≤ r * r).
 
-  Let V (k : nat) := add_zero (restrict_sample (layer_class sigma B k)).
+  Let V `{lem : ExcludedMiddle} `{ua : Univalence} (k : nat) := add_zero (restrict_sample (layer_class sigma B k)).
 
-  Lemma sigma_abs_le (y : R) : Rabs (sigma y) ≤ rho * Rabs y.
+  Lemma sigma_abs_le `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hs : forall y z, Rabs (sigma y - sigma z) ≤ rho * Rabs (y - z))
+      (y : R) : Rabs (sigma y) ≤ rho * Rabs y.
   Proof.
     pose proof (hs y 0) as h. rewrite hs0 in h.
     assert (e : y - 0 = y) by cring_paths. rewrite e in h.
     assert (e' : sigma y - 0 = sigma y) by cring_paths. rewrite e' in h. exact h.
   Qed.
 
-  Lemma layer_bounded (k : nat)
+  Lemma layer_bounded `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hs : forall y z, Rabs (sigma y - sigma z) ≤ rho * Rabs (y - z)) (k : nat)
     : {M : R & ((0 ≤ M) * (forall u, V k u -> forall i, Rabs (u i) ≤ M))%type}.
   Proof.
     induction k as [| k [M [hM hb]]].
@@ -165,18 +165,22 @@ Section NetworkRademacher.
     - refine (rho * (B * M); (Rmult_le_pos _ _ hrho (Rmult_le_pos _ _ hB hM), _)).
       intros u hu i. pose proof (restrict_succ_sub sigma hs0 B hB k u hu) as hi.
       strip_truncations. destruct hi as [v [hv p]]. rewrite p. cbn.
-      exact (Rle_trans _ _ _ (sigma_abs_le (v i))
+      exact (Rle_trans _ _ _ (sigma_abs_le hs (v i))
                (Rmult_le_compat_l _ _ _ hrho (l1_hull_bounded B M hB hM _ hb v hv i))).
   Qed.
 
-  Lemma layer_urad_exists (k : nat) : {q : R & IsURad (V k) q}.
+  Lemma layer_urad_exists `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hs : forall y z, Rabs (sigma y - sigma z) ≤ rho * Rabs (y - z))
+      (k : nat) : {q : R & IsURad (V k) q}.
   Proof.
-    destruct (layer_bounded k) as [M [_ hb]].
+    destruct (layer_bounded hs k) as [M [_ hb]].
     exact (urad_exists (V k) M hb (tr ((fun _ => 0); tr (inr idpath)))).
   Qed.
 
   (** Telgarsky's Theorem 14.1, for each class with [0] added. *)
-  Theorem urad_layer_class_zero (hd : (0 < d)%nat) (k : nat) (q : R)
+  Theorem urad_layer_class_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hs : forall y z, Rabs (sigma y - sigma z) ≤ rho * Rabs (y - z))
+      (hd : (0 < d)%nat) (k : nat) (q : R)
     (hq : IsURad (V k) q)
     : q ≤ r * pow (2 * rho * B) k * sqrt (2 * ln (INR d + 1)).
   Proof.
@@ -187,16 +191,16 @@ Section NetworkRademacher.
       + rewrite <- ln_1. apply ln_increasing; [exact Rlt_0_1 |].
         pose proof (INR_lt 0 _ hd) as h. cbn in h. linarith.
       + intros lam hl. exact (massart_lam n (fun j i => X i j) r lam hl hX).
-    - destruct (layer_bounded k) as [M [hM hb]].
+    - destruct (layer_bounded hs k) as [M [hM hb]].
       set (W := l1_hull B (V k)).
       assert (hW : forall v, W v -> forall i, Rabs (v i) ≤ B * M)
         by exact (l1_hull_bounded B M hB hM _ hb).
       destruct (urad_exists W (B * M) hW (tr ((fun _ => 0); l1_hull_zero B hB _))) as [q2 hq2].
-      destruct (layer_urad_exists k) as [q3 hq3].
+      destruct (layer_urad_exists hs k) as [q3 hq3].
       destruct (urad_exists (image_set (fun v i => sigma (v i)) W) (rho * (B * M)))
         as [q1 hq1].
       + intros u hu i. strip_truncations. destruct hu as [v [hv p]]. rewrite p. cbn.
-        exact (Rle_trans _ _ _ (sigma_abs_le (v i)) (Rmult_le_compat_l _ _ _ hrho (hW v hv i))).
+        exact (Rle_trans _ _ _ (sigma_abs_le hs (v i)) (Rmult_le_compat_l _ _ _ hrho (hW v hv i))).
       + exact (tr (_; tr ((fun _ => 0); (l1_hull_zero B hB _, idpath)))).
       + pose proof (urad_mono _ _ (restrict_succ_sub sigma hs0 B hB k) q q1 hq hq1) as a1.
         pose proof (urad_contract W (B * M) hW (tr ((fun _ => 0); l1_hull_zero B hB _))
@@ -213,12 +217,14 @@ Section NetworkRademacher.
   Qed.
 
   (** Telgarsky's Theorem 14.1: [URad ≤ r (2ρB)ᵏ √(2 ln (d + 1))]. *)
-  Theorem urad_layer_class (hd : (0 < d)%nat) (k : nat) (q : R)
+  Theorem urad_layer_class `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hs : forall y z, Rabs (sigma y - sigma z) ≤ rho * Rabs (y - z))
+      (hd : (0 < d)%nat) (k : nat) (q : R)
     (hq : IsURad (restrict_sample (layer_class sigma B k)) q)
     : q ≤ r * pow (2 * rho * B) k * sqrt (2 * ln (INR d + 1)).
   Proof.
-    destruct (layer_urad_exists k) as [q' hq'].
-    refine (Rle_trans _ _ _ (urad_mono _ (V k) _ q q' hq hq') (urad_layer_class_zero hd k q' hq')).
+    destruct (layer_urad_exists hs k) as [q' hq'].
+    refine (Rle_trans _ _ _ (urad_mono _ (V k) _ q q' hq hq') (urad_layer_class_zero hs hd k q' hq')).
     intros u hu. exact (tr (inl hu)).
   Qed.
 
@@ -227,20 +233,20 @@ End NetworkRademacher.
 (** * 6. Examples *)
 
 (** The first coordinate is a node of layer [0]. *)
-Example layer_class_coord (sigma : R -> R) (B : R)
+Example layer_class_coord `{lem : ExcludedMiddle} `{ua : Univalence} (sigma : R -> R) (B : R)
   : layer_class (d := 2) sigma B 0 (fun x => x (inr tt))
   := tr (inr tt; idpath).
 
 (** The node with no inputs, [σ 0], is in every layer above [0]. *)
-Example layer_class_empty (sigma : R -> R) (B : R) (hB : 0 ≤ B) (k : nat)
+Example layer_class_empty `{lem : ExcludedMiddle} `{ua : Univalence}
+    (sigma : R -> R) (B : R) (hB : 0 ≤ B) (k : nat)
   : layer_class (d := 2) sigma B (S k) (fun _ => sigma 0)
   := tr (0%nat; ((fun _ => 0); ((fun _ _ => 0); ((hB, fun j : Fin 0 => Empty_rec j), idpath)))).
 
-Example restrict_coord `{Funext} (X : Fin 3 -> Fin 2 -> R) (sigma : R -> R) (B : R)
+Example restrict_coord `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{Funext} (X : Fin 3 -> Fin 2 -> R) (sigma : R -> R) (B : R)
   : restrict_sample X (layer_class sigma B 0) (fun i => X i (inr tt))
   := tr ((fun x => x (inr tt)); (tr (inr tt; idpath), idpath)).
 
 Example add_zero_zero `{Funext} (V : (Fin 3 -> R) -> HProp) : add_zero V (fun _ => 0)
   := tr (inr idpath).
-
-End Classical.

@@ -37,15 +37,11 @@ From Quince.MDP Require Import Pmf Mdp BellmanOptimal BellmanResidual
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. A sum of absolute values squared *)
 
 (** [(Σ_x |a_x|)² ≤ n Σ_x a_x²] over [n] states. *)
-Lemma fsum_abs_sq `{Funext} {X : Type} `{Finite X} (a : X -> R)
+Lemma fsum_abs_sq `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{Funext} {X : Type} `{Finite X} (a : X -> R)
   : fsum (fun x => Rabs (a x)) * fsum (fun x => Rabs (a x))
     ≤ fsum (fun _ : X => 1) * fsum (fun x => a x * a x).
 Proof.
@@ -86,15 +82,11 @@ Qed.
 
 Section Lojasiewicz.
 
-  Context `{Funext} {X : Type} `{Finite X} {A : X -> Type}
-    (t : forall s, A s -> Pmf X) (reward : forall s, A s -> X -> R)
-    (hr0 : forall s a y, 0 ≤ reward s a y) (hr1 : forall s a y, reward s a y ≤ 1)
-    (acts : forall s, list (A s)) (ne : forall s, acts s <> nil)
-    (γ : R) (hγ0 : 0 ≤ γ) (hγ1 : γ < 1) (μ : X -> R) (hμ : forall x, 0 < μ x)
-    (hμ1 : fsum μ = 1) (σ : DecRule (A := A)) (hσ : forall s, InList (σ s) (acts s))
-    (hopt : forall x a, InList a (acts x)
-                        -> act_value t reward γ (ltv t reward σ γ hγ0 hγ1) x a
-                           ≤ ltv t reward σ γ hγ0 hγ1 x).
+  Context `{Funext} {X : Type} `{Finite X} {A : X -> Type} (t : forall s, A s -> Pmf X)
+    (reward : forall s, A s -> X -> R) (hr0 : forall s a y, 0 ≤ reward s a y)
+    (hr1 : forall s a y, reward s a y ≤ 1) (acts : forall s, list (A s))
+    (ne : forall s, acts s <> nil) (γ : R) (hγ0 : 0 ≤ γ) (hγ1 : γ < 1) (μ : X -> R)
+    (hμ : forall x, 0 < μ x) (σ : DecRule (A := A)) (hσ : forall s, InList (σ s) (acts s)).
 
   Local Notation ι := (/ (1 - γ)).
   Local Notation Vσ := (ltv t reward σ γ hγ0 hγ1).
@@ -112,7 +104,7 @@ Section Lojasiewicz.
 
   Local Notation p := (softmax_weight acts θ).
 
-  Lemma advantage_le_grad (x : X)
+  Lemma advantage_le_grad `{lem : ExcludedMiddle} `{ua : Univalence} (x : X)
     : Rabs (Q θ x (σ x) - V θ x) ≤ Rabs (g θ x (σ x)) * / (μ x * p x (σ x)).
   Proof.
     assert (hp : 0 < p x (σ x)).
@@ -137,10 +129,10 @@ Section Lojasiewicz.
     rewrite (Rinv_l _ (Rlt_neq _ hmp)). cring_paths.
   Qed.
 
-  Context (m c : R) (hm : 0 < m) (hc : 0 < c) (hμm : forall x, m ≤ μ x)
-    (hpc : forall x, c ≤ p x (σ x)).
+  Context (m c : R) (hm : 0 < m) (hc : 0 < c) (hμm : forall x, m ≤ μ x).
 
-  Theorem gap_le_grad
+  Theorem gap_le_grad `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hμ1 : fsum μ = 1) (hpc : forall x, c ≤ p x (σ x))
     : gap θ ≤ ι * / (m * c) * fsum (fun x => Rabs (g θ x (σ x))).
   Proof.
     pose proof (Rlt_minus_pos _ _ hγ1) as hg. pose proof (Rinv_pos _ hg) as hi.
@@ -167,7 +159,8 @@ Section Lojasiewicz.
     refine (Rle_rewrite_l _ (Rle_rewrite_r _ k)); cring_paths.
   Qed.
 
-  Lemma grad_sigma_sq : fsum (fun x => g θ x (σ x) * g θ x (σ x)) ≤ G θ.
+  Lemma grad_sigma_sq `{lem : ExcludedMiddle} `{ua : Univalence}
+      : fsum (fun x => g θ x (σ x) * g θ x (σ x)) ≤ G θ.
   Proof.
     apply fsum_le. intros x.
     exact (list_sum_map_inlist_le (fun a => g θ x a * g θ x a) (acts x) (fun a _ => Rle_0_sqr _)
@@ -175,13 +168,18 @@ Section Lojasiewicz.
   Qed.
 
   (** The Łojasiewicz inequality squared: [(δ (1 - γ) m c)² ≤ n G]. *)
-  Theorem gap_sq_le
+  Theorem gap_sq_le `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hμ1 : fsum μ = 1)
+      (hopt : forall x a, InList a (acts x)
+                        -> act_value t reward γ (ltv t reward σ γ hγ0 hγ1) x a
+                           ≤ ltv t reward σ γ hγ0 hγ1 x)
+      (hpc : forall x, c ≤ p x (σ x))
     : (gap θ * ((1 - γ) * (m * c))) * (gap θ * ((1 - γ) * (m * c))) ≤ n * G θ.
   Proof.
     pose proof (Rlt_minus_pos _ _ hγ1) as hg.
     assert (hmc : 0 < m * c) by exact (Rmult_lt_0_compat _ _ hm hc).
     assert (hk : 0 < (1 - γ) * (m * c)) by exact (Rmult_lt_0_compat _ _ hg hmc).
-    pose proof gap_le_grad as h.
+    pose proof (gap_le_grad hμ1 hpc) as h.
     pose proof (fsum_abs_sq (fun x => g θ x (σ x))) as q3. cbv beta in q3.
     set (S1 := fsum (fun x => Rabs (g θ x (σ x)))) in *.
     pose proof (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ hk) h) as h'.
@@ -191,7 +189,7 @@ Section Lojasiewicz.
     set (d := gap θ * ((1 - γ) * (m * c))) in *.
     assert (hd : 0 ≤ d)
       by exact (Rmult_le_pos _ _
-                  (fst (softmax_gap_bounds t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ hμ1 σ hopt θ))
+                  (fst (softmax_gap_bounds t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ σ hμ1 hopt θ))
                   (Rlt_le_incl _ _ hk)).
     pose proof (Rmult_le_compat_l _ _ _ hd h') as q1.
     pose proof (Rmult_le_compat_r _ _ _ (Rle_trans _ _ _ hd h') h') as q2.
@@ -202,5 +200,3 @@ Section Lojasiewicz.
   Qed.
 
 End Lojasiewicz.
-
-End Classical.

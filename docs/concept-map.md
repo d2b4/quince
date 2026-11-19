@@ -543,6 +543,30 @@ lemmas, once bound per declaration, leave an instance goal at `rewrite`
 in unchanged callers (`Probability/BinomialMoments`, `WeakLaw`,
 `MDP/StochasticPolicy`, `Learning/StackRun`). Left: 332 files with a
 `Section Classical`.
+Step (41), 2026-11-19, the same rule on those 332 files less the two
+above, with the moves refined to the binder: each file compiled alone,
+and where an inner `Context` failed at its own line only the binder
+group the error's environment points at moved, not the whole `Context`
+(67 of the files landed needed it); a `Let` whose body needs the
+hypotheses binds those its error names (20 in 16 files); a file's own
+later uses of a moved lemma given their arguments in the new order (23).
+88 files rewritten (`MDP/` 34, `Differential/` 10, `Probability/` 9,
+`Learning/` 9, others 26): 328 binder groups moved, 345 declarations
+take them, 375 uses given them; of the files' declarations 744 bind
+both hypotheses, 83 only `Univalence`, 84 neither. 139 uses in other
+files given their arguments in the new order, 17 rewrites in 5 files
+given the explicit arguments before the hypotheses. Put back: 7 files
+whose callers apply their lemmas positionally through a `Local
+Notation` or a `refine` whose holes change order (`Analysis/DermanSacks`,
+`DermanSacksCore`, `Complexity/AkraBazziPerturbedSteps`,
+`Probability/QuotientMap`, `MDP/DvoretzkyExtended`,
+`JaakkolaUnbounded`, `TsitsiklisMomentBound`), and 2 by universes
+(`Differential/DiffeoOpen`, `DiffeoOpenEq`). Not rewritten otherwise:
+174 the script skips (a moved binder in a nested section 69, a `Local
+Notation` naming a moved variable 47, a `Record` or `Class` taking the
+hypotheses 24, other 34), 3 the script cannot read (`Variables`), and
+56 that do not compile alone. Left: 244
+files with a `Section Classical`.
 Owner request, 2026-11-18 (docs/process/decisions.md, "split the
 reals' structure"): finish the switch first, then split `Reals/Dedekind`
 into a constructive layer (ring, strict order, apartness, Archimedean

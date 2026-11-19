@@ -27,23 +27,18 @@ From Quince.Analysis Require Import Sequences IntermediateValue DarbouxSums Darb
   IntegralLinear.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Vanishing on an open interval *)
 
 Section Vanish.
 
   Context (f : R -> R) (u v : R) (uv : u < v) (h : forall x, u < x -> x < v -> f x = 0).
 
-  Let K : R := Rabs (f u) + Rabs (f v).
+  Let K `{lem : ExcludedMiddle} `{ua : Univalence} : R := Rabs (f u) + Rabs (f v).
 
-  Lemma K_nonneg : 0 ≤ K.
+  Lemma K_nonneg `{lem : ExcludedMiddle} `{ua : Univalence} : 0 ≤ K.
   Proof. exact (Rle_rewrite_l (Rplus_0_l 0) (Rplus_le_compat _ _ _ _ (Rabs_pos _) (Rabs_pos _))). Qed.
 
-  Lemma bound_u : prod (- K ≤ f u) (f u ≤ K).
+  Lemma bound_u `{lem : ExcludedMiddle} `{ua : Univalence} : prod (- K ≤ f u) (f u ≤ K).
   Proof.
     split.
     - refine (Rle_trans _ _ _ (Ropp_le_contravar _ _ _) (Rabs_opp_le (f u))).
@@ -51,7 +46,7 @@ Section Vanish.
     - exact (Rle_trans _ _ _ (Rle_abs _) (Rle_plus_nonneg _ _ (Rabs_pos _))).
   Qed.
 
-  Lemma bound_v : prod (- K ≤ f v) (f v ≤ K).
+  Lemma bound_v `{lem : ExcludedMiddle} `{ua : Univalence} : prod (- K ≤ f v) (f v ≤ K).
   Proof.
     split.
     - refine (Rle_trans _ _ _ (Ropp_le_contravar _ _ _) (Rabs_opp_le (f v))).
@@ -60,16 +55,17 @@ Section Vanish.
                (Rle_rewrite_r (Rplus_comm _ _) (Rle_plus_nonneg _ _ (Rabs_pos _)))).
   Qed.
 
-  Lemma bound_zero (y : R) (hy : u < y) (hy' : y < v) : prod (- K ≤ f y) (f y ≤ K).
+  Lemma bound_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+      (y : R) (hy : u < y) (hy' : y < v) : prod (- K ≤ f y) (f y ≤ K).
   Proof.
     rewrite (h y hy hy'). pose proof K_nonneg as k0.
     exact (Rle_rewrite_r Ropp_0 (Ropp_le_contravar _ _ k0), k0).
   Qed.
 
-  Lemma half_gap_pos : 0 < (v - u) / 2.
+  Lemma half_gap_pos `{lem : ExcludedMiddle} `{ua : Univalence} : 0 < (v - u) / 2.
   Proof. exact (Rhalf_pos _ (Rlt_minus_pos _ _ uv)). Qed.
 
-  Theorem squeezed_zero_open : squeezed f u v 0.
+  Theorem squeezed_zero_open `{lem : ExcludedMiddle} `{ua : Univalence} : squeezed f u v 0.
   Proof.
     intros eps he.
     pose proof K_nonneg as k0.
@@ -137,14 +133,15 @@ End Vanish.
 
 (** * 2. Agreeing on an open interval *)
 
-Lemma squeezed_degenerate (f : R -> R) (u : R) : squeezed f u u 0.
+Lemma squeezed_degenerate `{ua : Univalence} (f : R -> R) (u : R) : squeezed f u u 0.
 Proof.
   intros eps he. apply tr. exists 0, 0.
   refine ((lower_nil u, upper_nil u), ((Rle_refl 0, Rle_refl 0), _)).
   refine (Rlt_rewrite_l _ he). cring_paths.
 Qed.
 
-Lemma squeezed_zero_open_le (f : R -> R) (u v : R) (uv : u ≤ v)
+Lemma squeezed_zero_open_le `{lem : ExcludedMiddle} `{ua : Univalence}
+    (f : R -> R) (u v : R) (uv : u ≤ v)
   (h : forall x, u < x -> x < v -> f x = 0) : squeezed f u v 0.
 Proof.
   destruct uv as [lt | e].
@@ -152,7 +149,8 @@ Proof.
   - destruct e. exact (squeezed_degenerate f u).
 Qed.
 
-Theorem squeezed_agree_open (f g : R -> R) (u v : R) (uv : u ≤ v)
+Theorem squeezed_agree_open `{lem : ExcludedMiddle} `{ua : Univalence}
+    (f g : R -> R) (u v : R) (uv : u ≤ v)
   (h : forall x, u < x -> x < v -> f x = g x) (pg : Riemann_integrable g u v)
   : squeezed f u v (RiemannInt g u v pg).
 Proof.
@@ -164,15 +162,15 @@ Proof.
   cring_paths.
 Qed.
 
-Corollary Riemann_integrable_agree_open (f g : R -> R) (u v : R) (uv : u ≤ v)
+Corollary Riemann_integrable_agree_open `{lem : ExcludedMiddle} `{ua : Univalence}
+    (f g : R -> R) (u v : R) (uv : u ≤ v)
   (h : forall x, u < x -> x < v -> f x = g x) (pg : Riemann_integrable g u v)
   : Riemann_integrable f u v.
 Proof. exact (squeeze_integrable f u v _ (squeezed_agree_open f g u v uv h pg)). Qed.
 
-Corollary RiemannInt_agree_open (f g : R -> R) (u v : R) (uv : u ≤ v)
+Corollary RiemannInt_agree_open `{lem : ExcludedMiddle} `{ua : Univalence}
+    (f g : R -> R) (u v : R) (uv : u ≤ v)
   (h : forall x, u < x -> x < v -> f x = g x) (pf : Riemann_integrable f u v)
   (pg : Riemann_integrable g u v)
   : RiemannInt f u v pf = RiemannInt g u v pg.
 Proof. exact (RiemannInt_squeeze f u v _ pf (squeezed_agree_open f g u v uv h pg)). Qed.
-
-End Classical.

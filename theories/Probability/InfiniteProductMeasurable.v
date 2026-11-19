@@ -36,11 +36,6 @@ From Quince.Probability Require Import SequenceProduct InfiniteProduct InfiniteP
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_seq_small.
 #[local] Existing Instance measurable_ennreal.
 #[local] Existing Instance measurable_R.
@@ -52,7 +47,8 @@ Section Measurability.
     {A : Type} `{IsSigmaAlgebra A}.
 
   (** A finite product of measurable maps into [ennreal] is measurable. *)
-  Lemma measurable_eprod_upto (n : nat) : forall (f : nat -> T -> ennreal),
+  Lemma measurable_eprod_upto `{lem : ExcludedMiddle} `{ua : Univalence}
+      (n : nat) : forall (f : nat -> T -> ennreal),
     (forall i, IsMeasurableMap (f i)) -> IsMeasurableMap (fun t => eprod_upto (fun i => f i t) n).
   Proof.
     induction n as [|n IH]; intros f hf.
@@ -64,19 +60,20 @@ Section Measurability.
   (** * 2. The λ-system and the theorem *)
 
   Context `{HasTrChoice 0 nat} `{HasDependentChoice (nat * (A * (nat -> (nat -> A) -> HProp)))}
-    (P : T -> nat -> (A -> HProp) -> ennreal) (hP : forall t k, IsMassOne (P t k))
-    (mP : forall k B, is_measurable B -> IsMeasurableMap (fun t => P t k B)) (c : nat -> A).
+    (P : T -> nat -> (A -> HProp) -> ennreal) (c : nat -> A).
 
-  Let Q (t : T) : ((nat -> A) -> HProp) -> ennreal := seq_infinite_prod (P t) c.
+  Let Q `{lem : ExcludedMiddle} `{ua : Univalence} (t : T) : ((nat -> A) -> HProp) -> ennreal := seq_infinite_prod (P t) c.
 
   (** The measurable sets [E] at which [t ↦ P_t^∞(E)] is measurable. *)
-  Definition prod_measurable_in (E : (nat -> A) -> HProp) : Type
+  Definition prod_measurable_in `{lem : ExcludedMiddle} `{ua : Univalence}
+      (E : (nat -> A) -> HProp) : Type
     := is_measurable E * IsMeasurableMap (fun t => Q t E).
 
   (** They form a λ-system: [P_t^∞] has mass 1, the mass of a complement
       is [1] minus the mass, and a disjoint union's is the supremum of
       its partial sums. *)
-  Lemma islambdasystem_prod_measurable_in : IsLambdaSystem prod_measurable_in.
+  Lemma islambdasystem_prod_measurable_in `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hP : forall t k, IsMassOne (P t k)) : IsLambdaSystem prod_measurable_in.
   Proof.
     pose proof (fun t => ismassone_seq_infinite_prod (P t) c (hP t)) as hQ.
     pose proof (issigmaalgebra_seq_small (A:=A)) as hS.
@@ -110,11 +107,14 @@ Section Measurability.
   Qed.
 
   (** The product's value at a measurable set is measurable in the parameter. *)
-  Theorem measurable_seq_infinite_prod (E : (nat -> A) -> HProp) (mE : is_measurable E)
+  Theorem measurable_seq_infinite_prod `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hP : forall t k, IsMassOne (P t k))
+      (mP : forall k B, is_measurable B -> IsMeasurableMap (fun t => P t k B))
+      (E : (nat -> A) -> HProp) (mE : is_measurable E)
     : IsMeasurableMap (fun t => seq_infinite_prod (P t) c E).
   Proof.
     refine (snd (@dynkin _ _ _ is_seq_rect _ prod_measurable_in
-                   islambdasystem_prod_measurable_in _ E (generated_seq_rect E mE))).
+                   (islambdasystem_prod_measurable_in hP) _ E (generated_seq_rect E mE))).
     intros V [n [B [mB p]]]. destruct p.
     refine (measurable_seq_small_change _ (measurable_seq_rect B mB n), _).
     refine (transport IsMeasurableMap
@@ -124,7 +124,8 @@ Section Measurability.
 End Measurability.
 
 (** The i.i.d. case, [P_t^∞ = P_t ⊗ P_t ⊗ …]. *)
-Corollary measurable_seq_iid_prod {T : Type} `{IsSigmaAlgebra T}
+Corollary measurable_seq_iid_prod `{lem : ExcludedMiddle} `{ua : Univalence}
+    {T : Type} `{IsSigmaAlgebra T}
   {A : Type} `{IsSigmaAlgebra A} `{HasTrChoice 0 nat}
   `{HasDependentChoice (nat * (A * (nat -> (nat -> A) -> HProp)))}
   (P : T -> (A -> HProp) -> ennreal) (hP : forall t, IsMassOne (P t))
@@ -132,17 +133,16 @@ Corollary measurable_seq_iid_prod {T : Type} `{IsSigmaAlgebra T}
   (E : (nat -> A) -> HProp) (mE : is_measurable E)
   : IsMeasurableMap (fun t => seq_infinite_prod (fun _ => P t) c E).
 Proof.
-  exact (measurable_seq_infinite_prod (fun t _ => P t) (fun t _ => hP t) (fun _ => mP) c E mE).
+  exact (measurable_seq_infinite_prod (fun t _ => P t) c (fun t _ => hP t) (fun _ => mP) E mE).
 Qed.
 
 (** * 3. Examples *)
 
 (** The whole space is in the λ-system. *)
-Example prod_measurable_in_top {T : Type} `{IsSigmaAlgebra T}
+Example prod_measurable_in_top `{lem : ExcludedMiddle} `{ua : Univalence}
+    {T : Type} `{IsSigmaAlgebra T}
   {A : Type} `{IsSigmaAlgebra A} `{HasTrChoice 0 nat}
   `{HasDependentChoice (nat * (A * (nat -> (nat -> A) -> HProp)))}
   (P : T -> nat -> (A -> HProp) -> ennreal) (hP : forall t k, IsMassOne (P t k)) (c : nat -> A)
   : prod_measurable_in P c ⊤
-  := lambda_top (IsLambdaSystem := islambdasystem_prod_measurable_in P hP c).
-
-End Classical.
+  := lambda_top (IsLambdaSystem := islambdasystem_prod_measurable_in P c hP).

@@ -31,14 +31,10 @@ From Quince.Analysis Require Import Sequences Series LimitAlgebra LimitOrder Abs
   MultiIndex MultiMajorant MultiSumExchange.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Finite sums of series *)
 
-Lemma infinite_sum_sum (F : nat -> nat -> R) (L : nat -> R)
+Lemma infinite_sum_sum `{lem : ExcludedMiddle} `{ua : Univalence}
+    (F : nat -> nat -> R) (L : nat -> R)
   (h : forall e, infinite_sum (fun d => F d e) (L e)) (E : nat)
   : infinite_sum (fun d => sum_f_R0 (fun e => F d e) E) (sum_f_R0 L E).
 Proof.
@@ -49,7 +45,8 @@ Proof.
   - refine (infinite_sum_ext _ _ _ (fun d => (tech5 _ _)^) (infinite_sum_plus _ _ _ _ IH (h (S E)))).
 Qed.
 
-Lemma infinite_sum_msum (n e : nat) : forall (F : nat -> (Fin n -> nat) -> R)
+Lemma infinite_sum_msum `{lem : ExcludedMiddle} `{ua : Univalence}
+    (n e : nat) : forall (F : nat -> (Fin n -> nat) -> R)
   (L : (Fin n -> nat) -> R), (forall β, infinite_sum (fun d => F d β) (L β))
   -> infinite_sum (fun d => msum n e (F d)) (msum n e L).
 Proof.
@@ -65,7 +62,7 @@ Qed.
 
 (** * 2. Triangular double series *)
 
-Lemma sum_f_R0_extend (f : nat -> R) (d D : nat) (hd : (d <= D)%nat)
+Lemma sum_f_R0_extend `{ua : Univalence} (f : nat -> R) (d D : nat) (hd : (d <= D)%nat)
   (h : forall e, (d < e)%nat -> f e = 0)
   : sum_f_R0 f D = sum_f_R0 f d.
 Proof.
@@ -76,7 +73,8 @@ Proof.
   exact (leq_succ (leq_add_l _ _)).
 Qed.
 
-Lemma sum_f_R0_le_longer (f : nat -> R) (hf : forall e, 0 ≤ f e) (d D : nat) (hd : (d <= D)%nat)
+Lemma sum_f_R0_le_longer `{lem : ExcludedMiddle} `{ua : Univalence}
+    (f : nat -> R) (hf : forall e, 0 ≤ f e) (d D : nat) (hd : (d <= D)%nat)
   : sum_f_R0 f d ≤ sum_f_R0 f D.
 Proof.
   rewrite <- (nat_add_sub_l_cancel hd). generalize (D - d)%nat as j. intros j.
@@ -87,14 +85,15 @@ Qed.
 
 Section Triangular.
 
-  Context (T : nat -> nat -> R) (hT : forall d e, (d < e)%nat -> T d e = 0)
-    (K : R) (hK : infinite_sum (fun d => sum_f_R0 (fun e => Rabs (T d e)) d) K).
+  Context (T : nat -> nat -> R) (hT : forall d e, (d < e)%nat -> T d e = 0) (K : R).
 
-  Let A (d : nat) : R := sum_f_R0 (fun e => Rabs (T d e)) d.
+  Let A `{lem : ExcludedMiddle} `{ua : Univalence} (d : nat) : R := sum_f_R0 (fun e => Rabs (T d e)) d.
 
-  Let A_nonneg (d : nat) : 0 ≤ A d := cond_pos_sum _ _ (fun _ => Rabs_pos _).
+  Let A_nonneg `{lem : ExcludedMiddle} `{ua : Univalence} (d : nat) : 0 ≤ A d := cond_pos_sum _ _ (fun _ => Rabs_pos _).
 
-  Lemma tri_series_col_cv (e : nat) : {B : R & infinite_sum (fun d => T d e) B}.
+  Lemma tri_series_col_cv `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hK : infinite_sum (fun d => sum_f_R0 (fun e => Rabs (T d e)) d) K)
+      (e : nat) : {B : R & infinite_sum (fun d => T d e) B}.
   Proof.
     refine (sum_cv_compare _ _ (fun d => _) K hK).
     destruct (dec (d < e)%nat) as [l | nl].
@@ -103,14 +102,18 @@ Section Triangular.
                (fst geq_iff_not_lt nl)).
   Qed.
 
-  Lemma tri_series_row_cv : {L : R & infinite_sum (fun d => sum_f_R0 (fun e => T d e) d) L}.
+  Lemma tri_series_row_cv `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hK : infinite_sum (fun d => sum_f_R0 (fun e => Rabs (T d e)) d) K)
+      : {L : R & infinite_sum (fun d => sum_f_R0 (fun e => T d e) d) L}.
   Proof. exact (sum_cv_compare _ _ (fun d => sum_f_R0_abs_le _ _) K hK). Qed.
 
-  Context (B : nat -> R) (hB : forall e, infinite_sum (fun d => T d e) (B e)).
+  Context (B : nat -> R).
 
   (** The column sums up to [D] differ from the row sums up to [D] by
       at most the tail of [Σ A] after [D]. *)
-  Lemma tri_series_partial_diff (D : nat)
+  Lemma tri_series_partial_diff `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hK : infinite_sum (fun d => sum_f_R0 (fun e => Rabs (T d e)) d) K)
+      (hB : forall e, infinite_sum (fun d => T d e) (B e)) (D : nat)
     : Rabs (sum_f_R0 B D - sum_f_R0 (fun d => sum_f_R0 (fun e => T d e) d) D)
       ≤ K - sum_range A (S D).
   Proof.
@@ -134,7 +137,10 @@ Section Triangular.
   Qed.
 
   (** The sum of the column sums is the sum of the row sums. *)
-  Theorem tri_series_swap (L : R) (hL : infinite_sum (fun d => sum_f_R0 (fun e => T d e) d) L)
+  Theorem tri_series_swap `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hK : infinite_sum (fun d => sum_f_R0 (fun e => Rabs (T d e)) d) K)
+      (hB : forall e, infinite_sum (fun d => T d e) (B e))
+      (L : R) (hL : infinite_sum (fun d => sum_f_R0 (fun e => T d e) d) L)
     : infinite_sum B L.
   Proof.
     assert (R0 : Un_cv (fun D => K - sum_range A (S D)) 0).
@@ -146,7 +152,7 @@ Section Triangular.
               (transport (Un_cv _) _ (CV_minus _ _ _ _ hL R0))
               (transport (Un_cv _) _ (CV_plus _ _ _ _ hL R0)) (fun D => _) (fun D => _));
       [cring_paths | cring_paths | |];
-      pose proof (tri_series_partial_diff D) as h;
+      pose proof (tri_series_partial_diff hK hB D) as h;
       pose proof (Rle_abs (sum_f_R0 B D - sum_f_R0 (fun d => sum_f_R0 (fun e => T d e) d) D))
         as h1;
       pose proof (Rle_abs (- (sum_f_R0 B D - sum_f_R0 (fun d => sum_f_R0 (fun e => T d e) d) D)))
@@ -155,5 +161,3 @@ Section Triangular.
   Qed.
 
 End Triangular.
-
-End Classical.

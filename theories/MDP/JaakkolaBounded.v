@@ -65,39 +65,15 @@ From Quince.MDP Require Import DvoretzkyL2 TsitsiklisNorm TsitsiklisLemma1
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 
 (** * 1. The noise run and lemma 3's recursion *)
 
 Section Bounded.
-  Context `{HasTrChoice 0 nat} {X : Type} `{IsSigmaAlgebra X}
-    (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}
+  Context `{HasTrChoice 0 nat} {X : Type} `{IsSigmaAlgebra X} (P : (X -> HProp) -> R)
     (F : nat -> (X -> HProp) -> Type) `{!IsFiltration F}.
-  Context {n : nat} (x alpha beta w Fd : nat -> Fin n -> X -> R) (g A : R)
-    (hg0 : 0 < g) (hg1 : g < 1) (hA : 0 ≤ A)
-    `{hw : forall t i, IsLp (pmeasure P) 2 (w t i)}
-    (mx0 : forall i, @IsMeasurableMap X R (F 0%nat) _ (x 0%nat i))
-    (ma : forall i, IsAdapted F (fun t => alpha t i))
-    (mb : forall i, IsAdapted F (fun t => beta t i))
-    (mF : forall t i, @IsMeasurableMap X R (F (S t)) _ (Fd t i))
-    (mw : forall t i, @IsMeasurableMap X R (F (S t)) _ (w t i))
-    (ha01 : ae (pmeasure P) (fun z => forall t i, (0 ≤ alpha t i z) * (alpha t i z ≤ 1)))
-    (hb0 : ae (pmeasure P) (fun z => forall t i, 0 ≤ beta t i z))
-    (hba : ae (pmeasure P) (fun z => forall t i, beta t i z ≤ alpha t i z))
-    (ha : ae (pmeasure P) (fun z => forall i, cv_infty (sum_range (fun t => alpha t i z))))
-    (hce : forall t i, cond_exp (pmeasure P) (F t) (filtration_sigma t) (filtration_sub t)
-                         (l2_class (pmeasure P) (w t i)) = zero_l2 (pmeasure P))
-    (hv : forall t i, {h : X -> ennreal
-                       & prod (is_cond_exp_pos (pmeasure P) (F t) (fun z => of_real (w t i z * w t i z)) h)
-                           (ae (pmeasure P) (fun z => h z ≤ of_real
-                              (A * ((1 + vmax_abs n (fun j => x t j z)) * (1 + vmax_abs n (fun j => x t j z))))))})
-    (hF : ae (pmeasure P) (fun z => forall t i, Rabs (Fd t i z) ≤ g * vmax_abs n (fun j => x t j z)))
-    (hbd : ae (pmeasure P) (fun z => merely {c : R & forall t i, Rabs (x t i z) ≤ c}))
+  Context {n : nat} (x alpha beta w Fd : nat -> Fin n -> X -> R) (g A : R) (hg0 : 0 < g) (hg1 : g < 1)
+    (hA : 0 ≤ A)
     (hrec : forall t i z, x (S t) i z = (1 - alpha t i z) * x t i z + beta t i z * (Fd t i z + w t i z)).
 
   Local Notation B := (fun t z => A * ((1 + vmax_abs n (fun j => x t j z)) * (1 + vmax_abs n (fun j => x t j z)))).
@@ -105,7 +81,12 @@ Section Bounded.
   Local Notation d := (drift_run n x alpha beta Fd).
   Local Notation g' := (g * ((jaakkola_margin g + 1) / jaakkola_margin g)).
 
-  Lemma moment_adapted : IsAdapted F B.
+  Lemma moment_adapted `{lem : ExcludedMiddle} `{ua : Univalence}
+      (mx0 : forall i, @IsMeasurableMap X R (F 0%nat) _ (x 0%nat i))
+      (ma : forall i, IsAdapted F (fun t => alpha t i))
+      (mb : forall i, IsAdapted F (fun t => beta t i))
+      (mF : forall t i, @IsMeasurableMap X R (F (S t)) _ (Fd t i))
+      (mw : forall t i, @IsMeasurableMap X R (F (S t)) _ (w t i)) : IsAdapted F B.
   Proof.
     intros t.
     pose proof (measurable_vmax_abs (H := F t) n (fun j z => x t j z)
@@ -117,7 +98,9 @@ Section Bounded.
                                     (IsMeasurableMap1 := m1))).
   Qed.
 
-  Lemma moment_bounded : ae (pmeasure P) (fun z => merely {b : R & forall t, B t z ≤ b}).
+  Lemma moment_bounded `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hbd : ae (pmeasure P) (fun z => merely {c : R & forall t i, Rabs (x t i z) ≤ c}))
+      : ae (pmeasure P) (fun z => merely {b : R & forall t, B t z ≤ b}).
   Proof.
     refine (ae_mono _ _ _ _ hbd). intros z hz. refine (Trunc_functor (-1) _ hz). intros [c hc].
     set (c' := Rmax c 0). exists (A * ((1 + c') * (1 + c'))). intros t.
@@ -131,48 +114,102 @@ Section Bounded.
     exact (Rmult_le_compat_l _ _ _ hA k).
   Qed.
 
-  Local Lemma ha0_i (i : Fin n) (t : nat) : ae (pmeasure P) (fun z => 0 ≤ alpha t i z).
+  Local Lemma ha0_i `{lem : ExcludedMiddle} `{ua : Univalence}
+      (ha01 : ae (pmeasure P) (fun z => forall t i, (0 ≤ alpha t i z) * (alpha t i z ≤ 1)))
+      (i : Fin n) (t : nat) : ae (pmeasure P) (fun z => 0 ≤ alpha t i z).
   Proof. exact (ae_mono _ _ _ (fun z h => fst (h t i)) ha01). Qed.
 
-  Local Lemma ha1_i (i : Fin n) (t : nat) : ae (pmeasure P) (fun z => alpha t i z ≤ 1).
+  Local Lemma ha1_i `{lem : ExcludedMiddle} `{ua : Univalence}
+      (ha01 : ae (pmeasure P) (fun z => forall t i, (0 ≤ alpha t i z) * (alpha t i z ≤ 1)))
+      (i : Fin n) (t : nat) : ae (pmeasure P) (fun z => alpha t i z ≤ 1).
   Proof. exact (ae_mono _ _ _ (fun z h => snd (h t i)) ha01). Qed.
 
-  Local Lemma hb0_i (i : Fin n) (t : nat) : ae (pmeasure P) (fun z => 0 ≤ beta t i z).
+  Local Lemma hb0_i `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hb0 : ae (pmeasure P) (fun z => forall t i, 0 ≤ beta t i z))
+      (i : Fin n) (t : nat) : ae (pmeasure P) (fun z => 0 ≤ beta t i z).
   Proof. exact (ae_mono _ _ _ (fun z h => h t i) hb0). Qed.
 
-  Local Lemma hb1_i (i : Fin n) (t : nat) : ae (pmeasure P) (fun z => beta t i z ≤ 1).
+  Local Lemma hb1_i `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+      (ha01 : ae (pmeasure P) (fun z => forall t i, (0 ≤ alpha t i z) * (alpha t i z ≤ 1)))
+      (hba : ae (pmeasure P) (fun z => forall t i, beta t i z ≤ alpha t i z))
+      (i : Fin n) (t : nat) : ae (pmeasure P) (fun z => beta t i z ≤ 1).
   Proof.
     refine (ae_mono _ _ _ _ (ae_and _ _ _ ha01 hba)). intros z [h1 h2].
     exact (Rle_trans _ _ _ (h2 t i) (snd (h1 t i))).
   Qed.
 
-  Local Lemma ha_i (i : Fin n) : ae (pmeasure P) (fun z => cv_infty (sum_range (fun t => alpha t i z))).
+  Local Lemma ha_i `{lem : ExcludedMiddle} `{ua : Univalence}
+      (ha : ae (pmeasure P) (fun z => forall i, cv_infty (sum_range (fun t => alpha t i z))))
+      (i : Fin n) : ae (pmeasure P) (fun z => cv_infty (sum_range (fun t => alpha t i z))).
   Proof. exact (ae_mono _ _ _ (fun z h => h i) ha). Qed.
 
   (** The noise run tends to 0 when [Σ βₜ²] is bounded almost surely. *)
-  Lemma noise_cv (Cb : R)
+  Lemma noise_cv `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+      `{hw : forall t i, IsLp (pmeasure P) 2 (w t i)}
+      (mx0 : forall i, @IsMeasurableMap X R (F 0%nat) _ (x 0%nat i))
+      (ma : forall i, IsAdapted F (fun t => alpha t i))
+      (mb : forall i, IsAdapted F (fun t => beta t i))
+      (mF : forall t i, @IsMeasurableMap X R (F (S t)) _ (Fd t i))
+      (mw : forall t i, @IsMeasurableMap X R (F (S t)) _ (w t i))
+      (ha01 : ae (pmeasure P) (fun z => forall t i, (0 ≤ alpha t i z) * (alpha t i z ≤ 1)))
+      (hb0 : ae (pmeasure P) (fun z => forall t i, 0 ≤ beta t i z))
+      (hba : ae (pmeasure P) (fun z => forall t i, beta t i z ≤ alpha t i z))
+      (ha : ae (pmeasure P) (fun z => forall i, cv_infty (sum_range (fun t => alpha t i z))))
+      (hce : forall t i, cond_exp (pmeasure P) (F t) (filtration_sigma t) (filtration_sub t)
+                         (l2_class (pmeasure P) (w t i)) = zero_l2 (pmeasure P))
+      (hv : forall t i, {h : X -> ennreal
+                       & prod (is_cond_exp_pos (pmeasure P) (F t) (fun z => of_real (w t i z * w t i z)) h)
+                           (ae (pmeasure P) (fun z => h z ≤ of_real
+                              (A * ((1 + vmax_abs n (fun j => x t j z)) * (1 + vmax_abs n (fun j => x t j z))))))})
+      (hbd : ae (pmeasure P) (fun z => merely {c : R & forall t i, Rabs (x t i z) ≤ c})) (Cb : R)
     (hC : forall i, ae (pmeasure P) (fun z => forall N, sum_range (fun t => beta t i z * beta t i z) N ≤ Cb))
     (i : Fin n) : ae (pmeasure P) (fun z => Un_cv (fun t => r t i z) 0).
   Proof.
     exact (tsitsiklis_lemma1_random P F (fun t => r t i) (fun t => w t i) (fun t => alpha t i) (fun t => beta t i)
              B (hw := fun t => hw t i) (measurable_real_const (H := F 0%nat) 0) (fun t => mw t i) (ma i) (mb i)
-             moment_adapted (ha0_i i) (ha1_i i) (hb0_i i) (hb1_i i) (fun t => hce t i) (fun t => hv t i)
-             moment_bounded (ha_i i) (fun t z => idpath) Cb (hC i)).
+             (moment_adapted mx0 ma mb mF mw) (ha0_i ha01 i) (ha1_i ha01 i) (hb0_i hb0 i) (hb1_i ha01 hba i) (fun t => hce t i) (fun t => hv t i)
+             (moment_bounded hbd) (ha_i ha i) (fun t z => idpath) Cb (hC i)).
   Qed.
 
   (** The noise run tends to 0 when the tails of [Σ βₜ²] from [N] on are bounded almost surely. *)
-  Lemma noise_cv_uniform (eps : R) (N : nat)
+  Lemma noise_cv_uniform `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+      `{hw : forall t i, IsLp (pmeasure P) 2 (w t i)}
+      (mx0 : forall i, @IsMeasurableMap X R (F 0%nat) _ (x 0%nat i))
+      (ma : forall i, IsAdapted F (fun t => alpha t i))
+      (mb : forall i, IsAdapted F (fun t => beta t i))
+      (mF : forall t i, @IsMeasurableMap X R (F (S t)) _ (Fd t i))
+      (mw : forall t i, @IsMeasurableMap X R (F (S t)) _ (w t i))
+      (ha01 : ae (pmeasure P) (fun z => forall t i, (0 ≤ alpha t i z) * (alpha t i z ≤ 1)))
+      (hb0 : ae (pmeasure P) (fun z => forall t i, 0 ≤ beta t i z))
+      (hba : ae (pmeasure P) (fun z => forall t i, beta t i z ≤ alpha t i z))
+      (ha : ae (pmeasure P) (fun z => forall i, cv_infty (sum_range (fun t => alpha t i z))))
+      (hce : forall t i, cond_exp (pmeasure P) (F t) (filtration_sigma t) (filtration_sub t)
+                         (l2_class (pmeasure P) (w t i)) = zero_l2 (pmeasure P))
+      (hv : forall t i, {h : X -> ennreal
+                       & prod (is_cond_exp_pos (pmeasure P) (F t) (fun z => of_real (w t i z * w t i z)) h)
+                           (ae (pmeasure P) (fun z => h z ≤ of_real
+                              (A * ((1 + vmax_abs n (fun j => x t j z)) * (1 + vmax_abs n (fun j => x t j z))))))})
+      (hbd : ae (pmeasure P) (fun z => merely {c : R & forall t i, Rabs (x t i z) ≤ c}))
+      (eps : R) (N : nat)
     (hT : forall i, ae (pmeasure P) (fun z => forall M, sum_range (fun k => beta (N + k)%nat i z * beta (N + k)%nat i z) M
                                                        ≤ eps))
     (i : Fin n) : ae (pmeasure P) (fun z => Un_cv (fun t => r t i z) 0).
   Proof.
     exact (tsitsiklis_lemma1_random_uniform P F (fun t => r t i) (fun t => w t i) (fun t => alpha t i)
              (fun t => beta t i) B (hw := fun t => hw t i) (measurable_real_const (H := F 0%nat) 0)
-             (fun t => mw t i) (ma i) (mb i) moment_adapted (ha0_i i) (ha1_i i) (hb0_i i) (hb1_i i)
-             (fun t => hce t i) (fun t => hv t i) moment_bounded (ha_i i) (fun t z => idpath) eps N (hT i)).
+             (fun t => mw t i) (ma i) (mb i) (moment_adapted mx0 ma mb mF mw) (ha0_i ha01 i) (ha1_i ha01 i) (hb0_i hb0 i) (hb1_i ha01 hba i)
+             (fun t => hce t i) (fun t => hv t i) (moment_bounded hbd) (ha_i ha i) (fun t z => idpath) eps N (hT i)).
   Qed.
 
-  Lemma drift_measurable (t : nat) (i : Fin n) : IsMeasurableMap (d t i).
+  Lemma drift_measurable `{lem : ExcludedMiddle} `{ua : Univalence}
+      (mx0 : forall i, @IsMeasurableMap X R (F 0%nat) _ (x 0%nat i))
+      (ma : forall i, IsAdapted F (fun t => alpha t i))
+      (mb : forall i, IsAdapted F (fun t => beta t i))
+      (mF : forall t i, @IsMeasurableMap X R (F (S t)) _ (Fd t i))
+      (t : nat) (i : Fin n) : IsMeasurableMap (d t i).
   Proof.
     pose proof (recursion_adapted F (fun t => d t i) (fun t => alpha t i) (fun t => beta t i) (fun t => Fd t i)
                   (mx0 i) (ma i) (mb i) (fun t => mF t i)
@@ -181,7 +218,16 @@ Section Bounded.
   Qed.
 
   (** Lemma 3's recursion from [|d_N|], with step sizes from [N] on, tends to 0 for every [N]. *)
-  Lemma lemma3_runs_cv
+  Lemma lemma3_runs_cv `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+      (mx0 : forall i, @IsMeasurableMap X R (F 0%nat) _ (x 0%nat i))
+      (ma : forall i, IsAdapted F (fun t => alpha t i))
+      (mb : forall i, IsAdapted F (fun t => beta t i))
+      (mF : forall t i, @IsMeasurableMap X R (F (S t)) _ (Fd t i))
+      (ha01 : ae (pmeasure P) (fun z => forall t i, (0 ≤ alpha t i z) * (alpha t i z ≤ 1)))
+      (hb0 : ae (pmeasure P) (fun z => forall t i, 0 ≤ beta t i z))
+      (hba : ae (pmeasure P) (fun z => forall t i, beta t i z ≤ alpha t i z))
+      (ha : ae (pmeasure P) (fun z => forall i, cv_infty (sum_range (fun t => alpha t i z))))
     : ae (pmeasure P) (fun z => forall N, Un_cv (fun t => vmax_abs n
               (lemma3_run n g' (fun s j => alpha (s + N)%nat j z) (fun s j => beta (s + N)%nat j z)
                  (fun j => Rabs (d N j z)) t)) 0).
@@ -195,7 +241,7 @@ Section Bounded.
                              (fun j => Rabs (d N j z)) t i)
              (fun t i V mV => filtration_sub _ _ (ma i (t + N)%nat V mV))
              (fun t i V mV => filtration_sub _ _ (mb i (t + N)%nat V mV))
-             (fun i => measurable_real_abs _ (IsMeasurableMap0 := drift_measurable N i))
+             (fun i => measurable_real_abs _ (IsMeasurableMap0 := drift_measurable mx0 ma mb mF N i))
              (ae_mono _ _ _ (fun z h t i => h (t + N)%nat i) ha01)
              (ae_mono _ _ _ (fun z h t i => h (t + N)%nat i) hb0)
              (ae_mono _ _ _ (fun z h t i => h (t + N)%nat i) hba)
@@ -206,12 +252,23 @@ Section Bounded.
   (** * 2. The theorem *)
 
   (** Once the noise run tends to 0, so do the iterates. *)
-  Theorem jaakkola_bounded_of_noise (hr : forall i, ae (pmeasure P) (fun z => Un_cv (fun t => r t i z) 0))
+  Theorem jaakkola_bounded_of_noise `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+      (mx0 : forall i, @IsMeasurableMap X R (F 0%nat) _ (x 0%nat i))
+      (ma : forall i, IsAdapted F (fun t => alpha t i))
+      (mb : forall i, IsAdapted F (fun t => beta t i))
+      (mF : forall t i, @IsMeasurableMap X R (F (S t)) _ (Fd t i))
+      (ha01 : ae (pmeasure P) (fun z => forall t i, (0 ≤ alpha t i z) * (alpha t i z ≤ 1)))
+      (hb0 : ae (pmeasure P) (fun z => forall t i, 0 ≤ beta t i z))
+      (hba : ae (pmeasure P) (fun z => forall t i, beta t i z ≤ alpha t i z))
+      (ha : ae (pmeasure P) (fun z => forall i, cv_infty (sum_range (fun t => alpha t i z))))
+      (hF : ae (pmeasure P) (fun z => forall t i, Rabs (Fd t i z) ≤ g * vmax_abs n (fun j => x t j z)))
+      (hr : forall i, ae (pmeasure P) (fun z => Un_cv (fun t => r t i z) 0))
     : ae (pmeasure P) (fun z => forall i, Un_cv (fun t => x t i z) 0).
   Proof.
     pose proof (margin_pos g hg0 hg1) as hC. pose proof (margin_le g hg0 hg1) as hgC.
     refine (ae_mono _ _ _ _ (ae_and _ _ _ (ae_and _ _ _ ha01 (ae_and _ _ _ hb0 hba))
-                               (ae_and _ _ _ hF (ae_and _ _ _ (ae_forall_fin (pmeasure P) n _ hr) lemma3_runs_cv)))).
+                               (ae_and _ _ _ hF (ae_and _ _ _ (ae_forall_fin (pmeasure P) n _ hr) (lemma3_runs_cv mx0 ma mb mF ha01 hb0 hba ha))))).
     intros z [[h1 [h2 h3]] [h4 [h5 h6]]].
     pose proof (drift_cv n g (jaakkola_margin g) (Rlt_le_incl _ _ hg0) hC hgC
                   (fun t i => alpha t i z) (fun t i => beta t i z) (fun t i => d t i z) (fun t i => r t i z)
@@ -226,17 +283,54 @@ Section Bounded.
   Qed.
 
   (** The iterates tend to 0 when [Σ βₜ²] is bounded almost surely. *)
-  Theorem jaakkola_bounded (Cb : R)
+  Theorem jaakkola_bounded `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+      `{hw : forall t i, IsLp (pmeasure P) 2 (w t i)}
+      (mx0 : forall i, @IsMeasurableMap X R (F 0%nat) _ (x 0%nat i))
+      (ma : forall i, IsAdapted F (fun t => alpha t i))
+      (mb : forall i, IsAdapted F (fun t => beta t i))
+      (mF : forall t i, @IsMeasurableMap X R (F (S t)) _ (Fd t i))
+      (mw : forall t i, @IsMeasurableMap X R (F (S t)) _ (w t i))
+      (ha01 : ae (pmeasure P) (fun z => forall t i, (0 ≤ alpha t i z) * (alpha t i z ≤ 1)))
+      (hb0 : ae (pmeasure P) (fun z => forall t i, 0 ≤ beta t i z))
+      (hba : ae (pmeasure P) (fun z => forall t i, beta t i z ≤ alpha t i z))
+      (ha : ae (pmeasure P) (fun z => forall i, cv_infty (sum_range (fun t => alpha t i z))))
+      (hce : forall t i, cond_exp (pmeasure P) (F t) (filtration_sigma t) (filtration_sub t)
+                         (l2_class (pmeasure P) (w t i)) = zero_l2 (pmeasure P))
+      (hv : forall t i, {h : X -> ennreal
+                       & prod (is_cond_exp_pos (pmeasure P) (F t) (fun z => of_real (w t i z * w t i z)) h)
+                           (ae (pmeasure P) (fun z => h z ≤ of_real
+                              (A * ((1 + vmax_abs n (fun j => x t j z)) * (1 + vmax_abs n (fun j => x t j z))))))})
+      (hF : ae (pmeasure P) (fun z => forall t i, Rabs (Fd t i z) ≤ g * vmax_abs n (fun j => x t j z)))
+      (hbd : ae (pmeasure P) (fun z => merely {c : R & forall t i, Rabs (x t i z) ≤ c})) (Cb : R)
     (hC : forall i, ae (pmeasure P) (fun z => forall N, sum_range (fun t => beta t i z * beta t i z) N ≤ Cb))
     : ae (pmeasure P) (fun z => forall i, Un_cv (fun t => x t i z) 0).
-  Proof. exact (jaakkola_bounded_of_noise (noise_cv Cb hC)). Qed.
+  Proof. exact (jaakkola_bounded_of_noise mx0 ma mb mF ha01 hb0 hba ha hF (noise_cv mx0 ma mb mF mw ha01 hb0 hba ha hce hv hbd Cb hC)). Qed.
 
   (** Upstream's form: the tails of [Σ βₜ²] from some [N] on bounded almost surely. *)
-  Theorem jaakkola_bounded_uniform (eps : R) (N : nat)
+  Theorem jaakkola_bounded_uniform `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+      `{hw : forall t i, IsLp (pmeasure P) 2 (w t i)}
+      (mx0 : forall i, @IsMeasurableMap X R (F 0%nat) _ (x 0%nat i))
+      (ma : forall i, IsAdapted F (fun t => alpha t i))
+      (mb : forall i, IsAdapted F (fun t => beta t i))
+      (mF : forall t i, @IsMeasurableMap X R (F (S t)) _ (Fd t i))
+      (mw : forall t i, @IsMeasurableMap X R (F (S t)) _ (w t i))
+      (ha01 : ae (pmeasure P) (fun z => forall t i, (0 ≤ alpha t i z) * (alpha t i z ≤ 1)))
+      (hb0 : ae (pmeasure P) (fun z => forall t i, 0 ≤ beta t i z))
+      (hba : ae (pmeasure P) (fun z => forall t i, beta t i z ≤ alpha t i z))
+      (ha : ae (pmeasure P) (fun z => forall i, cv_infty (sum_range (fun t => alpha t i z))))
+      (hce : forall t i, cond_exp (pmeasure P) (F t) (filtration_sigma t) (filtration_sub t)
+                         (l2_class (pmeasure P) (w t i)) = zero_l2 (pmeasure P))
+      (hv : forall t i, {h : X -> ennreal
+                       & prod (is_cond_exp_pos (pmeasure P) (F t) (fun z => of_real (w t i z * w t i z)) h)
+                           (ae (pmeasure P) (fun z => h z ≤ of_real
+                              (A * ((1 + vmax_abs n (fun j => x t j z)) * (1 + vmax_abs n (fun j => x t j z))))))})
+      (hF : ae (pmeasure P) (fun z => forall t i, Rabs (Fd t i z) ≤ g * vmax_abs n (fun j => x t j z)))
+      (hbd : ae (pmeasure P) (fun z => merely {c : R & forall t i, Rabs (x t i z) ≤ c}))
+      (eps : R) (N : nat)
     (hT : forall i, ae (pmeasure P) (fun z => forall M, sum_range (fun k => beta (N + k)%nat i z * beta (N + k)%nat i z) M
                                                        ≤ eps))
     : ae (pmeasure P) (fun z => forall i, Un_cv (fun t => x t i z) 0).
-  Proof. exact (jaakkola_bounded_of_noise (noise_cv_uniform eps N hT)). Qed.
+  Proof. exact (jaakkola_bounded_of_noise mx0 ma mb mF ha01 hb0 hba ha hF (noise_cv_uniform mx0 ma mb mF mw ha01 hb0 hba ha hce hv hbd eps N hT)). Qed.
 End Bounded.
-
-End Classical.

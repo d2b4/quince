@@ -42,15 +42,10 @@ From Quince.MDP Require Import Pmf PmfExpectation StationaryNorm ChainMixing
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The average reward and the differential values *)
 
 (** The chain that the policy [q] drives. *)
-Definition pol_chain {X : Type} {A : X -> Type} (t : forall s, A s -> Pmf X)
+Definition pol_chain `{ua : Univalence} {X : Type} {A : X -> Type} (t : forall s, A s -> Pmf X)
   (acts : forall s, list (A s)) (q : ListPolicy acts) (s : X) : Pmf X
   := pol_kernel t acts q s tt.
 
@@ -63,9 +58,8 @@ Definition avg_reward {X : Type} {A : X -> Type} (t : forall s, A s -> Pmf X)
 Section AverageReward.
 
   Context `{Funext} {X : Type} `{Finite X} {A : X -> Type} (t : forall s, A s -> Pmf X)
-    (reward : forall s, A s -> X -> R) (acts : forall s, list (A s))
-    (pol : R -> ListPolicy acts) (d : R -> Pmf X)
-    (hst : forall v, is_stationary (d v) (pol_chain t acts (pol v))).
+    (reward : forall s, A s -> X -> R) (acts : forall s, list (A s)) (pol : R -> ListPolicy acts)
+    (d : R -> Pmf X).
 
   Local Notation w v := (@lp_weight _ _ acts (pol v)).
   Local Notation P v := (pol_chain t acts (pol v)).
@@ -73,7 +67,7 @@ Section AverageReward.
   Local Notation ρ v := (avg_reward t reward acts (pol v) (d v)).
 
   (** [Σ_a π(a | x) (f a - c) = Σ_a π(a | x) f a - c]. *)
-  Lemma weight_sum_shift (q : ListPolicy acts) (x : X) (f : A x -> R) (c : R)
+  Lemma weight_sum_shift `{ua : Univalence} (q : ListPolicy acts) (x : X) (f : A x -> R) (c : R)
     : list_sum (list_map (fun a => @lp_weight _ _ acts q x a * (f a - c)) (acts x))
       = list_sum (list_map (fun a => @lp_weight _ _ acts q x a * f a) (acts x)) - c.
   Proof.
@@ -83,59 +77,68 @@ Section AverageReward.
     rewrite list_sum_map_minus, list_sum_map_mult_l, (lp_sum acts q x). cring_paths.
   Qed.
 
-  Context (u : R) {m : nat} {δ : R} {ν : Pmf X} (hd : doeblin (P u) m δ ν)
-    (hm : (1 <= m)%nat) (hδ : 0 < δ) (hδ1 : δ ≤ 1).
+  Context (u : R) {m : nat} {δ : R} {ν : Pmf X} (hm : (1 <= m)%nat) (hδ : 0 < δ) (hδ1 : δ ≤ 1).
 
   (** The differential value [V_u = Σₙ Pⁿ_u (r_u - ρ_u)]. *)
-  Definition diff_value : X -> R := poisson_centred (P u) hd hm hδ hδ1 (d u) (hst u) (r u).
+  Definition diff_value `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hst : forall v, is_stationary (d v) (pol_chain t acts (pol v))) (hd : doeblin (P u) m δ ν)
+      : X -> R := poisson_centred (P u) hd hm hδ hδ1 (d u) (hst u) (r u).
 
   (** [Q_u(x, a) = R(x, a) - ρ_u + E_{t(x, a)} V_u]. *)
-  Definition diff_q (x : X) (a : A x) : R
-    := pmf_expect (t x a) (fun y => reward x a y + diff_value y) - ρ u.
+  Definition diff_q `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hst : forall v, is_stationary (d v) (pol_chain t acts (pol v))) (hd : doeblin (P u) m δ ν)
+      (x : X) (a : A x) : R
+    := pmf_expect (t x a) (fun y => reward x a y + (diff_value hst hd) y) - ρ u.
 
   (** * 2. The value difference *)
 
-  Lemma diff_q_sum (v : R) (x : X)
-    : list_sum (list_map (fun a => w v x a * diff_q x a) (acts x))
-      = r v x - ρ u + pmf_expect (P v x) diff_value.
+  Lemma diff_q_sum `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hst : forall v, is_stationary (d v) (pol_chain t acts (pol v))) (hd : doeblin (P u) m δ ν)
+      (v : R) (x : X)
+    : list_sum (list_map (fun a => w v x a * (diff_q hst hd) x a) (acts x))
+      = r v x - ρ u + pmf_expect (P v x) (diff_value hst hd).
   Proof.
     unfold diff_q. rewrite weight_sum_shift.
-    unfold pol_reward, pol_chain. rewrite pol_kernel_expect, pol_pmf_expect.
+    unfold pol_reward, pol_chain. rewrite (pol_kernel_expect _ _ _), (pol_pmf_expect _ _).
     transitivity (list_sum (list_map (fun a => w v x a * pmf_expect (t x a) (reward x a)) (acts x))
-                  + list_sum (list_map (fun a => w v x a * pmf_expect (t x a) diff_value) (acts x))
+                  + list_sum (list_map (fun a => w v x a * pmf_expect (t x a) (diff_value hst hd)) (acts x))
                   - ρ u); [| cring_paths].
     apply (ap (fun z => z - _)). rewrite <- list_sum_map_plus.
     apply list_sum_map_ext. intros a _. rewrite pmf_expect_plus. cring_paths.
   Qed.
 
   (** The Poisson equation: [Σ_a π_u(a | x) Q_u(x, a) = V_u(x)]. *)
-  Lemma diff_value_bellman (x : X)
-    : list_sum (list_map (fun a => w u x a * diff_q x a) (acts x)) = diff_value x.
+  Lemma diff_value_bellman `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hst : forall v, is_stationary (d v) (pol_chain t acts (pol v))) (hd : doeblin (P u) m δ ν)
+      (x : X)
+    : list_sum (list_map (fun a => w u x a * (diff_q hst hd) x a) (acts x)) = (diff_value hst hd) x.
   Proof.
-    rewrite diff_q_sum.
+    rewrite (diff_q_sum hst hd).
     pose proof (poisson_centred_equation (P u) hd hm hδ hδ1 (d u) (hst u) (r u) x) as e.
-    change (poisson_centred (P u) hd hm hδ hδ1 (d u) (hst u) (r u)) with diff_value in e.
+    change (poisson_centred (P u) hd hm hδ hδ1 (d u) (hst u) (r u)) with (diff_value hst hd) in e.
     unfold chain_expect in e.
-    transitivity ((diff_value x - pmf_expect (P u x) diff_value) + pmf_expect (P u x) diff_value).
+    transitivity ((diff_value hst hd x - pmf_expect (P u x) (diff_value hst hd)) + pmf_expect (P u x) (diff_value hst hd)).
     - rewrite e. unfold avg_reward. cring_paths.
     - cring_paths.
   Qed.
 
-  Theorem avg_reward_difference (v : R)
+  Theorem avg_reward_difference `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hst : forall v, is_stationary (d v) (pol_chain t acts (pol v))) (hd : doeblin (P u) m δ ν)
+      (v : R)
     : ρ v - ρ u
-      = pmf_expect (d v) (fun x => list_sum (list_map (fun a => (w v x a - w u x a) * diff_q x a)
+      = pmf_expect (d v) (fun x => list_sum (list_map (fun a => (w v x a - w u x a) * (diff_q hst hd) x a)
                                                (acts x))).
   Proof.
     rewrite (pmf_expect_ext (d v) _
-               (fun x => (r v x - ρ u + chain_expect (P v) diff_value x) - diff_value x)).
+               (fun x => (r v x - ρ u + chain_expect (P v) (diff_value hst hd) x) - (diff_value hst hd) x)).
     2: { intros x.
          rewrite list_sum_map_ext
-           with (g := fun a => w v x a * diff_q x a - w u x a * diff_q x a).
-         - rewrite list_sum_map_minus, diff_q_sum, diff_value_bellman. reflexivity.
+           with (g := fun a => w v x a * (diff_q hst hd) x a - w u x a * (diff_q hst hd) x a).
+         - rewrite list_sum_map_minus, (diff_q_sum hst hd), (diff_value_bellman hst hd). reflexivity.
          - intros a _. cring_paths. }
-    rewrite (pmf_expect_minus (d v) (fun x => r v x - ρ u + chain_expect (P v) diff_value x)
-               diff_value).
-    rewrite (pmf_expect_plus (d v) (fun x => r v x - ρ u) (chain_expect (P v) diff_value)).
+    rewrite (pmf_expect_minus (d v) (fun x => r v x - ρ u + chain_expect (P v) (diff_value hst hd) x)
+               (diff_value hst hd)).
+    rewrite (pmf_expect_plus (d v) (fun x => r v x - ρ u) (chain_expect (P v) (diff_value hst hd))).
     rewrite (pmf_expect_minus (d v) (r v) (fun _ => ρ u)), pmf_expect_const,
       (stationary_expect (d v) (P v) (hst v)).
     unfold avg_reward at 1. cring_paths.
@@ -146,14 +149,14 @@ End AverageReward.
 (** * 3. Examples *)
 
 (** One step of the policy's chain averages the actions' steps. *)
-Example pol_chain_expect {X : Type} {A : X -> Type} (t : forall s, A s -> Pmf X)
+Example pol_chain_expect `{ua : Univalence} {X : Type} {A : X -> Type} (t : forall s, A s -> Pmf X)
   (acts : forall s, list (A s)) (q : ListPolicy acts) (s : X) (f : X -> R)
   : pmf_expect (pol_chain t acts q s) f
     = list_sum (list_map (fun a => lp_weight acts q s a * pmf_expect (t s a) f) (acts s)).
 Proof. exact (pol_kernel_expect t acts q s f). Qed.
 
 (** A constant reward [c] has average reward [c] under every [d]. *)
-Example avg_reward_const {X : Type} {A : X -> Type} (t : forall s, A s -> Pmf X)
+Example avg_reward_const `{ua : Univalence} {X : Type} {A : X -> Type} (t : forall s, A s -> Pmf X)
   (acts : forall s, list (A s)) (q : ListPolicy acts) (d : Pmf X) (c : R)
   : avg_reward t (fun _ _ _ => c) acts q d = c.
 Proof.
@@ -166,28 +169,28 @@ Qed.
 Section Examples.
 
   Context `{Funext} {X : Type} `{Finite X} {A : X -> Type} (t : forall s, A s -> Pmf X)
-    (reward : forall s, A s -> X -> R) (acts : forall s, list (A s))
-    (pol : R -> ListPolicy acts) (d : R -> Pmf X)
-    (hst : forall v, is_stationary (d v) (pol_chain t acts (pol v)))
-    (u : R) {m : nat} {δ : R} {ν : Pmf X} (hd : doeblin (pol_chain t acts (pol u)) m δ ν)
-    (hm : (1 <= m)%nat) (hδ : 0 < δ) (hδ1 : δ ≤ 1).
+    (reward : forall s, A s -> X -> R) (acts : forall s, list (A s)) (pol : R -> ListPolicy acts)
+    (d : R -> Pmf X) (u : R) {m : nat} {δ : R} {ν : Pmf X} (hm : (1 <= m)%nat) (hδ : 0 < δ)
+    (hδ1 : δ ≤ 1).
 
   (** The differential value has mean 0 under [d_u]. *)
-  Example diff_value_mean
-    : pmf_expect (d u) (diff_value t reward acts pol d hst u hd hm hδ hδ1) = 0.
+  Example diff_value_mean `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hst : forall v, is_stationary (d v) (pol_chain t acts (pol v)))
+      (hd : doeblin (pol_chain t acts (pol u)) m δ ν)
+    : pmf_expect (d u) (diff_value t reward acts pol d u hm hδ hδ1 hst hd) = 0.
   Proof. exact (poisson_centred_mean _ hd hm hδ hδ1 (d u) (hst u) _). Qed.
 
   (** So do the Q-values averaged over [π_u]. *)
-  Example diff_q_mean
+  Example diff_q_mean `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hst : forall v, is_stationary (d v) (pol_chain t acts (pol v)))
+      (hd : doeblin (pol_chain t acts (pol u)) m δ ν)
     : pmf_expect (d u) (fun x => list_sum (list_map
-        (fun a => lp_weight acts (pol u) x a * diff_q t reward acts pol d hst u hd hm hδ hδ1 x a)
+        (fun a => lp_weight acts (pol u) x a * diff_q t reward acts pol d u hm hδ hδ1 hst hd x a)
         (acts x)))
       = 0.
   Proof.
-    rewrite (pmf_expect_ext _ _ _ (diff_value_bellman t reward acts pol d hst u hd hm hδ hδ1)).
-    exact diff_value_mean.
+    rewrite (pmf_expect_ext _ _ _ (diff_value_bellman t reward acts pol d u hm hδ hδ1 hst hd)).
+    exact (diff_value_mean hst hd).
   Qed.
 
 End Examples.
-
-End Classical.

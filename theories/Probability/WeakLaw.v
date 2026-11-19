@@ -24,33 +24,30 @@ From Quince.Reals Require Import Axioms Order Inequalities Abs.
 From Quince.Probability Require Import FiniteSpace Expectation Markov BinomialMoments.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section WeakLaw.
 
   Context (p : R) (hp0 : 0 ≤ p) (hp1 : p ≤ 1) (m : nat).
 
   (** * 1. The proportion of successes *)
 
-  Definition trials : FinProbSpace := binomial_space p hp0 hp1 (S m).
+  Definition trials `{ua : Univalence} : FinProbSpace := binomial_space p hp0 hp1 (S m).
 
-  Definition proportion : random_variable trials := fun k => INR (fin_to_nat k) / INR (S m).
+  Definition proportion `{lem : ExcludedMiddle} `{ua : Univalence}
+      : random_variable trials := fun k => INR (fin_to_nat k) / INR (S m).
 
-  Example proportion_unfold (k : Fin (S (S m)))
+  Example proportion_unfold `{lem : ExcludedMiddle} `{ua : Univalence} (k : Fin (S (S m)))
     : proportion k = INR (fin_to_nat k) / INR (S m) := idpath.
 
-  Lemma proportion_mean : expect trials proportion = p.
+  Lemma proportion_mean `{lem : ExcludedMiddle} `{ua : Univalence} : expect trials proportion = p.
   Proof.
     pose proof (INR_S_pos m) as q.
     refine (expect_binomial_space p hp0 hp1 (S m) (fun i => INR i / INR (S m)) @ _).
     rewrite (bin_expect_ext p (S m) _ (fun i => / INR (S m) * INR i) (fun i => Rmult_comm _ _)).
-    rewrite bin_expect_scal, bin_mean. cfield_paths. exact (Rlt_neq _ q).
+    rewrite (bin_expect_scal _), (bin_mean _). cfield_paths. exact (Rlt_neq _ q).
   Qed.
 
-  Lemma proportion_variance : variance trials proportion = p * (1 - p) / INR (S m).
+  Lemma proportion_variance `{lem : ExcludedMiddle} `{ua : Univalence}
+      : variance trials proportion = p * (1 - p) / INR (S m).
   Proof.
     pose proof (INR_S_pos m) as q.
     unfold variance. rewrite proportion_mean.
@@ -60,13 +57,13 @@ Section WeakLaw.
                           = / (INR (S m) * INR (S m))
                             * ((INR i - INR (S m) * p) * (INR i - INR (S m) * p))).
     { intro i. cfield_paths. exact (Rlt_neq _ q). }
-    rewrite (bin_expect_ext p (S m) _ _ e), bin_expect_scal, bin_variance.
+    rewrite (bin_expect_ext p (S m) _ _ e), (bin_expect_scal _), (bin_variance _).
     cfield_paths. exact (Rlt_neq _ q).
   Qed.
 
   (** * 2. The weak law *)
 
-  Theorem weak_law (eps : R) (he : 0 < eps)
+  Theorem weak_law `{lem : ExcludedMiddle} `{ua : Univalence} (eps : R) (he : 0 < eps)
     : prob trials (ev_ge trials (fun k => Rabs (proportion k - p)) eps)
       ≤ p * (1 - p) / (INR (S m) * (eps * eps)).
   Proof.
@@ -77,5 +74,3 @@ Section WeakLaw.
   Qed.
 
 End WeakLaw.
-
-End Classical.

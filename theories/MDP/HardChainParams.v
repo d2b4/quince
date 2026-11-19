@@ -29,11 +29,6 @@ From Quince.Reals Require Import Axioms Derived Order Inequalities Archimedean.
 From Quince.Numbers Require Import Linarith.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 
 (** The side conditions of [cfield_paths] here: each denominator is a
     small numeral or positive by a hypothesis in context. *)
@@ -45,41 +40,41 @@ Local Ltac nonzero := repeat split; apply Rlt_neq;
 (** * 1. The parameters *)
 
 (** The staying probability of the first chain, [(4γ - 1)/(3γ)]. *)
-Definition hard_p (γ : R) : R := (4 * γ - 1) / (3 * γ).
+Definition hard_p `{lem : ExcludedMiddle} `{ua : Univalence} (γ : R) : R := (4 * γ - 1) / (3 * γ).
 
 (** The gap [α = 2(1 - γp₀)²ε/γ²] between the two chains' probabilities. *)
-Definition hard_alpha (γ ε : R) : R
+Definition hard_alpha `{lem : ExcludedMiddle} `{ua : Univalence} (γ ε : R) : R
   := 2 * ((1 - γ * hard_p γ) * (1 - γ * hard_p γ)) * ε / (γ * γ).
 
 Section HardParams.
 
-  Context (γ ε : R) (hγ : / 2 ≤ γ) (hγ1 : γ < 1) (hε : 0 < ε)
-    (hεu : 4 * 4 * 4 * 4 * (ε * (1 - γ)) ≤ 1).
+  Context (γ ε : R) (hγ1 : γ < 1) (hε : 0 < ε) (hεu : 4 * 4 * 4 * 4 * (ε * (1 - γ)) ≤ 1).
 
   Local Notation u := (1 - γ).
   Local Notation p0 := (hard_p γ).
   Local Notation α := (hard_alpha γ ε).
 
-  Lemma hard_gamma_pos : 0 < γ.
+  Lemma hard_gamma_pos `{lem : ExcludedMiddle} `{ua : Univalence} (hγ : / 2 ≤ γ) : 0 < γ.
   Proof. pose proof (Rinv_pos 2 ltac:(linarith)). linarith. Qed.
 
-  Lemma hard_u_pos : 0 < u.
+  Lemma hard_u_pos `{lem : ExcludedMiddle} `{ua : Univalence} (hγ : / 2 ≤ γ) : 0 < u.
   Proof. linarith. Qed.
 
-  Lemma hard_u_le : u ≤ / 2.
+  Lemma hard_u_le `{lem : ExcludedMiddle} `{ua : Univalence} (hγ : / 2 ≤ γ) : u ≤ / 2.
   Proof.
     assert (e : / 2 = 1 - / 2) by (cfield_paths; nonzero).
     linarith.
   Qed.
 
-  Lemma hard_denom : 1 - γ * p0 = 4 * u / 3.
+  Lemma hard_denom `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hγ : / 2 ≤ γ) : 1 - γ * p0 = 4 * u / 3.
   Proof.
-    pose proof hard_gamma_pos as g. unfold hard_p. cfield_paths. nonzero.
+    pose proof (hard_gamma_pos hγ) as g. unfold hard_p. cfield_paths. nonzero.
   Qed.
 
-  Lemma hard_p_ge : 2 / 3 ≤ p0.
+  Lemma hard_p_ge `{lem : ExcludedMiddle} `{ua : Univalence} (hγ : / 2 ≤ γ) : 2 / 3 ≤ p0.
   Proof.
-    pose proof hard_gamma_pos as g.
+    pose proof (hard_gamma_pos hγ) as g.
     assert (e : p0 - 2 / 3 = (2 * γ - 1) * / (3 * γ)).
     { unfold hard_p. cfield_paths. nonzero. }
     assert (h2 : 0 ≤ 2 * γ - 1).
@@ -89,35 +84,36 @@ Section HardParams.
     linarith.
   Qed.
 
-  Lemma hard_one_minus_p : u / 3 ≤ 1 - p0.
+  Lemma hard_one_minus_p `{lem : ExcludedMiddle} `{ua : Univalence} (hγ : / 2 ≤ γ) : u / 3 ≤ 1 - p0.
   Proof.
-    pose proof hard_gamma_pos as g.
+    pose proof (hard_gamma_pos hγ) as g.
     assert (e : 1 - p0 = u * / (3 * γ)).
     { unfold hard_p. cfield_paths. nonzero. }
-    rewrite e. apply Rmult_le_compat_l; [exact (Rlt_le_incl _ _ hard_u_pos) |].
+    rewrite e. apply Rmult_le_compat_l; [exact (Rlt_le_incl _ _ (hard_u_pos hγ)) |].
     apply Rinv_le_contravar; linarith.
   Qed.
 
-  Lemma hard_alpha_pos : 0 < α.
+  Lemma hard_alpha_pos `{lem : ExcludedMiddle} `{ua : Univalence} (hγ : / 2 ≤ γ) : 0 < α.
   Proof.
-    pose proof hard_gamma_pos as g. pose proof hard_u_pos as hu.
-    unfold hard_alpha. rewrite hard_denom.
+    pose proof (hard_gamma_pos hγ) as g. pose proof (hard_u_pos hγ) as hu.
+    unfold hard_alpha. rewrite (hard_denom hγ).
     assert (0 < 2 * (4 * u / 3 * (4 * u / 3)) * ε) by
       (apply Rmult_lt_0_compat; [apply Rmult_lt_0_compat; [linarith | apply Rmult_lt_0_compat; linarith] | exact hε]).
     apply Rmult_lt_0_compat; [assumption | exact (Rinv_pos _ (Rmult_lt_0_compat _ _ g g))].
   Qed.
 
   (** [α ≤ 18u²ε], as [1/γ² ≤ 4] and [1 - γp₀ = 4u/3 ≤ 3u/2]. *)
-  Lemma hard_alpha_le : α ≤ (4 * 4 + 2) * (u * u * ε).
+  Lemma hard_alpha_le `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hγ : / 2 ≤ γ) : α ≤ (4 * 4 + 2) * (u * u * ε).
   Proof.
-    pose proof hard_gamma_pos as g. pose proof hard_u_pos as hu.
+    pose proof (hard_gamma_pos hγ) as g. pose proof (hard_u_pos hγ) as hu.
     assert (hg : / (γ * γ) ≤ 4).
     { assert (e : 4 = / (/ 2 * / 2)) by (cfield_paths; nonzero).
       rewrite e. pose proof (Rinv_pos 2 ltac:(linarith)) as h2. apply Rinv_le_contravar.
       - exact (Rmult_lt_0_compat _ _ h2 h2).
       - exact (Rle_trans _ _ _ (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ h2) hγ)
                  (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ g) hγ)). }
-    unfold hard_alpha. rewrite hard_denom.
+    unfold hard_alpha. rewrite (hard_denom hγ).
     set (d := 4 * u / 3).
     assert (hd0 : 0 ≤ d) by (unfold d; linarith).
     assert (hd : d ≤ 3 * u / 2) by (unfold d; linarith).
@@ -137,9 +133,9 @@ Section HardParams.
     rewrite e in k. exact k.
   Qed.
 
-  Lemma hard_alpha_small : α ≤ u / 12.
+  Lemma hard_alpha_small `{lem : ExcludedMiddle} `{ua : Univalence} (hγ : / 2 ≤ γ) : α ≤ u / 12.
   Proof.
-    pose proof hard_u_pos as hu. pose proof hard_alpha_le as l.
+    pose proof (hard_u_pos hγ) as hu. pose proof (hard_alpha_le hγ) as l.
     pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ hu) hεu) as k.
     assert (e : u * (4 * 4 * 4 * 4 * (ε * u)) = 4 * 4 * 4 * 4 * (u * u * ε)) by cring_paths.
     rewrite e in k. revert l k. generalize (u * u * ε). intros m l k.
@@ -147,31 +143,33 @@ Section HardParams.
     linarith.
   Qed.
 
-  Lemma hard_p1_gap : u / 4 ≤ 1 - (p0 + α).
-  Proof. pose proof hard_one_minus_p. pose proof hard_alpha_small. linarith. Qed.
+  Lemma hard_p1_gap `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hγ : / 2 ≤ γ) : u / 4 ≤ 1 - (p0 + α).
+  Proof. pose proof (hard_one_minus_p hγ). pose proof (hard_alpha_small hγ). linarith. Qed.
 
   (** The two probabilities lie in [(0, 1)]. *)
-  Lemma hard_p0_pos : 0 < p0.
-  Proof. pose proof hard_p_ge. linarith. Qed.
+  Lemma hard_p0_pos `{lem : ExcludedMiddle} `{ua : Univalence} (hγ : / 2 ≤ γ) : 0 < p0.
+  Proof. pose proof (hard_p_ge hγ). linarith. Qed.
 
-  Lemma hard_p0_le : p0 ≤ p0 + α.
-  Proof. pose proof hard_alpha_pos. linarith. Qed.
+  Lemma hard_p0_le `{lem : ExcludedMiddle} `{ua : Univalence} (hγ : / 2 ≤ γ) : p0 ≤ p0 + α.
+  Proof. pose proof (hard_alpha_pos hγ). linarith. Qed.
 
-  Lemma hard_p1_lt : p0 + α < 1.
-  Proof. pose proof hard_p1_gap. pose proof hard_u_pos. linarith. Qed.
+  Lemma hard_p1_lt `{lem : ExcludedMiddle} `{ua : Univalence} (hγ : / 2 ≤ γ) : p0 + α < 1.
+  Proof. pose proof (hard_p1_gap hγ). pose proof (hard_u_pos hγ). linarith. Qed.
 
   (** * 2. The gap between the two values *)
 
-  Theorem hard_gap : γ / (1 - γ * p0) + 2 * ε < γ / (1 - γ * (p0 + α)).
+  Theorem hard_gap `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hγ : / 2 ≤ γ) : γ / (1 - γ * p0) + 2 * ε < γ / (1 - γ * (p0 + α)).
   Proof.
-    pose proof hard_gamma_pos as g. pose proof hard_alpha_pos as a.
+    pose proof (hard_gamma_pos hγ) as g. pose proof (hard_alpha_pos hγ) as a.
     set (d := 1 - γ * p0).
-    assert (hd : 0 < d) by (unfold d; rewrite hard_denom; pose proof hard_u_pos; linarith).
+    assert (hd : 0 < d) by (unfold d; rewrite (hard_denom hγ); pose proof (hard_u_pos hγ); linarith).
     set (v := 1 - γ * (p0 + α)).
     assert (ev : v = d - γ * α) by (unfold v, d; cring_paths).
     assert (hv : 0 < v).
-    { unfold v. pose proof hard_p1_lt. pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ g)
-        (Rlt_le_incl _ _ hard_p1_lt)). linarith. }
+    { unfold v. pose proof (hard_p1_lt hγ). pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ g)
+        (Rlt_le_incl _ _ (hard_p1_lt hγ))). linarith. }
     assert (ea : γ * γ * α = 2 * (d * d) * ε).
     { unfold hard_alpha. fold d. cfield_paths. nonzero. }
     (** [γd - (γ + 2εd)v = 2εd·γα > 0], with [v = d - γα] and [γ²α = 2d²ε]. *)
@@ -193,9 +191,8 @@ End HardParams.
 
 (** * 3. Examples *)
 
-Example hard_p_value (γ : R) : hard_p γ = (4 * γ - 1) / (3 * γ) := idpath.
+Example hard_p_value `{lem : ExcludedMiddle} `{ua : Univalence}
+    (γ : R) : hard_p γ = (4 * γ - 1) / (3 * γ) := idpath.
 
-Example hard_alpha_value (γ ε : R)
+Example hard_alpha_value `{lem : ExcludedMiddle} `{ua : Univalence} (γ ε : R)
   : hard_alpha γ ε = 2 * ((1 - γ * hard_p γ) * (1 - γ * hard_p γ)) * ε / (γ * γ) := idpath.
-
-End Classical.

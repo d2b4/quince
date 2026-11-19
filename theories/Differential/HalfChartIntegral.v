@@ -39,19 +39,13 @@ From Quince.Differential Require Import Forms C1Diffeo DiffeoIntegral HalfJacobi
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 
 Section HalfChartIntegral.
 
-  Context `{HasTrChoice 0 nat} {M : Type} `{Open M} {n : nat}
-    {I : Type} (Uc : I -> M -> HProp) (phi : I -> M -> fvec (R := R) n.+1)
-    (psi : I -> fvec (R := R) n.+1 -> M) (Vc : I -> fvec (R := R) n.+1 -> HProp)
-    `{A : !IsHalfAtlas Uc phi psi Vc}.
+  Context `{HasTrChoice 0 nat} {M : Type} `{Open M} {n : nat} {I : Type} (Uc : I -> M -> HProp)
+    (phi : I -> M -> fvec (R := R) n.+1) (psi : I -> fvec (R := R) n.+1 -> M)
+    (Vc : I -> fvec (R := R) n.+1 -> HProp).
 
   Local Notation vec := (fvec (R := R) n.+1).
   Local Notation dom := (half_transition_dom Uc psi Vc).
@@ -65,28 +59,30 @@ Section HalfChartIntegral.
   (** Michor's [ω^α]: the coefficient of [dy⁰ ∧ … ∧ dyⁿ]. *)
   Definition half_top (w : hform) (i : I) (y : vec) : R := w i y (fun a => fbasis n.+1 a).
 
-  Definition half_chart_integral (w : hform) (i : I) : R
+  Definition half_chart_integral `{lem : ExcludedMiddle} `{ua : Univalence} (w : hform) (i : I) : R
     := integral (lebesgue_vec n.+1) (fun y => rind (half_interior (Vc i)) y * half_top w i y).
 
   Example half_top_at (w : hform) (i : I) (y : vec)
     : half_top w i y = w i y (fun a => fbasis n.+1 a)
     := idpath.
 
-  Example half_chart_integral_at (w : hform) (i : I)
+  Example half_chart_integral_at `{lem : ExcludedMiddle} `{ua : Univalence} (w : hform) (i : I)
     : half_chart_integral w i
       = integral (lebesgue_vec n.+1)
           (fun y => rind (half_interior (Vc i)) y * w i y (fun a => fbasis n.+1 a))
     := idpath.
 
   (** A smooth form's coefficient is a smooth function on the chart's image. *)
-  Lemma issmoothhalffun_coefficient {k : nat} (w : half_form k) (hs : IsSHF w) (i : I)
+  Lemma issmoothhalffun_coefficient `{lem : ExcludedMiddle} `{ua : Univalence}
+      {k : nat} (w : half_form k) (hs : IsSHF w) (i : I)
     (v : Fin k -> vec) : IsSmoothHalfFun (Vc i) (fun y => w i y v).
   Proof.
     intros y vy. refine (Trunc_functor (-1) _ (hs i y vy)). intros [W [F [[oW wy] [[_ sF] eF]]]].
     exact (W; (fun z => F z v; ((oW, wy), (sF v, fun z wz az => eF z v wz az)))).
   Qed.
 
-  Lemma measurable_half_top (w : hform) (hs : IsSHF w) (i : I)
+  Lemma measurable_half_top `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{A : !IsHalfAtlas Uc phi psi Vc} (w : hform) (hs : IsSHF w) (i : I)
     : IsMeasurableMap (fun y => rind (half_interior (Vc i)) y * half_top w i y).
   Proof.
     exact (measurable_rind_half (Vc i) (hchart_open_cod (IsHalfChart := hatlas_chart i)) _
@@ -95,7 +91,9 @@ Section HalfChartIntegral.
 
   (** * 2. The reading under a transition *)
 
-  Theorem half_top_transition (w : hform) (hw : IsHF w) (i j : I) (y : vec) (hy : dom i j y)
+  Theorem half_top_transition `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{A : !IsHalfAtlas Uc phi psi Vc}
+      (w : hform) (hw : IsHF w) (i j : I) (y : vec) (hy : dom i j y)
     (J : matrix (R := R) n.+1 n.+1) (hJ : HasHalfJacobian (dom i j) (tau i j) y J)
     : half_top w i y = det J * half_top w j (tau i j y).
   Proof.
@@ -115,13 +113,12 @@ Section HalfChartIntegral.
     (y : vec) (vy : Vc i y) (p : ~ O (psi i y)) : half_top w i y = 0.
   Proof. exact (hO i y vy p _). Qed.
 
-  Context (w : hform) (hw : IsHF w) (hs : IsSHF w) (i j : I)
-    (hO : IsHalfSupportedIn psi Vc w (Uc i ⊓ Uc j)).
+  Context (w : hform) (hw : IsHF w) (i j : I) (hO : IsHalfSupportedIn psi Vc w (Uc i ⊓ Uc j)).
 
   Local Notation F := (fun y => rind (half_interior (Vc j)) y * half_top w j y).
 
   (** Over [j], cutting down to the overlap changes nothing. *)
-  Local Lemma integrand_j
+  Local Lemma integrand_j `{lem : ExcludedMiddle} `{ua : Univalence}
     : (fun y => rind (half_interior (Vc j)) y * half_top w j y)
       = fun y => rind (half_interior (dom j i)) y * F y.
   Proof.
@@ -137,11 +134,12 @@ Section HalfChartIntegral.
       + rewrite (rind_out (half_interior (Vc j)) y nv). cring_paths.
   Qed.
 
-  Local Lemma top_arith (a D c : R) (e : a = D * c) : 1 * a = 1 * (1 * c * D).
+  Local Lemma top_arith `{ua : Univalence} (a D c : R) (e : a = D * c) : 1 * a = 1 * (1 * c * D).
   Proof. rewrite e. cring_paths. Qed.
 
   (** Over [i], the reading is the integrand of the change of variables. *)
-  Local Lemma integrand_i (ho : IsOrientedHalfAtlas Uc phi psi Vc)
+  Local Lemma integrand_i `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{A : !IsHalfAtlas Uc phi psi Vc} (ho : IsOrientedHalfAtlas Uc phi psi Vc)
     (Dg : vec -> matrix (R := R) n.+1 n.+1)
     (hD : forall x, half_interior (dom i j) x -> HasDerivativeAt (tau i j) x (matrix_apply (Dg x)))
     : (fun x => rind (half_interior (Vc i)) x * half_top w i x)
@@ -165,7 +163,8 @@ Section HalfChartIntegral.
       + rewrite (rind_out (half_interior (Vc i)) x nv). cring_paths.
   Qed.
 
-  Theorem half_chart_integral_transition (ho : IsOrientedHalfAtlas Uc phi psi Vc)
+  Theorem half_chart_integral_transition `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{A : !IsHalfAtlas Uc phi psi Vc} (hs : IsSHF w) (ho : IsOrientedHalfAtlas Uc phi psi Vc)
     : half_chart_integral w i = half_chart_integral w j.
   Proof.
     refine (Trunc_rec _ (half_transition_diffeo Uc phi psi Vc i j)).
@@ -177,5 +176,3 @@ Section HalfChartIntegral.
   Qed.
 
 End HalfChartIntegral.
-
-End Classical.

@@ -39,15 +39,10 @@ From Quince.Learning Require Import ExploreCommit UCB.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Sums below a count *)
 
 (** For [c ≤ N], [Σ_{s<c} g s = Σ_{s<N} 1{s < c} g s]. *)
-Lemma sum_range_below (g : nat -> R) (c N : nat) (h : (c <= N)%nat)
+Lemma sum_range_below `{ua : Univalence} (g : nat -> R) (c N : nat) (h : (c <= N)%nat)
   : sum_range g c = sum_range (fun s => ind (s < c)%nat * g s) N.
 Proof.
   assert (eN : N = (c + (N - c))%nat) by exact (nat_add_sub_r_cancel h)^.
@@ -65,7 +60,7 @@ Proof.
 Qed.
 
 (** For [c ≤ N], [c = Σ_{s<N} 1{s < c}]. *)
-Lemma count_ind_sum (c N : nat) (h : (c <= N)%nat)
+Lemma count_ind_sum `{ua : Univalence} (c N : nat) (h : (c <= N)%nat)
   : INR c = sum_range (fun s => ind (s < c)%nat) N.
 Proof.
   refine (_ @ sum_range_below (fun _ => (1 : R)) c N h @ _).
@@ -107,7 +102,7 @@ Section Run.
     - cbn [play_counts]. exact (leq_trans (bump_le _ _ _) (leq_succ IH)).
   Qed.
 
-  Theorem play_counts_sum (t : nat)
+  Theorem play_counts_sum `{ua : Univalence} (t : nat)
     : sum_fin (S k) (fun i => INR (play_counts t i)) = INR t.
   Proof.
     induction t as [|t IH].
@@ -119,7 +114,8 @@ Section Run.
   (** * 3. Rewards as sums over arms *)
 
   (** One more play of [a] reads one more entry of [a]'s stack. *)
-  Lemma stack_sum_bump (y : Fin (S k) -> nat -> R) (c : Fin (S k) -> nat) (a : Fin (S k))
+  Lemma stack_sum_bump `{ua : Univalence}
+      (y : Fin (S k) -> nat -> R) (c : Fin (S k) -> nat) (a : Fin (S k))
     : sum_fin (S k) (fun i => sum_range (y i) (bump c a i))
       = sum_fin (S k) (fun i => sum_range (y i) (c i)) + y a (c a).
   Proof.
@@ -135,7 +131,7 @@ Section Run.
   Qed.
 
   (** [Σ_{t<n} X_t = Σ_i Σ_{s<T_i(n)} y_i s]. *)
-  Theorem stack_reward_sum (y : Fin (S k) -> nat -> R) (n : nat)
+  Theorem stack_reward_sum `{ua : Univalence} (y : Fin (S k) -> nat -> R) (n : nat)
     : sum_range (stack_reward y) n = sum_fin (S k) (fun i => sum_range (y i) (play_counts n i)).
   Proof.
     induction n as [| n IH].
@@ -147,7 +143,7 @@ Section Run.
   Qed.
 
   (** [Σ_{t<n} X_t = Σ_i Σ_{s<n} 1{s < T_i(n)} y_i s]. *)
-  Corollary stack_reward_below (y : Fin (S k) -> nat -> R) (n : nat)
+  Corollary stack_reward_below `{ua : Univalence} (y : Fin (S k) -> nat -> R) (n : nat)
     : sum_range (stack_reward y) n
       = sum_fin (S k) (fun i => sum_range (fun s => ind (s < play_counts n i)%nat * y i s) n).
   Proof.
@@ -158,7 +154,7 @@ Section Run.
   (** * 4. Counts and plays *)
 
   (** [T_i(n) = Σ_{t<n} 1{A_t = i}]. *)
-  Lemma play_counts_ind (n : nat) (i : Fin (S k))
+  Lemma play_counts_ind `{ua : Univalence} (n : nat) (i : Fin (S k))
     : INR (play_counts n i) = sum_range (fun t => ind (play_arm t = i)) n.
   Proof.
     induction n as [| n IH]; [reflexivity |].
@@ -190,7 +186,7 @@ Section Run.
   Qed.
 
   (** Arm [i]'s rewards in the first [n] rounds are its first [T_i(n)] entries. *)
-  Theorem stack_reward_arm (y : Fin (S k) -> nat -> R) (n : nat) (i : Fin (S k))
+  Theorem stack_reward_arm `{ua : Univalence} (y : Fin (S k) -> nat -> R) (n : nat) (i : Fin (S k))
     : sum_range (fun t => ind (play_arm t = i) * stack_reward y t) n
       = sum_range (y i) (play_counts n i).
   Proof.
@@ -235,5 +231,3 @@ Proof. reflexivity. Qed.
 Example stack_reward_one_arm
   : stack_reward (k := 0) (fun _ _ => inr tt) (fun _ s => INR s) 2 = INR 2.
 Proof. reflexivity. Qed.
-
-End Classical.

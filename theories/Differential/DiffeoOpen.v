@@ -106,17 +106,17 @@ Section Open.
   (** The points of [W] in a good cell at every level from [m] on. *)
   Definition good_from (W : fvec (R := R) n -> HProp) (eta eps : R) (m : nat)
     : fvec (R := R) n -> HProp
-    := fun y => Build_HProp (W y * forall m', (m <= m')%nat -> sup (good_cell g Dg Dh W eta eps m') y)%type.
+    := fun y => Build_HProp (W y * forall m', (m <= m')%nat -> sup (good_cell Dg Dh g W eta eps m') y)%type.
 
   Lemma measurable_good_from (W : fvec (R := R) n -> HProp) (oW : IsOpenVec W) (eta eps : R)
     (m : nat)
     : is_measurable (good_from W eta eps m).
   Proof.
-    pose (F := fun m' y => Build_HProp ((m <= m')%nat -> sup (good_cell g Dg Dh W eta eps m') y)).
+    pose (F := fun m' y => Build_HProp ((m <= m')%nat -> sup (good_cell Dg Dh g W eta eps m') y)).
     assert (mF : forall m', is_measurable (F m')).
     { intros m'. destruct (dec (m <= m')%nat) as [l | nl].
       - refine (measurable_ext _ _ _ _
-                  (measurable_sup _ (fun j => measurable_good_cell g Dg Dh W eta eps m' j))).
+                  (measurable_sup _ (fun j => measurable_good_cell Dg Dh g W eta eps m' j))).
         + intros y hy _. exact hy.
         + intros y hy. exact (hy l).
       - refine (measurable_ext ⊤ _ _ _ measurable_top).
@@ -158,10 +158,10 @@ Section Open.
                             (measurable_sup _ mH) cover) _).
     rewrite (emeasure_continuous_below_sup (lebesgue_vec n) Hs mH inc).
     apply sup_seq_le. intros m.
-    refine (transitivity _ (good_union_image_le U V g h Dg Dh W hW eta eps he' pe' m)).
+    refine (transitivity _ (good_union_image_le U V Dg Dh g h W hW eta eps he' pe' m)).
     refine (emeasure_mono (lebesgue_vec n) _ _ (mH m)
               (measurable_diffeo_image U V g h Dg Dh _
-                 (measurable_sup _ (fun j => measurable_good_cell g Dg Dh W eta eps m j))) _).
+                 (measurable_sup _ (fun j => measurable_good_cell Dg Dh g W eta eps m j))) _).
     intros y [v [_ hy]]. exact (v, hy m (leq_refl m)).
   Qed.
 
@@ -201,7 +201,7 @@ Example good_from_at {n : nat} (g : fvec (R := R) n -> fvec n)
   (Dg Dh : fvec (R := R) n -> matrix (R := R) n n) (W : fvec (R := R) n -> HProp)
   (eta eps : R) (m : nat) (y : fvec (R := R) n)
   : good_from g Dg Dh W eta eps m y
-    = Build_HProp (W y * forall m', (m <= m')%nat -> sup (good_cell g Dg Dh W eta eps m') y)%type
+    = Build_HProp (W y * forall m', (m <= m')%nat -> sup (good_cell Dg Dh g W eta eps m') y)%type
   := idpath.
 
 End Classical.

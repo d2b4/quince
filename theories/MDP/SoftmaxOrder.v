@@ -70,7 +70,7 @@ Section Order.
   Local Notation p k := (softmax_weight acts (th k)).
   Local Notation g k := (softmax_grad t reward acts ne γ hγ0 hγ1 μ (th k)).
   Local Notation d k := (softmax_visits t acts ne γ hγ0 hγ1 μ (th k)).
-  Local Notation Al := (adv_lim t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 η hη0 hη1 θ1).
+  Local Notation Al := (adv_lim t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 η hη0 θ1 hμ1 hη1).
 
   (** The property of a lead time [T]. *)
   Definition IsLeadTime (T : nat) : Type
@@ -81,10 +81,10 @@ Section Order.
 
   Theorem lead_time (hp : 0 < Al x ap) : merely {T : nat & IsLeadTime T}.
   Proof.
-    pose proof (adv_eventually_pos t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 η hη0 hη1 θ1 x
+    pose proof (adv_eventually_pos t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 η hη0 θ1 hμ1 hη1 x
         ap hp)
       as h1.
-    pose proof (q_lim_spec t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 η hη0 hη1 θ1 x ap _ hp)
+    pose proof (q_lim_spec t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 η hη0 θ1 hμ1 hη1 x ap _ hp)
         as h2.
     strip_truncations. destruct h1 as [T1 h1], h2 as [T2 h2]. apply tr.
     exists (nat_max T1 T2). intros k hk. split.
@@ -92,7 +92,7 @@ Section Order.
       pose proof (Rhalf_pos _ hp). linarith.
     - intros a ha.
       pose proof (fst (Rdist_lt_bounds _ _ _ (h2 k (leq_trans (leq_nat_max_r T1 T2) hk)))) as b.
-      pose proof (q_le_lim t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 η hη0 hη1 θ1 k x a).
+      pose proof (q_le_lim t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 η hη0 θ1 hμ1 hη1 k x a).
       unfold adv_lim in ha, b. linarith.
   Qed.
 
@@ -105,7 +105,7 @@ Section Order.
   Proof.
     destruct (hT k hk) as [h0 h1]. pose proof (h1 a ha) as hq.
     unfold softmax_grad. apply Rmult_le_compat_l.
-    { exact (fst (visits_bounds t acts ne γ hγ0 hγ1 μ hμ0 hμ1 (th k) x)). }
+    { exact (fst (visits_bounds t acts ne γ hγ0 hγ1 μ hμ0 (th k) hμ1 x)). }
     pose proof (softmax_nonneg acts ne (th k) x a) as pa.
     pose proof (softmax_nonneg acts ne (th k) x ap) as pp.
     destruct (Rle_lt_dec (Q k x a - V k x) 0) as [hn | hn].

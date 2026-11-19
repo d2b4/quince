@@ -54,35 +54,35 @@ From Quince.MDP Require Import TsitsiklisNorm JaakkolaClip JaakkolaTailProb.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 
 (** * 1. Eventual bounds *)
 
 (** [Y m ≤ c] for every [m] from some point on. *)
-Definition eventually_le `{Funext} {X : Type} (Y : nat -> X -> R) (c : R) : X -> HProp
+Definition eventually_le `{ua : Univalence}
+    `{Funext} {X : Type} (Y : nat -> X -> R) (c : R) : X -> HProp
   := sup (fun N => tail_le Y c N).
 
-Lemma eventually_le_mono `{Funext} {X : Type} (Y : nat -> X -> R) (c c' : R) (h : c ≤ c')
+Lemma eventually_le_mono `{ua : Univalence}
+    `{Funext} {X : Type} (Y : nat -> X -> R) (c c' : R) (h : c ≤ c')
   : subset (eventually_le Y c) (eventually_le Y c').
 Proof.
   intros z w. refine (Trunc_functor _ _ w). intros [N t]. exact (N; fun m => Rle_trans _ _ _ (t m) h).
 Qed.
 
-Example eventually_le_const `{Funext} {X : Type} (c : R) (z : X) : eventually_le (fun _ _ => c) c z
+Example eventually_le_const `{ua : Univalence}
+    `{Funext} {X : Type} (c : R) (z : X) : eventually_le (fun _ _ => c) c z
   := tr (0%nat; tail_le_const c 0 z).
 
 (** The geometric bounds [C (1 + ε)⁻ᵏ]. *)
-Definition shrink (C eps : R) (k : nat) : R := C * pow (/ (1 + eps)) k.
+Definition shrink `{lem : ExcludedMiddle} `{ua : Univalence}
+    (C eps : R) (k : nat) : R := C * pow (/ (1 + eps)) k.
 
-Example shrink_zero (C eps : R) : shrink C eps 0 = C.
+Example shrink_zero `{lem : ExcludedMiddle} `{ua : Univalence} (C eps : R) : shrink C eps 0 = C.
 Proof. unfold shrink. rewrite pow_0. exact (Rmult_1_r C). Qed.
 
-Lemma shrink_succ_le (C eps : R) (hC : 0 ≤ C) (heps : 0 ≤ eps) (k : nat) : shrink C eps (S k) ≤ shrink C eps k.
+Lemma shrink_succ_le `{lem : ExcludedMiddle} `{ua : Univalence}
+    (C eps : R) (hC : 0 ≤ C) (heps : 0 ≤ eps) (k : nat) : shrink C eps (S k) ≤ shrink C eps k.
 Proof.
   unfold shrink. rewrite pow_S.
   pose proof (Rinv_pos _ (ltac:(linarith) : 0 < 1 + eps)) as p.
@@ -94,53 +94,67 @@ Proof.
 Qed.
 
 Section Lemma3.
-  Context {X : Type} `{IsSigmaAlgebra X}
-    (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}.
-  Context (n : nat) (C g : R) (hC : 0 < C) (hg : 0 < g) (hg1 : g < 1) (alpha beta x : nat -> Fin n -> X -> R)
-    (mx : forall t i, IsMeasurableMap (x t i))
-    (ha : ae (pmeasure P) (fun z => forall t i, (0 ≤ alpha t i z) * (alpha t i z ≤ 1)))
-    (hb0 : ae (pmeasure P) (fun z => forall t i, 0 ≤ beta t i z))
-    (hba : ae (pmeasure P) (fun z => forall t i, beta t i z ≤ alpha t i z))
-    (hd : ae (pmeasure P) (fun z => forall i, cv_infty (sum_range (fun t => alpha t i z))))
-    (hx0 : forall z, vmax_abs n (fun j => x 0%nat j z) ≤ C)
-    (hrec : forall t i z, x (S t) i z
-                          = clip n C (fun j => (1 - alpha t j z) * x t j z + g * vmax_abs n (fun j => x t j z) * beta t j z) i).
+  Context {X : Type} `{IsSigmaAlgebra X} (P : (X -> HProp) -> R).
+  Context (n : nat) (C g : R) (hC : 0 < C) (hg : 0 < g) (hg1 : g < 1)
+    (alpha beta x : nat -> Fin n -> X -> R).
 
   Local Notation Y := (fun t z => vmax_abs n (fun j => x t j z)).
 
-  Lemma measurable_eventually_le (c : R) : is_measurable (eventually_le Y c).
+  Lemma measurable_eventually_le `{lem : ExcludedMiddle} `{ua : Univalence}
+      (mx : forall t i, IsMeasurableMap (x t i)) (c : R) : is_measurable (eventually_le Y c).
   Proof. exact (measurable_sup _ (fun N => measurable_T n x mx c N)). Qed.
 
   (** * 2. The meet of the decreasing events *)
 
-  Definition shrink_meet (eps : R) : X -> HProp := inf_seq (fun k => eventually_le Y (shrink C eps k)).
+  Definition shrink_meet `{lem : ExcludedMiddle} `{ua : Univalence}
+      (eps : R) : X -> HProp := inf_seq (fun k => eventually_le Y (shrink C eps k)).
 
-  Lemma measurable_shrink_meet (eps : R) : is_measurable (shrink_meet eps).
-  Proof. exact (measurable_inf_seq _ (fun k => measurable_eventually_le _)). Qed.
+  Lemma measurable_shrink_meet `{lem : ExcludedMiddle} `{ua : Univalence}
+      (mx : forall t i, IsMeasurableMap (x t i)) (eps : R) : is_measurable (shrink_meet eps).
+  Proof. exact (measurable_inf_seq _ (fun k => (measurable_eventually_le mx) _)). Qed.
 
-  Lemma prob_eventually_shrink (eps : R) (heps : 0 < eps) (heps1 : eps < 1)
+  Lemma prob_eventually_shrink `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (mx : forall t i, IsMeasurableMap (x t i))
+      (ha : ae (pmeasure P) (fun z => forall t i, (0 ≤ alpha t i z) * (alpha t i z ≤ 1)))
+      (hb0 : ae (pmeasure P) (fun z => forall t i, 0 ≤ beta t i z))
+      (hba : ae (pmeasure P) (fun z => forall t i, beta t i z ≤ alpha t i z))
+      (hd : ae (pmeasure P) (fun z => forall i, cv_infty (sum_range (fun t => alpha t i z))))
+      (hx0 : forall z, vmax_abs n (fun j => x 0%nat j z) ≤ C)
+      (hrec : forall t i z, x (S t) i z
+                          = clip n C (fun j => (1 - alpha t j z) * x t j z + g * vmax_abs n (fun j => x t j z) * beta t j z) i)
+      (eps : R) (heps : 0 < eps) (heps1 : eps < 1)
     (hm : g + (1 - g) / 2 ≤ / (1 + eps)) (k : nat)
     : prod_range (fun j => 1 - pow eps (S j)) k ≤ P (eventually_le Y (shrink C eps k)).
   Proof.
     refine (Trunc_rec _ (tail_iter P n C g hC (Rlt_le_incl _ _ hg) hg1 alpha beta x mx ha hb0 hba hd hx0 hrec eps
                            heps hm (fun j => pow eps (S j)) (fun j => pow_lt _ _ heps) _ k)).
     - intros [N hN]. refine (Rle_trans _ _ _ (hN N (leq_refl N)) _).
-      exact (measure_mono P _ _ (measurable_T n x mx _ N) (measurable_eventually_le _)
+      exact (measure_mono P _ _ (measurable_T n x mx _ N) (measurable_eventually_le mx _)
                (subset_sup_in (fun N => tail_le Y (shrink C eps k) N) N)).
     - intros j. exact (Rle_lt_trans _ _ _ (snd (pow_succ_bounds eps (Rlt_le_incl _ _ heps) heps1 j)) heps1).
   Qed.
 
-  Lemma prob_shrink_meet (eps d : R) (heps : 0 < eps) (heps1 : eps < 1) (hm : g + (1 - g) / 2 ≤ / (1 + eps))
+  Lemma prob_shrink_meet `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (mx : forall t i, IsMeasurableMap (x t i))
+      (ha : ae (pmeasure P) (fun z => forall t i, (0 ≤ alpha t i z) * (alpha t i z ≤ 1)))
+      (hb0 : ae (pmeasure P) (fun z => forall t i, 0 ≤ beta t i z))
+      (hba : ae (pmeasure P) (fun z => forall t i, beta t i z ≤ alpha t i z))
+      (hd : ae (pmeasure P) (fun z => forall i, cv_infty (sum_range (fun t => alpha t i z))))
+      (hx0 : forall z, vmax_abs n (fun j => x 0%nat j z) ≤ C)
+      (hrec : forall t i z, x (S t) i z
+                          = clip n C (fun j => (1 - alpha t j z) * x t j z + g * vmax_abs n (fun j => x t j z) * beta t j z) i)
+      (eps d : R) (heps : 0 < eps) (heps1 : eps < 1) (hm : g + (1 - g) / 2 ≤ / (1 + eps))
     (hd0 : 0 < d) (hed : eps ≤ d / (1 + d))
     : 1 - d ≤ P (shrink_meet eps).
   Proof.
-    refine (Un_cv_ge_const _ _ _ (measure_continuous_above P _ (fun k => measurable_eventually_le _) _) _).
+    refine (Un_cv_ge_const _ _ _ (measure_continuous_above P _ (fun k => (measurable_eventually_le mx) _) _) _).
     - intros k. exact (eventually_le_mono _ _ _ (shrink_succ_le C eps (Rlt_le_incl _ _ hC) (Rlt_le_incl _ _ heps) k)).
     - intros k. exact (Rle_trans _ _ _ (prod_pow_near_one d eps hd0 (Rlt_le_incl _ _ heps) hed k)
-                         (prob_eventually_shrink eps heps heps1 hm k)).
+                         (prob_eventually_shrink mx ha hb0 hba hd hx0 hrec eps heps heps1 hm k)).
   Qed.
 
-  Lemma shrink_meet_cv (eps : R) (heps : 0 < eps) (z : X) (h : shrink_meet eps z)
+  Lemma shrink_meet_cv `{lem : ExcludedMiddle} `{ua : Univalence}
+      (eps : R) (heps : 0 < eps) (z : X) (h : shrink_meet eps z)
     : Un_cv (fun t => vmax_abs n (fun j => x t j z)) 0.
   Proof.
     intros e he.
@@ -157,11 +171,11 @@ Section Lemma3.
   (** * 3. Lemma 3 *)
 
   (** The size of [ε] for [δ = 1/(m + 1)]. *)
-  Definition shrink_eps (m : nat) : R
+  Definition shrink_eps `{lem : ExcludedMiddle} `{ua : Univalence} (m : nat) : R
     := Rmin (contraction_margin (g + (1 - g) / 2))
          (Rmin (/ INR (S m) / (1 + / INR (S m))) (/ (1 + 1))).
 
-  Lemma shrink_eps_spec (m : nat)
+  Lemma shrink_eps_spec `{lem : ExcludedMiddle} `{ua : Univalence} (m : nat)
     : (0 < shrink_eps m) * (shrink_eps m < 1) * (g + (1 - g) / 2 ≤ / (1 + shrink_eps m))
       * (shrink_eps m ≤ / INR (S m) / (1 + / INR (S m))).
   Proof.
@@ -186,15 +200,25 @@ Section Lemma3.
   Qed.
 
   (** The union over [m] of the meets for [ε = shrink_eps m]. *)
-  Definition shrink_union : X -> HProp := sup (fun m => shrink_meet (shrink_eps m)).
+  Definition shrink_union `{lem : ExcludedMiddle} `{ua : Univalence}
+      : X -> HProp := sup (fun m => shrink_meet (shrink_eps m)).
 
-  Lemma prob_shrink_union : P shrink_union = 1.
+  Lemma prob_shrink_union `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (mx : forall t i, IsMeasurableMap (x t i))
+      (ha : ae (pmeasure P) (fun z => forall t i, (0 ≤ alpha t i z) * (alpha t i z ≤ 1)))
+      (hb0 : ae (pmeasure P) (fun z => forall t i, 0 ≤ beta t i z))
+      (hba : ae (pmeasure P) (fun z => forall t i, beta t i z ≤ alpha t i z))
+      (hd : ae (pmeasure P) (fun z => forall i, cv_infty (sum_range (fun t => alpha t i z))))
+      (hx0 : forall z, vmax_abs n (fun j => x 0%nat j z) ≤ C)
+      (hrec : forall t i z, x (S t) i z
+                          = clip n C (fun j => (1 - alpha t j z) * x t j z + g * vmax_abs n (fun j => x t j z) * beta t j z) i)
+      : P shrink_union = 1.
   Proof.
-    pose proof (measurable_sup _ (fun m => measurable_shrink_meet (shrink_eps m))) as mH.
+    pose proof (measurable_sup _ (fun m => (measurable_shrink_meet mx) (shrink_eps m))) as mH.
     assert (pm : forall m, 1 - / INR (S m) ≤ P shrink_union).
     { intros m. destruct (shrink_eps_spec m) as [[[p0 p1] p2] p3].
-      refine (Rle_trans _ _ _ (prob_shrink_meet _ _ p0 p1 p2 (Rinv_pos _ (INR_S_pos m)) p3) _).
-      exact (measure_mono P _ _ (measurable_shrink_meet _) mH
+      refine (Rle_trans _ _ _ (prob_shrink_meet mx ha hb0 hba hd hx0 hrec _ _ p0 p1 p2 (Rinv_pos _ (INR_S_pos m)) p3) _).
+      exact (measure_mono P _ _ (measurable_shrink_meet mx _) mH
                (subset_sup_in (fun m => shrink_meet (shrink_eps m)) m)). }
     assert (q : 1 - P shrink_union ≤ 0).
     { apply Rle_0_epsilon. intros e he. refine (Trunc_rec _ (archimedes_inv e he)). intros [m hm].
@@ -202,15 +226,22 @@ Section Lemma3.
     pose proof (prob_le_one P shrink_union mH) as l. exact (Rle_antisym _ _ l (ltac:(linarith))).
   Qed.
 
-  Theorem jaakkola_lemma3_clipped : ae (pmeasure P) (fun z => Un_cv (fun t => vmax_abs n (fun j => x t j z)) 0).
+  Theorem jaakkola_lemma3_clipped `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (mx : forall t i, IsMeasurableMap (x t i))
+      (ha : ae (pmeasure P) (fun z => forall t i, (0 ≤ alpha t i z) * (alpha t i z ≤ 1)))
+      (hb0 : ae (pmeasure P) (fun z => forall t i, 0 ≤ beta t i z))
+      (hba : ae (pmeasure P) (fun z => forall t i, beta t i z ≤ alpha t i z))
+      (hd : ae (pmeasure P) (fun z => forall i, cv_infty (sum_range (fun t => alpha t i z))))
+      (hx0 : forall z, vmax_abs n (fun j => x 0%nat j z) ≤ C)
+      (hrec : forall t i z, x (S t) i z
+                          = clip n C (fun j => (1 - alpha t j z) * x t j z + g * vmax_abs n (fun j => x t j z) * beta t j z) i)
+      : ae (pmeasure P) (fun z => Un_cv (fun t => vmax_abs n (fun j => x t j z)) 0).
   Proof.
-    pose proof (measurable_sup _ (fun m => measurable_shrink_meet (shrink_eps m))) as mH.
+    pose proof (measurable_sup _ (fun m => (measurable_shrink_meet mx) (shrink_eps m))) as mH.
     refine (Build_ae (pmeasure P) (complement shrink_union) (measurable_compl _ mH) _ _).
-    - unfold pmeasure. rewrite (prob_compl P shrink_union mH), prob_shrink_union.
+    - unfold pmeasure. rewrite (prob_compl P shrink_union mH), (prob_shrink_union mx ha hb0 hba hd hx0 hrec).
       refine (ap of_real _ @ of_real_zero). cring_paths.
     - intros z nz. destruct (LEM (shrink_union z) _) as [u | u]; [| destruct (nz u)].
       refine (Trunc_rec _ u). intros [m hm]. exact (shrink_meet_cv _ (fst (fst (fst (shrink_eps_spec m)))) z hm).
   Qed.
 End Lemma3.
-
-End Classical.

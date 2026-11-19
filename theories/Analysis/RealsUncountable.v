@@ -34,28 +34,24 @@ From Quince.Analysis Require Import MonotoneConvergence.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Cutting an interval to miss a point *)
 
 (** The right third of [[a, b]] when [x] is at most the first third
     point, the left third otherwise. *)
-Definition avoid_step (x : R) (ab : R * R) : R * R
+Definition avoid_step `{lem : ExcludedMiddle} `{ua : Univalence} (x : R) (ab : R * R) : R * R
   := match Rle_lt_dec x ((fst ab + fst ab + snd ab) / 3) with
      | inl _ => ((fst ab + snd ab + snd ab) / 3, snd ab)
      | inr _ => (fst ab, (fst ab + fst ab + snd ab) / 3)
      end.
 
-Example avoid_step_example (x : R)
+Example avoid_step_example `{lem : ExcludedMiddle} `{ua : Univalence} (x : R)
   : (fst (avoid_step x (0, 1)) = 0) + (snd (avoid_step x (0, 1)) = 1).
 Proof.
   unfold avoid_step. destruct (Rle_lt_dec _ _); [right | left]; reflexivity.
 Qed.
 
-Lemma avoid_step_spec (x : R) (ab : R * R) (h : fst ab < snd ab)
+Lemma avoid_step_spec `{lem : ExcludedMiddle} `{ua : Univalence}
+    (x : R) (ab : R * R) (h : fst ab < snd ab)
   : (fst ab ≤ fst (avoid_step x ab)) * ((snd (avoid_step x ab) ≤ snd ab)
     * ((fst (avoid_step x ab) < snd (avoid_step x ab))
     * ((x < fst (avoid_step x ab)) + (snd (avoid_step x ab) < x)))).
@@ -68,41 +64,46 @@ Qed.
 
 (** * 2. The nested intervals *)
 
-Fixpoint nested_intervals (f : nat -> R) (n : nat) : R * R
+Fixpoint nested_intervals `{lem : ExcludedMiddle} `{ua : Univalence}
+    (f : nat -> R) (n : nat) : R * R
   := match n with
      | O => (0, 1)
      | S n => avoid_step (f n) (nested_intervals f n)
      end.
 
-Example nested_intervals_zero (f : nat -> R) : nested_intervals f 0 = (0, 1)
+Example nested_intervals_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+    (f : nat -> R) : nested_intervals f 0 = (0, 1)
   := idpath.
 
 Section Nested.
   Context (f : nat -> R).
 
-  Let a (n : nat) : R := fst (nested_intervals f n).
-  Let b (n : nat) : R := snd (nested_intervals f n).
+  Let a `{lem : ExcludedMiddle} `{ua : Univalence} (n : nat) : R := fst (nested_intervals f n).
+  Let b `{lem : ExcludedMiddle} `{ua : Univalence} (n : nat) : R := snd (nested_intervals f n).
 
-  Lemma nested_intervals_lt (n : nat) : a n < b n.
+  Lemma nested_intervals_lt `{lem : ExcludedMiddle} `{ua : Univalence} (n : nat) : a n < b n.
   Proof.
     induction n as [|n IH].
     - unfold a, b; cbn. linarith.
     - exact (fst (snd (snd (avoid_step_spec (f n) _ IH)))).
   Qed.
 
-  Lemma nested_intervals_succ (n : nat) : (a n ≤ a (S n)) * (b (S n) ≤ b n).
+  Lemma nested_intervals_succ `{lem : ExcludedMiddle} `{ua : Univalence}
+      (n : nat) : (a n ≤ a (S n)) * (b (S n) ≤ b n).
   Proof.
     pose proof (avoid_step_spec (f n) _ (nested_intervals_lt n)) as h.
     exact (fst h, fst (snd h)).
   Qed.
 
-  Lemma nested_intervals_add (n k : nat) : (a n ≤ a (n + k)%nat) * (b (n + k)%nat ≤ b n).
+  Lemma nested_intervals_add `{lem : ExcludedMiddle} `{ua : Univalence}
+      (n k : nat) : (a n ≤ a (n + k)%nat) * (b (n + k)%nat ≤ b n).
   Proof.
     exact (Un_growing_le a (fun m => fst (nested_intervals_succ m)) n (n + k) _,
            Un_decreasing_le b (fun m => snd (nested_intervals_succ m)) n (n + k) _).
   Qed.
 
-  Lemma nested_intervals_left_below_right (m n : nat) : a m ≤ b n.
+  Lemma nested_intervals_left_below_right `{lem : ExcludedMiddle} `{ua : Univalence}
+      (m n : nat) : a m ≤ b n.
   Proof.
     apply Rlt_le_incl.
     apply (Rle_lt_trans _ (a (m + n))); [exact (fst (nested_intervals_add m n)) |].
@@ -110,18 +111,20 @@ Section Nested.
     rewrite nat_add_comm. exact (snd (nested_intervals_add n m)).
   Qed.
 
-  Lemma nested_intervals_misses (n : nat) : (f n < a (S n)) + (b (S n) < f n).
+  Lemma nested_intervals_misses `{lem : ExcludedMiddle} `{ua : Univalence}
+      (n : nat) : (f n < a (S n)) + (b (S n) < f n).
   Proof.
     exact (snd (snd (snd (avoid_step_spec (f n) _ (nested_intervals_lt n))))).
   Qed.
 
   (** The left ends. *)
-  Definition left_ends (x : R) : HProp
+  Definition left_ends `{lem : ExcludedMiddle} `{ua : Univalence} (x : R) : HProp
     := Build_HProp (merely {n : nat & x = a n}).
 
   (** * 3. A real outside every sequence *)
 
-  Theorem real_outside_sequence : {s : R & forall n, f n <> s}.
+  Theorem real_outside_sequence `{lem : ExcludedMiddle} `{ua : Univalence}
+      : {s : R & forall n, f n <> s}.
   Proof.
     assert (hb : bound left_ends).
     { apply tr. exists (b 0). intros x hx. strip_truncations. destruct hx as [m p].
@@ -139,17 +142,16 @@ Section Nested.
   Qed.
 End Nested.
 
-Theorem not_surjection_nat_R (f : nat -> R) : ~ IsSurjection f.
+Theorem not_surjection_nat_R `{lem : ExcludedMiddle} `{ua : Univalence}
+    (f : nat -> R) : ~ IsSurjection f.
 Proof.
   intro sf. destruct (real_outside_sequence f) as [s hs].
   pose proof (surj_hfiber f s) as h. strip_truncations.
   exact (hs h.1 h.2).
 Qed.
 
-Theorem uncountable_R : IsUncountable R.
+Theorem uncountable_R `{lem : ExcludedMiddle} `{ua : Univalence} : IsUncountable R.
 Proof.
   intro c. pose proof (surjection_countable 0 c) as h. strip_truncations.
   destruct h as [g sg]. exact (not_surjection_nat_R g sg).
 Qed.
-
-End Classical.

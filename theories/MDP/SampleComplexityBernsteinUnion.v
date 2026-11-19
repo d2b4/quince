@@ -51,29 +51,19 @@ From Quince.MDP Require Import Pmf PmfExpectation PmfVariance Mdp
   SampleComplexityBernstein PluginMean.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 Section SampleComplexityBernsteinUnion.
 
-  Context {Ω : Type} `{IsSigmaAlgebra Ω}
-    (P : (Ω -> HProp) -> R) `{!IsProbabilityMeasure P}.
+  Context {Ω : Type} `{IsSigmaAlgebra Ω} (P : (Ω -> HProp) -> R).
 
   Context {X : Type} `{Finite X} {A : X -> Type} (t : forall s, A s -> Pmf X)
     (reward : forall s, A s -> X -> R) (γ : R) (hγ0 : 0 ≤ γ) (hγ1 : γ < 1)
     (σ : DecRule (A := A)).
 
-  Context (n : nat) (Y : forall s, A s -> nat -> Ω -> X)
-    (hYm : forall s a (g : X -> R) k, IsMeasurableMap (fun ω => g (Y s a k ω)))
-    (hYi : forall s a (g : X -> R), IndependentRVSeq P (fun k ω => g (Y s a k ω)))
-    (hYe : forall s a (g : X -> R) k,
-           expectation P (fun ω => g (Y s a k ω)) = pmf_expect (t s a) g).
+  Context (n : nat) (Y : forall s, A s -> nat -> Ω -> X).
 
-  Context (ρ : R) (hρ0 : 0 < ρ) (hρ : forall s a y, Rabs (reward s a y) ≤ ρ).
+  Context (ρ : R) (hρ0 : 0 < ρ).
 
   Local Notation V := (ltv t reward σ γ hγ0 hγ1).
   Local Notation N := (INR (S n)).
@@ -88,19 +78,25 @@ Section SampleComplexityBernsteinUnion.
 
   Local Notation sq := (fun s y => tg s y * tg s y).
 
-  Definition bern_event (η L : R) : Ω -> HProp
+  Definition bern_event `{lem : ExcludedMiddle} `{ua : Univalence} (η L : R) : Ω -> HProp
     := sup (fun s => abs_ge_event (dev s) (rad (sv s + η) L)).
 
-  Definition sq_event (τ : R) : Ω -> HProp := sup (fun s => abs_ge_event (mean_dev sq s) τ).
+  Definition sq_event `{lem : ExcludedMiddle} `{ua : Univalence}
+      (τ : R) : Ω -> HProp := sup (fun s => abs_ge_event (mean_dev sq s) τ).
 
-  Definition sq_exponent (τ : R) : R := - (2 * (N * (τ * τ))) / ((B * B) * (B * B)).
+  Definition sq_exponent `{lem : ExcludedMiddle} `{ua : Univalence}
+      (τ : R) : R := - (2 * (N * (τ * τ))) / ((B * B) * (B * B)).
 
   Local Notation bad2 := (bad_event t reward γ hγ0 hγ1 σ n Y).
 
-  Definition union_event (η L τ1 τ2 : R) : Ω -> HProp
+  Definition union_event `{lem : ExcludedMiddle} `{ua : Univalence} (η L τ1 τ2 : R) : Ω -> HProp
     := bern_event η L ⊔ (sq_event τ1 ⊔ bad2 τ2).
 
-  Lemma measurable_union_event (η L τ1 τ2 : R) : is_measurable (union_event η L τ1 τ2).
+  Lemma measurable_union_event `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hYm : forall s a (g : X -> R) k, IsMeasurableMap (fun ω => g (Y s a k ω)))
+      (hYe : forall s a (g : X -> R) k,
+           expectation P (fun ω => g (Y s a k ω)) = pmf_expect (t s a) g)
+      (η L τ1 τ2 : R) : is_measurable (union_event η L τ1 τ2).
   Proof.
     apply measurable_join; [| apply measurable_join].
     - exact (measurable_sup_finite _ (fun s => measurable_abs_ge_deviation P t reward γ hγ0 hγ1
@@ -109,7 +105,14 @@ Section SampleComplexityBernsteinUnion.
     - exact (measurable_bad_event P t reward γ hγ0 hγ1 σ n Y hYm hYe τ2).
   Qed.
 
-  Theorem prob_union_event (η L τ1 τ2 : R) (hη : 0 < η) (hL : 0 ≤ L) (hτ1 : 0 ≤ τ1)
+  Theorem prob_union_event `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+      (hYm : forall s a (g : X -> R) k, IsMeasurableMap (fun ω => g (Y s a k ω)))
+      (hYi : forall s a (g : X -> R), IndependentRVSeq P (fun k ω => g (Y s a k ω)))
+      (hYe : forall s a (g : X -> R) k,
+           expectation P (fun ω => g (Y s a k ω)) = pmf_expect (t s a) g)
+      (hρ : forall s a y, Rabs (reward s a y) ≤ ρ)
+      (η L τ1 τ2 : R) (hη : 0 < η) (hL : 0 ≤ L) (hτ1 : 0 ≤ τ1)
     (hτ2 : 0 ≤ τ2)
     : P (union_event η L τ1 τ2)
       ≤ fsum (fun _ : X => 2 * exp (- L))
@@ -128,11 +131,11 @@ Section SampleComplexityBernsteinUnion.
     - refine (Rle_trans _ _ _ (prob_sup_finite_le P _ _) _).
       + intro s. exact (measurable_abs_ge_deviation P t reward γ hγ0 hγ1 σ n Y hYm hYe s _).
       + apply fsum_le. intros s.
-        refine (prob_dev_bernstein P t reward γ hγ0 hγ1 σ n Y hYm hYi hYe ρ hρ0 hρ s _ L _ _ hL).
+        refine (prob_dev_bernstein P t reward γ hγ0 hγ1 σ n Y ρ hρ0 hYm hYi hYe hρ s _ L _ _ hL).
         * pose proof (step_var_nonneg t reward γ hγ0 hγ1 σ s). linarith.
         * pose proof (step_var_nonneg t reward γ hγ0 hγ1 σ s). linarith.
-    - refine (Rplus_le_compat _ _ _ _ _ (prob_bad_event P t reward γ hγ0 hγ1 σ n Y hYm hYi hYe
-                                         ρ hρ0 hρ τ2 hτ2)).
+    - refine (Rplus_le_compat _ _ _ _ _ (prob_bad_event P t reward γ hγ0 hγ1 σ n Y ρ hρ0 hYm
+                                         hYi hYe hρ τ2 hτ2)).
       refine (Rle_trans _ _ _ (prob_sup_finite_le P _ (fun s => measurable_abs_ge_mean_dev P t σ n Y hYm hYe sq s τ1))
                 _).
       apply fsum_le. intros s.
@@ -150,7 +153,8 @@ Section SampleComplexityBernsteinUnion.
 
   (** * 2. The plug-in value off the union *)
 
-  Theorem plugin_value_bernstein (η L τ1 τ2 : R) (hη : 0 ≤ η) (hL : 0 ≤ L) (ω : Ω)
+  Theorem plugin_value_bernstein `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hρ : forall s a y, Rabs (reward s a y) ≤ ρ) (η L τ1 τ2 : R) (hη : 0 ≤ η) (hL : 0 ≤ L) (ω : Ω)
     (hω : ~ union_event η L τ1 τ2 ω) (s : X)
     : Rabs (ltv (plugin n Y ω) reward σ γ hγ0 hγ1 s - V s)
       ≤ sqrt (2 * L / N) * (sqrt ((1 + γ) * / (1 - γ)) * B
@@ -193,30 +197,37 @@ Section SampleComplexityBernsteinUnion.
              ω L _ _ hL hdev he1 (plugin_value_accurate t reward γ hγ0 hγ1 σ n Y τ2 ω n2) s).
   Qed.
 
-  Corollary prob_good_union (η L τ1 τ2 : R) (hη : 0 < η) (hL : 0 ≤ L) (hτ1 : 0 ≤ τ1)
+  Corollary prob_good_union `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+      (hYm : forall s a (g : X -> R) k, IsMeasurableMap (fun ω => g (Y s a k ω)))
+      (hYi : forall s a (g : X -> R), IndependentRVSeq P (fun k ω => g (Y s a k ω)))
+      (hYe : forall s a (g : X -> R) k,
+           expectation P (fun ω => g (Y s a k ω)) = pmf_expect (t s a) g)
+      (hρ : forall s a y, Rabs (reward s a y) ≤ ρ)
+      (η L τ1 τ2 : R) (hη : 0 < η) (hL : 0 ≤ L) (hτ1 : 0 ≤ τ1)
     (hτ2 : 0 ≤ τ2)
     : 1 - (fsum (fun _ : X => 2 * exp (- L))
            + (fsum (fun _ : X => 2 * exp (sq_exponent τ1))
               + fsum (fun _ : X => 2 * exp (hoeffding_exponent γ n ρ τ2))))
       ≤ P (complement (union_event η L τ1 τ2)).
   Proof.
-    rewrite (prob_compl P _ (measurable_union_event η L τ1 τ2)).
-    pose proof (prob_union_event η L τ1 τ2 hη hL hτ1 hτ2). linarith.
+    rewrite (prob_compl P _ (measurable_union_event hYm hYe η L τ1 τ2)).
+    pose proof (prob_union_event hYm hYi hYe hρ η L τ1 τ2 hη hL hτ1 hτ2). linarith.
   Qed.
 
   (** * 3. Examples *)
 
   (** At accuracy 0 the exponent is 0, and the bound [2 |X|] says nothing. *)
-  Example sq_exponent_zero : sq_exponent 0 = 0.
+  Example sq_exponent_zero `{lem : ExcludedMiddle} `{ua : Univalence} : sq_exponent 0 = 0.
   Proof. unfold sq_exponent. cring_paths. Qed.
 
-  Example bern_event_at (η L : R) (ω : Ω) (s : X) (h : rad (sv s + η) L ≤ Rabs (dev s ω))
+  Example bern_event_at `{lem : ExcludedMiddle} `{ua : Univalence}
+      (η L : R) (ω : Ω) (s : X) (h : rad (sv s + η) L ≤ Rabs (dev s ω))
     : union_event η L 0 0 ω.
   Proof. exact (tr (inl (tr (s; h)))). Qed.
 
-  Example sq_event_at (τ : R) (ω : Ω) (s : X) (h : τ ≤ Rabs (mean_dev sq s ω)) : sq_event τ ω.
+  Example sq_event_at `{lem : ExcludedMiddle} `{ua : Univalence}
+      (τ : R) (ω : Ω) (s : X) (h : τ ≤ Rabs (mean_dev sq s ω)) : sq_event τ ω.
   Proof. exact (tr (s; h)). Qed.
 
 End SampleComplexityBernsteinUnion.
-
-End Classical.

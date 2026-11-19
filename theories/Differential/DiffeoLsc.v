@@ -41,20 +41,14 @@ From Quince.Differential Require Import C1Diffeo DiffeoMeasurable DiffeoOpen Det
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 #[local] Existing Instance measurable_ennreal.
 
 Section Lsc.
 
-  Context `{HasTrChoice 0 nat} {n : nat}
-    (U V : fvec (R := R) n -> HProp) (g h : fvec (R := R) n -> fvec n)
-    (Dg Dh : fvec (R := R) n -> matrix (R := R) n n) `{!IsC1DiffeoOn U V g h Dg Dh}.
+  Context `{HasTrChoice 0 nat} {n : nat} (U V : fvec (R := R) n -> HProp)
+    (Dg Dh : fvec (R := R) n -> matrix (R := R) n n).
 
   (** * 1. Indicators of superlevel sets *)
 
@@ -62,7 +56,8 @@ Section Lsc.
   Definition step_set (F : fvec (R := R) n -> R) (t : R) : fvec (R := R) n -> HProp
     := U ⊓ level_gt F t.
 
-  Lemma indicator_level {X : Type} (S : X -> HProp) (x : X) (t a : R) (p : S x -> t < a)
+  Lemma indicator_level `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} (S : X -> HProp) (x : X) (t a : R) (p : S x -> t < a)
     (q : t < a -> S x) : indicator S x = of_real (level_step t a).
   Proof.
     destruct (Rle_lt_dec a t) as [l | l].
@@ -71,10 +66,13 @@ Section Lsc.
     - rewrite (level_step_in _ _ l), of_real_one. exact (indicator_in S x (q l)).
   Qed.
 
-  Definition step_weight (m : nat) : nonneg_real := (half_pow m; Rlt_le_incl _ _ (half_pow_pos m)).
+  Definition step_weight `{lem : ExcludedMiddle} `{ua : Univalence}
+      (m : nat) : nonneg_real := (half_pow m; Rlt_le_incl _ _ (half_pow_pos m)).
 
   (** The [m]-th dyadic step of [F ∘ h] on [V], as a sum of indicators. *)
-  Lemma left_step (F : fvec (R := R) n -> R) (m : nat) (y : fvec (R := R) n)
+  Lemma left_step `{lem : ExcludedMiddle} `{ua : Univalence}
+      (g h : fvec (R := R) n -> fvec n) `{IsC1DiffeoOn0 : !IsC1DiffeoOn U V g h Dg Dh}
+      (F : fvec (R := R) n -> R) (m : nat) (y : fvec (R := R) n)
     : sum_range (fun k => inl (step_weight m)
                           * indicator (V ⊓ preimage h (step_set F (dyadic (S k) m))) y)
         (dyadic_count m)
@@ -96,17 +94,20 @@ Section Lsc.
       exact (ennreal_mult_zero_r _).
   Qed.
 
-  Lemma measurable_left_step (F : fvec (R := R) n -> R)
+  Lemma measurable_left_step `{lem : ExcludedMiddle} `{ua : Univalence}
+      (g h : fvec (R := R) n -> fvec n) `{IsC1DiffeoOn0 : !IsC1DiffeoOn U V g h Dg Dh}
+      (F : fvec (R := R) n -> R)
     (oF : forall t, IsOpenVec (step_set F t)) (m : nat)
     : IsMeasurableMap (fun y => indicator V y * of_real (dyadic_step m (F (h y)))).
   Proof.
-    rewrite <- (path_forall _ _ (left_step F m)).
+    rewrite <- (path_forall _ _ (left_step g h F m)).
     refine (measurable_sum_range _ (fun k => measurable_scaled_indicator _ _ _) _).
     exact (measurable_diffeo_image U V g h Dg Dh _ (measurable_vec_isopen _ (oF _))).
   Qed.
 
   (** The [m]-th dyadic step of [F] on [U], weighted by [|det Dg|]. *)
-  Lemma right_step (F : fvec (R := R) n -> R) (F0 : forall x, 0 ≤ F x) (m : nat)
+  Lemma right_step `{lem : ExcludedMiddle} `{ua : Univalence}
+      (F : fvec (R := R) n -> R) (F0 : forall x, 0 ≤ F x) (m : nat)
     (x : fvec (R := R) n)
     : sum_range (fun k => inl (step_weight m) * (indicator (step_set F (dyadic (S k) m)) x
                                                  * of_real (Rabs (det (Dg x)))))
@@ -144,7 +145,9 @@ Section Lsc.
 
   (** One dyadic step: Differential/DiffeoOpen's bound on each open
       superlevel set, summed. *)
-  Lemma lsc_step_le (F : fvec (R := R) n -> R) (F0 : forall x, 0 ≤ F x)
+  Lemma lsc_step_le `{lem : ExcludedMiddle} `{ua : Univalence}
+      (g h : fvec (R := R) n -> fvec n) `{IsC1DiffeoOn0 : !IsC1DiffeoOn U V g h Dg Dh}
+      (F : fvec (R := R) n -> R) (F0 : forall x, 0 ≤ F x)
     (oF : forall t, IsOpenVec (step_set F t)) (m : nat)
     : lintegral (lebesgue_vec n) (fun y => indicator V y * of_real (dyadic_step m (F (h y))))
       ≤ lintegral (lebesgue_vec n) (fun x => indicator U x * of_real (F x * Rabs (det (Dg x)))).
@@ -153,7 +156,7 @@ Section Lsc.
     assert (sW : forall k, subset (W k) U) by (intros k x [u _]; exact u).
     assert (mA : forall k, is_measurable (V ⊓ preimage h (W k)))
       by (intros k; exact (measurable_diffeo_image U V g h Dg Dh _ (measurable_vec_isopen _ (oF _)))).
-    rewrite (lintegral_ext (lebesgue_vec n) _ _ (fun y => (left_step F m y)^)).
+    rewrite (lintegral_ext (lebesgue_vec n) _ _ (fun y => (left_step g h F m y)^)).
     rewrite (lintegral_sum_range (lebesgue_vec n) _
                (fun k => measurable_scaled_indicator _ _ (mA k))).
     refine (transitivity _ (lintegral_mono (lebesgue_vec n) _ _ (right_step F F0 m))).
@@ -176,7 +179,9 @@ Section Lsc.
 
   (** [∫_V F∘h ≤ ∫_U F |det Dg|] for [F ≥ 0] whose superlevel sets in
       [U] are open. *)
-  Theorem lintegral_lsc_le (F : fvec (R := R) n -> R) (F0 : forall x, 0 ≤ F x)
+  Theorem lintegral_lsc_le `{lem : ExcludedMiddle} `{ua : Univalence}
+      (g h : fvec (R := R) n -> fvec n) `{IsC1DiffeoOn0 : !IsC1DiffeoOn U V g h Dg Dh}
+      (F : fvec (R := R) n -> R) (F0 : forall x, 0 ≤ F x)
     (oF : forall t, IsOpenVec (step_set F t))
     : lintegral (lebesgue_vec n) (fun y => indicator V y * of_real (F (h y)))
       ≤ lintegral (lebesgue_vec n) (fun x => indicator U x * of_real (F x * Rabs (det (Dg x)))).
@@ -188,8 +193,8 @@ Section Lsc.
         refine (transitivity (le_sup_dyadic_step _ (F0 (h y))) (sup_seq_mono _ _ (fun m => _))).
         rewrite ennreal_mult_one_l. exact (reflexivity _).
       + rewrite (indicator_out V y nv), ennreal_mult_zero_l. exact (zero_le _).
-    - rewrite (lintegral_sup_seq (lebesgue_vec n) u (measurable_left_step F oF)).
-      + apply sup_seq_le. exact (lsc_step_le F F0 oF).
+    - rewrite (lintegral_sup_seq (lebesgue_vec n) u (measurable_left_step g h F oF)).
+      + apply sup_seq_le. exact (lsc_step_le g h F F0 oF).
       + intros m y. apply ennreal_mult_le_compat_l. apply of_real_le. exact (dyadic_step_mono _ _).
   Qed.
 
@@ -198,8 +203,7 @@ Section Lsc.
   Example step_set_at (F : fvec (R := R) n -> R) (t : R) (x : fvec (R := R) n)
     : step_set F t x = (U ⊓ level_gt F t) x := idpath.
 
-  Example step_weight_at (m : nat) : (step_weight m).1 = half_pow m := idpath.
+  Example step_weight_at `{lem : ExcludedMiddle} `{ua : Univalence}
+      (m : nat) : (step_weight m).1 = half_pow m := idpath.
 
 End Lsc.
-
-End Classical.

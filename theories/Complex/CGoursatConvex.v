@@ -25,14 +25,10 @@ From Quince.Complex Require Import CLimit CDerivative CPathIntegral CSegment CSe
   CTriangle CGoursatNested.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Near the limit point *)
 
-Lemma derivative_near (f : C -> C) (z0 l : C) (eps : R) (heps : 0 < eps)
+Lemma derivative_near `{lem : ExcludedMiddle} `{ua : Univalence}
+    (f : C -> C) (z0 l : C) (eps : R) (heps : 0 < eps)
   (hd : C_derivable_pt_lim f z0 l)
   : merely {r : R & prod (0 < r) (forall z, Cmod (z - z0) < r
       -> Cmod (f z - (f z0 + l * (z - z0))) ≤ eps * Cmod (z - z0))}.
@@ -61,13 +57,14 @@ Proof.
 Qed.
 
 (** The linear part has a primitive. *)
-Definition linear_primitive (c l z0 z : C) : C
+Definition linear_primitive `{lem : ExcludedMiddle} `{ua : Univalence} (c l z0 z : C) : C
   := c * z + l * (C_of_R (1 / 2) * ((z - z0) * (z - z0))).
 
-Example linear_primitive_at (c l z0 : C) : linear_primitive c l z0 z0 = c * z0.
+Example linear_primitive_at `{lem : ExcludedMiddle} `{ua : Univalence}
+    (c l z0 : C) : linear_primitive c l z0 z0 = c * z0.
 Proof. apply path_C; cbn; cring_paths. Qed.
 
-Lemma linear_primitive_derivable (c l z0 z : C)
+Lemma linear_primitive_derivable `{lem : ExcludedMiddle} `{ua : Univalence} (c l z0 z : C)
   : C_derivable_pt_lim (linear_primitive c l z0) z (c + l * (z - z0)).
 Proof.
   pose proof (C_derivable_pt_lim_minus _ _ z _ _ (C_derivable_pt_lim_id z)
@@ -81,7 +78,7 @@ Proof.
   apply path_C; cbn; cfield_lra.
 Qed.
 
-Lemma linear_part_continuous (c l z0 z : C)
+Lemma linear_part_continuous `{lem : ExcludedMiddle} `{ua : Univalence} (c l z0 z : C)
   : C_continuous_at (fun w => c + l * (w - z0)) z.
 Proof.
   refine (C_derivable_continuous _ z _ (C_derivable_pt_lim_plus _ _ z _ _
@@ -91,14 +88,14 @@ Proof.
 Qed.
 
 Section Near.
-  Context (f : C -> C) (z0 l : C) (eps e r : R) (heps : 0 < eps)
-    (he : 3 * e < r)
-    (Hr : forall z, Cmod (z - z0) < r
-          -> Cmod (f z - (f z0 + l * (z - z0))) ≤ eps * Cmod (z - z0)).
+  Context (f : C -> C) (z0 l : C) (eps e r : R) (heps : 0 < eps) (he : 3 * e < r).
 
-  Let A : C -> C := linear_primitive (f z0) l z0.
+  Let A `{lem : ExcludedMiddle} `{ua : Univalence} : C -> C := linear_primitive (f z0) l z0.
 
-  Lemma segment_near (x y J : C) (hx : Cmod (x - z0) ≤ 3 * e) (hy : Cmod (y - z0) ≤ 3 * e)
+  Lemma segment_near `{lem : ExcludedMiddle} `{ua : Univalence}
+      (Hr : forall z, Cmod (z - z0) < r
+          -> Cmod (f z - (f z0 + l * (z - z0))) ≤ eps * Cmod (z - z0))
+      (x y J : C) (hx : Cmod (x - z0) ≤ 3 * e) (hy : Cmod (y - z0) ≤ 3 * e)
     (hxy : Cmod (y - x) ≤ e) (hJ : has_segment_integral f x y J)
     : Cmod (J - (A y - A x)) ≤ eps * (3 * e) * e.
   Proof.
@@ -121,7 +118,10 @@ Section Near.
     - exact (Rmult_le_compat_l _ _ _ Pe hxy).
   Qed.
 
-  Lemma triangle_near (a b c I : C)
+  Lemma triangle_near `{lem : ExcludedMiddle} `{ua : Univalence}
+      (Hr : forall z, Cmod (z - z0) < r
+          -> Cmod (f z - (f z0 + l * (z - z0))) ≤ eps * Cmod (z - z0))
+      (a b c I : C)
     (ha : Cmod (a - z0) ≤ 3 * e) (hb : Cmod (b - z0) ≤ 3 * e) (hc : Cmod (c - z0) ≤ 3 * e)
     (hs : sides_le a b c e) (hI : has_triangle_integral f a b c I)
     : Cmod I ≤ eps * (9 * (e * e)).
@@ -129,9 +129,9 @@ Section Near.
     destruct hI as [I1 [I2 [I3 [[[h1 h2] h3] eI]]]].
     destruct hs as [[sab sbc] sca].
     rewrite Cmod_swap in sab. rewrite Cmod_swap in sbc. rewrite Cmod_swap in sca.
-    pose proof (segment_near a b I1 ha hb sab h1) as B1.
-    pose proof (segment_near b c I2 hb hc sbc h2) as B2.
-    pose proof (segment_near c a I3 hc ha sca h3) as B3.
+    pose proof (segment_near Hr a b I1 ha hb sab h1) as B1.
+    pose proof (segment_near Hr b c I2 hb hc sbc h2) as B2.
+    pose proof (segment_near Hr c a I3 hc ha sca h3) as B3.
     assert (e0 : I = (I1 - (A b - A a)) + (I2 - (A c - A b)) + (I3 - (A a - A c))).
     { rewrite eI. cring_paths. }
     rewrite e0.
@@ -148,11 +148,12 @@ End Near.
 
 Section Main.
   Context (f : C -> C) (X : C -> Type)
-    (conv : forall a b t, X a -> X b -> 0 ≤ t -> t ≤ 1 -> X (Csegment a b t))
-    (closed : forall (u : nat -> C) (l : C), (forall n, X (u n)) -> C_cv u l -> X l)
-    (hd : forall z, X z -> {l : C & C_derivable_pt_lim f z l}).
+    (conv : forall a b t, X a -> X b -> 0 ≤ t -> t ≤ 1 -> X (Csegment a b t)).
 
-  Theorem goursat_convex (a b c I : C) (ha : X a) (hb : X b) (hc : X c)
+  Theorem goursat_convex `{lem : ExcludedMiddle} `{ua : Univalence}
+      (closed : forall (u : nat -> C) (l : C), (forall n, X (u n)) -> C_cv u l -> X l)
+      (hd : forall z, X z -> {l : C & C_derivable_pt_lim f z l})
+      (a b c I : C) (ha : X a) (hb : X b) (hc : X c)
     (hI : has_triangle_integral f a b c I) : I = 0.
   Proof.
     pose (hc' := fun z (hz : X z) => C_derivable_continuous f z _ (hd z hz).2).
@@ -203,5 +204,3 @@ Section Main.
     rewrite (e _ Pn) in K. linarith.
   Qed.
 End Main.
-
-End Classical.

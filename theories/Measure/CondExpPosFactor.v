@@ -196,7 +196,7 @@ Section Factor.
   Corollary cond_exp_pos_scale (c : nonneg_real)
     : is_cond_exp_pos mu G (fun x => inl c * f x) (fun x => inl c * g x).
   Proof.
-    refine (@measurable_ennreal_scale _ _ X G sG c g (fst hg), fun A gA => _).
+    refine (@measurable_ennreal_scale X G sG _ _ c g (fst hg), fun A gA => _).
     pose proof (sub A gA) as mA.
     pose proof (measurable_mult_indicator g A mA). pose proof (measurable_mult_indicator f A mA).
     rewrite <- !(lintegral_ext mu _ _ (fun x => ennreal_mult_assoc (inl c) _ (indicator A x))).

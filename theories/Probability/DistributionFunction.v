@@ -33,39 +33,39 @@ From Quince.Probability Require Import ProbabilityMeasure RandomVariable.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 
 (** * 1. The distribution function *)
 
-Definition distribution_function (Q : (R -> HProp) -> R) (t : R) : R := Q (ray_le t).
+Definition distribution_function `{ua : Univalence}
+    (Q : (R -> HProp) -> R) (t : R) : R := Q (ray_le t).
 
-Example distribution_function_at (Q : (R -> HProp) -> R) (t : R)
+Example distribution_function_at `{ua : Univalence} (Q : (R -> HProp) -> R) (t : R)
   : distribution_function Q t = Q (fun x => Build_HProp (x ≤ t)) := idpath.
 
-Example distribution_function_law {X : Type} (P : (X -> HProp) -> R) (f : X -> R) (t : R)
+Example distribution_function_law `{ua : Univalence}
+    {X : Type} (P : (X -> HProp) -> R) (f : X -> R) (t : R)
   : distribution_function (law P f) t = P (fun x => Build_HProp (f x ≤ t)) := idpath.
 
 Section Distribution.
 
-  Context (Q : (R -> HProp) -> R) `{!IsProbabilityMeasure Q}.
+  Context (Q : (R -> HProp) -> R).
 
-  Let F := distribution_function Q.
+  Let F `{ua : Univalence} := distribution_function Q.
 
   (** * 2. Bounds and monotonicity *)
 
-  Lemma distribution_nonneg (t : R) : 0 ≤ F t.
+  Lemma distribution_nonneg `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure Q} (t : R) : 0 ≤ F t.
   Proof. exact (measure_nonneg _ (borel_ray_le t)). Qed.
 
-  Lemma distribution_le_one (t : R) : F t ≤ 1.
+  Lemma distribution_le_one `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure Q} (t : R) : F t ≤ 1.
   Proof. exact (prob_le_one Q _ (borel_ray_le t)). Qed.
 
-  Theorem distribution_mono (s t : R) (p : s ≤ t) : F s ≤ F t.
+  Theorem distribution_mono `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure Q} (s t : R) (p : s ≤ t) : F s ≤ F t.
   Proof.
     exact (measure_mono Q _ _ (borel_ray_le s) (borel_ray_le t)
              (fun x q => Rle_trans x s t q p)).
@@ -73,10 +73,12 @@ Section Distribution.
 
   (** * 3. Right continuity *)
 
-  Lemma inv_INR_S_le (n : nat) : / INR (S (S n)) ≤ / INR (S n).
+  Lemma inv_INR_S_le `{lem : ExcludedMiddle} `{ua : Univalence}
+      (n : nat) : / INR (S (S n)) ≤ / INR (S n).
   Proof. exact (Rinv_le_contravar _ _ (INR_S_pos n) (INR_le _ _ (leq_succ_r (leq_refl _)))). Qed.
 
-  Theorem distribution_right_continuous (t : R)
+  Theorem distribution_right_continuous `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure Q} (t : R)
     : Un_cv (fun n => F (t + / INR (S n))) (F t).
   Proof.
     pose (U := fun n => ray_le (t + / INR (S n))).
@@ -95,7 +97,8 @@ Section Distribution.
 
   (** * 4. Limits at infinity *)
 
-  Theorem distribution_lim_neg : Un_cv (fun n => F (- INR n)) 0.
+  Theorem distribution_lim_neg `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure Q} : Un_cv (fun n => F (- INR n)) 0.
   Proof.
     pose (U := fun n => ray_le (- INR n)).
     refine (transport (Un_cv _) _
@@ -109,7 +112,8 @@ Section Distribution.
       exact (Rle_trans _ _ _ le (Ropp_le_contravar _ _ (INR_le _ _ (leq_succ_r (leq_refl _))))).
   Qed.
 
-  Theorem distribution_lim_pos : Un_cv (fun n => F (INR n)) 1.
+  Theorem distribution_lim_pos `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure Q} : Un_cv (fun n => F (INR n)) 1.
   Proof.
     pose (U := fun n => ray_le (INR n)).
     refine (transport (Un_cv _) _
@@ -122,5 +126,3 @@ Section Distribution.
   Qed.
 
 End Distribution.
-
-End Classical.

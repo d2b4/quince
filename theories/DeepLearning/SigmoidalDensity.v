@@ -44,11 +44,6 @@ From Quince.DeepLearning Require Import Feedforward ReluDensity Sigmoidal.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The network and its error *)
 
 Definition cs_net (sigma f : R -> R) (a h : R) (n : nat) (w x : R) : R
@@ -60,7 +55,7 @@ Example cs_net_zero (sigma f : R -> R) (a h w x : R)
   : cs_net sigma f a h 0 w x = f a * sigma (w * (x - (a - h))) + 0
   := idpath.
 
-Lemma cs_net_S (sigma f : R -> R) (a h : R) (n : nat) (w x : R)
+Lemma cs_net_S `{ua : Univalence} (sigma f : R -> R) (a h : R) (n : nat) (w x : R)
   : cs_net sigma f a h (S n) w x
     = cs_net sigma f a h n w x
       + (f (unif_grid a h (S n)) - f (unif_grid a h n)) * sigma (w * (x - unif_grid a h (S n))).
@@ -68,21 +63,21 @@ Proof. unfold cs_net. rewrite sum_range_succ. cring_paths. Qed.
 
 Section Error.
 
-  Context (sigma f : R -> R) (a h w M eta eps' : R) (hh : 0 < h) (heta : 0 ≤ eta)
-    (he' : 0 ≤ eps') (hM : forall z, Rabs (sigma z) ≤ M)
-    (h1 : forall z, h ≤ z -> Rabs (sigma (w * z) - 1) ≤ eps')
-    (h0 : forall z, z ≤ - h -> Rabs (sigma (w * z)) ≤ eps').
+  Context (sigma f : R -> R) (a h w M eta eps' : R) (hh : 0 < h) (heta : 0 ≤ eta) (he' : 0 ≤ eps').
 
   Let t := unif_grid a h.
-  Let e (n : nat) := Rabs (f a) * eps' + INR n * (eta * eps').
+  Let e `{lem : ExcludedMiddle} `{ua : Univalence} (n : nat) := Rabs (f a) * eps' + INR n * (eta * eps').
 
-  Lemma sigma_shift_le (z : R) : Rabs (sigma z - 1) ≤ M + 1.
+  Lemma sigma_shift_le `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hM : forall z, Rabs (sigma z) ≤ M) (z : R) : Rabs (sigma z - 1) ≤ M + 1.
   Proof.
     eapply Rle_trans; [apply Rabs_triang|]. rewrite Rabs_Ropp, Rabs_R1. pose proof (hM z). linarith.
   Qed.
 
   (** Past [t_n + h], within [h] of [t_n], and between [a] and [t_n]. *)
-  Theorem cs_error (n : nat)
+  Theorem cs_error `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hM : forall z, Rabs (sigma z) ≤ M) (h1 : forall z, h ≤ z -> Rabs (sigma (w * z) - 1) ≤ eps')
+      (h0 : forall z, z ≤ - h -> Rabs (sigma (w * z)) ≤ eps') (n : nat)
     (hmod : forall k, (k < n)%nat -> forall x, t k ≤ x -> x ≤ t (S k)
             -> Rabs (f x - f (t k)) ≤ eta)
     : prod (forall x, t n + h ≤ x -> Rabs (cs_net sigma f a h n w x - f (t n)) ≤ e n)
@@ -121,7 +116,7 @@ Section Error.
       { intro x. exact (cs_net_S sigma f a h n w x). }
       (* Past [t_{n+1}]: the new term is near [D]. *)
       assert (far : forall x, t n + h ≤ x -> Rabs (D * (s x - 1)) ≤ eta * (M + 1)).
-      { intros x hx. apply Rabs_mult_le; [exact hD | apply sigma_shift_le]. }
+      { intros x hx. apply Rabs_mult_le; [exact hD | apply (sigma_shift_le hM)]. }
       refine (_, (_, _)).
       + intros x hx. rewrite unf.
         assert (q : cs_net sigma f a h n w x + D * s x - f (t (S n))
@@ -169,7 +164,8 @@ End Error.
 
 (** * 2. Density *)
 
-Theorem sigmoidal_approximation (sigma : R -> R) (hs : IsSigmoidal sigma)
+Theorem sigmoidal_approximation `{lem : ExcludedMiddle} `{ua : Univalence}
+    (sigma : R -> R) (hs : IsSigmoidal sigma)
   (hb : IsBoundedFun sigma) (f : R -> R) (a b : R) (hab : a < b) (hc : continuous_on f a b)
   (eps : R) (he : 0 < eps)
   : merely {N : nat & {w : R & prod (0 < w) (forall x, a ≤ x -> x ≤ b
@@ -236,7 +232,7 @@ Proof.
 Qed.
 
 (** The network as [Feedforward.shallow], of width [n + 1]. *)
-Lemma cs_net_shallow (sigma f : R -> R) (a h w : R) (n : nat)
+Lemma cs_net_shallow `{ua : Univalence} (sigma f : R -> R) (a h w : R) (n : nat)
   : {u : fvec (R := R) (S n) & {W : matrix (R := R) (S n) 1 & {t : fvec (R := R) (S n) &
       forall x, shallow sigma u W t 0 (fun _ => x) = cs_net sigma f a h n w x}}}.
 Proof.
@@ -259,7 +255,7 @@ Proof.
     rewrite z. cring_paths.
 Qed.
 
-Corollary sigmoidal_universal_1d_shallow (sigma : R -> R)
+Corollary sigmoidal_universal_1d_shallow `{lem : ExcludedMiddle} `{ua : Univalence} (sigma : R -> R)
   (hs : IsSigmoidal sigma) (hb : IsBoundedFun sigma) (f : R -> R) (a b : R) (hab : a < b)
   (hc : continuous_on f a b) (eps : R) (he : 0 < eps)
   : merely {m : nat & {u : fvec (R := R) m & {W : matrix (R := R) m 1 & {t : fvec (R := R) m &
@@ -273,7 +269,8 @@ Proof.
   rewrite es. exact (e x h1 h2).
 Qed.
 
-Corollary logistic_universal_1d_shallow (f : R -> R) (a b : R) (hab : a < b)
+Corollary logistic_universal_1d_shallow `{lem : ExcludedMiddle} `{ua : Univalence}
+    (f : R -> R) (a b : R) (hab : a < b)
   (hc : continuous_on f a b) (eps : R) (he : 0 < eps)
   : merely {m : nat & {u : fvec (R := R) m & {W : matrix (R := R) m 1 & {t : fvec (R := R) m &
       {c : R & forall x, a ≤ x -> x ≤ b
@@ -282,5 +279,3 @@ Proof.
   exact (sigmoidal_universal_1d_shallow logistic logistic_sigmoidal logistic_bounded
            f a b hab hc eps he).
 Qed.
-
-End Classical.

@@ -38,21 +38,17 @@ From Quince.Topology Require Import FilterConstructions FilterLimit Metric Contr
 From Quince.Functional Require Import Normed NormedInstances BoundedLinear.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section Neumann.
 
-  Context `{Funext} {E : Type} `{Plus E, Zero E, Neg E, Scalar R E} (nE : E -> R)
-    `{!IsBanach E nE} (A : E -> E) `{!IsModuleHom (R := R) A} (k : R) (hk0 : 0 ≤ k)
-    (hk1 : k < 1) (hA : forall v, nE (A v) ≤ k * nE v).
+  Context `{Funext} {E : Type} `{Plus E} `{Zero E} `{Neg E} `{Scalar R E} (nE : E -> R) (A : E -> E)
+    `{!IsModuleHom (R := R) A} (k : R) (hk0 : 0 ≤ k) (hk1 : k < 1)
+    (hA : forall v, nE (A v) ≤ k * nE v).
 
   (** * 1. The step and its fixed point *)
 
   (** [(y + a) - (y + b) = a - b]. *)
-  Lemma plus_minus_plus_l (y u w : E) : (y + u) - (y + w) = u - w.
+  Lemma plus_minus_plus_l `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsBanach0 : !IsBanach E nE} (y u w : E) : (y + u) - (y + w) = u - w.
   Proof.
     refine (abgroup_minus_interchange (op := plus) (unit := zero) (inv := neg) y u y w @ _).
     rewrite (group_inv_r (op := plus) (unit := zero) (inv := neg) y).
@@ -61,7 +57,8 @@ Section Neumann.
 
   Definition neumann_step (y x : E) : E := y + A x.
 
-  Global Instance iscontraction_neumann (y : E) : IsContraction (norm_dist nE) k (neumann_step y).
+  Global Instance iscontraction_neumann `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsBanach0 : !IsBanach E nE} (y : E) : IsContraction (norm_dist nE) k (neumann_step y).
   Proof.
     split; [exact hk0 | exact hk1 |].
     intros x x'. unfold norm_dist, neumann_step.
@@ -75,37 +72,44 @@ Section Neumann.
     : neumann_partial y (S n) = y + A (neumann_partial y n).
   Proof. reflexivity. Qed.
 
-  Definition neumann_inv (y : E) : E
+  Definition neumann_inv `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsBanach0 : !IsBanach E nE} (y : E) : E
     := (banach_fixed_point (norm_dist nE) k (neumann_step y) (tr 0)).1.
 
-  Lemma neumann_inv_fixed (y : E) : y + A (neumann_inv y) = neumann_inv y.
+  Lemma neumann_inv_fixed `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsBanach0 : !IsBanach E nE} (y : E) : y + A (neumann_inv y) = neumann_inv y.
   Proof. exact (banach_fixed_point (norm_dist nE) k (neumann_step y) (tr 0)).2. Qed.
 
-  Theorem neumann_series (y : E)
+  Theorem neumann_series `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsBanach0 : !IsBanach E nE} (y : E)
     : @is_lim _ _ (open_metric (norm_dist nE)) (neumann_partial y) eventually (neumann_inv y).
   Proof. exact (banach_iter_lim (norm_dist nE) k (neumann_step y) 0). Qed.
 
   (** A solution of [x = y + A x] is [neumann_inv y]. *)
-  Lemma neumann_inv_unique (y x : E) (e : y + A x = x) : neumann_inv y = x.
+  Lemma neumann_inv_unique `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsBanach0 : !IsBanach E nE} (y x : E) (e : y + A x = x) : neumann_inv y = x.
   Proof.
     exact (fixed_point_unique (norm_dist nE) k (neumann_step y) _ _ (neumann_inv_fixed y) e).
   Qed.
 
   (** * 2. The inverse of [I - A] *)
 
-  Theorem neumann_inv_left (y : E) : neumann_inv y - A (neumann_inv y) = y.
+  Theorem neumann_inv_left `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsBanach0 : !IsBanach E nE} (y : E) : neumann_inv y - A (neumann_inv y) = y.
   Proof.
     refine (ap (fun w => w - A (neumann_inv y)) (neumann_inv_fixed y)^ @ _).
     exact (group_op_inv_cancel_r (op := plus) (unit := zero) (inv := neg) _ _).
   Qed.
 
-  Theorem neumann_inv_right (x : E) : neumann_inv (x - A x) = x.
+  Theorem neumann_inv_right `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsBanach0 : !IsBanach E nE} (x : E) : neumann_inv (x - A x) = x.
   Proof.
     apply neumann_inv_unique.
     exact (group_inv_op_cancel_r (op := plus) (unit := zero) (inv := neg) _ _).
   Qed.
 
-  Theorem neumann_inv_bound (y : E) : (1 - k) * nE (neumann_inv y) ≤ nE y.
+  Theorem neumann_inv_bound `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsBanach0 : !IsBanach E nE} (y : E) : (1 - k) * nE (neumann_inv y) ≤ nE y.
   Proof.
     pose proof (normed_triangle (abs := Rabs) y (A (neumann_inv y))) as t.
     rewrite neumann_inv_fixed in t. pose proof (hA (neumann_inv y)).
@@ -114,7 +118,8 @@ Section Neumann.
     rewrite e. linarith.
   Qed.
 
-  Global Instance ismodulehom_neumann_inv : IsModuleHom (R := R) neumann_inv.
+  Global Instance ismodulehom_neumann_inv `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsBanach0 : !IsBanach E nE} : IsModuleHom (R := R) neumann_inv.
   Proof.
     split.
     - intros y y'. apply neumann_inv_unique.
@@ -126,7 +131,8 @@ Section Neumann.
       exact (ap (scalar r) (neumann_inv_fixed y)).
   Qed.
 
-  Global Instance isboundedlinear_neumann_inv : IsBoundedLinear (K := R) nE nE neumann_inv.
+  Global Instance isboundedlinear_neumann_inv `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsBanach0 : !IsBanach E nE} : IsBoundedLinear (K := R) nE nE neumann_inv.
   Proof.
     split; [exact _ |].
     assert (p : 0 < 1 - k) by linarith.
@@ -142,11 +148,12 @@ End Neumann.
 
 (** * 3. Examples *)
 
-#[local] Instance ismodulehom_zero_R : IsModuleHom (R := R) (fun _ : R => (0 : R)).
+#[local] Instance ismodulehom_zero_R `{ua : Univalence}
+    : IsModuleHom (R := R) (fun _ : R => (0 : R)).
 Proof. split; intros; [cring_paths | change (0 = r * 0); cring_paths]. Qed.
 
 (** With [A = 0] the step is constant, and its fixed point is [y]. *)
-Example neumann_inv_zero `{Funext} (y : R)
+Example neumann_inv_zero `{lem : ExcludedMiddle} `{ua : Univalence} `{Funext} (y : R)
   : neumann_inv Rabs (fun _ => 0) 0 (Rle_refl 0) Rlt_0_1
       (fun v => Rle_of_eq (Rabs 0) (0 * Rabs v)
                 (Rabs_R0 @ (ltac:(cring_paths) : 0 = 0 * Rabs v))) y = y.
@@ -157,5 +164,3 @@ Qed.
 Example neumann_partial_two `{Funext} (c y : R)
   : neumann_partial (fun v => c * v) y 2 = y + c * (y + c * 0)
   := idpath.
-
-End Classical.

@@ -39,11 +39,6 @@ From Quince.MDP Require Import Pmf PmfExpectation PmfSelect QValues QLearnIterat
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Convergence to the optimal Q-function *)
 
 Section Optimal.
@@ -51,41 +46,53 @@ Section Optimal.
   Context `{HasTrChoice 0 nat} {X : Type} `{Finite X} {A : X -> Type}
     `{forall s, Finite (A s)} (inh : forall s, merely (A s)) (t : forall s, A s -> Pmf X)
     (reward : forall s, A s -> X -> R) (γ : R).
-  Context {Ω : Type} `{IsSigmaAlgebra Ω} (P : (Ω -> HProp) -> R) `{!IsProbabilityMeasure P}
-    (F : nat -> (Ω -> HProp) -> Type) `{!IsFiltration F}
-    (ns : nat -> {s : X & A s} -> Ω -> X) (alpha : nat -> {s : X & A s} -> Ω -> R) (Q0 : {s : X & A s} -> R)
-    (hns : forall k sa x, F (S k) (fun z => Build_HProp (ns k sa z = x)))
-    (ma : forall sa, IsAdapted F (fun k => alpha k sa))
-    (hind : forall k sa x U, F k U -> P (U ⊓ (fun z => Build_HProp (ns k sa z = x)))
-                                     = P U * P (fun z => Build_HProp (ns k sa z = x)))
-    (hdist : forall k sa x, P (fun z => Build_HProp (ns k sa z = x))
-                            = pmf_expect (t sa.1 sa.2) (fun y => point_ind y x))
-    (Rm B : R) (hγ : 0 ≤ γ) (hγ1 : γ < 1) (hR : forall s a x, Rabs (reward s a x) ≤ Rm)
-    (hQ0 : forall sa, Rabs (Q0 sa) ≤ B) (hB : Rm + γ * B ≤ B)
-    (ha : forall k sa z, (0 ≤ alpha k sa z) * (alpha k sa z ≤ 1))
-    (hdiv : ae (pmeasure P) (fun z => forall sa, cv_infty (sum_range (fun k => alpha k sa z)))).
+  Context {Ω : Type} `{IsSigmaAlgebra Ω} (P : (Ω -> HProp) -> R) (F : nat -> (Ω -> HProp) -> Type)
+    `{!IsFiltration F} (ns : nat -> {s : X & A s} -> Ω -> X)
+    (alpha : nat -> {s : X & A s} -> Ω -> R) (Q0 : {s : X & A s} -> R) (Rm B : R) (hγ : 0 ≤ γ)
+    (hγ1 : γ < 1) (hB : Rm + γ * B ≤ B)
+    (ha : forall k sa z, (0 ≤ alpha k sa z) * (alpha k sa z ≤ 1)).
 
   Local Notation Qopt := (opt_q inh t reward γ hγ hγ1).
 
   (** Q-learning converges to the optimal Q-function, merely since the state-action pairs are
       merely equivalent to [Fin n]. *)
-  Theorem qlearn_optimal (Cb : R)
+  Theorem qlearn_optimal `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+      (hns : forall k sa x, F (S k) (fun z => Build_HProp (ns k sa z = x)))
+      (ma : forall sa, IsAdapted F (fun k => alpha k sa))
+      (hind : forall k sa x U, F k U -> P (U ⊓ (fun z => Build_HProp (ns k sa z = x)))
+                                     = P U * P (fun z => Build_HProp (ns k sa z = x)))
+      (hdist : forall k sa x, P (fun z => Build_HProp (ns k sa z = x))
+                            = pmf_expect (t sa.1 sa.2) (fun y => point_ind y x))
+      (hR : forall s a x, Rabs (reward s a x) ≤ Rm) (hQ0 : forall sa, Rabs (Q0 sa) ≤ B)
+      (hdiv : ae (pmeasure P) (fun z => forall sa, cv_infty (sum_range (fun k => alpha k sa z))))
+      (Cb : R)
     (hC : forall sa, ae (pmeasure P) (fun z => forall N, sum_range (fun k => alpha k sa z * alpha k sa z) N ≤ Cb))
     : merely (ae (pmeasure P) (fun z => forall sa, Un_cv (fun k => qlearn inh reward γ ns alpha Q0 k sa z) (Qopt sa))).
   Proof.
     refine (Trunc_functor (-1) (fun e => _) (merely_equiv_fin {s : X & A s})).
-    exact (qlearn_converges inh t reward γ P F ns alpha Q0 hns ma hind hdist Rm B hγ hγ1 hR hQ0 hB ha hdiv e
-             Qopt (opt_q_fixed inh t reward γ hγ hγ1) Cb hC).
+    exact (qlearn_converges inh t reward γ P F ns alpha Q0 Rm B hγ hγ1 hB ha e Qopt hns ma hind hdist hR hQ0
+             hdiv (opt_q_fixed inh t reward γ hγ hγ1) Cb hC).
   Qed.
 
   (** The same when the sums of [αₜ(s, a)²] converge uniformly almost everywhere. *)
-  Theorem qlearn_optimal_uniformly (L : {s : X & A s} -> Ω -> R)
+  Theorem qlearn_optimal_uniformly `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+      (hns : forall k sa x, F (S k) (fun z => Build_HProp (ns k sa z = x)))
+      (ma : forall sa, IsAdapted F (fun k => alpha k sa))
+      (hind : forall k sa x U, F k U -> P (U ⊓ (fun z => Build_HProp (ns k sa z = x)))
+                                     = P U * P (fun z => Build_HProp (ns k sa z = x)))
+      (hdist : forall k sa x, P (fun z => Build_HProp (ns k sa z = x))
+                            = pmf_expect (t sa.1 sa.2) (fun y => point_ind y x))
+      (hR : forall s a x, Rabs (reward s a x) ≤ Rm) (hQ0 : forall sa, Rabs (Q0 sa) ≤ B)
+      (hdiv : ae (pmeasure P) (fun z => forall sa, cv_infty (sum_range (fun k => alpha k sa z))))
+      (L : {s : X & A s} -> Ω -> R)
     (hU : forall sa, uniform_ae_cv (pmeasure P) (fun m z => sum_range (fun k => alpha k sa z * alpha k sa z) m) (L sa))
     : merely (ae (pmeasure P) (fun z => forall sa, Un_cv (fun k => qlearn inh reward γ ns alpha Q0 k sa z) (Qopt sa))).
   Proof.
     refine (Trunc_functor (-1) (fun e => _) (merely_equiv_fin {s : X & A s})).
-    exact (qlearn_converges_uniformly inh t reward γ P F ns alpha Q0 hns ma hind hdist Rm B hγ hγ1 hR hQ0 hB ha hdiv
-             e Qopt (opt_q_fixed inh t reward γ hγ hγ1) L hU).
+    exact (qlearn_converges_uniformly inh t reward γ P F ns alpha Q0 Rm B hγ hγ1 hB ha e Qopt hns ma hind hdist hR
+             hQ0 hdiv (opt_q_fixed inh t reward γ hγ hγ1) L hU).
   Qed.
 End Optimal.
 
@@ -97,11 +104,9 @@ Section Examples.
     (inh : forall s, merely (A s)) (t : forall s, A s -> Pmf X) (reward : forall s, A s -> X -> R).
 
   (** The limit is a fixed point: here for [γ = 0], where [Q*] is the expected reward. *)
-  Example opt_q_fixed_zero
+  Example opt_q_fixed_zero `{lem : ExcludedMiddle} `{ua : Univalence}
     : bellman_q inh t reward 0 (opt_q inh t reward 0 (Rle_refl 0) Rlt_0_1)
       = opt_q inh t reward 0 (Rle_refl 0) Rlt_0_1
     := opt_q_fixed inh t reward 0 (Rle_refl 0) Rlt_0_1.
 
 End Examples.
-
-End Classical.

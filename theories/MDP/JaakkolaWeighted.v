@@ -55,69 +55,56 @@ From Quince.MDP Require Import DvoretzkyL2 TsitsiklisNorm JaakkolaEventually.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 
 (** * 1. The weighted maximum norm *)
 
 (** [max_j |W_j v_j|]. *)
-Definition wmax_abs (n : nat) (W v : Fin n -> R) : R := vmax_abs n (fun j => W j * v j).
+Definition wmax_abs `{lem : ExcludedMiddle} `{ua : Univalence}
+    (n : nat) (W v : Fin n -> R) : R := vmax_abs n (fun j => W j * v j).
 
 (** * 2. The rescaled process *)
 
 Section Weighted.
-  Context `{HasTrChoice 0 nat} {X : Type} `{IsSigmaAlgebra X}
-    (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}
+  Context `{HasTrChoice 0 nat} {X : Type} `{IsSigmaAlgebra X} (P : (X -> HProp) -> R)
     (F : nat -> (X -> HProp) -> Type) `{!IsFiltration F}.
-  Context {n : nat} (W : Fin n -> R) (hW : forall i, 0 < W i)
-    (x alpha beta w Fd : nat -> Fin n -> X -> R) (g A : R)
-    (hg0 : 0 < g) (hg1 : g < 1) (hA : 0 ≤ A)
-    `{hw : forall t i, IsLp (pmeasure P) 2 (w t i)}
-    (mx0 : forall i, @IsMeasurableMap X R (F 0%nat) _ (x 0%nat i))
-    (ma : forall i, IsAdapted F (fun t => alpha t i))
-    (mb : forall i, IsAdapted F (fun t => beta t i))
-    (mF : forall t i, @IsMeasurableMap X R (F (S t)) _ (Fd t i))
-    (mw : forall t i, @IsMeasurableMap X R (F (S t)) _ (w t i))
-    (ha0 : ae (pmeasure P) (fun z => forall t i, 0 ≤ alpha t i z))
-    (hb0 : ae (pmeasure P) (fun z => forall t i, 0 ≤ beta t i z))
-    (hba : ae (pmeasure P) (fun z => forall t i, beta t i z ≤ alpha t i z))
-    (ha : ae (pmeasure P) (fun z => forall i, cv_infty (sum_range (fun t => alpha t i z))))
-    (hce : forall t i, cond_exp (pmeasure P) (F t) (filtration_sigma t) (filtration_sub t)
-                         (l2_class (pmeasure P) (w t i)) = zero_l2 (pmeasure P))
-    (hv : forall t i, {h : X -> ennreal
-                       & prod (is_cond_exp_pos (pmeasure P) (F t) (fun z => of_real (w t i z * w t i z)) h)
-                           (ae (pmeasure P) (fun z => h z ≤ of_real
-                              (A * ((1 + wmax_abs n W (fun j => x t j z))
-                                    * (1 + wmax_abs n W (fun j => x t j z))))))})
-    (hF : ae (pmeasure P) (fun z => forall t i, Rabs (W i * Fd t i z) ≤ g * wmax_abs n W (fun j => x t j z)))
+  Context {n : nat} (W : Fin n -> R) (hW : forall i, 0 < W i) (x alpha beta w Fd : nat -> Fin n -> X -> R)
+    (g A : R) (hg0 : 0 < g) (hg1 : g < 1) (hA : 0 ≤ A)
     (hrec : forall t i z, x (S t) i z = (1 - alpha t i z) * x t i z + beta t i z * (Fd t i z + w t i z)).
 
   (** The variance constant of the rescaled noise. *)
   Local Notation AW := (A * (vmax_abs n W * vmax_abs n W)).
 
-  Lemma weighted_A_nonneg : 0 ≤ AW.
+  Lemma weighted_A_nonneg `{lem : ExcludedMiddle} `{ua : Univalence} : 0 ≤ AW.
   Proof. exact (Rmult_le_pos _ _ hA (Rle_0_sqr _)). Qed.
 
-  Lemma weighted_mx0 (i : Fin n) : @IsMeasurableMap X R (F 0%nat) _ (fun z => W i * x 0%nat i z).
+  Lemma weighted_mx0 `{lem : ExcludedMiddle} `{ua : Univalence}
+      (mx0 : forall i, @IsMeasurableMap X R (F 0%nat) _ (x 0%nat i))
+      (i : Fin n) : @IsMeasurableMap X R (F 0%nat) _ (fun z => W i * x 0%nat i z).
   Proof.
     exact (@measurable_real_scal _ _ X (F 0%nat) (filtration_sigma 0%nat) (W i) (x 0%nat i) (mx0 i)).
   Qed.
 
-  Lemma weighted_mF (t : nat) (i : Fin n) : @IsMeasurableMap X R (F (S t)) _ (fun z => W i * Fd t i z).
+  Lemma weighted_mF `{lem : ExcludedMiddle} `{ua : Univalence}
+      (mF : forall t i, @IsMeasurableMap X R (F (S t)) _ (Fd t i))
+      (t : nat) (i : Fin n) : @IsMeasurableMap X R (F (S t)) _ (fun z => W i * Fd t i z).
   Proof.
     exact (@measurable_real_scal _ _ X (F (S t)) (filtration_sigma (S t)) (W i) (Fd t i) (mF t i)).
   Qed.
 
-  Lemma weighted_mw (t : nat) (i : Fin n) : @IsMeasurableMap X R (F (S t)) _ (fun z => W i * w t i z).
+  Lemma weighted_mw `{lem : ExcludedMiddle} `{ua : Univalence}
+      (mw : forall t i, @IsMeasurableMap X R (F (S t)) _ (w t i))
+      (t : nat) (i : Fin n) : @IsMeasurableMap X R (F (S t)) _ (fun z => W i * w t i z).
   Proof.
     exact (@measurable_real_scal _ _ X (F (S t)) (filtration_sigma (S t)) (W i) (w t i) (mw t i)).
   Qed.
 
-  Lemma weighted_hce (t : nat) (i : Fin n)
+  Lemma weighted_hce `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+      `{hw : forall t i, IsLp (pmeasure P) 2 (w t i)}
+      (hce : forall t i, cond_exp (pmeasure P) (F t) (filtration_sigma t) (filtration_sub t)
+                         (l2_class (pmeasure P) (w t i)) = zero_l2 (pmeasure P))
+      (t : nat) (i : Fin n)
     : cond_exp (pmeasure P) (F t) (filtration_sigma t) (filtration_sub t)
         (l2_class (pmeasure P) (fun z => W i * w t i z)) = zero_l2 (pmeasure P).
   Proof.
@@ -127,7 +114,15 @@ Section Weighted.
     cbn. cring_paths.
   Qed.
 
-  Lemma weighted_hv (t : nat) (i : Fin n)
+  Lemma weighted_hv `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+      `{hw : forall t i, IsLp (pmeasure P) 2 (w t i)}
+      (hv : forall t i, {h : X -> ennreal
+                       & prod (is_cond_exp_pos (pmeasure P) (F t) (fun z => of_real (w t i z * w t i z)) h)
+                           (ae (pmeasure P) (fun z => h z ≤ of_real
+                              (A * ((1 + wmax_abs n W (fun j => x t j z))
+                                    * (1 + wmax_abs n W (fun j => x t j z))))))})
+      (t : nat) (i : Fin n)
     : {h : X -> ennreal
        & prod (is_cond_exp_pos (pmeasure P) (F t) (fun z => of_real (W i * w t i z * (W i * w t i z))) h)
            (ae (pmeasure P) (fun z => h z ≤ of_real
@@ -156,13 +151,14 @@ Section Weighted.
       unfold wmax_abs. cring_paths.
   Qed.
 
-  Lemma weighted_hrec (t : nat) (i : Fin n) (z : X)
+  Lemma weighted_hrec `{ua : Univalence} (t : nat) (i : Fin n) (z : X)
     : W i * x (S t) i z = (1 - alpha t i z) * (W i * x t i z) + beta t i z * (W i * Fd t i z + W i * w t i z).
   Proof.
     rewrite (hrec t i z). cring_paths.
   Qed.
 
-  Lemma weighted_cv (z : X) (h : forall i, Un_cv (fun t => W i * x t i z) 0) (i : Fin n)
+  Lemma weighted_cv `{lem : ExcludedMiddle} `{ua : Univalence}
+      (z : X) (h : forall i, Un_cv (fun t => W i * x t i z) 0) (i : Fin n)
     : Un_cv (fun t => x t i z) 0.
   Proof.
     pose proof (CV_scal (/ W i) _ _ (h i)) as e.
@@ -172,7 +168,27 @@ Section Weighted.
 
   (** * 3. The weighted theorem *)
 
-  Theorem jaakkola_weighted_eventually (N : nat) (eps : R)
+  Theorem jaakkola_weighted_eventually `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+      `{hw : forall t i, IsLp (pmeasure P) 2 (w t i)}
+      (mx0 : forall i, @IsMeasurableMap X R (F 0%nat) _ (x 0%nat i))
+      (ma : forall i, IsAdapted F (fun t => alpha t i))
+      (mb : forall i, IsAdapted F (fun t => beta t i))
+      (mF : forall t i, @IsMeasurableMap X R (F (S t)) _ (Fd t i))
+      (mw : forall t i, @IsMeasurableMap X R (F (S t)) _ (w t i))
+      (ha0 : ae (pmeasure P) (fun z => forall t i, 0 ≤ alpha t i z))
+      (hb0 : ae (pmeasure P) (fun z => forall t i, 0 ≤ beta t i z))
+      (hba : ae (pmeasure P) (fun z => forall t i, beta t i z ≤ alpha t i z))
+      (ha : ae (pmeasure P) (fun z => forall i, cv_infty (sum_range (fun t => alpha t i z))))
+      (hce : forall t i, cond_exp (pmeasure P) (F t) (filtration_sigma t) (filtration_sub t)
+                         (l2_class (pmeasure P) (w t i)) = zero_l2 (pmeasure P))
+      (hv : forall t i, {h : X -> ennreal
+                       & prod (is_cond_exp_pos (pmeasure P) (F t) (fun z => of_real (w t i z * w t i z)) h)
+                           (ae (pmeasure P) (fun z => h z ≤ of_real
+                              (A * ((1 + wmax_abs n W (fun j => x t j z))
+                                    * (1 + wmax_abs n W (fun j => x t j z))))))})
+      (hF : ae (pmeasure P) (fun z => forall t i, Rabs (W i * Fd t i z) ≤ g * wmax_abs n W (fun j => x t j z)))
+      (N : nat) (eps : R)
     (ha1 : ae (pmeasure P) (fun z => forall t i, (N <= t)%nat -> alpha t i z ≤ 1))
     (hT : forall i, ae (pmeasure P) (fun z => forall M, sum_range (fun k => beta (k + N)%nat i z
                                                                        * beta (k + N)%nat i z) M ≤ eps))
@@ -180,20 +196,40 @@ Section Weighted.
   Proof.
     pose proof (jaakkola_eventually P F (fun t i z => W i * x t i z) alpha beta (fun t i z => W i * w t i z)
                   (fun t i z => W i * Fd t i z) g AW hg0 hg1 weighted_A_nonneg
-                  (hw := fun t i => islp_scal (pmeasure P) 2 (W i) (w t i)) weighted_mx0 ma mb weighted_mF
-                  weighted_mw ha0 hb0 hba ha weighted_hce weighted_hv hF weighted_hrec N eps ha1 hT) as h.
+                  (hw := fun t i => islp_scal (pmeasure P) 2 (W i) (w t i)) (weighted_mx0 mx0) ma mb (weighted_mF mF)
+                  (weighted_mw mw) ha0 hb0 hba ha (weighted_hce hce) (weighted_hv hv) hF weighted_hrec N eps ha1 hT) as h.
     exact (ae_mono _ _ _ (fun z hz => weighted_cv z hz) h).
   Qed.
 
-  Theorem jaakkola_weighted_uniformly (La Lb : Fin n -> X -> R)
+  Theorem jaakkola_weighted_uniformly `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+      `{hw : forall t i, IsLp (pmeasure P) 2 (w t i)}
+      (mx0 : forall i, @IsMeasurableMap X R (F 0%nat) _ (x 0%nat i))
+      (ma : forall i, IsAdapted F (fun t => alpha t i))
+      (mb : forall i, IsAdapted F (fun t => beta t i))
+      (mF : forall t i, @IsMeasurableMap X R (F (S t)) _ (Fd t i))
+      (mw : forall t i, @IsMeasurableMap X R (F (S t)) _ (w t i))
+      (ha0 : ae (pmeasure P) (fun z => forall t i, 0 ≤ alpha t i z))
+      (hb0 : ae (pmeasure P) (fun z => forall t i, 0 ≤ beta t i z))
+      (hba : ae (pmeasure P) (fun z => forall t i, beta t i z ≤ alpha t i z))
+      (ha : ae (pmeasure P) (fun z => forall i, cv_infty (sum_range (fun t => alpha t i z))))
+      (hce : forall t i, cond_exp (pmeasure P) (F t) (filtration_sigma t) (filtration_sub t)
+                         (l2_class (pmeasure P) (w t i)) = zero_l2 (pmeasure P))
+      (hv : forall t i, {h : X -> ennreal
+                       & prod (is_cond_exp_pos (pmeasure P) (F t) (fun z => of_real (w t i z * w t i z)) h)
+                           (ae (pmeasure P) (fun z => h z ≤ of_real
+                              (A * ((1 + wmax_abs n W (fun j => x t j z))
+                                    * (1 + wmax_abs n W (fun j => x t j z))))))})
+      (hF : ae (pmeasure P) (fun z => forall t i, Rabs (W i * Fd t i z) ≤ g * wmax_abs n W (fun j => x t j z)))
+      (La Lb : Fin n -> X -> R)
     (hLa : forall i, uniform_ae_cv (pmeasure P) (fun m z => sum_range (fun k => alpha k i z * alpha k i z) m) (La i))
     (hLb : forall i, uniform_ae_cv (pmeasure P) (fun m z => sum_range (fun k => beta k i z * beta k i z) m) (Lb i))
     : ae (pmeasure P) (fun z => forall i, Un_cv (fun t => x t i z) 0).
   Proof.
     pose proof (jaakkola_uniformly P F (fun t i z => W i * x t i z) alpha beta (fun t i z => W i * w t i z)
                   (fun t i z => W i * Fd t i z) g AW hg0 hg1 weighted_A_nonneg
-                  (hw := fun t i => islp_scal (pmeasure P) 2 (W i) (w t i)) weighted_mx0 ma mb weighted_mF
-                  weighted_mw ha0 hb0 hba ha weighted_hce weighted_hv hF weighted_hrec La Lb hLa hLb) as h.
+                  (hw := fun t i => islp_scal (pmeasure P) 2 (W i) (w t i)) (weighted_mx0 mx0) ma mb (weighted_mF mF)
+                  (weighted_mw mw) ha0 hb0 hba ha (weighted_hce hce) (weighted_hv hv) hF weighted_hrec La Lb hLa hLb) as h.
     exact (ae_mono _ _ _ (fun z hz => weighted_cv z hz) h).
   Qed.
 End Weighted.
@@ -201,7 +237,7 @@ End Weighted.
 (** * 4. Examples *)
 
 (** With weights [1] and [2], [max(|1 · 1|, |2 · (-1)|) = 2]. *)
-Example wmax_abs_two `{Funext}
+Example wmax_abs_two `{lem : ExcludedMiddle} `{ua : Univalence} `{Funext}
   : wmax_abs 2 (fun i => match i with inl _ => 1 | inr _ => 1 + 1 end)
       (fun i => match i with inl _ => 1 | inr _ => - (1 : R) end) = 1 + 1.
 Proof.
@@ -210,7 +246,6 @@ Proof.
 Qed.
 
 (** Unit weights give the maximum norm. *)
-Example wmax_abs_one (n : nat) (v : Fin n -> R) : wmax_abs n (fun _ => 1) v = vmax_abs n (fun j => 1 * v j)
+Example wmax_abs_one `{lem : ExcludedMiddle} `{ua : Univalence}
+    (n : nat) (v : Fin n -> R) : wmax_abs n (fun _ => 1) v = vmax_abs n (fun j => 1 * v j)
   := idpath.
-
-End Classical.

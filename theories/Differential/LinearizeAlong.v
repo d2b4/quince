@@ -44,14 +44,9 @@ From Quince.Differential Require Import FDeriv MeanValueIneq PicardMap PicardBou
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The partial derivative uniformly close along a curve *)
 
-Definition uniform_deriv_along `{Funext} {n : nat}
+Definition uniform_deriv_along `{lem : ExcludedMiddle} `{ua : Univalence} `{Funext} {n : nat}
   (D : R -> fvec (R := R) n -> fvec (R := R) n -> fvec (R := R) n) (X : R -> fvec (R := R) n)
   (a b : R) : Type
   := forall k, 0 < k
@@ -66,14 +61,16 @@ Section LinearizeAlong.
   Local Notation V := (fvec (R := R) n).
   Local Notation nV := (inner_norm (dot (n := n))).
 
-  #[local] Instance isnormed_V : IsNormedModule V Rabs nV := isnormed_inner dot.
+  #[local] Instance isnormed_V `{lem : ExcludedMiddle} `{ua : Univalence}
+      : IsNormedModule V Rabs nV := isnormed_inner dot.
 
-  Context (f : R -> V -> V) (D : R -> V -> V -> V)
-    (hD : forall t z, HasFDerivAt nV nV (f t) z (D t z)).
+  Context (f : R -> V -> V) (D : R -> V -> V -> V).
 
   (** * 2. Uniform linearization *)
 
-  Theorem linearized_of_deriv (X : R -> V) (hU : uniform_deriv_along D X a b)
+  Theorem linearized_of_deriv `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hD : forall t z, HasFDerivAt nV nV (f t) z (D t z))
+      (X : R -> V) (hU : uniform_deriv_along D X a b)
     : uniformly_linearized f (fun t => D t (X t)) X a b.
   Proof.
     intros e pe. refine (Trunc_functor (-1) _ (hU e pe)). intros [rho [rho0 h]].
@@ -99,33 +96,33 @@ Section LinearizeAlong.
 
   (** * 3. Differentiable dependence *)
 
-  Context (hab : a ≤ b) (L : R) (L0 : 0 ≤ L) (cf : IsContinuousField f)
-    (hL : forall t y z, a ≤ t -> t ≤ b -> nV (f t y - f t z) ≤ L * nV (y - z))
-    (phi : V -> R -> V) (hphi : forall y, solves_ivp f a b y (phi y)) (x0 : V)
-    (hU : uniform_deriv_along D (phi x0) a b).
+  Context (hab : a ≤ b) (L : R) (L0 : 0 ≤ L) (phi : V -> R -> V) (x0 : V).
 
   Local Notation A := (fun t => D t (phi x0 t)).
 
-  Context (cA : IsContinuousField A) (K : R) (K0 : 0 ≤ K)
-    (hK : forall t v, a ≤ t -> t ≤ b -> nV (A t v) ≤ K * nV v)
-    (Psi : V -> R -> V) (hPsi : forall v, solves_ivp A a b v (Psi v)).
+  Context (K : R) (K0 : 0 ≤ K) (Psi : V -> R -> V).
 
   (** The differentiability step of the proof of Teschl's Theorem 2.10 for [k = 1], with
       [A (t) = ∂f/∂x (t, φ x₀ t)]: [y ↦ φ y t] differentiable at [x₀], assuming the solutions
       [φ y], [Ψ v], the bound [K] and continuity of [A], and [uniform_deriv_along]. *)
-  Theorem differentiable_dependence_deriv (t : R) (t1 : a ≤ t) (t2 : t ≤ b)
+  Theorem differentiable_dependence_deriv `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hD : forall t z, HasFDerivAt nV nV (f t) z (D t z)) (cf : IsContinuousField f)
+      (hL : forall t y z, a ≤ t -> t ≤ b -> nV (f t y - f t z) ≤ L * nV (y - z))
+      (hphi : forall y, solves_ivp f a b y (phi y)) (hU : uniform_deriv_along D (phi x0) a b)
+      (cA : IsContinuousField A) (hK : forall t v, a ≤ t -> t ≤ b -> nV (A t v) ≤ K * nV v)
+      (hPsi : forall v, solves_ivp A a b v (Psi v)) (t : R) (t1 : a ≤ t) (t2 : t ≤ b)
     : HasDerivativeAt (fun y => phi y t) x0 (fun h => Psi h t).
   Proof.
-    exact (differentiable_dependence a b hab f cf L L0 hL A
-             (fun s => bounded_hom (IsBoundedLinear := fst (hD s (phi x0 s)))) cA K K0 hK phi hphi
-             x0 Psi hPsi (linearized_of_deriv (phi x0) hU) t t1 t2).
+    exact (differentiable_dependence a b hab f L L0 A (fun s => bounded_hom (IsBoundedLinear := fst (hD s (phi x0 s)))) K
+             K0 phi x0 Psi cf hL cA
+             hK hphi hPsi (linearized_of_deriv hD (phi x0) hU) t t1 t2).
   Qed.
 
 End LinearizeAlong.
 
 (** * 4. Examples *)
 
-Example uniform_deriv_along_at `{Funext} {n : nat}
+Example uniform_deriv_along_at `{lem : ExcludedMiddle} `{ua : Univalence} `{Funext} {n : nat}
   (D : R -> fvec (R := R) n -> fvec (R := R) n -> fvec (R := R) n) (X : R -> fvec (R := R) n)
   (a b : R)
   : uniform_deriv_along D X a b
@@ -137,12 +134,11 @@ Example uniform_deriv_along_at `{Funext} {n : nat}
 
 (** A derivative constant in [z], as for the field [f (t, u) = u], is uniformly close along
     every curve. *)
-Example uniform_deriv_along_const `{Funext} {n : nat} (X : R -> fvec (R := R) n) (a b : R)
+Example uniform_deriv_along_const `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{Funext} {n : nat} (X : R -> fvec (R := R) n) (a b : R)
   : uniform_deriv_along (fun _ _ v => v) X a b.
 Proof.
   intros k pk. refine (tr (1; (Rlt_0_1, fun t z v _ _ _ => _))).
   rewrite (group_inv_r (op := plus) v), (inner_norm_zero dot).
   exact (Rmult_le_pos _ _ (Rlt_le_incl _ _ pk) (inner_norm_nonneg dot v)).
 Qed.
-
-End Classical.

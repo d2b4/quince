@@ -33,11 +33,6 @@ From Quince.Reals Require Import Axioms Derived Order Inequalities Sum.
 From Quince.Probability Require Import FiniteSpace Expectation.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section Binomial.
 
   Context (p : R).
@@ -55,7 +50,7 @@ Section Binomial.
 
   Example binp_1_1 : binp 1 1 = p * 1 + (1 - p) * 0 := idpath.
 
-  Lemma binp_support (n k : nat) : (n < k)%nat -> binp n k = 0.
+  Lemma binp_support `{ua : Univalence} (n k : nat) : (n < k)%nat -> binp n k = 0.
   Proof.
     revert k. induction n as [| n IH]; intros [| k] h.
     - destruct (not_lt_zero_r _ h).
@@ -76,19 +71,19 @@ Section Binomial.
     : bin_expect n g = bin_expect n h.
   Proof. apply sum_eq. intros k _. rewrite (e k). reflexivity. Qed.
 
-  Lemma bin_expect_plus (n : nat) (g h : nat -> R)
+  Lemma bin_expect_plus `{ua : Univalence} (n : nat) (g h : nat -> R)
     : bin_expect n (fun k => g k + h k) = bin_expect n g + bin_expect n h.
   Proof.
     unfold bin_expect. rewrite <- plus_sum. apply sum_eq. intros k _. cring_paths.
   Qed.
 
-  Lemma bin_expect_scal (n : nat) (c : R) (g : nat -> R)
+  Lemma bin_expect_scal `{ua : Univalence} (n : nat) (c : R) (g : nat -> R)
     : bin_expect n (fun k => c * g k) = c * bin_expect n g.
   Proof.
     unfold bin_expect. rewrite <- sum_f_R0_scal. apply sum_eq. intros k _. cring_paths.
   Qed.
 
-  Theorem bin_expect_succ (n : nat) (g : nat -> R)
+  Theorem bin_expect_succ `{ua : Univalence} (n : nat) (g : nat -> R)
     : bin_expect (S n) g = p * bin_expect n (fun k => g (S k)) + (1 - p) * bin_expect n g.
   Proof.
     unfold bin_expect.
@@ -111,14 +106,14 @@ Section Binomial.
 
   (** * 3. The moments *)
 
-  Theorem bin_total (n : nat) : bin_expect n (fun _ => 1) = 1.
+  Theorem bin_total `{ua : Univalence} (n : nat) : bin_expect n (fun _ => 1) = 1.
   Proof.
     induction n as [| n IH].
     - change (0 + 1 * 1 = (1 : R)). cring_paths.
     - rewrite bin_expect_succ, IH. cring_paths.
   Qed.
 
-  Theorem bin_mean (n : nat) : bin_expect n INR = INR n * p.
+  Theorem bin_mean `{ua : Univalence} (n : nat) : bin_expect n INR = INR n * p.
   Proof.
     induction n as [| n IH].
     - change (0 + 0 * 1 = 0 * p :> R). cring_paths.
@@ -127,7 +122,7 @@ Section Binomial.
       rewrite bin_expect_plus, bin_total, IH. cring_paths.
   Qed.
 
-  Theorem bin_second (n : nat)
+  Theorem bin_second `{ua : Univalence} (n : nat)
     : bin_expect n (fun k => INR k * INR k) = INR n * p + INR n * (INR n - 1) * (p * p).
   Proof.
     induction n as [| n IH].
@@ -141,7 +136,7 @@ Section Binomial.
       rewrite e, IH, bin_mean, bin_total. change (INR (S n)) with (1 + INR n). cring_paths.
   Qed.
 
-  Theorem bin_variance (n : nat)
+  Theorem bin_variance `{ua : Univalence} (n : nat)
     : bin_expect n (fun k => (INR k - INR n * p) * (INR k - INR n * p)) = INR n * p * (1 - p).
   Proof.
     assert (e : forall k, (INR k - INR n * p) * (INR k - INR n * p)
@@ -156,7 +151,7 @@ Section Binomial.
 
   Context (hp0 : 0 ≤ p) (hp1 : p ≤ 1).
 
-  Lemma binp_nonneg (n k : nat) : 0 ≤ binp n k.
+  Lemma binp_nonneg `{ua : Univalence} (n k : nat) : 0 ≤ binp n k.
   Proof.
     pose proof (Rle_rewrite_l (Rplus_opp_r p) (Rplus_le_compat_r _ _ (- p) hp1)) as q0.
     change (0 ≤ 1 - p) in q0.
@@ -169,21 +164,19 @@ Section Binomial.
       + exact (Rmult_le_pos _ _ q0 (IH (S k))).
   Qed.
 
-  Lemma binp_sum (n : nat) : sum_f_R0 (binp n) n = 1.
+  Lemma binp_sum `{ua : Univalence} (n : nat) : sum_f_R0 (binp n) n = 1.
   Proof.
     refine (_ @ bin_total n). apply sum_eq. intros k _. cring_paths.
   Qed.
 
-  Definition binomial_space (n : nat) : FinProbSpace
+  Definition binomial_space `{ua : Univalence} (n : nat) : FinProbSpace
     := pmf_space n (binp n) (binp_nonneg n) (binp_sum n).
 
-  Example binomial_space_mass (n : nat) (k : Fin (S n))
+  Example binomial_space_mass `{ua : Univalence} (n : nat) (k : Fin (S n))
     : fp_mass (binomial_space n) k = binp n (fin_to_nat k) := idpath.
 
-  Corollary expect_binomial_space (n : nat) (g : nat -> R)
+  Corollary expect_binomial_space `{ua : Univalence} (n : nat) (g : nat -> R)
     : expect (binomial_space n) (fun k => g (fin_to_nat k)) = bin_expect n g.
   Proof. exact (expect_pmf_space n (binp n) (binp_nonneg n) (binp_sum n) g). Qed.
 
 End Binomial.
-
-End Classical.

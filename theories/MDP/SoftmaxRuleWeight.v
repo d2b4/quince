@@ -93,7 +93,7 @@ Section RuleWeight.
   Local Notation hη1 := (Rle_refl (step_size γ)).
   Local Notation th k := (softmax_iter t reward acts ne γ hγ0 hγ1 μ θ1 k).
   Local Notation p k := (softmax_weight acts (th k)).
-  Local Notation Al := (adv_lim t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 η hη0 hη1 θ1).
+  Local Notation Al := (adv_lim t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 η hη0 θ1 hμ1 hη1).
   Local Notation ind := (adv_zero_ind t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 η hη0 hη1 θ1).
 
   (** * 1. Actions of limit advantage 0 *)
@@ -101,7 +101,7 @@ Section RuleWeight.
   Lemma adv_zero_rule (x : X) (a : A x) (i : InList a (acts x)) (h : Al x a = 0) : a = σ x.
   Proof.
     apply (huniq x a i).
-    assert (e : value_lim t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 η hη0 hη1 θ1
+    assert (e : value_lim t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 η hη0 θ1 hμ1 hη1
                 = ltv t reward σ γ hγ0 hγ1).
     { apply path_forall. intros y.
       exact (value_lim_rule t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 hμ η hη0 hη1 θ1 σ hσ
@@ -175,7 +175,7 @@ Section RuleWeight.
   Proof.
     refine (Trunc_functor (-1) _ rule_weight_lower). intros [c [[hc hc1] hb]].
     exists c. split; [exact hc |]. intros T.
-    exact (softmax_pseudo_rate t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ hμ1 σ hσ hopt θ1 m c hm hc
+    exact (softmax_pseudo_rate t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ σ hσ hμ1 hopt θ1 m c hm hc
              hm1 hc1 hμm T (fun k _ x => hb k x)).
   Qed.
 

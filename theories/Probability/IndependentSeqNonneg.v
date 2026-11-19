@@ -39,18 +39,14 @@ From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation In
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 #[local] Existing Instance measurable_ennreal.
 
 (** * 1. Measurability of products *)
 
-Lemma measurable_prod_range {X : Type} `{IsSigmaAlgebra X}
+Lemma measurable_prod_range `{lem : ExcludedMiddle} `{ua : Univalence}
+    {X : Type} `{IsSigmaAlgebra X}
   (g : nat -> X -> R) (hm : forall k, IsMeasurableMap (g k)) (N : nat)
   : IsMeasurableMap (fun x => prod_range (fun k => g k x) N).
 Proof.
@@ -62,28 +58,30 @@ Qed.
 
 Section NonNeg.
 
-  Context {X : Type} `{IsSigmaAlgebra X}
-    (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}
-    (g : nat -> X -> R) (hm : forall k, IsMeasurableMap (g k)) (hi : IndependentRVSeq P g)
-    (hint : forall k, IsIntegrable (pmeasure P) (g k)) (N : nat)
+  Context {X : Type} `{IsSigmaAlgebra X} (P : (X -> HProp) -> R) (g : nat -> X -> R) (N : nat)
     (hpos : forall k, (k < N)%nat -> forall x, 0 ≤ g k x).
 
   (** The product of the approximants of index [m]. *)
   Local Notation aprod m x := (prod_range (fun k => approx (of_real (g k x)) m) N).
 
-  Lemma isrep_approx (m : nat) : merely (IsSrep (fun y => approx (of_real y) m)).
+  Lemma isrep_approx `{lem : ExcludedMiddle} `{ua : Univalence}
+      (m : nat) : merely (IsSrep (fun y => approx (of_real y) m)).
   Proof.
     pose proof (approx_real_rep m) as r. strip_truncations. destruct r as [l [ml el]].
     exact (tr (l; (ml, fun y => (el y)^))).
   Qed.
 
-  Lemma integrable_aprod (m : nat) : IsIntegrable (pmeasure P) (fun x => aprod m x).
+  Lemma integrable_aprod `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (hm : forall k, IsMeasurableMap (g k))
+      (m : nat) : IsIntegrable (pmeasure P) (fun x => aprod m x).
   Proof.
     pose proof (isrep_approx m) as r. revert r. apply Trunc_rec. intros r.
     exact (integrable_sprod P g hm (fun _ y => approx (of_real y) m) N (fun k _ => r)).
   Qed.
 
-  Lemma expectation_aprod (m : nat)
+  Lemma expectation_aprod `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (hm : forall k, IsMeasurableMap (g k))
+      (hi : IndependentRVSeq P g) (m : nat)
     : expectation P (fun x => aprod m x)
       = prod_range (fun k => expectation P (fun x => approx (of_real (g k x)) m)) N.
   Proof.
@@ -91,7 +89,9 @@ Section NonNeg.
     exact (expectation_sprod P g hm hi (fun _ y => approx (of_real y) m) N (fun k _ => r)).
   Qed.
 
-  Lemma expectation_approx_succ (k m : nat)
+  Lemma expectation_approx_succ `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (hm : forall k, IsMeasurableMap (g k))
+      (k m : nat)
     : expectation P (fun x => approx (of_real (g k x)) m)
       ≤ expectation P (fun x => approx (of_real (g k x)) (S m)).
   Proof.
@@ -101,7 +101,9 @@ Section NonNeg.
     exact (expectation_mono P _ _ (fun x => approx_succ (of_real (g k x)) m)).
   Qed.
 
-  Theorem lintegral_prod_nonneg
+  Theorem lintegral_prod_nonneg `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (hm : forall k, IsMeasurableMap (g k))
+      (hi : IndependentRVSeq P g) (hint : forall k, IsIntegrable (pmeasure P) (g k))
     : lintegral (pmeasure P) (fun x => of_real (prod_range (fun k => g k x) N))
       = of_real (prod_range (fun k => expectation P (g k)) N).
   Proof.
@@ -118,17 +120,17 @@ Section NonNeg.
                   (fun k lt => approx_real_cv _ (hpos k lt x)))). }
     rewrite (lintegral_ext (pmeasure P) _ _ e).
     assert (mu' : forall m, IsMeasurableMap (fun x => of_real (aprod m x))).
-    { intros m. pose proof (integrable_aprod m). exact _. }
+    { intros m. pose proof (integrable_aprod hm m). exact _. }
     rewrite (lintegral_sup_seq (pmeasure P) _ mu' (fun m x => of_real_le _ _ (inc m x))).
-    pose proof integrable_aprod.
+    pose proof (integrable_aprod hm).
     rewrite (path_forall _ _ (fun m => lintegral_integral (pmeasure P) _ (hu m))).
-    rewrite (path_forall _ _ (fun m => ap of_real (expectation_aprod m))).
+    rewrite (path_forall _ _ (fun m => ap of_real (expectation_aprod hm hi m))).
     apply sup_seq_of_is_sup.
     assert (hE : forall k m, 0 ≤ expectation P (fun x => approx (of_real (g k x)) m))
       by (intros k m; exact (expectation_nonneg P _ (fun x => approx_nonneg _ m))).
     refine (is_sup_of_real_cv _ _ _ _ (cv_prod_range _ _ N (fun k lt => _))).
     - intros m. exact (prod_range_nonneg _ (fun k => hE k m) N).
-    - intros m. exact (prod_range_le _ _ (fun k => hE k m) (fun k => expectation_approx_succ k m) N).
+    - intros m. exact (prod_range_le _ _ (fun k => hE k m) (fun k => (expectation_approx_succ hm) k m) N).
     - exact (expectation_approx_cv P (g k) (hpos k lt)).
   Qed.
 
@@ -137,10 +139,11 @@ End NonNeg.
 
 Section NonNegProduct.
 
-  Context {X : Type} `{IsSigmaAlgebra X}
-    (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P} (N : nat).
+  Context {X : Type} `{IsSigmaAlgebra X} (P : (X -> HProp) -> R) (N : nat).
 
-  Lemma expectation_prod_nonneg (g : nat -> X -> R) (hm : forall k, IsMeasurableMap (g k))
+  Lemma expectation_prod_nonneg `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+      (g : nat -> X -> R) (hm : forall k, IsMeasurableMap (g k))
     (hi : IndependentRVSeq P g) (hint : forall k, IsIntegrable (pmeasure P) (g k))
     (hpos : forall k, (k < N)%nat -> forall x, 0 ≤ g k x)
     : IsIntegrable (pmeasure P) (fun x => prod_range (fun k => g k x) N)
@@ -150,7 +153,7 @@ Section NonNegProduct.
     pose proof (measurable_prod_range g hm N).
     assert (hp : forall x, 0 ≤ prod_range (fun k => g k x) N)
       by (intros x; exact (prod_range_nonneg_lt _ N (fun k lt => hpos k lt x))).
-    pose proof (lintegral_prod_nonneg P g hm hi hint N hpos) as e.
+    pose proof (lintegral_prod_nonneg P g N hpos hm hi hint) as e.
     split.
     - split; [exact _ |].
       rewrite (lintegral_ext (pmeasure P) _ (fun x => of_real (prod_range (fun k => g k x) N))
@@ -161,5 +164,3 @@ Section NonNegProduct.
                                   (fun k lt => expectation_nonneg P _ (hpos k lt)))).
   Qed.
 End NonNegProduct.
-
-End Classical.

@@ -35,11 +35,6 @@ From Quince.MDP Require Import Pmf PmfExpectation PmfSelect StationaryNorm Finit
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 Section StepNoise.
 
@@ -48,7 +43,7 @@ Section StepNoise.
   (** * 1. The centred step indicator *)
 
   (** [f(a, b) - (P f(a, ·))(a) = Σ_{x,y} 1{a = x} (1{b = y} - t(x)(y)) f(x, y)]. *)
-  Lemma chain_center_select (f : X -> X -> R) (a b : X)
+  Lemma chain_center_select `{ua : Univalence} (f : X -> X -> R) (a b : X)
     : f a b - chain_expect t (f a) a
       = fsum (fun x => fsum (fun y => point_ind a x * (point_ind b y - chain_prob t x y) * f x y)).
   Proof.
@@ -59,7 +54,8 @@ Section StepNoise.
     unfold chain_prob. cring_paths.
   Qed.
 
-  Lemma chain_prob_bounds (x y : X) : 0 ≤ chain_prob t x y /\ chain_prob t x y ≤ 1.
+  Lemma chain_prob_bounds `{lem : ExcludedMiddle} `{ua : Univalence}
+      (x y : X) : 0 ≤ chain_prob t x y /\ chain_prob t x y ≤ 1.
   Proof.
     assert (h : forall w, 0 ≤ point_ind w y /\ point_ind w y ≤ 1).
     { intro w. unfold point_ind. destruct (dec (w = y)); split; linarith. }
@@ -69,31 +65,33 @@ Section StepNoise.
       rewrite pmf_expect_const. exact (Rle_refl _).
   Qed.
 
-  Context {Ω : Type} `{IsSigmaAlgebra Ω} (P : (Ω -> HProp) -> R) `{!IsProbabilityMeasure P}
-    (F : nat -> (Ω -> HProp) -> Type) `{!IsFiltration F} (s : nat -> Ω -> X)
-    (hs : forall k x, F k (chain_event s k x)).
+  Context {Ω : Type} `{IsSigmaAlgebra Ω} (P : (Ω -> HProp) -> R) (F : nat -> (Ω -> HProp) -> Type)
+    `{!IsFiltration F} (s : nat -> Ω -> X).
 
   Local Notation ev := (chain_event s).
   Local Notation mu := (pmeasure P).
 
   (** The centred indicator of the step from [x] to [y] at time [k]. *)
-  Definition chain_step_ind (k : nat) (x y : X) (z : Ω) : R
+  Definition chain_step_ind `{ua : Univalence} (k : nat) (x y : X) (z : Ω) : R
     := point_ind (s k z) x * (point_ind (s (S k) z) y - chain_prob t x y).
 
-  Lemma chain_step_ind_rind (k : nat) (x y : X)
+  Lemma chain_step_ind_rind `{lem : ExcludedMiddle} `{ua : Univalence} (k : nat) (x y : X)
     : chain_step_ind k x y = fun z => rind (ev k x) z * (rind (ev (S k) y) z - chain_prob t x y).
   Proof.
     apply path_forall. intro z. unfold chain_step_ind.
     rewrite (rind_point (s k) x z), (rind_point (s (S k)) y z). reflexivity.
   Qed.
 
-  Lemma chain_step_ind_abs (k : nat) (x y : X) (z : Ω) : Rabs (chain_step_ind k x y z) ≤ 1.
+  Lemma chain_step_ind_abs `{lem : ExcludedMiddle} `{ua : Univalence}
+      (k : nat) (x y : X) (z : Ω) : Rabs (chain_step_ind k x y z) ≤ 1.
   Proof.
     destruct (chain_prob_bounds x y) as [p0 p1]. unfold chain_step_ind, point_ind.
     apply Rabs_le; destruct (dec (s k z = x)); destruct (dec (s (S k) z = y)); linarith.
   Qed.
 
-  Lemma chain_step_ind_measurable (k : nat) (x y : X) : IsMeasurableMap (chain_step_ind k x y).
+  Lemma chain_step_ind_measurable `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hs : forall k x, F k (chain_event s k x))
+      (k : nat) (x y : X) : IsMeasurableMap (chain_step_ind k x y).
   Proof.
     rewrite chain_step_ind_rind.
     pose proof (measurable_rind _ (chain_event_measurable F s hs k x)).
@@ -102,12 +100,14 @@ Section StepNoise.
   Qed.
 
   (** A bounded factor known at time [k] times the centred step indicator is integrable. *)
-  Lemma integrable_step_factor (k : nat) (x y : X) (W : Ω -> R) (mW : @IsMeasurableMap Ω R (F k) _ W)
+  Lemma integrable_step_factor `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (hs : forall k x, F k (chain_event s k x))
+      (k : nat) (x y : X) (W : Ω -> R) (mW : @IsMeasurableMap Ω R (F k) _ W)
     (c : R) (hW : forall z, Rabs (W z) ≤ c)
     : IsIntegrable mu (fun z => chain_step_ind k x y z * W z).
   Proof.
     pose proof (measurable_of_sub (F k) (filtration_sub k) W mW).
-    pose proof (chain_step_ind_measurable k x y).
+    pose proof (chain_step_ind_measurable hs k x y).
     refine (integrable_bounded P _ c (fun z => _)).
     rewrite Rabs_mult. pose proof (Rabs_pos (W z)). pose proof (Rabs_pos (chain_step_ind k x y z)).
     pose proof (Rmult_le_compat_r _ _ _ (Rabs_pos (W z)) (chain_step_ind_abs k x y z)) as h.
@@ -116,12 +116,13 @@ Section StepNoise.
 
   (** * 2. Its integral over the sets of the past *)
 
-  Context (hmk : forall k x y U, F k U
-           -> P (U ⊓ ev k x ⊓ ev (S k) y) = P (U ⊓ ev k x) * chain_prob t x y).
-
   (** By the Markov property the centred step indicator has integral
       zero over every set of [F k]. *)
-  Lemma chain_step_ind_sets (k : nat) (x y : X) (A : Ω -> HProp) (a : F k A)
+  Lemma chain_step_ind_sets `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (hs : forall k x, F k (chain_event s k x))
+      (hmk : forall k x y U, F k U
+           -> P (U ⊓ ev k x ⊓ ev (S k) y) = P (U ⊓ ev k x) * chain_prob t x y)
+      (k : nat) (x y : X) (A : Ω -> HProp) (a : F k A)
     : integral mu (fun z => chain_step_ind k x y z * rind A z) = 0.
   Proof.
     pose proof (filtration_sub k A a) as mA.
@@ -145,9 +146,7 @@ End StepNoise.
 (** * 3. Examples *)
 
 (** The centred step indicator unfolds to the two point indicators. *)
-Example chain_step_ind_at {X : Type} `{Finite X} (t : X -> Pmf X) {Ω : Type}
+Example chain_step_ind_at `{ua : Univalence} {X : Type} `{Finite X} (t : X -> Pmf X) {Ω : Type}
   (s : nat -> Ω -> X) (x y : X) (z : Ω)
   : chain_step_ind t s 0 x y z = point_ind (s 0%nat z) x * (point_ind (s 1%nat z) y - chain_prob t x y)
   := idpath.
-
-End Classical.

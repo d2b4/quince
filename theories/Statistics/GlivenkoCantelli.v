@@ -43,11 +43,6 @@ From Quince.Statistics Require Import EmpiricalCDF.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 
@@ -58,30 +53,30 @@ Section Sandwich.
   (** [F], [L] a distribution function and its left limits, [G], [K]
       the same for the sample; [s j] the grid at the levels
       [j/(m+1)], [1 ≤ j ≤ m]; [D] the error at the grid. *)
-  Context (F L G K : R -> R) (m : nat) (s : nat -> R) (D : R)
-    (hF : forall a b, a ≤ b -> F a ≤ F b) (hFL : forall a b, a < b -> F a ≤ L b)
-    (hF0 : forall a, 0 ≤ F a) (hF1 : forall a, F a ≤ 1)
+  Context (F L G K : R -> R) (m : nat) (s : nat -> R) (D : R) (hF : forall a b, a ≤ b -> F a ≤ F b)
+    (hFL : forall a b, a < b -> F a ≤ L b) (hF0 : forall a, 0 ≤ F a) (hF1 : forall a, F a ≤ 1)
     (hG : forall a b, a ≤ b -> G a ≤ G b) (hGK : forall a b, a < b -> G a ≤ K b)
-    (hG0 : forall a, 0 ≤ G a) (hG1 : forall a, G a ≤ 1)
-    (hs : forall j, (0 < j)%nat -> (j <= m)%nat
-          -> prod (L (s j) ≤ INR j * / INR (S m)) (INR j * / INR (S m) ≤ F (s j)))
-    (hD : forall j, (0 < j)%nat -> (j <= m)%nat
-          -> prod (Rabs (G (s j) - F (s j)) ≤ D) (Rabs (K (s j) - L (s j)) ≤ D))
-    (hD0 : 0 ≤ D).
+    (hG0 : forall a, 0 ≤ G a) (hG1 : forall a, G a ≤ 1) (hD0 : 0 ≤ D).
 
   Local Notation e := (/ INR (S m)).
 
-  Local Lemma level_succ (k : nat) : INR (S k) * e = INR k * e + e.
+  Local Lemma level_succ `{lem : ExcludedMiddle} `{ua : Univalence}
+      (k : nat) : INR (S k) * e = INR k * e + e.
   Proof. change ((1 + INR k) * e = INR k * e + e). cring_paths. Qed.
 
-  Local Lemma level_top : INR m * e + e = 1.
+  Local Lemma level_top `{lem : ExcludedMiddle} `{ua : Univalence} : INR m * e + e = 1.
   Proof.
     pose proof (INR_S_pos m) as p. change (INR m * / (1 + INR m) + / (1 + INR m) = 1) .
     change (0 < 1 + INR m) in p. cfield_paths. exact (Rlt_neq _ p).
   Qed.
 
   (** Either [G t ≤ F t + e + D], or [F t] has reached the level [k]. *)
-  Local Lemma sandwich_upper (t : R) (k : nat) (hk : (k <= m)%nat)
+  Local Lemma sandwich_upper `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hs : forall j, (0 < j)%nat -> (j <= m)%nat
+          -> prod (L (s j) ≤ INR j * / INR (S m)) (INR j * / INR (S m) ≤ F (s j)))
+      (hD : forall j, (0 < j)%nat -> (j <= m)%nat
+          -> prod (Rabs (G (s j) - F (s j)) ≤ D) (Rabs (K (s j) - L (s j)) ≤ D))
+      (t : R) (k : nat) (hk : (k <= m)%nat)
     : (G t ≤ F t + e + D) + (INR k * e ≤ F t).
   Proof.
     induction k as [|k IH].
@@ -97,7 +92,12 @@ Section Sandwich.
   Qed.
 
   (** Either [F t ≤ G t + e + D], or [G t + D] has reached the level [k]. *)
-  Local Lemma sandwich_lower (t : R) (k : nat) (hk : (k <= m)%nat)
+  Local Lemma sandwich_lower `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hs : forall j, (0 < j)%nat -> (j <= m)%nat
+          -> prod (L (s j) ≤ INR j * / INR (S m)) (INR j * / INR (S m) ≤ F (s j)))
+      (hD : forall j, (0 < j)%nat -> (j <= m)%nat
+          -> prod (Rabs (G (s j) - F (s j)) ≤ D) (Rabs (K (s j) - L (s j)) ≤ D))
+      (t : R) (k : nat) (hk : (k <= m)%nat)
     : (F t ≤ G t + e + D) + (INR k * e ≤ G t + D).
   Proof.
     induction k as [|k IH].
@@ -113,20 +113,26 @@ Section Sandwich.
   Qed.
 
   (** [|G t - F t| ≤ 1/(m+1) + D] at every [t]. *)
-  Theorem grid_sandwich (t : R) : Rabs (G t - F t) ≤ e + D.
+  Theorem grid_sandwich `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hs : forall j, (0 < j)%nat -> (j <= m)%nat
+          -> prod (L (s j) ≤ INR j * / INR (S m)) (INR j * / INR (S m) ≤ F (s j)))
+      (hD : forall j, (0 < j)%nat -> (j <= m)%nat
+          -> prod (Rabs (G (s j) - F (s j)) ≤ D) (Rabs (K (s j) - L (s j)) ≤ D))
+      (t : R) : Rabs (G t - F t) ≤ e + D.
   Proof.
     pose proof level_top as top.
     pose proof (hF1 t). pose proof (hG1 t).
     apply Rabs_le.
-    - destruct (sandwich_lower t m (leq_refl _)) as [l | r]; linarith.
-    - destruct (sandwich_upper t m (leq_refl _)) as [l | r]; linarith.
+    - destruct (sandwich_lower hs hD t m (leq_refl _)) as [l | r]; linarith.
+    - destruct (sandwich_upper hs hD t m (leq_refl _)) as [l | r]; linarith.
   Qed.
 
 End Sandwich.
 
 (** * 2. A common index for finitely many limits *)
 
-Lemma cv_common_index (a : nat -> nat -> R) (l : nat -> R) (K : nat)
+Lemma cv_common_index `{lem : ExcludedMiddle} `{ua : Univalence}
+    (a : nat -> nat -> R) (l : nat -> R) (K : nat)
   (h : forall j, (j < K)%nat -> Un_cv (a j) (l j)) (eps : R) (he : 0 < eps)
   : merely {M : nat & forall n, (M <= n)%nat -> forall j, (j < K)%nat -> Rabs (a j n - l j) < eps}.
 Proof.
@@ -145,16 +151,15 @@ Qed.
 
 Section GlivenkoCantelli.
 
-  Context {X : Type} `{IsSigmaAlgebra X}
-    (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}
-    (f : nat -> X -> R) (hm : forall k, IsMeasurableMap (f k))
-    (hind : forall i j, i <> j -> IndependentRV P (f i) (f j))
+  Context {X : Type} `{IsSigmaAlgebra X} (P : (X -> HProp) -> R) (f : nat -> X -> R)
     (hlaw : forall k, law P (f k) = law P (f 0%nat)).
 
   Local Notation F := (distribution_function (law P (f 0%nat))).
 
   (** Off a null event, [sup_t |Fₙ(t) - F(t)| → 0]. *)
-  Theorem glivenko_cantelli
+  Theorem glivenko_cantelli `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (hm : forall k, IsMeasurableMap (f k))
+      (hind : forall i j, i <> j -> IndependentRV P (f i) (f j))
     : ae (pmeasure P) (fun x => forall eps, 0 < eps
          -> merely {M : nat & forall n, (M <= n)%nat
               -> forall t, Rabs (ecdf f n t x - F t) ≤ eps}).
@@ -208,10 +213,8 @@ Section GlivenkoCantelli.
                   (distribution_mono Q) (distribution_le_left Q) (distribution_nonneg Q)
                   (distribution_le_one Q) (ecdf_mono f n x) (ecdf_le_left f n x)
                   (fun a => sample_freq_nonneg f n x _) (fun a => sample_freq_le_one f n x _)
-                  hs hD (Rlt_le_incl _ _ he2) t) as g.
+                  (Rlt_le_incl _ _ he2) hs hD t) as g.
     cbn beta in g. linarith.
   Qed.
 
 End GlivenkoCantelli.
-
-End Classical.

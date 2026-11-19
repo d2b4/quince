@@ -52,11 +52,6 @@ From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation Fi
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 
@@ -70,7 +65,7 @@ Definition leave_out_sum {X : Type} (f : nat -> X -> R) (n i : nat) (x : X) : R
   := sum_range (fun k => if all_but i k then f k x else 0) n.
 
 (** A sum is the leave-out sum plus the left-out term. *)
-Lemma leave_out_split (g : nat -> R) (n i : nat) (lt : (i < n)%nat)
+Lemma leave_out_split `{ua : Univalence} (g : nat -> R) (n i : nat) (lt : (i < n)%nat)
   : sum_range g n = sum_range (fun k => if all_but i k then g k else 0) n + g i.
 Proof.
   induction n as [| n IH]; [destruct (not_lt_zero_r _ lt) |].
@@ -95,9 +90,7 @@ Qed.
 
 Section LeaveOut.
 
-  Context `{HasTrChoice 0 nat} {X : Type} `{IsSigmaAlgebra X}
-    (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}
-    (f : nat -> X -> R) (hm : forall k, IsMeasurableMap (f k)) (hi : IndependentRVSeq P f)
+  Context `{HasTrChoice 0 nat} {X : Type} `{IsSigmaAlgebra X} (P : (X -> HProp) -> R) (f : nat -> X -> R)
     (n i : nat).
 
   Lemma all_but_i : all_but i i = false.
@@ -115,12 +108,13 @@ Section LeaveOut.
       with a map measurable between
       two universes of Borel sets keeps the generated σ-algebra below
       the σ-algebra of [X], which [independent_product] needs. *)
-  Context (h : nat -> R -> R) (hh : forall k, IsMeasurableMap (h k)).
+  Context (h : nat -> R -> R).
 
   Definition leave_out_hsum (x : X) : R
     := sum_range (fun k => if all_but i k then h k (f k x) else 0) n.
 
-  Lemma measurable_leave_out_hsum (m : nat) (le : (m <= n)%nat)
+  Lemma measurable_leave_out_hsum `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hh : forall k, IsMeasurableMap (h k)) (m : nat) (le : (m <= n)%nat)
     : @IsMeasurableMap X R (measurable_generated (select_event f (all_but i) n)) _
         (fun x => sum_range (fun k => if all_but i k then h k (f k x) else 0) m).
   Proof.
@@ -144,7 +138,10 @@ Section LeaveOut.
       as that of [h] does: a proof built here (through rays, for a
       continuous [u]) fixes universes that [independent_product] cannot
       then meet. *)
-  Theorem leave_out_sum_independent (u v : R -> R) (mu : IsMeasurableMap u)
+  Theorem leave_out_sum_independent `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (hm : forall k, IsMeasurableMap (f k))
+      (hi : IndependentRVSeq P f) (hh : forall k, IsMeasurableMap (h k))
+      (u v : R -> R) (mu : IsMeasurableMap u)
     `{!IsMeasurableMap v}
     : IndependentRV P (fun x => u (leave_out_hsum x)) (fun x => v (f i x)).
   Proof.
@@ -153,19 +150,22 @@ Section LeaveOut.
              (preimage v B) (IsMeasurableMap0 B mB)
              (preimage (fun x => u (leave_out_hsum x)) A)
              (@measurable_compose X R R _ _ _ leave_out_hsum u
-                (measurable_leave_out_hsum n (leq_refl n)) mu A mA)).
+                (measurable_leave_out_hsum hh n (leq_refl n)) mu A mA)).
   Qed.
 
   (** So the expectation of their product is the product of the
       expectations. *)
-  Theorem expectation_leave_out_product (u v : R -> R) (mu : IsMeasurableMap u)
+  Theorem expectation_leave_out_product `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (hm : forall k, IsMeasurableMap (f k))
+      (hi : IndependentRVSeq P f) (hh : forall k, IsMeasurableMap (h k))
+      (u v : R -> R) (mu : IsMeasurableMap u)
     `{!IsMeasurableMap v}
     (iu : IsIntegrable (pmeasure P) (fun x => u (leave_out_hsum x)))
     (iv : IsIntegrable (pmeasure P) (fun x => v (f i x)))
     : expectation P (fun x => u (leave_out_hsum x) * v (f i x))
       = expectation P (fun x => u (leave_out_hsum x)) * expectation P (fun x => v (f i x)).
   Proof.
-    exact (snd (independent_product P _ _ (leave_out_sum_independent u v mu))).
+    exact (snd (independent_product P _ _ (leave_out_sum_independent hm hi hh u v mu))).
   Qed.
 
 End LeaveOut.
@@ -174,13 +174,14 @@ End LeaveOut.
 
 Section Moments.
 
-  Context `{HasTrChoice 0 nat} {X : Type} `{IsSigmaAlgebra X}
-    (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}.
+  Context `{HasTrChoice 0 nat} {X : Type} `{IsSigmaAlgebra X} (P : (X -> HProp) -> R).
 
   (** For a bounded continuous [u], [E [u (Sᵢ) Xᵢ] = E u (Sᵢ) E Xᵢ]
       and [E [u (Sᵢ) Xᵢ²] = E u (Sᵢ) E Xᵢ²], where [Sᵢ] is the sum
       without [X i]. *)
-  Lemma leave_out_moments (f : nat -> X -> R) (hm : forall k, IsMeasurableMap (f k))
+  Lemma leave_out_moments `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+      (f : nat -> X -> R) (hm : forall k, IsMeasurableMap (f k))
     (hi : IndependentRVSeq P f) (n i : nat) (u : R -> R)
     (cu : forall y, continuity_pt u y) (B : R) (hb : forall y, Rabs (u y) ≤ B)
     (hint1 : IsIntegrable (pmeasure P) (f i))
@@ -194,7 +195,7 @@ Section Moments.
     (* Every measurability proof is built where it is used, each at
        its own universes; a shared one fixes universes that the
        independence and the integrability cannot both meet. *)
-    simple refine (let e0 := expectation_leave_out_product P f hm hi n i (fun _ y => y)
+    simple refine (let e0 := expectation_leave_out_product P f n i (fun _ y => y) hm hi
                                (fun _ => borel_continuous_R (fun y => y)) u (fun y => y)
                                (borel_continuous_R u (IsContinuous0 := iscontinuous_of_pt u cu))
                                (IsMeasurableMap0 := borel_continuous_R (fun y => y)) _ hint1 in _).
@@ -209,7 +210,7 @@ Section Moments.
          | exact (measurable_compose (f k) (fun _ => 0)
                    (IsMeasurableMap1 := borel_continuous_R (fun _ => 0)
                       (IsContinuous0 := iscontinuous_of_pt _ (continuity_pt_const 0))))].
-    simple refine (let e1 := expectation_leave_out_product P f hm hi n i (fun _ y => y)
+    simple refine (let e1 := expectation_leave_out_product P f n i (fun _ y => y) hm hi
                                (fun _ => borel_continuous_R (fun y => y)) u (fun y => y * y)
                                (borel_continuous_R u (IsContinuous0 := iscontinuous_of_pt u cu))
                                (IsMeasurableMap0 := measurable_real_mult (fun y => y) (fun y => y))
@@ -237,5 +238,3 @@ Example all_but_at : all_but 2 2 = false := idpath.
 Example leave_out_sum_two {X : Type} (f : nat -> X -> R) (x : X)
   : leave_out_sum f 2 0 x = 0 + 0 + f 1%nat x
   := idpath.
-
-End Classical.

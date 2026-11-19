@@ -60,7 +60,7 @@ Section Tends.
     (ap : A x) (ip : InList ap (acts x)).
 
   Local Notation th k := (softmax_iter_at t reward acts ne γ hγ0 hγ1 μ η θ1 k).
-  Local Notation Al := (adv_lim t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 η hη0 hη1 θ1).
+  Local Notation Al := (adv_lim t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 η hη0 θ1 hμ1 hη1).
 
   Context (hp : 0 < Al x ap) (a : A x) (hn : Al x a < 0).
 
@@ -68,7 +68,7 @@ Section Tends.
     : merely {K : nat & forall k, (K <= k)%nat -> th k x a < L}.
   Proof.
     set (c := - Al x a / 2). pose proof (half_opp_pos _ hn) as hc.
-    pose proof (adv_eventually_neg t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 η hη0 hη1 θ1 x a
+    pose proof (adv_eventually_neg t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 η hη0 θ1 hμ1 hη1 x a
         hn) as hT.
     strip_truncations. destruct hT as [T hT].
     pose proof (fun k hk => lt_half_opp _ _ (hT k hk)) as hA.
@@ -106,8 +106,8 @@ Section Examples.
     (hμ1 : fsum μ = 1) (η : R) (hη0 : 0 < η) (hη1 : η ≤ step_size γ)
     (θ1 : forall s, A s -> R) (x : X) (hμ : 0 < μ x)
     (ap : A x) (ip : InList ap (acts x))
-    (hp : 0 < adv_lim t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 η hη0 hη1 θ1 x ap) (a : A x)
-    (hn : adv_lim t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 η hη0 hη1 θ1 x a < 0).
+    (hp : 0 < adv_lim t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 η hη0 θ1 hμ1 hη1 x ap) (a : A x)
+    (hn : adv_lim t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 η hη0 θ1 hμ1 hη1 x a < 0).
 
   Example score_passes_start
     : merely {K : nat & forall k, (K <= k)%nat

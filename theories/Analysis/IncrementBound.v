@@ -37,16 +37,12 @@ From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences Derivatives.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The increment near a point *)
 
 (** Near [x], on either side, the increment of [F] is at least
     [(l - ε)] times the distance. *)
-Lemma deriv_increment_near (F : R -> R) (x l eps : R) (pe : 0 < eps)
+Lemma deriv_increment_near `{lem : ExcludedMiddle} `{ua : Univalence}
+    (F : R -> R) (x l eps : R) (pe : 0 < eps)
   (hd : derivable_pt_lim F x l)
   : merely {d : R & prod (0 < d)
       (prod (forall s, x < s -> s - x < d -> (l - eps) * (s - x) ≤ F s - F x)
@@ -86,17 +82,15 @@ Qed.
 
 Section Induction.
 
-  Context (F f : R -> R) (u c m : R) (uc : u ≤ c)
-    (hF : forall x, u ≤ x -> x ≤ c -> derivable_pt_lim F x (f x))
-    (hm : forall y, u ≤ y -> y ≤ c -> m ≤ f y)
-    (eps : R) (pe : 0 < eps).
+  Context (F f : R -> R) (u c m : R) (uc : u ≤ c) (hm : forall y, u ≤ y -> y ≤ c -> m ≤ f y) (eps : R)
+    (pe : 0 < eps).
 
   Let P (t : R) : Type := (m - eps) * (t - u) ≤ F t - F u.
 
   Let S (t : R) : HProp
     := Build_HProp (merely (prod (prod (u ≤ t) (t ≤ c)) (forall s, u ≤ s -> s ≤ t -> P s))).
 
-  Lemma increment_start (s : R) (s0 : u ≤ s) (s1 : s ≤ u) : P s.
+  Lemma increment_start `{ua : Univalence} (s : R) (s0 : u ≤ s) (s1 : s ≤ u) : P s.
   Proof.
     unfold P. rewrite (Rle_antisym _ _ s1 s0).
     assert (e : (m - eps) * (u - u) = F u - F u) by cring_paths.
@@ -104,7 +98,8 @@ Section Induction.
   Qed.
 
   (** A failure at [s] would make [s] an upper bound of [S]. *)
-  Lemma increment_below_lub (b : R) (hb : is_lub S b) (s : R) (s0 : u ≤ s) (sb : s < b)
+  Lemma increment_below_lub `{lem : ExcludedMiddle} `{ua : Univalence}
+      (b : R) (hb : is_lub S b) (s : R) (s0 : u ≤ s) (sb : s < b)
     : P s.
   Proof.
     destruct (Rle_lt_dec ((m - eps) * (s - u)) (F s - F u)) as [ok | bad]; [exact ok |].
@@ -117,7 +112,8 @@ Section Induction.
     pose proof (snd hb s ub). linarith.
   Qed.
 
-  Lemma increment_ge_eps : P c.
+  Lemma increment_ge_eps `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hF : forall x, u ≤ x -> x ≤ c -> derivable_pt_lim F x (f x)) : P c.
   Proof.
     assert (Su : S u).
     { exact (tr ((Rle_refl _, uc), fun s s0 s1 => increment_start s s0 s1)). }
@@ -174,7 +170,8 @@ End Induction.
 
 (** * 3. The bounds *)
 
-Lemma increment_ge_const (F f : R -> R) (u c m : R) (uc : u ≤ c)
+Lemma increment_ge_const `{lem : ExcludedMiddle} `{ua : Univalence}
+    (F f : R -> R) (u c m : R) (uc : u ≤ c)
   (hF : forall x, u ≤ x -> x ≤ c -> derivable_pt_lim F x (f x))
   (hm : forall y, u ≤ y -> y ≤ c -> m ≤ f y)
   : m * (c - u) ≤ F c - F u.
@@ -185,7 +182,7 @@ Proof.
     assert (y0 : 0 < c - u + 1) by linarith.
     assert (yn : c - u + 1 <> 0) by (intro w; linarith).
     pose proof (Rdiv_pos e (c - u + 1) pe y0) as pe'.
-    pose proof (increment_ge_eps F f u c m uc hF hm (e / (c - u + 1)) pe') as h.
+    pose proof (increment_ge_eps F f u c m uc hm (e / (c - u + 1)) pe' hF) as h.
     cbn beta in h.
     assert (ey : e / (c - u + 1) * (c - u + 1) = e).
     { transitivity (e * ((c - u + 1) / (c - u + 1))); [cring_paths |].
@@ -197,7 +194,8 @@ Proof.
   linarith.
 Qed.
 
-Lemma increment_le_const (F f : R -> R) (u c M : R) (uc : u ≤ c)
+Lemma increment_le_const `{lem : ExcludedMiddle} `{ua : Univalence}
+    (F f : R -> R) (u c M : R) (uc : u ≤ c)
   (hF : forall x, u ≤ x -> x ≤ c -> derivable_pt_lim F x (f x))
   (hM : forall y, u ≤ y -> y ≤ c -> f y ≤ M)
   : F c - F u ≤ M * (c - u).
@@ -213,7 +211,7 @@ Qed.
 
 (** The square has derivative [x + x], at most [c + c] on [[0, c]],
     so [c c - 0 0 ≤ (c + c) (c - 0)]. *)
-Example increment_le_square (c : R) (c0 : 0 ≤ c)
+Example increment_le_square `{lem : ExcludedMiddle} `{ua : Univalence} (c : R) (c0 : 0 ≤ c)
   : c * c - 0 * 0 ≤ (c + c) * (c - 0).
 Proof.
   refine (increment_le_const (fun x => x * x) (fun x => 1 * x + x * 1) 0 c (c + c) c0
@@ -223,5 +221,3 @@ Proof.
   assert (k : 1 * y + y * 1 = y + y) by cring_paths.
   rewrite k. linarith.
 Qed.
-
-End Classical.

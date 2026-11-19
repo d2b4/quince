@@ -113,7 +113,7 @@ Section OpenEq.
   Proof.
     apply (antisymmetry (≤)); [exact (lebesgue_vec_open_le U V g h Dg Dh W oW hW) |].
     pose proof (isc1diffeoon_inverse U V g h Dg Dh) as inv.
-    pose proof (lintegral_lsc_le V U h g Dh Dg (image_density W) (image_density_nonneg W)
+    pose proof (lintegral_lsc_le V U Dh Dg h g (image_density W) (image_density_nonneg W)
                   (isopenvec_image_density W oW hW)) as lsc.
     refine (transitivity (lintegral_mono (lebesgue_vec n) _ _ _) (transitivity lsc _)).
     - intros x. destruct (LEM (W x) _) as [w | nw].

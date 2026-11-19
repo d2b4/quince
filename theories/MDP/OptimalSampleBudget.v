@@ -36,11 +36,6 @@ From Quince.MDP Require Import Pmf PmfExpectation BellmanOptimal SampleComplexit
   OptimalSampleComplexity SampleBudgetBound SampleBudgetLevel.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The probability of the union *)
 
 #[local] Existing Instance finite_pairs.
@@ -49,20 +44,15 @@ Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 Section OptimalSampleBudget.
 
-  Context {Ω : Type} `{IsSigmaAlgebra Ω}
-    (P : (Ω -> HProp) -> R) `{!IsProbabilityMeasure P}.
+  Context {Ω : Type} `{IsSigmaAlgebra Ω} (P : (Ω -> HProp) -> R).
 
   Context {X : Type} `{Finite X} {A : X -> Type} `{forall s, Finite (A s)}
     (inh : forall s, merely (A s)) (t : forall s, A s -> Pmf X)
     (reward : forall s, A s -> X -> R) (γ : R) (hγ0 : 0 ≤ γ) (hγ1 : γ < 1).
 
-  Context (n : nat) (Y : forall s, A s -> nat -> Ω -> X)
-    (hYm : forall s a (g : X -> R) k, IsMeasurableMap (fun ω => g (Y s a k ω)))
-    (hYi : forall s a (g : X -> R), IndependentRVSeq P (fun k ω => g (Y s a k ω)))
-    (hYe : forall s a (g : X -> R) k,
-           expectation P (fun ω => g (Y s a k ω)) = pmf_expect (t s a) g).
+  Context (n : nat) (Y : forall s, A s -> nat -> Ω -> X).
 
-  Context (ρ : R) (hρ0 : 0 < ρ) (hρ : forall s a y, Rabs (reward s a y) ≤ ρ).
+  Context (ρ : R) (hρ0 : 0 < ρ).
 
   Local Notation Vt := (opt_value inh t reward γ hγ0 hγ1).
   Local Notation N := (INR (S n)).
@@ -75,13 +65,19 @@ Section OptimalSampleBudget.
     := (opt_union_event inh t reward γ hγ0 hγ1 n Y ρ (var_slack γ n ρ L) L
           (sq_radius γ n ρ L) (dev_radius γ n ρ L)).
 
-  Lemma pairs_pos (s0 : X) : 0 < INR (fcard {x : X & A x}).
+  Lemma pairs_pos `{ua : Univalence} (s0 : X) : 0 < INR (fcard {x : X & A x}).
   Proof.
     pose proof (inh s0) as a0. strip_truncations.
     exact (INR_lt 0 _ (fcard_pos (s0; a0))).
   Qed.
 
-  Theorem prob_budget_event (δ : R) (hδ0 : 0 < δ) (hδ1 : δ < 1) (s0 : X)
+  Theorem prob_budget_event `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+      (hYm : forall s a (g : X -> R) k, IsMeasurableMap (fun ω => g (Y s a k ω)))
+      (hYi : forall s a (g : X -> R), IndependentRVSeq P (fun k ω => g (Y s a k ω)))
+      (hYe : forall s a (g : X -> R) k,
+           expectation P (fun ω => g (Y s a k ω)) = pmf_expect (t s a) g)
+      (hρ : forall s a y, Rabs (reward s a y) ≤ ρ) (δ : R) (hδ0 : 0 < δ) (hδ1 : δ < 1) (s0 : X)
     : P (budget_event (level δ)) ≤ δ.
   Proof.
     pose proof (pairs_pos s0) as hM.
@@ -97,17 +93,25 @@ Section OptimalSampleBudget.
     exact (Rle_refl _).
   Qed.
 
-  Corollary prob_good_budget (δ : R) (hδ0 : 0 < δ) (hδ1 : δ < 1) (s0 : X)
+  Corollary prob_good_budget `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+      (hYm : forall s a (g : X -> R) k, IsMeasurableMap (fun ω => g (Y s a k ω)))
+      (hYi : forall s a (g : X -> R), IndependentRVSeq P (fun k ω => g (Y s a k ω)))
+      (hYe : forall s a (g : X -> R) k,
+           expectation P (fun ω => g (Y s a k ω)) = pmf_expect (t s a) g)
+      (hρ : forall s a y, Rabs (reward s a y) ≤ ρ) (δ : R) (hδ0 : 0 < δ) (hδ1 : δ < 1) (s0 : X)
     : 1 - δ ≤ P (complement (budget_event (level δ))).
   Proof.
     rewrite (prob_compl P _ (measurable_opt_union_event P inh t reward γ hγ0 hγ1 n Y hYm hYe
                                ρ _ _ _ _)).
-    pose proof (prob_budget_event δ hδ0 hδ1 s0). linarith.
+    pose proof (prob_budget_event hYm hYi hYe hρ δ hδ0 hδ1 s0). linarith.
   Qed.
 
   (** * 2. The optimal value off the union *)
 
-  Theorem plugin_opt_value_level (L : R) (hL : 0 ≤ L) (hN : β * β * β * L ≤ N) (ω : Ω)
+  Theorem plugin_opt_value_level `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hρ : forall s a y, Rabs (reward s a y) ≤ ρ)
+      (L : R) (hL : 0 ≤ L) (hN : β * β * β * L ≤ N) (ω : Ω)
     (hω : ~ budget_event L ω) (s : X)
     : Rabs (opt_value inh (plugin n Y ω) reward γ hγ0 hγ1 s - Vt s)
       ≤ 10 * ρ * (β * sqrt β) * sqrt (L / N).
@@ -118,12 +122,13 @@ Section OptimalSampleBudget.
     exact (budget_bound_le γ ρ L N hγ0 hγ1 hρ0 hL (INR_S_pos n) hN).
   Qed.
 
-  Theorem plugin_opt_value_eps (L ε : R) (hL : 0 ≤ L) (hε : 0 < ε)
+  Theorem plugin_opt_value_eps `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hρ : forall s a y, Rabs (reward s a y) ≤ ρ) (L ε : R) (hL : 0 ≤ L) (hε : 0 < ε)
     (hN : β * β * β * L ≤ N) (hNε : 100 * (ρ * ρ) * (β * β * β) * L ≤ ε * ε * N)
     (ω : Ω) (hω : ~ budget_event L ω) (s : X)
     : Rabs (opt_value inh (plugin n Y ω) reward γ hγ0 hγ1 s - Vt s) ≤ ε.
   Proof.
-    refine (Rle_trans _ _ _ (plugin_opt_value_level L hL hN ω hω s) _).
+    refine (Rle_trans _ _ _ (plugin_opt_value_level hρ L hL hN ω hω s) _).
     assert (h1γ : 0 < 1 - γ) by (change (0 < 1 - γ); linarith).
     pose proof (Rinv_pos _ h1γ) as hb. pose proof (INR_S_pos n) as hn.
     assert (hLN : 0 ≤ L / N) by exact (Rmult_le_pos _ _ hL (Rlt_le_incl _ _ (Rinv_pos _ hn))).
@@ -144,7 +149,14 @@ Section OptimalSampleBudget.
   (** Theorem 1 for the optimal value: with probability at least
       [1 - δ], [‖V*_u - V*_t‖ ≤ ε] once [N ≥ β³L] and
       [N ≥ 100 ρ² β³ L / ε²], with [L = ln(6M/δ)]. *)
-  Theorem opt_value_budget (δ ε : R) (hδ0 : 0 < δ) (hδ1 : δ < 1) (hε : 0 < ε) (s0 : X)
+  Theorem opt_value_budget `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+      (hYm : forall s a (g : X -> R) k, IsMeasurableMap (fun ω => g (Y s a k ω)))
+      (hYi : forall s a (g : X -> R), IndependentRVSeq P (fun k ω => g (Y s a k ω)))
+      (hYe : forall s a (g : X -> R) k,
+           expectation P (fun ω => g (Y s a k ω)) = pmf_expect (t s a) g)
+      (hρ : forall s a y, Rabs (reward s a y) ≤ ρ)
+      (δ ε : R) (hδ0 : 0 < δ) (hδ1 : δ < 1) (hε : 0 < ε) (s0 : X)
     (hN : β * β * β * level δ ≤ N)
     (hNε : 100 * (ρ * ρ) * (β * β * β) * level δ ≤ ε * ε * N)
     : { E : Ω -> HProp & (is_measurable E * (1 - δ ≤ P E)
@@ -155,10 +167,8 @@ Section OptimalSampleBudget.
     refine (complement (budget_event (level δ)); (_, _, _)).
     - exact (measurable_compl _ (measurable_opt_union_event P inh t reward γ hγ0 hγ1 n Y hYm
                                    hYe ρ _ _ _ _)).
-    - exact (prob_good_budget δ hδ0 hδ1 s0).
-    - intros ω hω s. exact (plugin_opt_value_eps _ ε hL hε hN hNε ω hω s).
+    - exact (prob_good_budget hYm hYi hYe hρ δ hδ0 hδ1 s0).
+    - intros ω hω s. exact (plugin_opt_value_eps hρ _ ε hL hε hN hNε ω hω s).
   Qed.
 
 End OptimalSampleBudget.
-
-End Classical.

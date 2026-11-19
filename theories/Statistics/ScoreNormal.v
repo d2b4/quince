@@ -42,11 +42,6 @@ From Quince.Statistics Require Import FisherInformation.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 
@@ -54,18 +49,18 @@ Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 Section ScoreNormal.
 
-  Context `{HasTrChoice 0 nat} {X : Type} `{Measurable X}
-    `{!IsSigmaAlgebra X} (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu}
-    (p p' : R -> X -> R) `{!IsRegularModel mu p p'} (th0 : R)
-    `{!IsMeasurableMap (p th0)} `{!IsMeasurableMap (score p p' th0)}
-    {Om : Type} `{Measurable Om} `{!IsSigmaAlgebra Om}
-    (P : (Om -> HProp) -> R) `{!IsProbabilityMeasure P}
-    (Y : nat -> Om -> X) (hY : forall k, IsMeasurableMap (Y k))
-    (hind : IndependentSeq P Y) (hident : IdenticalLaws P Y)
-    (hlaw : epushforward (Y 0%nat) (pmeasure P) = with_density mu (p th0)).
+  Context `{HasTrChoice 0 nat} {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
+    (mu : (X -> HProp) -> ennreal) (p p' : R -> X -> R) (th0 : R) {Om : Type} `{Measurable Om}
+    `{!IsSigmaAlgebra Om} (P : (Om -> HProp) -> R) (Y : nat -> Om -> X)
+    (hY : forall k, IsMeasurableMap (Y k)) (hind : IndependentSeq P Y) (hident : IdenticalLaws P Y).
 
   (** The mean of [g ∘ Y 0] is [E_θ₀ g]. *)
-  Lemma sample_score_expectation (g : X -> R) `{!IsMeasurableMap g}
+  Lemma sample_score_expectation `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu} `{IsRegularModel0 : !IsRegularModel mu p p'}
+      `{IsMeasurableMap0 : !IsMeasurableMap (p th0)}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+      (hlaw : epushforward (Y 0%nat) (pmeasure P) = with_density mu (p th0))
+      (g : X -> R) `{!IsMeasurableMap g}
     : expectation P (fun w => g (Y 0%nat w)) = model_expect mu p th0 g.
   Proof.
     pose proof (hY 0%nat). unfold expectation, model_expect.
@@ -74,7 +69,12 @@ Section ScoreNormal.
   Qed.
 
   (** [g ∘ Y 0] is integrable when [g p θ₀] is. *)
-  Lemma sample_score_integrable (g : X -> R) `{!IsMeasurableMap g}
+  Lemma sample_score_integrable `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu} `{IsRegularModel0 : !IsRegularModel mu p p'}
+      `{IsMeasurableMap0 : !IsMeasurableMap (p th0)}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+      (hlaw : epushforward (Y 0%nat) (pmeasure P) = with_density mu (p th0))
+      (g : X -> R) `{!IsMeasurableMap g}
     `{!IsIntegrable mu (fun x => g x * p th0 x)}
     : IsIntegrable (pmeasure P) (fun w => g (Y 0%nat w)).
   Proof.
@@ -85,7 +85,13 @@ Section ScoreNormal.
   Qed.
 
   (** The normalised score sum converges in law to the standard normal. *)
-  Theorem score_clt (g : X -> R) `{!IsIntegrable mu g} (delta : R) (hdelta : 0 < delta)
+  Theorem score_clt `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu} `{IsRegularModel0 : !IsRegularModel mu p p'}
+      `{IsMeasurableMap0 : !IsMeasurableMap (p th0)}
+      `{IsMeasurableMap1 : !IsMeasurableMap (score p p' th0)}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+      (hlaw : epushforward (Y 0%nat) (pmeasure P) = with_density mu (p th0))
+      (g : X -> R) `{!IsIntegrable mu g} (delta : R) (hdelta : 0 < delta)
     (hdom : forall s x, Rabs (s - th0) < delta -> Rabs (p' s x) ≤ g x)
     `{!IsIntegrable mu (fun x => score p p' th0 x * score p p' th0 x * p th0 x)}
     (hI : 0 < fisher_info mu p p' th0)
@@ -95,7 +101,7 @@ Section ScoreNormal.
   Proof.
     pose proof (_ : IsMeasurableMap (score p p' th0)) as ms.
     pose proof (measurable_real_mult (score p p' th0) (score p p' th0)) as ms2.
-    pose proof (sample_score_integrable (fun x => score p p' th0 x * score p p' th0 x)
+    pose proof (sample_score_integrable hlaw (fun x => score p p' th0 x * score p p' th0 x)
                   (IsIntegrable0 := ltac:(cbv beta; exact _))) as i2.
     set (s := score p p' th0) in *.
     pose proof (fun k => measurable_compose (Y k) s (IsMeasurableMap0 := hY k)) as hm.
@@ -103,8 +109,8 @@ Section ScoreNormal.
               (sqrt_lt_pos _ hI) _ _).
     - exact (independent_seq_real P Y hind (fun _ => s) (fun _ => ms)).
     - intros k V mV. exact (hident k (preimage s V) (ms V mV)).
-    - rewrite (sample_score_expectation s). exact (score_mean mu p p' th0 g delta hdelta hdom).
-    - rewrite (sample_score_expectation (fun x => s x * s x)).
+    - rewrite (sample_score_expectation hlaw s). exact (score_mean mu p p' th0 g delta hdelta hdom).
+    - rewrite (sample_score_expectation hlaw (fun x => s x * s x)).
       exact (sqrt_sqrt _ (Rlt_le_incl _ _ hI))^.
   Qed.
 
@@ -113,9 +119,7 @@ End ScoreNormal.
 (** * 2. Examples *)
 
 (** The variance in [score_clt] is the Fisher information: [E_θ score²]. *)
-Example score_clt_variance {X : Type} `{Measurable X}
+Example score_clt_variance `{lem : ExcludedMiddle} `{ua : Univalence} {X : Type} `{Measurable X}
   `{!IsSigmaAlgebra X} (mu : (X -> HProp) -> ennreal) (p p' : R -> X -> R) (th : R)
   : fisher_info mu p p' th = model_expect mu p th (fun x => score p p' th x * score p p' th x)
   := idpath.
-
-End Classical.

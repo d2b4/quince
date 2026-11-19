@@ -41,22 +41,13 @@ From Quince.MDP Require Import Pmf Mdp BellmanPolicy BellmanOptimal
   BanditLists.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section OptimalSet.
 
-  Context `{Funext} {X : Type} `{Finite X} {A : X -> Type}
-    (t : forall s, A s -> Pmf X) (reward : forall s, A s -> X -> R)
-    (hr0 : forall s a y, 0 ≤ reward s a y) (hr1 : forall s a y, reward s a y ≤ 1)
-    (acts : forall s, list (A s)) (ne : forall s, acts s <> nil)
-    (γ : R) (hγ0 : 0 ≤ γ) (hγ1 : γ < 1) (μ : X -> R) (hμ : forall s, 0 < μ s)
-    (hμ1 : fsum μ = 1) (σ : DecRule (A := A)) (hσ : forall s, InList (σ s) (acts s))
-    (hopt : forall x a, InList a (acts x)
-                        -> act_value t reward γ (ltv t reward σ γ hγ0 hγ1) x a
-                           ≤ ltv t reward σ γ hγ0 hγ1 x).
+  Context `{Funext} {X : Type} `{Finite X} {A : X -> Type} (t : forall s, A s -> Pmf X)
+    (reward : forall s, A s -> X -> R) (hr0 : forall s a y, 0 ≤ reward s a y)
+    (hr1 : forall s a y, reward s a y ≤ 1) (acts : forall s, list (A s))
+    (ne : forall s, acts s <> nil) (γ : R) (hγ0 : 0 ≤ γ) (hγ1 : γ < 1) (μ : X -> R)
+    (hμ : forall s, 0 < μ s) (σ : DecRule (A := A)) (hσ : forall s, InList (σ s) (acts s)).
 
   Local Notation Vσ := (ltv t reward σ γ hγ0 hγ1).
   Local Notation gap := (softmax_gap t reward acts ne γ hγ0 hγ1 μ σ).
@@ -67,10 +58,14 @@ Section OptimalSet.
   (** * 1. The optimal actions and their summed weight *)
 
   (** The indicator of an action attaining [V^σ(x)]. *)
-  Definition opt_act_ind (x : X) (a : A x) : R
+  Definition opt_act_ind `{lem : ExcludedMiddle} `{ua : Univalence} (x : X) (a : A x) : R
     := match Rle_lt_dec (Vσ x) (act_value t reward γ Vσ x a) with inl _ => 1 | inr _ => 0 end.
 
-  Lemma opt_act_ind_cases (x : X) (a : A x) (i : InList a (acts x))
+  Lemma opt_act_ind_cases `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hopt : forall x a, InList a (acts x)
+                        -> act_value t reward γ (ltv t reward σ γ hγ0 hγ1) x a
+                           ≤ ltv t reward σ γ hγ0 hγ1 x)
+      (x : X) (a : A x) (i : InList a (acts x))
     : ((opt_act_ind x a = 1) * (act_value t reward γ Vσ x a = Vσ x))
       + ((opt_act_ind x a = 0) * (act_value t reward γ Vσ x a < Vσ x)).
   Proof.
@@ -80,14 +75,17 @@ Section OptimalSet.
   Qed.
 
   (** The summed weight of the listed optimal actions. *)
-  Definition opt_weight (θ : forall s, A s -> R) (x : X) : R
+  Definition opt_weight `{lem : ExcludedMiddle} `{ua : Univalence}
+      (θ : forall s, A s -> R) (x : X) : R
     := list_sum (list_map (fun a => opt_act_ind x a * softmax_weight acts θ x a) (acts x)).
 
   (** [σ]'s own action is optimal. *)
-  Lemma rule_optimal (x : X) : act_value t reward γ Vσ x (σ x) = Vσ x.
+  Lemma rule_optimal `{lem : ExcludedMiddle} `{ua : Univalence}
+      (x : X) : act_value t reward γ Vσ x (σ x) = Vσ x.
   Proof. exact (ltv_bellman t reward γ hγ0 hγ1 σ x). Qed.
 
-  Lemma opt_act_ind_nonneg (x : X) (a : A x) : 0 ≤ opt_act_ind x a.
+  Lemma opt_act_ind_nonneg `{lem : ExcludedMiddle} `{ua : Univalence}
+      (x : X) (a : A x) : 0 ≤ opt_act_ind x a.
   Proof.
     unfold opt_act_ind. destruct (Rle_lt_dec (Vσ x) (act_value t reward γ Vσ x a)).
     - exact (Rlt_le_incl _ _ Rlt_0_1).
@@ -95,14 +93,18 @@ Section OptimalSet.
   Qed.
 
   (** The summed weight is at least [σ]'s weight. *)
-  Lemma rule_le_opt_weight (θ : forall s, A s -> R) (x : X)
+  Lemma rule_le_opt_weight `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hopt : forall x a, InList a (acts x)
+                        -> act_value t reward γ (ltv t reward σ γ hγ0 hγ1) x a
+                           ≤ ltv t reward σ γ hγ0 hγ1 x)
+      (θ : forall s, A s -> R) (x : X)
     : softmax_weight acts θ x (σ x) ≤ opt_weight θ x.
   Proof.
     unfold opt_weight.
     refine (Rle_trans _ _ _ _ (list_sum_map_inlist_le
                                  (fun a => opt_act_ind x a * softmax_weight acts θ x a) (acts x)
                                  _ (σ x) (hσ x))).
-    - cbv beta. destruct (opt_act_ind_cases x (σ x) (hσ x)) as [[e _] | [_ q]].
+    - cbv beta. destruct (opt_act_ind_cases hopt x (σ x) (hσ x)) as [[e _] | [_ q]].
       + rewrite e. refine (Rle_rewrite_r _ (Rle_refl _)). cring_paths.
       + rewrite (rule_optimal x) in q. destruct (Rlt_not_le _ _ q (Rle_refl _)).
     - intros a _. exact (Rmult_le_pos _ _ (opt_act_ind_nonneg x a) (softmax_nonneg acts ne θ x a)).
@@ -112,21 +114,25 @@ Section OptimalSet.
 
   (** A rule choosing optimal actions has value [V^σ], as [V^σ] is a
       fixed point of its Bellman operator. *)
-  Lemma ltv_optimal_rule (σ' : DecRule (A := A))
+  Lemma ltv_optimal_rule `{lem : ExcludedMiddle} `{ua : Univalence} (σ' : DecRule (A := A))
     (h : forall x, act_value t reward γ Vσ x (σ' x) = Vσ x)
     : ltv t reward σ' γ hγ0 hγ1 = Vσ.
   Proof.
     symmetry. refine (bellman_fixed_unique t reward γ hγ0 hγ1 σ' Vσ (path_forall _ _ h)).
   Qed.
 
-  Lemma softmax_gap_rule (σ' : DecRule (A := A))
+  Lemma softmax_gap_rule `{lem : ExcludedMiddle} `{ua : Univalence} (σ' : DecRule (A := A))
     (h : forall x, act_value t reward γ Vσ x (σ' x) = Vσ x) (θ : forall s, A s -> R)
     : softmax_gap t reward acts ne γ hγ0 hγ1 μ σ' θ = gap θ.
   Proof. unfold softmax_gap. rewrite (ltv_optimal_rule σ' h). reflexivity. Qed.
 
   (** The heaviest optimal listed action carries at least the summed
       weight over the number of listed actions. *)
-  Lemma heaviest_optimal (θ : forall s, A s -> R) (x : X)
+  Lemma heaviest_optimal `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hopt : forall x a, InList a (acts x)
+                        -> act_value t reward γ (ltv t reward σ γ hγ0 hγ1) x a
+                           ≤ ltv t reward σ γ hγ0 hγ1 x)
+      (θ : forall s, A s -> R) (x : X)
     : {a : A x & prod (prod (InList a (acts x)) (act_value t reward γ Vσ x a = Vσ x))
                    (opt_weight θ x ≤ INR (length (acts x)) * softmax_weight acts θ x a)}.
   Proof.
@@ -142,7 +148,7 @@ Section OptimalSet.
       assert (hl : forall a, InList a (acts x)
                              -> opt_act_ind x a * softmax_weight acts θ x a
                                 ≤ softmax_weight acts θ x b).
-      { intros a i. destruct (opt_act_ind_cases x a i) as [[e q] | [e _]]; rewrite e.
+      { intros a i. destruct (opt_act_ind_cases hopt x a i) as [[e q] | [e _]]; rewrite e.
         - pose proof (mb a i (Rle_rewrite_r q^ (Rle_refl _))) as k. cbv beta in k.
           assert (e1 : 1 * softmax_weight acts θ x a = softmax_weight acts θ x a) by cring_paths.
           rewrite e1. linarith.
@@ -154,14 +160,15 @@ Section OptimalSet.
 
   (** * 3. The squared Łojasiewicz inequality for the summed weight *)
 
-  Lemma length_le_total (x : X) : INR (length (acts x)) ≤ Kt.
+  Lemma length_le_total `{lem : ExcludedMiddle} `{ua : Univalence}
+      (x : X) : INR (length (acts x)) ≤ Kt.
   Proof.
     refine (fsum_term_le (fun x => INR (length (acts x))) (fun y => _) x).
     pose proof (list_length_ge_one (acts y) (ne y)). pose proof Rlt_0_1. linarith.
   Qed.
 
   (** At least one listed action in all, as [μ] sums to 1. *)
-  Lemma total_ge_one : 1 ≤ Kt.
+  Lemma total_ge_one `{lem : ExcludedMiddle} `{ua : Univalence} (hμ1 : fsum μ = 1) : 1 ≤ Kt.
   Proof.
     refine (Rle_trans _ _ _ (states_ge_one μ hμ hμ1) (fsum_le _ _ (fun x => _))).
     exact (list_length_ge_one (acts x) (ne x)).
@@ -169,25 +176,30 @@ Section OptimalSet.
 
   (** Mei et al.'s lemma 8, third inequality, for the summed weight,
       with [c / K] for their [c / √(S A)]. *)
-  Theorem gap_sq_le_weight (θ : forall s, A s -> R) (m c : R) (hm : 0 < m) (hc : 0 < c)
+  Theorem gap_sq_le_weight `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hμ1 : fsum μ = 1)
+      (hopt : forall x a, InList a (acts x)
+                        -> act_value t reward γ (ltv t reward σ γ hγ0 hγ1) x a
+                           ≤ ltv t reward σ γ hγ0 hγ1 x)
+      (θ : forall s, A s -> R) (m c : R) (hm : 0 < m) (hc : 0 < c)
     (hμm : forall x, m ≤ μ x) (hpc : forall x, c ≤ opt_weight θ x)
     : (gap θ * ((1 - γ) * (m * (c / Kt)))) * (gap θ * ((1 - γ) * (m * (c / Kt))))
       ≤ n * G θ.
   Proof.
-    pose proof total_ge_one as hK. assert (hK0 : 0 < Kt) by (pose proof Rlt_0_1; linarith).
-    set (σ' := fun x => (heaviest_optimal θ x).1).
+    pose proof (total_ge_one hμ1) as hK. assert (hK0 : 0 < Kt) by (pose proof Rlt_0_1; linarith).
+    set (σ' := fun x => (heaviest_optimal hopt θ x).1).
     assert (ho : forall x, act_value t reward γ Vσ x (σ' x) = Vσ x)
-      by (intros x; exact (snd (fst (heaviest_optimal θ x).2))).
+      by (intros x; exact (snd (fst (heaviest_optimal hopt θ x).2))).
     pose proof (ltv_optimal_rule σ' ho) as eV.
     assert (hσ' : forall s, InList (σ' s) (acts s))
-      by (intros s; exact (fst (fst (heaviest_optimal θ s).2))).
+      by (intros s; exact (fst (fst (heaviest_optimal hopt θ s).2))).
     assert (hopt' : forall x a, InList a (acts x)
                                 -> act_value t reward γ (ltv t reward σ' γ hγ0 hγ1) x a
                                    ≤ ltv t reward σ' γ hγ0 hγ1 x)
       by (rewrite eV; exact hopt).
     assert (hcK : 0 < c / Kt) by exact (Rmult_lt_0_compat _ _ hc (Rinv_pos _ hK0)).
     assert (hpc' : forall x, c / Kt ≤ softmax_weight acts θ x (σ' x)).
-    { intros x. pose proof (snd (heaviest_optimal θ x).2) as k.
+    { intros x. pose proof (snd (heaviest_optimal hopt θ x).2) as k.
       pose proof (length_le_total x) as l.
       pose proof (softmax_nonneg acts ne θ x (σ' x)) as w0.
       pose proof (Rmult_le_compat_r _ _ _ w0 l) as k2.
@@ -195,26 +207,28 @@ Section OptimalSet.
       { pose proof (hpc x). linarith. }
       refine (Rle_rewrite_r _ (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ (Rinv_pos _ hK0)) k3)).
       cfield_paths. repeat split; positivity. }
-    pose proof (gap_sq_le t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ hμ1 σ' hσ' hopt' θ
-                  m (c / Kt) hm hcK hμm hpc') as q.
+    pose proof (gap_sq_le t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ σ' hσ' θ m (c / Kt)
+                  hm hcK hμm hμ1 hopt' hpc') as q.
     rewrite (softmax_gap_rule σ' ho θ) in q. exact q.
   Qed.
 
   (** * 4. Examples *)
 
   (** [σ]'s own action has indicator 1. *)
-  Example opt_act_ind_rule (x : X) : opt_act_ind x (σ x) = 1.
+  Example opt_act_ind_rule `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hopt : forall x a, InList a (acts x)
+                        -> act_value t reward γ (ltv t reward σ γ hγ0 hγ1) x a
+                           ≤ ltv t reward σ γ hγ0 hγ1 x)
+      (x : X) : opt_act_ind x (σ x) = 1.
   Proof.
-    destruct (opt_act_ind_cases x (σ x) (hσ x)) as [[e _] | [_ q]]; [exact e |].
+    destruct (opt_act_ind_cases hopt x (σ x) (hσ x)) as [[e _] | [_ q]]; [exact e |].
     rewrite (rule_optimal x) in q. destruct (Rlt_not_le _ _ q (Rle_refl _)).
   Qed.
 
   (** [σ] itself chooses optimal actions, so its gap is unchanged. *)
-  Example softmax_gap_self (θ : forall s, A s -> R)
+  Example softmax_gap_self `{lem : ExcludedMiddle} `{ua : Univalence} (θ : forall s, A s -> R)
     : softmax_gap t reward acts ne γ hγ0 hγ1 μ σ θ = gap θ.
   Proof. exact (softmax_gap_rule σ rule_optimal θ). Qed.
 
 
 End OptimalSet.
-
-End Classical.

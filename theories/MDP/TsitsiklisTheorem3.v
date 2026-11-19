@@ -150,9 +150,9 @@ Section Theorem3.
     intros z [[[[[[hcz haz] hbz] hbaz] hdz] hFz] hbdz] i.
     exact (contract_cv (fun t i => x t i z) (fun t i => alpha t i z) (fun t i => beta t i z)
              (fun t i => w t i z) (fun t i => Fd t i z) (fun i t t0 => ts_noise_runs alpha beta w i t t0 z)
-             (fun t => vmax_abs n (fun j => x t j z)) rho hr0 hr1 (fun t i => hrec t i z) hFz
-             (fun t c hc0 h => vmax_abs_le n _ c hc0 h) (fun t i => fst (haz t i)) (fun t i => snd (haz t i))
-             hbz hbaz hdz (fun i t0 => idpath) (fun i t0 t => idpath) hcz hbdz i).
+             (fun t => vmax_abs n (fun j => x t j z)) rho hr0 hr1 (fun t i => fst (haz t i)) (fun t i => snd (haz t i))
+             hbz hbaz hdz
+             (fun i t0 => idpath) (fun t i => hrec t i z) hFz (fun t c hc0 h => vmax_abs_le n _ c hc0 h) (fun i t0 t => idpath) hcz hbdz i).
   Qed.
 End Theorem3.
 

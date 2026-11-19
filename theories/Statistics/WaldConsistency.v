@@ -197,8 +197,8 @@ Section Consistency.
       2: exact (tr (inl tt; near)).
       assert (ne : th <> th0).
       { intro e. rewrite e, dist_self in far. linarith. }
-      pose proof (local_sup_negative mu dTh p th0 hpos htot th (dist_self th) (husc th)
-                    (psi th) (hsup th) hid ne F hF) as k.
+      pose proof (local_sup_negative mu dTh p th0 hpos th (dist_self th) (husc th) (psi th)
+                    htot (hsup th) hid ne F hF) as k.
       strip_truncations. destruct k as [n [c [cp neg]]].
       apply tr. exists (inr (th; n; c; (cp, neg))). cbn.
       rewrite dist_self. exact (Rinv_pos _ (INR_S_pos n)). }

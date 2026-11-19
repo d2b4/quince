@@ -41,11 +41,6 @@ From Quince.Probability Require Import FiniteSpace PairHistory.
 From Quince.MDP Require Import HardChainParams HardChainPairs.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** The side conditions of [cfield_paths] here: a small numeral, where
     [4] may read as [2 * 2] and [16] as a product of [2]s, or positive
     by the context. *)
@@ -59,7 +54,8 @@ Local Ltac nonzero := repeat split; apply Rlt_neq;
 (** A count [x ≥ 0] against a threshold [ξ > 0]:
     [exp (-cξ) (1 - x/ξ) ≤ exp (-cx)], for [x ≤ ξ] by monotonicity and
     otherwise because the left side is negative. *)
-Lemma exp_count_lower (c ξ x : R) (hc : 0 ≤ c) (hξ : 0 < ξ) (hx : 0 ≤ x)
+Lemma exp_count_lower `{lem : ExcludedMiddle} `{ua : Univalence}
+    (c ξ x : R) (hc : 0 ≤ c) (hξ : 0 < ξ) (hx : 0 ≤ x)
   : exp (- (c * ξ)) * (1 - x / ξ) ≤ exp (- (c * x)).
 Proof.
   pose proof (exp_pos (- (c * ξ))) as e0. pose proof (exp_pos (- (c * x))) as e1.
@@ -82,7 +78,8 @@ Proof.
 Qed.
 
 (** Summed over the pairs: [Σ_z exp (-c t_z) ≥ exp (-cξ) (N - T/ξ)]. *)
-Lemma fsum_exp_count_lower {Z : Type} `{Finite Z} (x : Z -> R) (c ξ : R) (hc : 0 ≤ c)
+Lemma fsum_exp_count_lower `{lem : ExcludedMiddle} `{ua : Univalence}
+    {Z : Type} `{Finite Z} (x : Z -> R) (c ξ : R) (hc : 0 ≤ c)
   (hξ : 0 < ξ) (hx : forall z, 0 ≤ x z)
   : exp (- (c * ξ)) * (INR (fcard Z) - fsum x / ξ) ≤ fsum (fun z => exp (- (c * x z))).
 Proof.
@@ -100,25 +97,25 @@ Qed.
 
 Section HardBound.
 
-  Context (γ ε : R) (hγ : / 2 ≤ γ) (hγ1 : γ < 1) (hε : 0 < ε)
-    (hεu : 4 * 4 * 4 * 4 * (ε * (1 - γ)) ≤ 1).
+  Context (γ ε : R) (hγ1 : γ < 1) (hε : 0 < ε) (hεu : 4 * 4 * 4 * 4 * (ε * (1 - γ)) ≤ 1).
 
   Local Notation u := (1 - γ).
   Local Notation p0 := (hard_p γ).
   Local Notation α := (hard_alpha γ ε).
 
-  Context {S Ac : Type} `{Finite S} `{Finite Ac} (inhA : merely Ac) `{Funext}
-    (hq0 : 0 ≤ p0) (hq1 : p0 ≤ 1) (hr0 : 0 ≤ p0 + α) (hr1 : p0 + α ≤ 1) (hγ0 : 0 ≤ γ).
+  Context {S Ac : Type} `{Finite S} `{Finite Ac} (inhA : merely Ac) (hγ0 : 0 ≤ γ).
 
   (** An algorithm drawing [t z] times from each of the [N] pairs that is
       within [ε] of every pair's optimal Q-value with probability at
       least [1 - δ] under every model, [0 < δ ≤ 1/2], draws
       [T ≥ N ln (N/(16δ)) / (2048 ε² u³)] times in all. *)
-  Theorem hard_theorem3 (t : S * Ac -> nat) (f : pair_hist t -> S * Ac -> R) (δ : R)
+  Theorem hard_theorem3 `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hγ : / 2 ≤ γ) `{H1 : Funext} (hq0 : 0 ≤ p0) (hq1 : p0 ≤ 1) (hr0 : 0 ≤ p0 + α)
+      (hr1 : p0 + α ≤ 1) (t : S * Ac -> nat) (f : pair_hist t -> S * Ac -> R) (δ : R)
     (hδ0 : 0 < δ) (hδ1 : δ ≤ / 2) (hN : 0 < INR (fcard (S * Ac)))
     (hδ : forall m : S * Ac -> Bool,
         1 - δ ≤ prob (pair_space t p0 (p0 + α) hq0 hq1 hr0 hr1 m)
-                  (all_hit t f (hard_target γ ε hγ1 inhA hq0 hq1 hr0 hr1 hγ0 m) ε))
+                  (all_hit t f (hard_target γ ε hγ1 inhA hγ0 hq0 hq1 hr0 hr1 m) ε))
     : INR (fcard (S * Ac)) * ln (INR (fcard (S * Ac)) / (4 * 4 * δ))
         / (2 * (4 * 4 * 4 * 4 * 4 * (ε * ε * (u * u * u))))
       ≤ fsum (fun z => INR (t z)).
@@ -133,7 +130,7 @@ Section HardBound.
     assert (hc : 0 < c) by (unfold c; linarith).
     (* The sum of the exponentials is at most [8δ]. *)
     assert (s8 : fsum (fun z => exp (- (c * INR (t z)))) ≤ 4 * 2 * δ).
-    { pose proof (hard_lemma17 γ ε hγ hγ1 hε hεu inhA hq0 hq1 hr0 hr1 hγ0 t f δ hδ) as l.
+    { pose proof (hard_lemma17 γ ε hγ1 hε hεu inhA hγ0 hγ hq0 hq1 hr0 hr1 t f δ hδ) as l.
       pose proof (exp_neg_two_le δ (Rlt_le_incl _ _ hδ0) hδ1) as b.
       assert (l' : exp (- (2 * δ))
                    ≤ exp (- fsum (fun z => exp (- (4 * 4 * 4 * 4 * 4 * INR (t z) * K)) / 4))).
@@ -209,8 +206,7 @@ End HardBound.
 (** * 3. Examples *)
 
 (** With no draws the bound reads [exp (-cξ) ≤ exp 0]. *)
-Example exp_count_lower_none (c ξ : R) (hc : 0 ≤ c) (hξ : 0 < ξ)
+Example exp_count_lower_none `{lem : ExcludedMiddle} `{ua : Univalence}
+    (c ξ : R) (hc : 0 ≤ c) (hξ : 0 < ξ)
   : exp (- (c * ξ)) * (1 - 0 / ξ) ≤ exp (- (c * 0)).
 Proof. apply exp_count_lower; [exact hc | exact hξ | linarith]. Qed.
-
-End Classical.

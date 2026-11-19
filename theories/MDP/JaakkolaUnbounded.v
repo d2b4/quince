@@ -127,8 +127,8 @@ Section Unbounded.
   Proof.
     pose proof (tsitsiklis_theorem1_beta P F x alpha beta w Fd g 0 (2 * A) (2 * A) (Rlt_le_incl _ _ hg0) hg1
                   (Rle_refl 0) h2A h2A mx0 ma mb mF mw ha01 hb0 hba ha hce moment_runmax hF0 hrec Cb hC) as hbd.
-    exact (jaakkola_bounded P F x alpha beta w Fd g A hg0 hg1 hA mx0 ma mb mF mw ha01 hb0 hba ha hce hv hF hbd
-             hrec Cb hC).
+    exact (jaakkola_bounded P F x alpha beta w Fd g A hg0 hg1 hA hrec mx0 ma mb mF mw ha01 hb0 hba ha hce hv hF
+             hbd Cb hC).
   Qed.
 
   (** With the tails of [Σ βₜ(i)²] from [N] on bounded almost surely. *)
@@ -140,8 +140,8 @@ Section Unbounded.
     pose proof (tsitsiklis_theorem1_beta_uniform P F x alpha beta w Fd g 0 (2 * A) (2 * A) (Rlt_le_incl _ _ hg0)
                   hg1 (Rle_refl 0) h2A h2A mx0 ma mb mF mw ha01 hb0 hba ha hce moment_runmax hF0 hrec eps N hT)
       as hbd.
-    exact (jaakkola_bounded_uniform P F x alpha beta w Fd g A hg0 hg1 hA mx0 ma mb mF mw ha01 hb0 hba ha hce hv hF
-             hbd hrec eps N hT).
+    exact (jaakkola_bounded_uniform P F x alpha beta w Fd g A hg0 hg1 hA hrec mx0 ma mb mF mw ha01 hb0 hba ha hce hv
+             hF hbd eps N hT).
   Qed.
 End Unbounded.
 
