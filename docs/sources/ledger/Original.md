@@ -1,6 +1,7 @@
 # Original
 
-No upstream proof. `Reals/Axioms.v` follows the shape of Rocq Stdlib's
+No upstream proof. `Reals/Axioms.v` followed, until 2026-11-18 when
+it became a re-export of the Dedekind cuts (`Reals/Dedekind.v`), the shape of Rocq Stdlib's
 `Raxioms.v` (an Archimedean ordered field declared axiomatically) but is
 written fresh against Coq-HoTT, its operations registered as instances
 of the `Hierarchy` classes and, since 2026-10-17, its laws one axiom

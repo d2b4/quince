@@ -38,10 +38,9 @@ SHARDS = 12
 # Axioms that travel together; the summary counts the theorems resting
 # on any member of each group. Names are as Print Assumptions
 # prints them, qualified only as far as the loaded library needs.
+# The reals' ten axioms ("reals", "completeness") left on 2026-11-18,
+# when R became the Dedekind cuts.
 GROUPS = [
-    ("reals", ["Axioms.R", "Axioms.R0", "Axioms.R1", "Axioms.Rplus", "Axioms.Rmult",
-               "Axioms.Ropp", "Axioms.Rinv", "Axioms.Rlt", "Axioms.R_archimedean_field"]),
-    ("completeness", ["Completeness.completeness"]),
     ("funext", ["Overture.Funext", "Overture.isequiv_apD10"]),
     ("univalence", ["Universe.Univalence", "Universe.isequiv_equiv_path",
                     "Universe.Univalence_implies_Funext"]),

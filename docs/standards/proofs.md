@@ -68,34 +68,33 @@ not. `clear` the ones it should not take before calling the tactic, as
 `MDP/SoftmaxTrail`'s `score_fall_le` clears `hμ` (noted 2026-10-21).
 
 **Axioms** are allowed only in files named in the allow-list in
-`scripts/check_standards.py`, today `Reals/Axioms.v` (the type of
-reals, its seven operations and the one structure axiom
-`R_archimedean_field : IsArchimedeanField R`, nine axioms; the laws
-are projections), `Reals/Completeness.v` (the least-upper-bound
-axiom `completeness` in the shape of Stdlib's `Raxioms.completeness`,
-over predicates `R -> HProp` with truncated hypotheses, one axiom;
-added 2026-10-17, so `R` rests on ten axioms). `Analysis/Exp.v` and
+`scripts/check_standards.py`, which is empty since 2026-11-18. Until
+then `Reals/Axioms.v` declared the type of reals, its seven operations
+and the structure axiom `R_archimedean_field : IsArchimedeanField R`,
+and `Reals/Completeness.v` the least-upper-bound axiom `completeness`,
+ten axioms in all (since 2026-10-17); `Analysis/Exp.v` and
 `Analysis/Ln.v` held six more until 2026-10-21, when `exp` and `ln`
-became the series models of `Analysis/ExpModel` and `LnModel`
-(known defect S5-8).
-Adding an axiom anywhere means editing that list and the docstring that
-counts them. Excluded middle is never an axiom: a file that needs it,
-such as the agreement of the constructed reals with `Reals/Axioms`
-(classical, since `IsOrderedField` carries decidable trichotomy),
-takes the kernel's `ExcludedMiddle` as a section hypothesis.
-Decidable trichotomy on the reals implies LPO, a weak form of excluded
-middle. A file over `R` that takes no `ExcludedMiddle` is therefore
-constructive relative to `R`'s structure axiom, not outright, and the
-Dedekind cuts model `R` only under `ExcludedMiddle`
-(`Numbers/CutsField`).
+became the series models of `Analysis/ExpModel` and `LnModel` (known
+defect S5-8). Since the foundation gap "The Dedekind cuts as the reals"
+switched on 2026-11-18, both files re-export `Reals/Dedekind`, where
+`R` is the type of Dedekind cuts and every name they gave is defined.
+Adding an axiom anywhere means editing that list and saying why in the
+file. Excluded middle is never an axiom, never a global instance, and
+never bound across a whole file: a theorem that needs it takes the
+kernel's `ExcludedMiddle` as its own hypothesis, and one that does not,
+does not (`docs/process/decisions.md`, 2026-11-18). Today the reals'
+inverse, their structure `R_archimedean_field` (decidable trichotomy,
+which implies LPO) and `completeness` take it, so nearly every theorem
+over `R` does; the split of `Reals/Dedekind` into a constructive and a
+classical layer is the next step of that gap.
 
 **The assumption audit.** `make verify` runs
 `scripts/check_assumptions.py`, which prints the assumptions of every
 `Theorem` of `theories/` (`audit/dune` generates the audit file in the
 build, so it is never committed) and fails when one rests on a name
 that `audit/allowed-axioms.txt` does not list: an `Admitted` reached,
-or an axiom outside the trust base. The allowlist holds the ten axioms
-of the reals and the kernel's. Adding or retiring an axiom means
+or an axiom outside the trust base. The allowlist holds the kernel's
+axioms (the reals' ten left it on 2026-11-18). Adding or retiring an axiom means
 editing the allowlist as well as the list above. Each run also prints
 how many theorems rest on each axiom group and how many on none. A headline result is stated as a `Theorem`
 so the audit covers it.

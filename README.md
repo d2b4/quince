@@ -33,15 +33,16 @@ versions are pinned in `quince.opam` and `quince.opam.locked`.
 The rules every file follows are in [`docs/standards/`](docs/standards/),
 and `make verify` checks them. Among them:
 
-- Files compile with `-noinit -indices-matter` and import from `HoTT`.
-  From the Rocq standard library they may import only the modules that
-  `scripts/check_standards.py` lists, which support the `ring` and
-  `field` tactics and setoid rewriting.
+- Files compile with `-noinit -indices-matter` and import from `HoTT`,
+  never from the Rocq standard library.
 - Each structure, such as a lattice, a ring or a DCPO, is defined once and
   extends the structures it refines (`docs/standards/hierarchy.md`).
 - A theorem that needs univalence, function extensionality or excluded
-  middle takes it as a hypothesis. Only two files declare axioms, both
-  for the real numbers, in `theories/Reals/`.
+  middle takes it as a hypothesis. No file declares an axiom: the real
+  numbers are the Dedekind cuts (`theories/Reals/Dedekind.v`). Today
+  their inverse, order decision and completeness take excluded middle
+  and univalence, so most theorems over the reals take both; work to
+  take them only where used is under way.
 
 ## How the library is developed
 

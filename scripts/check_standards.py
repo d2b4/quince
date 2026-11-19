@@ -21,11 +21,10 @@ import subprocess
 import sys
 
 MAX_LINES = 250
-# Files allowed to declare axioms (standards: proofs.md, "Axioms").
-AXIOM_FILES = [
-    "theories/Reals/Axioms.v",
-    "theories/Reals/Completeness.v",
-]
+# Files allowed to declare axioms (standards: proofs.md, "Axioms"): none
+# since 2026-11-18, when Reals/Axioms and Reals/Completeness, the reals'
+# ten axioms, became re-exports of the Dedekind cuts (Reals/Dedekind).
+AXIOM_FILES = []
 # License names a file header may declare (standards: licensing.md).
 LICENSE_ALLOWED = r"MIT|CC BY-SA 4\.0|UniMath license|BSD 2-clause|Apache-2\.0"
 # No file imports from Rocq's standard library (standards:

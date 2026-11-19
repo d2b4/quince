@@ -2,4 +2,4 @@
     Layer: Reals.
     License: MIT (this repository's LICENSE). *)
 
-Axiom R : Type.
+Definition R : Type := Unit.

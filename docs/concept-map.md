@@ -240,6 +240,14 @@ notation `ll` building the `IsLp` inline from `islp_two_of_square` and
 `PlancherelLimit` bind both per theorem (all but `PlancherelLimit`'s
 `pair_path`, which takes neither, by the trial) and compile there:
 every file on `Reals/Axioms` now compiles on the cuts.
+Step (17), 2026-11-18: the switch. `Reals/Axioms` and
+`Reals/Completeness` declare nothing and re-export `Reals/Dedekind`;
+the ten `R` entries left `audit/allowed-axioms.txt` and the assumption
+audit's groups, the allow-list of `scripts/check_standards.py` is
+empty, and the 55 names `scripts/duplicate_names.txt` listed for the
+two copies are gone. The whole library (3,295 files) compiles on the
+cuts, and the audit's 4,425 theorems rest only on the kernel's axioms
+(2,655 on excluded middle, 2,821 on univalence).
 Owner request, 2026-11-18 (docs/process/decisions.md, "split the
 reals' structure"): finish the switch first, then split `Reals/Dedekind`
 into a constructive layer (ring, strict order, apartness, Archimedean
@@ -260,18 +268,19 @@ rewrite fixes); counts of theorems taking `ExcludedMiddle` and
 route planned in `docs/plans/`, assessing stable goals first; every
 `Section Classical` block dissolved into per-theorem bindings, file by
 file as the route reaches it; the stale "no `ExcludedMiddle`" rows and
-`README.md` lines 36–39 reworded within the gap's batches. Left: two
-`R`s cannot meet in one file, so the switch moves every file on
-`Reals/Axioms` (about 1,430) at once; the trial compiles all of them
-on the cuts since step (16); a `Hint Resolve` of a lemma that takes the hypotheses becomes
-`Hint Extern ... simple apply` (`auto` drops it otherwise). With the
-switch, every map row's note "no `ExcludedMiddle`" (about fifty, in
+`README.md` lines 36–39 reworded within the gap's batches (the
+README's, in step (17)). Left: the split, then the check, the counts
+and the constructive route; a `Hint Resolve` of a lemma that takes the
+hypotheses becomes `Hint Extern ... simple apply` (`auto` drops it
+otherwise). Since the switch, every map row's note "no `ExcludedMiddle`" (about fifty, in
 sections 2, 4, 5, 6, 14, 15, 23 and 25) is checked against its theorems'
 bindings on the cuts, where `R_archimedean_field` and `Rinv` take
 `ExcludedMiddle`, and each that a decision in `R` makes false is
-reworded, as S25-7's fix did for section 25 (2026-11-18). Done when the audit lists no axiom
-of the reals and the Axioms paragraph of `docs/standards/proofs.md`
-says so.
+reworded, as S25-7's fix did for section 25 (2026-11-18). The audit
+lists no axiom of the reals and the Axioms paragraph of
+`docs/standards/proofs.md` says so since step (17); the gap is done
+when, in addition, the split, the check and the reworded rows have
+landed.
 
 ## Known defects, in the order the process takes them
 

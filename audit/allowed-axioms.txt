@@ -4,17 +4,8 @@
 # an Admitted reached, or an axiom outside this list. Adding or retiring
 # an axiom means editing this list (standards: proofs.md, "Axioms").
 
-# Reals/Axioms and Reals/Completeness: the reals, ten axioms.
-Axioms.R
-Axioms.R0
-Axioms.R1
-Axioms.Rplus
-Axioms.Rmult
-Axioms.Ropp
-Axioms.Rinv
-Axioms.Rlt
-Axioms.R_archimedean_field
-Completeness.completeness
+# The reals' ten axioms (Reals/Axioms, Reals/Completeness) left on
+# 2026-11-18, when R became the Dedekind cuts (Reals/Dedekind).
 
 # The kernel (Coq-HoTT, docs/standards/kernel.md). Funext, Univalence,
 # ExcludedMiddle and PropResizing are the kernel's classes, declared as

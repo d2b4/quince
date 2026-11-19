@@ -23,15 +23,4 @@ In this repository, repeatedly fill gaps in docs/concept-map.md until no gap can
 
 ## Current batch
 
-Foundation gap "The Dedekind cuts as the reals" (concept map, section
-on foundation gaps), step (17): the switch itself, item 4(i) of the
-split request in `docs/process/decisions.md`. State: every file on
-`Reals/Axioms` compiles on the cuts (steps (1)-(16)); `R` is still the
-ten axioms. Files: `theories/Reals/Axioms.v` and
-`theories/Reals/Completeness.v` re-export `Reals/Dedekind` and declare
-no axiom; the ten `R` entries leave `audit/allowed-axioms.txt`, and
-`AXIOM_FILES` in `scripts/check_standards.py` becomes empty, with the
-docs that list them (`docs/standards/proofs.md`, `kernel.md`,
-`licensing.md`) updated. Sources: none new (the HoTT Book, first
-edition, section 11.2, already cited by `Numbers/Cuts`). Why: the
-owner's order puts the switch before the split of `Reals/Dedekind`.
+(none)

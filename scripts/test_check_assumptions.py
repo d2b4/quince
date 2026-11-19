@@ -28,22 +28,17 @@ Theorem
 OUTPUT = """\
 Closed under the global context
 Axioms:
-Axioms.R : Type
-Axioms.R0 : Axioms.R
-Axioms.R1 : Axioms.R
-Axioms.Rplus : forall (_ : Axioms.R) (_ : Axioms.R), Axioms.R
-Axioms.Rmult : forall (_ : Axioms.R) (_ : Axioms.R), Axioms.R
-Axioms.Ropp : forall _ : Axioms.R, Axioms.R
-Axioms.Rinv : forall _ : Axioms.R, Axioms.R
-Axioms.Rlt : forall (_ : Axioms.R) (_ : Axioms.R), Type
-Axioms.R_archimedean_field : OrderedRing.IsArchimedeanField Axioms.R
+Universe.Univalence : Type
+ExcludedMiddle.LEM :
+  forall (_ : ExcludedMiddle.ExcludedMiddle) (P : Type) (_ : Overture.IsHProp P),
+  sum P (forall _ : P, Overture.Empty)
 Overture.isequiv_apD10 :
   forall (_ : Overture.Funext) (A : Type) (P : forall _ : A, Type)
     (f g : forall x : A, P x),
   Overture.IsEquiv Overture.apD10
 Axioms:
 Foo.stuck_lemma : True
-Completeness.completeness : forall _ : Axioms.R, Axioms.R
+ExcludedMiddle.ExcludedMiddle : Type
 """
 
 
@@ -54,12 +49,12 @@ def cases():
     blocks = c.parse_output(OUTPUT)
     yield ("one block per result", len(blocks), 3)
     yield ("an allowed set passes, an Admitted lemma fails",
-           c.check(["A.t", "A.u", "A.v"], blocks, {"Axioms.R", "Completeness.completeness"} | set(c.GROUPS[0][1])
-                   | {"Overture.isequiv_apD10"}),
+           c.check(["A.t", "A.u", "A.v"], blocks, {"Universe.Univalence", "ExcludedMiddle.LEM",
+                                              "ExcludedMiddle.ExcludedMiddle", "Overture.isequiv_apD10"}),
            ["assumptions: A.v rests on Foo.stuck_lemma, which audit/allowed-axioms.txt does not allow"])
     yield ("a summary counts groups, other names and closed theorems",
            c.summary(blocks),
-           ["  reals: 1", "  completeness: 1", "  funext: 1", "  Foo.stuck_lemma: 1", "  none: 1"])
+           ["  funext: 1", "  univalence: 1", "  lem: 2", "  Foo.stuck_lemma: 1", "  none: 1"])
     yield ("the audit file requires each module once",
            c.audit_text([("A.B", ["t", "u"])]).count("From Quince Require A.B."), 1)
     mods = [(f"M{i}", ["t"]) for i in range(25)]
