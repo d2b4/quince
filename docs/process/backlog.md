@@ -666,7 +666,15 @@ maintain status columns. Pitfalls met while proving are in
   `PlancherelDamped`, `PlancherelL2` and `PlancherelLimit` rest on it;
   `GaussL1` and `InversionAE` rest on `ShearedPlaneLimit`. These seven
   keep their sections' anonymous `` `{Univalence} `{ExcludedMiddle} ``
-  until they compile on the cuts. Not tried beyond reading the error.
+  until they compile on the cuts. Step (14) found why the levels cannot
+  meet: on the cuts `Set < R.u0 < R_cut_structure.u774 = R_cut_lt.u0 <
+  Rle.u0` (`Print Universes Subgraph` in a scratch file over the trial),
+  so an `IsLp` whose statement was minimized to `R.u0` never equals one
+  minimized to `u774`. `IsLp` made `#[universes(cumulative)]`
+  (`Measure/LpIntegrable`) gave the same error: those positions are
+  invariant. Next to try: a statement of `islp_lift` (or of
+  `islp_two_of_square`) with those two levels bound explicitly and above
+  `u774`, or the source of `R.u0` in `L2Inner`'s statements.
 - 2026-11-18: `Measure/ShearedPlaneLimit` line 213 fails on the cuts
   (foundation gap "The Dedekind cuts as the reals", step (12)); the
   other files held back by universe pins compile since `bound` and

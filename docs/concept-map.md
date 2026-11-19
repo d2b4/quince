@@ -220,7 +220,9 @@ pending the owner's question on inner sections. The trial compiles the
 pitfall in `tactics-unification.md`). Not yet: `GaussL2`, which a
 universe pin stops as it stops `ShearedPlaneLimit`, the four
 `Plancherel` files on it, and `GaussL1` and `InversionAE` on
-`ShearedPlaneLimit` (backlog).
+`ShearedPlaneLimit` (backlog). Step (14), 2026-11-18: `Reals/Model`
+binds both per theorem, each of its four declarations using both on the
+cuts, and compiles there.
 Owner request, 2026-11-18 (docs/process/decisions.md, "split the
 reals' structure"): finish the switch first, then split `Reals/Dedekind`
 into a constructive layer (ring, strict order, apartness, Archimedean
