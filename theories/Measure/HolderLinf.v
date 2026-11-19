@@ -26,21 +26,17 @@ From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 
 Section HolderLinf.
 
   Context {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
-    (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu}.
+    (mu : (X -> HProp) -> ennreal).
 
   (** * 1. Monotonicity and domination almost everywhere *)
 
-  Theorem integral_mono_ae (f g : X -> R) `{!IsIntegrable mu f} `{!IsIntegrable mu g}
+  Theorem integral_mono_ae `{lem : ExcludedMiddle} `{ua : Univalence} `{IsMeasure0 : !IsMeasure mu}
+      (f g : X -> R) `{!IsIntegrable mu f} `{!IsIntegrable mu g}
     (h : ae mu (fun x => f x ≤ g x))
     : integral mu f ≤ integral mu g.
   Proof.
@@ -56,7 +52,9 @@ Section HolderLinf.
     linarith.
   Qed.
 
-  Lemma integrable_dominated_ae (f g : X -> R) `{!IsMeasurableMap f} `{!IsIntegrable mu g}
+  Lemma integrable_dominated_ae `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu}
+      (f g : X -> R) `{!IsMeasurableMap f} `{!IsIntegrable mu g}
     (h : ae mu (fun x => Rabs (f x) ≤ Rabs (g x)))
     : IsIntegrable mu f.
   Proof.
@@ -65,14 +63,15 @@ Section HolderLinf.
     apply integrable_finite. exact _.
   Qed.
 
-  Example integral_mono_ae_zero : integral mu (fun _ : X => 0) ≤ integral mu (fun _ : X => 0).
+  Example integral_mono_ae_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu}
+      : integral mu (fun _ : X => 0) ≤ integral mu (fun _ : X => 0).
   Proof. exact (integral_mono_ae _ _ (ae_of_all mu _ (fun x => Rle_refl 0))). Qed.
 
   (** * 2. Hölder's inequality for [1] and [∞] *)
 
-  Context (f g : X -> R) `{!IsIntegrable mu f} `{!IsLinf mu g}.
-
-  Lemma holder_one_inf_pointwise
+  Lemma holder_one_inf_pointwise `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu} (f g : X -> R) `{!IsLinf mu g}
     : ae mu (fun x => Rabs (f x * g x) ≤ linf_norm mu g * Rabs (f x)).
   Proof.
     refine (ae_mono mu _ _ _ (linf_ae mu g)). intros x l.
@@ -80,10 +79,12 @@ Section HolderLinf.
     refine (Rle_rewrite_r _ (Rmult_le_compat_l _ _ _ (Rabs_pos (f x)) l)). cring_paths.
   Qed.
 
-  Theorem integrable_mult_linf : IsIntegrable mu (fun x => f x * g x).
+  Theorem integrable_mult_linf `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu} (f g : X -> R) `{!IsIntegrable mu f} `{!IsLinf mu g}
+      : IsIntegrable mu (fun x => f x * g x).
   Proof.
     refine (integrable_dominated_ae _ (fun x => linf_norm mu g * Rabs (f x)) _).
-    refine (ae_mono mu _ _ _ holder_one_inf_pointwise). intros x l.
+    refine (ae_mono mu _ _ _ (holder_one_inf_pointwise f g)). intros x l.
     rewrite (Rabs_pos_eq (linf_norm mu g * _)).
     - refine (Rle_trans _ _ _ (Rle_abs _) _). rewrite Rabs_Rabsolu. exact l.
     - exact (Rmult_le_pos _ _ (linf_norm_nonneg mu g) (Rabs_pos _)).
@@ -91,15 +92,14 @@ Section HolderLinf.
 
   Local Existing Instance integrable_mult_linf.
 
-  Theorem holder_one_inf
+  Theorem holder_one_inf `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu} (f g : X -> R) `{!IsIntegrable mu f} `{!IsLinf mu g}
     : integral mu (fun x => Rabs (f x * g x)) ≤ lp_norm mu 1 f * linf_norm mu g.
   Proof.
     rewrite (lp_norm_one mu f).
     refine (Rle_rewrite_r _ (integral_mono_ae _ (fun x => linf_norm mu g * Rabs (f x))
-                               holder_one_inf_pointwise)).
+                               (holder_one_inf_pointwise f g))).
     rewrite (integral_scal mu _ _). cring_paths.
   Qed.
 
 End HolderLinf.
-
-End Classical.

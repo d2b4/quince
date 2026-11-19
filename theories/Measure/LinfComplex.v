@@ -33,29 +33,27 @@ From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 
 Section ComplexLinf.
 
   Context {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
-    (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu}.
+    (mu : (X -> HProp) -> ennreal).
 
   (** * 1. Complex [L∞] functions *)
 
-  Class IsCLinf (g : X -> C) : Type := {
+  Class IsCLinf `{lem : ExcludedMiddle} `{ua : Univalence} (g : X -> C) : Type := {
     clinf_re :: IsLinf mu (fun x => Re (g x)) ;
     clinf_im :: IsLinf mu (fun x => Im (g x)) }.
 
-  Global Instance ishprop_isclinf (g : X -> C) : IsHProp (IsCLinf g).
+  Global Instance ishprop_isclinf `{lem : ExcludedMiddle} `{ua : Univalence}
+      (g : X -> C) : IsHProp (IsCLinf g).
   Proof. exact (istrunc_equiv_istrunc _ (ltac:(issig) : _ <~> IsCLinf g)). Qed.
 
   (** [|g| ≤ |Re g| + |Im g|], so a bound for each part bounds [|g|]. *)
-  Global Instance islinf_cmod (g : X -> C) `{!IsCLinf g} : IsLinf mu (fun x => Cmod (g x)).
+  Global Instance islinf_cmod `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu}
+      (g : X -> C) `{!IsCLinf g} : IsLinf mu (fun x => Cmod (g x)).
   Proof.
     pose proof (measurable_Cmod_of_parts g) as mc. split; [exact mc |].
     pose proof (linf_bounded mu (f := fun x => Re (g x))) as bf.
@@ -71,7 +69,8 @@ Section ComplexLinf.
 
   (** The converse: measurable parts with [|g|] in [L∞], as in Axler's
       definition, give [IsCLinf]. *)
-  Lemma isclinf_of_cmod (g : X -> C) `{!IsMeasurableMap (fun x => Re (g x))}
+  Lemma isclinf_of_cmod `{lem : ExcludedMiddle} `{ua : Univalence} `{IsMeasure0 : !IsMeasure mu}
+      (g : X -> C) `{!IsMeasurableMap (fun x => Re (g x))}
     `{!IsMeasurableMap (fun x => Im (g x))} `{!IsLinf mu (fun x => Cmod (g x))}
     : IsCLinf g.
   Proof.
@@ -87,18 +86,22 @@ Section ComplexLinf.
   (** * 2. The norm *)
 
   (** Axler's [‖g‖∞], the essential supremum of [|g|]. *)
-  Definition clinf_norm (g : X -> C) `{!IsCLinf g} : R := linf_norm mu (fun x => Cmod (g x)).
+  Definition clinf_norm `{lem : ExcludedMiddle} `{ua : Univalence} `{IsMeasure0 : !IsMeasure mu}
+      (g : X -> C) `{!IsCLinf g} : R := linf_norm mu (fun x => Cmod (g x)).
 
-  Lemma clinf_norm_nonneg (g : X -> C) `{!IsCLinf g} : 0 ≤ clinf_norm g.
+  Lemma clinf_norm_nonneg `{lem : ExcludedMiddle} `{ua : Univalence} `{IsMeasure0 : !IsMeasure mu}
+      (g : X -> C) `{!IsCLinf g} : 0 ≤ clinf_norm g.
   Proof. exact (linf_norm_nonneg mu _). Qed.
 
-  Lemma clinf_ae (g : X -> C) `{!IsCLinf g} : ae mu (fun x => Cmod (g x) ≤ clinf_norm g).
+  Lemma clinf_ae `{lem : ExcludedMiddle} `{ua : Univalence} `{IsMeasure0 : !IsMeasure mu}
+      (g : X -> C) `{!IsCLinf g} : ae mu (fun x => Cmod (g x) ≤ clinf_norm g).
   Proof.
     refine (ae_mono mu _ _ _ (linf_ae mu (fun x => Cmod (g x)))).
     intros x l. rewrite (Rabs_right _ (Cmod_nonneg (g x))) in l. exact l.
   Qed.
 
-  Lemma clinf_norm_le_of_ae (g : X -> C) `{!IsCLinf g} (t : R) (ht : 0 ≤ t)
+  Lemma clinf_norm_le_of_ae `{lem : ExcludedMiddle} `{ua : Univalence} `{IsMeasure0 : !IsMeasure mu}
+      (g : X -> C) `{!IsCLinf g} (t : R) (ht : 0 ≤ t)
     (a : ae mu (fun x => Cmod (g x) ≤ t))
     : clinf_norm g ≤ t.
   Proof.
@@ -106,21 +109,25 @@ Section ComplexLinf.
     intros x l. rewrite (Rabs_right _ (Cmod_nonneg (g x))). exact l.
   Qed.
 
-  Lemma linf_norm_re_le (g : X -> C) `{!IsCLinf g}
+  Lemma linf_norm_re_le `{lem : ExcludedMiddle} `{ua : Univalence} `{IsMeasure0 : !IsMeasure mu}
+      (g : X -> C) `{!IsCLinf g}
     : linf_norm mu (fun x => Re (g x)) ≤ clinf_norm g.
   Proof.
     refine (linf_norm_le_of_ae mu _ _ (clinf_norm_nonneg g) (ae_mono mu _ _ _ (clinf_ae g))).
     intros x l. exact (Rle_trans _ _ _ (Rabs_Re_le (g x)) l).
   Qed.
 
-  Lemma linf_norm_im_le (g : X -> C) `{!IsCLinf g}
+  Lemma linf_norm_im_le `{lem : ExcludedMiddle} `{ua : Univalence} `{IsMeasure0 : !IsMeasure mu}
+      (g : X -> C) `{!IsCLinf g}
     : linf_norm mu (fun x => Im (g x)) ≤ clinf_norm g.
   Proof.
     refine (linf_norm_le_of_ae mu _ _ (clinf_norm_nonneg g) (ae_mono mu _ _ _ (clinf_ae g))).
     intros x l. exact (Rle_trans _ _ _ (Rabs_Im_le (g x)) l).
   Qed.
 
-  Theorem clinf_norm_le_parts (g : X -> C) `{!IsCLinf g}
+  Theorem clinf_norm_le_parts `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu}
+      (g : X -> C) `{!IsCLinf g}
     : clinf_norm g ≤ linf_norm mu (fun x => Re (g x)) + linf_norm mu (fun x => Im (g x)).
   Proof.
     pose proof (linf_norm_nonneg mu (fun x => Re (g x))).
@@ -134,7 +141,9 @@ Section ComplexLinf.
   Qed.
 
   (** [‖g‖∞ < ε] once both parts' norms are below [ε/2]. *)
-  Theorem clinf_norm_lt_of_parts (eps : R) (g : X -> C) `{!IsCLinf g}
+  Theorem clinf_norm_lt_of_parts `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu}
+      (eps : R) (g : X -> C) `{!IsCLinf g}
     (hr : linf_norm mu (fun x => Re (g x)) < eps / 2)
     (hi : linf_norm mu (fun x => Im (g x)) < eps / 2)
     : clinf_norm g < eps.
@@ -151,14 +160,14 @@ End ComplexLinf.
 Section Examples.
 
   Context {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
-    (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu}.
+    (mu : (X -> HProp) -> ennreal).
 
-  Example isclinf_zero : IsCLinf mu (fun _ : X => 0).
+  Example isclinf_zero `{lem : ExcludedMiddle} `{ua : Univalence} `{IsMeasure0 : !IsMeasure mu}
+      : IsCLinf mu (fun _ : X => 0).
   Proof. split; exact _. Qed.
 
-  Example clinf_norm_at (g : X -> C) `{!IsCLinf mu g}
+  Example clinf_norm_at `{lem : ExcludedMiddle} `{ua : Univalence} `{IsMeasure0 : !IsMeasure mu}
+      (g : X -> C) `{!IsCLinf mu g}
     : clinf_norm mu g = linf_norm mu (fun x => Cmod (g x)) := idpath.
 
 End Examples.
-
-End Classical.

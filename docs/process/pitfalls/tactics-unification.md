@@ -250,3 +250,13 @@ is written and when to add one.
   the next explicit argument lands on the instance. Write
   `index_cv hm hlaw j x` (Probability/EtemadiNonneg, 2026-11-19,
   step (50)).
+- "The term "G" has type "X -> R" while it is expected to have type
+  "ExcludedMiddle"" at a caller's `Build_LinfFun mu G iG`: a `Record`
+  declared inside a section with its own binders,
+  ``Record LinfFun `{lem : ExcludedMiddle} `{ua : Univalence} := ...``,
+  gets those parameters explicit in its constructor, both inside the
+  section and after it closes, and an `Arguments` inside the section is
+  lost when it closes. Give `Arguments Build_LinfFun {lem ua} ...` inside
+  the section for its own uses and the full one,
+  `Arguments Build_LinfFun {X H} mu {lem ua} linf_fun linf_fun_islinf.`,
+  after `End` (Measure/LinfSpace, 2026-11-19).
