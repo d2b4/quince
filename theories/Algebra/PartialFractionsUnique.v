@@ -66,9 +66,6 @@ Section Cancel.
           (snd (ismonicdeg_linear_factor a)) IH)).
   Qed.
 
-  Lemma paths_of_minus (x y : P) (h : x - y = 0) : x = y.
-  Proof. exact (group_eq_of_op_inv x y h). Qed.
-
   (** A difference [u - v] of equals is [0]. *)
   Lemma zero_of_paths (x u v : P) (e : u = v) (h : x = u - v) : x = 0.
   Proof. refine (h @ _). rewrite e. cring_paths. Qed.
@@ -100,7 +97,7 @@ Section Cancel.
       { exact ((eval_pfrac_num_root a c cs)^ @ ap (fun t => eval t a) e
                @ eval_pfrac_num_root a c' cs'). }
       destruct hc. apply (ap (cons c)), IH; [exact (ap (fun n => match n with 0 => 0 | S k => k end)%nat hl) |].
-      apply paths_of_minus, (cancel_linear_factor a).
+      apply (group_eq_of_op_inv (op := plus)), (cancel_linear_factor a).
       refine (zero_of_paths _ _ _ e _). cbn [pfrac_num]. cring_paths.
   Qed.
 
@@ -134,7 +131,7 @@ Section Unique.
     { apply (deg_lt_mult_monic (linear_factor a) A1 1 m (ismonicdeg_linear_factor a)).
       exact (transport (fun t => deg_lt t (S m)) eA hA). }
     rewrite eA. refine (_ @ ring_mult_0_l _). apply (ap (fun t => t * _)).
-    apply (IH A1 T hA1), paths_of_minus, (cancel_linear_factor a).
+    apply (IH A1 T hA1), (group_eq_of_op_inv (op := plus)), (cancel_linear_factor a).
     refine (zero_of_paths _ _ _ e _). rewrite eA. cbn [npow]. cring_paths.
   Qed.
 
@@ -182,14 +179,14 @@ Section Unique.
     - destruct hl as [ha hl]. destruct hd as [hA hd], hd' as [hA' hd'].
       cbn [pfrac_den pfrac_sum] in e.
       assert (eA : A = A').
-      { apply paths_of_minus.
+      { apply (group_eq_of_op_inv (op := plus)).
         refine (pfrac_num_zero (pfrac_den l) a (pfrac_den_ne l a ha) m _
           ((Q' - Q) * pfrac_den l + pfrac_sum l As' - pfrac_sum l As)
           (deg_lt_plus _ _ _ hA (deg_lt_neg _ _ hA')) _).
-        apply paths_of_minus. refine (zero_of_paths _ _ _ e _). cring_paths. }
+        apply (group_eq_of_op_inv (op := plus)). refine (zero_of_paths _ _ _ e _). cring_paths. }
       destruct eA.
       assert (e' : Q * pfrac_den l + pfrac_sum l As = Q' * pfrac_den l + pfrac_sum l As').
-      { apply paths_of_minus, (cancel_npow_linear_factor a m).
+      { apply (group_eq_of_op_inv (op := plus)), (cancel_npow_linear_factor a m).
         refine (zero_of_paths _ _ _ e _). cring_paths. }
       destruct (IH hl Q Q' As As' hd hd' e') as [eQ eAs].
       exact (eQ, ap (cons A) eAs).

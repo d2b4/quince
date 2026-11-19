@@ -70,9 +70,6 @@ Section Exists.
     : pfrac_step_const Pd r a = eval r a * / eval Pd a
     := idpath.
 
-  Lemma eval_minus (F G : P) (z : K) : eval (F - G) z = eval F z - eval G z.
-  Proof. rewrite eval_plus. exact (ap (plus _) (ringhom_neg (peval idmap z) G)). Qed.
-
   (** [r = c · P + (x - λ) · s] for [P(λ) ≠ 0]. *)
   Theorem pfrac_step (Pd r : P) (a : K) (hP : eval Pd a <> 0)
     : r = const (pfrac_step_const Pd r a) * Pd + linear_factor a * pfrac_step_rest Pd r a.

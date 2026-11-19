@@ -4,6 +4,10 @@ Open work, dated when added. Remove a line when it lands; do not
 maintain status columns. Pitfalls met while proving are in
 [pitfalls.md](pitfalls.md), not here.
 
+- 2026-11-18: `Analysis/Sequences.nat_add_1` and
+  `Algebra/CauchyTuples.nat_add_one_r` state the same `n + 1 = S n`
+  (`Core.nat_add n 1 = n.+1`), found while fixing S9-15; for the next
+  review of section 5 or 9 to record as a duplicate.
 - 2026-11-18: counts of the split of `Reals/Dedekind` (step (18) of the
   gap "The Dedekind cuts as the reals"), for the owner. Command:
   `make verify` (or `OPAM_SWITCH=$PWD python3 scripts/check_assumptions.py`

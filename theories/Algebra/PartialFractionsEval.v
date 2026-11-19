@@ -60,13 +60,6 @@ Section Degrees.
   Example pfrac_deg_two (a b : R) : pfrac_deg [(a, 2%nat), (b, 3%nat)] = 5%nat
     := idpath.
 
-  Lemma ismonicdeg_mult (F G : P) (m d : nat) (hF : IsMonicDeg F m) (hG : IsMonicDeg G d)
-    : IsMonicDeg (F * G) (Core.nat_add m d).
-  Proof.
-    destruct (pcoeff_mult_top F G m d (snd hF) (snd hG)) as [e h].
-    refine (_, h). rewrite e, (fst hF), (fst hG). exact (monoid_unit_l 1).
-  Qed.
-
   Lemma ismonicdeg_npow_linear_factor (a : R) (m : nat)
     : IsMonicDeg (npow (linear_factor a) m) m.
   Proof.
@@ -78,15 +71,6 @@ Section Degrees.
   Proof.
     induction l as [| [a m] l IH]; [exact ismonicdeg_one |].
     exact (ismonicdeg_mult _ _ m _ (ismonicdeg_npow_linear_factor a m) IH).
-  Qed.
-
-  (** A product with a monic factor of degree [d] adds [d] to a degree bound. *)
-  Lemma deg_lt_mult_monic_r (F G : P) (a d : nat) (hF : deg_lt F a) (hG : IsMonicDeg G d)
-    : deg_lt (F * G) (Core.nat_add a d).
-  Proof.
-    destruct a as [| a].
-    - rewrite (deg_lt_zero_path F hF), ring_mult_0_l. intros k. reflexivity.
-    - exact (snd (pcoeff_mult_top F G a d hF (snd hG))).
   Qed.
 
 End Degrees.
@@ -116,12 +100,6 @@ Section Values.
   Example pfrac_value_one (z a c : K)
     : pfrac_value z [(a, 1%nat)] [[c]] = (c / npow (z - a) 1 + 0) + 0
     := idpath.
-
-  Lemma decfield_inv_npow (x : K) (hx : x <> 0) (k : nat) : / npow x k = npow (/ x) k.
-  Proof.
-    apply decfield_inv_unique. rewrite <- (npow_mult_distrib (IsCommutativeMonoid0 := iscommutativemonoid_mult_iscommutativering)), (decfield_inv_l x hx).
-    exact (npow_one_l k).
-  Qed.
 
   Lemma pfrac_units_eval (z : K) (l : list (K * nat)) (hz : ~ InList z (list_map fst l))
     : pfrac_units (peval idmap z) (fun a => / (z - a)) l.

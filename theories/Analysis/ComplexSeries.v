@@ -23,7 +23,7 @@
 
 From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations RangeSum Power.
+From Quince.Hierarchy Require Import Operations Notations RangeSum Power DecField.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Pow Sum.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences LimitAlgebra Series AbsoluteSeries
@@ -106,9 +106,6 @@ Lemma Cmod_npow (z : C) (n : nat) : Cmod (npow z n) = pow (Cmod z) n.
 Proof. exact (npow_map Cmod Cmod_mult Cmod_1 z n). Qed.
 
 Lemma Cnpow_neq_0 (z : C) (n : z <> 0) (k : nat) : npow z k <> 0.
-Proof.
-  intro e. pose proof (Cmod_npow z k) as M. rewrite e, Cmod_0 in M.
-  pose proof (pow_lt _ k (Cmod_pos z n)) as P. rewrite <- M in P. exact (Rlt_irrefl _ P).
-Qed.
+Proof. exact (npow_nonzero z n k). Qed.
 
 End Classical.

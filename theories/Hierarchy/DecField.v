@@ -2,7 +2,8 @@
     two-sided inverse, the only one: any [z] with [z y = 1] is [/ y].
     So the inverse of a nonzero element is nonzero and inverting twice
     gives it back, a product of nonzero elements is nonzero with the
-    product of their inverses as its inverse, and [u (b / u) = b] with
+    product of their inverses as its inverse, a power of a nonzero
+    element is nonzero with the power of its inverse as its inverse, and [u (b / u) = b] with
     [b / u] the only solution of [u x = b]. With decidable paths, the elements equal to their own
     inverse, those with [y y = 1], are [1] and [-1], since
     [(y + 1)(y - 1) = 0] and a product is zero only if a factor is
@@ -25,7 +26,7 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import Operations Notations Monoid Group Ring Field.
+From Quince.Hierarchy Require Import Operations Notations Monoid Group Ring Field Power.
 Local Open Scope hierarchy_scope.
 
 Section DecFieldInverse.
@@ -85,6 +86,21 @@ Section DecFieldInverse.
 
   Lemma decfield_inv_one : / (1 : A) = 1.
   Proof. exact (decfield_inv_unique one one (monoid_unit_l (op := mult) one)). Qed.
+
+  Lemma npow_nonzero (x : A) (hx : x <> 0) (m : nat) : npow x m <> 0.
+  Proof.
+    induction m as [| m IH]; [exact decfield_nontrivial |].
+    exact (decfield_mult_nonzero x _ hx IH).
+  Qed.
+
+  Lemma decfield_inv_npow (x : A) (hx : x <> 0) (k : nat) : / npow x k = npow (/ x) k.
+  Proof.
+    apply decfield_inv_unique.
+    rewrite <- (npow_mult_distrib
+                  (IsCommutativeMonoid0 := iscommutativemonoid_mult_iscommutativering)),
+      (decfield_inv_l x hx).
+    exact (npow_one_l k).
+  Qed.
 
   Lemma decfield_neg_one_nonzero : (- one : A) <> 0.
   Proof.

@@ -103,9 +103,6 @@ Section Shapes.
 
   Context `{Funext}.
 
-  Lemma eval_npow (F : P) (m : nat) (z : R) : eval (npow F m) z = npow (eval F z) m.
-  Proof. exact (ringhom_npow (peval idmap z) F m). Qed.
-
   (** The numerator at [z] is the polynomial with coefficients [cs] at [z - λ]. *)
   Lemma eval_pfrac_num (a : R) (cs : list R) (z : R)
     : eval (pfrac_num a cs) z = leval idmap (z - a) cs.
@@ -133,12 +130,6 @@ End Shapes.
 Section Nonzero.
 
   Context `{Funext} {K : Type} `{IsDecField K}.
-
-  Lemma npow_nonzero (x : K) (hx : x <> 0) (m : nat) : npow x m <> 0.
-  Proof.
-    induction m as [| m IH]; [exact decfield_nontrivial |].
-    exact (decfield_mult_nonzero x _ hx IH).
-  Qed.
 
   (** The denominator does not vanish off its roots. *)
   Lemma pfrac_den_ne (l : list (K * nat)) (z : K) (hz : ~ InList z (list_map fst l))

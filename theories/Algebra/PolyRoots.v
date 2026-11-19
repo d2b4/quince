@@ -29,7 +29,7 @@
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core
   Colimits.Quotient.
 From Quince.Hierarchy Require Import List Operations Notations Monoid Group
-  Ring Field CRingNormal CRingTactic.
+  Ring Field Power CRingNormal CRingTactic.
 From Quince.Algebra Require Import RingHom Module PolyList Polynomial PolyRing
   PolyDegree PolyDivision PolyEval.
 From Quince.Combinatorics Require Import ListNoDup.
@@ -60,6 +60,12 @@ Section Factor.
 
   Lemma eval_const (c x : R) : eval (const c) x = c.
   Proof. exact (peval_const idmap x c). Qed.
+
+  Lemma eval_minus (F G : P) (z : R) : eval (F - G) z = eval F z - eval G z.
+  Proof. rewrite eval_plus. exact (ap (plus _) (ringhom_neg (peval idmap z) G)). Qed.
+
+  Lemma eval_npow (F : P) (m : nat) (z : R) : eval (npow F m) z = npow (eval F z) m.
+  Proof. exact (ringhom_npow (peval idmap z) F m). Qed.
 
   (** The constant coefficient is the value at [0]. *)
   Lemma pcoeff_zero_eval (F : P) : pcoeff F 0 = eval F 0.

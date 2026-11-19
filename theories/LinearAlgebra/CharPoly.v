@@ -85,8 +85,8 @@ Section CharPoly.
   Proof.
     unfold charpoly. refine (det_map (fun F => eval F t) (charmatrix A) @ _).
     apply ap. funext i j. unfold charmatrix.
-    rewrite eval_plus, eval_mult, eval_kronecker, eval_var.
-    exact (ap (plus _) (ringhom_neg (peval idmap t) _ @ ap neg (eval_const _ _))).
+    rewrite eval_minus, eval_mult, eval_kronecker, eval_var, eval_const.
+    reflexivity.
   Qed.
 
   Theorem charpoly_coeff_zero {n : nat} (A : matrix (R := R) n n)

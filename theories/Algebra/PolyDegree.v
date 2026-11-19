@@ -8,7 +8,8 @@
     [Q] below [d + 1], then [P Q] has degree below [m + d + 1] and its
     coefficient at [m + d] is the product of the top coefficients;
     for [Q] monic of degree [d], with top coefficient one, it is that
-    of [P].
+    of [P], and a product of monic polynomials is monic of the summed
+    degree.
 
     Original. Mathlib's [Polynomial.degree_lt_iff_coeff_zero],
     [Polynomial.Monic], [Polynomial.coeff_mul_degree_add_degree] and
@@ -126,6 +127,25 @@ Section PolyDegree.
   Proof.
     refine (fst (pcoeff_mult_top F G m d hF (snd hG)) @ _).
     rewrite (fst hG). exact (monoid_unit_r _).
+  Qed.
+
+  (** A product of monic polynomials is monic, of the summed degree. *)
+  Lemma ismonicdeg_mult `{Funext} (F G : P) (m d : nat) (hF : IsMonicDeg F m)
+    (hG : IsMonicDeg G d)
+    : IsMonicDeg (F * G) (Core.nat_add m d).
+  Proof.
+    destruct (pcoeff_mult_top F G m d (snd hF) (snd hG)) as [e h].
+    refine (_, h). rewrite e, (fst hF), (fst hG). exact (monoid_unit_l 1).
+  Qed.
+
+  (** A product with a monic factor of degree [d] adds [d] to a degree bound. *)
+  Lemma deg_lt_mult_monic_r `{Funext} (F G : P) (a d : nat) (hF : deg_lt F a)
+    (hG : IsMonicDeg G d)
+    : deg_lt (F * G) (Core.nat_add a d).
+  Proof.
+    destruct a as [| a].
+    - rewrite (deg_lt_zero_path F hF), ring_mult_0_l. intros k. reflexivity.
+    - exact (snd (pcoeff_mult_top F G a d hF (snd hG))).
   Qed.
 
 End PolyDegree.
