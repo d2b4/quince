@@ -48,27 +48,22 @@ From Quince.Statistics Require Import CharacteristicFunction CharFnContinuity Tr
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 
 (** * 1. Tightness *)
 
 (** One [M] puts less than [ε] beyond [M] under every [Q n]. *)
-Definition tight (Q : nat -> (R -> HProp) -> R) : Type
+Definition tight `{lem : ExcludedMiddle} `{ua : Univalence} (Q : nat -> (R -> HProp) -> R) : Type
   := forall eps, 0 < eps -> merely {M : R & forall n, Q n (level_gt (fun x => Rabs x) M) < eps}.
 
 Section Tight.
 
-  Context (Q : nat -> (R -> HProp) -> R)
-    `{forall n, IsProbabilityMeasure (Q n)}.
+  Context (Q : nat -> (R -> HProp) -> R).
 
   (** A larger [M] leaves less beyond it. *)
-  Lemma tail_mono (n : nat) (M M' : R) (hM : M ≤ M')
+  Lemma tail_mono `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : forall n, IsProbabilityMeasure (Q n)} (n : nat) (M M' : R) (hM : M ≤ M')
     : Q n (level_gt (fun x => Rabs x) M') ≤ Q n (level_gt (fun x => Rabs x) M).
   Proof.
     refine (measure_mono (Q n) _ _ (measurable_abs_gt idmap _ M') (measurable_abs_gt idmap _ M) _).
@@ -77,7 +72,8 @@ Section Tight.
 
   (** * 2. Finitely many measures *)
 
-  Lemma tail_small_finite (eps : R) (he : 0 < eps)
+  Lemma tail_small_finite `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : forall n, IsProbabilityMeasure (Q n)} (eps : R) (he : 0 < eps)
     : forall K : nat,
       merely {M : R & forall k, (k.+1 <= K)%nat -> Q k (level_gt (fun x => Rabs x) M) < eps}.
   Proof.
@@ -94,7 +90,8 @@ Section Tight.
 
   (** * 3. Tightness from characteristic functions *)
 
-  Lemma one_minus_re_char_fn_bound (P : (R -> HProp) -> R) `{!IsProbabilityMeasure P} (t : R)
+  Lemma one_minus_re_char_fn_bound `{lem : ExcludedMiddle} `{ua : Univalence}
+      (P : (R -> HProp) -> R) `{!IsProbabilityMeasure P} (t : R)
     : Rabs (1 - Re (char_fn P t)) ≤ 2.
   Proof.
     pose proof (Rle_trans _ _ _ (Rabs_Re_le _) (char_fn_bound P t)) as k.
@@ -102,14 +99,16 @@ Section Tight.
     assert (two : (1 : R) + 1 = 2) by cring_paths. linarith.
   Qed.
 
-  Lemma continuity_one_minus_re (P : (R -> HProp) -> R) `{!IsProbabilityMeasure P} (t : R)
+  Lemma continuity_one_minus_re `{lem : ExcludedMiddle} `{ua : Univalence}
+      (P : (R -> HProp) -> R) `{!IsProbabilityMeasure P} (t : R)
     : continuity_pt (fun s => 1 - Re (char_fn P s)) t.
   Proof.
     exact (continuity_pt_minus (fun _ => 1) _ t (continuity_pt_const 1 t)
              (char_fn_re_continuous P t)).
   Qed.
 
-  Theorem tight_of_char_fn `{HasTrChoice 0 nat} (Q0 : (R -> HProp) -> R)
+  Theorem tight_of_char_fn `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : forall n, IsProbabilityMeasure (Q n)} `{HasTrChoice 0 nat} (Q0 : (R -> HProp) -> R)
     `{!IsProbabilityMeasure Q0}
     (hc : forall t, Un_cv (fun n => Re (char_fn (Q n) t)) (Re (char_fn Q0 t)))
     : tight Q.
@@ -179,12 +178,10 @@ End Tight.
 (** * 4. Examples *)
 
 (** A single probability measure, repeated, is tight. *)
-Example tight_const (P : (R -> HProp) -> R)
+Example tight_const `{lem : ExcludedMiddle} `{ua : Univalence} (P : (R -> HProp) -> R)
   `{!IsProbabilityMeasure P}
   : tight (fun _ => P).
 Proof.
   intros eps he. refine (Trunc_functor (-1) _ (tail_small P eps he)).
   intros [M [_ hM]]. exact (M; fun _ => hM).
 Qed.
-
-End Classical.

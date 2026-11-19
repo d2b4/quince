@@ -229,11 +229,11 @@ Section FLaw.
     assert (mXp : IsMeasurableMap (fun p : R * R => gamma_dens a1 b1 ha1 (fst p * snd p)))
       by exact (measurable_compose (fun p : R * R => fst p * snd p) (gamma_dens a1 b1 ha1)
                   (IsMeasurableMap1 := measurable_gamma_dens a1 b1 ha1)).
-    exact (quotient_density P X Y hi (gamma_dens a1 b1 ha1) (gamma_dens a2 b2 ha2)
-             (IsMeasurableMap2 := measurable_gamma_dens a1 b1 ha1)
-             (IsMeasurableMap3 := measurable_gamma_dens a2 b2 ha2) mXp
+    exact (quotient_density P X Y (gamma_dens a1 b1 ha1) (gamma_dens a2 b2 ha2)
              (gamma_dens_nonneg a1 b1 ha1 hb1) (gamma_dens_nonneg a2 b2 ha2 hb2)
-             (gamma_dens_nonpos a2 b2 ha2 hb2) lX lY _
+             (gamma_dens_nonpos a2 b2 ha2 hb2) hi
+             (IsMeasurableMap2 := measurable_gamma_dens a1 b1 ha1)
+             (IsMeasurableMap3 := measurable_gamma_dens a2 b2 ha2) mXp lX lY _
              (gamma_ratio_quot a1 b1 a2 b2 ha1 ha2 ha hb1 hb2) B mB).
   Qed.
 

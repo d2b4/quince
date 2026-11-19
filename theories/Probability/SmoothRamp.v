@@ -39,14 +39,10 @@ From Quince.Probability Require Import Ramp.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The ramp's increments *)
 
-Lemma ramp_dist (a b x y : R) (hab : a < b) : Rdist (ramp a b y) (ramp a b x) ≤ / (b - a) * Rdist y x.
+Lemma ramp_dist `{lem : ExcludedMiddle} `{ua : Univalence}
+    (a b x y : R) (hab : a < b) : Rdist (ramp a b y) (ramp a b x) ≤ / (b - a) * Rdist y x.
 Proof.
   refine (Rle_trans _ _ _ (clamp_dist 0 1 _ _) _).
   rewrite Rdist_mult_l.
@@ -59,24 +55,27 @@ Qed.
 
 (** * 2. The smooth ramp and its derivative *)
 
-Definition smooth_ramp (a b x : R) : R := ramp a b x * ramp a b x * (3 - 2 * ramp a b x).
+Definition smooth_ramp `{lem : ExcludedMiddle} `{ua : Univalence}
+    (a b x : R) : R := ramp a b x * ramp a b x * (3 - 2 * ramp a b x).
 
-Definition smooth_ramp_deriv (a b x : R) : R := - (6 * ramp a b x * (1 - ramp a b x)) / (b - a).
+Definition smooth_ramp_deriv `{lem : ExcludedMiddle} `{ua : Univalence}
+    (a b x : R) : R := - (6 * ramp a b x * (1 - ramp a b x)) / (b - a).
 
 Section SmoothRamp.
 
   Context (a b : R) (hab : a < b).
 
-  Let hinv : 0 < / (b - a).
+  Let hinv `{lem : ExcludedMiddle} `{ua : Univalence} : 0 < / (b - a).
   Proof. apply Rinv_pos. linarith. Qed.
 
-  Let hba : / (b - a) * (b - a) = 1.
+  Let hba `{lem : ExcludedMiddle} `{ua : Univalence} : / (b - a) * (b - a) = 1.
   Proof.
     apply Rinv_l_left. intro p. assert (q : 0 < b - a) by linarith. rewrite p in q.
     exact (Rlt_irrefl _ q).
   Qed.
 
-  Lemma ramp_mid (y : R) (h1 : a ≤ y) (h2 : y ≤ b) : ramp a b y = / (b - a) * (b - y).
+  Lemma ramp_mid `{lem : ExcludedMiddle} `{ua : Univalence}
+      (y : R) (h1 : a ≤ y) (h2 : y ≤ b) : ramp a b y = / (b - a) * (b - y).
   Proof.
     apply clamp_id.
     - assert (e : / (b - a) * 0 = 0) by cring_paths. rewrite <- e.
@@ -84,7 +83,7 @@ Section SmoothRamp.
     - rewrite <- hba. apply (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ hinv)). linarith.
   Qed.
 
-  Lemma smooth_ramp_left_deriv (x : R) (hx : x < a)
+  Lemma smooth_ramp_left_deriv `{lem : ExcludedMiddle} `{ua : Univalence} (x : R) (hx : x < a)
     : derivable_pt_lim (smooth_ramp a b) x (smooth_ramp_deriv a b x).
   Proof.
     assert (e : smooth_ramp_deriv a b x = 0).
@@ -96,7 +95,7 @@ Section SmoothRamp.
     reflexivity.
   Qed.
 
-  Lemma smooth_ramp_right_deriv (x : R) (hx : b < x)
+  Lemma smooth_ramp_right_deriv `{lem : ExcludedMiddle} `{ua : Univalence} (x : R) (hx : b < x)
     : derivable_pt_lim (smooth_ramp a b) x (smooth_ramp_deriv a b x).
   Proof.
     assert (e : smooth_ramp_deriv a b x = 0).
@@ -108,7 +107,8 @@ Section SmoothRamp.
     reflexivity.
   Qed.
 
-  Lemma smooth_ramp_mid_deriv (x : R) (h1 : a < x) (h2 : x < b)
+  Lemma smooth_ramp_mid_deriv `{lem : ExcludedMiddle} `{ua : Univalence}
+      (x : R) (h1 : a < x) (h2 : x < b)
     : derivable_pt_lim (smooth_ramp a b) x (smooth_ramp_deriv a b x).
   Proof.
     pose (u := fun y => / (b - a) * (b - y)).
@@ -132,7 +132,7 @@ Section SmoothRamp.
       unfold u. cfield_paths. apply Rlt_neq; linarith.
   Qed.
 
-  Let glue_bound (t c k : R) (h0 : 0 ≤ t) (ht : t ≤ Rabs (/ (b - a) * k)) (hc0 : 0 ≤ c) (hc : c ≤ 3)
+  Let glue_bound `{lem : ExcludedMiddle} `{ua : Univalence} (t c k : R) (h0 : 0 ≤ t) (ht : t ≤ Rabs (/ (b - a) * k)) (hc0 : 0 ≤ c) (hc : c ≤ 3)
     : t * t * c ≤ 3 * (/ (b - a) * / (b - a)) * (k * k).
   Proof.
     pose proof (sqr_le_of_abs _ _ h0 ht) as s.
@@ -143,7 +143,7 @@ Section SmoothRamp.
     rewrite e. apply Rmult_le_compat_r; [linarith | exact s].
   Qed.
 
-  Let ramp_step (x k : R) : Rdist (ramp a b (x + k)) (ramp a b x) ≤ Rabs (/ (b - a) * k).
+  Let ramp_step `{lem : ExcludedMiddle} `{ua : Univalence} (x k : R) : Rdist (ramp a b (x + k)) (ramp a b x) ≤ Rabs (/ (b - a) * k).
   Proof.
     refine (Rle_trans _ _ _ (ramp_dist a b x (x + k) hab) _).
     rewrite Rabs_mult, (Rabs_right _ (Rlt_le_incl _ _ hinv)).
@@ -151,7 +151,8 @@ Section SmoothRamp.
   Qed.
 
   (** At [a] the ramp is [1], where the cubic's derivative vanishes. *)
-  Lemma smooth_ramp_a_deriv : derivable_pt_lim (smooth_ramp a b) a (smooth_ramp_deriv a b a).
+  Lemma smooth_ramp_a_deriv `{lem : ExcludedMiddle} `{ua : Univalence}
+      : derivable_pt_lim (smooth_ramp a b) a (smooth_ramp_deriv a b a).
   Proof.
     pose proof (ramp_left a b hab a (Rle_refl a)) as ra.
     assert (e : smooth_ramp_deriv a b a = 0) by (unfold smooth_ramp_deriv; rewrite ra; cring_paths).
@@ -176,7 +177,8 @@ Section SmoothRamp.
   Qed.
 
   (** At [b] the ramp is [0], where the cubic's derivative vanishes. *)
-  Lemma smooth_ramp_b_deriv : derivable_pt_lim (smooth_ramp a b) b (smooth_ramp_deriv a b b).
+  Lemma smooth_ramp_b_deriv `{lem : ExcludedMiddle} `{ua : Univalence}
+      : derivable_pt_lim (smooth_ramp a b) b (smooth_ramp_deriv a b b).
   Proof.
     pose proof (ramp_right a b hab b (Rle_refl b)) as rb.
     assert (e : smooth_ramp_deriv a b b = 0) by (unfold smooth_ramp_deriv; rewrite rb; cring_paths).
@@ -198,7 +200,7 @@ Section SmoothRamp.
       apply glue_bound; linarith.
   Qed.
 
-  Theorem derivable_smooth_ramp (x : R)
+  Theorem derivable_smooth_ramp `{lem : ExcludedMiddle} `{ua : Univalence} (x : R)
     : derivable_pt_lim (smooth_ramp a b) x (smooth_ramp_deriv a b x).
   Proof.
     destruct (Rle_lt_dec a x) as [h1 | h1]; [| exact (smooth_ramp_left_deriv x h1)].
@@ -209,12 +211,14 @@ Section SmoothRamp.
     rewrite (Rle_antisym _ _ h4 h3). exact smooth_ramp_b_deriv.
   Qed.
 
-  Lemma continuity_pt_smooth_ramp (x : R) : continuity_pt (smooth_ramp a b) x.
+  Lemma continuity_pt_smooth_ramp `{lem : ExcludedMiddle} `{ua : Univalence}
+      (x : R) : continuity_pt (smooth_ramp a b) x.
   Proof. exact (derivable_continuous_pt _ x _ (derivable_smooth_ramp x)). Qed.
 
   (** * 3. Bounds and the indicator sandwich *)
 
-  Lemma smooth_ramp_deriv_bound (x : R) : Rabs (smooth_ramp_deriv a b x) ≤ 6 * / (b - a).
+  Lemma smooth_ramp_deriv_bound `{lem : ExcludedMiddle} `{ua : Univalence}
+      (x : R) : Rabs (smooth_ramp_deriv a b x) ≤ 6 * / (b - a).
   Proof.
     pose proof (ramp_nonneg a b x). pose proof (ramp_le_one a b x).
     set (r := ramp a b x) in *.
@@ -230,21 +234,25 @@ Section SmoothRamp.
     pose proof (Rmult_le_compat_l _ _ _ c q) as w. rewrite <- e1 in w. exact w.
   Qed.
 
-  Lemma smooth_ramp_left (x : R) (hx : x ≤ a) : smooth_ramp a b x = 1.
+  Lemma smooth_ramp_left `{lem : ExcludedMiddle} `{ua : Univalence}
+      (x : R) (hx : x ≤ a) : smooth_ramp a b x = 1.
   Proof. unfold smooth_ramp. rewrite (ramp_left a b hab x hx). cring_paths. Qed.
 
-  Lemma smooth_ramp_right (x : R) (hx : b ≤ x) : smooth_ramp a b x = 0.
+  Lemma smooth_ramp_right `{lem : ExcludedMiddle} `{ua : Univalence}
+      (x : R) (hx : b ≤ x) : smooth_ramp a b x = 0.
   Proof. unfold smooth_ramp. rewrite (ramp_right a b hab x hx). cring_paths. Qed.
 
 End SmoothRamp.
 
-Lemma smooth_ramp_nonneg (a b x : R) : 0 ≤ smooth_ramp a b x.
+Lemma smooth_ramp_nonneg `{lem : ExcludedMiddle} `{ua : Univalence}
+    (a b x : R) : 0 ≤ smooth_ramp a b x.
 Proof.
   pose proof (ramp_nonneg a b x). pose proof (ramp_le_one a b x). unfold smooth_ramp.
   refine (Rmult_le_pos _ _ (Rmult_le_pos _ _ _ _) _); linarith.
 Qed.
 
-Lemma smooth_ramp_le_one (a b x : R) : smooth_ramp a b x ≤ 1.
+Lemma smooth_ramp_le_one `{lem : ExcludedMiddle} `{ua : Univalence}
+    (a b x : R) : smooth_ramp a b x ≤ 1.
 Proof.
   pose proof (ramp_nonneg a b x). pose proof (ramp_le_one a b x).
   set (r := ramp a b x) in *.
@@ -255,21 +263,24 @@ Proof.
   rewrite e. linarith.
 Qed.
 
-Lemma smooth_ramp_abs (a b x : R) : Rabs (smooth_ramp a b x) ≤ 1.
+Lemma smooth_ramp_abs `{lem : ExcludedMiddle} `{ua : Univalence}
+    (a b x : R) : Rabs (smooth_ramp a b x) ≤ 1.
 Proof. rewrite (Rabs_right _ (smooth_ramp_nonneg a b x)). exact (smooth_ramp_le_one a b x). Qed.
 
 Section Indicators.
 
   Context (a b : R) (hab : a < b).
 
-  Lemma rind_le_smooth_ramp (x : R) : rind (ray_le a) x ≤ smooth_ramp a b x.
+  Lemma rind_le_smooth_ramp `{lem : ExcludedMiddle} `{ua : Univalence}
+      (x : R) : rind (ray_le a) x ≤ smooth_ramp a b x.
   Proof.
     destruct (Rle_lt_dec x a) as [h | h].
     - rewrite (rind_in _ x h), (smooth_ramp_left a b hab x h). exact (Rle_refl 1).
     - rewrite (rind_out _ x (fun k => Rlt_not_le _ _ h k)). exact (smooth_ramp_nonneg a b x).
   Qed.
 
-  Lemma smooth_ramp_le_rind (x : R) : smooth_ramp a b x ≤ rind (ray_le b) x.
+  Lemma smooth_ramp_le_rind `{lem : ExcludedMiddle} `{ua : Univalence}
+      (x : R) : smooth_ramp a b x ≤ rind (ray_le b) x.
   Proof.
     destruct (Rle_lt_dec x b) as [h | h].
     - rewrite (rind_in _ x h). exact (smooth_ramp_le_one a b x).
@@ -280,7 +291,7 @@ End Indicators.
 
 (** * 4. Examples *)
 
-Example smooth_ramp_mid_value : smooth_ramp 0 2 1 = / 2.
+Example smooth_ramp_mid_value `{lem : ExcludedMiddle} `{ua : Univalence} : smooth_ramp 0 2 1 = / 2.
 Proof.
   assert (r : ramp 0 2 1 = / 2).
   { refine (ramp_mid 0 2 _ 1 _ _ @ _). 1-3: linarith.
@@ -288,10 +299,9 @@ Proof.
   unfold smooth_ramp. rewrite r. cfield_paths. repeat split; apply Rlt_neq; linarith.
 Qed.
 
-Example smooth_ramp_deriv_at_left : smooth_ramp_deriv 0 1 (- (1 : R)) = 0.
+Example smooth_ramp_deriv_at_left `{lem : ExcludedMiddle} `{ua : Univalence}
+    : smooth_ramp_deriv 0 1 (- (1 : R)) = 0.
 Proof.
   unfold smooth_ramp_deriv. rewrite (ramp_left 0 1 Rlt_0_1 (- (1 : R)) ltac:(linarith)).
   cring_paths.
 Qed.
-
-End Classical.

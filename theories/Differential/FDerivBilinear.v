@@ -37,11 +37,6 @@ From Quince.Differential Require Import FDeriv FDerivChain.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Lemma bilinear_remainder_step {G : Type} `{Plus G, Zero G, Neg G} `{!IsAbGroup (A := G) plus 0 neg}
   (a b c d : G) : (a + b + (c + d)) - a - (b + c) = d.
 Proof.
@@ -54,13 +49,14 @@ Qed.
 
 Section Pairs.
 
-  Context {D E F : Type} `{Plus D, Zero D, Neg D, Scalar R D} `{Plus E, Zero E, Neg E, Scalar R E}
-    `{Plus F, Zero F, Neg F, Scalar R F} (nD : D -> R) (nE : E -> R) (nF : F -> R)
-    `{!IsNormed D nD} `{!IsNormed E nE} `{!IsNormed F nF}.
+  Context {D E F : Type} `{Plus D} `{Zero D} `{Neg D} `{Scalar R D} `{Plus E} `{Zero E} `{Neg E}
+    `{Scalar R E} `{Plus F} `{Zero F} `{Neg F} `{Scalar R F} (nD : D -> R) (nE : E -> R)
+    (nF : F -> R).
 
   (** * 1. Pairs *)
 
-  Theorem fderiv_pair (f : D -> E) (g : D -> F) (x : D) (L : D -> E) (M : D -> F)
+  Theorem fderiv_pair `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsNormed0 : !IsNormed D nD} (f : D -> E) (g : D -> F) (x : D) (L : D -> E) (M : D -> F)
     (hf : HasFDerivAt nD nE f x L) (hg : HasFDerivAt nD nF g x M)
     : HasFDerivAt nD (prod_norm nE nF) (fun y => (f y, g y)) x (fun v => (L v, M v)).
   Proof.
@@ -78,15 +74,15 @@ End Pairs.
 
 Section Bilinear.
 
-  Context {E F G : Type} `{Plus E, Zero E, Neg E, Scalar R E} `{Plus F, Zero F, Neg F, Scalar R F}
-    `{Plus G, Zero G, Neg G, Scalar R G} (nE : E -> R) (nF : F -> R) (nG : G -> R)
-    `{!IsNormed E nE} `{!IsNormed F nF} `{!IsNormed G nG}
-    (B : E -> F -> G) `{!IsBilinear (R := R) B}
+  Context {E F G : Type} `{Plus E} `{Zero E} `{Neg E} `{Scalar R E} `{Plus F} `{Zero F} `{Neg F}
+    `{Scalar R F} `{Plus G} `{Zero G} `{Neg G} `{Scalar R G} (nE : E -> R) (nF : F -> R)
+    (nG : G -> R) (B : E -> F -> G) `{!IsBilinear (R := R) B}
     (bB : merely {c : R & prod (0 ≤ c) (forall u w, nG (B u w) ≤ c * (nE u * nF w))}).
 
   (** * 2. Bounded bilinear maps are bounded in each argument *)
 
-  Lemma isboundedlinear_bilinear_r (u : E) : IsBoundedLinear (K := R) nF nG (B u).
+  Lemma isboundedlinear_bilinear_r `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsNormed0 : !IsNormed E nE} (u : E) : IsBoundedLinear (K := R) nF nG (B u).
   Proof.
     refine (Build_IsBoundedLinear _ _ _ _ _ _ _ _ _ _ _ _).
     refine (Trunc_functor (-1) _ bB). intros [c [pc hc]].
@@ -94,7 +90,8 @@ Section Bilinear.
     refine (Rle_rewrite_r _ (hc u w)). cring_paths.
   Qed.
 
-  Lemma isboundedlinear_bilinear_l (w : F) : IsBoundedLinear (K := R) nE nG (fun u => B u w).
+  Lemma isboundedlinear_bilinear_l `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsNormed1 : !IsNormed F nF} (w : F) : IsBoundedLinear (K := R) nE nG (fun u => B u w).
   Proof.
     refine (Build_IsBoundedLinear _ _ _ _ _ _ _ _ _ _ _ _).
     refine (Trunc_functor (-1) _ bB). intros [c [pc hc]].
@@ -104,7 +101,8 @@ Section Bilinear.
 
   (** * 3. The derivative of a bilinear map *)
 
-  Lemma fremainder_bilinear (p h : E * F)
+  Lemma fremainder_bilinear `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsNormed2 : !IsNormed G nG} (p h : E * F)
     : fremainder (fun q : E * F => B (fst q) (snd q)) p
         (fun q => B (fst p) (snd q) + B (fst q) (snd p)) h
       = B (fst h) (snd h).
@@ -116,7 +114,9 @@ Section Bilinear.
     exact (bilinear_remainder_step _ _ _ _).
   Qed.
 
-  Lemma isboundedlinear_bilinear_deriv (p : E * F)
+  Lemma isboundedlinear_bilinear_deriv `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsNormed0 : !IsNormed E nE} `{IsNormed1 : !IsNormed F nF} `{IsNormed2 : !IsNormed G nG}
+      (p : E * F)
     : IsBoundedLinear (K := R) (prod_norm nE nF) nG
         (fun q => B (fst p) (snd q) + B (fst q) (snd p)).
   Proof.
@@ -127,7 +127,9 @@ Section Bilinear.
     exact (isboundedlinear_plus Rabs (prod_norm nE nF) nG _ _).
   Qed.
 
-  Theorem fderiv_bilinear (p : E * F)
+  Theorem fderiv_bilinear `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsNormed0 : !IsNormed E nE} `{IsNormed1 : !IsNormed F nF} `{IsNormed2 : !IsNormed G nG}
+      (p : E * F)
     : HasFDerivAt (prod_norm nE nF) nG (fun q => B (fst q) (snd q)) p
         (fun q => B (fst p) (snd q) + B (fst q) (snd p)).
   Proof.
@@ -163,9 +165,11 @@ Section Bilinear.
 
   (** * 4. The product rule *)
 
-  Context {D : Type} `{Plus D, Zero D, Neg D, Scalar R D} (nD : D -> R) `{!IsNormed D nD}.
+  Context {D : Type} `{Plus D} `{Zero D} `{Neg D} `{Scalar R D} (nD : D -> R).
 
-  Theorem fderiv_mult_bilinear (f : D -> E) (g : D -> F) (x : D) (L : D -> E) (M : D -> F)
+  Theorem fderiv_mult_bilinear `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsNormed0 : !IsNormed E nE} `{IsNormed1 : !IsNormed F nF} `{IsNormed2 : !IsNormed G nG}
+      `{IsNormed3 : !IsNormed D nD} (f : D -> E) (g : D -> F) (x : D) (L : D -> E) (M : D -> F)
     (hf : HasFDerivAt nD nE f x L) (hg : HasFDerivAt nD nF g x M)
     : HasFDerivAt nD nG (fun y => B (f y) (g y)) x (fun v => B (f x) (M v) + B (L v) (g x)).
   Proof.
@@ -179,7 +183,7 @@ End Bilinear.
 
 (** * 5. Example *)
 
-Example fderiv_square (x : R)
+Example fderiv_square `{lem : ExcludedMiddle} `{ua : Univalence} (x : R)
   : HasFDerivAt Rabs Rabs (fun y : R => y * y) x (fun v => x * v + v * x).
 Proof.
   refine (fderiv_mult_bilinear Rabs Rabs Rabs mult _ Rabs (fun y => y) (fun y => y) x
@@ -187,5 +191,3 @@ Proof.
   refine (tr (1; (Rlt_le_incl _ _ Rlt_0_1, fun u w => _))).
   rewrite Rmult_1_l, Rabs_mult. exact (Rle_refl _).
 Qed.
-
-End Classical.

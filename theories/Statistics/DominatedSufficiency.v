@@ -165,8 +165,8 @@ Section Converse.
     pose proof (ismeasure_of_sub_sigma (H := G) _ sub (mu th) _) as mG.
     pose proof (ismeasure_of_sub_sigma (H := G) _ sub (mu th0) _) as m0G.
     assert (acG : @abs_cont X G (mu th) (mu th0)) by exact (fun U hU z => dom th U (sub U hU) z).
-    pose proof (@radon_nikodym _ _ X G sG (mu th0) (mu th) m0G mG
-                  (@exhaustion_finite X G sG (mu th0) (hfin th0 ⊤)) (hfin th ⊤) _ acG) as r.
+    pose proof (@radon_nikodym X G sG (mu th0) (mu th) (@exhaustion_finite X G sG (mu th0) (hfin th0 ⊤)) (hfin th ⊤) _ _
+                  m0G mG _ acG) as r.
     strip_truncations. destruct r as [f [[mfG f0] ef]].
     assert (mf : IsMeasurableMap f) by (intros V mV; exact (sub _ (mfG V mV))).
     (* For [G]-measurable [k]: [∫ k dP_θ = ∫ k f dP_θ₀], through the integrals on [G]. *)

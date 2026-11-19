@@ -44,11 +44,6 @@ From Quince.Measure Require Import ExtendedArith SigmaAlgebra MeasurableMap Bore
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_ennreal.
 #[local] Existing Instance measurable_R.
 
@@ -64,15 +59,15 @@ Definition mutually_singular `{Funext} {X : Type} `{Measurable X} (nu mu : (X ->
 
 Section RadonNikodym.
 
-  Context {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
-    (mu nu : (X -> HProp) -> ennreal) `{!IsMeasure mu} `{!IsMeasure nu}
+  Context {X : Type} `{Measurable X} `{!IsSigmaAlgebra X} (mu nu : (X -> HProp) -> ennreal)
     (em : Exhaustion mu) (hnu : nu ⊤ <> infty).
 
   (** * 2. The decomposition *)
 
   Local Notation wmu := (with_density mu (sf_weight mu em)).
 
-  Lemma with_density_weight (h : X -> R) `{!IsMeasurableMap h} (U : X -> HProp)
+  Lemma with_density_weight `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu} (h : X -> R) `{!IsMeasurableMap h} (U : X -> HProp)
     (mU : is_measurable U)
     : with_density wmu h U = with_density mu (fun x => sf_weight mu em x * h x) U.
   Proof.
@@ -84,7 +79,8 @@ Section RadonNikodym.
     rewrite (of_real_mult_nonneg _ _ (w0 x)). apply ap. cring_paths.
   Qed.
 
-  Theorem lebesgue_decomposition `{HasTrChoice 0 nat}
+  Theorem lebesgue_decomposition `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu} `{IsMeasure1 : !IsMeasure nu} `{HasTrChoice 0 nat}
     : merely {B : X -> HProp & {h : X -> R & (is_measurable B * (mu B = 0) * IsMeasurableMap h
         * (forall x, 0 ≤ h x)
         * (forall U, is_measurable U -> nu U = (with_density mu h U + nu (U ⊓ B))%hierarchy))%type}}.
@@ -99,7 +95,8 @@ Section RadonNikodym.
     - rewrite (e U mU). apply (ap (fun t => t + _)). exact (with_density_weight h U mU).
   Qed.
 
-  Corollary lebesgue_decomposition_singular (B : X -> HProp) (mB : is_measurable B)
+  Corollary lebesgue_decomposition_singular `{ua : Univalence}
+      `{IsMeasure1 : !IsMeasure nu} (B : X -> HProp) (mB : is_measurable B)
     (z : mu B = 0)
     : mutually_singular (fun U => nu (U ⊓ B)) mu.
   Proof.
@@ -110,7 +107,9 @@ Section RadonNikodym.
 
   (** * 3. The Radon–Nikodym theorem *)
 
-  Theorem radon_nikodym `{HasTrChoice 0 nat} (ac : abs_cont nu mu)
+  Theorem radon_nikodym `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu} `{IsMeasure1 : !IsMeasure nu}
+      `{HasTrChoice 0 nat} (ac : abs_cont nu mu)
     : merely {h : X -> R & (IsMeasurableMap h * (forall x, 0 ≤ h x)
         * (forall U, is_measurable U -> nu U = with_density mu h U))%type}.
   Proof.
@@ -131,12 +130,10 @@ Example abs_cont_refl {X : Type} `{Measurable X} (mu : (X -> HProp) -> ennreal)
   : abs_cont mu mu
   := fun U _ z => z.
 
-Example mutually_singular_zero {X : Type} `{IsSigmaAlgebra X}
+Example mutually_singular_zero `{ua : Univalence} {X : Type} `{IsSigmaAlgebra X}
   (nu : (X -> HProp) -> ennreal) `{!IsMeasure nu}
   : mutually_singular nu (fun _ => 0).
 Proof.
   apply tr. exists ⊤. refine (measurable_top, idpath, _).
   refine (ap nu (path_subset _ ⊥ (fun x p => p tt) (fun x e => Empty_rec e)) @ emeasure_bot).
 Qed.
-
-End Classical.

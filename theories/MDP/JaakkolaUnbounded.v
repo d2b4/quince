@@ -131,7 +131,7 @@ Section Unbounded.
     : ae (pmeasure P) (fun z => forall i, Un_cv (fun t => x t i z) 0).
   Proof.
     pose proof (tsitsiklis_theorem1_beta P F x alpha beta w Fd g 0 (2 * A) (2 * A) (Rlt_le_incl _ _ hg0) hg1
-                  (Rle_refl 0) h2A h2A mx0 ma mb mF mw ha01 hb0 hba ha hce (moment_runmax hv) (hF0 hF) hrec Cb hC) as hbd.
+                  (Rle_refl 0) h2A h2A hrec mx0 ma mb mF mw ha01 hb0 hba ha hce (moment_runmax hv) (hF0 hF) Cb hC) as hbd.
     exact (jaakkola_bounded P F x alpha beta w Fd g A hg0 hg1 hA hrec mx0 ma mb mF mw ha01 hb0 hba ha hce hv hF
              hbd Cb hC).
   Qed.
@@ -162,7 +162,7 @@ Section Unbounded.
     : ae (pmeasure P) (fun z => forall i, Un_cv (fun t => x t i z) 0).
   Proof.
     pose proof (tsitsiklis_theorem1_beta_uniform P F x alpha beta w Fd g 0 (2 * A) (2 * A) (Rlt_le_incl _ _ hg0)
-                  hg1 (Rle_refl 0) h2A h2A mx0 ma mb mF mw ha01 hb0 hba ha hce (moment_runmax hv) (hF0 hF) hrec eps N hT)
+                  hg1 (Rle_refl 0) h2A h2A hrec mx0 ma mb mF mw ha01 hb0 hba ha hce (moment_runmax hv) (hF0 hF) eps N hT)
       as hbd.
     exact (jaakkola_bounded_uniform P F x alpha beta w Fd g A hg0 hg1 hA hrec mx0 ma mb mF mw ha01 hb0 hba ha hce hv
              hF hbd eps N hT).

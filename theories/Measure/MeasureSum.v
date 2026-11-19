@@ -37,11 +37,6 @@ From Quince.Measure Require Import ExtendedArith SigmaAlgebra MeasurableMap Exte
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_ennreal.
 #[local] Existing Instance measurable_R.
 
@@ -51,17 +46,20 @@ Section Series.
 
   Context `{Funext}.
 
-  Lemma sup_seq_zero : sup_seq (fun _ : nat => 0 : ennreal) = 0.
+  Lemma sup_seq_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+      : sup_seq (fun _ : nat => 0 : ennreal) = 0.
   Proof. apply le_zero_eq. apply sup_seq_le. intros _. exact (zero_le 0). Qed.
 
-  Lemma esum_mult_l (c : nonneg_real) (u : nat -> ennreal)
+  Lemma esum_mult_l `{lem : ExcludedMiddle} `{ua : Univalence}
+      (c : nonneg_real) (u : nat -> ennreal)
     : esum (fun i => inl c * u i) = inl c * esum u.
   Proof.
     unfold esum. rewrite <- sup_seq_mult_l. apply ap. apply path_forall. intros n.
     exact (sum_range_ennreal_mult_l _ _ n).
   Qed.
 
-  Lemma esum_term_le (u : nat -> ennreal) (i : nat) : u i ≤ esum u.
+  Lemma esum_term_le `{lem : ExcludedMiddle} `{ua : Univalence}
+      (u : nat -> ennreal) (i : nat) : u i ≤ esum u.
   Proof.
     refine (Overture.transitivity _ (le_esum u (S i))).
     change (u i ≤ sum_range u i + u i).
@@ -70,7 +68,8 @@ Section Series.
 
   (** A finite sum of suprema of increasing sequences is the supremum
       of the finite sums. *)
-  Lemma sum_range_sup_seq (a : nat -> nat -> ennreal) (inc : forall n i, a n i ≤ a (S n) i)
+  Lemma sum_range_sup_seq `{lem : ExcludedMiddle} `{ua : Univalence}
+      (a : nat -> nat -> ennreal) (inc : forall n i, a n i ≤ a (S n) i)
     (N : nat)
     : sum_range (fun i => sup_seq (fun n => a n i)) N = sup_seq (fun n => sum_range (a n) N).
   Proof.
@@ -83,7 +82,8 @@ Section Series.
 
   (** The supremum of series whose terms increase is the series of the
       terms' suprema. *)
-  Theorem sup_seq_esum (a : nat -> nat -> ennreal) (inc : forall n i, a n i ≤ a (S n) i)
+  Theorem sup_seq_esum `{lem : ExcludedMiddle} `{ua : Univalence}
+      (a : nat -> nat -> ennreal) (inc : forall n i, a n i ≤ a (S n) i)
     : sup_seq (fun n => esum (a n)) = esum (fun i => sup_seq (fun n => a n i)).
   Proof.
     apply (antisymmetry (≤)).
@@ -96,11 +96,12 @@ End Series.
 
 (** * 2. The sum of a sequence of measures *)
 
-Definition measure_sum `{Funext} {X : Type} (m : nat -> (X -> HProp) -> ennreal)
+Definition measure_sum `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{Funext} {X : Type} (m : nat -> (X -> HProp) -> ennreal)
   (U : X -> HProp) : ennreal
   := esum (fun i => m i U).
 
-Lemma srep_integral_measure_sum `{Funext} {X : Type}
+Lemma srep_integral_measure_sum `{lem : ExcludedMiddle} `{ua : Univalence} `{Funext} {X : Type}
   (m : nat -> (X -> HProp) -> ennreal) (l : srep X)
   : srep_integral (measure_sum m) l = esum (fun i => srep_integral (m i) l).
 Proof.
@@ -111,10 +112,10 @@ Qed.
 
 Section MeasureSum.
 
-  Context {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
-    (m : nat -> (X -> HProp) -> ennreal) `{forall i, IsMeasure (m i)}.
+  Context {X : Type} `{Measurable X} `{!IsSigmaAlgebra X} (m : nat -> (X -> HProp) -> ennreal).
 
-  Global Instance ismeasure_sum : IsMeasure (measure_sum m).
+  Global Instance ismeasure_sum `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H0 : forall i, IsMeasure (m i)} : IsMeasure (measure_sum m).
   Proof.
     snapply Build_IsMeasure.
     - unfold measure_sum. refine (_ @ esum_zero). apply ap. apply path_forall. intros i.
@@ -130,17 +131,20 @@ Section MeasureSum.
       rewrite e. exact (sup_exists _).2.
   Qed.
 
-  Lemma measure_sum_term_le (i : nat) (U : X -> HProp) : m i U ≤ measure_sum m U.
+  Lemma measure_sum_term_le `{lem : ExcludedMiddle} `{ua : Univalence}
+      (i : nat) (U : X -> HProp) : m i U ≤ measure_sum m U.
   Proof. exact (esum_term_le (fun j => m j U) i). Qed.
 
-  Lemma abs_cont_sum (i : nat) : abs_cont (m i) (measure_sum m).
+  Lemma abs_cont_sum `{lem : ExcludedMiddle} `{ua : Univalence}
+      (i : nat) : abs_cont (m i) (measure_sum m).
   Proof.
     intros U mU z. apply le_zero_eq. rewrite <- z. exact (measure_sum_term_le i U).
   Qed.
 
   (** * 3. Integrals against the sum *)
 
-  Theorem lintegral_measure_sum (f : X -> ennreal) `{!IsMeasurableMap f}
+  Theorem lintegral_measure_sum `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H0 : forall i, IsMeasure (m i)} (f : X -> ennreal) `{!IsMeasurableMap f}
     : lintegral (measure_sum m) f = esum (fun i => lintegral (m i) f).
   Proof.
     assert (inc : forall n i, lintegral (m i) (fun x => of_real (approx (f x) n))
@@ -158,13 +162,15 @@ Section MeasureSum.
     apply srep_integral_measure_sum.
   Qed.
 
-  Lemma lintegral_sum_term_le (i : nat) (f : X -> ennreal) `{!IsMeasurableMap f}
+  Lemma lintegral_sum_term_le `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H0 : forall i, IsMeasure (m i)} (i : nat) (f : X -> ennreal) `{!IsMeasurableMap f}
     : lintegral (m i) f ≤ lintegral (measure_sum m) f.
   Proof.
     rewrite (lintegral_measure_sum f). exact (esum_term_le (fun j => lintegral (m j) f) i).
   Qed.
 
-  Lemma integrable_sum_term (i : nat) (f : X -> R) `{!IsIntegrable (measure_sum m) f}
+  Lemma integrable_sum_term `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H0 : forall i, IsMeasure (m i)} (i : nat) (f : X -> R) `{!IsIntegrable (measure_sum m) f}
     : IsIntegrable (m i) f.
   Proof.
     split; [exact (integrable_measurable (measure_sum m) (f := f)) |].
@@ -177,7 +183,8 @@ Section MeasureSum.
       against every term, have equal integrals against the sum: for
       each term the positive part of one and the negative part of the
       other sum to the same value in [[0, ∞]], and so do the series. *)
-  Theorem integral_measure_sum_eq (f g : X -> R) `{!IsIntegrable (measure_sum m) f}
+  Theorem integral_measure_sum_eq `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H0 : forall i, IsMeasure (m i)} (f g : X -> R) `{!IsIntegrable (measure_sum m) f}
     `{!IsIntegrable (measure_sum m) g} (e : forall i, integral (m i) f = integral (m i) g)
     : integral (measure_sum m) f = integral (measure_sum m) g.
   Proof.
@@ -211,13 +218,12 @@ End MeasureSum.
 
 (** * 4. Examples *)
 
-Example measure_sum_bot {X : Type} `{Measurable X}
+Example measure_sum_bot `{lem : ExcludedMiddle} `{ua : Univalence} {X : Type} `{Measurable X}
   `{!IsSigmaAlgebra X} (m : nat -> (X -> HProp) -> ennreal) `{forall i, IsMeasure (m i)}
   : measure_sum m ⊥ = 0
   := emeasure_bot (mu := measure_sum m).
 
-Example measure_sum_zero `{Funext} {X : Type} (U : X -> HProp)
+Example measure_sum_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{Funext} {X : Type} (U : X -> HProp)
   : measure_sum (fun _ _ => 0) U = 0
   := esum_zero.
-
-End Classical.

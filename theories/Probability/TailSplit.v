@@ -73,7 +73,7 @@ Section Bounds.
     assert (B2p : 0 ≤ B2) by exact (Rle_trans _ _ _ (Rabs_pos _) (b2 0)).
     assert (sq : t * t = Rabs t * Rabs t)
       by (rewrite <- Rabs_mult; symmetry; exact (Rabs_pos_eq _ (Rle_0_sqr _))).
-    pose proof (taylor1_bound g g1 g2 B2 hd0 hd1 b2 w t) as tb.
+    pose proof (taylor1_bound g g1 g2 B2 w hd0 hd1 b2 t) as tb.
     rewrite Rabs_mult.
     pose proof (Rmult_le_pos _ _ (Rmult_le_pos _ _ (Rmult_le_pos _ _ (Rlt_le_incl _ _ Rlt_0_2) B1p)
                                     (Rle_0_sqr t)) hI0) as p0.

@@ -159,7 +159,7 @@ Section SteinStep.
                 (fun x => / s * (/ s * B2) / 2 * (Rabs (f i x) * (f i x * f i x))) _) _).
       - intros w x. rewrite Rabs_mult.
         refine (Rle_trans _ _ _ (Rmult_le_compat_l _ _ _ (Rabs_pos _)
-                  (taylor1_bound G G1 G2 _ dG dG1 bG2 w (f i x))) _).
+                  (taylor1_bound G G1 G2 _ w dG dG1 bG2 (f i x))) _).
         apply Rle_of_eq. cring_paths.
       - rewrite (expectation_scal P _ _), (hvar i).
         pose proof (Rmult_le_compat_l _ _ _ (Rmult_le_pos _ _ (Rmult_le_pos _ _ sp

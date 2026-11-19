@@ -28,31 +28,28 @@ From Quince.Complex Require Import CLimit CDerivative CSegment CSegmentSplit CTr
   CGoursatConvex CHalfBall.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section Exceptional.
-  Context (f f' : C -> C) (c p : C) (r : R)
-    (hf : forall z, Cdisc c r z -> z <> p -> C_derivable_pt_lim f z (f' z))
-    (hp : C_continuous_at f p).
+  Context (f f' : C -> C) (c p : C) (r : R).
 
   Local Notation D := (Cdisc c r).
 
-  Lemma disc_continuous (z : C) (hz : D z) : C_continuous_at f z.
+  Lemma disc_continuous `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hf : forall z, Cdisc c r z -> z <> p -> C_derivable_pt_lim f z (f' z))
+      (hp : C_continuous_at f p) (z : C) (hz : D z) : C_continuous_at f z.
   Proof.
     destruct (C_decpaths z p) as [q | n].
     - rewrite q. exact hp.
     - exact (C_derivable_continuous f z _ (hf z hz n)).
   Qed.
 
-  Let conv := fun a b t ha hb t0 t1 => Cdisc_convex c a b r t ha hb t0 t1.
+  Let conv `{lem : ExcludedMiddle} `{ua : Univalence} := fun a b t ha hb t0 t1 => Cdisc_convex c a b r t ha hb t0 t1.
 
   (** * 1. Away from [p] *)
 
   (** Inside a ball smaller than the disc, on one side of a line missing [p]. *)
-  Lemma goursat_off (rho al ga ka : R) (hrho : rho < r)
+  Lemma goursat_off `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hf : forall z, Cdisc c r z -> z <> p -> C_derivable_pt_lim f z (f' z))
+      (rho al ga ka : R) (hrho : rho < r)
     (hsep : forall z, ball_side c p rho al ga ka z -> z <> p)
     (a b e I : C) (ha : ball_side c p rho al ga ka a) (hb : ball_side c p rho al ga ka b)
     (he : ball_side c p rho al ga ka e) (hI : has_triangle_integral f a b e I) : I = 0.
@@ -64,18 +61,20 @@ Section Exceptional.
     exact (Rle_lt_trans _ _ _ (fst hz) hrho).
   Qed.
 
-  Let hcD := disc_continuous.
+  Local Notation hcD hf hp := (disc_continuous hf hp).
 
   (** * 2. The collinear case *)
 
-  Lemma vertex_collinear (v w I1 I2 I3 : C) (dp : D p) (dv : D v) (dw : D w)
+  Lemma vertex_collinear `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hf : forall z, Cdisc c r z -> z <> p -> C_derivable_pt_lim f z (f' z))
+      (hp : C_continuous_at f p) (v w I1 I2 I3 : C) (dp : D p) (dv : D v) (dw : D w)
     (h1 : has_segment_integral f p v I1) (h2 : has_segment_integral f v w I2)
     (h3 : has_segment_integral f w p I3)
     (cross : Re (v - p) * Im (w - p) - Im (v - p) * Re (w - p) = 0)
     : I1 + I2 + I3 = 0.
   Proof.
     destruct (C_decpaths (v - p) 0) as [z | nz].
-    - refine (segment_collinear_at f D conv hcD p v w (w - p) 0 1 _ _ _ dp dv dw _ _ h1 h2 h3).
+    - refine (segment_collinear_at f D conv (hcD hf hp) p v w (w - p) 0 1 _ _ _ dp dv dw _ _ h1 h2 h3).
       + rewrite (line_0 p w).
         transitivity (v - p + p); [cring_paths | rewrite z; cring_paths].
       + exact (line_1 p w)^.
@@ -83,7 +82,7 @@ Section Exceptional.
       pose proof (Rmult_lt_0_compat _ _ Pm Pm) as Pn. rewrite Cmod_sq in Pn.
       destruct (collinear_param _ _ _ _ _ Pn idpath cross) as [ex ey].
       set (t := (Re (v - p) * Re (w - p) + Im (v - p) * Im (w - p)) / C_norm_sq (v - p)) in ex, ey.
-      refine (segment_collinear_at f D conv hcD p v w (v - p) 1 t _ _ _ dp dv dw (line_1 p v)^ _
+      refine (segment_collinear_at f D conv (hcD hf hp) p v w (v - p) 1 t _ _ _ dp dv dw (line_1 p v)^ _
                 h1 h2 h3).
       apply path_C.
       + transitivity (Re p + Re (w - p)); [cbn; cring_paths |].
@@ -94,7 +93,9 @@ Section Exceptional.
 
   (** * 3. Cutting off a small triangle *)
 
-  Lemma vertex_cut (v w I1 I2 I3 : C) (dp : D p) (dv : D v) (dw : D w)
+  Lemma vertex_cut `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hf : forall z, Cdisc c r z -> z <> p -> C_derivable_pt_lim f z (f' z))
+      (hp : C_continuous_at f p) (v w I1 I2 I3 : C) (dp : D p) (dv : D v) (dw : D w)
     (h1 : has_segment_integral f p v I1) (h2 : has_segment_integral f v w I2)
     (h3 : has_segment_integral f w p I3)
     (cross : Re (v - p) * Im (w - p) - Im (v - p) * Re (w - p) <> 0)
@@ -181,18 +182,18 @@ Section Exceptional.
       assert (e0 : al * Re (p - p) + ga * Im (p - p) = 0) by (cbn; cring_paths).
       rewrite e0 in hz. exact (Rlt_irrefl 0 (Rlt_le_trans _ _ _ Ps hz)). }
     (* the integrals *)
-    pose (ex' := convex_segment_exists f D conv hcD).
+    pose (ex' := convex_segment_exists f D conv (hcD hf hp)).
     destruct (ex' p x dp dx) as [Jpx hpx]. destruct (ex' x y dx dy) as [Jxy hxy].
     destruct (ex' y p dy dp) as [Jyp hyp]. destruct (ex' x v dx dv) as [Jxv hxv].
     destruct (ex' w x dw dx) as [Jwx hwx]. destruct (ex' x w dx dw) as [Jxw hxw].
     destruct (ex' w y dw dy) as [Jwy hwy]. destruct (ex' y x dy dx) as [Jyx hyx].
-    pose proof (segment_split f D conv hcD p v s _ _ _ dp dv s0 s1 hpx hxv h1) as E1.
-    pose proof (segment_split f D conv hcD w p (1 - s) _ _ _ dw dp t0 t1 hwy hyp h3) as E3.
-    pose proof (segment_reverse f D conv hcD x w _ _ dx dw hxw hwx) as R1.
-    pose proof (segment_reverse f D conv hcD x y _ _ dx dy hxy hyx) as R2.
-    pose proof (goursat_off rho al ga s hrho sep x v w _ Xx Xv Xw
+    pose proof (segment_split f D conv (hcD hf hp) p v s _ _ _ dp dv s0 s1 hpx hxv h1) as E1.
+    pose proof (segment_split f D conv (hcD hf hp) w p (1 - s) _ _ _ dw dp t0 t1 hwy hyp h3) as E3.
+    pose proof (segment_reverse f D conv (hcD hf hp) x w _ _ dx dw hxw hwx) as R1.
+    pose proof (segment_reverse f D conv (hcD hf hp) x y _ _ dx dy hxy hyx) as R2.
+    pose proof (goursat_off hf rho al ga s hrho sep x v w _ Xx Xv Xw
                   (Jxv; (I2; (Jwx; (hxv, h2, hwx, idpath))))) as T1.
-    pose proof (goursat_off rho al ga s hrho sep x w y _ Xx Xw Xy
+    pose proof (goursat_off hf rho al ga s hrho sep x w y _ Xx Xw Xy
                   (Jxw; (Jwy; (Jyx; (hxw, hwy, hyx, idpath))))) as T2.
     assert (e : I1 + I2 + I3 = (Jxv + I2 + Jwx) + (Jxw + Jwy + Jyx) + (Jpx + Jxy + Jyp)).
     { rewrite E1, E3, R1, R2. cring_paths. }
@@ -225,14 +226,14 @@ Section Exceptional.
     linarith.
   Qed.
 
-  Lemma vertex_zero (v w I1 I2 I3 : C) (dp : D p) (dv : D v) (dw : D w)
+  Lemma vertex_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hf : forall z, Cdisc c r z -> z <> p -> C_derivable_pt_lim f z (f' z))
+      (hp : C_continuous_at f p) (v w I1 I2 I3 : C) (dp : D p) (dv : D v) (dw : D w)
     (h1 : has_segment_integral f p v I1) (h2 : has_segment_integral f v w I2)
     (h3 : has_segment_integral f w p I3) : I1 + I2 + I3 = 0.
   Proof.
     destruct (R_decpaths (Re (v - p) * Im (w - p) - Im (v - p) * Re (w - p)) 0) as [q | q].
-    - exact (vertex_collinear v w I1 I2 I3 dp dv dw h1 h2 h3 q).
-    - exact (vertex_cut v w I1 I2 I3 dp dv dw h1 h2 h3 q).
+    - exact (vertex_collinear hf hp v w I1 I2 I3 dp dv dw h1 h2 h3 q).
+    - exact (vertex_cut hf hp v w I1 I2 I3 dp dv dw h1 h2 h3 q).
   Qed.
 End Exceptional.
-
-End Classical.

@@ -50,24 +50,20 @@ From Quince.Differential Require Import StrictDeriv OperatorInverse.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section InverseFunction.
 
-  Context {E F : Type} `{Plus E, Zero E, Neg E, Scalar R E} `{Plus F, Zero F, Neg F, Scalar R F}
-    (nE : E -> R) (nF : F -> R) `{!IsNormed E nE} `{!IsNormed F nF}
-    (f : E -> F) (A : E -> F) (B : F -> E) `{!IsBoundedLinear (K := R) nE nF A}
-    `{!IsBoundedLinear (K := R) nF nE B} (hBA : forall v, B (A v) = v)
-    (hAB : forall w, A (B w) = w) (KB : R) (hK0 : 0 ≤ KB) (hK : forall w, nE (B w) ≤ KB * nF w).
+  Context {E F : Type} `{Plus E} `{Zero E} `{Neg E} `{Scalar R E} `{Plus F} `{Zero F} `{Neg F}
+    `{Scalar R F} (nE : E -> R) (nF : F -> R) (f : E -> F) (A : E -> F) (B : F -> E)
+    `{!IsBoundedLinear (K := R) nE nF A} `{!IsBoundedLinear (K := R) nF nE B}
+    (hBA : forall v, B (A v) = v) (hAB : forall w, A (B w) = w) (KB : R) (hK0 : 0 ≤ KB)
+    (hK : forall w, nE (B w) ≤ KB * nF w).
 
   (** * 1. The step *)
 
   Definition ift_step (y : F) (x : E) : E := B (y - (f x - A x)).
 
-  Lemma ift_step_fixed (y : F) (x : E) (p : ift_step y x = x) : f x = y.
+  Lemma ift_step_fixed `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsNormed1 : !IsNormed F nF} (y : F) (x : E) (p : ift_step y x = x) : f x = y.
   Proof.
     pose proof (ap A p) as q. unfold ift_step in q. rewrite hAB in q.
     refine ((abgroup_op_inv_cancel (op := plus) (A x) (f x))^ @ _).
@@ -75,7 +71,8 @@ Section InverseFunction.
     exact (group_inv_op_cancel_r (op := plus) _ _).
   Qed.
 
-  Lemma ift_step_of_fixed (y : F) (x : E) (p : f x = y) : ift_step y x = x.
+  Lemma ift_step_of_fixed `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsNormed1 : !IsNormed F nF} (y : F) (x : E) (p : f x = y) : ift_step y x = x.
   Proof.
     unfold ift_step. rewrite <- p, (minus_minus_cancel (f x) (A x)). exact (hBA x).
   Qed.
@@ -87,7 +84,8 @@ Section InverseFunction.
     rewrite (group_inv_r (op := plus) (- c)). exact (monoid_unit_r (op := plus) _).
   Qed.
 
-  Lemma ift_step_diff (y : F) (u w : E)
+  Lemma ift_step_diff `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsNormed0 : !IsNormed E nE} `{IsNormed1 : !IsNormed F nF} (y : F) (u w : E)
     : ift_step y u - ift_step y w = B ((f w - A w) - (f u - A u)).
   Proof.
     unfold ift_step. rewrite <- (modulehom_minus B). apply ap.
@@ -96,14 +94,16 @@ Section InverseFunction.
     exact (abgroup_comm (op := plus) _ _).
   Qed.
 
-  Lemma ift_step_shift (y y' : F) (x : E) : ift_step y x - ift_step y' x = B (y - y').
+  Lemma ift_step_shift `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsNormed0 : !IsNormed E nE} `{IsNormed1 : !IsNormed F nF}
+      (y y' : F) (x : E) : ift_step y x - ift_step y' x = B (y - y').
   Proof.
     unfold ift_step. rewrite <- (modulehom_minus B). exact (ap B (minus_minus_shift _ _ _)).
   Qed.
 
   (** * 2. The contraction of the ball *)
 
-  Lemma half_bound : KB * (1 / (2 * (KB + 1))) ≤ 1 / 2.
+  Lemma half_bound `{lem : ExcludedMiddle} `{ua : Univalence} : KB * (1 / (2 * (KB + 1))) ≤ 1 / 2.
   Proof.
     assert (p1 : 0 < KB + 1) by linarith.
     assert (e : 1 / 2 - KB * (1 / (2 * (KB + 1))) = 1 / (2 * (KB + 1))).
@@ -111,11 +111,13 @@ Section InverseFunction.
     pose proof (Rdiv_pos _ _ Rlt_0_1 (Rmult_lt_0_compat _ _ Rlt_0_2 p1)). linarith.
   Qed.
 
-  Context (x0 : E) (r : R) (pr : 0 < r)
-    (hr : forall u w, nE (u - x0) ≤ r -> nE (w - x0) ≤ r
-          -> nF ((f u - A u) - (f w - A w)) ≤ (1 / (2 * (KB + 1))) * nE (u - w)).
+  Context (x0 : E) (r : R) (pr : 0 < r).
 
-  Lemma ift_step_half (y : F) (u w : E) (hu : nE (u - x0) ≤ r) (hw : nE (w - x0) ≤ r)
+  Lemma ift_step_half `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsNormed0 : !IsNormed E nE} `{IsNormed1 : !IsNormed F nF}
+      (hr : forall u w, nE (u - x0) ≤ r -> nE (w - x0) ≤ r
+          -> nF ((f u - A u) - (f w - A w)) ≤ (1 / (2 * (KB + 1))) * nE (u - w))
+      (y : F) (u w : E) (hu : nE (u - x0) ≤ r) (hw : nE (w - x0) ≤ r)
     : nE (ift_step y u - ift_step y w) ≤ (1 / 2) * nE (u - w).
   Proof.
     rewrite ift_step_diff.
@@ -129,21 +131,25 @@ Section InverseFunction.
     rewrite e in b. linarith.
   Qed.
 
-  Definition ift_radius : R := r / (2 * (KB + 1)).
+  Definition ift_radius `{lem : ExcludedMiddle} `{ua : Univalence} : R := r / (2 * (KB + 1)).
 
-  Lemma ift_radius_pos : 0 < ift_radius.
+  Lemma ift_radius_pos `{lem : ExcludedMiddle} `{ua : Univalence} : 0 < ift_radius.
   Proof.
     assert (p1 : 0 < KB + 1) by linarith.
     exact (Rdiv_pos _ _ pr (Rmult_lt_0_compat _ _ Rlt_0_2 p1)).
   Qed.
 
-  Lemma ift_step_maps (y : F) (hy : nF (y - f x0) ≤ ift_radius) (x : E) (hx : nE (x - x0) ≤ r)
+  Lemma ift_step_maps `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsNormed0 : !IsNormed E nE} `{IsNormed1 : !IsNormed F nF}
+      (hr : forall u w, nE (u - x0) ≤ r -> nE (w - x0) ≤ r
+          -> nF ((f u - A u) - (f w - A w)) ≤ (1 / (2 * (KB + 1))) * nE (u - w))
+      (y : F) (hy : nF (y - f x0) ≤ ift_radius) (x : E) (hx : nE (x - x0) ≤ r)
     : nE (ift_step y x - x0) ≤ r.
   Proof.
     assert (p1 : 0 < KB + 1) by linarith.
     assert (h0 : nE (x0 - x0) ≤ r).
     { rewrite (group_inv_r (op := plus) x0), (normed_norm_zero Rabs nE). linarith. }
-    pose proof (ift_step_half y x x0 hx h0) as b1.
+    pose proof (ift_step_half hr y x x0 hx h0) as b1.
     pose proof (hK (y - f x0)) as b2. rewrite <- (ift_step_shift y (f x0) x0) in b2.
     rewrite (ift_step_of_fixed (f x0) x0 idpath) in b2.
     pose proof (normed_minus_split Rabs nE (ift_step y x) (ift_step y x0) x0) as tri.
@@ -155,13 +161,21 @@ Section InverseFunction.
     rewrite e in b3. linarith.
   Qed.
 
-  Definition ift_ball_step (y : F) (hy : nF (y - f x0) ≤ ift_radius)
+  Definition ift_ball_step `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsNormed0 : !IsNormed E nE} `{IsNormed1 : !IsNormed F nF}
+      (hr : forall u w, nE (u - x0) ≤ r -> nE (w - x0) ≤ r
+          -> nF ((f u - A u) - (f w - A w)) ≤ (1 / (2 * (KB + 1))) * nE (u - w))
+      (y : F) (hy : nF (y - f x0) ≤ ift_radius)
     (p : cball nE x0 r) : cball nE x0 r
     := (ift_step y p.1; snd (cball_pred_iff nE x0 r _)
-                          (ift_step_maps y hy p.1 (fst (cball_pred_iff nE x0 r _) p.2))).
+                          (ift_step_maps hr y hy p.1 (fst (cball_pred_iff nE x0 r _) p.2))).
 
-  Global Instance iscontraction_ift_ball_step (y : F) (hy : nF (y - f x0) ≤ ift_radius)
-    : IsContraction (cball_dist nE x0 r) (1 / 2) (ift_ball_step y hy).
+  Global Instance iscontraction_ift_ball_step `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsNormed0 : !IsNormed E nE} `{IsNormed1 : !IsNormed F nF}
+      (hr : forall u w, nE (u - x0) ≤ r -> nE (w - x0) ≤ r
+          -> nF ((f u - A u) - (f w - A w)) ≤ (1 / (2 * (KB + 1))) * nE (u - w))
+      (y : F) (hy : nF (y - f x0) ≤ ift_radius)
+    : IsContraction (cball_dist nE x0 r) (1 / 2) (ift_ball_step hr y hy).
   Proof.
     constructor.
     - pose proof Rlt_0_2. pose proof (Rdiv_pos _ _ Rlt_0_1 Rlt_0_2). linarith.
@@ -169,45 +183,56 @@ Section InverseFunction.
       { cfield_paths. repeat split; positivity. }
       pose proof (Rdiv_pos _ _ Rlt_0_1 Rlt_0_2). linarith.
     - intros p q.
-      exact (ift_step_half y p.1 q.1 (fst (cball_pred_iff nE x0 r _) p.2)
+      exact (ift_step_half hr y p.1 q.1 (fst (cball_pred_iff nE x0 r _) p.2)
                (fst (cball_pred_iff nE x0 r _) q.2)).
   Qed.
 
   (** * 3. The local inverse *)
 
-  Context `{Funext} `{!IsBanach E nE}.
-
-  Definition ift_fixed (y : F) (hy : nF (y - f x0) ≤ ift_radius)
-    : {p : cball nE x0 r & ift_ball_step y hy p = p}
-    := banach_fixed_point (cball_dist nE x0 r) (1 / 2) (ift_ball_step y hy)
+  Definition ift_fixed `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsNormed0 : !IsNormed E nE} `{IsNormed1 : !IsNormed F nF}
+      (hr : forall u w, nE (u - x0) ≤ r -> nE (w - x0) ≤ r
+          -> nF ((f u - A u) - (f w - A w)) ≤ (1 / (2 * (KB + 1))) * nE (u - w))
+      `{H7 : Funext} `{IsBanach0 : !IsBanach E nE} (y : F) (hy : nF (y - f x0) ≤ ift_radius)
+    : {p : cball nE x0 r & (ift_ball_step hr) y hy p = p}
+    := banach_fixed_point (cball_dist nE x0 r) (1 / 2) (ift_ball_step hr y hy)
          (tr (cball_center nE x0 r (Rlt_le_incl _ _ pr))).
 
-  Definition ift_inverse (y : F) : E
+  Definition ift_inverse `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsNormed0 : !IsNormed E nE} `{IsNormed1 : !IsNormed F nF}
+      (hr : forall u w, nE (u - x0) ≤ r -> nE (w - x0) ≤ r
+          -> nF ((f u - A u) - (f w - A w)) ≤ (1 / (2 * (KB + 1))) * nE (u - w))
+      `{H7 : Funext} `{IsBanach0 : !IsBanach E nE} (y : F) : E
     := match Rle_lt_dec (nF (y - f x0)) ift_radius with
-       | inl hy => (ift_fixed y hy).1.1
+       | inl hy => (ift_fixed hr y hy).1.1
        | inr _ => x0
        end.
 
-  Theorem ift_inverse_spec (y : F) (hy : nF (y - f x0) ≤ ift_radius)
-    : prod (prod (nE (ift_inverse y - x0) ≤ r) (f (ift_inverse y) = y))
-        (forall x, nE (x - x0) ≤ r -> f x = y -> x = ift_inverse y).
+  Theorem ift_inverse_spec `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsNormed0 : !IsNormed E nE} `{IsNormed1 : !IsNormed F nF}
+      (hr : forall u w, nE (u - x0) ≤ r -> nE (w - x0) ≤ r
+          -> nF ((f u - A u) - (f w - A w)) ≤ (1 / (2 * (KB + 1))) * nE (u - w))
+      `{H7 : Funext} `{IsBanach0 : !IsBanach E nE} (y : F) (hy : nF (y - f x0) ≤ ift_radius)
+    : prod (prod (nE (ift_inverse hr y - x0) ≤ r) (f (ift_inverse hr y) = y))
+        (forall x, nE (x - x0) ≤ r -> f x = y -> x = (ift_inverse hr) y).
   Proof.
     unfold ift_inverse. destruct (Rle_lt_dec (nF (y - f x0)) ift_radius) as [hy' | bad];
       [| apply Empty_rec; linarith].
-    destruct (ift_fixed y hy') as [[x hx] fx].
+    destruct (ift_fixed hr y hy') as [[x hx] fx].
     refine ((fst (cball_pred_iff nE x0 r x) hx, ift_step_fixed y x (ap pr1 fx)),
              fun x' hx' fx' => _).
     pose (p' := (x'; snd (cball_pred_iff nE x0 r x') hx') : cball nE x0 r).
-    refine (ap pr1 (fixed_point_unique (cball_dist nE x0 r) (1 / 2) (ift_ball_step y hy')
+    refine (ap pr1 (fixed_point_unique (cball_dist nE x0 r) (1 / 2) (ift_ball_step hr y hy')
                       p' (x; hx) _ fx)).
-    exact (path_sigma_hprop (ift_ball_step y hy' p') p' (ift_step_of_fixed y x' fx')).
+    exact (path_sigma_hprop (ift_ball_step hr y hy' p') p' (ift_step_of_fixed y x' fx')).
   Qed.
 
 End InverseFunction.
 
 (** With [r] halved, the closed ball sits inside the open ball of strict
     differentiability. *)
-Theorem inverse_function `{Funext} {E F : Type} `{Plus E, Zero E, Neg E, Scalar R E}
+Theorem inverse_function `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{Funext} {E F : Type} `{Plus E, Zero E, Neg E, Scalar R E}
   `{Plus F, Zero F, Neg F, Scalar R F} (nE : E -> R) (nF : F -> R) `{!IsBanach E nE}
   `{!IsNormed F nF} (f : E -> F) (A : E -> F) (B : F -> E) `{!IsBoundedLinear (K := R) nE nF A}
   `{!IsBoundedLinear (K := R) nF nE B} (hBA : forall v, B (A v) = v)
@@ -236,6 +261,5 @@ Example ift_step_at (f : R -> R) (y x : R)
   : ift_step f (fun v => v) (fun w => w) y x = y - (f x - x)
   := idpath.
 
-Example ift_radius_at (KB r : R) : ift_radius KB r = r / (2 * (KB + 1)) := idpath.
-
-End Classical.
+Example ift_radius_at `{lem : ExcludedMiddle} `{ua : Univalence}
+    (KB r : R) : ift_radius KB r = r / (2 * (KB + 1)) := idpath.

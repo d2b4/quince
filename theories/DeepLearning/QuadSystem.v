@@ -61,11 +61,6 @@ From Quince.DeepLearning Require Import ExpSystem.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The system on the span *)
 
 Section QuadSystem.
@@ -76,14 +71,15 @@ Section QuadSystem.
   Definition quad_comb (beta : Fin N -> R) (w : fvec (R := R) d) : fvec (R := R) d
     := fvec_rec N X (fun i => beta i * dot (X i) w).
 
-  Lemma dot_quad_comb (beta : Fin N -> R) (v w : fvec (R := R) d)
+  Lemma dot_quad_comb `{ua : Univalence} (beta : Fin N -> R) (v w : fvec (R := R) d)
     : dot v (quad_comb beta w) = sum_fin N (fun i => beta i * dot (X i) w * dot (X i) v).
   Proof.
     unfold quad_comb. rewrite dot_comm, dot_fvec_rec_l. apply sum_fin_ext. intro i.
     rewrite (dot_comm _ v). reflexivity.
   Qed.
 
-  Theorem quad_comb_unique (beta : Fin N -> R) (hb : forall i, 0 < beta i)
+  Theorem quad_comb_unique `{lem : ExcludedMiddle} `{ua : Univalence}
+      (beta : Fin N -> R) (hb : forall i, 0 < beta i)
     (w1 w2 : fvec (R := R) d) (h1 : span X w1) (h2 : span X w2)
     (e : quad_comb beta w1 = quad_comb beta w2)
     : w1 = w2.
@@ -115,14 +111,15 @@ Section QuadSystem.
 
   #[local] Existing Instance R_decpaths.
 
-  Lemma dot_orth_proj (x : fvec (R := R) d) (i : Fin N)
+  Lemma dot_orth_proj `{lem : ExcludedMiddle} `{ua : Univalence} (x : fvec (R := R) d) (i : Fin N)
     : dot (X i) (orth_proj X x) = dot (X i) x.
   Proof.
     pose proof (orth_proj_residual X x i) as r.
     rewrite dot_comm, dot_plus_r, dot_neg_r in r. linarith.
   Qed.
 
-  Theorem quad_comb_exists (beta alpha : Fin N -> R) (hb : forall i, 0 < beta i)
+  Theorem quad_comb_exists `{lem : ExcludedMiddle} `{ua : Univalence}
+      (beta alpha : Fin N -> R) (hb : forall i, 0 < beta i)
     : {w : fvec (R := R) d & span X w * (quad_comb beta w = fvec_rec N X alpha)}%type.
   Proof.
     set (s := fun i => sqrt (beta i)).
@@ -149,7 +146,8 @@ Section QuadSystem.
   Qed.
 
   (** Exactly one [w] in the span solves [Σₙ βₙ ⟨xₙ, w⟩ xₙ = b]. *)
-  Theorem quad_system (beta : Fin N -> R) (hb : forall i, 0 < beta i)
+  Theorem quad_system `{lem : ExcludedMiddle} `{ua : Univalence}
+      (beta : Fin N -> R) (hb : forall i, 0 < beta i)
     (b : fvec (R := R) d) (hs : span X b)
     : {w : fvec (R := R) d & span X w * (quad_comb beta w = b)}%type.
   Proof.
@@ -176,7 +174,8 @@ Section Lemma18.
 
   #[local] Existing Instance R_decpaths.
 
-  Lemma range_in_span (w : fvec (R := R) d) (hw : Q w = w) : span Y w.
+  Lemma range_in_span `{lem : ExcludedMiddle} `{ua : Univalence}
+      (w : fvec (R := R) d) (hw : Q w = w) : span Y w.
   Proof.
     apply span_of_perp. intros z hz.
     assert (q0 : Q z = 0).
@@ -185,7 +184,8 @@ Section Lemma18.
     rewrite <- hw, hQs, q0. exact (dot_zero_r _).
   Qed.
 
-  Lemma in_span_range (w : fvec (R := R) d) (hw : span Y w) : Q w = w.
+  Lemma in_span_range `{lem : ExcludedMiddle} `{ua : Univalence}
+      (w : fvec (R := R) d) (hw : span Y w) : Q w = w.
   Proof.
     set (r := w + - Q w).
     assert (h1 : dot w r = 0).
@@ -199,16 +199,18 @@ Section Lemma18.
     pose proof (ap10 z j) as zj. change (w j + - Q w j = 0) in zj. linarith.
   Qed.
 
-  Lemma proj_quad_comb (beta : Fin N -> R) (w : fvec (R := R) d) (hw : Q w = w)
+  Lemma proj_quad_comb `{lem : ExcludedMiddle} `{ua : Univalence}
+      (beta : Fin N -> R) (w : fvec (R := R) d) (hw : Q w = w)
     : Q (quad_comb X beta w) = quad_comb Y beta w.
   Proof.
     apply eq_of_dot_all. intro z.
-    rewrite hQs, dot_comm, dot_quad_comb, (dot_comm _ z), dot_quad_comb.
+    rewrite hQs, dot_comm, (@dot_quad_comb _ _ _ ua), (dot_comm _ z), (@dot_quad_comb _ _ _ ua).
     apply sum_fin_ext. intro i. unfold Y.
     rewrite <- (hQs (X i) z), (hQs (X i) w), hw. reflexivity.
   Qed.
 
-  Theorem lemma18 (beta : Fin N -> R) (hb : forall i, 0 < beta i) (r : fvec (R := R) d)
+  Theorem lemma18 `{lem : ExcludedMiddle} `{ua : Univalence}
+      (beta : Fin N -> R) (hb : forall i, 0 < beta i) (r : fvec (R := R) d)
     : {w : fvec (R := R) d & (Q w = w) * (Q (quad_comb X beta w) = Q r)}%type.
   Proof.
     assert (hp : IsHProp {w : fvec (R := R) d
@@ -224,7 +226,7 @@ Section Lemma18.
   Qed.
 
   (** The paper's weights [βₙ = exp(-⟨xₙ, w̃⟩)]. *)
-  Corollary lemma18_exp (wt r : fvec (R := R) d)
+  Corollary lemma18_exp `{lem : ExcludedMiddle} `{ua : Univalence} (wt r : fvec (R := R) d)
     : {w : fvec (R := R) d
        & (Q w = w) * (Q (quad_comb X (fun i => exp (- dot (X i) wt)) w) = Q r)}%type.
   Proof. exact (lemma18 _ (fun i => exp_pos _) r). Qed.
@@ -243,5 +245,3 @@ Example quad_comb_no_points `{Funext} {d : nat} (X : Fin 0 -> fvec (R := R) d)
   (beta : Fin 0 -> R) (w : fvec (R := R) d)
   : quad_comb X beta w = 0
   := idpath.
-
-End Classical.

@@ -153,7 +153,7 @@ Section Points.
                                                        then b i * dot (X i) (w j) * dot (X i) v
                                                        else 0)) l
                 + sum_fin N (fun i => if S_ l i then b i * dot (X i) (w l) * dot (X i) v else 0)).
-      rewrite dot_plus_l, IH, dot_comm, dot_quad_comb. apply ap. apply sum_fin_ext. intro i.
+      rewrite dot_plus_l, IH, dot_comm, (dot_quad_comb _). apply ap. apply sum_fin_ext. intro i.
       destruct (bool_cases (S_ l i)) as [e | e].
       + rewrite (mask_true X _ i e), e. reflexivity.
       + rewrite (mask_false X _ i e), e, !dot_zero_l. cring_paths.

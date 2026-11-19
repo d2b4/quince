@@ -36,11 +36,6 @@ From Quince.Analysis Require Import Sequences Series AbsoluteSeries GeometricSer
   CauchyProduct MultiIndex MultiPowerSeries.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Monomials, pointwise *)
 
 Lemma mpow_ext {n : nat} (x y : Fin n -> R) (a : Fin n -> nat) (h : forall i, x i = y i)
@@ -50,7 +45,7 @@ Proof. apply prod_fin_ext; intros i. rewrite h. reflexivity. Qed.
 (** * 2. The geometric series *)
 
 (** The part of degree [d] in [n + 1] variables is a Cauchy coefficient. *)
-Lemma msum_mpow_succ (n d : nat) (q : Fin (S n) -> R)
+Lemma msum_mpow_succ `{ua : Univalence} (n d : nat) (q : Fin (S n) -> R)
   : msum (S n) d (mpow q)
     = cauchy_coef (pow (q (inr tt))) (fun j => msum n j (mpow (fun i => q (inl i)))) d.
 Proof.
@@ -61,7 +56,7 @@ Proof.
   cring_paths.
 Qed.
 
-Lemma msum_zero_vars_sum (F : (Fin 0 -> nat) -> R)
+Lemma msum_zero_vars_sum `{lem : ExcludedMiddle} `{ua : Univalence} (F : (Fin 0 -> nat) -> R)
   : infinite_sum (fun d => msum 0 d F) (F (fun i => Empty_rec i)).
 Proof.
   apply (Un_cv_ext (fun _ => F (fun i => Empty_rec i))); [| apply Un_cv_const].
@@ -71,7 +66,7 @@ Proof.
     cring_paths.
 Qed.
 
-Theorem msum_mpow_geom (n : nat) (q : Fin n -> R)
+Theorem msum_mpow_geom `{lem : ExcludedMiddle} `{ua : Univalence} (n : nat) (q : Fin n -> R)
   (h0 : forall i, 0 ≤ q i) (h1 : forall i, q i < 1)
   : infinite_sum (fun d => msum n d (mpow q)) (prod_fin n (fun i => / (1 - q i))).
 Proof.
@@ -89,16 +84,15 @@ Qed.
 
 Section Polydisc.
 
-  Context {n : nat} (a : (Fin n -> nat) -> R) (rho : Fin n -> R) (M : R)
-    (hrho : forall i, 0 < rho i) (hM : forall α, Rabs (a α) * mpow rho α ≤ M)
-    (x : Fin n -> R) (hx : forall i, Rabs (x i) < rho i).
+  Context {n : nat} (a : (Fin n -> nat) -> R) (rho : Fin n -> R) (M : R) (hrho : forall i, 0 < rho i)
+    (x : Fin n -> R).
 
-  Let q : Fin n -> R := fun i => Rabs (x i) / rho i.
+  Let q `{lem : ExcludedMiddle} `{ua : Univalence} : Fin n -> R := fun i => Rabs (x i) / rho i.
 
-  Let q0 (i : Fin n) : 0 ≤ q i.
+  Let q0 `{lem : ExcludedMiddle} `{ua : Univalence} (i : Fin n) : 0 ≤ q i.
   Proof. apply Rmult_le_pos; [apply Rabs_pos | apply Rlt_le_incl, Rinv_pos, hrho]. Qed.
 
-  Let q1 (i : Fin n) : q i < 1.
+  Let q1 `{lem : ExcludedMiddle} `{ua : Univalence} (hx : forall i, Rabs (x i) < rho i) (i : Fin n) : q i < 1.
   Proof.
     assert (rn : rho i <> 0). { intros e. pose proof (hrho i). rewrite e in X. linarith. }
     assert (e : q i = 1 - (rho i - Rabs (x i)) * / rho i).
@@ -107,7 +101,8 @@ Section Polydisc.
     linarith.
   Qed.
 
-  Lemma mhom_abs_bound_polydisc (d : nat)
+  Lemma mhom_abs_bound_polydisc `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hM : forall α, Rabs (a α) * mpow rho α ≤ M) (d : nat)
     : mhom (fun α => Rabs (a α)) d (fun i => Rabs (x i)) ≤ M * msum n d (mpow q).
   Proof.
     unfold mhom. rewrite <- msum_scal. apply msum_le; intros α.
@@ -119,24 +114,25 @@ Section Polydisc.
       unfold q. cfield_paths. exact rn.
   Qed.
 
-  Theorem mps_abs_cv_polydisc
+  Theorem mps_abs_cv_polydisc `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hM : forall α, Rabs (a α) * mpow rho α ≤ M) (hx : forall i, Rabs (x i) < rho i)
     : {s : R & (infinite_sum (fun d => mhom (fun α => Rabs (a α)) d (fun i => Rabs (x i))) s
                 * (s ≤ M * prod_fin n (fun i => / (1 - Rabs (x i) / rho i))))%type}.
   Proof.
-    pose proof (infinite_sum_scal M _ _ (msum_mpow_geom n q q0 q1)) as G.
+    pose proof (infinite_sum_scal M _ _ (msum_mpow_geom n q q0 (q1 hx))) as G.
     destruct (sum_cv_compare _ _ (fun d => transport (fun t => t ≤ _)
-                (Rabs_right _ (mhom_abs_nonneg a d x))^ (mhom_abs_bound_polydisc d)) _ G)
+                (Rabs_right _ (mhom_abs_nonneg a d x))^ (mhom_abs_bound_polydisc hM d)) _ G)
       as [s hs].
     exists s. split; [exact hs |].
-    exact (infinite_sum_le _ _ _ _ mhom_abs_bound_polydisc hs G).
+    exact (infinite_sum_le _ _ _ _ (mhom_abs_bound_polydisc hM) hs G).
   Qed.
 
-  Theorem mps_cv_polydisc : {s : R & mps_sum a x s}.
+  Theorem mps_cv_polydisc `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hM : forall α, Rabs (a α) * mpow rho α ≤ M) (hx : forall i, Rabs (x i) < rho i)
+      : {s : R & mps_sum a x s}.
   Proof.
-    destruct mps_abs_cv_polydisc as [l [hl _]].
+    destruct (mps_abs_cv_polydisc hM hx) as [l [hl _]].
     exact (sum_cv_compare _ _ (fun d => mhom_abs_le a d x) l hl).
   Qed.
 
 End Polydisc.
-
-End Classical.

@@ -104,9 +104,9 @@ Section RuleWeight.
     assert (e : value_lim t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 η hη0 θ1 hμ1 hη1
                 = ltv t reward σ γ hγ0 hγ1).
     { apply path_forall. intros y.
-      exact (value_lim_rule t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 hμ η hη0 hη1 θ1 σ hσ
+      exact (value_lim_rule t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ η hη0 θ1 hμ1 hη1 σ hσ
           hopt y). }
-    rewrite <- e, <- (q_lim_act t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 η hη0 hη1 θ1 x a).
+    rewrite <- e, <- (q_lim_act t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 η hη0 θ1 hμ1 hη1 x a).
     unfold adv_lim in h. exact ((group_eq_of_op_inv (op := plus) _ _ h) @ ap10 e x).
   Qed.
 

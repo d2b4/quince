@@ -47,11 +47,6 @@ From Quince.DeepLearning Require Import Sigmoidal LogisticSeparable LogisticSmoo
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance isinnerproduct_dot.
 
 Local Notation dlog := (fun u : R => - logistic (- u)).
@@ -59,7 +54,8 @@ Local Notation dlog := (fun u : R => - logistic (- u)).
 (** * 1. The logistic loss meets the hypotheses *)
 
 (** [σ(-u) = e^(-u) / (1 + e^(-u))]. *)
-Lemma logistic_neg_exp (u : R) : logistic (- u) = exp (- u) * / (1 + exp (- u)).
+Lemma logistic_neg_exp `{lem : ExcludedMiddle} `{ua : Univalence}
+    (u : R) : logistic (- u) = exp (- u) * / (1 + exp (- u)).
 Proof.
   unfold logistic. rewrite Ropp_involutive.
   pose proof (exp_pos u) as p.
@@ -67,7 +63,8 @@ Proof.
 Qed.
 
 (** [σ] increases. *)
-Lemma logistic_mono (a b : R) (h : a ≤ b) : logistic a ≤ logistic b.
+Lemma logistic_mono `{lem : ExcludedMiddle} `{ua : Univalence}
+    (a b : R) (h : a ≤ b) : logistic a ≤ logistic b.
 Proof.
   unfold logistic.
   pose proof (exp_pos (- b)) as p. pose proof Rlt_0_1.
@@ -77,7 +74,7 @@ Proof.
 Qed.
 
 (** For [x > 0]: [(1 - x) x ≤ x / (1 + x) ≤ (1 + x) x]. *)
-Lemma frac_bounds (x : R) (hx : 0 < x)
+Lemma frac_bounds `{lem : ExcludedMiddle} `{ua : Univalence} (x : R) (hx : 0 < x)
   : (x * / (1 + x) ≤ (1 + x) * x) * ((1 - x) * x ≤ x * / (1 + x)).
 Proof.
   pose proof Rlt_0_1 as o1.
@@ -105,11 +102,12 @@ Proof.
     rewrite e4. exact m.
 Qed.
 
-Lemma dlog_neg (u : R) : dlog u < 0.
+Lemma dlog_neg `{lem : ExcludedMiddle} `{ua : Univalence} (u : R) : dlog u < 0.
 Proof. pose proof (logistic_pos (- u)). cbn beta. linarith. Qed.
 
 (** The upper tail, with [μ₊ = 1]. *)
-Lemma dlog_upper (u : R) : - dlog u ≤ (1 + exp (- (1 * u))) * exp (- u).
+Lemma dlog_upper `{lem : ExcludedMiddle} `{ua : Univalence}
+    (u : R) : - dlog u ≤ (1 + exp (- (1 * u))) * exp (- u).
 Proof.
   cbn beta. rewrite Ropp_involutive, logistic_neg_exp.
   assert (e : 1 * u = u) by cring_paths. rewrite e.
@@ -117,7 +115,8 @@ Proof.
 Qed.
 
 (** The lower tail, with [μ₋ = 1]. *)
-Lemma dlog_lower (u : R) : (1 - exp (- (1 * u))) * exp (- u) ≤ - dlog u.
+Lemma dlog_lower `{lem : ExcludedMiddle} `{ua : Univalence}
+    (u : R) : (1 - exp (- (1 * u))) * exp (- u) ≤ - dlog u.
 Proof.
   cbn beta. rewrite Ropp_involutive, logistic_neg_exp.
   assert (e : 1 * u = u) by cring_paths. rewrite e.
@@ -125,18 +124,21 @@ Proof.
 Qed.
 
 (** [-ℓ'(u) ≥ σ(-M)] for [u ≤ M]. *)
-Lemma dlog_below (M u : R) (h : u ≤ M) : logistic (- M) ≤ - dlog u.
+Lemma dlog_below `{lem : ExcludedMiddle} `{ua : Univalence}
+    (M u : R) (h : u ≤ M) : logistic (- M) ≤ - dlog u.
 Proof.
   cbn beta. rewrite Ropp_involutive. apply logistic_mono. linarith.
 Qed.
 
-Lemma dlog_sup : merely {u0 : R & {d0 : R & ((0 < d0) * (forall u, u ≤ u0 -> d0 ≤ - dlog u))%type}}.
+Lemma dlog_sup `{lem : ExcludedMiddle} `{ua : Univalence}
+    : merely {u0 : R & {d0 : R & ((0 < d0) * (forall u, u ≤ u0 -> d0 ≤ - dlog u))%type}}.
 Proof.
   apply tr. exact (0; (logistic (- 0); (logistic_pos _, fun u hu => dlog_below 0 u hu))).
 Qed.
 
 (** [ℓ] takes values below every [ε > 0]. *)
-Lemma logistic_loss_small (eps : R) (he : 0 < eps) : merely {M : R & logistic_loss M < eps}.
+Lemma logistic_loss_small `{lem : ExcludedMiddle} `{ua : Univalence}
+    (eps : R) (he : 0 < eps) : merely {M : R & logistic_loss M < eps}.
 Proof.
   apply tr. pose proof Rlt_0_2 as t2.
   assert (h2 : 0 < eps / 2) by exact (Rdiv_pos _ _ he t2).
@@ -147,7 +149,8 @@ Proof.
   linarith.
 Qed.
 
-Lemma dlog_lip (u v : R) : Rabs (dlog u - dlog v) ≤ / 4 * Rabs (u - v).
+Lemma dlog_lip `{lem : ExcludedMiddle} `{ua : Univalence}
+    (u v : R) : Rabs (dlog u - dlog v) ≤ / 4 * Rabs (u - v).
 Proof.
   pose proof (logistic_lipschitz (- u) (- v)) as k. cbn beta.
   assert (e : - logistic (- u) - - logistic (- v) = - (logistic (- u) - logistic (- v)))
@@ -156,51 +159,54 @@ Proof.
   rewrite e, Rabs_Ropp. rewrite e2, Rabs_Ropp in k. exact k.
 Qed.
 
-Lemma quarter_nonneg : 0 ≤ / (4 : R).
+Lemma quarter_nonneg `{lem : ExcludedMiddle} `{ua : Univalence} : 0 ≤ / (4 : R).
 Proof. apply Rlt_le_incl, Rinv_pos. pose proof Rlt_0_1. linarith. Qed.
 
 (** * 2. Lemma 1 *)
 
 Section Lemma1.
 
-  Context `{Funext} {d N : nat} (X : Fin N -> fvec (R := R) d)
-    (L : R) (hL : data_sq X / 4 ≤ L) (h0 : 0 < L) (w0 : fvec (R := R) d).
+  Context `{Funext} {d N : nat} (X : Fin N -> fvec (R := R) d) (L : R) (h0 : 0 < L) (w0 : fvec (R := R) d).
 
   Local Notation wt t := (gd_iter L (emp_grad X) w0 t).
 
-  Let hL' : / 4 * data_sq X ≤ L := Rle_rewrite_l (Rmult_comm _ _) hL.
+  Local Notation hL' hL := (Rle_rewrite_l (Rmult_comm _ _) hL : / 4 * data_sq X ≤ L).
 
   (** Lemma 1: some iterate has a gradient as small as wanted. *)
-  Theorem gd_grad_small (eta : R) (he : 0 < eta)
+  Theorem gd_grad_small `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hL : data_sq X / 4 ≤ L) (eta : R) (he : 0 < eta)
     : merely {t : nat & dot (emp_grad X (wt t)) (emp_grad X (wt t)) < eta}.
   Proof.
     exact (loss_gd_grad_small X logistic_loss dlog (/ 4) quarter_nonneg logistic_loss_pos
-             dlog_sup L hL' h0 w0 logistic_loss_deriv dlog_lip eta he).
+             dlog_sup L (hL' hL) h0 w0 logistic_loss_deriv dlog_lip eta he).
   Qed.
 
   (** Lemma 1: the risk tends to [0]. *)
-  Theorem gd_loss_to_zero (sep : IsSeparable X) (eps : R) (he : 0 < eps)
+  Theorem gd_loss_to_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hL : data_sq X / 4 ≤ L) (sep : IsSeparable X) (eps : R) (he : 0 < eps)
     : merely {T : nat & forall t, (T <= t)%nat -> emp_loss X (wt t) < eps}.
   Proof.
     exact (loss_gd_risk_to_zero X logistic_loss dlog (/ 4) quarter_nonneg logistic_loss_pos
-             dlog_neg logistic_loss_small dlog_sup L hL' h0 w0 logistic_loss_deriv dlog_lip
+             dlog_neg logistic_loss_small dlog_sup L (hL' hL) h0 w0 logistic_loss_deriv dlog_lip
              sep eps he).
   Qed.
 
   (** Lemma 1 (3): every margin tends to [∞]. *)
-  Theorem gd_margins_diverge (sep : IsSeparable X) (M : R)
+  Theorem gd_margins_diverge `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hL : data_sq X / 4 ≤ L) (sep : IsSeparable X) (M : R)
     : merely {T : nat & forall t i, (T <= t)%nat -> M ≤ dot (X i) (wt t)}.
   Proof.
     exact (loss_gd_margins_diverge X logistic_loss dlog (/ 4) quarter_nonneg logistic_loss_pos
-             dlog_neg logistic_loss_small dlog_sup L hL' h0 w0 logistic_loss_deriv dlog_lip sep M).
+             dlog_neg logistic_loss_small dlog_sup L (hL' hL) h0 w0 logistic_loss_deriv dlog_lip sep M).
   Qed.
 
   (** Lemma 1 (2): [‖w(t)‖²] tends to [∞], given one point. *)
-  Theorem gd_norm_diverges (sep : IsSeparable X) (i0 : Fin N) (M : R)
+  Theorem gd_norm_diverges `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hL : data_sq X / 4 ≤ L) (sep : IsSeparable X) (i0 : Fin N) (M : R)
     : merely {T : nat & forall t, (T <= t)%nat -> M ≤ dot (wt t) (wt t)}.
   Proof.
     exact (loss_gd_norm_diverges X logistic_loss dlog (/ 4) quarter_nonneg logistic_loss_pos
-             dlog_neg logistic_loss_small dlog_sup L hL' h0 w0 logistic_loss_deriv dlog_lip
+             dlog_neg logistic_loss_small dlog_sup L (hL' hL) h0 w0 logistic_loss_deriv dlog_lip
              sep i0 M).
   Qed.
 
@@ -210,39 +216,43 @@ End Lemma1.
 
 Section Theorem9.
 
-  Context `{Funext} {d N : nat} (X : Fin N -> fvec (R := R) d) (L : R)
-    (w0 wh wt : fvec (R := R) d) (supp : Fin N -> Bool) (alpha : Fin N -> R)
-    (hS : forall i, (supp i = true -> dot (X i) wh = 1)
-                   * (supp i = false -> 1 < dot (X i) wh))
-    (hKKT : wh = fvec_rec N X (kkt_mult supp alpha))
-    (hwt : forall i, supp i = true -> / L * kkt_weight X wt i = alpha i)
-    (hL : data_sq X / 4 ≤ L) (h0 : 0 < L) (hwh : IsMaxMargin X wh).
+  Context `{Funext} {d N : nat} (X : Fin N -> fvec (R := R) d) (L : R) (w0 wh wt : fvec (R := R) d)
+    (supp : Fin N -> Bool) (alpha : Fin N -> R) (hKKT : wh = fvec_rec N X (kkt_mult supp alpha))
+    (h0 : 0 < L).
 
   Local Notation w := (gd_iter L (emp_grad X) w0).
 
-  Let hL' : / 4 * data_sq X ≤ L := Rle_rewrite_l (Rmult_comm _ _) hL.
+  Local Notation hL' hL := (Rle_rewrite_l (Rmult_comm _ _) hL : / 4 * data_sq X ≤ L).
 
   (** Theorem 9 for the logistic loss: the residual
       [w(t) - ŵ ln t - w̃] is bounded. *)
-  Theorem logistic_residual_bounded
+  Theorem logistic_residual_bounded `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hS : forall i, (supp i = true -> dot (X i) wh = 1)
+                   * (supp i = false -> 1 < dot (X i) wh))
+      (hwt : forall i, supp i = true -> / L * kkt_weight X wt i = alpha i) (hL : data_sq X / 4 ≤ L)
+      (hwh : IsMaxMargin X wh)
     : merely {C : R & forall t : nat, (1 <= t)%nat ->
         norm sqrt (w t - (scalar (ln (INR t)) wh + wt)) ≤ C}.
   Proof.
     exact (tail_residual_bounded X logistic_loss dlog (/ 4) L w0 wh wt supp alpha 1 1 0 0
              dlog_neg Rlt_0_1 Rlt_0_1 (fun u _ => dlog_upper u) (fun u _ => dlog_lower u)
              hS hKKT hwt logistic_loss_deriv (fun u => Rlt_le_incl _ _ (logistic_loss_pos u))
-             quarter_nonneg dlog_lip dlog_sup hL' h0 hwh).
+             quarter_nonneg dlog_lip dlog_sup (hL' hL) h0 hwh).
   Qed.
 
   (** With one point, the direction [w(t)/‖w(t)‖ → ŵ/‖ŵ‖]. *)
-  Theorem logistic_direction (i0 : Fin N) (eps : R) (he : 0 < eps)
+  Theorem logistic_direction `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hS : forall i, (supp i = true -> dot (X i) wh = 1)
+                   * (supp i = false -> 1 < dot (X i) wh))
+      (hwt : forall i, supp i = true -> / L * kkt_weight X wt i = alpha i) (hL : data_sq X / 4 ≤ L)
+      (hwh : IsMaxMargin X wh) (i0 : Fin N) (eps : R) (he : 0 < eps)
     : merely {T : nat & forall t, (T <= t)%nat ->
         norm sqrt (scalar (/ norm sqrt (w t)) (w t) - scalar (/ norm sqrt wh) wh) < eps}.
   Proof.
     exact (tail_direction X logistic_loss dlog (/ 4) L w0 wh wt supp alpha 1 1 0 0
              dlog_neg Rlt_0_1 Rlt_0_1 (fun u _ => dlog_upper u) (fun u _ => dlog_lower u)
              hS hKKT hwt logistic_loss_deriv (fun u => Rlt_le_incl _ _ (logistic_loss_pos u))
-             quarter_nonneg dlog_lip dlog_sup i0 hL' h0 hwh eps he).
+             quarter_nonneg dlog_lip dlog_sup i0 (hL' hL) h0 hwh eps he).
   Qed.
 
 End Theorem9.
@@ -250,13 +260,13 @@ End Theorem9.
 (** * 4. Theorem 3 *)
 
 (** The level [M = ln 2] of StageLogLog's hypotheses. *)
-Lemma ln_two_nonneg : 0 ≤ ln 2.
+Lemma ln_two_nonneg `{lem : ExcludedMiddle} `{ua : Univalence} : 0 ≤ ln 2.
 Proof.
   pose proof Rlt_0_1 as o1. pose proof (ln_le 1 2 o1 ltac:(linarith)) as k.
   rewrite ln_1 in k. exact k.
 Qed.
 
-Lemma exp_neg_ln_two : exp (- (1 * ln 2)) ≤ / 2.
+Lemma exp_neg_ln_two `{lem : ExcludedMiddle} `{ua : Univalence} : exp (- (1 * ln 2)) ≤ / 2.
 Proof.
   assert (e : 1 * ln 2 = ln 2) by cring_paths.
   rewrite e, exp_Ropp, (exp_ln _ Rlt_0_2). exact (Rle_refl _).
@@ -264,46 +274,44 @@ Qed.
 
 Section Theorem3.
 
-  Context `{Funext} `{HasTrChoice 0 nat} {d N : nat}
-    (X : Fin (S N) -> fvec (R := R) d) (sep : IsSeparable X)
-    (L : R) (hL : data_sq X / 4 ≤ L) (hL0 : 0 < L) (w0 : fvec (R := R) d).
+  Context `{Funext} `{HasTrChoice 0 nat} {d N : nat} (X : Fin (S N) -> fvec (R := R) d)
+    (sep : IsSeparable X) (L : R) (hL0 : 0 < L) (w0 : fvec (R := R) d).
 
   Local Notation w t := (gd_iter L (emp_grad X) w0 t).
   Local Notation wh := (st_wh X (mm_stage X sep 0)).
   Local Notation nrm := (inner_norm (dot (n := d))).
 
-  Let hL' : / 4 * data_sq X ≤ L := Rle_rewrite_l (Rmult_comm _ _) hL.
+  Local Notation hL' hL := (Rle_rewrite_l (Rmult_comm _ _) hL : / 4 * data_sq X ≤ L).
 
-  Let hsm : IsSmoothVec L (emp_loss X) (loss_grad X dlog)
-    := loss_risk_smooth X logistic_loss dlog (/ 4) quarter_nonneg logistic_loss_deriv dlog_lip
-         L hL'.
+  Local Notation hsm hL := (loss_risk_smooth X logistic_loss dlog (/ 4) quarter_nonneg logistic_loss_deriv dlog_lip
+         L (hL' hL) : IsSmoothVec L (emp_loss X) (loss_grad X dlog)).
 
   (** Theorem 3 at the logistic loss, for every separable dataset:
       [‖w(t) - ŵ ln t‖ ≤ A ln ln t + C] past a time [T]. *)
-  Theorem logistic_theorem3_residual
+  Theorem logistic_theorem3_residual `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hL : data_sq X / 4 ≤ L)
     : {A : R & {C : R & {T : nat & forall t, (T < t)%nat ->
         nrm (w t - scalar (ln (INR t)) wh) ≤ A * ln (ln (INR t)) + C}}}.
   Proof.
     exact (theorem3_loglog_stop X sep (/ L) (Rinv_pos _ hL0) (ln 2) 1 1 (logistic (- ln 2))
              Rlt_0_1 Rlt_0_1 ln_two_nonneg (logistic_pos _) dlog 0 0 dlog_neg
              ln_two_nonneg ln_two_nonneg (dlog_below (ln 2)) L
-             w0 hL0 (emp_loss X) hsm (emp_loss_nonneg X) (fun u _ => dlog_upper u) (fun u _ => dlog_lower u) exp_neg_ln_two
+             w0 hL0 (emp_loss X) (hsm hL) (emp_loss_nonneg X) (fun u _ => dlog_upper u) (fun u _ => dlog_lower u) exp_neg_ln_two
              idpath).
   Qed.
 
   (** Theorem 3's direction at the logistic loss, for every separable
       dataset: [w(t)/‖w(t)‖ → ŵ/‖ŵ‖]. *)
-  Theorem logistic_theorem3_direction (eps : R) (he : 0 < eps)
+  Theorem logistic_theorem3_direction `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hL : data_sq X / 4 ≤ L) (eps : R) (he : 0 < eps)
     : merely {T : nat & forall t, (T <= t)%nat ->
         nrm (scalar (/ nrm (w t)) (w t) - scalar (/ nrm wh) wh) < eps}.
   Proof.
     exact (theorem3_direction X sep (/ L) (Rinv_pos _ hL0) (ln 2) 1 1 (logistic (- ln 2))
              Rlt_0_1 Rlt_0_1 ln_two_nonneg (logistic_pos _) dlog 0 0 dlog_neg
              ln_two_nonneg ln_two_nonneg (dlog_below (ln 2)) L
-             w0 hL0 (emp_loss X) hsm (emp_loss_nonneg X) (fun u _ => dlog_upper u) (fun u _ => dlog_lower u) exp_neg_ln_two
+             w0 hL0 (emp_loss X) (hsm hL) (emp_loss_nonneg X) (fun u _ => dlog_upper u) (fun u _ => dlog_lower u) exp_neg_ln_two
              idpath eps he).
   Qed.
 
 End Theorem3.
-
-End Classical.

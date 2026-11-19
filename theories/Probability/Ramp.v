@@ -33,16 +33,13 @@ From Quince.Measure Require Import IndicatorReal Borel.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The ramp *)
 
-Definition ramp (a b x : R) : R := clamp 0 1 (/ (b - a) * (b - x)).
+Definition ramp `{lem : ExcludedMiddle} `{ua : Univalence}
+    (a b x : R) : R := clamp 0 1 (/ (b - a) * (b - x)).
 
-Lemma continuity_pt_ramp (a b x0 : R) : continuity_pt (ramp a b) x0.
+Lemma continuity_pt_ramp `{lem : ExcludedMiddle} `{ua : Univalence}
+    (a b x0 : R) : continuity_pt (ramp a b) x0.
 Proof.
   refine (continuity_pt_comp (fun x => / (b - a) * (b - x)) (clamp 0 1) x0 _
             (continuity_pt_clamp 0 1 _)).
@@ -50,19 +47,19 @@ Proof.
                                       (continuity_pt_id x0))).
 Qed.
 
-Lemma ramp_nonneg (a b x : R) : 0 ≤ ramp a b x.
+Lemma ramp_nonneg `{lem : ExcludedMiddle} `{ua : Univalence} (a b x : R) : 0 ≤ ramp a b x.
 Proof. exact (clamp_lo 0 1 _). Qed.
 
-Lemma ramp_le_one (a b x : R) : ramp a b x ≤ 1.
+Lemma ramp_le_one `{lem : ExcludedMiddle} `{ua : Univalence} (a b x : R) : ramp a b x ≤ 1.
 Proof. exact (clamp_hi 0 1 _ (Rlt_le_incl _ _ Rlt_0_1)). Qed.
 
 Section Ramp.
 
   Context (a b : R) (hab : a < b).
 
-  Let hinv : 0 < / (b - a) := Rinv_pos (b - a) ltac:(linarith).
+  Let hinv `{lem : ExcludedMiddle} `{ua : Univalence} : 0 < / (b - a) := Rinv_pos (b - a) ltac:(linarith).
 
-  Lemma ramp_left (x : R) (hx : x ≤ a) : ramp a b x = 1.
+  Lemma ramp_left `{lem : ExcludedMiddle} `{ua : Univalence} (x : R) (hx : x ≤ a) : ramp a b x = 1.
   Proof.
     apply (clamp_above 0 1 _ (Rlt_le_incl _ _ Rlt_0_1)).
     assert (e : / (b - a) * (b - a) = 1).
@@ -71,7 +68,7 @@ Section Ramp.
     rewrite <- e. apply (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ hinv)). linarith.
   Qed.
 
-  Lemma ramp_right (x : R) (hx : b ≤ x) : ramp a b x = 0.
+  Lemma ramp_right `{lem : ExcludedMiddle} `{ua : Univalence} (x : R) (hx : b ≤ x) : ramp a b x = 0.
   Proof.
     apply clamp_below.
     assert (e : / (b - a) * 0 = 0) by cring_paths.
@@ -86,14 +83,16 @@ Section Indicators.
 
   Context (a b : R) (hab : a < b).
 
-  Lemma rind_le_ramp (x : R) : rind (ray_le a) x ≤ ramp a b x.
+  Lemma rind_le_ramp `{lem : ExcludedMiddle} `{ua : Univalence}
+      (x : R) : rind (ray_le a) x ≤ ramp a b x.
   Proof.
     destruct (Rle_lt_dec x a) as [h | h].
     - rewrite (rind_in _ x h), (ramp_left a b hab x h). exact (Rle_refl 1).
     - rewrite (rind_out _ x (fun k => Rlt_not_le _ _ h k)). exact (ramp_nonneg a b x).
   Qed.
 
-  Lemma ramp_le_rind (x : R) : ramp a b x ≤ rind (ray_le b) x.
+  Lemma ramp_le_rind `{lem : ExcludedMiddle} `{ua : Univalence}
+      (x : R) : ramp a b x ≤ rind (ray_le b) x.
   Proof.
     destruct (Rle_lt_dec x b) as [h | h].
     - rewrite (rind_in _ x h). exact (ramp_le_one a b x).
@@ -104,8 +103,8 @@ End Indicators.
 
 (** * 3. Examples *)
 
-Example ramp_at (a b x : R) : ramp a b x = clamp 0 1 (/ (b - a) * (b - x)) := idpath.
+Example ramp_at `{lem : ExcludedMiddle} `{ua : Univalence}
+    (a b x : R) : ramp a b x = clamp 0 1 (/ (b - a) * (b - x)) := idpath.
 
-Example ramp_zero_one_at_zero : ramp 0 1 0 = 1 := ramp_left 0 1 Rlt_0_1 0 (Rle_refl 0).
-
-End Classical.
+Example ramp_zero_one_at_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+    : ramp 0 1 0 = 1 := ramp_left 0 1 Rlt_0_1 0 (Rle_refl 0).

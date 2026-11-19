@@ -147,3 +147,9 @@ is written and when to add one.
   then becoming the notation's parameter. Not when a proof unfolds it:
   `unfold x` on a notation is a syntax error ("[unfold_occ] expected"),
   as in Topology/LaxMilgram's `Let A`; keep such a `Let` (2026-11-19).
+- An existing `Local Notation x := (t)` (or a `Let x := t` that the
+  rewrite turned into `t hf hp` by adding moved arguments) whose body
+  names a moved binder fails with "The reference hp was not found":
+  give the notation the binders as parameters, `Local Notation x hf hp
+  := (t)`, and write each use `(x hf hp)` (MDP/TsitsiklisBeta,
+  Complex/CGoursatVertex, 2026-11-19, step (47)).

@@ -52,37 +52,13 @@ From Quince.MDP Require Import DvoretzkyL2 TsitsiklisScale TsitsiklisConstants T
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 
 Section Beta.
-  Context `{HasTrChoice 0 nat} {X : Type} `{IsSigmaAlgebra X}
-    (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}
+  Context `{HasTrChoice 0 nat} {X : Type} `{IsSigmaAlgebra X} (P : (X -> HProp) -> R)
     (F : nat -> (X -> HProp) -> Type) `{!IsFiltration F}.
-  Context {n : nat} (x alpha beta w Fd : nat -> Fin n -> X -> R) (rho D A B : R)
-    (hr0 : 0 ≤ rho) (hr1 : rho < 1) (hD : 0 ≤ D) (hA : 0 ≤ A) (hB : 0 ≤ B)
-    `{hw : forall t i, IsLp (pmeasure P) 2 (w t i)}
-    (mx0 : forall i, @IsMeasurableMap X R (F 0%nat) _ (x 0%nat i))
-    (ma : forall i, IsAdapted F (fun t => alpha t i))
-    (mb : forall i, IsAdapted F (fun t => beta t i))
-    (mF : forall t i, @IsMeasurableMap X R (F (S t)) _ (Fd t i))
-    (mw : forall t i, @IsMeasurableMap X R (F (S t)) _ (w t i))
-    (ha01 : ae (pmeasure P) (fun z => forall t i, (0 ≤ alpha t i z) * (alpha t i z ≤ 1)))
-    (hb0 : ae (pmeasure P) (fun z => forall t i, 0 ≤ beta t i z))
-    (hba : ae (pmeasure P) (fun z => forall t i, beta t i z ≤ alpha t i z))
-    (ha : ae (pmeasure P) (fun z => forall i, cv_infty (sum_range (fun t => alpha t i z))))
-    (hce : forall t i, cond_exp (pmeasure P) (F t) (filtration_sigma t) (filtration_sub t)
-                         (l2_class (pmeasure P) (w t i)) = zero_l2 (pmeasure P))
-    (hv : forall t i, {g : X -> ennreal
-                       & prod (is_cond_exp_pos (pmeasure P) (F t) (fun z => of_real (w t i z * w t i z)) g)
-                           (ae (pmeasure P) (fun z => g z ≤ of_real
-                              (A + B * (runmax (fun s => vmax_abs n (fun j => x s j z)) t
-                                        * runmax (fun s => vmax_abs n (fun j => x s j z)) t))))})
-    (hF : ae (pmeasure P) (fun z => forall t i, Rabs (Fd t i z) ≤ rho * vmax_abs n (fun j => x t j z) + D))
+  Context {n : nat} (x alpha beta w Fd : nat -> Fin n -> X -> R) (rho D A B : R) (hr0 : 0 ≤ rho)
+    (hr1 : rho < 1) (hD : 0 ≤ D) (hA : 0 ≤ A) (hB : 0 ≤ B)
     (hrec : forall t i z, x (S t) i z = (1 - alpha t i z) * x t i z + beta t i z * (Fd t i z + w t i z)).
 
   Local Notation m := (fun t z => vmax_abs n (fun j => x t j z)).
@@ -99,7 +75,13 @@ Section Beta.
   (** * 1. The iterates adapted *)
 
   (** The iterates are adapted. *)
-  Lemma x_adapted_beta (i : Fin n) : IsAdapted F (fun t => x t i).
+  Lemma x_adapted_beta `{lem : ExcludedMiddle} `{ua : Univalence}
+      (mx0 : forall i, @IsMeasurableMap X R (F 0%nat) _ (x 0%nat i))
+      (ma : forall i, IsAdapted F (fun t => alpha t i))
+      (mb : forall i, IsAdapted F (fun t => beta t i))
+      (mF : forall t i, @IsMeasurableMap X R (F (S t)) _ (Fd t i))
+      (mw : forall t i, @IsMeasurableMap X R (F (S t)) _ (w t i))
+      (i : Fin n) : IsAdapted F (fun t => x t i).
   Proof.
     intros t. revert i. induction t as [| t IH]; intros i; [exact (mx0 i) |].
     refine (transport (@IsMeasurableMap X R (F (S t)) _) (path_forall _ _ (fun z => (hrec t i z)^)) _).
@@ -116,11 +98,16 @@ Section Beta.
                 (IsMeasurableMap1 := measurable_real_plus (H := F (S t)) _ _))).
   Qed.
 
-  Local Notation G_adapted_beta := (ts_scale_adapted F x rho D hr0 hr1 hD x_adapted_beta).
+  Local Notation G_adapted_beta mx0 ma mb mF mw := (ts_scale_adapted F x rho D hr0 hr1 hD (x_adapted_beta mx0 ma mb mF mw)).
 
   (** * 2. Bounded from converging runs *)
 
-  Theorem bounded_of_runs_cv
+  Theorem bounded_of_runs_cv `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+      (ha01 : ae (pmeasure P) (fun z => forall t i, (0 ≤ alpha t i z) * (alpha t i z ≤ 1)))
+      (hb0 : ae (pmeasure P) (fun z => forall t i, 0 ≤ beta t i z))
+      (hba : ae (pmeasure P) (fun z => forall t i, beta t i z ≤ alpha t i z))
+      (hF : ae (pmeasure P) (fun z => forall t i, Rabs (Fd t i z) ≤ rho * vmax_abs n (fun j => x t j z) + D))
     (hc : ae (pmeasure P) (fun z => forall i, Un_cv (fun t => ts_runs alpha beta w G i t 0 z) 0))
     : ae (pmeasure P) (fun z => merely {c : R & forall t i, Rabs (x t i z) ≤ c}).
   Proof.
@@ -153,35 +140,85 @@ Section Beta.
 
   (** * 3. Theorem 1 with step sizes [α] and [β] *)
 
-  Local Definition ha0' (t : nat) (i : Fin n) : ae (pmeasure P) (fun z => 0 ≤ alpha t i z)
+  Local Definition ha0' `{lem : ExcludedMiddle} `{ua : Univalence}
+      (ha01 : ae (pmeasure P) (fun z => forall t i, (0 ≤ alpha t i z) * (alpha t i z ≤ 1)))
+      (t : nat) (i : Fin n) : ae (pmeasure P) (fun z => 0 ≤ alpha t i z)
     := ae_mono _ _ _ (fun z h => fst (h t i)) ha01.
-  Local Definition ha1' (t : nat) (i : Fin n) : ae (pmeasure P) (fun z => alpha t i z ≤ 1)
+  Local Definition ha1' `{lem : ExcludedMiddle} `{ua : Univalence}
+      (ha01 : ae (pmeasure P) (fun z => forall t i, (0 ≤ alpha t i z) * (alpha t i z ≤ 1)))
+      (t : nat) (i : Fin n) : ae (pmeasure P) (fun z => alpha t i z ≤ 1)
     := ae_mono _ _ _ (fun z h => snd (h t i)) ha01.
-  Local Definition hb0' (t : nat) (i : Fin n) : ae (pmeasure P) (fun z => 0 ≤ beta t i z)
+  Local Definition hb0' `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hb0 : ae (pmeasure P) (fun z => forall t i, 0 ≤ beta t i z))
+      (t : nat) (i : Fin n) : ae (pmeasure P) (fun z => 0 ≤ beta t i z)
     := ae_mono _ _ _ (fun z h => h t i) hb0.
-  Local Definition hb1' (t : nat) (i : Fin n) : ae (pmeasure P) (fun z => beta t i z ≤ 1)
+  Local Definition hb1' `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+      (ha01 : ae (pmeasure P) (fun z => forall t i, (0 ≤ alpha t i z) * (alpha t i z ≤ 1)))
+      (hba : ae (pmeasure P) (fun z => forall t i, beta t i z ≤ alpha t i z))
+      (t : nat) (i : Fin n) : ae (pmeasure P) (fun z => beta t i z ≤ 1)
     := ae_mono _ _ _ (fun z h => Rle_trans _ _ _ (snd h t i) (snd (fst h t i))) (ae_and _ _ _ ha01 hba).
-  Local Definition ha' (i : Fin n) : ae (pmeasure P) (fun z => cv_infty (sum_range (fun t => alpha t i z)))
+  Local Definition ha' `{lem : ExcludedMiddle} `{ua : Univalence}
+      (ha : ae (pmeasure P) (fun z => forall i, cv_infty (sum_range (fun t => alpha t i z))))
+      (i : Fin n) : ae (pmeasure P) (fun z => cv_infty (sum_range (fun t => alpha t i z)))
     := ae_mono _ _ _ (fun z h => h i) ha.
 
   (** With [Σ βₜ(i)²] bounded almost surely. *)
-  Theorem tsitsiklis_theorem1_beta (C : R)
+  Theorem tsitsiklis_theorem1_beta `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+      `{hw : forall t i, IsLp (pmeasure P) 2 (w t i)}
+      (mx0 : forall i, @IsMeasurableMap X R (F 0%nat) _ (x 0%nat i))
+      (ma : forall i, IsAdapted F (fun t => alpha t i))
+      (mb : forall i, IsAdapted F (fun t => beta t i))
+      (mF : forall t i, @IsMeasurableMap X R (F (S t)) _ (Fd t i))
+      (mw : forall t i, @IsMeasurableMap X R (F (S t)) _ (w t i))
+      (ha01 : ae (pmeasure P) (fun z => forall t i, (0 ≤ alpha t i z) * (alpha t i z ≤ 1)))
+      (hb0 : ae (pmeasure P) (fun z => forall t i, 0 ≤ beta t i z))
+      (hba : ae (pmeasure P) (fun z => forall t i, beta t i z ≤ alpha t i z))
+      (ha : ae (pmeasure P) (fun z => forall i, cv_infty (sum_range (fun t => alpha t i z))))
+      (hce : forall t i, cond_exp (pmeasure P) (F t) (filtration_sigma t) (filtration_sub t)
+                         (l2_class (pmeasure P) (w t i)) = zero_l2 (pmeasure P))
+      (hv : forall t i, {g : X -> ennreal
+                       & prod (is_cond_exp_pos (pmeasure P) (F t) (fun z => of_real (w t i z * w t i z)) g)
+                           (ae (pmeasure P) (fun z => g z ≤ of_real
+                              (A + B * (runmax (fun s => vmax_abs n (fun j => x s j z)) t
+                                        * runmax (fun s => vmax_abs n (fun j => x s j z)) t))))})
+      (hF : ae (pmeasure P) (fun z => forall t i, Rabs (Fd t i z) ≤ rho * vmax_abs n (fun j => x t j z) + D))
+      (C : R)
     (hC : forall i, ae (pmeasure P) (fun z => forall N, sum_range (fun t => beta t i z * beta t i z) N ≤ C))
     : ae (pmeasure P) (fun z => merely {c : R & forall t i, Rabs (x t i z) ≤ c}).
   Proof.
-    exact (bounded_of_runs_cv (ts_runs_cv P F alpha beta w G mw ma mb G_adapted_beta hG1 ha0' ha1' hb0' hb1'
-             hce (fun t z => A + B * (M t z * M t z)) hv K hK ha' C hC)).
+    exact (bounded_of_runs_cv ha01 hb0 hba hF (ts_runs_cv P F alpha beta w G mw ma mb (G_adapted_beta mx0 ma mb mF mw) hG1 (ha0' ha01) (ha1' ha01) (hb0' hb0) (hb1' ha01 hba)
+             hce (fun t z => A + B * (M t z * M t z)) hv K hK (ha' ha) C hC)).
   Qed.
 
   (** With the tails of [Σ βₜ(i)²] from [N] on bounded almost surely. *)
-  Theorem tsitsiklis_theorem1_beta_uniform (eps' : R) (N : nat)
+  Theorem tsitsiklis_theorem1_beta_uniform `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+      `{hw : forall t i, IsLp (pmeasure P) 2 (w t i)}
+      (mx0 : forall i, @IsMeasurableMap X R (F 0%nat) _ (x 0%nat i))
+      (ma : forall i, IsAdapted F (fun t => alpha t i))
+      (mb : forall i, IsAdapted F (fun t => beta t i))
+      (mF : forall t i, @IsMeasurableMap X R (F (S t)) _ (Fd t i))
+      (mw : forall t i, @IsMeasurableMap X R (F (S t)) _ (w t i))
+      (ha01 : ae (pmeasure P) (fun z => forall t i, (0 ≤ alpha t i z) * (alpha t i z ≤ 1)))
+      (hb0 : ae (pmeasure P) (fun z => forall t i, 0 ≤ beta t i z))
+      (hba : ae (pmeasure P) (fun z => forall t i, beta t i z ≤ alpha t i z))
+      (ha : ae (pmeasure P) (fun z => forall i, cv_infty (sum_range (fun t => alpha t i z))))
+      (hce : forall t i, cond_exp (pmeasure P) (F t) (filtration_sigma t) (filtration_sub t)
+                         (l2_class (pmeasure P) (w t i)) = zero_l2 (pmeasure P))
+      (hv : forall t i, {g : X -> ennreal
+                       & prod (is_cond_exp_pos (pmeasure P) (F t) (fun z => of_real (w t i z * w t i z)) g)
+                           (ae (pmeasure P) (fun z => g z ≤ of_real
+                              (A + B * (runmax (fun s => vmax_abs n (fun j => x s j z)) t
+                                        * runmax (fun s => vmax_abs n (fun j => x s j z)) t))))})
+      (hF : ae (pmeasure P) (fun z => forall t i, Rabs (Fd t i z) ≤ rho * vmax_abs n (fun j => x t j z) + D))
+      (eps' : R) (N : nat)
     (hT : forall i, ae (pmeasure P) (fun z => forall L, sum_range (fun k => beta (N + k)%nat i z
                                                                          * beta (N + k)%nat i z) L ≤ eps'))
     : ae (pmeasure P) (fun z => merely {c : R & forall t i, Rabs (x t i z) ≤ c}).
   Proof.
-    exact (bounded_of_runs_cv (ts_runs_cv_uniform P F alpha beta w G mw ma mb G_adapted_beta hG1 ha0' ha1'
-             hb0' hb1' hce (fun t z => A + B * (M t z * M t z)) hv K hK ha' eps' N hT)).
+    exact (bounded_of_runs_cv ha01 hb0 hba hF (ts_runs_cv_uniform P F alpha beta w G mw ma mb (G_adapted_beta mx0 ma mb mF mw) hG1 (ha0' ha01) (ha1' ha01)
+             (hb0' hb0) (hb1' ha01 hba) hce (fun t z => A + B * (M t z * M t z)) hv K hK (ha' ha) eps' N hT)).
   Qed.
 End Beta.
-
-End Classical.

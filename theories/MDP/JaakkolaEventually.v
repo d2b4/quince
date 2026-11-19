@@ -115,7 +115,7 @@ Section Eventually.
                                                                        * beta (k + N)%nat i z) M ≤ eps))
     : ae (pmeasure P) (fun z => forall i, Un_cv (fun t => x t i z) 0).
   Proof.
-    pose proof (x_adapted_beta F x alpha beta w Fd mx0 ma mb mF mw hrec) as mx.
+    pose proof (x_adapted_beta F x alpha beta w Fd hrec mx0 ma mb mF mw) as mx.
     assert (ha01 : ae (pmeasure P) (fun z => forall t i, (0 ≤ alpha (t + N)%nat i z)
                                                         * (alpha (t + N)%nat i z ≤ 1))).
     { refine (ae_mono _ _ _ _ (ae_and _ _ _ ha0 ha1)). intros z [h0 h1] t i.

@@ -54,31 +54,31 @@ From Quince.Differential Require Import C1Diffeo DiffeoMeasurable DetMeasurable
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance measurable_ennreal.
 
 Section DiffeoIntegral.
 
-  Context `{HasTrChoice 0 nat} {n : nat}
-    (U V : fvec (R := R) n -> HProp) (g h : fvec (R := R) n -> fvec n)
-    (Dg Dh : fvec (R := R) n -> matrix (R := R) n n) `{!IsC1DiffeoOn U V g h Dg Dh}.
+  Context `{HasTrChoice 0 nat} {n : nat} (U V : fvec (R := R) n -> HProp)
+    (Dg Dh : fvec (R := R) n -> matrix (R := R) n n).
 
   (** * 1. The image of Lebesgue measure on [V] *)
 
-  #[local] Instance measurable_rind_cod : IsMeasurableMap (rind V)
+  #[local] Instance measurable_rind_cod `{lem : ExcludedMiddle} `{ua : Univalence}
+      (g h : fvec (R := R) n -> fvec n) `{IsC1DiffeoOn0 : !IsC1DiffeoOn U V g h Dg Dh}
+      : IsMeasurableMap (rind V)
     := measurable_rind V (measurable_vec_isopen V diffeo_open_cod).
 
-  #[local] Instance measurable_ext_cod : IsMeasurableMap (diffeo_ext V h)
+  #[local] Instance measurable_ext_cod `{lem : ExcludedMiddle} `{ua : Univalence}
+      (g h : fvec (R := R) n -> fvec n) `{IsC1DiffeoOn0 : !IsC1DiffeoOn U V g h Dg Dh}
+      : IsMeasurableMap (diffeo_ext V h)
     := measurable_diffeo_ext U V g h Dg Dh.
 
   (** λ on [V], pushed forward along [h], is [det_measure U Dg] on the
       measurable sets. *)
-  Lemma pushforward_det_measure (E : fvec (R := R) n -> HProp) (mE : is_measurable E)
+  Lemma pushforward_det_measure `{lem : ExcludedMiddle} `{ua : Univalence}
+      (g h : fvec (R := R) n -> fvec n) `{IsC1DiffeoOn0 : !IsC1DiffeoOn U V g h Dg Dh}
+      (E : fvec (R := R) n -> HProp) (mE : is_measurable E)
     : epushforward (diffeo_ext V h) (with_density (lebesgue_vec n) (rind V)) E
       = det_measure U Dg E.
   Proof.
@@ -105,11 +105,15 @@ Section DiffeoIntegral.
 
   (** * 2. Integrands with values in [[0, ∞]] *)
 
-  #[local] Instance measurable_det_density_on : IsMeasurableMap (det_density U Dg)
+  #[local] Instance measurable_det_density_on `{lem : ExcludedMiddle} `{ua : Univalence}
+      (g h : fvec (R := R) n -> fvec n) `{IsC1DiffeoOn0 : !IsC1DiffeoOn U V g h Dg Dh}
+      : IsMeasurableMap (det_density U Dg)
     := fun B mB => measurable_vec_change n _
                      (measurable_det_real_on U V g h Dg Dh U diffeo_open_dom (fun x u => u) B mB).
 
-  Lemma lintegral_det_measure (phi : fvec (R := R) n -> ennreal) `{!IsMeasurableMap phi}
+  Lemma lintegral_det_measure `{lem : ExcludedMiddle} `{ua : Univalence}
+      (g h : fvec (R := R) n -> fvec n) `{IsC1DiffeoOn0 : !IsC1DiffeoOn U V g h Dg Dh}
+      (phi : fvec (R := R) n -> ennreal) `{!IsMeasurableMap phi}
     : lintegral (det_measure U Dg) phi
       = lintegral (lebesgue_vec n)
           (fun x => indicator U x * (phi x * of_real (Rabs (det (Dg x))))).
@@ -124,7 +128,9 @@ Section DiffeoIntegral.
   Qed.
 
   (** [∫_V φ(h y) dy = ∫_U φ(x) |det Dg x| dx] for measurable [φ]. *)
-  Theorem lintegral_diffeo_compose (phi : fvec (R := R) n -> ennreal) `{!IsMeasurableMap phi}
+  Theorem lintegral_diffeo_compose `{lem : ExcludedMiddle} `{ua : Univalence}
+      (g h : fvec (R := R) n -> fvec n) `{IsC1DiffeoOn0 : !IsC1DiffeoOn U V g h Dg Dh}
+      (phi : fvec (R := R) n -> ennreal) `{!IsMeasurableMap phi}
     : lintegral (lebesgue_vec n) (fun y => indicator V y * phi (h y))
       = lintegral (lebesgue_vec n)
           (fun x => indicator U x * (phi x * of_real (Rabs (det (Dg x))))).
@@ -133,9 +139,9 @@ Section DiffeoIntegral.
     pose proof (ismeasure_with_density (lebesgue_vec n) (rind V)) as mW.
     assert (mc : IsMeasurableMap (fun y => phi (diffeo_ext V h y)))
       by (intros B mB; exact (measurable_compose (diffeo_ext V h) phi B mB)).
-    refine (_ @ lintegral_agree _ _ (fun E mE => pushforward_det_measure E
+    refine (_ @ lintegral_agree _ _ (fun E mE => (pushforward_det_measure g h) E
                                             (measurable_vec_change n E mE)) phi
-              @ lintegral_det_measure phi
+              @ lintegral_det_measure g h phi
                   (IsMeasurableMap0 := fun B mB =>
                      measurable_vec_change n _ (IsMeasurableMap0 B mB))).
     refine (_ @ (lintegral_pushforward (diffeo_ext V h) (with_density (lebesgue_vec n) (rind V))
@@ -152,7 +158,9 @@ Section DiffeoIntegral.
   Qed.
 
   (** [∫_V f = ∫_U f(g x) |det Dg x| dx] for measurable [f]. *)
-  Theorem lintegral_diffeo (f : fvec (R := R) n -> ennreal) `{!IsMeasurableMap f}
+  Theorem lintegral_diffeo `{lem : ExcludedMiddle} `{ua : Univalence}
+      (g h : fvec (R := R) n -> fvec n) `{IsC1DiffeoOn0 : !IsC1DiffeoOn U V g h Dg Dh}
+      (f : fvec (R := R) n -> ennreal) `{!IsMeasurableMap f}
     : lintegral (lebesgue_vec n) (fun y => indicator V y * f y)
       = lintegral (lebesgue_vec n)
           (fun x => indicator U x * (f (g x) * of_real (Rabs (det (Dg x))))).
@@ -162,7 +170,7 @@ Section DiffeoIntegral.
     { intros B mB.
       exact (measurable_compose (diffeo_ext U g) f B mB
                (IsMeasurableMap0 := measurable_diffeo_ext V U h g Dh Dg)). }
-    refine (_ @ lintegral_diffeo_compose (fun x => f (diffeo_ext U g x)) @ _).
+    refine (_ @ lintegral_diffeo_compose g h (fun x => f (diffeo_ext U g x)) @ _).
     - apply ap; apply path_forall; intros y. unfold diffeo_ext.
       destruct (LEM (V y) _) as [v | nv].
       + destruct (LEM (U (h y)) _) as [u | nu].
@@ -177,16 +185,19 @@ Section DiffeoIntegral.
 
   (** * 3. Real integrands *)
 
-  Lemma of_real_rind_mult (A : fvec (R := R) n -> HProp) (x : fvec (R := R) n) (t : R)
+  Lemma of_real_rind_mult `{lem : ExcludedMiddle} `{ua : Univalence}
+      (A : fvec (R := R) n -> HProp) (x : fvec (R := R) n) (t : R)
     : of_real (rind A x * t) = indicator A x * of_real t.
   Proof. rewrite <- (of_real_mult_nonneg _ _ (rind_nonneg A x)), of_real_rind. reflexivity. Qed.
 
-  Lemma lintegral_diffeo_real (F : fvec (R := R) n -> R) `{!IsMeasurableMap F}
+  Lemma lintegral_diffeo_real `{lem : ExcludedMiddle} `{ua : Univalence}
+      (g h : fvec (R := R) n -> fvec n) `{IsC1DiffeoOn0 : !IsC1DiffeoOn U V g h Dg Dh}
+      (F : fvec (R := R) n -> R) `{!IsMeasurableMap F}
     : lintegral (lebesgue_vec n) (fun y => of_real (rind V y * F y))
       = lintegral (lebesgue_vec n)
           (fun x => of_real (rind U x * (F (g x) * Rabs (det (Dg x))))).
   Proof.
-    refine (_ @ lintegral_diffeo (fun y => of_real (F y))
+    refine (_ @ lintegral_diffeo g h (fun y => of_real (F y))
                   (IsMeasurableMap0 := measurable_of_real F) @ _).
     - apply ap; apply path_forall; intros y. exact (of_real_rind_mult V y (F y)).
     - apply ap; apply path_forall; intros x. rewrite of_real_rind_mult. apply ap.
@@ -195,22 +206,26 @@ Section DiffeoIntegral.
   Qed.
 
   (** [∫_V f = ∫_U f(g x) |det Dg x| dx] for measurable real [f]. *)
-  Theorem integral_diffeo (f : fvec (R := R) n -> R) `{!IsMeasurableMap f}
+  Theorem integral_diffeo `{lem : ExcludedMiddle} `{ua : Univalence}
+      (g h : fvec (R := R) n -> fvec n) `{IsC1DiffeoOn0 : !IsC1DiffeoOn U V g h Dg Dh}
+      (f : fvec (R := R) n -> R) `{!IsMeasurableMap f}
     : integral (lebesgue_vec n) (fun y => rind V y * f y)
       = integral (lebesgue_vec n) (fun x => rind U x * (f (g x) * Rabs (det (Dg x)))).
   Proof.
     unfold integral.
-    rewrite (lintegral_diffeo_real f).
+    rewrite (lintegral_diffeo_real g h f).
     assert (e1 : forall y, - (rind V y * f y) = rind V y * (- f y)) by (intros; cring_paths).
     assert (e2 : forall x, - (rind U x * (f (g x) * Rabs (det (Dg x))))
                            = rind U x * (- f (g x) * Rabs (det (Dg x)))) by (intros; cring_paths).
     rewrite (path_forall _ _ (fun y => ap of_real (e1 y))),
       (path_forall _ _ (fun x => ap of_real (e2 x))).
-    rewrite (lintegral_diffeo_real (fun y => - f y) (IsMeasurableMap0 := measurable_real_opp f)).
+    rewrite (lintegral_diffeo_real g h (fun y => - f y) (IsMeasurableMap0 := measurable_real_opp f)).
     reflexivity.
   Qed.
 
-  Lemma measurable_diffeo_integrand (f : fvec (R := R) n -> R) `{!IsMeasurableMap f}
+  Lemma measurable_diffeo_integrand `{lem : ExcludedMiddle} `{ua : Univalence}
+      (g h : fvec (R := R) n -> fvec n) `{IsC1DiffeoOn0 : !IsC1DiffeoOn U V g h Dg Dh}
+      (f : fvec (R := R) n -> R) `{!IsMeasurableMap f}
     : IsMeasurableMap (fun x => rind U x * (f (g x) * Rabs (det (Dg x)))).
   Proof.
     pose proof (isc1diffeoon_inverse U V g h Dg Dh) as inv.
@@ -227,12 +242,14 @@ Section DiffeoIntegral.
     rewrite <- e. exact (measurable_real_mult _ _).
   Qed.
 
-  Lemma lintegral_diffeo_abs (f : fvec (R := R) n -> R) `{!IsMeasurableMap f}
+  Lemma lintegral_diffeo_abs `{lem : ExcludedMiddle} `{ua : Univalence}
+      (g h : fvec (R := R) n -> fvec n) `{IsC1DiffeoOn0 : !IsC1DiffeoOn U V g h Dg Dh}
+      (f : fvec (R := R) n -> R) `{!IsMeasurableMap f}
     : lintegral (lebesgue_vec n) (fun y => of_real (Rabs (rind V y * f y)))
       = lintegral (lebesgue_vec n)
           (fun x => of_real (Rabs (rind U x * (f (g x) * Rabs (det (Dg x)))))).
   Proof.
-    refine (_ @ lintegral_diffeo_real (fun y => Rabs (f y))
+    refine (_ @ lintegral_diffeo_real g h (fun y => Rabs (f y))
                   (IsMeasurableMap0 := measurable_real_abs f) @ _).
     - apply ap; apply path_forall; intros y.
       rewrite Rabs_mult, (Rabs_pos_eq _ (rind_nonneg V y)). reflexivity.
@@ -242,26 +259,28 @@ Section DiffeoIntegral.
   Qed.
 
   (** [f] is integrable on [V] exactly when [(f ∘ g) |det Dg|] is on [U]. *)
-  Lemma integrable_diffeo (f : fvec (R := R) n -> R)
+  Lemma integrable_diffeo `{lem : ExcludedMiddle} `{ua : Univalence}
+      (g h : fvec (R := R) n -> fvec n) `{IsC1DiffeoOn0 : !IsC1DiffeoOn U V g h Dg Dh}
+      (f : fvec (R := R) n -> R)
     `{!IsIntegrable (lebesgue_vec n) (fun y => rind V y * f y)} `{!IsMeasurableMap f}
     : IsIntegrable (lebesgue_vec n) (fun x => rind U x * (f (g x) * Rabs (det (Dg x)))).
   Proof.
-    split; [exact (measurable_diffeo_integrand f) |].
-    rewrite <- (lintegral_diffeo_abs f). destruct IsIntegrable0 as [_ fin]. exact fin.
+    split; [exact (measurable_diffeo_integrand g h f) |].
+    rewrite <- (lintegral_diffeo_abs g h f). destruct IsIntegrable0 as [_ fin]. exact fin.
   Qed.
 
-  Lemma integrable_of_diffeo (f : fvec (R := R) n -> R) `{!IsMeasurableMap f}
+  Lemma integrable_of_diffeo `{lem : ExcludedMiddle} `{ua : Univalence}
+      (g h : fvec (R := R) n -> fvec n) `{IsC1DiffeoOn0 : !IsC1DiffeoOn U V g h Dg Dh}
+      (f : fvec (R := R) n -> R) `{!IsMeasurableMap f}
     `{!IsIntegrable (lebesgue_vec n) (fun x => rind U x * (f (g x) * Rabs (det (Dg x))))}
     : IsIntegrable (lebesgue_vec n) (fun y => rind V y * f y).
   Proof.
     split.
     - exact (measurable_real_mult _ _
                (IsMeasurableMap0 := measurable_rind V (measurable_vec_isopen V diffeo_open_cod))).
-    - rewrite (lintegral_diffeo_abs f (IsMeasurableMap0 := fun B mB =>
+    - rewrite (lintegral_diffeo_abs g h f (IsMeasurableMap0 := fun B mB =>
                  measurable_vec_change n _ (IsMeasurableMap0 B mB))).
       destruct IsIntegrable0 as [_ fin]. exact fin.
   Qed.
 
 End DiffeoIntegral.
-
-End Classical.

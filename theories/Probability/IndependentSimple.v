@@ -35,11 +35,6 @@ From Quince.Probability Require Import ProbabilityMeasure RandomVariable Indepen
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 #[local] Existing Instance measurable_ennreal.
@@ -54,12 +49,12 @@ Example srep_bound_nil : srep_bound nil = 0 := idpath.
 
 Section Product.
 
-  Context {X : Type} `{IsSigmaAlgebra X}
-    (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}.
+  Context {X : Type} `{IsSigmaAlgebra X} (P : (X -> HProp) -> R).
 
   (** * 1. Functions of independent random variables *)
 
-  Lemma independent_compose (f g : X -> R) (hfg : IndependentRV P f g) (h k : R -> R)
+  Lemma independent_compose `{lem : ExcludedMiddle} `{ua : Univalence}
+      (f g : X -> R) (hfg : IndependentRV P f g) (h k : R -> R)
     `{!IsMeasurableMap h} `{!IsMeasurableMap k}
     : IndependentRV P (fun x => h (f x)) (fun x => k (g x)).
   Proof.
@@ -70,7 +65,8 @@ Section Product.
 
   (** * 2. Simple functions of independent random variables *)
 
-  Lemma srep_rvalue_le_bound (l : srep R) (y : R) : srep_rvalue l y ≤ srep_bound l.
+  Lemma srep_rvalue_le_bound `{lem : ExcludedMiddle} `{ua : Univalence}
+      (l : srep R) (y : R) : srep_rvalue l y ≤ srep_bound l.
   Proof.
     induction l as [| [c A] l IH]; [exact (Rle_refl _) |].
     cbn [srep_rvalue srep_bound]. refine (Rplus_le_compat _ _ _ _ _ IH).
@@ -78,14 +74,17 @@ Section Product.
     assert (e : c.1 * 1 = c.1) by cring_paths. rewrite e. exact (Rle_refl _).
   Qed.
 
-  Lemma measurable_srep_comp (h : X -> R) `{!IsMeasurableMap h} (l : srep R)
+  Lemma measurable_srep_comp `{lem : ExcludedMiddle} `{ua : Univalence}
+      (h : X -> R) `{!IsMeasurableMap h} (l : srep R)
     (ml : srep_measurable l)
     : IsMeasurableMap (fun x => srep_rvalue l (h x)).
   Proof. pose proof (measurable_srep_rvalue l ml). exact (measurable_compose h (srep_rvalue l)). Qed.
 
   (** A product of non-negative measurable functions with bounds is
       integrable. *)
-  Lemma integrable_bounded_product (u v : X -> R) `{!IsMeasurableMap u} `{!IsMeasurableMap v}
+  Lemma integrable_bounded_product `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+      (u v : X -> R) `{!IsMeasurableMap u} `{!IsMeasurableMap v}
     (B C : R) (hu : forall x, 0 ≤ u x) (hv : forall x, 0 ≤ v x) (hB : forall x, u x ≤ B)
     (hC : forall x, v x ≤ C)
     : IsIntegrable (pmeasure P) (fun x => u x * v x).
@@ -96,9 +95,11 @@ Section Product.
     exact (Rmult_le_compat_l _ _ _ (Rle_trans _ _ _ (hu x) (hB x)) (hC x)).
   Qed.
 
-  Context (f g : X -> R) `{!IsMeasurableMap f} `{!IsMeasurableMap g} (hfg : IndependentRV P f g).
+  Context (f g : X -> R).
 
-  Lemma integrable_srep_comp (h : X -> R) `{!IsMeasurableMap h} (l : srep R)
+  Lemma integrable_srep_comp `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+      (h : X -> R) `{!IsMeasurableMap h} (l : srep R)
     (ml : srep_measurable l)
     : IsIntegrable (pmeasure P) (fun x => srep_rvalue l (h x)).
   Proof.
@@ -107,7 +108,9 @@ Section Product.
     rewrite (Rabs_pos_eq _ (srep_rvalue_nonneg l _)). exact (srep_rvalue_le_bound l _).
   Qed.
 
-  Lemma integrable_rind_srep (F : X -> HProp) (mF : is_measurable F) (l : srep R)
+  Lemma integrable_rind_srep `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} `{IsMeasurableMap1 : !IsMeasurableMap g}
+      (F : X -> HProp) (mF : is_measurable F) (l : srep R)
     (ml : srep_measurable l)
     : IsIntegrable (pmeasure P) (fun x => rind F x * srep_rvalue l (g x)).
   Proof.
@@ -116,7 +119,9 @@ Section Product.
              (fun x => srep_rvalue_nonneg l _) (rind_le_one F) (fun x => srep_rvalue_le_bound l _)).
   Qed.
 
-  Lemma integrable_srep_product (l l' : srep R) (ml : srep_measurable l)
+  Lemma integrable_srep_product `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} `{IsMeasurableMap0 : !IsMeasurableMap f}
+      `{IsMeasurableMap1 : !IsMeasurableMap g} (l l' : srep R) (ml : srep_measurable l)
     (ml' : srep_measurable l')
     : IsIntegrable (pmeasure P) (fun x => srep_rvalue l (f x) * srep_rvalue l' (g x)).
   Proof.
@@ -126,11 +131,15 @@ Section Product.
              (fun x => srep_rvalue_le_bound l _) (fun x => srep_rvalue_le_bound l' _)).
   Qed.
 
-  Lemma expectation_ext (u v : X -> R) (e : forall x, u x = v x)
+  Lemma expectation_ext `{lem : ExcludedMiddle} `{ua : Univalence}
+      (u v : X -> R) (e : forall x, u x = v x)
     : expectation P u = expectation P v.
   Proof. exact (ap (expectation P) (path_forall _ _ e)). Qed.
 
-  Lemma expectation_rind_srep (A : R -> HProp) (mA : is_measurable A) (l : srep R)
+  Lemma expectation_rind_srep `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} `{IsMeasurableMap0 : !IsMeasurableMap f}
+      `{IsMeasurableMap1 : !IsMeasurableMap g} (hfg : IndependentRV P f g)
+      (A : R -> HProp) (mA : is_measurable A) (l : srep R)
     (ml : srep_measurable l)
     : expectation P (fun x => rind (preimage f A) x * srep_rvalue l (g x))
       = P (preimage f A) * expectation P (fun x => srep_rvalue l (g x)).
@@ -164,7 +173,10 @@ Section Product.
       cring_paths.
   Qed.
 
-  Theorem expectation_srep_product (l l' : srep R) (ml : srep_measurable l)
+  Theorem expectation_srep_product `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} `{IsMeasurableMap0 : !IsMeasurableMap f}
+      `{IsMeasurableMap1 : !IsMeasurableMap g} (hfg : IndependentRV P f g)
+      (l l' : srep R) (ml : srep_measurable l)
     (ml' : srep_measurable l')
     : expectation P (fun x => srep_rvalue l (f x) * srep_rvalue l' (g x))
       = expectation P (fun x => srep_rvalue l (f x)) * expectation P (fun x => srep_rvalue l' (g x)).
@@ -192,10 +204,8 @@ Section Product.
         (expectation_plus P (fun x => c.1 * rind (preimage f A) x) (fun x => srep_rvalue l (f x))),
         (expectation_scal P c.1 (fun x => rind (preimage f A) x * srep_rvalue l' (g x))),
         (expectation_scal P c.1 (rind (preimage f A))),
-        (expectation_rind_srep A (fst ml) l' ml'), (expectation_rind P _ mF), (IH (snd ml)).
+        (expectation_rind_srep hfg A (fst ml) l' ml'), (expectation_rind P _ mF), (IH (snd ml)).
       cring_paths.
   Qed.
 
 End Product.
-
-End Classical.

@@ -278,3 +278,16 @@ is written and when to add one.
   `Arguments` line; a file that many such uses depend on can instead be
   left for a later step (2026-11-19, step (36) of the gap "The Dedekind
   cuts as the reals").
+- "Unexpected explicit argument" at a named argument
+  `(IsMeasurableMap0 := ...)`, or "The term ... has type
+  "IsMeasurableMap ... -> ..." while it is expected to have type
+  "?y = ?z"", at a call written `(foo g h) phi`: the parentheses close
+  the application, so the instance binder after `phi` is neither inserted
+  nor reachable by name. Write `foo g h phi` (Differential/DiffeoIntegral,
+  2026-11-19, step (47) of the gap "The Dedekind cuts as the reals").
+- A `Local Instance` of a section whose `Context` hypotheses (`hg`,
+  `hrho`) moved onto the declarations takes them as explicit arguments,
+  and instance search can no longer find it for the declarations after
+  it ("Could not find an instance for "IsMeasurableMap ..."", as in
+  Measure/IteratedIntegrable). Such a file keeps its `Context` for now
+  (2026-11-19, step (47)).

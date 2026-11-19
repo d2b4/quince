@@ -227,7 +227,7 @@ Section Cross.
         + rewrite (chart_top_out Uc phi psi Vc ((pb hF) w) _ sp i x (fun u => nd (v, u))). cring_paths.
         + rewrite (rind_out (Vc i) x nv). cring_paths. }
     unfold chart_integral. rewrite ei, ej.
-    exact (integral_diffeo (dom i j) (dom' j i) (tau i j) (tau' j i) ((jac hF) i j) ((jac' hG) j i) f
+    exact (integral_diffeo (dom i j) (dom' j i) ((jac hF) i j) ((jac' hG) j i) (tau i j) (tau' j i) f
              (IsMeasurableMap0 := measurable_chart_top Uc' phi' psi' Vc' w hs j))^.
   Qed.
 

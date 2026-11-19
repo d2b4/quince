@@ -90,7 +90,7 @@ Section Bounded.
   Proof.
     intros t.
     pose proof (measurable_vmax_abs (H := F t) n (fun j z => x t j z)
-                  (fun j => x_adapted_beta F x alpha beta w Fd mx0 ma mb mF mw hrec j t)) as m.
+                  (fun j => x_adapted_beta F x alpha beta w Fd hrec mx0 ma mb mF mw j t)) as m.
     pose proof (measurable_real_plus (H := F t) _ _ (IsMeasurableMap0 := measurable_real_const (H := F t) 1)
                   (IsMeasurableMap1 := m)) as m1.
     exact (measurable_real_scal (H := F t) A _

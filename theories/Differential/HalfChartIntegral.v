@@ -171,8 +171,8 @@ Section HalfChartIntegral.
     intros [Dg [Dh hd]].
     unfold half_chart_integral.
     rewrite (integrand_i ho Dg (fun x hx => diffeo_deriv_g x hx)), integrand_j.
-    exact (integral_diffeo (half_interior (dom i j)) (half_interior (dom j i)) (tau i j) (tau j i)
-             Dg Dh F (IsMeasurableMap0 := measurable_half_top w hs j))^.
+    exact (integral_diffeo (half_interior (dom i j)) (half_interior (dom j i)) Dg Dh
+             (tau i j) (tau j i) F (IsMeasurableMap0 := measurable_half_top w hs j))^.
   Qed.
 
 End HalfChartIntegral.

@@ -37,26 +37,23 @@ From Quince.Differential Require Import FDeriv.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section FDerivChain.
 
-  Context {E F G : Type} `{Plus E, Zero E, Neg E, Scalar R E} `{Plus F, Zero F, Neg F, Scalar R F}
-    `{Plus G, Zero G, Neg G, Scalar R G} (nE : E -> R) (nF : F -> R) (nG : G -> R)
-    `{!IsNormed E nE} `{!IsNormed F nF} `{!IsNormed G nG}.
+  Context {E F G : Type} `{Plus E} `{Zero E} `{Neg E} `{Scalar R E} `{Plus F} `{Zero F} `{Neg F}
+    `{Scalar R F} `{Plus G} `{Zero G} `{Neg G} `{Scalar R G} (nE : E -> R) (nF : F -> R)
+    (nG : G -> R).
 
   (** * 1. The increment and continuity *)
 
-  Lemma fremainder_split (f : E -> F) (x : E) (L : E -> F) (h : E)
+  Lemma fremainder_split `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsNormed1 : !IsNormed F nF} (f : E -> F) (x : E) (L : E -> F) (h : E)
     : f (x + h) - f x = fremainder f x L h + L h.
   Proof.
     exact (group_inv_op_cancel_r (op := plus) _ _)^.
   Qed.
 
-  Lemma fderiv_increment (f : E -> F) (x : E) (L : E -> F) (hf : HasFDerivAt nE nF f x L)
+  Lemma fderiv_increment `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsNormed1 : !IsNormed F nF} (f : E -> F) (x : E) (L : E -> F) (hf : HasFDerivAt nE nF f x L)
     : merely {d : R & {C : R & prod (prod (0 < d) (0 ≤ C))
         (forall h, nE h < d -> nF (f (x + h) - f x) ≤ C * nE h)}}.
   Proof.
@@ -73,7 +70,9 @@ Section FDerivChain.
     rewrite k. linarith.
   Qed.
 
-  Theorem fderiv_continuous (f : E -> F) (x : E) (L : E -> F) (hf : HasFDerivAt nE nF f x L)
+  Theorem fderiv_continuous `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsNormed0 : !IsNormed E nE} `{IsNormed1 : !IsNormed F nF}
+      (f : E -> F) (x : E) (L : E -> F) (hf : HasFDerivAt nE nF f x L)
     : forall eps : R, 0 < eps
       -> merely {d : R & prod (0 < d) (forall h, nE h < d -> nF (f (x + h) - f x) < eps)}.
   Proof.
@@ -94,7 +93,9 @@ Section FDerivChain.
 
   (** * 2. The chain rule *)
 
-  Lemma fremainder_compose (f : E -> F) (g : F -> G) (x : E) (L : E -> F) (M : F -> G)
+  Lemma fremainder_compose `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsNormed1 : !IsNormed F nF} `{IsNormed2 : !IsNormed G nG}
+      (f : E -> F) (g : F -> G) (x : E) (L : E -> F) (M : F -> G)
     `{!IsModuleHom (R := R) M} (h : E)
     : fremainder (fun y => g (f y)) x (fun v => M (L v)) h
       = fremainder g (f x) M (f (x + h) - f x) + M (fremainder f x L h).
@@ -109,7 +110,9 @@ Section FDerivChain.
     exact (group_inv_op_cancel_l (op := plus) _ _)^.
   Qed.
 
-  Theorem fderiv_compose (f : E -> F) (g : F -> G) (x : E) (L : E -> F) (M : F -> G)
+  Theorem fderiv_compose `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsNormed0 : !IsNormed E nE} `{IsNormed1 : !IsNormed F nF} `{IsNormed2 : !IsNormed G nG}
+      (f : E -> F) (g : F -> G) (x : E) (L : E -> F) (M : F -> G)
     (hf : HasFDerivAt nE nF f x L) (hg : HasFDerivAt nF nG g (f x) M)
     : HasFDerivAt nE nG (fun y => g (f y)) x (fun v => M (L v)).
   Proof.
@@ -162,7 +165,8 @@ Section FDerivChain.
 
   (** * 3. Maps that agree near a point *)
 
-  Theorem fderiv_local (f g : E -> F) (x : E) (L : E -> F) (r : R) (pr : 0 < r)
+  Theorem fderiv_local `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsNormed0 : !IsNormed E nE} (f g : E -> F) (x : E) (L : E -> F) (r : R) (pr : 0 < r)
     (e : forall h, nE h < r -> f (x + h) = g (x + h)) (hf : HasFDerivAt nE nF f x L)
     : HasFDerivAt nE nF g x L.
   Proof.
@@ -180,5 +184,3 @@ Section FDerivChain.
   Qed.
 
 End FDerivChain.
-
-End Classical.

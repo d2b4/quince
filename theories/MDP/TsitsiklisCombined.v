@@ -87,8 +87,8 @@ Section Combined.
       (hrec : forall t i z, x (S t) i z = (1 - alpha t i z) * x t i z + beta t i z * (Fd t i z + w t i z))
       : ae (pmeasure P) (fun z => merely {c : R & forall t i, Rabs (x t i z) ≤ c}).
   Proof.
-    refine (tsitsiklis_theorem1_beta P F x alpha beta w Fd rho 0 A B hr0 hr1 (Rle_refl 0) hA hB mx0 ma mb mF mw
-              ha01 hb0 hba ha hce hv _ hrec C hC).
+    refine (tsitsiklis_theorem1_beta P F x alpha beta w Fd rho 0 A B hr0 hr1 (Rle_refl 0) hA hB hrec mx0 ma mb mF
+              mw ha01 hb0 hba ha hce hv _ C hC).
     refine (ae_mono _ _ _ _ hF). intros z hz t i. pose proof (hz t i). linarith.
   Qed.
 
@@ -216,7 +216,7 @@ Section Fixed.
       assert (e3 : (1 + rho) * vmax_abs n xs = vmax_abs n xs + rho * vmax_abs n xs) by cring_paths. rewrite e3.
       linarith. }
     exact (tsitsiklis_theorem1_beta P F x alpha alpha w Fd rho ((1 + rho) * vmax_abs n xs) A B hr0 hr1 hD
-              hA hB mx0 ma ma mF mw ha01 hb0 hba ha hce hv hF' (hrec_ab x alpha w Fd hrec) C hC).
+              hA hB (hrec_ab x alpha w Fd hrec) mx0 ma ma mF mw ha01 hb0 hba ha hce hv hF' C hC).
   Qed.
 
   (** Theorems 1 and 3: the iterates tend to [x*] almost surely. *)

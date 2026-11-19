@@ -63,7 +63,7 @@ Section Moment.
   Proof.
     pose proof (runmax_adapted F (fun t z => vmax_abs n (fun j => x t j z))
                   (fun t => measurable_vmax_abs (H := F t) n (fun j z => x t j z)
-                              (fun j => x_adapted_beta F x alpha beta w Fd mx0 ma mb mF mw hrec j t))) as mM.
+                              (fun j => x_adapted_beta F x alpha beta w Fd hrec mx0 ma mb mF mw j t))) as mM.
     intros t. pose proof (mM t).
     exact (measurable_real_plus (H := F t) _ _ (IsMeasurableMap0 := measurable_real_const (H := F t) A)
              (IsMeasurableMap1 := measurable_real_scal (H := F t) B _

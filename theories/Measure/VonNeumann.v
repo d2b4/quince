@@ -39,37 +39,37 @@ From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 
 Section VonNeumann.
 
-  Context {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
-    (mu nu : (X -> HProp) -> ennreal) `{!IsMeasure mu} `{!IsMeasure nu}
+  Context {X : Type} `{Measurable X} `{!IsSigmaAlgebra X} (mu nu : (X -> HProp) -> ennreal)
     (hmu : mu ⊤ <> infty) (hnu : nu ⊤ <> infty).
 
   Local Notation rho := (measure_plus mu nu).
 
   (** * 1. [L²(rho)] inside [L¹(nu)] *)
 
-  Lemma islp_rind_top : IsLp rho 2 (rind ⊤).
+  Lemma islp_rind_top `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu} `{IsMeasure1 : !IsMeasure nu} : IsLp rho 2 (rind ⊤).
   Proof. exact (islp_rind rho ⊤ measurable_top (measure_plus_finite mu nu hmu hnu)). Qed.
 
-  Lemma integrable_of_l2 (f : X -> R) `{!IsLp rho 2 f} : IsIntegrable rho f.
+  Lemma integrable_of_l2 `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu} `{IsMeasure1 : !IsMeasure nu}
+      (f : X -> R) `{!IsLp rho 2 f} : IsIntegrable rho f.
   Proof.
     pose proof islp_rind_top.
     refine (integrable_ext rho (fun x => f x * rind ⊤ x) f (fun x => _)).
     rewrite (rind_in ⊤ x tt). cring_paths.
   Qed.
 
-  Lemma integrable_nu_of_l2 (f : X -> R) `{!IsLp rho 2 f} : IsIntegrable nu f.
+  Lemma integrable_nu_of_l2 `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu} `{IsMeasure1 : !IsMeasure nu}
+      (f : X -> R) `{!IsLp rho 2 f} : IsIntegrable nu f.
   Proof. pose proof (integrable_of_l2 f). exact (integrable_plus_r mu nu f). Qed.
 
-  Lemma integral_abs_le_l2 (f : X -> R) `{!IsLp rho 2 f}
+  Lemma integral_abs_le_l2 `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu} `{IsMeasure1 : !IsMeasure nu} (f : X -> R) `{!IsLp rho 2 f}
     : integral nu (fun x => Rabs (f x)) ≤ l2_inner rho (fun x => Rabs (f x)) (rind ⊤).
   Proof.
     pose proof (integrable_of_l2 f).
@@ -83,17 +83,23 @@ Section VonNeumann.
 
   (** * 2. The functional *)
 
-  Definition vn_functional : Lp rho 2 -> R
+  Definition vn_functional `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure1 : !IsMeasure nu} : Lp rho 2 -> R
     := Quotient_rec (lp_rel rho 2) R (fun f => integral nu f)
          (fun f g e => integral_ae_eq nu f g (ae_plus_r mu nu _ e)).
 
-  Example vn_functional_class (f : LpFun rho 2)
+  Example vn_functional_class `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure1 : !IsMeasure nu} (f : LpFun rho 2)
     : vn_functional (lp_class rho 2 f) = integral nu f := idpath.
 
-  Example vn_functional_zero : vn_functional (lp_class rho 2 (lpf_zero rho 2)) = 0
+  Example vn_functional_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu} `{IsMeasure1 : !IsMeasure nu}
+      : vn_functional (lp_class rho 2 (lpf_zero rho 2)) = 0
     := integral_zero nu.
 
-  Global Instance ismodulehom_vn_functional : IsModuleHom (R := R) vn_functional.
+  Global Instance ismodulehom_vn_functional `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu} `{IsMeasure1 : !IsMeasure nu}
+      : IsModuleHom (R := R) vn_functional.
   Proof.
     split.
     - srapply Quotient_ind2_hprop. intros f g.
@@ -103,7 +109,9 @@ Section VonNeumann.
       exact (integral_scal nu r f).
   Qed.
 
-  Lemma isbounded_vn_functional : IsBounded (l2_qinner rho) vn_functional.
+  Lemma isbounded_vn_functional `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu} `{IsMeasure1 : !IsMeasure nu}
+      : IsBounded (l2_qinner rho) vn_functional.
   Proof.
     pose (one := lp_class rho 2 ({| lp_fun := rind ⊤; lp_fun_islp := islp_rind_top |} : LpFun rho 2)).
     apply tr. exists (inner_norm (l2_qinner rho) one). split.
@@ -123,7 +131,8 @@ Section VonNeumann.
 
   (** * 3. The density *)
 
-  Theorem vn_density `{HasTrChoice 0 nat}
+  Theorem vn_density `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu} `{IsMeasure1 : !IsMeasure nu} `{HasTrChoice 0 nat}
     : merely {g : X -> R & (IsLp rho 2 g
         * forall f : X -> R, IsLp rho 2 f -> integral nu f = integral rho (fun x => (f x * g x)%hierarchy))%type}.
   Proof.
@@ -137,7 +146,8 @@ Section VonNeumann.
   Qed.
 
   (** Splitting [rho] in the density's identity. *)
-  Lemma vn_identity (g : X -> R) `{!IsLp rho 2 g}
+  Lemma vn_identity `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu} `{IsMeasure1 : !IsMeasure nu} (g : X -> R) `{!IsLp rho 2 g}
     (hg : forall f : X -> R, IsLp rho 2 f -> integral nu f = integral rho (fun x => f x * g x))
     (f : X -> R) `{!IsLp rho 2 f}
     : integral nu (fun x => f x * (1 - g x)) = integral mu (fun x => f x * g x).
@@ -153,5 +163,3 @@ Section VonNeumann.
   Qed.
 
 End VonNeumann.
-
-End Classical.

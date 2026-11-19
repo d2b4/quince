@@ -133,7 +133,7 @@ Section Eventually.
       (hrec : forall t i z, x (S t) i z = (1 - alpha t i z) * x t i z + beta t i z * (Fd t i z + w t i z))
       : ae (pmeasure P) (fun z => forall i, Un_cv (fun t => x t i z) 0).
   Proof.
-    pose proof (x_adapted_beta F x alpha beta w Fd mx0 ma mb mF mw hrec) as mx.
+    pose proof (x_adapted_beta F x alpha beta w Fd hrec mx0 ma mb mF mw) as mx.
     assert (ha01 : ae (pmeasure P) (fun z => forall t i, (0 ≤ alpha (t + N)%nat i z)
                                                         * (alpha (t + N)%nat i z ≤ 1))).
     { refine (ae_mono _ _ _ _ (ae_and _ _ _ ha0 ha1)). intros z [h0 h1] t i.
@@ -185,7 +185,7 @@ Section FixedEventually.
   Proof.
     assert (hrec_ab : forall t i z, x (S t) i z = (1 - alpha t i z) * x t i z + alpha t i z * (Fd t i z + w t i z)).
     { intros t i z. rewrite hrec. cring_paths. }
-    pose proof (x_adapted_beta F x alpha alpha w Fd mx0 ma ma mF mw hrec_ab) as mx.
+    pose proof (x_adapted_beta F x alpha alpha w Fd hrec_ab mx0 ma ma mF mw) as mx.
     assert (ha01 : ae (pmeasure P) (fun z => forall t i, (0 ≤ alpha (t + N)%nat i z)
                                                         * (alpha (t + N)%nat i z ≤ 1))).
     { refine (ae_mono _ _ _ _ (ae_and _ _ _ ha0 ha1)). intros z [h0 h1] t i.

@@ -36,22 +36,17 @@ From Quince.Measure Require Import ExtendedArith SigmaAlgebra MeasurableMap Bore
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance measurable_ennreal.
 
 Section AELimit.
 
-  Context {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
-    (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu}.
+  Context {X : Type} `{Measurable X} `{!IsSigmaAlgebra X} (mu : (X -> HProp) -> ennreal).
 
   (** * 1. Countable conjunctions *)
 
-  Definition ae_countable (P : nat -> X -> Type) (a : forall n, ae mu (P n))
+  Definition ae_countable `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu} (P : nat -> X -> Type) (a : forall n, ae mu (P n))
     : ae mu (fun x => forall n, P n x).
   Proof.
     pose (U := fun n => ae_null (a n)).
@@ -62,16 +57,18 @@ Section AELimit.
     - intros x nx n. exact (ae_holds (a n) x (fun u => nx (subset_sup_in U n x u))).
   Defined. (* data: its value is computed with *)
 
-  Example ae_countable_null (P : nat -> X -> Type) (a : forall n, ae mu (P n))
+  Example ae_countable_null `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu} (P : nat -> X -> Type) (a : forall n, ae mu (P n))
     : ae_null (ae_countable P a) = sup (fun n => ae_null (a n)) := idpath.
 
   (** * 2. Functions with finite integral are finite almost everywhere *)
 
-  Definition nat_level (n : nat) : nonneg_real := (INR n; INR_nonneg n).
+  Definition nat_level `{ua : Univalence} (n : nat) : nonneg_real := (INR n; INR_nonneg n).
 
-  Example nat_level_two : (nat_level 2).1 = INR 2 := idpath.
+  Example nat_level_two `{ua : Univalence} : (nat_level 2).1 = INR 2 := idpath.
 
-  Theorem ae_finite_of_lintegral (f : X -> ennreal) `{!IsMeasurableMap f}
+  Theorem ae_finite_of_lintegral `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu} (f : X -> ennreal) `{!IsMeasurableMap f}
     (h : lintegral mu f <> infty)
     : ae mu (fun x => f x <> infty).
   Proof.
@@ -114,48 +111,58 @@ Section AELimit.
 
   Section Limit.
 
-    Context (u : nat -> X -> R) `{forall n, IsMeasurableMap (u n)}
-      (a : ae mu (fun x => Cauchy_crit (fun n => u n x))).
+    Context (u : nat -> X -> R).
 
-    Definition ae_lim (x : X) : R
+    Definition ae_lim `{lem : ExcludedMiddle} `{ua : Univalence}
+        (a : ae mu (fun x => Cauchy_crit (fun n => u n x))) (x : X) : R
       := match LEM (ae_null a x) _ with
          | inl _ => 0
          | inr n => (R_complete _ (ae_holds a x n)).1
          end.
 
-    Example ae_lim_at (x : X)
-      : ae_lim x = match LEM (ae_null a x) _ with
+    Example ae_lim_at `{lem : ExcludedMiddle} `{ua : Univalence}
+        (a : ae mu (fun x => Cauchy_crit (fun n => u n x))) (x : X)
+      : ae_lim a x = match LEM (ae_null a x) _ with
                    | inl _ => 0
                    | inr n => (R_complete _ (ae_holds a x n)).1
                    end
       := idpath.
 
-    Lemma ae_lim_cv (x : X) (n : ~ ae_null a x) : Un_cv (fun k => u k x) (ae_lim x).
+    Lemma ae_lim_cv `{lem : ExcludedMiddle} `{ua : Univalence}
+        (a : ae mu (fun x => Cauchy_crit (fun n => u n x)))
+        (x : X) (n : ~ ae_null a x) : Un_cv (fun k => u k x) (ae_lim a x).
     Proof.
       unfold ae_lim. destruct (LEM (ae_null a x) _) as [w | w].
       - destruct (n w).
       - exact (R_complete _ (ae_holds a x w)).2.
     Qed.
 
-    Definition ae_cut (k : nat) (x : X) : R := rind (complement (ae_null a)) x * u k x.
+    Definition ae_cut `{lem : ExcludedMiddle} `{ua : Univalence}
+        (a : ae mu (fun x => Cauchy_crit (fun n => u n x)))
+        (k : nat) (x : X) : R := rind (complement (ae_null a)) x * u k x.
 
-    Example ae_cut_at (k : nat) (x : X)
-      : ae_cut k x = rind (complement (ae_null a)) x * u k x := idpath.
+    Example ae_cut_at `{lem : ExcludedMiddle} `{ua : Univalence}
+        (a : ae mu (fun x => Cauchy_crit (fun n => u n x))) (k : nat) (x : X)
+      : ae_cut a k x = rind (complement (ae_null a)) x * u k x := idpath.
 
-    Lemma ae_cut_cv (x : X) : Un_cv (fun k => ae_cut k x) (ae_lim x).
+    Lemma ae_cut_cv `{lem : ExcludedMiddle} `{ua : Univalence}
+        (a : ae mu (fun x => Cauchy_crit (fun n => u n x)))
+        (x : X) : Un_cv (fun k => (ae_cut a) k x) (ae_lim a x).
     Proof.
       unfold ae_cut. destruct (LEM (ae_null a x) _) as [w | w].
-      - assert (e : ae_lim x = 0).
+      - assert (e : ae_lim a x = 0).
         { unfold ae_lim. destruct (LEM (ae_null a x) _) as [w' | w']; [reflexivity | destruct (w' w)]. }
         rewrite e. refine (Un_cv_ext (fun _ => 0) _ _ _ (Un_cv_const 0)). intros k.
         rewrite (rind_out (complement (ae_null a)) x (fun c => (c : ~ ae_null a x) w)). cring_paths.
-      - refine (Un_cv_ext (fun k => u k x) _ _ _ (ae_lim_cv x w)). intros k.
+      - refine (Un_cv_ext (fun k => u k x) _ _ _ (ae_lim_cv a x w)). intros k.
         rewrite (rind_in _ x w). cring_paths.
     Qed.
 
-    Global Instance measurable_ae_lim : IsMeasurableMap ae_lim.
+    Global Instance measurable_ae_lim `{lem : ExcludedMiddle} `{ua : Univalence}
+        `{H0 : forall n, IsMeasurableMap (u n)} (a : ae mu (fun x => Cauchy_crit (fun n => u n x)))
+        : IsMeasurableMap (ae_lim a).
     Proof.
-      refine (measurable_real_lim ae_cut _ ae_lim ae_cut_cv). intros k.
+      refine (measurable_real_lim (ae_cut a) _ (ae_lim a) (ae_cut_cv a)). intros k.
       pose proof (measurable_rind (complement (ae_null a))
                     (measurable_compl _ (ae_measurable a))).
       exact (measurable_real_mult _ _).
@@ -164,5 +171,3 @@ Section AELimit.
   End Limit.
 
 End AELimit.
-
-End Classical.

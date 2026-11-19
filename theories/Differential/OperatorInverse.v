@@ -37,11 +37,6 @@ From Quince.Algebra Require Import Module ModuleHom.
 From Quince.Functional Require Import Normed NormedInstances BoundedLinear Neumann.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** [A] and [B] are bounded linear and inverse to each other. *)
 Definition IsInverseOp {E F : Type} `{Plus E, Scalar R E} `{Plus F, Scalar R F}
   (nE : E -> R) (nF : F -> R) (A : E -> F) (B : F -> E) : Type
@@ -71,15 +66,16 @@ End Groups.
 
 Section Inverse.
 
-  Context {E F : Type} `{Plus E, Zero E, Neg E, Scalar R E} `{Plus F, Zero F, Neg F, Scalar R F}
-    (nE : E -> R) (nF : F -> R) `{!IsNormed E nE} `{!IsNormed F nF}
-    (A : E -> F) (B : F -> E) `{!IsBoundedLinear (K := R) nE nF A}
-    `{!IsBoundedLinear (K := R) nF nE B} (hBA : forall v, B (A v) = v)
-    (hAB : forall w, A (B w) = w) (KB : R) (hK0 : 0 ≤ KB) (hK : forall w, nE (B w) ≤ KB * nF w).
+  Context {E F : Type} `{Plus E} `{Zero E} `{Neg E} `{Scalar R E} `{Plus F} `{Zero F} `{Neg F}
+    `{Scalar R F} (nE : E -> R) (nF : F -> R) (A : E -> F) (B : F -> E)
+    `{!IsBoundedLinear (K := R) nE nF A} `{!IsBoundedLinear (K := R) nF nE B}
+    (hBA : forall v, B (A v) = v) (hAB : forall w, A (B w) = w) (KB : R) (hK0 : 0 ≤ KB)
+    (hK : forall w, nE (B w) ≤ KB * nF w).
 
   (** * 1. Inverses and their bound *)
 
-  Lemma inverse_bound (C : E -> F) (B' : F -> E) (hC : IsInverseOp nE nF C B') (c : R)
+  Lemma inverse_bound `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsNormed1 : !IsNormed F nF} (C : E -> F) (B' : F -> E) (hC : IsInverseOp nE nF C B') (c : R)
     (hc : forall v, nF (C v - A v) ≤ c * nE v) (w : F)
     : (1 - c * KB) * nE (B' w) ≤ KB * nF w.
   Proof.
@@ -97,8 +93,6 @@ Section Inverse.
 
   (** * 2. The invertible operators are open *)
 
-  Context `{Funext} `{!IsBanach E nE}.
-
   Section Perturbed.
 
     Context (C : E -> F) `{!IsBoundedLinear (K := R) nE nF C} (c : R) (hc0 : 0 ≤ c)
@@ -106,10 +100,12 @@ Section Inverse.
 
     Definition perturb_step (v : E) : E := B (A v - C v).
 
-    Global Instance ismodulehom_perturb_step : IsModuleHom (R := R) perturb_step.
+    Global Instance ismodulehom_perturb_step `{lem : ExcludedMiddle} `{ua : Univalence}
+        `{IsNormed1 : !IsNormed F nF} : IsModuleHom (R := R) perturb_step.
     Proof. unfold perturb_step. exact _. Qed.
 
-    Lemma perturb_step_le (v : E) : nE (perturb_step v) ≤ (c * KB) * nE v.
+    Lemma perturb_step_le `{lem : ExcludedMiddle} `{ua : Univalence}
+        `{IsNormed1 : !IsNormed F nF} (v : E) : nE (perturb_step v) ≤ (c * KB) * nE v.
     Proof.
       unfold perturb_step.
       pose proof (hc v) as h. rewrite (normed_minus_sym Rabs nF) in h.
@@ -119,17 +115,22 @@ Section Inverse.
     Qed.
 
     (** [B (C v) = v - T v]. *)
-    Lemma perturb_step_minus (v : E) : B (C v) = v - perturb_step v.
+    Lemma perturb_step_minus `{lem : ExcludedMiddle} `{ua : Univalence}
+        `{IsNormed0 : !IsNormed E nE} `{IsNormed1 : !IsNormed F nF}
+        (v : E) : B (C v) = v - perturb_step v.
     Proof.
       unfold perturb_step. refine (_ @ ap (fun x => x - B (A v - C v)) (hBA v)).
       rewrite <- (modulehom_minus B). exact (ap B (minus_minus_cancel _ _))^.
     Qed.
 
-    Definition perturb_inv (w : F) : E
+    Definition perturb_inv `{lem : ExcludedMiddle} `{ua : Univalence}
+        `{IsNormed1 : !IsNormed F nF} `{H7 : Funext} `{IsBanach0 : !IsBanach E nE} (w : F) : E
       := neumann_inv nE perturb_step (c * KB) (Rmult_le_pos _ _ hc0 hK0) hcK perturb_step_le
            (B w).
 
-    Theorem invertible_open
+    Theorem invertible_open `{lem : ExcludedMiddle} `{ua : Univalence}
+        `{IsNormed0 : !IsNormed E nE} `{IsNormed1 : !IsNormed F nF} `{H7 : Funext}
+        `{IsBanach0 : !IsBanach E nE}
       : prod (IsInverseOp nE nF C perturb_inv)
           (forall w, (1 - c * KB) * nE (perturb_inv w) ≤ KB * nF w).
     Proof.
@@ -156,11 +157,10 @@ End Inverse.
 
 (** * 3. Examples *)
 
-Example isinverseop_id_R : IsInverseOp Rabs Rabs idmap idmap
+Example isinverseop_id_R `{lem : ExcludedMiddle} `{ua : Univalence}
+    : IsInverseOp Rabs Rabs idmap idmap
   := ((_, _), (fun _ => idpath, fun _ => idpath)).
 
 Example perturb_step_at `{Funext} (c v : R)
   : perturb_step idmap idmap (fun x => c * x) v = v - c * v
   := idpath.
-
-End Classical.

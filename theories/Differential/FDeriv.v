@@ -44,11 +44,6 @@ From Quince.Functional Require Import Normed NormedInstances BoundedLinear.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The remainder and the derivative *)
 
 Definition fremainder {E F : Type} `{Plus E} `{Plus F, Neg F} (f : E -> F) (x : E) (L : E -> F)
@@ -67,16 +62,18 @@ Definition HasFDerivAt {E F : Type} `{Plus E, Scalar R E} `{Plus F, Neg F, Scala
 
 Section FDeriv.
 
-  Context {E F G : Type} `{Plus E, Zero E, Neg E, Scalar R E} `{Plus F, Zero F, Neg F, Scalar R F}
-    `{Plus G, Zero G, Neg G, Scalar R G} (nE : E -> R) (nF : F -> R) (nG : G -> R)
-    `{!IsNormed E nE} `{!IsNormed F nF} `{!IsNormed G nG}.
+  Context {E F G : Type} `{Plus E} `{Zero E} `{Neg E} `{Scalar R E} `{Plus F} `{Zero F} `{Neg F}
+    `{Scalar R F} `{Plus G} `{Zero G} `{Neg G} `{Scalar R G} (nE : E -> R) (nF : F -> R)
+    (nG : G -> R).
 
   (** * 2. Uniqueness *)
 
   (** At [h = t v], with [t] small enough to put [h] in both balls, the
       triangle inequality bounds [t ‖L v - L' v‖] by [2 ε t ‖v‖]. Dividing by
       [t] removes the ball. *)
-  Lemma fsmall_diff_bound (f : E -> F) (x : E) (L L' : E -> F) `{!IsModuleHom (R := R) L}
+  Lemma fsmall_diff_bound `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsNormed0 : !IsNormed E nE} `{IsNormed1 : !IsNormed F nF}
+      (f : E -> F) (x : E) (L L' : E -> F) `{!IsModuleHom (R := R) L}
     `{!IsModuleHom (R := R) L'} (s : fsmall nE nF f x L) (s' : fsmall nE nF f x L')
     (v : E) (eps : R) (pe : 0 < eps)
     : nF (L v - L' v) ≤ (eps + eps) * nE v.
@@ -116,7 +113,9 @@ Section FDeriv.
     rewrite e4. linarith.
   Qed.
 
-  Lemma fsmall_unique (f : E -> F) (x : E) (L L' : E -> F) `{!IsModuleHom (R := R) L}
+  Lemma fsmall_unique `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsNormed0 : !IsNormed E nE} `{IsNormed1 : !IsNormed F nF}
+      (f : E -> F) (x : E) (L L' : E -> F) `{!IsModuleHom (R := R) L}
     `{!IsModuleHom (R := R) L'} (s : fsmall nE nF f x L) (s' : fsmall nE nF f x L') (v : E)
     : L v = L' v.
   Proof.
@@ -138,7 +137,9 @@ Section FDeriv.
     rewrite e1. exact (monoid_unit_l (op := plus) _).
   Qed.
 
-  Lemma fderiv_unique `{Funext} (f : E -> F) (x : E) (L L' : E -> F)
+  Lemma fderiv_unique `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsNormed0 : !IsNormed E nE} `{IsNormed1 : !IsNormed F nF}
+      `{Funext} (f : E -> F) (x : E) (L L' : E -> F)
     (hL : HasFDerivAt nE nF f x L) (hL' : HasFDerivAt nE nF f x L') : L = L'.
   Proof.
     destruct hL as [lL sL], hL' as [lL' sL'].
@@ -148,7 +149,8 @@ Section FDeriv.
 
   (** * 3. Constants, bounded linear maps, sums and scalars *)
 
-  Lemma fsmall_of_vanishing (f : E -> F) (x : E) (L : E -> F)
+  Lemma fsmall_of_vanishing `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsNormed0 : !IsNormed E nE} `{IsNormed1 : !IsNormed F nF} (f : E -> F) (x : E) (L : E -> F)
     (z : forall h, fremainder f x L h = 0) : fsmall nE nF f x L.
   Proof.
     intros eps pe. refine (tr (1; (Rlt_0_1, fun h _ => _))).
@@ -156,14 +158,18 @@ Section FDeriv.
     exact (Rmult_le_pos _ _ (Rlt_le_incl _ _ pe) (normed_nonneg (abs := Rabs) (nrm := nE) h)).
   Qed.
 
-  Theorem fderiv_const (c : F) (x : E) : HasFDerivAt nE nF (fun _ => c) x (fun _ => 0).
+  Theorem fderiv_const `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsNormed0 : !IsNormed E nE} `{IsNormed1 : !IsNormed F nF}
+      (c : F) (x : E) : HasFDerivAt nE nF (fun _ => c) x (fun _ => 0).
   Proof.
     refine (isboundedlinear_zero Rabs nE nF, fsmall_of_vanishing _ _ _ (fun h => _)).
     unfold fremainder. rewrite (group_inv_r (op := plus) c).
     exact (group_inv_r (op := plus) 0).
   Qed.
 
-  Theorem fderiv_bounded_linear (A : E -> F) `{!IsBoundedLinear (K := R) nE nF A} (x : E)
+  Theorem fderiv_bounded_linear `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsNormed0 : !IsNormed E nE} `{IsNormed1 : !IsNormed F nF}
+      (A : E -> F) `{!IsBoundedLinear (K := R) nE nF A} (x : E)
     : HasFDerivAt nE nF A x A.
   Proof.
     refine (_, fsmall_of_vanishing _ _ _ (fun h => _)).
@@ -172,7 +178,8 @@ Section FDeriv.
     exact (group_inv_r (op := plus) _).
   Qed.
 
-  Theorem fderiv_plus (f g : E -> F) (x : E) (L L' : E -> F)
+  Theorem fderiv_plus `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsNormed1 : !IsNormed F nF} (f g : E -> F) (x : E) (L L' : E -> F)
     (hf : HasFDerivAt nE nF f x L) (hg : HasFDerivAt nE nF g x L')
     : HasFDerivAt nE nF (fun y => f y + g y) x (fun v => L v + L' v).
   Proof.
@@ -197,7 +204,9 @@ Section FDeriv.
     linarith.
   Qed.
 
-  Theorem fderiv_scal (c : R) (f : E -> F) (x : E) (L : E -> F) (hf : HasFDerivAt nE nF f x L)
+  Theorem fderiv_scal `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsNormed0 : !IsNormed E nE} `{IsNormed1 : !IsNormed F nF}
+      (c : R) (f : E -> F) (x : E) (L : E -> F) (hf : HasFDerivAt nE nF f x L)
     : HasFDerivAt nE nF (fun y => scalar c (f y)) x (fun v => scalar c (L v)).
   Proof.
     destruct hf as [lf sf].
@@ -226,20 +235,20 @@ End FDeriv.
 
 (** * 4. Examples *)
 
-Example fremainder_mult (a x h : R)
+Example fremainder_mult `{ua : Univalence} (a x h : R)
   : fremainder (fun y => a * y) x (fun v => a * v) h = 0.
 Proof.
   unfold fremainder. cring_paths.
 Qed.
 
-Example fsmall_const (c x : R) : fsmall Rabs Rabs (fun _ => c) x (fun _ => 0).
+Example fsmall_const `{lem : ExcludedMiddle} `{ua : Univalence}
+    (c x : R) : fsmall Rabs Rabs (fun _ => c) x (fun _ => 0).
 Proof.
   exact (snd (fderiv_const Rabs Rabs c x)).
 Qed.
 
-Example hasfderivat_id (x : R) : HasFDerivAt Rabs Rabs (fun y : R => y) x (fun v => v).
+Example hasfderivat_id `{lem : ExcludedMiddle} `{ua : Univalence}
+    (x : R) : HasFDerivAt Rabs Rabs (fun y : R => y) x (fun v => v).
 Proof.
   exact (fderiv_bounded_linear Rabs Rabs idmap x).
 Qed.
-
-End Classical.

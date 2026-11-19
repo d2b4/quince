@@ -246,7 +246,7 @@ Section ChartIntegral.
   Proof.
     unfold chart_integral.
     rewrite (integrand_i_det w hw hO ho), (integrand_j w hO).
-    exact (integral_diffeo (dom i j) (dom j i) (tau i j) (tau j i) (jac i j) (jac j i) (F w)
+    exact (integral_diffeo (dom i j) (dom j i) (jac i j) (jac j i) (tau i j) (tau j i) (F w)
              (IsMeasurableMap0 := measurable_chart_top w hs j))^.
   Qed.
 
@@ -260,10 +260,10 @@ Section ChartIntegral.
   Proof.
     split.
     - intro h. rewrite (integrand_i_det w hw hO ho). rewrite (integrand_j w hO) in h.
-      exact (integrable_diffeo (dom i j) (dom j i) (tau i j) (tau j i) (jac i j) (jac j i) (F w)
+      exact (integrable_diffeo (dom i j) (dom j i) (jac i j) (jac j i) (tau i j) (tau j i) (F w)
                (IsMeasurableMap0 := measurable_chart_top w hs j)).
     - intro h. rewrite (integrand_i_det w hw hO ho) in h. rewrite (integrand_j w hO).
-      exact (integrable_of_diffeo (dom i j) (dom j i) (tau i j) (tau j i) (jac i j) (jac j i) (F w)
+      exact (integrable_of_diffeo (dom i j) (dom j i) (jac i j) (jac j i) (tau i j) (tau j i) (F w)
                (IsMeasurableMap0 := measurable_chart_top w hs j)).
   Qed.
 
