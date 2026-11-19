@@ -131,7 +131,9 @@ unification and rewriting.
 *What is left.*
 
 1. The `Section Classical` blocks, removed by that rule; `git ls-files
-   'theories/*.v' | xargs grep -l 'Section Classical'` lists the files.
+   'theories/*.v' | xargs grep -l '^Section Classical\.'` lists the files
+   (without the anchor the pattern also matches
+   `Hierarchy/ClassicalOrderedField`, which has no such block).
 2. The five sections of `Fourier/` whose `Context` binds `lem` and `ua`
    by name beside a binder that needs them (`Fejer`, `Parseval`,
    `PartialSums`, `Periodic`, `PeriodicExtend`), left for the owner's

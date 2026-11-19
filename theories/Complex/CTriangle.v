@@ -23,35 +23,32 @@ From Quince.Analysis Require Import Sequences Complex ComplexModulus.
 From Quince.Complex Require Import CLimit CSegment CSegmentSplit.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Triangles *)
 
 (** [I] is the integral of [f] round the triangle [a], [b], [c]. *)
-Definition has_triangle_integral (f : C -> C) (a b c I : C) : Type
+Definition has_triangle_integral `{lem : ExcludedMiddle} `{ua : Univalence}
+  (f : C -> C) (a b c I : C) : Type
   := {I1 : C & {I2 : C & {I3 : C & prod (prod (prod
        (has_segment_integral f a b I1) (has_segment_integral f b c I2))
        (has_segment_integral f c a I3)) (I = I1 + I2 + I3)}}}.
 
-Definition Cmid (a b : C) : C := Csegment a b (1 / 2).
+Definition Cmid `{lem : ExcludedMiddle} `{ua : Univalence} (a b : C) : C := Csegment a b (1 / 2).
 
-Example Cmid_self (a : C) : Cmid a a = a.
+Example Cmid_self `{lem : ExcludedMiddle} `{ua : Univalence} (a : C) : Cmid a a = a.
 Proof. apply path_C; cbn; cring_paths. Qed.
 
 (** All three sides at most [e]. *)
-Definition sides_le (a b c : C) (e : R) : Type
+Definition sides_le `{lem : ExcludedMiddle} `{ua : Univalence} (a b c : C) (e : R) : Type
   := prod (prod (Cmod (a - b) ≤ e) (Cmod (b - c) ≤ e)) (Cmod (c - a) ≤ e).
 
-Example sides_le_self (a : C) : sides_le a a a 0.
+Example sides_le_self `{lem : ExcludedMiddle} `{ua : Univalence} (a : C) : sides_le a a a 0.
 Proof.
   unfold sides_le. rewrite Cmod_sub_self.
   exact (Rle_refl 0, Rle_refl 0, Rle_refl 0).
 Qed.
 
-Lemma half_mod (x y z : C) (e : R) (p : z = C_of_R (1 / 2) * (x - y)) (h : Cmod (x - y) ≤ e)
+Lemma half_mod `{lem : ExcludedMiddle} `{ua : Univalence}
+  (x y z : C) (e : R) (p : z = C_of_R (1 / 2) * (x - y)) (h : Cmod (x - y) ≤ e)
   : Cmod z ≤ e / 2.
 Proof.
   rewrite p, Cmod_mult, Cmod_C_of_R, Rabs_pos_eq.
@@ -62,36 +59,49 @@ Proof.
 Qed.
 
 Section Quarter.
-  Context (f : C -> C) (X : C -> Type)
-    (conv : forall a b t, X a -> X b -> 0 ≤ t -> t ≤ 1 -> X (Csegment a b t))
-    (hc : forall z, X z -> C_continuous_at f z).
+  Context (f : C -> C) (X : C -> Type).
 
-  Lemma half_le_1 : (0 ≤ 1 / 2) * (1 / 2 ≤ 1).
+  Lemma half_le_1 `{lem : ExcludedMiddle} `{ua : Univalence} : (0 ≤ 1 / 2) * (1 / 2 ≤ 1).
   Proof.
     pose proof (Rdiv_pos _ _ Rlt_0_1 Rlt_0_2) as P. pose proof (Rhalf_sum 1) as Q.
     split; [exact (Rlt_le_incl _ _ P) | linarith].
   Qed.
 
-  Lemma S_mid (a b : C) (ha : X a) (hb : X b) : X (Cmid a b).
+  Lemma S_mid `{lem : ExcludedMiddle} `{ua : Univalence}
+    (conv : forall a b t, X a -> X b -> 0 ≤ t -> t ≤ 1 -> X (Csegment a b t))
+    (a b : C) (ha : X a) (hb : X b) : X (Cmid a b).
   Proof. exact (conv a b _ ha hb (fst half_le_1) (snd half_le_1)). Qed.
 
   (** The integral between two points of [X]. *)
-  Definition seg_value (a b : C) (ha : X a) (hb : X b) : C
+  Definition seg_value `{lem : ExcludedMiddle} `{ua : Univalence}
+    (conv : forall a b t, X a -> X b -> 0 ≤ t -> t ≤ 1 -> X (Csegment a b t))
+    (hc : forall z, X z -> C_continuous_at f z)
+    (a b : C) (ha : X a) (hb : X b) : C
     := (convex_segment_exists f X conv hc a b ha hb).1.
 
-  Definition seg_spec (a b : C) (ha : X a) (hb : X b)
-    : has_segment_integral f a b (seg_value a b ha hb)
+  Definition seg_spec `{lem : ExcludedMiddle} `{ua : Univalence}
+    (conv : forall a b t, X a -> X b -> 0 ≤ t -> t ≤ 1 -> X (Csegment a b t))
+    (hc : forall z, X z -> C_continuous_at f z)
+    (a b : C) (ha : X a) (hb : X b)
+    : has_segment_integral f a b (seg_value conv hc a b ha hb)
     := (convex_segment_exists f X conv hc a b ha hb).2.
 
-  Lemma triangle_exists (a b c : C) (ha : X a) (hb : X b) (hc' : X c)
+  Lemma triangle_exists `{lem : ExcludedMiddle} `{ua : Univalence}
+    (conv : forall a b t, X a -> X b -> 0 ≤ t -> t ≤ 1 -> X (Csegment a b t))
+    (hc : forall z, X z -> C_continuous_at f z)
+    (a b c : C) (ha : X a) (hb : X b) (hc' : X c)
     : {I : C & has_triangle_integral f a b c I}.
   Proof.
-    exact (_; (_; (_; (_; (seg_spec a b ha hb, seg_spec b c hb hc', seg_spec c a hc' ha, idpath))))).
+    exact (_; (_; (_; (_; (seg_spec conv hc a b ha hb, seg_spec conv hc b c hb hc',
+                           seg_spec conv hc c a hc' ha, idpath))))).
   Qed.
 
   (** * 2. Splitting a triangle at its midpoints *)
 
-  Theorem triangle_split (a b c I : C) (ha : X a) (hb : X b) (hc' : X c)
+  Theorem triangle_split `{lem : ExcludedMiddle} `{ua : Univalence}
+    (conv : forall a b t, X a -> X b -> 0 ≤ t -> t ≤ 1 -> X (Csegment a b t))
+    (hc : forall z, X z -> C_continuous_at f z)
+    (a b c I : C) (ha : X a) (hb : X b) (hc' : X c)
     (hI : has_triangle_integral f a b c I)
     (mab := Cmid a b) (mbc := Cmid b c) (mca := Cmid c a)
     (Sab : X mab) (Sbc : X mbc) (Sca : X mca)
@@ -119,7 +129,7 @@ Section Quarter.
   Qed.
 End Quarter.
 
-Lemma Cmod_swap (x y : C) : Cmod (x - y) = Cmod (y - x).
+Lemma Cmod_swap `{lem : ExcludedMiddle} `{ua : Univalence} (x y : C) : Cmod (x - y) = Cmod (y - x).
 Proof.
   assert (e : x - y = - (y - x)) by cring_paths.
   rewrite e. exact (Cmod_neg _).
@@ -128,20 +138,23 @@ Qed.
 (** * 3. One step down *)
 
 Section Step.
-  Context (f : C -> C) (X : C -> Type)
-    (conv : forall a b t, X a -> X b -> 0 ≤ t -> t ≤ 1 -> X (Csegment a b t))
-    (hc : forall z, X z -> C_continuous_at f z).
+  Context (f : C -> C) (X : C -> Type).
 
-  Record GState (e : R) := {
+  Record GState `{lem : ExcludedMiddle} `{ua : Univalence} (e : R) := {
     ga : C; gb : C; gc : C; gI : C;
     gSa : X ga; gSb : X gb; gSc : X gc;
     gT : has_triangle_integral f ga gb gc gI;
     gsides : sides_le ga gb gc e }.
 
-  Arguments ga {e} _. Arguments gb {e} _. Arguments gc {e} _. Arguments gI {e} _.
+  Arguments ga {lem ua e} _. Arguments gb {lem ua e} _. Arguments gc {lem ua e} _.
+  Arguments gI {lem ua e} _.
+  Arguments Build_GState {lem ua} e _ _ _ _ _ _ _ _ _.
 
   (** One of the four parts carries a quarter of the integral. *)
-  Lemma quarter_step (e : R) (s : GState e)
+  Lemma quarter_step `{lem : ExcludedMiddle} `{ua : Univalence}
+    (conv : forall a b t, X a -> X b -> 0 ≤ t -> t ≤ 1 -> X (Csegment a b t))
+    (hc : forall z, X z -> C_continuous_at f z)
+    (e : R) (s : GState e)
     : {s' : GState (e / 2) & prod (Cmod (ga s' - ga s) ≤ e) (Cmod (gI s) ≤ 4 * Cmod (gI s'))}.
   Proof.
     destruct s as [a b c I Sa Sb Sc T [[sab sbc] sca]]. cbn [ga gI].
@@ -200,10 +213,9 @@ End Step.
 
 (** Global, so that they hold after the section, which adds its
     hypotheses in front where a constant uses them. *)
-#[global] Arguments ga {f X e} _. #[global] Arguments gb {f X e} _.
-#[global] Arguments gc {f X e} _. #[global] Arguments gI {f X e} _.
-#[global] Arguments gSa {f X e} _. #[global] Arguments gSb {f X e} _.
-#[global] Arguments gSc {f X e} _.
-#[global] Arguments gT {f X e} _. #[global] Arguments gsides {f X e} _.
-
-End Classical.
+#[global] Arguments ga {f X lem ua e} _. #[global] Arguments gb {f X lem ua e} _.
+#[global] Arguments gc {f X lem ua e} _. #[global] Arguments gI {f X lem ua e} _.
+#[global] Arguments gSa {f X lem ua e} _. #[global] Arguments gSb {f X lem ua e} _.
+#[global] Arguments gSc {f X lem ua e} _.
+#[global] Arguments gT {f X lem ua e} _. #[global] Arguments gsides {f X lem ua e} _.
+#[global] Arguments Build_GState f X {lem ua} e _ _ _ _ _ _ _ _ _.

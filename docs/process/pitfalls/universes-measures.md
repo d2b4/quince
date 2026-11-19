@@ -18,8 +18,9 @@ is written and when to add one.
   level for every lemma, on each declaration its own. Find the file by putting back halves of the
   caller's changed dependencies and building only the caller; then put that file back
   (`Measure/DerivableIntegral`, `Measure/CaratheodoryMeasure`, 2026-11-19; also
-  `Differential/DiffeoOpen` and `DiffeoOpenEq`, whose moved `IsC1DiffeoOn` fails to unify in
-  `DiffeoIntegral`, 2026-11-19).
+  `Differential/DiffeoOpen`, whose moved `IsC1DiffeoOn` fails to unify in
+  `Differential/HalfChartIntegral`'s call of `integral_diffeo`, 2026-11-19 and 2026-11-20;
+  `DiffeoOpenEq` alone builds every caller, 2026-11-20).
 
 ## Integrals and choice on `R`
 

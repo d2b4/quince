@@ -37,57 +37,63 @@ From Quince.Probability Require Import ProbabilityMeasure RandomVariable Indepen
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 Section EtemadiBounds.
 
   Context {X : Type} `{IsSigmaAlgebra X}
-    (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}.
+    (P : (X -> HProp) -> R).
 
-  Lemma variance_le_square (g : X -> R) `{!IsMeasurableMap g}
+  Lemma variance_le_square `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+    (g : X -> R) `{!IsMeasurableMap g}
     `{!IsIntegrable (pmeasure P) (fun x => g x * g x)}
     : variance P g ≤ expectation P (fun x => g x * g x).
   Proof.
     rewrite (variance_formula P g). pose proof (Rle_0_sqr (expectation P g)). linarith.
   Qed.
 
-  Context (f : nat -> X -> R) (hm : forall k, IsMeasurableMap (f k))
-    (h0 : forall k x, 0 ≤ f k x).
+  Context (f : nat -> X -> R).
 
   (** * 1. The truncated variables *)
 
-  Definition cut (k : nat) (x : X) : R := truncate (INR (S k)) (f k x).
+  Definition cut `{lem : ExcludedMiddle} (k : nat) (x : X) : R := truncate (INR (S k)) (f k x).
 
-  Example cut_at (k : nat) (x : X) : cut k x = truncate (INR (S k)) (f k x) := idpath.
+  Example cut_at `{lem : ExcludedMiddle}
+    (k : nat) (x : X) : cut k x = truncate (INR (S k)) (f k x) := idpath.
 
-  #[local] Instance measurable_cut (k : nat) : IsMeasurableMap (cut k)
+  #[local] Instance measurable_cut `{lem : ExcludedMiddle} `{ua : Univalence}
+    (hm : forall k, IsMeasurableMap (f k)) (k : nat) : IsMeasurableMap (cut k)
     := @measurable_compose _ _ _ _ _ _ (f k) (truncate (INR (S k))) (hm k) (measurable_truncate _).
 
-  Lemma cut_nonneg (k : nat) (x : X) : 0 ≤ cut k x.
+  Lemma cut_nonneg `{lem : ExcludedMiddle} `{ua : Univalence}
+    (h0 : forall k x, 0 ≤ f k x) (k : nat) (x : X) : 0 ≤ cut k x.
   Proof. exact (truncate_nonneg _ _ (h0 k x)). Qed.
 
-  Lemma cut_le (k : nat) (x : X) : cut k x ≤ INR (S k).
+  Lemma cut_le `{lem : ExcludedMiddle} `{ua : Univalence}
+    (h0 : forall k x, 0 ≤ f k x) (k : nat) (x : X) : cut k x ≤ INR (S k).
   Proof. exact (truncate_le_bound _ _ (Rlt_le_incl _ _ (INR_S_pos k)) (h0 k x)). Qed.
 
-  #[local] Instance integrable_cut (k : nat) : IsIntegrable (pmeasure P) (cut k).
+  #[local] Instance integrable_cut `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+    (hm : forall k, IsMeasurableMap (f k)) (h0 : forall k x, 0 ≤ f k x) (k : nat)
+    : IsIntegrable (pmeasure P) (cut k).
   Proof.
     refine (integrable_bounded P (cut k) (INR (S k)) _). intro x.
-    rewrite (Rabs_pos_eq _ (cut_nonneg k x)). exact (cut_le k x).
+    rewrite (Rabs_pos_eq _ (cut_nonneg h0 k x)). exact (cut_le h0 k x).
   Qed.
 
-  #[local] Instance integrable_cut_sq (k : nat)
+  #[local] Instance integrable_cut_sq `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+    (hm : forall k, IsMeasurableMap (f k)) (h0 : forall k x, 0 ≤ f k x) (k : nat)
     : IsIntegrable (pmeasure P) (fun x => cut k x * cut k x).
   Proof.
-    exact (integrable_bounded_product P (cut k) (cut k) (INR (S k)) (INR (S k)) (cut_nonneg k)
-             (cut_nonneg k) (cut_le k) (cut_le k)).
+    exact (integrable_bounded_product P (cut k) (cut k) (INR (S k)) (INR (S k)) (cut_nonneg h0 k)
+             (cut_nonneg h0 k) (cut_le h0 k) (cut_le h0 k)).
   Qed.
 
-  Lemma independent_cut (hind : forall i j, i <> j -> IndependentRV P (f i) (f j))
+  Lemma independent_cut `{lem : ExcludedMiddle} `{ua : Univalence}
+    (hind : forall i j, i <> j -> IndependentRV P (f i) (f j))
     (i j : nat) (ij : i <> j)
     : IndependentRV P (cut i) (cut j).
   Proof.
@@ -97,7 +103,9 @@ Section EtemadiBounds.
   Qed.
 
   (** By the common law, the truncated moments are those of [f₀]. *)
-  Lemma cut_law (hlaw : forall k, law P (f k) = law P (f 0)) (g : R -> R)
+  Lemma cut_law `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (hm : forall k, IsMeasurableMap (f k))
+    (hlaw : forall k, law P (f k) = law P (f 0)) (g : R -> R)
     `{!IsMeasurableMap g} (k : nat)
     : expectation P (fun x => g (f k x)) = expectation P (fun x => g (f 0%nat x)).
   Proof.
@@ -108,35 +116,44 @@ Section EtemadiBounds.
 
   (** * 2. The deviations along [index j] *)
 
-  Definition total (n : nat) (x : X) : R := sum_range (fun k => cut k x) n.
+  Definition total `{lem : ExcludedMiddle} (n : nat) (x : X) : R := sum_range (fun k => cut k x) n.
 
-  Example total_one (x : X) : total 1 x = 0 + cut 0 x := idpath.
+  Example total_one `{lem : ExcludedMiddle} (x : X) : total 1 x = 0 + cut 0 x := idpath.
 
-  #[local] Instance measurable_total (n : nat) : IsMeasurableMap (total n)
-    := measurable_sum_range cut measurable_cut n.
+  #[local] Instance measurable_total `{lem : ExcludedMiddle} `{ua : Univalence}
+    (hm : forall k, IsMeasurableMap (f k)) (n : nat) : IsMeasurableMap (total n)
+    := measurable_sum_range cut (measurable_cut hm) n.
 
-  Lemma total_nonneg (n : nat) (x : X) : 0 ≤ total n x.
-  Proof. exact (sum_range_nonneg _ n (fun k _ => cut_nonneg k x)). Qed.
+  Lemma total_nonneg `{lem : ExcludedMiddle} `{ua : Univalence}
+    (h0 : forall k x, 0 ≤ f k x) (n : nat) (x : X) : 0 ≤ total n x.
+  Proof. exact (sum_range_nonneg _ n (fun k _ => cut_nonneg h0 k x)). Qed.
 
-  Lemma total_le (n : nat) (x : X) : total n x ≤ sum_range (fun k => INR (S k)) n.
-  Proof. exact (sum_range_le _ _ n (fun k _ => cut_le k x)). Qed.
+  Lemma total_le `{lem : ExcludedMiddle} `{ua : Univalence}
+    (h0 : forall k x, 0 ≤ f k x) (n : nat) (x : X) : total n x ≤ sum_range (fun k => INR (S k)) n.
+  Proof. exact (sum_range_le _ _ n (fun k _ => cut_le h0 k x)). Qed.
 
-  #[local] Instance integrable_total_sq (n : nat)
+  #[local] Instance integrable_total_sq `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+    (hm : forall k, IsMeasurableMap (f k)) (h0 : forall k x, 0 ≤ f k x) (n : nat)
     : IsIntegrable (pmeasure P) (fun x => total n x * total n x)
-    := integrable_bounded_product P (total n) (total n) _ _ (total_nonneg n) (total_nonneg n)
-         (total_le n) (total_le n).
+    := integrable_bounded_product P (total n) (total n) _ _ (total_nonneg h0 n) (total_nonneg h0 n)
+         (total_le h0 n) (total_le h0 n).
 
-  Definition deviation (j : nat) (e : R) (n : nat) : X -> HProp
+  Definition deviation `{lem : ExcludedMiddle} `{ua : Univalence}
+    (j : nat) (e : R) (n : nat) : X -> HProp
     := ge_event (fun x => Rabs (total (index j n) x - expectation P (total (index j n))))
          (e * INR (index j n)).
 
-  Example deviation_at (j : nat) (e : R) (n : nat) (x : X)
+  Example deviation_at `{lem : ExcludedMiddle} `{ua : Univalence}
+    (j : nat) (e : R) (n : nat) (x : X)
     : deviation j e n x
       = Build_HProp (e * INR (index j n)
                      ≤ Rabs (total (index j n) x - expectation P (total (index j n))))
     := idpath.
 
-  Lemma measurable_deviation (j : nat) (e : R) (n : nat) : is_measurable (deviation j e n).
+  Lemma measurable_deviation `{lem : ExcludedMiddle} `{ua : Univalence}
+    (hm : forall k, IsMeasurableMap (f k))
+    (j : nat) (e : R) (n : nat) : is_measurable (deviation j e n).
   Proof.
     pose proof (@measurable_real_plus X _ _ _ _ (total (index j n))
                   (fun _ => - expectation P (total (index j n))) _ (measurable_real_const _)) as m.
@@ -144,16 +161,21 @@ Section EtemadiBounds.
   Qed.
 
   (** Chebyshev's inequality with the variance of a sum. *)
-  Lemma deviation_bound (hind : forall i j, i <> j -> IndependentRV P (f i) (f j))
+  Lemma deviation_bound `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+    (hm : forall k, IsMeasurableMap (f k)) (h0 : forall k x, 0 ≤ f k x)
+    (hind : forall i j, i <> j -> IndependentRV P (f i) (f j))
     (j : nat) (e : R) (pe : 0 < e) (n : nat)
     : P (deviation j e n)
       ≤ / (e * e) * (sum_range (fun m => expectation P (fun x => cut m x * cut m x)) (index j n)
                      * / (INR (index j n) * INR (index j n))).
   Proof.
+    pose proof (integrable_total_sq hm h0). pose proof (integrable_cut_sq hm h0).
     pose proof (index_pos j n) as pK. set (K := index j n) in *.
     assert (pt : 0 < e * INR K) by exact (Rmult_lt_0_compat _ _ pe pK).
     pose proof (chebyshev P (total K) (e * INR K) pt) as c.
-    pose proof (variance_sum P cut measurable_cut integrable_cut_sq (independent_cut hind) K) as vs.
+    pose proof (variance_sum P cut (measurable_cut hm) (integrable_cut_sq hm h0)
+                  (independent_cut hind) K) as vs.
     change (variance P (total K) = sum_range (fun k => variance P (cut k)) K) in vs.
     rewrite vs in c.
     pose proof (sum_range_le _ _ K (fun m _ => variance_le_square (cut m))) as v.
@@ -167,7 +189,10 @@ Section EtemadiBounds.
     cfield_paths. split; [exact (Rlt_neq _ pe) | exact (Rlt_neq _ pa)].
   Qed.
 
-  Lemma deviation_sum_bound (hind : forall i j, i <> j -> IndependentRV P (f i) (f j))
+  Lemma deviation_sum_bound `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+    (hm : forall k, IsMeasurableMap (f k)) (h0 : forall k x, 0 ≤ f k x)
+    (hind : forall i j, i <> j -> IndependentRV P (f i) (f j))
     (hlaw : forall k, law P (f k) = law P (f 0)) `{!IsIntegrable (pmeasure P) (f 0%nat)}
     (j : nat) (e : R) (pe : 0 < e) (N : nat)
     : sum_range (fun n => P (deviation j e n)) N
@@ -181,7 +206,7 @@ Section EtemadiBounds.
     assert (s1 : sum_range (fun n => P (deviation j e n)) N
                  ≤ sum_range (fun n => c * (sum_range (fun m => above j m n * g m) M * d n)) N).
     { refine (sum_range_le _ _ N _). intros n hn.
-      refine (Rle_trans _ _ _ (deviation_bound hind j e pe n) _).
+      refine (Rle_trans _ _ _ (deviation_bound hm h0 hind j e pe n) _).
       rewrite (sum_range_indicator g (index j n) M
                  (index_mono j n N (leq_trans (leq_succ_r (leq_refl n)) hn))).
       exact (Rle_refl _). }
@@ -208,8 +233,9 @@ Section EtemadiBounds.
                             (measurable_truncate t) (measurable_truncate t))).
     assert (eg : forall m, g m = expectation P (fun x => truncate (INR (S m)) (f 0%nat x)
                                                        * truncate (INR (S m)) (f 0%nat x))).
-    { intro m. exact (@cut_law hlaw (fun y => truncate (INR (S m)) y * truncate (INR (S m)) y)
-                        (mt (INR (S m))) m). }
+    { intro m.
+      exact (@cut_law _ _ _ hm hlaw (fun y => truncate (INR (S m)) y * truncate (INR (S m)) y)
+                          (mt (INR (S m))) m). }
     pose proof (truncated_square_sum P (f 0%nat) (h0 0%nat) M) as ts.
     refine (Rle_trans _ _ _ _ (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ (tail_constant_pos j)) ts)).
     rewrite (sum_range_mult_l (tail_constant j)).
@@ -217,15 +243,16 @@ Section EtemadiBounds.
     refine (transport (fun z => z ≤ _) _ (Rle_refl _)). cring_paths.
   Qed.
 
-  Theorem deviation_null (hind : forall i j, i <> j -> IndependentRV P (f i) (f j))
+  Theorem deviation_null `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+    (hm : forall k, IsMeasurableMap (f k)) (h0 : forall k x, 0 ≤ f k x)
+    (hind : forall i j, i <> j -> IndependentRV P (f i) (f j))
     (hlaw : forall k, law P (f k) = law P (f 0)) `{!IsIntegrable (pmeasure P) (f 0%nat)}
     (j : nat) (e : R) (pe : 0 < e)
     : P (limsup_event (deviation j e)) = 0.
   Proof.
-    exact (limsup_null_bounded P _ (measurable_deviation j e) _
-             (deviation_sum_bound hind hlaw j e pe)).
+    exact (limsup_null_bounded P _ (measurable_deviation hm j e) _
+             (deviation_sum_bound hm h0 hind hlaw j e pe)).
   Qed.
 
 End EtemadiBounds.
-
-End Classical.

@@ -41,11 +41,6 @@ From Quince.Differential Require Import C1Diffeo DiffeoMeasurable DiffeoOpen Det
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The inverse diffeomorphism *)
 
 Definition isc1diffeoon_inverse `{Funext} {n : nat} (U V : fvec (R := R) n -> HProp)
@@ -66,20 +61,24 @@ Definition isc1diffeoon_inverse `{Funext} {n : nat} (U V : fvec (R := R) n -> HP
 Section OpenEq.
 
   Context `{HasTrChoice 0 nat} {n : nat}
-    (U V : fvec (R := R) n -> HProp) (g h : fvec (R := R) n -> fvec n)
-    (Dg Dh : fvec (R := R) n -> matrix (R := R) n n) `{!IsC1DiffeoOn U V g h Dg Dh}.
+    (U V : fvec (R := R) n -> HProp) (g h : fvec (R := R) n -> fvec (R := R) n)
+    (Dg Dh : fvec (R := R) n -> matrix (R := R) n n).
 
   (** * 2. The density of the image *)
 
   (** [1_{g(W)} |det Dg ∘ h|] on [V]. *)
-  Definition image_density (W : fvec (R := R) n -> HProp) (y : fvec (R := R) n) : R
+  Definition image_density `{lem : ExcludedMiddle} `{ua : Univalence}
+    (W : fvec (R := R) n -> HProp) (y : fvec (R := R) n) : R
     := rind (V ⊓ preimage h W) y * Rabs (det (Dg (h y))).
 
-  Lemma image_density_nonneg (W : fvec (R := R) n -> HProp) (y : fvec (R := R) n)
+  Lemma image_density_nonneg `{lem : ExcludedMiddle} `{ua : Univalence}
+    (W : fvec (R := R) n -> HProp) (y : fvec (R := R) n)
     : 0 ≤ image_density W y.
   Proof. exact (Rmult_le_pos _ _ (rind_nonneg _ y) (Rabs_pos _)). Qed.
 
-  Lemma isopenvec_image_density (W : fvec (R := R) n -> HProp) (oW : IsOpenVec W)
+  Lemma isopenvec_image_density `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{IsC1DiffeoOn0 : !IsC1DiffeoOn U V g h Dg Dh}
+    (W : fvec (R := R) n -> HProp) (oW : IsOpenVec W)
     (hW : subset W U) (t : R) : IsOpenVec (step_set V (image_density W) t).
   Proof.
     destruct (Rle_lt_dec 0 t) as [l | l].
@@ -105,7 +104,9 @@ Section OpenEq.
 
   (** * 3. Equality on open sets *)
 
-  Theorem lebesgue_vec_diffeo_open (W : fvec (R := R) n -> HProp) (oW : IsOpenVec W)
+  Theorem lebesgue_vec_diffeo_open `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{IsC1DiffeoOn0 : !IsC1DiffeoOn U V g h Dg Dh}
+    (W : fvec (R := R) n -> HProp) (oW : IsOpenVec W)
     (hW : subset W U)
     : lebesgue_vec n (V ⊓ preimage h W)
       = lintegral (lebesgue_vec n) (fun x => indicator W x * of_real (Rabs (det (Dg x)))).
@@ -143,13 +144,12 @@ Section OpenEq.
 
   (** * 4. Examples *)
 
-  Example image_density_at (W : fvec (R := R) n -> HProp) (y : fvec (R := R) n)
+  Example image_density_at `{lem : ExcludedMiddle} `{ua : Univalence}
+    (W : fvec (R := R) n -> HProp) (y : fvec (R := R) n)
     : image_density W y = rind (V ⊓ preimage h W) y * Rabs (det (Dg (h y))) := idpath.
 
-  Example inverse_open_dom
+  Example inverse_open_dom `{ua : Univalence} `{IsC1DiffeoOn0 : !IsC1DiffeoOn U V g h Dg Dh}
     : @diffeo_open_dom _ n V U h g Dh Dg (isc1diffeoon_inverse U V g h Dg Dh)
       = diffeo_open_cod := idpath.
 
 End OpenEq.
-
-End Classical.
