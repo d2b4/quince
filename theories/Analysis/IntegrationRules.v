@@ -6,12 +6,16 @@
     substitution: for [f] continuous and [phi] with derivative [phi']
     on [[a, b]], the integral of [f (phi t) phi' t] over [[a, b]] is
     the oriented integral of [f] from [phi a] to [phi b], the primitive
-    of Analysis/Primitive, by the chain rule. With continuous
-    derivatives the integrability hypotheses are discharged.
+    of Analysis/Primitive, by the chain rule. Both take the integrals'
+    existence as hypotheses; for by parts, continuous derivatives
+    discharge them ([RiemannInt_by_parts_continuous]), and substitution
+    keeps them.
 
-    Original. The statements follow Rocq Stdlib's RiemannInt.v and
-    NewtonInt.v (rocq-stdlib 9.1.0) as a statement list only; nothing
-    is copied.
+    Original: the two rules are the textbook ones, written fresh.
+    Neither is stated in Rocq Stdlib's RiemannInt.v or NewtonInt.v
+    (rocq-stdlib 9.1.0); RiemannInt.v gives only the interface they are
+    stated over, [Riemann_integrable], [RiemannInt], [FTC_Riemann] and a
+    [primitive] on [[a, b]]. Nothing is copied.
 
     Contents:
     1. Integration by parts

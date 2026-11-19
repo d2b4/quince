@@ -492,3 +492,20 @@ step (18), the check in step (19)).
 ## Known defects, in the order the process takes them
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
+
+**S11-21.** Unused imports in three files of section 11: `LinearAlgebra/Functionals`
+without `LinearMap`, and `CourantFischer` and `EckartYoung` without `Invertible`.
+Each was found by the file's `.glob`, which references no declaration of the module,
+then removed from a scratch copy compiled against the built tree under a 2G cap, and
+`About` of every declaration of the copy compared with that of the unchanged file:
+identical but for line numbers. The section's other imports from `LinearAlgebra/`,
+`Algebra/`, `Combinatorics/` and `Reals/` that the `.glob`s do not reference (fifteen)
+were tested the same way and are needed for instances or notations; the 117 imports
+from `Hierarchy/` that the `.glob`s do not reference were not tested. Found by the
+review of section 11 on 2026-11-19.
+
+What fixing it gains: imports that say what each file uses, as
+docs/standards/imports-and-layers.md asks. What builds on it: `Functionals` is imported
+by `LinearAlgebra/DualDimension`; nothing imports the other two. Fix: one small
+batch: remove the three imports, compare the printed statements, and add `LinearMap`
+to `DualDimension` if it then fails.

@@ -4,12 +4,15 @@ Part of the [pitfalls](../pitfalls.md), whose index says how an entry
 is written and when to add one.
 
 - `strip_truncations`, "depends on the variable ... which is not declared
-  in the context" or a mismatch in the next lemma: it strips every
-  truncated hypothesis, not only the one meant, including class instances,
-  section variables, and elements of a free module or a quotient, both
-  truncations. Strip one with `revert h. apply Trunc_rec. intros [x hx].`
-  (or `refine (Trunc_rec _ h). clear h.`), and revert quotient elements
-  first (2026-11-05).
+  in the context", or a mismatch in the next lemma (a hypothesis `0 < e`
+  no longer matching `0 < ?x`): it strips every hypothesis whose type
+  unification can reduce to a truncation, not only the one meant, through
+  any definition (`Opaque` does not stop it): class instances, section
+  variables, elements of a free module or a quotient, and an order defined
+  as `merely {q & ...}`, which is why Reals/Dedekind wraps its order in a
+  record. Strip one with `revert h. apply Trunc_rec. intros [x hx].` (or
+  `refine (Trunc_rec _ h). clear h.`), and revert quotient elements first
+  (2026-11-18).
 - `strip_truncations` saying "Failed to progress", or `Trunc_rec` not
   reaching the goal. Find which of these holds:
   - the goal is not a truncation: a dependent product, as `little_o f g`,
@@ -26,7 +29,7 @@ is written and when to add one.
   - with a goal `N (op g.1 (op n.1 (inv g.1)))`, `N` a subgroup and `g`
     in a subgroup's carrier, it failed although `Trunc_rec` finds the
     instance: `revert q; apply Trunc_rec; intros [h [m [[ph pm] q]]]`
-    works (`Algebra/NormaliserSecondIso`).
+    works.
   (2026-11-14)
 - `destruct p` for a path whose end is not a variable. A closed end, as
   `p : k = 0` from `path_zero_leq_zero_r` or `path_ishprop p idpath`, is
@@ -51,9 +54,8 @@ is written and when to add one.
 - `induction l` on a `Hierarchy/List` list with a goal `_ <= _`, warning
   "Cannot remove l", leaving `l` in both cases, or, when the pattern names
   `l` again, "l is already used": use `simple_list_induction l
-  h t IH`, or `induction l as [| h t IH] using list_rect`. Met again in
-  the scratch trial of a stable `Rle` (a `Set`-valued `≤`), where
-  `revert`ing the later binders first also worked (2026-11-19).
+  h t IH`, or `induction l as [| h t IH] using list_rect`, or `revert`
+  the later binders first (2026-11-19).
 - `generalize (F x)` then `destruct`, for a path `F x = x` built by
   recursion, ill-typed: after `cbn`, `F x` is an unfolded `fix` in implicit
   arguments that `generalize` misses. State each transport lemma over a
@@ -72,9 +74,3 @@ is written and when to add one.
   `ps_class_path_le` does. Where it is `Type`-valued, prove uniqueness
   through an η-equation on classes and an equation from one derivation, as
   `rt_pair_eta` and `rt_eq_of_deriv` do (2026-10-31).
-- `strip_truncations` strips every hypothesis whose type unification
-  can reduce to a truncation, through any definition: with `R` the cuts
-  and `Rlt` the cuts' order, `merely {q & ...}`, a hypothesis `0 < e`
-  came out as `{q : Q & ...}` and no longer matched `0 < ?x`.
-  Reals/Dedekind therefore wraps the order in a record; `Opaque` does
-  not stop unification (2026-11-18).
