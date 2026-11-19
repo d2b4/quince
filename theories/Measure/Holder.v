@@ -29,16 +29,12 @@ From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 
 (** A non-negative multiple of every positive [ε] bounds only what is
     at most zero. *)
-Lemma le_zero_of_le_mult (I K : R) (hK : 0 ≤ K) (h : forall eps, 0 < eps -> I ≤ eps * K)
+Lemma le_zero_of_le_mult `{lem : ExcludedMiddle} `{ua : Univalence}
+  (I K : R) (hK : 0 ≤ K) (h : forall eps, 0 < eps -> I ≤ eps * K)
   : I ≤ 0.
 Proof.
   destruct (Rle_lt_dec I 0) as [l | l]; [exact l |].
@@ -51,7 +47,8 @@ Proof.
 Qed.
 
 (** Young's inequality at [a / s] and [b / t], multiplied by [s t]. *)
-Lemma holder_pointwise (p q s t a b : R) (hp : 0 < p) (hq : 0 < q) (hpq : / p + / q = 1)
+Lemma holder_pointwise `{lem : ExcludedMiddle} `{ua : Univalence}
+  (p q s t a b : R) (hp : 0 < p) (hq : 0 < q) (hpq : / p + / q = 1)
   (hs : 0 < s) (ht : 0 < t) (ha : 0 ≤ a) (hb : 0 ≤ b)
   : a * b ≤ s * t / (power s p * p) * power a p + s * t / (power t q * q) * power b q.
 Proof.
@@ -67,7 +64,8 @@ Proof.
   refine (Rle_rewrite_l _ (Rle_rewrite_r _ Y')); cfield_lra.
 Qed.
 
-Example holder_pointwise_one (p q : R) (hp : 0 < p) (hq : 0 < q) (hpq : / p + / q = 1)
+Example holder_pointwise_one `{lem : ExcludedMiddle} `{ua : Univalence}
+  (p q : R) (hp : 0 < p) (hq : 0 < q) (hpq : / p + / q = 1)
   : 0 * 0 ≤ 1 * 1 / (power 1 p * p) * power 0 p + 1 * 1 / (power 1 q * q) * power 0 q.
 Proof.
   pose proof Rlt_0_1.
@@ -77,13 +75,14 @@ Qed.
 Section Holder.
 
   Context {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
-    (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu}
-    (p q : R) (hp : 0 < p) (hq : 0 < q) (hpq : / p + / q = 1)
-    (f g : X -> R) `{!IsLp mu p f} `{!IsLp mu q g}.
+    (mu : (X -> HProp) -> ennreal) (p q : R) (hp : 0 < p) (hq : 0 < q).
 
   (** * 1. Integrability of the product *)
 
-  Theorem integrable_mult_holder : IsIntegrable mu (fun x => f x * g x).
+  Theorem integrable_mult_holder `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{IsMeasure0 : !IsMeasure mu} (hpq : / p + / q = 1)
+    (f g : X -> R) `{IsLp0 : !IsLp mu p f} `{IsLp1 : !IsLp mu q g}
+    : IsIntegrable mu (fun x => f x * g x).
   Proof.
     refine (integrable_dominated mu _
               (fun x => / p * power (Rabs (f x)) p + / q * power (Rabs (g x)) q) _).
@@ -94,14 +93,16 @@ Section Holder.
     refine (Rle_rewrite_r _ (young p q _ _ hp hq hpq (Rabs_pos _) (Rabs_pos _))). cring_paths.
   Qed.
 
-  Local Existing Instance integrable_mult_holder.
-
   (** * 2. The bound for each scaling *)
 
-  Lemma holder_bound (s t : R) (hs : 0 < s) (ht : 0 < t)
+  Lemma holder_bound `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{IsMeasure0 : !IsMeasure mu} (hpq : / p + / q = 1)
+    (f g : X -> R) `{IsLp0 : !IsLp mu p f} `{IsLp1 : !IsLp mu q g}
+    (s t : R) (hs : 0 < s) (ht : 0 < t)
     : integral mu (fun x => Rabs (f x * g x))
       ≤ s * t / (power s p * p) * lp_integral mu p f + s * t / (power t q * q) * lp_integral mu q g.
   Proof.
+    pose proof (integrable_mult_holder hpq f g).
     assert (e : integral mu (fun x => s * t / (power s p * p) * power (Rabs (f x)) p
                                       + s * t / (power t q * q) * power (Rabs (g x)) q)
                 = s * t / (power s p * p) * lp_integral mu p f
@@ -113,7 +114,10 @@ Section Holder.
 
   (** * 3. Hölder's inequality *)
 
-  Theorem holder : integral mu (fun x => Rabs (f x * g x)) ≤ lp_norm mu p f * lp_norm mu q g.
+  Theorem holder `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{IsMeasure0 : !IsMeasure mu} (hpq : / p + / q = 1)
+    (f g : X -> R) `{IsLp0 : !IsLp mu p f} `{IsLp1 : !IsLp mu q g}
+    : integral mu (fun x => Rabs (f x * g x)) ≤ lp_norm mu p f * lp_norm mu q g.
   Proof.
     pose proof (lp_norm_nonneg mu p f) as ha. pose proof (lp_norm_nonneg mu q g) as hb.
     pose proof (lp_norm_power mu p hp f) as Ea. pose proof (lp_norm_power mu q hq g) as Eb.
@@ -125,7 +129,7 @@ Section Holder.
       assert (z : 0 * lp_norm mu q g = 0) by cring_paths. rewrite z.
       refine (le_zero_of_le_mult _ (lp_integral mu q g / q)
                 (Rmult_le_pos _ _ hB (Rlt_le_incl _ _ hq')) _).
-      intros eps heps. refine (Rle_trans _ _ _ (holder_bound eps 1 heps Rlt_0_1) _).
+      intros eps heps. refine (Rle_trans _ _ _ (holder_bound hpq f g eps 1 heps Rlt_0_1) _).
       rewrite <- Ea, power_base_one. pose proof (power_pos eps p heps).
       refine (Rle_rewrite_l (x := eps * (lp_integral mu q g / q)) _ (Rle_refl _)). cfield_lra.
     - destruct (Rle_lt_dec (lp_norm mu q g) 0) as [lb | lb].
@@ -134,10 +138,10 @@ Section Holder.
         assert (z : lp_norm mu p f * 0 = 0) by cring_paths. rewrite z.
         refine (le_zero_of_le_mult _ (lp_integral mu p f / p)
                   (Rmult_le_pos _ _ hA (Rlt_le_incl _ _ hp')) _).
-        intros eps heps. refine (Rle_trans _ _ _ (holder_bound 1 eps Rlt_0_1 heps) _).
+        intros eps heps. refine (Rle_trans _ _ _ (holder_bound hpq f g 1 eps Rlt_0_1 heps) _).
         rewrite <- Eb, power_base_one. pose proof (power_pos eps q heps).
         refine (Rle_rewrite_l (x := eps * (lp_integral mu p f / p)) _ (Rle_refl _)). cfield_lra.
-      + refine (Rle_trans _ _ _ (holder_bound _ _ la lb) _).
+      + refine (Rle_trans _ _ _ (holder_bound hpq f g _ _ la lb) _).
         rewrite <- Ea, <- Eb.
         pose proof (power_pos _ p la). pose proof (power_pos _ q lb).
         refine (Rle_rewrite_l (x := lp_norm mu p f * lp_norm mu q g) _ (Rle_refl _)).
@@ -148,4 +152,3 @@ Section Holder.
 
 End Holder.
 
-End Classical.

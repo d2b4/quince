@@ -36,60 +36,61 @@ From Quince.Measure Require Import RealDense.
 Local Open Scope hierarchy_scope.
 Local Open Scope type_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The limit function *)
 
 Section Helly.
   Context `{Funext}.
   Variables (F : nat -> R -> R) (M : R)
-    (hm : forall n s t, s ≤ t -> F n s ≤ F n t)
-    (hb : forall n t, Rabs (F n t) ≤ M).
-
-  Let u (j n : nat) : R := F n (grid_point j).
-  Let hu (j n : nat) : Rabs (u j n) ≤ M := hb n (grid_point j).
+    (hm : forall n s t, s ≤ t -> F n s ≤ F n t).
 
   (** The subsequence, and the limits [l_j] at the grid points. *)
-  Definition helly_index : nat -> nat := diagonal u M hu.
-  Definition helly_grid (j : nat) : R := diagonal_limit u M hu j.
+  Definition helly_index `{lem : ExcludedMiddle} `{ua : Univalence}
+    (hb : forall n t, Rabs (F n t) ≤ M) : nat -> nat
+    := diagonal (fun j n => F n (grid_point j)) M (fun j n => hb n (grid_point j)).
+  Definition helly_grid `{lem : ExcludedMiddle} `{ua : Univalence}
+    (hb : forall n t, Rabs (F n t) ≤ M) (j : nat) : R
+    := diagonal_limit (fun j n => F n (grid_point j)) M (fun j n => hb n (grid_point j)) j.
 
-  Lemma helly_grid_converges (j : nat)
-    : Un_cv (fun k => F (helly_index k) (grid_point j)) (helly_grid j).
-  Proof. exact (diagonal_converges u M hu j). Qed.
-
-  Lemma helly_grid_lower (j : nat) : - M ≤ helly_grid j.
+  Lemma helly_grid_converges `{lem : ExcludedMiddle} `{ua : Univalence}
+    (hb : forall n t, Rabs (F n t) ≤ M) (j : nat)
+    : Un_cv (fun k => F (helly_index hb k) (grid_point j)) (helly_grid hb j).
   Proof.
-    apply (Un_cv_ge_const _ _ _ (helly_grid_converges j)). intro k.
-    pose proof (Rle_abs (- F (helly_index k) (grid_point j))) as h.
-    rewrite Rabs_Ropp in h. pose proof (hb (helly_index k) (grid_point j)). linarith.
+    exact (diagonal_converges (fun j n => F n (grid_point j)) M (fun j n => hb n (grid_point j)) j).
   Qed.
 
-  Lemma helly_grid_upper (j : nat) : helly_grid j ≤ M.
+  Lemma helly_grid_lower `{lem : ExcludedMiddle} `{ua : Univalence}
+    (hb : forall n t, Rabs (F n t) ≤ M) (j : nat) : - M ≤ helly_grid hb j.
   Proof.
-    apply (Un_cv_le_const _ _ _ (helly_grid_converges j)). intro k.
+    apply (Un_cv_ge_const _ _ _ (helly_grid_converges hb j)). intro k.
+    pose proof (Rle_abs (- F (helly_index hb k) (grid_point j))) as h.
+    rewrite Rabs_Ropp in h. pose proof (hb (helly_index hb k) (grid_point j)). linarith.
+  Qed.
+
+  Lemma helly_grid_upper `{lem : ExcludedMiddle} `{ua : Univalence}
+    (hb : forall n t, Rabs (F n t) ≤ M) (j : nat) : helly_grid hb j ≤ M.
+  Proof.
+    apply (Un_cv_le_const _ _ _ (helly_grid_converges hb j)). intro k.
     exact (Rle_trans _ _ _ (Rle_abs _) (hb _ _)).
   Qed.
 
   (** [G t]: the infimum of [l_j] over the grid points above [t]. *)
-  Lemma helly_limit_spec (t : R)
-    : {c : R & (forall j, t < grid_point j -> c ≤ helly_grid j)
-               * (forall r, (forall j, t < grid_point j -> r ≤ helly_grid j) -> r ≤ c)
+  Lemma helly_limit_spec `{lem : ExcludedMiddle} `{ua : Univalence}
+    (hb : forall n t, Rabs (F n t) ≤ M) (t : R)
+    : {c : R & (forall j, t < grid_point j -> c ≤ helly_grid hb j)
+               * (forall r, (forall j, t < grid_point j -> r ≤ helly_grid hb j) -> r ≤ c)
                * (forall e, 0 < e -> merely {j : nat & (t < grid_point j)
-                                                 * (helly_grid j < c + e)})}.
+                                                 * (helly_grid hb j < c + e)})}.
   Proof.
     pose (E := fun r : R => Build_HProp
-      (merely {j : nat & (t < grid_point j) * (r = - helly_grid j)})).
-    assert (inE : forall j, t < grid_point j -> E (- helly_grid j)).
+      (merely {j : nat & (t < grid_point j) * (r = - helly_grid hb j)})).
+    assert (inE : forall j, t < grid_point j -> E (- helly_grid hb j)).
     { intros j v. exact (tr (j; (v, idpath))). }
     assert (ubE : is_upper_bound_pred E M).
     { intros r hr. strip_truncations. destruct hr as [j [_ e]]. rewrite e.
-      pose proof (helly_grid_lower j). linarith. }
+      pose proof (helly_grid_lower hb j). linarith. }
     assert (ne : merely {r : R & E r}).
     { pose proof (grid_point_above t) as h. strip_truncations. destruct h as [j v].
-      exact (tr (- helly_grid j; inE j v)). }
+      exact (tr (- helly_grid hb j; inE j v)). }
     destruct (completeness E (tr (M; ubE)) ne) as [m [ub least]].
     refine (- m; ((_, _), _)).
     - intros j v. pose proof (ub _ (inE j v)). linarith.
@@ -103,81 +104,91 @@ Section Helly.
       rewrite ea in lr. linarith.
   Qed.
 
-  Definition helly_limit (t : R) : R := (helly_limit_spec t).1.
+  Definition helly_limit `{lem : ExcludedMiddle} `{ua : Univalence}
+    (hb : forall n t, Rabs (F n t) ≤ M) (t : R) : R := (helly_limit_spec hb t).1.
 
-  Definition helly_limit_le (t : R) (j : nat) (v : t < grid_point j)
-    : helly_limit t ≤ helly_grid j
-    := fst (fst (helly_limit_spec t).2) j v.
+  Definition helly_limit_le `{lem : ExcludedMiddle} `{ua : Univalence}
+    (hb : forall n t, Rabs (F n t) ≤ M) (t : R) (j : nat) (v : t < grid_point j)
+    : helly_limit hb t ≤ helly_grid hb j
+    := fst (fst (helly_limit_spec hb t).2) j v.
 
-  Definition helly_limit_greatest (t r : R)
-    (h : forall j, t < grid_point j -> r ≤ helly_grid j)
-    : r ≤ helly_limit t
-    := snd (fst (helly_limit_spec t).2) r h.
+  Definition helly_limit_greatest `{lem : ExcludedMiddle} `{ua : Univalence}
+    (hb : forall n t, Rabs (F n t) ≤ M) (t r : R)
+    (h : forall j, t < grid_point j -> r ≤ helly_grid hb j)
+    : r ≤ helly_limit hb t
+    := snd (fst (helly_limit_spec hb t).2) r h.
 
-  Definition helly_limit_approx (t e : R) (he : 0 < e)
-    : merely {j : nat & (t < grid_point j) * (helly_grid j < helly_limit t + e)}
-    := snd (helly_limit_spec t).2 e he.
+  Definition helly_limit_approx `{lem : ExcludedMiddle} `{ua : Univalence}
+    (hb : forall n t, Rabs (F n t) ≤ M) (t e : R) (he : 0 < e)
+    : merely {j : nat & (t < grid_point j) * (helly_grid hb j < helly_limit hb t + e)}
+    := snd (helly_limit_spec hb t).2 e he.
 
-  Lemma helly_limit_mono (s t : R) (hst : s ≤ t) : helly_limit s ≤ helly_limit t.
+  Lemma helly_limit_mono `{lem : ExcludedMiddle} `{ua : Univalence}
+    (hb : forall n t, Rabs (F n t) ≤ M) (s t : R) (hst : s ≤ t)
+    : helly_limit hb s ≤ helly_limit hb t.
   Proof.
-    apply helly_limit_greatest. intros j v. apply helly_limit_le. linarith.
+    apply (helly_limit_greatest hb). intros j v. apply (helly_limit_le hb). linarith.
   Qed.
 
-  Lemma helly_limit_bound (t : R) : Rabs (helly_limit t) ≤ M.
+  Lemma helly_limit_bound `{lem : ExcludedMiddle} `{ua : Univalence}
+    (hb : forall n t, Rabs (F n t) ≤ M) (t : R) : Rabs (helly_limit hb t) ≤ M.
   Proof.
     apply Rabs_le.
-    - apply helly_limit_greatest. intros j _. exact (helly_grid_lower j).
+    - apply (helly_limit_greatest hb). intros j _. exact (helly_grid_lower hb j).
     - pose proof (grid_point_above t) as h. strip_truncations. destruct h as [j v].
-      exact (Rle_trans _ _ _ (helly_limit_le t j v) (helly_grid_upper j)).
+      exact (Rle_trans _ _ _ (helly_limit_le hb t j v) (helly_grid_upper hb j)).
   Qed.
 
-  Lemma helly_limit_right_continuous (t e : R) (he : 0 < e)
+  Lemma helly_limit_right_continuous `{lem : ExcludedMiddle} `{ua : Univalence}
+    (hb : forall n t, Rabs (F n t) ≤ M) (t e : R) (he : 0 < e)
     : merely {d : R & (0 < d)
-               * forall s, t ≤ s -> s < t + d -> helly_limit s < helly_limit t + e}.
+               * forall s, t ≤ s -> s < t + d -> helly_limit hb s < helly_limit hb t + e}.
   Proof.
-    pose proof (helly_limit_approx t e he) as h. strip_truncations.
+    pose proof (helly_limit_approx hb t e he) as h. strip_truncations.
     destruct h as [j [v lj]]. apply tr. exists (grid_point j - t). split.
     - linarith.
     - intros s _ hs. assert (hsj : s < grid_point j) by linarith.
-      pose proof (helly_limit_le s j hsj). linarith.
+      pose proof (helly_limit_le hb s j hsj). linarith.
   Qed.
 
   (** * 2. Convergence at continuity points *)
 
-  Lemma helly_converges (t : R) (ct : continuity_pt helly_limit t)
-    : Un_cv (fun k => F (helly_index k) t) (helly_limit t).
+  Lemma helly_converges `{lem : ExcludedMiddle} `{ua : Univalence}
+    (hb : forall n t, Rabs (F n t) ≤ M) (t : R) (ct : continuity_pt (helly_limit hb) t)
+    : Un_cv (fun k => F (helly_index hb k) t) (helly_limit hb t).
   Proof.
     intros eps he.
     assert (he2 : 0 < eps / 2) by linarith.
-    pose proof (helly_limit_approx t _ he2) as h1. strip_truncations.
+    pose proof (helly_limit_approx hb t _ he2) as h1. strip_truncations.
     destruct h1 as [j [vj lj]].
-    pose proof (helly_grid_converges j _ he2) as c1. strip_truncations.
+    pose proof (helly_grid_converges hb j _ he2) as c1. strip_truncations.
     destruct c1 as [N1 hN1].
     pose proof (ct _ he2) as h2. strip_truncations. destruct h2 as [d [hd hnear]].
     assert (hd2 : t - d / 2 < t) by linarith.
     pose proof (grid_point_between _ _ hd2) as h3. strip_truncations.
     destruct h3 as [i [vi1 vi2]].
-    pose proof (helly_grid_converges i _ he2) as c2. strip_truncations.
+    pose proof (helly_grid_converges hb i _ he2) as c2. strip_truncations.
     destruct c2 as [N2 hN2].
-    assert (hs : Rdist (helly_limit (t - d / 2)) (helly_limit t) < eps / 2).
+    assert (hs : Rdist (helly_limit hb (t - d / 2)) (helly_limit hb t) < eps / 2).
     { apply hnear.
       - intro e. rewrite e in hd2. linarith.
       - unfold Rdist. rewrite Rabs_left; linarith. }
     apply Rabs_def2 in hs. destruct hs as [hs1 hs2].
-    pose proof (helly_limit_le _ i vi1) as gi.
+    pose proof (helly_limit_le hb _ i vi1) as gi.
     apply tr. exists (N1 + N2)%nat. intros k hk.
     pose proof (Rabs_def2 _ _ (hN1 k (leq_trans (leq_add_r _ _) hk))) as [a1 a2].
     pose proof (Rabs_def2 _ _ (hN2 k (leq_trans (leq_add_l _ _) hk))) as [b1 b2].
-    assert (m1 : F (helly_index k) t ≤ F (helly_index k) (grid_point j))
+    assert (m1 : F (helly_index hb k) t ≤ F (helly_index hb k) (grid_point j))
       by (apply hm; linarith).
-    assert (m2 : F (helly_index k) (grid_point i) ≤ F (helly_index k) t)
+    assert (m2 : F (helly_index hb k) (grid_point i) ≤ F (helly_index hb k) t)
       by (apply hm; linarith).
     unfold Rdist. apply Rabs_def1; linarith.
   Qed.
 
 End Helly.
 
-Theorem helly_selection `{Funext} (F : nat -> R -> R) (M : R)
+Theorem helly_selection `{lem : ExcludedMiddle} `{ua : Univalence}
+  `{Funext} (F : nat -> R -> R) (M : R)
   (hm : forall n s t, s ≤ t -> F n s ≤ F n t) (hb : forall n t, Rabs (F n t) ≤ M)
   : {φ : nat -> nat & increasing_index φ
       * {G : R -> R & (forall s t, s ≤ t -> G s ≤ G t)
@@ -198,7 +209,8 @@ Qed.
 
 (** For a constant sequence of constant functions, every grid limit, and
     so the limit function, is the constant. *)
-Example helly_limit_const `{Funext} (c M : R) (hc : Rabs c ≤ M) (t : R)
+Example helly_limit_const `{lem : ExcludedMiddle} `{ua : Univalence}
+  `{Funext} (c M : R) (hc : Rabs c ≤ M) (t : R)
   : helly_limit (fun _ _ => c) M (fun _ _ => hc) t = c.
 Proof.
   assert (g : forall j, helly_grid (fun _ _ => c) M (fun _ _ => hc) j = c).
@@ -209,4 +221,3 @@ Proof.
   - apply helly_limit_greatest. intros j _. rewrite (g j). exact (Rle_refl c).
 Qed.
 
-End Classical.

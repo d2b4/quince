@@ -31,74 +31,80 @@ From Quince.Analysis Require Import Sequences MonotoneSubsequence BolzanoWeierst
 Local Open Scope hierarchy_scope.
 Local Open Scope type_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The stages *)
 
 Section Diagonal.
   Context `{Funext}.
-  Variables (u : nat -> nat -> R) (M : R) (hb : forall j n, Rabs (u j n) ≤ M).
+  Variables (u : nat -> nat -> R) (M : R).
 
   (** The extraction that makes [u j] converge along [ψ]. *)
-  Definition extract (j : nat) (ψ : nat -> nat)
+  Definition extract `{lem : ExcludedMiddle} `{ua : Univalence}
+    (hb : forall j n, Rabs (u j n) ≤ M) (j : nat) (ψ : nat -> nat)
     := bolzano_weierstrass (fun n => u j (ψ n)) M (fun n => hb j (ψ n)).
 
-  Fixpoint diagonal_stage (j : nat) : nat -> nat
+  Fixpoint diagonal_stage `{lem : ExcludedMiddle} `{ua : Univalence}
+    (hb : forall j n, Rabs (u j n) ≤ M) (j : nat) : nat -> nat
     := match j with
        | O => idmap
-       | S j => let ψ := diagonal_stage j in fun k => ψ ((extract j ψ).1 k)
+       | S j => let ψ := diagonal_stage hb j in fun k => ψ ((extract hb j ψ).1 k)
        end.
 
-  Lemma diagonal_stage_increasing (j : nat) : increasing_index (diagonal_stage j).
+  Lemma diagonal_stage_increasing `{lem : ExcludedMiddle} `{ua : Univalence}
+    (hb : forall j n, Rabs (u j n) ≤ M) (j : nat) : increasing_index (diagonal_stage hb j).
   Proof.
     induction j as [|j IH].
     - intro k. exact (leq_refl _).
-    - exact (increasing_index_compose _ _ IH (fst (extract j (diagonal_stage j)).2)).
+    - exact (increasing_index_compose _ _ IH (fst (extract hb j (diagonal_stage hb j)).2)).
   Qed.
 
   (** The limit of [u j] along stage [j + 1]. *)
-  Definition diagonal_limit (j : nat) : R := (snd (extract j (diagonal_stage j)).2).1.
+  Definition diagonal_limit `{lem : ExcludedMiddle} `{ua : Univalence}
+    (hb : forall j n, Rabs (u j n) ≤ M) (j : nat) : R
+    := (snd (extract hb j (diagonal_stage hb j)).2).1.
 
-  Lemma diagonal_stage_converges (j : nat)
-    : Un_cv (fun k => u j (diagonal_stage (S j) k)) (diagonal_limit j).
-  Proof. exact (snd (extract j (diagonal_stage j)).2).2. Qed.
+  Lemma diagonal_stage_converges `{lem : ExcludedMiddle} `{ua : Univalence}
+    (hb : forall j n, Rabs (u j n) ≤ M) (j : nat)
+    : Un_cv (fun k => u j (diagonal_stage hb (S j) k)) (diagonal_limit hb j).
+  Proof. exact (snd (extract hb j (diagonal_stage hb j)).2).2. Qed.
 
-  Lemma diagonal_stage_factor (j i : nat) (hji : leq j i)
+  Lemma diagonal_stage_factor `{lem : ExcludedMiddle} `{ua : Univalence}
+    (hb : forall j n, Rabs (u j n) ≤ M) (j i : nat) (hji : leq j i)
     : {θ : nat -> nat & increasing_index θ
-        * forall k, diagonal_stage i k = diagonal_stage j (θ k)}.
+        * forall k, diagonal_stage hb i k = diagonal_stage hb j (θ k)}.
   Proof.
     induction hji as [|i hji IH].
     - exact (idmap; (fun k => leq_refl _, fun k => idpath)).
     - destruct IH as [θ [hθ e]].
-      refine (fun k => θ ((extract i (diagonal_stage i)).1 k);
-              (increasing_index_compose _ _ hθ (fst (extract i (diagonal_stage i)).2), _)).
+      refine (fun k => θ ((extract hb i (diagonal_stage hb i)).1 k);
+              (increasing_index_compose _ _ hθ (fst (extract hb i (diagonal_stage hb i)).2), _)).
       intro k. exact (e _).
   Qed.
 
-  (** * 2. The diagonal *)
+  (** * 2. The diagonal hb *)
 
-  Definition diagonal (k : nat) : nat := diagonal_stage (S k) k.
+  Definition diagonal `{lem : ExcludedMiddle} `{ua : Univalence}
+    (hb : forall j n, Rabs (u j n) ≤ M) (k : nat) : nat := diagonal_stage hb (S k) k.
 
-  Lemma diagonal_increasing : increasing_index diagonal.
+  Lemma diagonal_increasing `{lem : ExcludedMiddle} `{ua : Univalence}
+    (hb : forall j n, Rabs (u j n) ≤ M) : increasing_index (diagonal hb).
   Proof.
     intro k. unfold diagonal.
-    change (diagonal_stage (S (S k)) (S k))
-      with (diagonal_stage (S k) ((extract (S k) (diagonal_stage (S k))).1 (S k))).
-    apply (increasing_index_lt _ (diagonal_stage_increasing (S k))).
-    pose proof (increasing_index_ge _ (fst (extract (S k) (diagonal_stage (S k))).2) (S k)) as h.
+    change (diagonal_stage hb (S (S k)) (S k))
+      with (diagonal_stage hb (S k) ((extract hb (S k) (diagonal_stage hb (S k))).1 (S k))).
+    apply (increasing_index_lt _ (diagonal_stage_increasing hb (S k))).
+    pose proof (increasing_index_ge _ (fst (extract hb (S k) (diagonal_stage hb (S k))).2) (S k))
+      as h.
     exact (leq_trans (leq_refl _) h).
   Qed.
 
-  Lemma diagonal_converges (j : nat)
-    : Un_cv (fun k => u j (diagonal k)) (diagonal_limit j).
+  Lemma diagonal_converges `{lem : ExcludedMiddle} `{ua : Univalence}
+    (hb : forall j n, Rabs (u j n) ≤ M) (j : nat)
+    : Un_cv (fun k => u j (diagonal hb k)) (diagonal_limit hb j).
   Proof.
     intros eps he.
-    pose proof (diagonal_stage_converges j eps he) as h. strip_truncations.
+    pose proof (diagonal_stage_converges hb j eps he) as h. strip_truncations.
     destruct h as [N hN]. apply tr. exists (N + j)%nat. intros k hk.
-    destruct (diagonal_stage_factor (S j) (S k) (leq_succ (leq_trans (leq_add_l _ _) hk)))
+    destruct (diagonal_stage_factor hb (S j) (S k) (leq_succ (leq_trans (leq_add_l _ _) hk)))
       as [θ [hθ e]].
     unfold diagonal. rewrite e. apply hN.
     exact (leq_trans (leq_trans (leq_add_r _ _) hk) (increasing_index_ge _ hθ k)).
@@ -106,7 +112,8 @@ Section Diagonal.
 
 End Diagonal.
 
-Theorem diagonal_subsequence `{Funext} (u : nat -> nat -> R) (M : R)
+Theorem diagonal_subsequence `{lem : ExcludedMiddle} `{ua : Univalence}
+  `{Funext} (u : nat -> nat -> R) (M : R)
   (hb : forall j n, Rabs (u j n) ≤ M)
   : {φ : nat -> nat & increasing_index φ
       * {l : nat -> R & forall j, Un_cv (fun k => u j (φ k)) (l j)}}.
@@ -118,14 +125,15 @@ Qed.
 (** * 3. Examples *)
 
 (** Stage [0] is the whole sequence. *)
-Example diagonal_stage_zero `{Funext} (u : nat -> nat -> R) (M : R)
+Example diagonal_stage_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+  `{Funext} (u : nat -> nat -> R) (M : R)
   (hb : forall j n, Rabs (u j n) ≤ M) : diagonal_stage u M hb 0 5 = 5%nat.
 Proof. reflexivity. Qed.
 
 (** For sequences constant in [n], the limit at [j] is the constant. *)
-Example diagonal_limit_const `{Funext} (c : nat -> R) (M : R)
+Example diagonal_limit_const `{lem : ExcludedMiddle} `{ua : Univalence}
+  `{Funext} (c : nat -> R) (M : R)
   (hb : forall j (n : nat), Rabs (c j) ≤ M) (j : nat)
   : diagonal_limit (fun j _ => c j) M hb j = c j.
 Proof. exact (UL_sequence _ _ _ (diagonal_stage_converges _ M hb j) (Un_cv_const (c j))). Qed.
 
-End Classical.
