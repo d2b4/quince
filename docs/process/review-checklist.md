@@ -5,7 +5,9 @@ Before a commit to `main`:
 - `make verify` exits 0 (toolchain pins, full build, standards script),
   run through `python3 scripts/verify.py`.
 - Each new or changed `.v` file's header names its source and layer, and
-  matches its ledger row.
+  matches its ledger row. It states facts about its own file only: no
+  file that imports it, no other place its content lives, no count a
+  script could compute; a changed file loses any such reference it had.
 - Every numbered result a header, docstring or ledger row cites (a
   theorem, lemma, proposition, equation or page) is stated as the source
   states it, or the citation names each difference: a hypothesis added or

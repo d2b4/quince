@@ -1,6 +1,6 @@
 (** Addition and multiplication of Dedekind cuts are strongly
     extensional for the apartness of CutsApart, so the cuts are an
-    apartness ring and a pseudo-ordered ring, under [Univalence] alone.
+    apartness ring and a pseudo-ordered ring, under [PropExt] and [Funext] alone.
     For multiplication, the first half of the HoTT Book's Theorem 11.2.4
     comes first: a positive product forces its first factor apart from
     zero, by reading the sign of a rational box around the factors.
@@ -19,6 +19,7 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Truncations.Core.
+From Quince.Hierarchy Require Import PropExt.
 From Quince.Hierarchy Require Import Operations Notations Orders Apartness Monoid Group Ring
   ApartRing PseudoOrder PseudoOrderedRing CRingTactic.
 From Quince.Numbers Require Import Rationals RationalsOrderedField RationalsMinMax Linarith Cuts CutsAdd CutsMult CutsBox CutsOrder CutsOrderAlg CutsRing CutsApart.
@@ -27,7 +28,7 @@ Local Open Scope hierarchy_scope.
 (** * 1. Strong extensionality of addition *)
 
 Section Univalent.
-  Context `{Univalence}.
+  Context `{PropExt} `{Funext}.
 
   Lemma cut_plus_lt_cancel_r (x y z : Cut) : cut_lt (x + z) (y + z) -> cut_lt x y.
   Proof.
@@ -119,7 +120,7 @@ Proof.
 Qed.
 
 Section Univalent.
-  Context `{Univalence}.
+  Context `{PropExt} `{Funext}.
 
   Lemma cut_neg_pos_inv (x : Cut) : cut_lt 0 (- x) -> cut_lt x 0.
   Proof.
@@ -177,7 +178,7 @@ End Univalent.
 
 (** One is apart from zero, so the product of one and one is too, and
     so is one plus zero. *)
-Example cut_one_one_apart_zero `{Univalence} : (1 : Cut) ≶ 0.
+Example cut_one_one_apart_zero `{PropExt} `{Funext} : (1 : Cut) ≶ 0.
 Proof.
   refine (cut_mult_apart_zero 1 1 _).
   exact (transport (fun w : Cut => w ≶ 0) (monoid_unit_l (A := Cut) (op := mult) (unit := one) one)^

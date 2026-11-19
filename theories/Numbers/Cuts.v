@@ -5,7 +5,7 @@
     predicate is downward closed, the upper upward closed, and every
     lower bound lies strictly below every upper bound. Two cuts are
     equal when their predicates are logically equivalent
-    ([path_cut], under Univalence), and cuts form a set. Every rational
+    ([path_cut], under [PropExt] and [Funext]), and cuts form a set. Every rational
     gives a cut ([Q_cut]).
 
     The cuts live one universe above their predicates; no resizing is
@@ -29,7 +29,9 @@
 
     License: MIT (this repository's LICENSE). *)
 
-From HoTT Require Import Basics Types Truncations.Core Universes.TruncType Universes.HProp.
+From HoTT Require Import Basics Types Truncations.Core Universes.TruncType Universes.HProp
+  Universes.HSet.
+From Quince.Hierarchy Require Export PropExt.
 From Quince.Hierarchy Require Import Operations Notations Orders OrderedRing.
 From Quince.Numbers Require Import Rationals RationalsRing
  RationalsOrderedField RationalsTactic.
@@ -67,7 +69,7 @@ Qed.
 
 Section Paths.
 
-  Context `{Univalence}.
+  Context `{PropExt} `{Funext}.
 
   Lemma path_cut (x y : Cut)
     : (forall q, lower x q <-> lower y q) -> (forall q, upper x q <-> upper y q) -> x = y.
@@ -75,9 +77,9 @@ Section Paths.
     intros hl hu.
     destruct x as [L U a b c d e f], y as [L' U' a' b' c' d' e' f']; cbn in *.
     assert (pL : L = L').
-    { apply path_forall. intro q. exact (path_iff_hprop (fst (hl q)) (snd (hl q))). }
+    { apply path_forall. intro q. exact (path_iff_propext (fst (hl q)) (snd (hl q))). }
     assert (pU : U = U').
-    { apply path_forall. intro q. exact (path_iff_hprop (fst (hu q)) (snd (hu q))). }
+    { apply path_forall. intro q. exact (path_iff_propext (fst (hu q)) (snd (hu q))). }
     destruct pL, pU.
     destruct (path_ishprop a a'), (path_ishprop b b'), (path_ishprop c c'),
       (path_ishprop d d'), (path_ishprop e e'), (path_ishprop f f').
@@ -93,8 +95,16 @@ Section Paths.
        & forall q r : Q, q < r -> merely (L q + U r)}}}}}}} <~> Cut
     := ltac:(issig).
 
+  (** The cuts form a set: logical equivalence of their predicates is a
+      reflexive relation, a proposition, that implies equality (HoTT Book,
+      lemma 7.2.2, which Coq-HoTT gives as [ishset_hrel_subpaths]). *)
   Global Instance ishset_cut : IsHSet Cut.
-  Proof. exact (istrunc_equiv_istrunc _ issig_cut). Qed.
+  Proof.
+    refine (@ishset_hrel_subpaths Cut (fun x y : Cut =>
+      prod (forall q, lower x q <-> lower y q) (forall q, upper x q <-> upper y q)) _ _ _).
+    - intro z. exact (fun q => (idmap, idmap), fun q => (idmap, idmap)).
+    - intros z w [hl hu]. exact (path_cut z w hl hu).
+  Qed.
 
 End Paths.
 

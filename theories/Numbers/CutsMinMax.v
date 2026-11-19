@@ -2,7 +2,7 @@
     middle: the minimum has the conjunction of the two lower cuts as its
     lower cut and the disjunction of the upper cuts as its upper cut,
     the maximum the dual, and with them the order of CutsOrder is a
-    lattice under [Univalence].
+    lattice under [PropExt] and [Funext].
 
     Original. The statements are the lattice clause of the HoTT Book's
     Definition 11.2.7 (first edition, section 11.2.1), cited for its
@@ -18,6 +18,7 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Truncations.Core.
+From Quince.Hierarchy Require Import PropExt.
 From Quince.Hierarchy Require Import Operations Notations Orders LatticeOfOrder.
 From Quince.Numbers Require Import Rationals RationalsOrderedField RationalsMinMax Linarith
   Cuts CutsAdd CutsMult CutsOrder CutsRing CutsApart.
@@ -161,7 +162,7 @@ Qed.
 (** * 2. The lattice order *)
 
 Section Lattice.
-  Context `{Univalence}.
+  Context `{PropExt} `{Funext}.
 
   Global Instance islatticeorder_cut : IsLatticeOrder Cut.
   Proof.

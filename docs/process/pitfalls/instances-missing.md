@@ -246,3 +246,8 @@ is written and when to add one.
   of their own, since its first `Hint Cut` leaves no other path to them;
   check with `Set Printing Implicit. Check (lemma : statement).`
   (2026-11-19).
+- A `#[global] Instance` of a class declared outside a section is found
+  only where its module is imported, not merely required through
+  another file: `propext_univalence` failed in `Reals/` with
+  "Could not find an instance for PropExt" until `Numbers/Cuts`
+  re-exported `Hierarchy/PropExt` (`Require Export`) (2026-11-19).

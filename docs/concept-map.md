@@ -337,6 +337,9 @@ Classical`; 186 more are as simple (Analysis 99, Complex 16,
 DeepLearning 14, Complexity 12, Reals 12, Measure 12, and a few
 elsewhere), and the rest have inner sections whose `Context` needs the
 hypotheses.
+Step (26), 2026-11-19: the `PropExt` trial, landed for the cuts of
+`Numbers/` only (`Hierarchy/PropExt`); `Reals/Dedekind` keeps
+`Univalence`, and what broke there is in the backlog for the owner.
 Owner request, 2026-11-18 (docs/process/decisions.md, "split the
 reals' structure"): finish the switch first, then split `Reals/Dedekind`
 into a constructive layer (ring, strict order, apartness, Archimedean

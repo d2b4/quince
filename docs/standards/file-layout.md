@@ -28,6 +28,13 @@ stating, in this order:
 4. A `License:` line naming the file's license and where its notice is
    kept, per [licensing.md](licensing.md).
 
+A header states facts about its own file only (owner, 2026-11-19,
+[decisions.md](../process/decisions.md)): not which files import or
+re-export it, which file it was folded from beyond provenance, where
+else the same content lives, or which check reads it; and no count a
+script could compute. A batch that edits a file removes such references
+from it; there is no sweep.
+
 `scripts/check_standards.py` checks items 3 and 4 (since 2026-10-21
 for item 3): the header has a line `Layer: <Dir>`, naming the file's
 subdirectory of `theories/` (any layer for a file directly under it).

@@ -2,7 +2,7 @@
     rational is an upper bound of [x] and a lower bound of [y];
     [cut_le x y] when every lower bound of [x] is one of [y]. The strict
     order is irreflexive, transitive and cotransitive; the non-strict
-    one is a partial order, under Univalence for antisymmetry, and
+    one is a partial order, under [PropExt] and [Funext] for antisymmetry, and
     contains the strict one. The rational cuts embed the order of the
     rationals.
 
@@ -19,6 +19,7 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Truncations.Core.
+From Quince.Hierarchy Require Import PropExt.
 From Quince.Hierarchy Require Import Operations Notations.
 From Quince.Numbers Require Import Rationals RationalsOrderedField RationalsTactic
  RationalsMinMax Cuts CutsSep.
@@ -57,7 +58,7 @@ Proof. intros q l. exact l. Qed.
 Lemma cut_le_trans (x y z : Cut) : cut_le x y -> cut_le y z -> cut_le x z.
 Proof. intros h h' q l. exact (h' q (h q l)). Qed.
 
-Lemma cut_le_antisym `{Univalence} (x y : Cut) : cut_le x y -> cut_le y x -> x = y.
+Lemma cut_le_antisym `{PropExt} `{Funext} (x y : Cut) : cut_le x y -> cut_le y x -> x = y.
 Proof.
   intros h h'. apply cut_eq_sep.
   - intros q l u. exact (cut_disjoint y q (h q l) u).

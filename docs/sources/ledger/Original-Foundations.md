@@ -627,6 +627,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Hierarchy/ListSnoc.v` | original (`last_split`, `nil_or_snoc`, `length_snoc`, and `snoc_family`, a family on words from families on their last letter, for `Differential/CkOn`) |
 | `theories/Hierarchy/CRingNormal.v` | original [401] |
 | `theories/Hierarchy/CRingTactic.v` | original [402] |
+| `theories/Hierarchy/PropExt.v` | original (the hypothesis class `PropExt`, propositional extensionality for the propositions of `Set`, with its instance from `Univalence`; the statement is Coq-HoTT's `path_iff_hprop`, Universes/TruncType, cited for the statement only; 2026-11-19, the owner's trial) |
 | `theories/Hierarchy/CFieldTactic.v` | original over `Hierarchy/CRingTactic` (the reflective `cfield_paths` and `cfield_lra` tactics: identities in an `IsDecField` as fractions compared by `cring_paths`'s normal form, nonzero conditions left in `Type`; the method of Rocq Stdlib `field` (Field_theory), nothing copied; 2026-11-16; moved from `Algebra/` that day) |
 | `theories/OrderTheory/PreorderLattice.v` | original; after Forster, Kirst and Wehr, arXiv 2006.04399v2, Definition 66, p. 23 [316] |
 | `theories/OrderTheory/PreorderHeyting.v` | original; after the same [316] |

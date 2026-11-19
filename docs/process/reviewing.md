@@ -111,7 +111,11 @@ List a module's statements instead of reading it, as for any batch.
 - A map row whose state or Sources cell no longer matches its files; a
   backlog line that is stale.
 
-A style preference that gains nothing is not a finding.
+A style preference that gains nothing is not a finding. Neither is a
+stale derivable reference (which files import a file, where else its
+content lives, a hand-kept count): the review deletes it in its own
+batch, and a review whose only finding was that counts as empty (owner,
+2026-11-19, [decisions.md](decisions.md)).
 
 ## What a review produces
 

@@ -20,6 +20,7 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Int.
+From Quince.Hierarchy Require Import PropExt.
 From Quince.Hierarchy Require Import Operations Notations OrderedRing CRingTactic.
 From Quince.Numbers Require Import Int Rationals RationalsOrderedField Linarith OfInt QIntervals Cuts CutsAdd CutsBox CutsMult CutsSep CutsOrder CutsRing.
 Local Open Scope hierarchy_scope.
@@ -74,7 +75,7 @@ Qed.
 
 Section RingMap.
 
-  Context `{Univalence}.
+  Context `{PropExt} `{Funext}.
 
   Lemma Q_cut_neg (q : Q) : Q_cut (- q) = cut_neg (Q_cut q).
   Proof.

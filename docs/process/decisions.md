@@ -313,3 +313,50 @@ trial" and "Piece 3, the measurement"):
 Recorded on landing: the plan is marked paused with the counts at
 `6d1d2a26`; the gap's entry in the concept map lists what is left; the
 two backlog lines of 2026-11-19 for the owner are answered and removed.
+
+## 2026-11-19: write so that a change elsewhere needs no edit
+
+Relayed by another session on 2026-11-19 to Quince and Loquat alike,
+and checked against the saved full text. The owner's words: "I'm
+noticing a lot of effort spent on trivial bookkeeping updates and I'd
+like to encourage favoring ways of writing things that do not require
+maintenance as other parts of the codebase change." The relayed evidence
+for Quince: 93 of 1,849 file edits since 2026-11-18 12:00 changed four
+lines or fewer, mostly concept-map step lines and ledger rows.
+
+1. **The rule, standing from the next batch.** Write things so that a
+   change elsewhere does not require editing them.
+   - A file states facts about itself, not about other files. A header
+     says what the file proves, where its content comes from (source
+     and license), and its layer; not which files import or re-export
+     it, which file it was folded from beyond provenance, where else the
+     same content lives, or which check reads it.
+   - A derivable fact (who imports a file; counts of entries, lines or
+     theorems; lists of paths the tree determines) is computed by a
+     script, not written by hand. A check that needs such a list derives
+     it; a human who needs one has a script print it.
+   - No counts in hand-kept lists or headings. If a count matters, a
+     script reports it.
+   - Reviews raise no defect for a stale derivable reference: they
+     delete it in the batch at hand, and a review whose only finding was
+     that counts as empty.
+2. **Existing references are removed when touched, with no sweep.** A
+   batch that edits a file removes that file's derivable
+   cross-references and hand-kept counts.
+3. **The source ledger, generated rather than kept by hand.** Each
+   file's header becomes the single source of its provenance (source,
+   pinned commit, license and kind), and a script in `make verify`
+   generates the ledger from the headers or checks it against them.
+   Planned and trialled first in a scratch copy: can every ledger row be
+   read from, or moved into, its file's header, and which rows carry
+   information with no place in a header? Landed if mechanical;
+   otherwise what does not fit goes to the backlog for the owner. No row
+   of the ledger's licensing content is lost. One or two batches, when a
+   session judges.
+4. **Not changed:** the licensing rule, the audit, the checks'
+   strictness, and the order of work.
+
+Recorded in [file-layout.md](../standards/file-layout.md) (headers),
+[reviewing.md](reviewing.md) and
+[review-checklist.md](review-checklist.md). No conflict found with a
+standing decision.

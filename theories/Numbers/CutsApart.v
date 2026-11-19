@@ -1,6 +1,6 @@
 (** Dedekind cuts under an apartness, without excluded middle: two cuts
     are apart when one is below the other, a tight apartness under
-    [Univalence]; with the order of CutsOrder this is a full
+    [PropExt] and [Funext]; with the order of CutsOrder this is a full
     pseudo-order. Section 1 holds the order facts that need no excluded
     middle, moved here from CutsField. The minimum, the maximum and the
     lattice order are in CutsMinMax.
@@ -20,6 +20,7 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Truncations.Core.
+From Quince.Hierarchy Require Import PropExt.
 From Quince.Hierarchy Require Import Operations Notations Orders Apartness Monoid Ring
   PseudoOrder CRingTactic.
 From Quince.Numbers Require Import Rationals RationalsOrderedField Linarith Cuts CutsAdd CutsAddLaws CutsMult CutsMultLaws CutsOrder CutsOrderAlg CutsRing.
@@ -44,7 +45,7 @@ Proof.
 Qed.
 
 Section Univalent.
-  Context `{Univalence}.
+  Context `{PropExt} `{Funext}.
 
   Lemma cut_sub_pos (y z : Cut) : cut_lt y z -> cut_lt cut_zero (cut_plus z (cut_neg y)).
   Proof.
@@ -100,7 +101,7 @@ Proof.
 Qed.
 
 Section Tight.
-  Context `{Univalence}.
+  Context `{PropExt} `{Funext}.
 
   Global Instance istightapart_cut : IsTightApart Cut.
   Proof.

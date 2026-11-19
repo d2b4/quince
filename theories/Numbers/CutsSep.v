@@ -20,6 +20,7 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Truncations.Core.
+From Quince.Hierarchy Require Import PropExt.
 From Quince.Hierarchy Require Import Operations Notations.
 From Quince.Numbers Require Import Rationals RationalsOrder
  RationalsOrderedField RationalsTactic RationalsMinMax QIntervals Cuts CutsBox.
@@ -29,7 +30,7 @@ Local Open Scope hierarchy_scope.
 
 Section Separation.
 
-  Context `{Univalence}.
+  Context `{PropExt} `{Funext}.
 
   Theorem cut_eq_sep (w w' : Cut)
     : (forall q, lower w q -> upper w' q -> Empty)

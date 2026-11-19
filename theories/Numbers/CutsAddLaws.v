@@ -20,6 +20,7 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Truncations.Core.
+From Quince.Hierarchy Require Import PropExt.
 From Quince.Hierarchy Require Import Operations Notations CRingTactic.
 From Quince.Numbers Require Import Rationals RationalsOrderedField RationalsMinMax Linarith Cuts CutsApprox CutsAdd.
 Local Open Scope hierarchy_scope.
@@ -55,7 +56,7 @@ Qed.
 
 Section Laws.
 
-  Context `{Univalence}.
+  Context `{PropExt} `{Funext}.
 
   (** * 2. Commutativity and associativity of addition *)
 
