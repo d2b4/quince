@@ -46,15 +46,10 @@ From Quince.Measure Require Import ExtendedArith SigmaAlgebra FiniteMeasure Exte
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section Unique.
 
   Context {X : Type} (A : (X -> HProp) -> Type)
-    `{!IsSetAlgebra A} (mu0 : (X -> HProp) -> ennreal) `{!IsPreMeasure A mu0}.
+    `{!IsSetAlgebra A} (mu0 : (X -> HProp) -> ennreal).
 
   Local Notation nu := (hk_outer A mu0).
 
@@ -78,10 +73,11 @@ Section Unique.
   (** * 2. The extension is the largest *)
 
   Context `{M : Measurable X} `{!IsSigmaAlgebra X} (mu : (X -> HProp) -> ennreal)
-    `{!IsMeasure mu} (hA : forall U, A U -> is_measurable U)
+    (hA : forall U, A U -> is_measurable U)
     (agree : forall U, A U -> mu U = mu0 U).
 
-  Lemma hk_outer_ge (E : X -> HProp) (mE : is_measurable E) : mu E ≤ nu E.
+  Lemma hk_outer_ge `{lem : ExcludedMiddle} `{ua : Univalence} `{IsMeasure0 : !IsMeasure mu}
+    (E : X -> HProp) (mE : is_measurable E) : mu E ≤ nu E.
   Proof.
     apply le_hk_outer. intros F [aF c].
     refine (transitivity (emeasure_mono mu E (sup F) mE (measurable_sup F (fun n => hA _ (aF n))) c) _).
@@ -93,7 +89,9 @@ Section Unique.
   Context `{HasTrChoice 0 nat}.
 
   (** On a member of finite measure, the parts along [Y] agree. *)
-  Lemma hk_outer_part (Z Y : X -> HProp) (aZ : A Z) (fZ : mu0 Z <> infty)
+  Lemma hk_outer_part `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{IsPreMeasure0 : !IsPreMeasure A mu0} `{IsMeasure0 : !IsMeasure mu}
+    (Z Y : X -> HProp) (aZ : A Z) (fZ : mu0 Z <> infty)
     (mY : is_measurable Y) (cY : caratheodory nu Y)
     : mu (Z ⊓ Y) = nu (Z ⊓ Y).
   Proof.
@@ -106,7 +104,9 @@ Section Unique.
 
   (** * 3. Uniqueness *)
 
-  Theorem hk_unique (ex : AlgebraExhaustion) (E : X -> HProp) (mE : is_measurable E)
+  Theorem hk_unique `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{IsPreMeasure0 : !IsPreMeasure A mu0} `{IsMeasure0 : !IsMeasure mu}
+    (ex : AlgebraExhaustion) (E : X -> HProp) (mE : is_measurable E)
     (cE : caratheodory nu E)
     : mu E = nu E.
   Proof.
@@ -129,7 +129,9 @@ Section Unique.
     exact (transport (fun w => _ ≤ esum w) (path_forall _ _ pk)^ (le_esum _ n)).
   Qed.
 
-  Corollary hk_unique_generated (ex : AlgebraExhaustion) (E : X -> HProp)
+  Corollary hk_unique_generated `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{IsPreMeasure0 : !IsPreMeasure A mu0} `{IsMeasure0 : !IsMeasure mu}
+    (ex : AlgebraExhaustion) (E : X -> HProp)
     (g : measurable_generated A E)
     : mu E = nu E.
   Proof.
@@ -138,4 +140,3 @@ Section Unique.
 
 End Unique.
 
-End Classical.

@@ -31,11 +31,6 @@ From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance measurable_ennreal.
 
@@ -44,62 +39,124 @@ Section IteratedIntegrable.
   Context {X Y Z : Type} `{IsSigmaAlgebra X} `{IsSigmaAlgebra Y}
     `{IsSigmaAlgebra Z} (g : X -> Y -> Z)
     (hg : forall V, is_measurable V -> forall x, is_measurable (fun y => V (g x y)))
-    (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu}
-    (nu : (Y -> HProp) -> ennreal) `{!IsMeasure nu}
-    (rho : (Z -> HProp) -> ennreal) `{!IsMeasure rho}
-    (hsec : forall E : Z -> HProp, is_measurable E
-            -> IsMeasurableMap (fun x => nu (fun y => E (g x y))))
-    (hrho : forall E : Z -> HProp, is_measurable E
-            -> lintegral mu (fun x => nu (fun y => E (g x y))) = rho E)
-    (f : Z -> R) `{!IsIntegrable rho f}.
+    (mu : (X -> HProp) -> ennreal) (nu : (Y -> HProp) -> ennreal)
+    (rho : (Z -> HProp) -> ennreal).
 
   (** * 1. Integrable slices *)
 
   (** The integral of a non-negative function of [f] along the slices
       is finite against [μ] when its integral against [ρ] is. *)
-  Lemma slice_lintegral_finite (k : Z -> ennreal) `{!IsMeasurableMap k}
+  Lemma slice_lintegral_finite `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{IsMeasure0 : !IsMeasure mu} `{IsMeasure1 : !IsMeasure nu} `{IsMeasure2 : !IsMeasure rho}
+    (hsec : forall E : Z -> HProp, is_measurable E
+            -> IsMeasurableMap (fun x => nu (fun y => E (g x y))))
+    (hrho : forall E : Z -> HProp, is_measurable E
+            -> lintegral mu (fun x => nu (fun y => E (g x y))) = rho E)
+    (k : Z -> ennreal) `{!IsMeasurableMap k}
     (hk : lintegral rho k <> infty)
     : lintegral mu (fun x => lintegral nu (fun y => k (g x y))) <> infty.
   Proof. rewrite (lintegral_iterated g mu nu rho hg hsec hrho k). exact hk. Qed.
 
-  Theorem ae_integrable_slice : ae mu (fun x => IsIntegrable nu (fun y => f (g x y))).
+  Theorem ae_integrable_slice `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{IsMeasure0 : !IsMeasure mu} `{IsMeasure1 : !IsMeasure nu} `{IsMeasure2 : !IsMeasure rho}
+    (hsec : forall E : Z -> HProp, is_measurable E
+            -> IsMeasurableMap (fun x => nu (fun y => E (g x y))))
+    (hrho : forall E : Z -> HProp, is_measurable E
+            -> lintegral mu (fun x => nu (fun y => E (g x y))) = rho E)
+    (f : Z -> R) `{IsIntegrable0 : !IsIntegrable rho f}
+    : ae mu (fun x => IsIntegrable nu (fun y => f (g x y))).
   Proof.
     pose proof (measurable_slice_lintegral g mu nu rho hg hsec hrho
                   (fun z => of_real (Rabs (f z)))).
     refine (ae_mono mu _ _ _ (ae_finite_of_lintegral mu _
-              (slice_lintegral_finite (fun z => of_real (Rabs (f z)))
+              (slice_lintegral_finite hsec hrho (fun z => of_real (Rabs (f z)))
                  (integrable_finite rho (f := f))))).
     intros x hx. constructor; [exact (measurable_slice_map g hg f x) | exact hx].
   Qed.
 
   (** * 2. The iterated integral *)
 
-  Let hp := slice_lintegral_finite (fun z => of_real (f z)) (integrable_pos rho f).
-  Let hn := slice_lintegral_finite (fun z => of_real (- f z)) (integrable_neg rho f).
-
-  Local Instance measurable_slice_pos
+  Definition measurable_slice_pos `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{IsMeasure0 : !IsMeasure mu} `{IsMeasure1 : !IsMeasure nu} `{IsMeasure2 : !IsMeasure rho}
+    (hsec : forall E : Z -> HProp, is_measurable E
+            -> IsMeasurableMap (fun x => nu (fun y => E (g x y))))
+    (hrho : forall E : Z -> HProp, is_measurable E
+            -> lintegral mu (fun x => nu (fun y => E (g x y))) = rho E)
+    (f : Z -> R) `{IsIntegrable0 : !IsIntegrable rho f}
     : IsMeasurableMap (fun x => lintegral nu (fun y => of_real (f (g x y))))
     := measurable_slice_lintegral g mu nu rho hg hsec hrho (fun z => of_real (f z)).
 
-  Local Instance measurable_slice_neg
+  Definition measurable_slice_neg `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{IsMeasure0 : !IsMeasure mu} `{IsMeasure1 : !IsMeasure nu} `{IsMeasure2 : !IsMeasure rho}
+    (hsec : forall E : Z -> HProp, is_measurable E
+            -> IsMeasurableMap (fun x => nu (fun y => E (g x y))))
+    (hrho : forall E : Z -> HProp, is_measurable E
+            -> lintegral mu (fun x => nu (fun y => E (g x y))) = rho E)
+    (f : Z -> R) `{IsIntegrable0 : !IsIntegrable rho f}
     : IsMeasurableMap (fun x => lintegral nu (fun y => of_real (- f (g x y))))
     := measurable_slice_lintegral g mu nu rho hg hsec hrho (fun z => of_real (- f z)).
 
-  Local Instance integrable_slice_pos
-    : IsIntegrable mu (fun x => to_real (lintegral nu (fun y => of_real (f (g x y)))))
-    := integrable_to_real mu _ hp.
+  Lemma integrable_slice_pos `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{IsMeasure0 : !IsMeasure mu} `{IsMeasure1 : !IsMeasure nu} `{IsMeasure2 : !IsMeasure rho}
+    (hsec : forall E : Z -> HProp, is_measurable E
+            -> IsMeasurableMap (fun x => nu (fun y => E (g x y))))
+    (hrho : forall E : Z -> HProp, is_measurable E
+            -> lintegral mu (fun x => nu (fun y => E (g x y))) = rho E)
+    (f : Z -> R) `{IsIntegrable0 : !IsIntegrable rho f}
+    : IsIntegrable mu (fun x => to_real (lintegral nu (fun y => of_real (f (g x y))))).
+  Proof.
+    pose proof (measurable_slice_pos hsec hrho f).
+    exact (integrable_to_real mu _
+             (slice_lintegral_finite hsec hrho (fun z => of_real (f z)) (integrable_pos rho f))).
+  Qed.
 
-  Local Instance integrable_slice_neg
+  Lemma integrable_slice_neg `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{IsMeasure0 : !IsMeasure mu} `{IsMeasure1 : !IsMeasure nu} `{IsMeasure2 : !IsMeasure rho}
+    (hsec : forall E : Z -> HProp, is_measurable E
+            -> IsMeasurableMap (fun x => nu (fun y => E (g x y))))
+    (hrho : forall E : Z -> HProp, is_measurable E
+            -> lintegral mu (fun x => nu (fun y => E (g x y))) = rho E)
+    (f : Z -> R) `{IsIntegrable0 : !IsIntegrable rho f}
     : IsIntegrable mu (fun x => - to_real (lintegral nu (fun y => of_real (- f (g x y))))).
-  Proof. pose proof (integrable_to_real mu _ hn). exact _. Qed.
+  Proof.
+    pose proof (measurable_slice_neg hsec hrho f).
+    pose proof (integrable_to_real mu _
+                  (slice_lintegral_finite hsec hrho (fun z => of_real (- f z))
+                     (integrable_neg rho f))).
+    exact _.
+  Qed.
 
-  Theorem integrable_slice_integral
+  Theorem integrable_slice_integral `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{IsMeasure0 : !IsMeasure mu} `{IsMeasure1 : !IsMeasure nu} `{IsMeasure2 : !IsMeasure rho}
+    (hsec : forall E : Z -> HProp, is_measurable E
+            -> IsMeasurableMap (fun x => nu (fun y => E (g x y))))
+    (hrho : forall E : Z -> HProp, is_measurable E
+            -> lintegral mu (fun x => nu (fun y => E (g x y))) = rho E)
+    (f : Z -> R) `{IsIntegrable0 : !IsIntegrable rho f}
     : IsIntegrable mu (fun x => integral nu (fun y => f (g x y))).
-  Proof. exact (integrable_plus mu _ _). Qed.
+  Proof.
+    pose proof (integrable_slice_pos hsec hrho f).
+    pose proof (integrable_slice_neg hsec hrho f).
+    exact (integrable_plus mu _ _).
+  Qed.
 
-  Theorem integral_slice_integral
+  Theorem integral_slice_integral `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{IsMeasure0 : !IsMeasure mu} `{IsMeasure1 : !IsMeasure nu} `{IsMeasure2 : !IsMeasure rho}
+    (hsec : forall E : Z -> HProp, is_measurable E
+            -> IsMeasurableMap (fun x => nu (fun y => E (g x y))))
+    (hrho : forall E : Z -> HProp, is_measurable E
+            -> lintegral mu (fun x => nu (fun y => E (g x y))) = rho E)
+    (f : Z -> R) `{IsIntegrable0 : !IsIntegrable rho f}
     : integral mu (fun x => integral nu (fun y => f (g x y))) = integral rho f.
   Proof.
+    pose proof (measurable_slice_pos hsec hrho f).
+    pose proof (measurable_slice_neg hsec hrho f).
+    pose proof (integrable_slice_pos hsec hrho f).
+    pose proof (integrable_slice_neg hsec hrho f).
+    pose proof (slice_lintegral_finite hsec hrho (fun z => of_real (f z))
+                  (integrable_pos rho f)) as hp.
+    pose proof (slice_lintegral_finite hsec hrho (fun z => of_real (- f z))
+                  (integrable_neg rho f)) as hn.
     change (integral mu (fun x => to_real (lintegral nu (fun y => of_real (f (g x y))))
                                   + - to_real (lintegral nu (fun y => of_real (- f (g x y)))))
             = integral rho f).
@@ -112,4 +169,3 @@ Section IteratedIntegrable.
 
 End IteratedIntegrable.
 
-End Classical.

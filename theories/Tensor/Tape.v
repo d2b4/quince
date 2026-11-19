@@ -43,20 +43,15 @@ From Quince.Tensor Require Import Backprop.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Tapes *)
 
 (** Steps over [k] slots, then the output slot. *)
-Inductive tape (k : nat) : Type :=
+Inductive tape `{lem : ExcludedMiddle} `{ua : Univalence} (k : nat) : Type :=
   | tp_out : Fin k -> tape k
   | tp_step : sexpr k -> tape k.+1 -> tape k.
 
-#[global] Arguments tp_out {k} i.
-#[global] Arguments tp_step {k} s t.
+#[global] Arguments tp_out {lem ua k} i.
+#[global] Arguments tp_step {lem ua k} s t.
 
 Section Tape.
 
@@ -65,7 +60,7 @@ Section Tape.
   (** * 2. The gradient through an appended coordinate *)
 
   (** [v ↦ fin_snoc v (g · v)] is linear. *)
-  Local Instance ismodulehom_fin_snoc_dot {k : nat} (g : fvec (R := R) k)
+  Local Instance ismodulehom_fin_snoc_dot `{ua : Univalence} {k : nat} (g : fvec (R := R) k)
     : IsModuleHom (R := R) (fun v : fvec (R := R) k => fin_snoc v (dot g v)).
   Proof.
     constructor.
@@ -80,7 +75,8 @@ Section Tape.
   (** If [φ] has gradient [g] at [x] and [F] has gradient [G] at
       [fin_snoc x (φ x)], then [y ↦ F (fin_snoc y (φ y))] has gradient
       [Gⱼ + G_last gⱼ]. *)
-  Theorem grad_fin_snoc_compose {k : nat} (phi : fvec (R := R) k -> R)
+  Theorem grad_fin_snoc_compose `{lem : ExcludedMiddle} `{ua : Univalence}
+    {k : nat} (phi : fvec (R := R) k -> R)
     (F : fvec (R := R) k.+1 -> R) (x g : fvec (R := R) k) (G : fvec (R := R) k.+1)
     (hp : HasGradientAt phi x g) (hF : HasGradientAt F (fin_snoc x (phi x)) G)
     : HasGradientAt (fun y => F (fin_snoc y (phi y))) x (fun j => G (inl j) + G (inr tt) * g j).
@@ -116,7 +112,8 @@ Section Tape.
   (** * 3. Evaluation and the reverse sweep *)
 
   (** Each step fills the next slot; the output is read off at the end. *)
-  Fixpoint tape_eval {k : nat} (t : tape k) : fvec (R := R) k -> R :=
+  Fixpoint tape_eval `{lem : ExcludedMiddle} `{ua : Univalence}
+    {k : nat} (t : tape k) : fvec (R := R) k -> R :=
     match t with
     | tp_out i => fun x => x i
     | tp_step s t' => fun x => tape_eval t' (fin_snoc x (sexpr_eval s x))
@@ -125,7 +122,8 @@ Section Tape.
   (** The adjoints of the slots, given the adjoint [a] of the output: a
       step's slot passes its adjoint back through the step's expression,
       onto the slots it reads. *)
-  Fixpoint tape_backward {k : nat} (t : tape k) : fvec (R := R) k -> R -> fvec (R := R) k :=
+  Fixpoint tape_backward `{lem : ExcludedMiddle} `{ua : Univalence}
+    {k : nat} (t : tape k) : fvec (R := R) k -> R -> fvec (R := R) k :=
     match t with
     | tp_out i => fun x a => scalar a (fbasis _ i)
     | tp_step s t' => fun x a =>
@@ -133,26 +131,30 @@ Section Tape.
         (fun j => b (inl j)) + sexpr_backward s x (b (inr tt))
     end.
 
-  Definition tape_gradient {k : nat} (t : tape k) (x : fvec (R := R) k) : fvec (R := R) k
+  Definition tape_gradient `{lem : ExcludedMiddle} `{ua : Univalence}
+    {k : nat} (t : tape k) (x : fvec (R := R) k) : fvec (R := R) k
     := tape_backward t x 1.
 
   (** [u = xᵢ xⱼ] computed once and read twice: the output [exp u · u]. *)
-  Definition tape_shared {k : nat} (i j : Fin k) : tape k
+  Definition tape_shared `{lem : ExcludedMiddle} `{ua : Univalence} {k : nat} (i j : Fin k) : tape k
     := tp_step (sx_mul (sx_var i) (sx_var j))
          (tp_step (sx_mul (sx_prim prim_exp (sx_var fin_last)) (sx_var fin_last))
             (tp_out fin_last)).
 
-  Example tape_shared_eval {k : nat} (i j : Fin k) (x : fvec (R := R) k)
+  Example tape_shared_eval `{lem : ExcludedMiddle} `{ua : Univalence}
+    {k : nat} (i j : Fin k) (x : fvec (R := R) k)
     : tape_eval (tape_shared i j) x = exp (x i * x j) * (x i * x j)
     := idpath.
 
-  Example tape_backward_out {k : nat} (i : Fin k) (x : fvec (R := R) k) (a : R)
+  Example tape_backward_out `{lem : ExcludedMiddle} `{ua : Univalence}
+    {k : nat} (i : Fin k) (x : fvec (R := R) k) (a : R)
     : tape_backward (tp_out i) x a = scalar a (fbasis k i)
     := idpath.
 
   (** A step adds its slot's adjoint, passed back through [s], to the
       adjoints the earlier slots already carry. *)
-  Example tape_backward_step {k : nat} (s : sexpr k) (t' : tape k.+1) (x : fvec (R := R) k) (a : R)
+  Example tape_backward_step `{lem : ExcludedMiddle} `{ua : Univalence}
+    {k : nat} (s : sexpr k) (t' : tape k.+1) (x : fvec (R := R) k) (a : R)
     : tape_backward (tp_step s t') x a
       = (fun j => tape_backward t' (fin_snoc x (sexpr_eval s x)) a (inl j))
         + sexpr_backward s x (tape_backward t' (fin_snoc x (sexpr_eval s x)) a (inr tt))
@@ -160,7 +162,8 @@ Section Tape.
 
   (** * 4. The sweep computes the gradient *)
 
-  Theorem tape_backward_seed {k : nat} (t : tape k) (x : fvec (R := R) k) (a : R) (j : Fin k)
+  Theorem tape_backward_seed `{lem : ExcludedMiddle} `{ua : Univalence}
+    {k : nat} (t : tape k) (x : fvec (R := R) k) (a : R) (j : Fin k)
     : tape_backward t x a j = a * tape_gradient t x j.
   Proof.
     unfold tape_gradient. revert x a j.
@@ -174,7 +177,8 @@ Section Tape.
       cring_paths.
   Qed.
 
-  Theorem tape_gradient_correct {k : nat} (t : tape k) (x : fvec (R := R) k)
+  Theorem tape_gradient_correct `{lem : ExcludedMiddle} `{ua : Univalence}
+    {k : nat} (t : tape k) (x : fvec (R := R) k)
     : HasGradientAt (tape_eval t) x (tape_gradient t x).
   Proof.
     revert x. induction t as [k i | k s t' IH]; intro x.
@@ -190,18 +194,20 @@ Section Tape.
 
   (** * 5. Inlining a tape into an expression *)
 
-  Fixpoint tape_inline {k : nat} (t : tape k) : sexpr k :=
+  Fixpoint tape_inline `{lem : ExcludedMiddle} `{ua : Univalence}
+    {k : nat} (t : tape k) : sexpr k :=
     match t with
     | tp_out i => sx_var i
     | tp_step s t' => sexpr_subst (tape_inline t') (fin_snoc sx_var s)
     end.
 
-  Example tape_inline_shared {k : nat} (i j : Fin k)
+  Example tape_inline_shared `{lem : ExcludedMiddle} `{ua : Univalence} {k : nat} (i j : Fin k)
     : tape_inline (tape_shared i j)
       = sx_mul (sx_prim prim_exp (sx_mul (sx_var i) (sx_var j))) (sx_mul (sx_var i) (sx_var j))
     := idpath.
 
-  Theorem tape_inline_eval {k : nat} (t : tape k) (x : fvec (R := R) k)
+  Theorem tape_inline_eval `{lem : ExcludedMiddle} `{ua : Univalence}
+    {k : nat} (t : tape k) (x : fvec (R := R) k)
     : sexpr_eval (tape_inline t) x = tape_eval t x.
   Proof.
     revert x. induction t as [k i | k s t' IH]; intro x.
@@ -212,7 +218,8 @@ Section Tape.
 
   (** The backward pass of the inlined tree, which recomputes shared
       intermediates, agrees with the sweep over the tape. *)
-  Corollary tape_inline_gradient {k : nat} (t : tape k) (x : fvec (R := R) k)
+  Corollary tape_inline_gradient `{lem : ExcludedMiddle} `{ua : Univalence}
+    {k : nat} (t : tape k) (x : fvec (R := R) k)
     : sexpr_gradient (tape_inline t) x = tape_gradient t x.
   Proof.
     refine (grad_unique (tape_eval t) x _ _ _ (tape_gradient_correct t x)).
@@ -221,4 +228,3 @@ Section Tape.
 
 End Tape.
 
-End Classical.

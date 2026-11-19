@@ -50,45 +50,41 @@ From Quince.Measure Require Import SigmaAlgebra SigmaGenerated FiniteMeasure Ext
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Conditions (i) and (ii) *)
 
 (** Durrett's (i): [μ S = Σᵢ μ(Sᵢ)] when [S] is a finite disjoint union of members [Sᵢ]. *)
-Definition FinitelyAdditive {X : Type} (C : (X -> HProp) -> Type)
+Definition FinitelyAdditive `{ua : Univalence} {X : Type} (C : (X -> HProp) -> Type)
   (mu : (X -> HProp) -> ennreal) : Type
   := forall (S : X -> HProp) (N : nat) (D : nat -> X -> HProp),
      C S -> IsFiniteUnion C S N D -> mu S = sum_range (fun n => mu (D n)) N.
 
 (** Durrett's (ii): [μ S ≤ Σᵢ μ(Sᵢ)] when [S] is a countable disjoint union of members [Sᵢ]. *)
-Definition DisjointSubadditive `{Funext} {X : Type} (C : (X -> HProp) -> Type)
+Definition DisjointSubadditive `{lem : ExcludedMiddle} `{ua : Univalence}
+  `{Funext} {X : Type} (C : (X -> HProp) -> Type)
   (mu : (X -> HProp) -> ennreal) : Type
   := forall (S : X -> HProp) (D : nat -> X -> HProp),
      C S -> (forall n, C (D n)) -> Disjoint D -> (forall x, sup D x <-> S x)
      -> mu S ≤ esum (fun n => mu (D n)).
 
 (** The zero set function on all subsets has both. *)
-Example finitely_additive_zero {X : Type}
+Example finitely_additive_zero `{ua : Univalence} {X : Type}
   : FinitelyAdditive (fun _ : X -> HProp => Unit) (fun _ => 0).
 Proof.
   intros S N D _ _. induction N as [| N IH]; [reflexivity |].
   exact ((ennreal_plus_zero_l 0)^ @ ap (fun w => w + 0) IH).
 Qed.
 
-Example disjoint_subadditive_zero `{Funext} {X : Type}
+Example disjoint_subadditive_zero `{lem : ExcludedMiddle} `{ua : Univalence} `{Funext} {X : Type}
   : DisjointSubadditive (fun _ : X -> HProp => Unit) (fun _ => 0).
 Proof. intros S D _ _ _ _. exact (zero_le _). Qed.
 
 Section Extension.
 
   Context {X : Type} (C : (X -> HProp) -> Type)
-    `{!IsSetSemialgebra C} (b : C ⊥) (mu : (X -> HProp) -> ennreal) (mu_bot : mu ⊥ = 0)
-    (add : FinitelyAdditive C mu).
+    `{!IsSetSemialgebra C} (b : C ⊥) (mu : (X -> HProp) -> ennreal) (mu_bot : mu ⊥ = 0).
 
-  #[local] Instance issetalgebra_fdu : IsSetAlgebra (finite_disjoint_unions C)
+  #[local] Instance issetalgebra_fdu `{lem : ExcludedMiddle} `{ua : Univalence}
+    : IsSetAlgebra (finite_disjoint_unions C)
     := issetalgebra_finite_disjoint_unions C b.
 
   (** * 2. A pre-measure on the semialgebra *)
@@ -111,7 +107,8 @@ Section Extension.
 
   (** Disjoint members inside a member: the first [n] of them and the
       finite disjoint union of what is left split the member. *)
-  Theorem semialgebra_sum_le (S : X -> HProp) (sS : C S) (D : nat -> X -> HProp)
+  Theorem semialgebra_sum_le `{lem : ExcludedMiddle} `{ua : Univalence}
+    (add : FinitelyAdditive C mu) (S : X -> HProp) (sS : C S) (D : nat -> X -> HProp)
     (sD : forall k, C (D k)) (dD : Disjoint D) (c : subset (sup D) S) (n : nat)
     : sum_range (fun k => mu (D k)) n ≤ mu S.
   Proof.
@@ -137,24 +134,22 @@ Section Extension.
     exact (ap mu (seq_app_left n D' E k l @ seq_app_left n D _ k l)).
   Qed.
 
-  Context (sub : DisjointSubadditive C mu).
-
   (** (i) and (ii) make [μ] countably additive on [C]. *)
-  Theorem ispremeasure_semialgebra : IsPreMeasure C mu.
+  Theorem ispremeasure_semialgebra `{lem : ExcludedMiddle} `{ua : Univalence}
+    (add : FinitelyAdditive C mu) (sub : DisjointSubadditive C mu) : IsPreMeasure C mu.
   Proof.
     snapply Build_IsPreMeasure; [exact mu_bot |].
-    intros E sE dE sS. refine (fun n => semialgebra_sum_le _ sS E sE dE (fun _ w => w) n, _).
+    intros E sE dE sS. refine (fun n => semialgebra_sum_le add _ sS E sE dE (fun _ w => w) n, _).
     intros t h. refine (transitivity (sub _ E sS sE dE (fun x => (idmap, idmap))) _).
     exact (esum_le _ t h).
   Qed.
 
-  #[local] Existing Instance ispremeasure_semialgebra.
-
-  #[local] Instance issetsemiring_C : IsSetSemiring C := issetsemiring_semialgebra C b.
+  #[local] Instance issetsemiring_C `{ua : Univalence}
+    : IsSetSemiring C := issetsemiring_semialgebra C b.
 
   (** * 3. The extension to the algebra *)
 
-  Lemma fdu_generated (U : X -> HProp) (fU : finite_disjoint_unions C U)
+  Lemma fdu_generated `{ua : Univalence} (U : X -> HProp) (fU : finite_disjoint_unions C U)
     : measurable_generated C U.
   Proof.
     pose proof (issigmaalgebra_generated C).
@@ -163,7 +158,8 @@ Section Extension.
     exact (measurable_sup _ (fun n => generated_base C _ (sD n))).
   Qed.
 
-  Lemma ispremeasure_fdu (nu : (X -> HProp) -> ennreal) (m : IsMeasure (X := X) (H := (measurable_generated C)) nu)
+  Lemma ispremeasure_fdu `{ua : Univalence}
+    (nu : (X -> HProp) -> ennreal) (m : IsMeasure (X := X) (H := (measurable_generated C)) nu)
     : IsPreMeasure (finite_disjoint_unions C) nu.
   Proof.
     pose proof (issigmaalgebra_generated C).
@@ -173,7 +169,8 @@ Section Extension.
   Qed.
 
   (** Two pre-measures on the algebra agreeing with [μ] on [C] agree. *)
-  Lemma premeasure_fdu_unique (nu1 nu2 : (X -> HProp) -> ennreal)
+  Lemma premeasure_fdu_unique `{lem : ExcludedMiddle} `{ua : Univalence}
+    (nu1 nu2 : (X -> HProp) -> ennreal)
     `{!IsPreMeasure (finite_disjoint_unions C) nu1} `{!IsPreMeasure (finite_disjoint_unions C) nu2}
     (a1 : forall S, C S -> nu1 S = mu S) (a2 : forall S, C S -> nu2 S = mu S)
     (U : X -> HProp) (fU : finite_disjoint_unions C U)
@@ -192,22 +189,25 @@ Section Extension.
 
   (** Durrett's Theorem 1.1.9, first part: [μ̄] a pre-measure on the
       algebra of finite disjoint unions, extending [μ], and the only one. *)
-  Theorem semialgebra_extension_algebra
+  Theorem semialgebra_extension_algebra `{lem : ExcludedMiddle} `{ua : Univalence}
+    (add : FinitelyAdditive C mu) (sub : DisjointSubadditive C mu)
     : (IsPreMeasure (finite_disjoint_unions C) (hk_outer C mu)
        * (forall S, C S -> hk_outer C mu S = mu S)
        * (forall nu, IsPreMeasure (finite_disjoint_unions C) nu -> (forall S, C S -> nu S = mu S)
           -> forall U, finite_disjoint_unions C U -> nu U = hk_outer C mu U))%type.
   Proof.
+    pose proof (ispremeasure_semialgebra add sub).
     destruct (ismeasure_semiring_generated C mu) as [m a].
     refine (ispremeasure_fdu _ m, a, _).
-    intros nu p an U fU. exact (@premeasure_fdu_unique nu _ p (ispremeasure_fdu _ m) an a U fU).
+    intros nu p an U fU. exact (@premeasure_fdu_unique _ _ nu _ p (ispremeasure_fdu _ m) an a U fU).
   Qed.
 
   (** * 4. The extension to the σ-algebra *)
 
   (** Durrett's Theorem 1.1.9, second part: when [μ̄] is σ-finite, the
       only measure on [σ(C)] agreeing with [μ] on [C]. *)
-  Theorem semialgebra_extension (F : nat -> X -> HProp)
+  Theorem semialgebra_extension `{lem : ExcludedMiddle} `{ua : Univalence}
+    (add : FinitelyAdditive C mu) (sub : DisjointSubadditive C mu) (F : nat -> X -> HProp)
     (fF : forall n, finite_disjoint_unions C (F n)) (iF : forall n, hk_outer C mu (F n) <> infty)
     (cF : forall x, merely {n : nat & F n x})
     : (IsMeasure (X := X) (H := (measurable_generated C)) (hk_outer C mu)
@@ -215,8 +215,9 @@ Section Extension.
        * (forall nu, IsMeasure (X := X) (H := (measurable_generated C)) nu -> (forall S, C S -> nu S = mu S)
           -> forall E, measurable_generated C E -> nu E = hk_outer C mu E))%type.
   Proof.
+    pose proof (ispremeasure_semialgebra add sub).
     destruct (ismeasure_semiring_generated C mu) as [m a].
-    destruct semialgebra_extension_algebra as [[p _] u].
+    destruct (semialgebra_extension_algebra add sub) as [[p _] u].
     pose proof (issigmaalgebra_generated C).
     assert (h : forall nu, IsMeasure (X := X) (H := (measurable_generated C)) nu -> (forall S, C S -> nu S = mu S)
                -> forall E, measurable_generated C E
@@ -230,4 +231,3 @@ Section Extension.
 
 End Extension.
 
-End Classical.

@@ -75,3 +75,9 @@ is written and when to add one.
   - Writing a removal back: deleting a name with the whitespace before it takes the newline
     when the name ends a line. Delete it with the spaces on its own line, and drop a line
     left empty (2026-11-14).
+- A grep for the files that import a module, `git grep 'Require.*\bName\b'`, misses every
+  `From … Require Import` continued onto a second line, so a file shown as without
+  importers may have some (`Measure/SigmaFiniteCover` imports `HahnKolmogorovUnique`, and
+  `Measure/Fubini` imports `IteratedIntegrable`, on their second lines). List them with
+  `git grep -lw Name -- 'theories/*.v'` and read each hit; a scratch compile reporting
+  "makes inconsistent assumptions over library" names one missed (2026-11-19).
