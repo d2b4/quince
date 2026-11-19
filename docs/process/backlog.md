@@ -44,9 +44,12 @@ maintain status columns. Pitfalls met while proving are in
   `--heads`. Theorems taking excluded middle 2,577 → 2,537, using it
   2,575 → 2,537 (`audit/lem-exceptions.txt` now empty); univalence
   2,821. Statement uses it 2,327, proof only 210; stable conclusions
-  925. Heads: `R_inv` 407, `Rabs` 406, `measurable_R` 394. Next in
-  piece 1: the 10 lemmas of `Reals/` the plan lists as still proved by
-  trichotomy.
+  925. Heads: `R_inv` 407, `Rabs` 406, `measurable_R` 394. After the
+  second part (the cancellation lemmas, same commands): 2,536 take and
+  use it; statement 2,327, proof only 209; stable conclusions 924;
+  univalence 2,821; heads unchanged. Piece 1 is done; the five lemmas
+  of `Reals/` left (`Rsqr_pos`, `Rle_0_sqr`, `Rmult_sqr_nonneg`,
+  `Rle_of_lt_plus`, `Rle_of_le_plus`) wait for piece 0.
 - 2026-11-19: for the owner, the stable `Rle` trial (piece 0 of
   `docs/plans/reals-constructive-route.md`, its section "Piece 0: the
   trial"). `Rle := cut_le` broke 95 of the 1,433 files over

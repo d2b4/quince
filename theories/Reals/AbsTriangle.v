@@ -21,7 +21,7 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations CRingTactic.
+From Quince.Hierarchy Require Import Operations Notations OrderedField CRingTactic.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs.
 Local Open Scope hierarchy_scope.
 
@@ -135,7 +135,12 @@ Qed.
 
 (** Squaring is strictly increasing on the non-negative reals. *)
 Lemma sqr_lt_compat (a b : R) (ha : 0 ≤ a) (h : a < b) : a * a < b * b.
-Proof. exact (sqr_lt_of_abs_lt a b (Rlt_rewrite_l (Rabs_pos_eq a ha)^ h)). Qed.
+Proof.
+  destruct ha as [ha | e].
+  - exact (Rlt_trans _ _ _ (Rmult_lt_compat_l a a b ha h)
+             (Rmult_lt_compat_r b a b (Rlt_trans 0 a b ha h) h)).
+  - destruct e. refine (Rlt_rewrite_l _ (Rmult_lt_0_compat b b h h)). cring_paths.
+Qed.
 
 (** [|x| < e] from [x² < e²], for [e > 0]. *)
 Lemma abs_lt_of_sqr_lt (x e : R) (he : 0 < e) (h : x * x < e * e) : Rabs x < e.
@@ -146,7 +151,14 @@ Qed.
 
 (** [a < b] from [a² < b²], for [b > 0]. *)
 Lemma lt_of_sqr_lt (a b : R) (hb : 0 < b) (h : a * a < b * b) : a < b.
-Proof. exact (Rle_lt_trans _ _ _ (Rle_abs a) (abs_lt_of_sqr_lt a b hb h)). Qed.
+Proof.
+  assert (p : b * b - a * a = (b - a) * (b + a)) by cring_paths.
+  destruct (Rmult_pos_apart (b - a) (b + a) (Rlt_rewrite_r p (Rlt_minus_pos _ _ h))) as [n | q].
+  - assert (r : - (b - a) = a - b) by cring_paths.
+    pose proof (lt_of_sub_pos _ _ (Rlt_rewrite_r r (Ropp_lt_0 _ n))) as ba.
+    exact (Empty_rec (Rlt_asym _ _ h (sqr_lt_compat b a (inl hb) ba))).
+  - exact (lt_of_sub_pos _ _ q).
+Qed.
 
 Lemma abs_mult_le_squares (a b : R) : Rabs (a * b) ≤ a * a + b * b.
 Proof.

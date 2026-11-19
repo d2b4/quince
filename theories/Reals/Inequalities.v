@@ -84,13 +84,26 @@ Qed.
 Lemma Rmult_lt_0_compat (x y : R) : 0 < x -> 0 < y -> 0 < x * y.
 Proof. exact (strict_ordered_ring_mult_pos x y). Qed.
 
+(** From the sign of a positive product (Reals/Dedekind's
+    [Rmult_pos_apart]), not by trichotomy. *)
 Lemma Rmult_lt_reg_l (x y z : R) : 0 < x -> x * y < x * z -> y < z.
 Proof.
   intros Hx H.
-  destruct (Rlt_trichotomy y z) as [[Hlt | Heq] | Hgt].
-  - exact Hlt.
-  - destruct Heq. exact (Empty_rec (Rlt_irrefl _ H)).
-  - exact (Empty_rec (Rlt_asym _ _ H (Rmult_lt_compat_l x z y Hx Hgt))).
+  assert (p : x * z - x * y = (z - y) * x) by cring_paths.
+  destruct (Rmult_pos_apart (z - y) x (Rlt_rewrite_r p (sub_pos_of_lt _ _ H))) as [n | q].
+  - assert (r : - (z - y) = y - z) by cring_paths.
+    pose proof (lt_of_sub_pos _ _ (Rlt_rewrite_r r (Ropp_lt_0 _ n))) as zy.
+    exact (Empty_rec (Rlt_asym _ _ H (Rmult_lt_compat_l x z y Hx zy))).
+  - exact (lt_of_sub_pos _ _ q).
+Qed.
+
+(** By the inverse of a positive real (Reals/Dedekind's [Rpos_inverse]),
+    not [Rinv], which takes excluded middle. *)
+Lemma Rmult_eq_reg_l (x y z : R) : 0 < x -> x * y = x * z -> y = z.
+Proof.
+  intros Hx e. destruct (Rpos_inverse x Hx) as [w pw].
+  refine ((Rmult_1_l y)^ @ ap (fun t => t * y) pw^ @ _ @ ap (mult w) e @ _
+          @ ap (fun t => t * z) pw @ Rmult_1_l z); cring_paths.
 Qed.
 
 Lemma Rmult_le_compat_l (x y z : R) : 0 ≤ x -> y ≤ z -> x * y ≤ x * z.
@@ -211,14 +224,16 @@ Qed.
 
 Lemma Rmult_le_reg_l (x y z : R) : 0 < x -> x * y ≤ x * z -> y ≤ z.
 Proof.
-  intros Hx H. destruct (Rle_lt_dec y z) as [Hyz | Hzy]; [exact Hyz |].
-  exact (Empty_rec (Rlt_not_le _ _ (Rmult_lt_compat_l x z y Hx Hzy) H)).
+  intros Hx [H | e].
+  - exact (inl (Rmult_lt_reg_l x y z Hx H)).
+  - exact (inr (Rmult_eq_reg_l x y z Hx e)).
 Qed.
 
 Lemma Rmult_le_reg_r (a b c : R) : 0 < c -> a * c ≤ b * c -> a ≤ b.
 Proof.
-  intros Hc H. destruct (Rle_lt_dec a b) as [Hab | Hba]; [exact Hab |].
-  exact (Empty_rec (Rlt_not_le _ _ (Rmult_lt_compat_r c b a Hc Hba) H)).
+  intros Hc H. refine (Rmult_le_reg_l c a b Hc _).
+  exact (transport (fun t => t ≤ c * b) (Rmult_comm a c)
+           (transport (fun t => a * c ≤ t) (Rmult_comm b c) H)).
 Qed.
 
 Lemma Rle_0_sqr (x : R) : 0 ≤ x * x.

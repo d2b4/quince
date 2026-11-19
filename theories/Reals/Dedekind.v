@@ -12,8 +12,9 @@
     docs/process/decisions.md). Constructive: the commutative ring, the
     strict order, the ordered and strictly ordered ring (through
     Hierarchy/LtOrEqOrderedRing), [R1_neq_R0], the ring and strict-order
-    laws, [INR_add] and [archimedes] take at most [Univalence], for the
-    cuts' equality, and the strict order's laws nothing. Classical: the
+    laws, [INR_add], [archimedes], [Rmult_pos_apart] and [Rpos_inverse]
+    take at most [Univalence], for the cuts' equality, and the strict
+    order's laws nothing. Classical: the
     inverse with [Rinv 0 = 0], the decidable field, the ordered field
     with its trichotomy, the Archimedean field [R_archimedean_field] and
     [completeness] take [ExcludedMiddle] and [Univalence], as instance
@@ -51,7 +52,7 @@ From HoTT Require Import Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders Monoid Ring Field
   OrderedRing OrderedField CompleteField LtOrEqOrderedRing.
 From Quince.Numbers Require Import Rationals Cuts CutsOrder CutsOrderAlg CutsRing CutsApart
-  CutsMinMax CutsConstructiveField CutsField CutsModel.
+  CutsMinMax CutsApartRing CutsConstructiveField CutsField CutsModel.
 Local Open Scope hierarchy_scope.
 
 (** Every constant of this file is monomorphic, as the axioms of
@@ -478,6 +479,28 @@ Proof.
                 R_operations.2)^ _).
   refine (transport (fun w : R => x < w) (of_nat_cut n)^ _).
   exact (Build_Rlt p).
+Qed.
+
+(** A positive product puts its first factor on one side of zero: the
+    cuts' [cut_mult_pos_apart] (Numbers/CutsApartRing, the first half of
+    the HoTT Book's Theorem 11.2.4), with no excluded middle. *)
+Lemma Rmult_pos_apart (x y : R) : 0 < x * y -> (x < 0) + (0 < x).
+Proof.
+  intro h. pose proof (Rlt_cut h) as h'.
+  change (R_cut_lt R0 (Rmult x y)) in h'. rewrite path_R0, path_Rmult in h'.
+  destruct (cut_mult_pos_apart x y h') as [n | p]; [left | right]; apply Build_Rlt;
+    change (R_cut_lt x R0) || change (R_cut_lt R0 x); rewrite path_R0; [exact n | exact p].
+Qed.
+
+(** A positive real has an inverse: the cuts' reciprocal of an element
+    apart from zero (Numbers/CutsConstructiveField), with no excluded
+    middle, unlike [Rinv], which is total. *)
+Lemma Rpos_inverse `{Univalence} (x : R) : 0 < x -> {w : R & x * w = 1}.
+Proof.
+  intro h. pose proof (Rlt_cut h) as h'. change (R_cut_lt R0 x) in h'. rewrite path_R0 in h'.
+  exists (cut_recip x (inr h')).
+  change (Rmult x (cut_recip x (inr h')) = R1). rewrite path_Rmult, path_R1.
+  exact (cut_mult_recip x (inr h')).
 Qed.
 
 (** * 4. Completeness *)

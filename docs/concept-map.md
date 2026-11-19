@@ -304,6 +304,13 @@ of `Reals/Dedekind`, and `Rlt_0_1` from the constructive ring. Theorems
 taking excluded middle 2,577 → 2,537; `audit/lem-exceptions.txt` is
 empty. Counts and the 10 lemmas of `Reals/` still proved by trichotomy
 in the plan's section "Piece 1, first part".
+Step (23), 2026-11-19: piece 1, second part. `Reals/Dedekind` gives
+`Rmult_pos_apart` (a positive product's first factor is apart from 0)
+and `Rpos_inverse`, with at most `Univalence`; from them
+`Inequalities.Rmult_lt_reg_l`, `Rmult_le_reg_l`, `Rmult_le_reg_r`, the
+new `Rmult_eq_reg_l`, and `AbsTriangle.sqr_lt_compat` and
+`lt_of_sqr_lt` are constructive. Theorems taking excluded middle
+2,537 → 2,536; counts in the plan's section "Piece 1, second part".
 Owner request, 2026-11-18 (docs/process/decisions.md, "split the
 reals' structure"): finish the switch first, then split `Reals/Dedekind`
 into a constructive layer (ring, strict order, apartness, Archimedean

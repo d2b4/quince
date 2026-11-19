@@ -235,6 +235,33 @@ proved by trichotomy: `AbsTriangle.sqr_lt_compat`, `lt_of_sqr_lt`,
 lemmas (`Rmult_lt_reg_l` and the like) may, from the cuts'
 pseudo-order: the next part of piece 1.
 
+## Piece 1, second part: the cancellation lemmas (2026-11-19)
+
+Of the 10 lemmas left, five state constructive facts and are now proved
+without excluded middle, with one new lemma, taking only `Univalence`: two new lemmas of
+`Reals/Dedekind` carry the cuts' facts to `R`, `Rmult_pos_apart`
+(`0 < x * y -> (x < 0) + (0 < x)`, from `Numbers/CutsApartRing`'s
+`cut_mult_pos_apart`) and `Rpos_inverse` (`0 < x -> {w & x * w = 1}`,
+from `Numbers/CutsConstructiveField`'s `cut_mult_recip`). From them:
+`Inequalities.Rmult_lt_reg_l` (the sign of `(z - y) * x`), the new
+`Rmult_eq_reg_l` (by the inverse), `Rmult_le_reg_l` and
+`Rmult_le_reg_r` (the two cases of "`<` or `=`"),
+`AbsTriangle.sqr_lt_compat` (the two cases of `0 ≤ a`) and
+`lt_of_sqr_lt` (the sign of `(b - a) * (b + a)`). No caller changed.
+
+Counts after it (`make verify`, `lem_conclusions.py`): theorems taking
+excluded middle 2,537 → 2,536; statement uses it 2,327, unchanged, proof
+only 210 → 209; stable conclusions 925 → 924; univalence 2,821. The gain
+is small because the callers of these lemmas use excluded middle
+elsewhere too, mostly through `Rabs` and `Rinv` in their statements.
+
+Left in `Reals/`: the 17 classical by nature, and five lemmas with no
+constructive proof while `Rle` is "`<` or `=`": `Inequalities.Rsqr_pos`
+and `Rle_0_sqr`, `Positivity.Rmult_sqr_nonneg` (each needs `0 ≤ x * x`
+or `x <> 0 -> 0 < x * x`), and `Rle_of_lt_plus` and `Rle_of_le_plus`
+(their hypothesis gives only `~ (y < x)`, from which "`<` or `=`"
+cannot be decided). All five wait for piece 0. Piece 1 is done.
+
 ## Weaker principles (not asked now)
 
 The positive conclusions that will keep excluded middle (existences 372,
