@@ -273,6 +273,16 @@ listed: their statements name `pmf_ret` and `pmf_bind`, which use
 excluded middle (`pmf_ret` through `Rlt_0_1`, proved by trichotomy),
 while their proofs do not, and `Print Assumptions` follows the proof
 term only. The per-theorem binders of `Fourier/` all use it.
+Step (20), 2026-11-18: the constructive route's plan,
+`docs/plans/reals-constructive-route.md`, with the addendum's counts
+from a new `scripts/lem_conclusions.py`: of 2,575 theorems using
+excluded middle, 949 conclude a stable statement, but 2,378 use it in
+their statement, through 1,059 distinct classical definitions (`Rinv`
+415, `Rabs` 406, `measurable_R` 394, which rests on `Rabs` through
+`Rdist`), so stable goals alone free at most 197. Pieces: the stable
+`Rle` trial; classical proofs of constructive facts (`Rlt_0_1`);
+`Rabs`, `Rmax`, `Rmin` from the cuts' maximum; division by an apart
+element; `linarith` on stable goals; the measures later.
 Owner request, 2026-11-18 (docs/process/decisions.md, "split the
 reals' structure"): finish the switch first, then split `Reals/Dedekind`
 into a constructive layer (ring, strict order, apartness, Archimedean
@@ -294,8 +304,9 @@ route planned in `docs/plans/`, assessing stable goals first; every
 `Section Classical` block dissolved into per-theorem bindings, file by
 file as the route reaches it; the stale "no `ExcludedMiddle`" rows and
 `README.md` lines 36–39 reworded within the gap's batches (the
-README's, in step (17)). Left: the stable `Rle` trial and the
-constructive route (the check landed in step (19)); a `Hint Resolve` of a lemma that takes the
+README's, in step (17)). Left: the constructive route, by its plan
+(step (20)), starting with the stable `Rle` trial (the check landed in
+step (19)); a `Hint Resolve` of a lemma that takes the
 hypotheses becomes `Hint Extern ... simple apply` (`auto` drops it
 otherwise). Since the switch, every map row's note "no `ExcludedMiddle`" (about fifty, in
 sections 2, 4, 5, 6, 14, 15, 23 and 25) is checked against its theorems'

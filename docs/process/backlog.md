@@ -22,9 +22,22 @@ maintain status columns. Pitfalls met while proving are in
   (`linarith`, `Rle` lemmas through the ordered field, `Rinv`,
   `Rabs`/`Rmax`/`Rmin` by trichotomy), and the per-theorem binders of
   `Fourier/` keep it where used (the check of item 3 of the split
-  request, step (19), found every one of them using it). Next, by the
-  owner's order: the constructive route's plan in `docs/plans/`,
-  assessing stable goals first.
+  request, step (19), found every one of them using it). The
+  constructive route's counts, by the kind of conclusion and by the
+  definitions statements name, are in
+  `docs/plans/reals-constructive-route.md` (step (20)), with the
+  command `python3 scripts/lem_conclusions.py`; record both after each
+  piece of that plan lands.
+- 2026-11-18: for the owner, from the counts of the constructive
+  route's plan (`docs/plans/reals-constructive-route.md`): 2,378 of the
+  2,575 theorems that use excluded middle use it in their statement,
+  through classical definitions (1,059 distinct ones named directly),
+  so a constructive proof frees none of them, and stable goals free at
+  most 197. A theorem is freed only when every definition it names is,
+  so each piece of the plan frees definitions first and few theorems
+  directly (at most 94 for `Rabs` and `Rinv` together). Not a stop: the
+  plan goes ahead by the owner's order; this line records what the
+  counts predict.
 - 2026-11-18: the stable `Rle` (`cut_le`, or `~ (y < x)`), which the
   owner's addendum of 2026-11-18 puts in the split's scratch trial, was
   not tried in step (18): the split's trial took the session. It needs

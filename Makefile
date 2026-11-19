@@ -40,6 +40,7 @@ verify: toolchain-check build
 	uv run -q --project .claude/skills/rocq-search python -m unittest discover -q -s .claude/skills/rocq-search
 	python3 scripts/check_standards.py
 	python3 scripts/test_check_assumptions.py
+	python3 scripts/test_lem_conclusions.py
 	OPAM_SWITCH='$(OPAM_SWITCH)' python3 scripts/check_assumptions.py
 
 # The closed core of Coq-HoTT and the kernel modules outside it
