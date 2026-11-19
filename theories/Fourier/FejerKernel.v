@@ -23,7 +23,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics ExcludedMiddle.
+From HoTT Require Import Basics Types ExcludedMiddle.
 From Quince.Hierarchy Require Import Notations OrderedSquares RangeSum CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
 From Quince.Analysis Require Import TrigSeries TrigIdentities Pi.
@@ -33,19 +33,18 @@ Local Open Scope hierarchy_scope.
 
 (** * 1. The kernels *)
 
-Definition dirichlet (N : nat) (x : R) : R
+Definition dirichlet `{lem : ExcludedMiddle} `{ua : Univalence} (N : nat) (x : R) : R
   := / (2 * pi) * (1 + 2 * sum_range (fun k => cos (INR (S k) * x)) N).
 
-Definition fejer_kernel (N : nat) (x : R) : R
+Definition fejer_kernel `{lem : ExcludedMiddle} `{ua : Univalence} (N : nat) (x : R) : R
   := / INR (S N) * sum_range (fun k => dirichlet k x) (S N).
 
 Section Kernels.
 
-  Context `{ExcludedMiddle}.
-
   (** * 2. Multiplying by [sin (x/2)] *)
 
-  Lemma one_minus_cos (x : R) : 1 - cos x = 2 * (sin (x / 2) * sin (x / 2)).
+  Lemma one_minus_cos `{lem : ExcludedMiddle} `{ua : Univalence}
+      (x : R) : 1 - cos x = 2 * (sin (x / 2) * sin (x / 2)).
   Proof.
     pose proof Rlt_0_2.
     assert (e : x = x / 2 + x / 2) by cfield_lra.
@@ -55,7 +54,7 @@ Section Kernels.
     rewrite c. refine (ap (fun t => t - _) s^ @ _). cring_paths.
   Qed.
 
-  Lemma dirichlet_sum_sin (N : nat) (x : R)
+  Lemma dirichlet_sum_sin `{lem : ExcludedMiddle} `{ua : Univalence} (N : nat) (x : R)
     : sin (x / 2) * (1 + 2 * sum_range (fun k => cos (INR (S k) * x)) N)
       = sin ((INR N + / 2) * x).
   Proof.
@@ -75,7 +74,7 @@ Section Kernels.
       rewrite r, IH, p. cfield_lra.
   Qed.
 
-  Lemma sin_half_sum (n : nat) (x : R)
+  Lemma sin_half_sum `{lem : ExcludedMiddle} `{ua : Univalence} (n : nat) (x : R)
     : sin (x / 2) * sum_range (fun k => sin ((INR k + / 2) * x)) n = (1 - cos (INR n * x)) / 2.
   Proof.
     pose proof Rlt_0_2.
@@ -94,7 +93,7 @@ Section Kernels.
       rewrite r, IH, p. cring_paths.
   Qed.
 
-  Lemma dirichlet_mul_sin (N : nat) (x : R)
+  Lemma dirichlet_mul_sin `{lem : ExcludedMiddle} `{ua : Univalence} (N : nat) (x : R)
     : 2 * pi * sin (x / 2) * dirichlet N x = sin ((INR N + / 2) * x).
   Proof.
     pose proof two_pi_pos.
@@ -104,7 +103,7 @@ Section Kernels.
     rewrite r, (Rinv_l_left _ (Rlt_neq _ two_pi_pos)). cring_paths.
   Qed.
 
-  Lemma sum_dirichlet_square (n : nat) (x : R)
+  Lemma sum_dirichlet_square `{lem : ExcludedMiddle} `{ua : Univalence} (n : nat) (x : R)
     : 2 * pi * (sin (x / 2) * sin (x / 2)) * sum_range (fun k => dirichlet k x) n
       = (1 - cos (INR n * x)) / 2.
   Proof.
@@ -118,7 +117,7 @@ Section Kernels.
       rewrite r, IH. cring_paths.
   Qed.
 
-  Lemma sum_dirichlet_sin (N : nat) (x : R)
+  Lemma sum_dirichlet_sin `{lem : ExcludedMiddle} `{ua : Univalence} (N : nat) (x : R)
     : 2 * pi * (sin (x / 2) * sin (x / 2)) * sum_range (fun k => dirichlet k x) (S N)
       = sin (INR (S N) * (x / 2)) * sin (INR (S N) * (x / 2)).
   Proof.
@@ -130,7 +129,8 @@ Section Kernels.
 
   (** * 3. Closed forms and values *)
 
-  Theorem dirichlet_closed (N : nat) (x : R) (hx : sin (x / 2) <> 0)
+  Theorem dirichlet_closed `{lem : ExcludedMiddle} `{ua : Univalence}
+      (N : nat) (x : R) (hx : sin (x / 2) <> 0)
     : dirichlet N x = sin ((INR N + / 2) * x) / (2 * pi * sin (x / 2)).
   Proof.
     pose proof pi_pos. pose proof Rlt_0_2.
@@ -139,7 +139,8 @@ Section Kernels.
                               | intros r; elim (hx r) ].
   Qed.
 
-  Theorem fejer_closed (N : nat) (x : R) (hx : sin (x / 2) <> 0)
+  Theorem fejer_closed `{lem : ExcludedMiddle} `{ua : Univalence}
+      (N : nat) (x : R) (hx : sin (x / 2) <> 0)
     : fejer_kernel N x
       = sin (INR (S N) * (x / 2)) * sin (INR (S N) * (x / 2))
         / (2 * pi * INR (S N) * (sin (x / 2) * sin (x / 2))).
@@ -150,7 +151,8 @@ Section Kernels.
                               | intros r; elim (hx r) ].
   Qed.
 
-  Lemma sin_cos_INR_of_zero (x : R) (hx : sin (x / 2) = 0) (k : nat)
+  Lemma sin_cos_INR_of_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+      (x : R) (hx : sin (x / 2) = 0) (k : nat)
     : (sin (INR k * x) = 0) * (cos (INR k * x) = 1).
   Proof.
     assert (c : cos x = 1).
@@ -169,7 +171,8 @@ Section Kernels.
       split; cring_paths.
   Qed.
 
-  Lemma dirichlet_of_zero (x : R) (hx : sin (x / 2) = 0) (N : nat)
+  Lemma dirichlet_of_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+      (x : R) (hx : sin (x / 2) = 0) (N : nat)
     : dirichlet N x = / (2 * pi) * (1 + 2 * INR N).
   Proof.
     unfold dirichlet.
@@ -177,7 +180,8 @@ Section Kernels.
     rewrite sum_range_const, <- INR_of_nat, Rmult_1_r. reflexivity.
   Qed.
 
-  Lemma sum_dirichlet_of_zero (x : R) (hx : sin (x / 2) = 0) (n : nat)
+  Lemma sum_dirichlet_of_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+      (x : R) (hx : sin (x / 2) = 0) (n : nat)
     : sum_range (fun k => dirichlet k x) n = / (2 * pi) * (INR n * INR n).
   Proof.
     induction n as [| n IH].
@@ -185,14 +189,16 @@ Section Kernels.
     - rewrite sum_range_succ, IH, (dirichlet_of_zero x hx). cbn. cring_paths.
   Qed.
 
-  Theorem fejer_of_zero (N : nat) (x : R) (hx : sin (x / 2) = 0)
+  Theorem fejer_of_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+      (N : nat) (x : R) (hx : sin (x / 2) = 0)
     : fejer_kernel N x = INR (S N) / (2 * pi).
   Proof.
     pose proof pi_pos. pose proof Rlt_0_2. pose proof (INR_S_pos N).
     unfold fejer_kernel. rewrite (sum_dirichlet_of_zero x hx). cfield_lra.
   Qed.
 
-  Corollary fejer_zero (N : nat) : fejer_kernel N 0 = INR (S N) / (2 * pi).
+  Corollary fejer_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+      (N : nat) : fejer_kernel N 0 = INR (S N) / (2 * pi).
   Proof.
     apply fejer_of_zero.
     assert (e : (0 : R) / 2 = 0) by cring_paths.
@@ -203,15 +209,17 @@ End Kernels.
 
 (** * 4. Examples *)
 
-Example dirichlet_zero_at (x : R) : dirichlet 0%nat x = / (2 * pi) * (1 + 2 * 0) := idpath.
+Example dirichlet_zero_at `{lem : ExcludedMiddle} `{ua : Univalence}
+    (x : R) : dirichlet 0%nat x = / (2 * pi) * (1 + 2 * 0) := idpath.
 
-Example dirichlet_one_at (x : R)
+Example dirichlet_one_at `{lem : ExcludedMiddle} `{ua : Univalence} (x : R)
   : dirichlet 1%nat x = / (2 * pi) * (1 + 2 * (0 + cos (INR 1%nat * x)))
   := idpath.
 
-Example fejer_kernel_zero_at (x : R) : fejer_kernel 0%nat x = / INR 1%nat * (0 + dirichlet 0%nat x)
+Example fejer_kernel_zero_at `{lem : ExcludedMiddle} `{ua : Univalence}
+    (x : R) : fejer_kernel 0%nat x = / INR 1%nat * (0 + dirichlet 0%nat x)
   := idpath.
 
-Example fejer_kernel_one_at (x : R)
+Example fejer_kernel_one_at `{lem : ExcludedMiddle} `{ua : Univalence} (x : R)
   : fejer_kernel 1%nat x = / INR 2%nat * (0 + dirichlet 0%nat x + dirichlet 1%nat x)
   := idpath.

@@ -32,17 +32,15 @@ Qed.
 
 Section Kernel.
 
-  Context `{ExcludedMiddle}.
-
-  Lemma trig_even (N : nat) (x : R)
+  Lemma trig_even `{lem : ExcludedMiddle} `{ua : Univalence} (N : nat) (x : R)
     : trig (N + N)%nat x = trig_norm N * cos (INR N * x).
   Proof. unfold trig. rewrite trig_half_double. reflexivity. Qed.
 
-  Lemma trig_odd (N : nat) (x : R)
+  Lemma trig_odd `{lem : ExcludedMiddle} `{ua : Univalence} (N : nat) (x : R)
     : trig (S (N + N))%nat x = / sqrt pi * sin (INR (S N) * x).
   Proof. unfold trig. cbn [trig_half]. rewrite trig_half_double. reflexivity. Qed.
 
-  Lemma cos_freq_difference (a x t : R)
+  Lemma cos_freq_difference `{lem : ExcludedMiddle} `{ua : Univalence} (a x t : R)
     : cos (a * (x - t)) = cos (a * t) * cos (a * x) + sin (a * t) * sin (a * x).
   Proof.
     assert (e : a * (x - t) = a * x + - (a * t)) by cring_paths.
@@ -50,11 +48,11 @@ Section Kernel.
     cring_paths.
   Qed.
 
-  Lemma trig_even_succ (N : nat) (x : R)
+  Lemma trig_even_succ `{lem : ExcludedMiddle} `{ua : Univalence} (N : nat) (x : R)
     : trig (S (S (N + N)))%nat x = / sqrt pi * cos (INR (S N) * x).
   Proof. unfold trig. cbn [trig_half]. rewrite trig_half_double. reflexivity. Qed.
 
-  Lemma trig_kernel_sum (N : nat) (t x : R)
+  Lemma trig_kernel_sum `{lem : ExcludedMiddle} `{ua : Univalence} (N : nat) (t x : R)
     : sum_range (fun n => trig n t * trig n x) (S (N + N))%nat = dirichlet N (x - t).
   Proof.
     pose proof pi_pos as hpi. pose proof Rlt_0_2.

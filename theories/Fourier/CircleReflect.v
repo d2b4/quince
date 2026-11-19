@@ -31,11 +31,10 @@ Local Open Scope hierarchy_scope.
 
 Section CircleReflect.
 
-  Context `{Univalence} `{ExcludedMiddle}.
-
   (** * 1. Reflection *)
 
-  Global Instance measurable_reflect (g : R -> R) `{!IsMeasurableMap g} (x : R)
+  Global Instance measurable_reflect `{lem : ExcludedMiddle} `{ua : Univalence}
+      (g : R -> R) `{!IsMeasurableMap g} (x : R)
     : IsMeasurableMap (fun t => g (x - t)).
   Proof.
     assert (m : IsMeasurableMap (fun t => x - t)).
@@ -45,7 +44,8 @@ Section CircleReflect.
   Qed.
 
   (** The window of [g (x - t)] is [[x - π, x + π)] but for its two ends, which are null. *)
-  Lemma reflect_window_ae `{HasTrChoice 0 nat} (g : R -> R) (y : R)
+  Lemma reflect_window_ae `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{HasTrChoice 0 nat} (g : R -> R) (y : R)
     : ae_eq lebesgue
         (fun t => g (0 - (t - y)) * rind (ico (y - pi) (y - pi + 2 * pi)) (0 - (t - y)))
         (fun t => g (y - t) * rind circle_set t).
@@ -66,7 +66,8 @@ Section CircleReflect.
   Qed.
 
   (** Any centre is one in [[0, 2π]], up to a multiple of the period. *)
-  Lemma reflect_reduce (g : R -> R) (hp : periodic g) (x : R)
+  Lemma reflect_reduce `{lem : ExcludedMiddle} `{ua : Univalence}
+      (g : R -> R) (hp : periodic g) (x : R)
     : {y : R & prod (prod (- pi ≤ y - pi) (y - pi ≤ pi)) ((fun t => g (x - t)) = fun t => g (y - t))}.
   Proof.
     destruct (period_reduce (x - pi)) as [s [[l u] r]].
@@ -78,13 +79,13 @@ Section CircleReflect.
     rewrite e. exact (r g hp _)^.
   Qed.
 
-  Local Lemma minus_one_neq : (-1 : R) <> 0.
+  Local Lemma minus_one_neq `{lem : ExcludedMiddle} `{ua : Univalence} : (-1 : R) <> 0.
   Proof.
     intros e. apply R1_neq_R0. rewrite <- (Ropp_involutive 1), e. cring_paths.
   Qed.
 
   (** [integrable_dilate] at [-1], without its scale. *)
-  Lemma epushforward_neg `{HasTrChoice 0 nat}
+  Lemma epushforward_neg `{lem : ExcludedMiddle} `{ua : Univalence} `{HasTrChoice 0 nat}
     : epushforward (fun x => -1 * x) lebesgue = lebesgue.
   Proof.
     refine (epushforward_dilate (-1) minus_one_neq @ _).
@@ -98,7 +99,8 @@ Section CircleReflect.
     rewrite f. exact (ennreal_mult_one_l _).
   Qed.
 
-  Lemma integrable_reflect_lebesgue `{HasTrChoice 0 nat} (W : R -> R) `{!IsIntegrable lebesgue W}
+  Lemma integrable_reflect_lebesgue `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{HasTrChoice 0 nat} (W : R -> R) `{!IsIntegrable lebesgue W}
     : IsIntegrable lebesgue (fun t => W (0 - t)).
   Proof.
     pose proof (transport (fun mu => IsIntegrable mu W) epushforward_neg^ IsIntegrable0) as i.
@@ -109,7 +111,8 @@ Section CircleReflect.
     cring_paths.
   Qed.
 
-  Global Instance integrable_circle_reflect `{HasTrChoice 0 nat} (g : R -> R) `{!IsIntegrable circle_measure g}
+  Global Instance integrable_circle_reflect `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{HasTrChoice 0 nat} (g : R -> R) `{!IsIntegrable circle_measure g}
     (hp : periodic g) (x : R)
     : IsIntegrable circle_measure (fun t => g (x - t)).
   Proof.
@@ -123,7 +126,8 @@ Section CircleReflect.
     exact (integrable_with_density lebesgue (rind circle_set) (rind_nonneg circle_set) _).
   Qed.
 
-  Lemma integral_circle_reflect `{HasTrChoice 0 nat} (g : R -> R) `{!IsIntegrable circle_measure g}
+  Lemma integral_circle_reflect `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{HasTrChoice 0 nat} (g : R -> R) `{!IsIntegrable circle_measure g}
     (hp : periodic g) (x : R)
     : integral circle_measure (fun t => g (x - t)) = integral circle_measure g.
   Proof.
@@ -149,7 +153,8 @@ Section CircleReflect.
   Qed.
 
   (** Reflecting twice gives [g] back, at the universes of a reflection's integral. *)
-  Lemma integrable_circle_lift `{HasTrChoice 0 nat} (g : R -> R) `{!IsIntegrable circle_measure g} (hp : periodic g)
+  Lemma integrable_circle_lift `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{HasTrChoice 0 nat} (g : R -> R) `{!IsIntegrable circle_measure g} (hp : periodic g)
     : IsIntegrable circle_measure g.
   Proof.
     pose proof (integrable_circle_reflect g hp 0) as i1.
@@ -159,7 +164,8 @@ Section CircleReflect.
   Qed.
 
   (** A continuous kernel of period [2π] is bounded, so it keeps a function integrable. *)
-  Global Instance integrable_circle_kernel `{HasTrChoice 0 nat} (u : R -> R) (hu : forall t, continuity_pt u t)
+  Global Instance integrable_circle_kernel `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{HasTrChoice 0 nat} (u : R -> R) (hu : forall t, continuity_pt u t)
     (hup : periodic u) (g : R -> R) `{!IsIntegrable circle_measure g}
     : IsIntegrable circle_measure (fun t => u t * g t).
   Proof.
@@ -178,10 +184,10 @@ End CircleReflect.
 
 Section Examples.
 
-  Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat}.
+  Context `{HasTrChoice 0 nat}.
 
   (** [cos] reflected about [0] is [cos] of [- t], with the same integral. *)
-  Example circle_reflect_cos
+  Example circle_reflect_cos `{lem : ExcludedMiddle} `{ua : Univalence}
     : integral circle_measure (fun t => cos (0 - t)) = integral circle_measure cos.
   Proof.
     pose proof (integrable_circle_continuous cos continuity_pt_cos).

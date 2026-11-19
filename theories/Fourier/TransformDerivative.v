@@ -32,11 +32,11 @@ Local Open Scope hierarchy_scope.
 
 Section TransformDerivative.
 
-  Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat}.
+  Context `{HasTrChoice 0 nat}.
 
   (** * 1. The character's derivative *)
 
-  Lemma derivable_char_parts (z : C) (s x : R)
+  Lemma derivable_char_parts `{lem : ExcludedMiddle} `{ua : Univalence} (z : C) (s x : R)
     : prod (derivable_pt_lim (fun u => Re (z * fourier_char u x)) s
               (2 * pi * Im (C_of_R x * z * fourier_char s x)))
            (derivable_pt_lim (fun u => Im (z * fourier_char u x)) s
@@ -65,7 +65,8 @@ Section TransformDerivative.
 
   (** * 2. The transform's derivative *)
 
-  Theorem fourier_deriv (f : R -> C) `{!IsCIntegrable lebesgue f}
+  Theorem fourier_deriv `{lem : ExcludedMiddle} `{ua : Univalence}
+      (f : R -> C) `{!IsCIntegrable lebesgue f}
     `{!IsCIntegrable lebesgue (fun x => C_of_R x * f x)} (t : R)
     : prod (derivable_pt_lim (fun s => Re (fourier_transform f s)) t
               (Re (- (C_of_R (2 * pi) * Ci) * fourier_transform (fun x => C_of_R x * f x) t)))
@@ -112,7 +113,7 @@ Section TransformDerivative.
 
   (** At [t = 0] the character's real part [cos 0] has derivative [0] when [z = 1]: the
       derivative is [2π Im (x · 1)], and [Im x] is [0]. *)
-  Example derivable_char_re_0 (x : R)
+  Example derivable_char_re_0 `{lem : ExcludedMiddle} `{ua : Univalence} (x : R)
     : derivable_pt_lim (fun u => Re (1 * fourier_char u x)) 0
         (2 * pi * Im (C_of_R x * 1 * fourier_char 0 x))
     := fst (derivable_char_parts 1 0 x).

@@ -39,29 +39,31 @@ Local Open Scope hierarchy_scope.
 
 (** * 1. The Gaussian and the standard normal density *)
 
-Definition gaussian (x : R) : R := exp (- (pi * (x * x))).
+Definition gaussian `{lem : ExcludedMiddle} `{ua : Univalence}
+    (x : R) : R := exp (- (pi * (x * x))).
 
 Section Gaussian.
 
-  Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat}.
+  Context `{HasTrChoice 0 nat}.
 
   Local Notation nu := (normal 0 1).
   Local Notation N := (dprob (normal_density 0 1 Rlt_0_1)).
   Local Notation r := (sqrt (2 * pi)).
 
-  Local Lemma r_pos : 0 < r.
+  Local Lemma r_pos `{lem : ExcludedMiddle} `{ua : Univalence} : 0 < r.
   Proof. exact (sqrt_lt_pos _ two_pi_pos). Qed.
 
-  Local Lemma r_sq : r * r = 2 * pi.
+  Local Lemma r_sq `{lem : ExcludedMiddle} `{ua : Univalence} : r * r = 2 * pi.
   Proof. exact (sqrt_sqrt _ (Rlt_le_incl _ _ two_pi_pos)). Qed.
 
-  Local Lemma r_neq : r <> 0.
+  Local Lemma r_neq `{lem : ExcludedMiddle} `{ua : Univalence} : r <> 0.
   Proof. exact (Rlt_neq _ r_pos). Qed.
 
-  #[local] Instance measurable_nu : IsMeasurableMap nu
+  #[local] Instance measurable_nu `{lem : ExcludedMiddle} `{ua : Univalence} : IsMeasurableMap nu
     := measurable_of_continuity_pt _ (continuity_normal 0 1 Rlt_0_1).
 
-  Lemma gaussian_normal (x : R) : gaussian x = r * nu (r * x).
+  Lemma gaussian_normal `{lem : ExcludedMiddle} `{ua : Univalence}
+      (x : R) : gaussian x = r * nu (r * x).
   Proof.
     rewrite (normal_formula 0 1 Rlt_0_1). unfold gaussian.
     assert (e : - ((r * x - 0) * (r * x - 0)) / (2 * (1 * 1)) = - (pi * (x * x))).
@@ -71,7 +73,8 @@ Section Gaussian.
   Qed.
 
   (** Against the Gaussian, a function of [r x] integrates as under the standard normal law. *)
-  Theorem integral_gaussian_mult (u : R -> R) `{!IsMeasurableMap u}
+  Theorem integral_gaussian_mult `{lem : ExcludedMiddle} `{ua : Univalence}
+      (u : R -> R) `{!IsMeasurableMap u}
     : integral lebesgue (fun x => gaussian x * u (r * x)) = expectation N u.
   Proof.
     unfold expectation. rewrite (pmeasure_dprob (normal_density 0 1 Rlt_0_1)
@@ -97,7 +100,8 @@ Section Gaussian.
 
   (** * 2. Its integral *)
 
-  Global Instance integrable_gaussian : IsIntegrable lebesgue gaussian.
+  Global Instance integrable_gaussian `{lem : ExcludedMiddle} `{ua : Univalence}
+      : IsIntegrable lebesgue gaussian.
   Proof.
     pose proof (integrable_improper nu (fun x => Rlt_le_incl _ _ (normal_pos 0 1 Rlt_0_1 x)) 1
                   (normal_total 0 1 Rlt_0_1)) as i.
@@ -105,7 +109,8 @@ Section Gaussian.
     refine (integrable_ext lebesgue _ _ (fun x => (gaussian_normal x)^)).
   Qed.
 
-  Theorem integral_gaussian : integral lebesgue gaussian = 1.
+  Theorem integral_gaussian `{lem : ExcludedMiddle} `{ua : Univalence}
+      : integral lebesgue gaussian = 1.
   Proof.
     refine (_ @ integral_gaussian_mult (fun _ => (1 : R)) @ expectation_const N (1 : R)).
     apply ap, path_forall. intro x. cring_paths.
@@ -113,7 +118,7 @@ Section Gaussian.
 
   (** * 3. Its transform *)
 
-  Theorem fourier_gaussian (t : R)
+  Theorem fourier_gaussian `{lem : ExcludedMiddle} `{ua : Univalence} (t : R)
     : fourier_transform (fun x => C_of_R (gaussian x)) t = C_of_R (gaussian t).
   Proof.
     assert (ang : forall x, 2 * pi * (t * x) = r * t * (r * x)).
@@ -140,13 +145,14 @@ Section Gaussian.
 
   (** * 4. Examples *)
 
-  Example gaussian_0 : gaussian 0 = 1.
+  Example gaussian_0 `{lem : ExcludedMiddle} `{ua : Univalence} : gaussian 0 = 1.
   Proof.
     unfold gaussian. assert (e : - (pi * (0 * 0)) = 0) by cring_paths. rewrite e. exact exp_0.
   Qed.
 
   (** The transform of the Gaussian at [0] is its integral, [1]. *)
-  Example fourier_gaussian_0 : fourier_transform (fun x => C_of_R (gaussian x)) 0 = C_of_R 1
+  Example fourier_gaussian_0 `{lem : ExcludedMiddle} `{ua : Univalence}
+      : fourier_transform (fun x => C_of_R (gaussian x)) 0 = C_of_R 1
     := fourier_gaussian 0 @ ap C_of_R gaussian_0.
 
 End Gaussian.

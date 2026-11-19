@@ -19,7 +19,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics ExcludedMiddle.
+From HoTT Require Import Basics Types ExcludedMiddle.
 From Quince.Hierarchy Require Import Notations OrderedSquares RangeSum CRingTactic.
 From Quince.Reals Require Import Axioms Derived Inequalities.
 From Quince.Analysis Require Import Continuity TrigSeries TrigIdentities TrigBounds Pi.
@@ -29,18 +29,17 @@ Local Open Scope hierarchy_scope.
 
 Section Kernels.
 
-  Context `{ExcludedMiddle}.
-
   (** * 1. Non-negative, even, periodic *)
 
-  Lemma sin_half_square_pos (x : R) (hx : sin (x / 2) <> 0)
+  Lemma sin_half_square_pos `{lem : ExcludedMiddle} `{ua : Univalence}
+      (x : R) (hx : sin (x / 2) <> 0)
     : 0 < sin (x / 2) * sin (x / 2).
   Proof.
     destruct (Rle_lt_dec (sin (x / 2) * sin (x / 2)) 0) as [l | l]; [| exact l].
     elim (hx (square_zero _ (Rle_antisym _ _ l (square_nonneg _)))).
   Qed.
 
-  Lemma sum_dirichlet_nonneg (N : nat) (x : R)
+  Lemma sum_dirichlet_nonneg `{lem : ExcludedMiddle} `{ua : Univalence} (N : nat) (x : R)
     : 0 ≤ sum_range (fun k => dirichlet k x) (S N).
   Proof.
     pose proof two_pi_pos as hp.
@@ -52,25 +51,29 @@ Section Kernels.
       + rewrite sum_dirichlet_sin. exact (square_nonneg _).
   Qed.
 
-  Theorem fejer_nonneg (N : nat) (x : R) : 0 ≤ fejer_kernel N x.
+  Theorem fejer_nonneg `{lem : ExcludedMiddle} `{ua : Univalence}
+      (N : nat) (x : R) : 0 ≤ fejer_kernel N x.
   Proof.
     exact (Rmult_le_pos _ _ (Rlt_le_incl _ _ (Rinv_pos _ (INR_S_pos N)))
              (sum_dirichlet_nonneg N x)).
   Qed.
 
-  Lemma dirichlet_even (N : nat) (x : R) : dirichlet N (- x) = dirichlet N x.
+  Lemma dirichlet_even `{lem : ExcludedMiddle} `{ua : Univalence}
+      (N : nat) (x : R) : dirichlet N (- x) = dirichlet N x.
   Proof.
     unfold dirichlet. do 3 apply ap. apply sum_range_ext. intros k _.
     assert (e : INR (S k) * - x = - (INR (S k) * x)) by cring_paths.
     rewrite e. exact (snd (sin_cos_neg _)).
   Qed.
 
-  Theorem fejer_even (N : nat) (x : R) : fejer_kernel N (- x) = fejer_kernel N x.
+  Theorem fejer_even `{lem : ExcludedMiddle} `{ua : Univalence}
+      (N : nat) (x : R) : fejer_kernel N (- x) = fejer_kernel N x.
   Proof.
     unfold fejer_kernel. apply ap. apply sum_range_ext. intros k _. exact (dirichlet_even k x).
   Qed.
 
-  Lemma cos_add_INR_two_pi (k : nat) (y : R) : cos (y + INR k * (2 * pi)) = cos y.
+  Lemma cos_add_INR_two_pi `{lem : ExcludedMiddle} `{ua : Univalence}
+      (k : nat) (y : R) : cos (y + INR k * (2 * pi)) = cos y.
   Proof.
     induction k as [| k IH].
     - apply ap. cbn. cring_paths.
@@ -78,14 +81,16 @@ Section Kernels.
       rewrite e, (snd (sin_cos_two_pi _)). exact IH.
   Qed.
 
-  Lemma dirichlet_periodic (N : nat) (x : R) : dirichlet N (x + 2 * pi) = dirichlet N x.
+  Lemma dirichlet_periodic `{lem : ExcludedMiddle} `{ua : Univalence}
+      (N : nat) (x : R) : dirichlet N (x + 2 * pi) = dirichlet N x.
   Proof.
     unfold dirichlet. do 3 apply ap. apply sum_range_ext. intros k _.
     assert (e : INR (S k) * (x + 2 * pi) = INR (S k) * x + INR (S k) * (2 * pi)) by cring_paths.
     rewrite e. exact (cos_add_INR_two_pi _ _).
   Qed.
 
-  Theorem fejer_periodic (N : nat) (x : R) : fejer_kernel N (x + 2 * pi) = fejer_kernel N x.
+  Theorem fejer_periodic `{lem : ExcludedMiddle} `{ua : Univalence}
+      (N : nat) (x : R) : fejer_kernel N (x + 2 * pi) = fejer_kernel N x.
   Proof.
     unfold fejer_kernel. apply ap. apply sum_range_ext. intros k _. exact (dirichlet_periodic k x).
   Qed.
@@ -94,14 +99,16 @@ End Kernels.
 
 (** * 2. Continuous *)
 
-Lemma continuity_pt_dirichlet (N : nat) (x : R) : continuity_pt (dirichlet N) x.
+Lemma continuity_pt_dirichlet `{lem : ExcludedMiddle} `{ua : Univalence}
+    (N : nat) (x : R) : continuity_pt (dirichlet N) x.
 Proof.
   apply continuity_pt_scal, continuity_pt_plus; [apply continuity_pt_const |].
   apply continuity_pt_scal, continuity_pt_sum_range. intros k.
   exact (continuity_pt_cos_freq _ x).
 Qed.
 
-Lemma continuity_pt_fejer (N : nat) (x : R) : continuity_pt (fejer_kernel N) x.
+Lemma continuity_pt_fejer `{lem : ExcludedMiddle} `{ua : Univalence}
+    (N : nat) (x : R) : continuity_pt (fejer_kernel N) x.
 Proof.
   apply continuity_pt_scal.
   apply (continuity_pt_sum_range (fun k => dirichlet k)). intros k.

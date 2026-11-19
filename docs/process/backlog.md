@@ -656,6 +656,17 @@ maintain status columns. Pitfalls met while proving are in
   `cipher_cross_lt` and `cipher_cross_diag`, but `CipherCross` imports `CipherMask`
   (for `vec_one` and `digit_cross_lt`), which uses `cipher_mul_digits`; moving it means
   reordering those imports.
+- 2026-11-18: `Fourier/GaussL2` line 204 fails on the cuts (foundation
+  gap "The Dedekind cuts as the reals", step (13)), as
+  `Measure/ShearedPlaneLimit` does: `pairing_cv` gives `pairing_aux` an
+  `IsLp` from the local notation `ll` (`islp_lift`), whose statement
+  fixes `IsLp`'s last two levels at `R.u0`, where `pairing_aux`'s
+  statement fixes them at `R_cut_structure.u774` and `R_cut_lt.u0`
+  (and `lebesgue`'s positions 1 and 6-9 likewise). `Plancherel`,
+  `PlancherelDamped`, `PlancherelL2` and `PlancherelLimit` rest on it;
+  `GaussL1` and `InversionAE` rest on `ShearedPlaneLimit`. These seven
+  keep their sections' anonymous `` `{Univalence} `{ExcludedMiddle} ``
+  until they compile on the cuts. Not tried beyond reading the error.
 - 2026-11-18: `Measure/ShearedPlaneLimit` line 213 fails on the cuts
   (foundation gap "The Dedekind cuts as the reals", step (12)); the
   other files held back by universe pins compile since `bound` and

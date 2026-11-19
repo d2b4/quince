@@ -38,7 +38,7 @@ Local Open Scope hierarchy_scope.
 
 (** Two whole numbers are equal, or their difference is a positive whole
     number or its negative. *)
-Lemma INR_difference (a b : nat)
+Lemma INR_difference `{lem : ExcludedMiddle} `{ua : Univalence} (a b : nat)
   : (a = b) + {d : nat & INR a - INR b = INR (S d)} + {d : nat & INR a - INR b = - INR (S d)}.
 Proof.
   revert b. induction a as [| a IH]; intros b; destruct b as [| b].
@@ -53,22 +53,25 @@ Qed.
 
 Section CircleMeasure.
 
-  Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat}.
+  Context `{HasTrChoice 0 nat}.
 
   (** * 1. The measure *)
 
-  Definition circle_set : R -> HProp := ico (- pi) pi.
+  Definition circle_set `{lem : ExcludedMiddle} `{ua : Univalence} : R -> HProp := ico (- pi) pi.
 
-  Global Instance measurable_rind_circle : IsMeasurableMap (rind circle_set)
+  Global Instance measurable_rind_circle `{lem : ExcludedMiddle} `{ua : Univalence}
+      : IsMeasurableMap (rind circle_set)
     := measurable_rind circle_set (measurable_ico _ _).
 
-  Definition circle_measure : (R -> HProp) -> ennreal
+  Definition circle_measure `{lem : ExcludedMiddle} `{ua : Univalence} : (R -> HProp) -> ennreal
     := with_density lebesgue (rind circle_set).
 
-  Global Instance ismeasure_circle : IsMeasure circle_measure
+  Global Instance ismeasure_circle `{lem : ExcludedMiddle} `{ua : Univalence}
+      : IsMeasure circle_measure
     := ismeasure_with_density lebesgue (rind circle_set).
 
-  Lemma circle_measure_finite (U : R -> HProp) : circle_measure U <> infty.
+  Lemma circle_measure_finite `{lem : ExcludedMiddle} `{ua : Univalence}
+      (U : R -> HProp) : circle_measure U <> infty.
   Proof.
     refine (finite_le _ (lebesgue circle_set) _ (lebesgue_ico_finite _ _)).
     rewrite <- (lintegral_rind lebesgue circle_set (measurable_ico _ _)).
@@ -77,7 +80,8 @@ Section CircleMeasure.
     exact (transport (fun t => _ ≤ t) (Rmult_1_r _) l).
   Qed.
 
-  Lemma integral_circle (g : R -> R) `{!IsMeasurableMap g}
+  Lemma integral_circle `{lem : ExcludedMiddle} `{ua : Univalence}
+      (g : R -> R) `{!IsMeasurableMap g}
     : integral circle_measure g = integral lebesgue (piece g (- pi) pi).
   Proof.
     refine (integral_with_density lebesgue (rind circle_set) (rind_nonneg circle_set) g @ _).
@@ -86,7 +90,8 @@ Section CircleMeasure.
 
   (** * 2. Continuous functions *)
 
-  Lemma integrable_circle_continuous (f : R -> R) (hf : forall x, continuity_pt f x)
+  Lemma integrable_circle_continuous `{lem : ExcludedMiddle} `{ua : Univalence}
+      (f : R -> R) (hf : forall x, continuity_pt f x)
     : IsIntegrable circle_measure f.
   Proof.
     pose proof (measurable_of_continuity_pt f hf).
@@ -97,7 +102,8 @@ Section CircleMeasure.
     intros x. unfold piece, circle_set. exact (Rmult_comm _ _).
   Qed.
 
-  Lemma integral_circle_continuous (f : R -> R) (hf : forall x, continuity_pt f x)
+  Lemma integral_circle_continuous `{lem : ExcludedMiddle} `{ua : Univalence}
+      (f : R -> R) (hf : forall x, continuity_pt f x)
     (pr : Riemann_integrable f (- pi) pi)
     : integral circle_measure f = RiemannInt f (- pi) pi pr.
   Proof.
@@ -108,12 +114,13 @@ Section CircleMeasure.
 
   (** * 3. The integrals of [cos] and [sin] *)
 
-  Local Lemma minus_pi_le_pi : - pi ≤ pi.
+  Local Lemma minus_pi_le_pi `{lem : ExcludedMiddle} `{ua : Univalence} : - pi ≤ pi.
   Proof.
     pose proof pi_pos. linarith.
   Qed.
 
-  Lemma circle_cos_S (k : nat) : integral circle_measure (fun x => cos (INR (S k) * x)) = 0.
+  Lemma circle_cos_S `{lem : ExcludedMiddle} `{ua : Univalence}
+      (k : nat) : integral circle_measure (fun x => cos (INR (S k) * x)) = 0.
   Proof.
     pose (pr := continuity_implies_RiemannInt (fun x => cos (INR (S k) * x)) (- pi) pi
                   minus_pi_le_pi
@@ -122,7 +129,8 @@ Section CircleMeasure.
     exact (RiemannInt_cos_freq k pr).
   Qed.
 
-  Lemma circle_sin_INR (k : nat) : integral circle_measure (fun x => sin (INR k * x)) = 0.
+  Lemma circle_sin_INR `{lem : ExcludedMiddle} `{ua : Univalence}
+      (k : nat) : integral circle_measure (fun x => sin (INR k * x)) = 0.
   Proof.
     pose (pr := continuity_implies_RiemannInt (fun x => sin (INR k * x)) (- pi) pi minus_pi_le_pi
                   (fun x _ _ => continuity_pt_sin_freq _ x)).
@@ -130,7 +138,8 @@ Section CircleMeasure.
     exact (RiemannInt_sin_freq k pr).
   Qed.
 
-  Lemma circle_const (c : R) : integral circle_measure (fun _ => c) = c * (2 * pi).
+  Lemma circle_const `{lem : ExcludedMiddle} `{ua : Univalence}
+      (c : R) : integral circle_measure (fun _ => c) = c * (2 * pi).
   Proof.
     pose proof (measurable_of_continuity_pt _ (continuity_pt_const c)).
     rewrite (integral_circle (fun _ => c)).
@@ -139,7 +148,8 @@ Section CircleMeasure.
     - apply ap. cring_paths.
   Qed.
 
-  Lemma circle_cos_difference_ne (a b : nat) (ne : a <> b)
+  Lemma circle_cos_difference_ne `{lem : ExcludedMiddle} `{ua : Univalence}
+      (a b : nat) (ne : a <> b)
     : integral circle_measure (fun x => cos ((INR a - INR b) * x)) = 0.
   Proof.
     destruct (INR_difference a b) as [[e | [d e]] | [d e]].
@@ -149,7 +159,7 @@ Section CircleMeasure.
       rewrite e. refine (_ @ snd (sin_cos_neg _)). apply ap. cring_paths.
   Qed.
 
-  Lemma circle_cos_difference_eq (a : nat)
+  Lemma circle_cos_difference_eq `{lem : ExcludedMiddle} `{ua : Univalence} (a : nat)
     : integral circle_measure (fun x => cos ((INR a - INR a) * x)) = 2 * pi.
   Proof.
     refine (_ @ circle_const 1 @ _).
@@ -159,7 +169,7 @@ Section CircleMeasure.
     - cring_paths.
   Qed.
 
-  Lemma circle_sin_difference (a b : nat)
+  Lemma circle_sin_difference `{lem : ExcludedMiddle} `{ua : Univalence} (a b : nat)
     : integral circle_measure (fun x => sin ((INR a - INR b) * x)) = 0.
   Proof.
     destruct (INR_difference a b) as [[e | [d e]] | [d e]].
@@ -175,7 +185,7 @@ Section CircleMeasure.
 
   (** The product formulas under the integral. *)
 
-  Local Lemma integral_half_plus (f g : R -> R)
+  Local Lemma integral_half_plus `{lem : ExcludedMiddle} `{ua : Univalence} (f g : R -> R)
     (hf : forall x, continuity_pt f x) (hg : forall x, continuity_pt g x)
     : integral circle_measure (fun x => (f x + g x) / 2)
       = (integral circle_measure f + integral circle_measure g) / 2.
@@ -191,7 +201,7 @@ Section CircleMeasure.
     cring_paths.
   Qed.
 
-  Lemma circle_cos_cos (a b : R)
+  Lemma circle_cos_cos `{lem : ExcludedMiddle} `{ua : Univalence} (a b : R)
     : integral circle_measure (fun x => cos (a * x) * cos (b * x))
       = (integral circle_measure (fun x => cos ((a - b) * x))
          + integral circle_measure (fun x => cos ((a + b) * x))) / 2.
@@ -204,7 +214,7 @@ Section CircleMeasure.
     rewrite e1, e2. reflexivity.
   Qed.
 
-  Lemma circle_sin_sin (a b : R)
+  Lemma circle_sin_sin `{lem : ExcludedMiddle} `{ua : Univalence} (a b : R)
     : integral circle_measure (fun x => sin (a * x) * sin (b * x))
       = (integral circle_measure (fun x => cos ((a - b) * x))
          - integral circle_measure (fun x => cos ((a + b) * x))) / 2.
@@ -219,7 +229,7 @@ Section CircleMeasure.
     rewrite e1, e2. reflexivity.
   Qed.
 
-  Lemma circle_sin_cos (a b : R)
+  Lemma circle_sin_cos `{lem : ExcludedMiddle} `{ua : Univalence} (a b : R)
     : integral circle_measure (fun x => sin (a * x) * cos (b * x))
       = (integral circle_measure (fun x => sin ((a + b) * x))
          + integral circle_measure (fun x => sin ((a - b) * x))) / 2.
@@ -236,10 +246,11 @@ End CircleMeasure.
 
 (** * 4. Examples *)
 
-Example circle_set_at `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} (x : R)
+Example circle_set_at `{lem : ExcludedMiddle} `{ua : Univalence} `{HasTrChoice 0 nat} (x : R)
   : circle_set x = ico (- pi) pi x
   := idpath.
 
-Example circle_measure_at `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} (U : R -> HProp)
+Example circle_measure_at `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{HasTrChoice 0 nat} (U : R -> HProp)
   : circle_measure U = with_density lebesgue (rind circle_set) U
   := idpath.

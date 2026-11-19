@@ -38,17 +38,18 @@ Local Open Scope hierarchy_scope.
 
 Section CircleDense.
 
-  Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat}.
+  Context `{HasTrChoice 0 nat}.
 
   (** * 1. The circle's norm over Lebesgue measure *)
 
-  Lemma square_cut (A : R -> HProp) (h : R -> R) (x : R)
+  Lemma square_cut `{lem : ExcludedMiddle} `{ua : Univalence} (A : R -> HProp) (h : R -> R) (x : R)
     : (rind A x * h x) * (rind A x * h x) = (h x * h x) * rind A x.
   Proof.
     refine (_ @ ap (fun u => h x * h x * u) (rind_square A x)). cring_paths.
   Qed.
 
-  Lemma lp_norm_circle (h : R -> R) `{mh : !IsMeasurableMap h}
+  Lemma lp_norm_circle `{lem : ExcludedMiddle} `{ua : Univalence}
+      (h : R -> R) `{mh : !IsMeasurableMap h}
     : lp_norm circle_measure 2 h = lp_norm lebesgue 2 (fun x => rind circle_set x * h x).
   Proof.
     unfold lp_norm. apply (ap (fun u => power u (/ 2))).
@@ -59,7 +60,7 @@ Section CircleDense.
     apply ap, path_forall. intros x. exact (square_cut circle_set h x)^.
   Qed.
 
-  Lemma islp_cut (f : R -> R) `{!IsLp circle_measure 2 f}
+  Lemma islp_cut `{lem : ExcludedMiddle} `{ua : Univalence} (f : R -> R) `{!IsLp circle_measure 2 f}
     : IsLp lebesgue 2 (fun x => rind circle_set x * f x).
   Proof.
     pose proof (@lp_measurable _ _ _ _ circle_measure 2 f _) as mf.
@@ -73,7 +74,8 @@ Section CircleDense.
 
   (** * 2. Continuous periodic functions are dense *)
 
-  Theorem continuous_periodic_dense (f : R -> R) `{!IsLp circle_measure 2 f} (eps : R) (he : 0 < eps)
+  Theorem continuous_periodic_dense `{lem : ExcludedMiddle} `{ua : Univalence}
+      (f : R -> R) `{!IsLp circle_measure 2 f} (eps : R) (he : 0 < eps)
     : merely {G : R -> R & ((forall x, continuity_pt G x) * periodic G
         * (lp_norm circle_measure 2 (fun x => f x - G x) < eps))%type}.
   Proof.
@@ -126,7 +128,8 @@ Section CircleDense.
 
   (** * 3. A sup bound on the norm *)
 
-  Lemma lp_norm_circle_sup (h : R -> R) (hc : forall x, continuity_pt h x) (M : R) (hM0 : 0 ≤ M)
+  Lemma lp_norm_circle_sup `{lem : ExcludedMiddle} `{ua : Univalence}
+      (h : R -> R) (hc : forall x, continuity_pt h x) (M : R) (hM0 : 0 ≤ M)
     (hM : forall x, - pi ≤ x -> x ≤ pi -> Rabs (h x) ≤ M)
     : lp_norm circle_measure 2 h ≤ sqrt (2 * pi) * M.
   Proof.
@@ -145,7 +148,8 @@ Section CircleDense.
 
   (** * 4. Trigonometric polynomials are dense *)
 
-  Theorem trig_poly_dense (f : R -> R) `{!IsLp circle_measure 2 f} (eps : R) (he : 0 < eps)
+  Theorem trig_poly_dense `{lem : ExcludedMiddle} `{ua : Univalence}
+      (f : R -> R) `{!IsLp circle_measure 2 f} (eps : R) (he : 0 < eps)
     : merely {N : nat & {a : nat -> R &
         lp_norm circle_measure 2 (fun x => f x - trig_sum a N x) < eps}}.
   Proof.

@@ -31,16 +31,15 @@ Local Open Scope hierarchy_scope.
 
 Section TranslatePairing.
 
-  Context `{Univalence} `{ExcludedMiddle}.
-
   Local Notation en n := (/ INR (S n)).
 
   (** * 1. The pairing and its limit *)
 
-  Definition translate_corr (h : R -> R) (v : R) : R
+  Definition translate_corr `{lem : ExcludedMiddle} `{ua : Univalence} (h : R -> R) (v : R) : R
     := integral lebesgue (fun x => h x * h (x - v)).
 
-  Lemma corr_identity `{HasTrChoice 0 nat} (h : R -> R) `{!IsLp lebesgue 2 h} (v : R)
+  Lemma corr_identity `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{HasTrChoice 0 nat} (h : R -> R) `{!IsLp lebesgue 2 h} (v : R)
     : l2_inner lebesgue (fun x => h x - h (x - v)) (fun x => h x - h (x - v))
       = integral lebesgue (fun x => h x * h x) + integral lebesgue (fun x => h x * h x)
         - (translate_corr h v + translate_corr h v).
@@ -68,7 +67,8 @@ Section TranslatePairing.
     cbv beta in tr. rewrite tr. unfold translate_corr. cring_paths.
   Qed.
 
-  Lemma translate_corr_cv `{HasTrChoice 0 nat} (h : R -> R) `{!IsLp lebesgue 2 h} (u : R)
+  Lemma translate_corr_cv `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{HasTrChoice 0 nat} (h : R -> R) `{!IsLp lebesgue 2 h} (u : R)
     : Un_cv (fun n => translate_corr h (en n * u)) (integral lebesgue (fun x => h x * h x)).
   Proof.
     intros eps pe.
@@ -100,7 +100,8 @@ Section TranslatePairing.
     apply Rabs_def1; linarith.
   Qed.
 
-  Lemma translate_corr_bound `{HasTrChoice 0 nat} (h : R -> R) `{!IsLp lebesgue 2 h} (v : R)
+  Lemma translate_corr_bound `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{HasTrChoice 0 nat} (h : R -> R) `{!IsLp lebesgue 2 h} (v : R)
     : Rabs (translate_corr h v) ≤ integral lebesgue (fun x => h x * h x).
   Proof.
     pose proof (islp_translate 2 v h) as it.
@@ -133,7 +134,7 @@ Section TranslatePairing.
 
   (** * 2. Examples *)
 
-  Example translate_corr_at (h : R -> R) (v : R)
+  Example translate_corr_at `{lem : ExcludedMiddle} `{ua : Univalence} (h : R -> R) (v : R)
     : translate_corr h v = integral lebesgue (fun x => h x * h (x - v))
     := idpath.
 

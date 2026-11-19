@@ -33,16 +33,17 @@ Local Open Scope hierarchy_scope.
 
 Section GaussApprox.
 
-  Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat}.
+  Context `{HasTrChoice 0 nat}.
 
   Local Notation en n := (/ INR (S n)).
 
-  Local Lemma en_pos (n : nat) : 0 < en n.
+  Local Lemma en_pos `{lem : ExcludedMiddle} `{ua : Univalence} (n : nat) : 0 < en n.
   Proof. exact (Rinv_pos _ (INR_S_pos n)). Qed.
 
   (** * 1. The kernel against an integrable function *)
 
-  Lemma gauss_kernel_le (e x : R) (he : 0 < e) : gauss_kernel e x ≤ / e.
+  Lemma gauss_kernel_le `{lem : ExcludedMiddle} `{ua : Univalence}
+      (e x : R) (he : 0 < e) : gauss_kernel e x ≤ / e.
   Proof.
     pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ (Rinv_pos _ he))
                   (gaussian_le_1 (x / e))) as m.
@@ -50,7 +51,7 @@ Section GaussApprox.
     rewrite i1 in m. exact m.
   Qed.
 
-  Lemma measurable_kernel_at (e x : R) (he : 0 < e)
+  Lemma measurable_kernel_at `{lem : ExcludedMiddle} `{ua : Univalence} (e x : R) (he : 0 < e)
     : IsMeasurableMap (fun s => gauss_kernel e (x - s)).
   Proof.
     pose proof (measurable_gauss_kernel e he).
@@ -58,7 +59,8 @@ Section GaussApprox.
     exact (measurable_compose (fun s => x - s) (gauss_kernel e)).
   Qed.
 
-  Lemma integrable_mult_kernel (w : R -> R) `{!IsIntegrable lebesgue w} (e x : R) (he : 0 < e)
+  Lemma integrable_mult_kernel `{lem : ExcludedMiddle} `{ua : Univalence}
+      (w : R -> R) `{!IsIntegrable lebesgue w} (e x : R) (he : 0 < e)
     : IsIntegrable lebesgue (fun s => w s * gauss_kernel e (x - s)).
   Proof.
     pose proof (integrable_measurable lebesgue (f := w)) as mw.
@@ -76,7 +78,8 @@ Section GaussApprox.
 
   (** * 2. The limit at a continuity point *)
 
-  Lemma cv_abs_le (u v : nat -> R) (hb : forall n, Rabs (u n) ≤ v n) (hv : Un_cv v 0)
+  Lemma cv_abs_le `{lem : ExcludedMiddle} `{ua : Univalence}
+      (u v : nat -> R) (hb : forall n, Rabs (u n) ≤ v n) (hv : Un_cv v 0)
     : Un_cv u 0.
   Proof.
     intros eps pe. pose proof (hv eps pe) as t. strip_truncations. destruct t as [N t].
@@ -88,7 +91,7 @@ Section GaussApprox.
 
   (** A bounded [w] with limit [l] at [x]: its average against the rescaled Gaussian tends to
       [l]. *)
-  Lemma bounded_near_cv (w : R -> R) (x l C : R)
+  Lemma bounded_near_cv `{lem : ExcludedMiddle} `{ua : Univalence} (w : R -> R) (x l C : R)
     (mm : forall n, IsMeasurableMap (fun u => w (x - en n * u) * gaussian u))
     (hC : forall y, Rabs (w y) ≤ C)
     (hw : forall eps, 0 < eps
@@ -116,7 +119,8 @@ Section GaussApprox.
   Qed.
 
   (** The sheared integrand is integrable. *)
-  Lemma integrable_shift (w : R -> R) `{!IsIntegrable lebesgue w} (e x : R) (he : 0 < e)
+  Lemma integrable_shift `{lem : ExcludedMiddle} `{ua : Univalence}
+      (w : R -> R) `{!IsIntegrable lebesgue w} (e x : R) (he : 0 < e)
     : IsIntegrable lebesgue (fun u => w (x - e * u) * gaussian u).
   Proof.
     assert (n1 : (- 1 : R) <> 0).
@@ -138,7 +142,8 @@ Section GaussApprox.
     rewrite i1 in l. exact l.
   Qed.
 
-  Lemma bounded_near_smooth_cv (w : R -> R) `{!IsIntegrable lebesgue w} (x l C : R)
+  Lemma bounded_near_smooth_cv `{lem : ExcludedMiddle} `{ua : Univalence}
+      (w : R -> R) `{!IsIntegrable lebesgue w} (x l C : R)
     (hC : forall y, Rabs (w y) ≤ C)
     (hw : forall eps, 0 < eps
           -> merely {d : R & ((0 < d) * (forall y, Rdist y x < d -> Rdist (w y) l < eps))%type})
@@ -153,7 +158,8 @@ Section GaussApprox.
   Qed.
 
   (** An integrable [w] vanishing near [x] smooths to [0] there. *)
-  Lemma vanishing_near_cv (w : R -> R) `{!IsIntegrable lebesgue w} (x d : R) (pd : 0 < d)
+  Lemma vanishing_near_cv `{lem : ExcludedMiddle} `{ua : Univalence}
+      (w : R -> R) `{!IsIntegrable lebesgue w} (x d : R) (pd : 0 < d)
     (hz : forall s, Rabs (s - x) < d -> w s = 0)
     : Un_cv (fun n => integral lebesgue (fun s => w s * gauss_kernel (en n) (x - s))) 0.
   Proof.
@@ -186,7 +192,8 @@ Section GaussApprox.
   Qed.
 
   (** The smoothing of [h] at a continuity point. *)
-  Theorem gauss_smooth_cv_real (h : R -> R) `{!IsIntegrable lebesgue h} (x : R)
+  Theorem gauss_smooth_cv_real `{lem : ExcludedMiddle} `{ua : Univalence}
+      (h : R -> R) `{!IsIntegrable lebesgue h} (x : R)
     (hc : continuity_pt h x)
     : Un_cv (fun n => integral lebesgue (fun s => h s * gauss_kernel (en n) (x - s))) (h x).
   Proof.

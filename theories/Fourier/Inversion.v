@@ -35,13 +35,14 @@ Local Open Scope hierarchy_scope.
 
 Section Inversion.
 
-  Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat}.
+  Context `{HasTrChoice 0 nat}.
 
   Local Notation en n := (/ INR (S n)).
 
   (** * 1. The damping factor *)
 
-  Lemma gaussian_damp_cv (t : R) : Un_cv (fun n => gaussian (en n * t)) 1.
+  Lemma gaussian_damp_cv `{lem : ExcludedMiddle} `{ua : Univalence}
+      (t : R) : Un_cv (fun n => gaussian (en n * t)) 1.
   Proof.
     pose proof (CV_mult _ _ _ _ Un_cv_inv_INR (Un_cv_const t)) as y.
     pose proof (CV_mult _ _ _ _ y y) as yy.
@@ -56,7 +57,8 @@ Section Inversion.
   (** * 2. The two limits *)
 
   (** Damping an integrable function changes its integral little. *)
-  Lemma damped_cv (k : R -> R) `{!IsIntegrable lebesgue k}
+  Lemma damped_cv `{lem : ExcludedMiddle} `{ua : Univalence}
+      (k : R -> R) `{!IsIntegrable lebesgue k}
     : Un_cv (fun n => integral lebesgue (fun t => k t * gaussian (en n * t)))
         (integral lebesgue k).
   Proof.
@@ -81,7 +83,8 @@ Section Inversion.
   Qed.
 
   (** The inverse transform's integrand is integrable. *)
-  Global Instance cintegrable_inverse_integrand (g : R -> C) `{!IsCIntegrable lebesgue g} (x : R)
+  Global Instance cintegrable_inverse_integrand `{lem : ExcludedMiddle} `{ua : Univalence}
+      (g : R -> C) `{!IsCIntegrable lebesgue g} (x : R)
     : IsCIntegrable lebesgue (fun t => g t * Cconj (fourier_char t x)).
   Proof.
     pose proof (cintegrable_mult_bounded lebesgue g (fourier_char (- x)) 1
@@ -96,15 +99,17 @@ Section Inversion.
 
   (** The smoothing of each part of [f] tends to that part of the inverse transform, at every
       [x]. *)
-  Lemma smooth_cv_inverse_re (f : R -> C) `{!IsCIntegrable lebesgue f}
+  Lemma smooth_cv_inverse_re `{lem : ExcludedMiddle} `{ua : Univalence}
+      (f : R -> C) `{!IsCIntegrable lebesgue f}
     `{!IsCIntegrable lebesgue (fourier_transform f)} (x : R)
     : Un_cv (fun n => integral lebesgue (fun s => Re (f s) * gauss_kernel (en n) (x - s)))
         (Re (Cintegral lebesgue (fun t => fourier_transform f t * Cconj (fourier_char t x)))).
   Proof.
     pose (k := fun t => fourier_transform f t * Cconj (fourier_char t x)).
     assert (ik : IsCIntegrable lebesgue k) by exact (cintegrable_inverse_integrand _ x).
-    refine (transport (fun u => Un_cv u _) (path_forall _ _ (fun n => _))
-              (damped_cv (fun t => Re (k t)))).
+    pose proof (damped_cv (fun t => Re (k t))) as h.
+    refine (transport (fun u => Un_cv u _) _ h).
+    apply path_forall; intros n.
     refine (_ @ ap Re (fourier_gauss_damped f (en n) x (Rinv_pos _ (INR_S_pos n)))
             @ gauss_smooth_re f (en n) x).
     unfold Cintegral. cbn [Re]. apply ap, path_forall. intros t. unfold k.
@@ -114,15 +119,17 @@ Section Inversion.
     rewrite e. exact (Re_mult_real_r _ _)^.
   Qed.
 
-  Lemma smooth_cv_inverse_im (f : R -> C) `{!IsCIntegrable lebesgue f}
+  Lemma smooth_cv_inverse_im `{lem : ExcludedMiddle} `{ua : Univalence}
+      (f : R -> C) `{!IsCIntegrable lebesgue f}
     `{!IsCIntegrable lebesgue (fourier_transform f)} (x : R)
     : Un_cv (fun n => integral lebesgue (fun s => Im (f s) * gauss_kernel (en n) (x - s)))
         (Im (Cintegral lebesgue (fun t => fourier_transform f t * Cconj (fourier_char t x)))).
   Proof.
     pose (k := fun t => fourier_transform f t * Cconj (fourier_char t x)).
     assert (ik : IsCIntegrable lebesgue k) by exact (cintegrable_inverse_integrand _ x).
-    refine (transport (fun u => Un_cv u _) (path_forall _ _ (fun n => _))
-              (damped_cv (fun t => Im (k t)))).
+    pose proof (damped_cv (fun t => Im (k t))) as h.
+    refine (transport (fun u => Un_cv u _) _ h).
+    apply path_forall; intros n.
     refine (_ @ ap Im (fourier_gauss_damped f (en n) x (Rinv_pos _ (INR_S_pos n)))
             @ gauss_smooth_im f (en n) x).
     unfold Cintegral. cbn [Im]. apply ap, path_forall. intros t. unfold k.
@@ -132,7 +139,8 @@ Section Inversion.
     rewrite e. exact (Im_mult_real_r _ _)^.
   Qed.
 
-  Theorem fourier_inversion_at (f : R -> C) `{!IsCIntegrable lebesgue f}
+  Theorem fourier_inversion_at `{lem : ExcludedMiddle} `{ua : Univalence}
+      (f : R -> C) `{!IsCIntegrable lebesgue f}
     `{!IsCIntegrable lebesgue (fourier_transform f)} (x : R)
     (hc : prod (continuity_pt (fun y => Re (f y)) x) (continuity_pt (fun y => Im (f y)) x))
     : f x = Cintegral lebesgue (fun t => fourier_transform f t * Cconj (fourier_char t x)).

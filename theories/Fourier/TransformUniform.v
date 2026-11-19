@@ -32,15 +32,17 @@ Local Open Scope hierarchy_scope.
 
 Section TransformUniform.
 
-  Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat}.
+  Context `{HasTrChoice 0 nat}.
 
   (** * 1. Windows *)
 
-  Global Instance integrable_window (g : R -> R) `{!IsIntegrable lebesgue g} (a c : R)
+  Global Instance integrable_window `{lem : ExcludedMiddle} `{ua : Univalence}
+      (g : R -> R) `{!IsIntegrable lebesgue g} (a c : R)
     : IsIntegrable lebesgue (fun x => g x * rind (ico a c) x)
     := integrable_mult_rind lebesgue g (ico a c) (measurable_ico a c).
 
-  Lemma integral_window_cv (g : R -> R) `{!IsIntegrable lebesgue g}
+  Lemma integral_window_cv `{lem : ExcludedMiddle} `{ua : Univalence}
+      (g : R -> R) `{!IsIntegrable lebesgue g}
     : Un_cv (fun n => integral lebesgue (fun x => g x * rind (ico (- INR n) (INR n)) x))
         (integral lebesgue g).
   Proof.
@@ -69,7 +71,7 @@ Section TransformUniform.
 
   (** * 2. Differences of characters *)
 
-  Lemma Cmod_char_diff_two (s t x : R)
+  Lemma Cmod_char_diff_two `{lem : ExcludedMiddle} `{ua : Univalence} (s t x : R)
     : Cmod (fourier_char s x - fourier_char t x) ≤ 2.
   Proof.
     pose proof (Cmod_triangle (fourier_char s x) (- fourier_char t x)) as q.
@@ -78,7 +80,7 @@ Section TransformUniform.
     pose proof Rlt_0_1. linarith.
   Qed.
 
-  Lemma Cmod_char_diff_scale (s t x : R)
+  Lemma Cmod_char_diff_scale `{lem : ExcludedMiddle} `{ua : Univalence} (s t x : R)
     : Cmod (fourier_char s x - fourier_char t x) ≤ 4 * pi * (Rabs (s - t) * Rabs x).
   Proof.
     pose (a := 2 * pi * (s * x)).
@@ -105,7 +107,8 @@ Section TransformUniform.
   (** * 3. Uniform continuity *)
 
   (** The pointwise bound: inside the window by the scale, outside it by [2]. *)
-  Local Lemma char_diff_window (s t M x : R) (hM : 0 ≤ M) (z : C)
+  Local Lemma char_diff_window `{lem : ExcludedMiddle} `{ua : Univalence}
+      (s t M x : R) (hM : 0 ≤ M) (z : C)
     : Cmod (z * (fourier_char s x - fourier_char t x))
       ≤ 2 * (Cmod z - Cmod z * rind (ico (- M) M) x)
         + 4 * pi * (Rabs (s - t) * M) * Cmod z.
@@ -139,7 +142,8 @@ Section TransformUniform.
     - exact (Rabs_le _ _ lo (Rlt_le_incl _ _ hi)).
   Qed.
 
-  Theorem fourier_transform_uniform (f : R -> C) `{!IsCIntegrable lebesgue f} (eps : R)
+  Theorem fourier_transform_uniform `{lem : ExcludedMiddle} `{ua : Univalence}
+      (f : R -> C) `{!IsCIntegrable lebesgue f} (eps : R)
     (he : 0 < eps)
     : merely {d : R & prod (0 < d) (forall s t, Rabs (s - t) < d
         -> Cmod (fourier_transform f s - fourier_transform f t) < eps)}.

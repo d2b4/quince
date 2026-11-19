@@ -18,7 +18,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics ExcludedMiddle Spaces.Nat.Core.
+From HoTT Require Import Basics Types ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Positivity Order Inequalities
   Archimedean.
@@ -29,11 +29,10 @@ Local Open Scope hierarchy_scope.
 
 Section TrigIntegrals.
 
-  Context `{ExcludedMiddle}.
-
   (** * 1. Period and multiples of pi *)
 
-  Lemma sin_cos_add_pi (x : R) : (sin (x + pi) = - sin x) * (cos (x + pi) = - cos x).
+  Lemma sin_cos_add_pi `{lem : ExcludedMiddle} `{ua : Univalence}
+      (x : R) : (sin (x + pi) = - sin x) * (cos (x + pi) = - cos x).
   Proof.
     pose proof (sin_cos_plus x pi) as [hs hc].
     rewrite sin_pi, cos_pi in hs, hc.
@@ -42,7 +41,8 @@ Section TrigIntegrals.
     - rewrite hc. cring_paths.
   Qed.
 
-  Lemma sin_cos_two_pi (x : R) : (sin (x + 2 * pi) = sin x) * (cos (x + 2 * pi) = cos x).
+  Lemma sin_cos_two_pi `{lem : ExcludedMiddle} `{ua : Univalence}
+      (x : R) : (sin (x + 2 * pi) = sin x) * (cos (x + 2 * pi) = cos x).
   Proof.
     assert (p : x + 2 * pi = (x + pi) + pi) by cring_paths.
     rewrite p.
@@ -51,7 +51,7 @@ Section TrigIntegrals.
     - rewrite (snd (sin_cos_add_pi _)), (snd (sin_cos_add_pi _)). cring_paths.
   Qed.
 
-  Lemma sin_INR_pi (k : nat) : sin (INR k * pi) = 0.
+  Lemma sin_INR_pi `{lem : ExcludedMiddle} `{ua : Univalence} (k : nat) : sin (INR k * pi) = 0.
   Proof.
     induction k as [| k IH].
     - assert (p : INR 0%nat * pi = 0) by (cbn; cring_paths).
@@ -62,21 +62,24 @@ Section TrigIntegrals.
 
   (** * 2. Products as sums *)
 
-  Lemma cos_cos_product (a b : R) : cos a * cos b = (cos (a - b) + cos (a + b)) / 2.
+  Lemma cos_cos_product `{lem : ExcludedMiddle} `{ua : Univalence}
+      (a b : R) : cos a * cos b = (cos (a - b) + cos (a + b)) / 2.
   Proof.
     rewrite (snd (sin_cos_plus a (- b))), (snd (sin_cos_plus a b)),
       (fst (sin_cos_neg b)), (snd (sin_cos_neg b)).
     cfield_paths. repeat split; positivity.
   Qed.
 
-  Lemma sin_sin_product (a b : R) : sin a * sin b = (cos (a - b) - cos (a + b)) / 2.
+  Lemma sin_sin_product `{lem : ExcludedMiddle} `{ua : Univalence}
+      (a b : R) : sin a * sin b = (cos (a - b) - cos (a + b)) / 2.
   Proof.
     rewrite (snd (sin_cos_plus a (- b))), (snd (sin_cos_plus a b)),
       (fst (sin_cos_neg b)), (snd (sin_cos_neg b)).
     cfield_paths. repeat split; positivity.
   Qed.
 
-  Lemma sin_cos_product (a b : R) : sin a * cos b = (sin (a + b) + sin (a - b)) / 2.
+  Lemma sin_cos_product `{lem : ExcludedMiddle} `{ua : Univalence}
+      (a b : R) : sin a * cos b = (sin (a + b) + sin (a - b)) / 2.
   Proof.
     rewrite (fst (sin_cos_plus a b)), (fst (sin_cos_plus a (- b))),
       (fst (sin_cos_neg b)), (snd (sin_cos_neg b)).
@@ -85,19 +88,21 @@ Section TrigIntegrals.
 
   (** * 3. The integrals over a period *)
 
-  Local Lemma derivable_scale (K x : R) : derivable_pt_lim (fun y => K * y) x K.
+  Local Lemma derivable_scale `{lem : ExcludedMiddle} `{ua : Univalence}
+      (K x : R) : derivable_pt_lim (fun y => K * y) x K.
   Proof.
     refine (transport (derivable_pt_lim _ x) _ (derivable_pt_lim_scal K idmap x 1 (derivable_pt_lim_id x))).
     cring_paths.
   Qed.
 
-  Local Lemma K_pos (k : nat) : 0 < INR k.+1.
+  Local Lemma K_pos `{lem : ExcludedMiddle} `{ua : Univalence} (k : nat) : 0 < INR k.+1.
   Proof. exact (INR_lt 0 k.+1 (leq_succ (leq_zero_l k))). Qed.
 
-  Local Lemma K_inv (k : nat) (a : R) : / INR k.+1 * (a * INR k.+1) = a.
+  Local Lemma K_inv `{lem : ExcludedMiddle} `{ua : Univalence}
+      (k : nat) (a : R) : / INR k.+1 * (a * INR k.+1) = a.
   Proof. cfield_paths. repeat split; positivity. Qed.
 
-  Lemma RiemannInt_cos_freq (k : nat)
+  Lemma RiemannInt_cos_freq `{lem : ExcludedMiddle} `{ua : Univalence} (k : nat)
     (pr : Riemann_integrable (fun x => cos (INR k.+1 * x)) (- pi) pi)
     : RiemannInt _ (- pi) pi pr = 0.
   Proof.
@@ -110,7 +115,7 @@ Section TrigIntegrals.
       rewrite p, (fst (sin_cos_neg _)), sin_INR_pi. cring_paths.
   Qed.
 
-  Lemma RiemannInt_sin_freq (k : nat)
+  Lemma RiemannInt_sin_freq `{lem : ExcludedMiddle} `{ua : Univalence} (k : nat)
     (pr : Riemann_integrable (fun x => sin (INR k * x)) (- pi) pi)
     : RiemannInt _ (- pi) pi pr = 0.
   Proof.

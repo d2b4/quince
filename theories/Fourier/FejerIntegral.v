@@ -35,9 +35,10 @@ Local Open Scope hierarchy_scope.
 
 Section Integrals.
 
-  Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat}.
+  Context `{HasTrChoice 0 nat}.
 
-  Lemma circle_sum_range (f : nat -> R -> R) (h : forall k x, continuity_pt (f k) x) (n : nat)
+  Lemma circle_sum_range `{lem : ExcludedMiddle} `{ua : Univalence}
+      (f : nat -> R -> R) (h : forall k x, continuity_pt (f k) x) (n : nat)
     : integral circle_measure (fun x => sum_range (fun k => f k x) n)
       = sum_range (fun k => integral circle_measure (f k)) n.
   Proof.
@@ -50,7 +51,8 @@ Section Integrals.
       exact (integral_plus circle_measure (fun x => sum_range (fun k => f k x) n) (f n)).
   Qed.
 
-  Theorem dirichlet_integral (N : nat) : integral circle_measure (dirichlet N) = 1.
+  Theorem dirichlet_integral `{lem : ExcludedMiddle} `{ua : Univalence}
+      (N : nat) : integral circle_measure (dirichlet N) = 1.
   Proof.
     pose proof pi_pos. pose proof Rlt_0_2.
     pose (u := fun x => sum_range (fun k => cos (INR (S k) * x)) N).
@@ -70,7 +72,8 @@ Section Integrals.
     rewrite (sum_range_zeros _ _ (fun k _ => circle_cos_S k)). cfield_lra.
   Qed.
 
-  Theorem fejer_integral (N : nat) : integral circle_measure (fejer_kernel N) = 1.
+  Theorem fejer_integral `{lem : ExcludedMiddle} `{ua : Univalence}
+      (N : nat) : integral circle_measure (fejer_kernel N) = 1.
   Proof.
     pose proof (INR_S_pos N).
     pose proof (measurable_of_continuity_pt
@@ -86,7 +89,7 @@ Section Integrals.
     cfield_lra.
   Qed.
 
-  Corollary fejer_integral_riemann (N : nat)
+  Corollary fejer_integral_riemann `{lem : ExcludedMiddle} `{ua : Univalence} (N : nat)
     (pr : Riemann_integrable (fejer_kernel N) (- pi) pi)
     : RiemannInt (fejer_kernel N) (- pi) pi pr = 1.
   Proof.
@@ -99,16 +102,15 @@ End Integrals.
 
 Section Tail.
 
-  Context `{ExcludedMiddle}.
-
-  Lemma cos_Rabs (x : R) : cos (Rabs x) = cos x.
+  Lemma cos_Rabs `{lem : ExcludedMiddle} `{ua : Univalence} (x : R) : cos (Rabs x) = cos x.
   Proof.
     destruct (Rle_lt_dec 0 x) as [l | l].
     - rewrite (Rabs_pos_eq _ l). reflexivity.
     - rewrite (Rabs_left _ l). exact (snd (sin_cos_neg _)).
   Qed.
 
-  Lemma sin_half_square_bound (d x : R) (hd : 0 < d) (h1 : d ≤ Rabs x) (h2 : Rabs x ≤ pi)
+  Lemma sin_half_square_bound `{lem : ExcludedMiddle} `{ua : Univalence}
+      (d x : R) (hd : 0 < d) (h1 : d ≤ Rabs x) (h2 : Rabs x ≤ pi)
     : (0 < sin (d / 2) * sin (d / 2))
       * (sin (d / 2) * sin (d / 2) ≤ sin (x / 2) * sin (x / 2)).
   Proof.
@@ -123,12 +125,13 @@ Section Tail.
     split; linarith.
   Qed.
 
-  Lemma sin_square_le_one (y : R) : sin y * sin y ≤ 1.
+  Lemma sin_square_le_one `{lem : ExcludedMiddle} `{ua : Univalence} (y : R) : sin y * sin y ≤ 1.
   Proof.
     pose proof (sin2_cos2 y) as e. pose proof (square_nonneg (cos y)). linarith.
   Qed.
 
-  Theorem fejer_tail (N : nat) (d x : R) (hd : 0 < d) (h1 : d ≤ Rabs x) (h2 : Rabs x ≤ pi)
+  Theorem fejer_tail `{lem : ExcludedMiddle} `{ua : Univalence}
+      (N : nat) (d x : R) (hd : 0 < d) (h1 : d ≤ Rabs x) (h2 : Rabs x ≤ pi)
     : fejer_kernel N x ≤ / (2 * pi * INR (S N) * (sin (d / 2) * sin (d / 2))).
   Proof.
     pose proof pi_pos as hp. pose proof Rlt_0_2. pose proof (INR_S_pos N) as hM.

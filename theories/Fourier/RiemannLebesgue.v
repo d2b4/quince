@@ -44,15 +44,17 @@ Local Open Scope hierarchy_scope.
 
 Section RiemannLebesgue.
 
-  Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat}.
+  Context `{HasTrChoice 0 nat}.
 
   (** * 1. The coefficients *)
 
-  Definition fourier_coef (f : R -> R) (n : nat) : R := l2_inner circle_measure f (trig n).
+  Definition fourier_coef `{lem : ExcludedMiddle} `{ua : Univalence}
+      (f : R -> R) (n : nat) : R := l2_inner circle_measure f (trig n).
 
   (** * 2. Bessel's inequality *)
 
-  Theorem bessel_trig (f : R -> R) `{!IsLp circle_measure 2 f} (n : nat)
+  Theorem bessel_trig `{lem : ExcludedMiddle} `{ua : Univalence}
+      (f : R -> R) `{!IsLp circle_measure 2 f} (n : nat)
     : sum_range (fun k => fourier_coef f k * fourier_coef f k) n ≤ l2_inner circle_measure f f.
   Proof.
     exact (bessel (l2_qinner circle_measure) trig_class trig_class_orthonormal
@@ -61,7 +63,8 @@ Section RiemannLebesgue.
 
   (** * 3. Coefficients of [L²] functions tend to [0] *)
 
-  Theorem fourier_coef_square_summable (f : R -> R) `{!IsLp circle_measure 2 f}
+  Theorem fourier_coef_square_summable `{lem : ExcludedMiddle} `{ua : Univalence}
+      (f : R -> R) `{!IsLp circle_measure 2 f}
     : {s : R & prod (infinite_sum (fun k => fourier_coef f k * fourier_coef f k) s)
                     (s ≤ l2_inner circle_measure f f)}.
   Proof.
@@ -77,7 +80,8 @@ Section RiemannLebesgue.
     exact (Un_cv_le_const _ _ _ hs (fun n => bessel_trig f (S n))).
   Qed.
 
-  Theorem riemann_lebesgue_l2 (f : R -> R) `{!IsLp circle_measure 2 f}
+  Theorem riemann_lebesgue_l2 `{lem : ExcludedMiddle} `{ua : Univalence}
+      (f : R -> R) `{!IsLp circle_measure 2 f}
     : Un_cv (fourier_coef f) 0.
   Proof.
     destruct (fourier_coef_square_summable f) as [s [hs _]].
@@ -92,14 +96,16 @@ Section RiemannLebesgue.
 
   (** * 4. The bound by the [L¹] norm *)
 
-  Local Lemma trig_mult_bound (f : R -> R) (n : nat) (x : R)
+  Local Lemma trig_mult_bound `{lem : ExcludedMiddle} `{ua : Univalence}
+      (f : R -> R) (n : nat) (x : R)
     : Rabs (f x * trig n x) ≤ / sqrt pi * Rabs (f x).
   Proof.
     rewrite Rabs_mult, (Rmult_comm (/ sqrt pi)).
     exact (Rmult_le_compat_l _ _ _ (Rabs_pos _) (trig_bound n x)).
   Qed.
 
-  Global Instance integrable_mult_trig (f : R -> R) `{!IsIntegrable circle_measure f} (n : nat)
+  Global Instance integrable_mult_trig `{lem : ExcludedMiddle} `{ua : Univalence}
+      (f : R -> R) `{!IsIntegrable circle_measure f} (n : nat)
     : IsIntegrable circle_measure (fun x => f x * trig n x).
   Proof.
     refine (integrable_dominated circle_measure _ (fun x => Rabs (/ sqrt pi * Rabs (f x))) _).
@@ -107,7 +113,8 @@ Section RiemannLebesgue.
     exact (Rle_trans _ _ _ (trig_mult_bound f n x) (Rle_abs _)).
   Qed.
 
-  Lemma fourier_coef_l1_bound (f : R -> R) `{!IsIntegrable circle_measure f} (n : nat)
+  Lemma fourier_coef_l1_bound `{lem : ExcludedMiddle} `{ua : Univalence}
+      (f : R -> R) `{!IsIntegrable circle_measure f} (n : nat)
     : Rabs (fourier_coef f n) ≤ / sqrt pi * integral circle_measure (fun x => Rabs (f x)).
   Proof.
     unfold fourier_coef. rewrite l2_inner_at.
@@ -117,7 +124,8 @@ Section RiemannLebesgue.
     intros x. exact (trig_mult_bound f n x).
   Qed.
 
-  Lemma fourier_coef_minus (f g : R -> R) `{!IsIntegrable circle_measure f}
+  Lemma fourier_coef_minus `{lem : ExcludedMiddle} `{ua : Univalence}
+      (f g : R -> R) `{!IsIntegrable circle_measure f}
     `{!IsIntegrable circle_measure g} (n : nat)
     : fourier_coef (fun x => g x - f x) n = fourier_coef g n - fourier_coef f n.
   Proof.
@@ -130,7 +138,8 @@ Section RiemannLebesgue.
 
   (** * 5. The Riemann–Lebesgue lemma *)
 
-  Theorem riemann_lebesgue (f : R -> R) `{!IsIntegrable circle_measure f}
+  Theorem riemann_lebesgue `{lem : ExcludedMiddle} `{ua : Univalence}
+      (f : R -> R) `{!IsIntegrable circle_measure f}
     : Un_cv (fourier_coef f) 0.
   Proof.
     intros eps he.
@@ -167,11 +176,12 @@ End RiemannLebesgue.
 
 (** * 6. Examples *)
 
-Example fourier_coef_at `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} (f : R -> R) (n : nat)
+Example fourier_coef_at `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{HasTrChoice 0 nat} (f : R -> R) (n : nat)
   : fourier_coef f n = integral circle_measure (fun x => f x * trig n x)
   := l2_inner_at circle_measure f (trig n).
 
-Example fourier_coef_trig `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} (n : nat)
+Example fourier_coef_trig `{lem : ExcludedMiddle} `{ua : Univalence} `{HasTrChoice 0 nat} (n : nat)
   : fourier_coef (trig n) n = 1.
 Proof.
   unfold fourier_coef. rewrite trig_orthonormal.

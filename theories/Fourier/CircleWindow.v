@@ -31,26 +31,29 @@ Local Open Scope hierarchy_scope.
 
 Section CircleWindow.
 
-  Context `{Univalence} `{ExcludedMiddle}.
-
   (** * 1. Intervals *)
 
-  Lemma rind_ico_in (a c t : R) (l : a ≤ t) (u : t < c) : rind (ico a c) t = 1.
+  Lemma rind_ico_in `{lem : ExcludedMiddle} `{ua : Univalence}
+      (a c t : R) (l : a ≤ t) (u : t < c) : rind (ico a c) t = 1.
   Proof. exact (rind_in _ _ (l, u)). Qed.
 
-  Lemma rind_ico_lt (a c t : R) (h : t < a) : rind (ico a c) t = 0.
+  Lemma rind_ico_lt `{lem : ExcludedMiddle} `{ua : Univalence}
+      (a c t : R) (h : t < a) : rind (ico a c) t = 0.
   Proof. apply rind_out. intros [l _]. exact (Rlt_not_le _ _ h l). Qed.
 
-  Lemma rind_ico_ge (a c t : R) (h : c ≤ t) : rind (ico a c) t = 0.
+  Lemma rind_ico_ge `{lem : ExcludedMiddle} `{ua : Univalence}
+      (a c t : R) (h : c ≤ t) : rind (ico a c) t = 0.
   Proof. apply rind_out. intros [_ u]. exact (Rlt_not_le _ _ u h). Qed.
 
-  Definition ae_ne_point `{HasTrChoice 0 nat} (u : R) : ae lebesgue (fun t => t <> u)
+  Definition ae_ne_point `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{HasTrChoice 0 nat} (u : R) : ae lebesgue (fun t => t <> u)
     := Build_ae lebesgue (point u) (measurable_point u) (lebesgue_point u) (fun _ n e => n e).
 
   (** * 2. Windows of length 2π *)
 
   (** [[a, a + 2π)] is [[a, π)] and a translate of [[-π, a)]. *)
-  Lemma window_split (g : R -> R) (hp : periodic g) (a : R) (l : - pi ≤ a) (u : a ≤ pi) (t : R)
+  Lemma window_split `{lem : ExcludedMiddle} `{ua : Univalence}
+      (g : R -> R) (hp : periodic g) (a : R) (l : - pi ≤ a) (u : a ≤ pi) (t : R)
     : g t * rind (ico a (a + 2 * pi)) t
       = g t * rind circle_set t * rind (ico a pi) t
         + g (t - 2 * pi) * rind circle_set (t - 2 * pi) * rind (ico (- pi) a) (t - 2 * pi).
@@ -76,7 +79,8 @@ Section CircleWindow.
         (rind_ico_lt (- pi) pi (t - 2 * pi) ltac:(linarith)). cring_paths.
   Qed.
 
-  Lemma circle_split (G : R -> R) (hG : forall t, rind circle_set t = 0 -> G t = 0) (a t : R)
+  Lemma circle_split `{lem : ExcludedMiddle} `{ua : Univalence}
+      (G : R -> R) (hG : forall t, rind circle_set t = 0 -> G t = 0) (a t : R)
     (l : - pi ≤ a) (u : a ≤ pi)
     : G t = G t * rind (ico a pi) t + G t * rind (ico (- pi) a) t.
   Proof.
@@ -89,11 +93,13 @@ Section CircleWindow.
       + rewrite (hG t (rind_ico_lt (- pi) pi t t0)). cring_paths.
   Qed.
 
-  Local Lemma circle_part_zero (g : R -> R) (t : R) (h : rind circle_set t = 0)
+  Local Lemma circle_part_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+      (g : R -> R) (t : R) (h : rind circle_set t = 0)
     : g t * rind circle_set t = 0.
   Proof. rewrite h. cring_paths. Qed.
 
-  Lemma integrable_circle_window `{HasTrChoice 0 nat} (g : R -> R) `{!IsIntegrable circle_measure g} (hp : periodic g)
+  Lemma integrable_circle_window `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{HasTrChoice 0 nat} (g : R -> R) `{!IsIntegrable circle_measure g} (hp : periodic g)
     (a : R) (l : - pi ≤ a) (u : a ≤ pi)
     : IsIntegrable lebesgue (fun t => g t * rind (ico a (a + 2 * pi)) t).
   Proof.
@@ -108,7 +114,8 @@ Section CircleWindow.
              (fun t => G (t - 2 * pi) * rind (ico (- pi) a) (t - 2 * pi))).
   Qed.
 
-  Lemma integral_circle_window `{HasTrChoice 0 nat} (g : R -> R) `{!IsIntegrable circle_measure g} (hp : periodic g)
+  Lemma integral_circle_window `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{HasTrChoice 0 nat} (g : R -> R) `{!IsIntegrable circle_measure g} (hp : periodic g)
     (a : R) (l : - pi ≤ a) (u : a ≤ pi)
     : integral lebesgue (fun t => g t * rind (ico a (a + 2 * pi)) t)
       = integral circle_measure g.
@@ -134,7 +141,8 @@ Section CircleWindow.
   (** * 3. Change at a point *)
 
   (** The circle holds one point where [sin (t / 2)] vanishes, and it is null. *)
-  Lemma circle_integral_away `{HasTrChoice 0 nat} (F G : R -> R) `{!IsMeasurableMap F} `{!IsMeasurableMap G}
+  Lemma circle_integral_away `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{HasTrChoice 0 nat} (F G : R -> R) `{!IsMeasurableMap F} `{!IsMeasurableMap G}
     (h : forall t, t <> 0 -> - pi ≤ t -> t < pi -> F t = G t)
     : integral circle_measure F = integral circle_measure G.
   Proof.
@@ -155,9 +163,7 @@ End CircleWindow.
 
 Section Examples.
 
-  Context `{ExcludedMiddle}.
-
-  Example rind_ico_at_lo : rind (ico 0 1) 0 = 1.
+  Example rind_ico_at_lo `{lem : ExcludedMiddle} `{ua : Univalence} : rind (ico 0 1) 0 = 1.
   Proof. exact (rind_ico_in 0 1 0 (Rle_refl _) Rlt_0_1). Qed.
 
 End Examples.

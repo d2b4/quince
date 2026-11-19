@@ -34,32 +34,37 @@ Local Open Scope hierarchy_scope.
 
 Section SquareWave.
 
-  Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat}.
+  Context `{HasTrChoice 0 nat}.
 
   (** * 1. The square wave *)
 
-  Definition square_wave (t : R) : R := real_sign (sin t).
+  Definition square_wave `{lem : ExcludedMiddle} `{ua : Univalence}
+      (t : R) : R := real_sign (sin t).
 
-  Global Instance measurable_square_wave : IsMeasurableMap square_wave.
+  Global Instance measurable_square_wave `{lem : ExcludedMiddle} `{ua : Univalence}
+      : IsMeasurableMap square_wave.
   Proof.
     pose proof (measurable_of_continuity_pt sin continuity_pt_sin).
     exact (measurable_compose sin real_sign).
   Qed.
 
-  Lemma square_wave_periodic : periodic square_wave.
+  Lemma square_wave_periodic `{lem : ExcludedMiddle} `{ua : Univalence} : periodic square_wave.
   Proof.
     intros t. exact (ap real_sign (fst (sin_cos_two_pi t))).
   Qed.
 
-  Lemma square_wave_odd (t : R) : square_wave (- t) = - square_wave t.
+  Lemma square_wave_odd `{lem : ExcludedMiddle} `{ua : Univalence}
+      (t : R) : square_wave (- t) = - square_wave t.
   Proof.
     unfold square_wave. rewrite (fst (sin_cos_neg t)). exact (real_sign_opp _).
   Qed.
 
-  Lemma square_wave_abs (t : R) : Rabs (square_wave t) ≤ 1.
+  Lemma square_wave_abs `{lem : ExcludedMiddle} `{ua : Univalence}
+      (t : R) : Rabs (square_wave t) ≤ 1.
   Proof. exact (real_sign_abs _). Qed.
 
-  Global Instance integrable_square_wave : IsIntegrable circle_measure square_wave.
+  Global Instance integrable_square_wave `{lem : ExcludedMiddle} `{ua : Univalence}
+      : IsIntegrable circle_measure square_wave.
   Proof.
     pose proof (integrable_circle_continuous (fun _ => 1) (continuity_pt_const 1)).
     refine (integrable_dominated circle_measure _ (fun _ => 1) _).
@@ -68,14 +73,15 @@ Section SquareWave.
 
   (** * 2. Against the Dirichlet kernel *)
 
-  Lemma dirichlet_square_integrable (N : nat)
+  Lemma dirichlet_square_integrable `{lem : ExcludedMiddle} `{ua : Univalence} (N : nat)
     : IsIntegrable circle_measure (fun t => dirichlet N t * square_wave t).
   Proof.
     exact (integrable_circle_kernel (dirichlet N) (continuity_pt_dirichlet N)
              (dirichlet_periodic N) square_wave).
   Qed.
 
-  Local Lemma sin_pos_half_period (t : R) (h0 : 0 < t) (h1 : t < pi) : 0 < sin t.
+  Local Lemma sin_pos_half_period `{lem : ExcludedMiddle} `{ua : Univalence}
+      (t : R) (h0 : 0 < t) (h1 : t < pi) : 0 < sin t.
   Proof.
     pose proof (snd pi_bounds) as pu. pose proof Rlt_0_2.
     assert (e : t = t / 2 + t / 2) by cfield_lra.
@@ -88,10 +94,12 @@ Section SquareWave.
     rewrite e2. exact (Rmult_lt_0_compat _ _ Rlt_0_2 m).
   Qed.
 
-  Lemma square_wave_pos (t : R) (h0 : 0 < t) (h1 : t < pi) : square_wave t = 1.
+  Lemma square_wave_pos `{lem : ExcludedMiddle} `{ua : Univalence}
+      (t : R) (h0 : 0 < t) (h1 : t < pi) : square_wave t = 1.
   Proof. exact (real_sign_pos _ (sin_pos_half_period t h0 h1)). Qed.
 
-  Lemma square_wave_neg (t : R) (h0 : - pi < t) (h1 : t < 0) : square_wave t = - (1).
+  Lemma square_wave_neg `{lem : ExcludedMiddle} `{ua : Univalence}
+      (t : R) (h0 : - pi < t) (h1 : t < 0) : square_wave t = - (1).
   Proof.
     pose proof (sin_pos_half_period (- t) ltac:(linarith) ltac:(linarith)) as s.
     rewrite (fst (sin_cos_neg t)) in s.
@@ -99,7 +107,8 @@ Section SquareWave.
   Qed.
 
   (** An even continuous function has the same integral over the two halves of the circle. *)
-  Local Lemma riemann_even_halves (g : R -> R) (hg : forall x, continuity_pt g x)
+  Local Lemma riemann_even_halves `{lem : ExcludedMiddle} `{ua : Univalence}
+      (g : R -> R) (hg : forall x, continuity_pt g x)
     (he : forall t, g (- t) = g t) (p : Riemann_integrable g (- pi) 0)
     (q : Riemann_integrable g 0 pi)
     : RiemannInt g (- pi) 0 p = RiemannInt g 0 pi q.
@@ -134,7 +143,8 @@ Section SquareWave.
   Qed.
 
   (** Off [0] and [-π], the square wave on the circle is the difference of the two halves. *)
-  Local Lemma square_circle_pieces (g : R -> R) (t : R) (n1 : t <> - pi) (n2 : t <> 0)
+  Local Lemma square_circle_pieces `{lem : ExcludedMiddle} `{ua : Univalence}
+      (g : R -> R) (t : R) (n1 : t <> - pi) (n2 : t <> 0)
     : g t * square_wave t * rind circle_set t = piece g 0 pi t - piece g (- pi) 0 t.
   Proof.
     pose proof pi_pos as hpi. unfold piece, circle_set.
@@ -160,7 +170,8 @@ Section SquareWave.
       cring_paths.
   Qed.
 
-  Theorem even_square_integral (g : R -> R) (hg : forall x, continuity_pt g x)
+  Theorem even_square_integral `{lem : ExcludedMiddle} `{ua : Univalence}
+      (g : R -> R) (hg : forall x, continuity_pt g x)
     (he : forall t, g (- t) = g t)
     : integral circle_measure (fun t => g t * square_wave t) = 0.
   Proof.
@@ -185,7 +196,7 @@ Section SquareWave.
     rewrite <- e1, <- e2, e3. cring_paths.
   Qed.
 
-  Theorem dirichlet_square_integral (N : nat)
+  Theorem dirichlet_square_integral `{lem : ExcludedMiddle} `{ua : Univalence} (N : nat)
     : integral circle_measure (fun t => dirichlet N t * square_wave t) = 0.
   Proof.
     exact (even_square_integral (dirichlet N) (continuity_pt_dirichlet N) (dirichlet_even N)).
@@ -197,9 +208,9 @@ End SquareWave.
 
 Section Examples.
 
-  Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat}.
+  Context `{HasTrChoice 0 nat}.
 
-  Example square_wave_at_zero : square_wave 0 = 0.
+  Example square_wave_at_zero `{lem : ExcludedMiddle} `{ua : Univalence} : square_wave 0 = 0.
   Proof. unfold square_wave. rewrite sin_0. exact real_sign_zero. Qed.
 
 End Examples.

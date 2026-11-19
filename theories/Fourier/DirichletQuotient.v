@@ -35,11 +35,12 @@ Local Open Scope hierarchy_scope.
 
 Section DirichletQuotient.
 
-  Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat}.
+  Context `{HasTrChoice 0 nat}.
 
   (** * 1. The splitting of the kernel *)
 
-  Lemma sin_half_lower_nonneg (t : R) (h0 : 0 ≤ t) (h1 : t ≤ pi) : t ≤ 6 * sin (t / 2).
+  Lemma sin_half_lower_nonneg `{lem : ExcludedMiddle} `{ua : Univalence}
+      (t : R) (h0 : 0 ≤ t) (h1 : t ≤ pi) : t ≤ 6 * sin (t / 2).
   Proof.
     pose proof Rlt_0_2. pose proof (snd pi_bounds) as pu.
     assert (e : t = 2 * (t / 2)) by cfield_lra.
@@ -53,7 +54,8 @@ Section DirichletQuotient.
     rewrite r in p. linarith.
   Qed.
 
-  Lemma sin_half_lower (t : R) (hl : - pi ≤ t) (hu : t ≤ pi) : Rabs t ≤ 6 * Rabs (sin (t / 2)).
+  Lemma sin_half_lower `{lem : ExcludedMiddle} `{ua : Univalence}
+      (t : R) (hl : - pi ≤ t) (hu : t ≤ pi) : Rabs t ≤ 6 * Rabs (sin (t / 2)).
   Proof.
     destruct (Rle_lt_dec 0 t) as [p | n].
     - rewrite (Rabs_pos_eq _ p).
@@ -65,7 +67,8 @@ Section DirichletQuotient.
       pose proof (Rabs_opp_le (sin (t / 2))). linarith.
   Qed.
 
-  Lemma sin_half_ne_zero (t : R) (hl : - pi ≤ t) (hu : t ≤ pi) (ht : t <> 0) : sin (t / 2) <> 0.
+  Lemma sin_half_ne_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+      (t : R) (hl : - pi ≤ t) (hu : t ≤ pi) (ht : t <> 0) : sin (t / 2) <> 0.
   Proof.
     intros z. pose proof (sin_half_lower t hl hu) as s.
     pose proof (Rabs_pos_lt _ ht) as pt.
@@ -74,9 +77,11 @@ Section DirichletQuotient.
     rewrite e in s. exact (Rlt_not_le _ _ pt s).
   Qed.
 
-  Definition dirichlet_quotient (g : R -> R) (t : R) : R := g t * cos (t / 2) / sin (t / 2).
+  Definition dirichlet_quotient `{lem : ExcludedMiddle} `{ua : Univalence}
+      (g : R -> R) (t : R) : R := g t * cos (t / 2) / sin (t / 2).
 
-  Lemma dirichlet_split (g : R -> R) (N : nat) (t : R) (nz : sin (t / 2) <> 0)
+  Lemma dirichlet_split `{lem : ExcludedMiddle} `{ua : Univalence}
+      (g : R -> R) (N : nat) (t : R) (nz : sin (t / 2) <> 0)
     : 2 * pi * (dirichlet N t * g t)
       = dirichlet_quotient g t * sin (INR (S N) * t) - g t * cos (INR (S N) * t).
   Proof.
@@ -99,7 +104,8 @@ Section DirichletQuotient.
 
   (** Lebl's proof of 11.8.10: the two integrals are multiples of Fourier coefficients, which
       tend to [0]. The splitting fails only at [t = 0] on the circle, which is null. *)
-  Theorem dirichlet_tail (g : R -> R) `{!IsIntegrable circle_measure g}
+  Theorem dirichlet_tail `{lem : ExcludedMiddle} `{ua : Univalence}
+      (g : R -> R) `{!IsIntegrable circle_measure g}
     `{!IsIntegrable circle_measure (dirichlet_quotient g)}
     : Un_cv (fun N => integral circle_measure (fun t => dirichlet N t * g t)) 0.
   Proof.
@@ -145,7 +151,8 @@ Section DirichletQuotient.
 
   (** * 2. The quotient bounded *)
 
-  Lemma dirichlet_quotient_periodic (g : R -> R) (hp : periodic g)
+  Lemma dirichlet_quotient_periodic `{lem : ExcludedMiddle} `{ua : Univalence}
+      (g : R -> R) (hp : periodic g)
     : periodic (dirichlet_quotient g).
   Proof.
     intros t. unfold dirichlet_quotient.
@@ -170,7 +177,8 @@ Section DirichletQuotient.
       rewrite i. cring_paths.
   Qed.
 
-  Lemma dirichlet_quotient_le (g : R -> R) (t : R) (hl : - pi ≤ t) (hu : t ≤ pi) (ht : t <> 0)
+  Lemma dirichlet_quotient_le `{lem : ExcludedMiddle} `{ua : Univalence}
+      (g : R -> R) (t : R) (hl : - pi ≤ t) (hu : t ≤ pi) (ht : t <> 0)
     : Rabs (dirichlet_quotient g t) ≤ Rabs (g t) * (6 * / Rabs t).
   Proof.
     pose proof (sin_half_lower t hl hu) as s.
@@ -209,9 +217,7 @@ End DirichletQuotient.
 
 Section Examples.
 
-  Context `{ExcludedMiddle}.
-
-  Example dirichlet_quotient_at (g : R -> R) (t : R)
+  Example dirichlet_quotient_at `{lem : ExcludedMiddle} `{ua : Univalence} (g : R -> R) (t : R)
     : dirichlet_quotient g t = g t * cos (t / 2) * / sin (t / 2) := idpath.
 
 End Examples.

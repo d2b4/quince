@@ -27,13 +27,14 @@ Local Open Scope hierarchy_scope.
 
 Section QuotientBound.
 
-  Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat}.
+  Context `{HasTrChoice 0 nat}.
 
   (** * 1. The quotient dominated *)
 
   (** The quotient is periodic, as its bound is, so the bound on [[-π, π]] holds everywhere: by
       the rate near [0], by [g] elsewhere, and at [0] the quotient is [0]. *)
-  Lemma dirichlet_quotient_dominated (g : R -> R) (hp : periodic g) (d M : R) (hd : 0 < d)
+  Lemma dirichlet_quotient_dominated `{lem : ExcludedMiddle} `{ua : Univalence}
+      (g : R -> R) (hp : periodic g) (d M : R) (hd : 0 < d)
     (hL : forall t, t <> 0 -> Rabs t < d -> Rabs (g t) ≤ M * Rabs t) (t : R)
     : Rabs (dirichlet_quotient g t) ≤ 6 * Rabs M + 6 * / d * Rabs (g t).
   Proof.
@@ -73,7 +74,8 @@ Section QuotientBound.
         rewrite e1 in a1. linarith.
   Qed.
 
-  Lemma integrable_dirichlet_quotient (g : R -> R) `{!IsIntegrable circle_measure g}
+  Lemma integrable_dirichlet_quotient `{lem : ExcludedMiddle} `{ua : Univalence}
+      (g : R -> R) `{!IsIntegrable circle_measure g}
     (hp : periodic g) (d M : R) (hd : 0 < d)
     (hL : forall t, t <> 0 -> Rabs t < d -> Rabs (g t) ≤ M * Rabs t)
     : IsIntegrable circle_measure (dirichlet_quotient g).

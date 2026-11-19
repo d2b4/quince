@@ -43,11 +43,11 @@ Local Open Scope hierarchy_scope.
 
 Section Parseval.
 
-  Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat}.
+  Context `{HasTrChoice 0 nat}.
 
   (** * 1. Combinations as classes *)
 
-  Lemma ortho_combo_class (a : nat -> R) (M : nat)
+  Lemma ortho_combo_class `{lem : ExcludedMiddle} `{ua : Univalence} (a : nat -> R) (M : nat)
     : ortho_combo trig_class a M
       = lp_class circle_measure 2 (Build_LpFun circle_measure 2 (trig_sum a M) (islp_trig_sum a M)).
   Proof.
@@ -63,7 +63,7 @@ Section Parseval.
                (ae_of_all circle_measure _ (fun _ => idpath))).
   Qed.
 
-  Context (f : R -> R) `{lf : !IsLp circle_measure 2 f}.
+  Context `{lem : ExcludedMiddle} `{ua : Univalence} (f : R -> R) `{lf : !IsLp circle_measure 2 f}.
 
   Local Notation v := (lp_class circle_measure 2 (Build_LpFun circle_measure 2 f lf)).
 
@@ -157,9 +157,10 @@ End Parseval.
 
 Section Consequences.
 
-  Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat}.
+  Context `{HasTrChoice 0 nat}.
 
-  Theorem trig_parseval_inner (f g : R -> R) `{!IsLp circle_measure 2 f} `{!IsLp circle_measure 2 g}
+  Theorem trig_parseval_inner `{lem : ExcludedMiddle} `{ua : Univalence}
+      (f g : R -> R) `{!IsLp circle_measure 2 f} `{!IsLp circle_measure 2 g}
     : infinite_sum (fun n => fourier_coef f n * fourier_coef g n) (l2_inner circle_measure f g).
   Proof.
     pose proof Rlt_0_2 as h2.
@@ -186,7 +187,8 @@ Section Consequences.
     - cbn beta. rewrite (ec n). cfield_lra.
   Qed.
 
-  Corollary trig_complete (f : R -> R) `{lf : !IsLp circle_measure 2 f}
+  Corollary trig_complete `{lem : ExcludedMiddle} `{ua : Univalence}
+      (f : R -> R) `{lf : !IsLp circle_measure 2 f}
     (h0 : forall n, fourier_coef f n = 0)
     : ae_eq circle_measure f (fun _ => 0).
   Proof.

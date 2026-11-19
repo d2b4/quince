@@ -207,11 +207,34 @@ held back or that rest on those, 3,251 files in all
 search for it running out of memory). Not yet:
 `Measure/ShearedPlaneLimit`, whose local lemmas' statements fix levels of
 `lebesgue` that `ShearedPlane`'s relevel lemmas do not reach (backlog).
-Left: two
+Step (13), 2026-11-18: 33 of the 40 files of `Fourier/` bind
+`` `{lem : ExcludedMiddle} `{ua : Univalence} `` per theorem, each
+declaration taking what a trial over a `Section Classical` discharged to
+it on the cuts (all but 15, on `nat` indices, take both); the anonymous
+binders of their sections' `Context`s are gone, except in the five
+sections whose `Context` names a classical definition (`periodic`,
+`continuity_pt`, `IsLp circle_measure`, `pi`: `Fejer`, `Periodic`,
+`PeriodicExtend`, `PartialSums`, `Parseval`), which bind both by name,
+pending the owner's question on inner sections. The trial compiles the
+33 on the cuts (fixes: `Transform`'s and `Inversion`'s unknowns given,
+pitfall in `tactics-unification.md`). Not yet: `GaussL2`, which a
+universe pin stops as it stops `ShearedPlaneLimit`, the four
+`Plancherel` files on it, and `GaussL1` and `InversionAE` on
+`ShearedPlaneLimit` (backlog).
+Owner request, 2026-11-18 (docs/process/decisions.md, "split the
+reals' structure"): finish the switch first, then split `Reals/Dedekind`
+into a constructive layer (ring, strict order, apartness, Archimedean
+property, at most `Univalence`) and a classical one (decided order,
+total `Rinv`, `completeness`, `R_archimedean_field`), then a check in
+`scripts/check_assumptions.py` that a theorem taking `ExcludedMiddle`
+uses `LEM`, with counts before and after; the `Section Classical`
+blocks stay until the owner answers a backlog question on inner
+sections. Order of what is left, by that request: finish the switch
+(below), then the split, then the check, then the counts and the owner's
+question in the backlog. Left: two
 `R`s cannot meet in one file, so the switch moves every file on
-`Reals/Axioms` (about 1,430) at once. Before it, the `Section
-Classical` of every directory is replaced by per-theorem bindings, the
-40 files of `Fourier/` are made ready with such bindings, and
+`Reals/Axioms` (about 1,430) at once. Before it, the
+seven files of `Fourier/` left (backlog) are made ready, binding per theorem, and
 `Measure/ShearedPlaneLimit` compiles (backlog), each checked by the same
 trial; a `Hint Resolve` of a lemma that takes the hypotheses becomes
 `Hint Extern ... simple apply` (`auto` drops it otherwise). With the

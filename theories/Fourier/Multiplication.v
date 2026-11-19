@@ -32,25 +32,27 @@ Local Open Scope hierarchy_scope.
 
 Section Multiplication.
 
-  Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat}.
+  Context `{HasTrChoice 0 nat}.
 
   (** * 1. The character on the plane *)
 
-  Lemma fourier_char_comm (t x : R) : fourier_char t x = fourier_char x t.
+  Lemma fourier_char_comm `{lem : ExcludedMiddle} `{ua : Univalence}
+      (t x : R) : fourier_char t x = fourier_char x t.
   Proof.
     unfold fourier_char.
     assert (e : t * x = x * t) by cring_paths.
     rewrite e. reflexivity.
   Qed.
 
-  Local Lemma fourier_char_one (t x : R) : fourier_char t x = fourier_char 1 (t * x).
+  Local Lemma fourier_char_one `{lem : ExcludedMiddle} `{ua : Univalence}
+      (t x : R) : fourier_char t x = fourier_char 1 (t * x).
   Proof.
     unfold fourier_char.
     assert (e : 1 * (t * x) = t * x) by cring_paths.
     rewrite e. reflexivity.
   Qed.
 
-  Local Lemma measurable_plane_mult
+  Local Lemma measurable_plane_mult `{lem : ExcludedMiddle} `{ua : Univalence}
     : IsMeasurableMap (fun p : R * R => snd p * fst p).
   Proof.
     pose proof (measurable_fst (X := R) (Y := R)) as a.
@@ -58,7 +60,7 @@ Section Multiplication.
     exact (measurable_real_mult (@snd R R) (@fst R R)).
   Qed.
 
-  Local Instance measurable_plane_char_re
+  Local Instance measurable_plane_char_re `{lem : ExcludedMiddle} `{ua : Univalence}
     : IsMeasurableMap (fun p : R * R => Re (fourier_char (snd p) (fst p))).
   Proof.
     pose proof measurable_plane_mult.
@@ -68,7 +70,7 @@ Section Multiplication.
     intros p. exact (ap Re (fourier_char_one _ _))^.
   Qed.
 
-  Local Instance measurable_plane_char_im
+  Local Instance measurable_plane_char_im `{lem : ExcludedMiddle} `{ua : Univalence}
     : IsMeasurableMap (fun p : R * R => Im (fourier_char (snd p) (fst p))).
   Proof.
     pose proof measurable_plane_mult.
@@ -80,7 +82,8 @@ Section Multiplication.
 
   (** * 2. The formula *)
 
-  Theorem fourier_multiplication (f g : R -> C) `{!IsCIntegrable lebesgue f}
+  Theorem fourier_multiplication `{lem : ExcludedMiddle} `{ua : Univalence}
+      (f g : R -> C) `{!IsCIntegrable lebesgue f}
     `{!IsCIntegrable lebesgue g}
     : Cintegral lebesgue (fun t => fourier_transform f t * g t)
       = Cintegral lebesgue (fun t => f t * fourier_transform g t).

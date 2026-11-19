@@ -33,7 +33,7 @@ Local Open Scope hierarchy_scope.
 
 Section Fejer.
 
-  Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat}
+  Context `{lem : ExcludedMiddle} `{ua : Univalence} `{HasTrChoice 0 nat}
     (f : R -> R) (hf : forall x, continuity_pt f x) (hp : periodic f).
 
   (** * 1. The error as an integral *)

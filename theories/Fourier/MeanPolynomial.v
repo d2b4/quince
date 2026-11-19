@@ -47,7 +47,8 @@ Proof.
   reflexivity.
 Qed.
 
-Lemma pad_coef_sum_ge (a t : nat -> R) (N M : nat) (h : (N <= M)%nat)
+Lemma pad_coef_sum_ge `{lem : ExcludedMiddle} `{ua : Univalence}
+    (a t : nat -> R) (N M : nat) (h : (N <= M)%nat)
   : sum_range (fun n => pad_coef a N n * t n) M = sum_range (fun n => a n * t n) N.
 Proof.
   induction h as [| M h IH].
@@ -59,9 +60,7 @@ Qed.
 
 Section Polynomial.
 
-  Context `{Univalence} `{ExcludedMiddle}.
-
-  Lemma sum_partial_trig (f : R -> R) (N : nat)
+  Lemma sum_partial_trig `{lem : ExcludedMiddle} `{ua : Univalence} (f : R -> R) (N : nat)
     : {a : nat -> R & forall x, sum_range (fun k => fourier_partial f k x) (S N)
          = trig_sum a (S (N + N))%nat x}.
   Proof.
@@ -86,7 +85,7 @@ Section Polynomial.
       cring_paths.
   Qed.
 
-  Theorem fejer_mean_trig (f : R -> R) (N : nat)
+  Theorem fejer_mean_trig `{lem : ExcludedMiddle} `{ua : Univalence} (f : R -> R) (N : nat)
     : {a : nat -> R & forall x, fejer_mean f N x = trig_sum a (S (N + N))%nat x}.
   Proof.
     destruct (sum_partial_trig f N) as [a e].

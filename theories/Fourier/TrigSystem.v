@@ -32,11 +32,12 @@ Local Open Scope hierarchy_scope.
 
 Section TrigSystem.
 
-  Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat}.
+  Context `{HasTrChoice 0 nat}.
 
   (** * 1. Orthonormality of the codes *)
 
-  Local Lemma circle_scale_product (k l : R) (f g : R -> R)
+  Local Lemma circle_scale_product `{lem : ExcludedMiddle} `{ua : Univalence}
+      (k l : R) (f g : R -> R)
     (hf : forall x, continuity_pt f x) (hg : forall x, continuity_pt g x)
     : integral circle_measure (fun x => k * f x * (l * g x))
       = k * l * integral circle_measure (fun x => f x * g x).
@@ -47,14 +48,14 @@ Section TrigSystem.
     apply ap. apply path_forall. intros x. cring_paths.
   Qed.
 
-  Local Lemma circle_cos_sum_S (a b : nat)
+  Local Lemma circle_cos_sum_S `{lem : ExcludedMiddle} `{ua : Univalence} (a b : nat)
     : integral circle_measure (fun x => cos ((INR (S a) + INR b) * x)) = 0.
   Proof.
     refine (_ @ circle_cos_S (a + b)%nat). apply ap. apply path_forall. intros x. apply ap.
     apply (ap (fun t => t * x)). cbn. rewrite INR_add. cring_paths.
   Qed.
 
-  Local Lemma circle_cos_sum_ne (a b : nat) (ne : a <> b)
+  Local Lemma circle_cos_sum_ne `{lem : ExcludedMiddle} `{ua : Univalence} (a b : nat) (ne : a <> b)
     : integral circle_measure (fun x => cos ((INR a + INR b) * x)) = 0.
   Proof.
     destruct a as [| a]; [| exact (circle_cos_sum_S a b)].
@@ -63,14 +64,15 @@ Section TrigSystem.
     apply (ap (fun t => t * x)). cbn. cring_paths.
   Qed.
 
-  Local Lemma circle_sin_sum (a b : nat)
+  Local Lemma circle_sin_sum `{lem : ExcludedMiddle} `{ua : Univalence} (a b : nat)
     : integral circle_measure (fun x => sin ((INR a + INR b) * x)) = 0.
   Proof.
     refine (_ @ circle_sin_INR (a + b)%nat). apply ap. apply path_forall. intros x.
     rewrite INR_add. reflexivity.
   Qed.
 
-  Local Lemma inv_sqrt_square (y : R) (hy : 0 < y) : / sqrt y * / sqrt y * y = 1.
+  Local Lemma inv_sqrt_square `{lem : ExcludedMiddle} `{ua : Univalence}
+      (y : R) (hy : 0 < y) : / sqrt y * / sqrt y * y = 1.
   Proof.
     pose proof (sqrt_lt_pos y hy) as s.
     pose proof (sqrt_sqrt y (Rlt_le_incl _ _ hy)) as e.
@@ -80,14 +82,15 @@ Section TrigSystem.
     rewrite r, (Rinv_l_left _ (Rlt_neq _ s)). cring_paths.
   Qed.
 
-  Local Lemma trig_code_sin_cos (a b : nat) (k l : R)
+  Local Lemma trig_code_sin_cos `{lem : ExcludedMiddle} `{ua : Univalence} (a b : nat) (k l : R)
     : integral circle_measure (fun x => k * sin (INR (S a) * x) * (l * cos (INR b * x))) = 0.
   Proof.
     rewrite (circle_scale_product _ _ _ _ (continuity_pt_sin_freq _) (continuity_pt_cos_freq _)).
     rewrite circle_sin_cos, circle_sin_sum, circle_sin_difference. cring_paths.
   Qed.
 
-  Lemma trig_code_inner_ne (c d : nat * Bool) (ne : c <> d)
+  Lemma trig_code_inner_ne `{lem : ExcludedMiddle} `{ua : Univalence}
+      (c d : nat * Bool) (ne : c <> d)
     : integral circle_measure (fun x => trig_code c x * trig_code d x) = 0.
   Proof.
     destruct c as [a []], d as [b []]; unfold trig_code; cbn [fst snd].
@@ -106,7 +109,7 @@ Section TrigSystem.
       cring_paths.
   Qed.
 
-  Lemma trig_code_inner_eq (c : nat * Bool)
+  Lemma trig_code_inner_eq `{lem : ExcludedMiddle} `{ua : Univalence} (c : nat * Bool)
     : integral circle_measure (fun x => trig_code c x * trig_code c x) = 1.
   Proof.
     destruct c as [a []]; unfold trig_code; cbn [fst snd].
@@ -127,7 +130,7 @@ Section TrigSystem.
 
   (** * 2. The sequence and its classes *)
 
-  Theorem trig_orthonormal (m n : nat)
+  Theorem trig_orthonormal `{lem : ExcludedMiddle} `{ua : Univalence} (m n : nat)
     : l2_inner circle_measure (trig m) (trig n) = if dec (m = n) then 1 else 0.
   Proof.
     rewrite l2_inner_at. destruct (dec (m = n)) as [e | ne].
@@ -135,7 +138,8 @@ Section TrigSystem.
     - exact (trig_code_inner_ne _ _ (fun e => ne (trig_half_injective _ _ e))).
   Qed.
 
-  Lemma islp_circle_continuous (h : R -> R) (hc : forall x, continuity_pt h x)
+  Lemma islp_circle_continuous `{lem : ExcludedMiddle} `{ua : Univalence}
+      (h : R -> R) (hc : forall x, continuity_pt h x)
     : IsLp circle_measure 2 h.
   Proof.
     pose proof (measurable_of_continuity_pt h hc) as mh.
@@ -144,16 +148,19 @@ Section TrigSystem.
              (fun x => continuity_pt_mult _ _ x (hc x) (hc x))).
   Qed.
 
-  Global Instance islp_trig (n : nat) : IsLp circle_measure 2 (trig n)
+  Global Instance islp_trig `{lem : ExcludedMiddle} `{ua : Univalence}
+      (n : nat) : IsLp circle_measure 2 (trig n)
     := islp_circle_continuous _ (continuity_pt_trig n).
 
-  Global Instance islp_trig_sum (a : nat -> R) (M : nat) : IsLp circle_measure 2 (trig_sum a M)
+  Global Instance islp_trig_sum `{lem : ExcludedMiddle} `{ua : Univalence}
+      (a : nat -> R) (M : nat) : IsLp circle_measure 2 (trig_sum a M)
     := islp_circle_continuous _ (continuity_pt_trig_sum a M).
 
-  Definition trig_class (n : nat) : Lp circle_measure 2
+  Definition trig_class `{lem : ExcludedMiddle} `{ua : Univalence} (n : nat) : Lp circle_measure 2
     := lp_class circle_measure 2 (Build_LpFun circle_measure 2 (trig n) _).
 
-  Corollary trig_class_orthonormal : orthonormal (l2_qinner circle_measure) trig_class.
+  Corollary trig_class_orthonormal `{lem : ExcludedMiddle} `{ua : Univalence}
+      : orthonormal (l2_qinner circle_measure) trig_class.
   Proof.
     intros m n. unfold trig_class. rewrite l2_qinner_class. exact (trig_orthonormal m n).
   Qed.
@@ -162,6 +169,6 @@ End TrigSystem.
 
 (** * 3. Examples *)
 
-Example trig_class_at `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} (n : nat)
+Example trig_class_at `{lem : ExcludedMiddle} `{ua : Univalence} `{HasTrChoice 0 nat} (n : nat)
   : trig_class n = lp_class circle_measure 2 (Build_LpFun circle_measure 2 (trig n) _)
   := idpath.

@@ -221,3 +221,12 @@ is written and when to add one.
   the cut operations. `pose proof` the lemma, `unfold Rdist` in it,
   rewrite the argument with an `assert` proved by `cring_paths`, and
   `exact` it (Differential/StokesBoxOn, 2026-11-18).
+- `refine (transport (fun u => Un_cv u _) (path_forall _ _ (fun n => _))
+  (lemma ...))` failed on the cuts with "Unable to unify "?Goal n" with
+  ..." (an unfolded `integral`) once the lemma's hypotheses were bound
+  per theorem rather than by the section, which changed their order:
+  `pose proof (lemma ...) as h. refine (transport (fun u => Un_cv u _) _
+  h). apply path_forall; intros n.` (Fourier/Inversion). A `refine` whose
+  `path_forall _ _ _` and lemma argument `_` were both left to
+  unification overflowed the stack on the cuts; giving both functions
+  explicitly fixed it (Fourier/Transform, 2026-11-18).

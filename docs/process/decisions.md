@@ -122,3 +122,62 @@ against the remaining steps as the session judges best. A theorem that
 needs only `Univalence` takes only that. New files bind per theorem from
 the start (first: `Analysis/ImproperComplex` and
 `Complex/CImproperDerivative`, 2026-11-18).
+
+## 2026-11-18: split the reals' structure, so excluded middle is taken only where used
+
+Relayed by another session, with the owner's words: "I don't like what
+quince is doing by adding Univalence and ExcludedMiddle everywhere, I
+thought this would be only on theorems that needed them." The request,
+in summary (the order of its parts approved by the owner the same day):
+
+1. **The problem.** `Reals/Dedekind` (at `497792bc`) projects every law
+   of `R` from one structure, `R_structure : IsArchimedeanField R …`,
+   built under `` `{ExcludedMiddle} `{Univalence} ``, so even
+   `Rplus_comm` takes both; per-theorem binding cannot help while that
+   holds. Yet `Numbers/CutsRing`, `CutsOrder`, `CutsOrderAlg`,
+   `CutsApartRing` and the other cut files that build the operations and
+   their laws name no `ExcludedMiddle`.
+2. **The split.** Two layers over the same `R := Cut`. Constructive,
+   each lemma taking at most `Univalence` and only where the cuts'
+   equality needs it: the commutative ring laws and instances; the
+   strict order `Rlt`, its laws and the ordered-ring instances that need
+   no decision; apartness and the inverse of an apart element; the
+   Archimedean property; limits of Cauchy approximations
+   (`Numbers/CutsConstructiveReals`). Classical, taking `ExcludedMiddle`:
+   deciding the order (trichotomy, `Rle_lt_dec`, `R_ordered_field`); the
+   total `Rinv` with `Rinv 0 = 0`, and `R_decfield`; `completeness` for
+   arbitrary bounded sets; `R_archimedean_field`. The classical
+   structure is built over the constructive instances, so that the ring
+   instances stay convertible.
+3. **A check that excluded middle is used.** `scripts/check_assumptions.py`
+   fails a headline theorem whose assumptions name
+   `ExcludedMiddle.ExcludedMiddle` but not `ExcludedMiddle.LEM`; a
+   genuine exception gets an allow-list entry with its reason; tested in
+   `test_check_assumptions.py`.
+4. **Order**, batched as the session judges: (i) finish the switch:
+   `Measure/ShearedPlaneLimit`; `Fourier/`, binding per theorem from the
+   start; `Reals/Model`; `Reals/Axioms` and `Completeness` re-exporting
+   `Dedekind`; the ten `R` entries leaving `audit/allowed-axioms.txt` and
+   the checks. (ii) The split of item 2. (iii) The check of item 3, with
+   a backlog line giving how many theorems take excluded middle before
+   and after the split and the command that counted them. (iv) Before
+   the `Section Classical` blocks of steps (1)–(10) are removed, one
+   question to the owner in the backlog, with those counts: many files
+   have inner sections whose `Context` names classical definitions
+   (`Rabs`, `Rinv`, `IsMeasurableMap` …), so they need excluded middle in
+   scope; should every such inner section be dissolved into per-theorem
+   bindings, or may one stay when the check of item 3 shows every
+   theorem in it uses excluded middle? Until the owner answers, the
+   `Section Classical` blocks stay where they are. This changes the
+   order of "Per theorem, strictly" above; the rule stands, but the
+   rework of the landed sections waits for the split, the counts and the
+   answer.
+5. **Unchanged:** the opaque operations of step (11), with `Rinv`
+   transparent; no axiom; no global instance of `ExcludedMiddle` or
+   `Univalence`. If the split leaves excluded middle on nearly as many
+   theorems as today, a backlog line says so and the work waits for the
+   owner.
+6. **Optional.** The out-of-memory instance searches of
+   `Statistics/MLENormal`, `BetaLaw` and `GammaLaw` may come from search
+   unfolding the transparent `Rinv`; `#[export] Typeclasses Opaque Rinv`
+   in `Reals/Dedekind` may stop them, to try when a batch touches them.

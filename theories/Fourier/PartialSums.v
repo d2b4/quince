@@ -35,22 +35,26 @@ Local Open Scope hierarchy_scope.
 
 Section Convolution.
 
-  Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat}.
+  Context `{HasTrChoice 0 nat}.
 
-  Definition fourier_partial (f : R -> R) (N : nat) (x : R) : R
+  Definition fourier_partial `{lem : ExcludedMiddle} `{ua : Univalence}
+      (f : R -> R) (N : nat) (x : R) : R
     := trig_sum (fourier_coef f) (S (N + N))%nat x.
 
-  Definition fejer_mean (f : R -> R) (N : nat) (x : R) : R
+  Definition fejer_mean `{lem : ExcludedMiddle} `{ua : Univalence}
+      (f : R -> R) (N : nat) (x : R) : R
     := / INR (S N) * sum_range (fun k => fourier_partial f k x) (S N).
 
-  Lemma continuity_pt_reflect (g : R -> R) (hg : forall y, continuity_pt g y) (x t : R)
+  Lemma continuity_pt_reflect `{lem : ExcludedMiddle} `{ua : Univalence}
+      (g : R -> R) (hg : forall y, continuity_pt g y) (x t : R)
     : continuity_pt (fun y => g (x - y)) t.
   Proof.
     apply (continuity_pt_comp (fun y => x - y) g t); [| exact (hg _)].
     exact (continuity_pt_minus _ _ t (continuity_pt_const _ t) (continuity_pt_id t)).
   Qed.
 
-  Lemma circle_le (u v : R -> R) (hu : forall t, continuity_pt u t)
+  Lemma circle_le `{lem : ExcludedMiddle} `{ua : Univalence}
+      (u v : R -> R) (hu : forall t, continuity_pt u t)
     (hv : forall t, continuity_pt v t)
     (h : forall t, - pi ≤ t -> t ≤ pi -> u t ≤ v t)
     : integral circle_measure u ≤ integral circle_measure v.
@@ -63,7 +67,8 @@ Section Convolution.
     exact (RiemannInt_le u v _ _ pu pv h).
   Qed.
 
-  Global Instance integrable_mult_sum_trig (f : R -> R) `{!IsIntegrable circle_measure f}
+  Global Instance integrable_mult_sum_trig `{lem : ExcludedMiddle} `{ua : Univalence}
+      (f : R -> R) `{!IsIntegrable circle_measure f}
     (M : nat) (x : R)
     : IsIntegrable circle_measure (fun t => f t * sum_range (fun n => trig n t * trig n x) M).
   Proof.
@@ -80,7 +85,8 @@ Section Convolution.
       rewrite e. exact (integrable_plus circle_measure _ _).
   Qed.
 
-  Lemma circle_partial (f : R -> R) `{!IsIntegrable circle_measure f} (M : nat) (x : R)
+  Lemma circle_partial `{lem : ExcludedMiddle} `{ua : Univalence}
+      (f : R -> R) `{!IsIntegrable circle_measure f} (M : nat) (x : R)
     : trig_sum (fourier_coef f) M x
       = integral circle_measure
           (fun t => f t * sum_range (fun n => trig n t * trig n x) M).
@@ -103,7 +109,8 @@ Section Convolution.
   Qed.
 
   (** [u] is any continuous kernel of period [2π]. *)
-  Lemma circle_kernel (f : R -> R) `{!IsIntegrable circle_measure f} (hp : periodic f)
+  Lemma circle_kernel `{lem : ExcludedMiddle} `{ua : Univalence}
+      (f : R -> R) `{!IsIntegrable circle_measure f} (hp : periodic f)
     (u : R -> R) (hu : forall t, continuity_pt u t) (hup : periodic u) (x : R)
     : integral circle_measure (fun t => f t * u (x - t))
       = integral circle_measure (fun t => u t * f (x - t)).
@@ -117,7 +124,8 @@ Section Convolution.
     rewrite e. exact (Rmult_comm _ _).
   Qed.
 
-  Lemma fourier_partial_circle (f : R -> R) `{!IsIntegrable circle_measure f} (hp : periodic f)
+  Lemma fourier_partial_circle `{lem : ExcludedMiddle} `{ua : Univalence}
+      (f : R -> R) `{!IsIntegrable circle_measure f} (hp : periodic f)
     (N : nat) (x : R)
     : fourier_partial f N x = integral circle_measure (fun t => dirichlet N t * f (x - t)).
   Proof.
@@ -127,7 +135,7 @@ Section Convolution.
     apply ap, path_forall. intros t. rewrite trig_kernel_sum. reflexivity.
   Qed.
 
-  Context (f : R -> R) (hf : forall x, continuity_pt f x) (hp : periodic f).
+  Context `{lem : ExcludedMiddle} `{ua : Univalence} (f : R -> R) (hf : forall x, continuity_pt f x) (hp : periodic f).
 
   Lemma fejer_mean_circle (N : nat) (x : R)
     : fejer_mean f N x = integral circle_measure (fun t => fejer_kernel N t * f (x - t)).
@@ -173,12 +181,12 @@ End Convolution.
 
 Section Examples.
 
-  Context `{Univalence} `{ExcludedMiddle} (f : R -> R) (x : R).
+  Context (f : R -> R) (x : R).
 
-  Example fourier_partial_zero_at
+  Example fourier_partial_zero_at `{lem : ExcludedMiddle} `{ua : Univalence}
     : fourier_partial f 0%nat x = 0 + fourier_coef f 0%nat * trig 0%nat x := idpath.
 
-  Example fejer_mean_zero_at
+  Example fejer_mean_zero_at `{lem : ExcludedMiddle} `{ua : Univalence}
     : fejer_mean f 0%nat x = / INR 1%nat * (0 + fourier_partial f 0%nat x) := idpath.
 
 End Examples.

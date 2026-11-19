@@ -31,17 +31,17 @@ Local Open Scope hierarchy_scope.
 
 Section GaussPlane.
 
-  Context `{Univalence} `{ExcludedMiddle}.
-
   Local Notation en n := (/ INR (S n)).
 
   (** * 1. On the plane *)
 
-  Local Instance ismeasure_prod_lebesgue2 `{HasTrChoice 0 nat} : IsMeasure
+  Local Instance ismeasure_prod_lebesgue2 `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{HasTrChoice 0 nat} : IsMeasure
     (prod_measure lebesgue lebesgue)
     := ismeasure_prod_measure_sf lebesgue lebesgue exhaustion_lebesgue.
 
-  Local Lemma measurable_plane_pair `{HasTrChoice 0 nat} (h g : R -> R)
+  Local Lemma measurable_plane_pair `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{HasTrChoice 0 nat} (h g : R -> R)
     (mh1 mh2 : IsMeasurableMap h) `{!IsMeasurableMap g} (e : R)
     : IsMeasurableMap (fun p : R * R => h (fst p) * (h (fst p - e * snd p) * g (snd p))).
   Proof.
@@ -58,7 +58,8 @@ Section GaussPlane.
     exact (measurable_real_mult (h o fst) (fun p : R * R => h (fst p - e * snd p) * g (snd p))).
   Qed.
 
-  Local Lemma integrable_plane_aux `{HasTrChoice 0 nat} (h G : R -> R)
+  Local Lemma integrable_plane_aux `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{HasTrChoice 0 nat} (h G : R -> R)
     (mh1 mh2 : IsMeasurableMap h) (i1 : IsIntegrable lebesgue (fun x => h x * h x))
     (iG : IsIntegrable lebesgue G) (mG : IsMeasurableMap G) (ng : forall u, 0 ≤ G u) (e : R)
     : IsIntegrable (prod_measure lebesgue lebesgue)
@@ -86,7 +87,8 @@ Section GaussPlane.
     rewrite e2. exact (Rle_refl _).
   Qed.
 
-  Lemma integrable_plane_corr `{HasTrChoice 0 nat} (h G : R -> R) `{!IsIntegrable lebesgue h}
+  Lemma integrable_plane_corr `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{HasTrChoice 0 nat} (h G : R -> R) `{!IsIntegrable lebesgue h}
     `{!IsLp lebesgue 2 h} (iG : IsIntegrable lebesgue G) (mG : IsMeasurableMap G)
     (ng : forall u, 0 ≤ G u) (e : R)
     : IsIntegrable (prod_measure lebesgue lebesgue)
@@ -99,11 +101,13 @@ Section GaussPlane.
   Qed.
 
   (** The inner integrals over [u] and over [x]. *)
-  Lemma scal_section `{HasTrChoice 0 nat} (c : R) (k : R -> R) `{!IsMeasurableMap k}
+  Lemma scal_section `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{HasTrChoice 0 nat} (c : R) (k : R -> R) `{!IsMeasurableMap k}
     : integral lebesgue (fun u => c * k u) = c * integral lebesgue k.
   Proof. exact (integral_scal lebesgue c k). Qed.
 
-  Lemma measurable_section_u `{HasTrChoice 0 nat} (h G : R -> R) `{!IsMeasurableMap h}
+  Lemma measurable_section_u `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{HasTrChoice 0 nat} (h G : R -> R) `{!IsMeasurableMap h}
     `{!IsMeasurableMap G} (e x : R)
     : IsMeasurableMap (fun u => h (x - e * u) * G u).
   Proof.
@@ -114,7 +118,8 @@ Section GaussPlane.
     exact (measurable_real_mult (h o (fun u => x - e * u)) G).
   Qed.
 
-  Lemma plane_left `{HasTrChoice 0 nat} (h G : R -> R) (mh : IsMeasurableMap h)
+  Lemma plane_left `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{HasTrChoice 0 nat} (h G : R -> R) (mh : IsMeasurableMap h)
     (mG : IsMeasurableMap G) (e x : R)
     : integral lebesgue (fun u => h x * (h (x - e * u) * G u))
       = h x * integral lebesgue (fun u => h (x - e * u) * G u).
@@ -123,7 +128,8 @@ Section GaussPlane.
     exact (scal_section (h x) (fun u => h (x - e * u) * G u)).
   Qed.
 
-  Lemma plane_right `{HasTrChoice 0 nat} (h G : R -> R) (mh1 mh2 : IsMeasurableMap h)
+  Lemma plane_right `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{HasTrChoice 0 nat} (h G : R -> R) (mh1 mh2 : IsMeasurableMap h)
     (e u : R)
     : integral lebesgue (fun x => h x * (h (x - e * u) * G u))
       = G u * translate_corr h (e * u).

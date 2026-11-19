@@ -33,52 +33,60 @@ Local Open Scope hierarchy_scope.
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 
-Definition gauss_kernel (e x : R) : R := / e * gaussian (x / e).
+Definition gauss_kernel `{lem : ExcludedMiddle} `{ua : Univalence}
+    (e x : R) : R := / e * gaussian (x / e).
 
 Section GaussKernel.
 
-  Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat}.
+  Context `{HasTrChoice 0 nat}.
 
   (** * 1. The Gaussian's bounds *)
 
-  Lemma gaussian_pos (x : R) : 0 < gaussian x.
+  Lemma gaussian_pos `{lem : ExcludedMiddle} `{ua : Univalence} (x : R) : 0 < gaussian x.
   Proof. exact (exp_pos _). Qed.
 
-  Lemma gaussian_nonneg (x : R) : 0 ≤ gaussian x.
+  Lemma gaussian_nonneg `{lem : ExcludedMiddle} `{ua : Univalence} (x : R) : 0 ≤ gaussian x.
   Proof. exact (Rlt_le_incl _ _ (gaussian_pos x)). Qed.
 
-  Local Lemma pi_mult_sq_nonneg (x : R) : 0 ≤ pi * (x * x).
+  Local Lemma pi_mult_sq_nonneg `{lem : ExcludedMiddle} `{ua : Univalence}
+      (x : R) : 0 ≤ pi * (x * x).
   Proof. exact (Rmult_le_pos _ _ (Rlt_le_incl _ _ pi_pos) (Rle_0_sqr x)). Qed.
 
-  Lemma gaussian_le_1 (x : R) : gaussian x ≤ 1.
+  Lemma gaussian_le_1 `{lem : ExcludedMiddle} `{ua : Univalence} (x : R) : gaussian x ≤ 1.
   Proof.
     unfold gaussian.
     rewrite <- exp_0. apply exp_le.
     pose proof (pi_mult_sq_nonneg x). linarith.
   Qed.
 
-  Lemma gaussian_even (x : R) : gaussian (- x) = gaussian x.
+  Lemma gaussian_even `{lem : ExcludedMiddle} `{ua : Univalence}
+      (x : R) : gaussian (- x) = gaussian x.
   Proof.
     unfold gaussian. apply ap.
     assert (e : - x * - x = x * x) by cring_paths.
     rewrite e. reflexivity.
   Qed.
 
-  Lemma gaussian_lower (x : R) : 1 - pi * (x * x) ≤ gaussian x.
+  Lemma gaussian_lower `{lem : ExcludedMiddle} `{ua : Univalence}
+      (x : R) : 1 - pi * (x * x) ≤ gaussian x.
   Proof. exact (one_minus_le_exp _). Qed.
 
-  Lemma gaussian_mult_sq_le (x : R) : pi * (x * x) * gaussian x ≤ 1.
+  Lemma gaussian_mult_sq_le `{lem : ExcludedMiddle} `{ua : Univalence}
+      (x : R) : pi * (x * x) * gaussian x ≤ 1.
   Proof. exact (mul_exp_neg_le_one _). Qed.
 
-  Global Instance measurable_gaussian : IsMeasurableMap gaussian
+  Global Instance measurable_gaussian `{lem : ExcludedMiddle} `{ua : Univalence}
+      : IsMeasurableMap gaussian
     := integrable_measurable lebesgue.
 
   (** * 2. The kernel *)
 
-  Lemma gauss_kernel_pos (e x : R) (he : 0 < e) : 0 < gauss_kernel e x.
+  Lemma gauss_kernel_pos `{lem : ExcludedMiddle} `{ua : Univalence}
+      (e x : R) (he : 0 < e) : 0 < gauss_kernel e x.
   Proof. exact (Rmult_lt_0_compat _ _ (Rinv_pos _ he) (gaussian_pos _)). Qed.
 
-  Lemma gauss_kernel_even (e x : R) : gauss_kernel e (- x) = gauss_kernel e x.
+  Lemma gauss_kernel_even `{lem : ExcludedMiddle} `{ua : Univalence}
+      (e x : R) : gauss_kernel e (- x) = gauss_kernel e x.
   Proof.
     unfold gauss_kernel. apply ap.
     assert (q : - x / e = - (x / e)) by cring_paths.
@@ -86,7 +94,8 @@ Section GaussKernel.
   Qed.
 
   (** Away from [0], the kernel is small for small [e]. *)
-  Lemma gauss_kernel_tail (e d u : R) (he : 0 < e) (hd : 0 < d) (hu : d ≤ Rabs u)
+  Lemma gauss_kernel_tail `{lem : ExcludedMiddle} `{ua : Univalence}
+      (e d u : R) (he : 0 < e) (hd : 0 < d) (hu : d ≤ Rabs u)
     : gauss_kernel e u ≤ e / (pi * (d * d)).
   Proof.
     set (y := u / e).
@@ -119,7 +128,8 @@ Section GaussKernel.
     rewrite a, b in m. exact m.
   Qed.
 
-  Lemma integrable_gauss_kernel (e : R) (he : 0 < e) : IsIntegrable lebesgue (gauss_kernel e).
+  Lemma integrable_gauss_kernel `{lem : ExcludedMiddle} `{ua : Univalence}
+      (e : R) (he : 0 < e) : IsIntegrable lebesgue (gauss_kernel e).
   Proof.
     assert (ne : / e <> 0) by exact (Rlt_neq _ (Rinv_pos _ he)).
     pose proof (integrable_dilate (/ e) ne gaussian) as i.
@@ -130,13 +140,15 @@ Section GaussKernel.
     rewrite q. reflexivity.
   Qed.
 
-  Lemma measurable_gauss_kernel (e : R) (he : 0 < e) : IsMeasurableMap (gauss_kernel e).
+  Lemma measurable_gauss_kernel `{lem : ExcludedMiddle} `{ua : Univalence}
+      (e : R) (he : 0 < e) : IsMeasurableMap (gauss_kernel e).
   Proof.
     pose proof (integrable_gauss_kernel e he).
     exact (integrable_measurable lebesgue).
   Qed.
 
-  Lemma integral_gauss_kernel (e : R) (he : 0 < e) : integral lebesgue (gauss_kernel e) = 1.
+  Lemma integral_gauss_kernel `{lem : ExcludedMiddle} `{ua : Univalence}
+      (e : R) (he : 0 < e) : integral lebesgue (gauss_kernel e) = 1.
   Proof.
     assert (ne : / e <> 0) by exact (Rlt_neq _ (Rinv_pos _ he)).
     assert (q : gauss_kernel e = fun x => / e * gaussian (/ e * x)).
@@ -154,23 +166,25 @@ Section GaussKernel.
 
   (** * 3. The smoothing, and the change of variables *)
 
-  Definition gauss_smooth (f : R -> C) (e x : R) : C
+  Definition gauss_smooth `{lem : ExcludedMiddle} `{ua : Univalence} (f : R -> C) (e x : R) : C
     := Cintegral lebesgue (fun s => f s * C_of_R (gauss_kernel e (x - s))).
 
-  Lemma Re_mult_real_r (z : C) (a : R) : Re (z * C_of_R a) = Re z * a.
+  Lemma Re_mult_real_r `{lem : ExcludedMiddle} `{ua : Univalence}
+      (z : C) (a : R) : Re (z * C_of_R a) = Re z * a.
   Proof. cbn. cring_paths. Qed.
 
-  Lemma Im_mult_real_r (z : C) (a : R) : Im (z * C_of_R a) = Im z * a.
+  Lemma Im_mult_real_r `{lem : ExcludedMiddle} `{ua : Univalence}
+      (z : C) (a : R) : Im (z * C_of_R a) = Im z * a.
   Proof. cbn. cring_paths. Qed.
 
-  Lemma gauss_smooth_re (f : R -> C) (e x : R)
+  Lemma gauss_smooth_re `{lem : ExcludedMiddle} `{ua : Univalence} (f : R -> C) (e x : R)
     : Re (gauss_smooth f e x) = integral lebesgue (fun s => Re (f s) * gauss_kernel e (x - s)).
   Proof.
     unfold gauss_smooth, Cintegral. cbn [Re].
     apply ap, path_forall. intros s. exact (Re_mult_real_r _ _).
   Qed.
 
-  Lemma gauss_smooth_im (f : R -> C) (e x : R)
+  Lemma gauss_smooth_im `{lem : ExcludedMiddle} `{ua : Univalence} (f : R -> C) (e x : R)
     : Im (gauss_smooth f e x) = integral lebesgue (fun s => Im (f s) * gauss_kernel e (x - s)).
   Proof.
     unfold gauss_smooth, Cintegral. cbn [Im].
@@ -178,7 +192,8 @@ Section GaussKernel.
   Qed.
 
   (** [∫ w(s) K_e(x − s) ds = ∫ w(x − e u) G(u) du]. *)
-  Theorem integral_kernel_shift (w : R -> R) `{!IsMeasurableMap w} (e x : R) (he : 0 < e)
+  Theorem integral_kernel_shift `{lem : ExcludedMiddle} `{ua : Univalence}
+      (w : R -> R) `{!IsMeasurableMap w} (e x : R) (he : 0 < e)
     : integral lebesgue (fun s => w s * gauss_kernel e (x - s))
       = integral lebesgue (fun u => w (x - e * u) * gaussian u).
   Proof.
@@ -217,7 +232,8 @@ Section GaussKernel.
 
   (** * 4. The damped integral *)
 
-  Theorem fourier_gauss_damped (f : R -> C) `{!IsCIntegrable lebesgue f} (e x : R) (he : 0 < e)
+  Theorem fourier_gauss_damped `{lem : ExcludedMiddle} `{ua : Univalence}
+      (f : R -> C) `{!IsCIntegrable lebesgue f} (e x : R) (he : 0 < e)
     : Cintegral lebesgue
         (fun t => fourier_transform f t * C_of_R (gaussian (e * t)) * Cconj (fourier_char t x))
       = gauss_smooth f e x.
@@ -250,10 +266,11 @@ Section GaussKernel.
 
   (** * 5. Examples *)
 
-  Example gauss_smooth_at (f : R -> C) (e x : R)
+  Example gauss_smooth_at `{lem : ExcludedMiddle} `{ua : Univalence} (f : R -> C) (e x : R)
     : gauss_smooth f e x = Cintegral lebesgue (fun s => f s * C_of_R (gauss_kernel e (x - s)))
     := idpath.
 
 End GaussKernel.
 
-Example gauss_kernel_1_0 : gauss_kernel 1 0 = / 1 * gaussian (0 / 1) := idpath.
+Example gauss_kernel_1_0 `{lem : ExcludedMiddle} `{ua : Univalence}
+    : gauss_kernel 1 0 = / 1 * gaussian (0 / 1) := idpath.

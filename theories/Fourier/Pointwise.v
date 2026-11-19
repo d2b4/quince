@@ -38,10 +38,11 @@ Local Open Scope hierarchy_scope.
 
 Section Pointwise.
 
-  Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat}.
+  Context `{HasTrChoice 0 nat}.
 
   (** The kernel integrates to [1] against a constant and to [0] against the square wave. *)
-  Lemma fourier_partial_jump (f : R -> R) `{!IsIntegrable circle_measure f} (hp : periodic f)
+  Lemma fourier_partial_jump `{lem : ExcludedMiddle} `{ua : Univalence}
+      (f : R -> R) `{!IsIntegrable circle_measure f} (hp : periodic f)
     (x c e : R) (N : nat)
     : integral circle_measure
         (fun t => dirichlet N t * (f (x - t) + - c + - e * square_wave t)) + c
@@ -69,7 +70,8 @@ Section Pointwise.
 
   (** The mean of the one-sided limits at a jump, each approached at a linear rate: subtracting
       a step of the square wave closes the gap at [0], and the kernel does not see the step. *)
-  Theorem fourier_pointwise_jump (f : R -> R) `{!IsIntegrable circle_measure f} (hp : periodic f)
+  Theorem fourier_pointwise_jump `{lem : ExcludedMiddle} `{ua : Univalence}
+      (f : R -> R) `{!IsIntegrable circle_measure f} (hp : periodic f)
     (x a b d M : R) (hd : 0 < d)
     (hr : forall t, 0 < t -> t < d -> Rabs (f (x + t) - a) ≤ M * t)
     (hl : forall t, 0 < t -> t < d -> Rabs (f (x - t) - b) ≤ M * t)
@@ -114,7 +116,8 @@ Section Pointwise.
   Qed.
 
   (** Lebl's Theorem 11.8.10. *)
-  Theorem fourier_pointwise_lipschitz (f : R -> R) `{!IsIntegrable circle_measure f}
+  Theorem fourier_pointwise_lipschitz `{lem : ExcludedMiddle} `{ua : Univalence}
+      (f : R -> R) `{!IsIntegrable circle_measure f}
     (hp : periodic f) (x d M : R) (hd : 0 < d)
     (hL : forall t, Rabs t < d -> Rabs (f (x + t) - f x) ≤ M * Rabs t)
     : Un_cv (fun N => fourier_partial f N x) (f x).
@@ -134,7 +137,8 @@ Section Pointwise.
   (** Lebl's Corollary 11.8.11: [f] continuous near [x] with a bounded derivative on each side
       of [x], and no differentiability asked at [x] itself, where Lebl asks [f] continuous
       piecewise smooth on [[x - δ, x + δ]]. *)
-  Corollary fourier_pointwise_one_sided (f : R -> R) `{!IsIntegrable circle_measure f}
+  Corollary fourier_pointwise_one_sided `{lem : ExcludedMiddle} `{ua : Univalence}
+      (f : R -> R) `{!IsIntegrable circle_measure f}
     (hp : periodic f) (x d B : R) (hd : 0 < d)
     (hc : forall t, x - d < t -> t < x + d -> continuity_pt f t)
     (hl : forall t, x - d < t -> t < x -> {l : R & prod (derivable_pt_lim f t l) (Rabs l ≤ B)})
@@ -172,10 +176,11 @@ End Pointwise.
 
 Section Examples.
 
-  Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat}.
+  Context `{HasTrChoice 0 nat}.
 
   (** The Fourier series of [cos] converges to it at every point. *)
-  Example fourier_cos_pointwise (x : R) : Un_cv (fun N => fourier_partial cos N x) (cos x).
+  Example fourier_cos_pointwise `{lem : ExcludedMiddle} `{ua : Univalence}
+      (x : R) : Un_cv (fun N => fourier_partial cos N x) (cos x).
   Proof.
     pose proof Rlt_0_1 as p1.
     assert (b : forall t, {l : R & prod (derivable_pt_lim cos t l) (Rabs l ≤ 1)}).
@@ -187,7 +192,8 @@ Section Examples.
   Qed.
 
   (** At its jump the square wave's series converges to the mean of the two sides. *)
-  Example fourier_square_at_zero : Un_cv (fun N => fourier_partial square_wave N 0) 0.
+  Example fourier_square_at_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+      : Un_cv (fun N => fourier_partial square_wave N 0) 0.
   Proof.
     pose proof Rlt_0_1 as p1.
     pose proof Rlt_0_2 as p2.

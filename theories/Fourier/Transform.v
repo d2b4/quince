@@ -35,13 +35,12 @@ Local Open Scope hierarchy_scope.
 
 (** * 1. The character *)
 
-Definition fourier_char (t x : R) : C := Cexp (Ci * C_of_R (- (2 * pi * (t * x)))).
+Definition fourier_char `{lem : ExcludedMiddle} `{ua : Univalence}
+    (t x : R) : C := Cexp (Ci * C_of_R (- (2 * pi * (t * x)))).
 
 Section Character.
 
-  Context `{ExcludedMiddle}.
-
-  Lemma fourier_char_parts (t x : R)
+  Lemma fourier_char_parts `{lem : ExcludedMiddle} `{ua : Univalence} (t x : R)
     : fourier_char t x = Build_C (cos (2 * pi * (t * x))) (- sin (2 * pi * (t * x))).
   Proof.
     unfold fourier_char.
@@ -49,7 +48,8 @@ Section Character.
     reflexivity.
   Qed.
 
-  Lemma Cmod_fourier_char (t x : R) : Cmod (fourier_char t x) = 1.
+  Lemma Cmod_fourier_char `{lem : ExcludedMiddle} `{ua : Univalence}
+      (t x : R) : Cmod (fourier_char t x) = 1.
   Proof.
     rewrite fourier_char_parts.
     apply Cmod_unit.
@@ -58,7 +58,7 @@ Section Character.
   Qed.
 
   (** [e^{−ia} e^{−ib} = e^{−i(a + b)}], at angles [a] and [b]. *)
-  Local Lemma angle_mult (a b : R)
+  Local Lemma angle_mult `{lem : ExcludedMiddle} `{ua : Univalence} (a b : R)
     : Build_C (cos (a + b)) (- sin (a + b))
       = Build_C (cos a) (- sin a) * Build_C (cos b) (- sin b).
   Proof.
@@ -66,7 +66,7 @@ Section Character.
     apply path_C; cbn; cring_paths.
   Qed.
 
-  Lemma fourier_char_plus_r (t x y : R)
+  Lemma fourier_char_plus_r `{lem : ExcludedMiddle} `{ua : Univalence} (t x y : R)
     : fourier_char t (x + y) = fourier_char t x * fourier_char t y.
   Proof.
     rewrite !fourier_char_parts, <- angle_mult.
@@ -74,7 +74,7 @@ Section Character.
     rewrite e. reflexivity.
   Qed.
 
-  Lemma fourier_char_plus_l (s t x : R)
+  Lemma fourier_char_plus_l `{lem : ExcludedMiddle} `{ua : Univalence} (s t x : R)
     : fourier_char (s + t) x = fourier_char s x * fourier_char t x.
   Proof.
     rewrite !fourier_char_parts, <- angle_mult.
@@ -82,7 +82,8 @@ Section Character.
     rewrite e. reflexivity.
   Qed.
 
-  Lemma Cconj_fourier_char (t x : R) : Cconj (fourier_char t x) = fourier_char (- t) x.
+  Lemma Cconj_fourier_char `{lem : ExcludedMiddle} `{ua : Univalence}
+      (t x : R) : Cconj (fourier_char t x) = fourier_char (- t) x.
   Proof.
     rewrite !fourier_char_parts.
     assert (e : 2 * pi * (- t * x) = - (2 * pi * (t * x))) by cring_paths.
@@ -94,9 +95,9 @@ End Character.
 
 Section Transform.
 
-  Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat}.
+  Context `{HasTrChoice 0 nat}.
 
-  Lemma continuity_pt_fourier_char_re (t x : R)
+  Lemma continuity_pt_fourier_char_re `{lem : ExcludedMiddle} `{ua : Univalence} (t x : R)
     : continuity_pt (fun y => Re (fourier_char t y)) x.
   Proof.
     refine (transport (fun g => continuity_pt g x) (path_forall _ _ _)
@@ -106,7 +107,7 @@ Section Transform.
     rewrite e. reflexivity.
   Qed.
 
-  Lemma continuity_pt_fourier_char_im (t x : R)
+  Lemma continuity_pt_fourier_char_im `{lem : ExcludedMiddle} `{ua : Univalence} (t x : R)
     : continuity_pt (fun y => Im (fourier_char t y)) x.
   Proof.
     refine (transport (fun g => continuity_pt g x) (path_forall _ _ _)
@@ -116,40 +117,45 @@ Section Transform.
     rewrite e. exact (fst (sin_cos_neg _)).
   Qed.
 
-  Global Instance measurable_fourier_char_re (t : R)
+  Global Instance measurable_fourier_char_re `{lem : ExcludedMiddle} `{ua : Univalence} (t : R)
     : IsMeasurableMap (fun x => Re (fourier_char t x))
     := measurable_of_continuity_pt _ (continuity_pt_fourier_char_re t).
 
-  Global Instance measurable_fourier_char_im (t : R)
+  Global Instance measurable_fourier_char_im `{lem : ExcludedMiddle} `{ua : Univalence} (t : R)
     : IsMeasurableMap (fun x => Im (fourier_char t x))
     := measurable_of_continuity_pt _ (continuity_pt_fourier_char_im t).
 
   (** * 2. The transform and its bound *)
 
-  Definition fourier_transform (f : R -> C) (t : R) : C
+  Definition fourier_transform `{lem : ExcludedMiddle} `{ua : Univalence} (f : R -> C) (t : R) : C
     := Cintegral lebesgue (fun x => f x * fourier_char t x).
 
-  Global Instance cintegrable_fourier (f : R -> C) `{!IsCIntegrable lebesgue f} (t : R)
+  Global Instance cintegrable_fourier `{lem : ExcludedMiddle} `{ua : Univalence}
+      (f : R -> C) `{!IsCIntegrable lebesgue f} (t : R)
     : IsCIntegrable lebesgue (fun x => f x * fourier_char t x).
   Proof.
     refine (cintegrable_mult_bounded lebesgue f (fourier_char t) 1 _).
     intros x. rewrite Cmod_fourier_char. exact (Rle_refl _).
   Qed.
 
-  Lemma Cmod_mult_fourier_char (z : C) (t x : R) : Cmod (z * fourier_char t x) = Cmod z.
+  Lemma Cmod_mult_fourier_char `{lem : ExcludedMiddle} `{ua : Univalence}
+      (z : C) (t x : R) : Cmod (z * fourier_char t x) = Cmod z.
   Proof.
     rewrite Cmod_mult, Cmod_fourier_char. cring_paths.
   Qed.
 
-  Theorem fourier_transform_bound (f : R -> C) `{!IsCIntegrable lebesgue f} (t : R)
+  Theorem fourier_transform_bound `{lem : ExcludedMiddle} `{ua : Univalence}
+      (f : R -> C) `{!IsCIntegrable lebesgue f} (t : R)
     : Cmod (fourier_transform f t) ≤ integral lebesgue (fun x => Cmod (f x)).
   Proof.
     refine (transport (fun u => Cmod (fourier_transform f t) ≤ integral lebesgue u)
-              (path_forall _ _ _) (Cmod_Cintegral_le lebesgue _)).
+              (path_forall (fun x => Cmod (f x * fourier_char t x)) (fun x => Cmod (f x)) _)
+              (Cmod_Cintegral_le lebesgue (fun x => f x * fourier_char t x))).
     intros x. exact (Cmod_mult_fourier_char _ _ _).
   Qed.
 
-  Lemma fourier_transform_minus (f g : R -> C) `{!IsCIntegrable lebesgue f}
+  Lemma fourier_transform_minus `{lem : ExcludedMiddle} `{ua : Univalence}
+      (f g : R -> C) `{!IsCIntegrable lebesgue f}
     `{!IsCIntegrable lebesgue g} (t : R)
     : fourier_transform (fun x => f x - g x) t = fourier_transform f t - fourier_transform g t.
   Proof.
@@ -161,7 +167,8 @@ Section Transform.
 
   (** * 3. Integrals under translation and dilation *)
 
-  Global Instance cintegrable_translate (b : R) (g : R -> C) `{!IsCIntegrable lebesgue g}
+  Global Instance cintegrable_translate `{lem : ExcludedMiddle} `{ua : Univalence}
+      (b : R) (g : R -> C) `{!IsCIntegrable lebesgue g}
     : IsCIntegrable lebesgue (fun x => g (x - b)).
   Proof.
     split.
@@ -169,7 +176,8 @@ Section Transform.
     - exact (integrable_translate b (fun x => Im (g x))).
   Qed.
 
-  Lemma Cintegral_translate (b : R) (g : R -> C) `{!IsCIntegrable lebesgue g}
+  Lemma Cintegral_translate `{lem : ExcludedMiddle} `{ua : Univalence}
+      (b : R) (g : R -> C) `{!IsCIntegrable lebesgue g}
     : Cintegral lebesgue (fun x => g (x - b)) = Cintegral lebesgue g.
   Proof.
     apply path_C.
@@ -177,7 +185,8 @@ Section Transform.
     - exact (integral_translate b (fun x => Im (g x))).
   Qed.
 
-  Lemma cintegrable_dilate (c : R) (hc : c <> 0) (g : R -> C) `{!IsCIntegrable lebesgue g}
+  Lemma cintegrable_dilate `{lem : ExcludedMiddle} `{ua : Univalence}
+      (c : R) (hc : c <> 0) (g : R -> C) `{!IsCIntegrable lebesgue g}
     : IsCIntegrable lebesgue (fun x => g (c * x)).
   Proof.
     split.
@@ -185,7 +194,8 @@ Section Transform.
     - exact (integrable_dilate c hc (fun x => Im (g x))).
   Qed.
 
-  Lemma Cintegral_dilate (c : R) (hc : c <> 0) (g : R -> C) `{!IsCIntegrable lebesgue g}
+  Lemma Cintegral_dilate `{lem : ExcludedMiddle} `{ua : Univalence}
+      (c : R) (hc : c <> 0) (g : R -> C) `{!IsCIntegrable lebesgue g}
     : Cintegral lebesgue (fun x => g (c * x)) = C_of_R (/ Rabs c) * Cintegral lebesgue g.
   Proof.
     apply path_C; cbn.
@@ -195,7 +205,8 @@ Section Transform.
 
   (** * 4. Translation, modulation, dilation *)
 
-  Theorem fourier_translate (f : R -> C) `{!IsCIntegrable lebesgue f} (b t : R)
+  Theorem fourier_translate `{lem : ExcludedMiddle} `{ua : Univalence}
+      (f : R -> C) `{!IsCIntegrable lebesgue f} (b t : R)
     : fourier_transform (fun x => f (x - b)) t = fourier_char t b * fourier_transform f t.
   Proof.
     unfold fourier_transform.
@@ -210,7 +221,7 @@ Section Transform.
     rewrite e. cring_paths.
   Qed.
 
-  Theorem fourier_modulate (f : R -> C) (b t : R)
+  Theorem fourier_modulate `{lem : ExcludedMiddle} `{ua : Univalence} (f : R -> C) (b t : R)
     : fourier_transform (fun x => Cconj (fourier_char b x) * f x) t = fourier_transform f (t - b).
   Proof.
     unfold fourier_transform.
@@ -220,7 +231,8 @@ Section Transform.
     rewrite e, fourier_char_plus_l. cring_paths.
   Qed.
 
-  Theorem fourier_dilate (f : R -> C) `{!IsCIntegrable lebesgue f} (b t : R) (hb : b <> 0)
+  Theorem fourier_dilate `{lem : ExcludedMiddle} `{ua : Univalence}
+      (f : R -> C) `{!IsCIntegrable lebesgue f} (b t : R) (hb : b <> 0)
     : fourier_transform (fun x => f (b * x)) t
       = C_of_R (/ Rabs b) * fourier_transform f (t / b).
   Proof.
@@ -236,7 +248,8 @@ End Transform.
 
 (** * 5. Examples *)
 
-Example fourier_char_at_zero `{ExcludedMiddle} (t : R) : fourier_char t 0 = 1.
+Example fourier_char_at_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+    (t : R) : fourier_char t 0 = 1.
 Proof.
   rewrite fourier_char_parts.
   assert (e : 2 * pi * (t * 0) = 0) by cring_paths.
@@ -244,7 +257,8 @@ Proof.
   apply path_C; cbn; cring_paths.
 Qed.
 
-Example fourier_transform_of_zero `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} (t : R)
+Example fourier_transform_of_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{HasTrChoice 0 nat} (t : R)
   : fourier_transform (fun _ => 0) t = 0.
 Proof.
   unfold fourier_transform.

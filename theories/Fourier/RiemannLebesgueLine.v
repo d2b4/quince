@@ -27,10 +27,11 @@ Local Open Scope hierarchy_scope.
 
 Section RiemannLebesgueLine.
 
-  Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat}.
+  Context `{HasTrChoice 0 nat}.
 
   (** With [h = 1/(2t)], the character at [h] is [-1]. *)
-  Local Lemma fourier_char_half (t : R) (nt : t <> 0) : fourier_char t (/ (2 * t)) = - 1.
+  Local Lemma fourier_char_half `{lem : ExcludedMiddle} `{ua : Univalence}
+      (t : R) (nt : t <> 0) : fourier_char t (/ (2 * t)) = - 1.
   Proof.
     rewrite fourier_char_parts.
     assert (e : 2 * pi * (t * / (2 * t)) = pi).
@@ -40,7 +41,8 @@ Section RiemannLebesgueLine.
     apply path_C; cbn; cring_paths.
   Qed.
 
-  Local Lemma half_small (d t : R) (pd : 0 < d) (ht : / d ≤ Rabs t) : Rabs (/ (2 * t)) < d.
+  Local Lemma half_small `{lem : ExcludedMiddle} `{ua : Univalence}
+      (d t : R) (pd : 0 < d) (ht : / d ≤ Rabs t) : Rabs (/ (2 * t)) < d.
   Proof.
     pose proof (Rlt_le_trans _ _ _ (Rinv_pos _ pd) ht) as pt.
     assert (nt : t <> 0).
@@ -67,7 +69,8 @@ Section RiemannLebesgueLine.
   Qed.
 
   (** The transform at [t] is half that of [f − f(· − 1/(2t))]. *)
-  Local Lemma two_transform (f : R -> C) `{!IsCIntegrable lebesgue f} (t : R) (nt : t <> 0)
+  Local Lemma two_transform `{lem : ExcludedMiddle} `{ua : Univalence}
+      (f : R -> C) `{!IsCIntegrable lebesgue f} (t : R) (nt : t <> 0)
     : 2 * Cmod (fourier_transform f t)
       = Cmod (fourier_transform (fun x => f x - f (x - / (2 * t))) t).
   Proof.
@@ -80,7 +83,8 @@ Section RiemannLebesgueLine.
     reflexivity.
   Qed.
 
-  Theorem riemann_lebesgue_line (f : R -> C) `{!IsCIntegrable lebesgue f} (eps : R) (he : 0 < eps)
+  Theorem riemann_lebesgue_line `{lem : ExcludedMiddle} `{ua : Univalence}
+      (f : R -> C) `{!IsCIntegrable lebesgue f} (eps : R) (he : 0 < eps)
     : merely {M : R & forall t, M ≤ Rabs t -> Cmod (fourier_transform f t) < eps}.
   Proof.
     pose proof (islp_one_of_integrable lebesgue (fun x => Re (f x))) as lr.

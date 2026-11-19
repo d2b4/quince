@@ -19,7 +19,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Truncations.Core Spaces.Nat.Core.
+From HoTT Require Import Basics Types ExcludedMiddle Truncations.Core Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Notations CRingTactic.
 From Quince.Reals Require Import Axioms Derived Inequalities Dist.
 From Quince.Numbers Require Import Linarith.
@@ -30,7 +30,7 @@ Local Open Scope hierarchy_scope.
 
 Section Extend.
 
-  Context (g : R -> R) (hz : forall x, (x ≤ - pi) + (pi ≤ x) -> g x = 0).
+  Context `{lem : ExcludedMiddle} `{ua : Univalence} (g : R -> R) (hz : forall x, (x ≤ - pi) + (pi ≤ x) -> g x = 0).
 
   (** * 1. Two points that differ by a multiple of the period *)
 
@@ -183,9 +183,10 @@ End Extend.
 
 (** * 4. Examples *)
 
-Example periodic_extend_at (g : R -> R) (x : R)
+Example periodic_extend_at `{lem : ExcludedMiddle} `{ua : Univalence} (g : R -> R) (x : R)
   : periodic_extend g x
     = g (x + INR (period_reduce_nat x).1 * (2 * pi) - INR (period_reduce_nat x).2.1 * (2 * pi))
   := idpath.
 
-Example periodic_extend_zero (x : R) : periodic_extend (fun _ => 0) x = 0 := idpath.
+Example periodic_extend_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+    (x : R) : periodic_extend (fun _ => 0) x = 0 := idpath.

@@ -68,46 +68,51 @@ Qed.
 
 Section TrigFunctions.
 
-  Context `{Univalence} `{ExcludedMiddle}.
-
   (** * 2. The functions *)
 
-  Definition trig_norm (k : nat) : R
+  Definition trig_norm `{lem : ExcludedMiddle} `{ua : Univalence} (k : nat) : R
     := match k with
        | O => / sqrt (2 * pi)
        | S _ => / sqrt pi
        end.
 
-  Definition trig_code (c : nat * Bool) (x : R) : R
+  Definition trig_code `{lem : ExcludedMiddle} `{ua : Univalence} (c : nat * Bool) (x : R) : R
     := if snd c then / sqrt pi * sin (INR (S (fst c)) * x)
        else trig_norm (fst c) * cos (INR (fst c) * x).
 
-  Definition trig (n : nat) : R -> R := trig_code (trig_half n).
+  Definition trig `{lem : ExcludedMiddle} `{ua : Univalence}
+      (n : nat) : R -> R := trig_code (trig_half n).
 
-  Lemma continuity_pt_trig_code (c : nat * Bool) (x : R) : continuity_pt (trig_code c) x.
+  Lemma continuity_pt_trig_code `{lem : ExcludedMiddle} `{ua : Univalence}
+      (c : nat * Bool) (x : R) : continuity_pt (trig_code c) x.
   Proof.
     destruct c as [a []]; unfold trig_code; cbn;
       apply continuity_pt_scal; [apply continuity_pt_sin_freq | apply continuity_pt_cos_freq].
   Qed.
 
-  Lemma continuity_pt_trig (n : nat) (x : R) : continuity_pt (trig n) x.
+  Lemma continuity_pt_trig `{lem : ExcludedMiddle} `{ua : Univalence}
+      (n : nat) (x : R) : continuity_pt (trig n) x.
   Proof. exact (continuity_pt_trig_code _ x). Qed.
 
-  Global Instance measurable_trig (n : nat) : IsMeasurableMap (trig n)
+  Global Instance measurable_trig `{lem : ExcludedMiddle} `{ua : Univalence}
+      (n : nat) : IsMeasurableMap (trig n)
     := measurable_of_continuity_pt _ (continuity_pt_trig n).
 
   (** The trigonometric polynomial with coefficients [a], of the first [M] functions. *)
-  Definition trig_sum (a : nat -> R) (M : nat) (x : R) : R
+  Definition trig_sum `{lem : ExcludedMiddle} `{ua : Univalence}
+      (a : nat -> R) (M : nat) (x : R) : R
     := sum_range (fun n => a n * trig n x) M.
 
-  Lemma continuity_pt_trig_sum (a : nat -> R) (M : nat) (x : R)
+  Lemma continuity_pt_trig_sum `{lem : ExcludedMiddle} `{ua : Univalence}
+      (a : nat -> R) (M : nat) (x : R)
     : continuity_pt (trig_sum a M) x.
   Proof.
     apply (continuity_pt_sum_range (fun n y => a n * trig n y)). intros k.
     exact (continuity_pt_scal _ _ x (continuity_pt_trig k x)).
   Qed.
 
-  Lemma trig_norm_bound (k : nat) : trig_norm k ≤ / sqrt pi.
+  Lemma trig_norm_bound `{lem : ExcludedMiddle} `{ua : Univalence}
+      (k : nat) : trig_norm k ≤ / sqrt pi.
   Proof.
     destruct k as [| k]; cbn; [| exact (Rle_refl _)].
     apply (Rinv_le_contravar _ _ (sqrt_lt_pos _ pi_pos)).
@@ -115,13 +120,14 @@ Section TrigFunctions.
     pose proof pi_pos. linarith.
   Qed.
 
-  Lemma trig_norm_nonneg (k : nat) : 0 ≤ trig_norm k.
+  Lemma trig_norm_nonneg `{lem : ExcludedMiddle} `{ua : Univalence} (k : nat) : 0 ≤ trig_norm k.
   Proof.
     destruct k as [| k]; apply Rlt_le_incl; [exact (inv_sqrt_pos _ two_pi_pos)
                                             | exact (inv_sqrt_pos _ pi_pos)].
   Qed.
 
-  Lemma trig_bound (n : nat) (x : R) : Rabs (trig n x) ≤ / sqrt pi.
+  Lemma trig_bound `{lem : ExcludedMiddle} `{ua : Univalence}
+      (n : nat) (x : R) : Rabs (trig n x) ≤ / sqrt pi.
   Proof.
     unfold trig. destruct (trig_half n) as [a []]; unfold trig_code; cbn; rewrite Rabs_mult.
     - rewrite (Rabs_pos_eq _ (Rlt_le_incl _ _ (inv_sqrt_pos _ pi_pos))).
@@ -143,21 +149,24 @@ Example trig_half_four : trig_half 4%nat = (2%nat, false) := idpath.
 
 Example trig_step_at (k : nat) : trig_step (k, true) = (S k, false) := idpath.
 
-Example trig_norm_at `{ExcludedMiddle} : trig_norm 1%nat = / sqrt pi := idpath.
+Example trig_norm_at `{lem : ExcludedMiddle} `{ua : Univalence}
+    : trig_norm 1%nat = / sqrt pi := idpath.
 
-Example trig_zero_at `{ExcludedMiddle} (x : R)
+Example trig_zero_at `{lem : ExcludedMiddle} `{ua : Univalence} (x : R)
   : trig 0%nat x = / sqrt (2 * pi) * cos (INR 0%nat * x)
   := idpath.
 
-Example trig_one_at `{ExcludedMiddle} (x : R) : trig 1%nat x = / sqrt pi * sin (INR 1%nat * x)
+Example trig_one_at `{lem : ExcludedMiddle} `{ua : Univalence}
+    (x : R) : trig 1%nat x = / sqrt pi * sin (INR 1%nat * x)
   := idpath.
 
-Example trig_two_at `{ExcludedMiddle} (x : R) : trig 2%nat x = / sqrt pi * cos (INR 1%nat * x)
+Example trig_two_at `{lem : ExcludedMiddle} `{ua : Univalence}
+    (x : R) : trig 2%nat x = / sqrt pi * cos (INR 1%nat * x)
   := idpath.
 
-Example trig_code_at `{ExcludedMiddle} (k : nat) (x : R)
+Example trig_code_at `{lem : ExcludedMiddle} `{ua : Univalence} (k : nat) (x : R)
   : trig_code (k, true) x = / sqrt pi * sin (INR (S k) * x)
   := idpath.
 
-Example trig_sum_one_at `{ExcludedMiddle} (a : nat -> R) (x : R)
+Example trig_sum_one_at `{lem : ExcludedMiddle} `{ua : Univalence} (a : nat -> R) (x : R)
   : trig_sum a 1%nat x = 0 + a 0%nat * trig 0%nat x := idpath.

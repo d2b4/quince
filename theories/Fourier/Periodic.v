@@ -15,7 +15,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Truncations.Core ExcludedMiddle.
+From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Notations CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Dist.
 From Quince.Numbers Require Import Linarith.
@@ -25,9 +25,11 @@ Local Open Scope hierarchy_scope.
 
 (** * 1. Periodic functions *)
 
-Definition periodic (f : R -> R) : Type := forall x, f (x + 2 * pi) = f x.
+Definition periodic `{lem : ExcludedMiddle} `{ua : Univalence}
+    (f : R -> R) : Type := forall x, f (x + 2 * pi) = f x.
 
-Lemma periodic_INR (g : R -> R) (hp : periodic g) (k : nat) (w : R)
+Lemma periodic_INR `{lem : ExcludedMiddle} `{ua : Univalence}
+    (g : R -> R) (hp : periodic g) (k : nat) (w : R)
   : g (w + INR k * (2 * pi)) = g w.
 Proof.
   induction k as [| k IH].
@@ -36,25 +38,28 @@ Proof.
     rewrite e, (hp _). exact IH.
 Qed.
 
-Lemma periodic_neg_INR (g : R -> R) (hp : periodic g) (k : nat) (w : R)
+Lemma periodic_neg_INR `{lem : ExcludedMiddle} `{ua : Univalence}
+    (g : R -> R) (hp : periodic g) (k : nat) (w : R)
   : g (w + - (INR k * (2 * pi))) = g w.
 Proof.
   refine ((periodic_INR g hp k _)^ @ ap g _). cring_paths.
 Qed.
 
-Lemma periodic_reflect (g : R -> R) (hp : periodic g) (x : R) : periodic (fun t => g (x - t)).
+Lemma periodic_reflect `{lem : ExcludedMiddle} `{ua : Univalence}
+    (g : R -> R) (hp : periodic g) (x : R) : periodic (fun t => g (x - t)).
 Proof.
   intros t. refine ((hp _)^ @ ap g _). cring_paths.
 Qed.
 
-Lemma periodic_mult (g h : R -> R) (hg : periodic g) (hh : periodic h)
+Lemma periodic_mult `{lem : ExcludedMiddle} `{ua : Univalence}
+    (g h : R -> R) (hg : periodic g) (hh : periodic h)
   : periodic (fun t => g t * h t).
 Proof.
   intros t. cbn beta. rewrite (hg t), (hh t). reflexivity.
 Qed.
 
 (** Every point is moved into [[-π, π]] by a multiple of the period. *)
-Lemma period_reduce_nat (x : R)
+Lemma period_reduce_nat `{lem : ExcludedMiddle} `{ua : Univalence} (x : R)
   : {m : nat & {n : nat & prod (- pi ≤ x + INR m * (2 * pi) - INR n * (2 * pi))
        (x + INR m * (2 * pi) - INR n * (2 * pi) ≤ pi)}}.
 Proof.
@@ -83,7 +88,7 @@ Proof.
     refine (S (floor_nat z); (0%nat; (_, _))); rewrite e0, eS; linarith.
 Qed.
 
-Lemma period_reduce (x : R)
+Lemma period_reduce `{lem : ExcludedMiddle} `{ua : Univalence} (x : R)
   : {s : R & prod (prod (- pi ≤ x + s) (x + s ≤ pi))
        (forall g : R -> R, periodic g -> forall w, g (w + s) = g w)}.
 Proof.
@@ -100,7 +105,7 @@ Qed.
 
 Section Bounded.
 
-  Context `{ExcludedMiddle} (f : R -> R) (hf : forall x, continuity_pt f x) (hp : periodic f).
+  Context `{lem : ExcludedMiddle} `{ua : Univalence} (f : R -> R) (hf : forall x, continuity_pt f x) (hp : periodic f).
 
   Lemma periodic_bounded : merely {B : R & prod (0 < B) (forall x, Rabs (f x) ≤ B)}.
   Proof.
@@ -144,4 +149,5 @@ End Bounded.
 
 (** * 3. Examples *)
 
-Example periodic_const (c : R) : periodic (fun _ => c) := fun _ => idpath.
+Example periodic_const `{lem : ExcludedMiddle} `{ua : Univalence}
+    (c : R) : periodic (fun _ => c) := fun _ => idpath.
