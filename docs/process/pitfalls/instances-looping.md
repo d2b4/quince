@@ -67,3 +67,8 @@ search, check the entry on records at a product's structure below.
   operations opaque. Give the instance: `(IsMeasurableMap0 :=
   measurable_real_opp (D n) (IsMeasurableMap0 := mD n))`
   (Statistics/MLENormal, 2026-11-18).
+- On the cuts, `unfold beta_dens. exact _.` and `unfold gamma_dens.
+  exact _.` for `IsMeasurableMap (fun x => c * f x)`, with `c` a quotient
+  by `beta a b ha hb` or `gamma a ha`, ran out of 2 GB; under the axioms
+  they took no time. Give the instance: `exact (measurable_real_scal _
+  _)` (Statistics/BetaLaw and GammaLaw, 2026-11-18).

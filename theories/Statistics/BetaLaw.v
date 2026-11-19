@@ -120,7 +120,7 @@ Section BetaLaw.
   Qed.
 
   #[local] Instance measurable_beta_dens : IsMeasurableMap (beta_dens a b ha hb).
-  Proof. unfold beta_dens. exact _. Qed.
+  Proof. unfold beta_dens. exact (measurable_real_scal _ _). Qed.
 
   #[local] Instance integrable_beta_dens : IsIntegrable lebesgue (beta_dens a b ha hb).
   Proof. pose proof (integrable_beta_unit a b ha hb). unfold beta_dens. exact _. Qed.

@@ -131,7 +131,7 @@ Section GammaLaw.
   Qed.
 
   #[local] Instance measurable_gamma_dens : IsMeasurableMap (gamma_dens a b ha).
-  Proof. unfold gamma_dens. exact _. Qed.
+  Proof. unfold gamma_dens. exact (measurable_real_scal _ _). Qed.
 
   Lemma b_neq_0 : b <> 0.
   Proof. intro e. rewrite e in hb. exact (Rlt_irrefl _ hb). Qed.

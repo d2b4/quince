@@ -351,17 +351,28 @@ Notation is_upper_bound := (@is_upper_bound_pred R R_le).
 
 Notation is_lub := (@is_lub_pred R R_le).
 
+(** [bound] and [completeness] are universe polymorphic, as the axiom and
+    the definition of Reals/Completeness were: monomorphic, they fixed the
+    universe of every predicate given to them at one global level, and
+    two statements that reached it by different routes, such as
+    Measure/ContinuousDense's [tent_near] and [step_dense_lp], could not
+    be used together. *)
+#[universes(polymorphic)]
 Definition bound (E : R -> HProp) : Type := merely {m : R & is_upper_bound E m}.
 
 (** The tenth axiom of Reals/Completeness, a theorem here: the least
-    upper bound of [cuts_model]. *)
-Definition completeness `{ExcludedMiddle} `{Univalence}
-  : forall E : R -> HProp, bound E -> merely {x : R & E x} -> {m : R & is_lub E m}
-  := transport (fun L : R -> R -> Type =>
+    upper bound of [cuts_model]. Opaque, so that the universes of its
+    proof stay private: transparent, it took more than 300. *)
+#[universes(polymorphic)]
+Lemma completeness `{ExcludedMiddle} `{Univalence}
+  : forall E : R -> HProp, bound E -> merely {x : R & E x} -> {m : R & is_lub E m}.
+Proof.
+  exact (transport (fun L : R -> R -> Type =>
                   forall E : R -> HProp,
                   merely {m : R & @is_upper_bound_pred R (@lt_or_eq R L) E m}
                   -> merely {x : R & E x} -> {m : R & @is_lub_pred R (@lt_or_eq R L) E m})
-       path_Rlt (complete_field_lub (IsCompleteField := reals_complete cuts_model)).
+       path_Rlt (complete_field_lub (IsCompleteField := reals_complete cuts_model))).
+Qed.
 
 (** The predicate of being [0], and its least upper bound. *)
 Definition is_zero `{Univalence} (x : R) : HProp := Build_HProp (x = 0).

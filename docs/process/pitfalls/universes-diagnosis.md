@@ -158,3 +158,15 @@ is written and when to add one.
   R_cut_lt.u0"), `GaussianLinear`, `BetaLaw` and `GammaLaw`; a lemma
   made `#[universes(polymorphic)]` in a monomorphic file did not help
   (backlog, 2026-11-18).
+- The cause of the item above, found 2026-11-18 (step (12) of the gap
+  "The Dedekind cuts as the reals"): `bound` and `completeness` of
+  Reals/Dedekind were monomorphic, as the file is, so every predicate
+  given to them sat at `HProp@{bound.u2}`. Under the axioms both were
+  universe polymorphic (HoTT's `Basics` turns polymorphism on in every
+  file that loads it). Made `#[universes(polymorphic)]`, with
+  `completeness` a `Lemma ... Qed` so that its proof's universes stay
+  private (transparent, it took more than 300), they cleared
+  `ContinuousDense`, `GaussianLinear` and `GaussianVector`. To see such
+  a pin, `Set Printing Universes. About <name>.` in a scratch file:
+  a named global level (`bound.u2`, `R_cut_lt.u0`) in a statement where
+  the axioms had a free one is the sign.

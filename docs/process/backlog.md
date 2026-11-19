@@ -667,28 +667,18 @@ maintain status columns. Pitfalls met while proving are in
   `cipher_cross_lt` and `cipher_cross_diag`, but `CipherCross` imports `CipherMask`
   (for `vec_one` and `digit_cross_lt`), which uses `cipher_mul_digits`; moving it means
   reordering those imports.
-- 2026-11-18: the trial switch to the cuts (foundation gap "The Dedekind
-  cuts as the reals", step (6)) fails at `Measure/ContinuousDense`'s
-  first theorem (line 178, and the one after it): `tent_near`'s
-  statement fixes three universe levels of `lebesgue` at `bound.u2` (its
-  `lp_integral`), `step_dense_lp`'s at `R_cut_lt.u0`, and two global
-  levels do not unify, so `il` of the one is not of the other's type. Tried: a
-  `Constraint bound.u2 = R_cut_lt.u0` in `Reals/Dedekind` (inconsistent
-  with `Integral`'s `lintegral_sup_seq`) and `R_cut_lt.u0 <= bound.u2`
-  (no change here, and three Tonelli calls then fail). Not checked on
-  the cuts behind it: `ComplexDense`, `ShearedPlane`, `ShearedPlaneLimit`,
-  `TranslateContinuous` and 12 files of `Fourier/`. Next to try: state
-  `step_dense_lp` with the `lp_integral` bound `tent_near` takes, so the
-  two statements fix the same level.
-- 2026-11-18: the same pinning stops four files of `Statistics/` in the
-  trial of step (9). `GaussianVector` line 103: `joint_density`'s
-  statement fixes `Density`'s third level at `R_cut_lt.u0` and the
-  section's `dd` at `completeness.u0`, which lies strictly above it
-  ("Cannot enforce completeness.u0 = R_cut_lt.u0"). `GaussianLinear`
-  line 121: `indep_next`'s `IndependentRV` against `char_fn_add`'s (a
-  universe inconsistency; making `indep_next` universe polymorphic did
-  not help). `BetaLaw` line 72 and `GammaLaw` line 68: `exact` of
-  `lintegral_unit_cut` and `lintegral_improper_pos` into a goal of the
-  same printed type. Not checked behind them: `MLENormal`. One cause,
-  levels of `Reals/Dedekind` that statements fix and that cannot be made
-  equal, so a fix there is likely to clear all five files.
+- 2026-11-18: `Measure/ShearedPlaneLimit` line 213 fails on the cuts
+  (foundation gap "The Dedekind cuts as the reals", step (12)); the
+  other files held back by universe pins compile since `bound` and
+  `completeness` became polymorphic. `section_cv` and `translate_mod_cv`
+  are polymorphic, but their statements fix positions 2, 7-9 of
+  `lebesgue` at `R_cut_structure.u774` and position 10 at `R_cut_lt.u0`,
+  while the theorem's `IsIntegrable0` has free levels there that
+  `integrable_lift` (`Measure/ShearedPlane`, which ties position 2 of its
+  input and output) cannot bring down. Tried at the step: the
+  hypothesis itself, `integrable_lift` with and without
+  `choice_relevel`, and the proof of `section_cv` inlined (its
+  `translate_mod_cv` call fails the same way). Next to try: state the
+  local lemmas with explicit universe binders so that minimization
+  leaves those positions free, or compare with the statements' levels
+  under the axioms. `Fourier/` rests on it.

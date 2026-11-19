@@ -194,6 +194,16 @@ instance given by hand. Opacity did not remove the out-of-memory
 elaboration of `Analysis/PowLimit` (backlog). Not yet: whether the
 `Section Classical` of steps (1)-(10) meets the decision's rule on
 sections, a question for the owner (backlog); `Fourier/` waits for it.
+Step (12), 2026-11-18: `bound` and `completeness` of `Reals/Dedekind`
+are universe polymorphic, as the axioms were (`completeness` opaque, so
+its proof's universes stay private); monomorphic, they had fixed every
+predicate's universe at one global level. The trial then compiles 22
+of the 23 files of `Measure/` and `Statistics/` that steps (6) and (9)
+held back or that rest on those, 3,251 files in all
+(`BetaLaw` and `GammaLaw` with `measurable_real_scal` given by hand,
+search for it running out of memory). Not yet:
+`Measure/ShearedPlaneLimit`, whose local lemmas' statements fix levels of
+`lebesgue` that `ShearedPlane`'s relevel lemmas do not reach (backlog).
 Left: two
 `R`s cannot meet in one file, so the switch moves every file on
 `Reals/Axioms` (about 1,430) at once. Before it, the 40 files of
