@@ -57,7 +57,7 @@ Section Transfer.
     : Rabs (expectation P (fun x => h (W x)) - c) ≤ K.
   Proof.
     pose proof (fun x => derivable_continuous_pt _ x _ (hd x)) as hcont.
-    destruct (stein_solution h hcont Hb hb c hN h' hd Hd hb1) as [g [[d0 d1] [[b0 b1] b2]]].
+    destruct (stein_solution h Hb c h' Hd hcont hb hN hd hb1) as [g [[d0 d1] [[b0 b1] b2]]].
     pose proof (st g _ _ d0 d1 b0 b1 b2) as stg.
     assert (B0p : 0 ≤ 2 * (Hb + Rabs c)) by exact (Rle_trans _ _ _ (Rabs_pos _) (b0 0)).
     pose proof (fun w => derivable_continuous_pt _ w _ (d0 w)) as cg.

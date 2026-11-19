@@ -269,7 +269,7 @@ Section Block.
     assert (b : forall x, Rabs (emp i m x) ≤ 1) by (intros x; exact (unit_abs _ (emp_unit z loss hloss m hm i x))).
     assert (bg : forall x, Rabs (ghost_risk i m x) ≤ 1) by (intros x; exact (unit_abs _ (ghost_risk_unit z loss hloss m hm i x))).
     pose proof (integrable_cut C mC _ b) as X1. pose proof (integrable_cut C mC _ bg) as X2.
-    pose proof (integrable_cut C mC (fun _ => riskl i) (fun _ => unit_abs _ (risk_unit P z mz loss mloss hloss i)))
+    pose proof (integrable_cut C mC (fun _ => riskl i) (fun _ => unit_abs _ (risk_unit P z mz loss hloss mloss i)))
       as X3.
     assert (pe : forall F : X -> R, IsIntegrable mu (fun x => rind C x * F x)
                  -> IsMeasurableMap (fun x => rind C x * F x)

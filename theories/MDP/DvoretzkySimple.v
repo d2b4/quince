@@ -62,11 +62,6 @@ From Quince.MDP Require Import DvoretzkyL2 DvoretzkyExtended.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 
 (** The process [Xₙ₊₁ = Tₙ (Xₙ, ω) + Yₙ] from [X₀]. *)
@@ -88,15 +83,9 @@ Fixpoint ds_history {X : Type} (X0 : X -> R) (T : nat -> (nat -> R) * X -> R) (Y
      end.
 
 Section Setting.
-  Context `{HasTrChoice 0 nat} {X : Type} `{IsSigmaAlgebra X}
-    (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}
+  Context `{HasTrChoice 0 nat} {X : Type} `{IsSigmaAlgebra X} (P : (X -> HProp) -> R)
     (F : nat -> (X -> HProp) -> Type) `{!IsFiltration F}.
-  Context (theta : R) (X0 : X -> R) (Ys : nat -> X -> R)
-    `{hY : forall n, IsLp (pmeasure P) 2 (Ys n)}
-    (m0 : @IsMeasurableMap X R (F 0) _ X0) (mY : forall n, @IsMeasurableMap X R (F (S n)) _ (Ys n))
-    (hce : forall n, cond_exp (pmeasure P) (F n) (filtration_sigma n) (filtration_sub n)
-                       (l2_class (pmeasure P) (Ys n)) = zero_l2 (pmeasure P))
-    (l : R) (hs : infinite_sum (fun n => l2_inner (pmeasure P) (Ys n) (Ys n)) l).
+  Context (theta : R) (X0 : X -> R) (Ys : nat -> X -> R) (l : R).
 
   (** A map measurable over [Fₙ] stays measurable over [Fₙ₊₁]. *)
   Local Notation up n f := (measurable_filtration_le F n (S n) (leq_succ_r (leq_refl n)) _ f).
@@ -104,12 +93,13 @@ Section Setting.
   (** * 1. Random maps of the current value *)
 
   Section Current.
-    Context (T : nat -> R * X -> R)
-      (mT : forall n, @IsMeasurableMap (R * X) R (@measurable_prod R X _ (F n)) _ (T n)).
+    Context (T : nat -> R * X -> R).
 
     Local Notation Xs := (ds_process X0 T Ys).
 
-    Lemma ds_step_measurable (n : nat) (mX : @IsMeasurableMap X R (F n) _ (Xs n))
+    Lemma ds_step_measurable `{lem : ExcludedMiddle} `{ua : Univalence}
+        (mT : forall n, @IsMeasurableMap (R * X) R (@measurable_prod R X _ (F n)) _ (T n))
+        (n : nat) (mX : @IsMeasurableMap X R (F n) _ (Xs n))
       : @IsMeasurableMap X R (F n) _ (fun x => T n (Xs n x, x)).
     Proof.
       pose proof (@measurable_pair X R X (F n) _ _ (F n) _ _ (Xs n) idmap mX
@@ -117,14 +107,26 @@ Section Setting.
       exact (@measurable_compose X (R * X) R (F n) measurable_prod _ _ (T n) p (mT n)).
     Qed.
 
-    Lemma ds_adapted : IsAdapted F Xs.
+    Lemma ds_adapted `{lem : ExcludedMiddle} `{ua : Univalence}
+        (m0 : @IsMeasurableMap X R (F 0) _ X0)
+        (mY : forall n, @IsMeasurableMap X R (F (S n)) _ (Ys n))
+        (mT : forall n, @IsMeasurableMap (R * X) R (@measurable_prod R X _ (F n)) _ (T n))
+        : IsAdapted F Xs.
     Proof.
       intros n. induction n as [| n IH]; [exact m0 |].
       exact (measurable_real_plus (H := F (S n)) _ _
-               (IsMeasurableMap0 := up n (ds_step_measurable n IH)) (IsMeasurableMap1 := mY n)).
+               (IsMeasurableMap0 := up n (ds_step_measurable mT n IH)) (IsMeasurableMap1 := mY n)).
     Qed.
 
-    Theorem dvoretzky_simple_ae (alpha beta gamma : nat -> X -> R)
+    Theorem dvoretzky_simple_ae `{lem : ExcludedMiddle} `{ua : Univalence}
+        `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+        `{hY : forall n, IsLp (pmeasure P) 2 (Ys n)} (m0 : @IsMeasurableMap X R (F 0) _ X0)
+        (mY : forall n, @IsMeasurableMap X R (F (S n)) _ (Ys n))
+        (hce : forall n, cond_exp (pmeasure P) (F n) (filtration_sigma n) (filtration_sub n)
+                       (l2_class (pmeasure P) (Ys n)) = zero_l2 (pmeasure P))
+        (hs : infinite_sum (fun n => l2_inner (pmeasure P) (Ys n) (Ys n)) l)
+        (mT : forall n, @IsMeasurableMap (R * X) R (@measurable_prod R X _ (F n)) _ (T n))
+        (alpha beta gamma : nat -> X -> R)
       (ha0 : forall n, ae (pmeasure P) (fun x => 0 ≤ alpha n x))
       (hb0 : forall n, ae (pmeasure P) (fun x => 0 ≤ beta n x))
       (hc0 : forall n, ae (pmeasure P) (fun x => 0 ≤ gamma n x))
@@ -135,20 +137,28 @@ Section Setting.
       (hc : ae (pmeasure P) (fun x => cv_infty (sum_range (fun n => gamma n x))))
       : ae (pmeasure P) (fun x => Un_cv (fun n => Xs n x) theta).
     Proof.
-      exact (dvoretzky_theta_ae P F theta Xs (fun n x => T n (Xs n x, x)) Ys ds_adapted
-               (fun n => ds_step_measurable n (ds_adapted n)) (fun n x => idpath) hce l hs
+      exact (dvoretzky_theta_ae P F theta Xs (fun n x => T n (Xs n x, x)) Ys (ds_adapted m0 mY mT)
+               (fun n => (ds_step_measurable mT) n (ds_adapted m0 mY mT n)) (fun n x => idpath) hce l hs
                alpha beta gamma ha0 hb0 hc0 hT ha hb hc).
     Qed.
 
-    Corollary dvoretzky_simple (alpha beta gamma : nat -> R)
+    Corollary dvoretzky_simple `{lem : ExcludedMiddle} `{ua : Univalence}
+        `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+        `{hY : forall n, IsLp (pmeasure P) 2 (Ys n)} (m0 : @IsMeasurableMap X R (F 0) _ X0)
+        (mY : forall n, @IsMeasurableMap X R (F (S n)) _ (Ys n))
+        (hce : forall n, cond_exp (pmeasure P) (F n) (filtration_sigma n) (filtration_sub n)
+                       (l2_class (pmeasure P) (Ys n)) = zero_l2 (pmeasure P))
+        (hs : infinite_sum (fun n => l2_inner (pmeasure P) (Ys n) (Ys n)) l)
+        (mT : forall n, @IsMeasurableMap (R * X) R (@measurable_prod R X _ (F n)) _ (T n))
+        (alpha beta gamma : nat -> R)
       (ha0 : forall n, 0 ≤ alpha n) (hb0 : forall n, 0 ≤ beta n) (hc0 : forall n, 0 ≤ gamma n)
       (hT : forall n x, Rabs (T n (Xs n x, x) - theta)
               ≤ Rmax (alpha n) ((1 + beta n) * Rabs (Xs n x - theta) - gamma n))
       (ha : Un_cv alpha 0) (lb : R) (hb : infinite_sum beta lb) (hc : cv_infty (sum_range gamma))
       : ae (pmeasure P) (fun x => Un_cv (fun n => Xs n x) theta).
     Proof.
-      exact (dvoretzky_theta P F theta Xs (fun n x => T n (Xs n x, x)) Ys ds_adapted
-               (fun n => ds_step_measurable n (ds_adapted n)) (fun n x => idpath) hce l hs
+      exact (dvoretzky_theta P F theta Xs (fun n x => T n (Xs n x, x)) Ys (ds_adapted m0 mY mT)
+               (fun n => (ds_step_measurable mT) n (ds_adapted m0 mY mT n)) (fun n x => idpath) hce l hs
                alpha beta gamma ha0 hb0 hc0 hT ha lb hb hc).
     Qed.
   End Current.
@@ -156,16 +166,17 @@ Section Setting.
   (** * 2. Random maps of the history *)
 
   Section History.
-    Context (T : nat -> (nat -> R) * X -> R)
-      (mT : forall n, @IsMeasurableMap ((nat -> R) * X) R
-                        (@measurable_prod (nat -> R) X measurable_seq (F n)) _ (T n)).
+    Context (T : nat -> (nat -> R) * X -> R).
 
     Local Notation Hs := (ds_history X0 T Ys).
 
     (** The process: the last entry of the history. *)
     Local Notation Xs := (fun n x => Hs n x n).
 
-    Lemma history_step_measurable (n : nat)
+    Lemma history_step_measurable `{lem : ExcludedMiddle} `{ua : Univalence}
+        (mT : forall n, @IsMeasurableMap ((nat -> R) * X) R
+                        (@measurable_prod (nat -> R) X measurable_seq (F n)) _ (T n))
+        (n : nat)
       (mH : forall k, @IsMeasurableMap X R (F n) _ (fun x => Hs n x k))
       : @IsMeasurableMap X R (F n) _ (fun x => T n (Hs n x, x)).
     Proof.
@@ -175,12 +186,17 @@ Section Setting.
       exact (@measurable_compose X _ R (F n) measurable_prod _ _ (T n) p (mT n)).
     Qed.
 
-    Lemma history_measurable (n k : nat) : @IsMeasurableMap X R (F n) _ (fun x => Hs n x k).
+    Lemma history_measurable `{lem : ExcludedMiddle} `{ua : Univalence}
+        (m0 : @IsMeasurableMap X R (F 0) _ X0)
+        (mY : forall n, @IsMeasurableMap X R (F (S n)) _ (Ys n))
+        (mT : forall n, @IsMeasurableMap ((nat -> R) * X) R
+                        (@measurable_prod (nat -> R) X measurable_seq (F n)) _ (T n))
+        (n k : nat) : @IsMeasurableMap X R (F n) _ (fun x => Hs n x k).
     Proof.
       revert k. induction n as [| n IH]; intros k; [exact m0 |].
       cbn. destruct (dec (k <= n)%nat) as [c | c]; [exact (up n (IH k)) |].
       exact (measurable_real_plus (H := F (S n)) _ _
-               (IsMeasurableMap0 := up n (history_step_measurable n IH))
+               (IsMeasurableMap0 := up n (history_step_measurable mT n IH))
                (IsMeasurableMap1 := mY n)).
     Qed.
 
@@ -189,7 +205,16 @@ Section Setting.
       cbn. destruct (dec (S n <= n)%nat) as [c | c]; [destruct (lt_irrefl _ c) | reflexivity].
     Qed.
 
-    Theorem dvoretzky_history_ae (alpha beta gamma : nat -> X -> R)
+    Theorem dvoretzky_history_ae `{lem : ExcludedMiddle} `{ua : Univalence}
+        `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+        `{hY : forall n, IsLp (pmeasure P) 2 (Ys n)} (m0 : @IsMeasurableMap X R (F 0) _ X0)
+        (mY : forall n, @IsMeasurableMap X R (F (S n)) _ (Ys n))
+        (hce : forall n, cond_exp (pmeasure P) (F n) (filtration_sigma n) (filtration_sub n)
+                       (l2_class (pmeasure P) (Ys n)) = zero_l2 (pmeasure P))
+        (hs : infinite_sum (fun n => l2_inner (pmeasure P) (Ys n) (Ys n)) l)
+        (mT : forall n, @IsMeasurableMap ((nat -> R) * X) R
+                        (@measurable_prod (nat -> R) X measurable_seq (F n)) _ (T n))
+        (alpha beta gamma : nat -> X -> R)
       (ha0 : forall n, ae (pmeasure P) (fun x => 0 ≤ alpha n x))
       (hb0 : forall n, ae (pmeasure P) (fun x => 0 ≤ beta n x))
       (hc0 : forall n, ae (pmeasure P) (fun x => 0 ≤ gamma n x))
@@ -201,12 +226,21 @@ Section Setting.
       : ae (pmeasure P) (fun x => Un_cv (fun n => Xs n x) theta).
     Proof.
       exact (dvoretzky_theta_ae P F theta Xs (fun n x => T n (Hs n x, x)) Ys
-               (fun n => history_measurable n n)
-               (fun n => history_step_measurable n (history_measurable n)) history_succ hce l hs
+               (fun n => (history_measurable m0 mY mT) n n)
+               (fun n => (history_step_measurable mT) n (history_measurable m0 mY mT n)) history_succ hce l hs
                alpha beta gamma ha0 hb0 hc0 hT ha hb hc).
     Qed.
 
-    Corollary dvoretzky_history (alpha beta gamma : nat -> R)
+    Corollary dvoretzky_history `{lem : ExcludedMiddle} `{ua : Univalence}
+        `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+        `{hY : forall n, IsLp (pmeasure P) 2 (Ys n)} (m0 : @IsMeasurableMap X R (F 0) _ X0)
+        (mY : forall n, @IsMeasurableMap X R (F (S n)) _ (Ys n))
+        (hce : forall n, cond_exp (pmeasure P) (F n) (filtration_sigma n) (filtration_sub n)
+                       (l2_class (pmeasure P) (Ys n)) = zero_l2 (pmeasure P))
+        (hs : infinite_sum (fun n => l2_inner (pmeasure P) (Ys n) (Ys n)) l)
+        (mT : forall n, @IsMeasurableMap ((nat -> R) * X) R
+                        (@measurable_prod (nat -> R) X measurable_seq (F n)) _ (T n))
+        (alpha beta gamma : nat -> R)
       (ha0 : forall n, 0 ≤ alpha n) (hb0 : forall n, 0 ≤ beta n) (hc0 : forall n, 0 ≤ gamma n)
       (hT : forall n x, Rabs (T n (Hs n x, x) - theta)
               ≤ Rmax (alpha n) ((1 + beta n) * Rabs (Xs n x - theta) - gamma n))
@@ -214,8 +248,8 @@ Section Setting.
       : ae (pmeasure P) (fun x => Un_cv (fun n => Xs n x) theta).
     Proof.
       exact (dvoretzky_theta P F theta Xs (fun n x => T n (Hs n x, x)) Ys
-               (fun n => history_measurable n n)
-               (fun n => history_step_measurable n (history_measurable n)) history_succ hce l hs
+               (fun n => (history_measurable m0 mY mT) n n)
+               (fun n => (history_step_measurable mT) n (history_measurable m0 mY mT n)) history_succ hce l hs
                alpha beta gamma ha0 hb0 hc0 hT ha lb hb hc).
     Qed.
   End History.
@@ -236,5 +270,3 @@ Example ds_history_one {X : Type} (X0 : X -> R) (T : nat -> (nat -> R) * X -> R)
   : (ds_history X0 T Y 1 x 0 = X0 x)
     * (ds_history X0 T Y 1 x 2 = T 0 (fun _ => X0 x, x) + Y 0 x)
   := (idpath, idpath).
-
-End Classical.

@@ -47,11 +47,6 @@ From Quince.Topology Require Import Space FilterConstructions FilterLimit Metric
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section Baire.
 
   Context {X : Type} (d : X -> X -> R) `{!IsMetric d}.
@@ -63,7 +58,8 @@ Section Baire.
   (** A point [y] of [G] in the ball; a radius below the distance to
       the ball's edge, below a ball about [y] inside [G], and below
       [1 / (n + 1)], halved so that the closed ball fits. *)
-  Lemma shrink_ball (G : X -> HProp) (oG : is_open G) (dG : IsDense d G)
+  Lemma shrink_ball `{lem : ExcludedMiddle} `{ua : Univalence}
+      (G : X -> HProp) (oG : is_open G) (dG : IsDense d G)
     (x : X) (r : R) (hr : 0 < r) (n : nat)
     : merely {y : X & {s : R & ((0 < s) * (s ≤ / INR (S n))
                                 * subset (closed_ball d y s) (ball d x r ⊓ G))%type}}.
@@ -87,10 +83,11 @@ Section Baire.
 
   Section Nested.
 
-    Context (u : nat -> X) (r : nat -> R) (hp : forall n, 0 ≤ r n)
-      (hn : forall n, subset (closed_ball d (u (S n)) (r (S n))) (closed_ball d (u n) (r n))).
+    Context (u : nat -> X) (r : nat -> R) (hp : forall n, 0 ≤ r n).
 
-    Lemma nested_sub (m n : nat) (p : (n <= m)%nat)
+    Lemma nested_sub `{ua : Univalence}
+        (hn : forall n, subset (closed_ball d (u (S n)) (r (S n))) (closed_ball d (u n) (r n)))
+        (m n : nat) (p : (n <= m)%nat)
       : subset (closed_ball d (u m) (r m)) (closed_ball d (u n) (r n)).
     Proof.
       induction p as [| m p IH].
@@ -98,15 +95,19 @@ Section Baire.
       - exact (fun z c => IH z (hn m z c)).
     Qed.
 
-    Lemma nested_in (m n : nat) (p : (n <= m)%nat) : closed_ball d (u n) (r n) (u m).
-    Proof. exact (nested_sub m n p (u m) (closed_ball_center d (u m) (r m) (hp m))). Qed.
+    Lemma nested_in `{ua : Univalence}
+        (hn : forall n, subset (closed_ball d (u (S n)) (r (S n))) (closed_ball d (u n) (r n)))
+        (m n : nat) (p : (n <= m)%nat) : closed_ball d (u n) (r n) (u m).
+    Proof. exact (nested_sub hn m n p (u m) (closed_ball_center d (u m) (r m) (hp m))). Qed.
 
-    Lemma nested_cauchy (hr : forall n, r n ≤ / INR (S n)) : IsCauchy d u.
+    Lemma nested_cauchy `{lem : ExcludedMiddle} `{ua : Univalence}
+        (hn : forall n, subset (closed_ball d (u (S n)) (r (S n))) (closed_ball d (u n) (r n)))
+        (hr : forall n, r n ≤ / INR (S n)) : IsCauchy d u.
     Proof.
       intros e p.
       refine (Trunc_functor (-1) _ (Rinv_INR_lt (e / 2) (Rhalf_pos e p))). intros [N h].
       exists N. intros m k hm hk.
-      pose proof (nested_in m N hm). pose proof (nested_in k N hk).
+      pose proof (nested_in hn m N hm). pose proof (nested_in hn k N hk).
       pose proof (hr N). pose proof (h N (leq_refl N)).
       pose proof (dist_tri (u m) (u N) (u k)). pose proof (dist_sym (u m) (u N)).
       cbn in *. linarith.
@@ -115,10 +116,12 @@ Section Baire.
     (** A limit of the centers is in every ball: were it outside the
         [n]-th, by [e], the late centers, which are in that ball, would
         be [e] from it. *)
-    Lemma nested_lim_in (y : X) (l : is_lim u eventually y) (n : nat)
+    Lemma nested_lim_in `{lem : ExcludedMiddle} `{ua : Univalence}
+        (hn : forall n, subset (closed_ball d (u (S n)) (r (S n))) (closed_ball d (u n) (r n)))
+        (y : X) (l : is_lim u eventually y) (n : nat)
       : closed_ball d (u n) (r n) y.
     Proof.
-      exact (dist_le_of_lim d u y (u n) l n (r n) (fun m hm => nested_in m n hm)).
+      exact (dist_le_of_lim d u y (u n) l n (r n) (fun m hm => (nested_in hn) m n hm)).
     Qed.
 
   End Nested.
@@ -128,7 +131,8 @@ Section Baire.
   (** Dependent choice runs [shrink_ball] from the ball [B(x, e)]; a
       radius that is not positive is related to anything, so that the
       relation is entire, and the radii stay positive from [e] on. *)
-  Theorem baire `{Funext} `{!IsComplete d} `{HasDependentChoice (nat * (X * R))}
+  Theorem baire `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{Funext} `{!IsComplete d} `{HasDependentChoice (nat * (X * R))}
     (G : nat -> X -> HProp) (oG : forall n, is_open (G n)) (dG : forall n, IsDense d (G n))
     : IsDense d (fun y => Build_HProp (forall n, G n y)).
   Proof.
@@ -163,7 +167,8 @@ Section Baire.
     exact (transport (fun p => ball d (fst p) (snd p) y) v0 b).
   Qed.
 
-  Corollary baire_nonempty `{Funext} `{!IsComplete d} `{HasDependentChoice (nat * (X * R))}
+  Corollary baire_nonempty `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{Funext} `{!IsComplete d} `{HasDependentChoice (nat * (X * R))}
     (h : merely X)
     (G : nat -> X -> HProp) (oG : forall n, is_open (G n)) (dG : forall n, IsDense d (G n))
     : merely {y : X & forall n, G n y}.
@@ -173,7 +178,8 @@ Section Baire.
   Qed.
 
   (** A closed set with empty interior has a dense complement. *)
-  Lemma dense_complement `{Funext} (F : X -> HProp) (iF : empty_interior d F)
+  Lemma dense_complement `{lem : ExcludedMiddle}
+      `{Funext} (F : X -> HProp) (iF : empty_interior d F)
     : IsDense d (complement F).
   Proof.
     intros x e he.
@@ -186,7 +192,7 @@ Section Baire.
 
   (** Axler's (a): an inhabited complete metric space is not covered by
       countably many closed sets with empty interior. *)
-  Theorem baire_closed `{Funext} `{!IsComplete d}
+  Theorem baire_closed `{lem : ExcludedMiddle} `{ua : Univalence} `{Funext} `{!IsComplete d}
     `{HasDependentChoice (nat * (X * R))} (h : merely X)
     (F : nat -> X -> HProp) (cF : forall n, closed (F n)) (iF : forall n, empty_interior d (F n))
     : ~ (forall x, merely {n : nat & F n x}).
@@ -200,5 +206,3 @@ Section Baire.
   Qed.
 
 End Baire.
-
-End Classical.

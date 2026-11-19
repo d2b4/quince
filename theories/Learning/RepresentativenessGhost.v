@@ -76,7 +76,7 @@ Section Symmetrise.
       (mloss : forall i, IsMeasurableMap (loss i)) : IsMeasurableMap (fun x => gap x).
   Proof.
     pose proof (measurable_into_seq (fun x k => z k x) mz).
-    pose proof (measurable_seq_gap loss mloss (fun a => Rmax 0 a) measurable_max0 m).
+    pose proof (measurable_seq_gap loss (fun a => Rmax 0 a) mloss measurable_max0 m).
     exact (measurable_compose (fun x k => z k x) (seq_gap loss (fun a => Rmax 0 a) m)).
   Qed.
 
@@ -96,7 +96,7 @@ Section Symmetrise.
       `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
       (mloss : forall i, IsMeasurableMap (loss i))
       (i : nat) (x : X) : (0 ≤ rdev i x) * (rdev i x ≤ 1).
-  Proof. exact (rep_term_unit loss hloss riskl (risk_unit P z mz loss mloss hloss) m _ i). Qed.
+  Proof. exact (rep_term_unit loss hloss riskl (risk_unit P z mz loss hloss mloss) m _ i). Qed.
 
   #[local] Instance measurable_rdev `{lem : ExcludedMiddle} `{ua : Univalence}
       (mloss : forall i, IsMeasurableMap (loss i)) (i : nat) : IsMeasurableMap (fun x => rdev i x).

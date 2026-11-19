@@ -81,7 +81,7 @@ Section Average.
     : IsMeasurableMap (fun x => seq_gap loss phi m (fun k => z (swap_halves m s k) x)).
   Proof.
     pose proof (measurable_into_seq (fun x k => z (swap_halves m s k) x) (fun k => mz _)).
-    pose proof (measurable_seq_gap loss mloss phi mphi m).
+    pose proof (measurable_seq_gap loss phi mloss mphi m).
     exact (measurable_compose (fun x k => z (swap_halves m s k) x) (seq_gap loss phi m)).
   Qed.
 
@@ -107,7 +107,7 @@ Section Average.
       : expectation P (signed_dev m t) = expectation P (fun x => seq_gap loss phi m (fun k => z k x)).
     Proof.
       refine (_ @ exchange P z mz hi hl m (sign_seq t) (seq_gap loss phi m)
-                    (measurable_seq_gap loss mloss phi mphi m)).
+                    (measurable_seq_gap loss phi mloss mphi m)).
       apply ap, path_forall. exact (signed_dev_swap t).
     Qed.
 

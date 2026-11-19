@@ -140,7 +140,7 @@ Section Cramer.
       assert (z : - (INR n * e2) + INR n * e2 = 0) by cring_paths. rewrite z, exp_0 in k. exact k. }
     pose proof (exp_pos (- (INR n * e2))) as B0.
     assert (BF : exp (- (INR n * e2)) ≤ F) by linarith.
-    pose proof (cramer_lower_tilted P f hm hi hlaw hexp a b lam ab lb0 hb n hn') as lower.
+    pose proof (cramer_lower_tilted P f hlaw hm hi hexp a b lam ab lb0 hb n hn') as lower.
     fold V in lower. fold F in lower.
     assert (AC : exp (- (INR n * (I + e2)))
                  ≤ exp (- (INR n * (lam * (2 * b - a) - ln (mgf P (f 0%nat) lam))))).

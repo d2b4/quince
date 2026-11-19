@@ -49,11 +49,6 @@ From Quince.Probability Require Import ProbabilityMeasure RandomVariable Lebesgu
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 
@@ -63,12 +58,14 @@ Section SmoothWeak.
   (** * 1. Smooth tests *)
 
   (** [E h] converges for every bounded [h] with a bounded derivative. *)
-  Definition smooth_weak (Q : nat -> (R -> HProp) -> R) (Q0 : (R -> HProp) -> R) : Type
+  Definition smooth_weak `{lem : ExcludedMiddle} `{ua : Univalence}
+      (Q : nat -> (R -> HProp) -> R) (Q0 : (R -> HProp) -> R) : Type
     := forall h h' : R -> R, (forall x, derivable_pt_lim h x (h' x))
        -> forall Hb Hd : R, (forall x, Rabs (h x) ≤ Hb) -> (forall x, Rabs (h' x) ≤ Hd)
        -> Un_cv (fun n => expectation (Q n) h) (expectation Q0 h).
 
-  Lemma smooth_weak_of_weak_conv (Q : nat -> (R -> HProp) -> R) (Q0 : (R -> HProp) -> R)
+  Lemma smooth_weak_of_weak_conv `{lem : ExcludedMiddle} `{ua : Univalence}
+      (Q : nat -> (R -> HProp) -> R) (Q0 : (R -> HProp) -> R)
     (w : weak_conv Q Q0) : smooth_weak Q Q0.
   Proof.
     intros h h' hd Hb Hd hb _.
@@ -79,15 +76,19 @@ Section SmoothWeak.
 
   Section Ramps.
 
-    Context (Q : (R -> HProp) -> R) `{!IsProbabilityMeasure Q} (a b : R) (hab : a < b).
+    Context (Q : (R -> HProp) -> R) (a b : R) (hab : a < b).
 
-    #[local] Instance measurable_smooth_ramp : IsMeasurableMap (smooth_ramp a b)
+    #[local] Instance measurable_smooth_ramp `{lem : ExcludedMiddle} `{ua : Univalence}
+        : IsMeasurableMap (smooth_ramp a b)
       := measurable_continuous_R (smooth_ramp a b) (continuity_pt_smooth_ramp a b hab).
 
-    #[local] Instance integrable_smooth_ramp : IsIntegrable (pmeasure Q) (smooth_ramp a b)
+    #[local] Instance integrable_smooth_ramp `{lem : ExcludedMiddle} `{ua : Univalence}
+        `{IsProbabilityMeasure0 : !IsProbabilityMeasure Q}
+        : IsIntegrable (pmeasure Q) (smooth_ramp a b)
       := integrable_bounded Q (smooth_ramp a b) 1 (smooth_ramp_abs a b).
 
-    Lemma distribution_le_smooth_ramp
+    Lemma distribution_le_smooth_ramp `{lem : ExcludedMiddle} `{ua : Univalence}
+        `{IsProbabilityMeasure0 : !IsProbabilityMeasure Q}
       : distribution_function Q a ≤ expectation Q (smooth_ramp a b).
     Proof.
       pose proof (integrable_prind Q (ray_le a) (borel_ray_le a)).
@@ -95,7 +96,8 @@ Section SmoothWeak.
       exact (expectation_mono Q _ _ (rind_le_smooth_ramp a b hab)).
     Qed.
 
-    Lemma smooth_ramp_le_distribution
+    Lemma smooth_ramp_le_distribution `{lem : ExcludedMiddle} `{ua : Univalence}
+        `{IsProbabilityMeasure0 : !IsProbabilityMeasure Q}
       : expectation Q (smooth_ramp a b) ≤ distribution_function Q b.
     Proof.
       pose proof (integrable_prind Q (ray_le b) (borel_ray_le b)).
@@ -107,7 +109,8 @@ Section SmoothWeak.
 
   (** * 3. Weak convergence from smooth tests *)
 
-  Theorem weak_conv_of_smooth (Q : nat -> (R -> HProp) -> R)
+  Theorem weak_conv_of_smooth `{lem : ExcludedMiddle} `{ua : Univalence}
+      (Q : nat -> (R -> HProp) -> R)
     `{forall n, IsProbabilityMeasure (Q n)} (Q0 : (R -> HProp) -> R) `{!IsProbabilityMeasure Q0}
     (sw : smooth_weak Q Q0)
     : weak_conv Q Q0.
@@ -145,31 +148,31 @@ End SmoothWeak.
 
 Section CentralLimitWeak.
 
-  Context `{HasTrChoice 0 nat} {X : Type} `{IsSigmaAlgebra X}
-    (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}
-    (f : nat -> X -> R) (hm : forall k, IsMeasurableMap (f k)) (hi : IndependentRVSeq P f)
-    (beta : R)
-    (hint1 : forall k, IsIntegrable (pmeasure P) (f k))
-    (hint2 : forall k, IsIntegrable (pmeasure P) (fun x => f k x * f k x))
-    (hint3 : forall k, IsIntegrable (pmeasure P) (fun x => Rabs (f k x) * (f k x * f k x)))
-    (hmean : forall k, expectation P (f k) = 0)
-    (hvar : forall k, expectation P (fun x => f k x * f k x) = 1)
-    (hbeta : forall k, expectation P (fun x => Rabs (f k x) * (f k x * f k x)) ≤ beta).
+  Context `{HasTrChoice 0 nat} {X : Type} `{IsSigmaAlgebra X} (P : (X -> HProp) -> R) (f : nat -> X -> R)
+    (beta : R).
 
-  #[local] Instance measurable_std_normal_density
+  #[local] Instance measurable_std_normal_density `{lem : ExcludedMiddle} `{ua : Univalence}
     : IsMeasurableMap (dens (normal_density 0 1 Rlt_0_1))
     := measurable_continuous_R _ (continuity_normal 0 1 Rlt_0_1).
 
-  #[local] Instance measurable_sum (m : nat) : IsMeasurableMap (normalized_sum f m)
+  #[local] Instance measurable_sum `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hm : forall k, IsMeasurableMap (f k)) (m : nat) : IsMeasurableMap (normalized_sum f m)
     := measurable_normalized f hm m.
 
   (** The normalised sums converge in law to the standard normal. *)
-  Theorem central_limit_weak
+  Theorem central_limit_weak `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (hm : forall k, IsMeasurableMap (f k))
+      (hi : IndependentRVSeq P f) (hint1 : forall k, IsIntegrable (pmeasure P) (f k))
+      (hint2 : forall k, IsIntegrable (pmeasure P) (fun x => f k x * f k x))
+      (hint3 : forall k, IsIntegrable (pmeasure P) (fun x => Rabs (f k x) * (f k x * f k x)))
+      (hmean : forall k, expectation P (f k) = 0)
+      (hvar : forall k, expectation P (fun x => f k x * f k x) = 1)
+      (hbeta : forall k, expectation P (fun x => Rabs (f k x) * (f k x * f k x)) ≤ beta)
     : weak_conv (fun m => law P (normalized_sum f (S m))) (dprob (normal_density 0 1 Rlt_0_1)).
   Proof.
     refine (weak_conv_of_smooth _ _ _). intros h h' hd Hb Hd hb hb1.
     pose proof (fun x => derivable_continuous_pt _ x _ (hd x)) as hc.
-    destruct (normal_expectation_exists h hc Hb hb) as [c hN].
+    destruct (normal_expectation_exists h Hb hc hb) as [c hN].
     pose proof (measurable_continuous_R h hc).
     rewrite (expectation_density _ h (gi := integrable_bounded _ h Hb hb) c hN).
     assert (e : (fun m => expectation (law P (normalized_sum f (S m))) h)
@@ -183,8 +186,6 @@ End CentralLimitWeak.
 
 (** * 5. Examples *)
 
-Example smooth_weak_const (Q0 : (R -> HProp) -> R)
+Example smooth_weak_const `{lem : ExcludedMiddle} `{ua : Univalence} (Q0 : (R -> HProp) -> R)
   `{!IsProbabilityMeasure Q0} : smooth_weak (fun _ => Q0) Q0.
 Proof. exact (smooth_weak_of_weak_conv _ _ (weak_conv_const Q0)). Qed.
-
-End Classical.

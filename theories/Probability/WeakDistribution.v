@@ -41,11 +41,6 @@ From Quince.Probability Require Import ProbabilityMeasure RandomVariable Lebesgu
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 
@@ -56,22 +51,28 @@ Section WeakDistribution.
 
   Section Ramps.
 
-    Context (Q : (R -> HProp) -> R) `{!IsProbabilityMeasure Q} (a b : R) (hab : a < b).
+    Context (Q : (R -> HProp) -> R) (a b : R) (hab : a < b).
 
-    #[local] Instance measurable_ramp : IsMeasurableMap (ramp a b)
+    #[local] Instance measurable_ramp `{lem : ExcludedMiddle} `{ua : Univalence}
+        : IsMeasurableMap (ramp a b)
       := measurable_continuous_R (ramp a b) (continuity_pt_ramp a b).
 
-    #[local] Instance integrable_ramp : IsIntegrable (pmeasure Q) (ramp a b)
+    #[local] Instance integrable_ramp `{lem : ExcludedMiddle} `{ua : Univalence}
+        `{IsProbabilityMeasure0 : !IsProbabilityMeasure Q} : IsIntegrable (pmeasure Q) (ramp a b)
       := integrable_bounded Q (ramp a b) 1 (fun x => unit_clamp_abs _).
 
-    Lemma distribution_le_ramp : distribution_function Q a ≤ expectation Q (ramp a b).
+    Lemma distribution_le_ramp `{lem : ExcludedMiddle} `{ua : Univalence}
+        `{IsProbabilityMeasure0 : !IsProbabilityMeasure Q}
+        : distribution_function Q a ≤ expectation Q (ramp a b).
     Proof.
       pose proof (integrable_prind Q (ray_le a) (borel_ray_le a)).
       refine (Rle_rewrite_l (expectation_rind Q (ray_le a) (borel_ray_le a)) _).
       exact (expectation_mono Q _ _ (rind_le_ramp a b hab)).
     Qed.
 
-    Lemma ramp_le_distribution : expectation Q (ramp a b) ≤ distribution_function Q b.
+    Lemma ramp_le_distribution `{lem : ExcludedMiddle} `{ua : Univalence}
+        `{IsProbabilityMeasure0 : !IsProbabilityMeasure Q}
+        : expectation Q (ramp a b) ≤ distribution_function Q b.
     Proof.
       pose proof (integrable_prind Q (ray_le b) (borel_ray_le b)).
       refine (Rle_rewrite_r (expectation_rind Q (ray_le b) (borel_ray_le b)) _).
@@ -82,7 +83,8 @@ Section WeakDistribution.
 
   (** * 2. Distribution functions at continuity points *)
 
-  Theorem weak_conv_distribution (Q : nat -> (R -> HProp) -> R)
+  Theorem weak_conv_distribution `{lem : ExcludedMiddle} `{ua : Univalence}
+      (Q : nat -> (R -> HProp) -> R)
     `{forall n, IsProbabilityMeasure (Q n)} (Q0 : (R -> HProp) -> R) `{!IsProbabilityMeasure Q0}
     (w : weak_conv Q Q0) (t : R) (ct : continuity_pt (distribution_function Q0) t)
     : Un_cv (fun n => distribution_function (Q n) t) (distribution_function Q0 t).
@@ -112,7 +114,8 @@ Section WeakDistribution.
     apply Rdist_lt_of_bounds; linarith.
   Qed.
 
-  Corollary converges_in_distribution_cdf {X : Type} `{IsSigmaAlgebra X} (P : (X -> HProp) -> R)
+  Corollary converges_in_distribution_cdf `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{IsSigmaAlgebra X} (P : (X -> HProp) -> R)
     `{!IsProbabilityMeasure P} (f : nat -> X -> R) `{forall n, IsMeasurableMap (f n)}
     (f0 : X -> R) `{!IsMeasurableMap f0} (w : converges_in_distribution P f f0) (t : R)
     (ct : continuity_pt (distribution_function (law P f0)) t)
@@ -123,7 +126,5 @@ End WeakDistribution.
 
 (** * 3. Examples *)
 
-Example ramp_left_unit : ramp 0 1 (- (1 : R)) = 1.
+Example ramp_left_unit `{lem : ExcludedMiddle} `{ua : Univalence} : ramp 0 1 (- (1 : R)) = 1.
 Proof. apply (ramp_left 0 1 Rlt_0_1). linarith. Qed.
-
-End Classical.

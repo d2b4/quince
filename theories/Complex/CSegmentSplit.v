@@ -26,43 +26,40 @@ From Quince.Complex Require Import CLimit CDerivative CIntegral CPathIntegral CP
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section Split.
 
   (** * 1. Reversing, splitting, collinear points *)
 
-  Lemma segment_integral_exists (f : C -> C) (z w : C)
+  Lemma segment_integral_exists `{lem : ExcludedMiddle} `{ua : Univalence} (f : C -> C) (z w : C)
     (hf : forall t, 0 ≤ t -> t ≤ 1 -> C_continuous_at f (Csegment z w t))
     : {I : C & has_segment_integral f z w I}.
   Proof. exact (path_integral_exists f _ _ 0 1 nil (IsC1Piece_segment z w) hf). Qed.
 
-  Lemma has_segment_integral_unique (f : C -> C) (z w I J : C)
+  Lemma has_segment_integral_unique `{lem : ExcludedMiddle} `{ua : Univalence}
+      (f : C -> C) (z w I J : C)
     (hI : has_segment_integral f z w I) (hJ : has_segment_integral f z w J) : I = J.
   Proof. exact (C_has_integral_unique _ 0 1 I J hI hJ). Qed.
 
-  Lemma line_0 (a b : C) : a + C_of_R 0 * (b - a) = a.
+  Lemma line_0 `{ua : Univalence} (a b : C) : a + C_of_R 0 * (b - a) = a.
   Proof. apply path_C; cbn; cring_paths. Qed.
 
-  Lemma line_1 (a b : C) : a + C_of_R 1 * (b - a) = b.
+  Lemma line_1 `{ua : Univalence} (a b : C) : a + C_of_R 1 * (b - a) = b.
   Proof. apply path_C; cbn; cring_paths. Qed.
 
   Section Convex.
     Context (f : C -> C) (D : C -> Type)
-      (conv : forall a b t, D a -> D b -> 0 ≤ t -> t ≤ 1 -> D (Csegment a b t))
-      (hc : forall z, D z -> C_continuous_at f z).
+      (conv : forall a b t, D a -> D b -> 0 ≤ t -> t ≤ 1 -> D (Csegment a b t)).
 
-    Lemma convex_segment_exists (a b : C) (ha : D a) (hb : D b)
+    Lemma convex_segment_exists `{lem : ExcludedMiddle} `{ua : Univalence}
+        (hc : forall z, D z -> C_continuous_at f z) (a b : C) (ha : D a) (hb : D b)
       : {I : C & has_segment_integral f a b I}.
     Proof.
       exact (segment_integral_exists f a b (fun t t0 t1 => hc _ (conv a b t ha hb t0 t1))).
     Qed.
 
     (** Three points of a line, given by their parameters in [[0, 1]]. *)
-    Lemma segment_primitive_on (a b : C) (ha : D a) (hb : D b)
+    Lemma segment_primitive_on `{lem : ExcludedMiddle} `{ua : Univalence}
+        (hc : forall z, D z -> C_continuous_at f z) (a b : C) (ha : D a) (hb : D b)
       : {G : R -> C & forall u v, 0 ≤ u -> u ≤ 1 -> 0 ≤ v -> v ≤ 1
           -> has_segment_integral f (Csegment a b u) (Csegment a b v) (G v - G u)}.
     Proof.
@@ -70,10 +67,11 @@ Section Split.
                (fun t t0 t1 => hc _ (conv a b t ha hb t0 t1))).
     Qed.
 
-    Lemma segment_reverse (a b : C) (I J : C) (ha : D a) (hb : D b)
+    Lemma segment_reverse `{lem : ExcludedMiddle} `{ua : Univalence}
+        (hc : forall z, D z -> C_continuous_at f z) (a b : C) (I J : C) (ha : D a) (hb : D b)
       (hI : has_segment_integral f a b I) (hJ : has_segment_integral f b a J) : J = - I.
     Proof.
-      destruct (segment_primitive_on a b ha hb) as [G HG].
+      destruct (segment_primitive_on hc a b ha hb) as [G HG].
       pose proof Rlt_0_1 as P. pose proof (Rlt_le_incl _ _ P) as P'.
       pose proof (HG 0 1 (Rle_refl _) P' P' (Rle_refl _)) as H1.
       pose proof (HG 1 0 P' (Rle_refl _) (Rle_refl _) P') as H2.
@@ -83,13 +81,15 @@ Section Split.
       cring_paths.
     Qed.
 
-    Lemma segment_split (a b : C) (s : R) (I J K : C) (ha : D a) (hb : D b)
+    Lemma segment_split `{lem : ExcludedMiddle} `{ua : Univalence}
+        (hc : forall z, D z -> C_continuous_at f z)
+        (a b : C) (s : R) (I J K : C) (ha : D a) (hb : D b)
       (s0 : 0 ≤ s) (s1 : s ≤ 1)
       (hI : has_segment_integral f a (Csegment a b s) I)
       (hJ : has_segment_integral f (Csegment a b s) b J)
       (hK : has_segment_integral f a b K) : K = I + J.
     Proof.
-      destruct (segment_primitive_on a b ha hb) as [G HG].
+      destruct (segment_primitive_on hc a b ha hb) as [G HG].
       pose proof Rlt_0_1 as P. pose proof (Rlt_le_incl _ _ P) as P'.
       pose proof (HG 0 s (Rle_refl _) P' s0 s1) as H1.
       pose proof (HG s 1 s0 s1 P' (Rle_refl _)) as H2.
@@ -102,7 +102,8 @@ Section Split.
     Qed.
 
     (** Round three points of one line the integral is zero. *)
-    Theorem segment_collinear (a d : C) (t1 t2 : R) (I J K : C)
+    Theorem segment_collinear `{lem : ExcludedMiddle} `{ua : Univalence}
+        (hc : forall z, D z -> C_continuous_at f z) (a d : C) (t1 t2 : R) (I J K : C)
       (ha : D a) (hb : D (a + C_of_R t1 * d)) (hc' : D (a + C_of_R t2 * d))
       (hI : has_segment_integral f a (a + C_of_R t1 * d) I)
       (hJ : has_segment_integral f (a + C_of_R t1 * d) (a + C_of_R t2 * d) J)
@@ -154,19 +155,21 @@ Section Split.
       cring_paths.
     Qed.
 
-    Corollary segment_collinear_at (a b c d : C) (t1 t2 : R) (I J K : C)
+    Corollary segment_collinear_at `{lem : ExcludedMiddle} `{ua : Univalence}
+        (hc : forall z, D z -> C_continuous_at f z) (a b c d : C) (t1 t2 : R) (I J K : C)
       (ha : D a) (hb : D b) (hc' : D c)
       (eb : b = a + C_of_R t1 * d) (ec : c = a + C_of_R t2 * d)
       (hI : has_segment_integral f a b I) (hJ : has_segment_integral f b c J)
       (hK : has_segment_integral f c a K) : I + J + K = 0.
     Proof.
-      destruct eb^, ec^. exact (segment_collinear a d t1 t2 I J K ha hb hc' hI hJ hK).
+      destruct eb^, ec^. exact (segment_collinear hc a d t1 t2 I J K ha hb hc' hI hJ hK).
     Qed.
   End Convex.
 
   (** * 2. The bound, and a map with a primitive *)
 
-  Lemma segment_bound (f : C -> C) (z w I : C) (M : R) (h : has_segment_integral f z w I)
+  Lemma segment_bound `{lem : ExcludedMiddle} `{ua : Univalence}
+      (f : C -> C) (z w I : C) (M : R) (h : has_segment_integral f z w I)
     (hM : forall t, 0 ≤ t -> t ≤ 1 -> Cmod (f (Csegment z w t)) ≤ M)
     : Cmod I ≤ M * Cmod (w - z).
   Proof.
@@ -178,7 +181,7 @@ Section Split.
     exact (path_integral_bound f _ _ 0 1 M _ I P h L hM).
   Qed.
 
-  Lemma segment_primitive (F f : C -> C) (z w : C)
+  Lemma segment_primitive `{lem : ExcludedMiddle} `{ua : Univalence} (F f : C -> C) (z w : C)
     (hF : forall t, 0 ≤ t -> t ≤ 1 -> C_derivable_pt_lim F (Csegment z w t) (f (Csegment z w t)))
     (hf : forall t, 0 ≤ t -> t ≤ 1 -> C_continuous_at f (Csegment z w t))
     : has_segment_integral f z w (F w - F z).
@@ -187,7 +190,8 @@ Section Split.
     rewrite Csegment_0, Csegment_1 in Q. exact Q.
   Qed.
 
-  Lemma segment_const (k z w : C) : has_segment_integral (fun _ => k) z w (k * w - k * z).
+  Lemma segment_const `{lem : ExcludedMiddle} `{ua : Univalence}
+      (k z w : C) : has_segment_integral (fun _ => k) z w (k * w - k * z).
   Proof.
     assert (hF : forall u, C_derivable_pt_lim (fun v => k * v) u k).
     { intro u. refine (C_limit_value _ _ _ _ _
@@ -197,5 +201,3 @@ Section Split.
              (fun t _ _ => hF _) (fun t _ _ => C_limit_const k _)).
   Qed.
 End Split.
-
-End Classical.

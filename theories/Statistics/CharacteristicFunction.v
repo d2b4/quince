@@ -44,11 +44,6 @@ From Quince.Probability Require Import ProbabilityMeasure RandomVariable Lebesgu
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 
@@ -58,7 +53,8 @@ Section CharFn.
   (** * 1. Bounded trigonometric functions *)
 
   (** [c g] is integrable for a measurable [g] bounded by [1]. *)
-  Lemma integrable_scal_bounded {X : Type} `{IsSigmaAlgebra X} (P : (X -> HProp) -> R)
+  Lemma integrable_scal_bounded `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{IsSigmaAlgebra X} (P : (X -> HProp) -> R)
     `{!IsProbabilityMeasure P} (c : R) (g : X -> R) `{!IsMeasurableMap g}
     (hg : forall x, Rabs (g x) ≤ 1)
     : IsIntegrable (pmeasure P) (fun x => c * g x).
@@ -72,10 +68,11 @@ Section CharFn.
   (** * 2. The characteristic function *)
 
   (** [φ(t) = E cos (t x) + i E sin (t x)]. *)
-  Definition char_fn (Q : (R -> HProp) -> R) (t : R) : C
+  Definition char_fn `{lem : ExcludedMiddle} `{ua : Univalence} (Q : (R -> HProp) -> R) (t : R) : C
     := Build_C (expectation Q (fun x => cos (t * x))) (expectation Q (fun x => sin (t * x))).
 
-  Lemma char_fn_0 (Q : (R -> HProp) -> R) `{!IsProbabilityMeasure Q} : char_fn Q 0 = 1.
+  Lemma char_fn_0 `{lem : ExcludedMiddle} `{ua : Univalence}
+      (Q : (R -> HProp) -> R) `{!IsProbabilityMeasure Q} : char_fn Q 0 = 1.
   Proof.
     unfold char_fn.
     assert (ec : (fun x : R => cos (0 * x)) = (fun _ => 1)).
@@ -86,7 +83,8 @@ Section CharFn.
     1: reflexivity. all: exact _.
   Qed.
 
-  Lemma char_fn_bound (Q : (R -> HProp) -> R) `{!IsProbabilityMeasure Q} (t : R)
+  Lemma char_fn_bound `{lem : ExcludedMiddle} `{ua : Univalence}
+      (Q : (R -> HProp) -> R) `{!IsProbabilityMeasure Q} (t : R)
     : Cmod (char_fn Q t) ≤ 1.
   Proof.
     set (a := Re (char_fn Q t)). set (b := Im (char_fn Q t)).
@@ -128,12 +126,13 @@ Section CharFn.
 
   Section Sum.
 
-    Context {X : Type} `{IsSigmaAlgebra X} (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}
-      (f g : X -> R) `{!IsMeasurableMap f} `{!IsMeasurableMap g} (hfg : IndependentRV P f g).
+    Context {X : Type} `{IsSigmaAlgebra X} (P : (X -> HProp) -> R) (f g : X -> R).
 
     (** The characteristic function of an independent sum is the
         product. *)
-    Theorem char_fn_add (t : R)
+    Theorem char_fn_add `{lem : ExcludedMiddle} `{ua : Univalence}
+        `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} `{IsMeasurableMap0 : !IsMeasurableMap f}
+        `{IsMeasurableMap1 : !IsMeasurableMap g} (hfg : IndependentRV P f g) (t : R)
       : char_fn (law P (fun x => f x + g x)) t = char_fn (law P f) t * char_fn (law P g) t.
     Proof.
       assert (ec : (fun x => cos (t * (f x + g x)))
@@ -194,7 +193,8 @@ Section CharFn.
 
   (** * 4. Weak limits *)
 
-  Theorem char_fn_weak (Q : nat -> (R -> HProp) -> R) (Q0 : (R -> HProp) -> R)
+  Theorem char_fn_weak `{lem : ExcludedMiddle} `{ua : Univalence}
+      (Q : nat -> (R -> HProp) -> R) (Q0 : (R -> HProp) -> R)
     (w : weak_conv Q Q0) (t : R)
     : Un_cv (fun n => Re (char_fn (Q n) t)) (Re (char_fn Q0 t))
       * Un_cv (fun n => Im (char_fn (Q n) t)) (Im (char_fn Q0 t)).
@@ -214,18 +214,19 @@ Section Examples.
 
   (** The parts of [φ(t)] are the expectations of [cos (t x)] and
       [sin (t x)]. *)
-  Example char_fn_re (t : R) : Re (char_fn Q t) = expectation Q (fun x => cos (t * x))
+  Example char_fn_re `{lem : ExcludedMiddle} `{ua : Univalence}
+      (t : R) : Re (char_fn Q t) = expectation Q (fun x => cos (t * x))
     := idpath.
 
-  Example char_fn_im (t : R) : Im (char_fn Q t) = expectation Q (fun x => sin (t * x))
+  Example char_fn_im `{lem : ExcludedMiddle} `{ua : Univalence}
+      (t : R) : Im (char_fn Q t) = expectation Q (fun x => sin (t * x))
     := idpath.
 
   (** At [t = 0] the parts are the expectations of [cos 0] and
       [sin 0]. *)
-  Example char_fn_at_0 : char_fn Q 0 = Build_C (expectation Q (fun x => cos (0 * x)))
+  Example char_fn_at_0 `{lem : ExcludedMiddle} `{ua : Univalence}
+      : char_fn Q 0 = Build_C (expectation Q (fun x => cos (0 * x)))
                                                (expectation Q (fun x => sin (0 * x)))
     := idpath.
 
 End Examples.
-
-End Classical.

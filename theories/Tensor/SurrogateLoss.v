@@ -46,11 +46,6 @@ From Quince.Tensor Require Import StochasticGraph.
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section SurrogateLoss.
 
   Context `{Funext} {X : Type} `{Finite X}.
@@ -58,7 +53,8 @@ Section SurrogateLoss.
   (** * 1. The surrogate loss *)
 
   (** The logarithms of the weights of a history's nodes, summed. *)
-  Fixpoint graph_log_score (p : list X -> X -> R) (h : list X) : R
+  Fixpoint graph_log_score `{lem : ExcludedMiddle} `{ua : Univalence}
+      (p : list X -> X -> R) (h : list X) : R
     := match h with
        | nil => 0
        | x :: h => ln (p h x) + graph_log_score p h
@@ -66,7 +62,8 @@ Section SurrogateLoss.
 
   (** Schulman et al.'s [L(Θ, S)] for one cost: the log-score at [t]
       times the sampled cost [ĉ], plus the cost at [t]. *)
-  Definition graph_surrogate (p : R -> list X -> X -> R) (c : R -> list X -> R) (chat : R)
+  Definition graph_surrogate `{lem : ExcludedMiddle} `{ua : Univalence}
+      (p : R -> list X -> X -> R) (c : R -> list X -> R) (chat : R)
     (h : list X) (t : R) : R
     := graph_log_score (p t) h * chat + c t h.
 
@@ -74,13 +71,11 @@ Section SurrogateLoss.
 
   Section Deriv.
 
-    Context (p : R -> list X -> X -> R) (p' : list X -> X -> R)
-      (c : R -> list X -> R) (c' : list X -> R) (θ : R)
-      (hp : forall h x, derivable_pt_lim (fun t => p t h x) θ (p' h x))
-      (hpos : forall h x, 0 < p θ h x)
-      (hc : forall h, derivable_pt_lim (fun t => c t h) θ (c' h)).
+    Context (p : R -> list X -> X -> R) (p' : list X -> X -> R) (c : R -> list X -> R) (c' : list X -> R)
+      (θ : R) (hpos : forall h x, 0 < p θ h x).
 
-    Lemma graph_log_score_deriv (h : list X)
+    Lemma graph_log_score_deriv `{lem : ExcludedMiddle} `{ua : Univalence}
+        (hp : forall h x, derivable_pt_lim (fun t => p t h x) θ (p' h x)) (h : list X)
       : derivable_pt_lim (fun t => graph_log_score (p t) h) θ (graph_score (p θ) p' h).
     Proof.
       induction h as [| x h IH].
@@ -93,13 +88,15 @@ Section SurrogateLoss.
 
     (** With the sampled cost [ĉ = c θ h] held fixed, the surrogate's
         derivative at [θ] is the score-function estimator. *)
-    Theorem graph_surrogate_deriv (h : list X)
+    Theorem graph_surrogate_deriv `{lem : ExcludedMiddle} `{ua : Univalence}
+        (hp : forall h x, derivable_pt_lim (fun t => p t h x) θ (p' h x))
+        (hc : forall h, derivable_pt_lim (fun t => c t h) θ (c' h)) (h : list X)
       : derivable_pt_lim (graph_surrogate p c (c θ h) h) θ
           (graph_estimator (p θ) p' (c θ) c' h).
     Proof.
       refine (transport (derivable_pt_lim _ θ) _
                 (derivable_pt_lim_plus _ _ θ _ _
-                   (derivable_pt_lim_mult _ _ θ _ _ (graph_log_score_deriv h)
+                   (derivable_pt_lim_mult _ _ θ _ _ (graph_log_score_deriv hp h)
                       (derivable_pt_lim_const (c θ h) θ))
                    (hc h))).
       unfold graph_estimator. cring_paths.
@@ -108,14 +105,16 @@ Section SurrogateLoss.
     (** Schulman et al.'s Corollary 1, finitely many values: whatever
         [D h] is the derivative at [θ] of the surrogate of [h], its
         expectation is the derivative of the expected cost. *)
-    Theorem graph_surrogate_unbiased (k : nat) (D : list X -> R)
+    Theorem graph_surrogate_unbiased `{lem : ExcludedMiddle} `{ua : Univalence}
+        (hp : forall h x, derivable_pt_lim (fun t => p t h x) θ (p' h x))
+        (hc : forall h, derivable_pt_lim (fun t => c t h) θ (c' h)) (k : nat) (D : list X -> R)
       (hD : forall h, derivable_pt_lim (graph_surrogate p c (c θ h) h) θ (D h))
       : derivable_pt_lim (fun t => graph_expect p t k nil (c t)) θ (graph_expect p θ k nil D).
     Proof.
       refine (transport (derivable_pt_lim _ θ) _
-                (graph_expect_estimator p p' c c' θ hp (fun h x => Rlt_neq _ (hpos h x)) hc k)).
+                (graph_expect_estimator p p' c c' θ (fun h x => Rlt_neq _ (hpos h x)) hp hc k)).
       apply graph_expect_ext; intro h.
-      exact (uniqueness_limite _ θ _ _ (graph_surrogate_deriv h) (hD h)).
+      exact (uniqueness_limite _ θ _ _ (graph_surrogate_deriv hp hc h) (hD h)).
     Qed.
 
   End Deriv.
@@ -128,15 +127,15 @@ Section Examples.
 
   Context `{Funext} {X : Type} `{Finite X}.
 
-  Example graph_log_score_one (p : list X -> X -> R) (x : X)
+  Example graph_log_score_one `{lem : ExcludedMiddle} `{ua : Univalence}
+      (p : list X -> X -> R) (x : X)
     : graph_log_score p (x :: nil) = ln (p nil x) + 0
     := idpath.
 
-  Example graph_surrogate_one (p : R -> list X -> X -> R) (c : R -> list X -> R)
+  Example graph_surrogate_one `{lem : ExcludedMiddle} `{ua : Univalence}
+      (p : R -> list X -> X -> R) (c : R -> list X -> R)
     (chat t : R) (x : X)
     : graph_surrogate p c chat (x :: nil) t = (ln (p t nil x) + 0) * chat + c t (x :: nil)
     := idpath.
 
 End Examples.
-
-End Classical.

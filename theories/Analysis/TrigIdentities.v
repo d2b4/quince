@@ -30,21 +30,17 @@ From Quince.Analysis Require Import Derivatives ChainRule ExtremeValue MeanValue
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section Identities.
 
   (** * 1. Solutions of [f' = h], [h' = - f] *)
 
   Section Harmonic.
 
-    Context (f h : R -> R) (hf : forall x, derivable_pt_lim f x (h x))
-      (hh : forall x, derivable_pt_lim h x (- f x)).
+    Context (f h : R -> R).
 
-    Lemma harmonic_sq_const (x : R) : f x * f x + h x * h x = f 0 * f 0 + h 0 * h 0.
+    Lemma harmonic_sq_const `{lem : ExcludedMiddle} `{ua : Univalence}
+        (hf : forall x, derivable_pt_lim f x (h x)) (hh : forall x, derivable_pt_lim h x (- f x))
+        (x : R) : f x * f x + h x * h x = f 0 * f 0 + h 0 * h 0.
     Proof.
       apply (deriv_zero_const (fun y => f y * f y + h y * h y)). intro y.
       refine (derivable_pt_lim_value _ _ _ _ _
@@ -53,9 +49,11 @@ Section Identities.
       cring_paths.
     Qed.
 
-    Lemma harmonic_zero (f0 : f 0 = 0) (h0 : h 0 = 0) (x : R) : (f x = 0) * (h x = 0).
+    Lemma harmonic_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+        (hf : forall x, derivable_pt_lim f x (h x)) (hh : forall x, derivable_pt_lim h x (- f x))
+        (f0 : f 0 = 0) (h0 : h 0 = 0) (x : R) : (f x = 0) * (h x = 0).
     Proof.
-      pose proof (harmonic_sq_const x) as e. rewrite f0, h0 in e.
+      pose proof (harmonic_sq_const hf hh x) as e. rewrite f0, h0 in e.
       assert (e' : f x * f x + h x * h x = 0) by (refine (e @ _); cring_paths).
       pose proof (Rle_0_sqr (f x)) as p. pose proof (Rle_0_sqr (h x)) as q.
       pose proof (Rle_rewrite_l e'^ (Rle_refl 0)) as le.
@@ -68,13 +66,15 @@ Section Identities.
 
   (** * 2. The identities *)
 
-  Theorem sin2_cos2 (x : R) : sin x * sin x + cos x * cos x = 1.
+  Theorem sin2_cos2 `{lem : ExcludedMiddle} `{ua : Univalence}
+      (x : R) : sin x * sin x + cos x * cos x = 1.
   Proof.
     refine (harmonic_sq_const sin cos derivable_pt_lim_sin derivable_pt_lim_cos x @ _).
     rewrite sin_0, cos_0. cring_paths.
   Qed.
 
-  Theorem sin_cos_neg (x : R) : (sin (- x) = - sin x) * (cos (- x) = cos x).
+  Theorem sin_cos_neg `{lem : ExcludedMiddle} `{ua : Univalence}
+      (x : R) : (sin (- x) = - sin x) * (cos (- x) = cos x).
   Proof.
     pose (F t := sin (- t) + sin t). pose (G t := cos t - cos (- t)).
     assert (hF : forall t, derivable_pt_lim F t (G t)).
@@ -96,7 +96,7 @@ Section Identities.
     - refine (_ @ ap (fun z => cos (- x) + z) e2^ @ _); cring_paths.
   Qed.
 
-  Theorem sin_cos_plus (x y : R)
+  Theorem sin_cos_plus `{lem : ExcludedMiddle} `{ua : Univalence} (x y : R)
     : (sin (x + y) = sin x * cos y + cos x * sin y) * (cos (x + y) = cos x * cos y - sin x * sin y).
   Proof.
     pose (F t := sin (y + t) - (sin t * cos y + cos t * sin y)).
@@ -131,5 +131,3 @@ Section Identities.
   Qed.
 
 End Identities.
-
-End Classical.

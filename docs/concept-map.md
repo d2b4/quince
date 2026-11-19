@@ -567,6 +567,21 @@ Notation` naming a moved variable 47, a `Record` or `Class` taking the
 hypotheses 24, other 34), 3 the script cannot read (`Variables`), and
 56 that do not compile alone. Left: 244
 files with a `Section Classical`.
+Step (42), 2026-11-19, as step (41) with the script extended to nested
+sections (a declaration in an inner section takes the enclosing
+sections' variables first, as `About` gives them), on the 233 files
+left less the nine put back in step (41): 32 files rewritten, all of
+them skipped before for a nested section (`Probability/` 10,
+`Statistics/` 4, `Measure/` 4, others 14); 104 binder groups moved, 185
+declarations take them, 188 uses given them; of the files'
+declarations 347 bind both hypotheses, 21 only `Univalence`, 3 only
+`ExcludedMiddle`, 23 neither; 20 uses in 17 other files given their
+arguments in the new order. Not rewritten: 122 the script skips (a
+`Local Notation` naming a moved variable 55, a `Record` or `Class`
+taking the hypotheses 26, an `Existing Instance` of a moved declaration
+8, other 33), 3 it cannot read, and 76 that do not compile alone (20 of
+them nested, each at a different proof step). Left: 212 files with a
+`Section Classical`.
 Owner request, 2026-11-18 (docs/process/decisions.md, "split the
 reals' structure"): finish the switch first, then split `Reals/Dedekind`
 into a constructive layer (ring, strict order, apartness, Archimedean

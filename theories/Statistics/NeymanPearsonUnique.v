@@ -40,18 +40,11 @@ From Quince.Statistics Require Import NeymanPearson.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 
 Section NeymanPearsonUnique.
 
-  Context {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
-    (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu}
-    (p0 p1 : X -> R) `{!IsIntegrable mu p0} `{!IsIntegrable mu p1}.
+  Context {X : Type} `{Measurable X} `{!IsSigmaAlgebra X} (mu : (X -> HProp) -> ennreal) (p0 p1 : X -> R).
 
   Local Notation np_test := (np_test p0 p1).
   Local Notation np_gap := (np_gap p0 p1).
@@ -60,13 +53,15 @@ Section NeymanPearsonUnique.
 
   (** The pointwise product of [np_pointwise], as a sum of the four
       integrands of level and power. *)
-  Lemma np_product_split (c gam : R) (phi : X -> R)
+  Lemma np_product_split `{lem : ExcludedMiddle} `{ua : Univalence} (c gam : R) (phi : X -> R)
     : (fun x => (np_test c gam x - phi x) * np_gap c x)
       = fun x => np_test c gam x * p1 x + (- (phi x * p1 x)
           + (- c) * (np_test c gam x * p0 x + - (phi x * p0 x))).
   Proof. apply path_forall. intro x. unfold NeymanPearson.np_gap. cring_paths. Qed.
 
-  Lemma integrable_np_product (c gam : R) (hg : 0 ≤ gam) (hg1 : gam ≤ 1)
+  Lemma integrable_np_product `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu} `{IsIntegrable0 : !IsIntegrable mu p0}
+      `{IsIntegrable1 : !IsIntegrable mu p1} (c gam : R) (hg : 0 ≤ gam) (hg1 : gam ≤ 1)
     (phi : X -> R) (tphi : IsTest phi)
     : IsIntegrable mu (fun x => (np_test c gam x - phi x) * np_gap c x).
   Proof.
@@ -76,7 +71,9 @@ Section NeymanPearsonUnique.
     rewrite np_product_split. exact _.
   Qed.
 
-  Lemma np_gap_integral (c gam : R) (hg : 0 ≤ gam) (hg1 : gam ≤ 1)
+  Lemma np_gap_integral `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu} `{IsIntegrable0 : !IsIntegrable mu p0}
+      `{IsIntegrable1 : !IsIntegrable mu p1} (c gam : R) (hg : 0 ≤ gam) (hg1 : gam ≤ 1)
     (phi : X -> R) (tphi : IsTest phi)
     : integral mu (fun x => (np_test c gam x - phi x) * np_gap c x)
       = (integral mu (fun x => np_test c gam x * p1 x) - integral mu (fun x => phi x * p1 x))
@@ -96,14 +93,15 @@ Section NeymanPearsonUnique.
 
   Section MostPowerful.
 
-    Context (c gam : R) (hc : 0 ≤ c) (hg : 0 ≤ gam) (hg1 : gam ≤ 1)
-      (phi : X -> R) (tphi : IsTest phi)
-      (hlev : integral mu (fun x => phi x * p0 x)
-              ≤ integral mu (fun x => np_test c gam x * p0 x))
-      (hpow : integral mu (fun x => np_test c gam x * p1 x)
-              ≤ integral mu (fun x => phi x * p1 x)).
+    Context (c gam : R) (hc : 0 ≤ c) (hg : 0 ≤ gam) (hg1 : gam ≤ 1) (phi : X -> R).
 
-    Lemma np_product_integral_zero
+    Lemma np_product_integral_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+        `{IsMeasure0 : !IsMeasure mu} `{IsIntegrable0 : !IsIntegrable mu p0}
+        `{IsIntegrable1 : !IsIntegrable mu p1} (tphi : IsTest phi)
+        (hlev : integral mu (fun x => phi x * p0 x)
+              ≤ integral mu (fun x => np_test c gam x * p0 x))
+        (hpow : integral mu (fun x => np_test c gam x * p1 x)
+              ≤ integral mu (fun x => phi x * p1 x))
       : integral mu (fun x => (np_test c gam x - phi x) * np_gap c x) = 0.
     Proof.
       pose proof (integrable_np_product c gam hg hg1 phi tphi).
@@ -116,12 +114,18 @@ Section NeymanPearsonUnique.
       linarith.
     Qed.
 
-    Theorem np_unique
+    Theorem np_unique `{lem : ExcludedMiddle} `{ua : Univalence}
+        `{IsMeasure0 : !IsMeasure mu} `{IsIntegrable0 : !IsIntegrable mu p0}
+        `{IsIntegrable1 : !IsIntegrable mu p1} (tphi : IsTest phi)
+        (hlev : integral mu (fun x => phi x * p0 x)
+              ≤ integral mu (fun x => np_test c gam x * p0 x))
+        (hpow : integral mu (fun x => np_test c gam x * p1 x)
+              ≤ integral mu (fun x => phi x * p1 x))
       : ae mu (fun x => np_gap c x <> 0 -> phi x = np_test c gam x).
     Proof.
       pose proof (integrable_np_product c gam hg hg1 phi tphi).
       refine (ae_mono mu _ _ _ (ae_zero_of_integral mu _
-                (np_pointwise p0 p1 c gam phi tphi) np_product_integral_zero)).
+                (np_pointwise p0 p1 c gam phi tphi) (np_product_integral_zero tphi hlev hpow))).
       intros x e ne. cbn in e.
       assert (d : np_test c gam x - phi x = 0).
       { transitivity (((np_test c gam x - phi x) * np_gap c x) * / np_gap c x).
@@ -132,17 +136,30 @@ Section NeymanPearsonUnique.
       linarith.
     Qed.
 
-    Corollary np_unique_power
+    Corollary np_unique_power `{lem : ExcludedMiddle} `{ua : Univalence}
+        `{IsMeasure0 : !IsMeasure mu} `{IsIntegrable0 : !IsIntegrable mu p0}
+        `{IsIntegrable1 : !IsIntegrable mu p1} (tphi : IsTest phi)
+        (hlev : integral mu (fun x => phi x * p0 x)
+              ≤ integral mu (fun x => np_test c gam x * p0 x))
+        (hpow : integral mu (fun x => np_test c gam x * p1 x)
+              ≤ integral mu (fun x => phi x * p1 x))
       : integral mu (fun x => phi x * p1 x) = integral mu (fun x => np_test c gam x * p1 x).
     Proof.
       apply Rle_antisym; [exact (neyman_pearson mu p0 p1 c gam hc hg hg1 phi tphi hlev) |].
       exact hpow.
     Qed.
 
-    Corollary np_unique_level (hc' : 0 < c)
+    Corollary np_unique_level `{lem : ExcludedMiddle} `{ua : Univalence}
+        `{IsMeasure0 : !IsMeasure mu} `{IsIntegrable0 : !IsIntegrable mu p0}
+        `{IsIntegrable1 : !IsIntegrable mu p1} (tphi : IsTest phi)
+        (hlev : integral mu (fun x => phi x * p0 x)
+              ≤ integral mu (fun x => np_test c gam x * p0 x))
+        (hpow : integral mu (fun x => np_test c gam x * p1 x)
+              ≤ integral mu (fun x => phi x * p1 x))
+        (hc' : 0 < c)
       : integral mu (fun x => phi x * p0 x) = integral mu (fun x => np_test c gam x * p0 x).
     Proof.
-      pose proof np_product_integral_zero as z.
+      pose proof (np_product_integral_zero tphi hlev hpow) as z.
       rewrite (np_gap_integral c gam hg hg1 phi tphi) in z.
       apply Rle_antisym; [exact hlev |].
       destruct (Rle_lt_dec (integral mu (fun x => np_test c gam x * p0 x)
@@ -154,5 +171,3 @@ Section NeymanPearsonUnique.
   End MostPowerful.
 
 End NeymanPearsonUnique.
-
-End Classical.

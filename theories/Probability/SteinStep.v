@@ -154,8 +154,8 @@ Section SteinStep.
     { intros i lt.
       pose proof (hint3 i).
       pose proof (integrable_scal (pmeasure P) (/ s * (/ s * B2) / 2) _ (IsIntegrable0 := hint3 i)).
-      refine (Rle_trans _ _ _ (stein_row_term P f hm hi hint1 hint2 hmean G G1 G2 B0 (/ s * B1)
-                (/ s * (/ s * B2)) dG dG1 bG bG1 bG2 n i lt
+      refine (Rle_trans _ _ _ (stein_row_term P f G G1 G2 B0 (/ s * B1) (/ s * (/ s * B2)) n hm hi hint1
+                hint2 hmean dG dG1 bG bG1 bG2 i lt
                 (fun x => / s * (/ s * B2) / 2 * (Rabs (f i x) * (f i x * f i x))) _) _).
       - intros w x. rewrite Rabs_mult.
         refine (Rle_trans _ _ _ (Rmult_le_compat_l _ _ _ (Rabs_pos _)

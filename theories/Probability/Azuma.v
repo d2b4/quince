@@ -38,18 +38,11 @@ From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation Ma
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 Section Azuma.
 
-  Context {X : Type} `{IsSigmaAlgebra X}
-    (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}
-    (F : nat -> (X -> HProp) -> Type) `{!IsFiltration F}
-    (Y : nat -> X -> R) `{!IsMartingale (pmeasure P) F Y}.
+  Context {X : Type} `{IsSigmaAlgebra X} (P : (X -> HProp) -> R) (F : nat -> (X -> HProp) -> Type)
+    `{!IsFiltration F} (Y : nat -> X -> R).
 
   Local Notation mu := (pmeasure P).
 
@@ -57,12 +50,16 @@ Section Azuma.
 
   Definition increment (k : nat) (x : X) : R := Y (S k) x - Y k x.
 
-  Global Instance measurable_increment (k : nat) : IsMeasurableMap (increment k).
+  Global Instance measurable_increment `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+      `{IsMartingale0 : !IsMartingale (pmeasure P) F Y} (k : nat) : IsMeasurableMap (increment k).
   Proof.
     unfold increment. exact _.
   Qed.
 
-  Lemma increment_sets (n : nat) (A : X -> HProp) (fA : F n A)
+  Lemma increment_sets `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+      `{IsMartingale0 : !IsMartingale (pmeasure P) F Y} (n : nat) (A : X -> HProp) (fA : F n A)
     : expectation P (fun x => increment n x * rind A x) = 0.
   Proof.
     pose proof (filtration_sub n A fA) as mA.
@@ -79,14 +76,17 @@ Section Azuma.
     rewrite e. cring_paths.
   Qed.
 
-  Lemma diff_sum (n : nat) (x : X) : Y n x - Y 0 x = sum_range (fun k => increment k x) n.
+  Lemma diff_sum `{ua : Univalence}
+      (n : nat) (x : X) : Y n x - Y 0 x = sum_range (fun k => increment k x) n.
   Proof.
     induction n as [| n IH]; [change (Y 0 x - Y 0 x = 0); cring_paths |].
     change (Y (S n) x - Y 0 x = sum_range (fun k => increment k x) n + increment n x).
     rewrite <- IH. unfold increment. cring_paths.
   Qed.
 
-  Lemma measurable_diff (n : nat) : @IsMeasurableMap X R (F n) _ (fun x => Y n x - Y 0 x).
+  Lemma measurable_diff `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMartingale0 : !IsMartingale (pmeasure P) F Y}
+      (n : nat) : @IsMeasurableMap X R (F n) _ (fun x => Y n x - Y 0 x).
   Proof.
     pose proof (process_adapted mu F (Y := Y) n) as mn.
     pose proof (measurable_filtration_le F 0 n (leq_zero_l n) (Y 0) (process_adapted mu F (Y := Y) 0))
@@ -96,7 +96,10 @@ Section Azuma.
              (Y n) (fun x => - Y 0 x)).
   Qed.
 
-  Lemma measurable_diff' (n : nat) : IsMeasurableMap (fun x => Y n x - Y 0 x).
+  Lemma measurable_diff' `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+      `{IsMartingale0 : !IsMartingale (pmeasure P) F Y}
+      (n : nat) : IsMeasurableMap (fun x => Y n x - Y 0 x).
   Proof. exact _. Qed.
 
   (** * 2. The Azuma-Hoeffding inequality *)
@@ -106,7 +109,7 @@ Section Azuma.
     Context (a b : nat -> R) (hab : forall k, a k < b k)
       (hd : forall k x, (a k ≤ increment k x) * (increment k x ≤ b k)).
 
-    Lemma diff_bounds (n : nat) (x : X)
+    Lemma diff_bounds `{lem : ExcludedMiddle} `{ua : Univalence} (n : nat) (x : X)
       : (sum_range a n ≤ Y n x - Y 0 x) * (Y n x - Y 0 x ≤ sum_range b n).
     Proof.
       rewrite (diff_sum n x). induction n as [| n IH]; [split; exact (Rle_refl _) |].
@@ -116,7 +119,9 @@ Section Azuma.
       split; linarith.
     Qed.
 
-    Theorem azuma_mgf (lam : R) (n : nat)
+    Theorem azuma_mgf `{lem : ExcludedMiddle} `{ua : Univalence}
+        `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+        `{IsMartingale0 : !IsMartingale (pmeasure P) F Y} (lam : R) (n : nat)
       : IsIntegrable mu (fun x => exp (lam * (Y n x - Y 0 x)))
         * (expectation P (fun x => exp (lam * (Y n x - Y 0 x)))
            ≤ exp (lam * lam * (hoeffding_width a b n / 4) / 2)).
@@ -164,11 +169,16 @@ Section Azuma.
         rewrite z. exact (Rle_refl _).
     Qed.
 
-    Theorem azuma_subgaussian (n : nat)
+    Theorem azuma_subgaussian `{lem : ExcludedMiddle} `{ua : Univalence}
+        `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+        `{IsMartingale0 : !IsMartingale (pmeasure P) F Y} (n : nat)
       : SubGaussian P (fun x => Y n x - Y 0 x) (hoeffding_width a b n / 4).
     Proof. intros lam. exact (azuma_mgf lam n). Qed.
 
-    Theorem azuma_hoeffding (n : nat) (hw : 0 < hoeffding_width a b n) (t : R) (ht : 0 ≤ t)
+    Theorem azuma_hoeffding `{lem : ExcludedMiddle} `{ua : Univalence}
+        `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+        `{IsMartingale0 : !IsMartingale (pmeasure P) F Y}
+        (n : nat) (hw : 0 < hoeffding_width a b n) (t : R) (ht : 0 ≤ t)
       : P (ge_event (fun x => Y n x - Y 0 x) t) ≤ exp (- (2 * (t * t)) / hoeffding_width a b n).
     Proof.
       pose proof (measurable_diff' n). assert (p4 : (0 : R) < 4) by linarith.
@@ -182,7 +192,10 @@ Section Azuma.
       rewrite z in q. exact q.
     Qed.
 
-    Theorem azuma_hoeffding_abs (n : nat) (hw : 0 < hoeffding_width a b n) (t : R) (ht : 0 ≤ t)
+    Theorem azuma_hoeffding_abs `{lem : ExcludedMiddle} `{ua : Univalence}
+        `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+        `{IsMartingale0 : !IsMartingale (pmeasure P) F Y}
+        (n : nat) (hw : 0 < hoeffding_width a b n) (t : R) (ht : 0 ≤ t)
       : P (abs_ge_event (fun x => Y n x - Y 0 x) t)
         ≤ 2 * exp (- (2 * (t * t)) / hoeffding_width a b n).
     Proof.
@@ -201,7 +214,9 @@ Section Azuma.
 
   (** * 3. Azuma's inequality *)
 
-  Theorem azuma (c : nat -> R) (hc : forall k, 0 < c k)
+  Theorem azuma `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+      `{IsMartingale0 : !IsMartingale (pmeasure P) F Y} (c : nat -> R) (hc : forall k, 0 < c k)
     (hd : forall k x, Rabs (increment k x) ≤ c k) (n : nat)
     (hw : 0 < sum_range (fun k => c k * c k) n) (t : R) (ht : 0 ≤ t)
     : P (ge_event (fun x => Y n x - Y 0 x) t)
@@ -226,5 +241,3 @@ Section Azuma.
   Qed.
 
 End Azuma.
-
-End Classical.

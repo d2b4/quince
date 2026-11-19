@@ -39,11 +39,6 @@ From Quince.Combinatorics Require Import InfinitelyOften.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section Oscillation.
 
 
@@ -66,17 +61,18 @@ Section Oscillation.
   Example crosses_often_const (a : R) : crosses_often (fun _ => a) a a.
   Proof. apply crosses_of_often; intros N; exact (tr (N; (leq_refl N, Rle_refl a))). Qed.
 
-  Definition no_grid_crossing (y : nat -> R) : Type
+  Definition no_grid_crossing `{lem : ExcludedMiddle} `{ua : Univalence} (y : nat -> R) : Type
     := forall i j : nat, grid_point i < grid_point j
        -> ~ crosses_often y (grid_point i) (grid_point j).
 
-  Example no_grid_crossing_at (y : nat -> R)
+  Example no_grid_crossing_at `{lem : ExcludedMiddle} `{ua : Univalence} (y : nat -> R)
     : no_grid_crossing y = forall i j : nat, grid_point i < grid_point j
                            -> ~ crosses_often y (grid_point i) (grid_point j) := idpath.
 
   (** A sequence crossing no grid interval often is not infinitely often
       at most [l] and infinitely often at least [L > l]. *)
-  Lemma no_alternation (y : nat -> R) (hc : no_grid_crossing y) (l L : R) (p : l < L)
+  Lemma no_alternation `{lem : ExcludedMiddle} `{ua : Univalence}
+      (y : nat -> R) (hc : no_grid_crossing y) (l L : R) (p : l < L)
     (h1 : infinitely (fun n => y n ≤ l)) (h2 : infinitely (fun n => L ≤ y n))
     : Empty.
   Proof.
@@ -92,17 +88,19 @@ Section Oscillation.
 
   Section Limit.
 
-    Context (y : nat -> R) (hc : no_grid_crossing y) (M : R)
-      (hM : infinitely (fun n => Rabs (y n) ≤ M)).
+    Context (y : nat -> R) (M : R).
 
-    Lemma osc_bound : bound (eventually_below y).
+    Lemma osc_bound `{lem : ExcludedMiddle} `{ua : Univalence}
+        (hM : infinitely (fun n => Rabs (y n) ≤ M)) : bound (eventually_below y).
     Proof.
       apply tr. exists M. intros x e. strip_truncations. destruct e as [N hN].
       pose proof (hM N) as t. strip_truncations. destruct t as [n [hn q]].
       pose proof (hN n hn). pose proof (Rle_abs (y n)). linarith.
     Qed.
 
-    Lemma osc_inhabited : eventually_below y (- M - 1).
+    Lemma osc_inhabited `{lem : ExcludedMiddle} `{ua : Univalence}
+        (hc : no_grid_crossing y) (hM : infinitely (fun n => Rabs (y n) ≤ M))
+        : eventually_below y (- M - 1).
     Proof.
       destruct (LEM (eventually_below y (- M - 1)) _) as [e | ne]; [exact e |].
       apply Empty_rec. refine (no_alternation y hc (- M - 1) (- M) _ _ _).
@@ -113,7 +111,8 @@ Section Oscillation.
         split; [exact hn |]. pose proof (Rle_abs (- y n)). rewrite Rabs_Ropp in X. linarith.
     Qed.
 
-    Lemma osc_cv_lub (l : R) (hl : is_lub (eventually_below y) l) : Un_cv y l.
+    Lemma osc_cv_lub `{lem : ExcludedMiddle} `{ua : Univalence}
+        (hc : no_grid_crossing y) (l : R) (hl : is_lub (eventually_below y) l) : Un_cv y l.
     Proof.
       destruct hl as [ub least]. intros eps pe.
       assert (t1 : merely {x : R & (eventually_below y x * (l - eps < x))%type}).
@@ -141,25 +140,29 @@ Section Oscillation.
       apply Rdist_lt_of_bounds; linarith.
     Qed.
 
-    Definition osc_lim : R
-      := (completeness (eventually_below y) osc_bound (tr (- M - 1; osc_inhabited))).1.
+    Definition osc_lim `{lem : ExcludedMiddle} `{ua : Univalence}
+        (hc : no_grid_crossing y) (hM : infinitely (fun n => Rabs (y n) ≤ M)) : R
+      := (completeness (eventually_below y) (osc_bound hM) (tr (- M - 1; (osc_inhabited hc hM)))).1.
 
-    Example osc_lim_is_lub : is_lub (eventually_below y) osc_lim
-      := (completeness (eventually_below y) osc_bound (tr (- M - 1; osc_inhabited))).2.
+    Example osc_lim_is_lub `{lem : ExcludedMiddle} `{ua : Univalence}
+        (hc : no_grid_crossing y) (hM : infinitely (fun n => Rabs (y n) ≤ M))
+        : is_lub (eventually_below y) (osc_lim hc hM)
+      := (completeness (eventually_below y) (osc_bound hM) (tr (- M - 1; (osc_inhabited hc hM)))).2.
 
-    Theorem osc_cv : Un_cv y osc_lim.
+    Theorem osc_cv `{lem : ExcludedMiddle} `{ua : Univalence}
+        (hc : no_grid_crossing y) (hM : infinitely (fun n => Rabs (y n) ≤ M))
+        : Un_cv y (osc_lim hc hM).
     Proof.
-      exact (osc_cv_lub _
-               (completeness (eventually_below y) osc_bound (tr (- M - 1; osc_inhabited))).2).
+      exact (osc_cv_lub hc _
+               (completeness (eventually_below y) (osc_bound hM) (tr (- M - 1; (osc_inhabited hc hM)))).2).
     Qed.
 
   End Limit.
 
-  Theorem cauchy_of_no_crossing (y : nat -> R) (hc : no_grid_crossing y) (M : R)
+  Theorem cauchy_of_no_crossing `{lem : ExcludedMiddle} `{ua : Univalence}
+      (y : nat -> R) (hc : no_grid_crossing y) (M : R)
     (hM : infinitely (fun n => Rabs (y n) ≤ M))
     : Cauchy_crit y.
-  Proof. exact (cv_cauchy y _ (osc_cv y hc M hM)). Qed.
+  Proof. exact (cv_cauchy y _ (osc_cv y M hc hM)). Qed.
 
 End Oscillation.
-
-End Classical.

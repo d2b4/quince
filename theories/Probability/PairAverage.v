@@ -41,11 +41,6 @@ From Quince.Combinatorics Require Import FiniteTypes FiniteClosure FiniteSum Fin
 From Quince.Probability Require Import FiniteSpace BernoulliHistory TwoPointBound PairHistory.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** The side conditions of [cfield_paths] here, where [4] reads as [2 * 2]. *)
 Local Ltac nonzero := repeat split; apply Rlt_neq; linarith.
 
@@ -57,11 +52,11 @@ Section PairAverage.
   (** * 1. The larger of two masses *)
 
   (** The larger of the two masses of one pair's history. *)
-  Definition mass_max (s : nat) (v : hist s) : R
+  Definition mass_max `{lem : ExcludedMiddle} `{ua : Univalence} (s : nat) (v : hist s) : R
     := if Rle_lt_dec (hist_mass p1 s v) (hist_mass p0 s v) then hist_mass p0 s v
        else hist_mass p1 s v.
 
-  Lemma mass_max_ge (s : nat) (v : hist s)
+  Lemma mass_max_ge `{lem : ExcludedMiddle} `{ua : Univalence} (s : nat) (v : hist s)
     : (hist_mass p0 s v ≤ mass_max s v) * (hist_mass p1 s v ≤ mass_max s v).
   Proof.
     unfold mass_max. destruct (Rle_lt_dec (hist_mass p1 s v) (hist_mass p0 s v)) as [l | l].
@@ -71,12 +66,13 @@ Section PairAverage.
 
   Section MassMax.
 
-    Context (hp : 0 < p0) (hpq : p0 ≤ p1) (hq : p1 < 1) (hh : two_point_rate p0 p1 ≤ / 2).
+    Context (hp : 0 < p0) (hpq : p0 ≤ p1) (hq : p1 < 1).
 
     (** Summed over the histories, the larger mass is at most
         [2 - exp (-4sh)/2]: it is one mass on the event where the other
         is larger, and the two-point bound bounds what is left out. *)
-    Theorem mass_max_sum (s : nat)
+    Theorem mass_max_sum `{lem : ExcludedMiddle} `{ua : Univalence}
+        (hh : two_point_rate p0 p1 ≤ / 2) (s : nat)
       : fsum (mass_max s) ≤ 2 - exp (- (4 * INR s * two_point_rate p0 p1)) / 2.
     Proof.
       set (P := hist_space p0 hp00 hp01 s). set (Q := hist_space p1 hp10 hp11 s).
@@ -101,15 +97,17 @@ Section PairAverage.
 
   Section Averaged.
 
-    Context (hp : 0 < p0) (hpq : p0 ≤ p1) (hq : p1 < 1) (hh : two_point_rate p0 p1 ≤ / 2)
-      (f : pair_hist t -> Z -> R) (c : Bool -> R) (ε : R) (gap : c false + 2 * ε < c true).
+    Context (hp : 0 < p0) (hpq : p0 ≤ p1) (hq : p1 < 1) (f : pair_hist t -> Z -> R) (c : Bool -> R)
+      (ε : R) (gap : c false + 2 * ε < c true).
 
     (** Pair [z]'s mass under law [b], kept where [f] hits [c b] there. *)
-    Local Definition hit_mass (w : pair_hist t) (z : Z) (b : Bool) : R
+    Local Definition hit_mass `{lem : ExcludedMiddle} `{ua : Univalence}
+        (w : pair_hist t) (z : Z) (b : Bool) : R
       := hist_mass (if b then p1 else p0) (t z) (w z)
          * (if Rle_lt_dec (Rabs (c b - f w z)) ε then 1 else 0).
 
-    Local Lemma hit_mass_nonneg (w : pair_hist t) (z : Z) (b : Bool) : 0 ≤ hit_mass w z b.
+    Local Lemma hit_mass_nonneg `{lem : ExcludedMiddle} `{ua : Univalence}
+        (hh : two_point_rate p0 p1 ≤ / 2) (w : pair_hist t) (z : Z) (b : Bool) : 0 ≤ hit_mass w z b.
     Proof.
       unfold hit_mass. apply Rmult_le_pos.
       - destruct b; [exact (hist_mass_nonneg _ hp10 hp11 _ _) | exact (hist_mass_nonneg _ hp00 hp01 _ _)].
@@ -118,7 +116,8 @@ Section PairAverage.
 
     (** At most one of the two laws is hit, so the kept masses sum to at
         most the larger mass. *)
-    Local Lemma hit_mass_le (w : pair_hist t) (z : Z)
+    Local Lemma hit_mass_le `{lem : ExcludedMiddle} `{ua : Univalence}
+        (hh : two_point_rate p0 p1 ≤ / 2) (w : pair_hist t) (z : Z)
       : fsum (hit_mass w z) ≤ mass_max (t z) (w z).
     Proof.
       rewrite fsum_bool. unfold hit_mass.
@@ -134,7 +133,7 @@ Section PairAverage.
       - linarith.
     Qed.
 
-    Local Lemma prob_all_hit (m : Z -> Bool)
+    Local Lemma prob_all_hit `{lem : ExcludedMiddle} `{ua : Univalence} (m : Z -> Bool)
       : prob (pair_space t p0 p1 hp00 hp01 hp10 hp11 m) (all_hit t f (fun z => c (m z)) ε)
         = fsum (fun w => fprod (fun z => hit_mass w z (m z))).
     Proof.
@@ -148,7 +147,8 @@ Section PairAverage.
 
     (** Averaged over the models, every pair is hit with probability at
         most [Π_z (1 - exp (-4 t_z h)/4)]. *)
-    Theorem pair_average_hit
+    Theorem pair_average_hit `{lem : ExcludedMiddle} `{ua : Univalence}
+        (hh : two_point_rate p0 p1 ≤ / 2)
       : fsum (fun m : Z -> Bool => fprod (fun _ : Z => / 2)
                                    * prob (pair_space t p0 p1 hp00 hp01 hp10 hp11 m) (all_hit t f (fun z => c (m z)) ε))
         ≤ fprod (fun z => 1 - exp (- (4 * INR (t z) * two_point_rate p0 p1)) / 4).
@@ -164,8 +164,8 @@ Section PairAverage.
                   (Rle_of_eq _ _ (fsum_ext _ _ (fun w => fsum_fprod (fun _ => Bool) (hit_mass w)))) _).
         refine (Rle_trans _ (fsum (fun w : pair_hist t => fprod (fun z => mass_max (t z) (w z)))) _ _ _).
         + apply fsum_le; intro w. apply fprod_le_R.
-          * intro z. exact (fsum_nonneg (H5 := R_ordered_ring) _ (hit_mass_nonneg w z)).
-          * exact (hit_mass_le w).
+          * intro z. exact (fsum_nonneg (H5 := R_ordered_ring) _ (hit_mass_nonneg hh w z)).
+          * exact (hit_mass_le hh w).
         + refine (Rle_trans _ _ _ (Rle_of_eq _ _ (@fsum_fprod R _ _ _ _ _ _ _ Z _ (fun z => hist (t z))
                                                   _ (finite_pair_hist t) (fun z => mass_max (t z)))) _).
           apply fprod_le_R.
@@ -178,12 +178,13 @@ Section PairAverage.
 
     (** So if every model has every pair hit with probability at least
         [1 - δ], then [1 - δ ≤ exp (-Σ_z exp (-4 t_z h)/4)]. *)
-    Corollary pair_hit_bound (δ : R)
+    Corollary pair_hit_bound `{lem : ExcludedMiddle} `{ua : Univalence}
+        (hh : two_point_rate p0 p1 ≤ / 2) (δ : R)
       (hδ : forall m : Z -> Bool, 1 - δ ≤ prob (pair_space t p0 p1 hp00 hp01 hp10 hp11 m) (all_hit t f (fun z => c (m z)) ε))
       : 1 - δ ≤ exp (- fsum (fun z => exp (- (4 * INR (t z) * two_point_rate p0 p1)) / 4)).
     Proof.
       refine (Rle_trans _ _ _ _ (fprod_one_minus_le _ _)).
-      - refine (Rle_trans _ _ _ _ pair_average_hit).
+      - refine (Rle_trans _ _ _ _ (pair_average_hit hh)).
         assert (w : fsum (fun m : Z -> Bool => fprod (fun _ : Z => / 2 : R)) = 1).
         { refine (fsum_fprod (fun _ => Bool) (fun _ _ => / 2) @ _).
           refine (_ @ fprod_one (A := R) (X := Z)). apply fprod_ext; intro z.
@@ -203,7 +204,5 @@ End PairAverage.
 
 (** * 3. Examples *)
 
-Example mass_max_no_draws (p0 p1 : R)
+Example mass_max_no_draws `{lem : ExcludedMiddle} `{ua : Univalence} (p0 p1 : R)
   : mass_max p0 p1 0 tt = (if Rle_lt_dec 1 1 then 1 else 1) := idpath.
-
-End Classical.

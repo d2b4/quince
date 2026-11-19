@@ -92,8 +92,8 @@ Section HardPairs.
     refine (Rle_trans _ _ _
               (pair_hit_bound t p0 (p0 + α) hq0 hq1 hr0 hr1
                  (hard_p0_pos γ ε hγ1 hε hεu hγ) (hard_p0_le γ ε hγ1 hε hεu hγ)
-                 (hard_p1_lt γ ε hγ1 hε hεu hγ) hh f c ε
-                 (hard_gap γ ε hγ1 hε hεu hγ) δ hδ')
+                 (hard_p1_lt γ ε hγ1 hε hεu hγ) f c ε (hard_gap γ ε hγ1 hε hεu hγ)
+                 hh δ hδ')
               _).
     apply exp_le. apply Ropp_le_contravar. apply fsum_le; intro z.
     apply Rmult_le_compat_r; [apply Rlt_le_incl, Rinv_pos; linarith |].

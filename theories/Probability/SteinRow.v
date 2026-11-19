@@ -48,11 +48,6 @@ From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation In
 From Quince.Numbers Require Import Linarith.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 
@@ -62,23 +57,22 @@ Definition row_sum {X : Type} (f : nat -> X -> R) (n : nat) (x : X) : R
 
 Section Row.
 
-  Context `{HasTrChoice 0 nat} {X : Type} `{IsSigmaAlgebra X}
-    (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}.
+  Context `{HasTrChoice 0 nat} {X : Type} `{IsSigmaAlgebra X} (P : (X -> HProp) -> R).
 
   (** * 1. One term *)
 
   Section Step.
 
-    Context (f : nat -> X -> R) (hm : forall k, IsMeasurableMap (f k)) (hi : IndependentRVSeq P f)
-      (hint1 : forall k, IsIntegrable (pmeasure P) (f k))
-      (hint2 : forall k, IsIntegrable (pmeasure P) (fun x => f k x * f k x))
-      (hmean : forall k, expectation P (f k) = 0)
-      (g g1 g2 : R -> R) (B0 B1 B2 : R)
-      (hd0 : forall w, derivable_pt_lim g w (g1 w)) (hd1 : forall w, derivable_pt_lim g1 w (g2 w))
-      (b0 : forall w, Rabs (g w) ≤ B0) (b1 : forall w, Rabs (g1 w) ≤ B1)
-      (b2 : forall w, Rabs (g2 w) ≤ B2) (n : nat).
+    Context (f : nat -> X -> R) (g g1 g2 : R -> R) (B0 B1 B2 : R) (n : nat).
 
-    Lemma stein_row_term (i : nat) (lt : (i < n)%nat) (D : X -> R)
+    Lemma stein_row_term `{lem : ExcludedMiddle} `{ua : Univalence}
+        `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (hm : forall k, IsMeasurableMap (f k))
+        (hi : IndependentRVSeq P f) (hint1 : forall k, IsIntegrable (pmeasure P) (f k))
+        (hint2 : forall k, IsIntegrable (pmeasure P) (fun x => f k x * f k x))
+        (hmean : forall k, expectation P (f k) = 0) (hd0 : forall w, derivable_pt_lim g w (g1 w))
+        (hd1 : forall w, derivable_pt_lim g1 w (g2 w)) (b0 : forall w, Rabs (g w) ≤ B0)
+        (b1 : forall w, Rabs (g1 w) ≤ B1) (b2 : forall w, Rabs (g2 w) ≤ B2)
+        (i : nat) (lt : (i < n)%nat) (D : X -> R)
       `{!IsIntegrable (pmeasure P) D}
       (hD : forall w x, Rabs (f i x * (g (w + f i x) - g w - g1 w * f i x)) ≤ D x)
       : Rabs (expectation P (fun x => f i x * g (row_sum f n x))
@@ -198,7 +192,9 @@ Section Row.
   (** * 2. The row *)
 
   (** [E [W g (W)] = Σ E [Xₖ g (W)]], so per-term bounds add up. *)
-  Theorem stein_row_sum (f : nat -> X -> R) (hm : forall k, IsMeasurableMap (f k))
+  Theorem stein_row_sum `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+      (f : nat -> X -> R) (hm : forall k, IsMeasurableMap (f k))
     (hint1 : forall k, IsIntegrable (pmeasure P) (f k))
     (g g1 : R -> R) (B0 : R) (hd0 : forall w, derivable_pt_lim g w (g1 w))
     (b0 : forall w, Rabs (g w) ≤ B0) (n : nat) (e : nat -> R)
@@ -250,5 +246,3 @@ Example row_sum_one {X : Type} (f : nat -> X -> R) (x : X) : row_sum f 1 x = 0 +
 Example row_sum_two {X : Type} (f : nat -> X -> R) (x : X)
   : row_sum f 2 x = 0 + f 0%nat x + f 1%nat x
   := idpath.
-
-End Classical.

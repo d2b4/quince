@@ -64,21 +64,17 @@ From Quince.Tensor Require Import StochasticGraph.
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section StochasticGraphDensity.
 
-  Context `{HasTrChoice 0 nat} {X : Type} `{Measurable X}
-    `{!IsSigmaAlgebra X} (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu}.
+  Context `{HasTrChoice 0 nat} {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
+    (mu : (X -> HProp) -> ennreal).
 
   (** * 1. Expectations as iterated integrals *)
 
   (** The expectation of [F] over [k] more nodes after the history [h],
       with the densities [p] at the parameter [t]. *)
-  Fixpoint density_expect (p : R -> list X -> X -> R) (t : R) (k : nat) (h : list X)
+  Fixpoint density_expect `{lem : ExcludedMiddle} `{ua : Univalence}
+      (p : R -> list X -> X -> R) (t : R) (k : nat) (h : list X)
     (F : list X -> R) : R
     := match k with
        | O => F h
@@ -87,13 +83,15 @@ Section StochasticGraphDensity.
 
   (** Certigrad's [IntegralsExist] for [F] at [t]: every integrand of
       the iterated integral is integrable. *)
-  Definition GraphIntegralsExist (p : R -> list X -> X -> R) (t : R) (F : list X -> R) : Type
+  Definition GraphIntegralsExist `{lem : ExcludedMiddle} `{ua : Univalence}
+      (p : R -> list X -> X -> R) (t : R) (F : list X -> R) : Type
     := forall k h, IsIntegrable mu (fun x => p t h x * density_expect p t k (x :: h) F).
 
   (** The derivative of the expected cost at [t], by the product rule
       under each integral, with [p' t] and [c' t] the derivatives of the
       densities and the cost at [t]. *)
-  Fixpoint density_expect_deriv (p p' : R -> list X -> X -> R) (c c' : R -> list X -> R)
+  Fixpoint density_expect_deriv `{lem : ExcludedMiddle} `{ua : Univalence}
+      (p p' : R -> list X -> X -> R) (c c' : R -> list X -> R)
     (t : R) (k : nat) (h : list X) : R
     := match k with
        | O => c' t h
@@ -104,7 +102,8 @@ Section StochasticGraphDensity.
   (** Certigrad's [CanDiffUnderInts]: near each parameter, the
       derivative of every integrand is dominated by an integrable
       function. *)
-  Definition GraphCanDiffUnderInts (p p' : R -> list X -> X -> R) (c c' : R -> list X -> R)
+  Definition GraphCanDiffUnderInts `{lem : ExcludedMiddle} `{ua : Univalence}
+      (p p' : R -> list X -> X -> R) (c c' : R -> list X -> R)
     : Type
     := forall s k h,
         { delta : R & { g : X -> R & ((0 < delta) * IsIntegrable mu g
@@ -116,13 +115,14 @@ Section StochasticGraphDensity.
 
   Section Deriv.
 
-    Context (p p' : R -> list X -> X -> R) (c c' : R -> list X -> R)
-      (hp : forall t h x, derivable_pt_lim (fun s => p s h x) t (p' t h x))
-      (hc : forall t h, derivable_pt_lim (fun s => c s h) t (c' t h))
-      (hint : forall t, GraphIntegralsExist p t (c t))
-      (hdiff : GraphCanDiffUnderInts p p' c c').
+    Context (p p' : R -> list X -> X -> R) (c c' : R -> list X -> R).
 
-    Theorem density_expect_derivable (k : nat) (s : R) (h : list X)
+    Theorem density_expect_derivable `{lem : ExcludedMiddle} `{ua : Univalence}
+        `{IsMeasure0 : !IsMeasure mu}
+        (hp : forall t h x, derivable_pt_lim (fun s => p s h x) t (p' t h x))
+        (hc : forall t h, derivable_pt_lim (fun s => c s h) t (c' t h))
+        (hint : forall t, GraphIntegralsExist p t (c t)) (hdiff : GraphCanDiffUnderInts p p' c c')
+        (k : nat) (s : R) (h : list X)
       : derivable_pt_lim (fun t => density_expect p t k h (c t)) s
           (density_expect_deriv p p' c c' s k h).
     Proof.
@@ -144,12 +144,13 @@ Section StochasticGraphDensity.
   Section Estimator.
 
     Context (p p' : R -> list X -> X -> R) (c c' : R -> list X -> R) (θ : R)
-      (hp0 : forall h x, p θ h x <> 0)
-      (hint_c : GraphIntegralsExist p θ (c θ))
-      (hint_e : GraphIntegralsExist p θ (graph_estimator (p θ) (p' θ) (c θ) (c' θ))).
+      (hp0 : forall h x, p θ h x <> 0).
 
     (** From a history [h], the score is counted after [h]. *)
-    Lemma density_expect_deriv_from (k : nat) (h : list X)
+    Lemma density_expect_deriv_from `{lem : ExcludedMiddle} `{ua : Univalence}
+        `{IsMeasure0 : !IsMeasure mu} (hint_c : GraphIntegralsExist p θ (c θ))
+        (hint_e : GraphIntegralsExist p θ (graph_estimator (p θ) (p' θ) (c θ) (c' θ)))
+        (k : nat) (h : list X)
       : density_expect_deriv p p' c c' θ k h
         = density_expect p θ k h (graph_estimator (p θ) (p' θ) (c θ) (c' θ))
           - graph_score (p θ) (p' θ) h * density_expect p θ k h (c θ).
@@ -171,7 +172,9 @@ Section StochasticGraphDensity.
     (** Schulman et al.'s Theorem 1 in the form of their (9), with
         densities: the expectation of the estimator is the derivative
         of the expected cost. *)
-    Theorem density_expect_estimator
+    Theorem density_expect_estimator `{lem : ExcludedMiddle} `{ua : Univalence}
+        `{IsMeasure0 : !IsMeasure mu} (hint_c : GraphIntegralsExist p θ (c θ))
+        (hint_e : GraphIntegralsExist p θ (graph_estimator (p θ) (p' θ) (c θ) (c' θ)))
       (hp : forall t h x, derivable_pt_lim (fun s => p s h x) t (p' t h x))
       (hc : forall t h, derivable_pt_lim (fun s => c s h) t (c' t h))
       (hint : forall t, GraphIntegralsExist p t (c t))
@@ -181,7 +184,7 @@ Section StochasticGraphDensity.
     Proof.
       refine (transport (derivable_pt_lim _ θ) _
                 (density_expect_derivable p p' c c' hp hc hint hdiff k θ nil)).
-      rewrite density_expect_deriv_from. cbn. cring_paths.
+      rewrite (density_expect_deriv_from hint_c hint_e). cbn. cring_paths.
     Qed.
 
   End Estimator.
@@ -195,27 +198,32 @@ Section Examples.
   Context {X : Type} `{Measurable X}
     (mu : (X -> HProp) -> ennreal).
 
-  Example density_expect_one (p : R -> list X -> X -> R) (t : R) (F : list X -> R)
+  Example density_expect_one `{lem : ExcludedMiddle} `{ua : Univalence}
+      (p : R -> list X -> X -> R) (t : R) (F : list X -> R)
     : density_expect mu p t 1 nil F = integral mu (fun x => p t nil x * F (x :: nil))
     := idpath.
 
-  Example density_expect_deriv_zero (p p' : R -> list X -> X -> R) (c c' : R -> list X -> R)
+  Example density_expect_deriv_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+      (p p' : R -> list X -> X -> R) (c c' : R -> list X -> R)
     (t : R) (h : list X)
     : density_expect_deriv mu p p' c c' t 0 h = c' t h
     := idpath.
 
-  Example density_expect_deriv_one (p p' : R -> list X -> X -> R) (c c' : R -> list X -> R)
+  Example density_expect_deriv_one `{lem : ExcludedMiddle} `{ua : Univalence}
+      (p p' : R -> list X -> X -> R) (c c' : R -> list X -> R)
     (t : R)
     : density_expect_deriv mu p p' c c' t 1 nil
       = integral mu (fun x => p' t nil x * c t (x :: nil) + p t nil x * c' t (x :: nil))
     := idpath.
 
-  Example graph_integrals_exist_at (p : R -> list X -> X -> R) (t : R) (F : list X -> R)
+  Example graph_integrals_exist_at `{lem : ExcludedMiddle} `{ua : Univalence}
+      (p : R -> list X -> X -> R) (t : R) (F : list X -> R)
     : GraphIntegralsExist mu p t F
       = forall k h, IsIntegrable mu (fun x => p t h x * density_expect mu p t k (x :: h) F)
     := idpath.
 
-  Example graph_can_diff_under_ints_at (p p' : R -> list X -> X -> R) (c c' : R -> list X -> R)
+  Example graph_can_diff_under_ints_at `{lem : ExcludedMiddle} `{ua : Univalence}
+      (p p' : R -> list X -> X -> R) (c c' : R -> list X -> R)
     : GraphCanDiffUnderInts mu p p' c c'
       = forall s k h,
           { delta : R & { g : X -> R & ((0 < delta) * IsIntegrable mu g
@@ -225,5 +233,3 @@ Section Examples.
     := idpath.
 
 End Examples.
-
-End Classical.

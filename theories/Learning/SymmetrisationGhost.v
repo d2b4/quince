@@ -88,7 +88,7 @@ Section Ghost.
   Lemma adev_unit (i : nat) (x : X) : (0 ≤ adev i x) * (adev i x ≤ 1).
   Proof.
     destruct (emp_unit z loss hloss m hm i x) as [a0 a1].
-    destruct (risk_unit P z mz loss mloss hloss i) as [b0 b1].
+    destruct (risk_unit P z mz loss hloss mloss i) as [b0 b1].
     split; [exact (Rabs_pos _) | apply Rabs_le; linarith].
   Qed.
 

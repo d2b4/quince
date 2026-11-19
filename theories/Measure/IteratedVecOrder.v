@@ -41,11 +41,6 @@ From Quince.Measure Require Import MeasurableMap Borel ProductSigma ExtendedReal
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 #[local] Existing Instance measurable_ennreal.
@@ -56,7 +51,7 @@ Section IteratedVecOrder.
 
   Context `{HasTrChoice 0 nat}.
 
-  Local Instance ismeasure_prod_vec_order (n : nat)
+  Local Instance ismeasure_prod_vec_order `{lem : ExcludedMiddle} `{ua : Univalence} (n : nat)
     : IsMeasure (prod_measure (lebesgue_vec n) lebesgue)
     := ismeasure_prod_measure_sf (lebesgue_vec n) lebesgue exhaustion_lebesgue.
 
@@ -64,13 +59,15 @@ Section IteratedVecOrder.
 
   Section Partial.
 
-    Context (n : nat) (f : (Fin n.+1 -> R) -> ennreal) `{!IsMeasurableMap f}.
+    Context (n : nat) (f : (Fin n.+1 -> R) -> ennreal).
 
-    Local Instance measurable_snoc_f : IsMeasurableMap (fun p => f (vec_snoc p))
+    Local Instance measurable_snoc_f `{lem : ExcludedMiddle} `{ua : Univalence}
+        `{IsMeasurableMap0 : !IsMeasurableMap f} : IsMeasurableMap (fun p => f (vec_snoc p))
       := measurable_compose vec_snoc f.
 
     (** Tao's Theorem 1.7.15 (i), the integral over the last coordinate. *)
-    Theorem measurable_vec_partial_l
+    Theorem measurable_vec_partial_l `{lem : ExcludedMiddle} `{ua : Univalence}
+        `{IsMeasurableMap0 : !IsMeasurableMap f}
       : IsMeasurableMap (fun y => lintegral lebesgue (fun t => f (vec_snoc (y, t)))).
     Proof.
       exact (tonelli_measurable_l (lebesgue_vec n) lebesgue
@@ -78,7 +75,8 @@ Section IteratedVecOrder.
     Qed.
 
     (** Tao's Theorem 1.7.15 (i), the integral over [R]ⁿ. *)
-    Theorem measurable_vec_partial_r
+    Theorem measurable_vec_partial_r `{lem : ExcludedMiddle} `{ua : Univalence}
+        `{IsMeasurableMap0 : !IsMeasurableMap f}
       : IsMeasurableMap (fun t => lintegral (lebesgue_vec n) (fun y => f (vec_snoc (y, t)))).
     Proof.
       pose proof (ismeasure_lebesgue_vec n). pose proof ismeasure_lebesgue.
@@ -92,9 +90,10 @@ Section IteratedVecOrder.
 
   Section Sections.
 
-    Context (n : nat) (f : (Fin n.+1 -> R) -> R) `{!IsIntegrable (lebesgue_vec n.+1) f}.
+    Context (n : nat) (f : (Fin n.+1 -> R) -> R).
 
-    Local Instance integrable_snoc_f
+    Local Instance integrable_snoc_f `{lem : ExcludedMiddle} `{ua : Univalence}
+        `{IsIntegrable0 : !IsIntegrable (lebesgue_vec n.+1) f}
       : IsIntegrable (prod_measure (lebesgue_vec n) lebesgue) (fun p => f (vec_snoc p)).
     Proof.
       pose proof (@integrable_measurable _ _ _ _ _ _ IsIntegrable0).
@@ -103,14 +102,16 @@ Section IteratedVecOrder.
     Qed.
 
     (** Tao's Theorem 1.7.21 (i): almost every section along the last coordinate. *)
-    Theorem ae_integrable_vec_l
+    Theorem ae_integrable_vec_l `{lem : ExcludedMiddle} `{ua : Univalence}
+        `{IsIntegrable0 : !IsIntegrable (lebesgue_vec n.+1) f}
       : ae (lebesgue_vec n) (fun y => IsIntegrable lebesgue (fun t => f (vec_snoc (y, t)))).
     Proof.
       exact (fubini_ae_integrable_l (lebesgue_vec n) lebesgue
                exhaustion_lebesgue (fun p => f (vec_snoc p))).
     Qed.
 
-    Theorem integrable_vec_partial_l
+    Theorem integrable_vec_partial_l `{lem : ExcludedMiddle} `{ua : Univalence}
+        `{IsIntegrable0 : !IsIntegrable (lebesgue_vec n.+1) f}
       : IsIntegrable (lebesgue_vec n) (fun y => integral lebesgue (fun t => f (vec_snoc (y, t)))).
     Proof.
       exact (fubini_integrable_l (lebesgue_vec n) lebesgue
@@ -118,7 +119,8 @@ Section IteratedVecOrder.
     Qed.
 
     (** Tao's Theorem 1.7.21 (ii): almost every section across [R]ⁿ. *)
-    Theorem ae_integrable_vec_r
+    Theorem ae_integrable_vec_r `{lem : ExcludedMiddle} `{ua : Univalence}
+        `{IsIntegrable0 : !IsIntegrable (lebesgue_vec n.+1) f}
       : ae lebesgue (fun t => IsIntegrable (lebesgue_vec n) (fun y => f (vec_snoc (y, t)))).
     Proof.
       pose proof (ismeasure_lebesgue_vec n). pose proof ismeasure_lebesgue.
@@ -127,7 +129,8 @@ Section IteratedVecOrder.
                exhaustion_lebesgue (fun p => f (vec_snoc p))).
     Qed.
 
-    Theorem integrable_vec_partial_r
+    Theorem integrable_vec_partial_r `{lem : ExcludedMiddle} `{ua : Univalence}
+        `{IsIntegrable0 : !IsIntegrable (lebesgue_vec n.+1) f}
       : IsIntegrable lebesgue (fun t => integral (lebesgue_vec n) (fun y => f (vec_snoc (y, t)))).
     Proof.
       pose proof (ismeasure_lebesgue_vec n). pose proof ismeasure_lebesgue.
@@ -136,7 +139,8 @@ Section IteratedVecOrder.
                exhaustion_lebesgue (fun p => f (vec_snoc p))).
     Qed.
 
-    Theorem integral_lebesgue_vec_S_r
+    Theorem integral_lebesgue_vec_S_r `{lem : ExcludedMiddle} `{ua : Univalence}
+        `{IsIntegrable0 : !IsIntegrable (lebesgue_vec n.+1) f}
       : integral (lebesgue_vec n.+1) f
         = integral lebesgue (fun t => integral (lebesgue_vec n) (fun y => f (vec_snoc (y, t)))).
     Proof.
@@ -151,5 +155,3 @@ Section IteratedVecOrder.
   End Sections.
 
 End IteratedVecOrder.
-
-End Classical.

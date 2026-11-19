@@ -38,11 +38,6 @@ From Quince.MDP Require Import SoftmaxPolicy BanditSoftmax BanditAscent
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The optimal share *)
 
 Section Share.
@@ -50,18 +45,21 @@ Section Share.
   Context {B : Type} (l : list B) (r : B -> R) (astar : B).
 
   (** [1] on the arms whose reward is at least [r(a⋆)]. *)
-  Definition opt_ind (a : B) : R
+  Definition opt_ind `{lem : ExcludedMiddle} `{ua : Univalence} (a : B) : R
     := match Rle_lt_dec (r astar) (r a) with inl _ => 1 | inr _ => 0 end.
 
-  Definition opt_share (θ : B -> R) : R := list_sum (list_map (fun a => opt_ind a * bandit_pi l θ a) l).
+  Definition opt_share `{lem : ExcludedMiddle} `{ua : Univalence}
+      (θ : B -> R) : R := list_sum (list_map (fun a => opt_ind a * bandit_pi l θ a) l).
 
-  Lemma opt_cases (a : B) : ((opt_ind a = 1) * (r astar ≤ r a)) + ((opt_ind a = 0) * (r a < r astar)).
+  Lemma opt_cases `{lem : ExcludedMiddle} `{ua : Univalence}
+      (a : B) : ((opt_ind a = 1) * (r astar ≤ r a)) + ((opt_ind a = 0) * (r a < r astar)).
   Proof.
     unfold opt_ind. destruct (Rle_lt_dec (r astar) (r a)) as [h | h]; [left | right];
       exact (idpath, h).
   Qed.
 
-  Lemma opt_ind_bounds (a : B) : (0 ≤ opt_ind a) * (opt_ind a ≤ 1).
+  Lemma opt_ind_bounds `{lem : ExcludedMiddle} `{ua : Univalence}
+      (a : B) : (0 ≤ opt_ind a) * (opt_ind a ≤ 1).
   Proof.
     pose proof Rlt_0_1.
     destruct (opt_cases a) as [[e _] | [e _]]; rewrite e; split; linarith.
@@ -88,7 +86,7 @@ Section Lower.
   Local Notation opt := (opt_ind r astar).
   Local Notation pO t := (opt_share l r astar (th t)).
 
-  Lemma share_ge_astar (t : nat) : p t astar ≤ pO t.
+  Lemma share_ge_astar `{lem : ExcludedMiddle} `{ua : Univalence} (t : nat) : p t astar ≤ pO t.
   Proof.
     unfold opt_share.
     refine (Rle_trans _ _ _ _ (list_sum_map_inlist_le _ l (fun a _ => Rmult_le_pos _ _
@@ -98,10 +96,10 @@ Section Lower.
     - destruct (Rlt_irrefl _ k).
   Qed.
 
-  Lemma share_pos (t : nat) : 0 < pO t.
+  Lemma share_pos `{lem : ExcludedMiddle} `{ua : Univalence} (t : nat) : 0 < pO t.
   Proof. exact (Rlt_le_trans _ _ _ (bandit_pi_pos l ne (th t) astar) (share_ge_astar t)). Qed.
 
-  Lemma value_le_opt (t : nat) : V t ≤ r astar.
+  Lemma value_le_opt `{lem : ExcludedMiddle} `{ua : Univalence} (t : nat) : V t ≤ r astar.
   Proof.
     pose proof (fst (bandit_gap_bounds l ne r hr0 hr1 astar ia hopt (th t))) as k.
     unfold bandit_gap in k. linarith.
@@ -111,12 +109,14 @@ Section Lower.
 
   Section After.
 
-    Context (t1 : nat) (h1 : forall b, InList b l -> r b < r astar -> r b < V t1).
+    Context (t1 : nat).
 
     Local Notation SO t := (list_sum (list_map (fun a => opt a * exp (th t a)) l)).
     Local Notation SS t := (list_sum (list_map (fun a => (1 - opt a) * exp (th t a)) l)).
 
-    Lemma share_split (t : nat) : pO t * (SO t + SS t) = SO t.
+    Lemma share_split `{lem : ExcludedMiddle} `{ua : Univalence}
+        (h1 : forall b, InList b l -> r b < r astar -> r b < V t1)
+        (t : nat) : pO t * (SO t + SS t) = SO t.
     Proof.
       assert (eZ : SO t + SS t = softmax_Z (fun _ : Unit => l) (fun _ => th t) tt).
       { rewrite <- list_sum_map_plus. unfold softmax_Z. apply list_sum_map_ext. intros a _.
@@ -131,7 +131,8 @@ Section Lower.
       rewrite (Rinv_l_left _ (Rlt_neq _ hz)). cring_paths.
     Qed.
 
-    Lemma SO_pos (t : nat) : 0 < SO t.
+    Lemma SO_pos `{lem : ExcludedMiddle} `{ua : Univalence}
+        (h1 : forall b, InList b l -> r b < r astar -> r b < V t1) (t : nat) : 0 < SO t.
     Proof.
       refine (Rlt_le_trans _ _ _ (exp_pos (th t astar)) _).
       refine (Rle_trans _ _ _ _ (list_sum_map_inlist_le _ l (fun a _ => Rmult_le_pos _ _
@@ -141,14 +142,17 @@ Section Lower.
       - destruct (Rlt_irrefl _ k).
     Qed.
 
-    Lemma SS_nonneg (t : nat) : 0 ≤ SS t.
+    Lemma SS_nonneg `{lem : ExcludedMiddle} `{ua : Univalence}
+        (h1 : forall b, InList b l -> r b < r astar -> r b < V t1) (t : nat) : 0 ≤ SS t.
     Proof.
       apply list_sum_map_nonneg. intros a _. apply Rmult_le_pos; [| exact (Rlt_le_incl _ _ (exp_pos _))].
       pose proof (snd (opt_ind_bounds r astar a)). linarith.
     Qed.
 
     (** After [t₁] the optimal scores rise and the others fall. *)
-    Lemma SO_mono (k : nat) : SO (k + t1) ≤ SO (S (k + t1)).
+    Lemma SO_mono `{lem : ExcludedMiddle} `{ua : Univalence}
+        (h1 : forall b, InList b l -> r b < r astar -> r b < V t1)
+        (k : nat) : SO (k + t1) ≤ SO (S (k + t1)).
     Proof.
       apply list_sum_map_le. intros a i.
       destruct (opt_cases r astar a) as [[e q] | [e q]]; rewrite e;
@@ -160,7 +164,9 @@ Section Lower.
       pose proof (Rmult_le_pos _ _ (Rlt_le_incl _ _ hη0) h). linarith.
     Qed.
 
-    Lemma SS_anti (k : nat) : SS (S (k + t1)) ≤ SS (k + t1).
+    Lemma SS_anti `{lem : ExcludedMiddle} `{ua : Univalence}
+        (h1 : forall b, InList b l -> r b < r astar -> r b < V t1)
+        (k : nat) : SS (S (k + t1)) ≤ SS (k + t1).
     Proof.
       apply list_sum_map_le. intros a i.
       destruct (opt_cases r astar a) as [[e q] | [e q]]; rewrite e;
@@ -177,12 +183,14 @@ Section Lower.
       rewrite e2. linarith.
     Qed.
 
-    Lemma share_mono (k : nat) : pO (k + t1) ≤ pO (S (k + t1)).
+    Lemma share_mono `{lem : ExcludedMiddle} `{ua : Univalence}
+        (h1 : forall b, InList b l -> r b < r astar -> r b < V t1)
+        (k : nat) : pO (k + t1) ≤ pO (S (k + t1)).
     Proof.
-      pose proof (share_split (k + t1)) as s0. pose proof (share_split (S (k + t1))) as s1.
-      pose proof (SO_mono k) as m1. pose proof (SS_anti k) as m2.
-      pose proof (SO_pos (k + t1)) as a0. pose proof (SS_nonneg (k + t1)) as b0.
-      pose proof (SO_pos (S (k + t1))) as a1. pose proof (SS_nonneg (S (k + t1))) as b1.
+      pose proof (share_split h1 (k + t1)) as s0. pose proof (share_split h1 (S (k + t1))) as s1.
+      pose proof (SO_mono h1 k) as m1. pose proof (SS_anti h1 k) as m2.
+      pose proof (SO_pos h1 (k + t1)) as a0. pose proof (SS_nonneg h1 (k + t1)) as b0.
+      pose proof (SO_pos h1 (S (k + t1))) as a1. pose proof (SS_nonneg h1 (S (k + t1))) as b1.
       set (A0 := SO (k + t1)) in *. set (B0 := SS (k + t1)) in *.
       set (A1 := SO (S (k + t1))) in *. set (B1 := SS (S (k + t1))) in *.
       set (P0 := pO (k + t1)) in *. set (P1 := pO (S (k + t1))) in *.
@@ -203,16 +211,18 @@ Section Lower.
       set (x4 := A0 * A1). clearbody x1 x2 x3 x4. linarith.
     Qed.
 
-    Lemma share_after (k : nat) : pO t1 ≤ pO (k + t1).
+    Lemma share_after `{lem : ExcludedMiddle} `{ua : Univalence}
+        (h1 : forall b, InList b l -> r b < r astar -> r b < V t1) (k : nat) : pO t1 ≤ pO (k + t1).
     Proof.
       induction k as [| k IH]; [exact (Rle_refl _) |].
-      exact (Rle_trans _ _ _ IH (share_mono k)).
+      exact (Rle_trans _ _ _ IH (share_mono h1 k)).
     Qed.
 
   End After.
 
   (** Mei et al.'s lemma 5, for the set of optimal arms. *)
-  Theorem share_lower : merely {c : R & ((0 < c) * (forall t, c ≤ pO t))%type}.
+  Theorem share_lower `{lem : ExcludedMiddle} `{ua : Univalence}
+      : merely {c : R & ((0 < c) * (forall t, c ≤ pO t))%type}.
   Proof.
     pose proof (bandit_value_passes_all l ne r hr0 hr1 η hη0 hη2 astar ia hopt θ1) as m.
     strip_truncations. destruct m as [t1 h1].
@@ -233,7 +243,7 @@ Section Examples.
   Context {B : Type} (b : B) (r θ : B -> R).
 
   (** On one arm, itself optimal, the optimal share is 1. *)
-  Example opt_share_one_arm : opt_share [b] r b θ = 1.
+  Example opt_share_one_arm `{lem : ExcludedMiddle} `{ua : Univalence} : opt_share [b] r b θ = 1.
   Proof.
     transitivity (bandit_mean [b] θ (opt_ind r b)).
     { unfold opt_share, bandit_mean. apply list_sum_map_ext. intros a _. cring_paths. }
@@ -242,5 +252,3 @@ Section Examples.
   Qed.
 
 End Examples.
-
-End Classical.

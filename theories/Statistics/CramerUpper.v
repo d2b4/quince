@@ -41,35 +41,30 @@ From Quince.Probability Require Import ProbabilityMeasure RandomVariable Lebesgu
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 
 (** * 1. The moment generating function and the rate set *)
 
 (** [M(λ) = E e^{λ f}]. *)
-Definition mgf {X : Type} `{Measurable X}
+Definition mgf `{lem : ExcludedMiddle} `{ua : Univalence} {X : Type} `{Measurable X}
   (P : (X -> HProp) -> R) (f : X -> R) (lam : R) : R
   := expectation P (fun x => exp (lam * f x)).
 
 (** The points [a λ - ln M(λ)]; Cramér's rate [I(a)] is their least
     upper bound. *)
-Definition rate_set {X : Type} `{Measurable X}
+Definition rate_set `{lem : ExcludedMiddle} `{ua : Univalence} {X : Type} `{Measurable X}
   (P : (X -> HProp) -> R) (f : X -> R) (a : R) : R -> HProp
   := fun s => merely {lam : R & s = a * lam - ln (mgf P f lam)}.
 
 Section Cramer.
 
-  Context {X : Type} `{IsSigmaAlgebra X}
-    (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}.
+  Context {X : Type} `{IsSigmaAlgebra X} (P : (X -> HProp) -> R).
 
   (** At [λ = 0] the moment generating function is [1], so [0] is a
       point of every rate set. *)
-  Example mgf_zero (g : X -> R) : mgf P g 0 = 1.
+  Example mgf_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (g : X -> R) : mgf P g 0 = 1.
   Proof.
     unfold mgf. transitivity (expectation P (fun _ : X => 1)).
     - apply ap. apply path_forall. intros x.
@@ -77,7 +72,8 @@ Section Cramer.
     - exact (expectation_const P 1).
   Qed.
 
-  Example rate_set_zero (g : X -> R) (a : R) : rate_set P g a 0.
+  Example rate_set_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (g : X -> R) (a : R) : rate_set P g a 0.
   Proof.
     apply tr. exists 0. rewrite mgf_zero, ln_1. cring_paths.
   Qed.
@@ -85,7 +81,8 @@ Section Cramer.
   (** * 2. Integrability and Jensen's bound *)
 
   (** [|g| ≤ e^g + e^{-g}]. *)
-  Lemma integrable_of_exp (g : X -> R) `{!IsMeasurableMap g}
+  Lemma integrable_of_exp `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (g : X -> R) `{!IsMeasurableMap g}
     (hexp : forall lam, IsIntegrable (pmeasure P) (fun x => exp (lam * g x)))
     : IsIntegrable (pmeasure P) g.
   Proof.
@@ -100,7 +97,8 @@ Section Cramer.
     rewrite e, q1, q2. exact (abs_le_exp_plus_exp_neg (g x)).
   Qed.
 
-  Lemma mgf_ge_exp_mean (g : X -> R) `{!IsMeasurableMap g}
+  Lemma mgf_ge_exp_mean `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (g : X -> R) `{!IsMeasurableMap g}
     (hexp : forall lam, IsIntegrable (pmeasure P) (fun x => exp (lam * g x))) (lam : R)
     : exp (lam * expectation P g) ≤ mgf P g lam.
   Proof.
@@ -118,7 +116,8 @@ Section Cramer.
     rewrite q. exact (Rle_refl _).
   Qed.
 
-  Lemma mgf_pos (g : X -> R) `{!IsMeasurableMap g}
+  Lemma mgf_pos `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (g : X -> R) `{!IsMeasurableMap g}
     (hexp : forall lam, IsIntegrable (pmeasure P) (fun x => exp (lam * g x))) (lam : R)
     : 0 < mgf P g lam.
   Proof.
@@ -129,11 +128,13 @@ Section Cramer.
 
   Section Sequence.
 
-    Context (f : nat -> X -> R) (hm : forall k, IsMeasurableMap (f k))
-      (hi : IndependentRVSeq P f) (hlaw : forall k, law P (f k) = law P (f 0%nat))
-      (hexp : forall lam, IsIntegrable (pmeasure P) (fun x => exp (lam * f 0%nat x))).
+    Context (f : nat -> X -> R) (hlaw : forall k, law P (f k) = law P (f 0%nat)).
 
-    Lemma exp_sum_moment (n : nat) (lam : R)
+    Lemma exp_sum_moment `{lem : ExcludedMiddle} `{ua : Univalence}
+        `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (hm : forall k, IsMeasurableMap (f k))
+        (hi : IndependentRVSeq P f)
+        (hexp : forall lam, IsIntegrable (pmeasure P) (fun x => exp (lam * f 0%nat x)))
+        (n : nat) (lam : R)
       : IsIntegrable (pmeasure P) (fun x => exp (lam * sum_range (fun k => f k x) n))
         * (expectation P (fun x => exp (lam * sum_range (fun k => f k x) n))
            = exp (INR n * ln (mgf P (f 0%nat) lam))).
@@ -160,20 +161,28 @@ Section Cramer.
       rewrite q2, <- exp_sum_range, sum_range_const, INR_of_nat. reflexivity.
     Qed.
 
-    Lemma mgf_sum (n : nat) (lam : R)
+    Lemma mgf_sum `{lem : ExcludedMiddle} `{ua : Univalence}
+        `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (hm : forall k, IsMeasurableMap (f k))
+        (hi : IndependentRVSeq P f)
+        (hexp : forall lam, IsIntegrable (pmeasure P) (fun x => exp (lam * f 0%nat x)))
+        (n : nat) (lam : R)
       : expectation P (fun x => exp (lam * sum_range (fun k => f k x) n))
         = exp (INR n * ln (mgf P (f 0%nat) lam)).
     Proof.
-      exact (snd (exp_sum_moment n lam)).
+      exact (snd (exp_sum_moment hm hi hexp n lam)).
     Qed.
 
-    Theorem cramer_upper (a lam : R) (hl : 0 ≤ lam) (n : nat)
+    Theorem cramer_upper `{lem : ExcludedMiddle} `{ua : Univalence}
+        `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (hm : forall k, IsMeasurableMap (f k))
+        (hi : IndependentRVSeq P f)
+        (hexp : forall lam, IsIntegrable (pmeasure P) (fun x => exp (lam * f 0%nat x)))
+        (a lam : R) (hl : 0 ≤ lam) (n : nat)
       : P (ge_event (fun x => sum_range (fun k => f k x) n) (INR n * a))
         ≤ exp (- (INR n * (a * lam - ln (mgf P (f 0%nat) lam)))).
     Proof.
       pose (S := fun x => sum_range (fun k => f k x) n).
       assert (mS : IsMeasurableMap S) by exact (measurable_sum_range f hm n).
-      destruct (exp_sum_moment n lam) as [i e].
+      destruct (exp_sum_moment hm hi hexp n lam) as [i e].
       pose proof (@chernoff _ _ _ _ _ P _ S mS lam (INR n * a) hl i) as c.
       change (fun x => exp (lam * S x))
         with (fun x => exp (lam * sum_range (fun k => f k x) n)) in c.
@@ -194,7 +203,11 @@ Section Cramer.
       rewrite z. exact (Rle_refl _).
     Qed.
 
-    Theorem cramer_upper_rate (a I : R) (hI : is_lub (rate_set P (f 0%nat) a) I)
+    Theorem cramer_upper_rate `{lem : ExcludedMiddle} `{ua : Univalence}
+        `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (hm : forall k, IsMeasurableMap (f k))
+        (hi : IndependentRVSeq P f)
+        (hexp : forall lam, IsIntegrable (pmeasure P) (fun x => exp (lam * f 0%nat x)))
+        (a I : R) (hI : is_lub (rate_set P (f 0%nat) a) I)
       (ha : expectation P (f 0%nat) ≤ a) (n : nat)
       : P (ge_event (fun x => sum_range (fun k => f k x) n) (INR n * a)) ≤ exp (- (INR n * I)).
     Proof.
@@ -210,7 +223,7 @@ Section Cramer.
       assert (hs : forall s, rate_set P (f 0%nat) a s -> P E ≤ exp (- (INR n * s))).
       { intros s hs. strip_truncations. destruct hs as [lam q]. rewrite q.
         destruct (Rle_lt_dec 0 lam) as [hl | hl].
-        - exact (cramer_upper a lam hl n).
+        - exact (cramer_upper hm hi hexp a lam hl n).
         - refine (Rle_trans _ _ _ p1 _). rewrite <- exp_0. apply exp_le.
           pose proof (mgf_ge_exp_mean (f 0%nat) hexp lam) as j.
           pose proof (ln_le _ _ (exp_pos _) j) as j'. rewrite ln_exp in j'.
@@ -244,5 +257,3 @@ Section Cramer.
   End Sequence.
 
 End Cramer.
-
-End Classical.

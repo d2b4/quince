@@ -97,7 +97,7 @@ Section Row.
       pose proof (integrable_scal (pmeasure P) (2 * B1) _ (IsIntegrable0 := iT)) as iD2.
       pose proof (integrable_plus (pmeasure P) _ _ (IsIntegrable0 := iD1) (IsIntegrable1 := iD2)).
       (* Taylor's bound for [g] at [Wᵢ] with step [Xᵢ], split at [ε]. *)
-      pose proof (stein_row_term P f hm hi hint1 hint2 hmean g g1 g2 B0 B1 B2 hd0 hd1 b0 b1 b2 n
+      pose proof (stein_row_term P f g g1 g2 B0 B1 B2 n hm hi hint1 hint2 hmean hd0 hd1 b0 b1 b2
                     i lt (fun x => B2 * eps / 2 * (f i x * f i x)
                                    + 2 * B1 * (f i x * f i x * rind (abs_exceeds (f i) eps) x))
                     (fun w x => taylor_remainder_split g g1 g2 B1 B2 hd0 hd1 b1 b2 eps he _ _ _

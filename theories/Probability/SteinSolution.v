@@ -39,11 +39,6 @@ From Quince.Probability Require Import Density NormalDensity NormalTail SteinBou
 From Quince.Numbers Require Import Linarith.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section SteinSolution.
 
 
@@ -51,7 +46,8 @@ Section SteinSolution.
 
   (** A primitive with limits at both ends gives the integral over the
       line. *)
-  Lemma improper_of_limits (u P : R -> R) (hc : forall x, continuity_pt u x)
+  Lemma improper_of_limits `{lem : ExcludedMiddle} `{ua : Univalence}
+      (u P : R -> R) (hc : forall x, continuity_pt u x)
     (hP : forall x, derivable_pt_lim P x (u x)) (L1 L2 : R)
     (h1 : limit_top P L1) (h2 : limit_bot P L2)
     : is_improper u (L1 - L2).
@@ -74,11 +70,11 @@ Section SteinSolution.
 
   Section Existence.
 
-    Context (h : R -> R) (hcont : forall x, continuity_pt h x) (Hb : R)
-      (hb : forall x, Rabs (h x) ≤ Hb).
+    Context (h : R -> R) (Hb : R).
 
     (** The limits of a primitive of [k φ] for bounded continuous [k]. *)
-    Lemma primitive_limits (k : R -> R) (hkc : forall x, continuity_pt k x) (M : R)
+    Lemma primitive_limits `{lem : ExcludedMiddle} `{ua : Univalence}
+        (k : R -> R) (hkc : forall x, continuity_pt k x) (M : R)
       (hk : forall x, Rabs (k x) ≤ M)
       : {P : R -> R & prod (forall x, derivable_pt_lim P x (k x * std_normal x))
           {L1 : R & {L2 : R & prod (limit_top P L1) (limit_bot P L2)}}}.
@@ -94,7 +90,9 @@ Section SteinSolution.
       exact (P; (hP, (L1; (L2; (h1, h2))))).
     Qed.
 
-    Theorem normal_expectation_exists : {c : R & is_expectation (normal_density 0 1 Rlt_0_1) h c}.
+    Theorem normal_expectation_exists `{lem : ExcludedMiddle} `{ua : Univalence}
+        (hcont : forall x, continuity_pt h x) (hb : forall x, Rabs (h x) ≤ Hb)
+        : {c : R & is_expectation (normal_density 0 1 Rlt_0_1) h c}.
     Proof.
       destruct (primitive_limits h hcont Hb hb) as [P [hP [L1 [L2 [h1 h2]]]]].
       exact (L1 - L2; improper_of_limits _ P
@@ -104,18 +102,21 @@ Section SteinSolution.
 
     Section Solution.
 
-      Context (c : R) (hN : is_expectation (normal_density 0 1 Rlt_0_1) h c).
+      Context (c : R).
 
       Definition stein_d1 (f : R -> R) (w : R) : R := w * f w + (h w - c).
 
-      Lemma centered_bound (x : R) : Rabs (h x - c) ≤ Hb + Rabs c.
+      Lemma centered_bound `{lem : ExcludedMiddle} `{ua : Univalence}
+          (hb : forall x, Rabs (h x) ≤ Hb) (x : R) : Rabs (h x - c) ≤ Hb + Rabs c.
       Proof.
         pose proof (Rabs_triang (h x) (- c)). rewrite Rabs_Ropp in *. pose proof (hb x).
         linarith.
       Qed.
 
       (** The centred integrand integrates to [0] over the line. *)
-      Lemma centered_total : is_improper (fun y => (h y - c) * std_normal y) 0.
+      Lemma centered_total `{lem : ExcludedMiddle} `{ua : Univalence}
+          (hN : is_expectation (normal_density 0 1 Rlt_0_1) h c)
+          : is_improper (fun y => (h y - c) * std_normal y) 0.
       Proof.
         pose proof (improper_plus _ _ _ _ hN (improper_scal (- c) _ _ (normal_total 0 1 Rlt_0_1)))
           as t.
@@ -124,17 +125,19 @@ Section SteinSolution.
         change (h y * normal 0 1 y + - c * normal 0 1 y = (h y - c) * normal 0 1 y). cring_paths.
       Qed.
 
-      Theorem stein_first
+      Theorem stein_first `{lem : ExcludedMiddle} `{ua : Univalence}
+          (hcont : forall x, continuity_pt h x) (hb : forall x, Rabs (h x) ≤ Hb)
+          (hN : is_expectation (normal_density 0 1 Rlt_0_1) h c)
         : {f : R -> R & prod (forall w, derivable_pt_lim f w (stein_d1 f w))
                              (forall w, Rabs (f w) ≤ 2 * (Hb + Rabs c))}.
       Proof.
         pose proof (fun x => continuity_pt_minus _ _ x (hcont x) (continuity_pt_const c x)) as kc.
-        destruct (primitive_limits (fun t => h t - c) kc (Hb + Rabs c) centered_bound)
+        destruct (primitive_limits (fun t => h t - c) kc (Hb + Rabs c) (centered_bound hb))
           as [P [hP [L1 [L2 [h1 h2]]]]].
         assert (e : L1 - L2 = 0).
         { exact (improper_unique _ _ _ (improper_of_limits _ P
                    (fun x => continuity_pt_mult _ _ x (kc x) (continuity_std_normal x))
-                   hP L1 L2 h1 h2) centered_total). }
+                   hP L1 L2 h1 h2) (centered_total hN)). }
         assert (e2 : L2 = L1).
         { refine (_ @ ap (fun z => L1 - z) e @ _); cring_paths. }
         rewrite e2 in h2.
@@ -146,7 +149,7 @@ Section SteinSolution.
                        (derivable_std_normal w))).
           unfold stein_d1. cfield_paths. apply Rlt_neq; exact q.
         - intro w. pose proof (std_normal_pos w) as q.
-          pose proof (stein_tail _ P (Hb + Rabs c) L1 centered_bound hP h1 h2 w) as t.
+          pose proof (stein_tail _ P (Hb + Rabs c) L1 (centered_bound hb) hP h1 h2 w) as t.
           rewrite Rdist_sym in t. unfold Rdist in t.
           assert (e3 : Rabs ((P w - L1) / std_normal w) * std_normal w = Rabs (P w - L1)).
           { rewrite Rabs_mult, (Rabs_pos_eq (/ std_normal w)) by
@@ -164,15 +167,17 @@ Section SteinSolution.
 
       Section Second.
 
-        Context (h' : R -> R) (hd : forall x, derivable_pt_lim h x (h' x)) (H1 : R)
-          (hb1 : forall x, Rabs (h' x) ≤ H1).
+        Context (h' : R -> R) (H1 : R).
 
         Definition stein_d2 (f : R -> R) (w : R) : R := f w + w * stein_d1 f w + h' w.
 
         (** For [h - c] with a bounded derivative, the bounded solution has
             [|f| ≤ 2 M₀], [|f'| ≤ 3 M₀] and [|f''| ≤ 3 (2 M₀ + H₁)], where
             [M₀ = H + |c|]. *)
-        Theorem stein_solution
+        Theorem stein_solution `{lem : ExcludedMiddle} `{ua : Univalence}
+            (hcont : forall x, continuity_pt h x) (hb : forall x, Rabs (h x) ≤ Hb)
+            (hN : is_expectation (normal_density 0 1 Rlt_0_1) h c)
+            (hd : forall x, derivable_pt_lim h x (h' x)) (hb1 : forall x, Rabs (h' x) ≤ H1)
           : {f : R -> R & prod
               (prod (forall w, derivable_pt_lim f w (stein_d1 f w))
                     (forall w, derivable_pt_lim (stein_d1 f) w (stein_d2 f w)))
@@ -180,7 +185,7 @@ Section SteinSolution.
                           (forall w, Rabs (stein_d1 f w) ≤ 3 * (Hb + Rabs c)))
                     (forall w, Rabs (stein_d2 f w) ≤ 3 * (2 * (Hb + Rabs c) + H1)))}.
         Proof.
-          destruct stein_first as [f [hf bf]].
+          destruct (stein_first hcont hb hN) as [f [hf bf]].
           assert (d1 : forall w, derivable_pt_lim (stein_d1 f) w (stein_d2 f w)).
           { intro w. refine (limit_value _ _ _ _ _
               (derivable_pt_lim_plus _ _ w _ _
@@ -189,7 +194,7 @@ Section SteinSolution.
             unfold stein_d2. cring_paths. }
           assert (b1 : forall w, Rabs (stein_d1 f w) ≤ 3 * (Hb + Rabs c)).
           { exact (solution_deriv_bound f (fun t => h t - c) (Hb + Rabs c) (2 * (Hb + Rabs c))
-                     centered_bound hf bf). }
+                     (centered_bound hb) hf bf). }
           refine (f; ((hf, d1), ((bf, b1), fun w => _))).
           assert (kb : forall x, Rabs (f x + h' x) ≤ 2 * (Hb + Rabs c) + H1).
           { intro x. pose proof (Rabs_triang (f x) (h' x)). pose proof (bf x). pose proof (hb1 x).
@@ -217,5 +222,3 @@ Section SteinSolution.
     : stein_d2 h c h' f w = f w + w * stein_d1 h c f w + h' w := idpath.
 
 End SteinSolution.
-
-End Classical.

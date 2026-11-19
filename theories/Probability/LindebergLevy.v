@@ -64,7 +64,7 @@ Section InLaw.
   Proof.
     refine (weak_conv_of_smooth _ _ _). intros h h' hd Hb Hd hb hb1.
     pose proof (fun x => derivable_continuous_pt _ x _ (hd x)) as hc.
-    destruct (normal_expectation_exists h hc Hb hb) as [c hN].
+    destruct (normal_expectation_exists h Hb hc hb) as [c hN].
     pose proof (measurable_continuous_R h hc).
     rewrite (expectation_density _ h (gi := integrable_bounded _ h Hb hb) c hN).
     assert (e : (fun m => expectation (law P (row_sum (F m) (len m))) h)

@@ -34,19 +34,13 @@ From Quince.Differential Require Import HalfSpace HalfJacobian HalfJacobianTop H
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Oriented atlases with boundary *)
 
 Section OrientedHalf.
 
-  Context `{Funext} {M : Type} `{Open M} {n : nat} {I : Type}
-    (Uc : I -> M -> HProp) (phi : I -> M -> fvec (R := R) n.+1)
-    (psi : I -> fvec (R := R) n.+1 -> M) (Vc : I -> fvec (R := R) n.+1 -> HProp)
-    `{!IsHalfAtlas Uc phi psi Vc}.
+  Context `{Funext} {M : Type} `{Open M} {n : nat} {I : Type} (Uc : I -> M -> HProp)
+    (phi : I -> M -> fvec (R := R) n.+1) (psi : I -> fvec (R := R) n.+1 -> M)
+    (Vc : I -> fvec (R := R) n.+1 -> HProp).
 
   Local Notation dom := (half_transition_dom Uc psi Vc).
   Local Notation tau := (half_transition_map phi psi).
@@ -54,19 +48,21 @@ Section OrientedHalf.
   (** Michor's [det d(u_α ∘ u_β⁻¹) > 0], boundary points included. A Jacobian
       exists at each point ([hashalfjacobian_of_smooth]) and is unique
       ([hashalfjacobian_unique]), so "every" here is "the". *)
-  Definition IsOrientedHalfAtlas : Type
+  Definition IsOrientedHalfAtlas `{ua : Univalence} : Type
     := forall i j y, dom i j y -> forall J, HasHalfJacobian (dom i j) (tau i j) y J -> 0 < det J.
 
-  Global Instance ishprop_isorientedhalfatlas : IsHProp IsOrientedHalfAtlas.
+  Global Instance ishprop_isorientedhalfatlas `{ua : Univalence} : IsHProp IsOrientedHalfAtlas.
   Proof. unfold IsOrientedHalfAtlas. exact _. Qed.
 
-  Lemma half_transition_nonpos (i j : I) (z : fvec (R := R) n.+1) (hz : dom i j z)
+  Lemma half_transition_nonpos `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsHalfAtlas0 : !IsHalfAtlas Uc phi psi Vc}
+      (i j : I) (z : fvec (R := R) n.+1) (hz : dom i j z)
     : tau i j z fin_zero ≤ 0.
   Proof.
     exact (fst (half_transition_dom_open Uc phi psi Vc j i) _ (half_transition_maps Uc phi psi Vc i j z hz)).
   Qed.
 
-  Example isorientedhalfatlas_at
+  Example isorientedhalfatlas_at `{ua : Univalence}
     : IsOrientedHalfAtlas
       = forall i j y, dom i j y
           -> forall J, HasHalfJacobian (dom i j) (tau i j) y J -> 0 < det J
@@ -77,20 +73,24 @@ Section OrientedHalf.
     Context (i j : I) (y : fvec (R := R) n.+1) (hy : dom i j y) (y0 : y fin_zero = 0)
       (J : matrix (R := R) n.+1 n.+1) (hJ : HasHalfJacobian (dom i j) (tau i j) y J).
 
-    Theorem half_transition_top_zero (q : Fin n) : J fin_zero (fskip n fin_zero q) = 0.
+    Theorem half_transition_top_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+        `{IsHalfAtlas0 : !IsHalfAtlas Uc phi psi Vc}
+        (q : Fin n) : J fin_zero (fskip n fin_zero q) = 0.
     Proof.
       exact (halfjacobian_top_zero (dom i j) (tau i j) (half_transition_boundary Uc phi psi Vc i j)
                y hy y0 J hJ (half_transition_dom_open Uc phi psi Vc i j) q).
     Qed.
 
-    Theorem half_transition_top_nonneg : 0 ≤ J fin_zero fin_zero.
+    Theorem half_transition_top_nonneg `{lem : ExcludedMiddle} `{ua : Univalence}
+        `{IsHalfAtlas0 : !IsHalfAtlas Uc phi psi Vc} : 0 ≤ J fin_zero fin_zero.
     Proof.
       exact (halfjacobian_top_nonneg (dom i j) (tau i j) (half_transition_boundary Uc phi psi Vc i j)
                (fun z hz => half_transition_nonpos i j z hz)
                y hy y0 J hJ (half_transition_dom_open Uc phi psi Vc i j)).
     Qed.
 
-    Theorem half_transition_factors_pos (ho : IsOrientedHalfAtlas)
+    Theorem half_transition_factors_pos `{lem : ExcludedMiddle} `{ua : Univalence}
+        `{IsHalfAtlas0 : !IsHalfAtlas Uc phi psi Vc} (ho : IsOrientedHalfAtlas)
       : prod (0 < J fin_zero fin_zero)
           (0 < det (fun l k => J (fskip n fin_zero l) (fskip n fin_zero k))).
     Proof.
@@ -110,9 +110,9 @@ Section Model.
 
   Context `{Funext} (n : nat).
 
-  Local Instance open_half_model_inst : Open (half_model n) := open_half_model n.
+  Local Instance open_half_model_inst `{ua : Univalence} : Open (half_model n) := open_half_model n.
 
-  Theorem isorientedhalfatlas_model
+  Theorem isorientedhalfatlas_model `{lem : ExcludedMiddle} `{ua : Univalence}
     : IsOrientedHalfAtlas (I := Unit) (M := half_model n)
         (fun _ _ => Build_HProp Unit) (fun _ => pr1) (fun _ => half_model_psi n) (fun _ => halfspace n).
   Proof.
@@ -126,5 +126,3 @@ Section Model.
   Qed.
 
 End Model.
-
-End Classical.

@@ -48,11 +48,6 @@ From Quince.Probability Require Import ProbabilityMeasure RandomVariable Lebesgu
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 
@@ -63,41 +58,52 @@ Section WeakConverse.
 
   Section Grid.
 
-    Context (Q0 : (R -> HProp) -> R) `{!IsProbabilityMeasure Q0} (p h : R) (hh : 0 < h).
+    Context (Q0 : (R -> HProp) -> R) (p h : R) (hh : 0 < h).
 
-    Lemma half_cell (i : nat) : p + INR i * h < p + INR i * h + h / 2.
+    Lemma half_cell `{lem : ExcludedMiddle} `{ua : Univalence}
+        (i : nat) : p + INR i * h < p + INR i * h + h / 2.
     Proof. linarith. Qed.
 
     (** A continuity point of the distribution function of [Q0] in the
         left half of the [i]-th cell [(p + i h, p + (i + 1) h)]. *)
-    Definition continuity_grid (i : nat) : R
+    Definition continuity_grid `{lem : ExcludedMiddle} `{ua : Univalence}
+        `{IsProbabilityMeasure0 : !IsProbabilityMeasure Q0} (i : nat) : R
       := (monotone_continuity_point (distribution_function Q0) (distribution_mono Q0)
             _ _ (half_cell i)).1.
 
-    Lemma grid_bounds (i : nat) : (p + INR i * h < continuity_grid i) * (continuity_grid i < p + INR i * h + h / 2).
+    Lemma grid_bounds `{lem : ExcludedMiddle} `{ua : Univalence}
+        `{IsProbabilityMeasure0 : !IsProbabilityMeasure Q0}
+        (i : nat) : (p + INR i * h < continuity_grid i) * (continuity_grid i < p + INR i * h + h / 2).
     Proof. exact (fst (monotone_continuity_point _ _ _ _ (half_cell i)).2). Qed.
 
-    Lemma grid_cont (i : nat) : continuity_pt (distribution_function Q0) (continuity_grid i).
+    Lemma grid_cont `{lem : ExcludedMiddle} `{ua : Univalence}
+        `{IsProbabilityMeasure0 : !IsProbabilityMeasure Q0}
+        (i : nat) : continuity_pt (distribution_function Q0) (continuity_grid i).
     Proof. exact (snd (monotone_continuity_point _ _ _ _ (half_cell i)).2). Qed.
 
-    Lemma INR_S_mult (i : nat) : INR (S i) * h = INR i * h + h.
+    Lemma INR_S_mult `{ua : Univalence} (i : nat) : INR (S i) * h = INR i * h + h.
     Proof.
       change (INR (S i)) with (1 + INR i). cring_paths.
     Qed.
 
-    Lemma grid_lt (i : nat) : continuity_grid i < continuity_grid (S i).
+    Lemma grid_lt `{lem : ExcludedMiddle} `{ua : Univalence}
+        `{IsProbabilityMeasure0 : !IsProbabilityMeasure Q0}
+        (i : nat) : continuity_grid i < continuity_grid (S i).
     Proof.
       destruct (grid_bounds i). destruct (grid_bounds (S i)). rewrite INR_S_mult in *. linarith.
     Qed.
 
-    Lemma grid_gap (i : nat) : continuity_grid (S i) - continuity_grid i < h + h / 2.
+    Lemma grid_gap `{lem : ExcludedMiddle} `{ua : Univalence}
+        `{IsProbabilityMeasure0 : !IsProbabilityMeasure Q0}
+        (i : nat) : continuity_grid (S i) - continuity_grid i < h + h / 2.
     Proof.
       destruct (grid_bounds i). destruct (grid_bounds (S i)). rewrite INR_S_mult in *. linarith.
     Qed.
 
     (** Over the first [n] cells, inside [[lo - 1, hi + 1]] where [g] has
         modulus [d] for [e], [g] moves by at most [e] across a cell. *)
-    Lemma grid_modulus (g : R -> R) (lo hi e d : R) (n : nat)
+    Lemma grid_modulus `{lem : ExcludedMiddle} `{ua : Univalence}
+        `{IsProbabilityMeasure0 : !IsProbabilityMeasure Q0} (g : R -> R) (lo hi e d : R) (n : nat)
       (hd : modulus_upto g (lo - 1) (hi + 1) e d) (hlo : lo - 1 ≤ p)
       (hhi : p + INR n * h + h / 2 ≤ hi + 1) (hgap : h + h / 2 < d)
       (k : nat) (x : R) (hk : (k < n)%nat) (h1 : continuity_grid k < x) (h2 : x ≤ continuity_grid (S k))
@@ -115,7 +121,7 @@ Section WeakConverse.
   (** * 2. A fine mesh *)
 
   (** [L] is [n] cells of width [h], for some [h] below [d]. *)
-  Lemma fine_mesh (L d : R) (hL : 0 < L) (hd : 0 < d)
+  Lemma fine_mesh `{lem : ExcludedMiddle} `{ua : Univalence} (L d : R) (hL : 0 < L) (hd : 0 < d)
     : merely {n : nat & prod (prod (0 < L / INR n) (L / INR n < d)) (INR n * (L / INR n) = L)}.
   Proof.
     refine (Trunc_functor (-1) _ (archimedes_inv (d / L) (Rdiv_pos _ _ hd hL))).
@@ -129,7 +135,8 @@ Section WeakConverse.
 
   (** * 3. Distribution functions give weak convergence *)
 
-  Lemma left_tail (Q0 : (R -> HProp) -> R) `{!IsProbabilityMeasure Q0} (tau : R) (ht : 0 < tau)
+  Lemma left_tail `{lem : ExcludedMiddle} `{ua : Univalence}
+      (Q0 : (R -> HProp) -> R) `{!IsProbabilityMeasure Q0} (tau : R) (ht : 0 < tau)
     : merely {lo : R & prod (lo ≤ 0) (distribution_function Q0 lo < tau)}.
   Proof.
     refine (Trunc_functor (-1) _ (distribution_lim_neg Q0 tau ht)). intros [N hN].
@@ -137,7 +144,8 @@ Section WeakConverse.
     destruct (Rdist_lt_bounds _ _ _ (hN N (leq_refl N))). split; linarith.
   Qed.
 
-  Lemma right_tail (Q0 : (R -> HProp) -> R) `{!IsProbabilityMeasure Q0} (tau : R) (ht : 0 < tau)
+  Lemma right_tail `{lem : ExcludedMiddle} `{ua : Univalence}
+      (Q0 : (R -> HProp) -> R) `{!IsProbabilityMeasure Q0} (tau : R) (ht : 0 < tau)
     : merely {hi : R & prod (0 ≤ hi) (1 - tau < distribution_function Q0 hi)}.
   Proof.
     refine (Trunc_functor (-1) _ (distribution_lim_pos Q0 tau ht)). intros [N hN].
@@ -146,10 +154,12 @@ Section WeakConverse.
   Qed.
 
   (** [c u] is small when [u] is small against [c + 1]. *)
-  Lemma scaled_small (c u e : R) (hc : 0 ≤ c) (hu : 0 ≤ u) (h : u < e / (c + 1)) : c * u < e.
+  Lemma scaled_small `{lem : ExcludedMiddle} `{ua : Univalence}
+      (c u e : R) (hc : 0 ≤ c) (hu : 0 ≤ u) (h : u < e / (c + 1)) : c * u < e.
   Proof. refine (Rmult_bound_lt (c + 1) c u e _ _ hu h); linarith. Qed.
 
-  Theorem distribution_weak_conv (Q : nat -> (R -> HProp) -> R)
+  Theorem distribution_weak_conv `{lem : ExcludedMiddle} `{ua : Univalence}
+      (Q : nat -> (R -> HProp) -> R)
     `{forall n, IsProbabilityMeasure (Q n)} (Q0 : (R -> HProp) -> R) `{!IsProbabilityMeasure Q0}
     (hF : forall t, continuity_pt (distribution_function Q0) t
           -> Un_cv (fun n => distribution_function (Q n) t) (distribution_function Q0 t))
@@ -222,7 +232,8 @@ Section WeakConverse.
     linarith.
   Qed.
 
-  Corollary weak_conv_iff_distribution (Q : nat -> (R -> HProp) -> R)
+  Corollary weak_conv_iff_distribution `{lem : ExcludedMiddle} `{ua : Univalence}
+      (Q : nat -> (R -> HProp) -> R)
     `{forall n, IsProbabilityMeasure (Q n)} (Q0 : (R -> HProp) -> R) `{!IsProbabilityMeasure Q0}
     : weak_conv Q Q0
       <-> (forall t, continuity_pt (distribution_function Q0) t
@@ -233,7 +244,8 @@ Section WeakConverse.
     - exact (distribution_weak_conv Q Q0).
   Qed.
 
-  Corollary converges_in_distribution_of_cdf {X : Type} `{IsSigmaAlgebra X}
+  Corollary converges_in_distribution_of_cdf `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{IsSigmaAlgebra X}
     (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P} (f : nat -> X -> R)
     `{forall n, IsMeasurableMap (f n)} (f0 : X -> R) `{!IsMeasurableMap f0}
     (hF : forall t, continuity_pt (distribution_function (law P f0)) t
@@ -246,7 +258,7 @@ End WeakConverse.
 
 (** * 4. Examples *)
 
-Example grid_first_cell (Q0 : (R -> HProp) -> R)
+Example grid_first_cell `{lem : ExcludedMiddle} `{ua : Univalence} (Q0 : (R -> HProp) -> R)
   `{!IsProbabilityMeasure Q0}
   : (0 < continuity_grid Q0 0 1 Rlt_0_1 0) * (continuity_grid Q0 0 1 Rlt_0_1 0 < / 2).
 Proof.
@@ -254,9 +266,7 @@ Proof.
   split; linarith.
 Qed.
 
-Example weak_conv_const (Q0 : (R -> HProp) -> R)
+Example weak_conv_const `{lem : ExcludedMiddle} `{ua : Univalence} (Q0 : (R -> HProp) -> R)
   `{!IsProbabilityMeasure Q0}
   : weak_conv (fun _ => Q0) Q0
   := distribution_weak_conv (fun _ => Q0) Q0 (fun t _ => Un_cv_const _).
-
-End Classical.

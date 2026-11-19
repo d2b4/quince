@@ -40,17 +40,12 @@ From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 
 Section Complete.
 
-  Context `{HasTrChoice 0 nat} {X : Type} `{Measurable X}
-    `{!IsSigmaAlgebra X} (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu}.
+  Context `{HasTrChoice 0 nat} {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
+    (mu : (X -> HProp) -> ennreal).
 
   (** * 1. [Lᵖ] is complete *)
 
@@ -58,10 +53,11 @@ Section Complete.
 
     Context (p : R) (hp : 1 ≤ p).
 
-    Global Instance ishset_lpfun : IsHSet (LpFun mu p).
+    Global Instance ishset_lpfun `{lem : ExcludedMiddle} `{ua : Univalence} : IsHSet (LpFun mu p).
     Proof. exact (istrunc_equiv_istrunc _ (ltac:(issig) : _ <~> LpFun mu p)). Qed.
 
-    Theorem lp_complete : IsComplete (lp_dist mu p hp).
+    Theorem lp_complete `{lem : ExcludedMiddle} `{ua : Univalence}
+        `{IsMeasure0 : !IsMeasure mu} : IsComplete (lp_dist mu p hp).
     Proof.
       intros u c.
       pose (B := fun n => {f : LpFun mu p & lp_class mu p f = u n}).
@@ -83,14 +79,16 @@ Section Complete.
 
   End Lp.
 
-  Example lp_complete_two (h2 : 1 ≤ 2) : IsComplete (lp_dist mu 2 h2) := lp_complete 2 h2.
+  Example lp_complete_two `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu} (h2 : 1 ≤ 2) : IsComplete (lp_dist mu 2 h2) := lp_complete 2 h2.
 
   (** * 2. [L∞] is complete *)
 
-  Global Instance ishset_linffun : IsHSet (LinfFun mu).
+  Global Instance ishset_linffun `{lem : ExcludedMiddle} `{ua : Univalence} : IsHSet (LinfFun mu).
   Proof. exact (istrunc_equiv_istrunc _ (ltac:(issig) : _ <~> LinfFun mu)). Qed.
 
-  Theorem linf_complete : IsComplete (linf_dist mu).
+  Theorem linf_complete `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu} : IsComplete (linf_dist mu).
   Proof.
     intros u c.
     pose (B := fun n => {f : LinfFun mu & linf_class mu f = u n}).
@@ -112,5 +110,3 @@ Section Complete.
   Qed.
 
 End Complete.
-
-End Classical.

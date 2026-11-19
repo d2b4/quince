@@ -45,52 +45,54 @@ From Quince.Learning Require Import FiniteAgnostic SignAverage Symmetrisation Sy
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The expected deviation and Markov's inequality *)
 
 Section Deviation.
 
-  Context `{HasTrChoice 0 nat} {X Z : Type} `{IsSigmaAlgebra X}
-    `{IsSigmaAlgebra Z} (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}
-    (z : nat -> X -> Z) (mz : forall k, IsMeasurableMap (z k))
-    (hi : IndependentSeq P z) (hl : IdenticalLaws P z)
-    (err : nat -> Z -> HProp) (merr : forall i, is_measurable (err i)).
+  Context `{HasTrChoice 0 nat} {X Z : Type} `{IsSigmaAlgebra X} `{IsSigmaAlgebra Z}
+    (P : (X -> HProp) -> R) (z : nat -> X -> Z) (mz : forall k, IsMeasurableMap (z k))
+    (hi : IndependentSeq P z) (hl : IdenticalLaws P z) (err : nat -> Z -> HProp)
+    (merr : forall i, is_measurable (err i)).
 
   Local Notation mu := (pmeasure P).
-  #[local] Instance ismeasure_dev : IsMeasure mu := ismeasure_pmeasure (X := X) P.
+  #[local] Instance ismeasure_dev `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+      : IsMeasure mu := ismeasure_pmeasure (X := X) P.
 
   Local Notation risk01 := (risk P z (loss01 err)).
   Local Notation emp01 := (emp_risk z (loss01 err)).
 
   (** The ghost gap of Theorem 6.11 reads the gaps through [|·|]. *)
-  Let mabs : @IsMeasurableMap R R measurable_R measurable_R Rabs
+  Let mabs `{lem : ExcludedMiddle} `{ua : Univalence} : @IsMeasurableMap R R measurable_R measurable_R Rabs
     := @measurable_real_abs _ _ R measurable_R issigmaalgebra_R idmap _.
 
-  Let abs_unit (a : R) (h : Rabs a ≤ 1) : (0 ≤ Rabs a) * (Rabs a ≤ 1) := (Rabs_pos a, h).
+  Let abs_unit `{lem : ExcludedMiddle} `{ua : Univalence} (a : R) (h : Rabs a ≤ 1) : (0 ≤ Rabs a) * (Rabs a ≤ 1) := (Rabs_pos a, h).
 
   Section Size.
 
     Context (m : nat) (hm : (0 < m)%nat).
 
-    Lemma unif_term_le (i : nat) (x : X) : Rabs (emp01 i m x - risk01 i) ≤ unif_dev P z (loss01 err) m x.
+    Lemma unif_term_le `{lem : ExcludedMiddle} `{ua : Univalence}
+        `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+        (i : nat) (x : X) : Rabs (emp01 i m x - risk01 i) ≤ unif_dev P z (loss01 err) m x.
     Proof.
       refine (to_real_sup_ub (fun i => Rabs (emp01 i m x - risk01 i)) 1 (fun i => Rabs_pos _) _ i).
       intros k. destruct (emp_unit z (loss01 err) (loss01_unit err) m hm k x) as [a0 a1].
-      destruct (risk_unit P z mz (loss01 err) (measurable_loss01 err merr) (loss01_unit err) k) as [b0 b1]. apply Rabs_le; linarith.
+      destruct (risk_unit P z mz (loss01 err) (loss01_unit err) (measurable_loss01 err merr) k) as [b0 b1]. apply Rabs_le; linarith.
     Qed.
 
-    Lemma unif_dev_unit (x : X) : (0 ≤ unif_dev P z (loss01 err) m x) * (unif_dev P z (loss01 err) m x ≤ 1).
+    Lemma unif_dev_unit `{lem : ExcludedMiddle} `{ua : Univalence}
+        `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+        (x : X) : (0 ≤ unif_dev P z (loss01 err) m x) * (unif_dev P z (loss01 err) m x ≤ 1).
     Proof.
       split; [exact (to_real_nonneg _) |]. refine (to_real_sup_le _ 1 (Rlt_le_incl _ _ Rlt_0_1) _).
       intros k. destruct (emp_unit z (loss01 err) (loss01_unit err) m hm k x) as [a0 a1].
-      destruct (risk_unit P z mz (loss01 err) (measurable_loss01 err merr) (loss01_unit err) k) as [b0 b1]. apply Rabs_le; linarith.
+      destruct (risk_unit P z mz (loss01 err) (loss01_unit err) (measurable_loss01 err merr) k) as [b0 b1]. apply Rabs_le; linarith.
     Qed.
 
-    #[local] Instance integrable_unif_dev : IsIntegrable mu (unif_dev P z (loss01 err) m).
+    #[local] Instance integrable_unif_dev `{lem : ExcludedMiddle} `{ua : Univalence}
+        `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+        : IsIntegrable mu (unif_dev P z (loss01 err) m).
     Proof.
       refine (integrable_bounded P _ 1 _).
       2: { intros x. destruct (unif_dev_unit x) as [a0 a1]. rewrite (Rabs_pos_eq _ a0). exact a1. }
@@ -99,7 +101,8 @@ Section Deviation.
 
     (** (6.4) with Massart's constant:
         [E sup_i |L_S(h_i) - L_D(h_i)| ≤ √(2 ln (2T) / m)]. *)
-    Theorem expected_dev_growth (T : R) (hT : GrowthBound err (m + m) T)
+    Theorem expected_dev_growth `{lem : ExcludedMiddle} `{ua : Univalence}
+        `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (T : R) (hT : GrowthBound err (m + m) T)
       : expectation P (unif_dev P z (loss01 err) m) ≤ sqrt (2 * ln (2 * T) / INR m).
     Proof.
       refine (Rle_trans _ _ _ (symmetrisation_ghost P z mz hi hl (loss01 err) (measurable_loss01 err merr)
@@ -121,7 +124,9 @@ Section Deviation.
 
     (** Theorem 6.11 with Massart's constant, in Markov's form:
         [P(sup_i |L_S(h_i) - L_D(h_i)| ≥ ε) ≤ √(2 ln (2T) / m) / ε]. *)
-    Theorem uc_growth (T : R) (hT : GrowthBound err (m + m) T) (eps : R) (he : 0 < eps)
+    Theorem uc_growth `{lem : ExcludedMiddle} `{ua : Univalence}
+        `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+        (T : R) (hT : GrowthBound err (m + m) T) (eps : R) (he : 0 < eps)
       : P (ge_event (unif_dev P z (loss01 err) m) eps) ≤ sqrt (2 * ln (2 * T) / INR m) / eps.
     Proof.
       pose proof (measurable_unif_dev P z mz (loss01 err) (measurable_loss01 err merr) m).
@@ -137,7 +142,9 @@ Section Deviation.
     (** Outside an event of probability at most [√(2 ln (2T) / m) / (ε/2)],
         every empirical risk minimiser [h_j] has risk within [ε] of every
         [h_i] (Lemma 4.2 on an [ε/2]-representative sample). *)
-    Theorem erm_growth (T : R) (hT : GrowthBound err (m + m) T) (eps : R) (he : 0 < eps)
+    Theorem erm_growth `{lem : ExcludedMiddle} `{ua : Univalence}
+        `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+        (T : R) (hT : GrowthBound err (m + m) T) (eps : R) (he : 0 < eps)
       : {B : X -> HProp & prod (is_measurable B)
           (prod (P B ≤ sqrt (2 * ln (2 * T) / INR m) / (eps / 2))
             (forall (x : X) (j : nat), ~ B x -> (forall i, emp01 j m x ≤ emp01 i m x)
@@ -157,17 +164,21 @@ Section Deviation.
 
     Section VCdim.
 
-      Context (d : nat) (hv : VCdimLe (err_bool err) d) (hd : (0 < d)%nat) (hdm : (d <= m + m)%nat).
+      Context (d : nat) (hd : (0 < d)%nat) (hdm : (d <= m + m)%nat).
 
       (** Uniform convergence for a class of VC dimension at most [d]. *)
-      Corollary uc_vcdim (eps : R) (he : 0 < eps)
+      Corollary uc_vcdim `{lem : ExcludedMiddle} `{ua : Univalence}
+          `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (hv : VCdimLe (err_bool err) d)
+          (eps : R) (he : 0 < eps)
         : P (ge_event (unif_dev P z (loss01 err) m) eps)
           ≤ sqrt (2 * ln (2 * pow (exp 1 * INR (m + m) / INR d) d) / INR m) / eps.
       Proof. exact (uc_growth _ (growth_bound_of_vcdim err d hv (m + m) hd hdm) eps he). Qed.
 
       (** ERM for a class of VC dimension at most [d], the failure
           probability bounded at each [m] (Theorem 6.7, 6 ⇒ 2). *)
-      Corollary erm_vcdim (eps : R) (he : 0 < eps)
+      Corollary erm_vcdim `{lem : ExcludedMiddle} `{ua : Univalence}
+          `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (hv : VCdimLe (err_bool err) d)
+          (eps : R) (he : 0 < eps)
         : {B : X -> HProp & prod (is_measurable B)
             (prod (P B ≤ sqrt (2 * ln (2 * pow (exp 1 * INR (m + m) / INR d) d) / INR m) / (eps / 2))
               (forall (x : X) (j : nat), ~ B x -> (forall i, emp01 j m x ≤ emp01 i m x)
@@ -179,5 +190,3 @@ Section Deviation.
   End Size.
 
 End Deviation.
-
-End Classical.

@@ -35,11 +35,6 @@ From Quince.Probability Require Import NormalDensity.
 From Quince.Numbers Require Import Linarith.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section NormalTail.
 
 
@@ -47,19 +42,20 @@ Section NormalTail.
 
   Section Tail.
 
-    Context (k Phi : R -> R) (M : R) (hk : forall x, Rabs (k x) ≤ M)
-      (hP : forall x, derivable_pt_lim Phi x (k x * std_normal x)).
+    Context (k Phi : R -> R) (M : R).
 
-    Lemma M_nonneg : 0 ≤ M.
+    Lemma M_nonneg `{lem : ExcludedMiddle} `{ua : Univalence}
+        (hk : forall x, Rabs (k x) ≤ M) : 0 ≤ M.
     Proof. exact (Rle_trans _ _ _ (Rabs_pos (k 0)) (hk 0)). Qed.
 
     (** [m (t) = φ (t) / (1 + t)], used for [t ≥ 0]. *)
-    Definition mills (t : R) : R := std_normal t / (1 + t).
+    Definition mills `{lem : ExcludedMiddle} `{ua : Univalence}
+        (t : R) : R := std_normal t / (1 + t).
 
-    Definition mills_rate (t : R) : R
+    Definition mills_rate `{lem : ExcludedMiddle} `{ua : Univalence} (t : R) : R
       := std_normal t * (t * t + t + 1) / ((1 + t) * (1 + t)).
 
-    Lemma derivable_mills (t : R) (ht : 0 ≤ t)
+    Lemma derivable_mills `{lem : ExcludedMiddle} `{ua : Univalence} (t : R) (ht : 0 ≤ t)
       : derivable_pt_lim mills t (- mills_rate t).
     Proof.
       assert (p : 0 < 1 + t) by linarith.
@@ -71,7 +67,8 @@ Section NormalTail.
       unfold mills_rate. cfield_paths. apply Rlt_neq; exact p.
     Qed.
 
-    Lemma mills_rate_ge (t : R) (ht : 0 ≤ t) : std_normal t ≤ 2 * mills_rate t.
+    Lemma mills_rate_ge `{lem : ExcludedMiddle} `{ua : Univalence}
+        (t : R) (ht : 0 ≤ t) : std_normal t ≤ 2 * mills_rate t.
     Proof.
       assert (p : 0 < 1 + t) by linarith. pose proof (std_normal_pos t) as q.
       assert (e : 2 * mills_rate t - std_normal t
@@ -84,14 +81,16 @@ Section NormalTail.
       rewrite <- e in n. linarith.
     Qed.
 
-    Lemma mills_nonneg (t : R) (ht : 0 ≤ t) : 0 ≤ mills t.
+    Lemma mills_nonneg `{lem : ExcludedMiddle} `{ua : Univalence}
+        (t : R) (ht : 0 ≤ t) : 0 ≤ mills t.
     Proof.
       assert (p : 0 < 1 + t) by linarith.
       exact (Rmult_le_pos _ _ (Rlt_le_incl _ _ (std_normal_pos t))
                (Rlt_le_incl _ _ (Rinv_pos _ p))).
     Qed.
 
-    Lemma mills_le (t : R) (ht : 0 ≤ t) : mills t ≤ std_normal t.
+    Lemma mills_le `{lem : ExcludedMiddle} `{ua : Univalence}
+        (t : R) (ht : 0 ≤ t) : mills t ≤ std_normal t.
     Proof.
       assert (p : 0 < 1 + t) by linarith.
       assert (e : std_normal t - mills t = std_normal t * t * / (1 + t)).
@@ -102,7 +101,8 @@ Section NormalTail.
       rewrite <- e in n. linarith.
     Qed.
 
-    Lemma mills_one_side (k0 Psi : R -> R) (hk0 : forall t, k0 t ≤ M)
+    Lemma mills_one_side `{lem : ExcludedMiddle} `{ua : Univalence}
+        (hk : forall x, Rabs (k x) ≤ M) (k0 Psi : R -> R) (hk0 : forall t, k0 t ≤ M)
       (hPsi : forall t, derivable_pt_lim Psi t (k0 t * std_normal t))
       (x y : R) (hx : 0 ≤ x) (xy : x ≤ y)
       : Psi y - Psi x ≤ 2 * M * (mills x - mills y).
@@ -123,47 +123,53 @@ Section NormalTail.
         rewrite e. linarith.
       - pose proof (Rle_trans _ _ _ hx (Rlt_le_incl _ _ h1)) as ht.
         pose proof (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ (std_normal_pos t)) (hk0 t)) as a.
-        pose proof (Rmult_le_compat_l _ _ _ M_nonneg (mills_rate_ge t ht)) as b.
+        pose proof (Rmult_le_compat_l _ _ _ (M_nonneg hk) (mills_rate_ge t ht)) as b.
         assert (e1 : M * (2 * mills_rate t) = - (2 * M * - mills_rate t)) by cring_paths.
         rewrite e1 in b. linarith.
     Qed.
 
     (** [Φ ± 2 M m] decreases on [[0, ∞)]. *)
-    Lemma mills_increment (x y : R) (hx : 0 ≤ x) (xy : x ≤ y)
+    Lemma mills_increment `{lem : ExcludedMiddle} `{ua : Univalence}
+        (hk : forall x, Rabs (k x) ≤ M) (hP : forall x, derivable_pt_lim Phi x (k x * std_normal x))
+        (x y : R) (hx : 0 ≤ x) (xy : x ≤ y)
       : Rdist (Phi y) (Phi x) ≤ 2 * M * (mills x - mills y).
     Proof.
       assert (hN : forall t, derivable_pt_lim (fun t => - Phi t) t ((- k t) * std_normal t)).
       { intro t. refine (limit_value _ _ _ _ _ (derivable_pt_lim_opp _ t _ (hP t))). cring_paths. }
-      pose proof (mills_one_side k Phi (fun t => Rle_trans _ _ _ (Rle_abs _) (hk t)) hP x y hx xy).
-      pose proof (mills_one_side (fun t => - k t) (fun t => - Phi t)
+      pose proof (mills_one_side hk k Phi (fun t => Rle_trans _ _ _ (Rle_abs _) (hk t)) hP x y hx xy).
+      pose proof (mills_one_side hk (fun t => - k t) (fun t => - Phi t)
                     (fun t => Rle_trans _ _ _ (Rle_rewrite_r (Rabs_Ropp _) (Rle_abs _)) (hk t))
                     hN x y hx xy).
       cbv beta in *. apply Rabs_le; linarith.
     Qed.
 
-    Lemma stein_right_tail (I : R) (hI : limit_top Phi I) (x : R) (hx : 0 ≤ x)
+    Lemma stein_right_tail `{lem : ExcludedMiddle} `{ua : Univalence}
+        (hk : forall x, Rabs (k x) ≤ M) (hP : forall x, derivable_pt_lim Phi x (k x * std_normal x))
+        (I : R) (hI : limit_top Phi I) (x : R) (hx : 0 ≤ x)
       : Rdist I (Phi x) ≤ 2 * M * mills x.
     Proof.
       refine (limit_top_bound Phi I x _ hI (fun y xy => _)).
-      pose proof (mills_increment x y hx xy) as h.
+      pose proof (mills_increment hk hP x y hx xy) as h.
       pose proof (mills_nonneg y (Rle_trans _ _ _ hx xy)) as m.
-      pose proof M_nonneg as m0.
+      pose proof (M_nonneg hk) as m0.
       assert (e : 2 * M * (mills x - mills y) = 2 * M * mills x - 2 * M * mills y) by cring_paths.
       pose proof (Rmult_le_pos _ _ (Rmult_le_pos _ _ (Rlt_le_incl _ _ Rlt_0_2) m0) m).
       rewrite e in h. linarith.
     Qed.
 
-    Lemma right_limit : {I : R & limit_top Phi I}.
+    Lemma right_limit `{lem : ExcludedMiddle} `{ua : Univalence}
+        (hk : forall x, Rabs (k x) ≤ M) (hP : forall x, derivable_pt_lim Phi x (k x * std_normal x))
+        : {I : R & limit_top Phi I}.
     Proof.
       refine (limit_top_of_cauchy Phi (fun x => 2 * M * mills x)
                 (fun x y hx xy => _) (fun eps he => _)).
-      - pose proof (mills_increment x y hx xy) as h.
+      - pose proof (mills_increment hk hP x y hx xy) as h.
         pose proof (mills_nonneg y (Rle_trans _ _ _ hx xy)) as m.
-        pose proof (Rmult_le_pos _ _ (Rmult_le_pos _ _ (Rlt_le_incl _ _ Rlt_0_2) M_nonneg) m).
+        pose proof (Rmult_le_pos _ _ (Rmult_le_pos _ _ (Rlt_le_incl _ _ Rlt_0_2) (M_nonneg hk)) m).
         assert (e : 2 * M * (mills x - mills y) = 2 * M * mills x - 2 * M * mills y)
           by cring_paths.
         rewrite e in h. cbv beta. linarith.
-      - pose proof M_nonneg as m0.
+      - pose proof (M_nonneg hk) as m0.
         assert (p : 0 < 2 * M + 1) by linarith.
         refine (Trunc_functor (-1) _ (std_normal_vanishes (eps / (2 * M + 1))
                                          (Rmult_lt_0_compat _ _ he (Rinv_pos _ p)))).
@@ -189,7 +195,7 @@ Section NormalTail.
 
   (** The reflection [t ↦ - t] carries a primitive of [k φ] to one of
       [- k (- t) φ (t)]. *)
-  Lemma derivable_reflect (k Phi : R -> R)
+  Lemma derivable_reflect `{lem : ExcludedMiddle} `{ua : Univalence} (k Phi : R -> R)
     (hP : forall x, derivable_pt_lim Phi x (k x * std_normal x)) (x : R)
     : derivable_pt_lim (fun t => Phi (- t)) x ((fun t => - k (- t)) x * std_normal x).
   Proof.
@@ -197,7 +203,8 @@ Section NormalTail.
     rewrite std_normal_opp. cring_paths.
   Qed.
 
-  Theorem stein_tail (k Phi : R -> R) (M I : R) (hk : forall x, Rabs (k x) ≤ M)
+  Theorem stein_tail `{lem : ExcludedMiddle} `{ua : Univalence}
+      (k Phi : R -> R) (M I : R) (hk : forall x, Rabs (k x) ≤ M)
     (hP : forall x, derivable_pt_lim Phi x (k x * std_normal x))
     (hplus : limit_top Phi I) (hminus : limit_bot Phi I) (x : R)
     : Rdist I (Phi x) * (1 + Rabs x) ≤ 2 * M * std_normal x.
@@ -219,11 +226,10 @@ Section NormalTail.
 
   (** * 3. Examples *)
 
-  Example mills_at (t : R) : mills t = std_normal t / (1 + t) := idpath.
+  Example mills_at `{lem : ExcludedMiddle} `{ua : Univalence}
+      (t : R) : mills t = std_normal t / (1 + t) := idpath.
 
-  Example mills_rate_at (t : R)
+  Example mills_rate_at `{lem : ExcludedMiddle} `{ua : Univalence} (t : R)
     : mills_rate t = std_normal t * (t * t + t + 1) / ((1 + t) * (1 + t)) := idpath.
 
 End NormalTail.
-
-End Classical.

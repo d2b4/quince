@@ -190,7 +190,7 @@ Section Lemma14.
                   (fun r0 hr => levels_ge_1 X sep eta heta Ms M mup mum delta hmup hmum hM0 hdelta0
                                   _ ht' r0 (leq_succ_r hr))) as a1.
     pose proof (grad_part_le_large X sep eta heta Ms M mup mum delta hmup hmum hM0 hdelta0
-                  dl up um hneg htp htm hupM humM hMm hdelta L w0 t hM hL ht') as a2.
+                  dl up um hneg hupM humM hdelta htp htm hMm L w0 t hM hL ht') as a2.
     linarith.
   Qed.
 

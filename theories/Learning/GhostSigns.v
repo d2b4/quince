@@ -44,16 +44,12 @@ From Quince.Learning Require Import SignAverage Symmetrisation.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance measurable_ennreal.
 
 (** Sums of [f] and [g], equal off [k] and with [f k ≤ g k + 1]. *)
-Lemma sum_range_one_place (f g : nat -> R) (k : nat) (hfg : forall j, j <> k -> f j = g j)
+Lemma sum_range_one_place `{lem : ExcludedMiddle} `{ua : Univalence}
+    (f g : nat -> R) (k : nat) (hfg : forall j, j <> k -> f j = g j)
   (hk : f k ≤ g k + 1) (n : nat)
   : (sum_range f n ≤ sum_range g n + 1) * ((n <= k)%nat -> sum_range f n = sum_range g n).
 Proof.
@@ -70,31 +66,32 @@ Qed.
 
 Section Signs.
 
-  Context {Z : Type} `{IsSigmaAlgebra Z}
-    (loss : nat -> Z -> R) (mloss : forall i, IsMeasurableMap (loss i))
-    (hloss : forall i w, (0 ≤ loss i w) * (loss i w ≤ 1))
-    (phi : R -> R) (mphi : IsMeasurableMap phi)
-    (hphi : forall a, Rabs a ≤ 1 -> (0 ≤ phi a) * (phi a ≤ 1)).
+  Context {Z : Type} `{IsSigmaAlgebra Z} (loss : nat -> Z -> R)
+    (hloss : forall i w, (0 ≤ loss i w) * (loss i w ≤ 1)) (phi : R -> R).
 
   #[local] Existing Instance measurable_seq.
-  #[local] Instance issigmaalgebra_seq_z : @IsSigmaAlgebra (nat -> Z) measurable_seq
+  #[local] Instance issigmaalgebra_seq_z `{ua : Univalence}
+      : @IsSigmaAlgebra (nat -> Z) measurable_seq
     := issigmaalgebra_generated _.
 
   (** * 1. The ghost gap of a sequence *)
 
   (** The empirical risk of [h_i] on the places [0, ..., m - 1] of [y]. *)
-  Definition seq_risk (i m : nat) (y : nat -> Z) : R := sum_range (fun k => loss i (y k)) m / INR m.
+  Definition seq_risk `{lem : ExcludedMiddle} `{ua : Univalence}
+      (i m : nat) (y : nat -> Z) : R := sum_range (fun k => loss i (y k)) m / INR m.
 
   (** [sup_i φ(L_{S'}(h_i) - L_S(h_i))] for the sample [y]: with [φ = |·|]
       the ghost gap of Theorem 6.11, with [φ = max (0, ·)] the one-sided
       gap of Lemma 26.2. *)
-  Definition seq_gap (m : nat) (y : nat -> Z) : R
+  Definition seq_gap `{lem : ExcludedMiddle} `{ua : Univalence} (m : nat) (y : nat -> Z) : R
     := to_real (sup_seq (fun i => of_real (phi (seq_risk i m (fun k => y (m + k)%nat) - seq_risk i m y)))).
 
-  Example seq_risk_one (i : nat) (y : nat -> Z) : seq_risk i 1 y = (0 + loss i (y 0%nat)) / INR 1
+  Example seq_risk_one `{lem : ExcludedMiddle} `{ua : Univalence}
+      (i : nat) (y : nat -> Z) : seq_risk i 1 y = (0 + loss i (y 0%nat)) / INR 1
     := idpath.
 
-  Lemma seq_risk_nonneg (i m : nat) (y : nat -> Z) : 0 ≤ seq_risk i m y.
+  Lemma seq_risk_nonneg `{lem : ExcludedMiddle} `{ua : Univalence}
+      (i m : nat) (y : nat -> Z) : 0 ≤ seq_risk i m y.
   Proof.
     unfold seq_risk. destruct m as [| m].
     - change ((0 : R) ≤ 0 / INR 0). assert (e : (0 : R) / INR 0 = 0) by cring_paths.
@@ -109,7 +106,8 @@ Section Signs.
       (agree : forall j, j <> k -> y j = y' j).
 
     (** Changing the [k]-th point moves an empirical risk by at most [1/m]. *)
-    Lemma seq_risk_close (i : nat) : seq_risk i m y' ≤ seq_risk i m y + / INR m.
+    Lemma seq_risk_close `{lem : ExcludedMiddle} `{ua : Univalence}
+        (i : nat) : seq_risk i m y' ≤ seq_risk i m y + / INR m.
     Proof.
       pose proof (INR_pos m hm) as pm.
       assert (hk : loss i (y' k) ≤ loss i (y k) + 1).
@@ -125,21 +123,26 @@ Section Signs.
 
   End Close.
 
-  Lemma measurable_loss_seq (i k : nat) : IsMeasurableMap (fun y : nat -> Z => loss i (y k)).
+  Lemma measurable_loss_seq `{lem : ExcludedMiddle} `{ua : Univalence}
+      (mloss : forall i, IsMeasurableMap (loss i))
+      (i k : nat) : IsMeasurableMap (fun y : nat -> Z => loss i (y k)).
   Proof. intros U mU. exact (measurable_coord k _ (mloss i U mU)). Qed.
 
-  Lemma measurable_seq_risk (i m : nat) (sh : nat -> nat)
+  Lemma measurable_seq_risk `{lem : ExcludedMiddle} `{ua : Univalence}
+      (mloss : forall i, IsMeasurableMap (loss i)) (i m : nat) (sh : nat -> nat)
     : IsMeasurableMap (fun y : nat -> Z => seq_risk i m (fun k => y (sh k))).
   Proof.
-    unfold seq_risk. pose proof (measurable_sum_range _ (fun k => measurable_loss_seq i (sh k)) m).
+    unfold seq_risk. pose proof (measurable_sum_range _ (fun k => (measurable_loss_seq mloss) i (sh k)) m).
     exact _.
   Qed.
 
-  Global Instance measurable_seq_gap (m : nat) : IsMeasurableMap (seq_gap m).
+  Global Instance measurable_seq_gap `{lem : ExcludedMiddle} `{ua : Univalence}
+      (mloss : forall i, IsMeasurableMap (loss i)) (mphi : IsMeasurableMap phi)
+      (m : nat) : IsMeasurableMap (seq_gap m).
   Proof.
     unfold seq_gap.
-    pose proof (fun i => measurable_seq_risk i m (fun k => (m + k)%nat)).
-    pose proof (fun i => measurable_seq_risk i m idmap).
+    pose proof (fun i => (measurable_seq_risk mloss) i m (fun k => (m + k)%nat)).
+    pose proof (fun i => (measurable_seq_risk mloss) i m idmap).
     assert (md : forall i, IsMeasurableMap (fun y : nat -> Z => phi (seq_risk i m (fun k => y (m + k)%nat)
                                                                 - seq_risk i m y))).
     { intros i. exact (measurable_compose (fun y : nat -> Z => seq_risk i m (fun k => y (m + k)%nat)
@@ -149,7 +152,9 @@ Section Signs.
     exact _.
   Qed.
 
-  Lemma seq_gap_unit (m : nat) (hm : (0 < m)%nat) (y : nat -> Z) : (0 ≤ seq_gap m y) * (seq_gap m y ≤ 1).
+  Lemma seq_gap_unit `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hphi : forall a, Rabs a ≤ 1 -> (0 ≤ phi a) * (phi a ≤ 1))
+      (m : nat) (hm : (0 < m)%nat) (y : nat -> Z) : (0 ≤ seq_gap m y) * (seq_gap m y ≤ 1).
   Proof.
     split; [exact (to_real_nonneg _) |].
     refine (to_real_sup_le _ 1 (Rlt_le_incl _ _ Rlt_0_1) _). intros i.
@@ -177,11 +182,13 @@ Section Signs.
   Qed.
 
   (** The gap with random signs, [sup_i φ(Σ_k σ_k (ℓ_i(y k) - ℓ_i(y (m + k))) / m)]. *)
-  Definition seq_signed (m : nat) (t : Fin m -> Bool) (y : nat -> Z) : R
+  Definition seq_signed `{lem : ExcludedMiddle} `{ua : Univalence}
+      (m : nat) (t : Fin m -> Bool) (y : nat -> Z) : R
     := to_real (sup_seq (fun i => of_real (phi (signed_sum t
          (fun j => loss i (y (fin_to_nat j)) - loss i (y (m + fin_to_nat j)%nat)) / INR m)))).
 
-  Example seq_signed_at (m : nat) (t : Fin m -> Bool) (y : nat -> Z)
+  Example seq_signed_at `{lem : ExcludedMiddle} `{ua : Univalence}
+      (m : nat) (t : Fin m -> Bool) (y : nat -> Z)
     : seq_signed m t y = to_real (sup_seq (fun i => of_real (phi (signed_sum t
          (fun j => loss i (y (fin_to_nat j)) - loss i (y (m + fin_to_nat j)%nat)) / INR m))))
     := idpath.
@@ -195,7 +202,8 @@ Section Signs.
     apply sum_fin_ext. intros j. rewrite (sign_seq_at t j). reflexivity.
   Qed.
 
-  Theorem swap_gap (m : nat) (hm : (0 < m)%nat) (t : Fin m -> Bool) (y : nat -> Z)
+  Theorem swap_gap `{lem : ExcludedMiddle} `{ua : Univalence}
+      (m : nat) (hm : (0 < m)%nat) (t : Fin m -> Bool) (y : nat -> Z)
     : seq_gap m (fun k => y (swap_halves m (sign_seq t) k)) = seq_signed m t y.
   Proof.
     unfold seq_gap, seq_signed. apply ap, ap, path_forall. intros i. apply ap, ap.
@@ -216,5 +224,3 @@ Section Signs.
   Qed.
 
 End Signs.
-
-End Classical.

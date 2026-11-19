@@ -32,18 +32,14 @@ From Quince.Probability Require Import NormalDensity NormalTail.
 From Quince.Numbers Require Import Linarith.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section SteinBounded.
 
 
   (** * 1. Bounded functions times the density *)
 
   (** A bounded function times [φ] tends to [0] at both ends. *)
-  Lemma bounded_times_normal (u : R -> R) (G : R) (hu : forall y, Rabs (u y) ≤ G)
+  Lemma bounded_times_normal `{lem : ExcludedMiddle} `{ua : Univalence}
+      (u : R -> R) (G : R) (hu : forall y, Rabs (u y) ≤ G)
     : limit_top (fun y => u y * std_normal y) 0 * limit_bot (fun y => u y * std_normal y) 0.
   Proof.
     pose proof (Rle_trans _ _ _ (Rabs_pos (u 0)) (hu 0)) as g0.
@@ -73,10 +69,10 @@ Section SteinBounded.
 
   Section Bounded.
 
-    Context (g k : R -> R) (M G : R) (hk : forall x, Rabs (k x) ≤ M)
-      (hg : forall w, derivable_pt_lim g w (w * g w + k w)) (hG : forall w, Rabs (g w) ≤ G).
+    Context (g k : R -> R) (M G : R).
 
-    Lemma derivable_solution_normal (w : R)
+    Lemma derivable_solution_normal `{lem : ExcludedMiddle} `{ua : Univalence}
+        (hg : forall w, derivable_pt_lim g w (w * g w + k w)) (w : R)
       : derivable_pt_lim (fun v => g v * std_normal v) w (k w * std_normal w).
     Proof.
       refine (limit_value _ _ _ _ _
@@ -84,10 +80,12 @@ Section SteinBounded.
       cring_paths.
     Qed.
 
-    Theorem bounded_solution (w : R) : Rabs (g w) * (1 + Rabs w) ≤ 2 * M.
+    Theorem bounded_solution `{lem : ExcludedMiddle} `{ua : Univalence}
+        (hk : forall x, Rabs (k x) ≤ M) (hg : forall w, derivable_pt_lim g w (w * g w + k w))
+        (hG : forall w, Rabs (g w) ≤ G) (w : R) : Rabs (g w) * (1 + Rabs w) ≤ 2 * M.
     Proof.
       destruct (bounded_times_normal g G hG) as [ht hb].
-      pose proof (stein_tail k (fun v => g v * std_normal v) M 0 hk derivable_solution_normal
+      pose proof (stein_tail k (fun v => g v * std_normal v) M 0 hk (derivable_solution_normal hg)
                     ht hb w) as h.
       pose proof (std_normal_pos w) as q.
       rewrite Rdist_sym, Rdist_0_r, Rabs_mult, (Rabs_pos_eq _ (Rlt_le_incl _ _ q)) in h.
@@ -95,25 +93,31 @@ Section SteinBounded.
       refine (Rle_rewrite_l _ h). cring_paths.
     Qed.
 
-    Corollary solution_bound (w : R) : Rabs (g w) ≤ 2 * M.
+    Corollary solution_bound `{lem : ExcludedMiddle} `{ua : Univalence}
+        (hk : forall x, Rabs (k x) ≤ M) (hg : forall w, derivable_pt_lim g w (w * g w + k w))
+        (hG : forall w, Rabs (g w) ≤ G) (w : R) : Rabs (g w) ≤ 2 * M.
     Proof.
-      pose proof (bounded_solution w) as h.
+      pose proof (bounded_solution hk hg hG w) as h.
       pose proof (Rmult_le_pos _ _ (Rabs_pos (g w)) (Rabs_pos w)).
       assert (e : Rabs (g w) * (1 + Rabs w) = Rabs (g w) + Rabs (g w) * Rabs w) by cring_paths.
       rewrite e in h. linarith.
     Qed.
 
-    Corollary solution_mult_bound (w : R) : Rabs (w * g w) ≤ 2 * M.
+    Corollary solution_mult_bound `{lem : ExcludedMiddle} `{ua : Univalence}
+        (hk : forall x, Rabs (k x) ≤ M) (hg : forall w, derivable_pt_lim g w (w * g w + k w))
+        (hG : forall w, Rabs (g w) ≤ G) (w : R) : Rabs (w * g w) ≤ 2 * M.
     Proof.
-      pose proof (bounded_solution w) as h. rewrite Rabs_mult.
+      pose proof (bounded_solution hk hg hG w) as h. rewrite Rabs_mult.
       pose proof (Rabs_pos (g w)).
       assert (e : Rabs (g w) * (1 + Rabs w) = Rabs (g w) + Rabs w * Rabs (g w)) by cring_paths.
       rewrite e in h. linarith.
     Qed.
 
-    Corollary solution_deriv_bound (w : R) : Rabs (w * g w + k w) ≤ 3 * M.
+    Corollary solution_deriv_bound `{lem : ExcludedMiddle} `{ua : Univalence}
+        (hk : forall x, Rabs (k x) ≤ M) (hg : forall w, derivable_pt_lim g w (w * g w + k w))
+        (hG : forall w, Rabs (g w) ≤ G) (w : R) : Rabs (w * g w + k w) ≤ 3 * M.
     Proof.
-      pose proof (Rabs_triang (w * g w) (k w)). pose proof (solution_mult_bound w).
+      pose proof (Rabs_triang (w * g w) (k w)). pose proof (solution_mult_bound hk hg hG w).
       pose proof (hk w). linarith.
     Qed.
 
@@ -122,7 +126,7 @@ Section SteinBounded.
 End SteinBounded.
 
 (** The bound at a constant solution [g = 0], [k = 0]. *)
-Example bounded_solution_zero (w : R)
+Example bounded_solution_zero `{lem : ExcludedMiddle} `{ua : Univalence} (w : R)
   : Rabs ((fun _ : R => 0) w) * (1 + Rabs w) ≤ 2 * 0.
 Proof.
   refine (bounded_solution (fun _ => 0) (fun _ => 0) 0 0 _ _ _ w).
@@ -130,5 +134,3 @@ Proof.
   - intros v. refine (limit_value _ _ _ _ _ (derivable_pt_lim_const 0 v)). cring_paths.
   - intros v. rewrite Rabs_R0. apply Rle_refl.
 Qed.
-
-End Classical.

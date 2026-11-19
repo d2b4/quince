@@ -139,8 +139,8 @@ Section SurrogateBackprop.
           (graph_expect p θ k nil (graph_bprop θ)).
     Proof.
       refine (transport (derivable_pt_lim _ θ) _
-                (graph_expect_estimator p (p' θ) c (c' θ) θ (fun h x => hp θ h x)
-                   (fun h x => Rlt_neq _ (hpos θ h x)) (fun h => hc θ h) k)).
+                (graph_expect_estimator p (p' θ) c (c' θ) θ (fun h x => Rlt_neq _ (hpos θ h x))
+                   (fun h x => hp θ h x) (fun h => hc θ h) k)).
       apply graph_expect_ext; intro h. exact (graph_bprop_estimator θ h)^.
     Qed.
 

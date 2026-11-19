@@ -42,28 +42,24 @@ From Quince.Statistics Require Import CramerUpper CramerTilt.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 
 Section Cramer.
 
-  Context {X : Type} `{IsSigmaAlgebra X}
-    (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}.
+  Context {X : Type} `{IsSigmaAlgebra X} (P : (X -> HProp) -> R).
 
   Section Sequence.
 
-    Context (f : nat -> X -> R) (hm : forall k, IsMeasurableMap (f k))
-      (hi : IndependentRVSeq P f) (hlaw : forall k, law P (f k) = law P (f 0%nat))
-      (hexp : forall lam, IsIntegrable (pmeasure P) (fun x => exp (lam * f 0%nat x))).
+    Context (f : nat -> X -> R) (hlaw : forall k, law P (f k) = law P (f 0%nat)).
 
     (** * 1. The second moment of the sum under the tilt *)
 
-    Lemma exp_sum_square (lam b : R) (n : nat)
+    Lemma exp_sum_square `{lem : ExcludedMiddle} `{ua : Univalence}
+        `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (hm : forall k, IsMeasurableMap (f k))
+        (hi : IndependentRVSeq P f)
+        (hexp : forall lam, IsIntegrable (pmeasure P) (fun x => exp (lam * f 0%nat x)))
+        (lam b : R) (n : nat)
       (hb : expectation P (fun x => exp (lam * f 0%nat x) * (f 0%nat x - b)) = 0)
       : IsIntegrable (pmeasure P) (fun x => exp (lam * sum_range (fun k => f k x) n)
                                    * ((sum_range (fun k => f k x) n - INR n * b)
@@ -180,19 +176,27 @@ Section Cramer.
     Qed.
 
     (** [E[e^{λSₙ}(Sₙ - nb)²] = n V M(λ)ⁿ] when the tilted mean is [b]. *)
-    Theorem exp_sum_square_moment (lam b : R) (n : nat)
+    Theorem exp_sum_square_moment `{lem : ExcludedMiddle} `{ua : Univalence}
+        `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (hm : forall k, IsMeasurableMap (f k))
+        (hi : IndependentRVSeq P f)
+        (hexp : forall lam, IsIntegrable (pmeasure P) (fun x => exp (lam * f 0%nat x)))
+        (lam b : R) (n : nat)
       (hb : expectation P (fun x => exp (lam * f 0%nat x) * (f 0%nat x - b)) = 0)
       : expectation P (fun x => exp (lam * sum_range (fun k => f k x) n)
                                 * ((sum_range (fun k => f k x) n - INR n * b)
                                    * (sum_range (fun k => f k x) n - INR n * b)))
         = INR n * tilted_spread P (f 0%nat) lam b * exp (INR n * ln (mgf P (f 0%nat) lam)).
     Proof.
-      exact (snd (exp_sum_square lam b n hb)).
+      exact (snd (exp_sum_square hm hi hexp lam b n hb)).
     Qed.
 
     (** * 2. The lower bound at one tilt *)
 
-    Theorem cramer_lower_tilted (a b lam : R) (hab : a < b) (hl : 0 ≤ lam)
+    Theorem cramer_lower_tilted `{lem : ExcludedMiddle} `{ua : Univalence}
+        `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (hm : forall k, IsMeasurableMap (f k))
+        (hi : IndependentRVSeq P f)
+        (hexp : forall lam, IsIntegrable (pmeasure P) (fun x => exp (lam * f 0%nat x)))
+        (a b lam : R) (hab : a < b) (hl : 0 ≤ lam)
       (hb : expectation P (fun x => exp (lam * f 0%nat x) * (f 0%nat x - b)) = 0)
       (n : nat) (hn : (0 < n)%nat)
       : exp (- (INR n * (lam * (2 * b - a) - ln (mgf P (f 0%nat) lam))))
@@ -251,8 +255,8 @@ Section Cramer.
             rewrite q'. linarith. }
           pose proof (exp_le _ _ sl).
           assert (q1 : exp c * 1 = exp c) by cring_paths. rewrite q1. linarith. }
-      destruct (exp_sum_moment P f hm hi hlaw hexp n lam) as [iu eu].
-      destruct (exp_sum_square lam b n hb) as [iv ev].
+      destruct (exp_sum_moment P f hlaw hm hi hexp n lam) as [iu eu].
+      destruct (exp_sum_square hm hi hexp lam b n hb) as [iv ev].
       change (IsIntegrable (pmeasure P) u) in iu.
       change (expectation P u = exp (INR n * ln (mgf P (f 0%nat) lam))) in eu.
       change (IsIntegrable (pmeasure P) v) in iv.
@@ -291,5 +295,3 @@ Section Cramer.
   End Sequence.
 
 End Cramer.
-
-End Classical.
