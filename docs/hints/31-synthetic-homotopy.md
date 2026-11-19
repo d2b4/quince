@@ -443,3 +443,312 @@ p. 114; the others in the page text).
 declarations named were found by `git grep` at `5b0ed38c`; the statements
 typecheck at `f34319d0`, with their proofs `Admitted` unless a proof is
 shown, in a scratch file outside the repository.
+
+## Descent and the flattening lemma (a3)
+
+**A short hint, in part.** agda-unimath gives a complete, short proof of
+each of the four forms below, and a session can follow it. This section
+is therefore short. It gives the locators and the typechecked statements,
+which are in Quince's form. The adaptation from upstream's cocones and
+spans to the kernel's `Pushout` and `poDescent` is where a session
+would otherwise spend its time.
+
+**Statements.** Upstream's span is `f : S → A`, `g : S → B` with cocone
+`(i, j, H)` into `X`. Quince's span (and the kernel's) is
+`f : A -> B`, `g : A -> C` into `Pushout f g`. Below, upstream's letters
+are kept in the statements and the hint uses Quince's letters elsewhere.
+
+- F1. Uniqueness of dependent cogaps, following
+  `uniqueness-dependent-universal-property-pushout`
+  (`dependent-universal-property-pushouts.lagda.md:67`). If `c` has the
+  dependent universal property (`:53`), then for every `P : X → 𝒰` and
+  every dependent cocone `h`, the type
+  `Σ (k : (x : X) → P x), htpy-dependent-cocone (dependent-cocone-map k) h`
+  is contractible. Dependent cocones are defined at
+  `dependent-cocones-under-spans.lagda.md:79`, the cocone map at `:191`,
+  and their homotopies at `:222` (coherence) and `:235`. The name
+  "dependent cogap" is upstream's name for the postulated section of the
+  standard pushout (`pushouts.lagda.md:150`).
+- F2. The dependent pullback property from the dependent universal
+  property, following
+  `dependent-pullback-property-dependent-universal-property-pushout`
+  (`dependent-universal-property-pushouts.lagda.md:195`). The proof goes
+  through the triangle `triangle-dependent-pullback-property-pushout`
+  (`:179`). The property is defined at
+  `dependent-pullback-property-pushouts.lagda.md:70` and its cone at
+  `:52`. For every `P`, the square with corner `(x : X) → P x`, the
+  restrictions along `i` and `j`, and the maps
+  `h ↦ (s ↦ tr P (H s) (h (f s)))` and `h ↦ h ∘ g` into
+  `(s : S) → P (j (g s))` is a pullback.
+- F3. Inverses of equivalences of descent data, following
+  `inv-equiv-descent-data-pushout`
+  (`equivalences-descent-data-pushouts.lagda.md:219`). An equivalence
+  `(eA, eB, eS)` from `P` to `Q` (`:86`) gives one from `Q` to `P`: the
+  fibrewise inverses, with each square inverted by
+  `horizontal-inv-equiv-coherence-square-maps`
+  (`foundation-core/commuting-squares-of-maps.lagda.md:245`).
+- F4. Extensionality of equivalences of descent data, following
+  `extensionality-equiv-descent-data-pushout`
+  (`equivalences-descent-data-pushouts.lagda.md:354`). For equivalences
+  `e`, `f` of descent data, `(e = f) ≃ htpy-hom-descent-data-pushout`
+  of their underlying morphisms. Homotopies of equivalences are defined
+  at `:244`, as homotopies of morphisms
+  (`morphisms-descent-data-pushouts.lagda.md:232`): fibrewise homotopies
+  `HA`, `HB` and, for each `s`, a commuting square of homotopies. That
+  square is `left ∙h bottom ~ top ∙h right`
+  (`foundation-core/commuting-squares-of-homotopies.lagda.md:50`),
+  where `left` is `e`'s coherence, `right` is `f`'s, `top` is
+  `HB (g s) ·r PS s` and `bottom` is `QS s ·l HA (f s)`.
+
+Departures from the source, on purpose:
+
+- Upstream states F1 and F2 for any cocone with the dependent universal
+  property. Here they are stated for the kernel's `Pushout`, whose
+  dependent universal property is `PushoutSections`' `equiv_pushout_ind`.
+  This is the choice that (a) made. Upstream's converse (the dependent
+  pullback property gives the dependent universal property, `:221`) and
+  the logical equivalence with the nondependent property (`:258`, `:268`)
+  need a general cocone, which Quince lacks. They are not in the row's
+  text.
+- Upstream's descent data for `P` and `Q` may live at different
+  universe levels. Quince's `PoDescentEquiv Pe Pe'` takes both from one
+  `poDescent f g` (universe polymorphic). F3 and F4 are stated there.
+- Quince's `PoDescentEquiv` square has the same orientation as
+  upstream's `coherence-square-maps`
+  (`foundation-core/commuting-squares-of-maps.lagda.md:57`,
+  `bottom ∘ left ~ right ∘ top`): it reads
+  `snd e (g a) o pod_e Pe a == pod_e Pe' a o fst e (f a)`. Coq-HoTT's
+  `comm_square_inverse` takes the opposite orientation, so L8 reverses
+  the square before inverting it and again after.
+
+**Route.**
+
+1. L1 and L2: homotopies of dependent cocones, and paths of dependent
+   cocones as homotopies. Follow the pattern of `PushoutDescent`'s
+   `equiv_path_podescent`. Split the path in the Σ-type over the product
+   with `equiv_path_sigma` and `equiv_path_prod`. Turn path components
+   into homotopies with `equiv_apD10`. For the coherence, prove a lemma
+   by `destruct` on the pair of paths, as `equiv_transport_podescent_e`
+   does, and finish with `concat_p1` and `concat_1p`.
+2. L3 (F1): the map `pushout_dep_cocone` is the inverse of
+   `equiv_pushout_ind`, so its fibre over `h` is contractible. Rewrite
+   the fibre with L2. (Proved in a scratch file.)
+3. L4–L7 (F2): write the square, then identify the standard
+   `Pullback` of the cospan with `PushoutDepCocone P` by
+   `equiv_sigma_prod` and `equiv_apD10` (L5). The triangle (L6) is
+   `eisretr apD10` in the second component. Then `pullback_corec` is
+   an equivalence by two-out-of-three. (All proved in a scratch file.)
+4. L8 (F3): fibrewise `equiv_inverse`, and the square through
+   `comm_square_inverse` (Coq-HoTT `Diagrams.CommutativeSquares`).
+5. L9 and L10 (F4): as step 1, with `equiv_path_equiv` and
+   `equiv_apD10` on the fibrewise equivalences. Upstream's route is
+   instead torsoriality and the fundamental theorem of identity types
+   (`:326`, `:346`). Either route works; the destruct route matches the
+   existing file.
+
+**Lemmas in build order.** Each was typechecked in a
+scratch file against `f34319d0`. The `Example`s carry real
+proofs.
+
+L1. Homotopies of dependent cocones: `K_B`, `K_C` and, for each `a`,
+`d₂ a · K_C (g a) = ap (tr P (pglue a)) (K_B (f a)) · d'₂ a`
+(upstream's orientation, `dependent-cocones-under-spans.lagda.md:229-233`).
+
+```coq
+(* Section DepCogap: Context {A B C : Type} {f : A -> B} {g : A -> C} (P : Pushout f g -> Type). *)
+Definition PushoutDepCoconeHtpy (d d' : PushoutDepCocone P)
+  := {K : (forall b, fst d.1 b = fst d'.1 b) * (forall c, snd d.1 c = snd d'.1 c)
+      & forall a, d.2 a @ snd K (g a)
+                  = ap (transport P (pglue a)) (fst K (f a)) @ d'.2 a}.
+
+Example pushout_dep_cocone_htpy_refl (d : PushoutDepCocone P)
+  : PushoutDepCoconeHtpy d d
+  := ((fun b => idpath, fun c => idpath); fun a => concat_p1 _ @ (concat_1p _)^).
+```
+
+L2. `(d = d') ≃ PushoutDepCoconeHtpy d d'`.
+
+```coq
+Definition equiv_path_pushout_dep_cocone `{Funext} (d d' : PushoutDepCocone P)
+  : (d = d') <~> PushoutDepCoconeHtpy d d'.
+```
+
+L3 (F1). The sections with a homotopy from their dependent cocone to
+`h` form a contractible type.
+
+```coq
+Definition contr_pushout_dep_cogap `{Funext} (h : PushoutDepCocone P)
+  : Contr {s : forall x, P x & PushoutDepCoconeHtpy (pushout_dep_cocone s) h}.
+Proof.
+  snapply (contr_equiv' (hfiber pushout_dep_cocone h)).
+  - exact (equiv_functor_sigma_id (fun s => equiv_path_pushout_dep_cocone _ _)).
+  - pose proof (equiv_isequiv (equiv_pushout_ind P)^-1); exact _.
+Defined.
+```
+
+L4. The square of restrictions, filled by `apD s (pglue a)`.
+
+```coq
+(* Section DepPullback: Context `{Funext} {A B C : Type} {f : A -> B} {g : A -> C} (P : Pushout f g -> Type). *)
+Definition pushout_dep_restr_square
+  : (fun (t : forall b, P (pushl b)) a => transport P (pglue a) (t (f a)))
+      o (fun (s : forall x, P x) b => s (pushl b))
+    == (fun (u : forall c, P (pushr c)) a => u (g a))
+         o (fun (s : forall x, P x) c => s (pushr c))
+  := fun s => path_forall _ _ (fun a => apD s (pglue a)).
+```
+
+L5. The standard pullback of the cospan is the type of dependent
+cocones.
+
+```coq
+Definition equiv_pullback_pushout_dep_cocone
+  : Pullback (fun (t : forall b, P (pushl b)) a => transport P (pglue a) (t (f a)))
+             (fun (u : forall c, P (pushr c)) a => u (g a))
+    <~> PushoutDepCocone P
+  := equiv_functor_sigma_id (fun tu => equiv_apD10 _ _ _)
+     oE equiv_sigma_prod (fun tu => (fun a => transport P (pglue a) (fst tu (f a)))
+                                    = (fun a => snd tu (g a))).
+```
+
+L6. The triangle, following upstream's
+`triangle-dependent-pullback-property-pushout`.
+
+```coq
+Definition pullback_corec_pushout_dep (s : forall x, P x)
+  : equiv_pullback_pushout_dep_cocone (pullback_corec pushout_dep_restr_square s)
+    = pushout_dep_cocone s.
+Proof.
+  snapply path_sigma'; [reflexivity | exact (eisretr apD10 _)].
+Defined.
+```
+
+L7 (F2). The dependent pullback property of the kernel's pushout.
+
+```coq
+Definition ispullback_pushout_dep : IsPullback pushout_dep_restr_square.
+Proof.
+  exact (@cancelL_isequiv _ _ _ equiv_pullback_pushout_dep_cocone _ _
+           (@isequiv_homotopic _ _ pushout_dep_cocone _
+              (equiv_isequiv (equiv_pushout_ind P)^-1)
+              (fun s => (pullback_corec_pushout_dep s)^))).
+Defined.
+```
+
+L8 (F3). The inverse of an equivalence of descent data. The `Example`
+checks that the left map of the inverse of the identity computes to the
+identity.
+
+```coq
+(* Section DescentEquiv: Context {A B C : Type} {f : A -> B} {g : A -> C}. *)
+(* needs From HoTT Require Import Diagrams.CommutativeSquares. *)
+Definition podescent_equiv_inv {Pe Pe' : poDescent f g}
+  : PoDescentEquiv Pe Pe' -> PoDescentEquiv Pe' Pe
+  := fun e => ((fun b => equiv_inverse (fst e.1 b), fun c => equiv_inverse (snd e.1 c));
+               fun a x => (@comm_square_inverse _ _ (pod_e Pe a) _ _ (pod_e Pe' a)
+                             (fst e.1 (f a)) (snd e.1 (g a)) (fun y => (e.2 a y)^) x)^).
+
+Example podescent_equiv_inv_id (Pe : poDescent f g) (b : B) (x : pod_faml Pe b)
+  : fst (podescent_equiv_inv (podescent_equiv_id Pe)).1 b x = x
+  := idpath.
+```
+
+L9. Homotopies of equivalences of descent data: `H_B`, `H_C` and, for
+each `a` and `x`, `e₂ a x · ap (pod_e Pe' a) (H_B (f a) x) = H_C (g a) (pod_e Pe a x) · e'₂ a x`.
+This is upstream's `left ∙h bottom ~ top ∙h right` at `x`.
+
+```coq
+Definition PoDescentEquivHtpy {Pe Pe' : poDescent f g} (e e' : PoDescentEquiv Pe Pe')
+  := {H : (forall b, fst e.1 b == fst e'.1 b) * (forall c, snd e.1 c == snd e'.1 c)
+      & forall a x, e.2 a x @ ap (pod_e Pe' a) (fst H (f a) x)
+                    = snd H (g a) (pod_e Pe a x) @ e'.2 a x}.
+
+Example podescent_equiv_htpy_refl {Pe Pe' : poDescent f g} (e : PoDescentEquiv Pe Pe')
+  : PoDescentEquivHtpy e e
+  := ((fun b x => idpath, fun c x => idpath); fun a x => concat_p1 _ @ (concat_1p _)^).
+```
+
+L10 (F4). Extensionality of equivalences of descent data.
+
+```coq
+Definition equiv_path_podescent_equiv `{Funext} {Pe Pe' : poDescent f g}
+  (e e' : PoDescentEquiv Pe Pe')
+  : (e = e') <~> PoDescentEquivHtpy e e'.
+```
+
+What was tested: the two reflexivity `Example`s typecheck, so the
+endpoints of the L1 and L9 coherences line up. `podescent_equiv_inv_id`
+computes by `idpath`. L3, L6 and L7 are proved, so F1 holds given L2,
+and F2 holds outright, over Quince's `equiv_pushout_ind`. L2 and L10
+are proved nowhere. Each is a standard identity-type characterisation,
+but the orientation of its coherence is checked only by the
+reflexivity `Example`.
+
+**Already in Quince** (each confirmed by `git grep` at `5b0ed38c`).
+
+- `theories/SyntheticHomotopy/PushoutSections.v`: `PushoutDepCocone`
+  (sections over `B` and `C` with the transported gluing),
+  `pushout_dep_cocone`, `equiv_pushout_ind`
+  (`PushoutDepCocone P <~> (forall x, P x)`, under `Funext`), and
+  `equiv_pushout_ind_inverse` (its inverse is `pushout_dep_cocone`, by
+  `idpath`).
+- `theories/SyntheticHomotopy/PushoutDescent.v`: `PoDescentEquiv`,
+  `podescent_equiv_id` (an `Example`), `equiv_path_podescent` (upstream's
+  `extensionality-descent-data-pushout`, already ported), and
+  `equiv_transport_podescent_e` (the destruct pattern for L2 and L10).
+- From the kernel (Coq-HoTT, read with `About` in a scratch file, not
+  Quince declarations): `Pushout_ind`, `Pushout_ind_beta_pglue`,
+  `poDescent`, `pod_e`, `IsPullback` (defined as
+  `IsEquiv (pullback_corec p)`), `Pullback`, `equiv_sigma_prod`,
+  `equiv_apD10`, `cancelL_isequiv`, `isequiv_homotopic`, and
+  `comm_square_inverse` (`HoTT.Diagrams.CommutativeSquares`, with
+  `f' o wA == wB o f -> f o wA^-1 == wB^-1 o f'`). The kernel has no
+  dependent pullback property or uniqueness statement for `Pushout`.
+  A `Search` for `IsPullback` with "pushout" found nothing.
+
+What the row needs that Quince lacks: L1–L10, all of them. No proposed
+name occurs in `theories/` at `5b0ed38c` (`git grep -w`, 0 hits each).
+
+**Obstacles.** None classical: no `ExcludedMiddle`, choice or
+univalence. `Funext` enters L2, L3, L5–L7 and L10, at section level
+only in the section that uses it (`naming.md`). L8 and L9 need nothing.
+Two notes from the scratch build:
+
+- `isequiv_homotopic` and `cancelL_isequiv` take their `IsEquiv`
+  arguments implicitly. Passing the instance as an explicit argument
+  fails with "has type IsEquiv … while it is expected to have type …
+  == ?g0". Use `@` as in L7.
+- In L8, `(fst e.1 b)^-1` is coerced to a function, and the record
+  then fails to unify with `PoDescentEquiv`. Write
+  `equiv_inverse (fst e.1 b)`.
+
+No `pitfalls.md` entry matched either note (searched for
+`isequiv_homotopic`, `cancelL_isequiv`, `comm_square_inverse`,
+`path_sigma'`).
+
+**Split.** One session. If it is split, use two sub-nodes in build order:
+
+- (a3x1): L1–L7, one file (for example
+  `SyntheticHomotopy/PushoutDepPullback.v`). Locators are those of F1
+  and F2.
+- (a3x2): L8–L10, one file (for example
+  `SyntheticHomotopy/PushoutDescentEquiv.v`), or appended to
+  `PushoutDescent`. Locators are those of F3 and F4.
+
+The two are independent; both rest on (a).
+
+**Faults in the source.** One prose misprint; none in the code. In
+`equivalences-descent-data-pushouts.lagda.md`, lines 201–209, the
+diagram of the inverted square labels its top arrow `eA(a)⁻¹` and its
+bottom arrow `eB(a)⁻¹`. Its corners are `QA(fs)`, `PA(fs)`, `QB(gs)`
+and `PB(gs)`, so the labels should be `eA(fs)⁻¹` and `eB(gs)⁻¹`. The
+code at lines 219–232 uses `left-map-span-diagram 𝒮 s` and
+`right-map-span-diagram 𝒮 s`, as the corrected labels do. Checked by
+reading the diagram against the definition in the stored copy.
+
+**Checked against.** Agda-unimath 75518656, pp. 50, 52–53, 57, 67, 70, 79,
+86, 150, 179, 191, 195, 219, 221–222, 232, 235, 244–245, 258, 268, 326, 346,
+354 (page text). The Quince declarations named were found by `git grep` at
+`5b0ed38c`; the statements typecheck at `f34319d0`, with their proofs
+`Admitted` unless a proof is shown, in a scratch file outside the
+repository.
