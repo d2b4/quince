@@ -10,6 +10,135 @@ in the runner library's copy), and Rocq's standard library 9.1.0,
 `theories/Reals/Raxioms.v`, where "line N" is the first line of the
 declaration.
 
+## Reals, axiomatic (b)
+
+Ready: the row needs `Reals/Axioms` and `Numbers/OfInt`, both present.
+
+**Statements.**
+
+- F1. Rocq Stdlib 9.1.0, `Reals/Raxioms.v`, line 364, `archimed`: for
+  every real `r`, `IZR (up r) > r` and `IZR (up r) - r <= 1`. Here
+  `up : R -> Z` and `IZR : Z -> R` are defined in Stdlib's
+  `Rdefinitions.v`, which was not read (from memory: `up r` is the
+  integer part plus one, and `IZR` the cast). So `up r` is the unique
+  integer in `(r, r + 1]`.
+- F2 (uniqueness, not in the source, worked out here): two integers in
+  `(x, x + 1]` are equal. It makes the integer a function rather than a
+  mere witness.
+
+Departure: Quince states F1 over any Archimedean ordered field `A`
+(`IsArchimedeanField A`, Hierarchy/OrderedRing), with `Int` the
+kernel's integers and `of_int` (Numbers/OfInt) for `IZR`; the axiomatic
+`R` and the cuts (`Numbers/CutsField`'s `isarchimedeanfield_cut`) are
+instances. `up` is named `int_up`.
+
+**Route.**
+
+1. Integers are discrete: `k < l` gives `k + 1 ≤ l` (from `int_pos (l - k)`
+   by cases on `posS`).
+2. Uniqueness (F2): if `k < l` both satisfy the specification, then
+   `of_int l ≥ of_int k + 1 > x + 1`, against `of_int l - x ≤ 1`; by
+   `int_trichotomy`, `k = l`. With the order relations propositions,
+   `{k : Int & is_int_up x k}` is a proposition.
+3. Mere existence: `archimedean_field_archimedean (- x)` gives merely
+   `n` with `- x < of_nat n`, so `y := x + of_nat n > 0`. The order is
+   decidable by `ordered_field_trichotomy`, so `minimal_n`
+   (Combinatorics/BoundedSearch) gives the least `k` with `y < of_nat k`;
+   `k ≥ 1`, and minimality gives `of_nat (k - 1) ≤ y`, so
+   `of_nat k - y ≤ 1`. Then `k - n` (in `Int`) satisfies F1, by
+   `of_int_sub` and `of_int_of_nat`. This is `Analysis/NatRound`'s
+   `floor_nat` search, shifted.
+4. `int_up x` is the first component of `Trunc_rec idmap` applied to
+   step 3, through step 2.
+5. Corollaries: `int_up (of_int k) = k + 1` by uniqueness, and the floor
+   `int_up x - 1` with `of_int (int_up x - 1) ≤ x`.
+
+Tested by hand: `x = 2` gives `3`; `x = −1/2` gives `0`; `x = −1` gives
+`0` (`0 − (−1) = 1 ≤ 1`).
+
+**Lemmas in build order.**
+
+L1. Integers are discrete.
+```coq
+Lemma int_lt_add_one_le (k l : Int) : k < l -> k + 1 ≤ l.
+```
+L2–L4. The specification, its uniqueness, and that its witnesses form a
+proposition.
+```coq
+Section IntUp.
+  Context {A : Type} `{IsArchimedeanField A}.
+  Definition is_int_up (x : A) (k : Int) : Type := (x < of_int k) * (of_int k - x ≤ 1).
+  Lemma is_int_up_unique (x : A) (k l : Int) : is_int_up x k -> is_int_up x l -> k = l.
+  Lemma ishprop_int_up (x : A) : IsHProp {k : Int & is_int_up x k}.
+```
+L5–L8. Mere existence, the function, and F1.
+```coq
+  Lemma int_up_exists (x : A) : merely {k : Int & is_int_up x k}.
+  Definition int_up (x : A) : Int
+    := (@Trunc_rec (-1) _ _ (ishprop_int_up x) idmap (int_up_exists x)).1.
+  Lemma int_up_gt (x : A) : x < of_int (int_up x).
+  Lemma int_up_le (x : A) : of_int (int_up x) - x ≤ 1.
+  Theorem archimed (x : A) : (x < of_int (int_up x)) * (of_int (int_up x) - x ≤ 1).
+```
+L9–L10. Corollaries.
+```coq
+  Lemma int_up_of_int (k : Int) : int_up (of_int k) = k + 1.
+  Lemma int_up_floor (x : A) : of_int (int_up x - 1) ≤ x.
+End IntUp.
+```
+`Check (archimed (A := R))` gives
+`forall x : R, (x < of_int (int_up x)) * (of_int (int_up x) - x ≤ 1)`.
+For `int_up` to compute at an instance whose Archimedean witness
+computes, L4 and L5 end in `Defined`; at `R` nothing computes, since the
+witness is an axiom.
+
+**Already in Quince.**
+
+- `Hierarchy/OrderedRing`: `IsArchimedeanField`
+  (`archimedean_field_archimedean : forall x, merely {n : nat & x < of_nat n}`),
+  `IsOrderedField` with `ordered_field_trichotomy`, `ishprop_trichotomy`.
+- `Numbers/OfInt`: `of_int`, `of_int_sub`, `of_int_of_nat`, `of_int_lt`,
+  `of_int_lt_reflect`; `Numbers/IntOrder`: `int_trichotomy`,
+  `int_nonneg_to_nat`; `Numbers/Int`: `int_pos`, `int_pos_to_nat`.
+- `Combinatorics/BoundedSearch`: `minimal_n`, `minimal_n_is_minimal`.
+- `Analysis/NatRound`: `floor_nat`, `floor_nat_lt`, `floor_nat_least`
+  (the search over `nat`, for `R` only); `Measure/RealGrid`: `int_floor`
+  (the mere pair of naturals the row replaces); `Reals/Axioms`:
+  `archimedes`, whose docstring names Stdlib's `archimed` as its
+  counterpart.
+- What the row needs that Quince lacks: L1–L10.
+
+**Obstacles.**
+
+- Layers. `Analysis/` may import from `Numbers/` only `Linarith`
+  (`scripts/check_standards.py`, `layer_findings`), and `Reals/` may not
+  import `Numbers/` at all, so `Numbers/OfInt` is out of reach of every
+  file about `R`. That is why the statement is generic and lives in
+  `Numbers/`: `int_up` at `R` is then usable in `Numbers/` and in the
+  layers that may import both (`Complexity`, `AnalyticCombinatorics`),
+  but not in `Analysis/` or `Measure/`. A real-analysis consumer needs
+  an owner decision: either a second exemption beside `Linarith`, or a
+  cast `Int -> R` in `Reals/`, which would duplicate `of_int`. This hint
+  does not choose; the row as written is met by the generic form.
+- No classical step: the order of an ordered field is decidable
+  (trichotomy is a field of `IsOrderedField`), and the mere witness is
+  turned into data through uniqueness, not through choice.
+- Pitfalls: Notations, "Scopes and numerals" (a numeral at `Int` under
+  `hierarchy_scope`).
+
+**Split.** One session: (b1) `Numbers/IntPart` (proposed), L1–L10.
+
+**Faults in the source.** None found. The statement at line 364 was read; the definitions of `up` and `IZR` (Stdlib `Rdefinitions.v`) were not, so their reading above is from memory.
+
+---
+
+**Section 4 (`docs/hints/04-combinatorics.md`).**
+
+**Checked against.** Rocq's standard library 9.1.0, p. 364 (page text). The
+Quince declarations named were found by `git grep` at `5b0ed38c`; the
+statements typecheck at `f34319d0`, with their proofs `Admitted` unless a
+proof is shown, in a scratch file outside the repository.
+
 ## Reals, constructive (c2)
 
 Short hint: the Book's proof is complete. This row continues
