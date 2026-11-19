@@ -39,41 +39,56 @@ From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section CondExp.
 
-  Context `{HasTrChoice 0 nat} {X : Type} `{Measurable X}
-    `{!IsSigmaAlgebra X} (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu}
-    (G : (X -> HProp) -> Type) (sG : @IsSigmaAlgebra X G) (sub : forall U, G U -> is_measurable U).
-
-  #[local] Instance ishilbert_l2' : IsHilbert (Lp mu 2) (l2_qinner mu) := ishilbert_l2 mu.
+  #[local] Instance ishilbert_l2' `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{HasTrChoice0 : HasTrChoice 0 nat} {X : Type} `{H : Measurable X}
+      `{IsSigmaAlgebra0 : !IsSigmaAlgebra X} (mu : (X -> HProp) -> ennreal)
+      `{IsMeasure0 : !IsMeasure mu} : IsHilbert (Lp mu 2) (l2_qinner mu) := ishilbert_l2 mu.
 
   (** * 1. The conditional expectation *)
 
   (** Given by [refine], which resolves the instances of [ortho_proj] before its
       closedness argument: elaborated as one term, [zero_l2] is sought over [G]. *)
-  Definition cond_exp (u : Lp mu 2) : Lp mu 2.
+  Definition cond_exp `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{HasTrChoice0 : HasTrChoice 0 nat} {X : Type} `{H : Measurable X}
+      `{IsSigmaAlgebra0 : !IsSigmaAlgebra X} (mu : (X -> HProp) -> ennreal)
+      `{IsMeasure0 : !IsMeasure mu} (G : (X -> HProp) -> Type) (sG : @IsSigmaAlgebra X G)
+      (sub : forall U, G U -> is_measurable U) (u : Lp mu 2) : Lp mu 2.
   Proof. refine (ortho_proj (l2_qinner mu) (l2_sub mu G) _ u). exact (closed_l2_sub mu G sG sub). Defined. (* data: its value is computed with *)
 
-  Example cond_exp_at (u : Lp mu 2) : cond_exp u = ortho_proj (l2_qinner mu) (l2_sub mu G) (closed_l2_sub mu G sG sub) u := idpath.
+  Example cond_exp_at `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{HasTrChoice0 : HasTrChoice 0 nat} {X : Type} `{H : Measurable X}
+      `{IsSigmaAlgebra0 : !IsSigmaAlgebra X} (mu : (X -> HProp) -> ennreal)
+      `{IsMeasure0 : !IsMeasure mu} (G : (X -> HProp) -> Type) (sG : @IsSigmaAlgebra X G)
+      (sub : forall U, G U -> is_measurable U)
+      (u : Lp mu 2) : cond_exp mu G sG sub u = ortho_proj (l2_qinner mu) (l2_sub mu G) (closed_l2_sub mu G sG sub) u := idpath.
 
   (** * 2. Its characterisation *)
 
-  Theorem cond_exp_mem (u : Lp mu 2) : l2_sub mu G (cond_exp u).
+  Theorem cond_exp_mem `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{HasTrChoice0 : HasTrChoice 0 nat} {X : Type} `{H : Measurable X}
+      `{IsSigmaAlgebra0 : !IsSigmaAlgebra X} (mu : (X -> HProp) -> ennreal)
+      `{IsMeasure0 : !IsMeasure mu} (G : (X -> HProp) -> Type) (sG : @IsSigmaAlgebra X G)
+      (sub : forall U, G U -> is_measurable U) (u : Lp mu 2) : l2_sub mu G (cond_exp mu G sG sub u).
   Proof. exact (ortho_proj_mem (l2_qinner mu) (l2_sub mu G) _ u). Qed.
 
-  Theorem cond_exp_perp (u w : Lp mu 2) (hw : l2_sub mu G w)
-    : l2_qinner mu (u - cond_exp u) w = 0.
+  Theorem cond_exp_perp `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{HasTrChoice0 : HasTrChoice 0 nat} {X : Type} `{H : Measurable X}
+      `{IsSigmaAlgebra0 : !IsSigmaAlgebra X} (mu : (X -> HProp) -> ennreal)
+      `{IsMeasure0 : !IsMeasure mu} (G : (X -> HProp) -> Type) (sG : @IsSigmaAlgebra X G)
+      (sub : forall U, G U -> is_measurable U) (u w : Lp mu 2) (hw : l2_sub mu G w)
+    : l2_qinner mu (u - (cond_exp mu G sG sub) u) w = 0.
   Proof. exact (ortho_proj_perp (l2_qinner mu) (l2_sub mu G) _ u w hw). Qed.
 
-  Theorem cond_exp_inner (u w : Lp mu 2) (hw : l2_sub mu G w)
-    : l2_qinner mu u w = l2_qinner mu (cond_exp u) w.
+  Theorem cond_exp_inner `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{HasTrChoice0 : HasTrChoice 0 nat} {X : Type} `{H : Measurable X}
+      `{IsSigmaAlgebra0 : !IsSigmaAlgebra X} (mu : (X -> HProp) -> ennreal)
+      `{IsMeasure0 : !IsMeasure mu} (G : (X -> HProp) -> Type) (sG : @IsSigmaAlgebra X G)
+      (sub : forall U, G U -> is_measurable U) (u w : Lp mu 2) (hw : l2_sub mu G w)
+    : l2_qinner mu u w = l2_qinner mu (cond_exp mu G sG sub u) w.
   Proof.
-    pose proof (cond_exp_perp u w hw) as e.
+    pose proof (cond_exp_perp mu G sG sub u w hw) as e.
     rewrite (inner_plus_l (l2_qinner mu)), (inner_neg_l (l2_qinner mu)) in e.
     assert (le_eq : forall a b : R, a = b -> prod (a ≤ b) (b ≤ a))
       by (intros a b []; exact (Rle_refl a, Rle_refl a)).
@@ -81,29 +96,55 @@ Section CondExp.
     apply Rle_antisym; linarith.
   Qed.
 
-  Theorem cond_exp_unique (u v : Lp mu 2) (hv : l2_sub mu G v)
+  Theorem cond_exp_unique `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{HasTrChoice0 : HasTrChoice 0 nat} {X : Type} `{H : Measurable X}
+      `{IsSigmaAlgebra0 : !IsSigmaAlgebra X} (mu : (X -> HProp) -> ennreal)
+      `{IsMeasure0 : !IsMeasure mu} (G : (X -> HProp) -> Type) (sG : @IsSigmaAlgebra X G)
+      (sub : forall U, G U -> is_measurable U) (u v : Lp mu 2) (hv : l2_sub mu G v)
     (p : forall w, l2_sub mu G w -> l2_qinner mu (u - v) w = 0)
-    : cond_exp u = v.
+    : cond_exp mu G sG sub u = v.
   Proof. exact (ortho_proj_unique (l2_qinner mu) (l2_sub mu G) _ u v hv p). Qed.
 
   (** * 3. Linearity, idempotence and the norm *)
 
-  Theorem cond_exp_of_mem (u : Lp mu 2) (hu : l2_sub mu G u) : cond_exp u = u.
+  Theorem cond_exp_of_mem `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{HasTrChoice0 : HasTrChoice 0 nat} {X : Type} `{H : Measurable X}
+      `{IsSigmaAlgebra0 : !IsSigmaAlgebra X} (mu : (X -> HProp) -> ennreal)
+      `{IsMeasure0 : !IsMeasure mu} (G : (X -> HProp) -> Type) (sG : @IsSigmaAlgebra X G)
+      (sub : forall U, G U -> is_measurable U)
+      (u : Lp mu 2) (hu : l2_sub mu G u) : cond_exp mu G sG sub u = u.
   Proof. exact (ortho_proj_of_mem (l2_qinner mu) (l2_sub mu G) _ u hu). Qed.
 
-  Theorem cond_exp_idem (u : Lp mu 2) : cond_exp (cond_exp u) = cond_exp u.
+  Theorem cond_exp_idem `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{HasTrChoice0 : HasTrChoice 0 nat} {X : Type} `{H : Measurable X}
+      `{IsSigmaAlgebra0 : !IsSigmaAlgebra X} (mu : (X -> HProp) -> ennreal)
+      `{IsMeasure0 : !IsMeasure mu} (G : (X -> HProp) -> Type) (sG : @IsSigmaAlgebra X G)
+      (sub : forall U, G U -> is_measurable U)
+      (u : Lp mu 2) : cond_exp mu G sG sub (cond_exp mu G sG sub u) = (cond_exp mu G sG sub) u.
   Proof. exact (ortho_proj_idem (l2_qinner mu) (l2_sub mu G) _ u). Qed.
 
-  Theorem cond_exp_plus (u v : Lp mu 2) : cond_exp (u + v) = cond_exp u + cond_exp v.
+  Theorem cond_exp_plus `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{HasTrChoice0 : HasTrChoice 0 nat} {X : Type} `{H : Measurable X}
+      `{IsSigmaAlgebra0 : !IsSigmaAlgebra X} (mu : (X -> HProp) -> ennreal)
+      `{IsMeasure0 : !IsMeasure mu} (G : (X -> HProp) -> Type) (sG : @IsSigmaAlgebra X G)
+      (sub : forall U, G U -> is_measurable U)
+      (u v : Lp mu 2) : cond_exp mu G sG sub (u + v) = (cond_exp mu G sG sub) u + (cond_exp mu G sG sub) v.
   Proof. exact (ortho_proj_plus (l2_qinner mu) (l2_sub mu G) _ u v). Qed.
 
-  Theorem cond_exp_scalar (c : R) (u : Lp mu 2) : cond_exp (scalar c u) = scalar c (cond_exp u).
+  Theorem cond_exp_scalar `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{HasTrChoice0 : HasTrChoice 0 nat} {X : Type} `{H : Measurable X}
+      `{IsSigmaAlgebra0 : !IsSigmaAlgebra X} (mu : (X -> HProp) -> ennreal)
+      `{IsMeasure0 : !IsMeasure mu} (G : (X -> HProp) -> Type) (sG : @IsSigmaAlgebra X G)
+      (sub : forall U, G U -> is_measurable U)
+      (c : R) (u : Lp mu 2) : cond_exp mu G sG sub (scalar c u) = scalar c (cond_exp mu G sG sub u).
   Proof. exact (ortho_proj_scalar (l2_qinner mu) (l2_sub mu G) _ c u). Qed.
 
-  Theorem cond_exp_norm_le (u : Lp mu 2)
-    : inner_norm (l2_qinner mu) (cond_exp u) ≤ inner_norm (l2_qinner mu) u.
+  Theorem cond_exp_norm_le `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{HasTrChoice0 : HasTrChoice 0 nat} {X : Type} `{H : Measurable X}
+      `{IsSigmaAlgebra0 : !IsSigmaAlgebra X} (mu : (X -> HProp) -> ennreal)
+      `{IsMeasure0 : !IsMeasure mu} (G : (X -> HProp) -> Type) (sG : @IsSigmaAlgebra X G)
+      (sub : forall U, G U -> is_measurable U) (u : Lp mu 2)
+    : inner_norm (l2_qinner mu) (cond_exp mu G sG sub u) ≤ inner_norm (l2_qinner mu) u.
   Proof. exact (ortho_proj_norm_le (l2_qinner mu) (l2_sub mu G) _ u). Qed.
 
 End CondExp.
-
-End Classical.

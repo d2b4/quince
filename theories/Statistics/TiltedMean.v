@@ -45,28 +45,23 @@ From Quince.Statistics Require Import CramerUpper.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 
 (** * 1. The tilted mean and its continuity *)
 
 (** [m(λ) = E[g e^{λg}] / M(λ)]. *)
-Definition tilted_mean {X : Type} `{Measurable X}
+Definition tilted_mean `{lem : ExcludedMiddle} `{ua : Univalence} {X : Type} `{Measurable X}
   (P : (X -> HProp) -> R) (g : X -> R) (lam : R) : R
   := expectation P (fun x => g x * exp (lam * g x)) / mgf P g lam.
 
 Section Tilted.
 
-  Context {X : Type} `{IsSigmaAlgebra X}
-    (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}.
-
   (** Untilted, the tilted mean is the mean. *)
-  Example tilted_mean_zero (g : X -> R) : tilted_mean P g 0 = expectation P g.
+  Example tilted_mean_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (P : (X -> HProp) -> R)
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+      (g : X -> R) : tilted_mean P g 0 = expectation P g.
   Proof.
     unfold tilted_mean. rewrite mgf_zero; [| exact _].
     transitivity (expectation P g / 1).
@@ -75,11 +70,12 @@ Section Tilted.
     - cfield_paths.
   Qed.
 
-  Context (g : X -> R) `{!IsMeasurableMap g}
-    (hexp : forall lam, IsIntegrable (pmeasure P) (fun x => exp (lam * g x))).
-
   (** [|y| e^{λy} ≤ e^{(λ+1)y} + e^{(λ-1)y}]. *)
-  Lemma integrable_mul_exp (lam : R)
+  Lemma integrable_mul_exp `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (P : (X -> HProp) -> R)
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (g : X -> R)
+      `{IsMeasurableMap0 : !IsMeasurableMap g}
+      (hexp : forall lam, IsIntegrable (pmeasure P) (fun x => exp (lam * g x))) (lam : R)
     : IsIntegrable (pmeasure P) (fun x => g x * exp (lam * g x)).
   Proof.
     pose proof (hexp (lam + 1)). pose proof (hexp (lam - 1)).
@@ -98,7 +94,11 @@ Section Tilted.
     rewrite (Rabs_pos_eq (exp ((lam + 1) * y) + exp ((lam - 1) * y))); [exact w | linarith].
   Qed.
 
-  Lemma mgf_near (mu lam : R) (h : Rabs (lam - mu) ≤ 1)
+  Lemma mgf_near `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (P : (X -> HProp) -> R)
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (g : X -> R)
+      (hexp : forall lam, IsIntegrable (pmeasure P) (fun x => exp (lam * g x)))
+      (mu lam : R) (h : Rabs (lam - mu) ≤ 1)
     : Rabs (mgf P g lam - mgf P g mu)
       ≤ (mgf P g (mu + 2) + mgf P g (mu - 2)) * Rabs (lam - mu).
   Proof.
@@ -116,7 +116,12 @@ Section Tilted.
     unfold mgf. rewrite Rmult_comm. exact e.
   Qed.
 
-  Lemma mul_exp_near (mu lam : R) (h : Rabs (lam - mu) ≤ 1)
+  Lemma mul_exp_near `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (P : (X -> HProp) -> R)
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (g : X -> R)
+      `{IsMeasurableMap0 : !IsMeasurableMap g}
+      (hexp : forall lam, IsIntegrable (pmeasure P) (fun x => exp (lam * g x)))
+      (mu lam : R) (h : Rabs (lam - mu) ≤ 1)
     : Rabs (expectation P (fun x => g x * exp (lam * g x))
             - expectation P (fun x => g x * exp (mu * g x)))
       ≤ 8 * (mgf P g (mu + 2) + mgf P g (mu - 2)) * Rabs (lam - mu).
@@ -125,7 +130,7 @@ Section Tilted.
     pose proof (hexp (mu + 2)). pose proof (hexp (mu - 2)).
     assert (iB : IsIntegrable (pmeasure P) B) by exact (integrable_plus _ _ _).
     pose proof (integrable_scal (pmeasure P) (8 * Rabs (lam - mu)) B) as iD.
-    pose proof (integrable_mul_exp lam). pose proof (integrable_mul_exp mu).
+    pose proof (integrable_mul_exp P g hexp lam). pose proof (integrable_mul_exp P g hexp mu).
     assert (pw : forall x, Rabs (g x * exp (lam * g x) - g x * exp (mu * g x))
                            ≤ 8 * Rabs (lam - mu) * B x).
     { intros x. assert (r : lam = mu + (lam - mu)) by cring_paths.
@@ -137,30 +142,44 @@ Section Tilted.
     rewrite q. exact e.
   Qed.
 
-  Lemma mgf_continuous (mu : R) : continuity_pt (mgf P g) mu.
+  Lemma mgf_continuous `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (P : (X -> HProp) -> R)
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (g : X -> R)
+      `{IsMeasurableMap0 : !IsMeasurableMap g}
+      (hexp : forall lam, IsIntegrable (pmeasure P) (fun x => exp (lam * g x)))
+      (mu : R) : continuity_pt (mgf P g) mu.
   Proof.
     pose proof (mgf_pos P g hexp (mu + 2)). pose proof (mgf_pos P g hexp (mu - 2)).
     assert (K0 : 0 ≤ mgf P g (mu + 2) + mgf P g (mu - 2)) by linarith.
-    exact (continuity_pt_of_near_lipschitz _ mu _ K0 (fun l h => mgf_near mu l h)).
+    exact (continuity_pt_of_near_lipschitz _ mu _ K0 (fun l h => (mgf_near P g hexp) mu l h)).
   Qed.
 
-  Lemma tilted_mean_continuous (mu : R) : continuity_pt (tilted_mean P g) mu.
+  Lemma tilted_mean_continuous `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (P : (X -> HProp) -> R)
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (g : X -> R)
+      `{IsMeasurableMap0 : !IsMeasurableMap g}
+      (hexp : forall lam, IsIntegrable (pmeasure P) (fun x => exp (lam * g x)))
+      (mu : R) : continuity_pt (tilted_mean P g) mu.
   Proof.
     pose proof (mgf_pos P g hexp (mu + 2)). pose proof (mgf_pos P g hexp (mu - 2)).
     assert (K8 : 0 ≤ 8 * (mgf P g (mu + 2) + mgf P g (mu - 2))) by linarith.
     assert (cN : continuity_pt (fun l => expectation P (fun x => g x * exp (l * g x))) mu)
-      by exact (continuity_pt_of_near_lipschitz _ mu _ K8 (fun l h => mul_exp_near mu l h)).
+      by exact (continuity_pt_of_near_lipschitz _ mu _ K8 (fun l h => (mul_exp_near P g hexp) mu l h)).
     exact (continuity_pt_mult _ _ mu cN
-             (continuity_pt_inv _ mu (Rlt_neq _ (mgf_pos P g hexp mu)) (mgf_continuous mu))).
+             (continuity_pt_inv _ mu (Rlt_neq _ (mgf_pos P g hexp mu)) (mgf_continuous P g hexp mu))).
   Qed.
 
   (** * 2. Reaching a value *)
 
-  Lemma tilted_moment_eq (lam b : R)
+  Lemma tilted_moment_eq `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (P : (X -> HProp) -> R)
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (g : X -> R)
+      `{IsMeasurableMap0 : !IsMeasurableMap g}
+      (hexp : forall lam, IsIntegrable (pmeasure P) (fun x => exp (lam * g x))) (lam b : R)
     : expectation P (fun x => exp (lam * g x) * (g x - b))
       = (tilted_mean P g lam - b) * mgf P g lam.
   Proof.
-    pose proof (integrable_mul_exp lam). pose proof (hexp lam).
+    pose proof (integrable_mul_exp P g hexp lam). pose proof (hexp lam).
     pose proof (integrable_scal (pmeasure P) (- b) (fun x => exp (lam * g x))).
     transitivity (expectation P (fun x => g x * exp (lam * g x) + (- b) * exp (lam * g x))).
     { apply ap. apply path_forall. intros x. cring_paths. }
@@ -171,13 +190,22 @@ Section Tilted.
   Qed.
 
   (** At its own tilted mean, the tilted moment vanishes. *)
-  Lemma tilted_moment_zero (lam : R)
+  Lemma tilted_moment_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (P : (X -> HProp) -> R)
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (g : X -> R)
+      `{IsMeasurableMap0 : !IsMeasurableMap g}
+      (hexp : forall lam, IsIntegrable (pmeasure P) (fun x => exp (lam * g x))) (lam : R)
     : expectation P (fun x => exp (lam * g x) * (g x - tilted_mean P g lam)) = 0.
   Proof.
-    rewrite tilted_moment_eq. cring_paths.
+    rewrite (tilted_moment_eq P g hexp). cring_paths.
   Qed.
 
-  Lemma tilted_mean_above (b c : R) (hbc : b < c) (hp : 0 < P (ge_event g c))
+  Lemma tilted_mean_above `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (P : (X -> HProp) -> R)
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (g : X -> R)
+      `{IsMeasurableMap0 : !IsMeasurableMap g}
+      (hexp : forall lam, IsIntegrable (pmeasure P) (fun x => exp (lam * g x)))
+      (b c : R) (hbc : b < c) (hp : 0 < P (ge_event g c))
     : {lam : R & ((0 ≤ lam) * (b < tilted_mean P g lam))%type}.
   Proof.
     pose (d := c - b). assert (dp : 0 < d) by (unfold d; linarith).
@@ -223,7 +251,7 @@ Section Tilted.
     pose proof (integrable_const P (exp (lam * b) * (- / lam))).
     assert (iL : IsIntegrable (pmeasure P) L) by exact (integrable_plus _ _ _).
     assert (iR : IsIntegrable (pmeasure P) (fun x => exp (lam * g x) * (g x - b))).
-    { pose proof (integrable_mul_exp lam). pose proof (hexp lam).
+    { pose proof (integrable_mul_exp P g hexp lam). pose proof (hexp lam).
       pose proof (integrable_scal (pmeasure P) (- b) (fun x => exp (lam * g x))).
       assert (q : (fun x => exp (lam * g x) * (g x - b))
                   = (fun x => g x * exp (lam * g x) + (- b) * exp (lam * g x)))
@@ -233,7 +261,7 @@ Section Tilted.
     rewrite (expectation_plus P (fun x => exp (lam * b) * (lam * (d * d)) * rind E x)
                (fun _ => exp (lam * b) * - / lam)) in m.
     rewrite (expectation_scal P _ (rind E)), (expectation_rind P E mE), (expectation_const P) in m.
-    rewrite tilted_moment_eq in m.
+    rewrite (tilted_moment_eq P g hexp) in m.
     pose proof (exp_pos (lam * b)) as eb. pose proof (mgf_pos P g hexp lam) as m0.
     assert (pos : 0 < exp (lam * b) * (lam * (d * d)) * P E + exp (lam * b) * - / lam).
     { assert (q : exp (lam * b) * (lam * (d * d)) * P E + exp (lam * b) * - / lam
@@ -248,23 +276,31 @@ Section Tilted.
     destruct (Rlt_not_le _ _ (Rlt_le_trans _ _ _ pos m) z).
   Qed.
 
-  Lemma tilted_mean_ivt (lam0 b : R) (hl : 0 ≤ lam0) (h0 : expectation P g ≤ b)
+  Lemma tilted_mean_ivt `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (P : (X -> HProp) -> R)
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (g : X -> R)
+      `{IsMeasurableMap0 : !IsMeasurableMap g}
+      (hexp : forall lam, IsIntegrable (pmeasure P) (fun x => exp (lam * g x)))
+      (lam0 b : R) (hl : 0 ≤ lam0) (h0 : expectation P g ≤ b)
     (h1 : b ≤ tilted_mean P g lam0)
     : {lam : R & ((0 ≤ lam) * (lam ≤ lam0) * (tilted_mean P g lam = b))%type}.
   Proof.
-    refine (ivt_value (tilted_mean P g) 0 lam0 b hl (fun x _ _ => tilted_mean_continuous x) _ h1).
-    rewrite tilted_mean_zero. exact h0.
+    refine (ivt_value (tilted_mean P g) 0 lam0 b hl (fun x _ _ => (tilted_mean_continuous P g hexp) x) _ h1).
+    rewrite (tilted_mean_zero P). exact h0.
   Qed.
 
-  Theorem tilted_mean_reaches (b c : R) (hb : expectation P g ≤ b) (hbc : b < c)
+  Theorem tilted_mean_reaches `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (P : (X -> HProp) -> R)
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (g : X -> R)
+      `{IsMeasurableMap0 : !IsMeasurableMap g}
+      (hexp : forall lam, IsIntegrable (pmeasure P) (fun x => exp (lam * g x)))
+      (b c : R) (hb : expectation P g ≤ b) (hbc : b < c)
     (hp : 0 < P (ge_event g c))
     : {lam : R & ((0 ≤ lam) * (tilted_mean P g lam = b))%type}.
   Proof.
-    destruct (tilted_mean_above b c hbc hp) as [lam0 [l0 gt]].
-    destruct (tilted_mean_ivt lam0 b l0 hb (Rlt_le_incl _ _ gt)) as [lam [[a1 _] a3]].
+    destruct (tilted_mean_above P g hexp b c hbc hp) as [lam0 [l0 gt]].
+    destruct (tilted_mean_ivt P g hexp lam0 b l0 hb (Rlt_le_incl _ _ gt)) as [lam [[a1 _] a3]].
     exact (lam; (a1, a3)).
   Qed.
 
 End Tilted.
-
-End Classical.

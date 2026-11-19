@@ -40,23 +40,19 @@ From Quince.MDP Require Import DvoretzkyL2.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance measurable_ennreal.
 
 Section Noise.
-  Context `{HasTrChoice 0 nat} {X : Type} `{Measurable X}
-    `{!IsSigmaAlgebra X} (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu}
-    (G : (X -> HProp) -> Type) (sG : @IsSigmaAlgebra X G) (sub : forall U, G U -> is_measurable U)
-    (phi : X -> R) (mphi : @IsMeasurableMap X R G _ phi) (c : R) (hphi : forall x, Rabs (phi x) ≤ c).
 
   (** * 1. The conditional expectation *)
 
-  Theorem cond_exp_factor_zero (w : X -> R) `{!IsLp mu 2 w}
+  Theorem cond_exp_factor_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{HasTrChoice0 : HasTrChoice 0 nat} {X : Type} `{H : Measurable X}
+      `{IsSigmaAlgebra0 : !IsSigmaAlgebra X} (mu : (X -> HProp) -> ennreal)
+      `{IsMeasure0 : !IsMeasure mu} (G : (X -> HProp) -> Type) (sG : @IsSigmaAlgebra X G)
+      (sub : forall U, G U -> is_measurable U) (phi : X -> R) (mphi : @IsMeasurableMap X R G _ phi)
+      (c : R) (hphi : forall x, Rabs (phi x) ≤ c) (w : X -> R) `{!IsLp mu 2 w}
     (hce : cond_exp mu G sG sub (l2_class mu w) = zero_l2 mu)
     : cond_exp mu G sG sub
         (l2_class mu (fun x => phi x * w x) (IsLp0 := islp_factor mu G sub phi mphi c hphi w))
@@ -70,7 +66,11 @@ Section Noise.
 
   (** * 2. The conditional second moment *)
 
-  Theorem cond_exp_pos_factor_sq (w : X -> R) `{!IsMeasurableMap w} (g : X -> ennreal)
+  Theorem cond_exp_pos_factor_sq `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (mu : (X -> HProp) -> ennreal) `{IsMeasure0 : !IsMeasure mu} (G : (X -> HProp) -> Type)
+      (sG : @IsSigmaAlgebra X G) (sub : forall U, G U -> is_measurable U) (phi : X -> R)
+      (mphi : @IsMeasurableMap X R G _ phi) (w : X -> R) `{!IsMeasurableMap w} (g : X -> ennreal)
     (hg : is_cond_exp_pos mu G (fun x => of_real (w x * w x)) g)
     : is_cond_exp_pos mu G (fun x => of_real (phi x * w x * (phi x * w x)))
         (fun x => of_real (phi x * phi x) * g x).
@@ -89,7 +89,9 @@ Section Noise.
   Qed.
 
   (** Below [K] almost everywhere when [g ≤ b] and [φ² b ≤ K]. *)
-  Theorem cond_exp_pos_factor_sq_le (g : X -> ennreal) (b : X -> R)
+  Theorem cond_exp_pos_factor_sq_le `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} (mu : (X -> HProp) -> ennreal) (phi : X -> R)
+      (g : X -> ennreal) (b : X -> R)
     (hb : ae mu (fun x => g x ≤ of_real (b x))) (K : nonneg_real)
     (hK : forall x, phi x * phi x * b x ≤ K.1)
     : ae mu (fun x => of_real (phi x * phi x) * g x ≤ inl K).
@@ -100,5 +102,3 @@ Section Noise.
     exact (snd (of_real_le_iff _ K) (hK x)).
   Qed.
 End Noise.
-
-End Classical.

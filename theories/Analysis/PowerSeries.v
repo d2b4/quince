@@ -30,39 +30,36 @@ From Quince.Analysis Require Import Sequences Series FunctionLimits Continuity D
   PowerSeriesTerms.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section PowerSeries.
-
-  Context (a : nat -> R) (r : R) (hb : ps_bounded a r).
 
   (** * 1. The interval around [x] *)
 
-  Definition ps_rho (x : R) : R := (Rabs x + r) / 2.
+  Definition ps_rho `{lem : ExcludedMiddle} `{ua : Univalence}
+      (r : R) (x : R) : R := (Rabs x + r) / 2.
 
-  Example ps_rho_unfold (x : R) : ps_rho x = (Rabs x + r) / 2 := idpath.
+  Example ps_rho_unfold `{lem : ExcludedMiddle} `{ua : Univalence}
+      (r : R) (x : R) : ps_rho r x = (Rabs x + r) / 2 := idpath.
 
-  Lemma ps_rho_bounds (x : R) (hx : Rabs x < r)
-    : (Rabs x < ps_rho x) * (ps_rho x < r) * (0 ≤ ps_rho x) * (0 < r).
+  Lemma ps_rho_bounds `{lem : ExcludedMiddle} `{ua : Univalence} (r : R) (x : R) (hx : Rabs x < r)
+    : (Rabs x < (ps_rho r) x) * (ps_rho r x < r) * (0 ≤ (ps_rho r) x) * (0 < r).
   Proof.
     pose proof (Rmid_gt _ _ hx) as h1.
     refine (((h1, Rmid_lt _ _ hx), Rle_trans _ _ _ (Rabs_pos x) (Rlt_le_incl _ _ h1)), _).
     exact (Rle_lt_trans _ _ _ (Rabs_pos x) hx).
   Qed.
 
-  Lemma in_interval (rho y : R) (h1 : - rho ≤ y) (h2 : y ≤ rho) : Rabs y ≤ rho.
+  Lemma in_interval `{lem : ExcludedMiddle} `{ua : Univalence}
+      (rho y : R) (h1 : - rho ≤ y) (h2 : y ≤ rho) : Rabs y ≤ rho.
   Proof. exact (Rabs_le y rho h1 h2). Qed.
 
   (** * 2. Continuity *)
 
-  Context (f : R -> R) (hf : forall x, Rabs x < r -> infinite_sum (fun k => a k * pow x k) (f x)).
-
-  Theorem ps_continuity (x : R) (hx : Rabs x < r) : continuity_pt f x.
+  Theorem ps_continuity `{lem : ExcludedMiddle} `{ua : Univalence}
+      (a : nat -> R) (r : R) (hb : ps_bounded a r) (f : R -> R)
+      (hf : forall x, Rabs x < r -> infinite_sum (fun k => a k * pow x k) (f x))
+      (x : R) (hx : Rabs x < r) : continuity_pt f x.
   Proof.
-    destruct (ps_rho_bounds x hx) as [[[hxr hrr] r0] _]. set (rho := ps_rho x) in *.
+    destruct (ps_rho_bounds r x hx) as [[[hxr hrr] r0] _]. set (rho := ps_rho r x) in *.
     destruct (abel_lemma a r rho hb (Rlt_rewrite_l (Rabs_pos_eq rho r0)^ hrr)) as [s hs].
     destruct (Rabs_def2 _ _ hxr) as [xh lx].
     refine (cvu_continuity _ f (- rho) rho
@@ -76,11 +73,12 @@ Section PowerSeries.
 
   (** * 3. The derived series and the derivative *)
 
-  Lemma ps_deriv_dominated (x : R) (hx : Rabs x < r) (M : R)
+  Lemma ps_deriv_dominated `{lem : ExcludedMiddle} `{ua : Univalence}
+      (a : nat -> R) (r : R) (x : R) (hx : Rabs x < r) (M : R)
     (hM : forall n, Rabs (a n) * pow r n ≤ M)
-    : {s : R & infinite_sum (fun k => M / r * (INR (S k) * pow (ps_rho x / r) k)) s}.
+    : {s : R & infinite_sum (fun k => M / r * (INR (S k) * pow (ps_rho r x / r) k)) s}.
   Proof.
-    destruct (ps_rho_bounds x hx) as [[[hxr hrr] r0] rpos]. set (rho := ps_rho x) in *.
+    destruct (ps_rho_bounds r x hx) as [[[hxr hrr] r0] rpos]. set (rho := ps_rho r x) in *.
     assert (q0 : 0 < rho / r).
     { exact (Rdiv_pos _ _ (Rle_lt_trans _ _ _ (Rabs_pos x) hxr) rpos). }
     assert (q1 : rho / r < 1).
@@ -90,25 +88,28 @@ Section PowerSeries.
     exact (M / r * s; infinite_sum_scal _ _ _ hs).
   Qed.
 
-  Theorem ps_deriv_cv (x : R) (hx : Rabs x < r)
+  Theorem ps_deriv_cv `{lem : ExcludedMiddle} `{ua : Univalence}
+      (a : nat -> R) (r : R) (hb : ps_bounded a r) (x : R) (hx : Rabs x < r)
     : {s : R & infinite_sum (fun k => ps_deriv a k * pow x k) s}.
   Proof.
-    destruct (ps_rho_bounds x hx) as [[[hxr hrr] r0] rpos].
+    destruct (ps_rho_bounds r x hx) as [[[hxr hrr] r0] rpos].
     apply R_complete, cauchy_merely. refine (Trunc_functor (-1) _ hb). intros [M hM].
-    destruct (ps_deriv_dominated x hx M hM) as [s hs].
-    exact (sum_cauchy_compare _ _ (deriv_term_bound a r M (ps_rho x) x rpos hM
+    destruct (ps_deriv_dominated a r x hx M hM) as [s hs].
+    exact (sum_cauchy_compare _ _ (deriv_term_bound a r M (ps_rho r x) x rpos hM
                                      (Rlt_le_incl _ _ hxr)) s hs).
   Qed.
 
-  Theorem ps_derivative (g : R -> R)
+  Theorem ps_derivative `{lem : ExcludedMiddle} `{ua : Univalence}
+      (a : nat -> R) (r : R) (hb : ps_bounded a r) (f : R -> R)
+      (hf : forall x, Rabs x < r -> infinite_sum (fun k => a k * pow x k) (f x)) (g : R -> R)
     (hg : forall x, Rabs x < r -> infinite_sum (fun k => ps_deriv a k * pow x k) (g x))
     (x : R) (hx : Rabs x < r)
     : derivable_pt_lim f x (g x).
   Proof.
-    destruct (ps_rho_bounds x hx) as [[[hxr hrr] r0] rpos]. set (rho := ps_rho x) in *.
+    destruct (ps_rho_bounds r x hx) as [[[hxr hrr] r0] rpos]. set (rho := ps_rho r x) in *.
     destruct (Rabs_def2 _ _ hxr) as [xh lx].
     intros eps he. refine (Trunc_rec _ hb). intros [M hM].
-    destruct (ps_deriv_dominated x hx M hM) as [s hs].
+    destruct (ps_deriv_dominated a r x hx M hM) as [s hs].
     refine (derivable_pt_lim_cvu (fun n => ps_partial a (S n)) (fun n => ps_partial (ps_deriv a) n)
               f g (- rho) rho (fun n y _ _ => derivable_pt_lim_ps_partial a n y)
               (fun y h1 h2 => Un_cv_shift_S _ _
@@ -120,5 +121,3 @@ Section PowerSeries.
   Qed.
 
 End PowerSeries.
-
-End Classical.

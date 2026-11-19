@@ -43,41 +43,53 @@ From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 
-Lemma one_le_two : (1 : R) ≤ 2.
+Lemma one_le_two `{lem : ExcludedMiddle} `{ua : Univalence} : (1 : R) ≤ 2.
 Proof. pose proof Rlt_0_1. linarith. Qed.
 
 Section L2Space.
 
-  Context {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
-    (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu}.
-
   (** * 1. The operations of [L²] *)
 
-  Global Instance plus_l2 : Plus (Lp mu 2) := plus_lp mu 2 one_le_two.
-  Global Instance zero_l2 : Zero (Lp mu 2) := zero_lp mu 2.
-  Global Instance neg_l2 : Neg (Lp mu 2) := neg_lp mu 2.
-  Global Instance scalar_l2 : Scalar R (Lp mu 2) := scalar_lp mu 2.
+  Global Instance plus_l2 `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (mu : (X -> HProp) -> ennreal) `{IsMeasure0 : !IsMeasure mu}
+      : Plus (Lp mu 2) := plus_lp mu 2 one_le_two.
+  Global Instance zero_l2 `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (mu : (X -> HProp) -> ennreal) `{IsMeasure0 : !IsMeasure mu} : Zero (Lp mu 2) := zero_lp mu 2.
+  Global Instance neg_l2 `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (mu : (X -> HProp) -> ennreal) : Neg (Lp mu 2) := neg_lp mu 2.
+  Global Instance scalar_l2 `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (mu : (X -> HProp) -> ennreal) `{IsMeasure0 : !IsMeasure mu}
+      : Scalar R (Lp mu 2) := scalar_lp mu 2.
 
-  Global Instance isleftmodule_l2 : IsLeftModule R (Lp mu 2) := isleftmodule_lp mu 2 one_le_two.
+  Global Instance isleftmodule_l2 `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (mu : (X -> HProp) -> ennreal) `{IsMeasure0 : !IsMeasure mu}
+      : IsLeftModule R (Lp mu 2) := isleftmodule_lp mu 2 one_le_two.
 
   (** * 2. The inner product on the quotient *)
 
-  Definition l2_qinner : Lp mu 2 -> Lp mu 2 -> R
+  Definition l2_qinner `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (mu : (X -> HProp) -> ennreal) `{IsMeasure0 : !IsMeasure mu} : Lp mu 2 -> Lp mu 2 -> R
     := Quotient_rec2 (lp_rel mu 2) R (fun f g => l2_inner mu f g)
          (fun f f' g e => l2_inner_ae_eq mu f f' g g e (ae_eq_refl mu g))
          (fun f g g' e => l2_inner_ae_eq mu f f g g' (ae_eq_refl mu f) e).
 
-  Example l2_qinner_class (f g : LpFun mu 2)
-    : l2_qinner (lp_class mu 2 f) (lp_class mu 2 g) = l2_inner mu f g := idpath.
+  Example l2_qinner_class `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (mu : (X -> HProp) -> ennreal) `{IsMeasure0 : !IsMeasure mu} (f g : LpFun mu 2)
+    : l2_qinner mu (lp_class mu 2 f) (lp_class mu 2 g) = l2_inner mu f g := idpath.
 
-  Global Instance isinnerproduct_l2 : IsInnerProduct (Lp mu 2) l2_qinner.
+  Global Instance isinnerproduct_l2 `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (mu : (X -> HProp) -> ennreal) `{IsMeasure0 : !IsMeasure mu}
+      : IsInnerProduct (Lp mu 2) (l2_qinner mu).
   Proof.
     split.
     - exact _.
@@ -91,15 +103,21 @@ Section L2Space.
   Qed.
 
   (** Stated here for the layers that may not import [Topology/InnerProduct]. *)
-  Lemma l2_qinner_zero_l (v : Lp mu 2) : l2_qinner 0 v = 0.
-  Proof. exact (inner_zero_l (IsInnerProduct0 := isinnerproduct_l2) _ v). Qed.
+  Lemma l2_qinner_zero_l `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (mu : (X -> HProp) -> ennreal) `{IsMeasure0 : !IsMeasure mu}
+      (v : Lp mu 2) : l2_qinner mu 0 v = 0.
+  Proof. exact (inner_zero_l (IsInnerProduct0 := isinnerproduct_l2 mu) _ v). Qed.
 
   (** * 3. Its distance is the [L²] distance *)
 
-  Theorem l2_inner_dist (u v : Lp mu 2) : inner_dist l2_qinner u v = lp_dist mu 2 one_le_two u v.
+  Theorem l2_inner_dist `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (mu : (X -> HProp) -> ennreal) `{IsMeasure0 : !IsMeasure mu}
+      (u v : Lp mu 2) : inner_dist (l2_qinner mu) u v = lp_dist mu 2 one_le_two u v.
   Proof.
     revert u v. srapply Quotient_ind2_hprop. intros f g.
-    refine (inner_norm_unique l2_qinner _ _ (lp_norm_nonneg mu 2 _) _).
+    refine (inner_norm_unique (l2_qinner mu) _ _ (lp_norm_nonneg mu 2 _) _).
     change (lp_norm mu 2 (fun x => f x - g x) * lp_norm mu 2 (fun x => f x - g x)
             = l2_inner mu (fun x => f x - g x) (fun x => f x - g x)).
     rewrite <- (power_two _ (lp_norm_nonneg mu 2 _)), l2_inner_self. unfold lp_norm.
@@ -109,14 +127,15 @@ Section L2Space.
   (** * 4. [L²] is a Hilbert space *)
 
 
-  Theorem ishilbert_l2 `{HasTrChoice 0 nat} : IsHilbert (Lp mu 2) l2_qinner.
+  Theorem ishilbert_l2 `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (mu : (X -> HProp) -> ennreal) `{IsMeasure0 : !IsMeasure mu}
+      `{HasTrChoice 0 nat} : IsHilbert (Lp mu 2) (l2_qinner mu).
   Proof.
     split; [exact _ |].
-    assert (e : inner_dist l2_qinner = lp_dist mu 2 one_le_two).
-    { apply path_forall. intros u. apply path_forall. intros v. exact (l2_inner_dist u v). }
+    assert (e : inner_dist (l2_qinner mu) = lp_dist mu 2 one_le_two).
+    { apply path_forall. intros u. apply path_forall. intros v. exact (l2_inner_dist mu u v). }
     rewrite e. exact (lp_complete mu 2 one_le_two).
   Qed.
 
 End L2Space.
-
-End Classical.

@@ -36,11 +36,6 @@ From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel FiniteMeasur
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_ennreal.
 #[local] Existing Instance measurable_R.
 
@@ -54,7 +49,7 @@ Example epushforward_at {X Y : Type} (f : X -> Y) (mu : (X -> HProp) -> ennreal)
   (V : Y -> HProp)
   : epushforward f mu V = mu (fun x => V (f x)) := idpath.
 
-Global Instance ismeasure_epushforward {X Y : Type} `{Measurable X, Measurable Y}
+Global Instance ismeasure_epushforward `{ua : Univalence} {X Y : Type} `{Measurable X, Measurable Y}
   (f : X -> Y) `{!IsMeasurableMap f} (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu}
   : IsMeasure (epushforward f mu).
 Proof.
@@ -67,7 +62,8 @@ Qed.
 
 (** For a finite measure, the image of its [[0, ∞]] reading is the
     reading of its image. *)
-Example epushforward_of_real {X Y : Type} (f : X -> Y) (mu : (X -> HProp) -> R)
+Example epushforward_of_real `{lem : ExcludedMiddle} `{ua : Univalence}
+    {X Y : Type} (f : X -> Y) (mu : (X -> HProp) -> R)
   : epushforward f (fun U => of_real (mu U)) = (fun V => of_real (pushforward f mu V))
   := idpath.
 
@@ -87,7 +83,7 @@ Section Pullback.
 
   Context {X Y : Type} (f : X -> Y).
 
-  Lemma srep_value_pullback (l : srep Y) (x : X)
+  Lemma srep_value_pullback `{lem : ExcludedMiddle} `{ua : Univalence} (l : srep Y) (x : X)
     : srep_value (srep_pullback f l) x = srep_value l (f x).
   Proof.
     induction l as [| [c A] l IH]; [reflexivity |].
@@ -102,7 +98,8 @@ Section Pullback.
     exact (measurable_preimage (f := f) A (fst ml), IH (snd ml)).
   Qed.
 
-  Lemma srep_integral_pullback (mu : (X -> HProp) -> ennreal) (l : srep Y)
+  Lemma srep_integral_pullback `{lem : ExcludedMiddle} `{ua : Univalence}
+      (mu : (X -> HProp) -> ennreal) (l : srep Y)
     : srep_integral mu (srep_pullback f l) = srep_integral (epushforward f mu) l.
   Proof.
     induction l as [| [c A] l IH]; [reflexivity |].
@@ -115,11 +112,11 @@ End Pullback.
 
 Section ChangeOfVariables.
 
-  Context {X Y : Type} `{Measurable X} `{!IsSigmaAlgebra X}
-    `{Measurable Y} `{!IsSigmaAlgebra Y} (f : X -> Y) `{!IsMeasurableMap f}
-    (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu}.
-
-  Theorem lintegral_pushforward (g : Y -> ennreal) `{!IsMeasurableMap g}
+  Theorem lintegral_pushforward `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X Y : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X} `{H0 : Measurable Y}
+      `{IsSigmaAlgebra1 : !IsSigmaAlgebra Y} (f : X -> Y) `{IsMeasurableMap0 : !IsMeasurableMap f}
+      (mu : (X -> HProp) -> ennreal) `{IsMeasure0 : !IsMeasure mu}
+      (g : Y -> ennreal) `{!IsMeasurableMap g}
     : lintegral (epushforward f mu) g = lintegral mu (fun x => g (f x)).
   Proof.
     apply (antisymmetry (≤)).
@@ -135,32 +132,42 @@ Section ChangeOfVariables.
       + intros x. rewrite srep_value_pullback. exact (el (f x))^.
   Qed.
 
-  Lemma integrable_of_pushforward (g : Y -> R) `{!IsIntegrable (epushforward f mu) g}
+  Lemma integrable_of_pushforward `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X Y : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X} `{H0 : Measurable Y}
+      `{IsSigmaAlgebra1 : !IsSigmaAlgebra Y} (f : X -> Y) `{IsMeasurableMap0 : !IsMeasurableMap f}
+      (mu : (X -> HProp) -> ennreal) `{IsMeasure0 : !IsMeasure mu}
+      (g : Y -> R) `{!IsIntegrable (epushforward f mu) g}
     : IsIntegrable mu (fun x => g (f x)).
   Proof.
     split; [exact _ |].
-    rewrite <- (lintegral_pushforward (fun y => of_real (Rabs (g y)))).
+    rewrite <- (lintegral_pushforward f mu (fun y => of_real (Rabs (g y)))).
     exact (integrable_finite _).
   Qed.
 
-  Lemma integrable_pushforward (g : Y -> R) `{!IsMeasurableMap g}
+  Lemma integrable_pushforward `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X Y : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X} `{H0 : Measurable Y}
+      `{IsSigmaAlgebra1 : !IsSigmaAlgebra Y} (f : X -> Y) `{IsMeasurableMap0 : !IsMeasurableMap f}
+      (mu : (X -> HProp) -> ennreal) `{IsMeasure0 : !IsMeasure mu}
+      (g : Y -> R) `{!IsMeasurableMap g}
     `{!IsIntegrable mu (fun x => g (f x))}
     : IsIntegrable (epushforward f mu) g.
   Proof.
     split; [exact _ |].
-    rewrite (lintegral_pushforward (fun y => of_real (Rabs (g y)))).
+    rewrite (lintegral_pushforward f mu (fun y => of_real (Rabs (g y)))).
     exact (integrable_finite _).
   Qed.
 
-  Theorem integral_pushforward (g : Y -> R) `{!IsMeasurableMap g}
+  Theorem integral_pushforward `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X Y : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X} `{H0 : Measurable Y}
+      `{IsSigmaAlgebra1 : !IsSigmaAlgebra Y} (f : X -> Y) `{IsMeasurableMap0 : !IsMeasurableMap f}
+      (mu : (X -> HProp) -> ennreal) `{IsMeasure0 : !IsMeasure mu}
+      (g : Y -> R) `{!IsMeasurableMap g}
     : integral (epushforward f mu) g = integral mu (fun x => g (f x)).
   Proof.
     unfold integral.
-    rewrite (lintegral_pushforward (fun y => of_real (g y))),
-      (lintegral_pushforward (fun y => of_real (- g y))).
+    rewrite (lintegral_pushforward f mu (fun y => of_real (g y))),
+      (lintegral_pushforward f mu (fun y => of_real (- g y))).
     reflexivity.
   Qed.
 
 End ChangeOfVariables.
-
-End Classical.

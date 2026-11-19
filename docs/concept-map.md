@@ -453,6 +453,28 @@ hypotheses (the exception, to be applied), those with a `Variables`
 command or a `Record` or `Class` that takes the hypotheses, and five
 whose callers broke (`Probability/BinomialMoments`, `MDP/StochasticPolicy`,
 `Learning/StackRun`, `Measure/MeasureAgree`, `Measure/SequenceSigma`).
+Step (37), 2026-11-19, the decision's exception: in 118 of those 559
+files (`Measure/` 45, `Probability/` 26, `Differential/` 13,
+`Statistics/` 13, `MDP/` 12, others 9) the classical block removed, and
+each inner `Context` that names a definition taking the hypotheses
+(found by `About` on its identifiers), with any later `Context` of its
+section naming its variables, moved onto that section's declarations
+with `lem` and `ua` (173 `Context`s; 798 declarations take their
+variables, 1,213 uses inside those sections given them); every other
+inner `Context` stays. Of the files' declarations, 959 bind both
+hypotheses, 78 only `Univalence`, 2 only `ExcludedMiddle`, 155 neither.
+Put back: 40 that failed to compile, each at a step of a proof (not yet
+examined one by one; `Probability/SampleSwap` among them keeps only one
+call given its explicit arguments in the new order),
+`Measure/WithDensity` (its build was killed for memory), and `Measure/DerivableIntegral` and
+`Measure/CaratheodoryMeasure`, whose moved `{X : Type}` or
+`` `{HasTrChoice 0 nat} `` gave each lemma its own universe and broke
+unchanged callers (pitfall in `universes-measures.md`). Left: 441 files
+with a `Section Classical`; of the 557 the step examined, 307 were not
+rewritten (a `Local Notation` or `Let` naming a moved variable 183, a
+moved `Context` in a nested section 58, an anonymous binder kept before
+a moved one 31, a `Record` or `Class` taking the hypotheses 20, other
+13) and 89 had no `Context` flagged; two have a `Variables` command.
 Owner request, 2026-11-18 (docs/process/decisions.md, "split the
 reals' structure"): finish the switch first, then split `Reals/Dedekind`
 into a constructive layer (ring, strict order, apartness, Archimedean

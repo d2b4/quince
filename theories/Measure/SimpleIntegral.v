@@ -33,27 +33,24 @@ From Quince.Measure Require Import ExtendedArith SigmaAlgebra ExtendedReal Exten
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Indicators *)
 
 Section Indicators.
 
   Context {X : Type}.
 
-  Definition indicator (A : X -> HProp) (x : X) : ennreal
+  Definition indicator `{lem : ExcludedMiddle} `{ua : Univalence} (A : X -> HProp) (x : X) : ennreal
     := match LEM (A x) _ with inl _ => 1 | inr _ => 0 end.
 
-  Example indicator_at (A : X -> HProp) (x : X)
+  Example indicator_at `{lem : ExcludedMiddle} `{ua : Univalence} (A : X -> HProp) (x : X)
     : indicator A x = match LEM (A x) _ with inl _ => 1 | inr _ => 0 end := idpath.
 
-  Lemma indicator_in (A : X -> HProp) (x : X) (a : A x) : indicator A x = 1.
+  Lemma indicator_in `{lem : ExcludedMiddle} `{ua : Univalence}
+      (A : X -> HProp) (x : X) (a : A x) : indicator A x = 1.
   Proof. unfold indicator. destruct (LEM (A x) _) as [_ | n]; [reflexivity | elim (n a)]. Qed.
 
-  Lemma indicator_out (A : X -> HProp) (x : X) (n : ~ A x) : indicator A x = 0.
+  Lemma indicator_out `{lem : ExcludedMiddle} `{ua : Univalence}
+      (A : X -> HProp) (x : X) (n : ~ A x) : indicator A x = 0.
   Proof. unfold indicator. destruct (LEM (A x) _) as [a | _]; [elim (n a) | reflexivity]. Qed.
 
 End Indicators.
@@ -71,39 +68,45 @@ Fixpoint srep_measurable {X : Type} `{Measurable X} (l : srep X) : Type
 Example srep_measurable_nil {X : Type} `{Measurable X}
   : srep_measurable (nil : srep X) = Unit := idpath.
 
-Fixpoint srep_value {X : Type} (l : srep X) (x : X) : ennreal
+Fixpoint srep_value `{lem : ExcludedMiddle} `{ua : Univalence}
+    {X : Type} (l : srep X) (x : X) : ennreal
   := match l with
      | nil => 0
      | (c, A) :: l => inl c * indicator A x + srep_value l x
      end.
 
-Fixpoint srep_integral_on {X : Type} (mu : (X -> HProp) -> ennreal) (S : X -> HProp)
+Fixpoint srep_integral_on `{lem : ExcludedMiddle} `{ua : Univalence}
+    {X : Type} (mu : (X -> HProp) -> ennreal) (S : X -> HProp)
   (l : srep X) : ennreal
   := match l with
      | nil => 0
      | (c, A) :: l => inl c * mu (A ⊓ S) + srep_integral_on mu S l
      end.
 
-Definition srep_integral {X : Type} (mu : (X -> HProp) -> ennreal) (l : srep X) : ennreal
+Definition srep_integral `{lem : ExcludedMiddle} `{ua : Univalence}
+    {X : Type} (mu : (X -> HProp) -> ennreal) (l : srep X) : ennreal
   := srep_integral_on mu ⊤ l.
 
-Example srep_integral_nil {X : Type} (mu : (X -> HProp) -> ennreal)
+Example srep_integral_nil `{lem : ExcludedMiddle} `{ua : Univalence}
+    {X : Type} (mu : (X -> HProp) -> ennreal)
   : srep_integral mu (nil : srep X) = 0 := idpath.
 
-Example srep_integral_cons {X : Type} (mu : (X -> HProp) -> ennreal) (c : nonneg_real)
+Example srep_integral_cons `{lem : ExcludedMiddle} `{ua : Univalence}
+    {X : Type} (mu : (X -> HProp) -> ennreal) (c : nonneg_real)
   (A : X -> HProp) (l : srep X)
   : srep_integral mu ((c, A) :: l) = inl c * mu (A ⊓ ⊤) + srep_integral mu l := idpath.
 
-Example srep_value_nil {X : Type} (x : X) : srep_value (nil : srep X) x = 0
+Example srep_value_nil `{lem : ExcludedMiddle} `{ua : Univalence}
+    {X : Type} (x : X) : srep_value (nil : srep X) x = 0
   := idpath.
 
 (** Rearrangements in [[0, ∞]]. *)
 
-Lemma ennreal_split_mult (b m1 m2 s1 s2 : ennreal)
+Lemma ennreal_split_mult `{lem : ExcludedMiddle} `{ua : Univalence} (b m1 m2 s1 s2 : ennreal)
   : b * (m1 + m2) + (s1 + s2) = (b * m1 + s1) + (b * m2 + s2).
 Proof. rewrite ennreal_mult_plus_distr_l. exact (commonoid_interchange (op := plus) _ _ _ _). Qed.
 
-Lemma ennreal_split_mult_plus (a c m1 m2 s1 s2 : ennreal)
+Lemma ennreal_split_mult_plus `{lem : ExcludedMiddle} `{ua : Univalence} (a c m1 m2 s1 s2 : ennreal)
   : a * (m1 + m2) + (c * m1 + (s1 + s2)) = ((a + c) * m1 + s1) + (a * m2 + s2).
 Proof.
   rewrite ennreal_mult_plus_distr_r, ennreal_mult_plus_distr_l.
@@ -116,12 +119,12 @@ Qed.
 
 Section Integral.
 
-  Context {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
-    (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu}.
-
   (** * 3. Splitting along a subset *)
 
-  Lemma srep_integral_split (l : srep X) (ml : srep_measurable l) (S B : X -> HProp)
+  Lemma srep_integral_split `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (mu : (X -> HProp) -> ennreal) `{IsMeasure0 : !IsMeasure mu}
+      (l : srep X) (ml : srep_measurable l) (S B : X -> HProp)
     (mS : is_measurable S) (mB : is_measurable B)
     : srep_integral_on mu S l
       = srep_integral_on mu (S ⊓ B) l + srep_integral_on mu (S ⊓ complement B) l.
@@ -143,13 +146,18 @@ Section Integral.
 
   (** * 4. Monotonicity in the value *)
 
-  Lemma emeasure_empty (S : X -> HProp) (e : ~ merely {x : X & S x}) : mu S = 0.
+  Lemma emeasure_empty `{ua : Univalence}
+      {X : Type} `{H : Measurable X} (mu : (X -> HProp) -> ennreal) `{IsMeasure0 : !IsMeasure mu}
+      (S : X -> HProp) (e : ~ merely {x : X & S x}) : mu S = 0.
   Proof.
     refine (emeasure_ext mu S ⊥ (fun x s => e (tr (x; s))) (fun x b => Empty_rec b) @ _).
     exact emeasure_bot.
   Qed.
 
-  Lemma srep_le_on_nil (l' : srep X) (ml' : srep_measurable l')
+  Lemma srep_le_on_nil `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (mu : (X -> HProp) -> ennreal) `{IsMeasure0 : !IsMeasure mu}
+      (l' : srep X) (ml' : srep_measurable l')
     : forall (S : X -> HProp) (mS : is_measurable S) (a b : ennreal),
       (forall x, S x -> a + 0 ≤ b + srep_value l' x)
       -> a * mu S + 0 ≤ b * mu S + srep_integral_on mu S l'.
@@ -160,9 +168,9 @@ Section Integral.
       + strip_truncations. destruct ne as [x s]. pose proof (h x s) as hx.
         cbn [srep_value] in hx. rewrite !ennreal_plus_zero_r in hx.
         exact (ennreal_mult_le_compat_r _ _ _ hx).
-      + rewrite (emeasure_empty S e), !ennreal_mult_zero_r. reflexivity.
+      + rewrite (emeasure_empty mu S e), !ennreal_mult_zero_r. reflexivity.
     - destruct ml' as [mB ml']. cbn [srep_integral_on srep_value app].
-      rewrite (emeasure_split mu S B mS mB), (srep_integral_split l' ml' S B mS mB),
+      rewrite (emeasure_split mu S B mS mB), (srep_integral_split mu l' ml' S B mS mB),
         (meet_comm B S).
       rewrite <- (ennreal_plus_zero_l 0), (ennreal_split_mult a _ _ 0 0),
         (ennreal_split_mult_plus b (inl d)).
@@ -177,15 +185,18 @@ Section Integral.
         exact hx.
   Qed.
 
-  Theorem srep_le_on (l l' : srep X) (ml : srep_measurable l) (ml' : srep_measurable l')
+  Theorem srep_le_on `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (mu : (X -> HProp) -> ennreal) `{IsMeasure0 : !IsMeasure mu}
+      (l l' : srep X) (ml : srep_measurable l) (ml' : srep_measurable l')
     : forall (S : X -> HProp) (mS : is_measurable S) (a b : ennreal),
       (forall x, S x -> a + srep_value l x ≤ b + srep_value l' x)
       -> a * mu S + srep_integral_on mu S l ≤ b * mu S + srep_integral_on mu S l'.
   Proof.
-    induction l as [| [c A] l IH]; [exact (srep_le_on_nil l' ml') |].
+    induction l as [| [c A] l IH]; [exact (srep_le_on_nil mu l' ml') |].
     intros S mS a b h. destruct ml as [mA ml]. cbn [srep_integral_on srep_value app].
-    rewrite (emeasure_split mu S A mS mA), (srep_integral_split l ml S A mS mA),
-      (srep_integral_split l' ml' S A mS mA), (meet_comm A S).
+    rewrite (emeasure_split mu S A mS mA), (srep_integral_split mu l ml S A mS mA),
+      (srep_integral_split mu l' ml' S A mS mA), (meet_comm A S).
     rewrite (ennreal_split_mult_plus a (inl c)), (ennreal_split_mult b).
     apply ennreal_plus_le_compat.
     - refine (IH ml _ (measurable_meet _ _ mS mA) (a + inl c) b _).
@@ -198,11 +209,14 @@ Section Integral.
       exact hx.
   Qed.
 
-  Corollary srep_integral_mono (l l' : srep X) (ml : srep_measurable l)
+  Corollary srep_integral_mono `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (mu : (X -> HProp) -> ennreal) `{IsMeasure0 : !IsMeasure mu}
+      (l l' : srep X) (ml : srep_measurable l)
     (ml' : srep_measurable l') (h : forall x, srep_value l x ≤ srep_value l' x)
     : srep_integral mu l ≤ srep_integral mu l'.
   Proof.
-    pose proof (srep_le_on l l' ml ml' ⊤ measurable_top 0 0
+    pose proof (srep_le_on mu l l' ml ml' ⊤ measurable_top 0 0
                   (fun x _ => transport (fun t => t ≤ 0 + srep_value l' x)
                                 (ennreal_plus_zero_l _)^
                                 (transport (fun t => srep_value l x ≤ t)
@@ -211,5 +225,3 @@ Section Integral.
   Qed.
 
 End Integral.
-
-End Classical.

@@ -37,32 +37,28 @@ From Quince.Measure Require Import ExtendedArith SigmaAlgebra MeasurableMap Bore
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance measurable_ennreal.
 
 Section IntegralAE.
 
-  Context {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
-    (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu}.
-
   (** * 1. Markov's inequality in [[0, ∞]] *)
 
-  Definition level_above (f : X -> ennreal) (c : ennreal) : X -> HProp
+  Definition level_above `{ua : Univalence} {X : Type} (f : X -> ennreal) (c : ennreal) : X -> HProp
     := complement (fun x => Build_HProp (f x ≤ c)).
 
-  Example level_above_at (f : X -> ennreal) (c : ennreal) (x : X)
+  Example level_above_at `{ua : Univalence} {X : Type} (f : X -> ennreal) (c : ennreal) (x : X)
     : level_above f c x = Build_HProp (~ (f x ≤ c)) := idpath.
 
-  Lemma measurable_level_above (f : X -> ennreal) `{!IsMeasurableMap f} (t : nonneg_real)
+  Lemma measurable_level_above `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (f : X -> ennreal) `{!IsMeasurableMap f} (t : nonneg_real)
     : is_measurable (level_above f (inl t)).
   Proof. exact (measurable_compl _ (measurable_le_e f (inl t))). Qed.
 
-  Theorem markov_e (f : X -> ennreal) `{!IsMeasurableMap f} (t : nonneg_real)
+  Theorem markov_e `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (mu : (X -> HProp) -> ennreal) (f : X -> ennreal) `{!IsMeasurableMap f} (t : nonneg_real)
     : inl t * mu (level_above f (inl t)) ≤ lintegral mu f.
   Proof.
     pose (A := level_above f (inl t)).
@@ -80,10 +76,13 @@ Section IntegralAE.
 
   (** * 2. A zero integral vanishes almost everywhere *)
 
-  Definition inv_succ (n : nat) : nonneg_real
+  Definition inv_succ `{lem : ExcludedMiddle} `{ua : Univalence} (n : nat) : nonneg_real
     := (/ INR (S n); Rlt_le_incl _ _ (Rinv_pos _ (INR_S_pos n))).
 
-  Theorem ae_zero_of_lintegral (f : X -> ennreal) `{!IsMeasurableMap f}
+  Theorem ae_zero_of_lintegral `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (mu : (X -> HProp) -> ennreal) `{IsMeasure0 : !IsMeasure mu}
+      (f : X -> ennreal) `{!IsMeasurableMap f}
     (z : lintegral mu f = 0)
     : ae mu (fun x => f x = 0).
   Proof.
@@ -91,7 +90,7 @@ Section IntegralAE.
     pose proof (fun n => measurable_level_above f (inv_succ n)) as mU.
     assert (zU : forall n, mu (U n) = 0).
     { intros n. refine (ennreal_mult_pos_zero (inv_succ n) (Rinv_pos _ (INR_S_pos n)) _ _).
-      exact (transport (fun s => _ ≤ s) z (markov_e f (inv_succ n))). }
+      exact (transport (fun s => _ ≤ s) z (markov_e mu f (inv_succ n))). }
     assert (zS : mu (sup U) = 0).
     { apply le_zero_eq. refine (transitivity (emeasure_countable_subadditive mu U mU) _).
       rewrite (esum_eventually_zero _ 0 (fun n _ => zU n)). exact (reflexivity _). }
@@ -114,7 +113,10 @@ Section IntegralAE.
 
   (** * 3. Real integrals of almost everywhere equal functions *)
 
-  Lemma integral_ae_eq (f g : X -> R) (h : ae_eq mu f g) : integral mu f = integral mu g.
+  Lemma integral_ae_eq `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (mu : (X -> HProp) -> ennreal) `{IsMeasure0 : !IsMeasure mu}
+      (f g : X -> R) (h : ae_eq mu f g) : integral mu f = integral mu g.
   Proof.
     unfold integral.
     rewrite (lintegral_ae_eq mu (fun x => of_real (f x)) (fun x => of_real (g x))
@@ -124,7 +126,10 @@ Section IntegralAE.
     reflexivity.
   Qed.
 
-  Lemma integrable_ae_eq (f g : X -> R) `{!IsIntegrable mu f} `{!IsMeasurableMap g}
+  Lemma integrable_ae_eq `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (mu : (X -> HProp) -> ennreal) `{IsMeasure0 : !IsMeasure mu}
+      (f g : X -> R) `{!IsIntegrable mu f} `{!IsMeasurableMap g}
     (h : ae_eq mu f g)
     : IsIntegrable mu g.
   Proof.
@@ -134,28 +139,40 @@ Section IntegralAE.
     apply integrable_finite. exact _.
   Qed.
 
-  Lemma lp_integral_ae_eq (p : R) (f g : X -> R) (h : ae_eq mu f g)
+  Lemma lp_integral_ae_eq `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (mu : (X -> HProp) -> ennreal) `{IsMeasure0 : !IsMeasure mu}
+      (p : R) (f g : X -> R) (h : ae_eq mu f g)
     : lp_integral mu p f = lp_integral mu p g.
   Proof.
-    exact (integral_ae_eq _ _ (ae_mono mu _ _ (fun x e => ap (fun t => power (Rabs t) p) e) h)).
+    exact (integral_ae_eq mu _ _ (ae_mono mu _ _ (fun x e => ap (fun t => power (Rabs t) p) e) h)).
   Qed.
 
-  Lemma lp_norm_ae_eq (p : R) (f g : X -> R) (h : ae_eq mu f g)
+  Lemma lp_norm_ae_eq `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (mu : (X -> HProp) -> ennreal) `{IsMeasure0 : !IsMeasure mu}
+      (p : R) (f g : X -> R) (h : ae_eq mu f g)
     : lp_norm mu p f = lp_norm mu p g.
-  Proof. unfold lp_norm. rewrite (lp_integral_ae_eq p f g h). reflexivity. Qed.
+  Proof. unfold lp_norm. rewrite (lp_integral_ae_eq mu p f g h). reflexivity. Qed.
 
-  Lemma islp_ae_eq (p : R) (hp : 0 < p) (f g : X -> R) `{!IsLp mu p f} `{!IsMeasurableMap g}
+  Lemma islp_ae_eq `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (mu : (X -> HProp) -> ennreal) `{IsMeasure0 : !IsMeasure mu}
+      (p : R) (hp : 0 < p) (f g : X -> R) `{!IsLp mu p f} `{!IsMeasurableMap g}
     (h : ae_eq mu f g)
     : IsLp mu p g.
   Proof.
     split; [exact _ |]. pose proof (measurable_power p hp g).
-    exact (integrable_ae_eq (fun x => power (Rabs (f x)) p) _
+    exact (integrable_ae_eq mu (fun x => power (Rabs (f x)) p) _
              (ae_mono mu _ _ (fun x e => ap (fun t => power (Rabs t) p) e) h)).
   Qed.
 
   (** * 4. A zero [Lᵖ] norm *)
 
-  Theorem ae_zero_of_lp_integral (p : R) (hp : 0 < p) (f : X -> R) `{!IsLp mu p f}
+  Theorem ae_zero_of_lp_integral `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (mu : (X -> HProp) -> ennreal) `{IsMeasure0 : !IsMeasure mu}
+      (p : R) (hp : 0 < p) (f : X -> R) `{!IsLp mu p f}
     (z : lp_integral mu p f = 0)
     : ae_eq mu f (fun _ => 0).
   Proof.
@@ -164,7 +181,7 @@ Section IntegralAE.
     { unfold lp_integral in z.
       rewrite (integral_nonneg_eq mu g (fun x => power_nonneg _ _)) in z.
       rewrite <- (of_real_to_real _ (integrable_pos mu g)), z. exact of_real_zero. }
-    refine (ae_mono mu _ _ _ (ae_zero_of_lintegral _ L)). intros x e.
+    refine (ae_mono mu _ _ _ (ae_zero_of_lintegral mu _ L)). intros x e.
     pose proof (of_real_eq_zero _ (power_nonneg _ _) e) as e'.
     destruct (Rle_lt_dec (Rabs (f x)) 0) as [l | l].
     - exact (Rabs_eq_0 _ (Rle_antisym _ _ l (Rabs_pos _))).
@@ -172,11 +189,14 @@ Section IntegralAE.
       destruct (Rlt_irrefl _ q).
   Qed.
 
-  Corollary ae_zero_of_lp_norm (p : R) (hp : 0 < p) (f : X -> R) `{!IsLp mu p f}
+  Corollary ae_zero_of_lp_norm `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (mu : (X -> HProp) -> ennreal) `{IsMeasure0 : !IsMeasure mu}
+      (p : R) (hp : 0 < p) (f : X -> R) `{!IsLp mu p f}
     (z : lp_norm mu p f = 0)
     : ae_eq mu f (fun _ => 0).
   Proof.
-    apply (ae_zero_of_lp_integral p hp f).
+    apply (ae_zero_of_lp_integral mu p hp f).
     pose proof (lp_integral_nonneg mu p f) as hI.
     destruct (Rle_lt_dec (lp_integral mu p f) 0) as [l | l].
     - exact (Rle_antisym _ _ l hI).
@@ -184,18 +204,24 @@ Section IntegralAE.
       destruct (Rlt_irrefl _ q).
   Qed.
 
-  Corollary lp_norm_of_ae_zero (p : R) (f : X -> R) (h : ae_eq mu f (fun _ => 0))
+  Corollary lp_norm_of_ae_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (mu : (X -> HProp) -> ennreal) `{IsMeasure0 : !IsMeasure mu}
+      (p : R) (f : X -> R) (h : ae_eq mu f (fun _ => 0))
     : lp_norm mu p f = 0.
-  Proof. rewrite (lp_norm_ae_eq p f _ h). exact (lp_norm_zero mu p). Qed.
+  Proof. rewrite (lp_norm_ae_eq mu p f _ h). exact (lp_norm_zero mu p). Qed.
 
   (** A non-negative integrable map of integral [0] vanishes almost
       everywhere: [p = 1] above. *)
-  Corollary ae_zero_of_integral (f : X -> R) `{!IsIntegrable mu f}
+  Corollary ae_zero_of_integral `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (mu : (X -> HProp) -> ennreal) `{IsMeasure0 : !IsMeasure mu}
+      (f : X -> R) `{!IsIntegrable mu f}
     (hf : forall x, 0 ≤ f x) (z : integral mu f = 0)
     : ae_eq mu f (fun _ => 0).
   Proof.
     pose proof (islp_one_of_integrable mu f).
-    apply (ae_zero_of_lp_integral 1 Rlt_0_1 f).
+    apply (ae_zero_of_lp_integral mu 1 Rlt_0_1 f).
     rewrite lp_integral_one.
     assert (e : (fun x => Rabs (f x)) = f)
       by (apply path_forall; intro x; exact (Rabs_pos_eq _ (hf x))).
@@ -203,5 +229,3 @@ Section IntegralAE.
   Qed.
 
 End IntegralAE.
-
-End Classical.

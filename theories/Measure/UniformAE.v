@@ -38,29 +38,30 @@ From Quince.Measure Require Import SigmaAlgebra ExtendedReal Measure AlmostEvery
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section UniformAE.
-  Context {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
-    (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu}.
 
   (** * 1. Uniform convergence almost everywhere *)
 
-  Definition uniform_ae_cv (u : nat -> X -> R) (l : X -> R) : Type
+  Definition uniform_ae_cv `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} (mu : (X -> HProp) -> ennreal)
+      (u : nat -> X -> R) (l : X -> R) : Type
     := forall eps : R, 0 < eps
        -> {N : nat & forall n : nat, (N <= n)%nat -> ae mu (fun x => Rdist (u n x) (l x) < eps)}.
 
-  Lemma uniform_ae_cv_const (l : X -> R) : uniform_ae_cv (fun _ => l) l.
+  Lemma uniform_ae_cv_const `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (mu : (X -> HProp) -> ennreal) `{IsMeasure0 : !IsMeasure mu}
+      (l : X -> R) : uniform_ae_cv mu (fun _ => l) l.
   Proof.
     intros eps he. exists 0%nat. intros n _.
     exact (ae_of_all mu _ (fun x => transport (fun r => r < eps) (Rdist_eq _)^ he)).
   Defined. (* data: the index, which uniform_ae_cv_const_index reduces *)
 
   (** Off the null sets for [ε = 1/(k+1)] and every [n], the sequence converges. *)
-  Lemma uniform_ae_cv_ae (u : nat -> X -> R) (l : X -> R) (h : uniform_ae_cv u l)
+  Lemma uniform_ae_cv_ae `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (mu : (X -> HProp) -> ennreal) `{IsMeasure0 : !IsMeasure mu}
+      (u : nat -> X -> R) (l : X -> R) (h : uniform_ae_cv mu u l)
     : ae mu (fun x => Un_cv (fun n => u n x) (l x)).
   Proof.
     pose (N k := (h (/ INR (S k)) (Rinv_pos _ (INR_S_pos k))).1).
@@ -77,9 +78,11 @@ Section UniformAE.
   (** * 2. Series of squares *)
 
   (** [aₙ²] is the distance between the partial sums to [n + 1] and to [n]. *)
-  Lemma uniform_ae_cv_square (a : nat -> X -> R) (L : X -> R)
-    (h : uniform_ae_cv (fun n x => sum_range (fun k => a k x * a k x) n) L)
-    : uniform_ae_cv (fun n x => a n x * a n x) (fun _ => 0).
+  Lemma uniform_ae_cv_square `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (mu : (X -> HProp) -> ennreal) `{IsMeasure0 : !IsMeasure mu} (a : nat -> X -> R) (L : X -> R)
+    (h : uniform_ae_cv mu (fun n x => sum_range (fun k => a k x * a k x) n) L)
+    : uniform_ae_cv mu (fun n x => a n x * a n x) (fun _ => 0).
   Proof.
     intros eps he. destruct (h (eps / 2) ltac:(linarith)) as [N hN]. exists N. intros n hn.
     refine (ae_mono mu _ _ (fun x v => _) (ae_and mu _ _ (hN n hn) (hN (S n) (leq_succ_r hn)))).
@@ -91,8 +94,11 @@ Section UniformAE.
   Qed.
 
   (** A non-negative [a] with [a² < 1] is at most [1]. *)
-  Lemma uniform_ae_square_le_one (a : nat -> X -> R) (a0 : forall n, ae mu (fun x => 0 ≤ a n x))
-    (h : uniform_ae_cv (fun n x => a n x * a n x) (fun _ => 0))
+  Lemma uniform_ae_square_le_one `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (mu : (X -> HProp) -> ennreal) `{IsMeasure0 : !IsMeasure mu}
+      (a : nat -> X -> R) (a0 : forall n, ae mu (fun x => 0 ≤ a n x))
+    (h : uniform_ae_cv mu (fun n x => a n x * a n x) (fun _ => 0))
     : {N : nat & forall n, (N <= n)%nat -> ae mu (fun x => a n x ≤ 1)}.
   Proof.
     destruct (h 1 Rlt_0_1) as [N hN]. exists N. intros n hn.
@@ -104,16 +110,20 @@ Section UniformAE.
     rewrite e in m. linarith.
   Qed.
 
-  Lemma uniform_ae_sum_square_le_one (a : nat -> X -> R) (a0 : forall n, ae mu (fun x => 0 ≤ a n x))
-    (L : X -> R) (h : uniform_ae_cv (fun n x => sum_range (fun k => a k x * a k x) n) L)
+  Lemma uniform_ae_sum_square_le_one `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (mu : (X -> HProp) -> ennreal) `{IsMeasure0 : !IsMeasure mu}
+      (a : nat -> X -> R) (a0 : forall n, ae mu (fun x => 0 ≤ a n x))
+    (L : X -> R) (h : uniform_ae_cv mu (fun n x => sum_range (fun k => a k x * a k x) n) L)
     : {N : nat & forall n, (N <= n)%nat -> ae mu (fun x => a n x ≤ 1)}.
-  Proof. exact (uniform_ae_square_le_one a a0 (uniform_ae_cv_square a L h)). Qed.
+  Proof. exact (uniform_ae_square_le_one mu a a0 (uniform_ae_cv_square mu a L h)). Qed.
 
   (** * 3. Examples *)
 
   (** A constant sequence converges from the index [0] on. *)
-  Example uniform_ae_cv_const_index (l : X -> R) : (uniform_ae_cv_const l 1 Rlt_0_1).1 = 0%nat.
+  Example uniform_ae_cv_const_index `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (mu : (X -> HProp) -> ennreal) `{IsMeasure0 : !IsMeasure mu}
+      (l : X -> R) : (uniform_ae_cv_const mu l 1 Rlt_0_1).1 = 0%nat.
   Proof. reflexivity. Qed.
 End UniformAE.
-
-End Classical.

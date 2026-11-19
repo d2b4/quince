@@ -49,30 +49,24 @@ From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation In
 From Quince.Numbers Require Import Linarith.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 
 Section CentralLimit.
 
-  Context `{HasTrChoice 0 nat} {X : Type} `{IsSigmaAlgebra X}
-    (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}
-    (f : nat -> X -> R) (hm : forall k, IsMeasurableMap (f k)) (hi : IndependentRVSeq P f)
-    (beta : R)
-    (hint1 : forall k, IsIntegrable (pmeasure P) (f k))
-    (hint2 : forall k, IsIntegrable (pmeasure P) (fun x => f k x * f k x))
-    (hint3 : forall k, IsIntegrable (pmeasure P) (fun x => Rabs (f k x) * (f k x * f k x)))
-    (hmean : forall k, expectation P (f k) = 0)
-    (hvar : forall k, expectation P (fun x => f k x * f k x) = 1)
-    (hbeta : forall k, expectation P (fun x => Rabs (f k x) * (f k x * f k x)) ≤ beta).
-
   (** * 1. The bound *)
 
-  Theorem clt_bound (h h' : R -> R) (hd : forall x, derivable_pt_lim h x (h' x))
+  Theorem clt_bound `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{HasTrChoice0 : !HasTrChoice 0 nat} {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X}
+      (P : (X -> HProp) -> R) `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (f : nat -> X -> R)
+      (hm : forall k, IsMeasurableMap (f k)) (hi : IndependentRVSeq P f) (beta : R)
+      (hint1 : forall k, IsIntegrable (pmeasure P) (f k))
+      (hint2 : forall k, IsIntegrable (pmeasure P) (fun x => f k x * f k x))
+      (hint3 : forall k, IsIntegrable (pmeasure P) (fun x => Rabs (f k x) * (f k x * f k x)))
+      (hmean : forall k, expectation P (f k) = 0)
+      (hvar : forall k, expectation P (fun x => f k x * f k x) = 1)
+      (hbeta : forall k, expectation P (fun x => Rabs (f k x) * (f k x * f k x)) ≤ beta)
+      (h h' : R -> R) (hd : forall x, derivable_pt_lim h x (h' x))
     (Hb Hd : R) (hb : forall x, Rabs (h x) ≤ Hb) (hb1 : forall x, Rabs (h' x) ≤ Hd)
     (c : R) (hN : is_expectation (normal_density 0 1 Rlt_0_1) h c) (n : nat) (hn : (0 < n)%nat)
     : Rabs (expectation P (fun x => h (normalized_sum f n x)) - c)
@@ -91,7 +85,17 @@ Section CentralLimit.
   (** * 2. The limit *)
 
   (** So [E h (W)] tends to [c]. *)
-  Corollary central_limit (h h' : R -> R) (hd : forall x, derivable_pt_lim h x (h' x))
+  Corollary central_limit `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{HasTrChoice0 : !HasTrChoice 0 nat} {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X}
+      (P : (X -> HProp) -> R) `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (f : nat -> X -> R)
+      (hm : forall k, IsMeasurableMap (f k)) (hi : IndependentRVSeq P f) (beta : R)
+      (hint1 : forall k, IsIntegrable (pmeasure P) (f k))
+      (hint2 : forall k, IsIntegrable (pmeasure P) (fun x => f k x * f k x))
+      (hint3 : forall k, IsIntegrable (pmeasure P) (fun x => Rabs (f k x) * (f k x * f k x)))
+      (hmean : forall k, expectation P (f k) = 0)
+      (hvar : forall k, expectation P (fun x => f k x * f k x) = 1)
+      (hbeta : forall k, expectation P (fun x => Rabs (f k x) * (f k x * f k x)) ≤ beta)
+      (h h' : R -> R) (hd : forall x, derivable_pt_lim h x (h' x))
     (Hb Hd : R) (hb : forall x, Rabs (h x) ≤ Hb) (hb1 : forall x, Rabs (h' x) ≤ Hd)
     (c : R) (hN : is_expectation (normal_density 0 1 Rlt_0_1) h c)
     : Un_cv (fun m => expectation P (fun x => h (normalized_sum f (S m) x))) c.
@@ -104,7 +108,7 @@ Section CentralLimit.
     assert (hn : forall m, (0 < S m)%nat) by (intro m; exact _).
     assert (bd : forall m, Rabs (expectation P (fun x => h (normalized_sum f (S m) x)) - c)
                            ≤ K * sqrt (/ INR (S m))).
-    { intro m. refine (Rle_trans _ _ _ (clt_bound h h' hd Hb Hd hb hb1 c hN (S m) (hn m)) _).
+    { intro m. refine (Rle_trans _ _ _ (clt_bound P f hm hi beta hint1 hint2 hint3 hmean hvar hbeta h h' hd Hb Hd hb hb1 c hN (S m) (hn m)) _).
       pose proof (INR_S_pos m) as p. pose proof (sqrt_lt_pos _ p) as q.
       pose proof (sqrt_sqrt _ (Rlt_le_incl _ _ p)) as r.
       set (t := sqrt (INR (S m))) in *.
@@ -122,5 +126,3 @@ Section CentralLimit.
   Qed.
 
 End CentralLimit.
-
-End Classical.

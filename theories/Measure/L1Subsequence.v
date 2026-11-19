@@ -27,20 +27,13 @@ From Quince.Measure Require Import SigmaAlgebra ExtendedReal Measure Integrable 
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section L1Subsequence.
-
-  Context {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
-    (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu}.
 
   (** * 1. The subsequence *)
 
   (** The least index past [m] where a sequence tending to [0] is below [2⁻ᵏ]. *)
-  Definition null_index (u : nat -> R) (hc : Un_cv u 0) (k m : nat)
+  Definition null_index `{lem : ExcludedMiddle} `{ua : Univalence}
+      (u : nat -> R) (hc : Un_cv u 0) (k m : nat)
     : {N : nat & prod (m <= N)%nat (u N < pow (1 / 2) k)}.
   Proof.
     refine (minimal_n _ (fun N => LEM _ _) _).
@@ -54,11 +47,15 @@ Section L1Subsequence.
     exact (Rle_lt_trans _ _ _ (Rle_abs _) q).
   Defined. (* data: the index found by the search *)
 
-  Example null_index_bound (u : nat -> R) (hc : Un_cv u 0) (k m : nat)
+  Example null_index_bound `{lem : ExcludedMiddle} `{ua : Univalence}
+      (u : nat -> R) (hc : Un_cv u 0) (k m : nat)
     : u (null_index u hc k m).1 < pow (1 / 2) k
     := snd (null_index u hc k m).2.
 
-  Theorem ae_subseq_of_l1_cv (F : nat -> X -> R) `{forall n, IsIntegrable mu (F n)}
+  Theorem ae_subseq_of_l1_cv `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (mu : (X -> HProp) -> ennreal) `{IsMeasure0 : !IsMeasure mu}
+      (F : nat -> X -> R) `{forall n, IsIntegrable mu (F n)}
     (G : X -> R) `{!IsIntegrable mu G}
     (hc : Un_cv (fun n => integral mu (fun x => Rabs (F n x - G x))) 0)
     : {phi : nat -> nat & prod (increasing_index phi)
@@ -103,5 +100,3 @@ Section L1Subsequence.
   Qed.
 
 End L1Subsequence.
-
-End Classical.

@@ -37,28 +37,18 @@ From Quince.Differential Require Import Atlas BumpCover SmoothInv LocalSum BumpS
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section Partition.
-
-  Context `{PropResizing} {M : Type} `{IsTopology M}
-    {n : nat} {I : Type}
-    (Uc : I -> M -> HProp) (phi : I -> M -> fvec (R := R) n) (psi : I -> fvec (R := R) n -> M)
-    (Vc : I -> fvec (R := R) n -> HProp) `{A : !IsSmoothAtlas Uc phi psi Vc}.
 
   (** * 1. Locally finite with sum one *)
 
   (** Near each point, the terms from [N] on vanish and the first [N]
       sum to [1]. *)
-  Definition IsLocallySumOne (rho : nat -> M -> R) : Type
+  Definition IsLocallySumOne {M : Type} {H0 : Open M} (rho : nat -> M -> R) : Type
     := forall x, merely {O : M -> HProp & {N : nat & (is_open O * O x
          * (forall m y, O y -> (N <= m)%nat -> rho m y = 0)
          * (forall y, O y -> sum_range (fun m => rho m y) N = 1))%type}}.
 
-  Example islocallysumone_first
+  Example islocallysumone_first `{ua : Univalence} {M : Type} {H0 : Open M} `{H1 : !IsTopology M}
     : IsLocallySumOne (fun k _ => match k with O => 1 | S _ => 0 end).
   Proof.
     intro x. refine (tr (⊤; (1%nat; (open_top, tt, _, fun _ _ => _)))).
@@ -68,33 +58,44 @@ Section Partition.
 
   (** * 2. From functions whose positive sets cover [M] *)
 
-  Context (f : nat -> M -> R) (hf : forall k, IsSmoothFunction psi Vc (f k))
-    (hf0 : forall k z, 0 ≤ f k z) (cov : forall x, merely {k : nat & 0 < f k x}).
-
-  Definition partition_fun (hlf : IsLocallyFinite (michor_g f)) (k : nat) (z : M) : R
+  Definition partition_fun `{lem : ExcludedMiddle} `{ua : Univalence}
+      {M : Type} {H0 : Open M} (f : nat -> M -> R)
+      (hlf : IsLocallyFinite (michor_g f)) (k : nat) (z : M) : R
     := michor_g f k z / lf_sum (michor_g f) hlf z.
 
-  Lemma partition_fun_smooth (hlf : IsLocallyFinite (michor_g f)) (k : nat)
-    : IsSmoothFunction psi Vc (partition_fun hlf k).
+  Lemma partition_fun_smooth `{lem : ExcludedMiddle} `{ua : Univalence}
+      {M : Type} {H0 : Open M} {n : nat} {I : Type} (Uc : I -> M -> HProp)
+      (phi : I -> M -> fvec (R := R) n) (psi : I -> fvec (R := R) n -> M)
+      (Vc : I -> fvec (R := R) n -> HProp) `{A : !IsSmoothAtlas Uc phi psi Vc} (f : nat -> M -> R)
+      (hf : forall k, IsSmoothFunction psi Vc (f k)) (hf0 : forall k z, 0 ≤ f k z)
+      (cov : forall x, merely {k : nat & 0 < f k x}) (hlf : IsLocallyFinite (michor_g f)) (k : nat)
+    : IsSmoothFunction psi Vc (partition_fun f hlf k).
   Proof.
     exact (issmoothfunction_div Uc phi psi Vc _ _ (michor_g_smooth Uc phi psi Vc f hf k)
              (issmoothfunction_lf_sum Uc phi psi Vc _ hlf (michor_g_smooth Uc phi psi Vc f hf))
              (michor_sum_pos f hf0 cov hlf)).
   Qed.
 
-  Lemma partition_fun_nonneg (hlf : IsLocallyFinite (michor_g f)) (k : nat) (z : M)
-    : 0 ≤ partition_fun hlf k z.
+  Lemma partition_fun_nonneg `{lem : ExcludedMiddle} `{ua : Univalence}
+      {M : Type} {H0 : Open M} (f : nat -> M -> R) (hf0 : forall k z, 0 ≤ f k z)
+      (cov : forall x, merely {k : nat & 0 < f k x})
+      (hlf : IsLocallyFinite (michor_g f)) (k : nat) (z : M)
+    : 0 ≤ (partition_fun f) hlf k z.
   Proof.
     exact (Rmult_le_pos _ _ (michor_g_nonneg f k z)
              (Rlt_le_incl _ _ (Rinv_pos _ (michor_sum_pos f hf0 cov hlf z)))).
   Qed.
 
-  Lemma partition_fun_off (hlf : IsLocallyFinite (michor_g f)) (k : nat) (z : M) (h : f k z ≤ 0)
-    : partition_fun hlf k z = 0.
+  Lemma partition_fun_off `{lem : ExcludedMiddle} `{ua : Univalence}
+      {M : Type} {H0 : Open M} (f : nat -> M -> R)
+      (hlf : IsLocallyFinite (michor_g f)) (k : nat) (z : M) (h : f k z ≤ 0)
+    : partition_fun f hlf k z = 0.
   Proof. unfold partition_fun. rewrite (michor_g_off f k z h). cring_paths. Qed.
 
-  Theorem partition_fun_sum (hlf : IsLocallyFinite (michor_g f))
-    : IsLocallySumOne (partition_fun hlf).
+  Theorem partition_fun_sum `{lem : ExcludedMiddle} `{ua : Univalence}
+      {M : Type} {H0 : Open M} (f : nat -> M -> R) (hf0 : forall k z, 0 ≤ f k z)
+      (cov : forall x, merely {k : nat & 0 < f k x}) (hlf : IsLocallyFinite (michor_g f))
+    : IsLocallySumOne (partition_fun f hlf).
   Proof.
     intro x. pose proof (hlf x) as h. strip_truncations. destruct h as [O [N [[oO ox] hz]]].
     refine (tr (O; (N; (oO, ox, _, _)))).
@@ -109,7 +110,7 @@ Section Partition.
 End Partition.
 
 (** From [1, 0, 0, ...], the partition is [1, 0, 0, ...]. *)
-Example partition_fun_first `{PropResizing} {M : Type}
+Example partition_fun_first `{lem : ExcludedMiddle} `{ua : Univalence} `{PropResizing} {M : Type}
   `{IsTopology M} (hlf : IsLocallyFinite (michor_g (fun k (_ : M) => match k with O => 1 | S _ => 0 end)))
   (z : M) : partition_fun (fun k _ => match k with O => 1 | S _ => 0 end) hlf 0 z = 1.
 Proof.
@@ -128,12 +129,12 @@ Qed.
 
 Section Subordinate.
 
-  Context `{PropResizing} {M : Type} `{IsTopology M}
-    `{!IsHausdorff M} {n : nat} {I : Type}
-    (Uc : I -> M -> HProp) (phi : I -> M -> fvec (R := R) n) (psi : I -> fvec (R := R) n -> M)
-    (Vc : I -> fvec (R := R) n -> HProp) `{A : !IsSmoothAtlas Uc phi psi Vc}.
-
-  Theorem smooth_partition_of_unity `{HasTrChoice 0 nat} `{!IsSecondCountable M}
+  Theorem smooth_partition_of_unity `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : !PropResizing} {M : Type} {H0 : Open M} `{H1 : !IsTopology M}
+      `{IsHausdorff0 : !IsHausdorff M} {n : nat} {I : Type} (Uc : I -> M -> HProp)
+      (phi : I -> M -> fvec (R := R) n) (psi : I -> fvec (R := R) n -> M)
+      (Vc : I -> fvec (R := R) n -> HProp) `{A : !IsSmoothAtlas Uc phi psi Vc}
+      `{HasTrChoice 0 nat} `{!IsSecondCountable M}
     {J : Type} `{IsHSet J} (W : J -> M -> HProp) (oW : forall j, is_open (W j))
     (cW : forall x, merely {j : J & W j x})
     : merely {rho : nat -> M -> R
@@ -169,5 +170,3 @@ Section Subordinate.
   Qed.
 
 End Subordinate.
-
-End Classical.

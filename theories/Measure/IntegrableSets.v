@@ -37,21 +37,14 @@ From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 
 Section IntegrableSets.
 
-  Context {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
-    (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu}.
-
   (** * 1. Integrals over a set *)
 
-  Lemma abs_mult_rind_le (y : R) (A : X -> HProp) (x : X) : Rabs (y * rind A x) ≤ Rabs y.
+  Lemma abs_mult_rind_le `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} (y : R) (A : X -> HProp) (x : X) : Rabs (y * rind A x) ≤ Rabs y.
   Proof.
     rewrite Rabs_mult, (Rabs_pos_eq _ (rind_nonneg A x)). destruct (LEM (A x) _) as [a | n].
     - rewrite (rind_in A x a). assert (e : Rabs y * 1 = Rabs y) by cring_paths. rewrite e.
@@ -60,19 +53,24 @@ Section IntegrableSets.
       exact (Rabs_pos _).
   Qed.
 
-  Lemma integrable_mult_rind (f : X -> R) `{!IsIntegrable mu f} (A : X -> HProp)
+  Lemma integrable_mult_rind `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (mu : (X -> HProp) -> ennreal) (f : X -> R) `{!IsIntegrable mu f} (A : X -> HProp)
     (mA : is_measurable A) : IsIntegrable mu (fun x => f x * rind A x).
   Proof.
     pose proof (measurable_rind A mA).
     exact (integrable_dominated mu _ f (fun x => abs_mult_rind_le (f x) A x)).
   Qed.
 
-  Lemma set_integral_dist (f g : X -> R) `{!IsIntegrable mu f} `{!IsIntegrable mu g}
+  Lemma set_integral_dist `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (mu : (X -> HProp) -> ennreal) `{IsMeasure0 : !IsMeasure mu}
+      (f g : X -> R) `{!IsIntegrable mu f} `{!IsIntegrable mu g}
     (A : X -> HProp) (mA : is_measurable A)
     : Rabs (integral mu (fun x => f x * rind A x) - integral mu (fun x => g x * rind A x))
       ≤ integral mu (fun x => Rabs (f x - g x)).
   Proof.
-    pose proof (integrable_mult_rind f A mA). pose proof (integrable_mult_rind g A mA).
+    pose proof (integrable_mult_rind mu f A mA). pose proof (integrable_mult_rind mu g A mA).
     rewrite <- (integral_minus mu (fun x => f x * rind A x) (fun x => g x * rind A x)).
     refine (Rle_trans _ _ _ (integral_abs_le mu _) _).
     apply integral_mono; [exact _ | exact _ | exact _ |]. intros x.
@@ -80,7 +78,10 @@ Section IntegrableSets.
     rewrite e. exact (abs_mult_rind_le _ A x).
   Qed.
 
-  Theorem set_integral_cv (u : nat -> X -> R) `{hu : forall n, IsIntegrable mu (u n)}
+  Theorem set_integral_cv `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (mu : (X -> HProp) -> ennreal) `{IsMeasure0 : !IsMeasure mu}
+      (u : nat -> X -> R) `{hu : forall n, IsIntegrable mu (u n)}
     (f : X -> R) `{!IsIntegrable mu f}
     (c : Un_cv (fun n => integral mu (fun x => Rabs (u n x - f x))) 0)
     (A : X -> HProp) (mA : is_measurable A)
@@ -88,20 +89,22 @@ Section IntegrableSets.
   Proof.
     intros eps he. pose proof (c eps he) as t. strip_truncations. destruct t as [N hN].
     refine (tr (N; fun n hn => _)). pose proof (hN n hn) as q. unfold Rdist in q |- *.
-    pose proof (set_integral_dist (u n) f A mA) as d.
+    pose proof (set_integral_dist mu (u n) f A mA) as d.
     pose proof (Rle_abs (integral mu (fun x => Rabs (u n x - f x)) - 0)). linarith.
   Qed.
 
   (** * 2. Functions determined by their integrals over the sets of [G] *)
 
-  Context (G : (X -> HProp) -> Type) (sG : @IsSigmaAlgebra X G) (sub : forall U, G U -> is_measurable U).
-
-  Theorem ae_nonneg_of_sets (h : X -> R) `{!IsIntegrable mu h} (mh : @IsMeasurableMap X R G _ h)
+  Theorem ae_nonneg_of_sets `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (mu : (X -> HProp) -> ennreal) `{IsMeasure0 : !IsMeasure mu} (G : (X -> HProp) -> Type)
+      (sG : @IsSigmaAlgebra X G) (sub : forall U, G U -> is_measurable U)
+      (h : X -> R) `{!IsIntegrable mu h} (mh : @IsMeasurableMap X R G _ h)
     (p : forall A (gA : G A), 0 ≤ integral mu (fun x => h x * rind A x))
     : ae mu (fun x => 0 ≤ h x).
   Proof.
     pose (A := level_lt h 0). pose (gA := @measurable_real_lt _ _ X G sG h mh 0 : G A).
-    pose proof (p A gA) as q. pose proof (integrable_mult_rind h A (sub A gA)).
+    pose proof (p A gA) as q. pose proof (integrable_mult_rind mu h A (sub A gA)).
     pose (k := fun x => - (h x * rind A x)).
     assert (nn : forall x, 0 ≤ k x).
     { intros x. unfold k. destruct (LEM (A x) _) as [a | n].
@@ -120,7 +123,11 @@ Section IntegrableSets.
     assert (r : - h x ≤ 0) by (rewrite e; exact (Rle_refl 0)). linarith.
   Qed.
 
-  Theorem ae_eq_of_sets (h k : X -> R) `{!IsIntegrable mu h} `{!IsIntegrable mu k}
+  Theorem ae_eq_of_sets `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (mu : (X -> HProp) -> ennreal) `{IsMeasure0 : !IsMeasure mu} (G : (X -> HProp) -> Type)
+      (sG : @IsSigmaAlgebra X G) (sub : forall U, G U -> is_measurable U)
+      (h k : X -> R) `{!IsIntegrable mu h} `{!IsIntegrable mu k}
     (mh : @IsMeasurableMap X R G _ h) (mk : @IsMeasurableMap X R G _ k)
     (p : forall A (gA : G A), integral mu (fun x => h x * rind A x) = integral mu (fun x => k x * rind A x))
     : ae_eq mu h k.
@@ -131,11 +138,11 @@ Section IntegrableSets.
             integral mu (fun x => a x * rind A x) = integral mu (fun x => b x * rind A x))
       -> ae mu (fun x => 0 ≤ a x - b x)).
     { intros a b ia ib ma mb q.
-      refine (ae_nonneg_of_sets (fun x => a x - b x)
+      refine (ae_nonneg_of_sets mu G sG sub (fun x => a x - b x)
                 (measurable_real_plus (H := G) a (fun x => - b x)
                    (IsMeasurableMap1 := measurable_real_opp (H := G) b)) _).
-      intros A gA. pose proof (integrable_mult_rind a A (sub A gA)).
-      pose proof (integrable_mult_rind b A (sub A gA)).
+      intros A gA. pose proof (integrable_mult_rind mu a A (sub A gA)).
+      pose proof (integrable_mult_rind mu b A (sub A gA)).
       rewrite (path_forall _ _ (fun x => (ltac:(cring_paths)
                  : (a x - b x) * rind A x = a x * rind A x - b x * rind A x))).
       rewrite (integral_minus mu (fun x => a x * rind A x) (fun x => b x * rind A x)), (q A gA).
@@ -145,5 +152,3 @@ Section IntegrableSets.
   Qed.
 
 End IntegrableSets.
-
-End Classical.

@@ -36,49 +36,58 @@ From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 
 Section LinfIntegrable.
 
-  Context {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
-    (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu}.
-
   (** * 1. Closure *)
 
-  Lemma islinf_of_bound (f : X -> R) `{!IsMeasurableMap f} (t : R) (ht : 0 ≤ t)
+  Lemma islinf_of_bound `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (mu : (X -> HProp) -> ennreal) `{IsMeasure0 : !IsMeasure mu}
+      (f : X -> R) `{!IsMeasurableMap f} (t : R) (ht : 0 ≤ t)
     (a : ae mu (fun x => Rabs (f x) ≤ t))
     : IsLinf mu f.
   Proof. split; [exact _ |]. exact (tr (t; ess_bound_of_ae mu f t ht a)). Qed.
 
-  Global Instance islinf_zero : IsLinf mu (fun _ : X => 0).
+  Global Instance islinf_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (mu : (X -> HProp) -> ennreal) `{IsMeasure0 : !IsMeasure mu} : IsLinf mu (fun _ : X => 0).
   Proof.
-    refine (islinf_of_bound _ 0 (Rle_refl 0) (ae_of_all mu _ _)). intros x.
+    refine (islinf_of_bound mu _ 0 (Rle_refl 0) (ae_of_all mu _ _)). intros x.
     rewrite Rabs_R0. exact (Rle_refl 0).
   Qed.
 
-  Example islinf_zero_norm : linf_norm mu (fun _ : X => 0) = 0.
+  Example islinf_zero_norm `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (mu : (X -> HProp) -> ennreal) `{IsMeasure0 : !IsMeasure mu}
+      : linf_norm mu (fun _ : X => 0) = 0.
   Proof. exact (linf_norm_of_ae_zero mu _ (ae_eq_refl mu _)). Qed.
 
-  Global Instance islinf_opp (f : X -> R) `{!IsLinf mu f} : IsLinf mu (fun x => - f x).
+  Global Instance islinf_opp `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (mu : (X -> HProp) -> ennreal) `{IsMeasure0 : !IsMeasure mu}
+      (f : X -> R) `{!IsLinf mu f} : IsLinf mu (fun x => - f x).
   Proof.
     split; [exact _ |]. refine (Trunc_functor _ _ (linf_bounded mu (f := f))).
     intros [t b]. exists t. refine (ess_bound_of_ae mu _ t (fst b) (ae_mono mu _ _ _ (ae_of_ess_bound mu f t b))).
     intros x l. rewrite Rabs_Ropp. exact l.
   Qed.
 
-  Global Instance islinf_abs (f : X -> R) `{!IsLinf mu f} : IsLinf mu (fun x => Rabs (f x)).
+  Global Instance islinf_abs `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (mu : (X -> HProp) -> ennreal) `{IsMeasure0 : !IsMeasure mu}
+      (f : X -> R) `{!IsLinf mu f} : IsLinf mu (fun x => Rabs (f x)).
   Proof.
     split; [exact _ |]. refine (Trunc_functor _ _ (linf_bounded mu (f := f))).
     intros [t b]. exists t. refine (ess_bound_of_ae mu _ t (fst b) (ae_mono mu _ _ _ (ae_of_ess_bound mu f t b))).
     intros x l. rewrite Rabs_Rabsolu. exact l.
   Qed.
 
-  Global Instance islinf_scal (c : R) (f : X -> R) `{!IsLinf mu f} : IsLinf mu (fun x => c * f x).
+  Global Instance islinf_scal `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (mu : (X -> HProp) -> ennreal) `{IsMeasure0 : !IsMeasure mu}
+      (c : R) (f : X -> R) `{!IsLinf mu f} : IsLinf mu (fun x => c * f x).
   Proof.
     split; [exact _ |]. refine (Trunc_functor _ _ (linf_bounded mu (f := f))).
     intros [t b]. exists (Rabs c * t).
@@ -87,7 +96,10 @@ Section LinfIntegrable.
     intros x l. rewrite Rabs_mult. exact (Rmult_le_compat_l _ _ _ (Rabs_pos c) l).
   Qed.
 
-  Global Instance islinf_plus (f g : X -> R) `{!IsLinf mu f} `{!IsLinf mu g}
+  Global Instance islinf_plus `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (mu : (X -> HProp) -> ennreal) `{IsMeasure0 : !IsMeasure mu}
+      (f g : X -> R) `{!IsLinf mu f} `{!IsLinf mu g}
     : IsLinf mu (fun x => f x + g x).
   Proof.
     split; [exact _ |].
@@ -101,13 +113,18 @@ Section LinfIntegrable.
     intros x [l1 l2]. pose proof (Rabs_triang (f x) (g x)). linarith.
   Qed.
 
-  Global Instance islinf_minus (f g : X -> R) `{!IsLinf mu f} `{!IsLinf mu g}
+  Global Instance islinf_minus `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (mu : (X -> HProp) -> ennreal) `{IsMeasure0 : !IsMeasure mu}
+      (f g : X -> R) `{!IsLinf mu f} `{!IsLinf mu g}
     : IsLinf mu (fun x => f x - g x)
-    := islinf_plus f (fun x => - g x).
+    := islinf_plus mu f (fun x => - g x).
 
   (** * 2. The norm *)
 
-  Lemma linf_norm_opp (f : X -> R) `{!IsLinf mu f}
+  Lemma linf_norm_opp `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (mu : (X -> HProp) -> ennreal) `{IsMeasure0 : !IsMeasure mu} (f : X -> R) `{!IsLinf mu f}
     : linf_norm mu (fun x => - f x) = linf_norm mu f.
   Proof.
     apply Rle_antisym.
@@ -118,7 +135,9 @@ Section LinfIntegrable.
       intros x l. rewrite Rabs_Ropp in l. exact l.
   Qed.
 
-  Lemma linf_norm_abs (f : X -> R) `{!IsLinf mu f}
+  Lemma linf_norm_abs `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (mu : (X -> HProp) -> ennreal) `{IsMeasure0 : !IsMeasure mu} (f : X -> R) `{!IsLinf mu f}
     : linf_norm mu (fun x => Rabs (f x)) = linf_norm mu f.
   Proof.
     apply Rle_antisym.
@@ -129,7 +148,10 @@ Section LinfIntegrable.
       intros x l. rewrite Rabs_Rabsolu in l. exact l.
   Qed.
 
-  Theorem linf_norm_plus (f g : X -> R) `{!IsLinf mu f} `{!IsLinf mu g}
+  Theorem linf_norm_plus `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (mu : (X -> HProp) -> ennreal) `{IsMeasure0 : !IsMeasure mu}
+      (f g : X -> R) `{!IsLinf mu f} `{!IsLinf mu g}
     : linf_norm mu (fun x => f x + g x) ≤ linf_norm mu f + linf_norm mu g.
   Proof.
     pose proof (linf_norm_nonneg mu f). pose proof (linf_norm_nonneg mu g).
@@ -139,7 +161,10 @@ Section LinfIntegrable.
     intros x [l1 l2]. pose proof (Rabs_triang (f x) (g x)). linarith.
   Qed.
 
-  Theorem linf_norm_scal (c : R) (f : X -> R) `{!IsLinf mu f}
+  Theorem linf_norm_scal `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (mu : (X -> HProp) -> ennreal) `{IsMeasure0 : !IsMeasure mu}
+      (c : R) (f : X -> R) `{!IsLinf mu f}
     : linf_norm mu (fun x => c * f x) = Rabs c * linf_norm mu f.
   Proof.
     pose proof (linf_norm_nonneg mu f) as hf. pose proof (Rabs_pos c) as hc.
@@ -165,5 +190,3 @@ Section LinfIntegrable.
   Qed.
 
 End LinfIntegrable.
-
-End Classical.

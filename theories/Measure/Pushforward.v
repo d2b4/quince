@@ -24,11 +24,6 @@ From Quince.Measure Require Import SigmaAlgebra MeasurableMap FiniteMeasure.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The image measure *)
 
 Definition pushforward {X Y : Type} (f : X -> Y) (mu : (X -> HProp) -> R) : (Y -> HProp) -> R
@@ -39,24 +34,25 @@ Example pushforward_at {X Y : Type} (f : X -> Y) (mu : (X -> HProp) -> R) (V : Y
 
 Section Image.
 
-  Context {X Y : Type} `{Measurable X, Measurable Y} (f : X -> Y) `{!IsMeasurableMap f}
-    (mu : (X -> HProp) -> R) `{!IsFiniteMeasure mu}.
-
-  Lemma disjoint_preimage (V : nat -> Y -> HProp) (d : Disjoint V)
+  Lemma disjoint_preimage {X Y : Type} (f : X -> Y) (V : nat -> Y -> HProp) (d : Disjoint V)
     : Disjoint (fun n => preimage f (V n)).
   Proof. intros m n x u v. exact (d m n (f x) u v). Qed.
 
-  Global Instance isfinitemeasure_pushforward : IsFiniteMeasure (pushforward f mu).
+  Global Instance isfinitemeasure_pushforward `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X Y : Type} `{H : Measurable X} `{H0 : Measurable Y} (f : X -> Y)
+      `{IsMeasurableMap0 : !IsMeasurableMap f} (mu : (X -> HProp) -> R)
+      `{IsFiniteMeasure0 : !IsFiniteMeasure mu} : IsFiniteMeasure (pushforward f mu).
   Proof.
     snapply Build_IsFiniteMeasure.
     - intros V mV. exact (measure_nonneg (mu := mu) _ (measurable_preimage (f := f) V mV)).
     - exact (measure_bot (mu := mu)).
     - intros V mV dV.
       exact (measure_sigma_additive (mu := mu) (fun n => preimage f (V n))
-               (fun n => measurable_preimage (f := f) (V n) (mV n)) (disjoint_preimage V dV)).
+               (fun n => measurable_preimage (f := f) (V n) (mV n)) (disjoint_preimage f V dV)).
   Qed.
 
-  Lemma pushforward_top : pushforward f mu ⊤ = mu ⊤.
+  Lemma pushforward_top
+      {X Y : Type} (f : X -> Y) (mu : (X -> HProp) -> R) : pushforward f mu ⊤ = mu ⊤.
   Proof. reflexivity. Qed.
 
 End Image.
@@ -68,5 +64,3 @@ Example pushforward_idmap {X : Type} (mu : (X -> HProp) -> R)
 
 Example pushforward_compose {X Y Z : Type} (f : X -> Y) (g : Y -> Z) (mu : (X -> HProp) -> R)
   : pushforward (g o f) mu = pushforward g (pushforward f mu) := idpath.
-
-End Classical.

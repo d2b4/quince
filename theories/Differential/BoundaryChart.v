@@ -32,11 +32,6 @@ From Quince.Differential Require Import Chart VecInsert VecPrepend
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Dropping and prepending a coordinate *)
 
 Definition fdrop {k : nat} (x : fvec (R := R) k.+1) : fvec (R := R) k
@@ -65,24 +60,26 @@ Section Surgery.
     : fprepend 0 (fdrop x) = x.
   Proof. rewrite <- h. exact (fprepend_fdrop x). Qed.
 
-  Lemma dot_self_split {k : nat} (x : fvec (R := R) k.+1)
+  Lemma dot_self_split `{ua : Univalence} {k : nat} (x : fvec (R := R) k.+1)
     : dot x x = x fin_zero * x fin_zero + dot (fdrop x) (fdrop x).
   Proof. exact (sum_fin_first k (fun i => x i * x i)). Qed.
 
-  Lemma dot_fdrop_le {k : nat} (x : fvec (R := R) k.+1) : dot (fdrop x) (fdrop x) ≤ dot x x.
+  Lemma dot_fdrop_le `{lem : ExcludedMiddle} `{ua : Univalence}
+      {k : nat} (x : fvec (R := R) k.+1) : dot (fdrop x) (fdrop x) ≤ dot x x.
   Proof.
     rewrite (dot_self_split x).
     pose proof (Rle_0_sqr (x fin_zero)) as h. linarith.
   Qed.
 
-  Lemma dot_prepend_zero {k : nat} (t : fvec (R := R) k)
+  Lemma dot_prepend_zero `{ua : Univalence} {k : nat} (t : fvec (R := R) k)
     : dot (fprepend 0 t) (fprepend 0 t) = dot t t.
   Proof.
     rewrite (dot_self_split (fprepend 0 t)), (fprepend_zero (0 : R) t), (fdrop_prepend 0 t).
     cring_paths.
   Qed.
 
-  Lemma isopenvec_fdrop {k : nat} (W : fvec (R := R) k -> HProp) (oW : IsOpenVec W)
+  Lemma isopenvec_fdrop `{lem : ExcludedMiddle} `{ua : Univalence}
+      {k : nat} (W : fvec (R := R) k -> HProp) (oW : IsOpenVec W)
     : IsOpenVec (fun x : fvec (R := R) k.+1 => W (fdrop x)).
   Proof.
     intros x wx. pose proof (oW _ wx) as h. strip_truncations. destruct h as [r [pr h]].
@@ -91,7 +88,8 @@ Section Surgery.
   Qed.
 
   (** The slice of an open subset of the half-space is open. *)
-  Lemma isopenhalf_slice {k : nat} (A : fvec (R := R) k.+1 -> HProp) (oA : IsOpenHalf A)
+  Lemma isopenhalf_slice `{ua : Univalence}
+      {k : nat} (A : fvec (R := R) k.+1 -> HProp) (oA : IsOpenHalf A)
     : IsOpenVec (fun t : fvec (R := R) k => A (fprepend 0 t)).
   Proof.
     intros t at'. pose proof (snd oA _ at') as h. strip_truncations. destruct h as [r [pr h]].
@@ -103,7 +101,8 @@ Section Surgery.
       rewrite (fprepend_zero (0 : R) (t + v)). exact (Rle_refl 0).
   Qed.
 
-  Lemma isopenvec_slice {k : nat} (W : fvec (R := R) k.+1 -> HProp) (oW : IsOpenVec W)
+  Lemma isopenvec_slice `{ua : Univalence}
+      {k : nat} (W : fvec (R := R) k.+1 -> HProp) (oW : IsOpenVec W)
     : IsOpenVec (fun t : fvec (R := R) k => W (fprepend 0 t)).
   Proof.
     intros t wt. pose proof (oW _ wt) as h. strip_truncations. destruct h as [r [pr h]].
@@ -118,38 +117,53 @@ End Surgery.
 
 Section Chart.
 
-  Context `{Funext} {M : Type} `{Open M} {n : nat} {I : Type}
-    (Uc : I -> M -> HProp) (phi : I -> M -> fvec (R := R) n.+1)
-    (psi : I -> fvec (R := R) n.+1 -> M) (Vc : I -> fvec (R := R) n.+1 -> HProp)
-    `{!IsHalfAtlas Uc phi psi Vc}.
-
   (** The boundary with the subspace topology. *)
-  Definition boundary_space : Type := {x : M & boundary_point Uc phi x}.
+  Definition boundary_space
+      {M : Type} {n : nat} {I : Type} (Uc : I -> M -> HProp) (phi : I -> M -> fvec (R := R) n.+1)
+      : Type := {x : M & boundary_point Uc phi x}.
 
-  Global Instance open_boundary_space : Open boundary_space
+  Global Instance open_boundary_space
+      {M : Type} `{H0 : Open M} {n : nat} {I : Type} (Uc : I -> M -> HProp)
+      (phi : I -> M -> fvec (R := R) n.+1) : Open (boundary_space Uc phi)
     := open_sub (boundary_point Uc phi).
 
   (** A chart with a boundary point in its domain. *)
-  Definition boundary_index : Type := {i : I & {p : boundary_space & Uc i p.1}}.
+  Definition boundary_index
+      {M : Type} {n : nat} {I : Type} (Uc : I -> M -> HProp) (phi : I -> M -> fvec (R := R) n.+1)
+      : Type := {i : I & {p : boundary_space Uc phi & Uc i p.1}}.
 
-  Definition boundary_dom (c : boundary_index) : boundary_space -> HProp
+  Definition boundary_dom
+      {M : Type} {n : nat} {I : Type} (Uc : I -> M -> HProp) (phi : I -> M -> fvec (R := R) n.+1)
+      (c : boundary_index Uc phi) : boundary_space Uc phi -> HProp
     := fun p => Uc c.1 p.1.
 
-  Definition boundary_phi (c : boundary_index) (p : boundary_space) : fvec (R := R) n
+  Definition boundary_phi
+      {M : Type} {n : nat} {I : Type} (Uc : I -> M -> HProp) (phi : I -> M -> fvec (R := R) n.+1)
+      (c : boundary_index Uc phi) (p : boundary_space Uc phi) : fvec (R := R) n
     := fdrop (phi c.1 p.1).
 
-  Definition boundary_cod (c : boundary_index) : fvec (R := R) n -> HProp
+  Definition boundary_cod
+      {M : Type} {n : nat} {I : Type} (Uc : I -> M -> HProp) (phi : I -> M -> fvec (R := R) n.+1)
+      (Vc : I -> fvec (R := R) n.+1 -> HProp) (c : boundary_index Uc phi) : fvec (R := R) n -> HProp
     := fun t => Vc c.1 (fprepend 0 t).
 
-  Example boundary_phi_at (c : boundary_index) (p : boundary_space) (q : Fin n)
-    : boundary_phi c p q = phi c.1 p.1 (fskip n fin_zero q)
+  Example boundary_phi_at
+      {M : Type} {n : nat} {I : Type} (Uc : I -> M -> HProp) (phi : I -> M -> fvec (R := R) n.+1)
+      (c : boundary_index Uc phi) (p : boundary_space Uc phi) (q : Fin n)
+    : boundary_phi Uc phi c p q = phi c.1 p.1 (fskip n fin_zero q)
     := idpath.
 
-  Example boundary_cod_at (c : boundary_index) (t : fvec (R := R) n)
-    : boundary_cod c t = Vc c.1 (fprepend 0 t)
+  Example boundary_cod_at
+      {M : Type} {n : nat} {I : Type} (Uc : I -> M -> HProp) (phi : I -> M -> fvec (R := R) n.+1)
+      (Vc : I -> fvec (R := R) n.+1 -> HProp) (c : boundary_index Uc phi) (t : fvec (R := R) n)
+    : boundary_cod Uc phi Vc c t = Vc c.1 (fprepend 0 t)
     := idpath.
 
-  Lemma slice_boundary_point (i : I) (t : fvec (R := R) n) (h : Vc i (fprepend 0 t))
+  Lemma slice_boundary_point `{lem : ExcludedMiddle} `{ua : Univalence}
+      {M : Type} `{H0 : Open M} {n : nat} {I : Type} (Uc : I -> M -> HProp)
+      (phi : I -> M -> fvec (R := R) n.+1) (psi : I -> fvec (R := R) n.+1 -> M)
+      (Vc : I -> fvec (R := R) n.+1 -> HProp) `{IsHalfAtlas0 : !IsHalfAtlas Uc phi psi Vc}
+      (i : I) (t : fvec (R := R) n) (h : Vc i (fprepend 0 t))
     : boundary_point Uc phi (psi i (fprepend 0 t)).
   Proof.
     apply tr. exists i.
@@ -158,59 +172,73 @@ Section Chart.
     exact (fprepend_zero (0 : R) t).
   Qed.
 
-  Definition boundary_psi (c : boundary_index) (t : fvec (R := R) n) : boundary_space
-    := match LEM (boundary_cod c t) _ with
-       | inl h => (psi c.1 (fprepend 0 t); slice_boundary_point c.1 t h)
+  Definition boundary_psi `{lem : ExcludedMiddle} `{ua : Univalence}
+      {M : Type} `{H0 : Open M} {n : nat} {I : Type} (Uc : I -> M -> HProp)
+      (phi : I -> M -> fvec (R := R) n.+1) (psi : I -> fvec (R := R) n.+1 -> M)
+      (Vc : I -> fvec (R := R) n.+1 -> HProp) `{IsHalfAtlas0 : !IsHalfAtlas Uc phi psi Vc}
+      (c : boundary_index Uc phi) (t : fvec (R := R) n) : boundary_space Uc phi
+    := match LEM (boundary_cod Uc phi Vc c t) _ with
+       | inl h => (psi c.1 (fprepend 0 t); (slice_boundary_point Uc phi psi Vc) c.1 t h)
        | inr _ => c.2.1
        end.
 
-  Lemma boundary_psi_on (c : boundary_index) (t : fvec (R := R) n) (h : boundary_cod c t)
-    : (boundary_psi c t).1 = psi c.1 (fprepend 0 t).
+  Lemma boundary_psi_on `{lem : ExcludedMiddle} `{ua : Univalence}
+      {M : Type} `{H0 : Open M} {n : nat} {I : Type} (Uc : I -> M -> HProp)
+      (phi : I -> M -> fvec (R := R) n.+1) (psi : I -> fvec (R := R) n.+1 -> M)
+      (Vc : I -> fvec (R := R) n.+1 -> HProp) `{IsHalfAtlas0 : !IsHalfAtlas Uc phi psi Vc}
+      (c : boundary_index Uc phi) (t : fvec (R := R) n) (h : boundary_cod Uc phi Vc c t)
+    : (boundary_psi Uc phi psi Vc c t).1 = psi c.1 (fprepend 0 t).
   Proof.
-    unfold boundary_psi. destruct (LEM (boundary_cod c t) _) as [p | p].
+    unfold boundary_psi. destruct (LEM (boundary_cod Uc phi Vc c t) _) as [p | p].
     - reflexivity.
     - exact (Empty_rec (p h)).
   Qed.
 
   (** At a boundary point in the chart, [φ] has [x₀ = 0]. *)
-  Lemma boundary_phi_slice (c : boundary_index) (p : boundary_space) (u : boundary_dom c p)
-    : fprepend 0 (boundary_phi c p) = phi c.1 p.1.
+  Lemma boundary_phi_slice `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {M : Type} `{H0 : Open M} {n : nat} {I : Type} (Uc : I -> M -> HProp)
+      (phi : I -> M -> fvec (R := R) n.+1) (psi : I -> fvec (R := R) n.+1 -> M)
+      (Vc : I -> fvec (R := R) n.+1 -> HProp) `{IsHalfAtlas0 : !IsHalfAtlas Uc phi psi Vc}
+      (c : boundary_index Uc phi) (p : boundary_space Uc phi) (u : boundary_dom Uc phi c p)
+    : fprepend 0 (boundary_phi Uc phi c p) = phi c.1 p.1.
   Proof.
     exact (fprepend_zero_fdrop _ (fst (boundary_point_chart Uc phi psi Vc c.1 p.1 u) p.2)).
   Qed.
 
-  Global Instance ischart_boundary (c : boundary_index)
-    : IsChart (boundary_dom c) (boundary_phi c) (boundary_psi c) (boundary_cod c).
+  Global Instance ischart_boundary `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {M : Type} `{H0 : Open M} {n : nat} {I : Type} (Uc : I -> M -> HProp)
+      (phi : I -> M -> fvec (R := R) n.+1) (psi : I -> fvec (R := R) n.+1 -> M)
+      (Vc : I -> fvec (R := R) n.+1 -> HProp) `{IsHalfAtlas0 : !IsHalfAtlas Uc phi psi Vc}
+      (c : boundary_index Uc phi)
+    : IsChart (boundary_dom Uc phi c) (boundary_phi Uc phi c) (boundary_psi Uc phi psi Vc c) (boundary_cod Uc phi Vc c).
   Proof.
     pose proof (hatlas_chart c.1) as hc.
     snapply Build_IsChart.
     - intros p up. exact (tr (Uc c.1; (hchart_open_dom, up, fun q hq => hq))).
     - exact (isopenhalf_slice _ hchart_open_cod).
-    - intros p u. change (Vc c.1 (fprepend 0 (boundary_phi c p))).
-      rewrite (boundary_phi_slice c p u). exact (hchart_maps_to p.1 u).
-    - intros t h. change (Uc c.1 (boundary_psi c t).1). rewrite (boundary_psi_on c t h).
+    - intros p u. change (Vc c.1 (fprepend 0 (boundary_phi Uc phi c p))).
+      rewrite (boundary_phi_slice Uc phi psi Vc c p u). exact (hchart_maps_to p.1 u).
+    - intros t h. change (Uc c.1 (boundary_psi Uc phi psi Vc c t).1). rewrite (boundary_psi_on Uc phi psi Vc c t h).
       exact (hchart_maps_from _ h).
     - intros p u. apply path_sigma_hprop.
-      assert (hv : boundary_cod c (boundary_phi c p)).
-      { change (Vc c.1 (fprepend 0 (boundary_phi c p))).
-        rewrite (boundary_phi_slice c p u). exact (hchart_maps_to p.1 u). }
-      rewrite (boundary_psi_on c _ hv), (boundary_phi_slice c p u).
+      assert (hv : boundary_cod Uc phi Vc c (boundary_phi Uc phi c p)).
+      { change (Vc c.1 (fprepend 0 (boundary_phi Uc phi c p))).
+        rewrite (boundary_phi_slice Uc phi psi Vc c p u). exact (hchart_maps_to p.1 u). }
+      rewrite (boundary_psi_on Uc phi psi Vc c _ hv), (boundary_phi_slice Uc phi psi Vc c p u).
       exact (hchart_left p.1 u).
-    - intros t h. unfold boundary_phi. rewrite (boundary_psi_on c t h).
+    - intros t h. unfold boundary_phi. rewrite (boundary_psi_on Uc phi psi Vc c t h).
       rewrite (hchart_right _ h). exact (fdrop_prepend 0 t).
     - intros O oO t [ht ot].
       pose proof (oO _ ot) as hU. strip_truncations. destruct hU as [U [[oU ut] sU]].
-      rewrite (boundary_psi_on c t ht) in ut.
+      rewrite (boundary_psi_on Uc phi psi Vc c t ht) in ut.
       pose proof (isopenhalf_slice _ (hchart_open_image U oU) t (ht, ut)) as hr.
       strip_truncations. destruct hr as [r [pr hr]].
       apply tr. exists r. refine (pr, fun k hk => _).
       destruct (hr k hk) as [h1 h2]. refine (h1, sU _ _).
-      rewrite (boundary_psi_on c _ h1). exact h2.
+      rewrite (boundary_psi_on Uc phi psi Vc c _ h1). exact h2.
     - intros W oW p [u wp].
       pose proof (hchart_open_preimage _ (isopenvec_fdrop W oW)) as hO.
       exact (tr (_; (hO, (u, wp), fun q hq => (fst hq, snd hq)))).
   Qed.
 
 End Chart.
-
-End Classical.

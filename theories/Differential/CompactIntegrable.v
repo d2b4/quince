@@ -36,11 +36,6 @@ From Quince.Differential Require Import CkOn CkOnCompose Chart Atlas ManifoldFor
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 
 (** * 1. Compact support on [Rⁿ] *)
@@ -50,7 +45,8 @@ Section CompactSupport.
   Context `{HasTrChoice 0 nat} {n : nat}.
 
   (** A compact set of [IsOpenVec] is one of the Euclidean metric. *)
-  Lemma compact_euclid (K : fvec (R := R) n -> HProp) (cK : @IsCompact _ (open_fvec n) K)
+  Lemma compact_euclid `{lem : ExcludedMiddle} `{ua : Univalence}
+      (K : fvec (R := R) n -> HProp) (cK : @IsCompact _ (open_fvec n) K)
     : @IsCompact _ (open_metric (inner_dist dot)) K.
   Proof.
     refine (compact_of_coarser (open_fvec n) _ _ K cK).
@@ -58,7 +54,8 @@ Section CompactSupport.
   Qed.
 
   (** A compact set lies in a box with [a ≤ b]. *)
-  Lemma compact_in_box (K : fvec (R := R) n -> HProp) (cK : @IsCompact _ (open_fvec n) K)
+  Lemma compact_in_box `{lem : ExcludedMiddle} `{ua : Univalence}
+      (K : fvec (R := R) n -> HProp) (cK : @IsCompact _ (open_fvec n) K)
     : merely {r : R & ((0 ≤ r) * subset K (vec_box (fun _ => - r) (fun _ => r)))%type}.
   Proof.
     pose proof (snd (fst (heine_borel_euclid n K) (compact_euclid K cK))) as b.
@@ -73,7 +70,7 @@ Section CompactSupport.
     (oW : IsOpenVec W) (K : fvec (R := R) n -> HProp) (cK : @IsCompact _ (open_fvec n) K)
     (sK : subset K W) (hz : forall x, W x -> ~ K x -> f x = 0).
 
-  Lemma continuous_at_rind_compact (x : fvec (R := R) n)
+  Lemma continuous_at_rind_compact `{lem : ExcludedMiddle} `{ua : Univalence} (x : fvec (R := R) n)
     : continuous_at_vec (fun z (_ : Fin 1) => rind W z * f z) x.
   Proof.
     destruct (LEM (W x) _) as [wx | nw].
@@ -90,7 +87,7 @@ Section CompactSupport.
       + rewrite (rind_out W _ nk). cbn. cring_paths.
   Qed.
 
-  Theorem integrable_rind_compact
+  Theorem integrable_rind_compact `{lem : ExcludedMiddle} `{ua : Univalence}
     : IsIntegrable (lebesgue_vec n) (fun x => rind W x * f x).
   Proof.
     pose proof (compact_in_box K cK) as b. strip_truncations. destruct b as [r [pr hr]].
@@ -131,14 +128,13 @@ Qed.
 
 Section ChartTop.
 
-  Context `{HasTrChoice 0 nat} {M : Type} `{Open M} {n : nat}
-    {I : Type} (Uc : I -> M -> HProp) (phi : I -> M -> fvec (R := R) n)
-    (psi : I -> fvec (R := R) n -> M) (Vc : I -> fvec (R := R) n -> HProp)
-    `{A : !IsSmoothAtlas Uc phi psi Vc}.
-
   (** A smooth top form vanishing off a compact set inside a chart is integrable
       through it. *)
-  Theorem integrable_chart_top (u : manifold_form psi Vc n) (hs : IsSmoothForm Uc phi psi Vc u)
+  Theorem integrable_chart_top `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{HasTrChoice0 : HasTrChoice 0 nat} {M : Type} `{H : Open M} {n : nat} {I : Type}
+      (Uc : I -> M -> HProp) (phi : I -> M -> fvec (R := R) n) (psi : I -> fvec (R := R) n -> M)
+      (Vc : I -> fvec (R := R) n -> HProp) `{A : !IsSmoothAtlas Uc phi psi Vc}
+      (u : manifold_form psi Vc n) (hs : IsSmoothForm Uc phi psi Vc u)
     (i : I) (K : M -> HProp) (cK : IsCompact K) (sK : subset K (Uc i))
     (hu : IsSupportedIn psi Vc u K)
     : IsIntegrable (lebesgue_vec n) (fun y => rind (Vc i) y * chart_top Uc phi psi Vc u i y).
@@ -155,5 +151,3 @@ Section ChartTop.
   Qed.
 
 End ChartTop.
-
-End Classical.

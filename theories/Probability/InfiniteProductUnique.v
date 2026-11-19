@@ -31,11 +31,6 @@ From Quince.Probability Require Import SequenceProduct InfiniteProduct.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_seq_small.
 
 (** * 1. Rectangles *)
@@ -84,7 +79,8 @@ Definition seq_point {A : Type} (k : nat) (U : A -> HProp) (i : nat) : A -> HPro
 Section Rectangles.
   Context {A : Type} `{IsSigmaAlgebra A}.
 
-  Global Instance ispisystem_seq_rect : IsPiSystem (@is_seq_rect A _).
+  Global Instance ispisystem_seq_rect `{lem : ExcludedMiddle} `{ua : Univalence}
+      : IsPiSystem (@is_seq_rect A _).
   Proof.
     intros U V [n [B [mB p]]] [n' [B' [mB' p']]]. destruct p, p'.
     refine ((n + n')%nat; (fun i => seq_pad B n i ⊓ seq_pad B' n' i; (_, _))).
@@ -100,7 +96,8 @@ Section Rectangles.
                snd (seq_rect_pad_iff B' n' _ (leq_add_l _ _) w) r2).
   Qed.
 
-  Lemma seq_rect_of_cylinder (V : (nat -> A) -> HProp) (cV : is_cylinder V) : is_seq_rect V.
+  Lemma seq_rect_of_cylinder `{ua : Univalence}
+      (V : (nat -> A) -> HProp) (cV : is_cylinder V) : is_seq_rect V.
   Proof.
     destruct cV as [k [U [mU p]]]. destruct p.
     refine (S k; (seq_point k U; (_, _))).
@@ -112,7 +109,8 @@ Section Rectangles.
         destruct (dec_paths i k) as [q | _]; [destruct q; exact r | exact tt].
   Qed.
 
-  Lemma generated_seq_rect (E : (nat -> A) -> HProp) (mE : measurable_seq_small E)
+  Lemma generated_seq_rect `{lem : ExcludedMiddle} `{ua : Univalence}
+      (E : (nat -> A) -> HProp) (mE : measurable_seq_small E)
     : measurable_generated is_seq_rect E.
   Proof.
     refine (@generated_least _ is_cylinder (measurable_generated is_seq_rect)
@@ -124,14 +122,15 @@ End Rectangles.
 (** * 2. Uniqueness *)
 
 Section Unique.
-  Context {A : Type} `{IsSigmaAlgebra A}
-    `{HasTrChoice 0 nat} `{HasDependentChoice (nat * (A * (nat -> (nat -> A) -> HProp)))}
-    (mu : nat -> (A -> HProp) -> ennreal) (c : nat -> A) (hmu : forall k, IsMassOne (mu k)).
 
   (** A probability measure on sequences giving every rectangle the
       product of the masses of its sides is the product (Mathlib's
       [eq_infinitePi]). *)
-  Theorem seq_infinite_prod_unique (nu : ((nat -> A) -> HProp) -> ennreal) (hnu : IsMassOne nu)
+  Theorem seq_infinite_prod_unique `{lem : ExcludedMiddle} `{ua : Univalence}
+      {A : Type} {H : Measurable A} `{H0 : !IsSigmaAlgebra A} `{HasTrChoice0 : !HasTrChoice 0 nat}
+      `{H1 : !HasDependentChoice (nat * (A * (nat -> (nat -> A) -> HProp)))}
+      (mu : nat -> (A -> HProp) -> ennreal) (c : nat -> A) (hmu : forall k, IsMassOne (mu k))
+      (nu : ((nat -> A) -> HProp) -> ennreal) (hnu : IsMassOne nu)
     (hrect : forall B : nat -> A -> HProp, (forall i, is_measurable (B i))
              -> forall n, nu (seq_rect B n) = eprod_upto (fun i => mu i (B i)) n)
     (E : (nat -> A) -> HProp) (mE : measurable_seq_small E)
@@ -156,11 +155,15 @@ Section Unique.
   Qed.
 
   (** The product does not depend on the tail [c] of its finite approximations. *)
-  Corollary seq_infinite_prod_tail (c' : nat -> A) (E : (nat -> A) -> HProp)
+  Corollary seq_infinite_prod_tail `{lem : ExcludedMiddle} `{ua : Univalence}
+      {A : Type} {H : Measurable A} `{H0 : !IsSigmaAlgebra A} `{HasTrChoice0 : !HasTrChoice 0 nat}
+      `{H1 : !HasDependentChoice (nat * (A * (nat -> (nat -> A) -> HProp)))}
+      (mu : nat -> (A -> HProp) -> ennreal) (c : nat -> A) (hmu : forall k, IsMassOne (mu k))
+      (c' : nat -> A) (E : (nat -> A) -> HProp)
     (mE : measurable_seq_small E)
     : seq_infinite_prod mu c' E = seq_infinite_prod mu c E.
   Proof.
-    exact (seq_infinite_prod_unique _ (ismassone_seq_infinite_prod mu c' hmu)
+    exact (seq_infinite_prod_unique mu c hmu _ (ismassone_seq_infinite_prod mu c' hmu)
              (seq_infinite_prod_rect mu c' hmu) E mE).
   Qed.
 End Unique.
@@ -176,5 +179,3 @@ Example seq_point_at {A : Type} (U : A -> HProp) : seq_point 1 U 1 = U := idpath
 Example is_seq_rect_of {A : Type} `{Measurable A} (B : nat -> A -> HProp)
   (mB : forall i, is_measurable (B i)) (n : nat)
   : is_seq_rect (seq_rect B n) := (n; (B; (mB, idpath))).
-
-End Classical.

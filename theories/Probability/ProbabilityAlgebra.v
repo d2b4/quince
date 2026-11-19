@@ -42,20 +42,16 @@ From Quince.Probability Require Import ProbabilityMeasure ConvergenceInProbabili
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 
 (** The inverse of [max h ½]: [/ h] for [h ≥ ½], and [2] below. *)
-Definition inv_clip (h : R) : R := / Rmax h (/ 2).
+Definition inv_clip `{lem : ExcludedMiddle} `{ua : Univalence} (h : R) : R := / Rmax h (/ 2).
 
 (** [|/ max h ½ - 1| ≤ 2 |h - 1|]: for [h ≥ ½], [|1/h - 1| = |1 - h| / h];
     below, [|2 - 1| = 1 < 2 |h - 1|]. *)
-Lemma inv_clip_dist (h : R) : Rdist (inv_clip h) 1 ≤ 2 * Rdist h 1.
+Lemma inv_clip_dist `{lem : ExcludedMiddle} `{ua : Univalence}
+    (h : R) : Rdist (inv_clip h) 1 ≤ 2 * Rdist h 1.
 Proof.
   assert (h2 : 0 < / 2) by exact (Rinv_pos _ Rlt_0_2).
   assert (i2 : / / 2 = 2) by exact (Rinv_involutive_pos _ Rlt_0_2).
@@ -78,12 +74,12 @@ Qed.
 
 Section ProbabilityAlgebra.
 
-  Context {X : Type} `{IsSigmaAlgebra X}
-    (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}.
-
   (** * 1. Events of vanishing probability *)
 
-  Lemma prob_compl_cv (E : nat -> X -> HProp) (mE : forall n, is_measurable (E n))
+  Lemma prob_compl_cv `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (P : (X -> HProp) -> R)
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+      (E : nat -> X -> HProp) (mE : forall n, is_measurable (E n))
     (pE : Un_cv (fun n => P (E n)) 1)
     : Un_cv (fun n => P (complement (E n))) 0.
   Proof.
@@ -92,7 +88,10 @@ Section ProbabilityAlgebra.
     refine (Un_cv_ext _ _ _ _ c). intro n. exact (prob_compl P (E n) (mE n))^.
   Qed.
 
-  Lemma prob_join_cv (A B : nat -> X -> HProp) (mA : forall n, is_measurable (A n))
+  Lemma prob_join_cv `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (P : (X -> HProp) -> R)
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+      (A B : nat -> X -> HProp) (mA : forall n, is_measurable (A n))
     (mB : forall n, is_measurable (B n)) (pA : Un_cv (fun n => P (A n)) 0)
     (pB : Un_cv (fun n => P (B n)) 0)
     : Un_cv (fun n => P (join (A n) (B n))) 0.
@@ -105,7 +104,10 @@ Section ProbabilityAlgebra.
 
   (** * 2. Closeness off such events *)
 
-  Theorem close_off (f g f' g' : nat -> X -> R) `{forall n, IsMeasurableMap (f n)}
+  Theorem close_off `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (P : (X -> HProp) -> R)
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+      (f g f' g' : nat -> X -> R) `{forall n, IsMeasurableMap (f n)}
     `{forall n, IsMeasurableMap (g n)} `{forall n, IsMeasurableMap (f' n)}
     `{forall n, IsMeasurableMap (g' n)} (c : R) (hc : 0 < c)
     (B : nat -> X -> HProp) (mB : forall n, is_measurable (B n)) (pB : Un_cv (fun n => P (B n)) 0)
@@ -117,7 +119,7 @@ Section ProbabilityAlgebra.
     assert (hec : 0 < eta / c) by exact (Rdiv_pos _ _ he hc).
     pose (F := fun n => level_gt (fun x => Rdist (f' n x) (g' n x)) (eta / c)).
     assert (mF : forall n, is_measurable (F n)) by (intro n; exact (measurable_far _ _ _ _ _)).
-    refine (Un_cv_squeeze _ _ _ 0 (Un_cv_const 0) (prob_join_cv F B mF mB (cl _ hec) pB) _ _).
+    refine (Un_cv_squeeze _ _ _ 0 (Un_cv_const 0) (prob_join_cv P F B mF mB (cl _ hec) pB) _ _).
     - intro n. exact (measure_nonneg _ (measurable_far _ _ _ _ eta)).
     - intro n.
       refine (measure_mono P _ _ (measurable_far _ _ _ _ eta) (measurable_join _ _ (mF n) (mB n)) _).
@@ -134,7 +136,10 @@ Section ProbabilityAlgebra.
   Qed.
 
   (** Sequences equal off events of vanishing probability are close. *)
-  Corollary close_off_eq (f g : nat -> X -> R) `{forall n, IsMeasurableMap (f n)}
+  Corollary close_off_eq `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (P : (X -> HProp) -> R)
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+      (f g : nat -> X -> R) `{forall n, IsMeasurableMap (f n)}
     `{forall n, IsMeasurableMap (g n)}
     (B : nat -> X -> HProp) (mB : forall n, is_measurable (B n)) (pB : Un_cv (fun n => P (B n)) 0)
     (heq : forall n x, ~ B n x -> f n x = g n x)
@@ -152,7 +157,9 @@ Section ProbabilityAlgebra.
 
   (** * 3. Sums, products and the clipped inverse *)
 
-  Theorem converges_in_probability_plus_zero (a b : nat -> X -> R)
+  Theorem converges_in_probability_plus_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (P : (X -> HProp) -> R)
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (a b : nat -> X -> R)
     `{forall n, IsMeasurableMap (a n)} `{forall n, IsMeasurableMap (b n)}
     (ca : converges_in_probability P a (fun _ => 0)) (cb : converges_in_probability P b (fun _ => 0))
     : converges_in_probability P (fun n x => a n x + b n x) (fun _ => 0).
@@ -164,7 +171,7 @@ Section ProbabilityAlgebra.
     assert (mA : forall n, is_measurable (A n)) by (intro n; exact (measurable_far _ _ _ _ _)).
     assert (mB : forall n, is_measurable (B n)) by (intro n; exact (measurable_far _ _ _ _ _)).
     pose proof (fun n => measurable_real_plus (a n) (b n)) as mab.
-    refine (Un_cv_squeeze _ _ _ 0 (Un_cv_const 0) (prob_join_cv A B mA mB (ca _ h2) (cb _ h2)) _ _).
+    refine (Un_cv_squeeze _ _ _ 0 (Un_cv_const 0) (prob_join_cv P A B mA mB (ca _ h2) (cb _ h2)) _ _).
     - intro n. exact (measure_nonneg _ (measurable_far _ _ _ _ eta)).
     - intro n.
       refine (measure_mono P _ _ (measurable_far _ _ _ _ eta) (measurable_join _ _ (mA n) (mB n)) _).
@@ -178,14 +185,16 @@ Section ProbabilityAlgebra.
       + exact (tr (inl l)).
   Qed.
 
-  Theorem converges_in_probability_mult_zero (a b : nat -> X -> R)
+  Theorem converges_in_probability_mult_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (P : (X -> HProp) -> R)
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (a b : nat -> X -> R)
     `{forall n, IsMeasurableMap (a n)} `{forall n, IsMeasurableMap (b n)} (b0 : R)
     (ca : converges_in_probability P a (fun _ => 0)) (cb : converges_in_probability P b (fun _ => b0))
     : converges_in_probability P (fun n x => a n x * b n x) (fun _ => 0).
   Proof.
     pose proof (fun n => measurable_real_mult (a n) (b n)) as mab.
     assert (hc : 0 < 1 + Rabs b0) by (pose proof (Rabs_pos b0); linarith).
-    refine (close_off _ _ a (fun _ _ => 0) (1 + Rabs b0) hc
+    refine (close_off P _ _ a (fun _ _ => 0) (1 + Rabs b0) hc
               (fun n => level_gt (fun x => Rdist (b n x) b0) 1) (fun n => measurable_far _ _ _ _ 1)
               (cb 1 Rlt_0_1) _ ca).
     intros n x nb. assert (l : Rdist (b n x) b0 ≤ 1).
@@ -198,18 +207,22 @@ Section ProbabilityAlgebra.
     rewrite (Rmult_comm (1 + Rabs b0)). exact (Rmult_le_compat_l _ _ _ (Rabs_pos _) bb).
   Qed.
 
-  Global Instance measurable_inv_clip (g : X -> R) `{!IsMeasurableMap g}
+  Global Instance measurable_inv_clip `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (g : X -> R) `{!IsMeasurableMap g}
     : IsMeasurableMap (fun x => inv_clip (g x)).
   Proof.
     exact (measurable_real_inv (fun x => Rmax (g x) (/ 2))
              (IsMeasurableMap0 := measurable_real_max g (fun _ => / 2))).
   Qed.
 
-  Theorem converges_in_probability_inv_clip (g : nat -> X -> R) `{forall n, IsMeasurableMap (g n)}
+  Theorem converges_in_probability_inv_clip `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (P : (X -> HProp) -> R)
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+      (g : nat -> X -> R) `{forall n, IsMeasurableMap (g n)}
     (cg : converges_in_probability P g (fun _ => 1))
     : converges_in_probability P (fun n x => inv_clip (g n x)) (fun _ => 1).
   Proof.
-    refine (close_off _ _ g (fun _ _ => 1) 2 Rlt_0_2 (fun _ => ⊥) (fun _ => measurable_bot) _
+    refine (close_off P _ _ g (fun _ _ => 1) 2 Rlt_0_2 (fun _ => ⊥) (fun _ => measurable_bot) _
               (fun n x _ => inv_clip_dist (g n x)) cg).
     rewrite measure_bot. exact (Un_cv_const 0).
   Qed.
@@ -219,11 +232,9 @@ End ProbabilityAlgebra.
 (** * 4. Examples *)
 
 (** [inv_clip 1 = 1]. *)
-Example inv_clip_one : inv_clip 1 = 1.
+Example inv_clip_one `{lem : ExcludedMiddle} `{ua : Univalence} : inv_clip 1 = 1.
 Proof.
   unfold inv_clip. rewrite Rmax_left.
   - exact (decfield_inv_one (A := R)).
   - pose proof (Rhalf_sum 1). pose proof (Rinv_pos _ Rlt_0_2). linarith.
 Qed.
-
-End Classical.

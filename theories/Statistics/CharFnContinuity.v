@@ -36,11 +36,6 @@ From Quince.Statistics Require Import CharacteristicFunction.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 
@@ -50,7 +45,8 @@ Section CharFnContinuity.
   (** * 1. Tails *)
 
   (** A probability measure puts less than [ε] beyond some [M]. *)
-  Lemma tail_small (Q : (R -> HProp) -> R) `{!IsProbabilityMeasure Q} (eps : R) (he : 0 < eps)
+  Lemma tail_small `{lem : ExcludedMiddle} `{ua : Univalence}
+      (Q : (R -> HProp) -> R) `{!IsProbabilityMeasure Q} (eps : R) (he : 0 < eps)
     : merely {M : R & ((0 ≤ M) * (Q (level_gt (fun x => Rabs x) M) < eps))%type}.
   Proof.
     assert (h2 : 0 < eps / 2) by exact (Rdiv_pos _ _ he Rlt_0_2).
@@ -68,7 +64,8 @@ Section CharFnContinuity.
   (** [s ↦ E g (s x)] is continuous for a continuous, 1-Lipschitz [g]
       bounded by [1]: on [|x| ≤ M] the integrand moves by at most
       [|s - t| M], and beyond [M] by at most [2]. *)
-  Lemma expectation_scale_continuous (Q : (R -> HProp) -> R) `{!IsProbabilityMeasure Q}
+  Lemma expectation_scale_continuous `{lem : ExcludedMiddle} `{ua : Univalence}
+      (Q : (R -> HProp) -> R) `{!IsProbabilityMeasure Q}
     (g : R -> R) (cg : forall y, continuity_pt g y) (gb : forall y, Rabs (g y) ≤ 1)
     (gl : forall a b, Rabs (g a - g b) ≤ Rabs (a - b)) (t : R)
     : continuity_pt (fun s => expectation Q (fun x => g (s * x))) t.
@@ -126,13 +123,15 @@ Section CharFnContinuity.
   Qed.
 
   (** [φ] is continuous: both its parts are. *)
-  Theorem char_fn_re_continuous (Q : (R -> HProp) -> R) `{!IsProbabilityMeasure Q} (t : R)
+  Theorem char_fn_re_continuous `{lem : ExcludedMiddle} `{ua : Univalence}
+      (Q : (R -> HProp) -> R) `{!IsProbabilityMeasure Q} (t : R)
     : continuity_pt (fun s => Re (char_fn Q s)) t.
   Proof.
     exact (expectation_scale_continuous Q cos continuity_pt_cos cos_abs_le cos_lipschitz t).
   Qed.
 
-  Theorem char_fn_im_continuous (Q : (R -> HProp) -> R) `{!IsProbabilityMeasure Q} (t : R)
+  Theorem char_fn_im_continuous `{lem : ExcludedMiddle} `{ua : Univalence}
+      (Q : (R -> HProp) -> R) `{!IsProbabilityMeasure Q} (t : R)
     : continuity_pt (fun s => Im (char_fn Q s)) t.
   Proof.
     exact (expectation_scale_continuous Q sin continuity_pt_sin sin_abs_le sin_lipschitz t).
@@ -144,12 +143,10 @@ End CharFnContinuity.
 
 Section Examples.
 
-  Context (Q : (R -> HProp) -> R) `{!IsProbabilityMeasure Q}.
-
   (** At [t = 0], where [φ(0) = 1]. *)
-  Example char_fn_re_continuous_0 : continuity_pt (fun s => Re (char_fn Q s)) 0
+  Example char_fn_re_continuous_0 `{lem : ExcludedMiddle} `{ua : Univalence}
+      (Q : (R -> HProp) -> R) `{IsProbabilityMeasure0 : !IsProbabilityMeasure Q}
+      : continuity_pt (fun s => Re (char_fn Q s)) 0
     := char_fn_re_continuous Q 0.
 
 End Examples.
-
-End Classical.

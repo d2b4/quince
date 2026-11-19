@@ -57,11 +57,6 @@ From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation Fi
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 
@@ -88,7 +83,7 @@ Lemma sel_with_at (s : nat -> Bool) (n j : nat) : sel_with s n j j = true.
 Proof. unfold sel_with. destruct (dec (j = j)) as [_ | q]; [reflexivity | destruct (q idpath)]. Qed.
 
 (** With [j] left out again, it selects the events [s] does below [n]. *)
-Lemma sel_with_drop {X : Type} (U : nat -> X -> HProp) (s : nat -> Bool)
+Lemma sel_with_drop `{ua : Univalence} {X : Type} (U : nat -> X -> HProp) (s : nat -> Bool)
   (n j N : nat) (hj : LeavesOut s n j) (le : (n <= N)%nat)
   : sel_inter U (sel_drop (sel_with s n j) j) N = sel_inter U s n.
 Proof.
@@ -121,19 +116,19 @@ Example select_event_zero {X Z : Type} `{IsSigmaAlgebra Z} (f : nat -> X -> Z)
 
 Section Selection.
 
-  Context `{HasTrChoice 0 nat} {X : Type} `{IsSigmaAlgebra X}
-    (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P} {Z : Type} `{IsSigmaAlgebra Z}
-    (f : nat -> X -> Z) (hm : forall k, IsMeasurableMap (f k)) (hi : IndependentSeq P f)
-    (s : nat -> Bool) (n : nat).
-
-  Global Instance ispisystem_select : IsPiSystem (select_event f s n).
+  Global Instance ispisystem_select `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {Z : Type} {H1 : Measurable Z} `{H2 : !IsSigmaAlgebra Z} (f : nat -> X -> Z)
+      (s : nat -> Bool) (n : nat) : IsPiSystem (select_event f s n).
   Proof.
     intros U V [A [mA eU]] [B [mB eV]].
     refine ((fun k => A k ⊓ B k); ((fun k => measurable_meet _ _ (mA k) (mB k)), _)).
     rewrite eU, eV. exact (sel_inter_meet _ _ _ n).
   Qed.
 
-  Lemma measurable_select_event (U : X -> HProp) (b : select_event f s n U) : is_measurable U.
+  Lemma measurable_select_event `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} {Z : Type} {H1 : Measurable Z}
+      (f : nat -> X -> Z) (hm : forall k, IsMeasurableMap (f k)) (s : nat -> Bool) (n : nat)
+      (U : X -> HProp) (b : select_event f s n U) : is_measurable U.
   Proof.
     destruct b as [A [mA e]]. rewrite e.
     exact (measurable_sel_inter _ (fun k => hm k _ (mA k)) _ n).
@@ -141,7 +136,10 @@ Section Selection.
 
   (** * 3. They are independent of the left-out term *)
 
-  Lemma select_independent (j : nat) (hj : LeavesOut s n j) (B : Z -> HProp)
+  Lemma select_independent `{ua : Univalence}
+      {X : Type} (P : (X -> HProp) -> R) {Z : Type} {H1 : Measurable Z} (f : nat -> X -> Z)
+      (hi : IndependentSeq P f) (s : nat -> Bool) (n : nat)
+      (j : nat) (hj : LeavesOut s n j) (B : Z -> HProp)
     (mB : is_measurable B) (U : X -> HProp) (b : select_event f s n U)
     : P (U ⊓ preimage (f j) B) = P (preimage (f j) B) * P U.
   Proof.
@@ -168,7 +166,12 @@ Section Selection.
     rewrite M1. apply Rmult_comm.
   Qed.
 
-  Theorem generated_select_independent (j : nat) (hj : LeavesOut s n j) (B : Z -> HProp)
+  Theorem generated_select_independent `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{HasTrChoice0 : !HasTrChoice 0 nat} {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X}
+      (P : (X -> HProp) -> R) `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} {Z : Type}
+      {H1 : Measurable Z} `{H2 : !IsSigmaAlgebra Z} (f : nat -> X -> Z)
+      (hm : forall k, IsMeasurableMap (f k)) (hi : IndependentSeq P f) (s : nat -> Bool) (n : nat)
+      (j : nat) (hj : LeavesOut s n j) (B : Z -> HProp)
     (mB : is_measurable B) (U : X -> HProp) (g : measurable_generated (select_event f s n) U)
     : P (U ⊓ preimage (f j) B) = P U * P (preimage (f j) B).
   Proof.
@@ -181,14 +184,16 @@ Section Selection.
     { rewrite probability_top.
       rewrite meet_top_l. cring_paths. }
     pose proof (measure_unique_choice (fun U => P (U ⊓ W)) (fun U => P W * P U)
-                  (select_event f s n) measurable_select_event
-                  (fun V b => select_independent j hj B mB V b) htop U g) as q.
+                  (select_event f s n) (measurable_select_event f hm s n)
+                  (fun V b => (select_independent P f hi s n) j hj B mB V b) htop U g) as q.
     cbv beta in q. rewrite q. apply Rmult_comm.
   Qed.
 
   (** * 4. Measurability for the selection's σ-algebra *)
 
-  Lemma measurable_select_term (k : nat) (lk : (k < n)%nat) (sk : s k = true)
+  Lemma measurable_select_term `{ua : Univalence}
+      {X : Type} {Z : Type} {H1 : Measurable Z} `{H2 : !IsSigmaAlgebra Z} (f : nat -> X -> Z)
+      (s : nat -> Bool) (n : nat) (k : nat) (lk : (k < n)%nat) (sk : s k = true)
     : @IsMeasurableMap X Z (measurable_generated (select_event f s n)) _ (f k).
   Proof.
     intros A mA. apply generated_base.
@@ -207,7 +212,8 @@ End Selection.
 (** * 5. Blocks *)
 
 (** The terms before [n], as a block, against [f n]. *)
-Corollary generated_block_independent `{HasTrChoice 0 nat}
+Corollary generated_block_independent `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{HasTrChoice 0 nat}
   {X : Type} `{IsSigmaAlgebra X} (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}
   {Z : Type} `{IsSigmaAlgebra Z}
   (f : nat -> X -> Z) (hm : forall k, IsMeasurableMap (f k)) (hi : IndependentSeq P f)
@@ -218,5 +224,3 @@ Proof.
   exact (generated_select_independent P f hm hi (fun _ => true) n n
            (leaves_out_ge _ n n (leq_refl n)) B mB U g).
 Qed.
-
-End Classical.

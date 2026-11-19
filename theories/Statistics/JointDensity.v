@@ -45,11 +45,6 @@ From Quince.Statistics Require Import ProductDensity.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 
@@ -99,19 +94,17 @@ Proof. induction n as [| n IH]; [reflexivity |]. cbn [sel_prod]. rewrite IH. ref
 
 Section JointDensity.
 
-  Context `{HasTrChoice 0 nat}
-    {X : Type} `{IsSigmaAlgebra X} (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}
-    (Z : nat -> X -> R) (hm : forall k, IsMeasurableMap (Z k)) (hi : IndependentRVSeq P Z)
-    (dd : nat -> Density) (hd : forall k, IsMeasurableMap (dens (dd k)))
-    (hZ : forall k, law P (Z k) = dprob (dd k)).
-
-  Lemma measurable_rv_vec (n : nat) : IsMeasurableMap (rv_vec Z n).
+  Lemma measurable_rv_vec `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (Z : nat -> X -> R)
+      (hm : forall k, IsMeasurableMap (Z k)) (n : nat) : IsMeasurableMap (rv_vec Z n).
   Proof. exact (measurable_into_vec n _ (fun i => hm (fin_to_nat i))). Qed.
 
   (** * 2. Boxes *)
 
   (** By independence, a box has the product of the sides' probabilities. *)
-  Lemma prob_rv_vec_box (n : nat) (a b : Fin n -> R)
+  Lemma prob_rv_vec_box `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} (P : (X -> HProp) -> R) (Z : nat -> X -> R) (hi : IndependentRVSeq P Z)
+      (n : nat) (a b : Fin n -> R)
     : P (preimage (rv_vec Z n) (vec_box a b))
       = prod_fin n (fun i => P (preimage (Z (fin_to_nat i)) (closed_interval (a i) (b i)))).
   Proof.
@@ -130,12 +123,17 @@ Section JointDensity.
 
   (** * 3. The joint density *)
 
-  Theorem joint_density (n : nat) (E : (Fin n -> R) -> HProp) (mE : is_measurable E)
+  Theorem joint_density `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{HasTrChoice0 : !HasTrChoice 0 nat} {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X}
+      (P : (X -> HProp) -> R) `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (Z : nat -> X -> R)
+      (hm : forall k, IsMeasurableMap (Z k)) (hi : IndependentRVSeq P Z) (dd : nat -> Density)
+      (hd : forall k, IsMeasurableMap (dens (dd k))) (hZ : forall k, law P (Z k) = dprob (dd k))
+      (n : nat) (E : (Fin n -> R) -> HProp) (mE : is_measurable E)
     : pmeasure P (preimage (rv_vec Z n) E)
       = with_density (lebesgue_vec n) (vec_density (fun k => dens (dd k)) n) E.
   Proof.
     pose (f := fun k => dens (dd k)).
-    pose proof (measurable_rv_vec n).
+    pose proof (measurable_rv_vec Z hm n).
     pose proof (ismeasure_pmeasure P).
     pose proof (ismeasure_epushforward (rv_vec Z n) (pmeasure P)) as m1.
     pose proof (measurable_vec_density f hd n).
@@ -151,7 +149,7 @@ Section JointDensity.
       - destruct p.
         change (of_real (P (preimage (rv_vec Z n) (vec_box a b)))
                 = with_density (lebesgue_vec n) (vec_density f n) (vec_box a b)).
-        rewrite prob_rv_vec_box, (with_density_vec_box dd hd). apply ap.
+        rewrite (prob_rv_vec_box P Z hi), (with_density_vec_box dd hd). apply ap.
         apply prod_fin_ext. intros i. exact (apD10 (hZ (fin_to_nat i)) _).
       - rewrite p. exact (emeasure_bot @ emeasure_bot^). }
     exact (measure_unique_sf (is_vec_box (n := n)) (measurable_is_vec_box n)
@@ -172,5 +170,3 @@ Example fin_extend_last (a : Fin 2 -> R) : fin_extend 0 2 a 1%nat = a (inr tt) :
 Example sel_prod_all_fin_two (p : nat -> R)
   : sel_prod p (fun _ => true) 2 = prod_fin 2 (fun i => p (fin_to_nat i))
   := sel_prod_all_fin p 2.
-
-End Classical.

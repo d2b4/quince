@@ -39,11 +39,6 @@ From Quince.Probability Require Import ProbabilityMeasure RandomVariable Indepen
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 #[local] Existing Instance measurable_ennreal.
@@ -52,31 +47,37 @@ Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 Section General.
 
-  Context {X : Type} `{IsSigmaAlgebra X}
-    (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}.
-
-  Lemma Rabs_Rmax_pos_le (t : R) : Rabs (Rmax t 0) ≤ Rabs t.
+  Lemma Rabs_Rmax_pos_le `{lem : ExcludedMiddle} `{ua : Univalence}
+      (t : R) : Rabs (Rmax t 0) ≤ Rabs t.
   Proof. rewrite (Rabs_pos_eq _ (Rmax_r t 0)). exact (Rmax_lub _ _ _ (Rle_abs t) (Rabs_pos t)). Qed.
 
-  Lemma Rabs_Rmax_neg_le (t : R) : Rabs (Rmax (- t) 0) ≤ Rabs t.
+  Lemma Rabs_Rmax_neg_le `{lem : ExcludedMiddle} `{ua : Univalence}
+      (t : R) : Rabs (Rmax (- t) 0) ≤ Rabs t.
   Proof.
     rewrite (Rabs_pos_eq _ (Rmax_r _ 0)). refine (Rmax_lub _ _ _ _ (Rabs_pos t)).
     rewrite <- (Rabs_Ropp t). exact (Rle_abs _).
   Qed.
 
-  Lemma integrable_part_pos (h : X -> R) `{!IsIntegrable (pmeasure P) h}
+  Lemma integrable_part_pos `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (P : (X -> HProp) -> R)
+      (h : X -> R) `{!IsIntegrable (pmeasure P) h}
     : IsIntegrable (pmeasure P) (fun x => Rmax (h x) 0).
   Proof. exact (integrable_dominated (pmeasure P) _ h (fun x => Rabs_Rmax_pos_le (h x))). Qed.
 
-  Lemma integrable_part_neg (h : X -> R) `{!IsIntegrable (pmeasure P) h}
+  Lemma integrable_part_neg `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (P : (X -> HProp) -> R)
+      (h : X -> R) `{!IsIntegrable (pmeasure P) h}
     : IsIntegrable (pmeasure P) (fun x => Rmax (- h x) 0).
   Proof. exact (integrable_dominated (pmeasure P) _ h (fun x => Rabs_Rmax_neg_le (h x))). Qed.
 
-  Lemma expectation_parts (h : X -> R) `{!IsIntegrable (pmeasure P) h}
+  Lemma expectation_parts `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (P : (X -> HProp) -> R)
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+      (h : X -> R) `{!IsIntegrable (pmeasure P) h}
     : expectation P h = expectation P (fun x => Rmax (h x) 0)
                         - expectation P (fun x => Rmax (- h x) 0).
   Proof.
-    pose proof (integrable_part_pos h). pose proof (integrable_part_neg h).
+    pose proof (integrable_part_pos P h). pose proof (integrable_part_neg P h).
     rewrite (expectation_ext P h (fun x => Rmax (h x) 0 + - Rmax (- h x) 0)
                (fun x => (pos_part_minus_neg_part (h x))^)).
     rewrite (expectation_plus P (fun x => Rmax (h x) 0) (fun x => - Rmax (- h x) 0)),
@@ -84,7 +85,7 @@ Section General.
     reflexivity.
   Qed.
 
-  Lemma product_parts (y z : R)
+  Lemma product_parts `{lem : ExcludedMiddle} `{ua : Univalence} (y z : R)
     : y * z = (Rmax y 0 * Rmax z 0 + - (Rmax y 0 * Rmax (- z) 0))
               + (- (Rmax (- y) 0 * Rmax z 0) + Rmax (- y) 0 * Rmax (- z) 0).
   Proof.
@@ -95,15 +96,16 @@ Section General.
 
   (** * 2. Products of integrable random variables *)
 
-  Context (f g : X -> R) `{!IsIntegrable (pmeasure P) f} `{!IsIntegrable (pmeasure P) g}
-    (hfg : IndependentRV P f g).
-
-  Theorem independent_product
+  Theorem independent_product `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (P : (X -> HProp) -> R)
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (f g : X -> R)
+      `{IsIntegrable0 : !IsIntegrable (pmeasure P) f}
+      `{IsIntegrable1 : !IsIntegrable (pmeasure P) g} (hfg : IndependentRV P f g)
     : IsIntegrable (pmeasure P) (fun x => f x * g x)
       * (expectation P (fun x => f x * g x) = expectation P f * expectation P g).
   Proof.
-    pose proof (integrable_part_pos f). pose proof (integrable_part_neg f).
-    pose proof (integrable_part_pos g). pose proof (integrable_part_neg g).
+    pose proof (integrable_part_pos P f). pose proof (integrable_part_neg P f).
+    pose proof (integrable_part_pos P g). pose proof (integrable_part_neg P g).
     assert (mi : IsMeasurableMap (fun y : R => y)) by exact measurable_idmap.
     assert (mo : IsMeasurableMap (fun y : R => - y)) by exact (measurable_real_opp (fun y : R => y)).
     assert (mn : IsMeasurableMap (fun y : R => Rmax (- y) 0))
@@ -153,10 +155,8 @@ Section General.
         (expectation_plus P (fun x => fp x * gp x) (fun x => - (fp x * gn x))),
         (expectation_plus P (fun x => - (fn x * gp x)) (fun x => fn x * gn x)),
         (expectation_opp P (fun x => fp x * gn x)), (expectation_opp P (fun x => fn x * gp x)),
-        epp, epn, enp, enn, (expectation_parts f), (expectation_parts g).
+        epp, epn, enp, enn, (expectation_parts P f), (expectation_parts P g).
       unfold fp, fn, gp, gn. cring_paths.
   Qed.
 
 End General.
-
-End Classical.

@@ -42,20 +42,15 @@ From Quince.Differential Require Import FDeriv.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The gradient in a Hilbert space *)
 
 Section Hilbert.
 
-  Context `{Funext} `{HasTrChoice 0 nat} {V : Type}
-    `{Plus V, Zero V, Neg V, Scalar R V} (ip : V -> V -> R) `{!IsHilbert V ip}.
-
   (** A derivative is bounded against the norm, which is [IsBounded]. *)
-  Theorem gradient_riesz (J : V -> R) (y : V) (L : V -> R)
+  Theorem gradient_riesz `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} `{HasTrChoice0 : HasTrChoice 0 nat} {V : Type} `{H0 : Plus V} `{H1 : Zero V}
+      `{H2 : Neg V} `{H3 : Scalar R V} (ip : V -> V -> R) `{IsHilbert0 : !IsHilbert V ip}
+      (J : V -> R) (y : V) (L : V -> R)
     (hJ : HasFDerivAt (inner_norm ip) Rabs J y L)
     : {g : V & forall h, L h = ip g h}.
   Proof.
@@ -63,24 +58,33 @@ Section Hilbert.
     exact (riesz ip L (IsModuleHom0 := bounded_hom) (bounded_const (inner_norm ip) Rabs L)).
   Qed.
 
-  Definition gradient (J : V -> R) (y : V) (L : V -> R)
+  Definition gradient `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} `{HasTrChoice0 : HasTrChoice 0 nat} {V : Type} `{H0 : Plus V} `{H1 : Zero V}
+      `{H2 : Neg V} `{H3 : Scalar R V} (ip : V -> V -> R) `{IsHilbert0 : !IsHilbert V ip}
+      (J : V -> R) (y : V) (L : V -> R)
     (hJ : HasFDerivAt (inner_norm ip) Rabs J y L) : V
-    := (gradient_riesz J y L hJ).1.
+    := (gradient_riesz ip J y L hJ).1.
 
-  Lemma gradient_spec (J : V -> R) (y : V) (L : V -> R)
+  Lemma gradient_spec `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} `{HasTrChoice0 : HasTrChoice 0 nat} {V : Type} `{H0 : Plus V} `{H1 : Zero V}
+      `{H2 : Neg V} `{H3 : Scalar R V} (ip : V -> V -> R) `{IsHilbert0 : !IsHilbert V ip}
+      (J : V -> R) (y : V) (L : V -> R)
     (hJ : HasFDerivAt (inner_norm ip) Rabs J y L) (h : V)
-    : L h = ip (gradient J y L hJ) h.
+    : L h = ip (gradient ip J y L hJ) h.
   Proof.
-    exact ((gradient_riesz J y L hJ).2 h).
+    exact ((gradient_riesz ip J y L hJ).2 h).
   Qed.
 
   (** Any vector representing [L] is the gradient. *)
-  Theorem gradient_unique (J : V -> R) (y : V) (L : V -> R)
+  Theorem gradient_unique `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} `{HasTrChoice0 : HasTrChoice 0 nat} {V : Type} `{H0 : Plus V} `{H1 : Zero V}
+      `{H2 : Neg V} `{H3 : Scalar R V} (ip : V -> V -> R) `{IsHilbert0 : !IsHilbert V ip}
+      (J : V -> R) (y : V) (L : V -> R)
     (hJ : HasFDerivAt (inner_norm ip) Rabs J y L) (g : V) (hg : forall h, L h = ip g h)
-    : g = gradient J y L hJ.
+    : g = (gradient ip) J y L hJ.
   Proof.
     pose proof (ishprop_representing ip L (IsInnerProduct0 := hilbert_inner)) as p.
-    exact (ap pr1 (path_ishprop (g; hg) (gradient_riesz J y L hJ))).
+    exact (ap pr1 (path_ishprop (g; hg) (gradient_riesz ip J y L hJ))).
   Qed.
 
 End Hilbert.
@@ -98,7 +102,8 @@ Section Rn.
     : gradient_rn L j = L (fbasis n j)
     := idpath.
 
-  Theorem gradient_rn_spec {n : nat} (J : fvec (R := R) n -> R) (y : fvec n) (L : fvec n -> R)
+  Theorem gradient_rn_spec `{lem : ExcludedMiddle} `{ua : Univalence}
+      {n : nat} (J : fvec (R := R) n -> R) (y : fvec n) (L : fvec n -> R)
     (hJ : HasFDerivAt (inner_norm dot) Rabs J y L) (h : fvec n)
     : L h = dot (gradient_rn L) h.
   Proof.
@@ -106,7 +111,8 @@ Section Rn.
     exact (dual_hom_dot L (IsModuleHom0 := bounded_hom) h).
   Qed.
 
-  Corollary gradient_rn_agrees `{HasTrChoice 0 nat} {n : nat}
+  Corollary gradient_rn_agrees `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{HasTrChoice 0 nat} {n : nat}
     (J : fvec (R := R) n -> R) (y : fvec n) (L : fvec n -> R)
     (hJ : HasFDerivAt (inner_norm dot) Rabs J y L)
     : gradient_rn L = gradient dot J y L hJ.
@@ -120,10 +126,10 @@ End Rn.
 
 Section L2.
 
-  Context `{HasTrChoice 0 nat} {X : Type} `{Measurable X}
-    `{!IsSigmaAlgebra X} (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu}.
-
-  Corollary gradient_l2 (J : Lp mu 2 -> R) (y : Lp mu 2) (L : Lp mu 2 -> R)
+  Corollary gradient_l2 `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{HasTrChoice0 : HasTrChoice 0 nat} {X : Type} `{H : Measurable X}
+      `{IsSigmaAlgebra0 : !IsSigmaAlgebra X} (mu : (X -> HProp) -> ennreal)
+      `{IsMeasure0 : !IsMeasure mu} (J : Lp mu 2 -> R) (y : Lp mu 2) (L : Lp mu 2 -> R)
     (hJ : HasFDerivAt (inner_norm (l2_qinner mu)) Rabs J y L)
     : {g : Lp mu 2 & forall h, L h = l2_qinner mu g h}.
   Proof.
@@ -131,5 +137,3 @@ Section L2.
   Qed.
 
 End L2.
-
-End Classical.

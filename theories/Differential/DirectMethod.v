@@ -49,11 +49,6 @@ From Quince.Differential Require Import WeakLimit WeakCompact.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Weak lower semicontinuity and coercivity *)
 
 Section Definitions.
@@ -63,41 +58,42 @@ Section Definitions.
 
   (** Along a weakly convergent sequence, [J] is eventually above its
       value at the limit, up to any [eps]: [J x ≤ liminf J (u n)]. *)
-  Definition IsWeaklyLSC : Type
+  Definition IsWeaklyLSC `{lem : ExcludedMiddle} `{ua : Univalence} : Type
     := forall (u : nat -> V) (x : V), weak_lim ip u x
        -> forall eps : R, 0 < eps
        -> merely {N : nat & forall n, (N <= n)%nat -> J x - eps ≤ J (u n)}.
 
   (** Every sublevel set [{J ≤ M}] is bounded. *)
-  Definition IsCoerciveFunctional : Type
+  Definition IsCoerciveFunctional `{lem : ExcludedMiddle} `{ua : Univalence} : Type
     := forall M : R, merely {r : R & forall x, J x ≤ M -> inner_norm ip x ≤ r}.
 
 End Definitions.
 
 (** A constant functional is weakly lower semicontinuous. *)
-Example isweaklylsc_const {V : Type} `{Plus V, Zero V, Neg V, Scalar R V}
+Example isweaklylsc_const `{lem : ExcludedMiddle} `{ua : Univalence}
+    {V : Type} `{Plus V, Zero V, Neg V, Scalar R V}
   (ip : V -> V -> R) (c : R) : IsWeaklyLSC ip (fun _ => c).
 Proof.
   intros u x _ eps heps. apply tr. exists 0%nat. intros n _. linarith.
 Qed.
 
 (** The norm is coercive. *)
-Example iscoercivefunctional_norm {V : Type} `{Plus V, Zero V, Neg V, Scalar R V}
+Example iscoercivefunctional_norm `{lem : ExcludedMiddle} `{ua : Univalence}
+    {V : Type} `{Plus V, Zero V, Neg V, Scalar R V}
   (ip : V -> V -> R) : IsCoerciveFunctional ip (inner_norm ip).
 Proof. intro M. exact (tr (M; fun x hx => hx)). Qed.
 
 Section DirectMethod.
 
-  Context `{Funext} `{HasTrChoice 0 nat} {V : Type}
-    `{Plus V, Zero V, Neg V, Scalar R V} (ip : V -> V -> R) `{!IsHilbert V ip}
-    (e : nat -> V) (he : IsDenseSeq (inner_dist ip) e) (J : V -> R)
-    (hl : IsWeaklyLSC ip J) (hc : IsCoerciveFunctional ip J).
-
   (** * 2. Sublevel sequences *)
 
   (** A sequence in a sublevel set has a subsequence and a point at
       which [J] is at most the values along it, up to any [eps]. *)
-  Lemma sublevel_cluster (u : nat -> V) (t : R) (hu : forall n, J (u n) ≤ t)
+  Lemma sublevel_cluster `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} `{HasTrChoice0 : HasTrChoice 0 nat} {V : Type} `{H0 : Plus V} `{H1 : Zero V}
+      `{H2 : Neg V} `{H3 : Scalar R V} (ip : V -> V -> R) `{IsHilbert0 : !IsHilbert V ip}
+      (e : nat -> V) (he : IsDenseSeq (inner_dist ip) e) (J : V -> R) (hl : IsWeaklyLSC ip J)
+      (hc : IsCoerciveFunctional ip J) (u : nat -> V) (t : R) (hu : forall n, J (u n) ≤ t)
     : merely {φ : nat -> nat & (increasing_index φ
         * {x : V & forall eps : R, 0 < eps
              -> merely {N : nat & forall j, (N <= j)%nat -> J x - eps ≤ J (u (φ j))}})%type}.
@@ -113,7 +109,11 @@ Section DirectMethod.
       (by excluded middle); countable choice makes them a sequence, in
       the sublevel set of [J x₀], and at a cluster point [x],
       [J x - 1 ≤ J (u (φ j)) < -j] for all large [j]. *)
-  Lemma coercive_bounded_below (x0 : V) : merely {m : R & forall x, m ≤ J x}.
+  Lemma coercive_bounded_below `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} `{HasTrChoice0 : HasTrChoice 0 nat} {V : Type} `{H0 : Plus V} `{H1 : Zero V}
+      `{H2 : Neg V} `{H3 : Scalar R V} (ip : V -> V -> R) `{IsHilbert0 : !IsHilbert V ip}
+      (e : nat -> V) (he : IsDenseSeq (inner_dist ip) e) (J : V -> R) (hl : IsWeaklyLSC ip J)
+      (hc : IsCoerciveFunctional ip J) (x0 : V) : merely {m : R & forall x, m ≤ J x}.
   Proof.
     destruct (LEM (merely {m : R & forall x, m ≤ J x}) _) as [p | np]; [exact p|].
     assert (low : forall n : nat, merely {x : V & ((J x ≤ J x0) * (J x < - INR n))%type}).
@@ -130,7 +130,7 @@ Section DirectMethod.
     pose proof (ishset_metric (inner_dist ip)).
     assert (hB : forall n, IsHSet (B n)) by (intro n; exact _).
     pose proof (hasochoice B hB low) as f; strip_truncations.
-    pose proof (sublevel_cluster (fun n => (f n).1) (J x0) (fun n => fst (f n).2)) as c.
+    pose proof (sublevel_cluster ip e he J hl hc (fun n => (f n).1) (J x0) (fun n => fst (f n).2)) as c.
     strip_truncations. destruct c as [φ [hφ [x hx]]].
     pose proof (hx 1 Rlt_0_1) as hN; strip_truncations; destruct hN as [N hN].
     pose proof (archimedes (1 - J x)) as hk; strip_truncations; destruct hk as [k hk].
@@ -149,9 +149,13 @@ Section DirectMethod.
       and at their cluster point [x], [J x ≤ m]: were [m < J x], then
       with [eps = (J x - m)/2], [J x - eps ≤ J (u (φ j)) < m + eps] for
       large [j]. *)
-  Theorem direct_method (x0 : V) : merely {x : V & forall z, J x ≤ J z}.
+  Theorem direct_method `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} `{HasTrChoice0 : HasTrChoice 0 nat} {V : Type} `{H0 : Plus V} `{H1 : Zero V}
+      `{H2 : Neg V} `{H3 : Scalar R V} (ip : V -> V -> R) `{IsHilbert0 : !IsHilbert V ip}
+      (e : nat -> V) (he : IsDenseSeq (inner_dist ip) e) (J : V -> R) (hl : IsWeaklyLSC ip J)
+      (hc : IsCoerciveFunctional ip J) (x0 : V) : merely {x : V & forall z, J x ≤ J z}.
   Proof.
-    pose proof (coercive_bounded_below x0) as lb.
+    pose proof (coercive_bounded_below ip e he J hl hc x0) as lb.
     destruct (fun_inf J (tr x0) lb) as [m [lbm approx]].
     pose (B := fun n : nat => {x : V & J x < m + / INR (S n)}).
     pose proof (ishset_metric (inner_dist ip)).
@@ -161,7 +165,7 @@ Section DirectMethod.
     assert (hu : forall n, J (f n).1 ≤ m + 1).
     { intro n. pose proof ((f n).2) as a. pose proof (Rinv_INR_S_le_1 n).
       cbn in a. linarith. }
-    pose proof (sublevel_cluster (fun n => (f n).1) (m + 1) hu) as c.
+    pose proof (sublevel_cluster ip e he J hl hc (fun n => (f n).1) (m + 1) hu) as c.
     strip_truncations. destruct c as [φ [hφ [x hx]]].
     apply tr; exists x; intro z. refine (Rle_trans _ _ _ _ (lbm z)).
     destruct (Rle_lt_dec (J x) m) as [ok | bad]; [exact ok|].
@@ -182,5 +186,3 @@ Section DirectMethod.
   Qed.
 
 End DirectMethod.
-
-End Classical.

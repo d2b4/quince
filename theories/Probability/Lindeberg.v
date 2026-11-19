@@ -41,11 +41,6 @@ From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation In
 From Quince.Numbers Require Import Linarith.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 
@@ -53,17 +48,17 @@ Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 Section Lindeberg.
 
-  Context `{HasTrChoice 0 nat} {X : Type} `{IsSigmaAlgebra X}
-    (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}
-    (F : nat -> nat -> X -> R) (len : nat -> nat)
-    (hm : forall m k, IsMeasurableMap (F m k)) (hi : forall m, IndependentRVSeq P (F m))
-    (hint1 : forall m k, IsIntegrable (pmeasure P) (F m k))
-    (hint2 : forall m k, IsIntegrable (pmeasure P) (fun x => F m k x * F m k x))
-    (hmean : forall m k, expectation P (F m k) = 0)
-    (hvar : forall m, sum_range (fun k => expectation P (fun x => F m k x * F m k x)) (len m) = 1)
-    (hL : forall eps, 0 < eps -> Un_cv (fun m => lindeberg_sum P (F m) (len m) eps) 0).
-
-  Theorem lindeberg_clt (h h' : R -> R) (hd : forall x, derivable_pt_lim h x (h' x))
+  Theorem lindeberg_clt `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{HasTrChoice0 : !HasTrChoice 0 nat} {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X}
+      (P : (X -> HProp) -> R) `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+      (F : nat -> nat -> X -> R) (len : nat -> nat) (hm : forall m k, IsMeasurableMap (F m k))
+      (hi : forall m, IndependentRVSeq P (F m))
+      (hint1 : forall m k, IsIntegrable (pmeasure P) (F m k))
+      (hint2 : forall m k, IsIntegrable (pmeasure P) (fun x => F m k x * F m k x))
+      (hmean : forall m k, expectation P (F m k) = 0)
+      (hvar : forall m, sum_range (fun k => expectation P (fun x => F m k x * F m k x)) (len m) = 1)
+      (hL : forall eps, 0 < eps -> Un_cv (fun m => lindeberg_sum P (F m) (len m) eps) 0)
+      (h h' : R -> R) (hd : forall x, derivable_pt_lim h x (h' x))
     (Hb Hd : R) (hb : forall x, Rabs (h x) ≤ Hb) (hb1 : forall x, Rabs (h' x) ≤ Hd)
     (c : R) (hN : is_expectation (normal_density 0 1 Rlt_0_1) h c)
     : Un_cv (fun m => expectation P (fun x => h (row_sum (F m) (len m) x))) c.
@@ -115,5 +110,3 @@ Section Lindeberg.
   Qed.
 
 End Lindeberg.
-
-End Classical.

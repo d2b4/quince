@@ -42,13 +42,9 @@ From Quince.Differential Require Import CkOn CkOnCompose Chart Atlas ChartBump C
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** A radius whose square is below a given positive bound. *)
-Lemma small_radius (e : R) (pe : 0 < e) : {r : R & ((0 < r) * (r * r < e))%type}.
+Lemma small_radius `{lem : ExcludedMiddle} `{ua : Univalence}
+    (e : R) (pe : 0 < e) : {r : R & ((0 < r) * (r * r < e))%type}.
 Proof.
   assert (sq : forall r : R, 0 < r -> r ≤ 1 -> r * r ≤ r).
   { intros r p q. pose proof (Rmult_le_compat_l r r 1 (Rlt_le_incl _ _ p) q) as h.
@@ -62,14 +58,13 @@ Qed.
 
 Section BumpCover.
 
-  Context `{PropResizing} {M : Type} `{IsTopology M}
-    `{!IsHausdorff M} {n : nat} {I : Type}
-    (Uc : I -> M -> HProp) (phi : I -> M -> fvec (R := R) n) (psi : I -> fvec (R := R) n -> M)
-    (Vc : I -> fvec (R := R) n -> HProp) `{A : !IsSmoothAtlas Uc phi psi Vc}.
-
   (** * 1. Smooth functions are continuous *)
 
-  Theorem issmoothfunction_open (f : M -> R) (hf : IsSmoothFunction psi Vc f)
+  Theorem issmoothfunction_open `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : !PropResizing} {M : Type} {H0 : Open M} `{H1 : !IsTopology M} {n : nat} {I : Type}
+      (Uc : I -> M -> HProp) (phi : I -> M -> fvec (R := R) n) (psi : I -> fvec (R := R) n -> M)
+      (Vc : I -> fvec (R := R) n -> HProp) `{A : !IsSmoothAtlas Uc phi psi Vc}
+      (f : M -> R) (hf : IsSmoothFunction psi Vc f)
     (O : R -> HProp) (oO : @is_open R open_R O) : is_open (preimage f O).
   Proof.
     apply open_of_neighborhood. intros x hx.
@@ -91,15 +86,24 @@ Section BumpCover.
   (** * 2. Bumps in an open set *)
 
   (** Smooth, [≥ 0], and [0] off a closed set inside [O]. *)
-  Definition IsBumpIn (O : M -> HProp) (f : M -> R) : Type
+  Definition IsBumpIn `{lem : ExcludedMiddle} `{ua : Univalence}
+      {M : Type} {H0 : Open M} {n : nat} {I : Type} (psi : I -> fvec (R := R) n -> M)
+      (Vc : I -> fvec (R := R) n -> HProp) (O : M -> HProp) (f : M -> R) : Type
     := (IsSmoothFunction psi Vc f * (forall z, 0 ≤ f z)
         * merely {K : M -> HProp & (closed K * subset K O * (forall z, ~ K z -> f z = 0))%type})%type.
 
-  Global Instance ishprop_isbumpin (O : M -> HProp) (f : M -> R) : IsHProp (IsBumpIn O f)
+  Global Instance ishprop_isbumpin `{lem : ExcludedMiddle} `{ua : Univalence}
+      {M : Type} {H0 : Open M} {n : nat} {I : Type} (psi : I -> fvec (R := R) n -> M)
+      (Vc : I -> fvec (R := R) n -> HProp)
+      (O : M -> HProp) (f : M -> R) : IsHProp (IsBumpIn psi Vc O f)
     := _.
 
   (** [0] is a bump in any open set, vanishing off the empty set. *)
-  Example isbumpin_zero (O : M -> HProp) : IsBumpIn O (fun _ => 0).
+  Example isbumpin_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+      {M : Type} {H0 : Open M} `{H1 : !IsTopology M} {n : nat} {I : Type} (Uc : I -> M -> HProp)
+      (phi : I -> M -> fvec (R := R) n) (psi : I -> fvec (R := R) n -> M)
+      (Vc : I -> fvec (R := R) n -> HProp) `{A : !IsSmoothAtlas Uc phi psi Vc}
+      (O : M -> HProp) : IsBumpIn psi Vc O (fun _ => 0).
   Proof.
     refine (issmoothfunction_const Uc phi psi Vc 0, fun _ => Rle_refl 0,
             tr (fun _ => Build_HProp Empty; (_, fun _ e => Empty_rec e, fun _ _ => idpath))).
@@ -109,8 +113,13 @@ Section BumpCover.
 
   (** At a point of an open set, a bump in it positive there: a chart
       bump whose closed ball lies in [Vcᵢ ∩ ψᵢ⁻¹(O)]. *)
-  Lemma bump_at (O : M -> HProp) (oO : is_open O) (x : M) (hx : O x)
-    : merely {f : M -> R & (IsBumpIn O f * (0 < f x))%type}.
+  Lemma bump_at `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : !PropResizing} {M : Type} {H0 : Open M} `{H1 : !IsTopology M}
+      `{IsHausdorff0 : !IsHausdorff M} {n : nat} {I : Type} (Uc : I -> M -> HProp)
+      (phi : I -> M -> fvec (R := R) n) (psi : I -> fvec (R := R) n -> M)
+      (Vc : I -> fvec (R := R) n -> HProp) `{A : !IsSmoothAtlas Uc phi psi Vc}
+      (O : M -> HProp) (oO : is_open O) (x : M) (hx : O x)
+    : merely {f : M -> R & (IsBumpIn psi Vc O f * (0 < f x))%type}.
   Proof.
     pose proof (atlas_cover x) as c. strip_truncations. destruct c as [i u].
     pose proof (chart_open_image (IsChart := atlas_chart i) O oO (phi i x)
@@ -133,20 +142,23 @@ Section BumpCover.
 
   (** * 3. The countable cover by bumps *)
 
-  Theorem bump_cover `{HasTrChoice 0 nat} `{!IsSecondCountable M} {J : Type} `{IsHSet J}
+  Theorem bump_cover `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : !PropResizing} {M : Type} {H0 : Open M} `{H1 : !IsTopology M}
+      `{IsHausdorff0 : !IsHausdorff M} {n : nat} {I : Type} (Uc : I -> M -> HProp)
+      (phi : I -> M -> fvec (R := R) n) (psi : I -> fvec (R := R) n -> M)
+      (Vc : I -> fvec (R := R) n -> HProp) `{A : !IsSmoothAtlas Uc phi psi Vc}
+      `{HasTrChoice 0 nat} `{!IsSecondCountable M} {J : Type} `{IsHSet J}
     (W : J -> M -> HProp) (oW : forall j, is_open (W j)) (cW : forall x, merely {j : J & W j x})
-    : merely {s : nat -> option {j : J & {f : M -> R & IsBumpIn (W j) f}}
-        & forall x, merely {k : nat & {b : {j : J & {f : M -> R & IsBumpIn (W j) f}}
+    : merely {s : nat -> option {j : J & {f : M -> R & (IsBumpIn psi Vc) (W j) f}}
+        & forall x, merely {k : nat & {b : {j : J & {f : M -> R & (IsBumpIn psi Vc) (W j) f}}
                      & ((s k = Some b) * (0 < b.2.1 x))%type}}}.
   Proof.
     pose proof (second_countable (M := M)) as sc. strip_truncations. destruct sc as [B [oB hB]].
     refine (lindelof_seq B hB (fun b z => Build_HProp (0 < b.2.1 z)) _ _).
-    - intro b. exact (issmoothfunction_open _ (fst (fst b.2.2)) _ (open_R_gt 0)).
+    - intro b. exact (issmoothfunction_open Uc phi psi Vc _ (fst (fst b.2.2)) _ (open_R_gt 0)).
     - intro x. pose proof (cW x) as c. strip_truncations. destruct c as [j w].
-      pose proof (bump_at (W j) (oW j) x w) as b. strip_truncations. destruct b as [f [bf pf]].
+      pose proof (bump_at Uc phi psi Vc (W j) (oW j) x w) as b. strip_truncations. destruct b as [f [bf pf]].
       exact (tr ((j; (f; bf)); pf)).
   Qed.
 
 End BumpCover.
-
-End Classical.

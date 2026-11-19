@@ -32,20 +32,15 @@ From Quince.Measure Require Import ExtendedReal SigmaAlgebra SigmaGenerated Meas
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section Cover.
-
-  Context {X : Type} (A : (X -> HProp) -> Type)
-    `{!IsSetAlgebra A} (mu0 : (X -> HProp) -> ennreal) `{!IsPreMeasure A mu0}.
 
   (** * 1. Finite unions of members of finite measure *)
 
   (** [U ∪ V] is the disjoint union of [U] and [V \ U]. *)
-  Lemma premeasure_join_le (U V : X -> HProp) (aU : A U) (aV : A V)
+  Lemma premeasure_join_le `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} (A : (X -> HProp) -> Type) `{IsSetAlgebra0 : !IsSetAlgebra A}
+      (mu0 : (X -> HProp) -> ennreal) `{IsPreMeasure0 : !IsPreMeasure A mu0}
+      (U V : X -> HProp) (aU : A U) (aV : A V)
     : mu0 (U ⊔ V) ≤ mu0 U + mu0 V.
   Proof.
     assert (e : U ⊔ V = U ⊔ (V ⊓ complement U)).
@@ -59,18 +54,24 @@ Section Cover.
     exact (premeasure_mono A mu0 _ _ (setalg_diff A V U aV aU) aV (fun x w => fst w)).
   Qed.
 
-  Lemma premeasure_union_upto_finite (F : nat -> X -> HProp) (aF : forall n, A (F n))
+  Lemma premeasure_union_upto_finite `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} (A : (X -> HProp) -> Type) `{IsSetAlgebra0 : !IsSetAlgebra A}
+      (mu0 : (X -> HProp) -> ennreal) `{IsPreMeasure0 : !IsPreMeasure A mu0}
+      (F : nat -> X -> HProp) (aF : forall n, A (F n))
     (fF : forall n, mu0 (F n) <> infty) (k : nat)
     : mu0 (union_upto F k) <> infty.
   Proof.
     induction k as [| k IH]; [exact (fF 0%nat) |].
-    refine (finite_le _ _ (premeasure_join_le _ _ (setalg_union_upto A F aF k) (aF k.+1%nat)) _).
+    refine (finite_le _ _ (premeasure_join_le A mu0 _ _ (setalg_union_upto A F aF k) (aF k.+1%nat)) _).
     exact (finite_plus _ _ IH (fF k.+1%nat)).
   Qed.
 
   (** * 2. The exhaustion and uniqueness *)
 
-  Definition exhaustion_of_cover (F : nat -> X -> HProp) (aF : forall n, A (F n))
+  Definition exhaustion_of_cover `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} (A : (X -> HProp) -> Type) `{IsSetAlgebra0 : !IsSetAlgebra A}
+      (mu0 : (X -> HProp) -> ennreal) `{IsPreMeasure0 : !IsPreMeasure A mu0}
+      (F : nat -> X -> HProp) (aF : forall n, A (F n))
     (fF : forall n, mu0 (F n) <> infty) (cF : forall x, merely {n : nat & F n x})
     : AlgebraExhaustion A mu0.
   Proof.
@@ -79,17 +80,23 @@ Section Cover.
     - exact (fun k x w => tr (inl w)).
     - intro x. pose proof (cF x) as w. strip_truncations.
       exact (tr (w.1; subset_union_upto_in F w.1 x w.2)).
-    - exact (premeasure_union_upto_finite F aF fF).
+    - exact (premeasure_union_upto_finite A mu0 F aF fF).
   Defined. (* data: the exhaustion's sets, read by the Example *)
 
-  Example exhaustion_of_cover_set (F : nat -> X -> HProp) (aF : forall n, A (F n))
+  Example exhaustion_of_cover_set `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} (A : (X -> HProp) -> Type) `{IsSetAlgebra0 : !IsSetAlgebra A}
+      (mu0 : (X -> HProp) -> ennreal) `{IsPreMeasure0 : !IsPreMeasure A mu0}
+      (F : nat -> X -> HProp) (aF : forall n, A (F n))
     (fF : forall n, mu0 (F n) <> infty) (cF : forall x, merely {n : nat & F n x})
-    : aexh_set A mu0 (exhaustion_of_cover F aF fF cF) 1 = F 0%nat ⊔ F 1%nat
+    : aexh_set A mu0 (exhaustion_of_cover A mu0 F aF fF cF) 1 = F 0%nat ⊔ F 1%nat
     := idpath.
 
   (** Uniqueness of the extension for a pre-measure with a cover by
       members of finite measure. *)
-  Theorem hk_unique_cover `{M : Measurable X} `{!IsSigmaAlgebra X}
+  Theorem hk_unique_cover `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} (A : (X -> HProp) -> Type) `{IsSetAlgebra0 : !IsSetAlgebra A}
+      (mu0 : (X -> HProp) -> ennreal) `{IsPreMeasure0 : !IsPreMeasure A mu0}
+      `{M : Measurable X} `{!IsSigmaAlgebra X}
     (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu}
     (hA : forall U, A U -> is_measurable U) (agree : forall U, A U -> mu U = mu0 U)
     `{HasTrChoice 0 nat}
@@ -97,8 +104,6 @@ Section Cover.
     (fF : forall n, mu0 (F n) <> infty) (cF : forall x, merely {n : nat & F n x})
     (E : X -> HProp) (g : measurable_generated A E)
     : mu E = hk_outer A mu0 E.
-  Proof. exact (hk_unique_generated A mu0 mu hA agree (exhaustion_of_cover F aF fF cF) E g). Qed.
+  Proof. exact (hk_unique_generated A mu0 mu hA agree (exhaustion_of_cover A mu0 F aF fF cF) E g). Qed.
 
 End Cover.
-
-End Classical.

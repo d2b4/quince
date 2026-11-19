@@ -40,23 +40,18 @@ From Quince.Statistics Require Import CharFnNormal NoncentralChiSquared.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 
 (** The sum of [r] ones is [r]. *)
-Lemma sum_fin_one (r : nat) : sum_fin r (fun _ => 1) = INR r.
+Lemma sum_fin_one `{ua : Univalence} (r : nat) : sum_fin r (fun _ => 1) = INR r.
 Proof.
   induction r as [| r IH].
   - rewrite INR_of_nat. reflexivity.
   - cbn [sum_fin]. rewrite IH, !INR_of_nat. cbn. cring_paths.
 Qed.
 
-Example sum_fin_one_two : sum_fin 2 (fun _ => 1) = INR 2 := sum_fin_one 2.
+Example sum_fin_one_two `{ua : Univalence} : sum_fin 2 (fun _ => 1) = INR 2 := sum_fin_one 2.
 
 (** * 1. Moments of the standard normal law *)
 
@@ -64,13 +59,14 @@ Section Moments.
 
   Context `{HasTrChoice 0 nat}.
 
-  #[local] Instance measurable_std_normal_density_mean
+  #[local] Instance measurable_std_normal_density_mean `{lem : ExcludedMiddle} `{ua : Univalence}
     : IsMeasurableMap (dens (normal_density 0 1 Rlt_0_1))
     := measurable_continuous_R _ (continuity_normal 0 1 Rlt_0_1).
 
   Local Notation N := (dprob (normal_density 0 1 Rlt_0_1)).
 
-  Lemma integrable_normal_id : IsIntegrable (pmeasure N) (fun x => x).
+  Lemma integrable_normal_id `{lem : ExcludedMiddle} `{ua : Univalence}
+      : IsIntegrable (pmeasure N) (fun x => x).
   Proof.
     pose proof (integrable_normal_mult (fun _ => 1)
                   (fun _ => transport (fun r => r ≤ 1) Rabs_R1^ (Rle_refl 1))) as h.
@@ -78,12 +74,14 @@ Section Moments.
     rewrite e in h. exact h.
   Qed.
 
-  Lemma normal_expectation_id : expectation N (fun x => x) = 0.
+  Lemma normal_expectation_id `{lem : ExcludedMiddle} `{ua : Univalence}
+      : expectation N (fun x => x) = 0.
   Proof.
     exact (expectation_density _ idmap (gi := integrable_normal_id) 0 (normal_mean 0 1 Rlt_0_1)).
   Qed.
 
-  Lemma normal_expectation_sq : expectation N (fun x => x * x) = 1.
+  Lemma normal_expectation_sq `{lem : ExcludedMiddle} `{ua : Univalence}
+      : expectation N (fun x => x * x) = 1.
   Proof.
     pose proof (snd (normal_variance 0 1 Rlt_0_1)) as v.
     assert (e : (fun x : R => (x + - 0) * (x + - 0)) = (fun x => x * x)).
@@ -93,7 +91,8 @@ Section Moments.
     cring_paths.
   Qed.
 
-  Lemma integrable_normal_shift_sq (c : R) : IsIntegrable (pmeasure N) (fun x => (x + c) * (x + c)).
+  Lemma integrable_normal_shift_sq `{lem : ExcludedMiddle} `{ua : Univalence}
+      (c : R) : IsIntegrable (pmeasure N) (fun x => (x + c) * (x + c)).
   Proof.
     assert (e : (fun x : R => (x + c) * (x + c)) = (fun x => x * x + ((c + c) * x + c * c))).
     { apply path_forall. intro x. cring_paths. }
@@ -104,7 +103,7 @@ Section Moments.
                                  (IsIntegrable0 := integrable_scal _ (c + c) idmap))).
   Qed.
 
-  Lemma normal_expectation_shift_sq (c : R)
+  Lemma normal_expectation_shift_sq `{lem : ExcludedMiddle} `{ua : Univalence} (c : R)
     : expectation N (fun x => (x + c) * (x + c)) = 1 + c * c.
   Proof.
     assert (e : (fun x : R => (x + c) * (x + c)) = (fun x => x * x + ((c + c) * idmap x + c * c))).
@@ -126,10 +125,9 @@ End Moments.
 
 Section Sums.
 
-  Context {X : Type} `{IsSigmaAlgebra X}
-    (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}.
-
-  Lemma expectation_sum_fin (n : nat) (h : Fin n -> X -> R)
+  Lemma expectation_sum_fin `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (P : (X -> HProp) -> R)
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (n : nat) (h : Fin n -> X -> R)
     (hi : forall j, IsIntegrable (pmeasure P) (h j))
     : expectation P (fun x => sum_fin n (fun j => h j x))
       = sum_fin n (fun j => expectation P (h j)).
@@ -146,7 +144,10 @@ Section Sums.
 
   (** Two random variables with one law on Borel sets have one mean. *)
 
-  Lemma expectation_same_law (f g : X -> R) `{!IsMeasurableMap f} `{!IsMeasurableMap g}
+  Lemma expectation_same_law `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (P : (X -> HProp) -> R)
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+      (f g : X -> R) `{!IsMeasurableMap f} `{!IsMeasurableMap g}
     (e : forall E, is_measurable E -> pmeasure P (preimage f E) = pmeasure P (preimage g E))
     : ((IsIntegrable (pmeasure P) g -> IsIntegrable (pmeasure P) f)
        * (expectation P f = expectation P g))%type.
@@ -168,12 +169,11 @@ End Sums.
 
 Section Mean.
 
-  Context `{HasTrChoice 0 nat} {X : Type} `{IsSigmaAlgebra X}
-    (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}
-    (Z : nat -> X -> R) (hm : forall k, IsMeasurableMap (Z k)) (hi : IndependentRVSeq P Z)
-    (hZ : forall k, law P (Z k) = dprob (normal_density 0 1 Rlt_0_1)).
-
-  Lemma integrable_shift_sq (k : nat) (c : R)
+  Lemma integrable_shift_sq `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{HasTrChoice0 : !HasTrChoice 0 nat} {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X}
+      (P : (X -> HProp) -> R) `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (Z : nat -> X -> R)
+      (hm : forall k, IsMeasurableMap (Z k))
+      (hZ : forall k, law P (Z k) = dprob (normal_density 0 1 Rlt_0_1)) (k : nat) (c : R)
     : IsIntegrable (pmeasure P) (fun x => (Z k x + c) * (Z k x + c)).
   Proof.
     pose proof (hm k).
@@ -181,7 +181,11 @@ Section Mean.
     exact (integrable_of_law P (Z k) (fun y => (y + c) * (y + c)) (IsIntegrable0 := l)).
   Qed.
 
-  Lemma expectation_shift_sq (k : nat) (c : R)
+  Lemma expectation_shift_sq `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{HasTrChoice0 : !HasTrChoice 0 nat} {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X}
+      (P : (X -> HProp) -> R) `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (Z : nat -> X -> R)
+      (hm : forall k, IsMeasurableMap (Z k))
+      (hZ : forall k, law P (Z k) = dprob (normal_density 0 1 Rlt_0_1)) (k : nat) (c : R)
     : expectation P (fun x => (Z k x + c) * (Z k x + c)) = 1 + c * c.
   Proof.
     pose proof (hm k).
@@ -193,20 +197,29 @@ Section Mean.
     rewrite (hZ k). exact (normal_expectation_shift_sq c).
   Qed.
 
-  Theorem nc_chi2_mean_sum (r : nat) (m : Fin r -> R)
+  Theorem nc_chi2_mean_sum `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{HasTrChoice0 : !HasTrChoice 0 nat} {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X}
+      (P : (X -> HProp) -> R) `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (Z : nat -> X -> R)
+      (hm : forall k, IsMeasurableMap (Z k))
+      (hZ : forall k, law P (Z k) = dprob (normal_density 0 1 Rlt_0_1)) (r : nat) (m : Fin r -> R)
     : expectation P (fun x => sum_fin r (fun j => (Z (fin_to_nat j) x + m j)
                                                  * (Z (fin_to_nat j) x + m j)))
       = INR r + dot m m.
   Proof.
     rewrite (expectation_sum_fin P r
                (fun j x => (Z (fin_to_nat j) x + m j) * (Z (fin_to_nat j) x + m j))
-               (fun j => integrable_shift_sq _ _)).
-    rewrite (sum_fin_ext r _ _ (fun j => expectation_shift_sq (fin_to_nat j) (m j))).
+               (fun j => (integrable_shift_sq P Z hm hZ) _ _)).
+    rewrite (sum_fin_ext r _ _ (fun j => (expectation_shift_sq P Z hm hZ) (fin_to_nat j) (m j))).
     rewrite sum_fin_plus, sum_fin_one. reflexivity.
   Qed.
 
   (** The mean of [χ²_r(λ)] is [r + λ] (Gentle, Table A.3). *)
-  Theorem nc_chi2_mean (r : nat) (m : Fin r -> R) (W : X -> R) `{!IsMeasurableMap W}
+  Theorem nc_chi2_mean `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{HasTrChoice0 : !HasTrChoice 0 nat} {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X}
+      (P : (X -> HProp) -> R) `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (Z : nat -> X -> R)
+      (hm : forall k, IsMeasurableMap (Z k)) (hi : IndependentRVSeq P Z)
+      (hZ : forall k, law P (Z k) = dprob (normal_density 0 1 Rlt_0_1))
+      (r : nat) (m : Fin r -> R) (W : X -> R) `{!IsMeasurableMap W}
     (hW : forall E, is_measurable E -> pmeasure P (preimage W E) = nc_chi2 r m E)
     : prod (IsIntegrable (pmeasure P) W) (expectation P W = INR r + dot m m).
   Proof.
@@ -220,10 +233,8 @@ Section Mean.
     destruct (expectation_same_law P W S
                 (fun E mE => hW E mE @ (nc_chi2_law P Z hm hi hZ r m E mE)^)) as [iW eW].
     split.
-    - exact (iW (integrable_sum_fin (pmeasure P) r _ (fun j => integrable_shift_sq _ _))).
-    - exact (eW @ nc_chi2_mean_sum r m).
+    - exact (iW (integrable_sum_fin (pmeasure P) r _ (fun j => (integrable_shift_sq P Z hm hZ) _ _))).
+    - exact (eW @ (nc_chi2_mean_sum P Z hm hZ) r m).
   Qed.
 
 End Mean.
-
-End Classical.

@@ -45,11 +45,6 @@ From Quince.Statistics Require Import JointDensity GaussianVector GaussianOrthog
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 
@@ -107,7 +102,8 @@ Example cochran_block_empty `{Funext} {k : nat} (b : Fin 0 -> Fin k) (nu w : Fin
 Section Forms.
 
 
-  Lemma measurable_quad_form {n : nat} (A : matrix (R := R) n n) : IsMeasurableMap (quad_form A).
+  Lemma measurable_quad_form `{lem : ExcludedMiddle} `{ua : Univalence}
+      {n : nat} (A : matrix (R := R) n n) : IsMeasurableMap (quad_form A).
   Proof.
     change (IsMeasurableMap
               (fun v : Fin n -> R => sum_fin n (fun i => v i * sum_fin n (fun j => A i j * v j)))).
@@ -121,7 +117,8 @@ Section Forms.
     exact (measurable_real_mult (fun v => v i) _).
   Qed.
 
-  Lemma measurable_cochran_forms {k d : nat} (A : Fin k -> matrix (R := R) d d) (l : nat)
+  Lemma measurable_cochran_forms `{lem : ExcludedMiddle} `{ua : Univalence}
+      {k d : nat} (A : Fin k -> matrix (R := R) d d) (l : nat)
     : IsMeasurableMap (cochran_forms A l).
   Proof.
     unfold cochran_forms. destruct (dec (l < k)%nat) as [lt | nl].
@@ -131,7 +128,8 @@ Section Forms.
   Qed.
 
   (** At [y = Q z + μ], the form of [Q Dᵢ Qᵀ] is [Σ_{b j = i} (zⱼ + νⱼ)²]. *)
-  Lemma cochran_form_block {k d : nat} (Q : matrix (R := R) d d) (hQ : matrix_orthogonal Q)
+  Lemma cochran_form_block `{lem : ExcludedMiddle} `{ua : Univalence}
+      {k d : nat} (Q : matrix (R := R) d d) (hQ : matrix_orthogonal Q)
     (b : Fin d -> Fin k) (i : Fin k) (mu z : Fin d -> R)
     : quad_form (matrix_mult Q (matrix_mult (matrix_diag (fun j => kronecker k (b j) i))
                                   (matrix_transpose Q)))
@@ -155,14 +153,10 @@ End Forms.
 
 Section Independent.
 
-  Context `{HasTrChoice 0 nat} {X : Type} `{IsSigmaAlgebra X}
-    (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}
-    (Z : nat -> X -> R) (hm : forall k, IsMeasurableMap (Z k)) (hi : IndependentRVSeq P Z)
-    (hZ : forall k, law P (Z k) = dprob (normal_density 0 1 Rlt_0_1)).
-
   #[local] Existing Instance R_decpaths.
 
-  Lemma measurable_cochran_block {k d : nat} (b : Fin d -> Fin k) (nu : Fin d -> R) (l : nat)
+  Lemma measurable_cochran_block `{lem : ExcludedMiddle} `{ua : Univalence}
+      {k d : nat} (b : Fin d -> Fin k) (nu : Fin d -> R) (l : nat)
     : IsMeasurableMap (cochran_block b nu l).
   Proof.
     apply measurable_sum_fin_real. intros j.
@@ -174,7 +168,8 @@ Section Independent.
     - exact (measurable_const_map 0).
   Qed.
 
-  Lemma cochran_form_group {k d : nat} (A : Fin k -> matrix (R := R) d d)
+  Lemma cochran_form_group `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} (Z : nat -> X -> R) {k d : nat} (A : Fin k -> matrix (R := R) d d)
     (Q : matrix (R := R) d d) (hQ : matrix_orthogonal Q) (b : Fin d -> Fin k)
     (hA : forall i, A i = matrix_mult Q (matrix_mult (matrix_diag (fun j => kronecker k (b j) i))
                                                     (matrix_transpose Q)))
@@ -209,7 +204,12 @@ Section Independent.
   Qed.
 
   (** Cochran's theorem, the independence (Gentle, Theorem 5.13). *)
-  Theorem cochran_independent {k d : nat} (A : Fin k -> matrix (R := R) d d)
+  Theorem cochran_independent `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{HasTrChoice0 : !HasTrChoice 0 nat} {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X}
+      (P : (X -> HProp) -> R) `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (Z : nat -> X -> R)
+      (hm : forall k, IsMeasurableMap (Z k)) (hi : IndependentRVSeq P Z)
+      (hZ : forall k, law P (Z k) = dprob (normal_density 0 1 Rlt_0_1))
+      {k d : nat} (A : Fin k -> matrix (R := R) d d)
     (hs : forall i, matrix_symmetric (A i))
     (hsum : forall u v, sum_fin k (fun i => A i u v) = identity_matrix d u v)
     (hr : sum_fin k (fun i => matrix_rank (A i)) = d) (mu : Fin d -> R)
@@ -222,7 +222,7 @@ Section Independent.
                 = (fun l x => cochran_block b (matrix_apply (matrix_transpose Q) mu) l
                                 (group_vec Z (cochran_labels b) d l x))).
     { apply path_forall; intros l. apply path_forall; intros x.
-      exact (cochran_form_group A Q hQ b hA mu l x). }
+      exact (cochran_form_group Z A Q hQ b hA mu l x). }
     rewrite e.
     refine (independent_group_map P Z hm hi (cochran_labels b) d _ _).
     - exact HasTrChoice0.
@@ -230,5 +230,3 @@ Section Independent.
   Qed.
 
 End Independent.
-
-End Classical.

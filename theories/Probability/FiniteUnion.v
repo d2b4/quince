@@ -29,26 +29,18 @@ From Quince.Measure Require Import SigmaAlgebra FiniteMeasure MeasureMonotone.
 From Quince.Probability Require Import ProbabilityMeasure FiniteSpace.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section FiniteUnion.
-
-  Context {X : Type} `{IsSigmaAlgebra X}
-    (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}.
 
   (** * 1. Unions over [Fin n] *)
 
-  Lemma sup_fin_zero (U : Fin 0 -> X -> HProp) : sup U = ⊥.
+  Lemma sup_fin_zero `{ua : Univalence} {X : Type} (U : Fin 0 -> X -> HProp) : sup U = ⊥.
   Proof.
     apply path_subset.
     - apply subset_sup_least. intros [].
     - intros x [].
   Qed.
 
-  Lemma sup_fin_succ (n : nat) (U : Fin (S n) -> X -> HProp)
+  Lemma sup_fin_succ `{ua : Univalence} {X : Type} (n : nat) (U : Fin (S n) -> X -> HProp)
     : sup U = sup (fun k => U (inl k)) ⊔ U (inr tt).
   Proof.
     apply path_subset.
@@ -60,7 +52,8 @@ Section FiniteUnion.
       + exact (tr (inr tt; u)).
   Qed.
 
-  Lemma measurable_sup_fin (n : nat) (U : Fin n -> X -> HProp)
+  Lemma measurable_sup_fin `{ua : Univalence}
+      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (n : nat) (U : Fin n -> X -> HProp)
     (mU : forall k, is_measurable (U k))
     : is_measurable (sup U).
   Proof.
@@ -70,7 +63,9 @@ Section FiniteUnion.
       exact (measurable_join _ _ (IH _ (fun k => mU (inl k))) (mU (inr tt))).
   Qed.
 
-  Theorem prob_sup_fin_le (n : nat) (U : Fin n -> X -> HProp)
+  Theorem prob_sup_fin_le `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (P : (X -> HProp) -> R)
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (n : nat) (U : Fin n -> X -> HProp)
     (mU : forall k, is_measurable (U k))
     : P (sup U) ≤ sum_fin n (fun k => P (U k)).
   Proof.
@@ -84,7 +79,8 @@ Section FiniteUnion.
 
   (** * 2. Unions over a finite type *)
 
-  Lemma sup_equiv {I : Type} (n : nat) (e : I <~> Fin n) (U : I -> X -> HProp)
+  Lemma sup_equiv `{ua : Univalence}
+      {X : Type} {I : Type} (n : nat) (e : I <~> Fin n) (U : I -> X -> HProp)
     : sup U = sup (fun k => U (e^-1 k)).
   Proof.
     apply path_subset.
@@ -93,28 +89,30 @@ Section FiniteUnion.
     - apply subset_sup_least. intros k x u. exact (tr (e^-1 k; u)).
   Qed.
 
-  Context {I : Type} `{Finite I} (U : I -> X -> HProp) (mU : forall i, is_measurable (U i)).
-
-  Theorem measurable_sup_finite : is_measurable (sup U).
+  Theorem measurable_sup_finite `{ua : Univalence}
+      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} {I : Type} `{H1 : !Finite I}
+      (U : I -> X -> HProp) (mU : forall i, is_measurable (U i)) : is_measurable (sup U).
   Proof.
     refine (Trunc_rec (fun e => _) (merely_equiv_fin I)).
     rewrite (sup_equiv _ e). exact (measurable_sup_fin _ _ (fun k => mU _)).
   Qed.
 
-  Theorem prob_sup_finite_le : P (sup U) ≤ fsum (fun i => P (U i)).
+  Theorem prob_sup_finite_le `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (P : (X -> HProp) -> R)
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} {I : Type} `{H1 : !Finite I}
+      (U : I -> X -> HProp) (mU : forall i, is_measurable (U i))
+      : P (sup U) ≤ fsum (fun i => P (U i)).
   Proof.
     pose proof (merely_equiv_fin I) as e. strip_truncations.
-    rewrite (fsum_enum _ e), (sup_equiv _ e). exact (prob_sup_fin_le _ _ (fun k => mU _)).
+    rewrite (fsum_enum _ e), (sup_equiv _ e). exact (prob_sup_fin_le P _ _ (fun k => mU _)).
   Qed.
 
 End FiniteUnion.
 
 (** * 3. Examples *)
 
-Example prob_sup_fin_one {X : Type} `{IsSigmaAlgebra X}
+Example prob_sup_fin_one `{lem : ExcludedMiddle} `{ua : Univalence} {X : Type} `{IsSigmaAlgebra X}
   (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P} (U : Fin 1 -> X -> HProp)
   (mU : forall k, is_measurable (U k))
   : P (sup U) ≤ 0 + P (U (inr tt)).
 Proof. exact (prob_sup_fin_le P 1 U mU). Qed.
-
-End Classical.

@@ -49,11 +49,6 @@ From Quince.MDP Require Import DvoretzkyL2 TsitsiklisTruncation TsitsiklisNorm T
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 
 (** * 1. The restarted runs of the noise *)
@@ -67,39 +62,16 @@ Fixpoint ts_noise_runs {X : Type} {n : nat} (alpha beta w : nat -> Fin n -> X ->
                        + beta (t + t0)%nat i z * w (t + t0)%nat i z
      end.
 
-Example ts_noise_runs_one {X : Type} (w : nat -> Fin 1 -> X -> R) (z : X)
+Example ts_noise_runs_one `{ua : Univalence} {X : Type} (w : nat -> Fin 1 -> X -> R) (z : X)
   : ts_noise_runs (fun _ _ _ => 1) (fun _ _ _ => 1) w (inr tt) 1 0 z = w 0%nat (inr tt) z.
 Proof. change ((1 - 1) * 0 + 1 * w 0%nat (inr tt) z = w 0%nat (inr tt) z). cring_paths. Qed.
 
 (** * 2. Theorem 3 *)
 
 Section Theorem3.
-  Context `{HasTrChoice 0 nat} {X : Type} `{IsSigmaAlgebra X}
-    (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}
-    (F : nat -> (X -> HProp) -> Type) `{!IsFiltration F}.
-  Context {n : nat} (x alpha beta w Fd Bd : nat -> Fin n -> X -> R) (rho C : R)
-    (hr0 : 0 < rho) (hr1 : rho < 1)
-    `{hw : forall t i, IsLp (pmeasure P) 2 (w t i)}
-    (ma : forall i, IsAdapted F (fun t => alpha t i))
-    (mb : forall i, IsAdapted F (fun t => beta t i))
-    (mw : forall t i, @IsMeasurableMap X R (F (S t)) _ (w t i))
-    (mB : forall i, IsAdapted F (fun t => Bd t i))
-    (ha01 : ae (pmeasure P) (fun z => forall t i, (0 ≤ alpha t i z) * (alpha t i z ≤ 1)))
-    (hb0 : ae (pmeasure P) (fun z => forall t i, 0 ≤ beta t i z))
-    (hba : ae (pmeasure P) (fun z => forall t i, beta t i z ≤ alpha t i z))
-    (ha : ae (pmeasure P) (fun z => forall i, cv_infty (sum_range (fun t => alpha t i z))))
-    (hC : forall i, ae (pmeasure P) (fun z => forall N, sum_range (fun t => beta t i z * beta t i z) N ≤ C))
-    (hce : forall t i, cond_exp (pmeasure P) (F t) (filtration_sigma t) (filtration_sub t)
-                         (l2_class (pmeasure P) (w t i)) = zero_l2 (pmeasure P))
-    (hv : forall t i, {g : X -> ennreal
-                       & prod (is_cond_exp_pos (pmeasure P) (F t) (fun z => of_real (w t i z * w t i z)) g)
-                           (ae (pmeasure P) (fun z => g z ≤ of_real (Bd t i z)))})
-    (hB : forall i, ae (pmeasure P) (fun z => merely {b : R & forall t, Bd t i z ≤ b}))
-    (hF : ae (pmeasure P) (fun z => forall t i, Rabs (Fd t i z) ≤ rho * vmax_abs n (fun j => x t j z)))
-    (hbd : ae (pmeasure P) (fun z => merely {c : R & forall t i, Rabs (x t i z) ≤ c}))
-    (hrec : forall t i z, x (S t) i z = (1 - alpha t i z) * x t i z + beta t i z * (Fd t i z + w t i z)).
 
-  Local Lemma hrec_noise (i : Fin n) (t : nat) (z : X)
+  Local Lemma hrec_noise `{ua : Univalence}
+      {X : Type} {n : nat} (alpha beta w : nat -> Fin n -> X -> R) (i : Fin n) (t : nat) (z : X)
     : ts_noise_runs alpha beta w i (S t) 0 z
       = (1 - alpha t i z) * ts_noise_runs alpha beta w i t 0 z + w t i z * beta t i z.
   Proof.
@@ -110,7 +82,27 @@ Section Theorem3.
   Qed.
 
   (** The runs from 0 tend to 0, by lemma 1 with random bounds. *)
-  Lemma noise_runs_cv
+  Lemma noise_runs_cv `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{HasTrChoice0 : !HasTrChoice 0 nat} {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X}
+      (P : (X -> HProp) -> R) `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+      (F : nat -> (X -> HProp) -> Type) `{IsFiltration0 : !IsFiltration F} {n : nat}
+      (alpha beta w Bd : nat -> Fin n -> X -> R) (C : R)
+      `{hw : forall t i, IsLp (pmeasure P) 2 (w t i)}
+      (ma : forall i, IsAdapted F (fun t => alpha t i))
+      (mb : forall i, IsAdapted F (fun t => beta t i))
+      (mw : forall t i, @IsMeasurableMap X R (F (S t)) _ (w t i))
+      (mB : forall i, IsAdapted F (fun t => Bd t i))
+      (ha01 : ae (pmeasure P) (fun z => forall t i, (0 ≤ alpha t i z) * (alpha t i z ≤ 1)))
+      (hb0 : ae (pmeasure P) (fun z => forall t i, 0 ≤ beta t i z))
+      (hba : ae (pmeasure P) (fun z => forall t i, beta t i z ≤ alpha t i z))
+      (ha : ae (pmeasure P) (fun z => forall i, cv_infty (sum_range (fun t => alpha t i z))))
+      (hC : forall i, ae (pmeasure P) (fun z => forall N, sum_range (fun t => beta t i z * beta t i z) N ≤ C))
+      (hce : forall t i, cond_exp (pmeasure P) (F t) (filtration_sigma t) (filtration_sub t)
+                         (l2_class (pmeasure P) (w t i)) = zero_l2 (pmeasure P))
+      (hv : forall t i, {g : X -> ennreal
+                       & prod (is_cond_exp_pos (pmeasure P) (F t) (fun z => of_real (w t i z * w t i z)) g)
+                           (ae (pmeasure P) (fun z => g z ≤ of_real (Bd t i z)))})
+      (hB : forall i, ae (pmeasure P) (fun z => merely {b : R & forall t, Bd t i z ≤ b}))
     : ae (pmeasure P) (fun z => forall i, Un_cv (fun t => ts_noise_runs alpha beta w i t 0 z) 0).
   Proof.
     refine (ae_forall_fin (pmeasure P) n _ _). intros i.
@@ -123,14 +115,38 @@ Section Theorem3.
              (fun t => ae_mono _ _ _ (fun z h => Rle_trans _ _ _ (snd h t i) (snd (fst h t i)))
                          (ae_and _ _ _ ha01 hba))
              (fun t => hce t i) (fun t => hv t i) (hB i) (ae_mono _ _ _ (fun z h => h i) ha)
-             (hrec_noise i) C (hC i)).
+             (hrec_noise alpha beta w i) C (hC i)).
   Qed.
 
   (** Tsitsiklis's theorem 3: bounded iterates tend to 0 almost surely. *)
-  Theorem tsitsiklis_theorem3 : ae (pmeasure P) (fun z => forall i, Un_cv (fun t => x t i z) 0).
+  Theorem tsitsiklis_theorem3 `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{HasTrChoice0 : !HasTrChoice 0 nat} {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X}
+      (P : (X -> HProp) -> R) `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+      (F : nat -> (X -> HProp) -> Type) `{IsFiltration0 : !IsFiltration F} {n : nat}
+      (x alpha beta w Fd Bd : nat -> Fin n -> X -> R) (rho C : R) (hr0 : 0 < rho) (hr1 : rho < 1)
+      `{hw : forall t i, IsLp (pmeasure P) 2 (w t i)}
+      (ma : forall i, IsAdapted F (fun t => alpha t i))
+      (mb : forall i, IsAdapted F (fun t => beta t i))
+      (mw : forall t i, @IsMeasurableMap X R (F (S t)) _ (w t i))
+      (mB : forall i, IsAdapted F (fun t => Bd t i))
+      (ha01 : ae (pmeasure P) (fun z => forall t i, (0 ≤ alpha t i z) * (alpha t i z ≤ 1)))
+      (hb0 : ae (pmeasure P) (fun z => forall t i, 0 ≤ beta t i z))
+      (hba : ae (pmeasure P) (fun z => forall t i, beta t i z ≤ alpha t i z))
+      (ha : ae (pmeasure P) (fun z => forall i, cv_infty (sum_range (fun t => alpha t i z))))
+      (hC : forall i, ae (pmeasure P) (fun z => forall N, sum_range (fun t => beta t i z * beta t i z) N ≤ C))
+      (hce : forall t i, cond_exp (pmeasure P) (F t) (filtration_sigma t) (filtration_sub t)
+                         (l2_class (pmeasure P) (w t i)) = zero_l2 (pmeasure P))
+      (hv : forall t i, {g : X -> ennreal
+                       & prod (is_cond_exp_pos (pmeasure P) (F t) (fun z => of_real (w t i z * w t i z)) g)
+                           (ae (pmeasure P) (fun z => g z ≤ of_real (Bd t i z)))})
+      (hB : forall i, ae (pmeasure P) (fun z => merely {b : R & forall t, Bd t i z ≤ b}))
+      (hF : ae (pmeasure P) (fun z => forall t i, Rabs (Fd t i z) ≤ rho * vmax_abs n (fun j => x t j z)))
+      (hbd : ae (pmeasure P) (fun z => merely {c : R & forall t i, Rabs (x t i z) ≤ c}))
+      (hrec : forall t i z, x (S t) i z = (1 - alpha t i z) * x t i z + beta t i z * (Fd t i z + w t i z))
+      : ae (pmeasure P) (fun z => forall i, Un_cv (fun t => x t i z) 0).
   Proof.
     refine (ae_mono _ _ _ _ (ae_and _ _ _ (ae_and _ _ _ (ae_and _ _ _ (ae_and _ _ _
-              (ae_and _ _ _ (ae_and _ _ _ noise_runs_cv ha01) hb0) hba) ha) hF) hbd)).
+              (ae_and _ _ _ (ae_and _ _ _ (noise_runs_cv P F alpha beta w Bd C ma mb mw mB ha01 hb0 hba ha hC hce hv hB) ha01) hb0) hba) ha) hF) hbd)).
     intros z [[[[[[hcz haz] hbz] hbaz] hdz] hFz] hbdz] i.
     exact (contract_cv (fun t i => x t i z) (fun t i => alpha t i z) (fun t i => beta t i z)
              (fun t i => w t i z) (fun t i => Fd t i z) (fun i t t0 => ts_noise_runs alpha beta w i t t0 z)
@@ -143,23 +159,24 @@ End Theorem3.
 (** * 3. The form with a fixed point *)
 
 Section Instances.
-  Context `{HasTrChoice 0 nat} {X : Type} `{IsSigmaAlgebra X}
-    (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}
-    (F : nat -> (X -> HProp) -> Type) `{!IsFiltration F}.
-  Context {n : nat} (x alpha w Fd : nat -> Fin n -> X -> R) (rho C : R) (hr0 : 0 < rho) (hr1 : rho < 1)
-    `{hw : forall t i, IsLp (pmeasure P) 2 (w t i)}
-    (ma : forall i, IsAdapted F (fun t => alpha t i))
-    (mw : forall t i, @IsMeasurableMap X R (F (S t)) _ (w t i))
-    (ha01 : ae (pmeasure P) (fun z => forall t i, (0 ≤ alpha t i z) * (alpha t i z ≤ 1)))
-    (ha : ae (pmeasure P) (fun z => forall i, cv_infty (sum_range (fun t => alpha t i z))))
-    (hC : forall i, ae (pmeasure P) (fun z => forall N, sum_range (fun t => alpha t i z * alpha t i z) N ≤ C))
-    (hce : forall t i, cond_exp (pmeasure P) (F t) (filtration_sigma t) (filtration_sub t)
-                         (l2_class (pmeasure P) (w t i)) = zero_l2 (pmeasure P))
-    (hbd : ae (pmeasure P) (fun z => merely {c : R & forall t i, Rabs (x t i z) ≤ c})).
 
   (** The form with a fixed point [x*]: [x_{t+1} = xₜ + αₜ (Fₜ - xₜ + wₜ)] with
       [|Fₜ(i) - x*(i)| ≤ ρ ‖xₜ - x*‖] tends to [x*] almost surely. *)
-  Theorem tsitsiklis_theorem3_fixed (xs : Fin n -> R) (Bd : nat -> Fin n -> X -> R)
+  Theorem tsitsiklis_theorem3_fixed `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{HasTrChoice0 : !HasTrChoice 0 nat} {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X}
+      (P : (X -> HProp) -> R) `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+      (F : nat -> (X -> HProp) -> Type) `{IsFiltration0 : !IsFiltration F} {n : nat}
+      (x alpha w Fd : nat -> Fin n -> X -> R) (rho C : R) (hr0 : 0 < rho) (hr1 : rho < 1)
+      `{hw : forall t i, IsLp (pmeasure P) 2 (w t i)}
+      (ma : forall i, IsAdapted F (fun t => alpha t i))
+      (mw : forall t i, @IsMeasurableMap X R (F (S t)) _ (w t i))
+      (ha01 : ae (pmeasure P) (fun z => forall t i, (0 ≤ alpha t i z) * (alpha t i z ≤ 1)))
+      (ha : ae (pmeasure P) (fun z => forall i, cv_infty (sum_range (fun t => alpha t i z))))
+      (hC : forall i, ae (pmeasure P) (fun z => forall N, sum_range (fun t => alpha t i z * alpha t i z) N ≤ C))
+      (hce : forall t i, cond_exp (pmeasure P) (F t) (filtration_sigma t) (filtration_sub t)
+                         (l2_class (pmeasure P) (w t i)) = zero_l2 (pmeasure P))
+      (hbd : ae (pmeasure P) (fun z => merely {c : R & forall t i, Rabs (x t i z) ≤ c}))
+      (xs : Fin n -> R) (Bd : nat -> Fin n -> X -> R)
     (mB : forall i, IsAdapted F (fun t => Bd t i))
     (hv : forall t i, {g : X -> ennreal
                        & prod (is_cond_exp_pos (pmeasure P) (F t) (fun z => of_real (w t i z * w t i z)) g)
@@ -188,5 +205,3 @@ Section Instances.
     assert (e : x t i z - xs i - 0 = x t i z - xs i) by cring_paths. rewrite e in d. exact d.
   Qed.
 End Instances.
-
-End Classical.

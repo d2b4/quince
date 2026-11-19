@@ -37,32 +37,26 @@ From Quince.Measure Require Import ExtendedArith SigmaAlgebra SigmaGenerated Mea
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_ennreal.
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance measurable_prod.
 
 (** * 1. Measures of sections *)
 
-Definition prod_measure {X Y : Type} `{Measurable X}
+Definition prod_measure `{lem : ExcludedMiddle} `{ua : Univalence} {X Y : Type} `{Measurable X}
   (mu : (X -> HProp) -> ennreal) (nu : (Y -> HProp) -> ennreal) (E : X * Y -> HProp) : ennreal
   := lintegral mu (fun x => nu (section_l E x)).
 
-Example prod_measure_at {X Y : Type} `{Measurable X}
+Example prod_measure_at `{lem : ExcludedMiddle} `{ua : Univalence} {X Y : Type} `{Measurable X}
   (mu : (X -> HProp) -> ennreal) (nu : (Y -> HProp) -> ennreal) (E : X * Y -> HProp)
   : prod_measure mu nu E = lintegral mu (fun x => nu (section_l E x)) := idpath.
 
 Section ProductMeasure.
 
-  Context {X Y : Type} `{IsSigmaAlgebra X} `{IsSigmaAlgebra Y}
-    (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu}
-    (nu : (Y -> HProp) -> ennreal) `{!IsMeasure nu}.
-
-  Lemma measurable_section_measure (hnu : forall V, is_measurable V -> nu V <> infty)
+  Lemma measurable_section_measure `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X Y : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} {H1 : Measurable Y}
+      `{H2 : !IsSigmaAlgebra Y} (nu : (Y -> HProp) -> ennreal) `{IsMeasure1 : !IsMeasure nu}
+      (hnu : forall V, is_measurable V -> nu V <> infty)
     (E : X * Y -> HProp) (mE : measurable_prod E)
     : IsMeasurableMap (fun x => nu (section_l E x)).
   Proof.
@@ -76,7 +70,10 @@ Section ProductMeasure.
   (** * 2. The product measure *)
 
   (** A measure whenever the measures of sections are measurable. *)
-  Global Instance ismeasure_prod_measure
+  Global Instance ismeasure_prod_measure `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X Y : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} {H1 : Measurable Y}
+      `{H2 : !IsSigmaAlgebra Y} (mu : (X -> HProp) -> ennreal) `{IsMeasure0 : !IsMeasure mu}
+      (nu : (Y -> HProp) -> ennreal) `{IsMeasure1 : !IsMeasure nu}
     (hsec : forall E : X * Y -> HProp, measurable_prod E
             -> IsMeasurableMap (fun x => nu (section_l E x)))
     : IsMeasure (prod_measure mu nu).
@@ -103,7 +100,10 @@ Section ProductMeasure.
 
   (** * 3. Rectangles *)
 
-  Theorem prod_measure_rect (A : X -> HProp) (B : Y -> HProp) (mA : is_measurable A)
+  Theorem prod_measure_rect `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X Y : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} {H1 : Measurable Y}
+      (mu : (X -> HProp) -> ennreal) `{IsMeasure0 : !IsMeasure mu} (nu : (Y -> HProp) -> ennreal)
+      `{IsMeasure1 : !IsMeasure nu} (A : X -> HProp) (B : Y -> HProp) (mA : is_measurable A)
     (hB : nu B <> infty)
     : prod_measure mu nu (rect A B) = mu A * nu B.
   Proof.
@@ -123,5 +123,3 @@ Section ProductMeasure.
   Qed.
 
 End ProductMeasure.
-
-End Classical.

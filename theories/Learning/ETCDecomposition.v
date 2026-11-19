@@ -47,29 +47,17 @@ From Quince.Learning Require Import ExploreCommit ExploreCommitRegret StackRun S
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 
 (** * 1. Lemma 4.5 for ETC *)
 
 Section Decomposition.
 
-  Context `{HasTrChoice 0 nat} {X : Type} `{IsSigmaAlgebra X}
-    (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}
-    (k : nat) (Z : nat -> X -> R) (mZ : forall j, IsMeasurableMap (Z j))
-    (hZ : IndependentRVSeq P Z)
-    (enc : Fin (S k) -> nat -> nat)
-    (henc : forall i s j r, enc i s = enc j r -> ((i = j) * (s = r))%type)
-    (mu : Fin (S k) -> R) (iZ : forall i s, IsIntegrable (pmeasure P) (Z (enc i s)))
-    (hmu : forall i s, expectation P (Z (enc i s)) = mu i)
-    (arm : nat -> Fin (S k)) (m : nat)
-    (hcount : forall i, sum_range (fun t => ind (arm t = i)) (m * S k)%nat = INR m).
-
-  Lemma integrable_etc_gt (n : nat) (i : Fin (S k)) (s : nat)
+  Lemma integrable_etc_gt `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (P : (X -> HProp) -> R)
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (k : nat) (Z : nat -> X -> R)
+      (mZ : forall j, IsMeasurableMap (Z j)) (enc : Fin (S k) -> nat -> nat)
+      (arm : nat -> Fin (S k)) (m : nat) (n : nat) (i : Fin (S k)) (s : nat)
     : IsIntegrable (pmeasure P) (etc_gt k Z enc arm m n i s).
   Proof.
     pose proof (measurable_etc_gt arm m (fun j r => Z (enc j r)) (fun j r => mZ _) n i s).
@@ -80,12 +68,21 @@ Section Decomposition.
   Qed.
 
   (** [E [1{s < T_i(n)} X_{s,i}] = μ_i P (s < T_i(n))]. *)
-  Lemma expect_etc_gt (n : nat) (i : Fin (S k)) (s : nat)
+  Lemma expect_etc_gt `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{HasTrChoice0 : !HasTrChoice 0 nat} {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X}
+      (P : (X -> HProp) -> R) `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (k : nat)
+      (Z : nat -> X -> R) (mZ : forall j, IsMeasurableMap (Z j)) (hZ : IndependentRVSeq P Z)
+      (enc : Fin (S k) -> nat -> nat)
+      (henc : forall i s j r, enc i s = enc j r -> ((i = j) * (s = r))%type) (mu : Fin (S k) -> R)
+      (iZ : forall i s, IsIntegrable (pmeasure P) (Z (enc i s)))
+      (hmu : forall i s, expectation P (Z (enc i s)) = mu i) (arm : nat -> Fin (S k)) (m : nat)
+      (hcount : forall i, sum_range (fun t => ind (arm t = i)) (m * S k)%nat = INR m)
+      (n : nat) (i : Fin (S k)) (s : nat)
     : IsIntegrable (pmeasure P) (fun x => etc_gt k Z enc arm m n i s x * Z (enc i s) x)
       * (expectation P (fun x => etc_gt k Z enc arm m n i s x * Z (enc i s) x)
          = expectation P (etc_gt k Z enc arm m n i s) * mu i).
   Proof.
-    pose proof (integrable_etc_gt n i s). pose proof (iZ i s).
+    pose proof (integrable_etc_gt P k Z mZ enc arm m n i s). pose proof (iZ i s).
     (* As in [UCBDecomposition]: the identity through continuity. *)
     simple refine (let q := independent_product P _ _
                      (etc_gt_independent P k Z mZ hZ enc henc arm m hcount n i s
@@ -96,7 +93,16 @@ Section Decomposition.
 
   (** Lemma 4.5 for ETC: the regret [n μ_* - E [Σ_{t<n} X_t]] is the
       pseudo-regret [Σ_i Δ_i E T_i(n)]. *)
-  Theorem etc_regret_decomposition (best : Fin (S k)) (n : nat)
+  Theorem etc_regret_decomposition `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{HasTrChoice0 : !HasTrChoice 0 nat} {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X}
+      (P : (X -> HProp) -> R) `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (k : nat)
+      (Z : nat -> X -> R) (mZ : forall j, IsMeasurableMap (Z j)) (hZ : IndependentRVSeq P Z)
+      (enc : Fin (S k) -> nat -> nat)
+      (henc : forall i s j r, enc i s = enc j r -> ((i = j) * (s = r))%type) (mu : Fin (S k) -> R)
+      (iZ : forall i s, IsIntegrable (pmeasure P) (Z (enc i s)))
+      (hmu : forall i s, expectation P (Z (enc i s)) = mu i) (arm : nat -> Fin (S k)) (m : nat)
+      (hcount : forall i, sum_range (fun t => ind (arm t = i)) (m * S k)%nat = INR m)
+      (best : Fin (S k)) (n : nat)
     : INR n * mu best
         - expectation P (run_total Z enc (fun x => etc_choice arm m (fun i s => Z (enc i s) x)) n)
       = sum_fin (S k) (fun i => gap mu best i
@@ -105,7 +111,7 @@ Section Decomposition.
   Proof.
     exact (stack_regret_decomposition P k Z enc mu
              (fun x => etc_choice arm m (fun i s => Z (enc i s) x))
-             integrable_etc_gt expect_etc_gt best n).
+             (integrable_etc_gt P k Z mZ enc arm m) (expect_etc_gt P k Z mZ hZ enc henc mu iZ hmu arm m hcount) best n).
   Qed.
 
 End Decomposition.
@@ -114,22 +120,21 @@ End Decomposition.
 
 Section Bound.
 
-  Context `{HasTrChoice 0 nat} {X : Type} `{IsSigmaAlgebra X}
-    (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}
-    (k : nat) (Z : nat -> X -> R) (mZ : forall j, IsMeasurableMap (Z j))
-    (hZ : IndependentRVSeq P Z)
-    (enc : Fin (S k) -> nat -> nat)
-    (henc : forall i s j r, enc i s = enc j r -> ((i = j) * (s = r))%type)
-    (mu : Fin (S k) -> R) (iZ : forall i s, IsIntegrable (pmeasure P) (Z (enc i s)))
-    (hmu : forall i s, expectation P (Z (enc i s)) = mu i)
-    (best : Fin (S k)) (hbest : forall j, mu j ≤ mu best)
-    (hsg : forall i s, SubGaussian P (fun x => Z (enc i s) x - mu i) 1)
-    (arm : nat -> Fin (S k)) (m : nat) (hm : (0 < m)%nat)
-    (hcount : forall i, sum_range (fun t => ind (arm t = i)) (m * S k)%nat = INR m).
-
   (** Theorem 6.1: for [n ≥ m (k + 1)], ETC's regret is at most
       [m Σ_i Δ_i + (n - m (k + 1)) Σ_i Δ_i e^{-m Δ_i² / 4}]. *)
-  Theorem etc_regret_bound (n : nat) (hn : (m * S k <= n)%nat)
+  Theorem etc_regret_bound `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{HasTrChoice0 : !HasTrChoice 0 nat} {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X}
+      (P : (X -> HProp) -> R) `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (k : nat)
+      (Z : nat -> X -> R) (mZ : forall j, IsMeasurableMap (Z j)) (hZ : IndependentRVSeq P Z)
+      (enc : Fin (S k) -> nat -> nat)
+      (henc : forall i s j r, enc i s = enc j r -> ((i = j) * (s = r))%type) (mu : Fin (S k) -> R)
+      (iZ : forall i s, IsIntegrable (pmeasure P) (Z (enc i s)))
+      (hmu : forall i s, expectation P (Z (enc i s)) = mu i) (best : Fin (S k))
+      (hbest : forall j, mu j ≤ mu best)
+      (hsg : forall i s, SubGaussian P (fun x => Z (enc i s) x - mu i) 1) (arm : nat -> Fin (S k))
+      (m : nat) (hm : (0 < m)%nat)
+      (hcount : forall i, sum_range (fun t => ind (arm t = i)) (m * S k)%nat = INR m)
+      (n : nat) (hn : (m * S k <= n)%nat)
     : INR n * mu best
         - expectation P (run_total Z enc (fun x => etc_choice arm m (fun i s => Z (enc i s) x)) n)
       ≤ INR m * sum_fin (S k) (gap mu best)
@@ -153,9 +158,7 @@ End Bound.
 (** * 3. Examples *)
 
 (** ETC's total reward on one arm whose [s]-th reward is [1]. *)
-Example etc_run_total_ones {X : Type} (x : X)
+Example etc_run_total_ones `{lem : ExcludedMiddle} `{ua : Univalence} {X : Type} (x : X)
   : run_total (fun _ _ => 1) (fun _ s => s)
       (fun x => etc_choice (k := 0) (fun _ => inr tt) 1 (fun i s => (1 : R))) 2 x = 1 + 1.
 Proof. unfold run_total, stack_reward. change (0 + 1 + 1 = 1 + 1). cring_paths. Qed.
-
-End Classical.

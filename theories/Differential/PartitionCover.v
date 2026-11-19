@@ -36,28 +36,20 @@ From Quince.Differential Require Import Atlas BumpCover LocalSum Partition Label
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Locally summing to one over a list *)
 
 Section Cover.
 
-  Context `{PropResizing} {M : Type} `{IsTopology M}
-    {n : nat} {I : Type}
-    (Uc : I -> M -> HProp) (phi : I -> M -> fvec (R := R) n) (psi : I -> fvec (R := R) n -> M)
-    (Vc : I -> fvec (R := R) n -> HProp) `{A : !IsSmoothAtlas Uc phi psi Vc}.
-
   (** Near each point, [rho j = 0] off a list [l], and [rho] summed
       over [l] is [1]. *)
-  Definition IsLocallySumOneOn {J : Type} (rho : J -> M -> R) : Type
+  Definition IsLocallySumOneOn {M : Type} {H0 : Open M} {J : Type} (rho : J -> M -> R) : Type
     := forall x, merely {O : M -> HProp & {l : list J & (is_open O * O x
          * (forall j y, O y -> ~ InList j l -> rho j y = 0)
          * (forall y, O y -> list_sum (list_map (fun j => rho j y) l) = 1))%type}}.
 
-  Example islocallysumoneon_unit : IsLocallySumOneOn (fun (_ : Unit) (_ : M) => 1).
+  Example islocallysumoneon_unit `{ua : Univalence}
+      {M : Type} {H0 : Open M} `{H1 : !IsTopology M}
+      : IsLocallySumOneOn (fun (_ : Unit) (_ : M) => 1).
   Proof.
     intro x. refine (tr (⊤; (cons tt nil; (open_top, tt, fun j _ _ nl => _, fun _ _ => _)))).
     - destruct j. destruct (nl (inl idpath)).
@@ -65,7 +57,8 @@ Section Cover.
   Qed.
 
   (** Finitely many open neighbourhoods of [x] meet in one. *)
-  Lemma open_meet_below (x : M) (P : nat -> M -> Type) (N : nat)
+  Lemma open_meet_below
+      {M : Type} {H0 : Open M} `{H1 : !IsTopology M} (x : M) (P : nat -> M -> Type) (N : nat)
     (h : forall k, (k < N)%nat -> merely {U : M -> HProp & (is_open U * U x
                                    * (forall z, U z -> P k z))%type})
     : merely {U : M -> HProp & (is_open U * U x * (forall k z, (k < N)%nat -> U z -> P k z))%type}.
@@ -82,15 +75,10 @@ Section Cover.
 
   (** * 2. The partition indexed by the cover *)
 
-  Context {J : Type} `{IsHSet J} (W : J -> M -> HProp) (rho : nat -> M -> R)
-    (hs : forall k, IsSmoothFunction psi Vc (rho k)) (h0 : forall k z, 0 ≤ rho k z)
-    (hr : IsLocallySumOne rho) (a : nat -> option J)
-    (ha : forall k, match a k with
-                    | Some j => IsBumpIn psi Vc (W j) (rho k)
-                    | None => forall z, rho k z = 0
-                    end).
-
-  Lemma label_locally_finite (j : J) : IsLocallyFinite (fun k z => label_mask a j k * rho k z).
+  Lemma label_locally_finite `{lem : ExcludedMiddle} `{ua : Univalence}
+      {M : Type} {H0 : Open M} {J : Type} `{IsHSet0 : !IsHSet J} (rho : nat -> M -> R)
+      (hr : IsLocallySumOne rho) (a : nat -> option J)
+      (j : J) : IsLocallyFinite (fun k z => label_mask a j k * rho k z).
   Proof.
     intro x. pose proof (hr x) as h. strip_truncations. destruct h as [O [N [[[oO ox] hz] _]]].
     refine (tr (O; (N; (oO, ox, fun m y oy hm => _)))).
@@ -98,38 +86,60 @@ Section Cover.
   Qed.
 
   (** Michor's [φ_j = Σ_{k : α k = j} ρₖ]. *)
-  Definition cover_fun (j : J) : M -> R
-    := lf_sum (fun k z => label_mask a j k * rho k z) (label_locally_finite j).
+  Definition cover_fun `{lem : ExcludedMiddle} `{ua : Univalence}
+      {M : Type} {H0 : Open M} {J : Type} `{IsHSet0 : !IsHSet J} (rho : nat -> M -> R)
+      (hr : IsLocallySumOne rho) (a : nat -> option J) (j : J) : M -> R
+    := lf_sum (fun k z => label_mask a j k * rho k z) (label_locally_finite rho hr a j).
 
   (** Where [ρₘ = 0] for [m ≥ N], [φ_j] is a sum of [N] terms. *)
-  Lemma cover_fun_eq (j : J) (O : M -> HProp) (N : nat)
+  Lemma cover_fun_eq `{lem : ExcludedMiddle} `{ua : Univalence}
+      {M : Type} {H0 : Open M} {J : Type} `{IsHSet0 : !IsHSet J} (rho : nat -> M -> R)
+      (hr : IsLocallySumOne rho) (a : nat -> option J) (j : J) (O : M -> HProp) (N : nat)
     (hz : forall m y, O y -> (N <= m)%nat -> rho m y = 0) (y : M) (oy : O y)
-    : cover_fun j y = sum_range (fun k => label_mask a j k * rho k y) N.
+    : cover_fun rho hr a j y = sum_range (fun k => label_mask a j k * rho k y) N.
   Proof.
     refine (lf_sum_eq _ _ O N (fun m z oz hm => _) y oy).
     rewrite (hz m z oz hm). cring_paths.
   Qed.
 
-  Lemma cover_fun_smooth (j : J) : IsSmoothFunction psi Vc (cover_fun j).
+  Lemma cover_fun_smooth `{lem : ExcludedMiddle} `{ua : Univalence}
+      {M : Type} {H0 : Open M} {n : nat} {I : Type} (Uc : I -> M -> HProp)
+      (phi : I -> M -> fvec (R := R) n) (psi : I -> fvec (R := R) n -> M)
+      (Vc : I -> fvec (R := R) n -> HProp) `{A : !IsSmoothAtlas Uc phi psi Vc} {J : Type}
+      `{IsHSet0 : !IsHSet J} (rho : nat -> M -> R) (hs : forall k, IsSmoothFunction psi Vc (rho k))
+      (hr : IsLocallySumOne rho) (a : nat -> option J)
+      (j : J) : IsSmoothFunction psi Vc (cover_fun rho hr a j).
   Proof.
     refine (issmoothfunction_lf_sum Uc phi psi Vc _ _ (fun k => _)).
     exact (issmoothfunction_mult Uc phi psi Vc _ _ (issmoothfunction_const Uc phi psi Vc _) (hs k)).
   Qed.
 
-  Lemma cover_fun_nonneg (j : J) (z : M) : 0 ≤ cover_fun j z.
+  Lemma cover_fun_nonneg `{lem : ExcludedMiddle} `{ua : Univalence}
+      {M : Type} {H0 : Open M} {J : Type} `{IsHSet0 : !IsHSet J} (rho : nat -> M -> R)
+      (h0 : forall k z, 0 ≤ rho k z) (hr : IsLocallySumOne rho) (a : nat -> option J)
+      (j : J) (z : M) : 0 ≤ (cover_fun rho hr a) j z.
   Proof.
     pose proof (hr z) as h. strip_truncations. destruct h as [O [N [[[oO oz] hz] _]]].
-    rewrite (cover_fun_eq j O N hz z oz).
+    rewrite (cover_fun_eq rho hr a j O N hz z oz).
     exact (sum_range_nonneg _ N (fun k _ => Rmult_le_pos _ _ (label_mask_nonneg a j k) (h0 k z))).
   Qed.
 
   (** [φ_j] vanishes off the closure of where it is not [0], a closed
       set inside [W j]. *)
-  Lemma cover_fun_support (j : J)
+  Lemma cover_fun_support `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : !PropResizing} {M : Type} {H0 : Open M} `{H1 : !IsTopology M} {n : nat} {I : Type}
+      (psi : I -> fvec (R := R) n -> M) (Vc : I -> fvec (R := R) n -> HProp) {J : Type}
+      `{IsHSet0 : !IsHSet J} (W : J -> M -> HProp) (rho : nat -> M -> R) (hr : IsLocallySumOne rho)
+      (a : nat -> option J)
+      (ha : forall k, match a k with
+                    | Some j => IsBumpIn psi Vc (W j) (rho k)
+                    | None => forall z, rho k z = 0
+                    end)
+      (j : J)
     : merely {K : M -> HProp
-        & (closed K * subset K (W j) * (forall z, ~ K z -> cover_fun j z = 0))%type}.
+        & (closed K * subset K (W j) * (forall z, ~ K z -> (cover_fun rho hr a) j z = 0))%type}.
   Proof.
-    pose (Z := fun z => Build_HProp (cover_fun j z = 0)).
+    pose (Z := fun z => Build_HProp (cover_fun rho hr a j z = 0)).
     assert (nK : forall x, ~ complement (interior Z) x -> interior Z x).
     { intros x nk. destruct (LEM (interior Z x) _) as [h | h]; [exact h | destruct (nk h)]. }
     refine (tr (complement (interior Z); (_, _, fun z nk => interior_subset Z z (nK z nk)))).
@@ -151,7 +161,7 @@ Section Cover.
         - refine (tr (⊤; (open_top, tt, fun z _ => _))). cring_paths. }
       strip_truncations. destruct u as [U [[oU ux] hU]].
       refine (tr (U ⊓ O; (open_meet U O oU oO, (ux, ox), fun z uoz => _))).
-      change (cover_fun j z = 0).
+      change (cover_fun rho hr a j z = 0).
       refine (lf_sum_eq _ _ (U ⊓ O) 0 (fun m y uoy _ => _) z uoz).
       destruct (leq_dichotomy N m) as [hm | hm].
       + rewrite (hz m y (snd uoy) hm). cring_paths.
@@ -160,7 +170,15 @@ Section Cover.
 
   (** Near each point, [φ_j = 0] off the labels below [N], and their
       [φ_j] sum to [Σ_{k < N} ρₖ = 1]. *)
-  Theorem cover_fun_sum : IsLocallySumOneOn cover_fun.
+  Theorem cover_fun_sum `{lem : ExcludedMiddle} `{ua : Univalence}
+      {M : Type} {H0 : Open M} {n : nat} {I : Type} (psi : I -> fvec (R := R) n -> M)
+      (Vc : I -> fvec (R := R) n -> HProp) {J : Type} `{IsHSet0 : !IsHSet J} (W : J -> M -> HProp)
+      (rho : nat -> M -> R) (hr : IsLocallySumOne rho) (a : nat -> option J)
+      (ha : forall k, match a k with
+                    | Some j => IsBumpIn psi Vc (W j) (rho k)
+                    | None => forall z, rho k z = 0
+                    end)
+      : IsLocallySumOneOn (cover_fun rho hr a).
   Proof.
     intro x. pose proof (hr x) as h. strip_truncations. destruct h as [O [N [[[oO ox] hz] h1]]].
     destruct (label_list_spec a N) as [_ hl].
@@ -174,7 +192,7 @@ Section Cover.
       + rewrite (label_delta_neq i j np). cring_paths.
     - refine (_ @ h1 y oy).
       refine (ap (fun g => list_sum (list_map g (label_list a N)))
-                (path_forall _ _ (fun j => cover_fun_eq j O N hz y oy)) @ _).
+                (path_forall _ _ (fun j => (cover_fun_eq rho hr a) j O N hz y oy)) @ _).
       apply label_sum. intros k hk. pose proof (hl k hk) as c. pose proof (ha k) as b. revert c b.
       destruct (a k) as [i |]; intros c b; [exact c | exact (b y)].
   Qed.
@@ -182,7 +200,7 @@ Section Cover.
 End Cover.
 
 (** With every label [j], [1, 0, 0, ...] gives [φ_j = 1]. *)
-Example cover_fun_first `{PropResizing} {M : Type}
+Example cover_fun_first `{lem : ExcludedMiddle} `{ua : Univalence} `{PropResizing} {M : Type}
   `{IsTopology M} {J : Type} `{IsHSet J} (j : J) (z : M)
   : cover_fun (fun k _ => match k with O => 1 | S _ => 0 end) islocallysumone_first
       (fun _ => Some j) j z = 1.
@@ -195,7 +213,7 @@ Qed.
 (** Michor's Theorem 1.5: an open cover of a Hausdorff manifold with a
     countable base has a smooth partition of unity indexed by the
     cover, each [ρ_j] a bump in [W j]. *)
-Theorem smooth_partition_of_unity_cover `{PropResizing}
+Theorem smooth_partition_of_unity_cover `{lem : ExcludedMiddle} `{ua : Univalence} `{PropResizing}
   {M : Type} `{IsTopology M} `{!IsHausdorff M} {n : nat} {I : Type}
   (Uc : I -> M -> HProp) (phi : I -> M -> fvec (R := R) n) (psi : I -> fvec (R := R) n -> M)
   (Vc : I -> fvec (R := R) n -> HProp) `{A : !IsSmoothAtlas Uc phi psi Vc}
@@ -218,5 +236,3 @@ Proof.
                                             cover_fun_support psi Vc W rho hr a ha j),
                                   cover_fun_sum psi Vc W rho hr a ha))).
 Qed.
-
-End Classical.

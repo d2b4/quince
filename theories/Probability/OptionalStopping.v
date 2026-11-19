@@ -38,92 +38,113 @@ From Quince.Probability Require Import Filtration Martingale StoppedProcess.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 
 Section OptionalStopping.
 
-  Context {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
-    (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu}
-    (F : nat -> (X -> HProp) -> Type) `{!IsFiltration F}
-    (tau : X -> nat) `{!IsStoppingTime F tau} (N : nat) (hN : forall x, (tau x <= N)%nat).
-
   (** * 1. The value at a bounded stopping time *)
 
-  Definition stopped_value (Y : nat -> X -> R) (x : X) : R := Y (tau x) x.
+  Definition stopped_value
+      {X : Type} (tau : X -> nat) (Y : nat -> X -> R) (x : X) : R := Y (tau x) x.
 
-  Example stopped_value_at (Y : nat -> X -> R) (x : X) : stopped_value Y x = Y (tau x) x
+  Example stopped_value_at
+      {X : Type} (tau : X -> nat) (Y : nat -> X -> R) (x : X) : stopped_value tau Y x = Y (tau x) x
     := idpath.
 
-  Lemma stopped_bound (Y : nat -> X -> R) : stopped tau Y N = stopped_value Y.
+  Lemma stopped_bound `{ua : Univalence}
+      {X : Type} (tau : X -> nat) (N : nat) (hN : forall x, (tau x <= N)%nat)
+      (Y : nat -> X -> R) : stopped tau Y N = (stopped_value tau) Y.
   Proof. apply path_forall. intros x. exact (ap (fun k => Y k x) (nat_min_l (hN x))). Qed.
 
-  Lemma stopped_zero_fun (Y : nat -> X -> R) : stopped tau Y O = Y O.
+  Lemma stopped_zero_fun `{ua : Univalence}
+      {X : Type} (tau : X -> nat) (Y : nat -> X -> R) : stopped tau Y O = Y O.
   Proof. apply path_forall. intros x. exact (stopped_zero tau Y x). Qed.
 
-  Global Instance integrable_stopped_value (Y : nat -> X -> R) `{!IsProcess mu F Y}
-    : IsIntegrable mu (stopped_value Y).
-  Proof. rewrite <- stopped_bound. exact _. Qed.
+  Global Instance integrable_stopped_value `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (mu : (X -> HProp) -> ennreal) `{IsMeasure0 : !IsMeasure mu} (F : nat -> (X -> HProp) -> Type)
+      `{IsFiltration0 : !IsFiltration F} (tau : X -> nat) `{IsStoppingTime0 : !IsStoppingTime F tau}
+      (N : nat) (hN : forall x, (tau x <= N)%nat) (Y : nat -> X -> R) `{!IsProcess mu F Y}
+    : IsIntegrable mu (stopped_value tau Y).
+  Proof. rewrite <- (stopped_bound tau N hN). exact _. Qed.
 
   (** * 2. Optional stopping *)
 
-  Theorem optional_stopping (Y : nat -> X -> R) `{!IsMartingale mu F Y}
-    : integral mu (stopped_value Y) = integral mu (Y O).
+  Theorem optional_stopping `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (mu : (X -> HProp) -> ennreal) `{IsMeasure0 : !IsMeasure mu} (F : nat -> (X -> HProp) -> Type)
+      `{IsFiltration0 : !IsFiltration F} (tau : X -> nat) `{IsStoppingTime0 : !IsStoppingTime F tau}
+      (N : nat) (hN : forall x, (tau x <= N)%nat) (Y : nat -> X -> R) `{!IsMartingale mu F Y}
+    : integral mu (stopped_value tau Y) = integral mu (Y O).
   Proof.
-    rewrite <- stopped_bound, <- (stopped_zero_fun Y).
+    rewrite <- (stopped_bound tau N hN), <- (stopped_zero_fun tau Y).
     exact (martingale_integral mu F (stopped tau Y) N).
   Qed.
 
-  Corollary optional_stopping_end (Y : nat -> X -> R) `{!IsMartingale mu F Y}
-    : integral mu (stopped_value Y) = integral mu (Y N).
-  Proof. exact (optional_stopping Y @ (martingale_integral mu F Y N)^). Qed.
+  Corollary optional_stopping_end `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (mu : (X -> HProp) -> ennreal) `{IsMeasure0 : !IsMeasure mu} (F : nat -> (X -> HProp) -> Type)
+      `{IsFiltration0 : !IsFiltration F} (tau : X -> nat) `{IsStoppingTime0 : !IsStoppingTime F tau}
+      (N : nat) (hN : forall x, (tau x <= N)%nat) (Y : nat -> X -> R) `{!IsMartingale mu F Y}
+    : integral mu (stopped_value tau Y) = integral mu (Y N).
+  Proof. exact (optional_stopping mu F tau N hN Y @ (martingale_integral mu F Y N)^). Qed.
 
-  Theorem optional_stopping_sub (Y : nat -> X -> R) `{!IsSubMartingale mu F Y}
-    : integral mu (Y O) ≤ integral mu (stopped_value Y).
+  Theorem optional_stopping_sub `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (mu : (X -> HProp) -> ennreal) `{IsMeasure0 : !IsMeasure mu} (F : nat -> (X -> HProp) -> Type)
+      `{IsFiltration0 : !IsFiltration F} (tau : X -> nat) `{IsStoppingTime0 : !IsStoppingTime F tau}
+      (N : nat) (hN : forall x, (tau x <= N)%nat) (Y : nat -> X -> R) `{!IsSubMartingale mu F Y}
+    : integral mu (Y O) ≤ integral mu (stopped_value tau Y).
   Proof.
-    rewrite <- stopped_bound, <- (stopped_zero_fun Y).
+    rewrite <- (stopped_bound tau N hN), <- (stopped_zero_fun tau Y).
     exact (submartingale_integral_le mu F (stopped tau Y) O N (leq_zero_l N)).
   Qed.
 
-  Theorem optional_stopping_sub_end (Y : nat -> X -> R) `{!IsSubMartingale mu F Y}
-    : integral mu (stopped_value Y) ≤ integral mu (Y N).
+  Theorem optional_stopping_sub_end `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (mu : (X -> HProp) -> ennreal) `{IsMeasure0 : !IsMeasure mu} (F : nat -> (X -> HProp) -> Type)
+      `{IsFiltration0 : !IsFiltration F} (tau : X -> nat) `{IsStoppingTime0 : !IsStoppingTime F tau}
+      (N : nat) (hN : forall x, (tau x <= N)%nat) (Y : nat -> X -> R) `{!IsSubMartingale mu F Y}
+    : integral mu (stopped_value tau Y) ≤ integral mu (Y N).
   Proof.
     pose proof (issubmartingale_transform mu F Y (stop_le tau) (@stopping_le _ F tau _)) as sT.
-    assert (q : integral mu (transform Y (stop_le tau) N) + integral mu (stopped_value Y)
+    assert (q : integral mu (transform Y (stop_le tau) N) + integral mu (stopped_value tau Y)
                 = integral mu (Y N) + integral mu (Y O)).
-    { rewrite <- (stopped_bound Y).
+    { rewrite <- (stopped_bound tau N hN Y).
       rewrite <- (integral_plus mu (transform Y (stop_le tau) N) (stopped tau Y N)),
         <- (integral_plus mu (Y N) (Y O)).
       apply ap, path_forall. intros x. exact (transform_stop_le_stopped tau Y N x). }
     pose proof (submartingale_integral_le mu F (transform Y (stop_le tau)) O N (leq_zero_l N)) as l.
     change (integral mu (Y O) ≤ integral mu (transform Y (stop_le tau) N)) in l.
-    revert q l. generalize (integral mu (transform Y (stop_le tau) N)) (integral mu (stopped_value Y))
+    revert q l. generalize (integral mu (transform Y (stop_le tau) N)) (integral mu (stopped_value tau Y))
       (integral mu (Y N)) (integral mu (Y O)).
     intros a b c d q l. assert (e : b = c + d - a) by (rewrite <- q; cring_paths). rewrite e. linarith.
   Qed.
 
-  Theorem optional_stopping_super (Y : nat -> X -> R) `{!IsSuperMartingale mu F Y}
-    : integral mu (stopped_value Y) ≤ integral mu (Y O).
+  Theorem optional_stopping_super `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (mu : (X -> HProp) -> ennreal) `{IsMeasure0 : !IsMeasure mu} (F : nat -> (X -> HProp) -> Type)
+      `{IsFiltration0 : !IsFiltration F} (tau : X -> nat) `{IsStoppingTime0 : !IsStoppingTime F tau}
+      (N : nat) (hN : forall x, (tau x <= N)%nat) (Y : nat -> X -> R) `{!IsSuperMartingale mu F Y}
+    : integral mu (stopped_value tau Y) ≤ integral mu (Y O).
   Proof.
-    pose proof (optional_stopping_sub (fun n x => - Y n x)) as l.
+    pose proof (optional_stopping_sub mu F tau N hN (fun n x => - Y n x)) as l.
     change (integral mu (fun x => - Y O x) ≤ integral mu (fun x => - Y (tau x) x)) in l.
     rewrite !integral_opp in l. change (integral mu (fun x => Y (tau x) x) ≤ integral mu (Y O)).
     linarith.
   Qed.
 
-  Theorem optional_stopping_super_end (Y : nat -> X -> R) `{!IsSuperMartingale mu F Y}
-    : integral mu (Y N) ≤ integral mu (stopped_value Y).
+  Theorem optional_stopping_super_end `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (mu : (X -> HProp) -> ennreal) `{IsMeasure0 : !IsMeasure mu} (F : nat -> (X -> HProp) -> Type)
+      `{IsFiltration0 : !IsFiltration F} (tau : X -> nat) `{IsStoppingTime0 : !IsStoppingTime F tau}
+      (N : nat) (hN : forall x, (tau x <= N)%nat) (Y : nat -> X -> R) `{!IsSuperMartingale mu F Y}
+    : integral mu (Y N) ≤ integral mu (stopped_value tau Y).
   Proof.
-    pose proof (optional_stopping_sub_end (fun n x => - Y n x)) as l.
+    pose proof (optional_stopping_sub_end mu F tau N hN (fun n x => - Y n x)) as l.
     change (integral mu (fun x => - Y (tau x) x) ≤ integral mu (fun x => - Y N x)) in l.
     rewrite !integral_opp in l. change (integral mu (Y N) ≤ integral mu (fun x => Y (tau x) x)).
     linarith.
   Qed.
 
 End OptionalStopping.
-
-End Classical.

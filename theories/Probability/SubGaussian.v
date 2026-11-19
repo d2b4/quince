@@ -37,21 +37,16 @@ From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation Ma
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 
 (** * 1. Sub-Gaussian random variables *)
 
-Definition SubGaussian {X : Type} `{Measurable X}
+Definition SubGaussian `{lem : ExcludedMiddle} `{ua : Univalence} {X : Type} `{Measurable X}
   (P : (X -> HProp) -> R) (f : X -> R) (s2 : R) : Type
   := forall lam : R, IsIntegrable (pmeasure P) (fun x => exp (lam * f x))
        * (expectation P (fun x => exp (lam * f x)) ≤ exp (lam * lam * s2 / 2)).
 
-Example subgaussian_at {X : Type} `{Measurable X}
+Example subgaussian_at `{lem : ExcludedMiddle} `{ua : Univalence} {X : Type} `{Measurable X}
   (P : (X -> HProp) -> R) (f : X -> R) (s2 : R)
   : SubGaussian P f s2
     = forall lam, IsIntegrable (pmeasure P) (fun x => exp (lam * f x))
@@ -60,10 +55,9 @@ Example subgaussian_at {X : Type} `{Measurable X}
 
 Section SubGaussian.
 
-  Context {X : Type} `{IsSigmaAlgebra X}
-    (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}.
-
-  Global Instance measurable_exp_scal (lam : R) (f : X -> R) `{!IsMeasurableMap f}
+  Global Instance measurable_exp_scal `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X}
+      (lam : R) (f : X -> R) `{!IsMeasurableMap f}
     : IsMeasurableMap (fun x => exp (lam * f x)).
   Proof.
     exact (measurable_real_continuous f (fun y => exp (lam * y))
@@ -73,7 +67,9 @@ Section SubGaussian.
   Qed.
 
   (** The proxy of [-f] is that of [f]. *)
-  Lemma subgaussian_opp (f : X -> R) (s2 : R) (h : SubGaussian P f s2)
+  Lemma subgaussian_opp `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Measurable X} (P : (X -> HProp) -> R)
+      (f : X -> R) (s2 : R) (h : SubGaussian P f s2)
     : SubGaussian P (fun x => - f x) s2.
   Proof.
     intros lam. destruct (h (- lam)) as [i e].
@@ -86,7 +82,9 @@ Section SubGaussian.
   (** [c f] is sub-Gaussian with proxy [c² σ²]: substitute [λ c] for
       [λ] (Lattimore and Szepesvári, Bandit Algorithms (2020), Lemma
       5.4 (b), p. 78). *)
-  Lemma subgaussian_scal (f : X -> R) (s2 c : R) (h : SubGaussian P f s2)
+  Lemma subgaussian_scal `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Measurable X} (P : (X -> HProp) -> R)
+      (f : X -> R) (s2 c : R) (h : SubGaussian P f s2)
     : SubGaussian P (fun x => c * f x) (c * c * s2).
   Proof.
     intros lam. destruct (h (lam * c)) as [i e].
@@ -98,7 +96,10 @@ Section SubGaussian.
 
   (** * 2. Chernoff's bound and the Gaussian tail *)
 
-  Theorem chernoff (f : X -> R) `{!IsMeasurableMap f} (lam t : R) (hl : 0 ≤ lam)
+  Theorem chernoff `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (P : (X -> HProp) -> R)
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+      (f : X -> R) `{!IsMeasurableMap f} (lam t : R) (hl : 0 ≤ lam)
     `{!IsIntegrable (pmeasure P) (fun x => exp (lam * f x))}
     : exp (lam * t) * P (ge_event f t) ≤ expectation P (fun x => exp (lam * f x)).
   Proof.
@@ -107,7 +108,10 @@ Section SubGaussian.
              (fun x e => exp_le _ _ (Rmult_le_compat_l _ _ _ hl e))).
   Qed.
 
-  Theorem subgaussian_tail (f : X -> R) `{!IsMeasurableMap f} (s2 : R) (hs : 0 < s2)
+  Theorem subgaussian_tail `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (P : (X -> HProp) -> R)
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+      (f : X -> R) `{!IsMeasurableMap f} (s2 : R) (hs : 0 < s2)
     (h : SubGaussian P f s2) (t : R) (ht : 0 ≤ t)
     : P (ge_event f t) ≤ exp (- (t * t) / (2 * s2)).
   Proof.
@@ -115,7 +119,7 @@ Section SubGaussian.
     assert (hl : 0 ≤ lam) by exact (Rmult_le_pos _ _ ht (Rlt_le_incl _ _ (Rinv_pos _ hs))).
     assert (el : lam = t / s2) by reflexivity. clearbody lam.
     destruct (h lam) as [i e].
-    pose proof (Rle_trans _ _ _ (chernoff f lam t hl) e) as c.
+    pose proof (Rle_trans _ _ _ (chernoff P f lam t hl) e) as c.
     assert (z : P (ge_event f t) = exp (- (lam * t)) * (exp (lam * t) * P (ge_event f t))).
     { transitivity ((exp (lam * t) * exp (- (lam * t))) * P (ge_event f t));
         [rewrite exp_mult_opp |]; cring_paths. }
@@ -128,15 +132,19 @@ Section SubGaussian.
     rewrite q. exact (Rle_refl _).
   Qed.
 
-  Definition abs_ge_event (f : X -> R) (t : R) : X -> HProp
+  Definition abs_ge_event `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} (f : X -> R) (t : R) : X -> HProp
     := fun x => Build_HProp (t ≤ Rabs (f x)).
 
-  Theorem subgaussian_tail_abs (f : X -> R) `{!IsMeasurableMap f} (s2 : R) (hs : 0 < s2)
+  Theorem subgaussian_tail_abs `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (P : (X -> HProp) -> R)
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+      (f : X -> R) `{!IsMeasurableMap f} (s2 : R) (hs : 0 < s2)
     (h : SubGaussian P f s2) (t : R) (ht : 0 ≤ t)
     : P (abs_ge_event f t) ≤ 2 * exp (- (t * t) / (2 * s2)).
   Proof.
-    pose proof (subgaussian_tail f s2 hs h t ht) as t1.
-    pose proof (subgaussian_tail (fun x => - f x) s2 hs (subgaussian_opp f s2 h) t ht) as t2.
+    pose proof (subgaussian_tail P f s2 hs h t ht) as t1.
+    pose proof (subgaussian_tail P (fun x => - f x) s2 hs (subgaussian_opp P f s2 h) t ht) as t2.
     pose proof (measurable_ge_event f t) as m1.
     pose proof (measurable_ge_event (fun x => - f x) t) as m2.
     assert (sub : subset (abs_ge_event f t) (ge_event f t ⊔ ge_event (fun x => - f x) t)).
@@ -154,7 +162,10 @@ Section SubGaussian.
   (** * 3. Hoeffding's lemma *)
 
   (** A measurable function with values in [[a, b]] is integrable. *)
-  Lemma integrable_between (f : X -> R) `{!IsMeasurableMap f} (a b : R)
+  Lemma integrable_between `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (P : (X -> HProp) -> R)
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+      (f : X -> R) `{!IsMeasurableMap f} (a b : R)
     (hf : forall x, (a ≤ f x) * (f x ≤ b))
     : IsIntegrable (pmeasure P) f.
   Proof.
@@ -166,11 +177,14 @@ Section SubGaussian.
     - rewrite (Rabs_left _ s). linarith.
   Qed.
 
-  Theorem hoeffding_lemma (f : X -> R) `{!IsMeasurableMap f} (a b : R) (hab : a < b)
+  Theorem hoeffding_lemma `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (P : (X -> HProp) -> R)
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+      (f : X -> R) `{!IsMeasurableMap f} (a b : R) (hab : a < b)
     (hf : forall x, (a ≤ f x) * (f x ≤ b)) (h0 : expectation P f = 0)
     : SubGaussian P f ((b - a) * (b - a) / 4).
   Proof.
-    intros lam. pose proof (integrable_between f a b hf) as if_.
+    intros lam. pose proof (integrable_between P f a b hf) as if_.
     assert (a0 : a ≤ 0).
     { rewrite <- h0, <- (expectation_const P a).
       exact (expectation_mono P _ _ (fun x => fst (hf x))). }
@@ -203,5 +217,3 @@ Section SubGaussian.
   Qed.
 
 End SubGaussian.
-
-End Classical.

@@ -41,11 +41,6 @@ From Quince.Probability Require Import ProbabilityMeasure RandomVariable Indepen
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 #[local] Existing Instance measurable_ennreal.
@@ -54,17 +49,14 @@ Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 Section NonNeg.
 
-  Context {X : Type} `{IsSigmaAlgebra X}
-    (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}.
-
-  Lemma approx_product_inc (y z : ennreal) (n : nat)
+  Lemma approx_product_inc `{lem : ExcludedMiddle} `{ua : Univalence} (y z : ennreal) (n : nat)
     : approx y n * approx z n ≤ approx y (S n) * approx z (S n).
   Proof.
     refine (Rle_trans _ _ _ (Rmult_le_compat_r _ _ _ (approx_nonneg _ n) (approx_succ _ n)) _).
     exact (Rmult_le_compat_l _ _ _ (approx_nonneg _ (S n)) (approx_succ _ n)).
   Qed.
 
-  Lemma approx_real_rep (n : nat)
+  Lemma approx_real_rep `{lem : ExcludedMiddle} `{ua : Univalence} (n : nat)
     : merely {l : srep R & srep_measurable l
                            * (forall y, srep_rvalue l y = approx (of_real y) n)}%type.
   Proof.
@@ -76,11 +68,15 @@ Section NonNeg.
            @ to_real_of_real _ (approx_nonneg _ n)).
   Qed.
 
-  Lemma measurable_approx_real (h : X -> R) `{!IsMeasurableMap h} (n : nat)
+  Lemma measurable_approx_real `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X}
+      (h : X -> R) `{!IsMeasurableMap h} (n : nat)
     : IsMeasurableMap (fun x => approx (of_real (h x)) n).
   Proof. exact (measurable_approx (fun x => of_real (h x)) n). Qed.
 
-  Lemma integrable_approx_real (h : X -> R) `{!IsIntegrable (pmeasure P) h}
+  Lemma integrable_approx_real `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (P : (X -> HProp) -> R)
+      (h : X -> R) `{!IsIntegrable (pmeasure P) h}
     (hh : forall x, 0 ≤ h x) (n : nat)
     : IsIntegrable (pmeasure P) (fun x => approx (of_real (h x)) n).
   Proof.
@@ -90,7 +86,10 @@ Section NonNeg.
     exact (approx_real_le _ (hh x) n).
   Qed.
 
-  Lemma expectation_approx_cv (h : X -> R) `{!IsIntegrable (pmeasure P) h}
+  Lemma expectation_approx_cv `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (P : (X -> HProp) -> R)
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+      (h : X -> R) `{!IsIntegrable (pmeasure P) h}
     (hh : forall x, 0 ≤ h x)
     : Un_cv (fun n => expectation P (fun x => approx (of_real (h x)) n)) (expectation P h).
   Proof.
@@ -101,9 +100,10 @@ Section NonNeg.
 
   (** * 2. Products of non-negative random variables *)
 
-  Context (f g : X -> R) `{!IsMeasurableMap f} `{!IsMeasurableMap g} (hfg : IndependentRV P f g).
-
-  Lemma integrable_approx_product (n : nat)
+  Lemma integrable_approx_product `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (P : (X -> HProp) -> R)
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (f g : X -> R)
+      `{IsMeasurableMap0 : !IsMeasurableMap f} `{IsMeasurableMap1 : !IsMeasurableMap g} (n : nat)
     : IsIntegrable (pmeasure P)
         (fun x => approx (of_real (f x)) n * approx (of_real (g x)) n).
   Proof.
@@ -116,7 +116,11 @@ Section NonNeg.
     exact (integrable_finite _).
   Qed.
 
-  Lemma expectation_approx_product (n : nat)
+  Lemma expectation_approx_product `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (P : (X -> HProp) -> R)
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (f g : X -> R)
+      `{IsMeasurableMap0 : !IsMeasurableMap f} `{IsMeasurableMap1 : !IsMeasurableMap g}
+      (hfg : IndependentRV P f g) (n : nat)
     : expectation P (fun x => approx (of_real (f x)) n * approx (of_real (g x)) n)
       = expectation P (fun x => approx (of_real (f x)) n)
         * expectation P (fun x => approx (of_real (g x)) n).
@@ -127,10 +131,13 @@ Section NonNeg.
     exact (expectation_srep_product P f g hfg l l ml ml).
   Qed.
 
-  Context (hf : forall x, 0 ≤ f x) (hg : forall x, 0 ≤ g x) `{!IsIntegrable (pmeasure P) f}
-    `{!IsIntegrable (pmeasure P) g}.
-
-  Theorem lintegral_product_nonneg
+  Theorem lintegral_product_nonneg `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (P : (X -> HProp) -> R)
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (f g : X -> R)
+      `{IsMeasurableMap0 : !IsMeasurableMap f} `{IsMeasurableMap1 : !IsMeasurableMap g}
+      (hfg : IndependentRV P f g) (hf : forall x, 0 ≤ f x) (hg : forall x, 0 ≤ g x)
+      `{IsIntegrable0 : !IsIntegrable (pmeasure P) f}
+      `{IsIntegrable1 : !IsIntegrable (pmeasure P) g}
     : lintegral (pmeasure P) (fun x => of_real (f x * g x))
       = of_real (expectation P f * expectation P g).
   Proof.
@@ -149,13 +156,13 @@ Section NonNeg.
       exact _. }
     rewrite (lintegral_sup_seq (pmeasure P) _ mu'
                (fun n x => of_real_le _ _ (approx_product_inc _ _ n))).
-    pose proof integrable_approx_product.
+    pose proof (integrable_approx_product P f g).
     rewrite (path_forall _ _ (fun n => lintegral_integral (pmeasure P) _ (hu n))).
-    rewrite (path_forall _ _ (fun n => ap of_real (expectation_approx_product n))).
-    pose proof (integrable_approx_real f hf). pose proof (integrable_approx_real g hg).
+    rewrite (path_forall _ _ (fun n => ap of_real (expectation_approx_product P f g hfg n))).
+    pose proof (integrable_approx_real P f hf). pose proof (integrable_approx_real P g hg).
     apply sup_seq_of_is_sup.
     refine (is_sup_of_real_cv _ _ _ _
-              (CV_mult _ _ _ _ (expectation_approx_cv f hf) (expectation_approx_cv g hg))).
+              (CV_mult _ _ _ _ (expectation_approx_cv P f hf) (expectation_approx_cv P g hg))).
     - intros n. exact (Rmult_le_pos _ _ (expectation_nonneg P _ (fun x => approx_nonneg _ n))
                          (expectation_nonneg P _ (fun x => approx_nonneg _ n))).
     - intros n.
@@ -166,24 +173,35 @@ Section NonNeg.
       + exact (expectation_nonneg P _ (fun x => approx_nonneg _ (S n))).
   Qed.
 
-  Theorem integrable_product_nonneg : IsIntegrable (pmeasure P) (fun x => f x * g x).
+  Theorem integrable_product_nonneg `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (P : (X -> HProp) -> R)
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (f g : X -> R)
+      `{IsMeasurableMap0 : !IsMeasurableMap f} `{IsMeasurableMap1 : !IsMeasurableMap g}
+      (hfg : IndependentRV P f g) (hf : forall x, 0 ≤ f x) (hg : forall x, 0 ≤ g x)
+      `{IsIntegrable0 : !IsIntegrable (pmeasure P) f}
+      `{IsIntegrable1 : !IsIntegrable (pmeasure P) g}
+      : IsIntegrable (pmeasure P) (fun x => f x * g x).
   Proof.
     split; [exact _ |].
     rewrite (lintegral_ext (pmeasure P) _ (fun x => of_real (f x * g x))
                (fun x => ap of_real (Rabs_pos_eq _ (Rmult_le_pos _ _ (hf x) (hg x))))).
-    rewrite lintegral_product_nonneg. exact (of_real_ne_infty _).
+    rewrite (lintegral_product_nonneg P f g hfg hf hg). exact (of_real_ne_infty _).
   Qed.
 
-  Theorem expectation_product_nonneg
+  Theorem expectation_product_nonneg `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (P : (X -> HProp) -> R)
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (f g : X -> R)
+      `{IsMeasurableMap0 : !IsMeasurableMap f} `{IsMeasurableMap1 : !IsMeasurableMap g}
+      (hfg : IndependentRV P f g) (hf : forall x, 0 ≤ f x) (hg : forall x, 0 ≤ g x)
+      `{IsIntegrable0 : !IsIntegrable (pmeasure P) f}
+      `{IsIntegrable1 : !IsIntegrable (pmeasure P) g}
     : expectation P (fun x => f x * g x) = expectation P f * expectation P g.
   Proof.
     unfold expectation at 1.
     rewrite (integral_nonneg_eq (pmeasure P) _ (fun x => Rmult_le_pos _ _ (hf x) (hg x))),
-      lintegral_product_nonneg.
+      (lintegral_product_nonneg P f g hfg hf hg).
     exact (to_real_of_real _ (Rmult_le_pos _ _ (expectation_nonneg P f hf)
                                 (expectation_nonneg P g hg))).
   Qed.
 
 End NonNeg.
-
-End Classical.

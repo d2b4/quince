@@ -38,11 +38,6 @@ From Quince.Measure Require Import SigmaAlgebra Borel ExtendedReal ExtendedSerie
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance measurable_ennreal.
 
@@ -51,7 +46,8 @@ Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 Section Uniform.
 
 
-  Lemma approx_mono (a : ennreal) (n m : nat) (q : (n <= m)%nat) : approx a n ≤ approx a m.
+  Lemma approx_mono `{lem : ExcludedMiddle} `{ua : Univalence}
+      (a : ennreal) (n m : nat) (q : (n <= m)%nat) : approx a n ≤ approx a m.
   Proof.
     induction q as [| m q IH].
     - exact (Rle_refl _).
@@ -70,7 +66,7 @@ Section Uniform.
         destruct e. exact (leq_add_l _ _).
   Qed.
 
-  Lemma approx_uniform (n0 K : nat)
+  Lemma approx_uniform `{lem : ExcludedMiddle} `{ua : Univalence} (n0 K : nat)
     : {N : nat & forall y, 0 ≤ y -> y < INR K * / INR (S n0)
                  -> y - / INR (S n0) ≤ approx (of_real y) N}.
   Proof.
@@ -112,7 +108,7 @@ Section Uniform.
     exact (Rle_refl _).
   Qed.
 
-  Lemma approx_real_uniform (n0 K : nat)
+  Lemma approx_real_uniform `{lem : ExcludedMiddle} `{ua : Univalence} (n0 K : nat)
     : {N : nat & forall y, Rabs y < INR K / INR (S n0)
                  -> Rabs (y - approx_real y N) ≤ / INR (S n0)}.
   Proof.
@@ -135,12 +131,12 @@ End Uniform.
 
 Section DenseLinf.
 
-  Context {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
-    (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu}.
-
   (** Axler's Exercise 7A.17 at [p = ∞], for real [f]: a difference of
       two simple functions in [L∞] lies within [ε] of [f]. *)
-  Theorem simple_dense_linf (f : X -> R) `{!IsLinf mu f} (eps : R) (he : 0 < eps)
+  Theorem simple_dense_linf `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (mu : (X -> HProp) -> ennreal) `{IsMeasure0 : !IsMeasure mu}
+      (f : X -> R) `{!IsLinf mu f} (eps : R) (he : 0 < eps)
     : merely {s : X -> R & {t : X -> R & (IsSimple s * IsSimple t * IsLinf mu s * IsLinf mu t
                 * (forall h : IsLinf mu (fun x => f x - (s x - t x)),
                      linf_norm mu (fun x => f x - (s x - t x)) < eps))%type}}.
@@ -168,5 +164,3 @@ Section DenseLinf.
   Qed.
 
 End DenseLinf.
-
-End Classical.

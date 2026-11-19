@@ -29,19 +29,13 @@ From Quince.Measure Require Import SigmaAlgebra FiniteMeasure DisjointDifference
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section Limits.
-
-  Context {X : Type} `{IsSigmaAlgebra X} (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu}
-.
 
   (** * 1. Continuity from below *)
 
-  Theorem emeasure_continuous_below (U : nat -> X -> HProp)
+  Theorem emeasure_continuous_below `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (mu : (X -> HProp) -> ennreal)
+      `{IsMeasure0 : !IsMeasure mu} (U : nat -> X -> HProp)
     (mU : forall n, is_measurable (U n)) (inc : forall n, subset (U n) (U (S n)))
     : is_sup (fun n => mu (U n)) (mu (sup U)).
   Proof.
@@ -57,14 +51,19 @@ Section Limits.
     - intros x w. strip_truncations. destruct w as [k u]. exact (seq_diff_cover U k x u).
   Qed.
 
-  Corollary emeasure_continuous_below_sup (U : nat -> X -> HProp)
+  Corollary emeasure_continuous_below_sup `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (mu : (X -> HProp) -> ennreal)
+      `{IsMeasure0 : !IsMeasure mu} (U : nat -> X -> HProp)
     (mU : forall n, is_measurable (U n)) (inc : forall n, subset (U n) (U (S n)))
     : mu (sup U) = sup_seq (fun n => mu (U n)).
-  Proof. exact (sup_seq_of_is_sup _ _ (emeasure_continuous_below U mU inc))^. Qed.
+  Proof. exact (sup_seq_of_is_sup _ _ (emeasure_continuous_below mu U mU inc))^. Qed.
 
   (** * 2. Finite unions *)
 
-  Lemma union_upto_le (U : nat -> X -> HProp) (mU : forall n, is_measurable (U n)) (n : nat)
+  Lemma union_upto_le `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (mu : (X -> HProp) -> ennreal)
+      `{IsMeasure0 : !IsMeasure mu}
+      (U : nat -> X -> HProp) (mU : forall n, is_measurable (U n)) (n : nat)
     : mu (union_upto U n) ≤ sum_range (fun k => mu (U k)) (S n).
   Proof.
     induction n as [| n IH].
@@ -75,16 +74,16 @@ Section Limits.
 
   (** * 3. Countable subadditivity *)
 
-  Theorem emeasure_countable_subadditive (U : nat -> X -> HProp)
+  Theorem emeasure_countable_subadditive `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (mu : (X -> HProp) -> ennreal)
+      `{IsMeasure0 : !IsMeasure mu} (U : nat -> X -> HProp)
     (mU : forall n, is_measurable (U n))
     : mu (sup U) ≤ esum (fun n => mu (U n)).
   Proof.
     rewrite <- path_sup_union_upto.
-    refine (snd (emeasure_continuous_below (union_upto U) (measurable_union_upto U mU)
+    refine (snd (emeasure_continuous_below mu (union_upto U) (measurable_union_upto U mU)
                    (fun n x w => tr (inl w))) _ _).
-    intro n. exact (transitivity (union_upto_le U mU n) (le_esum _ (S n))).
+    intro n. exact (transitivity (union_upto_le mu U mU n) (le_esum _ (S n))).
   Qed.
 
 End Limits.
-
-End Classical.

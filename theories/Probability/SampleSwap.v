@@ -135,8 +135,8 @@ Section Exchange.
     : expectation P (fun x => G (fun k => z (swap_halves m s k) x))
       = expectation P (fun x => G (fun k => z k x)).
   Proof.
-    exact (expectation_permuted P z mz hi hl (swap_halves m s) (m + m)%nat (swap_halves_below m s)
-             (swap_halves_out m s) (swap_halves_flip m s) G mG).
+    exact (expectation_permuted (swap_halves m s) (m + m)%nat (swap_halves_below m s)
+             (swap_halves_out m s) (swap_halves_flip m s) P z mz hi hl G mG).
   Qed.
 
 End Exchange.

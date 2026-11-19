@@ -36,11 +36,6 @@ From Quince.Probability Require Import ProbabilityMeasure RandomVariable Lebesgu
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 
@@ -48,15 +43,15 @@ Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 Section InLaw.
 
-  Context `{HasTrChoice 0 nat} {X : Type} `{IsSigmaAlgebra X}
-    (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}.
-
   #[local] Existing Instance measurable_std_normal_density.
 
   (** Lindeberg's theorem in law: the row sums of a triangular array
       under Lindeberg's condition converge weakly to the standard
       normal law. *)
-  Theorem lindeberg_clt_weak (F : nat -> nat -> X -> R) (len : nat -> nat)
+  Theorem lindeberg_clt_weak `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{HasTrChoice0 : !HasTrChoice 0 nat} {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X}
+      (P : (X -> HProp) -> R) `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+      (F : nat -> nat -> X -> R) (len : nat -> nat)
     (hm : forall m k, IsMeasurableMap (F m k))
     (hr : forall m, IsMeasurableMap (row_sum (F m) (len m)))
     (hi : forall m, IndependentRVSeq P (F m))
@@ -82,7 +77,7 @@ Section InLaw.
 End InLaw.
 
 (** [x ↦ g x / a / b] is measurable. *)
-Lemma measurable_div_div {X : Type} `{IsSigmaAlgebra X}
+Lemma measurable_div_div `{lem : ExcludedMiddle} `{ua : Univalence} {X : Type} `{IsSigmaAlgebra X}
   (g : X -> R) `{!IsMeasurableMap g} (a b : R)
   : IsMeasurableMap (fun x => g x / a / b).
 Proof.
@@ -92,13 +87,13 @@ Qed.
 
 Section Levy.
 
-  Context `{HasTrChoice 0 nat} {X : Type} `{IsSigmaAlgebra X}
-    (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}.
-
   (** The Lindeberg–Lévy theorem: for i.i.d. [f k] with mean [0] and
       variance [σ² > 0], [Σ_{k ≤ n} f k / (σ √(n + 1))] converges in law
       to the standard normal. *)
-  Theorem lindeberg_levy (f : nat -> X -> R) (hm : forall k, IsMeasurableMap (f k))
+  Theorem lindeberg_levy `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{HasTrChoice0 : !HasTrChoice 0 nat} {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X}
+      (P : (X -> HProp) -> R) `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+      (f : nat -> X -> R) (hm : forall k, IsMeasurableMap (f k))
     (hi : IndependentRVSeq P f) (hl : IdenticalLaws P f)
     `{!IsIntegrable (pmeasure P) (fun x => f 0%nat x * f 0%nat x)}
     (sigma : R) (hs : 0 < sigma) (hmean : expectation P (f 0%nat) = 0)
@@ -180,5 +175,3 @@ Section Levy.
   Qed.
 
 End Levy.
-
-End Classical.

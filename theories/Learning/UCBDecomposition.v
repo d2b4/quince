@@ -42,29 +42,22 @@ From Quince.Learning Require Import ExploreCommit UCB UCBCounts UCBRegret StackR
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 
 (** * 1. Lemma 4.5 for UCB *)
 
 Section Expectation.
 
-  Context `{HasTrChoice 0 nat} {X : Type} `{IsSigmaAlgebra X}
-    (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}
-    (k : nat) (Z : nat -> X -> R) (mZ : forall j, IsMeasurableMap (Z j))
-    (hZ : IndependentRVSeq P Z)
-    (enc : Fin (S k) -> nat -> nat)
-    (henc : forall i s j r, enc i s = enc j r -> ((i = j) * (s = r))%type)
-    (mu : Fin (S k) -> R) (iZ : forall i s, IsIntegrable (pmeasure P) (Z (enc i s)))
-    (hmu : forall i s, expectation P (Z (enc i s)) = mu i)
-    (delta : R).
-
   (** [E [1{s < T_i(n)} X_{s,i}] = μ_i P (s < T_i(n))]. *)
-  Lemma expect_gt_reward (n : nat) (i : Fin (S k)) (s : nat)
+  Lemma expect_gt_reward `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{HasTrChoice0 : !HasTrChoice 0 nat} {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X}
+      (P : (X -> HProp) -> R) `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (k : nat)
+      (Z : nat -> X -> R) (mZ : forall j, IsMeasurableMap (Z j)) (hZ : IndependentRVSeq P Z)
+      (enc : Fin (S k) -> nat -> nat)
+      (henc : forall i s j r, enc i s = enc j r -> ((i = j) * (s = r))%type) (mu : Fin (S k) -> R)
+      (iZ : forall i s, IsIntegrable (pmeasure P) (Z (enc i s)))
+      (hmu : forall i s, expectation P (Z (enc i s)) = mu i) (delta : R)
+      (n : nat) (i : Fin (S k)) (s : nat)
     : IsIntegrable (pmeasure P) (fun x => gt_ind k Z enc delta n i s x * Z (enc i s) x)
       * (expectation P (fun x => gt_ind k Z enc delta n i s x * Z (enc i s) x)
          = expectation P (gt_ind k Z enc delta n i s) * mu i).
@@ -80,7 +73,9 @@ Section Expectation.
   Qed.
 
   (** UCB's counts and rewards are those of its [StackRun] run. *)
-  Lemma ucb_gt_ind_run (n : nat) (i : Fin (S k)) (s : nat)
+  Lemma ucb_gt_ind_run `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} (k : nat) (Z : nat -> X -> R) (enc : Fin (S k) -> nat -> nat) (delta : R)
+      (n : nat) (i : Fin (S k)) (s : nat)
     : (fun x => ind (s < run_count (fun x _ => ucb_choice delta (table k (stack_rw k Z enc) x))
                          n i x)%nat)
       = gt_ind k Z enc delta n i s.
@@ -88,14 +83,17 @@ Section Expectation.
     apply path_forall; intro x. unfold run_count, gt_ind. rewrite <- ucb_counts_play. reflexivity.
   Qed.
 
-  Lemma ucb_run_count (n : nat) (i : Fin (S k))
+  Lemma ucb_run_count `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} (k : nat) (Z : nat -> X -> R) (enc : Fin (S k) -> nat -> nat) (delta : R)
+      (n : nat) (i : Fin (S k))
     : (fun x => INR (run_count (fun x _ => ucb_choice delta (table k (stack_rw k Z enc) x)) n i x))
       = fun x => INR (ucb_counts delta (table k (stack_rw k Z enc) x) n i).
   Proof.
     apply path_forall; intro x. unfold run_count. rewrite <- ucb_counts_play. reflexivity.
   Qed.
 
-  Lemma ucb_run_total (n : nat)
+  Lemma ucb_run_total `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} (k : nat) (Z : nat -> X -> R) (enc : Fin (S k) -> nat -> nat) (delta : R) (n : nat)
     : run_total Z enc (fun x _ => ucb_choice delta (table k (stack_rw k Z enc) x)) n
       = fun x => sum_range (ucb_reward delta (table k (stack_rw k Z enc) x)) n.
   Proof.
@@ -105,7 +103,15 @@ Section Expectation.
 
   (** Lemma 4.5 for UCB: the regret [n μ_* - E [Σ_{t<n} X_t]] is the
       pseudo-regret [Σ_i Δ_i E T_i(n)]. *)
-  Theorem ucb_regret_decomposition (best : Fin (S k)) (n : nat)
+  Theorem ucb_regret_decomposition `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{HasTrChoice0 : !HasTrChoice 0 nat} {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X}
+      (P : (X -> HProp) -> R) `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (k : nat)
+      (Z : nat -> X -> R) (mZ : forall j, IsMeasurableMap (Z j)) (hZ : IndependentRVSeq P Z)
+      (enc : Fin (S k) -> nat -> nat)
+      (henc : forall i s j r, enc i s = enc j r -> ((i = j) * (s = r))%type) (mu : Fin (S k) -> R)
+      (iZ : forall i s, IsIntegrable (pmeasure P) (Z (enc i s)))
+      (hmu : forall i s, expectation P (Z (enc i s)) = mu i) (delta : R)
+      (best : Fin (S k)) (n : nat)
     : INR n * mu best
         - expectation P (fun x => sum_range (ucb_reward delta (table k (stack_rw k Z enc) x)) n)
       = sum_fin (S k) (fun i => gap mu best i
@@ -113,7 +119,7 @@ Section Expectation.
   Proof.
     set (ch := fun x (_ : nat) => ucb_choice delta (table k (stack_rw k Z enc) x)).
     assert (ig : forall n i s, IsIntegrable (pmeasure P) (fun x => ind (s < run_count ch n i x)%nat)).
-    { intros n' i s. unfold ch. rewrite ucb_gt_ind_run.
+    { intros n' i s. unfold ch. rewrite (ucb_gt_ind_run k Z enc delta).
       exact (integrable_gt_ind P k Z mZ enc delta n' i s). }
     assert (hp : forall n i s,
         IsIntegrable (pmeasure P) (fun x => ind (s < run_count ch n i x)%nat * Z (enc i s) x)
@@ -124,10 +130,10 @@ Section Expectation.
                                  n' i x)%nat * Z (enc i s) x)
         with (fun x => (fun x => ind (s < run_count (fun x _ => ucb_choice delta
                                    (table k (stack_rw k Z enc) x)) n' i x)%nat) x * Z (enc i s) x).
-      rewrite ucb_gt_ind_run. exact (expect_gt_reward n' i s). }
+      rewrite (ucb_gt_ind_run k Z enc delta). exact (expect_gt_reward P k Z mZ hZ enc henc mu iZ hmu delta n' i s). }
     pose proof (stack_regret_decomposition P k Z enc mu ch ig hp best n) as d.
-    unfold ch in d. rewrite ucb_run_total in d.
-    refine (d @ sum_fin_ext (S k) _ _ _). intro i. rewrite ucb_run_count. reflexivity.
+    unfold ch in d. rewrite (ucb_run_total k Z enc delta) in d.
+    refine (d @ sum_fin_ext (S k) _ _ _). intro i. rewrite (ucb_run_count k Z enc delta). reflexivity.
   Qed.
 
 End Expectation.
@@ -136,21 +142,20 @@ End Expectation.
 
 Section Bound.
 
-  Context `{HasTrChoice 0 nat} {X : Type} `{IsSigmaAlgebra X}
-    (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}
-    (k : nat) (Z : nat -> X -> R) (mZ : forall j, IsMeasurableMap (Z j))
-    (hZ : IndependentRVSeq P Z)
-    (enc : Fin (S k) -> nat -> nat)
-    (henc : forall i s j r, enc i s = enc j r -> ((i = j) * (s = r))%type)
-    (mu : Fin (S k) -> R) (iZ : forall i s, IsIntegrable (pmeasure P) (Z (enc i s)))
-    (hmu : forall i s, expectation P (Z (enc i s)) = mu i)
-    (best : Fin (S k)) (hbest : forall j, mu j ≤ mu best)
-    (hsg : forall i s, SubGaussian P (fun x => Z (enc i s) x - mu i) 1).
-
   (** Theorem 7.1: UCB with [δ = 1/n²] and [n ≥ 2] (the book
       takes any horizon) has regret
       [n μ_* - E [Σ_{t<n} X_t] ≤ 3 Σ_i Δ_i + Σ_{i : Δ_i > 0} 16 ln n / Δ_i]. *)
-  Theorem ucb_regret_bound (n : nat) (hn : (1 < n)%nat)
+  Theorem ucb_regret_bound `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{HasTrChoice0 : !HasTrChoice 0 nat} {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X}
+      (P : (X -> HProp) -> R) `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (k : nat)
+      (Z : nat -> X -> R) (mZ : forall j, IsMeasurableMap (Z j)) (hZ : IndependentRVSeq P Z)
+      (enc : Fin (S k) -> nat -> nat)
+      (henc : forall i s j r, enc i s = enc j r -> ((i = j) * (s = r))%type) (mu : Fin (S k) -> R)
+      (iZ : forall i s, IsIntegrable (pmeasure P) (Z (enc i s)))
+      (hmu : forall i s, expectation P (Z (enc i s)) = mu i) (best : Fin (S k))
+      (hbest : forall j, mu j ≤ mu best)
+      (hsg : forall i s, SubGaussian P (fun x => Z (enc i s) x - mu i) 1)
+      (n : nat) (hn : (1 < n)%nat)
     : INR n * mu best
         - expectation P (fun x => sum_range (ucb_reward (/ (INR n * INR n))
                                                (table k (stack_rw k Z enc) x)) n)
@@ -166,5 +171,3 @@ Section Bound.
   Qed.
 
 End Bound.
-
-End Classical.

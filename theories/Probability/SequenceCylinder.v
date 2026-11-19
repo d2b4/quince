@@ -34,11 +34,6 @@ From Quince.Probability Require Import SequenceProduct.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_seq_small.
 
 (** * 1. Cylinders *)
@@ -58,7 +53,7 @@ Proof.
 Qed.
 
 (** A measurable set of sequences reading only finitely many coordinates. *)
-Definition is_seq_cylinder `{Funext} {A : Type} `{Measurable A}
+Definition is_seq_cylinder `{lem : ExcludedMiddle} `{Funext} {A : Type} `{Measurable A}
   (E : (nat -> A) -> HProp) : Type
   := measurable_seq_small E * merely {n : nat & reads_below n E}.
 
@@ -67,7 +62,8 @@ Definition is_seq_cylinder `{Funext} {A : Type} `{Measurable A}
 Section Algebra.
   Context {A : Type} `{IsSigmaAlgebra A}.
 
-  Global Instance issetalgebra_seq_cylinder : IsSetAlgebra (is_seq_cylinder (A := A)).
+  Global Instance issetalgebra_seq_cylinder `{lem : ExcludedMiddle} `{ua : Univalence}
+      : IsSetAlgebra (is_seq_cylinder (A := A)).
   Proof.
     snapply Build_IsSetAlgebra.
     - intros U. pose proof (@measurable_hprop _ _ issigmaalgebra_seq_small U). exact _.
@@ -86,7 +82,8 @@ Section Algebra.
       + exact (inr (reads_below_mono m (n + m) (leq_add_l _ _) V hV w w' h v)).
   Qed.
 
-  Lemma seq_cylinder_rect (B : nat -> A -> HProp) (mB : forall i, is_measurable (B i)) (n : nat)
+  Lemma seq_cylinder_rect `{lem : ExcludedMiddle} `{ua : Univalence}
+      (B : nat -> A -> HProp) (mB : forall i, is_measurable (B i)) (n : nat)
     : is_seq_cylinder (seq_rect B n).
   Proof.
     refine (measurable_seq_rect B mB n, tr (n; _)). intros w w' h r.
@@ -95,7 +92,8 @@ Section Algebra.
   Qed.
 
   (** The section of a cylinder at the first coordinate is one. *)
-  Lemma seq_cylinder_section (E : (nat -> A) -> HProp) (cE : is_seq_cylinder E) (x : A)
+  Lemma seq_cylinder_section `{lem : ExcludedMiddle} `{ua : Univalence}
+      (E : (nat -> A) -> HProp) (cE : is_seq_cylinder E) (x : A)
     : is_seq_cylinder (seq_section E x).
   Proof.
     destruct cE as [mE rE]. refine (_, _).
@@ -109,15 +107,16 @@ End Algebra.
 (** * 3. The mass of a cylinder *)
 
 (** The value of the finite products with enough factors. *)
-Definition seq_cyl_mass {A : Type} `{Measurable A}
+Definition seq_cyl_mass `{lem : ExcludedMiddle} `{ua : Univalence} {A : Type} `{Measurable A}
   (mu : nat -> (A -> HProp) -> ennreal) (c : nat -> A) (E : (nat -> A) -> HProp) : ennreal
   := sup_set (fun a => merely {n : nat & (reads_below n E * (a = seq_prod n mu c E))%type}).
 
 Section Mass.
-  Context {A : Type} `{IsSigmaAlgebra A}
-    (mu : nat -> (A -> HProp) -> ennreal) (c : nat -> A) (hmu : forall k, IsMassOne (mu k)).
 
-  Theorem seq_cyl_mass_eq (n : nat) (E : (nat -> A) -> HProp) (hE : reads_below n E)
+  Theorem seq_cyl_mass_eq `{lem : ExcludedMiddle} `{ua : Univalence}
+      {A : Type} {H : Measurable A} `{H0 : !IsSigmaAlgebra A} (mu : nat -> (A -> HProp) -> ennreal)
+      (c : nat -> A) (hmu : forall k, IsMassOne (mu k))
+      (n : nat) (E : (nat -> A) -> HProp) (hE : reads_below n E)
     : seq_cyl_mass mu c E = seq_prod n mu c E.
   Proof.
     apply (antisymmetry (≤)).
@@ -129,13 +128,18 @@ Section Mass.
     - exact (le_sup_set _ _ (tr (n; (hE, idpath)))).
   Qed.
 
-  Lemma seq_cyl_mass_top : seq_cyl_mass mu c ⊤ = 1.
+  Lemma seq_cyl_mass_top `{lem : ExcludedMiddle} `{ua : Univalence}
+      {A : Type} {H : Measurable A} `{H0 : !IsSigmaAlgebra A} (mu : nat -> (A -> HProp) -> ennreal)
+      (c : nat -> A) (hmu : forall k, IsMassOne (mu k)) : seq_cyl_mass mu c ⊤ = 1.
   Proof.
-    refine (seq_cyl_mass_eq 0%nat ⊤ (fun _ _ _ t => t) @ _).
+    refine (seq_cyl_mass_eq mu c hmu 0%nat ⊤ (fun _ _ _ t => t) @ _).
     exact (seq_prod_top 0%nat mu c hmu).
   Qed.
 
-  Theorem seq_cyl_mass_join (U V : (nat -> A) -> HProp) (cU : is_seq_cylinder U)
+  Theorem seq_cyl_mass_join `{lem : ExcludedMiddle} `{ua : Univalence}
+      {A : Type} {H : Measurable A} `{H0 : !IsSigmaAlgebra A} (mu : nat -> (A -> HProp) -> ennreal)
+      (c : nat -> A) (hmu : forall k, IsMassOne (mu k))
+      (U V : (nat -> A) -> HProp) (cU : is_seq_cylinder U)
     (cV : is_seq_cylinder V) (d : forall w, U w -> V w -> Empty)
     : seq_cyl_mass mu c (U ⊔ V) = seq_cyl_mass mu c U + seq_cyl_mass mu c V.
   Proof.
@@ -147,28 +151,34 @@ Section Mass.
     assert (hJ : reads_below (n + m) (U ⊔ V)).
     { intros w w' h u. strip_truncations. apply tr. destruct u as [u | v];
         [exact (inl (hU' w w' h u)) | exact (inr (hV' w w' h v))]. }
-    rewrite (seq_cyl_mass_eq _ _ hJ), (seq_cyl_mass_eq _ _ hU'), (seq_cyl_mass_eq _ _ hV').
+    rewrite (seq_cyl_mass_eq mu c hmu _ _ hJ), (seq_cyl_mass_eq mu c hmu _ _ hU'), (seq_cyl_mass_eq mu c hmu _ _ hV').
     exact (emeasure_join _ U V mU mV d).
   Qed.
 
-  Theorem seq_cyl_mass_mono (U V : (nat -> A) -> HProp) (cU : is_seq_cylinder U)
+  Theorem seq_cyl_mass_mono `{lem : ExcludedMiddle} `{ua : Univalence}
+      {A : Type} {H : Measurable A} `{H0 : !IsSigmaAlgebra A} (mu : nat -> (A -> HProp) -> ennreal)
+      (c : nat -> A) (hmu : forall k, IsMassOne (mu k))
+      (U V : (nat -> A) -> HProp) (cU : is_seq_cylinder U)
     (cV : is_seq_cylinder V) (p : subset U V)
     : seq_cyl_mass mu c U ≤ seq_cyl_mass mu c V.
   Proof.
     destruct cU as [mU rU], cV as [mV rV]. strip_truncations.
     destruct rU as [n hU], rV as [m hV].
     pose proof (ismeasure_seq_prod (n + m) mu c hmu).
-    rewrite (seq_cyl_mass_eq _ _ (reads_below_mono n (n + m) (leq_add_r _ _) U hU)),
-      (seq_cyl_mass_eq _ _ (reads_below_mono m (n + m) (leq_add_l _ _) V hV)).
+    rewrite (seq_cyl_mass_eq mu c hmu _ _ (reads_below_mono n (n + m) (leq_add_r _ _) U hU)),
+      (seq_cyl_mass_eq mu c hmu _ _ (reads_below_mono m (n + m) (leq_add_l _ _) V hV)).
     exact (emeasure_mono _ U V mU mV p).
   Qed.
 
-  Theorem seq_cyl_mass_rect (B : nat -> A -> HProp) (mB : forall i, is_measurable (B i))
+  Theorem seq_cyl_mass_rect `{lem : ExcludedMiddle} `{ua : Univalence}
+      {A : Type} {H : Measurable A} `{H0 : !IsSigmaAlgebra A} (mu : nat -> (A -> HProp) -> ennreal)
+      (c : nat -> A) (hmu : forall k, IsMassOne (mu k))
+      (B : nat -> A -> HProp) (mB : forall i, is_measurable (B i))
     (n : nat)
     : seq_cyl_mass mu c (seq_rect B n) = eprod_upto (fun i => mu i (B i)) n.
   Proof.
     pose proof (seq_cylinder_rect B mB n) as [_ r].
-    refine (seq_cyl_mass_eq n _ _ @ seq_prod_rect n mu c hmu B mB).
+    refine (seq_cyl_mass_eq mu c hmu n _ _ @ seq_prod_rect n mu c hmu B mB).
     intros w w' h q. apply (snd (seq_rect_iff B n w')). intros i l.
     exact (transport (B i) (h i l) (fst (seq_rect_iff B n w) q i l)).
   Qed.
@@ -176,7 +186,8 @@ End Mass.
 
 (** The mass of a cylinder is the integral of the masses of its sections
     at the first coordinate, under the shifted measures. *)
-Theorem seq_cyl_mass_section {A : Type} `{IsSigmaAlgebra A}
+Theorem seq_cyl_mass_section `{lem : ExcludedMiddle} `{ua : Univalence}
+    {A : Type} `{IsSigmaAlgebra A}
   (mu : nat -> (A -> HProp) -> ennreal) (c : nat -> A) (hmu : forall k, IsMassOne (mu k))
   (n : nat) (E : (nat -> A) -> HProp) (hE : reads_below n E)
   : seq_cyl_mass mu c E
@@ -190,15 +201,13 @@ Qed.
 
 (** * 4. Examples *)
 
-Example is_seq_cylinder_at `{Funext} {A : Type} `{Measurable A}
+Example is_seq_cylinder_at `{lem : ExcludedMiddle} `{Funext} {A : Type} `{Measurable A}
   (E : (nat -> A) -> HProp)
   : is_seq_cylinder E = (measurable_seq_small E * merely {n : nat & reads_below n E})%type
   := idpath.
 
-Example seq_cyl_mass_coord {A : Type} `{IsSigmaAlgebra A}
+Example seq_cyl_mass_coord `{lem : ExcludedMiddle} `{ua : Univalence} {A : Type} `{IsSigmaAlgebra A}
   (mu : nat -> (A -> HProp) -> ennreal) (c : nat -> A) (hmu : forall k, IsMassOne (mu k))
   (B : nat -> A -> HProp) (mB : forall i, is_measurable (B i))
   : seq_cyl_mass mu c (seq_rect B 1) = mu 0%nat (B 0%nat) * 1
   := seq_cyl_mass_rect mu c hmu B mB 1.
-
-End Classical.

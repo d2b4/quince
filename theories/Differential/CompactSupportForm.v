@@ -31,18 +31,13 @@ From Quince.Differential Require Import Forms FormPartials ExtDeriv ExtDerivExpa
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Compact support *)
 
 (** [w] vanishes off a box. *)
-Definition HasCompactSupport `{Funext} {n k : nat} (w : form n k) : Type
+Definition HasCompactSupport `{ua : Univalence} `{Funext} {n k : nat} (w : form n k) : Type
   := merely {r : R & forall x, (vec_box (fun _ => - r) (fun _ => r) x -> Empty) -> forall v, w x v = 0}.
 
-Example hascompactsupport_at `{Funext} {n k : nat} (w : form n k)
+Example hascompactsupport_at `{ua : Univalence} `{Funext} {n k : nat} (w : form n k)
   : HasCompactSupport w
     = merely {r : R & forall x, (vec_box (fun _ => - r) (fun _ => r) x -> Empty) -> forall v, w x v = 0}
   := idpath.
@@ -51,10 +46,12 @@ Section CompactSupport.
 
   Context `{HasTrChoice 0 nat}.
 
-  Example hascompactsupport_zero {n k : nat} : HasCompactSupport (fun (_ : fvec (R := R) n) (_ : Fin k -> fvec (R := R) n) => 0)
+  Example hascompactsupport_zero `{ua : Univalence}
+      {n k : nat} : HasCompactSupport (fun (_ : fvec (R := R) n) (_ : Fin k -> fvec (R := R) n) => 0)
     := tr (0; fun _ _ _ => idpath).
 
-  Lemma le_abs_both (r : R) : prod (r ≤ Rabs r) (- r ≤ Rabs r).
+  Lemma le_abs_both `{lem : ExcludedMiddle} `{ua : Univalence}
+      (r : R) : prod (r ≤ Rabs r) (- r ≤ Rabs r).
   Proof.
     destruct (Rle_lt_dec 0 r) as [h | h].
     - rewrite (Rabs_pos_eq _ h). split; linarith.
@@ -62,7 +59,8 @@ Section CompactSupport.
   Qed.
 
   (** A point off a box has a coordinate outside it. *)
-  Lemma out_of_box {n : nat} (s : R) (x : fvec (R := R) n)
+  Lemma out_of_box `{lem : ExcludedMiddle} `{ua : Univalence}
+      {n : nat} (s : R) (x : fvec (R := R) n)
     (nb : vec_box (fun _ => - s) (fun _ => s) x -> Empty)
     : merely {j : Fin n & sum (s < x j) (x j < - s)}.
   Proof.
@@ -75,22 +73,24 @@ Section CompactSupport.
     - exact (Empty_rec (h (tr (j; inr a)))).
   Qed.
 
-  Context {n : nat} (w : form n.+1 n) (P : list (Fin n.+1) -> form n.+1 n)
-    (hw : IsFormOn (fun _ => Build_HProp Unit) w)
-    (hP : IsFormPartialsOn (fun _ => Build_HProp Unit) 1 w P)
-    (r : R) (hr : forall x, (vec_box (fun _ => - r) (fun _ => r) x -> Empty) -> forall v, w x v = 0)
-    (s : R) (h1 : r + 1 ≤ s) (h2 : - r + 1 ≤ s).
-
   (** * 2. The partials off a larger box *)
 
-  Lemma w_out (y : fvec (R := R) n.+1) (j : Fin n.+1) (h : sum (r < y j) (y j < - r))
+  Lemma w_out `{ua : Univalence}
+      {n : nat} (w : form n.+1 n) (r : R)
+      (hr : forall x, (vec_box (fun _ => - r) (fun _ => r) x -> Empty) -> forall v, w x v = 0)
+      (y : fvec (R := R) n.+1) (j : Fin n.+1) (h : sum (r < y j) (y j < - r))
     (v : Fin n -> fvec (R := R) n.+1) : w y v = 0.
   Proof.
     refine (hr y (fun hb => _) v). destruct (hb j) as [a b].
     destruct h as [h | h]; [exact (Rlt_not_le _ _ h b) | exact (Rlt_not_le _ _ h a)].
   Qed.
 
-  Theorem partial_vanishes (x : fvec (R := R) n.+1) (j : Fin n.+1) (out : sum (s < x j) (x j < - s))
+  Theorem partial_vanishes `{lem : ExcludedMiddle} `{ua : Univalence}
+      {n : nat} (w : form n.+1 n) (P : list (Fin n.+1) -> form n.+1 n)
+      (hP : IsFormPartialsOn (fun _ => Build_HProp Unit) 1 w P) (r : R)
+      (hr : forall x, (vec_box (fun _ => - r) (fun _ => r) x -> Empty) -> forall v, w x v = 0)
+      (s : R) (h1 : r + 1 ≤ s) (h2 : - r + 1 ≤ s)
+      (x : fvec (R := R) n.+1) (j : Fin n.+1) (out : sum (s < x j) (x j < - s))
     (i : Fin n.+1) (v : Fin n -> fvec (R := R) n.+1) : P (i :: nil) x v = 0.
   Proof.
     assert (hg : rpartial (fun y => w y v) x i (P (i :: nil) x v)).
@@ -99,7 +99,7 @@ Section CompactSupport.
       exact (fst (fst (hP v)) z tt). }
     assert (val : forall t : R, Rdist t 0 < 1 -> w (x + scalar t (fbasis n.+1 i)) v = 0).
     { intros t ht. destruct (Rdist_lt_bounds _ _ _ ht) as [t1 t2].
-      apply (w_out _ j).
+      apply (w_out w r hr _ j).
       change (sum (r < x j + t * kronecker n.+1 j i) (x j + t * kronecker n.+1 j i < - r)).
       destruct (dec_paths j i) as [e | ne].
       - destruct e. rewrite kronecker_refl.
@@ -111,7 +111,12 @@ Section CompactSupport.
     cbn beta. rewrite (val t ht), (val 0 h0). exact (Rle_refl 0).
   Qed.
 
-  Theorem ext_deriv_vanishes (x : fvec (R := R) n.+1)
+  Theorem ext_deriv_vanishes `{lem : ExcludedMiddle} `{ua : Univalence}
+      {n : nat} (w : form n.+1 n) (P : list (Fin n.+1) -> form n.+1 n)
+      (hw : IsFormOn (fun _ => Build_HProp Unit) w)
+      (hP : IsFormPartialsOn (fun _ => Build_HProp Unit) 1 w P) (r : R)
+      (hr : forall x, (vec_box (fun _ => - r) (fun _ => r) x -> Empty) -> forall v, w x v = 0)
+      (s : R) (h1 : r + 1 ≤ s) (h2 : - r + 1 ≤ s) (x : fvec (R := R) n.+1)
     (nb : vec_box (fun _ => - s) (fun _ => s) x -> Empty)
     : ext_deriv (fun j => P (j :: nil)) x (fun i => fbasis n.+1 i) = 0.
   Proof.
@@ -120,35 +125,49 @@ Section CompactSupport.
     pose proof (out_of_box s x nb) as hj. strip_truncations. destruct hj as [j out].
     rewrite (ext_deriv_basis _ _ hD x tt).
     refine (sum_fin_ext _ _ (fun _ => 0) (fun i => _) @ sum_fin_zero _).
-    rewrite (partial_vanishes x j out i). cring_paths.
+    rewrite (partial_vanishes w P hP r hr s h1 h2 x j out i). cring_paths.
   Qed.
 
   (** * 3. The faces of the larger box *)
 
-  Lemma face_hi (i : Fin n.+1) (t : fvec (R := R) n) (v : Fin n -> fvec (R := R) n.+1)
+  Lemma face_hi `{lem : ExcludedMiddle} `{ua : Univalence}
+      {n : nat} (w : form n.+1 n) (r : R)
+      (hr : forall x, (vec_box (fun _ => - r) (fun _ => r) x -> Empty) -> forall v, w x v = 0)
+      (s : R) (h1 : r + 1 ≤ s) (h2 : - r + 1 ≤ s)
+      (i : Fin n.+1) (t : fvec (R := R) n) (v : Fin n -> fvec (R := R) n.+1)
     : w (vec_insert n i s t) v = 0.
   Proof.
-    apply (w_out _ i). left. rewrite vec_insert_at. linarith.
+    apply (w_out w r hr _ i). left. rewrite vec_insert_at. linarith.
   Qed.
 
-  Lemma face_lo (i : Fin n.+1) (t : fvec (R := R) n) (v : Fin n -> fvec (R := R) n.+1)
+  Lemma face_lo `{lem : ExcludedMiddle} `{ua : Univalence}
+      {n : nat} (w : form n.+1 n) (r : R)
+      (hr : forall x, (vec_box (fun _ => - r) (fun _ => r) x -> Empty) -> forall v, w x v = 0)
+      (s : R) (h1 : r + 1 ≤ s) (h2 : - r + 1 ≤ s)
+      (i : Fin n.+1) (t : fvec (R := R) n) (v : Fin n -> fvec (R := R) n.+1)
     : w (vec_insert n i (- s) t) v = 0.
   Proof.
-    apply (w_out _ i). right. rewrite vec_insert_at. linarith.
+    apply (w_out w r hr _ i). right. rewrite vec_insert_at. linarith.
   Qed.
 
-  Lemma vec_insert_first (c : R) (t : fvec (R := R) n) : vec_insert n fin_zero c t = fprepend c t.
+  Lemma vec_insert_first `{ua : Univalence}
+      {n : nat} (c : R) (t : fvec (R := R) n) : vec_insert n fin_zero c t = fprepend c t.
   Proof.
     apply path_forall. refine (fskip_cases n fin_zero _ _ _).
     - rewrite vec_insert_at, fprepend_zero. reflexivity.
     - intro q. rewrite vec_insert_skip, fprepend_skip. reflexivity.
   Qed.
 
-  Lemma s_pos : 0 < s.
+  Lemma s_pos `{lem : ExcludedMiddle} `{ua : Univalence}
+      (r : R) (s : R) (h1 : r + 1 ≤ s) (h2 : - r + 1 ≤ s) : 0 < s.
   Proof. linarith. Qed.
 
   (** Off the box, the slice [x₀ = 0] of [w] vanishes. *)
-  Lemma slice_vanishes (t : fvec (R := R) n) (nb : vec_box (fun _ => - s) (fun _ => s) t -> Empty)
+  Lemma slice_vanishes `{lem : ExcludedMiddle} `{ua : Univalence}
+      {n : nat} (w : form n.+1 n) (r : R)
+      (hr : forall x, (vec_box (fun _ => - r) (fun _ => r) x -> Empty) -> forall v, w x v = 0)
+      (s : R) (h1 : r + 1 ≤ s) (h2 : - r + 1 ≤ s)
+      (t : fvec (R := R) n) (nb : vec_box (fun _ => - s) (fun _ => s) t -> Empty)
     (v : Fin n -> fvec (R := R) n.+1) : w (fprepend 0 t) v = 0.
   Proof.
     refine (hr _ (fun hb => nb (fun q => _)) v).
@@ -157,5 +176,3 @@ Section CompactSupport.
   Qed.
 
 End CompactSupport.
-
-End Classical.

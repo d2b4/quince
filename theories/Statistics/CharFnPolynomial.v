@@ -40,11 +40,6 @@ From Quince.Statistics Require Import CharacteristicFunction.
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 
@@ -54,16 +49,18 @@ Section Expectations.
 
 
   (** [E cos (k (ω x + β))], read off [φ(k ω)]. *)
-  Definition char_cos (Q : (R -> HProp) -> R) (k w b : R) : R
+  Definition char_cos `{lem : ExcludedMiddle} `{ua : Univalence}
+      (Q : (R -> HProp) -> R) (k w b : R) : R
     := cos (k * b) * Re (char_fn Q (k * w)) - sin (k * b) * Im (char_fn Q (k * w)).
 
-  Fixpoint char_cosine_sum (Q : (R -> HProp) -> R) (l : list (R * R)) (w b : R) : R
+  Fixpoint char_cosine_sum `{lem : ExcludedMiddle} `{ua : Univalence}
+      (Q : (R -> HProp) -> R) (l : list (R * R)) (w b : R) : R
     := match l with
        | nil => 0
        | (a, k) :: l' => a * char_cos Q k w b + char_cosine_sum Q l' w b
        end.
 
-  Lemma measurable_cos_affine (k w b : R)
+  Lemma measurable_cos_affine `{lem : ExcludedMiddle} `{ua : Univalence} (k w b : R)
     : IsMeasurableMap (fun x : R => cos (k * (w * x + b))).
   Proof.
     refine (borel_continuous_R _ (IsContinuous0 := iscontinuous_of_pt _ _)).
@@ -74,9 +71,8 @@ Section Expectations.
              (continuity_pt_id x)).
   Qed.
 
-  Context (Q : (R -> HProp) -> R) `{!IsProbabilityMeasure Q}.
-
-  Lemma expectation_cos_affine (k w b : R)
+  Lemma expectation_cos_affine `{lem : ExcludedMiddle} `{ua : Univalence}
+      (Q : (R -> HProp) -> R) `{IsProbabilityMeasure0 : !IsProbabilityMeasure Q} (k w b : R)
     : expectation Q (fun x => cos (k * (w * x + b))) = char_cos Q k w b.
   Proof.
     assert (e : (fun x => cos (k * (w * x + b)))
@@ -97,7 +93,9 @@ Section Expectations.
     1: reflexivity. all: exact _.
   Qed.
 
-  Lemma integrable_cosine_sum (l : list (R * R)) (w b : R)
+  Lemma integrable_cosine_sum `{lem : ExcludedMiddle} `{ua : Univalence}
+      (Q : (R -> HProp) -> R) `{IsProbabilityMeasure0 : !IsProbabilityMeasure Q}
+      (l : list (R * R)) (w b : R)
     : IsIntegrable (pmeasure Q) (fun x => cosine_sum l (w * x + b)).
   Proof.
     induction l as [|[a k] l IH]; cbn.
@@ -108,18 +106,20 @@ Section Expectations.
                (fun x => cosine_sum l (w * x + b))).
   Qed.
 
-  Lemma expectation_cosine_sum (l : list (R * R)) (w b : R)
+  Lemma expectation_cosine_sum `{lem : ExcludedMiddle} `{ua : Univalence}
+      (Q : (R -> HProp) -> R) `{IsProbabilityMeasure0 : !IsProbabilityMeasure Q}
+      (l : list (R * R)) (w b : R)
     : expectation Q (fun x => cosine_sum l (w * x + b)) = char_cosine_sum Q l w b.
   Proof.
     induction l as [|[a k] l IH]; cbn.
     - exact (expectation_const Q 0).
     - pose proof (integrable_scal_bounded Q a (fun x => cos (k * (w * x + b)))
                     (IsMeasurableMap0 := measurable_cos_affine k w b) (fun x => cos_abs_le _)).
-      pose proof (integrable_cosine_sum l w b).
+      pose proof (integrable_cosine_sum Q l w b).
       rewrite (expectation_plus Q (fun x => a * cos (k * (w * x + b)))
                  (fun x => cosine_sum l (w * x + b))),
         (expectation_scal Q a _ (IsMeasurableMap0 := measurable_cos_affine k w b)),
-        expectation_cos_affine, IH.
+        (expectation_cos_affine Q), IH.
       1: reflexivity. all: exact _.
   Qed.
 
@@ -129,11 +129,9 @@ End Expectations.
 
 Section Equal.
 
-  Context (Q1 Q2 : (R -> HProp) -> R)
-    `{!IsProbabilityMeasure Q1} `{!IsProbabilityMeasure Q2}
-    (hphi : forall t, char_fn Q1 t = char_fn Q2 t).
-
-  Lemma char_cosine_sum_eq (l : list (R * R)) (w b : R)
+  Lemma char_cosine_sum_eq `{lem : ExcludedMiddle} `{ua : Univalence}
+      (Q1 Q2 : (R -> HProp) -> R) (hphi : forall t, char_fn Q1 t = char_fn Q2 t)
+      (l : list (R * R)) (w b : R)
     : char_cosine_sum Q1 l w b = char_cosine_sum Q2 l w b.
   Proof.
     induction l as [|[a k] l IH]; cbn.
@@ -143,14 +141,17 @@ Section Equal.
 
   (** Two laws with the same characteristic function give every
       polynomial in [cos (ω x + β)] the same expectation. *)
-  Theorem char_fn_eq_polyfun_cos (q : R -> R) (hq : IsPolyFun q) (w b : R)
+  Theorem char_fn_eq_polyfun_cos `{lem : ExcludedMiddle} `{ua : Univalence}
+      (Q1 Q2 : (R -> HProp) -> R) `{IsProbabilityMeasure0 : !IsProbabilityMeasure Q1}
+      `{IsProbabilityMeasure1 : !IsProbabilityMeasure Q2}
+      (hphi : forall t, char_fn Q1 t = char_fn Q2 t) (q : R -> R) (hq : IsPolyFun q) (w b : R)
     : expectation Q1 (fun x => q (cos (w * x + b)))
       = expectation Q2 (fun x => q (cos (w * x + b))).
   Proof.
     destruct (polyfun_cosine_sum q hq) as [l e].
     assert (ef : (fun x => q (cos (w * x + b))) = (fun x => cosine_sum l (w * x + b)))
       by (apply path_forall; intro x; exact (e _)).
-    rewrite ef, !expectation_cosine_sum. 1: exact (char_cosine_sum_eq l w b). all: exact _.
+    rewrite ef, !expectation_cosine_sum. 1: exact (char_cosine_sum_eq Q1 Q2 hphi l w b). all: exact _.
   Qed.
 
 End Equal.
@@ -161,16 +162,14 @@ Section ExamplesE.
 
   Context (Q : (R -> HProp) -> R).
 
-  Example char_cos_at (k w b : R)
+  Example char_cos_at `{lem : ExcludedMiddle} `{ua : Univalence} (k w b : R)
     : char_cos Q k w b
       = cos (k * b) * expectation Q (fun x => cos ((k * w) * x))
         - sin (k * b) * expectation Q (fun x => sin ((k * w) * x))
     := idpath.
 
-  Example char_cosine_sum_one (a k w b : R)
+  Example char_cosine_sum_one `{lem : ExcludedMiddle} `{ua : Univalence} (a k w b : R)
     : char_cosine_sum Q ((a, k) :: nil) w b = a * char_cos Q k w b + 0
     := idpath.
 
 End ExamplesE.
-
-End Classical.

@@ -40,11 +40,6 @@ From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation In
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 
@@ -52,16 +47,15 @@ Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 Section Signed.
 
-  Context {X : Type} `{IsSigmaAlgebra X}
-    (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P} (N : nat).
-
-  Context (g : nat -> X -> R) (hm : forall k, IsMeasurableMap (g k)) (hi : IndependentRVSeq P g).
-
   (** The statement for [h k ∘ g k] when the factors from [m] on are
       non-negative. The induction changes [h], not [g]: each step takes
       the independence of [h k ∘ g k] from that of [g] afresh, at the
       same universes. *)
-  Lemma expectation_prod_from (m : nat) (h : nat -> R -> R) (hh : forall k, IsMeasurableMap (h k))
+  Lemma expectation_prod_from `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (P : (X -> HProp) -> R)
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (N : nat) (g : nat -> X -> R)
+      (hm : forall k, IsMeasurableMap (g k)) (hi : IndependentRVSeq P g)
+      (m : nat) (h : nat -> R -> R) (hh : forall k, IsMeasurableMap (h k))
     (hint : forall k, IsIntegrable (pmeasure P) (fun x => h k (g k x)))
     (hpos : forall k, (m <= k)%nat -> (k < N)%nat -> forall x, 0 ≤ h k (g k x))
     : IsIntegrable (pmeasure P) (fun x => prod_range (fun k => h k (g k x)) N)
@@ -139,13 +133,12 @@ Example block_prod_zero {X : Type} (f : nat -> X -> R) (h : nat -> R -> R) (x : 
 
 Section Block.
 
-  Context {X : Type} `{IsSigmaAlgebra X}
-    (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}
-    (f : nat -> X -> R) (hm : forall k, IsMeasurableMap (f k)) (hi : IndependentRVSeq P f)
-    (h : nat -> R -> R) (hh : forall k, IsMeasurableMap (h k))
-    (hint : forall k, IsIntegrable (pmeasure P) (fun x => h k (f k x))).
-
-  Theorem expectation_block_prod (n : nat)
+  Theorem expectation_block_prod `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (P : (X -> HProp) -> R)
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (f : nat -> X -> R)
+      (hm : forall k, IsMeasurableMap (f k)) (hi : IndependentRVSeq P f) (h : nat -> R -> R)
+      (hh : forall k, IsMeasurableMap (h k))
+      (hint : forall k, IsIntegrable (pmeasure P) (fun x => h k (f k x))) (n : nat)
     : IsIntegrable (pmeasure P) (block_prod f h n)
       * (expectation P (block_prod f h n) = prod_range (fun k => expectation P (fun x => h k (f k x))) n).
   Proof.
@@ -154,5 +147,3 @@ Section Block.
   Qed.
 
 End Block.
-
-End Classical.

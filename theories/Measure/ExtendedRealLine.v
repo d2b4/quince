@@ -38,11 +38,6 @@ From Quince.Measure Require Import ExtendedReal ExtendedSeries SigmaAlgebra Meas
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The extended real line *)
 
 Inductive ereal : Type :=
@@ -51,10 +46,10 @@ Inductive ereal : Type :=
 | eminf : ereal.
 
 (** The positive part [max(x, 0)] and the negative part [max(-x, 0)]. *)
-Definition epos (x : ereal) : ennreal :=
+Definition epos `{lem : ExcludedMiddle} `{ua : Univalence} (x : ereal) : ennreal :=
   match x with efin y => of_real y | epinf => infty | eminf => 0 end.
 
-Definition eneg (x : ereal) : ennreal :=
+Definition eneg `{lem : ExcludedMiddle} `{ua : Univalence} (x : ereal) : ennreal :=
   match x with efin y => of_real (- y) | epinf => 0 | eminf => infty end.
 
 (** [a - b] for [a, b] in [[0, ∞]], with [∞ - ∞] read as [0]. *)
@@ -87,24 +82,27 @@ Proof. destruct a as [x | []]; [reflexivity | destruct (ha idpath)]. Qed.
 #[local] Existing Instance measurable_ennreal.
 
 (** A subset of [[-∞, ∞]] is Borel when its trace on [R] is. *)
-Definition measurable_ereal : Measurable ereal := measurable_image efin.
+Definition measurable_ereal `{lem : ExcludedMiddle} `{ua : Univalence}
+    : Measurable ereal := measurable_image efin.
 
 #[local] Existing Instance measurable_ereal.
 
-Definition issigmaalgebra_ereal `{Funext} : IsSigmaAlgebra ereal
+Definition issigmaalgebra_ereal `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{Funext} : IsSigmaAlgebra ereal
   := issigmaalgebra_image efin.
 
-Global Instance measurable_efin : IsMeasurableMap efin := measurable_to_image efin.
+Global Instance measurable_efin `{lem : ExcludedMiddle} `{ua : Univalence}
+    : IsMeasurableMap efin := measurable_to_image efin.
 
 Section Parts.
 
 
-  Global Instance measurable_epos : IsMeasurableMap epos.
+  Global Instance measurable_epos `{lem : ExcludedMiddle} `{ua : Univalence} : IsMeasurableMap epos.
   Proof.
     intros V mV. exact (measurable_of_real (fun x : R => x) V mV).
   Qed.
 
-  Global Instance measurable_eneg : IsMeasurableMap eneg.
+  Global Instance measurable_eneg `{lem : ExcludedMiddle} `{ua : Univalence} : IsMeasurableMap eneg.
   Proof.
     intros V mV. exact (measurable_of_real (fun x : R => - x) V mV).
   Qed.
@@ -115,49 +113,53 @@ End Parts.
 
 Section EIntegral.
 
-  Context {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
-    (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu}.
-
   (** [∫ f⁺] or [∫ f⁻] finite, Axler's condition for [∫ f]. *)
-  Definition has_eintegral (f : X -> ereal) : Type
+  Definition has_eintegral `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} (mu : (X -> HProp) -> ennreal) (f : X -> ereal) : Type
     := (lintegral mu (fun x => epos (f x)) <> infty)
        + (lintegral mu (fun x => eneg (f x)) <> infty).
 
-  Definition eintegral (f : X -> ereal) : ereal
+  Definition eintegral `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} (mu : (X -> HProp) -> ennreal) (f : X -> ereal) : ereal
     := ediff (lintegral mu (fun x => epos (f x))) (lintegral mu (fun x => eneg (f x))).
 
   (** A real integrable function has an integral in [[-∞, ∞]], and it
       is the real one. *)
-  Lemma has_eintegral_real (f : X -> R) `{!IsIntegrable mu f}
-    : has_eintegral (fun x => efin (f x)).
+  Lemma has_eintegral_real `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (mu : (X -> HProp) -> ennreal) `{IsMeasure0 : !IsMeasure mu}
+      (f : X -> R) `{!IsIntegrable mu f}
+    : has_eintegral mu (fun x => efin (f x)).
   Proof. exact (inl (integrable_pos mu f)). Qed.
 
-  Theorem eintegral_real (f : X -> R) `{!IsIntegrable mu f}
-    : eintegral (fun x => efin (f x)) = efin (integral mu f).
+  Theorem eintegral_real `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (mu : (X -> HProp) -> ennreal) `{IsMeasure0 : !IsMeasure mu}
+      (f : X -> R) `{!IsIntegrable mu f}
+    : eintegral mu (fun x => efin (f x)) = efin (integral mu f).
   Proof. exact (ediff_finite _ _ (integrable_pos mu f) (integrable_neg mu f)). Qed.
 
 End EIntegral.
 
 (** * 4. Examples *)
 
-Example epos_minf : epos eminf = 0 := idpath.
+Example epos_minf `{lem : ExcludedMiddle} `{ua : Univalence} : epos eminf = 0 := idpath.
 
-Example eneg_fin (y : R) : eneg (efin y) = of_real (- y) := idpath.
+Example eneg_fin `{lem : ExcludedMiddle} `{ua : Univalence}
+    (y : R) : eneg (efin y) = of_real (- y) := idpath.
 
 Example ediff_infty_fin (x : nonneg_real) : ediff infty (inl x) = epinf := idpath.
 
-Example measurable_ereal_at (V : ereal -> HProp)
+Example measurable_ereal_at `{lem : ExcludedMiddle} `{ua : Univalence} (V : ereal -> HProp)
   : measurable_ereal V = measurable_R (fun x => V (efin x)) := idpath.
 
-Example has_eintegral_at {X : Type} `{Measurable X}
+Example has_eintegral_at `{lem : ExcludedMiddle} `{ua : Univalence} {X : Type} `{Measurable X}
   (mu : (X -> HProp) -> ennreal) (f : X -> ereal)
   : has_eintegral mu f
     = ((lintegral mu (fun x => epos (f x)) <> infty)
        + (lintegral mu (fun x => eneg (f x)) <> infty)) := idpath.
 
-Example eintegral_at {X : Type} `{Measurable X}
+Example eintegral_at `{lem : ExcludedMiddle} `{ua : Univalence} {X : Type} `{Measurable X}
   (mu : (X -> HProp) -> ennreal) (f : X -> ereal)
   : eintegral mu f
     = ediff (lintegral mu (fun x => epos (f x))) (lintegral mu (fun x => eneg (f x))) := idpath.
-
-End Classical.

@@ -44,11 +44,6 @@ From Quince.Probability Require Import SequenceProduct SequenceCylinder Sequence
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_seq_small.
 
 (** * 1. Coordinates chosen one at a time *)
@@ -90,21 +85,26 @@ Proof.
 Qed.
 
 Section Choice.
-  Context {A : Type} `{IsSigmaAlgebra A}
-    (mu : nat -> (A -> HProp) -> ennreal) (c : nat -> A) (hmu : forall k, IsMassOne (mu k)).
 
-  Lemma ismassone_seq_shift (k j : nat) : IsMassOne (seq_shift k mu j).
+  Lemma ismassone_seq_shift `{ua : Univalence}
+      {A : Type} {H : Measurable A} (mu : nat -> (A -> HProp) -> ennreal)
+      (hmu : forall k, IsMassOne (mu k)) (k j : nat) : IsMassOne (seq_shift k mu j).
   Proof. rewrite seq_shift_at. exact (hmu _). Qed.
 
   (** The state after [k] coordinates: decreasing cylinders, each of
       mass at least [d / 2ᵏ] under the measures from the [k]-th on. *)
-  Definition seq_stage (d : R) (k : nat) (E : nat -> (nat -> A) -> HProp) : HProp
+  Definition seq_stage `{lem : ExcludedMiddle} `{ua : Univalence}
+      {A : Type} {H : Measurable A} (mu : nat -> (A -> HProp) -> ennreal) (c : nat -> A)
+      (d : R) (k : nat) (E : nat -> (nat -> A) -> HProp) : HProp
     := Build_HProp (((forall N, is_seq_cylinder (E N)) * (forall N, subset (E (S N)) (E N)))
                     * (forall N, of_real (d * half_pow k) ≤ seq_cyl_mass (seq_shift k mu) c (E N)))%type.
 
-  Lemma seq_stage_step (d : R) (pd : 0 < d) (k : nat) (E : nat -> (nat -> A) -> HProp)
-    (q : seq_stage d k E)
-    : merely {x : A & seq_stage d (S k) (fun N => seq_section (E N) x)}.
+  Lemma seq_stage_step `{lem : ExcludedMiddle} `{ua : Univalence}
+      {A : Type} {H : Measurable A} `{H0 : !IsSigmaAlgebra A} (mu : nat -> (A -> HProp) -> ennreal)
+      (c : nat -> A) (hmu : forall k, IsMassOne (mu k))
+      (d : R) (pd : 0 < d) (k : nat) (E : nat -> (nat -> A) -> HProp)
+    (q : seq_stage mu c d k E)
+    : merely {x : A & (seq_stage mu c) d (S k) (fun N => seq_section (E N) x)}.
   Proof.
     destruct q as [[cE dE] hE].
     assert (pk : 0 < d * half_pow (S k)) by exact (Rmult_lt_0_compat _ _ pd (half_pow_pos _)).
@@ -112,29 +112,32 @@ Section Choice.
                             ≤ seq_cyl_mass (seq_shift k mu) c (E N)).
     { intros N. refine (transport (fun t => of_real t ≤ _) _ (hE N)).
       rewrite <- (half_pow_halves k). cring_paths. }
-    refine (Trunc_functor (-1) _ (seq_cyl_step (seq_shift k mu) c (ismassone_seq_shift k) E cE dE
+    refine (Trunc_functor (-1) _ (seq_cyl_step (seq_shift k mu) c (ismassone_seq_shift mu hmu k) E cE dE
                                     _ pk hE')).
     intros [x hx]. refine (x; ((_, _), hx)).
     - intros N. exact (seq_cylinder_section _ (cE N) x).
     - intros N w. exact (dE N (seq_cons x w)).
   Qed.
-  Context `{HasDependentChoice (nat * (A * (nat -> (nat -> A) -> HProp)))}.
 
   (** Decreasing cylinders of mass at least [d > 0] meet: the [k]-th
       coordinate is chosen so that the sections at the first [k + 1]
       keep mass [d / 2ᵏ⁺¹], and a section reading no coordinate with
       positive mass is everything. *)
-  Theorem seq_cyl_inter (D : nat -> (nat -> A) -> HProp) (cD : forall N, is_seq_cylinder (D N))
+  Theorem seq_cyl_inter `{lem : ExcludedMiddle} `{ua : Univalence}
+      {A : Type} {H : Measurable A} `{H0 : !IsSigmaAlgebra A} (mu : nat -> (A -> HProp) -> ennreal)
+      (c : nat -> A) (hmu : forall k, IsMassOne (mu k))
+      `{H1 : !HasDependentChoice (nat * (A * (nat -> (nat -> A) -> HProp)))}
+      (D : nat -> (nat -> A) -> HProp) (cD : forall N, is_seq_cylinder (D N))
     (dec : forall N, subset (D (S N)) (D N)) (d : R) (pd : 0 < d)
     (h : forall N, of_real d ≤ seq_cyl_mass mu c (D N))
     : merely {w : nat -> A & forall N, D N w}.
   Proof.
     pose (Rel := fun k (p q : A * (nat -> (nat -> A) -> HProp)) =>
       Build_HProp ((forall N v, snd q N v <-> seq_section (snd p N) (fst q) v)
-                   * (seq_stage d k (snd p) -> seq_stage d (S k) (snd q)))%type).
+                   * (seq_stage mu c d k (snd p) -> (seq_stage mu c) d (S k) (snd q)))%type).
     assert (ent : forall k p, merely {q : _ & Rel k p q}).
-    { intros k [x E]. destruct (LEM (seq_stage d k E) _) as [s | s].
-      - refine (Trunc_functor (-1) _ (seq_stage_step d pd k E s)). intros [y hy].
+    { intros k [x E]. destruct (LEM (seq_stage mu c d k E) _) as [s | s].
+      - refine (Trunc_functor (-1) _ (seq_stage_step mu c hmu d pd k E s)). intros [y hy].
         exact ((y, fun N => seq_section (E N) y); (fun N v => (idmap, idmap), fun _ => hy)).
       - exact (tr ((x, fun N => seq_section (E N) x);
                    (fun N v => (idmap, idmap), fun s' => Empty_rec (s s')))). }
@@ -145,7 +148,7 @@ Section Choice.
     { intros k. induction k as [| k IH]; intros N v.
       - rewrite u0. exact (idmap, idmap).
       - refine (iff_compose (fst (hu k) N v) _). exact (IH N _). }
-    assert (qu : forall k, seq_stage d k (snd (u k))).
+    assert (qu : forall k, (seq_stage mu c) d k (snd (u k))).
     { intros k. induction k as [| k IH].
       - rewrite u0. refine ((cD, dec), _). intros N. simpl.
         rewrite Rmult_1_r. exact (h N).
@@ -161,10 +164,10 @@ Section Choice.
         exact (hn _ _ (fun i l => seq_splice_below n w v i l @ (seq_splice_below n w c i l)^)
                  (fst (eu n N v) z)). }
       rewrite e in hq.
-      pose proof (seq_cyl_mass_eq (seq_shift n mu) c (ismassone_seq_shift n) 0%nat ⊥
+      pose proof (seq_cyl_mass_eq (seq_shift n mu) c (ismassone_seq_shift mu hmu n) 0%nat ⊥
                     (fun _ _ _ b => b)) as E0.
       rewrite E0 in hq.
-      pose proof (ismeasure_seq_prod 0%nat (seq_shift n mu) c (ismassone_seq_shift n)).
+      pose proof (ismeasure_seq_prod 0%nat (seq_shift n mu) c (ismassone_seq_shift mu hmu n)).
       rewrite emeasure_bot, <- of_real_zero in hq.
       pose proof (Rmult_lt_0_compat _ _ pd (half_pow_pos n)) as pn.
       destruct (Rlt_not_le _ _ pn (of_real_le_reflect _ _ (Rlt_le_incl _ _ pn) (Rle_refl 0) hq)).
@@ -174,22 +177,25 @@ End Choice.
 (** * 2. A pre-measure *)
 
 Section PreMeasure.
-  Context {A : Type} `{IsSigmaAlgebra A}
-    (mu : nat -> (A -> HProp) -> ennreal) (c : nat -> A) (hmu : forall k, IsMassOne (mu k)).
 
-  Lemma seq_cyl_mass_bot : seq_cyl_mass mu c ⊥ = 0.
+  Lemma seq_cyl_mass_bot `{lem : ExcludedMiddle} `{ua : Univalence}
+      {A : Type} {H : Measurable A} `{H0 : !IsSigmaAlgebra A} (mu : nat -> (A -> HProp) -> ennreal)
+      (c : nat -> A) (hmu : forall k, IsMassOne (mu k)) : seq_cyl_mass mu c ⊥ = 0.
   Proof.
     pose proof (seq_cyl_mass_eq mu c hmu 0%nat ⊥ (fun _ _ _ b => b)) as E0.
     pose proof (ismeasure_seq_prod 0%nat mu c hmu).
     exact (E0 @ emeasure_bot).
   Qed.
 
-  Lemma seq_cylinder_union_upto (E : nat -> (nat -> A) -> HProp)
+  Lemma seq_cylinder_union_upto `{lem : ExcludedMiddle} `{ua : Univalence}
+      {A : Type} {H : Measurable A} (E : nat -> (nat -> A) -> HProp)
     (cE : forall n, is_seq_cylinder (E n)) (n : nat)
     : is_seq_cylinder (union_upto E n).
   Proof. exact (setalg_union_upto _ E cE n). Qed.
 
-  Lemma seq_cyl_mass_union_upto (E : nat -> (nat -> A) -> HProp)
+  Lemma seq_cyl_mass_union_upto `{lem : ExcludedMiddle} `{ua : Univalence}
+      {A : Type} {H : Measurable A} `{H0 : !IsSigmaAlgebra A} (mu : nat -> (A -> HProp) -> ennreal)
+      (c : nat -> A) (hmu : forall k, IsMassOne (mu k)) (E : nat -> (nat -> A) -> HProp)
     (cE : forall n, is_seq_cylinder (E n)) (dE : Disjoint E) (n : nat)
     : seq_cyl_mass mu c (union_upto E n) = sum_range (fun k => seq_cyl_mass mu c (E k)) (S n).
   Proof.
@@ -200,19 +206,20 @@ Section PreMeasure.
     - rewrite IH. reflexivity.
   Qed.
 
-  Context `{HasDependentChoice (nat * (A * (nat -> (nat -> A) -> HProp)))}.
-
-  Global Instance ispremeasure_seq_cyl_mass
+  Global Instance ispremeasure_seq_cyl_mass `{lem : ExcludedMiddle} `{ua : Univalence}
+      {A : Type} {H : Measurable A} `{H0 : !IsSigmaAlgebra A} (mu : nat -> (A -> HProp) -> ennreal)
+      (c : nat -> A) (hmu : forall k, IsMassOne (mu k))
+      `{H1 : !HasDependentChoice (nat * (A * (nat -> (nat -> A) -> HProp)))}
     : IsPreMeasure (is_seq_cylinder (A := A)) (seq_cyl_mass mu c).
   Proof.
-    snapply Build_IsPreMeasure; [exact seq_cyl_mass_bot |].
+    snapply Build_IsPreMeasure; [exact (seq_cyl_mass_bot mu c hmu) |].
     intros E cE dE cU.
     pose (M := seq_cyl_mass mu c).
     pose (P := union_upto E).
     pose proof (seq_cylinder_union_upto E cE) as cP.
     pose proof (subset_union_upto_sup E) as sP.
     split.
-    - intros [| n]; [exact (zero_le _) |]. rewrite <- (seq_cyl_mass_union_upto E cE dE n).
+    - intros [| n]; [exact (zero_le _) |]. rewrite <- (seq_cyl_mass_union_upto mu c hmu E cE dE n).
       exact (seq_cyl_mass_mono mu c hmu _ _ (cP n) cU (sP n)).
     - intros t ht. destruct (LEM (M (sup E) ≤ t) _) as [l | nl]; [exact l |].
       apply Empty_rec.
@@ -236,7 +243,7 @@ Section PreMeasure.
       assert (hD : forall n, of_real (a - t'.1) ≤ M (D n)).
       { intros n. pose proof (ap to_real (split n)) as s.
         rewrite (to_real_plus _ _ (fin1 _ (cP n)) (fin1 _ (cD n))) in s.
-        pose proof (ht (S n)) as hn. rewrite <- (seq_cyl_mass_union_upto E cE dE n) in hn.
+        pose proof (ht (S n)) as hn. rewrite <- (seq_cyl_mass_union_upto mu c hmu E cE dE n) in hn.
         rewrite <- (of_real_to_real _ (fin1 _ (cP n))) in hn.
         pose proof (fst (of_real_le_iff _ t') hn) as pn.
         pose proof (to_real_nonneg (M (D n))) as q0.
@@ -261,11 +268,9 @@ Example seq_splice_zero {A : Type} (w v : nat -> A) : seq_splice 0 w v = v := id
 
 Example seq_shift_one {X : Type} (u : nat -> X) : seq_shift 1 u = seq_tail u := idpath.
 
-Example seq_stage_zero {A : Type} `{IsSigmaAlgebra A}
+Example seq_stage_zero `{lem : ExcludedMiddle} `{ua : Univalence} {A : Type} `{IsSigmaAlgebra A}
   (mu : nat -> (A -> HProp) -> ennreal) (c : nat -> A) (d : R) (E : nat -> (nat -> A) -> HProp)
   : seq_stage mu c d 0 E
     = Build_HProp (((forall N, is_seq_cylinder (E N)) * (forall N, subset (E (S N)) (E N)))
                    * (forall N, of_real (d * 1) ≤ seq_cyl_mass mu c (E N)))%type
   := idpath.
-
-End Classical.

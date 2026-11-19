@@ -52,21 +52,16 @@ From Quince.MDP Require Import DvoretzkyL2 TsitsiklisNorm TsitsiklisBeta Tsitsik
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 
 (** * 1. Tails of a uniformly convergent series of squares *)
 
 Section UniformTails.
-  Context {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
-    (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu}.
 
   (** From some [N₀] on, every tail of the series is at most 1. *)
-  Lemma uniform_ae_tail_le (a : nat -> X -> R) (L : X -> R)
+  Lemma uniform_ae_tail_le `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (mu : (X -> HProp) -> ennreal) `{IsMeasure0 : !IsMeasure mu} (a : nat -> X -> R) (L : X -> R)
     (h : uniform_ae_cv mu (fun m x => sum_range (fun k => a k x * a k x) m) L)
     : {N0 : nat & forall N, (N0 <= N)%nat
                   -> ae mu (fun x => forall M, sum_range (fun k => a (k + N)%nat x * a (k + N)%nat x) M ≤ 1)}.
@@ -89,32 +84,32 @@ End UniformTails.
 (** * 2. Step sizes at most 1 from [N] on *)
 
 Section Eventually.
-  Context `{HasTrChoice 0 nat} {X : Type} `{IsSigmaAlgebra X}
-    (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}
-    (F : nat -> (X -> HProp) -> Type) `{!IsFiltration F}.
-  Context {n : nat} (x alpha beta w Fd : nat -> Fin n -> X -> R) (g A : R)
-    (hg0 : 0 < g) (hg1 : g < 1) (hA : 0 ≤ A)
-    `{hw : forall t i, IsLp (pmeasure P) 2 (w t i)}
-    (mx0 : forall i, @IsMeasurableMap X R (F 0%nat) _ (x 0%nat i))
-    (ma : forall i, IsAdapted F (fun t => alpha t i))
-    (mb : forall i, IsAdapted F (fun t => beta t i))
-    (mF : forall t i, @IsMeasurableMap X R (F (S t)) _ (Fd t i))
-    (mw : forall t i, @IsMeasurableMap X R (F (S t)) _ (w t i))
-    (ha0 : ae (pmeasure P) (fun z => forall t i, 0 ≤ alpha t i z))
-    (hb0 : ae (pmeasure P) (fun z => forall t i, 0 ≤ beta t i z))
-    (hba : ae (pmeasure P) (fun z => forall t i, beta t i z ≤ alpha t i z))
-    (ha : ae (pmeasure P) (fun z => forall i, cv_infty (sum_range (fun t => alpha t i z))))
-    (hce : forall t i, cond_exp (pmeasure P) (F t) (filtration_sigma t) (filtration_sub t)
+
+  (** [αₜ ≤ 1] from [N] on, and the tails of [Σ βₜ²] from [N] on at most [ε]. *)
+  Theorem jaakkola_eventually `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{HasTrChoice0 : !HasTrChoice 0 nat} {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X}
+      (P : (X -> HProp) -> R) `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+      (F : nat -> (X -> HProp) -> Type) `{IsFiltration0 : !IsFiltration F} {n : nat}
+      (x alpha beta w Fd : nat -> Fin n -> X -> R) (g A : R) (hg0 : 0 < g) (hg1 : g < 1)
+      (hA : 0 ≤ A) `{hw : forall t i, IsLp (pmeasure P) 2 (w t i)}
+      (mx0 : forall i, @IsMeasurableMap X R (F 0%nat) _ (x 0%nat i))
+      (ma : forall i, IsAdapted F (fun t => alpha t i))
+      (mb : forall i, IsAdapted F (fun t => beta t i))
+      (mF : forall t i, @IsMeasurableMap X R (F (S t)) _ (Fd t i))
+      (mw : forall t i, @IsMeasurableMap X R (F (S t)) _ (w t i))
+      (ha0 : ae (pmeasure P) (fun z => forall t i, 0 ≤ alpha t i z))
+      (hb0 : ae (pmeasure P) (fun z => forall t i, 0 ≤ beta t i z))
+      (hba : ae (pmeasure P) (fun z => forall t i, beta t i z ≤ alpha t i z))
+      (ha : ae (pmeasure P) (fun z => forall i, cv_infty (sum_range (fun t => alpha t i z))))
+      (hce : forall t i, cond_exp (pmeasure P) (F t) (filtration_sigma t) (filtration_sub t)
                          (l2_class (pmeasure P) (w t i)) = zero_l2 (pmeasure P))
-    (hv : forall t i, {h : X -> ennreal
+      (hv : forall t i, {h : X -> ennreal
                        & prod (is_cond_exp_pos (pmeasure P) (F t) (fun z => of_real (w t i z * w t i z)) h)
                            (ae (pmeasure P) (fun z => h z ≤ of_real
                               (A * ((1 + vmax_abs n (fun j => x t j z)) * (1 + vmax_abs n (fun j => x t j z))))))})
-    (hF : ae (pmeasure P) (fun z => forall t i, Rabs (Fd t i z) ≤ g * vmax_abs n (fun j => x t j z)))
-    (hrec : forall t i z, x (S t) i z = (1 - alpha t i z) * x t i z + beta t i z * (Fd t i z + w t i z)).
-
-  (** [αₜ ≤ 1] from [N] on, and the tails of [Σ βₜ²] from [N] on at most [ε]. *)
-  Theorem jaakkola_eventually (N : nat) (eps : R)
+      (hF : ae (pmeasure P) (fun z => forall t i, Rabs (Fd t i z) ≤ g * vmax_abs n (fun j => x t j z)))
+      (hrec : forall t i z, x (S t) i z = (1 - alpha t i z) * x t i z + beta t i z * (Fd t i z + w t i z))
+      (N : nat) (eps : R)
     (ha1 : ae (pmeasure P) (fun z => forall t i, (N <= t)%nat -> alpha t i z ≤ 1))
     (hT : forall i, ae (pmeasure P) (fun z => forall M, sum_range (fun k => beta (k + N)%nat i z
                                                                        * beta (k + N)%nat i z) M ≤ eps))
@@ -139,7 +134,30 @@ Section Eventually.
 
   (** * 3. Uniformly converging sums of squares *)
 
-  Theorem jaakkola_uniformly (La Lb : Fin n -> X -> R)
+  Theorem jaakkola_uniformly `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{HasTrChoice0 : !HasTrChoice 0 nat} {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X}
+      (P : (X -> HProp) -> R) `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+      (F : nat -> (X -> HProp) -> Type) `{IsFiltration0 : !IsFiltration F} {n : nat}
+      (x alpha beta w Fd : nat -> Fin n -> X -> R) (g A : R) (hg0 : 0 < g) (hg1 : g < 1)
+      (hA : 0 ≤ A) `{hw : forall t i, IsLp (pmeasure P) 2 (w t i)}
+      (mx0 : forall i, @IsMeasurableMap X R (F 0%nat) _ (x 0%nat i))
+      (ma : forall i, IsAdapted F (fun t => alpha t i))
+      (mb : forall i, IsAdapted F (fun t => beta t i))
+      (mF : forall t i, @IsMeasurableMap X R (F (S t)) _ (Fd t i))
+      (mw : forall t i, @IsMeasurableMap X R (F (S t)) _ (w t i))
+      (ha0 : ae (pmeasure P) (fun z => forall t i, 0 ≤ alpha t i z))
+      (hb0 : ae (pmeasure P) (fun z => forall t i, 0 ≤ beta t i z))
+      (hba : ae (pmeasure P) (fun z => forall t i, beta t i z ≤ alpha t i z))
+      (ha : ae (pmeasure P) (fun z => forall i, cv_infty (sum_range (fun t => alpha t i z))))
+      (hce : forall t i, cond_exp (pmeasure P) (F t) (filtration_sigma t) (filtration_sub t)
+                         (l2_class (pmeasure P) (w t i)) = zero_l2 (pmeasure P))
+      (hv : forall t i, {h : X -> ennreal
+                       & prod (is_cond_exp_pos (pmeasure P) (F t) (fun z => of_real (w t i z * w t i z)) h)
+                           (ae (pmeasure P) (fun z => h z ≤ of_real
+                              (A * ((1 + vmax_abs n (fun j => x t j z)) * (1 + vmax_abs n (fun j => x t j z))))))})
+      (hF : ae (pmeasure P) (fun z => forall t i, Rabs (Fd t i z) ≤ g * vmax_abs n (fun j => x t j z)))
+      (hrec : forall t i z, x (S t) i z = (1 - alpha t i z) * x t i z + beta t i z * (Fd t i z + w t i z))
+      (La Lb : Fin n -> X -> R)
     (hLa : forall i, uniform_ae_cv (pmeasure P) (fun m z => sum_range (fun k => alpha k i z * alpha k i z) m) (La i))
     (hLb : forall i, uniform_ae_cv (pmeasure P) (fun m z => sum_range (fun k => beta k i z * beta k i z) m) (Lb i))
     : ae (pmeasure P) (fun z => forall i, Un_cv (fun t => x t i z) 0).
@@ -148,7 +166,7 @@ Section Eventually.
                     (fun t => ae_mono _ _ _ (fun z h => h t i) ha0) (La i) (hLa i)).
     pose (sb i := uniform_ae_tail_le (pmeasure P) (fun t z => beta t i z) (Lb i) (hLb i)).
     set (N := ((fin_nat_bound n (fun i => (sa i).1)).1 + (fin_nat_bound n (fun i => (sb i).1)).1)%nat).
-    refine (jaakkola_eventually N 1 _ (fun i => (sb i).2 N (leq_trans ((fin_nat_bound n _).2 i) (leq_add_l _ _)))).
+    refine (jaakkola_eventually P F x alpha beta w Fd g A hg0 hg1 hA mx0 ma mb mF mw ha0 hb0 hba ha hce hv hF hrec N 1 _ (fun i => (sb i).2 N (leq_trans ((fin_nat_bound n _).2 i) (leq_add_l _ _)))).
     refine (ae_countable (pmeasure P) (fun t z => forall i, (N <= t)%nat -> alpha t i z ≤ 1) (fun t => _)).
     refine (ae_forall_fin (pmeasure P) n _ (fun i => _)).
     destruct (dec (N <= t)%nat) as [ht | ht].
@@ -157,5 +175,3 @@ Section Eventually.
     - exact (ae_of_all _ _ (fun z ht' => Empty_rec (ht ht'))).
   Qed.
 End Eventually.
-
-End Classical.

@@ -38,21 +38,15 @@ From Quince.Measure Require Import ExtendedArith SigmaAlgebra MeasurableMap Exte
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_ennreal.
 
 Section ExtendedSets.
 
-  Context {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
-    (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu}.
-
   (** * 1. Integrals over a set *)
 
-  Global Instance measurable_mult_indicator (g : X -> ennreal) `{!IsMeasurableMap g}
+  Global Instance measurable_mult_indicator `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (g : X -> ennreal) `{!IsMeasurableMap g}
     (A : X -> HProp) (mA : is_measurable A) : IsMeasurableMap (fun x => g x * indicator A x).
   Proof.
     apply measurable_ennreal_of_le. intros t.
@@ -70,7 +64,9 @@ Section ExtendedSets.
       + right. exact a.
   Qed.
 
-  Lemma lintegral_set_lower (g : X -> ennreal) (B : X -> HProp) (mB : is_measurable B)
+  Lemma lintegral_set_lower `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} (mu : (X -> HProp) -> ennreal)
+      (g : X -> ennreal) (B : X -> HProp) (mB : is_measurable B)
     (c : nonneg_real) (p : forall x, B x -> inl c ≤ g x)
     : inl c * mu B ≤ lintegral mu (fun x => g x * indicator B x).
   Proof.
@@ -85,7 +81,10 @@ Section ExtendedSets.
     exact (reflexivity _).
   Qed.
 
-  Lemma lintegral_set_upper (h : X -> ennreal) (B : X -> HProp) (mB : is_measurable B)
+  Lemma lintegral_set_upper `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (mu : (X -> HProp) -> ennreal) `{IsMeasure0 : !IsMeasure mu}
+      (h : X -> ennreal) (B : X -> HProp) (mB : is_measurable B)
     (c : nonneg_real) (p : forall x, B x -> h x ≤ inl c)
     : lintegral mu (fun x => h x * indicator B x) ≤ inl c * mu B.
   Proof.
@@ -98,47 +97,57 @@ Section ExtendedSets.
 
   (** * 2. Comparison by the integrals over the sets of [G] *)
 
-  Context (hfin : forall U, mu U <> infty)
-    (G : (X -> HProp) -> Type) (sG : @IsSigmaAlgebra X G) (sub : forall U, G U -> is_measurable U).
+  Definition grid_nn `{lem : ExcludedMiddle} `{ua : Univalence}
+      (i : nat) : nonneg_real := (grid_level i; grid_level_nonneg i).
 
-  Definition grid_nn (i : nat) : nonneg_real := (grid_level i; grid_level_nonneg i).
+  Example grid_nn_val `{lem : ExcludedMiddle} `{ua : Univalence}
+      (i : nat) : (grid_nn i).1 = grid_level i := idpath.
 
-  Example grid_nn_val (i : nat) : (grid_nn i).1 = grid_level i := idpath.
-
-  Lemma shift_nonneg (i j : nat) : 0 ≤ grid_level i + / INR (S j).
+  Lemma shift_nonneg `{lem : ExcludedMiddle} `{ua : Univalence}
+      (i j : nat) : 0 ≤ grid_level i + / INR (S j).
   Proof.
     pose proof (grid_level_nonneg i). pose proof (Rinv_pos _ (INR_S_pos j)). linarith.
   Qed.
 
-  Definition shift_nn (i j : nat) : nonneg_real := (grid_level i + / INR (S j); shift_nonneg i j).
+  Definition shift_nn `{lem : ExcludedMiddle} `{ua : Univalence}
+      (i j : nat) : nonneg_real := (grid_level i + / INR (S j); shift_nonneg i j).
 
-  Example shift_nn_val (i j : nat) : (shift_nn i j).1 = grid_level i + / INR (S j) := idpath.
+  Example shift_nn_val `{lem : ExcludedMiddle} `{ua : Univalence}
+      (i j : nat) : (shift_nn i j).1 = grid_level i + / INR (S j) := idpath.
 
   (** The sets [{h ≤ c} ∩ {g > c + 1/(j+1)}] for the grid levels [c]. *)
-  Definition cmp_set (g h : X -> ennreal) (i j : nat) : X -> HProp
+  Definition cmp_set `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} (g h : X -> ennreal) (i j : nat) : X -> HProp
     := preimage h (ray_e (grid_nn i)) ⊓ level_above g (inl (shift_nn i j)).
 
-  Example cmp_set_at (g h : X -> ennreal) (i j : nat) (x : X)
+  Example cmp_set_at `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} (g h : X -> ennreal) (i j : nat) (x : X)
     : cmp_set g h i j x = (preimage h (ray_e (grid_nn i)) ⊓ level_above g (inl (shift_nn i j))) x
     := idpath.
 
-  Lemma cmp_set_sub (g h : X -> ennreal) (mg : @IsMeasurableMap X ennreal G _ g)
+  Lemma cmp_set_sub `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} (G : (X -> HProp) -> Type) (sG : @IsSigmaAlgebra X G)
+      (g h : X -> ennreal) (mg : @IsMeasurableMap X ennreal G _ g)
     (mh : @IsMeasurableMap X ennreal G _ h) (i j : nat) : G (cmp_set g h i j).
   Proof.
     exact (@measurable_meet X G sG _ _ _ _ (measurable_ennreal_le (H := G) h _)
              (measurable_level_above (H := G) g _)).
   Qed.
 
-  Lemma null_cmp_set (g h : X -> ennreal) (mg : @IsMeasurableMap X ennreal G _ g)
+  Lemma null_cmp_set `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (mu : (X -> HProp) -> ennreal) `{IsMeasure0 : !IsMeasure mu} (hfin : forall U, mu U <> infty)
+      (G : (X -> HProp) -> Type) (sG : @IsSigmaAlgebra X G) (sub : forall U, G U -> is_measurable U)
+      (g h : X -> ennreal) (mg : @IsMeasurableMap X ennreal G _ g)
     (mh : @IsMeasurableMap X ennreal G _ h)
     (p : forall A, G A -> lintegral mu (fun x => g x * indicator A x)
                           ≤ lintegral mu (fun x => h x * indicator A x))
     (i j : nat) : mu (cmp_set g h i j) = 0.
   Proof.
-    pose (B := cmp_set g h i j). pose proof (cmp_set_sub g h mg mh i j) as gB.
-    pose proof (lintegral_set_lower g B (sub B gB) (shift_nn i j)
+    pose (B := cmp_set g h i j). pose proof (cmp_set_sub G sG g h mg mh i j) as gB.
+    pose proof (lintegral_set_lower mu g B (sub B gB) (shift_nn i j)
                   (fun x b => ennreal_not_le _ _ (snd b))) as lo.
-    pose proof (lintegral_set_upper h B (sub B gB) (grid_nn i) (fun x b => fst b)) as up.
+    pose proof (lintegral_set_upper mu h B (sub B gB) (grid_nn i) (fun x b => fst b)) as up.
     pose proof (transitivity lo (transitivity (p B gB) up)) as le.
     pose proof (hfin B) as fB. change (mu B = 0). revert le fB. destruct (mu B) as [b | []].
     - intros le _. apply (ennreal_mult_pos_zero (inv_succ j) (Rinv_pos _ (INR_S_pos j))).
@@ -150,7 +159,7 @@ Section ExtendedSets.
     - intros _ fB. destruct (fB idpath).
   Qed.
 
-  Lemma cmp_cover (a b : ennreal) (n : ~ (a ≤ b))
+  Lemma cmp_cover `{lem : ExcludedMiddle} `{ua : Univalence} (a b : ennreal) (n : ~ (a ≤ b))
     : merely {i : nat & {j : nat & (b ≤ inl (grid_nn i)) * ~ (a ≤ inl (shift_nn i j))}}%type.
   Proof.
     destruct b as [t | []]; [| destruct (n (le_infty _))].
@@ -172,35 +181,41 @@ Section ExtendedSets.
       linarith.
   Qed.
 
-  Theorem ae_le_of_lsets (g h : X -> ennreal) (mg : @IsMeasurableMap X ennreal G _ g)
+  Theorem ae_le_of_lsets `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (mu : (X -> HProp) -> ennreal) `{IsMeasure0 : !IsMeasure mu} (hfin : forall U, mu U <> infty)
+      (G : (X -> HProp) -> Type) (sG : @IsSigmaAlgebra X G) (sub : forall U, G U -> is_measurable U)
+      (g h : X -> ennreal) (mg : @IsMeasurableMap X ennreal G _ g)
     (mh : @IsMeasurableMap X ennreal G _ h)
     (p : forall A, G A -> lintegral mu (fun x => g x * indicator A x)
                           ≤ lintegral mu (fun x => h x * indicator A x))
     : ae mu (fun x => g x ≤ h x).
   Proof.
     pose proof (fun i => ae_countable mu (fun j x => ~ cmp_set g h i j x)
-                  (fun j => Build_ae mu (cmp_set g h i j) (sub _ (cmp_set_sub g h mg mh i j))
-                              (null_cmp_set g h mg mh p i j) (fun x q => q))) as a.
+                  (fun j => Build_ae mu (cmp_set g h i j) (sub _ (cmp_set_sub G sG g h mg mh i j))
+                              (null_cmp_set mu hfin G sG sub g h mg mh p i j) (fun x q => q))) as a.
     refine (ae_mono mu _ _ _ (ae_countable mu _ a)). intros x q.
     destruct (LEM (g x ≤ h x) _) as [l | n]; [exact l |].
     apply Empty_rec. pose proof (cmp_cover (g x) (h x) n) as c. strip_truncations.
     destruct c as [i [j [u v]]]. exact (q i j (u, v)).
   Qed.
 
-  Theorem ae_eq_of_lsets (g h : X -> ennreal) (mg : @IsMeasurableMap X ennreal G _ g)
+  Theorem ae_eq_of_lsets `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (mu : (X -> HProp) -> ennreal) `{IsMeasure0 : !IsMeasure mu} (hfin : forall U, mu U <> infty)
+      (G : (X -> HProp) -> Type) (sG : @IsSigmaAlgebra X G) (sub : forall U, G U -> is_measurable U)
+      (g h : X -> ennreal) (mg : @IsMeasurableMap X ennreal G _ g)
     (mh : @IsMeasurableMap X ennreal G _ h)
     (p : forall A, G A -> lintegral mu (fun x => g x * indicator A x)
                           = lintegral mu (fun x => h x * indicator A x))
     : ae mu (fun x => g x = h x).
   Proof.
-    pose proof (ae_le_of_lsets g h mg mh (fun A gA => transport (fun s => _ ≤ s) (p A gA)
+    pose proof (ae_le_of_lsets mu hfin G sG sub g h mg mh (fun A gA => transport (fun s => _ ≤ s) (p A gA)
                                                      (reflexivity _))) as a.
-    pose proof (ae_le_of_lsets h g mh mg (fun A gA => transport (fun s => s ≤ _) (p A gA)
+    pose proof (ae_le_of_lsets mu hfin G sG sub h g mh mg (fun A gA => transport (fun s => s ≤ _) (p A gA)
                                                      (reflexivity _))) as b.
     refine (ae_mono mu _ _ _ (ae_and mu _ _ a b)). intros x [l l1].
     exact (antisymmetry (≤) _ _ l l1).
   Qed.
 
 End ExtendedSets.
-
-End Classical.

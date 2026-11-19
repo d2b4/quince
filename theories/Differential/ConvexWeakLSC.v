@@ -42,22 +42,13 @@ From Quince.Differential Require Import DirectMethod.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section ConvexWeakLSC.
-
-  Context `{Funext} `{HasTrChoice 0 nat} {V : Type}
-    `{Plus V, Zero V, Neg V, Scalar R V} (ip : V -> V -> R) `{!IsHilbert V ip}
-    (J : V -> R)
-    (hconv : IsConvexFun R ⊤ J)
-    (hcont : forall x : V, continuous_real_at (inner_dist ip) J x).
 
   (** * 1. Convex sublevel sets *)
 
-  Lemma convex_sublevel (c : R) : IsConvex R (fun x => Build_HProp (J x ≤ c)).
+  Lemma convex_sublevel `{lem : ExcludedMiddle} `{ua : Univalence}
+      {V : Type} `{H0 : Plus V} `{H3 : Scalar R V} (J : V -> R) (hconv : IsConvexFun R ⊤ J)
+      (c : R) : IsConvex R (fun x => Build_HProp (J x ≤ c)).
   Proof.
     intros x y t cx cy ht ht1; cbn in *.
     refine (Rle_trans _ _ _ (hconv x y t tt tt ht ht1) _).
@@ -71,7 +62,11 @@ Section ConvexWeakLSC.
   (** * 2. Weak lower semicontinuity, and the direct method for convex
          functionals *)
 
-  Theorem convex_continuous_weakly_lsc : IsWeaklyLSC ip J.
+  Theorem convex_continuous_weakly_lsc `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} `{HasTrChoice0 : HasTrChoice 0 nat} {V : Type} `{H0 : Plus V} `{H1 : Zero V}
+      `{H2 : Neg V} `{H3 : Scalar R V} (ip : V -> V -> R) `{IsHilbert0 : !IsHilbert V ip}
+      (J : V -> R) (hconv : IsConvexFun R ⊤ J)
+      (hcont : forall x : V, continuous_real_at (inner_dist ip) J x) : IsWeaklyLSC ip J.
   Proof.
     intros u x hx eps heps.
     pose (C := fun z : V => Build_HProp (J z ≤ J x - eps)).
@@ -82,7 +77,7 @@ Section ConvexWeakLSC.
     destruct (LEM (merely {z : V & C z}) _) as [ne | emp].
     2: { apply tr; exists 0%nat; intros n _. apply out; intro c.
          exact (emp (tr (u n; c))). }
-    destruct (nearest_point ip C (convex_sublevel _)
+    destruct (nearest_point ip C (convex_sublevel J hconv _)
                 (closed_sublevel (inner_dist ip) J
                    (snd (continuous_real_iff (inner_dist ip) J) hcont) (J x - eps))
                 ne x) as [y hy].
@@ -98,7 +93,7 @@ Section ConvexWeakLSC.
       pose proof (fst hy) as cy. rewrite <- xy in cy. cbn in cy.
       apply Empty_rec. linarith. }
     assert (sep : forall z, C z -> ip (x - y) z ≤ ip (x - y) y).
-    { intros z cz. pose proof (inner_of_nearest ip C (convex_sublevel _) x y hy z cz) as h.
+    { intros z cz. pose proof (inner_of_nearest ip C (convex_sublevel J hconv _) x y hy z cz) as h.
       rewrite (inner_plus_r ip), (inner_neg_r ip) in h. linarith. }
     assert (ex : δ = ip (x - y) x - ip (x - y) y)
       by (unfold δ; rewrite (inner_plus_r ip), (inner_neg_r ip); reflexivity).
@@ -113,13 +108,16 @@ Section ConvexWeakLSC.
 
   (** With [direct_method]: a convex continuous coercive functional on
       a separable Hilbert space has a minimiser. *)
-  Theorem convex_direct_method (e : nat -> V) (he : IsDenseSeq (inner_dist ip) e)
+  Theorem convex_direct_method `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} `{HasTrChoice0 : HasTrChoice 0 nat} {V : Type} `{H0 : Plus V} `{H1 : Zero V}
+      `{H2 : Neg V} `{H3 : Scalar R V} (ip : V -> V -> R) `{IsHilbert0 : !IsHilbert V ip}
+      (J : V -> R) (hconv : IsConvexFun R ⊤ J)
+      (hcont : forall x : V, continuous_real_at (inner_dist ip) J x)
+      (e : nat -> V) (he : IsDenseSeq (inner_dist ip) e)
     (hc : IsCoerciveFunctional ip J) (x0 : V)
     : merely {x : V & forall z, J x ≤ J z}.
   Proof.
-    exact (direct_method ip e he J convex_continuous_weakly_lsc hc x0).
+    exact (direct_method ip e he J (convex_continuous_weakly_lsc ip J hconv hcont) hc x0).
   Qed.
 
 End ConvexWeakLSC.
-
-End Classical.

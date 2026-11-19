@@ -32,18 +32,13 @@ From Quince.Measure Require Import ExtendedArith SigmaAlgebra FiniteMeasure Exte
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section Monotone.
-
-  Context {X : Type} `{IsSigmaAlgebra X} (mu : (X -> HProp) -> R) `{!IsFiniteMeasure mu}.
 
   (** * 1. Finite additivity *)
 
-  Theorem measure_join (U V : X -> HProp) (mU : is_measurable U)
+  Theorem measure_join `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (mu : (X -> HProp) -> R)
+      `{IsFiniteMeasure0 : !IsFiniteMeasure mu} (U V : X -> HProp) (mU : is_measurable U)
     (mV : is_measurable V) (d : forall x, U x -> V x -> Empty)
     : mu (U ⊔ V) = mu U + mu V.
   Proof.
@@ -56,7 +51,10 @@ Section Monotone.
 
   (** * 2. Splitting along a measurable subset *)
 
-  Lemma measure_split (U V : X -> HProp) (mU : is_measurable U) (mV : is_measurable V)
+  Lemma measure_split `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (mu : (X -> HProp) -> R)
+      `{IsFiniteMeasure0 : !IsFiniteMeasure mu}
+      (U V : X -> HProp) (mU : is_measurable U) (mV : is_measurable V)
     : mu V = mu (V ⊓ U) + mu (V ⊓ complement U).
   Proof.
     pose proof (measurable_meet _ _ mV mU) as m1. pose proof (measurable_diff _ _ mV mU) as m2.
@@ -68,22 +66,31 @@ Section Monotone.
 
   (** * 3. Monotonicity and differences *)
 
-  Lemma measure_diff (U V : X -> HProp) (mU : is_measurable U) (mV : is_measurable V)
+  Lemma measure_diff `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (mu : (X -> HProp) -> R)
+      `{IsFiniteMeasure0 : !IsFiniteMeasure mu}
+      (U V : X -> HProp) (mU : is_measurable U) (mV : is_measurable V)
     (p : subset U V)
     : mu V = mu U + mu (V ⊓ complement U).
   Proof.
-    refine (measure_split U V mU mV @ ap (fun w => w + _) _).
+    refine (measure_split mu U V mU mV @ ap (fun w => w + _) _).
     apply (measure_ext mu).
     - intros x [_ u]. exact u.
     - intros x u. exact (p x u, u).
   Qed.
 
-  Lemma measure_diff_sub (U V : X -> HProp) (mU : is_measurable U) (mV : is_measurable V)
+  Lemma measure_diff_sub `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (mu : (X -> HProp) -> R)
+      `{IsFiniteMeasure0 : !IsFiniteMeasure mu}
+      (U V : X -> HProp) (mU : is_measurable U) (mV : is_measurable V)
     (p : subset U V)
     : mu (V ⊓ complement U) = mu V - mu U.
-  Proof. rewrite (measure_diff U V mU mV p). cring_paths. Qed.
+  Proof. rewrite (measure_diff mu U V mU mV p). cring_paths. Qed.
 
-  Theorem measure_mono (U V : X -> HProp) (mU : is_measurable U) (mV : is_measurable V)
+  Theorem measure_mono `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (mu : (X -> HProp) -> R)
+      `{IsFiniteMeasure0 : !IsFiniteMeasure mu}
+      (U V : X -> HProp) (mU : is_measurable U) (mV : is_measurable V)
     (p : subset U V)
     : mu U ≤ mu V.
   Proof.
@@ -91,16 +98,22 @@ Section Monotone.
              (emeasure_mono (fun W => of_real (mu W)) U V mU mV p)).
   Qed.
 
-  Corollary measure_le_top (U : X -> HProp) (mU : is_measurable U) : mu U ≤ mu ⊤.
-  Proof. exact (measure_mono U ⊤ mU measurable_top (fun _ _ => tt)). Qed.
+  Corollary measure_le_top `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (mu : (X -> HProp) -> R)
+      `{IsFiniteMeasure0 : !IsFiniteMeasure mu}
+      (U : X -> HProp) (mU : is_measurable U) : mu U ≤ mu ⊤.
+  Proof. exact (measure_mono mu U ⊤ mU measurable_top (fun _ _ => tt)). Qed.
 
   (** * 4. Unions and intersections *)
 
-  Theorem measure_join_meet (U V : X -> HProp) (mU : is_measurable U) (mV : is_measurable V)
+  Theorem measure_join_meet `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (mu : (X -> HProp) -> R)
+      `{IsFiniteMeasure0 : !IsFiniteMeasure mu}
+      (U V : X -> HProp) (mU : is_measurable U) (mV : is_measurable V)
     : mu (U ⊔ V) + mu (U ⊓ V) = mu U + mu V.
   Proof.
     assert (j : mu (U ⊔ V) = mu U + mu (V ⊓ complement U)).
-    { refine (measure_ext mu _ _ _ _ @ measure_join U _ mU (measurable_diff _ _ mV mU) _).
+    { refine (measure_ext mu _ _ _ _ @ (measure_join mu) U _ mU (measurable_diff _ _ mV mU) _).
       - intros x w. strip_truncations. destruct w as [u|v].
         + exact (tr (inl u)).
         + destruct (LEM (U x) _) as [u|nu].
@@ -112,10 +125,13 @@ Section Monotone.
       - intros x u [_ nu]. exact (nu u). }
     assert (m : mu (U ⊓ V) = mu (V ⊓ U)).
     { exact (ap mu (meet_comm U V)). }
-    rewrite j, m, (measure_split U V mU mV). cring_paths.
+    rewrite j, m, (measure_split mu U V mU mV). cring_paths.
   Qed.
 
-  Corollary measure_join_le (U V : X -> HProp) (mU : is_measurable U) (mV : is_measurable V)
+  Corollary measure_join_le `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (mu : (X -> HProp) -> R)
+      `{IsFiniteMeasure0 : !IsFiniteMeasure mu}
+      (U V : X -> HProp) (mU : is_measurable U) (mV : is_measurable V)
     : mu (U ⊔ V) ≤ mu U + mu V.
   Proof.
     refine (of_real_le_reflect _ _ (measure_nonneg _ (measurable_join _ _ mU mV))
@@ -125,5 +141,3 @@ Section Monotone.
   Qed.
 
 End Monotone.
-
-End Classical.

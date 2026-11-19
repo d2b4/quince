@@ -12,6 +12,12 @@ is written and when to add one.
   leave abstract (2026-11-06).
 - "The term X has type T while it is expected to have type T" on terms under `a.1` for `a` in a
   `Σ` type: those terms carry the levels of that type. Destruct `a` first (2026-11-06).
+- An unchanged caller fails with a universe inconsistency, or "Could not find an instance" for a
+  `HasTrChoice 0 nat` that its environment holds, after a section `Context` such as `{X : Type}` or
+  `` `{HasTrChoice 0 nat} `` moved onto a file's declarations: in a section the variable has one
+  level for every lemma, on each declaration its own. Find the file by putting back halves of the
+  caller's changed dependencies and building only the caller; then put that file back
+  (`Measure/DerivableIntegral`, `Measure/CaratheodoryMeasure`, 2026-11-19).
 
 ## Integrals and choice on `R`
 

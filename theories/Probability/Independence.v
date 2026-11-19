@@ -31,11 +31,6 @@ From Quince.Probability Require Import FiniteSelection ProbabilityMeasure Random
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 
 (** * 1. Independent events *)
@@ -58,14 +53,15 @@ Example mutuallyindependent_at {X : Type} (P : (X -> HProp) -> R) (U : nat -> X 
 
 Section Events.
 
-  Context {X : Type} `{IsSigmaAlgebra X}
-    (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}.
-
-  Lemma independent_sym (U V : X -> HProp) (h : IndependentEvents P U V)
+  Lemma independent_sym `{ua : Univalence}
+      {X : Type} (P : (X -> HProp) -> R) (U V : X -> HProp) (h : IndependentEvents P U V)
     : IndependentEvents P V U.
   Proof. unfold IndependentEvents in *. rewrite meet_comm, h. cring_paths. Qed.
 
-  Theorem independent_compl (U V : X -> HProp) (mU : is_measurable U) (mV : is_measurable V)
+  Theorem independent_compl `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (P : (X -> HProp) -> R)
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+      (U V : X -> HProp) (mU : is_measurable U) (mV : is_measurable V)
     (h : IndependentEvents P U V)
     : IndependentEvents P (complement U) V.
   Proof.
@@ -77,7 +73,9 @@ Section Events.
     refine (_ @ ap (fun w => w - P U * P V) sp^ @ _); cring_paths.
   Qed.
 
-  Theorem mutual_pairwise (U : nat -> X -> HProp) (h : MutuallyIndependent P U) (i j : nat)
+  Theorem mutual_pairwise `{ua : Univalence}
+      {X : Type} (P : (X -> HProp) -> R)
+      (U : nat -> X -> HProp) (h : MutuallyIndependent P U) (i j : nat)
     (ne : i <> j)
     : IndependentEvents P (U i) (U j).
   Proof.
@@ -113,7 +111,8 @@ End Events.
 
 (** * 2. Independent random variables *)
 
-Definition IndependentRV {X : Type} (P : (X -> HProp) -> R) (f g : X -> R) : Type
+Definition IndependentRV `{lem : ExcludedMiddle} `{ua : Univalence}
+    {X : Type} (P : (X -> HProp) -> R) (f g : X -> R) : Type
   := forall A B : R -> HProp, is_measurable A -> is_measurable B
      -> IndependentEvents P (preimage f A) (preimage g B).
 
@@ -130,16 +129,19 @@ Example independentseq_at {X Z : Type} `{Measurable Z} (P : (X -> HProp) -> R)
       -> MutuallyIndependent P (fun k => preimage (f k) (A k))
   := idpath.
 
-Definition IndependentRVSeq {X : Type} (P : (X -> HProp) -> R) (f : nat -> X -> R) : Type
+Definition IndependentRVSeq `{lem : ExcludedMiddle} `{ua : Univalence}
+    {X : Type} (P : (X -> HProp) -> R) (f : nat -> X -> R) : Type
   := IndependentSeq P f.
 
-Example independentrv_at {X : Type} (P : (X -> HProp) -> R) (f g : X -> R)
+Example independentrv_at `{lem : ExcludedMiddle} `{ua : Univalence}
+    {X : Type} (P : (X -> HProp) -> R) (f g : X -> R)
   : IndependentRV P f g
     = forall A B, is_measurable A -> is_measurable B
       -> IndependentEvents P (preimage f A) (preimage g B)
   := idpath.
 
-Example independentrvseq_at {X : Type} (P : (X -> HProp) -> R) (f : nat -> X -> R)
+Example independentrvseq_at `{lem : ExcludedMiddle} `{ua : Univalence}
+    {X : Type} (P : (X -> HProp) -> R) (f : nat -> X -> R)
   : IndependentRVSeq P f
     = forall A, (forall k, is_measurable (A k))
       -> MutuallyIndependent P (fun k => preimage (f k) (A k))
@@ -147,10 +149,8 @@ Example independentrvseq_at {X : Type} (P : (X -> HProp) -> R) (f : nat -> X -> 
 
 Section RandomVariables.
 
-  Context {X : Type} `{IsSigmaAlgebra X}
-    (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}.
-
-  Theorem independent_seq_pair (f : nat -> X -> R) (h : IndependentRVSeq P f) (i j : nat)
+  Theorem independent_seq_pair `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} (P : (X -> HProp) -> R) (f : nat -> X -> R) (h : IndependentRVSeq P f) (i j : nat)
     (ne : i <> j)
     : IndependentRV P (f i) (f j).
   Proof.
@@ -166,17 +166,17 @@ Section RandomVariables.
     cbv beta in q. rewrite ci, cj in q. exact q.
   Qed.
 
-  Corollary independent_rays (f g : X -> R) (h : IndependentRV P f g) (s t : R)
+  Corollary independent_rays `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} (P : (X -> HProp) -> R) (f g : X -> R) (h : IndependentRV P f g) (s t : R)
     : P (fun x => Build_HProp (f x ≤ s) ⊓ Build_HProp (g x ≤ t))
       = P (fun x => Build_HProp (f x ≤ s)) * P (fun x => Build_HProp (g x ≤ t)).
   Proof. exact (h (ray_le s) (ray_le t) (borel_ray_le s) (borel_ray_le t)). Qed.
 
   (** Functions of an independent sequence are independent. *)
-  Lemma independent_seq_compose (f : nat -> X -> R) (hi : IndependentRVSeq P f)
+  Lemma independent_seq_compose `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} (P : (X -> HProp) -> R) (f : nat -> X -> R) (hi : IndependentRVSeq P f)
     (h : nat -> R -> R) (hh : forall k, IsMeasurableMap (h k))
     : IndependentRVSeq P (fun k x => h k (f k x)).
   Proof. intros A mA. exact (hi (fun k => preimage (h k) (A k)) (fun k => hh k _ (mA k))). Qed.
 
 End RandomVariables.
-
-End Classical.

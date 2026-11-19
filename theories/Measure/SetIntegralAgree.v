@@ -33,33 +33,30 @@ From Quince.Measure Require Import SigmaAlgebra SigmaGenerated Borel ExtendedRea
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 
 Section SetIntegralAgree.
 
-  Context {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
-    (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu}
-    (f g : X -> R) `{!IsIntegrable mu f} `{!IsIntegrable mu g}.
-
   (** * 1. The λ-system *)
 
-  Definition set_int_agree (A : X -> HProp) : Type
+  Definition set_int_agree `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} (mu : (X -> HProp) -> ennreal) (f g : X -> R)
+      (A : X -> HProp) : Type
     := is_measurable A
        * (integral mu (fun x => f x * rind A x) = integral mu (fun x => g x * rind A x)).
 
-  Example set_int_agree_at (A : X -> HProp)
-    : set_int_agree A
+  Example set_int_agree_at `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} (mu : (X -> HProp) -> ennreal) (f g : X -> R) (A : X -> HProp)
+    : set_int_agree mu f g A
       = prod (is_measurable A)
           (integral mu (fun x => f x * rind A x) = integral mu (fun x => g x * rind A x))
     := idpath.
 
   (** The integral over the complement [V] of [U]. *)
-  Lemma set_int_complement (k : X -> R) `{!IsIntegrable mu k} (U V : X -> HProp)
+  Lemma set_int_complement `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (mu : (X -> HProp) -> ennreal) `{IsMeasure0 : !IsMeasure mu}
+      (k : X -> R) `{!IsIntegrable mu k} (U V : X -> HProp)
     (mU : is_measurable U) (c : forall x, V x <-> ~ U x)
     : integral mu (fun x => k x * rind V x) = integral mu k - integral mu (fun x => k x * rind U x).
   Proof.
@@ -71,7 +68,10 @@ Section SetIntegralAgree.
   Qed.
 
   (** The integral over a finite union of disjoint sets, in the limit. *)
-  Lemma set_int_union_upto_cv (k : X -> R) `{!IsIntegrable mu k} (U : nat -> X -> HProp)
+  Lemma set_int_union_upto_cv `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (mu : (X -> HProp) -> ennreal) `{IsMeasure0 : !IsMeasure mu}
+      (k : X -> R) `{!IsIntegrable mu k} (U : nat -> X -> HProp)
     (mU : forall n, is_measurable (U n))
     : Un_cv (fun n => integral mu (fun x => k x * rind (union_upto U n) x))
         (integral mu (fun x => k x * rind (sup U) x)).
@@ -90,12 +90,16 @@ Section SetIntegralAgree.
       assert (e : k x * 0 - k x * 0 = 0) by cring_paths. rewrite e, Rabs_R0. exact he.
   Qed.
 
-  Lemma set_int_agree_disjoint_sup (U : nat -> X -> HProp) (aU : forall n, set_int_agree (U n))
+  Lemma set_int_agree_disjoint_sup `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (mu : (X -> HProp) -> ennreal) `{IsMeasure0 : !IsMeasure mu} (f g : X -> R)
+      `{IsIntegrable0 : !IsIntegrable mu f} `{IsIntegrable1 : !IsIntegrable mu g}
+      (U : nat -> X -> HProp) (aU : forall n, (set_int_agree mu f g) (U n))
     (d : Disjoint U)
-    : set_int_agree (sup U).
+    : set_int_agree mu f g (sup U).
   Proof.
     pose (mU := fun n => fst (aU n)).
-    assert (au : forall n, set_int_agree (union_upto U n)).
+    assert (au : forall n, (set_int_agree mu f g) (union_upto U n)).
     { intros n. induction n as [| n IH]; [exact (aU O) |].
       destruct IH as [mW eW]. destruct (aU (S n)) as [mV eV].
       refine (measurable_join _ _ mW mV, _).
@@ -115,12 +119,16 @@ Section SetIntegralAgree.
         cring_paths. }
       rewrite (split f _), (split g _), eW, eV. reflexivity. }
     refine (measurable_sup U mU, _).
-    refine (UL_sequence _ _ _ (set_int_union_upto_cv f U mU) _).
-    refine (Un_cv_ext _ _ _ (fun n => (snd (au n))^) (set_int_union_upto_cv g U mU)).
+    refine (UL_sequence _ _ _ (set_int_union_upto_cv mu f U mU) _).
+    refine (Un_cv_ext _ _ _ (fun n => (snd (au n))^) (set_int_union_upto_cv mu g U mU)).
   Qed.
 
-  Definition islambdasystem_set_int_agree (htop : integral mu f = integral mu g)
-    : IsLambdaSystem set_int_agree.
+  Definition islambdasystem_set_int_agree `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (mu : (X -> HProp) -> ennreal) `{IsMeasure0 : !IsMeasure mu} (f g : X -> R)
+      `{IsIntegrable0 : !IsIntegrable mu f} `{IsIntegrable1 : !IsIntegrable mu g}
+      (htop : integral mu f = integral mu g)
+    : IsLambdaSystem (set_int_agree mu f g).
   Proof.
     snapply Build_IsLambdaSystem.
     - intros U. exact _.
@@ -129,9 +137,9 @@ Section SetIntegralAgree.
       { intros k. apply path_forall. intros x. rewrite (rind_in ⊤ x tt). cring_paths. }
       rewrite (e f), (e g). exact htop.
     - intros U V [mU eU] c. refine (measurable_complement_of U V mU c, _).
-      rewrite (set_int_complement f U V mU c), (set_int_complement g U V mU c), eU, htop.
+      rewrite (set_int_complement mu f U V mU c), (set_int_complement mu g U V mU c), eU, htop.
       reflexivity.
-    - exact set_int_agree_disjoint_sup.
+    - exact (set_int_agree_disjoint_sup mu f g).
   Defined. (* data: an instance whose fields Dynkin's theorem reads *)
 
   (** * 2. Dynkin's theorem for set integrals *)
@@ -139,16 +147,18 @@ Section SetIntegralAgree.
   (** Integrable [f] and [g] with the same integral and the same
       integrals over the sets of a π-system [C] of measurable sets have
       the same integrals over every set of the σ-algebra [C] generates. *)
-  Theorem set_int_agree_generated (C : (X -> HProp) -> Type) `{!IsPiSystem C}
+  Theorem set_int_agree_generated `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (mu : (X -> HProp) -> ennreal) `{IsMeasure0 : !IsMeasure mu} (f g : X -> R)
+      `{IsIntegrable0 : !IsIntegrable mu f} `{IsIntegrable1 : !IsIntegrable mu g}
+      (C : (X -> HProp) -> Type) `{!IsPiSystem C}
     (mC : forall V, C V -> is_measurable V)
     (hC : forall V, C V -> integral mu (fun x => f x * rind V x) = integral mu (fun x => g x * rind V x))
     (htop : integral mu f = integral mu g) (U : X -> HProp) (gU : measurable_generated C U)
     : integral mu (fun x => f x * rind U x) = integral mu (fun x => g x * rind U x).
   Proof.
-    exact (snd (dynkin C set_int_agree (IsLambdaSystem0 := islambdasystem_set_int_agree htop)
+    exact (snd (dynkin C (set_int_agree mu f g) (IsLambdaSystem0 := islambdasystem_set_int_agree mu f g htop)
                   (fun V c => (mC V c, hC V c)) U gU)).
   Qed.
 
 End SetIntegralAgree.
-
-End Classical.

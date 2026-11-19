@@ -27,21 +27,16 @@ From Quince.Measure Require Import SigmaAlgebra Borel ExtendedReal Measure
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 
 Section ComplexLpOps.
 
-  Context {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
-    (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu}.
-
   (** * 1. Sums and scalars *)
 
-  Lemma isclp_plus (p : R) (hp : 0 < p) (g h : X -> C) `{!IsCLp mu p g} `{!IsCLp mu p h}
+  Lemma isclp_plus `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (mu : (X -> HProp) -> ennreal) `{IsMeasure0 : !IsMeasure mu}
+      (p : R) (hp : 0 < p) (g h : X -> C) `{!IsCLp mu p g} `{!IsCLp mu p h}
     : IsCLp mu p (fun x => g x + h x).
   Proof.
     pose proof (clp_integrable mu p hp g). pose proof (clp_integrable mu p hp h).
@@ -60,16 +55,22 @@ Section ComplexLpOps.
     exact (power_plus_le _ _ p (Cmod_nonneg _) (Cmod_nonneg _) hp).
   Qed.
 
-  Lemma power_cmod_mult (c z : C) (p : R)
+  Lemma power_cmod_mult `{lem : ExcludedMiddle} `{ua : Univalence} (c z : C) (p : R)
     : power (Cmod (c * z)) p = power (Cmod c) p * power (Cmod z) p.
   Proof. rewrite Cmod_mult. exact (power_mult_distr _ _ p (Cmod_nonneg _) (Cmod_nonneg _)). Qed.
 
-  Global Instance isclp_neg (p : R) (g : X -> C) `{!IsCLp mu p g} : IsCLp mu p (fun x => - g x).
+  Global Instance isclp_neg `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (mu : (X -> HProp) -> ennreal)
+      (p : R) (g : X -> C) `{!IsCLp mu p g} : IsCLp mu p (fun x => - g x).
   Proof.
     split; [exact (islp_opp mu p (fun x => Re (g x))) | exact (islp_opp mu p (fun x => Im (g x)))].
   Qed.
 
-  Lemma isclp_scal (p : R) (hp : 0 < p) (c : C) (g : X -> C) `{!IsCLp mu p g}
+  Lemma isclp_scal `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (mu : (X -> HProp) -> ennreal) `{IsMeasure0 : !IsMeasure mu}
+      (p : R) (hp : 0 < p) (c : C) (g : X -> C) `{!IsCLp mu p g}
     : IsCLp mu p (fun x => c * g x).
   Proof.
     pose proof (clp_integrable mu p hp g).
@@ -81,7 +82,10 @@ Section ComplexLpOps.
     exact (transport (IsIntegrable mu) (path_forall _ _ (fun x => (power_cmod_mult c (g x) p)^)) t).
   Qed.
 
-  Lemma clp_integral_scal (p : R) (hp : 0 < p) (c : C) (g : X -> C) `{!IsCLp mu p g}
+  Lemma clp_integral_scal `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (mu : (X -> HProp) -> ennreal) `{IsMeasure0 : !IsMeasure mu}
+      (p : R) (hp : 0 < p) (c : C) (g : X -> C) `{!IsCLp mu p g}
     : clp_integral mu p (fun x => c * g x) = power (Cmod c) p * clp_integral mu p g.
   Proof.
     pose proof (clp_integrable mu p hp g).
@@ -90,21 +94,28 @@ Section ComplexLpOps.
     exact (integral_scal mu _ _).
   Qed.
 
-  Theorem clp_norm_scal (p : R) (hp : 0 < p) (c : C) (g : X -> C) `{!IsCLp mu p g}
+  Theorem clp_norm_scal `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (mu : (X -> HProp) -> ennreal) `{IsMeasure0 : !IsMeasure mu}
+      (p : R) (hp : 0 < p) (c : C) (g : X -> C) `{!IsCLp mu p g}
     : clp_norm mu p (fun x => c * g x) = Cmod c * clp_norm mu p g.
   Proof.
-    unfold clp_norm. rewrite (clp_integral_scal p hp c g).
+    unfold clp_norm. rewrite (clp_integral_scal mu p hp c g).
     rewrite (power_mult_distr _ _ _ (power_nonneg _ _) (clp_integral_nonneg mu p g)).
     rewrite (power_inv_cancel _ p (Cmod_nonneg c) hp). reflexivity.
   Qed.
 
   (** * 2. Real functions *)
 
-  Global Instance isclp_of_real (p : R) (f : X -> R) `{!IsLp mu p f}
+  Global Instance isclp_of_real `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (mu : (X -> HProp) -> ennreal) `{IsMeasure0 : !IsMeasure mu}
+      (p : R) (f : X -> R) `{!IsLp mu p f}
     : IsCLp mu p (fun x => C_of_R (f x)).
   Proof. split; [exact _ | exact (islp_zero mu p)]. Qed.
 
-  Theorem clp_norm_of_real (p : R) (f : X -> R)
+  Theorem clp_norm_of_real `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} (mu : (X -> HProp) -> ennreal) (p : R) (f : X -> R)
     : clp_norm mu p (fun x => C_of_R (f x)) = lp_norm mu p f.
   Proof.
     unfold clp_norm, clp_integral, lp_norm, lp_integral.
@@ -114,10 +125,13 @@ Section ComplexLpOps.
 
   (** Real [Lᵖ] is closed under sums for every [0 < p], as the real part of [isclp_plus];
       [LpIntegrable.islp_plus] asks [1 ≤ p]. *)
-  Lemma islp_plus_pos (p : R) (hp : 0 < p) (f g : X -> R) `{!IsLp mu p f} `{!IsLp mu p g}
+  Lemma islp_plus_pos `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (mu : (X -> HProp) -> ennreal) `{IsMeasure0 : !IsMeasure mu}
+      (p : R) (hp : 0 < p) (f g : X -> R) `{!IsLp mu p f} `{!IsLp mu p g}
     : IsLp mu p (fun x => f x + g x).
   Proof.
-    destruct (isclp_plus p hp (fun x => C_of_R (f x)) (fun x => C_of_R (g x))) as [r _].
+    destruct (isclp_plus mu p hp (fun x => C_of_R (f x)) (fun x => C_of_R (g x))) as [r _].
     exact r.
   Qed.
 
@@ -127,13 +141,16 @@ End ComplexLpOps.
 
 Section Examples.
 
-  Context {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
-    (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu}.
-
-  Example isclp_of_real_two (f : X -> R) `{!IsLp mu 2 f} : IsCLp mu 2 (fun x => C_of_R (f x)) := _.
+  Example isclp_of_real_two `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (mu : (X -> HProp) -> ennreal) `{IsMeasure0 : !IsMeasure mu}
+      (f : X -> R) `{!IsLp mu 2 f} : IsCLp mu 2 (fun x => C_of_R (f x)) := _.
 
   (** [‖i f‖ₚ = ‖f‖ₚ] for real [f]. *)
-  Example clp_norm_ci (p : R) (hp : 0 < p) (f : X -> R) `{!IsLp mu p f}
+  Example clp_norm_ci `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (mu : (X -> HProp) -> ennreal) `{IsMeasure0 : !IsMeasure mu}
+      (p : R) (hp : 0 < p) (f : X -> R) `{!IsLp mu p f}
     : clp_norm mu p (fun x => Ci * C_of_R (f x)) = lp_norm mu p f.
   Proof.
     rewrite (clp_norm_scal mu p hp Ci (fun x => C_of_R (f x))), clp_norm_of_real.
@@ -141,5 +158,3 @@ Section Examples.
   Qed.
 
 End Examples.
-
-End Classical.

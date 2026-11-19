@@ -41,11 +41,6 @@ From Quince.Statistics Require Import GaussianVector GaussianOrthogonal Noncentr
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 
@@ -54,7 +49,8 @@ Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Sums of quadratic forms *)
 
-Lemma quad_form_sum {k d : nat} (A : Fin k -> matrix (R := R) d d) (v : Fin d -> R)
+Lemma quad_form_sum `{ua : Univalence}
+    {k d : nat} (A : Fin k -> matrix (R := R) d d) (v : Fin d -> R)
   : sum_fin k (fun i => quad_form (A i) v)
     = quad_form (fun u w => sum_fin k (fun i => A i u w)) v.
 Proof.
@@ -65,13 +61,13 @@ Proof.
   exact (sum_fin_mult_r _ _ _)^.
 Qed.
 
-Lemma quad_form_identity `{Funext} {d : nat} (v : Fin d -> R)
+Lemma quad_form_identity `{ua : Univalence} `{Funext} {d : nat} (v : Fin d -> R)
   : quad_form (identity_matrix d) v = dot v v.
 Proof. unfold quad_form. rewrite matrix_apply_identity. reflexivity. Qed.
 
 (** * 2. Naturals as reals *)
 
-Lemma INR_sum_fin (k : nat) (r : Fin k -> nat)
+Lemma INR_sum_fin `{ua : Univalence} (k : nat) (r : Fin k -> nat)
   : INR (sum_fin k r) = sum_fin k (fun i => INR (r i)).
 Proof.
   induction k as [| k IH].
@@ -79,19 +75,16 @@ Proof.
   - cbn [sum_fin]. refine (INR_add _ _ @ _). rewrite IH. reflexivity.
 Qed.
 
-Example INR_sum_fin_two : INR (sum_fin 2 (fun _ => 3%nat)) = INR 3 + INR 3.
+Example INR_sum_fin_two `{ua : Univalence} : INR (sum_fin 2 (fun _ => 3%nat)) = INR 3 + INR 3.
 Proof. rewrite INR_sum_fin. cbn [sum_fin]. cring_paths. Qed.
 
 (** * 3. The converse *)
 
 Section Converse.
 
-  Context `{HasTrChoice 0 nat} {X : Type} `{IsSigmaAlgebra X}
-    (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}
-    (Z : nat -> X -> R) (hm : forall k, IsMeasurableMap (Z k)) (hi : IndependentRVSeq P Z)
-    (hZ : forall k, law P (Z k) = dprob (normal_density 0 1 Rlt_0_1)).
-
-  Lemma measurable_form_at {d : nat} (A : matrix (R := R) d d) (mu : Fin d -> R)
+  Lemma measurable_form_at `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (Z : nat -> X -> R)
+      (hm : forall k, IsMeasurableMap (Z k)) {d : nat} (A : matrix (R := R) d d) (mu : Fin d -> R)
     : IsMeasurableMap (fun x => quad_form A (gauss_affine (identity_matrix d) mu Z x)).
   Proof.
     intros E mE.
@@ -99,7 +92,12 @@ Section Converse.
   Qed.
 
   (** Cochran's theorem, the converse (Gentle, Theorem 5.13). *)
-  Theorem cochran_converse {k d : nat} (A : Fin k -> matrix (R := R) d d)
+  Theorem cochran_converse `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{HasTrChoice0 : !HasTrChoice 0 nat} {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X}
+      (P : (X -> HProp) -> R) `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (Z : nat -> X -> R)
+      (hm : forall k, IsMeasurableMap (Z k)) (hi : IndependentRVSeq P Z)
+      (hZ : forall k, law P (Z k) = dprob (normal_density 0 1 Rlt_0_1))
+      {k d : nat} (A : Fin k -> matrix (R := R) d d)
     (hsum : forall u v, sum_fin k (fun i => A i u v) = identity_matrix d u v) (mu : Fin d -> R)
     (r : Fin k -> nat) (m : forall i, Fin (r i) -> R)
     (hl : forall i, dot (m i) (m i) = quad_form (A i) mu)
@@ -113,7 +111,7 @@ Section Converse.
     (* [E YᵀAᵢY = rᵢ + μᵀAᵢμ], from the law. *)
     assert (hF : forall i, prod (IsIntegrable (pmeasure P) (F i))
                              (expectation P (F i) = INR (r i) + quad_form (A i) mu)).
-    { intros i. pose proof (measurable_form_at (A i) mu).
+    { intros i. pose proof (measurable_form_at Z hm (A i) mu).
       destruct (nc_chi2_mean P Z hm hi hZ (r i) (m i) (F i) (hlaw i)) as [iF eF].
       exact (iF, eF @ ap (fun t => INR (r i) + t) (hl i)). }
     assert (eI : (fun u w => sum_fin k (fun i => A i u w)) = identity_matrix d).
@@ -134,5 +132,3 @@ Section Converse.
   Qed.
 
 End Converse.
-
-End Classical.

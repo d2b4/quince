@@ -45,105 +45,167 @@ From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 
 Section CondExpVector.
 
-  Context `{HasTrChoice 0 nat} {X : Type} `{Measurable X}
-    `{!IsSigmaAlgebra X} (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu}
-    (hfin : forall U, mu U <> infty)
-    (G : (X -> HProp) -> Type) (sG : @IsSigmaAlgebra X G) (sub : forall U, G U -> is_measurable U)
-    (n : nat).
-
   (** * 1. Vectors of [L¹] classes *)
 
-  Definition vec_integrable (f : X -> fvec (R := R) n) : Type
+  Definition vec_integrable `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} (mu : (X -> HProp) -> ennreal) (n : nat)
+      (f : X -> fvec (R := R) n) : Type
     := forall i, IsIntegrable mu (fun x => f x i).
 
-  Definition vl1_class (f : X -> fvec (R := R) n) (hf : vec_integrable f) : Fin n -> Lp mu 1
+  Definition vl1_class `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (mu : (X -> HProp) -> ennreal) (n : nat)
+      (f : X -> fvec (R := R) n) (hf : vec_integrable mu n f) : Fin n -> Lp mu 1
     := fun i => lp_class mu 1 (Build_LpFun mu 1 (fun x => f x i)
                                  (islp_one_of_integrable mu _ (IsIntegrable0 := hf i))).
 
-  Example vl1_class_at (f : X -> fvec (R := R) n) (hf : vec_integrable f) (i : Fin n)
-    : vl1_class f hf i
+  Example vl1_class_at `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (mu : (X -> HProp) -> ennreal) (n : nat)
+      (f : X -> fvec (R := R) n) (hf : vec_integrable mu n f) (i : Fin n)
+    : vl1_class mu n f hf i
       = lp_class mu 1 (Build_LpFun mu 1 (fun x => f x i)
                          (islp_one_of_integrable mu _ (IsIntegrable0 := hf i)))
     := idpath.
 
-  Definition vset_int (A : X -> HProp) (u : Fin n -> Lp mu 1) : fvec (R := R) n
+  Definition vset_int `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (mu : (X -> HProp) -> ennreal) `{IsMeasure0 : !IsMeasure mu} (n : nat)
+      (A : X -> HProp) (u : Fin n -> Lp mu 1) : fvec (R := R) n
     := fun i => set_int mu A (u i).
 
-  Example vset_int_class (A : X -> HProp) (f : X -> fvec (R := R) n) (hf : vec_integrable f)
-    (i : Fin n) : vset_int A (vl1_class f hf) i = integral mu (fun x => f x i * rind A x)
+  Example vset_int_class `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (mu : (X -> HProp) -> ennreal) `{IsMeasure0 : !IsMeasure mu} (n : nat)
+      (A : X -> HProp) (f : X -> fvec (R := R) n) (hf : vec_integrable mu n f)
+    (i : Fin n) : vset_int mu n A (vl1_class mu n f hf) i = integral mu (fun x => f x i * rind A x)
     := idpath.
 
-  Definition vl1_sub (u : Fin n -> Lp mu 1) : Type := forall i, l1_sub mu G (u i).
+  Definition vl1_sub `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} (mu : (X -> HProp) -> ennreal) (G : (X -> HProp) -> Type)
+      (n : nat) (u : Fin n -> Lp mu 1) : Type := forall i, l1_sub mu G (u i).
 
-  Example vl1_sub_class (f : X -> fvec (R := R) n) (hf : vec_integrable f)
-    (mf : forall i, @IsMeasurableMap X R G _ (fun x => f x i)) : vl1_sub (vl1_class f hf)
+  Example vl1_sub_class `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (mu : (X -> HProp) -> ennreal) (G : (X -> HProp) -> Type) (n : nat)
+      (f : X -> fvec (R := R) n) (hf : vec_integrable mu n f)
+    (mf : forall i, @IsMeasurableMap X R G _ (fun x => f x i)) : vl1_sub mu G n (vl1_class mu n f hf)
     := fun i => tr (Build_LpFun mu 1 (fun x => f x i)
                      (islp_one_of_integrable mu _ (IsIntegrable0 := hf i)); (mf i, idpath)).
 
   (** * 2. The conditional expectation *)
 
-  Definition is_vcond_exp1 (u v : Fin n -> Lp mu 1) : Type
+  Definition is_vcond_exp1 `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (mu : (X -> HProp) -> ennreal) `{IsMeasure0 : !IsMeasure mu} (G : (X -> HProp) -> Type)
+      (n : nat) (u v : Fin n -> Lp mu 1) : Type
     := forall i, is_cond_exp1 mu G (u i) (v i).
 
-  Global Instance ishprop_is_vcond_exp1 (u v : Fin n -> Lp mu 1) : IsHProp (is_vcond_exp1 u v).
+  Global Instance ishprop_is_vcond_exp1 `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (mu : (X -> HProp) -> ennreal) `{IsMeasure0 : !IsMeasure mu} (G : (X -> HProp) -> Type)
+      (n : nat) (u v : Fin n -> Lp mu 1) : IsHProp (is_vcond_exp1 mu G n u v).
   Proof. unfold is_vcond_exp1. exact _. Qed.
 
-  Theorem is_vcond_exp1_iff (u v : Fin n -> Lp mu 1)
-    : is_vcond_exp1 u v <-> vl1_sub v * forall A, G A -> vset_int A v = vset_int A u.
+  Theorem is_vcond_exp1_iff `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (mu : (X -> HProp) -> ennreal) `{IsMeasure0 : !IsMeasure mu} (G : (X -> HProp) -> Type)
+      (n : nat) (u v : Fin n -> Lp mu 1)
+    : is_vcond_exp1 mu G n u v <-> (vl1_sub mu G n) v * forall A, G A -> (vset_int mu n) A v = (vset_int mu n) A u.
   Proof.
     split.
     - intros h. exact (fun i => fst (h i), fun A gA => path_forall _ _ (fun i => snd (h i) A gA)).
     - intros [s p] i. exact (s i, fun A gA => apD10 (p A gA) i).
   Qed.
 
-  Definition vcond_exp1 (u : Fin n -> Lp mu 1) : Fin n -> Lp mu 1
+  Definition vcond_exp1 `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{HasTrChoice0 : HasTrChoice 0 nat} {X : Type} `{H : Measurable X}
+      `{IsSigmaAlgebra0 : !IsSigmaAlgebra X} (mu : (X -> HProp) -> ennreal)
+      `{IsMeasure0 : !IsMeasure mu} (hfin : forall U, mu U <> infty) (G : (X -> HProp) -> Type)
+      (sG : @IsSigmaAlgebra X G) (sub : forall U, G U -> is_measurable U) (n : nat)
+      (u : Fin n -> Lp mu 1) : Fin n -> Lp mu 1
     := fun i => cond_exp1 mu hfin G sG sub (u i).
 
-  Example vcond_exp1_at (u : Fin n -> Lp mu 1) (i : Fin n)
-    : vcond_exp1 u i = cond_exp1 mu hfin G sG sub (u i) := idpath.
+  Example vcond_exp1_at `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{HasTrChoice0 : HasTrChoice 0 nat} {X : Type} `{H : Measurable X}
+      `{IsSigmaAlgebra0 : !IsSigmaAlgebra X} (mu : (X -> HProp) -> ennreal)
+      `{IsMeasure0 : !IsMeasure mu} (hfin : forall U, mu U <> infty) (G : (X -> HProp) -> Type)
+      (sG : @IsSigmaAlgebra X G) (sub : forall U, G U -> is_measurable U) (n : nat)
+      (u : Fin n -> Lp mu 1) (i : Fin n)
+    : vcond_exp1 mu hfin G sG sub n u i = cond_exp1 mu hfin G sG sub (u i) := idpath.
 
-  Theorem vcond_exp1_spec (u : Fin n -> Lp mu 1) : is_vcond_exp1 u (vcond_exp1 u).
+  Theorem vcond_exp1_spec `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{HasTrChoice0 : HasTrChoice 0 nat} {X : Type} `{H : Measurable X}
+      `{IsSigmaAlgebra0 : !IsSigmaAlgebra X} (mu : (X -> HProp) -> ennreal)
+      `{IsMeasure0 : !IsMeasure mu} (hfin : forall U, mu U <> infty) (G : (X -> HProp) -> Type)
+      (sG : @IsSigmaAlgebra X G) (sub : forall U, G U -> is_measurable U) (n : nat)
+      (u : Fin n -> Lp mu 1) : is_vcond_exp1 mu G n u (vcond_exp1 mu hfin G sG sub n u).
   Proof. exact (fun i => cond_exp1_spec mu hfin G sG sub (u i)). Qed.
 
-  Theorem is_vcond_exp1_unique (u v w : Fin n -> Lp mu 1) (hv : is_vcond_exp1 u v)
-    (hw : is_vcond_exp1 u w) : v = w.
+  Theorem is_vcond_exp1_unique `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (mu : (X -> HProp) -> ennreal) `{IsMeasure0 : !IsMeasure mu} (G : (X -> HProp) -> Type)
+      (sG : @IsSigmaAlgebra X G) (sub : forall U, G U -> is_measurable U) (n : nat)
+      (u v w : Fin n -> Lp mu 1) (hv : is_vcond_exp1 mu G n u v)
+    (hw : is_vcond_exp1 mu G n u w) : v = w.
   Proof.
     apply path_forall. intros i. exact (is_cond_exp1_unique mu G sG sub (u i) _ _ (hv i) (hw i)).
   Qed.
 
-  Theorem vcond_exp1_unique (u v : Fin n -> Lp mu 1) (h : is_vcond_exp1 u v) : vcond_exp1 u = v.
-  Proof. exact (is_vcond_exp1_unique u _ v (vcond_exp1_spec u) h). Qed.
+  Theorem vcond_exp1_unique `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{HasTrChoice0 : HasTrChoice 0 nat} {X : Type} `{H : Measurable X}
+      `{IsSigmaAlgebra0 : !IsSigmaAlgebra X} (mu : (X -> HProp) -> ennreal)
+      `{IsMeasure0 : !IsMeasure mu} (hfin : forall U, mu U <> infty) (G : (X -> HProp) -> Type)
+      (sG : @IsSigmaAlgebra X G) (sub : forall U, G U -> is_measurable U) (n : nat)
+      (u v : Fin n -> Lp mu 1) (h : is_vcond_exp1 mu G n u v) : vcond_exp1 mu hfin G sG sub n u = v.
+  Proof. exact (is_vcond_exp1_unique mu G sG sub n u _ v (vcond_exp1_spec mu hfin G sG sub n u) h). Qed.
 
-  Theorem vcond_exp1_sets (u : Fin n -> Lp mu 1) (A : X -> HProp) (gA : G A)
-    : vset_int A (vcond_exp1 u) = vset_int A u.
-  Proof. exact (snd (fst (is_vcond_exp1_iff u _) (vcond_exp1_spec u)) A gA). Qed.
+  Theorem vcond_exp1_sets `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{HasTrChoice0 : HasTrChoice 0 nat} {X : Type} `{H : Measurable X}
+      `{IsSigmaAlgebra0 : !IsSigmaAlgebra X} (mu : (X -> HProp) -> ennreal)
+      `{IsMeasure0 : !IsMeasure mu} (hfin : forall U, mu U <> infty) (G : (X -> HProp) -> Type)
+      (sG : @IsSigmaAlgebra X G) (sub : forall U, G U -> is_measurable U) (n : nat)
+      (u : Fin n -> Lp mu 1) (A : X -> HProp) (gA : G A)
+    : vset_int mu n A (vcond_exp1 mu hfin G sG sub n u) = (vset_int mu n) A u.
+  Proof. exact (snd (fst (is_vcond_exp1_iff mu G n u _) (vcond_exp1_spec mu hfin G sG sub n u)) A gA). Qed.
 
-  Theorem vcond_exp1_of_sub (u : Fin n -> Lp mu 1) (h : vl1_sub u) : vcond_exp1 u = u.
+  Theorem vcond_exp1_of_sub `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{HasTrChoice0 : HasTrChoice 0 nat} {X : Type} `{H : Measurable X}
+      `{IsSigmaAlgebra0 : !IsSigmaAlgebra X} (mu : (X -> HProp) -> ennreal)
+      `{IsMeasure0 : !IsMeasure mu} (hfin : forall U, mu U <> infty) (G : (X -> HProp) -> Type)
+      (sG : @IsSigmaAlgebra X G) (sub : forall U, G U -> is_measurable U) (n : nat)
+      (u : Fin n -> Lp mu 1) (h : vl1_sub mu G n u) : vcond_exp1 mu hfin G sG sub n u = u.
   Proof. apply path_forall. intros i. exact (cond_exp1_of_sub mu hfin G sG sub (u i) (h i)). Qed.
 
   (** * 3. On functions: existence and uniqueness almost everywhere *)
 
-  Definition vset_integral (A : X -> HProp) (f : X -> fvec (R := R) n) : fvec (R := R) n
+  Definition vset_integral `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} (mu : (X -> HProp) -> ennreal) (n : nat)
+      (A : X -> HProp) (f : X -> fvec (R := R) n) : fvec (R := R) n
     := fun i => integral mu (fun x => f x i * rind A x).
 
-  Example vset_integral_at (A : X -> HProp) (f : X -> fvec (R := R) n) (i : Fin n)
-    : vset_integral A f i = integral mu (fun x => f x i * rind A x) := idpath.
+  Example vset_integral_at `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} (mu : (X -> HProp) -> ennreal) (n : nat)
+      (A : X -> HProp) (f : X -> fvec (R := R) n) (i : Fin n)
+    : vset_integral mu n A f i = integral mu (fun x => f x i * rind A x) := idpath.
 
-  Definition is_vcond_exp (f g : X -> fvec (R := R) n) : Type
-    := vec_integrable g * (forall i, @IsMeasurableMap X R G _ (fun x => g x i))
-       * forall A, G A -> vset_integral A g = vset_integral A f.
+  Definition is_vcond_exp `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} (mu : (X -> HProp) -> ennreal) (G : (X -> HProp) -> Type)
+      (n : nat) (f g : X -> fvec (R := R) n) : Type
+    := vec_integrable mu n g * (forall i, @IsMeasurableMap X R G _ (fun x => g x i))
+       * forall A, G A -> (vset_integral mu n) A g = (vset_integral mu n) A f.
 
-  Theorem is_vcond_exp_exists (f : X -> fvec (R := R) n) (hf : vec_integrable f)
-    : merely {g : X -> fvec (R := R) n & is_vcond_exp f g}.
+  Theorem is_vcond_exp_exists `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{HasTrChoice0 : HasTrChoice 0 nat} {X : Type} `{H : Measurable X}
+      `{IsSigmaAlgebra0 : !IsSigmaAlgebra X} (mu : (X -> HProp) -> ennreal)
+      `{IsMeasure0 : !IsMeasure mu} (hfin : forall U, mu U <> infty) (G : (X -> HProp) -> Type)
+      (sG : @IsSigmaAlgebra X G) (sub : forall U, G U -> is_measurable U) (n : nat)
+      (f : X -> fvec (R := R) n) (hf : vec_integrable mu n f)
+    : merely {g : X -> fvec (R := R) n & (is_vcond_exp mu G n) f g}.
   Proof.
     pose proof (finite_choice _ (fun i => tt) (fun i => cond_exp_l1_exists mu hfin G sG sub (fun x => f x i)
                                             (IsIntegrable0 := hf i))) as c.
@@ -152,8 +214,12 @@ Section CondExpVector.
     intros A gA. apply path_forall. intros i. exact (snd (snd (c i).2) A gA).
   Qed.
 
-  Theorem is_vcond_exp_unique (f g h : X -> fvec (R := R) n) (hg : is_vcond_exp f g)
-    (hh : is_vcond_exp f h) : ae_eq mu g h.
+  Theorem is_vcond_exp_unique `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (mu : (X -> HProp) -> ennreal) `{IsMeasure0 : !IsMeasure mu} (G : (X -> HProp) -> Type)
+      (sG : @IsSigmaAlgebra X G) (sub : forall U, G U -> is_measurable U) (n : nat)
+      (f g h : X -> fvec (R := R) n) (hg : is_vcond_exp mu G n f g)
+    (hh : is_vcond_exp mu G n f h) : ae_eq mu g h.
   Proof.
     destruct hg as [[ig mg] pg], hh as [[ih mh] ph].
     refine (ae_mono mu _ _ (fun x q => path_forall _ _ q) (ae_forall_fin mu n _ _)). intros i.
@@ -162,15 +228,18 @@ Section CondExpVector.
              (fun A gA => apD10 (pg A gA) i @ (apD10 (ph A gA) i)^)).
   Qed.
 
-  Theorem vcond_exp1_rep (f g : X -> fvec (R := R) n) (hf : vec_integrable f) (h : is_vcond_exp f g)
-    : vcond_exp1 (vl1_class f hf) = vl1_class g (fst (fst h)).
+  Theorem vcond_exp1_rep `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{HasTrChoice0 : HasTrChoice 0 nat} {X : Type} `{H : Measurable X}
+      `{IsSigmaAlgebra0 : !IsSigmaAlgebra X} (mu : (X -> HProp) -> ennreal)
+      `{IsMeasure0 : !IsMeasure mu} (hfin : forall U, mu U <> infty) (G : (X -> HProp) -> Type)
+      (sG : @IsSigmaAlgebra X G) (sub : forall U, G U -> is_measurable U) (n : nat)
+      (f g : X -> fvec (R := R) n) (hf : vec_integrable mu n f) (h : is_vcond_exp mu G n f g)
+    : vcond_exp1 mu hfin G sG sub n (vl1_class mu n f hf) = (vl1_class mu n) g (fst (fst h)).
   Proof.
-    apply vcond_exp1_unique. intros i. split.
+    apply (vcond_exp1_unique mu hfin G sG sub n). intros i. split.
     - exact (tr (Build_LpFun mu 1 (fun x => g x i)
                    (islp_one_of_integrable mu _ (IsIntegrable0 := fst (fst h) i)); (snd (fst h) i, idpath))).
     - intros A gA. exact (apD10 (snd h A gA) i).
   Qed.
 
 End CondExpVector.
-
-End Classical.

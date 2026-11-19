@@ -40,45 +40,46 @@ From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 
 Section L2Sub.
 
   (** [G] is given at the type [Measurable X] unfolds to, so that it is not an instance:
       unannotated terms below are over the ambient σ-algebra. *)
-  Context {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
-    (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu}
-    (G : (X -> HProp) -> Type) (sG : @IsSigmaAlgebra X G) (sub : forall U, G U -> is_measurable U).
 
   (** * 1. The subspace *)
 
   (** The proposition is resized ([resize_hprop]) to the lowest universe: the completeness
       of [L²] fixes the universe of the predicates its projections are taken onto. *)
-  Definition l2_sub (u : Lp mu 2) : HProp
+  Definition l2_sub `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} (mu : (X -> HProp) -> ennreal) (G : (X -> HProp) -> Type)
+      (u : Lp mu 2) : HProp
     := resize_hprop (Build_HProp (merely {f : LpFun mu 2
                                           & (@IsMeasurableMap X R G _ f * (lp_class mu 2 f = u))%type})).
 
-  Lemma l2_sub_iff (u : Lp mu 2)
-    : l2_sub u <-> merely {f : LpFun mu 2 & (@IsMeasurableMap X R G _ f * (lp_class mu 2 f = u))%type}.
+  Lemma l2_sub_iff `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} (mu : (X -> HProp) -> ennreal) (G : (X -> HProp) -> Type)
+      (u : Lp mu 2)
+    : l2_sub mu G u <-> merely {f : LpFun mu 2 & (@IsMeasurableMap X R G _ f * (lp_class mu 2 f = u))%type}.
   Proof. exact (resize_hprop_iff _). Qed.
 
-  Example l2_sub_class (f : LpFun mu 2) (m : @IsMeasurableMap X R G _ f)
-    : l2_sub (lp_class mu 2 f) := snd (l2_sub_iff _) (tr (f; (m, idpath))).
+  Example l2_sub_class `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} (mu : (X -> HProp) -> ennreal) (G : (X -> HProp) -> Type)
+      (f : LpFun mu 2) (m : @IsMeasurableMap X R G _ f)
+    : l2_sub mu G (lp_class mu 2 f) := snd (l2_sub_iff mu G _) (tr (f; (m, idpath))).
 
-  Global Instance issubmodule_l2_sub : IsSubmodule (R := R) l2_sub.
+  Global Instance issubmodule_l2_sub `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (mu : (X -> HProp) -> ennreal) `{IsMeasure0 : !IsMeasure mu} (G : (X -> HProp) -> Type)
+      (sG : @IsSigmaAlgebra X G) : IsSubmodule (R := R) (l2_sub mu G).
   Proof.
     refine (issubmodule_criterion (R := R) _ _ _ _).
-    - exact (l2_sub_class (lpf_zero mu 2) (measurable_real_const (H := G) 0)).
-    - intros u v a b. apply (snd (l2_sub_iff _)).
-      apply (fst (l2_sub_iff _)) in a. apply (fst (l2_sub_iff _)) in b. strip_truncations. destruct a as [f [mf ef]], b as [g [mg eg]].
+    - exact (l2_sub_class mu G (lpf_zero mu 2) (measurable_real_const (H := G) 0)).
+    - intros u v a b. apply (snd (l2_sub_iff mu G _)).
+      apply (fst (l2_sub_iff mu G _)) in a. apply (fst (l2_sub_iff mu G _)) in b. strip_truncations. destruct a as [f [mf ef]], b as [g [mg eg]].
       refine (tr (lpf_plus mu 2 one_le_two f g; (measurable_real_plus (H := G) f g, _))).
       rewrite <- ef, <- eg. reflexivity.
-    - intros r v a. apply (snd (l2_sub_iff _)). apply (fst (l2_sub_iff _)) in a.
+    - intros r v a. apply (snd (l2_sub_iff mu G _)). apply (fst (l2_sub_iff mu G _)) in a.
       strip_truncations. destruct a as [f [mf ef]].
       refine (tr (lpf_scal mu 2 r f; (measurable_real_scal (H := G) r f, _))).
       rewrite <- ef. reflexivity.
@@ -86,10 +87,17 @@ Section L2Sub.
 
   (** * 2. It is closed *)
 
-  #[local] Instance open_l2 : Open (Lp mu 2) := open_metric (inner_dist (l2_qinner mu)).
+  #[local] Instance open_l2 `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (mu : (X -> HProp) -> ennreal) `{IsMeasure0 : !IsMeasure mu}
+      : Open (Lp mu 2) := open_metric (inner_dist (l2_qinner mu)).
 
 
-  Theorem closed_l2_sub `{HasTrChoice 0 nat} : closed l2_sub.
+  Theorem closed_l2_sub `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (mu : (X -> HProp) -> ennreal) `{IsMeasure0 : !IsMeasure mu} (G : (X -> HProp) -> Type)
+      (sG : @IsSigmaAlgebra X G) (sub : forall U, G U -> is_measurable U)
+      `{HasTrChoice 0 nat} : closed (l2_sub mu G).
   Proof.
     pose proof Rlt_0_2 as h2.
     assert (mD : forall f g : X -> R, @IsMeasurableMap X R G _ f -> @IsMeasurableMap X R G _ g
@@ -102,7 +110,7 @@ Section L2Sub.
                                            * (lp_class mu 2 f = u n))%type}).
     assert (hB : forall n, IsHSet (B n)).
     { intros n. pose proof (ishprop_ismeasurablemap (H := G) (Y := R)). exact _. }
-    refine (Trunc_rec (fun r : forall n, B n => _) (hasochoice B hB (fun n => fst (l2_sub_iff _) (hu n)))).
+    refine (Trunc_rec (fun r : forall n, B n => _) (hasochoice B hB (fun n => fst (l2_sub_iff mu G _) (hu n)))).
     pose (F := fun n => lp_fun mu 2 (r n).1).
     pose proof (fun n => fst (r n).2) as mF.
     assert (iF : forall n, @IsLp _ _ X G mu 2 (F n)).
@@ -129,9 +137,7 @@ Section L2Sub.
       rewrite (lp_norm_sub (H := G) _ _ sub mu _ 2 h2 _ (IsMeasurableMap0 := mD _ _ mg (mF n))).
       exact (hN n hn). }
     rewrite (lim_unique (inner_dist (l2_qinner mu)) u y _ ly lv).
-    exact (l2_sub_class gF mg).
+    exact (l2_sub_class mu G gF mg).
   Qed.
 
 End L2Sub.
-
-End Classical.

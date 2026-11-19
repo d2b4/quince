@@ -39,16 +39,11 @@ From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 
 (** * 1. Squares *)
 
-Lemma power_two (b : R) (hb : 0 ≤ b) : power b 2 = b * b.
+Lemma power_two `{lem : ExcludedMiddle} `{ua : Univalence} (b : R) (hb : 0 ≤ b) : power b 2 = b * b.
 Proof.
   destruct hb as [l | e].
   - rewrite (power_pred b 2 l). assert (e : 2 - 1 = 1) by cring_paths.
@@ -56,21 +51,21 @@ Proof.
   - destruct e. rewrite (power_nonpos_base 0 2 (Rle_refl 0)). cring_paths.
 Qed.
 
-Lemma power_abs_two (y : R) : power (Rabs y) 2 = y * y.
+Lemma power_abs_two `{lem : ExcludedMiddle} `{ua : Univalence} (y : R) : power (Rabs y) 2 = y * y.
 Proof. rewrite (power_two _ (Rabs_pos y)). exact (Rabs_square y). Qed.
 
 Section L2.
 
-  Context {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
-    (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu}.
-
-  Global Instance integrable_square_l2 (f : X -> R) `{!IsLp mu 2 f}
+  Global Instance integrable_square_l2 `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} (mu : (X -> HProp) -> ennreal) (f : X -> R) `{!IsLp mu 2 f}
     : IsIntegrable mu (fun x => f x * f x).
   Proof.
     exact (integrable_ext mu (fun x => power (Rabs (f x)) 2) _ (fun x => power_abs_two (f x))).
   Qed.
 
-  Lemma islp_two_of_square (f : X -> R) `{!IsMeasurableMap f}
+  Lemma islp_two_of_square `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} (mu : (X -> HProp) -> ennreal)
+      (f : X -> R) `{!IsMeasurableMap f}
     `{!IsIntegrable mu (fun x => f x * f x)}
     : IsLp mu 2 f.
   Proof.
@@ -78,19 +73,28 @@ Section L2.
     exact (integrable_ext mu (fun x => f x * f x) _ (fun x => (power_abs_two (f x))^)).
   Qed.
 
-  Example islp_two_zero : IsLp mu 2 (fun _ : X => 0) := _.
+  Example islp_two_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (mu : (X -> HProp) -> ennreal) `{IsMeasure0 : !IsMeasure mu}
+      : IsLp mu 2 (fun _ : X => 0) := _.
 
-  Lemma islp_rind (A : X -> HProp) (mA : is_measurable A) (h : mu A <> infty)
+  Lemma islp_rind `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (mu : (X -> HProp) -> ennreal) `{IsMeasure0 : !IsMeasure mu}
+      (A : X -> HProp) (mA : is_measurable A) (h : mu A <> infty)
     : IsLp mu 2 (rind A).
   Proof.
     pose proof (measurable_rind A mA). pose proof (integrable_rind mu A mA h).
-    apply islp_two_of_square; [exact _ |].
+    apply (islp_two_of_square mu); [exact _ |].
     exact (integrable_ext mu (rind A) _ (fun x => (rind_square A x)^)).
   Qed.
 
   (** * 2. Products of [L²] functions *)
 
-  Global Instance integrable_mult_l2 (f g : X -> R) `{!IsLp mu 2 f} `{!IsLp mu 2 g}
+  Global Instance integrable_mult_l2 `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (mu : (X -> HProp) -> ennreal) `{IsMeasure0 : !IsMeasure mu}
+      (f g : X -> R) `{!IsLp mu 2 f} `{!IsLp mu 2 g}
     : IsIntegrable mu (fun x => f x * g x).
   Proof.
     refine (integrable_dominated mu _ (fun x => f x * f x + g x * g x) _).
@@ -99,54 +103,74 @@ Section L2.
 
   (** * 3. The inner product *)
 
-  Definition l2_inner (f g : X -> R) : R := integral mu (fun x => f x * g x).
+  Definition l2_inner `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} (mu : (X -> HProp) -> ennreal)
+      (f g : X -> R) : R := integral mu (fun x => f x * g x).
 
-  Example l2_inner_at (f g : X -> R) : l2_inner f g = integral mu (fun x => f x * g x)
+  Example l2_inner_at `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} (mu : (X -> HProp) -> ennreal)
+      (f g : X -> R) : l2_inner mu f g = integral mu (fun x => f x * g x)
     := idpath.
 
-  Lemma l2_inner_sym (f g : X -> R) : l2_inner f g = l2_inner g f.
+  Lemma l2_inner_sym `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} (mu : (X -> HProp) -> ennreal)
+      (f g : X -> R) : l2_inner mu f g = (l2_inner mu) g f.
   Proof.
     unfold l2_inner. apply ap, path_forall. intros x. exact (Rmult_comm _ _).
   Qed.
 
-  Lemma l2_inner_plus_l (f g h : X -> R) `{!IsLp mu 2 f} `{!IsLp mu 2 g} `{!IsLp mu 2 h}
-    : l2_inner (fun x => f x + g x) h = l2_inner f h + l2_inner g h.
+  Lemma l2_inner_plus_l `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (mu : (X -> HProp) -> ennreal) `{IsMeasure0 : !IsMeasure mu}
+      (f g h : X -> R) `{!IsLp mu 2 f} `{!IsLp mu 2 g} `{!IsLp mu 2 h}
+    : l2_inner mu (fun x => f x + g x) h = (l2_inner mu) f h + (l2_inner mu) g h.
   Proof.
     unfold l2_inner. rewrite <- (integral_plus mu (fun x => f x * h x) (fun x => g x * h x)).
     apply ap, path_forall. intros x. cring_paths.
   Qed.
 
-  Lemma l2_inner_scal_l (c : R) (f g : X -> R) `{!IsLp mu 2 f} `{!IsLp mu 2 g}
-    : l2_inner (fun x => c * f x) g = c * l2_inner f g.
+  Lemma l2_inner_scal_l `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (mu : (X -> HProp) -> ennreal) `{IsMeasure0 : !IsMeasure mu}
+      (c : R) (f g : X -> R) `{!IsLp mu 2 f} `{!IsLp mu 2 g}
+    : l2_inner mu (fun x => c * f x) g = c * (l2_inner mu) f g.
   Proof.
     unfold l2_inner. rewrite <- (integral_scal mu c (fun x => f x * g x)).
     apply ap, path_forall. intros x. cring_paths.
   Qed.
 
-  Lemma l2_inner_self (f : X -> R) : l2_inner f f = lp_integral mu 2 f.
+  Lemma l2_inner_self `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} (mu : (X -> HProp) -> ennreal)
+      (f : X -> R) : l2_inner mu f f = lp_integral mu 2 f.
   Proof.
     unfold l2_inner, lp_integral. apply ap, path_forall. intros x. exact (power_abs_two (f x))^.
   Qed.
 
-  Lemma lp_norm_square (h : X -> R)
-    : lp_norm mu 2 h * lp_norm mu 2 h = l2_inner h h.
+  Lemma lp_norm_square `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (mu : (X -> HProp) -> ennreal) `{IsMeasure0 : !IsMeasure mu} (h : X -> R)
+    : lp_norm mu 2 h * lp_norm mu 2 h = (l2_inner mu) h h.
   Proof.
     pose proof Rlt_0_2. pose proof Rlt_0_1.
     assert (hp : 0 < 2) by linarith.
-    rewrite l2_inner_self, <- (lp_norm_power mu 2 hp h).
+    rewrite (l2_inner_self mu), <- (lp_norm_power mu 2 hp h).
     exact (power_two _ (lp_norm_nonneg mu 2 h))^.
   Qed.
 
-  Lemma l2_inner_self_nonneg (f : X -> R) : 0 ≤ l2_inner f f.
-  Proof. rewrite l2_inner_self. exact (lp_integral_nonneg mu 2 f). Qed.
+  Lemma l2_inner_self_nonneg `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (mu : (X -> HProp) -> ennreal) `{IsMeasure0 : !IsMeasure mu}
+      (f : X -> R) : 0 ≤ (l2_inner mu) f f.
+  Proof. rewrite (l2_inner_self mu). exact (lp_integral_nonneg mu 2 f). Qed.
 
-  Lemma l2_inner_ae_eq (f f' g g' : X -> R) (a : ae_eq mu f f') (b : ae_eq mu g g')
-    : l2_inner f g = l2_inner f' g'.
+  Lemma l2_inner_ae_eq `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (mu : (X -> HProp) -> ennreal) `{IsMeasure0 : !IsMeasure mu}
+      (f f' g g' : X -> R) (a : ae_eq mu f f') (b : ae_eq mu g g')
+    : l2_inner mu f g = (l2_inner mu) f' g'.
   Proof.
     refine (integral_ae_eq mu _ _ (ae_mono mu _ _ _ (ae_and mu _ _ a b))).
     intros x [e e']. exact (ap011 (fun s t => s * t) e e').
   Qed.
 
 End L2.
-
-End Classical.

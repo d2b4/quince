@@ -46,11 +46,6 @@ From Quince.Measure Require Import SigmaAlgebra FiniteMeasure ExtendedReal Exten
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Semirings of sets *)
 
 (** [D] splits [U \ V] into disjoint members of [C]. *)
@@ -65,7 +60,7 @@ Class IsSetSemiring {X : Type} (C : (X -> HProp) -> Type) := {
   setsemi_diff : forall U V : X -> HProp, C U -> C V
                  -> merely {D : nat -> X -> HProp & IsSemiringSplit C U V D} }.
 
-Global Instance issetsemiring_algebra {X : Type}
+Global Instance issetsemiring_algebra `{lem : ExcludedMiddle} `{ua : Univalence} {X : Type}
   (A : (X -> HProp) -> Type) `{!IsSetAlgebra A}
   : IsSetSemiring A.
 Proof.
@@ -82,7 +77,7 @@ Proof.
 Qed.
 
 (** All subsets: the difference of [U] and [V] is [U \ V, ⊥, ⊥, ...]. *)
-Example setsemi_diff_all {X : Type} (U V : X -> HProp)
+Example setsemi_diff_all `{lem : ExcludedMiddle} `{ua : Univalence} {X : Type} (U V : X -> HProp)
   : merely {D : nat -> X -> HProp & IsSemiringSplit (fun _ => Unit) U V D}
   := setsemi_diff (C := fun _ : X -> HProp => Unit) U V tt tt.
 
@@ -90,11 +85,11 @@ Example setsemi_diff_all {X : Type} (U V : X -> HProp)
 
 Section Split.
 
-  Context {X : Type} (C : (X -> HProp) -> Type)
-    `{!IsSetSemiring C} (mu0 : (X -> HProp) -> ennreal) `{!IsPreMeasure C mu0}.
-
   (** [U] is the disjoint union of [U ⊓ E] and the pieces of [U \ E]. *)
-  Theorem premeasure_split_seq (U E : X -> HProp) (sU : C U) (sE : C E)
+  Theorem premeasure_split_seq `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} (C : (X -> HProp) -> Type) `{IsSetSemiring0 : !IsSetSemiring C}
+      (mu0 : (X -> HProp) -> ennreal) `{IsPreMeasure0 : !IsPreMeasure C mu0}
+      (U E : X -> HProp) (sU : C U) (sE : C E)
     (D : nat -> X -> HProp) (d : IsSemiringSplit C U E D)
     : mu0 U = mu0 (U ⊓ E) + esum (fun n => mu0 (D n)).
   Proof.
@@ -119,11 +114,14 @@ Section Split.
     exact ((sup_seq_of_is_sup _ _ c)^ @ esum_shift _).
   Qed.
 
-  Theorem semiring_mono (U V : X -> HProp) (sU : C U) (sV : C V) (p : subset U V)
+  Theorem semiring_mono `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} (C : (X -> HProp) -> Type) `{IsSetSemiring0 : !IsSetSemiring C}
+      (mu0 : (X -> HProp) -> ennreal) `{IsPreMeasure0 : !IsPreMeasure C mu0}
+      (U V : X -> HProp) (sU : C U) (sV : C V) (p : subset U V)
     : mu0 U ≤ mu0 V.
   Proof.
     refine (Trunc_rec (fun D => _) (setsemi_diff V U sV sU)).
-    rewrite (premeasure_split_seq V U sV sU D.1 D.2).
+    rewrite (premeasure_split_seq C mu0 V U sV sU D.1 D.2).
     assert (e : mu0 U = mu0 (V ⊓ U)).
     { apply ap, path_subset; [intros x u; exact (p x u, u) | intros x w; exact (snd w)]. }
     rewrite e. exact (ennreal_le_plus_r _ _).
@@ -135,25 +133,25 @@ End Split.
 
 (** A member that is the union of a sequence of members has at most
     the sum of their values. *)
-Definition SigmaSubadditive {X : Type} (C : (X -> HProp) -> Type)
+Definition SigmaSubadditive `{lem : ExcludedMiddle} `{ua : Univalence}
+    {X : Type} (C : (X -> HProp) -> Type)
   (mu0 : (X -> HProp) -> ennreal) `{Funext} : Type
   := forall F : nat -> X -> HProp, (forall n, C (F n)) -> C (sup F)
      -> mu0 (sup F) ≤ esum (fun n => mu0 (F n)).
 
 (** The zero function is countably subadditive on any family. *)
-Example sigma_subadditive_zero `{Funext} {X : Type}
+Example sigma_subadditive_zero `{lem : ExcludedMiddle} `{ua : Univalence} `{Funext} {X : Type}
   (C : (X -> HProp) -> Type)
   : SigmaSubadditive C (fun _ => 0)
   := fun _ _ _ => zero_le _.
 
 Section Subadditive.
 
-  Context {X : Type} (C : (X -> HProp) -> Type)
-    `{!IsSetSemiring C} (mu0 : (X -> HProp) -> ennreal) `{!IsPreMeasure C mu0}
-    (sub : SigmaSubadditive C mu0).
-
   (** A member covered by members: [E] is the union of the [E ⊓ Fₙ]. *)
-  Theorem semiring_cover_le (E : X -> HProp) (sE : C E) (F : nat -> X -> HProp)
+  Theorem semiring_cover_le `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} (C : (X -> HProp) -> Type) `{IsSetSemiring0 : !IsSetSemiring C}
+      (mu0 : (X -> HProp) -> ennreal) `{IsPreMeasure0 : !IsPreMeasure C mu0}
+      (sub : SigmaSubadditive C mu0) (E : X -> HProp) (sE : C E) (F : nat -> X -> HProp)
     (sF : forall n, C (F n)) (c : subset E (sup F))
     : mu0 E ≤ esum (fun n => mu0 (F n)).
   Proof.
@@ -167,5 +165,3 @@ Section Subadditive.
   Qed.
 
 End Subadditive.
-
-End Classical.

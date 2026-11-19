@@ -32,20 +32,17 @@ From Quince.Measure Require Import ExtendedArith SigmaAlgebra MeasurableMap Exte
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_ennreal.
 #[local] Existing Instance measurable_R.
 
 (** * 1. The sum of two measures *)
 
-Definition measure_plus {X : Type} (mu nu : (X -> HProp) -> ennreal) (U : X -> HProp) : ennreal
+Definition measure_plus `{ua : Univalence}
+    {X : Type} (mu nu : (X -> HProp) -> ennreal) (U : X -> HProp) : ennreal
   := mu U + nu U.
 
-Lemma srep_integral_measure_plus {X : Type} (mu nu : (X -> HProp) -> ennreal) (l : srep X)
+Lemma srep_integral_measure_plus `{lem : ExcludedMiddle} `{ua : Univalence}
+    {X : Type} (mu nu : (X -> HProp) -> ennreal) (l : srep X)
   : srep_integral (measure_plus mu nu) l = srep_integral mu l + srep_integral nu l.
 Proof.
   induction l as [| [c A] l IH]; [exact (ennreal_plus_zero_l 0)^ |].
@@ -55,10 +52,9 @@ Qed.
 
 Section MeasurePlus.
 
-  Context {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
-    (mu nu : (X -> HProp) -> ennreal) `{!IsMeasure mu} `{!IsMeasure nu}.
-
-  Global Instance ismeasure_plus : IsMeasure (measure_plus mu nu).
+  Global Instance ismeasure_plus `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} (mu nu : (X -> HProp) -> ennreal) `{IsMeasure0 : !IsMeasure mu}
+      `{IsMeasure1 : !IsMeasure nu} : IsMeasure (measure_plus mu nu).
   Proof.
     snapply Build_IsMeasure.
     - unfold measure_plus. rewrite !emeasure_bot. exact (ennreal_plus_zero_l 0).
@@ -71,13 +67,17 @@ Section MeasurePlus.
       exact (sup_exists _).2.
   Qed.
 
-  Lemma measure_plus_finite (hmu : mu ⊤ <> infty) (hnu : nu ⊤ <> infty)
+  Lemma measure_plus_finite `{ua : Univalence}
+      {X : Type} (mu nu : (X -> HProp) -> ennreal) (hmu : mu ⊤ <> infty) (hnu : nu ⊤ <> infty)
     : measure_plus mu nu ⊤ <> infty.
   Proof. exact (finite_plus _ _ hmu hnu). Qed.
 
   (** * 2. Integrals against the sum *)
 
-  Theorem lintegral_measure_plus (f : X -> ennreal) `{!IsMeasurableMap f}
+  Theorem lintegral_measure_plus `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (mu nu : (X -> HProp) -> ennreal) `{IsMeasure0 : !IsMeasure mu} `{IsMeasure1 : !IsMeasure nu}
+      (f : X -> ennreal) `{!IsMeasurableMap f}
     : lintegral (measure_plus mu nu) f = lintegral mu f + lintegral nu f.
   Proof.
     assert (inc : forall (m : (X -> HProp) -> ennreal) n,
@@ -95,44 +95,57 @@ Section MeasurePlus.
     apply srep_integral_measure_plus.
   Qed.
 
-  Lemma integrable_plus_l (f : X -> R) `{!IsIntegrable (measure_plus mu nu) f}
+  Lemma integrable_plus_l `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (mu nu : (X -> HProp) -> ennreal) `{IsMeasure0 : !IsMeasure mu} `{IsMeasure1 : !IsMeasure nu}
+      (f : X -> R) `{!IsIntegrable (measure_plus mu nu) f}
     : IsIntegrable mu f.
   Proof.
     split; [exact (integrable_measurable (measure_plus mu nu) (f := f)) |].
     pose proof (integrable_finite (measure_plus mu nu) (f := f)) as h.
-    rewrite (lintegral_measure_plus (fun x => of_real (Rabs (f x)))) in h.
+    rewrite (lintegral_measure_plus mu nu (fun x => of_real (Rabs (f x)))) in h.
     exact (finite_plus_l _ _ h).
   Qed.
 
-  Lemma integrable_plus_r (f : X -> R) `{!IsIntegrable (measure_plus mu nu) f}
+  Lemma integrable_plus_r `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (mu nu : (X -> HProp) -> ennreal) `{IsMeasure0 : !IsMeasure mu} `{IsMeasure1 : !IsMeasure nu}
+      (f : X -> R) `{!IsIntegrable (measure_plus mu nu) f}
     : IsIntegrable nu f.
   Proof.
     split; [exact (integrable_measurable (measure_plus mu nu) (f := f)) |].
     pose proof (integrable_finite (measure_plus mu nu) (f := f)) as h.
-    rewrite (lintegral_measure_plus (fun x => of_real (Rabs (f x)))) in h.
+    rewrite (lintegral_measure_plus mu nu (fun x => of_real (Rabs (f x)))) in h.
     rewrite ennreal_plus_comm in h.
     exact (finite_plus_l _ _ h).
   Qed.
 
-  Theorem integral_measure_plus (f : X -> R) `{!IsIntegrable (measure_plus mu nu) f}
+  Theorem integral_measure_plus `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (mu nu : (X -> HProp) -> ennreal) `{IsMeasure0 : !IsMeasure mu} `{IsMeasure1 : !IsMeasure nu}
+      (f : X -> R) `{!IsIntegrable (measure_plus mu nu) f}
     : integral (measure_plus mu nu) f = integral mu f + integral nu f.
   Proof.
-    pose proof (integrable_plus_l f). pose proof (integrable_plus_r f).
+    pose proof (integrable_plus_l mu nu f). pose proof (integrable_plus_r mu nu f).
     unfold integral.
-    rewrite (lintegral_measure_plus (fun x => of_real (f x))),
-      (lintegral_measure_plus (fun x => of_real (- f x))),
+    rewrite (lintegral_measure_plus mu nu (fun x => of_real (f x))),
+      (lintegral_measure_plus mu nu (fun x => of_real (- f x))),
       (to_real_plus _ _ (integrable_pos mu f) (integrable_pos nu f)),
       (to_real_plus _ _ (integrable_neg mu f) (integrable_neg nu f)).
     cring_paths.
   Qed.
 
-  Lemma ae_plus_l (P : X -> Type) (a : ae (measure_plus mu nu) P) : ae mu P.
+  Lemma ae_plus_l `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} (mu nu : (X -> HProp) -> ennreal)
+      (P : X -> Type) (a : ae (measure_plus mu nu) P) : ae mu P.
   Proof.
     exact {| ae_null := ae_null a; ae_measurable := ae_measurable a;
              ae_zero := ennreal_plus_eq_zero_l _ _ (ae_zero a); ae_holds := ae_holds a |}.
   Qed.
 
-  Lemma ae_plus_r (P : X -> Type) (a : ae (measure_plus mu nu) P) : ae nu P.
+  Lemma ae_plus_r `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} (mu nu : (X -> HProp) -> ennreal)
+      (P : X -> Type) (a : ae (measure_plus mu nu) P) : ae nu P.
   Proof.
     exact {| ae_null := ae_null a; ae_measurable := ae_measurable a;
              ae_zero := ennreal_plus_eq_zero_r _ _ (ae_zero a); ae_holds := ae_holds a |}.
@@ -142,13 +155,12 @@ End MeasurePlus.
 
 (** * 3. Examples *)
 
-Example measure_plus_bot {X : Type} `{Measurable X}
+Example measure_plus_bot `{lem : ExcludedMiddle} `{ua : Univalence} {X : Type} `{Measurable X}
   `{!IsSigmaAlgebra X} (mu nu : (X -> HProp) -> ennreal) `{!IsMeasure mu} `{!IsMeasure nu}
   : measure_plus mu nu ⊥ = 0
   := emeasure_bot (mu := measure_plus mu nu).
 
-Example measure_plus_zero {X : Type} (mu : (X -> HProp) -> ennreal) (U : X -> HProp)
+Example measure_plus_zero `{ua : Univalence}
+    {X : Type} (mu : (X -> HProp) -> ennreal) (U : X -> HProp)
   : measure_plus mu (fun _ => 0) U = mu U + 0
   := idpath.
-
-End Classical.

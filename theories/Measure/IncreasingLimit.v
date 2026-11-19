@@ -30,19 +30,14 @@ From Quince.Measure Require Import SigmaAlgebra MeasurableMap Measure ExtendedRe
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Increasing limits *)
 
 Section IncreasingLimit.
 
-  Context {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
-    (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu}.
-
-  Theorem lintegral_increasing_cv (u : nat -> X -> R) (F : X -> R) (l : R)
+  Theorem lintegral_increasing_cv `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (mu : (X -> HProp) -> ennreal) `{IsMeasure0 : !IsMeasure mu}
+      (u : nat -> X -> R) (F : X -> R) (l : R)
     (hu : forall n, IsIntegrable mu (u n)) (hn : forall n x, 0 ≤ u n x)
     (inc : forall n x, u n x ≤ u (S n) x) (cv : forall x, Un_cv (fun n => u n x) (F x))
     (cl : Un_cv (fun n => integral mu (u n)) l)
@@ -62,5 +57,3 @@ Section IncreasingLimit.
   Qed.
 
 End IncreasingLimit.
-
-End Classical.

@@ -40,41 +40,34 @@ From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation In
 From Quince.Numbers Require Import Linarith.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 
 (** * 1. The normalised sum *)
 
 (** [(X 0 + ... + X (n-1)) / √n]. *)
-Definition normalized_sum {X : Type} (f : nat -> X -> R) (n : nat) (x : X) : R
+Definition normalized_sum `{lem : ExcludedMiddle} `{ua : Univalence}
+    {X : Type} (f : nat -> X -> R) (n : nat) (x : X) : R
   := sum_range (fun k => f k x) n / sqrt (INR n).
 
 Section SteinStep.
 
-  Context `{HasTrChoice 0 nat} {X : Type} `{IsSigmaAlgebra X}
-    (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}
-    (f : nat -> X -> R) (hm : forall k, IsMeasurableMap (f k)) (hi : IndependentRVSeq P f)
-    (beta : R)
-    (hint1 : forall k, IsIntegrable (pmeasure P) (f k))
-    (hint2 : forall k, IsIntegrable (pmeasure P) (fun x => f k x * f k x))
-    (hint3 : forall k, IsIntegrable (pmeasure P) (fun x => Rabs (f k x) * (f k x * f k x)))
-    (hmean : forall k, expectation P (f k) = 0)
-    (hvar : forall k, expectation P (fun x => f k x * f k x) = 1)
-    (hbeta : forall k, expectation P (fun x => Rabs (f k x) * (f k x * f k x)) ≤ beta).
-
-  Global Instance measurable_normalized (n : nat) : IsMeasurableMap (normalized_sum f n).
+  Global Instance measurable_normalized `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (f : nat -> X -> R)
+      (hm : forall k, IsMeasurableMap (f k)) (n : nat) : IsMeasurableMap (normalized_sum f n).
   Proof.
     pose proof (measurable_sum_range f hm n).
     exact (measurable_real_mult _ (fun _ => / sqrt (INR n))).
   Qed.
 
   (** [E |Xₖ| ≤ 1], from [|y| ≤ (1 + y²) / 2]. *)
-  Lemma abs_moment_le (k : nat) : expectation P (fun x => Rabs (f k x)) ≤ 1.
+  Lemma abs_moment_le `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (P : (X -> HProp) -> R)
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (f : nat -> X -> R)
+      (hint1 : forall k, IsIntegrable (pmeasure P) (f k))
+      (hint2 : forall k, IsIntegrable (pmeasure P) (fun x => f k x * f k x))
+      (hvar : forall k, expectation P (fun x => f k x * f k x) = 1)
+      (k : nat) : expectation P (fun x => Rabs (f k x)) ≤ 1.
   Proof.
     assert (pt : forall y : R, Rabs y ≤ / 2 + / 2 * (y * y)).
     { intro y. assert (e : Rabs y * Rabs y = y * y).
@@ -105,7 +98,17 @@ Section SteinStep.
   (** The row step of SteinRow for [y ↦ g (y / √n)], whose derivatives
       are [g' (y / √n) / √n] and [g'' (y / √n) / n]: each term is within
       [|g''| (β / 2 + 1) / n] of [E g' (W) / √n]. *)
-  Theorem stein_step (g g1 g2 : R -> R) (B0 B1 B2 : R)
+  Theorem stein_step `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{HasTrChoice0 : !HasTrChoice 0 nat} {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X}
+      (P : (X -> HProp) -> R) `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (f : nat -> X -> R)
+      (hm : forall k, IsMeasurableMap (f k)) (hi : IndependentRVSeq P f) (beta : R)
+      (hint1 : forall k, IsIntegrable (pmeasure P) (f k))
+      (hint2 : forall k, IsIntegrable (pmeasure P) (fun x => f k x * f k x))
+      (hint3 : forall k, IsIntegrable (pmeasure P) (fun x => Rabs (f k x) * (f k x * f k x)))
+      (hmean : forall k, expectation P (f k) = 0)
+      (hvar : forall k, expectation P (fun x => f k x * f k x) = 1)
+      (hbeta : forall k, expectation P (fun x => Rabs (f k x) * (f k x * f k x)) ≤ beta)
+      (g g1 g2 : R -> R) (B0 B1 B2 : R)
     (hd0 : forall w, derivable_pt_lim g w (g1 w)) (hd1 : forall w, derivable_pt_lim g1 w (g2 w))
     (b0 : forall w, Rabs (g w) ≤ B0) (b1 : forall w, Rabs (g1 w) ≤ B1)
     (b2 : forall w, Rabs (g2 w) ≤ B2) (n : nat) (hn : (0 < n)%nat)
@@ -162,7 +165,7 @@ Section SteinStep.
         pose proof (Rmult_le_compat_l _ _ _ (Rmult_le_pos _ _ (Rmult_le_pos _ _ sp
                       (Rmult_le_pos _ _ sp B2p)) (Rlt_le_incl _ _ (Rinv_pos _ Rlt_0_2))) (hbeta i)).
         pose proof (Rmult_le_compat_l _ _ _ (Rmult_le_pos _ _ sp (Rmult_le_pos _ _ sp B2p))
-                      (abs_moment_le i)).
+                      (abs_moment_le P f hint1 hint2 hvar i)).
         assert (e : K = / s * (/ s * B2) / 2 * beta + 1 * (/ s * (/ s * B2) * 1))
           by (unfold K; cfield_paths; constructor; apply Rlt_neq; first [exact hs | exact Rlt_0_2]).
         rewrite e. linarith. }
@@ -173,7 +176,7 @@ Section SteinStep.
     { rewrite (path_forall _ (fun _ => 1) hvar), sum_range_const, ss, INR_of_nat. cring_paths. }
     pose proof (fun w => derivable_continuous_pt _ w _ (hd0 w)) as cg.
     pose proof (fun w => derivable_continuous_pt _ w _ (hd1 w)) as cg1.
-    pose proof (measurable_normalized n).
+    pose proof (measurable_normalized f hm n).
     pose proof (measurable_real_continuous (normalized_sum f n) g1
                   (IsContinuous0 := iscontinuous_of_pt g1 cg1)).
     pose proof (integrable_bounded P _ B1 (fun x => b1 (normalized_sum f n x))).
@@ -221,13 +224,13 @@ End SteinStep.
 (** * 3. Examples *)
 
 (** With one variable, the normalised sum is that variable over [√1]. *)
-Example normalized_sum_one {X : Type} (f : nat -> X -> R) (x : X)
+Example normalized_sum_one `{lem : ExcludedMiddle} `{ua : Univalence}
+    {X : Type} (f : nat -> X -> R) (x : X)
   : normalized_sum f 1 x = (0 + f 0%nat x) / sqrt (INR 1)
   := idpath.
 
 (** With two variables, their sum over [√2]. *)
-Example normalized_sum_two {X : Type} (f : nat -> X -> R) (x : X)
+Example normalized_sum_two `{lem : ExcludedMiddle} `{ua : Univalence}
+    {X : Type} (f : nat -> X -> R) (x : X)
   : normalized_sum f 2 x = (0 + f 0%nat x + f 1%nat x) / sqrt (INR 2)
   := idpath.
-
-End Classical.

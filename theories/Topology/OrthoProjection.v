@@ -51,11 +51,6 @@ From Quince.Topology Require Import Space Metric Compact InnerNorm Hilbert Paral
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The orthogonal complement *)
 
 Section Complement.
@@ -63,14 +58,15 @@ Section Complement.
   Context `{Funext} {V : Type} `{Plus V, Zero V, Neg V, Scalar R V} (ip : V -> V -> R)
     `{!IsInnerProduct V ip}.
 
-  Definition orthogonal_complement (M : V -> HProp) : V -> HProp
+  Definition orthogonal_complement `{ua : Univalence} (M : V -> HProp) : V -> HProp
     := fun v => Build_HProp (forall z : V, M z -> ip v z = 0).
 
-  Example orthogonal_complement_at (M : V -> HProp) (v : V)
+  Example orthogonal_complement_at `{ua : Univalence} (M : V -> HProp) (v : V)
     : orthogonal_complement M v = Build_HProp (forall z : V, M z -> ip v z = 0)
     := idpath.
 
-  Global Instance issubmodule_orthogonal_complement (M : V -> HProp)
+  Global Instance issubmodule_orthogonal_complement `{lem : ExcludedMiddle} `{ua : Univalence}
+      (M : V -> HProp)
     : IsSubmodule (R := R) (orthogonal_complement M).
   Proof.
     refine (issubmodule_criterion (R := R) _ _ _ _).
@@ -86,7 +82,7 @@ Section Complement.
       A point [y] of [M] is nearest to [x] exactly when [x - y] is
       orthogonal to [M]. *)
 
-  Theorem nearest_subspace_iff (x y : V)
+  Theorem nearest_subspace_iff `{lem : ExcludedMiddle} `{ua : Univalence} (x y : V)
     : IsNearest ip M x y <-> prod (M y) (orthogonal_complement M (x - y)).
   Proof.
     split.
@@ -105,7 +101,8 @@ Section Complement.
 
   (** * 3. Orthogonal decompositions are unique *)
 
-  Theorem orthogonal_decomposition_unique (a b a' b' : V) (ma : M a) (ma' : M a')
+  Theorem orthogonal_decomposition_unique `{lem : ExcludedMiddle} `{ua : Univalence}
+      (a b a' b' : V) (ma : M a) (ma' : M a')
     (pb : orthogonal_complement M b) (pb' : orthogonal_complement M b') (e : a + b = a' + b')
     : prod (a = a') (b = b').
   Proof.
@@ -127,56 +124,91 @@ End Complement.
 
 Section Projection.
 
-  Context `{Funext} `{HasTrChoice 0 nat} {V : Type}
-    `{Plus V, Zero V, Neg V, Scalar R V} (ip : V -> V -> R) `{!IsHilbert V ip}.
+  #[local] Instance open_V' `{lem : ExcludedMiddle} `{ua : Univalence}
+      {V : Type} `{H0 : !Plus V} {H2 : Neg V} (ip : V -> V -> R)
+      : Open V := open_metric (inner_dist ip).
 
-  #[local] Instance open_V' : Open V := open_metric (inner_dist ip).
-
-  Context (M : V -> HProp) `{!IsSubmodule (R := R) M} (kM : closed M).
-
-  Definition ortho_proj (x : V) : V
+  Definition ortho_proj `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} `{HasTrChoice0 : HasTrChoice 0 nat} {V : Type} `{H0 : Plus V} `{H1 : Zero V}
+      `{H2 : Neg V} `{H3 : Scalar R V} (ip : V -> V -> R) `{IsHilbert0 : !IsHilbert V ip}
+      (M : V -> HProp) `{IsSubmodule0 : !IsSubmodule (R := R) M} (kM : closed M) (x : V) : V
     := (nearest_point ip M (submodule_convex R M) kM (tr ((0 : V); subgroup_unit M)) x).1.
 
-  Lemma ortho_proj_nearest (x : V) : IsNearest ip M x (ortho_proj x).
+  Lemma ortho_proj_nearest `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} `{HasTrChoice0 : HasTrChoice 0 nat} {V : Type} `{H0 : Plus V} `{H1 : Zero V}
+      `{H2 : Neg V} `{H3 : Scalar R V} (ip : V -> V -> R) `{IsHilbert0 : !IsHilbert V ip}
+      (M : V -> HProp) `{IsSubmodule0 : !IsSubmodule (R := R) M} (kM : closed M)
+      (x : V) : IsNearest ip M x (ortho_proj ip M kM x).
   Proof. exact (nearest_point ip M (submodule_convex R M) kM (tr ((0 : V); subgroup_unit M)) x).2. Qed.
 
-  Lemma ortho_proj_mem (x : V) : M (ortho_proj x).
-  Proof. exact (fst (ortho_proj_nearest x)). Qed.
+  Lemma ortho_proj_mem `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} `{HasTrChoice0 : HasTrChoice 0 nat} {V : Type} `{H0 : Plus V} `{H1 : Zero V}
+      `{H2 : Neg V} `{H3 : Scalar R V} (ip : V -> V -> R) `{IsHilbert0 : !IsHilbert V ip}
+      (M : V -> HProp) `{IsSubmodule0 : !IsSubmodule (R := R) M} (kM : closed M)
+      (x : V) : M (ortho_proj ip M kM x).
+  Proof. exact (fst (ortho_proj_nearest ip M kM x)). Qed.
 
-  Lemma ortho_proj_perp (x : V) : orthogonal_complement ip M (x - ortho_proj x).
-  Proof. exact (snd (fst (nearest_subspace_iff ip M x _) (ortho_proj_nearest x))). Qed.
+  Lemma ortho_proj_perp `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} `{HasTrChoice0 : HasTrChoice 0 nat} {V : Type} `{H0 : Plus V} `{H1 : Zero V}
+      `{H2 : Neg V} `{H3 : Scalar R V} (ip : V -> V -> R) `{IsHilbert0 : !IsHilbert V ip}
+      (M : V -> HProp) `{IsSubmodule0 : !IsSubmodule (R := R) M} (kM : closed M)
+      (x : V) : orthogonal_complement ip M (x - (ortho_proj ip M kM) x).
+  Proof. exact (snd (fst (nearest_subspace_iff ip M x _) (ortho_proj_nearest ip M kM x))). Qed.
 
   (** [ortho_proj x] is the one point [y] of [M] with [x - y] orthogonal to [M]. *)
-  Lemma ortho_proj_unique (x y : V) (my : M y) (p : orthogonal_complement ip M (x - y))
-    : ortho_proj x = y.
+  Lemma ortho_proj_unique `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} `{HasTrChoice0 : HasTrChoice 0 nat} {V : Type} `{H0 : Plus V} `{H1 : Zero V}
+      `{H2 : Neg V} `{H3 : Scalar R V} (ip : V -> V -> R) `{IsHilbert0 : !IsHilbert V ip}
+      (M : V -> HProp) `{IsSubmodule0 : !IsSubmodule (R := R) M} (kM : closed M)
+      (x y : V) (my : M y) (p : orthogonal_complement ip M (x - y))
+    : ortho_proj ip M kM x = y.
   Proof.
-    exact (nearest_unique ip M (submodule_convex R M) x _ _ (ortho_proj_nearest x)
+    exact (nearest_unique ip M (submodule_convex R M) x _ _ (ortho_proj_nearest ip M kM x)
              (snd (nearest_subspace_iff ip M x y) (my, p))).
   Qed.
 
-  Theorem orthogonal_decomposition (x : V)
-    : prod (prod (M (ortho_proj x)) (orthogonal_complement ip M (x - ortho_proj x)))
-        (ortho_proj x + (x - ortho_proj x) = x).
-  Proof. exact ((ortho_proj_mem x, ortho_proj_perp x), abgroup_op_inv_cancel (op := plus) _ x). Qed.
+  Theorem orthogonal_decomposition `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} `{HasTrChoice0 : HasTrChoice 0 nat} {V : Type} `{H0 : Plus V} `{H1 : Zero V}
+      `{H2 : Neg V} `{H3 : Scalar R V} (ip : V -> V -> R) `{IsHilbert0 : !IsHilbert V ip}
+      (M : V -> HProp) `{IsSubmodule0 : !IsSubmodule (R := R) M} (kM : closed M) (x : V)
+    : prod (prod (M (ortho_proj ip M kM x)) (orthogonal_complement ip M (x - (ortho_proj ip M kM) x)))
+        (ortho_proj ip M kM x + (x - (ortho_proj ip M kM) x) = x).
+  Proof. exact ((ortho_proj_mem ip M kM x, (ortho_proj_perp ip M kM) x), abgroup_op_inv_cancel (op := plus) _ x). Qed.
 
-  Lemma ortho_proj_of_mem (x : V) (mx : M x) : ortho_proj x = x.
+  Lemma ortho_proj_of_mem `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} `{HasTrChoice0 : HasTrChoice 0 nat} {V : Type} `{H0 : Plus V} `{H1 : Zero V}
+      `{H2 : Neg V} `{H3 : Scalar R V} (ip : V -> V -> R) `{IsHilbert0 : !IsHilbert V ip}
+      (M : V -> HProp) `{IsSubmodule0 : !IsSubmodule (R := R) M} (kM : closed M)
+      (x : V) (mx : M x) : ortho_proj ip M kM x = x.
   Proof.
-    refine (ortho_proj_unique x x mx (fun z _ => _)).
+    refine (ortho_proj_unique ip M kM x x mx (fun z _ => _)).
     rewrite (group_inv_r (op := plus) x). exact (inner_zero_l ip z).
   Qed.
 
-  Example ortho_proj_zero : ortho_proj 0 = 0 := ortho_proj_of_mem 0 (subgroup_unit M).
+  Example ortho_proj_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} `{HasTrChoice0 : HasTrChoice 0 nat} {V : Type} `{H0 : Plus V} `{H1 : Zero V}
+      `{H2 : Neg V} `{H3 : Scalar R V} (ip : V -> V -> R) `{IsHilbert0 : !IsHilbert V ip}
+      (M : V -> HProp) `{IsSubmodule0 : !IsSubmodule (R := R) M} (kM : closed M)
+      : ortho_proj ip M kM 0 = 0 := ortho_proj_of_mem ip M kM 0 (subgroup_unit M).
 
-  Lemma ortho_proj_idem (x : V) : ortho_proj (ortho_proj x) = ortho_proj x.
-  Proof. exact (ortho_proj_of_mem _ (ortho_proj_mem x)). Qed.
+  Lemma ortho_proj_idem `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} `{HasTrChoice0 : HasTrChoice 0 nat} {V : Type} `{H0 : Plus V} `{H1 : Zero V}
+      `{H2 : Neg V} `{H3 : Scalar R V} (ip : V -> V -> R) `{IsHilbert0 : !IsHilbert V ip}
+      (M : V -> HProp) `{IsSubmodule0 : !IsSubmodule (R := R) M} (kM : closed M)
+      (x : V) : ortho_proj ip M kM (ortho_proj ip M kM x) = (ortho_proj ip M kM) x.
+  Proof. exact (ortho_proj_of_mem ip M kM _ (ortho_proj_mem ip M kM x)). Qed.
 
   (** * 5. Linearity *)
 
-  Theorem ortho_proj_plus (x x' : V) : ortho_proj (x + x') = ortho_proj x + ortho_proj x'.
+  Theorem ortho_proj_plus `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} `{HasTrChoice0 : HasTrChoice 0 nat} {V : Type} `{H0 : Plus V} `{H1 : Zero V}
+      `{H2 : Neg V} `{H3 : Scalar R V} (ip : V -> V -> R) `{IsHilbert0 : !IsHilbert V ip}
+      (M : V -> HProp) `{IsSubmodule0 : !IsSubmodule (R := R) M} (kM : closed M)
+      (x x' : V) : ortho_proj ip M kM (x + x') = (ortho_proj ip M kM) x + (ortho_proj ip M kM) x'.
   Proof.
-    refine (ortho_proj_unique _ _ (subgroup_op M _ _ (ortho_proj_mem x) (ortho_proj_mem x'))
+    refine (ortho_proj_unique ip M kM _ _ (subgroup_op M _ _ (ortho_proj_mem ip M kM x) (ortho_proj_mem ip M kM x'))
               (fun z mz => _)).
-    pose proof (ortho_proj_perp x z mz) as e. pose proof (ortho_proj_perp x' z mz) as e'.
+    pose proof (ortho_proj_perp ip M kM x z mz) as e. pose proof (ortho_proj_perp ip M kM x' z mz) as e'.
     inner_expand ip. inner_expand ip.
     rewrite (inner_plus_l ip), (inner_neg_l ip) in e, e'.
     pose proof (Rle_of_eq _ _ e). pose proof (Rle_of_eq _ _ e^).
@@ -184,37 +216,46 @@ Section Projection.
     apply Rle_antisym; linarith.
   Qed.
 
-  Theorem ortho_proj_scalar (c : R) (x : V) : ortho_proj (scalar c x) = scalar c (ortho_proj x).
+  Theorem ortho_proj_scalar `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} `{HasTrChoice0 : HasTrChoice 0 nat} {V : Type} `{H0 : Plus V} `{H1 : Zero V}
+      `{H2 : Neg V} `{H3 : Scalar R V} (ip : V -> V -> R) `{IsHilbert0 : !IsHilbert V ip}
+      (M : V -> HProp) `{IsSubmodule0 : !IsSubmodule (R := R) M} (kM : closed M)
+      (c : R) (x : V) : ortho_proj ip M kM (scalar c x) = scalar c (ortho_proj ip M kM x).
   Proof.
-    refine (ortho_proj_unique _ _ (submodule_scalar (R := R) M c _ (ortho_proj_mem x)) (fun z mz => _)).
-    pose proof (ortho_proj_perp x z mz) as e.
+    refine (ortho_proj_unique ip M kM _ _ (submodule_scalar (R := R) M c _ (ortho_proj_mem ip M kM x)) (fun z mz => _)).
+    pose proof (ortho_proj_perp ip M kM x z mz) as e.
     inner_expand ip. rewrite (inner_plus_l ip), (inner_neg_l ip) in e.
-    refine ((_ : _ = c * (ip x z - ip (ortho_proj x) z)) @ _).
+    refine ((_ : _ = c * (ip x z - ip (ortho_proj ip M kM x) z)) @ _).
     - cring_paths.
     - rewrite e. cring_paths.
   Qed.
 
   (** * 6. Pythagoras *)
 
-  Theorem ortho_proj_pythagoras (x : V)
-    : ip x x = ip (ortho_proj x) (ortho_proj x) + ip (x - ortho_proj x) (x - ortho_proj x).
+  Theorem ortho_proj_pythagoras `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} `{HasTrChoice0 : HasTrChoice 0 nat} {V : Type} `{H0 : Plus V} `{H1 : Zero V}
+      `{H2 : Neg V} `{H3 : Scalar R V} (ip : V -> V -> R) `{IsHilbert0 : !IsHilbert V ip}
+      (M : V -> HProp) `{IsSubmodule0 : !IsSubmodule (R := R) M} (kM : closed M) (x : V)
+    : ip x x = ip (ortho_proj ip M kM x) (ortho_proj ip M kM x) + ip (x - (ortho_proj ip M kM) x) (x - (ortho_proj ip M kM) x).
   Proof.
-    pose proof (ortho_proj_perp x _ (ortho_proj_mem x)) as e.
+    pose proof (ortho_proj_perp ip M kM x _ (ortho_proj_mem ip M kM x)) as e.
     rewrite (inner_plus_l ip), (inner_neg_l ip) in e.
-    rewrite (inner_minus_self ip x), (inner_sym ip x (ortho_proj x)) in *.
+    rewrite (inner_minus_self ip x), (inner_sym ip x (ortho_proj ip M kM x)) in *.
     pose proof (Rle_of_eq _ _ e). pose proof (Rle_of_eq _ _ e^).
     apply Rle_antisym; linarith.
   Qed.
 
-  Corollary ortho_proj_norm_le (x : V) : inner_norm ip (ortho_proj x) ≤ inner_norm ip x.
+  Corollary ortho_proj_norm_le `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} `{HasTrChoice0 : HasTrChoice 0 nat} {V : Type} `{H0 : Plus V} `{H1 : Zero V}
+      `{H2 : Neg V} `{H3 : Scalar R V} (ip : V -> V -> R) `{IsHilbert0 : !IsHilbert V ip}
+      (M : V -> HProp) `{IsSubmodule0 : !IsSubmodule (R := R) M} (kM : closed M)
+      (x : V) : inner_norm ip (ortho_proj ip M kM x) ≤ inner_norm ip x.
   Proof.
     apply le_of_square_le; [exact (inner_norm_nonneg ip x) |].
     rewrite !(inner_norm_square ip).
-    pose proof (Rle_of_eq _ _ (ortho_proj_pythagoras x)^).
-    pose proof (inner_self_nonneg ip (x - ortho_proj x)).
+    pose proof (Rle_of_eq _ _ (ortho_proj_pythagoras ip M kM x)^).
+    pose proof (inner_self_nonneg ip (x - (ortho_proj ip M kM) x)).
     linarith.
   Qed.
 
 End Projection.
-
-End Classical.

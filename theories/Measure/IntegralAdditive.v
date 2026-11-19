@@ -36,47 +36,50 @@ From Quince.Measure Require Import ExtendedArith SigmaAlgebra MeasurableMap Exte
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_ennreal.
 
 Section Additive.
 
-  Context {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
-    (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu}.
-
   (** * 1. Additivity *)
 
-  Lemma lintegral_ext (f g : X -> ennreal) (h : forall x, f x = g x)
+  Lemma lintegral_ext `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} (mu : (X -> HProp) -> ennreal)
+      (f g : X -> ennreal) (h : forall x, f x = g x)
     : lintegral mu f = lintegral mu g.
   Proof. exact (ap (lintegral mu) (path_forall _ _ h)). Qed.
 
-  Lemma lintegral_simple_plus (g h : X -> R) `{!IsSimple g} `{!IsSimple h}
+  Lemma lintegral_simple_plus `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (mu : (X -> HProp) -> ennreal) `{IsMeasure0 : !IsMeasure mu}
+      (g h : X -> R) `{!IsSimple g} `{!IsSimple h}
     : lintegral mu (fun x => of_real (g x) + of_real (h x))
       = lintegral mu (fun x => of_real (g x)) + lintegral mu (fun x => of_real (h x)).
   Proof.
     pose proof (simple_srep g) as rg. pose proof (simple_srep h) as rh.
     strip_truncations. destruct rg as [l [ml el]], rh as [l' [ml' el']].
-    rewrite <- (lintegral_ext _ _ el), <- (lintegral_ext _ _ el').
-    rewrite <- (lintegral_ext (srep_value (l ++ l')) _
+    rewrite <- (lintegral_ext mu _ _ el), <- (lintegral_ext mu _ _ el').
+    rewrite <- (lintegral_ext mu (srep_value (l ++ l')) _
                   (fun x => srep_value_app l l' x @ ap011 plus (el x) (el' x))).
     rewrite (lintegral_srep mu _ (srep_measurable_app l l' ml ml')), (lintegral_srep mu _ ml),
       (lintegral_srep mu _ ml').
     exact (srep_integral_app mu l l').
   Qed.
 
-  Lemma lintegral_approx (f : X -> ennreal) `{!IsMeasurableMap f}
+  Lemma lintegral_approx `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (mu : (X -> HProp) -> ennreal) `{IsMeasure0 : !IsMeasure mu}
+      (f : X -> ennreal) `{!IsMeasurableMap f}
     : lintegral mu f = sup_seq (fun n => lintegral mu (fun x => of_real (approx (f x) n))).
   Proof.
     rewrite <- (lintegral_sup_seq mu (fun n x => of_real (approx (f x) n)) (fun n => _)
                   (fun n x => approx_succ_e (f x) n)).
-    apply lintegral_ext. intros x. exact (sup_seq_approx (f x))^.
+    apply (lintegral_ext mu). intros x. exact (sup_seq_approx (f x))^.
   Qed.
 
-  Theorem lintegral_plus (f g : X -> ennreal) `{!IsMeasurableMap f} `{!IsMeasurableMap g}
+  Theorem lintegral_plus `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (mu : (X -> HProp) -> ennreal) `{IsMeasure0 : !IsMeasure mu}
+      (f g : X -> ennreal) `{!IsMeasurableMap f} `{!IsMeasurableMap g}
     : lintegral mu (fun x => f x + g x) = lintegral mu f + lintegral mu g.
   Proof.
     pose (u := fun n x => of_real (approx (f x) n) + of_real (approx (g x) n)).
@@ -84,13 +87,13 @@ Section Additive.
     { intros x. unfold u.
       rewrite (sup_seq_plus _ _ (approx_succ_e (f x)) (approx_succ_e (g x))).
       exact (ap011 plus (sup_seq_approx (f x)) (sup_seq_approx (g x)))^. }
-    rewrite (lintegral_ext _ _ e).
+    rewrite (lintegral_ext mu _ _ e).
     rewrite (lintegral_sup_seq mu u (fun n => measurable_ennreal_plus _ _)
                (fun n x => ennreal_plus_le_compat _ _ _ _ (approx_succ_e (f x) n)
                              (approx_succ_e (g x) n))).
-    unfold u. rewrite (lintegral_approx f), (lintegral_approx g).
+    unfold u. rewrite (lintegral_approx mu f), (lintegral_approx mu g).
     rewrite <- sup_seq_plus.
-    - apply ap. apply path_forall. intros n. exact (lintegral_simple_plus _ _).
+    - apply ap. apply path_forall. intros n. exact (lintegral_simple_plus mu _ _).
     - intros n. apply lintegral_mono. intros x. exact (approx_succ_e (f x) n).
     - intros n. apply lintegral_mono. intros x. exact (approx_succ_e (g x) n).
   Qed.
@@ -99,10 +102,12 @@ Section Additive.
 
   (** [inf_e s ≤ t], for [t] finite, holds exactly when some [s k] lies
       below each [t + 1 / (m + 1)]. *)
-  Lemma inv_succ_nonneg (t : nonneg_real) (m : nat) : 0 ≤ t.1 + / INR (S m).
+  Lemma inv_succ_nonneg `{lem : ExcludedMiddle} `{ua : Univalence}
+      (t : nonneg_real) (m : nat) : 0 ≤ t.1 + / INR (S m).
   Proof. pose proof (Rinv_pos _ (INR_S_pos m)). pose proof (t.2 : 0 ≤ t.1). linarith. Qed.
 
-  Lemma inf_e_le_of_below (s : nat -> ennreal) (t : nonneg_real)
+  Lemma inf_e_le_of_below `{lem : ExcludedMiddle} `{ua : Univalence}
+      (s : nat -> ennreal) (t : nonneg_real)
     (a : forall m, merely {k : nat & ~ (of_real (t.1 + / INR (S m)) ≤ s k)})
     : inf_e s ≤ inl t.
   Proof.
@@ -117,7 +122,8 @@ Section Additive.
     change (/ INR (S m) < z.1 - t.1) in hm. apply Empty_rec. linarith.
   Qed.
 
-  Lemma below_of_inf_e_le (s : nat -> ennreal) (t : nonneg_real) (le : inf_e s ≤ inl t) (m : nat)
+  Lemma below_of_inf_e_le `{lem : ExcludedMiddle} `{ua : Univalence}
+      (s : nat -> ennreal) (t : nonneg_real) (le : inf_e s ≤ inl t) (m : nat)
     : merely {k : nat & ~ (of_real (t.1 + / INR (S m)) ≤ s k)}.
   Proof.
     destruct (LEM (merely {k : nat & ~ (of_real (t.1 + / INR (S m)) ≤ s k)}) _) as [y | ny];
@@ -130,7 +136,9 @@ Section Additive.
     pose proof (Rinv_pos _ (INR_S_pos m)). linarith.
   Qed.
 
-  Theorem measurable_inf_e (u : nat -> X -> ennreal) (hu : forall n, IsMeasurableMap (u n))
+  Theorem measurable_inf_e `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (u : nat -> X -> ennreal) (hu : forall n, IsMeasurableMap (u n))
     : IsMeasurableMap (fun x => inf_e (fun n => u n x)).
   Proof.
     apply measurable_ennreal_of_le. intros t.
@@ -144,7 +152,10 @@ Section Additive.
 
   (** * 3. Fatou's lemma *)
 
-  Theorem fatou (u : nat -> X -> ennreal) (hu : forall n, IsMeasurableMap (u n))
+  Theorem fatou `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (mu : (X -> HProp) -> ennreal) `{IsMeasure0 : !IsMeasure mu}
+      (u : nat -> X -> ennreal) (hu : forall n, IsMeasurableMap (u n))
     : lintegral mu (fun x => liminf_e (fun n => u n x))
       ≤ liminf_e (fun n => lintegral mu (u n)).
   Proof.
@@ -162,5 +173,3 @@ Section Additive.
   Qed.
 
 End Additive.
-
-End Classical.

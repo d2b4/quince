@@ -39,11 +39,6 @@ From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation Ma
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance measurable_seq.
 
@@ -51,36 +46,41 @@ Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 Section McDiarmid.
 
-  Context `{HasTrChoice 0 nat} {X : Type} `{IsSigmaAlgebra X}
-    (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}
-    {Z : Type} `{IsSigmaAlgebra Z}
-    (f : nat -> X -> Z) (hm : forall k, IsMeasurableMap (f k)) (hi : IndependentSeq P f) (z0 : Z)
-    (n : nat) (c : nat -> R) (g : (nat -> Z) -> R)
-    (mg : IsMeasurableMap g)
-    (gn : forall y y', (forall j, (j < n)%nat -> y j = y' j) -> g y = g y')
-    (gc : forall i y y', (forall j, j <> i -> y j = y' j) -> Rabs (g y - g y') ≤ c i).
-
   (** The deviation of [g] at the sample from its mean. *)
-  Definition deviation (x : X) : R := g (sample f x) - expectation P (fun w => g (sample f w)).
+  Definition deviation `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Measurable X} (P : (X -> HProp) -> R) {Z : Type} (f : nat -> X -> Z)
+      (g : (nat -> Z) -> R) (x : X) : R := g (sample f x) - expectation P (fun w => g (sample f w)).
 
-  Example deviation_sample (x : X)
-    : deviation x = g (fun k => f k x) - expectation P (fun w => g (fun k => f k w)) := idpath.
+  Example deviation_sample `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Measurable X} (P : (X -> HProp) -> R) {Z : Type} (f : nat -> X -> Z)
+      (g : (nat -> Z) -> R) (x : X)
+    : deviation P f g x = g (fun k => f k x) - expectation P (fun w => g (fun k => f k w)) := idpath.
 
-  Lemma doob_deviation (x : X) : doob P f g n x - doob P f g 0 x = deviation x.
+  Lemma doob_deviation `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (P : (X -> HProp) -> R)
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} {Z : Type} (f : nat -> X -> Z) (n : nat)
+      (g : (nat -> Z) -> R) (gn : forall y y', (forall j, (j < n)%nat -> y j = y' j) -> g y = g y')
+      (x : X) : doob P f g n x - doob P f g 0 x = (deviation P f g) x.
   Proof. unfold deviation. rewrite (doob_end P f n g gn x), (doob_zero P f g x). reflexivity. Qed.
 
-  Theorem mcdiarmid_azuma (hc : forall k, 0 < c k) (hw : 0 < sum_range (fun k => c k * c k) n)
+  Theorem mcdiarmid_azuma `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{HasTrChoice0 : !HasTrChoice 0 nat} {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X}
+      (P : (X -> HProp) -> R) `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} {Z : Type}
+      {H1 : Measurable Z} `{H2 : !IsSigmaAlgebra Z} (f : nat -> X -> Z)
+      (hm : forall k, IsMeasurableMap (f k)) (hi : IndependentSeq P f) (z0 : Z) (n : nat)
+      (c : nat -> R) (g : (nat -> Z) -> R) (mg : IsMeasurableMap g)
+      (gn : forall y y', (forall j, (j < n)%nat -> y j = y' j) -> g y = g y')
+      (gc : forall i y y', (forall j, j <> i -> y j = y' j) -> Rabs (g y - g y') ≤ c i)
+      (hc : forall k, 0 < c k) (hw : 0 < sum_range (fun k => c k * c k) n)
     (t : R) (ht : 0 ≤ t)
-    : P (ge_event deviation t) ≤ exp (- (t * t) / (2 * sum_range (fun k => c k * c k) n)).
+    : P (ge_event (deviation P f g) t) ≤ exp (- (t * t) / (2 * sum_range (fun k => c k * c k) n)).
   Proof.
     pose proof (azuma P (fun k => measurable_generated (select_event f (fun _ => true) k))
                   (doob P f g) (IsFiltration0 := isfiltration_doob f hm)
                   (IsMartingale0 := ismartingale_doob P f hm hi z0 n c g mg gn gc)
                   c hc (doob_increment P f hm z0 n c g mg gn gc) n hw t ht) as q.
     refine (transport (fun h => P (ge_event h t) ≤ _) _ q).
-    exact (path_forall _ _ doob_deviation).
+    exact (path_forall _ _ (doob_deviation P f n g gn)).
   Qed.
 
 End McDiarmid.
-
-End Classical.

@@ -30,11 +30,6 @@ From Quince.Measure Require Import SigmaAlgebra Borel ExtendedReal Measure Lebes
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 
@@ -42,12 +37,12 @@ Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 Section Simple.
 
-  Context {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
-    (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu}.
-
   (** The complex function with parts [u] and [v], within [ε] of [f] once each part is
       within the radius of [clp_norm_lt_of_parts] of [f]'s. *)
-  Lemma clp_near_of_parts (p : R) (hp : 0 < p) (eps : R) (he : 0 < eps) (f : X -> C)
+  Lemma clp_near_of_parts `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (mu : (X -> HProp) -> ennreal) `{IsMeasure0 : !IsMeasure mu}
+      (p : R) (hp : 0 < p) (eps : R) (he : 0 < eps) (f : X -> C)
     (u v : X -> R) `{!IsLp mu p (fun x => Re (f x) - u x)} `{!IsLp mu p (fun x => Im (f x) - v x)}
     (hu : lp_norm mu p (fun x => Re (f x) - u x) < clp_parts_radius p eps)
     (hv : lp_norm mu p (fun x => Im (f x) - v x) < clp_parts_radius p eps)
@@ -58,7 +53,10 @@ Section Simple.
     exact (c, clp_norm_lt_of_parts mu p hp eps he _ hu hv).
   Qed.
 
-  Theorem simple_dense_clp (p : R) (hp : 0 < p) (f : X -> C) `{!IsCLp mu p f}
+  Theorem simple_dense_clp `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (mu : (X -> HProp) -> ennreal) `{IsMeasure0 : !IsMeasure mu}
+      (p : R) (hp : 0 < p) (f : X -> C) `{!IsCLp mu p f}
     (eps : R) (he : 0 < eps)
     : merely {s1 : X -> R & {t1 : X -> R & {s2 : X -> R & {t2 : X -> R &
         (IsSimple s1 * IsSimple t1 * IsSimple s2 * IsSimple t2
@@ -77,7 +75,7 @@ Section Simple.
     pose proof (islp_plus_pos mu p hp s2 (fun x => - t2 x)).
     pose proof (islp_plus_pos mu p hp (fun x => Re (f x)) (fun x => - (s1 x - t1 x))).
     pose proof (islp_plus_pos mu p hp (fun x => Im (f x)) (fun x => - (s2 x - t2 x))).
-    destruct (clp_near_of_parts p hp eps he f _ _ n1 n2) as [c n].
+    destruct (clp_near_of_parts mu p hp eps he f _ _ n1 n2) as [c n].
     exact (ss1, st1, ss2, st2, ls1, lt1, ls2, lt2, c, n).
   Qed.
 
@@ -89,7 +87,8 @@ Section Continuous.
 
   Context `{HasTrChoice 0 nat}.
 
-  Theorem continuous_dense_clp (p : R) (hp : 0 < p) (f : R -> C) `{!IsCLp lebesgue p f}
+  Theorem continuous_dense_clp `{lem : ExcludedMiddle} `{ua : Univalence}
+      (p : R) (hp : 0 < p) (f : R -> C) `{!IsCLp lebesgue p f}
     (eps : R) (he : 0 < eps)
     : merely {g : R -> C &
         ((forall x, continuity_pt (fun y => Re (g y)) x)
@@ -113,5 +112,3 @@ Section Continuous.
   Qed.
 
 End Continuous.
-
-End Classical.

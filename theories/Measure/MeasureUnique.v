@@ -42,26 +42,24 @@ From Quince.Measure Require Import SigmaAlgebra SigmaGenerated FiniteMeasure Mea
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section Unique.
-
-  Context {X : Type} `{IsSigmaAlgebra X}
-    (mu nu : (X -> HProp) -> R) `{!IsFiniteMeasure mu} `{!IsFiniteMeasure nu}.
 
   (** * 1. The subsets on which two measures agree *)
 
-  Definition measure_agree (U : X -> HProp) : Type := is_measurable U * (mu U = nu U).
+  Definition measure_agree
+      {X : Type} {H : Measurable X} (mu nu : (X -> HProp) -> R)
+      (U : X -> HProp) : Type := is_measurable U * (mu U = nu U).
 
-  Example measure_agree_at (U : X -> HProp)
-    : measure_agree U = (is_measurable U * (mu U = nu U))%type := idpath.
+  Example measure_agree_at
+      {X : Type} {H : Measurable X} (mu nu : (X -> HProp) -> R) (U : X -> HProp)
+    : measure_agree mu nu U = (is_measurable U * (mu U = nu U))%type := idpath.
 
-  Lemma measure_agree_complement (U V : X -> HProp) (htop : mu ⊤ = nu ⊤)
-    (aU : measure_agree U) (c : forall x, V x <-> ~ U x)
-    : measure_agree V.
+  Lemma measure_agree_complement `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (mu nu : (X -> HProp) -> R)
+      `{IsFiniteMeasure0 : !IsFiniteMeasure mu} `{IsFiniteMeasure1 : !IsFiniteMeasure nu}
+      (U V : X -> HProp) (htop : mu ⊤ = nu ⊤)
+    (aU : measure_agree mu nu U) (c : forall x, V x <-> ~ U x)
+    : measure_agree mu nu V.
   Proof.
     destruct aU as [mU e].
     pose proof (measurable_complement_of U V mU c) as mV.
@@ -76,9 +74,12 @@ Section Unique.
     rewrite jm, htop, e, <- jn. cring_paths.
   Qed.
 
-  Lemma measure_agree_disjoint_sup (U : nat -> X -> HProp) (aU : forall n, measure_agree (U n))
+  Lemma measure_agree_disjoint_sup `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (mu nu : (X -> HProp) -> R)
+      `{IsFiniteMeasure0 : !IsFiniteMeasure mu} `{IsFiniteMeasure1 : !IsFiniteMeasure nu}
+      (U : nat -> X -> HProp) (aU : forall n, (measure_agree mu nu) (U n))
     (d : Disjoint U)
-    : measure_agree (sup U).
+    : measure_agree mu nu (sup U).
   Proof.
     pose (mU := fun n => fst (aU n)).
     pose proof (measure_sigma_additive (X := X) (mu := mu) U mU d) as cm.
@@ -88,9 +89,12 @@ Section Unique.
     rewrite q in cm. exact (measurable_sup U mU, UL_sequence _ _ _ cm cn).
   Qed.
 
-  Definition islambdasystem_agree (htop : mu ⊤ = nu ⊤) : IsLambdaSystem measure_agree
-    := Build_IsLambdaSystem X measure_agree (fun _ => _) (measurable_top, htop)
-         (fun U V aU c => measure_agree_complement U V htop aU c) measure_agree_disjoint_sup.
+  Definition islambdasystem_agree `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (mu nu : (X -> HProp) -> R)
+      `{IsFiniteMeasure0 : !IsFiniteMeasure mu} `{IsFiniteMeasure1 : !IsFiniteMeasure nu}
+      (htop : mu ⊤ = nu ⊤) : IsLambdaSystem (measure_agree mu nu)
+    := Build_IsLambdaSystem X (measure_agree mu nu) (fun _ => _) (measurable_top, htop)
+         (fun U V aU c => (measure_agree_complement mu nu) U V htop aU c) (measure_agree_disjoint_sup mu nu).
 
   (** * 2. Uniqueness *)
 
@@ -98,45 +102,56 @@ Section Unique.
       measurable subsets agree on the σ-algebra it generates, whose sets
       are measurable; [measure_agree_pi] gives both at one reading of the
       generated σ-algebra. *)
-  Theorem measure_agree_pi (C : (X -> HProp) -> Type) `{!IsPiSystem C}
+  Theorem measure_agree_pi `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (mu nu : (X -> HProp) -> R)
+      `{IsFiniteMeasure0 : !IsFiniteMeasure mu} `{IsFiniteMeasure1 : !IsFiniteMeasure nu}
+      (C : (X -> HProp) -> Type) `{!IsPiSystem C}
     (mC : forall V, C V -> is_measurable V) (hC : forall V, C V -> mu V = nu V)
     (htop : mu ⊤ = nu ⊤) (U : X -> HProp) (g : measurable_generated C U)
-    : measure_agree U.
+    : measure_agree mu nu U.
   Proof.
-    exact (dynkin C measure_agree (IsLambdaSystem0 := islambdasystem_agree htop)
+    exact (dynkin C (measure_agree mu nu) (IsLambdaSystem0 := islambdasystem_agree mu nu htop)
              (fun V c => (mC V c, hC V c)) U g).
   Qed.
 
-  Theorem measure_unique_pi (C : (X -> HProp) -> Type) `{!IsPiSystem C}
+  Theorem measure_unique_pi `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (mu nu : (X -> HProp) -> R)
+      `{IsFiniteMeasure0 : !IsFiniteMeasure mu} `{IsFiniteMeasure1 : !IsFiniteMeasure nu}
+      (C : (X -> HProp) -> Type) `{!IsPiSystem C}
     (mC : forall V, C V -> is_measurable V) (hC : forall V, C V -> mu V = nu V)
     (htop : mu ⊤ = nu ⊤) (U : X -> HProp) (g : measurable_generated C U)
     : mu U = nu U.
-  Proof. exact (snd (measure_agree_pi C mC hC htop U g)). Qed.
+  Proof. exact (snd (measure_agree_pi mu nu C mC hC htop U g)). Qed.
 
   (** The generated σ-algebra read at any universe, under countable
       choice, so also when it is the σ-algebra of the measures. *)
-  Theorem measure_unique_choice `{HasTrChoice 0 nat} (C : (X -> HProp) -> Type) `{!IsPiSystem C}
+  Theorem measure_unique_choice `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (mu nu : (X -> HProp) -> R)
+      `{IsFiniteMeasure0 : !IsFiniteMeasure mu} `{IsFiniteMeasure1 : !IsFiniteMeasure nu}
+      `{HasTrChoice 0 nat} (C : (X -> HProp) -> Type) `{!IsPiSystem C}
     (mC : forall V, C V -> is_measurable V) (hC : forall V, C V -> mu V = nu V)
     (htop : mu ⊤ = nu ⊤) (U : X -> HProp) (g : measurable_generated C U)
     : mu U = nu U.
   Proof.
-    exact (snd (dynkin_choice C measure_agree (IsLambdaSystem0 := islambdasystem_agree htop)
+    exact (snd (dynkin_choice C (measure_agree mu nu) (IsLambdaSystem0 := islambdasystem_agree mu nu htop)
                   (fun V c => (mC V c, hC V c)) U g)).
   Qed.
 
   (** If the π-system generates the σ-algebra, the measures are equal on
       every measurable subset. *)
-  Corollary measure_unique `{HasTrChoice 0 nat} (C : (X -> HProp) -> Type) `{!IsPiSystem C}
+  Corollary measure_unique `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (mu nu : (X -> HProp) -> R)
+      `{IsFiniteMeasure0 : !IsFiniteMeasure mu} `{IsFiniteMeasure1 : !IsFiniteMeasure nu}
+      `{HasTrChoice 0 nat} (C : (X -> HProp) -> Type) `{!IsPiSystem C}
     (mC : forall V, C V -> is_measurable V) (hC : forall V, C V -> mu V = nu V)
     (htop : mu ⊤ = nu ⊤) (gen : forall U, is_measurable U -> measurable_generated C U)
     (U : X -> HProp) (mU : is_measurable U)
     : mu U = nu U.
-  Proof. exact (measure_unique_choice C mC hC htop U (gen U mU)). Qed.
+  Proof. exact (measure_unique_choice mu nu C mC hC htop U (gen U mU)). Qed.
 
 End Unique.
 
-Example islambdasystem_agree_top {X : Type} `{IsSigmaAlgebra X}
+Example islambdasystem_agree_top `{lem : ExcludedMiddle} `{ua : Univalence}
+    {X : Type} `{IsSigmaAlgebra X}
   (mu nu : (X -> HProp) -> R) `{!IsFiniteMeasure mu} `{!IsFiniteMeasure nu} (htop : mu ⊤ = nu ⊤)
   : @lambda_top X _ (islambdasystem_agree mu nu htop) = (measurable_top, htop) := idpath.
-
-End Classical.

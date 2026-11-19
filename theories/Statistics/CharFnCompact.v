@@ -41,11 +41,6 @@ From Quince.Statistics Require Import CharacteristicFunction CharFnContinuity Ch
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 
@@ -55,7 +50,8 @@ Section Tails.
 
 
   (** A continuous [g] vanishing outside [[-L, L]] is bounded. *)
-  Lemma compact_support_bounded (g : R -> R) (cg : forall y, continuity_pt g y) (L : R)
+  Lemma compact_support_bounded `{lem : ExcludedMiddle} `{ua : Univalence}
+      (g : R -> R) (cg : forall y, continuity_pt g y) (L : R)
     (gz : forall x, L < Rabs x -> g x = 0)
     : merely {B : R & ((0 ≤ B) * forall x, Rabs (g x) ≤ B)%type}.
   Proof.
@@ -69,7 +65,8 @@ Section Tails.
 
   (** Against a polynomial in [u] within [ε] of [g] on the interval,
       [E g] moves by at most [ε + (2 B + ε) Q(|x| > N)], for [N ≤ M]. *)
-  Lemma expectation_near_poly (Q : (R -> HProp) -> R) `{!IsProbabilityMeasure Q}
+  Lemma expectation_near_poly `{lem : ExcludedMiddle} `{ua : Univalence}
+      (Q : (R -> HProp) -> R) `{!IsProbabilityMeasure Q}
     (g : R -> R) (cg : forall y, continuity_pt g y) (B : R) (gB : forall x, Rabs (g x) ≤ B)
     (M N : R) (N0 : 0 ≤ N) (NM : N ≤ M) (eps : R) (he : 0 < eps) (q : R -> R) (pq : IsPolyFun q)
     (hq : forall x, cos_interval M x -> Rabs (q (ucos M x) - g x) < eps)
@@ -130,12 +127,12 @@ End Tails.
 
 Section Uniqueness.
 
-  Context (Q1 Q2 : (R -> HProp) -> R)
-    `{!IsProbabilityMeasure Q1} `{!IsProbabilityMeasure Q2}
-    (hphi : forall t, char_fn Q1 t = char_fn Q2 t).
-
   (** For every [ε > 0], [|E₁ g - E₂ g| ≤ 2 ε + 2 (2 B + ε) ε]. *)
-  Lemma char_fn_compact_near (g : R -> R) (cg : forall y, continuity_pt g y) (L : R)
+  Lemma char_fn_compact_near `{lem : ExcludedMiddle} `{ua : Univalence}
+      (Q1 Q2 : (R -> HProp) -> R) `{IsProbabilityMeasure0 : !IsProbabilityMeasure Q1}
+      `{IsProbabilityMeasure1 : !IsProbabilityMeasure Q2}
+      (hphi : forall t, char_fn Q1 t = char_fn Q2 t)
+      (g : R -> R) (cg : forall y, continuity_pt g y) (L : R)
     (gz : forall x, L < Rabs x -> g x = 0) (B : R) (B0 : 0 ≤ B) (gB : forall x, Rabs (g x) ≤ B)
     (eps : R) (he : 0 < eps)
     : merely (Rabs (expectation Q1 g - expectation Q2 g)
@@ -168,7 +165,11 @@ Section Uniqueness.
 
   (** Equal characteristic functions give equal expectations of every
       continuous [g] vanishing outside [[-L, L]]. *)
-  Theorem char_fn_eq_compact (g : R -> R) (cg : forall y, continuity_pt g y) (L : R)
+  Theorem char_fn_eq_compact `{lem : ExcludedMiddle} `{ua : Univalence}
+      (Q1 Q2 : (R -> HProp) -> R) `{IsProbabilityMeasure0 : !IsProbabilityMeasure Q1}
+      `{IsProbabilityMeasure1 : !IsProbabilityMeasure Q2}
+      (hphi : forall t, char_fn Q1 t = char_fn Q2 t)
+      (g : R -> R) (cg : forall y, continuity_pt g y) (L : R)
     (gz : forall x, L < Rabs x -> g x = 0)
     : expectation Q1 g = expectation Q2 g.
   Proof.
@@ -189,7 +190,7 @@ Section Uniqueness.
         assert (r : delta * 1 = delta) by cring_paths. rewrite r. linarith. }
       pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ he) e1) as e2.
       pose proof (Rmult_lt_0_compat _ _ hd he) as e3.
-      refine (Trunc_rec _ (char_fn_compact_near g cg L gz B B0 gB eps he)). intro k.
+      refine (Trunc_rec _ (char_fn_compact_near Q1 Q2 hphi g cg L gz B B0 gB eps he)). intro k.
       assert (r : eps * 1 = eps) by cring_paths. rewrite r in e2.
       unfold C in ee. unfold d. linarith. }
     pose proof (Rle_0_epsilon _ small) as k.
@@ -198,5 +199,3 @@ Section Uniqueness.
   Qed.
 
 End Uniqueness.
-
-End Classical.

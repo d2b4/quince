@@ -44,13 +44,9 @@ From Quince.Measure Require Import SigmaAlgebra ExtendedReal ExtendedSeries Exte
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** A finite supremum of a set containing [0] is approached within any [ε]. *)
-Lemma sup_set_approx `{Funext} (P : ennreal -> Type) (p0 : P 0)
+Lemma sup_set_approx `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{Funext} (P : ennreal -> Type) (p0 : P 0)
   (fb : sup_set P <> infty) (eps : R) (pe : 0 < eps)
   : merely {a : ennreal & (P a * (sup_set P ≤ a + of_real eps))%type}.
 Proof.
@@ -71,12 +67,12 @@ Qed.
 
 Section LebesgueDecompositionAny.
 
-  Context {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
-    (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu}.
-
   (** * 1. Absolutely continuous and singular *)
 
-  Lemma null_meet (U N : X -> HProp) (mU : is_measurable U) (mN : is_measurable N) (z : mu N = 0)
+  Lemma null_meet `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (mu : (X -> HProp) -> ennreal) `{IsMeasure0 : !IsMeasure mu}
+      (U N : X -> HProp) (mU : is_measurable U) (mN : is_measurable N) (z : mu N = 0)
     : mu (U ⊓ N) = 0.
   Proof.
     apply le_zero_eq. rewrite <- z.
@@ -85,14 +81,17 @@ Section LebesgueDecompositionAny.
 
   (** Axler's 9.34: a measure both absolutely continuous and singular
       with respect to [mu] is [0]. *)
-  Theorem abs_cont_singular_zero (nu : (X -> HProp) -> ennreal) `{!IsMeasure nu}
+  Theorem abs_cont_singular_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (mu : (X -> HProp) -> ennreal) `{IsMeasure0 : !IsMeasure mu}
+      (nu : (X -> HProp) -> ennreal) `{!IsMeasure nu}
     (ac : abs_cont nu mu) (sg : mutually_singular nu mu)
     (U : X -> HProp) (mU : is_measurable U)
     : nu U = 0.
   Proof.
     strip_truncations. destruct sg as [S [[mS zS] zc]].
     rewrite (emeasure_split nu U S mU mS).
-    rewrite (ac _ (measurable_meet _ _ mU mS) (null_meet U S mU mS zS)).
+    rewrite (ac _ (measurable_meet _ _ mU mS) (null_meet mu U S mU mS zS)).
     assert (z : nu (U ⊓ Subsets.complement S) = 0).
     { apply le_zero_eq. rewrite <- zc.
       exact (emeasure_mono nu _ _ (measurable_meet _ _ mU (measurable_compl _ mS))
@@ -102,15 +101,20 @@ Section LebesgueDecompositionAny.
 
   (** * 2. Uniqueness of the decomposition *)
 
-  Lemma abs_cont_off_null (nu : (X -> HProp) -> ennreal) `{!IsMeasure nu} (ac : abs_cont nu mu)
+  Lemma abs_cont_off_null `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (mu : (X -> HProp) -> ennreal) `{IsMeasure0 : !IsMeasure mu}
+      (nu : (X -> HProp) -> ennreal) `{!IsMeasure nu} (ac : abs_cont nu mu)
     (N : X -> HProp) (mN : is_measurable N) (z : mu N = 0) (U : X -> HProp) (mU : is_measurable U)
     : nu U = nu (U ⊓ Subsets.complement N).
   Proof.
-    rewrite (emeasure_split nu U N mU mN), (ac _ (measurable_meet _ _ mU mN) (null_meet U N mU mN z)).
+    rewrite (emeasure_split nu U N mU mN), (ac _ (measurable_meet _ _ mU mN) (null_meet mu U N mU mN z)).
     exact (ennreal_plus_zero_l _).
   Qed.
 
-  Lemma singular_off (nu : (X -> HProp) -> ennreal) `{!IsMeasure nu} (S N : X -> HProp)
+  Lemma singular_off `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (nu : (X -> HProp) -> ennreal) `{!IsMeasure nu} (S N : X -> HProp)
     (mS : is_measurable S) (mN : is_measurable N) (s : subset S N)
     (zc : nu (Subsets.complement S) = 0) (U : X -> HProp) (mU : is_measurable U)
     : ((nu (U ⊓ Subsets.complement N) = 0) * (nu U = nu (U ⊓ N)))%type.
@@ -124,7 +128,10 @@ Section LebesgueDecompositionAny.
 
   (** 9.35's uniqueness, for any measures: two decompositions into an
       absolutely continuous and a singular part agree. *)
-  Theorem lebesgue_decomposition_unique_any (nu1 nu2 nu1' nu2' : (X -> HProp) -> ennreal)
+  Theorem lebesgue_decomposition_unique_any `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (mu : (X -> HProp) -> ennreal) `{IsMeasure0 : !IsMeasure mu}
+      (nu1 nu2 nu1' nu2' : (X -> HProp) -> ennreal)
     `{!IsMeasure nu1} `{!IsMeasure nu2} `{!IsMeasure nu1'} `{!IsMeasure nu2'}
     (a1 : abs_cont nu1 mu) (a1' : abs_cont nu1' mu)
     (s2 : mutually_singular nu2 mu) (s2' : mutually_singular nu2' mu)
@@ -142,21 +149,24 @@ Section LebesgueDecompositionAny.
     pose proof (measurable_meet _ _ mU (measurable_compl _ mN)) as mUc.
     pose proof (measurable_meet _ _ mU mN) as mUN.
     split.
-    - rewrite (abs_cont_off_null nu1 a1 N mN zN U mU), (abs_cont_off_null nu1' a1' N mN zN U mU).
+    - rewrite (abs_cont_off_null mu nu1 a1 N mN zN U mU), (abs_cont_off_null mu nu1' a1' N mN zN U mU).
       refine ((ennreal_plus_zero_r _)^ @ _ @ ennreal_plus_zero_r _).
       refine (ap (fun t => _ + t) (fst (singular_off nu2 S N mS mN sN zc U mU))^ @ e _ mUc
               @ ap (fun t => _ + t) (fst (singular_off nu2' S' N mS' mN sN' zc' U mU))).
     - rewrite (snd (singular_off nu2 S N mS mN sN zc U mU)),
         (snd (singular_off nu2' S' N mS' mN sN' zc' U mU)).
       refine ((ennreal_plus_zero_l _)^ @ _ @ ennreal_plus_zero_l _).
-      refine (ap (fun t => t + _) (a1 _ mUN (null_meet U N mU mN zN))^ @ e _ mUN
-              @ ap (fun t => t + _) (a1' _ mUN (null_meet U N mU mN zN))).
+      refine (ap (fun t => t + _) (a1 _ mUN (null_meet mu U N mU mN zN))^ @ e _ mUN
+              @ ap (fun t => t + _) (a1' _ mUN (null_meet mu U N mU mN zN))).
   Qed.
 
   (** * 3. Existence for a finite [nu] *)
 
   (** 9.35's existence for a finite [nu] and any [mu]. *)
-  Theorem lebesgue_decomposition_any `{HasTrChoice 0 nat} (nu : (X -> HProp) -> ennreal)
+  Theorem lebesgue_decomposition_any `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (mu : (X -> HProp) -> ennreal) `{IsMeasure0 : !IsMeasure mu}
+      `{HasTrChoice 0 nat} (nu : (X -> HProp) -> ennreal)
     `{!IsMeasure nu} (hnu : nu ⊤ <> infty)
     : merely {B : X -> HProp & (is_measurable B * (mu B = 0)
         * abs_cont (fun U => nu (U ⊓ Subsets.complement B)) mu
@@ -216,5 +226,3 @@ Section LebesgueDecompositionAny.
   Qed.
 
 End LebesgueDecompositionAny.
-
-End Classical.

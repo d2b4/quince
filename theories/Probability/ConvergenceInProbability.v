@@ -44,30 +44,26 @@ From Quince.Probability Require Import ProbabilityMeasure RandomVariable Distrib
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 
 (** * 1. Closeness in probability *)
 
-Definition close_in_probability {X : Type} `{Measurable X} (P : (X -> HProp) -> R)
+Definition close_in_probability `{lem : ExcludedMiddle} `{ua : Univalence}
+    {X : Type} `{Measurable X} (P : (X -> HProp) -> R)
   (f h : nat -> X -> R) : Type
   := forall eta, 0 < eta -> Un_cv (fun n => P (level_gt (fun x => Rdist (f n x) (h n x)) eta)) 0.
 
-Definition converges_in_probability {X : Type} `{Measurable X} (P : (X -> HProp) -> R)
+Definition converges_in_probability `{lem : ExcludedMiddle} `{ua : Univalence}
+    {X : Type} `{Measurable X} (P : (X -> HProp) -> R)
   (f : nat -> X -> R) (f0 : X -> R) : Type
   := close_in_probability P f (fun _ => f0).
 
 Section Close.
 
-  Context {X : Type} `{IsSigmaAlgebra X}
-    (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}.
-
-  Global Instance measurable_real_dist (f h : X -> R) `{!IsMeasurableMap f} `{!IsMeasurableMap h}
+  Global Instance measurable_real_dist `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X}
+      (f h : X -> R) `{!IsMeasurableMap f} `{!IsMeasurableMap h}
     : IsMeasurableMap (fun x => Rdist (f x) (h x)).
   Proof.
     exact (measurable_real_abs (fun x => f x - h x)
@@ -75,12 +71,17 @@ Section Close.
                                     (IsMeasurableMap1 := measurable_real_opp h))).
   Qed.
 
-  Lemma measurable_far (f h : X -> R) (mf : IsMeasurableMap f) (mh : IsMeasurableMap h) (eta : R)
+  Lemma measurable_far `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X}
+      (f h : X -> R) (mf : IsMeasurableMap f) (mh : IsMeasurableMap h) (eta : R)
     : is_measurable (level_gt (fun x => Rdist (f x) (h x)) eta).
   Proof. exact (measurable_real_gt _ eta). Qed.
 
   (** Closeness passes to pairs that are pointwise nearer. *)
-  Lemma close_in_probability_le (f h f' h' : nat -> X -> R) `{forall n, IsMeasurableMap (f n)}
+  Lemma close_in_probability_le `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (P : (X -> HProp) -> R)
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+      (f h f' h' : nat -> X -> R) `{forall n, IsMeasurableMap (f n)}
     `{forall n, IsMeasurableMap (h n)} `{forall n, IsMeasurableMap (f' n)}
     `{forall n, IsMeasurableMap (h' n)}
     (hle : forall n x, Rdist (f n x) (h n x) ≤ Rdist (f' n x) (h' n x))
@@ -97,7 +98,10 @@ Section Close.
   (** * 2. Closeness preserves the limit in distribution *)
 
   (** If [a ≤ t], then [b ≤ u] or [b] is more than [u - t] above [a]. *)
-  Lemma prob_le_shift (a b : X -> R) (ma : IsMeasurableMap a) (mb : IsMeasurableMap b)
+  Lemma prob_le_shift `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (P : (X -> HProp) -> R)
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+      (a b : X -> R) (ma : IsMeasurableMap a) (mb : IsMeasurableMap b)
     (t u eta : R) (he : eta ≤ u - t)
     : P (fun x => Build_HProp (a x ≤ t))
       ≤ P (fun x => Build_HProp (b x ≤ u)) + P (level_gt (fun x => Rdist (a x) (b x)) eta).
@@ -114,7 +118,9 @@ Section Close.
 
 
   (** The limit enters only as a law [Q0] on the reals. *)
-  Theorem weak_conv_of_close (f h : nat -> X -> R)
+  Theorem weak_conv_of_close `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (P : (X -> HProp) -> R)
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (f h : nat -> X -> R)
     `{forall n, IsMeasurableMap (f n)} `{forall n, IsMeasurableMap (h n)}
     (Q0 : (R -> HProp) -> R) `{!IsProbabilityMeasure Q0}
     (w : weak_conv (fun n => law P (f n)) Q0) (c : close_in_probability P f h)
@@ -122,7 +128,7 @@ Section Close.
   Proof.
     refine (distribution_weak_conv _ Q0 _). intros t ct eps he.
     assert (c' : close_in_probability P h f).
-    { refine (close_in_probability_le _ _ f h _ c). intros n x. rewrite Rdist_sym.
+    { refine (close_in_probability_le P _ _ f h _ c). intros n x. rewrite Rdist_sym.
       exact (Rle_refl _). }
     assert (pe2 : 0 < eps / 2) by linarith. assert (pe4 : 0 < eps / 2 / 2) by linarith.
     (* Continuity points [u1 < t < u2] where the limit is within [eps / 2]. *)
@@ -152,8 +158,8 @@ Section Close.
       (leq_nat_max_r _ _)) hm))) as [_ e3].
     destruct (Rdist_lt_bounds _ _ _ (k4 m (leq_trans (leq_trans (leq_nat_max_r M3 M4)
       (leq_nat_max_r _ _)) hm))) as [_ e4].
-    pose proof (prob_le_shift (h m) (f m) _ _ t u2 eta ltac:(assumption)) as up.
-    pose proof (prob_le_shift (f m) (h m) _ _ u1 t eta ltac:(assumption)) as down.
+    pose proof (prob_le_shift P (h m) (f m) _ _ t u2 eta ltac:(assumption)) as up.
+    pose proof (prob_le_shift P (f m) (h m) _ _ u1 t eta ltac:(assumption)) as down.
     change (distribution_function (law P (h m)) t) with (P (fun x => Build_HProp (h m x ≤ t))).
     change (distribution_function (law P (f m)) u1)
       with (P (fun x => Build_HProp (f m x ≤ u1))) in e1.
@@ -162,21 +168,25 @@ Section Close.
     apply Rdist_lt_of_bounds; linarith.
   Qed.
 
-  Corollary converges_in_distribution_of_close (f h : nat -> X -> R)
+  Corollary converges_in_distribution_of_close `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (P : (X -> HProp) -> R)
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (f h : nat -> X -> R)
     `{forall n, IsMeasurableMap (f n)} `{forall n, IsMeasurableMap (h n)}
     (f0 : X -> R) `{!IsMeasurableMap f0}
     (w : converges_in_distribution P f f0) (c : close_in_probability P f h)
     : converges_in_distribution P h f0.
-  Proof. exact (weak_conv_of_close f h (law P f0) w c). Qed.
+  Proof. exact (weak_conv_of_close P f h (law P f0) w c). Qed.
 
-  Corollary converges_in_distribution_of_probability (f : nat -> X -> R)
+  Corollary converges_in_distribution_of_probability `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (P : (X -> HProp) -> R)
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (f : nat -> X -> R)
     `{forall n, IsMeasurableMap (f n)} (f0 : X -> R) `{!IsMeasurableMap f0}
     (c : converges_in_probability P f f0)
     : converges_in_distribution P f f0.
   Proof.
-    refine (converges_in_distribution_of_close (fun _ => f0) f f0
+    refine (converges_in_distribution_of_close P (fun _ => f0) f f0
               (converges_in_distribution_self P f0) _).
-    refine (close_in_probability_le _ _ f (fun _ => f0) _ c).
+    refine (close_in_probability_le P _ _ f (fun _ => f0) _ c).
     intros n x. rewrite Rdist_sym. exact (Rle_refl _).
   Qed.
 
@@ -184,11 +194,10 @@ End Close.
 
 (** * 3. Examples *)
 
-Example close_in_probability_at {X : Type} `{Measurable X}
+Example close_in_probability_at `{lem : ExcludedMiddle} `{ua : Univalence}
+    {X : Type} `{Measurable X}
   (P : (X -> HProp) -> R) (f : nat -> X -> R) (f0 : X -> R)
   : converges_in_probability P f f0
     = forall eta, 0 < eta
       -> Un_cv (fun n => P (fun x => Build_HProp (eta < Rdist (f n x) (f0 x)))) 0
   := idpath.
-
-End Classical.

@@ -42,66 +42,79 @@ Local Open Scope hierarchy_scope.
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The expectation *)
 
-Definition pmeasure {X : Type} (P : (X -> HProp) -> R) : (X -> HProp) -> ennreal
+Definition pmeasure `{lem : ExcludedMiddle} `{ua : Univalence}
+    {X : Type} (P : (X -> HProp) -> R) : (X -> HProp) -> ennreal
   := fun U => of_real (P U).
 
-Example pmeasure_at {X : Type} (P : (X -> HProp) -> R) (U : X -> HProp)
+Example pmeasure_at `{lem : ExcludedMiddle} `{ua : Univalence}
+    {X : Type} (P : (X -> HProp) -> R) (U : X -> HProp)
   : pmeasure P U = of_real (P U) := idpath.
 
-Global Instance ismeasure_pmeasure {X : Type} `{IsSigmaAlgebra X} (P : (X -> HProp) -> R)
+Global Instance ismeasure_pmeasure `{lem : ExcludedMiddle} `{ua : Univalence}
+    {X : Type} `{IsSigmaAlgebra X} (P : (X -> HProp) -> R)
   `{!IsProbabilityMeasure P}
   : IsMeasure (pmeasure P)
   := ismeasure_of_finite P.
 
-Definition expectation {X : Type} `{Measurable X}
+Definition expectation `{lem : ExcludedMiddle} `{ua : Univalence} {X : Type} `{Measurable X}
   (P : (X -> HProp) -> R) (f : X -> R) : R
   := integral (pmeasure P) f.
 
-Example expectation_at {X : Type} `{Measurable X}
+Example expectation_at `{lem : ExcludedMiddle} `{ua : Univalence} {X : Type} `{Measurable X}
   (P : (X -> HProp) -> R) (f : X -> R)
   : expectation P f = integral (fun U => of_real (P U)) f := idpath.
 
 Section Expectation.
 
-  Context {X : Type} `{IsSigmaAlgebra X}
-    (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}.
-
   (** * 2. Linearity and monotonicity *)
 
-  Theorem expectation_plus (f g : X -> R) `{!IsIntegrable (pmeasure P) f}
+  Theorem expectation_plus `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (P : (X -> HProp) -> R)
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+      (f g : X -> R) `{!IsIntegrable (pmeasure P) f}
     `{!IsIntegrable (pmeasure P) g}
     : expectation P (fun x => f x + g x) = expectation P f + expectation P g.
   Proof. exact (integral_plus (pmeasure P) f g). Qed.
 
-  Theorem expectation_scal (c : R) (f : X -> R) `{!IsMeasurableMap f}
+  Theorem expectation_scal `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (P : (X -> HProp) -> R)
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (c : R) (f : X -> R) `{!IsMeasurableMap f}
     : expectation P (fun x => c * f x) = c * expectation P f.
   Proof. exact (integral_scal (pmeasure P) c f). Qed.
 
-  Theorem expectation_opp (f : X -> R)
+  Theorem expectation_opp `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Measurable X} (P : (X -> HProp) -> R) (f : X -> R)
     : expectation P (fun x => - f x) = - expectation P f.
   Proof. exact (integral_opp (pmeasure P) f). Qed.
 
-  Theorem expectation_mono (f g : X -> R) `{!IsIntegrable (pmeasure P) f}
+  Theorem expectation_mono `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (P : (X -> HProp) -> R)
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+      (f g : X -> R) `{!IsIntegrable (pmeasure P) f}
     `{!IsIntegrable (pmeasure P) g} (h : forall x, f x ≤ g x)
     : expectation P f ≤ expectation P g.
   Proof. exact (integral_mono (pmeasure P) f g h). Qed.
 
-  Theorem expectation_nonneg (f : X -> R) (h : forall x, 0 ≤ f x) : 0 ≤ expectation P f.
+  Theorem expectation_nonneg `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (P : (X -> HProp) -> R)
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+      (f : X -> R) (h : forall x, 0 ≤ f x) : 0 ≤ expectation P f.
   Proof. exact (integral_nonneg (pmeasure P) f h). Qed.
 
-  Theorem expectation_abs_le (f : X -> R) `{!IsIntegrable (pmeasure P) f}
+  Theorem expectation_abs_le `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (P : (X -> HProp) -> R)
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+      (f : X -> R) `{!IsIntegrable (pmeasure P) f}
     : Rabs (expectation P f) ≤ expectation P (fun x => Rabs (f x)).
   Proof. exact (integral_abs_le (pmeasure P) f). Qed.
 
   (** [|E Y - E Z| ≤ E D] when [|Y - Z| ≤ D] pointwise. *)
-  Lemma expectation_dist_le (Y Z D : X -> R) `{!IsIntegrable (pmeasure P) Y}
+  Lemma expectation_dist_le `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (P : (X -> HProp) -> R)
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+      (Y Z D : X -> R) `{!IsIntegrable (pmeasure P) Y}
     `{!IsIntegrable (pmeasure P) Z} `{!IsIntegrable (pmeasure P) D}
     (h : forall x, Rabs (Y x - Z x) ≤ D x)
     : Rabs (expectation P Y - expectation P Z) ≤ expectation P D.
@@ -110,62 +123,72 @@ Section Expectation.
     pose proof (integrable_plus (pmeasure P) Y (fun x => - Z x)) as i1.
     pose proof (integrable_abs (pmeasure P) (fun x => Y x + - Z x)).
     assert (e : expectation P Y - expectation P Z = expectation P (fun x => Y x + - Z x)).
-    { rewrite (expectation_plus Y (fun x => - Z x)), (expectation_opp Z). reflexivity. }
-    rewrite e. refine (Rle_trans _ _ _ (expectation_abs_le _) _).
-    exact (expectation_mono _ _ h).
+    { rewrite (expectation_plus P Y (fun x => - Z x)), (expectation_opp P Z). reflexivity. }
+    rewrite e. refine (Rle_trans _ _ _ (expectation_abs_le P _) _).
+    exact (expectation_mono P _ _ h).
   Qed.
 
   (** * 3. Constants and indicators *)
 
-  Lemma integrable_prind (A : X -> HProp) (mA : is_measurable A)
+  Lemma integrable_prind `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (P : (X -> HProp) -> R)
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (A : X -> HProp) (mA : is_measurable A)
     : IsIntegrable (pmeasure P) (rind A).
   Proof. exact (integrable_rind (pmeasure P) A mA (of_real_ne_infty _)). Qed.
 
-  Theorem expectation_rind (A : X -> HProp) (mA : is_measurable A)
+  Theorem expectation_rind `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (P : (X -> HProp) -> R)
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (A : X -> HProp) (mA : is_measurable A)
     : expectation P (rind A) = P A.
   Proof.
     unfold expectation. rewrite (integral_rind (pmeasure P) A mA).
     exact (to_real_of_real _ (measure_nonneg A mA)).
   Qed.
 
-  Lemma const_rind_top (c : R) : (fun x : X => c * rind ⊤ x) = (fun _ => c).
+  Lemma const_rind_top `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} (c : R) : (fun x : X => c * rind ⊤ x) = (fun _ => c).
   Proof.
     apply path_forall. intros x. rewrite (rind_in ⊤ x tt). cring_paths.
   Qed.
 
-  Global Instance integrable_const (c : R) : IsIntegrable (pmeasure P) (fun _ : X => c).
+  Global Instance integrable_const `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (P : (X -> HProp) -> R)
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+      (c : R) : IsIntegrable (pmeasure P) (fun _ : X => c).
   Proof.
-    pose proof (integrable_prind ⊤ measurable_top).
+    pose proof (integrable_prind P ⊤ measurable_top).
     exact (transport (IsIntegrable (pmeasure P)) (const_rind_top c)
              (integrable_scal _ c (rind ⊤))).
   Qed.
 
   (** A bounded measurable function is integrable: Measure/IndicatorReal's
       [integrable_bounded_finite] at [pmeasure P]. *)
-  Lemma integrable_bounded (f : X -> R) `{!IsMeasurableMap f} (c : R) (h : forall x, Rabs (f x) ≤ c)
+  Lemma integrable_bounded `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (P : (X -> HProp) -> R)
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+      (f : X -> R) `{!IsMeasurableMap f} (c : R) (h : forall x, Rabs (f x) ≤ c)
     : IsIntegrable (pmeasure P) f.
   Proof. exact (integrable_bounded_finite (pmeasure P) (of_real_ne_infty _) f c h). Qed.
 
-  Theorem expectation_const (c : R) : expectation P (fun _ : X => c) = c.
+  Theorem expectation_const `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (P : (X -> HProp) -> R)
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+      (c : R) : expectation P (fun _ : X => c) = c.
   Proof.
     pose proof (measurable_rind (X := X) ⊤ measurable_top).
-    rewrite <- (const_rind_top c), (expectation_scal c (rind ⊤)),
-      (expectation_rind ⊤ measurable_top), probability_top.
+    rewrite <- (const_rind_top c), (expectation_scal P c (rind ⊤)),
+      (expectation_rind P ⊤ measurable_top), probability_top.
     cring_paths.
   Qed.
 
 End Expectation.
 
-End Classical.
-
 (** [apply] leaves the instance [IsProbabilityMeasure P] as a goal. *)
 #[export] Hint Extern 1 (le zero (expectation _ _)) =>
   apply expectation_nonneg; [exact _ | intro; cbn beta; positivity] : positivity.
 
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
-Example positivity_expectation {X : Type} `{IsSigmaAlgebra X}
+Example positivity_expectation `{lem : ExcludedMiddle} `{ua : Univalence}
+    {X : Type} `{IsSigmaAlgebra X}
   (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P} (f : X -> R)
   : 0 ≤ expectation P (fun x => f x * f x).
 Proof. positivity. Qed.
@@ -174,28 +197,37 @@ Proof. positivity. Qed.
 
 Section Law.
 
-  Context {X : Type} `{IsSigmaAlgebra X}
-    (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P} (f : X -> R) `{!IsMeasurableMap f}.
-
   (** The law of [f], read in [[0, ∞]], is the image of [pmeasure P]. *)
-  Example pmeasure_law : pmeasure (law P f) = epushforward f (pmeasure P) := idpath.
+  Example pmeasure_law `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} (P : (X -> HProp) -> R) (f : X -> R)
+      : pmeasure (law P f) = epushforward f (pmeasure P) := idpath.
 
-  Theorem expectation_law (g : R -> R) `{!IsMeasurableMap g}
+  Theorem expectation_law `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (P : (X -> HProp) -> R)
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (f : X -> R)
+      `{IsMeasurableMap0 : !IsMeasurableMap f} (g : R -> R) `{!IsMeasurableMap g}
     : expectation (law P f) g = expectation P (fun x => g (f x)).
   Proof. exact (integral_pushforward f (pmeasure P) g). Qed.
 
-  Corollary expectation_by_law : expectation P f = expectation (law P f) idmap.
-  Proof. exact (expectation_law idmap)^. Qed.
+  Corollary expectation_by_law `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (P : (X -> HProp) -> R)
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (f : X -> R)
+      `{IsMeasurableMap0 : !IsMeasurableMap f} : expectation P f = expectation (law P f) idmap.
+  Proof. exact (expectation_law P f idmap)^. Qed.
 
-  Lemma integrable_law (g : R -> R) `{!IsMeasurableMap g}
+  Lemma integrable_law `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (P : (X -> HProp) -> R)
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (f : X -> R)
+      `{IsMeasurableMap0 : !IsMeasurableMap f} (g : R -> R) `{!IsMeasurableMap g}
     `{!IsIntegrable (pmeasure P) (fun x => g (f x))}
     : IsIntegrable (pmeasure (law P f)) g.
   Proof. exact (integrable_pushforward f (pmeasure P) g). Qed.
 
-  Lemma integrable_of_law (g : R -> R) `{!IsIntegrable (pmeasure (law P f)) g}
+  Lemma integrable_of_law `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (P : (X -> HProp) -> R)
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (f : X -> R)
+      `{IsMeasurableMap0 : !IsMeasurableMap f} (g : R -> R) `{!IsIntegrable (pmeasure (law P f)) g}
     : IsIntegrable (pmeasure P) (fun x => g (f x)).
   Proof. exact (integrable_of_pushforward f (pmeasure P) g). Qed.
 
 End Law.
-
-End Classical.

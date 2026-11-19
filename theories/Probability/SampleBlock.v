@@ -39,11 +39,6 @@ From Quince.Probability Require Import ProbabilityMeasure FiniteSelection Indepe
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The block events *)
 
 (** The events [∩ z k⁻¹(A k)] over [k < n], for measurable [A]. *)
@@ -58,19 +53,19 @@ Example block_event_zero {X Z : Type} `{IsSigmaAlgebra Z} (z : nat -> X -> Z)
 
 Section Block.
 
-  Context `{HasTrChoice 0 nat} {X Z : Type} `{IsSigmaAlgebra X}
-    `{IsSigmaAlgebra Z} (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}
-    (z : nat -> X -> Z) (mz : forall k, IsMeasurableMap (z k)) (hi : IndependentSeq P z)
-    (n : nat).
-
-  Global Instance ispisystem_block : IsPiSystem (block_event z n).
+  Global Instance ispisystem_block `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X Z : Type} {H1 : Measurable Z} `{H2 : !IsSigmaAlgebra Z} (z : nat -> X -> Z) (n : nat)
+      : IsPiSystem (block_event z n).
   Proof.
     intros U V [A [mA eU]] [B [mB eV]].
     refine ((fun k => A k ⊓ B k); ((fun k => measurable_meet _ _ (mA k) (mB k)), _)).
     rewrite eU, eV. exact (sel_inter_meet _ _ _ n).
   Qed.
 
-  Lemma measurable_block_event (U : X -> HProp) (b : block_event z n U) : is_measurable U.
+  Lemma measurable_block_event `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X Z : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} {H1 : Measurable Z}
+      (z : nat -> X -> Z) (mz : forall k, IsMeasurableMap (z k)) (n : nat)
+      (U : X -> HProp) (b : block_event z n U) : is_measurable U.
   Proof.
     destruct b as [A [mA e]]. rewrite e.
     exact (measurable_sel_inter _ (fun k => mz k _ (mA k)) _ n).
@@ -78,7 +73,9 @@ Section Block.
 
   (** * 2. Independence of a later point *)
 
-  Lemma block_event_independent (j : nat) (le : (n <= j)%nat) (B : Z -> HProp)
+  Lemma block_event_independent `{ua : Univalence}
+      {X Z : Type} {H1 : Measurable Z} (P : (X -> HProp) -> R) (z : nat -> X -> Z)
+      (hi : IndependentSeq P z) (n : nat) (j : nat) (le : (n <= j)%nat) (B : Z -> HProp)
     (mB : is_measurable B) (U : X -> HProp) (b : block_event z n U)
     : P (U ⊓ preimage (z j) B) = P (preimage (z j) B) * P U.
   Proof.
@@ -107,7 +104,12 @@ Section Block.
     rewrite M1. apply Rmult_comm.
   Qed.
 
-  Theorem block_independent (j : nat) (le : (n <= j)%nat) (B : Z -> HProp)
+  Theorem block_independent `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{HasTrChoice0 : !HasTrChoice 0 nat} {X Z : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X}
+      {H1 : Measurable Z} `{H2 : !IsSigmaAlgebra Z} (P : (X -> HProp) -> R)
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (z : nat -> X -> Z)
+      (mz : forall k, IsMeasurableMap (z k)) (hi : IndependentSeq P z) (n : nat)
+      (j : nat) (le : (n <= j)%nat) (B : Z -> HProp)
     (mB : is_measurable B) (U : X -> HProp) (g : measurable_generated (block_event z n) U)
     : P (U ⊓ preimage (z j) B) = P U * P (preimage (z j) B).
   Proof.
@@ -120,14 +122,16 @@ Section Block.
     { rewrite probability_top.
       rewrite meet_top_l. cring_paths. }
     pose proof (measure_unique_choice (fun U => P (U ⊓ W)) (fun U => P W * P U)
-                  (block_event z n) measurable_block_event
-                  (fun V b => block_event_independent j le B mB V b) htop U g) as q.
+                  (block_event z n) (measurable_block_event z mz n)
+                  (fun V b => (block_event_independent P z hi n) j le B mB V b) htop U g) as q.
     cbv beta in q. rewrite q. apply Rmult_comm.
   Qed.
 
   (** * 3. Measurability for the block's σ-algebra *)
 
-  Lemma measurable_block_term (k : nat) (lk : (k < n)%nat)
+  Lemma measurable_block_term `{ua : Univalence}
+      {X Z : Type} {H1 : Measurable Z} `{H2 : !IsSigmaAlgebra Z} (z : nat -> X -> Z) (n : nat)
+      (k : nat) (lk : (k < n)%nat)
     : @IsMeasurableMap X Z (measurable_generated (block_event z n)) _ (z k).
   Proof.
     intros A mA. apply generated_base.
@@ -142,5 +146,3 @@ Section Block.
   Qed.
 
 End Block.
-
-End Classical.

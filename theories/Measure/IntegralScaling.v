@@ -33,24 +33,20 @@ From Quince.Measure Require Import ExtendedArith SigmaAlgebra MeasurableMap Exte
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_ennreal.
 
 (** * 1. Finite multiples of the integral *)
 
-Example of_real_scale_zero (c : nonneg_real) : of_real (c.1 * 0) = inl c * 0.
+Example of_real_scale_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+    (c : nonneg_real) : of_real (c.1 * 0) = inl c * 0.
 Proof. rewrite (of_real_scale c 0). apply ap. exact of_real_zero. Qed.
 
 Section Scaling.
 
-  Context {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
-    (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu}.
-
-  Lemma lintegral_simple_scale (c : nonneg_real) (g : X -> R) `{!IsSimple g}
+  Lemma lintegral_simple_scale `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (mu : (X -> HProp) -> ennreal) `{IsMeasure0 : !IsMeasure mu}
+      (c : nonneg_real) (g : X -> R) `{!IsSimple g}
     : lintegral mu (fun x => of_real (c.1 * g x)) = inl c * lintegral mu (fun x => of_real (g x)).
   Proof.
     pose proof (simple_srep g) as rg. strip_truncations. destruct rg as [l [ml el]].
@@ -62,7 +58,10 @@ Section Scaling.
     exact (srep_integral_scale mu c l).
   Qed.
 
-  Theorem lintegral_scale (c : nonneg_real) (f : X -> ennreal) `{!IsMeasurableMap f}
+  Theorem lintegral_scale `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (mu : (X -> HProp) -> ennreal) `{IsMeasure0 : !IsMeasure mu}
+      (c : nonneg_real) (f : X -> ennreal) `{!IsMeasurableMap f}
     : lintegral mu (fun x => inl c * f x) = inl c * lintegral mu f.
   Proof.
     pose (u := fun n x => of_real (c.1 * approx (f x) n)).
@@ -73,13 +72,14 @@ Section Scaling.
     rewrite (lintegral_ext mu _ _ e).
     rewrite (lintegral_sup_seq mu u (fun n => _)).
     - unfold u. rewrite (lintegral_approx mu f), <- sup_seq_mult_l.
-      apply ap. apply path_forall. intros n. exact (lintegral_simple_scale c _).
+      apply ap. apply path_forall. intros n. exact (lintegral_simple_scale mu c _).
     - intros n x. unfold u. rewrite !of_real_scale.
       exact (ennreal_mult_le_compat_l _ _ _ (approx_succ_e (f x) n)).
   Qed.
 
   (** Scaling the measure by [c] scales a representation's integral. *)
-  Lemma srep_integral_measure_scale (c : nonneg_real) (l : srep X)
+  Lemma srep_integral_measure_scale `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} (mu : (X -> HProp) -> ennreal) (c : nonneg_real) (l : srep X)
     : srep_integral (fun A => inl c * mu A) l = inl c * srep_integral mu l.
   Proof.
     unfold srep_integral.
@@ -92,17 +92,20 @@ Section Scaling.
   (** The integral against [c mu] is [c] times the integral against
       [mu]; [c mu] need not be shown a measure, since the bound from
       below goes through the simple approximants of [f] against [mu]. *)
-  Theorem lintegral_measure_scale (c : nonneg_real) (f : X -> ennreal) `{!IsMeasurableMap f}
+  Theorem lintegral_measure_scale `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (mu : (X -> HProp) -> ennreal) `{IsMeasure0 : !IsMeasure mu}
+      (c : nonneg_real) (f : X -> ennreal) `{!IsMeasurableMap f}
     : lintegral (fun A => inl c * mu A) f = inl c * lintegral mu f.
   Proof.
     apply (antisymmetry (≤)).
-    - apply lintegral_le. intros l ml hl. rewrite srep_integral_measure_scale.
+    - apply lintegral_le. intros l ml hl. rewrite (srep_integral_measure_scale mu).
       exact (ennreal_mult_le_compat_l _ _ _ (le_lintegral mu f l ml hl)).
     - rewrite (lintegral_approx mu f), <- sup_seq_mult_l. apply sup_seq_le. intros n.
       pose proof (simple_srep (fun x => approx (f x) n)) as r. strip_truncations.
       destruct r as [l [ml el]].
       rewrite <- (lintegral_ext mu _ _ el), (lintegral_srep mu _ ml),
-        <- srep_integral_measure_scale.
+        <- (srep_integral_measure_scale mu).
       apply (le_lintegral _ f l ml). intros x. rewrite el. exact (approx_le (f x) n).
   Qed.
 
@@ -115,30 +118,33 @@ Definition to_real (a : ennreal) : R := match a with inl x => x.1 | inr _ => 0 e
 
 Example to_real_infty : to_real infty = 0 := idpath.
 
-Example to_real_one : to_real 1 = 1 := idpath.
+Example to_real_one `{ua : Univalence} : to_real 1 = 1 := idpath.
 
 Lemma to_real_nonneg (a : ennreal) : 0 ≤ to_real a.
 Proof. destruct a as [x | []]; [exact x.2 | exact (Rle_refl 0)]. Qed.
 
-Lemma to_real_of_real (y : R) (hy : 0 ≤ y) : to_real (of_real y) = y.
+Lemma to_real_of_real `{lem : ExcludedMiddle} `{ua : Univalence}
+    (y : R) (hy : 0 ≤ y) : to_real (of_real y) = y.
 Proof. rewrite (of_real_fin y hy). reflexivity. Qed.
 
 Lemma to_real_zero : to_real 0 = 0.
 Proof. reflexivity. Qed.
 
-Lemma of_real_to_real (a : ennreal) (ha : a <> infty) : of_real (to_real a) = a.
+Lemma of_real_to_real `{lem : ExcludedMiddle} `{ua : Univalence}
+    (a : ennreal) (ha : a <> infty) : of_real (to_real a) = a.
 Proof.
   destruct a as [[x hx] | []]; [exact (of_real_fin x hx) | destruct (ha idpath)].
 Qed.
 
-Lemma to_real_plus (a b : ennreal) (ha : a <> infty) (hb : b <> infty)
+Lemma to_real_plus `{ua : Univalence} (a b : ennreal) (ha : a <> infty) (hb : b <> infty)
   : to_real (a + b) = to_real a + to_real b.
 Proof.
   destruct a as [x | []]; [| destruct (ha idpath)].
   destruct b as [y | []]; [reflexivity | destruct (hb idpath)].
 Qed.
 
-Lemma to_real_scale (c : nonneg_real) (a : ennreal) : to_real (inl c * a) = c.1 * to_real a.
+Lemma to_real_scale `{lem : ExcludedMiddle} `{ua : Univalence}
+    (c : nonneg_real) (a : ennreal) : to_real (inl c * a) = c.1 * to_real a.
 Proof.
   destruct a as [x | []]; [reflexivity |].
   change (to_real (scale_infty c) = c.1 * 0). unfold scale_infty.
@@ -152,7 +158,8 @@ Proof.
 Qed.
 
 (** [to_real a] is at most [a]. *)
-Lemma of_real_to_real_le (a : ennreal) : of_real (to_real a) ≤ a.
+Lemma of_real_to_real_le `{lem : ExcludedMiddle} `{ua : Univalence}
+    (a : ennreal) : of_real (to_real a) ≤ a.
 Proof.
   destruct a as [[s hs] | []].
   - rewrite (of_real_to_real (inl (s; hs)) (fun e => inl_ne_inr _ _ e)). exact (Rle_refl s).
@@ -160,10 +167,9 @@ Proof.
 Qed.
 
 (** A finite element with real value at most [0] is [0]. *)
-Lemma to_real_le_zero (a : ennreal) (fa : a <> infty) (l : to_real a ≤ 0) : a = 0.
+Lemma to_real_le_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+    (a : ennreal) (fa : a <> infty) (l : to_real a ≤ 0) : a = 0.
 Proof.
   rewrite <- (of_real_to_real a fa).
   rewrite (Rle_antisym _ _ l (to_real_nonneg a)). exact of_real_zero.
 Qed.
-
-End Classical.

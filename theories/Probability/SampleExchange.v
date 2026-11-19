@@ -34,23 +34,15 @@ From Quince.Probability Require Import FiniteSelection ProbabilityMeasure Lebesg
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 #[local] Existing Instance measurable_R.
 
 (** * 1. Permuting the first places of an independent sample *)
 
 Section Exchange.
 
-  Context `{HasTrChoice 0 nat} {X Z : Type} `{IsSigmaAlgebra X}
-    `{IsSigmaAlgebra Z} (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}
-    (z : nat -> X -> Z) (mz : forall k, IsMeasurableMap (z k))
-    (hi : IndependentSeq P z) (hl : IdenticalLaws P z).
-
   #[local] Existing Instance measurable_seq.
-  #[local] Instance issigmaalgebra_seq_z : IsSigmaAlgebra (nat -> Z)
+  #[local] Instance issigmaalgebra_seq_z `{ua : Univalence}
+      {Z : Type} {H1 : Measurable Z} : IsSigmaAlgebra (nat -> Z)
     := issigmaalgebra_generated _.
 
   (** An involution [pi] of the first [N0] places that fixes the others. *)
@@ -65,7 +57,10 @@ Section Exchange.
     - rewrite (fix_pi k n). exact lk.
   Qed.
 
-  Lemma prob_permuted_inter (A : nat -> Z -> HProp) (mA : forall k, is_measurable (A k))
+  Lemma prob_permuted_inter `{ua : Univalence}
+      {X Z : Type} {H1 : Measurable Z} (P : (X -> HProp) -> R) (z : nat -> X -> Z)
+      (hi : IndependentSeq P z) (hl : IdenticalLaws P z)
+      (A : nat -> Z -> HProp) (mA : forall k, is_measurable (A k))
     (N : nat) (le : (N0 <= N)%nat)
     : P (sel_inter (fun k x => A k (z (pi k) x)) (fun _ => true) N)
       = P (sel_inter (fun k x => A k (z k x)) (fun _ => true) N).
@@ -90,22 +85,31 @@ Section Exchange.
   Qed.
 
   (** The sample_seq read at [pi]. *)
-  Definition permuted_seq (x : X) : nat -> Z := fun k => z (pi k) x.
+  Definition permuted_seq
+      {X Z : Type} (z : nat -> X -> Z) (x : X) : nat -> Z := fun k => z (pi k) x.
 
-  Definition sample_seq (x : X) : nat -> Z := fun k => z k x.
+  Definition sample_seq {X Z : Type} (z : nat -> X -> Z) (x : X) : nat -> Z := fun k => z k x.
 
-  Example permuted_seq_at (x : X) (k : nat) : permuted_seq x k = z (pi k) x := idpath.
+  Example permuted_seq_at
+      {X Z : Type} (z : nat -> X -> Z)
+      (x : X) (k : nat) : permuted_seq z x k = z (pi k) x := idpath.
 
-  Example sample_seq_at (x : X) (k : nat) : sample_seq x k = z k x := idpath.
+  Example sample_seq_at
+      {X Z : Type} (z : nat -> X -> Z) (x : X) (k : nat) : sample_seq z x k = z k x := idpath.
 
-  #[local] Instance measurable_permuted : IsMeasurableMap permuted_seq
-    := measurable_into_seq permuted_seq (fun k => mz (pi k)).
+  #[local] Instance measurable_permuted
+      {X Z : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} {H1 : Measurable Z}
+      (z : nat -> X -> Z) (mz : forall k, IsMeasurableMap (z k)) : IsMeasurableMap (permuted_seq z)
+    := measurable_into_seq (permuted_seq z) (fun k => mz (pi k)).
 
-  #[local] Instance measurable_sample : IsMeasurableMap sample_seq
-    := measurable_into_seq sample_seq mz.
+  #[local] Instance measurable_sample
+      {X Z : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} {H1 : Measurable Z}
+      (z : nat -> X -> Z) (mz : forall k, IsMeasurableMap (z k)) : IsMeasurableMap (sample_seq z)
+    := measurable_into_seq (sample_seq z) mz.
 
   (** A finite cylinder pulled back along a map into sequences. *)
-  Lemma cylinder_preimage (f : X -> nat -> Z) (E : (nat -> Z) -> HProp) (N : nat)
+  Lemma cylinder_preimage `{ua : Univalence}
+      {X Z : Type} (f : X -> nat -> Z) (E : (nat -> Z) -> HProp) (N : nat)
     (A : nat -> Z -> HProp) (hA : forall h, E h <-> forall k, (k < N)%nat -> A k (h k))
     (N' : nat) (le : (N <= N')%nat)
     : (fun x => E (f x)) = sel_inter (fun k x => pad N A k (f x k)) (fun _ => true) N'.
@@ -118,30 +122,38 @@ Section Exchange.
   Qed.
 
   (** The sample_seq read at [pi] has the law of the sample_seq. *)
-  Theorem law_permuted (U : (nat -> Z) -> HProp) (mU : is_measurable U)
-    : P (preimage permuted_seq U) = P (preimage sample_seq U).
+  Theorem law_permuted `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{HasTrChoice0 : !HasTrChoice 0 nat} {X Z : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X}
+      {H1 : Measurable Z} `{H2 : !IsSigmaAlgebra Z} (P : (X -> HProp) -> R)
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (z : nat -> X -> Z)
+      (mz : forall k, IsMeasurableMap (z k)) (hi : IndependentSeq P z) (hl : IdenticalLaws P z)
+      (U : (nat -> Z) -> HProp) (mU : is_measurable U)
+    : P (preimage (permuted_seq z) U) = P (preimage (sample_seq z) U).
   Proof.
-    refine (measure_unique_choice (pushforward permuted_seq P) (pushforward sample_seq P)
+    refine (measure_unique_choice (pushforward (permuted_seq z) P) (pushforward (sample_seq z) P)
               IsFiniteCylinder measurable_finite_cylinder _ idpath U
               (generated_mono _ _ finite_of_cylinder U mU)).
     intros E [N [A [mA hA]]].
     unfold pushforward, preimage.
-    rewrite (cylinder_preimage permuted_seq E N A hA (N + N0)%nat _),
-      (cylinder_preimage sample_seq E N A hA (N + N0)%nat _).
-    exact (prob_permuted_inter (pad N A) (measurable_pad N A mA) (N + N0)%nat _).
+    rewrite (cylinder_preimage (permuted_seq z) E N A hA (N + N0)%nat _),
+      (cylinder_preimage (sample_seq z) E N A hA (N + N0)%nat _).
+    exact (prob_permuted_inter P z hi hl (pad N A) (measurable_pad N A mA) (N + N0)%nat _).
   Qed.
 
   (** So a measurable function of it has the same expectation. *)
-  Theorem expectation_permuted (G : (nat -> Z) -> R) (mG : IsMeasurableMap G)
-    : expectation P (fun x => G (permuted_seq x)) = expectation P (fun x => G (sample_seq x)).
+  Theorem expectation_permuted `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{HasTrChoice0 : !HasTrChoice 0 nat} {X Z : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X}
+      {H1 : Measurable Z} `{H2 : !IsSigmaAlgebra Z} (P : (X -> HProp) -> R)
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (z : nat -> X -> Z)
+      (mz : forall k, IsMeasurableMap (z k)) (hi : IndependentSeq P z) (hl : IdenticalLaws P z)
+      (G : (nat -> Z) -> R) (mG : IsMeasurableMap G)
+    : expectation P (fun x => G (permuted_seq z x)) = expectation P (fun x => G (sample_seq z x)).
   Proof.
     unfold expectation.
-    rewrite <- (integral_pushforward permuted_seq (pmeasure P) G),
-      <- (integral_pushforward sample_seq (pmeasure P) G).
+    rewrite <- (integral_pushforward (permuted_seq z) (pmeasure P) G),
+      <- (integral_pushforward (sample_seq z) (pmeasure P) G).
     apply integral_agree. intros V mV.
-    exact (ap of_real (law_permuted V mV)).
+    exact (ap of_real (law_permuted P z mz hi hl V mV)).
   Qed.
 
 End Exchange.
-
-End Classical.

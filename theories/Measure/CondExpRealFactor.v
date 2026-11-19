@@ -31,18 +31,13 @@ From Quince.Measure Require Import ExtendedArith SigmaAlgebra MeasurableMap Bore
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance measurable_ennreal.
 
 (** * 1. Parts of a product *)
 
 (** The positive part of a product. *)
-Lemma of_real_mult_parts (a b : R)
+Lemma of_real_mult_parts `{lem : ExcludedMiddle} `{ua : Univalence} (a b : R)
   : of_real (a * b) = of_real a * of_real b + of_real (- a) * of_real (- b).
 Proof.
   destruct (Rle_lt_dec 0 a) as [ha | ha], (Rle_lt_dec 0 b) as [hb | hb].
@@ -63,14 +58,14 @@ Proof.
 Qed.
 
 (** The negative part of a product. *)
-Lemma of_real_opp_mult_parts (a b : R)
+Lemma of_real_opp_mult_parts `{lem : ExcludedMiddle} `{ua : Univalence} (a b : R)
   : of_real (- (a * b)) = of_real a * of_real (- b) + of_real (- a) * of_real b.
 Proof.
   assert (e : - (a * b) = a * - b) by cring_paths. rewrite e, (of_real_mult_parts a (- b)).
   assert (e' : - - b = b) by cring_paths. rewrite e'. reflexivity.
 Qed.
 
-Example of_real_square_parts (a : R)
+Example of_real_square_parts `{lem : ExcludedMiddle} `{ua : Univalence} (a : R)
   : of_real (a * a) = of_real a * of_real a + of_real (- a) * of_real (- a)
   := of_real_mult_parts a a.
 
@@ -78,15 +73,14 @@ Example of_real_square_parts (a : R)
 
 Section Factor.
 
-  Context {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
-    (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu}
-    (G : (X -> HProp) -> Type) (sG : @IsSigmaAlgebra X G) (sub : forall U, G U -> is_measurable U).
-
   Local Notation Dp D := (fun x => of_real (D x)).
   Local Notation Dn D := (fun x => of_real (- D x)).
 
   (** The parts of [D] have the same integral over every set of [G]. *)
-  Lemma lintegral_parts_of_sets (D : X -> R) `{!IsIntegrable mu D}
+  Lemma lintegral_parts_of_sets `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (mu : (X -> HProp) -> ennreal) `{IsMeasure0 : !IsMeasure mu} (G : (X -> HProp) -> Type)
+      (sub : forall U, G U -> is_measurable U) (D : X -> R) `{!IsIntegrable mu D}
     (hD : forall A, G A -> integral mu (fun x => D x * rind A x) = 0)
     (A : X -> HProp) (gA : G A)
     : lintegral mu (fun x => Dn D x * indicator A x) = lintegral mu (fun x => Dp D x * indicator A x).
@@ -105,7 +99,11 @@ Section Factor.
     intros b a h. assert (e : a = a - b + b) by cring_paths. rewrite e, h. cring_paths.
   Qed.
 
-  Theorem integral_factor_of_sets (D : X -> R) `{!IsIntegrable mu D}
+  Theorem integral_factor_of_sets `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (mu : (X -> HProp) -> ennreal) `{IsMeasure0 : !IsMeasure mu} (G : (X -> HProp) -> Type)
+      (sG : @IsSigmaAlgebra X G) (sub : forall U, G U -> is_measurable U)
+      (D : X -> R) `{!IsIntegrable mu D}
     (hD : forall A, G A -> integral mu (fun x => D x * rind A x) = 0)
     (W : X -> R) (mW : @IsMeasurableMap X R G _ W)
     : integral mu (fun x => D x * W x) = 0.
@@ -113,9 +111,9 @@ Section Factor.
     pose proof (measurable_of_sub G sub W mW).
     pose proof (@measurable_of_real X G sG _ _ W mW) as mp.
     pose proof (@measurable_of_real X G sG _ _ _ (@measurable_real_opp _ _ X G sG W mW)) as mn.
-    pose proof (lintegral_factor_of_sets mu G sG sub (Dp D) (Dn D) (lintegral_parts_of_sets D hD) _ mp)
+    pose proof (lintegral_factor_of_sets mu G sG sub (Dp D) (Dn D) (lintegral_parts_of_sets mu G sub D hD) _ mp)
       as ep.
-    pose proof (lintegral_factor_of_sets mu G sG sub (Dp D) (Dn D) (lintegral_parts_of_sets D hD) _ mn)
+    pose proof (lintegral_factor_of_sets mu G sG sub (Dp D) (Dn D) (lintegral_parts_of_sets mu G sub D hD) _ mn)
       as en.
     unfold integral.
     rewrite (lintegral_ext mu _ _ (fun x => of_real_mult_parts (D x) (W x))),
@@ -127,5 +125,3 @@ Section Factor.
   Qed.
 
 End Factor.
-
-End Classical.

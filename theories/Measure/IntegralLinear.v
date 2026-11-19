@@ -35,25 +35,22 @@ From Quince.Measure Require Import ExtendedArith SigmaAlgebra MeasurableMap Bore
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_ennreal.
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance measurable_ennreal_plus.
 
 (** * 1. Positive and negative parts of a sum *)
 
-Lemma of_real_max (t : R) : of_real t = of_real (Rmax t 0).
+Lemma of_real_max `{lem : ExcludedMiddle} `{ua : Univalence}
+    (t : R) : of_real t = of_real (Rmax t 0).
 Proof.
   destruct (Rle_lt_dec t 0) as [l | l].
   - rewrite (Rmax_right _ _ l), of_real_zero. exact (of_real_nonpos t l).
   - rewrite (Rmax_left _ _ (Rlt_le_incl _ _ l)). reflexivity.
 Qed.
 
-Lemma of_real_plus3 (x y z : R) (hx : 0 ≤ x) (hy : 0 ≤ y) (hz : 0 ≤ z)
+Lemma of_real_plus3 `{lem : ExcludedMiddle} `{ua : Univalence}
+    (x y z : R) (hx : 0 ≤ x) (hy : 0 ≤ y) (hz : 0 ≤ z)
   : of_real (x + (y + z)) = of_real x + (of_real y + of_real z).
 Proof.
   rewrite (of_real_plus x _ hx (Rplus_le_0_compat _ _ hy hz)).
@@ -61,7 +58,7 @@ Proof.
 Qed.
 
 (** The positive and negative parts of [a = b + c]. *)
-Lemma of_real_parts_plus (a b c : R) (e : a = b + c)
+Lemma of_real_parts_plus `{lem : ExcludedMiddle} `{ua : Univalence} (a b c : R) (e : a = b + c)
   : of_real a + (of_real (- b) + of_real (- c)) = of_real (- a) + (of_real b + of_real c).
 Proof.
   refine (ap011 plus (of_real_max a) (ap011 plus (of_real_max (- b)) (of_real_max (- c)))
@@ -76,23 +73,23 @@ Proof.
 Qed.
 
 (** Read back the identity of the parts as one of differences. *)
-Lemma parts_shuffle (p q r s t u : R) (e : p + (q + r) = s + (t + u)) : p - s = (t - q) + (u - r).
+Lemma parts_shuffle `{ua : Univalence}
+    (p q r s t u : R) (e : p + (q + r) = s + (t + u)) : p - s = (t - q) + (u - r).
 Proof. refine (_ @ ap (fun z => z - (q + r) - s) e @ _); cring_paths. Qed.
 
 
-Example parts_one
+Example parts_one `{lem : ExcludedMiddle} `{ua : Univalence}
   : of_real (1 : R) + (of_real (- (1 : R)) + of_real (- (0 : R)))
     = of_real (- (1 : R)) + (of_real (1 : R) + of_real (0 : R)).
 Proof. exact (of_real_parts_plus 1 1 0 ltac:(cring_paths)). Qed.
 
 Section Linear.
 
-  Context {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
-    (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu}.
-
   (** * 2. Linearity and monotonicity *)
 
-  Theorem integral_opp (f : X -> R) : integral mu (fun x => - f x) = - integral mu f.
+  Theorem integral_opp `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} (mu : (X -> HProp) -> ennreal)
+      (f : X -> R) : integral mu (fun x => - f x) = - integral mu f.
   Proof.
     unfold integral.
     rewrite (lintegral_ext mu (fun x => of_real (- - f x)) (fun x => of_real (f x))).
@@ -100,7 +97,10 @@ Section Linear.
     - intros x. rewrite Ropp_involutive. reflexivity.
   Qed.
 
-  Lemma integral_scal_nonneg (c : R) (hc : 0 ≤ c) (f : X -> R) `{!IsMeasurableMap f}
+  Lemma integral_scal_nonneg `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (mu : (X -> HProp) -> ennreal) `{IsMeasure0 : !IsMeasure mu}
+      (c : R) (hc : 0 ≤ c) (f : X -> R) `{!IsMeasurableMap f}
     : integral mu (fun x => c * f x) = c * integral mu f.
   Proof.
     pose (a := (c; hc) : nonneg_real). unfold integral.
@@ -114,17 +114,23 @@ Section Linear.
     - intros x. rewrite <- (of_real_scale a). apply ap. cbn. cring_paths.
   Qed.
 
-  Theorem integral_scal (c : R) (f : X -> R) `{!IsMeasurableMap f}
+  Theorem integral_scal `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (mu : (X -> HProp) -> ennreal) `{IsMeasure0 : !IsMeasure mu}
+      (c : R) (f : X -> R) `{!IsMeasurableMap f}
     : integral mu (fun x => c * f x) = c * integral mu f.
   Proof.
-    destruct (Rle_lt_dec 0 c) as [l | l]; [exact (integral_scal_nonneg c l f) |].
+    destruct (Rle_lt_dec 0 c) as [l | l]; [exact (integral_scal_nonneg mu c l f) |].
     assert (l' : 0 ≤ - c) by linarith.
     rewrite (ap (integral mu) (path_forall (fun x => c * f x) (fun x => - c * - f x)
                             (fun x => (ltac:(cring_paths) : c * f x = - c * - f x)))).
-    rewrite (integral_scal_nonneg (- c) l' (fun x => - f x)), integral_opp. cring_paths.
+    rewrite (integral_scal_nonneg mu (- c) l' (fun x => - f x)), (integral_opp mu). cring_paths.
   Qed.
 
-  Theorem integral_plus (f g : X -> R) `{!IsIntegrable mu f} `{!IsIntegrable mu g}
+  Theorem integral_plus `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (mu : (X -> HProp) -> ennreal) `{IsMeasure0 : !IsMeasure mu}
+      (f g : X -> R) `{!IsIntegrable mu f} `{!IsIntegrable mu g}
     : integral mu (fun x => f x + g x) = integral mu f + integral mu g.
   Proof.
     assert (e : lintegral mu (fun x => of_real (f x + g x))
@@ -147,7 +153,10 @@ Section Linear.
     unfold integral. rewrite (parts_shuffle _ _ _ _ _ _ e'). cring_paths.
   Qed.
 
-  Theorem integral_mono (f g : X -> R) `{!IsIntegrable mu f} `{!IsIntegrable mu g}
+  Theorem integral_mono `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (mu : (X -> HProp) -> ennreal) `{IsMeasure0 : !IsMeasure mu}
+      (f g : X -> R) `{!IsIntegrable mu f} `{!IsIntegrable mu g}
     (h : forall x, f x ≤ g x)
     : integral mu f ≤ integral mu g.
   Proof.
@@ -160,19 +169,24 @@ Section Linear.
     linarith.
   Qed.
 
-  Theorem integral_abs_le (f : X -> R) `{!IsIntegrable mu f}
+  Theorem integral_abs_le `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (mu : (X -> HProp) -> ennreal) `{IsMeasure0 : !IsMeasure mu}
+      (f : X -> R) `{!IsIntegrable mu f}
     : Rabs (integral mu f) ≤ integral mu (fun x => Rabs (f x)).
   Proof.
     apply Rabs_le.
-    - rewrite <- integral_opp. refine (integral_mono (fun x => - Rabs (f x)) f _). intros x.
+    - rewrite <- (integral_opp mu). refine (integral_mono mu (fun x => - Rabs (f x)) f _). intros x.
       pose proof (Rle_abs (- f x)) as p. rewrite Rabs_Ropp in p. linarith.
-    - refine (integral_mono f (fun x => Rabs (f x)) _). intros x. exact (Rle_abs _).
+    - refine (integral_mono mu f (fun x => Rabs (f x)) _). intros x. exact (Rle_abs _).
   Qed.
 
 
   (** * 3. Finite sums *)
 
-  Lemma integrable_sum_fin (n : nat) (h : Fin n -> X -> R)
+  Lemma integrable_sum_fin `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (mu : (X -> HProp) -> ennreal) `{IsMeasure0 : !IsMeasure mu} (n : nat) (h : Fin n -> X -> R)
     (hi : forall k, IsIntegrable mu (h k))
     : IsIntegrable mu (fun x => sum_fin n (fun k => h k x)).
   Proof.
@@ -182,18 +196,18 @@ Section Linear.
       exact (integrable_plus mu _ _).
   Qed.
 
-  Lemma integral_sum_fin (n : nat) (h : Fin n -> X -> R)
+  Lemma integral_sum_fin `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (mu : (X -> HProp) -> ennreal) `{IsMeasure0 : !IsMeasure mu} (n : nat) (h : Fin n -> X -> R)
     (hi : forall k, IsIntegrable mu (h k))
     : integral mu (fun x => sum_fin n (fun k => h k x)) = sum_fin n (fun k => integral mu (h k)).
   Proof.
     induction n as [| n IH].
     - exact (integral_zero mu).
-    - pose proof (integrable_sum_fin n (fun k => h (inl k)) (fun k => hi (inl k))).
+    - pose proof (integrable_sum_fin mu n (fun k => h (inl k)) (fun k => hi (inl k))).
       pose proof (hi (inr tt)).
-      refine (integral_plus _ _ @ _).
+      refine (integral_plus mu _ _ @ _).
       exact (ap (fun w => w + _) (IH (fun k => h (inl k)) (fun k => hi (inl k)))).
   Qed.
 
 End Linear.
-
-End Classical.

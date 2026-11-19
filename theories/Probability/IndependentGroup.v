@@ -49,11 +49,6 @@ From Quince.Probability Require Import ProbabilityMeasure FiniteSelection Indepe
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 
@@ -61,13 +56,15 @@ Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** The events [∩ Z j⁻¹(A j)] over the [j < n] labelled [i], for Borel
     [A]. *)
-Definition group_event {X : Type} (Z : nat -> X -> R) (c : nat -> nat) (n i : nat)
+Definition group_event `{lem : ExcludedMiddle} `{ua : Univalence}
+    {X : Type} (Z : nat -> X -> R) (c : nat -> nat) (n i : nat)
   (U : X -> HProp) : Type
   := {A : nat -> R -> HProp & ((forall j, is_measurable (A j))
         * (U = sel_inter (fun j => preimage (Z j) (A j)) (fibre_sel c i) n))%type}.
 
 (** With no coordinates, the one event of a label is [⊤]. *)
-Example group_event_none `{Funext} {X : Type} (Z : nat -> X -> R)
+Example group_event_none `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{Funext} {X : Type} (Z : nat -> X -> R)
   (c : nat -> nat) (i : nat)
   : group_event Z c 0 i ⊤
   := ((fun _ => ⊤); ((fun _ => measurable_top), idpath)).
@@ -82,7 +79,7 @@ Example group_vec_at {X : Type} (Z : nat -> X -> R) (x : X)
   : group_vec Z (fun _ => 0%nat) 1 0 x (inr tt) = Z 0%nat x
   := idpath.
 
-Lemma sel_inter_top {X : Type} (s : nat -> Bool) (N : nat)
+Lemma sel_inter_top `{ua : Univalence} {X : Type} (s : nat -> Bool) (N : nat)
   : sel_inter (fun _ => (⊤ : X -> HProp)) s N = ⊤.
 Proof.
   induction N as [| N IH]; [reflexivity |].
@@ -91,26 +88,27 @@ Qed.
 
 Section Group.
 
-  Context `{HasTrChoice 0 nat} {X : Type} `{IsSigmaAlgebra X}
-    (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}
-    (Z : nat -> X -> R) (mz : forall k, IsMeasurableMap (Z k)) (hi : IndependentRVSeq P Z)
-    (c : nat -> nat) (n : nat).
-
-  Global Instance ispisystem_group (i : nat) : IsPiSystem (group_event Z c n i).
+  Global Instance ispisystem_group `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} (Z : nat -> X -> R) (c : nat -> nat) (n : nat)
+      (i : nat) : IsPiSystem (group_event Z c n i).
   Proof.
     intros U V [A [mA eU]] [B [mB eV]].
     refine ((fun j => A j ⊓ B j); ((fun j => measurable_meet _ _ (mA j) (mB j)), _)).
     rewrite eU, eV. exact (sel_inter_meet _ _ _ n).
   Qed.
 
-  Lemma measurable_group_event (i : nat) (U : X -> HProp) (b : group_event Z c n i U)
+  Lemma measurable_group_event `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (Z : nat -> X -> R)
+      (mz : forall k, IsMeasurableMap (Z k)) (c : nat -> nat) (n : nat)
+      (i : nat) (U : X -> HProp) (b : group_event Z c n i U)
     : is_measurable U.
   Proof.
     destruct b as [A [mA e]]. rewrite e.
     exact (measurable_sel_inter _ (fun j => mz j _ (mA j)) _ n).
   Qed.
 
-  Lemma group_event_top (i : nat) : group_event Z c n i ⊤.
+  Lemma group_event_top `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} (Z : nat -> X -> R) (c : nat -> nat) (n : nat) (i : nat) : group_event Z c n i ⊤.
   Proof.
     refine ((fun _ => ⊤); ((fun _ => measurable_top), _)).
     exact (sel_inter_top _ n)^.
@@ -118,7 +116,9 @@ Section Group.
 
   (** * 2. Independence of the labels' σ-algebras *)
 
-  Lemma group_event_independent (U : nat -> X -> HProp) (b : forall k, group_event Z c n k (U k))
+  Lemma group_event_independent `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} (P : (X -> HProp) -> R) (Z : nat -> X -> R) (hi : IndependentRVSeq P Z)
+      (c : nat -> nat) (n : nat) (U : nat -> X -> HProp) (b : forall k, group_event Z c n k (U k))
     : MutuallyIndependent P U.
   Proof.
     intros s N.
@@ -144,17 +144,22 @@ Section Group.
     exact (hi A' mA' (fibre_sel c k) n)^.
   Qed.
 
-  Theorem group_independent (U : nat -> X -> HProp)
+  Theorem group_independent `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{HasTrChoice0 : !HasTrChoice 0 nat} {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X}
+      (P : (X -> HProp) -> R) `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (Z : nat -> X -> R)
+      (mz : forall k, IsMeasurableMap (Z k)) (hi : IndependentRVSeq P Z) (c : nat -> nat) (n : nat)
+      (U : nat -> X -> HProp)
     (g : forall k, measurable_generated (group_event Z c n k) (U k))
     : MutuallyIndependent P U.
   Proof.
-    exact (mutual_generated P (group_event Z c n) measurable_group_event group_event_top
-             group_event_independent U g).
+    exact (mutual_generated P (group_event Z c n) (measurable_group_event Z mz c n) (group_event_top Z c n)
+             (group_event_independent P Z hi c n) U g).
   Qed.
 
   (** * 3. The masked vectors *)
 
-  Lemma measurable_group_coord (i : nat) (j : Fin n)
+  Lemma measurable_group_coord `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} (Z : nat -> X -> R) (c : nat -> nat) (n : nat) (i : nat) (j : Fin n)
     : @IsMeasurableMap X R (measurable_generated (group_event Z c n i)) _
         (fun x => group_vec Z c n i x j).
   Proof.
@@ -179,28 +184,35 @@ Section Group.
         apply path_subset; intros x a; [destruct a | exact (nb a)].
   Qed.
 
-  Lemma measurable_group_vec (i : nat)
+  Lemma measurable_group_vec `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} (Z : nat -> X -> R) (c : nat -> nat) (n : nat) (i : nat)
     : @IsMeasurableMap X (Fin n -> R) (measurable_generated (group_event Z c n i)) _
         (group_vec Z c n i).
   Proof.
     exact (@measurable_into_vec _ _ X _ (issigmaalgebra_generated _) n _
-             (measurable_group_coord i)).
+             (measurable_group_coord Z c n i)).
   Qed.
 
   (** The masked vectors are independent. *)
-  Theorem independent_group_vec : IndependentSeq P (group_vec Z c n).
+  Theorem independent_group_vec `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{HasTrChoice0 : !HasTrChoice 0 nat} {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X}
+      (P : (X -> HProp) -> R) `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (Z : nat -> X -> R)
+      (mz : forall k, IsMeasurableMap (Z k)) (hi : IndependentRVSeq P Z) (c : nat -> nat) (n : nat)
+      : IndependentSeq P (group_vec Z c n).
   Proof.
-    intros A mA. apply group_independent. intros k. exact (measurable_group_vec k (A k) (mA k)).
+    intros A mA. apply (group_independent P Z mz hi c n). intros k. exact (measurable_group_vec Z c n k (A k) (mA k)).
   Qed.
 
   (** Measurable functions of the masked vectors are independent. *)
-  Corollary independent_group_map (g : nat -> (Fin n -> R) -> R)
+  Corollary independent_group_map `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{HasTrChoice0 : !HasTrChoice 0 nat} {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X}
+      (P : (X -> HProp) -> R) `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (Z : nat -> X -> R)
+      (mz : forall k, IsMeasurableMap (Z k)) (hi : IndependentRVSeq P Z) (c : nat -> nat) (n : nat)
+      (g : nat -> (Fin n -> R) -> R)
     (mg : forall k, IsMeasurableMap (g k))
     : IndependentRVSeq P (fun k x => g k (group_vec Z c n k x)).
   Proof.
-    intros A mA. exact (independent_group_vec (fun k => preimage (g k) (A k)) (fun k => mg k _ (mA k))).
+    intros A mA. exact (independent_group_vec P Z mz hi c n (fun k => preimage (g k) (A k)) (fun k => mg k _ (mA k))).
   Qed.
 
 End Group.
-
-End Classical.

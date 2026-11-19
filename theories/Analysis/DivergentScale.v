@@ -41,11 +41,6 @@ From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences LimitAlgebra LimitOrder Series ProductDivergent.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. A factor keeping a divergent series divergent *)
 
 Section Scale.
@@ -54,12 +49,13 @@ Section Scale.
   Local Notation G := (sum_range g).
 
   (** The factor [ρₙ = 1 / (1 + Σ_{k≤n} gₖ)]. *)
-  Definition scale (n : nat) : R := / (1 + sum_range g (S n)).
+  Definition scale `{lem : ExcludedMiddle} `{ua : Univalence}
+      (n : nat) : R := / (1 + sum_range g (S n)).
 
-  Lemma scale_pos (n : nat) : 0 < scale n.
+  Lemma scale_pos `{lem : ExcludedMiddle} `{ua : Univalence} (n : nat) : 0 < scale n.
   Proof. apply Rinv_pos. pose proof (sum_range_nonneg g (S n) (fun i _ => hg0 i)). linarith. Qed.
 
-  Theorem scale_lim : Un_cv scale 0.
+  Theorem scale_lim `{lem : ExcludedMiddle} `{ua : Univalence} : Un_cv scale 0.
   Proof.
     intros eps he. pose proof (hg (/ eps)) as w. strip_truncations. destruct w as [N hN].
     apply tr. exists N. intros n hn. specialize (hN (S n) (leq_succ_r hn)).
@@ -73,7 +69,8 @@ Section Scale.
     rewrite e2 in d. exact d.
   Qed.
 
-  Lemma scale_block (m n0 : nat) (n : nat) (hm : (m <= n)%nat) (hn : (n <= n0)%nat)
+  Lemma scale_block `{lem : ExcludedMiddle} `{ua : Univalence}
+      (m n0 : nat) (n : nat) (hm : (m <= n)%nat) (hn : (n <= n0)%nat)
     : (G n - G m) * / (1 + G n0)
       ≤ sum_range (fun k => scale k * g k) n - sum_range (fun k => scale k * g k) m.
   Proof.
@@ -97,7 +94,8 @@ Section Scale.
       rewrite e. assert (e2 : g n * scale n = scale n * g n) by cring_paths. rewrite e2 in k. linarith.
   Qed.
 
-  Theorem scale_diverge : cv_infty (sum_range (fun n => scale n * g n)).
+  Theorem scale_diverge `{lem : ExcludedMiddle} `{ua : Univalence}
+      : cv_infty (sum_range (fun n => scale n * g n)).
   Proof.
     set (H := sum_range (fun n => scale n * g n)).
     assert (hmono : forall m n, (m <= n)%nat -> H m ≤ H n).
@@ -128,7 +126,8 @@ End Scale.
 
 (** * 2. The scaled bound *)
 
-Lemma scaled_bound (t xa al b gm r : R) (hxa : 0 ≤ xa) (hb : 0 ≤ b) (hgm : 0 ≤ gm) (hr : 0 ≤ r)
+Lemma scaled_bound `{lem : ExcludedMiddle} `{ua : Univalence}
+    (t xa al b gm r : R) (hxa : 0 ≤ xa) (hb : 0 ≤ b) (hgm : 0 ≤ gm) (hr : 0 ≤ r)
   (h : Rabs t ≤ Rmax al ((1 + b - gm) * xa))
   : Rabs t ≤ Rmax (Rmax al ((1 + b) * r)) ((1 + b) * xa - r * gm).
 Proof.
@@ -151,21 +150,25 @@ Proof.
 Qed.
 
 Section Scaled.
-  Context (al b g : nat -> R) (hal0 : forall n, 0 ≤ al n) (hb0 : forall n, 0 ≤ b n)
-    (hg0 : forall n, 0 ≤ g n) (hal : Un_cv al 0) (lb : R) (hb : infinite_sum b lb)
-    (hg : cv_infty (sum_range g)).
 
-  Definition scaled_alpha (n : nat) : R := Rmax (al n) ((1 + b n) * scale g n).
+  Definition scaled_alpha `{lem : ExcludedMiddle} `{ua : Univalence}
+      (al b g : nat -> R) (n : nat) : R := Rmax (al n) ((1 + b n) * scale g n).
 
-  Definition scaled_gamma (n : nat) : R := scale g n * g n.
+  Definition scaled_gamma `{lem : ExcludedMiddle} `{ua : Univalence}
+      (g : nat -> R) (n : nat) : R := scale g n * g n.
 
-  Lemma scaled_alpha_nonneg (n : nat) : 0 ≤ scaled_alpha n.
+  Lemma scaled_alpha_nonneg `{lem : ExcludedMiddle} `{ua : Univalence}
+      (al b g : nat -> R) (hal0 : forall n, 0 ≤ al n) (n : nat) : 0 ≤ (scaled_alpha al b g) n.
   Proof. exact (Rle_trans _ _ _ (hal0 n) (Rmax_l _ _)). Qed.
 
-  Lemma scaled_gamma_nonneg (n : nat) : 0 ≤ scaled_gamma n.
+  Lemma scaled_gamma_nonneg `{lem : ExcludedMiddle} `{ua : Univalence}
+      (g : nat -> R) (hg0 : forall n, 0 ≤ g n) (n : nat) : 0 ≤ (scaled_gamma g) n.
   Proof. exact (Rmult_le_pos _ _ (Rlt_le_incl _ _ (scale_pos g hg0 n)) (hg0 n)). Qed.
 
-  Theorem scaled_alpha_lim : Un_cv scaled_alpha 0.
+  Theorem scaled_alpha_lim `{lem : ExcludedMiddle} `{ua : Univalence}
+      (al b g : nat -> R) (hal0 : forall n, 0 ≤ al n) (hb0 : forall n, 0 ≤ b n)
+      (hg0 : forall n, 0 ≤ g n) (hal : Un_cv al 0) (lb : R) (hb : infinite_sum b lb)
+      (hg : cv_infty (sum_range g)) : Un_cv (scaled_alpha al b g) 0.
   Proof.
     assert (c1 : Un_cv (fun n => (1 + b n) * scale g n) 0).
     { pose proof (CV_mult _ _ _ _ (CV_plus _ _ _ _ (Un_cv_const 1) (infinite_sum_cv_0 b lb hb))
@@ -174,18 +177,22 @@ Section Scaled.
     assert (c2 : Un_cv (fun n => al n + (1 + b n) * scale g n) 0).
     { pose proof (CV_plus _ _ _ _ hal c1) as c. assert (e : (0 : R) + 0 = 0) by cring_paths.
       rewrite e in c. exact c. }
-    refine (Un_cv_squeeze (fun _ => 0) _ _ _ (Un_cv_const 0) c2 scaled_alpha_nonneg (fun n => _)).
+    refine (Un_cv_squeeze (fun _ => 0) _ _ _ (Un_cv_const 0) c2 (scaled_alpha_nonneg al b g hal0) (fun n => _)).
     pose proof (Rmult_le_pos _ _ (ltac:(pose proof (hb0 n); linarith) : 0 ≤ 1 + b n)
                   (Rlt_le_incl _ _ (scale_pos g hg0 n))).
     pose proof (hal0 n). unfold scaled_alpha. apply Rmax_lub; linarith.
   Qed.
 
-  Theorem scaled_gamma_diverge : cv_infty (sum_range scaled_gamma).
+  Theorem scaled_gamma_diverge `{lem : ExcludedMiddle} `{ua : Univalence}
+      (g : nat -> R) (hg0 : forall n, 0 ≤ g n) (hg : cv_infty (sum_range g))
+      : cv_infty (sum_range (scaled_gamma g)).
   Proof. exact (scale_diverge g hg0 hg). Qed.
 
-  Theorem scaled_step (n : nat) (t xa : R) (hxa : 0 ≤ xa)
+  Theorem scaled_step `{lem : ExcludedMiddle} `{ua : Univalence}
+      (al b g : nat -> R) (hb0 : forall n, 0 ≤ b n) (hg0 : forall n, 0 ≤ g n)
+      (n : nat) (t xa : R) (hxa : 0 ≤ xa)
     (h : Rabs t ≤ Rmax (al n) ((1 + b n - g n) * xa))
-    : Rabs t ≤ Rmax (scaled_alpha n) ((1 + b n) * xa - scaled_gamma n).
+    : Rabs t ≤ Rmax (scaled_alpha al b g n) ((1 + b n) * xa - (scaled_gamma g) n).
   Proof.
     exact (scaled_bound t xa (al n) (b n) (g n) (scale g n) hxa (hb0 n) (hg0 n)
              (Rlt_le_incl _ _ (scale_pos g hg0 n)) h).
@@ -194,12 +201,12 @@ End Scaled.
 
 (** * 3. Examples *)
 
-Example scale_ones : scale (fun _ => 1) 0 = / (1 + (0 + 1)) := idpath.
+Example scale_ones `{lem : ExcludedMiddle} `{ua : Univalence}
+    : scale (fun _ => 1) 0 = / (1 + (0 + 1)) := idpath.
 
-Example scaled_gamma_ones : scaled_gamma (fun _ => 1) 0 = / (1 + (0 + 1)) * 1 := idpath.
+Example scaled_gamma_ones `{lem : ExcludedMiddle} `{ua : Univalence}
+    : scaled_gamma (fun _ => 1) 0 = / (1 + (0 + 1)) * 1 := idpath.
 
-Example scaled_alpha_zeros
+Example scaled_alpha_zeros `{lem : ExcludedMiddle} `{ua : Univalence}
   : scaled_alpha (fun _ => 0) (fun _ => 0) (fun _ => 1) 0 = Rmax 0 ((1 + 0) * / (1 + (0 + 1)))
   := idpath.
-
-End Classical.

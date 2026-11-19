@@ -35,67 +35,79 @@ From Quince.Measure Require Import ExtendedArith SigmaAlgebra MeasurableMap Exte
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_ennreal.
 
 Section Integral.
 
-  Context {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
-    (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu}.
-
   (** * 1. The integral *)
 
-  Definition below_rep (f : X -> ennreal) (s : ennreal) : Type
+  Definition below_rep `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} (mu : (X -> HProp) -> ennreal)
+      (f : X -> ennreal) (s : ennreal) : Type
     := merely {l : srep X & ((srep_measurable l * (forall x, srep_value l x ≤ f x))
                              * (s = srep_integral mu l))%type}.
 
-  Example below_rep_at (f : X -> ennreal) (s : ennreal)
-    : below_rep f s = merely {l : srep X & ((srep_measurable l * (forall x, srep_value l x ≤ f x))
+  Example below_rep_at `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} (mu : (X -> HProp) -> ennreal) (f : X -> ennreal) (s : ennreal)
+    : below_rep mu f s = merely {l : srep X & ((srep_measurable l * (forall x, srep_value l x ≤ f x))
                                             * (s = srep_integral mu l))%type} := idpath.
 
-  Definition lintegral (f : X -> ennreal) : ennreal := sup_set (below_rep f).
+  Definition lintegral `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} (mu : (X -> HProp) -> ennreal)
+      (f : X -> ennreal) : ennreal := sup_set (below_rep mu f).
 
-  Example lintegral_at (f : X -> ennreal) : lintegral f = sup_set (below_rep f) := idpath.
+  Example lintegral_at `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} (mu : (X -> HProp) -> ennreal)
+      (f : X -> ennreal) : lintegral mu f = sup_set (below_rep mu f) := idpath.
 
-  Lemma le_lintegral (f : X -> ennreal) (l : srep X) (ml : srep_measurable l)
-    (h : forall x, srep_value l x ≤ f x) : srep_integral mu l ≤ lintegral f.
+  Lemma le_lintegral `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} (mu : (X -> HProp) -> ennreal)
+      (f : X -> ennreal) (l : srep X) (ml : srep_measurable l)
+    (h : forall x, srep_value l x ≤ f x) : srep_integral mu l ≤ (lintegral mu) f.
   Proof. exact (le_sup_set _ _ (tr (l; ((ml, h), idpath)))). Qed.
 
-  Lemma lintegral_le (f : X -> ennreal) (t : ennreal)
+  Lemma lintegral_le `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} (mu : (X -> HProp) -> ennreal) (f : X -> ennreal) (t : ennreal)
     (h : forall l, srep_measurable l -> (forall x, srep_value l x ≤ f x)
                    -> srep_integral mu l ≤ t)
-    : lintegral f ≤ t.
+    : lintegral mu f ≤ t.
   Proof.
     apply sup_set_le. intros s b. strip_truncations. destruct b as [l [[ml hl] e]].
     rewrite e. exact (h l ml hl).
   Qed.
 
-  Theorem lintegral_mono (f g : X -> ennreal) (h : forall x, f x ≤ g x)
-    : lintegral f ≤ lintegral g.
+  Theorem lintegral_mono `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} (mu : (X -> HProp) -> ennreal)
+      (f g : X -> ennreal) (h : forall x, f x ≤ g x)
+    : lintegral mu f ≤ (lintegral mu) g.
   Proof.
-    apply lintegral_le. intros l ml hl.
-    exact (le_lintegral g l ml (fun x => transitivity (hl x) (h x))).
+    apply (lintegral_le mu). intros l ml hl.
+    exact (le_lintegral mu g l ml (fun x => transitivity (hl x) (h x))).
   Qed.
 
-  Theorem lintegral_srep (l : srep X) (ml : srep_measurable l)
-    : lintegral (srep_value l) = srep_integral mu l.
+  Theorem lintegral_srep `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (mu : (X -> HProp) -> ennreal) `{IsMeasure0 : !IsMeasure mu}
+      (l : srep X) (ml : srep_measurable l)
+    : lintegral mu (srep_value l) = srep_integral mu l.
   Proof.
     apply (antisymmetry (≤)).
-    - apply lintegral_le. intros l' ml' h. exact (srep_integral_mono mu l' l ml' ml h).
-    - exact (le_lintegral _ l ml (fun x => reflexivity _)).
+    - apply (lintegral_le mu). intros l' ml' h. exact (srep_integral_mono mu l' l ml' ml h).
+    - exact (le_lintegral mu _ l ml (fun x => reflexivity _)).
   Qed.
 
-  Corollary lintegral_zero : lintegral (fun _ => 0) = 0.
-  Proof. exact (lintegral_srep nil tt). Qed.
+  Corollary lintegral_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (mu : (X -> HProp) -> ennreal) `{IsMeasure0 : !IsMeasure mu} : lintegral mu (fun _ => 0) = 0.
+  Proof. exact (lintegral_srep mu nil tt). Qed.
 
-  Corollary lintegral_indicator (c : nonneg_real) (A : X -> HProp) (mA : is_measurable A)
-    : lintegral (srep_value ((c, A) :: nil)) = inl c * mu A.
+  Corollary lintegral_indicator `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (mu : (X -> HProp) -> ennreal) `{IsMeasure0 : !IsMeasure mu}
+      (c : nonneg_real) (A : X -> HProp) (mA : is_measurable A)
+    : lintegral mu (srep_value ((c, A) :: nil)) = inl c * mu A.
   Proof.
-    rewrite (lintegral_srep ((c, A) :: nil) (mA, tt)). unfold srep_integral.
+    rewrite (lintegral_srep mu ((c, A) :: nil) (mA, tt)). unfold srep_integral.
     cbn [srep_integral_on].
     rewrite ennreal_plus_zero_r.
     exact (ap (fun t => inl c * t) (emeasure_ext mu _ _ (fun x w => fst w) (fun x a => (a, tt)))).
@@ -103,7 +115,10 @@ Section Integral.
 
   (** * 2. The monotone convergence theorem *)
 
-  Lemma srep_integral_restrict_mono (l : srep X) (ml : srep_measurable l)
+  Lemma srep_integral_restrict_mono `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (mu : (X -> HProp) -> ennreal) `{IsMeasure0 : !IsMeasure mu}
+      (l : srep X) (ml : srep_measurable l)
     (E E' : X -> HProp) (mE : is_measurable E) (mE' : is_measurable E') (s : subset E E')
     : srep_integral mu (srep_restrict E l) ≤ srep_integral mu (srep_restrict E' l).
   Proof.
@@ -117,7 +132,10 @@ Section Integral.
     - exact (measurable_meet _ _ (measurable_meet _ _ mA mE') measurable_top).
   Qed.
 
-  Lemma srep_integral_restrict_sup (l : srep X) (ml : srep_measurable l)
+  Lemma srep_integral_restrict_sup `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (mu : (X -> HProp) -> ennreal) `{IsMeasure0 : !IsMeasure mu}
+      (l : srep X) (ml : srep_measurable l)
     (E : nat -> X -> HProp) (mE : forall n, is_measurable (E n))
     (inc : forall n, subset (E n) (E (S n))) (cov : forall x, merely {n : nat & E n x})
     : sup_seq (fun n => srep_integral mu (srep_restrict (E n) l)) = srep_integral mu l.
@@ -133,7 +151,7 @@ Section Integral.
     change (sup_seq (fun n => inl c * mu (U n) + srep_integral mu (srep_restrict (E n) l))
             = inl c * mu (A ⊓ ⊤) + srep_integral mu l).
     rewrite (sup_seq_plus _ _ (fun n => ennreal_mult_le_compat_l _ _ _ (incU n))
-               (fun n => srep_integral_restrict_mono l ml _ _ (mE n) (mE (S n)) (inc n))).
+               (fun n => (srep_integral_restrict_mono mu) l ml _ _ (mE n) (mE (S n)) (inc n))).
     rewrite sup_seq_mult_l, (IH ml). apply (ap (fun t => inl c * t + _)).
     refine (sup_seq_of_is_sup _ _ _).
     refine (transport (is_sup _) _ (emeasure_continuous_below mu U mU _)).
@@ -144,7 +162,8 @@ Section Integral.
     - intros n x w. exact ((fst (fst w), inc n x (snd (fst w))), tt).
   Qed.
 
-  Lemma srep_value_fin (l : srep X) (x : X) : {v : nonneg_real & srep_value l x = inl v}.
+  Lemma srep_value_fin `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} (l : srep X) (x : X) : {v : nonneg_real & srep_value l x = inl v}.
   Proof.
     induction l as [| [c A] l [v e]]; [exact (_; idpath) |].
     cbn [srep_value]. rewrite e.
@@ -153,7 +172,8 @@ Section Integral.
     - rewrite (indicator_out A x na). exact (_; idpath).
   Qed.
 
-  Lemma frac_mul_not_ge (m : nat) (v : R) (vp : 0 < v) (vv : v ≤ (frac m).1 * v) : Empty.
+  Lemma frac_mul_not_ge `{lem : ExcludedMiddle} `{ua : Univalence}
+      (m : nat) (v : R) (vp : 0 < v) (vv : v ≤ (frac m).1 * v) : Empty.
   Proof.
     rewrite frac_eq in vv. pose proof (Rmult_lt_0_compat _ _ (Rinv_pos _ (INR_S_pos m)) vp) as pwv.
     assert (d : (1 - / INR (S m)) * v = v - / INR (S m) * v) by cring_paths.
@@ -162,7 +182,8 @@ Section Integral.
 
   (** A simple function below the supremum of a sequence, scaled by
       [frac m], lies below some term of the sequence. *)
-  Lemma frac_eventually_below (u : nat -> X -> ennreal) (l : srep X) (m : nat) (x : X)
+  Lemma frac_eventually_below `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} (u : nat -> X -> ennreal) (l : srep X) (m : nat) (x : X)
     (hl : srep_value l x ≤ sup_seq (fun n => u n x))
     : merely {n : nat & srep_value (srep_scale (frac m) l) x ≤ u n x}.
   Proof.
@@ -180,7 +201,8 @@ Section Integral.
     assert (z : (frac m).1 * 0 = 0) by cring_paths. rewrite z. exact (Rle_refl 0).
   Qed.
 
-  Lemma srep_value_restrict_le (l : srep X) (f : X -> ennreal) (E : X -> HProp)
+  Lemma srep_value_restrict_le `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} (l : srep X) (f : X -> ennreal) (E : X -> HProp)
     (hE : forall x, E x -> srep_value l x ≤ f x) (x : X)
     : srep_value (srep_restrict E l) x ≤ f x.
   Proof.
@@ -189,28 +211,29 @@ Section Integral.
     - rewrite (srep_value_restrict_out _ _ x ne). exact (zero_le _).
   Qed.
 
-  Theorem lintegral_sup_seq (u : nat -> X -> ennreal) (hu : forall n, IsMeasurableMap (u n))
+  Theorem lintegral_sup_seq `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (mu : (X -> HProp) -> ennreal) `{IsMeasure0 : !IsMeasure mu}
+      (u : nat -> X -> ennreal) (hu : forall n, IsMeasurableMap (u n))
     (inc : forall n x, u n x ≤ u (S n) x)
-    : lintegral (fun x => sup_seq (fun n => u n x)) = sup_seq (fun n => lintegral (u n)).
+    : lintegral mu (fun x => sup_seq (fun n => u n x)) = sup_seq (fun n => (lintegral mu) (u n)).
   Proof.
     apply (antisymmetry (≤)).
-    2:{ apply sup_seq_le. intros n. apply lintegral_mono. intros x.
+    2:{ apply sup_seq_le. intros n. apply (lintegral_mono mu). intros x.
         exact (le_sup_seq (fun n => u n x) n). }
-    apply lintegral_le. intros l ml hl. apply le_of_frac. intros m.
+    apply (lintegral_le mu). intros l ml hl. apply le_of_frac. intros m.
     pose (la := srep_scale (frac m) l). pose proof (srep_measurable_scale (frac m) l ml) as mla.
     pose proof (measurable_srep_value la mla).
     pose (E := fun n x => Build_HProp (srep_value la x ≤ u n x)).
     assert (mE : forall n, is_measurable (E n)).
     { intros n. pose proof (hu n). exact (measurable_le_fun (srep_value la) (u n)). }
-    change (inl (frac m) * srep_integral mu l ≤ sup_seq (fun n => lintegral (u n))).
+    change (inl (frac m) * srep_integral mu l ≤ sup_seq (fun n => (lintegral mu) (u n))).
     rewrite <- (srep_integral_scale mu (frac m) l).
-    rewrite <- (srep_integral_restrict_sup la mla E mE (fun n x e => transitivity e (inc n x))
+    rewrite <- (srep_integral_restrict_sup mu la mla E mE (fun n x e => transitivity e (inc n x))
                  (fun x => frac_eventually_below u l m x (hl x))).
     apply sup_seq_mono. intros n.
-    exact (le_lintegral _ _ (srep_measurable_restrict _ (mE n) _ mla)
+    exact (le_lintegral mu _ _ (srep_measurable_restrict _ (mE n) _ mla)
              (srep_value_restrict_le la (u n) (E n) (fun x e => e))).
   Qed.
 
 End Integral.
-
-End Classical.

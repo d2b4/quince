@@ -40,53 +40,60 @@ From Quince.Measure Require Import ExtendedArith SigmaAlgebra MeasurableMap Bore
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance measurable_ennreal.
 
 Section CondExpPos.
 
-  Context {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
-    (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu}.
-
   (** * 1. The relation *)
 
-  Definition is_cond_exp_pos (G : (X -> HProp) -> Type) (f g : X -> ennreal) : Type
+  Definition is_cond_exp_pos `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} (mu : (X -> HProp) -> ennreal)
+      (G : (X -> HProp) -> Type) (f g : X -> ennreal) : Type
     := prod (@IsMeasurableMap X ennreal G _ g)
          (forall A, G A -> lintegral mu (fun x => g x * indicator A x)
                            = lintegral mu (fun x => f x * indicator A x)).
 
-  Example is_cond_exp_pos_at (G : (X -> HProp) -> Type) (f g : X -> ennreal)
-    : is_cond_exp_pos G f g
+  Example is_cond_exp_pos_at `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} (mu : (X -> HProp) -> ennreal)
+      (G : (X -> HProp) -> Type) (f g : X -> ennreal)
+    : is_cond_exp_pos mu G f g
       = prod (@IsMeasurableMap X ennreal G _ g)
           (forall A, G A -> lintegral mu (fun x => g x * indicator A x)
                             = lintegral mu (fun x => f x * indicator A x))
     := idpath.
 
-  Global Instance ishprop_is_cond_exp_pos (G : (X -> HProp) -> Type) (sG : @IsSigmaAlgebra X G)
-    (f g : X -> ennreal) : IsHProp (is_cond_exp_pos G f g).
+  Global Instance ishprop_is_cond_exp_pos `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} (mu : (X -> HProp) -> ennreal)
+      (G : (X -> HProp) -> Type) (sG : @IsSigmaAlgebra X G)
+    (f g : X -> ennreal) : IsHProp (is_cond_exp_pos mu G f g).
   Proof.
     pose proof (ishprop_ismeasurablemap (H := G) (IsSigmaAlgebra0 := sG) (Y := ennreal)). unfold is_cond_exp_pos. exact _.
   Qed.
 
-  Context (G : (X -> HProp) -> Type) (sG : @IsSigmaAlgebra X G) (sub : forall U, G U -> is_measurable U).
-
-  Lemma measurable_of_sub {Y : Type} `{Measurable Y} (g : X -> Y) (mg : @IsMeasurableMap X Y G _ g)
+  Lemma measurable_of_sub
+      {X : Type} `{H : Measurable X} (G : (X -> HProp) -> Type)
+      (sub : forall U, G U -> is_measurable U)
+      {Y : Type} `{Measurable Y} (g : X -> Y) (mg : @IsMeasurableMap X Y G _ g)
     : IsMeasurableMap g.
   Proof. intros V mV. exact (sub _ (mg V mV)). Qed.
 
   (** * 2. Existence and uniqueness *)
 
-  Theorem cond_exp_pos_ex `{HasTrChoice 0 nat} (hfin : forall U, mu U <> infty)
-    (f : X -> ennreal) `{!IsMeasurableMap f} : merely {g : X -> ennreal & is_cond_exp_pos G f g}.
+  Theorem cond_exp_pos_ex `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (mu : (X -> HProp) -> ennreal) `{IsMeasure0 : !IsMeasure mu} (G : (X -> HProp) -> Type)
+      (sG : @IsSigmaAlgebra X G) (sub : forall U, G U -> is_measurable U)
+      `{HasTrChoice 0 nat} (hfin : forall U, mu U <> infty)
+    (f : X -> ennreal) `{!IsMeasurableMap f} : merely {g : X -> ennreal & (is_cond_exp_pos mu) G f g}.
   Proof. exact (cond_exp_pos_exists mu hfin G sG sub f). Qed.
 
-  Theorem cond_exp_pos_unique (hfin : forall U, mu U <> infty) (f g g' : X -> ennreal)
-    (hg : is_cond_exp_pos G f g) (hg' : is_cond_exp_pos G f g') : ae mu (fun x => g x = g' x).
+  Theorem cond_exp_pos_unique `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (mu : (X -> HProp) -> ennreal) `{IsMeasure0 : !IsMeasure mu} (G : (X -> HProp) -> Type)
+      (sG : @IsSigmaAlgebra X G) (sub : forall U, G U -> is_measurable U)
+      (hfin : forall U, mu U <> infty) (f g g' : X -> ennreal)
+    (hg : is_cond_exp_pos mu G f g) (hg' : is_cond_exp_pos mu G f g') : ae mu (fun x => g x = g' x).
   Proof.
     destruct hg as [mg pg], hg' as [mg' pg'].
     exact (ae_eq_of_lsets mu hfin G sG sub g g' mg mg' (fun A gA => pg A gA @ (pg' A gA)^)).
@@ -94,8 +101,12 @@ Section CondExpPos.
 
   (** * 3. Laws *)
 
-  Theorem cond_exp_pos_mono (hfin : forall U, mu U <> infty) (f f' g g' : X -> ennreal)
-    (l : ae mu (fun x => f x ≤ f' x)) (hg : is_cond_exp_pos G f g) (hg' : is_cond_exp_pos G f' g')
+  Theorem cond_exp_pos_mono `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (mu : (X -> HProp) -> ennreal) `{IsMeasure0 : !IsMeasure mu} (G : (X -> HProp) -> Type)
+      (sG : @IsSigmaAlgebra X G) (sub : forall U, G U -> is_measurable U)
+      (hfin : forall U, mu U <> infty) (f f' g g' : X -> ennreal)
+    (l : ae mu (fun x => f x ≤ f' x)) (hg : is_cond_exp_pos mu G f g) (hg' : is_cond_exp_pos mu G f' g')
     : ae mu (fun x => g x ≤ g' x).
   Proof.
     destruct hg as [mg pg], hg' as [mg' pg'].
@@ -104,13 +115,17 @@ Section CondExpPos.
     exact (ae_mono mu _ _ (fun x q => ennreal_mult_le_compat_r _ _ _ q) l).
   Qed.
 
-  Theorem cond_exp_pos_plus (f f' g g' : X -> ennreal) `{!IsMeasurableMap f} `{!IsMeasurableMap f'}
-    (hg : is_cond_exp_pos G f g) (hg' : is_cond_exp_pos G f' g')
-    : is_cond_exp_pos G (fun x => f x + f' x) (fun x => g x + g' x).
+  Theorem cond_exp_pos_plus `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (mu : (X -> HProp) -> ennreal) `{IsMeasure0 : !IsMeasure mu} (G : (X -> HProp) -> Type)
+      (sG : @IsSigmaAlgebra X G) (sub : forall U, G U -> is_measurable U)
+      (f f' g g' : X -> ennreal) `{!IsMeasurableMap f} `{!IsMeasurableMap f'}
+    (hg : is_cond_exp_pos mu G f g) (hg' : is_cond_exp_pos mu G f' g')
+    : is_cond_exp_pos mu G (fun x => f x + f' x) (fun x => g x + g' x).
   Proof.
     destruct hg as [mg pg], hg' as [mg' pg'].
     refine (@measurable_ennreal_plus _ _ X G sG g g' mg mg', fun A gA => _).
-    pose proof (measurable_of_sub g mg). pose proof (measurable_of_sub g' mg').
+    pose proof (measurable_of_sub G sub g mg). pose proof (measurable_of_sub G sub g' mg').
     pose proof (sub A gA) as mA.
     assert (d : forall a b : X -> ennreal,
                (fun x => (a x + b x) * indicator A x) = fun x => a x * indicator A x + b x * indicator A x).
@@ -124,7 +139,9 @@ Section CondExpPos.
     rewrite (pg A gA), (pg' A gA). reflexivity.
   Qed.
 
-  Theorem cond_exp_pos_integral (f g : X -> ennreal) (hg : is_cond_exp_pos G f g)
+  Theorem cond_exp_pos_integral `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} (mu : (X -> HProp) -> ennreal) (G : (X -> HProp) -> Type)
+      (sG : @IsSigmaAlgebra X G) (f g : X -> ennreal) (hg : is_cond_exp_pos mu G f g)
     : lintegral mu g = lintegral mu f.
   Proof.
     destruct hg as [mg pg]. pose proof (pg ⊤ (@measurable_top X G sG)) as q.
@@ -133,25 +150,33 @@ Section CondExpPos.
     exact q.
   Qed.
 
-  Theorem cond_exp_pos_of_sub (f : X -> ennreal) (mf : @IsMeasurableMap X ennreal G _ f)
-    : is_cond_exp_pos G f f.
+  Theorem cond_exp_pos_of_sub `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} (mu : (X -> HProp) -> ennreal) (G : (X -> HProp) -> Type)
+      (f : X -> ennreal) (mf : @IsMeasurableMap X ennreal G _ f)
+    : is_cond_exp_pos mu G f f.
   Proof. exact (mf, fun A gA => idpath). Qed.
 
   (** * 4. The tower law *)
 
-  Theorem cond_exp_pos_tower (K : (X -> HProp) -> Type) (KG : forall U, K U -> G U)
-    (f g k : X -> ennreal) (hg : is_cond_exp_pos G f g) (hk : is_cond_exp_pos K g k)
-    : is_cond_exp_pos K f k.
+  Theorem cond_exp_pos_tower `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} (mu : (X -> HProp) -> ennreal) (G : (X -> HProp) -> Type)
+      (K : (X -> HProp) -> Type) (KG : forall U, K U -> G U)
+    (f g k : X -> ennreal) (hg : is_cond_exp_pos mu G f g) (hk : is_cond_exp_pos mu K g k)
+    : is_cond_exp_pos mu K f k.
   Proof.
     destruct hg as [mg pg], hk as [mk pk]. exact (mk, fun A kA => pk A kA @ pg A (KG A kA)).
   Qed.
 
   (** * 5. Agreement with the conditional expectation on [L¹] *)
 
-  Theorem cond_exp_pos_l1 `{HasTrChoice 0 nat} (hfin : forall U, mu U <> infty)
+  Theorem cond_exp_pos_l1 `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (mu : (X -> HProp) -> ennreal) `{IsMeasure0 : !IsMeasure mu} (G : (X -> HProp) -> Type)
+      (sG : @IsSigmaAlgebra X G) (sub : forall U, G U -> is_measurable U)
+      `{HasTrChoice 0 nat} (hfin : forall U, mu U <> infty)
     (f g : LpFun mu 1) (hf : forall x, 0 ≤ f x) (mg : @IsMeasurableMap X R G _ g)
     (e : lp_class mu 1 g = cond_exp1 mu hfin G sG sub (lp_class mu 1 f))
-    : is_cond_exp_pos G (fun x => of_real (f x)) (fun x => of_real (g x)).
+    : is_cond_exp_pos mu G (fun x => of_real (f x)) (fun x => of_real (g x)).
   Proof.
     pose proof (integrable_of_islp_one mu f). pose proof (integrable_of_islp_one mu g).
     refine (@measurable_of_real X G sG _ _ g mg, fun A gA => _).
@@ -161,5 +186,3 @@ Section CondExpPos.
   Qed.
 
 End CondExpPos.
-
-End Classical.

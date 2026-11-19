@@ -43,26 +43,21 @@ From Quince.Measure Require Import SigmaAlgebra ExtendedReal Measure LpIntegrabl
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Geometric gaps *)
 
-Lemma half_double : 2 * (1 / 2) = 1.
+Lemma half_double `{lem : ExcludedMiddle} `{ua : Univalence} : 2 * (1 / 2) = 1.
 Proof. pose proof (Rhalf_sum 1) as q. refine (_ @ q). cring_paths. Qed.
 
-Lemma half_nonneg : 0 ≤ 1 / 2.
+Lemma half_nonneg `{lem : ExcludedMiddle} `{ua : Univalence} : 0 ≤ 1 / 2.
 Proof. exact (Rlt_le_incl _ _ (Rhalf_pos 1 Rlt_0_1)). Qed.
 
-Lemma half_abs_lt : Rabs (1 / 2) < 1.
+Lemma half_abs_lt `{lem : ExcludedMiddle} `{ua : Univalence} : Rabs (1 / 2) < 1.
 Proof.
   rewrite (Rabs_pos_eq _ half_nonneg). pose proof (Rhalf_sum 1). pose proof (Rhalf_pos 1 Rlt_0_1).
   linarith.
 Qed.
 
-Lemma geometric_tail (k K : nat)
+Lemma geometric_tail `{lem : ExcludedMiddle} `{ua : Univalence} (k K : nat)
   : sum_range (fun j => pow (1 / 2) (j + k)%nat) K ≤ 2 * pow (1 / 2) k.
 Proof.
   assert (eq : forall K, sum_range (fun j => pow (1 / 2) (j + k)%nat) K + 2 * pow (1 / 2) (K + k)%nat
@@ -91,32 +86,37 @@ Qed.
 
 Section Cauchy.
 
-  Context {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
-    (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu} (p : R) (hp : 1 ≤ p)
-    (F : nat -> X -> R) `{hF : forall n, IsLp mu p (F n)}.
-
-  Definition IsLpCauchy : Type
+  Definition IsLpCauchy `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} (mu : (X -> HProp) -> ennreal) (p : R) (F : nat -> X -> R)
+      : Type
     := forall eps, 0 < eps
        -> merely {N : nat & forall m n, (N <= m)%nat -> (N <= n)%nat
                                      -> lp_norm mu p (fun x => F m x - F n x) < eps}.
 
-  Example islpcauchy_at (c : IsLpCauchy) (eps : R) (h : 0 < eps)
+  Example islpcauchy_at `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} (mu : (X -> HProp) -> ennreal) (p : R) (F : nat -> X -> R)
+      (c : IsLpCauchy mu p F) (eps : R) (h : 0 < eps)
     : merely {N : nat & forall m n, (N <= m)%nat -> (N <= n)%nat
                                  -> lp_norm mu p (fun x => F m x - F n x) < eps}
     := c eps h.
 
-  Definition cauchy_index (c : IsLpCauchy) (k : nat)
+  Definition cauchy_index `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} (mu : (X -> HProp) -> ennreal) (p : R) (F : nat -> X -> R)
+      (c : IsLpCauchy mu p F) (k : nat)
     : {N : nat & forall m n, (N <= m)%nat -> (N <= n)%nat
                              -> lp_norm mu p (fun x => F m x - F n x) < pow (1 / 2) k}
     := minimal_n _ (fun N => LEM _ _) (c _ (pow_lt _ k (Rhalf_pos 1 Rlt_0_1))).
 
   (** The Riesz-Fischer theorem for functions, Axler 7.20: a Cauchy
       sequence in [ℒᵖ] has a limit in [ℒᵖ]. *)
-  Theorem lp_cauchy_limit (c : IsLpCauchy)
+  Theorem lp_cauchy_limit `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (mu : (X -> HProp) -> ennreal) `{IsMeasure0 : !IsMeasure mu} (p : R) (hp : 1 ≤ p)
+      (F : nat -> X -> R) `{hF : forall n, IsLp mu p (F n)} (c : IsLpCauchy mu p F)
     : {G : X -> R & {_ : IsLp mu p G & forall eps, 0 < eps
         -> merely {N : nat & forall n, (N <= n)%nat -> lp_norm mu p (fun x => G x - F n x) < eps}}}.
   Proof.
-    pose (idx := cauchy_index c).
+    pose (idx := cauchy_index mu p F c).
     pose (M := nat_rec (fun _ => nat) (idx 0%nat).1 (fun k Mk => nat_max Mk (idx (S k)).1)).
     assert (hM : forall k, ((idx k).1 <= M k)%nat).
     { intros [| k]; [exact (leq_refl _) | exact (leq_nat_max_r _ _)]. }
@@ -145,5 +145,3 @@ Section Cauchy.
   Qed.
 
 End Cauchy.
-
-End Classical.

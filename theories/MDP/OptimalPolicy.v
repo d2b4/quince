@@ -47,22 +47,15 @@ From Quince.Topology Require Import MetricLimit Contraction SupMetric.
 From Quince.MDP Require Import Pmf Mdp BellmanPolicy BellmanOptimal.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Contraction coinduction *)
 
 Section Coinduction.
 
-  Context `{Funext} {X : Type} `{Finite X} (F : (X -> R) -> X -> R) (k : R)
-    `{!IsContraction sup_dist k F}
-    (mono : forall W W', (forall x, W x ≤ W' x) -> forall x, F W x ≤ F W' x)
-    (V : X -> R) (fV : F V = V).
-
   (** The iterates from [W] tend to [V] at each point. *)
-  Lemma iter_near_fixed (W : X -> R) (x : X) (e : R) (p : 0 < e)
+  Lemma iter_near_fixed `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {X : Type} `{H0 : Finite X} (F : (X -> R) -> X -> R) (k : R)
+      `{IsContraction0 : !IsContraction sup_dist k F} (V : X -> R) (fV : F V = V)
+      (W : X -> R) (x : X) (e : R) (p : 0 < e)
     : merely {n : nat & Rdist (V x) (nat_iter n F W x) < e}.
   Proof.
     pose proof (banach_iter_lim sup_dist k F W) as l.
@@ -72,7 +65,11 @@ Section Coinduction.
     intros [N h]. exact (N; Rle_lt_trans _ _ _ (coord_le_sup_dist _ _ x) (h N (leq_refl N))).
   Qed.
 
-  Theorem contraction_coinduction_le (W : X -> R) (h : forall x, W x ≤ F W x) (x : X)
+  Theorem contraction_coinduction_le `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {X : Type} `{H0 : Finite X} (F : (X -> R) -> X -> R) (k : R)
+      `{IsContraction0 : !IsContraction sup_dist k F}
+      (mono : forall W W', (forall x, W x ≤ W' x) -> forall x, F W x ≤ F W' x) (V : X -> R)
+      (fV : F V = V) (W : X -> R) (h : forall x, W x ≤ F W x) (x : X)
     : W x ≤ V x.
   Proof.
     assert (up : forall n x, W x ≤ nat_iter n F W x).
@@ -82,12 +79,16 @@ Section Coinduction.
       exact (Rle_trans _ _ _ (IH y) (step n y)). }
     destruct (Rle_lt_dec (W x) (V x)) as [l | l]; [exact l |].
     assert (p : 0 < (W x - V x) / 2) by linarith.
-    refine (Trunc_rec (fun q => _) (iter_near_fixed W x _ p)). destruct q as [n q].
+    refine (Trunc_rec (fun q => _) (iter_near_fixed F k V fV W x _ p)). destruct q as [n q].
     pose proof (up n x). pose proof (Rle_abs (nat_iter n F W x - V x)).
     unfold Rdist in q. rewrite Rabs_minus_sym in q. linarith.
   Qed.
 
-  Theorem contraction_coinduction_ge (W : X -> R) (h : forall x, F W x ≤ W x) (x : X)
+  Theorem contraction_coinduction_ge `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {X : Type} `{H0 : Finite X} (F : (X -> R) -> X -> R) (k : R)
+      `{IsContraction0 : !IsContraction sup_dist k F}
+      (mono : forall W W', (forall x, W x ≤ W' x) -> forall x, F W x ≤ F W' x) (V : X -> R)
+      (fV : F V = V) (W : X -> R) (h : forall x, F W x ≤ W x) (x : X)
     : V x ≤ W x.
   Proof.
     assert (down : forall n x, nat_iter n F W x ≤ W x).
@@ -97,7 +98,7 @@ Section Coinduction.
       exact (Rle_trans _ _ _ (step n y) (IH y)). }
     destruct (Rle_lt_dec (V x) (W x)) as [l | l]; [exact l |].
     assert (p : 0 < (V x - W x) / 2) by linarith.
-    refine (Trunc_rec (fun q => _) (iter_near_fixed W x _ p)). destruct q as [n q].
+    refine (Trunc_rec (fun q => _) (iter_near_fixed F k V fV W x _ p)). destruct q as [n q].
     pose proof (down n x). pose proof (Rle_abs (V x - nat_iter n F W x)).
     unfold Rdist in q. linarith.
   Qed.
@@ -114,12 +115,14 @@ Section OptimalPolicy.
   Local Notation V := (opt_value inh t reward γ hγ0 hγ1).
   Local Notation Fmax := (bellman_max_op inh t reward γ).
 
-  Local Instance iscontraction_fmax : IsContraction sup_dist γ Fmax
+  Local Instance iscontraction_fmax `{lem : ExcludedMiddle} `{ua : Univalence}
+      : IsContraction sup_dist γ Fmax
     := iscontraction_bellman_max_op inh t reward γ hγ0 hγ1.
 
   (** * 2. Every value below the optimal value *)
 
-  Theorem ltv_le_opt_value (σ : DecRule) (s : X) : ltv σ s ≤ V s.
+  Theorem ltv_le_opt_value `{lem : ExcludedMiddle} `{ua : Univalence}
+      (σ : DecRule) (s : X) : ltv σ s ≤ V s.
   Proof.
     refine (contraction_coinduction_le Fmax γ
               (bellman_max_op_mono inh t reward γ hγ0) V
@@ -133,7 +136,8 @@ Section OptimalPolicy.
   Definition IsGreedy (W : X -> R) (σ : DecRule) : Type
     := forall s, IsArgmax (act_value t reward γ W s) (σ s).
 
-  Lemma greedy_merely (W : X -> R) : merely {σ : DecRule & IsGreedy W σ}.
+  Lemma greedy_merely `{lem : ExcludedMiddle} `{ua : Univalence}
+      (W : X -> R) : merely {σ : DecRule & IsGreedy W σ}.
   Proof.
     refine (Trunc_functor (-1) _
               (finite_choice _ (fun _ => tt)
@@ -141,7 +145,8 @@ Section OptimalPolicy.
     intros f. exact (fun s => (f s).1; fun s => (f s).2).
   Qed.
 
-  Theorem greedy_ltv (σ : DecRule) (g : IsGreedy V σ) : ltv σ = V.
+  Theorem greedy_ltv `{lem : ExcludedMiddle} `{ua : Univalence}
+      (σ : DecRule) (g : IsGreedy V σ) : ltv σ = V.
   Proof.
     symmetry. apply (bellman_fixed_unique t reward γ hγ0 hγ1 σ).
     apply path_forall. intros s.
@@ -149,7 +154,7 @@ Section OptimalPolicy.
     exact (amax_at _ (inh s) (σ s) (g s))^.
   Qed.
 
-  Theorem optimal_rule_merely
+  Theorem optimal_rule_merely `{lem : ExcludedMiddle} `{ua : Univalence}
     : merely {σ : DecRule & ((ltv σ = V) * (forall τ s, ltv τ s ≤ ltv σ s))%type}.
   Proof.
     refine (Trunc_functor (-1) _ (greedy_merely V)). intros [σ g].
@@ -161,9 +166,7 @@ End OptimalPolicy.
 
 (** * 4. Examples *)
 
-Example isgreedy_one_action (r γ : R) (W : Unit -> R)
+Example isgreedy_one_action `{ua : Univalence} (r γ : R) (W : Unit -> R)
   : IsGreedy (A := fun _ : Unit => Unit) (fun _ _ => pmf_ret tt) (fun _ _ _ => r) γ W
       (fun _ => tt).
 Proof. intros [] []. exact (Rle_refl _). Qed.
-
-End Classical.

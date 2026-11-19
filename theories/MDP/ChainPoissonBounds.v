@@ -37,11 +37,6 @@ From Quince.MDP Require Import Pmf PmfExpectation StationaryNorm ChainMixing.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Partial sums and their bound *)
 
 (** [Σ_{n<N} (Pⁿ g) s]. *)
@@ -49,7 +44,7 @@ Definition poisson_partial {X : Type} (t : X -> Pmf X) (g : X -> R) (N : nat) (s
   := sum_range (fun n => chain_iter t n g s) N.
 
 (** The first [L m] terms, in [L] blocks of [m]. *)
-Lemma sum_range_blocks (f : nat -> R) (m L : nat)
+Lemma sum_range_blocks `{ua : Univalence} (f : nat -> R) (m L : nat)
   : sum_range f (L * m) = sum_range (fun k => sum_range (fun r => f (r + k * m)%nat) m) L.
 Proof.
   induction L as [| L IH].
@@ -58,7 +53,8 @@ Proof.
     rewrite sum_range_add_tail, IH. reflexivity.
 Qed.
 
-Lemma poisson_partial_split {X : Type} (t : X -> Pmf X) (g : X -> R) (N L : nat) (s : X)
+Lemma poisson_partial_split `{ua : Univalence}
+    {X : Type} (t : X -> Pmf X) (g : X -> R) (N L : nat) (s : X)
   : poisson_partial t g (L + N) s
     = poisson_partial t g N s + poisson_partial t (chain_iter t N g) L s.
 Proof.
@@ -68,11 +64,11 @@ Qed.
 
 Section Bounds.
 
-  Context {X : Type} (t : X -> Pmf X) {m : nat} {δ : R} {ν : Pmf X} (hd : doeblin t m δ ν)
-    (hm : (1 <= m)%nat) (hδ : 0 < δ) (hδ1 : δ ≤ 1) (d : Pmf X) (hst : is_stationary d t).
-
   (** [|(P^{r + k m} g) s| ≤ (1 - δ)ᵏ (b - a)] when [E_d g = 0]. *)
-  Lemma mixing_centred (g : X -> R) (a b : R) (ha : forall x, a ≤ g x) (hb : forall x, g x ≤ b)
+  Lemma mixing_centred `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} (t : X -> Pmf X) {m : nat} {δ : R} {ν : Pmf X} (hd : doeblin t m δ ν) (d : Pmf X)
+      (hst : is_stationary d t)
+      (g : X -> R) (a b : R) (ha : forall x, a ≤ g x) (hb : forall x, g x ≤ b)
     (hg0 : pmf_expect d g = 0) (k r : nat) (s : X)
     : Rabs (chain_iter t (r + k * m) g s) ≤ pow (1 - δ) k * (b - a).
   Proof.
@@ -84,7 +80,10 @@ Section Bounds.
   Qed.
 
   (** The partial sums of [|(Pⁿ g) s|] are at most [m (b - a) / δ]. *)
-  Theorem poisson_abs_bound (g : X -> R) (a b : R) (ha : forall x, a ≤ g x)
+  Theorem poisson_abs_bound `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} (t : X -> Pmf X) {m : nat} {δ : R} {ν : Pmf X} (hd : doeblin t m δ ν)
+      (hm : (1 <= m)%nat) (hδ : 0 < δ) (hδ1 : δ ≤ 1) (d : Pmf X) (hst : is_stationary d t)
+      (g : X -> R) (a b : R) (ha : forall x, a ≤ g x)
     (hb : forall x, g x ≤ b) (hg0 : pmf_expect d g = 0) (L : nat) (s : X)
     : sum_range (fun n => Rabs (chain_iter t n g s)) L ≤ of_nat m * (b - a) / δ.
   Proof.
@@ -99,7 +98,7 @@ Section Bounds.
                  ≤ sum_range (fun k => of_nat m * (pow (1 - δ) k * (b - a))) L).
     { rewrite sum_range_blocks. apply sum_range_le. intros k _.
       rewrite <- sum_range_const. apply sum_range_le. intros r _.
-      exact (mixing_centred g a b ha hb hg0 k r s). }
+      exact (mixing_centred t hd d hst g a b ha hb hg0 k r s). }
     assert (e : sum_range (fun k => of_nat m * (pow (1 - δ) k * (b - a))) L
                 = of_nat m * (b - a) * sum_range (fun k => pow (1 - δ) k) L).
     { rewrite <- sum_range_mult_l, <- (sum_range_mult_r (b - a) (fun k => pow (1 - δ) k)).
@@ -129,11 +128,12 @@ Section Bounds.
 
   (** * 2. Tails and the Cauchy property *)
 
-  Context (g : X -> R) (a b : R) (ha : forall x, a ≤ g x) (hb : forall x, g x ≤ b)
-    (hg0 : pmf_expect d g = 0).
-
   (** Every tail after [k m] terms is at most [(1 - δ)ᵏ B]. *)
-  Theorem poisson_tail_bound (k L : nat) (s : X)
+  Theorem poisson_tail_bound `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} (t : X -> Pmf X) {m : nat} {δ : R} {ν : Pmf X} (hd : doeblin t m δ ν)
+      (hm : (1 <= m)%nat) (hδ : 0 < δ) (hδ1 : δ ≤ 1) (d : Pmf X) (hst : is_stationary d t)
+      (g : X -> R) (a b : R) (ha : forall x, a ≤ g x) (hb : forall x, g x ≤ b)
+      (hg0 : pmf_expect d g = 0) (k L : nat) (s : X)
     : Rabs (poisson_partial t g (L + k * m) s - poisson_partial t g (k * m) s)
       ≤ pow (1 - δ) k * (of_nat m * (b - a) / δ).
   Proof.
@@ -145,13 +145,17 @@ Section Bounds.
     rewrite e.
     refine (Rle_trans _ _ _ (Rabs_sum_range_le _ L) _).
     refine (Rle_trans _ _ _
-              (poisson_abs_bound (chain_iter t (k * m) g) c (c + pow (1 - δ) k * (b - a))
+              (poisson_abs_bound t hd hm hδ hδ1 d hst (chain_iter t (k * m) g) c (c + pow (1 - δ) k * (b - a))
                  (fun x => fst (hc x)) (fun x => snd (hc x))
                  (stationary_iter t d hst _ g @ hg0) L s) _).
     right. cring_paths.
   Qed.
 
-  Lemma poisson_cauchy (s : X) : Cauchy_crit (fun N => poisson_partial t g N s).
+  Lemma poisson_cauchy `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} (t : X -> Pmf X) {m : nat} {δ : R} {ν : Pmf X} (hd : doeblin t m δ ν)
+      (hm : (1 <= m)%nat) (hδ : 0 < δ) (hδ1 : δ ≤ 1) (d : Pmf X) (hst : is_stationary d t)
+      (g : X -> R) (a b : R) (ha : forall x, a ≤ g x) (hb : forall x, g x ≤ b)
+      (hg0 : pmf_expect d g = 0) (s : X) : Cauchy_crit (fun N => poisson_partial t g N s).
   Proof.
     intros eps he.
     set (B := of_nat m * (b - a) / δ).
@@ -165,7 +169,7 @@ Section Bounds.
       unfold Rdist in hK' |- *.
       assert (e : pow (1 - δ) K * B - 0 * B = pow (1 - δ) K * B) by cring_paths.
       rewrite e in hK'.
-      pose proof (poisson_tail_bound K (N - K * m) s) as ht.
+      pose proof (poisson_tail_bound t hd hm hδ hδ1 d hst g a b ha hb hg0 K (N - K * m) s) as ht.
       rewrite (nat_add_sub_l_cancel hN) in ht.
       exact (Rle_lt_trans _ _ _ ht (Rle_lt_trans _ _ _ (Rle_abs _) hK')). }
     refine (Rle_lt_trans _ _ _ (Rdist_tri _ _ (poisson_partial t g (K * m) s)) _).
@@ -185,5 +189,3 @@ Example poisson_partial_zero {X : Type} (t : X -> Pmf X) (g : X -> R) (s : X)
 Example poisson_partial_one {X : Type} (t : X -> Pmf X) (g : X -> R) (s : X)
   : poisson_partial t g 1 s = 0 + g s
   := idpath.
-
-End Classical.

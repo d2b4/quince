@@ -36,34 +36,32 @@ From Quince.Probability Require Import Filtration.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 
 (** * 1. The events *)
 
 (** [B₀ x, ..., Bₜ x] are at most [k]. *)
-Fixpoint below {X : Type} (B : nat -> X -> R) (k : R) (t : nat) : X -> HProp
+Fixpoint below `{ua : Univalence} {X : Type} (B : nat -> X -> R) (k : R) (t : nat) : X -> HProp
   := match t with
      | O => preimage (B O) (ray_le k)
      | S t => below B k t ⊓ preimage (B (S t)) (ray_le k)
      end.
 
-Lemma below_le {X : Type} (B : nat -> X -> R) (k : R) (t : nat) (x : X) (h : below B k t x) : B t x ≤ k.
+Lemma below_le `{ua : Univalence}
+    {X : Type} (B : nat -> X -> R) (k : R) (t : nat) (x : X) (h : below B k t x) : B t x ≤ k.
 Proof. destruct t as [| t]; [exact h | exact (snd h)]. Qed.
 
-Lemma below_all {X : Type} (B : nat -> X -> R) (k : R) (x : X) (h : forall n, B n x ≤ k) (t : nat)
+Lemma below_all `{ua : Univalence}
+    {X : Type} (B : nat -> X -> R) (k : R) (x : X) (h : forall n, B n x ≤ k) (t : nat)
   : below B k t x.
 Proof. induction t as [| t IH]; [exact (h O) | exact (IH, h (S t))]. Qed.
 
 Section Events.
-  Context {X : Type} `{IsSigmaAlgebra X}
-    (F : nat -> (X -> HProp) -> Type) `{!IsFiltration F} (B : nat -> X -> R) (mB : IsAdapted F B).
 
-  Lemma below_mem (k : R) (t : nat) : F t (below B k t).
+  Lemma below_mem `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Measurable X} (F : nat -> (X -> HProp) -> Type)
+      `{IsFiltration0 : !IsFiltration F} (B : nat -> X -> R) (mB : IsAdapted F B)
+      (k : R) (t : nat) : F t (below B k t).
   Proof.
     induction t as [| t IH].
     - exact (measurable_real_le (H := F O) (B O) (IsMeasurableMap0 := mB O) k).
@@ -73,7 +71,8 @@ Section Events.
 
   (** * 2. Indicators *)
 
-  Lemma indicator_meet (A C : X -> HProp) (x : X) : indicator A x * indicator C x = indicator (A ⊓ C) x.
+  Lemma indicator_meet `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} (A C : X -> HProp) (x : X) : indicator A x * indicator C x = indicator (A ⊓ C) x.
   Proof.
     destruct (LEM (A x) _) as [a | na].
     - rewrite (indicator_in A x a), ennreal_mult_one_l. destruct (LEM (C x) _) as [c | nc].
@@ -86,10 +85,8 @@ End Events.
 
 (** * 3. Examples *)
 
-Example below_zero {X : Type} (B : nat -> X -> R) (k : R) (x : X)
+Example below_zero `{ua : Univalence} {X : Type} (B : nat -> X -> R) (k : R) (x : X)
   : below B k O x = Build_HProp (B O x ≤ k) := idpath.
 
-Example below_succ {X : Type} (B : nat -> X -> R) (k : R) (t : nat)
+Example below_succ `{ua : Univalence} {X : Type} (B : nat -> X -> R) (k : R) (t : nat)
   : below B k (S t) = below B k t ⊓ preimage (B (S t)) (ray_le k) := idpath.
-
-End Classical.

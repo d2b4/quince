@@ -47,11 +47,6 @@ From Quince.Topology Require Import CompleteMetric InnerNorm Hilbert OrthoProjec
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Representing vectors are unique *)
 
 Section Unique.
@@ -59,7 +54,7 @@ Section Unique.
   Context `{Funext} {V : Type} `{Plus V, Zero V, Neg V, Scalar R V} (ip : V -> V -> R)
     `{!IsInnerProduct V ip}.
 
-  Global Instance ishprop_representing (f : V -> R)
+  Global Instance ishprop_representing `{lem : ExcludedMiddle} `{ua : Univalence} (f : V -> R)
     : IsHProp {z : V & forall x : V, f x = ip z x}.
   Proof.
     apply hprop_allpath. intros [z h] [z' h'].
@@ -77,7 +72,8 @@ Section Representer.
     `{!IsInnerProduct V ip}.
 
   (** A functional with no value merely apart from [0] is [ip 0]. *)
-  Lemma representing_zero (f : V -> R) (n : ~ merely {x0 : V & f x0 <> 0})
+  Lemma representing_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+      (f : V -> R) (n : ~ merely {x0 : V & f x0 <> 0})
     : forall x : V, f x = ip 0 x.
   Proof.
     intro x. rewrite (inner_zero_l ip).
@@ -88,7 +84,7 @@ Section Representer.
 
   Context (f : V -> R) `{!IsModuleHom (R := R) f}.
 
-  Lemma inner_self_pos_of_value (w : V) (nw : f w <> 0) : 0 < ip w w.
+  Lemma inner_self_pos_of_value `{ua : Univalence} (w : V) (nw : f w <> 0) : 0 < ip w w.
   Proof.
     destruct (inner_self_nonneg ip w) as [l | e]; [exact l |].
     elim (nw (ap f (inner_self_zero ip w e^) @ modulehom_zero f)).
@@ -96,7 +92,8 @@ Section Representer.
 
   (** For [w] orthogonal to the kernel, [x - (f x / f w) w] lies in the
       kernel, so [ip w x = (f x / f w) ‖w‖²]. *)
-  Lemma inner_perp_kernel (w : V) (pw : orthogonal_complement ip (kernel_hprop f) w)
+  Lemma inner_perp_kernel `{lem : ExcludedMiddle} `{ua : Univalence}
+      (w : V) (pw : orthogonal_complement ip (kernel_hprop f) w)
     (nw : f w <> 0) (x : V)
     : ip w x = f x / f w * ip w w.
   Proof.
@@ -111,7 +108,8 @@ Section Representer.
   Qed.
 
   (** Such a [w] gives the representer [(f w / ‖w‖²) w]. *)
-  Lemma representing_of_perp (w : V) (pw : orthogonal_complement ip (kernel_hprop f) w)
+  Lemma representing_of_perp `{lem : ExcludedMiddle} `{ua : Univalence}
+      (w : V) (pw : orthogonal_complement ip (kernel_hprop f) w)
     (nw : f w <> 0)
     : forall x : V, f x = ip (scalar (f w / ip w w) w) x.
   Proof.
@@ -125,12 +123,12 @@ End Representer.
 
 Section Riesz.
 
-  Context `{Funext} `{HasTrChoice 0 nat} {V : Type}
-    `{Plus V, Zero V, Neg V, Scalar R V} (ip : V -> V -> R) `{!IsHilbert V ip}.
-
   (** The kernel's orthogonal vector: [x0] less its projection onto the
       kernel is orthogonal to the kernel and has the value of [x0]. *)
-  Lemma kernel_perp (f : V -> R) `{!IsModuleHom (R := R) f} (bf : IsBounded ip f) (x0 : V)
+  Lemma kernel_perp `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} `{HasTrChoice0 : HasTrChoice 0 nat} {V : Type} `{H0 : Plus V} `{H1 : Zero V}
+      `{H2 : Neg V} `{H3 : Scalar R V} (ip : V -> V -> R) `{IsHilbert0 : !IsHilbert V ip}
+      (f : V -> R) `{!IsModuleHom (R := R) f} (bf : IsBounded ip f) (x0 : V)
     : let w := x0 - ortho_proj ip (kernel_hprop f) (closed_kernel ip f bf) x0 in
       (f w = f x0) * orthogonal_complement ip (kernel_hprop f) w.
   Proof.
@@ -141,10 +139,13 @@ Section Riesz.
     - exact (ortho_proj_perp ip (kernel_hprop f) (closed_kernel ip f bf) x0).
   Qed.
 
-  Theorem riesz (f : V -> R) `{!IsModuleHom (R := R) f} (bf : IsBounded ip f)
+  Theorem riesz `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} `{HasTrChoice0 : HasTrChoice 0 nat} {V : Type} `{H0 : Plus V} `{H1 : Zero V}
+      `{H2 : Neg V} `{H3 : Scalar R V} (ip : V -> V -> R) `{IsHilbert0 : !IsHilbert V ip}
+      (f : V -> R) `{!IsModuleHom (R := R) f} (bf : IsBounded ip f)
     : {z : V & forall x : V, f x = ip z x}.
   Proof.
-    pose proof (kernel_perp f bf) as kp.
+    pose proof (kernel_perp ip f bf) as kp.
     destruct (LEM (merely {x0 : V & f x0 <> 0}) _) as [n | n].
     2: exact (0; representing_zero ip f n).
     strip_truncations. destruct n as [x0 n0].
@@ -153,21 +154,28 @@ Section Riesz.
     rewrite fw; exact n0.
   Qed.
 
-  Example riesz_inner (z : V) : (riesz (ip z) (isbounded_inner ip z)).1 = z.
+  Example riesz_inner `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} `{HasTrChoice0 : HasTrChoice 0 nat} {V : Type} `{H0 : Plus V} `{H1 : Zero V}
+      `{H2 : Neg V} `{H3 : Scalar R V} (ip : V -> V -> R) `{IsHilbert0 : !IsHilbert V ip}
+      (z : V) : (riesz ip (ip z) (isbounded_inner ip z)).1 = z.
   Proof.
-    exact (inner_ext ip _ _ (fun y => ((riesz (ip z) (isbounded_inner ip z)).2 y)^)).
+    exact (inner_ext ip _ _ (fun y => ((riesz ip (ip z) (isbounded_inner ip z)).2 y)^)).
   Qed.
 
   (** * 4. The norm of the representing vector *)
 
-  Context (f : V -> R) `{!IsModuleHom (R := R) f} (bf : IsBounded ip f).
+  Lemma riesz_self `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} `{HasTrChoice0 : HasTrChoice 0 nat} {V : Type} `{H0 : Plus V} `{H1 : Zero V}
+      `{H2 : Neg V} `{H3 : Scalar R V} (ip : V -> V -> R) `{IsHilbert0 : !IsHilbert V ip}
+      (f : V -> R) `{IsModuleHom0 : !IsModuleHom (R := R) f} (bf : IsBounded ip f)
+      : f (riesz ip f bf).1 = ip (riesz ip f bf).1 (riesz ip f bf).1.
+  Proof. exact ((riesz ip f bf).2 _). Qed.
 
-  Lemma riesz_self : f (riesz f bf).1 = ip (riesz f bf).1 (riesz f bf).1.
-  Proof. exact ((riesz f bf).2 _). Qed.
-
-  Lemma riesz_bound (x : V) : Rabs (f x) ≤ inner_norm ip (riesz f bf).1 * inner_norm ip x.
-  Proof. rewrite ((riesz f bf).2 x). exact (inner_abs_le_norm ip _ _). Qed.
+  Lemma riesz_bound `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} `{HasTrChoice0 : HasTrChoice 0 nat} {V : Type} `{H0 : Plus V} `{H1 : Zero V}
+      `{H2 : Neg V} `{H3 : Scalar R V} (ip : V -> V -> R) `{IsHilbert0 : !IsHilbert V ip}
+      (f : V -> R) `{IsModuleHom0 : !IsModuleHom (R := R) f} (bf : IsBounded ip f)
+      (x : V) : Rabs (f x) ≤ inner_norm ip (riesz ip f bf).1 * inner_norm ip x.
+  Proof. rewrite ((riesz ip f bf).2 x). exact (inner_abs_le_norm ip _ _). Qed.
 
 End Riesz.
-
-End Classical.

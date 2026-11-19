@@ -28,21 +28,15 @@ From Quince.Measure Require Import SigmaAlgebra FiniteMeasure MeasureMonotone Ex
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section Continuity.
-
-  Context {X : Type} `{IsSigmaAlgebra X} (mu : (X -> HProp) -> R) `{!IsFiniteMeasure mu}
-.
 
   (** * 1. Continuity from below *)
 
   (** Read through [of_real], this is continuity from below of the
       measure valued in [[0, ∞]] that [mu] is. *)
-  Theorem measure_continuous_below (U : nat -> X -> HProp)
+  Theorem measure_continuous_below `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (mu : (X -> HProp) -> R)
+      `{IsFiniteMeasure0 : !IsFiniteMeasure mu} (U : nat -> X -> HProp)
     (mU : forall n, is_measurable (U n)) (inc : forall n, subset (U n) (U (S n)))
     : Un_cv (fun n => mu (U n)) (mu (sup U)).
   Proof.
@@ -54,7 +48,9 @@ Section Continuity.
 
   (** * 2. Continuity from above *)
 
-  Theorem measure_continuous_above (U : nat -> X -> HProp)
+  Theorem measure_continuous_above `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (mu : (X -> HProp) -> R)
+      `{IsFiniteMeasure0 : !IsFiniteMeasure mu} (U : nat -> X -> HProp)
     (mU : forall n, is_measurable (U n)) (dec : forall n, subset (U (S n)) (U n))
     : Un_cv (fun n => mu (U n)) (mu (inf_seq U)).
   Proof.
@@ -65,7 +61,7 @@ Section Continuity.
       exact (subset_trans _ _ _ (dec n) IH). }
     assert (incW : forall n, subset (W n) (W (S n))).
     { intros n x [u nu]. exact (u, fun v => nu (dec n x v)). }
-    pose proof (measure_continuous_below W mW incW) as c.
+    pose proof (measure_continuous_below mu W mW incW) as c.
     assert (e : mu (sup W) = mu (U 0%nat) - mu (inf_seq U)).
     { refine (_ @ measure_diff_sub mu (inf_seq U) (U 0%nat)
                     (measurable_inf_seq U mU) (mU 0%nat) (fun x i => i 0%nat)).
@@ -86,5 +82,3 @@ Section Continuity.
   Qed.
 
 End Continuity.
-
-End Classical.

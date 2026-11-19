@@ -39,11 +39,6 @@ From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance measurable_ennreal.
 
@@ -51,19 +46,25 @@ Section SubSigma.
 
   (** [F] is given at the type [Measurable X] unfolds to, so that it is not an instance:
       unannotated terms below are over [G], the section's instance. *)
-  Context {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
-    (F : (X -> HProp) -> Type) (sF : @IsSigmaAlgebra X F) (sub : forall U, is_measurable U -> F U)
-    (mu : (X -> HProp) -> ennreal) (mF : IsMeasure (X := X) (H := F) mu).
 
   (** * 1. Measures and measurable maps *)
 
-  Global Instance ismeasure_of_sub_sigma : IsMeasure mu := ismeasure_sub F _ mu sub mF.
+  Global Instance ismeasure_of_sub_sigma `{ua : Univalence}
+      {X : Type} `{H : Measurable X} (F : (X -> HProp) -> Type)
+      (sub : forall U, is_measurable U -> F U) (mu : (X -> HProp) -> ennreal)
+      (mF : IsMeasure (X := X) (H := F) mu) : IsMeasure mu := ismeasure_sub F _ mu sub mF.
 
-  Definition measurable_sub {Y : Type} `{Measurable Y} (f : X -> Y) `{!IsMeasurableMap f}
+  Definition measurable_sub
+      {X : Type} `{H : Measurable X} (F : (X -> HProp) -> Type)
+      (sub : forall U, is_measurable U -> F U)
+      {Y : Type} `{Measurable Y} (f : X -> Y) `{!IsMeasurableMap f}
     : @IsMeasurableMap X Y F _ f
     := fun V mV => sub _ (measurable_preimage V mV).
 
-  Lemma srep_measurable_sub (l : srep X) (ml : srep_measurable l) : @srep_measurable X F l.
+  Lemma srep_measurable_sub
+      {X : Type} `{H : Measurable X} (F : (X -> HProp) -> Type)
+      (sub : forall U, is_measurable U -> F U)
+      (l : srep X) (ml : srep_measurable l) : @srep_measurable X F l.
   Proof.
     induction l as [| [c A] l IH]; [exact tt |].
     exact (sub A (fst ml), IH (snd ml)).
@@ -71,66 +72,92 @@ Section SubSigma.
 
   (** * 2. The integral *)
 
-  Theorem lintegral_sub (f : X -> ennreal) `{!IsMeasurableMap f}
+  Theorem lintegral_sub `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (F : (X -> HProp) -> Type) (sF : @IsSigmaAlgebra X F) (sub : forall U, is_measurable U -> F U)
+      (mu : (X -> HProp) -> ennreal) (mF : IsMeasure (X := X) (H := F) mu)
+      (f : X -> ennreal) `{!IsMeasurableMap f}
     : @lintegral _ _ X F mu f = lintegral mu f.
   Proof.
-    pose proof (measurable_sub f) as mf.
+    pose proof (measurable_sub F sub f) as mf.
     apply (antisymmetry (≤)).
     - rewrite (@lintegral_approx _ _ X F sF mu mF f mf).
       apply sup_seq_le. intros n.
       pose proof (simple_srep (fun x => approx (f x) n)) as r. strip_truncations.
       destruct r as [l [ml el]].
       rewrite <- (lintegral_ext (H := F) mu _ _ el).
-      rewrite (lintegral_srep (H := F) (IsSigmaAlgebra0 := sF) mu l (srep_measurable_sub l ml)).
+      rewrite (lintegral_srep (H := F) (IsSigmaAlgebra0 := sF) mu l (srep_measurable_sub F sub l ml)).
       refine (le_lintegral mu f l ml (fun x => _)).
       rewrite el. exact (approx_le (f x) n).
     - apply lintegral_le. intros l ml hl.
-      exact (le_lintegral (H := F) mu f l (srep_measurable_sub l ml) hl).
+      exact (le_lintegral (H := F) mu f l (srep_measurable_sub F sub l ml) hl).
   Qed.
 
-  Theorem integral_sub (f : X -> R) `{!IsMeasurableMap f}
+  Theorem integral_sub `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (F : (X -> HProp) -> Type) (sF : @IsSigmaAlgebra X F) (sub : forall U, is_measurable U -> F U)
+      (mu : (X -> HProp) -> ennreal) (mF : IsMeasure (X := X) (H := F) mu)
+      (f : X -> R) `{!IsMeasurableMap f}
     : @integral _ _ X F mu f = integral mu f.
   Proof.
     unfold integral.
-    rewrite (lintegral_sub (fun x => of_real (f x))), (lintegral_sub (fun x => of_real (- f x))).
+    rewrite (lintegral_sub F sF sub mu mF (fun x => of_real (f x))), (lintegral_sub F sF sub mu mF (fun x => of_real (- f x))).
     reflexivity.
   Qed.
 
   (** * 3. Integrability and [Lᵖ] *)
 
-  Lemma integrable_sub (f : X -> R) `{!IsIntegrable mu f} : @IsIntegrable _ _ X F mu f.
+  Lemma integrable_sub `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (F : (X -> HProp) -> Type) (sF : @IsSigmaAlgebra X F) (sub : forall U, is_measurable U -> F U)
+      (mu : (X -> HProp) -> ennreal) (mF : IsMeasure (X := X) (H := F) mu)
+      (f : X -> R) `{!IsIntegrable mu f} : @IsIntegrable _ _ X F mu f.
   Proof.
     split.
-    - exact (measurable_sub f).
-    - rewrite (lintegral_sub (fun x => of_real (Rabs (f x)))). apply integrable_finite. exact _.
+    - exact (measurable_sub F sub f).
+    - rewrite (lintegral_sub F sF sub mu mF (fun x => of_real (Rabs (f x)))). apply integrable_finite. exact _.
   Qed.
 
-  Lemma integrable_of_sub (f : X -> R) `{!IsMeasurableMap f} (i : @IsIntegrable _ _ X F mu f)
+  Lemma integrable_of_sub `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (F : (X -> HProp) -> Type) (sF : @IsSigmaAlgebra X F) (sub : forall U, is_measurable U -> F U)
+      (mu : (X -> HProp) -> ennreal) (mF : IsMeasure (X := X) (H := F) mu)
+      (f : X -> R) `{!IsMeasurableMap f} (i : @IsIntegrable _ _ X F mu f)
     : IsIntegrable mu f.
   Proof.
     split; [exact _ |].
-    rewrite <- (lintegral_sub (fun x => of_real (Rabs (f x)))). apply (integrable_finite (H := F)). exact i.
+    rewrite <- (lintegral_sub F sF sub mu mF (fun x => of_real (Rabs (f x)))). apply (integrable_finite (H := F)). exact i.
   Qed.
 
-  Lemma islp_sub (p : R) (f : X -> R) `{!IsLp mu p f} : @IsLp _ _ X F mu p f.
-  Proof. split; [exact (measurable_sub f) | exact (integrable_sub _)]. Qed.
+  Lemma islp_sub `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (F : (X -> HProp) -> Type) (sF : @IsSigmaAlgebra X F) (sub : forall U, is_measurable U -> F U)
+      (mu : (X -> HProp) -> ennreal) (mF : IsMeasure (X := X) (H := F) mu)
+      (p : R) (f : X -> R) `{!IsLp mu p f} : @IsLp _ _ X F mu p f.
+  Proof. split; [exact (measurable_sub F sub f) | exact (integrable_sub F sF sub mu mF _)]. Qed.
 
-  Lemma islp_of_sub (p : R) (hp : 0 < p) (f : X -> R) `{!IsMeasurableMap f}
+  Lemma islp_of_sub `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (F : (X -> HProp) -> Type) (sF : @IsSigmaAlgebra X F) (sub : forall U, is_measurable U -> F U)
+      (mu : (X -> HProp) -> ennreal) (mF : IsMeasure (X := X) (H := F) mu)
+      (p : R) (hp : 0 < p) (f : X -> R) `{!IsMeasurableMap f}
     (i : @IsLp _ _ X F mu p f)
     : IsLp mu p f.
   Proof.
     pose proof (measurable_power p hp f).
-    split; [exact _ | exact (integrable_of_sub _ (lp_integrable (H := F) mu (IsLp := i)))].
+    split; [exact _ | exact (integrable_of_sub F sF sub mu mF _ (lp_integrable (H := F) mu (IsLp := i)))].
   Qed.
 
-  Theorem lp_norm_sub (p : R) (hp : 0 < p) (f : X -> R) `{!IsMeasurableMap f}
+  Theorem lp_norm_sub `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (F : (X -> HProp) -> Type) (sF : @IsSigmaAlgebra X F) (sub : forall U, is_measurable U -> F U)
+      (mu : (X -> HProp) -> ennreal) (mF : IsMeasure (X := X) (H := F) mu)
+      (p : R) (hp : 0 < p) (f : X -> R) `{!IsMeasurableMap f}
     : @lp_norm _ _ X F mu p f = lp_norm mu p f.
   Proof.
     pose proof (measurable_power p hp f).
-    unfold lp_norm, lp_integral. rewrite (integral_sub (fun x => power (Rabs (f x)) p)).
+    unfold lp_norm, lp_integral. rewrite (integral_sub F sF sub mu mF (fun x => power (Rabs (f x)) p)).
     reflexivity.
   Qed.
 
 End SubSigma.
-
-End Classical.

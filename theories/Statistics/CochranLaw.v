@@ -49,11 +49,6 @@ From Quince.Statistics Require Import JointDensity GaussianVector GaussianOrthog
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 #[local] Existing Instance R_decpaths.
@@ -91,14 +86,16 @@ Proof.
   unfold cochran_fibre, kronecker. destruct (dec_paths (b j) i); reflexivity.
 Qed.
 
-Lemma kronecker_fibre {k d : nat} (b : Fin d -> Fin k) (i : Fin k) (g : Fin d -> R) (j : Fin d)
+Lemma kronecker_fibre `{ua : Univalence}
+    {k d : nat} (b : Fin d -> Fin k) (i : Fin k) (g : Fin d -> R) (j : Fin d)
   : kronecker k (b j) i * g j = if cochran_fibre b i j then g j else 0.
 Proof.
   unfold cochran_fibre, kronecker. destruct (dec_paths (b j) i); cring_paths.
 Qed.
 
 (** [μᵀAᵢμ = Σ_t ν_{e t}²], [ν = Qᵀμ]. *)
-Lemma cochran_noncentral_sum `{Funext} {k d : nat} (A : matrix (R := R) d d)
+Lemma cochran_noncentral_sum `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{Funext} {k d : nat} (A : matrix (R := R) d d)
   (Q : matrix (R := R) d d) (b : Fin d -> Fin k) (i : Fin k)
   (hA : A = matrix_mult Q (matrix_mult (matrix_diag (fun j => kronecker k (b j) i))
                                        (matrix_transpose Q)))
@@ -150,13 +147,13 @@ Qed.
 
 Section Law.
 
-  Context `{HasTrChoice 0 nat} {X : Type} `{IsSigmaAlgebra X}
-    (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}
-    (Z : nat -> X -> R) (hm : forall k, IsMeasurableMap (Z k)) (hi : IndependentRVSeq P Z)
-    (hZ : forall k, law P (Z k) = dprob (normal_density 0 1 Rlt_0_1)).
-
   (** The law of the form of [Q Dᵢ Qᵀ] at [μ + Z]. *)
-  Lemma cochran_fibre_law {k d : nat} (A : matrix (R := R) d d) (Q : matrix (R := R) d d)
+  Lemma cochran_fibre_law `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{HasTrChoice0 : !HasTrChoice 0 nat} {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X}
+      (P : (X -> HProp) -> R) `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (Z : nat -> X -> R)
+      (hm : forall k, IsMeasurableMap (Z k)) (hi : IndependentRVSeq P Z)
+      (hZ : forall k, law P (Z k) = dprob (normal_density 0 1 Rlt_0_1))
+      {k d : nat} (A : matrix (R := R) d d) (Q : matrix (R := R) d d)
     (hQ : matrix_orthogonal Q) (b : Fin d -> Fin k) (i : Fin k)
     (hA : A = matrix_mult Q (matrix_mult (matrix_diag (fun j => kronecker k (b j) i))
                                          (matrix_transpose Q)))
@@ -189,14 +186,21 @@ Section Law.
     exact (nc_chi2_law P (fun t => Z (sg t)) (fun t => hm (sg t)) hi' (fun t => hZ (sg t)) _ _ E mE).
   Qed.
 
-  Lemma nc_chi2_transport {r r' : nat} (p : r = r') (m : Fin r -> R) (m' : Fin r' -> R)
+  Lemma nc_chi2_transport `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{HasTrChoice0 : HasTrChoice 0 nat}
+      {r r' : nat} (p : r = r') (m : Fin r -> R) (m' : Fin r' -> R)
     (e : dot m m = dot m' m') (E : R -> HProp) (mE : is_measurable E)
     : nc_chi2 r m E = nc_chi2 r' m' E.
   Proof. destruct p. exact (nc_chi2_invariant m m' e E mE). Qed.
 
   (** Cochran's theorem, the laws (Gentle, Theorem 5.13): [YᵀAᵢY] has the
       law [χ²_{rank Aᵢ}(μᵀAᵢμ)]. *)
-  Theorem cochran_law {k d : nat} (A : Fin k -> matrix (R := R) d d)
+  Theorem cochran_law `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{HasTrChoice0 : !HasTrChoice 0 nat} {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X}
+      (P : (X -> HProp) -> R) `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (Z : nat -> X -> R)
+      (hm : forall k, IsMeasurableMap (Z k)) (hi : IndependentRVSeq P Z)
+      (hZ : forall k, law P (Z k) = dprob (normal_density 0 1 Rlt_0_1))
+      {k d : nat} (A : Fin k -> matrix (R := R) d d)
     (hs : forall i, matrix_symmetric (A i))
     (hsum : forall u v, sum_fin k (fun i => A i u v) = identity_matrix d u v)
     (hr : sum_fin k (fun i => matrix_rank (A i)) = d) (mu : Fin d -> R) (i : Fin k)
@@ -206,7 +210,7 @@ Section Law.
       = nc_chi2 (matrix_rank (A i)) m E.
   Proof.
     destruct (cochran_basis A hs hsum hr) as [Q [b [[hQ hA] hk]]].
-    rewrite (cochran_fibre_law (A i) Q hQ b i (hA i) mu E mE).
+    rewrite (cochran_fibre_law P Z hm hi hZ (A i) Q hQ b i (hA i) mu E mE).
     apply (nc_chi2_transport (cochran_fibre_count b i @ hk i)); [| exact mE].
     exact ((cochran_noncentral_sum (A i) Q b i (hA i) mu)^ @ hl^).
   Qed.
@@ -218,7 +222,8 @@ Lemma dot_transport `{Funext} {r r' : nat} (p : r = r') (m : Fin r -> R)
 Proof. destruct p. reflexivity. Qed.
 
 (** The noncentrality [μᵀAᵢμ] is [|m|²] for some [m] in [R^{rank Aᵢ}]. *)
-Corollary cochran_noncentrality `{Funext} {k d : nat} (A : Fin k -> matrix (R := R) d d)
+Corollary cochran_noncentrality `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{Funext} {k d : nat} (A : Fin k -> matrix (R := R) d d)
   (hs : forall i, matrix_symmetric (A i))
   (hsum : forall u v, sum_fin k (fun i => A i u v) = identity_matrix d u v)
   (hr : sum_fin k (fun i => matrix_rank (A i)) = d) (mu : Fin d -> R) (i : Fin k)
@@ -229,5 +234,3 @@ Proof.
             (fun t => matrix_apply (matrix_transpose Q) mu (sub_enum d (cochran_fibre b i) t))).
   rewrite dot_transport. exact (cochran_noncentral_sum (A i) Q b i (hA i) mu)^.
 Qed.
-
-End Classical.

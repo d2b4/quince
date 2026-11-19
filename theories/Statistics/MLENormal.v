@@ -59,33 +59,29 @@ From Quince.Statistics Require Import FisherInformation WaldSample ScoreNormal M
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 
 Section MLENormal.
 
-  Context `{HasTrChoice 0 nat} {X : Type} `{Measurable X}
-    `{!IsSigmaAlgebra X} (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu}
-    (p p' : R -> X -> R) `{!IsRegularModel mu p p'} (th0 : R)
-    `{!IsMeasurableMap (p th0)} `{!IsMeasurableMap (score p p' th0)}
-    (l2 l3 : R -> X -> R) (M : X -> R) (delta : R)
-    (hd1 : forall th x, Rabs (th - th0) < delta -> derivable_pt_lim (fun s => score p p' s x) th (l2 th x))
-    (hd2 : forall th x, Rabs (th - th0) < delta -> derivable_pt_lim (fun s => l2 s x) th (l3 th x))
-    (hM : forall th x, Rabs (th - th0) < delta -> Rabs (l3 th x) ≤ M x)
-    {Om : Type} `{Measurable Om} `{!IsSigmaAlgebra Om}
-    (P : (Om -> HProp) -> R) `{!IsProbabilityMeasure P}
-    (Y : nat -> Om -> X) (hY : forall k, IsMeasurableMap (Y k)).
-
   #[local] Existing Instance measurable_std_normal_density.
 
   (** * 1. Asymptotic normality *)
 
-  Theorem mle_asymptotic_normal (hdelta : 0 < delta) (hind : IndependentSeq P Y)
+  Theorem mle_asymptotic_normal `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{HasTrChoice0 : HasTrChoice 0 nat} {X : Type} `{H : Measurable X}
+      `{IsSigmaAlgebra0 : !IsSigmaAlgebra X} (mu : (X -> HProp) -> ennreal)
+      `{IsMeasure0 : !IsMeasure mu} (p p' : R -> X -> R)
+      `{IsRegularModel0 : !IsRegularModel mu p p'} (th0 : R)
+      `{IsMeasurableMap0 : !IsMeasurableMap (p th0)}
+      `{IsMeasurableMap1 : !IsMeasurableMap (score p p' th0)} (l2 l3 : R -> X -> R) (M : X -> R)
+      (delta : R)
+      (hd1 : forall th x, Rabs (th - th0) < delta -> derivable_pt_lim (fun s => score p p' s x) th (l2 th x))
+      (hd2 : forall th x, Rabs (th - th0) < delta -> derivable_pt_lim (fun s => l2 s x) th (l3 th x))
+      (hM : forall th x, Rabs (th - th0) < delta -> Rabs (l3 th x) ≤ M x) {Om : Type}
+      `{H0 : Measurable Om} `{IsSigmaAlgebra1 : !IsSigmaAlgebra Om} (P : (Om -> HProp) -> R)
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (Y : nat -> Om -> X)
+      (hY : forall k, IsMeasurableMap (Y k)) (hdelta : 0 < delta) (hind : IndependentSeq P Y)
     (hident : forall k, pushforward (Y k) P = pushforward (Y O) P)
     (hlaw : epushforward (Y O) (pmeasure P) = with_density mu (p th0))
     `{!IsMeasurableMap (l2 th0)} `{!IsMeasurableMap M}
@@ -271,5 +267,3 @@ Section MLENormal.
   Qed.
 
 End MLENormal.
-
-End Classical.

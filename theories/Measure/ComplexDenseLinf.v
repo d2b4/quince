@@ -31,24 +31,19 @@ From Quince.Measure Require Import SigmaAlgebra Borel ExtendedReal Measure Simpl
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 
 (** * 1. Density in complex [L∞] *)
 
 Section DenseCLinf.
 
-  Context {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
-    (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu}.
-
   (** Axler's Exercise 7A.17 at [p = ∞], for complex [f]: a complex
       function whose parts are differences of simple functions in [L∞]
       lies within [ε] of [f]. *)
-  Theorem simple_dense_clinf (f : X -> C) `{!IsCLinf mu f} (eps : R) (he : 0 < eps)
+  Theorem simple_dense_clinf `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (mu : (X -> HProp) -> ennreal) `{IsMeasure0 : !IsMeasure mu}
+      (f : X -> C) `{!IsCLinf mu f} (eps : R) (he : 0 < eps)
     : merely {s1 : X -> R & {t1 : X -> R & {s2 : X -> R & {t2 : X -> R &
         (IsSimple s1 * IsSimple t1 * IsSimple s2 * IsSimple t2
         * IsLinf mu s1 * IsLinf mu t1 * IsLinf mu s2 * IsLinf mu t2
@@ -70,5 +65,3 @@ Section DenseCLinf.
   Qed.
 
 End DenseCLinf.
-
-End Classical.

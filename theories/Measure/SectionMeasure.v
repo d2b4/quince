@@ -31,15 +31,11 @@ From Quince.Measure Require Import SigmaAlgebra SigmaGenerated MeasurableMap Bor
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 
 (** The measure of a subset with the complement's members. *)
-Lemma measure_complement_of {Y : Type} `{IsSigmaAlgebra Y}
+Lemma measure_complement_of `{lem : ExcludedMiddle} `{ua : Univalence}
+    {Y : Type} `{IsSigmaAlgebra Y}
   (nu : (Y -> HProp) -> R) `{!IsFiniteMeasure nu} (U V : Y -> HProp) (mU : is_measurable U)
   (c : forall y, V y <-> ~ U y)
   : nu V = nu ⊤ - nu U.
@@ -56,23 +52,30 @@ Qed.
 
 Section Slices.
 
-  Context {X Y Z : Type} `{IsSigmaAlgebra X} `{IsSigmaAlgebra Y}
-    (nu : (Y -> HProp) -> R) `{!IsFiniteMeasure nu} (g : X -> Y -> Z).
+  Definition slice
+      {X Y Z : Type} (g : X -> Y -> Z) (E : Z -> HProp) (x : X) : Y -> HProp := fun y => E (g x y).
 
-  Definition slice (E : Z -> HProp) (x : X) : Y -> HProp := fun y => E (g x y).
-
-  Example slice_at (E : Z -> HProp) (x : X) (y : Y) : slice E x y = E (g x y) := idpath.
+  Example slice_at
+      {X Y Z : Type} (g : X -> Y -> Z)
+      (E : Z -> HProp) (x : X) (y : Y) : slice g E x y = E (g x y) := idpath.
 
   (** The slices measurable, and their measure measurable. *)
-  Definition slice_good (E : Z -> HProp) : Type
-    := (forall x, is_measurable (slice E x)) * IsMeasurableMap (fun x => nu (slice E x)).
+  Definition slice_good `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X Y Z : Type} {H : Measurable X} {H1 : Measurable Y} (nu : (Y -> HProp) -> R)
+      (g : X -> Y -> Z) (E : Z -> HProp) : Type
+    := (forall x, is_measurable (slice g E x)) * IsMeasurableMap (fun x => nu (slice g E x)).
 
-  Example slice_good_at (E : Z -> HProp)
-    : slice_good E
-      = ((forall x, is_measurable (slice E x)) * IsMeasurableMap (fun x => nu (slice E x)))%type
+  Example slice_good_at `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X Y Z : Type} {H : Measurable X} {H1 : Measurable Y} (nu : (Y -> HProp) -> R)
+      (g : X -> Y -> Z) (E : Z -> HProp)
+    : slice_good nu g E
+      = ((forall x, is_measurable (slice g E x)) * IsMeasurableMap (fun x => nu (slice g E x)))%type
     := idpath.
 
-  Definition islambdasystem_slice_good : IsLambdaSystem slice_good.
+  Definition islambdasystem_slice_good `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X Y Z : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} {H1 : Measurable Y}
+      `{H2 : !IsSigmaAlgebra Y} (nu : (Y -> HProp) -> R) `{IsFiniteMeasure0 : !IsFiniteMeasure nu}
+      (g : X -> Y -> Z) : IsLambdaSystem (slice_good nu g).
   Proof.
     snapply Build_IsLambdaSystem.
     - intros E. unfold slice_good, IsMeasurableMap. exact _.
@@ -84,21 +87,26 @@ Section Slices.
                                               (fun y => c (g x y)))^)) _).
     - intros U gU d.
       refine (fun x => measurable_sup _ (fun n => fst (gU n) x), _).
-      refine (measurable_real_lim (fun N x => sum_f_R0 (fun n => nu (slice (U n) x)) N)
+      refine (measurable_real_lim (fun N x => sum_f_R0 (fun n => nu (slice g (U n) x)) N)
                 (fun N => measurable_sum_range _ (fun n => snd (gU n)) (S N)) _ _).
       intros x.
-      exact (measure_sigma_additive (fun n => slice (U n) x) (fun n => fst (gU n) x)
+      exact (measure_sigma_additive (fun n => (slice g) (U n) x) (fun n => fst (gU n) x)
                (fun m n y => d m n (g x y))).
   Defined. (* data: its value is computed with *)
 
-  Example islambdasystem_slice_good_top
-    : @lambda_top _ _ islambdasystem_slice_good
+  Example islambdasystem_slice_good_top `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X Y Z : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} {H1 : Measurable Y}
+      `{H2 : !IsSigmaAlgebra Y} (nu : (Y -> HProp) -> R) `{IsFiniteMeasure0 : !IsFiniteMeasure nu}
+      (g : X -> Y -> Z)
+    : @lambda_top _ _ (islambdasystem_slice_good nu g)
       = (fun x => measurable_top, measurable_real_const (X := X) (nu ⊤))
     := idpath.
 
   (** A function with the value [a] on a measurable [A] and [b] off it
       is measurable: each preimage is [⊤], [A], its complement or [⊥]. *)
-  Lemma measurable_two_valued (f : X -> R) (A : X -> HProp) (mA : is_measurable A) (a b : R)
+  Lemma measurable_two_valued `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X}
+      (f : X -> R) (A : X -> HProp) (mA : is_measurable A) (a b : R)
     (ha : forall x, A x -> f x = a) (hb : forall x, ~ A x -> f x = b)
     : IsMeasurableMap f.
   Proof.
@@ -119,10 +127,13 @@ Section Slices.
 
   (** Dynkin's theorem: the slices of a member of the σ-algebra generated
       by a π-system of good subsets are good. *)
-  Theorem slice_good_generated (C : (Z -> HProp) -> Type) `{!IsPiSystem C}
-    (hC : forall E, C E -> slice_good E) (E : Z -> HProp) (mE : measurable_generated C E)
-    : slice_good E.
-  Proof. exact (dynkin C slice_good (IsLambdaSystem0 := islambdasystem_slice_good) hC E mE). Qed.
+  Theorem slice_good_generated `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X Y Z : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} {H1 : Measurable Y}
+      `{H2 : !IsSigmaAlgebra Y} (nu : (Y -> HProp) -> R) `{IsFiniteMeasure0 : !IsFiniteMeasure nu}
+      (g : X -> Y -> Z) (C : (Z -> HProp) -> Type) `{!IsPiSystem C}
+    (hC : forall E, C E -> (slice_good nu g) E) (E : Z -> HProp) (mE : measurable_generated C E)
+    : slice_good nu g E.
+  Proof. exact (dynkin C (slice_good nu g) (IsLambdaSystem0 := islambdasystem_slice_good nu g) hC E mE). Qed.
 
 End Slices.
 
@@ -132,7 +143,8 @@ Section Sections.
 
   Context {X Y : Type} `{IsSigmaAlgebra X} `{IsSigmaAlgebra Y}.
 
-  Lemma measure_section_l_rect (nu : (Y -> HProp) -> R) `{!IsFiniteMeasure nu}
+  Lemma measure_section_l_rect `{lem : ExcludedMiddle} `{ua : Univalence}
+      (nu : (Y -> HProp) -> R) `{!IsFiniteMeasure nu}
     (A : X -> HProp) (B : Y -> HProp)
     : (forall x, A x -> nu (section_l (rect A B) x) = nu B)
       * (forall x, ~ A x -> nu (section_l (rect A B) x) = 0).
@@ -142,7 +154,8 @@ Section Sections.
     - exact (measure_ext nu _ ⊥ (fun y w => h (fst w)) (fun y e => Empty_rec e) @ measure_bot).
   Qed.
 
-  Lemma measure_section_r_rect (mu : (X -> HProp) -> R) `{!IsFiniteMeasure mu}
+  Lemma measure_section_r_rect `{lem : ExcludedMiddle} `{ua : Univalence}
+      (mu : (X -> HProp) -> R) `{!IsFiniteMeasure mu}
     (A : X -> HProp) (B : Y -> HProp)
     : (forall y, B y -> mu (section_r (rect A B) y) = mu A)
       * (forall y, ~ B y -> mu (section_r (rect A B) y) = 0).
@@ -155,7 +168,7 @@ Section Sections.
 End Sections.
 
 (** For a finite measure [ν] on [Y], [x ↦ ν(E_x)] is measurable. *)
-Theorem measurable_measure_section_l {X Y : Type}
+Theorem measurable_measure_section_l `{lem : ExcludedMiddle} `{ua : Univalence} {X Y : Type}
   `{IsSigmaAlgebra X} `{IsSigmaAlgebra Y} (nu : (Y -> HProp) -> R) `{!IsFiniteMeasure nu}
   (E : X * Y -> HProp) (mE : measurable_prod E)
   : IsMeasurableMap (fun x => nu (section_l E x)).
@@ -168,7 +181,7 @@ Proof.
 Qed.
 
 (** For a finite measure [μ] on [X], [y ↦ μ(E^y)] is measurable. *)
-Theorem measurable_measure_section_r {X Y : Type}
+Theorem measurable_measure_section_r `{lem : ExcludedMiddle} `{ua : Univalence} {X Y : Type}
   `{IsSigmaAlgebra X} `{IsSigmaAlgebra Y} (mu : (X -> HProp) -> R) `{!IsFiniteMeasure mu}
   (E : X * Y -> HProp) (mE : measurable_prod E)
   : IsMeasurableMap (fun y => mu (section_r E y)).
@@ -179,5 +192,3 @@ Proof.
   exact (measurable_two_valued _ B mB (mu A) 0
            (fst (measure_section_r_rect mu A B)) (snd (measure_section_r_rect mu A B))).
 Qed.
-
-End Classical.

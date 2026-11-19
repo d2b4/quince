@@ -29,11 +29,6 @@ From Quince.Analysis Require Import Sequences LimitAlgebra CauchyComplete Series
 From Quince.Numbers Require Import Linarith.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section Product.
 
   Context (a b : nat -> R).
@@ -42,7 +37,7 @@ Section Product.
 
   Definition cauchy_coef (n : nat) : R := sum_f_R0 (fun k => a k * b (n - k)%nat) n.
 
-  Lemma cauchy_reindex (N : nat)
+  Lemma cauchy_reindex `{ua : Univalence} (N : nat)
     : sum_f_R0 cauchy_coef N = sum_f_R0 (fun i => a i * sum_f_R0 b (N - i)%nat) N.
   Proof.
     induction N as [| N IH].
@@ -67,7 +62,7 @@ Section Product.
   Definition cauchy_defect (N : nat) : R
     := sum_f_R0 a N * sum_f_R0 b N - sum_f_R0 cauchy_coef N.
 
-  Lemma cauchy_defect_sum (N : nat)
+  Lemma cauchy_defect_sum `{ua : Univalence} (N : nat)
     : cauchy_defect N
       = sum_f_R0 (fun i => a i * (sum_f_R0 b N - sum_f_R0 b (N - i)%nat)) N.
   Proof.
@@ -80,10 +75,11 @@ Section Product.
 
   (** * 3. Mertens' theorem *)
 
-  Lemma Rabs_minus_le (x y : R) : Rabs (x - y) ≤ Rabs x + Rabs y.
+  Lemma Rabs_minus_le `{lem : ExcludedMiddle} `{ua : Univalence}
+      (x y : R) : Rabs (x - y) ≤ Rabs x + Rabs y.
   Proof. refine (Rle_rewrite_r _ (Rabs_triang x (- y))). rewrite Rabs_Ropp. reflexivity. Qed.
 
-  Lemma block_sum_scal (f : nat -> R) (c : R) (M k : nat)
+  Lemma block_sum_scal `{ua : Univalence} (f : nat -> R) (c : R) (M k : nat)
     : block_sum (fun i => f i * c) M k = block_sum f M k * c.
   Proof.
     induction k as [| k IH].
@@ -93,10 +89,9 @@ Section Product.
       rewrite IH. cring_paths.
   Qed.
 
-  Context (A' A B : R) (ha : infinite_sum (fun i => Rabs (a i)) A')
-    (ha2 : infinite_sum a A) (hb : infinite_sum b B).
-
-  Lemma cauchy_defect_cv : Un_cv cauchy_defect 0.
+  Lemma cauchy_defect_cv `{lem : ExcludedMiddle} `{ua : Univalence}
+      (A' B : R) (ha : infinite_sum (fun i => Rabs (a i)) A') (hb : infinite_sum b B)
+      : Un_cv cauchy_defect 0.
   Proof.
     intros eps he.
     pose proof (Rhalf_pos _ he) as he2. set (e2 := eps / 2) in *.
@@ -143,9 +138,11 @@ Section Product.
         unfold e2. cfield_paths. split; [exact (Rlt_neq _ Rlt_0_2) | exact (Rlt_neq _ K0)].
   Qed.
 
-  Theorem cauchy_product : infinite_sum cauchy_coef (A * B).
+  Theorem cauchy_product `{lem : ExcludedMiddle} `{ua : Univalence}
+      (A' A B : R) (ha : infinite_sum (fun i => Rabs (a i)) A') (ha2 : infinite_sum a A)
+      (hb : infinite_sum b B) : infinite_sum cauchy_coef (A * B).
   Proof.
-    pose proof (CV_minus _ _ _ _ (CV_mult _ _ _ _ ha2 hb) cauchy_defect_cv) as h.
+    pose proof (CV_minus _ _ _ _ (CV_mult _ _ _ _ ha2 hb) (cauchy_defect_cv A' B ha hb)) as h.
     refine (transport (Un_cv _) (ltac:(cring_paths) : A * B - 0 = A * B)
               (Un_cv_ext _ _ _ (fun N => _) h)).
     unfold cauchy_defect. cring_paths.
@@ -155,5 +152,3 @@ End Product.
 
 Example cauchy_coef_1 (a b : nat -> R)
   : cauchy_coef a b 1%nat = 0 + a O * b 1%nat + a 1%nat * b O := idpath.
-
-End Classical.

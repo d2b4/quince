@@ -45,11 +45,6 @@ From Quince.MDP Require Import DvoretzkyL2 TsitsiklisLemma1 TsitsiklisTruncation
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 
 (** * 1. Shifted filtrations and sums *)
@@ -71,7 +66,8 @@ Section ShiftFiltration.
 End ShiftFiltration.
 
 (** The sum of [M] terms from [N] on is at most the sum of the first [N + M]. *)
-Lemma sum_range_tail_le (g : nat -> R) (hg : forall k, 0 ≤ g k) (N M : nat)
+Lemma sum_range_tail_le `{lem : ExcludedMiddle} `{ua : Univalence}
+    (g : nat -> R) (hg : forall k, 0 ≤ g k) (N M : nat)
   : sum_range (fun k => g (k + N)%nat) M ≤ sum_range g (N + M).
 Proof.
   rewrite sum_range_add.
@@ -85,25 +81,25 @@ Qed.
 (** * 2. Tsitsiklis's lemma 1 started late *)
 
 Section Shift.
-  Context `{HasTrChoice 0 nat} {X : Type} `{IsSigmaAlgebra X}
-    (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}
-    (F : nat -> (X -> HProp) -> Type) `{!IsFiltration F}.
-  Context (W w alpha beta B : nat -> X -> R) `{hw : forall n, IsLp (pmeasure P) 2 (w n)}
-    (m0 : @IsMeasurableMap X R (F 0%nat) _ (W 0%nat))
-    (mw : forall n, @IsMeasurableMap X R (F (S n)) _ (w n))
-    (ma : IsAdapted F alpha) (mb : IsAdapted F beta) (mB : IsAdapted F B)
-    (ha0 : forall n, ae (pmeasure P) (fun x => 0 ≤ alpha n x))
-    (hb0 : forall n, ae (pmeasure P) (fun x => 0 ≤ beta n x))
-    (hce : forall n, cond_exp (pmeasure P) (F n) (filtration_sigma n) (filtration_sub n)
+
+  Theorem tsitsiklis_lemma1_shift `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{HasTrChoice0 : !HasTrChoice 0 nat} {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X}
+      (P : (X -> HProp) -> R) `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+      (F : nat -> (X -> HProp) -> Type) `{IsFiltration0 : !IsFiltration F}
+      (W w alpha beta B : nat -> X -> R) `{hw : forall n, IsLp (pmeasure P) 2 (w n)}
+      (m0 : @IsMeasurableMap X R (F 0%nat) _ (W 0%nat))
+      (mw : forall n, @IsMeasurableMap X R (F (S n)) _ (w n)) (ma : IsAdapted F alpha)
+      (mb : IsAdapted F beta) (mB : IsAdapted F B)
+      (ha0 : forall n, ae (pmeasure P) (fun x => 0 ≤ alpha n x))
+      (hb0 : forall n, ae (pmeasure P) (fun x => 0 ≤ beta n x))
+      (hce : forall n, cond_exp (pmeasure P) (F n) (filtration_sigma n) (filtration_sub n)
                        (l2_class (pmeasure P) (w n)) = zero_l2 (pmeasure P))
-    (hv : forall n, {g : X -> ennreal
+      (hv : forall n, {g : X -> ennreal
                      & prod (is_cond_exp_pos (pmeasure P) (F n) (fun x => of_real (w n x * w n x)) g)
                          (ae (pmeasure P) (fun x => g x ≤ of_real (B n x)))})
-    (hB : ae (pmeasure P) (fun x => merely {b : R & forall n, B n x ≤ b}))
-    (ha : ae (pmeasure P) (fun x => cv_infty (sum_range (fun n => alpha n x))))
-    (hrec : forall n x, W (S n) x = (1 - alpha n x) * W n x + w n x * beta n x).
-
-  Theorem tsitsiklis_lemma1_shift (La Lb : X -> R)
+      (hB : ae (pmeasure P) (fun x => merely {b : R & forall n, B n x ≤ b}))
+      (ha : ae (pmeasure P) (fun x => cv_infty (sum_range (fun n => alpha n x))))
+      (hrec : forall n x, W (S n) x = (1 - alpha n x) * W n x + w n x * beta n x) (La Lb : X -> R)
     (hLa : uniform_ae_cv (pmeasure P) (fun n x => sum_range (fun k => alpha k x * alpha k x) n) La)
     (hLb : uniform_ae_cv (pmeasure P) (fun n x => sum_range (fun k => beta k x * beta k x) n) Lb)
     (A : R) (hA : ae (pmeasure P) (fun x => forall N, sum_range (fun n => beta n x * beta n x) N ≤ A))
@@ -131,5 +127,3 @@ Section Shift.
                (v (N + M)%nat)).
   Qed.
 End Shift.
-
-End Classical.

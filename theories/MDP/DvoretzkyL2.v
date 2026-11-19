@@ -54,41 +54,44 @@ From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal
   MeasurableReal Integrable IntegralLinear LpIntegrable LpSpace L2Inner L2Hilbert L2Sub CondExpL2.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 
 (** * 1. One step *)
 
 Section Step.
-  Context `{HasTrChoice 0 nat} {X : Type} `{Measurable X}
-    `{!IsSigmaAlgebra X} (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu}
-    (G : (X -> HProp) -> Type) (sG : @IsSigmaAlgebra X G) (sub : forall U, G U -> is_measurable U).
 
   (** The class of a square-integrable function. *)
-  Definition l2_class (f : X -> R) `{!IsLp mu 2 f} : Lp mu 2 := lp_class mu 2 (Build_LpFun mu 2 f _).
+  Definition l2_class `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} (mu : (X -> HProp) -> ennreal)
+      (f : X -> R) `{!IsLp mu 2 f} : Lp mu 2 := lp_class mu 2 (Build_LpFun mu 2 f _).
 
   (** Noise of conditional expectation zero is orthogonal to the functions measurable
       over [G]. *)
-  Lemma l2_inner_cond_exp_zero (y z : X -> R) `{!IsLp mu 2 y} `{!IsLp mu 2 z}
-    (mz : @IsMeasurableMap X R G _ z) (hy : cond_exp mu G sG sub (l2_class y) = zero_l2 mu)
+  Lemma l2_inner_cond_exp_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{HasTrChoice0 : HasTrChoice 0 nat} {X : Type} `{H : Measurable X}
+      `{IsSigmaAlgebra0 : !IsSigmaAlgebra X} (mu : (X -> HProp) -> ennreal)
+      `{IsMeasure0 : !IsMeasure mu} (G : (X -> HProp) -> Type) (sG : @IsSigmaAlgebra X G)
+      (sub : forall U, G U -> is_measurable U) (y z : X -> R) `{!IsLp mu 2 y} `{!IsLp mu 2 z}
+    (mz : @IsMeasurableMap X R G _ z) (hy : cond_exp mu G sG sub (l2_class mu y) = zero_l2 mu)
     : l2_inner mu y z = 0.
   Proof.
-    change (l2_qinner mu (l2_class y) (l2_class z) = 0).
+    change (l2_qinner mu (l2_class mu y) (l2_class mu z) = 0).
     rewrite (cond_exp_inner mu G sG sub _ _ (l2_sub_class mu G (Build_LpFun mu 2 z _) mz)), hy.
     exact (inner_zero_l (l2_qinner mu) _).
   Qed.
 
-  Theorem dvoretzky_step (x z y : X -> R) `{!IsLp mu 2 x} `{!IsLp mu 2 z} `{!IsLp mu 2 y}
+  Theorem dvoretzky_step `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{HasTrChoice0 : HasTrChoice 0 nat} {X : Type} `{H : Measurable X}
+      `{IsSigmaAlgebra0 : !IsSigmaAlgebra X} (mu : (X -> HProp) -> ennreal)
+      `{IsMeasure0 : !IsMeasure mu} (G : (X -> HProp) -> Type) (sG : @IsSigmaAlgebra X G)
+      (sub : forall U, G U -> is_measurable U)
+      (x z y : X -> R) `{!IsLp mu 2 x} `{!IsLp mu 2 z} `{!IsLp mu 2 y}
     (F : R) (hz : forall w, Rabs (z w) ≤ F * Rabs (x w))
-    (mz : @IsMeasurableMap X R G _ z) (hy : cond_exp mu G sG sub (l2_class y) = zero_l2 mu)
+    (mz : @IsMeasurableMap X R G _ z) (hy : cond_exp mu G sG sub (l2_class mu y) = zero_l2 mu)
     : l2_inner mu (fun w => z w + y w) (fun w => z w + y w)
       ≤ F * F * l2_inner mu x x + l2_inner mu y y.
   Proof.
-    pose proof (l2_inner_cond_exp_zero y z mz hy) as e0.
+    pose proof (l2_inner_cond_exp_zero mu G sG sub y z mz hy) as e0.
     assert (e : l2_inner mu (fun w => z w + y w) (fun w => z w + y w)
                 = l2_inner mu z z + 2 * l2_inner mu y z + l2_inner mu y y).
     { unfold l2_inner.
@@ -109,26 +112,31 @@ End Step.
 (** * 2. Mean-square convergence *)
 
 Section MeanSquare.
-  Context `{HasTrChoice 0 nat} {X : Type} `{Measurable X}
-    `{!IsSigmaAlgebra X} (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu}
-    (G : nat -> (X -> HProp) -> Type) (sG : forall n, @IsSigmaAlgebra X (G n))
-    (sub : forall n U, G n U -> is_measurable U).
-  Context (theta : R) (Xs Ys : nat -> X -> R) (T : nat -> R -> R) (F : nat -> R)
-    `{hX : forall n, IsLp mu 2 (fun w => Xs n w - theta)} `{hY : forall n, IsLp mu 2 (Ys n)}
-    `{hT : forall n, IsLp mu 2 (fun w => T n (Xs n w) - theta)}
-    (mT : forall n, @IsMeasurableMap X R (G n) _ (fun w => T n (Xs n w) - theta))
-    (hTF : forall n r, Rabs (T n r - theta) ≤ F n * Rabs (r - theta))
-    (hrec : forall n w, Xs (S n) w = T n (Xs n w) + Ys n w)
-    (hce : forall n, cond_exp mu (G n) (sG n) (sub n) (l2_class mu (Ys n)) = zero_l2 mu).
 
   (** The mean square error [E (Xₙ - θ)²]. *)
-  Definition mse (n : nat) : R := l2_inner mu (fun w => Xs n w - theta) (fun w => Xs n w - theta).
+  Definition mse `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} (mu : (X -> HProp) -> ennreal) (theta : R) (Xs : nat -> X -> R)
+      (n : nat) : R := l2_inner mu (fun w => Xs n w - theta) (fun w => Xs n w - theta).
 
-  Lemma mse_nonneg (n : nat) : 0 ≤ mse n.
+  Lemma mse_nonneg `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (mu : (X -> HProp) -> ennreal) `{IsMeasure0 : !IsMeasure mu} (theta : R) (Xs : nat -> X -> R)
+      (n : nat) : 0 ≤ (mse mu theta Xs) n.
   Proof. exact (l2_inner_self_nonneg mu _). Qed.
 
-  Theorem dvoretzky_rel (n : nat)
-    : mse (S n) ≤ F n * F n * mse n + l2_inner mu (Ys n) (Ys n).
+  Theorem dvoretzky_rel `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{HasTrChoice0 : HasTrChoice 0 nat} {X : Type} `{H : Measurable X}
+      `{IsSigmaAlgebra0 : !IsSigmaAlgebra X} (mu : (X -> HProp) -> ennreal)
+      `{IsMeasure0 : !IsMeasure mu} (G : nat -> (X -> HProp) -> Type)
+      (sG : forall n, @IsSigmaAlgebra X (G n)) (sub : forall n U, G n U -> is_measurable U)
+      (theta : R) (Xs Ys : nat -> X -> R) (T : nat -> R -> R) (F : nat -> R)
+      `{hX : forall n, IsLp mu 2 (fun w => Xs n w - theta)} `{hY : forall n, IsLp mu 2 (Ys n)}
+      `{hT : forall n, IsLp mu 2 (fun w => T n (Xs n w) - theta)}
+      (mT : forall n, @IsMeasurableMap X R (G n) _ (fun w => T n (Xs n w) - theta))
+      (hTF : forall n r, Rabs (T n r - theta) ≤ F n * Rabs (r - theta))
+      (hrec : forall n w, Xs (S n) w = T n (Xs n w) + Ys n w)
+      (hce : forall n, cond_exp mu (G n) (sG n) (sub n) (l2_class mu (Ys n)) = zero_l2 mu) (n : nat)
+    : mse mu theta Xs (S n) ≤ F n * F n * (mse mu theta Xs) n + l2_inner mu (Ys n) (Ys n).
   Proof.
     assert (e : (fun w => Xs (S n) w - theta) = (fun w => (T n (Xs n w) - theta) + Ys n w)).
     { apply path_forall. intros w. rewrite hrec. cring_paths. }
@@ -137,14 +145,26 @@ Section MeanSquare.
   Qed.
 
   (** Dvoretzky's theorem in mean square. *)
-  Theorem dvoretzky_mean_square (hF : forall n, 0 < F n) (hF1 : forall n, F n ≤ 1)
+  Theorem dvoretzky_mean_square `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{HasTrChoice0 : HasTrChoice 0 nat} {X : Type} `{H : Measurable X}
+      `{IsSigmaAlgebra0 : !IsSigmaAlgebra X} (mu : (X -> HProp) -> ennreal)
+      `{IsMeasure0 : !IsMeasure mu} (G : nat -> (X -> HProp) -> Type)
+      (sG : forall n, @IsSigmaAlgebra X (G n)) (sub : forall n U, G n U -> is_measurable U)
+      (theta : R) (Xs Ys : nat -> X -> R) (T : nat -> R -> R) (F : nat -> R)
+      `{hX : forall n, IsLp mu 2 (fun w => Xs n w - theta)} `{hY : forall n, IsLp mu 2 (Ys n)}
+      `{hT : forall n, IsLp mu 2 (fun w => T n (Xs n w) - theta)}
+      (mT : forall n, @IsMeasurableMap X R (G n) _ (fun w => T n (Xs n w) - theta))
+      (hTF : forall n r, Rabs (T n r - theta) ≤ F n * Rabs (r - theta))
+      (hrec : forall n w, Xs (S n) w = T n (Xs n w) + Ys n w)
+      (hce : forall n, cond_exp mu (G n) (sG n) (sub n) (l2_class mu (Ys n)) = zero_l2 mu)
+      (hF : forall n, 0 < F n) (hF1 : forall n, F n ≤ 1)
     (hP : Un_cv (prod_range F) 0) (l : R)
     (hs : infinite_sum (fun n => l2_inner mu (Ys n) (Ys n)) l)
-    : Un_cv mse 0.
+    : Un_cv (mse mu theta Xs) 0.
   Proof.
-    refine (recursion_lim_0_le_1 (fun n => F n * F n) _ mse l
+    refine (recursion_lim_0_le_1 (fun n => F n * F n) _ (mse mu theta Xs) l
               (fun n => Rmult_lt_0_compat _ _ (hF n) (hF n)) (fun n => _)
-              (fun n => l2_inner_self_nonneg mu _) mse_nonneg dvoretzky_rel (prod_lim_sqr F hP) hs).
+              (fun n => l2_inner_self_nonneg mu _) (mse_nonneg mu theta Xs) (dvoretzky_rel mu G sG sub theta Xs Ys T F mT hTF hrec hce) (prod_lim_sqr F hP) hs).
     pose proof (Rlt_le_incl _ _ (hF n)) as h0.
     refine (Rle_rewrite_r _ (mult_le_both _ _ _ _ h0 h0 (hF1 n) (hF1 n))). cring_paths.
   Qed.
@@ -153,13 +173,17 @@ End MeanSquare.
 (** * 3. Examples *)
 
 Section Examples.
-  Context `{HasTrChoice 0 nat} {X : Type} `{Measurable X}
-    `{!IsSigmaAlgebra X} (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu}.
 
-  Example l2_class_zero : l2_class mu (fun _ => 0) = zero_l2 mu := idpath.
+  Example l2_class_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (mu : (X -> HProp) -> ennreal) `{IsMeasure0 : !IsMeasure mu}
+      : l2_class mu (fun _ => 0) = zero_l2 mu := idpath.
 
   (** The sequence constant at [θ] has mean square error zero. *)
-  Example mse_const (theta : R) (n : nat) : mse mu theta (fun _ _ => theta) n = 0.
+  Example mse_const `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (mu : (X -> HProp) -> ennreal) `{IsMeasure0 : !IsMeasure mu}
+      (theta : R) (n : nat) : mse mu theta (fun _ _ => theta) n = 0.
   Proof.
     unfold mse, l2_inner.
     assert (e : (fun _ : X => (theta - theta) * (theta - theta)) = (fun _ => 0 * 1))
@@ -167,5 +191,3 @@ Section Examples.
     rewrite e, (integral_scal mu 0 (fun _ => 1)). cring_paths.
   Qed.
 End Examples.
-
-End Classical.

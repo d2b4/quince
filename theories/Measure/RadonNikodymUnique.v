@@ -46,22 +46,17 @@ From Quince.Measure Require Import ExtendedArith SigmaAlgebra MeasurableMap Bore
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_ennreal.
 #[local] Existing Instance measurable_R.
 
 Section RadonNikodymUnique.
 
-  Context {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
-    (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu}.
-
   (** * 1. Densities on null sets and integrability *)
 
-  Lemma with_density_null (h : X -> R) (V : X -> HProp) (mV : is_measurable V) (z : mu V = 0)
+  Lemma with_density_null `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (mu : (X -> HProp) -> ennreal) `{IsMeasure0 : !IsMeasure mu}
+      (h : X -> R) (V : X -> HProp) (mV : is_measurable V) (z : mu V = 0)
     : with_density mu h V = 0.
   Proof.
     unfold with_density.
@@ -70,7 +65,10 @@ Section RadonNikodymUnique.
     rewrite (rind_out V x nx), <- of_real_zero. apply ap. cring_paths.
   Qed.
 
-  Lemma integral_density_set (h : X -> R) (h0 : forall x, 0 ≤ h x) (A : X -> HProp)
+  Lemma integral_density_set `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (mu : (X -> HProp) -> ennreal) `{IsMeasure0 : !IsMeasure mu}
+      (h : X -> R) (h0 : forall x, 0 ≤ h x) (A : X -> HProp)
     : integral mu (fun x => h x * rind A x) = to_real (with_density mu h A).
   Proof.
     refine (integral_nonneg_eq mu _ (fun x => _)). destruct (LEM (A x) _) as [a | n].
@@ -79,7 +77,9 @@ Section RadonNikodymUnique.
       exact (Rle_refl 0).
   Qed.
 
-  Lemma integrable_density (h : X -> R) `{!IsMeasurableMap h} (h0 : forall x, 0 ≤ h x)
+  Lemma integrable_density `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} (mu : (X -> HProp) -> ennreal)
+      (h : X -> R) `{!IsMeasurableMap h} (h0 : forall x, 0 ≤ h x)
     (fin : with_density mu h ⊤ <> infty)
     : IsIntegrable mu h.
   Proof.
@@ -91,38 +91,45 @@ Section RadonNikodymUnique.
 
   (** * 2. Uniqueness of the density *)
 
-  Theorem radon_nikodym_unique (h h' : X -> R) `{!IsMeasurableMap h} `{!IsMeasurableMap h'}
+  Theorem radon_nikodym_unique `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (mu : (X -> HProp) -> ennreal) `{IsMeasure0 : !IsMeasure mu}
+      (h h' : X -> R) `{!IsMeasurableMap h} `{!IsMeasurableMap h'}
     (h0 : forall x, 0 ≤ h x) (h0' : forall x, 0 ≤ h' x)
     (e : forall U, is_measurable U -> with_density mu h U = with_density mu h' U)
     (fin : with_density mu h ⊤ <> infty)
     : ae_eq mu h h'.
   Proof.
-    pose proof (integrable_density h h0 fin).
-    pose proof (integrable_density h' h0'
+    pose proof (integrable_density mu h h0 fin).
+    pose proof (integrable_density mu h' h0'
                   (transport (fun t => t <> infty) (e ⊤ measurable_top) fin)).
     refine (ae_eq_of_sets mu is_measurable _ (fun U u => u) h h' _ _ (fun A mA => _)).
-    rewrite (integral_density_set h h0 A), (integral_density_set h' h0' A).
+    rewrite (integral_density_set mu h h0 A), (integral_density_set mu h' h0' A).
     exact (ap to_real (e A mA)).
   Qed.
 
-  Context (nu : (X -> HProp) -> ennreal) `{!IsMeasure nu}.
-
   (** Two densities of the same finite [nu], as [radon_nikodym] gives
       when [nu ≪ mu], agree almost everywhere. *)
-  Corollary radon_nikodym_density_unique (hnu : nu ⊤ <> infty) (h h' : X -> R)
+  Corollary radon_nikodym_density_unique `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (mu : (X -> HProp) -> ennreal) `{IsMeasure0 : !IsMeasure mu} (nu : (X -> HProp) -> ennreal)
+      (hnu : nu ⊤ <> infty) (h h' : X -> R)
     `{!IsMeasurableMap h} `{!IsMeasurableMap h'}
     (h0 : forall x, 0 ≤ h x) (h0' : forall x, 0 ≤ h' x)
     (e : forall U, is_measurable U -> nu U = with_density mu h U)
     (e' : forall U, is_measurable U -> nu U = with_density mu h' U)
     : ae_eq mu h h'.
   Proof.
-    refine (radon_nikodym_unique h h' h0 h0' (fun U mU => (e U mU)^ @ e' U mU) _).
+    refine (radon_nikodym_unique mu h h' h0 h0' (fun U mU => (e U mU)^ @ e' U mU) _).
     rewrite <- (e ⊤ measurable_top). exact hnu.
   Qed.
 
   (** * 3. Uniqueness of the decomposition *)
 
-  Lemma singular_part_unique (B B' : X -> HProp) (mB : is_measurable B) (mB' : is_measurable B')
+  Lemma singular_part_unique `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (mu : (X -> HProp) -> ennreal) `{IsMeasure0 : !IsMeasure mu} (nu : (X -> HProp) -> ennreal)
+      (B B' : X -> HProp) (mB : is_measurable B) (mB' : is_measurable B')
     (zB : mu B = 0) (zB' : mu B' = 0) (h h' : X -> R)
     (e : forall U, is_measurable U -> nu U = (with_density mu h U + nu (U ⊓ B))%hierarchy)
     (e' : forall U, is_measurable U -> nu U = (with_density mu h' U + nu (U ⊓ B'))%hierarchy)
@@ -133,7 +140,7 @@ Section RadonNikodymUnique.
       (f : forall V, is_measurable V -> nu V = (with_density mu k V + nu (V ⊓ C'))%hierarchy),
       nu (U ⊓ C) = nu ((U ⊓ C) ⊓ C')).
     { intros C C' mC zC k f. rewrite (f _ (measurable_meet _ _ mU mC)).
-      rewrite (with_density_null k _ (measurable_meet _ _ mU mC)).
+      rewrite (with_density_null mu k _ (measurable_meet _ _ mU mC)).
       - exact (ennreal_plus_zero_l _).
       - apply le_zero_eq. rewrite <- zC.
         exact (emeasure_mono mu _ _ (measurable_meet _ _ mU mC) mC (fun x p => snd p)). }
@@ -143,7 +150,10 @@ Section RadonNikodymUnique.
     - intros x [[u b'] b]. exact ((u, b), b').
   Qed.
 
-  Theorem lebesgue_decomposition_unique (hnu : nu ⊤ <> infty) (B B' : X -> HProp)
+  Theorem lebesgue_decomposition_unique `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (mu : (X -> HProp) -> ennreal) `{IsMeasure0 : !IsMeasure mu} (nu : (X -> HProp) -> ennreal)
+      `{IsMeasure1 : !IsMeasure nu} (hnu : nu ⊤ <> infty) (B B' : X -> HProp)
     (h h' : X -> R) `{!IsMeasurableMap h} `{!IsMeasurableMap h'}
     (mB : is_measurable B) (mB' : is_measurable B') (zB : mu B = 0) (zB' : mu B' = 0)
     (h0 : forall x, 0 ≤ h x) (h0' : forall x, 0 ≤ h' x)
@@ -151,8 +161,8 @@ Section RadonNikodymUnique.
     (e' : forall U, is_measurable U -> nu U = (with_density mu h' U + nu (U ⊓ B'))%hierarchy)
     : ((forall U, is_measurable U -> nu (U ⊓ B) = nu (U ⊓ B')) * ae_eq mu h h')%type.
   Proof.
-    pose proof (singular_part_unique B B' mB mB' zB zB' h h' e e') as s.
-    refine (s, _). refine (radon_nikodym_unique h h' h0 h0' (fun U mU => _) _).
+    pose proof (singular_part_unique mu nu B B' mB mB' zB zB' h h' e e') as s.
+    refine (s, _). refine (radon_nikodym_unique mu h h' h0 h0' (fun U mU => _) _).
     - refine (ennreal_plus_cancel_r _ _ (nu (U ⊓ B)) _ _).
       + exact (finite_le _ _ (emeasure_mono nu _ _ (measurable_meet _ _ mU mB) measurable_top
                                 (fun x _ => tt)) hnu).
@@ -163,7 +173,10 @@ Section RadonNikodymUnique.
   (** * 4. Examples *)
 
   (** A density that gives the zero measure is zero almost everywhere. *)
-  Example density_zero_ae (h : X -> R) `{!IsMeasurableMap h} (h0 : forall x, 0 ≤ h x)
+  Example density_zero_ae `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (mu : (X -> HProp) -> ennreal) `{IsMeasure0 : !IsMeasure mu}
+      (h : X -> R) `{!IsMeasurableMap h} (h0 : forall x, 0 ≤ h x)
     (z : forall U, is_measurable U -> with_density mu h U = 0)
     : ae_eq mu h (fun _ => 0).
   Proof.
@@ -171,11 +184,9 @@ Section RadonNikodymUnique.
     { intros U. unfold with_density.
       refine (ap (lintegral mu) (path_forall _ _ (fun x => _)) @ lintegral_zero mu).
       cbn beta. rewrite <- of_real_zero. apply ap. cring_paths. }
-    refine (radon_nikodym_unique h (fun _ => 0) h0 (fun _ => Rle_refl 0)
+    refine (radon_nikodym_unique mu h (fun _ => 0) h0 (fun _ => Rle_refl 0)
               (fun U mU => z U mU @ (z0 U)^) _).
     rewrite (z ⊤ measurable_top). exact (fun e => inl_ne_inr _ _ e).
   Qed.
 
 End RadonNikodymUnique.
-
-End Classical.

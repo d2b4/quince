@@ -26,41 +26,39 @@ From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriang
 From Quince.Probability Require Import FiniteSpace Expectation.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section Markov.
-
-  Context (P : FinProbSpace).
 
   (** * 1. Variance *)
 
-  Definition variance (X : random_variable P) : R
+  Definition variance `{ua : Univalence} (P : FinProbSpace) (X : random_variable P) : R
     := expect P (fun w => (X w - expect P X) * (X w - expect P X)).
 
-  Example variance_const (c : R) : variance (fun _ => c) = 0.
+  Example variance_const `{ua : Univalence}
+      (P : FinProbSpace) (c : R) : variance P (fun _ => c) = 0.
   Proof.
     unfold variance. rewrite (expect_const P c).
     rewrite (expect_const P ((c - c) * (c - c))). cring_paths.
   Qed.
 
-  Lemma variance_nonneg (X : random_variable P) : 0 ≤ variance X.
+  Lemma variance_nonneg `{lem : ExcludedMiddle} `{ua : Univalence}
+      (P : FinProbSpace) (X : random_variable P) : 0 ≤ (variance P) X.
   Proof. exact (expect_nonneg P _ (fun w => Rle_0_sqr _)). Qed.
 
   (** * 2. Threshold events *)
 
-  Definition ev_ge (X : random_variable P) (a : R) : event P
+  Definition ev_ge `{lem : ExcludedMiddle} `{ua : Univalence}
+      (P : FinProbSpace) (X : random_variable P) (a : R) : event P
     := fun w => if Rle_lt_dec a (X w) then true else false.
 
-  Example ev_ge_unfold (X : random_variable P) (a : R) (w : fp_outcome P)
-    : ev_ge X a w = if Rle_lt_dec a (X w) then true else false := idpath.
+  Example ev_ge_unfold `{lem : ExcludedMiddle} `{ua : Univalence}
+      (P : FinProbSpace) (X : random_variable P) (a : R) (w : fp_outcome P)
+    : ev_ge P X a w = if Rle_lt_dec a (X w) then true else false := idpath.
 
   (** * 3. Markov's inequality *)
 
-  Theorem markov (X : random_variable P) (hX : forall w, 0 ≤ X w) (a : R) (ha : 0 < a)
-    : prob P (ev_ge X a) ≤ expect P X / a.
+  Theorem markov `{lem : ExcludedMiddle} `{ua : Univalence}
+      (P : FinProbSpace) (X : random_variable P) (hX : forall w, 0 ≤ X w) (a : R) (ha : 0 < a)
+    : prob P (ev_ge P X a) ≤ expect P X / a.
   Proof.
     apply (le_div_of_mult _ _ _ ha).
     rewrite <- expect_indicator, <- expect_scal. apply expect_le. intro w.
@@ -71,10 +69,11 @@ Section Markov.
 
   (** * 4. Chebyshev's inequality *)
 
-  Theorem chebyshev (X : random_variable P) (a : R) (ha : 0 < a)
-    : prob P (ev_ge (fun w => Rabs (X w - expect P X)) a) ≤ variance X / (a * a).
+  Theorem chebyshev `{lem : ExcludedMiddle} `{ua : Univalence}
+      (P : FinProbSpace) (X : random_variable P) (a : R) (ha : 0 < a)
+    : prob P (ev_ge P (fun w => Rabs (X w - expect P X)) a) ≤ (variance P) X / (a * a).
   Proof.
-    refine (Rle_trans _ _ _ _ (markov (fun w => (X w - expect P X) * (X w - expect P X))
+    refine (Rle_trans _ _ _ _ (markov P (fun w => (X w - expect P X) * (X w - expect P X))
                                  (fun w => Rle_0_sqr _) (a * a) (Rmult_lt_0_compat _ _ ha ha))).
     apply prob_mono. intro w. unfold ev_ge.
     destruct (Rle_lt_dec a (Rabs (X w - expect P X))) as [h | h]; [| intro e; exact (Empty_rec (false_ne_true e))].
@@ -84,5 +83,3 @@ Section Markov.
   Qed.
 
 End Markov.
-
-End Classical.

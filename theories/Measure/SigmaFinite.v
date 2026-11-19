@@ -31,14 +31,10 @@ From Quince.Measure Require Import SigmaAlgebra FiniteMeasure DisjointDifference
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Products with a supremum *)
 
-Lemma mult_infty_nonzero (a : ennreal) (h : a <> 0) : a * infty = infty.
+Lemma mult_infty_nonzero `{lem : ExcludedMiddle} `{ua : Univalence}
+    (a : ennreal) (h : a <> 0) : a * infty = infty.
 Proof.
   destruct a as [[x hx] | []]; [| reflexivity].
   destruct (Rle_lt_dec x 0) as [l | l].
@@ -47,7 +43,8 @@ Proof.
     rewrite (path_ishprop hx (Rlt_le_incl _ _ l)). exact (mult_fin_infty x l).
 Qed.
 
-Lemma sup_seq_mult_r `{Funext} (u : nat -> ennreal) (c : ennreal)
+Lemma sup_seq_mult_r `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{Funext} (u : nat -> ennreal) (c : ennreal)
   : sup_seq (fun k => u k * c) = sup_seq u * c.
 Proof.
   destruct c as [c | []].
@@ -70,17 +67,20 @@ Qed.
 
 Section Restriction.
 
-  Context {X : Type} `{IsSigmaAlgebra X}
-    (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu}.
-
   (** * 2. Restrictions *)
 
-  Definition restrict (S : X -> HProp) (U : X -> HProp) : ennreal := mu (U ⊓ S).
+  Definition restrict
+      {X : Type} (mu : (X -> HProp) -> ennreal)
+      (S : X -> HProp) (U : X -> HProp) : ennreal := mu (U ⊓ S).
 
-  Example restrict_at (S U : X -> HProp) : restrict S U = mu (U ⊓ S) := idpath.
+  Example restrict_at
+      {X : Type} (mu : (X -> HProp) -> ennreal)
+      (S U : X -> HProp) : restrict mu S U = mu (U ⊓ S) := idpath.
 
-  Global Instance ismeasure_restrict (S : X -> HProp) (mS : is_measurable S)
-    : IsMeasure (restrict S).
+  Global Instance ismeasure_restrict `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (mu : (X -> HProp) -> ennreal)
+      `{IsMeasure0 : !IsMeasure mu} (S : X -> HProp) (mS : is_measurable S)
+    : IsMeasure (restrict mu S).
   Proof.
     snapply Build_IsMeasure.
     - unfold restrict. exact (ap mu (meet_bot_l S) @ emeasure_bot).
@@ -89,9 +89,11 @@ Section Restriction.
       intros m n x um un. exact (dU m n x (fst um) (fst un)).
   Qed.
 
-  Lemma restrict_finite (S : X -> HProp) (mS : is_measurable S) (hS : mu S <> infty)
+  Lemma restrict_finite `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (mu : (X -> HProp) -> ennreal)
+      `{IsMeasure0 : !IsMeasure mu} (S : X -> HProp) (mS : is_measurable S) (hS : mu S <> infty)
     (U : X -> HProp) (mU : is_measurable U)
-    : restrict S U <> infty.
+    : restrict mu S U <> infty.
   Proof.
     refine (finite_le _ _ (emeasure_mono mu _ S (measurable_meet _ _ mU mS) mS
                              (fun x w => snd w)) hS).
@@ -101,10 +103,12 @@ Section Restriction.
 
   (** Along an increasing sequence of measurable subsets covering [X], a
       measure is the supremum of its restrictions. *)
-  Theorem emeasure_sup_restrict (W : nat -> X -> HProp) (mW : forall k, is_measurable (W k))
+  Theorem emeasure_sup_restrict `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (mu : (X -> HProp) -> ennreal)
+      `{IsMeasure0 : !IsMeasure mu} (W : nat -> X -> HProp) (mW : forall k, is_measurable (W k))
     (inc : forall k, subset (W k) (W (S k))) (cover : forall x, merely {k : nat & W k x})
     (U : X -> HProp) (mU : is_measurable U)
-    : mu U = sup_seq (fun k => restrict (W k) U).
+    : mu U = sup_seq (fun k => (restrict mu) (W k) U).
   Proof.
     refine (_ @ (sup_seq_of_is_sup _ _ (emeasure_continuous_below mu (fun k => U ⊓ W k)
                   (fun k => measurable_meet _ _ mU (mW k))
@@ -114,9 +118,11 @@ Section Restriction.
     - strip_truncations. exact (fst w.2).
   Qed.
 
-  Lemma restrict_mono (S T : X -> HProp) (mS : is_measurable S) (mT : is_measurable T)
+  Lemma restrict_mono `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (mu : (X -> HProp) -> ennreal)
+      `{IsMeasure0 : !IsMeasure mu} (S T : X -> HProp) (mS : is_measurable S) (mT : is_measurable T)
     (p : subset S T) (U : X -> HProp) (mU : is_measurable U)
-    : restrict S U ≤ restrict T U.
+    : restrict mu S U ≤ (restrict mu) T U.
   Proof.
     exact (emeasure_mono mu _ _ (measurable_meet _ _ mU mS) (measurable_meet _ _ mU mT)
              (fun x w => (fst w, p x (snd w)))).
@@ -151,5 +157,3 @@ Definition exhaustion_finite {X : Type} `{IsSigmaAlgebra X}
 Example exhaustion_finite_set {X : Type} `{IsSigmaAlgebra X}
   (mu : (X -> HProp) -> ennreal) (htop : mu ⊤ <> infty) (k : nat)
   : exh_set (exhaustion_finite mu htop) k = ⊤ := idpath.
-
-End Classical.

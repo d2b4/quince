@@ -50,15 +50,11 @@ From Quince.MDP Require Import DvoretzkyL2 TsitsiklisNorm TsitsiklisScale Tsitsi
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 
 (** [‖x_{t+N}‖²] is at most the square of the running maximum of the norms from [N]. *)
-Lemma sq_le_runmax_sq {X : Type} (n N : nat) (x : nat -> Fin n -> X -> R) (A B : R)
+Lemma sq_le_runmax_sq `{lem : ExcludedMiddle} `{ua : Univalence}
+    {X : Type} (n N : nat) (x : nat -> Fin n -> X -> R) (A B : R)
   (hB : 0 ≤ B) (t : nat) (z : X)
   : A + B * (vmax_abs n (fun j => x (t + N)%nat j z) * vmax_abs n (fun j => x (t + N)%nat j z))
     ≤ A + B * (runmax (fun s => vmax_abs n (fun j => x (s + N)%nat j z)) t
@@ -72,15 +68,15 @@ Qed.
 (** The moment bound [A + B ‖xₜ‖²] at [t + N] gives the bound of [MDP/TsitsiklisCombined] for the
     process started at [N]. *)
 Section MomentShift.
-  Context {X : Type} `{IsSigmaAlgebra X}
-    (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P} (F : nat -> (X -> HProp) -> Type).
-  Context {n : nat} (x w : nat -> Fin n -> X -> R) (A B : R) (N : nat) (hB : 0 ≤ B)
-    (hv : forall t i, {g : X -> ennreal
+
+  Lemma moment_bound_shift `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Measurable X} (P : (X -> HProp) -> R) (F : nat -> (X -> HProp) -> Type)
+      {n : nat} (x w : nat -> Fin n -> X -> R) (A B : R) (N : nat) (hB : 0 ≤ B)
+      (hv : forall t i, {g : X -> ennreal
                        & prod (is_cond_exp_pos (pmeasure P) (F t) (fun z => of_real (w t i z * w t i z)) g)
                            (ae (pmeasure P) (fun z => g z ≤ of_real
-                              (A + B * (vmax_abs n (fun j => x t j z) * vmax_abs n (fun j => x t j z)))))}).
-
-  Lemma moment_bound_shift (t : nat) (i : Fin n)
+                              (A + B * (vmax_abs n (fun j => x t j z) * vmax_abs n (fun j => x t j z)))))})
+      (t : nat) (i : Fin n)
     : {g : X -> ennreal
        & prod (is_cond_exp_pos (pmeasure P) (F (t + N)%nat)
                  (fun z => of_real (w (t + N)%nat i z * w (t + N)%nat i z)) g)
@@ -96,7 +92,8 @@ Section MomentShift.
 End MomentShift.
 
 (** The sums of squares from [N] on are at most the bound on all of them. *)
-Lemma sum_sq_shift {X : Type} (a : X -> nat -> R) (C : R) (N : nat) (z : X)
+Lemma sum_sq_shift `{lem : ExcludedMiddle} `{ua : Univalence}
+    {X : Type} (a : X -> nat -> R) (C : R) (N : nat) (z : X)
   (h : forall M, sum_range (fun t => a z t * a z t) M ≤ C) (M : nat)
   : sum_range (fun t => a z (t + N)%nat * a z (t + N)%nat) M ≤ C.
 Proof.
@@ -107,34 +104,34 @@ Qed.
 (** * 1. The form with fixed point 0 *)
 
 Section Eventually.
-  Context `{HasTrChoice 0 nat} {X : Type} `{IsSigmaAlgebra X}
-    (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}
-    (F : nat -> (X -> HProp) -> Type) `{!IsFiltration F}.
-  Context {n : nat} (x alpha beta w Fd : nat -> Fin n -> X -> R) (rho A B C : R) (N : nat)
-    (hr0 : 0 ≤ rho) (hr1 : rho < 1) (hA : 0 ≤ A) (hB : 0 ≤ B)
-    `{hw : forall t i, IsLp (pmeasure P) 2 (w t i)}
-    (mx0 : forall i, @IsMeasurableMap X R (F 0%nat) _ (x 0%nat i))
-    (ma : forall i, IsAdapted F (fun t => alpha t i))
-    (mb : forall i, IsAdapted F (fun t => beta t i))
-    (mF : forall t i, @IsMeasurableMap X R (F (S t)) _ (Fd t i))
-    (mw : forall t i, @IsMeasurableMap X R (F (S t)) _ (w t i))
-    (ha0 : ae (pmeasure P) (fun z => forall t i, 0 ≤ alpha t i z))
-    (ha1 : ae (pmeasure P) (fun z => forall t i, (N <= t)%nat -> alpha t i z ≤ 1))
-    (hb0 : ae (pmeasure P) (fun z => forall t i, 0 ≤ beta t i z))
-    (hba : ae (pmeasure P) (fun z => forall t i, beta t i z ≤ alpha t i z))
-    (ha : ae (pmeasure P) (fun z => forall i, cv_infty (sum_range (fun t => alpha t i z))))
-    (hC : forall i, ae (pmeasure P) (fun z => forall M, sum_range (fun t => beta t i z * beta t i z) M ≤ C))
-    (hce : forall t i, cond_exp (pmeasure P) (F t) (filtration_sigma t) (filtration_sub t)
+
+  (** The iterates tend to 0 almost surely. *)
+  Theorem tsitsiklis_1_3_eventually `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{HasTrChoice0 : !HasTrChoice 0 nat} {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X}
+      (P : (X -> HProp) -> R) `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+      (F : nat -> (X -> HProp) -> Type) `{IsFiltration0 : !IsFiltration F} {n : nat}
+      (x alpha beta w Fd : nat -> Fin n -> X -> R) (rho A B C : R) (N : nat) (hr0 : 0 ≤ rho)
+      (hr1 : rho < 1) (hA : 0 ≤ A) (hB : 0 ≤ B) `{hw : forall t i, IsLp (pmeasure P) 2 (w t i)}
+      (mx0 : forall i, @IsMeasurableMap X R (F 0%nat) _ (x 0%nat i))
+      (ma : forall i, IsAdapted F (fun t => alpha t i))
+      (mb : forall i, IsAdapted F (fun t => beta t i))
+      (mF : forall t i, @IsMeasurableMap X R (F (S t)) _ (Fd t i))
+      (mw : forall t i, @IsMeasurableMap X R (F (S t)) _ (w t i))
+      (ha0 : ae (pmeasure P) (fun z => forall t i, 0 ≤ alpha t i z))
+      (ha1 : ae (pmeasure P) (fun z => forall t i, (N <= t)%nat -> alpha t i z ≤ 1))
+      (hb0 : ae (pmeasure P) (fun z => forall t i, 0 ≤ beta t i z))
+      (hba : ae (pmeasure P) (fun z => forall t i, beta t i z ≤ alpha t i z))
+      (ha : ae (pmeasure P) (fun z => forall i, cv_infty (sum_range (fun t => alpha t i z))))
+      (hC : forall i, ae (pmeasure P) (fun z => forall M, sum_range (fun t => beta t i z * beta t i z) M ≤ C))
+      (hce : forall t i, cond_exp (pmeasure P) (F t) (filtration_sigma t) (filtration_sub t)
                          (l2_class (pmeasure P) (w t i)) = zero_l2 (pmeasure P))
-    (hv : forall t i, {g : X -> ennreal
+      (hv : forall t i, {g : X -> ennreal
                        & prod (is_cond_exp_pos (pmeasure P) (F t) (fun z => of_real (w t i z * w t i z)) g)
                            (ae (pmeasure P) (fun z => g z ≤ of_real
                               (A + B * (vmax_abs n (fun j => x t j z) * vmax_abs n (fun j => x t j z)))))})
-    (hF : ae (pmeasure P) (fun z => forall t i, Rabs (Fd t i z) ≤ rho * vmax_abs n (fun j => x t j z)))
-    (hrec : forall t i z, x (S t) i z = (1 - alpha t i z) * x t i z + beta t i z * (Fd t i z + w t i z)).
-
-  (** The iterates tend to 0 almost surely. *)
-  Theorem tsitsiklis_1_3_eventually : ae (pmeasure P) (fun z => forall i, Un_cv (fun t => x t i z) 0).
+      (hF : ae (pmeasure P) (fun z => forall t i, Rabs (Fd t i z) ≤ rho * vmax_abs n (fun j => x t j z)))
+      (hrec : forall t i z, x (S t) i z = (1 - alpha t i z) * x t i z + beta t i z * (Fd t i z + w t i z))
+      : ae (pmeasure P) (fun z => forall i, Un_cv (fun t => x t i z) 0).
   Proof.
     pose proof (x_adapted_beta F x alpha beta w Fd mx0 ma mb mF mw hrec) as mx.
     assert (ha01 : ae (pmeasure P) (fun z => forall t i, (0 ≤ alpha (t + N)%nat i z)
@@ -158,32 +155,32 @@ End Eventually.
 (** * 2. The form with a fixed point *)
 
 Section FixedEventually.
-  Context `{HasTrChoice 0 nat} {X : Type} `{IsSigmaAlgebra X}
-    (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}
-    (F : nat -> (X -> HProp) -> Type) `{!IsFiltration F}.
-  Context {n : nat} (x alpha w Fd : nat -> Fin n -> X -> R) (xs : Fin n -> R) (rho A B C : R) (N : nat)
-    (hr0 : 0 ≤ rho) (hr1 : rho < 1) (hA : 0 ≤ A) (hB : 0 ≤ B)
-    `{hw : forall t i, IsLp (pmeasure P) 2 (w t i)}
-    (mx0 : forall i, @IsMeasurableMap X R (F 0%nat) _ (x 0%nat i))
-    (ma : forall i, IsAdapted F (fun t => alpha t i))
-    (mF : forall t i, @IsMeasurableMap X R (F (S t)) _ (Fd t i))
-    (mw : forall t i, @IsMeasurableMap X R (F (S t)) _ (w t i))
-    (ha0 : ae (pmeasure P) (fun z => forall t i, 0 ≤ alpha t i z))
-    (ha1 : ae (pmeasure P) (fun z => forall t i, (N <= t)%nat -> alpha t i z ≤ 1))
-    (ha : ae (pmeasure P) (fun z => forall i, cv_infty (sum_range (fun t => alpha t i z))))
-    (hC : forall i, ae (pmeasure P) (fun z => forall M, sum_range (fun t => alpha t i z * alpha t i z) M ≤ C))
-    (hce : forall t i, cond_exp (pmeasure P) (F t) (filtration_sigma t) (filtration_sub t)
+
+  (** [x_{t+1} = xₜ + αₜ (Fₜ - xₜ + wₜ)] tends to [x*] almost surely. *)
+  Theorem tsitsiklis_1_3_fixed_eventually `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{HasTrChoice0 : !HasTrChoice 0 nat} {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X}
+      (P : (X -> HProp) -> R) `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+      (F : nat -> (X -> HProp) -> Type) `{IsFiltration0 : !IsFiltration F} {n : nat}
+      (x alpha w Fd : nat -> Fin n -> X -> R) (xs : Fin n -> R) (rho A B C : R) (N : nat)
+      (hr0 : 0 ≤ rho) (hr1 : rho < 1) (hA : 0 ≤ A) (hB : 0 ≤ B)
+      `{hw : forall t i, IsLp (pmeasure P) 2 (w t i)}
+      (mx0 : forall i, @IsMeasurableMap X R (F 0%nat) _ (x 0%nat i))
+      (ma : forall i, IsAdapted F (fun t => alpha t i))
+      (mF : forall t i, @IsMeasurableMap X R (F (S t)) _ (Fd t i))
+      (mw : forall t i, @IsMeasurableMap X R (F (S t)) _ (w t i))
+      (ha0 : ae (pmeasure P) (fun z => forall t i, 0 ≤ alpha t i z))
+      (ha1 : ae (pmeasure P) (fun z => forall t i, (N <= t)%nat -> alpha t i z ≤ 1))
+      (ha : ae (pmeasure P) (fun z => forall i, cv_infty (sum_range (fun t => alpha t i z))))
+      (hC : forall i, ae (pmeasure P) (fun z => forall M, sum_range (fun t => alpha t i z * alpha t i z) M ≤ C))
+      (hce : forall t i, cond_exp (pmeasure P) (F t) (filtration_sigma t) (filtration_sub t)
                          (l2_class (pmeasure P) (w t i)) = zero_l2 (pmeasure P))
-    (hv : forall t i, {g : X -> ennreal
+      (hv : forall t i, {g : X -> ennreal
                        & prod (is_cond_exp_pos (pmeasure P) (F t) (fun z => of_real (w t i z * w t i z)) g)
                            (ae (pmeasure P) (fun z => g z ≤ of_real
                               (A + B * (vmax_abs n (fun j => x t j z) * vmax_abs n (fun j => x t j z)))))})
-    (hF : ae (pmeasure P) (fun z => forall t i, Rabs (Fd t i z - xs i)
+      (hF : ae (pmeasure P) (fun z => forall t i, Rabs (Fd t i z - xs i)
                                                 ≤ rho * vmax_abs n (fun j => x t j z - xs j)))
-    (hrec : forall t i z, x (S t) i z = x t i z + alpha t i z * (Fd t i z - x t i z + w t i z)).
-
-  (** [x_{t+1} = xₜ + αₜ (Fₜ - xₜ + wₜ)] tends to [x*] almost surely. *)
-  Theorem tsitsiklis_1_3_fixed_eventually
+      (hrec : forall t i z, x (S t) i z = x t i z + alpha t i z * (Fd t i z - x t i z + w t i z))
     : ae (pmeasure P) (fun z => forall i, Un_cv (fun t => x t i z) (xs i)).
   Proof.
     assert (hrec_ab : forall t i z, x (S t) i z = (1 - alpha t i z) * x t i z + alpha t i z * (Fd t i z + w t i z)).
@@ -204,5 +201,3 @@ Section FixedEventually.
     refine (ae_mono _ _ _ _ h). intros z hz i. exact (Un_cv_unshift (fun t => x t i z) (xs i) N (hz i)).
   Qed.
 End FixedEventually.
-
-End Classical.
