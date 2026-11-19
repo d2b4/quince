@@ -47,49 +47,47 @@ From Quince.MDP Require Import Pmf PmfExpectation PmfSelect StationaryNorm Linea
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 Section Converge.
 
   Context {X : Type} `{Finite X} (r : X -> R) (γ : R) {n : nat}
     (φ : X -> Fin n -> R).
-  Context {Ω : Type} `{IsSigmaAlgebra Ω} (P : (Ω -> HProp) -> R) `{!IsProbabilityMeasure P}
+  Context {Ω : Type} `{IsSigmaAlgebra Ω} (P : (Ω -> HProp) -> R)
     (F : nat -> (Ω -> HProp) -> Type) `{!IsFiltration F}
     (smp : nat -> Ω -> X * X) (alpha : nat -> R) (θ0 : Fin n -> R)
-    (hsm : forall k xy, F (S k) (td_event smp k xy)) (θs : Fin n -> R) (ha0 : forall k, 0 ≤ alpha k)
-    (hind : forall k xy U, F k U -> P (U ⊓ td_event smp k xy) = P U * P (td_event smp k xy)).
+    (θs : Fin n -> R) (ha0 : forall k, 0 ≤ alpha k).
 
   Local Notation td_iter := (td_iter r γ φ smp alpha θ0).
   Local Notation td_event := (td_event smp).
   Local Notation td_noise := (td_noise r γ φ P smp alpha θ0 θs).
-  Local Notation td_noise_sets := (td_noise_sets r γ φ P F smp alpha θ0 hsm θs hind).
+  Local Notation td_noise_sets hsm hind := (td_noise_sets r γ φ P F smp alpha θ0 θs hsm hind).
   Local Notation td_dist_step := (td_dist_step r γ φ smp alpha θ0 θs).
-  Local Notation td_iter_measurable := (td_iter_measurable r γ φ F smp alpha θ0 hsm).
+  Local Notation td_iter_measurable hsm := (td_iter_measurable r γ φ F smp alpha θ0 hsm).
   Local Notation V k z := (dot (fun i => td_iter k z i - θs i) (fun i => td_iter k z i - θs i)).
   Local Notation K0 := (td_K0 r γ φ θs).
   Local Notation K1 := (td_K1 γ φ).
   Local Notation mu := (pmeasure P).
 
-  #[local] Instance td_dist_integrable' (k : nat) : IsIntegrable mu (fun z => V k z)
-    := td_dist_integrable r γ φ P F smp alpha θ0 hsm θs ha0 k.
+  #[local] Instance td_dist_integrable' `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (hsm : forall k xy, F (S k) (td_event k xy))
+      (k : nat) : IsIntegrable mu (fun z => V k z)
+    := td_dist_integrable r γ φ P F smp alpha θ0 θs ha0 hsm k.
 
-  #[local] Instance td_noise_integrable' (k : nat) (xy : X * X) : IsIntegrable mu (td_noise k xy)
-    := td_noise_integrable r γ φ P F smp alpha θ0 hsm θs ha0 k xy.
+  #[local] Instance td_noise_integrable' `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (hsm : forall k xy, F (S k) (td_event k xy))
+      (k : nat) (xy : X * X) : IsIntegrable mu (td_noise k xy)
+    := td_noise_integrable r γ φ P F smp alpha θ0 θs ha0 hsm k xy.
 
   (** * 1. One step *)
 
-  Context (d : Pmf X) (t : X -> Pmf X)
-    (hdist : forall k xy, P (td_event k xy) = pmf_expect (td_pair d t) (fun w => point_ind w xy))
-    (hst : is_stationary d t) (hγ : 0 ≤ γ) (hγ1 : γ < 1)
+  Context (d : Pmf X) (t : X -> Pmf X) (hγ : 0 ≤ γ) (hγ1 : γ < 1)
     (c : R) (hc : forall u, c * dot u u ≤ wnorm2 d (feat φ u))
-    (hfix : is_td_fixed d t r γ φ θs) (hsmall : forall k, alpha k * K1 ≤ (1 - γ) * c).
+    (hfix : is_td_fixed d t r γ φ θs).
 
   (** [(θₖ - θs) · Gₖ] is the noise plus [(θₖ - θs) · td_mean θₖ]. *)
-  Lemma td_inner_split (k : nat) (z : Ω)
+  Lemma td_inner_split `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hdist : forall k xy, P (td_event k xy) = pmf_expect (td_pair d t) (fun w => point_ind w xy))
+      (k : nat) (z : Ω)
     : td_inner r γ φ θs (td_iter k z) (smp k z)
       = fsum (fun xy => td_noise k xy z)
         + dot (fun i => td_iter k z i - θs i) (td_mean d t r γ φ (td_iter k z)).
@@ -104,11 +102,14 @@ Section Converge.
     rewrite e. cring_paths.
   Qed.
 
-  Lemma td_step_pointwise (k : nat) (z : Ω)
+  Lemma td_step_pointwise `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hdist : forall k xy, P (td_event k xy) = pmf_expect (td_pair d t) (fun w => point_ind w xy))
+      (hst : is_stationary d t) (hsmall : forall k, alpha k * K1 ≤ (1 - γ) * c)
+      (k : nat) (z : Ω)
     : V (S k) z ≤ V k z - alpha k * ((1 - γ) * c) * V k z + alpha k * alpha k * K0
                   + (alpha k + alpha k) * fsum (fun xy => td_noise k xy z).
   Proof.
-    rewrite td_dist_step, td_inner_split.
+    rewrite td_dist_step, (td_inner_split hdist).
     pose proof (td_drift d t r γ φ hst hγ (Rlt_le_incl _ _ hγ1) c hc θs hfix (td_iter k z)) as hd.
     pose proof (td_dir_bound r γ φ θs (td_iter k z) (smp k z)) as hb.
     pose proof (dot_self_nonneg (fun i => td_iter k z i - θs i)) as v0.
@@ -130,11 +131,17 @@ Section Converge.
 
   (** On every set of [F k],
       [E (|θₖ₊₁ - θs|² | Fₖ) ≤ (1 - αₖ (1 - γ) c) |θₖ - θs|² + αₖ² K₀]. *)
-  Theorem td_step_sets (k : nat) (A : Ω -> HProp) (a : F k A)
+  Theorem td_step_sets `{lem : ExcludedMiddle} `{ua : Univalence} `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+      (hsm : forall k xy, F (S k) (td_event k xy))
+      (hind : forall k xy U, F k U -> P (U ⊓ td_event k xy) = P U * P (td_event k xy))
+      (hdist : forall k xy, P (td_event k xy) = pmf_expect (td_pair d t) (fun w => point_ind w xy))
+      (hst : is_stationary d t) (hsmall : forall k, alpha k * K1 ≤ (1 - γ) * c)
+      (k : nat) (A : Ω -> HProp) (a : F k A)
     : sint mu A (fun z => V (S k) z)
       ≤ sint mu A (fun z => V k z - alpha k * ((1 - γ) * c) * V k z + alpha k * alpha k * K0).
   Proof.
     pose proof (filtration_sub k A a) as mA.
+    pose proof (fun k => td_dist_integrable' hsm k). pose proof (fun k xy => td_noise_integrable' hsm k xy).
     set (f := fun z => V k z - alpha k * ((1 - γ) * c) * V k z + alpha k * alpha k * K0).
     set (N := fun z => fsum (fun xy => td_noise k xy z)).
     assert (iN : IsIntegrable mu N) by exact (integrable_fsum mu _ (fun xy => _)).
@@ -143,7 +150,7 @@ Section Converge.
     { unfold sint, N. rewrite (path_forall _ _ (fun z => fsum_mult_r (fun xy => td_noise k xy z) (rind A z))).
       pose proof (fun xy => integrable_mult_rind mu (td_noise k xy) A mA).
       rewrite (integral_fsum mu _ (fun xy => _)).
-      rewrite (fsum_ext _ _ (fun xy => td_noise_sets k xy A a)). exact fsum_zero. }
+      rewrite (fsum_ext _ _ (fun xy => td_noise_sets hsm hind k xy A a)). exact fsum_zero. }
     assert (e : sint mu A (fun z => f z + (alpha k + alpha k) * N z)
                 = sint mu A f + (alpha k + alpha k) * sint mu A N).
     { pose proof (integrable_mult_rind mu f A mA). pose proof (integrable_mult_rind mu N A mA).
@@ -160,7 +167,7 @@ Section Converge.
     pose proof (integrable_mult_rind mu (fun z => V (S k) z) A mA).
     pose proof (integrable_mult_rind mu (fun z => f z + (alpha k + alpha k) * N z) A mA).
     refine (Rle_trans _ _ _ (integral_mono mu _ _ (fun z => _)) _).
-    - exact (Rmult_le_compat_r _ _ _ (rind_nonneg A z) (td_step_pointwise k z)).
+    - exact (Rmult_le_compat_r _ _ _ (rind_nonneg A z) (td_step_pointwise hdist hst hsmall k z)).
     - change (sint mu A (fun z => f z + (alpha k + alpha k) * N z) ≤ sint mu A f).
       rewrite e, z0. assert (q : sint mu A f + (alpha k + alpha k) * 0 = sint mu A f) by cring_paths.
       rewrite q. exact (Rle_refl _).
@@ -174,20 +181,26 @@ Section Converge.
 
   (** Linear TD with i.i.d. samples converges almost surely to the TD
       fixed point: [|θₖ - θs|² → 0]. *)
-  Theorem td_converges : ae mu (fun z => Un_cv (fun k => V k z) 0).
+  Theorem td_converges `{lem : ExcludedMiddle} `{ua : Univalence} `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+      (hsm : forall k xy, F (S k) (td_event k xy))
+      (hind : forall k xy U, F k U -> P (U ⊓ td_event k xy) = P U * P (td_event k xy))
+      (hdist : forall k xy, P (td_event k xy) = pmf_expect (td_pair d t) (fun w => point_ind w xy))
+      (hst : is_stationary d t) (hsmall : forall k, alpha k * K1 ≤ (1 - γ) * c)
+    : ae mu (fun z => Un_cv (fun k => V k z) 0).
   Proof.
     pose proof (td_K0_nonneg r γ φ θs) as k0.
+    pose proof (fun k => td_dist_integrable' hsm k).
     assert (hκ : 0 < (1 - γ) * c) by (apply Rmult_lt_0_compat; linarith).
     pose proof (Rlt_le_incl _ _ hκ) as hκ'.
     assert (pV : IsProcess mu F (fun k z => V k z)).
     { constructor; [| intros k; exact _]. intros k.
-      exact (@measurable_td_dist _ _ Ω (F k) (filtration_sigma k) n (fun z => td_iter k z)
-               (td_iter_measurable k) θs). }
+      exact (@measurable_td_dist Ω (F k) (filtration_sigma k) n (fun z => td_iter k z) _ _
+               (td_iter_measurable hsm k) θs). }
     assert (pZ : IsProcess mu F (fun k z => alpha k * ((1 - γ) * c) * V k z)).
     { constructor; [| intros k; exact _]. intros k.
       exact (@measurable_real_scal Ω (F k) (filtration_sigma k) _ _ (alpha k * ((1 - γ) * c)) _
-               (@measurable_td_dist _ _ Ω (F k) (filtration_sigma k) n (fun z => td_iter k z)
-                  (td_iter_measurable k) θs)). }
+               (@measurable_td_dist Ω (F k) (filtration_sigma k) n (fun z => td_iter k z) _ _
+                  (td_iter_measurable hsm k) θs)). }
     assert (ha : forall k, 0 ≤ alpha k * ((1 - γ) * c)) by (intros k; exact (Rmult_le_pos _ _ (ha0 k) hκ')).
     assert (hcs : forall T, sum_range (fun k => alpha k * alpha k * K0) T ≤ S2 * K0).
     { intros T. rewrite <- (sum_range_mult_r K0 (fun k => alpha k * alpha k) T).
@@ -196,11 +209,9 @@ Section Converge.
              (fun k z => dot_self_nonneg _) (fun k z => Rmult_le_pos _ _ (ha k) (dot_self_nonneg _))
              (fun k => alpha k * alpha k * K0)
              (fun k => Rmult_le_pos _ _ (Rmult_le_pos _ _ (ha0 k) (ha0 k)) k0) (S2 * K0) hcs
-             (fun k A a => td_step_sets k A a)
+             (fun k A a => td_step_sets hsm hind hdist hst hsmall k A a)
              (fun k => alpha k * ((1 - γ) * c)) ha (cv_infty_sum_scal alpha _ hκ hdiv)
              (fun k z => Rle_refl _)).
   Qed.
 
 End Converge.
-
-End Classical.

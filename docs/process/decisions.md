@@ -462,3 +462,38 @@ Dedekind cuts as the reals". The batch of step (35) then in progress
 (the method of steps (33) and (34) on 199 more files) was stopped
 before it landed and reverted whole, since every file of it moved inner
 `Context`s.
+
+## 2026-11-19 (later): reviews detect history in the concept map's shared entries
+
+Relayed by another session on 2026-11-19, with the owner's words.
+
+1. **What happened.** The entry for the gap "The Dedekind cuts as the
+   reals" has become a log of its steps, now most of
+   `docs/concept-map.md`, which planning reads every session.
+   - **The rule it breaks:** the map's preamble says the map holds
+     current state only, with what changed recorded in commit messages;
+     the decision of 2026-11-19 said the gap's entry "lists what is
+     left".
+   - **Why nothing caught it:** a review reads one section of the map,
+     so the shared entries under "Open foundation gaps" and "Known
+     defects" are in no review's scope, and the standards check looks
+     only at table rows and three phrases.
+2. **The review rule,** in [reviewing.md](reviewing.md):
+   - **How to look:** every review also reads the map's "Open
+     foundation gaps" and "Known defects", whichever section it covers.
+   - **What counts as a finding:** an entry there that records past
+     steps, counts of work done or dated progress, rather than its goal,
+     its current state and what is left.
+   - **The fix:** rewrite the entry to that state, in one batch. The
+     history stays in the commit messages; it is not moved to another
+     file. A pitfall a later session needs goes to the pitfalls or
+     standards file where it applies.
+3. **The current entry** is a finding of the next review, under this
+   rule.
+4. **No new script check.** This stays a review rule.
+5. **Unchanged:** the gap and its order of work; the narrowing of
+   2026-11-19; the review cadence; the no-upkeep rule.
+
+Recorded on 2026-11-19, in the batch of step (54) of the gap. That
+batch adds no step to the gap's entry, so as not to lengthen the log
+the next review rewrites.

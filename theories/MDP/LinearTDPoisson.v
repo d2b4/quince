@@ -37,11 +37,6 @@ From Quince.MDP Require Import Pmf PmfExpectation StationaryNorm ChainMixing Cha
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The TD update given the state, affine in the parameter *)
 
 (** The mean of the TD update over the next state, given the state [x]. *)
@@ -63,7 +58,7 @@ Section Affine.
 
   Context {X : Type} (t : X -> Pmf X) (r : X -> R) (γ : R) {n : nat} (φ : X -> Fin n -> R).
 
-  Lemma chain_expect_feat (θ : Fin n -> R) (x : X)
+  Lemma chain_expect_feat `{ua : Univalence} (θ : Fin n -> R) (x : X)
     : chain_expect t (feat φ θ) x
       = sum_fin n (fun i => chain_expect t (fun y => φ y i) x * θ i).
   Proof.
@@ -71,7 +66,7 @@ Section Affine.
     rewrite pmf_expect_scal_r. cring_paths.
   Qed.
 
-  Theorem td_cond_affine (θ : Fin n -> R) (x : X) (j : Fin n)
+  Theorem td_cond_affine `{ua : Univalence} (θ : Fin n -> R) (x : X) (j : Fin n)
     : td_cond t r γ φ θ x j
       = td_coef_c r φ j x + sum_fin n (fun i => td_coef_A t γ φ j i x * θ i).
   Proof.
@@ -85,7 +80,7 @@ Section Affine.
   Qed.
 
   (** [td_mean θ j = E_d c_j + Σ_i E_d A_ji θ_i]. *)
-  Corollary td_mean_affine (d : Pmf X) (θ : Fin n -> R) (j : Fin n)
+  Corollary td_mean_affine `{ua : Univalence} (d : Pmf X) (θ : Fin n -> R) (j : Fin n)
     : td_mean d t r γ φ θ j
       = pmf_expect d (td_coef_c r φ j)
         + sum_fin n (fun i => pmf_expect d (td_coef_A t γ φ j i) * θ i).
@@ -102,49 +97,53 @@ End Affine.
 
 Section TDPoisson.
 
-  Context {X : Type} `{Finite X} (t : X -> Pmf X) {m : nat} {δ : R} {ν : Pmf X}
-    (hd : doeblin t m δ ν) (hm : (1 <= m)%nat) (hδ : 0 < δ) (hδ1 : δ ≤ 1) (d : Pmf X)
-    (hst : is_stationary d t) (r : X -> R) (γ : R) {n : nat} (φ : X -> Fin n -> R).
+  Context {X : Type} `{Finite X} (t : X -> Pmf X) {m : nat} {δ : R} {ν : Pmf X} (hd : doeblin t m δ ν)
+    (hm : (1 <= m)%nat) (hδ : 0 < δ) (hδ1 : δ ≤ 1) (d : Pmf X) (r : X -> R) (γ : R) {n : nat}
+    (φ : X -> Fin n -> R).
 
-  Local Notation pc := (poisson_centred t hd hm hδ hδ1 d hst).
+  Local Notation pc hst := (poisson_centred t hd hm hδ hδ1 d hst).
 
   (** [Ĝ(θ, x)_j = ĉ_j x + Σ_i Â_ji x θ_i]. *)
-  Definition td_poisson (θ : Fin n -> R) (x : X) (j : Fin n) : R
-    := pc (td_coef_c r φ j) x + sum_fin n (fun i => pc (td_coef_A t γ φ j i) x * θ i).
+  Definition td_poisson `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hst : is_stationary d t) (θ : Fin n -> R) (x : X) (j : Fin n) : R
+    := (pc hst) (td_coef_c r φ j) x + sum_fin n (fun i => (pc hst) (td_coef_A t γ φ j i) x * θ i).
 
-  Lemma chain_expect_td_poisson (θ : Fin n -> R) (x : X) (j : Fin n)
-    : chain_expect t (fun y => td_poisson θ y j) x
-      = chain_expect t (pc (td_coef_c r φ j)) x
-        + sum_fin n (fun i => chain_expect t (pc (td_coef_A t γ φ j i)) x * θ i).
+  Lemma chain_expect_td_poisson `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hst : is_stationary d t) (θ : Fin n -> R) (x : X) (j : Fin n)
+    : chain_expect t (fun y => (td_poisson hst) θ y j) x
+      = chain_expect t ((pc hst) (td_coef_c r φ j)) x
+        + sum_fin n (fun i => chain_expect t ((pc hst) (td_coef_A t γ φ j i)) x * θ i).
   Proof.
     unfold chain_expect, td_poisson. rewrite pmf_expect_plus, pmf_expect_sum_fin.
     apply ap. apply sum_fin_ext. intro i. rewrite pmf_expect_scal_r. cring_paths.
   Qed.
 
   (** [Ĝ - P Ĝ] is the Markov noise [td_cond θ - td_mean θ]. *)
-  Theorem td_poisson_equation (θ : Fin n -> R) (x : X) (j : Fin n)
-    : td_poisson θ x j - chain_expect t (fun y => td_poisson θ y j) x
+  Theorem td_poisson_equation `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hst : is_stationary d t) (θ : Fin n -> R) (x : X) (j : Fin n)
+    : td_poisson hst θ x j - chain_expect t (fun y => (td_poisson hst) θ y j) x
       = td_cond t r γ φ θ x j - td_mean d t r γ φ θ j.
   Proof.
-    rewrite chain_expect_td_poisson, td_cond_affine, td_mean_affine.
+    rewrite (chain_expect_td_poisson hst), (@td_cond_affine _ t r γ _ φ ua), (@td_mean_affine _ t r γ _ φ ua).
     unfold td_poisson.
-    transitivity ((pc (td_coef_c r φ j) x - chain_expect t (pc (td_coef_c r φ j)) x)
-                  + sum_fin n (fun i => pc (td_coef_A t γ φ j i) x * θ i
-                                        - chain_expect t (pc (td_coef_A t γ φ j i)) x * θ i)).
+    transitivity (((pc hst) (td_coef_c r φ j) x - chain_expect t ((pc hst) (td_coef_c r φ j)) x)
+                  + sum_fin n (fun i => (pc hst) (td_coef_A t γ φ j i) x * θ i
+                                        - chain_expect t ((pc hst) (td_coef_A t γ φ j i)) x * θ i)).
     { rewrite <- sum_fin_minus. cring_paths. }
     rewrite poisson_centred_equation.
     transitivity ((td_coef_c r φ j x - pmf_expect d (td_coef_c r φ j))
                   + sum_fin n (fun i => td_coef_A t γ φ j i x * θ i
                                         - pmf_expect d (td_coef_A t γ φ j i) * θ i)).
     { apply ap. apply sum_fin_ext. intro i.
-      transitivity ((pc (td_coef_A t γ φ j i) x - chain_expect t (pc (td_coef_A t γ φ j i)) x)
+      transitivity (((pc hst) (td_coef_A t γ φ j i) x - chain_expect t ((pc hst) (td_coef_A t γ φ j i)) x)
                     * θ i); [cring_paths |].
       rewrite poisson_centred_equation. cring_paths. }
     rewrite <- sum_fin_minus. cring_paths.
   Qed.
 
-  Theorem td_poisson_mean (θ : Fin n -> R) (j : Fin n)
-    : pmf_expect d (fun x => td_poisson θ x j) = 0.
+  Theorem td_poisson_mean `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hst : is_stationary d t) (θ : Fin n -> R) (j : Fin n)
+    : pmf_expect d (fun x => (td_poisson hst) θ x j) = 0.
   Proof.
     unfold td_poisson. rewrite pmf_expect_plus, pmf_expect_sum_fin, poisson_centred_mean.
     transitivity (0 + sum_fin n (fun _ : Fin n => 0)).
@@ -154,20 +153,22 @@ Section TDPoisson.
   Qed.
 
   (** The change of [Ĝ] with the parameter is [Â (θ - θ')]. *)
-  Theorem td_poisson_minus (θ θ' : Fin n -> R) (x : X) (j : Fin n)
-    : td_poisson θ x j - td_poisson θ' x j
-      = sum_fin n (fun i => pc (td_coef_A t γ φ j i) x * (θ i - θ' i)).
+  Theorem td_poisson_minus `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hst : is_stationary d t) (θ θ' : Fin n -> R) (x : X) (j : Fin n)
+    : td_poisson hst θ x j - (td_poisson hst) θ' x j
+      = sum_fin n (fun i => (pc hst) (td_coef_A t γ φ j i) x * (θ i - θ' i)).
   Proof.
     unfold td_poisson.
-    transitivity (sum_fin n (fun i => pc (td_coef_A t γ φ j i) x * θ i)
-                  - sum_fin n (fun i => pc (td_coef_A t γ φ j i) x * θ' i)); [cring_paths |].
+    transitivity (sum_fin n (fun i => (pc hst) (td_coef_A t γ φ j i) x * θ i)
+                  - sum_fin n (fun i => (pc hst) (td_coef_A t γ φ j i) x * θ' i)); [cring_paths |].
     rewrite sum_fin_minus. apply sum_fin_ext. intro i. cring_paths.
   Qed.
 
   (** Its coefficients are bounded. *)
-  Corollary td_poisson_coef_bound (j i : Fin n) (x : X)
-    : (Rabs (pc (td_coef_c r φ j) x) ≤ of_nat m * (2 * centred_bound (td_coef_c r φ j)) / δ)
-      * (Rabs (pc (td_coef_A t γ φ j i) x)
+  Corollary td_poisson_coef_bound `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hst : is_stationary d t) (j i : Fin n) (x : X)
+    : (Rabs ((pc hst) (td_coef_c r φ j) x) ≤ of_nat m * (2 * centred_bound (td_coef_c r φ j)) / δ)
+      * (Rabs ((pc hst) (td_coef_A t γ φ j i) x)
          ≤ of_nat m * (2 * centred_bound (td_coef_A t γ φ j i)) / δ).
   Proof.
     exact (poisson_centred_bound t hd hm hδ hδ1 d hst _ x,
@@ -180,18 +181,17 @@ End TDPoisson.
 
 (** With zero rewards the constant coefficient vanishes, and at [θ = 0]
     the update given the state is the constant coefficient. *)
-Example td_coef_c_zero {X : Type} {n : nat} (φ : X -> Fin n -> R) (j : Fin n) (x : X)
+Example td_coef_c_zero `{ua : Univalence}
+    {X : Type} {n : nat} (φ : X -> Fin n -> R) (j : Fin n) (x : X)
   : td_coef_c (fun _ => 0) φ j x = 0.
 Proof. unfold td_coef_c. cring_paths. Qed.
 
-Example td_cond_zero {X : Type} (t : X -> Pmf X) (r : X -> R) (γ : R) {n : nat}
+Example td_cond_zero `{ua : Univalence} {X : Type} (t : X -> Pmf X) (r : X -> R) (γ : R) {n : nat}
   (φ : X -> Fin n -> R) (x : X) (j : Fin n)
   : td_cond t r γ φ (fun _ => 0) x j = td_coef_c r φ j x.
 Proof.
-  rewrite td_cond_affine.
+  rewrite (@td_cond_affine _ t r γ _ φ ua).
   transitivity (td_coef_c r φ j x + sum_fin n (fun _ : Fin n => 0)).
   - apply ap. apply sum_fin_ext. intro i. cring_paths.
   - rewrite sum_fin_zero. cring_paths.
 Qed.
-
-End Classical.

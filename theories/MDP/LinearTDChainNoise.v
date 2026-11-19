@@ -143,7 +143,7 @@ Section ChainNoise.
       (hst : is_stationary d t) (hs : forall k x, F k (chain_event s k x)) (k : nat) (x y : X)
     : @IsMeasurableMap Ω R (F k) _ (fun z => (td_chain_q hst) (θ k z) x y).
   Proof.
-    pose proof (@measurable_td_inner _ _ Ω (F k) (filtration_sigma k) X r γ n φ (fun z => θ k z)
+    pose proof (@measurable_td_inner Ω (F k) (filtration_sigma k) X r γ n φ (fun z => θ k z) _ _
                   ((chain_iter_measurable hs) k) θs (x, y)) as h1.
     pose proof (@measurable_td_H Ω (F k) (filtration_sigma k) X _ t m δ ν hd hm hδ hδ1 d r γ n φ θs (fun z => θ k z) _
                   _ hst ((chain_iter_measurable hs) k) y) as h2.

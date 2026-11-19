@@ -126,7 +126,7 @@ Section ChainShift.
   #[local] Instance td_chain_V_integrable `{lem : ExcludedMiddle} `{ua : Univalence}
       `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (hs : forall k x, F k (chain_event s k x))
       (k : nat) : IsIntegrable mu (fun z => V k z)
-    := td_dist_integrable r γ φ P F (chain_pair s) alpha θ0 (chain_pair_event F s hs) θs ha0 k.
+    := td_dist_integrable r γ φ P F (chain_pair s) alpha θ0 θs ha0 (chain_pair_event F s hs) k.
 
   #[local] Instance td_chain_U_integrable `{lem : ExcludedMiddle} `{ua : Univalence}
       (hst : is_stationary d t) `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
@@ -140,7 +140,7 @@ Section ChainShift.
   Lemma td_chain_V_adapted `{lem : ExcludedMiddle} `{ua : Univalence}
       (hs : forall k x, F k (chain_event s k x)) (k : nat) : @IsMeasurableMap Ω R (F k) _ (fun z => V k z).
   Proof.
-    exact (@measurable_td_dist _ _ Ω (F k) (filtration_sigma k) n (fun z => θ k z)
+    exact (@measurable_td_dist Ω (F k) (filtration_sigma k) n (fun z => θ k z) _ _
              (chain_iter_measurable r γ φ F s alpha θ0 hs k) θs).
   Qed.
 

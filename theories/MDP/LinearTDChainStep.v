@@ -56,7 +56,7 @@ Section ChainStep.
     (hd : doeblin t m δ ν) (hm : (1 <= m)%nat) (hδ : 0 < δ) (hδ1 : δ ≤ 1) (d : Pmf X) (r : X -> R)
     (γ : R) {n : nat} (φ : X -> Fin n -> R) (θs : Fin n -> R).
 
-  Local Notation G hst := (td_poisson t hd hm hδ hδ1 d hst r γ φ).
+  Local Notation G hst := (td_poisson t hd hm hδ hδ1 d r γ φ hst).
   Local Notation dir := (td_dir r γ φ).
   Local Notation err θ := (fun i => θ i - θs i).
 
@@ -123,7 +123,7 @@ Section ChainStep.
   Proof.
     unfold td_H. rewrite chain_expect_dot.
     unfold dot. rewrite <- sum_fin_plus, sum_fin_minus. apply sum_fin_ext. intro j.
-    pose proof (td_poisson_equation t hd hm hδ hδ1 d hst r γ φ θ x j) as e.
+    pose proof (td_poisson_equation t hd hm hδ hδ1 d r γ φ hst θ x j) as e.
     assert (e' : td_cond t r γ φ θ x j
                  = td_mean d t r γ φ θ j + ((G hst) θ x j - chain_expect t (fun y => (G hst) θ y j) x))
       by (rewrite e; cring_paths).

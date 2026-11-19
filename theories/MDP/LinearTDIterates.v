@@ -35,11 +35,6 @@ From Quince.MDP Require Import LinearTDMean FiniteSelect LinearTDSample.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 
 (** * 1. Measurability of functions of the parameter *)
@@ -48,28 +43,32 @@ Section Measurability.
 
   Context {Ω : Type} `{Measurable Ω} `{!IsSigmaAlgebra Ω}
     {X : Type} (r : X -> R) (γ : R) {n : nat} (φ : X -> Fin n -> R)
-    (Θ : Ω -> Fin n -> R) (mΘ : forall j, IsMeasurableMap (fun z => Θ z j)).
+    (Θ : Ω -> Fin n -> R).
 
-  Lemma measurable_feat (x : X) : IsMeasurableMap (fun z => feat φ (Θ z) x).
+  Lemma measurable_feat `{lem : ExcludedMiddle} `{ua : Univalence} (mΘ : forall j, IsMeasurableMap (fun z => Θ z j))
+      (x : X) : IsMeasurableMap (fun z => feat φ (Θ z) x).
   Proof. exact (measurable_sum_fin_real n (fun j z => φ x j * Θ z j) (fun j => _)). Qed.
 
-  Lemma measurable_td_dir (xy : X * X) (j : Fin n)
+  Lemma measurable_td_dir `{lem : ExcludedMiddle} `{ua : Univalence} (mΘ : forall j, IsMeasurableMap (fun z => Θ z j))
+      (xy : X * X) (j : Fin n)
     : IsMeasurableMap (fun z => td_dir r γ φ (Θ z) xy j).
   Proof.
-    pose proof (measurable_feat (fst xy)). pose proof (measurable_feat (snd xy)).
+    pose proof (measurable_feat mΘ (fst xy)). pose proof (measurable_feat mΘ (snd xy)).
     unfold td_dir, td_error. exact _.
   Qed.
 
-  Lemma measurable_td_dist (θs : Fin n -> R)
+  Lemma measurable_td_dist `{lem : ExcludedMiddle} `{ua : Univalence} (mΘ : forall j, IsMeasurableMap (fun z => Θ z j))
+      (θs : Fin n -> R)
     : IsMeasurableMap (fun z => dot (fun i => Θ z i - θs i) (fun i => Θ z i - θs i)).
   Proof.
     exact (measurable_sum_fin_real n (fun j z => (Θ z j - θs j) * (Θ z j - θs j)) (fun j => _)).
   Qed.
 
-  Lemma measurable_td_inner (θs : Fin n -> R) (xy : X * X)
+  Lemma measurable_td_inner `{lem : ExcludedMiddle} `{ua : Univalence} (mΘ : forall j, IsMeasurableMap (fun z => Θ z j))
+      (θs : Fin n -> R) (xy : X * X)
     : IsMeasurableMap (fun z => td_inner r γ φ θs (Θ z) xy).
   Proof.
-    pose proof (measurable_td_dir xy).
+    pose proof (measurable_td_dir mΘ xy).
     exact (measurable_sum_fin_real n (fun j z => (Θ z j - θs j) * td_dir r γ φ (Θ z) xy j) (fun j => _)).
   Qed.
 
@@ -81,7 +80,7 @@ Section Iterates.
 
   Context {X : Type} `{Finite X} (r : X -> R) (γ : R) {n : nat}
     (φ : X -> Fin n -> R).
-  Context {Ω : Type} `{IsSigmaAlgebra Ω} (P : (Ω -> HProp) -> R) `{!IsProbabilityMeasure P}
+  Context {Ω : Type} `{IsSigmaAlgebra Ω} (P : (Ω -> HProp) -> R)
     (F : nat -> (Ω -> HProp) -> Type) `{!IsFiltration F}
     (smp : nat -> Ω -> X * X) (alpha : nat -> R) (θ0 : Fin n -> R).
 
@@ -93,11 +92,10 @@ Section Iterates.
        end.
 
   (** The event [(sₖ, s'ₖ) = (x, y)]. *)
-  Definition td_event (k : nat) (xy : X * X) : Ω -> HProp := fun z => Build_HProp (smp k z = xy).
+  Definition td_event `{ua : Univalence} (k : nat) (xy : X * X) : Ω -> HProp := fun z => Build_HProp (smp k z = xy).
 
-  Context (hsm : forall k xy, F (S k) (td_event k xy)).
-
-  Lemma td_iter_measurable (k : nat) (j : Fin n)
+  Lemma td_iter_measurable `{lem : ExcludedMiddle} `{ua : Univalence} (hsm : forall k xy, F (S k) (td_event k xy))
+      (k : nat) (j : Fin n)
     : @IsMeasurableMap Ω R (F k) _ (fun z => td_iter k z j).
   Proof.
     revert j. induction k as [| k IH]; intro j.
@@ -109,13 +107,14 @@ Section Iterates.
                                  (hsm k xy))
                     (fun xy z => td_dir r γ φ (td_iter k z) xy j)
                     (fun xy => @measurable_td_dir Ω (F (S k)) (filtration_sigma (S k)) X r γ n φ
-                                 (fun z => td_iter k z) IH' xy j)) as ms.
+                                 (fun z => td_iter k z) _ _ IH' xy j)) as ms.
       exact (@measurable_real_plus Ω (F (S k)) (filtration_sigma (S k)) _ _ _ _ (IH' j)
                (@measurable_real_scal Ω (F (S k)) (filtration_sigma (S k)) _ _ (alpha k) _ ms)).
   Qed.
 
-  Lemma td_iter_measurable_all (k : nat) (j : Fin n) : IsMeasurableMap (fun z => td_iter k z j).
-  Proof. exact (measurable_of_sub (F k) (filtration_sub k) _ (td_iter_measurable k j)). Qed.
+  Lemma td_iter_measurable_all `{lem : ExcludedMiddle} `{ua : Univalence} (hsm : forall k xy, F (S k) (td_event k xy))
+      (k : nat) (j : Fin n) : IsMeasurableMap (fun z => td_iter k z j).
+  Proof. exact (measurable_of_sub (F k) (filtration_sub k) _ (td_iter_measurable hsm k j)). Qed.
 
   Context (θs : Fin n -> R) (ha0 : forall k, 0 ≤ alpha k).
 
@@ -124,7 +123,7 @@ Section Iterates.
   Local Notation K1 := (td_K1 γ φ).
 
   (** The squared distance to [θs] after a step. *)
-  Lemma td_dist_step (k : nat) (z : Ω)
+  Lemma td_dist_step `{ua : Univalence} (k : nat) (z : Ω)
     : V (S k) z = V k z + (alpha k + alpha k) * td_inner r γ φ θs (td_iter k z) (smp k z)
                   + alpha k * alpha k * dot (td_dir r γ φ (td_iter k z) (smp k z))
                                              (td_dir r γ φ (td_iter k z) (smp k z)).
@@ -136,14 +135,14 @@ Section Iterates.
   Qed.
 
   (** A deterministic bound on the squared distance. *)
-  Fixpoint td_bound (k : nat) : R
+  Fixpoint td_bound `{ua : Univalence} (k : nat) : R
     := match k with
        | O => dot (fun i => θ0 i - θs i) (fun i => θ0 i - θs i)
        | S k => td_bound k + (alpha k + alpha k) * (K0 + (1 + K1) * td_bound k)
                 + alpha k * alpha k * (K0 + K1 * td_bound k)
        end.
 
-  Lemma td_bound_ge (k : nat) (z : Ω) : V k z ≤ td_bound k.
+  Lemma td_bound_ge `{lem : ExcludedMiddle} `{ua : Univalence} (k : nat) (z : Ω) : V k z ≤ td_bound k.
   Proof.
     induction k as [| k IH].
     - exact (Rle_refl _).
@@ -165,9 +164,11 @@ Section Iterates.
 
   Local Notation mu := (pmeasure P).
 
-  Lemma td_dist_integrable (k : nat) : IsIntegrable mu (fun z => V k z).
+  Lemma td_dist_integrable `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (hsm : forall k xy, F (S k) (td_event k xy))
+      (k : nat) : IsIntegrable mu (fun z => V k z).
   Proof.
-    pose proof (measurable_td_dist (fun z => td_iter k z) (td_iter_measurable_all k) θs).
+    pose proof (measurable_td_dist (fun z => td_iter k z) (td_iter_measurable_all hsm k) θs).
     refine (integrable_bounded P _ (td_bound k) (fun z => _)).
     rewrite (Rabs_pos_eq _ (dot_self_nonneg _)). exact (td_bound_ge k z).
   Qed.
@@ -187,14 +188,12 @@ Example td_iter_one {X : Type} (r : X -> R) (γ : R) {n : nat} (φ : X -> Fin n 
   : td_iter r γ φ smp (fun _ => 0) θ0 1 z j = θ0 j + 0 * td_dir r γ φ θ0 (smp 0%nat z) j
   := idpath.
 
-Example td_event_at {X : Type} `{Finite X} {Ω : Type} (smp : nat -> Ω -> X * X)
+Example td_event_at `{ua : Univalence} {X : Type} `{Finite X} {Ω : Type} (smp : nat -> Ω -> X * X)
   (k : nat) (xy : X * X) (z : Ω)
   : td_event smp k xy z = Build_HProp (smp k z = xy)
   := idpath.
 
-Example td_bound_zero {X : Type} `{Finite X} (r : X -> R) (γ : R) {n : nat} (φ : X -> Fin n -> R)
+Example td_bound_zero `{ua : Univalence} {X : Type} `{Finite X} (r : X -> R) (γ : R) {n : nat} (φ : X -> Fin n -> R)
   (alpha : nat -> R) (θ0 θs : Fin n -> R)
   : td_bound r γ φ alpha θ0 θs 0 = dot (fun i => θ0 i - θs i) (fun i => θ0 i - θs i)
   := idpath.
-
-End Classical.

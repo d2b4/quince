@@ -48,7 +48,7 @@ Section Bounds.
     (hd : doeblin t m δ ν) (hm : (1 <= m)%nat) (hδ : 0 < δ) (hδ1 : δ ≤ 1) (d : Pmf X) (r : X -> R)
     (γ : R) {n : nat} (φ : X -> Fin n -> R) (θs : Fin n -> R).
 
-  Local Notation G hst := (td_poisson t hd hm hδ hδ1 d hst r γ φ).
+  Local Notation G hst := (td_poisson t hd hm hδ hδ1 d r γ φ hst).
   Local Notation HH hst := (td_H t hd hm hδ hδ1 d r γ φ θs hst).
   Local Notation dir := (td_dir r γ φ).
   Local Notation err θ := (fun i => θ i - θs i).
@@ -92,7 +92,7 @@ Section Bounds.
     : (G hst) θ x = fun j => (G hst) θs x j + sum_fin n (fun i => (td_Amat hst) x j i * (θ i - θs i)).
   Proof.
     apply path_forall. intro j.
-    pose proof (td_poisson_minus t hd hm hδ hδ1 d hst r γ φ θ θs x j) as e.
+    pose proof (td_poisson_minus t hd hm hδ hδ1 d r γ φ hst θ θs x j) as e.
     transitivity (((G hst) θ x j - (G hst) θs x j) + (G hst) θs x j); [cring_paths |].
     rewrite e. unfold td_Amat. cring_paths.
   Qed.
@@ -145,7 +145,7 @@ Section Bounds.
     set (θ' := td_next r γ φ α θ x y).
     assert (eG : forall j, (G hst) θ' y j
                            = (G hst) θ y j + α * sum_fin n (fun i => (td_Amat hst) y j i * dir θ (x, y) i)).
-    { intro j. pose proof (td_poisson_minus t hd hm hδ hδ1 d hst r γ φ θ' θ y j) as e.
+    { intro j. pose proof (td_poisson_minus t hd hm hδ hδ1 d r γ φ hst θ' θ y j) as e.
       rewrite sum_fin_mult_l.
       transitivity ((G hst) θ y j + ((G hst) θ' y j - (G hst) θ y j)); [cring_paths |].
       rewrite e. apply ap. apply sum_fin_ext. intro i. unfold θ', td_next, td_Amat. cring_paths. }

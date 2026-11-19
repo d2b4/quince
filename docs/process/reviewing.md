@@ -66,6 +66,10 @@ written here 2026-10-22).
 
 ## How to look
 
+Every review also reads the map's "Open foundation gaps" and "Known
+defects", whichever section it covers: those shared entries belong to no
+section (owner, 2026-11-19, [decisions.md](decisions.md)).
+
 Start from cheap signals, then read only what they point at:
 
 - the standards script's line-count warnings for the section's files;
@@ -112,6 +116,12 @@ List a module's statements instead of reading it, as for any batch.
   ([review-checklist.md](review-checklist.md)).
 - A map row whose state or Sources cell no longer matches its files; a
   backlog line that is stale.
+- An entry under the map's "Open foundation gaps" or "Known defects"
+  that records past steps, counts of work done or dated progress, rather
+  than its goal, its current state and what is left. The fix rewrites
+  the entry to that state in one batch; the history stays in the commit
+  messages and moves to no other file, and a pitfall a later session
+  needs goes to the pitfalls or standards file where it applies.
 
 A style preference that gains nothing is not a finding. Neither is a
 stale derivable reference (which files import a file, where else its
