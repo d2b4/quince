@@ -96,16 +96,9 @@ Qed.
 Lemma Rmult_le_compat_l (x y z : R) : 0 ≤ x -> y ≤ z -> x * y ≤ x * z.
 Proof. exact (mult_le_l x y z). Qed.
 
+(** From the constructive strictly ordered ring, not by trichotomy. *)
 Lemma Rlt_0_1 : 0 < (1 : R).
-Proof.
-  destruct (Rlt_trichotomy 0 1) as [[H | H] | H].
-  - exact H.
-  - exact (Empty_rec (R1_neq_R0 H^)).
-  - pose proof (Ropp_lt_0 1 H) as H1.
-    pose proof (Rmult_lt_0_compat _ _ H1 H1) as H2.
-    assert (p : - (1 : R) * - (1 : R) = 1) by cring_paths.
-    exact (Rlt_rewrite_r p H2).
-Qed.
+Proof. exact strict_ordered_ring_zero_lt_one. Qed.
 
 Lemma Rlt_0_2 : 0 < (2 : R).
 Proof. exact (Rplus_lt_0_compat 1 1 Rlt_0_1 Rlt_0_1). Qed.

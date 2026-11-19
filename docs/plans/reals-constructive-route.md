@@ -195,6 +195,46 @@ turning classical, the model's record, the instance chain and the
 record-or-product choice are decisions. `Rle` stays; the owner is asked
 (backlog, 2026-11-19).
 
+## Piece 1, first part: the instance path (2026-11-19)
+
+The measurement the piece begins with (`Print Assumptions` and `Check`
+of every declaration of `Reals/`, at `13ed49d7`): 77 reach
+`ExcludedMiddle.LEM` with a statement that does not use it. Most were
+not proved classically: instance search, with an `ExcludedMiddle` in
+context, reached `IsStrictOrderedRing R` through
+`archimedean_field_ordered_field R_archimedean_field`, which the
+`Hint Cut` of `Reals/Dedekind` did not cut, so `Rplus_lt_compat_r`'s
+`strict_ordered_ring_plus_lt_r` took the classical structure.
+
+The change: a second `Hint Cut` on that path. The first cut had left the
+classical path as the only one to the monoids, the additive group, the
+order's laws and `IsHProp (x ≤ y)`, so these became instances of their
+own in `Reals/Dedekind` (`R_plus_group`, `R_plus_group_group`,
+`R_plus_monoid`, `R_mult_monoid`, `R_le_reflexive`, `R_le_transitive`,
+`R_le_antisymmetric`, `R_lt_transitive`, `R_lt_irreflexive`, and
+`Rle_ishprop` moved from `Reals/Derived`). `Rlt_0_1` is now
+`strict_ordered_ring_zero_lt_one`. One proof changed downstream
+(`MDP/SoftmaxRuleWeight`, a `linarith` given a `change`).
+
+Counts after it (`make verify`, `lem_conclusions.py`): theorems taking
+excluded middle 2,577 → 2,537, using it 2,575 → 2,537; the two entries
+of `audit/lem-exceptions.txt` left (`pmf_ret` and `pmf_bind` no longer
+use it). The 38 freed outright are in MDP 21, StatsBook 5, Probability
+5, Analysis 4, Topology, Statistics and Optimization 1 each. Statement
+uses it 2,378 → 2,327, proof only 197 → 210 (statements freed whose
+proofs still use it). Stable conclusions 949 → 925. Univalence 2,821,
+unchanged. In `Reals/`, 27 of the 77 remain: 17 are classical by
+nature (`Rinv`, `Rabs`, `Rmax`, `Rmin`, `Rdist`, `clamp`, `pos_part`,
+`neg_part`, `Rlt_trichotomy`, `Rle_lt_dec`, `completeness`, the
+decidable paths, `R_model`, the lattice operations), and 10 lemmas are
+proved by trichotomy: `AbsTriangle.sqr_lt_compat`, `lt_of_sqr_lt`,
+`Inequalities.Rmult_lt_reg_l`, `Rsqr_pos`, `Rmult_le_reg_l`,
+`Rmult_le_reg_r`, `Rle_0_sqr`, `Rle_of_lt_plus`, `Rle_of_le_plus`,
+`Positivity.Rmult_sqr_nonneg`. Under "`<` or `=`", `0 ≤ x * x` and
+`x <> 0 -> 0 < x * x` have no constructive proof; the cancellation
+lemmas (`Rmult_lt_reg_l` and the like) may, from the cuts'
+pseudo-order: the next part of piece 1.
+
 ## Weaker principles (not asked now)
 
 The positive conclusions that will keep excluded middle (existences 372,

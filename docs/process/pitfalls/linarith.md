@@ -20,7 +20,10 @@ is written and when to add one.
   Fin ...) n` that `cbn` leaves in a `dot` or `sum_fin` (`cring_paths` too).
   `set (x := ...) in *` after the `destruct`, or `unfold x in h` on the
   hypothesis that names it, then `change (... x ...) in h` on the other
-  spelling, and `change` instead of `cbn` (2026-11-07).
+  spelling, and `change` instead of `cbn` (2026-11-07). Also a sum over
+  `R` whose monoid instance differs between the `set` variable and the
+  hypothesis (`fsum` after the reals' instances changed): `change (/ c x
+  ≤ S) in q` (MDP/SoftmaxRuleWeight, 2026-11-19).
 - `linarith`, "no certificate", on an inverse: `/ (x * y)` is not `/ x * /
   y`, and `x * / x` is not `1`, since an inverse of a term with atoms is one
   atom. Products are distributed over sums. Give such facts as hypotheses,

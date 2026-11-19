@@ -38,6 +38,15 @@ maintain status columns. Pitfalls met while proving are in
   directly (at most 94 for `Rabs` and `Rinv` together). Not a stop: the
   plan goes ahead by the owner's order; this line records what the
   counts predict.
+- 2026-11-19: counts after piece 1's first part (the instance path;
+  `docs/plans/reals-constructive-route.md`, "Piece 1, first part").
+  Commands: `make verify`, `python3 scripts/lem_conclusions.py` and
+  `--heads`. Theorems taking excluded middle 2,577 → 2,537, using it
+  2,575 → 2,537 (`audit/lem-exceptions.txt` now empty); univalence
+  2,821. Statement uses it 2,327, proof only 210; stable conclusions
+  925. Heads: `R_inv` 407, `Rabs` 406, `measurable_R` 394. Next in
+  piece 1: the 10 lemmas of `Reals/` the plan lists as still proved by
+  trichotomy.
 - 2026-11-19: for the owner, the stable `Rle` trial (piece 0 of
   `docs/plans/reals-constructive-route.md`, its section "Piece 0: the
   trial"). `Rle := cut_le` broke 95 of the 1,433 files over

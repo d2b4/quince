@@ -296,6 +296,14 @@ takes excluded middle and the constructive layer would carry a
 pseudo-ordered ring instead. No theorem is freed by the change alone;
 4 more take excluded middle. Per the addendum, `Rle` stays and the
 owner is asked (backlog, 2026-11-19).
+Step (22), 2026-11-19: piece 1, first part. Instance search under an
+`ExcludedMiddle` in context reached the strictly ordered ring through
+`R_archimedean_field`; a second `Hint Cut` stops it, with the
+constructive monoids, group, order laws and `Rle_ishprop` as instances
+of `Reals/Dedekind`, and `Rlt_0_1` from the constructive ring. Theorems
+taking excluded middle 2,577 → 2,537; `audit/lem-exceptions.txt` is
+empty. Counts and the 10 lemmas of `Reals/` still proved by trichotomy
+in the plan's section "Piece 1, first part".
 Owner request, 2026-11-18 (docs/process/decisions.md, "split the
 reals' structure"): finish the switch first, then split `Reals/Dedekind`
 into a constructive layer (ring, strict order, apartness, Archimedean
@@ -319,7 +327,8 @@ file as the route reaches it; the stale "no `ExcludedMiddle`" rows and
 `README.md` lines 36–39 reworded within the gap's batches (the
 README's, in step (17)). Left: the constructive route, by its plan
 (step (20)): piece 0 waits for the owner's answer to the trial
-(step (21)), so piece 1 comes next (the check landed in step (19)); a `Hint Resolve` of a lemma that takes the
+(step (21)); piece 1 goes on with the 10 lemmas of `Reals/` its first
+part (step (22)) left classical (the check landed in step (19)); a `Hint Resolve` of a lemma that takes the
 hypotheses becomes `Hint Extern ... simple apply` (`auto` drops it
 otherwise). Since the switch, every map row's note "no `ExcludedMiddle`" (about fifty, in
 sections 2, 4, 5, 6, 14, 15, 23 and 25) is checked against its theorems'

@@ -260,6 +260,20 @@ Example Rle_refl_zero : (0 : R) ≤ 0 := inr idpath.
 #[export] Instance Rlt_ishprop : forall x y, IsHProp (Rlt x y)
   := fun x y => istrunc_equiv_istrunc _ (equiv_Rlt x y).
 
+(** [Rle] is a proposition, since [Rlt x y] and [x = y] are disjoint
+    propositions; here rather than in Reals/Derived, so that every file
+    finds this instance and none reaches it through the classical
+    structure. *)
+#[export] Instance Rle_ishprop `{Univalence} : forall x y, IsHProp (Rle x y).
+Proof.
+  intros x y.
+  apply hprop_allpath. intros [p1 | e1] [p2 | e2].
+  - apply ap. apply path_ishprop.
+  - destruct e2. exact (Empty_rec (cut_lt_irrefl x (Rlt_cut p1))).
+  - destruct e1. exact (Empty_rec (cut_lt_irrefl x (Rlt_cut p2))).
+  - apply ap. apply path_ishprop.
+Defined. (* data: an instance whose fields are computed with *)
+
 (** * 2. The structure, its parts, and the [Hint Cut] list *)
 
 (** The strict order of the cuts, which needs nothing. *)
@@ -348,12 +362,34 @@ Defined. (* data: an instance whose fields are computed with *)
   (R_ordered_field | R_strict_ordered_ring | R_ordered_ring | R_strict_order
   | R_partial_order | R_decfield | R_cring | R_ring) ] : typeclass_instances.
 
-Definition R_plus_group `{Univalence} : IsAbGroup (A := R) plus zero neg
+(** The classical structure is reached only directly: through
+    [archimedean_field_ordered_field], a search for the strictly ordered
+    ring or one of its parts with an [ExcludedMiddle] in context found
+    [R_archimedean_field] first, and the lemma took excluded middle
+    without needing it (piece 1 of the constructive route, 2026-11-19). *)
+#[export] Hint Cut [ _* archimedean_field_ordered_field R_archimedean_field ]
+  : typeclass_instances.
+
+(** Instances, so that a search for them does not reach the classical
+    structure, which the [Hint Cut] above forbids. *)
+#[export] Instance R_plus_group `{Univalence} : IsAbGroup (A := R) plus zero neg | 100
   := ring_plus_group.
-Definition R_plus_monoid `{Univalence} : IsMonoid (A := R) plus zero
+#[export] Instance R_plus_group_group `{Univalence} : IsGroup (A := R) plus zero neg | 100
+  := abgroup_group (IsAbGroup := R_plus_group).
+#[export] Instance R_plus_monoid `{Univalence} : IsMonoid (A := R) plus zero | 100
   := group_monoid (IsGroup := abgroup_group (IsAbGroup := R_plus_group)).
-Definition R_mult_monoid `{Univalence} : IsMonoid (A := R) mult one
+#[export] Instance R_mult_monoid `{Univalence} : IsMonoid (A := R) mult one | 100
   := ring_mult_monoid.
+#[export] Instance R_le_reflexive `{Univalence} : Reflexive (A := R) le | 100
+  := preorder_reflexive (IsPreOrder := partial_order_preorder (IsPartialOrder := R_partial_order)).
+#[export] Instance R_le_transitive `{Univalence} : Transitive (A := R) le | 100
+  := preorder_transitive (IsPreOrder := partial_order_preorder (IsPartialOrder := R_partial_order)).
+#[export] Instance R_le_antisymmetric `{Univalence} : AntiSymmetric (A := R) le | 100
+  := partial_order_antisymmetric (IsPartialOrder := R_partial_order).
+#[export] Instance R_lt_transitive : Transitive (A := R) lt | 100
+  := strict_order_transitive (IsStrictOrder := R_strict_order_cut).
+#[export] Instance R_lt_irreflexive : Irreflexive (A := R) lt | 100
+  := strict_order_irreflexive (IsStrictOrder := R_strict_order_cut).
 
 (** The reals as a semiring, as in Reals/Axioms. *)
 #[export] Instance issemiring_R `{Univalence} : IsSemiRing R

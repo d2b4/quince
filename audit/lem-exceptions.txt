@@ -6,6 +6,3 @@
 # Print Assumptions follows a theorem's proof term, not its statement, so
 # the usual reason is a statement naming a definition that uses excluded
 # middle. An entry leaves when that definition stops using it.
-
-Quince.MDP.PmfExpectation.pmf_expect_ret its statement names MDP/Pmf.pmf_ret, which uses excluded middle through Reals/Inequalities.Rlt_0_1 (proved by trichotomy)
-Quince.MDP.PmfExpectation.pmf_expect_bind its statement names MDP/Pmf.pmf_bind, which uses excluded middle (Print Assumptions MDP.Pmf.pmf_bind names ExcludedMiddle.LEM)

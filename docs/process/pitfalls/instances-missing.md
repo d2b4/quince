@@ -237,3 +237,12 @@ is written and when to add one.
   against `preorder_mere ...`), equal only up to a path. Prove it with
   `unfold` of the definitions, then `apply ap, path_ishprop`
   (Differential/DiffeoCube, DiffeoGrid, 2026-11-18).
+- A lemma over `R` takes `ExcludedMiddle` it does not need (the audit's
+  count, or `Print Assumptions` naming `ExcludedMiddle.LEM`): with an
+  `ExcludedMiddle` in context, instance search reached the strictly
+  ordered ring and its parts through `archimedean_field_ordered_field
+  R_archimedean_field`. `Reals/Dedekind` cuts that path and gives the
+  constructive monoids, group, order laws and `Rle_ishprop` as instances
+  of their own, since its first `Hint Cut` leaves no other path to them;
+  check with `Set Printing Implicit. Check (lemma : statement).`
+  (2026-11-19).

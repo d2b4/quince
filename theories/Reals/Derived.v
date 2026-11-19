@@ -39,16 +39,7 @@ Proof. intro x. exact (Rmult_comm x one @ Rmult_1_l x). Qed.
 
 (** * 2. The non-strict order is a proposition *)
 
-(** Rle is an hProp because Rlt x y and x = y are disjoint hProps. *)
-#[export] Instance Rle_ishprop : forall x y, IsHProp (Rle x y).
-Proof.
-  intros x y.
-  apply hprop_allpath. intros [p1 | e1] [p2 | e2].
-  - apply ap. apply path_ishprop.
-  - destruct e2. exact (Empty_rec (Rlt_irrefl x p1)).
-  - destruct e1. exact (Empty_rec (Rlt_irrefl x p2)).
-  - apply ap. apply path_ishprop.
-Defined. (* data: an instance whose fields are computed with *)
+(** Rle is an hProp: [Reals/Dedekind]'s [Rle_ishprop]. *)
 
 (** * 3. Derived order properties *)
 

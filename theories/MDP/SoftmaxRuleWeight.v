@@ -67,7 +67,7 @@ Proof.
     refine (Rle_rewrite_r _ q). cfield_paths.
   - intros x. pose proof (fsum_term_le (fun x => / c x)
                             (fun x => Rlt_le_incl _ _ (Rinv_pos _ (h x))) x) as q.
-    assert (q' : / c x ≤ 1 + S) by (unfold S; cbn beta in q; linarith).
+    assert (q' : / c x ≤ 1 + S) by (change (/ c x ≤ S) in q; linarith).
     refine (Rle_rewrite_r _ (Rinv_le_contravar _ _ (Rinv_pos _ (h x)) q')).
     cfield_paths. repeat split; positivity.
 Qed.
