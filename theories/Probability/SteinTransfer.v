@@ -32,24 +32,19 @@ From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation De
   SteinSolution.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 
 Section Transfer.
 
-  Context {X : Type} `{IsSigmaAlgebra X}
-    (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}.
-
   (** * 1. From the step to the bound *)
 
   (** A bound on [|E g' (W) - E [W g (W)]|] for every [g] with the
       Stein solution's bounds bounds [|E h (W) - c|]. *)
-  Theorem stein_transfer (W : X -> R) `{!IsMeasurableMap W} `{!IsIntegrable (pmeasure P) W}
+  Theorem stein_transfer `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (P : (X -> HProp) -> R)
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+      (W : X -> R) `{!IsMeasurableMap W} `{!IsIntegrable (pmeasure P) W}
     (h h' : R -> R) (hd : forall x, derivable_pt_lim h x (h' x))
     (Hb Hd : R) (hb : forall x, Rabs (h x) ≤ Hb) (hb1 : forall x, Rabs (h' x) ≤ Hd)
     (c : R) (hN : is_expectation (normal_density 0 1 Rlt_0_1) h c) (K : R)
@@ -93,5 +88,3 @@ Section Transfer.
   Qed.
 
 End Transfer.
-
-End Classical.

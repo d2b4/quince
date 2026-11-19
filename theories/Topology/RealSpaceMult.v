@@ -29,20 +29,14 @@ From Quince.Topology Require Import Space Metric RealMetric RealContinuous RealS
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section RealSpaceMult.
-
-  Context {X : Type} `{IsTopology X}.
 
   #[local] Existing Instance open_R.
 
   (** * 1. Composition with a map of [R] *)
 
-  Lemma continuous_space_comp (h : R -> R) (f : X -> R) (cf : IsContinuous f)
+  Lemma continuous_space_comp `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Open X} `{H0 : !IsTopology X} (h : R -> R) (f : X -> R) (cf : IsContinuous f)
     (ch : forall x, continuity_pt h (f x))
     : IsContinuous (fun x => h (f x)).
   Proof.
@@ -65,21 +59,25 @@ Section RealSpaceMult.
 
   (** * 2. Absolute values and products *)
 
-  Lemma continuous_space_abs (f : X -> R) (cf : IsContinuous f)
+  Lemma continuous_space_abs `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Open X} (f : X -> R) (cf : IsContinuous f)
     : IsContinuous (fun x => Rabs (f x)).
   Proof.
     pose proof (continuous_real_abs Rdist idmap continuous_idmap) as c.
     exact (continuous_compose f Rabs).
   Qed.
 
-  Lemma continuous_space_sq (f : X -> R) (cf : IsContinuous f)
+  Lemma continuous_space_sq `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Open X} `{H0 : !IsTopology X} (f : X -> R) (cf : IsContinuous f)
     : IsContinuous (fun x => f x * f x).
   Proof.
     exact (continuous_space_comp (fun t => t * t) f cf
              (fun x => continuity_pt_mult _ _ (f x) (continuity_pt_id _) (continuity_pt_id _))).
   Qed.
 
-  Lemma continuous_space_mult (f g : X -> R) (cf : IsContinuous f) (cg : IsContinuous g)
+  Lemma continuous_space_mult `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Open X} `{H0 : !IsTopology X}
+      (f g : X -> R) (cf : IsContinuous f) (cg : IsContinuous g)
     : IsContinuous (fun x => f x * g x).
   Proof.
     assert (e : (fun x => / 2 * ((f x + g x) * (f x + g x) - f x * f x - g x * g x))
@@ -92,14 +90,18 @@ Section RealSpaceMult.
 
   (** * 3. Reciprocals and quotients *)
 
-  Lemma continuous_space_inv (f : X -> R) (cf : IsContinuous f) (hf : forall x, f x <> 0)
+  Lemma continuous_space_inv `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Open X} `{H0 : !IsTopology X}
+      (f : X -> R) (cf : IsContinuous f) (hf : forall x, f x <> 0)
     : IsContinuous (fun x => / f x).
   Proof.
     exact (continuous_space_comp (fun t => / t) f cf
              (fun x => continuity_pt_inv (fun t => t) (f x) (hf x) (continuity_pt_id _))).
   Qed.
 
-  Lemma continuous_space_div (f g : X -> R) (cf : IsContinuous f) (cg : IsContinuous g)
+  Lemma continuous_space_div `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Open X} `{H0 : !IsTopology X}
+      (f g : X -> R) (cf : IsContinuous f) (cg : IsContinuous g)
     (hg : forall x, g x <> 0)
     : IsContinuous (fun x => f x / g x).
   Proof. exact (continuous_space_mult f _ cf (continuous_space_inv g cg hg)). Qed.
@@ -107,8 +109,6 @@ Section RealSpaceMult.
 End RealSpaceMult.
 
 (** On [R] itself, the absolute value is continuous. *)
-Example continuous_space_abs_R
+Example continuous_space_abs_R `{lem : ExcludedMiddle} `{ua : Univalence}
   : IsContinuous (fun t : R => Rabs t)
   := continuous_space_abs idmap continuous_idmap.
-
-End Classical.

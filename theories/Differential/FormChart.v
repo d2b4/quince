@@ -40,31 +40,30 @@ From Quince.Differential Require Import Chart Atlas SmoothMap Tangent ChartDeriv
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section FormChart.
-
-  Context {M : Type} `{Open M} {n : nat} {I : Type}
-    (Uc : I -> M -> HProp) (phi : I -> M -> fvec (R := R) n) (psi : I -> fvec (R := R) n -> M)
-    (Vc : I -> fvec (R := R) n -> HProp) `{A : !IsSmoothAtlas Uc phi psi Vc}.
 
   #[local] Existing Instances plus_tangent scalar_tangent.
 
   (** * 1. The reading of a form *)
 
-  Definition chart_form {k : nat} (w : manifold_form psi Vc k) (i : I) : form n k
+  Definition chart_form `{lem : ExcludedMiddle} `{ua : Univalence}
+      {M : Type} `{H : Open M} {n : nat} {I : Type} (Uc : I -> M -> HProp)
+      (phi : I -> M -> fvec (R := R) n) (psi : I -> fvec (R := R) n -> M)
+      (Vc : I -> fvec (R := R) n -> HProp) `{A : !IsSmoothAtlas Uc phi psi Vc}
+      {k : nat} (w : manifold_form psi Vc k) (i : I) : form n k
     := fun y v => match LEM (Vc i y) _ with
        | inl hy => w (psi i y) (fun a => chart_vector Uc phi psi Vc i (psi i y)
                                            (chart_maps_from (IsChart := atlas_chart i) y hy) (v a))
        | inr _ => 0
        end.
 
-  Lemma chart_form_on {k : nat} (w : manifold_form psi Vc k) (i : I) (y : fvec (R := R) n)
+  Lemma chart_form_on `{lem : ExcludedMiddle} `{ua : Univalence}
+      {M : Type} `{H : Open M} {n : nat} {I : Type} (Uc : I -> M -> HProp)
+      (phi : I -> M -> fvec (R := R) n) (psi : I -> fvec (R := R) n -> M)
+      (Vc : I -> fvec (R := R) n -> HProp) `{A : !IsSmoothAtlas Uc phi psi Vc}
+      {k : nat} (w : manifold_form psi Vc k) (i : I) (y : fvec (R := R) n)
     (hy : Vc i y) (v : Fin k -> fvec (R := R) n)
-    : chart_form w i y v
+    : chart_form Uc phi psi Vc w i y v
       = w (psi i y) (fun a => chart_vector Uc phi psi Vc i (psi i y)
                                 (chart_maps_from (IsChart := atlas_chart i) y hy) (v a)).
   Proof.
@@ -72,18 +71,26 @@ Section FormChart.
     rewrite (path_ishprop hy' hy). reflexivity.
   Qed.
 
-  Example chart_form_off {k : nat} (w : manifold_form psi Vc k) (i : I) (y : fvec (R := R) n)
-    (ny : ~ Vc i y) (v : Fin k -> fvec (R := R) n) : chart_form w i y v = 0.
+  Example chart_form_off `{lem : ExcludedMiddle} `{ua : Univalence}
+      {M : Type} `{H : Open M} {n : nat} {I : Type} (Uc : I -> M -> HProp)
+      (phi : I -> M -> fvec (R := R) n) (psi : I -> fvec (R := R) n -> M)
+      (Vc : I -> fvec (R := R) n -> HProp) `{A : !IsSmoothAtlas Uc phi psi Vc}
+      {k : nat} (w : manifold_form psi Vc k) (i : I) (y : fvec (R := R) n)
+    (ny : ~ Vc i y) (v : Fin k -> fvec (R := R) n) : chart_form Uc phi psi Vc w i y v = 0.
   Proof.
     unfold chart_form. destruct (LEM (Vc i y) _) as [hy | _]; [destruct (ny hy) | reflexivity].
   Qed.
 
   (** At the point of [p], the reading is [w] at [p] on the chart's vectors. *)
-  Lemma chart_form_point {k : nat} (w : manifold_form psi Vc k) (i : I) (p : M) (u : Uc i p)
+  Lemma chart_form_point `{lem : ExcludedMiddle} `{ua : Univalence}
+      {M : Type} `{H : Open M} {n : nat} {I : Type} (Uc : I -> M -> HProp)
+      (phi : I -> M -> fvec (R := R) n) (psi : I -> fvec (R := R) n -> M)
+      (Vc : I -> fvec (R := R) n -> HProp) `{A : !IsSmoothAtlas Uc phi psi Vc}
+      {k : nat} (w : manifold_form psi Vc k) (i : I) (p : M) (u : Uc i p)
     (v : Fin k -> fvec (R := R) n)
-    : chart_form w i (phi i p) v = w p (fun a => chart_vector Uc phi psi Vc i p u (v a)).
+    : chart_form Uc phi psi Vc w i (phi i p) v = w p (fun a => chart_vector Uc phi psi Vc i p u (v a)).
   Proof.
-    rewrite (chart_form_on w i (phi i p) (chart_maps_to (IsChart := atlas_chart i) p u) v).
+    rewrite (chart_form_on Uc phi psi Vc w i (phi i p) (chart_maps_to (IsChart := atlas_chart i) p u) v).
     generalize (chart_maps_from (IsChart := atlas_chart i) (phi i p)
                   (chart_maps_to (IsChart := atlas_chart i) p u)).
     generalize (chart_left (IsChart := atlas_chart i) p u).
@@ -93,25 +100,33 @@ Section FormChart.
 
   (** [df = Σⱼ ∂ⱼf duʲ]: the components of [df] are the partials. Michor does
       not write this expansion (see [Differential/Cotangent]). *)
-  Theorem chart_form_differential (f : smooth_function psi Vc) (i : I) (p : M) (u : Uc i p)
+  Theorem chart_form_differential `{lem : ExcludedMiddle} `{ua : Univalence}
+      {M : Type} `{H : Open M} {n : nat} {I : Type} (Uc : I -> M -> HProp)
+      (phi : I -> M -> fvec (R := R) n) (psi : I -> fvec (R := R) n -> M)
+      (Vc : I -> fvec (R := R) n -> HProp) `{A : !IsSmoothAtlas Uc phi psi Vc}
+      (f : smooth_function psi Vc) (i : I) (p : M) (u : Uc i p)
     (v : Fin 1 -> fvec (R := R) n)
-    : chart_form (mform_differential psi Vc f) i (phi i p) v
+    : chart_form Uc phi psi Vc (mform_differential psi Vc f) i (phi i p) v
       = sum_fin n (fun j => v fin_zero j
           * chart_partial Uc phi psi Vc f i (phi i p)
               (chart_maps_to (IsChart := atlas_chart i) p u) j).
-  Proof. exact (chart_form_point _ i p u v). Qed.
+  Proof. exact (chart_form_point Uc phi psi Vc _ i p u v). Qed.
 
   (** * 2. A form on the chart's image *)
 
-  Theorem isformon_chart_form {k : nat} (w : manifold_form psi Vc k) (hw : IsManifoldForm psi Vc w)
-    (i : I) : IsFormOn (Vc i) (chart_form w i).
+  Theorem isformon_chart_form `{lem : ExcludedMiddle} `{ua : Univalence}
+      {M : Type} `{H : Open M} {n : nat} {I : Type} (Uc : I -> M -> HProp)
+      (phi : I -> M -> fvec (R := R) n) (psi : I -> fvec (R := R) n -> M)
+      (Vc : I -> fvec (R := R) n -> HProp) `{A : !IsSmoothAtlas Uc phi psi Vc}
+      {k : nat} (w : manifold_form psi Vc k) (hw : IsManifoldForm psi Vc w)
+    (i : I) : IsFormOn (Vc i) (chart_form Uc phi psi Vc w i).
   Proof.
     intros y hy.
     set (u := chart_maps_from (IsChart := atlas_chart i) y hy).
     set (cv := chart_vector Uc phi psi Vc i (psi i y) u).
     destruct (hw (psi i y)) as [mw aw].
-    assert (e : chart_form w i y = fun v => w (psi i y) (fun a => cv (v a))).
-    { apply path_forall; intro v. exact (chart_form_on w i y hy v). }
+    assert (e : chart_form Uc phi psi Vc w i y = fun v => w (psi i y) (fun a => cv (v a))).
+    { apply path_forall; intro v. exact (chart_form_on Uc phi psi Vc w i y hy v). }
     rewrite e. clear e. split.
     - constructor.
       + intros v a x z. rewrite !update_after.
@@ -132,16 +147,15 @@ End FormChart.
 
 Section Pullback.
 
-  Context {M N : Type} `{Open M} `{Open N} {n m : nat} {I J : Type}
-    (Uc : I -> M -> HProp) (phi : I -> M -> fvec (R := R) n) (psi : I -> fvec (R := R) n -> M)
-    (Vc : I -> fvec (R := R) n -> HProp) `{AM : !IsSmoothAtlas Uc phi psi Vc}
-    (Uc' : J -> N -> HProp) (phi' : J -> N -> fvec (R := R) m) (psi' : J -> fvec (R := R) m -> N)
-    (Vc' : J -> fvec (R := R) m -> HProp) `{AN : !IsSmoothAtlas Uc' phi' psi' Vc'}
-    (F : M -> N) (hF : IsSmoothMap psi Vc Uc' phi' F).
-
   (** On the domain of the reading, the reading of [F* w] is the pullback
       of the reading of [w] along [τ = φ'ⱼ ∘ F ∘ ψᵢ] with its Jacobian. *)
-  Theorem chart_form_pullback {k : nat} (w : manifold_form psi' Vc' k) (i : I) (j : J)
+  Theorem chart_form_pullback `{lem : ExcludedMiddle} `{ua : Univalence}
+      {M N : Type} `{H : Open M} `{H0 : Open N} {n m : nat} {I J : Type} (Uc : I -> M -> HProp)
+      (phi : I -> M -> fvec (R := R) n) (psi : I -> fvec (R := R) n -> M)
+      (Vc : I -> fvec (R := R) n -> HProp) `{AM : !IsSmoothAtlas Uc phi psi Vc}
+      (Uc' : J -> N -> HProp) (phi' : J -> N -> fvec (R := R) m) (psi' : J -> fvec (R := R) m -> N)
+      (Vc' : J -> fvec (R := R) m -> HProp) `{AN : !IsSmoothAtlas Uc' phi' psi' Vc'} (F : M -> N)
+      (hF : IsSmoothMap psi Vc Uc' phi' F) {k : nat} (w : manifold_form psi' Vc' k) (i : I) (j : J)
     (y : fvec (R := R) n) (hy : read_dom psi Vc Uc' F i j y) (v : Fin k -> fvec (R := R) n)
     : chart_form Uc phi psi Vc (mform_pullback Uc phi psi Vc Uc' phi' psi' Vc' F hF w) i y v
       = pullback (read_map psi phi' F i j)
@@ -162,14 +176,13 @@ End Pullback.
 
 Section Transition.
 
-  Context {M : Type} `{Open M} {n : nat} {I : Type}
-    (Uc : I -> M -> HProp) (phi : I -> M -> fvec (R := R) n) (psi : I -> fvec (R := R) n -> M)
-    (Vc : I -> fvec (R := R) n -> HProp) `{A : !IsSmoothAtlas Uc phi psi Vc}
-    (hid : IsSmoothMap psi Vc Uc phi idmap).
-
   (** The readings of one form in charts [i] and [j] on their overlap:
       [wᵢ = τ* wⱼ] for the transition [τ = φⱼ ∘ ψᵢ]. *)
-  Theorem chart_form_transition {k : nat} (w : manifold_form psi Vc k) (i j : I)
+  Theorem chart_form_transition `{lem : ExcludedMiddle} `{ua : Univalence}
+      {M : Type} `{H : Open M} {n : nat} {I : Type} (Uc : I -> M -> HProp)
+      (phi : I -> M -> fvec (R := R) n) (psi : I -> fvec (R := R) n -> M)
+      (Vc : I -> fvec (R := R) n -> HProp) `{A : !IsSmoothAtlas Uc phi psi Vc}
+      (hid : IsSmoothMap psi Vc Uc phi idmap) {k : nat} (w : manifold_form psi Vc k) (i j : I)
     (y : fvec (R := R) n) (hy : read_dom psi Vc Uc idmap i j y) (v : Fin k -> fvec (R := R) n)
     : chart_form Uc phi psi Vc w i y v
       = pullback (read_map psi phi idmap i j)
@@ -187,13 +200,13 @@ End Transition.
 
 Section Determined.
 
-  Context `{PropResizing} {M : Type} `{IsTopology M}
-    `{!IsHausdorff M} {n : nat} {I : Type}
-    (Uc : I -> M -> HProp) (phi : I -> M -> fvec (R := R) n) (psi : I -> fvec (R := R) n -> M)
-    (Vc : I -> fvec (R := R) n -> HProp) `{A : !IsSmoothAtlas Uc phi psi Vc}.
-
   (** [w] at [p] is its reading on the components of the vectors. *)
-  Theorem mform_chart_read {k : nat} (w : manifold_form psi Vc k) (i : I) (p : M) (u : Uc i p)
+  Theorem mform_chart_read `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : !PropResizing} {M : Type} {H0 : Open M} `{H1 : !IsTopology M}
+      `{IsHausdorff0 : !IsHausdorff M} {n : nat} {I : Type} (Uc : I -> M -> HProp)
+      (phi : I -> M -> fvec (R := R) n) (psi : I -> fvec (R := R) n -> M)
+      (Vc : I -> fvec (R := R) n -> HProp) `{A : !IsSmoothAtlas Uc phi psi Vc}
+      {k : nat} (w : manifold_form psi Vc k) (i : I) (p : M) (u : Uc i p)
     (X : Fin k -> tangent_space psi Vc p)
     : w p X
       = chart_form Uc phi psi Vc w i (phi i p)
@@ -205,16 +218,19 @@ Section Determined.
   Qed.
 
   (** Two forms with the same readings on the charts' images are equal. *)
-  Theorem mform_path_chart {k : nat} (a b : manifold_form psi Vc k)
+  Theorem mform_path_chart `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : !PropResizing} {M : Type} {H0 : Open M} `{H1 : !IsTopology M}
+      `{IsHausdorff0 : !IsHausdorff M} {n : nat} {I : Type} (Uc : I -> M -> HProp)
+      (phi : I -> M -> fvec (R := R) n) (psi : I -> fvec (R := R) n -> M)
+      (Vc : I -> fvec (R := R) n -> HProp) `{A : !IsSmoothAtlas Uc phi psi Vc}
+      {k : nat} (a b : manifold_form psi Vc k)
     (h : forall i y, Vc i y -> forall v,
         chart_form Uc phi psi Vc a i y v = chart_form Uc phi psi Vc b i y v)
     (p : M) (X : Fin k -> tangent_space psi Vc p) : a p X = b p X.
   Proof.
     pose proof (atlas_cover p) as hi. strip_truncations. destruct hi as [i u].
-    rewrite (mform_chart_read a i p u), (mform_chart_read b i p u).
+    rewrite (mform_chart_read Uc phi psi Vc a i p u), (mform_chart_read Uc phi psi Vc b i p u).
     exact (h i _ (chart_maps_to (IsChart := atlas_chart i) p u) _).
   Qed.
 
 End Determined.
-
-End Classical.

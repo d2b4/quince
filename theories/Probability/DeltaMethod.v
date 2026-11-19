@@ -44,11 +44,6 @@ From Quince.Probability Require Import ProbabilityMeasure RandomVariable Lebesgu
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 
@@ -56,7 +51,8 @@ Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** Differentiability at [θ] bounds the first-order remainder by any
     [c > 0] times [|h|] for small [h]. *)
-Lemma derivative_remainder (g : R -> R) (theta d : R) (hd : derivable_pt_lim g theta d)
+Lemma derivative_remainder `{lem : ExcludedMiddle} `{ua : Univalence}
+    (g : R -> R) (theta d : R) (hd : derivable_pt_lim g theta d)
   (c : R) (hc : 0 < c)
   : merely {delta : R & prod (0 < delta)
       (forall h, Rabs h < delta -> Rabs (g (theta + h) - g theta - d * h) ≤ c * Rabs h)}.
@@ -82,14 +78,14 @@ Qed.
 
 Section Delta.
 
-  Context {X : Type} `{IsSigmaAlgebra X}
-    (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}.
-
   (** * 2. Consistency of a scaled estimator *)
 
   (** If [r n (T n - θ)] converges in law and [r n → ∞], then [T n → θ]
       in probability. *)
-  Lemma converges_in_probability_of_scaled (T : nat -> X -> R) `{forall n, IsMeasurableMap (T n)}
+  Lemma converges_in_probability_of_scaled `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (P : (X -> HProp) -> R)
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+      (T : nat -> X -> R) `{forall n, IsMeasurableMap (T n)}
     (theta : R) (r : nat -> R) (hr : forall M, merely {N : nat & forall n, (N <= n)%nat -> M ≤ r n})
     (Q0 : (R -> HProp) -> R) `{!IsProbabilityMeasure Q0}
     (w : weak_conv (fun n => law P (fun x => r n * (T n x - theta))) Q0)
@@ -120,7 +116,10 @@ Section Delta.
 
   (** * 3. The remainder is small in probability *)
 
-  Lemma delta_remainder (T : nat -> X -> R) `{forall n, IsMeasurableMap (T n)}
+  Lemma delta_remainder `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (P : (X -> HProp) -> R)
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+      (T : nat -> X -> R) `{forall n, IsMeasurableMap (T n)}
     (theta : R) (r : nat -> R) (hr : forall M, merely {N : nat & forall n, (N <= n)%nat -> M ≤ r n})
     (g : R -> R) `{!IsMeasurableMap g} (d : R) (hd : derivable_pt_lim g theta d)
     (Q0 : (R -> HProp) -> R) `{!IsProbabilityMeasure Q0}
@@ -136,7 +135,7 @@ Section Delta.
     refine (Trunc_rec _ (derivative_remainder g theta d hd (eta / M) (Rdiv_pos _ _ he pM))).
     intros [delta [pd hdel]].
     assert (pd2 : 0 < delta / 2) by linarith.
-    refine (Trunc_rec _ (converges_in_probability_of_scaled T theta r hr Q0 w _ pd2 _ pe2)).
+    refine (Trunc_rec _ (converges_in_probability_of_scaled P T theta r hr Q0 w _ pd2 _ pe2)).
     intros [N2 k2].
     refine (Trunc_rec _ (hr 0)). intros [K k3].
     refine (tr (nat_max (nat_max N1 N2) K; fun n hn => _)).
@@ -186,7 +185,7 @@ End Delta.
 
 (** * 4. The delta method *)
 
-Theorem delta_method {X : Type} `{IsSigmaAlgebra X}
+Theorem delta_method `{lem : ExcludedMiddle} `{ua : Univalence} {X : Type} `{IsSigmaAlgebra X}
   (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}
   (T : nat -> X -> R) `{forall n, IsMeasurableMap (T n)}
   (theta : R) (r : nat -> R) (hr : forall M, merely {N : nat & forall n, (N <= n)%nat -> M ≤ r n})
@@ -213,5 +212,3 @@ Proof.
                (fun y => bk _))).
   cbn beta. exact (expectation_law P _ (fun y => k (d * y)) @ (expectation_law P _ k)^).
 Qed.
-
-End Classical.

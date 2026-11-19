@@ -36,11 +36,6 @@ From Quince.Differential Require Import C1Diffeo.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 #[local] Existing Instance measurable_ennreal.
@@ -49,13 +44,13 @@ Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 Section DetMeasurable.
 
-  Context {n : nat}
-    (U V : fvec (R := R) n -> HProp) (g h : fvec (R := R) n -> fvec n)
-    (Dg Dh : fvec (R := R) n -> matrix (R := R) n n) `{!IsC1DiffeoOn U V g h Dg Dh}.
-
   (** [{x ∈ W | t < |det Dg x|}] is open: [det ∘ Dg] is continuous at
       each point of [U]. *)
-  Lemma isopenvec_det_gt (W : fvec (R := R) n -> HProp) (oW : IsOpenVec W) (hW : subset W U)
+  Lemma isopenvec_det_gt `{lem : ExcludedMiddle} `{ua : Univalence}
+      {n : nat} (U V : fvec (R := R) n -> HProp) (g h : fvec (R := R) n -> fvec n)
+      (Dg Dh : fvec (R := R) n -> matrix (R := R) n n)
+      `{IsC1DiffeoOn0 : !IsC1DiffeoOn U V g h Dg Dh}
+      (W : fvec (R := R) n -> HProp) (oW : IsOpenVec W) (hW : subset W U)
     (t : R) : IsOpenVec (W ⊓ level_gt (fun x => Rabs (det (Dg x))) t).
   Proof.
     intros x [w l]. change (t < Rabs (det (Dg x))) in l.
@@ -80,7 +75,11 @@ Section DetMeasurable.
   Qed.
 
   (** [{x ∈ W | |det Dg x| < t}] is open, by the same continuity. *)
-  Lemma isopenvec_det_lt (W : fvec (R := R) n -> HProp) (oW : IsOpenVec W) (hW : subset W U)
+  Lemma isopenvec_det_lt `{lem : ExcludedMiddle} `{ua : Univalence}
+      {n : nat} (U V : fvec (R := R) n -> HProp) (g h : fvec (R := R) n -> fvec n)
+      (Dg Dh : fvec (R := R) n -> matrix (R := R) n n)
+      `{IsC1DiffeoOn0 : !IsC1DiffeoOn U V g h Dg Dh}
+      (W : fvec (R := R) n -> HProp) (oW : IsOpenVec W) (hW : subset W U)
     (t : R) : IsOpenVec (W ⊓ level_lt (fun x => Rabs (det (Dg x))) t).
   Proof.
     intros x [w l]. change (Rabs (det (Dg x)) < t) in l.
@@ -109,13 +108,17 @@ Section DetMeasurable.
 
   (** The real-valued form, the density of Measure/WithDensity's
       [with_density]. *)
-  Lemma measurable_det_real_on (W : fvec (R := R) n -> HProp) (oW : IsOpenVec W)
+  Lemma measurable_det_real_on `{lem : ExcludedMiddle} `{ua : Univalence}
+      {n : nat} (U V : fvec (R := R) n -> HProp) (g h : fvec (R := R) n -> fvec n)
+      (Dg Dh : fvec (R := R) n -> matrix (R := R) n n)
+      `{IsC1DiffeoOn0 : !IsC1DiffeoOn U V g h Dg Dh}
+      (W : fvec (R := R) n -> HProp) (oW : IsOpenVec W)
     (hW : subset W U)
     : IsMeasurableMap (fun x => rind W x * Rabs (det (Dg x))).
   Proof.
     apply measurable_real_of_gt. intros t.
     destruct (Rle_lt_dec 0 t) as [l | l].
-    - refine (measurable_ext _ _ _ _ (measurable_vec_isopen _ (isopenvec_det_gt W oW hW t))).
+    - refine (measurable_ext _ _ _ _ (measurable_vec_isopen _ (isopenvec_det_gt U V g h Dg Dh W oW hW t))).
       + intros x [w q]. change (t < Rabs (det (Dg x))) in q.
         change (t < rind W x * Rabs (det (Dg x))). rewrite (rind_in W x w).
         assert (e : 1 * Rabs (det (Dg x)) = Rabs (det (Dg x))) by cring_paths. rewrite e. exact q.
@@ -133,25 +136,27 @@ Section DetMeasurable.
       + intros x _. exact tt.
   Qed.
 
-  Lemma measurable_det_on (W : fvec (R := R) n -> HProp) (oW : IsOpenVec W) (hW : subset W U)
+  Lemma measurable_det_on `{lem : ExcludedMiddle} `{ua : Univalence}
+      {n : nat} (U V : fvec (R := R) n -> HProp) (g h : fvec (R := R) n -> fvec n)
+      (Dg Dh : fvec (R := R) n -> matrix (R := R) n n)
+      `{IsC1DiffeoOn0 : !IsC1DiffeoOn U V g h Dg Dh}
+      (W : fvec (R := R) n -> HProp) (oW : IsOpenVec W) (hW : subset W U)
     : IsMeasurableMap (fun x => indicator W x * of_real (Rabs (det (Dg x)))).
   Proof.
     assert (p : (fun x => indicator W x * of_real (Rabs (det (Dg x))))
                 = (fun x => of_real (rind W x * Rabs (det (Dg x))))).
     { apply path_forall; intros x. rewrite <- of_real_rind.
       exact (of_real_mult_nonneg _ _ (rind_nonneg W x)). }
-    rewrite p. apply measurable_of_real. exact (measurable_det_real_on W oW hW).
+    rewrite p. apply measurable_of_real. exact (measurable_det_real_on U V g h Dg Dh W oW hW).
   Qed.
 
 End DetMeasurable.
 
 (** * 3. Examples *)
 
-Example abs_lt_of_sqr_lt_one : Rabs 0 < 1.
+Example abs_lt_of_sqr_lt_one `{lem : ExcludedMiddle} `{ua : Univalence} : Rabs 0 < 1.
 Proof.
   refine (abs_lt_of_sqr_lt 0 1 Rlt_0_1 _).
   assert (e : (0 : R) * 0 = 0) by cring_paths. assert (e' : (1 : R) * 1 = 1) by cring_paths.
   rewrite e, e'. exact Rlt_0_1.
 Qed.
-
-End Classical.

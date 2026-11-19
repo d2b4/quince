@@ -47,29 +47,24 @@ From Quince.MDP Require Import TsitsiklisStarts.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Lemma 3 *)
 
 Section Lemma3.
-  Context {I : Type} (x : nat -> I -> R) (alpha beta ww F : nat -> I -> R) (M G : nat -> R)
-    (W : I -> nat -> nat -> R) (eps : R)
-    (hx : forall t i, x (S t) i = (1 - alpha t i) * x t i + beta t i * (F t i + G t * ww t i))
-    (hF : forall t i, Rabs (F t i) ≤ G t)
-    (hb0 : forall t i, 0 ≤ beta t i) (hba : forall t i, beta t i ≤ alpha t i)
-    (ha1 : forall t i, alpha t i ≤ 1)
-    (hW : forall i t0 t, W i (S t) t0 = (1 - alpha (t + t0)%nat i) * W i t t0
-                                        + beta (t + t0)%nat i * ww (t + t0)%nat i)
-    (hMG : forall t, M t ≤ (1 + eps) * G t)
-    (hMS : forall t c, M t ≤ c -> (forall i, Rabs (x (S t) i) ≤ c) -> M (S t) ≤ c)
-    (hfix : forall t, M (S t) ≤ (1 + eps) * G t -> G (S t) = G t).
 
   (** From a start [t₀] with [|x_{t₀}| ≤ M_{t₀} ≤ G_{t₀}] and every restarted run within [ε],
       [x] stays between [(W - 1) G_{t₀}] and [(1 + W) G_{t₀}], and [G] stays fixed. *)
-  Theorem tsitsiklis_lemma3 (t0 : nat) (hW0 : forall i, W i 0%nat t0 = 0)
+  Theorem tsitsiklis_lemma3 `{lem : ExcludedMiddle} `{ua : Univalence}
+      {I : Type} (x : nat -> I -> R) (alpha beta ww F : nat -> I -> R) (M G : nat -> R)
+      (W : I -> nat -> nat -> R) (eps : R)
+      (hx : forall t i, x (S t) i = (1 - alpha t i) * x t i + beta t i * (F t i + G t * ww t i))
+      (hF : forall t i, Rabs (F t i) ≤ G t) (hb0 : forall t i, 0 ≤ beta t i)
+      (hba : forall t i, beta t i ≤ alpha t i) (ha1 : forall t i, alpha t i ≤ 1)
+      (hW : forall i t0 t, W i (S t) t0 = (1 - alpha (t + t0)%nat i) * W i t t0
+                                        + beta (t + t0)%nat i * ww (t + t0)%nat i)
+      (hMG : forall t, M t ≤ (1 + eps) * G t)
+      (hMS : forall t c, M t ≤ c -> (forall i, Rabs (x (S t) i) ≤ c) -> M (S t) ≤ c)
+      (hfix : forall t, M (S t) ≤ (1 + eps) * G t -> G (S t) = G t)
+      (t0 : nat) (hW0 : forall i, W i 0%nat t0 = 0)
     (hx0 : forall i, Rabs (x t0 i) ≤ M t0) (hMG0 : M t0 ≤ G t0)
     (hWe : forall i t, Rabs (W i t t0) ≤ eps) (t : nat)
     : (forall i, ((W i t t0 - 1) * G t0 ≤ x (t + t0)%nat i)
@@ -129,25 +124,22 @@ End Lemma3.
 (** * 2. The running maximum cannot diverge *)
 
 Section Diverge.
-  Context {I : Type} `{Finite I} (x : nat -> I -> R) (alpha beta ww F : nat -> I -> R)
-    (M G : nat -> R) (W : I -> nat -> nat -> R) (eps : R) (he : 0 < eps)
-    (hx : forall t i, x (S t) i = (1 - alpha t i) * x t i + beta t i * (F t i + G t * ww t i))
-    (hF : forall t i, Rabs (F t i) ≤ G t)
-    (hb0 : forall t i, 0 ≤ beta t i) (hba : forall t i, beta t i ≤ alpha t i)
-    (ha0 : forall t i, 0 ≤ alpha t i) (ha1 : forall t i, alpha t i ≤ 1)
-    (hW0 : forall i t0, W i 0%nat t0 = 0)
-    (hW : forall i t0 t, W i (S t) t0 = (1 - alpha (t + t0)%nat i) * W i t t0
-                                        + beta (t + t0)%nat i * ww (t + t0)%nat i)
-    (hc : forall i, Un_cv (fun n => W i n 0%nat) 0)
-    (hx0 : forall t i, Rabs (x t i) ≤ M t)
-    (hMG : forall t, M t ≤ (1 + eps) * G t)
-    (hMS : forall t c, M t ≤ c -> (forall i, Rabs (x (S t) i) ≤ c) -> M (S t) ≤ c)
-    (hfix : forall t, M (S t) ≤ (1 + eps) * G t -> G (S t) = G t)
-    (hG : forall t, G t ≤ G (S t))
-    (hjump : forall t, G t < G (S t) -> M (S t) ≤ G (S t)).
 
   (** If [M] diverged, [G] would be eventually constant. *)
-  Theorem scale_eventually_constant (hM : cv_infty M)
+  Theorem scale_eventually_constant `{lem : ExcludedMiddle} `{ua : Univalence}
+      {I : Type} `{H : Finite I} (x : nat -> I -> R) (alpha beta ww F : nat -> I -> R)
+      (M G : nat -> R) (W : I -> nat -> nat -> R) (eps : R) (he : 0 < eps)
+      (hx : forall t i, x (S t) i = (1 - alpha t i) * x t i + beta t i * (F t i + G t * ww t i))
+      (hF : forall t i, Rabs (F t i) ≤ G t) (hb0 : forall t i, 0 ≤ beta t i)
+      (hba : forall t i, beta t i ≤ alpha t i) (ha0 : forall t i, 0 ≤ alpha t i)
+      (ha1 : forall t i, alpha t i ≤ 1) (hW0 : forall i t0, W i 0%nat t0 = 0)
+      (hW : forall i t0 t, W i (S t) t0 = (1 - alpha (t + t0)%nat i) * W i t t0
+                                        + beta (t + t0)%nat i * ww (t + t0)%nat i)
+      (hc : forall i, Un_cv (fun n => W i n 0%nat) 0) (hx0 : forall t i, Rabs (x t i) ≤ M t)
+      (hMG : forall t, M t ≤ (1 + eps) * G t)
+      (hMS : forall t c, M t ≤ c -> (forall i, Rabs (x (S t) i) ≤ c) -> M (S t) ≤ c)
+      (hfix : forall t, M (S t) ≤ (1 + eps) * G t -> G (S t) = G t) (hG : forall t, G t ≤ G (S t))
+      (hjump : forall t, G t < G (S t) -> M (S t) ≤ G (S t)) (hM : cv_infty M)
     : merely {t0 : nat & forall t, G (t + t0)%nat = G t0}.
   Proof.
     pose proof (tsitsiklis_lemma2_finite W alpha beta ww hW0 hW ha0 ha1 hc eps he) as hT.
@@ -159,9 +151,22 @@ Section Diverge.
   Qed.
 
   (** So [M], which stays below [(1 + ε) G], does not diverge. *)
-  Theorem running_max_not_diverge (hM : cv_infty M) : Empty.
+  Theorem running_max_not_diverge `{lem : ExcludedMiddle} `{ua : Univalence}
+      {I : Type} `{H : Finite I} (x : nat -> I -> R) (alpha beta ww F : nat -> I -> R)
+      (M G : nat -> R) (W : I -> nat -> nat -> R) (eps : R) (he : 0 < eps)
+      (hx : forall t i, x (S t) i = (1 - alpha t i) * x t i + beta t i * (F t i + G t * ww t i))
+      (hF : forall t i, Rabs (F t i) ≤ G t) (hb0 : forall t i, 0 ≤ beta t i)
+      (hba : forall t i, beta t i ≤ alpha t i) (ha0 : forall t i, 0 ≤ alpha t i)
+      (ha1 : forall t i, alpha t i ≤ 1) (hW0 : forall i t0, W i 0%nat t0 = 0)
+      (hW : forall i t0 t, W i (S t) t0 = (1 - alpha (t + t0)%nat i) * W i t t0
+                                        + beta (t + t0)%nat i * ww (t + t0)%nat i)
+      (hc : forall i, Un_cv (fun n => W i n 0%nat) 0) (hx0 : forall t i, Rabs (x t i) ≤ M t)
+      (hMG : forall t, M t ≤ (1 + eps) * G t)
+      (hMS : forall t c, M t ≤ c -> (forall i, Rabs (x (S t) i) ≤ c) -> M (S t) ≤ c)
+      (hfix : forall t, M (S t) ≤ (1 + eps) * G t -> G (S t) = G t) (hG : forall t, G t ≤ G (S t))
+      (hjump : forall t, G t < G (S t) -> M (S t) ≤ G (S t)) (hM : cv_infty M) : Empty.
   Proof.
-    pose proof (scale_eventually_constant hM) as hc0. strip_truncations. destruct hc0 as [t0 hG0].
+    pose proof (scale_eventually_constant x alpha beta ww F M G W eps he hx hF hb0 hba ha0 ha1 hW0 hW hc hx0 hMG hMS hfix hG hjump hM) as hc0. strip_truncations. destruct hc0 as [t0 hG0].
     pose proof (hM ((1 + eps) * G t0)) as hN. strip_truncations. destruct hN as [N hN].
     pose proof (hN (N + t0)%nat (leq_add_r N t0)) as l.
     pose proof (hMG (N + t0)%nat) as l2. rewrite hG0 in l2.
@@ -172,26 +177,23 @@ End Diverge.
 (** * 3. Almost surely *)
 
 Section AlmostSurely.
-  Context {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
-    (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu}
-    {I : Type} `{Finite I} (x : nat -> I -> X -> R) (alpha beta ww F : nat -> I -> X -> R)
-    (M G : nat -> X -> R) (W : I -> nat -> nat -> X -> R) (eps : R) (he : 0 < eps)
-    (hx : forall t i z, x (S t) i z = (1 - alpha t i z) * x t i z
-                                      + beta t i z * (F t i z + G t z * ww t i z))
-    (hF : forall t i z, Rabs (F t i z) ≤ G t z)
-    (hb0 : forall t i z, 0 ≤ beta t i z) (hba : forall t i z, beta t i z ≤ alpha t i z)
-    (ha0 : forall t i z, 0 ≤ alpha t i z) (ha1 : forall t i z, alpha t i z ≤ 1)
-    (hW0 : forall i t0 z, W i 0%nat t0 z = 0)
-    (hW : forall i t0 t z, W i (S t) t0 z = (1 - alpha (t + t0)%nat i z) * W i t t0 z
-                                            + beta (t + t0)%nat i z * ww (t + t0)%nat i z)
-    (hx0 : forall t i z, Rabs (x t i z) ≤ M t z)
-    (hMG : forall t z, M t z ≤ (1 + eps) * G t z)
-    (hMS : forall t c z, M t z ≤ c -> (forall i, Rabs (x (S t) i z) ≤ c) -> M (S t) z ≤ c)
-    (hfix : forall t z, M (S t) z ≤ (1 + eps) * G t z -> G (S t) z = G t z)
-    (hG : forall t z, G t z ≤ G (S t) z)
-    (hjump : forall t z, G t z < G (S t) z -> M (S t) z ≤ G (S t) z).
 
-  Theorem running_max_not_diverge_ae
+  Theorem running_max_not_diverge_ae `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} (mu : (X -> HProp) -> ennreal) {I : Type} `{H0 : Finite I}
+      (x : nat -> I -> X -> R) (alpha beta ww F : nat -> I -> X -> R) (M G : nat -> X -> R)
+      (W : I -> nat -> nat -> X -> R) (eps : R) (he : 0 < eps)
+      (hx : forall t i z, x (S t) i z = (1 - alpha t i z) * x t i z
+                                      + beta t i z * (F t i z + G t z * ww t i z))
+      (hF : forall t i z, Rabs (F t i z) ≤ G t z) (hb0 : forall t i z, 0 ≤ beta t i z)
+      (hba : forall t i z, beta t i z ≤ alpha t i z) (ha0 : forall t i z, 0 ≤ alpha t i z)
+      (ha1 : forall t i z, alpha t i z ≤ 1) (hW0 : forall i t0 z, W i 0%nat t0 z = 0)
+      (hW : forall i t0 t z, W i (S t) t0 z = (1 - alpha (t + t0)%nat i z) * W i t t0 z
+                                            + beta (t + t0)%nat i z * ww (t + t0)%nat i z)
+      (hx0 : forall t i z, Rabs (x t i z) ≤ M t z) (hMG : forall t z, M t z ≤ (1 + eps) * G t z)
+      (hMS : forall t c z, M t z ≤ c -> (forall i, Rabs (x (S t) i z) ≤ c) -> M (S t) z ≤ c)
+      (hfix : forall t z, M (S t) z ≤ (1 + eps) * G t z -> G (S t) z = G t z)
+      (hG : forall t z, G t z ≤ G (S t) z)
+      (hjump : forall t z, G t z < G (S t) z -> M (S t) z ≤ G (S t) z)
     (hc : ae mu (fun z => forall i, Un_cv (fun n => W i n 0%nat z) 0))
     : ae mu (fun z => cv_infty (fun t => M t z) -> Empty).
   Proof.
@@ -205,5 +207,3 @@ Section AlmostSurely.
              (fun t c => hMS t c z) (fun t => hfix t z) (fun t => hG t z) (fun t => hjump t z)).
   Qed.
 End AlmostSurely.
-
-End Classical.

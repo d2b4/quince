@@ -40,11 +40,6 @@ From Quince.Probability Require Import ProbabilityMeasure Independence
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 Section Truncation.
@@ -52,41 +47,48 @@ Section Truncation.
 
   (** * 1. Truncating a real *)
 
-  Definition truncate (t y : R) : R := y * rind (level_lt idmap t) y.
+  Definition truncate `{lem : ExcludedMiddle} (t y : R) : R := y * rind (level_lt idmap t) y.
 
-  Example truncate_at (t y : R) : truncate t y = y * rind (level_lt idmap t) y := idpath.
+  Example truncate_at `{lem : ExcludedMiddle}
+      (t y : R) : truncate t y = y * rind (level_lt idmap t) y := idpath.
 
-  Lemma truncate_lt (t y : R) (h : y < t) : truncate t y = y.
+  Lemma truncate_lt `{lem : ExcludedMiddle} `{ua : Univalence}
+      (t y : R) (h : y < t) : truncate t y = y.
   Proof.
     unfold truncate. rewrite (rind_in _ y h). cring_paths.
   Qed.
 
-  Lemma truncate_ge (t y : R) (h : t ≤ y) : truncate t y = 0.
+  Lemma truncate_ge `{lem : ExcludedMiddle} `{ua : Univalence}
+      (t y : R) (h : t ≤ y) : truncate t y = 0.
   Proof.
     unfold truncate. rewrite (rind_out _ y (fun l => Rlt_not_le _ _ l h)). cring_paths.
   Qed.
 
-  Lemma measurable_truncate (t : R) : IsMeasurableMap (truncate t).
+  Lemma measurable_truncate `{lem : ExcludedMiddle} `{ua : Univalence}
+      (t : R) : IsMeasurableMap (truncate t).
   Proof.
     exact (@measurable_real_mult _ _ R _ _ idmap (rind (level_lt idmap t)) _
              (measurable_rind _ (measurable_real_lt idmap t))).
   Qed.
 
-  Lemma truncate_abs_le (t y : R) : Rabs (truncate t y) ≤ Rabs y.
+  Lemma truncate_abs_le `{lem : ExcludedMiddle} `{ua : Univalence}
+      (t y : R) : Rabs (truncate t y) ≤ Rabs y.
   Proof.
     destruct (Rle_lt_dec t y) as [l | l].
     - rewrite (truncate_ge t y l), Rabs_R0. exact (Rabs_pos y).
     - rewrite (truncate_lt t y l). exact (Rle_refl _).
   Qed.
 
-  Lemma truncate_nonneg (t y : R) (hy : 0 ≤ y) : 0 ≤ truncate t y.
+  Lemma truncate_nonneg `{lem : ExcludedMiddle} `{ua : Univalence}
+      (t y : R) (hy : 0 ≤ y) : 0 ≤ truncate t y.
   Proof.
     destruct (Rle_lt_dec t y) as [l | l].
     - rewrite (truncate_ge t y l). exact (Rle_refl 0).
     - rewrite (truncate_lt t y l). exact hy.
   Qed.
 
-  Lemma truncate_le_bound (t y : R) (pt : 0 ≤ t) (hy : 0 ≤ y) : truncate t y ≤ t.
+  Lemma truncate_le_bound `{lem : ExcludedMiddle} `{ua : Univalence}
+      (t y : R) (pt : 0 ≤ t) (hy : 0 ≤ y) : truncate t y ≤ t.
   Proof.
     destruct (Rle_lt_dec t y) as [l | l].
     - rewrite (truncate_ge t y l). exact pt.
@@ -94,7 +96,7 @@ Section Truncation.
   Qed.
 
   (** At most [y] of the numbers [1, 2, ...] are at most [y]. *)
-  Lemma count_below (y : R) (hy : 0 ≤ y) (N : nat)
+  Lemma count_below `{lem : ExcludedMiddle} `{ua : Univalence} (y : R) (hy : 0 ≤ y) (N : nat)
     : sum_range (fun k => rind (ge_event idmap (INR (S k))) y) N ≤ y.
   Proof.
     induction N as [| N IH].
@@ -111,7 +113,8 @@ Section Truncation.
         assert (z : forall a : R, a + 0 = a) by (intro; cring_paths). rewrite z. exact IH.
   Qed.
 
-  Lemma truncate_square_sum (y : R) (hy : 0 ≤ y) (M : nat)
+  Lemma truncate_square_sum `{lem : ExcludedMiddle} `{ua : Univalence}
+      (y : R) (hy : 0 ≤ y) (M : nat)
     : sum_range (fun m => truncate (INR (S m)) y * truncate (INR (S m)) y
                           * / (INR (S m) * INR (S m))) M
       ≤ 2 * y.
@@ -160,9 +163,10 @@ Section Truncation.
 
   (** * 2. Truncating a random variable *)
 
-  Context {X : Type} `{IsSigmaAlgebra X} (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}.
-
-  Lemma tail_prob_sum (h : X -> R) `{!IsMeasurableMap h} `{!IsIntegrable (pmeasure P) h}
+  Lemma tail_prob_sum `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (P : (X -> HProp) -> R)
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+      (h : X -> R) `{!IsMeasurableMap h} `{!IsIntegrable (pmeasure P) h}
     (h0 : forall x, 0 ≤ h x) (N : nat)
     : sum_range (fun k => P (ge_event h (INR (S k)))) N ≤ expectation P h.
   Proof.
@@ -178,7 +182,10 @@ Section Truncation.
     exact (count_below (h x) (h0 x) N).
   Qed.
 
-  Lemma truncated_square_sum (h : X -> R) `{!IsMeasurableMap h} `{!IsIntegrable (pmeasure P) h}
+  Lemma truncated_square_sum `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (P : (X -> HProp) -> R)
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+      (h : X -> R) `{!IsMeasurableMap h} `{!IsIntegrable (pmeasure P) h}
     (h0 : forall x, 0 ≤ h x) (M : nat)
     : sum_range (fun m => expectation P (fun x => truncate (INR (S m)) (h x)
                                                   * truncate (INR (S m)) (h x))
@@ -225,7 +232,10 @@ Section Truncation.
     exact (truncate_square_sum (h x) (h0 x) M).
   Qed.
 
-  Theorem truncated_mean_cv (h : X -> R) `{!IsMeasurableMap h} `{!IsIntegrable (pmeasure P) h}
+  Theorem truncated_mean_cv `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (P : (X -> HProp) -> R)
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+      (h : X -> R) `{!IsMeasurableMap h} `{!IsIntegrable (pmeasure P) h}
     (h0 : forall x, 0 ≤ h x)
     : Un_cv (fun n => expectation P (fun x => truncate (INR (S n)) (h x))) (expectation P h).
   Proof.
@@ -245,5 +255,3 @@ Section Truncation.
   Qed.
 
 End Truncation.
-
-End Classical.

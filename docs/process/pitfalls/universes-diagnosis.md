@@ -189,5 +189,14 @@ is written and when to add one.
   extra argument when the declaration had taken only the parameter
   (`Differential/LocalSum`'s `lf_sum` gained `{H : Open M}`), and a caller's
   `(H := ...)` breaks. Name each generated variable as `About`'s `Arguments`
-  line names it, and compare `About` before and after; files whose
-  comparison failed were left for a later step (2026-11-19).
+  line names it, with the type `About` prints for it, and mark the class
+  binder `!` so it generalizes nothing more:
+  `` {H : Measurable X} `{H0 : !IsSigmaAlgebra X} ``; a `` `{!IsMeasure mu} ``
+  section variable is named after its class, `` `{IsMeasure0 : !IsMeasure mu} ``.
+  Compare `About` before and after. A file whose declarations come out
+  with fewer universes can still break a file downstream: moving the
+  `Context`s of 30 files of `Measure/` (and `Probability/Independence`)
+  compiled them, but `Fourier/PlancherelL2` and
+  `Probability/QuotientDensity` then failed with "Unable to unify
+  lintegral@{...}" at `l1_l2_dense` and `swap_quotient`; run the full
+  build before landing (2026-11-19).

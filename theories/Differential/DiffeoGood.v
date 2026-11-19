@@ -39,19 +39,13 @@ From Quince.Differential Require Import C1Diffeo DiffeoCube DiffeoGrid.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Coordinate bounds *)
 
 Section Near.
 
-  Context `{Funext}.
-
   (** A vector whose coordinates are small is short. *)
-  Lemma dot_lt_of_coord_le {n : nat} (eps : R) (pe : 0 < eps)
+  Lemma dot_lt_of_coord_le `{lem : ExcludedMiddle} `{ua : Univalence}
+      {n : nat} (eps : R) (pe : 0 < eps)
     : {d : R & prod (0 < d)
         (forall v : fvec (R := R) n, (forall i, Rabs (v i) ≤ d) -> dot v v < eps)}.
   Proof.
@@ -76,7 +70,8 @@ Section Near.
 
   (** Continuity at [x], read coordinate by coordinate on a cube about
       [x]. *)
-  Lemma continuous_at_vec_coord_lt {n m : nat} (F : fvec (R := R) n -> fvec (R := R) m)
+  Lemma continuous_at_vec_coord_lt `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {n m : nat} (F : fvec (R := R) n -> fvec (R := R) m)
     (x : fvec n) (cF : continuous_at_vec F x) (s : R) (ps : 0 < s)
     : merely {d : R & prod (0 < d)
         (forall z, (forall i, Rabs (z i - x i) ≤ d) -> forall j, Rabs (F z j - F x j) < s)}.
@@ -92,7 +87,8 @@ Section Near.
     apply abs_lt_of_sqr_lt; [exact ps|]. change (F z j - F x j) with ((F z - F x) j). linarith.
   Qed.
 
-  Lemma coord_radius_mono {n : nat} (x : fvec (R := R) n) (P : fvec (R := R) n -> Type)
+  Lemma coord_radius_mono `{lem : ExcludedMiddle} `{ua : Univalence}
+      {n : nat} (x : fvec (R := R) n) (P : fvec (R := R) n -> Type)
     (d d' : R) (le : d' ≤ d) (hP : forall z, (forall i, Rabs (z i - x i) ≤ d) -> P z)
     : forall z, (forall i, Rabs (z i - x i) ≤ d') -> P z.
   Proof. intros z hz. exact (hP z (fun i => Rle_trans _ _ _ (hz i) le)). Qed.
@@ -103,10 +99,6 @@ End Near.
 
 Section Diffeo.
 
-  Context {n : nat} (U V : fvec (R := R) n -> HProp)
-    (g h : fvec (R := R) n -> fvec n) (Dg Dh : fvec (R := R) n -> matrix (R := R) n n)
-    `{!IsC1DiffeoOn U V g h Dg Dh}.
-
   (** Every point [x] of an open [W ⊆ U] lies in a good cell at every
       level from some level on. The rows of [Dh ∘ g] stay within [1] of
       their values at [x]; the entries of [Dg] move by less than
@@ -115,7 +107,11 @@ Section Diffeo.
       has entries at most [η]; [det Dg] moves by less than
       [t |det Dg x| / 4], [t = min 1 ε], which gives the determinant
       bound. *)
-  Theorem grid_good_eventually (W : fvec (R := R) n -> HProp) (oW : IsOpenVec W)
+  Theorem grid_good_eventually `{lem : ExcludedMiddle} `{ua : Univalence}
+      {n : nat} (U V : fvec (R := R) n -> HProp) (g h : fvec (R := R) n -> fvec n)
+      (Dg Dh : fvec (R := R) n -> matrix (R := R) n n)
+      `{IsC1DiffeoOn0 : !IsC1DiffeoOn U V g h Dg Dh}
+      (W : fvec (R := R) n -> HProp) (oW : IsOpenVec W)
     (hW : subset W U) (eta eps : R) (he : 0 < eta) (pe : 0 < eps) (x : fvec (R := R) n)
     (wx : W x)
     : merely {m0 : nat & forall m, (m0 <= m)%nat
@@ -240,5 +236,3 @@ Section Diffeo.
   Qed.
 
 End Diffeo.
-
-End Classical.

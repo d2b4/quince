@@ -49,11 +49,6 @@ From Quince.Statistics Require Import CramerUpper CramerTilt CramerLower TiltedM
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 
@@ -61,13 +56,13 @@ Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 Section Cramer.
 
-  Context {X : Type} `{IsSigmaAlgebra X}
-    (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}
-    (f : nat -> X -> R) (hm : forall k, IsMeasurableMap (f k))
-    (hi : IndependentRVSeq P f) (hlaw : forall k, law P (f k) = law P (f 0%nat))
-    (hexp : forall lam, IsIntegrable (pmeasure P) (fun x => exp (lam * f 0%nat x))).
-
-  Theorem cramer_lower_rate (a I : R) (hI : is_lub (rate_set P (f 0%nat) a) I)
+  Theorem cramer_lower_rate `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (P : (X -> HProp) -> R)
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (f : nat -> X -> R)
+      (hm : forall k, IsMeasurableMap (f k)) (hi : IndependentRVSeq P f)
+      (hlaw : forall k, law P (f k) = law P (f 0%nat))
+      (hexp : forall lam, IsIntegrable (pmeasure P) (fun x => exp (lam * f 0%nat x)))
+      (a I : R) (hI : is_lub (rate_set P (f 0%nat) a) I)
     (ha : expectation P (f 0%nat) ≤ a) (c : R) (hac : a < c)
     (hp : 0 < P (ge_event (f 0%nat) c)) (eps : R) (he : 0 < eps)
     : merely {N : nat & forall n, (N <= n)%nat
@@ -158,5 +153,3 @@ Section Cramer.
   Qed.
 
 End Cramer.
-
-End Classical.

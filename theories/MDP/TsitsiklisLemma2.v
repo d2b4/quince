@@ -48,22 +48,17 @@ From Quince.Measure Require Import SigmaAlgebra ExtendedReal Measure AlmostEvery
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The restart split *)
 
 Section Restart.
-  Context (W : nat -> nat -> R) (alpha beta w : nat -> R)
-    (h0 : forall t0, W 0%nat t0 = 0)
-    (hrec : forall t0 t, W (S t) t0 = (1 - alpha (t + t0)%nat) * W t t0
-                                      + beta (t + t0)%nat * w (t + t0)%nat).
 
   (** The run from [0] at [t + t₀] is its value at [t₀] carried forward, plus the run restarted
       at [t₀]. *)
-  Lemma restart_split (t0 t : nat)
+  Lemma restart_split `{ua : Univalence}
+      (W : nat -> nat -> R) (alpha beta w : nat -> R) (h0 : forall t0, W 0%nat t0 = 0)
+      (hrec : forall t0 t, W (S t) t0 = (1 - alpha (t + t0)%nat) * W t t0
+                                      + beta (t + t0)%nat * w (t + t0)%nat)
+      (t0 t : nat)
     : W (t + t0)%nat 0%nat = prod_range (fun k => 1 - alpha (k + t0)%nat) t * W t0 0%nat + W t t0.
   Proof.
     induction t as [| t IH].
@@ -74,7 +69,11 @@ Section Restart.
       rewrite (hrec 0%nat), (hrec t0), nat_add_zero_r, IH. cring_paths.
   Qed.
 
-  Lemma restart_abs_le (ha0 : forall t, 0 ≤ alpha t) (ha1 : forall t, alpha t ≤ 1) (t0 t : nat)
+  Lemma restart_abs_le `{lem : ExcludedMiddle} `{ua : Univalence}
+      (W : nat -> nat -> R) (alpha beta w : nat -> R) (h0 : forall t0, W 0%nat t0 = 0)
+      (hrec : forall t0 t, W (S t) t0 = (1 - alpha (t + t0)%nat) * W t t0
+                                      + beta (t + t0)%nat * w (t + t0)%nat)
+      (ha0 : forall t, 0 ≤ alpha t) (ha1 : forall t, alpha t ≤ 1) (t0 t : nat)
     : Rabs (W t t0) ≤ Rabs (W (t + t0)%nat 0%nat) + Rabs (W t0 0%nat).
   Proof.
     set (p := prod_range (fun k => 1 - alpha (k + t0)%nat) t).
@@ -84,7 +83,7 @@ Section Restart.
     { apply prod_range_le_1; intros k; [pose proof (ha1 (k + t0)%nat) | pose proof (ha0 (k + t0)%nat)];
         linarith. }
     assert (e : W t t0 = W (t + t0)%nat 0%nat + - (p * W t0 0%nat)).
-    { rewrite (restart_split t0 t). unfold p. cring_paths. }
+    { rewrite (restart_split W alpha beta w h0 hrec t0 t). unfold p. cring_paths. }
     rewrite e. refine (Rle_trans _ _ _ (Rabs_triang _ _) _).
     rewrite Rabs_Ropp, Rabs_mult, (Rabs_pos_eq p p0).
     pose proof (Rabs_pos (W t0 0%nat)).
@@ -97,7 +96,11 @@ Section Restart.
   (** * 2. Lemma 2 *)
 
   (** Once the run from [0] tends to [0], the runs restarted at [t₀ ≥ T] stay within [ε]. *)
-  Theorem tsitsiklis_lemma2 (ha0 : forall t, 0 ≤ alpha t) (ha1 : forall t, alpha t ≤ 1)
+  Theorem tsitsiklis_lemma2 `{lem : ExcludedMiddle} `{ua : Univalence}
+      (W : nat -> nat -> R) (alpha beta w : nat -> R) (h0 : forall t0, W 0%nat t0 = 0)
+      (hrec : forall t0 t, W (S t) t0 = (1 - alpha (t + t0)%nat) * W t t0
+                                      + beta (t + t0)%nat * w (t + t0)%nat)
+      (ha0 : forall t, 0 ≤ alpha t) (ha1 : forall t, alpha t ≤ 1)
     (hc : Un_cv (fun n => W n 0%nat) 0) (eps : R) (he : 0 < eps)
     : merely {T : nat & forall t0 t, (T <= t0)%nat -> Rabs (W t t0) ≤ eps}.
   Proof.
@@ -105,13 +108,14 @@ Section Restart.
     intros t0 t ht.
     pose proof (hN (t + t0)%nat (leq_trans ht (leq_add_l t0 t))) as h1.
     pose proof (hN t0 ht) as h2. rewrite Rdist_0_r in h1, h2.
-    pose proof (restart_abs_le ha0 ha1 t0 t). pose proof (Rhalf_sum eps). linarith.
+    pose proof (restart_abs_le W alpha beta w h0 hrec ha0 ha1 t0 t). pose proof (Rhalf_sum eps). linarith.
   Qed.
 End Restart.
 
 (** When [αₜ → 0] the bound [αₜ ≤ 1] holds from some [N] on, and the runs restarted at
     [t₀ + N] are those of the recursion shifted by [N]. *)
-Theorem tsitsiklis_lemma2_alpha_lim (W : nat -> nat -> R) (alpha beta w : nat -> R)
+Theorem tsitsiklis_lemma2_alpha_lim `{lem : ExcludedMiddle} `{ua : Univalence}
+    (W : nat -> nat -> R) (alpha beta w : nat -> R)
   (h0 : forall t0, W 0%nat t0 = 0)
   (hrec : forall t0 t, W (S t) t0 = (1 - alpha (t + t0)%nat) * W t t0
                                     + beta (t + t0)%nat * w (t + t0)%nat)
@@ -134,7 +138,7 @@ Qed.
 
 (** With [α = 1] the run from [0] forgets its past: after [t₀] it is the run restarted at
     [t₀]. *)
-Example restart_alpha_one (W : nat -> nat -> R) (beta w : nat -> R)
+Example restart_alpha_one `{ua : Univalence} (W : nat -> nat -> R) (beta w : nat -> R)
   (h0 : forall t0, W 0%nat t0 = 0)
   (hrec : forall t0 t, W (S t) t0 = (1 - 1) * W t t0 + beta (t + t0)%nat * w (t + t0)%nat)
   (t0 t : nat)
@@ -146,14 +150,14 @@ Qed.
 (** * 3. Almost surely *)
 
 Section AlmostSurely.
-  Context {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
-    (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu}
-    (W : nat -> nat -> X -> R) (alpha beta w : nat -> X -> R)
-    (h0 : forall t0 x, W 0%nat t0 x = 0)
-    (hrec : forall t0 t x, W (S t) t0 x = (1 - alpha (t + t0)%nat x) * W t t0 x
-                                          + beta (t + t0)%nat x * w (t + t0)%nat x).
 
-  Theorem tsitsiklis_lemma2_ae (ha0 : forall t, ae mu (fun x => 0 ≤ alpha t x))
+  Theorem tsitsiklis_lemma2_ae `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (mu : (X -> HProp) -> ennreal) `{IsMeasure0 : !IsMeasure mu} (W : nat -> nat -> X -> R)
+      (alpha beta w : nat -> X -> R) (h0 : forall t0 x, W 0%nat t0 x = 0)
+      (hrec : forall t0 t x, W (S t) t0 x = (1 - alpha (t + t0)%nat x) * W t t0 x
+                                          + beta (t + t0)%nat x * w (t + t0)%nat x)
+      (ha0 : forall t, ae mu (fun x => 0 ≤ alpha t x))
     (ha1 : forall t, ae mu (fun x => alpha t x ≤ 1))
     (hc : ae mu (fun x => Un_cv (fun n => W n 0%nat x) 0))
     : ae mu (fun x => forall eps, 0 < eps
@@ -166,7 +170,13 @@ Section AlmostSurely.
              (fun t => w t x) (fun t0 => h0 t0 x) (fun t0 t => hrec t0 t x) a0 a1 c).
   Qed.
 
-  Theorem tsitsiklis_lemma2_alpha_lim_ae (ha0 : forall t, ae mu (fun x => 0 ≤ alpha t x))
+  Theorem tsitsiklis_lemma2_alpha_lim_ae `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (mu : (X -> HProp) -> ennreal) `{IsMeasure0 : !IsMeasure mu} (W : nat -> nat -> X -> R)
+      (alpha beta w : nat -> X -> R) (h0 : forall t0 x, W 0%nat t0 x = 0)
+      (hrec : forall t0 t x, W (S t) t0 x = (1 - alpha (t + t0)%nat x) * W t t0 x
+                                          + beta (t + t0)%nat x * w (t + t0)%nat x)
+      (ha0 : forall t, ae mu (fun x => 0 ≤ alpha t x))
     (hal : ae mu (fun x => Un_cv (fun t => alpha t x) 0))
     (hc : forall t0, ae mu (fun x => Un_cv (fun n => W n t0 x) 0))
     : ae mu (fun x => forall eps, 0 < eps
@@ -180,5 +190,3 @@ Section AlmostSurely.
              a0 al c).
   Qed.
 End AlmostSurely.
-
-End Classical.

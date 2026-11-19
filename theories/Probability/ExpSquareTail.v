@@ -39,11 +39,6 @@ From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation Ma
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 
 (** [2 ≠ 0], the side condition [cfield_paths] leaves for halves. *)
@@ -52,7 +47,7 @@ Local Ltac two_nonzero := apply Rlt_neq; exact (Rplus_lt_0_compat _ _ Rlt_0_1 Rl
 (** * 1. The geometric sum *)
 
 (** [(1 - e^{-y}) Σ_{k<K} e^{-k y} = 1 - e^{-K y}]. *)
-Lemma exp_geometric (y : R) (K : nat)
+Lemma exp_geometric `{lem : ExcludedMiddle} `{ua : Univalence} (y : R) (K : nat)
   : (1 - exp (- y)) * sum_range (fun k => exp (- (INR k * y))) K = 1 - exp (- (INR K * y)).
 Proof.
   rewrite sum_range_mult_l.
@@ -67,7 +62,7 @@ Proof.
 Qed.
 
 (** [e^2 ≤ 16], from [e^{1/2} ≤ 2], which is [1 - 1/2 ≤ e^{-1/2}]. *)
-Lemma exp_two_le : exp 2 ≤ 16.
+Lemma exp_two_le `{lem : ExcludedMiddle} `{ua : Univalence} : exp 2 ≤ 16.
 Proof.
   assert (h2 : exp (/ 2) ≤ 2).
   { pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ (exp_pos (/ 2)))
@@ -88,7 +83,8 @@ Qed.
 (** The grid's geometric sum is at most [a/2]: for [d = 1/K] with
     [(a + 2) d ≤ 1/16],
     [(e^{a d} - 1) (1 - e^{-2}) ≤ (a/2) (1 - e^{-2d})]. *)
-Lemma grid_ratio (a d : R) (ha : 0 ≤ a) (hd : 0 < d) (hs : (a + 2) * d ≤ / 16)
+Lemma grid_ratio `{lem : ExcludedMiddle} `{ua : Univalence}
+    (a d : R) (ha : 0 ≤ a) (hd : 0 < d) (hs : (a + 2) * d ≤ / 16)
   : (exp (a * d) - 1) * (1 - exp (- 2)) ≤ a / 2 * (1 - exp (- (2 * d))).
 Proof.
   set (x := a * d). set (E := exp x). set (D := exp (- (2 * d))).
@@ -134,26 +130,27 @@ Qed.
 
 Section ExpTail.
 
-  Context {X : Type} `{IsSigmaAlgebra X}
-    (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}.
-
   (** * 2. The discrete layer cake *)
 
   (** [Σ_{k<K} (e^{a (k+1) d} - e^{a k d}) 1{Z ≥ k d}]. *)
-  Definition layer_sum (a d : R) (Z : X -> R) (K : nat) (x : X) : R
+  Definition layer_sum `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} (a d : R) (Z : X -> R) (K : nat) (x : X) : R
     := sum_range (fun k => (exp (a * (INR (S k) * d)) - exp (a * (INR k * d)))
                            * rind (ge_event Z (INR k * d)) x) K.
 
-  Example layer_sum_zero (a d : R) (Z : X -> R) (x : X) : layer_sum a d Z 0 x = 0
+  Example layer_sum_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} (a d : R) (Z : X -> R) (x : X) : layer_sum a d Z 0 x = 0
     := idpath.
 
-  Example layer_sum_one (a d : R) (Z : X -> R) (x : X)
+  Example layer_sum_one `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} (a d : R) (Z : X -> R) (x : X)
     : layer_sum a d Z 1 x
       = 0 + (exp (a * (INR 1 * d)) - exp (a * (INR 0 * d))) * rind (ge_event Z (INR 0 * d)) x
     := idpath.
 
   (** Pointwise, [e^{a min(Z, K d)} ≤ 1 + layer_sum], in two halves. *)
-  Lemma layer_grid (a d : R) (ha : 0 ≤ a) (hd : 0 ≤ d) (Z : X -> R) (K : nat) (x : X)
+  Lemma layer_grid `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} (a d : R) (ha : 0 ≤ a) (hd : 0 ≤ d) (Z : X -> R) (K : nat) (x : X)
     : (Z x ≤ INR K * d -> exp (a * Z x) ≤ 1 + layer_sum a d Z K x)
       * (INR K * d ≤ Z x -> exp (a * (INR K * d)) ≤ 1 + layer_sum a d Z K x).
   Proof.
@@ -192,7 +189,10 @@ Section ExpTail.
 
   (** For [Z] in [[0, 1]] with [P(Z ≥ u) ≤ e^{-(a + 2) u}] and [a ≥ 0]:
       [E e^{a Z} ≤ 1 + a/2]. *)
-  Theorem exp_tail_mgf (Z : X -> R) `{!IsMeasurableMap Z} (hZ : forall x, 0 ≤ Z x)
+  Theorem exp_tail_mgf `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (P : (X -> HProp) -> R)
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+      (Z : X -> R) `{!IsMeasurableMap Z} (hZ : forall x, 0 ≤ Z x)
     (hZ1 : forall x, Z x ≤ 1) (a : R) (ha : 0 ≤ a)
     (ht : forall u, 0 ≤ u -> P (ge_event Z u) ≤ exp (- ((a + 2) * u)))
     : expectation P (fun x => exp (a * Z x)) ≤ 1 + a / 2.
@@ -284,7 +284,10 @@ Section ExpTail.
   (** Exercise 31.1 of Shalev-Shwartz and Ben-David, for [Y] in
       [[0, 1]]: a tail [P(Y ≥ ε) ≤ e^{-2 m ε²}] gives
       [E e^{2 (m - 1) Y²} ≤ m]. *)
-  Theorem exp_square_tail (Y : X -> R) `{!IsMeasurableMap Y} (hY : forall x, 0 ≤ Y x)
+  Theorem exp_square_tail `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (P : (X -> HProp) -> R)
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+      (Y : X -> R) `{!IsMeasurableMap Y} (hY : forall x, 0 ≤ Y x)
     (hY1 : forall x, Y x ≤ 1) (m : nat) (hm : (1 < m)%nat)
     (ht : forall e, 0 ≤ e -> P (ge_event Y e) ≤ exp (- (2 * (INR m * (e * e)))))
     : expectation P (fun x => exp (2 * (INR m - 1) * (Y x * Y x))) ≤ INR m.
@@ -314,10 +317,8 @@ Section ExpTail.
       refine (Rle_trans _ _ _ hsub
                 (Rle_trans _ _ _ (ht _ (sqrt_pos u)) (Rle_rewrite_r _ (Rle_refl _)))).
       rewrite (sqrt_sqrt u hu). apply ap. unfold a. cring_paths. }
-    refine (Rle_trans _ _ _ (exp_tail_mgf Z hZ hZ1 a ha ht') (Rle_rewrite_l _ (Rle_refl _))).
+    refine (Rle_trans _ _ _ (exp_tail_mgf P Z hZ hZ1 a ha ht') (Rle_rewrite_l _ (Rle_refl _))).
     unfold a. cfield_paths. two_nonzero.
   Qed.
 
 End ExpTail.
-
-End Classical.

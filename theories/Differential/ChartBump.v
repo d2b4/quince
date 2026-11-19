@@ -40,21 +40,15 @@ From Quince.Differential Require Import Chart Atlas SmoothOn SmoothLocal SmoothB
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section ChartBump.
-
-  Context `{PropResizing} {M : Type} `{IsTopology M}
-    `{!IsHausdorff M} {n : nat} {I : Type}
-    (Uc : I -> M -> HProp) (phi : I -> M -> fvec (R := R) n) (psi : I -> fvec (R := R) n -> M)
-    (Vc : I -> fvec (R := R) n -> HProp) `{A : !IsSmoothAtlas Uc phi psi Vc}.
 
   (** * 1. The chart image of a compact set *)
 
-  Theorem chart_image_compact (i : I) (K : fvec (R := R) n -> HProp)
+  Theorem chart_image_compact `{lem : ExcludedMiddle} `{ua : Univalence}
+      {M : Type} {H0 : Open M} {n : nat} {I : Type} (Uc : I -> M -> HProp)
+      (phi : I -> M -> fvec (R := R) n) (psi : I -> fvec (R := R) n -> M)
+      (Vc : I -> fvec (R := R) n -> HProp) `{A : !IsSmoothAtlas Uc phi psi Vc}
+      (i : I) (K : fvec (R := R) n -> HProp)
     (cK : @IsCompact _ (open_fvec n) K) (sK : subset K (Vc i))
     : IsCompact (subset_image (psi i) K).
   Proof.
@@ -69,24 +63,37 @@ Section ChartBump.
   Qed.
 
   (** [ψᵢ(B̄(c, r))], for a ball inside [Vcᵢ]. *)
-  Definition chart_ball (i : I) (c : fvec (R := R) n) (r : R) : M -> HProp
+  Definition chart_ball `{ua : Univalence}
+      {M : Type} {n : nat} {I : Type} (psi : I -> fvec (R := R) n -> M)
+      (i : I) (c : fvec (R := R) n) (r : R) : M -> HProp
     := subset_image (psi i) (vec_closed_ball c r).
 
-  Example chart_ball_at (i : I) (c : fvec (R := R) n) (r : R) (z : M)
-    : chart_ball i c r z
+  Example chart_ball_at `{ua : Univalence}
+      {M : Type} {n : nat} {I : Type} (psi : I -> fvec (R := R) n -> M)
+      (i : I) (c : fvec (R := R) n) (r : R) (z : M)
+    : chart_ball psi i c r z
       = Build_HProp (merely {y : fvec (R := R) n & (vec_closed_ball c r y * (psi i y = z))%type})
     := idpath.
 
-  Lemma chart_ball_closed (i : I) (c : fvec (R := R) n) (r : R)
+  Lemma chart_ball_closed `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : !PropResizing} {M : Type} {H0 : Open M} `{H1 : !IsTopology M}
+      `{IsHausdorff0 : !IsHausdorff M} {n : nat} {I : Type} (Uc : I -> M -> HProp)
+      (phi : I -> M -> fvec (R := R) n) (psi : I -> fvec (R := R) n -> M)
+      (Vc : I -> fvec (R := R) n -> HProp) `{A : !IsSmoothAtlas Uc phi psi Vc}
+      (i : I) (c : fvec (R := R) n) (r : R)
     (sB : subset (vec_closed_ball c r) (Vc i))
-    : closed (chart_ball i c r).
+    : closed (chart_ball psi i c r).
   Proof.
-    exact (compact_closed_hausdorff _ (chart_image_compact i _ (vec_closed_ball_compact c r) sB)).
+    exact (compact_closed_hausdorff _ (chart_image_compact Uc phi psi Vc i _ (vec_closed_ball_compact c r) sB)).
   Qed.
 
-  Lemma chart_ball_sub (i : I) (c : fvec (R := R) n) (r : R)
+  Lemma chart_ball_sub `{lem : ExcludedMiddle} `{ua : Univalence}
+      {M : Type} {H0 : Open M} {n : nat} {I : Type} (Uc : I -> M -> HProp)
+      (phi : I -> M -> fvec (R := R) n) (psi : I -> fvec (R := R) n -> M)
+      (Vc : I -> fvec (R := R) n -> HProp) `{A : !IsSmoothAtlas Uc phi psi Vc}
+      (i : I) (c : fvec (R := R) n) (r : R)
     (sB : subset (vec_closed_ball c r) (Vc i))
-    : subset (chart_ball i c r) (Uc i).
+    : subset (chart_ball psi i c r) (Uc i).
   Proof.
     intros z hz. strip_truncations. destruct hz as [y [k p]]. destruct p.
     exact (chart_maps_from (IsChart := atlas_chart i) y (sB y k)).
@@ -94,26 +101,34 @@ Section ChartBump.
 
   (** * 2. The bump *)
 
-  Definition chart_bump (i : I) (c : fvec (R := R) n) (r : R) (z : M) : R
+  Definition chart_bump `{lem : ExcludedMiddle} `{ua : Univalence}
+      {M : Type} {n : nat} {I : Type} (Uc : I -> M -> HProp) (phi : I -> M -> fvec (R := R) n)
+      (i : I) (c : fvec (R := R) n) (r : R) (z : M) : R
     := match LEM (Uc i z) _ with
        | inl _ => ball_bump c r (phi i z)
        | inr _ => 0
        end.
 
-  Example chart_bump_off (i : I) (c : fvec (R := R) n) (r : R) (z : M) (nu : ~ Uc i z)
-    : chart_bump i c r z = 0.
+  Example chart_bump_off `{lem : ExcludedMiddle} `{ua : Univalence}
+      {M : Type} {n : nat} {I : Type} (Uc : I -> M -> HProp) (phi : I -> M -> fvec (R := R) n)
+      (i : I) (c : fvec (R := R) n) (r : R) (z : M) (nu : ~ Uc i z)
+    : chart_bump Uc phi i c r z = 0.
   Proof.
     unfold chart_bump. destruct (LEM (Uc i z) _) as [u | _]; [destruct (nu u) | reflexivity].
   Qed.
 
-  Lemma chart_bump_on (i : I) (c : fvec (R := R) n) (r : R) (z : M) (u : Uc i z)
-    : chart_bump i c r z = ball_bump c r (phi i z).
+  Lemma chart_bump_on `{lem : ExcludedMiddle} `{ua : Univalence}
+      {M : Type} {n : nat} {I : Type} (Uc : I -> M -> HProp) (phi : I -> M -> fvec (R := R) n)
+      (i : I) (c : fvec (R := R) n) (r : R) (z : M) (u : Uc i z)
+    : chart_bump Uc phi i c r z = ball_bump c r (phi i z).
   Proof.
     unfold chart_bump. destruct (LEM (Uc i z) _) as [_ | nu]; [reflexivity | destruct (nu u)].
   Qed.
 
-  Lemma chart_bump_nonneg (i : I) (c : fvec (R := R) n) (r : R) (z : M)
-    : 0 ≤ chart_bump i c r z.
+  Lemma chart_bump_nonneg `{lem : ExcludedMiddle} `{ua : Univalence}
+      {M : Type} {n : nat} {I : Type} (Uc : I -> M -> HProp) (phi : I -> M -> fvec (R := R) n)
+      (i : I) (c : fvec (R := R) n) (r : R) (z : M)
+    : 0 ≤ (chart_bump Uc phi) i c r z.
   Proof.
     unfold chart_bump. destruct (LEM (Uc i z) _);
       [exact (ball_bump_nonneg _ _ _) | exact (Rle_refl 0)].
@@ -121,9 +136,13 @@ Section ChartBump.
 
   (** Michor's [supp f_{α,x} ⊆ U_α], with [Ucᵢ] for [U ∩ U_α]: the bump
       is [0] off [ψᵢ(B̄)], a closed set inside [Ucᵢ]. *)
-  Lemma chart_bump_zero (i : I) (c : fvec (R := R) n) (r : R) (z : M)
-    (hz : ~ chart_ball i c r z)
-    : chart_bump i c r z = 0.
+  Lemma chart_bump_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+      {M : Type} {H0 : Open M} {n : nat} {I : Type} (Uc : I -> M -> HProp)
+      (phi : I -> M -> fvec (R := R) n) (psi : I -> fvec (R := R) n -> M)
+      (Vc : I -> fvec (R := R) n -> HProp) `{A : !IsSmoothAtlas Uc phi psi Vc}
+      (i : I) (c : fvec (R := R) n) (r : R) (z : M)
+    (hz : ~ (chart_ball psi) i c r z)
+    : chart_bump Uc phi i c r z = 0.
   Proof.
     unfold chart_bump. destruct (LEM (Uc i z) _) as [u | _]; [|reflexivity].
     apply ball_bump_zero.
@@ -132,10 +151,12 @@ Section ChartBump.
     destruct (hz (tr (phi i z; (h, chart_left (IsChart := atlas_chart i) z u)))).
   Qed.
 
-  Lemma chart_bump_pos (i : I) (p : M) (u : Uc i p) (r : R) (pr : 0 < r)
-    : 0 < chart_bump i (phi i p) r p.
+  Lemma chart_bump_pos `{lem : ExcludedMiddle} `{ua : Univalence}
+      {M : Type} {n : nat} {I : Type} (Uc : I -> M -> HProp) (phi : I -> M -> fvec (R := R) n)
+      (i : I) (p : M) (u : Uc i p) (r : R) (pr : 0 < r)
+    : 0 < (chart_bump Uc phi) i (phi i p) r p.
   Proof.
-    rewrite (chart_bump_on i _ r p u). apply ball_bump_pos.
+    rewrite (chart_bump_on Uc phi i _ r p u). apply ball_bump_pos.
     assert (e : phi i p - phi i p = 0).
     { apply path_forall; intro k. change (phi i p k + - phi i p k = 0). cring_paths. }
     rewrite e, dot_zero_l. exact (Rmult_lt_0_compat _ _ pr pr).
@@ -143,25 +164,28 @@ Section ChartBump.
 
   (** * 3. Smoothness *)
 
-  Theorem chart_bump_smooth (i : I) (c : fvec (R := R) n) (r : R)
+  Theorem chart_bump_smooth `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : !PropResizing} {M : Type} {H0 : Open M} `{H1 : !IsTopology M}
+      `{IsHausdorff0 : !IsHausdorff M} {n : nat} {I : Type} (Uc : I -> M -> HProp)
+      (phi : I -> M -> fvec (R := R) n) (psi : I -> fvec (R := R) n -> M)
+      (Vc : I -> fvec (R := R) n -> HProp) `{A : !IsSmoothAtlas Uc phi psi Vc}
+      (i : I) (c : fvec (R := R) n) (r : R)
     (sB : subset (vec_closed_ball c r) (Vc i))
-    : IsSmoothFunction psi Vc (chart_bump i c r).
+    : IsSmoothFunction psi Vc (chart_bump Uc phi i c r).
   Proof.
     intro j. apply issmoothon_local. intros y vy.
     destruct (LEM (Uc i (psi j y)) _) as [u | nu].
     - pose proof (chart_open_image (IsChart := atlas_chart j) _
                     (chart_open_dom (IsChart := atlas_chart i))) as oV.
       refine (tr (_; (oV, (vy, u), fun z hz => fst hz, _))).
-      refine (issmoothon_ext _ _ _ (fun z hz => (chart_bump_on i c r _ (snd hz))^)
+      refine (issmoothon_ext _ _ _ (fun z hz => (chart_bump_on Uc phi i c r _ (snd hz))^)
                 (issmoothon_compose _ oV _ isopenvec_full (fun z => phi i (psi j z))
                    (ball_bump c r) (fun _ _ => tt) (atlas_smooth j i) (ball_bump_smooth c r _))).
-    - pose proof (chart_open_image (IsChart := atlas_chart j) (complement (chart_ball i c r))
-                    (chart_ball_closed i c r sB)) as oV.
-      refine (tr (_; (oV, (vy, fun k => nu (chart_ball_sub i c r sB _ k)), fun z hz => fst hz, _))).
-      exact (issmoothon_ext _ _ _ (fun z hz => (chart_bump_zero i c r _ (snd hz))^)
+    - pose proof (chart_open_image (IsChart := atlas_chart j) (complement (chart_ball psi i c r))
+                    (chart_ball_closed Uc phi psi Vc i c r sB)) as oV.
+      refine (tr (_; (oV, (vy, fun k => nu (chart_ball_sub Uc phi psi Vc i c r sB _ k)), fun z hz => fst hz, _))).
+      exact (issmoothon_ext _ _ _ (fun z hz => (chart_bump_zero Uc phi psi Vc i c r _ (snd hz))^)
                (issmoothon_const _ oV 0)).
   Qed.
 
 End ChartBump.
-
-End Classical.

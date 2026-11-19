@@ -43,62 +43,70 @@ From Quince.Probability Require Import ProbabilityMeasure Independence
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 
 Section StrongLaw.
 
-  Context {X : Type} `{IsSigmaAlgebra X}
-    (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}
-    (f : nat -> X -> R) (hm : forall k, IsMeasurableMap (f k))
-    (hs : forall k, IsIntegrable (pmeasure P) (fun x => f k x * f k x))
-    (hind : forall i j, i <> j -> IndependentRV P (f i) (f j)).
-
   (** * 1. The tail events and the exceptional set *)
 
-  Definition tail_event (e : R) (k : nat) : X -> HProp
+  Definition tail_event `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Measurable X} (P : (X -> HProp) -> R) (f : nat -> X -> R)
+      (e : R) (k : nat) : X -> HProp
     := ge_event (fun x => Rabs (partial P f (S k * S k) x)) (INR (S k) * INR (S k) * e)
        ⊔ ge_event (gap P f (S k)) (INR (S k) * INR (S k) * e).
 
-  Example tail_event_at (e : R) (k : nat) (x : X)
-    : tail_event e k x
+  Example tail_event_at `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Measurable X} (P : (X -> HProp) -> R) (f : nat -> X -> R)
+      (e : R) (k : nat) (x : X)
+    : tail_event P f e k x
       = (ge_event (fun x => Rabs (partial P f (S k * S k) x)) (INR (S k) * INR (S k) * e)
          ⊔ ge_event (gap P f (S k)) (INR (S k) * INR (S k) * e)) x
     := idpath.
 
-  Lemma measurable_partial_abs (n : nat) : IsMeasurableMap (fun x => Rabs (partial P f n x)).
+  Lemma measurable_partial_abs `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (P : (X -> HProp) -> R)
+      (f : nat -> X -> R) (hm : forall k, IsMeasurableMap (f k))
+      (n : nat) : IsMeasurableMap (fun x => Rabs (partial P f n x)).
   Proof.
     pose proof (fun j => measurable_centered P f hm j) as hc.
     exact (@measurable_real_abs _ _ _ _ _ _ (measurable_sum_range (centered P f) hc n)).
   Qed.
 
-  Lemma measurable_gap (K : nat) : IsMeasurableMap (gap P f K).
+  Lemma measurable_gap `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (P : (X -> HProp) -> R)
+      (f : nat -> X -> R) (hm : forall k, IsMeasurableMap (f k))
+      (K : nat) : IsMeasurableMap (gap P f K).
   Proof.
     pose proof (fun j => measurable_centered P f hm j) as hc.
     exact (measurable_sum_range (fun i x => Rabs (centered P f (K * K + i) x))
              (fun i => @measurable_real_abs _ _ _ _ _ _ (hc _)) (S (K + K))).
   Qed.
 
-  Lemma measurable_tail_event (e : R) (k : nat) : is_measurable (tail_event e k).
+  Lemma measurable_tail_event `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (P : (X -> HProp) -> R)
+      (f : nat -> X -> R) (hm : forall k, IsMeasurableMap (f k))
+      (e : R) (k : nat) : is_measurable (tail_event P f e k).
   Proof.
     exact (measurable_join _ _
-             (@measurable_ge_event _ _ _ _ _ _ (measurable_partial_abs (S k * S k)) _)
-             (@measurable_ge_event _ _ _ _ _ _ (measurable_gap (S k)) _)).
+             (@measurable_ge_event _ _ _ _ _ _ (measurable_partial_abs P f hm (S k * S k)) _)
+             (@measurable_ge_event _ _ _ _ _ _ (measurable_gap P f hm (S k)) _)).
   Qed.
 
-  Lemma tail_event_bound (B : R) (hB : forall k, variance P (f k) ≤ B) (e : R) (pe : 0 < e)
+  Lemma tail_event_bound `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (P : (X -> HProp) -> R)
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (f : nat -> X -> R)
+      (hm : forall k, IsMeasurableMap (f k))
+      (hs : forall k, IsIntegrable (pmeasure P) (fun x => f k x * f k x))
+      (hind : forall i j, i <> j -> IndependentRV P (f i) (f j))
+      (B : R) (hB : forall k, variance P (f k) ≤ B) (e : R) (pe : 0 < e)
     (k : nat)
-    : P (tail_event e k) ≤ (1 + 3 * 3) * B / (e * e) * / (INR (S k) * INR (S k)).
+    : P (tail_event P f e k) ≤ (1 + 3 * 3) * B / (e * e) * / (INR (S k) * INR (S k)).
   Proof.
     refine (Rle_trans _ _ _
               (prob_join_le P _ _
-                 (@measurable_ge_event _ _ _ _ _ _ (measurable_partial_abs (S k * S k)) _)
-                 (@measurable_ge_event _ _ _ _ _ _ (measurable_gap (S k)) _)) _).
+                 (@measurable_ge_event _ _ _ _ _ _ (measurable_partial_abs P f hm (S k * S k)) _)
+                 (@measurable_ge_event _ _ _ _ _ _ (measurable_gap P f hm (S k)) _)) _).
     pose proof (square_tail_bound P f hm hs hind B hB k e pe) as a.
     pose proof (gap_tail_bound P f hm hs B hB k e pe) as b.
     assert (z : (1 + 3 * 3) * B / (e * e) * / (INR (S k) * INR (S k))
@@ -107,60 +115,78 @@ Section StrongLaw.
     rewrite z. exact (Rplus_le_compat _ _ _ _ a b).
   Qed.
 
-  Theorem tail_event_null (B : R) (hB : forall k, variance P (f k) ≤ B) (e : R) (pe : 0 < e)
-    : P (limsup_event (tail_event e)) = 0.
+  Theorem tail_event_null `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (P : (X -> HProp) -> R)
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (f : nat -> X -> R)
+      (hm : forall k, IsMeasurableMap (f k))
+      (hs : forall k, IsIntegrable (pmeasure P) (fun x => f k x * f k x))
+      (hind : forall i j, i <> j -> IndependentRV P (f i) (f j))
+      (B : R) (hB : forall k, variance P (f k) ≤ B) (e : R) (pe : 0 < e)
+    : P (limsup_event (tail_event P f e)) = 0.
   Proof.
     set (D := (1 + 3 * 3) * B / (e * e)).
     destruct inverse_squares_summable as [s hs'].
-    assert (hb : forall i, Rabs (P (tail_event e i)) ≤ D * / (INR (S i) * INR (S i))).
+    assert (hb : forall i, Rabs (P (tail_event P f e i)) ≤ D * / (INR (S i) * INR (S i))).
     { intro i. rewrite Rabs_pos_eq.
-      - exact (tail_event_bound B hB e pe i).
-      - apply measure_nonneg. exact (measurable_tail_event e i). }
+      - exact (tail_event_bound P f hm hs hind B hB e pe i).
+      - apply measure_nonneg. exact (measurable_tail_event P f hm e i). }
     destruct (sum_cv_compare _ _ hb (D * s) (infinite_sum_scal D _ _ hs')) as [l hl].
-    exact (borel_cantelli_1 P (tail_event e) (measurable_tail_event e) l hl).
+    exact (borel_cantelli_1 P (tail_event P f e) (measurable_tail_event P f hm e) l hl).
   Qed.
 
   (** The exceptional set: some [1/(j + 1)] is exceeded infinitely often. *)
-  Definition exceptional : X -> HProp
-    := sup (fun j => limsup_event (tail_event (/ INR (S j)))).
+  Definition exceptional `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Measurable X} (P : (X -> HProp) -> R) (f : nat -> X -> R) : X -> HProp
+    := sup (fun j => limsup_event (tail_event P f (/ INR (S j)))).
 
-  Example exceptional_at (x : X)
-    : exceptional x = sup (fun j => limsup_event (tail_event (/ INR (S j)))) x
+  Example exceptional_at `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Measurable X} (P : (X -> HProp) -> R) (f : nat -> X -> R) (x : X)
+    : exceptional P f x = sup (fun j => limsup_event (tail_event P f (/ INR (S j)))) x
     := idpath.
 
-  Lemma measurable_exceptional : is_measurable exceptional.
-  Proof. exact (measurable_sup _ (fun j => measurable_limsup _ (measurable_tail_event _))). Qed.
+  Lemma measurable_exceptional `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (P : (X -> HProp) -> R)
+      (f : nat -> X -> R) (hm : forall k, IsMeasurableMap (f k)) : is_measurable (exceptional P f).
+  Proof. exact (measurable_sup _ (fun j => measurable_limsup _ (measurable_tail_event P f hm _))). Qed.
 
-  Theorem exceptional_null (B : R) (hB : forall k, variance P (f k) ≤ B)
-    : P exceptional = 0.
+  Theorem exceptional_null `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (P : (X -> HProp) -> R)
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (f : nat -> X -> R)
+      (hm : forall k, IsMeasurableMap (f k))
+      (hs : forall k, IsIntegrable (pmeasure P) (fun x => f k x * f k x))
+      (hind : forall i j, i <> j -> IndependentRV P (f i) (f j))
+      (B : R) (hB : forall k, variance P (f k) ≤ B)
+    : P (exceptional P f) = 0.
   Proof.
-    set (g := fun j => P (limsup_event (tail_event (/ INR (S j))))).
+    set (g := fun j => P (limsup_event (tail_event P f (/ INR (S j))))).
     assert (z : forall j, g j = 0)
-      by (intro j; exact (tail_event_null B hB _ (Rinv_pos _ (INR_S_pos j)))).
+      by (intro j; exact (tail_event_null P f hm hs hind B hB _ (Rinv_pos _ (INR_S_pos j)))).
     assert (zs : forall n, sum_f_R0 g n = 0).
     { induction n as [| n IH].
       - change (0 + g 0%nat = 0). rewrite z. cring_paths.
       - change (sum_f_R0 g n + g (S n) = 0). rewrite IH, z. cring_paths. }
     apply Rle_antisym.
-    - exact (prob_sup_le P _ (fun j => measurable_limsup _ (measurable_tail_event _)) 0
+    - exact (prob_sup_le P _ (fun j => measurable_limsup _ (measurable_tail_event P f hm _)) 0
                (Un_cv_ext _ _ _ (fun n => (zs n)^) (Un_cv_const 0))).
-    - apply measure_nonneg. exact measurable_exceptional.
+    - apply measure_nonneg. exact (measurable_exceptional P f hm).
   Qed.
 
   (** Off [limsup (tail_event e)], both bounds hold from some square on. *)
-  Lemma eventually_below (e : R) (x : X) (hx : ~ limsup_event (tail_event e) x)
+  Lemma eventually_below `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Measurable X} (P : (X -> HProp) -> R) (f : nat -> X -> R)
+      (e : R) (x : X) (hx : ~ limsup_event (tail_event P f e) x)
     : merely {m : nat & forall K, (m <= K)%nat ->
         prod (Rabs (partial P f (S K * S K) x) < INR (S K) * INR (S K) * e)
              (gap P f (S K) x < INR (S K) * INR (S K) * e)}.
   Proof.
-    destruct (LEM (merely {m : nat & ~ sup (fun k => tail_event e (m + k)%nat) x}) _)
+    destruct (LEM (merely {m : nat & ~ sup (fun k => (tail_event P f) e (m + k)%nat) x}) _)
       as [w | nw].
     2:{ destruct hx. intro m.
-        destruct (LEM (sup (fun k => tail_event e (m + k)%nat) x) _) as [s | ns].
+        destruct (LEM (sup (fun k => (tail_event P f) e (m + k)%nat) x) _) as [s | ns].
         - exact s.
         - destruct (nw (tr (m; ns))). }
     strip_truncations. destruct w as [m hm']. apply tr. exists m. intros K hK.
-    assert (nt : ~ tail_event e K x).
+    assert (nt : ~ (tail_event P f) e K x).
     { intro t. apply hm'. rewrite <- (nat_add_sub_r_cancel hK) in t. exact (tr (K - m; t)). }
     split.
     - destruct (Rle_lt_dec (INR K.+1 * INR K.+1 * e) (Rabs (partial P f (K.+1 * K.+1) x)))
@@ -174,7 +200,9 @@ Section StrongLaw.
 
   (** * 2. The strong law *)
 
-  Theorem strong_law (B : R) (hB : forall k, variance P (f k) ≤ B) (x : X) (hx : ~ exceptional x)
+  Theorem strong_law `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Measurable X} (P : (X -> HProp) -> R) (f : nat -> X -> R)
+      (B : R) (hB : forall k, variance P (f k) ≤ B) (x : X) (hx : ~ (exceptional P f) x)
     : Un_cv (fun n => partial P f (S n) x * / INR (S n)) 0.
   Proof.
     intros eps peps.
@@ -182,10 +210,10 @@ Section StrongLaw.
     pose proof (archimedes_inv _ (Rmult_lt_0_compat _ _ peps (Rinv_pos _ two))) as w.
     strip_truncations. destruct w as [j hj].
     pose proof (Rinv_pos _ (INR_S_pos j)) as pe. set (e := / INR (S j)) in *.
-    assert (hx' : ~ limsup_event (tail_event e) x).
+    assert (hx' : ~ limsup_event (tail_event P f e) x).
     { intro l. apply hx.
-      exact (tr (exist (fun i => limsup_event (tail_event (/ INR (S i))) x) j l)). }
-    pose proof (eventually_below e x hx') as w. strip_truncations. destruct w as [m hm'].
+      exact (tr (exist (fun i => limsup_event (tail_event P f (/ INR (S i))) x) j l)). }
+    pose proof (eventually_below P f e x hx') as w. strip_truncations. destruct w as [m hm'].
     apply tr. exists (S m * S m)%nat. intros n hn.
     pose proof (average_below P f e pe x m hm' n hn) as a.
     unfold Dist.Rdist.
@@ -196,13 +224,17 @@ Section StrongLaw.
     rewrite ee. linarith.
   Qed.
 
-  Corollary strong_law_almost_surely (B : R) (hB : forall k, variance P (f k) ≤ B)
+  Corollary strong_law_almost_surely `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (P : (X -> HProp) -> R)
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (f : nat -> X -> R)
+      (hm : forall k, IsMeasurableMap (f k))
+      (hs : forall k, IsIntegrable (pmeasure P) (fun x => f k x * f k x))
+      (hind : forall i j, i <> j -> IndependentRV P (f i) (f j))
+      (B : R) (hB : forall k, variance P (f k) ≤ B)
     : ae (pmeasure P) (fun x => Un_cv (fun n => partial P f (S n) x * / INR (S n)) 0).
   Proof.
-    exact (ae_pmeasure_intro P _ exceptional measurable_exceptional (exceptional_null B hB)
-             (strong_law B hB)).
+    exact (ae_pmeasure_intro P _ (exceptional P f) (measurable_exceptional P f hm) (exceptional_null P f hm hs hind B hB)
+             (strong_law P f B hB)).
   Qed.
 
 End StrongLaw.
-
-End Classical.

@@ -38,11 +38,6 @@ From Quince.Analysis Require Import FrechetDerivative DirectionalDerivative VecC
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. C¹ diffeomorphisms between open sets *)
 
 Class IsC1DiffeoOn `{Funext} {n : nat} (U V : fvec (R := R) n -> HProp)
@@ -60,13 +55,13 @@ Class IsC1DiffeoOn `{Funext} {n : nat} (U V : fvec (R := R) n -> HProp)
 
 Section Diffeo.
 
-  Context {n : nat} (U V : fvec (R := R) n -> HProp)
-    (g h : fvec (R := R) n -> fvec n) (Dg Dh : fvec (R := R) n -> matrix (R := R) n n)
-    `{!IsC1DiffeoOn U V g h Dg Dh}.
-
   (** * 2. The Jacobian identity *)
 
-  Lemma det_jacobian_inverse (x : fvec n) (u : U x) : det (Dg x) * det (Dh (g x)) = 1.
+  Lemma det_jacobian_inverse `{lem : ExcludedMiddle} `{ua : Univalence}
+      {n : nat} (U V : fvec (R := R) n -> HProp) (g h : fvec (R := R) n -> fvec n)
+      (Dg Dh : fvec (R := R) n -> matrix (R := R) n n)
+      `{IsC1DiffeoOn0 : !IsC1DiffeoOn U V g h Dg Dh}
+      (x : fvec n) (u : U x) : det (Dg x) * det (Dh (g x)) = 1.
   Proof.
     pose proof (deriv_compose g h x _ _ (diffeo_deriv_g x u)
                   (diffeo_deriv_h (g x) (diffeo_maps_to x u))) as hc.
@@ -86,7 +81,7 @@ End Diffeo.
 
 (** * 3. Examples *)
 
-Definition isc1diffeoon_idmap `{Funext} (n : nat)
+Definition isc1diffeoon_idmap `{lem : ExcludedMiddle} `{ua : Univalence} `{Funext} (n : nat)
   : IsC1DiffeoOn (n := n) (fun _ => Build_HProp Unit) (fun _ => Build_HProp Unit) idmap idmap
       (fun _ => identity_matrix n) (fun _ => identity_matrix n).
 Proof.
@@ -100,8 +95,7 @@ Proof.
            (fun x _ i => continuous_at_vec_const _ x) (fun x _ i => continuous_at_vec_const _ x)).
 Qed.
 
-Example det_jacobian_idmap (n : nat) (x : fvec (R := R) n)
+Example det_jacobian_idmap `{lem : ExcludedMiddle} `{ua : Univalence}
+    (n : nat) (x : fvec (R := R) n)
   : det (identity_matrix (R := R) n) * det (identity_matrix n) = 1
   := det_jacobian_inverse _ _ idmap idmap _ _ (IsC1DiffeoOn0 := isc1diffeoon_idmap n) x tt.
-
-End Classical.

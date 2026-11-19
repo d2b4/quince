@@ -41,27 +41,25 @@ From Quince.Probability Require Import ProbabilityMeasure RandomVariable Indepen
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 
 (** * 1. The empirical distribution function *)
 
 (** The share of [f 0 x, …, f n x] in [B]. *)
-Definition sample_freq {X : Type} (B : R -> HProp) (f : nat -> X -> R)
+Definition sample_freq `{lem : ExcludedMiddle} `{ua : Univalence}
+    {X : Type} (B : R -> HProp) (f : nat -> X -> R)
   (n : nat) (x : X) : R
   := sum_range (fun k => rind B (f k x)) (S n) * / INR (S n).
 
 (** [Fₙ(t)], the share of the sample at most [t]. *)
-Definition ecdf {X : Type} (f : nat -> X -> R) (n : nat) (t : R) (x : X) : R
+Definition ecdf `{lem : ExcludedMiddle} `{ua : Univalence}
+    {X : Type} (f : nat -> X -> R) (n : nat) (t : R) (x : X) : R
   := sample_freq (ray_le t) f n x.
 
 (** [Fₙ(t-)], the share of the sample below [t]. *)
-Definition ecdf_left {X : Type} (f : nat -> X -> R) (n : nat) (t : R) (x : X)
+Definition ecdf_left `{lem : ExcludedMiddle} `{ua : Univalence}
+    {X : Type} (f : nat -> X -> R) (n : nat) (t : R) (x : X)
   : R
   := sample_freq (ray_lt t) f n x.
 
@@ -69,15 +67,14 @@ Definition ecdf_left {X : Type} (f : nat -> X -> R) (n : nat) (t : R) (x : X)
 
 Section Sample.
 
-  Context {X : Type} `{IsSigmaAlgebra X}
-    (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}
-    (f : nat -> X -> R) (hm : forall k, IsMeasurableMap (f k))
-    (hind : forall i j, i <> j -> IndependentRV P (f i) (f j))
-    (hlaw : forall k, law P (f k) = law P (f 0%nat)).
-
   (** Off a null event, the share of the sample in [B] converges to
       [P(f 0 ∈ B)]. *)
-  Theorem sample_freq_cv (B : R -> HProp) (mB : measurable_R B)
+  Theorem sample_freq_cv `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (P : (X -> HProp) -> R)
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (f : nat -> X -> R)
+      (hm : forall k, IsMeasurableMap (f k))
+      (hind : forall i j, i <> j -> IndependentRV P (f i) (f j))
+      (hlaw : forall k, law P (f k) = law P (f 0%nat)) (B : R -> HProp) (mB : measurable_R B)
     : ae (pmeasure P) (fun x => Un_cv (fun n => sample_freq B f n x) (law P (f 0%nat) B)).
   Proof.
     pose proof (measurable_rind B mB) as mg.
@@ -93,14 +90,24 @@ Section Sample.
   Qed.
 
   (** [Fₙ(t) → F(t)] almost surely. *)
-  Corollary ecdf_point (t : R)
+  Corollary ecdf_point `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (P : (X -> HProp) -> R)
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (f : nat -> X -> R)
+      (hm : forall k, IsMeasurableMap (f k))
+      (hind : forall i j, i <> j -> IndependentRV P (f i) (f j))
+      (hlaw : forall k, law P (f k) = law P (f 0%nat)) (t : R)
     : ae (pmeasure P) (fun x => Un_cv (fun n => ecdf f n t x) (distribution_function (law P (f 0%nat)) t)).
-  Proof. exact (sample_freq_cv (ray_le t) (borel_ray_le t)). Qed.
+  Proof. exact (sample_freq_cv P f hm hind hlaw (ray_le t) (borel_ray_le t)). Qed.
 
   (** [Fₙ(t-) → F(t-)] almost surely. *)
-  Corollary ecdf_left_point (t : R)
+  Corollary ecdf_left_point `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (P : (X -> HProp) -> R)
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (f : nat -> X -> R)
+      (hm : forall k, IsMeasurableMap (f k))
+      (hind : forall i j, i <> j -> IndependentRV P (f i) (f j))
+      (hlaw : forall k, law P (f k) = law P (f 0%nat)) (t : R)
     : ae (pmeasure P) (fun x => Un_cv (fun n => ecdf_left f n t x) (left_distribution (law P (f 0%nat)) t)).
-  Proof. exact (sample_freq_cv (ray_lt t) (borel_ray_lt t)). Qed.
+  Proof. exact (sample_freq_cv P f hm hind hlaw (ray_lt t) (borel_ray_lt t)). Qed.
 
 End Sample.
 
@@ -108,22 +115,23 @@ End Sample.
 
 Section Bounds.
 
-  Context {X : Type} (f : nat -> X -> R) (n : nat) (x : X).
-
-  Lemma sample_freq_mono (B C : R -> HProp) (h : forall y, B y -> C y)
+  Lemma sample_freq_mono `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} (f : nat -> X -> R) (n : nat) (x : X) (B C : R -> HProp) (h : forall y, B y -> C y)
     : sample_freq B f n x ≤ sample_freq C f n x.
   Proof.
     apply Rmult_le_compat_r; [exact (Rlt_le_incl _ _ (Rinv_pos _ (INR_S_pos n))) |].
     apply sum_range_le. intros k _. exact (rind_mono B C _ (h _)).
   Qed.
 
-  Lemma sample_freq_nonneg (B : R -> HProp) : 0 ≤ sample_freq B f n x.
+  Lemma sample_freq_nonneg `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} (f : nat -> X -> R) (n : nat) (x : X) (B : R -> HProp) : 0 ≤ sample_freq B f n x.
   Proof.
     apply Rmult_le_pos; [| exact (Rlt_le_incl _ _ (Rinv_pos _ (INR_S_pos n)))].
     apply sum_range_nonneg. intros k _. exact (rind_nonneg _ _).
   Qed.
 
-  Lemma sample_freq_le_one (B : R -> HProp) : sample_freq B f n x ≤ 1.
+  Lemma sample_freq_le_one `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} (f : nat -> X -> R) (n : nat) (x : X) (B : R -> HProp) : sample_freq B f n x ≤ 1.
   Proof.
     pose proof (sum_range_le (fun k => rind B (f k x)) (fun _ => 1) (S n)
                   (fun k _ => rind_le_one _ _)) as s.
@@ -133,25 +141,30 @@ Section Bounds.
     cfield_paths. exact (Rlt_neq _ (INR_S_pos n)).
   Qed.
 
-  Lemma ecdf_mono (s t : R) (p : s ≤ t) : ecdf f n s x ≤ ecdf f n t x.
-  Proof. exact (sample_freq_mono _ _ (fun y q => Rle_trans _ _ _ q p)). Qed.
+  Lemma ecdf_mono `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} (f : nat -> X -> R) (n : nat) (x : X)
+      (s t : R) (p : s ≤ t) : ecdf f n s x ≤ ecdf f n t x.
+  Proof. exact (sample_freq_mono f n x _ _ (fun y q => Rle_trans _ _ _ q p)). Qed.
 
-  Lemma ecdf_le_left (s t : R) (p : s < t) : ecdf f n s x ≤ ecdf_left f n t x.
-  Proof. exact (sample_freq_mono _ _ (fun y q => Rle_lt_trans _ _ _ q p)). Qed.
+  Lemma ecdf_le_left `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} (f : nat -> X -> R) (n : nat) (x : X)
+      (s t : R) (p : s < t) : ecdf f n s x ≤ ecdf_left f n t x.
+  Proof. exact (sample_freq_mono f n x _ _ (fun y q => Rle_lt_trans _ _ _ q p)). Qed.
 
 End Bounds.
 
 (** * 4. Examples *)
 
 (** One draw: the share is the indicator of the first. *)
-Example sample_freq_zero {X : Type} (B : R -> HProp) (f : nat -> X -> R) (x : X)
+Example sample_freq_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+    {X : Type} (B : R -> HProp) (f : nat -> X -> R) (x : X)
   : sample_freq B f 0 x = (0 + rind B (f 0%nat x)) * / INR 1 := idpath.
 
-Example ecdf_zero {X : Type} (f : nat -> X -> R) (t : R) (x : X)
+Example ecdf_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+    {X : Type} (f : nat -> X -> R) (t : R) (x : X)
   : ecdf f 0 t x = (0 + rind (fun y => Build_HProp (y ≤ t)) (f 0%nat x)) * / INR 1 := idpath.
 
-Example ecdf_left_zero {X : Type} (f : nat -> X -> R) (t : R) (x : X)
+Example ecdf_left_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+    {X : Type} (f : nat -> X -> R) (t : R) (x : X)
   : ecdf_left f 0 t x = (0 + rind (fun y => Build_HProp (y < t)) (f 0%nat x)) * / INR 1
   := idpath.
-
-End Classical.

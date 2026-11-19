@@ -44,35 +44,37 @@ From Quince.Differential Require Import CkOn CkOnCompose Chart Atlas SmoothBump 
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section TangentBasis.
-
-  Context `{PropResizing} {M : Type} `{IsTopology M}
-    `{!IsHausdorff M} {n : nat} {I : Type}
-    (Uc : I -> M -> HProp) (phi : I -> M -> fvec (R := R) n) (psi : I -> fvec (R := R) n -> M)
-    (Vc : I -> fvec (R := R) n -> HProp) `{A : !IsSmoothAtlas Uc phi psi Vc}.
 
   (** * 1. The combination of chart derivations *)
 
   (** [Σⱼ vⱼ ∂/∂uʲ|ₚ]. *)
-  Definition chart_vector (i : I) (p : M) (u : Uc i p) (v : fvec (R := R) n)
+  Definition chart_vector `{lem : ExcludedMiddle} `{ua : Univalence}
+      {M : Type} {H0 : Open M} {n : nat} {I : Type} (Uc : I -> M -> HProp)
+      (phi : I -> M -> fvec (R := R) n) (psi : I -> fvec (R := R) n -> M)
+      (Vc : I -> fvec (R := R) n -> HProp) `{A : !IsSmoothAtlas Uc phi psi Vc}
+      (i : I) (p : M) (u : Uc i p) (v : fvec (R := R) n)
     : tangent_space psi Vc p
     := tangent_combination psi Vc p n v (chart_derivation Uc phi psi Vc i p u).
 
-  Example chart_vector_at (i : I) (p : M) (u : Uc i p) (v : fvec (R := R) n)
+  Example chart_vector_at `{lem : ExcludedMiddle} `{ua : Univalence}
+      {M : Type} {H0 : Open M} {n : nat} {I : Type} (Uc : I -> M -> HProp)
+      (phi : I -> M -> fvec (R := R) n) (psi : I -> fvec (R := R) n -> M)
+      (Vc : I -> fvec (R := R) n -> HProp) `{A : !IsSmoothAtlas Uc phi psi Vc}
+      (i : I) (p : M) (u : Uc i p) (v : fvec (R := R) n)
     (f : smooth_function psi Vc)
-    : (chart_vector i p u v).1 f
+    : (chart_vector Uc phi psi Vc i p u v).1 f
       = sum_fin n (fun j => v j * chart_partial Uc phi psi Vc f i (phi i p)
                                     (chart_maps_to (IsChart := atlas_chart i) p u) j)
     := idpath.
 
-  Lemma chart_vector_plus (i : I) (p : M) (u : Uc i p) (v w : fvec (R := R) n)
-    : chart_vector i p u (v + w)
-      = tangent_plus psi Vc p (chart_vector i p u v) (chart_vector i p u w).
+  Lemma chart_vector_plus `{lem : ExcludedMiddle} `{ua : Univalence}
+      {M : Type} {H0 : Open M} {n : nat} {I : Type} (Uc : I -> M -> HProp)
+      (phi : I -> M -> fvec (R := R) n) (psi : I -> fvec (R := R) n -> M)
+      (Vc : I -> fvec (R := R) n -> HProp) `{A : !IsSmoothAtlas Uc phi psi Vc}
+      (i : I) (p : M) (u : Uc i p) (v w : fvec (R := R) n)
+    : chart_vector Uc phi psi Vc i p u (v + w)
+      = tangent_plus psi Vc p (chart_vector Uc phi psi Vc i p u v) (chart_vector Uc phi psi Vc i p u w).
   Proof.
     apply path_tangent_space; intro f. change (sum_fin n (fun j => (v j + w j)
       * (chart_derivation Uc phi psi Vc i p u j).1 f)
@@ -81,9 +83,13 @@ Section TangentBasis.
     rewrite <- sum_fin_plus. apply sum_fin_ext; intro j. cring_paths.
   Qed.
 
-  Lemma chart_vector_scale (i : I) (p : M) (u : Uc i p) (a : R) (v : fvec (R := R) n)
-    : chart_vector i p u (fun j => a * v j)
-      = tangent_scale psi Vc p a (chart_vector i p u v).
+  Lemma chart_vector_scale `{lem : ExcludedMiddle} `{ua : Univalence}
+      {M : Type} {H0 : Open M} {n : nat} {I : Type} (Uc : I -> M -> HProp)
+      (phi : I -> M -> fvec (R := R) n) (psi : I -> fvec (R := R) n -> M)
+      (Vc : I -> fvec (R := R) n -> HProp) `{A : !IsSmoothAtlas Uc phi psi Vc}
+      (i : I) (p : M) (u : Uc i p) (a : R) (v : fvec (R := R) n)
+    : chart_vector Uc phi psi Vc i p u (fun j => a * v j)
+      = tangent_scale psi Vc p a (chart_vector Uc phi psi Vc i p u v).
   Proof.
     apply path_tangent_space; intro f. change (sum_fin n (fun j => a * v j
       * (chart_derivation Uc phi psi Vc i p u j).1 f)
@@ -92,8 +98,12 @@ Section TangentBasis.
   Qed.
 
   (** The standard basis goes to the chart derivations. *)
-  Lemma chart_vector_fbasis (i : I) (p : M) (u : Uc i p) (k : Fin n)
-    : chart_vector i p u (fbasis n k) = chart_derivation Uc phi psi Vc i p u k.
+  Lemma chart_vector_fbasis `{lem : ExcludedMiddle} `{ua : Univalence}
+      {M : Type} {H0 : Open M} {n : nat} {I : Type} (Uc : I -> M -> HProp)
+      (phi : I -> M -> fvec (R := R) n) (psi : I -> fvec (R := R) n -> M)
+      (Vc : I -> fvec (R := R) n -> HProp) `{A : !IsSmoothAtlas Uc phi psi Vc}
+      (i : I) (p : M) (u : Uc i p) (k : Fin n)
+    : chart_vector Uc phi psi Vc i p u (fbasis n k) = chart_derivation Uc phi psi Vc i p u k.
   Proof.
     apply path_tangent_space; intro f.
     refine (_ @ dot_fbasis_r (fun j => (chart_derivation Uc phi psi Vc i p u j).1 f) k).
@@ -105,7 +115,12 @@ Section TangentBasis.
   (** * 2. The cut-off coordinates under the chart derivations *)
 
   (** [∂/∂uᵏ|ₚ Yⱼ = β(p) δⱼₖ]. *)
-  Lemma chart_coord_partial (i : I) (p : M) (u : Uc i p) (rho : R) (prho : 0 < rho)
+  Lemma chart_coord_partial `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : !PropResizing} {M : Type} {H0 : Open M} `{H1 : !IsTopology M}
+      `{IsHausdorff0 : !IsHausdorff M} {n : nat} {I : Type} (Uc : I -> M -> HProp)
+      (phi : I -> M -> fvec (R := R) n) (psi : I -> fvec (R := R) n -> M)
+      (Vc : I -> fvec (R := R) n -> HProp) `{A : !IsSmoothAtlas Uc phi psi Vc}
+      (i : I) (p : M) (u : Uc i p) (rho : R) (prho : 0 < rho)
     (sB : subset (vec_closed_ball (phi i p) rho) (Vc i)) (j k : Fin n)
     : (chart_derivation Uc phi psi Vc i p u k).1 (chart_coord Uc phi psi Vc i (phi i p) rho sB j)
       = ball_bump (phi i p) rho (phi i p) * fbasis n j k.
@@ -146,7 +161,12 @@ Section TangentBasis.
 
   (** The radius comes from the openness of [Vcᵢ], under a truncation that
       being an equivalence absorbs. *)
-  Theorem chart_vector_isequiv (i : I) (p : M) (u : Uc i p) : IsEquiv (chart_vector i p u).
+  Theorem chart_vector_isequiv `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : !PropResizing} {M : Type} {H0 : Open M} `{H1 : !IsTopology M}
+      `{IsHausdorff0 : !IsHausdorff M} {n : nat} {I : Type} (Uc : I -> M -> HProp)
+      (phi : I -> M -> fvec (R := R) n) (psi : I -> fvec (R := R) n -> M)
+      (Vc : I -> fvec (R := R) n -> HProp) `{A : !IsSmoothAtlas Uc phi psi Vc}
+      (i : I) (p : M) (u : Uc i p) : IsEquiv (chart_vector Uc phi psi Vc i p u).
   Proof.
     pose proof (open_ball_inside (Vc i) (atlas_open_cod Uc phi psi Vc i) (phi i p)
                   (chart_maps_to (IsChart := atlas_chart i) p u)) as hr.
@@ -164,7 +184,7 @@ Section TangentBasis.
       assert (e : phi i p - phi i p = 0)
         by (apply path_forall; intro k; change (phi i p k - phi i p k = 0); cring_paths).
       rewrite e, dot_zero_l. exact (Rmult_lt_0_compat _ _ prho prho). }
-    refine (isequiv_adjointify (chart_vector i p u)
+    refine (isequiv_adjointify (chart_vector Uc phi psi Vc i p u)
               (fun X j => X.1 (chart_coord Uc phi psi Vc i (phi i p) rho sB j) / B) _ _).
     - intro X. apply path_tangent_space; intro f.
       pose proof (derivation_chart_expand Uc phi psi Vc i p u r rho pr prho hrho sV X f) as e.
@@ -183,57 +203,85 @@ Section TangentBasis.
       rewrite (sum_fin_ext n _ (fun k => B * (v k * fbasis n j k))).
       + rewrite <- sum_fin_mult_l. change (B * dot v (fbasis n j) / B = v j).
         rewrite dot_fbasis_r. cfield_paths. repeat split; positivity.
-      + intro k. rewrite (chart_coord_partial i p u rho prho sB j k). change (ball_bump _ _ _) with B.
+      + intro k. rewrite (chart_coord_partial Uc phi psi Vc i p u rho prho sB j k). change (ball_bump _ _ _) with B.
         cring_paths.
   Qed.
 
   (** A chart at [p] gives the tangent space as [Rⁿ]. *)
-  Definition tangent_space_chart (i : I) (p : M) (u : Uc i p)
+  Definition tangent_space_chart `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : !PropResizing} {M : Type} {H0 : Open M} `{H1 : !IsTopology M}
+      `{IsHausdorff0 : !IsHausdorff M} {n : nat} {I : Type} (Uc : I -> M -> HProp)
+      (phi : I -> M -> fvec (R := R) n) (psi : I -> fvec (R := R) n -> M)
+      (Vc : I -> fvec (R := R) n -> HProp) `{A : !IsSmoothAtlas Uc phi psi Vc}
+      (i : I) (p : M) (u : Uc i p)
     : tangent_space psi Vc p <~> fvec (R := R) n
-    := equiv_inverse (Build_Equiv _ _ (chart_vector i p u) (chart_vector_isequiv i p u)).
+    := equiv_inverse (Build_Equiv _ _ (chart_vector Uc phi psi Vc i p u) (chart_vector_isequiv Uc phi psi Vc i p u)).
 
-  Example tangent_space_chart_inverse (i : I) (p : M) (u : Uc i p) (v : fvec (R := R) n)
-    : (tangent_space_chart i p u)^-1 v = chart_vector i p u v
+  Example tangent_space_chart_inverse `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : !PropResizing} {M : Type} {H0 : Open M} `{H1 : !IsTopology M}
+      `{IsHausdorff0 : !IsHausdorff M} {n : nat} {I : Type} (Uc : I -> M -> HProp)
+      (phi : I -> M -> fvec (R := R) n) (psi : I -> fvec (R := R) n -> M)
+      (Vc : I -> fvec (R := R) n -> HProp) `{A : !IsSmoothAtlas Uc phi psi Vc}
+      (i : I) (p : M) (u : Uc i p) (v : fvec (R := R) n)
+    : (tangent_space_chart Uc phi psi Vc i p u)^-1 v = (chart_vector Uc phi psi Vc) i p u v
     := idpath.
 
   (** The chart derivation [k] reads as the [k]-th standard basis vector. *)
-  Lemma tangent_space_chart_derivation (i : I) (p : M) (u : Uc i p) (k : Fin n)
-    : tangent_space_chart i p u (chart_derivation Uc phi psi Vc i p u k) = fbasis n k.
+  Lemma tangent_space_chart_derivation `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : !PropResizing} {M : Type} {H0 : Open M} `{H1 : !IsTopology M}
+      `{IsHausdorff0 : !IsHausdorff M} {n : nat} {I : Type} (Uc : I -> M -> HProp)
+      (phi : I -> M -> fvec (R := R) n) (psi : I -> fvec (R := R) n -> M)
+      (Vc : I -> fvec (R := R) n -> HProp) `{A : !IsSmoothAtlas Uc phi psi Vc}
+      (i : I) (p : M) (u : Uc i p) (k : Fin n)
+    : tangent_space_chart Uc phi psi Vc i p u (chart_derivation Uc phi psi Vc i p u k) = fbasis n k.
   Proof.
-    rewrite <- (chart_vector_fbasis i p u k).
-    exact (eissect (chart_vector i p u) (fbasis n k)).
+    rewrite <- (chart_vector_fbasis Uc phi psi Vc i p u k).
+    exact (eissect (chart_vector Uc phi psi Vc i p u) (fbasis n k)).
   Qed.
 
   (** Michor's [X = Σⱼ X(uʲ) ∂/∂uʲ|ₚ], the coefficients being [X]'s coordinates. *)
-  Lemma tangent_chart_expand (i : I) (p : M) (u : Uc i p) (X : tangent_space psi Vc p)
+  Lemma tangent_chart_expand `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : !PropResizing} {M : Type} {H0 : Open M} `{H1 : !IsTopology M}
+      `{IsHausdorff0 : !IsHausdorff M} {n : nat} {I : Type} (Uc : I -> M -> HProp)
+      (phi : I -> M -> fvec (R := R) n) (psi : I -> fvec (R := R) n -> M)
+      (Vc : I -> fvec (R := R) n -> HProp) `{A : !IsSmoothAtlas Uc phi psi Vc}
+      (i : I) (p : M) (u : Uc i p) (X : tangent_space psi Vc p)
     (f : smooth_function psi Vc)
-    : X.1 f = sum_fin n (fun j => tangent_space_chart i p u X j
+    : X.1 f = sum_fin n (fun j => (tangent_space_chart Uc phi psi Vc) i p u X j
                                   * (chart_derivation Uc phi psi Vc i p u j).1 f).
-  Proof. exact (ap (fun Y => Y.1 f) (eisretr (chart_vector i p u) X))^. Qed.
+  Proof. exact (ap (fun Y => Y.1 f) (eisretr (chart_vector Uc phi psi Vc i p u) X))^. Qed.
 
   (** The chart is linear, since its inverse is. *)
-  Lemma tangent_space_chart_plus (i : I) (p : M) (u : Uc i p) (X Y : tangent_space psi Vc p)
-    : tangent_space_chart i p u (tangent_plus psi Vc p X Y)
-      = tangent_space_chart i p u X + tangent_space_chart i p u Y.
+  Lemma tangent_space_chart_plus `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : !PropResizing} {M : Type} {H0 : Open M} `{H1 : !IsTopology M}
+      `{IsHausdorff0 : !IsHausdorff M} {n : nat} {I : Type} (Uc : I -> M -> HProp)
+      (phi : I -> M -> fvec (R := R) n) (psi : I -> fvec (R := R) n -> M)
+      (Vc : I -> fvec (R := R) n -> HProp) `{A : !IsSmoothAtlas Uc phi psi Vc}
+      (i : I) (p : M) (u : Uc i p) (X Y : tangent_space psi Vc p)
+    : tangent_space_chart Uc phi psi Vc i p u (tangent_plus psi Vc p X Y)
+      = (tangent_space_chart Uc phi psi Vc) i p u X + (tangent_space_chart Uc phi psi Vc) i p u Y.
   Proof.
-    apply (equiv_inj (chart_vector i p u)
-             (H := chart_vector_isequiv i p u)).
-    refine (eisretr (chart_vector i p u) _ @ _ @ (chart_vector_plus i p u _ _)^).
-    exact (ap011 (tangent_plus psi Vc p) (eisretr (chart_vector i p u) X)
-             (eisretr (chart_vector i p u) Y))^.
+    apply (equiv_inj (chart_vector Uc phi psi Vc i p u)
+             (H := chart_vector_isequiv Uc phi psi Vc i p u)).
+    refine (eisretr (chart_vector Uc phi psi Vc i p u) _ @ _ @ (chart_vector_plus Uc phi psi Vc i p u _ _)^).
+    exact (ap011 (tangent_plus psi Vc p) (eisretr (chart_vector Uc phi psi Vc i p u) X)
+             (eisretr (chart_vector Uc phi psi Vc i p u) Y))^.
   Qed.
 
-  Lemma tangent_space_chart_scale (i : I) (p : M) (u : Uc i p) (a : R)
+  Lemma tangent_space_chart_scale `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : !PropResizing} {M : Type} {H0 : Open M} `{H1 : !IsTopology M}
+      `{IsHausdorff0 : !IsHausdorff M} {n : nat} {I : Type} (Uc : I -> M -> HProp)
+      (phi : I -> M -> fvec (R := R) n) (psi : I -> fvec (R := R) n -> M)
+      (Vc : I -> fvec (R := R) n -> HProp) `{A : !IsSmoothAtlas Uc phi psi Vc}
+      (i : I) (p : M) (u : Uc i p) (a : R)
     (X : tangent_space psi Vc p)
-    : tangent_space_chart i p u (tangent_scale psi Vc p a X)
-      = (fun j => a * tangent_space_chart i p u X j).
+    : tangent_space_chart Uc phi psi Vc i p u (tangent_scale psi Vc p a X)
+      = (fun j => a * (tangent_space_chart Uc phi psi Vc) i p u X j).
   Proof.
-    apply (equiv_inj (chart_vector i p u)
-             (H := chart_vector_isequiv i p u)).
-    refine (eisretr (chart_vector i p u) _ @ _ @ (chart_vector_scale i p u _ _)^).
-    exact (ap (tangent_scale psi Vc p a) (eisretr (chart_vector i p u) X))^.
+    apply (equiv_inj (chart_vector Uc phi psi Vc i p u)
+             (H := chart_vector_isequiv Uc phi psi Vc i p u)).
+    refine (eisretr (chart_vector Uc phi psi Vc i p u) _ @ _ @ (chart_vector_scale Uc phi psi Vc i p u _ _)^).
+    exact (ap (tangent_scale psi Vc p a) (eisretr (chart_vector Uc phi psi Vc i p u) X))^.
   Qed.
 
 End TangentBasis.
-
-End Classical.

@@ -34,30 +34,26 @@ From Quince.Topology Require Import Space Metric RealMetric RealContinuous DistS
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance open_R.
 
 Section RealSpace.
 
-  Context {X : Type} `{IsTopology X}.
-
   (** * 1. Continuity from strict level sets *)
 
-  Definition open_level_lt (g : X -> R) (cg : IsContinuous g) (a : R)
+  Definition open_level_lt `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Open X} (g : X -> R) (cg : IsContinuous g) (a : R)
     : is_open (fun x => Build_HProp (g x < a))
     := cg _ (open_R_lt a).
 
-  Definition open_level_gt (g : X -> R) (cg : IsContinuous g) (a : R)
+  Definition open_level_gt `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Open X} (g : X -> R) (cg : IsContinuous g) (a : R)
     : is_open (fun x => Build_HProp (a < g x))
     := cg _ (open_R_gt a).
 
   (** An open of [R] is a union of intervals [(c - e, c + e)], so its preimage is a union of
       meets of the two level sets. *)
-  Lemma continuous_of_level_sets (g : X -> R)
+  Lemma continuous_of_level_sets `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Open X} `{H0 : !IsTopology X} (g : X -> R)
     (hlt : forall a, is_open (fun x => Build_HProp (g x < a)))
     (hgt : forall a, is_open (fun x => Build_HProp (a < g x)))
     : IsContinuous g.
@@ -77,7 +73,9 @@ Section RealSpace.
 
   (** * 2. Sums, negatives, multiples *)
 
-  Lemma continuous_space_plus (f g : X -> R) (cf : IsContinuous f) (cg : IsContinuous g)
+  Lemma continuous_space_plus `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Open X} `{H0 : !IsTopology X}
+      (f g : X -> R) (cf : IsContinuous f) (cg : IsContinuous g)
     : IsContinuous (fun x => f x + g x).
   Proof.
     apply continuous_of_level_sets; intros a.
@@ -93,25 +91,30 @@ Section RealSpace.
       + intros x l. cbn in l. refine (tr (f x - (f x + g x - a) / 2; _)). cbn. split; linarith.
   Qed.
 
-  Lemma continuous_space_opp (f : X -> R) (cf : IsContinuous f)
+  Lemma continuous_space_opp `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Open X} (f : X -> R) (cf : IsContinuous f)
     : IsContinuous (fun x => - f x).
   Proof.
     pose proof (continuous_real_opp Rdist idmap continuous_idmap) as c.
     exact (continuous_compose f (fun t => - t)).
   Qed.
 
-  Lemma continuous_space_minus (f g : X -> R) (cf : IsContinuous f) (cg : IsContinuous g)
+  Lemma continuous_space_minus `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Open X} `{H0 : !IsTopology X}
+      (f g : X -> R) (cf : IsContinuous f) (cg : IsContinuous g)
     : IsContinuous (fun x => f x - g x).
   Proof. exact (continuous_space_plus f _ cf (continuous_space_opp g cg)). Qed.
 
-  Lemma continuous_space_scal (c : R) (f : X -> R) (cf : IsContinuous f)
+  Lemma continuous_space_scal `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Open X} (c : R) (f : X -> R) (cf : IsContinuous f)
     : IsContinuous (fun x => c * f x).
   Proof.
     pose proof (continuous_real_scal Rdist c idmap continuous_idmap) as cc.
     exact (continuous_compose f (fun t => c * t)).
   Qed.
 
-  Lemma continuous_space_const (c : R) : IsContinuous (fun _ : X => c).
+  Lemma continuous_space_const `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Open X} `{H0 : !IsTopology X} (c : R) : IsContinuous (fun _ : X => c).
   Proof. exact (continuous_const c). Qed.
 
   (** * 3. Uniform limits *)
@@ -119,7 +122,8 @@ Section RealSpace.
   (** Badzioch's Proposition 11.6, with one [n] for each [e]: if [f n] is within [e] of [f]
       everywhere, [{f n < a - e}] lies in [{f < a}]. The bound is resized so that the
       index of the union is a small type. *)
-  Lemma continuous_uniform_lim (fn : nat -> X -> R)
+  Lemma continuous_uniform_lim `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Open X} `{H0 : !IsTopology X} (fn : nat -> X -> R)
     (cf : forall n, IsContinuous (fn n)) (f : X -> R)
     (h : forall e, 0 < e -> merely {n : nat & forall x, Rabs (fn n x - f x) < e})
     : IsContinuous f.
@@ -151,8 +155,6 @@ Section RealSpace.
 End RealSpace.
 
 (** On [R] itself, a level set of the identity is a ray. *)
-Example open_level_lt_R (a : R)
+Example open_level_lt_R `{lem : ExcludedMiddle} `{ua : Univalence} (a : R)
   : is_open (fun y : R => Build_HProp (y < a))
   := open_level_lt idmap continuous_idmap a.
-
-End Classical.

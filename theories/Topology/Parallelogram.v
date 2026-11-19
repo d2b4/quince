@@ -37,20 +37,17 @@ Ltac inner_expand ip :=
   rewrite ?(inner_plus_l ip), ?(inner_plus_r ip), ?(inner_neg_l ip), ?(inner_neg_r ip),
     ?(inner_scalar_l ip), ?(inner_scalar_r ip).
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Midpoints *)
 
 Section Midpoint.
 
-  Context {V : Type} `{Plus V, Zero V, Neg V, Scalar R V} `{!IsLeftModule R V}.
+  Definition midpoint `{lem : ExcludedMiddle} `{ua : Univalence}
+      {V : Type} `{H : Plus V} `{H2 : Scalar R V}
+      (y z : V) : V := scalar (1 / 2) y + scalar (1 / 2) z.
 
-  Definition midpoint (y z : V) : V := scalar (1 / 2) y + scalar (1 / 2) z.
-
-  Lemma convex_midpoint (C : V -> HProp) (cC : IsConvex R C) (y z : V) (hy : C y) (hz : C z)
+  Lemma convex_midpoint `{lem : ExcludedMiddle} `{ua : Univalence}
+      {V : Type} `{H : Plus V} `{H2 : Scalar R V}
+      (C : V -> HProp) (cC : IsConvex R C) (y z : V) (hy : C y) (hz : C z)
     : C (midpoint y z).
   Proof.
     pose proof (cC y z (1 / 2) hy hz (Rlt_le_incl _ _ (Rhalf_pos 1 Rlt_0_1))
@@ -66,7 +63,7 @@ End Midpoint.
 (** [midpoint_identity] over its six inner products, with [h] for
     [1 / 2]: a ring identity once [2 * h = 1], proved without
     [cfield_paths], which does not finish on the expanded goal. *)
-Local Lemma midpoint_identity_scalars (h a b c d e f : R) (hh : 2 * h = 1)
+Local Lemma midpoint_identity_scalars `{ua : Univalence} (h a b c d e f : R) (hh : 2 * h = 1)
   : d - e + (- e - - f)
     + 2 * 2 * (a - (h * b + h * c)
                + (- (h * b + h * c)
@@ -81,18 +78,21 @@ Qed.
 
 Section Parallelogram.
 
-  Context {V : Type} `{Plus V, Zero V, Neg V, Scalar R V} (ip : V -> V -> R)
-    `{!IsInnerProduct V ip}.
-
-  Lemma inner_minus_self (u v : V)
+  Lemma inner_minus_self `{lem : ExcludedMiddle} `{ua : Univalence}
+      {V : Type} `{H : Plus V} `{H0 : Zero V} `{H1 : Neg V} `{H2 : Scalar R V} (ip : V -> V -> R)
+      `{IsInnerProduct0 : !IsInnerProduct V ip} (u v : V)
     : ip (u - v) (u - v) = ip u u - 2 * ip u v + ip v v.
   Proof. inner_expand ip. rewrite (inner_sym ip v u). cring_paths. Qed.
 
-  Theorem parallelogram (u v : V)
+  Theorem parallelogram `{lem : ExcludedMiddle} `{ua : Univalence}
+      {V : Type} `{H : Plus V} `{H0 : Zero V} `{H1 : Neg V} `{H2 : Scalar R V} (ip : V -> V -> R)
+      `{IsInnerProduct0 : !IsInnerProduct V ip} (u v : V)
     : ip (u + v) (u + v) + ip (u - v) (u - v) = 2 * ip u u + 2 * ip v v.
   Proof. inner_expand ip. rewrite (inner_sym ip v u). cring_paths. Qed.
 
-  Lemma midpoint_identity (x y z : V)
+  Lemma midpoint_identity `{lem : ExcludedMiddle} `{ua : Univalence}
+      {V : Type} `{H : Plus V} `{H0 : Zero V} `{H1 : Neg V} `{H2 : Scalar R V} (ip : V -> V -> R)
+      `{IsInnerProduct0 : !IsInnerProduct V ip} (x y z : V)
     : ip (y - z) (y - z) + 2 * 2 * ip (x - midpoint y z) (x - midpoint y z)
       = 2 * ip (x - y) (x - y) + 2 * ip (x - z) (x - z).
   Proof.
@@ -109,10 +109,8 @@ End Parallelogram.
     On the reals as a module over themselves, the midpoint of [0] and
     [2] is [1]. *)
 
-Example midpoint_R : midpoint (V := R) 0 2 = 1.
+Example midpoint_R `{lem : ExcludedMiddle} `{ua : Univalence} : midpoint (V := R) 0 2 = 1.
 Proof.
   unfold midpoint. change (1 / 2 * 0 + 1 / 2 * 2 = (1 : R)).
   cfield_paths. exact (Rlt_neq _ Rlt_0_2).
 Qed.
-
-End Classical.

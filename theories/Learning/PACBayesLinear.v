@@ -41,11 +41,6 @@ From Quince.Learning Require Import FiniteAgnostic.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 
 (** The side conditions [cfield_paths] leaves: numerals and the named
@@ -62,32 +57,34 @@ Definition IsPmf (N : nat) (p : nat -> R) : Type
   := (forall i, (i < N)%nat -> 0 ≤ p i) * (sum_range p N = 1).
 
 (** The point mass on the one hypothesis of a class of one. *)
-Example ispmf_one : IsPmf 1 (fun _ => 1).
+Example ispmf_one `{ua : Univalence} : IsPmf 1 (fun _ => 1).
 Proof.
   refine (fun i _ => Rlt_le_incl _ _ Rlt_0_1, _). change (0 + 1 = 1). cring_paths.
 Qed.
 
 Section PACBayes.
 
-  Context {X Z : Type} `{IsSigmaAlgebra X}
-    `{IsSigmaAlgebra Z} (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}
-    (z : nat -> X -> Z) (mz : forall k, IsMeasurableMap (z k))
-    (hi : IndependentSeq P z) (hl : IdenticalLaws P z)
-    (loss : nat -> Z -> R) (mloss : forall i, IsMeasurableMap (loss i))
-    (hloss : forall i w, (0 ≤ loss i w) * (loss i w ≤ 1)).
-
   (** The gap [L_D(h_i) - L_S(h_i)] on the first [m] points. *)
-  Definition risk_gap (i m : nat) (x : X) : R := risk P z loss i - emp_risk z loss i m x.
+  Definition risk_gap `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X Z : Type} {H : Measurable X} (P : (X -> HProp) -> R) (z : nat -> X -> Z)
+      (loss : nat -> Z -> R) (i m : nat) (x : X) : R := risk P z loss i - emp_risk z loss i m x.
 
-  Example risk_gap_at (i m : nat) (x : X)
-    : risk_gap i m x = risk P z loss i - emp_sum z loss i m x / INR m
+  Example risk_gap_at `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X Z : Type} {H : Measurable X} (P : (X -> HProp) -> R) (z : nat -> X -> Z)
+      (loss : nat -> Z -> R) (i m : nat) (x : X)
+    : risk_gap P z loss i m x = risk P z loss i - emp_sum z loss i m x / INR m
     := idpath.
 
   (** * 2. The moment generating function of the gap *)
 
   (** [m (L_D(h_i) - L_S(h_i))] is minus Hoeffding's centred sum. *)
-  Lemma scaled_gap (i m : nat) (hm : (0 < m)%nat) (x : X)
-    : INR m * risk_gap i m x = - centred_sum P (fun k x => loss i (z k x)) m x.
+  Lemma scaled_gap `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X Z : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} {H1 : Measurable Z}
+      `{H2 : !IsSigmaAlgebra Z} (P : (X -> HProp) -> R)
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (z : nat -> X -> Z)
+      (mz : forall k, IsMeasurableMap (z k)) (hl : IdenticalLaws P z) (loss : nat -> Z -> R)
+      (mloss : forall i, IsMeasurableMap (loss i)) (i m : nat) (hm : (0 < m)%nat) (x : X)
+    : INR m * (risk_gap P z loss) i m x = - centred_sum P (fun k x => loss i (z k x)) m x.
   Proof.
     rewrite (centred_sum_loss P z mz hl loss mloss). unfold risk_gap, emp_risk.
     cfield_paths. exact (Rlt_neq _ (INR_pos m hm)).
@@ -95,8 +92,14 @@ Section PACBayes.
 
   (** Hoeffding's lemma: [m (L_D(h_i) - L_S(h_i))] is sub-Gaussian with
       proxy [m / 4], so [E e^{λ m Δ_i} ≤ e^{λ² m / 8}]. *)
-  Lemma gap_subgaussian (i m : nat) (hm : (0 < m)%nat)
-    : SubGaussian P (fun x => INR m * risk_gap i m x) (INR m / 4).
+  Lemma gap_subgaussian `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X Z : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} {H1 : Measurable Z}
+      `{H2 : !IsSigmaAlgebra Z} (P : (X -> HProp) -> R)
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (z : nat -> X -> Z)
+      (mz : forall k, IsMeasurableMap (z k)) (hi : IndependentSeq P z) (hl : IdenticalLaws P z)
+      (loss : nat -> Z -> R) (mloss : forall i, IsMeasurableMap (loss i))
+      (hloss : forall i w, (0 ≤ loss i w) * (loss i w ≤ 1)) (i m : nat) (hm : (0 < m)%nat)
+    : SubGaussian P (fun x => INR m * (risk_gap P z loss) i m x) (INR m / 4).
   Proof.
     pose (F := fun k x => loss i (z k x)).
     assert (mF : forall k, IsMeasurableMap (F k)).
@@ -112,7 +115,7 @@ Section PACBayes.
                   (fun k x => hloss i (z k x)) m) as hs.
     pose proof (subgaussian_opp P _ _ hs) as ho. rewrite w in ho.
     refine (transport (fun f => SubGaussian P f _)
-              (path_forall _ _ (fun x => (scaled_gap i m hm x)^)) _).
+              (path_forall _ _ (fun x => (scaled_gap P z mz hl loss mloss i m hm x)^)) _).
     exact ho.
   Qed.
 
@@ -121,7 +124,13 @@ Section PACBayes.
   (** For a prior [q > 0] on [N] hypotheses, [λ > 0] and [δ > 0]: outside
       a measurable set of probability at most [δ], every posterior [p]
       has [Σ p_i L_D(h_i) ≤ Σ p_i L_S(h_i) + (D(p‖q) + ln (1/δ))/(λ m) + λ/8]. *)
-  Theorem pac_bayes_linear (N m : nat) (hm : (0 < m)%nat)
+  Theorem pac_bayes_linear `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X Z : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} {H1 : Measurable Z}
+      `{H2 : !IsSigmaAlgebra Z} (P : (X -> HProp) -> R)
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (z : nat -> X -> Z)
+      (mz : forall k, IsMeasurableMap (z k)) (hi : IndependentSeq P z) (hl : IdenticalLaws P z)
+      (loss : nat -> Z -> R) (mloss : forall i, IsMeasurableMap (loss i))
+      (hloss : forall i w, (0 ≤ loss i w) * (loss i w ≤ 1)) (N m : nat) (hm : (0 < m)%nat)
     (q : nat -> R) (hq : forall i, (i < N)%nat -> 0 < q i) (sq : sum_range q N = 1)
     (lam : R) (hlam : 0 < lam) (delta : R) (hd : 0 < delta)
     : {B : X -> HProp & prod (is_measurable B) (prod (P B ≤ delta)
@@ -132,21 +141,21 @@ Section PACBayes.
   Proof.
     set (M := INR m). assert (hM : 0 < M) by exact (INR_pos m hm).
     set (c := exp (lam * lam * (M / 4) / 2)).
-    pose (G := fun i x => lam * (M * risk_gap i m x)).
+    pose (G := fun i x => lam * (M * (risk_gap P z loss) i m x)).
     (* [W = Σ_i q_i e^{λ m Δ_i}], with [E W ≤ e^{λ² m / 8}]. *)
     pose (W := fun x => sum_range (fun i => q i * exp (G i x)) N).
     assert (intT : forall i, IsIntegrable (pmeasure P) (fun x => q i * exp (G i x))).
-    { intros i. pose proof (fst (gap_subgaussian i m hm lam)).
+    { intros i. pose proof (fst (gap_subgaussian P z mz hi hl loss mloss hloss i m hm lam)).
       exact (integrable_scal (pmeasure P) (q i) (fun x => exp (G i x))). }
     assert (intW : IsIntegrable (pmeasure P) W) by exact (integrable_sum_range P _ intT N).
     assert (hEW : expectation P W ≤ c).
     { unfold W. rewrite (expectation_sum_range P _ intT N).
       refine (Rle_trans _ (sum_range (fun i => q i * c) N) _ (sum_range_le _ _ _ _) _).
-      - intros i hj. pose proof (fst (gap_subgaussian i m hm lam)).
+      - intros i hj. pose proof (fst (gap_subgaussian P z mz hi hl loss mloss hloss i m hm lam)).
         assert (mE : IsMeasurableMap (fun x => exp (G i x))) by (unfold G; exact _).
         rewrite (expectation_scal P (q i) (fun x => exp (G i x))).
         exact (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ (hq i hj))
-                 (snd (gap_subgaussian i m hm lam))).
+                 (snd (gap_subgaussian P z mz hi hl loss mloss hloss i m hm lam))).
       - rewrite <- sum_range_mult_r, sq. refine (Rle_rewrite_l (x := c) _ (Rle_refl _)).
         cring_paths. }
     assert (hW0 : forall x, 0 ≤ W x).
@@ -198,5 +207,3 @@ Section PACBayes.
   Qed.
 
 End PACBayes.
-
-End Classical.

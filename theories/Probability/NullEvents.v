@@ -28,12 +28,8 @@ From Quince.Probability Require Import ProbabilityMeasure BorelCantelli UnionBou
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
-Lemma summable_bounded (p : nat -> R) (hp : forall k, 0 ≤ p k) (B : R)
+Lemma summable_bounded `{lem : ExcludedMiddle} `{ua : Univalence}
+    (p : nat -> R) (hp : forall k, 0 ≤ p k) (B : R)
   (hB : forall N, sum_range p N ≤ B)
   : {l : R & infinite_sum p l}.
 Proof.
@@ -46,10 +42,10 @@ Qed.
 
 Section NullEvents.
 
-  Context {X : Type} `{IsSigmaAlgebra X}
-    (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}.
-
-  Lemma limsup_null_bounded (U : nat -> X -> HProp) (mU : forall k, is_measurable (U k))
+  Lemma limsup_null_bounded `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (P : (X -> HProp) -> R)
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+      (U : nat -> X -> HProp) (mU : forall k, is_measurable (U k))
     (B : R) (hB : forall N, sum_range (fun k => P (U k)) N ≤ B)
     : P (limsup_event U) = 0.
   Proof.
@@ -58,7 +54,10 @@ Section NullEvents.
     exact (borel_cantelli_1 P U mU l hl).
   Qed.
 
-  Lemma null_join (U V : X -> HProp) (mU : is_measurable U) (mV : is_measurable V)
+  Lemma null_join `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (P : (X -> HProp) -> R)
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+      (U V : X -> HProp) (mU : is_measurable U) (mV : is_measurable V)
     (pU : P U = 0) (pV : P V = 0)
     : P (U ⊔ V) = 0.
   Proof.
@@ -71,7 +70,10 @@ Section NullEvents.
     cring_paths.
   Qed.
 
-  Lemma null_sup (U : nat -> X -> HProp) (mU : forall n, is_measurable (U n))
+  Lemma null_sup `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (P : (X -> HProp) -> R)
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+      (U : nat -> X -> HProp) (mU : forall n, is_measurable (U n))
     (pU : forall n, P (U n) = 0)
     : P (sup U) = 0.
   Proof.
@@ -84,7 +86,8 @@ Section NullEvents.
     - apply measure_nonneg. exact (measurable_sup _ mU).
   Qed.
 
-  Lemma eventually_not (U : nat -> X -> HProp) (x : X) (hx : ~ limsup_event U x)
+  Lemma eventually_not `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} (U : nat -> X -> HProp) (x : X) (hx : ~ limsup_event U x)
     : merely {m : nat & forall k, (m <= k)%nat -> ~ U k x}.
   Proof.
     destruct (LEM (merely {m : nat & ~ sup (fun k => U (m + k)%nat) x}) _) as [w | nw].
@@ -101,20 +104,25 @@ Section NullEvents.
   (** A property holding off an event of probability zero holds almost
       everywhere for [pmeasure P]; the null event of such a statement
       has probability zero. *)
-  Definition ae_pmeasure_intro (Q : X -> Type) (N : X -> HProp) (mN : is_measurable N)
+  Definition ae_pmeasure_intro `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Measurable X} (P : (X -> HProp) -> R)
+      (Q : X -> Type) (N : X -> HProp) (mN : is_measurable N)
     (pN : P N = 0) (h : forall x, ~ N x -> Q x)
     : ae (pmeasure P) Q
     := Build_ae (pmeasure P) N mN (ap of_real pN @ of_real_zero) h.
 
-  Example ae_pmeasure_intro_null (Q : X -> Type) (N : X -> HProp) (mN : is_measurable N)
+  Example ae_pmeasure_intro_null `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Measurable X} (P : (X -> HProp) -> R)
+      (Q : X -> Type) (N : X -> HProp) (mN : is_measurable N)
     (pN : P N = 0) (h : forall x, ~ N x -> Q x)
-    : ae_null (ae_pmeasure_intro Q N mN pN h) = N := idpath.
+    : ae_null (ae_pmeasure_intro P Q N mN pN h) = N := idpath.
 
-  Lemma ae_pmeasure_null (Q : X -> Type) (a : ae (pmeasure P) Q) : P (ae_null a) = 0.
+  Lemma ae_pmeasure_null `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Measurable X} (P : (X -> HProp) -> R)
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+      (Q : X -> Type) (a : ae (pmeasure P) Q) : P (ae_null a) = 0.
   Proof.
     exact (of_real_eq_zero _ (probability_nonneg P _ (ae_measurable a)) (ae_zero a)).
   Qed.
 
 End NullEvents.
-
-End Classical.

@@ -29,11 +29,6 @@ From Quince.Probability Require Import FiniteSelection ProbabilityMeasure Indepe
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** The events [U 0, ..., U n], intersected, and the product of [p 0, ..., p n]. *)
 Fixpoint inter_upto {X : Type} (U : nat -> X -> HProp) (n : nat) : X -> HProp
   := match n with O => U 0%nat | S n' => inter_upto U n' ⊓ U (S n') end.
@@ -48,12 +43,11 @@ Example prod_upto_two (p : nat -> R) : prod_upto p 2 = p 0%nat * p 1%nat * p 2%n
 
 Section Complements.
 
-  Context {X : Type} `{IsSigmaAlgebra X}
-    (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}.
-
   (** * 1. Shifted sequences *)
 
-  Theorem mutual_shift (U : nat -> X -> HProp) (h : MutuallyIndependent P U) (m : nat)
+  Theorem mutual_shift `{ua : Univalence}
+      {X : Type} (P : (X -> HProp) -> R)
+      (U : nat -> X -> HProp) (h : MutuallyIndependent P U) (m : nat)
     : MutuallyIndependent P (fun k => U (m + k)%nat).
   Proof.
     intros s N.
@@ -92,12 +86,16 @@ Section Complements.
 
   (** * 2. Complements *)
 
-  Lemma mutual_congr (U V : nat -> X -> HProp) (e : forall k, U k = V k)
+  Lemma mutual_congr `{ua : Univalence}
+      {X : Type} (P : (X -> HProp) -> R) (U V : nat -> X -> HProp) (e : forall k, U k = V k)
     (h : MutuallyIndependent P U)
     : MutuallyIndependent P V.
   Proof. exact (transport (MutuallyIndependent P) (path_forall _ _ e) h). Qed.
 
-  Theorem mutual_update_compl (U : nat -> X -> HProp) (mU : forall k, is_measurable (U k))
+  Theorem mutual_update_compl `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (P : (X -> HProp) -> R)
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+      (U : nat -> X -> HProp) (mU : forall k, is_measurable (U k))
     (h : MutuallyIndependent P U) (k : nat)
     : MutuallyIndependent P (update U k (complement (U k))).
   Proof.
@@ -133,7 +131,10 @@ Section Complements.
       cring_paths.
   Qed.
 
-  Theorem mutual_compl (U : nat -> X -> HProp) (mU : forall k, is_measurable (U k))
+  Theorem mutual_compl `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (P : (X -> HProp) -> R)
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+      (U : nat -> X -> HProp) (mU : forall k, is_measurable (U k))
     (h : MutuallyIndependent P U)
     : MutuallyIndependent P (fun k => complement (U k)).
   Proof.
@@ -144,9 +145,9 @@ Section Complements.
       destruct (dec (j < M)%nat); [exact (measurable_compl _ (mU j)) | exact (mU j)]. }
     assert (hC : forall M, MutuallyIndependent P (C M)).
     { intro M. induction M as [| M IH].
-      - refine (mutual_congr U _ (fun j => _) h). unfold C.
+      - refine (mutual_congr P U _ (fun j => _) h). unfold C.
         destruct (dec (j < 0)%nat) as [l | _]; [destruct (not_lt_zero_r _ l) | reflexivity].
-      - refine (mutual_congr _ _ (fun j => _) (mutual_update_compl (C M) (mC M) IH M)).
+      - refine (mutual_congr P _ _ (fun j => _) (mutual_update_compl P (C M) (mC M) IH M)).
         destruct (dec (j = M)) as [p | ne].
         + destruct p^. rewrite update_same. unfold C.
           destruct (dec (M < M)%nat) as [l | _]; [destruct (lt_irrefl _ l) |].
@@ -168,7 +169,9 @@ Section Complements.
 
   (** * 3. Blocks *)
 
-  Theorem mutual_upto (U : nat -> X -> HProp) (h : MutuallyIndependent P U) (n : nat)
+  Theorem mutual_upto `{ua : Univalence}
+      {X : Type} (P : (X -> HProp) -> R)
+      (U : nat -> X -> HProp) (h : MutuallyIndependent P U) (n : nat)
     : P (inter_upto U n) = prod_upto (fun k => P (U k)) n.
   Proof.
     assert (ei : forall n', inter_upto U n' = sel_inter U (fun _ => true) (S n')).
@@ -183,16 +186,17 @@ Section Complements.
     rewrite ei, ep. exact (h _ _).
   Qed.
 
-  Corollary block_compl (U : nat -> X -> HProp) (mU : forall k, is_measurable (U k))
+  Corollary block_compl `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (P : (X -> HProp) -> R)
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+      (U : nat -> X -> HProp) (mU : forall k, is_measurable (U k))
     (h : MutuallyIndependent P U) (m n : nat)
     : P (inter_upto (fun k => complement (U (m + k)%nat)) n)
       = prod_upto (fun k => 1 - P (U (m + k)%nat)) n.
   Proof.
-    refine (mutual_upto _ (mutual_shift _ (mutual_compl U mU h) m) n @ _).
+    refine (mutual_upto P _ (mutual_shift P _ (mutual_compl P U mU h) m) n @ _).
     exact (ap (fun q => prod_upto q n)
               (path_forall _ _ (fun k => prob_compl P _ (mU (m + k)%nat)))).
   Qed.
 
 End Complements.
-
-End Classical.

@@ -40,11 +40,6 @@ From Quince.Statistics Require Import Affinity WaldLocal WaldSample.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 
@@ -52,26 +47,29 @@ Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 Section LikelihoodRatio.
 
-  Context {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
-    (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu}
-    {Th : Type} (p : Th -> X -> R) (th0 : Th) (hpos : forall th x, 0 < p th x)
-    `{hint : forall th, IsIntegrable mu (p th)} (htot : forall th, integral mu (p th) = 1)
-    {Om : Type} `{Measurable Om} `{!IsSigmaAlgebra Om}
-    (P : (Om -> HProp) -> R) `{!IsProbabilityMeasure P}
-    (Y : nat -> Om -> X) `{hY : forall k, IsMeasurableMap (Y k)}
-    (hind : PairwiseIndependentObs P Y)
-    (hident : forall k, pushforward (Y k) P = pushforward (Y O) P)
-    (hlaw : epushforward (Y O) (pmeasure P) = with_density mu (p th0)).
-
   (** The sum of the log ratios over the first [n + 1] observations. *)
-  Definition llr_sum (th : Th) (n : nat) (w : Om) : R
+  Definition llr_sum `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {Th : Type} (p : Th -> X -> R) (th0 : Th) {Om : Type} (Y : nat -> Om -> X)
+      (th : Th) (n : nat) (w : Om) : R
     := sum_range (fun k => llr p th0 th (Y k w)) (S n).
 
-  Example llr_sum_zero (th : Th) (w : Om)
-    : llr_sum th 0 w = 0 + llr p th0 th (Y O w) := idpath.
+  Example llr_sum_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {Th : Type} (p : Th -> X -> R) (th0 : Th) {Om : Type} (Y : nat -> Om -> X)
+      (th : Th) (w : Om)
+    : llr_sum p th0 Y th 0 w = 0 + llr p th0 th (Y O w) := idpath.
 
-  Theorem lik_ratio_cv (th : Th) (hne : ~ ae mu (fun x => p th x = p th0 x))
-    : ae (pmeasure P) (fun w => Un_cv (fun n => exp (llr_sum th n w)) 0).
+  Theorem lik_ratio_cv `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (mu : (X -> HProp) -> ennreal) `{IsMeasure0 : !IsMeasure mu} {Th : Type} (p : Th -> X -> R)
+      (th0 : Th) (hpos : forall th x, 0 < p th x) `{hint : forall th, IsIntegrable mu (p th)}
+      (htot : forall th, integral mu (p th) = 1) {Om : Type} `{H0 : Measurable Om}
+      `{IsSigmaAlgebra1 : !IsSigmaAlgebra Om} (P : (Om -> HProp) -> R)
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (Y : nat -> Om -> X)
+      `{hY : forall k, IsMeasurableMap (Y k)} (hind : PairwiseIndependentObs P Y)
+      (hident : forall k, pushforward (Y k) P = pushforward (Y O) P)
+      (hlaw : epushforward (Y O) (pmeasure P) = with_density mu (p th0))
+      (th : Th) (hne : ~ ae mu (fun x => p th x = p th0 x))
+    : ae (pmeasure P) (fun w => Un_cv (fun n => exp (llr_sum p th0 Y th n w)) 0).
   Proof.
     destruct (truncated_gibbs_gap mu (p th) (p th0) (hpos th) (hpos th0) (htot th) (htot th0) hne)
       as [c [hc neg]].
@@ -111,7 +109,7 @@ Section LikelihoodRatio.
     assert (mh : m + h = - h) by (pose proof (Rhalf_sum (- m)); unfold h; linarith).
     assert (e4 : (m + h) * INR (S n) = - (h * INR (S n))) by (rewrite mh; cring_paths).
     rewrite e4 in u2.
-    assert (ls : llr_sum th n w ≤ s).
+    assert (ls : llr_sum p th0 Y th n w ≤ s).
     { unfold llr_sum, s. apply sum_range_le. intros i _. exact (Rmax_r _ _). }
     (* And [h (n + 1) ≥ h M2 > 1 / ε]. *)
     pose proof (INR_le _ _ (leq_trans (leq_add_l M2 M1) (leq_succ_r hn))) as iM.
@@ -120,12 +118,10 @@ Section LikelihoodRatio.
     assert (e3 : h * (/ eps / h) = / eps).
     { transitivity ((h * / h) * / eps); [cring_paths |]. rewrite (Rinv_l _ hn0). cring_paths. }
     rewrite e3 in k2.
-    assert (key : / eps < - llr_sum th n w) by linarith.
+    assert (key : / eps < - (llr_sum p th0 Y) th n w) by linarith.
     pose proof (exp_opp_small _ _ pe key) as k. rewrite Ropp_involutive in k.
-    unfold Rdist. pose proof (exp_pos (llr_sum th n w)).
-    rewrite (Rabs_pos_eq (exp (llr_sum th n w) - 0)) by linarith. linarith.
+    unfold Rdist. pose proof (exp_pos (llr_sum p th0 Y th n w)).
+    rewrite (Rabs_pos_eq (exp (llr_sum p th0 Y th n w) - 0)) by linarith. linarith.
   Qed.
 
 End LikelihoodRatio.
-
-End Classical.

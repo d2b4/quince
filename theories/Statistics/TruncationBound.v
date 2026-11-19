@@ -53,21 +53,16 @@ From Quince.Statistics Require Import CharacteristicFunction CharFnContinuity Ch
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 
 Section Truncation.
 
-  Context (Q : (R -> HProp) -> R) `{!IsProbabilityMeasure Q}.
-
   (** * 1. The truncation bound *)
 
-  Lemma truncation_approx (u I M : R) (n : nat) (hu : 0 < u) (M0 : 0 ≤ M)
+  Lemma truncation_approx `{lem : ExcludedMiddle} `{ua : Univalence}
+      (Q : (R -> HProp) -> R) `{IsProbabilityMeasure0 : !IsProbabilityMeasure Q}
+      (u I M : R) (n : nat) (hu : 0 < u) (M0 : 0 ≤ M)
     (hI : is_integral (fun t => 1 - Re (char_fn Q t)) (- u) u I)
     : u * Q (level_gt (fun x : R => Rabs x) (2 / u))
       ≤ I + 4 * u * (2 * u / INR (S n) * M + 2 * Q (level_gt (fun x : R => Rabs x) M)).
@@ -158,7 +153,9 @@ Section Truncation.
     rewrite q. linarith.
   Qed.
 
-  Theorem truncation_bound (u I : R) (hu : 0 < u)
+  Theorem truncation_bound `{lem : ExcludedMiddle} `{ua : Univalence}
+      (Q : (R -> HProp) -> R) `{IsProbabilityMeasure0 : !IsProbabilityMeasure Q}
+      (u I : R) (hu : 0 < u)
     (hI : is_integral (fun t => 1 - Re (char_fn Q t)) (- u) u I)
     : Q (level_gt (fun x : R => Rabs x) (2 / u)) ≤ / u * I.
   Proof.
@@ -171,7 +168,7 @@ Section Truncation.
       (* [Q (|x| > M) < d] and [2u M / (n + 1) < d]. *)
       refine (Trunc_rec _ (tail_small Q d d0)). intros [M [M0 tM]].
       refine (Trunc_rec _ (archimedes (2 * u * M / d))). intros [n hn].
-      pose proof (truncation_approx u I M n hu M0 hI) as t.
+      pose proof (truncation_approx Q u I M n hu M0 hI) as t.
       pose proof (INR_S_pos n) as N0. set (N := INR (S n)) in *.
       set (p := 2 * u / N * M) in *.
       assert (hN : 2 * u * M / d < N)
@@ -196,5 +193,3 @@ Section Truncation.
   Qed.
 
 End Truncation.
-
-End Classical.

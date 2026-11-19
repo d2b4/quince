@@ -409,6 +409,20 @@ to compile under it (the commonest errors: "Unbound and ungeneralizable
 variable" in a generalized binder, "The reference ... was not found",
 and a missing `HasTrChoice 0 nat` instance), and those with inner
 `Let`s, `Fixpoint`s, `Notation`s, instances or nested sections.
+Step (34), 2026-11-19: the same in 58 more files (`Probability/` 18,
+`Differential/` 14, `Statistics/` 9, `Learning/` 7, `Topology/` 5, `MDP/` 4,
+`Analysis/` 1), an anonymous generalized section binder now moved with
+each variable it generates named as `About` named it
+(`` {H : Measurable X} `{H0 : !IsSigmaAlgebra X} ``; pitfall in
+`universes-diagnosis.md`), 439 uses inside the sections applied. Of 441
+declarations, 370 bind both hypotheses, 31 only `Univalence`, 5 only
+`ExcludedMiddle` and 35 neither; 336 bind section variables; `About`
+before and after agrees on every one up to universes (284 have fewer).
+Left: 764 files; of the 175 this step rewrote, 81 failed to compile, 6
+compiled with `About`'s generated names changed, and 30 (29 of `Measure/`,
+`Probability/Independence`) compiled but, with fewer universes, broke
+`Fourier/PlancherelL2` and `Probability/QuotientDensity` downstream; all
+117 were restored.
 Owner request, 2026-11-18 (docs/process/decisions.md, "split the
 reals' structure"): finish the switch first, then split `Reals/Dedekind`
 into a constructive layer (ring, strict order, apartness, Archimedean

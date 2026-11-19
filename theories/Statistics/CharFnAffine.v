@@ -32,23 +32,18 @@ From Quince.Statistics Require Import CharacteristicFunction.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 
 Section Affine.
 
-  Context {X : Type} `{IsSigmaAlgebra X}
-    (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P} (f : X -> R) `{!IsMeasurableMap f}.
-
   (** * 1. Scaling *)
 
   (** [φ_{a f}(t) = φ_f(t a)]. *)
-  Theorem char_fn_scale (a t : R)
+  Theorem char_fn_scale `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (P : (X -> HProp) -> R)
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (f : X -> R)
+      `{IsMeasurableMap0 : !IsMeasurableMap f} (a t : R)
     : char_fn (law P (fun x => a * f x)) t = char_fn (law P f) (t * a).
   Proof.
     assert (e : forall x, t * (a * f x) = t * a * f x) by (intro x; cring_paths).
@@ -67,12 +62,17 @@ Section Affine.
   (** * 2. Shifting *)
 
   (** [e^{itb}] as an element of [C]. *)
-  Definition phase (u : R) : C := Build_C (cos u) (sin u).
+  Definition phase `{lem : ExcludedMiddle} `{ua : Univalence}
+      (u : R) : C := Build_C (cos u) (sin u).
 
-  Example phase_at (u : R) : phase u = Build_C (cos u) (sin u) := idpath.
+  Example phase_at `{lem : ExcludedMiddle} `{ua : Univalence}
+      (u : R) : phase u = Build_C (cos u) (sin u) := idpath.
 
   (** [φ_{b + f}(t) = e^{itb} φ_f(t)]. *)
-  Theorem char_fn_shift (b t : R)
+  Theorem char_fn_shift `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (P : (X -> HProp) -> R)
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (f : X -> R)
+      `{IsMeasurableMap0 : !IsMeasurableMap f} (b t : R)
     : char_fn (law P (fun x => b + f x)) t = phase (t * b) * char_fn (law P f) t.
   Proof.
     pose proof (measurable_cos_scale t) as mc. pose proof (measurable_sin_scale t) as ms.
@@ -111,7 +111,5 @@ End Affine.
 (** * 3. Examples *)
 
 (** [e^{i0} = 1]. *)
-Example phase_0 : phase 0 = 1.
+Example phase_0 `{lem : ExcludedMiddle} `{ua : Univalence} : phase 0 = 1.
 Proof. unfold phase. apply path_C; cbn [Re Im one C_one]; [exact cos_0 | exact sin_0]. Qed.
-
-End Classical.

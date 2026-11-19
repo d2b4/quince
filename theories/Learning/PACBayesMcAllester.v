@@ -44,11 +44,6 @@ From Quince.Learning Require Import FiniteAgnostic PACBayesLinear.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 
 (** The side conditions [cfield_paths] leaves: numerals and the named
@@ -62,7 +57,8 @@ Local Ltac nonzero :=
 
 (** [(Σ_i p_i y_i)² ≤ Σ_i p_i y_i²] for a mass function [p], from
     [0 ≤ Σ_i p_i (y_i - μ)²] with [μ = Σ_i p_i y_i]. *)
-Lemma jensen_pmf (N : nat) (p y : nat -> R) (hp : IsPmf N p)
+Lemma jensen_pmf `{lem : ExcludedMiddle} `{ua : Univalence}
+    (N : nat) (p y : nat -> R) (hp : IsPmf N p)
   : sum_range (fun i => p i * y i) N * sum_range (fun i => p i * y i) N
     ≤ sum_range (fun i => p i * (y i * y i)) N.
 Proof.
@@ -80,23 +76,24 @@ Qed.
 
 Section McAllester.
 
-  Context {X Z : Type} `{IsSigmaAlgebra X}
-    `{IsSigmaAlgebra Z} (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}
-    (z : nat -> X -> Z) (mz : forall k, IsMeasurableMap (z k))
-    (hi : IndependentSeq P z) (hl : IdenticalLaws P z)
-    (loss : nat -> Z -> R) (mloss : forall i, IsMeasurableMap (loss i))
-    (hloss : forall i w, (0 ≤ loss i w) * (loss i w ≤ 1)).
-
   (** * 2. The positive part of the gap *)
 
   (** [Δ₊(i) = max(0, L_D(h_i) - L_S(h_i))] on the first [m] points. *)
-  Definition gap_pos (i m : nat) (x : X) : R := Rmax 0 (risk_gap P z loss i m x).
+  Definition gap_pos `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X Z : Type} {H : Measurable X} (P : (X -> HProp) -> R) (z : nat -> X -> Z)
+      (loss : nat -> Z -> R) (i m : nat) (x : X) : R := Rmax 0 (risk_gap P z loss i m x).
 
-  Example gap_pos_at (i m : nat) (x : X)
-    : gap_pos i m x = Rmax 0 (risk P z loss i - emp_risk z loss i m x)
+  Example gap_pos_at `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X Z : Type} {H : Measurable X} (P : (X -> HProp) -> R) (z : nat -> X -> Z)
+      (loss : nat -> Z -> R) (i m : nat) (x : X)
+    : gap_pos P z loss i m x = Rmax 0 (risk P z loss i - emp_risk z loss i m x)
     := idpath.
 
-  Lemma measurable_risk_gap (i m : nat) : IsMeasurableMap (risk_gap P z loss i m).
+  Lemma measurable_risk_gap `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X Z : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} {H1 : Measurable Z}
+      (P : (X -> HProp) -> R) (z : nat -> X -> Z) (mz : forall k, IsMeasurableMap (z k))
+      (loss : nat -> Z -> R) (mloss : forall i, IsMeasurableMap (loss i))
+      (i m : nat) : IsMeasurableMap (risk_gap P z loss i m).
   Proof.
     unfold risk_gap, emp_risk, emp_sum.
     assert (mF : forall k, IsMeasurableMap (fun x => loss i (z k x))).
@@ -106,7 +103,13 @@ Section McAllester.
 
   (** [0 ≤ Δ₊ ≤ 1]: the risk is at most [1] and the empirical risk is
       at least [0]. *)
-  Lemma gap_pos_bounds (i m : nat) (hm : (0 < m)%nat) (x : X) : (0 ≤ gap_pos i m x) * (gap_pos i m x ≤ 1).
+  Lemma gap_pos_bounds `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X Z : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} {H1 : Measurable Z}
+      (P : (X -> HProp) -> R) `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (z : nat -> X -> Z)
+      (mz : forall k, IsMeasurableMap (z k)) (loss : nat -> Z -> R)
+      (mloss : forall i, IsMeasurableMap (loss i))
+      (hloss : forall i w, (0 ≤ loss i w) * (loss i w ≤ 1))
+      (i m : nat) (hm : (0 < m)%nat) (x : X) : (0 ≤ (gap_pos P z loss) i m x) * (gap_pos P z loss i m x ≤ 1).
   Proof.
     split; [exact (Rmax_l _ _) |]. apply Rmax_lub; [exact (Rlt_le_incl _ _ Rlt_0_1) |].
     assert (hr : risk P z loss i ≤ 1).
@@ -126,11 +129,18 @@ Section McAllester.
   Qed.
 
   (** Hoeffding's one-sided tail for [Δ₊]: [P(Δ₊ ≥ ε) ≤ e^{-2 m ε²}]. *)
-  Lemma gap_pos_tail (i m : nat) (hm : (0 < m)%nat) (e : R) (he : 0 ≤ e)
-    : P (ge_event (gap_pos i m) e) ≤ exp (- (2 * (INR m * (e * e)))).
+  Lemma gap_pos_tail `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X Z : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} {H1 : Measurable Z}
+      `{H2 : !IsSigmaAlgebra Z} (P : (X -> HProp) -> R)
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (z : nat -> X -> Z)
+      (mz : forall k, IsMeasurableMap (z k)) (hi : IndependentSeq P z) (hl : IdenticalLaws P z)
+      (loss : nat -> Z -> R) (mloss : forall i, IsMeasurableMap (loss i))
+      (hloss : forall i w, (0 ≤ loss i w) * (loss i w ≤ 1))
+      (i m : nat) (hm : (0 < m)%nat) (e : R) (he : 0 ≤ e)
+    : P (ge_event (gap_pos P z loss i m) e) ≤ exp (- (2 * (INR m * (e * e)))).
   Proof.
-    pose proof (measurable_risk_gap i m).
-    assert (mG : IsMeasurableMap (gap_pos i m)) by (unfold gap_pos; exact _).
+    pose proof (measurable_risk_gap P z mz loss mloss i m).
+    assert (mG : IsMeasurableMap (gap_pos P z loss i m)) by (unfold gap_pos; exact _).
     set (M := INR m). assert (hM : 0 < M) by exact (INR_pos m hm).
     destruct (Rle_lt_dec e 0) as [l | l].
     - (* [e = 0]: the bound is at least [1]. *)
@@ -147,13 +157,13 @@ Section McAllester.
          [m Δ], sub-Gaussian with proxy [m/4]. *)
       set (f := fun x => M * risk_gap P z loss i m x).
       assert (mf : IsMeasurableMap f) by (unfold f; exact _).
-      assert (hsub : P (ge_event (gap_pos i m) e) ≤ P (ge_event f (M * e))).
+      assert (hsub : P (ge_event (gap_pos P z loss i m) e) ≤ P (ge_event f (M * e))).
       { rewrite <- (expectation_rind P _ (measurable_ge_event _ e)),
           <- (expectation_rind P _ (measurable_ge_event f (M * e))).
-        pose proof (integrable_prind P _ (measurable_ge_event (gap_pos i m) e)).
+        pose proof (integrable_prind P _ (measurable_ge_event (gap_pos P z loss i m) e)).
         pose proof (integrable_prind P _ (measurable_ge_event f (M * e))).
         refine (expectation_mono P _ _ _). intros x. apply rind_mono. intros q.
-        change (e ≤ gap_pos i m x) in q. change (M * e ≤ f x).
+        change (e ≤ (gap_pos P z loss) i m x) in q. change (M * e ≤ f x).
         assert (q' : e ≤ risk_gap P z loss i m x).
         { unfold gap_pos in q. destruct (Rle_lt_dec (risk_gap P z loss i m x) 0) as [r | r].
           - rewrite (Rmax_left _ _ r) in q. destruct (Rlt_not_le _ _ l q).
@@ -182,7 +192,13 @@ Section McAllester.
       outside a measurable set of probability at most [δ], every
       posterior [p] has
       [Σ p_i L_D(h_i) ≤ Σ p_i L_S(h_i) + √((D(p‖q) + ln (m/δ)) / (2 (m - 1)))]. *)
-  Theorem pac_bayes_mcallester (N m : nat) (hm : (1 < m)%nat)
+  Theorem pac_bayes_mcallester `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X Z : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} {H1 : Measurable Z}
+      `{H2 : !IsSigmaAlgebra Z} (P : (X -> HProp) -> R)
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (z : nat -> X -> Z)
+      (mz : forall k, IsMeasurableMap (z k)) (hi : IndependentSeq P z) (hl : IdenticalLaws P z)
+      (loss : nat -> Z -> R) (mloss : forall i, IsMeasurableMap (loss i))
+      (hloss : forall i w, (0 ≤ loss i w) * (loss i w ≤ 1)) (N m : nat) (hm : (1 < m)%nat)
     (q : nat -> R) (hq : forall i, (i < N)%nat -> 0 < q i) (sq : sum_range q N = 1)
     (delta : R) (hd : 0 < delta)
     : {B : X -> HProp & prod (is_measurable B) (prod (P B ≤ delta)
@@ -196,26 +212,26 @@ Section McAllester.
     assert (hM1 : 1 < M)
       by (pose proof (INR_lt 1 m hm) as h; change (INR 1) with (1 + 0) in h; unfold M; linarith).
     set (a := 2 * (M - 1)). assert (ha : 0 < a) by (unfold a; linarith).
-    pose (Y := fun i x => gap_pos i m x).
+    pose (Y := fun i x => (gap_pos P z loss) i m x).
     pose (G := fun i x => a * (Y i x * Y i x)).
     (* [W = Σ_i q_i e^{2 (m - 1) Δ₊(i)²}], with [E W ≤ m] by Exercise 31.1. *)
     pose (W := fun x => sum_range (fun i => q i * exp (G i x)) N).
     assert (mY : forall i, IsMeasurableMap (Y i)).
-    { intros i. pose proof (measurable_risk_gap i m). unfold Y, gap_pos. exact _. }
+    { intros i. pose proof (measurable_risk_gap P z mz loss mloss i m). unfold Y, gap_pos. exact _. }
     assert (mE : forall i, IsMeasurableMap (fun x => exp (G i x))).
     { intros i. pose proof (mY i). exact (measurable_exp_scal a (fun x => Y i x * Y i x)). }
     assert (iE : forall i, IsIntegrable (pmeasure P) (fun x => exp (G i x))).
     { intros i. refine (integrable_bounded P _ (exp a) _). intros x.
       rewrite (Rabs_pos_eq _ (Rlt_le_incl _ _ (exp_pos _))). apply exp_le.
-      destruct (gap_pos_bounds i m hm0 x) as [y0 y1].
+      destruct (gap_pos_bounds P z mz loss mloss hloss i m hm0 x) as [y0 y1].
       assert (q1 : Y i x * Y i x ≤ 1)
         by (refine (Rle_trans _ (1 * 1) _ (mult_le_both _ _ _ _ y0 y0 y1 y1) _); linarith).
       pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ ha) q1) as q2.
       assert (z1 : a * 1 = a) by cring_paths. rewrite z1 in q2. exact q2. }
     assert (hEi : forall i, expectation P (fun x => exp (G i x)) ≤ M).
     { intros i. pose proof (mY i).
-      exact (exp_square_tail P (Y i) (fun x => fst (gap_pos_bounds i m hm0 x))
-               (fun x => snd (gap_pos_bounds i m hm0 x)) m hm (gap_pos_tail i m hm0)). }
+      exact (exp_square_tail P (Y i) (fun x => fst (gap_pos_bounds P z mz loss mloss hloss i m hm0 x))
+               (fun x => snd (gap_pos_bounds P z mz loss mloss hloss i m hm0 x)) m hm (gap_pos_tail P z mz hi hl loss mloss hloss i m hm0)). }
     assert (intT : forall i, IsIntegrable (pmeasure P) (fun x => q i * exp (G i x))).
     { intros i. pose proof (iE i).
       exact (integrable_scal (pmeasure P) (q i) (fun x => exp (G i x))). }
@@ -279,5 +295,3 @@ Section McAllester.
   Qed.
 
 End McAllester.
-
-End Classical.

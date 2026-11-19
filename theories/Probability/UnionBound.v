@@ -30,14 +30,9 @@ From Quince.Probability Require Import ProbabilityMeasure.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Partial sums *)
 
-Lemma sum_tail (f : nat -> R) (m n : nat)
+Lemma sum_tail `{ua : Univalence} (f : nat -> R) (m n : nat)
   : sum_f_R0 (fun k => f (m + k)%nat) n + sum_range f m = sum_range f (m + S n).
 Proof.
   induction n as [| n IH].
@@ -54,11 +49,11 @@ Qed.
 
 Section Unions.
 
-  Context {X : Type} `{IsSigmaAlgebra X}
-    (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}
-    (U : nat -> X -> HProp) (mU : forall k, is_measurable (U k)).
-
-  Lemma prob_union_upto_le (n : nat) : P (union_upto U n) ≤ sum_f_R0 (fun k => P (U k)) n.
+  Lemma prob_union_upto_le `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (P : (X -> HProp) -> R)
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (U : nat -> X -> HProp)
+      (mU : forall k, is_measurable (U k))
+      (n : nat) : P (union_upto U n) ≤ sum_f_R0 (fun k => P (U k)) n.
   Proof.
     induction n as [| n IH].
     - exact (Rle_rewrite_r (Rplus_0_l _)^ (Rle_refl _)).
@@ -68,14 +63,16 @@ Section Unions.
 
   (** * 3. Countable unions *)
 
-  Theorem prob_sup_le (l : R) (hs : infinite_sum (fun k => P (U k)) l) : P (sup U) ≤ l.
+  Theorem prob_sup_le `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (P : (X -> HProp) -> R)
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (U : nat -> X -> HProp)
+      (mU : forall k, is_measurable (U k))
+      (l : R) (hs : infinite_sum (fun k => P (U k)) l) : P (sup U) ≤ l.
   Proof.
     pose proof (measure_continuous_below P (union_upto U) (measurable_union_upto U mU)
                   (fun n x j => tr (inl j))) as c.
     rewrite path_sup_union_upto in c.
-    exact (Un_cv_le _ _ _ _ c hs prob_union_upto_le).
+    exact (Un_cv_le _ _ _ _ c hs (prob_union_upto_le P U mU)).
   Qed.
 
 End Unions.
-
-End Classical.

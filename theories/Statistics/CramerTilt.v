@@ -30,11 +30,6 @@ From Quince.Statistics Require Import CramerUpper.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 
@@ -47,7 +42,7 @@ Definition pick (b : R) (j i : nat) (y : R) : R := if dec (i = j) then y - b els
 Example pick_here (b y : R) (j : nat) : pick b j j y = y - b.
 Proof. unfold pick. destruct (dec (j = j)) as [_ | ne]; [reflexivity | destruct (ne idpath)]. Qed.
 
-Lemma pick_pair_bound (b y : R) (j k i : nat)
+Lemma pick_pair_bound `{lem : ExcludedMiddle} `{ua : Univalence} (b y : R) (j k i : nat)
   : Rabs (pick b j i y * pick b k i y) ≤ 1 + (y - b) * (y - b).
 Proof.
   pose proof (Rle_0_sqr (y - b)). unfold pick.
@@ -59,17 +54,16 @@ Proof.
 Qed.
 
 (** The second moment about [b] under the law tilted by [e^{λ g}]. *)
-Definition tilted_spread {X : Type} `{Measurable X}
+Definition tilted_spread `{lem : ExcludedMiddle} `{ua : Univalence} {X : Type} `{Measurable X}
   (P : (X -> HProp) -> R) (g : X -> R) (lam b : R) : R
   := expectation P (fun x => exp (lam * g x) * ((g x - b) * (g x - b))) / mgf P g lam.
 
 Section Cramer.
 
-  Context {X : Type} `{IsSigmaAlgebra X}
-    (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}.
-
   (** Untilted, [V] is the second moment about [b]. *)
-  Example tilted_spread_zero (g : X -> R) (b : R)
+  Example tilted_spread_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (P : (X -> HProp) -> R)
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (g : X -> R) (b : R)
     : tilted_spread P g 0 b = expectation P (fun x => (g x - b) * (g x - b)).
   Proof.
     unfold tilted_spread. rewrite mgf_zero; [| exact _].
@@ -79,7 +73,9 @@ Section Cramer.
     - cfield_paths.
   Qed.
 
-  Lemma integrable_exp_square (g : X -> R) `{!IsMeasurableMap g}
+  Lemma integrable_exp_square `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (P : (X -> HProp) -> R)
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (g : X -> R) `{!IsMeasurableMap g}
     (hexp : forall lam, IsIntegrable (pmeasure P) (fun x => exp (lam * g x))) (lam b : R)
     : IsIntegrable (pmeasure P) (fun x => exp (lam * g x) * ((g x - b) * (g x - b))).
   Proof.
@@ -110,5 +106,3 @@ Section Cramer.
   Qed.
 
 End Cramer.
-
-End Classical.

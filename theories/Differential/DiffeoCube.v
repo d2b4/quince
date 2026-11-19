@@ -47,24 +47,19 @@ From Quince.Differential Require Import C1Diffeo DiffeoMeasurable.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance open_R.
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 
 Section Diffeo.
 
-  Context {n : nat} (U V : fvec (R := R) n -> HProp)
-    (g h : fvec (R := R) n -> fvec n) (Dg Dh : fvec (R := R) n -> matrix (R := R) n n)
-    `{!IsC1DiffeoOn U V g h Dg Dh}.
-
   (** * 1. The cube estimate *)
 
-  Lemma rpartial_linear_compose (B : matrix (R := R) n n) (z : fvec (R := R) n) (u : U z)
+  Lemma rpartial_linear_compose `{lem : ExcludedMiddle} `{ua : Univalence}
+      {n : nat} (U V : fvec (R := R) n -> HProp) (g h : fvec (R := R) n -> fvec n)
+      (Dg Dh : fvec (R := R) n -> matrix (R := R) n n)
+      `{IsC1DiffeoOn0 : !IsC1DiffeoOn U V g h Dg Dh}
+      (B : matrix (R := R) n n) (z : fvec (R := R) n) (u : U z)
     (i j : Fin n)
     : rpartial (fun y => matrix_apply B (g y) i) z j (matrix_mult B (Dg z) i j).
   Proof.
@@ -78,10 +73,12 @@ Section Diffeo.
   Qed.
 
 
-  Definition centred_cube (c : fvec (R := R) n) (r : R) : fvec (R := R) n -> HProp
+  Definition centred_cube `{ua : Univalence}
+      {n : nat} (c : fvec (R := R) n) (r : R) : fvec (R := R) n -> HProp
     := vec_box (fun i => c i - r) (fun i => c i + r).
 
-  Lemma centred_cube_iff (c y : fvec (R := R) n) (r : R)
+  Lemma centred_cube_iff `{lem : ExcludedMiddle} `{ua : Univalence}
+      {n : nat} (c y : fvec (R := R) n) (r : R)
     : centred_cube c r y <-> forall i, Rabs (y i - c i) ≤ r.
   Proof.
     split.
@@ -90,7 +87,11 @@ Section Diffeo.
       rewrite Rabs_Ropp in *. pose proof (hy i). split; linarith.
   Qed.
 
-  Lemma cube_increment (c : fvec (R := R) n) (r eta : R) (he : 0 ≤ eta)
+  Lemma cube_increment `{lem : ExcludedMiddle} `{ua : Univalence}
+      {n : nat} (U V : fvec (R := R) n -> HProp) (g h : fvec (R := R) n -> fvec n)
+      (Dg Dh : fvec (R := R) n -> matrix (R := R) n n)
+      `{IsC1DiffeoOn0 : !IsC1DiffeoOn U V g h Dg Dh}
+      (c : fvec (R := R) n) (r eta : R) (he : 0 ≤ eta)
     (hQ : subset (centred_cube c r) U) (B : matrix (R := R) n n)
     (hb : forall y, centred_cube c r y -> forall i j,
             Rabs (matrix_mult B (Dg y) i j - identity_matrix n i j) ≤ eta)
@@ -102,7 +103,7 @@ Section Diffeo.
       exact (Rle_trans _ _ _ (hz j) (fst (centred_cube_iff c y r) hy j)). }
     pose proof (partial_increment n (fun z => matrix_apply B (g z) i) c (y - c)
                   (identity_matrix n i) eta (fun z j => matrix_mult B (Dg z) i j)
-                  (fun z hz j => rpartial_linear_compose B z (hQ z (inQ z hz)) i j)
+                  (fun z hz j => (rpartial_linear_compose U V g h Dg Dh) B z (hQ z (inQ z hz)) i j)
                   (fun z hz j => hb z (inQ z hz) i j)) as e.
     assert (p1 : c + (y - c) = y)
       by (apply path_forall; intro j; change (c j + (y j - c j) = y j); cring_paths).
@@ -126,7 +127,11 @@ Section Diffeo.
       the cube, then [B ∘ g] maps the cube of half-side [r] into the
       cube about [B (g c)] of half-side [r (1 + η n)], so its image under
       [g] has measure at most [|det Dg c| (1 + η n)ⁿ] times the cube's. *)
-  Theorem cube_image_le `{HasTrChoice 0 nat} (c : fvec (R := R) n) (r : R) (pr : 0 ≤ r)
+  Theorem cube_image_le `{lem : ExcludedMiddle} `{ua : Univalence}
+      {n : nat} (U V : fvec (R := R) n -> HProp) (g h : fvec (R := R) n -> fvec n)
+      (Dg Dh : fvec (R := R) n -> matrix (R := R) n n)
+      `{IsC1DiffeoOn0 : !IsC1DiffeoOn U V g h Dg Dh}
+      `{HasTrChoice 0 nat} (c : fvec (R := R) n) (r : R) (pr : 0 ≤ r)
     (hQ : subset (centred_cube c r) U) (B : matrix (R := R) n n)
     (inv : matrix_inverse (Dg c) B)
     (eta : R) (he : 0 ≤ eta)
@@ -140,7 +145,7 @@ Section Diffeo.
     assert (incl : subset (V ⊓ preimage h (centred_cube c r))
                      (preimage (matrix_apply B) (centred_cube c' r'))).
     { intros y [v hy]. apply (snd (centred_cube_iff _ _ _)). intros i.
-      pose proof (cube_increment c r eta he hQ B hb (h y) hy i) as e.
+      pose proof (cube_increment U V g h Dg Dh c r eta he hQ B hb (h y) hy i) as e.
       rewrite (diffeo_gh y v) in e. exact e. }
     pose proof (of_nat_nonneg (A := R) n) as hn.
     assert (pr' : 0 ≤ r').
@@ -167,8 +172,6 @@ End Diffeo.
 
 (** * 2. Examples *)
 
-Example centred_cube_at {n : nat} (c y : fvec (R := R) n) (r : R)
+Example centred_cube_at `{ua : Univalence} {n : nat} (c y : fvec (R := R) n) (r : R)
   : centred_cube c r y = Build_HProp (forall i, (c i - r ≤ y i) * (y i ≤ c i + r)).
 Proof. unfold centred_cube, vec_box. apply ap, path_ishprop. Qed.
-
-End Classical.

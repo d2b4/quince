@@ -42,27 +42,21 @@ From Quince.Learning Require Import UCB UCBCounts.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 
 (** * 3. The tails of an arm's mean *)
 
 Section Bounds.
 
-  Context {X : Type} `{IsSigmaAlgebra X}
-    (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}
-    (k : nat) (mu : Fin (S k) -> R)
-    (rw : Fin (S k) -> nat -> X -> R) (mrw : forall i s, IsMeasurableMap (rw i s))
-    (hind : forall i, IndependentRVSeq P (rw i))
-    (hsg : forall i s, SubGaussian P (fun x => rw i s x - mu i) 1).
-
   (** Corollary 5.5: the mean of arm [j]'s first [s] rewards, less
       [μ_j], is sub-Gaussian with proxy [1 / s]. *)
-  Lemma stack_mean_subgaussian (j : Fin (S k)) (s : nat) (hs : (0 < s)%nat)
+  Lemma stack_mean_subgaussian `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (P : (X -> HProp) -> R)
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (k : nat) (mu : Fin (S k) -> R)
+      (rw : Fin (S k) -> nat -> X -> R) (mrw : forall i s, IsMeasurableMap (rw i s))
+      (hind : forall i, IndependentRVSeq P (rw i))
+      (hsg : forall i s, SubGaussian P (fun x => rw i s x - mu i) 1)
+      (j : Fin (S k)) (s : nat) (hs : (0 < s)%nat)
     : SubGaussian P (fun x => stack_mean (table k rw x) j s - mu j) (/ INR s).
   Proof.
     assert (hS : 0 < INR s) by exact (INR_pos _ hs).
@@ -89,7 +83,13 @@ Section Bounds.
 
   (** (7.7), one count: the index of arm [j] after [s] plays is at most
       [μ_j] with probability at most [δ]. *)
-  Lemma prob_index_low (delta : R) (hd : 0 < delta) (hd1 : delta ≤ 1)
+  Lemma prob_index_low `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (P : (X -> HProp) -> R)
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (k : nat) (mu : Fin (S k) -> R)
+      (rw : Fin (S k) -> nat -> X -> R) (mrw : forall i s, IsMeasurableMap (rw i s))
+      (hind : forall i, IndependentRVSeq P (rw i))
+      (hsg : forall i s, SubGaussian P (fun x => rw i s x - mu i) 1)
+      (delta : R) (hd : 0 < delta) (hd1 : delta ≤ 1)
     (j : Fin (S k)) (s : nat) (hs : (0 < s)%nat)
     : P (ge_event (fun x => mu j - ucb_index delta (table k rw x) j s) 0) ≤ delta.
   Proof.
@@ -108,7 +108,7 @@ Section Bounds.
       apply measurable_real_opp. apply measurable_real_plus; [| exact (measurable_real_const _)].
       apply measurable_real_mult; [assumption | exact (measurable_real_const _)]. }
     pose proof (subgaussian_tail P D (/ INR s) (Rinv_pos _ hS)
-                  (subgaussian_opp P _ _ (stack_mean_subgaussian j s hs)) r (sqrt_pos _)) as ht.
+                  (subgaussian_opp P _ _ (stack_mean_subgaussian P k mu rw mrw hind hsg j s hs)) r (sqrt_pos _)) as ht.
     assert (sub : subset (ge_event (fun x => mu j - ucb_index delta (table k rw x) j s) 0)
                     (ge_event D r)).
     { intros x hx. rewrite ge_event_at in hx |- *. cbn in hx |- *. unfold D.
@@ -126,7 +126,13 @@ Section Bounds.
 
   (** The tail of arm [i]'s index at count [u], when
       [√(2 ln (1/δ) / u) ≤ Δ_i - ε]: (7.8) and the bound after it. *)
-  Lemma prob_index_high (delta : R) (best i : Fin (S k)) (u : nat) (hu : (0 < u)%nat)
+  Lemma prob_index_high `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (P : (X -> HProp) -> R)
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (k : nat) (mu : Fin (S k) -> R)
+      (rw : Fin (S k) -> nat -> X -> R) (mrw : forall i s, IsMeasurableMap (rw i s))
+      (hind : forall i, IndependentRVSeq P (rw i))
+      (hsg : forall i s, SubGaussian P (fun x => rw i s x - mu i) 1)
+      (delta : R) (best i : Fin (S k)) (u : nat) (hu : (0 < u)%nat)
     (e : R) (he : 0 ≤ e) (hgap : sqrt (2 * ln (/ delta) / INR u) ≤ mu best - mu i - e)
     : P (ge_event (fun x => ucb_index delta (table k rw x) i u - mu best) 0)
       ≤ exp (- (e * e) / (2 * / INR u)).
@@ -139,7 +145,7 @@ Section Bounds.
       apply measurable_real_plus; [| exact (measurable_real_const _)].
       apply measurable_real_mult; [assumption | exact (measurable_real_const _)]. }
     pose proof (subgaussian_tail P D (/ INR u) (Rinv_pos _ hU)
-                  (stack_mean_subgaussian i u hu) e he) as ht.
+                  (stack_mean_subgaussian P k mu rw mrw hind hsg i u hu) e he) as ht.
     assert (sub : subset (ge_event (fun x => ucb_index delta (table k rw x) i u - mu best) 0)
                     (ge_event D e)).
     { intros x hx. rewrite ge_event_at in hx |- *. cbn in hx |- *. unfold D.
@@ -153,7 +159,13 @@ Section Bounds.
 
   (** (7.5)-(7.9): [E T_i(n) ≤ u + n (n δ + e^{-u ε² / 2})] when
       [√(2 ln (1/δ) / u) ≤ Δ_i - ε]. *)
-  Theorem expect_count_le (delta : R) (hd : 0 < delta) (hd1 : delta ≤ 1)
+  Theorem expect_count_le `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (P : (X -> HProp) -> R)
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (k : nat) (mu : Fin (S k) -> R)
+      (rw : Fin (S k) -> nat -> X -> R) (mrw : forall i s, IsMeasurableMap (rw i s))
+      (hind : forall i, IndependentRVSeq P (rw i))
+      (hsg : forall i s, SubGaussian P (fun x => rw i s x - mu i) 1)
+      (delta : R) (hd : 0 < delta) (hd1 : delta ≤ 1)
     (best i : Fin (S k)) (n u : nat) (hn : (0 < n)%nat) (hu : (0 < u)%nat)
     (e : R) (he : 0 ≤ e) (hgap : sqrt (2 * ln (/ delta) / INR u) ≤ mu best - mu i - e)
     : expectation P (fun x => INR (ucb_counts delta (table k rw x) n i))
@@ -213,14 +225,12 @@ Section Bounds.
       pose proof (prob_union_upto_le P A mA m) as pu.
       assert (ps : sum_f_R0 (fun s => P (A s)) m ≤ sum_f_R0 (fun _ => delta) m).
       { apply sum_Rle. intros s _.
-        exact (prob_index_low delta hd hd1 best (S s) (leq_succ (leq_zero_l s))). }
+        exact (prob_index_low P k mu rw mrw hind hsg delta hd hd1 best (S s) (leq_succ (leq_zero_l s))). }
       rewrite sum_cte in ps.
-      pose proof (prob_index_high delta best i u hu e he hgap) as pb.
+      pose proof (prob_index_high P k mu rw mrw hind hsg delta best i u hu e he hgap) as pb.
       linarith. }
     pose proof (INR_nonneg m.+1).
     apply Rplus_le_compat_l. exact (Rmult_le_compat_l _ _ _ (INR_nonneg _) pF).
   Qed.
 
 End Bounds.
-
-End Classical.

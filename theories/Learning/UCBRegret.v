@@ -35,11 +35,6 @@ From Quince.Learning Require Import ExploreCommit UCB UCBCounts UCBTails.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 
 (** * 5. Theorem 7.1, for the pseudo-regret *)
@@ -53,16 +48,15 @@ Local Ltac nonzero :=
 
 Section Regret.
 
-  Context {X : Type} `{IsSigmaAlgebra X}
-    (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}
-    (k : nat) (mu : Fin (S k) -> R) (best : Fin (S k)) (hbest : forall j, mu j ≤ mu best)
-    (rw : Fin (S k) -> nat -> X -> R) (mrw : forall i s, IsMeasurableMap (rw i s))
-    (hind : forall i, IndependentRVSeq P (rw i))
-    (hsg : forall i s, SubGaussian P (fun x => rw i s x - mu i) 1).
-
   (** One arm with [Δ_i > 0], [δ = 1/n²] and [u = ⌈16 ln n / Δ_i²⌉]:
       [Δ_i E T_i(n) ≤ 3 Δ_i + 16 ln n / Δ_i]. *)
-  Lemma ucb_arm_regret (n : nat) (hn : (1 < n)%nat) (i : Fin (S k)) (hg : 0 < gap mu best i)
+  Lemma ucb_arm_regret `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (P : (X -> HProp) -> R)
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (k : nat) (mu : Fin (S k) -> R)
+      (best : Fin (S k)) (rw : Fin (S k) -> nat -> X -> R)
+      (mrw : forall i s, IsMeasurableMap (rw i s)) (hind : forall i, IndependentRVSeq P (rw i))
+      (hsg : forall i s, SubGaussian P (fun x => rw i s x - mu i) 1)
+      (n : nat) (hn : (1 < n)%nat) (i : Fin (S k)) (hg : 0 < gap mu best i)
     : gap mu best i
         * expectation P (fun x => INR (ucb_counts (/ (INR n * INR n)) (table k rw x) n i))
       ≤ 3 * gap mu best i + 4 * 4 * ln (INR n) / gap mu best i.
@@ -155,7 +149,12 @@ Section Regret.
 
   (** Theorem 7.1, for the pseudo-regret: with [δ = 1/n²],
       [Σ_i Δ_i E T_i(n) ≤ 3 Σ_i Δ_i + Σ_{i : Δ_i > 0} 16 ln n / Δ_i]. *)
-  Theorem ucb_regret (n : nat) (hn : (1 < n)%nat)
+  Theorem ucb_regret `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (P : (X -> HProp) -> R)
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (k : nat) (mu : Fin (S k) -> R)
+      (best : Fin (S k)) (hbest : forall j, mu j ≤ mu best) (rw : Fin (S k) -> nat -> X -> R)
+      (mrw : forall i s, IsMeasurableMap (rw i s)) (hind : forall i, IndependentRVSeq P (rw i))
+      (hsg : forall i s, SubGaussian P (fun x => rw i s x - mu i) 1) (n : nat) (hn : (1 < n)%nat)
     : sum_fin (S k) (fun i => gap mu best i
           * expectation P (fun x => INR (ucb_counts (/ (INR n * INR n)) (table k rw x) n i)))
       ≤ 3 * sum_fin (S k) (gap mu best)
@@ -175,11 +174,9 @@ Section Regret.
         { apply LinarithSound.linarith_eq; [exact l | unfold gap; pose proof (hbest i); linarith]. }
         rewrite z. refine (Rle_rewrite_l (x := 0) _ (Rle_rewrite_r (y := 0) _ (Rle_refl 0)));
           cring_paths.
-      - exact (ucb_arm_regret n hn i l). }
+      - exact (ucb_arm_regret P k mu best rw mrw hind hsg n hn i l). }
     refine (Rle_trans _ _ _ (sum_fin_le _ _ _ pt) _).
     rewrite sum_fin_plus, <- sum_fin_mult_l. exact (Rle_refl _).
   Qed.
 
 End Regret.
-
-End Classical.

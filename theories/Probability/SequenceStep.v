@@ -35,11 +35,6 @@ From Quince.Probability Require Import SequenceProduct SequenceCylinder.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_seq_small.
 #[local] Existing Instance measurable_prod.
 #[local] Existing Instance issigmaalgebra_prod.
@@ -48,12 +43,13 @@ Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 (** * 1. A function at most [1] *)
 
 Section Level.
-  Context {X : Type} `{IsSigmaAlgebra X}
-    (nu : (X -> HProp) -> ennreal) `{!IsMeasure nu}.
 
   (** A function at most [1] integrates to at most the mass where it
       exceeds [t], plus [t] times the whole mass. *)
-  Lemma lintegral_le_level (g : X -> ennreal) `{!IsMeasurableMap g} (hg : forall x, g x ≤ 1)
+  Lemma lintegral_le_level `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (nu : (X -> HProp) -> ennreal)
+      `{IsMeasure0 : !IsMeasure nu}
+      (g : X -> ennreal) `{!IsMeasurableMap g} (hg : forall x, g x ≤ 1)
     (t : nonneg_real)
     : lintegral nu g ≤ nu (level_above g (inl t)) + inl t * nu ⊤.
   Proof.
@@ -80,10 +76,11 @@ End Level.
 (** * 2. The masses of the sections *)
 
 Section Sections.
-  Context {A : Type} `{IsSigmaAlgebra A}
-    (mu : nat -> (A -> HProp) -> ennreal) (c : nat -> A) (hmu : forall k, IsMassOne (mu k)).
 
-  Lemma measurable_seq_cyl_mass_section (E : (nat -> A) -> HProp) (cE : is_seq_cylinder E)
+  Lemma measurable_seq_cyl_mass_section `{lem : ExcludedMiddle} `{ua : Univalence}
+      {A : Type} {H : Measurable A} `{H0 : !IsSigmaAlgebra A} (mu : nat -> (A -> HProp) -> ennreal)
+      (c : nat -> A) (hmu : forall k, IsMassOne (mu k))
+      (E : (nat -> A) -> HProp) (cE : is_seq_cylinder E)
     : IsMeasurableMap (fun x => seq_cyl_mass (seq_tail mu) c (seq_section E x)).
   Proof.
     destruct cE as [mE rE]. strip_truncations. destruct rE as [n hE].
@@ -100,7 +97,10 @@ Section Sections.
              (fun p : A * (nat -> A) => E (seq_cons (fst p) (snd p))) (measurable_seq_cons E mE)).
   Qed.
 
-  Lemma seq_cyl_mass_le_one (E : (nat -> A) -> HProp) (cE : is_seq_cylinder E)
+  Lemma seq_cyl_mass_le_one `{lem : ExcludedMiddle} `{ua : Univalence}
+      {A : Type} {H : Measurable A} `{H0 : !IsSigmaAlgebra A} (mu : nat -> (A -> HProp) -> ennreal)
+      (c : nat -> A) (hmu : forall k, IsMassOne (mu k))
+      (E : (nat -> A) -> HProp) (cE : is_seq_cylinder E)
     : seq_cyl_mass mu c E ≤ 1.
   Proof.
     rewrite <- (seq_cyl_mass_top mu c hmu).
@@ -111,12 +111,13 @@ End Sections.
 (** * 3. One coordinate *)
 
 Section Step.
-  Context {A : Type} `{IsSigmaAlgebra A}
-    (mu : nat -> (A -> HProp) -> ennreal) (c : nat -> A) (hmu : forall k, IsMassOne (mu k)).
 
   (** If a decreasing sequence of cylinders keeps mass at least [2d],
       some first coordinate leaves every section mass at least [d]. *)
-  Theorem seq_cyl_step (D : nat -> (nat -> A) -> HProp) (cD : forall N, is_seq_cylinder (D N))
+  Theorem seq_cyl_step `{lem : ExcludedMiddle} `{ua : Univalence}
+      {A : Type} {H : Measurable A} `{H0 : !IsSigmaAlgebra A} (mu : nat -> (A -> HProp) -> ennreal)
+      (c : nat -> A) (hmu : forall k, IsMassOne (mu k))
+      (D : nat -> (nat -> A) -> HProp) (cD : forall N, is_seq_cylinder (D N))
     (dec : forall N, subset (D (S N)) (D N)) (d : R) (pd : 0 < d)
     (h : forall N, of_real (d + d) ≤ seq_cyl_mass mu c (D N))
     : merely {x : A & forall N, of_real d ≤ seq_cyl_mass (seq_tail mu) c (seq_section (D N) x)}.
@@ -166,5 +167,3 @@ Section Step.
       rewrite z in lim. destruct (Rlt_not_le _ _ pd lim).
   Qed.
 End Step.
-
-End Classical.

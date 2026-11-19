@@ -25,26 +25,19 @@ From Quince.Analysis Require Import Series LimitOrder MultiIndex MultiPowerSerie
   MultiSubst MultiSumExchange MultiSubstSum.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The composite is bounded *)
 
 Section Bounded.
 
-  Context `{Funext} {N n : nat} (a A : (Fin N -> nat) -> R) (hA : mps_majorises A a)
-    (g G : Fin N -> (Fin n -> nat) -> R) (hG : forall i, mps_majorises (G i) (g i))
-    (hG0 : forall i δ, (mdeg δ < 1)%nat -> G i δ = 0)
-    (s : R) (hs : 0 ≤ s) (θ : R) (hθ0 : 0 ≤ θ) (hθ1 : θ < 1)
-    (ρ : Fin N -> R) (hρ : forall i, mps_sum (G i) (fun _ => s) (ρ i))
-    (SA : R) (hSA : mps_sum A ρ SA).
-
   (** Under G3's hypotheses at [y = (s, …, s)], the coefficients of
       [a ∘ g] satisfy [|(a ∘ g)_γ| (θ s)^|γ| ≤ Σ_e (A)_e(ρ)]: the
       composite [A ∘ G] sums at [(θ s, …, θ s)] to at most that. *)
-  Lemma mps_subst_coef_le (γ : Fin n -> nat)
+  Lemma mps_subst_coef_le `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {N n : nat} (a A : (Fin N -> nat) -> R) (hA : mps_majorises A a)
+      (g G : Fin N -> (Fin n -> nat) -> R) (hG : forall i, mps_majorises (G i) (g i))
+      (hG0 : forall i δ, (mdeg δ < 1)%nat -> G i δ = 0) (s : R) (hs : 0 ≤ s) (θ : R) (hθ0 : 0 ≤ θ)
+      (hθ1 : θ < 1) (ρ : Fin N -> R) (hρ : forall i, mps_sum (G i) (fun _ => s) (ρ i)) (SA : R)
+      (hSA : mps_sum A ρ SA) (γ : Fin n -> nat)
     : Rabs (mps_subst N n a g γ) * pow (θ * s) (mdeg γ) ≤ SA.
   Proof.
     pose proof (fun j : Fin n => hs) as hy.
@@ -81,9 +74,12 @@ Section Bounded.
   Qed.
 
   (** Lemma 8, second half: [a ∘ g] is bounded at radius [θ s]. *)
-  Theorem mps_subst_bounded : mps_bounded (mps_subst N n a g) (θ * s).
-  Proof. exact (tr (SA; mps_subst_coef_le)). Qed.
+  Theorem mps_subst_bounded `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : Funext} {N n : nat} (a A : (Fin N -> nat) -> R) (hA : mps_majorises A a)
+      (g G : Fin N -> (Fin n -> nat) -> R) (hG : forall i, mps_majorises (G i) (g i))
+      (hG0 : forall i δ, (mdeg δ < 1)%nat -> G i δ = 0) (s : R) (hs : 0 ≤ s) (θ : R) (hθ0 : 0 ≤ θ)
+      (hθ1 : θ < 1) (ρ : Fin N -> R) (hρ : forall i, mps_sum (G i) (fun _ => s) (ρ i)) (SA : R)
+      (hSA : mps_sum A ρ SA) : mps_bounded (mps_subst N n a g) (θ * s).
+  Proof. exact (tr (SA; (mps_subst_coef_le a A hA g G hG hG0 s hs θ hθ0 hθ1 ρ hρ SA hSA))). Qed.
 
 End Bounded.
-
-End Classical.

@@ -41,61 +41,75 @@ From Quince.Statistics Require Import NeymanPearson.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 
 Section Size.
 
-  Context {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
-    (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu}
-    (p0 p1 : X -> R) `{!IsIntegrable mu p0} `{!IsIntegrable mu p1}
-    (hp0 : forall x, 0 ≤ p0 x) (hp1 : forall x, 0 ≤ p1 x) (tot0 : integral mu p0 = 1).
-
   (** * 1. The size of the strict rejection region *)
 
   (** [G(c) = P₀(p₁ > c p₀)]. *)
-  Definition np_size (c : R) : R := integral mu (fun x => rind (np_reject p0 p1 c) x * p0 x).
+  Definition np_size `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} (mu : (X -> HProp) -> ennreal) (p0 p1 : X -> R)
+      (c : R) : R := integral mu (fun x => rind (np_reject p0 p1 c) x * p0 x).
 
   (** [E(c) = P₀(p₁ = c p₀)]. *)
-  Definition np_tie_mass (c : R) : R := integral mu (fun x => rind (np_tie p0 p1 c) x * p0 x).
+  Definition np_tie_mass `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} (mu : (X -> HProp) -> ennreal) (p0 p1 : X -> R)
+      (c : R) : R := integral mu (fun x => rind (np_tie p0 p1 c) x * p0 x).
 
-  Example np_size_at (c : R)
-    : np_size c = integral mu (fun x => rind (level_gt (fun y => p1 y - c * p0 y) 0) x * p0 x)
+  Example np_size_at `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} (mu : (X -> HProp) -> ennreal) (p0 p1 : X -> R) (c : R)
+    : np_size mu p0 p1 c = integral mu (fun x => rind (level_gt (fun y => p1 y - c * p0 y) 0) x * p0 x)
     := idpath.
 
-  Example np_tie_mass_at (c : R)
-    : np_tie_mass c
+  Example np_tie_mass_at `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} (mu : (X -> HProp) -> ennreal) (p0 p1 : X -> R) (c : R)
+    : np_tie_mass mu p0 p1 c
       = integral mu (fun x => rind (fun y => Build_HProp (p1 y - c * p0 y = 0)) x * p0 x)
     := idpath.
 
-  Lemma rind_is_test (A : X -> HProp) (mA : is_measurable A) : IsTest (rind A).
+  Lemma rind_is_test `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (A : X -> HProp) (mA : is_measurable A) : IsTest (rind A).
   Proof.
     split; [exact (measurable_rind A mA) |]. intros x. exact (rind_nonneg A x, rind_le_one A x).
   Qed.
 
-  Lemma integrable_size (c : R) : IsIntegrable mu (fun x => rind (np_reject p0 p1 c) x * p0 x).
+  Lemma integrable_size `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (mu : (X -> HProp) -> ennreal) `{IsMeasure0 : !IsMeasure mu} (p0 p1 : X -> R)
+      `{IsIntegrable0 : !IsIntegrable mu p0} `{IsIntegrable1 : !IsIntegrable mu p1}
+      (c : R) : IsIntegrable mu (fun x => rind (np_reject p0 p1 c) x * p0 x).
   Proof. exact (integrable_test_mult mu _ (rind_is_test _ (measurable_np_reject mu p0 p1 c)) p0). Qed.
 
-  Lemma integrable_tie_mass (c : R) : IsIntegrable mu (fun x => rind (np_tie p0 p1 c) x * p0 x).
+  Lemma integrable_tie_mass `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (mu : (X -> HProp) -> ennreal) `{IsMeasure0 : !IsMeasure mu} (p0 p1 : X -> R)
+      `{IsIntegrable0 : !IsIntegrable mu p0} `{IsIntegrable1 : !IsIntegrable mu p1}
+      (c : R) : IsIntegrable mu (fun x => rind (np_tie p0 p1 c) x * p0 x).
   Proof. exact (integrable_test_mult mu _ (rind_is_test _ (measurable_np_tie mu p0 p1 c)) p0). Qed.
 
-  Lemma np_test_level (c gam : R)
-    : integral mu (fun x => np_test p0 p1 c gam x * p0 x) = np_size c + gam * np_tie_mass c.
+  Lemma np_test_level `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (mu : (X -> HProp) -> ennreal) `{IsMeasure0 : !IsMeasure mu} (p0 p1 : X -> R)
+      `{IsIntegrable0 : !IsIntegrable mu p0} `{IsIntegrable1 : !IsIntegrable mu p1} (c gam : R)
+    : integral mu (fun x => np_test p0 p1 c gam x * p0 x) = (np_size mu p0 p1) c + gam * (np_tie_mass mu p0 p1) c.
   Proof.
-    pose proof (integrable_size c). pose proof (integrable_tie_mass c).
+    pose proof (integrable_size mu p0 p1 c). pose proof (integrable_tie_mass mu p0 p1 c).
     assert (e : (fun x => np_test p0 p1 c gam x * p0 x)
       = fun x => rind (np_reject p0 p1 c) x * p0 x + gam * (rind (np_tie p0 p1 c) x * p0 x)).
     { apply path_forall. intro x. unfold np_test. cring_paths. }
     rewrite e, integral_plus, integral_scal; try exact _. reflexivity.
   Qed.
 
-  Lemma np_size_anti (c c' : R) (l : c ≤ c') : np_size c' ≤ np_size c.
+  Lemma np_size_anti `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (mu : (X -> HProp) -> ennreal) `{IsMeasure0 : !IsMeasure mu} (p0 p1 : X -> R)
+      `{IsIntegrable0 : !IsIntegrable mu p0} `{IsIntegrable1 : !IsIntegrable mu p1}
+      (hp0 : forall x, 0 ≤ p0 x)
+      (c c' : R) (l : c ≤ c') : np_size mu p0 p1 c' ≤ (np_size mu p0 p1) c.
   Proof.
-    pose proof (integrable_size c). pose proof (integrable_size c').
+    pose proof (integrable_size mu p0 p1 c). pose proof (integrable_size mu p0 p1 c').
     unfold np_size. apply integral_mono; try exact _. intros x.
     apply (Rmult_le_compat_r _ _ _ (hp0 x)). apply rind_mono. intros r.
     change (0 < np_gap p0 p1 c' x) in r. change (0 < np_gap p0 p1 c x). unfold np_gap in *.
@@ -103,17 +117,21 @@ Section Size.
     assert (e : (c' - c) * p0 x = c' * p0 x - c * p0 x) by cring_paths. rewrite e in q. linarith.
   Qed.
 
-  Lemma np_size_small (alpha : R) (ha : 0 < alpha)
-    : {c : R & prod (0 ≤ c) (np_size c ≤ alpha)}.
+  Lemma np_size_small `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (mu : (X -> HProp) -> ennreal) `{IsMeasure0 : !IsMeasure mu} (p0 p1 : X -> R)
+      `{IsIntegrable0 : !IsIntegrable mu p0} `{IsIntegrable1 : !IsIntegrable mu p1}
+      (hp1 : forall x, 0 ≤ p1 x) (alpha : R) (ha : 0 < alpha)
+    : {c : R & prod (0 ≤ c) (np_size mu p0 p1 c ≤ alpha)}.
   Proof.
     pose proof (integral_nonneg mu p1 hp1) as i1.
     set (K := integral mu p1 + 1).
     assert (hK : 0 < K) by (unfold K; pose proof Rlt_0_1; linarith).
     pose proof (Rdiv_pos _ _ ha hK) as hq. pose proof (Rdiv_pos _ _ hK ha) as hc.
     exists (K / alpha). split; [exact (Rlt_le_incl _ _ hc) |].
-    pose proof (integrable_size (K / alpha)).
+    pose proof (integrable_size mu p0 p1 (K / alpha)).
     (* Markov: [p₀ ≤ (α / K) p₁] where [p₁ > (K / α) p₀]. *)
-    assert (b : np_size (K / alpha) ≤ integral mu (fun x => alpha / K * p1 x)).
+    assert (b : np_size mu p0 p1 (K / alpha) ≤ integral mu (fun x => alpha / K * p1 x)).
     { unfold np_size. apply integral_mono; try exact _. intros x.
       destruct (LEM (np_reject p0 p1 (K / alpha) x) _) as [r | r].
       - rewrite (rind_in _ x r). change (0 < p1 x - K / alpha * p0 x) in r.
@@ -135,7 +153,8 @@ Section Size.
   (** * 2. Its limits from the right and from the left *)
 
   (** Where [p₁ ≥ c p₀] the test rejects, strictly or at the tie. *)
-  Lemma np_cover (c : R) (x : X) (g : 0 ≤ np_gap p0 p1 c x)
+  Lemma np_cover `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} (p0 p1 : X -> R) (c : R) (x : X) (g : 0 ≤ np_gap p0 p1 c x)
     : rind (np_reject p0 p1 c) x + rind (np_tie p0 p1 c) x = 1.
   Proof.
     destruct (LEM (np_reject p0 p1 c x) _) as [t | t].
@@ -151,19 +170,26 @@ Section Size.
   Qed.
 
   (** [p₀] dominates the integrands of [np_size]. *)
-  Lemma np_size_bound (c : R) (x : X) : Rabs (rind (np_reject p0 p1 c) x * p0 x) ≤ p0 x.
+  Lemma np_size_bound `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} (p0 p1 : X -> R) (hp0 : forall x, 0 ≤ p0 x)
+      (c : R) (x : X) : Rabs (rind (np_reject p0 p1 c) x * p0 x) ≤ p0 x.
   Proof.
     rewrite Rabs_mult, (Rabs_pos_eq _ (hp0 x)).
     refine (Rle_trans _ (1 * p0 x) _ (Rmult_le_compat_r _ _ _ (hp0 x) (rind_abs _ x)) _).
     rewrite Rmult_1_l. exact (Rle_refl _).
   Qed.
 
-  Lemma np_size_right (c : R) : Un_cv (fun n => np_size (c + / INR (S n))) (np_size c).
+  Lemma np_size_right `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (mu : (X -> HProp) -> ennreal) `{IsMeasure0 : !IsMeasure mu} (p0 p1 : X -> R)
+      `{IsIntegrable0 : !IsIntegrable mu p0} `{IsIntegrable1 : !IsIntegrable mu p1}
+      (hp0 : forall x, 0 ≤ p0 x)
+      (c : R) : Un_cv (fun n => (np_size mu p0 p1) (c + / INR (S n))) (np_size mu p0 p1 c).
   Proof.
     refine (dominated_convergence mu (fun n x => rind (np_reject p0 p1 (c + / INR (S n))) x * p0 x)
       (fun n => _) (fun x => rind (np_reject p0 p1 c) x * p0 x) _ p0
-      (fun n x => np_size_bound _ x)).
-    { pose proof (integrable_size (c + / INR (S n))). exact _. }
+      (fun n x => (np_size_bound p0 p1 hp0) _ x)).
+    { pose proof (integrable_size mu p0 p1 (c + / INR (S n))). exact _. }
     intros x. destruct (Rle_lt_dec (np_gap p0 p1 c x) 0) as [r | r].
     - (* Not rejected at [c], so at no larger [c']. *)
       apply cv_eventually, tr. exists 0%nat. intros n _.
@@ -187,15 +213,19 @@ Section Size.
       rewrite e'. exact (k' n hn).
   Qed.
 
-  Lemma np_size_left (c : R) (hc : 0 < c)
-    : Un_cv (fun n => np_size (c - c * / INR (S (S n)))) (np_size c + np_tie_mass c).
+  Lemma np_size_left `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (mu : (X -> HProp) -> ennreal) `{IsMeasure0 : !IsMeasure mu} (p0 p1 : X -> R)
+      `{IsIntegrable0 : !IsIntegrable mu p0} `{IsIntegrable1 : !IsIntegrable mu p1}
+      (hp0 : forall x, 0 ≤ p0 x) (c : R) (hc : 0 < c)
+    : Un_cv (fun n => (np_size mu p0 p1) (c - c * / INR (S (S n)))) (np_size mu p0 p1 c + (np_tie_mass mu p0 p1) c).
   Proof.
-    pose proof (integrable_size c). pose proof (integrable_tie_mass c).
+    pose proof (integrable_size mu p0 p1 c). pose proof (integrable_tie_mass mu p0 p1 c).
     unfold np_size, np_tie_mass. rewrite <- integral_plus; try exact _.
     refine (dominated_convergence mu
       (fun n x => rind (np_reject p0 p1 (c - c * / INR (S (S n)))) x * p0 x)
-      (fun n => _) _ _ p0 (fun n x => np_size_bound _ x)).
-    { pose proof (integrable_size (c - c * / INR (S (S n)))). exact _. }
+      (fun n => _) _ _ p0 (fun n x => (np_size_bound p0 p1 hp0) _ x)).
+    { pose proof (integrable_size mu p0 p1 (c - c * / INR (S (S n)))). exact _. }
     intros x.
     assert (gn : forall n : nat, np_gap p0 p1 (c - c * / INR (S (S n))) x
                  = np_gap p0 p1 c x + c * p0 x * / INR (S (S n))).
@@ -211,7 +241,7 @@ Section Size.
             pose proof (Rmult_lt_0_compat _ _ (Rmult_lt_0_compat _ _ hc z)
                           (Rinv_pos _ (INR_S_pos (S n)))).
             linarith. }
-        refine (_ @ ap (fun w => w * p0 x) (np_cover c x r)^ @ _); cring_paths.
+        refine (_ @ ap (fun w => w * p0 x) (np_cover p0 p1 c x r)^ @ _); cring_paths.
       + (* [p₁ < c p₀]: eventually not rejected. *)
         pose proof (CV_opp _ _ (CV_plus _ _ _ _ (Un_cv_const (np_gap p0 p1 c x))
                       (CV_scal (c * p0 x) _ _ (Un_cv_shift_S _ _ Un_cv_inv_INR)))) as k.
@@ -229,5 +259,3 @@ Section Size.
   Qed.
 
 End Size.
-
-End Classical.

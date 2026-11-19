@@ -48,11 +48,6 @@ From Quince.Probability Require Import ProbabilityMeasure RandomVariable Indepen
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 
@@ -68,12 +63,12 @@ Definition PairwiseIndependentObs {Om X : Type} `{Measurable X} (P : (Om -> HPro
 
 Section Eventually.
 
-  Context {Om : Type} `{Measurable Om} `{!IsSigmaAlgebra Om}
-    (P : (Om -> HProp) -> R) `{!IsProbabilityMeasure P}.
-
   (** Finitely many properties that each hold eventually, almost surely,
       hold together eventually, almost surely. *)
-  Lemma ae_eventually_list {I : Type} (Q : I -> Om -> nat -> Type)
+  Lemma ae_eventually_list `{lem : ExcludedMiddle} `{ua : Univalence}
+      {Om : Type} `{H : Measurable Om} `{IsSigmaAlgebra0 : !IsSigmaAlgebra Om}
+      (P : (Om -> HProp) -> R) `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+      {I : Type} (Q : I -> Om -> nat -> Type)
     (hQ : forall i, ae (pmeasure P)
                        (fun w => merely {M : nat & forall n, (M <= n)%nat -> Q i w n}))
     (l : list I)
@@ -93,27 +88,33 @@ End Eventually.
 
 Section Sample.
 
-  Context {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
-    (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu} (q : X -> R) `{!IsMeasurableMap q}
-    (hq : forall x, 0 ≤ q x)
-    {Om : Type} `{Measurable Om} `{!IsSigmaAlgebra Om}
-    (P : (Om -> HProp) -> R) `{!IsProbabilityMeasure P}
-    (Y : nat -> Om -> X) `{hY : forall k, IsMeasurableMap (Y k)}
-    (hind : PairwiseIndependentObs P Y)
-    (hident : forall k, pushforward (Y k) P = pushforward (Y O) P)
-    (hlaw : epushforward (Y O) (pmeasure P) = with_density mu q).
-
   (** * 3. The strong law for a sample *)
 
   (** The mean of [g ∘ Y O] is [∫ g q dμ]. *)
-  Lemma sample_expectation (g : X -> R) `{!IsMeasurableMap g}
+  Lemma sample_expectation `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (mu : (X -> HProp) -> ennreal) `{IsMeasure0 : !IsMeasure mu} (q : X -> R)
+      `{IsMeasurableMap0 : !IsMeasurableMap q} (hq : forall x, 0 ≤ q x) {Om : Type}
+      `{H0 : Measurable Om} `{IsSigmaAlgebra1 : !IsSigmaAlgebra Om} (P : (Om -> HProp) -> R)
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (Y : nat -> Om -> X)
+      `{hY : forall k, IsMeasurableMap (Y k)}
+      (hlaw : epushforward (Y O) (pmeasure P) = with_density mu q)
+      (g : X -> R) `{!IsMeasurableMap g}
     : expectation P (fun w => g (Y O w)) = integral mu (fun x => g x * q x).
   Proof.
     unfold expectation. rewrite <- (integral_pushforward (Y O) (pmeasure P) g), hlaw.
     exact (integral_with_density mu q hq g).
   Qed.
 
-  Lemma sample_integrable (g : X -> R) `{!IsMeasurableMap g}
+  Lemma sample_integrable `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (mu : (X -> HProp) -> ennreal) `{IsMeasure0 : !IsMeasure mu} (q : X -> R)
+      `{IsMeasurableMap0 : !IsMeasurableMap q} (hq : forall x, 0 ≤ q x) {Om : Type}
+      `{H0 : Measurable Om} `{IsSigmaAlgebra1 : !IsSigmaAlgebra Om} (P : (Om -> HProp) -> R)
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (Y : nat -> Om -> X)
+      `{hY : forall k, IsMeasurableMap (Y k)}
+      (hlaw : epushforward (Y O) (pmeasure P) = with_density mu q)
+      (g : X -> R) `{!IsMeasurableMap g}
     `{!IsIntegrable mu (fun x => g x * q x)}
     : IsIntegrable (pmeasure P) (fun w => g (Y O w)).
   Proof.
@@ -123,18 +124,27 @@ Section Sample.
 
   (** The strong law: off a null event the sample means of [g] converge
       to [∫ g q dμ]. *)
-  Theorem sample_average_cv (g : X -> R) `{!IsMeasurableMap g}
+  Theorem sample_average_cv `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
+      (mu : (X -> HProp) -> ennreal) `{IsMeasure0 : !IsMeasure mu} (q : X -> R)
+      `{IsMeasurableMap0 : !IsMeasurableMap q} (hq : forall x, 0 ≤ q x) {Om : Type}
+      `{H0 : Measurable Om} `{IsSigmaAlgebra1 : !IsSigmaAlgebra Om} (P : (Om -> HProp) -> R)
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (Y : nat -> Om -> X)
+      `{hY : forall k, IsMeasurableMap (Y k)} (hind : PairwiseIndependentObs P Y)
+      (hident : forall k, pushforward (Y k) P = pushforward (Y O) P)
+      (hlaw : epushforward (Y O) (pmeasure P) = with_density mu q)
+      (g : X -> R) `{!IsMeasurableMap g}
     `{!IsIntegrable mu (fun x => g x * q x)}
     : ae (pmeasure P) (fun w => Un_cv (fun n => sum_range (fun k => g (Y k w)) (S n) * / INR (S n))
                                  (integral mu (fun x => g x * q x))).
   Proof.
-    pose proof (sample_integrable g) as gi. pose proof (_ : IsMeasurableMap g) as mg.
+    pose proof (sample_integrable mu q hq P Y hlaw g) as gi. pose proof (_ : IsMeasurableMap g) as mg.
     assert (hi : forall i j, i <> j -> IndependentRV P (fun w => g (Y i w)) (fun w => g (Y j w))).
     { intros i j ne A B mA mB. exact (hind i j ne _ _ (mg A mA) (mg B mB)). }
     assert (hl : forall k, law P (fun w => g (Y k w)) = law P (fun w => g (Y O w))).
     { intro k. exact (ap (fun Q => fun U => Q (preimage g U)) (hident k)). }
     refine (ae_mono _ _ _ _ (etemadi P (fun k w => g (Y k w)) _ hi hl)). intros w cv.
-    rewrite <- (sample_expectation g). exact cv.
+    rewrite <- (sample_expectation mu q hq P Y hlaw g). exact cv.
   Qed.
 
 End Sample.
@@ -148,5 +158,3 @@ Example pairwise_independent_obs_at {Om X : Type} `{Measurable X} (P : (Om -> HP
     = (forall i j, i <> j -> forall A B : X -> HProp, is_measurable A -> is_measurable B
          -> IndependentEvents P (preimage (Y i) A) (preimage (Y j) B))
   := idpath.
-
-End Classical.

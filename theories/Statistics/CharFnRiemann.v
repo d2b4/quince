@@ -39,21 +39,15 @@ From Quince.Statistics Require Import CharacteristicFunction.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 
 Section CharFnRiemann.
 
-  Context (Q : (R -> HProp) -> R) `{!IsProbabilityMeasure Q}.
-
   (** * 1. Expectations of Riemann sums *)
 
-  Lemma integrable_riemann_cos (a h : R) (n : nat)
+  Lemma integrable_riemann_cos `{lem : ExcludedMiddle} `{ua : Univalence}
+      (Q : (R -> HProp) -> R) `{IsProbabilityMeasure0 : !IsProbabilityMeasure Q} (a h : R) (n : nat)
     : IsIntegrable (pmeasure Q) (fun x => riemann_sum (fun t => cos (t * x)) a h n).
   Proof.
     revert a. induction n as [| n IH]; intro a.
@@ -64,7 +58,8 @@ Section CharFnRiemann.
                (fun x => riemann_sum (fun t => cos (t * x)) (a + h) h n)).
   Qed.
 
-  Lemma expectation_riemann_cos (a h : R) (n : nat)
+  Lemma expectation_riemann_cos `{lem : ExcludedMiddle} `{ua : Univalence}
+      (Q : (R -> HProp) -> R) `{IsProbabilityMeasure0 : !IsProbabilityMeasure Q} (a h : R) (n : nat)
     : expectation Q (fun x => riemann_sum (fun t => cos (t * x)) a h n)
       = riemann_sum (fun t => Re (char_fn Q t)) a h n.
   Proof.
@@ -72,7 +67,7 @@ Section CharFnRiemann.
     - exact (expectation_const Q 0).
     - pose proof (measurable_cos_scale a).
       pose proof (integrable_scal_bounded Q h (fun x => cos (a * x)) (fun x => cos_abs_le _)).
-      pose proof (integrable_riemann_cos (a + h) h n).
+      pose proof (integrable_riemann_cos Q (a + h) h n).
       change (expectation Q (fun x => h * cos (a * x)
                                       + riemann_sum (fun t => cos (t * x)) (a + h) h n)
               = h * expectation Q (fun x => cos (a * x))
@@ -86,7 +81,8 @@ Section CharFnRiemann.
   (** * 2. A modulus for [cos (t x)] *)
 
   (** [|cos (s x) - cos (t x)| ≤ h M + 2 [|x| > M]] when [|s - t| ≤ h]. *)
-  Lemma cos_scale_dist (M h s t x : R) (M0 : 0 ≤ M) (hst : Rabs (s - t) ≤ h)
+  Lemma cos_scale_dist `{lem : ExcludedMiddle} `{ua : Univalence}
+      (M h s t x : R) (M0 : 0 ≤ M) (hst : Rabs (s - t) ≤ h)
     : Rabs (cos (s * x) - cos (t * x)) ≤ h * M + 2 * rind (level_gt (fun y : R => Rabs y) M) x.
   Proof.
     set (A := level_gt (fun y : R => Rabs y) M).
@@ -106,7 +102,9 @@ Section CharFnRiemann.
       assert (z2 : (2 : R) * 0 = 0) by cring_paths. rewrite z2. linarith.
   Qed.
 
-  Lemma re_char_fn_dist (M h s t : R) (M0 : 0 ≤ M) (hst : Rabs (s - t) ≤ h)
+  Lemma re_char_fn_dist `{lem : ExcludedMiddle} `{ua : Univalence}
+      (Q : (R -> HProp) -> R) `{IsProbabilityMeasure0 : !IsProbabilityMeasure Q}
+      (M h s t : R) (M0 : 0 ≤ M) (hst : Rabs (s - t) ≤ h)
     : Rabs (Re (char_fn Q s) - Re (char_fn Q t))
       ≤ h * M + 2 * Q (level_gt (fun y : R => Rabs y) M).
   Proof.
@@ -133,7 +131,8 @@ Section CharFnRiemann.
 
   (** Every upper sum of [1 - cos (· x)] on [[-u, u]] is at least
       [2u - 2 sin (u x) / x], which is at least [u] when [|x| > 2/u]. *)
-  Lemma one_minus_cos_upper (u x S : R) (hu : 0 < u) (hx : 2 / u < Rabs x)
+  Lemma one_minus_cos_upper `{lem : ExcludedMiddle} `{ua : Univalence}
+      (u x S : R) (hu : 0 < u) (hx : 2 / u < Rabs x)
     (hS : upper_sum (fun t => 1 - cos (t * x)) (- u) u S)
     : u ≤ S.
   Proof.
@@ -175,5 +174,3 @@ Section CharFnRiemann.
   Qed.
 
 End CharFnRiemann.
-
-End Classical.

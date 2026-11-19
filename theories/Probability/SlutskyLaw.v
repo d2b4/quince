@@ -40,23 +40,18 @@ From Quince.Probability Require Import ProbabilityMeasure RandomVariable Lebesgu
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 
 Section SlutskyLaw.
 
-  Context {X : Type} `{IsSigmaAlgebra X}
-    (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}.
-
   (** * 1. The product at law level *)
 
   (** Multipliers tending to [1] in probability keep a limit law. *)
-  Theorem weak_conv_mult_one (f g : nat -> X -> R) `{forall n, IsMeasurableMap (f n)}
+  Theorem weak_conv_mult_one `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (P : (X -> HProp) -> R)
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+      (f g : nat -> X -> R) `{forall n, IsMeasurableMap (f n)}
     `{forall n, IsMeasurableMap (g n)} (Q0 : (R -> HProp) -> R) `{!IsProbabilityMeasure Q0}
     (w : weak_conv (fun n => law P (f n)) Q0) (pg : converges_in_probability P g (fun _ => 1))
     : weak_conv (fun n => law P (fun x => f n x * g n x)) Q0.
@@ -84,7 +79,10 @@ Section SlutskyLaw.
   (** * 2. Almost-sure convergence in probability *)
 
   (** Convergence off a null event implies convergence in probability. *)
-  Theorem converges_in_probability_of_as (f : nat -> X -> R) `{forall n, IsMeasurableMap (f n)}
+  Theorem converges_in_probability_of_as `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (P : (X -> HProp) -> R)
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+      (f : nat -> X -> R) `{forall n, IsMeasurableMap (f n)}
     (f0 : X -> R) `{!IsMeasurableMap f0} (cv : ae (pmeasure P) (fun x => Un_cv (fun n => f n x) (f0 x)))
     : converges_in_probability P f f0.
   Proof.
@@ -132,7 +130,7 @@ End SlutskyLaw.
 (** * 3. Examples *)
 
 (** A constant sequence converges in probability to its value. *)
-Example converges_in_probability_const {X : Type}
+Example converges_in_probability_const `{lem : ExcludedMiddle} `{ua : Univalence} {X : Type}
   `{IsSigmaAlgebra X} (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P} (f0 : X -> R)
   `{!IsMeasurableMap f0}
   : converges_in_probability P (fun _ => f0) f0.
@@ -142,5 +140,3 @@ Proof.
   intros x _ eps pe. apply tr. exists O. intros n _. unfold Rdist.
   assert (z : f0 x - f0 x = 0) by cring_paths. rewrite z, Rabs_R0. exact pe.
 Qed.
-
-End Classical.

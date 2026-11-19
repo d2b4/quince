@@ -37,11 +37,6 @@ From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation In
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 
@@ -49,12 +44,12 @@ Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 Section Identical.
 
-  Context {X : Type} `{IsSigmaAlgebra X}
-    (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}
-    (f : nat -> X -> R) (hm : forall k, IsMeasurableMap (f k)) (hl : IdenticalLaws P f).
-
   (** A function of [f k] is integrable when that of [f 0] is. *)
-  Lemma integrable_identical (g : R -> R) `{!IsMeasurableMap g}
+  Lemma integrable_identical `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (P : (X -> HProp) -> R)
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (f : nat -> X -> R)
+      (hm : forall k, IsMeasurableMap (f k)) (hl : IdenticalLaws P f)
+      (g : R -> R) `{!IsMeasurableMap g}
     `{!IsIntegrable (pmeasure P) (fun x => g (f 0%nat x))} (k : nat)
     : IsIntegrable (pmeasure P) (fun x => g (f k x)).
   Proof.
@@ -70,17 +65,13 @@ End Identical.
 (** * 2. Lindeberg's condition for i.i.d. summands *)
 
 (** [(y / c)² 1[|y / c| > ε]], the Lindeberg integrand at [y / c]. *)
-Definition scaled_tail (c eps y : R) : R
+Definition scaled_tail `{lem : ExcludedMiddle} `{ua : Univalence} (c eps y : R) : R
   := y / c * (y / c) * rind (abs_exceeds idmap eps) (y / c).
 
 Section Iid.
 
-  Context `{HasTrChoice 0 nat} {X : Type} `{IsSigmaAlgebra X}
-    (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}
-    (f : nat -> X -> R) (hm : forall k, IsMeasurableMap (f k)) (hl : IdenticalLaws P f)
-    `{!IsIntegrable (pmeasure P) (fun x => f 0%nat x * f 0%nat x)}.
-
-  #[local] Instance measurable_scaled_tail (c eps : R) : IsMeasurableMap (scaled_tail c eps).
+  #[local] Instance measurable_scaled_tail `{lem : ExcludedMiddle} `{ua : Univalence}
+      (c eps : R) : IsMeasurableMap (scaled_tail c eps).
   Proof.
     unfold scaled_tail.
     pose proof (measurable_rind (abs_exceeds idmap eps) (measurable_real_gt (fun y => Rabs y) eps)).
@@ -88,7 +79,12 @@ Section Iid.
   Qed.
 
   (** The Lindeberg sum of [f k / √(n + 1)], [k ≤ n], tends to [0]. *)
-  Theorem lindeberg_iid (eps : R) (he : 0 < eps)
+  Theorem lindeberg_iid `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (P : (X -> HProp) -> R)
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (f : nat -> X -> R)
+      (hm : forall k, IsMeasurableMap (f k)) (hl : IdenticalLaws P f)
+      `{IsIntegrable0 : !IsIntegrable (pmeasure P) (fun x => f 0%nat x * f 0%nat x)}
+      (eps : R) (he : 0 < eps)
     : Un_cv (fun n => lindeberg_sum P (fun k x => f k x / sqrt (INR (S n))) (S n) eps) 0.
   Proof.
     (* The [n + 1] terms are equal, each [E (scaled_tail (f 0))]. *)
@@ -162,12 +158,12 @@ End Iid.
 (** * 3. Examples *)
 
 (** The Lindeberg integrand vanishes at [0]. *)
-Example scaled_tail_zero (c eps : R) : scaled_tail c eps 0 = 0.
+Example scaled_tail_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+    (c eps : R) : scaled_tail c eps 0 = 0.
 Proof. unfold scaled_tail. cring_paths. Qed.
 
 (** It is [(y / c)²] on the tail [|y / c| > ε]. *)
-Example scaled_tail_in (c eps y : R) (h : eps < Rabs (y / c))
+Example scaled_tail_in `{lem : ExcludedMiddle} `{ua : Univalence}
+    (c eps y : R) (h : eps < Rabs (y / c))
   : scaled_tail c eps y = y / c * (y / c).
 Proof. unfold scaled_tail. rewrite (rind_in (abs_exceeds idmap eps) (y / c) h). cring_paths. Qed.
-
-End Classical.

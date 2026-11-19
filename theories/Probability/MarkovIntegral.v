@@ -34,35 +34,31 @@ From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 
-Definition variance {X : Type} `{Measurable X}
+Definition variance `{lem : ExcludedMiddle} `{ua : Univalence} {X : Type} `{Measurable X}
   (P : (X -> HProp) -> R) (f : X -> R) : R
   := expectation P (fun x => (f x - expectation P f) * (f x - expectation P f)).
 
-Example variance_at {X : Type} `{Measurable X}
+Example variance_at `{lem : ExcludedMiddle} `{ua : Univalence} {X : Type} `{Measurable X}
   (P : (X -> HProp) -> R) (f : X -> R)
   : variance P f = expectation P (fun x => (f x - expectation P f) * (f x - expectation P f))
   := idpath.
 
 Section Markov.
 
-  Context {X : Type} `{IsSigmaAlgebra X}
-    (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}.
-
   (** * 1. Markov's inequality *)
 
-  Definition ge_event (f : X -> R) (t : R) : X -> HProp := fun x => Build_HProp (t ≤ f x).
+  Definition ge_event `{ua : Univalence}
+      {X : Type} (f : X -> R) (t : R) : X -> HProp := fun x => Build_HProp (t ≤ f x).
 
-  Example ge_event_at (f : X -> R) (t : R) (x : X) : ge_event f t x = Build_HProp (t ≤ f x)
+  Example ge_event_at `{ua : Univalence}
+      {X : Type} (f : X -> R) (t : R) (x : X) : ge_event f t x = Build_HProp (t ≤ f x)
     := idpath.
 
-  Lemma measurable_ge_event (f : X -> R) `{!IsMeasurableMap f} (t : R)
+  Lemma measurable_ge_event `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X}
+      (f : X -> R) `{!IsMeasurableMap f} (t : R)
     : is_measurable (ge_event f t).
   Proof.
     refine (measurable_complement_of _ _ (measurable_real_lt f t) (fun x => (_, _))).
@@ -70,7 +66,10 @@ Section Markov.
     - intros n. destruct (Rle_lt_dec t (f x)) as [l | l]; [exact l | destruct (n l)].
   Qed.
 
-  Theorem markov (f : X -> R) `{!IsIntegrable (pmeasure P) f} (hf : forall x, 0 ≤ f x)
+  Theorem markov `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (P : (X -> HProp) -> R)
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+      (f : X -> R) `{!IsIntegrable (pmeasure P) f} (hf : forall x, 0 ≤ f x)
     (E : X -> HProp) (mE : is_measurable E) (t : R) (hE : forall x, E x -> t ≤ f x)
     : t * P E ≤ expectation P f.
   Proof.
@@ -85,7 +84,8 @@ Section Markov.
 
   (** * 2. Variance and Chebyshev's inequality *)
 
-  Lemma abs_le_one_plus_square (y : R) : Rabs y ≤ 1 + y * y.
+  Lemma abs_le_one_plus_square `{lem : ExcludedMiddle} `{ua : Univalence}
+      (y : R) : Rabs y ≤ 1 + y * y.
   Proof.
     pose proof (Rabs_pos y) as p.
     assert (sq : Rabs y * Rabs y = y * y).
@@ -97,7 +97,9 @@ Section Markov.
       pose proof Rlt_0_1. linarith.
   Qed.
 
-  Lemma integrable_of_square (f : X -> R) `{!IsMeasurableMap f}
+  Lemma integrable_of_square `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (P : (X -> HProp) -> R)
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (f : X -> R) `{!IsMeasurableMap f}
     `{!IsIntegrable (pmeasure P) (fun x => f x * f x)}
     : IsIntegrable (pmeasure P) f.
   Proof.
@@ -106,34 +108,40 @@ Section Markov.
   Qed.
 
   (** [(f - m)²] as a combination of [f²], [f] and a constant. *)
-  Lemma square_shift (f : X -> R) (m : R)
+  Lemma square_shift `{ua : Univalence} {X : Type} (f : X -> R) (m : R)
     : (fun x => (f x - m) * (f x - m))
       = (fun x => (f x * f x + (- (m + m)) * f x) + m * m).
   Proof. apply path_forall. intros x. cring_paths. Qed.
 
-  Lemma integrable_square_shift (f : X -> R) `{!IsMeasurableMap f}
+  Lemma integrable_square_shift `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (P : (X -> HProp) -> R)
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (f : X -> R) `{!IsMeasurableMap f}
     `{!IsIntegrable (pmeasure P) (fun x => f x * f x)} (m : R)
     : IsIntegrable (pmeasure P) (fun x => (f x - m) * (f x - m)).
   Proof.
-    pose proof (integrable_of_square f). rewrite square_shift. exact _.
+    pose proof (integrable_of_square P f). rewrite square_shift. exact _.
   Qed.
 
-  Theorem variance_formula (f : X -> R) `{!IsMeasurableMap f}
+  Theorem variance_formula `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (P : (X -> HProp) -> R)
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (f : X -> R) `{!IsMeasurableMap f}
     `{!IsIntegrable (pmeasure P) (fun x => f x * f x)}
     : variance P f = expectation P (fun x => f x * f x) - expectation P f * expectation P f.
   Proof.
-    pose proof (integrable_of_square f). unfold variance. rewrite square_shift.
+    pose proof (integrable_of_square P f). unfold variance. rewrite square_shift.
     rewrite (expectation_plus P (fun x => f x * f x + (- (expectation P f + expectation P f)) * f x)),
       (expectation_plus P (fun x => f x * f x)), (expectation_scal P _ f), expectation_const.
     1: cring_paths. all: exact _.
   Qed.
 
-  Theorem chebyshev (f : X -> R) `{!IsMeasurableMap f}
+  Theorem chebyshev `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (P : (X -> HProp) -> R)
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (f : X -> R) `{!IsMeasurableMap f}
     `{!IsIntegrable (pmeasure P) (fun x => f x * f x)} (t : R) (ht : 0 < t)
     : t * t * P (ge_event (fun x => Rabs (f x - expectation P f)) t) ≤ variance P f.
   Proof.
-    pose proof (integrable_square_shift f (expectation P f)).
-    refine (markov _ (fun x => Rle_0_sqr _) _ (measurable_ge_event _ t) (t * t) _).
+    pose proof (integrable_square_shift P f (expectation P f)).
+    refine (markov P _ (fun x => Rle_0_sqr _) _ (measurable_ge_event _ t) (t * t) _).
     intros x e. cbn in e.
     assert (sq : Rabs (f x - expectation P f) * Rabs (f x - expectation P f)
                  = (f x - expectation P f) * (f x - expectation P f)).
@@ -144,5 +152,3 @@ Section Markov.
   Qed.
 
 End Markov.
-
-End Classical.

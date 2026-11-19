@@ -37,11 +37,6 @@ From Quince.Probability Require Import ProbabilityMeasure
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 
 (** * 1. Indicators and sums over rounds *)
@@ -62,22 +57,28 @@ Proof. unfold ind. destruct (dec A) as [a | _]; [elim (n a) | reflexivity]. Qed.
 
 Section Policy.
 
-  Context {X : Type} (k : nat) (arm : nat -> Fin (S k)) (f : nat -> X -> R) (m : nat).
-
   (** [μ̂_i]: arm [i]'s mean reward in the first [m (k + 1)] rounds. *)
-  Definition explore_mean (i : Fin (S k)) (x : X) : R
+  Definition explore_mean `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} (k : nat) (arm : nat -> Fin (S k)) (f : nat -> X -> R) (m : nat)
+      (i : Fin (S k)) (x : X) : R
     := sum_range (fun t => ind (arm t = i) * f t x) (m * S k)%nat / INR m.
 
   (** The commit rule [fin_argmax]: ties go to the arm it lists last. *)
-  Definition commit (x : X) : Fin (S k) := (fin_argmax k (fun i => explore_mean i x)).1.
+  Definition commit `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} (k : nat) (arm : nat -> Fin (S k)) (f : nat -> X -> R) (m : nat)
+      (x : X) : Fin (S k) := (fin_argmax k (fun i => (explore_mean k arm f m) i x)).1.
 
   (** ETC with commit rule [c]: the schedule, then [c]. *)
-  Definition etc_action (c : X -> Fin (S k)) (t : nat) (x : X) : Fin (S k)
+  Definition etc_action
+      {X : Type} (k : nat) (arm : nat -> Fin (S k)) (m : nat)
+      (c : X -> Fin (S k)) (t : nat) (x : X) : Fin (S k)
     := if dec (t < m * S k)%nat then arm t else c x.
 
   (** [T_i(n)], the number of the first [n] rounds that play arm [i]. *)
-  Definition etc_count (c : X -> Fin (S k)) (n : nat) (i : Fin (S k)) (x : X) : R
-    := sum_range (fun t => ind (etc_action c t x = i)) n.
+  Definition etc_count
+      {X : Type} (k : nat) (arm : nat -> Fin (S k)) (m : nat)
+      (c : X -> Fin (S k)) (n : nat) (i : Fin (S k)) (x : X) : R
+    := sum_range (fun t => ind (etc_action k arm m c t x = i)) n.
 
 End Policy.
 
@@ -85,7 +86,7 @@ End Policy.
 Definition gap {k : nat} (mu : Fin (S k) -> R) (best i : Fin (S k)) : R := mu best - mu i.
 
 (** One arm paying [1] for two rounds: its explore mean is [1]. *)
-Example explore_mean_one
+Example explore_mean_one `{lem : ExcludedMiddle} `{ua : Univalence}
   : explore_mean (X := Unit) 0 (fun _ => inr tt) (fun _ _ => 1) 2 (inr tt) tt = 1.
 Proof.
   change ((0 + ind (inr tt = inr tt :> Fin 1) * 1 + ind (inr tt = inr tt :> Fin 1) * 1)
@@ -94,35 +95,31 @@ Proof.
 Qed.
 
 (** One arm, explored once: in the first three rounds it is played three times. *)
-Example etc_count_one
+Example etc_count_one `{ua : Univalence}
   : etc_count (X := Unit) 0 (fun _ => inr tt) 1 (fun _ => inr tt) 3 (inr tt) tt = 3.
 Proof. unfold etc_count. cbn. unfold ind. cbn. cring_paths. Qed.
 
 (** With one arm, [fin_argmax] commits to it. *)
-Example commit_one : commit (X := Unit) 0 (fun _ => inr tt) (fun _ _ => 1) 1 tt = inr tt.
+Example commit_one `{lem : ExcludedMiddle} `{ua : Univalence}
+    : commit (X := Unit) 0 (fun _ => inr tt) (fun _ _ => 1) 1 tt = inr tt.
 Proof. reflexivity. Qed.
 
 Example etc_action_explore
   : etc_action (X := Unit) 1 (fun _ => inr tt) 1 (fun _ => inl (inr tt)) 0 tt = inr tt.
 Proof. reflexivity. Qed.
 
-Example gap_best {k : nat} (mu : Fin (S k) -> R) (best : Fin (S k)) : gap mu best best = 0.
+Example gap_best `{ua : Univalence}
+    {k : nat} (mu : Fin (S k) -> R) (best : Fin (S k)) : gap mu best best = 0.
 Proof. unfold gap. cring_paths. Qed.
 
 (** * 3. The explore means and their sub-Gaussian gap *)
 
 Section Regret.
 
-  Context {X : Type} `{IsSigmaAlgebra X}
-    (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}
-    (k : nat) (mu : Fin (S k) -> R) (best : Fin (S k)) (hbest : forall j, mu j ≤ mu best)
-    (arm : nat -> Fin (S k)) (f : nat -> X -> R)
-    (mf : forall t, IsMeasurableMap (f t)) (hind : IndependentRVSeq P f)
-    (hsg : forall t, SubGaussian P (fun x => f t x - mu (arm t)) 1)
-    (m : nat) (hm : (0 < m)%nat)
-    (hcount : forall i, sum_range (fun t => ind (arm t = i)) (m * S k)%nat = INR m).
-
-  Lemma measurable_explore_mean (i : Fin (S k)) : IsMeasurableMap (explore_mean k arm f m i).
+  Lemma measurable_explore_mean `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (k : nat) (arm : nat -> Fin (S k))
+      (f : nat -> X -> R) (mf : forall t, IsMeasurableMap (f t)) (m : nat)
+      (i : Fin (S k)) : IsMeasurableMap (explore_mean k arm f m i).
   Proof.
     unfold explore_mean.
     apply measurable_real_mult; [| exact (measurable_real_const _)].
@@ -131,7 +128,14 @@ Section Regret.
   Qed.
 
   (** [μ̂_i - μ_i - (μ̂_b - μ_b)] is sub-Gaussian with proxy [2 / m]. *)
-  Lemma explore_gap_subgaussian (i : Fin (S k)) (hib : i <> best)
+  Lemma explore_gap_subgaussian `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (P : (X -> HProp) -> R)
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (k : nat) (mu : Fin (S k) -> R)
+      (best : Fin (S k)) (arm : nat -> Fin (S k)) (f : nat -> X -> R)
+      (mf : forall t, IsMeasurableMap (f t)) (hind : IndependentRVSeq P f)
+      (hsg : forall t, SubGaussian P (fun x => f t x - mu (arm t)) 1) (m : nat) (hm : (0 < m)%nat)
+      (hcount : forall i, sum_range (fun t => ind (arm t = i)) (m * S k)%nat = INR m)
+      (i : Fin (S k)) (hib : i <> best)
     : SubGaussian P (fun x => (explore_mean k arm f m i x - mu i)
                               - (explore_mean k arm f m best x - mu best)) (2 / INR m).
   Proof.
@@ -199,5 +203,3 @@ Section Regret.
   Qed.
 
 End Regret.
-
-End Classical.
