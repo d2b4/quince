@@ -50,11 +50,6 @@ From Quince.Differential Require Import Forms ExtDeriv Pullback PullbackExtDeriv
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance open_R.
 #[local] Existing Instance BoxContinuous.open_vec.
 
@@ -68,13 +63,14 @@ Definition face_jacobian {n k : nat} (J : fvec (R := R) k.+1 -> matrix (R := R) 
   (i : Fin k.+1) (e : R) : fvec (R := R) k -> matrix (R := R) n k
   := fun t r q => J (vec_insert k i e t) r (fskip k i q).
 
-Definition cube_integral {n k : nat}
+Definition cube_integral `{lem : ExcludedMiddle} `{ua : Univalence} {n k : nat}
   (c : fvec (R := R) k -> fvec (R := R) n) (J : fvec (R := R) k -> matrix (R := R) n k)
   (w : form n k) : R
   := integral (lebesgue_vec k)
        (fun t => rind (unit_cube k) t * pullback c J w t (fun q => fbasis k q)).
 
-Lemma pullback_face `{Funext} {n k : nat} (c : fvec (R := R) k.+1 -> fvec (R := R) n)
+Lemma pullback_face `{ua : Univalence}
+    `{Funext} {n k : nat} (c : fvec (R := R) k.+1 -> fvec (R := R) n)
   (J : fvec (R := R) k.+1 -> matrix (R := R) n k.+1) (w : form n k) (i : Fin k.+1) (e : R)
   (t : fvec (R := R) k)
   : pullback (face c i e) (face_jacobian J i e) w t (fun q => fbasis k q)
@@ -90,7 +86,8 @@ Section Coefficients.
 
   Context `{Funext}.
 
-  Lemma continuous_vec_insert (k : nat) (i : Fin k.+1) (e : R)
+  Lemma continuous_vec_insert `{lem : ExcludedMiddle} `{ua : Univalence}
+      (k : nat) (i : Fin k.+1) (e : R)
     : IsContinuous (vec_insert k i e).
   Proof.
     apply (continuous_of_continuous_at sup_dist). intro x.
@@ -104,7 +101,8 @@ Section Coefficients.
 
   (** A form with continuous partials on all of [R]ⁿ has continuous
       coefficients. *)
-  Lemma iscontinuous_form_coeff {n k : nat} (w : form n k)
+  Lemma iscontinuous_form_coeff `{lem : ExcludedMiddle} `{ua : Univalence}
+      {n k : nat} (w : form n k)
     (P : list (Fin n) -> form n k) (hP : IsFormPartialsOn (fun _ => Build_HProp Unit) 1 w P)
     (v : Fin k -> fvec (R := R) n)
     : IsContinuous (fun y : Fin n -> R => w y v).
@@ -125,7 +123,8 @@ Section Cube.
   Context `{HasTrChoice 0 nat}.
 
   (** The integral over the unit cube of a difference on two faces. *)
-  Lemma integral_face_minus {k : nat} (f : (Fin k.+1 -> R) -> R) `{!IsContinuous f}
+  Lemma integral_face_minus `{lem : ExcludedMiddle} `{ua : Univalence}
+      {k : nat} (f : (Fin k.+1 -> R) -> R) `{!IsContinuous f}
     (i : Fin k.+1)
     : integral (lebesgue_vec k)
         (fun t => rind (unit_cube k) t * (f (vec_insert k i 1 t) - f (vec_insert k i 0 t)))
@@ -148,7 +147,8 @@ Section Cube.
   (** Sjamaar's Theorem 5.11 for one cube [c] of class [C²] on all of
       [R^(k+1)], its Jacobian read from its partials, and a form [w] of
       class [C¹]. *)
-  Theorem stokes_cube {n k : nat} (c : fvec (R := R) k.+1 -> fvec (R := R) n)
+  Theorem stokes_cube `{lem : ExcludedMiddle} `{ua : Univalence}
+      {n k : nat} (c : fvec (R := R) k.+1 -> fvec (R := R) n)
     (Pc : Fin n -> list (Fin k.+1) -> fvec (R := R) k.+1 -> R)
     (hPc : forall r, prod (IsIteratedPartialsOn (fun _ => Build_HProp Unit) 2 (fun t => c t r) (Pc r))
                           (PartialsContinuousOn (fun _ => Build_HProp Unit) 2 (Pc r)))
@@ -198,5 +198,3 @@ Proof. reflexivity. Qed.
 Example face_jacobian_identity (t : fvec (R := R) 1)
   : face_jacobian (n := 2) (fun _ r q => kronecker 2 r q) (inr tt) 0 t (inr tt) (inr tt) = 0.
 Proof. exact (kronecker_inr_inl _). Qed.
-
-End Classical.

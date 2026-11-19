@@ -47,11 +47,6 @@ From Quince.Functional Require Import Normed.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Bounded linear maps *)
 
 Class IsBoundedLinear {K E F : Type} `{Plus E, Scalar K E} `{Plus F, Scalar K F}
@@ -70,14 +65,15 @@ Section Operations.
   Context {E F : Type} `{Plus E, Zero E, Neg E, Scalar K E} `{Plus F, Zero F, Neg F, Scalar K F}
     (nE : E -> R) (nF : F -> R) `{!IsNormedModule E abs nE} `{!IsNormedModule F abs nF}.
 
-  Global Instance isboundedlinear_idmap : IsBoundedLinear (K := K) nE nE idmap.
+  Global Instance isboundedlinear_idmap `{ua : Univalence} : IsBoundedLinear (K := K) nE nE idmap.
   Proof.
     refine (Build_IsBoundedLinear _ _ _ _ _ _ _ _ _ _ _ _).
     refine (tr (1; (Rlt_le_incl _ _ Rlt_0_1, fun v => Rle_rewrite_r _ (Rle_refl _)))).
     cring_paths.
   Qed.
 
-  Global Instance isboundedlinear_zero : IsBoundedLinear (K := K) nE nF (fun _ => 0).
+  Global Instance isboundedlinear_zero `{ua : Univalence}
+      : IsBoundedLinear (K := K) nE nF (fun _ => 0).
   Proof.
     refine (Build_IsBoundedLinear _ _ _ _ _ _ _ _ _ _ _ _).
     - constructor.
@@ -90,7 +86,8 @@ Section Operations.
 
   Context (A B : E -> F) `{!IsBoundedLinear (K := K) nE nF A} `{!IsBoundedLinear (K := K) nE nF B}.
 
-  Global Instance isboundedlinear_plus : IsBoundedLinear (K := K) nE nF (fun v => A v + B v).
+  Global Instance isboundedlinear_plus `{lem : ExcludedMiddle} `{ua : Univalence}
+      : IsBoundedLinear (K := K) nE nF (fun v => A v + B v).
   Proof.
     refine (Build_IsBoundedLinear _ _ _ _ _ _ _ _ _ _ _ _).
     - constructor.
@@ -105,7 +102,8 @@ Section Operations.
         refine (Rle_rewrite_r (_ : c * nE v + d * nE v = _) _); [cring_paths | linarith].
   Qed.
 
-  Global Instance isboundedlinear_neg : IsBoundedLinear (K := K) nE nF (fun v => - A v).
+  Global Instance isboundedlinear_neg `{lem : ExcludedMiddle} `{ua : Univalence}
+      : IsBoundedLinear (K := K) nE nF (fun v => - A v).
   Proof.
     refine (Build_IsBoundedLinear _ _ _ _ _ _ _ _ _ _ _ _).
     - constructor.
@@ -118,7 +116,8 @@ Section Operations.
 
 End Operations.
 
-Global Instance isboundedlinear_scalar {K : Type} `{IsCommutativeRing K} (abs : K -> R)
+Global Instance isboundedlinear_scalar `{ua : Univalence}
+    {K : Type} `{IsCommutativeRing K} (abs : K -> R)
   `{!IsAbsValue abs} {E F : Type} `{Plus E, Zero E, Neg E, Scalar K E}
   `{Plus F, Zero F, Neg F, Scalar K F} (nE : E -> R) (nF : F -> R)
   `{!IsNormedModule E abs nE} `{!IsNormedModule F abs nF} (k : K) (A : E -> F)
@@ -139,7 +138,8 @@ Section Compose.
     (nE : E -> R) (nF : F -> R) (nG : G -> R) (A : E -> F) (B : F -> G)
     `{!IsBoundedLinear (K := K) nE nF A} `{!IsBoundedLinear (K := K) nF nG B}.
 
-  Global Instance isboundedlinear_compose : IsBoundedLinear (K := K) nE nG (fun v => B (A v)).
+  Global Instance isboundedlinear_compose `{ua : Univalence}
+      : IsBoundedLinear (K := K) nE nG (fun v => B (A v)).
   Proof.
     refine (Build_IsBoundedLinear _ _ _ _ _ _ _ _ _ _ _ _).
     pose proof (bounded_const nE nF A) as a. pose proof (bounded_const nF nG B) as b.
@@ -161,7 +161,8 @@ Section Rescaling.
     (nE : E -> R) (nF : F -> R) `{!IsNormedModule E abs nE} `{!IsNormedModule F abs nF}.
 
   (** A vector of norm [0] is [0], and its image has norm [0]. *)
-  Lemma norm_image_of_norm_zero (A : E -> F) `{!IsModuleHom (R := K) A} (v : E) (e : nE v = 0)
+  Lemma norm_image_of_norm_zero `{ua : Univalence}
+      (A : E -> F) `{!IsModuleHom (R := K) A} (v : E) (e : nE v = 0)
     : nF (A v) = 0.
   Proof.
     rewrite (normed_zero (abs := abs) (nrm := nE) v e), (modulehom_zero (R := K) A).
@@ -170,7 +171,8 @@ Section Rescaling.
 
   (** A bound on the vectors of norm [s] is a bound on all of them,
       rescaled by [s]. *)
-  Lemma bound_of_scaled `{!IsAbsSurjective abs} (A : E -> F) `{!IsModuleHom (R := K) A} (s b : R) (hs : 0 < s)
+  Lemma bound_of_scaled `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{!IsAbsSurjective abs} (A : E -> F) `{!IsModuleHom (R := K) A} (s b : R) (hs : 0 < s)
     (h : forall v : E, nE v = s -> nF (A v) ≤ b) (v : E)
     : nF (A v) ≤ b / s * nE v.
   Proof.
@@ -199,7 +201,8 @@ Section Rescaling.
   Context `{Funext}.
 
   (** Axler's 6.48, one direction: this one needs no rescaling. *)
-  Theorem continuous_of_bounded_linear (A : E -> F) `{!IsBoundedLinear (K := K) nE nF A}
+  Theorem continuous_of_bounded_linear `{lem : ExcludedMiddle} `{ua : Univalence}
+      (A : E -> F) `{!IsBoundedLinear (K := K) nE nF A}
     : @IsContinuous E F (open_metric (norm_dist nE)) (open_metric (norm_dist nF)) A.
   Proof.
     apply (continuous_of_continuous_at (norm_dist nE) A). intro x.
@@ -215,7 +218,8 @@ Section Rescaling.
   (** Axler's 6.48, the other, under [IsAbsSurjective], which [R] and
       [C] satisfy: continuity at [0] bounds the vectors of norm [r / 2],
       and [bound_of_scaled] does the rest. *)
-  Theorem bounded_linear_of_continuous `{!IsAbsSurjective abs} (A : E -> F) `{!IsModuleHom (R := K) A}
+  Theorem bounded_linear_of_continuous `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{!IsAbsSurjective abs} (A : E -> F) `{!IsModuleHom (R := K) A}
     (cA : @IsContinuous E F (open_metric (norm_dist nE)) (open_metric (norm_dist nF)) A)
     : IsBoundedLinear (K := K) nE nF A.
   Proof.
@@ -241,7 +245,8 @@ End Rescaling.
 
 (** * 5. Linear functionals *)
 
-Lemma isbounded_iff {V : Type} `{Plus V, Zero V, Neg V, Scalar R V} (ip : V -> V -> R)
+Lemma isbounded_iff `{lem : ExcludedMiddle} `{ua : Univalence}
+    {V : Type} `{Plus V, Zero V, Neg V, Scalar R V} (ip : V -> V -> R)
   `{!IsInnerProduct V ip} (f : V -> R) `{!IsModuleHom (R := R) f}
   : IsBounded ip f <-> IsBoundedLinear (K := R) (inner_norm ip) Rabs f.
 Proof.
@@ -253,6 +258,5 @@ Qed.
 (** * 6. Examples *)
 
 (** The identity of [R] is bounded, by the instance at [IsNormed R Rabs]. *)
-Example isboundedlinear_idmap_R : IsBoundedLinear (K := R) Rabs Rabs (idmap : R -> R) := _.
-
-End Classical.
+Example isboundedlinear_idmap_R `{lem : ExcludedMiddle} `{ua : Univalence}
+    : IsBoundedLinear (K := R) Rabs Rabs (idmap : R -> R) := _.

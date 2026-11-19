@@ -31,21 +31,17 @@ From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Dist MinM
 From Quince.Numbers Require Import Linarith.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Argmax along an enumeration *)
 
-Local Definition Rle_dich (x y : R) : (x ≤ y) + (y ≤ x)
+Local Definition Rle_dich `{lem : ExcludedMiddle} `{ua : Univalence} (x y : R) : (x ≤ y) + (y ≤ x)
   := match Rle_lt_dec x y with inl l => inl l | inr l => inr (Rlt_le_incl _ _ l) end.
 
-Definition fin_argmax (m : nat) (g : Fin (S m) -> R)
+Definition fin_argmax `{lem : ExcludedMiddle} `{ua : Univalence} (m : nat) (g : Fin (S m) -> R)
   : {k : Fin (S m) & forall j, g j ≤ g k}
   := fin_argmax_by Rle Rle_refl Rle_trans Rle_dich m g.
 
-Definition fin_argmax_at (n : nat) (k0 : Fin n) (g : Fin n -> R)
+Definition fin_argmax_at `{lem : ExcludedMiddle} `{ua : Univalence}
+    (n : nat) (k0 : Fin n) (g : Fin n -> R)
   : {k : Fin n & forall j, g j ≤ g k}
   := fin_argmax_at_by Rle Rle_refl Rle_trans Rle_dich n k0 g.
 
@@ -57,7 +53,8 @@ Section Argmax.
 
   Definition IsArgmax (g : X -> R) (a : X) : Type := forall a', g a' ≤ g a.
 
-  Lemma argmax_merely (g : X -> R) (x0 : merely X) : merely {a : X & IsArgmax g a}.
+  Lemma argmax_merely `{lem : ExcludedMiddle} `{ua : Univalence}
+      (g : X -> R) (x0 : merely X) : merely {a : X & IsArgmax g a}.
   Proof. exact (argmax_merely_by Rle Rle_refl Rle_trans Rle_dich g x0). Qed.
 
   Definition argmax_value (g : X -> R) (p : {a : X & IsArgmax g a}) : R := g p.1.
@@ -65,37 +62,43 @@ Section Argmax.
   Global Instance weaklyconstant_argmax_value (g : X -> R) : WeaklyConstant (argmax_value g)
     := fun p q => Rle_antisym _ _ (q.2 p.1) (p.2 q.1).
 
-  Definition amax (g : X -> R) (x0 : merely X) : R
+  Definition amax `{lem : ExcludedMiddle} `{ua : Univalence} (g : X -> R) (x0 : merely X) : R
     := merely_rec_hset (argmax_value g) (argmax_merely g x0).
 
-  Lemma amax_at (g : X -> R) (x0 : merely X) (a : X) (h : IsArgmax g a) : amax g x0 = g a.
+  Lemma amax_at `{lem : ExcludedMiddle} `{ua : Univalence}
+      (g : X -> R) (x0 : merely X) (a : X) (h : IsArgmax g a) : amax g x0 = g a.
   Proof.
     unfold amax. exact (ap (merely_rec_hset (argmax_value g)) (path_ishprop _ (tr (a; h)))).
   Qed.
 
-  Lemma amax_ge (g : X -> R) (x0 : merely X) (a : X) : g a ≤ amax g x0.
+  Lemma amax_ge `{lem : ExcludedMiddle} `{ua : Univalence}
+      (g : X -> R) (x0 : merely X) (a : X) : g a ≤ amax g x0.
   Proof.
     refine (Trunc_rec (fun p => _) (argmax_merely g x0)). destruct p as [b hb].
     rewrite (amax_at g x0 b hb). exact (hb a).
   Qed.
 
-  Lemma amax_le (g : X -> R) (x0 : merely X) (c : R) (h : forall a, g a ≤ c) : amax g x0 ≤ c.
+  Lemma amax_le `{lem : ExcludedMiddle} `{ua : Univalence}
+      (g : X -> R) (x0 : merely X) (c : R) (h : forall a, g a ≤ c) : amax g x0 ≤ c.
   Proof.
     refine (Trunc_rec (fun p => _) (argmax_merely g x0)). destruct p as [b hb].
     rewrite (amax_at g x0 b hb). exact (h b).
   Qed.
 
-  Lemma amax_attained (g : X -> R) (x0 : merely X) : merely {a : X & (IsArgmax g a * (amax g x0 = g a))%type}.
+  Lemma amax_attained `{lem : ExcludedMiddle} `{ua : Univalence}
+      (g : X -> R) (x0 : merely X) : merely {a : X & (IsArgmax g a * (amax g x0 = g a))%type}.
   Proof.
     refine (Trunc_functor (-1) _ (argmax_merely g x0)). intros [a h].
     exact (a; (h, amax_at g x0 a h)).
   Qed.
 
-  Lemma amax_mono (g h : X -> R) (x0 : merely X) (l : forall a, g a ≤ h a)
+  Lemma amax_mono `{lem : ExcludedMiddle} `{ua : Univalence}
+      (g h : X -> R) (x0 : merely X) (l : forall a, g a ≤ h a)
     : amax g x0 ≤ amax h x0.
   Proof. exact (amax_le g x0 _ (fun a => Rle_trans _ _ _ (l a) (amax_ge h x0 a))). Qed.
 
-  Lemma amax_ext (g h : X -> R) (x0 : merely X) (e : forall a, g a = h a)
+  Lemma amax_ext `{lem : ExcludedMiddle} `{ua : Univalence}
+      (g h : X -> R) (x0 : merely X) (e : forall a, g a = h a)
     : amax g x0 = amax h x0.
   Proof.
     apply Rle_antisym; apply amax_mono; intros a.
@@ -103,7 +106,8 @@ Section Argmax.
     - exact (transport (fun t => t ≤ g a) (e a) (Rle_refl _)).
   Qed.
 
-  Lemma amax_dist (g h : X -> R) (x0 : merely X) (c : R) (l : forall a, Rdist (g a) (h a) ≤ c)
+  Lemma amax_dist `{lem : ExcludedMiddle} `{ua : Univalence}
+      (g h : X -> R) (x0 : merely X) (c : R) (l : forall a, Rdist (g a) (h a) ≤ c)
     : Rdist (amax g x0) (amax h x0) ≤ c.
   Proof.
     assert (bound : forall (u v : X -> R), (forall a, Rdist (u a) (v a) ≤ c)
@@ -120,7 +124,8 @@ End Argmax.
 
 (** * 3. Examples *)
 
-Example amax_fin_two (g : Fin 2 -> R) (x0 : merely (Fin 2))
+Example amax_fin_two `{lem : ExcludedMiddle} `{ua : Univalence}
+    (g : Fin 2 -> R) (x0 : merely (Fin 2))
   : amax g x0 = Rmax (g (inl (inr tt))) (g (inr tt)).
 Proof.
   apply Rle_antisym.
@@ -130,7 +135,6 @@ Proof.
   - exact (Rmax_lub _ _ _ (amax_ge g x0 _) (amax_ge g x0 _)).
 Qed.
 
-Example fin_argmax_one (g : Fin 1 -> R) : (fin_argmax 0 g).1 = inr tt.
+Example fin_argmax_one `{lem : ExcludedMiddle} `{ua : Univalence}
+    (g : Fin 1 -> R) : (fin_argmax 0 g).1 = inr tt.
 Proof. reflexivity. Qed.
-
-End Classical.

@@ -54,11 +54,6 @@ From Quince.MDP Require Import Pmf PmfExpectation Mdp BellmanPolicy BellmanOptim
   OptimalPolicy.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section QValues.
 
   Context {X : Type} `{Finite X} {A : X -> Type} `{forall s, Finite (A s)}
@@ -70,17 +65,19 @@ Section QValues.
 
   (** * 1. The Q-values of a rule *)
 
-  Definition qvalue (σ : DecRule) (s : X) (a : A s) : R := av (ltv σ) s a.
+  Definition qvalue `{lem : ExcludedMiddle} `{ua : Univalence}
+      (σ : DecRule) (s : X) (a : A s) : R := av (ltv σ) s a.
 
-  Lemma qvalue_expect (σ : DecRule) (s : X) (a : A s)
+  Lemma qvalue_expect `{lem : ExcludedMiddle} `{ua : Univalence} (σ : DecRule) (s : X) (a : A s)
     : qvalue σ s a = pmf_expect (t s a) (fun x => reward s a x + γ * ltv σ x).
   Proof. unfold qvalue, act_value. rewrite pmf_expect_plus, pmf_expect_scal. reflexivity. Qed.
 
-  Theorem ltv_qvalue (σ : DecRule) (s : X) : ltv σ s = qvalue σ s (σ s).
+  Theorem ltv_qvalue `{lem : ExcludedMiddle} `{ua : Univalence}
+      (σ : DecRule) (s : X) : ltv σ s = qvalue σ s (σ s).
   Proof. exact (ltv_bellman t reward γ hγ0 hγ1 σ s)^. Qed.
 
   (** The Bellman equation of [σ] on its Q-values. *)
-  Theorem qvalue_bellman (σ : DecRule) (s : X) (a : A s)
+  Theorem qvalue_bellman `{lem : ExcludedMiddle} `{ua : Univalence} (σ : DecRule) (s : X) (a : A s)
     : qvalue σ s a
       = pmf_expect (t s a) (reward s a) + γ * pmf_expect (t s a) (fun x => qvalue σ x (σ x)).
   Proof.
@@ -88,7 +85,8 @@ Section QValues.
     rewrite (pmf_expect_ext _ _ _ (ltv_qvalue σ)). reflexivity.
   Qed.
 
-  Lemma act_value_mono (W W' : X -> R) (h : forall x, W x ≤ W' x) (s : X) (a : A s)
+  Lemma act_value_mono `{ua : Univalence}
+      (W W' : X -> R) (h : forall x, W x ≤ W' x) (s : X) (a : A s)
     : av W s a ≤ av W' s a.
   Proof.
     apply Rplus_le_compat_l. exact (Rmult_le_compat_l _ _ _ hγ0 (pmf_expect_le _ _ _ h)).
@@ -96,22 +94,27 @@ Section QValues.
 
   (** * 2. The Bellman operator on Q-functions *)
 
-  Definition qmax (Q : {s : X & A s} -> R) (s : X) : R := amax (fun a => Q (s; a)) (inh s).
+  Definition qmax `{lem : ExcludedMiddle} `{ua : Univalence}
+      (Q : {s : X & A s} -> R) (s : X) : R := amax (fun a => Q (s; a)) (inh s).
 
-  Definition bellman_q (Q : {s : X & A s} -> R) (sa : {s : X & A s}) : R
+  Definition bellman_q `{lem : ExcludedMiddle} `{ua : Univalence}
+      (Q : {s : X & A s} -> R) (sa : {s : X & A s}) : R
     := av (qmax Q) sa.1 sa.2.
 
-  Lemma bellman_q_expect (Q : {s : X & A s} -> R) (s : X) (a : A s)
+  Lemma bellman_q_expect `{lem : ExcludedMiddle} `{ua : Univalence}
+      (Q : {s : X & A s} -> R) (s : X) (a : A s)
     : bellman_q Q (s; a) = pmf_expect (t s a) (fun x => reward s a x + γ * qmax Q x).
   Proof. unfold bellman_q, act_value. rewrite pmf_expect_plus, pmf_expect_scal. reflexivity. Qed.
 
-  Lemma qmax_dist (Q Q' : {s : X & A s} -> R) : sup_dist (qmax Q) (qmax Q') ≤ sup_dist Q Q'.
+  Lemma qmax_dist `{lem : ExcludedMiddle} `{ua : Univalence}
+      (Q Q' : {s : X & A s} -> R) : sup_dist (qmax Q) (qmax Q') ≤ sup_dist Q Q'.
   Proof.
     apply sup_dist_le; [exact (sup_dist_nonneg Q Q') |]. intros s.
     exact (amax_dist _ _ (inh s) _ (fun a => coord_le_sup_dist Q Q' (s; a))).
   Qed.
 
-  Global Instance iscontraction_bellman_q : IsContraction sup_dist γ bellman_q.
+  Global Instance iscontraction_bellman_q `{lem : ExcludedMiddle} `{ua : Univalence}
+      : IsContraction sup_dist γ bellman_q.
   Proof.
     split; [exact hγ0 | exact hγ1 |]. intros Q Q'. apply sup_dist_le.
     - exact (Rmult_le_pos _ _ hγ0 (sup_dist_nonneg Q Q')).
@@ -125,50 +128,57 @@ Section QValues.
 
   Local Notation V := (opt_value inh t reward γ hγ0 hγ1).
 
-  Definition opt_q : {s : X & A s} -> R
+  Definition opt_q `{lem : ExcludedMiddle} `{ua : Univalence} : {s : X & A s} -> R
     := (banach_fixed_point sup_dist γ bellman_q (tr (fun _ => 0))).1.
 
-  Theorem opt_q_fixed : bellman_q opt_q = opt_q.
+  Theorem opt_q_fixed `{lem : ExcludedMiddle} `{ua : Univalence} : bellman_q opt_q = opt_q.
   Proof. exact (banach_fixed_point sup_dist γ bellman_q (tr (fun _ => 0))).2. Qed.
 
-  Theorem opt_q_unique (Q : {s : X & A s} -> R) (h : bellman_q Q = Q) : Q = opt_q.
+  Theorem opt_q_unique `{lem : ExcludedMiddle} `{ua : Univalence}
+      (Q : {s : X & A s} -> R) (h : bellman_q Q = Q) : Q = opt_q.
   Proof. exact (fixed_point_unique sup_dist γ bellman_q Q _ h opt_q_fixed). Qed.
 
   (** The maximum of a fixed point over the actions is a fixed point of
       the optimal Bellman operator, so it is the optimal value. *)
-  Theorem bellman_q_fixed_max (Q : {s : X & A s} -> R) (h : bellman_q Q = Q)
+  Theorem bellman_q_fixed_max `{lem : ExcludedMiddle} `{ua : Univalence}
+      (Q : {s : X & A s} -> R) (h : bellman_q Q = Q)
     : bellman_max_op inh t reward γ (qmax Q) = qmax Q.
   Proof.
     apply path_forall. intros s. unfold bellman_max_op, qmax at 2.
     apply amax_ext. intros a. exact (ap10 h (s; a)).
   Qed.
 
-  Theorem qmax_opt_q : qmax opt_q = V.
+  Theorem qmax_opt_q `{lem : ExcludedMiddle} `{ua : Univalence} : qmax opt_q = V.
   Proof. exact (opt_value_unique inh t reward γ hγ0 hγ1 _ (bellman_q_fixed_max _ opt_q_fixed)). Qed.
 
-  Theorem opt_q_act_value (s : X) (a : A s) : opt_q (s; a) = av V s a.
+  Theorem opt_q_act_value `{lem : ExcludedMiddle} `{ua : Univalence}
+      (s : X) (a : A s) : opt_q (s; a) = av V s a.
   Proof. rewrite <- qmax_opt_q. exact (ap10 opt_q_fixed (s; a))^. Qed.
 
   (** A rule taking at every state an action maximal for the optimal
       Q-function is optimal. *)
-  Theorem greedy_q_ltv (σ : DecRule) (g : forall s, IsArgmax (fun a => opt_q (s; a)) (σ s))
+  Theorem greedy_q_ltv `{lem : ExcludedMiddle} `{ua : Univalence}
+      (σ : DecRule) (g : forall s, IsArgmax (fun a => opt_q (s; a)) (σ s))
     : ltv σ = V.
   Proof.
     apply (greedy_ltv inh t reward γ hγ0 hγ1). intros s a.
     rewrite <- !opt_q_act_value. exact (g s a).
   Qed.
 
-  Theorem qvalue_le_opt_q (σ : DecRule) (s : X) (a : A s) : qvalue σ s a ≤ opt_q (s; a).
+  Theorem qvalue_le_opt_q `{lem : ExcludedMiddle} `{ua : Univalence}
+      (σ : DecRule) (s : X) (a : A s) : qvalue σ s a ≤ opt_q (s; a).
   Proof.
     rewrite opt_q_act_value. apply act_value_mono.
     exact (ltv_le_opt_value inh t reward γ hγ0 hγ1 σ).
   Qed.
 
-  Theorem qvalue_optimal (σ : DecRule) (e : ltv σ = V) (s : X) (a : A s)
+  Theorem qvalue_optimal `{lem : ExcludedMiddle} `{ua : Univalence}
+      (σ : DecRule) (e : ltv σ = V) (s : X) (a : A s)
     : qvalue σ s a = opt_q (s; a).
   Proof. unfold qvalue. rewrite e. exact (opt_q_act_value s a)^. Qed.
 
-  Theorem q_value_iteration (Q0 : {s : X & A s} -> R) (e : R) (p : 0 < e)
+  Theorem q_value_iteration `{lem : ExcludedMiddle} `{ua : Univalence}
+      (Q0 : {s : X & A s} -> R) (e : R) (p : 0 < e)
     : merely {N : nat & forall n, (N <= n)%nat
                 -> sup_dist opt_q (nat_iter n bellman_q Q0) < e}.
   Proof.
@@ -181,7 +191,8 @@ End QValues.
 
 (** * 4. Examples *)
 
-Example bellman_q_constant (r γ : R) (Q : {_ : Unit & Unit} -> R)
+Example bellman_q_constant `{lem : ExcludedMiddle} `{ua : Univalence}
+    (r γ : R) (Q : {_ : Unit & Unit} -> R)
   : bellman_q (A := fun _ : Unit => Unit) (fun _ => tr tt) (fun _ _ => pmf_ret tt)
       (fun _ _ _ => r) γ Q (tt; tt)
     = r + γ * Q (tt; tt).
@@ -192,7 +203,8 @@ Qed.
 
 (** One state, one action paid [r]: the Q-value is the long-term value,
     [r / (1 - γ)]. *)
-Example qvalue_constant (r γ : R) (hγ0 : 0 ≤ γ) (hγ1 : γ < 1)
+Example qvalue_constant `{lem : ExcludedMiddle} `{ua : Univalence}
+    (r γ : R) (hγ0 : 0 ≤ γ) (hγ1 : γ < 1)
   : qvalue (A := fun _ : Unit => Unit) (fun _ _ => pmf_ret tt) (fun _ _ _ => r) γ hγ0 hγ1
       (fun _ => tt) tt tt * (1 - γ) = r.
 Proof.
@@ -200,7 +212,8 @@ Proof.
 Qed.
 
 (** The same process: the optimal Q-function is that Q-value too. *)
-Example opt_q_constant `{Funext} (r γ : R) (hγ0 : 0 ≤ γ) (hγ1 : γ < 1)
+Example opt_q_constant `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{Funext} (r γ : R) (hγ0 : 0 ≤ γ) (hγ1 : γ < 1)
   : opt_q (A := fun _ : Unit => Unit) (fun _ => tr tt) (fun _ _ => pmf_ret tt)
       (fun _ _ _ => r) γ hγ0 hγ1 (tt; tt) * (1 - γ) = r.
 Proof.
@@ -208,5 +221,3 @@ Proof.
                 (greedy_q_ltv _ _ _ γ hγ0 hγ1 _ (fun _ 'tt => Rle_refl _))).
   exact (qvalue_constant r γ hγ0 hγ1).
 Qed.
-
-End Classical.

@@ -43,11 +43,6 @@ From Quince.Measure Require Import SigmaAlgebra Borel ExtendedReal
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 #[local] Existing Instance measurable_ennreal.
@@ -55,7 +50,7 @@ Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 (** * 1. Images under an invertible matrix *)
 
 (** [A E = B⁻¹(E)] for [B] the inverse of [A]. *)
-Lemma image_matrix_inverse {n : nat} (A B : matrix (R := R) n n)
+Lemma image_matrix_inverse `{ua : Univalence} {n : nat} (A B : matrix (R := R) n n)
   (inv : matrix_inverse A B) (E : (Fin n -> R) -> HProp)
   : subset_image (matrix_apply A) E = preimage (matrix_apply B) E.
 Proof.
@@ -71,7 +66,7 @@ Qed.
 
 (** Tao's Exercise 1.2.21, the measurability of [T(E)], for invertible
     [T] and Borel [E]. *)
-Theorem measurable_image_invertible {n : nat}
+Theorem measurable_image_invertible `{lem : ExcludedMiddle} `{ua : Univalence} {n : nat}
   (A B : matrix (R := R) n n) (inv : matrix_inverse A B)
   (E : (Fin n -> R) -> HProp) (mE : is_measurable E)
   : is_measurable (subset_image (matrix_apply A) E).
@@ -83,14 +78,16 @@ Qed.
 (** * 2. Hyperplanes are null *)
 
 (** The hyperplane [{x | a · x = c}]. *)
-Definition affine_hyperplane (n : nat) (a : Fin n -> R) (c : R) : (Fin n -> R) -> HProp
+Definition affine_hyperplane `{ua : Univalence}
+    (n : nat) (a : Fin n -> R) (c : R) : (Fin n -> R) -> HProp
   := fun x => Build_HProp (dot a x = c).
 
-Example affine_hyperplane_at (n : nat) (a : Fin n -> R) (c : R) (x : Fin n -> R)
+Example affine_hyperplane_at `{ua : Univalence} (n : nat) (a : Fin n -> R) (c : R) (x : Fin n -> R)
   : affine_hyperplane n a c x = Build_HProp (sum_fin n (fun l => a l * x l) = c)
   := idpath.
 
-Lemma measurable_affine_hyperplane (n : nat) (a : Fin n -> R)
+Lemma measurable_affine_hyperplane `{lem : ExcludedMiddle} `{ua : Univalence}
+    (n : nat) (a : Fin n -> R)
   (c : R)
   : is_measurable (affine_hyperplane n a c).
 Proof. exact (measurable_linear_form n a (point c) (measurable_point c)). Qed.
@@ -101,7 +98,8 @@ Section Hyperplanes.
 
   (** A non-zero last coefficient: each line along the last coordinate
       meets the hyperplane in one point. *)
-  Lemma lebesgue_vec_hyperplane_last (n : nat) (a : Fin n.+1 -> R) (c : R)
+  Lemma lebesgue_vec_hyperplane_last `{lem : ExcludedMiddle} `{ua : Univalence}
+      (n : nat) (a : Fin n.+1 -> R) (c : R)
     (h : a (inr tt) <> 0)
     : lebesgue_vec n.+1 (affine_hyperplane n.+1 a c) = 0.
   Proof.
@@ -124,7 +122,8 @@ Section Hyperplanes.
 
   (** A zero last coefficient: each section along the last coordinate is
       the hyperplane of the other coefficients. *)
-  Lemma lebesgue_vec_hyperplane_init (n : nat) (a : Fin n.+1 -> R) (c : R) (h : a (inr tt) = 0)
+  Lemma lebesgue_vec_hyperplane_init `{lem : ExcludedMiddle} `{ua : Univalence}
+      (n : nat) (a : Fin n.+1 -> R) (c : R) (h : a (inr tt) = 0)
     (hn : lebesgue_vec n (affine_hyperplane n (fun k => a (inl k)) c) = 0)
     : lebesgue_vec n.+1 (affine_hyperplane n.+1 a c) = 0.
   Proof.
@@ -139,7 +138,8 @@ Section Hyperplanes.
     - exact (lintegral_zero _).
   Qed.
 
-  Theorem lebesgue_vec_hyperplane (n : nat) (a : Fin n -> R) (c : R)
+  Theorem lebesgue_vec_hyperplane `{lem : ExcludedMiddle} `{ua : Univalence}
+      (n : nat) (a : Fin n -> R) (c : R)
     (ha : merely {l : Fin n & a l <> 0})
     : lebesgue_vec n (affine_hyperplane n a c) = 0.
   Proof.
@@ -157,7 +157,8 @@ End Hyperplanes.
 
 (** * 3. Images under a singular matrix *)
 
-Lemma nonzero_coord `{Funext} (n : nat) (v : Fin n -> R) (hv : v <> 0)
+Lemma nonzero_coord `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{Funext} (n : nat) (v : Fin n -> R) (hv : v <> 0)
   : merely {l : Fin n & v l <> 0}.
 Proof.
   destruct (LEM (merely {l : Fin n & v l <> 0}) _) as [w | w]; [exact w |].
@@ -168,7 +169,8 @@ Qed.
 
 (** A singular [T] maps into the hyperplane [a · y = 0] of a non-zero
     vector [a] of the kernel of [Tᵀ]. *)
-Lemma singular_hyperplane `{Funext} (n : nat) (T : matrix (R := R) n n)
+Lemma singular_hyperplane `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{Funext} (n : nat) (T : matrix (R := R) n n)
   (d : det T = 0)
   : {a : Fin n -> R
      & prod (merely {l : Fin n & a l <> 0}) (forall x, affine_hyperplane n a 0 (matrix_apply T x))}.
@@ -186,7 +188,7 @@ Qed.
 
 (** Tao's Exercise 1.2.21 for [det T = 0]: the image [T(E)] of any set
     lies in a measurable [λⁿ]-null set. *)
-Theorem lebesgue_vec_singular_image `{HasTrChoice 0 nat}
+Theorem lebesgue_vec_singular_image `{lem : ExcludedMiddle} `{ua : Univalence} `{HasTrChoice 0 nat}
   (n : nat) (T : matrix (R := R) n n) (d : det T = 0)
   : {N : (Fin n -> R) -> HProp
      & prod (prod (is_measurable N) (lebesgue_vec n N = 0))
@@ -197,5 +199,3 @@ Proof.
           ((measurable_affine_hyperplane n a 0, lebesgue_vec_hyperplane n a 0 ha), _)).
   intros E y. refine (Trunc_rec _). intros [x [_ p]]. destruct p. exact (ta x).
 Qed.
-
-End Classical.

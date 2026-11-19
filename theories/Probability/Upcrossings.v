@@ -38,20 +38,16 @@ From Quince.Numbers Require Import Linarith.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section Upcrossings.
 
   Context (a b : R).
 
   (** * 1. The automaton *)
 
-  Definition upc_z (y : nat -> R) (n : nat) : R := Rmax (y n - a) 0.
+  Definition upc_z `{lem : ExcludedMiddle} `{ua : Univalence}
+      (y : nat -> R) (n : nat) : R := Rmax (y n - a) 0.
 
-  Fixpoint upc_in (y : nat -> R) (n : nat) : Bool
+  Fixpoint upc_in `{lem : ExcludedMiddle} `{ua : Univalence} (y : nat -> R) (n : nat) : Bool
     := match n with
        | O => if Rle_lt_dec (y O) a then true else false
        | S n => if upc_in y n
@@ -59,38 +55,44 @@ Section Upcrossings.
                 else (if Rle_lt_dec (y (S n)) a then true else false)
        end.
 
-  Fixpoint upc_count (y : nat -> R) (n : nat) : R
+  Fixpoint upc_count `{lem : ExcludedMiddle} `{ua : Univalence} (y : nat -> R) (n : nat) : R
     := match n with
        | O => 0
        | S n => upc_count y n
                 + (if upc_in y n then (if Rle_lt_dec b (y (S n)) then 1 else 0) else 0)
        end.
 
-  Fixpoint upc_gain (y : nat -> R) (n : nat) : R
+  Fixpoint upc_gain `{lem : ExcludedMiddle} `{ua : Univalence} (y : nat -> R) (n : nat) : R
     := match n with
        | O => 0
        | S n => upc_gain y n + (if upc_in y n then upc_z y (S n) - upc_z y n else 0)
        end.
 
-  Example upc_count_zero (y : nat -> R) : upc_count y O = 0 := idpath.
+  Example upc_count_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+      (y : nat -> R) : upc_count y O = 0 := idpath.
 
-  Example upc_gain_zero (y : nat -> R) : upc_gain y O = 0 := idpath.
+  Example upc_gain_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+      (y : nat -> R) : upc_gain y O = 0 := idpath.
 
-  Example upc_in_zero (y : nat -> R) (h : y O ≤ a) : upc_in y O = true.
+  Example upc_in_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+      (y : nat -> R) (h : y O ≤ a) : upc_in y O = true.
   Proof. cbn. destruct (Rle_lt_dec (y O) a) as [_ | l]; [reflexivity |]. apply Empty_rec. linarith. Qed.
 
   (** * 2. The bound *)
 
-  Lemma upc_z_nonneg (y : nat -> R) (n : nat) : 0 ≤ upc_z y n.
+  Lemma upc_z_nonneg `{lem : ExcludedMiddle} `{ua : Univalence}
+      (y : nat -> R) (n : nat) : 0 ≤ upc_z y n.
   Proof. exact (Rmax_r _ _). Qed.
 
-  Lemma upc_z_low (y : nat -> R) (n : nat) (h : y n ≤ a) : upc_z y n = 0.
+  Lemma upc_z_low `{lem : ExcludedMiddle} `{ua : Univalence}
+      (y : nat -> R) (n : nat) (h : y n ≤ a) : upc_z y n = 0.
   Proof. apply Rmax_right. linarith. Qed.
 
-  Lemma upc_z_high (y : nat -> R) (n : nat) (h : b ≤ y n) : b - a ≤ upc_z y n.
+  Lemma upc_z_high `{lem : ExcludedMiddle} `{ua : Univalence}
+      (y : nat -> R) (n : nat) (h : b ≤ y n) : b - a ≤ upc_z y n.
   Proof. refine (Rle_trans _ _ _ _ (Rmax_l _ _)). linarith. Qed.
 
-  Lemma upc_invariant (y : nat -> R) (n : nat)
+  Lemma upc_invariant `{lem : ExcludedMiddle} `{ua : Univalence} (y : nat -> R) (n : nat)
     : (b - a) * upc_count y n + (if upc_in y n then upc_z y n else 0) ≤ upc_gain y n.
   Proof.
     induction n as [| n IH].
@@ -109,12 +111,11 @@ Section Upcrossings.
         * linarith.
   Qed.
 
-  Theorem upc_count_le (y : nat -> R) (n : nat) : (b - a) * upc_count y n ≤ upc_gain y n.
+  Theorem upc_count_le `{lem : ExcludedMiddle} `{ua : Univalence}
+      (y : nat -> R) (n : nat) : (b - a) * upc_count y n ≤ upc_gain y n.
   Proof.
     pose proof (upc_invariant y n) as h. pose proof (upc_z_nonneg y n). revert h.
     generalize ((b - a) * upc_count y n). intros p h. destruct (upc_in y n); linarith.
   Qed.
 
 End Upcrossings.
-
-End Classical.

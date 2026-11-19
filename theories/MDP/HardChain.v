@@ -37,22 +37,19 @@ From Quince.Analysis Require Import FiniteArgmax.
 From Quince.MDP Require Import Pmf PmfExpectation BellmanOptimal QValues.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. A two-point mass function *)
 
 (** The mass function giving [b] the weight [q] and [c] the rest. *)
-Definition pmf_two {B : Type} (q : R) (hq0 : 0 ≤ q) (hq1 : q ≤ 1) (b c : B) : Pmf B.
+Definition pmf_two `{lem : ExcludedMiddle} `{ua : Univalence}
+    {B : Type} (q : R) (hq0 : 0 ≤ q) (hq1 : q ≤ 1) (b c : B) : Pmf B.
 Proof.
   refine (Build_Pmf [(q, b), (1 - q, c)] (hq0, (_, tt)) _).
   - change (0 ≤ 1 - q). linarith.
   - cbn. cring_paths.
 Defined. (* data: its outcomes are computed with *)
 
-Lemma pmf_two_expect {B : Type} (q : R) (hq0 : 0 ≤ q) (hq1 : q ≤ 1) (b c : B) (f : B -> R)
+Lemma pmf_two_expect `{lem : ExcludedMiddle} `{ua : Univalence}
+    {B : Type} (q : R) (hq0 : 0 ≤ q) (hq1 : q ≤ 1) (b c : B) (f : B -> R)
   : pmf_expect (pmf_two q hq0 hq1 b c) f = q * f b + (1 - q) * f c.
 Proof. cbn. cring_paths. Qed.
 
@@ -86,7 +83,8 @@ Section HardChain.
     | _ => tr tt
     end.
 
-  Definition hc_trans (x : hc_state) : hc_action x -> Pmf hc_state :=
+  Definition hc_trans `{lem : ExcludedMiddle} `{ua : Univalence}
+      (x : hc_state) : hc_action x -> Pmf hc_state :=
     match x return hc_action x -> Pmf hc_state with
     | inl (inl s) => fun a => pmf_ret (hc_stay (s, a))
     | inl (inr z) => fun _ => pmf_two (p z) (hp0 z) (hp1 z) (hc_stay z) (hc_sink z)
@@ -101,7 +99,7 @@ Section HardChain.
     end.
 
   (** A draw from [stay z] stays with probability [p z]. *)
-  Lemma hc_stay_draw (z : S * Ac)
+  Lemma hc_stay_draw `{lem : ExcludedMiddle} `{ua : Univalence} (z : S * Ac)
     : pmf_expect (hc_trans (hc_stay z) tt)
         (fun x => match x with inl (inr _) => 1 | _ => 0 end) = p z.
   Proof. cbn. cring_paths. Qed.
@@ -112,23 +110,25 @@ Section HardChain.
 
   Local Notation V := (opt_value hc_inh hc_trans hc_reward γ hγ0 hγ1).
 
-  Lemma hc_denom_pos (z : S * Ac) : 0 < 1 - γ * p z.
+  Lemma hc_denom_pos `{lem : ExcludedMiddle} `{ua : Univalence} (z : S * Ac) : 0 < 1 - γ * p z.
   Proof.
     pose proof (Rmult_le_compat_l _ _ _ hγ0 (hp1 z)). linarith.
   Qed.
 
   (** The candidate optimal value. *)
-  Definition hc_value (x : hc_state) : R :=
+  Definition hc_value `{lem : ExcludedMiddle} `{ua : Univalence} (x : hc_state) : R :=
     match x with
     | inl (inl s) => amax (fun a => γ / (1 - γ * p (s, a))) inhA
     | inl (inr z) => / (1 - γ * p z)
     | inr _ => 0
     end.
 
-  Lemma amax_unit (g : Unit -> R) : amax g (tr tt) = g tt.
+  Lemma amax_unit `{lem : ExcludedMiddle} `{ua : Univalence}
+      (g : Unit -> R) : amax g (tr tt) = g tt.
   Proof. apply amax_at. intros []. exact (Rle_refl _). Qed.
 
-  Theorem hc_value_fixed : bellman_max_op hc_inh hc_trans hc_reward γ hc_value = hc_value.
+  Theorem hc_value_fixed `{lem : ExcludedMiddle} `{ua : Univalence}
+      : bellman_max_op hc_inh hc_trans hc_reward γ hc_value = hc_value.
   Proof.
     apply path_forall. intros [[s | z] | z]; unfold bellman_max_op, act_value.
     - apply amax_ext. intros a. cbn. cring_paths.
@@ -138,11 +138,11 @@ Section HardChain.
     - refine (amax_unit _ @ _). cbn. cring_paths.
   Qed.
 
-  Theorem hc_opt_value : V = hc_value.
+  Theorem hc_opt_value `{lem : ExcludedMiddle} `{ua : Univalence} : V = hc_value.
   Proof. exact (opt_value_unique _ _ _ _ _ _ _ hc_value_fixed)^. Qed.
 
   (** The optimal Q-function at a start state: [γ/(1 - γp(s, a))]. *)
-  Theorem hc_opt_q (s : S) (a : Ac)
+  Theorem hc_opt_q `{lem : ExcludedMiddle} `{ua : Univalence} (s : S) (a : Ac)
     : opt_q hc_inh hc_trans hc_reward γ hγ0 hγ1 (hc_start s; a) = γ / (1 - γ * p (s, a)).
   Proof.
     rewrite opt_q_act_value, hc_opt_value. unfold act_value. cbn. cring_paths.
@@ -152,7 +152,8 @@ End HardChain.
 
 (** * 4. Examples *)
 
-Example pmf_two_outcomes (q : R) (hq0 : 0 ≤ q) (hq1 : q ≤ 1)
+Example pmf_two_outcomes `{lem : ExcludedMiddle} `{ua : Univalence}
+    (q : R) (hq0 : 0 ≤ q) (hq1 : q ≤ 1)
   : pmf_outcomes (pmf_two q hq0 hq1 true false) = [(q, true), (1 - q, false)]%list := idpath.
 
 Example hc_reward_stay {S Ac : Type} (z : S * Ac) (x' : hc_state)
@@ -160,10 +161,9 @@ Example hc_reward_stay {S Ac : Type} (z : S * Ac) (x' : hc_state)
 
 Example hc_action_start {S Ac : Type} (s : S) : hc_action (Ac := Ac) (hc_start s) = Ac := idpath.
 
-Example hc_value_sink {S Ac : Type} `{Finite Ac} (inhA : merely Ac) (p : S * Ac -> R) (γ : R) (z : S * Ac)
+Example hc_value_sink `{lem : ExcludedMiddle} `{ua : Univalence}
+    {S Ac : Type} `{Finite Ac} (inhA : merely Ac) (p : S * Ac -> R) (γ : R) (z : S * Ac)
   : hc_value inhA p γ (hc_sink z) = 0 := idpath.
 
 Example hc_inh_stay {S Ac : Type} (inhA : merely Ac) (z : S * Ac)
   : hc_inh inhA (hc_stay z) = tr tt := idpath.
-
-End Classical.

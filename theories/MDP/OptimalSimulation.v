@@ -44,11 +44,6 @@ From Quince.MDP Require Import Pmf Mdp BellmanPolicy BellmanResidual
   BellmanOptimal OptimalPolicy QValues.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section OptimalSimulation.
 
   Context `{Funext} {X : Type} `{Finite X} {A : X -> Type} `{forall s, Finite (A s)}
@@ -71,7 +66,8 @@ Section OptimalSimulation.
 
   (** * 2. The value of a rule greedy for the first model *)
 
-  Theorem ltv_greedy_sim (σt : DecRule) (g : IsGreedy t reward γ Vt σt) (s : X)
+  Theorem ltv_greedy_sim `{lem : ExcludedMiddle} `{ua : Univalence}
+      (σt : DecRule) (g : IsGreedy t reward γ Vt σt) (s : X)
     : ltv u reward σt γ hγ0 hγ1 s - Vt s = Du σt s (fun x => pair_dev Vt x (σt x)).
   Proof.
     refine (bellman_residual u reward γ hγ0 hγ1 σt s Vt @ _).
@@ -86,14 +82,16 @@ Section OptimalSimulation.
 
   (** * 3. The optimal values compared *)
 
-  Theorem opt_value_sim_lower (σt : DecRule) (g : IsGreedy t reward γ Vt σt) (s : X)
+  Theorem opt_value_sim_lower `{lem : ExcludedMiddle} `{ua : Univalence}
+      (σt : DecRule) (g : IsGreedy t reward γ Vt σt) (s : X)
     : Du σt s (fun x => pair_dev Vt x (σt x)) ≤ Vu s - Vt s.
   Proof.
     rewrite <- (ltv_greedy_sim σt g s).
     pose proof (ltv_le_opt_value inh u reward γ hγ0 hγ1 σt s). linarith.
   Qed.
 
-  Theorem opt_value_sim_upper (σu : DecRule) (g : IsGreedy u reward γ Vu σu) (s : X)
+  Theorem opt_value_sim_upper `{lem : ExcludedMiddle} `{ua : Univalence}
+      (σu : DecRule) (g : IsGreedy u reward γ Vu σu) (s : X)
     : Vu s - Vt s ≤ Du σu s (fun x => pair_dev Vt x (σu x)).
   Proof.
     rewrite <- (ap10 (greedy_ltv inh u reward γ hγ0 hγ1 σu g) s).
@@ -105,7 +103,8 @@ Section OptimalSimulation.
   Qed.
 
   (** Lemma 2 in value form: both bounds, for greedy rules that merely exist. *)
-  Theorem opt_value_close (τ : R) (h : forall x a, Rabs (pair_dev Vt x a) ≤ τ) (s : X)
+  Theorem opt_value_close `{lem : ExcludedMiddle} `{ua : Univalence}
+      (τ : R) (h : forall x a, Rabs (pair_dev Vt x a) ≤ τ) (s : X)
     : Rabs (Vu s - Vt s) ≤ τ * / (1 - γ).
   Proof.
     pose proof (greedy_merely inh t reward γ Vt) as gt.
@@ -123,7 +122,8 @@ Section OptimalSimulation.
 
   (** [Q*_u - Q*_t] is [γ P_u (V*_u - V*_t)] plus the pair deviation at
       [V*_t]. *)
-  Theorem opt_q_close (e τ : R) (he : forall x, Rabs (Vu x - Vt x) ≤ e)
+  Theorem opt_q_close `{lem : ExcludedMiddle} `{ua : Univalence}
+      (e τ : R) (he : forall x, Rabs (Vu x - Vt x) ≤ e)
     (hτ : forall x a, Rabs (pair_dev Vt x a) ≤ τ) (s : X) (a : A s)
     : Rabs (opt_q inh u reward γ hγ0 hγ1 (s; a) - opt_q inh t reward γ hγ0 hγ1 (s; a))
       ≤ γ * e + τ.
@@ -146,9 +146,7 @@ End OptimalSimulation.
 (** * 5. Examples *)
 
 (** A model does not deviate from itself. *)
-Example pair_dev_self {X : Type} {A : X -> Type} (t : forall s, A s -> Pmf X)
+Example pair_dev_self `{ua : Univalence} {X : Type} {A : X -> Type} (t : forall s, A s -> Pmf X)
   (reward : forall s, A s -> X -> R) (γ : R) (W : X -> R) (s : X) (a : A s)
   : pair_dev t t reward γ W s a = 0.
 Proof. unfold pair_dev. cring_paths. Qed.
-
-End Classical.

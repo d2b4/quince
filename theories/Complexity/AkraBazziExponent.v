@@ -38,27 +38,25 @@ From Quince.Analysis Require Import Continuity IntermediateValue Exp ExpDerivati
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The sum and its terms *)
 
 (** [Σ_{i<k} a i b i^p]. *)
-Definition ab_sum (k : nat) (a b : nat -> R) (p : R) : R
+Definition ab_sum `{lem : ExcludedMiddle} `{ua : Univalence} (k : nat) (a b : nat -> R) (p : R) : R
   := sum_range (fun i => a i * Rpower (b i) p) k.
 
-Example ab_sum_one (p : R) : ab_sum 1 (fun _ => 2) (fun _ => 1) p = 0 + 2 * exp (p * ln 1)
+Example ab_sum_one `{lem : ExcludedMiddle} `{ua : Univalence}
+    (p : R) : ab_sum 1 (fun _ => 2) (fun _ => 1) p = 0 + 2 * exp (p * ln 1)
   := idpath.
 
-Lemma ab_sum_power (k : nat) (a b : nat -> R) (hb0 : forall i, (i < k)%nat -> 0 < b i) (p : R)
+Lemma ab_sum_power `{lem : ExcludedMiddle} `{ua : Univalence}
+    (k : nat) (a b : nat -> R) (hb0 : forall i, (i < k)%nat -> 0 < b i) (p : R)
   : ab_sum k a b p = sum_range (fun i => a i * power (b i) p) k.
 Proof.
   exact (fold_range_ext _ _ _ _ k (fun i hi => ap (mult (a i)) (power_pos_base _ _ (hb0 i hi))^)).
 Qed.
 
-Lemma ab_term_lt (a b p q : R) (ha : 0 < a) (hb0 : 0 < b) (hb1 : b < 1) (hpq : p < q)
+Lemma ab_term_lt `{lem : ExcludedMiddle} `{ua : Univalence}
+    (a b p q : R) (ha : 0 < a) (hb0 : 0 < b) (hb1 : b < 1) (hpq : p < q)
   : a * Rpower b q < a * Rpower b p.
 Proof.
   refine (Rmult_lt_compat_l _ _ _ ha (exp_increasing _ _ _)).
@@ -66,7 +64,8 @@ Proof.
   linarith.
 Qed.
 
-Lemma ab_term_le (a b p q : R) (ha : 0 ≤ a) (hb0 : 0 < b) (hb1 : b < 1) (hpq : p ≤ q)
+Lemma ab_term_le `{lem : ExcludedMiddle} `{ua : Univalence}
+    (a b p q : R) (ha : 0 ≤ a) (hb0 : 0 < b) (hb1 : b < 1) (hpq : p ≤ q)
   : a * Rpower b q ≤ a * Rpower b p.
 Proof.
   refine (Rmult_le_compat_l _ _ _ ha (exp_le _ _ _)).
@@ -76,7 +75,8 @@ Qed.
 
 (** * 2. Continuity and monotonicity *)
 
-Lemma continuity_ab_sum (k : nat) (a b : nat -> R) (p : R) : continuity_pt (ab_sum k a b) p.
+Lemma continuity_ab_sum `{lem : ExcludedMiddle} `{ua : Univalence}
+    (k : nat) (a b : nat -> R) (p : R) : continuity_pt (ab_sum k a b) p.
 Proof.
   unfold ab_sum. induction k as [| k IH].
   - exact (continuity_pt_const 0 p).
@@ -92,13 +92,15 @@ Section Exponent.
     (hb0 : forall i, (i < k)%nat -> 0 < b i)
     (hb1 : forall i, (i < k)%nat -> b i < 1).
 
-  Lemma ab_sum_le (p q : R) (hpq : p ≤ q) : ab_sum k a b q ≤ ab_sum k a b p.
+  Lemma ab_sum_le `{lem : ExcludedMiddle} `{ua : Univalence}
+      (p q : R) (hpq : p ≤ q) : ab_sum k a b q ≤ ab_sum k a b p.
   Proof.
     exact (sum_range_le _ _ k
              (fun i hi => ab_term_le _ _ _ _ (Rlt_le_incl _ _ (ha i hi)) (hb0 i hi) (hb1 i hi) hpq)).
   Qed.
 
-  Lemma ab_sum_lt (p q : R) (hpq : p < q) : ab_sum k a b q < ab_sum k a b p.
+  Lemma ab_sum_lt `{lem : ExcludedMiddle} `{ua : Univalence}
+      (p q : R) (hpq : p < q) : ab_sum k a b q < ab_sum k a b p.
   Proof.
     destruct k as [| m].
     - destruct (not_lt_zero_r _ hk).
@@ -110,7 +112,8 @@ Section Exponent.
       linarith.
   Qed.
 
-  Lemma ab_sum_inj (p q : R) (e : ab_sum k a b p = ab_sum k a b q) : p = q.
+  Lemma ab_sum_inj `{lem : ExcludedMiddle} `{ua : Univalence}
+      (p q : R) (e : ab_sum k a b p = ab_sum k a b q) : p = q.
   Proof.
     destruct (Rle_lt_dec p q) as [h | h].
     - destruct (Rle_lt_dec q p) as [h' | h'].
@@ -121,9 +124,9 @@ Section Exponent.
 
   (** * 3. The two ends *)
 
-  Definition ab_lo : R := - (ln (a 0) * / ln (b 0)).
+  Definition ab_lo `{lem : ExcludedMiddle} `{ua : Univalence} : R := - (ln (a 0) * / ln (b 0)).
 
-  Lemma ab_sum_lo : 1 ≤ ab_sum k a b ab_lo.
+  Lemma ab_sum_lo `{lem : ExcludedMiddle} `{ua : Univalence} : 1 ≤ ab_sum k a b ab_lo.
   Proof.
     destruct k as [| m]; [destruct (not_lt_zero_r _ hk) |].
     unfold ab_sum. rewrite sum_range_shift.
@@ -142,9 +145,10 @@ Section Exponent.
     linarith.
   Qed.
 
-  Definition ab_hi : R := sum_range (fun i => Rabs (- (ln (sum_range a k) * / ln (b i)))) k.
+  Definition ab_hi `{lem : ExcludedMiddle} `{ua : Univalence}
+      : R := sum_range (fun i => Rabs (- (ln (sum_range a k) * / ln (b i)))) k.
 
-  Lemma ab_sum_hi : ab_sum k a b ab_hi ≤ 1.
+  Lemma ab_sum_hi `{lem : ExcludedMiddle} `{ua : Univalence} : ab_sum k a b ab_hi ≤ 1.
   Proof.
     assert (hA : 0 < sum_range a k).
     { destruct k as [| m]; [destruct (not_lt_zero_r _ hk) |]. cbn.
@@ -180,7 +184,7 @@ Section Exponent.
 
   (** * 4. The exponent *)
 
-  Theorem ab_exponent : {p : R & ab_sum k a b p = 1}.
+  Theorem ab_exponent `{lem : ExcludedMiddle} `{ua : Univalence} : {p : R & ab_sum k a b p = 1}.
   Proof.
     destruct (ivt_value_rev (ab_sum k a b) (Rmin ab_lo ab_hi) ab_hi 1 (Rmin_r _ _)
                 (fun x _ _ => continuity_ab_sum k a b x)
@@ -188,7 +192,8 @@ Section Exponent.
     exact (p; e).
   Qed.
 
-  Theorem contr_ab_exponent : Contr {p : R & ab_sum k a b p = 1}.
+  Theorem contr_ab_exponent `{lem : ExcludedMiddle} `{ua : Univalence}
+      : Contr {p : R & ab_sum k a b p = 1}.
   Proof.
     refine (contr_inhabited_hprop _ ab_exponent).
     apply hprop_allpath. intros [p e] [q e'].
@@ -199,31 +204,34 @@ End Exponent.
 
 (** * 5. Examples *)
 
-Example ab_lo_unit (b : nat -> R) : ab_lo (fun _ => 1) b = - (ln 1 * / ln (b 0)) := idpath.
+Example ab_lo_unit `{lem : ExcludedMiddle} `{ua : Univalence}
+    (b : nat -> R) : ab_lo (fun _ => 1) b = - (ln 1 * / ln (b 0)) := idpath.
 
-Example ab_hi_one (a b : nat -> R) : ab_hi 1 a b = 0 + Rabs (- (ln (0 + a 0) * / ln (b 0)))
+Example ab_hi_one `{lem : ExcludedMiddle} `{ua : Univalence}
+    (a b : nat -> R) : ab_hi 1 a b = 0 + Rabs (- (ln (0 + a 0) * / ln (b 0)))
   := idpath.
 
 (** Leighton's first example, p. 2: [T(x) = 2 T(x/4) + 3 T(x/6) + Θ(x log x)] has [p = 1]. *)
 Definition leighton_a (i : nat) : R := match i with O => 2 | _ => 3 end.
 
-Definition leighton_b (i : nat) : R := match i with O => / 4 | _ => / 6 end.
+Definition leighton_b `{lem : ExcludedMiddle} `{ua : Univalence}
+    (i : nat) : R := match i with O => / 4 | _ => / 6 end.
 
 Example leighton_a_one : leighton_a 1 = 3 := idpath.
 
-Example leighton_b_zero : leighton_b 0 = / 4 := idpath.
+Example leighton_b_zero `{lem : ExcludedMiddle} `{ua : Univalence} : leighton_b 0 = / 4 := idpath.
 
-Example leighton_exponent_one : ab_sum 2 leighton_a leighton_b 1 = 1.
+Example leighton_exponent_one `{lem : ExcludedMiddle} `{ua : Univalence}
+    : ab_sum 2 leighton_a leighton_b 1 = 1.
 Proof.
   unfold ab_sum; cbn.
   rewrite (Rpower_1 (/ 4)), (Rpower_1 (/ 6)) by (apply Rinv_pos; linarith).
   linarith.
 Qed.
 
-Example leighton_exponent (p : R) (e : ab_sum 2 leighton_a leighton_b p = 1) : p = 1.
+Example leighton_exponent `{lem : ExcludedMiddle} `{ua : Univalence}
+    (p : R) (e : ab_sum 2 leighton_a leighton_b p = 1) : p = 1.
 Proof.
   refine (ab_sum_inj 2 _ leighton_a leighton_b _ _ _ p 1 (e @ leighton_exponent_one^)).
   all: intros [| [| i]] hi; cbn; linarith.
 Qed.
-
-End Classical.

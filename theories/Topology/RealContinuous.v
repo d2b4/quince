@@ -39,11 +39,6 @@ From Quince.Topology Require Import Space Metric MetricLimit RealMetric Compact 
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section RealContinuous.
 
   Context `{Funext} {X : Type} (d : X -> X -> R) `{!IsMetric d}.
@@ -53,11 +48,13 @@ Section RealContinuous.
 
   (** * 1. The epsilon-delta form *)
 
-  Definition continuous_real_at (f : X -> R) (x : X) : Type
+  Definition continuous_real_at `{lem : ExcludedMiddle} `{ua : Univalence}
+      (f : X -> R) (x : X) : Type
     := forall e : R, 0 < e
        -> merely {r : R & (0 < r) * (forall y, d x y < r -> Rabs (f y - f x) < e)}%type.
 
-  Lemma continuous_real_iff (f : X -> R) : IsContinuous f <-> (forall x, continuous_real_at f x).
+  Lemma continuous_real_iff `{lem : ExcludedMiddle} `{ua : Univalence}
+      (f : X -> R) : IsContinuous f <-> (forall x, continuous_real_at f x).
   Proof.
     split.
     - intros c x e p. pose proof (fst (continuous_at_metric_iff d Rdist f x)
@@ -73,7 +70,8 @@ Section RealContinuous.
 
   (** Two moduli give a common one, their minimum. *)
 
-  Lemma continuous_real_at_two (f g : X -> R) (x : X) (cf : continuous_real_at f x)
+  Lemma continuous_real_at_two `{lem : ExcludedMiddle} `{ua : Univalence}
+      (f g : X -> R) (x : X) (cf : continuous_real_at f x)
     (cg : continuous_real_at g x) (e : R) (p : 0 < e)
     : merely {r : R & (0 < r) * (forall y, d x y < r
                                   -> (Rabs (f y - f x) < e) * (Rabs (g y - g x) < e))}%type.
@@ -87,13 +85,15 @@ Section RealContinuous.
 
   (** * 2. Constants, sums and multiples *)
 
-  Lemma continuous_real_const (c : R) : IsContinuous (fun _ : X => c).
+  Lemma continuous_real_const `{lem : ExcludedMiddle} `{ua : Univalence}
+      (c : R) : IsContinuous (fun _ : X => c).
   Proof.
     apply (snd (continuous_real_iff _)). intros x e p. refine (tr (1; (Rlt_0_1, fun y _ => _))).
     assert (e1 : c - c = 0) by cring_paths. rewrite e1, Rabs_R0. exact p.
   Qed.
 
-  Lemma continuous_real_plus (f g : X -> R) (cf : IsContinuous f) (cg : IsContinuous g)
+  Lemma continuous_real_plus `{lem : ExcludedMiddle} `{ua : Univalence}
+      (f g : X -> R) (cf : IsContinuous f) (cg : IsContinuous g)
     : IsContinuous (fun x => f x + g x).
   Proof.
     apply (snd (continuous_real_iff _)). intros x e p.
@@ -107,7 +107,8 @@ Section RealContinuous.
     rewrite e1. linarith.
   Qed.
 
-  Lemma continuous_real_opp (f : X -> R) (cf : IsContinuous f) : IsContinuous (fun x => - f x).
+  Lemma continuous_real_opp `{lem : ExcludedMiddle} `{ua : Univalence}
+      (f : X -> R) (cf : IsContinuous f) : IsContinuous (fun x => - f x).
   Proof.
     apply (snd (continuous_real_iff _)). intros x e p.
     pose proof (fst (continuous_real_iff f) cf x e p) as h. strip_truncations.
@@ -116,11 +117,13 @@ Section RealContinuous.
     rewrite e1, Rabs_Ropp. exact (h y b).
   Qed.
 
-  Lemma continuous_real_minus (f g : X -> R) (cf : IsContinuous f) (cg : IsContinuous g)
+  Lemma continuous_real_minus `{lem : ExcludedMiddle} `{ua : Univalence}
+      (f g : X -> R) (cf : IsContinuous f) (cg : IsContinuous g)
     : IsContinuous (fun x => f x - g x).
   Proof. exact (continuous_real_plus f _ cf (continuous_real_opp g cg)). Qed.
 
-  Lemma continuous_real_scal (c : R) (f : X -> R) (cf : IsContinuous f)
+  Lemma continuous_real_scal `{lem : ExcludedMiddle} `{ua : Univalence}
+      (c : R) (f : X -> R) (cf : IsContinuous f)
     : IsContinuous (fun x => c * f x).
   Proof.
     apply (snd (continuous_real_iff _)). intros x e p. pose proof (Rabs_pos c) as hc.
@@ -137,7 +140,8 @@ Section RealContinuous.
 
   (** * 3. Absolute values, maxima and minima *)
 
-  Lemma continuous_real_abs (f : X -> R) (cf : IsContinuous f)
+  Lemma continuous_real_abs `{lem : ExcludedMiddle} `{ua : Univalence}
+      (f : X -> R) (cf : IsContinuous f)
     : IsContinuous (fun x => Rabs (f x)).
   Proof.
     apply (snd (continuous_real_iff _)). intros x e p.
@@ -146,7 +150,8 @@ Section RealContinuous.
     exact (Rle_lt_trans _ _ _ (Rabs_triang_inv2 (f y) (f x)) (h y b)).
   Qed.
 
-  Lemma continuous_real_max (f g : X -> R) (cf : IsContinuous f) (cg : IsContinuous g)
+  Lemma continuous_real_max `{lem : ExcludedMiddle} `{ua : Univalence}
+      (f g : X -> R) (cf : IsContinuous f) (cg : IsContinuous g)
     : IsContinuous (fun x => Rmax (f x) (g x)).
   Proof.
     apply (snd (continuous_real_iff _)). intros x e p.
@@ -162,7 +167,8 @@ Section RealContinuous.
     apply Rabs_def1; linarith.
   Qed.
 
-  Lemma continuous_real_min (f g : X -> R) (cf : IsContinuous f) (cg : IsContinuous g)
+  Lemma continuous_real_min `{lem : ExcludedMiddle} `{ua : Univalence}
+      (f g : X -> R) (cf : IsContinuous f) (cg : IsContinuous g)
     : IsContinuous (fun x => Rmin (f x) (g x)).
   Proof.
     apply (snd (continuous_real_iff _)). intros x e p.
@@ -180,7 +186,8 @@ Section RealContinuous.
 
   (** * 4. Strict-inequality sets *)
 
-  Lemma open_lt (u v : X -> R) (cu : IsContinuous u) (cv : IsContinuous v)
+  Lemma open_lt `{lem : ExcludedMiddle} `{ua : Univalence}
+      (u v : X -> R) (cu : IsContinuous u) (cv : IsContinuous v)
     : is_open (fun t => Build_HProp (u t < v t)).
   Proof.
     apply (open_of_locally d). intros t p. apply (snd (locally_metric_iff d t _)).
@@ -196,7 +203,8 @@ Section RealContinuous.
   (** * 5. Boundedness on a compact space *)
 
   (** The image of [K] is compact, so it lies in a ball around [0]. *)
-  Theorem continuous_bounded_on (f : X -> R) (cf : IsContinuous f) (K : X -> HProp)
+  Theorem continuous_bounded_on `{lem : ExcludedMiddle} `{ua : Univalence}
+      (f : X -> R) (cf : IsContinuous f) (K : X -> HProp)
     (cK : IsCompact K)
     : merely {M : R & forall x, K x -> Rabs (f x) ≤ M}.
   Proof.
@@ -206,7 +214,8 @@ Section RealContinuous.
     rewrite Rdist_sym, Rdist_0_r in b. exact (Rlt_le_incl _ _ b).
   Qed.
 
-  Corollary continuous_bounded (f : X -> R) (cf : IsContinuous f)
+  Corollary continuous_bounded `{lem : ExcludedMiddle} `{ua : Univalence}
+      (f : X -> R) (cf : IsContinuous f)
     (cK : IsCompact (⊤ : X -> HProp))
     : merely {M : R & forall x, Rabs (f x) ≤ M}.
   Proof.
@@ -216,7 +225,7 @@ Section RealContinuous.
 
   (** * 6. Examples *)
 
-  Example continuous_real_at_at (f : X -> R) (x : X)
+  Example continuous_real_at_at `{lem : ExcludedMiddle} `{ua : Univalence} (f : X -> R) (x : X)
     : continuous_real_at f x
       = forall e : R, 0 < e
         -> merely {r : R & (0 < r) * (forall y, d x y < r -> Rabs (f y - f x) < e)}%type
@@ -228,14 +237,14 @@ End RealContinuous.
 
 #[local] Existing Instance open_R.
 
-Lemma open_R_gt `{Funext} (r : R) : is_open (fun y : R => Build_HProp (r < y)).
+Lemma open_R_gt `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{Funext} (r : R) : is_open (fun y : R => Build_HProp (r < y)).
 Proof.
   exact (open_lt Rdist (fun _ => r) idmap (continuous_real_const Rdist r) continuous_idmap).
 Qed.
 
-Lemma open_R_lt `{Funext} (r : R) : is_open (fun y : R => Build_HProp (y < r)).
+Lemma open_R_lt `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{Funext} (r : R) : is_open (fun y : R => Build_HProp (y < r)).
 Proof.
   exact (open_lt Rdist idmap (fun _ => r) continuous_idmap (continuous_real_const Rdist r)).
 Qed.
-
-End Classical.

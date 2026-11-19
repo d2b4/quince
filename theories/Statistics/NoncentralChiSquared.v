@@ -50,11 +50,6 @@ From Quince.Statistics Require Import ProductDensity JointDensity GaussianVector
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 #[local] Existing Instance measurable_ennreal.
@@ -62,7 +57,7 @@ Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 (** * 1. The law [χ²_r(λ)] *)
 
 (** [χ²_r(|m|²)] on [E]: the mass [N_r(m, I)] gives to [{x : |x|² ∈ E}]. *)
-Definition nc_chi2 (r : nat) (m : Fin r -> R)
+Definition nc_chi2 `{lem : ExcludedMiddle} `{ua : Univalence} (r : nat) (m : Fin r -> R)
   (E : R -> HProp) : ennreal
   := with_density (lebesgue_vec r) (fun x => std_normal_vec r (vec_shift m x))
        (preimage (fun x : Fin r -> R => dot x x) E).
@@ -73,7 +68,8 @@ Section NoncentralChiSquared.
 
   #[local] Existing Instance R_decpaths.
 
-  Lemma measurable_sq_norm (r : nat) : IsMeasurableMap (fun x : Fin r -> R => dot x x).
+  Lemma measurable_sq_norm `{lem : ExcludedMiddle} `{ua : Univalence}
+      (r : nat) : IsMeasurableMap (fun x : Fin r -> R => dot x x).
   Proof.
     unfold dot. apply measurable_sum_fin_real. intros i.
     pose proof (measurable_vec_coord r i).
@@ -82,11 +78,13 @@ Section NoncentralChiSquared.
 
   (** * 2. Orthogonal matrices *)
 
-  Lemma orthogonal_inverse {r : nat} (Q : matrix (R := R) r r) (hQ : matrix_orthogonal Q)
+  Lemma orthogonal_inverse `{lem : ExcludedMiddle} `{ua : Univalence}
+      {r : nat} (Q : matrix (R := R) r r) (hQ : matrix_orthogonal Q)
     : matrix_inverse Q (matrix_transpose Q).
   Proof. exact (left_inverse_invertible Q (matrix_transpose Q) hQ). Qed.
 
-  Lemma abs_det_orthogonal {r : nat} (Q : matrix (R := R) r r) (hQ : matrix_orthogonal Q)
+  Lemma abs_det_orthogonal `{lem : ExcludedMiddle} `{ua : Univalence}
+      {r : nat} (Q : matrix (R := R) r r) (hQ : matrix_orthogonal Q)
     : Rabs (det Q) = 1.
   Proof.
     assert (e : det Q * det Q = 1).
@@ -96,14 +94,16 @@ Section NoncentralChiSquared.
     rewrite <- Rabs_mult, e. exact Rabs_R1.
   Qed.
 
-  Lemma std_normal_vec_orthogonal {r : nat} (Q : matrix (R := R) r r)
+  Lemma std_normal_vec_orthogonal `{lem : ExcludedMiddle} `{ua : Univalence}
+      {r : nat} (Q : matrix (R := R) r r)
     (hQ : matrix_orthogonal Q) (v : Fin r -> R)
     : std_normal_vec r (matrix_apply Q v) = std_normal_vec r v.
   Proof.
     rewrite !std_normal_vec_formula, (orthogonal_dot Q hQ). reflexivity.
   Qed.
 
-  Lemma matrix_apply_vec_shift {r : nat} (Q : matrix (R := R) r r) (m y : Fin r -> R)
+  Lemma matrix_apply_vec_shift `{ua : Univalence}
+      {r : nat} (Q : matrix (R := R) r r) (m y : Fin r -> R)
     : matrix_apply Q (vec_shift m y) = vec_shift (matrix_apply Q m) (matrix_apply Q y).
   Proof.
     apply path_forall. intros i. unfold vec_shift, matrix_apply.
@@ -112,7 +112,8 @@ Section NoncentralChiSquared.
 
   (** A Householder reflection, or the identity, takes [m] to [m'] when
       [|m| = |m'|]. *)
-  Lemma orthogonal_swap {r : nat} (m m' : Fin r -> R) (e : dot m m = dot m' m')
+  Lemma orthogonal_swap `{lem : ExcludedMiddle} `{ua : Univalence}
+      {r : nat} (m m' : Fin r -> R) (e : dot m m = dot m' m')
     : {Q : matrix (R := R) r r & (matrix_orthogonal Q * (matrix_apply Q m = m'))%type}.
   Proof.
     pose (w := (m' : fvec (R := R) r) - m).
@@ -129,7 +130,8 @@ Section NoncentralChiSquared.
 
   (** * 3. Invariance *)
 
-  Theorem nc_chi2_rotate {r : nat} (Q : matrix (R := R) r r) (hQ : matrix_orthogonal Q)
+  Theorem nc_chi2_rotate `{lem : ExcludedMiddle} `{ua : Univalence}
+      {r : nat} (Q : matrix (R := R) r r) (hQ : matrix_orthogonal Q)
     (m : Fin r -> R) (E : R -> HProp) (mE : is_measurable E)
     : nc_chi2 r (matrix_apply Q m) E = nc_chi2 r m E.
   Proof.
@@ -156,7 +158,8 @@ Section NoncentralChiSquared.
     unfold U, rind, preimage. rewrite (orthogonal_dot Q hQ). reflexivity.
   Qed.
 
-  Theorem nc_chi2_invariant {r : nat} (m m' : Fin r -> R) (e : dot m m = dot m' m')
+  Theorem nc_chi2_invariant `{lem : ExcludedMiddle} `{ua : Univalence}
+      {r : nat} (m m' : Fin r -> R) (e : dot m m = dot m' m')
     (E : R -> HProp) (mE : is_measurable E) : nc_chi2 r m E = nc_chi2 r m' E.
   Proof.
     destruct (orthogonal_swap m m' e) as [Q [hQ p]].
@@ -165,7 +168,8 @@ Section NoncentralChiSquared.
 
   (** * 4. The law of [Σ (Zⱼ + mⱼ)²] *)
 
-  Theorem nc_chi2_law {X : Type} `{IsSigmaAlgebra X} (P : (X -> HProp) -> R)
+  Theorem nc_chi2_law `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{IsSigmaAlgebra X} (P : (X -> HProp) -> R)
     `{!IsProbabilityMeasure P} (Z : nat -> X -> R) (hm : forall k, IsMeasurableMap (Z k))
     (hi : IndependentRVSeq P Z) (hZ : forall k, law P (Z k) = dprob (normal_density 0 1 Rlt_0_1))
     (r : nat) (m : Fin r -> R) (E : R -> HProp) (mE : is_measurable E)
@@ -190,10 +194,9 @@ End NoncentralChiSquared.
 
 (** * 5. Examples *)
 
-Example nc_chi2_at (r : nat) (m : Fin r -> R) (E : R -> HProp)
+Example nc_chi2_at `{lem : ExcludedMiddle} `{ua : Univalence}
+    (r : nat) (m : Fin r -> R) (E : R -> HProp)
   : nc_chi2 r m E
     = lintegral (lebesgue_vec r)
         (fun x => of_real (std_normal_vec r (vec_shift m x) * rind (preimage (fun x => dot x x) E) x))
   := idpath.
-
-End Classical.

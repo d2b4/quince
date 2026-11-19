@@ -33,11 +33,6 @@ From Quince.Analysis Require Import Sequences Continuity MonotoneConvergence Lim
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section Monotone.
 
   Context (f : R -> R) (mono : forall s t, s ≤ t -> f s ≤ f t).
@@ -45,14 +40,14 @@ Section Monotone.
   (** * 1. One halving step *)
 
   (** The middle half of the half of [[u, v]] over which [f] rises less. *)
-  Definition halve_step (I : R * R) : R * R
+  Definition halve_step `{lem : ExcludedMiddle} `{ua : Univalence} (I : R * R) : R * R
     := let u := fst I in let v := snd I in let m := (u + v) / 2 in
        match Rle_lt_dec (f m - f u) (f v - f m) with
        | inl _ => (u + (m - u) / 4, m - (m - u) / 4)
        | inr _ => (m + (v - m) / 4, v - (v - m) / 4)
        end.
 
-  Lemma halve_step_spec (I : R * R) (h : fst I < snd I)
+  Lemma halve_step_spec `{lem : ExcludedMiddle} `{ua : Univalence} (I : R * R) (h : fst I < snd I)
     : ((fst I < fst (halve_step I)) * (fst (halve_step I) < snd (halve_step I))
        * (snd (halve_step I) < snd I)
        * (f (snd (halve_step I)) - f (fst (halve_step I)) ≤ (f (snd I) - f (fst I)) / 2))%type.
@@ -69,26 +64,30 @@ Section Monotone.
 
   (** * 2. The nested intervals *)
 
-  Definition nested (a b : R) (k : nat) : R * R := nat_iter k halve_step (a, b).
+  Definition nested `{lem : ExcludedMiddle} `{ua : Univalence}
+      (a b : R) (k : nat) : R * R := nat_iter k halve_step (a, b).
 
   Section Nested.
 
     Context (a b : R) (hab : a < b).
 
-    Lemma nested_lt (k : nat) : fst (nested a b k) < snd (nested a b k).
+    Lemma nested_lt `{lem : ExcludedMiddle} `{ua : Univalence}
+        (k : nat) : fst (nested a b k) < snd (nested a b k).
     Proof.
       induction k as [| k IH].
       - exact hab.
       - exact (snd (fst (fst (halve_step_spec _ IH)))).
     Qed.
 
-    Lemma nested_lo_S (k : nat) : fst (nested a b k) < fst (nested a b (S k)).
+    Lemma nested_lo_S `{lem : ExcludedMiddle} `{ua : Univalence}
+        (k : nat) : fst (nested a b k) < fst (nested a b (S k)).
     Proof. exact (fst (fst (fst (halve_step_spec _ (nested_lt k))))). Qed.
 
-    Lemma nested_hi_S (k : nat) : snd (nested a b (S k)) < snd (nested a b k).
+    Lemma nested_hi_S `{lem : ExcludedMiddle} `{ua : Univalence}
+        (k : nat) : snd (nested a b (S k)) < snd (nested a b k).
     Proof. exact (snd (fst (halve_step_spec _ (nested_lt k)))). Qed.
 
-    Lemma nested_rise (k : nat)
+    Lemma nested_rise `{lem : ExcludedMiddle} `{ua : Univalence} (k : nat)
       : f (snd (nested a b k)) - f (fst (nested a b k)) ≤ (f b - f a) * pow (/ 2) k.
     Proof.
       induction k as [| k IH].
@@ -99,7 +98,8 @@ Section Monotone.
         rewrite e. change (nested a b (S k)) with (halve_step (nested a b k)). linarith.
     Qed.
 
-    Lemma nested_lo_le_hi (j k : nat) : fst (nested a b j) ≤ snd (nested a b k).
+    Lemma nested_lo_le_hi `{lem : ExcludedMiddle} `{ua : Univalence}
+        (j k : nat) : fst (nested a b j) ≤ snd (nested a b k).
     Proof.
       pose proof (growing_from (fun i => fst (nested a b i)) j
                     (fun i _ => Rlt_le_incl _ _ (nested_lo_S i)) _ (leq_nat_max_l j k)).
@@ -110,7 +110,8 @@ Section Monotone.
 
     (** * 3. A continuity point *)
 
-    Lemma continuity_of_nested (x : R) (lo : forall k, fst (nested a b k) ≤ x)
+    Lemma continuity_of_nested `{lem : ExcludedMiddle} `{ua : Univalence}
+        (x : R) (lo : forall k, fst (nested a b k) ≤ x)
       (hi : forall k, x ≤ snd (nested a b k))
       : continuity_pt f x.
     Proof.
@@ -143,7 +144,8 @@ Section Monotone.
 
   End Nested.
 
-  Theorem monotone_continuity_point (a b : R) (hab : a < b)
+  Theorem monotone_continuity_point `{lem : ExcludedMiddle} `{ua : Univalence}
+      (a b : R) (hab : a < b)
     : {x : R & ((a < x) * (x < b) * continuity_pt f x)%type}.
   Proof.
     pose (E := EUn (fun k => fst (nested a b k))).
@@ -162,9 +164,10 @@ End Monotone.
 
 (** * 4. Examples *)
 
-Example nested_zero (f : R -> R) (a b : R) : nested f a b 0 = (a, b) := idpath.
+Example nested_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+    (f : R -> R) (a b : R) : nested f a b 0 = (a, b) := idpath.
 
-Example halve_step_const (c u v : R)
+Example halve_step_const `{lem : ExcludedMiddle} `{ua : Univalence} (c u v : R)
   : halve_step (fun _ => c) (u, v) = (u + ((u + v) / 2 - u) / 4, (u + v) / 2 - ((u + v) / 2 - u) / 4).
 Proof.
   unfold halve_step; simpl.
@@ -172,5 +175,3 @@ Proof.
   - reflexivity.
   - destruct (Rlt_irrefl _ l).
 Qed.
-
-End Classical.

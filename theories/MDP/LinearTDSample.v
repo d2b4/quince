@@ -38,11 +38,6 @@ From Quince.MDP Require Import Pmf PmfExpectation PmfFunctor StationaryNorm
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The sampled update and its mean *)
 
 Section Sample.
@@ -53,7 +48,8 @@ Section Sample.
   Local Notation Φ := (feat φ).
 
   (** The law of a transition: [s] from [d], then [s'] from [t s]. *)
-  Definition td_pair : Pmf (X * X) := pmf_bind d (fun x => pmf_map (fun y => (x, y)) (t x)).
+  Definition td_pair `{ua : Univalence}
+      : Pmf (X * X) := pmf_bind d (fun x => pmf_map (fun y => (x, y)) (t x)).
 
   (** The temporal-difference error at a transition. *)
   Definition td_error (θ : Fin n -> R) (xy : X * X) : R
@@ -62,7 +58,7 @@ Section Sample.
   (** The sampled update at a transition. *)
   Definition td_dir (θ : Fin n -> R) (xy : X * X) (j : Fin n) : R := td_error θ xy * φ (fst xy) j.
 
-  Lemma td_mean_pair (θ : Fin n -> R) (j : Fin n)
+  Lemma td_mean_pair `{ua : Univalence} (θ : Fin n -> R) (j : Fin n)
     : td_mean d t r γ φ θ j = pmf_expect td_pair (fun xy => td_dir θ xy j).
   Proof.
     unfold td_pair. rewrite pmf_expect_bind. unfold td_mean. apply pmf_expect_ext. intros x.
@@ -77,7 +73,7 @@ Section Sample.
   Definition td_inner (θs θ : Fin n -> R) (xy : X * X) : R
     := dot (fun i => θ i - θs i) (td_dir θ xy).
 
-  Lemma dot_td_mean_pair (θs θ : Fin n -> R)
+  Lemma dot_td_mean_pair `{ua : Univalence} (θs θ : Fin n -> R)
     : dot (fun i => θ i - θs i) (td_mean d t r γ φ θ) = pmf_expect td_pair (td_inner θs θ).
   Proof.
     unfold td_inner, dot. rewrite pmf_expect_sum_fin. apply sum_fin_ext. intro j.
@@ -87,7 +83,8 @@ Section Sample.
   (** * 2. The drift *)
 
   (** At a TD fixed point [θs], [(θ - θs) · td_mean θ ≤ -(1 - γ) c |θ - θs|²]. *)
-  Theorem td_drift (hst : is_stationary d t) (hγ : 0 ≤ γ) (hγ1 : γ ≤ 1)
+  Theorem td_drift `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hst : is_stationary d t) (hγ : 0 ≤ γ) (hγ1 : γ ≤ 1)
     (c : R) (hc : forall u, c * dot u u ≤ wnorm2 d (Φ u))
     (θs : Fin n -> R) (hfix : is_td_fixed d t r γ φ θs) (θ : Fin n -> R)
     : dot (fun i => θ i - θs i) (td_mean d t r γ φ θ)
@@ -102,28 +99,30 @@ Section Sample.
 
   (** * 3. The bound on the sampled update *)
 
-  Definition feat_bound : R := fsum (fun x => dot (φ x) (φ x)).
+  Definition feat_bound `{ua : Univalence} : R := fsum (fun x => dot (φ x) (φ x)).
 
-  Definition error_bound (θs : Fin n -> R) : R := fsum (fun xy => td_error θs xy * td_error θs xy).
+  Definition error_bound `{ua : Univalence}
+      (θs : Fin n -> R) : R := fsum (fun xy => td_error θs xy * td_error θs xy).
 
-  Lemma feat_bound_ge (x : X) : dot (φ x) (φ x) ≤ feat_bound.
+  Lemma feat_bound_ge `{lem : ExcludedMiddle} `{ua : Univalence}
+      (x : X) : dot (φ x) (φ x) ≤ feat_bound.
   Proof. exact (fsum_term_le (fun x => dot (φ x) (φ x)) (fun x => dot_self_nonneg (φ x)) x). Qed.
 
-  Lemma feat_bound_nonneg : 0 ≤ feat_bound.
+  Lemma feat_bound_nonneg `{lem : ExcludedMiddle} `{ua : Univalence} : 0 ≤ feat_bound.
   Proof.
     unfold feat_bound. apply fsum_nonneg. intro x. exact (dot_self_nonneg _).
   Qed.
 
-  Lemma error_bound_ge (θs : Fin n -> R) (xy : X * X)
+  Lemma error_bound_ge `{lem : ExcludedMiddle} `{ua : Univalence} (θs : Fin n -> R) (xy : X * X)
     : td_error θs xy * td_error θs xy ≤ error_bound θs.
   Proof. exact (fsum_term_le (fun xy => td_error θs xy * td_error θs xy) (fun _ => Rle_0_sqr _) xy). Qed.
 
-  Definition td_K0 (θs : Fin n -> R) : R := 2 * feat_bound * error_bound θs.
+  Definition td_K0 `{ua : Univalence} (θs : Fin n -> R) : R := 2 * feat_bound * error_bound θs.
 
-  Definition td_K1 : R := 4 * (γ * γ + 1) * feat_bound * feat_bound.
+  Definition td_K1 `{ua : Univalence} : R := 4 * (γ * γ + 1) * feat_bound * feat_bound.
 
   (** [|G|² ≤ K₀ + K₁ |θ - θs|²], by Cauchy-Schwarz for [(Φw)(s)]. *)
-  Theorem td_dir_bound (θs θ : Fin n -> R) (xy : X * X)
+  Theorem td_dir_bound `{lem : ExcludedMiddle} `{ua : Univalence} (θs θ : Fin n -> R) (xy : X * X)
     : dot (td_dir θ xy) (td_dir θ xy)
       ≤ td_K0 θs + td_K1 * dot (fun i => θ i - θs i) (fun i => θ i - θs i).
   Proof.
@@ -166,14 +165,14 @@ Section Sample.
     rewrite <- e. linarith.
   Qed.
 
-  Lemma td_K1_nonneg : 0 ≤ td_K1.
+  Lemma td_K1_nonneg `{lem : ExcludedMiddle} `{ua : Univalence} : 0 ≤ td_K1.
   Proof.
     unfold td_K1. pose proof feat_bound_nonneg as f0. pose proof (Rle_0_sqr γ).
     assert (h : 0 ≤ 4 * (γ * γ + 1)) by linarith.
     exact (Rmult_le_pos _ _ (Rmult_le_pos _ _ h f0) f0).
   Qed.
 
-  Lemma td_K0_nonneg (θs : Fin n -> R) : 0 ≤ td_K0 θs.
+  Lemma td_K0_nonneg `{lem : ExcludedMiddle} `{ua : Univalence} (θs : Fin n -> R) : 0 ≤ td_K0 θs.
   Proof.
     unfold td_K0. pose proof feat_bound_nonneg as f0.
     assert (e0 : 0 ≤ error_bound θs).
@@ -184,7 +183,8 @@ Section Sample.
   Qed.
 
   (** [|(θ - θs) · G| ≤ K₀ + (1 + K₁) |θ - θs|²]. *)
-  Corollary td_inner_abs_le (θs θ : Fin n -> R) (xy : X * X)
+  Corollary td_inner_abs_le `{lem : ExcludedMiddle} `{ua : Univalence}
+      (θs θ : Fin n -> R) (xy : X * X)
     : Rabs (td_inner θs θ xy)
       ≤ td_K0 θs + (1 + td_K1) * dot (fun i => θ i - θs i) (fun i => θ i - θs i).
   Proof.
@@ -216,20 +216,20 @@ Example td_inner_unfold {X : Type} (r : X -> R) (γ : R) {n : nat} (φ : X -> Fi
   := idpath.
 
 (** From a point mass and a deterministic chain the transition is [(x, y)]. *)
-Example td_pair_dirac {X : Type} (x y : X) (f : X * X -> R)
+Example td_pair_dirac `{ua : Univalence} {X : Type} (x y : X) (f : X * X -> R)
   : pmf_expect (td_pair (pmf_ret x) (fun _ => pmf_ret y)) f = f (x, y).
 Proof.
   unfold td_pair. rewrite pmf_expect_bind, pmf_expect_ret, pmf_expect_map, pmf_expect_ret.
   reflexivity.
 Qed.
 
-Example td_K1_unfold {X : Type} `{Finite X} (γ : R) {n : nat} (φ : X -> Fin n -> R)
+Example td_K1_unfold `{ua : Univalence}
+    {X : Type} `{Finite X} (γ : R) {n : nat} (φ : X -> Fin n -> R)
   : td_K1 γ φ = 4 * (γ * γ + 1) * fsum (fun x => dot (φ x) (φ x)) * fsum (fun x => dot (φ x) (φ x))
   := idpath.
 
-Example td_K0_unfold {X : Type} `{Finite X} (r : X -> R) (γ : R) {n : nat} (φ : X -> Fin n -> R)
+Example td_K0_unfold `{ua : Univalence}
+    {X : Type} `{Finite X} (r : X -> R) (γ : R) {n : nat} (φ : X -> Fin n -> R)
   (θs : Fin n -> R)
   : td_K0 r γ φ θs = 2 * feat_bound φ * fsum (fun xy => td_error r γ φ θs xy * td_error r γ φ θs xy)
   := idpath.
-
-End Classical.

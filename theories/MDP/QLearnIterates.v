@@ -148,10 +148,10 @@ Section Adapted.
       assert (mt : @IsMeasurableMap Ω R (F (S k)) _
                      (fun z => qtarget inh reward γ (fun sa' => qlearn inh reward γ ns alpha Q0 k sa' z) sa
                                  (ns k sa z))).
-      { refine (@measurable_select _ _ Ω (F (S k)) (filtration_sigma (S k)) X _ (ns k sa) (hns k sa)
+      { refine (@measurable_select Ω (F (S k)) (filtration_sigma (S k)) _ _ X _ (ns k sa) (hns k sa)
                   (fun x z => qtarget inh reward γ (fun sa' => qlearn inh reward γ ns alpha Q0 k sa' z) sa x)
                   (fun x => _)).
-        pose proof (@measurable_amax _ _ Ω (F (S k)) (filtration_sigma (S k)) (A x) _
+        pose proof (@measurable_amax Ω (F (S k)) (filtration_sigma (S k)) _ _ (A x) _
                       (fun a z => qlearn inh reward γ ns alpha Q0 k (x; a) z) (fun a => mq (x; a)) (inh x)) as mm.
         unfold qtarget, qmax.
         exact (@measurable_real_plus _ _ Ω (F (S k)) _ _ _ (measurable_real_const (H := F (S k)) _)

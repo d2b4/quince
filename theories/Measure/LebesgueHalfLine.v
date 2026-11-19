@@ -34,14 +34,10 @@ From Quince.Measure Require Import ExtendedArith IntervalLength OuterMeasure Ext
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Lengths in [[0, ∞]] *)
 
-Lemma Rmin_plus_Rmax (x y : R) : Rmin x y + Rmax x y = x + y.
+Lemma Rmin_plus_Rmax `{lem : ExcludedMiddle} `{ua : Univalence}
+    (x y : R) : Rmin x y + Rmax x y = x + y.
 Proof.
   destruct (Rle_lt_dec x y) as [p | p].
   - rewrite (Rmin_left _ _ p), (Rmax_right _ _ p). reflexivity.
@@ -53,7 +49,7 @@ Section HalfLine.
 
   Context `{HasTrChoice 0 nat}.
 
-  Lemma lebesgue_outer_interval (c d : R) (p : c ≤ d)
+  Lemma lebesgue_outer_interval `{lem : ExcludedMiddle} `{ua : Univalence} (c d : R) (p : c ≤ d)
     : lebesgue_outer (open_interval c d) ≤ of_real (d - c).
   Proof.
     rewrite (of_real_fin _ (sub_nonneg_of_le _ _ p)).
@@ -72,7 +68,8 @@ Section HalfLine.
 
   (** The sum of the lengths of the intervals of a sequence covering a
       subset bounds its outer measure. *)
-  Lemma lebesgue_outer_le_esum (A : R -> HProp) (I : nat -> R * R)
+  Lemma lebesgue_outer_le_esum `{lem : ExcludedMiddle} `{ua : Univalence}
+      (A : R -> HProp) (I : nat -> R * R)
     (le : forall n, fst (I n) ≤ snd (I n))
     (cv : forall x, A x -> merely {n : nat & open_interval (fst (I n)) (snd (I n)) x})
     : lebesgue_outer A ≤ esum (fun n => of_real (interval_length I n)).
@@ -84,16 +81,20 @@ Section HalfLine.
              (le_esum _ n)).
   Qed.
 
-  Definition cut_below (t : R) (I : nat -> R * R) (n : nat) : R * R
+  Definition cut_below `{lem : ExcludedMiddle} `{ua : Univalence}
+      (t : R) (I : nat -> R * R) (n : nat) : R * R
     := (Rmin (fst (I n)) t, Rmin (snd (I n)) t).
 
-  Definition cut_above (t : R) (I : nat -> R * R) (n : nat) : R * R
+  Definition cut_above `{lem : ExcludedMiddle} `{ua : Univalence}
+      (t : R) (I : nat -> R * R) (n : nat) : R * R
     := (Rmax (fst (I n)) t, Rmax (snd (I n)) t).
 
-  Example cut_above_at (t : R) (I : nat -> R * R) (n : nat)
+  Example cut_above_at `{lem : ExcludedMiddle} `{ua : Univalence}
+      (t : R) (I : nat -> R * R) (n : nat)
     : cut_above t I n = (Rmax (fst (I n)) t, Rmax (snd (I n)) t) := idpath.
 
-  Lemma cut_lengths (t : R) (I : nat -> R * R) (le : forall n, fst (I n) ≤ snd (I n)) (n : nat)
+  Lemma cut_lengths `{lem : ExcludedMiddle} `{ua : Univalence}
+      (t : R) (I : nat -> R * R) (le : forall n, fst (I n) ≤ snd (I n)) (n : nat)
     : of_real (interval_length (cut_below t I) n) + of_real (interval_length (cut_above t I) n)
       = of_real (interval_length I n).
   Proof.
@@ -114,7 +115,8 @@ Section HalfLine.
   (** A cover of [A] cut at [t]: the parts above [t] cover the part of
       [A] above [t]; the parts below, with an interval of length [eps]
       around [t], cover the rest. *)
-  Lemma outer_above_le (A : R -> HProp) (t : R) (I : nat -> R * R) (cI : IsIntervalCover A I)
+  Lemma outer_above_le `{lem : ExcludedMiddle} `{ua : Univalence}
+      (A : R -> HProp) (t : R) (I : nat -> R * R) (cI : IsIntervalCover A I)
     : lebesgue_outer (A ⊓ half_line_gt t)
       ≤ esum (fun n => of_real (interval_length (cut_above t I) n)).
   Proof.
@@ -123,7 +125,8 @@ Section HalfLine.
     exact (tr (n; (Rmax_lub_lt _ _ _ l tx, Rlt_le_trans _ _ _ r (Rmax_l _ _)))).
   Qed.
 
-  Lemma outer_below_le (A : R -> HProp) (t eps : R) (pe : 0 < eps) (I : nat -> R * R)
+  Lemma outer_below_le `{lem : ExcludedMiddle} `{ua : Univalence}
+      (A : R -> HProp) (t eps : R) (pe : 0 < eps) (I : nat -> R * R)
     (cI : IsIntervalCover A I)
     : lebesgue_outer (A ⊓ complement (half_line_gt t))
       ≤ of_real eps + esum (fun n => of_real (interval_length (cut_below t I) n)).
@@ -146,7 +149,8 @@ Section HalfLine.
                     (fun x w => w))).
   Qed.
 
-  Lemma esum_lengths_le (I : nat -> R * R) (le : forall n, fst (I n) ≤ snd (I n)) (c : R)
+  Lemma esum_lengths_le `{lem : ExcludedMiddle} `{ua : Univalence}
+      (I : nat -> R * R) (le : forall n, fst (I n) ≤ snd (I n)) (c : R)
     (bs : forall N, sum_f_R0 (interval_length I) N ≤ c)
     : esum (fun n => of_real (interval_length I n)) ≤ of_real c.
   Proof.
@@ -155,7 +159,8 @@ Section HalfLine.
     exact (of_real_le _ _ (bs n)).
   Qed.
 
-  Theorem caratheodory_half_line (t : R) : caratheodory lebesgue_outer (half_line_gt t).
+  Theorem caratheodory_half_line `{lem : ExcludedMiddle} `{ua : Univalence}
+      (t : R) : caratheodory lebesgue_outer (half_line_gt t).
   Proof.
     apply (caratheodory_of_ge lebesgue_outer). intro A.
     pose (a := lebesgue_outer A). assert (ea : lebesgue_outer A = a) by reflexivity.
@@ -174,11 +179,13 @@ Section HalfLine.
     refine (Rle_rewrite_r _ (Rle_refl _)). cring_paths.
   Qed.
 
-  Definition half_line_le (t : R) : R -> HProp := fun x => Build_HProp (x ≤ t).
+  Definition half_line_le `{ua : Univalence} (t : R) : R -> HProp := fun x => Build_HProp (x ≤ t).
 
-  Example half_line_le_at (t x : R) : half_line_le t x = Build_HProp (x ≤ t) := idpath.
+  Example half_line_le_at `{ua : Univalence}
+      (t x : R) : half_line_le t x = Build_HProp (x ≤ t) := idpath.
 
-  Corollary caratheodory_half_line_le (t : R) : caratheodory lebesgue_outer (half_line_le t).
+  Corollary caratheodory_half_line_le `{lem : ExcludedMiddle} `{ua : Univalence}
+      (t : R) : caratheodory lebesgue_outer (half_line_le t).
   Proof.
     refine (caratheodory_complement_of lebesgue_outer _ _ (caratheodory_half_line t) (fun x => (_, _))).
     - intros p q. exact (Rlt_irrefl _ (Rlt_le_trans _ _ _ q p)).
@@ -186,5 +193,3 @@ Section HalfLine.
   Qed.
 
 End HalfLine.
-
-End Classical.

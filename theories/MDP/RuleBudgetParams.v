@@ -43,14 +43,9 @@ From Quince.Combinatorics Require Import FiniteTypes FiniteSum FiniteSumRing.
 From Quince.MDP Require Import Mdp OptimalSampleComplexity RuleLossBound.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Arithmetic *)
 
-Lemma half_lt_one (δ : R) (hδ1 : δ < 1) : δ / 2 < 1.
+Lemma half_lt_one `{lem : ExcludedMiddle} `{ua : Univalence} (δ : R) (hδ1 : δ < 1) : δ / 2 < 1.
 Proof.
   pose proof (Rmult_lt_compat_r (/ 2) δ 1 (Rinv_pos _ Rlt_0_2) hδ1) as h.
   assert (e : / 2 + / 2 = 1) by (cfield_paths; apply Rlt_neq; exact Rlt_0_2).
@@ -66,12 +61,12 @@ Section Arithmetic.
   Local Notation β := (/ (1 - γ)).
 
   (** The bound is affine in the target's error. *)
-  Lemma var_dev_bound_shift (L e1 e2 g : R)
+  Lemma var_dev_bound_shift `{lem : ExcludedMiddle} `{ua : Univalence} (L e1 e2 g : R)
     : var_dev_bound γ n ρ L e1 (g + e2)
       = var_dev_bound γ n ρ L e1 e2 + sqrt (2 * L / N) * γ * g * β.
   Proof. unfold var_dev_bound. cring_paths. Qed.
 
-  Lemma beta_ge_one : 1 ≤ β.
+  Lemma beta_ge_one `{lem : ExcludedMiddle} `{ua : Univalence} : 1 ≤ β.
   Proof.
     clear hρ0.
     assert (h1γ : 0 < 1 - γ) by linarith.
@@ -80,7 +75,8 @@ Section Arithmetic.
   Qed.
 
   (** Once [N ≥ β³L] the shift costs at most twice the error. *)
-  Lemma shift_le (L g : R) (hL : 0 ≤ L) (hg : 0 ≤ g) (hN : β * β * β * L ≤ N)
+  Lemma shift_le `{lem : ExcludedMiddle} `{ua : Univalence}
+      (L g : R) (hL : 0 ≤ L) (hg : 0 ≤ g) (hN : β * β * β * L ≤ N)
     : sqrt (2 * L / N) * γ * g * β ≤ 2 * g.
   Proof.
     clear hρ0.
@@ -118,7 +114,8 @@ Section Arithmetic.
   Qed.
 
   (** Once [N ≥ 8γ²β²L'] the factor of lemma 14 is at most [1/2]. *)
-  Lemma rule_factor_le (L' : R) (hL' : 0 ≤ L') (hN : 8 * (γ * γ) * (β * β) * L' ≤ N)
+  Lemma rule_factor_le `{lem : ExcludedMiddle} `{ua : Univalence}
+      (L' : R) (hL' : 0 ≤ L') (hN : 8 * (γ * γ) * (β * β) * L' ≤ N)
     : γ * sqrt (2 * L' / N) * β ≤ / 2.
   Proof.
     clear hρ0.
@@ -143,7 +140,8 @@ Section Arithmetic.
     apply Rlt_le_incl. apply Rinv_pos. change (0 < 4). linarith.
   Qed.
 
-  Lemma half_factor_le (a κ : R) (ha : 0 ≤ a) (hκ : κ ≤ / 2) : a * / (1 - κ) ≤ 2 * a.
+  Lemma half_factor_le `{lem : ExcludedMiddle} `{ua : Univalence}
+      (a κ : R) (ha : 0 ≤ a) (hκ : κ ≤ / 2) : a * / (1 - κ) ≤ 2 * a.
   Proof.
     clear hρ0 hγ0 hγ1.
     assert (h2 : 0 < / 2) by exact (Rinv_pos _ Rlt_0_2).
@@ -155,7 +153,8 @@ Section Arithmetic.
   Qed.
 
   (** [4 · 10ρβ^{3/2}√(L/N) ≤ ε] once [100ρ²β³L ≤ (ε/4)²N]. *)
-  Lemma loss_radius_le (L ε : R) (hL : 0 ≤ L) (hε : 0 < ε)
+  Lemma loss_radius_le `{lem : ExcludedMiddle} `{ua : Univalence}
+      (L ε : R) (hL : 0 ≤ L) (hε : 0 < ε)
     (hNε : 100 * (ρ * ρ) * (β * β * β) * L ≤ ε / 4 * (ε / 4) * N)
     : 4 * (10 * ρ * (β * sqrt β) * sqrt (L / N)) ≤ ε.
   Proof.
@@ -202,11 +201,12 @@ Section RuleLevel.
 
   (** The level [L' = ln(4K/δ)] for [K] pairs of a rule and a
       state-action pair. *)
-  Definition rule_level (δ : R) : R := ln (4 * K / δ).
+  Definition rule_level `{lem : ExcludedMiddle} `{ua : Univalence} (δ : R) : R := ln (4 * K / δ).
 
   Context (hK : 0 < K).
 
-  Lemma rule_level_pos (δ : R) (hδ0 : 0 < δ) (hδ1 : δ < 1) : 0 < rule_level δ.
+  Lemma rule_level_pos `{lem : ExcludedMiddle} `{ua : Univalence}
+      (δ : R) (hδ0 : 0 < δ) (hδ1 : δ < 1) : 0 < rule_level δ.
   Proof.
     unfold rule_level. rewrite <- ln_1. apply ln_increasing; [exact Rlt_0_1 |].
     assert (h1 : 1 ≤ / δ).
@@ -222,7 +222,7 @@ Section RuleLevel.
     rewrite (ltac:(cring_paths) : 4 * K * 1 = 4 * K) in h. linarith.
   Qed.
 
-  Lemma fsum_rule_level (δ : R) (hδ0 : 0 < δ)
+  Lemma fsum_rule_level `{lem : ExcludedMiddle} `{ua : Univalence} (δ : R) (hδ0 : 0 < δ)
     : fsum (fun _ : DecRule (A := A) * {x : X & A x} => 2 * exp (- rule_level δ)) = δ / 2.
   Proof.
     assert (hx : 0 < 4 * K / δ).
@@ -238,7 +238,8 @@ End RuleLevel.
 (** * 3. Examples *)
 
 (** At [δ = 4K] the rules' level is [ln 1 = 0]. *)
-Example rule_level_at `{Funext} {X : Type} `{Finite X} {A : X -> Type} `{forall s, Finite (A s)}
+Example rule_level_at `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{Funext} {X : Type} `{Finite X} {A : X -> Type} `{forall s, Finite (A s)}
   (hK : 0 < INR (fcard (DecRule (A := A) * {x : X & A x})))
   : rule_level (A := A) (4 * INR (fcard (DecRule (A := A) * {x : X & A x}))) = 0.
 Proof.
@@ -249,5 +250,3 @@ Proof.
               / (4 * INR (fcard (DecRule (A := A) * {x : X & A x}))) = 1).
   exact ln_1.
 Qed.
-
-End Classical.

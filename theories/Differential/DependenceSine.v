@@ -43,16 +43,13 @@ From Quince.Differential Require Import FDeriv FDerivEuclid PicardMap PicardBoun
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The field [sin] *)
 
-Definition sine_field : R -> fvec (R := R) 1 -> fvec (R := R) 1 := fun _ => lift1 sin.
+Definition sine_field `{lem : ExcludedMiddle} `{ua : Univalence}
+    : R -> fvec (R := R) 1 -> fvec (R := R) 1 := fun _ => lift1 sin.
 
-Definition sine_deriv : R -> fvec (R := R) 1 -> fvec (R := R) 1 -> fvec (R := R) 1
+Definition sine_deriv `{lem : ExcludedMiddle} `{ua : Univalence}
+    : R -> fvec (R := R) 1 -> fvec (R := R) 1 -> fvec (R := R) 1
   := fun _ z v => scalar (cos (z fin_last)) v.
 
 Section DependenceSine.
@@ -62,27 +59,31 @@ Section DependenceSine.
   Local Notation V := (fvec (R := R) 1).
   Local Notation nV := (inner_norm (dot (n := 1))).
 
-  Lemma inner_norm_vec1 (v : V) : nV v = Rabs (v fin_last).
+  Lemma inner_norm_vec1 `{lem : ExcludedMiddle} `{ua : Univalence}
+      (v : V) : nV v = Rabs (v fin_last).
   Proof.
     rewrite <- (inner_norm_R (v fin_last)). unfold inner_norm, InnerProductNorm.ip_norm.
     rewrite dot_vec1. reflexivity.
   Qed.
 
-  Lemma sine_field_lipschitz (t : R) (y z : V)
+  Lemma sine_field_lipschitz `{lem : ExcludedMiddle} `{ua : Univalence} (t : R) (y z : V)
     : nV (sine_field t y - sine_field t z) ≤ 1 * nV (y - z).
   Proof. rewrite !inner_norm_vec1, Rmult_1_l. exact (sin_lipschitz _ _). Qed.
 
-  Lemma sine_field_bound (t : R) (y : V) : nV (sine_field t y) ≤ 1.
+  Lemma sine_field_bound `{lem : ExcludedMiddle} `{ua : Univalence}
+      (t : R) (y : V) : nV (sine_field t y) ≤ 1.
   Proof. rewrite inner_norm_vec1. exact (sin_abs_le _). Qed.
 
-  Lemma iscontinuousfield_sine : IsContinuousField sine_field.
+  Lemma iscontinuousfield_sine `{lem : ExcludedMiddle} `{ua : Univalence}
+      : IsContinuousField sine_field.
   Proof.
     intros t y e pe. refine (tr (e; (pe, fun s z _ hz => _))).
     pose proof (sine_field_lipschitz t y z) as k.
     change (sine_field s z) with (sine_field t z). linarith.
   Qed.
 
-  Lemma sine_hasfderiv (t : R) (z : V) : HasFDerivAt nV nV (sine_field t) z (sine_deriv t z).
+  Lemma sine_hasfderiv `{lem : ExcludedMiddle} `{ua : Univalence}
+      (t : R) (z : V) : HasFDerivAt nV nV (sine_field t) z (sine_deriv t z).
   Proof.
     apply fderiv_iff_deriv.
     assert (e : z = fun _ => z fin_last) by (apply path_vec1; reflexivity).
@@ -91,7 +92,8 @@ Section DependenceSine.
   Qed.
 
   (** [|cos z - cos (X t)| ≤ |z - X t|], so [ρ = k] serves for every [k]. *)
-  Lemma sine_uniform_deriv (X : R -> V) (a b : R) : uniform_deriv_along sine_deriv X a b.
+  Lemma sine_uniform_deriv `{lem : ExcludedMiddle} `{ua : Univalence}
+      (X : R -> V) (a b : R) : uniform_deriv_along sine_deriv X a b.
   Proof.
     intros k pk. refine (tr (k; (pk, fun t z v _ _ hz => _))).
     rewrite inner_norm_vec1 in hz. rewrite !inner_norm_vec1.
@@ -106,18 +108,20 @@ Section DependenceSine.
 
   (** * 2. Solutions *)
 
-  Definition sine_time : R := picard_time (n := 1) 1 1 1 1.
+  Definition sine_time `{lem : ExcludedMiddle} `{ua : Univalence}
+      : R := picard_time (n := 1) 1 1 1 1.
 
-  Definition sine_picard (y : V) : R -> V
+  Definition sine_picard `{lem : ExcludedMiddle} `{ua : Univalence} (y : V) : R -> V
     := (picard_lindelof sine_field iscontinuousfield_sine 0 y 1 1 1 1 Rlt_0_1 Rlt_0_1
           (Rlt_le_incl _ _ Rlt_0_1) (Rlt_le_incl _ _ Rlt_0_1)
           (fun t z _ _ _ => sine_field_bound t z)
           (fun t u w _ _ _ _ => sine_field_lipschitz t u w)).1.
 
-  Definition sine_sol (y : V) : R -> V
+  Definition sine_sol `{lem : ExcludedMiddle} `{ua : Univalence} (y : V) : R -> V
     := match LEM (y = 0) _ with inl _ => fun _ => 0 | inr _ => sine_picard y end.
 
-  Lemma sine_sol_solves (y : V) : solves_ivp sine_field 0 sine_time y (sine_sol y).
+  Lemma sine_sol_solves `{lem : ExcludedMiddle} `{ua : Univalence}
+      (y : V) : solves_ivp sine_field 0 sine_time y (sine_sol y).
   Proof.
     unfold sine_sol. destruct (LEM (y = 0) _) as [p | _].
     - split.
@@ -134,7 +138,7 @@ Section DependenceSine.
       + intros t i t1 t2. refine (h1 t i t1 _). unfold sine_time in t2. linarith.
   Qed.
 
-  Lemma sine_sol_zero : sine_sol 0 = fun _ => 0.
+  Lemma sine_sol_zero `{lem : ExcludedMiddle} `{ua : Univalence} : sine_sol 0 = fun _ => 0.
   Proof.
     unfold sine_sol. destruct (LEM (0 = 0) _) as [_ | n0].
     - reflexivity.
@@ -145,7 +149,8 @@ Section DependenceSine.
 
   (** The solutions of [x' = sin x] from near [0] move away from [0] at the rate [eᵗ] of the
       linearized equation [x' = x]. *)
-  Theorem sine_dependence (t : R) (t1 : 0 ≤ t) (t2 : t ≤ sine_time)
+  Theorem sine_dependence `{lem : ExcludedMiddle} `{ua : Univalence}
+      (t : R) (t1 : 0 ≤ t) (t2 : t ≤ sine_time)
     : HasDerivativeAt (fun y => sine_sol y t) 0 (fun h => scalar (exp t) h).
   Proof.
     assert (eA : (fun s => sine_deriv s (sine_sol 0 s)) = fun _ v => v).
@@ -173,17 +178,17 @@ End DependenceSine.
 
 (** * 4. Examples *)
 
-Example sine_field_at (t : R) (y : fvec (R := R) 1)
+Example sine_field_at `{lem : ExcludedMiddle} `{ua : Univalence} (t : R) (y : fvec (R := R) 1)
   : sine_field t y fin_last = sin (y fin_last) := idpath.
 
-Example sine_deriv_at (t : R) (z v : fvec (R := R) 1)
+Example sine_deriv_at `{lem : ExcludedMiddle} `{ua : Univalence} (t : R) (z v : fvec (R := R) 1)
   : sine_deriv t z v fin_last = cos (z fin_last) * v fin_last := idpath.
 
-Example sine_time_at
+Example sine_time_at `{lem : ExcludedMiddle} `{ua : Univalence}
   : sine_time = Rmin 1 (Rmin (1 / (of_nat 1 * 1 + 1)) (1 / (of_nat 1 * 1 + 1))) := idpath.
 
 (** Every [sine_picard y] starts at [y]. *)
-Example sine_picard_start `{Funext} (y : fvec (R := R) 1)
+Example sine_picard_start `{lem : ExcludedMiddle} `{ua : Univalence} `{Funext} (y : fvec (R := R) 1)
   : sine_picard y 0 = y.
 Proof.
   exact (fst (fst (picard_lindelof sine_field iscontinuousfield_sine 0 y 1 1 1 1 Rlt_0_1 Rlt_0_1
@@ -193,10 +198,8 @@ Proof.
 Qed.
 
 (** At [t = 0] the derivative is the identity. *)
-Example sine_dependence_0 `{Funext}
+Example sine_dependence_0 `{lem : ExcludedMiddle} `{ua : Univalence} `{Funext}
   : HasDerivativeAt (fun y => sine_sol y 0) 0 (fun h => scalar (exp 0) h)
   := sine_dependence 0 (Rle_refl 0)
        (Rlt_le_incl _ _ (picard_time_pos (n := 1) 1 1 1 1 Rlt_0_1 Rlt_0_1
                            (Rlt_le_incl _ _ Rlt_0_1) (Rlt_le_incl _ _ Rlt_0_1))).
-
-End Classical.

@@ -59,11 +59,6 @@ From Quince.DeepLearning Require Import LogisticSeparable LossRisk MaxMarginStag
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Sums of vectors *)
 
 Section VecSum.
@@ -84,7 +79,7 @@ Section VecSum.
   Qed.
 
   (** The triangle inequality over [Σ_{m<n}]. *)
-  Lemma nrm_sum_range (f : nat -> vec) (n : nat)
+  Lemma nrm_sum_range `{lem : ExcludedMiddle} `{ua : Univalence} (f : nat -> vec) (n : nat)
     : nrm (sum_range f n) ≤ sum_range (fun m => nrm (f m)) n.
   Proof.
     induction n as [|n IH].
@@ -95,14 +90,15 @@ Section VecSum.
   Qed.
 
   (** [⟨u, v⟩ ≥ -‖u‖ ‖v‖]. *)
-  Lemma dot_ge_neg_norm (u v : vec) : - (nrm u * nrm v) ≤ dot u v.
+  Lemma dot_ge_neg_norm `{lem : ExcludedMiddle} `{ua : Univalence}
+      (u v : vec) : - (nrm u * nrm v) ≤ dot u v.
   Proof.
     pose proof (inner_abs_le_norm dot u v) as a.
     pose proof (Rle_abs (- dot u v)) as b. rewrite Rabs_Ropp in b. linarith.
   Qed.
 
   (** [Σ_{t<T} Σ_{m<M} f m t = Σ_{m<M} Σ_{t<T} f m t]. *)
-  Lemma sum_range_swap (f : nat -> nat -> R) (M T : nat)
+  Lemma sum_range_swap `{ua : Univalence} (f : nat -> nat -> R) (M T : nat)
     : sum_range (fun t => sum_range (fun m => f m t) M) T
       = sum_range (fun m => sum_range (fun t => f m t) T) M.
   Proof.
@@ -132,23 +128,26 @@ Section Frame.
   Local Notation w := (gd_iter L (loss_grad X dl) w0).
 
   (** Eq. 80, over the stages [m < Ms]. *)
-  Definition q_stage (t : R) : vec
+  Definition q_stage `{lem : ExcludedMiddle} `{ua : Univalence} (t : R) : vec
     := sum_range (fun m => scalar (iter_ln (S m) t) (wh m) + hs m t) Ms.
 
   (** The first part of eq. 83: [Σ_m ŵ_m / ∏_{r≤m} ln∘ʳ τ]. *)
-  Definition q_lin (t : R) : vec
+  Definition q_lin `{lem : ExcludedMiddle} `{ua : Univalence} (t : R) : vec
     := sum_range (fun m => scalar (/ iter_ln_prod (S m) t) (wh m)) Ms.
 
   (** The second part of eq. 83, [ḣ_m] taken as the increment. *)
-  Definition h_inc (t : R) : vec := sum_range (fun m => hs m (t + 1) - hs m t) Ms.
+  Definition h_inc `{lem : ExcludedMiddle} `{ua : Univalence}
+      (t : R) : vec := sum_range (fun m => hs m (t + 1) - hs m t) Ms.
 
   (** Eq. 82's constant. *)
-  Definition q_const : R := sum_range (fun m => step_const (S m) * nrm (wh m)) Ms.
+  Definition q_const `{lem : ExcludedMiddle} `{ua : Univalence}
+      : R := sum_range (fun m => step_const (S m) * nrm (wh m)) Ms.
 
   (** Eq. 79. *)
-  Definition stage_res (t : nat) : vec := w t - q_stage (INR t).
+  Definition stage_res `{lem : ExcludedMiddle} `{ua : Univalence}
+      (t : nat) : vec := w t - q_stage (INR t).
 
-  Lemma q_err_eq (t : R)
+  Lemma q_err_eq `{lem : ExcludedMiddle} `{ua : Univalence} (t : R)
     : q_stage (t + 1) - q_stage t - (q_lin t + h_inc t)
       = sum_range (fun m => scalar (iter_ln (S m) (t + 1) - iter_ln (S m) t
                                     - / iter_ln_prod (S m) t) (wh m)) Ms.
@@ -175,7 +174,8 @@ Section Frame.
 
   (** Eq. 82: [‖q(τ+1) - q(τ) - q̇(τ)‖ ≤ C_q/τ²] once the levels
       [r ≤ Ms] at [τ] are at least [1]. *)
-  Theorem q_step_err (t : R) (hx : forall r, (r <= Ms)%nat -> 1 ≤ iter_ln r t)
+  Theorem q_step_err `{lem : ExcludedMiddle} `{ua : Univalence}
+      (t : R) (hx : forall r, (r <= Ms)%nat -> 1 ≤ iter_ln r t)
     : nrm (q_stage (t + 1) - q_stage t - (q_lin t + h_inc t)) ≤ q_const / (t * t).
   Proof.
     rewrite q_err_eq.
@@ -194,7 +194,7 @@ Section Frame.
   (** * 3. Eq. 86 and the first term of eq. 87 *)
 
   (** Eq. 86: [r(t+1) - r(t) = -∇L(w(t))/L - q̇(t) - (q(t+1) - q(t) - q̇(t))]. *)
-  Theorem stage_res_step (t : nat)
+  Theorem stage_res_step `{lem : ExcludedMiddle} `{ua : Univalence} (t : nat)
     : stage_res (S t) - stage_res t
       = (scalar (- / L) (loss_grad X dl (w t)) - q_lin (INR t)) - h_inc (INR t)
         - (q_stage (INR t + 1) - q_stage (INR t) - (q_lin (INR t) + h_inc (INR t))).
@@ -211,16 +211,16 @@ Section Frame.
   Qed.
 
   (** The rest of eq. 87, bounded by its second and third terms. *)
-  Definition grad_part (t : nat) : R
+  Definition grad_part `{lem : ExcludedMiddle} `{ua : Univalence} (t : nat) : R
     := dot (scalar (- / L) (loss_grad X dl (w t)) - q_lin (INR t)) (stage_res t).
 
   (** [κ₁(τ) = C_q/τ² + Σ_m ‖h_m(τ+1) - h_m(τ)‖]. *)
-  Definition kappa1 (t : R) : R
+  Definition kappa1 `{lem : ExcludedMiddle} `{ua : Univalence} (t : R) : R
     := q_const / (t * t) + sum_range (fun m => nrm (hs m (t + 1) - hs m t)) Ms.
 
   (** Eqs. 86-87 with eq. 82 and the first term of eq. 87 bounded:
       [⟨r(t+1) - r(t), r(t)⟩ ≤ G(t) + κ₁(t) ‖r(t)‖]. *)
-  Theorem stage_res_inner_le (t : nat)
+  Theorem stage_res_inner_le `{lem : ExcludedMiddle} `{ua : Univalence} (t : nat)
     (hx : forall r, (r <= Ms)%nat -> 1 ≤ iter_ln r (INR t))
     : dot (stage_res (S t) - stage_res t) (stage_res t)
       ≤ grad_part t + kappa1 (INR t) * nrm (stage_res t).
@@ -250,7 +250,7 @@ Section Frame.
   (** * 4. [κ₁] summable *)
 
   (** [Σ_{t<T} 1/(a + t + 1)² ≤ 1/a] for [a ≥ 1]. *)
-  Lemma inv_sq_series (a : R) (ha : 1 ≤ a) (T : nat)
+  Lemma inv_sq_series `{lem : ExcludedMiddle} `{ua : Univalence} (a : R) (ha : 1 ≤ a) (T : nat)
     : sum_range (fun t => / ((a + INR (S t)) * (a + INR (S t)))) T ≤ / a - / (a + INR T).
   Proof.
     induction T as [|T IH].
@@ -269,7 +269,8 @@ Section Frame.
   Qed.
 
   (** [κ₁] along [a + 1, a + 2, …] has bounded partial sums. *)
-  Theorem kappa1_series (a : R) (ha : forall r, (r <= Ms)%nat -> 1 ≤ iter_ln r a) (T : nat)
+  Theorem kappa1_series `{lem : ExcludedMiddle} `{ua : Univalence}
+      (a : R) (ha : forall r, (r <= Ms)%nat -> 1 ≤ iter_ln r a) (T : nat)
     : sum_range (fun t => kappa1 (a + INR (S t))) T
       ≤ q_const * / a
         + sum_range (fun m => sum_range (fun j => INR (m - j) * nrm (w_check X sep eta heta m j)) m
@@ -310,27 +311,29 @@ Section Examples.
 
   #[local] Existing Instance isinnerproduct_dot.
 
-  Example q_stage_none (t : R) : q_stage X sep eta heta 0 t = 0 := idpath.
+  Example q_stage_none `{lem : ExcludedMiddle} `{ua : Univalence}
+      (t : R) : q_stage X sep eta heta 0 t = 0 := idpath.
 
-  Example q_lin_one (t : R)
+  Example q_lin_one `{lem : ExcludedMiddle} `{ua : Univalence} (t : R)
     : q_lin X sep 1 t = 0 + scalar (/ (1 * t)) (st_wh X (mm_stage X sep 0)) := idpath.
 
-  Example h_inc_none (t : R) : h_inc X sep eta heta 0 t = 0 := idpath.
+  Example h_inc_none `{lem : ExcludedMiddle} `{ua : Univalence}
+      (t : R) : h_inc X sep eta heta 0 t = 0 := idpath.
 
-  Example q_const_one
+  Example q_const_one `{lem : ExcludedMiddle} `{ua : Univalence}
     : q_const X sep 1 = 0 + (2 * 0 + 1) * inner_norm dot (st_wh X (mm_stage X sep 0))
     := idpath.
 
-  Example stage_res_start (dl : R -> R) (L : R) (w0 : fvec (R := R) d)
+  Example stage_res_start `{lem : ExcludedMiddle} `{ua : Univalence}
+      (dl : R -> R) (L : R) (w0 : fvec (R := R) d)
     : stage_res X sep eta heta dl L w0 0 0 = w0 - 0 := idpath.
 
-  Example grad_part_start (dl : R -> R) (L : R) (w0 : fvec (R := R) d)
+  Example grad_part_start `{lem : ExcludedMiddle} `{ua : Univalence}
+      (dl : R -> R) (L : R) (w0 : fvec (R := R) d)
     : grad_part X sep eta heta dl L w0 0 0
       = dot (scalar (- / L) (loss_grad X dl w0) - 0) (w0 - 0) := idpath.
 
-  Example kappa1_none (t : R)
+  Example kappa1_none `{lem : ExcludedMiddle} `{ua : Univalence} (t : R)
     : kappa1 X sep eta heta 0 t = q_const X sep 0 / (t * t) + 0 := idpath.
 
 End Examples.
-
-End Classical.

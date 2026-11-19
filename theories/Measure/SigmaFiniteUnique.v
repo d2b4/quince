@@ -29,11 +29,6 @@ From Quince.Measure Require Import SigmaAlgebra SigmaGenerated PiLambda FiniteMe
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section SigmaFiniteUnique.
 
   Context {X : Type} `{IsSigmaAlgebra X}.
@@ -41,7 +36,8 @@ Section SigmaFiniteUnique.
   (** * 1. Uniqueness *)
 
   (** Two measures finite on [T_k] and agreeing there agree on its subsets. *)
-  Lemma restrict_unique `{HasTrChoice 0 nat} (C : (X -> HProp) -> Type) `{!IsPiSystem C}
+  Lemma restrict_unique `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{HasTrChoice 0 nat} (C : (X -> HProp) -> Type) `{!IsPiSystem C}
     (hC : forall U, C U -> is_measurable U)
     (mu nu : (X -> HProp) -> ennreal) `{!IsMeasure mu} `{!IsMeasure nu}
     (agree : forall U, C U -> mu U = nu U)
@@ -67,7 +63,8 @@ Section SigmaFiniteUnique.
                          (fun V => to_real (restrict nu S V)) C hC hCr htop U g)).
   Qed.
 
-  Theorem measure_unique_sf `{HasTrChoice 0 nat} (C : (X -> HProp) -> Type) `{!IsPiSystem C}
+  Theorem measure_unique_sf `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{HasTrChoice 0 nat} (C : (X -> HProp) -> Type) `{!IsPiSystem C}
     (hC : forall U, C U -> is_measurable U)
     (hgen : forall U, is_measurable U -> measurable_generated C U)
     (mu nu : (X -> HProp) -> ennreal) `{!IsMeasure mu} `{!IsMeasure nu}
@@ -85,5 +82,3 @@ Section SigmaFiniteUnique.
   Qed.
 
 End SigmaFiniteUnique.
-
-End Classical.

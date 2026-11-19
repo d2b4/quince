@@ -32,42 +32,40 @@ From Quince.Measure Require Import ExtendedArith SigmaAlgebra MeasurableMap Bore
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 
 (** * 1. Products and values of representations *)
 
-Fixpoint srep_rvalue {X : Type} (l : srep X) (x : X) : R
+Fixpoint srep_rvalue `{lem : ExcludedMiddle} {X : Type} (l : srep X) (x : X) : R
   := match l with
      | nil => 0
      | (c, A) :: l => c.1 * rind A x + srep_rvalue l x
      end.
 
-Example srep_rvalue_nil {X : Type} (x : X)
+Example srep_rvalue_nil `{lem : ExcludedMiddle} {X : Type} (x : X)
   : srep_rvalue (nil : srep X) x = 0 := idpath.
 
 Section RealValue.
 
   Context {X : Type}.
 
-  Lemma srep_rvalue_nonneg (l : srep X) (x : X) : 0 ≤ srep_rvalue l x.
+  Lemma srep_rvalue_nonneg `{lem : ExcludedMiddle} `{ua : Univalence}
+      (l : srep X) (x : X) : 0 ≤ srep_rvalue l x.
   Proof.
     induction l as [| [c A] l IH]; [exact (Rle_refl 0) |].
     exact (Rplus_le_0_compat _ _ (Rmult_le_pos _ _ c.2 (rind_nonneg A x)) IH).
   Qed.
 
-  Lemma srep_value_real (l : srep X) (x : X) : srep_value l x = of_real (srep_rvalue l x).
+  Lemma srep_value_real `{lem : ExcludedMiddle} `{ua : Univalence}
+      (l : srep X) (x : X) : srep_value l x = of_real (srep_rvalue l x).
   Proof.
     induction l as [| [c A] l IH]; [exact (of_real_fin 0 (Rle_refl 0))^ |].
     cbn [srep_value srep_rvalue]. rewrite IH, <- (of_real_rind A x), <- (of_real_scale c).
     exact (of_real_plus _ _ (Rmult_le_pos _ _ c.2 (rind_nonneg A x)) (srep_rvalue_nonneg l x))^.
   Qed.
 
-  Lemma measurable_srep_rvalue `{Measurable X} `{!IsSigmaAlgebra X} (l : srep X)
+  Lemma measurable_srep_rvalue `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{Measurable X} `{!IsSigmaAlgebra X} (l : srep X)
     (ml : srep_measurable l)
     : IsMeasurableMap (srep_rvalue l).
   Proof.
@@ -80,7 +78,8 @@ End RealValue.
 
 (** * 2. Finite measures from measures with finite values *)
 
-Lemma isfinitemeasure_to_real_measurable `{Funext} {X : Type} `{IsSigmaAlgebra X}
+Lemma isfinitemeasure_to_real_measurable `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{Funext} {X : Type} `{IsSigmaAlgebra X}
   (nu : (X -> HProp) -> ennreal) `{!IsMeasure nu} (hfin : forall U, is_measurable U -> nu U <> infty)
   : IsFiniteMeasure (fun U => to_real (nu U)).
 Proof.
@@ -102,9 +101,8 @@ Proof.
              _ (to_real_nonneg _) s).
 Qed.
 
-Lemma isfinitemeasure_to_real `{Funext} {X : Type} `{IsSigmaAlgebra X}
+Lemma isfinitemeasure_to_real `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{Funext} {X : Type} `{IsSigmaAlgebra X}
   (nu : (X -> HProp) -> ennreal) `{!IsMeasure nu} (hfin : forall U, nu U <> infty)
   : IsFiniteMeasure (fun U => to_real (nu U)).
 Proof. exact (isfinitemeasure_to_real_measurable nu (fun U _ => hfin U)). Qed.
-
-End Classical.

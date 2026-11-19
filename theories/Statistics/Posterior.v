@@ -36,11 +36,6 @@ From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel LebesgueBore
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 
@@ -50,18 +45,21 @@ Section Posterior.
 
   (** * 1. The marginal and the posterior *)
 
-  Definition marginal (prior lik : R -> R) : R := integral lebesgue (fun t => prior t * lik t).
+  Definition marginal `{lem : ExcludedMiddle} `{ua : Univalence}
+      (prior lik : R -> R) : R := integral lebesgue (fun t => prior t * lik t).
 
-  Example marginal_at (prior lik : R -> R)
+  Example marginal_at `{lem : ExcludedMiddle} `{ua : Univalence} (prior lik : R -> R)
     : marginal prior lik = integral lebesgue (fun t => prior t * lik t) := idpath.
 
-  Definition posterior (prior lik : R -> R) (t : R) : R := prior t * lik t / marginal prior lik.
+  Definition posterior `{lem : ExcludedMiddle} `{ua : Univalence}
+      (prior lik : R -> R) (t : R) : R := prior t * lik t / marginal prior lik.
 
-  Example posterior_at (prior lik : R -> R) (t : R)
+  Example posterior_at `{lem : ExcludedMiddle} `{ua : Univalence} (prior lik : R -> R) (t : R)
     : posterior prior lik t = prior t * lik t / marginal prior lik := idpath.
 
   (** A joint density [c q] with [∫ q = 1] has marginal [c]. *)
-  Theorem marginal_of_kernel (prior lik q : R -> R) (c : R) `{!IsMeasurableMap q}
+  Theorem marginal_of_kernel `{lem : ExcludedMiddle} `{ua : Univalence}
+      (prior lik q : R -> R) (c : R) `{!IsMeasurableMap q}
     (hq : integral lebesgue q = 1) (e : forall t, prior t * lik t = c * q t)
     : marginal prior lik = c.
   Proof.
@@ -70,7 +68,8 @@ Section Posterior.
   Qed.
 
   (** And then, for [c ≠ 0], the posterior is [q]. *)
-  Theorem posterior_of_kernel (prior lik q : R -> R) (c : R) `{!IsMeasurableMap q}
+  Theorem posterior_of_kernel `{lem : ExcludedMiddle} `{ua : Univalence}
+      (prior lik q : R -> R) (c : R) `{!IsMeasurableMap q}
     (hq : integral lebesgue q = 1) (hc : c <> 0) (e : forall t, prior t * lik t = c * q t)
     : posterior prior lik = q.
   Proof.
@@ -83,13 +82,15 @@ Section Posterior.
 
   (** Priors [fam p] are conjugate for likelihoods [lik x] when each
       posterior with a positive marginal is some [fam p']. *)
-  Definition is_conjugate {Par Obs : Type} (fam : Par -> R -> R) (lik : Obs -> R -> R) : Type
+  Definition is_conjugate `{lem : ExcludedMiddle} `{ua : Univalence}
+      {Par Obs : Type} (fam : Par -> R -> R) (lik : Obs -> R -> R) : Type
     := forall (p : Par) (x : Obs), 0 < marginal (fam p) (lik x)
          -> {p' : Par & posterior (fam p) (lik x) = fam p'}.
 
   (** Every family is conjugate for a constant likelihood, which leaves
       a prior of total mass [1] unchanged. *)
-  Example is_conjugate_const {Par : Type} (fam : Par -> R -> R)
+  Example is_conjugate_const `{lem : ExcludedMiddle} `{ua : Univalence}
+      {Par : Type} (fam : Par -> R -> R)
     `{forall p, IsMeasurableMap (fam p)} (hfam : forall p, integral lebesgue (fam p) = 1)
     : is_conjugate fam (fun (_ : Unit) _ => 1).
   Proof.
@@ -100,5 +101,3 @@ Section Posterior.
   Defined. (* data: the posterior's parameter *)
 
 End Posterior.
-
-End Classical.

@@ -45,11 +45,6 @@ From Quince.Topology Require Import Space FilterConstructions FilterLimit Metric
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section SeqCompact.
 
   Context {X : Type} (d : X -> X -> R) `{!IsMetric d}.
@@ -74,25 +69,28 @@ Section SeqCompact.
     Context (u : nat -> X) (x : X) (hx : is_cluster u x).
 
     (** The first index from [N] on within [1 / (k + 1)] of [x]. *)
-    Definition next_near (N k : nat)
+    Definition next_near `{lem : ExcludedMiddle} `{ua : Univalence} (N k : nat)
       : {n : nat & ((N <= n)%nat * (d x (u n) < / INR (S k)))%type}.
     Proof.
       exact (minimal_n _ (fun n => decidable_prod) (hx _ N (Rinv_INR_S_pos k))).
     Defined. (* computes: by the search of [minimal_n] *)
 
-    Fixpoint close_index (k : nat) : nat
+    Fixpoint close_index `{lem : ExcludedMiddle} `{ua : Univalence} (k : nat) : nat
       := match k with
          | O => (next_near 0 0).1
          | S k => (next_near (S (close_index k)) (S k)).1
          end.
 
-    Lemma close_index_increasing : increasing_index close_index.
+    Lemma close_index_increasing `{lem : ExcludedMiddle} `{ua : Univalence}
+        : increasing_index close_index.
     Proof. intros k. exact (fst (next_near _ _).2). Qed.
 
-    Lemma close_index_close (k : nat) : d x (u (close_index k)) < / INR (S k).
+    Lemma close_index_close `{lem : ExcludedMiddle} `{ua : Univalence}
+        (k : nat) : d x (u (close_index k)) < / INR (S k).
     Proof. destruct k; exact (snd (next_near _ _).2). Qed.
 
-    Theorem cluster_subseq : is_lim (fun k => u (close_index k)) eventually x.
+    Theorem cluster_subseq `{lem : ExcludedMiddle} `{ua : Univalence}
+        : is_lim (fun k => u (close_index k)) eventually x.
     Proof.
       apply (snd (is_lim_sequence_metric_iff d _ x)). intros e p.
       refine (Trunc_functor (-1) _ (Rinv_INR_lt e p)). intros [N h].
@@ -103,7 +101,7 @@ Section SeqCompact.
 
   (** * 3. Compact subsets are sequentially compact *)
 
-  Theorem compact_cluster (K : X -> HProp) (cK : IsCompact K)
+  Theorem compact_cluster `{lem : ExcludedMiddle} (K : X -> HProp) (cK : IsCompact K)
     (u : nat -> X) (hu : forall n, K (u n))
     : merely {x : X & (K x * is_cluster u x)%type}.
   Proof.
@@ -129,7 +127,8 @@ Section SeqCompact.
     exact (snd j.2.2.2 M (inlist_le_max _ _ (inlist_map _ l j h)) v).
   Qed.
 
-  Theorem compact_seq_compact (K : X -> HProp) (cK : IsCompact K)
+  Theorem compact_seq_compact `{lem : ExcludedMiddle} `{ua : Univalence}
+      (K : X -> HProp) (cK : IsCompact K)
     : IsSeqCompact K.
   Proof.
     intros u hu. refine (Trunc_functor (-1) _ (compact_cluster K cK u hu)).
@@ -141,7 +140,8 @@ Section SeqCompact.
 
   (** Beyond the Cauchy index for [e / 2], each term is within [e / 2]
       of a term of the subsequence that is within [e / 2] of [x]. *)
-  Lemma cauchy_subseq_lim (u : nat -> X) (cu : IsCauchy d u) (φ : nat -> nat)
+  Lemma cauchy_subseq_lim `{lem : ExcludedMiddle} `{ua : Univalence}
+      (u : nat -> X) (cu : IsCauchy d u) (φ : nat -> nat)
     (hφ : increasing_index φ) (x : X) (l : is_lim (fun k => u (φ k)) eventually x)
     : is_lim u eventually x.
   Proof.
@@ -155,7 +155,8 @@ Section SeqCompact.
     pose proof (dist_tri x (u (φ (nat_max N1 N2))) (u n)). cbn in a. linarith.
   Qed.
 
-  Theorem compact_complete (cX : IsCompact (⊤ : X -> HProp))
+  Theorem compact_complete `{lem : ExcludedMiddle} `{ua : Univalence}
+      (cX : IsCompact (⊤ : X -> HProp))
     : IsComplete d.
   Proof.
     intros u cu. refine (Trunc_functor (-1) _ (compact_seq_compact ⊤ cX u (fun _ => tt))).
@@ -183,9 +184,8 @@ Qed.
 
 (** The indices of a subsequence at a constant sequence: the search
     finds the first index at once. *)
-Example close_index_const {X : Type} (d : X -> X -> R) `{!IsMetric d} (x : X)
+Example close_index_const `{lem : ExcludedMiddle} `{ua : Univalence}
+    {X : Type} (d : X -> X -> R) `{!IsMetric d} (x : X)
   : close_index d (fun _ => x) x (is_cluster_const d x) 0
     = (next_near d (fun _ => x) x (is_cluster_const d x) 0 0).1
   := idpath.
-
-End Classical.

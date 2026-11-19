@@ -34,11 +34,6 @@ From Quince.Tensor Require Import BlockSign.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Extending a permutation of one block *)
 
 Section Extend.
@@ -147,7 +142,7 @@ Section PermCount.
 
   Context `{Funext}.
 
-  Lemma fsum_perm_const (n : nat) (c : R)
+  Lemma fsum_perm_const `{ua : Univalence} (n : nat) (c : R)
     : fsum (fun _ : perm (Fin n) => c) = Rfact n * c.
   Proof.
     rewrite fsum_const, fcard_aut, <- INR_of_nat. reflexivity.
@@ -179,5 +174,3 @@ Section Examples.
     : sign (perm_ext_l 2 3 (swap (X := Fin 2) fin_zero fin_last)) = true := idpath.
 
 End Examples.
-
-End Classical.

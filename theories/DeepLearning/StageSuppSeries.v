@@ -49,15 +49,11 @@ From Quince.DeepLearning Require Import LogisticSeparable
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Inequalities *)
 
 (** [3(3(d + c))² ≤ 54d² + 54c²] and [(e + f)² ≤ 2e² + 2f²]. *)
-Lemma sq_sum_le (x y : R) : (x + y) * (x + y) ≤ 2 * (x * x) + 2 * (y * y).
+Lemma sq_sum_le `{lem : ExcludedMiddle} `{ua : Univalence}
+    (x y : R) : (x + y) * (x + y) ≤ 2 * (x * x) + 2 * (y * y).
 Proof.
   pose proof (Rle_0_sqr (x - y)) as k.
   assert (r : (x - y) * (x - y) = 2 * (x * x) + 2 * (y * y) - (x + y) * (x + y)) by cring_paths.
@@ -65,7 +61,7 @@ Proof.
 Qed.
 
 (** A nonnegative multiple of partial sums bounded by [B]. *)
-Lemma sum_scaled_le (c : R) (g : nat -> R) (B : R) (T : nat) (hc : 0 ≤ c)
+Lemma sum_scaled_le `{ua : Univalence} (c : R) (g : nat -> R) (B : R) (T : nat) (hc : 0 ≤ c)
   (h : sum_range g T ≤ B)
   : sum_range (fun t => c * g t) T ≤ c * B.
 Proof. rewrite <- sum_range_mult_l. exact (Rmult_le_compat_l _ _ _ hc h). Qed.
@@ -84,20 +80,22 @@ Section Series.
   Local Notation bt := (tilde_beta X sep eta heta).
 
   (** [Sₙ = Σ_{l>m} |xₙᵀw̌_{l,m}|], the numerator of [sₙ]'s bound. *)
-  Definition s_num (m : nat) (i : Fin N) : R
+  Definition s_num `{lem : ExcludedMiddle} `{ua : Univalence} (m : nat) (i : Fin N) : R
     := sum_range (fun q => Rabs (dot (X i) (wc (S m + q)%nat m))) (Ms - S m).
 
   (** [Cₙ = Σ_{j<m} Σ_{l>j} |xₙᵀw̌_{l,j}|], the numerator of [cₙ]. *)
-  Definition c_num (m : nat) (i : Fin N) : R
+  Definition c_num `{lem : ExcludedMiddle} `{ua : Univalence} (m : nat) (i : Fin N) : R
     := sum_range (fun j => sum_range (fun q => Rabs (dot (X i) (wc (S j + q)%nat j)))
                              (Ms - S j)) m.
 
   (** One tail of [δₙ]: [e^{-μ(xₙᵀq(t) - 3)}]. *)
-  Definition tail_point (mu : R) (i : Fin N) (t : R) : R := exp (- (mu * (dot (X i) (q t) - 3))).
+  Definition tail_point `{lem : ExcludedMiddle} `{ua : Univalence}
+      (mu : R) (i : Fin N) (t : R) : R := exp (- (mu * (dot (X i) (q t) - 3))).
 
   (** The bound on [Σ_t supp_bound]: [4β̃ₙSₙ²/ln∘ᵐ⁺¹ a + 54β̃ₙCₙ²/ln∘ᵐ a
       + 108β̃ₙ Σ_μ e^{2μ(Bₙ+3)} a^{-2μ}/(2μ)]. *)
-  Definition supp_series_bound (m : nat) (i : Fin N) (a : R) : R
+  Definition supp_series_bound `{lem : ExcludedMiddle} `{ua : Univalence}
+      (m : nat) (i : Fin N) (a : R) : R
     := 4 * (bt i * (s_num m i * s_num m i) * (/ 1 * Rpower (iter_ln (S m) a) (- 1)))
        + 54 * (bt i * (c_num m i * c_num m i * / iter_ln m a))
        + 108 * (bt i * exp (2 * mup * (supp_shift X sep eta heta Ms m i + 3))
@@ -107,10 +105,10 @@ Section Series.
 
   (** * 2. One point at one time *)
 
-  Lemma bt_pos (i : Fin N) : 0 < bt i.
+  Lemma bt_pos `{lem : ExcludedMiddle} `{ua : Univalence} (i : Fin N) : 0 < bt i.
   Proof. exact (exp_pos _). Qed.
 
-  Lemma k_point_nonneg (m : nat) (i : Fin N) (t : R)
+  Lemma k_point_nonneg `{lem : ExcludedMiddle} `{ua : Univalence} (m : nat) (i : Fin N) (t : R)
     (hx : forall r, (r <= m)%nat -> 1 ≤ iter_ln r t)
     : (0 < iter_ln_prod (S m) t) * (0 ≤ K m i t).
   Proof.
@@ -123,7 +121,7 @@ Section Series.
   Qed.
 
   (** [Kₙ(4sₙ² + 3εₙ²) ≤ 4Kₙsₙ² + 54Kₙcₙ² + 108Kₙe₊² + 108Kₙe₋²]. *)
-  Lemma supp_bound_le_terms (m : nat) (i : Fin N) (t : R)
+  Lemma supp_bound_le_terms `{lem : ExcludedMiddle} `{ua : Univalence} (m : nat) (i : Fin N) (t : R)
     (hx : forall r, (r <= m)%nat -> 1 ≤ iter_ln r t)
     : supp_bound X sep eta heta Ms mup mum m i t
       ≤ 4 * (K m i t * (s m i t * s m i t))
@@ -153,7 +151,8 @@ Section Series.
   Qed.
 
   (** [Kₙsₙ² ≤ β̃ₙSₙ² · 1/∏_{r≤m} ln∘ʳ t · (ln∘ᵐ⁺¹ t)^{-2}]. *)
-  Lemma ks_le (m : nat) (hm : (m < Ms)%nat) (i : Fin N) (t : R)
+  Lemma ks_le `{lem : ExcludedMiddle} `{ua : Univalence}
+      (m : nat) (hm : (m < Ms)%nat) (i : Fin N) (t : R)
     (hx : forall r, (r <= Ms)%nat -> 1 ≤ iter_ln r t)
     : K m i t * (s m i t * s m i t)
       ≤ bt i * (s_num m i * s_num m i)
@@ -174,14 +173,15 @@ Section Series.
   Qed.
 
   (** [Kₙcₙ² = β̃ₙ (Cₙ/ln∘ᵐ t)² / ∏_{r≤m} ln∘ʳ t]. *)
-  Lemma kc_eq (m : nat) (i : Fin N) (t : R)
+  Lemma kc_eq `{lem : ExcludedMiddle} `{ua : Univalence} (m : nat) (i : Fin N) (t : R)
     : K m i t * (c_point X sep eta heta Ms m i t * c_point X sep eta heta Ms m i t)
       = bt i * ((c_num m i * / iter_ln m t) * (c_num m i * / iter_ln m t)
                 * / iter_ln_prod (S m) t).
   Proof. unfold k_point, c_point, c_num. cring_paths. Qed.
 
   (** [Kₙe² ≤ β̃ₙ e^{2μ(Bₙ+3)} t^{-1-2μ}] for a tail [e] of [δₙ]. *)
-  Lemma ktail_le (mu : R) (hmu : 0 ≤ mu) (m : nat) (hm : (m < Ms)%nat) (i : Fin N)
+  Lemma ktail_le `{lem : ExcludedMiddle} `{ua : Univalence}
+      (mu : R) (hmu : 0 ≤ mu) (m : nat) (hm : (m < Ms)%nat) (i : Fin N)
     (e : S_ m i = true) (t : R) (hx : forall r, (r <= Ms)%nat -> 1 ≤ iter_ln r t)
     : K m i t * (tail_point mu i t * tail_point mu i t)
       ≤ bt i * exp (2 * mu * (supp_shift X sep eta heta Ms m i + 3))
@@ -220,7 +220,8 @@ Section Series.
   (** Along [a + 1, a + 2, …] from [a] with its levels [r ≤ Ms] at least
       [1], the partial sums of a point's term are at most
       [supp_series_bound]. *)
-  Theorem supp_series (m : nat) (hm : (m < Ms)%nat) (i : Fin N) (e : S_ m i = true) (a : R)
+  Theorem supp_series `{lem : ExcludedMiddle} `{ua : Univalence}
+      (m : nat) (hm : (m < Ms)%nat) (i : Fin N) (e : S_ m i = true) (a : R)
     (ha : forall r, (r <= Ms)%nat -> 1 ≤ iter_ln r a) (T : nat)
     : sum_range (fun t => supp_bound X sep eta heta Ms mup mum m i (a + INR (S t))) T
       ≤ supp_series_bound m i a.
@@ -288,18 +289,22 @@ Section Examples.
     (X : Fin N -> fvec (R := R) d) (sep : IsSeparable X) (eta : R) (heta : 0 < eta).
 
   (** With no stages, [Sₙ = 0]. *)
-  Example s_num_no_stages (m : nat) (i : Fin N) : s_num X sep eta heta 0 m i = 0 := idpath.
+  Example s_num_no_stages `{lem : ExcludedMiddle} `{ua : Univalence}
+      (m : nat) (i : Fin N) : s_num X sep eta heta 0 m i = 0 := idpath.
 
   (** At stage [0], [Cₙ] is an empty sum. *)
-  Example c_num_zero (Ms : nat) (i : Fin N) : c_num X sep eta heta Ms 0 i = 0 := idpath.
+  Example c_num_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+      (Ms : nat) (i : Fin N) : c_num X sep eta heta Ms 0 i = 0 := idpath.
 
   (** A tail of [δₙ], unfolded. *)
-  Example tail_point_unfold (Ms : nat) (mu : R) (i : Fin N) (t : R)
+  Example tail_point_unfold `{lem : ExcludedMiddle} `{ua : Univalence}
+      (Ms : nat) (mu : R) (i : Fin N) (t : R)
     : tail_point X sep eta heta Ms mu i t
       = exp (- (mu * (dot (X i) (q_stage X sep eta heta Ms t) - 3))) := idpath.
 
   (** The series bound, unfolded at stage [0]. *)
-  Example supp_series_bound_zero (Ms : nat) (mup mum : R) (i : Fin N) (a : R)
+  Example supp_series_bound_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+      (Ms : nat) (mup mum : R) (i : Fin N) (a : R)
     : supp_series_bound X sep eta heta Ms mup mum 0 i a
       = 4 * (tilde_beta X sep eta heta i * (s_num X sep eta heta Ms 0 i * s_num X sep eta heta Ms 0 i)
              * (/ 1 * Rpower (iter_ln 1 a) (- 1)))
@@ -312,5 +317,3 @@ Section Examples.
                  * (/ (2 * mum) * Rpower a (- (2 * mum)))) := idpath.
 
 End Examples.
-
-End Classical.

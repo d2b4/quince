@@ -26,17 +26,14 @@ From Quince.Functional Require Import Normed BoundedLinear.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The max norm *)
 
-Definition prod_norm {E F : Type} (nE : E -> R) (nF : F -> R) (p : E * F) : R
+Definition prod_norm `{lem : ExcludedMiddle} `{ua : Univalence}
+    {E F : Type} (nE : E -> R) (nF : F -> R) (p : E * F) : R
   := Rmax (nE (fst p)) (nF (snd p)).
 
-Example prod_norm_pair {E F : Type} (nE : E -> R) (nF : F -> R) (u : E) (v : F)
+Example prod_norm_pair `{lem : ExcludedMiddle} `{ua : Univalence}
+    {E F : Type} (nE : E -> R) (nF : F -> R) (u : E) (v : F)
   : prod_norm nE nF (u, v) = Rmax (nE u) (nF v)
   := idpath.
 
@@ -47,7 +44,8 @@ Section ProductNorm.
   Context {E F : Type} `{Plus E, Zero E, Neg E, Scalar K E} `{Plus F, Zero F, Neg F, Scalar K F}
     (nE : E -> R) (nF : F -> R) `{!IsNormedModule E abs nE} `{!IsNormedModule F abs nF}.
 
-  Global Instance isnormedmodule_prod : IsNormedModule (E * F) abs (prod_norm nE nF).
+  Global Instance isnormedmodule_prod `{lem : ExcludedMiddle} `{ua : Univalence}
+      : IsNormedModule (E * F) abs (prod_norm nE nF).
   Proof.
     snrefine (Build_IsNormedModule _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _).
     - exact _.
@@ -74,21 +72,24 @@ Section ProductNorm.
 
   (** * 2. Projections and pairing *)
 
-  Global Instance isboundedlinear_fst : IsBoundedLinear (K := K) (prod_norm nE nF) nE fst.
+  Global Instance isboundedlinear_fst `{lem : ExcludedMiddle} `{ua : Univalence}
+      : IsBoundedLinear (K := K) (prod_norm nE nF) nE fst.
   Proof.
     refine (Build_IsBoundedLinear _ _ _ _ _ _ _ _ _ _ _ _).
     refine (tr (1; (Rlt_le_incl _ _ Rlt_0_1, fun v => _))).
     rewrite Rmult_1_l. exact (Rmax_l _ _).
   Qed.
 
-  Global Instance isboundedlinear_snd : IsBoundedLinear (K := K) (prod_norm nE nF) nF snd.
+  Global Instance isboundedlinear_snd `{lem : ExcludedMiddle} `{ua : Univalence}
+      : IsBoundedLinear (K := K) (prod_norm nE nF) nF snd.
   Proof.
     refine (Build_IsBoundedLinear _ _ _ _ _ _ _ _ _ _ _ _).
     refine (tr (1; (Rlt_le_incl _ _ Rlt_0_1, fun v => _))).
     rewrite Rmult_1_l. exact (Rmax_r _ _).
   Qed.
 
-  Global Instance isboundedlinear_pair {D : Type} `{Plus D, Zero D, Neg D, Scalar K D}
+  Global Instance isboundedlinear_pair `{lem : ExcludedMiddle} `{ua : Univalence}
+      {D : Type} `{Plus D, Zero D, Neg D, Scalar K D}
     (nD : D -> R) `{!IsNormedModule D abs nD} (A : D -> E) (B : D -> F)
     `{!IsBoundedLinear (K := K) nD nE A} `{!IsBoundedLinear (K := K) nD nF B}
     : IsBoundedLinear (K := K) nD (prod_norm nE nF) (fun v => (A v, B v)).
@@ -105,5 +106,3 @@ Section ProductNorm.
   Qed.
 
 End ProductNorm.
-
-End Classical.

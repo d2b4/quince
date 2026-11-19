@@ -47,11 +47,6 @@ From Quince.Topology Require Import MetricLimit Contraction SupMetric.
 From Quince.MDP Require Import Pmf PmfExpectation Mdp.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section Bellman.
 
   Context {X : Type} `{Finite X} {A : X -> Type} (t : forall s, A s -> Pmf X)
@@ -64,7 +59,8 @@ Section Bellman.
 
   (** * 2. A contraction *)
 
-  Lemma bellman_op_dist (σ : DecRule) (W W' : X -> R) (s : X)
+  Lemma bellman_op_dist `{lem : ExcludedMiddle} `{ua : Univalence}
+      (σ : DecRule) (W W' : X -> R) (s : X)
     : Rdist (bellman_op σ W s) (bellman_op σ W' s) ≤ γ * sup_dist W W'.
   Proof.
     unfold bellman_op.
@@ -77,7 +73,8 @@ Section Bellman.
              (pmf_expect_abs_bound _ _ _ (fun x => coord_le_sup_dist W W' x))).
   Qed.
 
-  Global Instance iscontraction_bellman_op (σ : DecRule) : IsContraction sup_dist γ (bellman_op σ).
+  Global Instance iscontraction_bellman_op `{lem : ExcludedMiddle} `{ua : Univalence}
+      (σ : DecRule) : IsContraction sup_dist γ (bellman_op σ).
   Proof.
     split; [exact hγ0 | exact hγ1 |]. intros W W'. apply sup_dist_le.
     - exact (Rmult_le_pos _ _ hγ0 (sup_dist_nonneg W W')).
@@ -86,27 +83,29 @@ Section Bellman.
 
   (** * 3. The long-term value its fixed point *)
 
-  Theorem ltv_bellman (σ : DecRule) (s : X)
+  Theorem ltv_bellman `{lem : ExcludedMiddle} `{ua : Univalence} (σ : DecRule) (s : X)
     : bellman_op σ (ltv t reward σ γ hγ0 hγ1) s = ltv t reward σ γ hγ0 hγ1 s.
   Proof. exact (ltv_corec t reward σ γ hγ0 hγ1 s)^. Qed.
 
   Context `{Funext}.
 
-  Theorem ltv_bellman_fixed (σ : DecRule)
+  Theorem ltv_bellman_fixed `{lem : ExcludedMiddle} `{ua : Univalence} (σ : DecRule)
     : bellman_op σ (ltv t reward σ γ hγ0 hγ1) = ltv t reward σ γ hγ0 hγ1.
   Proof. exact (path_forall _ _ (ltv_bellman σ)). Qed.
 
-  Theorem bellman_fixed_unique (σ : DecRule) (W : X -> R) (h : bellman_op σ W = W)
+  Theorem bellman_fixed_unique `{lem : ExcludedMiddle} `{ua : Univalence}
+      (σ : DecRule) (W : X -> R) (h : bellman_op σ W = W)
     : W = ltv t reward σ γ hγ0 hγ1.
   Proof. exact (fixed_point_unique sup_dist γ (bellman_op σ) W _ h (ltv_bellman_fixed σ)). Qed.
 
-  Theorem ltv_banach (σ : DecRule) (W0 : merely (X -> R))
+  Theorem ltv_banach `{lem : ExcludedMiddle} `{ua : Univalence} (σ : DecRule) (W0 : merely (X -> R))
     : (banach_fixed_point sup_dist γ (bellman_op σ) W0).1 = ltv t reward σ γ hγ0 hγ1.
   Proof. exact (bellman_fixed_unique σ _ (banach_fixed_point sup_dist γ (bellman_op σ) W0).2). Qed.
 
   (** Policy evaluation: the iterates of the operator from any value
       function tend to the long-term value. *)
-  Theorem bellman_iter_ltv (σ : DecRule) (W0 : X -> R) (e : R) (p : 0 < e)
+  Theorem bellman_iter_ltv `{lem : ExcludedMiddle} `{ua : Univalence}
+      (σ : DecRule) (W0 : X -> R) (e : R) (p : 0 < e)
     : merely {N : nat & forall n, (N <= n)%nat
                 -> sup_dist (ltv t reward σ γ hγ0 hγ1) (nat_iter n (bellman_op σ) W0) < e}.
   Proof.
@@ -117,7 +116,8 @@ Section Bellman.
 
   (** * 4. Monotonicity *)
 
-  Lemma bellman_op_mono (σ : DecRule) (W W' : X -> R) (h : forall x, W x ≤ W' x) (s : X)
+  Lemma bellman_op_mono `{ua : Univalence}
+      (σ : DecRule) (W W' : X -> R) (h : forall x, W x ≤ W' x) (s : X)
     : bellman_op σ W s ≤ bellman_op σ W' s.
   Proof.
     apply Rplus_le_compat_l. apply (Rmult_le_compat_l _ _ _ hγ0).
@@ -128,12 +128,10 @@ End Bellman.
 
 (** * 5. Examples *)
 
-Example bellman_op_constant (r γ : R) (W : Unit -> R)
+Example bellman_op_constant `{ua : Univalence} (r γ : R) (W : Unit -> R)
   : bellman_op (A := fun _ : Unit => Unit) (fun _ _ => pmf_ret tt) (fun _ _ _ => r) γ
       (fun _ => tt) W tt
     = r + γ * W tt.
 Proof.
   unfold bellman_op, step_reward. rewrite !pmf_expect_ret. reflexivity.
 Qed.
-
-End Classical.

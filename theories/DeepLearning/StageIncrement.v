@@ -48,15 +48,11 @@ From Quince.DeepLearning Require Import LogisticSeparable LossRisk MaxMarginStag
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. A square of a sum *)
 
 (** [(a + b + c)² ≤ 3 (a² + b² + c²)]. *)
-Lemma sq_sum3_le (a b c : R) : (a + b + c) * (a + b + c) ≤ 3 * (a * a + b * b + c * c).
+Lemma sq_sum3_le `{lem : ExcludedMiddle} `{ua : Univalence}
+    (a b c : R) : (a + b + c) * (a + b + c) ≤ 3 * (a * a + b * b + c * c).
 Proof.
   pose proof (Rle_0_sqr (a - b)). pose proof (Rle_0_sqr (b - c)). pose proof (Rle_0_sqr (a - c)).
   assert (e : 3 * (a * a + b * b + c * c) - (a + b + c) * (a + b + c)
@@ -83,11 +79,13 @@ Section Increment.
   Local Notation k1 := (kappa1 X sep eta heta Ms).
 
   (** [Σ_m ‖ŵ_m‖], which bounds [t ‖q_lin(t)‖]. *)
-  Definition wh_norms : R := sum_range (fun m => nrm (wh m)) Ms.
+  Definition wh_norms `{lem : ExcludedMiddle} `{ua : Univalence}
+      : R := sum_range (fun m => nrm (wh m)) Ms.
 
   (** [‖q_lin(t)‖ ≤ Σ_m ‖ŵ_m‖ / t] once the levels [r ≤ Ms] at [t]
       are at least [1]. *)
-  Lemma q_lin_le (t : R) (hx : forall r0, (r0 <= Ms)%nat -> 1 ≤ iter_ln r0 t)
+  Lemma q_lin_le `{lem : ExcludedMiddle} `{ua : Univalence}
+      (t : R) (hx : forall r0, (r0 <= Ms)%nat -> 1 ≤ iter_ln r0 t)
     : nrm (q_lin X sep Ms t) ≤ wh_norms * / t.
   Proof.
     unfold q_lin. refine (Rle_trans _ _ _ (nrm_sum_range _ Ms) _).
@@ -106,7 +104,8 @@ Section Increment.
   Qed.
 
   (** [‖a - b - c - e‖ ≤ ‖a‖ + ‖b‖ + ‖c‖ + ‖e‖]. *)
-  Lemma nrm_sub3_le (a b c e : vec) : nrm (a - b - c - e) ≤ nrm a + nrm b + nrm c + nrm e.
+  Lemma nrm_sub3_le `{lem : ExcludedMiddle} `{ua : Univalence}
+      (a b c e : vec) : nrm (a - b - c - e) ≤ nrm a + nrm b + nrm c + nrm e.
   Proof.
     pose proof (inner_norm_triangle dot (a - b - c) (- e)) as t1.
     pose proof (inner_norm_triangle dot (a - b) (- c)) as t2.
@@ -116,7 +115,8 @@ Section Increment.
 
   (** Eq. 86 with eq. 82:
       [‖r(t+1) - r(t)‖ ≤ ‖∇L(w(t))‖/L + Σ_m ‖ŵ_m‖/t + κ₁(t)]. *)
-  Lemma inc_norm_le (t : nat) (hx : forall r0, (r0 <= Ms)%nat -> 1 ≤ iter_ln r0 (INR t))
+  Lemma inc_norm_le `{lem : ExcludedMiddle} `{ua : Univalence}
+      (t : nat) (hx : forall r0, (r0 <= Ms)%nat -> 1 ≤ iter_ln r0 (INR t))
     : nrm (r (S t) - r t)
       ≤ / L * nrm (loss_grad X dl (w t)) + wh_norms * / INR t + k1 (INR t).
   Proof.
@@ -134,7 +134,8 @@ Section Increment.
 
   (** Its square:
       [κ₀(t) ≤ 3 (‖∇L(w(t))‖²/L² + (Σ_m ‖ŵ_m‖/t)² + κ₁(t)²)]. *)
-  Lemma inc_sq_le (t : nat) (hx : forall r0, (r0 <= Ms)%nat -> 1 ≤ iter_ln r0 (INR t))
+  Lemma inc_sq_le `{lem : ExcludedMiddle} `{ua : Univalence}
+      (t : nat) (hx : forall r0, (r0 <= Ms)%nat -> 1 ≤ iter_ln r0 (INR t))
     : dot (r (S t) - r t) (r (S t) - r t)
       ≤ 3 * (/ L * / L * dot (loss_grad X dl (w t)) (loss_grad X dl (w t))
              + wh_norms * wh_norms * (/ INR t * / INR t) + k1 (INR t) * k1 (INR t)).
@@ -162,8 +163,7 @@ Section Examples.
     (X : Fin N -> fvec (R := R) d) (sep : IsSeparable X).
 
   (** With no stages, [Σ_m ‖ŵ_m‖] is the empty sum. *)
-  Example wh_norms_no_stages : wh_norms X sep 0 = 0 := idpath.
+  Example wh_norms_no_stages `{lem : ExcludedMiddle} `{ua : Univalence}
+      : wh_norms X sep 0 = 0 := idpath.
 
 End Examples.
-
-End Classical.

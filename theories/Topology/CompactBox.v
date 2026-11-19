@@ -48,11 +48,6 @@ From Quince.Topology Require Import Space Metric MetricLimit RealMetric Compact 
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Compactness along equal subsets *)
 
 Lemma compact_ext {X : Type} `{Open X} (K L : X -> HProp) (cK : IsCompact K)
@@ -70,17 +65,19 @@ Section Box.
   Context `{Funext}.
 
   #[local] Existing Instance open_R.
-  #[local] Instance open_vec (n : nat) : Open (Fin n -> R) := open_metric sup_dist.
-  #[local] Instance open_vec_R (n : nat) : Open ((Fin n -> R) * R)
+  #[local] Instance open_vec `{lem : ExcludedMiddle} `{ua : Univalence}
+      (n : nat) : Open (Fin n -> R) := open_metric sup_dist.
+  #[local] Instance open_vec_R `{lem : ExcludedMiddle} `{ua : Univalence}
+      (n : nat) : Open ((Fin n -> R) * R)
     := open_metric (max_dist sup_dist Rdist).
 
-  Definition vec_box {n : nat} (a b : Fin n -> R) : (Fin n -> R) -> HProp
+  Definition vec_box `{ua : Univalence} {n : nat} (a b : Fin n -> R) : (Fin n -> R) -> HProp
     := fun x => Build_HProp (forall i, (a i ≤ x i) * (x i ≤ b i)).
 
   Definition vec_snoc {n : nat} (p : (Fin n -> R) * R) : Fin n.+1 -> R
     := fin_snoc (fst p) (snd p).
 
-  Lemma sup_dist_snoc {n : nat} (p q : (Fin n -> R) * R)
+  Lemma sup_dist_snoc `{lem : ExcludedMiddle} `{ua : Univalence} {n : nat} (p q : (Fin n -> R) * R)
     : sup_dist (vec_snoc p) (vec_snoc q) ≤ max_dist sup_dist Rdist p q.
   Proof.
     apply sup_dist_le.
@@ -90,7 +87,8 @@ Section Box.
       + exact (Rmax_r _ _).
   Qed.
 
-  Global Instance continuous_vec_snoc (n : nat) : IsContinuous (@vec_snoc n).
+  Global Instance continuous_vec_snoc `{lem : ExcludedMiddle} `{ua : Univalence}
+      (n : nat) : IsContinuous (@vec_snoc n).
   Proof.
     apply (continuous_of_continuous_at (max_dist sup_dist Rdist)). intro p.
     apply (snd (continuous_at_metric_iff (max_dist sup_dist Rdist) sup_dist _ p)).
@@ -100,7 +98,8 @@ Section Box.
 
   (** * 3. Boxes are compact *)
 
-  Theorem compact_box (n : nat) (a b : Fin n -> R) : IsCompact (vec_box a b).
+  Theorem compact_box `{lem : ExcludedMiddle} `{ua : Univalence}
+      (n : nat) (a b : Fin n -> R) : IsCompact (vec_box a b).
   Proof.
     induction n as [| n IH].
     - refine (compact_ext _ _ (compact_point (fun i : Fin 0 => Empty_rec i)) _ _).
@@ -119,17 +118,19 @@ Section Box.
 
   (** * 4. Heine-Borel *)
 
-  Definition vec_bounded {n : nat} (K : (Fin n -> R) -> HProp) : Type
+  Definition vec_bounded `{lem : ExcludedMiddle} `{ua : Univalence}
+      {n : nat} (K : (Fin n -> R) -> HProp) : Type
     := merely {M : R & subset K (ball sup_dist (fun _ => 0) M)}.
 
-  Lemma vec_box_of_ball {n : nat} (M : R)
+  Lemma vec_box_of_ball `{lem : ExcludedMiddle} `{ua : Univalence} {n : nat} (M : R)
     : subset (ball sup_dist (fun _ : Fin n => 0) M) (vec_box (fun _ => - M) (fun _ => M)).
   Proof.
     intros x h i. pose proof (Rle_lt_trans _ _ _ (coord_le_sup_dist (fun _ => 0) x i) h) as hi.
     destruct (Rdist_lt_bounds _ _ _ hi). split; linarith.
   Qed.
 
-  Theorem heine_borel (n : nat) (K : (Fin n -> R) -> HProp)
+  Theorem heine_borel `{lem : ExcludedMiddle} `{ua : Univalence}
+      (n : nat) (K : (Fin n -> R) -> HProp)
     : IsCompact K <-> closed K * vec_bounded K.
   Proof.
     split.
@@ -143,7 +144,7 @@ End Box.
 
 (** * 5. Examples *)
 
-Example vec_box_at `{Funext} (n : nat) (a b x : Fin n -> R)
+Example vec_box_at `{ua : Univalence} `{Funext} (n : nat) (a b x : Fin n -> R)
   : vec_box a b x = Build_HProp (forall i, (a i ≤ x i) * (x i ≤ b i))
   := idpath.
 
@@ -154,5 +155,3 @@ Example vec_snoc_last `{Funext} (n : nat) (x : Fin n -> R) (t : R)
 Example vec_snoc_init `{Funext} (n : nat) (x : Fin n -> R) (t : R) (i : Fin n)
   : vec_snoc (x, t) (inl i) = x i
   := idpath.
-
-End Classical.

@@ -36,11 +36,6 @@ From Quince.Tensor Require Import Shape TensorArray Multilinear MultilinearExpan
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The derivative form of order [k] *)
 
 Definition derivative_form {n : nat} (P : list (Fin n) -> fvec (R := R) n -> R) (k : nat)
@@ -55,20 +50,22 @@ Section DerivativeForm.
 
   Context `{Funext}.
 
-  Global Instance ismultilinear_derivative_form {n : nat}
+  Global Instance ismultilinear_derivative_form `{ua : Univalence} {n : nat}
     (P : list (Fin n) -> fvec (R := R) n -> R) (k : nat) (y : fvec n)
     : IsMultilinear (R := R) (M := fun _ => fvec (R := R) n) (derivative_form P k y)
     := ismultilinear_array_form k (partials_array P k y).
 
   (** * 2. Values at basis vectors and order one *)
 
-  Theorem derivative_form_basis {n : nat} (P : list (Fin n) -> fvec (R := R) n -> R) (k : nat)
+  Theorem derivative_form_basis `{ua : Univalence}
+      {n : nat} (P : list (Fin n) -> fvec (R := R) n -> R) (k : nat)
     (y : fvec n) (a : idx (shape_repeat k n))
     : derivative_form P k y (idx_basis k a) = P (word_of_idx k a) y.
   Proof. exact (array_form_basis k (partials_array P k y) a). Qed.
 
   (** Of order one, the form is the directional derivative [g · v]. *)
-  Theorem derivative_form_gradient {n : nat} (K : nat) (f : fvec (R := R) n -> R)
+  Theorem derivative_form_gradient `{lem : ExcludedMiddle} `{ua : Univalence}
+      {n : nat} (K : nat) (f : fvec (R := R) n -> R)
     (P : list (Fin n) -> fvec (R := R) n -> R) (hP : IsIteratedPartials K f P)
     (hK : (0 < K)%nat) (y g : fvec n) (hg : HasGradientAt f y g) (v : fvec n)
     : derivative_form P 1%nat y (fun _ => v) = dot g v.
@@ -91,7 +88,8 @@ Section Symmetry.
   (** With continuous partials of order at most [K], the derivative
       form of order [p + 2 + k ≤ K] is unchanged by exchanging the
       vectors paired with its indices [p] and [p + 1]. *)
-  Theorem derivative_form_symmetric {n : nat} (K : nat) (f : fvec (R := R) n -> R)
+  Theorem derivative_form_symmetric `{lem : ExcludedMiddle} `{ua : Univalence}
+      {n : nat} (K : nat) (f : fvec (R := R) n -> R)
     (P : list (Fin n) -> fvec (R := R) n -> R) (hP : IsIteratedPartials K f P)
     (hc : PartialsContinuous K P) (p k : nat) (hl : (p + S (S k) <= K)%nat) (y : fvec n)
     (v : Fin (p + S (S k)) -> fvec (R := R) n)
@@ -104,5 +102,3 @@ Section Symmetry.
   Qed.
 
 End Symmetry.
-
-End Classical.

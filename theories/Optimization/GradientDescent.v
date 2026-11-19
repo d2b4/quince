@@ -42,25 +42,23 @@ From Quince.Optimization Require Import ConvexVec Smooth.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The step and its iterates *)
 
 (** [x - (1/L) g x]. *)
-Definition gd_step {n : nat} (L : R) (g : fvec (R := R) n -> fvec n) (x : fvec n) : fvec n
+Definition gd_step `{lem : ExcludedMiddle} `{ua : Univalence}
+    {n : nat} (L : R) (g : fvec (R := R) n -> fvec n) (x : fvec n) : fvec n
   := x - scalar (/ L) (g x).
 
-Fixpoint gd_iter {n : nat} (L : R) (g : fvec (R := R) n -> fvec n) (x0 : fvec n) (k : nat)
+Fixpoint gd_iter `{lem : ExcludedMiddle} `{ua : Univalence}
+    {n : nat} (L : R) (g : fvec (R := R) n -> fvec n) (x0 : fvec n) (k : nat)
   : fvec n
   := match k with
      | 0%nat => x0
      | S k => gd_step L g (gd_iter L g x0 k)
      end.
 
-Example gd_iter_two {n : nat} (L : R) (g : fvec (R := R) n -> fvec n) (x0 : fvec n)
+Example gd_iter_two `{lem : ExcludedMiddle} `{ua : Univalence}
+    {n : nat} (L : R) (g : fvec (R := R) n -> fvec n) (x0 : fvec n)
   : gd_iter L g x0 2 = gd_step L g (gd_step L g x0)
   := idpath.
 
@@ -68,7 +66,8 @@ Section GradientDescent.
 
   Context `{Funext}.
 
-  Lemma gd_step_sub {n : nat} (L : R) (g : fvec (R := R) n -> fvec n) (x z : fvec n)
+  Lemma gd_step_sub `{lem : ExcludedMiddle} `{ua : Univalence}
+      {n : nat} (L : R) (g : fvec (R := R) n -> fvec n) (x z : fvec n)
     : gd_step L g x - z = scalar 1 (x - z) + scalar (- / L) (g x).
   Proof.
     apply path_forall; intro i.
@@ -77,7 +76,8 @@ Section GradientDescent.
 
   (** * 2. Sufficient decrease *)
 
-  Theorem gd_decrease {n : nat} (L : R) (hL : 0 < L) (f : fvec (R := R) n -> R)
+  Theorem gd_decrease `{lem : ExcludedMiddle} `{ua : Univalence}
+      {n : nat} (L : R) (hL : 0 < L) (f : fvec (R := R) n -> R)
     (g : fvec n -> fvec n) (hf : IsSmoothVec L f g) (x : fvec n)
     : f (gd_step L g x) ≤ f x - / L / 2 * dot (g x) (g x).
   Proof.
@@ -90,7 +90,8 @@ Section GradientDescent.
     repeat split; positivity.
   Qed.
 
-  Corollary gd_iter_decrease {n : nat} (L : R) (hL : 0 < L) (f : fvec (R := R) n -> R)
+  Corollary gd_iter_decrease `{lem : ExcludedMiddle} `{ua : Univalence}
+      {n : nat} (L : R) (hL : 0 < L) (f : fvec (R := R) n -> R)
     (g : fvec n -> fvec n) (hf : IsSmoothVec L f g) (x0 : fvec n) (k : nat)
     : f (gd_iter L g x0 k.+1) ≤ f (gd_iter L g x0 k).
   Proof.
@@ -100,7 +101,8 @@ Section GradientDescent.
     cbn [gd_iter]. linarith.
   Qed.
 
-  Corollary gd_iter_antitone {n : nat} (L : R) (hL : 0 < L) (f : fvec (R := R) n -> R)
+  Corollary gd_iter_antitone `{lem : ExcludedMiddle} `{ua : Univalence}
+      {n : nat} (L : R) (hL : 0 < L) (f : fvec (R := R) n -> R)
     (g : fvec n -> fvec n) (hf : IsSmoothVec L f g) (x0 : fvec n) (s t : nat)
     (hst : (s <= t)%nat)
     : f (gd_iter L g x0 t) ≤ f (gd_iter L g x0 s).
@@ -111,7 +113,8 @@ Section GradientDescent.
   Qed.
 
   (** The decreases telescope: [Σ_{t<T} |g x_t|² + 2L f x_T ≤ 2L f x_0]. *)
-  Theorem gd_grad_sum {n : nat} (L : R) (hL : 0 < L) (f : fvec (R := R) n -> R)
+  Theorem gd_grad_sum `{lem : ExcludedMiddle} `{ua : Univalence}
+      {n : nat} (L : R) (hL : 0 < L) (f : fvec (R := R) n -> R)
     (g : fvec n -> fvec n) (hf : IsSmoothVec L f g) (x0 : fvec n) (T : nat)
     : sum_range (fun t => dot (g (gd_iter L g x0 t)) (g (gd_iter L g x0 t))) T
       + 2 * L * f (gd_iter L g x0 T) ≤ 2 * L * f x0.
@@ -132,7 +135,8 @@ Section GradientDescent.
 
   (** * 3. The rate for smooth convex functions *)
 
-  Theorem gd_step_convex {n : nat} (L : R) (hL : 0 < L) (f : fvec (R := R) n -> R)
+  Theorem gd_step_convex `{lem : ExcludedMiddle} `{ua : Univalence}
+      {n : nat} (L : R) (hL : 0 < L) (f : fvec (R := R) n -> R)
     (g : fvec n -> fvec n) (hf : IsSmoothVec L f g) (hc : IsSupportedOnVec ⊤ f g)
     (x xs : fvec n)
     : f (gd_step L g x) - f xs
@@ -154,7 +158,8 @@ Section GradientDescent.
 
   (** [t (f x_t - f xs) + L/2 |x_t - xs|²] never exceeds its value at
       [t = 0]. *)
-  Theorem gd_potential {n : nat} (L : R) (hL : 0 < L) (f : fvec (R := R) n -> R)
+  Theorem gd_potential `{lem : ExcludedMiddle} `{ua : Univalence}
+      {n : nat} (L : R) (hL : 0 < L) (f : fvec (R := R) n -> R)
     (g : fvec n -> fvec n) (hf : IsSmoothVec L f g) (hc : IsSupportedOnVec ⊤ f g)
     (x0 xs : fvec n) (t : nat)
     : INR t * (f (gd_iter L g x0 t) - f xs)
@@ -180,7 +185,8 @@ Section GradientDescent.
 
   (** The [O(1/t)] rate: after [t + 1] steps,
       [f x_{t+1} - f xs ≤ L |x_0 - xs|² / 2 (t + 1)]. *)
-  Corollary gd_rate {n : nat} (L : R) (hL : 0 < L) (f : fvec (R := R) n -> R)
+  Corollary gd_rate `{lem : ExcludedMiddle} `{ua : Univalence}
+      {n : nat} (L : R) (hL : 0 < L) (f : fvec (R := R) n -> R)
     (g : fvec n -> fvec n) (hf : IsSmoothVec L f g) (hc : IsSupportedOnVec ⊤ f g)
     (x0 xs : fvec n) (t : nat)
     : f (gd_iter L g x0 t.+1) - f xs ≤ L / 2 * dot (x0 - xs) (x0 - xs) / INR t.+1.
@@ -197,7 +203,8 @@ Section GradientDescent.
 
   (** The same for [f] convex on all of [R]ⁿ, which its gradients
       then support (Optimization/ConvexVec). *)
-  Corollary gd_rate_convex {n : nat} (L : R) (hL : 0 < L) (f : fvec (R := R) n -> R)
+  Corollary gd_rate_convex `{lem : ExcludedMiddle} `{ua : Univalence}
+      {n : nat} (L : R) (hL : 0 < L) (f : fvec (R := R) n -> R)
     (g : fvec n -> fvec n) (hf : IsSmoothVec L f g) (hconv : IsConvexOnVec ⊤ f)
     (x0 xs : fvec n) (t : nat)
     : f (gd_iter L g x0 t.+1) - f xs ≤ L / 2 * dot (x0 - xs) (x0 - xs) / INR t.+1.
@@ -212,11 +219,10 @@ End GradientDescent.
 
 (** For [f x = L/2 |x|²], whose gradient is [L x], one step reaches
     the minimum. *)
-Example gd_step_quadratic `{Funext} {n : nat} (L : R) (hL : 0 < L) (x : fvec (R := R) n)
+Example gd_step_quadratic `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{Funext} {n : nat} (L : R) (hL : 0 < L) (x : fvec (R := R) n)
   : gd_step L (fun y => scalar L y) x = 0.
 Proof.
   apply path_forall; intro i. change (x i + - (/ L * (L * x i)) = 0).
   cfield_paths. repeat split; positivity.
 Qed.
-
-End Classical.

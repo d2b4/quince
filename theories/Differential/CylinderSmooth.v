@@ -28,11 +28,6 @@ From Quince.Differential Require Import CkOn SmoothOn SmoothSum FormSums.
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section CylinderSmooth.
 
   Context `{Funext} {n : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U).
@@ -42,16 +37,19 @@ Section CylinderSmooth.
   (** * 1. A smooth function on the cylinder *)
 
   (** The first partials of [c], as one vector at each point. *)
-  Definition cyl_gradient (c : fvec (R := R) n.+1 -> R) (sc : IsSmoothOn (cyl_over U) c)
+  Definition cyl_gradient `{lem : ExcludedMiddle} `{ua : Univalence}
+      (c : fvec (R := R) n.+1 -> R) (sc : IsSmoothOn (cyl_over U) c)
     : fvec (R := R) n.+1 -> fvec (R := R) n.+1
     := fun z i => smooth_family (cyl_over U) oC c (issmoothon_isckon _ _ sc) [i] z.
 
-  Example cyl_gradient_at (c : fvec (R := R) n.+1 -> R) (sc : IsSmoothOn (cyl_over U) c)
+  Example cyl_gradient_at `{lem : ExcludedMiddle} `{ua : Univalence}
+      (c : fvec (R := R) n.+1 -> R) (sc : IsSmoothOn (cyl_over U) c)
     (z : fvec (R := R) n.+1) (i : Fin n.+1)
     : cyl_gradient c sc z i = smooth_family (cyl_over U) oC c (issmoothon_isckon _ _ sc) [i] z
     := idpath.
 
-  Lemma cyl_gradient_partial (c : fvec (R := R) n.+1 -> R) (sc : IsSmoothOn (cyl_over U) c)
+  Lemma cyl_gradient_partial `{lem : ExcludedMiddle} `{ua : Univalence}
+      (c : fvec (R := R) n.+1 -> R) (sc : IsSmoothOn (cyl_over U) c)
     (z : fvec (R := R) n.+1) (uz : cyl_over U z) (i : Fin n.+1)
     : rpartial c z i (cyl_gradient c sc z i).
   Proof.
@@ -60,21 +58,24 @@ Section CylinderSmooth.
              (snd (fst h) nil _ z uz i)).
   Qed.
 
-  Lemma cyl_gradient_continuous (c : fvec (R := R) n.+1 -> R) (sc : IsSmoothOn (cyl_over U) c)
+  Lemma cyl_gradient_continuous `{lem : ExcludedMiddle} `{ua : Univalence}
+      (c : fvec (R := R) n.+1 -> R) (sc : IsSmoothOn (cyl_over U) c)
     (z : fvec (R := R) n.+1) (uz : cyl_over U z)
     : continuous_at_vec (cyl_gradient c sc) z.
   Proof.
     exact (snd (smooth_family_spec (cyl_over U) oC c (issmoothon_isckon _ _ sc) 1%nat) nil _ z uz).
   Qed.
 
-  Lemma cyl_gradient_smooth (c : fvec (R := R) n.+1 -> R) (sc : IsSmoothOn (cyl_over U) c)
+  Lemma cyl_gradient_smooth `{lem : ExcludedMiddle} `{ua : Univalence}
+      (c : fvec (R := R) n.+1 -> R) (sc : IsSmoothOn (cyl_over U) c)
     (i : Fin n.+1) : IsSmoothOn (cyl_over U) (fun z => cyl_gradient c sc z i).
   Proof.
     exact (issmoothon_partial (cyl_over U) oC c sc (fun i y => cyl_gradient c sc y i)
              (fun y uy i' => cyl_gradient_partial c sc y uy i') i).
   Qed.
 
-  Lemma cyl_smooth_continuous (c : fvec (R := R) n.+1 -> R) (sc : IsSmoothOn (cyl_over U) c)
+  Lemma cyl_smooth_continuous `{lem : ExcludedMiddle} `{ua : Univalence}
+      (c : fvec (R := R) n.+1 -> R) (sc : IsSmoothOn (cyl_over U) c)
     (z : fvec (R := R) n.+1) (uz : cyl_over U z)
     : continuous_at_vec (fun y (_ : Fin 1) => c y) z.
   Proof.
@@ -86,7 +87,8 @@ Section CylinderSmooth.
 
   (** * 2. The integral is smooth *)
 
-  Theorem isckon_cylinder_integral (K : nat) : forall (c : fvec (R := R) n.+1 -> R)
+  Theorem isckon_cylinder_integral `{lem : ExcludedMiddle} `{ua : Univalence}
+      (K : nat) : forall (c : fvec (R := R) n.+1 -> R)
     (sc : IsSmoothOn (cyl_over U) c) (Kc : fvec (R := R) n -> R)
     (hK : forall y, U y -> is_integral (fun t => c (cyl_point y t)) 0 1 (Kc y)),
     IsCkOn U K Kc.
@@ -111,12 +113,11 @@ Section CylinderSmooth.
                  (fun z uz => hI (z, j) uz)).
   Qed.
 
-  Theorem issmoothon_cylinder_integral (c : fvec (R := R) n.+1 -> R)
+  Theorem issmoothon_cylinder_integral `{lem : ExcludedMiddle} `{ua : Univalence}
+      (c : fvec (R := R) n.+1 -> R)
     (sc : IsSmoothOn (cyl_over U) c) (Kc : fvec (R := R) n -> R)
     (hK : forall y, U y -> is_integral (fun t => c (cyl_point y t)) 0 1 (Kc y))
     : IsSmoothOn U Kc.
   Proof. exact (issmoothon_of_isckon U oU Kc (fun K => isckon_cylinder_integral K c sc Kc hK)). Qed.
 
 End CylinderSmooth.
-
-End Classical.

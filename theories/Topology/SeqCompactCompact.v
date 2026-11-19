@@ -50,11 +50,6 @@ From Quince.Topology Require Import Space Metric MetricLimit Compact CompleteMet
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Choice along a finite list *)
 
 (** A merely given witness for each entry of a list gives merely a list
@@ -80,7 +75,8 @@ Section SeqCompactCompact.
 
   (** * 2. The Lebesgue number of a sequentially compact subset *)
 
-  Theorem lebesgue_number_seq `{HasTrChoice 0 nat} (K : X -> HProp) (sK : IsSeqCompact d K)
+  Theorem lebesgue_number_seq `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{HasTrChoice 0 nat} (K : X -> HProp) (sK : IsSeqCompact d K)
     {I : Type} (U : I -> X -> HProp) (oU : forall i, is_open (U i)) (c : covers U K)
     : merely {δ : R & ((0 < δ)
                        * forall x, K x -> merely {i : I & subset (ball d x δ) (U i)})%type}.
@@ -152,7 +148,8 @@ Section SeqCompactCompact.
 
   End Greedy.
 
-  Theorem seq_compact_totally_bounded `{HasTrChoice 0 (list X)} (K : X -> HProp)
+  Theorem seq_compact_totally_bounded `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{HasTrChoice 0 (list X)} (K : X -> HProp)
     (sK : IsSeqCompact d K) : IsTotallyBounded d K.
   Proof.
     intros e p.
@@ -191,7 +188,8 @@ Section SeqCompactCompact.
 
   (** A net at the Lebesgue radius: each of its balls lies in a member
       of the cover, and these members cover [K]. *)
-  Theorem compact_of_seq_compact_totally_bounded `{HasTrChoice 0 nat} (K : X -> HProp)
+  Theorem compact_of_seq_compact_totally_bounded `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{HasTrChoice 0 nat} (K : X -> HProp)
     (sK : IsSeqCompact d K) (tK : IsTotallyBounded d K) : IsCompact K.
   Proof.
     intros I U oU c.
@@ -205,13 +203,15 @@ Section SeqCompactCompact.
     refine (Trunc_functor (-1) _ (q y hy)). intros [i [hi s]]. exact (i; (hi, s x b)).
   Qed.
 
-  Theorem seq_compact_compact `{HasTrChoice 0 nat} `{HasTrChoice 0 (list X)} (K : X -> HProp)
+  Theorem seq_compact_compact `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{HasTrChoice 0 nat} `{HasTrChoice 0 (list X)} (K : X -> HProp)
     (sK : IsSeqCompact d K) : IsCompact K.
   Proof.
     exact (compact_of_seq_compact_totally_bounded K sK (seq_compact_totally_bounded K sK)).
   Qed.
 
-  Theorem compact_iff_seq_compact `{HasTrChoice 0 nat} `{HasTrChoice 0 (list X)}
+  Theorem compact_iff_seq_compact `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{HasTrChoice 0 nat} `{HasTrChoice 0 (list X)}
     (K : X -> HProp)
     : IsCompact K <-> IsSeqCompact d K.
   Proof.
@@ -235,5 +235,3 @@ Example greedy_one {X : Type} (d : X -> X -> R) (K : X -> HProp) (e : R)
   (f : forall l : list X, (forall y, InList y l -> K y)
                          -> {x : X & (K x * forall y, InList y l -> e ≤ d y x)%type})
   : (greedy d K e f 1).1 = greedy_pt d K e f 0 :: nil := idpath.
-
-End Classical.

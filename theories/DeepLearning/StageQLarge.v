@@ -50,11 +50,6 @@ From Quince.DeepLearning Require Import LogisticSeparable MaxMarginStages StageT
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section Large.
 
   Context `{Funext} `{HasTrChoice 0 nat} {d N : nat}
@@ -73,13 +68,14 @@ Section Large.
   (** * 1. [S_m] *)
 
   (** [Bₙ = |xₙᵀw̃| + Σ_{j<m} Σ_{l>j} |xₙᵀw̌_{l,j}| + Σ_{l>m} |xₙᵀw̌_{l,m}|]. *)
-  Definition supp_shift (m : nat) (i : Fin N) : R
+  Definition supp_shift `{lem : ExcludedMiddle} `{ua : Univalence} (m : nat) (i : Fin N) : R
     := Rabs (dot (X i) (w_tilde_total X sep eta heta))
        + sum_range (fun j => sum_range (fun q => Rabs (dot (X i) (wc (S j + q)%nat j)))
                                (Ms - S j)) m
        + sum_range (fun q => Rabs (dot (X i) (wc (S m + q)%nat m))) (Ms - S m).
 
-  Lemma supp_shift_nonneg (m : nat) (i : Fin N) : 0 ≤ supp_shift m i.
+  Lemma supp_shift_nonneg `{lem : ExcludedMiddle} `{ua : Univalence}
+      (m : nat) (i : Fin N) : 0 ≤ supp_shift m i.
   Proof.
     unfold supp_shift.
     pose proof (Rabs_pos (dot (X i) (w_tilde_total X sep eta heta))).
@@ -93,7 +89,8 @@ Section Large.
   Qed.
 
   (** [ln t ≤ Σ_{l≤m} ln∘ˡ⁺¹ t] while the levels are at least [1]. *)
-  Lemma levels_ge_first (m : nat) (hm : (m < Ms)%nat) (t : R)
+  Lemma levels_ge_first `{lem : ExcludedMiddle} `{ua : Univalence}
+      (m : nat) (hm : (m < Ms)%nat) (t : R)
     (hx : forall r, (r <= Ms)%nat -> 1 ≤ iter_ln r t)
     : iter_ln 1 t ≤ sum_range (fun l => iter_ln (S l) t) (S m).
   Proof.
@@ -107,7 +104,8 @@ Section Large.
   Qed.
 
   (** Eq. 90's margin: [xₙᵀq(t) ≥ ln t - Bₙ] on [S_m]. *)
-  Theorem supp_q_lower (m : nat) (hm : (m < Ms)%nat) (i : Fin N)
+  Theorem supp_q_lower `{lem : ExcludedMiddle} `{ua : Univalence}
+      (m : nat) (hm : (m < Ms)%nat) (i : Fin N)
     (e : stage_supp X sep m i = true) (t : R)
     (hx : forall r, (r <= Ms)%nat -> 1 ≤ iter_ln r t)
     : iter_ln 1 t - supp_shift m i ≤ dot (X i) (q t).
@@ -167,17 +165,18 @@ Section Large.
   (** * 2. [S_m⁺] *)
 
   (** [Cₙ = Σ_{l>m} |xₙᵀŵ_l|], over [l < Ms]. *)
-  Definition plus_coef (m : nat) (i : Fin N) : R
+  Definition plus_coef `{lem : ExcludedMiddle} `{ua : Univalence} (m : nat) (i : Fin N) : R
     := sum_range (fun q => Rabs (dot (X i) (wh (S m + q)%nat))) (Ms - S m).
 
   (** [Dₙ = ‖xₙ‖ Σ_{l<Ms} (‖w̃_l‖ + Σ_{j<l} ‖w̌_{l,j}‖)], eq. 84's bound. *)
-  Definition plus_shift (i : Fin N) : R
+  Definition plus_shift `{lem : ExcludedMiddle} `{ua : Univalence} (i : Fin N) : R
     := nrm (X i) * sum_range (fun l => nrm (wt l) + sum_range (fun j => nrm (wc l j)) l) Ms.
 
-  Lemma plus_coef_nonneg (m : nat) (i : Fin N) : 0 ≤ plus_coef m i.
+  Lemma plus_coef_nonneg `{lem : ExcludedMiddle} `{ua : Univalence}
+      (m : nat) (i : Fin N) : 0 ≤ plus_coef m i.
   Proof. apply sum_range_nonneg. intros q0 _. exact (Rabs_pos _). Qed.
 
-  Lemma plus_shift_nonneg (i : Fin N) : 0 ≤ plus_shift i.
+  Lemma plus_shift_nonneg `{lem : ExcludedMiddle} `{ua : Univalence} (i : Fin N) : 0 ≤ plus_shift i.
   Proof.
     apply Rmult_le_pos; [exact (inner_norm_nonneg dot _) |].
     apply sum_range_nonneg. intros l _.
@@ -188,7 +187,8 @@ Section Large.
   Qed.
 
   (** Eq. 88's step (1): [xₙᵀq(t) ≥ ln∘ᵐ⁺¹ t - Cₙ ln∘ᵐ⁺² t - Dₙ] on [S_m⁺]. *)
-  Theorem plus_q_lower (m : nat) (hm : (m < Ms)%nat) (i : Fin N)
+  Theorem plus_q_lower `{lem : ExcludedMiddle} `{ua : Univalence}
+      (m : nat) (hm : (m < Ms)%nat) (i : Fin N)
     (e : stage_plus X sep m i = true) (t : R)
     (hx : forall r, (r <= S Ms)%nat -> 1 ≤ iter_ln r t)
     : iter_ln (S m) t - plus_coef m i * iter_ln (S (S m)) t - plus_shift i ≤ dot (X i) (q t).
@@ -242,7 +242,8 @@ Section Large.
 
   (** * 3. Past a level *)
 
-  Theorem supp_q_large (A : R) (m : nat) (hm : (m < Ms)%nat) (i : Fin N)
+  Theorem supp_q_large `{lem : ExcludedMiddle} `{ua : Univalence}
+      (A : R) (m : nat) (hm : (m < Ms)%nat) (i : Fin N)
     (e : stage_supp X sep m i = true) (t : R)
     (hx : forall r, (r <= Ms)%nat -> 1 ≤ iter_ln r t)
     (ha : A + supp_shift m i ≤ iter_ln 1 t)
@@ -251,7 +252,8 @@ Section Large.
 
   (** With [u = ln∘ᵐ⁺² t ≥ 4(Cₙ + |A| + Dₙ)]: [ln∘ᵐ⁺¹ t = e^u ≥ (u/2)²
       ≥ Cₙu + |A| + Dₙ]. *)
-  Theorem plus_q_large (A : R) (m : nat) (hm : (m < Ms)%nat) (i : Fin N)
+  Theorem plus_q_large `{lem : ExcludedMiddle} `{ua : Univalence}
+      (A : R) (m : nat) (hm : (m < Ms)%nat) (i : Fin N)
     (e : stage_plus X sep m i = true) (t : R)
     (hx : forall r, (r <= S Ms)%nat -> 1 ≤ iter_ln r t)
     (hu : 4 * (plus_coef m i + Rabs A + plus_shift i) ≤ iter_ln (S (S m)) t)
@@ -283,11 +285,12 @@ Section Large.
   Qed.
 
   (** [aₙ = 1 + |A| + Bₙ + 4(Cₙ + |A| + Dₙ)]. *)
-  Definition q_level (A : R) (m : nat) (i : Fin N) : R
+  Definition q_level `{lem : ExcludedMiddle} `{ua : Univalence} (A : R) (m : nat) (i : Fin N) : R
     := 1 + Rabs A + supp_shift m i + 4 * (plus_coef m i + Rabs A + plus_shift i).
 
   (** [xₙᵀq(t) ≥ A] at a point of [S_m] or [S_m⁺] once [t ≥ exp∘^{Ms+1}(aₙ)]. *)
-  Theorem q_point_large (A : R) (m : nat) (hm : (m < Ms)%nat) (i : Fin N)
+  Theorem q_point_large `{lem : ExcludedMiddle} `{ua : Univalence}
+      (A : R) (m : nat) (hm : (m < Ms)%nat) (i : Fin N)
     (hi : (stage_supp X sep m i = true) + (stage_plus X sep m i = true)) (t : R)
     (ht : nat_iter (S Ms) exp (q_level A m i) ≤ t)
     : A ≤ dot (X i) (q t).
@@ -318,24 +321,23 @@ Section Examples.
     (X : Fin N -> fvec (R := R) d) (sep : IsSeparable X) (eta : R) (heta : 0 < eta).
 
   (** With no stages, [Bₙ] at stage [0] is [|xₙᵀw̃|]. *)
-  Example supp_shift_no_stages (i : Fin N)
+  Example supp_shift_no_stages `{lem : ExcludedMiddle} `{ua : Univalence} (i : Fin N)
     : supp_shift X sep eta heta 0 0 i
       = Rabs (dot (X i) (w_tilde_total X sep eta heta)) + 0 + 0 := idpath.
 
   (** With no stages, [Cₙ = 0]. *)
-  Example plus_coef_last (m : nat) (i : Fin N)
+  Example plus_coef_last `{lem : ExcludedMiddle} `{ua : Univalence} (m : nat) (i : Fin N)
     : plus_coef X sep 0 m i = 0 := idpath.
 
   (** With no stages, [Dₙ = ‖xₙ‖ · 0]. *)
-  Example plus_shift_no_stages (i : Fin N)
+  Example plus_shift_no_stages `{lem : ExcludedMiddle} `{ua : Univalence} (i : Fin N)
     : plus_shift X sep eta heta 0 i = inner_norm dot (X i) * 0 := idpath.
 
   (** The level, unfolded. *)
-  Example q_level_unfold (Ms : nat) (A : R) (m : nat) (i : Fin N)
+  Example q_level_unfold `{lem : ExcludedMiddle} `{ua : Univalence}
+      (Ms : nat) (A : R) (m : nat) (i : Fin N)
     : q_level X sep eta heta Ms A m i
       = 1 + Rabs A + supp_shift X sep eta heta Ms m i
         + 4 * (plus_coef X sep Ms m i + Rabs A + plus_shift X sep eta heta Ms i) := idpath.
 
 End Examples.
-
-End Classical.

@@ -38,11 +38,6 @@ From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel MeasurableRe
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 
 Section Filtration.
@@ -61,17 +56,21 @@ Section Filtration.
   Lemma filtration_le (m n : nat) (h : (m <= n)%nat) (U : X -> HProp) (u : F m U) : F n U.
   Proof. induction h as [| n h IH]; [exact u | exact (filtration_succ n U IH)]. Qed.
 
-  Definition IsAdapted (Y : nat -> X -> R) : Type := forall n, @IsMeasurableMap X R (F n) _ (Y n).
+  Definition IsAdapted `{lem : ExcludedMiddle} `{ua : Univalence}
+      (Y : nat -> X -> R) : Type := forall n, @IsMeasurableMap X R (F n) _ (Y n).
 
-  Example isadapted_const (c : R) : IsAdapted (fun _ _ => c)
+  Example isadapted_const `{lem : ExcludedMiddle} `{ua : Univalence}
+      (c : R) : IsAdapted (fun _ _ => c)
     := fun n => measurable_real_const (H := F n) c.
 
-  Lemma measurable_filtration_le (m n : nat) (h : (m <= n)%nat) (f : X -> R)
+  Lemma measurable_filtration_le `{lem : ExcludedMiddle} `{ua : Univalence}
+      (m n : nat) (h : (m <= n)%nat) (f : X -> R)
     (mf : @IsMeasurableMap X R (F m) _ f) : @IsMeasurableMap X R (F n) _ f.
   Proof. intros V mV. exact (filtration_le m n h _ (mf V mV)). Qed.
 
   (** An [F n]-measurable map is measurable. *)
-  Lemma measurable_of_filtration (n : nat) (f : X -> R) (mf : @IsMeasurableMap X R (F n) _ f)
+  Lemma measurable_of_filtration `{lem : ExcludedMiddle} `{ua : Univalence}
+      (n : nat) (f : X -> R) (mf : @IsMeasurableMap X R (F n) _ f)
     : IsMeasurableMap f.
   Proof. intros V mV. exact (filtration_sub n _ (mf V mV)). Qed.
 
@@ -111,7 +110,8 @@ Section StoppingTime.
     - intros g. exact (fst gt_iff_not_leq g).
   Qed.
 
-  Lemma stopping_eq (n : nat) : F n (fun x => Build_HProp (tau x = n)).
+  Lemma stopping_eq `{lem : ExcludedMiddle} `{ua : Univalence}
+      (n : nat) : F n (fun x => Build_HProp (tau x = n)).
   Proof.
     destruct n as [| n].
     - refine (measurable_ext (H := F 0) (stop_le tau 0) _ _ _ (stopping_le 0)).
@@ -132,7 +132,7 @@ Section StoppingTimes.
   Context {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
     (F : nat -> (X -> HProp) -> Type) `{!IsFiltration F}.
 
-  Global Instance isstoppingtime_const (k : nat) : IsStoppingTime F (fun _ => k).
+  Global Instance isstoppingtime_const `{ua : Univalence} (k : nat) : IsStoppingTime F (fun _ => k).
   Proof.
     intros n. destruct (dec (k <= n)%nat) as [l | l].
     - refine (measurable_ext (H := F n) ⊤ _ _ _ (measurable_top (H := F n))).
@@ -142,7 +142,8 @@ Section StoppingTimes.
       intros x. split; [intros l' _; exact (l l') | intros nt; destruct (nt tt)].
   Qed.
 
-  Global Instance isstoppingtime_min (sigma tau : X -> nat) `{!IsStoppingTime F sigma}
+  Global Instance isstoppingtime_min `{ua : Univalence}
+      (sigma tau : X -> nat) `{!IsStoppingTime F sigma}
     `{!IsStoppingTime F tau} : IsStoppingTime F (fun x => nat_min (sigma x) (tau x)).
   Proof.
     intros n. refine (measurable_ext (H := F n) (stop_le sigma n ⊔ stop_le tau n) _ _ _
@@ -159,5 +160,3 @@ Section StoppingTimes.
   Qed.
 
 End StoppingTimes.
-
-End Classical.

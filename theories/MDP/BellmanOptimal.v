@@ -46,11 +46,6 @@ From Quince.Topology Require Import MetricLimit Contraction SupMetric.
 From Quince.MDP Require Import Pmf PmfExpectation Mdp BellmanPolicy.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section Optimal.
 
   Context {X : Type} `{Finite X} {A : X -> Type} `{forall s, Finite (A s)}
@@ -62,27 +57,30 @@ Section Optimal.
   Definition act_value (W : X -> R) (s : X) (a : A s) : R
     := pmf_expect (t s a) (reward s a) + γ * pmf_expect (t s a) W.
 
-  Definition bellman_max_op (W : X -> R) (s : X) : R := amax (act_value W s) (inh s).
+  Definition bellman_max_op `{lem : ExcludedMiddle} `{ua : Univalence}
+      (W : X -> R) (s : X) : R := amax (act_value W s) (inh s).
 
   (** The operator of a rule takes the value of the rule's action. *)
   Lemma bellman_op_act_value (σ : DecRule) (W : X -> R) (s : X)
     : bellman_op t reward γ σ W s = act_value W s (σ s).
   Proof. reflexivity. Qed.
 
-  Lemma bellman_op_le_max (σ : DecRule) (W : X -> R) (s : X)
+  Lemma bellman_op_le_max `{lem : ExcludedMiddle} `{ua : Univalence}
+      (σ : DecRule) (W : X -> R) (s : X)
     : bellman_op t reward γ σ W s ≤ bellman_max_op W s.
   Proof. exact (amax_ge (act_value W s) (inh s) (σ s)). Qed.
 
   (** * 2. A monotone contraction *)
 
-  Lemma bellman_max_op_mono (W W' : X -> R) (h : forall x, W x ≤ W' x) (s : X)
+  Lemma bellman_max_op_mono `{lem : ExcludedMiddle} `{ua : Univalence}
+      (W W' : X -> R) (h : forall x, W x ≤ W' x) (s : X)
     : bellman_max_op W s ≤ bellman_max_op W' s.
   Proof.
     apply amax_mono. intros a. apply Rplus_le_compat_l.
     exact (Rmult_le_compat_l _ _ _ hγ0 (pmf_expect_le _ _ _ h)).
   Qed.
 
-  Lemma act_value_dist (W W' : X -> R) (s : X) (a : A s)
+  Lemma act_value_dist `{lem : ExcludedMiddle} `{ua : Univalence} (W W' : X -> R) (s : X) (a : A s)
     : Rdist (act_value W s a) (act_value W' s a) ≤ γ * sup_dist W W'.
   Proof.
     unfold act_value.
@@ -95,7 +93,8 @@ Section Optimal.
              (pmf_expect_abs_bound _ _ _ (fun x => coord_le_sup_dist W W' x))).
   Qed.
 
-  Global Instance iscontraction_bellman_max_op : IsContraction sup_dist γ bellman_max_op.
+  Global Instance iscontraction_bellman_max_op `{lem : ExcludedMiddle} `{ua : Univalence}
+      : IsContraction sup_dist γ bellman_max_op.
   Proof.
     split; [exact hγ0 | exact hγ1 |]. intros W W'. apply sup_dist_le.
     - exact (Rmult_le_pos _ _ hγ0 (sup_dist_nonneg W W')).
@@ -106,16 +105,19 @@ Section Optimal.
 
   Context `{Funext}.
 
-  Definition opt_value : X -> R
+  Definition opt_value `{lem : ExcludedMiddle} `{ua : Univalence} : X -> R
     := (banach_fixed_point sup_dist γ bellman_max_op (tr (fun _ => 0))).1.
 
-  Theorem opt_value_fixed : bellman_max_op opt_value = opt_value.
+  Theorem opt_value_fixed `{lem : ExcludedMiddle} `{ua : Univalence}
+      : bellman_max_op opt_value = opt_value.
   Proof. exact (banach_fixed_point sup_dist γ bellman_max_op (tr (fun _ => 0))).2. Qed.
 
-  Theorem opt_value_unique (W : X -> R) (h : bellman_max_op W = W) : W = opt_value.
+  Theorem opt_value_unique `{lem : ExcludedMiddle} `{ua : Univalence}
+      (W : X -> R) (h : bellman_max_op W = W) : W = opt_value.
   Proof. exact (fixed_point_unique sup_dist γ bellman_max_op W _ h opt_value_fixed). Qed.
 
-  Theorem value_iteration (W0 : X -> R) (e : R) (p : 0 < e)
+  Theorem value_iteration `{lem : ExcludedMiddle} `{ua : Univalence}
+      (W0 : X -> R) (e : R) (p : 0 < e)
     : merely {N : nat & forall n, (N <= n)%nat
                 -> sup_dist opt_value (nat_iter n bellman_max_op W0) < e}.
   Proof.
@@ -128,7 +130,7 @@ End Optimal.
 
 (** * 4. Examples *)
 
-Example bellman_max_op_constant (r γ : R) (W : Unit -> R)
+Example bellman_max_op_constant `{lem : ExcludedMiddle} `{ua : Univalence} (r γ : R) (W : Unit -> R)
   : bellman_max_op (A := fun _ : Unit => Unit) (fun _ => tr tt) (fun _ _ => pmf_ret tt)
       (fun _ _ _ => r) γ W tt
     = r + γ * W tt.
@@ -136,5 +138,3 @@ Proof.
   unfold bellman_max_op. rewrite (amax_at _ _ tt (fun 'tt => Rle_refl _)).
   unfold act_value. rewrite !pmf_expect_ret. reflexivity.
 Qed.
-
-End Classical.

@@ -30,11 +30,6 @@ From Quince.Differential Require Import LabelSum ChartSum.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section PartitionValue.
 
   Context {F I B : Type} (cint : F -> I -> R) (mult : B -> F -> F).
@@ -46,7 +41,8 @@ Section PartitionValue.
 
   (** Michor's double sum: every multiple of [w] by a bump splits over a partition [P] of
       [w], and the integral of a product of two bumps has one value through both charts. *)
-  Theorem partition_value_unique (Bump : I -> B -> Type) (w : F) (P : list (I * B) -> Type)
+  Theorem partition_value_unique `{ua : Univalence}
+      (Bump : I -> B -> Type) (w : F) (P : list (I * B) -> Type)
     (bump : forall s, P s -> forall e, InList e s -> Bump (fst e) (snd e))
     (split : forall f i, Bump i f -> forall s, P s
              -> cint (mult f w) i = list_sum (list_map (fun e => cint (mult (snd e) (mult f w)) i) s))
@@ -68,7 +64,7 @@ Section PartitionValue.
     := idpath.
 
   (** On one partition of three forms, the integral of each multiple additive. *)
-  Lemma partition_value_plus (a b c : F) (t : list (I * B))
+  Lemma partition_value_plus `{ua : Univalence} (a b c : F) (t : list (I * B))
     (h : forall e, InList e t
          -> cint (mult (snd e) c) (fst e) = cint (mult (snd e) a) (fst e) + cint (mult (snd e) b) (fst e))
     : partition_value c t = partition_value a t + partition_value b t.
@@ -83,7 +79,7 @@ Section PartitionValue.
   Definition PartitionValue (w : F) : Type
     := {v : R & forall t, P w t -> partition_value w t = v}.
 
-  Lemma ishprop_partitionvalue (w : F) (ex : merely {t : list (I * B) & P w t})
+  Lemma ishprop_partitionvalue `{ua : Univalence} (w : F) (ex : merely {t : list (I * B) & P w t})
     : IsHProp (PartitionValue w).
   Proof.
     apply hprop_allpath. intros [r hr] [r' hr'].
@@ -93,7 +89,7 @@ Section PartitionValue.
   Qed.
 
   (** Through any partition, when two give one value. *)
-  Definition partition_value_of (w : F) (ex : merely {t : list (I * B) & P w t})
+  Definition partition_value_of `{ua : Univalence} (w : F) (ex : merely {t : list (I * B) & P w t})
     (uniq : forall t u, P w t -> P w u -> partition_value w t = partition_value w u)
     : PartitionValue w
     := @Trunc_rec (-1) _ _ (ishprop_partitionvalue w ex)
@@ -101,14 +97,14 @@ Section PartitionValue.
             (partition_value w c.1; fun t ht => uniq t c.1 ht c.2))
          ex.
 
-  Lemma partition_value_of_eq (w : F) (ex : merely {t : list (I * B) & P w t})
+  Lemma partition_value_of_eq `{ua : Univalence} (w : F) (ex : merely {t : list (I * B) & P w t})
     (uniq : forall t u, P w t -> P w u -> partition_value w t = partition_value w u)
     (t : list (I * B)) (ht : P w t)
     : (partition_value_of w ex uniq).1 = partition_value w t.
   Proof. exact ((partition_value_of w ex uniq).2 t ht)^. Qed.
 
   (** Every partition giving [r], so does the value. *)
-  Lemma partition_value_of_const (w : F) (ex : merely {t : list (I * B) & P w t})
+  Lemma partition_value_of_const `{ua : Univalence} (w : F) (ex : merely {t : list (I * B) & P w t})
     (uniq : forall t u, P w t -> P w u -> partition_value w t = partition_value w u)
     (r : R) (h : forall t, P w t -> partition_value w t = r)
     : (partition_value_of w ex uniq).1 = r.
@@ -125,5 +121,3 @@ Example partition_value_weights (w : R)
   : partition_value (I := Unit) (fun x _ => x) (fun f x => f * x) w ((tt, 1) :: nil)
     = 1 * w + 0
   := idpath.
-
-End Classical.

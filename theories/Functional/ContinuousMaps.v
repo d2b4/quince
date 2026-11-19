@@ -39,11 +39,6 @@ From Quince.Functional Require Import Normed NormedInstances ContinuousNormed.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The module of continuous maps *)
 
 Section Space.
@@ -55,32 +50,36 @@ Section Space.
 
   #[local] Instance open_X : Open X := open_metric dX.
   #[local] Instance open_F : Open F := open_metric (norm_dist nF).
-  #[local] Instance istopology_X : IsTopology X := istopology_metric dX.
-  #[local] Instance istopology_F : IsTopology F := istopology_metric (norm_dist nF).
+  #[local] Instance istopology_X `{lem : ExcludedMiddle} `{ua : Univalence}
+      : IsTopology X := istopology_metric dX.
+  #[local] Instance istopology_F `{lem : ExcludedMiddle} `{ua : Univalence}
+      : IsTopology F := istopology_metric (norm_dist nF).
 
   Definition CMap : Type := ContinuousMap X F.
 
-  Global Instance plus_cmap : Plus CMap
+  Global Instance plus_cmap `{lem : ExcludedMiddle} `{ua : Univalence} : Plus CMap
     := fun f g => Build_ContinuousMap X F _ _ (fun x => f x + g x)
                     (continuous_normed_plus abs dX nF f g _ _).
 
-  Global Instance zero_cmap : Zero CMap
+  Global Instance zero_cmap `{lem : ExcludedMiddle} `{ua : Univalence} : Zero CMap
     := Build_ContinuousMap X F _ _ (fun _ => 0) (continuous_normed_const abs dX nF 0).
 
-  Global Instance neg_cmap : Neg CMap
+  Global Instance neg_cmap `{lem : ExcludedMiddle} `{ua : Univalence} : Neg CMap
     := fun f => Build_ContinuousMap X F _ _ (fun x => - f x) (continuous_normed_neg abs dX nF f _).
 
-  Global Instance scalar_cmap : Scalar K CMap
+  Global Instance scalar_cmap `{lem : ExcludedMiddle} `{ua : Univalence} : Scalar K CMap
     := fun c f => Build_ContinuousMap X F _ _ (fun x => scalar c (f x))
                     (continuous_normed_scalar abs dX nF c f _).
 
-  Definition cmap_const (v : F) : CMap
+  Definition cmap_const `{lem : ExcludedMiddle} `{ua : Univalence} (v : F) : CMap
     := Build_ContinuousMap X F _ _ (fun _ => v) (continuous_normed_const abs dX nF v).
 
-  Lemma path_cmap (f g : CMap) (h : forall x, f x = g x) : f = g.
+  Lemma path_cmap `{lem : ExcludedMiddle} `{ua : Univalence}
+      (f g : CMap) (h : forall x, f x = g x) : f = g.
   Proof. exact (path_continuous_map_pointwise f g h). Qed.
 
-  Global Instance isleftmodule_cmap : IsLeftModule K CMap.
+  Global Instance isleftmodule_cmap `{lem : ExcludedMiddle} `{ua : Univalence}
+      : IsLeftModule K CMap.
   Proof.
     snrefine (Build_IsLeftModule _ _ _ _ _ _ _ _ _ (Build_IsAbGroup _ _ _ _
       (Build_IsGroup _ _ _ _ (Build_IsMonoid _ _ _ (Build_IsSemiGroup _ _ _ _) _ _) _ _) _) _ _ _ _).
@@ -103,7 +102,8 @@ Section Space.
   Definition cmap_sup_set (f : X -> F) : R -> HProp
     := fun r => Build_HProp (merely ((r = 0) + {x : X & r = nF (f x)})).
 
-  Lemma cmap_sup_set_le (f : X -> F) (c : R) (hc : 0 ≤ c) (h : forall x, nF (f x) ≤ c)
+  Lemma cmap_sup_set_le `{ua : Univalence}
+      (f : X -> F) (c : R) (hc : 0 ≤ c) (h : forall x, nF (f x) ≤ c)
     : is_upper_bound (cmap_sup_set f) c.
   Proof.
     intros r p. strip_truncations. destruct p as [p | [x p]].
@@ -113,7 +113,8 @@ Section Space.
 
   Context (cX : IsCompact (⊤ : X -> HProp)).
 
-  Lemma cmap_sup_set_bound (f : CMap) : bound (cmap_sup_set f).
+  Lemma cmap_sup_set_bound `{lem : ExcludedMiddle} `{ua : Univalence}
+      (f : CMap) : bound (cmap_sup_set f).
   Proof.
     pose proof (continuous_bounded dX _ (continuous_norm_comp abs dX nF f _) cX) as b.
     strip_truncations. destruct b as [M h].
@@ -121,23 +122,27 @@ Section Space.
     pose proof (Rle_abs (nF (f x))). pose proof (h x). pose proof (Rle_abs M). linarith.
   Qed.
 
-  Definition sup_norm (f : CMap) : R
+  Definition sup_norm `{lem : ExcludedMiddle} `{ua : Univalence} (f : CMap) : R
     := (completeness (cmap_sup_set f) (cmap_sup_set_bound f) (tr (0; tr (inl idpath)))).1.
 
-  Definition sup_norm_is_lub (f : CMap) : is_lub (cmap_sup_set f) (sup_norm f)
+  Definition sup_norm_is_lub `{lem : ExcludedMiddle} `{ua : Univalence}
+      (f : CMap) : is_lub (cmap_sup_set f) (sup_norm f)
     := (completeness (cmap_sup_set f) (cmap_sup_set_bound f) (tr (0; tr (inl idpath)))).2.
 
-  Lemma sup_norm_nonneg (f : CMap) : 0 ≤ sup_norm f.
+  Lemma sup_norm_nonneg `{lem : ExcludedMiddle} `{ua : Univalence} (f : CMap) : 0 ≤ sup_norm f.
   Proof. exact (fst (sup_norm_is_lub f) 0 (tr (inl idpath))). Qed.
 
-  Lemma sup_norm_ge (f : CMap) (x : X) : nF (f x) ≤ sup_norm f.
+  Lemma sup_norm_ge `{lem : ExcludedMiddle} `{ua : Univalence}
+      (f : CMap) (x : X) : nF (f x) ≤ sup_norm f.
   Proof. exact (fst (sup_norm_is_lub f) _ (tr (inr (x; idpath)))). Qed.
 
-  Lemma sup_norm_least (f : CMap) (c : R) (hc : 0 ≤ c) (h : forall x, nF (f x) ≤ c)
+  Lemma sup_norm_least `{lem : ExcludedMiddle} `{ua : Univalence}
+      (f : CMap) (c : R) (hc : 0 ≤ c) (h : forall x, nF (f x) ≤ c)
     : sup_norm f ≤ c.
   Proof. exact (snd (sup_norm_is_lub f) c (cmap_sup_set_le f c hc h)). Qed.
 
-  Lemma sup_norm_triangle (f g : CMap) : sup_norm (f + g) ≤ sup_norm f + sup_norm g.
+  Lemma sup_norm_triangle `{lem : ExcludedMiddle} `{ua : Univalence}
+      (f g : CMap) : sup_norm (f + g) ≤ sup_norm f + sup_norm g.
   Proof.
     pose proof (sup_norm_nonneg f). pose proof (sup_norm_nonneg g).
     apply sup_norm_least; [linarith | intro x].
@@ -148,7 +153,8 @@ Section Space.
 
   (** Each direction is the least-bound property; the second divides by [abs c] where that
       is positive. *)
-  Lemma sup_norm_scalar (c : K) (f : CMap) : sup_norm (scalar c f) = abs c * sup_norm f.
+  Lemma sup_norm_scalar `{lem : ExcludedMiddle} `{ua : Univalence}
+      (c : K) (f : CMap) : sup_norm (scalar c f) = abs c * sup_norm f.
   Proof.
     pose proof (absval_nonneg (abs := abs) c) as hc.
     apply Rle_antisym.
@@ -171,7 +177,8 @@ Section Space.
         refine (Rle_rewrite_l _ (sup_norm_nonneg (scalar c f))). cring_paths.
   Qed.
 
-  Lemma sup_norm_zero_eq (f : CMap) (e : sup_norm f = 0) : f = 0.
+  Lemma sup_norm_zero_eq `{lem : ExcludedMiddle} `{ua : Univalence}
+      (f : CMap) (e : sup_norm f = 0) : f = 0.
   Proof.
     apply path_cmap. intro x.
     apply (normed_zero (abs := abs) (nrm := nF)).
@@ -180,7 +187,8 @@ Section Space.
     - exact (normed_nonneg (abs := abs) (nrm := nF) _).
   Qed.
 
-  Global Instance isnormedmodule_cmap : IsNormedModule CMap abs sup_norm.
+  Global Instance isnormedmodule_cmap `{lem : ExcludedMiddle} `{ua : Univalence}
+      : IsNormedModule CMap abs sup_norm.
   Proof.
     split.
     - exact isleftmodule_cmap.
@@ -191,7 +199,8 @@ Section Space.
   Qed.
 
   (** On an inhabited space, a constant map has the norm of its value. *)
-  Lemma sup_norm_const (x0 : X) (v : F) : sup_norm (cmap_const v) = nF v.
+  Lemma sup_norm_const `{lem : ExcludedMiddle} `{ua : Univalence}
+      (x0 : X) (v : F) : sup_norm (cmap_const v) = nF v.
   Proof.
     apply Rle_antisym.
     - exact (sup_norm_least _ _ (normed_nonneg (abs := abs) v) (fun _ => Rle_refl _)).
@@ -204,25 +213,28 @@ End Space.
 
 (** * 3. Examples *)
 
-Example cmap_plus_at `{Funext} {X : Type} (dX : X -> X -> R) `{!IsMetric dX}
+Example cmap_plus_at `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{Funext} {X : Type} (dX : X -> X -> R) `{!IsMetric dX}
   (f g : CMap dX Rabs) (x : X)
   : (f + g) x = f x + g x := idpath.
 
-Example cmap_const_at `{Funext} {X : Type} (dX : X -> X -> R) `{!IsMetric dX} (v : R) (x : X)
+Example cmap_const_at `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{Funext} {X : Type} (dX : X -> X -> R) `{!IsMetric dX} (v : R) (x : X)
   : cmap_const Rabs dX Rabs v x = v := idpath.
 
-Example cmap_sup_set_zero `{Funext} {X : Type} (dX : X -> X -> R) `{!IsMetric dX}
+Example cmap_sup_set_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{Funext} {X : Type} (dX : X -> X -> R) `{!IsMetric dX}
   (f : CMap dX Rabs) : cmap_sup_set Rabs f 0
   := tr (inl idpath).
 
-Example cmap_scalar_at `{Funext} {X : Type} (dX : X -> X -> R) `{!IsMetric dX}
+Example cmap_scalar_at `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{Funext} {X : Type} (dX : X -> X -> R) `{!IsMetric dX}
   (c : R) (f : CMap dX Rabs) (x : X)
   : scalar c f x = c * f x := idpath.
 
 (** The norm of the zero map is [0]. *)
-Example sup_norm_zero `{Funext} {X : Type} (dX : X -> X -> R) `{!IsMetric dX}
+Example sup_norm_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{Funext} {X : Type} (dX : X -> X -> R) `{!IsMetric dX}
   (cX : @IsCompact X (open_metric dX) ⊤)
   : sup_norm Rabs dX Rabs cX 0 = 0
   := normed_norm_zero Rabs (sup_norm Rabs dX Rabs cX).
-
-End Classical.

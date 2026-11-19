@@ -43,14 +43,10 @@ From Quince.Topology Require Import Space Metric RealMetric Compact RealContinuo
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. A lowest point of a list *)
 
-Definition list_argmin {A : Type} (g : A -> R) (a : A) (l : list A)
+Definition list_argmin `{lem : ExcludedMiddle} `{ua : Univalence}
+    {A : Type} (g : A -> R) (a : A) (l : list A)
   : {m : A & InList m (a :: l) * (forall y, InList y (a :: l) -> g m ≤ g y)}%type.
 Proof.
   revert a. induction l as [| b l IH]; intro a.
@@ -77,7 +73,8 @@ Section CompactMin.
   Definition IsMinOn (f : X -> R) (K : X -> HProp) (m : X) : Type
     := K m * (forall y, K y -> f m ≤ f y).
 
-  Theorem compact_attains_min (f : X -> R) (cf : IsContinuous f) (K : X -> HProp)
+  Theorem compact_attains_min `{lem : ExcludedMiddle} `{ua : Univalence}
+      (f : X -> R) (cf : IsContinuous f) (K : X -> HProp)
     (cK : IsCompact K) (x0 : merely {x : X & K x})
     : merely {m : X & IsMinOn f K m}.
   Proof.
@@ -102,7 +99,8 @@ Section CompactMin.
 
   (** A function positive on a compact set has a positive lower bound
       there. *)
-  Corollary compact_pos_lower (f : X -> R) (cf : IsContinuous f) (K : X -> HProp)
+  Corollary compact_pos_lower `{lem : ExcludedMiddle} `{ua : Univalence}
+      (f : X -> R) (cf : IsContinuous f) (K : X -> HProp)
     (cK : IsCompact K) (pos : forall x, K x -> 0 < f x)
     : merely {c : R & (0 < c) * (forall x, K x -> c ≤ f x)}%type.
   Proof.
@@ -118,7 +116,8 @@ End CompactMin.
 
 #[local] Existing Instance isinnerproduct_dot.
 
-Theorem continuous_of_gradient `{Funext} {n : nat} (f : fvec (R := R) n -> R)
+Theorem continuous_of_gradient `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{Funext} {n : nat} (f : fvec (R := R) n -> R)
   (D : fvec (R := R) n -> fvec (R := R) n) (hD : forall x, HasGradientAt f x (D x))
   : @IsContinuous _ _ (open_metric (inner_dist dot)) open_R f.
 Proof.
@@ -157,12 +156,10 @@ Qed.
 
 (** * 4. Examples *)
 
-Example list_argmin_single (a : R)
+Example list_argmin_single `{lem : ExcludedMiddle} `{ua : Univalence} (a : R)
   : (list_argmin (fun x : R => x) a nil).1 = a
   := idpath.
 
 Example isminon_at `{Funext} {X : Type} (f : X -> R) (K : X -> HProp) (m : X)
   : IsMinOn f K m = (K m * (forall y, K y -> f m ≤ f y))%type
   := idpath.
-
-End Classical.

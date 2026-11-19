@@ -40,39 +40,38 @@ From Quince.Measure Require Import Tent.
 From Quince.Differential Require Import FundamentalLemma.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The rising step *)
 
 (** The primitive from [c] of the tent on [[c, c + ε]]. *)
-Definition rise (c e : R) : R -> R
+Definition rise `{lem : ExcludedMiddle} `{ua : Univalence} (c e : R) : R -> R
   := primitive (tent c (c + e) (e / 2)) (continuity_pt_tent c (c + e) (e / 2)) c.
 
-Example rise_at_start (c e : R) : rise c e c = 0
+Example rise_at_start `{lem : ExcludedMiddle} `{ua : Univalence} (c e : R) : rise c e c = 0
   := primitive_a _ _ c.
 
 Section Rise.
 
   Context (c e : R) (pe : 0 < e).
 
-  Local Definition pw : 0 < e / 2 := Rhalf_pos e pe.
+  Local Definition pw `{lem : ExcludedMiddle} `{ua : Univalence} : 0 < e / 2 := Rhalf_pos e pe.
 
-  Local Definition ti (u v : R) (uv : u ≤ v) : Riemann_integrable (tent c (c + e) (e / 2)) u v
+  Local Definition ti `{lem : ExcludedMiddle} `{ua : Univalence}
+      (u v : R) (uv : u ≤ v) : Riemann_integrable (tent c (c + e) (e / 2)) u v
     := continuity_implies_RiemannInt _ u v uv (fun x _ _ => continuity_pt_tent _ _ _ x).
 
-  Lemma tent_left (x : R) (hx : x ≤ c) : tent c (c + e) (e / 2) x = 0.
+  Lemma tent_left `{lem : ExcludedMiddle} `{ua : Univalence}
+      (x : R) (hx : x ≤ c) : tent c (c + e) (e / 2) x = 0.
   Proof. exact (tent_out c (c + e) (e / 2) pw x (inl hx)). Qed.
 
-  Lemma tent_right (x : R) (hx : c + e ≤ x) : tent c (c + e) (e / 2) x = 0.
+  Lemma tent_right `{lem : ExcludedMiddle} `{ua : Univalence}
+      (x : R) (hx : c + e ≤ x) : tent c (c + e) (e / 2) x = 0.
   Proof. exact (tent_out c (c + e) (e / 2) pw x (inr hx)). Qed.
 
-  Lemma derivable_rise (x : R) : derivable_pt_lim (rise c e) x (tent c (c + e) (e / 2) x).
+  Lemma derivable_rise `{lem : ExcludedMiddle} `{ua : Univalence}
+      (x : R) : derivable_pt_lim (rise c e) x (tent c (c + e) (e / 2) x).
   Proof. exact (derivable_pt_lim_primitive _ _ c x). Qed.
 
-  Lemma rise_left (x : R) (hx : x ≤ c) : rise c e x = 0.
+  Lemma rise_left `{lem : ExcludedMiddle} `{ua : Univalence} (x : R) (hx : x ≤ c) : rise c e x = 0.
   Proof.
     destruct (Rle_lt_dec c x) as [cx | xc].
     - rewrite (Rle_antisym _ _ hx cx). exact (primitive_a _ _ c).
@@ -83,10 +82,11 @@ Section Rise.
       rewrite RiemannInt_const. cring_paths.
   Qed.
 
-  Lemma rise_mid (x : R) (hx : c ≤ x) : rise c e x = RiemannInt _ c x (ti c x hx).
+  Lemma rise_mid `{lem : ExcludedMiddle} `{ua : Univalence}
+      (x : R) (hx : c ≤ x) : rise c e x = RiemannInt _ c x (ti c x hx).
   Proof. exact (primitive_le _ _ c x hx _). Qed.
 
-  Lemma rise_nonneg (x : R) : 0 ≤ rise c e x.
+  Lemma rise_nonneg `{lem : ExcludedMiddle} `{ua : Univalence} (x : R) : 0 ≤ rise c e x.
   Proof.
     destruct (Rle_lt_dec x c) as [xc | cx].
     - rewrite (rise_left x xc). exact (Rle_refl 0).
@@ -97,7 +97,8 @@ Section Rise.
       assert (z : 0 * (x - c) = 0) by cring_paths. rewrite z in B. exact B.
   Qed.
 
-  Lemma rise_right (x : R) (hx : c + e ≤ x) : rise c e x = rise c e (c + e).
+  Lemma rise_right `{lem : ExcludedMiddle} `{ua : Univalence}
+      (x : R) (hx : c + e ≤ x) : rise c e x = rise c e (c + e).
   Proof.
     assert (ce : c ≤ c + e) by linarith.
     rewrite (rise_mid x (Rle_trans _ _ _ ce hx)), (rise_mid (c + e) ce).
@@ -107,7 +108,7 @@ Section Rise.
     rewrite RiemannInt_const. cring_paths.
   Qed.
 
-  Lemma rise_le (x : R) : rise c e x ≤ rise c e (c + e).
+  Lemma rise_le `{lem : ExcludedMiddle} `{ua : Univalence} (x : R) : rise c e x ≤ rise c e (c + e).
   Proof.
     destruct (Rle_lt_dec x c) as [xc | cx].
     { rewrite (rise_left x xc). exact (rise_nonneg (c + e)). }
@@ -123,7 +124,7 @@ Section Rise.
     assert (z : 0 * (c + e - x) = 0) by cring_paths. rewrite z in B. linarith.
   Qed.
 
-  Lemma rise_top_pos : 0 < rise c e (c + e).
+  Lemma rise_top_pos `{lem : ExcludedMiddle} `{ua : Univalence} : 0 < rise c e (c + e).
   Proof.
     destruct (Rle_lt_dec (rise c e (c + e)) 0) as [n | p]; [| exact p].
     apply Empty_rec.
@@ -147,16 +148,18 @@ End Rise.
 (** * 2. The plateau *)
 
 (** [rise x · rise (c + d - x)]: [0] outside [[c, d]]. *)
-Definition var_plateau (c d e x : R) : R := rise c e x * rise c e (c + d - x).
+Definition var_plateau `{lem : ExcludedMiddle} `{ua : Univalence}
+    (c d e x : R) : R := rise c e x * rise c e (c + d - x).
 
-Definition var_plateau_deriv (c d e x : R) : R
+Definition var_plateau_deriv `{lem : ExcludedMiddle} `{ua : Univalence} (c d e x : R) : R
   := tent c (c + e) (e / 2) x * rise c e (c + d - x)
      - rise c e x * tent c (c + e) (e / 2) (c + d - x).
 
-Example plateau_at_start (c d e : R) : var_plateau c d e c = 0.
+Example plateau_at_start `{lem : ExcludedMiddle} `{ua : Univalence}
+    (c d e : R) : var_plateau c d e c = 0.
 Proof. unfold var_plateau. rewrite rise_at_start. cring_paths. Qed.
 
-Example plateau_deriv_at_start (c d e : R) (pe : 0 < e)
+Example plateau_deriv_at_start `{lem : ExcludedMiddle} `{ua : Univalence} (c d e : R) (pe : 0 < e)
   : var_plateau_deriv c d e c = 0.
 Proof.
   unfold var_plateau_deriv. rewrite rise_at_start, (tent_left c e pe c (Rle_refl c)). cring_paths.
@@ -169,7 +172,7 @@ Section Plateau.
   (** The height of the plateau is [m²], with [m = rise c ε (c + ε)]. *)
   Local Notation m := (rise c e (c + e)).
 
-  Lemma derivable_rise_reflect (x : R)
+  Lemma derivable_rise_reflect `{lem : ExcludedMiddle} `{ua : Univalence} (x : R)
     : derivable_pt_lim (fun t => rise c e (c + d - t)) x (- tent c (c + e) (e / 2) (c + d - x)).
   Proof.
     pose proof (derivable_pt_lim_affine (rise c e) (c + d) (- 1) x _ (derivable_rise c e _)) as D.
@@ -180,14 +183,16 @@ Section Plateau.
     - cring_paths.
   Qed.
 
-  Lemma derivable_plateau (x : R) : derivable_pt_lim (var_plateau c d e) x (var_plateau_deriv c d e x).
+  Lemma derivable_plateau `{lem : ExcludedMiddle} `{ua : Univalence}
+      (x : R) : derivable_pt_lim (var_plateau c d e) x (var_plateau_deriv c d e x).
   Proof.
     refine (transport (derivable_pt_lim _ x) _
               (derivable_pt_lim_mult _ _ x _ _ (derivable_rise c e x) (derivable_rise_reflect x))).
     unfold var_plateau_deriv. cring_paths.
   Qed.
 
-  Lemma continuity_plateau_deriv (x : R) : continuity_pt (var_plateau_deriv c d e) x.
+  Lemma continuity_plateau_deriv `{lem : ExcludedMiddle} `{ua : Univalence}
+      (x : R) : continuity_pt (var_plateau_deriv c d e) x.
   Proof.
     pose proof (fun x => derivable_continuous_pt _ x _ (derivable_rise c e x)) as cr.
     pose proof (derivable_continuous_pt _ x _ (derivable_rise_reflect x)) as crr.
@@ -199,14 +204,16 @@ Section Plateau.
              (continuity_pt_mult _ _ x (cr x) ct)).
   Qed.
 
-  Lemma plateau_out (x : R) (h : (x ≤ c) + (d ≤ x)) : var_plateau c d e x = 0.
+  Lemma plateau_out `{lem : ExcludedMiddle} `{ua : Univalence}
+      (x : R) (h : (x ≤ c) + (d ≤ x)) : var_plateau c d e x = 0.
   Proof.
     unfold var_plateau. destruct h as [xc | dx].
     - rewrite (rise_left c e pe x xc). cring_paths.
     - assert (r : c + d - x ≤ c) by linarith. rewrite (rise_left c e pe _ r). cring_paths.
   Qed.
 
-  Lemma plateau_deriv_out (x : R) (h : (x ≤ c) + (d ≤ x)) : var_plateau_deriv c d e x = 0.
+  Lemma plateau_deriv_out `{lem : ExcludedMiddle} `{ua : Univalence}
+      (x : R) (h : (x ≤ c) + (d ≤ x)) : var_plateau_deriv c d e x = 0.
   Proof.
     unfold var_plateau_deriv. destruct h as [xc | dx].
     - assert (r : c + e ≤ c + d - x) by linarith.
@@ -215,7 +222,8 @@ Section Plateau.
       rewrite (tent_right c e pe x l), (tent_left c e pe _ r). cring_paths.
   Qed.
 
-  Lemma plateau_abs (x : R) : Rabs (var_plateau c d e x) ≤ m * m.
+  Lemma plateau_abs `{lem : ExcludedMiddle} `{ua : Univalence}
+      (x : R) : Rabs (var_plateau c d e x) ≤ m * m.
   Proof.
     unfold var_plateau.
     pose proof (rise_nonneg c e pe x) as r1. pose proof (rise_nonneg c e pe (c + d - x)) as r2.
@@ -224,14 +232,16 @@ Section Plateau.
     exact (Rmult_le_compat_l _ _ _ (rise_nonneg c e pe _) (rise_le c e pe _)).
   Qed.
 
-  Lemma plateau_rising (x : R) (h1 : c ≤ x) (h2 : x ≤ c + e)
+  Lemma plateau_rising `{lem : ExcludedMiddle} `{ua : Univalence}
+      (x : R) (h1 : c ≤ x) (h2 : x ≤ c + e)
     : var_plateau c d e x = rise c e x * m.
   Proof.
     unfold var_plateau. assert (r : c + e ≤ c + d - x) by linarith.
     rewrite (rise_right c e pe _ r). reflexivity.
   Qed.
 
-  Theorem isvariation_plateau (a b : R) (ac : a ≤ c) (db : d ≤ b)
+  Theorem isvariation_plateau `{lem : ExcludedMiddle} `{ua : Univalence}
+      (a b : R) (ac : a ≤ c) (db : d ≤ b)
     : IsVariation a b (var_plateau c d e) (var_plateau_deriv c d e).
   Proof.
     exact ((derivable_plateau, fun x _ _ => continuity_plateau_deriv x),
@@ -239,7 +249,7 @@ Section Plateau.
   Qed.
 
   (** On [[c, c + ε]], [∫ η'² ≥ m⁴ / ε]. *)
-  Lemma plateau_deriv_sq
+  Lemma plateau_deriv_sq `{lem : ExcludedMiddle} `{ua : Univalence}
     (pr : Riemann_integrable (fun x => var_plateau_deriv c d e x * var_plateau_deriv c d e x) c (c + e))
     : m * m * (m * m) / e ≤ RiemannInt _ c (c + e) pr.
   Proof.
@@ -276,5 +286,3 @@ Section Plateau.
   Qed.
 
 End Plateau.
-
-End Classical.

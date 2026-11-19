@@ -31,11 +31,6 @@ From Quince.Measure Require Import SigmaAlgebra Borel MeasurableMap MeasurableRe
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 
 Section Select.
@@ -44,7 +39,8 @@ Section Select.
 
   (** * 1. Finite unions *)
 
-  Lemma measurable_fin_exists (m : nat) (U : Fin m -> X -> HProp) (mU : forall j, is_measurable (U j))
+  Lemma measurable_fin_exists `{ua : Univalence}
+      (m : nat) (U : Fin m -> X -> HProp) (mU : forall j, is_measurable (U j))
     : is_measurable (fun z => Build_HProp (merely {j : Fin m & U j z})).
   Proof.
     induction m as [| m IH].
@@ -62,7 +58,8 @@ Section Select.
 
   (** * 2. Functions of a finitely valued map *)
 
-  Theorem measurable_select {D : Type} `{Finite D} (h : X -> D)
+  Theorem measurable_select `{lem : ExcludedMiddle} `{ua : Univalence}
+      {D : Type} `{Finite D} (h : X -> D)
     (mh : forall d, is_measurable (fun z => Build_HProp (h z = d)))
     (g : D -> X -> R) (mg : forall d, IsMeasurableMap (g d))
     : IsMeasurableMap (fun z => g (h z) z).
@@ -80,7 +77,8 @@ Section Select.
 
   (** * 3. Maxima over a finite type *)
 
-  Theorem measurable_amax {D : Type} `{Finite D} (g : D -> X -> R) (mg : forall d, IsMeasurableMap (g d))
+  Theorem measurable_amax `{lem : ExcludedMiddle} `{ua : Univalence}
+      {D : Type} `{Finite D} (g : D -> X -> R) (mg : forall d, IsMeasurableMap (g d))
     (d0 : merely D)
     : IsMeasurableMap (fun z => amax (fun d => g d z) d0).
   Proof.
@@ -96,5 +94,3 @@ Section Select.
   Qed.
 
 End Select.
-
-End Classical.

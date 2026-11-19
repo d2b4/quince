@@ -49,11 +49,6 @@ From Quince.DeepLearning Require Import LogisticSeparable MaxMarginStages
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The exponents [ν] *)
 
 (** [ν_r = 1] for [r < m], [ν_m = θ] and [ν_r = -c] for [r > m]. *)
@@ -77,7 +72,7 @@ Lemma shift_nu_next (m : nat) (th c : R) : shift_nu m th c (S m) = - c.
 Proof. induction m as [|m IH]; [reflexivity | exact IH]. Qed.
 
 (** [∏_{r<n} (ln∘ʳ x)^{-ν_r} = e^{-Σ_{r<n} ν_r ln∘ʳ⁺¹ x}]. *)
-Lemma iter_log_term_exp (nu : nat -> R) (n : nat) (x : R)
+Lemma iter_log_term_exp `{lem : ExcludedMiddle} `{ua : Univalence} (nu : nat -> R) (n : nat) (x : R)
   : iter_log_term nu n x = exp (sum_range (fun r => - nu r * iter_ln (S r) x) n).
 Proof. exact (exp_sum_range _ n)^. Qed.
 
@@ -97,10 +92,12 @@ Section Plus.
   Local Notation Dh := (plus_shift X sep eta heta Ms).
 
   (** [ν] at a point [n] of [S_m⁺]: [θₙ = xₙᵀŵ_m] and [Cₙ]. *)
-  Definition plus_nu (m : nat) (i : Fin N) : nat -> R := shift_nu m (dot (X i) (wh m)) (Cc m i).
+  Definition plus_nu `{lem : ExcludedMiddle} `{ua : Univalence}
+      (m : nat) (i : Fin N) : nat -> R := shift_nu m (dot (X i) (wh m)) (Cc m i).
 
   (** Lemma 16's bound for [ν], [m₀ = m] and [L = 1], times [2e^{Dₙ}]. *)
-  Definition plus_series_bound (m : nat) (i : Fin N) (a : R) : R
+  Definition plus_series_bound `{lem : ExcludedMiddle} `{ua : Univalence}
+      (m : nat) (i : Fin N) (a : R) : R
     := 2 * exp (Dh i)
        * (Rpower (/ ((plus_nu m i m - 1) / 2
                      / (sum_range (fun j => Rabs (plus_nu m i (S m + j)%nat)) 1 + 1)))
@@ -111,7 +108,8 @@ Section Plus.
 
   (** Eq. 88 on [S_m⁺]: [xₙᵀq(t) ≥ Σ_{l<m} ln∘ˡ⁺¹ t + θₙ ln∘ᵐ⁺¹ t
       - Cₙ ln∘ᵐ⁺² t - Dₙ]. *)
-  Theorem plus_q_levels (m : nat) (hm : (m < Ms)%nat) (i : Fin N)
+  Theorem plus_q_levels `{lem : ExcludedMiddle} `{ua : Univalence}
+      (m : nat) (hm : (m < Ms)%nat) (i : Fin N)
     (e : stage_plus X sep m i = true) (t : R)
     (hx : forall r, (r <= S Ms)%nat -> 1 ≤ iter_ln r t)
     : sum_range (fun l => iter_ln (S l) t) m + dot (X i) (wh m) * iter_ln (S m) t
@@ -156,7 +154,8 @@ Section Plus.
   (** * 3. One point at one time *)
 
   (** [e^{-xₙᵀq(t)} ≤ e^{Dₙ} ∏_{r ≤ m+1} (ln∘ʳ t)^{-ν_r}]. *)
-  Theorem plus_exp_le (m : nat) (hm : (m < Ms)%nat) (i : Fin N)
+  Theorem plus_exp_le `{lem : ExcludedMiddle} `{ua : Univalence}
+      (m : nat) (hm : (m < Ms)%nat) (i : Fin N)
     (e : stage_plus X sep m i = true) (t : R)
     (hx : forall r, (r <= S Ms)%nat -> 1 ≤ iter_ln r t)
     : exp (- dot (X i) (q t)) ≤ exp (Dh i) * iter_log_term (plus_nu m i) (S m + 1)%nat t.
@@ -182,7 +181,8 @@ Section Plus.
   (** Along [a + 1, a + 2, …] from [a] with its levels [r ≤ Ms + 1] at
       least [1], the partial sums of a point's term [2e^{-xₙᵀq(t)}]
       are at most [plus_series_bound]. *)
-  Theorem plus_series (m : nat) (hm : (m < Ms)%nat) (i : Fin N)
+  Theorem plus_series `{lem : ExcludedMiddle} `{ua : Univalence}
+      (m : nat) (hm : (m < Ms)%nat) (i : Fin N)
     (e : stage_plus X sep m i = true) (a : R)
     (ha : forall r, (r <= S Ms)%nat -> 1 ≤ iter_ln r a) (T : nat)
     : sum_range (fun t => 2 * exp (- dot (X i) (q (a + INR (S t))))) T
@@ -251,11 +251,12 @@ Section Examples.
     (X : Fin N -> fvec (R := R) d) (sep : IsSeparable X) (eta : R) (heta : 0 < eta).
 
   (** At the first stage, [ν_0 = θₙ = xₙᵀŵ_0]. *)
-  Example plus_nu_first (Ms : nat) (i : Fin N)
+  Example plus_nu_first `{lem : ExcludedMiddle} `{ua : Univalence} (Ms : nat) (i : Fin N)
     : plus_nu X sep Ms 0 i 0 = dot (X i) (st_wh X (mm_stage X sep 0)) := idpath.
 
   (** [plus_series_bound] unfolds to [2e^{Dₙ}] times Lemma 16's constant. *)
-  Example plus_series_bound_unfold (Ms m : nat) (i : Fin N) (a : R)
+  Example plus_series_bound_unfold `{lem : ExcludedMiddle} `{ua : Univalence}
+      (Ms m : nat) (i : Fin N) (a : R)
     : plus_series_bound X sep eta heta Ms m i a
       = 2 * exp (plus_shift X sep eta heta Ms i)
         * (Rpower (/ ((plus_nu X sep Ms m i m - 1) / 2
@@ -266,5 +267,3 @@ Section Examples.
     := idpath.
 
 End Examples.
-
-End Classical.

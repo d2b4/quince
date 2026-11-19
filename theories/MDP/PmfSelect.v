@@ -28,11 +28,6 @@ From Quince.MDP Require Import Pmf PmfExpectation.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 
 (** * 1. A function of a finitely valued point as a sum *)
@@ -44,7 +39,8 @@ Section Select.
 
   Context {X : Type} `{DecidablePaths X} {m : nat} (e : X <~> Fin m).
 
-  Lemma select_sum (f : X -> R) (y : X) : f y = sum_fin m (fun j => f (e^-1 j) * point_ind y (e^-1 j)).
+  Lemma select_sum `{ua : Univalence}
+      (f : X -> R) (y : X) : f y = sum_fin m (fun j => f (e^-1 j) * point_ind y (e^-1 j)).
   Proof.
     symmetry. refine (sum_fin_single m _ (e y) _ @ _).
     - intros k nk. unfold point_ind. destruct (dec (y = e^-1 k)) as [p | np].
@@ -55,7 +51,7 @@ Section Select.
       + destruct (np idpath).
   Qed.
 
-  Lemma pmf_expect_select (p : Pmf X) (f : X -> R)
+  Lemma pmf_expect_select `{ua : Univalence} (p : Pmf X) (f : X -> R)
     : pmf_expect p f = sum_fin m (fun j => f (e^-1 j) * pmf_expect p (fun y => point_ind y (e^-1 j))).
   Proof.
     rewrite (pmf_expect_ext p f _ (select_sum f)), (pmf_expect_sum_fin p m).
@@ -70,7 +66,8 @@ Section Measurable.
 
   Context {X : Type} {Ω : Type} `{IsSigmaAlgebra Ω}.
 
-  Lemma measurable_pmf_expect (p : Pmf X) (g : X -> Ω -> R) (mg : forall x, IsMeasurableMap (g x))
+  Lemma measurable_pmf_expect `{lem : ExcludedMiddle} `{ua : Univalence}
+      (p : Pmf X) (g : X -> Ω -> R) (mg : forall x, IsMeasurableMap (g x))
     : IsMeasurableMap (fun z => pmf_expect p (fun x => g x z)).
   Proof.
     unfold pmf_expect. induction (pmf_outcomes p) as [| y l IH].
@@ -78,7 +75,7 @@ Section Measurable.
     - change (IsMeasurableMap (fun z => g (snd y) z * fst y + outcome_expect l (fun x => g x z))). exact _.
   Qed.
 
-  Lemma rind_point `{DecidablePaths X} (h : Ω -> X) (x : X) (z : Ω)
+  Lemma rind_point `{lem : ExcludedMiddle} `{DecidablePaths X} (h : Ω -> X) (x : X) (z : Ω)
     : rind (fun z => Build_HProp (h z = x)) z = point_ind (h z) x.
   Proof.
     unfold point_ind. destruct (dec (h z = x)) as [p | np].
@@ -93,5 +90,3 @@ End Measurable.
 Example point_ind_same : point_ind true true = 1 := idpath.
 
 Example point_ind_other : point_ind true false = 0 := idpath.
-
-End Classical.

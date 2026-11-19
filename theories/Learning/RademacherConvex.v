@@ -52,11 +52,6 @@ From Quince.Learning Require Import SignAverage RademacherSet RademacherSetOps
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Two-point inequalities *)
 
 Section TwoPoint.
@@ -65,7 +60,8 @@ Section TwoPoint.
     (hm : forall y z, y ≤ z -> G y ≤ G z).
 
   (** The chord: [G t ≤ θ G u + (1 - θ) G l] for [t = θ u + (1 - θ) l]. *)
-  Lemma convex_chord_le (l u t : R) (hlu : l < u) (hl : l ≤ t) (hu : t ≤ u)
+  Lemma convex_chord_le `{lem : ExcludedMiddle} `{ua : Univalence}
+      (l u t : R) (hlu : l < u) (hl : l ≤ t) (hu : t ≤ u)
     : G t ≤ (t - l) / (u - l) * G u + (1 - (t - l) / (u - l)) * G l.
   Proof.
     assert (hd : 0 < u - l) by linarith.
@@ -82,7 +78,8 @@ Section TwoPoint.
 
   (** Two-point weak majorisation: if [P, Q ≤ u], [l ≤ u] and
       [P + Q ≤ u + l], then [G P + G Q ≤ G u + G l]. *)
-  Lemma two_point_maj (P Q u l : R) (hlu : l ≤ u) (hP : P ≤ u) (hQ : Q ≤ u)
+  Lemma two_point_maj `{lem : ExcludedMiddle} `{ua : Univalence}
+      (P Q u l : R) (hlu : l ≤ u) (hP : P ≤ u) (hQ : Q ≤ u)
     (hs : P + Q ≤ u + l)
     : G P + G Q ≤ G u + G l.
   Proof.
@@ -109,7 +106,8 @@ Section TwoPoint.
   Qed.
 
   (** The same, without knowing which of [u], [l] is larger. *)
-  Lemma two_point_maj_any (P Q u l : R) (hs : P + Q ≤ u + l)
+  Lemma two_point_maj_any `{lem : ExcludedMiddle} `{ua : Univalence}
+      (P Q u l : R) (hs : P + Q ≤ u + l)
     (hP : (P ≤ u) + (P ≤ l)) (hQ : (Q ≤ u) + (Q ≤ l))
     : G P + G Q ≤ G u + G l.
   Proof.
@@ -124,7 +122,8 @@ Section TwoPoint.
     [ linarith | cP; linarith | cQ; linarith | linarith ].
 
   (** The two-point inequality for the pairing of two sign vectors. *)
-  Theorem two_point_pairs (a b x y p q U L : R) (hp : Rabs p ≤ Rabs x) (hq : Rabs q ≤ Rabs y)
+  Theorem two_point_pairs `{lem : ExcludedMiddle} `{ua : Univalence}
+      (a b x y p q U L : R) (hp : Rabs p ≤ Rabs x) (hq : Rabs q ≤ Rabs y)
     (hpq : Rabs (p - q) ≤ Rabs (x - y))
     (h1 : G (a + x) ≤ U) (h2 : G (b + y) ≤ U) (h3 : G (a - x) ≤ L) (h4 : G (b - y) ≤ L)
     : G (a + p) + G (b - q) ≤ U + L.
@@ -159,7 +158,8 @@ Section TwoPoint.
   Local Ltac fix_arg h := refine (Rle_rewrite_l (ap G _) h); cring_paths.
 
   (** The same, for the sign [c = ±1] of the coordinate. *)
-  Corollary two_point_sign (e : Bool) (a b x y p q U L : R) (hp : Rabs p ≤ Rabs x)
+  Corollary two_point_sign `{lem : ExcludedMiddle} `{ua : Univalence}
+      (e : Bool) (a b x y p q U L : R) (hp : Rabs p ≤ Rabs x)
     (hq : Rabs q ≤ Rabs y) (hpq : Rabs (p - q) ≤ Rabs (x - y))
     (h1 : G (rsign e * x + a) ≤ U) (h2 : G (rsign e * y + b) ≤ U)
     (h3 : G (- rsign e * x + a) ≤ L) (h4 : G (- rsign e * y + b) ≤ L)
@@ -198,16 +198,19 @@ Section ConvexRad.
     := idpath.
 
   (** [r = E_σ sup_{u ∈ V} G (Σ_i σ_i u_i)]. *)
-  Definition IsGRad (G : R -> R) (V : (Fin n -> R) -> HProp) (r : R) : Type
+  Definition IsGRad `{lem : ExcludedMiddle} `{ua : Univalence}
+      (G : R -> R) (V : (Fin n -> R) -> HProp) (r : R) : Type
     := {S : (Fin n -> Bool) -> R & (forall s, is_lub (gcorr_set G V s) (S s))
           * (r = expect (sign_space n) S)}%type.
 
   (** For [G] the identity it is the unnormalised Rademacher complexity. *)
-  Example isgrad_id (V : (Fin n -> R) -> HProp) (r : R) : IsGRad idmap V r = IsURad V r
+  Example isgrad_id `{lem : ExcludedMiddle} `{ua : Univalence}
+      (V : (Fin n -> R) -> HProp) (r : R) : IsGRad idmap V r = IsURad V r
     := idpath.
 
   (** A bound on each value bounds the complexity. *)
-  Lemma gurad_le_of (G : R -> R) (V : (Fin n -> R) -> HProp) (r : R) (hr : IsGRad G V r)
+  Lemma gurad_le_of `{lem : ExcludedMiddle} `{ua : Univalence}
+      (G : R -> R) (V : (Fin n -> R) -> HProp) (r : R) (hr : IsGRad G V r)
     (B : (Fin n -> Bool) -> R) (hB : forall s u, V u -> G (signed_sum s u) ≤ B s)
     : r ≤ expect (sign_space n) B.
   Proof.
@@ -216,7 +219,8 @@ Section ConvexRad.
     rewrite p. exact (hB s u hu).
   Qed.
 
-  Corollary gurad_unique (G : R -> R) (V : (Fin n -> R) -> HProp) (r r' : R)
+  Corollary gurad_unique `{lem : ExcludedMiddle} `{ua : Univalence}
+      (G : R -> R) (V : (Fin n -> R) -> HProp) (r r' : R)
     (hr : IsGRad G V r) (hr' : IsGRad G V r')
     : r = r'.
   Proof.
@@ -227,7 +231,8 @@ Section ConvexRad.
   Qed.
 
   (** For nondecreasing [G], a bounded inhabited set has a complexity. *)
-  Theorem gurad_exists (G : R -> R) (hm : forall y z, y ≤ z -> G y ≤ G z)
+  Theorem gurad_exists `{lem : ExcludedMiddle} `{ua : Univalence}
+      (G : R -> R) (hm : forall y z, y ≤ z -> G y ≤ G z)
     (V : (Fin n -> R) -> HProp) (M : R)
     (hV : forall u, V u -> forall i, Rabs (u i) ≤ M) (h0 : merely {u : Fin n -> R & V u})
     : {r : R & IsGRad G V r}.
@@ -249,7 +254,8 @@ Section ConvexRad.
 
   (** [F] and [F'] agree off [k], and at [k] [F] is no larger and moves
       no more than [F']. *)
-  Theorem gurad_coord_step (V : (Fin n -> R) -> HProp) (F F' : (Fin n -> R) -> Fin n -> R)
+  Theorem gurad_coord_step `{lem : ExcludedMiddle} `{ua : Univalence}
+      (V : (Fin n -> R) -> HProp) (F F' : (Fin n -> R) -> Fin n -> R)
     (k : Fin n) (hk : forall u i, i <> k -> F u i = F' u i)
     (hA : forall u, V u -> Rabs (F u k) ≤ Rabs (F' u k))
     (hL : forall u w, V u -> V w -> Rabs (F u k - F w k) ≤ Rabs (F' u k - F' w k))
@@ -291,7 +297,8 @@ Section ConvexRad.
 
   (** * 4. Replacing every coordinate *)
 
-  Theorem gurad_compare (V : (Fin n -> R) -> HProp) (F F' : (Fin n -> R) -> Fin n -> R)
+  Theorem gurad_compare `{lem : ExcludedMiddle} `{ua : Univalence}
+      (V : (Fin n -> R) -> HProp) (F F' : (Fin n -> R) -> Fin n -> R)
     (M : R) (hF : forall u, V u -> forall i, Rabs (F u i) ≤ M)
     (hF' : forall u, V u -> forall i, Rabs (F' u i) ≤ M)
     (h0 : merely {u : Fin n -> R & V u})
@@ -334,7 +341,8 @@ Section ConvexRad.
   (** [E sup G(Σ σᵢ φᵢ(uᵢ)) ≤ E sup G(Σ σᵢ ρ uᵢ)] for [ρ]-Lipschitz [φᵢ]
       with [φᵢ(0) = 0]: Ledoux and Talagrand's comparison, as Golowich,
       Rakhlin and Shamir use it in Lemma 1. *)
-  Theorem gurad_contract (V : (Fin n -> R) -> HProp) (M : R)
+  Theorem gurad_contract `{lem : ExcludedMiddle} `{ua : Univalence}
+      (V : (Fin n -> R) -> HProp) (M : R)
     (hV : forall u, V u -> forall i, Rabs (u i) ≤ M) (h0 : merely {u : Fin n -> R & V u})
     (phi : Fin n -> R -> R) (rho : R) (hrho : 0 ≤ rho) (hphi0 : forall i, phi i 0 = 0)
     (hphi : forall i y z, Rabs (phi i y - phi i z) ≤ rho * Rabs (y - z))
@@ -360,5 +368,3 @@ Section ConvexRad.
   Qed.
 
 End ConvexRad.
-
-End Classical.

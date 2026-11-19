@@ -48,11 +48,6 @@ From Quince.MDP Require Import Pmf PmfExpectation StationaryNorm.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Features, the expected update, the TD fixed point *)
 
 (** [(Φθ) s]. *)
@@ -78,13 +73,13 @@ Section TDMean.
 
   (** * 2. The difference of two updates *)
 
-  Lemma feat_minus (θ θ' : Fin n -> R) (s : X)
+  Lemma feat_minus `{ua : Univalence} (θ θ' : Fin n -> R) (s : X)
     : Φ θ s - Φ θ' s = Φ (fun j => θ j - θ' j) s.
   Proof.
     unfold feat. rewrite sum_fin_minus. apply sum_fin_ext. intro j. cring_paths.
   Qed.
 
-  Lemma td_mean_minus (θ θ' : Fin n -> R) (j : Fin n)
+  Lemma td_mean_minus `{ua : Univalence} (θ θ' : Fin n -> R) (j : Fin n)
     : g θ j - g θ' j
       = pmf_expect d (fun s => (γ * chain_expect t (Φ (fun i => θ i - θ' i)) s
                                 - Φ (fun i => θ i - θ' i) s) * φ s j).
@@ -97,7 +92,7 @@ Section TDMean.
     rewrite e. cring_paths.
   Qed.
 
-  Lemma dot_td_mean (θ θ' : Fin n -> R)
+  Lemma dot_td_mean `{ua : Univalence} (θ θ' : Fin n -> R)
     : dot (fun i => θ i - θ' i) (fun j => g θ j - g θ' j)
       = γ * pmf_expect d (fun s => Φ (fun i => θ i - θ' i) s
                                    * chain_expect t (Φ (fun i => θ i - θ' i)) s)
@@ -116,7 +111,8 @@ Section TDMean.
 
   (** * 3. Monotonicity; uniqueness of the fixed point *)
 
-  Theorem td_mean_monotone (hst : is_stationary d t) (hγ : 0 ≤ γ) (θ θ' : Fin n -> R)
+  Theorem td_mean_monotone `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hst : is_stationary d t) (hγ : 0 ≤ γ) (θ θ' : Fin n -> R)
     : dot (fun i => θ i - θ' i) (fun j => g θ j - g θ' j)
       ≤ - ((1 - γ) * wnorm2 d (Φ (fun i => θ i - θ' i))).
   Proof.
@@ -129,7 +125,8 @@ Section TDMean.
   Qed.
 
   (** With [c ‖u‖² ≤ ‖Φu‖²_d] for every [u]. *)
-  Theorem td_mean_strongly_monotone (hst : is_stationary d t) (hγ : 0 ≤ γ) (hγ1 : γ ≤ 1)
+  Theorem td_mean_strongly_monotone `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hst : is_stationary d t) (hγ : 0 ≤ γ) (hγ1 : γ ≤ 1)
     (c : R) (hc : forall u, c * dot u u ≤ wnorm2 d (Φ u)) (θ θ' : Fin n -> R)
     : dot (fun i => θ i - θ' i) (fun j => g θ j - g θ' j)
       ≤ - ((1 - γ) * c * dot (fun i => θ i - θ' i) (fun i => θ i - θ' i)).
@@ -145,7 +142,8 @@ Section TDMean.
 
   Context `{Funext}.
 
-  Theorem td_fixed_unique (hst : is_stationary d t) (hγ : 0 ≤ γ) (hγ1 : γ < 1)
+  Theorem td_fixed_unique `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hst : is_stationary d t) (hγ : 0 ≤ γ) (hγ1 : γ < 1)
     (c : R) (hc0 : 0 < c) (hc : forall u, c * dot u u ≤ wnorm2 d (Φ u))
     (θ θ' : Fin n -> R) (h : is_td_fixed d t r γ φ θ) (h' : is_td_fixed d t r γ φ θ')
     : θ = θ'.
@@ -188,5 +186,3 @@ Example td_mean_unfold {X : Type} (d : Pmf X) (t : X -> Pmf X) (r : X -> R) (γ 
     = pmf_expect d (fun s => (r s + γ * pmf_expect (t s) (fun _ => 0 + 1 * θ (inr tt))
                               - (0 + 1 * θ (inr tt))) * 1)
   := idpath.
-
-End Classical.

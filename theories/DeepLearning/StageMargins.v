@@ -49,11 +49,6 @@ From Quince.DeepLearning Require Import LogisticSeparable MaxMarginStage MaxMarg
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section Margins.
 
   Context `{Funext} `{HasTrChoice 0 nat} {d N : nat}
@@ -72,7 +67,8 @@ Section Margins.
 
   (** [⟨xᵢ, ŵ_m⟩ = 0] for [i ∈ T_m]: eq. 63 with [η = 1] writes [ŵ_m]
       as a combination of the points [P̄_{T_m} x]. *)
-  Lemma wh_orth (m : nat) (i : Fin N) (e : stT m i = true) : dot (X i) (wh m) = 0.
+  Lemma wh_orth `{lem : ExcludedMiddle} `{ua : Univalence}
+      (m : nat) (i : Fin N) (e : stT m i = true) : dot (X i) (wh m) = 0.
   Proof.
     rewrite <- (w_tilde_eq63 X sep 1 Rlt_0_1 m), dot_comm, dot_fvec_rec_l.
     rewrite <- (sum_fin_zero (st_K X (stage m))). apply ap. apply path_forall; intro k.
@@ -83,7 +79,8 @@ Section Margins.
     - rewrite (mask_false _ _ k f), dot_zero_l. cring_paths.
   Qed.
 
-  Lemma wh_cproj (m : nat) : cproj X (stT m) (wh m) = wh m.
+  Lemma wh_cproj `{lem : ExcludedMiddle} `{ua : Univalence}
+      (m : nat) : cproj X (stT m) (wh m) = wh m.
   Proof.
     apply cproj_fix. intro i. destruct (bool_cases (stT m i)) as [t | f].
     - rewrite (mask_true X _ i t). exact (wh_orth m i t).
@@ -91,7 +88,8 @@ Section Margins.
   Qed.
 
   (** The margin of a listed point is that of its projection. *)
-  Lemma dot_point_wh (m : nat) (k : Fin (st_K X (stage m)))
+  Lemma dot_point_wh `{lem : ExcludedMiddle} `{ua : Univalence}
+      (m : nat) (k : Fin (st_K X (stage m)))
     : dot (X (idx m k)) (wh m) = dot (Y m k) (wh m).
   Proof.
     unfold stage_pts. rewrite cproj_self_adj, wh_cproj. reflexivity.
@@ -100,12 +98,15 @@ Section Margins.
   (** * 2. The points listed at a stage *)
 
   (** [xᵢ] is a point of stage [m]. *)
-  Definition Alive (m : nat) (i : Fin N) : Type := {k : Fin (st_K X (stage m)) & idx m k = i}.
+  Definition Alive `{lem : ExcludedMiddle} `{ua : Univalence}
+      (m : nat) (i : Fin N) : Type := {k : Fin (st_K X (stage m)) & idx m k = i}.
 
-  Definition alive_zero (i : Fin N) : Alive 0 i := (i; idpath).
+  Definition alive_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+      (i : Fin N) : Alive 0 i := (i; idpath).
 
   (** A point of stage [m + 1] was a point of [S̄_m]. *)
-  Lemma alive_step (m : nat) (i : Fin N) (a : Alive m.+1 i)
+  Lemma alive_step `{lem : ExcludedMiddle} `{ua : Univalence}
+      (m : nat) (i : Fin N) (a : Alive m.+1 i)
     : {k : Fin (st_K X (stage m)) & ((idx m k = i) * (s_bar (Y m) (wh m) (hw m) k = true))%type}.
   Proof.
     destruct a as [j e].
@@ -113,7 +114,8 @@ Section Margins.
   Qed.
 
   (** A point of [S̄_m] is a point of stage [m + 1]. *)
-  Lemma alive_of_bar (m : nat) (k : Fin (st_K X (stage m)))
+  Lemma alive_of_bar `{lem : ExcludedMiddle} `{ua : Univalence}
+      (m : nat) (k : Fin (st_K X (stage m)))
     (b : s_bar (Y m) (wh m) (hw m) k = true) : Alive m.+1 (idx m k).
   Proof.
     destruct (sub_enum_hit _ _ k b) as [j e].
@@ -121,7 +123,8 @@ Section Margins.
   Qed.
 
   (** [⟨xᵢ, ŵ_l⟩ = 1] for [l < m] when [xᵢ] is a point of stage [m]. *)
-  Theorem alive_margin (m : nat) (i : Fin N) (a : Alive m i) (l : nat) (hl : (l < m)%nat)
+  Theorem alive_margin `{lem : ExcludedMiddle} `{ua : Univalence}
+      (m : nat) (i : Fin N) (a : Alive m i) (l : nat) (hl : (l < m)%nat)
     : dot (X i) (wh l) = 1.
   Proof.
     revert i a l hl. induction m as [| m IH]; intros i a l hl; [destruct (not_lt_zero_r _ hl)|].
@@ -133,7 +136,8 @@ Section Margins.
 
   (** * 3. [S_m] and [S_m⁺] at the data *)
 
-  Lemma supp_witness (m : nat) (i : Fin N) (e : stage_supp X sep m i = true)
+  Lemma supp_witness `{lem : ExcludedMiddle} `{ua : Univalence}
+      (m : nat) (i : Fin N) (e : stage_supp X sep m i = true)
     : {k : Fin (st_K X (stage m)) & ((idx m k = i) * (s_supp (Y m) (wh m) (hw m) k = true))%type}.
   Proof.
     destruct (fin_any_witness _ _ e) as [k hk].
@@ -144,7 +148,8 @@ Section Margins.
   Qed.
 
   (** On [S_m], [⟨xᵢ, ŵ_l⟩ = 1] for [l ≤ m]. *)
-  Theorem supp_margin_le (m : nat) (i : Fin N) (e : stage_supp X sep m i = true)
+  Theorem supp_margin_le `{lem : ExcludedMiddle} `{ua : Univalence}
+      (m : nat) (i : Fin N) (e : stage_supp X sep m i = true)
     (l : nat) (hl : (l <= m)%nat) : dot (X i) (wh l) = 1.
   Proof.
     destruct (supp_witness m i e) as [k [p s]].
@@ -154,18 +159,20 @@ Section Margins.
   Qed.
 
   (** On [S_m], [⟨xᵢ, ŵ_l⟩ = 0] for [l > m]. *)
-  Theorem supp_margin_after (m : nat) (i : Fin N) (e : stage_supp X sep m i = true)
+  Theorem supp_margin_after `{lem : ExcludedMiddle} `{ua : Univalence}
+      (m : nat) (i : Fin N) (e : stage_supp X sep m i = true)
     (l : nat) (hl : (m < l)%nat) : dot (X i) (wh l) = 0.
   Proof.
     apply wh_orth. exact (stage_T_mono X sep m.+1 l hl i (stage_supp_T X sep m i e)).
   Qed.
 
   (** The indices of [S_m⁺] among the data. *)
-  Definition stage_plus (m : nat) (i : Fin N) : Bool
+  Definition stage_plus `{lem : ExcludedMiddle} `{ua : Univalence} (m : nat) (i : Fin N) : Bool
     := fin_any _ (fun k => andb (s_plus (Y m) (wh m) k)
                              (if dec (idx m k = i) then true else false)).
 
-  Lemma plus_witness (m : nat) (i : Fin N) (e : stage_plus m i = true)
+  Lemma plus_witness `{lem : ExcludedMiddle} `{ua : Univalence}
+      (m : nat) (i : Fin N) (e : stage_plus m i = true)
     : {k : Fin (st_K X (stage m)) & ((idx m k = i) * (s_plus (Y m) (wh m) k = true))%type}.
   Proof.
     destruct (fin_any_witness _ _ e) as [k hk].
@@ -176,7 +183,8 @@ Section Margins.
   Qed.
 
   (** On [S_m⁺], [⟨xᵢ, ŵ_l⟩ = 1] for [l < m] and [⟨xᵢ, ŵ_m⟩ > 1]. *)
-  Theorem plus_margin (m : nat) (i : Fin N) (e : stage_plus m i = true)
+  Theorem plus_margin `{lem : ExcludedMiddle} `{ua : Univalence}
+      (m : nat) (i : Fin N) (e : stage_plus m i = true)
     : ((forall l, (l < m)%nat -> dot (X i) (wh l) = 1) * (1 < dot (X i) (wh m)))%type.
   Proof.
     destruct (plus_witness m i e) as [k [p s]]. split.
@@ -187,10 +195,11 @@ Section Margins.
   (** * 4. Eq. 87's partition *)
 
   (** [xᵢ] leaves at stage [m], through [S_m] ([true]) or [S_m⁺] ([false]). *)
-  Definition Leaves (m : nat) (i : Fin N) (b : Bool) : Type
+  Definition Leaves `{lem : ExcludedMiddle} `{ua : Univalence}
+      (m : nat) (i : Fin N) (b : Bool) : Type
     := if b then stage_supp X sep m i = true else stage_plus m i = true.
 
-  Lemma leaves_of (m : nat) (k : Fin (st_K X (stage m)))
+  Lemma leaves_of `{lem : ExcludedMiddle} `{ua : Univalence} (m : nat) (k : Fin (st_K X (stage m)))
     : ((s_bar (Y m) (wh m) (hw m) k = true)
        + {b : Bool & Leaves m (idx m k) b})%type.
   Proof.
@@ -209,7 +218,8 @@ Section Margins.
   Qed.
 
   (** Every point leaves at a stage before the stopping stage. *)
-  Theorem leave_exists (M : nat) (hM : st_K X (stage M) = 0%nat) (i : Fin N)
+  Theorem leave_exists `{lem : ExcludedMiddle} `{ua : Univalence}
+      (M : nat) (hM : st_K X (stage M) = 0%nat) (i : Fin N)
     : {m : nat & ((m < M)%nat * {b : Bool & Leaves m i b})%type}.
   Proof.
     assert (aux : forall n m, (m + n)%nat = M -> Alive m i
@@ -225,7 +235,8 @@ Section Margins.
   Qed.
 
   (** A point of stage [m] is a point of every earlier stage. *)
-  Lemma alive_down (m : nat) (i : Fin N) (a : Alive m i) (l : nat) (hl : (l <= m)%nat)
+  Lemma alive_down `{lem : ExcludedMiddle} `{ua : Univalence}
+      (m : nat) (i : Fin N) (a : Alive m i) (l : nat) (hl : (l <= m)%nat)
     : Alive l i.
   Proof.
     induction m as [| m IH].
@@ -235,7 +246,8 @@ Section Margins.
       + destruct (alive_step m i a) as [k [e _]]. exact (IH (k; e) (leq_pred' q)).
   Qed.
 
-  Lemma leaves_witness (m : nat) (i : Fin N) (b : Bool) (l : Leaves m i b)
+  Lemma leaves_witness `{lem : ExcludedMiddle} `{ua : Univalence}
+      (m : nat) (i : Fin N) (b : Bool) (l : Leaves m i b)
     : {k : Fin (st_K X (stage m)) & ((idx m k = i)
          * (if b then s_supp (Y m) (wh m) (hw m) k = true else s_plus (Y m) (wh m) k = true))%type}.
   Proof.
@@ -244,12 +256,14 @@ Section Margins.
     - destruct (plus_witness m i l) as [k [p s]]. exact (k; (p, s)).
   Qed.
 
-  Lemma s_eq_of_supp (m : nat) (k : Fin (st_K X (stage m)))
+  Lemma s_eq_of_supp `{lem : ExcludedMiddle} `{ua : Univalence}
+      (m : nat) (k : Fin (st_K X (stage m)))
     (s : s_supp (Y m) (wh m) (hw m) k = true) : s_eq (Y m) (wh m) k = true.
   Proof. exact (s_eq_of _ _ k (s_supp_eq _ _ _ k s)). Qed.
 
   (** A point leaving at stage [m] is not in [S̄_m]. *)
-  Lemma leaves_not_bar (m : nat) (k : Fin (st_K X (stage m))) (b : Bool)
+  Lemma leaves_not_bar `{lem : ExcludedMiddle} `{ua : Univalence}
+      (m : nat) (k : Fin (st_K X (stage m))) (b : Bool)
     (h : if b then s_supp (Y m) (wh m) (hw m) k = true else s_plus (Y m) (wh m) k = true)
     (c : s_bar (Y m) (wh m) (hw m) k = true) : Empty.
   Proof.
@@ -261,7 +275,8 @@ Section Margins.
   Qed.
 
   (** At one stage only, and one way only. *)
-  Theorem leave_unique (m m' : nat) (i : Fin N) (b b' : Bool)
+  Theorem leave_unique `{lem : ExcludedMiddle} `{ua : Univalence}
+      (m m' : nat) (i : Fin N) (b b' : Bool)
     (l : Leaves m i b) (l' : Leaves m' i b') : ((m = m') * (b = b'))%type.
   Proof.
     (* leaving at [m] and being a point of a later stage contradict *)
@@ -295,14 +310,13 @@ Section Examples.
     (X : Fin N -> fvec (R := R) d) (sep : IsSeparable X).
 
   (** Stage [0] lists every point, by the identity. *)
-  Example alive_zero_index (i : Fin N) : (alive_zero X sep i).1 = i := idpath.
+  Example alive_zero_index `{lem : ExcludedMiddle} `{ua : Univalence}
+      (i : Fin N) : (alive_zero X sep i).1 = i := idpath.
 
-  Example leaves_supp (m : nat) (i : Fin N)
+  Example leaves_supp `{lem : ExcludedMiddle} `{ua : Univalence} (m : nat) (i : Fin N)
     : Leaves X sep m i true = (stage_supp X sep m i = true) := idpath.
 
-  Example leaves_plus (m : nat) (i : Fin N)
+  Example leaves_plus `{lem : ExcludedMiddle} `{ua : Univalence} (m : nat) (i : Fin N)
     : Leaves X sep m i false = (stage_plus X sep m i = true) := idpath.
 
 End Examples.
-
-End Classical.

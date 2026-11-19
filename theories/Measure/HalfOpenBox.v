@@ -31,11 +31,6 @@ From Quince.Measure Require Import SigmaAlgebra Borel ProductSigma ExtendedReal 
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 #[local] Existing Instance measurable_prod.
@@ -47,10 +42,11 @@ Section Boxes.
 
   Context `{Funext}.
 
-  Definition vec_ico_box {n : nat} (a b : Fin n -> R) : (Fin n -> R) -> HProp
+  Definition vec_ico_box `{ua : Univalence} {n : nat} (a b : Fin n -> R) : (Fin n -> R) -> HProp
     := fun x => Build_HProp (forall i, (a i ≤ x i) * (x i < b i)).
 
-  Lemma vec_ico_box_sub {n : nat} (a b : Fin n -> R) : subset (vec_ico_box a b) (vec_box a b).
+  Lemma vec_ico_box_sub `{ua : Univalence}
+      {n : nat} (a b : Fin n -> R) : subset (vec_ico_box a b) (vec_box a b).
   Proof. intros x h i. exact (fst (h i), Rlt_le_incl _ _ (snd (h i))). Qed.
 
 End Boxes.
@@ -59,7 +55,7 @@ Section HalfOpenBox.
 
   Context `{HasTrChoice 0 nat}.
 
-  Lemma vec_ico_box_snoc (n : nat) (a b : Fin n.+1 -> R)
+  Lemma vec_ico_box_snoc `{ua : Univalence} (n : nat) (a b : Fin n.+1 -> R)
     : preimage vec_snoc (vec_ico_box a b)
       = rect (vec_ico_box (vec_init a) (vec_init b)) (ico (a (inr tt)) (b (inr tt))).
   Proof.
@@ -68,7 +64,8 @@ Section HalfOpenBox.
     - intros [y t] [h k] [i | []]; [exact (h i) | exact k].
   Qed.
 
-  Theorem measurable_vec_ico_box (n : nat) (a b : Fin n -> R)
+  Theorem measurable_vec_ico_box `{lem : ExcludedMiddle} `{ua : Univalence}
+      (n : nat) (a b : Fin n -> R)
     : is_measurable (vec_ico_box a b).
   Proof.
     exact (measurable_fin_meet n (fun i x => ico (a i) (b i) (x i))
@@ -78,7 +75,8 @@ Section HalfOpenBox.
   (** * 2. Their measure *)
 
   (** A half-open box has the product of its side lengths. *)
-  Theorem lebesgue_vec_ico_box (n : nat) (a b : Fin n -> R) (hab : forall i, a i ≤ b i)
+  Theorem lebesgue_vec_ico_box `{lem : ExcludedMiddle} `{ua : Univalence}
+      (n : nat) (a b : Fin n -> R) (hab : forall i, a i ≤ b i)
     : lebesgue_vec n (vec_ico_box a b) = of_real (prod_fin n (fun i => b i - a i)).
   Proof.
     induction n as [| n IH].
@@ -96,7 +94,8 @@ Section HalfOpenBox.
   Qed.
 
   (** A half-open box and its closure have the same measure. *)
-  Corollary lebesgue_vec_ico_box_closure (n : nat) (a b : Fin n -> R) (hab : forall i, a i ≤ b i)
+  Corollary lebesgue_vec_ico_box_closure `{lem : ExcludedMiddle} `{ua : Univalence}
+      (n : nat) (a b : Fin n -> R) (hab : forall i, a i ≤ b i)
     : lebesgue_vec n (vec_ico_box a b) = lebesgue_vec n (vec_box a b).
   Proof. rewrite (lebesgue_vec_ico_box n a b hab), (lebesgue_vec_box n a b hab). reflexivity. Qed.
 
@@ -104,7 +103,5 @@ End HalfOpenBox.
 
 (** * 3. Examples *)
 
-Example vec_ico_box_at `{Funext} {n : nat} (a b x : Fin n -> R)
+Example vec_ico_box_at `{ua : Univalence} `{Funext} {n : nat} (a b x : Fin n -> R)
   : vec_ico_box a b x = Build_HProp (forall i, (a i ≤ x i) * (x i < b i)) := idpath.
-
-End Classical.

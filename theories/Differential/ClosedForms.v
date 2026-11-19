@@ -35,11 +35,6 @@ From Quince.Differential Require Import CkOn SmoothOn SmoothLocal Forms ExtDeriv
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Closed and exact forms *)
 
 Section Definitions.
@@ -48,18 +43,20 @@ Section Definitions.
 
   Definition form_sub {k : nat} (a b : form n k) : form n k := fun x v => a x v - b x v.
 
-  Definition IsSmoothFormOn {k : nat} (w : form n k) : Type
+  Definition IsSmoothFormOn `{lem : ExcludedMiddle} `{ua : Univalence}
+      {k : nat} (w : form n k) : Type
     := prod (IsFormOn U w) (forall v, IsSmoothOn U (fun y => w y v)).
 
   (** [D] is a family of first partials of [w] on [U]. *)
-  Definition IsFormDerivOn {k : nat} (w : form n k) (D : Fin n -> form n k) : Type
+  Definition IsFormDerivOn `{lem : ExcludedMiddle} `{ua : Univalence}
+      {k : nat} (w : form n k) (D : Fin n -> form n k) : Type
     := forall y, U y -> forall v j, rpartial (fun z => w z v) y j (D j y v).
 
-  Definition IsClosedOn {k : nat} (w : form n k) : Type
+  Definition IsClosedOn `{lem : ExcludedMiddle} `{ua : Univalence} {k : nat} (w : form n k) : Type
     := forall D, IsFormDerivOn w D -> forall x, U x -> ext_deriv D x = fun _ => 0.
 
   (** Forms of degree [-1] are [0], as in Sjamaar. *)
-  Definition IsExactOn {k : nat} : form n k -> Type
+  Definition IsExactOn `{lem : ExcludedMiddle} `{ua : Univalence} {k : nat} : form n k -> Type
     := match k return form n k -> Type with
        | O => fun w => forall x, U x -> w x = fun _ => 0
        | S k' => fun w => merely {eta : form n k' & prod (IsSmoothFormOn eta)
@@ -70,10 +67,12 @@ Section Definitions.
     : form_sub a b x v = a x v - b x v
     := idpath.
 
-  Global Instance ishprop_isclosedon {k : nat} (w : form n k) : IsHProp (IsClosedOn w).
+  Global Instance ishprop_isclosedon `{lem : ExcludedMiddle} `{ua : Univalence}
+      {k : nat} (w : form n k) : IsHProp (IsClosedOn w).
   Proof. unfold IsClosedOn. exact _. Qed.
 
-  Global Instance ishprop_isexacton {k : nat} (w : form n k) : IsHProp (IsExactOn w).
+  Global Instance ishprop_isexacton `{lem : ExcludedMiddle} `{ua : Univalence}
+      {k : nat} (w : form n k) : IsHProp (IsExactOn w).
   Proof. destruct k; cbn; exact _. Qed.
 
 End Definitions.
@@ -84,7 +83,8 @@ Section Deriv.
 
   Context `{Funext} {n : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U).
 
-  Lemma isformderivon_partials {k : nat} (K : nat) (w : form n k) (P : list (Fin n) -> form n k)
+  Lemma isformderivon_partials `{lem : ExcludedMiddle} `{ua : Univalence}
+      {k : nat} (K : nat) (w : form n k) (P : list (Fin n) -> form n k)
     (hP : IsFormPartialsOn U K.+1 w P) : IsFormDerivOn U w (fun j => P [j]).
   Proof.
     intros y uy v j.
@@ -93,7 +93,8 @@ Section Deriv.
   Qed.
 
   (** Forms equal on [U] have one [d] on [U], through any first partials. *)
-  Lemma ext_deriv_unique {k : nat} (a b : form n k) (e : forall z v, U z -> a z v = b z v)
+  Lemma ext_deriv_unique `{lem : ExcludedMiddle} `{ua : Univalence}
+      {k : nat} (a b : form n k) (e : forall z v, U z -> a z v = b z v)
     (Da Db : Fin n -> form n k) (ha : IsFormDerivOn U a Da) (hb : IsFormDerivOn U b Db)
     (y : fvec (R := R) n) (uy : U y)
     : ext_deriv Da y = ext_deriv Db y.
@@ -102,11 +103,13 @@ Section Deriv.
     exact (rpartial_unique_on U oU _ _ y uy j _ _ (fun z uz => e z v uz) (ha y uy v j) (hb y uy v j)).
   Qed.
 
-  Lemma isformderivon_zero {k : nat} : IsFormDerivOn (k := k) U (fun _ _ => 0) (fun _ _ _ => 0).
+  Lemma isformderivon_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+      {k : nat} : IsFormDerivOn (k := k) U (fun _ _ => 0) (fun _ _ _ => 0).
   Proof. intros y _ v j. exact (derivable_pt_lim_const 0 0). Qed.
 
   (** A form zero on [U] has [d = 0] on [U]. *)
-  Lemma ext_deriv_vanish {k : nat} (w : form n k) (e : forall z v, U z -> w z v = 0)
+  Lemma ext_deriv_vanish `{lem : ExcludedMiddle} `{ua : Univalence}
+      {k : nat} (w : form n k) (e : forall z v, U z -> w z v = 0)
     (D : Fin n -> form n k) (hD : IsFormDerivOn U w D) (y : fvec (R := R) n) (uy : U y)
     : ext_deriv D y = fun _ => 0.
   Proof.
@@ -114,17 +117,20 @@ Section Deriv.
     apply path_forall; intro v. exact (ext_deriv_const_zero y v).
   Qed.
 
-  Lemma isformon_form_zero {k : nat} : IsFormOn (n := n) (k := k) U (fun _ _ => 0).
+  Lemma isformon_form_zero `{ua : Univalence}
+      {k : nat} : IsFormOn (n := n) (k := k) U (fun _ _ => 0).
   Proof.
     intros _ _. split.
     - constructor; intros; cbn beta; [cring_paths | change (0 = r * 0 :> R); cring_paths].
     - intros v a b q e. reflexivity.
   Qed.
 
-  Lemma issmoothformon_zero {k : nat} : IsSmoothFormOn (n := n) (k := k) U (fun _ _ => 0).
+  Lemma issmoothformon_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+      {k : nat} : IsSmoothFormOn (n := n) (k := k) U (fun _ _ => 0).
   Proof. exact (isformon_form_zero, fun v => issmoothon_const U oU 0). Qed.
 
-  Lemma isformon_form_sub {k : nat} (a b : form n k) (ha : IsFormOn U a) (hb : IsFormOn U b)
+  Lemma isformon_form_sub `{ua : Univalence}
+      {k : nat} (a b : form n k) (ha : IsFormOn U a) (hb : IsFormOn U b)
     : IsFormOn U (form_sub a b).
   Proof.
     intros y uy. destruct (ha y uy) as [ma aa], (hb y uy) as [mb ab]. split.
@@ -142,7 +148,8 @@ Section Deriv.
       rewrite (alternating_eq (a y) v s t q e), (alternating_eq (b y) v s t q e). cring_paths.
   Qed.
 
-  Lemma issmoothon_sub (f g : fvec (R := R) n -> R) (hf : IsSmoothOn U f) (hg : IsSmoothOn U g)
+  Lemma issmoothon_sub `{lem : ExcludedMiddle} `{ua : Univalence}
+      (f g : fvec (R := R) n -> R) (hf : IsSmoothOn U f) (hg : IsSmoothOn U g)
     : IsSmoothOn U (fun y => f y - g y).
   Proof.
     refine (issmoothon_ext U (fun y => f y + (- (1)) * g y) _ (fun y _ => _)
@@ -151,21 +158,24 @@ Section Deriv.
     cring_paths.
   Qed.
 
-  Lemma issmoothformon_sub {k : nat} (a b : form n k) (ha : IsSmoothFormOn U a)
+  Lemma issmoothformon_sub `{lem : ExcludedMiddle} `{ua : Univalence}
+      {k : nat} (a b : form n k) (ha : IsSmoothFormOn U a)
     (hb : IsSmoothFormOn U b) : IsSmoothFormOn U (form_sub a b).
   Proof.
     exact (isformon_form_sub a b (fst ha) (fst hb),
            fun v => issmoothon_sub _ _ (snd ha v) (snd hb v)).
   Qed.
 
-  Lemma isformderivon_form_family {k : nat} (w : form n k) (hw : IsSmoothFormOn U w)
+  Lemma isformderivon_form_family `{lem : ExcludedMiddle} `{ua : Univalence}
+      {k : nat} (w : form n k) (hw : IsSmoothFormOn U w)
     : IsFormDerivOn U w (fun j => form_family U oU w (snd hw) [j]).
   Proof. exact (isformderivon_partials 0 w _ (isformpartialson_form_family U oU w (snd hw) 1)). Qed.
 
   (** * 3. Exact forms *)
 
   (** Exact forms are closed: [d ∘ d = 0]. *)
-  Theorem exact_closed {k : nat} (w : form n k) (he : IsExactOn U w) : IsClosedOn U w.
+  Theorem exact_closed `{lem : ExcludedMiddle} `{ua : Univalence}
+      {k : nat} (w : form n k) (he : IsExactOn U w) : IsClosedOn U w.
   Proof.
     destruct k as [|k]; intros D hD x ux.
     - refine (ext_deriv_vanish w (fun z v uz => ap10 (he z uz) v) D hD x ux).
@@ -179,7 +189,8 @@ Section Deriv.
       exact (ext_deriv_ext_deriv U oU eta P (hP 2%nat) x ux).
   Qed.
 
-  Lemma isexacton_ext {k : nat} (a b : form n k) (e : forall y v, U y -> a y v = b y v)
+  Lemma isexacton_ext `{lem : ExcludedMiddle} `{ua : Univalence}
+      {k : nat} (a b : form n k) (e : forall y v, U y -> a y v = b y v)
     (ha : IsExactOn U a) : IsExactOn U b.
   Proof.
     destruct k as [|k].
@@ -189,7 +200,8 @@ Section Deriv.
       apply path_forall; intro v. exact (e x v ux).
   Qed.
 
-  Lemma isexacton_zero {k : nat} : IsExactOn (n := n) (k := k) U (fun _ _ => 0).
+  Lemma isexacton_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+      {k : nat} : IsExactOn (n := n) (k := k) U (fun _ _ => 0).
   Proof.
     destruct k as [|k].
     - intros x _. reflexivity.
@@ -198,7 +210,8 @@ Section Deriv.
   Qed.
 
   (** The difference of two exact forms is exact. *)
-  Lemma isexacton_sub {k : nat} (a b : form n k) (ha : IsExactOn U a) (hb : IsExactOn U b)
+  Lemma isexacton_sub `{lem : ExcludedMiddle} `{ua : Univalence}
+      {k : nat} (a b : form n k) (ha : IsExactOn U a) (hb : IsExactOn U b)
     : IsExactOn U (form_sub a b).
   Proof.
     destruct k as [|k].
@@ -221,5 +234,3 @@ Section Deriv.
   Qed.
 
 End Deriv.
-
-End Classical.

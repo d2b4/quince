@@ -33,11 +33,6 @@ From Quince.Measure Require Import MeasurableMap Borel MeasurableExtended Integr
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 #[local] Existing Instance measurable_ennreal.
@@ -49,15 +44,18 @@ Section TranslateExtended.
 
   (** * 1. Functions into [[-∞, ∞]] *)
 
-  Lemma lintegral_epos_translate (t : R) (f : R -> ereal) `{!IsMeasurableMap f}
+  Lemma lintegral_epos_translate `{lem : ExcludedMiddle} `{ua : Univalence}
+      (t : R) (f : R -> ereal) `{!IsMeasurableMap f}
     : lintegral lebesgue (fun x => epos (f (x - t))) = lintegral lebesgue (fun x => epos (f x)).
   Proof. exact (lintegral_translate t (fun x => epos (f x))). Qed.
 
-  Lemma lintegral_eneg_translate (t : R) (f : R -> ereal) `{!IsMeasurableMap f}
+  Lemma lintegral_eneg_translate `{lem : ExcludedMiddle} `{ua : Univalence}
+      (t : R) (f : R -> ereal) `{!IsMeasurableMap f}
     : lintegral lebesgue (fun x => eneg (f (x - t))) = lintegral lebesgue (fun x => eneg (f x)).
   Proof. exact (lintegral_translate t (fun x => eneg (f x))). Qed.
 
-  Lemma has_eintegral_translate (t : R) (f : R -> ereal) `{!IsMeasurableMap f}
+  Lemma has_eintegral_translate `{lem : ExcludedMiddle} `{ua : Univalence}
+      (t : R) (f : R -> ereal) `{!IsMeasurableMap f}
     (h : has_eintegral lebesgue f)
     : has_eintegral lebesgue (fun x => f (x - t)).
   Proof.
@@ -65,7 +63,8 @@ Section TranslateExtended.
     rewrite (lintegral_epos_translate t f), (lintegral_eneg_translate t f). exact h.
   Qed.
 
-  Theorem eintegral_translate (t : R) (f : R -> ereal) `{!IsMeasurableMap f}
+  Theorem eintegral_translate `{lem : ExcludedMiddle} `{ua : Univalence}
+      (t : R) (f : R -> ereal) `{!IsMeasurableMap f}
     : eintegral lebesgue (fun x => f (x - t)) = eintegral lebesgue f.
   Proof.
     unfold eintegral.
@@ -74,7 +73,8 @@ Section TranslateExtended.
 
   (** Axler's Exercise 3A.15(a) as stated: when [∫ f] is defined, so is
       [∫ f(· - t)], and they are equal. *)
-  Theorem integral_translate_extended (t : R) (f : R -> ereal) `{!IsMeasurableMap f}
+  Theorem integral_translate_extended `{lem : ExcludedMiddle} `{ua : Univalence}
+      (t : R) (f : R -> ereal) `{!IsMeasurableMap f}
     (h : has_eintegral lebesgue f)
     : { _ : has_eintegral lebesgue (fun x => f (x - t))
       & eintegral lebesgue (fun x => f (x - t)) = eintegral lebesgue f }.
@@ -85,9 +85,7 @@ End TranslateExtended.
 (** * 2. Examples *)
 
 (** At [t = 0]. *)
-Example eintegral_translate_zero `{HasTrChoice 0 nat}
+Example eintegral_translate_zero `{lem : ExcludedMiddle} `{ua : Univalence} `{HasTrChoice 0 nat}
   (f : R -> ereal) `{!IsMeasurableMap f}
   : eintegral lebesgue (fun x => f (x - 0)) = eintegral lebesgue f
   := eintegral_translate 0 f.
-
-End Classical.

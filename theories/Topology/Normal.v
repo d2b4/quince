@@ -39,11 +39,6 @@ From Quince.Topology Require Import Space Compact Metric RealMetric RealContinuo
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Normal spaces and separating opens *)
 
 Class IsNormal (X : Type) `{Open X} :=
@@ -67,7 +62,7 @@ Section Separates.
   Context {X : Type} `{IsTopology X}.
 
   (** What is separated from [Q] lies in [Q]. *)
-  Lemma separates_subset (W P Q : X -> HProp) (s : separates W P Q)
+  Lemma separates_subset `{lem : ExcludedMiddle} (W P Q : X -> HProp) (s : separates W P Q)
     : subset P Q.
   Proof.
     intros x p. destruct (LEM (Q x) _) as [q | nq]; [exact q |].
@@ -75,7 +70,7 @@ Section Separates.
   Qed.
 
   (** The empty open separates anything from the whole space. *)
-  Lemma separates_top (P Q : X -> HProp) (hQ : forall x, Q x)
+  Lemma separates_top `{ua : Univalence} (P Q : X -> HProp) (hQ : forall x, Q x)
     : separates ⊥ P Q.
   Proof.
     refine ((open_bot, fun _ _ e => e), fun x n => n (hQ x)).
@@ -94,7 +89,8 @@ Section Separates.
 
   (** Badzioch's Lemma 10.3, applied to the closed complement of [W], which lies between
       [P] and [Q]: an open [M] around it whose closure lies in [Q]. *)
-  Lemma normal_interpolate (W P Q : X -> HProp) (oQ : is_open Q) (s : separates W P Q)
+  Lemma normal_interpolate `{lem : ExcludedMiddle}
+      (W P Q : X -> HProp) (oQ : is_open Q) (s : separates W P Q)
     : merely {M : X -> HProp & {W' : X -> HProp & is_open M * separates W P M
                                                   * separates W' M Q}}%type.
   Proof.
@@ -109,7 +105,8 @@ Section Separates.
 
   (** Disjoint closed [A] and [B]: an open [U] around [A] separated from the complement of
       [B]. *)
-  Lemma normal_start `{Funext} (A B : X -> HProp) (cA : closed A) (cB : closed B)
+  Lemma normal_start `{lem : ExcludedMiddle}
+      `{Funext} (A B : X -> HProp) (cA : closed A) (cB : closed B)
     (disj : forall x, A x -> B x -> Empty)
     : merely {U : X -> HProp & {V : X -> HProp & is_open U * subset A U
                                                  * separates V U (complement B)}}%type.
@@ -130,7 +127,8 @@ End Separates.
 
 (** Badzioch's 9.14: the metric Urysohn function of the two complements is below [1/2] on
     one and above it on the other. *)
-Global Instance isnormal_metric `{Funext} {X : Type} (d : X -> X -> R)
+Global Instance isnormal_metric `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{Funext} {X : Type} (d : X -> X -> R)
   `{!IsMetric d}
   : @IsNormal X (open_metric d).
 Proof.
@@ -156,6 +154,5 @@ Proof.
 Qed.
 
 (** The real line is normal. *)
-Example isnormal_R `{Funext} : @IsNormal R open_R := isnormal_metric Rdist.
-
-End Classical.
+Example isnormal_R `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{Funext} : @IsNormal R open_R := isnormal_metric Rdist.

@@ -22,14 +22,10 @@ From Quince.Reals Require Import Axioms Derived Order Inequalities Archimedean P
 From Quince.Analysis Require Import Exp.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Powers of the exponential *)
 
-Lemma exp_nat_mult (n : nat) (x : R) : exp (INR n * x) = pow (exp x) n.
+Lemma exp_nat_mult `{lem : ExcludedMiddle} `{ua : Univalence}
+    (n : nat) (x : R) : exp (INR n * x) = pow (exp x) n.
 Proof.
   induction n as [| n IH].
   - rewrite pow_0. refine (ap exp _ @ exp_0). change (0 * x = 0 :> R). cring_paths.
@@ -37,7 +33,8 @@ Proof.
     change ((1 + INR n) * x = x + INR n * x). cring_paths.
 Qed.
 
-Lemma exp_ge_pow (y : R) (k : nat) (hy : 0 ≤ y) : pow (y / INR (S k)) (S k) ≤ exp y.
+Lemma exp_ge_pow `{lem : ExcludedMiddle} `{ua : Univalence}
+    (y : R) (k : nat) (hy : 0 ≤ y) : pow (y / INR (S k)) (S k) ≤ exp y.
 Proof.
   pose proof (INR_S_pos k) as p.
   pose proof (Rmult_le_pos _ _ hy (Rlt_le_incl _ _ (Rinv_pos _ p))) as q0.
@@ -54,14 +51,16 @@ Section Decay.
 
   Context (lam : R) (hl : 0 < lam) (k : nat).
 
-  Definition decay_rate : R := pow (lam / INR (S k)) (S k).
+  Definition decay_rate `{lem : ExcludedMiddle} `{ua : Univalence}
+      : R := pow (lam / INR (S k)) (S k).
 
-  Example decay_rate_unfold : decay_rate = pow (lam / INR (S k)) (S k) := idpath.
+  Example decay_rate_unfold `{lem : ExcludedMiddle} `{ua : Univalence}
+      : decay_rate = pow (lam / INR (S k)) (S k) := idpath.
 
-  Lemma decay_rate_pos : 0 < decay_rate.
+  Lemma decay_rate_pos `{lem : ExcludedMiddle} `{ua : Univalence} : 0 < decay_rate.
   Proof. exact (pow_lt _ _ (Rdiv_pos _ _ hl (INR_S_pos k))). Qed.
 
-  Lemma poly_exp_bound (x : R) (hx : 0 < x)
+  Lemma poly_exp_bound `{lem : ExcludedMiddle} `{ua : Univalence} (x : R) (hx : 0 < x)
     : pow x k * exp (- (lam * x)) ≤ / (decay_rate * x).
   Proof.
     pose proof (INR_S_pos k) as p. pose proof decay_rate_pos as dp.
@@ -79,7 +78,7 @@ Section Decay.
     cfield_paths; repeat split; apply Rlt_neq; assumption.
   Qed.
 
-  Theorem poly_exp_decay (eps : R) (he : 0 < eps)
+  Theorem poly_exp_decay `{lem : ExcludedMiddle} `{ua : Univalence} (eps : R) (he : 0 < eps)
     : {B : R & prod (0 < B) (forall x, B ≤ x -> pow x k * exp (- (lam * x)) < eps)}.
   Proof.
     pose proof decay_rate_pos as dp. pose proof (Rmult_lt_0_compat _ _ dp he) as de.
@@ -95,7 +94,8 @@ Section Decay.
     pose proof Rlt_0_1 as one. cfield_paths; repeat split; apply Rlt_neq; assumption.
   Qed.
 
-  Corollary poly_plus_exp_decay (c : R) (hc : 0 ≤ c) (eps : R) (he : 0 < eps)
+  Corollary poly_plus_exp_decay `{lem : ExcludedMiddle} `{ua : Univalence}
+      (c : R) (hc : 0 ≤ c) (eps : R) (he : 0 < eps)
     : {B : R & prod (0 < B) (forall x, B ≤ x -> (pow x k + c) * exp (- (lam * x)) < eps)}.
   Proof.
     pose proof (Rle_lt_trans _ _ _ hc (Rlt_plus_pos c 1 Rlt_0_1)) as c0.
@@ -113,5 +113,3 @@ Section Decay.
   Qed.
 
 End Decay.
-
-End Classical.

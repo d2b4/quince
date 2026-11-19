@@ -31,11 +31,6 @@ From Quince.Differential Require Import VecInsert VecPrepend HalfSpace HalfInter
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 
 Section HalfNull.
@@ -46,14 +41,17 @@ Section HalfNull.
 
   (** * 1. The hyperplane is null *)
 
-  Definition hyperplane : vec -> HProp := fun x => closed_interval 0 0 (x fin_zero).
+  Definition hyperplane `{ua : Univalence}
+      : vec -> HProp := fun x => closed_interval 0 0 (x fin_zero).
 
-  Example hyperplane_at (x : vec) : hyperplane x = closed_interval 0 0 (x fin_zero) := idpath.
+  Example hyperplane_at `{ua : Univalence}
+      (x : vec) : hyperplane x = closed_interval 0 0 (x fin_zero) := idpath.
 
   Local Definition low (m : nat) : Fin n.+1 -> R := fprepend 0 (fun _ => - INR m).
   Local Definition high (m : nat) : Fin n.+1 -> R := fprepend 0 (fun _ => INR m).
 
-  Local Lemma low_high (m : nat) (i : Fin n.+1) : low m i ≤ high m i.
+  Local Lemma low_high `{lem : ExcludedMiddle} `{ua : Univalence}
+      (m : nat) (i : Fin n.+1) : low m i ≤ high m i.
   Proof.
     pose proof (INR_nonneg m) as h. revert i.
     refine (fskip_cases n fin_zero _ _ _).
@@ -61,7 +59,8 @@ Section HalfNull.
     - intro q. unfold low, high. rewrite !fprepend_skip. linarith.
   Qed.
 
-  Local Lemma box_null (m : nat) : lebesgue_vec n.+1 (vec_box (low m) (high m)) = 0.
+  Local Lemma box_null `{lem : ExcludedMiddle} `{ua : Univalence}
+      (m : nat) : lebesgue_vec n.+1 (vec_box (low m) (high m)) = 0.
   Proof.
     rewrite (lebesgue_vec_box n.+1 _ _ (low_high m)).
     rewrite (prod_fin_zero n.+1 _ fin_zero).
@@ -69,7 +68,8 @@ Section HalfNull.
     - unfold low, high. rewrite !fprepend_zero. cring_paths.
   Qed.
 
-  Local Lemma hyperplane_in_box (x : vec) (hx : hyperplane x)
+  Local Lemma hyperplane_in_box `{lem : ExcludedMiddle} `{ua : Univalence}
+      (x : vec) (hx : hyperplane x)
     : merely {m : nat & vec_box (low m) (high m) x}.
   Proof.
     pose (c := 1 + dot x x).
@@ -87,12 +87,14 @@ Section HalfNull.
       split; linarith.
   Qed.
 
-  Theorem measurable_hyperplane : is_measurable hyperplane.
+  Theorem measurable_hyperplane `{lem : ExcludedMiddle} `{ua : Univalence}
+      : is_measurable hyperplane.
   Proof.
     exact (measurable_vec_coord n.+1 fin_zero _ (borel_closed_interval 0 0)).
   Qed.
 
-  Theorem hyperplane_null : lebesgue_vec n.+1 hyperplane = 0.
+  Theorem hyperplane_null `{lem : ExcludedMiddle} `{ua : Univalence}
+      : lebesgue_vec n.+1 hyperplane = 0.
   Proof.
     set (U := fun m x => vec_box (low m) (high m) x).
     assert (mU : forall m, is_measurable (U m)) by exact (fun m => measurable_vec_box n.+1 _ _).
@@ -108,7 +110,8 @@ Section HalfNull.
 
   (** * 2. An integral over a half-open set *)
 
-  Theorem integral_half_interior (A : vec -> HProp) (hA : forall x, A x -> halfspace n x)
+  Theorem integral_half_interior `{lem : ExcludedMiddle} `{ua : Univalence}
+      (A : vec -> HProp) (hA : forall x, A x -> halfspace n x)
     (g : vec -> R)
     : integral (lebesgue_vec n.+1) (fun x => rind A x * g x)
       = integral (lebesgue_vec n.+1) (fun x => rind (half_interior A) x * g x).
@@ -126,5 +129,3 @@ Section HalfNull.
   Qed.
 
 End HalfNull.
-
-End Classical.

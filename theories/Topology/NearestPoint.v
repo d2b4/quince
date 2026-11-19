@@ -36,11 +36,6 @@ From Quince.Topology Require Import Metric InnerNorm Parallelogram.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Nearest points are unique *)
 
 Section Nearest.
@@ -48,16 +43,18 @@ Section Nearest.
   Context `{Funext} {V : Type} `{Plus V, Zero V, Neg V, Scalar R V} (ip : V -> V -> R)
     `{!IsInnerProduct V ip}.
 
-  Definition IsNearest (C : V -> HProp) (x y : V) : Type
+  Definition IsNearest `{lem : ExcludedMiddle} `{ua : Univalence} (C : V -> HProp) (x y : V) : Type
     := prod (C y) (forall z : V, C z -> inner_dist ip x y ≤ inner_dist ip x z).
 
-  Example nearest_self (C : V -> HProp) (x : V) (cx : C x) : IsNearest C x x.
+  Example nearest_self `{lem : ExcludedMiddle} `{ua : Univalence}
+      (C : V -> HProp) (x : V) (cx : C x) : IsNearest C x x.
   Proof.
     refine (cx, fun z _ => _). rewrite (dist_self (d := inner_dist ip) x).
     exact (dist_nonneg (inner_dist ip) x z).
   Qed.
 
-  Lemma nearest_unique (C : V -> HProp) (cC : IsConvex R C) (x y y' : V)
+  Lemma nearest_unique `{lem : ExcludedMiddle} `{ua : Univalence}
+      (C : V -> HProp) (cC : IsConvex R C) (x y y' : V)
     (h : IsNearest C x y) (h' : IsNearest C x y')
     : y = y'.
   Proof.
@@ -79,7 +76,8 @@ Section Nearest.
     clear - lem ua ma mb hm. linarith.
   Qed.
 
-  Global Instance ishprop_nearest (C : V -> HProp) (cC : IsConvex R C) (x : V)
+  Global Instance ishprop_nearest `{lem : ExcludedMiddle} `{ua : Univalence}
+      (C : V -> HProp) (cC : IsConvex R C) (x : V)
     : IsHProp {y : V & IsNearest C x y}.
   Proof.
     apply hprop_allpath. intros [y h] [y' h'].
@@ -87,7 +85,8 @@ Section Nearest.
   Defined. (* data: an instance whose fields are computed with *)
 
   (** * 2. The angle at a nearest point *)
-  Lemma nearest_of_inner (C : V -> HProp) (x y : V) (cy : C y)
+  Lemma nearest_of_inner `{lem : ExcludedMiddle} `{ua : Univalence}
+      (C : V -> HProp) (x y : V) (cy : C y)
     (h : forall z, C z -> ip (x - y) (z - y) ≤ 0)
     : IsNearest C x y.
   Proof.
@@ -104,7 +103,7 @@ Section Nearest.
 
   (** A number below [t q] for every [t] in [(0, 1]], with [0 ≤ q], is
       at most [0]. *)
-  Lemma le_zero_of_le_mult_unit (a q : R) (hq : 0 ≤ q)
+  Lemma le_zero_of_le_mult_unit `{lem : ExcludedMiddle} `{ua : Univalence} (a q : R) (hq : 0 ≤ q)
     (h : forall t, 0 < t -> t ≤ 1 -> a ≤ t * q)
     : a ≤ 0.
   Proof.
@@ -123,7 +122,7 @@ Section Nearest.
   Qed.
 
   (** The square distance from [x] to a point of the segment from [y] to [z]. *)
-  Lemma inner_segment_expand (x y z : V) (t : R)
+  Lemma inner_segment_expand `{lem : ExcludedMiddle} `{ua : Univalence} (x y z : V) (t : R)
     : ip (x - (scalar t z + scalar (1 - t) y)) (x - (scalar t z + scalar (1 - t) y))
       = ip (x - y) (x - y) - t * (2 * ip (x - y) (z - y)) + t * (t * ip (z - y) (z - y)).
   Proof.
@@ -133,7 +132,8 @@ Section Nearest.
 
   (** The variational inequality at each [t] in [(0, 1]]: [y] is no
       farther from [x] than [t z + (1 - t) y]. *)
-  Lemma nearest_variational (C : V -> HProp) (cC : IsConvex R C) (x y : V)
+  Lemma nearest_variational `{lem : ExcludedMiddle} `{ua : Univalence}
+      (C : V -> HProp) (cC : IsConvex R C) (x y : V)
     (h : IsNearest C x y) (z : V) (cz : C z) (t : R) (ht : 0 < t) (ht1 : t ≤ 1)
     : 2 * ip (x - y) (z - y) ≤ t * ip (z - y) (z - y).
   Proof.
@@ -148,7 +148,8 @@ Section Nearest.
     clear - lem ua hs. linarith.
   Qed.
 
-  Lemma inner_of_nearest (C : V -> HProp) (cC : IsConvex R C) (x y : V) (h : IsNearest C x y)
+  Lemma inner_of_nearest `{lem : ExcludedMiddle} `{ua : Univalence}
+      (C : V -> HProp) (cC : IsConvex R C) (x y : V) (h : IsNearest C x y)
     (z : V) (cz : C z)
     : ip (x - y) (z - y) ≤ 0.
   Proof.
@@ -158,5 +159,3 @@ Section Nearest.
   Qed.
 
 End Nearest.
-
-End Classical.

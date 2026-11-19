@@ -46,17 +46,12 @@ From Quince.Statistics Require Import BetaLaw Posterior.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 
 (** * 1. The binomial mass in closed form *)
 
-Lemma binp_closed_gen (p : R) (n : nat)
+Lemma binp_closed_gen `{ua : Univalence} (p : R) (n : nat)
   : forall k m, (k + m = n)%nat
     -> binp p n k = INR (nat_choose n k) * pow p k * pow (1 - p) m.
 Proof.
@@ -84,19 +79,21 @@ Proof.
 Qed.
 
 (** [k] successes and [m] failures in [k + m] trials. *)
-Theorem binp_closed (p : R) (k m : nat)
+Theorem binp_closed `{ua : Univalence} (p : R) (k m : nat)
   : binp p (k + m) k = INR (nat_choose (k + m) k) * pow p k * pow (1 - p) m.
 Proof. exact (binp_closed_gen p (k + m) k m idpath). Qed.
 
-Lemma choose_pos (k m : nat) : 0 < INR (nat_choose (k + m) k).
+Lemma choose_pos `{ua : Univalence} (k m : nat) : 0 < INR (nat_choose (k + m) k).
 Proof. exact (INR_pos _ (nat_choose_add_pos k m)). Qed.
 
 (** * 2. The beta kernel times the likelihood *)
 
-Lemma pos_plus_INR (a : R) (ha : 0 < a) (k : nat) : 0 < a + INR k.
+Lemma pos_plus_INR `{lem : ExcludedMiddle} `{ua : Univalence}
+    (a : R) (ha : 0 < a) (k : nat) : 0 < a + INR k.
 Proof. pose proof (INR_nonneg k). linarith. Qed.
 
-Lemma beta_integrand_binomial (a b th : R) (k m : nat) (h0 : 0 < th) (h1 : th < 1)
+Lemma beta_integrand_binomial `{lem : ExcludedMiddle} `{ua : Univalence}
+    (a b th : R) (k m : nat) (h0 : 0 < th) (h1 : th < 1)
   : beta_integrand a b th * (pow th k * pow (1 - th) m)
     = beta_integrand (a + INR k) (b + INR m) th.
 Proof.
@@ -113,12 +110,14 @@ Section BetaBinomial.
   (** * 3. Joint, marginal and posterior *)
 
   (** The beta-binomial mass [C(k + m, k) B(a + k, b + m) / B(a, b)]. *)
-  Definition beta_binomial_mass (a b : R) (ha : 0 < a) (hb : 0 < b) (k m : nat) : R
+  Definition beta_binomial_mass `{lem : ExcludedMiddle} `{ua : Univalence}
+      (a b : R) (ha : 0 < a) (hb : 0 < b) (k m : nat) : R
     := INR (nat_choose (k + m) k)
        * beta (a + INR k) (b + INR m) (pos_plus_INR a ha k) (pos_plus_INR b hb m)
        / beta a b ha hb.
 
-  Example beta_binomial_mass_at (a b : R) (ha : 0 < a) (hb : 0 < b) (k m : nat)
+  Example beta_binomial_mass_at `{lem : ExcludedMiddle} `{ua : Univalence}
+      (a b : R) (ha : 0 < a) (hb : 0 < b) (k m : nat)
     : beta_binomial_mass a b ha hb k m
       = INR (nat_choose (k + m) k)
         * beta (a + INR k) (b + INR m) (pos_plus_INR a ha k) (pos_plus_INR b hb m)
@@ -130,7 +129,8 @@ Section BetaBinomial.
   Local Notation ha' := (pos_plus_INR a ha k).
   Local Notation hb' := (pos_plus_INR b hb m).
 
-  Lemma beta_binomial_mass_pos : 0 < beta_binomial_mass a b ha hb k m.
+  Lemma beta_binomial_mass_pos `{lem : ExcludedMiddle} `{ua : Univalence}
+      : 0 < beta_binomial_mass a b ha hb k m.
   Proof.
     unfold beta_binomial_mass.
     exact (Rdiv_pos _ _ (Rmult_lt_0_compat _ _ (choose_pos k m) (beta_pos _ _ ha' hb'))
@@ -138,7 +138,7 @@ Section BetaBinomial.
   Qed.
 
   (** Gentle's (4.26): the joint density of [θ] and the observation. *)
-  Theorem joint_beta_binomial (th : R)
+  Theorem joint_beta_binomial `{lem : ExcludedMiddle} `{ua : Univalence} (th : R)
     : beta_dens a b ha hb th * binp th (k + m) k
       = beta_binomial_mass a b ha hb k m * beta_dens (a + INR k) (b + INR m) ha' hb' th.
   Proof.
@@ -157,7 +157,7 @@ Section BetaBinomial.
   Qed.
 
   (** Gentle's (4.27): the marginal is the beta-binomial mass. *)
-  Theorem marginal_beta_binomial
+  Theorem marginal_beta_binomial `{lem : ExcludedMiddle} `{ua : Univalence}
     : marginal (beta_dens a b ha hb) (fun th => binp th (k + m) k)
       = beta_binomial_mass a b ha hb k m.
   Proof.
@@ -166,7 +166,7 @@ Section BetaBinomial.
   Qed.
 
   (** Gentle's (4.28): the posterior is [beta(a + k, b + m)]. *)
-  Theorem posterior_beta_binomial
+  Theorem posterior_beta_binomial `{lem : ExcludedMiddle} `{ua : Univalence}
     : posterior (beta_dens a b ha hb) (fun th => binp th (k + m) k)
       = beta_dens (a + INR k) (b + INR m) ha' hb'.
   Proof.
@@ -176,7 +176,7 @@ Section BetaBinomial.
     intro e. rewrite e in q. exact (Rlt_irrefl _ q).
   Qed.
 
-  Theorem posterior_mean_beta_binomial
+  Theorem posterior_mean_beta_binomial `{lem : ExcludedMiddle} `{ua : Univalence}
     : integral lebesgue
         (fun th => th * posterior (beta_dens a b ha hb) (fun th => binp th (k + m) k) th)
       = (a + INR k) / (a + b + INR (k + m)).
@@ -196,10 +196,11 @@ Section Conjugacy.
   (** The beta family, indexed by [(a, b)] with [a, b > 0]. *)
   Definition beta_params : Type := {ab : R * R & prod (0 < fst ab) (0 < snd ab)}.
 
-  Definition beta_family (p : beta_params) : R -> R
+  Definition beta_family `{lem : ExcludedMiddle} `{ua : Univalence} (p : beta_params) : R -> R
     := beta_dens (fst p.1) (snd p.1) (fst p.2) (snd p.2).
 
-  Example beta_family_at (a b : R) (ha : 0 < a) (hb : 0 < b)
+  Example beta_family_at `{lem : ExcludedMiddle} `{ua : Univalence}
+      (a b : R) (ha : 0 < a) (hb : 0 < b)
     : beta_family ((a, b); (ha, hb)) = beta_dens a b ha hb := idpath.
 
   (** The binomial likelihood of [k] successes and [m] failures. *)
@@ -208,7 +209,8 @@ Section Conjugacy.
   Example binomial_lik_at (k m : nat) (th : R)
     : binomial_lik (k, m) th = binp th (k + m) k := idpath.
 
-  Theorem beta_binomial_conjugate : is_conjugate beta_family binomial_lik.
+  Theorem beta_binomial_conjugate `{lem : ExcludedMiddle} `{ua : Univalence}
+      : is_conjugate beta_family binomial_lik.
   Proof.
     intros [[a b] [ha hb]] [k m] _.
     exists ((a + INR k, b + INR m); (pos_plus_INR a ha k, pos_plus_INR b hb m)).
@@ -216,5 +218,3 @@ Section Conjugacy.
   Defined. (* data: the posterior's parameters *)
 
 End Conjugacy.
-
-End Classical.

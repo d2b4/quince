@@ -41,18 +41,14 @@ From Quince.MDP Require Import BanditSoftmax.
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Means bounded by sums *)
 
 Section Bounds.
 
   Context {B : Type} (l : list B) (ne : l <> nil).
 
-  Lemma bandit_mean_le_sum (θ f : B -> R) (hf : forall b, InList b l -> 0 ≤ f b)
+  Lemma bandit_mean_le_sum `{lem : ExcludedMiddle} `{ua : Univalence}
+      (θ f : B -> R) (hf : forall b, InList b l -> 0 ≤ f b)
     : bandit_mean l θ f ≤ list_sum (list_map f l).
   Proof.
     apply list_sum_map_le. intros b i.
@@ -62,7 +58,8 @@ Section Bounds.
 
   Context (r : B -> R) (hr0 : forall b, InList b l -> 0 ≤ r b) (hr1 : forall b, InList b l -> r b ≤ 1).
 
-  Lemma bandit_value_bounds (θ : B -> R) : 0 ≤ bandit_value l r θ /\ bandit_value l r θ ≤ 1.
+  Lemma bandit_value_bounds `{lem : ExcludedMiddle} `{ua : Univalence}
+      (θ : B -> R) : 0 ≤ bandit_value l r θ /\ bandit_value l r θ ≤ 1.
   Proof.
     split; [exact (bandit_mean_nonneg l ne θ r hr0) |].
     pose proof (bandit_mean_nonneg l ne θ (fun b => 1 + (0 - 1) * r b)
@@ -73,7 +70,7 @@ Section Bounds.
 
   (** * 2. The second derivative bounded below *)
 
-  Theorem bandit_curvature_lower (θ d : B -> R) (v : R)
+  Theorem bandit_curvature_lower `{lem : ExcludedMiddle} `{ua : Univalence} (θ d : B -> R) (v : R)
     : - list_sum (list_map (fun b => d b * d b) l) ≤ bandit_curvature l r θ d v.
   Proof.
     unfold bandit_curvature. cbv beta.
@@ -102,7 +99,7 @@ Section Bounds.
 
   Context `{Funext}.
 
-  Theorem bandit_ascent (θ u : B -> R)
+  Theorem bandit_ascent `{lem : ExcludedMiddle} `{ua : Univalence} (θ u : B -> R)
     : bandit_value l r θ + list_sum (list_map (fun b => bandit_grad l r θ b * u b) l)
         - list_sum (list_map (fun b => u b * u b) l) / 2
       ≤ bandit_value l r (fun a => θ a + u a).
@@ -154,7 +151,7 @@ Section Examples.
 
   (** On a one-arm support the ascent inequality reads
       [r b + 0 - u(b)² / 2 ≤ r b]. *)
-  Example bandit_ascent_one
+  Example bandit_ascent_one `{lem : ExcludedMiddle} `{ua : Univalence}
     : bandit_value [b] r θ + list_sum (list_map (fun a => bandit_grad [b] r θ a * u a) [b])
       = r b.
   Proof.
@@ -163,5 +160,3 @@ Section Examples.
   Qed.
 
 End Examples.
-
-End Classical.

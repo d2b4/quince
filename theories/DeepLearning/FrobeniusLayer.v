@@ -38,11 +38,6 @@ From Quince.DeepLearning Require Import Feedforward.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The complexity of a set of vector samples *)
 
 Section VectorRad.
@@ -53,17 +48,20 @@ Section VectorRad.
   Local Notation sp := (signed_point n d).
 
   (** The values [g (‖Σ_i σ_i v_i‖)] for [v ∈ V]. *)
-  Definition gnorm_set (g : R -> R) (V : (Fin n -> fvec (R := R) d) -> HProp)
+  Definition gnorm_set `{lem : ExcludedMiddle} `{ua : Univalence}
+      (g : R -> R) (V : (Fin n -> fvec (R := R) d) -> HProp)
     (s : Fin n -> Bool) : R -> HProp
     := fun t => merely {v : Fin n -> fvec (R := R) d & (V v * (t = g (nrm (sp v s))))%type}.
 
   (** [r = E_σ sup_{v ∈ V} g (‖Σ_i σ_i v_i‖)]. *)
-  Definition IsGNRad (g : R -> R) (V : (Fin n -> fvec (R := R) d) -> HProp) (r : R) : Type
+  Definition IsGNRad `{lem : ExcludedMiddle} `{ua : Univalence}
+      (g : R -> R) (V : (Fin n -> fvec (R := R) d) -> HProp) (r : R) : Type
     := {S : (Fin n -> Bool) -> R & (forall s, is_lub (gnorm_set g V s) (S s))
           * (r = expect (sign_space n) S)}%type.
 
   (** A bound on each value bounds the complexity. *)
-  Lemma gnrad_le_of (g : R -> R) (V : (Fin n -> fvec (R := R) d) -> HProp) (r : R)
+  Lemma gnrad_le_of `{lem : ExcludedMiddle} `{ua : Univalence}
+      (g : R -> R) (V : (Fin n -> fvec (R := R) d) -> HProp) (r : R)
     (hr : IsGNRad g V r) (B : (Fin n -> Bool) -> R)
     (hB : forall s v, V v -> g (nrm (sp v s)) ≤ B s)
     : r ≤ expect (sign_space n) B.
@@ -73,7 +71,8 @@ Section VectorRad.
     rewrite p. exact (hB s v hv).
   Qed.
 
-  Corollary gnrad_unique (g : R -> R) (V : (Fin n -> fvec (R := R) d) -> HProp) (r r' : R)
+  Corollary gnrad_unique `{lem : ExcludedMiddle} `{ua : Univalence}
+      (g : R -> R) (V : (Fin n -> fvec (R := R) d) -> HProp) (r r' : R)
     (hr : IsGNRad g V r) (hr' : IsGNRad g V r')
     : r = r'.
   Proof.
@@ -85,7 +84,8 @@ Section VectorRad.
   Qed.
 
   (** A single sample has complexity [E_σ g (‖Σ_i σ_i v_i‖)]. *)
-  Example gnrad_single (g : R -> R) (v : Fin n -> fvec (R := R) d)
+  Example gnrad_single `{lem : ExcludedMiddle} `{ua : Univalence}
+      (g : R -> R) (v : Fin n -> fvec (R := R) d)
     : IsGNRad g (fun w => merely (w = v)) (expect (sign_space n) (fun s => g (nrm (sp v s)))).
   Proof.
     refine ((fun s => g (nrm (sp v s))); (fun s => (_, _), idpath)).
@@ -95,7 +95,8 @@ Section VectorRad.
   Qed.
 
   (** [‖Σ_i σ_i v_i‖ ≤ Σ_i ‖v_i‖]. *)
-  Lemma signed_point_norm_le (v : Fin n -> fvec (R := R) d) (s : Fin n -> Bool)
+  Lemma signed_point_norm_le `{lem : ExcludedMiddle} `{ua : Univalence}
+      (v : Fin n -> fvec (R := R) d) (s : Fin n -> Bool)
     : nrm (sp v s) ≤ sum_fin n (fun i => nrm (v i)).
   Proof.
     set (x := nrm (sp v s)). set (c := sum_fin n (fun i => nrm (v i))).
@@ -117,7 +118,8 @@ Section VectorRad.
   Qed.
 
   (** For nondecreasing [g], a bounded inhabited set has a complexity. *)
-  Theorem gnrad_exists (g : R -> R) (hm : forall y z, y ≤ z -> g y ≤ g z)
+  Theorem gnrad_exists `{lem : ExcludedMiddle} `{ua : Univalence}
+      (g : R -> R) (hm : forall y z, y ≤ z -> g y ≤ g z)
     (V : (Fin n -> fvec (R := R) d) -> HProp) (M : R)
     (hV : forall v, V v -> forall i, nrm (v i) ≤ M)
     (h0 : merely {v : Fin n -> fvec (R := R) d & V v})
@@ -146,22 +148,24 @@ Section Layer.
   Local Notation nrm := (inner_norm (dot (n := d))).
 
   (** [‖W‖_F = √(Σ_j ‖w_j‖²)] over the rows [w_j] of [W]. *)
-  Definition frob (W : matrix (R := R) h d) : R
+  Definition frob `{lem : ExcludedMiddle} `{ua : Univalence} (W : matrix (R := R) h d) : R
     := sqrt (sum_fin h (fun j => dot (W j) (W j))).
 
-  Example frob_zero : frob (fun _ _ => 0) = 0.
+  Example frob_zero `{lem : ExcludedMiddle} `{ua : Univalence} : frob (fun _ _ => 0) = 0.
   Proof.
     unfold frob. refine (_ @ sqrt_0). apply ap. refine (_ @ sum_fin_zero h).
     apply sum_fin_ext. intro j. exact (dot_zero_l _).
   Qed.
 
   (** The samples [σ(W vᵢ)] for [v ∈ V] and [‖W‖_F ≤ B]. *)
-  Definition layer_set (sigma : R -> R) (B : R) (V : (Fin n -> fvec (R := R) d) -> HProp)
+  Definition layer_set `{lem : ExcludedMiddle} `{ua : Univalence}
+      (sigma : R -> R) (B : R) (V : (Fin n -> fvec (R := R) d) -> HProp)
     : (Fin n -> fvec (R := R) h) -> HProp
     := fun w => merely {W : matrix (R := R) h d & {v : Fin n -> fvec (R := R) d &
          ((frob W ≤ B) * V v * (w = fun i => act_vec sigma (matrix_apply W (v i))))%type}}.
 
-  Example layer_set_zero (sigma : R -> R) (B : R) (hB : 0 ≤ B)
+  Example layer_set_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+      (sigma : R -> R) (B : R) (hB : 0 ≤ B)
     (V : (Fin n -> fvec (R := R) d) -> HProp) (v : Fin n -> fvec (R := R) d) (hv : V v)
     : layer_set sigma B V (fun i => act_vec sigma (matrix_apply (fun _ _ => 0) (v i))).
   Proof.
@@ -169,5 +173,3 @@ Section Layer.
   Qed.
 
 End Layer.
-
-End Classical.

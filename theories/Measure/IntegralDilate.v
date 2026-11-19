@@ -40,11 +40,6 @@ From Quince.Measure Require Import ExtendedReal SigmaAlgebra MeasurableMap Borel
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 #[local] Existing Instance measurable_ennreal.
@@ -54,11 +49,13 @@ Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 Section Dilate.
 
 
-  Global Instance measurable_scale (c : R) : IsMeasurableMap (fun x : R => c * x)
+  Global Instance measurable_scale `{lem : ExcludedMiddle} `{ua : Univalence}
+      (c : R) : IsMeasurableMap (fun x : R => c * x)
     := measurable_of_continuity_pt _
          (fun x => continuity_pt_scal c _ x (continuity_pt_id x)).
 
-  Lemma preimage_scale (c : R) (hc : c <> 0) (V : R -> HProp)
+  Lemma preimage_scale `{lem : ExcludedMiddle} `{ua : Univalence}
+      (c : R) (hc : c <> 0) (V : R -> HProp)
     : preimage (fun x => c * x) V = dilate (/ c) V.
   Proof.
     apply path_subset.
@@ -69,7 +66,8 @@ Section Dilate.
       refine (transport V (_ @ ap (fun t => t * a) (Rinv_l c hc) @ _)^ v); cring_paths.
   Qed.
 
-  Lemma dilate_preimage (c : R) (hc : c <> 0) (B : R -> HProp)
+  Lemma dilate_preimage `{lem : ExcludedMiddle} `{ua : Univalence}
+      (c : R) (hc : c <> 0) (B : R -> HProp)
     : dilate c B = preimage (fun x => / c * x) B.
   Proof.
     apply path_subset.
@@ -81,7 +79,8 @@ Section Dilate.
   Qed.
 
   (** Axler's Exercise 2B.8: a dilate of a Borel subset is Borel. *)
-  Theorem measurable_R_dilate (c : R) (B : R -> HProp) (b : is_measurable B)
+  Theorem measurable_R_dilate `{lem : ExcludedMiddle} `{ua : Univalence}
+      (c : R) (B : R -> HProp) (b : is_measurable B)
     : is_measurable (dilate c B).
   Proof.
     destruct (LEM (c = 0) _) as [e | ne].
@@ -113,7 +112,7 @@ Section DilateIntegral.
 
   (** The image of Lebesgue measure under [x ↦ c x], for [c ≠ 0], is
       [|c⁻¹|] times Lebesgue measure. *)
-  Lemma epushforward_dilate (c : R) (hc : c <> 0)
+  Lemma epushforward_dilate `{lem : ExcludedMiddle} `{ua : Univalence} (c : R) (hc : c <> 0)
     : epushforward (fun x => c * x) lebesgue
       = (fun V => fin (Rabs (/ c)) (Rabs_pos _) * lebesgue V).
   Proof.
@@ -122,7 +121,8 @@ Section DilateIntegral.
   Qed.
 
   (** Axler's Exercise 3A.15(b): [∫ g(c x) dx = |c|⁻¹ ∫ g] for [c ≠ 0]. *)
-  Theorem integral_dilate (c : R) (hc : c <> 0) (g : R -> R) `{!IsMeasurableMap g}
+  Theorem integral_dilate `{lem : ExcludedMiddle} `{ua : Univalence}
+      (c : R) (hc : c <> 0) (g : R -> R) `{!IsMeasurableMap g}
     : integral lebesgue (fun x => g (c * x)) = / Rabs c * integral lebesgue g.
   Proof.
     refine ((integral_pushforward (fun x => c * x) lebesgue g)^ @ _).
@@ -133,7 +133,8 @@ Section DilateIntegral.
 
   (** [∫ g = |c| ∫ g(c x) dx]: Lebesgue measure is [|c|] times its
       image under [x ↦ c⁻¹ x]. *)
-  Theorem lintegral_undilate (c : R) (hc : c <> 0) (g : R -> ennreal) `{!IsMeasurableMap g}
+  Theorem lintegral_undilate `{lem : ExcludedMiddle} `{ua : Univalence}
+      (c : R) (hc : c <> 0) (g : R -> ennreal) `{!IsMeasurableMap g}
     : lintegral lebesgue g = fin (Rabs c) (Rabs_pos c) * lintegral lebesgue (fun x => g (c * x)).
   Proof.
     pose proof (epushforward_dilate (/ c) (DecField.decfield_inv_nonzero _ hc)) as e.
@@ -148,7 +149,8 @@ Section DilateIntegral.
     cfield_paths. exact (hc).
   Qed.
 
-  Lemma integrable_dilate (c : R) (hc : c <> 0) (g : R -> R) `{!IsIntegrable lebesgue g}
+  Lemma integrable_dilate `{lem : ExcludedMiddle} `{ua : Univalence}
+      (c : R) (hc : c <> 0) (g : R -> R) `{!IsIntegrable lebesgue g}
     : IsIntegrable lebesgue (fun x => g (c * x)).
   Proof.
     pose proof (integrable_measure_scale lebesgue (Rabs (/ c); Rabs_pos _) g) as i.
@@ -157,7 +159,8 @@ Section DilateIntegral.
   Qed.
 
   (** The reflection [x ↦ -x] keeps the integral. *)
-  Corollary integral_reflect (g : R -> R) `{!IsMeasurableMap g}
+  Corollary integral_reflect `{lem : ExcludedMiddle} `{ua : Univalence}
+      (g : R -> R) `{!IsMeasurableMap g}
     : integral lebesgue (fun x => g (- x)) = integral lebesgue g.
   Proof.
     assert (n : (-1 : R) <> 0).
@@ -176,5 +179,3 @@ End DilateIntegral.
 Example epushforward_scale_at (c : R) (mu : (R -> HProp) -> ennreal) (V : R -> HProp)
   : epushforward (fun x : R => c * x) mu V = mu (fun x => V (c * x))
   := idpath.
-
-End Classical.

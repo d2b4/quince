@@ -31,11 +31,6 @@ From Quince.Probability Require Import StoneWeierstrass.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance open_R.
 
 (** * 1. Polynomials in [u] on the interval *)
@@ -44,33 +39,37 @@ Section Interval.
 
   Context `{Funext} (M : R) (M0 : 0 ≤ M).
 
-  Definition ucos_scale : R := pi / ((M + 1) + (M + 1)).
+  Definition ucos_scale `{lem : ExcludedMiddle} `{ua : Univalence} : R := pi / ((M + 1) + (M + 1)).
 
   (** [u x = cos (c x + c (M + 1))], for [c = π / (2 (M + 1))]. *)
-  Definition ucos (x : R) : R := cos (ucos_scale * x + ucos_scale * (M + 1)).
+  Definition ucos `{lem : ExcludedMiddle} `{ua : Univalence}
+      (x : R) : R := cos (ucos_scale * x + ucos_scale * (M + 1)).
 
-  Definition cos_interval : R -> HProp := closed_interval (- (M + 1)) (M + 1).
+  Definition cos_interval `{ua : Univalence} : R -> HProp := closed_interval (- (M + 1)) (M + 1).
 
-  Definition cos_interval_space : Type := {x : R & cos_interval x}.
+  Definition cos_interval_space `{ua : Univalence} : Type := {x : R & cos_interval x}.
 
-  Definition cos_interval_dist : cos_interval_space -> cos_interval_space -> R
+  Definition cos_interval_dist `{lem : ExcludedMiddle} `{ua : Univalence}
+      : cos_interval_space -> cos_interval_space -> R
     := sub_dist Rdist cos_interval.
 
-  #[local] Instance open_cos_interval : Open cos_interval_space := open_metric cos_interval_dist.
+  #[local] Instance open_cos_interval `{lem : ExcludedMiddle} `{ua : Univalence}
+      : Open cos_interval_space := open_metric cos_interval_dist.
 
-  Lemma ucos_scale_pos : 0 < ucos_scale.
+  Lemma ucos_scale_pos `{lem : ExcludedMiddle} `{ua : Univalence} : 0 < ucos_scale.
   Proof.
     pose proof Rlt_0_1. assert (h : 0 < (M + 1) + (M + 1)) by linarith.
     exact (Rdiv_pos _ _ pi_pos h).
   Qed.
 
-  Lemma ucos_scale_turn : ucos_scale * (M + 1) + ucos_scale * (M + 1) = pi.
+  Lemma ucos_scale_turn `{lem : ExcludedMiddle} `{ua : Univalence}
+      : ucos_scale * (M + 1) + ucos_scale * (M + 1) = pi.
   Proof.
     pose proof Rlt_0_1. assert (h : 0 < (M + 1) + (M + 1)) by linarith.
     unfold ucos_scale. cfield_paths. exact (Rlt_neq _ h).
   Qed.
 
-  Lemma ucos_decreasing (x y : R)
+  Lemma ucos_decreasing `{lem : ExcludedMiddle} `{ua : Univalence} (x y : R)
     : cos_interval x -> cos_interval y -> x < y -> ucos y < ucos x.
   Proof.
     intros [hx _] [_ hy] xy. pose proof ucos_scale_pos as c0. pose proof ucos_scale_turn as ct.
@@ -84,7 +83,8 @@ Section Interval.
   Qed.
 
   (** Every value of [u] is a value on the interval. *)
-  Lemma ucos_value (t : R) : {y : R & (cos_interval y * (ucos y = ucos t))%type}.
+  Lemma ucos_value `{lem : ExcludedMiddle} `{ua : Univalence}
+      (t : R) : {y : R & (cos_interval y * (ucos y = ucos t))%type}.
   Proof.
     pose proof ucos_scale_pos as c0. pose proof ucos_scale_turn as ct.
     destruct (cos_value_pi (ucos_scale * t + ucos_scale * (M + 1))) as [s [[s0 s1] e]].
@@ -106,7 +106,8 @@ Section Interval.
     - unfold ucos. rewrite k. exact e.
   Qed.
 
-  Lemma cos_interval_continuous (h : R -> R) (ch : forall y, continuity_pt h y)
+  Lemma cos_interval_continuous `{lem : ExcludedMiddle} `{ua : Univalence}
+      (h : R -> R) (ch : forall y, continuity_pt h y)
     : IsContinuous (fun x : cos_interval_space => h x.1).
   Proof.
     apply (continuous_real_iff cos_interval_dist). intros x e he.
@@ -116,7 +117,7 @@ Section Interval.
     exact (hr y.1 hy).
   Qed.
 
-  Lemma ucos_continuity (y : R) : continuity_pt ucos y.
+  Lemma ucos_continuity `{lem : ExcludedMiddle} `{ua : Univalence} (y : R) : continuity_pt ucos y.
   Proof.
     refine (continuity_pt_comp (fun x => ucos_scale * x + ucos_scale * (M + 1)) cos y _
               (continuity_pt_cos _)).
@@ -126,10 +127,12 @@ Section Interval.
   Qed.
 
   (** The polynomials in [u], on the interval. *)
-  Definition poly_algebra (f : cos_interval_space -> R) : HProp
+  Definition poly_algebra `{lem : ExcludedMiddle} `{ua : Univalence}
+      (f : cos_interval_space -> R) : HProp
     := Build_HProp (merely {q : R -> R & (IsPolyFun q * forall x, f x = q (ucos x.1))%type}).
 
-  Global Instance isfunctionalgebra_poly_algebra : IsFunctionAlgebra poly_algebra.
+  Global Instance isfunctionalgebra_poly_algebra `{lem : ExcludedMiddle} `{ua : Univalence}
+      : IsFunctionAlgebra poly_algebra.
   Proof.
     constructor.
     - intro c. apply tr. exists (fun _ => c). exact (polyfun_const c, fun _ => idpath).
@@ -141,7 +144,8 @@ Section Interval.
       rewrite e1, e2. reflexivity.
   Qed.
 
-  Lemma poly_algebra_continuous (f : cos_interval_space -> R) (hf : poly_algebra f)
+  Lemma poly_algebra_continuous `{lem : ExcludedMiddle} `{ua : Univalence}
+      (f : cos_interval_space -> R) (hf : poly_algebra f)
     : IsContinuous f.
   Proof.
     assert (hp : forall U : cos_interval_space -> HProp, IsHProp (is_open U)).
@@ -154,7 +158,8 @@ Section Interval.
                          (polyfun_continuous q p _))).
   Qed.
 
-  Lemma poly_algebra_separates : separates_points poly_algebra.
+  Lemma poly_algebra_separates `{lem : ExcludedMiddle} `{ua : Univalence}
+      : separates_points poly_algebra.
   Proof.
     intros x y hxy. apply tr. exists (fun w : cos_interval_space => ucos w.1). split.
     - apply tr. exists idmap. exact (polyfun_id, fun _ => idpath).
@@ -169,7 +174,8 @@ Section Interval.
   Qed.
 
   (** A polynomial [q] with [|q (u x) - g x| < ε] on the interval. *)
-  Theorem approx_poly_cos (g : R -> R) (cg : forall y, continuity_pt g y) (eps : R) (he : 0 < eps)
+  Theorem approx_poly_cos `{lem : ExcludedMiddle} `{ua : Univalence}
+      (g : R -> R) (cg : forall y, continuity_pt g y) (eps : R) (he : 0 < eps)
     : merely {q : R -> R & (IsPolyFun q
                             * forall x, cos_interval x -> Rabs (q (ucos x) - g x) < eps)%type}.
   Proof.
@@ -191,27 +197,29 @@ Section Examples.
 
   Context `{Funext}.
 
-  Example ucos_scale_at (M : R) : ucos_scale M = pi / ((M + 1) + (M + 1)) := idpath.
+  Example ucos_scale_at `{lem : ExcludedMiddle} `{ua : Univalence}
+      (M : R) : ucos_scale M = pi / ((M + 1) + (M + 1)) := idpath.
 
-  Example ucos_at (M x : R) : ucos M x = cos (ucos_scale M * x + ucos_scale M * (M + 1)) := idpath.
+  Example ucos_at `{lem : ExcludedMiddle} `{ua : Univalence}
+      (M x : R) : ucos M x = cos (ucos_scale M * x + ucos_scale M * (M + 1)) := idpath.
 
-  Example cos_interval_at (M x : R)
+  Example cos_interval_at `{ua : Univalence} (M x : R)
     : cos_interval M x = closed_interval (- (M + 1)) (M + 1) x := idpath.
 
-  Example cos_interval_dist_at (M x y : R) (hx : cos_interval M x) (hy : cos_interval M y)
+  Example cos_interval_dist_at `{lem : ExcludedMiddle} `{ua : Univalence}
+      (M x y : R) (hx : cos_interval M x) (hy : cos_interval M y)
     : cos_interval_dist M (x; hx) (y; hy) = Rdist x y := idpath.
 
   (** [u] itself is in the algebra, as [q = id]. *)
-  Example poly_algebra_ucos (M : R) : poly_algebra M (fun w => ucos M w.1)
+  Example poly_algebra_ucos `{lem : ExcludedMiddle} `{ua : Univalence}
+      (M : R) : poly_algebra M (fun w => ucos M w.1)
     := tr (idmap; (polyfun_id, fun _ => idpath)).
 
   (** At [M = 0], [u (-1) = cos 0 = 1]. *)
-  Example ucos_left_end : ucos 0 (- 1) = 1.
+  Example ucos_left_end `{lem : ExcludedMiddle} `{ua : Univalence} : ucos 0 (- 1) = 1.
   Proof.
     unfold ucos. assert (e : ucos_scale 0 * - 1 + ucos_scale 0 * (0 + 1) = 0) by cring_paths.
     rewrite e. exact cos_0.
   Qed.
 
 End Examples.
-
-End Classical.

@@ -34,11 +34,6 @@ From Quince.Measure Require Import SigmaAlgebra FiniteMeasure SetAlgebra SetSemi
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Semialgebras of sets *)
 
 (** [D] splits [U \ V] into disjoint members of [C], all [⊥] from [N] on. *)
@@ -58,7 +53,7 @@ Section Semialgebra.
 
   Context {X : Type} (C : (X -> HProp) -> Type) `{!IsSetSemialgebra C}.
 
-  Theorem semialgebra_diff (U V : X -> HProp) (sU : C U) (sV : C V)
+  Theorem semialgebra_diff `{ua : Univalence} (U V : X -> HProp) (sU : C U) (sV : C V)
     : merely {N : nat & {D : nat -> X -> HProp & IsFiniteSplit C U V N D}}.
   Proof.
     pose proof (setsemialg_compl V sV) as w. strip_truncations.
@@ -73,7 +68,7 @@ Section Semialgebra.
     - intros n l. rewrite (zD n l). apply path_subset; [intros x w; exact (snd w) | intros x []].
   Qed.
 
-  Definition issetsemiring_semialgebra (b : C ⊥) : IsSetSemiring C.
+  Definition issetsemiring_semialgebra `{ua : Univalence} (b : C ⊥) : IsSetSemiring C.
   Proof.
     snapply Build_IsSetSemiring.
     - exact _.
@@ -87,7 +82,7 @@ End Semialgebra.
 
 (** * 3. Algebras of sets *)
 
-Global Instance issetsemialgebra_algebra {X : Type}
+Global Instance issetsemialgebra_algebra `{lem : ExcludedMiddle} `{ua : Univalence} {X : Type}
   (A : (X -> HProp) -> Type) `{!IsSetAlgebra A}
   : IsSetSemialgebra A.
 Proof.
@@ -105,9 +100,7 @@ Proof.
 Qed.
 
 (** Every algebra holds [⊥], so it is a semiring through the semialgebra. *)
-Example issetsemiring_semialgebra_algebra {X : Type}
+Example issetsemiring_semialgebra_algebra `{lem : ExcludedMiddle} `{ua : Univalence} {X : Type}
   (A : (X -> HProp) -> Type) `{!IsSetAlgebra A}
   : IsSetSemiring A
   := issetsemiring_semialgebra A setalg_bot.
-
-End Classical.

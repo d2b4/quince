@@ -133,7 +133,7 @@ Section SlicesLeft.
     : slices_generated_l (rect A B).
   Proof.
     refine (tr (fun _ => B; (fun _ => mB, fun x => _))).
-    exact (@measurable_section_l_rect _ _ X Y _ (issigmaalgebra_seq _) A B
+    exact (@measurable_section_l_rect X Y _ (issigmaalgebra_seq _) _ _ A B
              (measurable_seq_gen_term (fun _ => B) 0%nat) x).
   Qed.
 
@@ -214,7 +214,7 @@ Section SlicesRight.
     : slices_generated_r (rect A B).
   Proof.
     refine (tr (fun _ => A; (fun _ => mA, fun y => _))).
-    exact (@measurable_section_r_rect _ _ X Y _ (issigmaalgebra_seq _) A B
+    exact (@measurable_section_r_rect X Y _ (issigmaalgebra_seq _) _ _ A B
              (measurable_seq_gen_term (fun _ => A) 0%nat) y).
   Qed.
 

@@ -40,11 +40,6 @@ From Quince.Topology Require Import Space FilterConstructions FilterLimit Metric
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Contractions *)
 
 Class IsContraction {X : Type} (d : X -> X -> R) (k : R) (f : X -> X) := {
@@ -59,13 +54,14 @@ Section Contraction.
 
   #[local] Instance open_X : Open X := open_metric d.
 
-  Lemma contraction_le (x y : X) : d (f x) (f y) ≤ d x y.
+  Lemma contraction_le `{lem : ExcludedMiddle} `{ua : Univalence} (x y : X) : d (f x) (f y) ≤ d x y.
   Proof.
     refine (Rle_trans _ _ _ (contraction_dist x y) (Rle_rewrite_r (Rmult_1_l _) _)).
     exact (Rmult_le_compat_r _ _ _ (dist_nonneg d x y) (Rlt_le_incl _ _ contraction_lt_1)).
   Qed.
 
-  Lemma is_lim_contraction (u : nat -> X) (x : X) (l : is_lim u eventually x)
+  Lemma is_lim_contraction `{lem : ExcludedMiddle} `{ua : Univalence}
+      (u : nat -> X) (x : X) (l : is_lim u eventually x)
     : is_lim (fun n => f (u n)) eventually (f x).
   Proof.
     apply (snd (is_lim_sequence_metric_iff d _ (f x))). intros e p.
@@ -75,7 +71,7 @@ Section Contraction.
 
   (** * 2. Iterates *)
 
-  Lemma iter_step (x : X) (n : nat)
+  Lemma iter_step `{ua : Univalence} (x : X) (n : nat)
     : d (nat_iter n f x) (nat_iter (S n) f x) ≤ pow k n * d x (f x).
   Proof.
     induction n as [| n IH].
@@ -85,10 +81,10 @@ Section Contraction.
       rewrite pow_S. cring_paths.
   Qed.
 
-  Definition one_minus_k_nonneg : 0 ≤ 1 - k
+  Definition one_minus_k_nonneg `{ua : Univalence} : 0 ≤ 1 - k
     := Rlt_le_incl _ _ (Rlt_minus_pos _ _ contraction_lt_1).
 
-  Lemma iter_tail (x : X) (m p : nat)
+  Lemma iter_tail `{ua : Univalence} (x : X) (m p : nat)
     : (1 - k) * d (nat_iter m f x) (nat_iter (p + m)%nat f x)
       ≤ pow k m * (1 - pow k p) * d x (f x).
   Proof.
@@ -111,7 +107,7 @@ Section Contraction.
       rewrite pow_plus, pow_S. cring_paths.
   Qed.
 
-  Lemma iter_tail_le (x : X) (m p : nat)
+  Lemma iter_tail_le `{lem : ExcludedMiddle} `{ua : Univalence} (x : X) (m p : nat)
     : (1 - k) * d (nat_iter m f x) (nat_iter (p + m)%nat f x) ≤ pow k m * d x (f x).
   Proof.
     refine (Rle_trans _ _ _ (iter_tail x m p) _).
@@ -122,7 +118,8 @@ Section Contraction.
              (Rplus_le_compat_l 1 _ _ (Ropp_le_0 _ (pow_le k p contraction_nonneg)))).
   Qed.
 
-  Lemma iter_cauchy (x : X) : IsCauchy d (fun n => nat_iter n f x).
+  Lemma iter_cauchy `{lem : ExcludedMiddle} `{ua : Univalence}
+      (x : X) : IsCauchy d (fun n => nat_iter n f x).
   Proof.
     intros e p.
     pose proof (Rlt_minus_pos _ _ contraction_lt_1) as k1.
@@ -146,7 +143,8 @@ Section Contraction.
 
   (** * 3. Fixed points *)
 
-  Lemma fixed_point_unique (x y : X) (fx : f x = x) (fy : f y = y) : x = y.
+  Lemma fixed_point_unique `{lem : ExcludedMiddle} `{ua : Univalence}
+      (x y : X) (fx : f x = x) (fy : f y = y) : x = y.
   Proof.
     apply dist_eq.
     pose proof (transport (fun t => t ≤ k * d x y) (ap011 d fx fy) (contraction_dist x y)) as h.
@@ -159,7 +157,7 @@ Section Contraction.
 
   (** The [n]th iterate is within [k ^ n] times the starting distance
       of a fixed point. *)
-  Lemma iter_fixed_dist (x y : X) (fy : f y = y) (n : nat)
+  Lemma iter_fixed_dist `{ua : Univalence} (x y : X) (fy : f y = y) (n : nat)
     : d (nat_iter n f x) y ≤ pow k n * d x y.
   Proof.
     induction n as [| n IH].
@@ -170,7 +168,8 @@ Section Contraction.
       rewrite pow_S. cring_paths.
   Qed.
 
-  Global Instance ishprop_fixed_point : IsHProp {x : X & f x = x}.
+  Global Instance ishprop_fixed_point `{lem : ExcludedMiddle} `{ua : Univalence}
+      : IsHProp {x : X & f x = x}.
   Proof.
     pose proof (ishset_metric d). apply hprop_allpath. intros [x fx] [y fy].
     apply path_sigma_hprop. exact (fixed_point_unique x y fx fy).
@@ -178,7 +177,8 @@ Section Contraction.
 
   (** The limit of the iterates from any point is a fixed point. *)
 
-  Lemma iter_lim_fixed (x0 x : X) (l : is_lim (fun n => nat_iter n f x0) eventually x)
+  Lemma iter_lim_fixed `{lem : ExcludedMiddle} `{ua : Univalence}
+      (x0 x : X) (l : is_lim (fun n => nat_iter n f x0) eventually x)
     : f x = x.
   Proof.
     refine (lim_unique d (fun n => nat_iter (S n) f x0) (f x) x (is_lim_contraction _ x l) _).
@@ -191,14 +191,15 @@ Section Contraction.
 
   Context `{Funext} `{!IsComplete d}.
 
-  Theorem banach_fixed_point (h : merely X) : {x : X & f x = x}.
+  Theorem banach_fixed_point `{lem : ExcludedMiddle} `{ua : Univalence}
+      (h : merely X) : {x : X & f x = x}.
   Proof.
     refine (Trunc_rec _ h). intro x0.
     destruct (lim_complete d _ (iter_cauchy x0)) as [x l].
     exact (x; iter_lim_fixed x0 x l).
   Qed.
 
-  Theorem banach_iter_lim (x0 : X)
+  Theorem banach_iter_lim `{lem : ExcludedMiddle} `{ua : Univalence} (x0 : X)
     : is_lim (fun n => nat_iter n f x0) eventually (banach_fixed_point (tr x0)).1.
   Proof.
     destruct (lim_complete d _ (iter_cauchy x0)) as [x l].
@@ -212,11 +213,13 @@ End Contraction.
 
 Example nat_iter_example : nat_iter 3%nat S O = 3%nat := idpath.
 
-Definition half_plus_one (x : R) : R := x / 2 + 1.
+Definition half_plus_one `{lem : ExcludedMiddle} `{ua : Univalence} (x : R) : R := x / 2 + 1.
 
-Example half_plus_one_at (x : R) : half_plus_one x = x * / 2 + 1 := idpath.
+Example half_plus_one_at `{lem : ExcludedMiddle} `{ua : Univalence}
+    (x : R) : half_plus_one x = x * / 2 + 1 := idpath.
 
-Global Instance iscontraction_half_plus_one : IsContraction Rdist (1 / 2) half_plus_one.
+Global Instance iscontraction_half_plus_one `{lem : ExcludedMiddle} `{ua : Univalence}
+    : IsContraction Rdist (1 / 2) half_plus_one.
 Proof.
   split.
   - exact (Rlt_le_incl _ _ (Rhalf_pos 1 Rlt_0_1)).
@@ -229,7 +232,7 @@ Proof.
       rewrite (Rabs_pos_eq (/ 2) (Rlt_le_incl _ _ (Rinv_pos 2 Rlt_0_2))). cring_paths.
 Qed.
 
-Example banach_half_plus_one `{Funext}
+Example banach_half_plus_one `{lem : ExcludedMiddle} `{ua : Univalence} `{Funext}
   : (banach_fixed_point Rdist (1 / 2) half_plus_one (tr 0)).1 = 2.
 Proof.
   apply (fixed_point_unique Rdist (1 / 2) half_plus_one).
@@ -237,5 +240,3 @@ Proof.
   - unfold half_plus_one. pose proof (Rhalf_sum 1) as h.
     refine (concat _ (concat (ap (fun t => t + 1) h) _)); cring_paths.
 Qed.
-
-End Classical.

@@ -38,11 +38,6 @@ From Quince.Measure Require Import ExtendedReal ExtendedSeries SigmaAlgebra Bore
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 #[local] Existing Instance open_R.
@@ -58,7 +53,8 @@ Section Dense.
       [a > 0], and for each [B ≥ 0] a [δ > 0], such that
       [|v| ≤ |u| + B χ_D] with [∫ |u|ᵖ < a] and [λ(D) ≤ δ] puts [v] in
       [Lᵖ] with [‖v‖ₚ < ε], since [|v|ᵖ ≤ 2ᵖ (|u|ᵖ + Bᵖ χ_D)]. *)
-  Lemma lp_perturb (p : R) (hp : 0 < p) (eps : R) (he : 0 < eps)
+  Lemma lp_perturb `{lem : ExcludedMiddle} `{ua : Univalence}
+      (p : R) (hp : 0 < p) (eps : R) (he : 0 < eps)
     : {a : R & (0 < a) * forall B, 0 ≤ B -> {d : R & (0 < d)
         * forall (u v : R -> R) (D : R -> HProp), MeasurableMap.IsMeasurableMap v -> IsLp lebesgue p u
           -> lp_integral lebesgue p u < a -> is_measurable D -> lebesgue D ≤ of_real d
@@ -136,7 +132,8 @@ Section Dense.
   Qed.
 
   (** [‖g‖ₚ < a^(1/p)] gives [∫ |g|ᵖ < a]. *)
-  Lemma lp_integral_lt_of_norm (p : R) (hp : 0 < p) (g : R -> R) (a : R) (pa : 0 < a)
+  Lemma lp_integral_lt_of_norm `{lem : ExcludedMiddle} `{ua : Univalence}
+      (p : R) (hp : 0 < p) (g : R -> R) (a : R) (pa : 0 < a)
     (h : lp_norm lebesgue p g < power a (/ p)) : lp_integral lebesgue p g < a.
   Proof.
     rewrite <- (lp_norm_power lebesgue p hp g), <- (power_cancel_inv a p (Rlt_le_incl _ _ pa) hp).
@@ -145,7 +142,8 @@ Section Dense.
 
   (** Axler's Exercise 7A.18: for [0 < p < ∞], a step function lies
       within [ε] of [f] in [Lᵖ] of Lebesgue measure. *)
-  Theorem step_dense_lp (p : R) (hp : 0 < p) (f : R -> R) `{!IsLp lebesgue p f} (eps : R)
+  Theorem step_dense_lp `{lem : ExcludedMiddle} `{ua : Univalence}
+      (p : R) (hp : 0 < p) (f : R -> R) `{!IsLp lebesgue p f} (eps : R)
     (he : 0 < eps)
     : merely {g : list (R * (R * R)) & (IsLp lebesgue p (fun x => f x - step_fun g x)
         * (lp_norm lebesgue p (fun x => f x - step_fun g x) < eps))%type}.
@@ -211,5 +209,3 @@ Section Dense.
   Qed.
 
 End Dense.
-
-End Classical.

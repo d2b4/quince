@@ -51,11 +51,6 @@ From Quince.Probability Require Import ProbabilityMeasure Density LebesgueExpect
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 
@@ -65,7 +60,8 @@ Section GaussianODE.
 
 
   (** A solution of [y' = - t y] is [y(0) e^{-t²/2}]. *)
-  Lemma gaussian_ode (y : R -> R) (hd : forall t, derivable_pt_lim y t (- (t * y t))) (t : R)
+  Lemma gaussian_ode `{lem : ExcludedMiddle} `{ua : Univalence}
+      (y : R -> R) (hd : forall t, derivable_pt_lim y t (- (t * y t))) (t : R)
     : y t = y 0 * exp (- (t * t / 2)).
   Proof.
     pose (k := fun s => y s * exp (/ 2 * (s * s))).
@@ -93,7 +89,7 @@ Section NormalTrig.
 
   Context `{HasTrChoice 0 nat}.
 
-  #[local] Instance measurable_std_normal_density
+  #[local] Instance measurable_std_normal_density `{lem : ExcludedMiddle} `{ua : Univalence}
     : IsMeasurableMap (dens (normal_density 0 1 Rlt_0_1))
     := measurable_continuous_R _ (continuity_normal 0 1 Rlt_0_1).
 
@@ -101,7 +97,8 @@ Section NormalTrig.
 
   (** * 2. Integrability under the standard normal law *)
 
-  Lemma integrable_normal_sq : IsIntegrable (pmeasure N) (fun x => x * x).
+  Lemma integrable_normal_sq `{lem : ExcludedMiddle} `{ua : Univalence}
+      : IsIntegrable (pmeasure N) (fun x => x * x).
   Proof.
     pose proof (measurable_continuous_R (fun x => x * x)
                   (fun x => continuity_pt_mult _ _ x (continuity_pt_id x) (continuity_pt_id x))).
@@ -111,7 +108,8 @@ Section NormalTrig.
     rewrite <- e. exact (snd (normal_variance 0 1 Rlt_0_1)).
   Qed.
 
-  Lemma integrable_normal_dom : IsIntegrable (pmeasure N) (fun x => 1 + x * x).
+  Lemma integrable_normal_dom `{lem : ExcludedMiddle} `{ua : Univalence}
+      : IsIntegrable (pmeasure N) (fun x => 1 + x * x).
   Proof.
     pose proof integrable_normal_sq.
     pose proof (integrable_bounded N (fun _ => 1) 1
@@ -119,7 +117,7 @@ Section NormalTrig.
     exact _.
   Qed.
 
-  Lemma abs_le_dom (x : R) : Rabs x ≤ 1 + x * x.
+  Lemma abs_le_dom `{lem : ExcludedMiddle} `{ua : Univalence} (x : R) : Rabs x ≤ 1 + x * x.
   Proof.
     pose proof (Rabs_pos x) as a. pose proof (Rle_0_sqr (Rabs x - 1)) as b.
     assert (e : (Rabs x - 1) * (Rabs x - 1) = x * x - 2 * Rabs x + 1).
@@ -130,7 +128,8 @@ Section NormalTrig.
   Qed.
 
   (** [x u(x)] is integrable for a measurable [u] with [|u| ≤ 1]. *)
-  Lemma integrable_normal_mult (u : R -> R) `{!IsMeasurableMap u}
+  Lemma integrable_normal_mult `{lem : ExcludedMiddle} `{ua : Univalence}
+      (u : R -> R) `{!IsMeasurableMap u}
     (hu : forall x, Rabs (u x) ≤ 1)
     : IsIntegrable (pmeasure N) (fun x => x * u x).
   Proof.
@@ -148,7 +147,8 @@ Section NormalTrig.
 
   (** [E [Z u(Z)] = E [u'(Z)]] for [u] bounded by [1] with a continuous
       derivative bounded by [B]. *)
-  Theorem stein_identity (u u' : R -> R) (hd : forall x, derivable_pt_lim u x (u' x))
+  Theorem stein_identity `{lem : ExcludedMiddle} `{ua : Univalence}
+      (u u' : R -> R) (hd : forall x, derivable_pt_lim u x (u' x))
     (cu' : forall x, continuity_pt u' x) (B : R) (hu : forall x, Rabs (u x) ≤ 1)
     (hu' : forall x, Rabs (u' x) ≤ B)
     : expectation N (fun x => x * u x) = expectation N u'.
@@ -178,7 +178,8 @@ Section NormalTrig.
   Qed.
 
   (** [E [Z sin (t Z)] = t E cos (t Z)]. *)
-  Lemma stein_sin (t : R) : expectation N (fun x => x * sin (t * x))
+  Lemma stein_sin `{lem : ExcludedMiddle} `{ua : Univalence}
+      (t : R) : expectation N (fun x => x * sin (t * x))
                              = t * expectation N (fun x => cos (t * x)).
   Proof.
     pose proof (measurable_cos_scale t).
@@ -198,7 +199,8 @@ Section NormalTrig.
   Qed.
 
   (** [E [Z cos (t Z)] = - t E sin (t Z)]. *)
-  Lemma stein_cos (t : R) : expectation N (fun x => x * cos (t * x))
+  Lemma stein_cos `{lem : ExcludedMiddle} `{ua : Univalence}
+      (t : R) : expectation N (fun x => x * cos (t * x))
                              = - (t * expectation N (fun x => sin (t * x))).
   Proof.
     pose proof (measurable_sin_scale t).
@@ -220,14 +222,16 @@ Section NormalTrig.
 
   (** * 4. The derivatives of the two parts *)
 
-  Lemma abs_mult_le_dom (v x : R) (hv : Rabs v ≤ 1) : Rabs (v * x) ≤ 1 + x * x.
+  Lemma abs_mult_le_dom `{lem : ExcludedMiddle} `{ua : Univalence}
+      (v x : R) (hv : Rabs v ≤ 1) : Rabs (v * x) ≤ 1 + x * x.
   Proof.
     rewrite Rabs_mult. refine (Rle_trans _ _ _ _ (abs_le_dom x)).
     pose proof (Rmult_le_compat_r _ _ _ (Rabs_pos x) hv) as m.
     rewrite Rmult_1_l in m. exact m.
   Qed.
 
-  Lemma derivable_trig_scale (g g' : R -> R) (hg : forall y, derivable_pt_lim g y (g' y)) (s x : R)
+  Lemma derivable_trig_scale `{lem : ExcludedMiddle} `{ua : Univalence}
+      (g g' : R -> R) (hg : forall y, derivable_pt_lim g y (g' y)) (s x : R)
     : derivable_pt_lim (fun u => g (u * x)) s (g' (s * x) * x).
   Proof.
     refine (transport (derivable_pt_lim _ s) _
@@ -239,7 +243,7 @@ Section NormalTrig.
   Qed.
 
   (** [ψ'(t) = - t ψ(t)] for [ψ(t) = E cos (t Z)]. *)
-  Theorem normal_cos_derivative (t : R)
+  Theorem normal_cos_derivative `{lem : ExcludedMiddle} `{ua : Univalence} (t : R)
     : derivable_pt_lim (fun s => expectation N (fun x => cos (s * x))) t
         (- (t * expectation N (fun x => cos (t * x)))).
   Proof.
@@ -261,7 +265,7 @@ Section NormalTrig.
   Qed.
 
   (** [χ'(t) = - t χ(t)] for [χ(t) = E sin (t Z)]. *)
-  Theorem normal_sin_derivative (t : R)
+  Theorem normal_sin_derivative `{lem : ExcludedMiddle} `{ua : Univalence} (t : R)
     : derivable_pt_lim (fun s => expectation N (fun x => sin (s * x))) t
         (- (t * expectation N (fun x => sin (t * x)))).
   Proof.
@@ -283,14 +287,15 @@ Section NormalTrig.
 
   (** * 5. The two expectations *)
 
-  Local Lemma normal_expect_at_0 (g : R -> R) : expectation N (fun x => g (0 * x)) = g 0.
+  Local Lemma normal_expect_at_0 `{lem : ExcludedMiddle} `{ua : Univalence}
+      (g : R -> R) : expectation N (fun x => g (0 * x)) = g 0.
   Proof.
     assert (e : (fun x : R => g (0 * x)) = (fun _ => g 0)).
     { apply path_forall; intro x. assert (z : 0 * x = 0) by cring_paths. rewrite z. reflexivity. }
     rewrite e. exact (expectation_const N (g 0)).
   Qed.
 
-  Theorem normal_expect_cos (t : R)
+  Theorem normal_expect_cos `{lem : ExcludedMiddle} `{ua : Univalence} (t : R)
     : expectation N (fun x => cos (t * x)) = exp (- (t * t / 2)).
   Proof.
     refine (gaussian_ode (fun s => expectation N (fun x => cos (s * x))) normal_cos_derivative t
@@ -298,7 +303,8 @@ Section NormalTrig.
     cbv beta. rewrite (normal_expect_at_0 cos), cos_0. cring_paths.
   Qed.
 
-  Theorem normal_expect_sin (t : R) : expectation N (fun x => sin (t * x)) = 0.
+  Theorem normal_expect_sin `{lem : ExcludedMiddle} `{ua : Univalence}
+      (t : R) : expectation N (fun x => sin (t * x)) = 0.
   Proof.
     refine (gaussian_ode (fun s => expectation N (fun x => sin (s * x))) normal_sin_derivative t
             @ _).
@@ -308,9 +314,8 @@ Section NormalTrig.
   (** * 6. Examples *)
 
   (** [E cos Z = e^{-1/2}]. *)
-  Example normal_cos_one : expectation N (fun x => cos (1 * x)) = exp (- (1 * 1 / 2))
+  Example normal_cos_one `{lem : ExcludedMiddle} `{ua : Univalence}
+      : expectation N (fun x => cos (1 * x)) = exp (- (1 * 1 / 2))
     := normal_expect_cos 1.
 
 End NormalTrig.
-
-End Classical.

@@ -30,17 +30,12 @@ From Quince.Measure Require Import ExtendedArith SigmaAlgebra Borel MeasurableMa
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance measurable_ennreal.
 
 (** Scaling by [a] and restriction to [E], studied in section 3. *)
 
-Fixpoint srep_scale {X : Type} (a : nonneg_real) (l : srep X) : srep X
+Fixpoint srep_scale `{ua : Univalence} {X : Type} (a : nonneg_real) (l : srep X) : srep X
   := match l with
      | nil => nil
      | (c, A) :: l => ((a.1 * c.1; Rmult_le_pos _ _ a.2 c.2), A) :: srep_scale a l
@@ -55,7 +50,8 @@ Fixpoint srep_restrict {X : Type} (E : X -> HProp) (l : srep X) : srep X
 Example srep_restrict_nil {X : Type} (E : X -> HProp) : srep_restrict E (nil : srep X) = nil
   := idpath.
 
-Example srep_scale_nil {X : Type} (a : nonneg_real) : srep_scale a (nil : srep X) = nil
+Example srep_scale_nil `{ua : Univalence}
+    {X : Type} (a : nonneg_real) : srep_scale a (nil : srep X) = nil
   := idpath.
 
 Section Representations.
@@ -64,7 +60,7 @@ Section Representations.
 
   (** * 1. Measurable values *)
 
-  Lemma measurable_le_e (g : X -> ennreal) `{!IsMeasurableMap g} (a : ennreal)
+  Lemma measurable_le_e `{ua : Univalence} (g : X -> ennreal) `{!IsMeasurableMap g} (a : ennreal)
     : is_measurable (fun x => Build_HProp (g x ≤ a)).
   Proof.
     destruct a as [t | []].
@@ -75,7 +71,8 @@ Section Representations.
     - exact (measurable_ext ⊤ _ (fun x _ => le_infty _) (fun _ _ => tt) measurable_top).
   Qed.
 
-  Global Instance measurable_const_e (a : ennreal) : IsMeasurableMap (fun _ : X => a).
+  Global Instance measurable_const_e `{lem : ExcludedMiddle} `{ua : Univalence}
+      (a : ennreal) : IsMeasurableMap (fun _ : X => a).
   Proof.
     apply measurable_ennreal_of_le. intros t.
     destruct (LEM (a ≤ inl t) _) as [p | n].
@@ -83,7 +80,8 @@ Section Representations.
     - exact (measurable_ext ⊥ _ (fun _ e => Empty_rec e) (fun _ p => n p) measurable_bot).
   Qed.
 
-  Lemma measurable_scaled_indicator (c : nonneg_real) (A : X -> HProp) (mA : is_measurable A)
+  Lemma measurable_scaled_indicator `{lem : ExcludedMiddle} `{ua : Univalence}
+      (c : nonneg_real) (A : X -> HProp) (mA : is_measurable A)
     : IsMeasurableMap (fun x => inl c * indicator A x).
   Proof.
     apply measurable_ennreal_of_le. intros t.
@@ -101,7 +99,8 @@ Section Representations.
         exact (Rlt_not_le _ _ tc le).
   Qed.
 
-  Theorem measurable_srep_value (l : srep X) (ml : srep_measurable l)
+  Theorem measurable_srep_value `{lem : ExcludedMiddle} `{ua : Univalence}
+      (l : srep X) (ml : srep_measurable l)
     : IsMeasurableMap (srep_value l).
   Proof.
     induction l as [| [c A] l IH]; [exact (measurable_const_e 0) |].
@@ -112,7 +111,8 @@ Section Representations.
 
   (** * 2. Comparison sets *)
 
-  Lemma measurable_below_real (h : X -> ennreal) `{!IsMeasurableMap h} (q : R)
+  Lemma measurable_below_real `{lem : ExcludedMiddle} `{ua : Univalence}
+      (h : X -> ennreal) `{!IsMeasurableMap h} (q : R)
     : is_measurable (fun x => Build_HProp (~ (of_real q ≤ h x))).
   Proof.
     destruct (Rle_lt_dec q 0) as [l | l].
@@ -122,7 +122,8 @@ Section Representations.
     - exact (measurable_not_ge h q l).
   Qed.
 
-  Theorem measurable_le_fun (g h : X -> ennreal) `{!IsMeasurableMap g} `{!IsMeasurableMap h}
+  Theorem measurable_le_fun `{lem : ExcludedMiddle} `{ua : Univalence}
+      (g h : X -> ennreal) `{!IsMeasurableMap g} `{!IsMeasurableMap h}
     : is_measurable (fun x => Build_HProp (g x ≤ h x)).
   Proof.
     pose (V := sup (fun i => (fun x => Build_HProp (~ (of_real (grid_point i) ≤ h x)))
@@ -156,13 +157,15 @@ Section Representations.
 
   (** * 3. Scaling, restriction and concatenation *)
 
-  Lemma srep_measurable_scale (a : nonneg_real) (l : srep X) (ml : srep_measurable l)
+  Lemma srep_measurable_scale `{ua : Univalence}
+      (a : nonneg_real) (l : srep X) (ml : srep_measurable l)
     : srep_measurable (srep_scale a l).
   Proof.
     induction l as [| [c A] l IH]; [exact tt | exact (fst ml, IH (snd ml))].
   Qed.
 
-  Lemma srep_value_scale (a : nonneg_real) (l : srep X) (x : X)
+  Lemma srep_value_scale `{lem : ExcludedMiddle} `{ua : Univalence}
+      (a : nonneg_real) (l : srep X) (x : X)
     : srep_value (srep_scale a l) x = inl a * srep_value l x.
   Proof.
     induction l as [| [c A] l IH]; [exact (ennreal_mult_zero_r _)^ |].
@@ -170,7 +173,8 @@ Section Representations.
     reflexivity.
   Qed.
 
-  Lemma srep_integral_scale (mu : (X -> HProp) -> ennreal) (a : nonneg_real) (l : srep X)
+  Lemma srep_integral_scale `{lem : ExcludedMiddle} `{ua : Univalence}
+      (mu : (X -> HProp) -> ennreal) (a : nonneg_real) (l : srep X)
     : srep_integral mu (srep_scale a l) = inl a * srep_integral mu l.
   Proof.
     unfold srep_integral.
@@ -179,14 +183,16 @@ Section Representations.
     reflexivity.
   Qed.
 
-  Lemma srep_measurable_restrict (E : X -> HProp) (mE : is_measurable E) (l : srep X)
+  Lemma srep_measurable_restrict `{lem : ExcludedMiddle} `{ua : Univalence}
+      (E : X -> HProp) (mE : is_measurable E) (l : srep X)
     (ml : srep_measurable l) : srep_measurable (srep_restrict E l).
   Proof.
     induction l as [| [c A] l IH]; [exact tt |].
     exact (measurable_meet _ _ (fst ml) mE, IH (snd ml)).
   Qed.
 
-  Lemma srep_value_restrict_in (E : X -> HProp) (l : srep X) (x : X) (e : E x)
+  Lemma srep_value_restrict_in `{lem : ExcludedMiddle} `{ua : Univalence}
+      (E : X -> HProp) (l : srep X) (x : X) (e : E x)
     : srep_value (srep_restrict E l) x = srep_value l x.
   Proof.
     induction l as [| [c A] l IH]; [reflexivity |].
@@ -197,7 +203,8 @@ Section Representations.
       reflexivity.
   Qed.
 
-  Lemma srep_value_restrict_out (E : X -> HProp) (l : srep X) (x : X) (ne : ~ E x)
+  Lemma srep_value_restrict_out `{lem : ExcludedMiddle} `{ua : Univalence}
+      (E : X -> HProp) (l : srep X) (x : X) (ne : ~ E x)
     : srep_value (srep_restrict E l) x = 0.
   Proof.
     induction l as [| [c A] l IH]; [reflexivity |].
@@ -212,14 +219,15 @@ Section Representations.
     induction l as [| [c A] l IH]; [exact ml' |]. exact (fst ml, IH (snd ml)).
   Qed.
 
-  Lemma srep_value_app (l l' : srep X) (x : X)
+  Lemma srep_value_app `{lem : ExcludedMiddle} `{ua : Univalence} (l l' : srep X) (x : X)
     : srep_value (l ++ l') x = srep_value l x + srep_value l' x.
   Proof.
     induction l as [| [c A] l IH]; [exact (ennreal_plus_zero_l _)^ |].
     cbn [srep_integral_on srep_value app]. rewrite IH. exact (ennreal_plus_assoc _ _ _).
   Qed.
 
-  Lemma srep_integral_app (mu : (X -> HProp) -> ennreal) (l l' : srep X)
+  Lemma srep_integral_app `{lem : ExcludedMiddle} `{ua : Univalence}
+      (mu : (X -> HProp) -> ennreal) (l l' : srep X)
     : srep_integral mu (l ++ l') = srep_integral mu l + srep_integral mu l'.
   Proof.
     unfold srep_integral.
@@ -228,5 +236,3 @@ Section Representations.
   Qed.
 
 End Representations.
-
-End Classical.

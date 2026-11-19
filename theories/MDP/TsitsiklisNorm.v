@@ -33,29 +33,26 @@ From Quince.Measure Require Import SigmaAlgebra Borel MeasurableMap MeasurableRe
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance open_R.
 
 (** * 1. The maximum norm over [Fin n] *)
 
-Fixpoint vmax_abs (n : nat) : (Fin n -> R) -> R
+Fixpoint vmax_abs `{lem : ExcludedMiddle} `{ua : Univalence} (n : nat) : (Fin n -> R) -> R
   := match n with
      | 0%nat => fun _ => 0
      | S n => fun v => Rmax (vmax_abs n (fun i => v (inl i))) (Rabs (v (inr tt)))
      end.
 
-Lemma vmax_abs_nonneg (n : nat) (v : Fin n -> R) : 0 ≤ vmax_abs n v.
+Lemma vmax_abs_nonneg `{lem : ExcludedMiddle} `{ua : Univalence}
+    (n : nat) (v : Fin n -> R) : 0 ≤ vmax_abs n v.
 Proof.
   destruct n as [| n]; [exact (Rle_refl 0) |].
   exact (Rle_trans _ _ _ (Rabs_pos _) (Rmax_r _ _)).
 Qed.
 
-Lemma vmax_abs_ge (n : nat) (v : Fin n -> R) (i : Fin n) : Rabs (v i) ≤ vmax_abs n v.
+Lemma vmax_abs_ge `{lem : ExcludedMiddle} `{ua : Univalence}
+    (n : nat) (v : Fin n -> R) (i : Fin n) : Rabs (v i) ≤ vmax_abs n v.
 Proof.
   induction n as [| n IH]; [destruct i |].
   destruct i as [i | []].
@@ -63,7 +60,8 @@ Proof.
   - exact (Rmax_r _ _).
 Qed.
 
-Lemma vmax_abs_le (n : nat) (v : Fin n -> R) (c : R) (hc : 0 ≤ c) (h : forall i, Rabs (v i) ≤ c)
+Lemma vmax_abs_le `{lem : ExcludedMiddle} `{ua : Univalence}
+    (n : nat) (v : Fin n -> R) (c : R) (hc : 0 ≤ c) (h : forall i, Rabs (v i) ≤ c)
   : vmax_abs n v ≤ c.
 Proof.
   induction n as [| n IH]; [exact hc |].
@@ -71,7 +69,7 @@ Proof.
 Qed.
 
 (** The maximum norm is [Analysis/FiniteMax]'s maximum of the [|vᵢ|]. *)
-Lemma vmax_abs_scale (n : nat) (a : R) (v : Fin n -> R)
+Lemma vmax_abs_scale `{lem : ExcludedMiddle} `{ua : Univalence} (n : nat) (a : R) (v : Fin n -> R)
   : vmax_abs n (fun i => a * v i) = Rabs a * vmax_abs n v.
 Proof.
   induction n as [| n IH]; [simpl; cring_paths |].
@@ -79,7 +77,8 @@ Proof.
   exact (Rmax_mult_l _ _ _ (Rabs_pos a)).
 Qed.
 
-Lemma vmax_abs_fmax (n : nat) (v : Fin n -> R) : vmax_abs n v = fmax (fun i => Rabs (v i)).
+Lemma vmax_abs_fmax `{lem : ExcludedMiddle} `{ua : Univalence}
+    (n : nat) (v : Fin n -> R) : vmax_abs n v = fmax (fun i => Rabs (v i)).
 Proof.
   apply Rle_antisym.
   - exact (vmax_abs_le n v _ (fmax_nonneg _) (fmax_ge (fun i => Rabs (v i)))).
@@ -87,7 +86,8 @@ Proof.
 Qed.
 
 (** A vector bounded coordinatewise by another has at most its norm. *)
-Lemma vmax_abs_mono (n : nat) (u v : Fin n -> R) (h : forall j, Rabs (u j) ≤ v j)
+Lemma vmax_abs_mono `{lem : ExcludedMiddle} `{ua : Univalence}
+    (n : nat) (u v : Fin n -> R) (h : forall j, Rabs (u j) ≤ v j)
   : vmax_abs n u ≤ vmax_abs n v.
 Proof.
   rewrite !vmax_abs_fmax. apply fmax_mono. intros j.
@@ -95,7 +95,7 @@ Proof.
 Qed.
 
 (** [‖u + v‖ ≤ ‖u‖ + ‖v‖] in the maximum norm. *)
-Lemma vmax_abs_add_le (n : nat) (u v : Fin n -> R)
+Lemma vmax_abs_add_le `{lem : ExcludedMiddle} `{ua : Univalence} (n : nat) (u v : Fin n -> R)
   : vmax_abs n (fun j => u j + v j) ≤ vmax_abs n u + vmax_abs n v.
 Proof.
   pose proof (vmax_abs_nonneg n u). pose proof (vmax_abs_nonneg n v).
@@ -105,7 +105,7 @@ Proof.
 Qed.
 
 (** [‖u - v‖ ≤ ‖u‖ + ‖v‖] in the maximum norm. *)
-Lemma vmax_abs_sub_le (n : nat) (u v : Fin n -> R)
+Lemma vmax_abs_sub_le `{lem : ExcludedMiddle} `{ua : Univalence} (n : nat) (u v : Fin n -> R)
   : vmax_abs n (fun j => u j - v j) ≤ vmax_abs n u + vmax_abs n v.
 Proof.
   pose proof (vmax_abs_nonneg n u). pose proof (vmax_abs_nonneg n v).
@@ -114,7 +114,8 @@ Proof.
   pose proof (vmax_abs_ge n u j). pose proof (vmax_abs_ge n v j). exact (ltac:(linarith)).
 Qed.
 
-Example vmax_abs_two : vmax_abs 2 (fun i => match i with inl _ => 1 | inr _ => - (1 + 1) end) = 1 + 1.
+Example vmax_abs_two `{lem : ExcludedMiddle} `{ua : Univalence}
+    : vmax_abs 2 (fun i => match i with inl _ => 1 | inr _ => - (1 + 1) end) = 1 + 1.
 Proof.
   change (Rmax (Rmax 0 (Rabs 1)) (Rabs (- (1 + 1))) = 1 + 1).
   rewrite Rabs_Ropp, (Rabs_pos_eq 1 (Rlt_le_incl _ _ Rlt_0_1)),
@@ -125,7 +126,8 @@ Qed.
 Section Measurable.
   Context {X : Type} `{IsSigmaAlgebra X}.
 
-  Lemma measurable_vmax_abs (n : nat) (v : Fin n -> X -> R) (hv : forall i, IsMeasurableMap (v i))
+  Lemma measurable_vmax_abs `{lem : ExcludedMiddle} `{ua : Univalence}
+      (n : nat) (v : Fin n -> X -> R) (hv : forall i, IsMeasurableMap (v i))
     : IsMeasurableMap (fun z => vmax_abs n (fun i => v i z)).
   Proof.
     induction n as [| n IH]; [exact (measurable_real_const 0) |].
@@ -136,7 +138,8 @@ Section Measurable.
 
   (** * 2. The inverse of the maximum with 1 *)
 
-  Lemma continuous_inv_max_one : IsContinuous (fun y => / Rmax y 1).
+  Lemma continuous_inv_max_one `{lem : ExcludedMiddle} `{ua : Univalence}
+      : IsContinuous (fun y => / Rmax y 1).
   Proof.
     apply iscontinuous_of_pt. intros x0. apply continuity_pt_of_full. intros eps heps.
     refine (tr (eps; (heps, fun x hx => _))).
@@ -144,5 +147,3 @@ Section Measurable.
     rewrite (Rmax_comm x 1), (Rmax_comm x0 1). exact (Rle_lt_trans _ _ _ (Rmax_dist 1 x x0) hx).
   Qed.
 End Measurable.
-
-End Classical.

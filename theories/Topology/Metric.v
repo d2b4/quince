@@ -37,11 +37,6 @@ From Quince.Topology Require Import Space Base FilterLimit.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Metrics and balls
 
     A type carries many metrics, so the distance is an explicit
@@ -62,17 +57,17 @@ Example ball_at {X : Type} (d : X -> X -> R) (x y : X) (e : R)
 (** The closed ball [closed_ball d x r] holds of the points within
     distance at most [r] of [x]. *)
 
-Definition closed_ball {X : Type} (d : X -> X -> R) (x : X) (r : R) : X -> HProp
+Definition closed_ball `{ua : Univalence} {X : Type} (d : X -> X -> R) (x : X) (r : R) : X -> HProp
   := fun y => Build_HProp (d x y ≤ r).
 
-Example closed_ball_at {X : Type} (d : X -> X -> R) (x y : X) (r : R)
+Example closed_ball_at `{ua : Univalence} {X : Type} (d : X -> X -> R) (x y : X) (r : R)
   : closed_ball d x r y = Build_HProp (d x y ≤ r) := idpath.
 
 Section Metric.
 
   Context {X : Type} (d : X -> X -> R) `{!IsMetric d}.
 
-  Lemma dist_nonneg (x y : X) : 0 ≤ d x y.
+  Lemma dist_nonneg `{lem : ExcludedMiddle} `{ua : Univalence} (x y : X) : 0 ≤ d x y.
   Proof.
     pose proof (Rle_rewrite_l (dist_self x)
                   (Rle_rewrite_r (ap (fun t => d x y + t) (dist_sym y x)) (dist_tri x y x)))
@@ -84,7 +79,7 @@ Section Metric.
     - exact (inl g).
   Qed.
 
-  Lemma dist_pos (x y : X) (ne : x <> y) : 0 < d x y.
+  Lemma dist_pos `{lem : ExcludedMiddle} `{ua : Univalence} (x y : X) (ne : x <> y) : 0 < d x y.
   Proof.
     destruct (dist_nonneg x y) as [l | e].
     - exact l.
@@ -96,10 +91,11 @@ Section Metric.
 
   (** A point [y] of [ball d x e] is the centre of a ball inside it. *)
 
-  Definition ball_inside_pos (x y : X) (e : R) (b : ball d x e y) : 0 < e - d x y
+  Definition ball_inside_pos `{ua : Univalence} (x y : X) (e : R) (b : ball d x e y) : 0 < e - d x y
     := Rlt_minus_pos _ _ b.
 
-  Lemma ball_inside (x y : X) (e : R) : subset (ball d y (e - d x y)) (ball d x e).
+  Lemma ball_inside `{ua : Univalence}
+      (x y : X) (e : R) : subset (ball d y (e - d x y)) (ball d x e).
   Proof.
     intros z c.
     refine (Rle_lt_trans _ _ _ (dist_tri x y z)
@@ -107,14 +103,15 @@ Section Metric.
     cring_paths.
   Qed.
 
-  Definition ball_sub (x : X) (e e' : R) (p : e ≤ e') : subset (ball d x e) (ball d x e')
+  Definition ball_sub `{ua : Univalence}
+      (x : X) (e e' : R) (p : e ≤ e') : subset (ball d x e) (ball d x e')
     := fun y b => Rlt_le_trans _ _ _ b p.
 
-  Definition closed_ball_ball (x : X) (r s : R) (h : r < s)
+  Definition closed_ball_ball `{ua : Univalence} (x : X) (r s : R) (h : r < s)
     : subset (closed_ball d x r) (ball d x s)
     := fun y b => Rle_lt_trans _ _ _ b h.
 
-  Definition closed_ball_center (x : X) (r : R) (h : 0 ≤ r) : closed_ball d x r x
+  Definition closed_ball_center `{ua : Univalence} (x : X) (r : R) (h : 0 ≤ r) : closed_ball d x r x
     := Rle_rewrite_l (dist_self x)^ h.
 
   (** * 2. The metric topology *)
@@ -123,7 +120,7 @@ Section Metric.
 
   Example balls_at (x : X) (e : R) : balls (x, e) = ball d x e := idpath.
 
-  Global Instance isbase_balls : IsBase balls.
+  Global Instance isbase_balls `{lem : ExcludedMiddle} `{ua : Univalence} : IsBase balls.
   Proof.
     split.
     - intro x. exact (tr ((x, 1); ball_center x 1 Rlt_0_1)).
@@ -143,13 +140,14 @@ Section Metric.
       = forall x, U x -> merely {j : X * R & (d (fst j) x < snd j) * subset (balls j) U}%type
     := idpath.
 
-  Definition istopology_metric `{Funext} : @IsTopology X open_metric
+  Definition istopology_metric `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{Funext} : @IsTopology X open_metric
     := istopology_base balls.
 
   (** A subset is open exactly when each of its points is the centre
       of a ball inside it. *)
 
-  Lemma open_metric_iff (U : X -> HProp)
+  Lemma open_metric_iff `{ua : Univalence} (U : X -> HProp)
     : @is_open X open_metric U
       <-> (forall x, U x -> merely {e : R & (0 < e) * subset (ball d x e) U})%type.
   Proof.
@@ -167,7 +165,7 @@ Section Metric.
 
   (** * 3. Neighbourhoods *)
 
-  Lemma locally_metric_iff (x : X) (P : X -> HProp)
+  Lemma locally_metric_iff `{ua : Univalence} (x : X) (P : X -> HProp)
     : @locally X open_metric x P <-> merely {e : R & (0 < e) * subset (ball d x e) P}%type.
   Proof.
     split.
@@ -182,7 +180,8 @@ Section Metric.
       to see that a subset which is a neighbourhood of each of its
       points is open: the balls are indexed by [X * R]. *)
 
-  Lemma open_of_locally (P : X -> HProp) (h : forall x, P x -> @locally X open_metric x P)
+  Lemma open_of_locally `{ua : Univalence}
+      (P : X -> HProp) (h : forall x, P x -> @locally X open_metric x P)
     : @is_open X open_metric P.
   Proof.
     apply (snd (open_metric_iff P)). intros x p. exact (fst (locally_metric_iff x P) (h x p)).
@@ -190,7 +189,8 @@ Section Metric.
 
   (** * 4. Metric spaces are Hausdorff *)
 
-  Global Instance ishausdorff_metric : @IsHausdorff X open_metric.
+  Global Instance ishausdorff_metric `{lem : ExcludedMiddle} `{ua : Univalence}
+      : @IsHausdorff X open_metric.
   Proof.
     intros x y ne. pose (r := d x y / 2).
     refine (tr (ball d x r; (ball d y r; (open_ball x r, open_ball y r,
@@ -203,5 +203,3 @@ Section Metric.
   Qed.
 
 End Metric.
-
-End Classical.

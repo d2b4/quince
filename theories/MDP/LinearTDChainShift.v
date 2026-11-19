@@ -145,7 +145,7 @@ Section ChainShift.
 
   Lemma td_chain_U_adapted (k : nat) : @IsMeasurableMap Ω R (F k) _ (U k).
   Proof.
-    pose proof (@measurable_select _ _ Ω (F k) (filtration_sigma k) X _ (s k) (hs k)
+    pose proof (@measurable_select Ω (F k) (filtration_sigma k) _ _ X _ (s k) (hs k)
                   (fun x z => HH (θ k z) x)
                   (fun x => @measurable_td_H _ _ Ω (F k) (filtration_sigma k) X _ t m δ ν hd hm hδ hδ1 d hst
                               r γ n φ θs (fun z => θ k z) (chain_iter_measurable r γ φ F s hs alpha θ0 k) x))

@@ -27,11 +27,6 @@ From Quince.Measure Require Import ExtendedArith SigmaAlgebra Borel MeasurableMa
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 
 Section Standard.
@@ -41,20 +36,22 @@ Section Standard.
   (** * 1. The first-value representation *)
 
   (** Where [g] is [c k] and no earlier [c j]. *)
-  Definition first_set (g : X -> R) (c : nat -> R) (k : nat) : X -> HProp
+  Definition first_set `{ua : Univalence} (g : X -> R) (c : nat -> R) (k : nat) : X -> HProp
     := fun x => Build_HProp ((g x = c k) * (forall j, (j < k)%nat -> g x <> c j))%type.
 
-  Example first_set_at (g : X -> R) (c : nat -> R) (k : nat) (x : X)
+  Example first_set_at `{ua : Univalence} (g : X -> R) (c : nat -> R) (k : nat) (x : X)
     : first_set g c k x = Build_HProp ((g x = c k) * (forall j, (j < k)%nat -> g x <> c j))%type
     := idpath.
 
-  Fixpoint first_rep (g : X -> R) (c : nat -> R) (N : nat) : srep X
+  Fixpoint first_rep `{lem : ExcludedMiddle} `{ua : Univalence}
+      (g : X -> R) (c : nat -> R) (N : nat) : srep X
     := match N with
        | O => nil
        | S N => ((Rmax 0 (c N); Rmax_l 0 (c N)), first_set g c N) :: first_rep g c N
        end.
 
-  Example first_rep_zero (g : X -> R) (c : nat -> R) : first_rep g c 0 = nil := idpath.
+  Example first_rep_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+      (g : X -> R) (c : nat -> R) : first_rep g c 0 = nil := idpath.
 
   Lemma lt_succ_cases (k N : nat) (p : (k < S N)%nat) : ((k < N)%nat + (k = N))%type.
   Proof.
@@ -63,7 +60,8 @@ Section Standard.
     elim (lt_irrefl N (leq_trans g (equiv_leq_succ _ _ p))).
   Qed.
 
-  Lemma first_rep_value (g : X -> R) (c : nat -> R) (hg : forall x, 0 ≤ g x) (N : nat) (x : X)
+  Lemma first_rep_value `{lem : ExcludedMiddle} `{ua : Univalence}
+      (g : X -> R) (c : nat -> R) (hg : forall x, 0 ≤ g x) (N : nat) (x : X)
     : ((merely {k : nat & ((k < N)%nat * (g x = c k))%type} -> srep_value (first_rep g c N) x
                                                        = of_real (g x))
        * ((forall k, (k < N)%nat -> g x <> c k) -> srep_value (first_rep g c N) x = 0))%type.
@@ -98,7 +96,8 @@ Section Standard.
 
   (** * 2. Simple functions as representations *)
 
-  Lemma measurable_real_eq (g : X -> R) `{!IsMeasurableMap g} (r : R)
+  Lemma measurable_real_eq `{lem : ExcludedMiddle} `{ua : Univalence}
+      (g : X -> R) `{!IsMeasurableMap g} (r : R)
     : is_measurable (fun x => Build_HProp (g x = r)).
   Proof.
     refine (measurable_ext (preimage g (ray_le r) ⊓ complement (level_lt g r)) _ _ _
@@ -111,7 +110,8 @@ Section Standard.
       + intros lt. change (g x < r) in lt. rewrite e in lt. exact (Rlt_irrefl r lt).
   Qed.
 
-  Lemma measurable_first_set (g : X -> R) `{!IsMeasurableMap g} (c : nat -> R) (k : nat)
+  Lemma measurable_first_set `{lem : ExcludedMiddle} `{ua : Univalence}
+      (g : X -> R) `{!IsMeasurableMap g} (c : nat -> R) (k : nat)
     : is_measurable (first_set g c k).
   Proof.
     refine (measurable_ext ((fun x => Build_HProp (g x = c k))
@@ -130,7 +130,7 @@ Section Standard.
                  measurable_top).
   Qed.
 
-  Theorem simple_srep (g : X -> R) `{!IsSimple g}
+  Theorem simple_srep `{lem : ExcludedMiddle} `{ua : Univalence} (g : X -> R) `{!IsSimple g}
     : merely {l : srep X & srep_measurable l * (forall x, srep_value l x = of_real (g x))}%type.
   Proof.
     pose proof (simple_finite (g := g)) as fin. strip_truncations. destruct fin as [n [c hc]].
@@ -140,5 +140,3 @@ Section Standard.
   Qed.
 
 End Standard.
-
-End Classical.

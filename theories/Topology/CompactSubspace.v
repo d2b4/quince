@@ -31,11 +31,6 @@ From Quince.Topology Require Import Space Metric Compact.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The subspace metric *)
 
 Section Subspace.
@@ -58,7 +53,8 @@ Section Subspace.
 
   (** * 2. Compactness *)
 
-  Theorem compact_subspace (cK : @IsCompact X (open_metric d) K)
+  Theorem compact_subspace `{lem : ExcludedMiddle} `{ua : Univalence}
+      (cK : @IsCompact X (open_metric d) K)
     : @IsCompact {x : X & K x} (open_metric sub_dist) ⊤.
   Proof.
     intros I U hU hcov.
@@ -85,5 +81,3 @@ Section Subspace.
   Qed.
 
 End Subspace.
-
-End Classical.

@@ -32,11 +32,6 @@ From Quince.Analysis Require Import MonotoneConvergence.
 Local Open Scope hierarchy_scope.
 Local Open Scope type_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Strictly increasing indices *)
 
 Definition increasing_index (φ : nat -> nat) : Type := forall k : nat, (φ k < φ (S k))%nat.
@@ -77,7 +72,8 @@ Definition is_peak (u : nat -> R) (n : nat) : Type := forall m : nat, (n <= m)%n
 
 Example is_peak_const (c : R) (n : nat) : is_peak (fun _ => c) n := fun m _ => Rle_refl c.
 
-Global Instance ishprop_is_peak `{Funext} (u : nat -> R) (n : nat) : IsHProp (is_peak u n).
+Global Instance ishprop_is_peak `{ua : Univalence}
+    `{Funext} (u : nat -> R) (n : nat) : IsHProp (is_peak u n).
 Proof. unfold is_peak. exact _. Qed.
 
 (** * 3. Monotone subsequences *)
@@ -91,28 +87,33 @@ Section Monotone.
 
     Context (hp : infinitely (is_peak u)).
 
-    Definition next_peak (N : nat) : {n : nat & (N <= n)%nat * is_peak u n}
+    Definition next_peak `{lem : ExcludedMiddle} `{ua : Univalence}
+        (N : nat) : {n : nat & (N <= n)%nat * is_peak u n}
       := minimal_n _ (fun n => LEM _ _) (hp N).
 
-    Example next_peak_fst (N : nat)
+    Example next_peak_fst `{lem : ExcludedMiddle} `{ua : Univalence} (N : nat)
       : (next_peak N).1 = (minimal_n _ (fun n => LEM _ _) (hp N)).1 := idpath.
 
-    Fixpoint peak_index (k : nat) : nat
+    Fixpoint peak_index `{lem : ExcludedMiddle} `{ua : Univalence} (k : nat) : nat
       := match k with
          | O => (next_peak 0).1
          | S k => (next_peak (S (peak_index k))).1
          end.
 
-    Example peak_index_S (k : nat) : peak_index (S k) = (next_peak (S (peak_index k))).1
+    Example peak_index_S `{lem : ExcludedMiddle} `{ua : Univalence}
+        (k : nat) : peak_index (S k) = (next_peak (S (peak_index k))).1
       := idpath.
 
-    Lemma peak_index_peak (k : nat) : is_peak u (peak_index k).
+    Lemma peak_index_peak `{lem : ExcludedMiddle} `{ua : Univalence}
+        (k : nat) : is_peak u (peak_index k).
     Proof. destruct k as [| k]; exact (snd (next_peak _).2). Qed.
 
-    Lemma peak_index_increasing : increasing_index peak_index.
+    Lemma peak_index_increasing `{lem : ExcludedMiddle} `{ua : Univalence}
+        : increasing_index peak_index.
     Proof. intro k. exact (fst (next_peak (S (peak_index k))).2). Qed.
 
-    Lemma peak_index_decreasing : Un_decreasing (fun k => u (peak_index k)).
+    Lemma peak_index_decreasing `{lem : ExcludedMiddle} `{ua : Univalence}
+        : Un_decreasing (fun k => u (peak_index k)).
     Proof.
       intro k. apply (peak_index_peak k). exact (leq_lt (peak_index_increasing k)).
     Qed.
@@ -124,7 +125,7 @@ Section Monotone.
 
     Context (N : nat) (hN : ~ merely {n : nat & (N <= n)%nat * is_peak u n}).
 
-    Lemma later_larger (n : nat) (h : (N <= n)%nat)
+    Lemma later_larger `{lem : ExcludedMiddle} `{ua : Univalence} (n : nat) (h : (N <= n)%nat)
       : merely {m : nat & (n < m)%nat * (u n < u m)}.
     Proof.
       destruct (LEM (merely {m : nat & (n < m)%nat * (u n < u m)}) _) as [y | no]; [exact y |].
@@ -135,45 +136,52 @@ Section Monotone.
       destruct e. exact (Empty_rec (Rlt_irrefl _ lt)).
     Qed.
 
-    Definition larger_after (n : nat) (h : (N <= n)%nat)
+    Definition larger_after `{lem : ExcludedMiddle} `{ua : Univalence} (n : nat) (h : (N <= n)%nat)
       : {m : nat & (n < m)%nat * (u n < u m)}
       := minimal_n _ (fun m => LEM _ _) (later_larger n h).
 
-    Example larger_after_fst (n : nat) (h : (N <= n)%nat)
+    Example larger_after_fst `{lem : ExcludedMiddle} `{ua : Univalence} (n : nat) (h : (N <= n)%nat)
       : (larger_after n h).1 = (minimal_n _ (fun m => LEM _ _) (later_larger n h)).1 := idpath.
 
-    Definition next_larger (n : {n : nat & (N <= n)%nat}) : {n : nat & (N <= n)%nat}
+    Definition next_larger `{lem : ExcludedMiddle} `{ua : Univalence}
+        (n : {n : nat & (N <= n)%nat}) : {n : nat & (N <= n)%nat}
       := ((larger_after n.1 n.2).1; leq_trans n.2 (leq_lt (fst (larger_after n.1 n.2).2))).
 
-    Example next_larger_fst (n : {n : nat & (N <= n)%nat})
+    Example next_larger_fst `{lem : ExcludedMiddle} `{ua : Univalence}
+        (n : {n : nat & (N <= n)%nat})
       : (next_larger n).1 = (larger_after n.1 n.2).1 := idpath.
 
-    Fixpoint larger_index (k : nat) : {n : nat & (N <= n)%nat}
+    Fixpoint larger_index `{lem : ExcludedMiddle} `{ua : Univalence}
+        (k : nat) : {n : nat & (N <= n)%nat}
       := match k with
          | O => (N; leq_refl N)
          | S k => next_larger (larger_index k)
          end.
 
-    Example larger_index_0 : (larger_index 0).1 = N := idpath.
+    Example larger_index_0 `{lem : ExcludedMiddle} `{ua : Univalence}
+        : (larger_index 0).1 = N := idpath.
 
-    Example larger_index_S (k : nat) : larger_index (S k) = next_larger (larger_index k)
+    Example larger_index_S `{lem : ExcludedMiddle} `{ua : Univalence}
+        (k : nat) : larger_index (S k) = next_larger (larger_index k)
       := idpath.
 
-    Lemma larger_index_step (k : nat)
+    Lemma larger_index_step `{lem : ExcludedMiddle} `{ua : Univalence} (k : nat)
       : ((larger_index k).1 < (larger_index (S k)).1)%nat
         * (u (larger_index k).1 < u (larger_index (S k)).1).
     Proof. exact (larger_after _ _).2. Qed.
 
-    Lemma larger_index_increasing : increasing_index (fun k => (larger_index k).1).
+    Lemma larger_index_increasing `{lem : ExcludedMiddle} `{ua : Univalence}
+        : increasing_index (fun k => (larger_index k).1).
     Proof. intro k. exact (fst (larger_index_step k)). Qed.
 
-    Lemma larger_index_growing : Un_growing (fun k => u (larger_index k).1).
+    Lemma larger_index_growing `{lem : ExcludedMiddle} `{ua : Univalence}
+        : Un_growing (fun k => u (larger_index k).1).
     Proof. intro k. exact (Rlt_le_incl _ _ (snd (larger_index_step k))). Qed.
 
   End FewPeaks.
 
   (** Every real sequence has a monotone subsequence. *)
-  Theorem monotone_subsequence
+  Theorem monotone_subsequence `{lem : ExcludedMiddle} `{ua : Univalence}
     : {φ : nat -> nat & increasing_index φ
                         * (Un_growing (fun k => u (φ k)) + Un_decreasing (fun k => u (φ k)))}.
   Proof.
@@ -192,5 +200,3 @@ Section Monotone.
   Qed.
 
 End Monotone.
-
-End Classical.

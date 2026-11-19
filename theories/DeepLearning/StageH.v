@@ -63,17 +63,13 @@ From Quince.DeepLearning Require Import LogisticSeparable StageTildes StageCheck
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The coefficients *)
 
 (** [1/∏_{r=j+1}^{j+1+q} ln∘ʳ t ≤ 1/ln∘ᵐ t] for [j < m ≤ Mx], when the
     levels [r ≤ Mx] at [t] are at least [1] and [j + 1 + q ≤ Mx]: the
     product has [ln∘ʲ⁺¹ t ≥ ln∘ᵐ t] as a factor. *)
-Lemma seg_recip_le_level (Mx : nat) (t : R) (hx : forall r, (r <= Mx)%nat -> 1 ≤ iter_ln r t)
+Lemma seg_recip_le_level `{lem : ExcludedMiddle} `{ua : Univalence}
+    (Mx : nat) (t : R) (hx : forall r, (r <= Mx)%nat -> 1 ≤ iter_ln r t)
   (j q m : nat) (hq : (S j + S q <= S Mx)%nat) (hjm : (j < m)%nat) (hm : (m <= Mx)%nat)
   : 0 < / iter_ln_seg (S j) (S q) t /\ / iter_ln_seg (S j) (S q) t ≤ / iter_ln m t.
 Proof.
@@ -91,10 +87,12 @@ Proof.
 Qed.
 
 (** [1/∏_{r=j+1}^{m} ln∘ʳ t], the coefficient of [w̌_{m,j}] in [h_m]. *)
-Definition h_coef (m j : nat) (t : R) : R := / iter_ln_seg (S j) (m - j) t.
+Definition h_coef `{lem : ExcludedMiddle} `{ua : Univalence}
+    (m j : nat) (t : R) : R := / iter_ln_seg (S j) (m - j) t.
 
 (** [0 < h_coef m j t ≤ 1] for [j < m]. *)
-Lemma h_coef_bounds (m : nat) (t : R) (hx : forall r, (r <= m)%nat -> 1 ≤ iter_ln r t)
+Lemma h_coef_bounds `{lem : ExcludedMiddle} `{ua : Univalence}
+    (m : nat) (t : R) (hx : forall r, (r <= m)%nat -> 1 ≤ iter_ln r t)
   (j : nat) (hj : (j < m)%nat)
   : 0 < h_coef m j t /\ h_coef m j t ≤ 1.
 Proof.
@@ -114,7 +112,8 @@ Qed.
 (** [|h_coef m j (t+1) - h_coef m j t| ≤ (m - j)/(∏_{r≤m} ln∘ʳ t · ln∘ᵐ t)]
     for [j < m]: eq. 85's bound for one coefficient, as a forward
     increment where eq. 85 bounds a derivative. *)
-Lemma h_coef_step (m : nat) (t : R) (hx : forall r, (r <= m)%nat -> 1 ≤ iter_ln r t)
+Lemma h_coef_step `{lem : ExcludedMiddle} `{ua : Univalence}
+    (m : nat) (t : R) (hx : forall r, (r <= m)%nat -> 1 ≤ iter_ln r t)
   (j : nat) (hj : (j < m)%nat)
   : Rabs (h_coef m j (t + 1) - h_coef m j t)
     ≤ INR (m - j) / (iter_ln_prod (S m) t * iter_ln m t).
@@ -142,16 +141,18 @@ Section HComb.
   Local Notation nrm := (inner_norm (V := vec) dot).
 
   (** [Σ_{j<n} h_coef m j t · w_j]. *)
-  Fixpoint h_sum (m n : nat) (w : nat -> vec) (t : R) : vec
+  Fixpoint h_sum `{lem : ExcludedMiddle} `{ua : Univalence}
+      (m n : nat) (w : nat -> vec) (t : R) : vec
     := match n with
        | O => 0
        | S n' => h_sum m n' w t + scalar (h_coef m n' t) (w n')
        end.
 
   (** Eq. 81 for any vectors: [w₀ + Σ_{j<m} w_j / ∏_{r=j+1}^{m} ln∘ʳ t]. *)
-  Definition h_comb (m : nat) (w0 : vec) (w : nat -> vec) (t : R) : vec := w0 + h_sum m m w t.
+  Definition h_comb `{lem : ExcludedMiddle} `{ua : Univalence}
+      (m : nat) (w0 : vec) (w : nat -> vec) (t : R) : vec := w0 + h_sum m m w t.
 
-  Lemma h_sum_norm (m : nat) (w : nat -> vec) (t : R)
+  Lemma h_sum_norm `{lem : ExcludedMiddle} `{ua : Univalence} (m : nat) (w : nat -> vec) (t : R)
     (hx : forall r, (r <= m)%nat -> 1 ≤ iter_ln r t) (n : nat) (hn : (n <= m)%nat)
     : nrm (h_sum m n w t) ≤ sum_range (fun j => nrm (w j)) n.
   Proof.
@@ -169,7 +170,8 @@ Section HComb.
   Qed.
 
   (** Eq. 84: [‖h(t)‖ ≤ ‖w₀‖ + Σ_{j<m} ‖w_j‖]. *)
-  Theorem h_comb_norm (m : nat) (w0 : vec) (w : nat -> vec) (t : R)
+  Theorem h_comb_norm `{lem : ExcludedMiddle} `{ua : Univalence}
+      (m : nat) (w0 : vec) (w : nat -> vec) (t : R)
     (hx : forall r, (r <= m)%nat -> 1 ≤ iter_ln r t)
     : nrm (h_comb m w0 w t) ≤ nrm w0 + sum_range (fun j => nrm (w j)) m.
   Proof.
@@ -178,7 +180,7 @@ Section HComb.
     unfold h_comb. linarith.
   Qed.
 
-  Lemma h_sum_diff (m : nat) (w : nat -> vec) (t : R)
+  Lemma h_sum_diff `{lem : ExcludedMiddle} `{ua : Univalence} (m : nat) (w : nat -> vec) (t : R)
     (hx : forall r, (r <= m)%nat -> 1 ≤ iter_ln r t) (n : nat) (hn : (n <= m)%nat)
     : nrm (h_sum m n w (t + 1) - h_sum m n w t)
       ≤ sum_range (fun j => INR (m - j) * nrm (w j)) n
@@ -217,7 +219,8 @@ Section HComb.
       with [C' = Σ_{j<m} (m - j) ‖w_j‖]: eq. 85 at the paper's stage
       [m + 1], for the forward increment where eq. 85 bounds the
       derivative [ḣ]. *)
-  Theorem h_comb_step (m : nat) (w0 : vec) (w : nat -> vec) (t : R)
+  Theorem h_comb_step `{lem : ExcludedMiddle} `{ua : Univalence}
+      (m : nat) (w0 : vec) (w : nat -> vec) (t : R)
     (hx : forall r, (r <= m)%nat -> 1 ≤ iter_ln r t)
     : nrm (h_comb m w0 w (t + 1) - h_comb m w0 w t)
       ≤ sum_range (fun j => INR (m - j) * nrm (w j)) m
@@ -233,7 +236,8 @@ Section HComb.
 
   (** The increments of [h] along [a + 1, a + 2, …] have partial sums at
       most [C'/ln∘ᵐ a], by Lemma 16's series (Analysis/IteratedLogRecipStep). *)
-  Theorem h_comb_step_series (m : nat) (w0 : vec) (w : nat -> vec) (a : R)
+  Theorem h_comb_step_series `{lem : ExcludedMiddle} `{ua : Univalence}
+      (m : nat) (w0 : vec) (w : nat -> vec) (a : R)
     (ha : forall r, (r <= m)%nat -> 1 ≤ iter_ln r a) (T : nat)
     : sum_range (fun t => nrm (h_comb m w0 w (a + INR (S t) + 1) - h_comb m w0 w (a + INR (S t))))
         T
@@ -259,11 +263,13 @@ End HComb.
 (** [Σ_{j<m} Σ_{q<K_j} c_{j,q} / ∏_{r=j+1}^{j+1+q} ln∘ʳ t]: eq. 91's
     double sum, at the paper's stage [m + 1], with [k = j + 1] and
     [l = j + 2 + q]. *)
-Definition psi_exponent (m : nat) (K : nat -> nat) (c : nat -> nat -> R) (t : R) : R
+Definition psi_exponent `{lem : ExcludedMiddle} `{ua : Univalence}
+    (m : nat) (K : nat -> nat) (c : nat -> nat -> R) (t : R) : R
   := sum_range (fun j => sum_range (fun q => c j q * / iter_ln_seg (S j) (S q) t) (K j)) m.
 
 (** [|Σ_{j<m} Σ_{q<K_j} c_{j,q} / ∏ ln∘ʳ t| ≤ Σ |c_{j,q}| / ln∘ᵐ t]. *)
-Lemma psi_exponent_abs (Mx : nat) (t : R) (hx : forall r, (r <= Mx)%nat -> 1 ≤ iter_ln r t)
+Lemma psi_exponent_abs `{lem : ExcludedMiddle} `{ua : Univalence}
+    (Mx : nat) (t : R) (hx : forall r, (r <= Mx)%nat -> 1 ≤ iter_ln r t)
   (m : nat) (hm : (m <= Mx)%nat) (K : nat -> nat)
   (hK : forall j, (j < m)%nat -> (j + K j <= Mx)%nat) (c : nat -> nat -> R)
   : Rabs (psi_exponent m K c t)
@@ -285,7 +291,8 @@ Qed.
 
 (** Eq. 92, both ways: [exp(-B) ≤ exp(-Σ) ≤ exp(B)] with
     [B = Σ |c_{j,q}| / ln∘ᵐ t]. *)
-Theorem psi_bounds (Mx : nat) (t : R) (hx : forall r, (r <= Mx)%nat -> 1 ≤ iter_ln r t)
+Theorem psi_bounds `{lem : ExcludedMiddle} `{ua : Univalence}
+    (Mx : nat) (t : R) (hx : forall r, (r <= Mx)%nat -> 1 ≤ iter_ln r t)
   (m : nat) (hm : (m <= Mx)%nat) (K : nat -> nat)
   (hK : forall j, (j < m)%nat -> (j + K j <= Mx)%nat) (c : nat -> nat -> R)
   : exp (- (sum_range (fun j => sum_range (fun q => Rabs (c j q)) (K j)) m * / iter_ln m t))
@@ -314,22 +321,26 @@ Section Stages.
   Local Notation wc := (w_check X sep eta heta).
 
   (** Eq. 81: [h_m(t) = w̃_m + Σ_{j<m} w̌_{m,j} / ∏_{r=j+1}^{m} ln∘ʳ t]. *)
-  Definition h_stage (m : nat) (t : R) : fvec (R := R) d := h_comb m (wt m) (wc m) t.
+  Definition h_stage `{lem : ExcludedMiddle} `{ua : Univalence}
+      (m : nat) (t : R) : fvec (R := R) d := h_comb m (wt m) (wc m) t.
 
   (** Eq. 84. *)
-  Theorem h_stage_bounded (m : nat) (t : R) (hx : forall r, (r <= m)%nat -> 1 ≤ iter_ln r t)
+  Theorem h_stage_bounded `{lem : ExcludedMiddle} `{ua : Univalence}
+      (m : nat) (t : R) (hx : forall r, (r <= m)%nat -> 1 ≤ iter_ln r t)
     : nrm (h_stage m t) ≤ nrm (wt m) + sum_range (fun j => nrm (wc m j)) m.
   Proof. exact (h_comb_norm m (wt m) (wc m) t hx). Qed.
 
   (** Eq. 85, for the forward increment in place of the derivative. *)
-  Theorem h_stage_step (m : nat) (t : R) (hx : forall r, (r <= m)%nat -> 1 ≤ iter_ln r t)
+  Theorem h_stage_step `{lem : ExcludedMiddle} `{ua : Univalence}
+      (m : nat) (t : R) (hx : forall r, (r <= m)%nat -> 1 ≤ iter_ln r t)
     : nrm (h_stage m (t + 1) - h_stage m t)
       ≤ sum_range (fun j => INR (m - j) * nrm (wc m j)) m
         * / (iter_ln_prod (S m) t * iter_ln m t).
   Proof. exact (h_comb_step m (wt m) (wc m) t hx). Qed.
 
   (** Eq. 85's bound, for the forward increment, is summable. *)
-  Theorem h_stage_step_series (m : nat) (a : R) (ha : forall r, (r <= m)%nat -> 1 ≤ iter_ln r a)
+  Theorem h_stage_step_series `{lem : ExcludedMiddle} `{ua : Univalence}
+      (m : nat) (a : R) (ha : forall r, (r <= m)%nat -> 1 ≤ iter_ln r a)
     (T : nat)
     : sum_range (fun t => nrm (h_stage m (a + INR (S t) + 1) - h_stage m (a + INR (S t)))) T
       ≤ sum_range (fun j => INR (m - j) * nrm (wc m j)) m * / iter_ln m a.
@@ -338,12 +349,14 @@ Section Stages.
   (** Eq. 91 at the point [xᵢ] and the paper's stage [m + 1], with the
       stages [l < Ms]: the terms [⟨xᵢ, w̌_{l,j}⟩ / ∏_{r=j+1}^{l} ln∘ʳ t],
       [j < m], [j < l < Ms]. *)
-  Definition psi_stage (Ms m : nat) (i : Fin N) (t : R) : R
+  Definition psi_stage `{lem : ExcludedMiddle} `{ua : Univalence}
+      (Ms m : nat) (i : Fin N) (t : R) : R
     := exp (- psi_exponent m (fun j => (Ms - S j)%nat)
                 (fun j q => dot (X i) (wc (S j + q)%nat j)) t).
 
   (** Eq. 92, with [C = Σ |⟨xᵢ, w̌_{l,j}⟩|] and both bounds two-sided. *)
-  Theorem psi_stage_bounds (Mx Ms m : nat) (i : Fin N) (t : R)
+  Theorem psi_stage_bounds `{lem : ExcludedMiddle} `{ua : Univalence}
+      (Mx Ms m : nat) (i : Fin N) (t : R)
     (hx : forall r, (r <= Mx)%nat -> 1 ≤ iter_ln r t) (hm : (m <= Mx)%nat)
     (hMs : (Ms <= S Mx)%nat)
     : exp (- (sum_range (fun j => sum_range (fun q => Rabs (dot (X i) (wc (S j + q)%nat j)))
@@ -365,9 +378,11 @@ End Stages.
 
 (** * 5. Examples *)
 
-Example h_coef_two_zero (t : R) : h_coef 2 0 t = / (1 * ln t * ln (ln t)) := idpath.
+Example h_coef_two_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+    (t : R) : h_coef 2 0 t = / (1 * ln t * ln (ln t)) := idpath.
 
-Example psi_exponent_one (K : nat -> nat) (c : nat -> nat -> R) (t : R)
+Example psi_exponent_one `{lem : ExcludedMiddle} `{ua : Univalence}
+    (K : nat -> nat) (c : nat -> nat -> R) (t : R)
   : psi_exponent 1 K c t
     = 0 + sum_range (fun q => c 0%nat q * / iter_ln_seg 1 (S q) t) (K 0%nat) := idpath.
 
@@ -375,9 +390,8 @@ Section HExamples.
 
   Context `{Funext} {d : nat}.
 
-  Example h_comb_one (w0 : fvec (R := R) d) (w : nat -> fvec (R := R) d) (t : R)
+  Example h_comb_one `{lem : ExcludedMiddle} `{ua : Univalence}
+      (w0 : fvec (R := R) d) (w : nat -> fvec (R := R) d) (t : R)
     : h_comb 1 w0 w t = w0 + (0 + scalar (/ (1 * ln t)) (w 0%nat)) := idpath.
 
 End HExamples.
-
-End Classical.

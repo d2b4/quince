@@ -46,14 +46,10 @@ From Quince.Probability Require Import FiniteSpace BernoulliHistory TwoPointBoun
   MassTwoPoint AdaptiveHistory.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The affinity of two models' records *)
 
-Lemma draw_mass_pos (p : R) (hp : 0 < p) (hp1 : p < 1) (b : Bool) : 0 < draw_mass p b.
+Lemma draw_mass_pos `{lem : ExcludedMiddle} `{ua : Univalence}
+    (p : R) (hp : 0 < p) (hp1 : p < 1) (b : Bool) : 0 < draw_mass p b.
 Proof. destruct b; cbn; linarith. Qed.
 
 Section AdaptiveAffinity.
@@ -66,7 +62,7 @@ Section AdaptiveAffinity.
   Local Notation Q := (adapt_mass q1 sel).
 
   (** The log likelihood ratio of a record. *)
-  Fixpoint log_ratio (t : nat) : hist t -> R :=
+  Fixpoint log_ratio `{lem : ExcludedMiddle} `{ua : Univalence} (t : nat) : hist t -> R :=
     match t return hist t -> R with
     | O => fun _ => 0
     | S t => fun w => log_ratio t (fst w)
@@ -75,13 +71,14 @@ Section AdaptiveAffinity.
     end.
 
   (** The chi-square cost of a record's draws. *)
-  Fixpoint chi_cost (t : nat) : hist t -> R :=
+  Fixpoint chi_cost `{lem : ExcludedMiddle} `{ua : Univalence} (t : nat) : hist t -> R :=
     match t return hist t -> R with
     | O => fun _ => 0
     | S t => fun w => chi_cost t (fst w) + chi2 (q0 (sel t (fst w))) (q1 (sel t (fst w)))
     end.
 
-  Lemma mass_log_ratio (t : nat) (w : hist t) : Q t w = P t w * exp (log_ratio t w).
+  Lemma mass_log_ratio `{lem : ExcludedMiddle} `{ua : Univalence}
+      (t : nat) (w : hist t) : Q t w = P t w * exp (log_ratio t w).
   Proof.
     induction t as [| t IH]; cbn.
     - rewrite exp_0. cring_paths.
@@ -93,7 +90,7 @@ Section AdaptiveAffinity.
   Qed.
 
   (** The expected log ratio is at least minus the expected cost. *)
-  Lemma log_ratio_mean (t : nat)
+  Lemma log_ratio_mean `{lem : ExcludedMiddle} `{ua : Univalence} (t : nat)
     : - fsum (fun w => P t w * chi_cost t w) ≤ fsum (fun w => P t w * log_ratio t w).
   Proof.
     induction t as [| t IH].
@@ -135,7 +132,7 @@ Section AdaptiveAffinity.
 
   (** The affinity of the two laws of the records is at least
       [exp (-E_P[C] / 2)]. *)
-  Theorem adapt_affinity (t : nat)
+  Theorem adapt_affinity `{lem : ExcludedMiddle} `{ua : Univalence} (t : nat)
     : exp (- fsum (fun w => P t w * chi_cost t w) * / 2)
       ≤ fsum (fun w => sqrt (P t w * Q t w)).
   Proof.
@@ -169,7 +166,7 @@ Section AdaptiveAffinity.
 
   (** A test answering [q₁] on [A] and [q₀] off it errs with
       probability at least [exp (-E_P[C]) / 2]. *)
-  Theorem adapt_two_point (t : nat) (A : hist t -> Bool)
+  Theorem adapt_two_point `{lem : ExcludedMiddle} `{ua : Univalence} (t : nat) (A : hist t -> Bool)
     : exp (- fsum (fun w => P t w * chi_cost t w))
       ≤ 2 * (prob (P0 t) (ev_not (P0 t) A) + prob (P1 t) A).
   Proof.
@@ -196,7 +193,8 @@ Section AdaptiveAffinity.
   (** An estimator of the records misses [c₀] under [q₀] or [c₁] under
       [q₁] by more than [ε], when [c₀ + 2ε < c₁], with the two
       probabilities summing to at least [exp (-E_P[C]) / 2]. *)
-  Theorem adapt_two_point_estimate (t : nat) (f : hist t -> R) (c0 c1 ε : R)
+  Theorem adapt_two_point_estimate `{lem : ExcludedMiddle} `{ua : Univalence}
+      (t : nat) (f : hist t -> R) (c0 c1 ε : R)
     (gap : c0 + 2 * ε < c1)
     : exp (- fsum (fun w => P t w * chi_cost t w))
       ≤ 2 * (prob (P0 t) (miss f c0 ε : event (P0 t)) + prob (P1 t) (miss f c1 ε : event (P1 t))).
@@ -217,10 +215,10 @@ End AdaptiveAffinity.
 
 (** * 3. Examples *)
 
-Example chi_cost_zero {Z : Type} (q0 q1 : Z -> R) (sel : sampler Z)
+Example chi_cost_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+    {Z : Type} (q0 q1 : Z -> R) (sel : sampler Z)
   : chi_cost q0 q1 sel 0%nat tt = 0 := idpath.
 
-Example log_ratio_one {Z : Type} (q0 q1 : Z -> R) (sel : sampler Z)
+Example log_ratio_one `{lem : ExcludedMiddle} `{ua : Univalence}
+    {Z : Type} (q0 q1 : Z -> R) (sel : sampler Z)
   : log_ratio q0 q1 sel 1%nat (tt, true) = 0 + ln (q1 (sel 0%nat tt) / q0 (sel 0%nat tt)) := idpath.
-
-End Classical.

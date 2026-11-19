@@ -49,11 +49,6 @@ From Quince.MDP Require Import Pmf PmfExpectation Mdp.
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section FiniteHorizon.
 
   Context {X : Type} {A : X -> Type} (t : forall s, A s -> Pmf X)
@@ -63,35 +58,36 @@ Section FiniteHorizon.
 
   (** * 1. The distribution after a list of rules *)
 
-  Definition step (ρ : DecRule (A := A)) (p : Pmf X) : Pmf X := pmf_bind p (fun s => t s (ρ s)).
+  Definition step `{ua : Univalence}
+      (ρ : DecRule (A := A)) (p : Pmf X) : Pmf X := pmf_bind p (fun s => t s (ρ s)).
 
-  Fixpoint kleisli_iter (Π : list DecRule) (p : Pmf X) : Pmf X :=
+  Fixpoint kleisli_iter `{ua : Univalence} (Π : list DecRule) (p : Pmf X) : Pmf X :=
     match Π with
     | nil => p
     | ρ :: Π' => kleisli_iter Π' (step ρ p)
     end.
 
-  Lemma kleisli_iter_cons (ρ : DecRule) (Π : list DecRule) (p : Pmf X)
+  Lemma kleisli_iter_cons `{ua : Univalence} (ρ : DecRule) (Π : list DecRule) (p : Pmf X)
     : kleisli_iter (ρ :: Π) p = kleisli_iter Π (step ρ p).
   Proof. reflexivity. Qed.
 
   (** The expected one-step reward of [σ] after the rules [Π]. *)
-  Definition expt_reward_gen (p : Pmf X) (Π : list DecRule) (σ : DecRule) : R
+  Definition expt_reward_gen `{ua : Univalence} (p : Pmf X) (Π : list DecRule) (σ : DecRule) : R
     := pmf_expect (kleisli_iter Π p) (step_reward σ).
 
   (** * 2. The value of a list of rules *)
 
-  Fixpoint ltv_fin (p : Pmf X) (Π : list DecRule) : R :=
+  Fixpoint ltv_fin `{ua : Univalence} (p : Pmf X) (Π : list DecRule) : R :=
     match Π with
     | nil => 0
     | ρ :: Π' => pmf_expect p (step_reward ρ) + γ * ltv_fin (step ρ p) Π'
     end.
 
-  Theorem ltv_fin_cons (ρ : DecRule) (Π : list DecRule) (p : Pmf X)
+  Theorem ltv_fin_cons `{ua : Univalence} (ρ : DecRule) (Π : list DecRule) (p : Pmf X)
     : ltv_fin p (ρ :: Π) = pmf_expect p (step_reward ρ) + γ * ltv_fin (step ρ p) Π.
   Proof. reflexivity. Qed.
 
-  Corollary ltv_fin_ret (ρ : DecRule) (Π : list DecRule) (s : X)
+  Corollary ltv_fin_ret `{ua : Univalence} (ρ : DecRule) (Π : list DecRule) (s : X)
     : ltv_fin (pmf_ret s) (ρ :: Π) = step_reward ρ s + γ * ltv_fin (t s (ρ s)) Π.
   Proof. rewrite ltv_fin_cons, pmf_expect_ret. unfold step. rewrite pmf_bind_ret_l. reflexivity. Qed.
 
@@ -104,7 +100,7 @@ Section FiniteHorizon.
     | S n' => u O :: prefix (fun k => u (S k)) n'
     end.
 
-  Theorem ltv_fin_sum (u : nat -> DecRule) (n : nat) (p : Pmf X)
+  Theorem ltv_fin_sum `{ua : Univalence} (u : nat -> DecRule) (n : nat) (p : Pmf X)
     : ltv_fin p (prefix u n)
       = sum_range (fun k => pow γ k * expt_reward_gen p (prefix u k) (u k)) n.
   Proof.
@@ -119,7 +115,7 @@ Section FiniteHorizon.
 
   (** * 4. The stationary case *)
 
-  Lemma kleisli_iter_stationary (σ : DecRule) (k : nat) (p : Pmf X)
+  Lemma kleisli_iter_stationary `{ua : Univalence} (σ : DecRule) (k : nat) (p : Pmf X)
     : kleisli_iter (prefix (fun _ => σ) k) p = pmf_bind p (stoch_iter t σ k).
   Proof.
     revert p. induction k as [| k IH]; intros p.
@@ -127,7 +123,7 @@ Section FiniteHorizon.
     - refine (IH (step σ p) @ _). exact (pmf_bind_assoc _ _ _).
   Qed.
 
-  Theorem ltv_fin_stationary (σ : DecRule) (init : X) (n : nat)
+  Theorem ltv_fin_stationary `{ua : Univalence} (σ : DecRule) (init : X) (n : nat)
     : ltv_fin (pmf_ret init) (prefix (fun _ => σ) n)
       = sum_range (fun k => pow γ k * expt_reward t reward σ init k) n.
   Proof.
@@ -135,7 +131,8 @@ Section FiniteHorizon.
     unfold expt_reward_gen. rewrite kleisli_iter_stationary, pmf_bind_ret_l. reflexivity.
   Qed.
 
-  Theorem ltv_fin_lim `{Finite X} (hγ0 : 0 ≤ γ) (hγ1 : γ < 1) (σ : DecRule) (init : X)
+  Theorem ltv_fin_lim `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{Finite X} (hγ0 : 0 ≤ γ) (hγ1 : γ < 1) (σ : DecRule) (init : X)
     : Un_cv (fun n => ltv_fin (pmf_ret init) (prefix (fun _ => σ) n))
         (ltv t reward σ γ hγ0 hγ1 init).
   Proof.
@@ -152,18 +149,19 @@ Example prefix_constant {X : Type} {A : X -> Type} (σ : DecRule (A := A))
   : prefix (fun _ => σ) 2 = σ :: σ :: nil.
 Proof. reflexivity. Qed.
 
-Example kleisli_iter_one {X : Type} {A : X -> Type} (t : forall s, A s -> Pmf X)
+Example kleisli_iter_one `{ua : Univalence} {X : Type} {A : X -> Type} (t : forall s, A s -> Pmf X)
   (ρ : DecRule (A := A)) (p : Pmf X)
   : kleisli_iter t (ρ :: nil) p = pmf_bind p (fun s => t s (ρ s)).
 Proof. reflexivity. Qed.
 
-Example expt_reward_gen_nil {X : Type} {A : X -> Type} (t : forall s, A s -> Pmf X)
+Example expt_reward_gen_nil `{ua : Univalence}
+    {X : Type} {A : X -> Type} (t : forall s, A s -> Pmf X)
   (reward : forall s, A s -> X -> R) (σ : DecRule (A := A)) (s : X)
   : expt_reward_gen t reward (pmf_ret s) nil σ = step_reward t reward σ s.
 Proof. exact (pmf_expect_ret _ _). Qed.
 
 (** One state, one action paid [r]: two steps are worth [r + γ r]. *)
-Example ltv_fin_two (r γ : R)
+Example ltv_fin_two `{ua : Univalence} (r γ : R)
   : ltv_fin (A := fun _ : Unit => Unit) (fun _ _ => pmf_ret tt) (fun _ _ _ => r) γ
       (pmf_ret tt) ((fun _ => tt) :: (fun _ => tt) :: nil)
     = r + γ * r.
@@ -171,5 +169,3 @@ Proof.
   rewrite ltv_fin_ret, ltv_fin_ret. unfold step_reward. rewrite !pmf_expect_ret.
   cbn [ltv_fin]. cring_paths.
 Qed.
-
-End Classical.

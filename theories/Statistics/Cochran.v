@@ -42,11 +42,6 @@ From Quince.LinearAlgebra Require Import Symmetric DotProduct EuclideanNorm Symm
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section Cochran.
 
   Context `{Funext}.
@@ -54,7 +49,8 @@ Section Cochran.
   (** * 1. Sums of matrices *)
 
   (** Non-negative terms whose sum is at most the [j]-th vanish off [j]. *)
-  Lemma sum_fin_others_zero {k : nat} (f : Fin k -> R) (hf : forall l, 0 ≤ f l) (j : Fin k)
+  Lemma sum_fin_others_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+      {k : nat} (f : Fin k -> R) (hf : forall l, 0 ≤ f l) (j : Fin k)
     (h : sum_fin k f ≤ f j) (i : Fin k) (hij : i <> j)
     : f i = 0.
   Proof.
@@ -79,7 +75,7 @@ Section Cochran.
     (hsum : forall u v, sum_fin k (fun i => A i u v) = M u v)
     (hs : forall i, matrix_symmetric (A i)).
 
-  Lemma mult_sum_l (B : matrix (R := R) n n) (u v : Fin n)
+  Lemma mult_sum_l `{ua : Univalence} (B : matrix (R := R) n n) (u v : Fin n)
     : matrix_mult M B u v = sum_fin k (fun i => matrix_mult (A i) B u v).
   Proof.
     unfold matrix_mult.
@@ -88,7 +84,7 @@ Section Cochran.
     exact (sum_fin_swap n k _).
   Qed.
 
-  Lemma mult_sum_r (B : matrix (R := R) n n) (u v : Fin n)
+  Lemma mult_sum_r `{ua : Univalence} (B : matrix (R := R) n n) (u v : Fin n)
     : matrix_mult B M u v = sum_fin k (fun i => matrix_mult B (A i) u v).
   Proof.
     unfold matrix_mult.
@@ -98,7 +94,7 @@ Section Cochran.
   Qed.
 
   (** [xᵀ M x = Σᵢ xᵀ Aᵢ x]. *)
-  Lemma quad_sum (x : fvec (R := R) n)
+  Lemma quad_sum `{ua : Univalence} (x : fvec (R := R) n)
     : dot x (matrix_apply M x) = sum_fin k (fun i => dot x (matrix_apply (A i) x)).
   Proof.
     unfold dot, matrix_apply.
@@ -113,7 +109,8 @@ Section Cochran.
 
   (** * 2. (a) and (b) give (c); Theorem I *)
 
-  Theorem cochran_orthogonal (hi : forall i, idempotent (A i)) (hM : matrix_symmetric M)
+  Theorem cochran_orthogonal `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hi : forall i, idempotent (A i)) (hM : matrix_symmetric M)
     (hMi : idempotent M) (i j : Fin k) (hij : i <> j) (u v : Fin n)
     : matrix_mult (A i) (A j) u v = 0.
   Proof.
@@ -132,7 +129,7 @@ Section Cochran.
 
   (** * 3. (b) and (c) give (a) *)
 
-  Theorem cochran_idempotent_sum (hi : forall i, idempotent (A i))
+  Theorem cochran_idempotent_sum `{ua : Univalence} (hi : forall i, idempotent (A i))
     (hc : forall i j, i <> j -> forall u v, matrix_mult (A i) (A j) u v = 0)
     : idempotent M.
   Proof.
@@ -144,7 +141,7 @@ Section Cochran.
 
   (** * 4. (a) and (c) give (b) *)
 
-  Theorem cochran_idempotent_terms (hMi : idempotent M)
+  Theorem cochran_idempotent_terms `{lem : ExcludedMiddle} `{ua : Univalence} (hMi : idempotent M)
     (hc : forall i j, i <> j -> forall u v, matrix_mult (A i) (A j) u v = 0) (i : Fin k)
     : idempotent (A i).
   Proof.
@@ -166,7 +163,8 @@ Section CochranOne.
 
   (** Theorem I: symmetric idempotent [A₁, …, A_k] summing to [I] have
       [Aᵢ Aⱼ = 0] for [i ≠ j]. *)
-  Theorem cochran_one {k n : nat} (A : Fin k -> matrix (R := R) n n)
+  Theorem cochran_one `{lem : ExcludedMiddle} `{ua : Univalence}
+      {k n : nat} (A : Fin k -> matrix (R := R) n n)
     (hs : forall i, matrix_symmetric (A i)) (hi : forall i, idempotent (A i))
     (hsum : forall u v, sum_fin k (fun i => A i u v) = identity_matrix n u v)
     (i j : Fin k) (hij : i <> j) (u v : Fin n)
@@ -177,5 +175,3 @@ Section CochranOne.
   Qed.
 
 End CochranOne.
-
-End Classical.

@@ -103,7 +103,7 @@ Section Iterates.
     revert j. induction k as [| k IH]; intro j.
     - exact (@measurable_real_const _ _ Ω (F 0) (filtration_sigma 0) (θ0 j)).
     - pose proof (fun i => measurable_filtration_le F k (S k) (leq_succ_r (leq_refl k)) _ (IH i)) as IH'.
-      pose proof (@measurable_select _ _ Ω (F (S k)) (filtration_sigma (S k)) (X * X) _ (smp k)
+      pose proof (@measurable_select Ω (F (S k)) (filtration_sigma (S k)) _ _ (X * X) _ (smp k)
                     (fun xy => transport (F (S k))
                                  (path_forall _ _ (fun z => ap (@Build_HProp (smp k z = xy)) (path_ishprop _ _)))
                                  (hsm k xy))

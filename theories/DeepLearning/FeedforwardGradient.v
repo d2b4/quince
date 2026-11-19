@@ -49,15 +49,11 @@ From Quince.DeepLearning Require Import Feedforward.
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Networks as vector expressions *)
 
 (** The network [N] fed by the expression [u]. *)
-Fixpoint ffnet_vexpr_on (p : Primitive) {n k m : nat} (N : ffnet k m)
+Fixpoint ffnet_vexpr_on `{lem : ExcludedMiddle} `{ua : Univalence}
+    (p : Primitive) {n k m : nat} (N : ffnet k m)
   : vexpr n k -> vexpr n m
   := match N in ffnet k' m' return vexpr n k' -> vexpr n m' with
      | @ffnet_affine _ _ W b => fun u => vx_add (vx_matvec W u) (vx_const b)
@@ -65,16 +61,19 @@ Fixpoint ffnet_vexpr_on (p : Primitive) {n k m : nat} (N : ffnet k m)
          ffnet_vexpr_on p N' (vx_map p (vx_add (vx_matvec W u) (vx_const b)))
      end.
 
-Definition ffnet_vexpr (p : Primitive) {n m : nat} (N : ffnet n m) : vexpr n m
+Definition ffnet_vexpr `{lem : ExcludedMiddle} `{ua : Univalence}
+    (p : Primitive) {n m : nat} (N : ffnet n m) : vexpr n m
   := ffnet_vexpr_on p N (vx_input (n := n)).
 
-Example ffnet_vexpr_layer (p : Primitive) {n h m : nat} (W : matrix (R := R) h n)
+Example ffnet_vexpr_layer `{lem : ExcludedMiddle} `{ua : Univalence}
+    (p : Primitive) {n h m : nat} (W : matrix (R := R) h n)
   (b : fvec (R := R) h) (V : matrix (R := R) m h) (c : fvec (R := R) m)
   : ffnet_vexpr p (ffnet_layer W b (ffnet_affine V c))
     = vx_add (vx_matvec V (vx_map p (vx_add (vx_matvec W vx_input) (vx_const b)))) (vx_const c)
   := idpath.
 
-Lemma ffnet_vexpr_on_eval (p : Primitive) {n k m : nat} (N : ffnet k m) (u : vexpr n k)
+Lemma ffnet_vexpr_on_eval `{lem : ExcludedMiddle} `{ua : Univalence}
+    (p : Primitive) {n k m : nat} (N : ffnet k m) (u : vexpr n k)
   (x : fvec (R := R) n)
   : vexpr_eval (ffnet_vexpr_on p N u) x = ffnet_eval (prim_fun p) N (vexpr_eval u x).
 Proof.
@@ -84,7 +83,8 @@ Proof.
 Qed.
 
 (** The expression computes the network. *)
-Corollary ffnet_vexpr_eval (p : Primitive) {n m : nat} (N : ffnet n m) (x : fvec (R := R) n)
+Corollary ffnet_vexpr_eval `{lem : ExcludedMiddle} `{ua : Univalence}
+    (p : Primitive) {n m : nat} (N : ffnet n m) (x : fvec (R := R) n)
   : vexpr_eval (ffnet_vexpr p N) x = ffnet_eval (prim_fun p) N x.
 Proof. exact (ffnet_vexpr_on_eval p N vx_input x). Qed.
 
@@ -94,7 +94,8 @@ Section Gradients.
 
   (** The backward pass through a network fed by [u] is [u]'s backward
       pass at the network's own. *)
-  Lemma ffnet_vexpr_on_backward (p : Primitive) {n k m : nat} (N : ffnet k m)
+  Lemma ffnet_vexpr_on_backward `{lem : ExcludedMiddle} `{ua : Univalence}
+      (p : Primitive) {n k m : nat} (N : ffnet k m)
     (u : vexpr n k) (x : fvec (R := R) n) (a : fvec (R := R) m)
     : vexpr_backward (ffnet_vexpr_on p N u) x a
       = vexpr_backward u x (vexpr_backward (ffnet_vexpr p N) (vexpr_eval u x) a).
@@ -111,7 +112,8 @@ Section Gradients.
 
   (** * 2. The gradient in the input *)
 
-  Theorem ffnet_grad_input (p : Primitive) {n m : nat} (N : ffnet n m) (x : fvec (R := R) n)
+  Theorem ffnet_grad_input `{lem : ExcludedMiddle} `{ua : Univalence}
+      (p : Primitive) {n m : nat} (N : ffnet n m) (x : fvec (R := R) n)
     (a : fvec (R := R) m)
     : HasGradientAt (fun y => dot a (ffnet_eval (prim_fun p) N y)) x
         (vexpr_backward (ffnet_vexpr p N) x a).
@@ -124,20 +126,23 @@ Section Gradients.
 
   (** [δᵢ]: the backward pass of the rest of the network at the activated
       layer, times the activation's derivative at the pre-activation. *)
-  Definition ffnet_delta (p : Primitive) {n h m : nat} (W : matrix (R := R) h n)
+  Definition ffnet_delta `{lem : ExcludedMiddle} `{ua : Univalence}
+      (p : Primitive) {n h m : nat} (W : matrix (R := R) h n)
     (b : fvec (R := R) h) (N : ffnet h m) (x : fvec (R := R) n) (a : fvec (R := R) m)
     : fvec (R := R) h
     := fun i => vexpr_backward (ffnet_vexpr p N) (act_vec (prim_fun p) (affine W b x)) a i
                 * prim_der p (affine W b x i).
 
-  Example ffnet_delta_affine (p : Primitive) {n h m : nat} (W : matrix (R := R) h n)
+  Example ffnet_delta_affine `{lem : ExcludedMiddle} `{ua : Univalence}
+      (p : Primitive) {n h m : nat} (W : matrix (R := R) h n)
     (b : fvec (R := R) h) (V : matrix (R := R) m h) (c : fvec (R := R) m)
     (x : fvec (R := R) n) (a : fvec (R := R) m) (i : Fin h)
     : ffnet_delta p W b (ffnet_affine V c) x a i
       = (sum_fin m (fun j => a j * V j i) + 0) * prim_der p (affine W b x i)
     := idpath.
 
-  Theorem ffnet_grad_weights (p : Primitive) {n h m : nat}
+  Theorem ffnet_grad_weights `{lem : ExcludedMiddle} `{ua : Univalence}
+      (p : Primitive) {n h m : nat}
     (W : tensor_array (R := R) (h :: n :: nil)) (b : fvec (R := R) h) (N : ffnet h m)
     (x : fvec (R := R) n) (a : fvec (R := R) m)
     : HasArrayGradientAt
@@ -155,5 +160,3 @@ Section Gradients.
   Qed.
 
 End Gradients.
-
-End Classical.

@@ -27,11 +27,6 @@ From Quince.Measure Require Import ExtendedReal SigmaAlgebra MeasurableMap Borel
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 
@@ -41,7 +36,8 @@ Section LpTranslate.
 
   Context `{HasTrChoice 0 nat}.
 
-  Lemma islp_translate (p t : R) (f : R -> R) `{!IsLp lebesgue p f}
+  Lemma islp_translate `{lem : ExcludedMiddle} `{ua : Univalence}
+      (p t : R) (f : R -> R) `{!IsLp lebesgue p f}
     : IsLp lebesgue p (fun x => f (x - t)).
   Proof.
     pose proof (@lp_measurable _ _ _ _ lebesgue p f _).
@@ -51,20 +47,23 @@ Section LpTranslate.
     - exact (integrable_translate t (fun y => power (Rabs (f y)) p)).
   Qed.
 
-  Lemma lp_integral_translate (p : R) (hp : 0 < p) (t : R) (f : R -> R) `{!IsMeasurableMap f}
+  Lemma lp_integral_translate `{lem : ExcludedMiddle} `{ua : Univalence}
+      (p : R) (hp : 0 < p) (t : R) (f : R -> R) `{!IsMeasurableMap f}
     : lp_integral lebesgue p (fun x => f (x - t)) = lp_integral lebesgue p f.
   Proof.
     pose proof (measurable_power p hp f).
     exact (integral_translate t (fun y => power (Rabs (f y)) p)).
   Qed.
 
-  Lemma lp_norm_translate (p : R) (hp : 0 < p) (t : R) (f : R -> R) `{!IsMeasurableMap f}
+  Lemma lp_norm_translate `{lem : ExcludedMiddle} `{ua : Univalence}
+      (p : R) (hp : 0 < p) (t : R) (f : R -> R) `{!IsMeasurableMap f}
     : lp_norm lebesgue p (fun x => f (x - t)) = lp_norm lebesgue p f.
   Proof. unfold lp_norm. rewrite (lp_integral_translate p hp t f). reflexivity. Qed.
 
   (** [‖f_s - f_t‖ₚ = ‖f - f_(t - s)‖ₚ]: the first is the translate by
       [s] of the second. *)
-  Lemma lp_norm_translate_diff (p : R) (hp : 0 < p) (s t : R) (f : R -> R) `{!IsMeasurableMap f}
+  Lemma lp_norm_translate_diff `{lem : ExcludedMiddle} `{ua : Univalence}
+      (p : R) (hp : 0 < p) (s t : R) (f : R -> R) `{!IsMeasurableMap f}
     : lp_norm lebesgue p (fun x => f (x - s) - f (x - t))
       = lp_norm lebesgue p (fun x => f x - f (x - (t - s))).
   Proof.
@@ -78,7 +77,8 @@ Section LpTranslate.
   Qed.
 
   (** [‖f - f_t‖ₚ ≤ 2 ‖f‖ₚ] for [1 ≤ p]. *)
-  Lemma lp_norm_translate_le (p : R) (hp : 1 ≤ p) (f : R -> R) `{!IsLp lebesgue p f} (t : R)
+  Lemma lp_norm_translate_le `{lem : ExcludedMiddle} `{ua : Univalence}
+      (p : R) (hp : 1 ≤ p) (f : R -> R) `{!IsLp lebesgue p f} (t : R)
     : lp_norm lebesgue p (fun x => f x - f (x - t)) ≤ (1 + 1) * lp_norm lebesgue p f.
   Proof.
     assert (hp0 : 0 < p) by (pose proof Rlt_0_1; linarith).
@@ -89,5 +89,3 @@ Section LpTranslate.
   Qed.
 
 End LpTranslate.
-
-End Classical.

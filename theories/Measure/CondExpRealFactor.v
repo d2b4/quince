@@ -111,8 +111,8 @@ Section Factor.
     : integral mu (fun x => D x * W x) = 0.
   Proof.
     pose proof (measurable_of_sub G sub W mW).
-    pose proof (@measurable_of_real _ _ X G sG W mW) as mp.
-    pose proof (@measurable_of_real _ _ X G sG _ (@measurable_real_opp _ _ X G sG W mW)) as mn.
+    pose proof (@measurable_of_real X G sG _ _ W mW) as mp.
+    pose proof (@measurable_of_real X G sG _ _ _ (@measurable_real_opp _ _ X G sG W mW)) as mn.
     pose proof (lintegral_factor_of_sets mu G sG sub (Dp D) (Dn D) (lintegral_parts_of_sets D hD) _ mp)
       as ep.
     pose proof (lintegral_factor_of_sets mu G sG sub (Dp D) (Dn D) (lintegral_parts_of_sets D hD) _ mn)

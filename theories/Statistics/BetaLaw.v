@@ -40,11 +40,6 @@ From Quince.Probability Require Import UnitIntervalCuts DensityUnitInterval.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 
@@ -56,15 +51,18 @@ Section BetaLaw.
 
   Local Notation beta_unit a b := (unit_cut (beta_integrand a b)).
 
-  Lemma beta_unit_nonneg (a b x : R) : 0 ≤ beta_unit a b x.
+  Lemma beta_unit_nonneg `{lem : ExcludedMiddle} `{ua : Univalence}
+      (a b x : R) : 0 ≤ beta_unit a b x.
   Proof.
     exact (unit_cut_nonneg _ (fun t _ _ => Rlt_le_incl _ _ (beta_integrand_pos a b t)) x).
   Qed.
 
-  #[local] Instance measurable_beta_unit (a b : R) : IsMeasurableMap (beta_unit a b)
+  #[local] Instance measurable_beta_unit `{lem : ExcludedMiddle} `{ua : Univalence}
+      (a b : R) : IsMeasurableMap (beta_unit a b)
     := measurable_unit_cut _ (continuity_beta_integrand a b).
 
-  Lemma lintegral_beta_unit (a b : R) (ha : 0 < a) (hb : 0 < b)
+  Lemma lintegral_beta_unit `{lem : ExcludedMiddle} `{ua : Univalence}
+      (a b : R) (ha : 0 < a) (hb : 0 < b)
     : lintegral lebesgue (fun x => of_real (beta_unit a b x)) = of_real (beta a b ha hb).
   Proof.
     assert (e : (fun t => beta_integrand a b (1 - t)) = beta_integrand b a)
@@ -74,7 +72,8 @@ Section BetaLaw.
              (transport (fun f => is_improper_left f 0 (/ 2) _) e^ (beta_head b a hb).2)).
   Qed.
 
-  #[local] Instance integrable_beta_unit (a b : R) (ha : 0 < a) (hb : 0 < b)
+  #[local] Instance integrable_beta_unit `{lem : ExcludedMiddle} `{ua : Univalence}
+      (a b : R) (ha : 0 < a) (hb : 0 < b)
     : IsIntegrable lebesgue (beta_unit a b).
   Proof.
     split; [exact _ |].
@@ -83,7 +82,8 @@ Section BetaLaw.
     rewrite (lintegral_beta_unit a b ha hb). exact (of_real_ne_infty _).
   Qed.
 
-  Theorem integral_beta_unit (a b : R) (ha : 0 < a) (hb : 0 < b)
+  Theorem integral_beta_unit `{lem : ExcludedMiddle} `{ua : Univalence}
+      (a b : R) (ha : 0 < a) (hb : 0 < b)
     : integral lebesgue (beta_unit a b) = beta a b ha hb.
   Proof.
     rewrite (integral_nonneg_eq lebesgue _ (beta_unit_nonneg a b)), (lintegral_beta_unit a b ha hb).
@@ -92,10 +92,12 @@ Section BetaLaw.
 
   (** * 2. The beta density *)
 
-  Definition beta_dens (a b : R) (ha : 0 < a) (hb : 0 < b) (x : R) : R
+  Definition beta_dens `{lem : ExcludedMiddle} `{ua : Univalence}
+      (a b : R) (ha : 0 < a) (hb : 0 < b) (x : R) : R
     := / beta a b ha hb * beta_unit a b x.
 
-  Example beta_dens_at (a b : R) (ha : 0 < a) (hb : 0 < b) (x : R)
+  Example beta_dens_at `{lem : ExcludedMiddle} `{ua : Univalence}
+      (a b : R) (ha : 0 < a) (hb : 0 < b) (x : R)
     : beta_dens a b ha hb x = / beta a b ha hb * (rind unit_open x * beta_integrand a b x)
     := idpath.
 
@@ -103,31 +105,37 @@ Section BetaLaw.
 
   Context (a b : R) (ha : 0 < a) (hb : 0 < b).
 
-  Lemma beta_dens_formula (x : R) (h0 : 0 < x) (h1 : x < 1)
+  Lemma beta_dens_formula `{lem : ExcludedMiddle} `{ua : Univalence}
+      (x : R) (h0 : 0 < x) (h1 : x < 1)
     : beta_dens a b ha hb x = Rpower x (a - 1) * Rpower (1 - x) (b - 1) / beta a b ha hb.
   Proof.
     unfold beta_dens, unit_cut. rewrite (rind_in unit_open x (h0, h1)). unfold beta_integrand.
     cring_paths.
   Qed.
 
-  Lemma beta_dens_out (x : R) (no : unit_open x -> Empty) : beta_dens a b ha hb x = 0.
+  Lemma beta_dens_out `{lem : ExcludedMiddle} `{ua : Univalence}
+      (x : R) (no : unit_open x -> Empty) : beta_dens a b ha hb x = 0.
   Proof. unfold beta_dens, unit_cut. rewrite (rind_out unit_open x no). cring_paths. Qed.
 
-  Lemma beta_dens_nonneg (x : R) : 0 ≤ beta_dens a b ha hb x.
+  Lemma beta_dens_nonneg `{lem : ExcludedMiddle} `{ua : Univalence}
+      (x : R) : 0 ≤ beta_dens a b ha hb x.
   Proof.
     apply Rmult_le_pos; [| exact (beta_unit_nonneg a b x)].
     exact (Rlt_le_incl _ _ (Rinv_pos _ (beta_pos a b ha hb))).
   Qed.
 
-  #[local] Instance measurable_beta_dens : IsMeasurableMap (beta_dens a b ha hb).
+  #[local] Instance measurable_beta_dens `{lem : ExcludedMiddle} `{ua : Univalence}
+      : IsMeasurableMap (beta_dens a b ha hb).
   Proof. unfold beta_dens. exact (measurable_real_scal _ _). Qed.
 
-  #[local] Instance integrable_beta_dens : IsIntegrable lebesgue (beta_dens a b ha hb).
+  #[local] Instance integrable_beta_dens `{lem : ExcludedMiddle} `{ua : Univalence}
+      : IsIntegrable lebesgue (beta_dens a b ha hb).
   Proof. pose proof (integrable_beta_unit a b ha hb). unfold beta_dens. exact _. Qed.
 
   (** * 3. Total mass and mean *)
 
-  Theorem integral_beta_dens : integral lebesgue (beta_dens a b ha hb) = 1.
+  Theorem integral_beta_dens `{lem : ExcludedMiddle} `{ua : Univalence}
+      : integral lebesgue (beta_dens a b ha hb) = 1.
   Proof.
     unfold beta_dens.
     rewrite (integral_scal lebesgue _ (beta_unit a b)), (integral_beta_unit a b ha hb).
@@ -136,7 +144,7 @@ Section BetaLaw.
     rewrite Rmult_comm. exact (Rinv_l _ bn).
   Qed.
 
-  Theorem lintegral_beta_dens
+  Theorem lintegral_beta_dens `{lem : ExcludedMiddle} `{ua : Univalence}
     : lintegral lebesgue (fun x => of_real (beta_dens a b ha hb x)) = of_real 1.
   Proof.
     rewrite (lintegral_integral lebesgue _ beta_dens_nonneg).
@@ -144,13 +152,14 @@ Section BetaLaw.
   Qed.
 
   (** The beta law [beta(a, b)], a probability measure on the line. *)
-  Definition beta_law : (R -> HProp) -> ennreal := with_density lebesgue (beta_dens a b ha hb).
+  Definition beta_law `{lem : ExcludedMiddle} `{ua : Univalence}
+      : (R -> HProp) -> ennreal := with_density lebesgue (beta_dens a b ha hb).
 
-  Example beta_law_at (U : R -> HProp)
+  Example beta_law_at `{lem : ExcludedMiddle} `{ua : Univalence} (U : R -> HProp)
     : beta_law U = lintegral lebesgue (fun x => of_real (beta_dens a b ha hb x * rind U x))
     := idpath.
 
-  Theorem beta_law_total : beta_law ⊤ = of_real 1.
+  Theorem beta_law_total `{lem : ExcludedMiddle} `{ua : Univalence} : beta_law ⊤ = of_real 1.
   Proof.
     unfold beta_law. rewrite with_density_at. rewrite <- lintegral_beta_dens.
     apply lintegral_ext. intro x. apply ap.
@@ -158,7 +167,7 @@ Section BetaLaw.
   Qed.
 
   (** [x] times the density of [beta(a, b)] is [a / (a + b)] times that of [beta(a + 1, b)]. *)
-  Lemma beta_dens_shift (ha1 : 0 < a + 1) (x : R)
+  Lemma beta_dens_shift `{lem : ExcludedMiddle} `{ua : Univalence} (ha1 : 0 < a + 1) (x : R)
     : x * beta_dens a b ha hb x = a / (a + b) * beta_dens (a + 1) b ha1 hb x.
   Proof.
     unfold beta_dens. rewrite (beta_succ a b ha hb ha1).
@@ -186,7 +195,8 @@ Section BetaLaw.
 
   End BetaDensity.
 
-  Theorem beta_dens_mean (a b : R) (ha : 0 < a) (hb : 0 < b)
+  Theorem beta_dens_mean `{lem : ExcludedMiddle} `{ua : Univalence}
+      (a b : R) (ha : 0 < a) (hb : 0 < b)
     : integral lebesgue (fun x => x * beta_dens a b ha hb x) = a / (a + b).
   Proof.
     assert (ha1 : 0 < a + 1) by linarith.
@@ -198,5 +208,3 @@ Section BetaLaw.
   Qed.
 
 End BetaLaw.
-
-End Classical.

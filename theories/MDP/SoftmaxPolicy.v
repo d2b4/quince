@@ -46,14 +46,10 @@ From Quince.MDP Require Import Pmf BellmanResidual StochasticPolicy
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Softmax weights *)
 
-Lemma list_sum_exp_pos {B : Type} (l : list B) (f : B -> R) (ne : l <> nil)
+Lemma list_sum_exp_pos `{lem : ExcludedMiddle} `{ua : Univalence}
+    {B : Type} (l : list B) (f : B -> R) (ne : l <> nil)
   : 0 < list_sum (list_map (fun b => exp (f b)) l).
 Proof.
   destruct l as [| b l]; [exact (Empty_rec (ne idpath)) |].
@@ -69,21 +65,25 @@ Section Softmax.
 
   Context {X : Type} {A : X -> Type} (acts : forall s, list (A s)) (ne : forall s, acts s <> nil).
 
-  Definition softmax_Z (θ : forall s, A s -> R) (s : X) : R
+  Definition softmax_Z `{lem : ExcludedMiddle} `{ua : Univalence}
+      (θ : forall s, A s -> R) (s : X) : R
     := list_sum (list_map (fun b => exp (θ s b)) (acts s)).
 
-  Lemma softmax_Z_pos (θ : forall s, A s -> R) (s : X) : 0 < softmax_Z θ s.
+  Lemma softmax_Z_pos `{lem : ExcludedMiddle} `{ua : Univalence}
+      (θ : forall s, A s -> R) (s : X) : 0 < softmax_Z θ s.
   Proof. exact (list_sum_exp_pos _ _ (ne s)). Qed.
 
-  Definition softmax_weight (θ : forall s, A s -> R) (s : X) (a : A s) : R
+  Definition softmax_weight `{lem : ExcludedMiddle} `{ua : Univalence}
+      (θ : forall s, A s -> R) (s : X) (a : A s) : R
     := exp (θ s a) * / softmax_Z θ s.
 
-  Lemma softmax_nonneg (θ : forall s, A s -> R) (s : X) (a : A s) : 0 ≤ softmax_weight θ s a.
+  Lemma softmax_nonneg `{lem : ExcludedMiddle} `{ua : Univalence}
+      (θ : forall s, A s -> R) (s : X) (a : A s) : 0 ≤ softmax_weight θ s a.
   Proof.
     exact (Rlt_le_incl _ _ (Rmult_lt_0_compat _ _ (exp_pos _) (Rinv_pos _ (softmax_Z_pos θ s)))).
   Qed.
 
-  Lemma softmax_sum (θ : forall s, A s -> R) (s : X)
+  Lemma softmax_sum `{lem : ExcludedMiddle} `{ua : Univalence} (θ : forall s, A s -> R) (s : X)
     : list_sum (list_map (softmax_weight θ s) (acts s)) = 1.
   Proof.
     unfold softmax_weight.
@@ -93,7 +93,8 @@ Section Softmax.
       exact (Rinv_l_left (softmax_Z θ s) (Rlt_neq _ (softmax_Z_pos θ s))).
   Qed.
 
-  Definition softmax (θ : forall s, A s -> R) : ListPolicy acts
+  Definition softmax `{lem : ExcludedMiddle} `{ua : Univalence}
+      (θ : forall s, A s -> R) : ListPolicy acts
     := {| lp_weight := softmax_weight θ ; lp_nonneg := softmax_nonneg θ ;
           lp_sum := softmax_sum θ |}.
 
@@ -103,7 +104,7 @@ Section Softmax.
 
   Definition line (v : R) (s : X) (a : A s) : R := θ s a + v * d s a.
 
-  Lemma derivable_line (s : X) (a : A s) (u : R)
+  Lemma derivable_line `{lem : ExcludedMiddle} `{ua : Univalence} (s : X) (a : A s) (u : R)
     : derivable_pt_lim (fun v => line v s a) u (d s a).
   Proof.
     refine (derivable_pt_lim_ext (fun v => θ s a + d s a * v) _ u _ (fun v => _) _).
@@ -114,7 +115,7 @@ Section Softmax.
       cring_paths.
   Qed.
 
-  Lemma derivable_softmax_Z (s : X) (u : R)
+  Lemma derivable_softmax_Z `{lem : ExcludedMiddle} `{ua : Univalence} (s : X) (u : R)
     : derivable_pt_lim (fun v => softmax_Z (line v) s) u
         (list_sum (list_map (fun b => exp (line u s b) * d s b) (acts s))).
   Proof.
@@ -123,7 +124,7 @@ Section Softmax.
   Qed.
 
   (** The weights' derivative: [π(a | s) (d(s, a) - Σ_b π(b | s) d(s, b))]. *)
-  Theorem derivable_softmax (s : X) (a : A s) (u : R)
+  Theorem derivable_softmax `{lem : ExcludedMiddle} `{ua : Univalence} (s : X) (a : A s) (u : R)
     : derivable_pt_lim (fun v => softmax_weight (line v) s a) u
         (softmax_weight (line u) s a
          * (d s a - list_sum (list_map (fun b => softmax_weight (line u) s b * d s b) (acts s)))).
@@ -150,18 +151,14 @@ Section Softmax.
 
 End Softmax.
 
-End Classical.
-
 (** Each needs the context's proof that no list of actions is empty. *)
 #[export] Hint Extern 1 (lt zero (softmax_Z _ _ _)) =>
   solve [simple apply softmax_Z_pos; assumption] : positivity.
 #[export] Hint Extern 1 (le zero (softmax_weight _ _ _ _)) =>
   solve [simple apply softmax_nonneg; assumption] : positivity.
 
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
-Example positivity_softmax {X : Type} {A : X -> Type} (acts : forall s, list (A s))
+Example positivity_softmax `{lem : ExcludedMiddle} `{ua : Univalence}
+    {X : Type} {A : X -> Type} (acts : forall s, list (A s))
   (ne : forall s, acts s <> nil) (θ : forall s, A s -> R) (s : X) (a : A s)
   : 0 ≤ softmax_weight acts θ s a / softmax_Z acts θ s.
 Proof. positivity. Qed.
@@ -180,9 +177,10 @@ Section SoftmaxGradient.
   Local Notation V v := (pol_value t reward acts (pol v) γ hγ0 hγ1).
   Local Notation Q := (pol_q t reward acts (pol u) γ hγ0 hγ1).
 
-  Definition softmax_advantage (x : X) (a : A x) : R := Q x a - V u x.
+  Definition softmax_advantage `{lem : ExcludedMiddle} `{ua : Univalence}
+      (x : X) (a : A x) : R := Q x a - V u x.
 
-  Theorem softmax_policy_gradient (s : X)
+  Theorem softmax_policy_gradient `{lem : ExcludedMiddle} `{ua : Univalence} (s : X)
     : derivable_pt_lim (fun v => V v s) u
         (disc_expect (pol_kernel t acts (pol u)) γ hγ0 hγ1 pol_rule s
            (fun x => list_sum (list_map (fun a => p x a * d x a * softmax_advantage x a) (acts x)))).
@@ -209,7 +207,8 @@ End SoftmaxGradient.
 (** * 4. Examples *)
 
 (** On a one-action support the softmax weight is 1. *)
-Example softmax_one {X : Type} {A : X -> Type} (a0 : forall s, A s) (θ : forall s, A s -> R)
+Example softmax_one `{lem : ExcludedMiddle} `{ua : Univalence}
+    {X : Type} {A : X -> Type} (a0 : forall s, A s) (θ : forall s, A s -> R)
   (s : X)
   : softmax_weight (fun s => a0 s :: nil) θ s (a0 s) = 1.
 Proof.
@@ -218,8 +217,7 @@ Proof.
   exact (Rinv_l _ (Rlt_neq _ (exp_pos _))).
 Qed.
 
-Example line_at_zero {X : Type} {A : X -> Type} (θ d : forall s, A s -> R) (s : X) (a : A s)
+Example line_at_zero `{ua : Univalence}
+    {X : Type} {A : X -> Type} (θ d : forall s, A s -> R) (s : X) (a : A s)
   : line θ d 0 s a = θ s a.
 Proof. unfold line. cring_paths. Qed.
-
-End Classical.

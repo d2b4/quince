@@ -36,11 +36,6 @@ From Quince.Measure Require Import ExtendedArith IntervalLength ExtendedReal
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 #[local] Existing Instance open_R.
@@ -60,13 +55,13 @@ Section Simple.
        | (c, A) :: l => c.1 + srep_mass l
        end.
 
-  Fixpoint srep_finite (l : srep R) : Type
+  Fixpoint srep_finite `{lem : ExcludedMiddle} `{ua : Univalence} (l : srep R) : Type
     := match l with
        | nil => Unit
        | (c, A) :: l => ((0 < c.1 -> lebesgue A <> infty) * srep_finite l)%type
        end.
 
-  Lemma srep_mass_nonneg (l : srep R) : 0 ≤ srep_mass l.
+  Lemma srep_mass_nonneg `{ua : Univalence} (l : srep R) : 0 ≤ srep_mass l.
   Proof.
     induction l as [| [c A] l IH]; cbn [srep_mass].
     - exact (Rle_refl 0).
@@ -75,7 +70,8 @@ Section Simple.
 
   (** A representation below [|s|], for [s] in [Lᵖ], has [λ(Aₖ) < ∞]
       wherever [cₖ > 0]. *)
-  Lemma srep_finite_of_le (p : R) (hp : 0 < p) (s : R -> R) `{!IsLp lebesgue p s}
+  Lemma srep_finite_of_le `{lem : ExcludedMiddle} `{ua : Univalence}
+      (p : R) (hp : 0 < p) (s : R -> R) `{!IsLp lebesgue p s}
     (l : srep R) (ml : srep_measurable l) (b : forall x, srep_rvalue l x ≤ Rabs (s x))
     : srep_finite l.
   Proof.
@@ -112,7 +108,8 @@ Section Simple.
 
   (** A representation with [λ(Aₖ) < ∞] where [cₖ > 0] is within
       [(Σ cₖ) χ_D] of a step function, for a [D] of measure at most [d]. *)
-  Theorem srep_step_approx (l : srep R) (ml : srep_measurable l) (fl : srep_finite l)
+  Theorem srep_step_approx `{lem : ExcludedMiddle} `{ua : Univalence}
+      (l : srep R) (ml : srep_measurable l) (fl : srep_finite l)
     (d : R) (hd : 0 < d)
     : merely {g : list (R * (R * R)) & {D : R -> HProp & (is_measurable D
         * (lebesgue D ≤ of_real d)
@@ -170,7 +167,8 @@ Section Simple.
 
   (** A nonnegative simple function in [Lᵖ] is the value of a
       representation with [λ(Aₖ) < ∞] wherever [cₖ > 0]. *)
-  Lemma simple_srep_finite (p : R) (hp : 0 < p) (s : R -> R) `{!IsSimple s}
+  Lemma simple_srep_finite `{lem : ExcludedMiddle} `{ua : Univalence}
+      (p : R) (hp : 0 < p) (s : R -> R) `{!IsSimple s}
     `{!IsLp lebesgue p s}
     : merely {l : srep R & (srep_measurable l * srep_finite l
                             * forall x, s x = srep_rvalue l x)%type}.
@@ -193,8 +191,7 @@ Section Examples.
   Example srep_mass_one (c : nonneg_real) (A : R -> HProp) : srep_mass [(c, A)] = c.1 + 0
     := idpath.
 
-  Example srep_finite_nil : srep_finite nil = Unit := idpath.
+  Example srep_finite_nil `{lem : ExcludedMiddle} `{ua : Univalence}
+      : srep_finite nil = Unit := idpath.
 
 End Examples.
-
-End Classical.

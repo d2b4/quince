@@ -48,11 +48,6 @@ From Quince.Statistics Require Import ProductDensity JointDensity GaussianVector
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 
@@ -64,7 +59,8 @@ Definition gauss_cov {d : nat} (A : matrix (R := R) d d) : matrix (R := R) d d
 
 (** Gentle's density of [N_d(μ, Σ)], [1 / ((2π)^{d/2} |Σ|^{1/2})
     e^{-(x-μ)ᵀ S (x-μ)/2}], [S] standing for [Σ⁻¹]. *)
-Definition mvn_density `{Funext} {d : nat} (Sigma S : matrix (R := R) d d)
+Definition mvn_density `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{Funext} {d : nat} (Sigma S : matrix (R := R) d d)
   (mu x : Fin d -> R) : R
   := / sqrt (pow (2 * pi) d * det Sigma) * exp (- quad_form S (vec_shift mu x) / 2).
 
@@ -74,14 +70,15 @@ Section MultivariateNormal.
 
   (** * 2. The product of standard normal densities *)
 
-  Lemma normal_std_formula (t : R) : normal 0 1 t = / sqrt (2 * pi) * exp (- (t * t) / 2).
+  Lemma normal_std_formula `{lem : ExcludedMiddle} `{ua : Univalence}
+      (t : R) : normal 0 1 t = / sqrt (2 * pi) * exp (- (t * t) / 2).
   Proof.
     rewrite (normal_formula 0 1 Rlt_0_1 t), !Rmult_1_l, !Rmult_1_r.
     apply ap011; [reflexivity | apply ap; cring_paths].
   Qed.
 
   (** [φ_d(y) = (2π)^{-d/2} e^{-|y|²/2}]. *)
-  Lemma std_normal_vec_formula (d : nat) (y : Fin d -> R)
+  Lemma std_normal_vec_formula `{lem : ExcludedMiddle} `{ua : Univalence} (d : nat) (y : Fin d -> R)
     : std_normal_vec d y = / sqrt (pow (2 * pi) d) * exp (- dot y y / 2).
   Proof.
     induction d as [|d IH].
@@ -104,7 +101,7 @@ Section MultivariateNormal.
 
   (** * 3. The covariance's inverse and determinant *)
 
-  Lemma matrix_inverse_unique {d : nat} (M S T : matrix (R := R) d d)
+  Lemma matrix_inverse_unique `{ua : Univalence} {d : nat} (M S T : matrix (R := R) d d)
     : matrix_inverse M S -> matrix_inverse M T -> S = T.
   Proof.
     intros [hS1 hS2] [hT1 hT2].
@@ -113,7 +110,7 @@ Section MultivariateNormal.
   Qed.
 
   (** [(A Aᵀ)⁻¹ = Bᵀ B] for [B = A⁻¹]. *)
-  Lemma gauss_cov_inverse {d : nat} (A B : matrix (R := R) d d)
+  Lemma gauss_cov_inverse `{ua : Univalence} {d : nat} (A B : matrix (R := R) d d)
     : matrix_inverse A B -> matrix_inverse (gauss_cov A) (matrix_mult (matrix_transpose B) B).
   Proof.
     intros [h1 h2]. unfold gauss_cov. split.
@@ -125,13 +122,14 @@ Section MultivariateNormal.
       exact (matrix_transpose_identity d).
   Qed.
 
-  Lemma det_gauss_cov {d : nat} (A : matrix (R := R) d d)
+  Lemma det_gauss_cov `{ua : Univalence} {d : nat} (A : matrix (R := R) d d)
     : det (gauss_cov A) = det A * det A.
   Proof.
     unfold gauss_cov. rewrite det_mult. apply ap. exact (det_transpose A).
   Qed.
 
-  Lemma det_gauss_cov_pos {d : nat} (A B : matrix (R := R) d d)
+  Lemma det_gauss_cov_pos `{lem : ExcludedMiddle} `{ua : Univalence}
+      {d : nat} (A B : matrix (R := R) d d)
     : matrix_inverse A B -> 0 < det (gauss_cov A).
   Proof.
     intros inv. pose proof (abs_det_invertible_pos A B inv) as ha.
@@ -140,7 +138,8 @@ Section MultivariateNormal.
   Qed.
 
   (** [|det B| = (det Σ)^{-1/2}]. *)
-  Lemma abs_det_inverse {d : nat} (A B : matrix (R := R) d d)
+  Lemma abs_det_inverse `{lem : ExcludedMiddle} `{ua : Univalence}
+      {d : nat} (A B : matrix (R := R) d d)
     : matrix_inverse A B -> Rabs (det B) = / sqrt (det (gauss_cov A)).
   Proof.
     intros inv.
@@ -154,7 +153,8 @@ Section MultivariateNormal.
 
   (** * 4. The density of [A Z + μ] is that of [N_d(μ, Σ)] *)
 
-  Theorem affine_density_mvn {d : nat} (A B S : matrix (R := R) d d)
+  Theorem affine_density_mvn `{lem : ExcludedMiddle} `{ua : Univalence}
+      {d : nat} (A B S : matrix (R := R) d d)
     (inv : matrix_inverse A B) (invS : matrix_inverse (gauss_cov A) S) (mu x : Fin d -> R)
     : affine_density B mu x = mvn_density (gauss_cov A) S mu x.
   Proof.
@@ -177,7 +177,8 @@ Section MultivariateNormalLaw.
   Context `{HasTrChoice 0 nat}.
 
   (** The law of [A Z + μ] is [N_d(μ, Σ)] with [Σ = A Aᵀ]. *)
-  Theorem gaussian_vector_mvn {X : Type} `{IsSigmaAlgebra X} (P : (X -> HProp) -> R)
+  Theorem gaussian_vector_mvn `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{IsSigmaAlgebra X} (P : (X -> HProp) -> R)
     `{!IsProbabilityMeasure P} (Z : nat -> X -> R) (hm : forall k, IsMeasurableMap (Z k))
     (hi : IndependentRVSeq P Z) (hZ : forall k, law P (Z k) = dprob (normal_density 0 1 Rlt_0_1))
     (d : nat) (A B S : matrix (R := R) d d) (inv : matrix_inverse A B)
@@ -198,13 +199,15 @@ End MultivariateNormalLaw.
 Example gauss_cov_at {d : nat} (A : matrix (R := R) d d) (i j : Fin d)
   : gauss_cov A i j = sum_fin d (fun k => A i k * A j k) := idpath.
 
-Example mvn_density_at `{Funext} {d : nat} (Sigma S : matrix (R := R) d d) (mu x : Fin d -> R)
+Example mvn_density_at `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{Funext} {d : nat} (Sigma S : matrix (R := R) d d) (mu x : Fin d -> R)
   : mvn_density Sigma S mu x
     = / sqrt (pow (2 * pi) d * det Sigma) * exp (- quad_form S (vec_shift mu x) / 2)
   := idpath.
 
 (** With [A = B = I], [N_d(μ, I)] has the density [φ_d(x - μ)]. *)
-Example mvn_density_identity `{Funext} {d : nat} (mu x : Fin d -> R)
+Example mvn_density_identity `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{Funext} {d : nat} (mu x : Fin d -> R)
   : mvn_density (gauss_cov (identity_matrix d)) (identity_matrix d) mu x
     = std_normal_vec d (vec_shift mu x).
 Proof.
@@ -214,5 +217,3 @@ Proof.
   rewrite <- (affine_density_mvn _ _ _ inv (transport (fun M => matrix_inverse M _) e^ inv)).
   unfold affine_density. rewrite det_identity, Rabs_R1, matrix_apply_identity. cring_paths.
 Qed.
-
-End Classical.

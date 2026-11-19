@@ -35,11 +35,6 @@ From Quince.MDP Require Import BanditSoftmax BanditAscent BanditLists
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Every sub-optimal reward is passed *)
 
 Section Eventually.
@@ -66,7 +61,8 @@ Section Eventually.
   (** Take [ρ] the least reward below [r(a⋆)] that the value never
       passes: every reward below [ρ] is passed, by a margin from a common
       time, and the stall at [ρ] is absurd. *)
-  Theorem bandit_value_passes (b : B) (ib : InList b l) (hb : r b < r astar)
+  Theorem bandit_value_passes `{lem : ExcludedMiddle} `{ua : Univalence}
+      (b : B) (ib : InList b l) (hb : r b < r astar)
     : merely {t : nat & r b < V t}.
   Proof.
     destruct (LEM (merely {t : nat & r b < V t}) _) as [y | n]; [exact y |].
@@ -101,7 +97,7 @@ Section Eventually.
   Qed.
 
   (** At one time the value has passed every sub-optimal reward. *)
-  Corollary bandit_value_passes_all
+  Corollary bandit_value_passes_all `{lem : ExcludedMiddle} `{ua : Univalence}
     : merely {t : nat & forall b, InList b l -> r b < r astar -> r b < V t}.
   Proof.
     refine (list_common_time l (fun b t => r b < r astar -> r b < V t)
@@ -113,5 +109,3 @@ Section Eventually.
   Qed.
 
 End Eventually.
-
-End Classical.

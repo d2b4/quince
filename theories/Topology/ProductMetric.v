@@ -31,11 +31,6 @@ From Quince.Topology Require Import Space ProductTopology Metric Compact Compact
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Compactness in a coarser topology *)
 
 (** A compact subset of a topology is compact in any coarser one. *)
@@ -54,7 +49,7 @@ Section Metric.
   #[local] Instance open_X : Open X := open_metric dX.
   #[local] Instance open_Y : Open Y := open_metric dY.
 
-  Theorem open_max_dist_iff (W : X * Y -> HProp)
+  Theorem open_max_dist_iff `{lem : ExcludedMiddle} `{ua : Univalence} (W : X * Y -> HProp)
     : @is_open (X * Y) (open_metric (max_dist dX dY)) W <-> @is_open (X * Y) open_prod W.
   Proof.
     split.
@@ -80,7 +75,8 @@ Section Metric.
   Qed.
 
   (** * 3. CompactProduct's [compact_prod], again *)
-  Corollary compact_prod_max `{Funext} (K : X -> HProp) (L : Y -> HProp)
+  Corollary compact_prod_max `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{Funext} (K : X -> HProp) (L : Y -> HProp)
     (cK : IsCompact K) (cL : IsCompact L)
     : @IsCompact (X * Y) (open_metric (max_dist dX dY)) (prod_subset K L).
   Proof.
@@ -93,10 +89,9 @@ End Metric.
 
 (** * 4. Examples *)
 
-Example open_max_dist_ball {X Y : Type} (dX : X -> X -> R) `{!IsMetric dX}
+Example open_max_dist_ball `{lem : ExcludedMiddle} `{ua : Univalence}
+    {X Y : Type} (dX : X -> X -> R) `{!IsMetric dX}
   (dY : Y -> Y -> R) `{!IsMetric dY} (p : X * Y) (e : R)
   : @is_open (X * Y) (@open_prod X Y (open_metric dX) (open_metric dY))
       (ball (max_dist dX dY) p e)
   := fst (open_max_dist_iff dX dY _) (open_ball _ p e).
-
-End Classical.

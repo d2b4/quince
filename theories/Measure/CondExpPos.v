@@ -154,7 +154,7 @@ Section CondExpPos.
     : is_cond_exp_pos G (fun x => of_real (f x)) (fun x => of_real (g x)).
   Proof.
     pose proof (integrable_of_islp_one mu f). pose proof (integrable_of_islp_one mu g).
-    refine (@measurable_of_real _ _ X G sG g mg, fun A gA => _).
+    refine (@measurable_of_real X G sG _ _ g mg, fun A gA => _).
     refine (lset_of_real mu G sG sub f g hf mg (fun B gB => _) A gA).
     pose proof (snd (cond_exp1_spec mu hfin G sG sub (lp_class mu 1 f)) B gB) as q.
     rewrite <- e in q. exact q.

@@ -47,11 +47,6 @@ From Quince.Differential Require Import Forms ExtDeriv StokesCube.
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Chains and their integrals *)
 
 (** A [k]-cube in [R]ⁿ: a map on [R^k] with its Jacobian. *)
@@ -63,10 +58,12 @@ Definition cube_chain (n k : nat) : Type := list (R * singular_cube n k).
 Section Integral.
 
 
-  Definition chain_integral {n k : nat} (s : cube_chain n k) (w : form n k) : R
+  Definition chain_integral `{lem : ExcludedMiddle} `{ua : Univalence}
+      {n k : nat} (s : cube_chain n k) (w : form n k) : R
     := fold_right (fun a acc => fst a * cube_integral (snd a).1 (snd a).2 w + acc) 0 s.
 
-  Lemma chain_integral_app {n k : nat} (s s' : cube_chain n k) (w : form n k)
+  Lemma chain_integral_app `{lem : ExcludedMiddle} `{ua : Univalence}
+      {n k : nat} (s s' : cube_chain n k) (w : form n k)
     : chain_integral (s ++ s') w = chain_integral s w + chain_integral s' w.
   Proof.
     induction s as [| a s IH]; cbn.
@@ -74,7 +71,8 @@ Section Integral.
     - unfold chain_integral in *. rewrite IH. cring_paths.
   Qed.
 
-  Lemma chain_integral_fin_list {n k : nat} (m : nat) (f : Fin m -> R * singular_cube n k)
+  Lemma chain_integral_fin_list `{lem : ExcludedMiddle} `{ua : Univalence}
+      {n k : nat} (m : nat) (f : Fin m -> R * singular_cube n k)
     (w : form n k)
     : chain_integral (fin_list m f) w
       = sum_fin m (fun i => fst (f i) * cube_integral (snd (f i)).1 (snd (f i)).2 w).
@@ -105,7 +103,8 @@ Fixpoint chain_boundary {n k : nat} (s : cube_chain n k.+1) : cube_chain n k
 Section Boundary.
 
 
-  Lemma chain_integral_scale {n k : nat} (a : R) (s : cube_chain n k) (w : form n k)
+  Lemma chain_integral_scale `{lem : ExcludedMiddle} `{ua : Univalence}
+      {n k : nat} (a : R) (s : cube_chain n k) (w : form n k)
     : chain_integral (chain_scale a s) w = a * chain_integral s w.
   Proof.
     induction s as [| b s IH]; cbn.
@@ -113,7 +112,8 @@ Section Boundary.
     - unfold chain_integral, chain_scale in *. rewrite IH. cring_paths.
   Qed.
 
-  Lemma chain_integral_cube_boundary {n k : nat} (c : singular_cube n k.+1) (w : form n k)
+  Lemma chain_integral_cube_boundary `{lem : ExcludedMiddle} `{ua : Univalence}
+      {n k : nat} (c : singular_cube n k.+1) (w : form n k)
     : chain_integral (cube_boundary c) w
       = sum_fin k.+1 (fun i => pow (- 1) (fin_to_nat i)
           * (cube_integral (face c.1 i 1) (face_jacobian c.2 i 1) w
@@ -129,7 +129,8 @@ End Boundary.
 
 (** A [(k+1)]-cube of class [C²] on all of [R^(k+1)] whose Jacobian is
     read from its partials. *)
-Definition IsStokesCube {n k : nat} (c : singular_cube n k.+1) : Type
+Definition IsStokesCube `{lem : ExcludedMiddle} `{ua : Univalence}
+    {n k : nat} (c : singular_cube n k.+1) : Type
   := {Pc : Fin n -> list (Fin k.+1) -> fvec (R := R) k.+1 -> R
       & prod (forall r, prod (IsIteratedPartialsOn (fun _ => Build_HProp Unit) 2
                                 (fun t => c.1 t r) (Pc r))
@@ -140,7 +141,8 @@ Section Chains.
 
   Context `{HasTrChoice 0 nat}.
 
-  Theorem stokes_chain {n k : nat} (w : form n k) (Pw : list (Fin n) -> form n k)
+  Theorem stokes_chain `{lem : ExcludedMiddle} `{ua : Univalence}
+      {n k : nat} (w : form n k) (Pw : list (Fin n) -> form n k)
     (hw : IsFormOn (fun _ => Build_HProp Unit) w)
     (hPw : IsFormPartialsOn (fun _ => Build_HProp Unit) 1 w Pw)
     (s : cube_chain n k.+1) (hs : for_all (fun a => IsStokesCube (snd a)) s)
@@ -172,5 +174,3 @@ Example cube_boundary_path {n : nat} (c : singular_cube n 1)
     = (pow (- 1) 0, (face c.1 (inr tt) 1; face_jacobian c.2 (inr tt) 1))
       :: (- pow (- 1) 0, (face c.1 (inr tt) 0; face_jacobian c.2 (inr tt) 0)) :: nil.
 Proof. reflexivity. Qed.
-
-End Classical.

@@ -28,11 +28,6 @@ From Quince.Measure Require Import ExtendedReal SigmaAlgebra MeasurableMap Borel
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 
@@ -42,7 +37,8 @@ Section Bounds.
 
   Context `{HasTrChoice 0 nat}.
 
-  Lemma power_rind_mult (B p : R) (hB : 0 ≤ B) (hp : 0 < p) (D : R -> HProp) (x : R)
+  Lemma power_rind_mult `{lem : ExcludedMiddle} `{ua : Univalence}
+      (B p : R) (hB : 0 ≤ B) (hp : 0 < p) (D : R -> HProp) (x : R)
     : power (B * rind D x) p = power B p * rind D x.
   Proof.
     destruct (LEM (D x) _) as [d | d].
@@ -53,7 +49,8 @@ Section Bounds.
   Qed.
 
   (** [(a + b)ᵖ ≤ 2ᵖ (aᵖ + bᵖ)], for every [0 < p]. *)
-  Lemma power_plus_le (a b p : R) (ha : 0 ≤ a) (hb : 0 ≤ b) (hp : 0 < p)
+  Lemma power_plus_le `{lem : ExcludedMiddle} `{ua : Univalence}
+      (a b p : R) (ha : 0 ≤ a) (hb : 0 ≤ b) (hp : 0 < p)
     : power (a + b) p ≤ power (1 + 1) p * (power a p + power b p).
   Proof.
     pose proof (power_nonneg a p). pose proof (power_nonneg b p).
@@ -72,7 +69,8 @@ Section Bounds.
 
   (** A measurable [u] with [|u| ≤ M χ_K], for [K] of finite measure, is
       in [Lᵖ]. *)
-  Lemma islp_of_rind_bound (p : R) (hp : 0 < p) (u : R -> R) `{!IsMeasurableMap u}
+  Lemma islp_of_rind_bound `{lem : ExcludedMiddle} `{ua : Univalence}
+      (p : R) (hp : 0 < p) (u : R -> R) `{!IsMeasurableMap u}
     (M : R) (hM : 0 ≤ M) (K : R -> HProp) (mK : is_measurable K) (fK : lebesgue K <> infty)
     (b : forall x, Rabs (u x) ≤ M * rind K x)
     : IsLp lebesgue p u.
@@ -92,7 +90,7 @@ End Bounds.
 (** * 2. Examples *)
 
 (** The indicator of [[a, c)], bounded by [1 χ_[a, c)]. *)
-Example islp_rind_ico `{HasTrChoice 0 nat} (p a c : R)
+Example islp_rind_ico `{lem : ExcludedMiddle} `{ua : Univalence} `{HasTrChoice 0 nat} (p a c : R)
   (hp : 0 < p)
   : IsLp lebesgue p (rind (ico a c)).
 Proof.
@@ -101,5 +99,3 @@ Proof.
             (lebesgue_ico_finite a c) (fun x => _)).
   rewrite (Rabs_pos_eq _ (rind_nonneg _ x)), Rmult_1_l. exact (Rle_refl _).
 Qed.
-
-End Classical.

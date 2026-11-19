@@ -33,21 +33,17 @@ From Quince.Differential Require Import FDeriv FDerivChain.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section Agreement.
 
   Context `{Funext}.
 
   #[local] Existing Instance isinnerproduct_dot.
 
-  Global Instance isnormed_dot {n : nat} : IsNormed (fvec (R := R) n) (inner_norm dot)
+  Global Instance isnormed_dot `{lem : ExcludedMiddle} `{ua : Univalence}
+      {n : nat} : IsNormed (fvec (R := R) n) (inner_norm dot)
     := isnormed_inner dot.
 
-  Lemma dot_norm_square {n : nat} (v : fvec (R := R) n)
+  Lemma dot_norm_square `{lem : ExcludedMiddle} `{ua : Univalence} {n : nat} (v : fvec (R := R) n)
     : inner_norm dot v * inner_norm dot v = dot v v.
   Proof.
     exact (inner_norm_square dot v).
@@ -55,7 +51,8 @@ Section Agreement.
 
   (** * 1. Linear maps on Rⁿ are bounded *)
 
-  Lemma isboundedlinear_hom {n m : nat} (L : fvec (R := R) n -> fvec (R := R) m)
+  Lemma isboundedlinear_hom `{lem : ExcludedMiddle} `{ua : Univalence}
+      {n m : nat} (L : fvec (R := R) n -> fvec (R := R) m)
     `{!IsModuleHom (R := R) L}
     : IsBoundedLinear (K := R) (inner_norm dot) (inner_norm dot) L.
   Proof.
@@ -75,7 +72,8 @@ Section Agreement.
 
   (** * 2. The two derivatives agree *)
 
-  Theorem fderiv_iff_deriv {n m : nat} (f : fvec (R := R) n -> fvec (R := R) m) (x : fvec n)
+  Theorem fderiv_iff_deriv `{lem : ExcludedMiddle} `{ua : Univalence}
+      {n m : nat} (f : fvec (R := R) n -> fvec (R := R) m) (x : fvec n)
     (L : fvec n -> fvec m)
     : iff (HasFDerivAt (inner_norm dot) (inner_norm dot) f x L) (HasDerivativeAt f x L).
   Proof.
@@ -109,7 +107,8 @@ Section Agreement.
         rewrite e, !dot_norm_square. exact b.
   Qed.
 
-  Theorem fderiv_compose_rn {n m k : nat} (f : fvec (R := R) n -> fvec (R := R) m)
+  Theorem fderiv_compose_rn `{lem : ExcludedMiddle} `{ua : Univalence}
+      {n m k : nat} (f : fvec (R := R) n -> fvec (R := R) m)
     (g : fvec (R := R) m -> fvec (R := R) k) (x : fvec n)
     (L : fvec n -> fvec m) (M : fvec m -> fvec k)
     (hf : HasDerivativeAt f x L) (hg : HasDerivativeAt g (f x) M)
@@ -120,5 +119,3 @@ Section Agreement.
   Qed.
 
 End Agreement.
-
-End Classical.

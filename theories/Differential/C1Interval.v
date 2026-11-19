@@ -38,24 +38,23 @@ From Quince.Topology Require Import IntervalSup.
 From Quince.Functional Require Import Normed NormedInstances.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The carrier *)
 
 (** [f] is [C¹] with derivative [df], and [df] is constant outside [[a, b]]. *)
-Definition IsC1ab (a b : R) (f df : R -> R) : Type
+Definition IsC1ab `{lem : ExcludedMiddle} `{ua : Univalence} (a b : R) (f df : R -> R) : Type
   := prod (prod (forall x, derivable_pt_lim f x (df x)) (forall x, continuity_pt df x))
           (prod (forall x, x ≤ a -> df x = df a) (forall x, b ≤ x -> df x = df b)).
 
-Definition C1ab (a b : R) : Type := {fd : (R -> R) * (R -> R) & IsC1ab a b (fst fd) (snd fd)}.
+Definition C1ab `{lem : ExcludedMiddle} `{ua : Univalence}
+    (a b : R) : Type := {fd : (R -> R) * (R -> R) & IsC1ab a b (fst fd) (snd fd)}.
 
-Definition c1_fun {a b : R} (u : C1ab a b) : R -> R := fst u.1.
-Definition c1_der {a b : R} (u : C1ab a b) : R -> R := snd u.1.
+Definition c1_fun `{lem : ExcludedMiddle} `{ua : Univalence}
+    {a b : R} (u : C1ab a b) : R -> R := fst u.1.
+Definition c1_der `{lem : ExcludedMiddle} `{ua : Univalence}
+    {a b : R} (u : C1ab a b) : R -> R := snd u.1.
 
-Example isc1ab_zero (a b : R) : IsC1ab a b (fun _ => 0) (fun _ => 0)
+Example isc1ab_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+    (a b : R) : IsC1ab a b (fun _ => 0) (fun _ => 0)
   := ((fun x => derivable_pt_lim_const 0 x, fun x => continuity_pt_const 0 x),
       (fun _ _ => idpath, fun _ _ => idpath)).
 
@@ -63,13 +62,15 @@ Section C1Interval.
 
   Context `{Funext} (a b : R).
 
-  Global Instance ishprop_isc1ab (f df : R -> R) : IsHProp (IsC1ab a b f df).
+  Global Instance ishprop_isc1ab `{lem : ExcludedMiddle} `{ua : Univalence}
+      (f df : R -> R) : IsHProp (IsC1ab a b f df).
   Proof. unfold IsC1ab, derivable_pt_lim, continuity_pt. exact _. Qed.
 
-  Global Instance ishset_c1ab : IsHSet (C1ab a b).
+  Global Instance ishset_c1ab `{lem : ExcludedMiddle} `{ua : Univalence} : IsHSet (C1ab a b).
   Proof. unfold C1ab. exact _. Qed.
 
-  Lemma path_c1ab (u v : C1ab a b) (e1 : forall x, c1_fun u x = c1_fun v x)
+  Lemma path_c1ab `{lem : ExcludedMiddle} `{ua : Univalence}
+      (u v : C1ab a b) (e1 : forall x, c1_fun u x = c1_fun v x)
     (e2 : forall x, c1_der u x = c1_der v x)
     : u = v.
   Proof.
@@ -79,7 +80,7 @@ Section C1Interval.
 
   (** * 2. The module structure *)
 
-  Definition c1_plus (u v : C1ab a b) : C1ab a b.
+  Definition c1_plus `{lem : ExcludedMiddle} `{ua : Univalence} (u v : C1ab a b) : C1ab a b.
   Proof.
     refine ((fun x => c1_fun u x + c1_fun v x, fun x => c1_der u x + c1_der v x); _).
     destruct u as [[f df] [[hf cf] [lf rf]]], v as [[g dg] [[hg cg] [lg rg]]].
@@ -90,9 +91,10 @@ Section C1Interval.
     - intros x bx. rewrite (rf x bx), (rg x bx). reflexivity.
   Defined. (* computes: the Example c1_plus_at *)
 
-  Definition c1_zero : C1ab a b := ((fun _ => 0, fun _ => 0); isc1ab_zero a b).
+  Definition c1_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+      : C1ab a b := ((fun _ => 0, fun _ => 0); isc1ab_zero a b).
 
-  Definition c1_neg (u : C1ab a b) : C1ab a b.
+  Definition c1_neg `{lem : ExcludedMiddle} `{ua : Univalence} (u : C1ab a b) : C1ab a b.
   Proof.
     refine ((fun x => - c1_fun u x, fun x => - c1_der u x); _).
     destruct u as [[f df] [[hf cf] [lf rf]]]. unfold c1_fun, c1_der; cbn in *.
@@ -102,7 +104,7 @@ Section C1Interval.
     - intros x bx. rewrite (rf x bx). reflexivity.
   Defined. (* computes: the Example c1_neg_at *)
 
-  Definition c1_scalar (c : R) (u : C1ab a b) : C1ab a b.
+  Definition c1_scalar `{lem : ExcludedMiddle} `{ua : Univalence} (c : R) (u : C1ab a b) : C1ab a b.
   Proof.
     refine ((fun x => c * c1_fun u x, fun x => c * c1_der u x); _).
     destruct u as [[f df] [[hf cf] [lf rf]]]. unfold c1_fun, c1_der; cbn in *.
@@ -112,24 +114,28 @@ Section C1Interval.
     - intros x bx. rewrite (rf x bx). reflexivity.
   Defined. (* computes: the Example c1_scalar_der_at *)
 
-  Example c1_plus_at (u v : C1ab a b) (x : R)
+  Example c1_plus_at `{lem : ExcludedMiddle} `{ua : Univalence} (u v : C1ab a b) (x : R)
     : c1_fun (c1_plus u v) x = c1_fun u x + c1_fun v x
     := idpath.
 
-  Example c1_zero_at (x : R) : c1_fun c1_zero x = 0 := idpath.
+  Example c1_zero_at `{lem : ExcludedMiddle} `{ua : Univalence}
+      (x : R) : c1_fun c1_zero x = 0 := idpath.
 
-  Example c1_neg_at (u : C1ab a b) (x : R) : c1_fun (c1_neg u) x = - c1_fun u x := idpath.
+  Example c1_neg_at `{lem : ExcludedMiddle} `{ua : Univalence}
+      (u : C1ab a b) (x : R) : c1_fun (c1_neg u) x = - c1_fun u x := idpath.
 
-  Example c1_scalar_der_at (c : R) (u : C1ab a b) (x : R)
+  Example c1_scalar_der_at `{lem : ExcludedMiddle} `{ua : Univalence} (c : R) (u : C1ab a b) (x : R)
     : c1_der (c1_scalar c u) x = c * c1_der u x
     := idpath.
 
-  Global Instance plus_c1ab : Plus (C1ab a b) := c1_plus.
-  Global Instance zero_c1ab : Zero (C1ab a b) := c1_zero.
-  Global Instance neg_c1ab : Neg (C1ab a b) := c1_neg.
-  Global Instance scalar_c1ab : Scalar R (C1ab a b) := c1_scalar.
+  Global Instance plus_c1ab `{lem : ExcludedMiddle} `{ua : Univalence} : Plus (C1ab a b) := c1_plus.
+  Global Instance zero_c1ab `{lem : ExcludedMiddle} `{ua : Univalence} : Zero (C1ab a b) := c1_zero.
+  Global Instance neg_c1ab `{lem : ExcludedMiddle} `{ua : Univalence} : Neg (C1ab a b) := c1_neg.
+  Global Instance scalar_c1ab `{lem : ExcludedMiddle} `{ua : Univalence}
+      : Scalar R (C1ab a b) := c1_scalar.
 
-  Global Instance isleftmodule_c1ab : IsLeftModule R (C1ab a b).
+  Global Instance isleftmodule_c1ab `{lem : ExcludedMiddle} `{ua : Univalence}
+      : IsLeftModule R (C1ab a b).
   Proof.
     snrefine (Build_IsLeftModule _ _ _ _ _ _ _ _ _
       (Build_IsAbGroup _ _ _ _ (Build_IsGroup _ _ _ _
@@ -142,13 +148,14 @@ Section C1Interval.
 
   Context (hab : a ≤ b).
 
-  Definition c1_norm (u : C1ab a b) : R
+  Definition c1_norm `{lem : ExcludedMiddle} `{ua : Univalence} (u : C1ab a b) : R
     := sup_abs (c1_fun u) a b hab
          (fun x _ _ => derivable_continuous_pt _ x _ (fst (fst u.2) x))
        + sup_abs (c1_der u) a b hab (fun x _ _ => snd (fst u.2) x).
 
   (** A map whose derivative is zero on [[a, b]] has derivative zero everywhere. *)
-  Lemma c1_der_zero (u : C1ab a b) (h0 : forall x, a ≤ x -> x ≤ b -> c1_der u x = 0) (x : R)
+  Lemma c1_der_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+      (u : C1ab a b) (h0 : forall x, a ≤ x -> x ≤ b -> c1_der u x = 0) (x : R)
     : c1_der u x = 0.
   Proof.
     destruct u as [[f df] [[hf cf] [lf rf]]]. unfold c1_der in *. cbn in *.
@@ -159,7 +166,8 @@ Section C1Interval.
     rewrite (rf x (Rlt_le_incl _ _ bx)). exact (h0 b hab (Rle_refl b)).
   Qed.
 
-  Global Instance isnormed_c1ab : IsNormed (C1ab a b) c1_norm.
+  Global Instance isnormed_c1ab `{lem : ExcludedMiddle} `{ua : Univalence}
+      : IsNormed (C1ab a b) c1_norm.
   Proof.
     snrefine (Build_IsNormedModule _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _).
     - exact _.
@@ -200,9 +208,7 @@ Section C1Interval.
       linarith.
   Qed.
 
-  Example c1_norm_zero : c1_norm 0 = 0.
+  Example c1_norm_zero `{lem : ExcludedMiddle} `{ua : Univalence} : c1_norm 0 = 0.
   Proof. exact (normed_norm_zero Rabs c1_norm). Qed.
 
 End C1Interval.
-
-End Classical.

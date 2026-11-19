@@ -139,7 +139,7 @@ Section PicardUnique.
     (** Teschl's (2.11): a solution solves the integral equation. *)
     Theorem sol_fixed : K sol_cmap = sol_cmap.
     Proof.
-      apply path_cmap; [exact _ | ]. intros [t [t1 t2]].
+      apply path_cmap; [exact _ .. | ]. intros [t [t1 t2]].
       change (x0 + picard_int a b hab f cf sol_cmap t = X t).
       apply path_forall. intro i.
       change (x0 i + picard_int a b hab f cf sol_cmap t i = X t i).

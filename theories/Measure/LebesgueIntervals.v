@@ -26,11 +26,6 @@ From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel IntervalLeng
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance open_R.
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
@@ -41,11 +36,14 @@ Section Intervals.
 
   (** * 1. Half-open intervals *)
 
-  Definition ico (a c : R) : R -> HProp := fun x => Build_HProp ((a ≤ x) * (x < c)).
+  Definition ico `{ua : Univalence}
+      (a c : R) : R -> HProp := fun x => Build_HProp ((a ≤ x) * (x < c)).
 
-  Example ico_at (a c x : R) : ico a c x = Build_HProp ((a ≤ x) * (x < c)) := idpath.
+  Example ico_at `{ua : Univalence}
+      (a c x : R) : ico a c x = Build_HProp ((a ≤ x) * (x < c)) := idpath.
 
-  Lemma measurable_ico (a c : R) : measurable_R (ico a c).
+  Lemma measurable_ico `{lem : ExcludedMiddle} `{ua : Univalence}
+      (a c : R) : measurable_R (ico a c).
   Proof.
     refine (measurable_ext (complement (level_lt idmap a) ⊓ level_lt idmap c) _ _ _
               (measurable_meet _ _ (measurable_compl _ (measurable_real_lt idmap a))
@@ -55,7 +53,8 @@ Section Intervals.
     - intros x [p q]. split; [| exact q]. intros r. exact (Rlt_not_le _ _ r p).
   Qed.
 
-  Lemma lebesgue_ico (a c : R) (p : a ≤ c) : lebesgue (ico a c) = of_real (c - a).
+  Lemma lebesgue_ico `{lem : ExcludedMiddle} `{ua : Univalence}
+      (a c : R) (p : a ≤ c) : lebesgue (ico a c) = of_real (c - a).
   Proof.
     apply (antisymmetry (≤)).
     - rewrite <- (lebesgue_closed_interval a c p). apply outer_mono.
@@ -64,7 +63,8 @@ Section Intervals.
       intros x [l u]. exact (Rlt_le_incl _ _ l, u).
   Qed.
 
-  Lemma lebesgue_ico_finite (a c : R) : lebesgue (ico a c) <> infty.
+  Lemma lebesgue_ico_finite `{lem : ExcludedMiddle} `{ua : Univalence}
+      (a c : R) : lebesgue (ico a c) <> infty.
   Proof.
     refine (finite_le _ (lebesgue (ico a (Rmax a c))) _ _).
     - apply outer_mono. intros x [l u]. exact (l, Rlt_le_trans _ _ _ u (Rmax_r _ _)).
@@ -72,7 +72,8 @@ Section Intervals.
       destruct (Rle_lt_dec _ 0); intros q; exact (inl_ne_inr _ _ q).
   Qed.
 
-  Lemma rind_ico_split (a c b x : R) (p : a ≤ c) (q : c ≤ b)
+  Lemma rind_ico_split `{lem : ExcludedMiddle} `{ua : Univalence}
+      (a c b x : R) (p : a ≤ c) (q : c ≤ b)
     : rind (ico a b) x = rind (ico a c) x + rind (ico c b) x.
   Proof.
     destruct (Rle_lt_dec a x) as [ax | xa].
@@ -95,11 +96,12 @@ Section Intervals.
 
   (** * 2. Points *)
 
-  Definition point (t : R) : R -> HProp := fun y => Build_HProp (y = t).
+  Definition point `{ua : Univalence} (t : R) : R -> HProp := fun y => Build_HProp (y = t).
 
-  Example point_at (t y : R) : point t y = Build_HProp (y = t) := idpath.
+  Example point_at `{ua : Univalence} (t y : R) : point t y = Build_HProp (y = t) := idpath.
 
-  Lemma measurable_point (t : R) : measurable_R (point t).
+  Lemma measurable_point `{lem : ExcludedMiddle} `{ua : Univalence}
+      (t : R) : measurable_R (point t).
   Proof.
     refine (measurable_ext (closed_interval t t) _ _ _ (borel_closed_interval t t)).
     - intros y [l u]. exact (Rle_antisym _ _ u l).
@@ -109,5 +111,3 @@ Section Intervals.
 
 
 End Intervals.
-
-End Classical.

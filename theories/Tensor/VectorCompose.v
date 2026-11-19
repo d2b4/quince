@@ -35,11 +35,6 @@ From Quince.Tensor Require Import Backprop VectorBackprop VectorJacobian.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 7. Linearity in the seed *)
 
 Section Linearity.
@@ -47,7 +42,8 @@ Section Linearity.
   Context `{Funext}.
 
   (** The backward pass is additive in its seed and vanishes at [0]. *)
-  Theorem vexpr_backward_plus {n m : nat} (e : vexpr n m) (x : fvec (R := R) n)
+  Theorem vexpr_backward_plus `{lem : ExcludedMiddle} `{ua : Univalence}
+      {n m : nat} (e : vexpr n m) (x : fvec (R := R) n)
     (a b : fvec (R := R) m)
     : vexpr_backward e x (a + b) = vexpr_backward e x a + vexpr_backward e x b.
   Proof.
@@ -59,7 +55,8 @@ Section Linearity.
     cring_paths.
   Qed.
 
-  Theorem vexpr_backward_zero {n m : nat} (e : vexpr n m) (x : fvec (R := R) n)
+  Theorem vexpr_backward_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+      {n m : nat} (e : vexpr n m) (x : fvec (R := R) n)
     : vexpr_backward e x 0 = 0.
   Proof.
     apply path_forall; intro j. rewrite vexpr_backward_comp.
@@ -73,7 +70,8 @@ End Linearity.
 (** * 8. Composition *)
 
 (** [e ∘ u]: the expression [u] substituted for the input of [e]. *)
-Fixpoint vexpr_subst {n k m : nat} (e : vexpr k m) (u : vexpr n k) : vexpr n m :=
+Fixpoint vexpr_subst `{lem : ExcludedMiddle} `{ua : Univalence}
+    {n k m : nat} (e : vexpr k m) (u : vexpr n k) : vexpr n m :=
   match e in vexpr _ m return vexpr n m with
   | vx_input => u
   | vx_const _ c => vx_const c
@@ -85,7 +83,8 @@ Fixpoint vexpr_subst {n k m : nat} (e : vexpr k m) (u : vexpr n k) : vexpr n m :
   end.
 
 (** A layer [φ(A x)] followed by the sum of its outputs. *)
-Example vexpr_subst_at {n m : nat} (A : matrix (R := R) m n) (p : Primitive)
+Example vexpr_subst_at `{lem : ExcludedMiddle} `{ua : Univalence}
+    {n m : nat} (A : matrix (R := R) m n) (p : Primitive)
   : vexpr_subst (vx_sum vx_input) (vx_map p (vx_matvec A vx_input))
     = vx_sum (vx_map p (vx_matvec A (vx_input (n := n))))
   := idpath.
@@ -94,7 +93,8 @@ Section Composition.
 
   Context `{Funext}.
 
-  Theorem vexpr_eval_subst {n k m : nat} (e : vexpr k m) (u : vexpr n k) (x : fvec (R := R) n)
+  Theorem vexpr_eval_subst `{lem : ExcludedMiddle} `{ua : Univalence}
+      {n k m : nat} (e : vexpr k m) (u : vexpr n k) (x : fvec (R := R) n)
     : vexpr_eval (vexpr_subst e u) x = vexpr_eval e (vexpr_eval u x).
   Proof.
     induction e as [| m c | m l A w IHw | m w IHw w' IHw' | m w IHw w' IHw' | m p w IHw
@@ -111,7 +111,8 @@ Section Composition.
   (** Back-propagation through [e ∘ u] runs the backward pass of [e] at
       [u(x)], then that of [u]: vector-Jacobian products compose in the
       reverse order of evaluation. *)
-  Theorem vexpr_backward_subst {n k m : nat} (e : vexpr k m) (u : vexpr n k)
+  Theorem vexpr_backward_subst `{lem : ExcludedMiddle} `{ua : Univalence}
+      {n k m : nat} (e : vexpr k m) (u : vexpr n k)
     (x : fvec (R := R) n)
     : forall a, vexpr_backward (vexpr_subst e u) x a
                 = vexpr_backward u x (vexpr_backward e (vexpr_eval u x) a).
@@ -128,7 +129,8 @@ Section Composition.
   Qed.
 
   (** The gradient of [y ↦ a · e(u(y))], by the two backward passes. *)
-  Corollary vexpr_backward_subst_correct {n k m : nat} (e : vexpr k m) (u : vexpr n k)
+  Corollary vexpr_backward_subst_correct `{lem : ExcludedMiddle} `{ua : Univalence}
+      {n k m : nat} (e : vexpr k m) (u : vexpr n k)
     (x : fvec (R := R) n) (a : fvec (R := R) m)
     : HasGradientAt (fun y => dot a (vexpr_eval e (vexpr_eval u y))) x
         (vexpr_backward u x (vexpr_backward e (vexpr_eval u x) a)).
@@ -139,5 +141,3 @@ Section Composition.
   Qed.
 
 End Composition.
-
-End Classical.

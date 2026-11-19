@@ -31,43 +31,39 @@ From Quince.Probability Require Import Density.
 From Quince.Reals Require Import Positivity.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section Normal.
 
   Context (mu sigma : R) (hs : 0 < sigma).
 
   (** * 1. The density *)
 
-  Definition normal_scale : R := sigma * sqrt 2.
+  Definition normal_scale `{lem : ExcludedMiddle} `{ua : Univalence} : R := sigma * sqrt 2.
 
-  Example normal_scale_unfold : normal_scale = sigma * sqrt 2 := idpath.
+  Example normal_scale_unfold `{lem : ExcludedMiddle} `{ua : Univalence}
+      : normal_scale = sigma * sqrt 2 := idpath.
 
-  Definition normal (x : R) : R
+  Definition normal `{lem : ExcludedMiddle} `{ua : Univalence} (x : R) : R
     := / sqrt pi * (gauss ((x - mu) / normal_scale) * / normal_scale).
 
-  Example normal_unfold (x : R)
+  Example normal_unfold `{lem : ExcludedMiddle} `{ua : Univalence} (x : R)
     : normal x = / sqrt pi * (gauss ((x - mu) / normal_scale) * / normal_scale) := idpath.
 
-  Lemma sqrt2_sq : sqrt 2 * sqrt 2 = 2.
+  Lemma sqrt2_sq `{lem : ExcludedMiddle} `{ua : Univalence} : sqrt 2 * sqrt 2 = 2.
   Proof. exact (sqrt_sqrt 2 (Rlt_le_incl _ _ Rlt_0_2)). Qed.
 
-  Lemma scale_pos : 0 < normal_scale.
+  Lemma scale_pos `{lem : ExcludedMiddle} `{ua : Univalence} : 0 < normal_scale.
   Proof. exact (Rmult_lt_0_compat _ _ hs (sqrt_lt_pos _ Rlt_0_2)). Qed.
 
-  Lemma sqrt_pi_pos : 0 < sqrt pi.
+  Lemma sqrt_pi_pos `{lem : ExcludedMiddle} `{ua : Univalence} : 0 < sqrt pi.
   Proof. exact (sqrt_lt_pos _ pi_pos). Qed.
 
-  Lemma normal_pos (x : R) : 0 < normal x.
+  Lemma normal_pos `{lem : ExcludedMiddle} `{ua : Univalence} (x : R) : 0 < normal x.
   Proof.
     exact (Rmult_lt_0_compat _ _ (Rinv_pos _ sqrt_pi_pos)
              (Rmult_lt_0_compat _ _ (gauss_pos _) (Rinv_pos _ scale_pos))).
   Qed.
 
-  Theorem normal_formula (x : R)
+  Theorem normal_formula `{lem : ExcludedMiddle} `{ua : Univalence} (x : R)
     : normal x
       = / (sigma * sqrt (2 * pi)) * exp (- ((x - mu) * (x - mu)) / (2 * (sigma * sigma))).
   Proof.
@@ -80,7 +76,7 @@ Section Normal.
     rewrite (e _ r0 sqrt2_sq). cfield_paths; repeat split; apply Rlt_neq; assumption.
   Qed.
 
-  Theorem normal_total : is_improper normal 1.
+  Theorem normal_total `{lem : ExcludedMiddle} `{ua : Univalence} : is_improper normal 1.
   Proof.
     pose proof sqrt_pi_pos as q0.
     refine (transport (is_improper normal) _ (improper_scal (/ sqrt pi) _ _
@@ -88,14 +84,15 @@ Section Normal.
     cfield_paths. exact (Rlt_neq _ q0).
   Qed.
 
-  Definition normal_density : Density
+  Definition normal_density `{lem : ExcludedMiddle} `{ua : Univalence} : Density
     := Build_Density normal (fun x => Rlt_le_incl _ _ (normal_pos x)) normal_total.
 
-  Example normal_density_dens : dens normal_density = normal := idpath.
+  Example normal_density_dens `{lem : ExcludedMiddle} `{ua : Univalence}
+      : dens normal_density = normal := idpath.
 
   (** * 2. Its derivative and tails *)
 
-  Lemma derivable_normal (x : R)
+  Lemma derivable_normal `{lem : ExcludedMiddle} `{ua : Univalence} (x : R)
     : derivable_pt_lim normal x (- (2 / (normal_scale * normal_scale)) * ((x - mu) * normal x)).
   Proof.
     pose proof scale_pos as s0. pose proof sqrt_pi_pos as q0.
@@ -108,10 +105,11 @@ Section Normal.
     unfold normal, gauss. cfield_paths; repeat split; apply Rlt_neq; assumption.
   Qed.
 
-  Lemma continuity_normal (x : R) : continuity_pt normal x.
+  Lemma continuity_normal `{lem : ExcludedMiddle} `{ua : Univalence}
+      (x : R) : continuity_pt normal x.
   Proof. exact (derivable_continuous_pt _ x _ (derivable_normal x)). Qed.
 
-  Lemma normal_tail_vanishes
+  Lemma normal_tail_vanishes `{lem : ExcludedMiddle} `{ua : Univalence}
     : vanishes (fun x => - (normal_scale * normal_scale / 2) * normal x).
   Proof.
     refine (vanishes_ext _ _ (fun x => _) (vanishes_scal (- (normal_scale * normal_scale / 2)
@@ -120,7 +118,7 @@ Section Normal.
     unfold normal. cring_paths.
   Qed.
 
-  Lemma normal_moment_vanishes
+  Lemma normal_moment_vanishes `{lem : ExcludedMiddle} `{ua : Univalence}
     : vanishes (fun x => - (normal_scale * normal_scale / 2) * ((x - mu) * normal x)).
   Proof.
     pose proof scale_pos as s0.
@@ -133,7 +131,7 @@ Section Normal.
 
   (** * 3. Mean and variance *)
 
-  Theorem normal_mean : is_mean normal_density mu.
+  Theorem normal_mean `{lem : ExcludedMiddle} `{ua : Univalence} : is_mean normal_density mu.
   Proof.
     pose proof scale_pos as s0. pose proof Rlt_0_2 as p2.
     assert (d : forall x, derivable_pt_lim (fun y => - (normal_scale * normal_scale / 2) * normal y) x
@@ -151,7 +149,8 @@ Section Normal.
     - change ((x - mu) * normal x + mu * normal x = x * normal x). cring_paths.
   Qed.
 
-  Theorem normal_variance : is_variance normal_density mu (sigma * sigma).
+  Theorem normal_variance `{lem : ExcludedMiddle} `{ua : Univalence}
+      : is_variance normal_density mu (sigma * sigma).
   Proof.
     refine (normal_mean, _).
     pose proof scale_pos as s0. pose proof Rlt_0_2 as p2.
@@ -186,12 +185,13 @@ End Normal.
 Section Standard.
 
 
-  Definition std_normal (x : R) : R := normal 0 1 x.
+  Definition std_normal `{lem : ExcludedMiddle} `{ua : Univalence} (x : R) : R := normal 0 1 x.
 
-  Lemma std_normal_pos (x : R) : 0 < std_normal x.
+  Lemma std_normal_pos `{lem : ExcludedMiddle} `{ua : Univalence} (x : R) : 0 < std_normal x.
   Proof. exact (normal_pos 0 1 Rlt_0_1 x). Qed.
 
-  Lemma derivable_std_normal (x : R) : derivable_pt_lim std_normal x (- (x * std_normal x)).
+  Lemma derivable_std_normal `{lem : ExcludedMiddle} `{ua : Univalence}
+      (x : R) : derivable_pt_lim std_normal x (- (x * std_normal x)).
   Proof.
     refine (limit_value _ _ _ _ _ (derivable_normal 0 1 Rlt_0_1 x)).
     pose proof sqrt2_sq as s2. unfold normal_scale, std_normal.
@@ -199,7 +199,8 @@ Section Standard.
     rewrite e. cfield_paths. apply Rlt_neq; exact Rlt_0_2.
   Qed.
 
-  Lemma std_normal_opp (x : R) : std_normal (- x) = std_normal x.
+  Lemma std_normal_opp `{lem : ExcludedMiddle} `{ua : Univalence}
+      (x : R) : std_normal (- x) = std_normal x.
   Proof.
     unfold std_normal, normal, gauss.
     assert (e : (- x - 0) / normal_scale 1 * ((- x - 0) / normal_scale 1)
@@ -207,7 +208,7 @@ Section Standard.
     rewrite e. reflexivity.
   Qed.
 
-  Lemma std_normal_vanishes : vanishes std_normal.
+  Lemma std_normal_vanishes `{lem : ExcludedMiddle} `{ua : Univalence} : vanishes std_normal.
   Proof.
     pose proof (normal_tail_vanishes 0 1 Rlt_0_1) as v. pose proof sqrt2_sq as s2.
     assert (e : normal_scale 1 * normal_scale 1 / 2 = 1).
@@ -217,24 +218,20 @@ Section Standard.
     cbv beta. rewrite e. unfold std_normal. cring_paths.
   Qed.
 
-  Lemma continuity_std_normal (x : R) : continuity_pt std_normal x.
+  Lemma continuity_std_normal `{lem : ExcludedMiddle} `{ua : Univalence}
+      (x : R) : continuity_pt std_normal x.
   Proof. exact (derivable_continuous_pt _ _ _ (derivable_std_normal x)). Qed.
 
-  Example std_normal_at (x : R) : std_normal x = normal 0 1 x := idpath.
+  Example std_normal_at `{lem : ExcludedMiddle} `{ua : Univalence}
+      (x : R) : std_normal x = normal 0 1 x := idpath.
 
 End Standard.
-
-End Classical.
 
 (** [std_normal_pos] takes excluded middle and univalence once [R] is
     the cuts, which its conclusion does not determine, so [auto] would
     drop a [Hint Resolve] of it. *)
 #[export] Hint Extern 1 (lt zero (std_normal _)) => simple apply std_normal_pos : positivity.
 
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
-Example positivity_std_normal (x : R) : std_normal x * std_normal (- x) <> 0.
+Example positivity_std_normal `{lem : ExcludedMiddle} `{ua : Univalence}
+    (x : R) : std_normal x * std_normal (- x) <> 0.
 Proof. positivity. Qed.
-
-End Classical.

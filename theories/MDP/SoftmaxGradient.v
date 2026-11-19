@@ -38,11 +38,6 @@ From Quince.MDP Require Import Pmf Mdp BellmanResidual StochasticPolicy
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Discounted expectations as sums over the visits *)
 
 Section Visits.
@@ -52,19 +47,21 @@ Section Visits.
 
   Local Notation D := (disc_expect t γ hγ0 hγ1 σ).
 
-  Lemma disc_expect_zero (s : X) : D s (fun _ => 0) = 0.
+  Lemma disc_expect_zero `{lem : ExcludedMiddle} `{ua : Univalence} (s : X) : D s (fun _ => 0) = 0.
   Proof.
     transitivity (D s (fun _ => 0 * 0)); [apply disc_expect_ext; intros x; cring_paths |].
     rewrite (disc_expect_scal t γ hγ0 hγ1 σ s 0 (fun _ => 0)). cring_paths.
   Qed.
 
-  Lemma disc_expect_sum_fin (n : nat) (F : Fin n -> X -> R) (s : X)
+  Lemma disc_expect_sum_fin `{lem : ExcludedMiddle} `{ua : Univalence}
+      (n : nat) (F : Fin n -> X -> R) (s : X)
     : D s (fun x => sum_fin n (fun k => F k x)) = sum_fin n (fun k => D s (F k)).
   Proof.
     exact (sum_fin_hom_pointwise (D s) (disc_expect_zero s) (disc_expect_plus t γ hγ0 hγ1 σ s) n F).
   Qed.
 
-  Lemma disc_expect_fsum {Y : Type} `{Finite Y} (F : Y -> X -> R) (s : X)
+  Lemma disc_expect_fsum `{lem : ExcludedMiddle} `{ua : Univalence}
+      {Y : Type} `{Finite Y} (F : Y -> X -> R) (s : X)
     : D s (fun x => fsum (fun y => F y x)) = fsum (fun y => D s (F y)).
   Proof.
     exact (fsum_hom_pointwise (D s) (disc_expect_ext t γ hγ0 hγ1 σ s) (disc_expect_zero s)
@@ -73,7 +70,7 @@ Section Visits.
 
   (** A discounted expectation is the sum over the states of the
       function against the visits. *)
-  Theorem disc_expect_visits (f : X -> R) (s : X)
+  Theorem disc_expect_visits `{lem : ExcludedMiddle} `{ua : Univalence} (f : X -> R) (s : X)
     : D s f = fsum (fun x => f x * D s (fun y => if dec_paths x y then 1 else 0)).
   Proof.
     transitivity (D s (fun y => fsum (fun x => f x * (if dec_paths x y then 1 else 0)))).
@@ -98,7 +95,8 @@ Section Gradient.
     (γ : R) (hγ0 : 0 ≤ γ) (hγ1 : γ < 1) (μ : X -> R).
 
   (** The objective: the value of the scores [θ] from [μ]. *)
-  Definition softmax_objective (θ : forall s, A s -> R) : R
+  Definition softmax_objective `{lem : ExcludedMiddle} `{ua : Univalence}
+      (θ : forall s, A s -> R) : R
     := fsum (fun s => μ s * pol_value t reward acts (softmax acts ne θ) γ hγ0 hγ1 s).
 
   Context (θ : forall s, A s -> R).
@@ -110,11 +108,12 @@ Section Gradient.
   Local Notation Dθ := (disc_expect (pol_kernel t acts pol) γ hγ0 hγ1 pol_rule).
 
   (** The discounted visits to [x] from [μ]. *)
-  Definition softmax_visits (x : X) : R
+  Definition softmax_visits `{lem : ExcludedMiddle} `{ua : Univalence} (x : X) : R
     := fsum (fun s => μ s * Dθ s (fun y => if dec_paths x y then 1 else 0)).
 
   (** The visits to [x] are at least its start weight. *)
-  Lemma visits_ge_start (hμ0 : forall s, 0 ≤ μ s) (x : X) : μ x ≤ softmax_visits x.
+  Lemma visits_ge_start `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hμ0 : forall s, 0 ≤ μ s) (x : X) : μ x ≤ softmax_visits x.
   Proof.
     unfold softmax_visits.
     set (f := fun y => if dec_paths x y then 1 else 0).
@@ -129,14 +128,15 @@ Section Gradient.
     refine (Rle_rewrite_r _ (Rle_refl _)). cring_paths.
   Qed.
 
-  Definition softmax_grad (x : X) (a : A x) : R := softmax_visits x * (p x a * (Q x a - V x)).
+  Definition softmax_grad `{lem : ExcludedMiddle} `{ua : Univalence}
+      (x : X) (a : A x) : R := softmax_visits x * (p x a * (Q x a - V x)).
 
-  Definition grad_sq : R
+  Definition grad_sq `{lem : ExcludedMiddle} `{ua : Univalence} : R
     := fsum (fun x => list_sum (list_map (fun a => softmax_grad x a * softmax_grad x a) (acts x))).
 
   (** The pairing of the gradient with [u] is the derivative of the
       objective along [u], [Σ_s μ(s) D_θ(s) (softmax_dir u)]. *)
-  Theorem grad_pairing (u : forall s, A s -> R)
+  Theorem grad_pairing `{lem : ExcludedMiddle} `{ua : Univalence} (u : forall s, A s -> R)
     : fsum (fun s => μ s * Dθ s (softmax_dir t reward acts ne γ hγ0 hγ1 θ u))
       = fsum (fun x => list_sum (list_map (fun a => softmax_grad x a * u x a) (acts x))).
   Proof.
@@ -153,13 +153,14 @@ Section Gradient.
     rewrite <- list_sum_map_mult_l. apply list_sum_map_ext. intros a _. cring_paths.
   Qed.
 
-  Lemma grad_sq_nonneg : 0 ≤ grad_sq.
+  Lemma grad_sq_nonneg `{lem : ExcludedMiddle} `{ua : Univalence} : 0 ≤ grad_sq.
   Proof.
     apply fsum_nonneg. intros x. apply list_sum_map_nonneg. intros a _. apply Rle_0_sqr.
   Qed.
 
   (** Each coordinate squared is at most [G]. *)
-  Lemma grad_coord_sq (x : X) (a : A x) (i : InList a (acts x))
+  Lemma grad_coord_sq `{lem : ExcludedMiddle} `{ua : Univalence}
+      (x : X) (a : A x) (i : InList a (acts x))
     : softmax_grad x a * softmax_grad x a ≤ grad_sq.
   Proof.
     refine (Rle_trans _ _ _ _ (fsum_term_le _ (fun y => list_sum_map_nonneg _ _
@@ -180,7 +181,7 @@ Section Examples.
 
   (** With a single listed action at every state the advantage of that
       action is 0, so its gradient coordinate is 0. *)
-  Example softmax_grad_one_action (x : X)
+  Example softmax_grad_one_action `{lem : ExcludedMiddle} `{ua : Univalence} (x : X)
     : softmax_grad t reward (fun s => a0 s :: nil)
         (fun s q => transport (fun l => match l with nil => Empty | _ => Unit end) q tt)
         γ hγ0 hγ1 μ
@@ -198,14 +199,14 @@ Section Examples.
     (φ : forall s, A s -> R).
 
   (** From the start weights [0] the objective and the visits are 0. *)
-  Example softmax_objective_zero_weight
+  Example softmax_objective_zero_weight `{lem : ExcludedMiddle} `{ua : Univalence}
     : softmax_objective t reward acts ne γ hγ0 hγ1 (fun _ => 0) φ = 0.
   Proof.
     unfold softmax_objective.
     refine (fsum_ext _ _ (fun s => _) @ fsum_zero). cring_paths.
   Qed.
 
-  Example softmax_visits_zero_weight (x : X)
+  Example softmax_visits_zero_weight `{lem : ExcludedMiddle} `{ua : Univalence} (x : X)
     : softmax_visits t acts ne γ hγ0 hγ1 (fun _ => 0) φ x = 0.
   Proof.
     unfold softmax_visits.
@@ -213,7 +214,7 @@ Section Examples.
   Qed.
 
   (** So the gradient is 0. *)
-  Example grad_sq_zero_weight
+  Example grad_sq_zero_weight `{lem : ExcludedMiddle} `{ua : Univalence}
     : grad_sq t reward acts ne γ hγ0 hγ1 (fun _ => 0) φ = 0.
   Proof.
     unfold grad_sq, softmax_grad.
@@ -225,5 +226,3 @@ Section Examples.
   Qed.
 
 End Examples.
-
-End Classical.

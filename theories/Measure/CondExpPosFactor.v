@@ -155,7 +155,7 @@ Section Factor.
     rewrite (lintegral_ext mu _ _ (e g)), (lintegral_ext mu _ _ (e f)).
     rewrite (lintegral_sup_seq mu _ (mk g _) (inc g)), (lintegral_sup_seq mu _ (mk f _) (inc f)).
     apply ap. apply path_forall. intros n.
-    pose proof (@simple_srep _ _ X G sG (fun x => approx (h x) n)
+    pose proof (@simple_srep X G sG _ _ (fun x => approx (h x) n)
                   (issimple_approx (H := G) (IsSigmaAlgebra0 := sG) h (IsMeasurableMap0 := mh) n)) as r. strip_truncations.
     destruct r as [l [ml el]].
     rewrite <- (lintegral_ext mu _ _ (fun x => ap (mult (g x)) (el x))),

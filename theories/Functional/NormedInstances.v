@@ -33,14 +33,9 @@ From Quince.Functional Require Import Normed.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Absolute values *)
 
-Global Instance isabsvalue_Rabs : IsAbsValue Rabs.
+Global Instance isabsvalue_Rabs `{lem : ExcludedMiddle} `{ua : Univalence} : IsAbsValue Rabs.
 Proof.
   split.
   - exact Rabs_pos.
@@ -50,7 +45,7 @@ Proof.
   - exact Rabs_triang.
 Qed.
 
-Global Instance isabsvalue_Cmod : IsAbsValue Cmod.
+Global Instance isabsvalue_Cmod `{lem : ExcludedMiddle} `{ua : Univalence} : IsAbsValue Cmod.
 Proof.
   split.
   - exact Cmod_nonneg.
@@ -60,15 +55,17 @@ Proof.
   - exact Cmod_triangle.
 Qed.
 
-Global Instance isabssurjective_Rabs : IsAbsSurjective Rabs
+Global Instance isabssurjective_Rabs `{lem : ExcludedMiddle} `{ua : Univalence}
+    : IsAbsSurjective Rabs
   := fun t ht => tr (t; Rabs_pos_eq t (Rlt_le_incl _ _ ht)).
 
-Global Instance isabssurjective_Cmod : IsAbsSurjective Cmod
+Global Instance isabssurjective_Cmod `{lem : ExcludedMiddle} `{ua : Univalence}
+    : IsAbsSurjective Cmod
   := fun t ht => tr (C_of_R t; Cmod_C_of_R t @ Rabs_pos_eq t (Rlt_le_incl _ _ ht)).
 
 (** * 2. The reals *)
 
-Global Instance isnormed_Rabs : IsNormed R Rabs.
+Global Instance isnormed_Rabs `{lem : ExcludedMiddle} `{ua : Univalence} : IsNormed R Rabs.
 Proof.
   split.
   - exact isleftmodule_self.
@@ -78,7 +75,7 @@ Proof.
   - exact Rabs_triang.
 Qed.
 
-Global Instance isbanach_Rabs : IsBanach R Rabs.
+Global Instance isbanach_Rabs `{lem : ExcludedMiddle} `{ua : Univalence} : IsBanach R Rabs.
 Proof. split; [exact _ | exact iscomplete_R]. Qed.
 
 (** * 3. Inner product spaces *)
@@ -87,7 +84,8 @@ Section Inner.
 
   Context {V : Type} `{Plus V, Zero V, Neg V, Scalar R V} (ip : V -> V -> R).
 
-  Global Instance isnormed_inner `{!IsInnerProduct V ip} : IsNormed V (inner_norm ip).
+  Global Instance isnormed_inner `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{!IsInnerProduct V ip} : IsNormed V (inner_norm ip).
   Proof.
     split.
     - exact inner_module.
@@ -97,9 +95,11 @@ Section Inner.
     - exact (inner_norm_triangle ip).
   Qed.
 
-  Example norm_dist_inner (u v : V) : norm_dist (inner_norm ip) u v = inner_dist ip u v := idpath.
+  Example norm_dist_inner `{lem : ExcludedMiddle} `{ua : Univalence}
+      (u v : V) : norm_dist (inner_norm ip) u v = inner_dist ip u v := idpath.
 
-  Global Instance isbanach_hilbert `{!IsHilbert V ip} : IsBanach V (inner_norm ip).
+  Global Instance isbanach_hilbert `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{!IsHilbert V ip} : IsBanach V (inner_norm ip).
   Proof. split; [exact _ | exact hilbert_complete]. Qed.
 
 End Inner.
@@ -108,7 +108,7 @@ End Inner.
 
 Global Instance scalar_R_C : Scalar R C := fun r z => C_of_R r * z.
 
-Global Instance isleftmodule_R_C : IsLeftModule R C.
+Global Instance isleftmodule_R_C `{lem : ExcludedMiddle} `{ua : Univalence} : IsLeftModule R C.
 Proof.
   split.
   - exact _.
@@ -120,7 +120,7 @@ Proof.
   - intro z. exact (monoid_unit_l (op := mult) z).
 Qed.
 
-Global Instance isnormed_C : IsNormed C Cmod.
+Global Instance isnormed_C `{lem : ExcludedMiddle} `{ua : Univalence} : IsNormed C Cmod.
 Proof.
   split.
   - exact _.
@@ -130,7 +130,8 @@ Proof.
   - exact Cmod_triangle.
 Qed.
 
-Global Instance isnormedmodule_C_self : IsNormedModule (K := C) C Cmod Cmod.
+Global Instance isnormedmodule_C_self `{lem : ExcludedMiddle} `{ua : Univalence}
+    : IsNormedModule (K := C) C Cmod Cmod.
 Proof.
   split.
   - exact isleftmodule_self.
@@ -142,7 +143,8 @@ Qed.
 
 (** The Cauchy condition of [norm_dist Cmod] is [C_Cauchy_crit], and [C_cv] measures the distance
     in the other order. *)
-Global Instance iscomplete_Cmod : IsComplete (norm_dist Cmod).
+Global Instance iscomplete_Cmod `{lem : ExcludedMiddle} `{ua : Univalence}
+    : IsComplete (norm_dist Cmod).
 Proof.
   intros u c. destruct (C_complete u c) as [l h]. refine (tr (l; _)).
   apply (snd (is_lim_sequence_metric_iff (norm_dist Cmod) u l)).
@@ -151,17 +153,18 @@ Proof.
   exact (Rlt_rewrite_l (normed_minus_sym (K := R) Rabs Cmod _ _) (hN n hn)).
 Qed.
 
-Global Instance isbanach_C : IsBanach C Cmod.
+Global Instance isbanach_C `{lem : ExcludedMiddle} `{ua : Univalence} : IsBanach C Cmod.
 Proof. split; exact _. Qed.
 
-Global Instance isbanachmodule_C_self : IsBanachModule (K := C) C Cmod Cmod.
+Global Instance isbanachmodule_C_self `{lem : ExcludedMiddle} `{ua : Univalence}
+    : IsBanachModule (K := C) C Cmod Cmod.
 Proof. split; exact _. Qed.
 
 (** * 5. Examples *)
 
 Example scalar_R_C_at (r : R) (z : C) : scalar r z = C_of_R r * z := idpath.
 
-Example norm_dist_C_i : norm_dist Cmod Ci 0 = 1.
+Example norm_dist_C_i `{lem : ExcludedMiddle} `{ua : Univalence} : norm_dist Cmod Ci 0 = 1.
 Proof.
   refine (ap Cmod (path_C _ Ci _ _) @ _).
   - cbn. cring_paths.
@@ -170,6 +173,5 @@ Proof.
 Qed.
 
 (** [Rabs] takes the value [2]. *)
-Example absval_surjective_two : merely {c : R & Rabs c = 2} := absval_surjective 2 Rlt_0_2.
-
-End Classical.
+Example absval_surjective_two `{lem : ExcludedMiddle} `{ua : Univalence}
+    : merely {c : R & Rabs c = 2} := absval_surjective 2 Rlt_0_2.

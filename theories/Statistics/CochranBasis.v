@@ -44,11 +44,6 @@ From Quince.Statistics Require Import CochranRank.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Instance plus_nat_cochran_basis : Plus nat := nat_add.
 #[local] Instance zero_nat_cochran_basis : Zero nat := O.
 #[local] Instance one_nat_cochran_basis : One nat := 1%nat.
@@ -56,7 +51,7 @@ Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 (** * 1. Distinct weights *)
 
 (** [of_nat] into the reals is injective. *)
-Lemma of_nat_inj_R (a b : nat) (e : of_nat (A := R) a = of_nat b) : a = b.
+Lemma of_nat_inj_R `{ua : Univalence} (a b : nat) (e : of_nat (A := R) a = of_nat b) : a = b.
 Proof.
   revert b e; induction a as [| a IH]; intros [| b] e.
   - reflexivity.
@@ -83,7 +78,7 @@ Section Labels.
   Definition cochran_weighted : matrix (R := R) n n
     := fun u v => sum_fin k (fun i => cochran_weight i * A i u v).
 
-  Lemma cochran_mult_kronecker (l i : Fin k) (u v : Fin n)
+  Lemma cochran_mult_kronecker `{ua : Univalence} (l i : Fin k) (u v : Fin n)
     : matrix_mult (A l) (A i) u v = A l u v * kronecker k l i.
   Proof.
     destruct (dec_paths l i) as [p | p].
@@ -92,7 +87,7 @@ Section Labels.
   Qed.
 
   (** [Aₗ W = l·Aₗ]. *)
-  Lemma cochran_mult_weighted (l : Fin k) (u v : Fin n)
+  Lemma cochran_mult_weighted `{ua : Univalence} (l : Fin k) (u v : Fin n)
     : matrix_mult (A l) cochran_weighted u v = cochran_weight l * A l u v.
   Proof.
     unfold cochran_weighted, matrix_mult.
@@ -109,7 +104,7 @@ Section Labels.
   Qed.
 
   (** [l·(Aₗ q) = d·(Aₗ q)] for an eigenvector [q] of [W]. *)
-  Lemma cochran_eigen_component (q : fvec n) (d : R)
+  Lemma cochran_eigen_component `{ua : Univalence} (q : fvec n) (d : R)
     (e : matrix_apply cochran_weighted q = scalar d q) (l : Fin k) (u : Fin n)
     : cochran_weight l * matrix_apply (A l) q u = d * matrix_apply (A l) q u.
   Proof.
@@ -122,7 +117,7 @@ Section Labels.
       cring_paths.
   Qed.
 
-  Lemma cochran_sum_apply (q : fvec n) (u : Fin n)
+  Lemma cochran_sum_apply `{lem : ExcludedMiddle} `{ua : Univalence} (q : fvec n) (u : Fin n)
     : sum_fin k (fun l => matrix_apply (A l) q u) = q u.
   Proof.
     refine (_ @ ap (fun x => x u) (matrix_apply_identity q)).
@@ -131,7 +126,8 @@ Section Labels.
 
   (** A nonzero eigenvector of [W] is fixed by one [A_l] and killed by
       the others. *)
-  Lemma cochran_label (q : fvec n) (d : R) (e : matrix_apply cochran_weighted q = scalar d q)
+  Lemma cochran_label `{lem : ExcludedMiddle} `{ua : Univalence}
+      (q : fvec n) (d : R) (e : matrix_apply cochran_weighted q = scalar d q)
     (nz : ~ (forall u, q u = 0))
     : {l : Fin k & forall i u, matrix_apply (A i) q u = kronecker k l i * q u}.
   Proof.
@@ -185,7 +181,8 @@ Section CommonBasis.
 
   (** Idempotent symmetric [Aᵢ] with [AᵢAⱼ = 0] and [Σ Aᵢ = I] are
       diagonal in one orthonormal basis. *)
-  Theorem cochran_common_basis {k n : nat} (A : Fin k -> matrix (R := R) n n)
+  Theorem cochran_common_basis `{lem : ExcludedMiddle} `{ua : Univalence}
+      {k n : nat} (A : Fin k -> matrix (R := R) n n)
     (hs : forall i, matrix_symmetric (A i)) (hi : forall i, idempotent (A i))
     (ho : forall i j, i <> j -> forall u v, matrix_mult (A i) (A j) u v = 0)
     (hsum : forall u v, sum_fin k (fun i => A i u v) = identity_matrix n u v)
@@ -207,7 +204,8 @@ Section CommonBasis.
   (** For symmetric [Aᵢ] with [Σ Aᵢ = I] and [Σ rank Aᵢ = n]: one
       orthogonal [Q] and labels [b] with [Aᵢ = Q Dᵢ Qᵀ], [b⁻¹(i)] of size
       [rank Aᵢ]. *)
-  Theorem cochran_basis {k n : nat} (A : Fin k -> matrix (R := R) n n)
+  Theorem cochran_basis `{lem : ExcludedMiddle} `{ua : Univalence}
+      {k n : nat} (A : Fin k -> matrix (R := R) n n)
     (hs : forall i, matrix_symmetric (A i))
     (hsum : forall u v, sum_fin k (fun i => A i u v) = identity_matrix n u v)
     (hr : sum_fin k (fun i => matrix_rank (A i)) = n)
@@ -229,5 +227,3 @@ Section CommonBasis.
   Qed.
 
 End CommonBasis.
-
-End Classical.

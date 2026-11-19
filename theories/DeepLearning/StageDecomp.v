@@ -45,11 +45,6 @@ From Quince.DeepLearning Require Import LogisticSeparable MaxMarginStage
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Sums over an injective list *)
 
 Section Reindex.
@@ -61,7 +56,7 @@ Section Reindex.
   Definition hit (i : Fin N) : Bool
     := fin_any K (fun k => andb (S k) (if dec (idx k = i) then true else false)).
 
-  Lemma sum_hit (g : Fin N -> R)
+  Lemma sum_hit `{ua : Univalence} (g : Fin N -> R)
     : sum_fin K (fun k => if S k then g (idx k) else 0)
       = sum_fin N (fun i => if hit i then g i else 0).
   Proof.
@@ -106,7 +101,7 @@ Section Decomp.
   Local Notation stage m := (mm_stage X sep m).
   Local Notation stT j := (st_T X (mm_stage X sep j)).
 
-  Lemma step_idx_inj (s : StageState X)
+  Lemma step_idx_inj `{lem : ExcludedMiddle} `{ua : Univalence} (s : StageState X)
     (inj : forall k k', st_idx X s k = st_idx X s k' -> k = k')
     : forall k k', st_idx X (mm_stage_step X s) k = st_idx X (mm_stage_step X s) k' -> k = k'.
   Proof.
@@ -115,7 +110,7 @@ Section Decomp.
   Qed.
 
   (** Each stage lists its points without repetition. *)
-  Lemma stage_idx_inj (m : nat)
+  Lemma stage_idx_inj `{lem : ExcludedMiddle} `{ua : Univalence} (m : nat)
     : forall k k', st_idx X (stage m) k = st_idx X (stage m) k' -> k = k'.
   Proof.
     induction m as [| m IH].
@@ -124,7 +119,8 @@ Section Decomp.
   Qed.
 
   (** A later [w̃_l] is orthogonal to the points of [S_{m+1}]. *)
-  Lemma dot_tilde_acc_after (m : nat) (i : Fin N) (e : stage_supp X sep m i = true)
+  Lemma dot_tilde_acc_after `{lem : ExcludedMiddle} `{ua : Univalence}
+      (m : nat) (i : Fin N) (e : stage_supp X sep m i = true)
     : forall j, (m.+1 <= j)%nat
       -> dot (X i) (tilde_acc X sep eta heta j) = dot (X i) (tilde_acc X sep eta heta m.+1).
   Proof.
@@ -141,7 +137,8 @@ Section Decomp.
   Qed.
 
   (** On [S_{m+1}], [⟨xₙ, w̃⟩ = Σ_{l ≤ m} ⟨xₙ, w̃_l⟩]. *)
-  Theorem dot_tilde_total (m : nat) (i : Fin N) (e : stage_supp X sep m i = true)
+  Theorem dot_tilde_total `{lem : ExcludedMiddle} `{ua : Univalence}
+      (m : nat) (i : Fin N) (e : stage_supp X sep m i = true)
     : dot (X i) (w_tilde_total X sep eta heta) = dot (X i) (tilde_acc X sep eta heta m.+1).
   Proof.
     rewrite (w_tilde_total_stop X sep eta heta).
@@ -156,7 +153,7 @@ Section Decomp.
 
   (** Eq. 67: [ŵ_{m+1} = η Σ_{n ∈ S_{m+1}} exp(-⟨xₙ, w̃⟩) xₙ
       - η Σ_{k ≤ m} [Σ_{n ∈ S_k} exp(-⟨xₙ, w̃⟩) xₙ xₙᵀ] w̌_{k,m+1}]. *)
-  Theorem w_hat_eq67 (m : nat)
+  Theorem w_hat_eq67 `{lem : ExcludedMiddle} `{ua : Univalence} (m : nat)
     : st_wh X (stage m)
       = scalar eta (fvec_rec N (mask X (stage_supp X sep m)) (tilde_beta X sep eta heta)
                     - check_sum X sep (tilde_beta X sep eta heta) m (w_check X sep eta heta m)).
@@ -206,5 +203,3 @@ Section Examples.
     := idpath.
 
 End Examples.
-
-End Classical.

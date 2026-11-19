@@ -33,11 +33,6 @@ From Quince.Topology Require Import Space Filter FilterConstructions FilterLimit
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Limits along filters *)
 
 Section Limits.
@@ -46,7 +41,8 @@ Section Limits.
 
   #[local] Instance open_X : Open X := open_metric d.
 
-  Lemma is_lim_metric_iff {A : Type} (f : A -> X) (F : (A -> HProp) -> HProp) `{!IsPreFilter F} (x : X)
+  Lemma is_lim_metric_iff `{ua : Univalence}
+      {A : Type} (f : A -> X) (F : (A -> HProp) -> HProp) `{!IsPreFilter F} (x : X)
     : is_lim f F x <-> (forall e : R, 0 < e -> F (preimage f (ball d x e))).
   Proof.
     split.
@@ -56,7 +52,7 @@ Section Limits.
       exact (filter_imply _ (preimage f P) (fun a => s (f a)) (h e p)).
   Qed.
 
-  Lemma is_lim_sequence_metric_iff (u : nat -> X) (x : X)
+  Lemma is_lim_sequence_metric_iff `{ua : Univalence} (u : nat -> X) (x : X)
     : is_lim u eventually x
       <-> (forall e : R, 0 < e -> merely {N : nat & forall n, (N <= n)%nat -> d x (u n) < e}).
   Proof. exact (is_lim_metric_iff u eventually x). Qed.
@@ -71,10 +67,11 @@ Section ContinuousAt.
     `{!IsMetric dY}.
 
   #[local] Instance open_X' : Open X := open_metric dX.
-  #[local] Instance istopology_X' : IsTopology X := istopology_metric dX.
+  #[local] Instance istopology_X' `{lem : ExcludedMiddle} `{ua : Univalence}
+      : IsTopology X := istopology_metric dX.
   #[local] Instance open_Y' : Open Y := open_metric dY.
 
-  Lemma continuous_at_metric_iff (f : X -> Y) (x : X)
+  Lemma continuous_at_metric_iff `{lem : ExcludedMiddle} `{ua : Univalence} (f : X -> Y) (x : X)
     : continuous_at f x
       <-> (forall e : R, 0 < e
            -> merely {r : R & (0 < r) * (forall y, dX x y < r -> dY (f x) (f y) < e)}%type).
@@ -96,17 +93,16 @@ Section Continuous.
 
   #[local] Instance open_X'' : Open X := open_metric d.
 
-  Lemma continuous_of_continuous_at (f : X -> Y) (c : forall x, continuous_at f x)
+  Lemma continuous_of_continuous_at `{ua : Univalence}
+      (f : X -> Y) (c : forall x, continuous_at f x)
     : IsContinuous f.
   Proof.
     intros V oV. apply (open_of_locally d). intros x v.
     exact (c x V (locally_open V oV (f x) v)).
   Qed.
 
-  Definition continuous_metric_iff (f : X -> Y)
+  Definition continuous_metric_iff `{ua : Univalence} (f : X -> Y)
     : IsContinuous f <-> (forall x, continuous_at f x)
     := (fun c x => continuous_at_of_continuous f x, continuous_of_continuous_at f).
 
 End Continuous.
-
-End Classical.

@@ -46,11 +46,6 @@ From Quince.MDP Require Import Pmf PmfExpectation StationaryNorm.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The action of n steps *)
 
 (** [(Pⁿ v) s]: the expectation of [v] after [n] steps from [s]. *)
@@ -81,7 +76,7 @@ Section Iterates.
   Qed.
 
   (** [Pⁿ] is affine: it commutes with scaling and adding a constant. *)
-  Lemma chain_iter_affine (n : nat) (c e : R) (v : X -> R) (s : X)
+  Lemma chain_iter_affine `{ua : Univalence} (n : nat) (c e : R) (v : X -> R) (s : X)
     : chain_iter t n (fun x => c * v x + e) s = c * chain_iter t n v s + e.
   Proof.
     revert s. induction n as [| n IH]; intro s.
@@ -92,7 +87,8 @@ Section Iterates.
       reflexivity.
   Qed.
 
-  Lemma chain_iter_lower (n : nat) (a : R) (v : X -> R) (h : forall x, a ≤ v x) (s : X)
+  Lemma chain_iter_lower `{ua : Univalence}
+      (n : nat) (a : R) (v : X -> R) (h : forall x, a ≤ v x) (s : X)
     : a ≤ chain_iter t n v s.
   Proof.
     revert s. induction n as [| n IH]; intro s.
@@ -100,7 +96,8 @@ Section Iterates.
     - exact (pmf_expect_lower (t s) a _ IH).
   Qed.
 
-  Lemma chain_iter_upper (n : nat) (b : R) (v : X -> R) (h : forall x, v x ≤ b) (s : X)
+  Lemma chain_iter_upper `{ua : Univalence}
+      (n : nat) (b : R) (v : X -> R) (h : forall x, v x ≤ b) (s : X)
     : chain_iter t n v s ≤ b.
   Proof.
     revert s. induction n as [| n IH]; intro s.
@@ -108,7 +105,8 @@ Section Iterates.
     - exact (pmf_expect_upper (t s) b _ IH).
   Qed.
 
-  Lemma stationary_iter (d : Pmf X) (hst : is_stationary d t) (n : nat) (v : X -> R)
+  Lemma stationary_iter `{ua : Univalence}
+      (d : Pmf X) (hst : is_stationary d t) (n : nat) (v : X -> R)
     : pmf_expect d (chain_iter t n v) = pmf_expect d v.
   Proof.
     induction n as [| n IH].
@@ -123,7 +121,8 @@ Section Iterates.
 
   Context {m : nat} {δ : R} {ν : Pmf X} (hd : doeblin m δ ν).
 
-  Lemma doeblin_contract (v : X -> R) (a b : R) (ha : forall x, a ≤ v x) (hb : forall x, v x ≤ b)
+  Lemma doeblin_contract `{lem : ExcludedMiddle} `{ua : Univalence}
+      (v : X -> R) (a b : R) (ha : forall x, a ≤ v x) (hb : forall x, v x ≤ b)
     (s : X)
     : ((1 - δ) * a + δ * pmf_expect ν v ≤ chain_iter t m v s)
       * (chain_iter t m v s ≤ (1 - δ) * b + δ * pmf_expect ν v).
@@ -142,7 +141,8 @@ Section Iterates.
 
   (** After [k m] steps a function with values in [[a, b]] has values in
       an interval of length [(1 - δ)ᵏ (b - a)]. *)
-  Lemma doeblin_iter (k : nat) (v : X -> R) (a b : R) (ha : forall x, a ≤ v x)
+  Lemma doeblin_iter `{lem : ExcludedMiddle} `{ua : Univalence}
+      (k : nat) (v : X -> R) (a b : R) (ha : forall x, a ≤ v x)
     (hb : forall x, v x ≤ b)
     : { c : R & forall s, (c ≤ chain_iter t (k * m)%nat v s)
                           * (chain_iter t (k * m)%nat v s ≤ c + pow (1 - δ) k * (b - a)) }.
@@ -163,7 +163,8 @@ Section Iterates.
 
   (** * 3. Geometric mixing *)
 
-  Theorem doeblin_mixing (d : Pmf X) (hst : is_stationary d t) (v : X -> R) (a b : R)
+  Theorem doeblin_mixing `{lem : ExcludedMiddle} `{ua : Univalence}
+      (d : Pmf X) (hst : is_stationary d t) (v : X -> R) (a b : R)
     (ha : forall x, a ≤ v x) (hb : forall x, v x ≤ b) (k r : nat) (s : X)
     : Rabs (chain_iter t (k * m + r)%nat v s - pmf_expect d v) ≤ pow (1 - δ) k * (b - a).
   Proof.
@@ -179,7 +180,8 @@ Section Iterates.
 
   (** Under Doeblin's condition with [0 < δ], a stationary distribution
       is unique in its expectations of bounded functions. *)
-  Corollary doeblin_stationary_unique (hδ : 0 < δ) (hδ1 : δ ≤ 1) (d d' : Pmf X)
+  Corollary doeblin_stationary_unique `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hδ : 0 < δ) (hδ1 : δ ≤ 1) (d d' : Pmf X)
     (hst : is_stationary d t) (hst' : is_stationary d' t) (v : X -> R) (a b : R)
     (ha : forall x, a ≤ v x) (hb : forall x, v x ≤ b)
     : pmf_expect d v = pmf_expect d' v.
@@ -212,19 +214,19 @@ Example chain_iter_zero {X : Type} (t : X -> Pmf X) (v : X -> R) (s : X)
   : chain_iter t 0 v s = v s
   := idpath.
 
-Example chain_iter_ret (v : nat -> R) (a : nat) : chain_iter pmf_ret 1 v a = v a * 1 + 0
+Example chain_iter_ret `{ua : Univalence}
+    (v : nat -> R) (a : nat) : chain_iter pmf_ret 1 v a = v a * 1 + 0
   := idpath.
 
 (** The chain that jumps to [ν] from every state satisfies Doeblin's
     condition in one step with [δ = 1], and [ν] is stationary for it. *)
-Example doeblin_jump {X : Type} (ν : Pmf X) : doeblin (fun _ => ν) 1 1 ν.
+Example doeblin_jump `{lem : ExcludedMiddle} `{ua : Univalence}
+    {X : Type} (ν : Pmf X) : doeblin (fun _ => ν) 1 1 ν.
 Proof.
   intros f _ s. change (1 * pmf_expect ν f ≤ pmf_expect ν f). linarith.
 Qed.
 
-Example stationary_jump {X : Type} (ν : Pmf X) : is_stationary ν (fun _ => ν).
+Example stationary_jump `{ua : Univalence} {X : Type} (ν : Pmf X) : is_stationary ν (fun _ => ν).
 Proof.
   intro f. rewrite pmf_expect_bind. exact (pmf_expect_const ν _).
 Qed.
-
-End Classical.

@@ -40,18 +40,13 @@ From Quince.Topology Require Import InnerNorm.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance isinnerproduct_dot.
 
 (** * 1. A log is eventually below every line *)
 
 (** [A ln L + C ≤ c L] for [L ≥ L₀], for any [c > 0]: with
     [k = 2|A|/c + 1], [ln L ≤ L/k + ln k - 1] and [|A|/k ≤ c/2]. *)
-Lemma ln_le_lin (A C c : R) (hc : 0 < c)
+Lemma ln_le_lin `{lem : ExcludedMiddle} `{ua : Univalence} (A C c : R) (hc : 0 < c)
   : {L0 : R & ((1 ≤ L0) * forall L, L0 ≤ L -> A * ln L + C ≤ c * L)%type}.
 Proof.
   set (a := Rabs A). set (k := 2 * a / c + 1).
@@ -102,7 +97,8 @@ Section Unit.
   Local Notation nrm := (inner_norm (dot (n := d))).
 
   (** [|‖x‖ - ‖y‖| ≤ ‖x - y‖]. *)
-  Lemma norm_sub_abs_le (x y : fvec (R := R) d) : Rabs (nrm x - nrm y) ≤ nrm (x - y).
+  Lemma norm_sub_abs_le `{lem : ExcludedMiddle} `{ua : Univalence}
+      (x y : fvec (R := R) d) : Rabs (nrm x - nrm y) ≤ nrm (x - y).
   Proof.
     assert (e1 : x = (x - y) + y)
       by (apply path_forall; intro j; change (x j = x j - y j + y j); cring_paths).
@@ -115,7 +111,8 @@ Section Unit.
   Qed.
 
   (** [‖x‖ ‖x/‖x‖ - y/‖y‖‖ ≤ 2 ‖x - y‖]. *)
-  Lemma unit_sub_le (x y : fvec (R := R) d) (hx : 0 < nrm x) (hy : 0 < nrm y)
+  Lemma unit_sub_le `{lem : ExcludedMiddle} `{ua : Univalence}
+      (x y : fvec (R := R) d) (hx : 0 < nrm x) (hy : 0 < nrm y)
     : nrm x * nrm (scalar (/ nrm x) x - scalar (/ nrm y) y) ≤ 2 * nrm (x - y).
   Proof.
     set (a := nrm x) in *. set (b := nrm y) in *.
@@ -141,7 +138,8 @@ Section Unit.
   Qed.
 
   (** [a y / ‖a y‖ = y / ‖y‖] for [a > 0]. *)
-  Lemma unit_scalar (a : R) (ha : 0 < a) (y : fvec (R := R) d) (hy : 0 < nrm y)
+  Lemma unit_scalar `{lem : ExcludedMiddle} `{ua : Univalence}
+      (a : R) (ha : 0 < a) (y : fvec (R := R) d) (hy : 0 < nrm y)
     : scalar (/ nrm (scalar a y)) (scalar a y) = scalar (/ nrm y) y.
   Proof.
     rewrite (inner_norm_scalar dot a y), (Rabs_pos_eq a (Rlt_le_incl _ _ ha)).
@@ -152,7 +150,8 @@ Section Unit.
 
   (** If [‖w(t) - ŵ ln t‖ ≤ A ln ln t + C] for [t > T] and [ŵ ≠ 0],
       then [w(t)/‖w(t)‖ → ŵ/‖ŵ‖]. *)
-  Theorem direction_of_loglog_residual (w : nat -> fvec (R := R) d) (wh : fvec (R := R) d)
+  Theorem direction_of_loglog_residual `{lem : ExcludedMiddle} `{ua : Univalence}
+      (w : nat -> fvec (R := R) d) (wh : fvec (R := R) d)
     (hwh : 0 < nrm wh) (A C : R) (T : nat)
     (hC : forall t : nat, (T < t)%nat ->
           nrm (w t - scalar (ln (INR t)) wh) ≤ A * ln (ln (INR t)) + C)
@@ -206,7 +205,8 @@ Section Unit.
 
   (** If [‖w(t) - ŵ ln t‖ ≤ C] for [t ≥ 1] and [ŵ ≠ 0], then
       [w(t)/‖w(t)‖ → ŵ/‖ŵ‖]. *)
-  Theorem direction_of_bounded_residual (w : nat -> fvec (R := R) d) (wh : fvec (R := R) d)
+  Theorem direction_of_bounded_residual `{lem : ExcludedMiddle} `{ua : Univalence}
+      (w : nat -> fvec (R := R) d) (wh : fvec (R := R) d)
     (hwh : 0 < nrm wh) (C : R)
     (hC : forall t : nat, (1 <= t)%nat -> nrm (w t - scalar (ln (INR t)) wh) ≤ C)
     (eps : R) (he : 0 < eps)
@@ -220,5 +220,3 @@ Section Unit.
   Qed.
 
 End Unit.
-
-End Classical.

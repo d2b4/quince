@@ -40,20 +40,16 @@ From Quince.Topology Require Import Space ProductTopology Metric Compact MetricC
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The max metric *)
 
 Section MaxMetric.
 
   Context {X Y : Type} (dX : X -> X -> R) `{!IsMetric dX} (dY : Y -> Y -> R) `{!IsMetric dY}.
 
-  Definition max_dist (p q : X * Y) : R := Rmax (dX (fst p) (fst q)) (dY (snd p) (snd q)).
+  Definition max_dist `{lem : ExcludedMiddle} `{ua : Univalence}
+      (p q : X * Y) : R := Rmax (dX (fst p) (fst q)) (dY (snd p) (snd q)).
 
-  Global Instance ismetric_max_dist : IsMetric max_dist.
+  Global Instance ismetric_max_dist `{lem : ExcludedMiddle} `{ua : Univalence} : IsMetric max_dist.
   Proof.
     split; unfold max_dist.
     - intros [x y]. cbn. rewrite (dist_self (d := dX) x), (dist_self (d := dY) y). exact (Rmax_left _ _ (Rle_refl 0)).
@@ -80,7 +76,8 @@ Section Tube.
 
   #[local] Instance open_X : Open X := open_metric dX.
   #[local] Instance open_Y : Open Y := open_metric dY.
-  #[local] Instance open_XY : Open (X * Y) := open_metric (max_dist dX dY).
+  #[local] Instance open_XY `{lem : ExcludedMiddle} `{ua : Univalence}
+      : Open (X * Y) := open_metric (max_dist dX dY).
 
   (** The members of a list [l] of indices hold every point within
       [δ] of [x] in the first coordinate and in [L] in the second. *)
@@ -88,7 +85,8 @@ Section Tube.
     (δ : R) (l : list I) : Type
     := forall x' y, dX x x' < δ -> L y -> merely {i : I & (InList i l * U i (x', y))%type}.
 
-  Lemma tube {I : Type} (U : I -> X * Y -> HProp) (oU : forall i, is_open (U i))
+  Lemma tube `{lem : ExcludedMiddle} `{ua : Univalence}
+      {I : Type} (U : I -> X * Y -> HProp) (oU : forall i, is_open (U i))
     (L : Y -> HProp) (cL : IsCompact L) (x : X)
     (c : forall y, L y -> merely {i : I & U i (x, y)})
     : merely {δ : R & {l : list I & ((0 < δ) * tube_covered U L x δ l)%type}}.
@@ -111,7 +109,8 @@ Section Tube.
 
   (** * 3. Products of compact subsets *)
 
-  Theorem compact_prod (K : X -> HProp) (L : Y -> HProp) (cK : IsCompact K) (cL : IsCompact L)
+  Theorem compact_prod `{lem : ExcludedMiddle} `{ua : Univalence}
+      (K : X -> HProp) (L : Y -> HProp) (cK : IsCompact K) (cL : IsCompact L)
     : IsCompact (prod_subset K L).
   Proof.
     intros I U oU c.
@@ -131,8 +130,7 @@ End Tube.
 
 (** * 4. Examples *)
 
-Example max_dist_at {X Y : Type} (dX : X -> X -> R) (dY : Y -> Y -> R) (x x' : X) (y y' : Y)
+Example max_dist_at `{lem : ExcludedMiddle} `{ua : Univalence}
+    {X Y : Type} (dX : X -> X -> R) (dY : Y -> Y -> R) (x x' : X) (y y' : Y)
   : max_dist dX dY (x, y) (x', y') = Rmax (dX x x') (dY y y')
   := idpath.
-
-End Classical.

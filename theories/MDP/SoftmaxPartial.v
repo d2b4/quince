@@ -44,16 +44,12 @@ From Quince.MDP Require Import Pmf PmfExpectation Mdp BellmanResidual
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The first discounted step *)
 
 (** A discounted expectation of a non-negative function is at least its
     value at the start. *)
-Lemma disc_expect_ge_start {X : Type} `{Finite X} {A : X -> Type} (t : forall s, A s -> Pmf X)
+Lemma disc_expect_ge_start `{lem : ExcludedMiddle} `{ua : Univalence}
+    {X : Type} `{Finite X} {A : X -> Type} (t : forall s, A s -> Pmf X)
   (γ : R) (hγ0 : 0 ≤ γ) (hγ1 : γ < 1) (σ : DecRule (A := A)) (s : X) (f : X -> R)
   (hf : forall x, 0 ≤ f x)
   : f s ≤ disc_expect t γ hγ0 hγ1 σ s f.
@@ -88,16 +84,17 @@ Section Partials.
     := fun y a => if dec_paths x y then (if dec_paths (σ y) a then 1 else 0) else 0.
 
   (** The value of the scores [θ'] from [μ]. *)
-  Definition softmax_value_from (θ' : forall s, A s -> R) : R
+  Definition softmax_value_from `{lem : ExcludedMiddle} `{ua : Univalence}
+      (θ' : forall s, A s -> R) : R
     := fsum (fun s => μ s * pol_value t reward acts (softmax acts ne θ') γ hγ0 hγ1 s).
 
   (** The partial derivative in the score [θ(x, σ x)], by the softmax
       policy gradient. *)
-  Definition score_grad (x : X) : R
+  Definition score_grad `{lem : ExcludedMiddle} `{ua : Univalence} (x : X) : R
     := fsum (fun s => μ s * Dθ s (fun y => list_sum (list_map
          (fun a => p y a * score_coord x y a * (Q y a - Vθ y)) (acts y)))).
 
-  Theorem score_grad_spec (x : X)
+  Theorem score_grad_spec `{lem : ExcludedMiddle} `{ua : Univalence} (x : X)
     : derivable_pt_lim (fun v => softmax_value_from (line θ (score_coord x) v)) 0 (score_grad x).
   Proof.
     assert (e0 : line θ (score_coord x) 0 = θ).
@@ -124,7 +121,7 @@ Section Partials.
   Local Notation listed x
     := (list_sum (list_map (fun a => p x a * (if dec_paths (σ x) a then 1 else 0)) (acts x))).
 
-  Lemma score_grad_factor (x : X)
+  Lemma score_grad_factor `{lem : ExcludedMiddle} `{ua : Univalence} (x : X)
     : score_grad x = listed x * (Q x (σ x) - Vθ x) * visits x.
   Proof.
     set (c := listed x * (Q x (σ x) - Vθ x)). unfold score_grad.
@@ -169,18 +166,17 @@ Section Examples.
   Proof. unfold score_coord. destruct (dec_paths x y) as [q | q]; [destruct (n q) | reflexivity]. Qed.
 
   (** With no start weight there is no value and no gradient. *)
-  Example softmax_value_from_zero
+  Example softmax_value_from_zero `{lem : ExcludedMiddle} `{ua : Univalence}
     : softmax_value_from t reward acts ne γ hγ0 hγ1 (fun _ => 0) θ = 0.
   Proof.
     unfold softmax_value_from. refine (fsum_ext _ (fun _ => 0) (fun s => _) @ fsum_zero).
     cring_paths.
   Qed.
 
-  Example score_grad_zero (x : X) : score_grad t reward acts ne γ hγ0 hγ1 θ σ (fun _ => 0) x = 0.
+  Example score_grad_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+      (x : X) : score_grad t reward acts ne γ hγ0 hγ1 θ σ (fun _ => 0) x = 0.
   Proof.
     unfold score_grad. refine (fsum_ext _ (fun _ => 0) (fun s => _) @ fsum_zero). cring_paths.
   Qed.
 
 End Examples.
-
-End Classical.

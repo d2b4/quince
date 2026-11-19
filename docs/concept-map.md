@@ -440,6 +440,19 @@ whose callers broke (`MDP/PmfExpectation`, `PmfSeries`,
 `StationaryNorm`); three other callers fixed by giving an
 explicit argument (pitfall in `instances-missing.md`). Left: those 97
 and the 764 files with a `Section Classical`, by the new rule.
+Step (36), 2026-11-19, by that rule: in 205 of those 764 files (`Measure/`
+42, `MDP/` 33, `Topology/` 26, `DeepLearning/` 21, `Differential/` 20,
+`Statistics/` 15, others 48) the classical block removed and each
+declaration that took `lem` or `ua` binding them itself (1,891 both, 315
+only `Univalence`, 20 only `ExcludedMiddle`, 506 neither); inner
+sections, their `Context`s, `Local Notation`s and `Let`s stay. Fourteen
+callers in other files given their arguments in the new order (`@foo X
+... _ _`, `rewrite (foo _)`; pitfall in `instances-missing.md`). Left:
+559 files, those whose inner `Context` names a definition that takes the
+hypotheses (the exception, to be applied), those with a `Variables`
+command or a `Record` or `Class` that takes the hypotheses, and five
+whose callers broke (`Probability/BinomialMoments`, `MDP/StochasticPolicy`,
+`Learning/StackRun`, `Measure/MeasureAgree`, `Measure/SequenceSigma`).
 Owner request, 2026-11-18 (docs/process/decisions.md, "split the
 reals' structure"): finish the switch first, then split `Reals/Dedekind`
 into a constructive layer (ring, strict order, apartness, Archimedean

@@ -47,11 +47,6 @@ From Quince.Learning Require Import SignAverage RademacherContract RademacherLin
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance isinnerproduct_dot.
 
 (** * 1. Bounded differences and the exponential moment *)
@@ -66,14 +61,16 @@ Example agree_off_last2
 Proof. intros [i | []] h; [reflexivity | elim (h idpath)]. Qed.
 
 (** [Z] moves by at most [c k] when only the sign at [k] changes. *)
-Definition IsSignBounded {m : nat} (Z : (Fin m -> Bool) -> R) (c : Fin m -> R) : Type
+Definition IsSignBounded `{lem : ExcludedMiddle} `{ua : Univalence}
+    {m : nat} (Z : (Fin m -> Bool) -> R) (c : Fin m -> R) : Type
   := forall k s s', agree_off k s s' -> Rabs (Z s - Z s') ≤ c k.
 
 (** The average of [Z] over the last sign. *)
-Definition avg_last {m : nat} (Z : (Fin (S m) -> Bool) -> R) (t : Fin m -> Bool) : R
+Definition avg_last `{lem : ExcludedMiddle} `{ua : Univalence}
+    {m : nat} (Z : (Fin (S m) -> Bool) -> R) (t : Fin m -> Bool) : R
   := (Z (sign_ext t true) + Z (sign_ext t false)) / 2.
 
-Example avg_last_rsign (t : Fin 1 -> Bool)
+Example avg_last_rsign `{lem : ExcludedMiddle} `{ua : Univalence} (t : Fin 1 -> Bool)
   : avg_last (fun s => rsign (s (inr tt))) t = (1 + - (1 : R)) / 2
   := idpath.
 
@@ -90,7 +87,8 @@ Lemma agree_off_last {m : nat} (t : Fin m -> Bool)
   : agree_off (inr tt : Fin (S m)) (sign_ext t true) (sign_ext t false).
 Proof. intros [i | []] hi; [reflexivity | elim (hi idpath)]. Qed.
 
-Lemma avg_last_bounded {m : nat} (Z : (Fin (S m) -> Bool) -> R) (c : Fin (S m) -> R)
+Lemma avg_last_bounded `{lem : ExcludedMiddle} `{ua : Univalence}
+    {m : nat} (Z : (Fin (S m) -> Bool) -> R) (c : Fin (S m) -> R)
   (hZ : IsSignBounded Z c)
   : IsSignBounded (avg_last Z) (fun k => c (inl k)).
 Proof.
@@ -105,7 +103,7 @@ Section Mgf.
   Context `{Funext}.
 
   (** The bounded-differences inequality in its exponential form. *)
-  Theorem sign_bounded_mgf (m : nat)
+  Theorem sign_bounded_mgf `{lem : ExcludedMiddle} `{ua : Univalence} (m : nat)
     : forall (Z : (Fin m -> Bool) -> R) (c : Fin m -> R) (lam : R),
       IsSignBounded Z c ->
       expect (sign_space m) (fun s => exp (lam * (Z s - expect (sign_space m) Z)))
@@ -172,7 +170,8 @@ End Mgf.
 (** * 2. The norm of a signed sum of points *)
 
 (** Signs that agree off [k] change a signed sum only by its term at [k]. *)
-Lemma signed_sum_agree {m : nat} (k : Fin m) (s s' : Fin m -> Bool) (h : agree_off k s s')
+Lemma signed_sum_agree `{ua : Univalence}
+    {m : nat} (k : Fin m) (s s' : Fin m -> Bool) (h : agree_off k s s')
   (a : Fin m -> R)
   : signed_sum s a - signed_sum s' a = (rsign (s k) - rsign (s' k)) * a k.
 Proof.
@@ -182,10 +181,11 @@ Proof.
   rewrite e. cring_paths.
 Qed.
 
-Lemma rsign_sub_abs (b b' : Bool) : Rabs (rsign b - rsign b') ≤ 2.
+Lemma rsign_sub_abs `{lem : ExcludedMiddle} `{ua : Univalence}
+    (b b' : Bool) : Rabs (rsign b - rsign b') ≤ 2.
 Proof. apply Rabs_le; destruct b, b'; cbn; linarith. Qed.
 
-Example sign_bounded_rsign
+Example sign_bounded_rsign `{lem : ExcludedMiddle} `{ua : Univalence}
   : IsSignBounded (fun s : Fin 1 -> Bool => rsign (s (inr tt))) (fun _ => 2).
 Proof. intros k s s' _. exact (rsign_sub_abs _ _). Qed.
 
@@ -196,14 +196,15 @@ Section SignedNorm.
   Local Notation nrm := (inner_norm (dot (n := p))).
   Local Notation sp := (signed_point m p x).
 
-  Lemma signed_point_agree (k : Fin m) (s s' : Fin m -> Bool) (h : agree_off k s s')
+  Lemma signed_point_agree `{ua : Univalence}
+      (k : Fin m) (s s' : Fin m -> Bool) (h : agree_off k s s')
     : sp s - sp s' = scalar (rsign (s k) - rsign (s' k)) (x k).
   Proof.
     apply path_forall; intro j. exact (signed_sum_agree k s s' h (fun i => x i j)).
   Qed.
 
   (** [M ‖Σ ε_i x_i‖] moves by at most [2 M ‖x_k‖] when [ε_k] changes. *)
-  Lemma signed_norm_bounded (M : R) (hM : 0 ≤ M)
+  Lemma signed_norm_bounded `{lem : ExcludedMiddle} `{ua : Univalence} (M : R) (hM : 0 ≤ M)
     : IsSignBounded (fun s => M * nrm (sp s)) (fun k => 2 * M * nrm (x k)).
   Proof.
     intros k s s' h.
@@ -228,7 +229,7 @@ Section SignedNorm.
   Qed.
 
   (** [E ‖Σ ε_i x_i‖ ≤ √(Σ ‖x_i‖²)], by Jensen's inequality. *)
-  Lemma expect_signed_norm
+  Lemma expect_signed_norm `{lem : ExcludedMiddle} `{ua : Univalence}
     : expect (sign_space m) (fun s => nrm (sp s)) ≤ sqrt (sum_fin m (fun i => dot (x i) (x i))).
   Proof.
     rewrite <- (sign_orthogonal m p x).
@@ -250,7 +251,8 @@ Section Tail.
 
   (** [ln E e^{λ Z} ≤ λ E Z + λ² M² Σ ‖x_i‖² / 2] for [Z = M ‖Σ ε_i x_i‖]:
       [Z] is sub-Gaussian with variance factor [M² Σ ‖x_i‖²]. *)
-  Lemma signed_norm_log_mgf (M : R) (hM : 0 ≤ M) (lam : R)
+  Lemma signed_norm_log_mgf `{lem : ExcludedMiddle} `{ua : Univalence}
+      (M : R) (hM : 0 ≤ M) (lam : R)
     : ln (expect (sign_space m) (fun s => exp (lam * (M * nrm (sp s)))))
       ≤ lam * expect (sign_space m) (fun s => M * nrm (sp s)) + lam * lam * (M * M * S2) / 2.
   Proof.
@@ -287,7 +289,8 @@ Section Tail.
   (** The end of the proof of Golowich, Rakhlin and Shamir's Theorem 1:
       eq. (9) with [D] layers gives
       [A ≤ M (√(2 ln 2 D) + 1) √(Σ ‖x_i‖²)]. *)
-  Theorem grs_tail (D : nat) (hD : (0 < D)%nat) (M : R) (hM : 0 ≤ M) (A : R)
+  Theorem grs_tail `{lem : ExcludedMiddle} `{ua : Univalence}
+      (D : nat) (hD : (0 < D)%nat) (M : R) (hM : 0 ≤ M) (A : R)
     (hA : forall lam, 0 < lam ->
        A ≤ (INR D * ln 2 + ln (expect (sign_space m) (fun s => exp (lam * (M * nrm (sp s))))))
            / lam)
@@ -324,5 +327,3 @@ Section Tail.
   Qed.
 
 End Tail.
-
-End Classical.

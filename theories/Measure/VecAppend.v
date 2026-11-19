@@ -44,11 +44,6 @@ From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ProductSigma
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 #[local] Existing Instance measurable_ennreal.
@@ -102,7 +97,8 @@ End Split.
 Section Measurable.
 
 
-  Global Instance measurable_vec_append (n m : nat) : IsMeasurableMap (@vec_append n m).
+  Global Instance measurable_vec_append `{lem : ExcludedMiddle} `{ua : Univalence}
+      (n m : nat) : IsMeasurableMap (@vec_append n m).
   Proof.
     apply measurable_into_vec. intros k. unfold vec_append.
     destruct ((equiv_fin_add n m)^-1 k) as [i | j]; cbn.
@@ -114,12 +110,14 @@ Section Measurable.
       exact (measurable_compose (@snd (Fin n -> R) (Fin m -> R)) (fun y : Fin m -> R => y j)).
   Qed.
 
-  Global Instance measurable_vec_left (n m : nat) : IsMeasurableMap (@vec_left n m).
+  Global Instance measurable_vec_left `{lem : ExcludedMiddle} `{ua : Univalence}
+      (n m : nat) : IsMeasurableMap (@vec_left n m).
   Proof.
     apply measurable_into_vec. intros i. exact (measurable_vec_coord (n + m) _).
   Qed.
 
-  Global Instance measurable_vec_right (n m : nat) : IsMeasurableMap (@vec_right n m).
+  Global Instance measurable_vec_right `{lem : ExcludedMiddle} `{ua : Univalence}
+      (n m : nat) : IsMeasurableMap (@vec_right n m).
   Proof.
     apply measurable_into_vec. intros j. exact (measurable_vec_coord (n + m) _).
   Qed.
@@ -137,7 +135,7 @@ Definition vec_rect {n m : nat} (E : (Fin n -> R) -> HProp) (F : (Fin m -> R) ->
 Section Boxes.
 
 
-  Lemma vec_box_rect (n m : nat) (a b : Fin (n + m) -> R)
+  Lemma vec_box_rect `{ua : Univalence} (n m : nat) (a b : Fin (n + m) -> R)
     : vec_box a b = vec_rect (vec_box (vec_left a) (vec_left b))
                       (vec_box (vec_right a) (vec_right b)).
   Proof.
@@ -148,14 +146,15 @@ Section Boxes.
       destruct ((equiv_fin_add n m)^-1 l) as [i | j]; [exact (h i) | exact (k j)].
   Qed.
 
-  Lemma vec_append_rect (n m : nat) (E : (Fin n -> R) -> HProp) (F : (Fin m -> R) -> HProp)
+  Lemma vec_append_rect `{ua : Univalence}
+      (n m : nat) (E : (Fin n -> R) -> HProp) (F : (Fin m -> R) -> HProp)
     : preimage vec_append (vec_rect E F) = rect E F.
   Proof.
     apply path_forall; intros [x y]. unfold preimage, vec_rect.
     rewrite vec_left_append, vec_right_append. reflexivity.
   Qed.
 
-  Lemma prod_fin_add (n m : nat) (f : Fin (n + m) -> R)
+  Lemma prod_fin_add `{ua : Univalence} (n m : nat) (f : Fin (n + m) -> R)
     : prod_fin (n + m) f
       = prod_fin n (fun i => f (equiv_fin_add n m (inl i)))
         * prod_fin m (fun j => f (equiv_fin_add n m (inr j))).
@@ -179,11 +178,12 @@ Section Product.
 
   Context `{HasTrChoice 0 nat}.
 
-  Local Instance ismeasure_prod_vec_vec (n m : nat)
+  Local Instance ismeasure_prod_vec_vec `{lem : ExcludedMiddle} `{ua : Univalence} (n m : nat)
     : IsMeasure (prod_measure (lebesgue_vec n) (lebesgue_vec m))
     := ismeasure_prod_measure_sf (lebesgue_vec n) (lebesgue_vec m) (exhaustion_lebesgue_vec m).
 
-  Lemma measurable_vec_rect (n m : nat) (E : (Fin n -> R) -> HProp) (F : (Fin m -> R) -> HProp)
+  Lemma measurable_vec_rect `{lem : ExcludedMiddle} `{ua : Univalence}
+      (n m : nat) (E : (Fin n -> R) -> HProp) (F : (Fin m -> R) -> HProp)
     (mE : is_measurable E) (mF : is_measurable F)
     : is_measurable (vec_rect E F).
   Proof.
@@ -191,7 +191,8 @@ Section Product.
   Qed.
 
   (** The volume of a box in [R]ⁿ⁺ᵐ is the product of its halves'. *)
-  Lemma lebesgue_vec_box_split (n m : nat) (a b : Fin (n + m) -> R) (hab : forall k, a k ≤ b k)
+  Lemma lebesgue_vec_box_split `{lem : ExcludedMiddle} `{ua : Univalence}
+      (n m : nat) (a b : Fin (n + m) -> R) (hab : forall k, a k ≤ b k)
     : lebesgue_vec (n + m) (vec_box a b)
       = lebesgue_vec n (vec_box (vec_left a) (vec_left b))
         * lebesgue_vec m (vec_box (vec_right a) (vec_right b)).
@@ -205,7 +206,8 @@ Section Product.
   Qed.
 
   (** [λⁿ⁺ᵐ] is the image of [λⁿ × λᵐ] under [vec_append]. *)
-  Theorem lebesgue_vec_append (n m : nat) (E : (Fin (n + m) -> R) -> HProp)
+  Theorem lebesgue_vec_append `{lem : ExcludedMiddle} `{ua : Univalence}
+      (n m : nat) (E : (Fin (n + m) -> R) -> HProp)
     (mE : is_measurable E)
     : prod_measure (lebesgue_vec n) (lebesgue_vec m) (preimage vec_append E)
       = lebesgue_vec (n + m) E.
@@ -221,7 +223,8 @@ Section Product.
   Qed.
 
   (** Tao's Proposition 1.7.11, existence: [λⁿ⁺ᵐ(E × F) = λⁿ(E) λᵐ(F)]. *)
-  Theorem lebesgue_vec_rect (n m : nat) (E : (Fin n -> R) -> HProp) (F : (Fin m -> R) -> HProp)
+  Theorem lebesgue_vec_rect `{lem : ExcludedMiddle} `{ua : Univalence}
+      (n m : nat) (E : (Fin n -> R) -> HProp) (F : (Fin m -> R) -> HProp)
     (mE : is_measurable E) (mF : is_measurable F)
     : lebesgue_vec (n + m) (vec_rect E F) = lebesgue_vec n E * lebesgue_vec m F.
   Proof.
@@ -232,7 +235,8 @@ Section Product.
 
   (** Tao's Proposition 1.7.11, uniqueness: a measure on [R]ⁿ⁺ᵐ giving
       every [E × F] the value [λⁿ(E) λᵐ(F)] is [λⁿ⁺ᵐ]. *)
-  Theorem measure_vec_rect_unique (n m : nat) (rho : ((Fin (n + m) -> R) -> HProp) -> ennreal)
+  Theorem measure_vec_rect_unique `{lem : ExcludedMiddle} `{ua : Univalence}
+      (n m : nat) (rho : ((Fin (n + m) -> R) -> HProp) -> ennreal)
     `{!IsMeasure rho}
     (hrect : forall E F, is_measurable E -> is_measurable F
              -> rho (vec_rect E F) = lebesgue_vec n E * lebesgue_vec m F)
@@ -274,5 +278,3 @@ Example vec_rect_at {n m : nat} (E : (Fin n -> R) -> HProp) (F : (Fin m -> R) ->
 Example vec_left_append_at `{Funext} (x : Fin 1 -> R) (y : Fin 2 -> R)
   : vec_left (vec_append (x, y)) = x
   := vec_left_append x y.
-
-End Classical.

@@ -39,11 +39,6 @@ From Quince.Tensor Require Import Multilinear Alternating.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The wedge of two maps on families *)
 
 Section WedgeAlt.
@@ -52,7 +47,8 @@ Section WedgeAlt.
 
   (** [a] reads the [k] low places, [equiv_fin_add l k (inr i)], and [b]
       the [l] high ones. *)
-  Definition wedge_alt {k l : nat} (a : (Fin k -> V) -> R) (b : (Fin l -> V) -> R)
+  Definition wedge_alt `{lem : ExcludedMiddle} `{ua : Univalence}
+      {k l : nat} (a : (Fin k -> V) -> R) (b : (Fin l -> V) -> R)
     (v : Fin (l + k)%nat -> V) : R
     := / (Rfact k * Rfact l)
        * fsum (fun s : Fin (l + k)%nat <~> Fin (l + k)%nat =>
@@ -69,7 +65,8 @@ Section WedgeAlt.
 
   (** Permuting the family multiplies the wedge by the sign, for any [a]
       and [b]: reindex the sum by [t ↦ s ∘ t]. *)
-  Lemma wedge_alt_perm {k l : nat} (a : (Fin k -> V) -> R) (b : (Fin l -> V) -> R)
+  Lemma wedge_alt_perm `{lem : ExcludedMiddle} `{ua : Univalence}
+      {k l : nat} (a : (Fin k -> V) -> R) (b : (Fin l -> V) -> R)
     (v : Fin (l + k)%nat -> V) (s : perm (Fin (l + k)%nat))
     : wedge_alt a b (fun i => v (s i)) = sign_ring s * wedge_alt a b v.
   Proof.
@@ -92,7 +89,8 @@ Section WedgeAlt.
 
   (** A family with two equal entries is fixed by their transposition,
       whose sign is [-1], so the wedge there is its own negative. *)
-  Global Instance isalternating_wedge_alt {k l : nat} (a : (Fin k -> V) -> R)
+  Global Instance isalternating_wedge_alt `{lem : ExcludedMiddle} `{ua : Univalence}
+      {k l : nat} (a : (Fin k -> V) -> R)
     (b : (Fin l -> V) -> R)
     : IsAlternating (wedge_alt a b).
   Proof.
@@ -152,7 +150,8 @@ Section Multilinearity.
   (** Each term of the sum: the place [x] lies, after [s], in the block of
       [a] or of [b]; the factor reading it is linear there, and the other
       does not see the update. *)
-  Global Instance ismultilinear_wedge_alt {k l : nat} (a : (Fin k -> V) -> R)
+  Global Instance ismultilinear_wedge_alt `{lem : ExcludedMiddle} `{ua : Univalence}
+      {k l : nat} (a : (Fin k -> V) -> R)
     (b : (Fin l -> V) -> R)
     `{!IsMultilinear (R := R) (M := fun _ => V) a}
     `{!IsMultilinear (R := R) (M := fun _ => V) b}
@@ -209,7 +208,8 @@ Section Examples.
   Context `{Funext}.
 
   (** The wedge of two maps on empty families is their product. *)
-  Example wedge_alt_zero_zero {V : Type} (x y : R) (v : Fin 0 -> V)
+  Example wedge_alt_zero_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+      {V : Type} (x y : R) (v : Fin 0 -> V)
     : wedge_alt (k := 0) (l := 0) (fun _ => x) (fun _ => y) v = x * y.
   Proof.
     unfold wedge_alt. rewrite (fsum_single _ perm_id).
@@ -226,5 +226,3 @@ Section Examples.
       = 2%nat := idpath.
 
 End Examples.
-
-End Classical.

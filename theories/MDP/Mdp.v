@@ -56,11 +56,6 @@ From Quince.Analysis Require Import Sequences Series AbsoluteSeries
 From Quince.MDP Require Import Pmf PmfFunctor PmfExpectation PmfSeries.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section MDP.
 
   Context {X : Type} {A : X -> Type} (t : forall s, A s -> Pmf X)
@@ -72,18 +67,18 @@ Section MDP.
 
   Context (σ : DecRule).
 
-  Fixpoint stoch_iter (n : nat) (init : X) : Pmf X :=
+  Fixpoint stoch_iter `{ua : Univalence} (n : nat) (init : X) : Pmf X :=
     match n with
     | O => pmf_ret init
     | S n => pmf_bind (t init (σ init)) (stoch_iter n)
     end.
 
-  Lemma stoch_iter_1 (init : X) : stoch_iter 1 init = t init (σ init).
+  Lemma stoch_iter_1 `{ua : Univalence} (init : X) : stoch_iter 1 init = t init (σ init).
   Proof. exact (pmf_bind_ret_r _). Qed.
 
   (** The [n + 1]-step distribution is the [n]-step one followed by one
       step: upstream's definition. *)
-  Lemma stoch_iter_succ_r (n : nat) (init : X)
+  Lemma stoch_iter_succ_r `{ua : Univalence} (n : nat) (init : X)
     : stoch_iter (S n) init = pmf_bind (stoch_iter n init) (fun s => t s (σ s)).
   Proof.
     revert init. induction n as [| n IH]; intros init.
@@ -98,16 +93,18 @@ Section MDP.
 
   Definition step_reward (s : X) : R := pmf_expect (t s (σ s)) (reward s (σ s)).
 
-  Definition expt_reward (init : X) (n : nat) : R := pmf_expect (stoch_iter n init) step_reward.
+  Definition expt_reward `{ua : Univalence}
+      (init : X) (n : nat) : R := pmf_expect (stoch_iter n init) step_reward.
 
-  Lemma expt_reward_0 (init : X) : expt_reward init 0 = step_reward init.
+  Lemma expt_reward_0 `{ua : Univalence} (init : X) : expt_reward init 0 = step_reward init.
   Proof. exact (pmf_expect_ret _ _). Qed.
 
-  Lemma expt_reward_succ (init : X) (n : nat)
+  Lemma expt_reward_succ `{ua : Univalence} (init : X) (n : nat)
     : expt_reward init (S n) = pmf_expect (t init (σ init)) (fun s => expt_reward s n).
   Proof. exact (pmf_expect_bind _ _ _). Qed.
 
-  Lemma expt_reward_bound (D : R) (h : forall s, Rabs (step_reward s) ≤ D) (init : X) (n : nat)
+  Lemma expt_reward_bound `{lem : ExcludedMiddle} `{ua : Univalence}
+      (D : R) (h : forall s, Rabs (step_reward s) ≤ D) (init : X) (n : nat)
     : Rabs (expt_reward init n) ≤ D.
   Proof. exact (pmf_expect_abs_bound _ D _ h). Qed.
 
@@ -117,12 +114,14 @@ Section MDP.
 
     Context `{Finite X} (γ : R) (hγ0 : 0 ≤ γ) (hγ1 : γ < 1).
 
-    Definition reward_bound : R := fmax (fun s => Rabs (step_reward s)).
+    Definition reward_bound `{lem : ExcludedMiddle} `{ua : Univalence}
+        : R := fmax (fun s => Rabs (step_reward s)).
 
-    Lemma expt_reward_le_bound (init : X) (n : nat) : Rabs (expt_reward init n) ≤ reward_bound.
+    Lemma expt_reward_le_bound `{lem : ExcludedMiddle} `{ua : Univalence}
+        (init : X) (n : nat) : Rabs (expt_reward init n) ≤ reward_bound.
     Proof. exact (expt_reward_bound _ (fmax_ge (fun s => Rabs (step_reward s))) init n). Qed.
 
-    Lemma ltv_term_bound (init : X) (n : nat)
+    Lemma ltv_term_bound `{lem : ExcludedMiddle} `{ua : Univalence} (init : X) (n : nat)
       : Rabs (pow γ n * expt_reward init n) ≤ reward_bound * pow γ n.
     Proof.
       pose proof (pow_le γ n hγ0) as hp.
@@ -130,28 +129,29 @@ Section MDP.
       exact (Rmult_le_compat_l _ _ _ hp (expt_reward_le_bound init n)).
     Qed.
 
-    Lemma geometric_bound
+    Lemma geometric_bound `{lem : ExcludedMiddle} `{ua : Univalence}
       : infinite_sum (fun n => reward_bound * pow γ n) (reward_bound * / (1 - γ)).
     Proof.
       refine (infinite_sum_scal reward_bound _ _ (GP_infinite γ _)).
       rewrite (Rabs_pos_eq _ hγ0). exact hγ1.
     Qed.
 
-    Definition ltv_sum (init : X)
+    Definition ltv_sum `{lem : ExcludedMiddle} `{ua : Univalence} (init : X)
       : {v : R & infinite_sum (fun n => pow γ n * expt_reward init n) v}
       := sum_cv_compare _ _ (ltv_term_bound init) _ geometric_bound.
 
-    Definition ltv (init : X) : R := (ltv_sum init).1.
+    Definition ltv `{lem : ExcludedMiddle} `{ua : Univalence} (init : X) : R := (ltv_sum init).1.
 
-    Lemma ltv_spec (init : X) : infinite_sum (fun n => pow γ n * expt_reward init n) (ltv init).
+    Lemma ltv_spec `{lem : ExcludedMiddle} `{ua : Univalence}
+        (init : X) : infinite_sum (fun n => pow γ n * expt_reward init n) (ltv init).
     Proof. exact (ltv_sum init).2. Qed.
 
-    Lemma ltv_unique (init : X) (v : R)
+    Lemma ltv_unique `{lem : ExcludedMiddle} `{ua : Univalence} (init : X) (v : R)
       (h : infinite_sum (fun n => pow γ n * expt_reward init n) v)
       : ltv init = v.
     Proof. exact (infinite_sum_unique _ _ _ (ltv_spec init) h). Qed.
 
-    Theorem ltv_corec (init : X)
+    Theorem ltv_corec `{lem : ExcludedMiddle} `{ua : Univalence} (init : X)
       : ltv init = step_reward init + γ * pmf_expect (t init (σ init)) ltv.
     Proof.
       pose proof (infinite_sum_tail _ _ (ltv_spec init) 1) as tail1.
@@ -178,7 +178,8 @@ End MDP.
 
 (** * 4. Examples *)
 
-Example expt_reward_example {X : Type} {A : X -> Type} (t : forall s, A s -> Pmf X)
+Example expt_reward_example `{ua : Univalence}
+    {X : Type} {A : X -> Type} (t : forall s, A s -> Pmf X)
   (reward : forall s, A s -> X -> R) (σ : DecRule) (init : X)
   : expt_reward t reward σ init 1
     = pmf_expect (t init (σ init)) (step_reward t reward σ).
@@ -186,7 +187,8 @@ Proof. exact (ap (fun p => pmf_expect p _) (stoch_iter_1 t σ init)). Qed.
 
 (** One state, one action, reward [r] at every step: the long-term value
     is [r / (1 - γ)]. *)
-Example ltv_constant (r γ : R) (hγ0 : 0 ≤ γ) (hγ1 : γ < 1)
+Example ltv_constant `{lem : ExcludedMiddle} `{ua : Univalence}
+    (r γ : R) (hγ0 : 0 ≤ γ) (hγ1 : γ < 1)
   : ltv (A := fun _ : Unit => Unit) (fun _ _ => pmf_ret tt) (fun _ _ _ => r) (fun _ => tt)
       γ hγ0 hγ1 tt * (1 - γ) = r.
 Proof.
@@ -197,5 +199,3 @@ Proof.
   clearbody v. pose proof (ap (fun w => w - γ * v) e) as q. cbn beta in q.
   refine (_ @ q @ _); cring_paths.
 Qed.
-
-End Classical.

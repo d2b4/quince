@@ -35,11 +35,6 @@ From Quince.Differential Require Import CkOn SmoothOn Atlas SmoothPlateau HalfSp
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section HalfHull.
 
   Context `{Funext} {n : nat}.
@@ -48,20 +43,22 @@ Section HalfHull.
 
   (** * 1. The open set around a half-open set *)
 
-  Definition half_hull (A : vec -> HProp) : vec -> HProp
+  Definition half_hull `{ua : Univalence} (A : vec -> HProp) : vec -> HProp
     := fun x => Build_HProp (merely {y : vec & {r : R
          & prod (prod (A y) (0 < r))
              (prod (forall k, dot k k < r -> halfspace n (y + k) -> A (y + k))
                 (dot (x - y) (x - y) < r))}}).
 
-  Lemma isopenvec_half_hull (A : vec -> HProp) : IsOpenVec (half_hull A).
+  Lemma isopenvec_half_hull `{lem : ExcludedMiddle} `{ua : Univalence}
+      (A : vec -> HProp) : IsOpenVec (half_hull A).
   Proof.
     intros x hx. pose proof hx as h. strip_truncations. destruct h as [y [r [[ay pr] [hb hd]]]].
     pose proof (near_open y r x hd) as hn. strip_truncations. destruct hn as [s [ps hs]].
     refine (tr (s; (ps, fun k hk => tr (y; (r; ((ay, pr), (hb, hs k hk))))))).
   Qed.
 
-  Lemma half_hull_self (A : vec -> HProp) (oA : IsOpenHalf A) (x : vec) (ax : A x)
+  Lemma half_hull_self `{ua : Univalence}
+      (A : vec -> HProp) (oA : IsOpenHalf A) (x : vec) (ax : A x)
     : half_hull A x.
   Proof.
     pose proof (snd oA x ax) as h. strip_truncations. destruct h as [r [pr hr]].
@@ -71,7 +68,8 @@ Section HalfHull.
     rewrite e, dot_zero_l. exact pr.
   Qed.
 
-  Lemma half_hull_half (A : vec -> HProp) (x : vec) (hx : half_hull A x) (hs : halfspace n x)
+  Lemma half_hull_half `{ua : Univalence}
+      (A : vec -> HProp) (x : vec) (hx : half_hull A x) (hs : halfspace n x)
     : A x.
   Proof.
     strip_truncations. destruct hx as [y [r [[_ _] [hb hd]]]].
@@ -81,25 +79,29 @@ Section HalfHull.
   Qed.
 
   (** On the half-space, the hull is [A]. *)
-  Example half_hull_at (A : vec -> HProp) (oA : IsOpenHalf A) (x : vec) (hs : halfspace n x)
+  Example half_hull_at `{ua : Univalence}
+      (A : vec -> HProp) (oA : IsOpenHalf A) (x : vec) (hs : halfspace n x)
     : half_hull A x <-> A x
     := (fun h => half_hull_half A x h hs, half_hull_self A oA x).
 
   (** * 2. Smooth functions on a half-open set *)
 
   (** Near each point of [A], [g] is the restriction of a smooth function. *)
-  Definition IsSmoothHalfFun (A : vec -> HProp) (g : vec -> R) : Type
+  Definition IsSmoothHalfFun `{lem : ExcludedMiddle} `{ua : Univalence}
+      (A : vec -> HProp) (g : vec -> R) : Type
     := forall y, A y -> merely {W : vec -> HProp & {G : vec -> R
          & prod (prod (IsOpenVec W) (W y))
              (prod (IsSmoothOn W G) (forall z, W z -> A z -> G z = g z))}}.
 
-  Lemma issmoothhalffun_const (A : vec -> HProp) (c : R) : IsSmoothHalfFun A (fun _ => c).
+  Lemma issmoothhalffun_const `{lem : ExcludedMiddle} `{ua : Univalence}
+      (A : vec -> HProp) (c : R) : IsSmoothHalfFun A (fun _ => c).
   Proof.
     intros y _. refine (tr ((fun _ => Build_HProp Unit); ((fun _ => c); ((isopenvec_full, tt), _)))).
     exact (issmoothon_const _ isopenvec_full c, fun _ _ _ => idpath).
   Qed.
 
-  Lemma issmoothhalffun_mult (A : vec -> HProp) (f g : vec -> R) (hf : IsSmoothHalfFun A f)
+  Lemma issmoothhalffun_mult `{lem : ExcludedMiddle} `{ua : Univalence}
+      (A : vec -> HProp) (f g : vec -> R) (hf : IsSmoothHalfFun A f)
     (hg : IsSmoothHalfFun A g) : IsSmoothHalfFun A (fun y => f y * g y).
   Proof.
     intros y ay. pose proof (hf y ay) as h1. pose proof (hg y ay) as h2. strip_truncations.
@@ -111,7 +113,8 @@ Section HalfHull.
     - intros z [wz wz'] az. rewrite (eF z wz az), (eG z wz' az). reflexivity.
   Qed.
 
-  Lemma issmoothhalffun_one_minus (A : vec -> HProp) (g : vec -> R) (hg : IsSmoothHalfFun A g)
+  Lemma issmoothhalffun_one_minus `{lem : ExcludedMiddle} `{ua : Univalence}
+      (A : vec -> HProp) (g : vec -> R) (hg : IsSmoothHalfFun A g)
     : IsSmoothHalfFun A (fun y => 1 - g y).
   Proof.
     intros y ay. pose proof (hg y ay) as h. strip_truncations.
@@ -123,7 +126,8 @@ Section HalfHull.
   Qed.
 
   (** A smooth function of [Rᵐ] after a smooth map. *)
-  Lemma issmoothhalffun_compose {m : nat} (A : vec -> HProp) (T : vec -> fvec (R := R) m)
+  Lemma issmoothhalffun_compose `{lem : ExcludedMiddle} `{ua : Univalence}
+      {m : nat} (A : vec -> HProp) (T : vec -> fvec (R := R) m)
     (hT : IsSmoothHalf A T) (G : fvec (R := R) m -> R)
     (hG : IsSmoothOn (fun _ => Build_HProp Unit) G) : IsSmoothHalfFun A (fun y => G (T y)).
   Proof.
@@ -133,7 +137,8 @@ Section HalfHull.
   Qed.
 
   (** It is enough to know [g] on a half-open neighbourhood of each point. *)
-  Theorem issmoothhalffun_local (A : vec -> HProp) (g : vec -> R)
+  Theorem issmoothhalffun_local `{lem : ExcludedMiddle} `{ua : Univalence}
+      (A : vec -> HProp) (g : vec -> R)
     (h : forall y, A y -> merely {O : vec -> HProp & {g' : vec -> R
            & prod (prod (IsOpenHalf O) (O y))
                (prod (IsSmoothHalfFun O g') (forall z, O z -> g' z = g z))}})
@@ -152,14 +157,15 @@ Section HalfHull.
 
   (** * 3. Closed half-balls *)
 
-  Definition half_ball (c : vec) (r : R) : vec -> HProp
+  Definition half_ball `{ua : Univalence} (c : vec) (r : R) : vec -> HProp
     := vec_closed_ball c r ⊓ halfspace n.
 
-  Example half_ball_at (c y : vec) (r : R)
+  Example half_ball_at `{ua : Univalence} (c y : vec) (r : R)
     : half_ball c r y = (vec_closed_ball c r ⊓ halfspace n) y
     := idpath.
 
-  Lemma half_ball_inside (A : vec -> HProp) (oA : IsOpenHalf A) (y : vec) (ay : A y)
+  Lemma half_ball_inside `{lem : ExcludedMiddle} `{ua : Univalence}
+      (A : vec -> HProp) (oA : IsOpenHalf A) (y : vec) (ay : A y)
     : merely {r : R & prod (0 < r) (subset (half_ball y r) A)}.
   Proof.
     pose proof (snd oA y ay) as h. strip_truncations. destruct h as [e [pe he]].
@@ -172,5 +178,3 @@ Section HalfHull.
   Qed.
 
 End HalfHull.
-
-End Classical.

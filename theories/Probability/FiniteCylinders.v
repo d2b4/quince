@@ -30,15 +30,10 @@ From Quince.Probability Require Import FiniteSelection.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Products reindexed by an involution *)
 
 (** A product over the first [N] places is a product over [Fin N]. *)
-Lemma sel_prod_fprod (p : nat -> R) (N : nat)
+Lemma sel_prod_fprod `{ua : Univalence} (p : nat -> R) (N : nat)
   : sel_prod p (fun _ => true) N = fprod (fun k : Fin N => p (fin_to_nat k)).
 Proof.
   induction N as [| N IH].
@@ -63,7 +58,7 @@ Section Involution.
   Example equiv_finnat_inv_at (u : FinNat N) : equiv_finnat_inv u = finnat_inv u := idpath.
 
   (** An involution of the first [N] places leaves their product unchanged. *)
-  Lemma sel_prod_involution (p : nat -> R)
+  Lemma sel_prod_involution `{ua : Univalence} (p : nat -> R)
     : sel_prod (fun k => p (pi k)) (fun _ => true) N = sel_prod p (fun _ => true) N.
   Proof.
     rewrite !sel_prod_fprod.
@@ -98,7 +93,8 @@ Section Cylinders.
   Context {Z : Type} `{IsSigmaAlgebra Z}.
 
   #[local] Existing Instance measurable_seq.
-  #[local] Instance issigmaalgebra_seq : IsSigmaAlgebra (nat -> Z) := issigmaalgebra_generated _.
+  #[local] Instance issigmaalgebra_seq `{ua : Univalence}
+      : IsSigmaAlgebra (nat -> Z) := issigmaalgebra_generated _.
 
   (** [{h | h k ∈ A k for every k < N}], each [A k] measurable. *)
   Definition IsFiniteCylinder (E : (nat -> Z) -> HProp) : Type
@@ -127,7 +123,8 @@ Section Cylinders.
     - intros a k lk. exact (fst (pad_below N A k lk _) (a k (lt_lt_leq_trans lk le))).
   Qed.
 
-  Global Instance ispisystem_finite_cylinder : IsPiSystem IsFiniteCylinder.
+  Global Instance ispisystem_finite_cylinder `{lem : ExcludedMiddle} `{ua : Univalence}
+      : IsPiSystem IsFiniteCylinder.
   Proof.
     intros U V [N [A [mA hA]]] [M [B [mB hB]]].
     refine ((N + M)%nat; (fun k => pad N A k ⊓ pad M B k;
@@ -143,7 +140,7 @@ Section Cylinders.
   Qed.
 
   (** A finite cylinder is an intersection of coordinate events. *)
-  Lemma finite_cylinder_sel (E : (nat -> Z) -> HProp) (c : IsFiniteCylinder E)
+  Lemma finite_cylinder_sel `{ua : Univalence} (E : (nat -> Z) -> HProp) (c : IsFiniteCylinder E)
     : E = sel_inter (fun k h => c.2.1 k (h k)) (fun _ => true) c.1.
   Proof.
     destruct c as [N [A [mA hA]]]. apply path_forall; intro h. apply path_iff_hprop.
@@ -151,7 +148,8 @@ Section Cylinders.
     - intro e. apply (snd (hA h)). intros k lk. exact (fst (sel_inter_iff _ _ _ h) e k lk idpath).
   Qed.
 
-  Lemma measurable_finite_cylinder (E : (nat -> Z) -> HProp) (c : IsFiniteCylinder E)
+  Lemma measurable_finite_cylinder `{lem : ExcludedMiddle} `{ua : Univalence}
+      (E : (nat -> Z) -> HProp) (c : IsFiniteCylinder E)
     : is_measurable E.
   Proof.
     rewrite (finite_cylinder_sel E c). refine (measurable_sel_inter _ _ _ _). intro k.
@@ -171,5 +169,3 @@ Section Cylinders.
   Qed.
 
 End Cylinders.
-
-End Classical.

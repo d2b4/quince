@@ -32,19 +32,16 @@ From Quince.Measure Require Import ExtendedReal ExtendedSeries SigmaAlgebra Bore
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 
 (** * 1. The tent *)
 
-Definition tent (a b w x : R) : R := clamp 0 1 (/ w * (x - a)) * clamp 0 1 (/ w * (b - x)).
+Definition tent `{lem : ExcludedMiddle} `{ua : Univalence}
+    (a b w x : R) : R := clamp 0 1 (/ w * (x - a)) * clamp 0 1 (/ w * (b - x)).
 
-Lemma continuity_pt_tent (a b w x0 : R) : continuity_pt (tent a b w) x0.
+Lemma continuity_pt_tent `{lem : ExcludedMiddle} `{ua : Univalence}
+    (a b w x0 : R) : continuity_pt (tent a b w) x0.
 Proof.
   pose proof (continuity_pt_id x0) as ci.
   refine (continuity_pt_mult (fun x => clamp 0 1 (/ w * (x - a)))
@@ -57,10 +54,10 @@ Proof.
     exact (continuity_pt_scal _ _ x0 (continuity_pt_minus _ _ x0 (continuity_pt_const b x0) ci)).
 Qed.
 
-Lemma tent_nonneg (a b w x : R) : 0 ≤ tent a b w x.
+Lemma tent_nonneg `{lem : ExcludedMiddle} `{ua : Univalence} (a b w x : R) : 0 ≤ tent a b w x.
 Proof. exact (Rmult_le_pos _ _ (clamp_lo 0 1 _) (clamp_lo 0 1 _)). Qed.
 
-Lemma tent_le_one (a b w x : R) : tent a b w x ≤ 1.
+Lemma tent_le_one `{lem : ExcludedMiddle} `{ua : Univalence} (a b w x : R) : tent a b w x ≤ 1.
 Proof.
   pose proof (clamp_hi 0 1 (/ w * (x - a)) (Rlt_le_incl _ _ Rlt_0_1)) as h1.
   pose proof (Rmult_le_compat_l _ _ _ (clamp_lo 0 1 (/ w * (x - a)))
@@ -72,13 +69,15 @@ Section Tent.
 
   Context (a b w : R) (hw : 0 < w).
 
-  Local Lemma scaled_nonpos (y : R) (h : y ≤ 0) : / w * y ≤ 0.
+  Local Lemma scaled_nonpos `{lem : ExcludedMiddle} `{ua : Univalence}
+      (y : R) (h : y ≤ 0) : / w * y ≤ 0.
   Proof.
     pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ (Rinv_pos w hw)) h) as q.
     assert (z : / w * 0 = 0) by cring_paths. rewrite z in q. exact q.
   Qed.
 
-  Local Lemma scaled_ge_one (y : R) (h : w ≤ y) : 1 ≤ / w * y.
+  Local Lemma scaled_ge_one `{lem : ExcludedMiddle} `{ua : Univalence}
+      (y : R) (h : w ≤ y) : 1 ≤ / w * y.
   Proof.
     pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ (Rinv_pos w hw)) h) as q.
     rewrite (Rinv_l_left w (fun z => Rlt_irrefl 0 (transport (fun r => 0 < r) z hw))) in q.
@@ -86,7 +85,8 @@ Section Tent.
   Qed.
 
   (** Zero off [(a, b)]. *)
-  Lemma tent_out (x : R) (h : (x ≤ a) + (b ≤ x)) : tent a b w x = 0.
+  Lemma tent_out `{lem : ExcludedMiddle} `{ua : Univalence}
+      (x : R) (h : (x ≤ a) + (b ≤ x)) : tent a b w x = 0.
   Proof.
     unfold tent. destruct h as [h | h].
     - rewrite (clamp_below 0 1 _ (scaled_nonpos (x - a) ltac:(linarith))). cring_paths.
@@ -94,7 +94,8 @@ Section Tent.
   Qed.
 
   (** One on [[a + w, b - w]]. *)
-  Lemma tent_in (x : R) (h1 : a + w ≤ x) (h2 : x ≤ b - w) : tent a b w x = 1.
+  Lemma tent_in `{lem : ExcludedMiddle} `{ua : Univalence}
+      (x : R) (h1 : a + w ≤ x) (h2 : x ≤ b - w) : tent a b w x = 1.
   Proof.
     pose proof (Rlt_le_incl _ _ Rlt_0_1) as o1.
     unfold tent. rewrite (clamp_above 0 1 _ o1 (scaled_ge_one (x - a) ltac:(linarith))).
@@ -104,7 +105,7 @@ Section Tent.
 
   (** The tent differs from [χ_(a, b)] only on [(a, a + w) ∪ (b - w, b)],
       by at most [1]. *)
-  Lemma tent_err (x : R)
+  Lemma tent_err `{lem : ExcludedMiddle} `{ua : Univalence} (x : R)
     : Rabs (rind (open_interval a b) x - tent a b w x)
       ≤ rind (open_interval a (a + w) ⊔ open_interval (b - w) b) x.
   Proof.
@@ -137,7 +138,8 @@ Section TentStep.
 
   (** [Σ cₖ tentₖ] for a step function [Σ cₖ χ_(aₖ, bₖ)], and the union
       [G] of the intervals where they differ. *)
-  Fixpoint tent_step (w : R) (l : list (R * (R * R))) (x : R) : R
+  Fixpoint tent_step `{lem : ExcludedMiddle} `{ua : Univalence}
+      (w : R) (l : list (R * (R * R))) (x : R) : R
     := match l with
        | nil => 0
        | (c, (a, b)) :: l => c * tent a b w x + tent_step w l x
@@ -156,12 +158,14 @@ Section TentStep.
        | _ :: l => 1 + step_count l
        end.
 
-  Lemma step_count_nonneg (l : list (R * (R * R))) : 0 ≤ step_count l.
+  Lemma step_count_nonneg `{lem : ExcludedMiddle} `{ua : Univalence}
+      (l : list (R * (R * R))) : 0 ≤ step_count l.
   Proof.
     induction l as [| q l IH]; cbn; [exact (Rle_refl 0) |]. pose proof Rlt_0_1. linarith.
   Qed.
 
-  Lemma continuity_pt_tent_step (w : R) (l : list (R * (R * R))) (x0 : R)
+  Lemma continuity_pt_tent_step `{lem : ExcludedMiddle} `{ua : Univalence}
+      (w : R) (l : list (R * (R * R))) (x0 : R)
     : continuity_pt (tent_step w l) x0.
   Proof.
     induction l as [| [c [a b]] l IH]; cbn.
@@ -177,14 +181,16 @@ Section TentStep.
        | (c, (a, b)) :: l => ((x ≤ a) + (b ≤ x)) * step_off l x
        end.
 
-  Lemma tent_step_off (w : R) (hw : 0 < w) (l : list (R * (R * R))) (x : R) (h : step_off l x)
+  Lemma tent_step_off `{lem : ExcludedMiddle} `{ua : Univalence}
+      (w : R) (hw : 0 < w) (l : list (R * (R * R))) (x : R) (h : step_off l x)
     : tent_step w l x = 0.
   Proof.
     induction l as [| [c [a b]] l IH]; cbn; [reflexivity |].
     destruct h as [h1 h2]. rewrite (tent_out a b w hw x h1), (IH h2). cring_paths.
   Qed.
 
-  Lemma tent_step_err (w : R) (hw : 0 < w) (l : list (R * (R * R))) (x : R)
+  Lemma tent_step_err `{lem : ExcludedMiddle} `{ua : Univalence}
+      (w : R) (hw : 0 < w) (l : list (R * (R * R))) (x : R)
     : Rabs (step_fun l x - tent_step w l x) ≤ step_mass l * rind (tent_gap w l) x.
   Proof.
     induction l as [| [c [a b]] l IH]; cbn.
@@ -203,7 +209,8 @@ Section TentStep.
       rewrite Rmult_plus_distr_r. linarith.
   Qed.
 
-  Lemma measurable_tent_gap (w : R) (l : list (R * (R * R))) : is_measurable (tent_gap w l).
+  Lemma measurable_tent_gap `{lem : ExcludedMiddle} `{ua : Univalence}
+      (w : R) (l : list (R * (R * R))) : is_measurable (tent_gap w l).
   Proof.
     induction l as [| [c [a b]] l IH]; cbn.
     - exact (@SigmaAlgebra.measurable_bot R _ _).
@@ -211,7 +218,8 @@ Section TentStep.
         exact (measurable_open_interval _ _).
   Qed.
 
-  Lemma lebesgue_tent_gap `{HasTrChoice 0 nat} (w : R) (hw : 0 < w) (l : list (R * (R * R)))
+  Lemma lebesgue_tent_gap `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{HasTrChoice 0 nat} (w : R) (hw : 0 < w) (l : list (R * (R * R)))
     : lebesgue (tent_gap w l) ≤ of_real (step_count l * (w + w)).
   Proof.
     pose proof (Rlt_le_incl _ _ hw) as hw'.
@@ -248,9 +256,10 @@ End TentStep.
 Section Examples.
 
 
-  Example tent_step_nil (w x : R) : tent_step w nil x = 0 := idpath.
+  Example tent_step_nil `{lem : ExcludedMiddle} `{ua : Univalence}
+      (w x : R) : tent_step w nil x = 0 := idpath.
 
-  Example tent_step_one (w c a b x : R)
+  Example tent_step_one `{lem : ExcludedMiddle} `{ua : Univalence} (w c a b x : R)
     : tent_step w [(c, (a, b))] x = c * tent a b w x + 0
     := idpath.
 
@@ -265,11 +274,9 @@ Section Examples.
     := idpath.
 
   (** The tent of [(0, 2)] with [w = 1] is [1] at [1]. *)
-  Example tent_mid : tent 0 (1 + 1) 1 1 = 1.
+  Example tent_mid `{lem : ExcludedMiddle} `{ua : Univalence} : tent 0 (1 + 1) 1 1 = 1.
   Proof.
     pose proof Rlt_0_1. refine (tent_in 0 (1 + 1) 1 Rlt_0_1 1 _ _); linarith.
   Qed.
 
 End Examples.
-
-End Classical.

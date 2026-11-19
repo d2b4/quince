@@ -37,11 +37,6 @@ From Quince.Numbers Require Import Linarith.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Remainders and the derivative *)
 
 Definition remainder {n m : nat} (f : fvec (R := R) n -> fvec (R := R) m) (x : fvec n)
@@ -82,7 +77,8 @@ Section Derivative.
   Context `{Funext}.
 
   (** A remainder that vanishes is small. *)
-  Lemma small_of_vanishing {n m : nat} (f : fvec (R := R) n -> fvec (R := R) m) (x : fvec n)
+  Lemma small_of_vanishing `{lem : ExcludedMiddle} `{ua : Univalence}
+      {n m : nat} (f : fvec (R := R) n -> fvec (R := R) m) (x : fvec n)
     (L : fvec n -> fvec m) (z : forall h, remainder f x L h = 0)
     : small_remainder f x L.
   Proof.
@@ -93,7 +89,7 @@ Section Derivative.
 
   (** * 2. Constants and linear maps *)
 
-  Global Instance ismodulehom_zero_map {n m : nat}
+  Global Instance ismodulehom_zero_map `{ua : Univalence} {n m : nat}
     : IsModuleHom (R := R) (fun _ : fvec (R := R) n => (0 : fvec (R := R) m)).
   Proof.
     constructor.
@@ -101,14 +97,16 @@ Section Derivative.
     - intros r v. apply path_forall; intro i. change (0 = r * 0 :> R). cring_paths.
   Qed.
 
-  Theorem deriv_const {n m : nat} (c : fvec (R := R) m) (x : fvec (R := R) n)
+  Theorem deriv_const `{lem : ExcludedMiddle} `{ua : Univalence}
+      {n m : nat} (c : fvec (R := R) m) (x : fvec (R := R) n)
     : HasDerivativeAt (fun _ => c) x (fun _ => 0).
   Proof.
     refine (_, small_of_vanishing _ _ _ (fun h => _)).
     apply path_forall; intro i. change (c i - c i - 0 = 0 :> R). cring_paths.
   Qed.
 
-  Theorem deriv_linear {n m : nat} (L : fvec (R := R) n -> fvec (R := R) m)
+  Theorem deriv_linear `{lem : ExcludedMiddle} `{ua : Univalence}
+      {n m : nat} (L : fvec (R := R) n -> fvec (R := R) m)
     `{!IsModuleHom (R := R) L} (x : fvec n)
     : HasDerivativeAt L x L.
   Proof.
@@ -119,7 +117,8 @@ Section Derivative.
 
   (** * 3. Sums and scalars *)
 
-  Global Instance ismodulehom_plus_map {n m : nat} (L L' : fvec (R := R) n -> fvec (R := R) m)
+  Global Instance ismodulehom_plus_map `{ua : Univalence}
+      {n m : nat} (L L' : fvec (R := R) n -> fvec (R := R) m)
     `{!IsModuleHom (R := R) L} `{!IsModuleHom (R := R) L'}
     : IsModuleHom (R := R) (fun v => L v + L' v).
   Proof.
@@ -133,7 +132,7 @@ Section Derivative.
       change (r * L v i + r * L' v i = r * (L v i + L' v i) :> R). cring_paths.
   Defined. (* data: an instance whose fields are computed with *)
 
-  Global Instance ismodulehom_scalar_map {n m : nat} (c : R)
+  Global Instance ismodulehom_scalar_map `{ua : Univalence} {n m : nat} (c : R)
     (L : fvec (R := R) n -> fvec (R := R) m) `{!IsModuleHom (R := R) L}
     : IsModuleHom (R := R) (fun v => scalar c (L v)).
   Proof.
@@ -146,7 +145,8 @@ Section Derivative.
       change (c * (r * L v i) = r * (c * L v i) :> R). cring_paths.
   Defined. (* data: an instance whose fields are computed with *)
 
-  Theorem deriv_plus {n m : nat} (f g : fvec (R := R) n -> fvec (R := R) m) (x : fvec n)
+  Theorem deriv_plus `{lem : ExcludedMiddle} `{ua : Univalence}
+      {n m : nat} (f g : fvec (R := R) n -> fvec (R := R) m) (x : fvec n)
     (L L' : fvec n -> fvec m) (hf : HasDerivativeAt f x L) (hg : HasDerivativeAt g x L')
     : HasDerivativeAt (fun y => f y + g y) x (fun v => L v + L' v).
   Proof.
@@ -170,7 +170,8 @@ Section Derivative.
     rewrite q in b1, b2. linarith.
   Qed.
 
-  Theorem deriv_scal {n m : nat} (c : R) (f : fvec (R := R) n -> fvec (R := R) m) (x : fvec n)
+  Theorem deriv_scal `{lem : ExcludedMiddle} `{ua : Univalence}
+      {n m : nat} (c : R) (f : fvec (R := R) n -> fvec (R := R) m) (x : fvec n)
     (L : fvec n -> fvec m) (hf : HasDerivativeAt f x L)
     : HasDerivativeAt (fun y => scalar c (f y)) x (fun v => scalar c (L v)).
   Proof.
@@ -205,7 +206,8 @@ Section Derivative.
        -> merely {d : R & prod (0 < d)
             (forall h, dot h h < d -> dot (f (x + h) - f x) (f (x + h) - f x) < eps)}.
 
-  Theorem deriv_continuous {n m : nat} (f : fvec (R := R) n -> fvec (R := R) m) (x : fvec n)
+  Theorem deriv_continuous `{lem : ExcludedMiddle} `{ua : Univalence}
+      {n m : nat} (f : fvec (R := R) n -> fvec (R := R) m) (x : fvec n)
     (L : fvec n -> fvec m) (hf : HasDerivativeAt f x L)
     : continuous_at_vec f x.
   Proof.
@@ -232,5 +234,3 @@ Section Derivative.
   Qed.
 
 End Derivative.
-
-End Classical.

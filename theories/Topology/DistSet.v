@@ -41,34 +41,29 @@ From Quince.Topology Require Import Space Compact Metric RealMetric RealContinuo
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Resizing a proposition *)
 
 (** Under excluded middle a proposition is equivalent to [Unit] or [Empty], so it has a
     copy in the lowest universe; [fun_inf] uses it to apply the completeness axiom,
     whose predicates live in one fixed universe, to the values of a function on a large
     type. *)
-Definition resize_hprop (P : HProp) : HProp
+Definition resize_hprop `{lem : ExcludedMiddle} (P : HProp) : HProp
   := match LEM P _ with inl _ => Build_HProp Unit | inr _ => Build_HProp Empty end.
 
-Lemma resize_hprop_iff (P : HProp) : resize_hprop P <-> P.
+Lemma resize_hprop_iff `{lem : ExcludedMiddle} (P : HProp) : resize_hprop P <-> P.
 Proof.
   unfold resize_hprop. destruct (LEM P _) as [p | n].
   - exact (fun _ => p, fun _ => tt).
   - exact (Empty_rec, fun p => n p).
 Qed.
 
-Example resize_hprop_unit : resize_hprop (Build_HProp Unit).
+Example resize_hprop_unit `{lem : ExcludedMiddle} : resize_hprop (Build_HProp Unit).
 Proof. exact (snd (resize_hprop_iff _) tt). Qed.
 
 (** A real function bounded below on an inhabited type has an infimum,
     approached from above: the least upper bound of the resized set of
     the values [- J y], negated. *)
-Lemma fun_inf {Y : Type} (J : Y -> R) (ne : merely Y)
+Lemma fun_inf `{lem : ExcludedMiddle} `{ua : Univalence} {Y : Type} (J : Y -> R) (ne : merely Y)
   (lb : merely {m : R & forall y, m ≤ J y})
   : {m : R & (forall y, m ≤ J y) * (forall e, 0 < e -> merely {y : Y & J y < m + e})}%type.
 Proof.
@@ -96,7 +91,8 @@ Section DistSet.
 
   (** The distance from [x] to [A] is approached from above: [fun_inf] at the distances
       [d x a] over the points of [A], which [0] bounds below. *)
-  Lemma dist_set_inf (A : X -> HProp) (ne : merely {a : X & A a}) (x : X)
+  Lemma dist_set_inf `{lem : ExcludedMiddle} `{ua : Univalence}
+      (A : X -> HProp) (ne : merely {a : X & A a}) (x : X)
     : {rho : R & (0 ≤ rho) * (forall a, A a -> rho ≤ d x a)
                  * (forall e, 0 < e -> merely {a : X & A a * (d x a < rho + e)})}%type.
   Proof.
@@ -111,24 +107,29 @@ Section DistSet.
       exact (tr (a; (ca, ha))).
   Qed.
 
-  Definition dist_set (A : X -> HProp) (ne : merely {a : X & A a}) (x : X) : R
+  Definition dist_set `{lem : ExcludedMiddle} `{ua : Univalence}
+      (A : X -> HProp) (ne : merely {a : X & A a}) (x : X) : R
     := (dist_set_inf A ne x).1.
 
-  Definition dist_set_nonneg (A : X -> HProp) (ne : merely {a : X & A a}) (x : X)
+  Definition dist_set_nonneg `{lem : ExcludedMiddle} `{ua : Univalence}
+      (A : X -> HProp) (ne : merely {a : X & A a}) (x : X)
     : 0 ≤ dist_set A ne x
     := fst (fst (dist_set_inf A ne x).2).
 
-  Definition dist_set_le (A : X -> HProp) (ne : merely {a : X & A a}) (x a : X) (ca : A a)
+  Definition dist_set_le `{lem : ExcludedMiddle} `{ua : Univalence}
+      (A : X -> HProp) (ne : merely {a : X & A a}) (x a : X) (ca : A a)
     : dist_set A ne x ≤ d x a
     := snd (fst (dist_set_inf A ne x).2) a ca.
 
-  Definition dist_set_approx (A : X -> HProp) (ne : merely {a : X & A a}) (x : X)
+  Definition dist_set_approx `{lem : ExcludedMiddle} `{ua : Univalence}
+      (A : X -> HProp) (ne : merely {a : X & A a}) (x : X)
     (e : R) (he : 0 < e)
     : merely {a : X & A a * (d x a < dist_set A ne x + e)}%type
     := snd (dist_set_inf A ne x).2 e he.
 
   (** The distance to [A] of a point of [A] is zero. *)
-  Lemma dist_set_mem (A : X -> HProp) (ne : merely {a : X & A a}) (x : X) (cx : A x)
+  Lemma dist_set_mem `{lem : ExcludedMiddle} `{ua : Univalence}
+      (A : X -> HProp) (ne : merely {a : X & A a}) (x : X) (cx : A x)
     : dist_set A ne x = 0.
   Proof.
     pose proof (dist_set_le A ne x x cx) as h. rewrite dist_self in h.
@@ -136,7 +137,8 @@ Section DistSet.
   Qed.
 
   (** The distance to a subset whose only point is [c] is the distance to [c]. *)
-  Lemma dist_set_point (C : X -> HProp) (c : X) (hC : forall y, C y <-> y = c)
+  Lemma dist_set_point `{lem : ExcludedMiddle} `{ua : Univalence}
+      (C : X -> HProp) (c : X) (hC : forall y, C y <-> y = c)
     (ne : merely {a : X & C a}) (x : X)
     : dist_set C ne x = d x c.
   Proof.
@@ -148,7 +150,8 @@ Section DistSet.
 
   (** * 3. Lipschitz, so continuous *)
 
-  Lemma dist_set_le_plus (A : X -> HProp) (ne : merely {a : X & A a}) (x y : X)
+  Lemma dist_set_le_plus `{lem : ExcludedMiddle} `{ua : Univalence}
+      (A : X -> HProp) (ne : merely {a : X & A a}) (x y : X)
     : dist_set A ne x ≤ d x y + dist_set A ne y.
   Proof.
     apply Rle_of_lt_plus. intros e he. pose proof (dist_set_approx A ne y e he) as h.
@@ -156,7 +159,8 @@ Section DistSet.
     pose proof (dist_set_le A ne x a ca). pose proof (dist_tri x y a). linarith.
   Qed.
 
-  Lemma dist_set_lipschitz (A : X -> HProp) (ne : merely {a : X & A a}) (x y : X)
+  Lemma dist_set_lipschitz `{lem : ExcludedMiddle} `{ua : Univalence}
+      (A : X -> HProp) (ne : merely {a : X & A a}) (x y : X)
     : Rabs (dist_set A ne x - dist_set A ne y) ≤ d x y.
   Proof.
     pose proof (dist_set_le_plus A ne x y). pose proof (dist_set_le_plus A ne y x).
@@ -166,7 +170,8 @@ Section DistSet.
   #[local] Instance open_X : Open X := open_metric d.
   #[local] Existing Instance open_R.
 
-  Lemma continuous_dist_set `{Funext} (A : X -> HProp) (ne : merely {a : X & A a})
+  Lemma continuous_dist_set `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{Funext} (A : X -> HProp) (ne : merely {a : X & A a})
     : IsContinuous (dist_set A ne).
   Proof.
     apply (snd (continuous_real_iff d _)). intros x e he. refine (tr (e; (he, fun y b => _))).
@@ -175,7 +180,8 @@ Section DistSet.
 
   (** * 4. Zero exactly on a closed subset *)
 
-  Lemma dist_set_pos `{Funext} (A : X -> HProp) (ne : merely {a : X & A a}) (cA : closed A)
+  Lemma dist_set_pos `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{Funext} (A : X -> HProp) (ne : merely {a : X & A a}) (cA : closed A)
     (x : X) (nx : ~ A x)
     : 0 < dist_set A ne x.
   Proof.
@@ -186,7 +192,8 @@ Section DistSet.
     refine (Empty_rec (sub a _ ca)). cbn. linarith.
   Qed.
 
-  Lemma dist_set_zero_iff `{Funext} (A : X -> HProp) (ne : merely {a : X & A a})
+  Lemma dist_set_zero_iff `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{Funext} (A : X -> HProp) (ne : merely {a : X & A a})
     (cA : closed A) (x : X)
     : dist_set A ne x = 0 <-> A x.
   Proof.
@@ -200,8 +207,6 @@ Section DistSet.
 End DistSet.
 
 (** On [R], the distance to [{0}] is the absolute value. *)
-Example dist_set_R_zero (x : R)
+Example dist_set_R_zero `{lem : ExcludedMiddle} `{ua : Univalence} (x : R)
   : dist_set Rdist (fun y => Build_HProp (y = 0)) (tr (0; idpath)) x = Rabs x.
 Proof. exact (dist_set_point Rdist _ 0 (fun y => (idmap, idmap)) _ x @ Rdist_0_r x). Qed.
-
-End Classical.

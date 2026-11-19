@@ -33,11 +33,6 @@ From Quince.Statistics Require Import GammaLaw.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 
@@ -48,18 +43,21 @@ Section ChiSquared.
   (** * 1. The χ² density and its mean *)
 
   (** χ² with [k] degrees of freedom: [Γ(k/2, 1/2)]. *)
-  Definition chi2_dens (k : nat) (hk : 0 < INR k / 2) : R -> R
+  Definition chi2_dens `{lem : ExcludedMiddle} `{ua : Univalence}
+      (k : nat) (hk : 0 < INR k / 2) : R -> R
     := gamma_dens (INR k / 2) (/ 2) hk.
 
-  Example chi2_dens_at (k : nat) (hk : 0 < INR k / 2) (x : R)
+  Example chi2_dens_at `{lem : ExcludedMiddle} `{ua : Univalence}
+      (k : nat) (hk : 0 < INR k / 2) (x : R)
     : chi2_dens k hk x
       = / 2 / gamma (INR k / 2) hk * half_line (euler_integrand (INR k / 2)) (/ 2 * x)
     := idpath.
 
-  Lemma inv_two_pos : 0 < (/ 2 : R).
+  Lemma inv_two_pos `{lem : ExcludedMiddle} `{ua : Univalence} : 0 < (/ 2 : R).
   Proof. exact (Rinv_pos _ Rlt_0_2). Qed.
 
-  Theorem chi2_formula (k : nat) (hk : 0 < INR k / 2) (x : R) (hx : 0 < x)
+  Theorem chi2_formula `{lem : ExcludedMiddle} `{ua : Univalence}
+      (k : nat) (hk : 0 < INR k / 2) (x : R) (hx : 0 < x)
     : chi2_dens k hk x
       = Rpower x (INR k / 2 - 1) * exp (- (x / 2)) / gamma (INR k / 2) hk
         / Rpower 2 (INR k / 2).
@@ -69,14 +67,15 @@ Section ChiSquared.
     assert (e : / 2 * x = x / 2) by cring_paths. rewrite e. cring_paths.
   Qed.
 
-  Theorem chi2_total (k : nat) (hk : 0 < INR k / 2) : integral lebesgue (chi2_dens k hk) = 1.
+  Theorem chi2_total `{lem : ExcludedMiddle} `{ua : Univalence}
+      (k : nat) (hk : 0 < INR k / 2) : integral lebesgue (chi2_dens k hk) = 1.
   Proof. exact (integral_gamma_dens _ _ hk inv_two_pos). Qed.
 
-  Theorem chi2_law_total (k : nat) (hk : 0 < INR k / 2)
+  Theorem chi2_law_total `{lem : ExcludedMiddle} `{ua : Univalence} (k : nat) (hk : 0 < INR k / 2)
     : gamma_law (INR k / 2) (/ 2) hk ⊤ = of_real 1.
   Proof. exact (gamma_law_total _ _ hk inv_two_pos). Qed.
 
-  Theorem chi2_mean (k : nat) (hk : 0 < INR k / 2)
+  Theorem chi2_mean `{lem : ExcludedMiddle} `{ua : Univalence} (k : nat) (hk : 0 < INR k / 2)
     : integral lebesgue (fun x => x * chi2_dens k hk x) = INR k.
   Proof.
     unfold chi2_dens. rewrite (gamma_dens_mean _ _ hk inv_two_pos).
@@ -87,5 +86,3 @@ Section ChiSquared.
   Qed.
 
 End ChiSquared.
-
-End Classical.

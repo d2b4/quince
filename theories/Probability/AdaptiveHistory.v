@@ -36,11 +36,6 @@ From Quince.Combinatorics Require Import FiniteTypes FiniteSum FiniteSumTypes Fi
 From Quince.Probability Require Import FiniteSpace BernoulliHistory.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Algorithms and the law of their records *)
 
 (** An adaptive algorithm: the pair of draw [k + 1], from the first [k]
@@ -60,7 +55,8 @@ Section Records.
   Context {Z : Type} `{Finite Z} (q : Z -> R) (h0 : forall z, 0 ≤ q z) (h1 : forall z, q z ≤ 1)
     (sel : sampler Z).
 
-  Lemma adapt_mass_nonneg (t : nat) (w : hist t) : 0 ≤ adapt_mass q sel t w.
+  Lemma adapt_mass_nonneg `{lem : ExcludedMiddle} `{ua : Univalence}
+      (t : nat) (w : hist t) : 0 ≤ adapt_mass q sel t w.
   Proof.
     induction t as [| t IH]; cbn.
     - linarith.
@@ -69,7 +65,7 @@ Section Records.
 
   (** * 2. The masses sum to one *)
 
-  Lemma adapt_mass_sum (t : nat) : fsum (adapt_mass q sel t) = 1.
+  Lemma adapt_mass_sum `{ua : Univalence} (t : nat) : fsum (adapt_mass q sel t) = 1.
   Proof.
     induction t as [| t IH].
     - exact (fsum_contr (X := Unit) _).
@@ -78,7 +74,7 @@ Section Records.
   Qed.
 
   (** The records of [t] draws, as a finite probability space. *)
-  Definition adapt_space (t : nat) : FinProbSpace
+  Definition adapt_space `{lem : ExcludedMiddle} `{ua : Univalence} (t : nat) : FinProbSpace
     := Build_FinProbSpace (hist t) _ (adapt_mass q sel t)
          {| fin_mass_nonneg := adapt_mass_nonneg t ;
             fin_mass_sum := adapt_mass_sum t |}.
@@ -96,7 +92,8 @@ Fixpoint visits {Z : Type} `{DecidablePaths Z} (sel : sampler Z) (z : Z) (t : na
   end.
 
 (** The expected number of draws from [z] under [q]. *)
-Definition mean_visits {Z : Type} `{DecidablePaths Z} (q : Z -> R) (sel : sampler Z) (z : Z)
+Definition mean_visits `{ua : Univalence}
+    {Z : Type} `{DecidablePaths Z} (q : Z -> R) (sel : sampler Z) (z : Z)
   (t : nat) : R
   := fsum (fun w => adapt_mass q sel t w * visits sel z t w).
 
@@ -104,7 +101,8 @@ Section Visits.
 
   Context {Z : Type} `{Finite Z} `{DecidablePaths Z} (sel : sampler Z).
 
-  Lemma visits_nonneg (z : Z) (t : nat) (w : hist t) : 0 ≤ visits sel z t w.
+  Lemma visits_nonneg `{lem : ExcludedMiddle} `{ua : Univalence}
+      (z : Z) (t : nat) (w : hist t) : 0 ≤ visits sel z t w.
   Proof.
     induction t as [| t IH]; cbn.
     - linarith.
@@ -112,7 +110,8 @@ Section Visits.
   Qed.
 
   (** Each draw visits one pair, so the visits of a record add up to [t]. *)
-  Lemma visits_sum (t : nat) (w : hist t) : fsum (fun z => visits sel z t w) = INR t.
+  Lemma visits_sum `{ua : Univalence}
+      (t : nat) (w : hist t) : fsum (fun z => visits sel z t w) = INR t.
   Proof.
     induction t as [| t IH]; cbn.
     - exact fsum_zero.
@@ -128,14 +127,16 @@ Section Visits.
 
   Context (q : Z -> R) (h0 : forall z, 0 ≤ q z) (h1 : forall z, q z ≤ 1).
 
-  Lemma mean_visits_nonneg (z : Z) (t : nat) : 0 ≤ mean_visits q sel z t.
+  Lemma mean_visits_nonneg `{lem : ExcludedMiddle} `{ua : Univalence}
+      (z : Z) (t : nat) : 0 ≤ mean_visits q sel z t.
   Proof.
     apply fsum_nonneg; intro w.
     exact (Rmult_le_pos _ _ (adapt_mass_nonneg q h0 h1 sel t w) (visits_nonneg z t w)).
   Qed.
 
   (** The expected visits add up to [t]. *)
-  Lemma mean_visits_sum (t : nat) : fsum (fun z => mean_visits q sel z t) = INR t.
+  Lemma mean_visits_sum `{ua : Univalence}
+      (t : nat) : fsum (fun z => mean_visits q sel z t) = INR t.
   Proof.
     unfold mean_visits. refine (fsum_swap _ @ _).
     assert (e : fsum (fun w => fsum (fun z => adapt_mass q sel t w * visits sel z t w))
@@ -155,5 +156,3 @@ Example adapt_mass_one {Z : Type} (q : Z -> R) (sel : sampler Z)
 Example visits_one_bool (sel : sampler Bool)
   : visits sel (sel 0%nat tt) 1%nat (tt, false) = 0 + 1.
 Proof. cbn. destruct (sel 0%nat tt); reflexivity. Qed.
-
-End Classical.

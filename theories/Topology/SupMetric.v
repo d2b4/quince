@@ -35,33 +35,32 @@ From Quince.Analysis Require Import FiniteMax.
 From Quince.Topology Require Import Metric MetricLimit RealMetric CompleteMetric.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section SupMetric.
 
   Context {X : Type} `{Finite X}.
 
   (** * 1. The sup distance *)
 
-  Definition sup_dist (f g : X -> R) : R := fmax (fun x => Rdist (f x) (g x)).
+  Definition sup_dist `{lem : ExcludedMiddle} `{ua : Univalence}
+      (f g : X -> R) : R := fmax (fun x => Rdist (f x) (g x)).
 
-  Lemma sup_dist_nonneg (f g : X -> R) : 0 ≤ sup_dist f g.
+  Lemma sup_dist_nonneg `{lem : ExcludedMiddle} `{ua : Univalence}
+      (f g : X -> R) : 0 ≤ sup_dist f g.
   Proof. exact (fmax_nonneg _). Qed.
 
-  Lemma coord_le_sup_dist (f g : X -> R) (x : X) : Rdist (f x) (g x) ≤ sup_dist f g.
+  Lemma coord_le_sup_dist `{lem : ExcludedMiddle} `{ua : Univalence}
+      (f g : X -> R) (x : X) : Rdist (f x) (g x) ≤ sup_dist f g.
   Proof. exact (fmax_ge (fun x => Rdist (f x) (g x)) x). Qed.
 
-  Lemma sup_dist_le (f g : X -> R) (c : R) (hc : 0 ≤ c)
+  Lemma sup_dist_le `{lem : ExcludedMiddle} `{ua : Univalence} (f g : X -> R) (c : R) (hc : 0 ≤ c)
     (h : forall x, Rdist (f x) (g x) ≤ c)
     : sup_dist f g ≤ c.
   Proof. exact (fmax_le _ c hc h). Qed.
 
   (** * 2. The metric *)
 
-  Global Instance ismetric_sup_dist `{Funext} : IsMetric sup_dist.
+  Global Instance ismetric_sup_dist `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{Funext} : IsMetric sup_dist.
   Proof.
     split.
     - intros f. exact (fmax_ext _ _ (fun x => Rdist_eq (f x)) @ fmax_zero).
@@ -76,14 +75,16 @@ Section SupMetric.
 
   (** * 3. Completeness *)
 
-  Lemma iscauchy_coord_sup (u : nat -> X -> R) (c : IsCauchy sup_dist u) (x : X)
+  Lemma iscauchy_coord_sup `{lem : ExcludedMiddle} `{ua : Univalence}
+      (u : nat -> X -> R) (c : IsCauchy sup_dist u) (x : X)
     : IsCauchy Rdist (fun m => u m x).
   Proof.
     intros e p. pose proof (c e p) as h. strip_truncations. destruct h as [N h].
     exact (tr (N; fun k m hk hm => Rle_lt_trans _ _ _ (coord_le_sup_dist _ _ x) (h k m hk hm))).
   Qed.
 
-  Global Instance iscomplete_sup_dist `{Funext} : IsComplete sup_dist.
+  Global Instance iscomplete_sup_dist `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{Funext} : IsComplete sup_dist.
   Proof.
     intros u c.
     pose (l := fun x => lim_complete Rdist (fun m => u m x) (iscauchy_coord_sup u c x)).
@@ -106,8 +107,6 @@ End SupMetric.
 
 (** * 4. Examples *)
 
-Example sup_dist_fin_one (a b : R)
+Example sup_dist_fin_one `{lem : ExcludedMiddle} `{ua : Univalence} (a b : R)
   : sup_dist (fun _ : Fin 1 => a) (fun _ => b) = Rdist a b.
 Proof. exact (fmax_const _ (Rdist_pos a b)). Qed.
-
-End Classical.

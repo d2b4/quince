@@ -41,11 +41,6 @@ From Quince.Statistics Require Import ProductDensity JointDensity.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 #[local] Existing Instance measurable_ennreal.
@@ -62,11 +57,12 @@ Definition gauss_affine {X : Type} {d : nat} (A : matrix (R := R) d d) (mu : Fin
   := vec_affine A mu (rv_vec Z d x).
 
 (** [φ_d], the product of [d] standard normal densities. *)
-Definition std_normal_vec (d : nat) : (Fin d -> R) -> R
+Definition std_normal_vec `{lem : ExcludedMiddle} `{ua : Univalence} (d : nat) : (Fin d -> R) -> R
   := vec_density (fun _ => normal 0 1) d.
 
 (** [x ↦ |det B| φ_d(B (x - μ))]. *)
-Definition affine_density `{Funext} {d : nat} (B : matrix (R := R) d d) (mu : Fin d -> R)
+Definition affine_density `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{Funext} {d : nat} (B : matrix (R := R) d d) (mu : Fin d -> R)
   (x : Fin d -> R) : R
   := Rabs (det B) * std_normal_vec d (matrix_apply B (vec_shift mu x)).
 
@@ -74,7 +70,8 @@ Section GaussianVector.
 
   Context `{HasTrChoice 0 nat}.
 
-  Lemma measurable_vec_affine {d : nat} (A : matrix (R := R) d d) (mu : Fin d -> R)
+  Lemma measurable_vec_affine `{lem : ExcludedMiddle} `{ua : Univalence}
+      {d : nat} (A : matrix (R := R) d d) (mu : Fin d -> R)
     : IsMeasurableMap (vec_affine A mu).
   Proof.
     apply measurable_into_vec. intros i.
@@ -85,7 +82,8 @@ Section GaussianVector.
 
   (** * 2. Their density *)
 
-  Theorem gaussian_vector_density {X : Type} `{IsSigmaAlgebra X} (P : (X -> HProp) -> R)
+  Theorem gaussian_vector_density `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{IsSigmaAlgebra X} (P : (X -> HProp) -> R)
     `{!IsProbabilityMeasure P} (Z : nat -> X -> R) (hm : forall k, IsMeasurableMap (Z k))
     (hi : IndependentRVSeq P Z) (hZ : forall k, law P (Z k) = dprob (normal_density 0 1 Rlt_0_1))
     (d : nat) (A B : matrix (R := R) d d) (inv : matrix_inverse A B) (mu : Fin d -> R)
@@ -146,6 +144,5 @@ End GaussianVector.
 Example vec_affine_at {d : nat} (A : matrix (R := R) d d) (mu y : Fin d -> R) (i : Fin d)
   : vec_affine A mu y i = matrix_apply A y i + mu i := idpath.
 
-Example std_normal_vec_zero (y : Fin 0 -> R) : std_normal_vec 0 y = 1 := idpath.
-
-End Classical.
+Example std_normal_vec_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+    (y : Fin 0 -> R) : std_normal_vec 0 y = 1 := idpath.

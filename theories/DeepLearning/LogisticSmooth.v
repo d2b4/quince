@@ -42,15 +42,11 @@ From Quince.DeepLearning Require Import Sigmoidal LogisticSeparable.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The derivative of the logistic function *)
 
 (** [σ' = σ (1 - σ)], from [σ = 1 / (1 + e⁻ᶻ)]. *)
-Lemma logistic_deriv (z : R) : derivable_pt_lim logistic z (logistic z * (1 - logistic z)).
+Lemma logistic_deriv `{lem : ExcludedMiddle} `{ua : Univalence}
+    (z : R) : derivable_pt_lim logistic z (logistic z * (1 - logistic z)).
 Proof.
   pose proof (exp_pos (- z)) as he.
   assert (hid : derivable_pt_lim (fun y => - y) z (- 1)).
@@ -71,7 +67,8 @@ Proof.
 Qed.
 
 (** [0 < σ (1 - σ) ≤ 1/4], since [1/4 - σ (1 - σ) = (σ - 1/2)²]. *)
-Lemma logistic_deriv_bound (z : R) : Rabs (logistic z * (1 - logistic z)) ≤ / 4.
+Lemma logistic_deriv_bound `{lem : ExcludedMiddle} `{ua : Univalence}
+    (z : R) : Rabs (logistic z * (1 - logistic z)) ≤ / 4.
 Proof.
   pose proof (logistic_pos z). pose proof (logistic_lt_1 z).
   rewrite Rabs_pos_eq by (apply Rmult_le_pos; linarith).
@@ -84,11 +81,12 @@ Qed.
 Section Lipschitz.
 
 
-  Theorem logistic_lipschitz (a b : R) : Rabs (logistic a - logistic b) ≤ / 4 * Rabs (a - b).
+  Theorem logistic_lipschitz `{lem : ExcludedMiddle} `{ua : Univalence}
+      (a b : R) : Rabs (logistic a - logistic b) ≤ / 4 * Rabs (a - b).
   Proof. exact (abs_increment_le logistic _ (/ 4) logistic_deriv logistic_deriv_bound b a). Qed.
 
   (** The same on squares, with no absolute value. *)
-  Corollary logistic_lipschitz_sq (a b : R)
+  Corollary logistic_lipschitz_sq `{lem : ExcludedMiddle} `{ua : Univalence} (a b : R)
     : (logistic a - logistic b) * (logistic a - logistic b) ≤ / 4 * / 4 * ((a - b) * (a - b)).
   Proof.
     pose proof (logistic_lipschitz a b) as h.
@@ -106,7 +104,8 @@ End Lipschitz.
 (** [‖Σᵢ cᵢ xᵢ‖² ≤ (Σᵢ cᵢ²)(Σᵢ ‖xᵢ‖²)]: coordinate [j] of the sum is
     [⟨c, (xᵢ j)ᵢ⟩], so Cauchy-Schwarz in [R]ᴺ bounds its square, and
     the bounds sum over [j] to [Σᵢ ‖xᵢ‖²] after exchanging the sums. *)
-Lemma sum_scalar_sq_le `{Funext} {d N : nat} (c : Fin N -> R) (X : Fin N -> fvec (R := R) d)
+Lemma sum_scalar_sq_le `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{Funext} {d N : nat} (c : Fin N -> R) (X : Fin N -> fvec (R := R) d)
   : dot (fun j => sum_fin N (fun i => c i * X i j)) (fun j => sum_fin N (fun i => c i * X i j))
     ≤ sum_fin N (fun i => c i * c i) * sum_fin N (fun i => dot (X i) (X i)).
 Proof.
@@ -128,10 +127,10 @@ Section Smoothness.
   Example data_sq_at : data_sq = sum_fin N (fun i => sum_fin d (fun j => X i j * X i j))
     := idpath.
 
-  Lemma data_sq_nonneg : 0 ≤ data_sq.
+  Lemma data_sq_nonneg `{lem : ExcludedMiddle} `{ua : Univalence} : 0 ≤ data_sq.
   Proof. apply sum_fin_nonneg. intro i. apply sum_fin_nonneg. intro j. apply Rle_0_sqr. Qed.
 
-  Lemma emp_grad_sub (w v : fvec (R := R) d)
+  Lemma emp_grad_sub `{lem : ExcludedMiddle} `{ua : Univalence} (w v : fvec (R := R) d)
     : emp_grad X w - emp_grad X v
       = fun j => sum_fin N (fun i => (logistic (- dot (X i) v) - logistic (- dot (X i) w)) * X i j).
   Proof.
@@ -143,7 +142,8 @@ Section Smoothness.
 
 
   (** [‖∇L(w) - ∇L(v)‖² ≤ (Σᵢ ‖xᵢ‖² / 4)² ‖w - v‖²]. *)
-  Theorem emp_grad_lipschitz : IsLipschitzVec (data_sq / 4) (emp_grad X).
+  Theorem emp_grad_lipschitz `{lem : ExcludedMiddle} `{ua : Univalence}
+      : IsLipschitzVec (data_sq / 4) (emp_grad X).
   Proof.
     intros w v. rewrite emp_grad_sub.
     refine (Rle_trans _ _ _ (sum_scalar_sq_le _ X) _). fold data_sq.
@@ -169,11 +169,13 @@ Section Smoothness.
   Qed.
 
   (** Assumption 2: the risk is [β]-smooth with [β = Σᵢ ‖xᵢ‖² / 4]. *)
-  Theorem emp_loss_smooth : IsSmoothVec (data_sq / 4) (emp_loss X) (emp_grad X).
+  Theorem emp_loss_smooth `{lem : ExcludedMiddle} `{ua : Univalence}
+      : IsSmoothVec (data_sq / 4) (emp_loss X) (emp_grad X).
   Proof. exact (emp_loss_gradient X, emp_grad_lipschitz). Qed.
 
   (** Any larger constant, as gradient descent with step [1/L] takes. *)
-  Corollary emp_loss_smooth_le (L : R) (hL : data_sq / 4 ≤ L)
+  Corollary emp_loss_smooth_le `{lem : ExcludedMiddle} `{ua : Univalence}
+      (L : R) (hL : data_sq / 4 ≤ L)
     : IsSmoothVec L (emp_loss X) (emp_grad X).
   Proof.
     refine (issmoothvec_mono _ L _ _ _ hL emp_loss_smooth).
@@ -183,5 +185,3 @@ Section Smoothness.
   Qed.
 
 End Smoothness.
-
-End Classical.

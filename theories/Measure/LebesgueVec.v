@@ -44,11 +44,6 @@ From Quince.Measure Require Import ExtendedArith SigmaAlgebra MeasurableMap Bore
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 #[local] Existing Instance measurable_prod.
@@ -58,25 +53,29 @@ Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 Definition vec_zero : Fin 0 -> R := fun i => Empty_rec i.
 
-Definition vec_point_mass (E : (Fin 0 -> R) -> HProp) : ennreal
+Definition vec_point_mass `{lem : ExcludedMiddle} `{ua : Univalence}
+    (E : (Fin 0 -> R) -> HProp) : ennreal
   := match LEM (E vec_zero) _ with inl _ => 1 | inr _ => 0 end.
 
 Section LebesgueVec.
 
   Context `{HasTrChoice 0 nat}.
 
-  Lemma vec_point_mass_in (E : (Fin 0 -> R) -> HProp) (e : E vec_zero) : vec_point_mass E = 1.
+  Lemma vec_point_mass_in `{lem : ExcludedMiddle} `{ua : Univalence}
+      (E : (Fin 0 -> R) -> HProp) (e : E vec_zero) : vec_point_mass E = 1.
   Proof.
     unfold vec_point_mass. destruct (LEM (E vec_zero) _) as [_ | ne]; [reflexivity | destruct (ne e)].
   Qed.
 
-  Lemma vec_point_mass_out (E : (Fin 0 -> R) -> HProp) (ne : ~ E vec_zero)
+  Lemma vec_point_mass_out `{lem : ExcludedMiddle} `{ua : Univalence}
+      (E : (Fin 0 -> R) -> HProp) (ne : ~ E vec_zero)
     : vec_point_mass E = 0.
   Proof.
     unfold vec_point_mass. destruct (LEM (E vec_zero) _) as [e | _]; [destruct (ne e) | reflexivity].
   Qed.
 
-  Lemma measurable_const_vec_zero : IsMeasurableMap (fun _ : R => vec_zero).
+  Lemma measurable_const_vec_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+      : IsMeasurableMap (fun _ : R => vec_zero).
   Proof.
     intros V mV. destruct (LEM (V vec_zero) _) as [v | v].
     - exact (measurable_ext ⊤ _ (fun _ _ => v) (fun _ _ => tt) measurable_top).
@@ -85,7 +84,8 @@ Section LebesgueVec.
   Qed.
 
   (** The unit mass is Lebesgue measure on [[0, 1]] pushed to the point. *)
-  Lemma vec_point_mass_pushforward (E : (Fin 0 -> R) -> HProp)
+  Lemma vec_point_mass_pushforward `{lem : ExcludedMiddle} `{ua : Univalence}
+      (E : (Fin 0 -> R) -> HProp)
     : vec_point_mass E
       = epushforward (fun _ : R => vec_zero) (restrict lebesgue (closed_interval 0 1)) E.
   Proof.
@@ -101,7 +101,8 @@ Section LebesgueVec.
       apply path_subset; [intros t [] | intros t h; exact (ne (fst h))].
   Qed.
 
-  Global Instance ismeasure_vec_point_mass : IsMeasure vec_point_mass.
+  Global Instance ismeasure_vec_point_mass `{lem : ExcludedMiddle} `{ua : Univalence}
+      : IsMeasure vec_point_mass.
   Proof.
     refine (transport IsMeasure (path_forall _ _ vec_point_mass_pushforward)^ _).
     pose proof measurable_const_vec_zero.
@@ -111,14 +112,16 @@ Section LebesgueVec.
 
   (** * 2. Lebesgue measure on [R]ⁿ *)
 
-  Fixpoint lebesgue_vec (n : nat) : ((Fin n -> R) -> HProp) -> ennreal
+  Fixpoint lebesgue_vec `{lem : ExcludedMiddle} `{ua : Univalence}
+      (n : nat) : ((Fin n -> R) -> HProp) -> ennreal
     := match n with
        | O => vec_point_mass
        | S n => epushforward vec_snoc (prod_measure (lebesgue_vec n) lebesgue)
        end.
 
   (** Lebesgue measure on [R] is exhausted by the intervals [[-(k+1), k+1]]. *)
-  Lemma real_nat_bound (t : R) : merely {N : nat & ((- INR N ≤ t) * (t ≤ INR N))%type}.
+  Lemma real_nat_bound `{lem : ExcludedMiddle} `{ua : Univalence}
+      (t : R) : merely {N : nat & ((- INR N ≤ t) * (t ≤ INR N))%type}.
   Proof.
     pose proof (archimedes t) as h1. pose proof (archimedes (- t)) as h2.
     strip_truncations. destruct h1 as [N1 h1], h2 as [N2 h2].
@@ -127,12 +130,13 @@ Section LebesgueVec.
     split; linarith.
   Qed.
 
-  Lemma nat_bound_weaken (N M : nat) (p : (N <= M)%nat) (t : R)
+  Lemma nat_bound_weaken `{lem : ExcludedMiddle} `{ua : Univalence}
+      (N M : nat) (p : (N <= M)%nat) (t : R)
     (h : ((- INR N ≤ t) * (t ≤ INR N))%type)
     : ((- INR M ≤ t) * (t ≤ INR M))%type.
   Proof. pose proof (INR_le N M p). destruct h. split; linarith. Qed.
 
-  Definition exhaustion_lebesgue : Exhaustion lebesgue.
+  Definition exhaustion_lebesgue `{lem : ExcludedMiddle} `{ua : Univalence} : Exhaustion lebesgue.
   Proof.
     snapply Build_Exhaustion.
     - exact (fun k => closed_interval (- INR (S k)) (INR (S k))).
@@ -144,7 +148,8 @@ Section LebesgueVec.
       pose proof (INR_nonneg (S k)). linarith.
   Defined. (* data: its sets are computed with *)
 
-  Global Instance ismeasure_lebesgue_vec (n : nat) : IsMeasure (lebesgue_vec n).
+  Global Instance ismeasure_lebesgue_vec `{lem : ExcludedMiddle} `{ua : Univalence}
+      (n : nat) : IsMeasure (lebesgue_vec n).
   Proof.
     induction n as [| n IH].
     - exact ismeasure_vec_point_mass.
@@ -155,7 +160,8 @@ Section LebesgueVec.
 
   (** * 3. Boxes *)
 
-  Lemma prod_fin_nonneg (n : nat) (f : Fin n -> R) (h : forall i, 0 ≤ f i) : 0 ≤ prod_fin n f.
+  Lemma prod_fin_nonneg `{ua : Univalence}
+      (n : nat) (f : Fin n -> R) (h : forall i, 0 ≤ f i) : 0 ≤ prod_fin n f.
   Proof.
     induction n as [| n IH].
     - exact (Rlt_le_incl _ _ Rlt_0_1).
@@ -163,7 +169,8 @@ Section LebesgueVec.
   Qed.
 
   (** A box has the product of its side lengths. *)
-  Theorem lebesgue_vec_box (n : nat) (a b : Fin n -> R) (hab : forall i, a i ≤ b i)
+  Theorem lebesgue_vec_box `{lem : ExcludedMiddle} `{ua : Univalence}
+      (n : nat) (a b : Fin n -> R) (hab : forall i, a i ≤ b i)
     : lebesgue_vec n (vec_box a b) = of_real (prod_fin n (fun i => b i - a i)).
   Proof.
     induction n as [| n IH].
@@ -182,10 +189,10 @@ Section LebesgueVec.
 
   (** * 4. Exhaustions *)
 
-  Definition vec_cube (n k : nat) : (Fin n -> R) -> HProp
+  Definition vec_cube `{ua : Univalence} (n k : nat) : (Fin n -> R) -> HProp
     := vec_box (fun _ => - INR (S k)) (fun _ => INR (S k)).
 
-  Lemma vec_nat_bound (n : nat) (x : Fin n -> R)
+  Lemma vec_nat_bound `{lem : ExcludedMiddle} `{ua : Univalence} (n : nat) (x : Fin n -> R)
     : merely {N : nat & forall i, ((- INR N ≤ x i) * (x i ≤ INR N))%type}.
   Proof.
     induction n as [| n IH].
@@ -198,7 +205,8 @@ Section LebesgueVec.
   Qed.
 
   (** The cubes [[-(k+1), k+1]]ⁿ exhaust [lebesgue_vec n]. *)
-  Definition exhaustion_lebesgue_vec (n : nat) : Exhaustion (lebesgue_vec n).
+  Definition exhaustion_lebesgue_vec `{lem : ExcludedMiddle} `{ua : Univalence}
+      (n : nat) : Exhaustion (lebesgue_vec n).
   Proof.
     snapply Build_Exhaustion.
     - exact (vec_cube n).
@@ -214,15 +222,14 @@ End LebesgueVec.
 
 (** * 5. Examples *)
 
-Example vec_point_mass_top `{HasTrChoice 0 nat}
+Example vec_point_mass_top `{lem : ExcludedMiddle} `{ua : Univalence} `{HasTrChoice 0 nat}
   : vec_point_mass ⊤ = 1 := vec_point_mass_in ⊤ tt.
 
-Example lebesgue_vec_succ (n : nat)
+Example lebesgue_vec_succ `{lem : ExcludedMiddle} `{ua : Univalence} (n : nat)
   (E : (Fin n.+1 -> R) -> HProp)
   : lebesgue_vec n.+1 E
     = prod_measure (lebesgue_vec n) lebesgue (fun p => E (vec_snoc p)) := idpath.
 
-Example vec_cube_origin (n k : nat) : vec_cube n k (fun _ => 0).
+Example vec_cube_origin `{lem : ExcludedMiddle} `{ua : Univalence}
+    (n k : nat) : vec_cube n k (fun _ => 0).
 Proof. intros i. pose proof (INR_nonneg (S k)). split; linarith. Qed.
-
-End Classical.

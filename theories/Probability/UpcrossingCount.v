@@ -32,38 +32,37 @@ From Quince.Probability Require Import Upcrossings Oscillation.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section UpcrossingCount.
 
   Context (a b : R) (hab : a < b) (y : nat -> R).
 
   (** * 1. The count increases *)
 
-  Lemma upc_count_succ (n : nat) : upc_count a b y n ≤ upc_count a b y (S n).
+  Lemma upc_count_succ `{lem : ExcludedMiddle} `{ua : Univalence}
+      (n : nat) : upc_count a b y n ≤ upc_count a b y (S n).
   Proof.
     clear hab. cbn. destruct (upc_in a b y n); [destruct (Rle_lt_dec b (y (S n))) |];
       pose proof Rlt_0_1; linarith.
   Qed.
 
-  Lemma upc_count_mono (n n' : nat) (h : (n <= n')%nat)
+  Lemma upc_count_mono `{lem : ExcludedMiddle} `{ua : Univalence} (n n' : nat) (h : (n <= n')%nat)
     : upc_count a b y n ≤ upc_count a b y n'.
   Proof.
     induction h as [| n' h IH]; [exact (Rle_refl _) |].
     exact (Rle_trans _ _ _ IH (upc_count_succ n')).
   Qed.
 
-  Lemma upc_count_nonneg (n : nat) : 0 ≤ upc_count a b y n.
+  Lemma upc_count_nonneg `{lem : ExcludedMiddle} `{ua : Univalence}
+      (n : nat) : 0 ≤ upc_count a b y n.
   Proof. exact (upc_count_mono O n (leq_zero_l n)). Qed.
 
-  Example upc_count_one : upc_count a b y O ≤ upc_count a b y 1 := upc_count_succ O.
+  Example upc_count_one `{lem : ExcludedMiddle} `{ua : Univalence}
+      : upc_count a b y O ≤ upc_count a b y 1 := upc_count_succ O.
 
   (** * 2. Crossings raise the count *)
 
-  Lemma upc_in_low (n : nat) (h : y n ≤ a) : upc_in a b y n = true.
+  Lemma upc_in_low `{lem : ExcludedMiddle} `{ua : Univalence}
+      (n : nat) (h : y n ≤ a) : upc_in a b y n = true.
   Proof.
     destruct n as [| n]; cbn.
     - destruct (Rle_lt_dec (y O) a) as [_ | l]; [reflexivity | apply Empty_rec; linarith].
@@ -72,7 +71,8 @@ Section UpcrossingCount.
       + destruct (Rle_lt_dec (y (S n)) a) as [_ | l]; [reflexivity | apply Empty_rec; linarith].
   Qed.
 
-  Lemma upc_cross (m n : nat) (i : upc_in a b y n = true) (h : b ≤ y (S (m + n)))
+  Lemma upc_cross `{lem : ExcludedMiddle} `{ua : Univalence}
+      (m n : nat) (i : upc_in a b y n = true) (h : b ≤ y (S (m + n)))
     : upc_count a b y n + 1 ≤ upc_count a b y (S (m + n)).
   Proof.
     revert n i h. induction m as [| m IH]; intros n i h.
@@ -99,7 +99,8 @@ Section UpcrossingCount.
     destruct IH as [m e]. exact (S m; ap S e).
   Qed.
 
-  Theorem upc_count_unbounded (c : crosses_often y a b) (k : nat)
+  Theorem upc_count_unbounded `{lem : ExcludedMiddle} `{ua : Univalence}
+      (c : crosses_often y a b) (k : nat)
     : merely {n : nat & INR k ≤ upc_count a b y n}.
   Proof.
     induction k as [| k IH]; [exact (tr (O; Rle_refl 0)) |].
@@ -112,7 +113,8 @@ Section UpcrossingCount.
 
   (** * 3. A bounded count *)
 
-  Corollary not_crosses_often (c : R) (hc : forall n, upc_count a b y n ≤ c)
+  Corollary not_crosses_often `{lem : ExcludedMiddle} `{ua : Univalence}
+      (c : R) (hc : forall n, upc_count a b y n ≤ c)
     : ~ crosses_often y a b.
   Proof.
     intros co. pose proof (archimedes c) as t. strip_truncations. destruct t as [k hk].
@@ -121,5 +123,3 @@ Section UpcrossingCount.
   Qed.
 
 End UpcrossingCount.
-
-End Classical.

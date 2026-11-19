@@ -34,11 +34,6 @@ From Quince.MDP Require Import SampleComplexity SampleComplexityBernsteinUnion
   OptimalSampleComplexity.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The radii *)
 
 Section Radii.
@@ -50,15 +45,19 @@ Section Radii.
 
   (** The radius for the squared target, the radius for the target, and
       the slack in the variance, at the level [L]. *)
-  Definition sq_radius (L : R) : R := B * B * sqrt (L / (2 * N)).
+  Definition sq_radius `{lem : ExcludedMiddle} `{ua : Univalence}
+      (L : R) : R := B * B * sqrt (L / (2 * N)).
 
-  Definition dev_radius (L : R) : R := B * sqrt (2 * L / N).
+  Definition dev_radius `{lem : ExcludedMiddle} `{ua : Univalence}
+      (L : R) : R := B * sqrt (2 * L / N).
 
-  Definition var_slack (L : R) : R := B * B * sqrt (L / N).
+  Definition var_slack `{lem : ExcludedMiddle} `{ua : Univalence}
+      (L : R) : R := B * B * sqrt (L / N).
 
   Context (hγ1 : γ < 1) (hρ : 0 < ρ).
 
-  Lemma sq_exponent_radius (L : R) (hL : 0 ≤ L) : sq_exponent γ n ρ (sq_radius L) = - L.
+  Lemma sq_exponent_radius `{lem : ExcludedMiddle} `{ua : Univalence}
+      (L : R) (hL : 0 ≤ L) : sq_exponent γ n ρ (sq_radius L) = - L.
   Proof.
     assert (h1γ : 0 < 1 - γ) by (change (0 < 1 - γ); linarith).
     pose proof (INR_S_pos n) as hN.
@@ -70,7 +69,7 @@ Section Radii.
     cfield_paths. repeat split; apply Rlt_neq; first [assumption | linarith].
   Qed.
 
-  Lemma hoeffding_exponent_radius (L : R) (hL : 0 ≤ L)
+  Lemma hoeffding_exponent_radius `{lem : ExcludedMiddle} `{ua : Univalence} (L : R) (hL : 0 ≤ L)
     : hoeffding_exponent γ n ρ (dev_radius L) = - L.
   Proof.
     assert (h1γ : 0 < 1 - γ) by (change (0 < 1 - γ); linarith).
@@ -83,7 +82,7 @@ Section Radii.
     cfield_paths. repeat split; apply Rlt_neq; first [assumption | linarith].
   Qed.
 
-  Lemma radii_nonneg (L : R) (hL : 0 ≤ L)
+  Lemma radii_nonneg `{lem : ExcludedMiddle} `{ua : Univalence} (L : R) (hL : 0 ≤ L)
     : (0 ≤ sq_radius L) * (0 ≤ dev_radius L) * (0 ≤ var_slack L).
   Proof.
     assert (hB : 0 ≤ B).
@@ -94,7 +93,8 @@ Section Radii.
       apply Rmult_le_pos; first [exact (sqrt_pos _) | assumption].
   Qed.
 
-  Lemma var_slack_pos (L : R) (hL : 0 < L) : 0 < var_slack L.
+  Lemma var_slack_pos `{lem : ExcludedMiddle} `{ua : Univalence}
+      (L : R) (hL : 0 < L) : 0 < var_slack L.
   Proof.
     assert (hB : 0 < B).
     { apply Rmult_lt_0_compat; [exact hρ |]. apply Rinv_pos. change (0 < 1 - γ); linarith. }
@@ -105,7 +105,8 @@ Section Radii.
 End Radii.
 
 (** The radius [B √(2L/N)] is at most [ε] once [100 ρ² β³ L ≤ ε² N]. *)
-Lemma dev_radius_le (γ : R) (n : nat) (ρ L ε : R) (hγ0 : 0 ≤ γ) (hγ1 : γ < 1) (hρ0 : 0 ≤ ρ)
+Lemma dev_radius_le `{lem : ExcludedMiddle} `{ua : Univalence}
+    (γ : R) (n : nat) (ρ L ε : R) (hγ0 : 0 ≤ γ) (hγ1 : γ < 1) (hρ0 : 0 ≤ ρ)
   (hL : 0 ≤ L) (hε : 0 < ε)
   (hNε : 100 * (ρ * ρ) * (/ (1 - γ) * / (1 - γ) * / (1 - γ)) * L ≤ ε * ε * INR (S n))
   : dev_radius γ n ρ L ≤ ε.
@@ -151,11 +152,12 @@ Section Level.
   Local Notation M := (INR (fcard {x : X & A x})).
 
   (** The level [L = ln(6M/δ)] for [M] state-action pairs. *)
-  Definition budget_level (δ : R) : R := ln (6 * M / δ).
+  Definition budget_level `{lem : ExcludedMiddle} `{ua : Univalence} (δ : R) : R := ln (6 * M / δ).
 
   Context (hM : 0 < M).
 
-  Lemma budget_level_pos (δ : R) (hδ0 : 0 < δ) (hδ1 : δ < 1) : 0 < budget_level δ.
+  Lemma budget_level_pos `{lem : ExcludedMiddle} `{ua : Univalence}
+      (δ : R) (hδ0 : 0 < δ) (hδ1 : δ < 1) : 0 < budget_level δ.
   Proof.
     unfold budget_level. rewrite <- ln_1. apply ln_increasing; [exact Rlt_0_1 |].
     assert (h1 : 1 ≤ / δ).
@@ -171,7 +173,7 @@ Section Level.
     rewrite (ltac:(cring_paths) : 6 * M * 1 = 6 * M) in h. linarith.
   Qed.
 
-  Lemma fsum_level (δ : R) (hδ0 : 0 < δ)
+  Lemma fsum_level `{lem : ExcludedMiddle} `{ua : Univalence} (δ : R) (hδ0 : 0 < δ)
     : fsum (fun _ : {x : X & A x} => 2 * exp (- budget_level δ)) = δ / 3.
   Proof.
     assert (hx : 0 < 6 * M / δ).
@@ -186,24 +188,28 @@ End Level.
 
 (** * 3. Examples *)
 
-Example sq_radius_zero (γ ρ : R) (n : nat) : sq_radius γ n ρ 0 = 0.
+Example sq_radius_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+    (γ ρ : R) (n : nat) : sq_radius γ n ρ 0 = 0.
 Proof.
   unfold sq_radius. rewrite (ltac:(cring_paths) : 0 / (2 * INR (S n)) = 0), sqrt_0.
   cring_paths.
 Qed.
 
-Example dev_radius_zero (γ ρ : R) (n : nat) : dev_radius γ n ρ 0 = 0.
+Example dev_radius_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+    (γ ρ : R) (n : nat) : dev_radius γ n ρ 0 = 0.
 Proof.
   unfold dev_radius. rewrite (ltac:(cring_paths) : 2 * 0 / INR (S n) = 0), sqrt_0. cring_paths.
 Qed.
 
-Example var_slack_zero (γ ρ : R) (n : nat) : var_slack γ n ρ 0 = 0.
+Example var_slack_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+    (γ ρ : R) (n : nat) : var_slack γ n ρ 0 = 0.
 Proof.
   unfold var_slack. rewrite (ltac:(cring_paths) : 0 / INR (S n) = 0), sqrt_0. cring_paths.
 Qed.
 
 (** At [δ = 6M] the level is [ln 1 = 0]. *)
-Example budget_level_at {X : Type} `{Finite X} {A : X -> Type} `{forall s, Finite (A s)}
+Example budget_level_at `{lem : ExcludedMiddle} `{ua : Univalence}
+    {X : Type} `{Finite X} {A : X -> Type} `{forall s, Finite (A s)}
   (hM : 0 < INR (fcard {x : X & A x}))
   : budget_level (A := A) (6 * INR (fcard {x : X & A x})) = 0.
 Proof.
@@ -213,5 +219,3 @@ Proof.
             : 6 * INR (fcard {x : X & A x}) / (6 * INR (fcard {x : X & A x})) = 1).
   exact ln_1.
 Qed.
-
-End Classical.

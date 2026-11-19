@@ -43,11 +43,6 @@ From Quince.Topology Require Import Metric.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section Norm.
 
   Context {V : Type} `{Plus V, Zero V, Neg V, Scalar R V} (ip : V -> V -> R)
@@ -55,30 +50,35 @@ Section Norm.
 
   (** * 1. The norm *)
 
-  Definition inner_norm (v : V) : R := ip_norm sqrt ip v.
+  Definition inner_norm `{lem : ExcludedMiddle} `{ua : Univalence} (v : V) : R := ip_norm sqrt ip v.
 
-  Example inner_norm_at (v : V) : inner_norm v = sqrt (ip v v) := idpath.
+  Example inner_norm_at `{lem : ExcludedMiddle} `{ua : Univalence}
+      (v : V) : inner_norm v = sqrt (ip v v) := idpath.
 
-  Lemma inner_norm_nonneg (v : V) : 0 ≤ inner_norm v.
+  Lemma inner_norm_nonneg `{lem : ExcludedMiddle} `{ua : Univalence} (v : V) : 0 ≤ inner_norm v.
   Proof. exact (ip_norm_nonneg sqrt sqrt_pos ip v). Qed.
 
-  Lemma inner_norm_square (v : V) : inner_norm v * inner_norm v = ip v v.
+  Lemma inner_norm_square `{lem : ExcludedMiddle} `{ua : Univalence}
+      (v : V) : inner_norm v * inner_norm v = ip v v.
   Proof. exact (ip_norm_square sqrt sqrt_sqrt ip v). Qed.
 
   (** The norm of [v] is the one non-negative [r] with [r r = ip v v]. *)
-  Lemma inner_norm_unique (v : V) (r : R) (hr : 0 ≤ r) (e : r * r = ip v v)
+  Lemma inner_norm_unique `{lem : ExcludedMiddle} `{ua : Univalence}
+      (v : V) (r : R) (hr : 0 ≤ r) (e : r * r = ip v v)
     : inner_norm v = r.
   Proof. exact (ip_norm_unique sqrt sqrt_pos sqrt_sqrt ip v r hr e). Qed.
 
-  Lemma inner_norm_zero : inner_norm 0 = 0.
+  Lemma inner_norm_zero `{lem : ExcludedMiddle} `{ua : Univalence} : inner_norm 0 = 0.
   Proof. exact (ip_norm_zero sqrt sqrt_pos sqrt_sqrt ip). Qed.
 
-  Lemma inner_norm_zero_eq (v : V) (e : inner_norm v = 0) : v = 0.
+  Lemma inner_norm_zero_eq `{lem : ExcludedMiddle} `{ua : Univalence}
+      (v : V) (e : inner_norm v = 0) : v = 0.
   Proof. exact (ip_norm_zero_eq sqrt sqrt_sqrt ip v e). Qed.
 
   (** * 2. Scalars, signs and the inner product *)
 
-  Lemma inner_norm_scalar (c : R) (v : V) : inner_norm (scalar c v) = Rabs c * inner_norm v.
+  Lemma inner_norm_scalar `{lem : ExcludedMiddle} `{ua : Univalence}
+      (c : R) (v : V) : inner_norm (scalar c v) = Rabs c * inner_norm v.
   Proof.
     apply inner_norm_unique; [exact (Rmult_le_pos _ _ (Rabs_pos c) (inner_norm_nonneg v)) |].
     rewrite (inner_scalar_l ip), (inner_scalar_r ip), <- (inner_norm_square v).
@@ -86,10 +86,12 @@ Section Norm.
       cring_paths.
   Qed.
 
-  Lemma inner_norm_neg (v : V) : inner_norm (- v) = inner_norm v.
+  Lemma inner_norm_neg `{lem : ExcludedMiddle} `{ua : Univalence}
+      (v : V) : inner_norm (- v) = inner_norm v.
   Proof. exact (ip_norm_neg sqrt ip v). Qed.
 
-  Theorem inner_abs_le_norm (u v : V) : Rabs (ip u v) ≤ inner_norm u * inner_norm v.
+  Theorem inner_abs_le_norm `{lem : ExcludedMiddle} `{ua : Univalence}
+      (u v : V) : Rabs (ip u v) ≤ inner_norm u * inner_norm v.
   Proof.
     apply le_of_square_le;
       [exact (Rmult_le_pos _ _ (inner_norm_nonneg u) (inner_norm_nonneg v)) |].
@@ -97,21 +99,24 @@ Section Norm.
     rewrite <- (inner_norm_square u), <- (inner_norm_square v). cring_paths.
   Qed.
 
-  Corollary inner_le_norm (u v : V) : ip u v ≤ inner_norm u * inner_norm v.
+  Corollary inner_le_norm `{lem : ExcludedMiddle} `{ua : Univalence}
+      (u v : V) : ip u v ≤ inner_norm u * inner_norm v.
   Proof. exact (inner_le_ip_norm sqrt sqrt_pos sqrt_sqrt ip u v). Qed.
 
   (** * 3. The triangle inequality *)
 
-  Theorem inner_norm_triangle (u v : V) : inner_norm (u + v) ≤ inner_norm u + inner_norm v.
+  Theorem inner_norm_triangle `{lem : ExcludedMiddle} `{ua : Univalence}
+      (u v : V) : inner_norm (u + v) ≤ inner_norm u + inner_norm v.
   Proof. exact (ip_norm_triangle sqrt sqrt_pos sqrt_sqrt ip u v). Qed.
 
-  Lemma inner_norm_sum_fin (k : nat) (f : Fin k -> V)
+  Lemma inner_norm_sum_fin `{lem : ExcludedMiddle} `{ua : Univalence} (k : nat) (f : Fin k -> V)
     : inner_norm (sum_fin k f) ≤ sum_fin k (fun j => inner_norm (f j)).
   Proof. exact (ip_norm_sum_fin sqrt sqrt_pos sqrt_sqrt ip k f). Qed.
 
   (** * 4. The induced metric *)
 
-  Definition inner_dist (u v : V) : R := inner_norm (u - v).
+  Definition inner_dist `{lem : ExcludedMiddle} `{ua : Univalence}
+      (u v : V) : R := inner_norm (u - v).
 
   Lemma minus_sym (u v : V) : - (v - u) = u - v.
   Proof.
@@ -126,7 +131,8 @@ Section Norm.
     exact (ap (fun x => x + - w) (group_inv_l (op := plus) v) @ monoid_unit_l (op := plus) _).
   Qed.
 
-  Global Instance ismetric_inner_dist : IsMetric inner_dist.
+  Global Instance ismetric_inner_dist `{lem : ExcludedMiddle} `{ua : Univalence}
+      : IsMetric inner_dist.
   Proof.
     split.
     - intro u. exact (ap inner_norm (group_inv_r (op := plus) u) @ inner_norm_zero).
@@ -143,14 +149,14 @@ End Norm.
     Under multiplication the norm of [x] is [|x|], so the induced
     metric is [Rdist]. *)
 
-Lemma inner_norm_R (x : R) : inner_norm (V := R) mult x = Rabs x.
+Lemma inner_norm_R `{lem : ExcludedMiddle} `{ua : Univalence}
+    (x : R) : inner_norm (V := R) mult x = Rabs x.
 Proof.
   pose proof (isinnerproduct_self (F := R)).
   apply (inner_norm_unique (V := R) mult x); [exact (Rabs_pos x) |].
   exact (Rabs_square x).
 Qed.
 
-Example inner_dist_R (x y : R) : inner_dist (V := R) mult x y = Rdist x y
+Example inner_dist_R `{lem : ExcludedMiddle} `{ua : Univalence}
+    (x y : R) : inner_dist (V := R) mult x y = Rdist x y
   := inner_norm_R (x - y).
-
-End Classical.

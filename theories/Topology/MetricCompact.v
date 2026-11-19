@@ -34,11 +34,6 @@ From Quince.Topology Require Import Space Metric Compact.
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Extremes of finite lists
 
     The largest natural number in a list, and the least of finitely
@@ -61,18 +56,21 @@ Proof.
     + exact (leq_trans (IH h) (leq_nat_max_r _ _)).
 Qed.
 
-Fixpoint list_rmin {A : Type} (r : A -> R) (l : list A) : R
+Fixpoint list_rmin `{lem : ExcludedMiddle} `{ua : Univalence}
+    {A : Type} (r : A -> R) (l : list A) : R
   := match l with
      | nil => 1
      | a :: l => Rmin (r a) (list_rmin r l)
      end.
 
-Example list_rmin_nil {A : Type} (r : A -> R) : list_rmin r nil = 1 := idpath.
+Example list_rmin_nil `{lem : ExcludedMiddle} `{ua : Univalence}
+    {A : Type} (r : A -> R) : list_rmin r nil = 1 := idpath.
 
-Example list_rmin_cons {A : Type} (r : A -> R) (a : A)
+Example list_rmin_cons `{lem : ExcludedMiddle} `{ua : Univalence} {A : Type} (r : A -> R) (a : A)
   : list_rmin r [a] = Rmin (r a) 1 := idpath.
 
-Lemma list_rmin_pos {A : Type} (r : A -> R) (p : forall a, 0 < r a) (l : list A)
+Lemma list_rmin_pos `{lem : ExcludedMiddle} `{ua : Univalence}
+    {A : Type} (r : A -> R) (p : forall a, 0 < r a) (l : list A)
   : 0 < list_rmin r l.
 Proof.
   induction l as [| a l IH].
@@ -80,7 +78,8 @@ Proof.
   - exact (Rmin_pos _ _ (p a) IH).
 Qed.
 
-Lemma list_rmin_le {A : Type} (r : A -> R) (a : A) (l : list A)
+Lemma list_rmin_le `{lem : ExcludedMiddle} `{ua : Univalence}
+    {A : Type} (r : A -> R) (a : A) (l : list A)
   : InList a l -> list_rmin r l ≤ r a.
 Proof.
   induction l as [| b l IH]; cbn.
@@ -98,7 +97,7 @@ Section MetricCompact.
 
   (** * 2. Compact subsets are bounded *)
 
-  Theorem compact_bounded (K : X -> HProp) (cK : IsCompact K) (x0 : X)
+  Theorem compact_bounded `{ua : Univalence} (K : X -> HProp) (cK : IsCompact K) (x0 : X)
     : merely {M : R & subset K (ball d x0 M)}.
   Proof.
     pose proof (cK nat (fun n => ball d x0 (INR n)) (fun n => open_ball d x0 (INR n))
@@ -116,7 +115,8 @@ Section MetricCompact.
       distance cover [K]; the least radius of a finite subcover gives a
       ball around [x] that misses [K]. *)
 
-  Theorem compact_closed `{Funext} (K : X -> HProp) (cK : IsCompact K) : closed K.
+  Theorem compact_closed `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{Funext} (K : X -> HProp) (cK : IsCompact K) : closed K.
   Proof.
     apply (snd (open_metric_iff d (complement K))). intros x nk.
     assert (ne : forall j : {y : X & K y}, x <> j.1).
@@ -135,5 +135,3 @@ Section MetricCompact.
   Qed.
 
 End MetricCompact.
-
-End Classical.

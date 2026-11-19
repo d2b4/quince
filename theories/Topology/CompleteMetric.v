@@ -34,11 +34,6 @@ From Quince.Topology Require Import Space FilterConstructions FilterLimit Metric
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section Complete.
 
   Context {X : Type} (d : X -> X -> R) `{!IsMetric d}.
@@ -47,7 +42,7 @@ Section Complete.
 
   (** * 1. The carrier is a set *)
 
-  Lemma ishset_metric : IsHSet X.
+  Lemma ishset_metric `{ua : Univalence} : IsHSet X.
   Proof.
     refine (@ishset_hrel_subpaths X (fun x y => d x y = 0) dist_self _ dist_eq).
   Qed.
@@ -63,7 +58,8 @@ Section Complete.
     intros e p. refine (tr (O; fun _ _ _ _ => _)). exact (Rlt_rewrite_l (dist_self x)^ p).
   Qed.
 
-  Lemma cauchy_of_lim (u : nat -> X) (x : X) (l : is_lim u eventually x) : IsCauchy u.
+  Lemma cauchy_of_lim `{lem : ExcludedMiddle} `{ua : Univalence}
+      (u : nat -> X) (x : X) (l : is_lim u eventually x) : IsCauchy u.
   Proof.
     intros e p.
     pose proof (fst (is_lim_sequence_metric_iff d u x) l (e / 2) (Rhalf_pos e p)) as h.
@@ -75,14 +71,16 @@ Section Complete.
 
   (** * 3. Limits are unique *)
 
-  Lemma dist_eq_small (x y : X) (h : forall e : R, 0 < e -> d x y < e) : x = y.
+  Lemma dist_eq_small `{lem : ExcludedMiddle} `{ua : Univalence}
+      (x y : X) (h : forall e : R, 0 < e -> d x y < e) : x = y.
   Proof.
     apply dist_eq. destruct (dist_nonneg d x y) as [l | q].
     - destruct (Rlt_irrefl _ (h _ l)).
     - exact q^.
   Qed.
 
-  Lemma lim_unique (u : nat -> X) (x y : X) (lx : is_lim u eventually x)
+  Lemma lim_unique `{lem : ExcludedMiddle} `{ua : Univalence}
+      (u : nat -> X) (x y : X) (lx : is_lim u eventually x)
     (ly : is_lim u eventually y)
     : x = y.
   Proof.
@@ -96,7 +94,8 @@ Section Complete.
     exact (Rlt_rewrite_l (dist_sym y (u n)) (b n (leq_nat_max_r N M))).
   Qed.
 
-  Global Instance ishprop_lim `{Funext} (u : nat -> X) : IsHProp {x : X & is_lim u eventually x}.
+  Global Instance ishprop_lim `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{Funext} (u : nat -> X) : IsHProp {x : X & is_lim u eventually x}.
   Proof.
     apply hprop_allpath. intros [x lx] [y ly].
     apply path_sigma_hprop. exact (lim_unique u x y lx ly).
@@ -107,7 +106,8 @@ Section Complete.
   Class IsComplete : Type
     := complete : forall u : nat -> X, IsCauchy u -> merely {x : X & is_lim u eventually x}.
 
-  Definition lim_complete `{Funext} `{!IsComplete} (u : nat -> X) (c : IsCauchy u)
+  Definition lim_complete `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{Funext} `{!IsComplete} (u : nat -> X) (c : IsCauchy u)
     : {x : X & is_lim u eventually x}
     := Trunc_rec idmap (complete u c).
 
@@ -123,11 +123,10 @@ Example iscauchy_at {X : Type} (d : X -> X -> R) (u : nat -> X)
 
     Section 5's [Cauchy_crit] is [IsCauchy Rdist] by definition. *)
 
-Example cauchy_crit_iscauchy (u : nat -> R) : Cauchy_crit u = IsCauchy Rdist u := idpath.
+Example cauchy_crit_iscauchy `{lem : ExcludedMiddle} `{ua : Univalence}
+    (u : nat -> R) : Cauchy_crit u = IsCauchy Rdist u := idpath.
 
-Global Instance iscomplete_R : IsComplete Rdist.
+Global Instance iscomplete_R `{lem : ExcludedMiddle} `{ua : Univalence} : IsComplete Rdist.
 Proof.
   intros u c. destruct (R_complete u c) as [l h]. exact (tr (l; fst (Un_cv_iff u l) h)).
 Qed.
-
-End Classical.

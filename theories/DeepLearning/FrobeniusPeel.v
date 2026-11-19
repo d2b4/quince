@@ -48,11 +48,6 @@ From Quince.DeepLearning Require Import Feedforward FrobeniusLayer.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. One sign vector: picking a row *)
 
 Section Pick.
@@ -65,13 +60,14 @@ Section Pick.
   (** [Σ_i σ_i σ(u · v_i)] for a row [u]. *)
   Local Notation b u := (signed_sum s (fun i => sigma (dot u (v i)))).
 
-  Lemma sigma_zero : sigma 0 = 0.
+  Lemma sigma_zero `{ua : Univalence} : sigma 0 = 0.
   Proof.
     refine (_ @ (hhom 0 0 (Rle_refl 0)) @ _); apply ap || idtac; cring_paths.
   Qed.
 
   (** A row of norm [0] contributes [0]. *)
-  Lemma row_norm_zero (u : fvec (R := R) d) (hu : nrm u = 0) : b u = 0.
+  Lemma row_norm_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+      (u : fvec (R := R) d) (hu : nrm u = 0) : b u = 0.
   Proof.
     assert (e : u = 0).
     { apply (dot_self_zero _). rewrite <- (inner_norm_square _ u (IsInnerProduct0 := isinnerproduct_dot)).
@@ -81,7 +77,8 @@ Section Pick.
   Qed.
 
   (** Row [w] rescaled to norm [F]: [F |b w| = ‖w‖ |b u|]. *)
-  Lemma row_rescale (w : fvec (R := R) d) (F : R) (hF : 0 ≤ F)
+  Lemma row_rescale `{lem : ExcludedMiddle} `{ua : Univalence}
+      (w : fvec (R := R) d) (F : R) (hF : 0 ≤ F)
     : {u : fvec (R := R) d & prod (nrm u ≤ F) (F * Rabs (b w) = nrm w * Rabs (b u))}.
   Proof.
     destruct (R_decpaths (nrm w) 0) as [e | ne].
@@ -106,7 +103,8 @@ Section Pick.
   Qed.
 
   (** Some row [u] with [‖u‖ ≤ B] has [‖Σ σᵢ σ(W vᵢ)‖ ≤ |Σ σᵢ σ(u · vᵢ)|]. *)
-  Lemma peel_point {h : nat} (W : matrix (R := R) h d) (B : R) (hW : frob W ≤ B)
+  Lemma peel_point `{lem : ExcludedMiddle} `{ua : Univalence}
+      {h : nat} (W : matrix (R := R) h d) (B : R) (hW : frob W ≤ B)
     : {u : fvec (R := R) d & ((nrm u ≤ B)
         * (inner_norm (dot (n := h))
              (signed_point n h (fun i => act_vec sigma (matrix_apply W (v i))) s)
@@ -185,7 +183,8 @@ Section Peel.
   Local Notation nrm := (inner_norm (dot (n := d))).
 
   (** [g(|z|) ≤ g(z) + g(-z)] for [g ≥ 0] nondecreasing. *)
-  Lemma abs_le_both (g : R -> R) (hg : forall y, 0 ≤ g y) (hm : forall y z, y ≤ z -> g y ≤ g z)
+  Lemma abs_le_both `{lem : ExcludedMiddle} `{ua : Univalence}
+      (g : R -> R) (hg : forall y, 0 ≤ g y) (hm : forall y z, y ≤ z -> g y ≤ g z)
     (z : R)
     : g (Rabs z) ≤ g z + g (- z).
   Proof.
@@ -197,7 +196,8 @@ Section Peel.
   (** Golowich, Rakhlin and Shamir's Lemma 1:
       [E sup g(‖Σ σᵢ σ(W vᵢ)‖) ≤ 2 E sup g(B ‖Σ σᵢ vᵢ‖)] over [v ∈ V] and
       [‖W‖_F ≤ B]. *)
-  Theorem gnrad_peel (g : R -> R) (hg : forall y, 0 ≤ g y) (hc : IsConvexOn ⊤ g)
+  Theorem gnrad_peel `{lem : ExcludedMiddle} `{ua : Univalence}
+      (g : R -> R) (hg : forall y, 0 ≤ g y) (hc : IsConvexOn ⊤ g)
     (hm : forall y z, y ≤ z -> g y ≤ g z)
     (sigma : R -> R) (hhom : forall c y, 0 ≤ c -> sigma (c * y) = c * sigma y)
     (hlip : forall y z, Rabs (sigma y - sigma z) ≤ Rabs (y - z))
@@ -272,7 +272,8 @@ Section Peel.
   Qed.
 
   (** The layer's samples are bounded: [‖σ(W vᵢ)‖ ≤ ‖W‖_F ‖vᵢ‖ ≤ B M]. *)
-  Lemma layer_set_bounded (sigma : R -> R) (hsa : forall y, Rabs (sigma y) ≤ Rabs y)
+  Lemma layer_set_bounded `{lem : ExcludedMiddle} `{ua : Univalence}
+      (sigma : R -> R) (hsa : forall y, Rabs (sigma y) ≤ Rabs y)
     (B : R) (hB : 0 ≤ B) (V : (Fin n -> fvec (R := R) d) -> HProp) (M : R)
     (hV : forall v, V v -> forall i, nrm (v i) ≤ M)
     (w : Fin n -> fvec (R := R) h) (hw : layer_set sigma B V w) (i : Fin n)
@@ -310,5 +311,3 @@ Section Peel.
   Qed.
 
 End Peel.
-
-End Classical.

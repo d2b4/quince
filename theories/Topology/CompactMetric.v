@@ -42,11 +42,6 @@ From Quince.Topology Require Import Space Metric Compact MetricCompact.
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** A point listed by the first projection of a list of points of [K]
     is in [K]. *)
 Lemma inlist_map_pr1 {X : Type} (K : X -> HProp) (l : list {y : X & K y}) (y : X)
@@ -86,7 +81,8 @@ Section CompactMetric.
 
   (** * 2. The Lebesgue number of an open cover *)
 
-  Theorem lebesgue_number (K : X -> HProp) (cK : IsCompact K) {I : Type}
+  Theorem lebesgue_number `{lem : ExcludedMiddle} `{ua : Univalence}
+      (K : X -> HProp) (cK : IsCompact K) {I : Type}
     (U : I -> X -> HProp) (oU : forall i, is_open (U i)) (c : covers U K)
     : merely {δ : R & ((0 < δ)
                        * forall x, K x -> merely {i : I & subset (ball d x δ) (U i)})%type}.
@@ -125,7 +121,8 @@ Section HeineCantor.
   #[local] Instance open_X' : Open X := open_metric dX.
   #[local] Instance open_Y' : Open Y := open_metric dY.
 
-  Theorem heine_cantor (cX : IsCompact (⊤ : X -> HProp)) (f : X -> Y) (cf : IsContinuous f)
+  Theorem heine_cantor `{lem : ExcludedMiddle} `{ua : Univalence}
+      (cX : IsCompact (⊤ : X -> HProp)) (f : X -> Y) (cf : IsContinuous f)
     : uniformly_continuous dX dY f.
   Proof.
     intros e p.
@@ -160,5 +157,3 @@ Example uniformly_continuous_at {X Y : Type} (dX : X -> X -> R) (dY : Y -> Y -> 
 (** The identity of a metric space is uniformly continuous, with [δ = e]. *)
 Example uniformly_continuous_id {X : Type} (d : X -> X -> R) : uniformly_continuous d d idmap
   := fun e p => tr (e; (p, fun x y b => b)).
-
-End Classical.

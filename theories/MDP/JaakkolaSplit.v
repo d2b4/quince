@@ -38,11 +38,6 @@ From Quince.MDP Require Import TsitsiklisNorm.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The two runs and their sum *)
 
 Section Split.
@@ -64,7 +59,8 @@ Section Split.
 
   Context (hrec : forall t i z, x (S t) i z = (1 - alpha t i z) * x t i z + beta t i z * (Fd t i z + w t i z)).
 
-  Lemma split_run (t : nat) (i : Fin n) (z : X) : x t i z = drift_run t i z + noise_run t i z.
+  Lemma split_run `{ua : Univalence}
+      (t : nat) (i : Fin n) (z : X) : x t i z = drift_run t i z + noise_run t i z.
   Proof.
     revert i. induction t as [| t IH]; intros i; [cbn; cring_paths |].
     rewrite hrec, IH. cbn. cring_paths.
@@ -72,7 +68,8 @@ Section Split.
 
   (** * 2. The step bound of the drift run *)
 
-  Lemma drift_step (g e : R) (hg : 0 ≤ g) (t : nat) (z : X)
+  Lemma drift_step `{lem : ExcludedMiddle} `{ua : Univalence}
+      (g e : R) (hg : 0 ≤ g) (t : nat) (z : X)
     (ha1 : forall i, alpha t i z ≤ 1) (hb0 : forall i, 0 ≤ beta t i z)
     (hF : forall i, Rabs (Fd t i z) ≤ g * vmax_abs n (fun j => x t j z))
     (hr : vmax_abs n (fun j => noise_run t j z) ≤ e) (i : Fin n)
@@ -107,12 +104,12 @@ Example drift_run_zero {X : Type} (n : nat) (x alpha beta Fd : nat -> Fin n -> X
   : drift_run n x alpha beta Fd 0 = x 0%nat := idpath.
 
 (** With step size 1 the drift run jumps to [β₀ F₀]. *)
-Example drift_run_one {X : Type} (n : nat) (x beta Fd : nat -> Fin n -> X -> R) (i : Fin n) (z : X)
+Example drift_run_one `{ua : Univalence}
+    {X : Type} (n : nat) (x beta Fd : nat -> Fin n -> X -> R) (i : Fin n) (z : X)
   : drift_run n x (fun _ _ _ => 1) beta Fd 1 i z = beta 0%nat i z * Fd 0%nat i z.
 Proof. cbn. cring_paths. Qed.
 
-Example noise_run_one {X : Type} (n : nat) (alpha beta w : nat -> Fin n -> X -> R) (i : Fin n) (z : X)
+Example noise_run_one `{ua : Univalence}
+    {X : Type} (n : nat) (alpha beta w : nat -> Fin n -> X -> R) (i : Fin n) (z : X)
   : noise_run n alpha beta w 1 i z = w 0%nat i z * beta 0%nat i z.
 Proof. cbn. cring_paths. Qed.
-
-End Classical.

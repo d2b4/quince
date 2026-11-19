@@ -36,11 +36,6 @@ From Quince.Analysis Require Import Exp ExpDerivative Ln LnDerivative Continuity
   LimitOrder InfiniteProduct.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section LogSum.
 
   Context (a : nat -> R) (h : forall k, 0 < a k).
@@ -49,21 +44,21 @@ Section LogSum.
 
   (** * 1. Limits of products and of log sums *)
 
-  Theorem prod_lim_log_sum (l : R) (hl : 0 < l)
+  Theorem prod_lim_log_sum `{lem : ExcludedMiddle} `{ua : Univalence} (l : R) (hl : 0 < l)
     : Un_cv (prod_range a) l -> Un_cv (fun n => log_sum n) (ln l).
   Proof.
     intros c. refine (Un_cv_ext _ _ _ (fun n => ln_prod_range a h n) _).
     exact (continuity_seq ln _ l (continuity_ln l hl) c).
   Qed.
 
-  Theorem log_sum_lim_prod (s : R)
+  Theorem log_sum_lim_prod `{lem : ExcludedMiddle} `{ua : Univalence} (s : R)
     : Un_cv (fun n => log_sum n) s -> Un_cv (prod_range a) (exp s).
   Proof.
     intros c. refine (Un_cv_ext _ _ _ (fun n => _) (continuity_seq exp _ s (continuity_exp s) c)).
     cbn beta. rewrite exp_sum_range. apply fold_range_ext. intros k _. exact (exp_ln _ (h k)).
   Qed.
 
-  Theorem prod_lim_iff_log_sum (l : R) (hl : 0 < l)
+  Theorem prod_lim_iff_log_sum `{lem : ExcludedMiddle} `{ua : Univalence} (l : R) (hl : 0 < l)
     : Un_cv (prod_range a) l <-> Un_cv (fun n => log_sum n) (ln l).
   Proof.
     split; [exact (prod_lim_log_sum l hl) |].
@@ -72,11 +67,13 @@ Section LogSum.
 
   (** * 2. Existence *)
 
-  Lemma lim_pos_lower (u : nat -> R) (lb l : R) (hlb : 0 < lb) (b : forall n, lb ≤ u n)
+  Lemma lim_pos_lower `{lem : ExcludedMiddle} `{ua : Univalence}
+      (u : nat -> R) (lb l : R) (hlb : 0 < lb) (b : forall n, lb ≤ u n)
     (c : Un_cv u l) : 0 < l.
   Proof. exact (Rlt_le_trans _ _ _ hlb (Un_cv_ge_const u l lb c b)). Qed.
 
-  Theorem prod_ex_iff_log_sum_ex (lb : R) (hlb : 0 < lb) (b : forall n, lb ≤ prod_range a n)
+  Theorem prod_ex_iff_log_sum_ex `{lem : ExcludedMiddle} `{ua : Univalence}
+      (lb : R) (hlb : 0 < lb) (b : forall n, lb ≤ prod_range a n)
     : {l : R & Un_cv (prod_range a) l} <-> {s : R & Un_cv (fun n => log_sum n) s}.
   Proof.
     split.
@@ -88,10 +85,9 @@ End LogSum.
 
 (** * 3. Examples *)
 
-Example log_sum_ones (n : nat) : sum_range (fun k => ln ((fun _ : nat => 1) k)) n = 0.
+Example log_sum_ones `{lem : ExcludedMiddle} `{ua : Univalence}
+    (n : nat) : sum_range (fun k => ln ((fun _ : nat => 1) k)) n = 0.
 Proof.
   rewrite <- (ln_prod_range (fun _ => 1) (fun _ => Rlt_0_1)). refine (_ @ ln_1). apply ap.
   induction n as [| n IH]; [reflexivity |]. rewrite prod_range_S, IH. exact (Rmult_1_r _).
 Qed.
-
-End Classical.

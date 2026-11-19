@@ -49,11 +49,6 @@ From Quince.DeepLearning Require Import LogisticSeparable MaxMarginStep MaxMargi
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section Blocks.
 
   Context `{Funext} `{HasTrChoice 0 nat} {d N : nat}
@@ -66,32 +61,37 @@ Section Blocks.
   (** * 1. The sets of the stages *)
 
   (** Stage [j]'s support among the data, the paper's [S_{j+1}]. *)
-  Definition stage_supp (j : nat) : Fin N -> Bool
+  Definition stage_supp `{lem : ExcludedMiddle} `{ua : Univalence} (j : nat) : Fin N -> Bool
     := lift_supp X (st_idx X (mm_stage X sep j)) (stT j) (st_wh X (mm_stage X sep j))
          (mm_stage X sep j).2.2.2.2.
 
-  Lemma st_T_step (s : StageState X)
+  Lemma st_T_step `{lem : ExcludedMiddle} `{ua : Univalence} (s : StageState X)
     : st_T X (mm_stage_step X s) = next_T X (st_idx X s) (st_T X s) (st_wh X s) s.2.2.2.2.
   Proof. destruct s as [K [idx [T [wh hwh]]]]. reflexivity. Qed.
 
   (** [T_{j+1} = T_j ∪ S_{j+1}]. *)
-  Lemma stage_T_succ (j : nat) : stT j.+1 = fun i => orb (stT j i) (stage_supp j i).
+  Lemma stage_T_succ `{lem : ExcludedMiddle} `{ua : Univalence}
+      (j : nat) : stT j.+1 = fun i => orb (stT j i) (stage_supp j i).
   Proof. exact (st_T_step (mm_stage X sep j)). Qed.
 
-  Lemma stage_T_sub_succ (j : nat) : SubIdx (stT j) (stT j.+1).
+  Lemma stage_T_sub_succ `{lem : ExcludedMiddle} `{ua : Univalence}
+      (j : nat) : SubIdx (stT j) (stT j.+1).
   Proof. intros i e. rewrite stage_T_succ. cbn beta. rewrite e. reflexivity. Qed.
 
-  Lemma stage_supp_T (j : nat) (i : Fin N) (e : stage_supp j i = true) : stT j.+1 i = true.
+  Lemma stage_supp_T `{lem : ExcludedMiddle} `{ua : Univalence}
+      (j : nat) (i : Fin N) (e : stage_supp j i = true) : stT j.+1 i = true.
   Proof. rewrite stage_T_succ. cbn beta. rewrite e. destruct (stT j i); reflexivity. Qed.
 
-  Lemma stage_T_cover (j : nat) (i : Fin N) (e : stT j.+1 i = true)
+  Lemma stage_T_cover `{lem : ExcludedMiddle} `{ua : Univalence}
+      (j : nat) (i : Fin N) (e : stT j.+1 i = true)
     : ((stT j i = true) + (stage_supp j i = true))%type.
   Proof.
     rewrite stage_T_succ in e. cbn beta in e.
     destruct (stT j i); [left; reflexivity | right; exact e].
   Qed.
 
-  Lemma stage_T_mono (j m : nat) (h : (j <= m)%nat) : SubIdx (stT j) (stT m).
+  Lemma stage_T_mono `{lem : ExcludedMiddle} `{ua : Univalence}
+      (j m : nat) (h : (j <= m)%nat) : SubIdx (stT j) (stT m).
   Proof.
     induction m as [| m IH].
     - rewrite (path_zero_leq_zero_r j h). intros i e. exact e.
@@ -103,21 +103,24 @@ Section Blocks.
   (** * 2. The blocks and eq. 114 *)
 
   (** [Q_j = P̄_{T_j} - P̄_{T_{j+1}}], the paper's [Q_{j+1}]. *)
-  Definition stage_block (j : nat) (u : fvec (R := R) d) : fvec (R := R) d
+  Definition stage_block `{lem : ExcludedMiddle} `{ua : Univalence}
+      (j : nat) (u : fvec (R := R) d) : fvec (R := R) d
     := bproj X (stT j) (stT j.+1) u.
 
   (** [Σ_{j<m} Q_j v]. *)
-  Fixpoint blocks_upto (m : nat) (v : fvec (R := R) d) : fvec (R := R) d
+  Fixpoint blocks_upto `{lem : ExcludedMiddle} `{ua : Univalence}
+      (m : nat) (v : fvec (R := R) d) : fvec (R := R) d
     := match m with
        | O => 0
        | S m' => blocks_upto m' v + stage_block m' v
        end.
 
-  Lemma cproj_stage0 (v : fvec (R := R) d) : cproj X (stT 0) v = v.
+  Lemma cproj_stage0 `{lem : ExcludedMiddle} `{ua : Univalence}
+      (v : fvec (R := R) d) : cproj X (stT 0) v = v.
   Proof. apply cproj_fix. intro i. rewrite (mask_false X _ i idpath). exact (dot_zero_l _). Qed.
 
   (** Eq. 114: [v = Σ_{j<m} Q_j v + P̄_{T_m} v]. *)
-  Theorem blocks_decomp (m : nat) (v : fvec (R := R) d)
+  Theorem blocks_decomp `{lem : ExcludedMiddle} `{ua : Univalence} (m : nat) (v : fvec (R := R) d)
     : blocks_upto m v + cproj X (stT m) v = v.
   Proof.
     induction m as [| m IH].
@@ -130,13 +133,15 @@ Section Blocks.
   Qed.
 
   (** [P̄_T] kills the points of [T]. *)
-  Lemma cproj_point (T : Fin N -> Bool) (i : Fin N) (e : T i = true) : cproj X T (X i) = 0.
+  Lemma cproj_point `{lem : ExcludedMiddle} `{ua : Univalence}
+      (T : Fin N -> Bool) (i : Fin N) (e : T i = true) : cproj X T (X i) = 0.
   Proof.
     apply cproj_zero. apply span_of_perp. intros z hz.
     rewrite <- (mask_true X T i e). exact (hz i).
   Qed.
 
-  Lemma stage_block_point (j : nat) (i : Fin N) (e : stT j i = true)
+  Lemma stage_block_point `{lem : ExcludedMiddle} `{ua : Univalence}
+      (j : nat) (i : Fin N) (e : stT j i = true)
     : stage_block j (X i) = 0.
   Proof.
     unfold stage_block, bproj.
@@ -145,12 +150,14 @@ Section Blocks.
   Qed.
 
   (** [Q_j xₙ = 0] for [n ∈ S_{l+1}], [l < j]. *)
-  Lemma stage_block_supp (j l : nat) (h : (l < j)%nat) (i : Fin N) (e : stage_supp l i = true)
+  Lemma stage_block_supp `{lem : ExcludedMiddle} `{ua : Univalence}
+      (j l : nat) (h : (l < j)%nat) (i : Fin N) (e : stage_supp l i = true)
     : stage_block j (X i) = 0.
   Proof. exact (stage_block_point j i (stage_T_mono l.+1 j h i (stage_supp_T l i e))). Qed.
 
   (** [P̄_{T_m} Q_j = 0] for [j < m]. *)
-  Lemma cproj_stage_block (j m : nat) (h : (j < m)%nat) (u : fvec (R := R) d)
+  Lemma cproj_stage_block `{lem : ExcludedMiddle} `{ua : Univalence}
+      (j m : nat) (h : (j < m)%nat) (u : fvec (R := R) d)
     : cproj X (stT m) (stage_block j u) = 0.
   Proof.
     unfold stage_block, bproj. rewrite cproj_minus.
@@ -161,7 +168,8 @@ Section Blocks.
   Qed.
 
   (** [Q_l Q_j = 0] for [j < l]. *)
-  Lemma stage_block_orth_l (j l : nat) (h : (j < l)%nat) (u : fvec (R := R) d)
+  Lemma stage_block_orth_l `{lem : ExcludedMiddle} `{ua : Univalence}
+      (j l : nat) (h : (j < l)%nat) (u : fvec (R := R) d)
     : stage_block l (stage_block j u) = 0.
   Proof.
     unfold stage_block at 1, bproj.
@@ -170,7 +178,8 @@ Section Blocks.
   Qed.
 
   (** [Q_j Q_l = 0] for [j < l]. *)
-  Lemma stage_block_orth_r (j l : nat) (h : (j < l)%nat) (u : fvec (R := R) d)
+  Lemma stage_block_orth_r `{lem : ExcludedMiddle} `{ua : Univalence}
+      (j l : nat) (h : (j < l)%nat) (u : fvec (R := R) d)
     : stage_block j (stage_block l u) = 0.
   Proof.
     unfold stage_block, bproj.
@@ -189,7 +198,8 @@ Section Blocks.
   (** * 3. Lemma 18 for a stage block *)
 
   (** Eq. 112 projected on [Q_j], with the points of [S_{j+1}]. *)
-  Theorem stage_block_lemma18 (j : nat) (beta : Fin N -> R) (hb : forall i, 0 < beta i)
+  Theorem stage_block_lemma18 `{lem : ExcludedMiddle} `{ua : Univalence}
+      (j : nat) (beta : Fin N -> R) (hb : forall i, 0 < beta i)
     (r : fvec (R := R) d)
     : {w : fvec (R := R) d
        & (stage_block j w = w)
@@ -199,7 +209,8 @@ Section Blocks.
              (stage_T_cover j) beta hb r).
   Qed.
 
-  Theorem stage_block_unique (j : nat) (beta : Fin N -> R) (hb : forall i, 0 < beta i)
+  Theorem stage_block_unique `{lem : ExcludedMiddle} `{ua : Univalence}
+      (j : nat) (beta : Fin N -> R) (hb : forall i, 0 < beta i)
     (w1 w2 : fvec (R := R) d) (h1 : stage_block j w1 = w1) (h2 : stage_block j w2 = w2)
     (e : stage_block j (quad_comb (mask X (stage_supp j)) beta w1)
          = stage_block j (quad_comb (mask X (stage_supp j)) beta w2))
@@ -226,26 +237,24 @@ Section Examples.
 
   #[local] Existing Instance R_decpaths.
 
-  Example stage_block_at (j : nat) (u : fvec (R := R) d)
+  Example stage_block_at `{lem : ExcludedMiddle} `{ua : Univalence} (j : nat) (u : fvec (R := R) d)
     : stage_block X sep j u
       = cproj X (st_T X (mm_stage X sep j)) u - cproj X (st_T X (mm_stage X sep j.+1)) u
     := idpath.
 
-  Example blocks_upto_one (v : fvec (R := R) d)
+  Example blocks_upto_one `{lem : ExcludedMiddle} `{ua : Univalence} (v : fvec (R := R) d)
     : blocks_upto X sep 1 v = 0 + stage_block X sep 0 v
     := idpath.
 
-  Example stage_supp_at (j : nat)
+  Example stage_supp_at `{lem : ExcludedMiddle} `{ua : Univalence} (j : nat)
     : stage_supp X sep j
       = lift_supp X (st_idx X (mm_stage X sep j)) (st_T X (mm_stage X sep j))
           (st_wh X (mm_stage X sep j)) (mm_stage X sep j).2.2.2.2
     := idpath.
 
   (** The first block is [I - P̄_{T_1}]. *)
-  Example stage_block_zero (u : fvec (R := R) d)
+  Example stage_block_zero `{lem : ExcludedMiddle} `{ua : Univalence} (u : fvec (R := R) d)
     : stage_block X sep 0 u = u - cproj X (st_T X (mm_stage X sep 1)) u.
   Proof. unfold stage_block, bproj. rewrite cproj_stage0. reflexivity. Qed.
 
 End Examples.
-
-End Classical.

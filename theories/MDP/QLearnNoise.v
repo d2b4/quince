@@ -89,7 +89,7 @@ Section Noise.
   Lemma qtarget_measurable (k : nat) (sa : {s : X & A s}) (x : X)
     : @IsMeasurableMap Ω R (F k) _ (fun z => qtarget inh reward γ (Q k z) sa x).
   Proof.
-    pose proof (@measurable_amax _ _ Ω (F k) (filtration_sigma k) (A x) _
+    pose proof (@measurable_amax Ω (F k) (filtration_sigma k) _ _ (A x) _
                   (fun a z => qlearn inh reward γ ns alpha Q0 k (x; a) z)
                   (fun a => qlearn_adapted inh reward γ F ns alpha Q0 hns ma (x; a) k) (inh x)) as mm.
     unfold qtarget, qmax.
@@ -114,7 +114,7 @@ Section Noise.
     : @IsMeasurableMap Ω R (F k) _ (fun z => bellman_q inh t reward γ (Q k z) sa).
   Proof.
     refine (transport (@IsMeasurableMap Ω R (F k) _) (path_forall _ _ (fun z => (bellman_q_target (Q k z) sa)^)) _).
-    exact (@measurable_pmf_expect _ _ X Ω (F k) (filtration_sigma k) (t sa.1 sa.2)
+    exact (@measurable_pmf_expect X Ω (F k) (filtration_sigma k) _ _ (t sa.1 sa.2)
              (fun x z => qtarget inh reward γ (Q k z) sa x) (qtarget_measurable k sa)).
   Qed.
 
@@ -122,7 +122,7 @@ Section Noise.
   Proof.
     pose proof (fun f mf => measurable_filtration_le F k (S k) (leq_succ_r (leq_refl k)) f mf) as up.
     exact (@measurable_real_plus _ _ Ω (F (S k)) _ _ _
-             (@measurable_select _ _ Ω (F (S k)) (filtration_sigma (S k)) X _ (ns k sa) (hns k sa)
+             (@measurable_select Ω (F (S k)) (filtration_sigma (S k)) _ _ X _ (ns k sa) (hns k sa)
                 (fun x z => qtarget inh reward γ (Q k z) sa x) (fun x => up _ (qtarget_measurable k sa x)))
              (@measurable_real_opp _ _ Ω (F (S k)) _ _ (up _ (bellman_measurable k sa)))).
   Qed.

@@ -34,11 +34,6 @@ From Quince.Analysis Require Import FiniteMax.
 From Quince.MDP Require Import Pmf Mdp BellmanResidual SoftmaxPartial SoftmaxGradient.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Occupancies and the mismatch coefficient *)
 
 Section Occupancy.
@@ -47,18 +42,20 @@ Section Occupancy.
     (γ : R) (hγ0 : 0 ≤ γ) (hγ1 : γ < 1).
 
   (** The discounted occupancy [d^σ_ρ(x)] of [x] under [σ] from [ρ]. *)
-  Definition occupancy (σ : DecRule (A := A)) (ρ : X -> R) (x : X) : R
+  Definition occupancy `{lem : ExcludedMiddle} `{ua : Univalence}
+      (σ : DecRule (A := A)) (ρ : X -> R) (x : X) : R
     := fsum (fun s => ρ s * occ_expect t γ hγ0 hγ1 σ s (fun y => if dec_paths x y then 1 else 0)).
 
   (** The mismatch coefficient [‖d / d'‖_∞]; the ratios here are never
       negative, and [fmax] is at least 0. *)
-  Definition mismatch_coeff (d d' : X -> R) : R := fmax (fun x => d x / d' x).
+  Definition mismatch_coeff `{lem : ExcludedMiddle} `{ua : Univalence}
+      (d d' : X -> R) : R := fmax (fun x => d x / d' x).
 
   Context (σ : DecRule (A := A)) (ρ : X -> R).
 
   Local Notation D := (disc_expect t γ hγ0 hγ1 σ).
 
-  Lemma occupancy_expect (f : X -> R)
+  Lemma occupancy_expect `{lem : ExcludedMiddle} `{ua : Univalence} (f : X -> R)
     : fsum (fun s => ρ s * D s f) = / (1 - γ) * fsum (fun x => f x * occupancy σ ρ x).
   Proof.
     pose proof (Rlt_minus_pos _ _ hγ1) as hg.
@@ -70,7 +67,8 @@ Section Occupancy.
     cfield_paths. repeat split; positivity.
   Qed.
 
-  Lemma occupancy_nonneg (hρ : forall s, 0 ≤ ρ s) (x : X) : 0 ≤ occupancy σ ρ x.
+  Lemma occupancy_nonneg `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hρ : forall s, 0 ≤ ρ s) (x : X) : 0 ≤ occupancy σ ρ x.
   Proof.
     pose proof (Rlt_minus_pos _ _ hγ1) as hg.
     apply fsum_nonneg. intros s. apply Rmult_le_pos; [exact (hρ s) |].
@@ -80,7 +78,7 @@ Section Occupancy.
     - intros y. destruct (dec_paths x y); linarith.
   Qed.
 
-  Lemma occupancy_sum : fsum (occupancy σ ρ) = fsum ρ.
+  Lemma occupancy_sum `{lem : ExcludedMiddle} `{ua : Univalence} : fsum (occupancy σ ρ) = fsum ρ.
   Proof.
     pose proof (Rlt_minus_pos _ _ hγ1) as hg.
     pose proof (occupancy_expect (fun _ => 1)) as e. cbv beta in e.
@@ -105,18 +103,18 @@ Section Examples.
     (γ : R) (hγ0 : 0 ≤ γ) (hγ1 : γ < 1) (σ : DecRule (A := A)).
 
   (** From the start weights 0 nothing is occupied. *)
-  Example occupancy_zero (x : X) : occupancy t γ hγ0 hγ1 σ (fun _ => 0) x = 0.
+  Example occupancy_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+      (x : X) : occupancy t γ hγ0 hγ1 σ (fun _ => 0) x = 0.
   Proof.
     unfold occupancy. refine (fsum_ext _ (fun _ => 0) (fun s => _) @ fsum_zero). cring_paths.
   Qed.
 
   (** Against any [d'], the mismatch coefficient of [0] is 0. *)
-  Example mismatch_coeff_zero (d' : X -> R) : mismatch_coeff (fun _ => 0) d' = 0.
+  Example mismatch_coeff_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+      (d' : X -> R) : mismatch_coeff (fun _ => 0) d' = 0.
   Proof.
     unfold mismatch_coeff. refine (fmax_ext _ (fun _ => 0) (fun x => _) @ fmax_zero).
     cring_paths.
   Qed.
 
 End Examples.
-
-End Classical.

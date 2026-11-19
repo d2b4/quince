@@ -19,11 +19,6 @@ From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel MeasurableRe
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 
@@ -34,7 +29,8 @@ Section SqrtMeasurable.
   Context {X : Type} `{IsSigmaAlgebra X}.
 
   (** [√x ≤ t] is [x ≤ t²] for [t ≥ 0] and never holds for [t < 0]. *)
-  Lemma measurable_sqrt (f : X -> R) `{!IsMeasurableMap f}
+  Lemma measurable_sqrt `{lem : ExcludedMiddle} `{ua : Univalence}
+      (f : X -> R) `{!IsMeasurableMap f}
     : IsMeasurableMap (fun x => sqrt (f x)).
   Proof.
     apply measurable_real_of_le. intros t.
@@ -56,5 +52,3 @@ Section SqrtMeasurable.
   Qed.
 
 End SqrtMeasurable.
-
-End Classical.

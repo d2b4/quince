@@ -36,18 +36,14 @@ From Quince.MDP Require Import BanditSoftmax BanditSmooth.
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Means and covariances bounded *)
 
 Section Lipschitz.
 
   Context {B : Type} (l : list B) (ne : l <> nil).
 
-  Lemma bandit_mean_abs (θ f : B -> R) (M : R) (hf : forall b, InList b l -> Rabs (f b) ≤ M)
+  Lemma bandit_mean_abs `{lem : ExcludedMiddle} `{ua : Univalence}
+      (θ f : B -> R) (M : R) (hf : forall b, InList b l -> Rabs (f b) ≤ M)
     : Rabs (bandit_mean l θ f) ≤ M.
   Proof.
     pose proof (bandit_mean_nonneg l ne θ (fun b => M + (0 - 1) * f b)
@@ -60,7 +56,7 @@ Section Lipschitz.
     apply Rabs_le; linarith.
   Qed.
 
-  Lemma bandit_cov_abs (θ d f : B -> R) (m c M : R)
+  Lemma bandit_cov_abs `{lem : ExcludedMiddle} `{ua : Univalence} (θ d f : B -> R) (m c M : R)
     (hd : forall b, InList b l -> Rabs (d b) ≤ m) (hf : forall b, InList b l -> Rabs (f b - c) ≤ M)
     : Rabs (bandit_cov l θ d f) ≤ 2 * m * M.
   Proof.
@@ -89,7 +85,8 @@ Section Lipschitz.
 
   Context `{Funext}.
 
-  Theorem bandit_mean_lipschitz (θ u f : B -> R) (m c M : R)
+  Theorem bandit_mean_lipschitz `{lem : ExcludedMiddle} `{ua : Univalence}
+      (θ u f : B -> R) (m c M : R)
     (hu : forall b, InList b l -> Rabs (u b) ≤ m) (hf : forall b, InList b l -> Rabs (f b - c) ≤ M)
     : Rabs (bandit_mean l (fun a => θ a + u a) f - bandit_mean l θ f) ≤ 2 * m * M.
   Proof.
@@ -114,7 +111,8 @@ Section Lipschitz.
 
   (** * 3. The ascent inequality for rewards in [[0, ρ]] *)
 
-  Theorem bandit_ascent_scaled (r : B -> R) (ρ : R) (hρ : 0 < ρ)
+  Theorem bandit_ascent_scaled `{lem : ExcludedMiddle} `{ua : Univalence}
+      (r : B -> R) (ρ : R) (hρ : 0 < ρ)
     (hr0 : forall b, InList b l -> 0 ≤ r b) (hr1 : forall b, InList b l -> r b ≤ ρ) (θ u : B -> R)
     : bandit_value l r θ + list_sum (list_map (fun b => bandit_grad l r θ b * u b) l)
         - ρ * list_sum (list_map (fun b => u b * u b) l) / 2
@@ -159,10 +157,8 @@ Section Examples.
 
   (** On a one-arm support the scores do not move the mean, so the
       difference that the Lipschitz bound controls is 0. *)
-  Example bandit_mean_shift_one_arm (u : B -> R)
+  Example bandit_mean_shift_one_arm `{lem : ExcludedMiddle} `{ua : Univalence} (u : B -> R)
     : bandit_mean [b] (fun a => θ a + u a) f - bandit_mean [b] θ f = 0.
   Proof. rewrite !bandit_mean_one. cring_paths. Qed.
 
 End Examples.
-
-End Classical.

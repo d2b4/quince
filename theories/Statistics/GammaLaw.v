@@ -40,11 +40,6 @@ From Quince.Probability Require Import DensityHalfLine.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 
@@ -56,20 +51,23 @@ Section GammaLaw.
 
   Local Notation euler_pos s := (half_line (euler_integrand s)).
 
-  #[local] Instance measurable_euler_pos (s : R) : IsMeasurableMap (euler_pos s)
+  #[local] Instance measurable_euler_pos `{lem : ExcludedMiddle} `{ua : Univalence}
+      (s : R) : IsMeasurableMap (euler_pos s)
     := measurable_half_line (euler_integrand s) (continuity_euler_integrand s).
 
-  Lemma euler_pos_nonneg (s : R) (t : R) : 0 ≤ euler_pos s t.
+  Lemma euler_pos_nonneg `{lem : ExcludedMiddle} `{ua : Univalence}
+      (s : R) (t : R) : 0 ≤ euler_pos s t.
   Proof. exact (half_line_nonneg _ (fun t _ => euler_integrand_nonneg s t) t). Qed.
 
-  Lemma lintegral_euler (s : R) (hs : 0 < s)
+  Lemma lintegral_euler `{lem : ExcludedMiddle} `{ua : Univalence} (s : R) (hs : 0 < s)
     : lintegral lebesgue (fun t => of_real (euler_pos s t)) = of_real (gamma s hs).
   Proof.
     exact (lintegral_improper_pos (euler_integrand s) (fun t _ => euler_integrand_nonneg s t)
              (continuity_euler_integrand s) _ _ (euler_head s hs).2 (euler_tail s).2).
   Qed.
 
-  #[local] Instance integrable_euler_pos (s : R) (hs : 0 < s)
+  #[local] Instance integrable_euler_pos `{lem : ExcludedMiddle} `{ua : Univalence}
+      (s : R) (hs : 0 < s)
     : IsIntegrable lebesgue (euler_pos s).
   Proof.
     split; [exact _ |].
@@ -78,7 +76,8 @@ Section GammaLaw.
     rewrite (lintegral_euler s hs). exact (of_real_ne_infty _).
   Qed.
 
-  Theorem integral_euler (s : R) (hs : 0 < s) : integral lebesgue (euler_pos s) = gamma s hs.
+  Theorem integral_euler `{lem : ExcludedMiddle} `{ua : Univalence}
+      (s : R) (hs : 0 < s) : integral lebesgue (euler_pos s) = gamma s hs.
   Proof.
     rewrite (integral_nonneg_eq lebesgue _ (euler_pos_nonneg s)), (lintegral_euler s hs).
     exact (to_real_of_real _ (Rlt_le_incl _ _ (gamma_pos s hs))).
@@ -86,10 +85,11 @@ Section GammaLaw.
 
   (** * 2. The gamma density *)
 
-  Definition gamma_dens (a b : R) (ha : 0 < a) (x : R) : R
+  Definition gamma_dens `{lem : ExcludedMiddle} `{ua : Univalence}
+      (a b : R) (ha : 0 < a) (x : R) : R
     := b / gamma a ha * euler_pos a (b * x).
 
-  Example gamma_dens_at (a b : R) (ha : 0 < a) (x : R)
+  Example gamma_dens_at `{lem : ExcludedMiddle} `{ua : Univalence} (a b : R) (ha : 0 < a) (x : R)
     : gamma_dens a b ha x
       = b / gamma a ha * (rind (level_gt (fun y => y) 0) (b * x) * euler_integrand a (b * x))
     := idpath.
@@ -98,7 +98,7 @@ Section GammaLaw.
 
   Context (a b : R) (ha : 0 < a) (hb : 0 < b).
 
-  Lemma gamma_dens_formula (x : R) (hx : 0 < x)
+  Lemma gamma_dens_formula `{lem : ExcludedMiddle} `{ua : Univalence} (x : R) (hx : 0 < x)
     : gamma_dens a b ha x = Rpower b a * Rpower x (a - 1) * exp (- (b * x)) / gamma a ha.
   Proof.
     pose proof (Rmult_lt_0_compat _ _ hb hx) as hbx.
@@ -109,7 +109,8 @@ Section GammaLaw.
   Qed.
 
   (** At [x ≤ 0] the density vanishes. *)
-  Lemma gamma_dens_nonpos (x : R) (hx : x ≤ 0) : gamma_dens a b ha x = 0.
+  Lemma gamma_dens_nonpos `{lem : ExcludedMiddle} `{ua : Univalence}
+      (x : R) (hx : x ≤ 0) : gamma_dens a b ha x = 0.
   Proof.
     unfold gamma_dens, half_line.
     assert (n : ~ (level_gt (fun y => y) 0 (b * x))).
@@ -119,24 +120,28 @@ Section GammaLaw.
     rewrite (rind_out _ _ n). cring_paths.
   Qed.
 
-  Lemma gamma_dens_nonneg (x : R) : 0 ≤ gamma_dens a b ha x.
+  Lemma gamma_dens_nonneg `{lem : ExcludedMiddle} `{ua : Univalence}
+      (x : R) : 0 ≤ gamma_dens a b ha x.
   Proof.
     apply Rmult_le_pos; [| exact (euler_pos_nonneg a _)].
     exact (Rlt_le_incl _ _ (Rdiv_pos _ _ hb (gamma_pos a ha))).
   Qed.
 
-  #[local] Instance measurable_euler_dilate : IsMeasurableMap (fun x => euler_pos a (b * x)).
+  #[local] Instance measurable_euler_dilate `{lem : ExcludedMiddle} `{ua : Univalence}
+      : IsMeasurableMap (fun x => euler_pos a (b * x)).
   Proof.
     pose proof (measurable_scale b). exact (measurable_compose (fun x => b * x) (euler_pos a)).
   Qed.
 
-  #[local] Instance measurable_gamma_dens : IsMeasurableMap (gamma_dens a b ha).
+  #[local] Instance measurable_gamma_dens `{lem : ExcludedMiddle} `{ua : Univalence}
+      : IsMeasurableMap (gamma_dens a b ha).
   Proof. unfold gamma_dens. exact (measurable_real_scal _ _). Qed.
 
   Lemma b_neq_0 : b <> 0.
   Proof. intro e. rewrite e in hb. exact (Rlt_irrefl _ hb). Qed.
 
-  #[local] Instance integrable_gamma_dens : IsIntegrable lebesgue (gamma_dens a b ha).
+  #[local] Instance integrable_gamma_dens `{lem : ExcludedMiddle} `{ua : Univalence}
+      : IsIntegrable lebesgue (gamma_dens a b ha).
   Proof.
     pose proof (integrable_dilate b b_neq_0 (euler_pos a)
                   (IsIntegrable0 := integrable_euler_pos a ha)).
@@ -145,7 +150,8 @@ Section GammaLaw.
 
   (** * 3. Total mass and mean *)
 
-  Theorem integral_gamma_dens : integral lebesgue (gamma_dens a b ha) = 1.
+  Theorem integral_gamma_dens `{lem : ExcludedMiddle} `{ua : Univalence}
+      : integral lebesgue (gamma_dens a b ha) = 1.
   Proof.
     unfold gamma_dens.
     rewrite (integral_scal lebesgue _ (fun x => euler_pos a (b * x))),
@@ -157,7 +163,7 @@ Section GammaLaw.
     rewrite (Rinv_l _ b_neq_0), (Rinv_l _ gn). cring_paths.
   Qed.
 
-  Theorem lintegral_gamma_dens
+  Theorem lintegral_gamma_dens `{lem : ExcludedMiddle} `{ua : Univalence}
     : lintegral lebesgue (fun x => of_real (gamma_dens a b ha x)) = of_real 1.
   Proof.
     rewrite (lintegral_integral lebesgue _ gamma_dens_nonneg).
@@ -165,13 +171,14 @@ Section GammaLaw.
   Qed.
 
   (** The gamma law [Γ(a, b)], a probability measure on the line. *)
-  Definition gamma_law : (R -> HProp) -> ennreal := with_density lebesgue (gamma_dens a b ha).
+  Definition gamma_law `{lem : ExcludedMiddle} `{ua : Univalence}
+      : (R -> HProp) -> ennreal := with_density lebesgue (gamma_dens a b ha).
 
-  Example gamma_law_at (U : R -> HProp)
+  Example gamma_law_at `{lem : ExcludedMiddle} `{ua : Univalence} (U : R -> HProp)
     : gamma_law U
       = lintegral lebesgue (fun x => of_real (gamma_dens a b ha x * rind U x)) := idpath.
 
-  Theorem gamma_law_total : gamma_law ⊤ = of_real 1.
+  Theorem gamma_law_total `{lem : ExcludedMiddle} `{ua : Univalence} : gamma_law ⊤ = of_real 1.
   Proof.
     unfold gamma_law. rewrite with_density_at. rewrite <- lintegral_gamma_dens.
     apply lintegral_ext. intro x. apply ap.
@@ -179,7 +186,7 @@ Section GammaLaw.
   Qed.
 
   (** [x] times the density of [Γ(a, b)] is [a / b] times that of [Γ(a + 1, b)]. *)
-  Lemma gamma_dens_shift (ha1 : 0 < a + 1) (x : R)
+  Lemma gamma_dens_shift `{lem : ExcludedMiddle} `{ua : Univalence} (ha1 : 0 < a + 1) (x : R)
     : x * gamma_dens a b ha x = a / b * gamma_dens (a + 1) b ha1 x.
   Proof.
     unfold gamma_dens. rewrite (gamma_succ a ha ha1).
@@ -210,7 +217,8 @@ Section GammaLaw.
 
   End GammaDensity.
 
-  Theorem gamma_dens_mean (a b : R) (ha : 0 < a) (hb : 0 < b)
+  Theorem gamma_dens_mean `{lem : ExcludedMiddle} `{ua : Univalence}
+      (a b : R) (ha : 0 < a) (hb : 0 < b)
     : integral lebesgue (fun x => x * gamma_dens a b ha x) = a / b.
   Proof.
     assert (ha1 : 0 < a + 1) by linarith.
@@ -222,5 +230,3 @@ Section GammaLaw.
   Qed.
 
 End GammaLaw.
-
-End Classical.

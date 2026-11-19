@@ -33,20 +33,17 @@ From Quince.Measure Require Import SigmaAlgebra SigmaGenerated Borel IntervalLen
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance open_R.
 
 Section Borel.
 
   Context `{HasTrChoice 0 nat}.
 
-  #[local] Instance measurable_lebesgue_outer : Measurable R := caratheodory lebesgue_outer.
+  #[local] Instance measurable_lebesgue_outer `{lem : ExcludedMiddle} `{ua : Univalence}
+      : Measurable R := caratheodory lebesgue_outer.
 
-  #[local] Instance issigmaalgebra_lebesgue_outer : IsSigmaAlgebra R
+  #[local] Instance issigmaalgebra_lebesgue_outer `{lem : ExcludedMiddle} `{ua : Univalence}
+      : IsSigmaAlgebra R
     := issigmaalgebra_caratheodory lebesgue_outer.
 
   (** * 1. Open rays and open intervals *)
@@ -55,7 +52,8 @@ Section Borel.
 
   Example half_line_lt_at (t x : R) : half_line_lt t x = Build_HProp (x < t) := idpath.
 
-  Lemma caratheodory_half_line_lt (t : R) : caratheodory lebesgue_outer (half_line_lt t).
+  Lemma caratheodory_half_line_lt `{lem : ExcludedMiddle} `{ua : Univalence}
+      (t : R) : caratheodory lebesgue_outer (half_line_lt t).
   Proof.
     refine (measurable_ext (sup (fun n => half_line_le (t - / INR (S n)))) _ _ _
               (measurable_sup _ (fun n => caratheodory_half_line_le _))).
@@ -67,7 +65,8 @@ Section Borel.
       refine (tr (n; _)). change (x ≤ t - / INR (S n)). linarith.
   Qed.
 
-  Lemma caratheodory_open_interval (c d : R) : caratheodory lebesgue_outer (open_interval c d).
+  Lemma caratheodory_open_interval `{lem : ExcludedMiddle} `{ua : Univalence}
+      (c d : R) : caratheodory lebesgue_outer (open_interval c d).
   Proof.
     refine (measurable_ext (half_line_gt c ⊓ half_line_lt d) _ _ _
               (measurable_meet _ _ (caratheodory_half_line c) (caratheodory_half_line_lt d))).
@@ -77,7 +76,8 @@ Section Borel.
 
   (** * 2. Open and Borel subsets *)
 
-  Lemma caratheodory_grid_piece (U : R -> HProp) (i : nat)
+  Lemma caratheodory_grid_piece `{lem : ExcludedMiddle} `{ua : Univalence}
+      (U : R -> HProp) (i : nat)
     : caratheodory lebesgue_outer (grid_piece U i).
   Proof.
     destruct (LEM (subset (grid_interval i) U) _) as [s | ns].
@@ -88,39 +88,45 @@ Section Borel.
         [intros x e; exact (Empty_rec e) | intros x w; exact (Empty_rec (ns (snd w)))].
   Qed.
 
-  Theorem caratheodory_open (U : R -> HProp) (oU : is_open U) : caratheodory lebesgue_outer U.
+  Theorem caratheodory_open `{lem : ExcludedMiddle} `{ua : Univalence}
+      (U : R -> HProp) (oU : is_open U) : caratheodory lebesgue_outer U.
   Proof.
     exact (measurable_ext (sup (grid_piece U)) U (subset_sup_grid_piece U)
              (open_sup_grid_piece U oU) (measurable_sup _ (caratheodory_grid_piece U))).
   Qed.
 
-  Theorem caratheodory_borel (U : R -> HProp) (bU : measurable_R U)
+  Theorem caratheodory_borel `{lem : ExcludedMiddle} `{ua : Univalence}
+      (U : R -> HProp) (bU : measurable_R U)
     : caratheodory lebesgue_outer U.
   Proof. exact (generated_least is_open caratheodory_open U bU). Qed.
 
   (** * 3. Lebesgue measure *)
 
   (** Lebesgue measure: the outer measure, a measure on the Borel subsets. *)
-  Definition lebesgue : (R -> HProp) -> ennreal := lebesgue_outer.
+  Definition lebesgue `{lem : ExcludedMiddle} `{ua : Univalence}
+      : (R -> HProp) -> ennreal := lebesgue_outer.
 
-  Example lebesgue_at (U : R -> HProp) : lebesgue U = lebesgue_outer U := idpath.
+  Example lebesgue_at `{lem : ExcludedMiddle} `{ua : Univalence}
+      (U : R -> HProp) : lebesgue U = lebesgue_outer U := idpath.
 
-  Global Instance ismeasure_lebesgue : IsMeasure (X := R) (H := measurable_R) lebesgue
+  Global Instance ismeasure_lebesgue `{lem : ExcludedMiddle} `{ua : Univalence}
+      : IsMeasure (X := R) (H := measurable_R) lebesgue
     := ismeasure_sub _ _ _ caratheodory_borel (ismeasure_caratheodory lebesgue_outer).
 
   (** * 4. The length of an interval *)
 
-  Theorem lebesgue_closed_interval (a b : R) (p : a ≤ b)
+  Theorem lebesgue_closed_interval `{lem : ExcludedMiddle} `{ua : Univalence} (a b : R) (p : a ≤ b)
     : lebesgue (closed_interval a b) = of_real (b - a).
   Proof.
     rewrite (of_real_fin _ (sub_nonneg_of_le _ _ p)).
     exact (fst (lebesgue_outer_iff _ _ _) (outer_measure_interval a b p)).
   Qed.
 
-  Lemma lebesgue_point (x : R) : lebesgue (fun y => Build_HProp (y = x)) = 0.
+  Lemma lebesgue_point `{lem : ExcludedMiddle} `{ua : Univalence}
+      (x : R) : lebesgue (fun y => Build_HProp (y = x)) = 0.
   Proof. exact (fst (lebesgue_outer_iff _ 0 (Rle_refl 0)) (outer_measure_point x)). Qed.
 
-  Theorem lebesgue_open_interval (c d : R) (p : c ≤ d)
+  Theorem lebesgue_open_interval `{lem : ExcludedMiddle} `{ua : Univalence} (c d : R) (p : c ≤ d)
     : lebesgue (open_interval c d) = of_real (d - c).
   Proof.
     apply (antisymmetry (≤)); [exact (lebesgue_outer_interval c d p) |].
@@ -144,5 +150,3 @@ Section Borel.
   Qed.
 
 End Borel.
-
-End Classical.

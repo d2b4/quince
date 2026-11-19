@@ -54,11 +54,6 @@ From Quince.Differential Require Import Forms FormPartials ExtDeriv ExtDerivExpa
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance open_R.
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
@@ -66,11 +61,13 @@ Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. The partial along one place *)
 
-Definition unit_cube `{Funext} (n : nat) : (Fin n -> R) -> HProp := vec_box (fun _ => 0) (fun _ => 1).
+Definition unit_cube `{ua : Univalence}
+    `{Funext} (n : nat) : (Fin n -> R) -> HProp := vec_box (fun _ => 0) (fun _ => 1).
 
 (** The converse of Analysis/ChainRule's [derivable_pt_lim_shift] at
     [0]. *)
-Lemma derivable_pt_lim_unshift `{Funext} (G : R -> R) (s l : R)
+Lemma derivable_pt_lim_unshift `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{Funext} (G : R -> R) (s l : R)
   (h : derivable_pt_lim (fun u => G (s + u)) 0 l) : derivable_pt_lim G s l.
 Proof.
   refine (transport (fun F => limit_pt F 0 l) (path_forall _ _ (fun u => _)) h).
@@ -83,7 +80,8 @@ Section Box.
 
   Context `{HasTrChoice 0 nat}.
 
-  Lemma rind_unit_cube_permute (n : nat) (e : Fin n <~> Fin n) (x : Fin n -> R)
+  Lemma rind_unit_cube_permute `{lem : ExcludedMiddle} `{ua : Univalence}
+      (n : nat) (e : Fin n <~> Fin n) (x : Fin n -> R)
     : rind (unit_cube n) (fun i => x (e i)) = rind (unit_cube n) x.
   Proof.
     destruct (LEM (unit_cube n x) _) as [p | p].
@@ -92,7 +90,8 @@ Section Box.
       exact (transport (fun l => (0 ≤ x l) * (x l ≤ 1)) (eisretr e j) (q (e^-1 j))).
   Qed.
 
-  Theorem integral_unit_cube_partial (k : nat) (i : Fin k.+1) (g h : (Fin k.+1 -> R) -> R)
+  Theorem integral_unit_cube_partial `{lem : ExcludedMiddle} `{ua : Univalence}
+      (k : nat) (i : Fin k.+1) (g h : (Fin k.+1 -> R) -> R)
     `{!IsContinuous h} (hg : forall y, rpartial g y i (h y))
     : integral (lebesgue_vec k.+1) (fun x => rind (unit_cube k.+1) x * h x)
       = integral (lebesgue_vec k)
@@ -126,7 +125,8 @@ Section Stokes.
   Context `{HasTrChoice 0 nat}.
 
   (** A continuous map is integrable on the unit cube, with a factor. *)
-  Lemma integrable_unit_cube_scal (n : nat) (c : R) (f : (Fin n -> R) -> R) `{!IsContinuous f}
+  Lemma integrable_unit_cube_scal `{lem : ExcludedMiddle} `{ua : Univalence}
+      (n : nat) (c : R) (f : (Fin n -> R) -> R) `{!IsContinuous f}
     : IsIntegrable (lebesgue_vec n) (fun x => c * (rind (unit_cube n) x * f x)).
   Proof.
     pose proof (ismeasure_lebesgue_vec n).
@@ -137,7 +137,8 @@ Section Stokes.
   (** Sjamaar's Theorem 5.11 for the identity cube, with [w] on all of
       [R^(k+1)]: [∫ d w = Σᵢ (-1)^i (∫ w ∘ face(i, 1) - ∫ w ∘ face(i, 0))]
       on [e without i]. *)
-  Theorem stokes_unit_cube {k : nat} (w : form k.+1 k) (P : list (Fin k.+1) -> form k.+1 k)
+  Theorem stokes_unit_cube `{lem : ExcludedMiddle} `{ua : Univalence}
+      {k : nat} (w : form k.+1 k) (P : list (Fin k.+1) -> form k.+1 k)
     (hw : IsFormOn (fun _ => Build_HProp Unit) w)
     (hP : IsFormPartialsOn (fun _ => Build_HProp Unit) 1 w P)
     : integral (lebesgue_vec k.+1)
@@ -184,7 +185,8 @@ Section Cases.
   (** For a field [F] on [R^(n+1)] with continuous [∂ᵢ Fᵢ], the integral
       of its divergence over the unit cube is the flux through the
       faces. *)
-  Corollary divergence_unit_cube {n : nat} (F DF : Fin n.+1 -> (Fin n.+1 -> R) -> R)
+  Corollary divergence_unit_cube `{lem : ExcludedMiddle} `{ua : Univalence}
+      {n : nat} (F DF : Fin n.+1 -> (Fin n.+1 -> R) -> R)
     (cF : forall i, IsContinuous (DF i)) (hF : forall i y, rpartial (F i) y i (DF i y))
     : integral (lebesgue_vec n.+1)
         (fun x => rind (unit_cube n.+1) x * sum_fin n.+1 (fun i => DF i x))
@@ -206,7 +208,8 @@ Section Cases.
       [∬ (∂ₓ g - ∂_y f) = ∫ (g(1, y) - g(0, y)) dy - ∫ (f(x, 1) - f(x, 0)) dx].
       Place [0] of [Fin 2] is [inl (inr tt)] ([x]), place [1] is
       [inr tt] ([y]). *)
-  Corollary green_unit_square (f g fy gx : (Fin 2 -> R) -> R)
+  Corollary green_unit_square `{lem : ExcludedMiddle} `{ua : Univalence}
+      (f g fy gx : (Fin 2 -> R) -> R)
     `{!IsContinuous fy} `{!IsContinuous gx}
     (hf : forall z, rpartial f z (inr tt) (fy z)) (hg : forall z, rpartial g z (inl (inr tt)) (gx z))
     : integral (lebesgue_vec 2) (fun z => rind (unit_cube 2) z * (gx z - fy z))
@@ -237,7 +240,5 @@ End Cases.
 (** * 4. Examples *)
 
 (** The origin is a corner of the unit cube. *)
-Example unit_cube_zero `{Funext} : unit_cube 2 (fun _ => 0).
+Example unit_cube_zero `{ua : Univalence} `{Funext} : unit_cube 2 (fun _ => 0).
 Proof. intro i. exact (Rle_refl _, Rlt_le_incl _ _ Rlt_0_1). Qed.
-
-End Classical.

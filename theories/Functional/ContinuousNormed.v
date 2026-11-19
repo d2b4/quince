@@ -26,11 +26,6 @@ From Quince.Functional Require Import Normed.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section Continuity.
 
   Context `{Funext} {K : Type} `{IsRing K} (abs : K -> R) `{!IsAbsValue abs}.
@@ -45,7 +40,7 @@ Section Continuity.
     := forall e : R, 0 < e
        -> merely {r : R & (0 < r) * (forall y, dX x y < r -> nF (f x - f y) < e)}%type.
 
-  Lemma continuous_normed_iff (f : X -> F)
+  Lemma continuous_normed_iff `{lem : ExcludedMiddle} `{ua : Univalence} (f : X -> F)
     : IsContinuous f <-> (forall x, continuous_normed_at f x).
   Proof.
     split.
@@ -56,7 +51,8 @@ Section Continuity.
   Qed.
 
   (** Two moduli give a common one, their minimum. *)
-  Lemma continuous_normed_two (f g : X -> F) (cf : IsContinuous f) (cg : IsContinuous g) (x : X)
+  Lemma continuous_normed_two `{lem : ExcludedMiddle} `{ua : Univalence}
+      (f g : X -> F) (cf : IsContinuous f) (cg : IsContinuous g) (x : X)
     (e : R) (he : 0 < e)
     : merely {r : R & (0 < r)
                * (forall y, dX x y < r -> (nF (f x - f y) < e) * (nF (g x - g y) < e))}%type.
@@ -69,7 +65,8 @@ Section Continuity.
     - exact (Rlt_le_trans _ _ _ hy (Rmin_r r s)).
   Qed.
 
-  Lemma continuous_normed_plus (f g : X -> F) (cf : IsContinuous f) (cg : IsContinuous g)
+  Lemma continuous_normed_plus `{lem : ExcludedMiddle} `{ua : Univalence}
+      (f g : X -> F) (cf : IsContinuous f) (cg : IsContinuous g)
     : IsContinuous (fun x => f x + g x).
   Proof.
     apply (snd (continuous_normed_iff _)). intros x e he.
@@ -81,7 +78,8 @@ Section Continuity.
               (Rlt_rewrite_r (Rhalf_sum e) (Rplus_lt_compat _ _ _ _ a b))).
   Qed.
 
-  Lemma continuous_normed_neg (f : X -> F) (cf : IsContinuous f)
+  Lemma continuous_normed_neg `{lem : ExcludedMiddle} `{ua : Univalence}
+      (f : X -> F) (cf : IsContinuous f)
     : IsContinuous (fun x => - f x).
   Proof.
     apply (snd (continuous_normed_iff _)). intros x e he.
@@ -91,7 +89,8 @@ Section Continuity.
     exact (h y hy).
   Qed.
 
-  Lemma continuous_normed_scalar (c : K) (f : X -> F) (cf : IsContinuous f)
+  Lemma continuous_normed_scalar `{lem : ExcludedMiddle} `{ua : Univalence}
+      (c : K) (f : X -> F) (cf : IsContinuous f)
     : IsContinuous (fun x => scalar c (f x)).
   Proof.
     apply (snd (continuous_normed_iff _)). intros x e he.
@@ -103,7 +102,8 @@ Section Continuity.
     exact (mult_lt_of_lt_div (abs c) e _ hc he (h y hy)).
   Qed.
 
-  Lemma continuous_normed_const (v : F) : IsContinuous (fun _ : X => v).
+  Lemma continuous_normed_const `{lem : ExcludedMiddle} `{ua : Univalence}
+      (v : F) : IsContinuous (fun _ : X => v).
   Proof.
     apply (snd (continuous_normed_iff _)). intros x e he.
     refine (tr (1; (Rlt_0_1, fun y _ => _))).
@@ -111,7 +111,8 @@ Section Continuity.
   Qed.
 
   (** [x ↦ ‖f x‖] is continuous, by the reverse triangle inequality. *)
-  Lemma continuous_norm_comp (f : X -> F) (cf : IsContinuous f)
+  Lemma continuous_norm_comp `{lem : ExcludedMiddle} `{ua : Univalence}
+      (f : X -> F) (cf : IsContinuous f)
     : @IsContinuous X R open_X open_R (fun x => nF (f x)).
   Proof.
     apply (snd (continuous_real_iff dX _)). intros x e he.
@@ -123,10 +124,9 @@ Section Continuity.
 
 End Continuity.
 
-Example continuous_normed_at_at `{Funext} {X : Type} (dX : X -> X -> R) (f : X -> R) (x : X)
+Example continuous_normed_at_at `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{Funext} {X : Type} (dX : X -> X -> R) (f : X -> R) (x : X)
   : continuous_normed_at dX Rabs f x
     = forall e : R, 0 < e
       -> merely {r : R & (0 < r) * (forall y, dX x y < r -> Rabs (f x - f y) < e)}%type
   := idpath.
-
-End Classical.

@@ -37,11 +37,6 @@ From Quince.MDP Require Import BanditSoftmax BanditAscent BanditLists
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The Łojasiewicz inequality for the optimal share *)
 
 Section Lower.
@@ -63,7 +58,7 @@ Section Lower.
   Local Notation share_pos := (BanditShare.share_pos l ne r hr0 hr1 η hη0 hη2 astar ia hopt θ1).
   Local Notation share_lower := (BanditShare.share_lower l ne r hr0 hr1 η hη0 hη2 astar ia hopt θ1).
 
-  Lemma share_le_one (t : nat) : pO t ≤ 1.
+  Lemma share_le_one `{lem : ExcludedMiddle} `{ua : Univalence} (t : nat) : pO t ≤ 1.
   Proof.
     unfold opt_share. rewrite <- (bandit_pi_sum l ne (th t)).
     apply list_sum_map_le. intros a _.
@@ -75,7 +70,7 @@ Section Lower.
 
   (** The Łojasiewicz inequality for the optimal share:
       [(π(A⋆) δ)² ≤ |l| G]; Mei et al.'s (67) has [|A⋆|] for [|l|]. *)
-  Theorem share_lojasiewicz (t : nat)
+  Theorem share_lojasiewicz `{lem : ExcludedMiddle} `{ua : Univalence} (t : nat)
     : (pO t * bandit_gap l r astar (th t)) * (pO t * bandit_gap l r astar (th t)) ≤ K * G t.
   Proof.
     pose proof (fst (bandit_gap_bounds l ne r hr0 hr1 astar ia hopt (th t))) as hd.
@@ -107,7 +102,7 @@ Section Lower.
   (** Mei et al.'s theorem 2 from any start: with [c] the lower bound of
       [share_lower], [δ_T (1 + η (1 - η/2) c² T / |l|) ≤ 1]; the factor
       [|l|] is not in theirs. *)
-  Theorem bandit_rate_any_start
+  Theorem bandit_rate_any_start `{lem : ExcludedMiddle} `{ua : Univalence}
     : merely {c : R & ((0 < c) * (forall T : nat,
         (bandit_gap l r astar (th T) * (1 + ascent_coef η * (c * c) / K * INR T) ≤ 1)%hierarchy))%type}.
   Proof.
@@ -167,5 +162,3 @@ Section Lower.
   Qed.
 
 End Lower.
-
-End Classical.

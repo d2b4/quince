@@ -28,31 +28,31 @@ From Quince.Measure Require Import ExtendedArith SigmaAlgebra SigmaGenerated Bor
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 
 (** * 1. Rays of [[0, ∞]] *)
 
-Global Instance ishprop_ennreal_le (a b : ennreal) : IsHProp (a ≤ b).
+Global Instance ishprop_ennreal_le `{ua : Univalence} (a b : ennreal) : IsHProp (a ≤ b).
 Proof. destruct a as [x | []], b as [y | []]; exact _. Qed.
 
-Definition ray_e (t : nonneg_real) : ennreal -> HProp := fun a => Build_HProp (a ≤ inl t).
+Definition ray_e `{ua : Univalence}
+    (t : nonneg_real) : ennreal -> HProp := fun a => Build_HProp (a ≤ inl t).
 
-Example ray_e_at (t : nonneg_real) (a : ennreal) : ray_e t a = Build_HProp (a ≤ inl t)
+Example ray_e_at `{ua : Univalence}
+    (t : nonneg_real) (a : ennreal) : ray_e t a = Build_HProp (a ≤ inl t)
   := idpath.
 
-Definition is_ray_e (V : ennreal -> HProp) : Type := {t : nonneg_real & V = ray_e t}.
+Definition is_ray_e `{ua : Univalence}
+    (V : ennreal -> HProp) : Type := {t : nonneg_real & V = ray_e t}.
 
-Definition measurable_ennreal : Measurable ennreal := measurable_generated is_ray_e.
+Definition measurable_ennreal `{ua : Univalence}
+    : Measurable ennreal := measurable_generated is_ray_e.
 
-Definition issigmaalgebra_ennreal `{Funext} : @IsSigmaAlgebra ennreal measurable_ennreal
+Definition issigmaalgebra_ennreal `{ua : Univalence}
+    `{Funext} : @IsSigmaAlgebra ennreal measurable_ennreal
   := issigmaalgebra_generated is_ray_e.
 
-Example measurable_ennreal_ray (t : nonneg_real)
+Example measurable_ennreal_ray `{ua : Univalence} (t : nonneg_real)
   : measurable_ennreal (ray_e t) := generated_base is_ray_e _ (t; idpath).
 
 #[local] Existing Instance measurable_ennreal.
@@ -63,20 +63,22 @@ Section Extended.
 
   Context {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}.
 
-  Theorem measurable_ennreal_of_le (f : X -> ennreal)
+  Theorem measurable_ennreal_of_le `{ua : Univalence} (f : X -> ennreal)
     (h : forall t, is_measurable (preimage f (ray_e t))) : IsMeasurableMap f.
   Proof.
     refine (measurable_into_generated f is_ray_e _). intros V [t p].
     rewrite p. exact (h t).
   Qed.
 
-  Lemma measurable_ennreal_le (f : X -> ennreal) `{!IsMeasurableMap f} (t : nonneg_real)
+  Lemma measurable_ennreal_le `{ua : Univalence}
+      (f : X -> ennreal) `{!IsMeasurableMap f} (t : nonneg_real)
     : is_measurable (preimage f (ray_e t)).
   Proof. exact (measurable_preimage _ (measurable_ennreal_ray t)). Qed.
 
   (** * 3. Real functions and suprema *)
 
-  Global Instance measurable_of_real (f : X -> R) `{!IsMeasurableMap f}
+  Global Instance measurable_of_real `{lem : ExcludedMiddle} `{ua : Univalence}
+      (f : X -> R) `{!IsMeasurableMap f}
     : IsMeasurableMap (fun x => of_real (f x)).
   Proof.
     apply measurable_ennreal_of_le. intros t.
@@ -86,7 +88,8 @@ Section Extended.
     - intros x p. exact (fst (of_real_le_iff (f x) t) p).
   Qed.
 
-  Theorem measurable_sup_seq (u : nat -> X -> ennreal) (hu : forall n, IsMeasurableMap (u n))
+  Theorem measurable_sup_seq `{lem : ExcludedMiddle} `{ua : Univalence}
+      (u : nat -> X -> ennreal) (hu : forall n, IsMeasurableMap (u n))
     : IsMeasurableMap (fun x => sup_seq (fun n => u n x)).
   Proof.
     apply measurable_ennreal_of_le. intros t.
@@ -97,5 +100,3 @@ Section Extended.
   Qed.
 
 End Extended.
-
-End Classical.

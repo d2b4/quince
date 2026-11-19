@@ -37,11 +37,6 @@ From Quince.Measure Require Import IntervalLength OuterMeasure ExtendedReal Exte
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Finite values and outer bounds *)
 
 Definition ennreal_finite (a : ennreal) (y : R) (hy : 0 ≤ y) (p : a ≤ fin y hy)
@@ -58,7 +53,8 @@ Section Subadditive.
 
   Context `{Funext}.
 
-  Lemma lebesgue_outer_le_fin (A : R -> HProp) (T : R) (hT : 0 ≤ T)
+  Lemma lebesgue_outer_le_fin `{lem : ExcludedMiddle} `{ua : Univalence}
+      (A : R -> HProp) (T : R) (hT : 0 ≤ T)
     (h : forall eps, 0 < eps -> outer_bound A (T + eps))
     : lebesgue_outer A ≤ fin T hT.
   Proof.
@@ -69,12 +65,14 @@ Section Subadditive.
     - elim (fst (lebesgue_outer_infty A) ea (tr (T + 1; h 1 Rlt_0_1))).
   Qed.
 
-  Lemma term_le_sum_range (a : nat -> ennreal) (k : nat) : a k ≤ sum_range a (S k).
+  Lemma term_le_sum_range `{lem : ExcludedMiddle} `{ua : Univalence}
+      (a : nat -> ennreal) (k : nat) : a k ≤ sum_range a (S k).
   Proof. exact (transport (fun w => _ ≤ w) (ennreal_plus_comm _ _) (ennreal_le_plus_r _ _)). Qed.
 
   (** Partial sums of outer measures below [T] make each outer measure
       a finite [r k], with the partial sums of the [r k] below [T]. *)
-  Lemma outer_terms_finite (U : nat -> R -> HProp) (T : R) (hT : 0 ≤ T)
+  Lemma outer_terms_finite `{lem : ExcludedMiddle} `{ua : Univalence}
+      (U : nat -> R -> HProp) (T : R) (hT : 0 ≤ T)
     (h : forall n, sum_range (fun k => lebesgue_outer (U k)) n ≤ fin T hT)
     : {r : nat -> R & {hr : forall k, 0 ≤ r k &
         prod (forall k, is_outer_measure (U k) (r k)) (forall n, sum_range r n ≤ T)}}.
@@ -104,7 +102,8 @@ Section Subadditive.
     refine (tr ((k + tri (k + j))%nat; _)). rewrite (diag_pair_surjective k j). exact oj.
   Qed.
 
-  Lemma diag_cover_length (I : nat -> nat -> R * R) (le : forall k n, fst (I k n) ≤ snd (I k n))
+  Lemma diag_cover_length `{ua : Univalence}
+      (I : nat -> nat -> R * R) (le : forall k n, fst (I k n) ≤ snd (I k n))
     (b : nat -> R) (row : forall k n, sum_range (interval_length (I k)) n ≤ b k) (N : nat)
     : sum_f_R0 (interval_length (fun m => I (fst (diag_pair m)) (snd (diag_pair m)))) N
       ≤ sum_range b (S N).
@@ -118,7 +117,8 @@ Section Subadditive.
 
   Context `{HasTrChoice 0 nat}.
 
-  Theorem lebesgue_outer_sigma_subadditive (U : nat -> R -> HProp) (t : ennreal)
+  Theorem lebesgue_outer_sigma_subadditive `{lem : ExcludedMiddle} `{ua : Univalence}
+      (U : nat -> R -> HProp) (t : ennreal)
     (h : forall n, sum_range (fun k => lebesgue_outer (U k)) n ≤ t)
     : lebesgue_outer (sup U) ≤ t.
   Proof.
@@ -141,7 +141,8 @@ Section Subadditive.
 
   (** * 3. An outer measure *)
 
-  Global Instance isoutermeasure_lebesgue : IsOuterMeasure lebesgue_outer.
+  Global Instance isoutermeasure_lebesgue `{lem : ExcludedMiddle} `{ua : Univalence}
+      : IsOuterMeasure lebesgue_outer.
   Proof.
     snapply Build_IsOuterMeasure.
     - apply le_zero_eq. refine (transitivity (lebesgue_outer_mono ⊥ _ _) _).
@@ -152,5 +153,3 @@ Section Subadditive.
   Qed.
 
 End Subadditive.
-
-End Classical.

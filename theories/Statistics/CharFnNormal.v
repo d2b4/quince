@@ -27,11 +27,6 @@ From Quince.Statistics Require Import CharacteristicFunction.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 
@@ -44,7 +39,8 @@ Section CharFnNormal.
   (** * 1. The characteristic function *)
 
   (** The standard normal's characteristic function is [e^{-t²/2}]. *)
-  Theorem char_fn_normal (t : R) : char_fn N t = Build_C (exp (- (t * t / 2))) 0.
+  Theorem char_fn_normal `{lem : ExcludedMiddle} `{ua : Univalence}
+      (t : R) : char_fn N t = Build_C (exp (- (t * t / 2))) 0.
   Proof.
     unfold char_fn. refine (path_C _ _ _ _); cbn.
     - exact (normal_expect_cos t).
@@ -54,9 +50,8 @@ Section CharFnNormal.
   (** * 2. Examples *)
 
   (** [E sin (t Z) = 0]. *)
-  Example normal_sin_zero (t : R) : expectation N (fun x => sin (t * x)) = 0
+  Example normal_sin_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+      (t : R) : expectation N (fun x => sin (t * x)) = 0
     := ap Im (char_fn_normal t).
 
 End CharFnNormal.
-
-End Classical.

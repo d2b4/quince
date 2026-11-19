@@ -36,17 +36,12 @@ From Quince.Topology Require Import Space FilterConstructions FilterLimit Metric
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Reciprocals of successors *)
 
-Lemma Rinv_INR_S_pos (n : nat) : 0 < / INR (S n).
+Lemma Rinv_INR_S_pos `{lem : ExcludedMiddle} `{ua : Univalence} (n : nat) : 0 < / INR (S n).
 Proof. exact (Rinv_pos _ (INR_S_pos n)). Qed.
 
-Lemma Rinv_INR_S_le_1 (n : nat) : / INR (S n) ≤ 1.
+Lemma Rinv_INR_S_le_1 `{lem : ExcludedMiddle} `{ua : Univalence} (n : nat) : / INR (S n) ≤ 1.
 Proof.
   pose proof (INR_le 0 n (leq_zero_l n)) as h. change (0 ≤ INR n) in h.
   refine (Rle_rewrite_r (_ : / 1 = 1) (Rinv_le_contravar 1 (INR (S n)) Rlt_0_1 _)).
@@ -54,7 +49,8 @@ Proof.
   - change (1 ≤ 1 + INR n). linarith.
 Qed.
 
-Lemma Rinv_INR_S_le (m n : nat) (p : (m <= n)%nat) : / INR (S n) ≤ / INR (S m).
+Lemma Rinv_INR_S_le `{lem : ExcludedMiddle} `{ua : Univalence}
+    (m n : nat) (p : (m <= n)%nat) : / INR (S n) ≤ / INR (S m).
 Proof. exact (Rinv_le_contravar _ _ (INR_S_pos m) (INR_le (S m) (S n) (leq_succ p))). Qed.
 
 Section Closed.
@@ -65,7 +61,8 @@ Section Closed.
 
   (** * 2. Closed subsets contain their limits *)
 
-  Lemma closed_lim (K : X -> HProp) (kK : closed K) (u : nat -> X) (hu : forall n, K (u n))
+  Lemma closed_lim `{lem : ExcludedMiddle}
+      (K : X -> HProp) (kK : closed K) (u : nat -> X) (hu : forall n, K (u n))
     (y : X) (l : is_lim u eventually y)
     : K y.
   Proof.
@@ -77,7 +74,8 @@ Section Closed.
 
   (** Conversely, under countable choice, a set holding the limits of its sequences is
       closed: a point outside it with points of it in every ball [1/(n + 1)] is a limit. *)
-  Lemma closed_of_lim `{HasTrChoice 0 nat} (K : X -> HProp)
+  Lemma closed_of_lim `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{HasTrChoice 0 nat} (K : X -> HProp)
     (h : forall (u : nat -> X) (y : X), (forall n, K (u n)) -> is_lim u eventually y -> K y)
     : closed K.
   Proof.
@@ -105,7 +103,8 @@ Section Closed.
   (** Were [x] farther than [b] from [a], a point [u n] within half the excess of [x],
       and within [b] and that half of [a], would be nearer to [x] than the triangle
       inequality allows. *)
-  Lemma dist_le_of_lim_lt (u : nat -> X) (x a : X) (l : is_lim u eventually x) (b : R)
+  Lemma dist_le_of_lim_lt `{lem : ExcludedMiddle} `{ua : Univalence}
+      (u : nat -> X) (x a : X) (l : is_lim u eventually x) (b : R)
     (h : forall e, 0 < e -> merely {N : nat & forall n, (N <= n)%nat -> d a (u n) < b + e})
     : d a x ≤ b.
   Proof.
@@ -120,7 +119,7 @@ Section Closed.
     apply Empty_rec. refine (Rlt_irrefl (d a x) _). linarith.
   Qed.
 
-  Lemma lim_dist_le (x : X) (rho : R) (u : nat -> X)
+  Lemma lim_dist_le `{lem : ExcludedMiddle} `{ua : Univalence} (x : X) (rho : R) (u : nat -> X)
     (du : forall n, d x (u n) < rho + / INR (S n)) (y : X) (l : is_lim u eventually y)
     : d x y ≤ rho.
   Proof.
@@ -131,7 +130,8 @@ Section Closed.
   Qed.
 
   (** A bound on the distances to a sequence passes to its limit. *)
-  Lemma dist_le_of_lim (u : nat -> X) (x a : X) (l : is_lim u eventually x) (N : nat) (b : R)
+  Lemma dist_le_of_lim `{lem : ExcludedMiddle} `{ua : Univalence}
+      (u : nat -> X) (x a : X) (l : is_lim u eventually x) (N : nat) (b : R)
     (h : forall n, (N <= n)%nat -> d a (u n) ≤ b)
     : d a x ≤ b.
   Proof.
@@ -140,5 +140,3 @@ Section Closed.
   Qed.
 
 End Closed.
-
-End Classical.

@@ -106,7 +106,7 @@ Section Moment.
 
   Lemma qmoment_measurable (k : nat) (sa : {s : X & A s}) : @IsMeasurableMap Ω R (F k) _ (qmoment k sa).
   Proof.
-    exact (@measurable_pmf_expect _ _ X Ω (F k) (filtration_sigma k) (t sa.1 sa.2)
+    exact (@measurable_pmf_expect X Ω (F k) (filtration_sigma k) _ _ (t sa.1 sa.2)
              (fun x z => dev k sa x z * dev k sa x z) (dev_measurable k sa)).
   Qed.
 

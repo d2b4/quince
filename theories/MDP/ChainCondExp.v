@@ -61,7 +61,7 @@ Section CondExp.
 
   Lemma chain_measurable (j : nat) (f : X -> R) : @IsMeasurableMap Ω R (F j) _ (fun z => f (s j z)).
   Proof.
-    exact (@measurable_select _ _ Ω (F j) (filtration_sigma j) X _ (s j) (hs j) (fun x _ => f x)
+    exact (@measurable_select Ω (F j) (filtration_sigma j) _ _ X _ (s j) (hs j) (fun x _ => f x)
              (fun x => @measurable_real_const _ _ Ω (F j) (filtration_sigma j) (f x))).
   Qed.
 

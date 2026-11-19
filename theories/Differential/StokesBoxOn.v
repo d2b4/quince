@@ -40,11 +40,6 @@ From Quince.Differential Require Import Forms FormPartials FormSums ExtDeriv Ext
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance open_R.
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
@@ -52,22 +47,26 @@ Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. The clamp onto the unit cube *)
 
-Definition cube_clamp (n : nat) (x : fvec (R := R) n) : fvec (R := R) n
+Definition cube_clamp `{lem : ExcludedMiddle} `{ua : Univalence}
+    (n : nat) (x : fvec (R := R) n) : fvec (R := R) n
   := fun i => clamp 0 1 (x i).
 
 Section Clamp.
 
   Context `{Funext}.
 
-  Lemma cube_clamp_in (n : nat) (x : fvec (R := R) n) : unit_cube n (cube_clamp n x).
+  Lemma cube_clamp_in `{lem : ExcludedMiddle} `{ua : Univalence}
+      (n : nat) (x : fvec (R := R) n) : unit_cube n (cube_clamp n x).
   Proof. intro i. exact (clamp_lo _ _ _, clamp_hi _ _ _ (Rlt_le_incl _ _ Rlt_0_1)). Qed.
 
-  Lemma cube_clamp_id (n : nat) (x : fvec (R := R) n) (p : unit_cube n x)
+  Lemma cube_clamp_id `{lem : ExcludedMiddle} `{ua : Univalence}
+      (n : nat) (x : fvec (R := R) n) (p : unit_cube n x)
     : cube_clamp n x = x.
   Proof. apply path_forall. intro i. exact (clamp_id _ _ _ (fst (p i)) (snd (p i))). Qed.
 
   (** The clamp moves points no farther apart. *)
-  Lemma continuous_at_vec_cube_clamp (n : nat) (x : fvec (R := R) n)
+  Lemma continuous_at_vec_cube_clamp `{lem : ExcludedMiddle} `{ua : Univalence}
+      (n : nat) (x : fvec (R := R) n)
     : continuous_at_vec (cube_clamp n) x.
   Proof.
     intros eps pe. apply tr. exists eps. split; [exact pe |]. intros h hh.
@@ -81,7 +80,8 @@ Section Clamp.
 
   (** A map continuous at each point of the cube, composed with the
       clamp, is continuous. *)
-  Lemma iscontinuous_clamp {n : nat} (f : (Fin n -> R) -> R)
+  Lemma iscontinuous_clamp `{lem : ExcludedMiddle} `{ua : Univalence}
+      {n : nat} (f : (Fin n -> R) -> R)
     (hf : forall y, unit_cube n y -> continuous_at_vec (fun z (_ : Fin 1) => f z) y)
     : IsContinuous (fun x => f (cube_clamp n x)).
   Proof.
@@ -92,7 +92,8 @@ Section Clamp.
 
   (** A point of the cube with a coordinate in [[0, 1]] inserted is a
       point of the cube. *)
-  Lemma unit_cube_vec_insert (k : nat) (i : Fin k.+1) (s : R) (t : fvec (R := R) k)
+  Lemma unit_cube_vec_insert `{ua : Univalence}
+      (k : nat) (i : Fin k.+1) (s : R) (t : fvec (R := R) k)
     (ct : unit_cube k t) (s0 : 0 ≤ s) (s1 : s ≤ 1)
     : unit_cube k.+1 (vec_insert k i s t).
   Proof.
@@ -104,7 +105,8 @@ Section Clamp.
 
 
   (** Under the indicator of the cube, [f] and [f ∘ cube_clamp] agree. *)
-  Lemma rind_unit_cube_clamp {n : nat} (f : (Fin n -> R) -> R) (x : fvec (R := R) n)
+  Lemma rind_unit_cube_clamp `{lem : ExcludedMiddle} `{ua : Univalence}
+      {n : nat} (f : (Fin n -> R) -> R) (x : fvec (R := R) n)
     : rind (unit_cube n) x * f (cube_clamp n x) = rind (unit_cube n) x * f x.
   Proof.
     destruct (LEM (unit_cube n x) _) as [p | p].
@@ -122,7 +124,8 @@ Section Box.
 
   (** StokesBox's [integral_unit_cube_partial] with [∂ᵢ g = h] only on
       the cube. *)
-  Theorem integral_unit_cube_partial_on (k : nat) (i : Fin k.+1) (g h : (Fin k.+1 -> R) -> R)
+  Theorem integral_unit_cube_partial_on `{lem : ExcludedMiddle} `{ua : Univalence}
+      (k : nat) (i : Fin k.+1) (g h : (Fin k.+1 -> R) -> R)
     `{!IsContinuous h} (hg : forall y, unit_cube k.+1 y -> rpartial g y i (h y))
     : integral (lebesgue_vec k.+1) (fun x => rind (unit_cube k.+1) x * h x)
       = integral (lebesgue_vec k)
@@ -159,7 +162,8 @@ Section Stokes.
 
   (** StokesBox's [stokes_unit_cube] for [w] of class [C¹] on an open
       [W] containing the cube. *)
-  Theorem stokes_unit_cube_on {k : nat} (W : fvec (R := R) k.+1 -> HProp) (oW : IsOpenVec W)
+  Theorem stokes_unit_cube_on `{lem : ExcludedMiddle} `{ua : Univalence}
+      {k : nat} (W : fvec (R := R) k.+1 -> HProp) (oW : IsOpenVec W)
     (hW : forall y, unit_cube k.+1 y -> W y)
     (w : form k.+1 k) (P : list (Fin k.+1) -> form k.+1 k)
     (hw : IsFormOn W w) (hP : IsFormPartialsOn W 1 w P)
@@ -209,7 +213,7 @@ End Stokes.
 (** * 4. Examples *)
 
 (** The clamp sends [2] to [1] and [-1] to [0]. *)
-Example cube_clamp_one `{Funext}
+Example cube_clamp_one `{lem : ExcludedMiddle} `{ua : Univalence} `{Funext}
   : cube_clamp 2 (fun i => match i with inr _ => 1 + 1 | inl _ => - 1 end)
     = fun i => match i with inr _ => 1 | inl _ => 0 end.
 Proof.
@@ -220,5 +224,3 @@ Proof.
     apply Rlt_le_incl. refine (transport (fun r => r < 1 + 1) (Rplus_0_l 1) _).
     apply Rplus_lt_compat_r, Rlt_0_1.
 Qed.
-
-End Classical.

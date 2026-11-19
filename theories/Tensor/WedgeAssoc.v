@@ -39,29 +39,28 @@ From Quince.Tensor Require Import Wedge BlockSign PermExtend.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** [cring_paths] compares its atoms syntactically, and the factors here
     differ in hidden [Fin] indices ([nat_add l k] against [l + k]); the
     regroupings are stated once and applied up to conversion. *)
-Lemma mult_regroup_r (S T A B C : R) : S * ((T * (A * B)) * C) = S * T * (A * (B * C)).
+Lemma mult_regroup_r `{ua : Univalence}
+    (S T A B C : R) : S * ((T * (A * B)) * C) = S * T * (A * (B * C)).
 Proof. cring_paths. Qed.
 
 (** The constants of the two bracketings agree. *)
-Lemma fact_regroup (x y z w X : R) (hx : x <> 0) (hy : y <> 0) (hz : z <> 0) (hw : w <> 0)
+Lemma fact_regroup `{lem : ExcludedMiddle} `{ua : Univalence}
+    (x y z w X : R) (hx : x <> 0) (hy : y <> 0) (hz : z <> 0) (hw : w <> 0)
   : / (w * z) * (/ (x * y) * (w * X)) = / (x * y * z) * X.
 Proof.
   cfield_paths. repeat split; intro e;
     first [destruct (hx e) | destruct (hy e) | destruct (hz e) | destruct (hw e)].
 Qed.
 
-Lemma mult_regroup_l (S T A B C : R) : S * (A * (T * (B * C))) = S * T * (A * (B * C)).
+Lemma mult_regroup_l `{ua : Univalence}
+    (S T A B C : R) : S * (A * (T * (B * C))) = S * T * (A * (B * C)).
 Proof. cring_paths. Qed.
 
-Lemma fact_regroup_l (x y z w X : R) (hx : x <> 0) (hy : y <> 0) (hz : z <> 0) (hw : w <> 0)
+Lemma fact_regroup_l `{lem : ExcludedMiddle} `{ua : Univalence}
+    (x y z w X : R) (hx : x <> 0) (hy : y <> 0) (hz : z <> 0) (hw : w <> 0)
   : / (z * w) * (/ (x * y) * (w * X)) = / (z * x * y) * X.
 Proof.
   cfield_paths. repeat split; intro e;
@@ -83,7 +82,8 @@ Section Right.
           * (b (fun j => v (u (equiv_fin_add m (l + k) (inr (equiv_fin_add l k (inl j))))))
              * c (fun h => v (u (equiv_fin_add m (l + k) (inl h)))))).
 
-  Lemma wedge_alt_assoc_r_term (v : Fin (m + (l + k))%nat -> V)
+  Lemma wedge_alt_assoc_r_term `{lem : ExcludedMiddle} `{ua : Univalence}
+      (v : Fin (m + (l + k))%nat -> V)
     (s : perm (Fin (m + (l + k))%nat))
     : sign_ring s * (wedge_alt a b (fun i => v (s (equiv_fin_add m (l + k) (inr i))))
                      * c (fun h => v (s (equiv_fin_add m (l + k) (inl h)))))
@@ -111,7 +111,8 @@ Section Right.
     rewrite pa, pb, pc. unfold C, E, F. exact (mult_regroup_r _ _ _ _ _).
   Qed.
 
-  Lemma wedge_alt_assoc_r (v : Fin (m + (l + k))%nat -> V)
+  Lemma wedge_alt_assoc_r `{lem : ExcludedMiddle} `{ua : Univalence}
+      (v : Fin (m + (l + k))%nat -> V)
     : wedge_alt (wedge_alt a b) c v
       = / (Rfact k * Rfact l * Rfact m) * fsum (assoc_term_r v).
   Proof.
@@ -144,7 +145,8 @@ Section Left.
           * (b (fun j => w (u (equiv_fin_add (m + l) k (inl (equiv_fin_add m l (inr j))))))
              * c (fun h => w (u (equiv_fin_add (m + l) k (inl (equiv_fin_add m l (inl h)))))))).
 
-  Lemma wedge_alt_assoc_l_term (w : Fin ((m + l) + k)%nat -> V)
+  Lemma wedge_alt_assoc_l_term `{lem : ExcludedMiddle} `{ua : Univalence}
+      (w : Fin ((m + l) + k)%nat -> V)
     (s : perm (Fin ((m + l) + k)%nat))
     : sign_ring s * (a (fun i => w (s (equiv_fin_add (m + l) k (inr i))))
                      * wedge_alt b c (fun j => w (s (equiv_fin_add (m + l) k (inl j)))))
@@ -173,7 +175,8 @@ Section Left.
     rewrite pa, pb, pc. unfold A. exact (mult_regroup_l _ _ _ _ _).
   Qed.
 
-  Lemma wedge_alt_assoc_l (w : Fin ((m + l) + k)%nat -> V)
+  Lemma wedge_alt_assoc_l `{lem : ExcludedMiddle} `{ua : Univalence}
+      (w : Fin ((m + l) + k)%nat -> V)
     : wedge_alt a (wedge_alt b c) w
       = / (Rfact k * Rfact l * Rfact m) * fsum (assoc_term_l w).
   Proof.
@@ -236,7 +239,8 @@ Section Assoc.
 
   (** Associativity: the family [v] of [m + (l + k)] vectors read in
       [Fin ((m + l) + k)] by the order-preserving comparison. *)
-  Theorem wedge_alt_assoc (a : (Fin k -> V) -> R) (b : (Fin l -> V) -> R)
+  Theorem wedge_alt_assoc `{lem : ExcludedMiddle} `{ua : Univalence}
+      (a : (Fin k -> V) -> R) (b : (Fin l -> V) -> R)
     (c : (Fin m -> V) -> R) (v : Fin (m + (l + k))%nat -> V)
     : wedge_alt a (wedge_alt b c) (fun i => v (transport Fin (nat_add_assoc m l k)^ i))
       = wedge_alt (wedge_alt a b) c v.
@@ -270,11 +274,10 @@ Section Examples.
       = 1 * (x * (y * z)) := idpath.
 
   (** Three maps on single vectors. *)
-  Example wedge_alt_assoc_1 (a b c : (Fin 1 -> V) -> R) (v : Fin 3 -> V)
+  Example wedge_alt_assoc_1 `{lem : ExcludedMiddle} `{ua : Univalence}
+      (a b c : (Fin 1 -> V) -> R) (v : Fin 3 -> V)
     : wedge_alt a (wedge_alt b c) (fun i => v (transport Fin (nat_add_assoc 1 1 1)^ i))
       = wedge_alt (wedge_alt a b) c v
     := wedge_alt_assoc a b c v.
 
 End Examples.
-
-End Classical.

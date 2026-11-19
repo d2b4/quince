@@ -32,11 +32,6 @@ From Quince.Measure Require Import ExtendedReal SigmaAlgebra MeasurableMap Borel
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 
@@ -46,7 +41,8 @@ Section Continuous.
 
   Context `{HasTrChoice 0 nat}.
 
-  Lemma translate_small_continuous (p : R) (hp : 0 < p) (g : R -> R) `{!IsMeasurableMap g}
+  Lemma translate_small_continuous `{lem : ExcludedMiddle} `{ua : Univalence}
+      (p : R) (hp : 0 < p) (g : R -> R) `{!IsMeasurableMap g}
     (cg : forall x, continuity_pt g x) (M : R) (hM : forall x, M ≤ Rabs x -> g x = 0)
     (eps : R) (he : 0 < eps)
     : merely {d : R & (0 < d) * forall h, Rabs h < d
@@ -123,7 +119,8 @@ Section Translate.
   Context `{HasTrChoice 0 nat}.
 
   (** [‖f - f_h‖ₚ → 0] as [h → 0], for [1 ≤ p]. *)
-  Theorem lp_translate_small (p : R) (hp : 1 ≤ p) (f : R -> R) `{!IsLp lebesgue p f}
+  Theorem lp_translate_small `{lem : ExcludedMiddle} `{ua : Univalence}
+      (p : R) (hp : 1 ≤ p) (f : R -> R) `{!IsLp lebesgue p f}
     (eps : R) (he : 0 < eps)
     : merely {d : R & (0 < d) * forall h, Rabs h < d
         -> lp_norm lebesgue p (fun x => f x - f (x - h)) < eps}%type.
@@ -158,7 +155,8 @@ Section Translate.
 
   (** Axler's Exercise 7A.23(a): for [1 ≤ p], [t ↦ ‖f - f_t‖ₚ] is
       bounded and uniformly continuous on [R]. *)
-  Theorem lp_translate_uniform (p : R) (hp : 1 ≤ p) (f : R -> R) `{!IsLp lebesgue p f}
+  Theorem lp_translate_uniform `{lem : ExcludedMiddle} `{ua : Univalence}
+      (p : R) (hp : 1 ≤ p) (f : R -> R) `{!IsLp lebesgue p f}
     : (forall t, lp_norm lebesgue p (fun x => f x - f (x - t)) ≤ (1 + 1) * lp_norm lebesgue p f)
       * (forall eps, 0 < eps -> merely {d : R & (0 < d) * forall s t, Rabs (s - t) < d
            -> Rabs (lp_norm lebesgue p (fun x => f x - f (x - s))
@@ -190,5 +188,3 @@ Section Translate.
   Qed.
 
 End Translate.
-
-End Classical.

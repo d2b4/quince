@@ -37,11 +37,6 @@ From Quince.Differential Require Import Forms Pullback ClosedForms DeRham DeRham
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section Star.
 
   Context `{Funext} {n : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
@@ -53,7 +48,8 @@ Section Star.
   (** * 1. Closed forms are exact *)
 
   (** [φ₁* w - φ₀* w] is exact, in every degree. *)
-  Lemma star_ends_exact {k : nat} (w : form n k) (hw : IsSmoothFormOn U w) (cw : IsClosedOn U w)
+  Lemma star_ends_exact `{lem : ExcludedMiddle} `{ua : Univalence}
+      {k : nat} (w : form n k) (hw : IsSmoothFormOn U w) (cw : IsClosedOn U w)
     : IsExactOn U (form_sub
         (pullback (fun x => h (cyl_point x 1)) (fun _ => identity_matrix n) w)
         (pullback (fun x => h (cyl_point x 0)) (fun _ _ _ => 0) w)).
@@ -65,7 +61,8 @@ Section Star.
              (fun y _ l j => star_jacobian_zero x0 y l j)).
   Qed.
 
-  Lemma star_pullback_one {k : nat} (w : form n k) (y : fvec (R := R) n)
+  Lemma star_pullback_one `{lem : ExcludedMiddle} `{ua : Univalence}
+      {k : nat} (w : form n k) (y : fvec (R := R) n)
     (v : Fin k -> fvec (R := R) n)
     : pullback (fun x => h (cyl_point x 1)) (fun _ => identity_matrix n) w y v = w y v.
   Proof.
@@ -76,7 +73,8 @@ Section Star.
   Qed.
 
   (** The pullback through the constant map vanishes in degree at least [1]. *)
-  Lemma star_pullback_zero {k : nat} (w : form n k.+1) (hw : IsFormOn U w) (y : fvec (R := R) n)
+  Lemma star_pullback_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+      {k : nat} (w : form n k.+1) (hw : IsFormOn U w) (y : fvec (R := R) n)
     (v : Fin k.+1 -> fvec (R := R) n)
     : pullback (fun x => h (cyl_point x 0)) (fun _ _ _ => 0) w y v = 0.
   Proof.
@@ -88,7 +86,8 @@ Section Star.
   Qed.
 
   (** Sjamaar, Theorem 10.17. *)
-  Theorem star_exact {k : nat} (w : form n k.+1) (hw : IsSmoothFormOn U w) (cw : IsClosedOn U w)
+  Theorem star_exact `{lem : ExcludedMiddle} `{ua : Univalence}
+      {k : nat} (w : form n k.+1) (hw : IsSmoothFormOn U w) (cw : IsClosedOn U w)
     : IsExactOn U w.
   Proof.
     refine (isexacton_ext U _ _ (fun y v _ => _) (star_ends_exact w hw cw)).
@@ -96,7 +95,8 @@ Section Star.
   Qed.
 
   (** A closed [0]-form is constant on [U]. *)
-  Theorem star_closed_const (w : form n 0) (hw : IsSmoothFormOn U w) (cw : IsClosedOn U w)
+  Theorem star_closed_const `{lem : ExcludedMiddle} `{ua : Univalence}
+      (w : form n 0) (hw : IsSmoothFormOn U w) (cw : IsClosedOn U w)
     (x : fvec (R := R) n) (ux : U x) (v : Fin 0 -> fvec (R := R) n)
     : w x v = w x0 v.
   Proof.
@@ -117,17 +117,19 @@ Section Star.
 
   (** * 2. The cohomology *)
 
-  Theorem derham_star_zero (k : nat) (c : derham U k.+1) : c = derham_zero U oU k.+1.
+  Theorem derham_star_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+      (k : nat) (c : derham U k.+1) : c = derham_zero U oU k.+1.
   Proof.
     revert c. refine (Quotient_ind_hprop _ _ _). intro a.
     exact (derham_exact U oU a (star_exact a.1 (fst a.2) (snd a.2))).
   Qed.
 
-  Global Instance contr_derham_star (k : nat) : Contr (derham U k.+1)
+  Global Instance contr_derham_star `{lem : ExcludedMiddle} `{ua : Univalence}
+      (k : nat) : Contr (derham U k.+1)
     := Build_Contr _ (derham_zero U oU k.+1) (fun c => (derham_star_zero k c)^).
 
   (** The value of a closed [0]-form at [x₀]. *)
-  Definition derham_star_value : derham U 0 -> R.
+  Definition derham_star_value `{lem : ExcludedMiddle} `{ua : Univalence} : derham U 0 -> R.
   Proof.
     refine (Quotient_rec (cohomologous U 0) R (fun a => a.1 x0 (fun i : Fin 0 => Empty_rec i)) _).
     intros a b h.
@@ -139,12 +141,12 @@ Section Star.
       cring_paths.
   Defined. (* computes: the Example derham_star_value_const *)
 
-  Example derham_star_value_const (c : R)
+  Example derham_star_value_const `{lem : ExcludedMiddle} `{ua : Univalence} (c : R)
     : derham_star_value (class_of _ (closed_const U oU c)) = c
     := idpath.
 
   (** Sjamaar, Theorem 10.25, in degree [0]. *)
-  Theorem derham_star_degree_zero : derham U 0 <~> R.
+  Theorem derham_star_degree_zero `{lem : ExcludedMiddle} `{ua : Univalence} : derham U 0 <~> R.
   Proof.
     refine (equiv_adjointify derham_star_value (fun c => class_of _ (closed_const U oU c))
               (fun c => idpath) _).
@@ -160,8 +162,7 @@ Section Star.
 End Star.
 
 (** The whole of [Rⁿ], star-shaped about any point, has no cohomology above degree [0]. *)
-Example contr_derham_full `{Funext} {n : nat} (x0 : fvec (R := R) n) (k : nat)
+Example contr_derham_full `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{Funext} {n : nat} (x0 : fvec (R := R) n) (k : nat)
   : Contr (derham (fun _ : fvec (R := R) n => Build_HProp Unit) k.+1)
   := contr_derham_star _ isopenvec_full x0 (isstarshaped_full x0) k.
-
-End Classical.

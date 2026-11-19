@@ -209,8 +209,8 @@ Section CondExpPosExists.
         linarith. }
     pose (h := run_max g). pose proof (measurable_run_max g mg) as mh.
     pose (gs := fun x => sup_seq (fun n => of_real (h n x))).
-    pose proof (@measurable_sup_seq _ _ X G sG (fun n x => of_real (h n x))
-                  (fun n => @measurable_of_real _ _ X G sG (h n) (mh n))) as mgs.
+    pose proof (@measurable_sup_seq X G sG _ _ (fun n x => of_real (h n x))
+                  (fun n => @measurable_of_real X G sG _ _ (h n) (mh n))) as mgs.
     refine (tr (gs; (mgs, fun A gA => _))). pose proof (sub A gA) as mA.
     assert (amb : forall n, IsMeasurableMap (h n)) by (intros n V mV; exact (sub _ (mh n V mV))).
     assert (mhA : forall n, IsMeasurableMap (fun x => of_real (h n x) * indicator A x))

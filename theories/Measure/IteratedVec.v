@@ -36,11 +36,6 @@ From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ProductSigma
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 #[local] Existing Instance measurable_ennreal.
@@ -51,13 +46,14 @@ Section IteratedVec.
 
   Context `{HasTrChoice 0 nat}.
 
-  Local Instance ismeasure_prod_vec (n : nat)
+  Local Instance ismeasure_prod_vec `{lem : ExcludedMiddle} `{ua : Univalence} (n : nat)
     : IsMeasure (prod_measure (lebesgue_vec n) lebesgue)
     := ismeasure_prod_measure_sf (lebesgue_vec n) lebesgue exhaustion_lebesgue.
 
   (** * 1. Non-negative maps *)
 
-  Theorem lintegral_lebesgue_vec_S (n : nat) (f : (Fin n.+1 -> R) -> ennreal)
+  Theorem lintegral_lebesgue_vec_S `{lem : ExcludedMiddle} `{ua : Univalence}
+      (n : nat) (f : (Fin n.+1 -> R) -> ennreal)
     `{!IsMeasurableMap f}
     : lintegral (lebesgue_vec n.+1) f
       = lintegral (lebesgue_vec n) (fun y => lintegral lebesgue (fun t => f (vec_snoc (y, t)))).
@@ -71,7 +67,8 @@ Section IteratedVec.
 
   (** * 2. Integrable maps *)
 
-  Theorem integral_lebesgue_vec_S (n : nat) (f : (Fin n.+1 -> R) -> R)
+  Theorem integral_lebesgue_vec_S `{lem : ExcludedMiddle} `{ua : Univalence}
+      (n : nat) (f : (Fin n.+1 -> R) -> R)
     `{!IsIntegrable (lebesgue_vec n.+1) f}
     : integral (lebesgue_vec n.+1) f
       = integral (lebesgue_vec n) (fun y => integral lebesgue (fun t => f (vec_snoc (y, t)))).
@@ -88,7 +85,7 @@ End IteratedVec.
 
 (** * 3. Examples *)
 
-Example lebesgue_vec_unit_square `{HasTrChoice 0 nat}
+Example lebesgue_vec_unit_square `{lem : ExcludedMiddle} `{ua : Univalence} `{HasTrChoice 0 nat}
   : lebesgue_vec 2 (vec_box (fun _ => 0) (fun _ => 1)) = 1.
 Proof.
   rewrite (lebesgue_vec_box 2 _ _ (fun _ => Rlt_le_incl _ _ Rlt_0_1)).
@@ -96,5 +93,3 @@ Proof.
   - change ((1 * (1 - 0)) * (1 - 0) = (1 : R)). cring_paths.
   - rewrite (of_real_fin _ (Rlt_le_incl _ _ Rlt_0_1)). apply path_fin. reflexivity.
 Qed.
-
-End Classical.

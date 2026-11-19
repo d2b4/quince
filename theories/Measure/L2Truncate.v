@@ -28,11 +28,6 @@ From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 
@@ -42,30 +37,35 @@ Section L2Truncate.
 
   (** * 1. The cut *)
 
-  Definition cut_set (n : nat) : R -> HProp := closed_interval (- INR n) (INR n).
+  Definition cut_set `{ua : Univalence} (n : nat) : R -> HProp := closed_interval (- INR n) (INR n).
 
-  Definition cutoff (h : R -> R) (n : nat) (x : R) : R := h x * rind (cut_set n) x.
+  Definition cutoff `{lem : ExcludedMiddle} `{ua : Univalence}
+      (h : R -> R) (n : nat) (x : R) : R := h x * rind (cut_set n) x.
 
-  Local Lemma cut_bound (n : nat) : - INR n ≤ INR n.
+  Local Lemma cut_bound `{lem : ExcludedMiddle} `{ua : Univalence} (n : nat) : - INR n ≤ INR n.
   Proof. pose proof (INR_nonneg n) as p. linarith. Qed.
 
-  Local Lemma measurable_cut_set (n : nat) : is_measurable (cut_set n).
+  Local Lemma measurable_cut_set `{lem : ExcludedMiddle} `{ua : Univalence}
+      (n : nat) : is_measurable (cut_set n).
   Proof. exact (borel_closed_interval _ _). Qed.
 
-  Local Lemma cut_set_finite (n : nat) : lebesgue (cut_set n) <> infty.
+  Local Lemma cut_set_finite `{lem : ExcludedMiddle} `{ua : Univalence}
+      (n : nat) : lebesgue (cut_set n) <> infty.
   Proof.
     unfold cut_set. rewrite (lebesgue_closed_interval _ _ (cut_bound n)).
     exact (of_real_ne_infty _).
   Qed.
 
-  Local Lemma measurable_cutoff (h : R -> R) `{!IsMeasurableMap h} (n : nat)
+  Local Lemma measurable_cutoff `{lem : ExcludedMiddle} `{ua : Univalence}
+      (h : R -> R) `{!IsMeasurableMap h} (n : nat)
     : IsMeasurableMap (cutoff h n).
   Proof.
     pose proof (measurable_rind (cut_set n) (measurable_cut_set n)) as m.
     exact (measurable_real_mult h _).
   Qed.
 
-  Local Lemma cutoff_square_abs (h : R -> R) (n : nat) (x : R)
+  Local Lemma cutoff_square_abs `{lem : ExcludedMiddle} `{ua : Univalence}
+      (h : R -> R) (n : nat) (x : R)
     : Rabs (cutoff h n x * cutoff h n x) ≤ h x * h x.
   Proof.
     pose proof (rind_nonneg (cut_set n) x) as r0.
@@ -80,7 +80,8 @@ Section L2Truncate.
     rewrite q in l. exact l.
   Qed.
 
-  Global Instance islp_cutoff (h : R -> R) `{!IsLp lebesgue 2 h} (n : nat)
+  Global Instance islp_cutoff `{lem : ExcludedMiddle} `{ua : Univalence}
+      (h : R -> R) `{!IsLp lebesgue 2 h} (n : nat)
     : IsLp lebesgue 2 (cutoff h n).
   Proof.
     pose proof (lp_measurable lebesgue (p := 2) (f := h)) as mh.
@@ -93,7 +94,8 @@ Section L2Truncate.
     exact (cutoff_square_abs h n x).
   Qed.
 
-  Global Instance integrable_cutoff (h : R -> R) `{!IsLp lebesgue 2 h} (n : nat)
+  Global Instance integrable_cutoff `{lem : ExcludedMiddle} `{ua : Univalence}
+      (h : R -> R) `{!IsLp lebesgue 2 h} (n : nat)
     : IsIntegrable lebesgue (cutoff h n).
   Proof.
     pose proof (islp_rind lebesgue (cut_set n) (measurable_cut_set n) (cut_set_finite n)) as c.
@@ -102,7 +104,7 @@ Section L2Truncate.
 
   (** * 2. Its limit *)
 
-  Local Lemma cutoff_eventually (h : R -> R) (x : R)
+  Local Lemma cutoff_eventually `{lem : ExcludedMiddle} `{ua : Univalence} (h : R -> R) (x : R)
     : Un_cv (fun n => (h x - cutoff h n x) * (h x - cutoff h n x)) 0.
   Proof.
     intros eps pe.
@@ -116,7 +118,7 @@ Section L2Truncate.
     rewrite e, Rdist_eq. exact pe.
   Qed.
 
-  Theorem cutoff_l2_cv (h : R -> R) `{!IsLp lebesgue 2 h}
+  Theorem cutoff_l2_cv `{lem : ExcludedMiddle} `{ua : Univalence} (h : R -> R) `{!IsLp lebesgue 2 h}
     : Un_cv (fun n => integral lebesgue
                (fun x => (h x - cutoff h n x) * (h x - cutoff h n x))) 0.
   Proof.
@@ -154,7 +156,8 @@ Section L2Truncate.
   Qed.
 
   (** A point of [L²] is near one of its cuts. *)
-  Theorem cutoff_near (h : R -> R) `{L : !IsLp lebesgue 2 h} (e : R) (he : 0 < e)
+  Theorem cutoff_near `{lem : ExcludedMiddle} `{ua : Univalence}
+      (h : R -> R) `{L : !IsLp lebesgue 2 h} (e : R) (he : 0 < e)
     : merely {n : nat & inner_dist (l2_qinner lebesgue)
                           (lp_class lebesgue 2 (Build_LpFun lebesgue 2 h L))
                           (lp_class lebesgue 2 (Build_LpFun lebesgue 2 (cutoff h n) _)) < e}.
@@ -179,13 +182,11 @@ Section L2Truncate.
 
   (** * 3. Examples *)
 
-  Example cutoff_at (h : R -> R) (n : nat) (x : R)
+  Example cutoff_at `{lem : ExcludedMiddle} `{ua : Univalence} (h : R -> R) (n : nat) (x : R)
     : cutoff h n x = h x * rind (closed_interval (- INR n) (INR n)) x
     := idpath.
 
-  Example cut_set_at (n : nat) : cut_set n = closed_interval (- INR n) (INR n)
+  Example cut_set_at `{ua : Univalence} (n : nat) : cut_set n = closed_interval (- INR n) (INR n)
     := idpath.
 
 End L2Truncate.
-
-End Classical.

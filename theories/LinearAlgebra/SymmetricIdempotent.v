@@ -29,11 +29,6 @@ From Quince.LinearAlgebra Require Import Symmetric DotProduct EuclideanNorm.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section SymmetricIdempotent.
 
   Context `{Funext}.
@@ -44,21 +39,22 @@ Section SymmetricIdempotent.
   (** [A] is idempotent. *)
   Definition idempotent {n : nat} (A : mat n) : Type := matrix_mult A A = A.
 
-  Example idempotent_identity (n : nat) : idempotent (identity_matrix (R := R) n)
+  Example idempotent_identity `{ua : Univalence} (n : nat) : idempotent (identity_matrix (R := R) n)
     := matrix_mult_identity_l _.
 
   (** * 1. Symmetric matrices and inner products *)
 
-  Lemma dot_apply_symmetric {n : nat} (A : mat n) (hs : matrix_symmetric A) (u v : vec n)
+  Lemma dot_apply_symmetric `{ua : Univalence}
+      {n : nat} (A : mat n) (hs : matrix_symmetric A) (u v : vec n)
     : dot (matrix_apply A u) v = dot u (matrix_apply A v).
   Proof. rewrite (dot_matrix_apply A u v), hs. reflexivity. Qed.
 
   (** Entries through the basis: [(A e_c)_u = A u c]. *)
-  Lemma matrix_apply_fbasis_at {n : nat} (A : mat n) (u c : Fin n)
+  Lemma matrix_apply_fbasis_at `{ua : Univalence} {n : nat} (A : mat n) (u c : Fin n)
     : matrix_apply A (fbasis n c) u = A u c.
   Proof. exact (dot_fbasis_r (A u) c). Qed.
 
-  Lemma matrix_ext_apply {n : nat} (A B : mat n)
+  Lemma matrix_ext_apply `{ua : Univalence} {n : nat} (A B : mat n)
     (e : forall x, matrix_apply A x = matrix_apply B x)
     : A = B.
   Proof.
@@ -70,14 +66,15 @@ Section SymmetricIdempotent.
 
   Context {n : nat} (A : mat n) (hs : matrix_symmetric A) (hi : idempotent A).
 
-  Lemma apply_idempotent (v : vec n) : matrix_apply A (matrix_apply A v) = matrix_apply A v.
+  Lemma apply_idempotent `{ua : Univalence}
+      (v : vec n) : matrix_apply A (matrix_apply A v) = matrix_apply A v.
   Proof. rewrite <- matrix_apply_mult. exact (ap (fun B => matrix_apply B v) hi). Qed.
 
-  Theorem quad_form_idempotent (v : vec n)
+  Theorem quad_form_idempotent `{ua : Univalence} (v : vec n)
     : dot v (matrix_apply A v) = dot (matrix_apply A v) (matrix_apply A v).
   Proof. rewrite (dot_apply_symmetric A hs), apply_idempotent. reflexivity. Qed.
 
-  Theorem idempotent_contract (v : vec n)
+  Theorem idempotent_contract `{lem : ExcludedMiddle} `{ua : Univalence} (v : vec n)
     : dot (matrix_apply A v) (matrix_apply A v) ≤ dot v v.
   Proof.
     pose proof (dot_self_nonneg (v + - matrix_apply A v)) as p.
@@ -94,7 +91,8 @@ Section Cube.
 
   (** * 3. Idempotence from [P³ = P²] *)
 
-  Theorem idempotent_of_cube {n : nat} (P : matrix (R := R) n n) (hs : matrix_symmetric P)
+  Theorem idempotent_of_cube `{lem : ExcludedMiddle} `{ua : Univalence}
+      {n : nat} (P : matrix (R := R) n n) (hs : matrix_symmetric P)
     (h3 : matrix_mult P (matrix_mult P P) = matrix_mult P P)
     : idempotent P.
   Proof.
@@ -118,5 +116,3 @@ Section Cube.
   Qed.
 
 End Cube.
-
-End Classical.

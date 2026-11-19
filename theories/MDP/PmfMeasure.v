@@ -41,11 +41,6 @@ From Quince.Probability Require Import ProbabilityMeasure FiniteSpace
 From Quince.MDP Require Import Pmf PmfExpectation PmfFinite.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 
 (** * 1. The measure of a mass function *)
@@ -56,25 +51,29 @@ Section PmfMeasure.
 
   #[local] Instance measurable_pmf_type : Measurable A := measurable_discrete A.
   #[local] Instance issigmaalgebra_pmf_type : IsSigmaAlgebra A := issigmaalgebra_discrete A.
-  #[local] Instance measurable_pmf_map (f : A -> R) : IsMeasurableMap f
+  #[local] Instance measurable_pmf_map `{lem : ExcludedMiddle} `{ua : Univalence}
+      (f : A -> R) : IsMeasurableMap f
     := measurable_from_discrete A f.
 
-  #[local] Instance measurable_position (p : Pmf A) : Measurable (fp_outcome (pmf_fin_space p))
+  #[local] Instance measurable_position `{ua : Univalence}
+      (p : Pmf A) : Measurable (fp_outcome (pmf_fin_space p))
     := measurable_discrete _.
-  #[local] Instance issigmaalgebra_position (p : Pmf A)
+  #[local] Instance issigmaalgebra_position `{ua : Univalence} (p : Pmf A)
     : IsSigmaAlgebra (fp_outcome (pmf_fin_space p))
     := issigmaalgebra_discrete _.
-  #[local] Instance measurable_pmf_fin_outcome (p : Pmf A) : IsMeasurableMap (pmf_fin_outcome p)
+  #[local] Instance measurable_pmf_fin_outcome `{ua : Univalence}
+      (p : Pmf A) : IsMeasurableMap (pmf_fin_outcome p)
     := measurable_from_discrete _ _.
 
-  Definition pmf_measure (p : Pmf A) : (A -> HProp) -> R
+  Definition pmf_measure `{lem : ExcludedMiddle} `{ua : Univalence} (p : Pmf A) : (A -> HProp) -> R
     := pushforward (pmf_fin_outcome p) (fin_prob (pmf_fin_space p)).
 
-  Example pmf_measure_at (p : Pmf A) (U : A -> HProp)
+  Example pmf_measure_at `{lem : ExcludedMiddle} `{ua : Univalence} (p : Pmf A) (U : A -> HProp)
     : pmf_measure p U = fin_prob (pmf_fin_space p) (fun k => U (pmf_fin_outcome p k))
     := idpath.
 
-  Global Instance isprobabilitymeasure_pmf_measure (p : Pmf A)
+  Global Instance isprobabilitymeasure_pmf_measure `{lem : ExcludedMiddle} `{ua : Univalence}
+      (p : Pmf A)
     : IsProbabilityMeasure (pmf_measure p).
   Proof.
     snapply Build_IsProbabilityMeasure.
@@ -84,7 +83,7 @@ Section PmfMeasure.
 
   (** * 2. Events *)
 
-  Theorem pmf_measure_event (p : Pmf A) (b : A -> Bool)
+  Theorem pmf_measure_event `{lem : ExcludedMiddle} `{ua : Univalence} (p : Pmf A) (b : A -> Bool)
     : pmf_measure p (fun a => Build_HProp (b a = true))
       = pmf_expect p (fun a => if b a then 1 else 0).
   Proof.
@@ -92,7 +91,8 @@ Section PmfMeasure.
            @ prob_pmf_fin_space p b).
   Qed.
 
-  Theorem pmf_measure_ret (a : A) (U : A -> HProp) : pmf_measure (pmf_ret a) U = dirac a U.
+  Theorem pmf_measure_ret `{lem : ExcludedMiddle} `{ua : Univalence}
+      (a : A) (U : A -> HProp) : pmf_measure (pmf_ret a) U = dirac a U.
   Proof.
     unfold pmf_measure, pushforward, fin_prob. refine (fsum_fin _ _ @ _).
     change (0 + 1 * dirac a U = dirac a U). cring_paths.
@@ -100,13 +100,15 @@ Section PmfMeasure.
 
   (** * 3. The integral is the expectation *)
 
-  Global Instance integrable_pmf_measure (p : Pmf A) (f : A -> R)
+  Global Instance integrable_pmf_measure `{lem : ExcludedMiddle} `{ua : Univalence}
+      (p : Pmf A) (f : A -> R)
     : IsIntegrable (pmeasure (pmf_measure p)) f.
   Proof.
     exact (integrable_pushforward (pmf_fin_outcome p) (pmeasure (fin_prob (pmf_fin_space p))) f).
   Qed.
 
-  Theorem pmf_measure_expectation (p : Pmf A) (f : A -> R)
+  Theorem pmf_measure_expectation `{lem : ExcludedMiddle} `{ua : Univalence}
+      (p : Pmf A) (f : A -> R)
     : expectation (pmf_measure p) f = pmf_expect p f.
   Proof.
     refine (integral_pushforward (pmf_fin_outcome p) (pmeasure (fin_prob (pmf_fin_space p))) f
@@ -115,5 +117,3 @@ Section PmfMeasure.
   Qed.
 
 End PmfMeasure.
-
-End Classical.

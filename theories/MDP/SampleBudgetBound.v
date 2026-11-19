@@ -28,11 +28,6 @@ From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sqrt.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The arithmetic of the bound *)
 
 Section Arithmetic.
@@ -46,7 +41,7 @@ Section Arithmetic.
       [τ = B√(2L/N)] and [η = B²√(L/N)]. With [q = √(L/N)] and
       [k = β^{3/2} q ≤ 1], its four terms are at most [2ρβ^{3/2}q],
       [4ρβ^{3/2}q], [2ρk²] and [(4/3)ρk²]. *)
-  Theorem budget_bound_le (hβ : β * β * β * L ≤ N)
+  Theorem budget_bound_le `{lem : ExcludedMiddle} `{ua : Univalence} (hβ : β * β * β * L ≤ N)
     : sqrt (2 * L / N) * (sqrt ((1 + γ) * / (1 - γ)) * B
                           + (sqrt (B * B * sqrt (L / (2 * N)) + 2 * B * (B * sqrt (2 * L / N))
                                    + B * B * sqrt (L / N))
@@ -208,5 +203,3 @@ Section Arithmetic.
   Qed.
 
 End Arithmetic.
-
-End Classical.

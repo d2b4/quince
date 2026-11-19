@@ -42,25 +42,23 @@ From Quince.Statistics Require Import GammaLaw Posterior.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 
 (** * 1. The Poisson likelihood *)
 
-Definition poisson_mass (th : R) (j : nat) : R := exp (- th) * pow th j / Rfact j.
+Definition poisson_mass `{lem : ExcludedMiddle} `{ua : Univalence}
+    (th : R) (j : nat) : R := exp (- th) * pow th j / Rfact j.
 
-Example poisson_mass_zero (th : R) : poisson_mass th 0 = exp (- th) * 1 / Rfact 0 := idpath.
+Example poisson_mass_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+    (th : R) : poisson_mass th 0 = exp (- th) * 1 / Rfact 0 := idpath.
 
 (** The likelihood of the sample [x 0, …, x (n - 1)]. *)
-Definition poisson_lik (n : nat) (x : nat -> nat) (th : R) : R
+Definition poisson_lik `{lem : ExcludedMiddle} `{ua : Univalence}
+    (n : nat) (x : nat -> nat) (th : R) : R
   := prod_range (fun i => poisson_mass th (x i)) n.
 
-Example poisson_lik_one (x : nat -> nat) (th : R)
+Example poisson_lik_one `{lem : ExcludedMiddle} `{ua : Univalence} (x : nat -> nat) (th : R)
   : poisson_lik 1 x th = 1 * poisson_mass th (x 0%nat) := idpath.
 
 (** The sample total [t = Σ x i] and the constant [h = Π 1 / (x i)!]. *)
@@ -69,17 +67,21 @@ Definition sample_total (n : nat) (x : nat -> nat) : nat := fold_range nat_add 0
 Example sample_total_two (x : nat -> nat)
   : sample_total 2 x = (0 + x 0%nat + x 1%nat)%nat := idpath.
 
-Definition sample_const (n : nat) (x : nat -> nat) : R := prod_range (fun i => / Rfact (x i)) n.
+Definition sample_const `{lem : ExcludedMiddle} `{ua : Univalence}
+    (n : nat) (x : nat -> nat) : R := prod_range (fun i => / Rfact (x i)) n.
 
-Example sample_const_one (x : nat -> nat) : sample_const 1 x = 1 * / Rfact (x 0%nat) := idpath.
+Example sample_const_one `{lem : ExcludedMiddle} `{ua : Univalence}
+    (x : nat -> nat) : sample_const 1 x = 1 * / Rfact (x 0%nat) := idpath.
 
-Lemma sample_const_pos (n : nat) (x : nat -> nat) : 0 < sample_const n x.
+Lemma sample_const_pos `{lem : ExcludedMiddle} `{ua : Univalence}
+    (n : nat) (x : nat -> nat) : 0 < sample_const n x.
 Proof.
   induction n as [| n IH]; [exact Rlt_0_1 |].
   exact (Rmult_lt_0_compat _ _ IH (Rinv_pos _ (Rfact_pos _))).
 Qed.
 
-Theorem poisson_lik_closed (n : nat) (x : nat -> nat) (th : R)
+Theorem poisson_lik_closed `{lem : ExcludedMiddle} `{ua : Univalence}
+    (n : nat) (x : nat -> nat) (th : R)
   : poisson_lik n x th = sample_const n x * (exp (- (INR n * th)) * pow th (sample_total n x)).
 Proof.
   induction n as [| n IH].
@@ -93,18 +95,21 @@ Qed.
 
 (** * 2. The gamma density times the likelihood *)
 
-Lemma pos_plus_INR' (a : R) (ha : 0 < a) (k : nat) : 0 < a + INR k.
+Lemma pos_plus_INR' `{lem : ExcludedMiddle} `{ua : Univalence}
+    (a : R) (ha : 0 < a) (k : nat) : 0 < a + INR k.
 Proof. pose proof (INR_nonneg k). linarith. Qed.
 
 Section GammaPoisson.
 
 
   (** The constant [h bᵃ Γ(a + t) / (Γ(a) (b + n)ᵃ⁺ᵗ)]. *)
-  Definition gamma_poisson_const (a b : R) (ha : 0 < a) (n : nat) (x : nat -> nat) : R
+  Definition gamma_poisson_const `{lem : ExcludedMiddle} `{ua : Univalence}
+      (a b : R) (ha : 0 < a) (n : nat) (x : nat -> nat) : R
     := sample_const n x * Rpower b a * gamma (a + INR (sample_total n x))
          (pos_plus_INR' a ha _) * / gamma a ha * / Rpower (b + INR n) (a + INR (sample_total n x)).
 
-  Example gamma_poisson_const_at (a b : R) (ha : 0 < a) (n : nat) (x : nat -> nat)
+  Example gamma_poisson_const_at `{lem : ExcludedMiddle} `{ua : Univalence}
+      (a b : R) (ha : 0 < a) (n : nat) (x : nat -> nat)
     : gamma_poisson_const a b ha n x
       = sample_const n x * Rpower b a * gamma (a + INR (sample_total n x)) (pos_plus_INR' a ha _)
         * / gamma a ha * / Rpower (b + INR n) (a + INR (sample_total n x))
@@ -116,7 +121,8 @@ Section GammaPoisson.
   Local Notation ha' := (pos_plus_INR' a ha t).
   Local Notation hb' := (pos_plus_INR' b hb n).
 
-  Lemma gamma_poisson_const_pos : 0 < gamma_poisson_const a b ha n x.
+  Lemma gamma_poisson_const_pos `{lem : ExcludedMiddle} `{ua : Univalence}
+      : 0 < gamma_poisson_const a b ha n x.
   Proof.
     unfold gamma_poisson_const.
     repeat apply Rmult_lt_0_compat; try exact (Rinv_pos _ _); try exact (sample_const_pos n x);
@@ -126,7 +132,7 @@ Section GammaPoisson.
   Qed.
 
   (** The joint density: the constant times the density of [Γ(a + t, b + n)]. *)
-  Theorem joint_gamma_poisson (th : R)
+  Theorem joint_gamma_poisson `{lem : ExcludedMiddle} `{ua : Univalence} (th : R)
     : gamma_dens a b ha th * poisson_lik n x th
       = gamma_poisson_const a b ha n x * gamma_dens (a + INR t) (b + INR n) ha' th.
   Proof.
@@ -153,7 +159,7 @@ Section GammaPoisson.
 
   Context `{HasTrChoice 0 nat}.
 
-  Theorem marginal_gamma_poisson
+  Theorem marginal_gamma_poisson `{lem : ExcludedMiddle} `{ua : Univalence}
     : marginal (gamma_dens a b ha) (poisson_lik n x) = gamma_poisson_const a b ha n x.
   Proof.
     pose proof (measurable_gamma_dens (a + INR t) (b + INR n) ha').
@@ -161,7 +167,7 @@ Section GammaPoisson.
   Qed.
 
   (** The posterior is [Γ(a + t, b + n)]. *)
-  Theorem posterior_gamma_poisson
+  Theorem posterior_gamma_poisson `{lem : ExcludedMiddle} `{ua : Univalence}
     : posterior (gamma_dens a b ha) (poisson_lik n x) = gamma_dens (a + INR t) (b + INR n) ha'.
   Proof.
     pose proof (measurable_gamma_dens (a + INR t) (b + INR n) ha').
@@ -170,7 +176,7 @@ Section GammaPoisson.
     intro e. rewrite e in q. exact (Rlt_irrefl _ q).
   Qed.
 
-  Theorem posterior_mean_gamma_poisson
+  Theorem posterior_mean_gamma_poisson `{lem : ExcludedMiddle} `{ua : Univalence}
     : integral lebesgue (fun th => th * posterior (gamma_dens a b ha) (poisson_lik n x) th)
       = (a + INR t) / (b + INR n).
   Proof. rewrite posterior_gamma_poisson. exact (gamma_dens_mean _ _ ha' hb'). Qed.
@@ -186,18 +192,23 @@ Section Conjugacy.
   (** The gamma family, indexed by shape and rate [(a, b)] with [a, b > 0]. *)
   Definition gamma_params : Type := {ab : R * R & prod (0 < fst ab) (0 < snd ab)}.
 
-  Definition gamma_family (p : gamma_params) : R -> R := gamma_dens (fst p.1) (snd p.1) (fst p.2).
+  Definition gamma_family `{lem : ExcludedMiddle} `{ua : Univalence}
+      (p : gamma_params) : R -> R := gamma_dens (fst p.1) (snd p.1) (fst p.2).
 
-  Example gamma_family_at (a b : R) (ha : 0 < a) (hb : 0 < b)
+  Example gamma_family_at `{lem : ExcludedMiddle} `{ua : Univalence}
+      (a b : R) (ha : 0 < a) (hb : 0 < b)
     : gamma_family ((a, b); (ha, hb)) = gamma_dens a b ha := idpath.
 
   (** A sample is its size [n] and its values [x]. *)
-  Definition poisson_sample_lik (s : nat * (nat -> nat)) : R -> R := poisson_lik (fst s) (snd s).
+  Definition poisson_sample_lik `{lem : ExcludedMiddle} `{ua : Univalence}
+      (s : nat * (nat -> nat)) : R -> R := poisson_lik (fst s) (snd s).
 
-  Example poisson_sample_lik_at (n : nat) (x : nat -> nat)
+  Example poisson_sample_lik_at `{lem : ExcludedMiddle} `{ua : Univalence}
+      (n : nat) (x : nat -> nat)
     : poisson_sample_lik (n, x) = poisson_lik n x := idpath.
 
-  Theorem gamma_poisson_conjugate : is_conjugate gamma_family poisson_sample_lik.
+  Theorem gamma_poisson_conjugate `{lem : ExcludedMiddle} `{ua : Univalence}
+      : is_conjugate gamma_family poisson_sample_lik.
   Proof.
     intros [[a b] [ha hb]] [n x] _.
     exists ((a + INR (sample_total n x), b + INR n);
@@ -206,5 +217,3 @@ Section Conjugacy.
   Defined. (* data: the posterior's parameters *)
 
 End Conjugacy.
-
-End Classical.

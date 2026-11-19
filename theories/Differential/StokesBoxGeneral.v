@@ -38,11 +38,6 @@ From Quince.Differential Require Import Forms FormPartials ExtDeriv ExtDerivExpa
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance open_R.
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
@@ -54,7 +49,8 @@ Section Box.
 
   (** * 1. The partial along one place *)
 
-  Lemma rind_box_permute (n : nat) (e : Fin n <~> Fin n) (a b x : Fin n -> R)
+  Lemma rind_box_permute `{lem : ExcludedMiddle} `{ua : Univalence}
+      (n : nat) (e : Fin n <~> Fin n) (a b x : Fin n -> R)
     : rind (vec_box a b) (fun i => x (e i))
       = rind (vec_box (fun l => a (e^-1 l)) (fun l => b (e^-1 l))) x.
   Proof.
@@ -67,7 +63,8 @@ Section Box.
 
   (** Place [i] is brought last by the permutation invariance of [lebesgue_vec]
       and integrated first. *)
-  Theorem integral_box_partial (k : nat) (i : Fin k.+1) (a b : Fin k.+1 -> R) (hab : forall j, a j ≤ b j)
+  Theorem integral_box_partial `{lem : ExcludedMiddle} `{ua : Univalence}
+      (k : nat) (i : Fin k.+1) (a b : Fin k.+1 -> R) (hab : forall j, a j ≤ b j)
     (g h : (Fin k.+1 -> R) -> R) `{!IsContinuous h} (hg : forall y, rpartial g y i (h y))
     : integral (lebesgue_vec k.+1) (fun x => rind (vec_box a b) x * h x)
       = integral (lebesgue_vec k)
@@ -93,7 +90,8 @@ Section Box.
              (hg (vec_insert k i s t))).
   Qed.
 
-  Lemma integrable_box_scal (n : nat) (a b : Fin n -> R) (hab : forall j, a j ≤ b j) (c : R)
+  Lemma integrable_box_scal `{lem : ExcludedMiddle} `{ua : Univalence}
+      (n : nat) (a b : Fin n -> R) (hab : forall j, a j ≤ b j) (c : R)
     (f : (Fin n -> R) -> R) `{!IsContinuous f}
     : IsIntegrable (lebesgue_vec n) (fun x => c * (rind (vec_box a b) x * f x)).
   Proof.
@@ -104,7 +102,8 @@ Section Box.
 
   (** * 2. Stokes's theorem on a box *)
 
-  Theorem stokes_box {k : nat} (w : form k.+1 k) (P : list (Fin k.+1) -> form k.+1 k)
+  Theorem stokes_box `{lem : ExcludedMiddle} `{ua : Univalence}
+      {k : nat} (w : form k.+1 k) (P : list (Fin k.+1) -> form k.+1 k)
     (hw : IsFormOn (fun _ => Build_HProp Unit) w)
     (hP : IsFormPartialsOn (fun _ => Build_HProp Unit) 1 w P)
     (a b : Fin k.+1 -> R) (hab : forall j, a j ≤ b j)
@@ -145,8 +144,6 @@ End Box.
 
 (** * 3. Examples *)
 
-Example unit_cube_is_box `{Funext} (n : nat)
+Example unit_cube_is_box `{ua : Univalence} `{Funext} (n : nat)
   : unit_cube n = vec_box (fun _ => 0) (fun _ => 1)
   := idpath.
-
-End Classical.

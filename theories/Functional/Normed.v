@@ -45,11 +45,6 @@ From Quince.Topology Require Import Metric CompleteMetric.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Absolute values *)
 
 Class IsAbsValue {K : Type} `{Plus K, Mult K, Zero K} (abs : K -> R) := {
@@ -72,14 +67,7 @@ Class IsNormedModule {K : Type} (V : Type) `{Plus K, Mult K, One K}
   normed_scalar : forall (c : K) (v : V), nrm (scalar c v) = abs c * nrm v ;
   normed_triangle : forall u v : V, nrm (u + v) ≤ nrm u + nrm v }.
 
-End Classical.
-
 Notation IsNormed V nrm := (IsNormedModule V Rabs nrm).
-
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 Definition norm_dist {V : Type} `{Plus V, Neg V} (nrm : V -> R) (u v : V) : R := nrm (u - v).
 
@@ -90,7 +78,8 @@ Section Normed.
   (** [a = abs (- 1)] has [a * a = abs 1], so
       [(a + 1) * (a * n) = abs 1 * n + a * n = (a + 1) * n], and
       [a + 1 > 0] cancels. *)
-  Lemma absval_neg_one_scale (n : R) (h : abs 1 * n = n) : abs (- (1 : K)) * n = n.
+  Lemma absval_neg_one_scale `{lem : ExcludedMiddle} `{ua : Univalence}
+      (n : R) (h : abs 1 * n = n) : abs (- (1 : K)) * n = n.
   Proof.
     pose proof (absval_nonneg (abs := abs) (- (1 : K))) as a.
     assert (e : abs (- (1 : K)) * abs (- (1 : K)) = abs 1).
@@ -104,7 +93,7 @@ Section Normed.
     apply Rle_antisym; apply (Rmult_le_reg_l _ _ _ p); right; [exact q | exact q^].
   Qed.
 
-  Lemma absval_neg (x : K) : abs (- x) = abs x.
+  Lemma absval_neg `{lem : ExcludedMiddle} `{ua : Univalence} (x : K) : abs (- x) = abs x.
   Proof.
     assert (e : abs (- x) = abs (- (1 : K)) * abs x).
     { refine (ap abs _ @ absval_mult _ _).
@@ -117,13 +106,13 @@ Section Normed.
   Context {V : Type} `{Plus V, Zero V, Neg V, Scalar K V} (nrm : V -> R)
     `{!IsNormedModule V abs nrm}.
 
-  Lemma normed_norm_zero : nrm 0 = 0.
+  Lemma normed_norm_zero `{ua : Univalence} : nrm 0 = 0.
   Proof.
     pose proof (normed_scalar (abs := abs) (nrm := nrm) 0 0) as e.
     rewrite absval_zero, scalar_zero_l in e. refine (e @ _). cring_paths.
   Qed.
 
-  Lemma normed_neg (v : V) : nrm (- v) = nrm v.
+  Lemma normed_neg `{lem : ExcludedMiddle} `{ua : Univalence} (v : V) : nrm (- v) = nrm v.
   Proof.
     pose proof (normed_scalar (abs := abs) (nrm := nrm) 1 v) as e1.
     rewrite scalar_one in e1.
@@ -132,7 +121,8 @@ Section Normed.
     exact (e2 @ absval_neg_one_scale _ e1^).
   Qed.
 
-  Lemma normed_minus_sym (u v : V) : nrm (u - v) = nrm (v - u).
+  Lemma normed_minus_sym `{lem : ExcludedMiddle} `{ua : Univalence}
+      (u v : V) : nrm (u - v) = nrm (v - u).
   Proof.
     refine ((normed_neg _)^ @ ap nrm _).
     refine (group_inv_op (op := plus) u (- v) @ _).
@@ -149,7 +139,8 @@ Section Normed.
             @ (sg_assoc (op := plus) _ _ _)^).
   Qed.
 
-  Lemma normed_triangle_inv (u v : V) : Rabs (nrm u - nrm v) ≤ nrm (u - v).
+  Lemma normed_triangle_inv `{lem : ExcludedMiddle} `{ua : Univalence}
+      (u v : V) : Rabs (nrm u - nrm v) ≤ nrm (u - v).
   Proof.
     pose proof (normed_triangle (abs := abs) (nrm := nrm) (u - v) v) as a.
     assert (e : (u - v) + v = u).
@@ -166,7 +157,8 @@ Section Normed.
 
   (** * 3. The metric *)
 
-  Global Instance ismetric_norm_dist : IsMetric (norm_dist nrm).
+  Global Instance ismetric_norm_dist `{lem : ExcludedMiddle} `{ua : Univalence}
+      : IsMetric (norm_dist nrm).
   Proof.
     split.
     - intro u. exact (ap nrm (group_inv_r (op := plus) u) @ normed_norm_zero).
@@ -186,19 +178,11 @@ Class IsBanachModule {K : Type} (V : Type) `{Plus K, Mult K, Zero K, One K, Neg 
   banach_normed :: IsNormedModule V abs nrm ;
   banach_complete :: IsComplete (norm_dist nrm) }.
 
-End Classical.
-
 Notation IsBanach V nrm := (IsBanachModule V Rabs nrm).
-
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 5. Examples
 
     On the reals, the distance of the absolute value is [Rdist]. *)
 
-Example norm_dist_Rabs (x y : R) : norm_dist Rabs x y = Rdist x y := idpath.
-
-End Classical.
+Example norm_dist_Rabs `{lem : ExcludedMiddle} `{ua : Univalence}
+    (x y : R) : norm_dist Rabs x y = Rdist x y := idpath.

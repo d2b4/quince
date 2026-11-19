@@ -28,11 +28,6 @@ From Quince.Measure Require Import SigmaAlgebra SigmaGenerated MeasurableMap PiL
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Rectangles *)
 
 Definition rect {X Y : Type} (A : X -> HProp) (B : Y -> HProp) : X * Y -> HProp
@@ -68,7 +63,8 @@ Section Rectangles.
     (mB : is_measurable B)
     : (rectangle_of A B mA mB).1 = A := idpath.
 
-  Global Instance ispisystem_rectangle : IsPiSystem is_rectangle.
+  Global Instance ispisystem_rectangle `{lem : ExcludedMiddle} `{ua : Univalence}
+      : IsPiSystem is_rectangle.
   Proof.
     intros E F [A [B [mA [mB p]]]] [A' [B' [mA' [mB' q]]]]. destruct p, q.
     refine (A ⊓ A'; (B ⊓ B'; (measurable_meet _ _ mA mA'; (measurable_meet _ _ mB mB'; _)))).
@@ -100,13 +96,13 @@ Section Rectangles.
     : measurable_prod E = measurable_generated is_rectangle E := idpath.
 
 
-  Lemma measurable_fst : @IsMeasurableMap (X * Y) X measurable_prod _ fst.
+  Lemma measurable_fst `{ua : Univalence} : @IsMeasurableMap (X * Y) X measurable_prod _ fst.
   Proof.
     intros A mA. refine (transport measurable_prod _ (measurable_rect A ⊤ mA measurable_top)).
     apply path_subset; intros [x y]; [exact fst | exact (fun a => (a, tt))].
   Qed.
 
-  Lemma measurable_snd : @IsMeasurableMap (X * Y) Y measurable_prod _ snd.
+  Lemma measurable_snd `{ua : Univalence} : @IsMeasurableMap (X * Y) Y measurable_prod _ snd.
   Proof.
     intros B mB. refine (transport measurable_prod _ (measurable_rect ⊤ B measurable_top mB)).
     apply path_subset; intros [x y]; [exact snd | exact (fun b => (tt, b))].
@@ -115,7 +111,8 @@ Section Rectangles.
   (** * 3. Sections *)
 
 
-  Lemma measurable_section_l_rect (A : X -> HProp) (B : Y -> HProp) (mB : is_measurable B) (x : X)
+  Lemma measurable_section_l_rect `{lem : ExcludedMiddle} `{ua : Univalence}
+      (A : X -> HProp) (B : Y -> HProp) (mB : is_measurable B) (x : X)
     : is_measurable (section_l (rect A B) x).
   Proof.
     destruct (LEM (A x) _) as [a | na].
@@ -123,7 +120,8 @@ Section Rectangles.
     - refine (measurable_ext ⊥ _ (fun y e => Empty_rec e) (fun y w => na (fst w)) measurable_bot).
   Qed.
 
-  Lemma measurable_section_r_rect (A : X -> HProp) (B : Y -> HProp) (mA : is_measurable A) (y : Y)
+  Lemma measurable_section_r_rect `{lem : ExcludedMiddle} `{ua : Univalence}
+      (A : X -> HProp) (B : Y -> HProp) (mA : is_measurable A) (y : Y)
     : is_measurable (section_r (rect A B) y).
   Proof.
     destruct (LEM (B y) _) as [b | nb].
@@ -132,7 +130,7 @@ Section Rectangles.
   Qed.
 
   (** The subsets whose sections are all measurable form a σ-algebra. *)
-  Definition issigmaalgebra_sections_l
+  Definition issigmaalgebra_sections_l `{ua : Univalence}
     : @IsSigmaAlgebra (X * Y) (fun E => forall x, is_measurable (section_l E x)).
   Proof.
     snapply Build_IsSigmaAlgebra.
@@ -142,7 +140,7 @@ Section Rectangles.
     - intros U mU x. exact (measurable_sup _ (fun n => mU n x)).
   Defined. (* computes: its measurability proofs are compared by conversion, as in the measurable_bot examples *)
 
-  Definition issigmaalgebra_sections_r
+  Definition issigmaalgebra_sections_r `{ua : Univalence}
     : @IsSigmaAlgebra (X * Y) (fun E => forall y, is_measurable (section_r E y)).
   Proof.
     snapply Build_IsSigmaAlgebra.
@@ -152,20 +150,22 @@ Section Rectangles.
     - intros U mU y. exact (measurable_sup _ (fun n => mU n y)).
   Defined. (* computes: its measurability proofs are compared by conversion, as in the measurable_bot examples *)
 
-  Example issigmaalgebra_sections_l_bot
+  Example issigmaalgebra_sections_l_bot `{ua : Univalence}
     : @measurable_bot _ _ issigmaalgebra_sections_l = fun x => measurable_bot := idpath.
 
-  Example issigmaalgebra_sections_r_bot
+  Example issigmaalgebra_sections_r_bot `{ua : Univalence}
     : @measurable_bot _ _ issigmaalgebra_sections_r = fun y => measurable_bot := idpath.
 
-  Theorem measurable_section_l (E : X * Y -> HProp) (mE : measurable_prod E) (x : X)
+  Theorem measurable_section_l `{lem : ExcludedMiddle} `{ua : Univalence}
+      (E : X * Y -> HProp) (mE : measurable_prod E) (x : X)
     : is_measurable (section_l E x).
   Proof.
     refine (@generated_least (X * Y) is_rectangle _ issigmaalgebra_sections_l _ E mE x).
     intros V [A [B [mA [mB p]]]]. destruct p. exact (measurable_section_l_rect A B mB).
   Qed.
 
-  Theorem measurable_section_r (E : X * Y -> HProp) (mE : measurable_prod E) (y : Y)
+  Theorem measurable_section_r `{lem : ExcludedMiddle} `{ua : Univalence}
+      (E : X * Y -> HProp) (mE : measurable_prod E) (y : Y)
     : is_measurable (section_r E y).
   Proof.
     refine (@generated_least (X * Y) is_rectangle _ issigmaalgebra_sections_r _ E mE y).
@@ -173,5 +173,3 @@ Section Rectangles.
   Qed.
 
 End Rectangles.
-
-End Classical.

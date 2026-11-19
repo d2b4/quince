@@ -37,11 +37,6 @@ From Quince.MDP Require Import SoftmaxPolicy BanditSoftmax BanditAscent.
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The update keeps an optimal arm first *)
 
 Section Ranked.
@@ -51,7 +46,8 @@ Section Ranked.
     (η : R) (hη0 : 0 ≤ η) (hη2 : η ≤ 2)
     (astar : B) (ia : InList astar l) (hopt : forall b, InList b l -> r b ≤ r astar).
 
-  Lemma bandit_pi_le (θ : B -> R) (b : B) (hb : θ b ≤ θ astar)
+  Lemma bandit_pi_le `{lem : ExcludedMiddle} `{ua : Univalence}
+      (θ : B -> R) (b : B) (hb : θ b ≤ θ astar)
     : bandit_pi l θ b ≤ bandit_pi l θ astar.
   Proof.
     unfold bandit_pi, softmax_weight.
@@ -60,7 +56,8 @@ Section Ranked.
              (exp_le _ _ hb)).
   Qed.
 
-  Lemma bandit_update_ranks (θ : B -> R) (hθ : forall b, InList b l -> θ b ≤ θ astar)
+  Lemma bandit_update_ranks `{lem : ExcludedMiddle} `{ua : Univalence}
+      (θ : B -> R) (hθ : forall b, InList b l -> θ b ≤ θ astar)
     : forall b, InList b l -> bandit_update l r η θ b ≤ bandit_update l r η θ astar.
   Proof.
     intros b i. unfold bandit_update, bandit_grad.
@@ -83,7 +80,7 @@ Section Ranked.
 
   Context (θ1 : B -> R) (hθ1 : forall b, InList b l -> θ1 b ≤ θ1 astar).
 
-  Lemma bandit_iter_ranks (t : nat)
+  Lemma bandit_iter_ranks `{lem : ExcludedMiddle} `{ua : Univalence} (t : nat)
     : forall b, InList b l -> bandit_iter l r η θ1 t b ≤ bandit_iter l r η θ1 t astar.
   Proof.
     induction t as [| t IH]; [exact hθ1 |].
@@ -92,7 +89,8 @@ Section Ranked.
 
   Let K : R := INR (length l).
 
-  Lemma bandit_iter_pi_lower (t : nat) : 1 ≤ K * bandit_pi l (bandit_iter l r η θ1 t) astar.
+  Lemma bandit_iter_pi_lower `{lem : ExcludedMiddle} `{ua : Univalence}
+      (t : nat) : 1 ≤ K * bandit_pi l (bandit_iter l r η θ1 t) astar.
   Proof.
     rewrite <- (bandit_pi_sum l ne (bandit_iter l r η θ1 t)).
     refine (Rle_rewrite_r _ (list_sum_map_le _ (fun _ => bandit_pi l (bandit_iter l r η θ1 t) astar) l
@@ -101,7 +99,7 @@ Section Ranked.
     unfold K. rewrite INR_of_nat. reflexivity.
   Qed.
 
-  Lemma bandit_arms_ge_one : 1 ≤ K.
+  Lemma bandit_arms_ge_one `{lem : ExcludedMiddle} `{ua : Univalence} : 1 ≤ K.
   Proof.
     pose proof (bandit_iter_pi_lower O) as h0.
     pose proof (Rmult_le_compat_l _ _ _ (INR_nonneg (length l))
@@ -111,7 +109,8 @@ Section Ranked.
   Qed.
 
   (** So [1/K] is a lower bound of the optimal arm's weight at every step. *)
-  Lemma bandit_iter_pi_inv (s : nat) : / K ≤ bandit_pi l (bandit_iter l r η θ1 s) astar.
+  Lemma bandit_iter_pi_inv `{lem : ExcludedMiddle} `{ua : Univalence}
+      (s : nat) : / K ≤ bandit_pi l (bandit_iter l r η θ1 s) astar.
   Proof.
     pose proof bandit_arms_ge_one as hK.
     assert (hKp : 0 < K) by linarith.
@@ -124,7 +123,7 @@ Section Ranked.
 
   (** The first bound of Mei et al.'s theorem 3, for any step [0 ≤ η ≤ 2]:
       [δ_T ≤ K² / (K² + c T)]. *)
-  Theorem bandit_rate_ranked (T : nat)
+  Theorem bandit_rate_ranked `{lem : ExcludedMiddle} `{ua : Univalence} (T : nat)
     : bandit_gap l r astar (bandit_iter l r η θ1 T) * (K * K + ascent_coef η * INR T) ≤ K * K.
   Proof.
     pose proof bandit_arms_ge_one as hK.
@@ -147,7 +146,8 @@ End Ranked.
 (** At Mei et al.'s step [η = 2/5], [c = 8/25] and
     [δ_T (T + 1) ≤ 5 K²]: the first bound of their theorem 3, whose [t]
     is [T + 1]. *)
-Corollary bandit_rate_mei `{Funext} {B : Type} (l : list B) (ne : l <> nil)
+Corollary bandit_rate_mei `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{Funext} {B : Type} (l : list B) (ne : l <> nil)
   (r : B -> R) (hr0 : forall b, InList b l -> 0 ≤ r b) (hr1 : forall b, InList b l -> r b ≤ 1)
   (astar : B) (ia : InList astar l) (hopt : forall b, InList b l -> r b ≤ r astar)
   (θ1 : B -> R) (hθ1 : forall b, InList b l -> θ1 b ≤ θ1 astar) (T : nat)
@@ -184,9 +184,7 @@ Section Examples.
   Example bandit_one_ranked : forall a, InList a [b] -> θ a ≤ θ b.
   Proof. intros a [e | []]. destruct e. exact (Rle_refl _). Qed.
 
-  Example bandit_one_arm : INR (length [b]) = 1.
+  Example bandit_one_arm `{ua : Univalence} : INR (length [b]) = 1.
   Proof. change (1 + 0 = 1). cring_paths. Qed.
 
 End Examples.
-
-End Classical.

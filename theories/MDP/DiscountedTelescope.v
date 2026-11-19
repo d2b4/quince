@@ -30,14 +30,10 @@ From Quince.MDP Require Import Pmf PmfExpectation Mdp BellmanPolicy BellmanResid
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The squared discount *)
 
-Lemma disc_sq_lt_1 (γ : R) (hγ0 : 0 ≤ γ) (hγ1 : γ < 1) : γ * γ < 1.
+Lemma disc_sq_lt_1 `{lem : ExcludedMiddle} `{ua : Univalence}
+    (γ : R) (hγ0 : 0 ≤ γ) (hγ1 : γ < 1) : γ * γ < 1.
 Proof.
   pose proof (Rmult_le_compat_l γ γ 1 hγ0 (Rlt_le_incl _ _ hγ1)). linarith.
 Qed.
@@ -50,7 +46,8 @@ Section Discounted.
   Local Notation D := (disc_expect t γ hγ0 hγ1 σ).
   Local Notation occ := (occ_expect t γ hγ0 hγ1 σ).
 
-  Lemma disc_expect_nonneg (s : X) (f : X -> R) (hf : forall x, 0 ≤ f x) : 0 ≤ D s f.
+  Lemma disc_expect_nonneg `{lem : ExcludedMiddle} `{ua : Univalence}
+      (s : X) (f : X -> R) (hf : forall x, 0 ≤ f x) : 0 ≤ D s f.
   Proof.
     refine (transport (fun y => y ≤ _) _ (disc_expect_le _ _ _ _ _ s (fun _ => 0) f hf)).
     rewrite disc_expect_const. cring_paths.
@@ -60,7 +57,7 @@ Section Discounted.
 
   (** [W - γ P W] discounts to [W]: the Bellman residual of [W] for the
       zero reward. *)
-  Lemma disc_expect_telescope (s : X) (W : X -> R)
+  Lemma disc_expect_telescope `{lem : ExcludedMiddle} `{ua : Univalence} (s : X) (W : X -> R)
     : D s (fun x => W x - γ * pmf_expect (t x (σ x)) W) = W s.
   Proof.
     pose proof (bellman_residual t (fun _ _ _ => 0) γ hγ0 hγ1 σ s W) as e.
@@ -81,7 +78,7 @@ Section Discounted.
   (** * 3. Square roots *)
 
   (** Jensen's inequality for the square under the occupancy measure. *)
-  Lemma occ_expect_sq (s : X) (g : X -> R)
+  Lemma occ_expect_sq `{lem : ExcludedMiddle} `{ua : Univalence} (s : X) (g : X -> R)
     : occ s g * occ s g ≤ occ s (fun x => g x * g x).
   Proof.
     set (m := occ s g).
@@ -100,7 +97,8 @@ Section Discounted.
     rewrite e in h0. linarith.
   Qed.
 
-  Lemma disc_expect_sqrt (s : X) (f : X -> R) (hf : forall x, 0 ≤ f x)
+  Lemma disc_expect_sqrt `{lem : ExcludedMiddle} `{ua : Univalence}
+      (s : X) (f : X -> R) (hf : forall x, 0 ≤ f x)
     : D s (fun x => sqrt (f x)) ≤ sqrt (D s f * / (1 - γ)).
   Proof.
     assert (hp : 0 < 1 - γ) by linarith.
@@ -117,5 +115,3 @@ Section Discounted.
   Qed.
 
 End Discounted.
-
-End Classical.

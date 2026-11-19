@@ -52,11 +52,6 @@ From Quince.LinearAlgebra Require Import VectorSpace DotProduct Dimension Semide
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section CourantFischer.
 
   Context `{Funext}.
@@ -70,7 +65,7 @@ Section CourantFischer.
   Context {n : nat} (A Q : matrix (R := R) n n) (d : fvec (R := R) n)
     (hQ : matrix_orthogonal Q) (hd : forall l, is_eigenvector A (d l) (matrix_col Q l)).
 
-  Lemma quad_form_eigen (v : fvec (R := R) n)
+  Lemma quad_form_eigen `{lem : ExcludedMiddle} `{ua : Univalence} (v : fvec (R := R) n)
     : quad_form A v
       = sum_fin n (fun l => d l * (dot v (matrix_col Q l) * dot v (matrix_col Q l))).
   Proof.
@@ -83,7 +78,8 @@ Section CourantFischer.
 
   (** Orthogonal to the eigenvectors before [q_j], the form is at least
       [d_j |v|²]. *)
-  Lemma quad_form_ge_low (j : Fin n) (v : fvec (R := R) n)
+  Lemma quad_form_ge_low `{lem : ExcludedMiddle} `{ua : Univalence}
+      (j : Fin n) (v : fvec (R := R) n)
     (hv : forall l, (fin_to_nat l < fin_to_nat j)%nat -> dot v (matrix_col Q l) = 0)
     : d j * dot v v <= quad_form A v.
   Proof.
@@ -96,7 +92,8 @@ Section CourantFischer.
 
   (** Orthogonal to the eigenvectors after [q_j], it is at most
       [d_j |v|²]. *)
-  Lemma quad_form_le_high (j : Fin n) (v : fvec (R := R) n)
+  Lemma quad_form_le_high `{lem : ExcludedMiddle} `{ua : Univalence}
+      (j : Fin n) (v : fvec (R := R) n)
     (hv : forall l, (fin_to_nat j < fin_to_nat l)%nat -> dot v (matrix_col Q l) = 0)
     : quad_form A v <= d j * dot v v.
   Proof.
@@ -114,7 +111,8 @@ Section CourantFischer.
   (** A subspace with a basis of [k] vectors holds a non-zero vector
       orthogonal to any [c < k] given vectors: a kernel vector of the
       wide [c × k] matrix of the tests. *)
-  Lemma orthogonal_in_subspace {m k c : nat} (P : fvec (R := R) m -> Type)
+  Lemma orthogonal_in_subspace `{lem : ExcludedMiddle} `{ua : Univalence}
+      {m k c : nat} (P : fvec (R := R) m -> Type)
     (ks : Fin k -> fvec (R := R) m) (b : is_basis (F := R) P ks) (us : Fin c -> fvec (R := R) m)
     (hc : (c < k)%nat)
     : {v : fvec (R := R) m & (P v * (v <> 0) * (forall r, dot v (us r) = 0))%type}.
@@ -128,7 +126,8 @@ Section CourantFischer.
 
   (** Orthonormal columns of [Q], taken at an injective family of
       indices, are a basis of their span. *)
-  Lemma is_basis_span_cols {n a : nat} (Q : matrix (R := R) n n) (hQ : matrix_orthogonal Q)
+  Lemma is_basis_span_cols `{lem : ExcludedMiddle} `{ua : Univalence}
+      {n a : nat} (Q : matrix (R := R) n n) (hQ : matrix_orthogonal Q)
     (f : Fin a -> Fin n) (hf : forall r r', kronecker (R := R) n (f r) (f r') = kronecker a r r')
     : is_basis (F := R) (span (R := R) (fun r => matrix_col Q (f r))) (fun r => matrix_col Q (f r)).
   Proof.
@@ -138,7 +137,8 @@ Section CourantFischer.
 
   (** A vector in the span of columns of [Q] at indices other than [l]
       is orthogonal to the [l]-th column. *)
-  Lemma span_cols_orthogonal {n a : nat} (Q : matrix (R := R) n n) (hQ : matrix_orthogonal Q)
+  Lemma span_cols_orthogonal `{lem : ExcludedMiddle} `{ua : Univalence}
+      {n a : nat} (Q : matrix (R := R) n n) (hQ : matrix_orthogonal Q)
     (f : Fin a -> Fin n) (l : Fin n) (hl : forall r, f r <> l) (v : fvec (R := R) n)
     (hv : span (R := R) (fun r => matrix_col Q (f r)) v) : dot v (matrix_col Q l) = 0.
   Proof.
@@ -162,7 +162,8 @@ Section CourantFischer.
 
   (** Every subspace of dimension [n - j] (here [S c], with
       [j + 1 + c = n]) holds a non-zero [x] with [xᵀ A x ≤ d_j |x|²]. *)
-  Theorem max_min_upper (j : Fin n) (c : nat) (hc : (S (fin_to_nat j) + c = n)%nat)
+  Theorem max_min_upper `{lem : ExcludedMiddle} `{ua : Univalence}
+      (j : Fin n) (c : nat) (hc : (S (fin_to_nat j) + c = n)%nat)
     (P : fvec (R := R) n -> Type) (ks : Fin (S c) -> fvec (R := R) n) (b : is_basis (F := R) P ks)
     : {x : fvec (R := R) n & (P x * (x <> 0) * (quad_form A x <= d j * dot x x))%type}.
   Proof.
@@ -181,14 +182,16 @@ Section CourantFischer.
   Qed.
 
   (** The same for a subspace given by its dimension. *)
-  Corollary max_min_upper_dim (j : Fin n) (c : nat) (hc : (S (fin_to_nat j) + c = n)%nat)
+  Corollary max_min_upper_dim `{lem : ExcludedMiddle} `{ua : Univalence}
+      (j : Fin n) (c : nat) (hc : (S (fin_to_nat j) + c = n)%nat)
     (P : fvec (R := R) n -> Type) (hP : has_dim (F := R) P (S c))
     : merely {x : fvec (R := R) n & (P x * (x <> 0) * (quad_form A x <= d j * dot x x))%type}.
   Proof. strip_truncations. exact (tr (max_min_upper j c hc P hP.1 hP.2)). Qed.
 
   (** On the span of [q_j, …, q_{n-1}], a subspace of dimension [n - j],
       [xᵀ A x ≥ d_j |x|²] throughout. *)
-  Theorem max_min_attained (j : Fin n) (c : nat) (hc : (fin_to_nat j + c = n)%nat)
+  Theorem max_min_attained `{lem : ExcludedMiddle} `{ua : Univalence}
+      (j : Fin n) (c : nat) (hc : (fin_to_nat j + c = n)%nat)
     : (is_basis (F := R) (span (R := R) (fun r => matrix_col Q (fin_offset (fin_to_nat j) (leq_path hc) r)))
         (fun r => matrix_col Q (fin_offset (fin_to_nat j) (leq_path hc) r))
       * (forall x, span (R := R) (fun r => matrix_col Q (fin_offset (fin_to_nat j) (leq_path hc) r)) x
@@ -206,7 +209,8 @@ Section CourantFischer.
 
   (** Every subspace of dimension [j + 1] holds a non-zero [x] with
       [xᵀ A x ≥ d_j |x|²]. *)
-  Theorem min_max_lower (j : Fin n) (P : fvec (R := R) n -> Type)
+  Theorem min_max_lower `{lem : ExcludedMiddle} `{ua : Univalence}
+      (j : Fin n) (P : fvec (R := R) n -> Type)
     (ks : Fin (S (fin_to_nat j)) -> fvec (R := R) n) (b : is_basis (F := R) P ks)
     : {x : fvec (R := R) n & (P x * (x <> 0) * (d j * dot x x <= quad_form A x))%type}.
   Proof.
@@ -222,14 +226,15 @@ Section CourantFischer.
   Qed.
 
   (** The same for a subspace given by its dimension. *)
-  Corollary min_max_lower_dim (j : Fin n) (P : fvec (R := R) n -> Type)
+  Corollary min_max_lower_dim `{lem : ExcludedMiddle} `{ua : Univalence}
+      (j : Fin n) (P : fvec (R := R) n -> Type)
     (hP : has_dim (F := R) P (S (fin_to_nat j)))
     : merely {x : fvec (R := R) n & (P x * (x <> 0) * (d j * dot x x <= quad_form A x))%type}.
   Proof. strip_truncations. exact (tr (min_max_lower j P hP.1 hP.2)). Qed.
 
   (** On the span of [q_0, …, q_j], a subspace of dimension [j + 1],
       [xᵀ A x ≤ d_j |x|²] throughout. *)
-  Theorem min_max_attained (j : Fin n)
+  Theorem min_max_attained `{lem : ExcludedMiddle} `{ua : Univalence} (j : Fin n)
     : (is_basis (F := R) (span (R := R) (fun r => matrix_col Q (fin_offset 0 (is_bounded_fin_to_nat j) r)))
         (fun r => matrix_col Q (fin_offset 0 (is_bounded_fin_to_nat j) r))
       * (forall x, span (R := R) (fun r => matrix_col Q (fin_offset 0 (is_bounded_fin_to_nat j) r)) x
@@ -247,5 +252,3 @@ Section CourantFischer.
   End Minimax.
 
 End CourantFischer.
-
-End Classical.

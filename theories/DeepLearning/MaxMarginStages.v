@@ -43,11 +43,6 @@ From Quince.DeepLearning Require Import LogisticSeparable MaxMargin MaxMarginSte
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section Stages.
 
   Context `{Funext} `{HasTrChoice 0 nat} {d N : nat}
@@ -55,19 +50,22 @@ Section Stages.
 
   (** * 1. The stages *)
 
-  Definition StageState : Type
+  Definition StageState `{lem : ExcludedMiddle} `{ua : Univalence} : Type
     := {K : nat & {idx : Fin K -> Fin N & {T : Fin N -> Bool & {wh : fvec (R := R) d
          & IsMaxMargin (stage_pts X idx T) wh}}}}.
 
-  Definition st_K (s : StageState) : nat := s.1.
+  Definition st_K `{lem : ExcludedMiddle} `{ua : Univalence} (s : StageState) : nat := s.1.
 
-  Definition st_idx (s : StageState) : Fin (st_K s) -> Fin N := s.2.1.
+  Definition st_idx `{lem : ExcludedMiddle} `{ua : Univalence}
+      (s : StageState) : Fin (st_K s) -> Fin N := s.2.1.
 
-  Definition st_T (s : StageState) : Fin N -> Bool := s.2.2.1.
+  Definition st_T `{lem : ExcludedMiddle} `{ua : Univalence}
+      (s : StageState) : Fin N -> Bool := s.2.2.1.
 
-  Definition st_wh (s : StageState) : fvec (R := R) d := s.2.2.2.1.
+  Definition st_wh `{lem : ExcludedMiddle} `{ua : Univalence}
+      (s : StageState) : fvec (R := R) d := s.2.2.2.1.
 
-  Definition mm_stage_step (s : StageState) : StageState
+  Definition mm_stage_step `{lem : ExcludedMiddle} `{ua : Univalence} (s : StageState) : StageState
     := match s with
        | (K; (idx; (T; (wh; hwh)))) =>
            (next_K X idx T wh hwh; (next_idx X idx T wh hwh; (next_T X idx T wh hwh;
@@ -75,7 +73,8 @@ Section Stages.
        end.
 
   (** With [T] empty the points are the data. *)
-  Lemma stage_pts_init : stage_pts X idmap (fun _ => false) = X.
+  Lemma stage_pts_init `{lem : ExcludedMiddle} `{ua : Univalence}
+      : stage_pts X idmap (fun _ => false) = X.
   Proof.
     apply path_forall; intro i. unfold stage_pts. apply cproj_fix. intro k.
     rewrite (mask_false X _ k idpath). exact (dot_zero_l _).
@@ -83,11 +82,11 @@ Section Stages.
 
   Context (sep : IsSeparable X).
 
-  Definition stage0 : StageState
+  Definition stage0 `{lem : ExcludedMiddle} `{ua : Univalence} : StageState
     := (N; (idmap; (fun _ => false;
          max_margin_exists _ (transport IsSeparable stage_pts_init^ sep)))).
 
-  Fixpoint mm_stage (m : nat) : StageState
+  Fixpoint mm_stage `{lem : ExcludedMiddle} `{ua : Univalence} (m : nat) : StageState
     := match m with
        | O => stage0
        | S m' => mm_stage_step (mm_stage m')
@@ -95,18 +94,21 @@ Section Stages.
 
   (** * 2. The stopping stage *)
 
-  Lemma step_K_zero (s : StageState) (e : st_K s = 0%nat) : st_K (mm_stage_step s) = 0%nat.
+  Lemma step_K_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+      (s : StageState) (e : st_K s = 0%nat) : st_K (mm_stage_step s) = 0%nat.
   Proof.
     destruct s as [K [idx [T [wh hwh]]]]. cbn in e |- *.
     destruct K as [| k]; [reflexivity | destruct (neq_nat_zero_succ k e^)].
   Qed.
 
-  Lemma step_K_lt (s : StageState) (k0 : Fin (st_K s)) : (st_K (mm_stage_step s) < st_K s)%nat.
+  Lemma step_K_lt `{lem : ExcludedMiddle} `{ua : Univalence}
+      (s : StageState) (k0 : Fin (st_K s)) : (st_K (mm_stage_step s) < st_K s)%nat.
   Proof.
     destruct s as [K [idx [T [wh hwh]]]]. exact (next_K_lt X idx T wh hwh k0).
   Qed.
 
-  Theorem stage_K_bound (m : nat) (hm : (m <= N)%nat) : (st_K (mm_stage m) + m <= N)%nat.
+  Theorem stage_K_bound `{lem : ExcludedMiddle} `{ua : Univalence}
+      (m : nat) (hm : (m <= N)%nat) : (st_K (mm_stage m) + m <= N)%nat.
   Proof.
     induction m as [| m IH].
     - change (N + 0 <= N)%nat. rewrite nat_add_zero_r. exact (leq_refl N).
@@ -120,14 +122,14 @@ Section Stages.
       exact (leq_trans (leq_succ (nat_add_r_monotone m (leq_pred' l))) b).
   Qed.
 
-  Theorem stage_stops : st_K (mm_stage N) = 0%nat.
+  Theorem stage_stops `{lem : ExcludedMiddle} `{ua : Univalence} : st_K (mm_stage N) = 0%nat.
   Proof.
     pose proof (stage_K_bound N (leq_refl N)) as b. revert b.
     destruct (st_K (mm_stage N)) as [| k]; intro b; [reflexivity |].
     destruct (lt_irrefl N (leq_trans (leq_succ (leq_add_l N k)) b)).
   Qed.
 
-  Theorem stop_stage
+  Theorem stop_stage `{lem : ExcludedMiddle} `{ua : Univalence}
     : {M : nat & (M <= N)%nat * (st_K (mm_stage M) = 0%nat)
                  * (forall m, st_K (mm_stage m) = 0%nat -> (M <= m)%nat)}%type.
   Proof.
@@ -149,21 +151,22 @@ Section Examples.
   Context `{Funext} `{HasTrChoice 0 nat} {d N : nat}
     (X : Fin N -> fvec (R := R) d) (sep : IsSeparable X).
 
-  Example st_K_stage0 : st_K X (mm_stage X sep 0) = N := idpath.
+  Example st_K_stage0 `{lem : ExcludedMiddle} `{ua : Univalence}
+      : st_K X (mm_stage X sep 0) = N := idpath.
 
-  Example st_T_stage0 : st_T X (mm_stage X sep 0) = fun _ => false := idpath.
+  Example st_T_stage0 `{lem : ExcludedMiddle} `{ua : Univalence}
+      : st_T X (mm_stage X sep 0) = fun _ => false := idpath.
 
-  Example stage_succ (m : nat) : mm_stage X sep m.+1 = mm_stage_step X (mm_stage X sep m) := idpath.
+  Example stage_succ `{lem : ExcludedMiddle} `{ua : Univalence}
+      (m : nat) : mm_stage X sep m.+1 = mm_stage_step X (mm_stage X sep m) := idpath.
 
   (** Each stage carries the maximum-margin separator of its points. *)
-  Example st_wh_max_margin (s : StageState X)
+  Example st_wh_max_margin `{lem : ExcludedMiddle} `{ua : Univalence} (s : StageState X)
     : IsMaxMargin (stage_pts X (st_idx X s) (st_T X s)) (st_wh X s)
     := s.2.2.2.2.
 
-  Example st_K_step (s : StageState X)
+  Example st_K_step `{lem : ExcludedMiddle} `{ua : Univalence} (s : StageState X)
     : st_K X (mm_stage_step X s) = next_K X (st_idx X s) (st_T X s) (st_wh X s) s.2.2.2.2.
   Proof. destruct s as [K [idx [T [wh hwh]]]]. reflexivity. Qed.
 
 End Examples.
-
-End Classical.

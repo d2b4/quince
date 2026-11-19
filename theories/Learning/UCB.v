@@ -37,11 +37,6 @@ From Quince.Combinatorics Require Import FiniteSum ListSum.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The run *)
 
 Section Run.
@@ -49,11 +44,13 @@ Section Run.
   Context {k : nat} (delta : R).
 
   (** The mean of arm [i]'s first [s] rewards. *)
-  Definition stack_mean (y : Fin (S k) -> nat -> R) (i : Fin (S k)) (s : nat) : R
+  Definition stack_mean `{lem : ExcludedMiddle} `{ua : Univalence}
+      (y : Fin (S k) -> nat -> R) (i : Fin (S k)) (s : nat) : R
     := sum_range (y i) s / INR s.
 
   (** The index of arm [i] after [s] plays. *)
-  Definition ucb_index (y : Fin (S k) -> nat -> R) (i : Fin (S k)) (s : nat) : R
+  Definition ucb_index `{lem : ExcludedMiddle} `{ua : Univalence}
+      (y : Fin (S k) -> nat -> R) (i : Fin (S k)) (s : nat) : R
     := stack_mean y i s + sqrt (2 * ln (/ delta) / INR s).
 
   (** [1] on the arms with count [0]. *)
@@ -62,7 +59,8 @@ Section Run.
 
   (** The arm played when the counts are [c]: an unplayed one if there
       is one, else one whose index is largest. *)
-  Definition ucb_choice (y : Fin (S k) -> nat -> R) (c : Fin (S k) -> nat) : Fin (S k)
+  Definition ucb_choice `{lem : ExcludedMiddle} `{ua : Univalence}
+      (y : Fin (S k) -> nat -> R) (c : Fin (S k) -> nat) : Fin (S k)
     := let z := (fin_argmax k (unplayed c)).1 in
        if dec (c z = 0%nat) then z else (fin_argmax k (fun i => ucb_index y i (c i))).1.
 
@@ -71,14 +69,16 @@ Section Run.
     := if dec (i = a) then S (c i) else c i.
 
   (** The number of plays of each arm in the first [t] rounds. *)
-  Fixpoint ucb_counts (y : Fin (S k) -> nat -> R) (t : nat) : Fin (S k) -> nat
+  Fixpoint ucb_counts `{lem : ExcludedMiddle} `{ua : Univalence}
+      (y : Fin (S k) -> nat -> R) (t : nat) : Fin (S k) -> nat
     := match t with
        | O => fun _ => O
        | S t => bump (ucb_counts y t) (ucb_choice y (ucb_counts y t))
        end.
 
   (** The arm played in round [t + 1]. *)
-  Definition ucb_arm (y : Fin (S k) -> nat -> R) (t : nat) : Fin (S k)
+  Definition ucb_arm `{lem : ExcludedMiddle} `{ua : Univalence}
+      (y : Fin (S k) -> nat -> R) (t : nat) : Fin (S k)
     := ucb_choice y (ucb_counts y t).
 
   (** * 2. Counting plays *)
@@ -89,7 +89,7 @@ Section Run.
   Lemma bump_out (c : Fin (S k) -> nat) (a i : Fin (S k)) (n : i <> a) : bump c a i = c i.
   Proof. unfold bump; destruct (dec (i = a)) as [p | _]; [elim (n p) | reflexivity]. Qed.
 
-  Lemma sum_fin_bump (c : Fin (S k) -> nat) (a : Fin (S k))
+  Lemma sum_fin_bump `{ua : Univalence} (c : Fin (S k) -> nat) (a : Fin (S k))
     : sum_fin (S k) (fun i => INR (bump c a i)) = sum_fin (S k) (fun i => INR (c i)) + 1.
   Proof.
     refine (sum_fin_ext (S k) _ (fun i => INR (c i) + (if dec (i = a) then 1 else 0)) _
@@ -102,7 +102,8 @@ Section Run.
       + destruct (dec (a = a)) as [_ | na]; [reflexivity | elim (na idpath)].
   Qed.
 
-  Theorem ucb_counts_sum (y : Fin (S k) -> nat -> R) (t : nat)
+  Theorem ucb_counts_sum `{lem : ExcludedMiddle} `{ua : Univalence}
+      (y : Fin (S k) -> nat -> R) (t : nat)
     : sum_fin (S k) (fun i => INR (ucb_counts y t i)) = INR t.
   Proof.
     induction t as [|t IH].
@@ -111,7 +112,8 @@ Section Run.
       rewrite IH. exact (Rplus_comm _ _).
   Qed.
 
-  Lemma ucb_counts_le (y : Fin (S k) -> nat -> R) (t : nat) (i : Fin (S k))
+  Lemma ucb_counts_le `{lem : ExcludedMiddle} `{ua : Univalence}
+      (y : Fin (S k) -> nat -> R) (t : nat) (i : Fin (S k))
     : (ucb_counts y t i <= t)%nat.
   Proof.
     induction t as [|t IH].
@@ -122,7 +124,8 @@ Section Run.
   (** * 3. The good event *)
 
   (** While some arm is unplayed, an unplayed arm is played. *)
-  Lemma ucb_choice_unplayed (y : Fin (S k) -> nat -> R) (c : Fin (S k) -> nat)
+  Lemma ucb_choice_unplayed `{lem : ExcludedMiddle} `{ua : Univalence}
+      (y : Fin (S k) -> nat -> R) (c : Fin (S k) -> nat)
     (j : Fin (S k)) (hj : c j = 0%nat)
     : c (ucb_choice y c) = 0%nat.
   Proof.
@@ -137,7 +140,8 @@ Section Run.
 
   (** When an arm with count [u ≥ 1] is played, every arm has been
       played and the played arm's index is at least the best arm's. *)
-  Lemma ucb_choice_played (y : Fin (S k) -> nat -> R) (c : Fin (S k) -> nat)
+  Lemma ucb_choice_played `{lem : ExcludedMiddle} `{ua : Univalence}
+      (y : Fin (S k) -> nat -> R) (c : Fin (S k) -> nat)
     (b : Fin (S k)) (hc : (0 < c (ucb_choice y c))%nat)
     : (0 < c b)%nat * (ucb_index y b (c b) ≤ ucb_index y (ucb_choice y c) (c (ucb_choice y c))).
   Proof.
@@ -153,7 +157,8 @@ Section Run.
       + revert nb; destruct (c b); intro nb; [elim (nb idpath) | exact _].
   Qed.
 
-  Theorem ucb_good_event (y : Fin (S k) -> nat -> R) (mu_best : R)
+  Theorem ucb_good_event `{lem : ExcludedMiddle} `{ua : Univalence}
+      (y : Fin (S k) -> nat -> R) (mu_best : R)
     (best i : Fin (S k)) (n u : nat) (hu : (0 < u)%nat)
     (h1 : forall s, (0 < s)%nat -> (s <= n)%nat -> mu_best < ucb_index y best s)
     (h2 : ucb_index y i u < mu_best)
@@ -184,13 +189,15 @@ End Run.
 
 (** * 4. Examples *)
 
-Example stack_mean_const : stack_mean (k := 0) (fun _ _ => 2) (inr tt) 1 = 2.
+Example stack_mean_const `{lem : ExcludedMiddle} `{ua : Univalence}
+    : stack_mean (k := 0) (fun _ _ => 2) (inr tt) 1 = 2.
 Proof.
   unfold stack_mean; cbn. cfield_paths. positivity.
 Qed.
 
 (** With [δ = 1] the bonus vanishes. *)
-Example ucb_index_one : ucb_index (k := 0) 1 (fun _ _ => 2) (inr tt) 1 = 2.
+Example ucb_index_one `{lem : ExcludedMiddle} `{ua : Univalence}
+    : ucb_index (k := 0) 1 (fun _ _ => 2) (inr tt) 1 = 2.
 Proof.
   unfold ucb_index. rewrite stack_mean_const.
   assert (e : / 1 = (1 : R)).
@@ -210,16 +217,19 @@ Proof. reflexivity. Qed.
 Example bump_miss : bump (k := 1) (fun _ => 0%nat) (inr tt) (inl (inr tt)) = 0%nat.
 Proof. reflexivity. Qed.
 
-Example ucb_choice_one_arm (delta : R) (y : Fin 1 -> nat -> R) (c : Fin 1 -> nat)
+Example ucb_choice_one_arm `{lem : ExcludedMiddle} `{ua : Univalence}
+    (delta : R) (y : Fin 1 -> nat -> R) (c : Fin 1 -> nat)
   : ucb_choice delta y c = inr tt.
 Proof. unfold ucb_choice; destruct (dec _); reflexivity. Qed.
 
-Example ucb_arm_one_arm (delta : R) (y : Fin 1 -> nat -> R) (t : nat)
+Example ucb_arm_one_arm `{lem : ExcludedMiddle} `{ua : Univalence}
+    (delta : R) (y : Fin 1 -> nat -> R) (t : nat)
   : ucb_arm delta y t = inr tt.
 Proof. exact (ucb_choice_one_arm _ _ _). Qed.
 
 (** With one arm, every round plays it. *)
-Example ucb_counts_one_arm (delta : R) (y : Fin 1 -> nat -> R) (t : nat)
+Example ucb_counts_one_arm `{lem : ExcludedMiddle} `{ua : Univalence}
+    (delta : R) (y : Fin 1 -> nat -> R) (t : nat)
   : ucb_counts (k := 0) delta y t (inr tt) = t.
 Proof.
   induction t as [|t IH]; [reflexivity |].
@@ -229,7 +239,8 @@ Proof.
 Qed.
 
 (** With two arms, the first two rounds play each arm once. *)
-Example ucb_counts_two_arms (delta : R) (y : Fin 2 -> nat -> R) (i : Fin 2)
+Example ucb_counts_two_arms `{lem : ExcludedMiddle} `{ua : Univalence}
+    (delta : R) (y : Fin 2 -> nat -> R) (i : Fin 2)
   : ucb_counts delta y 2 i = 1%nat.
 Proof.
   cbn [ucb_counts].
@@ -250,5 +261,3 @@ Proof.
           | (rewrite h2 in e1'; elim (neq_nat_zero_succ _ e1'))
           | elim (np idpath) | elim (inl_ne_inr _ _ p) | elim (inr_ne_inl _ _ p) ].
 Qed.
-
-End Classical.

@@ -43,11 +43,6 @@ From Quince.Topology Require Import Contraction SupMetric.
 From Quince.MDP Require Import Pmf Mdp BellmanPolicy BellmanOptimal OptimalPolicy.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section Compare.
 
   Context `{Funext} {X : Type} `{Finite X} {A : X -> Type} (t : forall s, A s -> Pmf X)
@@ -56,12 +51,13 @@ Section Compare.
   Local Notation ltv σ := (ltv t reward σ γ hγ0 hγ1).
   Local Notation T σ := (bellman_op t reward γ σ).
 
-  Local Instance iscontraction_T (σ : DecRule) : IsContraction sup_dist γ (T σ)
+  Local Instance iscontraction_T `{lem : ExcludedMiddle} `{ua : Univalence}
+      (σ : DecRule) : IsContraction sup_dist γ (T σ)
     := iscontraction_bellman_op t reward γ hγ0 hγ1 σ.
 
   (** * 1. Comparing two rules by one step *)
 
-  Theorem policy_improvement_ge (σ τ : DecRule)
+  Theorem policy_improvement_ge `{lem : ExcludedMiddle} `{ua : Univalence} (σ τ : DecRule)
     (h : forall s, T σ (ltv σ) s ≤ T τ (ltv σ) s) (s : X)
     : ltv σ s ≤ ltv τ s.
   Proof.
@@ -70,7 +66,7 @@ Section Compare.
     intros x. exact (transport (fun w => w ≤ _) (ltv_bellman t reward γ hγ0 hγ1 σ x) (h x)).
   Qed.
 
-  Theorem policy_improvement_le (σ τ : DecRule)
+  Theorem policy_improvement_le `{lem : ExcludedMiddle} `{ua : Univalence} (σ τ : DecRule)
     (h : forall s, T τ (ltv σ) s ≤ T σ (ltv σ) s) (s : X)
     : ltv τ s ≤ ltv σ s.
   Proof.
@@ -81,13 +77,14 @@ Section Compare.
 
   (** * 2. Greedy improvement *)
 
-  Theorem greedy_improves (σ τ : DecRule) (g : IsGreedy t reward γ (ltv σ) τ) (s : X)
+  Theorem greedy_improves `{lem : ExcludedMiddle} `{ua : Univalence}
+      (σ τ : DecRule) (g : IsGreedy t reward γ (ltv σ) τ) (s : X)
     : ltv σ s ≤ ltv τ s.
   Proof. exact (policy_improvement_ge σ τ (fun x => g x (σ x)) s). Qed.
 
   Context `{forall s, Finite (A s)} (inh : forall s, merely (A s)).
 
-  Theorem improvement_merely (σ : DecRule)
+  Theorem improvement_merely `{lem : ExcludedMiddle} `{ua : Univalence} (σ : DecRule)
     : merely {τ : DecRule & IsGreedy t reward γ (ltv σ) τ * (forall s, ltv σ s ≤ ltv τ s)}%type.
   Proof.
     refine (Trunc_functor (-1) _ (greedy_merely inh t reward γ (ltv σ))). intros [τ g].
@@ -96,7 +93,8 @@ Section Compare.
 
   (** * 3. The stopping criterion *)
 
-  Theorem greedy_self_optimal (σ : DecRule) (g : IsGreedy t reward γ (ltv σ) σ)
+  Theorem greedy_self_optimal `{lem : ExcludedMiddle} `{ua : Univalence}
+      (σ : DecRule) (g : IsGreedy t reward γ (ltv σ) σ)
     : ltv σ = opt_value inh t reward γ hγ0 hγ1.
   Proof.
     apply (opt_value_unique inh t reward γ hγ0 hγ1).
@@ -108,11 +106,10 @@ End Compare.
 
 (** * 4. Examples *)
 
-Example one_action_optimal `{Funext} (r γ : R) (hγ0 : 0 ≤ γ) (hγ1 : γ < 1)
+Example one_action_optimal `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{Funext} (r γ : R) (hγ0 : 0 ≤ γ) (hγ1 : γ < 1)
   : ltv (A := fun _ : Unit => Unit) (fun _ _ => pmf_ret tt) (fun _ _ _ => r) (fun _ => tt)
       γ hγ0 hγ1
     = opt_value (A := fun _ : Unit => Unit) (fun _ => tr tt) (fun _ _ => pmf_ret tt)
         (fun _ _ _ => r) γ hγ0 hγ1.
 Proof. exact (greedy_self_optimal _ _ _ _ _ _ _ (isgreedy_one_action r γ _)). Qed.
-
-End Classical.

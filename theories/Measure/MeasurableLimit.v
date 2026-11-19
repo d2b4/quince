@@ -22,18 +22,14 @@ From Quince.Measure Require Import SigmaAlgebra Borel MeasurableMap MeasurableRe
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 
 Section Limit.
 
   Context {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}.
 
-  Theorem measurable_real_lim (u : nat -> X -> R) (hu : forall n, IsMeasurableMap (u n))
+  Theorem measurable_real_lim `{lem : ExcludedMiddle} `{ua : Univalence}
+      (u : nat -> X -> R) (hu : forall n, IsMeasurableMap (u n))
     (f : X -> R) (c : forall x, Un_cv (fun n => u n x) (f x)) : IsMeasurableMap f.
   Proof.
     apply measurable_real_of_le. intros t.
@@ -60,5 +56,3 @@ Section Limit.
   Qed.
 
 End Limit.
-
-End Classical.

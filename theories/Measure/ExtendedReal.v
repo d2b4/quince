@@ -39,11 +39,6 @@ From Quince.Numbers Require Import Linarith.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The carrier *)
 
 Definition nonneg_real : Type := {x : R & 0 ≤ x}.
@@ -54,7 +49,8 @@ Definition fin (x : R) (hx : 0 ≤ x) : ennreal := inl (x; hx).
 
 Definition infty : ennreal := inr tt.
 
-Lemma path_fin (x y : R) (hx : 0 ≤ x) (hy : 0 ≤ y) (e : x = y) : fin x hx = fin y hy.
+Lemma path_fin `{ua : Univalence}
+    (x y : R) (hx : 0 ≤ x) (hy : 0 ≤ y) (e : x = y) : fin x hx = fin y hy.
 Proof. exact (ap inl (path_sigma_hprop (x; hx) (y; hy) e)). Qed.
 
 Lemma fin_inj (x y : R) (hx : 0 ≤ x) (hy : 0 ≤ y) (e : fin x hx = fin y hy) : x = y.
@@ -71,14 +67,14 @@ Global Instance ennreal_le : Le ennreal
 
 Global Instance ennreal_zero : Zero ennreal := fin 0 (Rle_refl 0).
 
-Global Instance ennreal_one : One ennreal := fin 1 (Rlt_le_incl _ _ Rlt_0_1).
+Global Instance ennreal_one `{ua : Univalence} : One ennreal := fin 1 (Rlt_le_incl _ _ Rlt_0_1).
 
 Example fin_le (x y : R) (hx : 0 ≤ x) (hy : 0 ≤ y) : (fin x hx ≤ fin y hy) = (x ≤ y) := idpath.
 
 Example le_infty_at (a : ennreal) : (a ≤ infty) = Unit
   := match a with inl _ => idpath | inr _ => idpath end.
 
-Global Instance ispartialorder_ennreal : IsPartialOrder ennreal.
+Global Instance ispartialorder_ennreal `{ua : Univalence} : IsPartialOrder ennreal.
 Proof.
   repeat split.
   - intros [x | []] [y | []]; exact _.
@@ -96,7 +92,7 @@ Proof. destruct a; exact tt. Qed.
 Lemma zero_le (a : ennreal) : 0 ≤ a.
 Proof. destruct a as [[x hx] | []]; [exact hx | exact tt]. Qed.
 
-Lemma le_zero_eq (a : ennreal) (p : a ≤ 0) : a = 0.
+Lemma le_zero_eq `{ua : Univalence} (a : ennreal) (p : a ≤ 0) : a = 0.
 Proof. exact (antisymmetry (≤) _ _ p (zero_le a)). Qed.
 
 Lemma infty_le (a : ennreal) (h : infty ≤ a) : a = infty.
@@ -104,19 +100,17 @@ Proof. destruct a as [x | []]; [destruct h | reflexivity]. Qed.
 
 (** * 3. Addition *)
 
-Global Instance ennreal_plus : Plus ennreal
+Global Instance ennreal_plus `{ua : Univalence} : Plus ennreal
   := fun a b => match a, b with
                 | inl x, inl y => fin (x.1 + y.1) (Rplus_le_0_compat _ _ x.2 y.2)
                 | _, _ => infty
                 end.
 
-Example fin_plus (x y : R) (hx : 0 ≤ x) (hy : 0 ≤ y)
+Example fin_plus `{ua : Univalence} (x y : R) (hx : 0 ≤ x) (hy : 0 ≤ y)
   : fin x hx + fin y hy = fin (x + y) (Rplus_le_0_compat _ _ hx hy) := idpath.
 
-Example plus_infty_at (a : ennreal) : a + infty = infty
+Example plus_infty_at `{ua : Univalence} (a : ennreal) : a + infty = infty
   := match a with inl _ => idpath | inr _ => idpath end.
-
-End Classical.
 
 (** Tactics outlive only a section they are defined outside. *)
 Ltac ennreal_cases :=
@@ -124,35 +118,32 @@ Ltac ennreal_cases :=
          | a : ennreal |- _ => destruct a as [[?x ?hx] | []]
          end; cbn.
 
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
-Lemma ennreal_plus_comm (a b : ennreal) : a + b = b + a.
+Lemma ennreal_plus_comm `{ua : Univalence} (a b : ennreal) : a + b = b + a.
 Proof. ennreal_cases; try reflexivity. apply path_fin. cring_paths. Qed.
 
-Lemma ennreal_plus_assoc (a b c : ennreal) : a + (b + c) = (a + b) + c.
+Lemma ennreal_plus_assoc `{ua : Univalence} (a b c : ennreal) : a + (b + c) = (a + b) + c.
 Proof. ennreal_cases; try reflexivity. apply path_fin. cring_paths. Qed.
 
-Lemma ennreal_plus_zero_l (a : ennreal) : 0 + a = a.
+Lemma ennreal_plus_zero_l `{ua : Univalence} (a : ennreal) : 0 + a = a.
 Proof. ennreal_cases; try reflexivity. apply path_fin. cring_paths. Qed.
 
-Lemma ennreal_plus_le_compat_r (a b c : ennreal) (p : a ≤ b) : a + c ≤ b + c.
+Lemma ennreal_plus_le_compat_r `{ua : Univalence} (a b c : ennreal) (p : a ≤ b) : a + c ≤ b + c.
 Proof.
   ennreal_cases; try exact tt; try contradiction.
   exact (Rplus_le_compat_r _ _ _ p).
 Qed.
 
-Lemma ennreal_le_plus_r (a b : ennreal) : a ≤ a + b.
+Lemma ennreal_le_plus_r `{lem : ExcludedMiddle} `{ua : Univalence} (a b : ennreal) : a ≤ a + b.
 Proof.
   ennreal_cases; try exact tt. linarith.
 Qed.
 
 (** * 4. Multiplication *)
 
-Definition scale_infty (x : nonneg_real) : ennreal
+Definition scale_infty `{lem : ExcludedMiddle} `{ua : Univalence} (x : nonneg_real) : ennreal
   := match Rle_lt_dec x.1 0 with inl _ => 0 | inr _ => infty end.
 
-Global Instance ennreal_mult : Mult ennreal
+Global Instance ennreal_mult `{lem : ExcludedMiddle} `{ua : Univalence} : Mult ennreal
   := fun a b => match a, b with
                 | inl x, inl y => fin (x.1 * y.1) (Rmult_le_pos _ _ x.2 y.2)
                 | inl x, inr _ => scale_infty x
@@ -163,10 +154,9 @@ Global Instance ennreal_mult : Mult ennreal
 Lemma zero_of_le_zero (x : R) (hx : 0 ≤ x) (l : x ≤ 0) : x = 0.
 Proof. exact (Rle_antisym _ _ l hx). Qed.
 
-Lemma mult_pos_le_zero (x y : R) (hx : 0 < x) (hy : 0 < y) (l : x * y ≤ 0) : Empty.
+Lemma mult_pos_le_zero `{ua : Univalence}
+    (x y : R) (hx : 0 < x) (hy : 0 < y) (l : x * y ≤ 0) : Empty.
 Proof. exact (Rlt_not_le _ _ (Rmult_lt_0_compat _ _ hx hy) l). Qed.
-
-End Classical.
 
 Ltac ennreal_decide :=
   repeat match goal with
@@ -194,31 +184,32 @@ Ltac ennreal_solve :=
   try reflexivity; try exact tt; try contradiction;
   try (apply path_fin; cring_paths); try ennreal_contra; try linarith.
 
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
-Example mult_infty_zero : (0 : ennreal) * infty = 0.
+Example mult_infty_zero `{lem : ExcludedMiddle} `{ua : Univalence} : (0 : ennreal) * infty = 0.
 Proof. ennreal_solve. Qed.
 
-Lemma mult_fin_infty (x : R) (hx : 0 < x) : fin x (Rlt_le_incl _ _ hx) * infty = infty.
+Lemma mult_fin_infty `{lem : ExcludedMiddle} `{ua : Univalence}
+    (x : R) (hx : 0 < x) : fin x (Rlt_le_incl _ _ hx) * infty = infty.
 Proof. ennreal_solve. Qed.
 
-Lemma ennreal_mult_comm (a b : ennreal) : a * b = b * a.
+Lemma ennreal_mult_comm `{lem : ExcludedMiddle} `{ua : Univalence} (a b : ennreal) : a * b = b * a.
 Proof. ennreal_solve. Qed.
 
-Lemma ennreal_mult_assoc (a b c : ennreal) : a * (b * c) = (a * b) * c.
+Lemma ennreal_mult_assoc `{lem : ExcludedMiddle} `{ua : Univalence}
+    (a b c : ennreal) : a * (b * c) = (a * b) * c.
 Proof. ennreal_solve. Qed.
 
-Lemma ennreal_mult_one_l (a : ennreal) : 1 * a = a.
+Lemma ennreal_mult_one_l `{lem : ExcludedMiddle} `{ua : Univalence} (a : ennreal) : 1 * a = a.
 Proof. ennreal_solve. Qed.
 
-Lemma ennreal_mult_zero_l (a : ennreal) : 0 * a = 0.
+Lemma ennreal_mult_zero_l `{lem : ExcludedMiddle} `{ua : Univalence} (a : ennreal) : 0 * a = 0.
 Proof. ennreal_solve. Qed.
 
-Lemma ennreal_mult_plus_distr_l (a b c : ennreal) : a * (b + c) = a * b + a * c.
+Lemma ennreal_mult_plus_distr_l `{lem : ExcludedMiddle} `{ua : Univalence}
+    (a b c : ennreal) : a * (b + c) = a * b + a * c.
 Proof. ennreal_solve. Qed.
 
-Lemma ennreal_mult_le_compat_r (a b c : ennreal) (p : a ≤ b) : a * c ≤ b * c.
+Lemma ennreal_mult_le_compat_r `{lem : ExcludedMiddle} `{ua : Univalence}
+    (a b c : ennreal) (p : a ≤ b) : a * c ≤ b * c.
 Proof. ennreal_solve. exact (Rmult_le_compat_r _ _ _ hx p). Qed.
 
 (** * 5. Finiteness *)
@@ -229,24 +220,26 @@ Proof.
   destruct a as [x | []]; [intros q; exact (inl_ne_inr _ _ q) | destruct p].
 Qed.
 
-Lemma finite_plus (a b : ennreal) (ha : a <> infty) (hb : b <> infty) : a + b <> infty.
+Lemma finite_plus `{ua : Univalence}
+    (a b : ennreal) (ha : a <> infty) (hb : b <> infty) : a + b <> infty.
 Proof.
   destruct a as [x | []]; [| destruct (ha idpath)].
   destruct b as [y | []]; [| destruct (hb idpath)].
   intros q; exact (inl_ne_inr _ _ q).
 Qed.
 
-Lemma finite_plus_l (a b : ennreal) (h : a + b <> infty) : a <> infty.
+Lemma finite_plus_l `{lem : ExcludedMiddle} `{ua : Univalence}
+    (a b : ennreal) (h : a + b <> infty) : a <> infty.
 Proof. exact (finite_le a (a + b) (ennreal_le_plus_r a b) h). Qed.
 
-Lemma mult_ne_infty (a b : ennreal) (ha : a <> infty) (hb : b <> infty) : a * b <> infty.
+Lemma mult_ne_infty `{lem : ExcludedMiddle} `{ua : Univalence}
+    (a b : ennreal) (ha : a <> infty) (hb : b <> infty) : a * b <> infty.
 Proof.
   destruct a as [x | []]; [| destruct (ha idpath)].
   destruct b as [y | []]; [| destruct (hb idpath)].
   exact (inl_ne_inr _ _).
 Qed.
 
-Lemma finite_scale (c : nonneg_real) (a : ennreal) (ha : a <> infty) : inl c * a <> infty.
+Lemma finite_scale `{lem : ExcludedMiddle} `{ua : Univalence}
+    (c : nonneg_real) (a : ennreal) (ha : a <> infty) : inl c * a <> infty.
 Proof. exact (mult_ne_infty (inl c) a (inl_ne_inr _ _) ha). Qed.
-
-End Classical.

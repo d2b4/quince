@@ -46,11 +46,6 @@ From Quince.MDP Require Import Pmf PmfExpectation Mdp FiniteHorizon.
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section BackwardInduction.
 
   Context `{Funext} {X : Type} `{Finite X} {A : X -> Type} `{forall s, Finite (A s)}
@@ -93,16 +88,17 @@ Section BackwardInduction.
 
   (** * 2. Backward induction *)
 
-  Definition first_value (V : Pmf X -> R) (p : Pmf X) (ρ : DecRule) : R
+  Definition first_value `{ua : Univalence} (V : Pmf X -> R) (p : Pmf X) (ρ : DecRule) : R
     := pmf_expect p (step_reward ρ) + γ * V (step ρ p).
 
-  Fixpoint opt_fin (n : nat) (p : Pmf X) : R :=
+  Fixpoint opt_fin `{lem : ExcludedMiddle} `{ua : Univalence} (n : nat) (p : Pmf X) : R :=
     match n with
     | O => 0
     | S n' => amax (first_value (opt_fin n') p) rule_merely
     end.
 
-  Theorem ltv_fin_le_opt_fin (n : nat) (Π : rules n) (p : Pmf X)
+  Theorem ltv_fin_le_opt_fin `{lem : ExcludedMiddle} `{ua : Univalence}
+      (n : nat) (Π : rules n) (p : Pmf X)
     : ltv_fin p (rules_list Π) ≤ opt_fin n p.
   Proof.
     revert p. induction n as [| n IH]; intros p; [exact (Rle_refl _) |].
@@ -111,7 +107,7 @@ Section BackwardInduction.
     apply Rplus_le_compat_l. exact (Rmult_le_compat_l _ _ _ hγ0 (IH Π _)).
   Qed.
 
-  Theorem opt_fin_attained (n : nat) (p : Pmf X)
+  Theorem opt_fin_attained `{lem : ExcludedMiddle} `{ua : Univalence} (n : nat) (p : Pmf X)
     : merely {Π : rules n & ltv_fin p (rules_list Π) = opt_fin n p}.
   Proof.
     revert p. induction n as [| n IH]; intros p; [exact (tr (tt; idpath)) |].
@@ -124,10 +120,11 @@ Section BackwardInduction.
 
   (** * 3. The maximum over lists of rules *)
 
-  Definition max_ltv_fin (n : nat) (p : Pmf X) : R
+  Definition max_ltv_fin `{lem : ExcludedMiddle} `{ua : Univalence} (n : nat) (p : Pmf X) : R
     := amax (fun Π : rules n => ltv_fin p (rules_list Π)) (rules_merely n).
 
-  Theorem max_ltv_fin_opt (n : nat) (p : Pmf X) : max_ltv_fin n p = opt_fin n p.
+  Theorem max_ltv_fin_opt `{lem : ExcludedMiddle} `{ua : Univalence}
+      (n : nat) (p : Pmf X) : max_ltv_fin n p = opt_fin n p.
   Proof.
     apply Rle_antisym.
     - apply amax_le. intros Π. exact (ltv_fin_le_opt_fin n Π p).
@@ -135,14 +132,14 @@ Section BackwardInduction.
       rewrite <- e. exact (amax_ge _ (rules_merely n) Π).
   Qed.
 
-  Theorem max_ltv_corec (n : nat) (p : Pmf X)
+  Theorem max_ltv_corec `{lem : ExcludedMiddle} `{ua : Univalence} (n : nat) (p : Pmf X)
     : max_ltv_fin (S n) p = amax (first_value (max_ltv_fin n) p) rule_merely.
   Proof.
     rewrite max_ltv_fin_opt. cbn [opt_fin]. apply amax_ext. intros ρ.
     unfold first_value. rewrite max_ltv_fin_opt. reflexivity.
   Qed.
 
-  Theorem optimal_rules_merely (n : nat) (p : Pmf X)
+  Theorem optimal_rules_merely `{lem : ExcludedMiddle} `{ua : Univalence} (n : nat) (p : Pmf X)
     : merely {Π : rules n & forall Π' : rules n,
                  ltv_fin p (rules_list Π') ≤ ltv_fin p (rules_list Π)}.
   Proof.
@@ -159,7 +156,7 @@ Example rules_list_two `{Funext} {X : Type} {A : X -> Type} (ρ σ : DecRule (A 
 Proof. reflexivity. Qed.
 
 (** One state, one action paid [r]: one step is worth [r]. *)
-Example opt_fin_one `{Funext} (r γ : R)
+Example opt_fin_one `{lem : ExcludedMiddle} `{ua : Univalence} `{Funext} (r γ : R)
   : opt_fin (A := fun _ : Unit => Unit) (fun _ => tr tt) (fun _ _ => pmf_ret tt)
       (fun _ _ _ => r) γ 1 (pmf_ret tt)
     = r.
@@ -174,10 +171,8 @@ Proof.
   unfold step_reward. rewrite pmf_expect_ret. cring_paths.
 Qed.
 
-Example max_ltv_fin_one `{Funext} (r γ : R) (hγ0 : 0 ≤ γ)
+Example max_ltv_fin_one `{lem : ExcludedMiddle} `{ua : Univalence} `{Funext} (r γ : R) (hγ0 : 0 ≤ γ)
   : max_ltv_fin (A := fun _ : Unit => Unit) (fun _ => tr tt) (fun _ _ => pmf_ret tt)
       (fun _ _ _ => r) γ 1 (pmf_ret tt)
     = r.
 Proof. rewrite max_ltv_fin_opt; [exact (opt_fin_one r γ) | exact hγ0]. Qed.
-
-End Classical.

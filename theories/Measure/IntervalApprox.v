@@ -39,11 +39,6 @@ From Quince.Measure Require Import ExtendedArith IntervalLength OuterMeasure Ext
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 #[local] Existing Instance open_R.
@@ -61,15 +56,18 @@ Definition interval_cover_union (I : nat -> R * R) : R -> HProp
 Section Unions.
 
 
-  #[local] Instance istopology_R : IsTopology R := istopology_metric Rdist.
+  #[local] Instance istopology_R `{lem : ExcludedMiddle} `{ua : Univalence}
+      : IsTopology R := istopology_metric Rdist.
 
-  Lemma measurable_interval_union (I : nat -> R * R) (N : nat)
+  Lemma measurable_interval_union `{lem : ExcludedMiddle} `{ua : Univalence}
+      (I : nat -> R * R) (N : nat)
     : is_measurable (interval_union I N).
   Proof.
     apply measurable_union_upto. intro n. apply borel_open. exact (open_open_interval _ _).
   Qed.
 
-  Lemma measurable_interval_cover_union (I : nat -> R * R)
+  Lemma measurable_interval_cover_union `{lem : ExcludedMiddle} `{ua : Univalence}
+      (I : nat -> R * R)
     : is_measurable (interval_cover_union I).
   Proof.
     apply borel_open, open_sup.
@@ -86,7 +84,8 @@ Section Approx.
 
   (** The union [G] of a cover of [A] by open intervals of total length
       at most [r + e], for [λ(A) = r], exceeds [A] by at most [e]. *)
-  Lemma lebesgue_cover_diff (A : R -> HProp) (mA : is_measurable A) (r : R) (hr : 0 ≤ r)
+  Lemma lebesgue_cover_diff `{lem : ExcludedMiddle} `{ua : Univalence}
+      (A : R -> HProp) (mA : is_measurable A) (r : R) (hr : 0 ≤ r)
     (hA : lebesgue A = fin r hr) (e : R) (he : 0 ≤ e) (I : nat -> R * R)
     (cI : IsIntervalCover A I) (bI : forall N, sum_f_R0 (interval_length I) N ≤ r + e)
     : lebesgue (interval_cover_union I ⊓ complement A) ≤ fin e he.
@@ -103,7 +102,8 @@ Section Approx.
 
   (** What a cover of [A] leaves outside [interval_union I N] the
       intervals past [N] cover. *)
-  Lemma lebesgue_cover_tail (A : R -> HProp) (I : nat -> R * R) (cI : IsIntervalCover A I)
+  Lemma lebesgue_cover_tail `{lem : ExcludedMiddle} `{ua : Univalence}
+      (A : R -> HProp) (I : nat -> R * R) (cI : IsIntervalCover A I)
     (N : nat) (e : R) (he : 0 ≤ e)
     (bt : forall M, block_sum (interval_length I) N (S M) ≤ e)
     : lebesgue (A ⊓ complement (interval_union I N)) ≤ fin e he.
@@ -119,7 +119,8 @@ Section Approx.
       exact (transport (fun k => open_interval (fst (I k)) (snd (I k)) x) q^ w).
   Qed.
 
-  Theorem lebesgue_interval_approx (A : R -> HProp) (mA : is_measurable A)
+  Theorem lebesgue_interval_approx `{lem : ExcludedMiddle} `{ua : Univalence}
+      (A : R -> HProp) (mA : is_measurable A)
     (hA : lebesgue A <> infty) (eps : R) (he : 0 < eps)
     : merely {I : nat -> R * R & {N : nat &
         lebesgue (A ⊓ complement (interval_union I N))
@@ -172,5 +173,3 @@ Example interval_cover_union_in (I : nat -> R * R) (n : nat) (x : R)
   (w : open_interval (fst (I n)) (snd (I n)) x)
   : interval_cover_union I x
   := tr (n; w).
-
-End Classical.

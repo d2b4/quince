@@ -32,11 +32,6 @@ From Quince.Topology Require Import InnerNorm LinearFunctional.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Bilinear forms *)
 
 Section Bilinear.
@@ -45,7 +40,7 @@ Section Bilinear.
 
   Context (a : V -> V -> R) `{!IsBilinear (R := R) a}.
 
-  Lemma bilinear_minus_l (u v w : V) : a (u - v) w = a u w - a v w.
+  Lemma bilinear_minus_l `{ua : Univalence} (u v w : V) : a (u - v) w = a u w - a v w.
   Proof.
     rewrite (bilinear_plus_l a).
     rewrite <- (scalar_neg_l (R := R) one v @ ap neg (scalar_one v)).
@@ -61,7 +56,8 @@ Section Forms.
   Context {V : Type} `{Plus V, Zero V, Neg V, Scalar R V} (ip : V -> V -> R)
     `{!IsInnerProduct V ip}.
 
-  Definition IsBoundedForm (a : V -> V -> R) (m : R) : Type
+  Definition IsBoundedForm `{lem : ExcludedMiddle} `{ua : Univalence}
+      (a : V -> V -> R) (m : R) : Type
     := prod (0 ≤ m) (forall u v : V, Rabs (a u v) ≤ m * inner_norm ip u * inner_norm ip v).
 
   Definition IsCoercive (a : V -> V -> R) (al : R) : Type
@@ -73,27 +69,29 @@ Section Forms.
             | exact (inner_scalar_r ip)].
   Qed.
 
-  Example isboundedform_inner : IsBoundedForm ip 1.
+  Example isboundedform_inner `{lem : ExcludedMiddle} `{ua : Univalence} : IsBoundedForm ip 1.
   Proof.
     refine (Rlt_le_incl _ _ Rlt_0_1, fun u v => _).
     refine (Rle_rewrite_r (_ : inner_norm ip u * inner_norm ip v = _) (inner_abs_le_norm ip u v)).
     cring_paths.
   Qed.
 
-  Example iscoercive_inner : IsCoercive ip 1.
+  Example iscoercive_inner `{ua : Univalence} : IsCoercive ip 1.
   Proof.
     refine (Rlt_0_1, fun v => Rle_rewrite_l (_ : ip v v = _) (Rle_refl _)). cring_paths.
   Qed.
 
   Context (a : V -> V -> R) `{!IsBilinear (R := R) a}.
 
-  Lemma isbounded_form_r (m : R) (bm : IsBoundedForm a m) (u : V) : IsBounded ip (a u).
+  Lemma isbounded_form_r `{lem : ExcludedMiddle} `{ua : Univalence}
+      (m : R) (bm : IsBoundedForm a m) (u : V) : IsBounded ip (a u).
   Proof.
     refine (tr (m * inner_norm ip u; (Rmult_le_pos _ _ (fst bm) (inner_norm_nonneg ip u),
                                       fun w => snd bm u w))).
   Qed.
 
-  Theorem lax_milgram_unique (al : R) (ca : IsCoercive a al) (f : V -> R) (u u' : V)
+  Theorem lax_milgram_unique `{lem : ExcludedMiddle} `{ua : Univalence}
+      (al : R) (ca : IsCoercive a al) (f : V -> R) (u u' : V)
     (h : forall v, a u v = f v) (h' : forall v, a u' v = f v)
     : u = u'.
   Proof.
@@ -108,5 +106,3 @@ Section Forms.
   Qed.
 
 End Forms.
-
-End Classical.

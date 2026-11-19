@@ -22,39 +22,43 @@ From Quince.Reals Require Import Axioms Order Inequalities Archimedean.
 From Quince.StatsBook Require Import StatsLibRange Anova2Means.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Deviations and sums of squares *)
 
 Section TwoWaySS.
   Context (a b n : nat) (y : nat -> nat -> nat -> R).
 
   (** The deviations of the row, column and cell means. *)
-  Definition dev_a (i : nat) : R := row_mean b n y i - grand_mean a b n y.
-  Definition dev_b (j : nat) : R := col_mean a n y j - grand_mean a b n y.
-  Definition dev_ab (i j : nat) : R
+  Definition dev_a `{lem : ExcludedMiddle} `{ua : Univalence}
+      (i : nat) : R := row_mean b n y i - grand_mean a b n y.
+  Definition dev_b `{lem : ExcludedMiddle} `{ua : Univalence}
+      (j : nat) : R := col_mean a n y j - grand_mean a b n y.
+  Definition dev_ab `{lem : ExcludedMiddle} `{ua : Univalence} (i j : nat) : R
     := cell_mean n y i j - row_mean b n y i - col_mean a n y j + grand_mean a b n y.
 
-  Definition ss_tot : R
+  Definition ss_tot `{lem : ExcludedMiddle} `{ua : Univalence} : R
     := sum_range (fun i => sum_range (fun j => range_sse (grand_mean a b n y) (y i j) n) b) a.
-  Definition ss_res : R
+  Definition ss_res `{lem : ExcludedMiddle} `{ua : Univalence} : R
     := sum_range (fun i => sum_range (fun j => range_sse (cell_mean n y i j) (y i j) n) b) a.
-  Definition ss_a : R := INR b * INR n * sum_range (fun i => dev_a i * dev_a i) a.
-  Definition ss_b : R := INR a * INR n * sum_range (fun j => dev_b j * dev_b j) b.
-  Definition ss_ab : R
+  Definition ss_a `{lem : ExcludedMiddle} `{ua : Univalence}
+      : R := INR b * INR n * sum_range (fun i => dev_a i * dev_a i) a.
+  Definition ss_b `{lem : ExcludedMiddle} `{ua : Univalence}
+      : R := INR a * INR n * sum_range (fun j => dev_b j * dev_b j) b.
+  Definition ss_ab `{lem : ExcludedMiddle} `{ua : Univalence} : R
     := INR n * sum_range (fun i => sum_range (fun j => dev_ab i j * dev_ab i j) b) a.
 
 End TwoWaySS.
 
-Example dev_a_unfold (a b n : nat) (y : nat -> nat -> nat -> R) (i : nat)
+Example dev_a_unfold `{lem : ExcludedMiddle} `{ua : Univalence}
+    (a b n : nat) (y : nat -> nat -> nat -> R) (i : nat)
   : dev_a a b n y i = row_mean b n y i - grand_mean a b n y := idpath.
-Example ss_tot_O (b n : nat) (y : nat -> nat -> nat -> R) : ss_tot O b n y = 0 := idpath.
-Example ss_res_O (b n : nat) (y : nat -> nat -> nat -> R) : ss_res O b n y = 0 := idpath.
-Example ss_a_O (b n : nat) (y : nat -> nat -> nat -> R) : ss_a O b n y = INR b * INR n * 0 := idpath.
-Example ss_ab_O (b n : nat) (y : nat -> nat -> nat -> R) : ss_ab O b n y = INR n * 0 := idpath.
+Example ss_tot_O `{lem : ExcludedMiddle} `{ua : Univalence}
+    (b n : nat) (y : nat -> nat -> nat -> R) : ss_tot O b n y = 0 := idpath.
+Example ss_res_O `{lem : ExcludedMiddle} `{ua : Univalence}
+    (b n : nat) (y : nat -> nat -> nat -> R) : ss_res O b n y = 0 := idpath.
+Example ss_a_O `{lem : ExcludedMiddle} `{ua : Univalence}
+    (b n : nat) (y : nat -> nat -> nat -> R) : ss_a O b n y = INR b * INR n * 0 := idpath.
+Example ss_ab_O `{lem : ExcludedMiddle} `{ua : Univalence}
+    (b n : nat) (y : nat -> nat -> nat -> R) : ss_ab O b n y = INR n * 0 := idpath.
 
 (** * 2. The partition *)
 
@@ -69,7 +73,7 @@ Section TwoWayPartition.
 
   (** Each cell's sum of squares about the grand mean decomposes about
       the cell mean. *)
-  Lemma cell_decomp (i j : nat)
+  Lemma cell_decomp `{lem : ExcludedMiddle} `{ua : Univalence} (i j : nat)
     : range_sse gm (y i j) n
       = range_sse (cell_mean n y i j) (y i j) n
         + INR n * ((cell_mean n y i j - gm) * (cell_mean n y i j - gm)).
@@ -77,7 +81,7 @@ Section TwoWayPartition.
     refine (range_sse_decomp_mean (y i j) n gm Hn @ _). unfold cell_mean. cring_paths.
   Qed.
 
-  Lemma ss_tot_decomp
+  Lemma ss_tot_decomp `{lem : ExcludedMiddle} `{ua : Univalence}
     : ss_tot a b n y
       = ss_res a b n y
         + INR n * sum_range (fun i => sum_range (fun j =>
@@ -90,19 +94,20 @@ Section TwoWayPartition.
   Qed.
 
   (** The deviations sum to zero along each index. *)
-  Lemma sum_dev_a : sum_range (fun i => P i) a = 0.
+  Lemma sum_dev_a `{lem : ExcludedMiddle} `{ua : Univalence} : sum_range (fun i => P i) a = 0.
   Proof.
     unfold dev_a. refine (sum_range_minus_const (fun i => row_mean b n y i) gm a @ _).
     rewrite (sum_row_means a b n y Ha Hb Hn), <- INR_of_nat. cring_paths.
   Qed.
 
-  Lemma sum_dev_b : sum_range (fun j => Q j) b = 0.
+  Lemma sum_dev_b `{lem : ExcludedMiddle} `{ua : Univalence} : sum_range (fun j => Q j) b = 0.
   Proof.
     unfold dev_b. refine (sum_range_minus_const (fun j => col_mean a n y j) gm b @ _).
     rewrite (sum_col_means a b n y Ha Hb Hn), <- INR_of_nat. cring_paths.
   Qed.
 
-  Lemma sum_dev_ab_row (i : nat) : sum_range (fun j => S i j) b = 0.
+  Lemma sum_dev_ab_row `{lem : ExcludedMiddle} `{ua : Univalence}
+      (i : nat) : sum_range (fun j => S i j) b = 0.
   Proof.
     refine (fold_range_ext _ _ _
               (fun j => (cell_mean n y i j - col_mean a n y j) + (gm - row_mean b n y i)) b
@@ -113,7 +118,8 @@ Section TwoWayPartition.
     cring_paths.
   Qed.
 
-  Lemma sum_dev_ab_col (j : nat) : sum_range (fun i => S i j) a = 0.
+  Lemma sum_dev_ab_col `{lem : ExcludedMiddle} `{ua : Univalence}
+      (j : nat) : sum_range (fun i => S i j) a = 0.
   Proof.
     refine (fold_range_ext _ _ _
               (fun i => (cell_mean n y i j - row_mean b n y i) + (gm - col_mean a n y j)) a
@@ -125,20 +131,24 @@ Section TwoWayPartition.
   Qed.
 
   (** The squared deviations and the cross terms. *)
-  Lemma sum_PP : sum_range (fun i => sum_range (fun j => P i * P i) b) a
+  Lemma sum_PP `{lem : ExcludedMiddle} `{ua : Univalence}
+      : sum_range (fun i => sum_range (fun j => P i * P i) b) a
                  = INR b * sum_range (fun i => P i * P i) a.
   Proof. exact (sum_range2_const_inner (fun i => P i * P i) a b). Qed.
 
-  Lemma sum_QQ : sum_range (fun i => sum_range (fun j => Q j * Q j) b) a
+  Lemma sum_QQ `{lem : ExcludedMiddle} `{ua : Univalence}
+      : sum_range (fun i => sum_range (fun j => Q j * Q j) b) a
                  = INR a * sum_range (fun j => Q j * Q j) b.
   Proof.
     exact (fold_range_swap _ a b @ sum_range2_const_inner (fun j => Q j * Q j) b a).
   Qed.
 
-  Lemma sum_PQ : sum_range (fun i => sum_range (fun j => P i * Q j) b) a = 0.
+  Lemma sum_PQ `{lem : ExcludedMiddle} `{ua : Univalence}
+      : sum_range (fun i => sum_range (fun j => P i * Q j) b) a = 0.
   Proof. refine (sum_range2_factor _ _ a b @ _). rewrite sum_dev_a. cring_paths. Qed.
 
-  Lemma sum_PS : sum_range (fun i => sum_range (fun j => P i * S i j) b) a = 0.
+  Lemma sum_PS `{lem : ExcludedMiddle} `{ua : Univalence}
+      : sum_range (fun i => sum_range (fun j => P i * S i j) b) a = 0.
   Proof.
     refine (fold_range_ext _ _ _ (fun _ => 0) a (fun i _ => _) @ _).
     - refine ((sum_range_mult_l (P i) (fun j => S i j) b)^ @ _).
@@ -146,7 +156,8 @@ Section TwoWayPartition.
     - refine (sum_range_const 0 a @ _). cring_paths.
   Qed.
 
-  Lemma sum_QS : sum_range (fun i => sum_range (fun j => Q j * S i j) b) a = 0.
+  Lemma sum_QS `{lem : ExcludedMiddle} `{ua : Univalence}
+      : sum_range (fun i => sum_range (fun j => Q j * S i j) b) a = 0.
   Proof.
     refine (fold_range_swap _ a b @ fold_range_ext _ _ _ (fun _ => 0) b (fun j _ => _) @ _).
     - refine ((sum_range_mult_l (Q j) (fun i => S i j) a)^ @ _).
@@ -155,13 +166,13 @@ Section TwoWayPartition.
   Qed.
 
   (** The deviation of a cell mean splits into the three deviations. *)
-  Lemma cell_dev_split (i j : nat)
+  Lemma cell_dev_split `{lem : ExcludedMiddle} `{ua : Univalence} (i j : nat)
     : (cell_mean n y i j - gm) * (cell_mean n y i j - gm)
       = P i * P i + Q j * Q j + S i j * S i j
         + 2 * (P i * Q j) + 2 * (P i * S i j) + 2 * (Q j * S i j).
   Proof. unfold dev_a, dev_b, dev_ab. cring_paths. Qed.
 
-  Theorem anova2_sum_of_squares
+  Theorem anova2_sum_of_squares `{lem : ExcludedMiddle} `{ua : Univalence}
     : ss_tot a b n y = ss_a a b n y + ss_b a b n y + ss_ab a b n y + ss_res a b n y.
   Proof.
     rewrite ss_tot_decomp.
@@ -173,5 +184,3 @@ Section TwoWayPartition.
   Qed.
 
 End TwoWayPartition.
-
-End Classical.

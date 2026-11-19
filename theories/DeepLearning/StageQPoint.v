@@ -56,15 +56,10 @@ From Quince.DeepLearning Require Import LogisticSeparable MaxMarginStages BlockP
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Sums *)
 
 (** [Σ_{l<n} Σ_{j<l} f(l, j) = Σ_{j<n} Σ_{q<n-j-1} f(j+1+q, j)]. *)
-Lemma sum_range_tri (f : nat -> nat -> R) (n : nat)
+Lemma sum_range_tri `{ua : Univalence} (f : nat -> nat -> R) (n : nat)
   : sum_range (fun l => sum_range (fun j => f l j) l) n
     = sum_range (fun j => sum_range (fun q => f (S j + q)%nat j) (n - S j)) n.
 Proof.
@@ -87,7 +82,8 @@ Proof.
 Qed.
 
 (** [e^{-Σ_{l<n} ln∘ˡ⁺¹ t} = 1 / ∏_{l<n} ln∘ˡ t] while the levels are positive. *)
-Lemma exp_neg_levels (n : nat) (t : R) (ht : forall r, (r < n)%nat -> 0 < iter_ln r t)
+Lemma exp_neg_levels `{lem : ExcludedMiddle} `{ua : Univalence}
+    (n : nat) (t : R) (ht : forall r, (r < n)%nat -> 0 < iter_ln r t)
   : 0 < iter_ln_prod n t /\ exp (- sum_range (fun l => iter_ln (S l) t) n) = / iter_ln_prod n t.
 Proof.
   induction n as [|n IH].
@@ -107,7 +103,8 @@ Proof.
 Qed.
 
 (** [⟨v, Σ_{l<n} f l⟩ = Σ_{l<n} ⟨v, f l⟩]. *)
-Lemma dot_sum_range `{Funext} {d : nat} (v : fvec (R := R) d) (f : nat -> fvec (R := R) d)
+Lemma dot_sum_range `{ua : Univalence}
+    `{Funext} {d : nat} (v : fvec (R := R) d) (f : nat -> fvec (R := R) d)
   (n : nat) : dot v (sum_range f n) = sum_range (fun l => dot v (f l)) n.
 Proof.
   induction n as [|n IH].
@@ -116,7 +113,8 @@ Proof.
     rewrite dot_plus_r, IH. reflexivity.
 Qed.
 
-Lemma dot_h_sum `{Funext} {d : nat} (v : fvec (R := R) d) (m : nat)
+Lemma dot_h_sum `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{Funext} {d : nat} (v : fvec (R := R) d) (m : nat)
   (w : nat -> fvec (R := R) d) (t : R) (n : nat)
   : dot v (h_sum m n w t) = sum_range (fun j => h_coef m j t * dot v (w j)) n.
 Proof.
@@ -142,7 +140,8 @@ Section QPoint.
   (** * 2. Eq. 66 *)
 
   (** [⟨xₙ, w̌_{m,j}⟩ = 0] for [n ∈ S_l], [l < j < m]. *)
-  Theorem check_orth (m j l : nat) (hj : (j < m)%nat) (hl : (l < j)%nat) (i : Fin N)
+  Theorem check_orth `{lem : ExcludedMiddle} `{ua : Univalence}
+      (m j l : nat) (hj : (j < m)%nat) (hl : (l < j)%nat) (i : Fin N)
     (e : stage_supp X sep l i = true) : dot (X i) (wc m j) = 0.
   Proof.
     rewrite <- (w_check_cond X sep eta heta m j hj), dot_comm. unfold stage_block.
@@ -153,14 +152,14 @@ Section QPoint.
 
   (** * 3. [xₙᵀq(t)] *)
 
-  Lemma dot_h_stage (l : nat) (i : Fin N) (t : R)
+  Lemma dot_h_stage `{lem : ExcludedMiddle} `{ua : Univalence} (l : nat) (i : Fin N) (t : R)
     : dot (X i) (hs l t)
       = dot (X i) (wt l) + sum_range (fun j => h_coef l j t * dot (X i) (wc l j)) l.
   Proof.
     unfold h_stage, h_comb. rewrite dot_plus_r, dot_h_sum. reflexivity.
   Qed.
 
-  Lemma dot_q_stage (i : Fin N) (t : R)
+  Lemma dot_q_stage `{lem : ExcludedMiddle} `{ua : Univalence} (i : Fin N) (t : R)
     : dot (X i) (q t)
       = sum_range (fun l => iter_ln (S l) t * dot (X i) (wh l) + dot (X i) (hs l t)) Ms.
   Proof.
@@ -168,7 +167,7 @@ Section QPoint.
     rewrite dot_plus_r, dot_scalar_r. reflexivity.
   Qed.
 
-  Lemma dot_tilde_sum (i : Fin N) (n : nat)
+  Lemma dot_tilde_sum `{lem : ExcludedMiddle} `{ua : Univalence} (i : Fin N) (n : nat)
     : sum_range (fun l => dot (X i) (wt l)) n = dot (X i) (tilde_acc X sep eta heta n).
   Proof.
     induction n as [|n IH].
@@ -179,16 +178,17 @@ Section QPoint.
   (** * 4. [S_m]: eq. 90 *)
 
   (** [sₙ(t) = Σ_{l>m} xₙᵀw̌_{l,m} / ∏_{r=m+1}^{l} ln∘ʳ t], over [l < Ms]. *)
-  Definition s_point (m : nat) (i : Fin N) (t : R) : R
+  Definition s_point `{lem : ExcludedMiddle} `{ua : Univalence} (m : nat) (i : Fin N) (t : R) : R
     := sum_range (fun q => dot (X i) (wc (S m + q)%nat m) * / iter_ln_seg (S m) (S q) t)
          (Ms - S m).
 
   (** [Kₙ(t) = e^{-xₙᵀw̃} / ∏_{r≤m} ln∘ʳ t]. *)
-  Definition k_point (m : nat) (i : Fin N) (t : R) : R
+  Definition k_point `{lem : ExcludedMiddle} `{ua : Univalence} (m : nat) (i : Fin N) (t : R) : R
     := tilde_beta X sep eta heta i * / iter_ln_prod (S m) t.
 
   (** The [w̌] part of [Σ_l xₙᵀh_l(t)] on [S_m]: [ψ_m]'s exponent and [sₙ]. *)
-  Lemma supp_check_part (m : nat) (hm : (m < Ms)%nat) (i : Fin N)
+  Lemma supp_check_part `{lem : ExcludedMiddle} `{ua : Univalence}
+      (m : nat) (hm : (m < Ms)%nat) (i : Fin N)
     (e : stage_supp X sep m i = true) (t : R)
     : sum_range (fun l => sum_range (fun j => h_coef l j t * dot (X i) (wc l j)) l) Ms
       = psi_exponent m (fun j => (Ms - S j)%nat) (fun j q => dot (X i) (wc (S j + q)%nat j)) t
@@ -223,7 +223,8 @@ Section QPoint.
   Qed.
 
   (** [xₙᵀq(t) = Σ_{l≤m} ln∘ˡ⁺¹ t + xₙᵀw̃ + E_m(t) + sₙ(t)] on [S_m]. *)
-  Theorem supp_q_margin (m : nat) (hm : (m < Ms)%nat) (i : Fin N)
+  Theorem supp_q_margin `{lem : ExcludedMiddle} `{ua : Univalence}
+      (m : nat) (hm : (m < Ms)%nat) (i : Fin N)
     (e : stage_supp X sep m i = true) (t : R)
     : dot (X i) (q t)
       = sum_range (fun l => iter_ln (S l) t) (S m)
@@ -251,7 +252,8 @@ Section QPoint.
   Qed.
 
   (** Eq. 90, steps (1)-(3): [e^{-xₙᵀq(t)} = Kₙ(t) ψ_m(t) e^{-sₙ(t)}]. *)
-  Theorem supp_q_exp (m : nat) (hm : (m < Ms)%nat) (i : Fin N)
+  Theorem supp_q_exp `{lem : ExcludedMiddle} `{ua : Univalence}
+      (m : nat) (hm : (m < Ms)%nat) (i : Fin N)
     (e : stage_supp X sep m i = true) (t : R) (ht : forall r, (r <= m)%nat -> 0 < iter_ln r t)
     : exp (- dot (X i) (q t))
       = k_point m i t * psi_stage X sep eta heta Ms m i t * exp (- s_point m i t).
@@ -270,7 +272,8 @@ Section QPoint.
 
   (** * 5. [S_m⁺]: eq. 88's step (1) *)
 
-  Theorem plus_q_margin (m : nat) (hm : (m < Ms)%nat) (i : Fin N)
+  Theorem plus_q_margin `{lem : ExcludedMiddle} `{ua : Univalence}
+      (m : nat) (hm : (m < Ms)%nat) (i : Fin N)
     (e : stage_plus X sep m i = true) (t : R)
     : dot (X i) (q t)
       = sum_range (fun l => iter_ln (S l) t) m + dot (X i) (wh m) * iter_ln (S m) t
@@ -305,10 +308,11 @@ Section Examples.
     (X : Fin N -> fvec (R := R) d) (sep : IsSeparable X) (eta : R) (heta : 0 < eta).
 
   (** With one stage, the first stage's [sₙ] is the empty sum. *)
-  Example s_point_one_stage (i : Fin N) (t : R) : s_point X sep eta heta 1 0 i t = 0 := idpath.
+  Example s_point_one_stage `{lem : ExcludedMiddle} `{ua : Univalence}
+      (i : Fin N) (t : R) : s_point X sep eta heta 1 0 i t = 0 := idpath.
 
   (** At stage [0], [Kₙ(t) = e^{-xₙᵀw̃} / t]. *)
-  Example k_point_zero (i : Fin N) (t : R)
+  Example k_point_zero `{lem : ExcludedMiddle} `{ua : Univalence} (i : Fin N) (t : R)
     : k_point X sep eta heta 0 i t = tilde_beta X sep eta heta i * / (1 * t) := idpath.
 
   (** Two stages: the triangle [Σ_{l<2} Σ_{j<l}] has the one term [(1, 0)]. *)
@@ -317,5 +321,3 @@ Section Examples.
       = 0 + (0 + f 1%nat 0%nat) + 0 := idpath.
 
 End Examples.
-
-End Classical.

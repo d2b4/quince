@@ -41,11 +41,6 @@ From Quince.Statistics Require Import CharacteristicFunction CharFnNormal LevyUn
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 
@@ -58,11 +53,14 @@ Section NormalSum.
   (** * 1. The characteristic function of [N(m, s²)] *)
 
   (** [e^{-s²t²/2}], the modulus of the characteristic function. *)
-  Definition normal_damp (s t : R) : R := exp (- (s * t * (s * t) / 2)).
+  Definition normal_damp `{lem : ExcludedMiddle} `{ua : Univalence}
+      (s t : R) : R := exp (- (s * t * (s * t) / 2)).
 
-  Example normal_damp_at (s t : R) : normal_damp s t = exp (- (s * t * (s * t) / 2)) := idpath.
+  Example normal_damp_at `{lem : ExcludedMiddle} `{ua : Univalence}
+      (s t : R) : normal_damp s t = exp (- (s * t * (s * t) / 2)) := idpath.
 
-  Theorem char_fn_normal_affine (m s : R) (hs : 0 < s) (t : R)
+  Theorem char_fn_normal_affine `{lem : ExcludedMiddle} `{ua : Univalence}
+      (m s : R) (hs : 0 < s) (t : R)
     : char_fn (dprob (normal_density m s hs)) t
       = Build_C (cos (t * m) * normal_damp s t) (sin (t * m) * normal_damp s t).
   Proof.
@@ -100,7 +98,7 @@ Section NormalSum.
   Qed.
 
   (** [e^{-s₁²t²/2} e^{-s₂²t²/2} = e^{-(s₁² + s₂²)t²/2}]. *)
-  Lemma normal_damp_mult (s1 s2 t : R)
+  Lemma normal_damp_mult `{lem : ExcludedMiddle} `{ua : Univalence} (s1 s2 t : R)
     : normal_damp s1 t * normal_damp s2 t = normal_damp (sqrt (s1 * s1 + s2 * s2)) t.
   Proof.
     unfold normal_damp. rewrite <- exp_plus. apply ap.
@@ -112,7 +110,8 @@ Section NormalSum.
 
   (** * 2. Sums of independent normals *)
 
-  Theorem normal_add {X : Type} `{IsSigmaAlgebra X} (P : (X -> HProp) -> R)
+  Theorem normal_add `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{IsSigmaAlgebra X} (P : (X -> HProp) -> R)
     `{!IsProbabilityMeasure P} (Z1 Z2 : X -> R) `{!IsMeasurableMap Z1} `{!IsMeasurableMap Z2}
     (hi : IndependentRV P Z1 Z2) (m1 m2 s1 s2 : R) (h1 : 0 < s1) (h2 : 0 < s2)
     (l1 : law P Z1 = dprob (normal_density m1 s1 h1))
@@ -135,12 +134,10 @@ Section NormalSum.
   (** * 3. Examples *)
 
   (** At [t = 0] the damping factor is [1], as [φ(0) = 1]. *)
-  Example normal_damp_0 (s : R) : normal_damp s 0 = 1.
+  Example normal_damp_0 `{lem : ExcludedMiddle} `{ua : Univalence} (s : R) : normal_damp s 0 = 1.
   Proof.
     unfold normal_damp. assert (e : - (s * 0 * (s * 0) / 2) = 0) by cring_paths.
     rewrite e. exact exp_0.
   Qed.
 
 End NormalSum.
-
-End Classical.

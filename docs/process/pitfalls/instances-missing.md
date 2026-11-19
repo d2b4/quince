@@ -256,3 +256,12 @@ is written and when to add one.
   explicit argument, `rewrite (foo _)` or `apply (foo p)`, which
   elaborates the term and resolves the instance (2026-11-19, step (35)
   of the gap "The Dedekind cuts as the reals").
+- "The term "Ω" has type "Type" while it is expected to have type
+  "ExcludedMiddle"" (or an `Open X`/`Measurable R` instance not found)
+  at a use `@foo _ _ X ...` written when `foo`'s first arguments were
+  `lem` and `ua`: once `foo` lies in an inner section and binds them
+  itself, the section variables come first, so the use becomes
+  `@foo X ... _ _`. Reorder the leading arguments to `About`'s
+  `Arguments` line; a file that many such uses depend on can instead be
+  left for a later step (2026-11-19, step (36) of the gap "The Dedekind
+  cuts as the reals").

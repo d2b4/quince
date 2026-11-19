@@ -45,15 +45,11 @@ From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance open_R.
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
-#[local] Instance open_vec (n : nat) : Open (Fin n -> R) := open_metric sup_dist.
+#[local] Instance open_vec `{lem : ExcludedMiddle} `{ua : Univalence}
+    (n : nat) : Open (Fin n -> R) := open_metric sup_dist.
 
 Section BoxContinuous.
 
@@ -61,7 +57,7 @@ Section BoxContinuous.
 
   (** * 1. Sections along the last coordinate *)
 
-  Lemma continuous_snoc_last (n : nat) (y : Fin n -> R)
+  Lemma continuous_snoc_last `{lem : ExcludedMiddle} `{ua : Univalence} (n : nat) (y : Fin n -> R)
     : IsContinuous (fun s : R => vec_snoc (y, s)).
   Proof.
     apply (continuous_of_continuous_at Rdist). intro t.
@@ -73,7 +69,8 @@ Section BoxContinuous.
     - exact (Rle_refl _).
   Qed.
 
-  Lemma continuous_last (n : nat) (f : (Fin n.+1 -> R) -> R) `{!IsContinuous f}
+  Lemma continuous_last `{lem : ExcludedMiddle} `{ua : Univalence}
+      (n : nat) (f : (Fin n.+1 -> R) -> R) `{!IsContinuous f}
     (y : Fin n -> R) (t : R)
     : continuity_pt (fun s => f (vec_snoc (y, s))) t.
   Proof.
@@ -83,7 +80,8 @@ Section BoxContinuous.
 
   (** * 2. Integrability on a box *)
 
-  Lemma bounded_box_continuous (n : nat) (f : (Fin n -> R) -> R) `{!IsContinuous f}
+  Lemma bounded_box_continuous `{lem : ExcludedMiddle} `{ua : Univalence}
+      (n : nat) (f : (Fin n -> R) -> R) `{!IsContinuous f}
     (a b : Fin n -> R)
     : merely {B : R & forall x, vec_box a b x -> Rabs (f x) ≤ B}.
   Proof.
@@ -94,7 +92,8 @@ Section BoxContinuous.
     refine (Rlt_le_incl _ _ (transport (fun z => Rabs z < M) _ d)). cring_paths.
   Qed.
 
-  Lemma integrable_box_continuous (n : nat) (f : (Fin n -> R) -> R) `{!IsContinuous f}
+  Lemma integrable_box_continuous `{lem : ExcludedMiddle} `{ua : Univalence}
+      (n : nat) (f : (Fin n -> R) -> R) `{!IsContinuous f}
     (a b : Fin n -> R) (hab : forall i, a i ≤ b i)
     : IsIntegrable (lebesgue_vec n) (fun x => rind (vec_box a b) x * f x).
   Proof.
@@ -111,7 +110,8 @@ Section BoxContinuous.
 
   (** * 3. The integral over a box *)
 
-  Lemma rind_box_snoc (n : nat) (a b : Fin n.+1 -> R) (y : Fin n -> R) (t : R)
+  Lemma rind_box_snoc `{lem : ExcludedMiddle} `{ua : Univalence}
+      (n : nat) (a b : Fin n.+1 -> R) (y : Fin n -> R) (t : R)
     : rind (vec_box a b) (vec_snoc (y, t))
       = rind (vec_box (vec_init a) (vec_init b)) y
         * rind (closed_interval (a (inr tt)) (b (inr tt))) t.
@@ -131,7 +131,8 @@ Section BoxContinuous.
   (** Lebl's Theorem 10.2.2 at [m = 1]: the integral over
       a box in [R]ⁿ⁺¹ is the integral over [R]ⁿ of the Riemann integral
       along the last side. *)
-  Theorem integral_box_continuous_S (n : nat) (f : (Fin n.+1 -> R) -> R) `{!IsContinuous f}
+  Theorem integral_box_continuous_S `{lem : ExcludedMiddle} `{ua : Univalence}
+      (n : nat) (f : (Fin n.+1 -> R) -> R) `{!IsContinuous f}
     (a b : Fin n.+1 -> R) (hab : forall i, a i ≤ b i)
     : integral (lebesgue_vec n.+1) (fun x => rind (vec_box a b) x * f x)
       = integral (lebesgue_vec n)
@@ -157,11 +158,10 @@ End BoxContinuous.
 
 (** * 4. Examples *)
 
-Example rind_box_snoc_zero (a b : Fin 1 -> R) (y : Fin 0 -> R)
+Example rind_box_snoc_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+    (a b : Fin 1 -> R) (y : Fin 0 -> R)
   (t : R)
   : rind (vec_box a b) (vec_snoc (y, t)) = rind (closed_interval (a (inr tt)) (b (inr tt))) t.
 Proof.
   rewrite rind_box_snoc, (rind_in _ y (fun i => Empty_rec i)). cring_paths.
 Qed.
-
-End Classical.

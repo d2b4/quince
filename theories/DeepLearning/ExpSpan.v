@@ -41,16 +41,12 @@ From Quince.Probability Require Import StoneWeierstrass.
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance open_R.
 
 (** * 1. Finite sums of continuous functions *)
 
-Lemma continuous_sum_fin `{Funext} {X : Type} (dX : X -> X -> R) `{!IsMetric dX} (n : nat)
+Lemma continuous_sum_fin `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{Funext} {X : Type} (dX : X -> X -> R) `{!IsMetric dX} (n : nat)
   (h : Fin n -> X -> R) (ch : forall i, @IsContinuous X R (open_metric dX) open_R (h i))
   : @IsContinuous X R (open_metric dX) open_R (fun x => sum_fin n (fun i => h i x)).
 Proof.
@@ -66,15 +62,19 @@ Section Box.
 
   Context `{Funext} {d : nat} (lo hi : fvec (R := R) d).
 
-  Definition box_space : Type := {x : fvec (R := R) d & vec_box lo hi x}.
+  Definition box_space `{ua : Univalence} : Type := {x : fvec (R := R) d & vec_box lo hi x}.
 
-  Definition box_dist : box_space -> box_space -> R := sub_dist sup_dist (vec_box lo hi).
+  Definition box_dist `{lem : ExcludedMiddle} `{ua : Univalence}
+      : box_space -> box_space -> R := sub_dist sup_dist (vec_box lo hi).
 
-  Example box_dist_at (x y : box_space) : box_dist x y = sup_dist x.1 y.1 := idpath.
+  Example box_dist_at `{lem : ExcludedMiddle} `{ua : Univalence}
+      (x y : box_space) : box_dist x y = sup_dist x.1 y.1 := idpath.
 
-  #[local] Instance open_box : Open box_space := open_metric box_dist.
+  #[local] Instance open_box `{lem : ExcludedMiddle} `{ua : Univalence}
+      : Open box_space := open_metric box_dist.
 
-  Lemma continuous_coord (i : Fin d) : IsContinuous (fun x : box_space => x.1 i).
+  Lemma continuous_coord `{lem : ExcludedMiddle} `{ua : Univalence}
+      (i : Fin d) : IsContinuous (fun x : box_space => x.1 i).
   Proof.
     apply (continuous_real_iff box_dist). intros x e he. apply tr. exists e. split; [exact he|].
     intros y hy. pose proof (coord_le_sup_dist y.1 x.1 i) as k.
@@ -82,7 +82,8 @@ Section Box.
     linarith.
   Qed.
 
-  Lemma continuous_dot (a : fvec (R := R) d) : IsContinuous (fun x : box_space => dot a x.1).
+  Lemma continuous_dot `{lem : ExcludedMiddle} `{ua : Univalence}
+      (a : fvec (R := R) d) : IsContinuous (fun x : box_space => dot a x.1).
   Proof.
     exact (continuous_sum_fin box_dist d (fun i x => a i * x.1 i)
              (fun i => continuous_real_scal box_dist (a i) _ (continuous_coord i))).
@@ -90,20 +91,22 @@ Section Box.
 
   (** * 3. Sums of exponentials *)
 
-  Fixpoint exp_sum (l : list (R * fvec (R := R) d)) (x : fvec (R := R) d) : R
+  Fixpoint exp_sum `{lem : ExcludedMiddle} `{ua : Univalence}
+      (l : list (R * fvec (R := R) d)) (x : fvec (R := R) d) : R
     := match l with
        | nil => 0
        | (c, a) :: l' => c * exp (dot a x) + exp_sum l' x
        end.
 
-  Example exp_sum_one (c : R) (a x : fvec (R := R) d)
+  Example exp_sum_one `{lem : ExcludedMiddle} `{ua : Univalence} (c : R) (a x : fvec (R := R) d)
     : exp_sum ((c, a) :: nil) x = c * exp (dot a x) + 0
     := idpath.
 
-  Definition exp_span (g : box_space -> R) : HProp
+  Definition exp_span `{lem : ExcludedMiddle} `{ua : Univalence} (g : box_space -> R) : HProp
     := Build_HProp (merely {l : list (R * fvec (R := R) d) & forall x, g x = exp_sum l x.1}).
 
-  Lemma exp_sum_app (l1 l2 : list (R * fvec (R := R) d)) (x : fvec (R := R) d)
+  Lemma exp_sum_app `{lem : ExcludedMiddle} `{ua : Univalence}
+      (l1 l2 : list (R * fvec (R := R) d)) (x : fvec (R := R) d)
     : exp_sum (l1 ++ l2) x = exp_sum l1 x + exp_sum l2 x.
   Proof.
     induction l1 as [|[c a] l1 IH]; cbn.
@@ -129,7 +132,8 @@ Section Box.
 
   Example exp_pairs_nil (l2 : list (R * fvec (R := R) d)) : exp_pairs nil l2 = nil := idpath.
 
-  Lemma exp_sum_scale (c : R) (a : fvec (R := R) d) (l : list (R * fvec (R := R) d))
+  Lemma exp_sum_scale `{lem : ExcludedMiddle} `{ua : Univalence}
+      (c : R) (a : fvec (R := R) d) (l : list (R * fvec (R := R) d))
     (x : fvec (R := R) d)
     : exp_sum (exp_scale c a l) x = c * exp (dot a x) * exp_sum l x.
   Proof.
@@ -138,7 +142,8 @@ Section Box.
     - rewrite IH, dot_plus_l, exp_plus. cring_paths.
   Qed.
 
-  Lemma exp_sum_mult (l1 l2 : list (R * fvec (R := R) d)) (x : fvec (R := R) d)
+  Lemma exp_sum_mult `{lem : ExcludedMiddle} `{ua : Univalence}
+      (l1 l2 : list (R * fvec (R := R) d)) (x : fvec (R := R) d)
     : exp_sum l1 x * exp_sum l2 x = exp_sum (exp_pairs l1 l2) x.
   Proof.
     induction l1 as [|[c a] l1 IH]; cbn.
@@ -146,7 +151,8 @@ Section Box.
     - rewrite exp_sum_app, exp_sum_scale, <- IH. cring_paths.
   Qed.
 
-  Global Instance isfunctionalgebra_exp_span : IsFunctionAlgebra exp_span.
+  Global Instance isfunctionalgebra_exp_span `{lem : ExcludedMiddle} `{ua : Univalence}
+      : IsFunctionAlgebra exp_span.
   Proof.
     constructor.
     - intro c. apply tr. exists ((c, 0) :: nil). intro x. cbn.
@@ -158,7 +164,8 @@ Section Box.
       reflexivity.
   Qed.
 
-  Lemma continuous_exp_sum (l : list (R * fvec (R := R) d))
+  Lemma continuous_exp_sum `{lem : ExcludedMiddle} `{ua : Univalence}
+      (l : list (R * fvec (R := R) d))
     : IsContinuous (fun x : box_space => exp_sum l x.1).
   Proof.
     induction l as [|[c a] l IH]; cbn.
@@ -169,7 +176,8 @@ Section Box.
                (fst (continuity_iff exp) continuity_exp)).
   Qed.
 
-  Lemma exp_span_continuous (g : box_space -> R) (hg : exp_span g) : IsContinuous g.
+  Lemma exp_span_continuous `{lem : ExcludedMiddle} `{ua : Univalence}
+      (g : box_space -> R) (hg : exp_span g) : IsContinuous g.
   Proof.
     (* Open sets of a metric space are a mere proposition, so continuity is. *)
     assert (hp : forall U : box_space -> HProp, IsHProp (is_open U)).
@@ -180,7 +188,7 @@ Section Box.
   Qed.
 
   (** [x ≠ y] is told apart by [e^{(x - y) · z}]. *)
-  Lemma exp_span_separates : separates_points exp_span.
+  Lemma exp_span_separates `{lem : ExcludedMiddle} `{ua : Univalence} : separates_points exp_span.
   Proof.
     intros x y hxy. apply tr.
     set (v := x.1 - y.1).
@@ -197,7 +205,8 @@ Section Box.
 
   (** * 4. Density *)
 
-  Theorem exp_span_dense (f : box_space -> R) (cf : IsContinuous f)
+  Theorem exp_span_dense `{lem : ExcludedMiddle} `{ua : Univalence}
+      (f : box_space -> R) (cf : IsContinuous f)
     : uniform_closure exp_span f.
   Proof.
     (* The compactness term is given inline: as a lemma of its own its
@@ -207,5 +216,3 @@ Section Box.
   Qed.
 
 End Box.
-
-End Classical.

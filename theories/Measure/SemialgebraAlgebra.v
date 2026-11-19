@@ -35,11 +35,6 @@ From Quince.Measure Require Import FiniteMeasure SetAlgebra SetSemialgebra.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Finite disjoint unions *)
 
 (** [D] is a disjoint sequence of members of [C], [⊥] from [N] on, with union [U]. *)
@@ -169,7 +164,7 @@ Section FiniteUnions.
         * intros n l. exact (zF (S n) (leq_succ l)).
   Qed.
 
-  Lemma fdu_meet_member (U V : X -> HProp) (fU : fdu U) (sV : C V) : fdu (U ⊓ V).
+  Lemma fdu_meet_member `{ua : Univalence} (U V : X -> HProp) (fU : fdu U) (sV : C V) : fdu (U ⊓ V).
   Proof.
     strip_truncations. destruct fU as [N [D [[[sD dD] zD] eD]]].
     refine (tr (N; (fun n => D n ⊓ V; (fun n => setsemialg_meet _ _ (sD n) sV, _, _, _)))).
@@ -181,7 +176,7 @@ Section FiniteUnions.
   Qed.
 
   (** Durrett: [A ∩ B] is the disjoint union of the [A ∩ Tⱼ]. *)
-  Lemma fdu_meet (U V : X -> HProp) (fU : fdu U) (fV : fdu V) : fdu (U ⊓ V).
+  Lemma fdu_meet `{ua : Univalence} (U V : X -> HProp) (fU : fdu U) (fV : fdu V) : fdu (U ⊓ V).
   Proof.
     refine (Trunc_rec _ fV). intros [M [E [[[sE dE] zE] eE]]].
     refine (fdu_ext (sup (fun j => U ⊓ E j)) _ _ (fdu_sup M _ (fun j => fdu_meet_member U (E j) fU (sE j)) _ _)).
@@ -193,14 +188,15 @@ Section FiniteUnions.
   Qed.
 
   (** The complement of a member, by the semialgebra's split of [⊤ \ U]. *)
-  Lemma fdu_complement_member (U : X -> HProp) (sU : C U) : fdu (complement U).
+  Lemma fdu_complement_member `{ua : Univalence} (U : X -> HProp) (sU : C U) : fdu (complement U).
   Proof.
     pose proof (setsemialg_compl U sU) as w. strip_truncations. destruct w as [N [D s]].
     exact (fdu_of_split ⊤ U _ N D s (fun x => (snd, fun nu => (tt, nu)))).
   Qed.
 
   (** Durrett: the complement of [+ᵢ Sᵢ] is the meet of the complements, by induction. *)
-  Lemma fdu_complement_sup (N : nat) : forall (D : nat -> X -> HProp) (sD : forall n, C (D n))
+  Lemma fdu_complement_sup `{ua : Univalence}
+      (N : nat) : forall (D : nat -> X -> HProp) (sD : forall n, C (D n))
     (zD : forall n, (N <= n)%nat -> D n = ⊥), fdu (complement (sup D)).
   Proof.
     induction N as [| N IH]; intros D sD zD.
@@ -215,7 +211,8 @@ Section FiniteUnions.
                  (IH _ (fun n => sD (S n)) (fun n l => zD (S n) (leq_succ l)))).
   Qed.
 
-  Lemma fdu_complement (U V : X -> HProp) (fU : fdu U) (h : forall x, V x <-> ~ U x)
+  Lemma fdu_complement `{ua : Univalence}
+      (U V : X -> HProp) (fU : fdu U) (h : forall x, V x <-> ~ U x)
     : fdu V.
   Proof.
     strip_truncations. destruct fU as [N [D [[[sD dD] zD] eD]]].
@@ -227,7 +224,7 @@ Section FiniteUnions.
   (** * 3. The algebra of finite disjoint unions *)
 
   (** Durrett's Lemma 1.1.7: [U ∪ V] is the disjoint union of [U] and [V \ U]. *)
-  Global Instance issetalgebra_finite_disjoint_unions
+  Global Instance issetalgebra_finite_disjoint_unions `{lem : ExcludedMiddle} `{ua : Univalence}
     : IsSetAlgebra (finite_disjoint_unions C).
   Proof.
     snapply Build_IsSetAlgebra.
@@ -249,5 +246,3 @@ Section FiniteUnions.
   Proof. exact (fdu_member U sU). Qed.
 
 End FiniteUnions.
-
-End Classical.

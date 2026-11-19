@@ -36,15 +36,11 @@ From Quince.MDP Require Import SoftmaxPolicy BanditSoftmax BanditSmooth
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Softmax ratios and an exponential bound *)
 
 (** [e^{-x} ≤ 1 - x/3] on [[0, 2]], from [e^{-x} (1 + x) ≤ 1]. *)
-Lemma exp_neg_le (x : R) (h0 : 0 ≤ x) (h2 : x ≤ 2) : exp (0 - x) ≤ 1 - x / 3.
+Lemma exp_neg_le `{lem : ExcludedMiddle} `{ua : Univalence}
+    (x : R) (h0 : 0 ≤ x) (h2 : x ≤ 2) : exp (0 - x) ≤ 1 - x / 3.
 Proof.
   pose proof (exp_ineq1_le x) as k.
   pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ (exp_pos (0 - x))) k) as k1.
@@ -68,14 +64,15 @@ Section Ratios.
 
   Context {B : Type} (l : list B) (ne : l <> nil).
 
-  Lemma bandit_pi_pos (θ : B -> R) (a : B) : 0 < bandit_pi l θ a.
+  Lemma bandit_pi_pos `{lem : ExcludedMiddle} `{ua : Univalence}
+      (θ : B -> R) (a : B) : 0 < bandit_pi l θ a.
   Proof.
     unfold bandit_pi, softmax_weight.
     exact (Rmult_lt_0_compat _ _ (exp_pos _) (Rinv_pos _ (softmax_Z_pos _ (fun _ => ne) _ _))).
   Qed.
 
   (** [π(a) = e^{θ(a) - θ(b)} π(b)]. *)
-  Lemma bandit_pi_ratio (θ : B -> R) (a b : B)
+  Lemma bandit_pi_ratio `{lem : ExcludedMiddle} `{ua : Univalence} (θ : B -> R) (a b : B)
     : bandit_pi l θ a = exp (θ a - θ b) * bandit_pi l θ b.
   Proof.
     unfold bandit_pi, softmax_weight. cbv beta.
@@ -103,10 +100,11 @@ Section Monotone.
   Local Notation G t := (list_sum (list_map (fun b => g t b * g t b) l)).
   Local Notation K := (INR (length l)).
 
-  Lemma iter_succ (t : nat) (a : B) : th (S t) a = th t a + η * (p t a * (r a - V t)).
+  Lemma iter_succ `{lem : ExcludedMiddle} `{ua : Univalence}
+      (t : nat) (a : B) : th (S t) a = th t a + η * (p t a * (r a - V t)).
   Proof. reflexivity. Qed.
 
-  Lemma coef_pos : 0 < ascent_coef η.
+  Lemma coef_pos `{lem : ExcludedMiddle} `{ua : Univalence} : 0 < ascent_coef η.
   Proof.
     unfold ascent_coef. apply Rmult_lt_0_compat; [exact hη0 |].
     assert (e : 1 - η / 2 = (2 - η) * / 2).
@@ -114,26 +112,28 @@ Section Monotone.
     rewrite e. exact (Rmult_lt_0_compat _ _ (ltac:(linarith) : 0 < 2 - η) (Rinv_pos _ Rlt_0_2)).
   Qed.
 
-  Lemma G_nonneg (t : nat) : 0 ≤ G t.
+  Lemma G_nonneg `{lem : ExcludedMiddle} `{ua : Univalence} (t : nat) : 0 ≤ G t.
   Proof. apply list_sum_map_nonneg. intros b _. exact (Rle_0_sqr _). Qed.
 
-  Lemma value_step (t : nat) : V t + ascent_coef η * G t ≤ V (S t).
+  Lemma value_step `{lem : ExcludedMiddle} `{ua : Univalence}
+      (t : nat) : V t + ascent_coef η * G t ≤ V (S t).
   Proof. exact (bandit_update_improves l ne r hr0 hr1 η (th t)). Qed.
 
-  Lemma value_mono (t : nat) : V t ≤ V (S t).
+  Lemma value_mono `{lem : ExcludedMiddle} `{ua : Univalence} (t : nat) : V t ≤ V (S t).
   Proof.
     pose proof (value_step t) as h.
     pose proof (Rmult_le_pos _ _ (Rlt_le_incl _ _ coef_pos) (G_nonneg t)). linarith.
   Qed.
 
-  Lemma value_mono_le (s t : nat) (h : (s <= t)%nat) : V s ≤ V t.
+  Lemma value_mono_le `{lem : ExcludedMiddle} `{ua : Univalence}
+      (s t : nat) (h : (s <= t)%nat) : V s ≤ V t.
   Proof. exact (Un_growing_le (fun t => V t) value_mono s t h). Qed.
 
-  Lemma value_bounds (t : nat) : (0 ≤ V t) * (V t ≤ 1).
+  Lemma value_bounds `{lem : ExcludedMiddle} `{ua : Univalence} (t : nat) : (0 ≤ V t) * (V t ≤ 1).
   Proof. exact (bandit_value_bounds l ne r hr0 hr1 (th t)). Qed.
 
   (** The squared gradients from [t₀] are summable. *)
-  Lemma grad_sum (t0 N : nat)
+  Lemma grad_sum `{lem : ExcludedMiddle} `{ua : Univalence} (t0 N : nat)
     : ascent_coef η * sum_range (fun k => G (k + t0)%nat) N ≤ 1.
   Proof.
     assert (h : ascent_coef η * sum_range (fun k => G (k + t0)%nat) N ≤ V (N + t0)%nat - V t0).
@@ -156,9 +156,7 @@ End Monotone.
 (** * 3. Examples *)
 
 (** At [x = 0] both sides of the exponential bound are 1. *)
-Example exp_neg_le_zero : exp (0 - 0) = 1 - 0 / 3.
+Example exp_neg_le_zero `{lem : ExcludedMiddle} `{ua : Univalence} : exp (0 - 0) = 1 - 0 / 3.
 Proof.
   transitivity (exp 0); [apply ap; cring_paths |]. rewrite exp_0. cring_paths.
 Qed.
-
-End Classical.

@@ -28,19 +28,15 @@ From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel MeasurableRe
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 
 (** * 1. The approximants *)
 
 (** [y / (y² + c)], continuous for [c > 0]. *)
-Definition inv_approx (c y : R) : R := y * / (y * y + c).
+Definition inv_approx `{lem : ExcludedMiddle} `{ua : Univalence} (c y : R) : R := y * / (y * y + c).
 
-Lemma continuity_inv_approx (c : R) (hc : 0 < c) (y : R) : continuity_pt (inv_approx c) y.
+Lemma continuity_inv_approx `{lem : ExcludedMiddle} `{ua : Univalence}
+    (c : R) (hc : 0 < c) (y : R) : continuity_pt (inv_approx c) y.
 Proof.
   assert (hd : 0 < y * y + c) by (pose proof (Rle_0_sqr y); linarith).
   unfold inv_approx. refine (continuity_pt_mult idmap (fun u => / (u * u + c)) y (continuity_pt_id y) _).
@@ -50,7 +46,7 @@ Proof.
                                        (continuity_pt_id y)) (continuity_pt_const c y)).
 Qed.
 
-Lemma inv_approx_cv (y : R)
+Lemma inv_approx_cv `{lem : ExcludedMiddle} `{ua : Univalence} (y : R)
   : Un_cv (fun k => inv_approx (/ INR (S k)) y) (/ y).
 Proof.
   unfold inv_approx. destruct (dec (y = 0)) as [z | z].
@@ -75,7 +71,8 @@ Section Reciprocal.
 
   Context {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}.
 
-  Lemma measurable_real_inv (f : X -> R) `{!IsMeasurableMap f}
+  Lemma measurable_real_inv `{lem : ExcludedMiddle} `{ua : Univalence}
+      (f : X -> R) `{!IsMeasurableMap f}
     : IsMeasurableMap (fun x => / f x).
   Proof.
     pose proof (_ : IsMeasurableMap f) as mf.
@@ -90,7 +87,5 @@ End Reciprocal.
 (** * 3. Examples *)
 
 (** At [0] every approximant is [0]. *)
-Example inv_approx_zero (c : R) : inv_approx c 0 = 0.
+Example inv_approx_zero `{lem : ExcludedMiddle} `{ua : Univalence} (c : R) : inv_approx c 0 = 0.
 Proof. unfold inv_approx. cring_paths. Qed.
-
-End Classical.

@@ -24,11 +24,6 @@ From Quince.Reals Require Import Axioms Derived Order Inequalities.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * The list of labels below [N] *)
 
 Section Labels.
@@ -36,33 +31,36 @@ Section Labels.
   Context {J : Type} `{IsHSet J}.
 
   (** [1] if [i = j], else [0]. *)
-  Definition label_delta (i j : J) : R
+  Definition label_delta `{lem : ExcludedMiddle} (i j : J) : R
     := match LEM (i = j) _ with inl _ => 1 | inr _ => 0 end.
 
-  Lemma label_delta_eq (i : J) : label_delta i i = 1.
+  Lemma label_delta_eq `{lem : ExcludedMiddle} (i : J) : label_delta i i = 1.
   Proof.
     unfold label_delta. destruct (LEM (i = i) _) as [_ | n]; [reflexivity | destruct (n idpath)].
   Qed.
 
-  Lemma label_delta_neq (i j : J) (n : i <> j) : label_delta i j = 0.
+  Lemma label_delta_neq `{lem : ExcludedMiddle} (i j : J) (n : i <> j) : label_delta i j = 0.
   Proof.
     unfold label_delta. destruct (LEM (i = j) _) as [p | _]; [destruct (n p) | reflexivity].
   Qed.
 
   (** [1] if the [k]th label is [j], else [0]. *)
-  Definition label_mask (a : nat -> option J) (j : J) (k : nat) : R
+  Definition label_mask `{lem : ExcludedMiddle} (a : nat -> option J) (j : J) (k : nat) : R
     := match a k with Some i => label_delta i j | None => 0 end.
 
-  Lemma label_mask_nonneg (a : nat -> option J) (j : J) (k : nat) : 0 ≤ label_mask a j k.
+  Lemma label_mask_nonneg `{lem : ExcludedMiddle} `{ua : Univalence}
+      (a : nat -> option J) (j : J) (k : nat) : 0 ≤ label_mask a j k.
   Proof.
     unfold label_mask, label_delta. destruct (a k) as [i |]; [| exact (Rle_refl 0)].
     destruct (LEM (i = j) _); [exact (Rlt_le_incl _ _ Rlt_0_1) | exact (Rle_refl 0)].
   Qed.
 
   (** How often [i] occurs in [l]. *)
-  Definition label_count (l : list J) (i : J) : R := list_sum (list_map (label_delta i) l).
+  Definition label_count `{lem : ExcludedMiddle}
+      (l : list J) (i : J) : R := list_sum (list_map (label_delta i) l).
 
-  Lemma label_count_not_in (l : list J) (i : J) (n : ~ InList i l) : label_count l i = 0.
+  Lemma label_count_not_in `{lem : ExcludedMiddle} `{ua : Univalence}
+      (l : list J) (i : J) (n : ~ InList i l) : label_count l i = 0.
   Proof.
     induction l as [| j l IH]; [reflexivity |].
     change (label_delta i j + label_count l i = 0).
@@ -70,7 +68,8 @@ Section Labels.
   Qed.
 
   (** The labels of [0, ..., N - 1], each once. *)
-  Fixpoint label_list (a : nat -> option J) (N : nat) : list J
+  Fixpoint label_list `{lem : ExcludedMiddle} `{ua : Univalence}
+      (a : nat -> option J) (N : nat) : list J
     := match N with
        | O => nil
        | S N => match a N with
@@ -83,7 +82,7 @@ Section Labels.
        end.
 
   (** Every label counts [0] or [1] times, and a label below [N] once. *)
-  Lemma label_list_spec (a : nat -> option J) (N : nat)
+  Lemma label_list_spec `{lem : ExcludedMiddle} `{ua : Univalence} (a : nat -> option J) (N : nat)
     : ((forall i, (label_count (label_list a N) i = 0) + (label_count (label_list a N) i = 1))
        * (forall k, (k < N)%nat
             -> match a k with
@@ -119,7 +118,8 @@ Section Labels.
   (** Summing [Σ_{k < N, α k = j} c k] over a list [l] in which each
       label below [N] occurs once gives [Σ_{k < N} c k], when [c k = 0]
       for the unlabelled [k]. *)
-  Lemma label_sum (a : nat -> option J) (c : nat -> R) (l : list J) (N : nat)
+  Lemma label_sum `{lem : ExcludedMiddle} `{ua : Univalence}
+      (a : nat -> option J) (c : nat -> R) (l : list J) (N : nat)
     (hc : forall k, (k < N)%nat
             -> match a k with Some i => label_count l i = 1 | None => c k = 0 end)
     : list_sum (list_map (fun j => sum_range (fun k => label_mask a j k * c k) N) l) = sum_range c N.
@@ -138,7 +138,7 @@ Section Labels.
 End Labels.
 
 (** The labels [0, 0] give the list [0]. *)
-Example label_list_example
+Example label_list_example `{lem : ExcludedMiddle} `{ua : Univalence}
   : label_list (fun _ => Some 0%nat) 2 = cons 0%nat nil.
 Proof.
   cbn [label_list].
@@ -147,5 +147,3 @@ Proof.
   change (label_delta 0%nat 0%nat + 0 = 0) in z. rewrite label_delta_eq in z.
   destruct (R1_neq_R0 ((Rplus_0_r 1)^ @ z)).
 Qed.
-
-End Classical.

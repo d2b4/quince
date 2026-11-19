@@ -58,11 +58,6 @@ From Quince.DeepLearning Require Import QuadSystem.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The projection onto the complement of a span *)
 
 Section Complement.
@@ -76,7 +71,8 @@ Section Complement.
     := fun i => if T i then X i else 0.
 
   (** [P̄_T x = x - Π_T x]. *)
-  Definition cproj (T : Fin N -> Bool) (x : fvec (R := R) d) : fvec (R := R) d
+  Definition cproj `{lem : ExcludedMiddle} `{ua : Univalence}
+      (T : Fin N -> Bool) (x : fvec (R := R) d) : fvec (R := R) d
     := x - orth_proj (mask T) x.
 
   Lemma mask_true (T : Fin N -> Bool) (i : Fin N) (e : T i = true) : mask T i = X i.
@@ -87,7 +83,7 @@ Section Complement.
 
   (** A vector orthogonal to the points of [T] is orthogonal to the
       masked points. *)
-  Lemma mask_orth (T : Fin N -> Bool) (z : fvec (R := R) d)
+  Lemma mask_orth `{ua : Univalence} (T : Fin N -> Bool) (z : fvec (R := R) d)
     (h : forall i, T i = true -> dot (X i) z = 0) (i : Fin N)
     : dot (mask T i) z = 0.
   Proof.
@@ -96,22 +92,26 @@ Section Complement.
     - rewrite (mask_false T i e). exact (dot_zero_l z).
   Qed.
 
-  Lemma dot_cproj_l (T : Fin N -> Bool) (x z : fvec (R := R) d)
+  Lemma dot_cproj_l `{lem : ExcludedMiddle} `{ua : Univalence}
+      (T : Fin N -> Bool) (x z : fvec (R := R) d)
     : dot (cproj T x) z = dot x z - dot (orth_proj (mask T) x) z.
   Proof. unfold cproj. rewrite dot_plus_l, dot_neg_l. reflexivity. Qed.
 
-  Lemma mask_cproj (T : Fin N -> Bool) (x : fvec (R := R) d) (i : Fin N)
+  Lemma mask_cproj `{lem : ExcludedMiddle} `{ua : Univalence}
+      (T : Fin N -> Bool) (x : fvec (R := R) d) (i : Fin N)
     : dot (mask T i) (cproj T x) = 0.
   Proof. rewrite dot_comm. exact (orth_proj_residual (mask T) x i). Qed.
 
-  Lemma cproj_orth (T : Fin N -> Bool) (x : fvec (R := R) d) (i : Fin N)
+  Lemma cproj_orth `{lem : ExcludedMiddle} `{ua : Univalence}
+      (T : Fin N -> Bool) (x : fvec (R := R) d) (i : Fin N)
     (e : T i = true)
     : dot (X i) (cproj T x) = 0.
   Proof. rewrite <- (mask_true T i e). exact (mask_cproj T x i). Qed.
 
   (** [P̄_T x] is the only [p] with [x - p] in the span and [p]
       orthogonal to it. *)
-  Lemma cproj_unique (T : Fin N -> Bool) (x p : fvec (R := R) d)
+  Lemma cproj_unique `{lem : ExcludedMiddle} `{ua : Univalence}
+      (T : Fin N -> Bool) (x p : fvec (R := R) d)
     (hs : span (mask T) (x - p)) (ho : forall i, dot (mask T i) p = 0)
     : cproj T x = p.
   Proof.
@@ -127,18 +127,21 @@ Section Complement.
     change (cproj T x j + - p j = 0) in vj. linarith.
   Qed.
 
-  Lemma in_span_sub_self (T : Fin N -> Bool) (z : fvec (R := R) d)
+  Lemma in_span_sub_self `{lem : ExcludedMiddle} `{ua : Univalence}
+      (T : Fin N -> Bool) (z : fvec (R := R) d)
     : span (mask T) (z - z).
   Proof. apply span_of_perp. intros w hw. rewrite dot_plus_l, dot_neg_l. cring_paths. Qed.
 
   (** [P̄_T] fixes the vectors orthogonal to the points of [T]. *)
-  Lemma cproj_fix (T : Fin N -> Bool) (z : fvec (R := R) d)
+  Lemma cproj_fix `{lem : ExcludedMiddle} `{ua : Univalence}
+      (T : Fin N -> Bool) (z : fvec (R := R) d)
     (ho : forall i, dot (mask T i) z = 0)
     : cproj T z = z.
   Proof. exact (cproj_unique T z z (in_span_sub_self T z) ho). Qed.
 
   (** [P̄_T] kills their span. *)
-  Lemma cproj_zero (T : Fin N -> Bool) (z : fvec (R := R) d)
+  Lemma cproj_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+      (T : Fin N -> Bool) (z : fvec (R := R) d)
     (hs : span (mask T) z)
     : cproj T z = 0.
   Proof.
@@ -148,7 +151,8 @@ Section Complement.
     - intro i. exact (dot_zero_r _).
   Qed.
 
-  Lemma in_span_of_cproj_zero (T : Fin N -> Bool) (z : fvec (R := R) d)
+  Lemma in_span_of_cproj_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+      (T : Fin N -> Bool) (z : fvec (R := R) d)
     (h0 : cproj T z = 0)
     : span (mask T) z.
   Proof.
@@ -157,11 +161,13 @@ Section Complement.
     pose proof (perp_of_span (mask T) _ (orth_proj_span (mask T) z) w hw). linarith.
   Qed.
 
-  Lemma cproj_idem (T : Fin N -> Bool) (u : fvec (R := R) d)
+  Lemma cproj_idem `{lem : ExcludedMiddle} `{ua : Univalence}
+      (T : Fin N -> Bool) (u : fvec (R := R) d)
     : cproj T (cproj T u) = cproj T u.
   Proof. exact (cproj_fix T _ (mask_cproj T u)). Qed.
 
-  Theorem cproj_self_adj (T : Fin N -> Bool) (u v : fvec (R := R) d)
+  Theorem cproj_self_adj `{lem : ExcludedMiddle} `{ua : Univalence}
+      (T : Fin N -> Bool) (u v : fvec (R := R) d)
     : dot (cproj T u) v = dot u (cproj T v).
   Proof.
     assert (h1 : dot (orth_proj (mask T) u) (cproj T v) = 0).
@@ -175,7 +181,8 @@ Section Complement.
     linarith.
   Qed.
 
-  Lemma cproj_minus (T : Fin N -> Bool) (u v : fvec (R := R) d)
+  Lemma cproj_minus `{lem : ExcludedMiddle} `{ua : Univalence}
+      (T : Fin N -> Bool) (u v : fvec (R := R) d)
     : cproj T (u - v) = cproj T u - cproj T v.
   Proof.
     apply eq_of_dot_all. intro z.
@@ -189,7 +196,8 @@ Section Complement.
 
   Definition SubIdx (T T' : Fin N -> Bool) : Type := forall i, T i = true -> T' i = true.
 
-  Lemma in_span_mask_mono (T T' : Fin N -> Bool) (h : SubIdx T T') (w : fvec (R := R) d)
+  Lemma in_span_mask_mono `{lem : ExcludedMiddle} `{ua : Univalence}
+      (T T' : Fin N -> Bool) (h : SubIdx T T') (w : fvec (R := R) d)
     (hw : span (mask T) w)
     : span (mask T') w.
   Proof.
@@ -197,13 +205,15 @@ Section Complement.
     rewrite <- (mask_true T' i (h i e)). exact (hz i).
   Qed.
 
-  Lemma cproj_nest_l (T T' : Fin N -> Bool) (h : SubIdx T T') (u : fvec (R := R) d)
+  Lemma cproj_nest_l `{lem : ExcludedMiddle} `{ua : Univalence}
+      (T T' : Fin N -> Bool) (h : SubIdx T T') (u : fvec (R := R) d)
     : cproj T (cproj T' u) = cproj T' u.
   Proof.
     apply cproj_fix. apply mask_orth. intros i e. exact (cproj_orth T' u i (h i e)).
   Qed.
 
-  Lemma cproj_nest_r (T T' : Fin N -> Bool) (h : SubIdx T T') (u : fvec (R := R) d)
+  Lemma cproj_nest_r `{lem : ExcludedMiddle} `{ua : Univalence}
+      (T T' : Fin N -> Bool) (h : SubIdx T T') (u : fvec (R := R) d)
     : cproj T' (cproj T u) = cproj T' u.
   Proof.
     apply eq_of_dot_all. intro z.
@@ -214,7 +224,8 @@ Section Complement.
 
   (** The corrected eq. 61: [P̄_{T ∪ S} = P̄_T (I - Π)], with [Π] the
       projection onto the span of the projected points of [S]. *)
-  Theorem cproj_step (T S : Fin N -> Bool) (u : fvec (R := R) d)
+  Theorem cproj_step `{lem : ExcludedMiddle} `{ua : Univalence}
+      (T S : Fin N -> Bool) (u : fvec (R := R) d)
     : cproj (fun i => orb (T i) (S i)) u
       = cproj T u - orth_proj (fun i => cproj T (mask S i)) (cproj T u).
   Proof.
@@ -259,37 +270,41 @@ Section Complement.
   (** * 3. The blocks of eq. 114 and Lemma 18 *)
 
   (** [Q = P̄_T - P̄_{T'}], the paper's [Q_k = P_k P̄_{k-1}]. *)
-  Definition bproj (T T' : Fin N -> Bool) (u : fvec (R := R) d) : fvec (R := R) d
+  Definition bproj `{lem : ExcludedMiddle} `{ua : Univalence}
+      (T T' : Fin N -> Bool) (u : fvec (R := R) d) : fvec (R := R) d
     := cproj T u - cproj T' u.
 
   Section Block.
 
     Context (T T' : Fin N -> Bool) (hT : SubIdx T T').
 
-    Lemma bproj_self_adj (u v : fvec (R := R) d)
+    Lemma bproj_self_adj `{lem : ExcludedMiddle} `{ua : Univalence} (u v : fvec (R := R) d)
       : dot (bproj T T' u) v = dot u (bproj T T' v).
     Proof.
       unfold bproj. rewrite dot_plus_l, dot_neg_l, dot_plus_r, dot_neg_r, !cproj_self_adj.
       reflexivity.
     Qed.
 
-    Lemma cproj_bproj (u : fvec (R := R) d) : cproj T (bproj T T' u) = bproj T T' u.
+    Lemma cproj_bproj `{lem : ExcludedMiddle} `{ua : Univalence}
+        (u : fvec (R := R) d) : cproj T (bproj T T' u) = bproj T T' u.
     Proof. unfold bproj. rewrite cproj_minus, cproj_idem, (cproj_nest_l T T' hT). reflexivity. Qed.
 
-    Lemma cproj'_bproj (u : fvec (R := R) d) : cproj T' (bproj T T' u) = 0.
+    Lemma cproj'_bproj `{lem : ExcludedMiddle} `{ua : Univalence}
+        (u : fvec (R := R) d) : cproj T' (bproj T T' u) = 0.
     Proof.
       unfold bproj. rewrite cproj_minus, cproj_idem, (cproj_nest_r T T' hT).
       apply path_forall; intro j. change (cproj T' u j + - cproj T' u j = 0). cring_paths.
     Qed.
 
-    Lemma bproj_idem (u : fvec (R := R) d) : bproj T T' (bproj T T' u) = bproj T T' u.
+    Lemma bproj_idem `{lem : ExcludedMiddle} `{ua : Univalence}
+        (u : fvec (R := R) d) : bproj T T' (bproj T T' u) = bproj T T' u.
     Proof.
       unfold bproj at 1. rewrite cproj_bproj, cproj'_bproj.
       apply path_forall; intro j. change (bproj T T' u j + - 0 = bproj T T' u j). cring_paths.
     Qed.
 
     (** Eq. 116: the projected points of [D] span the range of [Q]. *)
-    Theorem bproj_rank (D : Fin N -> Bool)
+    Theorem bproj_rank `{lem : ExcludedMiddle} `{ua : Univalence} (D : Fin N -> Bool)
       (hD : forall i, T' i = true -> ((T i = true) + (D i = true))%type)
       (z : fvec (R := R) d) (hz : bproj T T' z = z)
       (ho : forall i, dot (bproj T T' (mask D i)) z = 0)
@@ -305,7 +320,7 @@ Section Complement.
     Qed.
 
     (** Lemma 18 for the block, with eq. 112's sum over the points of [D]. *)
-    Theorem block_lemma18 (D : Fin N -> Bool)
+    Theorem block_lemma18 `{lem : ExcludedMiddle} `{ua : Univalence} (D : Fin N -> Bool)
       (hD : forall i, T' i = true -> ((T i = true) + (D i = true))%type)
       (beta : Fin N -> R) (hb : forall i, 0 < beta i) (r : fvec (R := R) d)
       : {w : fvec (R := R) d
@@ -317,7 +332,8 @@ Section Complement.
 
     (** Eq. 113: a vector of the block's range has [P_{k-1} w = 0], that
         is [P̄_{k-1} w = w], and [P̄_k w = 0]. *)
-    Corollary block_constraints (w : fvec (R := R) d) (hw : bproj T T' w = w)
+    Corollary block_constraints `{lem : ExcludedMiddle} `{ua : Univalence}
+        (w : fvec (R := R) d) (hw : bproj T T' w = w)
       : (cproj T w = w) * (cproj T' w = 0).
     Proof.
       split.
@@ -344,18 +360,19 @@ Section Examples.
   (** With no index in [T], the mask is [0]. *)
   Example mask_empty (i : Fin N) : mask X (fun _ => false) i = 0 := idpath.
 
-  Example cproj_at (T : Fin N -> Bool) (x : fvec (R := R) d)
+  Example cproj_at `{lem : ExcludedMiddle} `{ua : Univalence}
+      (T : Fin N -> Bool) (x : fvec (R := R) d)
     : cproj X T x = x - orth_proj (mask X T) x
     := idpath.
 
-  Example bproj_at (T T' : Fin N -> Bool) (u : fvec (R := R) d)
+  Example bproj_at `{lem : ExcludedMiddle} `{ua : Univalence}
+      (T T' : Fin N -> Bool) (u : fvec (R := R) d)
     : bproj X T T' u = cproj X T u - cproj X T' u
     := idpath.
 
   (** With no index in [T], [P̄_T] is the identity. *)
-  Example cproj_empty (x : fvec (R := R) d) : cproj X (fun _ => false) x = x.
+  Example cproj_empty `{lem : ExcludedMiddle} `{ua : Univalence}
+      (x : fvec (R := R) d) : cproj X (fun _ => false) x = x.
   Proof. apply cproj_fix. intro i. exact (dot_zero_l x). Qed.
 
 End Examples.
-
-End Classical.

@@ -45,13 +45,9 @@ Local Open Scope hierarchy_scope.
 Ltac nonzero :=
   repeat split; first [apply Rlt_neq; assumption | exact (Rlt_neq _ Rlt_0_2)].
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** A small bound used twice below. *)
-Lemma mult_lt_of_lt_div (c a d : R) (hc : 0 ≤ c) (ha : 0 < a) (hd : d < a / (c + 1))
+Lemma mult_lt_of_lt_div `{lem : ExcludedMiddle} `{ua : Univalence}
+    (c a d : R) (hc : 0 ≤ c) (ha : 0 < a) (hd : d < a / (c + 1))
   : c * d < a.
 Proof.
   assert (h1 : 0 < c + 1) by linarith.
@@ -72,11 +68,13 @@ Section Linear.
 
   (** The kernel, [KernelImage]'s as a proposition. *)
 
-  Definition kernel_hprop : V -> HProp := fun v => Build_HProp (kernel (eB := 0) f v).
+  Definition kernel_hprop `{ua : Univalence}
+      : V -> HProp := fun v => Build_HProp (kernel (eB := 0) f v).
 
-  Example kernel_hprop_at (v : V) : kernel_hprop v = Build_HProp (f v = 0) := idpath.
+  Example kernel_hprop_at `{ua : Univalence}
+      (v : V) : kernel_hprop v = Build_HProp (f v = 0) := idpath.
 
-  Global Instance issubmodule_kernel_hprop : IsSubmodule (R := R) kernel_hprop
+  Global Instance issubmodule_kernel_hprop `{ua : Univalence} : IsSubmodule (R := R) kernel_hprop
     := issubmodule_kernel f.
 
 End Linear.
@@ -86,12 +84,13 @@ Section Functional.
   Context {V : Type} `{Plus V, Zero V, Neg V, Scalar R V} (ip : V -> V -> R)
     `{!IsInnerProduct V ip}.
 
-  Definition IsBounded (f : V -> R) : Type
+  Definition IsBounded `{lem : ExcludedMiddle} `{ua : Univalence} (f : V -> R) : Type
     := merely {c : R & prod (0 ≤ c) (forall v : V, Rabs (f v) ≤ c * inner_norm ip v)}.
 
   Context (f : V -> R) `{!IsModuleHom (R := R) f}.
 
-  Lemma functional_dist (c : R) (hb : forall v : V, Rabs (f v) ≤ c * inner_norm ip v)
+  Lemma functional_dist `{lem : ExcludedMiddle} `{ua : Univalence}
+      (c : R) (hb : forall v : V, Rabs (f v) ≤ c * inner_norm ip v)
     (x y : V)
     : Rdist (f x) (f y) ≤ c * inner_dist ip x y.
   Proof. unfold Rdist, inner_dist. rewrite <- (modulehom_minus f). exact (hb _). Qed.
@@ -100,10 +99,12 @@ Section Functional.
 
   Context `{Funext}.
 
-  #[local] Instance open_V : Open V := open_metric (inner_dist ip).
+  #[local] Instance open_V `{lem : ExcludedMiddle} `{ua : Univalence}
+      : Open V := open_metric (inner_dist ip).
   #[local] Existing Instance open_R.
 
-  Theorem continuous_of_bounded (b : IsBounded f) : IsContinuous f.
+  Theorem continuous_of_bounded `{lem : ExcludedMiddle} `{ua : Univalence}
+      (b : IsBounded f) : IsContinuous f.
   Proof.
     apply (continuous_of_continuous_at (inner_dist ip) f). intro x.
     apply (snd (continuous_at_metric_iff (inner_dist ip) Rdist f x)). intros e he.
@@ -114,7 +115,8 @@ Section Functional.
 
   (** * 3. Continuous functionals are bounded *)
 
-  Theorem bounded_of_continuous (cf : IsContinuous f) : IsBounded f.
+  Theorem bounded_of_continuous `{lem : ExcludedMiddle} `{ua : Univalence}
+      (cf : IsContinuous f) : IsBounded f.
   Proof.
     pose proof (fst (continuous_at_metric_iff (inner_dist ip) Rdist f 0)
                   (continuous_at_of_continuous f 0) 1 Rlt_0_1) as h.
@@ -148,7 +150,8 @@ Section Functional.
 
   (** * 4. The kernel is closed *)
 
-  Theorem closed_kernel (b : IsBounded f) : closed (kernel_hprop f).
+  Theorem closed_kernel `{lem : ExcludedMiddle} `{ua : Univalence}
+      (b : IsBounded f) : closed (kernel_hprop f).
   Proof. exact (closed_level_eq (inner_dist ip) f (continuous_of_bounded b) 0). Qed.
 
 End Functional.
@@ -163,15 +166,14 @@ Section Inner.
   Global Instance ismodulehom_inner (z : V) : IsModuleHom (R := R) (ip z).
   Proof. split; [exact (inner_plus_r ip z) | exact (fun r v => inner_scalar_r ip r z v)]. Qed.
 
-  Lemma isbounded_inner (z : V) : IsBounded ip (ip z).
+  Lemma isbounded_inner `{lem : ExcludedMiddle} `{ua : Univalence} (z : V) : IsBounded ip (ip z).
   Proof. exact (tr (inner_norm ip z; (inner_norm_nonneg ip z, inner_abs_le_norm ip z))). Qed.
 
-  Lemma inner_ext (u v : V) (h : forall y, ip u y = ip v y) : u = v.
+  Lemma inner_ext `{lem : ExcludedMiddle} `{ua : Univalence}
+      (u v : V) (h : forall y, ip u y = ip v y) : u = v.
   Proof.
     apply (group_eq_of_op_inv (op := plus)). apply (inner_self_zero ip).
     rewrite (inner_plus_l ip), (inner_neg_l ip), (h (u - v)). cring_paths.
   Qed.
 
 End Inner.
-
-End Classical.

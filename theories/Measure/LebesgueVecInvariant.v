@@ -42,11 +42,6 @@ From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 #[local] Existing Instance measurable_ennreal.
@@ -64,7 +59,8 @@ Section LebesgueVecInvariant.
 
   (** * 1. Reflection on [R] *)
 
-  Corollary lebesgue_reflect (A : R -> HProp) : lebesgue (fun x => A (- x)) = lebesgue A.
+  Corollary lebesgue_reflect `{lem : ExcludedMiddle} `{ua : Univalence}
+      (A : R -> HProp) : lebesgue (fun x => A (- x)) = lebesgue A.
   Proof.
     refine (ap lebesgue _ @ lebesgue_outer_reflect A). apply path_subset; intros x w.
     - refine (tr (- x; (w, _))). cring_paths.
@@ -75,14 +71,15 @@ Section LebesgueVecInvariant.
 
   (** * 2. Translations *)
 
-  Global Instance measurable_vec_shift (n : nat) (v : Fin n -> R)
+  Global Instance measurable_vec_shift `{lem : ExcludedMiddle} `{ua : Univalence}
+      (n : nat) (v : Fin n -> R)
     : IsMeasurableMap (@vec_shift n v).
   Proof.
     apply measurable_into_vec. intros i. pose proof (measurable_vec_coord n i).
     exact (measurable_compose (fun x : Fin n -> R => x i) (fun t => t - v i)).
   Qed.
 
-  Lemma vec_shift_box (n : nat) (v a b : Fin n -> R)
+  Lemma vec_shift_box `{lem : ExcludedMiddle} `{ua : Univalence} (n : nat) (v a b : Fin n -> R)
     : preimage (vec_shift v) (vec_box a b) = vec_box (fun i => a i + v i) (fun i => b i + v i).
   Proof.
     apply path_subset; intros x w i; destruct (w i) as [l u]; unfold vec_shift in *; cbn in l, u |- *;
@@ -95,7 +92,8 @@ End LebesgueVecInvariant.
     [HasTrChoice 0 nat] as its own arguments, as is
     [lebesgue_vec_permute], in the form Measure/LinearElementary's
     induction over the factors uses. *)
-Theorem lebesgue_vec_translate `{HasTrChoice 0 nat} (n : nat)
+Theorem lebesgue_vec_translate `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{HasTrChoice 0 nat} (n : nat)
   (v : Fin n -> R) (E : (Fin n -> R) -> HProp) (mE : is_measurable E)
   : lebesgue_vec n (preimage (vec_shift v) E) = lebesgue_vec n E.
 Proof.
@@ -114,7 +112,8 @@ Section TranslateIntegral.
 
   Context `{HasTrChoice 0 nat}.
 
-  Theorem lintegral_lebesgue_vec_translate (n : nat) (v : Fin n -> R)
+  Theorem lintegral_lebesgue_vec_translate `{lem : ExcludedMiddle} `{ua : Univalence}
+      (n : nat) (v : Fin n -> R)
     (f : (Fin n -> R) -> ennreal) `{!IsMeasurableMap f}
     : lintegral (lebesgue_vec n) (fun x => f (vec_shift v x)) = lintegral (lebesgue_vec n) f.
   Proof.
@@ -125,7 +124,8 @@ Section TranslateIntegral.
     exact (lintegral_agree _ _ (lebesgue_vec_translate n v) f).
   Qed.
 
-  Theorem integral_lebesgue_vec_translate (n : nat) (v : Fin n -> R)
+  Theorem integral_lebesgue_vec_translate `{lem : ExcludedMiddle} `{ua : Univalence}
+      (n : nat) (v : Fin n -> R)
     (f : (Fin n -> R) -> R) `{!IsMeasurableMap f}
     : integral (lebesgue_vec n) (fun x => f (vec_shift v x)) = integral (lebesgue_vec n) f.
   Proof.
@@ -144,11 +144,12 @@ Section Permute.
 
   Context `{HasTrChoice 0 nat}.
 
-  Global Instance measurable_vec_permute (n : nat) (e : Fin n <~> Fin n)
+  Global Instance measurable_vec_permute `{lem : ExcludedMiddle} `{ua : Univalence}
+      (n : nat) (e : Fin n <~> Fin n)
     : IsMeasurableMap (fun x : Fin n -> R => fun i => x (e i)).
   Proof. apply measurable_into_vec. intros i. exact (measurable_vec_coord n (e i)). Qed.
 
-  Lemma vec_permute_box (n : nat) (e : Fin n <~> Fin n) (a b : Fin n -> R)
+  Lemma vec_permute_box `{ua : Univalence} (n : nat) (e : Fin n <~> Fin n) (a b : Fin n -> R)
     : preimage (fun x : Fin n -> R => fun i => x (e i)) (vec_box a b)
       = vec_box (fun j => a (e^-1 j)) (fun j => b (e^-1 j)).
   Proof.
@@ -159,7 +160,8 @@ Section Permute.
 
 End Permute.
 
-Theorem lebesgue_vec_permute `{HasTrChoice 0 nat} (n : nat)
+Theorem lebesgue_vec_permute `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{HasTrChoice 0 nat} (n : nat)
   (e : Fin n <~> Fin n) (E : (Fin n -> R) -> HProp) (mE : is_measurable E)
   : lebesgue_vec n (preimage (fun x : Fin n -> R => fun i => x (e i)) E) = lebesgue_vec n E.
 Proof.
@@ -178,7 +180,8 @@ Section PermuteIntegral.
 
   Context `{HasTrChoice 0 nat}.
 
-  Theorem lintegral_lebesgue_vec_permute (n : nat) (e : Fin n <~> Fin n)
+  Theorem lintegral_lebesgue_vec_permute `{lem : ExcludedMiddle} `{ua : Univalence}
+      (n : nat) (e : Fin n <~> Fin n)
     (f : (Fin n -> R) -> ennreal) `{!IsMeasurableMap f}
     : lintegral (lebesgue_vec n) (fun x => f (fun i => x (e i))) = lintegral (lebesgue_vec n) f.
   Proof.
@@ -189,7 +192,8 @@ Section PermuteIntegral.
     exact (lintegral_agree _ _ (lebesgue_vec_permute n e) f).
   Qed.
 
-  Theorem integral_lebesgue_vec_permute (n : nat) (e : Fin n <~> Fin n)
+  Theorem integral_lebesgue_vec_permute `{lem : ExcludedMiddle} `{ua : Univalence}
+      (n : nat) (e : Fin n <~> Fin n)
     (f : (Fin n -> R) -> R) `{!IsMeasurableMap f}
     : integral (lebesgue_vec n) (fun x => f (fun i => x (e i))) = integral (lebesgue_vec n) f.
   Proof.
@@ -201,5 +205,3 @@ Section PermuteIntegral.
   Qed.
 
 End PermuteIntegral.
-
-End Classical.

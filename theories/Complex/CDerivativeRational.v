@@ -25,14 +25,9 @@ From Quince.Analysis Require Import Sequences Complex ComplexModulus.
 From Quince.Complex Require Import CLimit CLimitAlgebra CDerivative.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Reciprocals and quotients *)
 
-Lemma C_derivable_pt_lim_inv_id (w0 : C) (ne : w0 <> 0)
+Lemma C_derivable_pt_lim_inv_id `{lem : ExcludedMiddle} `{ua : Univalence} (w0 : C) (ne : w0 <> 0)
   : C_derivable_pt_lim (fun w => / w) w0 (- (/ w0 * / w0)).
 Proof.
   pose proof (C_limit_shift _ _ _ (C_limit_id w0)) as c.
@@ -53,7 +48,8 @@ Proof.
   - cring_paths.
 Qed.
 
-Lemma C_derivable_pt_lim_inv (f : C -> C) (z l : C) (hz : f z <> 0)
+Lemma C_derivable_pt_lim_inv `{lem : ExcludedMiddle} `{ua : Univalence}
+    (f : C -> C) (z l : C) (hz : f z <> 0)
   : C_derivable_pt_lim f z l
     -> C_derivable_pt_lim (fun w => / f w) z (- (l / (f z * f z))).
 Proof.
@@ -64,7 +60,8 @@ Proof.
   rewrite (decfield_inv_mult _ _ hz hz). cring_paths.
 Qed.
 
-Lemma C_derivable_pt_lim_div (f g : C -> C) (z l m : C) (hz : g z <> 0)
+Lemma C_derivable_pt_lim_div `{lem : ExcludedMiddle} `{ua : Univalence}
+    (f g : C -> C) (z l m : C) (hz : g z <> 0)
   : C_derivable_pt_lim f z l -> C_derivable_pt_lim g z m
     -> C_derivable_pt_lim (fun w => f w / g w) z ((l * g z - f z * m) / (g z * g z)).
 Proof.
@@ -80,14 +77,14 @@ Qed.
 
 (** * 2. Powers and polynomials *)
 
-Lemma C_of_R_INR_S (n : nat) : C_of_R (INR (S n)) = 1 + C_of_R (INR n).
+Lemma C_of_R_INR_S `{ua : Univalence} (n : nat) : C_of_R (INR (S n)) = 1 + C_of_R (INR n).
 Proof.
   apply path_C; cbn.
   - reflexivity.
   - cring_paths.
 Qed.
 
-Theorem C_derivable_pt_lim_npow (n : nat) (z : C)
+Theorem C_derivable_pt_lim_npow `{lem : ExcludedMiddle} `{ua : Univalence} (n : nat) (z : C)
   : C_derivable_pt_lim (fun w => npow w (S n)) z (C_of_R (INR (S n)) * npow z n).
 Proof.
   induction n as [| n IH].
@@ -101,7 +98,7 @@ Proof.
 Qed.
 
 (** By recursion on the coefficients: Horner's rule is built from the rules. *)
-Lemma C_derivable_leval (p : list C) (z : C)
+Lemma C_derivable_leval `{lem : ExcludedMiddle} `{ua : Univalence} (p : list C) (z : C)
   : {l : C & C_derivable_pt_lim (fun x => leval idmap x p) z l}.
 Proof.
   induction p as [| a p [l IH]].
@@ -113,7 +110,7 @@ Qed.
 Section Polynomials.
   Context `{Funext}.
 
-  Local Instance ishprop_C_derivable (f : C -> C) (z : C)
+  Local Instance ishprop_C_derivable `{lem : ExcludedMiddle} `{ua : Univalence} (f : C -> C) (z : C)
     : IsHProp {l : C & C_derivable_pt_lim f z l}.
   Proof.
     apply hprop_allpath. intros [l hl] [m hm].
@@ -121,11 +118,9 @@ Section Polynomials.
     exact (C_derivable_pt_lim_unique f z l m hl hm).
   Qed.
 
-  Theorem C_derivable_eval (P : poly (R := C)) (z : C)
+  Theorem C_derivable_eval `{lem : ExcludedMiddle} `{ua : Univalence} (P : poly (R := C)) (z : C)
     : {l : C & C_derivable_pt_lim (eval P) z l}.
   Proof.
     revert P. srapply Quotient_ind_hprop. intro p. exact (C_derivable_leval p z).
   Qed.
 End Polynomials.
-
-End Classical.

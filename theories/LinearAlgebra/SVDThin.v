@@ -42,11 +42,6 @@ From Quince.LinearAlgebra Require Import VectorSpace DotProduct Dimension Symmet
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section SVDThin.
 
   Context `{Funext} (sqrt : R -> R) (sqrt_nonneg : forall x, 0 ≤ sqrt x)
@@ -56,7 +51,8 @@ Section SVDThin.
 
   (** * 1. Descending eigenvalues and the square root *)
 
-  Lemma sqrt_le (x y : R) (hx : 0 ≤ x) (hxy : x ≤ y) : sqrt x ≤ sqrt y.
+  Lemma sqrt_le `{lem : ExcludedMiddle} `{ua : Univalence}
+      (x y : R) (hx : 0 ≤ x) (hxy : x ≤ y) : sqrt x ≤ sqrt y.
   Proof.
     destruct (le_lt_dec (sqrt x) (sqrt y)) as [p | p]; [exact p |].
     pose proof (hy := Rle_trans _ _ _ hx hxy).
@@ -67,7 +63,8 @@ Section SVDThin.
 
   (** The spectral theorem with the eigenvalues descending, from the
       ascending one for [-A]. *)
-  Lemma spectral_symmetric_desc {n : nat} (A : matrix (R := R) n n) (hA : matrix_symmetric A)
+  Lemma spectral_symmetric_desc `{lem : ExcludedMiddle} `{ua : Univalence}
+      {n : nat} (A : matrix (R := R) n n) (hA : matrix_symmetric A)
     : {Q : matrix n n & {d : fvec n & ((matrix_orthogonal Q)
         * (matrix_mult (matrix_transpose Q) (matrix_mult A Q) = matrix_diag d)
         * (forall i j : Fin n, (fin_to_nat i <= fin_to_nat j)%nat -> d j ≤ d i))%type}}.
@@ -157,7 +154,8 @@ Section SVDThin.
     apply path_forall; intro a. apply path_forall; intro b. reflexivity.
   Qed.
 
-  Theorem svd_thin_exists {m n : nat} (A : matrix (R := R) m n)
+  Theorem svd_thin_exists `{lem : ExcludedMiddle} `{ua : Univalence}
+      {m n : nat} (A : matrix (R := R) m n)
     : {r : nat & {B : matrix m r & {s : fvec r & {C : matrix n r & is_thin_svd A B s C}}}}.
   Proof.
     destruct (spectral_symmetric_desc (gram A) (gram_symmetric A)) as [Q [d [[hQ hd] hdesc]]].
@@ -191,7 +189,8 @@ Section SVDThin.
 
   (** The size of a thin decomposition is the rank: the columns of [B]
       are a basis of the image of [A]. *)
-  Lemma thin_svd_rank {m n r : nat} (A : matrix (R := R) m n) (B : matrix m r) (s : fvec r)
+  Lemma thin_svd_rank `{lem : ExcludedMiddle} `{ua : Univalence}
+      {m n r : nat} (A : matrix (R := R) m n) (B : matrix m r) (s : fvec r)
     (C : matrix n r) (h : is_thin_svd A B s C) : r = matrix_rank A.
   Proof.
     destruct h as [[[[hB hC] hs] _] hA].
@@ -215,7 +214,7 @@ Section SVDThin.
 
   (** Axler, 7.80, with 7.65's order: the size is the rank and the
       singular values decrease. *)
-  Theorem svd_thin {m n : nat} (A : matrix (R := R) m n)
+  Theorem svd_thin `{lem : ExcludedMiddle} `{ua : Univalence} {m n : nat} (A : matrix (R := R) m n)
     : {B : matrix m (matrix_rank A) & {s : fvec (matrix_rank A) & {C : matrix n (matrix_rank A)
         & is_thin_svd A B s C}}}.
   Proof.
@@ -224,5 +223,3 @@ Section SVDThin.
   Qed.
 
 End SVDThin.
-
-End Classical.

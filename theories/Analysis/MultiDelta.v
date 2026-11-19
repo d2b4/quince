@@ -27,14 +27,9 @@ From Quince.Hierarchy Require Import CRingTactic.
 From Quince.Analysis Require Import MultiIndex MultiCauchyProduct MultiPower MultiSubst.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Sums with one nonzero term *)
 
-Lemma sum_f_R0_single (p m : nat) (c : R)
+Lemma sum_f_R0_single `{ua : Univalence} (p m : nat) (c : R)
   : sum_f_R0 (fun j => if dec (p = j) then c else 0) m = if dec (p <= m)%nat then c else 0.
 Proof.
   induction m as [| m IH].
@@ -55,7 +50,7 @@ Proof.
 Qed.
 
 (** [Σ_(j ≤ m) [p = j] [q = m - j] c = [p + q = m] c]. *)
-Lemma sum_f_R0_single_pair (p q m : nat) (c : R)
+Lemma sum_f_R0_single_pair `{ua : Univalence} (p q m : nat) (c : R)
   : sum_f_R0 (fun j => if dec (p = j) then (if dec (q = m - j)%nat then c else 0) else 0) m
     = if dec (p + q = m)%nat then c else 0.
 Proof.
@@ -73,8 +68,6 @@ Qed.
 
 (** * 2. Monomial families *)
 
-End Classical.
-
 (** [mdelta β γ] is [1] when [β = γ] and [0] otherwise, decided one
     coordinate at a time. *)
 Fixpoint mdelta (n : nat) : (Fin n -> nat) -> (Fin n -> nat) -> R
@@ -84,9 +77,6 @@ Fixpoint mdelta (n : nat) : (Fin n -> nat) -> (Fin n -> nat) -> R
                          then mdelta n (fun i => β (inl i)) (fun i => γ (inl i)) else 0
      end.
 Arguments mdelta {n} β γ.
-
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 Example mdelta_same : mdelta (fun _ : Fin 2 => 3%nat) (fun _ => 3%nat) = 1 := idpath.
 
@@ -127,7 +117,7 @@ Proof.
 Qed.
 
 (** [x^p · x^q = x^(p + q)]. *)
-Lemma mconv_mdelta (n : nat) : forall (p q γ : Fin n -> nat),
+Lemma mconv_mdelta `{ua : Univalence} (n : nat) : forall (p q γ : Fin n -> nat),
   mconv n (mdelta p) (mdelta q) γ = mdelta (fun i => (p i + q i)%nat) γ.
 Proof.
   induction n as [| n IH]; intros p q γ.
@@ -145,7 +135,7 @@ Proof.
 Qed.
 
 (** [(x^v)^k = x^(k v)]. *)
-Lemma mps_pow_mdelta {n : nat} (v : Fin n -> nat) (k : nat)
+Lemma mps_pow_mdelta `{ua : Univalence} {n : nat} (v : Fin n -> nat) (k : nat)
   : forall γ, mps_pow (mdelta v) k γ = mdelta (fun j => (k * v j)%nat) γ.
 Proof.
   induction k as [| k IH]; intros γ.
@@ -157,7 +147,7 @@ Proof.
 Qed.
 
 (** [(x^(v_1))^(β_1) ⋯ (x^(v_N))^(β_N) = x^(β_1 v_1 + ⋯ + β_N v_N)]. *)
-Lemma mps_mpower_mdelta (N : nat) {n : nat}
+Lemma mps_mpower_mdelta `{ua : Univalence} (N : nat) {n : nat}
   : forall (v : Fin N -> Fin n -> nat) (β : Fin N -> nat) (γ : Fin n -> nat),
     mps_mpower N (fun i => mdelta (v i)) β γ
     = mdelta (fun j => @sum_fin nat nat_add 0%nat N (fun i => (β i * v i j)%nat)) γ.
@@ -174,7 +164,7 @@ Proof.
     rewrite mconv_mdelta. reflexivity.
 Qed.
 
-Lemma msum_mdelta (n : nat)
+Lemma msum_mdelta `{ua : Univalence} (n : nat)
   : forall (e : nat) (F : (Fin n -> nat) -> R) (γ : Fin n -> nat),
     (forall α α', (forall i, α i = α' i) -> F α = F α')
     -> msum n e (fun β => F β * mdelta β γ) = if dec (mdeg γ = e) then F γ else 0.
@@ -203,5 +193,3 @@ Proof.
 Qed.
 
 (** Substituting the coordinates: [a ∘ (x_1, …, x_n) = a]. *)
-
-End Classical.

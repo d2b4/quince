@@ -33,25 +33,23 @@ From Quince.Differential Require Import CkOn CkOnCompose SmoothOn SmoothOne Smoo
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The plateau and its values *)
 
 (** [1] where [|x - c|² ≤ a], [0] where [b ≤ |x - c|²]. *)
-Definition ball_plateau {n : nat} (c : fvec (R := R) n) (a b : R) (x : fvec (R := R) n) : R
+Definition ball_plateau `{lem : ExcludedMiddle} `{ua : Univalence}
+    {n : nat} (c : fvec (R := R) n) (a b : R) (x : fvec (R := R) n) : R
   := smooth_step (b - dot (x - c) (x - c))
      * / (smooth_step (b - dot (x - c) (x - c)) + smooth_step (dot (x - c) (x - c) - a)).
 
-Example ball_plateau_at {n : nat} (c x : fvec (R := R) n) (a b : R)
+Example ball_plateau_at `{lem : ExcludedMiddle} `{ua : Univalence}
+    {n : nat} (c x : fvec (R := R) n) (a b : R)
   : ball_plateau c a b x
     = smooth_step (b - dot (x - c) (x - c))
       * / (smooth_step (b - dot (x - c) (x - c)) + smooth_step (dot (x - c) (x - c) - a))
   := idpath.
 
-Lemma plateau_den_pos {n : nat} (c : fvec (R := R) n) (a b : R) (hab : a < b) (x : fvec (R := R) n)
+Lemma plateau_den_pos `{lem : ExcludedMiddle} `{ua : Univalence}
+    {n : nat} (c : fvec (R := R) n) (a b : R) (hab : a < b) (x : fvec (R := R) n)
   : 0 < smooth_step (b - dot (x - c) (x - c)) + smooth_step (dot (x - c) (x - c) - a).
 Proof.
   pose proof (smooth_step_nonneg (b - dot (x - c) (x - c))) as h1.
@@ -63,7 +61,8 @@ Proof.
     pose proof (smooth_step_pos _ p). linarith.
 Qed.
 
-Lemma ball_plateau_one {n : nat} (c : fvec (R := R) n) (a b : R) (hab : a < b)
+Lemma ball_plateau_one `{lem : ExcludedMiddle} `{ua : Univalence}
+    {n : nat} (c : fvec (R := R) n) (a b : R) (hab : a < b)
   (x : fvec (R := R) n) (hx : dot (x - c) (x - c) ≤ a) : ball_plateau c a b x = 1.
 Proof.
   pose proof (plateau_den_pos c a b hab x) as d.
@@ -72,21 +71,24 @@ Proof.
   rewrite Rplus_0_r in *. apply Rinv_l. intro z. rewrite z in d. destruct (Rlt_irrefl _ d).
 Qed.
 
-Lemma ball_plateau_zero {n : nat} (c : fvec (R := R) n) (a b : R)
+Lemma ball_plateau_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+    {n : nat} (c : fvec (R := R) n) (a b : R)
   (x : fvec (R := R) n) (hx : b ≤ dot (x - c) (x - c)) : ball_plateau c a b x = 0.
 Proof.
   assert (e : b - dot (x - c) (x - c) ≤ 0) by linarith.
   unfold ball_plateau. rewrite (smooth_step_nonpos _ e). cring_paths.
 Qed.
 
-Lemma ball_plateau_nonneg {n : nat} (c : fvec (R := R) n) (a b : R) (hab : a < b)
+Lemma ball_plateau_nonneg `{lem : ExcludedMiddle} `{ua : Univalence}
+    {n : nat} (c : fvec (R := R) n) (a b : R) (hab : a < b)
   (x : fvec (R := R) n) : 0 ≤ ball_plateau c a b x.
 Proof.
   pose proof (plateau_den_pos c a b hab x) as d.
   exact (Rmult_le_pos _ _ (smooth_step_nonneg _) (Rlt_le_incl _ _ (Rinv_pos _ d))).
 Qed.
 
-Lemma ball_plateau_le_one {n : nat} (c : fvec (R := R) n) (a b : R) (hab : a < b)
+Lemma ball_plateau_le_one `{lem : ExcludedMiddle} `{ua : Univalence}
+    {n : nat} (c : fvec (R := R) n) (a b : R) (hab : a < b)
   (x : fvec (R := R) n) : ball_plateau c a b x ≤ 1.
 Proof.
   pose proof (plateau_den_pos c a b hab x) as d.
@@ -109,7 +111,8 @@ Section Smooth.
 
   Local Notation full := (fun _ : fvec (R := R) _ => Build_HProp Unit).
 
-  Lemma issmoothon_step_of {n : nat} (f : fvec (R := R) n -> R) (hf : IsSmoothOn full f)
+  Lemma issmoothon_step_of `{lem : ExcludedMiddle} `{ua : Univalence}
+      {n : nat} (f : fvec (R := R) n -> R) (hf : IsSmoothOn full f)
     : IsSmoothOn full (fun x => smooth_step (f x)).
   Proof.
     refine (issmoothon_compose _ isopenvec_full _ isopenvec_full
@@ -118,7 +121,8 @@ Section Smooth.
     intro i. exact hf.
   Qed.
 
-  Theorem ball_plateau_smooth {n : nat} (c : fvec (R := R) n) (a b : R) (hab : a < b)
+  Theorem ball_plateau_smooth `{lem : ExcludedMiddle} `{ua : Univalence}
+      {n : nat} (c : fvec (R := R) n) (a b : R) (hab : a < b)
     : IsSmoothOn full (ball_plateau c a b).
   Proof.
     pose proof (issmoothon_dot_sub c) as hd.
@@ -141,7 +145,8 @@ Section Smooth.
 
   (** * 3. The sets where it is locally constant *)
 
-  Lemma dot_sub_continuous {n : nat} (c x : fvec (R := R) n)
+  Lemma dot_sub_continuous `{lem : ExcludedMiddle} `{ua : Univalence}
+      {n : nat} (c x : fvec (R := R) n)
     : continuous_at_vec (fun z (_ : Fin 1) => dot (z - c) (z - c)) x.
   Proof.
     exact (isckon_continuous full isopenvec_full 0 _
@@ -156,7 +161,8 @@ Section Smooth.
     : far_set c b x = Build_HProp (b < dot (x - c) (x - c))
     := idpath.
 
-  Lemma far_open {n : nat} (c : fvec (R := R) n) (b : R) : IsOpenVec (far_set c b).
+  Lemma far_open `{lem : ExcludedMiddle} `{ua : Univalence}
+      {n : nat} (c : fvec (R := R) n) (b : R) : IsOpenVec (far_set c b).
   Proof.
     intros y hy.
     pose proof (isopenvec_preimage full (fun t : fvec (R := R) 1 => Build_HProp (b < t fin_last))
@@ -175,7 +181,8 @@ Section Smooth.
     : near_set c a x = Build_HProp (dot (x - c) (x - c) < a)
     := idpath.
 
-  Lemma near_open {n : nat} (c : fvec (R := R) n) (a : R) : IsOpenVec (near_set c a).
+  Lemma near_open `{lem : ExcludedMiddle} `{ua : Univalence}
+      {n : nat} (c : fvec (R := R) n) (a : R) : IsOpenVec (near_set c a).
   Proof.
     intros y hy.
     pose proof (isopenvec_preimage full (fun t : fvec (R := R) 1 => Build_HProp (t fin_last < a))
@@ -187,5 +194,3 @@ Section Smooth.
   Qed.
 
 End Smooth.
-
-End Classical.

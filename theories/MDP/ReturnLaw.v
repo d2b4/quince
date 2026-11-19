@@ -32,11 +32,6 @@ From Quince.MDP Require Import Pmf PmfFunctor PmfExpectation PmfSeries PmfVarian
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The law of the n-step return *)
 
 Section ReturnLaw.
@@ -45,35 +40,37 @@ Section ReturnLaw.
     (reward : forall s, A s -> X -> R) (γ : R) (σ : DecRule (A := A)).
 
   (** The law of [Σ_{k<n} γ^k r_k] from [s]. *)
-  Fixpoint return_pmf (n : nat) (s : X) : Pmf R
+  Fixpoint return_pmf `{ua : Univalence} (n : nat) (s : X) : Pmf R
     := match n with
        | O => pmf_ret 0
        | S n => pmf_bind (t s (σ s))
                   (fun y => pmf_map (fun g => reward s (σ s) y + γ * g) (return_pmf n y))
        end.
 
-  Definition return_mean (n : nat) (s : X) : R := pmf_expect (return_pmf n s) idmap.
+  Definition return_mean `{ua : Univalence}
+      (n : nat) (s : X) : R := pmf_expect (return_pmf n s) idmap.
 
-  Definition return_var (n : nat) (s : X) : R := pmf_variance (return_pmf n s) idmap.
+  Definition return_var `{ua : Univalence}
+      (n : nat) (s : X) : R := pmf_variance (return_pmf n s) idmap.
 
   (** The variance of the backup target with [W] for the value. *)
   Definition step_var_of (W : X -> R) (s : X) : R
     := pmf_variance (t s (σ s)) (fun y => reward s (σ s) y + γ * W y).
 
-  Lemma return_mean_0 (s : X) : return_mean 0 s = 0.
+  Lemma return_mean_0 `{ua : Univalence} (s : X) : return_mean 0 s = 0.
   Proof. unfold return_mean. cbn [return_pmf]. rewrite pmf_expect_ret. reflexivity. Qed.
 
-  Lemma return_var_0 (s : X) : return_var 0 s = 0.
+  Lemma return_var_0 `{ua : Univalence} (s : X) : return_var 0 s = 0.
   Proof. exact (pmf_variance_ret _ _). Qed.
 
-  Lemma return_mean_step (n : nat) (s y : X)
+  Lemma return_mean_step `{ua : Univalence} (n : nat) (s y : X)
     : pmf_expect (pmf_map (fun g => reward s (σ s) y + γ * g) (return_pmf n y)) idmap
       = reward s (σ s) y + γ * return_mean n y.
   Proof.
     rewrite pmf_expect_map, pmf_expect_plus, pmf_expect_const, pmf_expect_scal. reflexivity.
   Qed.
 
-  Lemma return_mean_succ (n : nat) (s : X)
+  Lemma return_mean_succ `{ua : Univalence} (n : nat) (s : X)
     : return_mean (S n) s
       = pmf_expect (t s (σ s)) (fun y => reward s (σ s) y + γ * return_mean n y).
   Proof.
@@ -82,7 +79,7 @@ Section ReturnLaw.
   Qed.
 
   (** The finite-horizon recursion, from the law of total variance. *)
-  Theorem return_var_succ (n : nat) (s : X)
+  Theorem return_var_succ `{ua : Univalence} (n : nat) (s : X)
     : return_var (S n) s
       = step_var_of (return_mean n) s + γ * γ * pmf_expect (t s (σ s)) (return_var n).
   Proof.
@@ -100,7 +97,7 @@ End ReturnLaw.
 
 (** The mean of the [n]-step return is the [n]-th partial sum of the
     series that defines [ltv]. *)
-Lemma return_mean_sum {X : Type} {A : X -> Type} (t : forall s, A s -> Pmf X)
+Lemma return_mean_sum `{ua : Univalence} {X : Type} {A : X -> Type} (t : forall s, A s -> Pmf X)
   (reward : forall s, A s -> X -> R) (γ : R) (σ : DecRule (A := A)) (n : nat) (s : X)
   : return_mean t reward γ σ n s = sum_range (fun k => pow γ k * expt_reward t reward σ s k) n.
 Proof.
@@ -118,28 +115,29 @@ Qed.
 
 (** * 2. Examples *)
 
-Example return_pmf_0 {X : Type} {A : X -> Type} (t : forall s, A s -> Pmf X)
+Example return_pmf_0 `{ua : Univalence} {X : Type} {A : X -> Type} (t : forall s, A s -> Pmf X)
   (reward : forall s, A s -> X -> R) (γ : R) (σ : DecRule (A := A)) (s : X)
   : return_pmf t reward γ σ 0 s = pmf_ret 0
   := idpath.
 
-Example return_mean_0_compute {X : Type} {A : X -> Type} (t : forall s, A s -> Pmf X)
+Example return_mean_0_compute `{ua : Univalence}
+    {X : Type} {A : X -> Type} (t : forall s, A s -> Pmf X)
   (reward : forall s, A s -> X -> R) (γ : R) (σ : DecRule (A := A)) (s : X)
   : return_mean t reward γ σ 0 s = 0 * 1 + 0
   := idpath.
 
-Example return_var_0_compute {X : Type} {A : X -> Type} (t : forall s, A s -> Pmf X)
+Example return_var_0_compute `{ua : Univalence}
+    {X : Type} {A : X -> Type} (t : forall s, A s -> Pmf X)
   (reward : forall s, A s -> X -> R) (γ : R) (σ : DecRule (A := A)) (s : X)
   : return_var t reward γ σ 0 s = (0 - (0 * 1 + 0)) * (0 - (0 * 1 + 0)) * 1 + 0
   := idpath.
 
 (** With a deterministic transition the one-step variance computes to
     the variance under return. *)
-Example step_var_of_ret_compute (reward : nat -> Unit -> nat -> R) (γ : R) (W : nat -> R)
+Example step_var_of_ret_compute `{ua : Univalence}
+    (reward : nat -> Unit -> nat -> R) (γ : R) (W : nat -> R)
   (s : nat)
   : step_var_of (fun s _ => pmf_ret s) reward γ (fun _ => tt) W s
     = (reward s tt s + γ * W s - ((reward s tt s + γ * W s) * 1 + 0))
       * (reward s tt s + γ * W s - ((reward s tt s + γ * W s) * 1 + 0)) * 1 + 0
   := idpath.
-
-End Classical.

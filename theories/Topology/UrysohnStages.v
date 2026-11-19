@@ -33,11 +33,6 @@ From Quince.Topology Require Import Space Compact Normal Dyadic.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The stages *)
 
 (** A dyadic_stage: the opens [V k], and opens [W k] separating [V k] from [V (k + 1)]. *)
@@ -56,10 +51,12 @@ Section Stages.
   Definition dyadic_stage_refines (s s' : dyadic_stage X) : Type
     := forall k x, fst s' (nat_double k) x <-> fst s k x.
 
-  Global Instance ishprop_stage_good (n : nat) (s : dyadic_stage X) : IsHProp (dyadic_stage_good n s).
+  Global Instance ishprop_stage_good `{ua : Univalence}
+      (n : nat) (s : dyadic_stage X) : IsHProp (dyadic_stage_good n s).
   Proof. unfold dyadic_stage_good. exact _. Qed.
 
-  Global Instance ishprop_stage_refines (s s' : dyadic_stage X) : IsHProp (dyadic_stage_refines s s').
+  Global Instance ishprop_stage_refines `{ua : Univalence}
+      (s s' : dyadic_stage X) : IsHProp (dyadic_stage_refines s s').
   Proof. unfold dyadic_stage_refines, iff. exact _. Qed.
 
   (** [mw] is an open [M] between [V k] and [V (k + 1)], with an open separating [M] from
@@ -94,7 +91,7 @@ Section Stages.
           [exact (fst (fst (hg k l))) | exact open_top].
     Qed.
 
-    Lemma dyadic_stage_next_separates (j : nat)
+    Lemma dyadic_stage_next_separates `{ua : Univalence} (j : nat)
       : separates (snd (dyadic_stage_next n s g) j) (fst (dyadic_stage_next n s g) j)
           (fst (dyadic_stage_next n s g) (S j)).
     Proof.
@@ -128,7 +125,8 @@ Section Stages.
 
   (** A good dyadic_stage has a good refinement: an open between each two neighbours below
       [2^n], chosen once for each. *)
-  Lemma dyadic_stage_step (n : nat) (s : dyadic_stage X) (hs : dyadic_stage_good n s)
+  Lemma dyadic_stage_step `{lem : ExcludedMiddle} `{ua : Univalence}
+      (n : nat) (s : dyadic_stage X) (hs : dyadic_stage_good n s)
     : merely {s' : dyadic_stage X & dyadic_stage_good (S n) s' * dyadic_stage_refines s s'}%type.
   Proof.
     assert (hq : forall k, merely {mw : (X -> HProp) * (X -> HProp) & interpolates s k mw}).
@@ -151,13 +149,15 @@ Section Sequence.
   Context {X : Type} `{IsTopology X}.
 
   (** Level zero: [U] around [A], then the complement of [B], then the whole space. *)
-  Definition dyadic_stage_zero (U V B : X -> HProp) : dyadic_stage X
+  Definition dyadic_stage_zero `{ua : Univalence} (U V B : X -> HProp) : dyadic_stage X
     := (fun k => match k with 0%nat => U | 1%nat => complement B | _ => ⊤ end,
         fun k => match k with 0%nat => V | _ => ⊥ end).
 
-  Example dyadic_stage_zero_far (U V B : X -> HProp) : fst (dyadic_stage_zero U V B) 5%nat = ⊤ := idpath.
+  Example dyadic_stage_zero_far `{ua : Univalence}
+      (U V B : X -> HProp) : fst (dyadic_stage_zero U V B) 5%nat = ⊤ := idpath.
 
-  Lemma dyadic_stage_zero_good (U V B : X -> HProp) (oU : is_open U) (cB : closed B)
+  Lemma dyadic_stage_zero_good `{ua : Univalence}
+      (U V B : X -> HProp) (oU : is_open U) (cB : closed B)
     (s : separates V U (complement B))
     : dyadic_stage_good 0 (dyadic_stage_zero U V B).
   Proof.
@@ -168,12 +168,13 @@ Section Sequence.
   Qed.
 
   (** Step [n] refines a good dyadic_stage to a good dyadic_stage, and is arbitrary on the others. *)
-  Definition dyadic_stage_rel (n : nat) (s s' : dyadic_stage X) : HProp
+  Definition dyadic_stage_rel `{ua : Univalence} (n : nat) (s s' : dyadic_stage X) : HProp
     := Build_HProp (dyadic_stage_good n s -> dyadic_stage_good (S n) s' * dyadic_stage_refines s s')%type.
 
   Context `{!IsNormal X}.
 
-  Lemma dyadic_stage_rel_entire (n : nat) (s : dyadic_stage X) : merely {s' : dyadic_stage X & dyadic_stage_rel n s s'}.
+  Lemma dyadic_stage_rel_entire `{lem : ExcludedMiddle} `{ua : Univalence}
+      (n : nat) (s : dyadic_stage X) : merely {s' : dyadic_stage X & dyadic_stage_rel n s s'}.
   Proof.
     destruct (LEM (dyadic_stage_good n s) _) as [g | ng].
     - exact (Trunc_functor (-1) (fun t => (t.1; fun _ => t.2)) (dyadic_stage_step n s g)).
@@ -181,7 +182,8 @@ Section Sequence.
   Qed.
 
   (** The stages, by dependent choice. *)
-  Lemma dyadic_stage_sequence `{HasDependentChoice (nat * dyadic_stage X)} (A B : X -> HProp)
+  Lemma dyadic_stage_sequence `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{HasDependentChoice (nat * dyadic_stage X)} (A B : X -> HProp)
     (cA : closed A) (cB : closed B) (disj : forall x, A x -> B x -> Empty)
     : merely {u : nat -> dyadic_stage X & (forall n, dyadic_stage_good n (u n))
                 * (forall n, dyadic_stage_refines (u n) (u (S n)))
@@ -202,5 +204,3 @@ Section Sequence.
   Qed.
 
 End Sequence.
-
-End Classical.

@@ -39,11 +39,6 @@ From Quince.Measure Require Import ExtendedReal SigmaAlgebra MeasurableMap Borel
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Lebesgue measure and the integral *)
 
 #[local] Existing Instance measurable_R.
@@ -54,11 +49,11 @@ Section TranslateIntegral.
 
   Context `{HasTrChoice 0 nat}.
 
-  Corollary lebesgue_translate (t : R) (A : R -> HProp)
+  Corollary lebesgue_translate `{lem : ExcludedMiddle} `{ua : Univalence} (t : R) (A : R -> HProp)
     : lebesgue (translate t A) = lebesgue A.
   Proof. exact (lebesgue_outer_translate t A). Qed.
 
-  Corollary lebesgue_dilate (c : R) (A : R -> HProp)
+  Corollary lebesgue_dilate `{lem : ExcludedMiddle} `{ua : Univalence} (c : R) (A : R -> HProp)
     : lebesgue (dilate c A) = fin (Rabs c) (Rabs_pos c) * lebesgue A.
   Proof. exact (lebesgue_outer_dilate c A). Qed.
 
@@ -67,7 +62,8 @@ Section TranslateIntegral.
       pulls back along [x ↦ x - t] to one at [M]'s universe, as the
       open sets do; [borel_continuous_R] would put the source a universe
       above the target, and then [f] and [f(· - t)] could not meet. *)
-  Lemma measurable_R_translate (t : R) (B : R -> HProp) (b : is_measurable B)
+  Lemma measurable_R_translate `{lem : ExcludedMiddle} `{ua : Univalence}
+      (t : R) (B : R -> HProp) (b : is_measurable B)
     : is_measurable (translate t B).
   Proof.
     intros M sM hM.
@@ -78,28 +74,33 @@ Section TranslateIntegral.
              (fun V oV => hM _ (continuous_preimage V oV))).
   Qed.
 
-  Global Instance measurable_translate (t : R) : IsMeasurableMap (fun x : R => x - t)
+  Global Instance measurable_translate `{lem : ExcludedMiddle} `{ua : Univalence}
+      (t : R) : IsMeasurableMap (fun x : R => x - t)
     := fun V mV => measurable_R_translate t V mV.
 
   (** The image of Lebesgue measure under a translation is itself. *)
-  Lemma epushforward_translate (t : R) : epushforward (fun x => x - t) lebesgue = lebesgue.
+  Lemma epushforward_translate `{lem : ExcludedMiddle} `{ua : Univalence}
+      (t : R) : epushforward (fun x => x - t) lebesgue = lebesgue.
   Proof. apply path_forall. intro V. exact (lebesgue_outer_translate t V). Qed.
 
-  Theorem lintegral_translate (t : R) (g : R -> ennreal) `{!IsMeasurableMap g}
+  Theorem lintegral_translate `{lem : ExcludedMiddle} `{ua : Univalence}
+      (t : R) (g : R -> ennreal) `{!IsMeasurableMap g}
     : lintegral lebesgue (fun x => g (x - t)) = lintegral lebesgue g.
   Proof.
     refine ((lintegral_pushforward (fun x => x - t) lebesgue g)^ @ _).
     exact (ap (fun mu => lintegral mu g) (epushforward_translate t)).
   Qed.
 
-  Theorem integral_translate (t : R) (g : R -> R) `{!IsMeasurableMap g}
+  Theorem integral_translate `{lem : ExcludedMiddle} `{ua : Univalence}
+      (t : R) (g : R -> R) `{!IsMeasurableMap g}
     : integral lebesgue (fun x => g (x - t)) = integral lebesgue g.
   Proof.
     refine ((integral_pushforward (fun x => x - t) lebesgue g)^ @ _).
     exact (ap (fun mu => integral mu g) (epushforward_translate t)).
   Qed.
 
-  Lemma integrable_translate (t : R) (g : R -> R) `{!IsIntegrable lebesgue g}
+  Lemma integrable_translate `{lem : ExcludedMiddle} `{ua : Univalence}
+      (t : R) (g : R -> R) `{!IsIntegrable lebesgue g}
     : IsIntegrable lebesgue (fun x => g (x - t)).
   Proof.
     pose proof (transport (fun mu => IsIntegrable mu g) (epushforward_translate t)^ IsIntegrable0)
@@ -115,5 +116,3 @@ Example epushforward_translate_at (t : R) (mu : (R -> HProp) -> ennreal)
   (V : R -> HProp)
   : epushforward (fun x : R => x - t) mu V = mu (translate t V)
   := idpath.
-
-End Classical.

@@ -33,11 +33,6 @@ From Quince.Analysis Require Import Continuity.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The class of polynomial functions *)
 
 Inductive IsPolyFun : (R -> R) -> Type :=
@@ -61,12 +56,13 @@ Section Closure.
   Lemma polyfun_scal (c : R) (f : R -> R) : IsPolyFun f -> IsPolyFun (fun x => c * f x).
   Proof. intros hf. exact (polyfun_mult _ _ (polyfun_const c) hf). Qed.
 
-  Lemma polyfun_opp (f : R -> R) : IsPolyFun f -> IsPolyFun (fun x => - f x).
+  Lemma polyfun_opp `{ua : Univalence} (f : R -> R) : IsPolyFun f -> IsPolyFun (fun x => - f x).
   Proof.
     intros hf. refine (polyfun_ext _ _ _ (polyfun_scal (- (1 : R)) f hf)). intros x. cring_paths.
   Qed.
 
-  Lemma polyfun_minus (f g : R -> R) : IsPolyFun f -> IsPolyFun g -> IsPolyFun (fun x => f x - g x).
+  Lemma polyfun_minus `{ua : Univalence}
+      (f g : R -> R) : IsPolyFun f -> IsPolyFun g -> IsPolyFun (fun x => f x - g x).
   Proof. intros hf hg. exact (polyfun_plus _ _ hf (polyfun_opp g hg)). Qed.
 
   Lemma polyfun_pow (f : R -> R) (n : nat) : IsPolyFun f -> IsPolyFun (fun x => pow (f x) n).
@@ -76,7 +72,8 @@ Section Closure.
     - refine (polyfun_ext _ _ _ (polyfun_mult _ _ hf IH)). intros x. exact (pow_S _ _)^.
   Qed.
 
-  Lemma polyfun_sum (g : nat -> R -> R) (hg : forall i, IsPolyFun (g i)) (N : nat)
+  Lemma polyfun_sum `{ua : Univalence}
+      (g : nat -> R -> R) (hg : forall i, IsPolyFun (g i)) (N : nat)
     : IsPolyFun (fun x => sum_f_R0 (fun i => g i x) N).
   Proof.
     induction N as [| N IH].
@@ -102,7 +99,8 @@ End Closure.
 
 (** * 3. Continuity *)
 
-Lemma polyfun_continuous (f : R -> R) (hf : IsPolyFun f) (x : R) : continuity_pt f x.
+Lemma polyfun_continuous `{lem : ExcludedMiddle} `{ua : Univalence}
+    (f : R -> R) (hf : IsPolyFun f) (x : R) : continuity_pt f x.
 Proof.
   induction hf as [c | | g1 g2 _ IH1 _ IH2 | g1 g2 _ IH1 _ IH2].
   - exact (continuity_pt_const c x).
@@ -117,20 +115,20 @@ Qed.
     is shown to be a polynomial function on the class of each
     coefficient list, by Horner's rule, and merely for any polynomial. *)
 
-Lemma polyfun_eval_class (p : list R) : IsPolyFun (eval (pclass p)).
+Lemma polyfun_eval_class `{ua : Univalence} (p : list R) : IsPolyFun (eval (pclass p)).
 Proof.
   induction p as [| a p IH].
   - exact (polyfun_const 0).
   - exact (polyfun_plus _ _ (polyfun_const a) (polyfun_mult _ _ polyfun_id IH)).
 Qed.
 
-Lemma polyfun_eval (P : poly (R := R)) : merely (IsPolyFun (eval P)).
+Lemma polyfun_eval `{ua : Univalence} (P : poly (R := R)) : merely (IsPolyFun (eval P)).
 Proof. revert P. srapply Quotient_ind_hprop. intros p. exact (tr (polyfun_eval_class p)). Qed.
 
 (** The polynomial a derivation builds: sums and products of functions
     become those of polynomials. *)
 
-Fixpoint poly_of_polyfun {f : R -> R} (hf : IsPolyFun f) : poly (R := R) :=
+Fixpoint poly_of_polyfun `{ua : Univalence} {f : R -> R} (hf : IsPolyFun f) : poly (R := R) :=
   match hf with
   | polyfun_const c => const c
   | polyfun_id => var
@@ -138,10 +136,10 @@ Fixpoint poly_of_polyfun {f : R -> R} (hf : IsPolyFun f) : poly (R := R) :=
   | polyfun_mult _ _ hf hg => poly_of_polyfun hf * poly_of_polyfun hg
   end.
 
-Example poly_of_polyfun_square_plus_one
+Example poly_of_polyfun_square_plus_one `{ua : Univalence}
   : poly_of_polyfun polyfun_square_plus_one = var * var + const 1 := idpath.
 
-Theorem eval_poly_of_polyfun {f : R -> R} (hf : IsPolyFun f) (x : R)
+Theorem eval_poly_of_polyfun `{ua : Univalence} {f : R -> R} (hf : IsPolyFun f) (x : R)
   : eval (poly_of_polyfun hf) x = f x.
 Proof.
   induction hf as [c | | g1 g2 h1 IH1 h2 IH2 | g1 g2 h1 IH1 h2 IH2].
@@ -151,7 +149,6 @@ Proof.
   - exact (ringhom_mult (peval idmap x) _ _ @ ap011 mult IH1 IH2).
 Qed.
 
-Corollary eval_class_continuous (p : list R) (x : R) : continuity_pt (eval (pclass p)) x.
+Corollary eval_class_continuous `{lem : ExcludedMiddle} `{ua : Univalence}
+    (p : list R) (x : R) : continuity_pt (eval (pclass p)) x.
 Proof. exact (polyfun_continuous _ (polyfun_eval_class p) x). Qed.
-
-End Classical.

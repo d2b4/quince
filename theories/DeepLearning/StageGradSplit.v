@@ -57,14 +57,9 @@ From Quince.DeepLearning Require Import LogisticSeparable LossRisk MaxMarginStag
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Sums *)
 
-Lemma sum_range_fin_swap {N : nat} (F : nat -> Fin N -> R) (n : nat)
+Lemma sum_range_fin_swap `{ua : Univalence} {N : nat} (F : nat -> Fin N -> R) (n : nat)
   : sum_range (fun l => sum_fin N (F l)) n = sum_fin N (fun i => sum_range (fun l => F l i) n).
 Proof.
   induction n as [|n IH].
@@ -75,7 +70,7 @@ Proof.
 Qed.
 
 (** A sum whose terms vanish off [k < n] is its [k]-th term. *)
-Lemma sum_range_single (g : nat -> R) (k n : nat) (hk : (k < n)%nat)
+Lemma sum_range_single `{ua : Univalence} (g : nat -> R) (k n : nat) (hk : (k < n)%nat)
   (hg : forall j, (j < n)%nat -> (j = k -> Empty) -> g j = 0)
   : sum_range g n = g k.
 Proof.
@@ -93,7 +88,7 @@ Proof.
 Qed.
 
 (** [0 < ∏_{j<n} ln∘ᵏ⁺ʲ t] while those levels are positive. *)
-Lemma iter_ln_seg_pos (k n : nat) (t : R)
+Lemma iter_ln_seg_pos `{lem : ExcludedMiddle} `{ua : Univalence} (k n : nat) (t : R)
   (ht : forall j, (j < n)%nat -> 0 < iter_ln (k + j) t) : 0 < iter_ln_seg k n t.
 Proof.
   induction n as [|n IH].
@@ -105,7 +100,7 @@ Proof.
 Qed.
 
 (** [1/∏_{r≤m+q+1} ln∘ʳ t = 1/∏_{r≤m} ln∘ʳ t · 1/∏_{r=m+1}^{m+q+1} ln∘ʳ t]. *)
-Lemma inv_prod_split (m q : nat) (t : R)
+Lemma inv_prod_split `{lem : ExcludedMiddle} `{ua : Univalence} (m q : nat) (t : R)
   (ht : forall r, (r < S (S m + q))%nat -> 0 < iter_ln r t)
   : / iter_ln_prod (S (S m + q)) t = / iter_ln_prod (S m) t * / iter_ln_seg (S m) (S q) t.
 Proof.
@@ -135,7 +130,7 @@ Section Points.
 
   (** * 2. Eq. 67 against a vector *)
 
-  Lemma dot_mask_rec (T : Fin N -> Bool) (b : Fin N -> R) (v : fvec (R := R) d)
+  Lemma dot_mask_rec `{ua : Univalence} (T : Fin N -> Bool) (b : Fin N -> R) (v : fvec (R := R) d)
     : dot (fvec_rec N (mask X T) b) v = sum_fin N (fun i => if T i then b i * dot (X i) v else 0).
   Proof.
     rewrite dot_fvec_rec_l. apply sum_fin_ext. intro i.
@@ -144,7 +139,8 @@ Section Points.
     - rewrite (mask_false X T i e), e, dot_zero_l. cring_paths.
   Qed.
 
-  Lemma dot_check_sum (b : Fin N -> R) (w : nat -> fvec (R := R) d) (v : fvec (R := R) d)
+  Lemma dot_check_sum `{lem : ExcludedMiddle} `{ua : Univalence}
+      (b : Fin N -> R) (w : nat -> fvec (R := R) d) (v : fvec (R := R) d)
     (l : nat)
     : dot (check_sum X sep b l w) v
       = sum_range (fun j => sum_fin N (fun i => if S_ j i then b i * dot (X i) (w j) * dot (X i) v
@@ -164,7 +160,7 @@ Section Points.
   Qed.
 
   (** Eq. 67 against [v]. *)
-  Lemma dot_wh (l : nat) (v : fvec (R := R) d)
+  Lemma dot_wh `{lem : ExcludedMiddle} `{ua : Univalence} (l : nat) (v : fvec (R := R) d)
     : dot (wh l) v
       = eta * (sum_fin N (fun i => if S_ l i then beta i * dot (X i) v else 0)
                - sum_range (fun j => sum_fin N (fun i => if S_ j i
@@ -179,7 +175,8 @@ Section Points.
 
   (** * 3. [q_lin] by the points *)
 
-  Theorem q_lin_points (t : R) (ht : forall r, (r < Ms)%nat -> 0 < iter_ln r t)
+  Theorem q_lin_points `{lem : ExcludedMiddle} `{ua : Univalence}
+      (t : R) (ht : forall r, (r < Ms)%nat -> 0 < iter_ln r t)
     (v : fvec (R := R) d)
     : dot (q_lin X sep Ms t) v
       = eta * sum_range (fun m => sum_fin N (fun i => if S_ m i
@@ -240,7 +237,8 @@ Section Points.
   (** * 4. Eq. 87's partition *)
 
   (** Each point is counted once over the [S_m] and [S_m⁺], [m < M]. *)
-  Lemma leave_count (M : nat) (hM : st_K X (mm_stage X sep M) = 0%nat) (i : Fin N)
+  Lemma leave_count `{lem : ExcludedMiddle} `{ua : Univalence}
+      (M : nat) (hM : st_K X (mm_stage X sep M) = 0%nat) (i : Fin N)
     : sum_range (fun m => (if S_ m i then 1 else 0) + (if stage_plus X sep m i then 1 else 0)) M
       = 1.
   Proof.
@@ -264,7 +262,8 @@ Section Points.
   Qed.
 
   (** A sum over the data, split by the stage at which each point leaves. *)
-  Theorem sum_partition (M : nat) (hM : st_K X (mm_stage X sep M) = 0%nat) (f : Fin N -> R)
+  Theorem sum_partition `{lem : ExcludedMiddle} `{ua : Univalence}
+      (M : nat) (hM : st_K X (mm_stage X sep M) = 0%nat) (f : Fin N -> R)
     : sum_fin N f
       = sum_range (fun m => sum_fin N (fun i => if S_ m i then f i else 0)) M
         + sum_range (fun m => sum_fin N (fun i => if stage_plus X sep m i then f i else 0)) M.
@@ -286,7 +285,8 @@ Section Points.
 
   (** With [η = 1/L], [gₙ = -ℓ'(xₙᵀw(t))] and [zₙ = xₙᵀr(t)]:
       [G(t) = η Σ_m [Σ_{n∈S_m} (gₙ - Kₙ(1 - sₙ)) zₙ + Σ_{n∈S_m⁺} gₙ zₙ]]. *)
-  Theorem grad_part_points (dl : R -> R) (L : R) (w0 : fvec (R := R) d) (t : nat)
+  Theorem grad_part_points `{lem : ExcludedMiddle} `{ua : Univalence}
+      (dl : R -> R) (L : R) (w0 : fvec (R := R) d) (t : nat)
     (hM : st_K X (mm_stage X sep Ms) = 0%nat) (hL : / L = eta)
     (ht : forall r, (r < Ms)%nat -> 0 < iter_ln r (INR t))
     : grad_part X sep eta heta dl L w0 Ms t
@@ -356,5 +356,3 @@ End Points.
 (** One stage: the swapped sum is the stage's own sum over the data. *)
 Example sum_range_fin_swap_one {N : nat} (F : nat -> Fin N -> R)
   : sum_range (fun l => sum_fin N (F l)) 1 = 0 + sum_fin N (F 0%nat) := idpath.
-
-End Classical.

@@ -42,11 +42,6 @@ From Quince.Probability Require Import ProbabilityMeasure Density DensityMeasure
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 #[local] Existing Instance measurable_prod.
@@ -65,7 +60,8 @@ Section ProductDensity.
 
   Context `{HasTrChoice 0 nat}.
 
-  Lemma measurable_prod_fin_real {X : Type} `{IsSigmaAlgebra X}
+  Lemma measurable_prod_fin_real `{lem : ExcludedMiddle} `{ua : Univalence}
+      {X : Type} `{IsSigmaAlgebra X}
     (n : nat) (h : Fin n -> X -> R) (mh : forall l, IsMeasurableMap (h l))
     : IsMeasurableMap (fun x => prod_fin n (fun l => h l x)).
   Proof.
@@ -75,7 +71,8 @@ Section ProductDensity.
       exact (measurable_real_mult (fun x => prod_fin n (fun l => h (inl l) x)) (h (inr tt))).
   Qed.
 
-  Lemma measurable_vec_density (f : nat -> R -> R) (hf : forall k, IsMeasurableMap (f k))
+  Lemma measurable_vec_density `{lem : ExcludedMiddle} `{ua : Univalence}
+      (f : nat -> R -> R) (hf : forall k, IsMeasurableMap (f k))
     (n : nat) : IsMeasurableMap (vec_density f n).
   Proof.
     apply (measurable_prod_fin_real n (fun i y => f (fin_to_nat i) (y i))). intros i.
@@ -85,7 +82,8 @@ Section ProductDensity.
 
   (** * 2. Boxes *)
 
-  Lemma with_density_vec_box (dd : nat -> Density) (hd : forall k, IsMeasurableMap (dens (dd k)))
+  Lemma with_density_vec_box `{lem : ExcludedMiddle} `{ua : Univalence}
+      (dd : nat -> Density) (hd : forall k, IsMeasurableMap (dens (dd k)))
     (n : nat) (a b : Fin n -> R)
     : with_density (lebesgue_vec n) (vec_density (fun k => dens (dd k)) n) (vec_box a b)
       = of_real (prod_fin n (fun i => dprob (dd (fin_to_nat i)) (closed_interval (a i) (b i)))).
@@ -158,5 +156,3 @@ Example vec_density_one (f : nat -> R -> R) (y : Fin 1 -> R)
   : vec_density f 1 y = 1 * f 0%nat (y (inr tt)) := idpath.
 
 Example vec_density_zero (f : nat -> R -> R) (y : Fin 0 -> R) : vec_density f 0 y = 1 := idpath.
-
-End Classical.

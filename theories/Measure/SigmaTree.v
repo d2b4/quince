@@ -34,11 +34,6 @@ From Quince.Measure Require Import SigmaAlgebra SigmaGenerated PiLambda Dynkin.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Trees and the subsets they name *)
 
 Section Tree.
@@ -59,7 +54,7 @@ Section Tree.
 
   Definition sigma_tree : Type := W tree_label tree_arity.
 
-  Fixpoint tree_subset (w : sigma_tree) : X -> HProp
+  Fixpoint tree_subset `{ua : Univalence} (w : sigma_tree) : X -> HProp
     := match w with
        | w_sup (inl b) _ => b.1
        | w_sup (inr (inl _)) _ => ⊥
@@ -77,23 +72,24 @@ Section Tree.
 
   Definition tree_sup (f : nat -> sigma_tree) : sigma_tree := w_sup _ _ (inr (inr (inr tt))) f.
 
-  Example tree_subset_compl (w : sigma_tree)
+  Example tree_subset_compl `{ua : Univalence} (w : sigma_tree)
     : tree_subset (tree_compl w) = complement (tree_subset w) := idpath.
 
-  Example tree_subset_sup (f : nat -> sigma_tree)
+  Example tree_subset_sup `{ua : Univalence} (f : nat -> sigma_tree)
     : tree_subset (tree_sup f) = sup (fun n => tree_subset (f n)) := idpath.
 
-  Example tree_subset_leaf (U : X -> HProp) (c : C U) : tree_subset (tree_leaf U c) = U := idpath.
+  Example tree_subset_leaf `{ua : Univalence}
+      (U : X -> HProp) (c : C U) : tree_subset (tree_leaf U c) = U := idpath.
 
-  Example tree_subset_bot : tree_subset tree_bot = ⊥ := idpath.
+  Example tree_subset_bot `{ua : Univalence} : tree_subset tree_bot = ⊥ := idpath.
 
   (** A subset is named by a tree. *)
-  Definition measurable_tree : Measurable X
+  Definition measurable_tree `{ua : Univalence} : Measurable X
     := fun U => merely {w : sigma_tree & tree_subset w = U}.
 
   (** Every subset named by a tree is in the λ-system the family
       generates, at any universe, when the family is a π-system. *)
-  Lemma tree_lambda `{!IsPiSystem C} (w : sigma_tree)
+  Lemma tree_lambda `{lem : ExcludedMiddle} `{ua : Univalence} `{!IsPiSystem C} (w : sigma_tree)
     : lambda_generated C (tree_subset w).
   Proof.
     induction w as [[[U c] | [[] | [[] | []]]] f IH].
@@ -108,7 +104,7 @@ End Tree.
 
 (** * 2. The subsets with a tree are a σ-algebra *)
 
-Definition issigmaalgebra_tree `{HasTrChoice 0 nat} {X : Type}
+Definition issigmaalgebra_tree `{ua : Univalence} `{HasTrChoice 0 nat} {X : Type}
   (C : (X -> HProp) -> Type)
   : @IsSigmaAlgebra X (measurable_tree C).
 Proof.
@@ -124,12 +120,12 @@ Proof.
     intros f. exact (tree_sup C (fun n => (f n).1); ap sup (path_forall _ _ (fun n => (f n).2))).
 Defined. (* computes: its measurability proofs are compared by conversion, as in the measurable_bot examples *)
 
-Example measurable_tree_bot `{HasTrChoice 0 nat} {X : Type}
+Example measurable_tree_bot `{ua : Univalence} `{HasTrChoice 0 nat} {X : Type}
   (C : (X -> HProp) -> Type)
   : @measurable_bot X _ (issigmaalgebra_tree C) = tr (tree_bot C; idpath) := idpath.
 
 (** Every member of the generated σ-algebra has a tree. *)
-Lemma generated_tree `{HasTrChoice 0 nat} {X : Type} (C : (X -> HProp) -> Type)
+Lemma generated_tree `{ua : Univalence} `{HasTrChoice 0 nat} {X : Type} (C : (X -> HProp) -> Type)
   (U : X -> HProp) (g : measurable_generated C U)
   : measurable_tree C U.
 Proof. exact (g _ (issigmaalgebra_tree C) (fun V c => tr (tree_leaf C V c; idpath))). Qed.
@@ -138,7 +134,7 @@ Proof. exact (g _ (issigmaalgebra_tree C) (fun V c => tr (tree_leaf C V c; idpat
 
 (** A λ-system that contains a π-system contains the σ-algebra it
     generates, read at any universe. *)
-Theorem dynkin_choice `{HasTrChoice 0 nat} {X : Type}
+Theorem dynkin_choice `{lem : ExcludedMiddle} `{ua : Univalence} `{HasTrChoice 0 nat} {X : Type}
   (C : (X -> HProp) -> Type) `{!IsPiSystem C} (D : (X -> HProp) -> Type) `{!IsLambdaSystem D}
   (hC : forall V, C V -> D V) (U : X -> HProp) (g : measurable_generated C U)
   : D U.
@@ -146,5 +142,3 @@ Proof.
   refine (Trunc_rec _ (generated_tree C U g)). intros [w p].
   exact (transport D p (tree_lambda C w D _ hC)).
 Qed.
-
-End Classical.

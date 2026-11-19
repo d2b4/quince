@@ -35,11 +35,6 @@ From Quince.Topology Require Import Space Metric RealMetric Compact RealContinuo
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section MetricClosed.
 
   Context `{Funext} {X : Type} (d : X -> X -> R) `{!IsMetric d}.
@@ -50,14 +45,15 @@ Section MetricClosed.
   (** * 1. Closed sets from balls *)
 
   (** A point outside a closed set has a ball outside it. *)
-  Local Lemma closed_ball_out (K : X -> HProp) (cK : closed K) (x : X) (nk : ~ K x)
+  Local Lemma closed_ball_out `{ua : Univalence}
+      (K : X -> HProp) (cK : closed K) (x : X) (nk : ~ K x)
     : merely {e : R & (0 < e) * (forall y, d x y < e -> ~ K y)}%type.
   Proof.
     pose proof (fst (open_metric_iff d (complement K)) cK x nk) as b. strip_truncations.
     destruct b as [e [he b]]. exact (tr (e; (he, fun y q => b y q))).
   Qed.
 
-  Local Lemma closed_of_ball (K : X -> HProp)
+  Local Lemma closed_of_ball `{ua : Univalence} (K : X -> HProp)
     (h : forall x, ~ K x -> merely {e : R & (0 < e) * (forall y, d x y < e -> ~ K y)}%type)
     : closed K.
   Proof.
@@ -67,7 +63,7 @@ Section MetricClosed.
   Qed.
 
   (** A predicate equivalent to a closed one is closed. *)
-  Lemma closed_iff (K L : X -> HProp) (cK : closed K) (h : forall x, K x <-> L x)
+  Lemma closed_iff `{ua : Univalence} (K L : X -> HProp) (cK : closed K) (h : forall x, K x <-> L x)
     : closed L.
   Proof.
     apply closed_of_ball. intros x nl.
@@ -77,7 +73,8 @@ Section MetricClosed.
 
   (** * 2. Level sets and intersections *)
 
-  Lemma closed_level_eq (f : X -> R) (cf : IsContinuous f) (c : R)
+  Lemma closed_level_eq `{lem : ExcludedMiddle} `{ua : Univalence}
+      (f : X -> R) (cf : IsContinuous f) (c : R)
     : closed (fun x => Build_HProp (f x = c)).
   Proof.
     apply closed_of_ball. intros x nx.
@@ -88,7 +85,8 @@ Section MetricClosed.
     rewrite (Rabs_minus_sym c (f x)) in a. exact (Rlt_irrefl _ a).
   Qed.
 
-  Lemma closed_sublevel (f : X -> R) (cf : IsContinuous f) (c : R)
+  Lemma closed_sublevel `{lem : ExcludedMiddle} `{ua : Univalence}
+      (f : X -> R) (cf : IsContinuous f) (c : R)
     : closed (fun x => Build_HProp (f x ≤ c)).
   Proof.
     apply closed_of_ball. intros x nx.
@@ -99,7 +97,8 @@ Section MetricClosed.
     pose proof (h y q) as a. destruct (Rabs_def2 _ _ a) as [a1 a2]. cbn in p. linarith.
   Qed.
 
-  Lemma closed_superlevel (f : X -> R) (cf : IsContinuous f) (c : R)
+  Lemma closed_superlevel `{lem : ExcludedMiddle} `{ua : Univalence}
+      (f : X -> R) (cf : IsContinuous f) (c : R)
     : closed (fun x => Build_HProp (c ≤ f x)).
   Proof.
     apply closed_of_ball. intros x nx.
@@ -110,7 +109,8 @@ Section MetricClosed.
     pose proof (h y q) as a. destruct (Rabs_def2 _ _ a) as [a1 a2]. cbn in p. linarith.
   Qed.
 
-  Lemma closed_forall {I : Type} (K : I -> X -> HProp) (cK : forall i, closed (K i))
+  Lemma closed_forall `{lem : ExcludedMiddle} `{ua : Univalence}
+      {I : Type} (K : I -> X -> HProp) (cK : forall i, closed (K i))
     : closed (fun x => Build_HProp (forall i, K i x)).
   Proof.
     apply closed_of_ball. intros x nx.
@@ -123,7 +123,8 @@ Section MetricClosed.
       exact (Empty_rec (n (tr (i; k)))).
   Qed.
 
-  Lemma closed_imp (P : HProp) (K : X -> HProp) (cK : closed K)
+  Lemma closed_imp `{lem : ExcludedMiddle} `{ua : Univalence}
+      (P : HProp) (K : X -> HProp) (cK : closed K)
     : closed (fun x => Build_HProp (P -> K x)).
   Proof.
     apply closed_of_ball. intros x nx.
@@ -134,7 +135,8 @@ Section MetricClosed.
     - apply Empty_rec, nx. intro p. exact (Empty_rec (np p)).
   Qed.
 
-  Lemma closed_and (K L : X -> HProp) (cK : closed K) (cL : closed L)
+  Lemma closed_and `{lem : ExcludedMiddle} `{ua : Univalence}
+      (K L : X -> HProp) (cK : closed K) (cL : closed L)
     : closed (fun x => Build_HProp (K x * L x)).
   Proof.
     apply closed_of_ball. intros x nx.
@@ -150,12 +152,10 @@ End MetricClosed.
 
 (** * 3. Examples *)
 
-Example closed_sublevel_R `{Funext} (c : R)
+Example closed_sublevel_R `{lem : ExcludedMiddle} `{ua : Univalence} `{Funext} (c : R)
   : closed (H0 := open_R) (fun x : R => Build_HProp (x ≤ c))
   := closed_sublevel Rdist idmap continuous_idmap c.
 
-Example closed_superlevel_R `{Funext} (c : R)
+Example closed_superlevel_R `{lem : ExcludedMiddle} `{ua : Univalence} `{Funext} (c : R)
   : closed (H0 := open_R) (fun x : R => Build_HProp (c ≤ x))
   := closed_superlevel Rdist idmap continuous_idmap c.
-
-End Classical.

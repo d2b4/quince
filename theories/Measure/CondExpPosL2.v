@@ -54,7 +54,7 @@ Section CondExpPosL2.
     (mg : @IsMeasurableMap X R G _ g) (hg : lp_class mu 2 g = E (lp_class mu 2 f))
     : is_cond_exp_pos mu G (fun x => of_real (f x)) (fun x => of_real (g x)).
   Proof.
-    split; [exact (@measurable_of_real _ _ X G sG g mg) |]. intros A gA.
+    split; [exact (@measurable_of_real X G sG _ _ g mg) |]. intros A gA.
     refine (@lset_of_real _ _ X _ _ mu _ G sG sub f g (integrable_l2 mu hfin f) (integrable_l2 mu hfin g)
               hf mg (fun B gB => _) A gA).
     pose proof (cond_exp_set mu hfin G sG sub (lp_class mu 2 f) B gB) as q. rewrite <- hg in q. exact q.

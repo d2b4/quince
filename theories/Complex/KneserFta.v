@@ -41,11 +41,6 @@ From Quince.Analysis Require Import Sequences Series AbsoluteSeries PowLimit Com
 From Quince.Complex Require Import CDerivative CDerivativeRational KneserTop Kneser KneserSeq.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section Fta.
 
   Context `{Funext}.
@@ -53,7 +48,8 @@ Section Fta.
   (** * 1. The monic case *)
 
   (** GWZ's Lemma 5. *)
-  Theorem fta_monic (P : poly (R := C)) (n : nat) (hP : IsMonicDeg P (S n))
+  Theorem fta_monic `{lem : ExcludedMiddle} `{ua : Univalence}
+      (P : poly (R := C)) (n : nat) (hP : IsMonicDeg P (S n))
     : {z : C & eval P z = 0}.
   Proof.
     destruct (kneser_lemma n) as [q [[q0 q1] K]].
@@ -87,7 +83,8 @@ Section Fta.
 
   (** * 2. The general case *)
 
-  Theorem fta (P : poly (R := C)) (n : nat) (hd : deg_lt P (S (S n))) (hc : pcoeff P (S n) <> 0)
+  Theorem fta `{lem : ExcludedMiddle} `{ua : Univalence}
+      (P : poly (R := C)) (n : nat) (hd : deg_lt P (S (S n))) (hc : pcoeff P (S n) <> 0)
     : {z : C & eval P z = 0}.
   Proof.
     pose proof (decfield_inv_l _ hc) as I.
@@ -105,24 +102,27 @@ Section Fta.
   Qed.
 
   (** The index of the top nonzero coefficient, past the constant. *)
-  Local Definition top_index (P : poly (R := C)) : Type
+  Local Definition top_index `{lem : ExcludedMiddle} `{ua : Univalence} (P : poly (R := C)) : Type
     := {m : nat & ((pcoeff P (S m) <> 0) * deg_lt P (S (S m)))%type}.
 
-  Lemma top_index_le (P : poly (R := C)) (m m' : nat) (h : pcoeff P (S m') <> 0)
+  Lemma top_index_le `{lem : ExcludedMiddle} `{ua : Univalence}
+      (P : poly (R := C)) (m m' : nat) (h : pcoeff P (S m') <> 0)
     (hd : deg_lt P (S (S m))) : (m' <= m)%nat.
   Proof.
     destruct (leq_dichotomy m' m) as [l | l]; [exact l | apply Empty_rec].
     exact (h (deg_lt_pcoeff _ _ _ hd (leq_succ l))).
   Qed.
 
-  Local Instance ishprop_top_index (P : poly (R := C)) : IsHProp (top_index P).
+  Local Instance ishprop_top_index `{lem : ExcludedMiddle} `{ua : Univalence}
+      (P : poly (R := C)) : IsHProp (top_index P).
   Proof.
     apply hprop_allpath. intros [m [a b]] [m' [a' b']].
     srapply path_sigma_hprop.
     exact (leq_antisym (top_index_le P m' m a b') (top_index_le P m m' a' b)).
   Qed.
 
-  Lemma top_index_search (P : poly (R := C)) (k d : nat) (hk : pcoeff P (S k) <> 0)
+  Lemma top_index_search `{lem : ExcludedMiddle} `{ua : Univalence}
+      (P : poly (R := C)) (k d : nat) (hk : pcoeff P (S k) <> 0)
     : deg_lt P d -> top_index P.
   Proof.
     induction d as [| d IH]; intro hd.
@@ -138,7 +138,8 @@ Section Fta.
 
   (** GWZ's Theorem 1, with a root as a value: some coefficient past the constant is
       nonzero. *)
-  Theorem fta_nonconstant (P : poly (R := C)) (k : nat) (hk : pcoeff P (S k) <> 0)
+  Theorem fta_nonconstant `{lem : ExcludedMiddle} `{ua : Univalence}
+      (P : poly (R := C)) (k : nat) (hk : pcoeff P (S k) <> 0)
     : {z : C & eval P z = 0}.
   Proof.
     assert (T : top_index P).
@@ -150,7 +151,6 @@ Section Fta.
 End Fta.
 
 (** The coefficient of [var] at one is one, so [var] is nonconstant. *)
-Example fta_nonconstant_var `{Funext} : {z : C & eval var z = 0}
+Example fta_nonconstant_var `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{Funext} : {z : C & eval var z = 0}
   := fta_nonconstant var O (fun e => Rlt_neq _ Rlt_0_1 (ap Re e)).
-
-End Classical.

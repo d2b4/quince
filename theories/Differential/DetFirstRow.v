@@ -28,11 +28,6 @@ From Quince.Differential Require Import VecInsert VecPrepend PrependAlternating.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section DetFirstRow.
 
   Context `{Funext}.
@@ -62,7 +57,7 @@ Section DetFirstRow.
     - rewrite !(update_other _ _ i j _ n). reflexivity.
   Qed.
 
-  Local Instance ismultilinear_prepend_rows {n : nat} (a : fvec (R := R) n.+1)
+  Local Instance ismultilinear_prepend_rows `{ua : Univalence} {n : nat} (a : fvec (R := R) n.+1)
     : IsMultilinear (R := R) (M := fun _ => fvec (R := R) n)
         (fun B : Fin n -> fvec (R := R) n => det (fprepend a (fun q => fprepend 0 (B q)))).
   Proof.
@@ -76,7 +71,7 @@ Section DetFirstRow.
       exact (multilinear_scalar (IsMultilinear := hb) _ i r _).
   Qed.
 
-  Local Instance isalternating_prepend_rows {n : nat} (a : fvec (R := R) n.+1)
+  Local Instance isalternating_prepend_rows `{ua : Univalence} {n : nat} (a : fvec (R := R) n.+1)
     : IsAlternating (fun B : Fin n -> fvec (R := R) n
                      => det (fprepend a (fun q => fprepend (0 : R) (B q)))).
   Proof.
@@ -85,7 +80,7 @@ Section DetFirstRow.
     exact (ap (fprepend 0) e).
   Qed.
 
-  Lemma det_prepend_basis {n : nat} (a : fvec (R := R) n.+1)
+  Lemma det_prepend_basis `{ua : Univalence} {n : nat} (a : fvec (R := R) n.+1)
     : det (fprepend a (fun q => fbasis n.+1 (fskip n fin_zero q))) = a fin_zero.
   Proof.
     rewrite (multilinear_fprepend det a), sum_fin_first.
@@ -109,7 +104,8 @@ Section DetFirstRow.
   Qed.
 
   (** Rows after the first of the form [(0, B q)]. *)
-  Theorem det_prepend_zero {n : nat} (a : fvec (R := R) n.+1) (B : matrix (R := R) n n)
+  Theorem det_prepend_zero `{ua : Univalence}
+      {n : nat} (a : fvec (R := R) n.+1) (B : matrix (R := R) n n)
     : det (fprepend a (fun q => fprepend 0 (B q))) = a fin_zero * det B.
   Proof.
     refine (alternating_det (fun B : Fin n -> fvec (R := R) n
@@ -123,7 +119,7 @@ Section DetFirstRow.
   (** * 2. The first row *)
 
   (** Michor's [det du = λ det(du | 0 × R^{m-1})]. *)
-  Theorem det_first_row {n : nat} (A : matrix (R := R) n.+1 n.+1)
+  Theorem det_first_row `{ua : Univalence} {n : nat} (A : matrix (R := R) n.+1 n.+1)
     (z : forall q, A fin_zero (fskip n fin_zero q) = 0)
     : det A = A fin_zero fin_zero * det (fun l k => A (fskip n fin_zero l) (fskip n fin_zero k)).
   Proof.
@@ -147,8 +143,6 @@ End DetFirstRow.
 (** The hypothesis on the first row cannot be dropped: [(1 1; 1 1)] has first
     entry [1] and rest [1], and determinant [0]. In dimension [1] there is
     nothing after the first entry. *)
-Example det_first_row_one `{Funext} (A : matrix (R := R) 1 1)
+Example det_first_row_one `{ua : Univalence} `{Funext} (A : matrix (R := R) 1 1)
   : det A = A fin_zero fin_zero * det (fun l k => A (fskip 0 fin_zero l) (fskip 0 fin_zero k))
   := det_first_row A (fun q => Empty_rec q).
-
-End Classical.

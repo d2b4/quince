@@ -30,11 +30,6 @@ From Quince.Probability Require Import ProbabilityMeasure.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 
@@ -44,22 +39,25 @@ Section UnitUniform.
 
   (** * 1. The uniform law *)
 
-  Definition unit_uniform (U : R -> HProp) : R
+  Definition unit_uniform `{lem : ExcludedMiddle} `{ua : Univalence} (U : R -> HProp) : R
     := to_real (restrict lebesgue (open_interval 0 1) U).
 
-  Lemma lebesgue_unit_interval : lebesgue (open_interval 0 1) = of_real 1.
+  Lemma lebesgue_unit_interval `{lem : ExcludedMiddle} `{ua : Univalence}
+      : lebesgue (open_interval 0 1) = of_real 1.
   Proof.
     refine (lebesgue_open_interval 0 1 (Rlt_le_incl _ _ Rlt_0_1) @ ap of_real _). cring_paths.
   Qed.
 
-  Lemma unit_uniform_finite (U : R -> HProp) : restrict lebesgue (open_interval 0 1) U <> infty.
+  Lemma unit_uniform_finite `{lem : ExcludedMiddle} `{ua : Univalence}
+      (U : R -> HProp) : restrict lebesgue (open_interval 0 1) U <> infty.
   Proof.
     refine (finite_le _ _ _ (transport (fun t => t <> infty) lebesgue_unit_interval^
                               (of_real_ne_infty 1))).
     apply lebesgue_outer_mono. intros x h. exact (snd h).
   Qed.
 
-  Global Instance isprobabilitymeasure_unit_uniform : IsProbabilityMeasure unit_uniform.
+  Global Instance isprobabilitymeasure_unit_uniform `{lem : ExcludedMiddle} `{ua : Univalence}
+      : IsProbabilityMeasure unit_uniform.
   Proof.
     pose proof (ismeasure_restrict lebesgue (open_interval 0 1) (measurable_open_interval 0 1)).
     snapply Build_IsProbabilityMeasure.
@@ -70,7 +68,8 @@ Section UnitUniform.
 
   (** * 2. Sets between two intervals *)
 
-  Lemma unit_uniform_squeeze (S : R -> HProp) (c : R) (h0 : 0 ≤ c) (h1 : c ≤ 1)
+  Lemma unit_uniform_squeeze `{lem : ExcludedMiddle} `{ua : Univalence}
+      (S : R -> HProp) (c : R) (h0 : 0 ≤ c) (h1 : c ≤ 1)
     (lo : forall u, 0 < u -> u < c -> S u) (hi : forall u, 0 < u -> u < 1 -> S u -> u ≤ c)
     : unit_uniform S = c.
   Proof.
@@ -87,12 +86,13 @@ Section UnitUniform.
 
   (** * 3. Examples *)
 
-  Example unit_uniform_at (U : R -> HProp)
+  Example unit_uniform_at `{lem : ExcludedMiddle} `{ua : Univalence} (U : R -> HProp)
     : unit_uniform U = to_real (lebesgue (U ⊓ open_interval 0 1))
     := idpath.
 
   (** The distribution function of the uniform law, on [[0, 1]]. *)
-  Example unit_uniform_le (c : R) (h0 : 0 ≤ c) (h1 : c ≤ 1)
+  Example unit_uniform_le `{lem : ExcludedMiddle} `{ua : Univalence}
+      (c : R) (h0 : 0 ≤ c) (h1 : c ≤ 1)
     : unit_uniform (fun u => Build_HProp (u ≤ c)) = c.
   Proof.
     apply unit_uniform_squeeze; try assumption.
@@ -101,5 +101,3 @@ Section UnitUniform.
   Qed.
 
 End UnitUniform.
-
-End Classical.

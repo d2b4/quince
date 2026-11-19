@@ -39,11 +39,6 @@ From Quince.Measure Require Import IntervalLength ExtendedReal SigmaAlgebra Meas
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 #[local] Existing Instance open_R.
@@ -55,13 +50,13 @@ Section Step.
 
   (** The step function [Σ cₖ χ_(aₖ, bₖ)] of a list of triples
       [(cₖ, (aₖ, bₖ))]. *)
-  Fixpoint step_fun (l : list (R * (R * R))) (x : R) : R
+  Fixpoint step_fun `{lem : ExcludedMiddle} (l : list (R * (R * R))) (x : R) : R
     := match l with
        | nil => 0
        | (c, (a, b)) :: l => c * rind (open_interval a b) x + step_fun l x
        end.
 
-  Lemma step_fun_app (l l' : list (R * (R * R))) (x : R)
+  Lemma step_fun_app `{lem : ExcludedMiddle} `{ua : Univalence} (l l' : list (R * (R * R))) (x : R)
     : step_fun (app l l') x = step_fun l x + step_fun l' x.
   Proof.
     induction l as [| [c [a b]] l IH]; cbn.
@@ -73,7 +68,8 @@ Section Step.
   Definition step_scale (k : R) (l : list (R * (R * R))) : list (R * (R * R))
     := list_map (fun q => (k * fst q, snd q)) l.
 
-  Lemma step_fun_scale (k : R) (l : list (R * (R * R))) (x : R)
+  Lemma step_fun_scale `{lem : ExcludedMiddle} `{ua : Univalence}
+      (k : R) (l : list (R * (R * R))) (x : R)
     : step_fun (step_scale k l) x = k * step_fun l x.
   Proof.
     induction l as [| [c [a b]] l IH]; cbn.
@@ -83,10 +79,12 @@ Section Step.
       rewrite IH. cring_paths.
   Qed.
 
-  Lemma measurable_open_interval (a b : R) : is_measurable (open_interval a b).
+  Lemma measurable_open_interval `{lem : ExcludedMiddle} `{ua : Univalence}
+      (a b : R) : is_measurable (open_interval a b).
   Proof. pose proof (istopology_metric Rdist). exact (borel_open _ (open_open_interval a b)). Qed.
 
-  Global Instance measurable_step_fun (l : list (R * (R * R))) : IsMeasurableMap (step_fun l).
+  Global Instance measurable_step_fun `{lem : ExcludedMiddle} `{ua : Univalence}
+      (l : list (R * (R * R))) : IsMeasurableMap (step_fun l).
   Proof.
     induction l as [| [c [a b]] l IH]; cbn.
     - exact (measurable_real_const 0).
@@ -98,7 +96,8 @@ Section Step.
       function: [interval_union I (S N)] is [interval_union I N] joined
       with [I (S N)], and their meet the union of the intervals
       [I n ∩ I (S N)]. *)
-  Theorem rind_interval_union (N : nat) (I : nat -> R * R)
+  Theorem rind_interval_union `{lem : ExcludedMiddle} `{ua : Univalence}
+      (N : nat) (I : nat -> R * R)
     : {l : list (R * (R * R)) & forall x, rind (interval_union I N) x = step_fun l x}.
   Proof.
     revert I. induction N as [| N IH]; intro I.
@@ -142,33 +141,36 @@ Section Bounds.
 
   (** The union of the intervals [[aₖ, bₖ)] of a step function, of finite
       measure, and the sum of the [|cₖ|]. *)
-  Fixpoint step_support (l : list (R * (R * R))) : R -> HProp
+  Fixpoint step_support `{ua : Univalence} (l : list (R * (R * R))) : R -> HProp
     := match l with
        | nil => ⊥
        | (c, (a, b)) :: l => ico a b ⊔ step_support l
        end.
 
-  Fixpoint step_mass (l : list (R * (R * R))) : R
+  Fixpoint step_mass `{lem : ExcludedMiddle} `{ua : Univalence} (l : list (R * (R * R))) : R
     := match l with
        | nil => 0
        | (c, (a, b)) :: l => Rabs c + step_mass l
        end.
 
-  Lemma step_mass_nonneg (l : list (R * (R * R))) : 0 ≤ step_mass l.
+  Lemma step_mass_nonneg `{lem : ExcludedMiddle} `{ua : Univalence}
+      (l : list (R * (R * R))) : 0 ≤ step_mass l.
   Proof.
     induction l as [| [c [a b]] l IH]; cbn.
     - exact (Rle_refl 0).
     - pose proof (Rabs_pos c). linarith.
   Qed.
 
-  Lemma measurable_step_support (l : list (R * (R * R))) : is_measurable (step_support l).
+  Lemma measurable_step_support `{lem : ExcludedMiddle} `{ua : Univalence}
+      (l : list (R * (R * R))) : is_measurable (step_support l).
   Proof.
     induction l as [| [c [a b]] l IH]; cbn.
     - exact (@SigmaAlgebra.measurable_bot R _ _).
     - exact (SigmaAlgebra.measurable_join _ _ (measurable_ico a b) IH).
   Qed.
 
-  Lemma step_support_finite (l : list (R * (R * R))) : lebesgue (step_support l) <> infty.
+  Lemma step_support_finite `{lem : ExcludedMiddle} `{ua : Univalence}
+      (l : list (R * (R * R))) : lebesgue (step_support l) <> infty.
   Proof.
     induction l as [| [c [a b]] l IH]; cbn.
     - rewrite (emeasure_bot (mu := lebesgue)). intro e. exact (inl_ne_inr _ _ e).
@@ -177,7 +179,7 @@ Section Bounds.
       exact (finite_plus _ _ (lebesgue_ico_finite a b) IH).
   Qed.
 
-  Lemma step_fun_bound (l : list (R * (R * R))) (x : R)
+  Lemma step_fun_bound `{lem : ExcludedMiddle} `{ua : Univalence} (l : list (R * (R * R))) (x : R)
     : Rabs (step_fun l x) ≤ step_mass l * rind (step_support l) x.
   Proof.
     induction l as [| [c [a b]] l IH]; cbn.
@@ -195,7 +197,8 @@ Section Bounds.
       rewrite Rmult_plus_distr_r. linarith.
   Qed.
 
-  Global Instance islp_step_fun (p : R) (hp : 0 < p) (l : list (R * (R * R)))
+  Global Instance islp_step_fun `{lem : ExcludedMiddle} `{ua : Univalence}
+      (p : R) (hp : 0 < p) (l : list (R * (R * R)))
     : IsLp lebesgue p (step_fun l)
     := islp_of_rind_bound p hp (step_fun l) (step_mass l) (step_mass_nonneg l) (step_support l)
          (measurable_step_support l) (step_support_finite l) (step_fun_bound l).
@@ -207,26 +210,25 @@ End Bounds.
 Section Examples.
 
 
-  Example step_fun_nil (x : R) : step_fun nil x = 0 := idpath.
+  Example step_fun_nil `{lem : ExcludedMiddle} (x : R) : step_fun nil x = 0 := idpath.
 
-  Example step_fun_one (c a b x : R)
+  Example step_fun_one `{lem : ExcludedMiddle} (c a b x : R)
     : step_fun [(c, (a, b))] x = c * rind (open_interval a b) x + 0
     := idpath.
 
   Example step_scale_one (k c a b : R) : step_scale k [(c, (a, b))] = [(k * c, (a, b))]
     := idpath.
 
-  Example step_support_one (c a b : R) : step_support [(c, (a, b))] = ico a b ⊔ ⊥
+  Example step_support_one `{ua : Univalence} (c a b : R) : step_support [(c, (a, b))] = ico a b ⊔ ⊥
     := idpath.
 
-  Example step_mass_one (c a b : R) : step_mass [(c, (a, b))] = Rabs c + 0 := idpath.
+  Example step_mass_one `{lem : ExcludedMiddle} `{ua : Univalence}
+      (c a b : R) : step_mass [(c, (a, b))] = Rabs c + 0 := idpath.
 
   (** The indicator of a single open interval is the step function of
       [[(1, (a, b))]]. *)
-  Example step_fun_interval (a b x : R)
+  Example step_fun_interval `{lem : ExcludedMiddle} `{ua : Univalence} (a b x : R)
     : step_fun [(1, (a, b))] x = rind (open_interval a b) x.
   Proof. cbn. rewrite Rmult_1_l. exact (Rplus_0_r _). Qed.
 
 End Examples.
-
-End Classical.

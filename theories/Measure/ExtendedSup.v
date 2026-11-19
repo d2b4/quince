@@ -35,11 +35,6 @@ From Quince.Measure Require Import OuterMeasure ExtendedReal.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Suprema of sequences *)
 
 Definition is_sup (u : nat -> ennreal) (s : ennreal) : Type
@@ -49,11 +44,13 @@ Example is_sup_at (u : nat -> ennreal) (s : ennreal)
   : is_sup u s = prod (forall n, u n ≤ s) (forall t, (forall n, u n ≤ t) -> s ≤ t)
   := idpath.
 
-Lemma sup_unique (u : nat -> ennreal) (s s' : ennreal) (h : is_sup u s) (h' : is_sup u s')
+Lemma sup_unique `{ua : Univalence}
+    (u : nat -> ennreal) (s s' : ennreal) (h : is_sup u s) (h' : is_sup u s')
   : s = s'.
 Proof. exact (antisymmetry _ _ _ (snd h s' (fst h')) (snd h' s (fst h))). Qed.
 
-Global Instance ishprop_sup `{Funext} (u : nat -> ennreal) : IsHProp {s : ennreal & is_sup u s}.
+Global Instance ishprop_sup `{ua : Univalence}
+    `{Funext} (u : nat -> ennreal) : IsHProp {s : ennreal & is_sup u s}.
 Proof.
   apply hprop_allpath. intros [s h] [s' h'].
   refine (path_sigma_hprop (s; h) (s'; h') (sup_unique u s s' h h')).
@@ -94,7 +91,8 @@ Section Exists.
 
   Context `{Funext}.
 
-  Theorem sup_exists (u : nat -> ennreal) : {s : ennreal & is_sup u s}.
+  Theorem sup_exists `{lem : ExcludedMiddle} `{ua : Univalence}
+      (u : nat -> ennreal) : {s : ennreal & is_sup u s}.
   Proof.
     destruct (LEM (merely {b : R & forall n, below (u n) b}) _) as [bd | nb].
     - strip_truncations. destruct bd as [b hb].
@@ -116,21 +114,27 @@ Section Exists.
       elim (nb (tr (y; fun n => below_le (u n) y hy (ht n)))).
   Qed.
 
-  Definition sup_seq (u : nat -> ennreal) : ennreal := (sup_exists u).1.
+  Definition sup_seq `{lem : ExcludedMiddle} `{ua : Univalence}
+      (u : nat -> ennreal) : ennreal := (sup_exists u).1.
 
-  Lemma le_sup_seq (u : nat -> ennreal) (n : nat) : u n ≤ sup_seq u.
+  Lemma le_sup_seq `{lem : ExcludedMiddle} `{ua : Univalence}
+      (u : nat -> ennreal) (n : nat) : u n ≤ sup_seq u.
   Proof. exact (fst (sup_exists u).2 n). Qed.
 
-  Lemma sup_seq_le (u : nat -> ennreal) (t : ennreal) (h : forall n, u n ≤ t) : sup_seq u ≤ t.
+  Lemma sup_seq_le `{lem : ExcludedMiddle} `{ua : Univalence}
+      (u : nat -> ennreal) (t : ennreal) (h : forall n, u n ≤ t) : sup_seq u ≤ t.
   Proof. exact (snd (sup_exists u).2 t h). Qed.
 
-  Lemma sup_seq_of_is_sup (u : nat -> ennreal) (s : ennreal) (h : is_sup u s) : sup_seq u = s.
+  Lemma sup_seq_of_is_sup `{lem : ExcludedMiddle} `{ua : Univalence}
+      (u : nat -> ennreal) (s : ennreal) (h : is_sup u s) : sup_seq u = s.
   Proof. exact (sup_unique u _ s (sup_exists u).2 h). Qed.
 
-  Example sup_seq_const (a : ennreal) : sup_seq (fun _ => a) = a.
+  Example sup_seq_const `{lem : ExcludedMiddle} `{ua : Univalence}
+      (a : ennreal) : sup_seq (fun _ => a) = a.
   Proof. exact (sup_seq_of_is_sup _ a (fun _ => reflexivity a, fun t h => h 0%nat)). Qed.
 
-  Lemma sup_seq_mono (u v : nat -> ennreal) (h : forall n, u n ≤ v n) : sup_seq u ≤ sup_seq v.
+  Lemma sup_seq_mono `{lem : ExcludedMiddle} `{ua : Univalence}
+      (u v : nat -> ennreal) (h : forall n, u n ≤ v n) : sup_seq u ≤ sup_seq v.
   Proof.
     apply sup_seq_le. intro n. exact (transitivity (h n) (le_sup_seq v n)).
   Qed.
@@ -141,14 +145,15 @@ Section Exists.
       [r] with [is_outer_measure A r] that [outer_measure_exists]
       gives; one with none has outer measure [∞]. *)
 
-  Definition lebesgue_outer (A : R -> HProp) : ennreal
+  Definition lebesgue_outer `{lem : ExcludedMiddle} `{ua : Univalence} (A : R -> HProp) : ennreal
     := match LEM (merely {s : R & outer_bound A s}) _ with
        | inl b => fin (outer_measure_exists A b).1
                     (outer_measure_nonneg A _ (outer_measure_exists A b).2)
        | inr _ => infty
        end.
 
-  Theorem lebesgue_outer_iff (A : R -> HProp) (r : R) (hr : 0 ≤ r)
+  Theorem lebesgue_outer_iff `{lem : ExcludedMiddle} `{ua : Univalence}
+      (A : R -> HProp) (r : R) (hr : 0 ≤ r)
     : is_outer_measure A r <-> lebesgue_outer A = fin r hr.
   Proof.
     unfold lebesgue_outer. destruct (LEM (merely {s : R & outer_bound A s}) _) as [b | nb].
@@ -161,7 +166,7 @@ Section Exists.
       + intro e. elim (inr_ne_inl _ _ e).
   Qed.
 
-  Theorem lebesgue_outer_infty (A : R -> HProp)
+  Theorem lebesgue_outer_infty `{lem : ExcludedMiddle} `{ua : Univalence} (A : R -> HProp)
     : lebesgue_outer A = infty <-> ~ merely {s : R & outer_bound A s}.
   Proof.
     unfold lebesgue_outer. destruct (LEM (merely {s : R & outer_bound A s}) _) as [b | nb].
@@ -169,7 +174,8 @@ Section Exists.
     - split; [intros _; exact nb | intros _; reflexivity].
   Qed.
 
-  Theorem lebesgue_outer_mono (A B : R -> HProp) (p : subset A B)
+  Theorem lebesgue_outer_mono `{lem : ExcludedMiddle} `{ua : Univalence}
+      (A B : R -> HProp) (p : subset A B)
     : lebesgue_outer A ≤ lebesgue_outer B.
   Proof.
     unfold lebesgue_outer.
@@ -180,10 +186,8 @@ Section Exists.
     - elim (na (Trunc_functor (-1) (fun sb => (sb.1; outer_bound_subset A B p sb.1 sb.2)) b)).
   Qed.
 
-  Example lebesgue_outer_point (x : R)
+  Example lebesgue_outer_point `{lem : ExcludedMiddle} `{ua : Univalence} (x : R)
     : lebesgue_outer (fun y => Build_HProp (y = x)) = 0.
   Proof. exact (fst (lebesgue_outer_iff _ 0 (Rle_refl 0)) (outer_measure_point x)). Qed.
 
 End Exists.
-
-End Classical.

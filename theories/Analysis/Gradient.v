@@ -37,11 +37,6 @@ From Quince.Numbers Require Import Linarith.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Real-valued maps and the gradient *)
 
 (** A real-valued map as a map into [fvec 1]. *)
@@ -68,7 +63,7 @@ Example hasgradientat_at {n : nat} (f : fvec (R := R) n -> R) (x g : fvec n)
   := idpath.
 
 (** On [fvec 1] the dot product is the product of the coordinates. *)
-Lemma dot_vec1 (u v : fvec (R := R) 1) : dot u v = u fin_last * v fin_last.
+Lemma dot_vec1 `{ua : Univalence} (u v : fvec (R := R) 1) : dot u v = u fin_last * v fin_last.
 Proof. change (0 + u fin_last * v fin_last = u fin_last * v fin_last). cring_paths. Qed.
 
 Section Gradient.
@@ -80,7 +75,7 @@ Section Gradient.
     apply path_forall; intros [[] | []]. exact e.
   Qed.
 
-  Global Instance ismodulehom_grad_map {n : nat} (g : fvec (R := R) n)
+  Global Instance ismodulehom_grad_map `{ua : Univalence} {n : nat} (g : fvec (R := R) n)
     : IsModuleHom (R := R) (grad_map g).
   Proof.
     constructor.
@@ -90,7 +85,8 @@ Section Gradient.
 
   (** * 2. The gradient is the vector of partials *)
 
-  Theorem grad_partial {n : nat} (f : fvec (R := R) n -> R) (x g : fvec n)
+  Theorem grad_partial `{lem : ExcludedMiddle} `{ua : Univalence}
+      {n : nat} (f : fvec (R := R) n -> R) (x g : fvec n)
     (hf : HasGradientAt f x g) (j : Fin n)
     : partial (as_vec1 f) x j fin_last (g j).
   Proof.
@@ -99,7 +95,8 @@ Section Gradient.
     exact (dot_fbasis_r g j).
   Qed.
 
-  Corollary grad_unique {n : nat} (f : fvec (R := R) n -> R) (x g g' : fvec n)
+  Corollary grad_unique `{lem : ExcludedMiddle} `{ua : Univalence}
+      {n : nat} (f : fvec (R := R) n -> R) (x g g' : fvec n)
     (hg : HasGradientAt f x g) (hg' : HasGradientAt f x g')
     : g = g'.
   Proof.
@@ -109,14 +106,15 @@ Section Gradient.
 
   (** * 3. Constants, dot products and the squared norm *)
 
-  Theorem grad_const {n : nat} (c : R) (x : fvec (R := R) n)
+  Theorem grad_const `{lem : ExcludedMiddle} `{ua : Univalence}
+      {n : nat} (c : R) (x : fvec (R := R) n)
     : HasGradientAt (fun _ => c) x 0.
   Proof.
     refine (_, small_of_vanishing _ _ _ (fun h => _)).
     apply path_vec1. change (c - c - dot 0 h = 0). rewrite dot_zero_l. cring_paths.
   Qed.
 
-  Theorem grad_dot {n : nat} (a x : fvec (R := R) n)
+  Theorem grad_dot `{lem : ExcludedMiddle} `{ua : Univalence} {n : nat} (a x : fvec (R := R) n)
     : HasGradientAt (dot a) x a.
   Proof.
     refine (_, small_of_vanishing _ _ _ (fun h => _)).
@@ -124,7 +122,7 @@ Section Gradient.
     rewrite dot_plus_r. cring_paths.
   Qed.
 
-  Theorem grad_sq {n : nat} (x : fvec (R := R) n)
+  Theorem grad_sq `{lem : ExcludedMiddle} `{ua : Univalence} {n : nat} (x : fvec (R := R) n)
     : HasGradientAt (fun y => dot y y) x (scalar 2 x).
   Proof.
     refine (_, _). intros eps pe. apply tr. exists eps. refine (pe, fun h hh => _).
@@ -139,7 +137,8 @@ Section Gradient.
 
   (** * 4. Sums and scalars *)
 
-  Theorem grad_plus {n : nat} (f f' : fvec (R := R) n -> R) (x g g' : fvec n)
+  Theorem grad_plus `{lem : ExcludedMiddle} `{ua : Univalence}
+      {n : nat} (f f' : fvec (R := R) n -> R) (x g g' : fvec n)
     (hf : HasGradientAt f x g) (hf' : HasGradientAt f' x g')
     : HasGradientAt (fun y => f y + f' y) x (g + g').
   Proof.
@@ -150,7 +149,8 @@ Section Gradient.
     rewrite e in d. exact d.
   Qed.
 
-  Theorem grad_scal {n : nat} (c : R) (f : fvec (R := R) n -> R) (x g : fvec n)
+  Theorem grad_scal `{lem : ExcludedMiddle} `{ua : Univalence}
+      {n : nat} (c : R) (f : fvec (R := R) n -> R) (x g : fvec n)
     (hf : HasGradientAt f x g)
     : HasGradientAt (fun y => c * f y) x (scalar c g).
   Proof.
@@ -171,7 +171,7 @@ Section Gradient.
     : lift1 phi v fin_last = phi (v fin_last)
     := idpath.
 
-  Global Instance ismodulehom_scalar_vec {n : nat} (l : R)
+  Global Instance ismodulehom_scalar_vec `{ua : Univalence} {n : nat} (l : R)
     : IsModuleHom (R := R) (fun v : fvec (R := R) n => scalar l v).
   Proof.
     constructor.
@@ -181,7 +181,8 @@ Section Gradient.
       change (l * (r * v i) = r * (l * v i)). cring_paths.
   Qed.
 
-  Theorem deriv_lift1 (phi : R -> R) (a l : R) (hp : derivable_pt_lim phi a l)
+  Theorem deriv_lift1 `{lem : ExcludedMiddle} `{ua : Univalence}
+      (phi : R -> R) (a l : R) (hp : derivable_pt_lim phi a l)
     : HasDerivativeAt (lift1 phi) (fun _ => a) (fun v => scalar l v).
   Proof.
     refine (_, _).
@@ -230,7 +231,8 @@ Section Gradient.
   Qed.
 
   (** The gradient of [φ ∘ f] is [φ'(f x) ∇f(x)]. *)
-  Theorem grad_compose {n : nat} (phi : R -> R) (f : fvec (R := R) n -> R) (x g : fvec n)
+  Theorem grad_compose `{lem : ExcludedMiddle} `{ua : Univalence}
+      {n : nat} (phi : R -> R) (f : fvec (R := R) n -> R) (x g : fvec n)
     (l : R) (hf : HasGradientAt f x g) (hp : derivable_pt_lim phi (f x) l)
     : HasGradientAt (fun y => phi (f y)) x (scalar l g).
   Proof.
@@ -243,5 +245,3 @@ Section Gradient.
   Qed.
 
 End Gradient.
-
-End Classical.

@@ -32,11 +32,6 @@ From Quince.Tensor Require Import Multilinear Alternating Wedge.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Reindexing along paths of sizes *)
 
 (** [nat] is a set, so [transport Fin] depends only on the endpoints. *)
@@ -59,7 +54,8 @@ Section WedgeLinear.
 
   Context `{Funext} {V : Type}.
 
-  Lemma wedge_alt_plus_r {k l : nat} (a : (Fin k -> V) -> R) (b c : (Fin l -> V) -> R)
+  Lemma wedge_alt_plus_r `{lem : ExcludedMiddle} `{ua : Univalence}
+      {k l : nat} (a : (Fin k -> V) -> R) (b c : (Fin l -> V) -> R)
     (v : Fin (l + k)%nat -> V)
     : wedge_alt a (fun u => b u + c u) v = wedge_alt a b v + wedge_alt a c v.
   Proof.
@@ -69,7 +65,8 @@ Section WedgeLinear.
     refine (_ @ fsum_plus _ _). apply fsum_ext. intro s. cring_paths.
   Qed.
 
-  Lemma wedge_alt_zero_r {k l : nat} (a : (Fin k -> V) -> R) (v : Fin (l + k)%nat -> V)
+  Lemma wedge_alt_zero_r `{lem : ExcludedMiddle} `{ua : Univalence}
+      {k l : nat} (a : (Fin k -> V) -> R) (v : Fin (l + k)%nat -> V)
     : wedge_alt (l := l) a (fun _ => 0) v = 0.
   Proof.
     unfold wedge_alt.
@@ -79,7 +76,8 @@ Section WedgeLinear.
   Qed.
 
   (** Finite sums in the right factor. *)
-  Lemma wedge_alt_sum_r {k l : nat} (a : (Fin k -> V) -> R) {m : nat}
+  Lemma wedge_alt_sum_r `{lem : ExcludedMiddle} `{ua : Univalence}
+      {k l : nat} (a : (Fin k -> V) -> R) {m : nat}
     (B : Fin m -> (Fin l -> V) -> R) (v : Fin (l + k)%nat -> V)
     : wedge_alt a (fun u => sum_fin m (fun j => B j u)) v
       = sum_fin m (fun j => wedge_alt a (B j) v).
@@ -89,7 +87,8 @@ Section WedgeLinear.
     - cbn. rewrite wedge_alt_plus_r. exact (ap (fun x => x + _) (IH (fun j => B (inl j)))).
   Qed.
 
-  Lemma wedge_alt_neg_l {k l : nat} (a : (Fin k -> V) -> R) (b : (Fin l -> V) -> R)
+  Lemma wedge_alt_neg_l `{lem : ExcludedMiddle} `{ua : Univalence}
+      {k l : nat} (a : (Fin k -> V) -> R) (b : (Fin l -> V) -> R)
     (v : Fin (l + k)%nat -> V)
     : wedge_alt (fun u => - a u) b v = - wedge_alt a b v.
   Proof.
@@ -100,7 +99,8 @@ Section WedgeLinear.
   Qed.
 
   (** Reading the right factor's family through [transport Fin p]. *)
-  Lemma wedge_alt_transport_r {k m m' : nat} (p : m = m') (a : (Fin k -> V) -> R)
+  Lemma wedge_alt_transport_r `{lem : ExcludedMiddle} `{ua : Univalence}
+      {k m m' : nat} (p : m = m') (a : (Fin k -> V) -> R)
     (b : (Fin m -> V) -> R) (v : Fin (m' + k)%nat -> V)
     : wedge_alt a (fun u => b (fun i => u (transport Fin p i))) v
       = wedge_alt a b (fun i => v (transport Fin (ap (fun z => (z + k)%nat) p) i)).
@@ -114,7 +114,7 @@ Section Closure.
 
   Context `{Funext} {V : Type} `{Plus V} `{Scalar R V}.
 
-  Global Instance ismultilinear_fn_plus {m : nat} (f g : (Fin m -> V) -> R)
+  Global Instance ismultilinear_fn_plus `{ua : Univalence} {m : nat} (f g : (Fin m -> V) -> R)
     `{!IsMultilinear (R := R) (M := fun _ => V) f}
     `{!IsMultilinear (R := R) (M := fun _ => V) g}
     : IsMultilinear (R := R) (M := fun _ => V) (fun v => f v + g v).
@@ -130,7 +130,7 @@ Section Closure.
       change (scalar r ?w) with (r * w). cring_paths.
   Qed.
 
-  Lemma ismultilinear_sum_fin {m n : nat} (F : Fin n -> (Fin m -> V) -> R)
+  Lemma ismultilinear_sum_fin `{ua : Univalence} {m n : nat} (F : Fin n -> (Fin m -> V) -> R)
     (hF : forall j, IsMultilinear (R := R) (M := fun _ => V) (F j))
     : IsMultilinear (R := R) (M := fun _ => V) (fun v => sum_fin n (fun j => F j v)).
   Proof.
@@ -151,7 +151,7 @@ Section AlternatingClosure.
 
   Context {V : Type}.
 
-  Global Instance isalternating_fn_plus {m : nat} (f g : (Fin m -> V) -> R)
+  Global Instance isalternating_fn_plus `{ua : Univalence} {m : nat} (f g : (Fin m -> V) -> R)
     `{!IsAlternating f} `{!IsAlternating g}
     : IsAlternating (fun v => f v + g v).
   Proof.
@@ -159,7 +159,7 @@ Section AlternatingClosure.
     cring_paths.
   Qed.
 
-  Lemma isalternating_sum_fin {m n : nat} (F : Fin n -> (Fin m -> V) -> R)
+  Lemma isalternating_sum_fin `{ua : Univalence} {m n : nat} (F : Fin n -> (Fin m -> V) -> R)
     (hF : forall j, IsAlternating (F j))
     : IsAlternating (fun v => sum_fin n (fun j => F j v)).
   Proof.
@@ -174,5 +174,3 @@ Section AlternatingClosure.
   Proof. destruct p. exact _. Qed.
 
 End AlternatingClosure.
-
-End Classical.

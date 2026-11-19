@@ -43,11 +43,6 @@ From Quince.Tensor Require Import Shape TensorArray ArrayGradient VectorBackprop
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The affine layer *)
 
 Definition affine {m n : nat} (W : matrix (R := R) m n) (b : fvec (R := R) m)
@@ -75,7 +70,8 @@ Section Layer.
   Context `{Funext}.
 
   (** Two affine maps compose to one: [W₂ (W₁ x + b₁) + b₂ = (W₂ W₁) x + (W₂ b₁ + b₂)]. *)
-  Lemma affine_affine {n k m : nat} (W1 : matrix (R := R) k n) (b1 : fvec (R := R) k)
+  Lemma affine_affine `{ua : Univalence}
+      {n k m : nat} (W1 : matrix (R := R) k n) (b1 : fvec (R := R) k)
     (W2 : matrix (R := R) m k) (b2 : fvec (R := R) m) (x : fvec (R := R) n)
     : affine W2 b2 (affine W1 b1 x) = affine (matrix_mult W2 W1) (matrix_apply W2 b1 + b2) x.
   Proof.
@@ -88,7 +84,8 @@ Section Layer.
 
   (** * 2. The gradients in the input and the bias *)
 
-  Theorem affine_grad_input {m n : nat} (W : matrix (R := R) m n) (b : fvec (R := R) m)
+  Theorem affine_grad_input `{lem : ExcludedMiddle} `{ua : Univalence}
+      {m n : nat} (W : matrix (R := R) m n) (b : fvec (R := R) m)
     (x : fvec (R := R) n) (l : fvec m -> R) (delta : fvec m)
     (hl : HasGradientAt l (affine W b x) delta)
     : HasGradientAt (fun y => l (affine W b y)) x (matrix_apply (matrix_transpose W) delta).
@@ -98,7 +95,8 @@ Section Layer.
     rewrite dot_comm, dot_matrix_apply, dot_comm. exact (dot_fbasis_r _ j).
   Qed.
 
-  Theorem affine_grad_bias {m n : nat} (W : matrix (R := R) m n) (b : fvec (R := R) m)
+  Theorem affine_grad_bias `{lem : ExcludedMiddle} `{ua : Univalence}
+      {m n : nat} (W : matrix (R := R) m n) (b : fvec (R := R) m)
     (x : fvec (R := R) n) (l : fvec m -> R) (delta : fvec m)
     (hl : HasGradientAt l (affine W b x) delta)
     : HasGradientAt (fun c => l (affine W c x)) b delta.
@@ -113,7 +111,8 @@ Section Layer.
 
   (** * 3. The gradient in the weights *)
 
-  Global Instance ismodulehom_affine_weights_map {m n : nat} (x : fvec (R := R) n)
+  Global Instance ismodulehom_affine_weights_map `{ua : Univalence}
+      {m n : nat} (x : fvec (R := R) n)
     : IsModuleHom (R := R) (affine_weights_map (m := m) x).
   Proof.
     constructor.
@@ -131,7 +130,8 @@ Section Layer.
 
   (** [M eₖ] for the entry [k = (i₀, j₀)]: only the row [i₀] and the
       column [j₀] meet it. *)
-  Lemma affine_weights_basis {m n : nat} (x : fvec (R := R) n) (delta : fvec (R := R) m)
+  Lemma affine_weights_basis `{ua : Univalence}
+      {m n : nat} (x : fvec (R := R) n) (delta : fvec (R := R) m)
     (i0 : Fin m) (j0 : Fin n)
     : dot delta (affine_weights_map x
                    (fbasis _ (equiv_idx_fin (m :: n :: nil) (i0, (j0, tt)))))
@@ -156,7 +156,8 @@ Section Layer.
   Qed.
 
   (** In the weights the gradient is the outer product [δ xᵀ]. *)
-  Theorem affine_grad_weights {m n : nat} (W : tensor_array (R := R) (m :: n :: nil))
+  Theorem affine_grad_weights `{lem : ExcludedMiddle} `{ua : Univalence}
+      {m n : nat} (W : tensor_array (R := R) (m :: n :: nil))
     (b : fvec (R := R) m) (x : fvec (R := R) n) (l : fvec m -> R) (delta : fvec m)
     (hl : HasGradientAt l (affine (matrix_of_array W) b x) delta)
     : HasArrayGradientAt (fun V => l (affine (matrix_of_array V) b x)) W
@@ -172,7 +173,8 @@ Section Layer.
 
   (** For a loss given by a vector expression [e], [δ] is its backward
       pass at seed [1]. *)
-  Corollary affine_grad_weights_vexpr {m n : nat} (W : tensor_array (R := R) (m :: n :: nil))
+  Corollary affine_grad_weights_vexpr `{lem : ExcludedMiddle} `{ua : Univalence}
+      {m n : nat} (W : tensor_array (R := R) (m :: n :: nil))
     (b : fvec (R := R) m) (x : fvec (R := R) n) (e : vexpr m 1)
     : HasArrayGradientAt (fun V => vexpr_eval e (affine (matrix_of_array V) b x) fin_last) W
         (array_outer (array_of_fvec (vexpr_backward e (affine (matrix_of_array W) b x)
@@ -189,5 +191,3 @@ Section Layer.
   Proof. rewrite array_descent_step. reflexivity. Qed.
 
 End Layer.
-
-End Classical.

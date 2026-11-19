@@ -38,11 +38,6 @@ From Quince.Differential Require Import Forms ExtDeriv Pullback PullbackExtDeriv
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance open_R.
 #[local] Existing Instance BoxContinuous.open_vec.
 
@@ -55,7 +50,8 @@ Section Cube.
   (** Sjamaar's Theorem 5.11 for one cube [c] of class [C²] on an open
       [W] containing the unit cube, mapping [W] into the open [U] where
       [w] is of class [C¹]. *)
-  Theorem stokes_cube_on {n k : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
+  Theorem stokes_cube_on `{lem : ExcludedMiddle} `{ua : Univalence}
+      {n k : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
     (W : fvec (R := R) k.+1 -> HProp) (oW : IsOpenVec W)
     (hW : forall y, unit_cube k.+1 y -> W y)
     (c : fvec (R := R) k.+1 -> fvec (R := R) n) (hc : MapsInto W U c)
@@ -114,7 +110,8 @@ End Cube.
 (** A [(k+1)]-cube of class [C²] on an open [W] containing the unit
     cube, mapping [W] into [U], whose Jacobian is read from its
     partials. *)
-Definition IsStokesCubeOn `{Funext} {n k : nat} (U : fvec (R := R) n -> HProp)
+Definition IsStokesCubeOn `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{Funext} {n k : nat} (U : fvec (R := R) n -> HProp)
   (c : singular_cube n k.+1) : Type
   := {W : fvec (R := R) k.+1 -> HProp & {Pc : Fin n -> list (Fin k.+1) -> fvec (R := R) k.+1 -> R
       & prod (prod (IsOpenVec W) (forall y, unit_cube k.+1 y -> W y))
@@ -127,7 +124,8 @@ Section Chains.
 
   Context `{HasTrChoice 0 nat}.
 
-  Theorem stokes_chain_on {n k : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
+  Theorem stokes_chain_on `{lem : ExcludedMiddle} `{ua : Univalence}
+      {n k : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
     (w : form n k) (Pw : list (Fin n) -> form n k)
     (hw : IsFormOn U w) (hPw : IsFormPartialsOn U 1 w Pw)
     (s : cube_chain n k.+1) (hs : for_all (fun a => IsStokesCubeOn U (snd a)) s)
@@ -149,7 +147,8 @@ End Chains.
 
 (** On all of [R]ⁿ, with [W] all of [R^(k+1)], the data of
     StokesChain's [IsStokesCube] give that of [IsStokesCubeOn]. *)
-Example isstokescubeon_full `{Funext} {n k : nat} (c : singular_cube n k.+1)
+Example isstokescubeon_full `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{Funext} {n k : nat} (c : singular_cube n k.+1)
   (hc : IsStokesCube c)
   : IsStokesCubeOn (fun _ => Build_HProp Unit) c.
 Proof.
@@ -157,5 +156,3 @@ Proof.
   exact ((fun _ => Build_HProp Unit); (Pc; ((isopenvec_full, fun _ _ => tt),
                                             ((fun _ _ => tt), (hPc, p))))).
 Qed.
-
-End Classical.

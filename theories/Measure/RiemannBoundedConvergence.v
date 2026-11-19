@@ -28,11 +28,6 @@ From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel LebesgueBore
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 
@@ -42,7 +37,8 @@ Section BoundedConvergence.
 
   Context `{HasTrChoice 0 nat}.
 
-  Theorem riemann_bounded_convergence (f : nat -> R -> R) (g : R -> R)
+  Theorem riemann_bounded_convergence `{lem : ExcludedMiddle} `{ua : Univalence}
+      (f : nat -> R -> R) (g : R -> R)
     (cf : forall n x, continuity_pt (f n) x) (cg : forall x, continuity_pt g x)
     (B : R) (hb : forall n x, Rabs (f n x) ≤ B) (hl : forall x, Un_cv (fun n => f n x) (g x))
     (a b : R) (hab : a ≤ b)
@@ -72,5 +68,3 @@ Section BoundedConvergence.
   Qed.
 
 End BoundedConvergence.
-
-End Classical.

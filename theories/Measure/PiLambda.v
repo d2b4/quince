@@ -42,11 +42,6 @@ From Quince.Measure Require Import SigmaAlgebra FiniteMeasure DisjointDifference
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. π-systems and λ-systems *)
 
 Class IsPiSystem {X : Type} (L : (X -> HProp) -> Type)
@@ -81,7 +76,8 @@ Proof.
   - intros U mU _. exact (measurable_sup U mU).
 Qed.
 
-Global Instance ispisystem_sigma {X : Type} `{IsSigmaAlgebra X}
+Global Instance ispisystem_sigma `{lem : ExcludedMiddle} `{ua : Univalence}
+    {X : Type} `{IsSigmaAlgebra X}
   : IsPiSystem (@is_measurable X _)
   := measurable_meet.
 
@@ -98,7 +94,8 @@ Section Lambda.
 
   Context {X : Type} (L : (X -> HProp) -> Type) `{!IsLambdaSystem L}.
 
-  Lemma lambda_ext (U V : X -> HProp) (lU : L U) (p : subset U V) (q : subset V U) : L V.
+  Lemma lambda_ext `{ua : Univalence}
+      (U V : X -> HProp) (lU : L U) (p : subset U V) (q : subset V U) : L V.
   Proof. exact (transport L (path_subset U V p q) lU). Qed.
 
   Lemma lambda_bot : L ⊥.
@@ -107,10 +104,10 @@ Section Lambda.
     split; [intros [] | intros n; exact (n tt)].
   Qed.
 
-  Lemma lambda_compl (U : X -> HProp) (lU : L U) : L (complement U).
+  Lemma lambda_compl `{ua : Univalence} (U : X -> HProp) (lU : L U) : L (complement U).
   Proof. exact (lambda_complement_of U _ lU (fun x => (idmap, idmap))). Qed.
 
-  Lemma lambda_join_disjoint (U V : X -> HProp) (lU : L U) (lV : L V)
+  Lemma lambda_join_disjoint `{ua : Univalence} (U V : X -> HProp) (lU : L U) (lV : L V)
     (d : forall x, U x -> V x -> Empty)
     : L (U ⊔ V).
   Proof.
@@ -119,7 +116,8 @@ Section Lambda.
   Qed.
 
 
-  Definition islambdasystem_meet_l (A : X -> HProp) (lA : L A)
+  Definition islambdasystem_meet_l `{lem : ExcludedMiddle} `{ua : Univalence}
+      (A : X -> HProp) (lA : L A)
     : IsLambdaSystem (fun V => L (A ⊓ V)).
   Proof.
     snapply Build_IsLambdaSystem.
@@ -152,7 +150,8 @@ Section PiLambda.
 
   (** The union of two members is the complement of the intersection of
       their complements. *)
-  Lemma pi_lambda_join (U V : X -> HProp) (lU : L U) (lV : L V) : L (U ⊔ V).
+  Lemma pi_lambda_join `{lem : ExcludedMiddle} `{ua : Univalence}
+      (U V : X -> HProp) (lU : L U) (lV : L V) : L (U ⊔ V).
   Proof.
     refine (lambda_complement_of _ _
               (pi_meet _ _ (lambda_compl L U lU) (lambda_compl L V lV)) _).
@@ -162,13 +161,15 @@ Section PiLambda.
       destruct (LEM (V x) _) as [v | nv]; [exact (tr (inr v)) | destruct (n (nu, nv))].
   Qed.
 
-  Lemma pi_lambda_union_upto (U : nat -> X -> HProp) (lU : forall n, L (U n)) (n : nat)
+  Lemma pi_lambda_union_upto `{lem : ExcludedMiddle} `{ua : Univalence}
+      (U : nat -> X -> HProp) (lU : forall n, L (U n)) (n : nat)
     : L (union_upto U n).
   Proof.
     induction n as [| n IH]; [exact (lU 0%nat) | exact (pi_lambda_join _ _ IH (lU _))].
   Qed.
 
-  Lemma pi_lambda_sup (U : nat -> X -> HProp) (lU : forall n, L (U n)) : L (sup U).
+  Lemma pi_lambda_sup `{lem : ExcludedMiddle} `{ua : Univalence}
+      (U : nat -> X -> HProp) (lU : forall n, L (U n)) : L (sup U).
   Proof.
     pose (W := union_upto U).
     assert (inc : forall n, subset (W n) (W (S n))) by (intros n x w; exact (tr (inl w))).
@@ -184,18 +185,17 @@ Section PiLambda.
   Qed.
 
   (** A λ-system that is a π-system is a σ-algebra. *)
-  Definition issigmaalgebra_pi_lambda : @IsSigmaAlgebra X L
+  Definition issigmaalgebra_pi_lambda `{lem : ExcludedMiddle} `{ua : Univalence}
+      : @IsSigmaAlgebra X L
     := Build_IsSigmaAlgebra X L lambda_hprop (lambda_bot L) lambda_complement_of pi_lambda_sup.
 
 End PiLambda.
 
-Example issigmaalgebra_pi_lambda_bot {X : Type}
+Example issigmaalgebra_pi_lambda_bot `{lem : ExcludedMiddle} `{ua : Univalence} {X : Type}
   (L : (X -> HProp) -> Type) `{!IsPiSystem L} `{!IsLambdaSystem L}
   : @measurable_bot X L (issigmaalgebra_pi_lambda L) = lambda_bot L := idpath.
 
-Example islambdasystem_meet_l_top {X : Type}
+Example islambdasystem_meet_l_top `{lem : ExcludedMiddle} `{ua : Univalence} {X : Type}
   (L : (X -> HProp) -> Type) `{!IsLambdaSystem L} (A : X -> HProp) (lA : L A)
   : @lambda_top X _ (islambdasystem_meet_l L A lA)
     = lambda_ext L A _ lA (fun x a => (a, tt)) (fun x => fst) := idpath.
-
-End Classical.

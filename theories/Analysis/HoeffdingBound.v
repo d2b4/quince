@@ -33,20 +33,15 @@ Local Open Scope hierarchy_scope.
 Ltac hb_nonzero :=
   pose proof Rlt_0_1; repeat split; apply Rlt_neq; linarith.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The logarithm of the two-point moment generating function *)
 
 Section TwoPoint.
 
   Context (p : R) (p0 : 0 ≤ p) (p1 : p ≤ 1).
 
-  Definition hb_den (h : R) : R := 1 - p + p * exp h.
+  Definition hb_den `{lem : ExcludedMiddle} `{ua : Univalence} (h : R) : R := 1 - p + p * exp h.
 
-  Lemma hb_den_pos (h : R) : 0 < hb_den h.
+  Lemma hb_den_pos `{lem : ExcludedMiddle} `{ua : Univalence} (h : R) : 0 < hb_den h.
   Proof.
     unfold hb_den. pose proof (exp_pos h) as e. destruct (Rle_lt_dec 1 (exp h)) as [l | l].
     - assert (m : 0 ≤ p * (exp h - 1)) by (apply Rmult_le_pos; linarith).
@@ -56,19 +51,23 @@ Section TwoPoint.
       rewrite z in m. linarith.
   Qed.
 
-  Definition hb_q (h : R) : R := p * exp (h - ln (hb_den h)).
+  Definition hb_q `{lem : ExcludedMiddle} `{ua : Univalence}
+      (h : R) : R := p * exp (h - ln (hb_den h)).
 
-  Definition hb_g (h : R) : R := h * h / (2 * 4) + p * h - ln (hb_den h).
+  Definition hb_g `{lem : ExcludedMiddle} `{ua : Univalence}
+      (h : R) : R := h * h / (2 * 4) + p * h - ln (hb_den h).
 
-  Definition hb_g' (h : R) : R := h / 4 + p - hb_q h.
+  Definition hb_g' `{lem : ExcludedMiddle} `{ua : Univalence} (h : R) : R := h / 4 + p - hb_q h.
 
-  Lemma hb_q_val (h : R) : hb_q h = / hb_den h * (p * exp h).
+  Lemma hb_q_val `{lem : ExcludedMiddle} `{ua : Univalence}
+      (h : R) : hb_q h = / hb_den h * (p * exp h).
   Proof.
     unfold hb_q. rewrite (exp_plus h (- ln (hb_den h))), exp_Ropp, (exp_ln _ (hb_den_pos h)).
     cring_paths.
   Qed.
 
-  Lemma deriv_hb_den (h : R) : derivable_pt_lim hb_den h (p * exp h).
+  Lemma deriv_hb_den `{lem : ExcludedMiddle} `{ua : Univalence}
+      (h : R) : derivable_pt_lim hb_den h (p * exp h).
   Proof.
     refine (transport (derivable_pt_lim hb_den h) _
               (derivable_pt_lim_plus (fun _ => 1 - p) (fun y => p * exp y) h 0 _
@@ -76,7 +75,8 @@ Section TwoPoint.
     cring_paths.
   Qed.
 
-  Lemma deriv_hb_g (h : R) : derivable_pt_lim hb_g h (hb_g' h).
+  Lemma deriv_hb_g `{lem : ExcludedMiddle} `{ua : Univalence}
+      (h : R) : derivable_pt_lim hb_g h (hb_g' h).
   Proof.
     pose proof (derivable_pt_lim_scal (/ (2 * 4)) (fun y => y * y) h _
                   (derivable_pt_lim_mult (fun y => y) (fun y => y) h 1 1
@@ -90,7 +90,8 @@ Section TwoPoint.
       repeat split; first [exact (Rlt_neq _ (hb_den_pos h)) | hb_nonzero].
   Qed.
 
-  Lemma deriv_hb_q (h : R) : derivable_pt_lim hb_q h (hb_q h * (1 - hb_q h)).
+  Lemma deriv_hb_q `{lem : ExcludedMiddle} `{ua : Univalence}
+      (h : R) : derivable_pt_lim hb_q h (hb_q h * (1 - hb_q h)).
   Proof.
     pose proof (derivable_pt_lim_ln_comp hb_den h _ (hb_den_pos h) (deriv_hb_den h)) as d3.
     pose proof (derivable_pt_lim_scal p _ h _
@@ -100,7 +101,7 @@ Section TwoPoint.
     rewrite <- (hb_q_val h). unfold hb_q. cring_paths.
   Qed.
 
-  Lemma deriv_hb_g' (h : R)
+  Lemma deriv_hb_g' `{lem : ExcludedMiddle} `{ua : Univalence} (h : R)
     : derivable_pt_lim hb_g' h ((/ 2 - hb_q h) * (/ 2 - hb_q h)).
   Proof.
     pose proof (derivable_pt_lim_minus _ _ h _ _
@@ -113,13 +114,13 @@ Section TwoPoint.
     - cfield_paths. hb_nonzero.
   Qed.
 
-  Lemma hb_den_0 : hb_den 0 = 1.
+  Lemma hb_den_0 `{lem : ExcludedMiddle} `{ua : Univalence} : hb_den 0 = 1.
   Proof. unfold hb_den. rewrite exp_0. cring_paths. Qed.
 
-  Lemma hb_g_0 : hb_g 0 = 0.
+  Lemma hb_g_0 `{lem : ExcludedMiddle} `{ua : Univalence} : hb_g 0 = 0.
   Proof. unfold hb_g. rewrite hb_den_0, ln_1. cring_paths. Qed.
 
-  Lemma hb_g'_0 : hb_g' 0 = 0.
+  Lemma hb_g'_0 `{lem : ExcludedMiddle} `{ua : Univalence} : hb_g' 0 = 0.
   Proof.
     unfold hb_g', hb_q. rewrite hb_den_0, ln_1.
     assert (z : 0 - 0 = 0) by cring_paths. rewrite z, exp_0. cring_paths.
@@ -131,7 +132,8 @@ End TwoPoint.
 
 Section Inequality.
 
-  Theorem hb_g_nonneg (p : R) (p0 : 0 ≤ p) (p1 : p ≤ 1) (h : R) : 0 ≤ hb_g p h.
+  Theorem hb_g_nonneg `{lem : ExcludedMiddle} `{ua : Univalence}
+      (p : R) (p0 : 0 ≤ p) (p1 : p ≤ 1) (h : R) : 0 ≤ hb_g p h.
   Proof.
     assert (mono' : forall x y, x ≤ y -> hb_g' p x ≤ hb_g' p y).
     { intros x y xy.
@@ -148,7 +150,8 @@ Section Inequality.
       rewrite (hb_g_0 p) in e. linarith.
   Qed.
 
-  Theorem hoeffding_real (p : R) (p0 : 0 ≤ p) (p1 : p ≤ 1) (h : R)
+  Theorem hoeffding_real `{lem : ExcludedMiddle} `{ua : Univalence}
+      (p : R) (p0 : 0 ≤ p) (p1 : p ≤ 1) (h : R)
     : (1 - p) * exp (- (p * h)) + p * exp ((1 - p) * h) ≤ exp (h * h / (2 * 4)).
   Proof.
     pose proof (hb_g_nonneg p p0 p1 h) as g. unfold hb_g in g.
@@ -166,7 +169,8 @@ Section Inequality.
   (** * 3. The chord bound *)
 
   (** On [[a, b]], [exp (λ x)] lies below its chord. *)
-  Lemma exp_chord (lam a b x : R) (hab : a < b) (ax : a ≤ x) (xb : x ≤ b)
+  Lemma exp_chord `{lem : ExcludedMiddle} `{ua : Univalence}
+      (lam a b x : R) (hab : a < b) (ax : a ≤ x) (xb : x ≤ b)
     : exp (lam * x) ≤ ((b - x) * exp (lam * a) + (x - a) * exp (lam * b)) / (b - a).
   Proof.
     assert (tan : forall s t, exp s * (1 + (t - s)) ≤ exp t).
@@ -187,7 +191,8 @@ Section Inequality.
   Qed.
 
   (** Between [a] and [b], [exp (λ y)] is at most [exp (λ a) + exp (λ b)]. *)
-  Lemma exp_between (lam a b y : R) (ay : a ≤ y) (yb : y ≤ b)
+  Lemma exp_between `{lem : ExcludedMiddle} `{ua : Univalence}
+      (lam a b y : R) (ay : a ≤ y) (yb : y ≤ b)
     : exp (lam * y) ≤ exp (lam * a) + exp (lam * b).
   Proof.
     pose proof (exp_pos (lam * a)) as pa. pose proof (exp_pos (lam * b)) as pb.
@@ -201,7 +206,8 @@ Section Inequality.
       pose proof (exp_le _ _ m'). linarith.
   Qed.
 
-  Theorem hoeffding_chord (lam a b : R) (hab : a < b) (a0 : a ≤ 0) (b0 : 0 ≤ b)
+  Theorem hoeffding_chord `{lem : ExcludedMiddle} `{ua : Univalence}
+      (lam a b : R) (hab : a < b) (a0 : a ≤ 0) (b0 : 0 ≤ b)
     : (b * exp (lam * a) - a * exp (lam * b)) / (b - a)
       ≤ exp (lam * lam * ((b - a) * (b - a)) / (2 * 4)).
   Proof.
@@ -229,6 +235,5 @@ Section Inequality.
 
 End Inequality.
 
-Example hb_den_at_0 (p : R) : hb_den p 0 = 1 - p + p * exp 0 := idpath.
-
-End Classical.
+Example hb_den_at_0 `{lem : ExcludedMiddle} `{ua : Univalence}
+    (p : R) : hb_den p 0 = 1 - p + p * exp 0 := idpath.

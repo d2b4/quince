@@ -30,11 +30,6 @@ From Quince.Topology Require Import Metric MetricLimit RealMetric CompleteMetric
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section IsometricExtension.
 
   Context `{Funext} {D X Y : Type} (dX : X -> X -> R) (dY : Y -> Y -> R)
@@ -46,14 +41,17 @@ Section IsometricExtension.
   Definition IsExtensionValue (u : X) (y : Y) : Type
     := forall e : R, 0 < e -> merely {a : D & prod (dX u (i a) < e) (dY y (F a) < e)}.
 
-  Local Lemma quarter_sum (e : R) : e / 2 / 2 + e / 2 / 2 + (e / 2 / 2 + e / 2 / 2) = e.
+  Local Lemma quarter_sum `{lem : ExcludedMiddle} `{ua : Univalence}
+      (e : R) : e / 2 / 2 + e / 2 / 2 + (e / 2 / 2 + e / 2 / 2) = e.
   Proof. rewrite !Rhalf_sum. reflexivity. Qed.
 
-  Local Lemma quarter_pos (e : R) (p : 0 < e) : 0 < e / 2 / 2.
+  Local Lemma quarter_pos `{lem : ExcludedMiddle} `{ua : Univalence}
+      (e : R) (p : 0 < e) : 0 < e / 2 / 2.
   Proof. exact (Rhalf_pos _ (Rhalf_pos e p)). Qed.
 
   (** Two near points of the part have near values. *)
-  Local Lemma image_close (u : X) (a b : D) (e : R) (ha : dX u (i a) < e) (hb : dX u (i b) < e)
+  Local Lemma image_close `{ua : Univalence}
+      (u : X) (a b : D) (e : R) (ha : dX u (i a) < e) (hb : dX u (i b) < e)
     : dY (F a) (F b) < e + e.
   Proof.
     rewrite iso.
@@ -61,7 +59,8 @@ Section IsometricExtension.
     exact (Rlt_rewrite_l (dist_sym u (i a)) ha).
   Qed.
 
-  Lemma extension_value_unique (u : X) (y z : Y) (hy : IsExtensionValue u y)
+  Lemma extension_value_unique `{lem : ExcludedMiddle} `{ua : Univalence}
+      (u : X) (y z : Y) (hy : IsExtensionValue u y)
     (hz : IsExtensionValue u z)
     : y = z.
   Proof.
@@ -76,7 +75,8 @@ Section IsometricExtension.
     rewrite <- (quarter_sum e). linarith.
   Qed.
 
-  Global Instance ishprop_extension_value (u : X) : IsHProp {y : Y & IsExtensionValue u y}.
+  Global Instance ishprop_extension_value `{lem : ExcludedMiddle} `{ua : Univalence}
+      (u : X) : IsHProp {y : Y & IsExtensionValue u y}.
   Proof.
     apply hprop_allpath. intros [y hy] [z hz].
     apply path_sigma_hprop. exact (extension_value_unique u y z hy hz).
@@ -85,18 +85,20 @@ Section IsometricExtension.
   Context (dense : forall (u : X) (e : R), 0 < e -> merely {a : D & dX u (i a) < e}).
 
   (** Choice picks points, not elements of [D], which need not be a set. *)
-  Local Definition near_point (u : X) (n : nat) : Type
+  Local Definition near_point `{lem : ExcludedMiddle} `{ua : Univalence} (u : X) (n : nat) : Type
     := {p : prod X Y & merely {a : D & prod (prod (fst p = i a) (snd p = F a))
                                       (dX u (i a) < / INR (S n))}}.
 
-  Local Lemma near_point_merely (u : X) (n : nat) : merely (near_point u n).
+  Local Lemma near_point_merely `{lem : ExcludedMiddle} `{ua : Univalence}
+      (u : X) (n : nat) : merely (near_point u n).
   Proof.
     pose proof (dense u _ (Rinv_pos _ (INR_S_pos n))) as k.
     strip_truncations. destruct k as [a h].
     exact (tr ((i a, F a); tr (a; (idpath, idpath, h)))).
   Qed.
 
-  Local Lemma near_cauchy (u : X) (p : forall n, near_point u n)
+  Local Lemma near_cauchy `{lem : ExcludedMiddle} `{ua : Univalence}
+      (u : X) (p : forall n, near_point u n)
     : IsCauchy dY (fun n => snd (p n).1).
   Proof.
     intros e he.
@@ -111,7 +113,8 @@ Section IsometricExtension.
     exact (image_close u a b _ a4 b4).
   Qed.
 
-  Lemma extension_value_merely `{HasTrChoice 0 nat} `{!IsComplete dY} (u : X)
+  Lemma extension_value_merely `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{HasTrChoice 0 nat} `{!IsComplete dY} (u : X)
     : merely {y : Y & IsExtensionValue u y}.
   Proof.
     pose proof (ishset_metric dX) as sx.
@@ -135,10 +138,11 @@ Section IsometricExtension.
 
   Context `{HasTrChoice 0 nat} `{!IsComplete dY}.
 
-  Definition isometric_extension_map (u : X) : Y
+  Definition isometric_extension_map `{lem : ExcludedMiddle} `{ua : Univalence} (u : X) : Y
     := (Trunc_rec idmap (extension_value_merely u)).1.
 
-  Local Lemma extension_spec (u : X) : IsExtensionValue u (isometric_extension_map u).
+  Local Lemma extension_spec `{lem : ExcludedMiddle} `{ua : Univalence}
+      (u : X) : IsExtensionValue u (isometric_extension_map u).
   Proof. exact (Trunc_rec idmap (extension_value_merely u)).2. Qed.
 
   Local Lemma value_of_part (a : D) : IsExtensionValue (i a) (F a).
@@ -148,10 +152,11 @@ Section IsometricExtension.
     - exact (Rlt_rewrite_l (dist_self _)^ p).
   Qed.
 
-  Theorem isometric_extension_at (a : D) : isometric_extension_map (i a) = F a.
+  Theorem isometric_extension_at `{lem : ExcludedMiddle} `{ua : Univalence}
+      (a : D) : isometric_extension_map (i a) = F a.
   Proof. exact (extension_value_unique _ _ _ (extension_spec _) (value_of_part a)). Qed.
 
-  Theorem isometric_extension_iso (u v : X)
+  Theorem isometric_extension_iso `{lem : ExcludedMiddle} `{ua : Univalence} (u v : X)
     : dY (isometric_extension_map u) (isometric_extension_map v) = dX u v.
   Proof.
     apply (dist_eq_small Rdist). intros e p.
@@ -182,7 +187,7 @@ Section IsometricExtension.
       = forall e : R, 0 < e -> merely {a : D & prod (dX u (i a) < e) (dY y (F a) < e)}
     := idpath.
 
-  Example near_point_at (u : X) (n : nat)
+  Example near_point_at `{lem : ExcludedMiddle} `{ua : Univalence} (u : X) (n : nat)
     : near_point u n
       = {p : prod X Y & merely {a : D & prod (prod (fst p = i a) (snd p = F a))
                                       (dX u (i a) < / INR (S n))}}
@@ -191,10 +196,9 @@ Section IsometricExtension.
 End IsometricExtension.
 
 (** The extension of the identity is the identity. *)
-Example isometric_extension_id `{Funext} {X : Type} (d : X -> X -> R) `{!IsMetric d}
+Example isometric_extension_id `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{Funext} {X : Type} (d : X -> X -> R) `{!IsMetric d}
   `{HasTrChoice 0 nat} `{!IsComplete d} (u : X)
   : isometric_extension_map d d idmap idmap (fun _ _ => idpath)
       (fun v e p => tr (v; Rlt_rewrite_l (dist_self _)^ p)) u = u
   := isometric_extension_at d d idmap idmap (fun _ _ => idpath) _ u.
-
-End Classical.

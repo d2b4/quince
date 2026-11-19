@@ -40,15 +40,11 @@ From Quince.MDP Require Import Pmf PmfExpectation PmfVariance Mdp DiscountedTele
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Convergence to the total variance *)
 
 (** A sequence within a null sequence of its limit converges to it. *)
-Lemma Un_cv_dominated (u e : nat -> R) (l : R) (hu : forall n, Rabs (u n - l) ≤ e n)
+Lemma Un_cv_dominated `{lem : ExcludedMiddle} `{ua : Univalence}
+    (u e : nat -> R) (l : R) (hu : forall n, Rabs (u n - l) ≤ e n)
   (he : Un_cv e 0) : Un_cv u l.
 Proof.
   intros eps heps. refine (Trunc_rec _ (he eps heps)). intros [N hN]. apply tr. exists N.
@@ -57,7 +53,8 @@ Proof.
   linarith.
 Qed.
 
-Lemma sq_diff_bound (u v η K : R) (hu : Rabs u ≤ η) (hv : Rabs v ≤ K)
+Lemma sq_diff_bound `{lem : ExcludedMiddle} `{ua : Univalence}
+    (u v η K : R) (hu : Rabs u ≤ η) (hv : Rabs v ≤ K)
   : Rabs (u * (2 * v + u)) ≤ η * (2 * K + η).
 Proof.
   rewrite Rabs_mult.
@@ -81,7 +78,8 @@ Section Limit.
   Local Notation K0 := (fmax (fun s => Rabs (V s))).
   Local Notation K1 := (fmax (fun s => fmax (fun y => Rabs (reward s (σ s) y + γ * V y)))).
 
-  Lemma return_mean_close (n : nat) (s : X) : Rabs (m n s - V s) ≤ pow γ n * K0.
+  Lemma return_mean_close `{lem : ExcludedMiddle} `{ua : Univalence}
+      (n : nat) (s : X) : Rabs (m n s - V s) ≤ pow γ n * K0.
   Proof.
     revert s; induction n as [| n IH]; intro s.
     - rewrite return_mean_0, pow_0, <- Rabs_Ropp, Rmult_1_l.
@@ -96,7 +94,8 @@ Section Limit.
       apply (Rmult_le_compat_l _ _ _ hγ0). apply pmf_expect_abs_bound. exact IH.
   Qed.
 
-  Lemma return_mean_ltv (s : X) : Un_cv (fun n => m n s) (V s).
+  Lemma return_mean_ltv `{lem : ExcludedMiddle} `{ua : Univalence}
+      (s : X) : Un_cv (fun n => m n s) (V s).
   Proof.
     refine (Un_cv_dominated _ (fun n => pow γ n * K0) _ (fun n => return_mean_close n s) _).
     assert (hp : Un_cv (fun n => pow γ n) 0)
@@ -106,7 +105,8 @@ Section Limit.
     exact (Un_cv_ext _ _ _ (fun n => Rmult_comm _ _) h).
   Qed.
 
-  Lemma target_bound (s y : X) : Rabs (reward s (σ s) y + γ * V y) ≤ K1.
+  Lemma target_bound `{lem : ExcludedMiddle} `{ua : Univalence}
+      (s y : X) : Rabs (reward s (σ s) y + γ * V y) ≤ K1.
   Proof.
     exact (Rle_trans _ _ _ (fmax_ge (fun y => Rabs (reward s (σ s) y + γ * V y)) y)
              (fmax_ge (fun s => fmax (fun y => Rabs (reward s (σ s) y + γ * V y))) s)).
@@ -114,7 +114,8 @@ Section Limit.
 
   (** Moving the value by at most [δ] moves the one-step variance by at
       most [2 δ (2 K1 + δ)]. *)
-  Lemma step_var_of_close (W : X -> R) (δ : R) (hW : forall y, Rabs (W y - V y) ≤ δ) (s : X)
+  Lemma step_var_of_close `{lem : ExcludedMiddle} `{ua : Univalence}
+      (W : X -> R) (δ : R) (hW : forall y, Rabs (W y - V y) ≤ δ) (s : X)
     : Rabs (step_var_of t reward γ σ W s - step_var t reward γ hγ0 hγ1 σ s)
       ≤ 2 * (δ * (2 * K1 + δ)).
   Proof.
@@ -152,10 +153,10 @@ Section Limit.
   Qed.
 
   (** The largest error of the [n]-step variance. *)
-  Definition return_var_err (n : nat) : R
+  Definition return_var_err `{lem : ExcludedMiddle} `{ua : Univalence} (n : nat) : R
     := fmax (fun s => Rabs (return_var t reward γ σ n s - Σ s)).
 
-  Lemma return_var_err_succ (n : nat)
+  Lemma return_var_err_succ `{lem : ExcludedMiddle} `{ua : Univalence} (n : nat)
     : return_var_err (S n)
       ≤ γ * γ * return_var_err n + 2 * K0 * (2 * K1 + K0) * pow γ n.
   Proof.
@@ -211,7 +212,8 @@ Section Limit.
 
   (** Lemma 6 of Azar, Munos and Kappen: [Σ] is the variance of the
       discounted return. *)
-  Theorem return_var_limit (s : X) : Un_cv (fun n => return_var t reward γ σ n s) (Σ s).
+  Theorem return_var_limit `{lem : ExcludedMiddle} `{ua : Univalence}
+      (s : X) : Un_cv (fun n => return_var t reward γ σ n s) (Σ s).
   Proof.
     refine (Un_cv_dominated _ return_var_err _
               (fun n => fmax_ge (fun s => Rabs (return_var t reward γ σ n s - Σ s)) s) _).
@@ -247,5 +249,3 @@ Section Limit.
   Qed.
 
 End Limit.
-
-End Classical.
