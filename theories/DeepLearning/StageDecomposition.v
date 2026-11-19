@@ -44,6 +44,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Spaces.Nat.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import FinSets Notations RangeSum Projective CRingTactic.
 From Quince.Reals Require Import Axioms Derived Inequalities.
@@ -58,6 +59,11 @@ From Quince.DeepLearning Require Import LogisticSeparable LossRisk MaxMarginStag
   ResidualSequence.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Bounded from an index *)
 
@@ -80,7 +86,7 @@ Qed.
 
 Section Theorem13.
 
-  Context `{Funext} `{ExcludedMiddle} `{HasTrChoice 0 nat} {d N : nat}
+  Context `{Funext} `{HasTrChoice 0 nat} {d N : nat}
     (X : Fin N -> fvec (R := R) d) (sep : IsSeparable X) (eta : R) (heta : 0 < eta)
     (Ms : nat) (M mup mum delta : R) (hmup : 0 < mup) (hmum : 0 < mum) (hM0 : 0 ≤ M)
     (hdelta0 : 0 < delta)
@@ -201,7 +207,7 @@ End Theorem13.
 
 Section Theorem13Stop.
 
-  Context `{Funext} `{ExcludedMiddle} `{HasTrChoice 0 nat} {d N : nat}
+  Context `{Funext} `{HasTrChoice 0 nat} {d N : nat}
     (X : Fin N -> fvec (R := R) d) (sep : IsSeparable X) (eta : R) (heta : 0 < eta)
     (M mup mum delta : R) (hmup : 0 < mup) (hmum : 0 < mum) (hM0 : 0 ≤ M) (hdelta0 : 0 < delta)
     (dl : R -> R) (up um : R) (hneg : forall u, dl u < 0)
@@ -228,7 +234,7 @@ End Theorem13Stop.
 
 Section Examples.
 
-  Context `{Funext} `{ExcludedMiddle} `{HasTrChoice 0 nat} {d N : nat}
+  Context `{Funext} `{HasTrChoice 0 nat} {d N : nat}
     (X : Fin N -> fvec (R := R) d) (sep : IsSeparable X) (eta : R) (heta : 0 < eta).
 
   (** With no stages, [ρ] is the iterate itself, less the empty sum. *)
@@ -239,3 +245,5 @@ Section Examples.
   Example h_bound_no_stages : h_bound X sep eta heta 0 = 0 := idpath.
 
 End Examples.
+
+End Classical.

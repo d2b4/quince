@@ -27,6 +27,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Notations Subsets RangeSum CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities Abs.
@@ -37,6 +38,11 @@ From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation In
   MarkovIntegral SubGaussian Hoeffding IndependentSample.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 #[local] Existing Instance measurable_R.
 
 (** If [ln (2 N / δ) ≤ a], then [N · 2 e^{-a} ≤ δ]: the step from a
@@ -60,7 +66,7 @@ Qed.
 
 Section Agnostic.
 
-  Context `{Univalence} `{ExcludedMiddle} {X Z : Type} `{IsSigmaAlgebra X}
+  Context {X Z : Type} `{IsSigmaAlgebra X}
     `{IsSigmaAlgebra Z} (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}
     (z : nat -> X -> Z) (mz : forall k, IsMeasurableMap (z k))
     (hi : IndependentSeq P z) (hl : IdenticalLaws P z)
@@ -242,3 +248,5 @@ Section Agnostic.
   Qed.
 
 End Agnostic.
+
+End Classical.

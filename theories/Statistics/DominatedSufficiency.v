@@ -42,6 +42,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Subsets Projective CRingTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle.
@@ -55,6 +56,11 @@ From Quince.Statistics Require Import RaoBlackwell DensityVersion.
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance measurable_ennreal.
 
@@ -62,7 +68,7 @@ Local Open Scope hierarchy_scope.
 
 Section Sufficient.
 
-  Context `{Univalence} `{ExcludedMiddle} {X Th : Type} `{Measurable X} `{!IsSigmaAlgebra X}
+  Context {X Th : Type} `{Measurable X} `{!IsSigmaAlgebra X}
     (G : (X -> HProp) -> Type) (sG : @IsSigmaAlgebra X G) (sub : forall U, G U -> is_measurable U).
 
   (** [G] is sufficient for the family when, for every measurable [B],
@@ -130,7 +136,7 @@ End Sufficient.
 
 (** No reduction at all: the whole σ-algebra is sufficient, each
     indicator being its own version. *)
-Example sufficient_sigma_full `{Univalence} `{ExcludedMiddle} {X Th : Type} `{Measurable X}
+Example sufficient_sigma_full {X Th : Type} `{Measurable X}
   `{!IsSigmaAlgebra X} (mu : Th -> (X -> HProp) -> ennreal) `{forall th, IsMeasure (mu th)}
   (hfin : forall th U, mu th U <> infty)
   : IsSufficientSigma (fun U => is_measurable U) mu.
@@ -144,7 +150,7 @@ Qed.
 
 Section Converse.
 
-  Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} {X Th : Type} `{Measurable X}
+  Context `{HasTrChoice 0 nat} {X Th : Type} `{Measurable X}
     `{!IsSigmaAlgebra X} (mu : Th -> (X -> HProp) -> ennreal) `{forall th, IsMeasure (mu th)}
     (hfin : forall th U, mu th U <> infty)
     (G : (X -> HProp) -> Type) (sG : @IsSigmaAlgebra X G) (sub : forall U, G U -> is_measurable U)
@@ -221,3 +227,5 @@ Section Converse.
   Qed.
 
 End Converse.
+
+End Classical.

@@ -26,6 +26,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle.
@@ -40,6 +41,11 @@ From Quince.Statistics Require Import CharacteristicFunction CharFnContinuity Ch
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 
@@ -47,7 +53,6 @@ Local Open Scope hierarchy_scope.
 
 Section Tails.
 
-  Context `{Univalence} `{ExcludedMiddle}.
 
   (** A continuous [g] vanishing outside [[-L, L]] is bounded. *)
   Lemma compact_support_bounded (g : R -> R) (cg : forall y, continuity_pt g y) (L : R)
@@ -125,7 +130,7 @@ End Tails.
 
 Section Uniqueness.
 
-  Context `{Univalence} `{ExcludedMiddle} (Q1 Q2 : (R -> HProp) -> R)
+  Context (Q1 Q2 : (R -> HProp) -> R)
     `{!IsProbabilityMeasure Q1} `{!IsProbabilityMeasure Q2}
     (hphi : forall t, char_fn Q1 t = char_fn Q2 t).
 
@@ -193,3 +198,5 @@ Section Uniqueness.
   Qed.
 
 End Uniqueness.
+
+End Classical.

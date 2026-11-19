@@ -33,6 +33,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types ExcludedMiddle Truncations.Core Spaces.Nat.Core.
 From Quince.Hierarchy Require Import FinSets Notations RangeSum CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities Abs Archimedean.
@@ -47,6 +48,11 @@ From Quince.DeepLearning Require Import LogisticSmooth LossRisk MaxMargin Residu
   ResidualBound TailBounds.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 
 (** [aᵢ = exp(-⟨xᵢ, w̃⟩)]. *)
@@ -69,7 +75,7 @@ Example kkt_mult_at {N : nat} (supp : Fin N -> Bool) (alpha : Fin N -> R) (i : F
 
 Section Descent.
 
-  Context `{Funext} `{ExcludedMiddle} {d N : nat} (X : Fin N -> fvec (R := R) d)
+  Context `{Funext} {d N : nat} (X : Fin N -> fvec (R := R) d)
     (l dl : R -> R) (beta L : R) (w0 wh wt : fvec (R := R) d) (supp : Fin N -> Bool)
     (alpha : Fin N -> R) (mup mum up um : R).
 
@@ -303,3 +309,5 @@ Section Descent.
   Qed.
 
 End Descent.
+
+End Classical.

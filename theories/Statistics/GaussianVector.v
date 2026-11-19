@@ -25,6 +25,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types ExcludedMiddle.
 From Quince.Hierarchy Require Import Fin Operations Notations Subsets Projective CRingTactic.
 From Quince.Reals Require Import Axioms Derived Inequalities Abs.
@@ -39,6 +40,11 @@ From Quince.Probability Require Import ProbabilityMeasure RandomVariable Indepen
 From Quince.Statistics Require Import ProductDensity JointDensity.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
@@ -66,7 +72,7 @@ Definition affine_density `{Funext} {d : nat} (B : matrix (R := R) d d) (mu : Fi
 
 Section GaussianVector.
 
-  Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat}.
+  Context `{HasTrChoice 0 nat}.
 
   Lemma measurable_vec_affine {d : nat} (A : matrix (R := R) d d) (mu : Fin d -> R)
     : IsMeasurableMap (vec_affine A mu).
@@ -141,3 +147,5 @@ Example vec_affine_at {d : nat} (A : matrix (R := R) d d) (mu y : Fin d -> R) (i
   : vec_affine A mu y i = matrix_apply A y i + mu i := idpath.
 
 Example std_normal_vec_zero (y : Fin 0 -> R) : std_normal_vec 0 y = 1 := idpath.
+
+End Classical.

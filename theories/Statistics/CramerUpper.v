@@ -28,6 +28,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations RangeSum CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Completeness.
@@ -40,25 +41,30 @@ From Quince.Probability Require Import ProbabilityMeasure RandomVariable Lebesgu
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 
 (** * 1. The moment generating function and the rate set *)
 
 (** [M(λ) = E e^{λ f}]. *)
-Definition mgf `{Univalence} `{ExcludedMiddle} {X : Type} `{Measurable X}
+Definition mgf {X : Type} `{Measurable X}
   (P : (X -> HProp) -> R) (f : X -> R) (lam : R) : R
   := expectation P (fun x => exp (lam * f x)).
 
 (** The points [a λ - ln M(λ)]; Cramér's rate [I(a)] is their least
     upper bound. *)
-Definition rate_set `{Univalence} `{ExcludedMiddle} {X : Type} `{Measurable X}
+Definition rate_set {X : Type} `{Measurable X}
   (P : (X -> HProp) -> R) (f : X -> R) (a : R) : R -> HProp
   := fun s => merely {lam : R & s = a * lam - ln (mgf P f lam)}.
 
 Section Cramer.
 
-  Context `{Univalence} `{ExcludedMiddle} {X : Type} `{IsSigmaAlgebra X}
+  Context {X : Type} `{IsSigmaAlgebra X}
     (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}.
 
   (** At [λ = 0] the moment generating function is [1], so [0] is a
@@ -238,3 +244,5 @@ Section Cramer.
   End Sequence.
 
 End Cramer.
+
+End Classical.

@@ -20,6 +20,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations CRingTactic.
 From Quince.Reals Require Import Axioms Derived .
@@ -31,12 +32,17 @@ From Quince.Statistics Require Import CharacteristicFunction.
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 
 Section Affine.
 
-  Context `{Univalence} `{ExcludedMiddle} {X : Type} `{IsSigmaAlgebra X}
+  Context {X : Type} `{IsSigmaAlgebra X}
     (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P} (f : X -> R) `{!IsMeasurableMap f}.
 
   (** * 1. Scaling *)
@@ -107,3 +113,5 @@ End Affine.
 (** [e^{i0} = 1]. *)
 Example phase_0 : phase 0 = 1.
 Proof. unfold phase. apply path_C; cbn [Re Im one C_one]; [exact cos_0 | exact sin_0]. Qed.
+
+End Classical.

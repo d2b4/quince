@@ -27,6 +27,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics ExcludedMiddle.
 From Quince.Hierarchy Require Import FinSets Notations CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities Abs AbsTriangle.
@@ -40,6 +41,11 @@ From Quince.Optimization Require Import Smooth.
 From Quince.DeepLearning Require Import Sigmoidal LogisticSeparable.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. The derivative of the logistic function *)
 
@@ -77,7 +83,6 @@ Qed.
 
 Section Lipschitz.
 
-  Context `{ExcludedMiddle}.
 
   Theorem logistic_lipschitz (a b : R) : Rabs (logistic a - logistic b) ≤ / 4 * Rabs (a - b).
   Proof. exact (abs_increment_le logistic _ (/ 4) logistic_deriv logistic_deriv_bound b a). Qed.
@@ -136,7 +141,6 @@ Section Smoothness.
     unfold emp_grad. rewrite sum_fin_minus. apply sum_fin_ext. intro i. cring_paths.
   Qed.
 
-  Context `{ExcludedMiddle}.
 
   (** [‖∇L(w) - ∇L(v)‖² ≤ (Σᵢ ‖xᵢ‖² / 4)² ‖w - v‖²]. *)
   Theorem emp_grad_lipschitz : IsLipschitzVec (data_sq / 4) (emp_grad X).
@@ -179,3 +183,5 @@ Section Smoothness.
   Qed.
 
 End Smoothness.
+
+End Classical.

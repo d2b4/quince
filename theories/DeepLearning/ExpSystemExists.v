@@ -43,6 +43,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import FinSets Notations OrderedSquares CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities Abs AbsTriangle.
@@ -58,13 +59,18 @@ From Quince.DeepLearning Require Import ExpSystem ExpPotential.
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 #[local] Existing Instance isinnerproduct_dot.
 
 (** * 1. The quadratic form on the span *)
 
 Section Existence.
 
-  Context `{Funext} `{ExcludedMiddle} {d N : nat} (X : Fin N -> fvec (R := R) d)
+  Context `{Funext} {d N : nat} (X : Fin N -> fvec (R := R) d)
     (alpha beta : Fin N -> R) (ha : forall i, 0 < alpha i) (hb : forall i, 0 < beta i).
 
   #[local] Instance open_E : Open (fvec (R := R) d) := open_metric (inner_dist dot).
@@ -276,3 +282,5 @@ Section Existence.
   Qed.
 
 End Existence.
+
+End Classical.

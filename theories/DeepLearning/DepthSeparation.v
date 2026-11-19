@@ -36,6 +36,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Spaces.Nat.Core.
 From Quince.Hierarchy Require Import List ListLength FinSets Notations CRingTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Pow Archimedean.
@@ -46,6 +47,11 @@ From Quince.DeepLearning Require Import Feedforward PiecewiseLinear ReluPiecewis
 
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Counting knots *)
 
@@ -270,3 +276,5 @@ Proof.
   destruct (depth_separation_sup w L k hk N hw hL) as [x [[h0 h1] h]].
   refine (x; ((h0, h1), _)). rewrite hM. exact h.
 Qed.
+
+End Classical.

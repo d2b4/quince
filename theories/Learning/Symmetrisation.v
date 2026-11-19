@@ -31,6 +31,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Notations RangeSum Projective CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle.
@@ -45,13 +46,18 @@ From Quince.Learning Require Import FiniteAgnostic.
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance measurable_ennreal.
 
 (** * 1. Real bounds *)
 
 (** A real supremum of terms in [[0, c]] bounds each term, and is at most [c]. *)
-Lemma to_real_sup_ub `{Funext} `{ExcludedMiddle} (u : nat -> R) (c : R) (hu : forall i, 0 ≤ u i)
+Lemma to_real_sup_ub `{Funext} (u : nat -> R) (c : R) (hu : forall i, 0 ≤ u i)
   (hc : forall i, u i ≤ c) (i : nat)
   : u i ≤ to_real (sup_seq (fun i => of_real (u i))).
 Proof.
@@ -61,7 +67,7 @@ Proof.
   exact (to_real_mono _ _ (le_sup_seq (fun i => of_real (u i)) i) fin).
 Qed.
 
-Lemma to_real_sup_le `{Funext} `{ExcludedMiddle} (u : nat -> R) (c : R) (hc0 : 0 ≤ c)
+Lemma to_real_sup_le `{Funext} (u : nat -> R) (c : R) (hc0 : 0 ≤ c)
   (hc : forall i, u i ≤ c)
   : to_real (sup_seq (fun i => of_real (u i))) ≤ c.
 Proof.
@@ -96,24 +102,24 @@ Qed.
 (** * 2. The 0-1 loss *)
 
 (** The 0-1 loss of [h_i] on [w]: one on its error set. *)
-Definition loss01 `{ExcludedMiddle} {Z : Type} (err : nat -> Z -> HProp) (i : nat) (w : Z) : R
+Definition loss01 {Z : Type} (err : nat -> Z -> HProp) (i : nat) (w : Z) : R
   := rind (err i) w.
 
-Example loss01_at `{ExcludedMiddle} {Z : Type} (err : nat -> Z -> HProp) (i : nat) (w : Z)
+Example loss01_at {Z : Type} (err : nat -> Z -> HProp) (i : nat) (w : Z)
   : loss01 err i w = rind (err i) w
   := idpath.
 
-Lemma loss01_unit `{ExcludedMiddle} {Z : Type} (err : nat -> Z -> HProp) (i : nat) (w : Z)
+Lemma loss01_unit {Z : Type} (err : nat -> Z -> HProp) (i : nat) (w : Z)
   : (0 ≤ loss01 err i w) * (loss01 err i w ≤ 1).
 Proof. exact (rind_nonneg _ _, rind_le_one _ _). Qed.
 
-Lemma measurable_loss01 `{Univalence} `{ExcludedMiddle} {Z : Type} `{IsSigmaAlgebra Z} (err : nat -> Z -> HProp)
+Lemma measurable_loss01 {Z : Type} `{IsSigmaAlgebra Z} (err : nat -> Z -> HProp)
   (merr : forall i, is_measurable (err i)) (i : nat) : IsMeasurableMap (loss01 err i).
 Proof. exact (measurable_rind (err i) (merr i)). Qed.
 
 Section Symmetrisation.
 
-  Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} {X Z : Type} `{IsSigmaAlgebra X}
+  Context `{HasTrChoice 0 nat} {X Z : Type} `{IsSigmaAlgebra X}
     `{IsSigmaAlgebra Z} (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}
     (z : nat -> X -> Z) (mz : forall k, IsMeasurableMap (z k))
     (hi : IndependentSeq P z) (hl : IdenticalLaws P z)
@@ -234,3 +240,5 @@ Section Symmetrisation.
   Qed.
 
 End Symmetrisation.
+
+End Classical.

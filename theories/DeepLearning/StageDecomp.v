@@ -32,6 +32,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Spaces.Nat.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import FinSets Notations Projective CRingTactic.
 From Quince.Reals Require Import Axioms Order.
@@ -43,6 +44,11 @@ From Quince.DeepLearning Require Import LogisticSeparable MaxMarginStage
   MaxMarginStages BlockProjection StageTilde StageTildes StageBlocks StageChecks.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Sums over an injective list *)
 
@@ -92,7 +98,7 @@ End Reindex.
 
 Section Decomp.
 
-  Context `{Funext} `{ExcludedMiddle} `{HasTrChoice 0 nat} {d N : nat}
+  Context `{Funext} `{HasTrChoice 0 nat} {d N : nat}
     (X : Fin N -> fvec (R := R) d) (sep : IsSeparable X) (eta : R) (heta : 0 < eta).
 
   #[local] Existing Instance R_decpaths.
@@ -200,3 +206,5 @@ Section Examples.
     := idpath.
 
 End Examples.
+
+End Classical.

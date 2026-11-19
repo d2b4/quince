@@ -39,6 +39,7 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle.
@@ -52,12 +53,17 @@ From Quince.Statistics Require Import CharacteristicFunction CharFnContinuity Ch
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 
 Section Truncation.
 
-  Context `{Univalence} `{ExcludedMiddle} (Q : (R -> HProp) -> R) `{!IsProbabilityMeasure Q}.
+  Context (Q : (R -> HProp) -> R) `{!IsProbabilityMeasure Q}.
 
   (** * 1. The truncation bound *)
 
@@ -190,3 +196,5 @@ Section Truncation.
   Qed.
 
 End Truncation.
+
+End Classical.

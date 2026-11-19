@@ -42,6 +42,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Spaces.Nat.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import FinSets Notations RangeSum Projective CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Order Inequalities.
@@ -55,6 +56,11 @@ From Quince.DeepLearning Require Import LogisticSeparable LossRisk MaxMarginStag
   StageResidual StageQPoint.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Sums *)
 
@@ -116,7 +122,7 @@ Qed.
 
 Section Points.
 
-  Context `{Funext} `{ExcludedMiddle} `{HasTrChoice 0 nat} {d N : nat}
+  Context `{Funext} `{HasTrChoice 0 nat} {d N : nat}
     (X : Fin N -> fvec (R := R) d) (sep : IsSeparable X) (eta : R) (heta : 0 < eta)
     (Ms : nat).
 
@@ -351,3 +357,4 @@ End Points.
 Example sum_range_fin_swap_one {N : nat} (F : nat -> Fin N -> R)
   : sum_range (fun l => sum_fin N (F l)) 1 = 0 + sum_fin N (F 0%nat) := idpath.
 
+End Classical.

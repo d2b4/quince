@@ -31,6 +31,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics.
 From Quince.Hierarchy Require Import FinSets Notations CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Positivity Abs.
@@ -42,6 +43,11 @@ From Quince.Analysis Require Import Exp Ln Derivatives ExpDerivative Gradient Gr
 From Quince.DeepLearning Require Import ExpSystem.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. The potential and its gradient *)
 
@@ -167,3 +173,5 @@ Proof.
   rewrite p, ln_1. assert (q : 1 - 0 = 1) by cring_paths. rewrite q.
   pose proof (Rabs_right 1 (Rlt_le_incl _ _ Rlt_0_1)) as r1. rewrite r1. cring_paths.
 Qed.
+
+End Classical.

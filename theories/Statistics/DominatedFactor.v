@@ -42,6 +42,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Subsets RangeSum
   Projective CRingTactic.
@@ -56,6 +57,11 @@ From Quince.Statistics Require Import RaoBlackwell DensityVersion DominatedSuffi
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance measurable_ennreal.
 
@@ -63,7 +69,7 @@ Local Open Scope hierarchy_scope.
 
 Section Clamp.
 
-  Context `{Univalence} `{ExcludedMiddle} {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
+  Context {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
     (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu} (hfin : forall U, mu U <> infty)
     (G : (X -> HProp) -> Type) (sG : @IsSigmaAlgebra X G) (sub : forall U, G U -> is_measurable U).
 
@@ -117,7 +123,7 @@ End Clamp.
 
 Section HSMeasure.
 
-  Context `{Univalence} `{ExcludedMiddle} {X Th : Type} `{Measurable X} `{!IsSigmaAlgebra X}
+  Context {X Th : Type} `{Measurable X} `{!IsSigmaAlgebra X}
     (mu : Th -> (X -> HProp) -> ennreal) `{forall th, IsMeasure (mu th)}
     (hfin : forall th U, mu th U <> infty) (ths : nat -> Th).
 
@@ -232,7 +238,7 @@ End HSMeasure.
 
 Section Converse.
 
-  Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} {X Th : Type} `{Measurable X}
+  Context `{HasTrChoice 0 nat} {X Th : Type} `{Measurable X}
     `{!IsSigmaAlgebra X} (mu : Th -> (X -> HProp) -> ennreal) `{forall th, IsMeasure (mu th)}
     (hfin : forall th U, mu th U <> infty)
     (G : (X -> HProp) -> Type) (sG : @IsSigmaAlgebra X G) (sub : forall U, G U -> is_measurable U).
@@ -305,18 +311,20 @@ Section Converse.
 
 End Converse.
 
-Example hs_measure_bot `{Univalence} `{ExcludedMiddle} {X Th : Type} `{Measurable X}
+Example hs_measure_bot {X Th : Type} `{Measurable X}
   `{!IsSigmaAlgebra X} (mu : Th -> (X -> HProp) -> ennreal) `{forall th, IsMeasure (mu th)}
   (ths : nat -> Th)
   : hs_measure mu ths ⊥ = 0
   := emeasure_bot (mu := hs_measure mu ths).
 
-Example hs_const_zero `{Univalence} {X Th : Type} (mu : Th -> (X -> HProp) -> ennreal)
+Example hs_const_zero {X Th : Type} (mu : Th -> (X -> HProp) -> ennreal)
   (ths : nat -> Th)
   : hs_const mu ths 0 = HalfPow.half_pow 1 * / (1 + to_real (mu (ths 0%nat) ⊤))
   := idpath.
 
-Example hs_family_member `{Univalence} `{ExcludedMiddle} {X Th : Type} `{Measurable X}
+Example hs_family_member {X Th : Type} `{Measurable X}
   (mu : Th -> (X -> HProp) -> ennreal) (ths : nat -> Th) (th : Th)
   : hs_family mu ths (inl th) = mu th
   := idpath.
+
+End Classical.

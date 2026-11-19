@@ -32,6 +32,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core.
 From Quince.Hierarchy Require Import List FinSets Notations CRingTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle.
@@ -41,6 +42,11 @@ From Quince.Probability Require Import FiniteSpace Expectation.
 From Quince.Learning Require Import SignAverage RademacherSet RademacherSetOps.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 Section RademacherContract.
 
@@ -247,3 +253,5 @@ Example signed_rest_one `{Funext} (u : Fin 1 -> R)
 (** On no coordinates the coord_hybrid is the first map. *)
 Example coord_hybrid_nil `{Funext} {n : nat} (F F' : (Fin n -> R) -> Fin n -> R) (u : Fin n -> R)
   (i : Fin n) : coord_hybrid F F' nil u i = F u i := idpath.
+
+End Classical.

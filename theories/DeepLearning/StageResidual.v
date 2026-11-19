@@ -45,6 +45,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Spaces.Nat.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import FinSets Notations RangeSum Projective CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities Abs Archimedean.
@@ -57,6 +58,11 @@ From Quince.Analysis Require Import IteratedLog IteratedLogStep IteratedLogError
 From Quince.DeepLearning Require Import LogisticSeparable LossRisk MaxMarginStages StageChecks StageH.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Sums of vectors *)
 
@@ -113,7 +119,7 @@ End VecSum.
 
 Section Frame.
 
-  Context `{Funext} `{ExcludedMiddle} `{HasTrChoice 0 nat} {d N : nat}
+  Context `{Funext} `{HasTrChoice 0 nat} {d N : nat}
     (X : Fin N -> fvec (R := R) d) (sep : IsSeparable X) (eta : R) (heta : 0 < eta)
     (dl : R -> R) (L : R) (w0 : fvec (R := R) d) (Ms : nat).
 
@@ -299,7 +305,7 @@ End Frame.
 
 Section Examples.
 
-  Context `{Funext} `{ExcludedMiddle} `{HasTrChoice 0 nat} {d N : nat}
+  Context `{Funext} `{HasTrChoice 0 nat} {d N : nat}
     (X : Fin N -> fvec (R := R) d) (sep : IsSeparable X) (eta : R) (heta : 0 < eta).
 
   #[local] Existing Instance isinnerproduct_dot.
@@ -326,3 +332,5 @@ Section Examples.
     : kappa1 X sep eta heta 0 t = q_const X sep 0 / (t * t) + 0 := idpath.
 
 End Examples.
+
+End Classical.

@@ -153,4 +153,8 @@ is written and when to add one.
   instance in the context can be passed over by search
   (`HasTrChoice 0 nat`, `IsMeasure lebesgue`): give it by name or
   `pose proof` it; and `ltac:(assumption)` can fail where `linarith`
-  finds the hypothesis (Probability/WeakConverse) (2026-11-18).
+  finds the hypothesis (Probability/WeakConverse) (2026-11-18). The same
+  stops `Statistics/GaussianVector` ("Cannot enforce completeness.u0 =
+  R_cut_lt.u0"), `GaussianLinear`, `BetaLaw` and `GammaLaw`; a lemma
+  made `#[universes(polymorphic)]` in a monomorphic file did not help
+  (backlog, 2026-11-18).

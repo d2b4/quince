@@ -38,6 +38,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core Universes.TruncType ExcludedMiddle
   Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Subsets Projective
@@ -52,6 +53,11 @@ From Quince.Measure Require Import ExtendedArith SigmaAlgebra MeasurableMap Bore
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance measurable_ennreal.
 
@@ -59,7 +65,7 @@ Local Open Scope hierarchy_scope.
 
 Section Carried.
 
-  Context `{Univalence} `{ExcludedMiddle} {X Th : Type} `{Measurable X} `{!IsSigmaAlgebra X}
+  Context {X Th : Type} `{Measurable X} `{!IsSigmaAlgebra X}
     (nu : (X -> HProp) -> ennreal) `{!IsMeasure nu} (hnu : nu ⊤ <> infty)
     (mu : Th -> (X -> HProp) -> ennreal) `{forall th, IsMeasure (mu th)}
     (hfin : forall th, mu th ⊤ <> infty) (dom : forall th, abs_cont (mu th) nu).
@@ -146,7 +152,7 @@ Qed.
 
 Section Finite.
 
-  Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} {X Th : Type} `{IsHSet Th}
+  Context `{HasTrChoice 0 nat} {X Th : Type} `{IsHSet Th}
     `{Measurable X} `{!IsSigmaAlgebra X}
     (nu : (X -> HProp) -> ennreal) `{!IsMeasure nu} (hnu : nu ⊤ <> infty)
     (mu : Th -> (X -> HProp) -> ennreal) `{forall th, IsMeasure (mu th)}
@@ -251,7 +257,7 @@ End Finite.
     by a σ-finite [ν] has a countable subfamily with the same null sets.
     [ν] is replaced by the finite [w · ν], [w] the weight of
     Measure/SigmaFiniteWeight, which has [ν]'s null sets. *)
-Theorem halmos_savage `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} {X Th : Type}
+Theorem halmos_savage `{HasTrChoice 0 nat} {X Th : Type}
   `{IsHSet Th} `{Measurable X} `{!IsSigmaAlgebra X}
   (nu : (X -> HProp) -> ennreal) `{!IsMeasure nu} (em : Exhaustion nu)
   (mu : Th -> (X -> HProp) -> ennreal) `{forall th, IsMeasure (mu th)}
@@ -265,7 +271,7 @@ Proof.
 Qed.
 
 (** A one-member family is its own countable subfamily. *)
-Example halmos_savage_unit `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} {X : Type}
+Example halmos_savage_unit `{HasTrChoice 0 nat} {X : Type}
   `{Measurable X} `{!IsSigmaAlgebra X} (nu : (X -> HProp) -> ennreal) `{!IsMeasure nu}
   (em : Exhaustion nu) (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu} (hfin : mu ⊤ <> infty)
   (dom : abs_cont mu nu)
@@ -273,3 +279,5 @@ Example halmos_savage_unit `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} 
             & forall th U, is_measurable U -> (forall i, (fun _ : Unit => mu) (ths i) U = 0)
                            -> (fun _ : Unit => mu) th U = 0}
   := halmos_savage nu em (fun _ => mu) (fun _ => hfin) (fun _ => dom) (tr tt).
+
+End Classical.

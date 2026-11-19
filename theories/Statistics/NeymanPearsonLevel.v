@@ -17,6 +17,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations DecField CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Completeness Archimedean.
@@ -28,9 +29,14 @@ From Quince.Statistics Require Import NeymanPearson NeymanPearsonSize.
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 Section Level.
 
-  Context `{Univalence} `{ExcludedMiddle} {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
+  Context {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
     (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu}
     (p0 p1 : X -> R) `{!IsIntegrable mu p0} `{!IsIntegrable mu p1}
     (hp0 : forall x, 0 ≤ p0 x) (hp1 : forall x, 0 ≤ p1 x) (tot0 : integral mu p0 = 1).
@@ -117,3 +123,5 @@ Section Level.
   Qed.
 
 End Level.
+
+End Classical.

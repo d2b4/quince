@@ -29,6 +29,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core.
 From Quince.Hierarchy Require Import FinSets Notations CompleteField CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities Abs AbsTriangle.
@@ -38,6 +39,11 @@ From Quince.Probability Require Import Expectation.
 From Quince.Learning Require Import SignAverage RademacherSet.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 Section RademacherSetOps.
 
@@ -206,3 +212,5 @@ Proof.
   refine (tr (0%nat; (Empty_rec; (Empty_rec; ((_, Empty_ind _), idpath))))).
   exact hB.
 Qed.
+
+End Classical.

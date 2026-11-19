@@ -34,6 +34,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Spaces.Nat.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import FinSets Notations DecField RangeSum Projective CRingTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle
@@ -47,6 +48,11 @@ From Quince.DeepLearning Require Import LogisticSeparable
   StageGradLarge.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Inequalities *)
 
@@ -66,7 +72,7 @@ Proof. rewrite <- sum_range_mult_l. exact (Rmult_le_compat_l _ _ _ hc h). Qed.
 
 Section Series.
 
-  Context `{Funext} `{ExcludedMiddle} `{HasTrChoice 0 nat} {d N : nat}
+  Context `{Funext} `{HasTrChoice 0 nat} {d N : nat}
     (X : Fin N -> fvec (R := R) d) (sep : IsSeparable X) (eta : R) (heta : 0 < eta)
     (Ms : nat) (mup mum : R) (hmup : 0 < mup) (hmum : 0 < mum).
 
@@ -278,7 +284,7 @@ End Series.
 
 Section Examples.
 
-  Context `{Funext} `{ExcludedMiddle} `{HasTrChoice 0 nat} {d N : nat}
+  Context `{Funext} `{HasTrChoice 0 nat} {d N : nat}
     (X : Fin N -> fvec (R := R) d) (sep : IsSeparable X) (eta : R) (heta : 0 < eta).
 
   (** With no stages, [Sₙ = 0]. *)
@@ -306,3 +312,5 @@ Section Examples.
                  * (/ (2 * mum) * Rpower a (- (2 * mum)))) := idpath.
 
 End Examples.
+
+End Classical.

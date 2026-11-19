@@ -41,6 +41,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Spaces.Nat.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import FinSets Notations RangeSum Projective.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Archimedean.
@@ -56,11 +57,16 @@ From Quince.DeepLearning Require Import LogisticSeparable MaxMarginStages StageB
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 (** * 1. [κ₂] summable *)
 
 Section Kappa2.
 
-  Context `{Funext} `{ExcludedMiddle} `{HasTrChoice 0 nat} {d N : nat}
+  Context `{Funext} `{HasTrChoice 0 nat} {d N : nat}
     (X : Fin N -> fvec (R := R) d) (sep : IsSeparable X) (eta : R) (heta : 0 < eta)
     (Ms : nat) (mup mum : R) (hmup : 0 < mup) (hmum : 0 < mum).
 
@@ -155,7 +161,7 @@ End Kappa2.
 
 Section Lemma14.
 
-  Context `{Funext} `{ExcludedMiddle} `{HasTrChoice 0 nat} {d N : nat}
+  Context `{Funext} `{HasTrChoice 0 nat} {d N : nat}
     (X : Fin N -> fvec (R := R) d) (sep : IsSeparable X) (eta : R) (heta : 0 < eta)
     (Ms : nat) (M mup mum delta : R) (hmup : 0 < mup) (hmum : 0 < mum) (hM0 : 0 ≤ M)
     (hdelta0 : 0 < delta)
@@ -218,7 +224,7 @@ End Lemma14.
 
 Section Examples.
 
-  Context `{Funext} `{ExcludedMiddle} `{HasTrChoice 0 nat} {d N : nat}
+  Context `{Funext} `{HasTrChoice 0 nat} {d N : nat}
     (X : Fin N -> fvec (R := R) d) (sep : IsSeparable X) (eta : R) (heta : 0 < eta).
 
   (** With no stages, [κ₂]'s bound is [η (0 + 0)]. *)
@@ -226,3 +232,5 @@ Section Examples.
     : kappa2_series_bound X sep eta heta 0 mup mum a = eta * (0 + 0) := idpath.
 
 End Examples.
+
+End Classical.

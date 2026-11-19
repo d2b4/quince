@@ -15,6 +15,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Projective.
 From Quince.Reals Require Import Axioms Derived Order Inequalities.
@@ -26,12 +27,17 @@ From Quince.Statistics Require Import CharacteristicFunction.
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 
 Section CharFnNormal.
 
-  Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat}.
+  Context `{HasTrChoice 0 nat}.
 
   Local Notation N := (dprob (normal_density 0 1 Rlt_0_1)).
 
@@ -52,3 +58,5 @@ Section CharFnNormal.
     := ap Im (char_fn_normal t).
 
 End CharFnNormal.
+
+End Classical.

@@ -33,6 +33,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import FinSets Notations
   Subsets CRingTactic.
@@ -49,6 +50,11 @@ From Quince.Learning Require Import SignAverage RademacherSet RademacherLinear
 From Quince.DeepLearning Require Import FrobeniusLayer FrobeniusPeel.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. The networks *)
 
@@ -207,7 +213,7 @@ End Peel.
 
 Section Main.
 
-  Context `{Funext} `{ExcludedMiddle} {n : nat} (sigma : R -> R) (Mf : nat -> R)
+  Context `{Funext} {n : nat} (sigma : R -> R) (Mf : nat -> R)
     (wd : nat -> nat) (X : Fin n -> fvec (R := R) (wd O))
     (hhom : forall c y, 0 ≤ c -> sigma (c * y) = c * sigma y)
     (hlip : forall y z, Rabs (sigma y - sigma z) ≤ Rabs (y - z)) (hM : forall j, 0 ≤ Mf j).
@@ -296,3 +302,5 @@ Section Main.
   Qed.
 
 End Main.
+
+End Classical.

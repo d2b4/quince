@@ -20,6 +20,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Spaces.Nat.Core.
 From Quince.Hierarchy Require Import FinSets RangeSum Operations Notations.
 From Quince.Reals Require Import Axioms.
@@ -27,6 +28,11 @@ From Quince.Combinatorics Require Import ListSum.
 From Quince.Learning Require Import ExploreCommit UCB StackRun.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. UCB as a stack run *)
 
@@ -136,3 +142,5 @@ Proof. reflexivity. Qed.
 Example ucb_reward_one_arm (delta : R) (t : nat)
   : ucb_reward (k := 0) delta (fun _ s => INR s) t = INR t.
 Proof. unfold ucb_reward. rewrite ucb_arm_one_arm, ucb_counts_one_arm. reflexivity. Qed.
+
+End Classical.

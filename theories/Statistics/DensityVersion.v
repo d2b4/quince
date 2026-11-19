@@ -24,6 +24,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Subsets CRingTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle Archimedean.
@@ -36,6 +37,11 @@ From Quince.Statistics Require Import RaoBlackwell.
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance measurable_ennreal.
 
@@ -43,7 +49,7 @@ Local Open Scope hierarchy_scope.
 
 (** A version under [mu] is one under any [nu] equal to [mu] on the
     measurable sets: the integrals read only those sets. *)
-Corollary cond_exp_of_agree `{Univalence} `{ExcludedMiddle} {X : Type} `{Measurable X}
+Corollary cond_exp_of_agree {X : Type} `{Measurable X}
   `{!IsSigmaAlgebra X} (mu nu : (X -> HProp) -> ennreal)
   (agree : forall U, is_measurable U -> mu U = nu U)
   (G : (X -> HProp) -> Type) (T0 k : X -> R) (s : IsCondExpOf mu G T0 k)
@@ -54,7 +60,7 @@ Proof.
   rewrite <- !(integral_agree mu nu agree). exact (snd s A hA).
 Qed.
 
-Example cond_exp_of_agree_refl `{Univalence} `{ExcludedMiddle} {X : Type} `{Measurable X}
+Example cond_exp_of_agree_refl {X : Type} `{Measurable X}
   `{!IsSigmaAlgebra X} (mu : (X -> HProp) -> ennreal) (G : (X -> HProp) -> Type)
   (T0 k : X -> R) (s : IsCondExpOf mu G T0 k)
   : IsCondExpOf mu G T0 k
@@ -64,7 +70,7 @@ Example cond_exp_of_agree_refl `{Univalence} `{ExcludedMiddle} {X : Type} `{Meas
 
 Section Density.
 
-  Context `{Univalence} `{ExcludedMiddle} {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
+  Context {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
     (nu : (X -> HProp) -> ennreal) `{!IsMeasure nu}
     (G : (X -> HProp) -> Type) (sG : @IsSigmaAlgebra X G) (sub : forall U, G U -> is_measurable U)
     (T0 k : X -> R) `{!IsIntegrable nu T0} (s : IsCondExpOf nu G T0 k)
@@ -211,3 +217,5 @@ Section Density.
   Qed.
 
 End Density.
+
+End Classical.

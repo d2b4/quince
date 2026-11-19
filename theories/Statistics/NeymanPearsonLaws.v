@@ -29,6 +29,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations HPropLattice Subsets Projective CRingTactic.
 From Quince.Reals Require Import Axioms Derived .
@@ -40,11 +41,16 @@ From Quince.Statistics Require Import NeymanPearson NeymanPearsonUnique.
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 #[local] Existing Instance measurable_R.
 
 Section NeymanPearsonLaws.
 
-  Context `{Univalence} `{ExcludedMiddle} {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
+  Context {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
     (P0 P1 : (X -> HProp) -> R) `{!IsProbabilityMeasure P0} `{!IsProbabilityMeasure P1}.
 
   (** * 1. The dominating measure and law densities *)
@@ -164,3 +170,5 @@ Section NeymanPearsonLaws.
   End Laws.
 
 End NeymanPearsonLaws.
+
+End Classical.

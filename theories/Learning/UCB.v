@@ -28,6 +28,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Spaces.Nat.Core.
 From Quince.Hierarchy Require Import FinSets RangeSum Operations Notations CFieldTactic.
 From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities.
@@ -35,6 +36,11 @@ From Quince.Analysis Require Import Ln Sqrt FiniteArgmax.
 From Quince.Combinatorics Require Import FiniteSum ListSum.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. The run *)
 
@@ -244,3 +250,5 @@ Proof.
           | (rewrite h2 in e1'; elim (neq_nat_zero_succ _ e1'))
           | elim (np idpath) | elim (inl_ne_inr _ _ p) | elim (inr_ne_inl _ _ p) ].
 Qed.
+
+End Classical.

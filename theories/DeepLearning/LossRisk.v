@@ -31,6 +31,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics ExcludedMiddle Truncations.Core.
 From Quince.Hierarchy Require Import FinSets Notations CRingTactic.
 From Quince.Reals Require Import Axioms Derived Inequalities Abs AbsTriangle.
@@ -44,6 +45,11 @@ From Quince.Optimization Require Import Smooth.
 From Quince.DeepLearning Require Import Sigmoidal LogisticSeparable LogisticSmooth.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. The risk of a loss and its gradient *)
 
@@ -166,7 +172,7 @@ End Risk.
 
 Section Slope.
 
-  Context `{ExcludedMiddle} (dl : R -> R) (beta : R)
+  Context (dl : R -> R) (beta : R)
     (hneg : forall u, dl u < 0)
     (hlip : forall u v, Rabs (dl u - dl v) ≤ beta * Rabs (u - v))
     (hsup : merely {u0 : R & {d0 : R & ((0 < d0) * (forall u, u ≤ u0 -> d0 ≤ - dl u))%type}}).
@@ -197,3 +203,5 @@ Section Slope.
   Qed.
 
 End Slope.
+
+End Classical.

@@ -28,6 +28,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations HPropLattice Subsets Projective CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities.
@@ -43,6 +44,11 @@ From Quince.Statistics Require Import GammaLaw ChiSquared.
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 #[local] Existing Instance measurable_ennreal.
@@ -53,7 +59,7 @@ Local Open Scope hierarchy_scope.
 
 Section TDensity.
 
-  Context `{Univalence} `{ExcludedMiddle} (nu : nat) (hnu : 0 < INR nu / 2).
+  Context (nu : nat) (hnu : 0 < INR nu / 2).
 
   Lemma t_shape_pos : 0 < (INR nu + 1) / 2.
   Proof. pose proof Rlt_0_1. assert (e : (INR nu + 1) / 2 = INR nu / 2 + / 2) by cring_paths.
@@ -168,12 +174,12 @@ End TDensity.
 
 (** * 2. The t law *)
 
-#[local] Instance measurable_std_normal_t `{Univalence} `{ExcludedMiddle}
+#[local] Instance measurable_std_normal_t
   : IsMeasurableMap std_normal := measurable_f _ continuity_std_normal.
 
 (** [Z/√(V/ν)] has the t density for independent [Z] of law [N(0, 1)]
     and [V] of law [χ²_ν]. Stated outside a section, as [f_law] is. *)
-Theorem t_law `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} {Ω : Type} `{IsSigmaAlgebra Ω}
+Theorem t_law `{HasTrChoice 0 nat} {Ω : Type} `{IsSigmaAlgebra Ω}
   (P : (Ω -> HProp) -> R) `{!IsProbabilityMeasure P} (nu : nat) (hnu : 0 < INR nu / 2)
   (Z V : Ω -> R) `{!IsMeasurableMap Z} `{!IsMeasurableMap V} (hi : IndependentRV P Z V)
   (lZ : forall E, is_measurable E -> pmeasure P (preimage Z E) = with_density lebesgue std_normal E)
@@ -203,12 +209,14 @@ Qed.
 
 (** * 3. Examples *)
 
-Example t_dens_at `{Univalence} `{ExcludedMiddle} (nu : nat) (hnu : 0 < INR nu / 2) (w : R)
+Example t_dens_at (nu : nat) (hnu : 0 < INR nu / 2) (w : R)
   : t_dens nu hnu w
     = gamma ((INR nu + 1) / 2) (t_shape_pos nu hnu) / (gamma (INR nu / 2) hnu * sqrt (INR nu * pi))
       * Rpower (1 + w * w / INR nu) (- ((INR nu + 1) / 2))
   := idpath.
 
-Example t_rate_at `{Univalence} `{ExcludedMiddle} (nu : nat) (w : R)
+Example t_rate_at (nu : nat) (w : R)
   : t_rate nu w = / 2 * (1 + w * w / INR nu)
   := idpath.
+
+End Classical.

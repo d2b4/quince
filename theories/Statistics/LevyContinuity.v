@@ -38,6 +38,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Projective.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Archimedean Abs AbsTriangle
@@ -53,12 +54,16 @@ From Quince.Statistics Require Import CharacteristicFunction LevyUniqueness Hell
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 
 Section LevyContinuity.
 
-  Context `{Univalence} `{ExcludedMiddle}.
 
   (** * 1. Tails of a distribution function *)
 
@@ -243,7 +248,9 @@ End LevyContinuity.
 (** * 5. Examples *)
 
 (** A constant sequence converges weakly to its own value. *)
-Example levy_continuity_constant `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat}
+Example levy_continuity_constant `{HasTrChoice 0 nat}
   (Q0 : (R -> HProp) -> R) `{!IsProbabilityMeasure Q0}
   : weak_conv (fun _ => Q0) Q0.
 Proof. exact (levy_continuity (fun _ => Q0) Q0 (fun t => (Un_cv_const _, Un_cv_const _))). Qed.
+
+End Classical.

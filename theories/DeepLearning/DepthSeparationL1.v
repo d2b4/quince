@@ -26,6 +26,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Spaces.Nat.Core.
 From Quince.Hierarchy Require Import List Notations CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities Abs Pow Archimedean.
@@ -36,6 +37,11 @@ From Quince.DeepLearning Require Import Feedforward PiecewiseLinear NetworkPiece
 
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Depth separation in [L¹] *)
 
@@ -178,3 +184,5 @@ Proof.
   rewrite e.
   exact (depth_separation_integrable k N; depth_separation_l1 w L k hk N hw hL _).
 Qed.
+
+End Classical.

@@ -30,6 +30,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Spaces.Nat.Core.
 From Quince.Hierarchy Require Import FinSets RangeSum Operations Notations CRingTactic.
 From Quince.Reals Require Import Axioms Derived.
@@ -37,6 +38,11 @@ From Quince.Combinatorics Require Import FiniteSum ListSum.
 From Quince.Learning Require Import ExploreCommit UCB.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Sums below a count *)
 
@@ -229,3 +235,5 @@ Proof. reflexivity. Qed.
 Example stack_reward_one_arm
   : stack_reward (k := 0) (fun _ _ => inr tt) (fun _ s => INR s) 2 = INR 2.
 Proof. reflexivity. Qed.
+
+End Classical.

@@ -44,6 +44,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Spaces.Nat.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import FinSets Notations RangeSum Projective CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Order Inequalities.
@@ -54,6 +55,11 @@ From Quince.DeepLearning Require Import LogisticSeparable MaxMarginStages BlockP
   StageTildes StageBlocks StageChecks StageDecomp StageH StageMargins StageResidual.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Sums *)
 
@@ -123,7 +129,7 @@ Qed.
 
 Section QPoint.
 
-  Context `{Funext} `{ExcludedMiddle} `{HasTrChoice 0 nat} {d N : nat}
+  Context `{Funext} `{HasTrChoice 0 nat} {d N : nat}
     (X : Fin N -> fvec (R := R) d) (sep : IsSeparable X) (eta : R) (heta : 0 < eta)
     (Ms : nat).
 
@@ -295,7 +301,7 @@ End QPoint.
 
 Section Examples.
 
-  Context `{Funext} `{ExcludedMiddle} `{HasTrChoice 0 nat} {d N : nat}
+  Context `{Funext} `{HasTrChoice 0 nat} {d N : nat}
     (X : Fin N -> fvec (R := R) d) (sep : IsSeparable X) (eta : R) (heta : 0 < eta).
 
   (** With one stage, the first stage's [sₙ] is the empty sum. *)
@@ -311,3 +317,5 @@ Section Examples.
       = 0 + (0 + f 1%nat 0%nat) + 0 := idpath.
 
 End Examples.
+
+End Classical.

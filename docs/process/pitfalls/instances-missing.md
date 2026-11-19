@@ -227,3 +227,7 @@ is written and when to add one.
   over `ExcludedMiddle` and `Univalence` clears `lem` and `ua`, and the
   `cring_paths` after it ran out of memory on the cuts: write `clear -
   lem ua` (MDP/PolicyGradient) (2026-11-18).
+- "ua is already used" after a file's statements move into `Section
+  Classical`: a proof named a hypothesis `lem` or `ua`, now the
+  section's variables. Rename it (`hua`, Learning/Rademacher)
+  (2026-11-18).

@@ -39,6 +39,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types ExcludedMiddle.
 From Quince.Hierarchy Require Import FinSets Notations CRingTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities.
@@ -50,6 +51,11 @@ From Quince.DeepLearning Require Import MaxMargin
   MaxMarginStage MaxMarginStep BlockProjection ExpSystem ExpSystemExists.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 Section Tilde.
 
@@ -154,7 +160,7 @@ Section Tilde.
       cring_paths.
   Qed.
 
-  Theorem stage_tilde `{ExcludedMiddle} (beta : Fin K -> R) (hb : forall k, 0 < beta k)
+  Theorem stage_tilde (beta : Fin K -> R) (hb : forall k, 0 < beta k)
     : {w : fvec (R := R) d & TildeCond w * (tilde_comb beta w = wh)}%type.
   Proof.
     destruct (dual_pos_all Y wh hwh) as [alpha [[[a0 aoff] ha] apos]].
@@ -212,3 +218,5 @@ Section Examples.
     := tilde_cond_of_span X idx T wh hwh 0 (subgroup_unit (span _)).
 
 End Examples.
+
+End Classical.

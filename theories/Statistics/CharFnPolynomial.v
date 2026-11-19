@@ -25,6 +25,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import List Operations Notations CRingTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities.
@@ -39,6 +40,11 @@ From Quince.Statistics Require Import CharacteristicFunction.
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 
@@ -46,7 +52,6 @@ Local Open Scope list_scope.
 
 Section Expectations.
 
-  Context `{Univalence} `{ExcludedMiddle}.
 
   (** [E cos (k (ω x + β))], read off [φ(k ω)]. *)
   Definition char_cos (Q : (R -> HProp) -> R) (k w b : R) : R
@@ -124,7 +129,7 @@ End Expectations.
 
 Section Equal.
 
-  Context `{Univalence} `{ExcludedMiddle} (Q1 Q2 : (R -> HProp) -> R)
+  Context (Q1 Q2 : (R -> HProp) -> R)
     `{!IsProbabilityMeasure Q1} `{!IsProbabilityMeasure Q2}
     (hphi : forall t, char_fn Q1 t = char_fn Q2 t).
 
@@ -154,7 +159,7 @@ End Equal.
 
 Section ExamplesE.
 
-  Context `{Univalence} `{ExcludedMiddle} (Q : (R -> HProp) -> R).
+  Context (Q : (R -> HProp) -> R).
 
   Example char_cos_at (k w b : R)
     : char_cos Q k w b
@@ -167,3 +172,5 @@ Section ExamplesE.
     := idpath.
 
 End ExamplesE.
+
+End Classical.

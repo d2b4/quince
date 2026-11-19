@@ -28,6 +28,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import FinSets RangeSum Notations Projective.
 From Quince.Reals Require Import Axioms Derived.
@@ -41,13 +42,18 @@ From Quince.Learning Require Import ExploreCommit UCB UCBCounts UCBRegret StackR
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 #[local] Existing Instance measurable_R.
 
 (** * 1. Lemma 4.5 for UCB *)
 
 Section Expectation.
 
-  Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} {X : Type} `{IsSigmaAlgebra X}
+  Context `{HasTrChoice 0 nat} {X : Type} `{IsSigmaAlgebra X}
     (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}
     (k : nat) (Z : nat -> X -> R) (mZ : forall j, IsMeasurableMap (Z j))
     (hZ : IndependentRVSeq P Z)
@@ -130,7 +136,7 @@ End Expectation.
 
 Section Bound.
 
-  Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} {X : Type} `{IsSigmaAlgebra X}
+  Context `{HasTrChoice 0 nat} {X : Type} `{IsSigmaAlgebra X}
     (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}
     (k : nat) (Z : nat -> X -> R) (mZ : forall j, IsMeasurableMap (Z j))
     (hZ : IndependentRVSeq P Z)
@@ -160,3 +166,5 @@ Section Bound.
   Qed.
 
 End Bound.
+
+End Classical.

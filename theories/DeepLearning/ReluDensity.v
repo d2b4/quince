@@ -26,6 +26,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import List Notations OrderedSquares CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Positivity Parts Abs Dist
@@ -38,6 +39,11 @@ From Quince.DeepLearning Require Import Feedforward PiecewiseLinear
 
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. The interpolant on a grid *)
 
@@ -147,7 +153,7 @@ Qed.
 
 (** * 2. Density *)
 
-Theorem relu_universal_1d `{ExcludedMiddle} (f : R -> R) (a b : R) (hab : a < b)
+Theorem relu_universal_1d (f : R -> R) (a b : R) (hab : a < b)
   (hc : continuous_on f a b) (eps : R) (he : 0 < eps)
   : merely {ns : list (R * R * R) & {d : R &
       forall x, a ≤ x -> x ≤ b -> Rabs (relu_sum ns x + d - f x) < eps}}.
@@ -192,7 +198,7 @@ Proof.
 Qed.
 
 (** The same, with the shallow network of [Feedforward]. *)
-Corollary relu_universal_1d_shallow `{ExcludedMiddle} (f : R -> R) (a b : R) (hab : a < b)
+Corollary relu_universal_1d_shallow (f : R -> R) (a b : R) (hab : a < b)
   (hc : continuous_on f a b) (eps : R) (he : 0 < eps)
   : merely {m : nat & {u : fvec (R := R) m & {w : matrix (R := R) m 1 & {t : fvec (R := R) m &
       {c : R & forall x, a ≤ x -> x ≤ b -> Rabs (shallow relu u w t c (fun _ => x) - f x) < eps}}}}}.
@@ -203,7 +209,7 @@ Proof.
   rewrite (es d x). exact (e x h1 h2).
 Qed.
 
-Corollary pwl_interpolant `{ExcludedMiddle} (f : R -> R) (a b : R) (hab : a < b)
+Corollary pwl_interpolant (f : R -> R) (a b : R) (hab : a < b)
   (hc : continuous_on f a b) (eps : R) (he : 0 < eps)
   : merely {g : R -> R & {l : list R & prod (IsPwlOn g a b l)
       (forall x, a ≤ x -> x ≤ b -> Rabs (g x - f x) < eps)}}.
@@ -213,3 +219,5 @@ Proof.
   exact (fun x => relu_sum ns x + d; (l ++ nil;
            (pwl_plus_app _ _ a b l nil hl (pwl_const d a b nil), e))).
 Qed.
+
+End Classical.

@@ -24,6 +24,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types ExcludedMiddle.
 From Quince.Hierarchy Require Import FinSets Notations CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities Pow.
@@ -34,6 +35,11 @@ From Quince.Combinatorics Require Import FiniteTypes FiniteSum
 From Quince.Probability Require Import FiniteSpace Expectation.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Signs and the sign space *)
 
@@ -122,7 +128,7 @@ Qed.
 (** * 2. The exponential moment of a signed sum *)
 
 (** [cosh x ≤ e^{x²/2}]: Hoeffding's lemma for a fair sign. *)
-Lemma cosh_le_exp `{ExcludedMiddle} (x : R) : (exp x + exp (- x)) / 2 ≤ exp (x * x / 2).
+Lemma cosh_le_exp (x : R) : (exp x + exp (- x)) / 2 ≤ exp (x * x / 2).
 Proof.
   assert (h0 : 0 ≤ / (2 : R)) by exact (Rlt_le_incl _ _ (Rinv_pos _ Rlt_0_2)).
   assert (h1 : / (2 : R) ≤ 1) by linarith.
@@ -136,7 +142,7 @@ Proof.
 Qed.
 
 (** [E_σ e^{λ Σ_j σ_j a_j} ≤ e^{λ² Σ_j a_j² / 2}]. *)
-Lemma sign_mgf `{Funext} `{ExcludedMiddle} (m : nat) (a : Fin m -> R) (lam : R)
+Lemma sign_mgf `{Funext} (m : nat) (a : Fin m -> R) (lam : R)
   : expect (sign_space m) (fun s => exp (lam * signed_sum s a))
     ≤ exp (lam * lam * sum_fin m (fun j => a j * a j) / 2).
 Proof.
@@ -196,3 +202,5 @@ Proof.
   unfold expect. refine (fsum_ext _ _ (fun w => (fsum_mult_r _ _)) @ _).
   exact (fsum_swap _).
 Qed.
+
+End Classical.

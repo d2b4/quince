@@ -27,6 +27,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Fin Operations Notations Projective CRingTactic.
 From Quince.Reals Require Import Axioms Derived Inequalities.
@@ -40,6 +41,11 @@ From Quince.Probability Require Import ProbabilityMeasure Density DensityMeasure
   LebesgueExpectation.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
@@ -57,7 +63,7 @@ Example vec_density_snoc (f : nat -> R -> R) (n : nat) (y : Fin n -> R) (t : R)
 
 Section ProductDensity.
 
-  Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat}.
+  Context `{HasTrChoice 0 nat}.
 
   Lemma measurable_prod_fin_real {X : Type} `{IsSigmaAlgebra X}
     (n : nat) (h : Fin n -> X -> R) (mh : forall l, IsMeasurableMap (h l))
@@ -152,3 +158,5 @@ Example vec_density_one (f : nat -> R -> R) (y : Fin 1 -> R)
   : vec_density f 1 y = 1 * f 0%nat (y (inr tt)) := idpath.
 
 Example vec_density_zero (f : nat -> R -> R) (y : Fin 0 -> R) : vec_density f 0 y = 1 := idpath.
+
+End Classical.

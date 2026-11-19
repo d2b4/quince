@@ -32,6 +32,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Spaces.Nat.Core Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import FinSets Projective.
 From Quince.Reals Require Import Axioms.
@@ -42,9 +43,14 @@ From Quince.DeepLearning Require Import LogisticSeparable MaxMargin MaxMarginSte
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 Section Stages.
 
-  Context `{Funext} `{ExcludedMiddle} `{HasTrChoice 0 nat} {d N : nat}
+  Context `{Funext} `{HasTrChoice 0 nat} {d N : nat}
     (X : Fin N -> fvec (R := R) d).
 
   (** * 1. The stages *)
@@ -140,7 +146,7 @@ End Stages.
 
 Section Examples.
 
-  Context `{Funext} `{ExcludedMiddle} `{HasTrChoice 0 nat} {d N : nat}
+  Context `{Funext} `{HasTrChoice 0 nat} {d N : nat}
     (X : Fin N -> fvec (R := R) d) (sep : IsSeparable X).
 
   Example st_K_stage0 : st_K X (mm_stage X sep 0) = N := idpath.
@@ -159,3 +165,5 @@ Section Examples.
   Proof. destruct s as [K [idx [T [wh hwh]]]]. reflexivity. Qed.
 
 End Examples.
+
+End Classical.

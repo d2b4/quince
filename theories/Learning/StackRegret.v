@@ -29,6 +29,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import FinSets RangeSum Notations CRingTactic.
 From Quince.Reals Require Import Axioms.
@@ -38,6 +39,11 @@ From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation Va
 From Quince.Learning Require Import ExploreCommit UCB StackRun.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. The run at an outcome *)
 
@@ -60,7 +66,7 @@ End Outcome.
 
 Section Decomposition.
 
-  Context `{Univalence} `{ExcludedMiddle} {X : Type} `{IsSigmaAlgebra X}
+  Context {X : Type} `{IsSigmaAlgebra X}
     (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}
     (k : nat) (Z : nat -> X -> R) (enc : Fin (S k) -> nat -> nat) (mu : Fin (S k) -> R)
     (ch : X -> nat -> (Fin (S k) -> nat) -> Fin (S k))
@@ -148,3 +154,5 @@ Qed.
 Example run_total_ones {X : Type} (ch : X -> nat -> (Fin 1 -> nat) -> Fin 1) (x : X)
   : run_total (fun _ _ => 1) (fun _ s => s) ch 2 x = 1 + 1.
 Proof. unfold run_total, stack_reward. change (0 + 1 + 1 = 1 + 1). cring_paths. Qed.
+
+End Classical.

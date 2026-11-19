@@ -25,6 +25,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import FinSets Notations CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities
@@ -37,6 +38,11 @@ From Quince.Probability Require Import FiniteSpace Expectation.
 From Quince.Learning Require Import SignAverage.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. The empirical Rademacher complexity of a finite set *)
 
@@ -106,7 +112,7 @@ Qed.
 
 Section Massart.
 
-  Context `{Funext} `{ExcludedMiddle} {I : Type} `{Finite I} (m : nat)
+  Context `{Funext} {I : Type} `{Finite I} (m : nat)
     (a : I -> Fin m -> R).
 
   (** The largest signed sum, taken with [0]. *)
@@ -198,3 +204,5 @@ Section Massart.
   Qed.
 
 End Massart.
+
+End Classical.

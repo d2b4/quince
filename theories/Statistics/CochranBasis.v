@@ -29,6 +29,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Spaces.Nat.Core.
 From Quince.Hierarchy Require Import FinSets Operations Notations Monoid Group
   Ring Field DecField OrderedRing OrderedField CRingTactic.
@@ -42,6 +43,11 @@ From Quince.LinearAlgebra Require Import VectorSpace Symmetric SymmetricIdempote
 From Quince.Statistics Require Import CochranRank.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 #[local] Instance plus_nat_cochran_basis : Plus nat := nat_add.
 #[local] Instance zero_nat_cochran_basis : Zero nat := O.
@@ -223,3 +229,5 @@ Section CommonBasis.
   Qed.
 
 End CommonBasis.
+
+End Classical.

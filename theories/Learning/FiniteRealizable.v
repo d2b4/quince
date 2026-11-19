@@ -31,6 +31,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Notations HPropLattice Subsets RangeSum CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities.
@@ -41,9 +42,14 @@ From Quince.Probability Require Import ProbabilityMeasure FiniteSelection UnionB
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 Section Realizable.
 
-  Context `{Univalence} `{ExcludedMiddle} {X Z : Type} `{IsSigmaAlgebra X}
+  Context {X Z : Type} `{IsSigmaAlgebra X}
     `{IsSigmaAlgebra Z} (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}
     (z : nat -> X -> Z) (mz : forall k, IsMeasurableMap (z k))
     (hi : IndependentSeq P z) (hl : IdenticalLaws P z)
@@ -64,7 +70,7 @@ Section Realizable.
 
   (** A hypothesis that never errs has risk [0]. *)
   Example true_risk_bot (i : nat) (e : err i = ⊥) : true_risk i = 0.
-  Proof. unfold true_risk. rewrite e. exact (@measure_bot _ _ P _). Qed.
+  Proof. unfold true_risk. rewrite e. exact (measure_bot (mu := P)). Qed.
 
   Lemma measurable_consistent (i m : nat) : is_measurable (consistent i m).
   Proof.
@@ -138,7 +144,7 @@ Section Realizable.
       exact (Rmult_le_compat_l _ _ _ (INR_nonneg m) (Rlt_le_incl _ _ h)).
     - rewrite (measure_ext P (misleading eps i m) ⊥
                  (fun x c => h (fst c)) (fun x c => Empty_rec c)).
-      rewrite (@measure_bot _ _ P _).
+      rewrite (measure_bot (mu := P)).
       exact (Rlt_le_incl _ _ (exp_pos _)).
   Qed.
 
@@ -219,3 +225,5 @@ Section Realizable.
   Qed.
 
 End Realizable.
+
+End Classical.

@@ -32,6 +32,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import RangeSum FinBlocks Notations OrderedSquares CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities Abs AbsTriangle Dist
@@ -42,6 +43,11 @@ From Quince.Algebra Require Import FreeModule Matrix.
 From Quince.DeepLearning Require Import Feedforward ReluDensity Sigmoidal.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. The network and its error *)
 
@@ -163,7 +169,7 @@ End Error.
 
 (** * 2. Density *)
 
-Theorem sigmoidal_approximation `{ExcludedMiddle} (sigma : R -> R) (hs : IsSigmoidal sigma)
+Theorem sigmoidal_approximation (sigma : R -> R) (hs : IsSigmoidal sigma)
   (hb : IsBoundedFun sigma) (f : R -> R) (a b : R) (hab : a < b) (hc : continuous_on f a b)
   (eps : R) (he : 0 < eps)
   : merely {N : nat & {w : R & prod (0 < w) (forall x, a ≤ x -> x ≤ b
@@ -253,7 +259,7 @@ Proof.
     rewrite z. cring_paths.
 Qed.
 
-Corollary sigmoidal_universal_1d_shallow `{ExcludedMiddle} (sigma : R -> R)
+Corollary sigmoidal_universal_1d_shallow (sigma : R -> R)
   (hs : IsSigmoidal sigma) (hb : IsBoundedFun sigma) (f : R -> R) (a b : R) (hab : a < b)
   (hc : continuous_on f a b) (eps : R) (he : 0 < eps)
   : merely {m : nat & {u : fvec (R := R) m & {W : matrix (R := R) m 1 & {t : fvec (R := R) m &
@@ -267,7 +273,7 @@ Proof.
   rewrite es. exact (e x h1 h2).
 Qed.
 
-Corollary logistic_universal_1d_shallow `{ExcludedMiddle} (f : R -> R) (a b : R) (hab : a < b)
+Corollary logistic_universal_1d_shallow (f : R -> R) (a b : R) (hab : a < b)
   (hc : continuous_on f a b) (eps : R) (he : 0 < eps)
   : merely {m : nat & {u : fvec (R := R) m & {W : matrix (R := R) m 1 & {t : fvec (R := R) m &
       {c : R & forall x, a ≤ x -> x ≤ b
@@ -276,3 +282,5 @@ Proof.
   exact (sigmoidal_universal_1d_shallow logistic logistic_sigmoidal logistic_bounded
            f a b hab hc eps he).
 Qed.
+
+End Classical.

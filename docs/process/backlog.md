@@ -670,3 +670,15 @@ maintain status columns. Pitfalls met while proving are in
   `TranslateContinuous` and 12 files of `Fourier/`. Next to try: state
   `step_dense_lp` with the `lp_integral` bound `tent_near` takes, so the
   two statements fix the same level.
+- 2026-11-18: the same pinning stops four files of `Statistics/` in the
+  trial of step (9). `GaussianVector` line 103: `joint_density`'s
+  statement fixes `Density`'s third level at `R_cut_lt.u0` and the
+  section's `dd` at `completeness.u0`, which lies strictly above it
+  ("Cannot enforce completeness.u0 = R_cut_lt.u0"). `GaussianLinear`
+  line 121: `indep_next`'s `IndependentRV` against `char_fn_add`'s (a
+  universe inconsistency; making `indep_next` universe polymorphic did
+  not help). `BetaLaw` line 72 and `GammaLaw` line 68: `exact` of
+  `lintegral_unit_cut` and `lintegral_improper_pos` into a goal of the
+  same printed type. Not checked behind them: `MLENormal`. One cause,
+  levels of `Reals/Dedekind` that statements fix and that cannot be made
+  equal, so a fix there is likely to clear all five files.

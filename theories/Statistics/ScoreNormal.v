@@ -28,6 +28,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Subsets RangeSum Projective.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs.
@@ -41,6 +42,11 @@ From Quince.Statistics Require Import FisherInformation.
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 
@@ -48,7 +54,7 @@ Local Open Scope hierarchy_scope.
 
 Section ScoreNormal.
 
-  Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} {X : Type} `{Measurable X}
+  Context `{HasTrChoice 0 nat} {X : Type} `{Measurable X}
     `{!IsSigmaAlgebra X} (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu}
     (p p' : R -> X -> R) `{!IsRegularModel mu p p'} (th0 : R)
     `{!IsMeasurableMap (p th0)} `{!IsMeasurableMap (score p p' th0)}
@@ -107,7 +113,9 @@ End ScoreNormal.
 (** * 2. Examples *)
 
 (** The variance in [score_clt] is the Fisher information: [E_θ score²]. *)
-Example score_clt_variance `{Univalence} `{ExcludedMiddle} {X : Type} `{Measurable X}
+Example score_clt_variance {X : Type} `{Measurable X}
   `{!IsSigmaAlgebra X} (mu : (X -> HProp) -> ennreal) (p p' : R -> X -> R) (th : R)
   : fisher_info mu p p' th = model_expect mu p th (fun x => score p p' th x * score p p' th x)
   := idpath.
+
+End Classical.

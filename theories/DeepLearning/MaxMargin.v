@@ -22,6 +22,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import FinSets Notations
   OrderedSquares Projective CFieldTactic.
@@ -35,6 +36,11 @@ From Quince.Topology Require Import Compact InnerNorm Hilbert NearestPoint
 From Quince.DeepLearning Require Import LogisticSeparable.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 #[local] Existing Instance isinnerproduct_dot.
 
@@ -59,7 +65,7 @@ Section MaxMargin.
     rewrite !Rmult_1_r in k1, k2. linarith.
   Qed.
 
-  Lemma closed_margin_set `{ExcludedMiddle} : closed (H0 := open_V dot) margin_set.
+  Lemma closed_margin_set : closed (H0 := open_V dot) margin_set.
   Proof.
     exact (closed_forall (inner_dist dot) (fun i w => Build_HProp (1 ≤ dot (X i) w))
              (fun i => closed_superlevel (inner_dist dot) _
@@ -112,7 +118,7 @@ Section MaxMargin.
       rewrite <- !e. exact (ho z hz).
   Qed.
 
-  Theorem max_margin_exists `{ExcludedMiddle} `{HasTrChoice 0 nat} (sep : IsSeparable X)
+  Theorem max_margin_exists `{HasTrChoice 0 nat} (sep : IsSeparable X)
     : {wh : fvec (R := R) d & IsMaxMargin wh}.
   Proof.
     destruct (nearest_point dot margin_set convex_margin_set closed_margin_set
@@ -163,3 +169,5 @@ Section MaxMargin.
   Qed.
 
 End MaxMargin.
+
+End Classical.

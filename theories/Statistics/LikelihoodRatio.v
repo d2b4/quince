@@ -25,6 +25,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Subsets RangeSum CRingTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Dist MinMax
@@ -39,6 +40,11 @@ From Quince.Statistics Require Import Affinity WaldLocal WaldSample.
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 
@@ -46,7 +52,7 @@ Local Open Scope hierarchy_scope.
 
 Section LikelihoodRatio.
 
-  Context `{Univalence} `{ExcludedMiddle} {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
+  Context {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
     (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu}
     {Th : Type} (p : Th -> X -> R) (th0 : Th) (hpos : forall th x, 0 < p th x)
     `{hint : forall th, IsIntegrable mu (p th)} (htot : forall th, integral mu (p th) = 1)
@@ -75,11 +81,11 @@ Section LikelihoodRatio.
     pose proof (measurable_ln_pos (p th) (hpos th)) as l1.
     pose proof (measurable_ln_pos (p th0) (hpos th0)) as l0.
     (* Explicit arguments: instance search for this map runs out of memory. *)
-    pose proof (@measurable_real_max H0 H X H1 IsSigmaAlgebra0 (fun _ => ln c)
+    pose proof (@measurable_real_max _ _ X H IsSigmaAlgebra0 (fun _ => ln c)
                   (fun x => ln (p th x) - ln (p th0 x))
-                  (@measurable_real_const H0 H X H1 IsSigmaAlgebra0 (ln c))
-                  (@measurable_real_plus H0 H X H1 IsSigmaAlgebra0 _ _ l1
-                     (@measurable_real_opp H0 H X H1 IsSigmaAlgebra0 _ l0))) as mg.
+                  (@measurable_real_const _ _ X H IsSigmaAlgebra0 (ln c))
+                  (@measurable_real_plus _ _ X H IsSigmaAlgebra0 _ _ l1
+                     (@measurable_real_opp _ _ X H IsSigmaAlgebra0 _ l0))) as mg.
     change (IsMeasurableMap g) in mg.
     pose proof (integrable_truncated mu (p th) (p th0) (hpos th) (hpos th0) c hc) as ig.
     change (IsIntegrable mu (fun x => g x * p th0 x)) in ig.
@@ -121,3 +127,5 @@ Section LikelihoodRatio.
   Qed.
 
 End LikelihoodRatio.
+
+End Classical.

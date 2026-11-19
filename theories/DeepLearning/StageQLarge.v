@@ -36,6 +36,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Spaces.Nat.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import FinSets Notations DecField RangeSum Projective CRingTactic.
 From Quince.Reals Require Import Axioms Derived Inequalities Abs AbsTriangle Archimedean.
@@ -49,9 +50,14 @@ From Quince.DeepLearning Require Import LogisticSeparable MaxMarginStages StageT
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 Section Large.
 
-  Context `{Funext} `{ExcludedMiddle} `{HasTrChoice 0 nat} {d N : nat}
+  Context `{Funext} `{HasTrChoice 0 nat} {d N : nat}
     (X : Fin N -> fvec (R := R) d) (sep : IsSeparable X) (eta : R) (heta : 0 < eta)
     (Ms : nat).
 
@@ -308,7 +314,7 @@ End Large.
 
 Section Examples.
 
-  Context `{Funext} `{ExcludedMiddle} `{HasTrChoice 0 nat} {d N : nat}
+  Context `{Funext} `{HasTrChoice 0 nat} {d N : nat}
     (X : Fin N -> fvec (R := R) d) (sep : IsSeparable X) (eta : R) (heta : 0 < eta).
 
   (** With no stages, [Bₙ] at stage [0] is [|xₙᵀw̃|]. *)
@@ -331,3 +337,5 @@ Section Examples.
         + 4 * (plus_coef X sep Ms m i + Rabs A + plus_shift X sep eta heta Ms i) := idpath.
 
 End Examples.
+
+End Classical.

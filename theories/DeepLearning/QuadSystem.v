@@ -46,6 +46,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core.
 From Quince.Hierarchy Require Import FinSets Operations Notations OrderedSquares CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities.
@@ -59,6 +60,11 @@ From Quince.Analysis Require Import Exp Sqrt.
 From Quince.DeepLearning Require Import ExpSystem.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. The system on the span *)
 
@@ -237,3 +243,5 @@ Example quad_comb_no_points `{Funext} {d : nat} (X : Fin 0 -> fvec (R := R) d)
   (beta : Fin 0 -> R) (w : fvec (R := R) d)
   : quad_comb X beta w = 0
   := idpath.
+
+End Classical.

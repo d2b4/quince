@@ -45,6 +45,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core Universes.TruncType ExcludedMiddle
   Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Subsets List RangeSum Projective.
@@ -59,11 +60,16 @@ From Quince.Statistics Require Import WaldLocal WaldSample.
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 #[local] Existing Instance measurable_R.
 
 Section Consistency.
 
-  Context `{Univalence} `{ExcludedMiddle} {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
+  Context {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
     (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu}
     {Th : Type} (dTh : Th -> Th -> R) `{!IsMetric dTh} (p : Th -> X -> R) (th0 : Th)
     (hpos : forall th x, 0 < p th x)
@@ -234,3 +240,5 @@ End Consistency.
 Example log_lik_zero {X Om Th : Type} (p : Th -> X -> R) (Y : nat -> Om -> X) (th : Th)
   (w : Om) : log_lik p Y O th w = 0 + ln (p th (Y O w)).
 Proof. reflexivity. Qed.
+
+End Classical.

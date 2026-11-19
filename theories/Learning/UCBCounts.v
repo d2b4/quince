@@ -23,6 +23,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import FinSets FinNat Notations.
 From Quince.Combinatorics Require Import FiniteTypes.
@@ -34,13 +35,18 @@ From Quince.Learning Require Import MeasurableArgmax UCB.
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 #[local] Existing Instance measurable_R.
 
 (** * 1. A value at a bounded level *)
 
 Section Level.
 
-  Context `{Univalence} `{ExcludedMiddle} {X : Type} `{IsSigmaAlgebra X}.
+  Context {X : Type} `{IsSigmaAlgebra X}.
 
   (** [x ↦ h (f x) x] is measurable when [f] is bounded, its levels are
       measurable, and each [h v] is. *)
@@ -62,7 +68,7 @@ End Level.
 
 Section Counts.
 
-  Context `{Univalence} `{ExcludedMiddle} {X : Type} `{IsSigmaAlgebra X}
+  Context {X : Type} `{IsSigmaAlgebra X}
     (k : nat) (delta : R) (rw : Fin (S k) -> nat -> X -> R)
     (mrw : forall i s, IsMeasurableMap (rw i s)).
 
@@ -167,3 +173,5 @@ Section Counts.
   Qed.
 
 End Counts.
+
+End Classical.

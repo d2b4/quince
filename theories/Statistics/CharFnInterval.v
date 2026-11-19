@@ -18,6 +18,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Dist.
@@ -30,13 +31,18 @@ From Quince.Probability Require Import StoneWeierstrass.
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 #[local] Existing Instance open_R.
 
 (** * 1. Polynomials in [u] on the interval *)
 
 Section Interval.
 
-  Context `{Funext} `{ExcludedMiddle} (M : R) (M0 : 0 ≤ M).
+  Context `{Funext} (M : R) (M0 : 0 ≤ M).
 
   Definition ucos_scale : R := pi / ((M + 1) + (M + 1)).
 
@@ -183,7 +189,7 @@ End Interval.
 
 Section Examples.
 
-  Context `{Funext} `{ExcludedMiddle}.
+  Context `{Funext}.
 
   Example ucos_scale_at (M : R) : ucos_scale M = pi / ((M + 1) + (M + 1)) := idpath.
 
@@ -207,3 +213,5 @@ Section Examples.
   Qed.
 
 End Examples.
+
+End Classical.

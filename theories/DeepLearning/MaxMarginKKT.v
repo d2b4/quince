@@ -33,6 +33,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics.
 From Quince.Hierarchy Require Import FinSets Notations CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities.
@@ -44,6 +45,11 @@ From Quince.Optimization Require Import ConeFarkas.
 From Quince.DeepLearning Require Import MaxMargin ExpSystem.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** [s = 1 / (1 + A + B)] has [s A ≤ 1] and [s B ≤ 1]. *)
 Lemma inv_sum_le (A B : R) (hA : 0 ≤ A) (hB : 0 ≤ B)
@@ -209,3 +215,5 @@ Section Examples.
     destruct (n p). Qed.
 
 End Examples.
+
+End Classical.

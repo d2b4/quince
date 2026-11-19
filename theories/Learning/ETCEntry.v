@@ -26,6 +26,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import FinSets RangeSum Operations Notations
   Subsets Projective.
@@ -39,6 +40,11 @@ From Quince.Learning Require Import ExploreCommit MeasurableArgmax UCB StackRun 
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 
@@ -46,7 +52,7 @@ Local Open Scope hierarchy_scope.
 
 Section Level.
 
-  Context `{Univalence} `{ExcludedMiddle} {X : Type} `{IsSigmaAlgebra X}
+  Context {X : Type} `{IsSigmaAlgebra X}
     {k : nat} (arm : nat -> Fin (S k)) (m : nat) (rw : Fin (S k) -> nat -> X -> R)
     (mrw : forall i s, IsMeasurableMap (rw i s)).
 
@@ -81,7 +87,7 @@ End Level.
 
 Section Entry.
 
-  Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} {X : Type} `{IsSigmaAlgebra X}
+  Context `{HasTrChoice 0 nat} {X : Type} `{IsSigmaAlgebra X}
     (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}
     (k : nat) (Z : nat -> X -> R) (mZ : forall j, IsMeasurableMap (Z j))
     (hZ : IndependentRVSeq P Z)
@@ -163,7 +169,7 @@ Section Entry.
         (fun x => ind (s < play_counts (etc_choice arm m (fun j r => etc_off j r x)) n i)%nat).
   Proof.
     pose proof (issigmaalgebra_generated (select_event Z (all_but (enc i s)) N)) as sG.
-    exact (@measurable_etc_gt _ _ X _ sG k arm m etc_off (measurable_etc_off i s N hs hN) n i s).
+    exact (@measurable_etc_gt X _ sG k arm m etc_off (measurable_etc_off i s N hs hN) n i s).
   Qed.
 
   (** The event that ETC reads arm [i]'s [s]-th entry is independent of
@@ -208,3 +214,5 @@ Proof. unfold etc_off. destruct (dec (m < m)%nat) as [l | _]; [elim (lt_irrefl _
 Example etc_gt_one_arm {X : Type} (Z : nat -> X -> R) (enc : Fin 1 -> nat -> nat) (x : X)
   : etc_gt 0 Z enc (fun _ => inr tt) 1 2 (inr tt) 1 x = 1.
 Proof. reflexivity. Qed.
+
+End Classical.

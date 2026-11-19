@@ -33,6 +33,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Projective CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle MinMax
@@ -47,6 +48,11 @@ From Quince.Statistics Require Import CharacteristicFunction CharFnContinuity Tr
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 
@@ -58,7 +64,7 @@ Definition tight (Q : nat -> (R -> HProp) -> R) : Type
 
 Section Tight.
 
-  Context `{Univalence} `{ExcludedMiddle} (Q : nat -> (R -> HProp) -> R)
+  Context (Q : nat -> (R -> HProp) -> R)
     `{forall n, IsProbabilityMeasure (Q n)}.
 
   (** A larger [M] leaves less beyond it. *)
@@ -173,10 +179,12 @@ End Tight.
 (** * 4. Examples *)
 
 (** A single probability measure, repeated, is tight. *)
-Example tight_const `{Univalence} `{ExcludedMiddle} (P : (R -> HProp) -> R)
+Example tight_const (P : (R -> HProp) -> R)
   `{!IsProbabilityMeasure P}
   : tight (fun _ => P).
 Proof.
   intros eps he. refine (Trunc_functor (-1) _ (tail_small P eps he)).
   intros [M [_ hM]]. exact (M; fun _ => hM).
 Qed.
+
+End Classical.

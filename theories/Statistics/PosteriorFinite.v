@@ -29,6 +29,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Subsets RangeSum FinSets Projective CRingTactic.
 From Quince.Combinatorics Require Import FiniteType FiniteDecidable ListSum FiniteSum
@@ -43,6 +44,11 @@ From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation.
 From Quince.Statistics Require Import WaldLocal WaldSample LikelihoodRatio.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Limits of finite sums *)
 
@@ -72,7 +78,7 @@ Qed.
 
 Section PosteriorFinite.
 
-  Context `{Univalence} `{ExcludedMiddle} {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
+  Context {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
     (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu}
     {Th : Type} `{Finite Th} (p : Th -> X -> R) (th0 : Th) (hpos : forall th x, 0 < p th x)
     `{hint : forall th, IsIntegrable mu (p th)} (htot : forall th, integral mu (p th) = 1)
@@ -194,3 +200,5 @@ Section PosteriorFinite.
   Qed.
 
 End PosteriorFinite.
+
+End Classical.

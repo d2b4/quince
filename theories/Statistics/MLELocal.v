@@ -26,6 +26,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Subsets RangeSum OrderedSquares CRingTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle Dist.
@@ -37,6 +38,11 @@ From Quince.Statistics Require Import FisherInformation WaldSample.
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 
@@ -45,7 +51,7 @@ Local Open Scope hierarchy_scope.
 (** [(- d + (s₀ + Δ d) / Δ) / c²]; at [Δ = 0] the quotient is [0]. *)
 Definition mle_factor (s0 d dl c : R) : R := (- d + (s0 + dl * d) * / dl) * / (c * c).
 
-Lemma mle_factor_mult `{ExcludedMiddle} (s0 d dl c : R) (hc : c <> 0) (h0 : dl = 0 -> s0 = 0)
+Lemma mle_factor_mult (s0 d dl c : R) (hc : c <> 0) (h0 : dl = 0 -> s0 = 0)
   : c * dl * mle_factor s0 d dl c = s0 * / c.
 Proof.
   unfold mle_factor. destruct (dec (dl = 0)) as [z | z].
@@ -60,7 +66,7 @@ Proof.
     rewrite e2, e1, (Rinv_l dl z), e3, e4, (Rinv_l _ cc). cring_paths.
 Qed.
 
-Lemma mle_factor_dist `{ExcludedMiddle} (s0 d dl c r : R) (hr : 0 ≤ r)
+Lemma mle_factor_dist (s0 d dl c r : R) (hr : 0 ≤ r)
   (ht : Rabs (s0 + dl * d) ≤ dl * dl * r)
   : Rdist (mle_factor s0 d dl c) 1 ≤ Rdist (- d * / (c * c)) 1 + Rabs dl * (r * / (c * c)).
 Proof.
@@ -93,7 +99,7 @@ Proof.
   exact (Rmult_le_compat_r _ _ _ ic hq).
 Qed.
 
-Lemma measurable_mle_factor `{Univalence} `{ExcludedMiddle} {Om : Type} `{IsSigmaAlgebra Om}
+Lemma measurable_mle_factor {Om : Type} `{IsSigmaAlgebra Om}
   (a b e : Om -> R) `{!IsMeasurableMap a} `{!IsMeasurableMap b} `{!IsMeasurableMap e} (c : R)
   : IsMeasurableMap (fun w => mle_factor (a w) (b w) (e w) c).
 Proof.
@@ -108,7 +114,7 @@ Qed.
 
 (** Mutual independence of the observations gives the pairwise form of
     WaldSample's strong law. *)
-Lemma pairwise_of_independent_seq `{Univalence} {Om X : Type} `{Measurable X}
+Lemma pairwise_of_independent_seq {Om X : Type} `{Measurable X}
   `{!IsSigmaAlgebra X} (P : (Om -> HProp) -> R) (Y : nat -> Om -> X) (hind : IndependentSeq P Y)
   : PairwiseIndependentObs P Y.
 Proof.
@@ -132,7 +138,7 @@ Qed.
 
 Section ScoreTaylor.
 
-  Context `{ExcludedMiddle} {X : Type} (p p' : R -> X -> R) (th0 : R)
+  Context {X : Type} (p p' : R -> X -> R) (th0 : R)
     (l2 l3 : R -> X -> R) (M : X -> R) (delta : R)
     (hd1 : forall th x, Rabs (th - th0) < delta -> derivable_pt_lim (fun s => score p p' s x) th (l2 th x))
     (hd2 : forall th x, Rabs (th - th0) < delta -> derivable_pt_lim (fun s => l2 s x) th (l3 th x))
@@ -163,3 +169,5 @@ End ScoreTaylor.
 (** At [Δ = 0] the factor is [- d / c²]. *)
 Example mle_factor_zero (s0 d c : R) : mle_factor s0 d 0 c = - d * / (c * c).
 Proof. unfold mle_factor. rewrite Rinv_0. cring_paths. Qed.
+
+End Classical.

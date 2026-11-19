@@ -35,6 +35,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Subsets List RangeSum.
 From Quince.Reals Require Import Axioms.
@@ -46,6 +47,11 @@ From Quince.Probability Require Import ProbabilityMeasure RandomVariable Indepen
   LebesgueExpectation NullEvents Etemadi.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
@@ -62,7 +68,7 @@ Definition PairwiseIndependentObs {Om X : Type} `{Measurable X} (P : (Om -> HPro
 
 Section Eventually.
 
-  Context `{Univalence} `{ExcludedMiddle} {Om : Type} `{Measurable Om} `{!IsSigmaAlgebra Om}
+  Context {Om : Type} `{Measurable Om} `{!IsSigmaAlgebra Om}
     (P : (Om -> HProp) -> R) `{!IsProbabilityMeasure P}.
 
   (** Finitely many properties that each hold eventually, almost surely,
@@ -87,7 +93,7 @@ End Eventually.
 
 Section Sample.
 
-  Context `{Univalence} `{ExcludedMiddle} {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
+  Context {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
     (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu} (q : X -> R) `{!IsMeasurableMap q}
     (hq : forall x, 0 ≤ q x)
     {Om : Type} `{Measurable Om} `{!IsSigmaAlgebra Om}
@@ -142,3 +148,5 @@ Example pairwise_independent_obs_at {Om X : Type} `{Measurable X} (P : (Om -> HP
     = (forall i j, i <> j -> forall A B : X -> HProp, is_measurable A -> is_measurable B
          -> IndependentEvents P (preimage (Y i) A) (preimage (Y j) B))
   := idpath.
+
+End Classical.

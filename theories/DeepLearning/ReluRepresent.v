@@ -31,6 +31,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Spaces.Nat.Core.
 From Quince.Hierarchy Require Import List ListLength FinBlocks Notations CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities Parts.
@@ -41,6 +42,11 @@ From Quince.DeepLearning Require Import Feedforward PiecewiseLinear ReluPiecewis
 
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Sums of neurons *)
 
@@ -264,3 +270,5 @@ Proof.
   destruct (relu_sum_shallow ns) as [u [w [t es]]].
   exact (length ns; (u; (w; (t; (d; fun x h1 h2 => e x h1 h2 @ (es d x)^))))).
 Qed.
+
+End Classical.

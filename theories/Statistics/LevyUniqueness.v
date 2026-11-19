@@ -26,6 +26,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations CRingTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle.
@@ -39,6 +40,11 @@ From Quince.Statistics Require Import CharacteristicFunction CharFnContinuity Ch
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 
@@ -51,7 +57,7 @@ Definition plateau (M x h y : R) : R := ramp x (x + h) y * (1 - ramp (- (M + 1))
 
 Section Plateau.
 
-  Context `{Univalence} `{ExcludedMiddle} (M x h : R) (hh : 0 < h).
+  Context (M x h : R) (hh : 0 < h).
 
   Let hx : x < x + h := ltac:(linarith).
   Let hM : - (M + 1) < - M := ltac:(pose proof Rlt_0_1; linarith).
@@ -103,7 +109,7 @@ End Plateau.
 
 Section Shift.
 
-  Context `{Univalence} `{ExcludedMiddle} (Q1 Q2 : (R -> HProp) -> R)
+  Context (Q1 Q2 : (R -> HProp) -> R)
     `{!IsProbabilityMeasure Q1} `{!IsProbabilityMeasure Q2}
     (hphi : forall t, char_fn Q1 t = char_fn Q2 t).
 
@@ -177,7 +183,7 @@ End Shift.
 
 (** Lévy's uniqueness theorem: equal characteristic functions give
     equal distribution functions. *)
-Theorem levy_uniqueness `{Univalence} `{ExcludedMiddle} (Q1 Q2 : (R -> HProp) -> R)
+Theorem levy_uniqueness (Q1 Q2 : (R -> HProp) -> R)
   `{!IsProbabilityMeasure Q1} `{!IsProbabilityMeasure Q2}
   (hphi : forall t, char_fn Q1 t = char_fn Q2 t) (x : R)
   : distribution_function Q1 x = distribution_function Q2 x.
@@ -194,7 +200,6 @@ Qed.
 
 Section Examples.
 
-  Context `{Univalence} `{ExcludedMiddle}.
 
   Example plateau_at (M x h y : R)
     : plateau M x h y = ramp x (x + h) y * (1 - ramp (- (M + 1)) (- M) y) := idpath.
@@ -210,3 +215,5 @@ Section Examples.
   Qed.
 
 End Examples.
+
+End Classical.

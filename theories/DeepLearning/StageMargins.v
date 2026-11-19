@@ -37,6 +37,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Spaces.Nat.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import FinSets Notations Projective CRingTactic.
 From Quince.Reals Require Import Axioms Order Inequalities.
@@ -48,9 +49,14 @@ From Quince.DeepLearning Require Import LogisticSeparable MaxMarginStage MaxMarg
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 Section Margins.
 
-  Context `{Funext} `{ExcludedMiddle} `{HasTrChoice 0 nat} {d N : nat}
+  Context `{Funext} `{HasTrChoice 0 nat} {d N : nat}
     (X : Fin N -> fvec (R := R) d) (sep : IsSeparable X).
 
   #[local] Existing Instance R_decpaths.
@@ -285,7 +291,7 @@ End Margins.
 
 Section Examples.
 
-  Context `{Funext} `{ExcludedMiddle} `{HasTrChoice 0 nat} {d N : nat}
+  Context `{Funext} `{HasTrChoice 0 nat} {d N : nat}
     (X : Fin N -> fvec (R := R) d) (sep : IsSeparable X).
 
   (** Stage [0] lists every point, by the identity. *)
@@ -298,3 +304,5 @@ Section Examples.
     : Leaves X sep m i false = (stage_plus X sep m i = true) := idpath.
 
 End Examples.
+
+End Classical.

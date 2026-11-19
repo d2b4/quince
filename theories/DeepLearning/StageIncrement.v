@@ -33,6 +33,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Spaces.Nat.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import FinSets Notations OrderedSquares RangeSum Projective CRingTactic.
 From Quince.Reals Require Import Axioms Derived Inequalities Abs Archimedean.
@@ -46,6 +47,11 @@ From Quince.DeepLearning Require Import LogisticSeparable LossRisk MaxMarginStag
   StageResidual.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. A square of a sum *)
 
@@ -62,7 +68,7 @@ Qed.
 
 Section Increment.
 
-  Context `{Funext} `{ExcludedMiddle} `{HasTrChoice 0 nat} {d N : nat}
+  Context `{Funext} `{HasTrChoice 0 nat} {d N : nat}
     (X : Fin N -> fvec (R := R) d) (sep : IsSeparable X) (eta : R) (heta : 0 < eta)
     (dl : R -> R) (L : R) (w0 : fvec (R := R) d) (Ms : nat) (h0 : 0 < L).
 
@@ -152,10 +158,12 @@ End Increment.
 
 Section Examples.
 
-  Context `{Funext} `{ExcludedMiddle} `{HasTrChoice 0 nat} {d N : nat}
+  Context `{Funext} `{HasTrChoice 0 nat} {d N : nat}
     (X : Fin N -> fvec (R := R) d) (sep : IsSeparable X).
 
   (** With no stages, [Σ_m ‖ŵ_m‖] is the empty sum. *)
   Example wh_norms_no_stages : wh_norms X sep 0 = 0 := idpath.
 
 End Examples.
+
+End Classical.

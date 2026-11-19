@@ -42,6 +42,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Subsets RangeSum Projective
   OrderedSquares CRingTactic.
@@ -58,12 +59,17 @@ From Quince.Statistics Require Import FisherInformation WaldSample ScoreNormal M
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 
 Section MLENormal.
 
-  Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} {X : Type} `{Measurable X}
+  Context `{HasTrChoice 0 nat} {X : Type} `{Measurable X}
     `{!IsSigmaAlgebra X} (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu}
     (p p' : R -> X -> R) `{!IsRegularModel mu p p'} (th0 : R)
     `{!IsMeasurableMap (p th0)} `{!IsMeasurableMap (score p p' th0)}
@@ -263,3 +269,5 @@ Section MLENormal.
   Qed.
 
 End MLENormal.
+
+End Classical.

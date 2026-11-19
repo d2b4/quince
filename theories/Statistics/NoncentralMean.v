@@ -25,6 +25,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Fin Operations Notations Monoid Subsets Projective CRingTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs.
@@ -38,6 +39,11 @@ From Quince.Probability Require Import NormalTrig ProbabilityMeasure RandomVaria
 From Quince.Statistics Require Import CharFnNormal NoncentralChiSquared.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
@@ -56,7 +62,7 @@ Example sum_fin_one_two : sum_fin 2 (fun _ => 1) = INR 2 := sum_fin_one 2.
 
 Section Moments.
 
-  Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat}.
+  Context `{HasTrChoice 0 nat}.
 
   #[local] Instance measurable_std_normal_density_mean
     : IsMeasurableMap (dens (normal_density 0 1 Rlt_0_1))
@@ -120,7 +126,7 @@ End Moments.
 
 Section Sums.
 
-  Context `{Univalence} `{ExcludedMiddle} {X : Type} `{IsSigmaAlgebra X}
+  Context {X : Type} `{IsSigmaAlgebra X}
     (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}.
 
   Lemma expectation_sum_fin (n : nat) (h : Fin n -> X -> R)
@@ -162,7 +168,7 @@ End Sums.
 
 Section Mean.
 
-  Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} {X : Type} `{IsSigmaAlgebra X}
+  Context `{HasTrChoice 0 nat} {X : Type} `{IsSigmaAlgebra X}
     (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}
     (Z : nat -> X -> R) (hm : forall k, IsMeasurableMap (Z k)) (hi : IndependentRVSeq P Z)
     (hZ : forall k, law P (Z k) = dprob (normal_density 0 1 Rlt_0_1)).
@@ -219,3 +225,5 @@ Section Mean.
   Qed.
 
 End Mean.
+
+End Classical.

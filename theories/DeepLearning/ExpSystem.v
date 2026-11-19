@@ -36,6 +36,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics.
 From Quince.Hierarchy Require Import FinSets Operations Notations CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities.
@@ -47,6 +48,11 @@ From Quince.LinearAlgebra Require Import DotProduct VectorSpace
 From Quince.Analysis Require Import Exp.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Combinations of the points *)
 
@@ -160,3 +166,5 @@ Example exp_comb_at `{Funext} {d N : nat} (X : Fin N -> fvec (R := R) d)
   (beta : Fin N -> R) (w : fvec (R := R) d) (j : Fin d)
   : exp_comb X beta w j = sum_fin N (fun i => beta i * exp (- dot (X i) w) * X i j)
   := fvec_rec_coord X _ j.
+
+End Classical.

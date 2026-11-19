@@ -27,6 +27,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import FinSets RangeSum Notations CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities
@@ -37,11 +38,16 @@ From Quince.Combinatorics Require Import FiniteSum FiniteSumRing ListSum.
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 (** * 1. Hoeffding's lemma for finite weights *)
 
 (** For weights [p] summing to [1] and values [y] in [[0, 1]],
     [Σ p_i e^{η y_i} ≤ e^{η Σ p_i y_i + η² / 8}]. *)
-Lemma hoeffding_weights `{ExcludedMiddle} (k : nat) (p y : Fin k -> R)
+Lemma hoeffding_weights (k : nat) (p y : Fin k -> R)
   (hp : forall i, 0 ≤ p i) (hs : sum_fin k p = 1)
   (hy : forall i, (0 ≤ y i) * (y i ≤ 1)) (eta : R)
   : sum_fin k (fun i => p i * exp (eta * y i))
@@ -187,7 +193,7 @@ Section Regret.
   Qed.
 
   (** [ln W_n ≤ ln k + η Σ_t ⟨P_t, x_t⟩ + n η² / 8]. *)
-  Lemma ln_potential_le `{ExcludedMiddle} (eta : R) (n : nat)
+  Lemma ln_potential_le (eta : R) (n : nat)
     : ln (potential k x eta n)
       ≤ ln (INR k) + eta * hedge_reward k x eta n + INR n * (eta * eta) / (2 * 4).
   Proof.
@@ -239,7 +245,7 @@ Section Regret.
 
   (** * 4. The regret bound *)
 
-  Theorem hedge_regret `{ExcludedMiddle} (eta : R) (he : 0 < eta) (n : nat) (i : Fin k)
+  Theorem hedge_regret (eta : R) (he : 0 < eta) (n : nat) (i : Fin k)
     : cum k x n i - hedge_reward k x eta n ≤ ln (INR k) / eta + eta * INR n / (2 * 4).
   Proof.
     pose proof (cum_le_ln_potential eta n i) as a.
@@ -256,7 +262,7 @@ Section Regret.
   Qed.
 
   (** With [η = √(8 ln k / n)], the regret is at most [√(n ln k / 2)]. *)
-  Corollary hedge_regret_tuned `{ExcludedMiddle} (hk2 : (1 < k)%nat) (n : nat)
+  Corollary hedge_regret_tuned (hk2 : (1 < k)%nat) (n : nat)
     (hn : (0 < n)%nat) (i : Fin k)
     : cum k x n i - hedge_reward k x (sqrt (2 * 4 * ln (INR k) / INR n)) n
       ≤ sqrt (INR n * ln (INR k) / 2).
@@ -293,3 +299,5 @@ Section Regret.
   Qed.
 
 End Regret.
+
+End Classical.

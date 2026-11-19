@@ -18,6 +18,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Spaces.Nat.Core.
 From Quince.Hierarchy Require Import FinSets Notations Ring
   RangeSum Power CRingTactic CFieldTactic.
@@ -28,6 +29,11 @@ From Quince.Analysis Require Import Exp ExpPolyDecay.
 From Quince.Learning Require Import VcDimension.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Lemma A.5 *)
 
@@ -106,3 +112,5 @@ Proof.
   refine (Rle_trans _ _ _ (INR_le _ _ (growth_of_vcdim h d hv m c A hA)) _).
   exact (sum_choose_le_pow m d hd hm).
 Qed.
+
+End Classical.

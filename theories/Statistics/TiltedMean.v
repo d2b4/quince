@@ -32,6 +32,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle MinMax Dist.
@@ -44,19 +45,24 @@ From Quince.Statistics Require Import CramerUpper.
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 
 (** * 1. The tilted mean and its continuity *)
 
 (** [m(λ) = E[g e^{λg}] / M(λ)]. *)
-Definition tilted_mean `{Univalence} `{ExcludedMiddle} {X : Type} `{Measurable X}
+Definition tilted_mean {X : Type} `{Measurable X}
   (P : (X -> HProp) -> R) (g : X -> R) (lam : R) : R
   := expectation P (fun x => g x * exp (lam * g x)) / mgf P g lam.
 
 Section Tilted.
 
-  Context `{Univalence} `{ExcludedMiddle} {X : Type} `{IsSigmaAlgebra X}
+  Context {X : Type} `{IsSigmaAlgebra X}
     (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}.
 
   (** Untilted, the tilted mean is the mean. *)
@@ -260,3 +266,5 @@ Section Tilted.
   Qed.
 
 End Tilted.
+
+End Classical.

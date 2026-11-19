@@ -30,6 +30,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations OrderedSquares CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs MinMax.
@@ -41,13 +42,18 @@ From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 #[local] Existing Instance measurable_R.
 
 (** * 1. Measurability of [ln] on positive functions *)
 
 Section Measurability.
 
-  Context `{Univalence} `{ExcludedMiddle} {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}.
+  Context {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}.
 
   Lemma measurable_ln_pos (f : X -> R) `{!IsMeasurableMap f} (hf : forall x, 0 < f x)
     : IsMeasurableMap (fun x => ln (f x)).
@@ -92,7 +98,7 @@ Qed.
 
 Section Affinity.
 
-  Context `{Univalence} `{ExcludedMiddle} {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
+  Context {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
     (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu}.
 
   (** * 2. The affinity *)
@@ -263,10 +269,11 @@ End Affinity.
 (** * 4. Examples *)
 
 (** A density's affinity with itself is its integral. *)
-Example affinity_self `{Univalence} `{ExcludedMiddle} {X : Type} `{Measurable X}
+Example affinity_self {X : Type} `{Measurable X}
   (mu : (X -> HProp) -> ennreal) (q : X -> R) (hq : forall x, 0 ≤ q x)
   : hellinger_affinity mu q q = integral mu q.
 Proof.
   unfold hellinger_affinity. apply ap, path_forall; intro x. exact (sqrt_square _ (hq x)).
 Qed.
 
+End Classical.

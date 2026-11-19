@@ -26,6 +26,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Spaces.Nat.Core.
 From Quince.Hierarchy Require Import FinSets RangeSum Notations.
 From Quince.Reals Require Import Axioms Archimedean.
@@ -33,6 +34,11 @@ From Quince.Analysis Require Import FiniteArgmax.
 From Quince.Learning Require Import ExploreCommit UCB StackRun.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. The policy *)
 
@@ -162,3 +168,5 @@ Example sched_reward_one_arm
   : sched_reward (X := Unit) (k := 0) (fun _ => inr tt) (fun j _ => INR j) (fun _ s => s) 2 tt
     = INR 2.
 Proof. reflexivity. Qed.
+
+End Classical.

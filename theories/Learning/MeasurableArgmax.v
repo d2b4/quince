@@ -16,6 +16,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types ExcludedMiddle.
 From Quince.Hierarchy Require Import FinSets Notations.
 From Quince.Reals Require Import Axioms Derived.
@@ -25,6 +26,11 @@ From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel MeasurableRe
 From Quince.Probability Require Import MarkovIntegral.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 #[local] Existing Instance measurable_R.
 
@@ -47,7 +53,7 @@ Qed.
 
 Section FinArgmax.
 
-  Context `{Univalence} `{ExcludedMiddle} {X : Type} `{IsSigmaAlgebra X}.
+  Context {X : Type} `{IsSigmaAlgebra X}.
 
   (** The arm [fin_argmax] picks is a measurable function of measurable values. *)
   Lemma measurable_fin_argmax (n : nat) (g : Fin (S n) -> X -> R)
@@ -106,3 +112,5 @@ Section FinArgmax.
   Qed.
 
 End FinArgmax.
+
+End Classical.

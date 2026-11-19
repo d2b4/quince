@@ -31,6 +31,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations RangeSum Projective CRingTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Pow.
@@ -40,6 +41,11 @@ From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel LebesgueBore
 From Quince.Statistics Require Import GammaLaw Posterior.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
@@ -92,7 +98,6 @@ Proof. pose proof (INR_nonneg k). linarith. Qed.
 
 Section GammaPoisson.
 
-  Context `{ExcludedMiddle}.
 
   (** The constant [h bᵃ Γ(a + t) / (Γ(a) (b + n)ᵃ⁺ᵗ)]. *)
   Definition gamma_poisson_const (a b : R) (ha : 0 < a) (n : nat) (x : nat -> nat) : R
@@ -146,7 +151,7 @@ Section GammaPoisson.
       + cring_paths.
   Qed.
 
-  Context `{Univalence} `{HasTrChoice 0 nat}.
+  Context `{HasTrChoice 0 nat}.
 
   Theorem marginal_gamma_poisson
     : marginal (gamma_dens a b ha) (poisson_lik n x) = gamma_poisson_const a b ha n x.
@@ -176,7 +181,7 @@ End GammaPoisson.
 
 Section Conjugacy.
 
-  Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat}.
+  Context `{HasTrChoice 0 nat}.
 
   (** The gamma family, indexed by shape and rate [(a, b)] with [a, b > 0]. *)
   Definition gamma_params : Type := {ab : R * R & prod (0 < fst ab) (0 < snd ab)}.
@@ -201,3 +206,5 @@ Section Conjugacy.
   Defined. (* data: the posterior's parameters *)
 
 End Conjugacy.
+
+End Classical.

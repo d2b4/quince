@@ -19,6 +19,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Spaces.Nat.Core.
 From Quince.Hierarchy Require Import List ListLength FinSets Notations.
 From Quince.Reals Require Import Axioms.
@@ -29,6 +30,11 @@ From Quince.DeepLearning Require Import Feedforward PiecewiseLinear ReluPiecewis
 
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Coordinates and their knots *)
 
@@ -117,3 +123,5 @@ Proof.
   destruct (ffnet_pwl_vec N (fun x _ => x) a b nil (fun _ => pwl_id a b nil)) as [l hl].
   exact (l; hl fin_last).
 Qed.
+
+End Classical.

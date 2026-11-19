@@ -29,6 +29,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Subsets RangeSum CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities.
@@ -40,22 +41,27 @@ From Quince.Probability Require Import ProbabilityMeasure RandomVariable Indepen
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 
 (** * 1. The empirical distribution function *)
 
 (** The share of [f 0 x, …, f n x] in [B]. *)
-Definition sample_freq `{ExcludedMiddle} {X : Type} (B : R -> HProp) (f : nat -> X -> R)
+Definition sample_freq {X : Type} (B : R -> HProp) (f : nat -> X -> R)
   (n : nat) (x : X) : R
   := sum_range (fun k => rind B (f k x)) (S n) * / INR (S n).
 
 (** [Fₙ(t)], the share of the sample at most [t]. *)
-Definition ecdf `{ExcludedMiddle} {X : Type} (f : nat -> X -> R) (n : nat) (t : R) (x : X) : R
+Definition ecdf {X : Type} (f : nat -> X -> R) (n : nat) (t : R) (x : X) : R
   := sample_freq (ray_le t) f n x.
 
 (** [Fₙ(t-)], the share of the sample below [t]. *)
-Definition ecdf_left `{ExcludedMiddle} {X : Type} (f : nat -> X -> R) (n : nat) (t : R) (x : X)
+Definition ecdf_left {X : Type} (f : nat -> X -> R) (n : nat) (t : R) (x : X)
   : R
   := sample_freq (ray_lt t) f n x.
 
@@ -63,7 +69,7 @@ Definition ecdf_left `{ExcludedMiddle} {X : Type} (f : nat -> X -> R) (n : nat) 
 
 Section Sample.
 
-  Context `{Univalence} `{ExcludedMiddle} {X : Type} `{IsSigmaAlgebra X}
+  Context {X : Type} `{IsSigmaAlgebra X}
     (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}
     (f : nat -> X -> R) (hm : forall k, IsMeasurableMap (f k))
     (hind : forall i j, i <> j -> IndependentRV P (f i) (f j))
@@ -102,7 +108,7 @@ End Sample.
 
 Section Bounds.
 
-  Context `{Univalence} `{ExcludedMiddle} {X : Type} (f : nat -> X -> R) (n : nat) (x : X).
+  Context {X : Type} (f : nat -> X -> R) (n : nat) (x : X).
 
   Lemma sample_freq_mono (B C : R -> HProp) (h : forall y, B y -> C y)
     : sample_freq B f n x ≤ sample_freq C f n x.
@@ -138,12 +144,14 @@ End Bounds.
 (** * 4. Examples *)
 
 (** One draw: the share is the indicator of the first. *)
-Example sample_freq_zero `{ExcludedMiddle} {X : Type} (B : R -> HProp) (f : nat -> X -> R) (x : X)
+Example sample_freq_zero {X : Type} (B : R -> HProp) (f : nat -> X -> R) (x : X)
   : sample_freq B f 0 x = (0 + rind B (f 0%nat x)) * / INR 1 := idpath.
 
-Example ecdf_zero `{ExcludedMiddle} {X : Type} (f : nat -> X -> R) (t : R) (x : X)
+Example ecdf_zero {X : Type} (f : nat -> X -> R) (t : R) (x : X)
   : ecdf f 0 t x = (0 + rind (fun y => Build_HProp (y ≤ t)) (f 0%nat x)) * / INR 1 := idpath.
 
-Example ecdf_left_zero `{ExcludedMiddle} {X : Type} (f : nat -> X -> R) (t : R) (x : X)
+Example ecdf_left_zero {X : Type} (f : nat -> X -> R) (t : R) (x : X)
   : ecdf_left f 0 t x = (0 + rind (fun y => Build_HProp (y < t)) (f 0%nat x)) * / INR 1
   := idpath.
+
+End Classical.

@@ -26,6 +26,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import FinSets Notations CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities Abs
@@ -41,15 +42,20 @@ From Quince.Learning Require Import SignAverage.
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 (** * 1. The empirical Rademacher complexity of a countable class *)
 
 (** [R = (1/m) E_σ sup_i Σ_j σ_j a_ij], the supremum taken with [0]. *)
-Definition rad_count `{Funext} `{ExcludedMiddle} (m : nat) (a : nat -> Fin m -> R) : R
+Definition rad_count `{Funext} (m : nat) (a : nat -> Fin m -> R) : R
   := expect (sign_space m)
        (fun s => to_real (sup_seq (fun i => of_real (signed_sum s (a i))))) / INR m.
 
 (** The supremum of terms at most [c ≥ 0], read back, is at most [c]. *)
-Lemma to_real_sup_le_of `{Funext} `{ExcludedMiddle} (u : nat -> R) (c : R) (hc0 : 0 ≤ c)
+Lemma to_real_sup_le_of `{Funext} (u : nat -> R) (c : R) (hc0 : 0 ≤ c)
   (hc : forall i, u i ≤ c)
   : to_real (sup_seq (fun i => of_real (u i))) ≤ c.
 Proof.
@@ -60,7 +66,7 @@ Qed.
 
 (** The class of the constant [1] on one point: as for [rad_fin_one],
     the supremum is [1] or [0], and its average is [1/2]. *)
-Example rad_count_one `{Funext} `{ExcludedMiddle} : rad_count 1 (fun _ _ => 1) = / 2.
+Example rad_count_one `{Funext} : rad_count 1 (fun _ _ => 1) = / 2.
 Proof.
   unfold rad_count. rewrite expect_sign_succ.
   assert (e1 : forall t : Fin 0 -> Bool,
@@ -139,7 +145,7 @@ Qed.
 
 Section Linear.
 
-  Context `{Funext} `{ExcludedMiddle} (m d : nat) (x : Fin m -> fvec (R := R) d).
+  Context `{Funext} (m d : nat) (x : Fin m -> fvec (R := R) d).
 
   (** The signed sum of the points, [Σ_j σ_j x_j]. *)
   Definition signed_point (s : Fin m -> Bool) : fvec (R := R) d
@@ -221,3 +227,5 @@ Section Linear.
   Qed.
 
 End Linear.
+
+End Classical.

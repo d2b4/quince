@@ -24,6 +24,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics.
 From Quince.Hierarchy Require Import List ListLength Operations Notations OrderedSquares CRingTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Parts.
@@ -32,6 +33,11 @@ From Quince.DeepLearning Require Import Feedforward PiecewiseLinear.
 
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Chord zeros *)
 
@@ -236,3 +242,5 @@ Proof.
     + destruct (cross (inl (hx0, hy))).
   - exact (nonpos (Rlt_le_incl _ _ hx0) (Rlt_le_incl _ _ hy0)).
 Qed.
+
+End Classical.

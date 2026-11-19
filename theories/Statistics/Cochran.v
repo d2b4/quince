@@ -31,6 +31,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import FinSets Operations Notations Monoid Group Ring OrderedRing CRingTactic.
 From Quince.Reals Require Import Axioms Derived Order.
@@ -40,6 +41,11 @@ From Quince.Algebra Require Import Module FreeModule Matrix MatrixRing MatrixTra
 From Quince.LinearAlgebra Require Import Symmetric DotProduct EuclideanNorm SymmetricIdempotent.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 Section Cochran.
 
@@ -171,3 +177,5 @@ Section CochranOne.
   Qed.
 
 End CochranOne.
+
+End Classical.

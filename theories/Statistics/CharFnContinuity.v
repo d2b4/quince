@@ -21,6 +21,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle Dist.
@@ -35,12 +36,16 @@ From Quince.Statistics Require Import CharacteristicFunction.
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 
 Section CharFnContinuity.
 
-  Context `{Univalence} `{ExcludedMiddle}.
 
   (** * 1. Tails *)
 
@@ -139,10 +144,12 @@ End CharFnContinuity.
 
 Section Examples.
 
-  Context `{Univalence} `{ExcludedMiddle} (Q : (R -> HProp) -> R) `{!IsProbabilityMeasure Q}.
+  Context (Q : (R -> HProp) -> R) `{!IsProbabilityMeasure Q}.
 
   (** At [t = 0], where [φ(0) = 1]. *)
   Example char_fn_re_continuous_0 : continuity_pt (fun s => Re (char_fn Q s)) 0
     := char_fn_re_continuous Q 0.
 
 End Examples.
+
+End Classical.

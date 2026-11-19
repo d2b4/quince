@@ -171,11 +171,17 @@ and the trial compiles all of them on the cuts (fixes: `clear - lem ua`
 for `clear` and `clear - h ...`, `fsum_nonneg` for a rewrite with
 `fsum_zero`, `SoftmaxRate`'s notation `softmax_iter` outside the section,
 `is_upper_bound_pred` for a qualified `Completeness.is_upper_bound`,
-arguments by name). Left: two
+arguments by name). Step (9), 2026-11-18: the 66 files of
+`Statistics/`, the 41 of `Learning/` and the 65 of `DeepLearning/` on
+`Reals/` in the same section; the trial compiles 167 of them on the cuts
+(fixes: `clear - lem ua` throughout, arguments by name). Not yet:
+`Statistics/BetaLaw`, `GammaLaw`, `GaussianLinear` and `GaussianVector`,
+whose lemmas' statements fix universes at different global levels of
+`Reals/Dedekind`, as `ContinuousDense`'s do (backlog), and `MLENormal` on
+them. Left: two
 `R`s cannot meet in one file, so the switch moves every file on
 `Reals/Axioms` (about 1,430) at once. Before it, the files of
-`Differential/` (173), `Statistics/` (66), `DeepLearning/` (65),
-`Learning/` (41) and `Fourier/` (40) are made
+`Differential/` (173) and `Fourier/` (40) are made
 ready the same way and checked by the same trial: `#[export] Hint`,
 `Ltac` and `Module` stay outside the section, and a `Hint Resolve` of a
 lemma that takes the hypotheses becomes `Hint Extern ... simple apply`

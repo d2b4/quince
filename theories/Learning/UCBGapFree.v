@@ -25,6 +25,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import FinSets Notations CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Archimedean.
@@ -38,6 +39,11 @@ From Quince.Learning Require Import ExploreCommit UCB UCBCounts UCBRegret.
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 #[local] Existing Instance measurable_R.
 
 (** The side conditions [cfield_paths] leaves: numerals and the named
@@ -49,7 +55,7 @@ Local Ltac nonzero :=
 
 Section GapFree.
 
-  Context `{Univalence} `{ExcludedMiddle} {X : Type} `{IsSigmaAlgebra X}
+  Context {X : Type} `{IsSigmaAlgebra X}
     (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}
     (k : nat) (mu : Fin (S k) -> R) (best : Fin (S k)) (hbest : forall j, mu j ≤ mu best)
     (rw : Fin (S k) -> nat -> X -> R) (mrw : forall i s, IsMeasurableMap (rw i s))
@@ -156,3 +162,5 @@ Section GapFree.
   Qed.
 
 End GapFree.
+
+End Classical.

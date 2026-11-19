@@ -30,6 +30,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Spaces.Nat.Core.
 From Quince.Hierarchy Require Import FinSets Notations CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities Parts Pow Archimedean.
@@ -38,6 +39,11 @@ From Quince.Algebra Require Import FreeModule.
 From Quince.DeepLearning Require Import Feedforward NetworkPiecewiseLinear.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. The triangle map *)
 
@@ -294,3 +300,5 @@ Proof.
       { apply path_forall. intros [[] | []]. exact (tri_net_eval (fun _ => x)). }
       rewrite e. rewrite tri_iter_succ. exact (he (tri_map x)).
 Qed.
+
+End Classical.

@@ -32,6 +32,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Spaces.Nat.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import FinSets Notations RangeSum Projective CFieldTactic.
 From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities Archimedean.
@@ -45,6 +46,11 @@ From Quince.DeepLearning Require Import LogisticSeparable LossRisk StageChecks
   StageResidual StageGradLarge StageResInner StageIncrement.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Sums from an index *)
 
@@ -66,7 +72,7 @@ Qed.
 
 Section Kappa0.
 
-  Context `{Funext} `{ExcludedMiddle} `{HasTrChoice 0 nat} {d N : nat}
+  Context `{Funext} `{HasTrChoice 0 nat} {d N : nat}
     (X : Fin N -> fvec (R := R) d) (sep : IsSeparable X) (eta : R) (heta : 0 < eta)
     (dl : R -> R) (L : R) (w0 : fvec (R := R) d) (Ms : nat) (h0 : 0 < L)
     (f : fvec (R := R) d -> R) (hf : IsSmoothVec L f (loss_grad X dl)) (f0 : forall v, 0 ≤ f v)
@@ -194,7 +200,7 @@ End Kappa0.
 
 Section Examples.
 
-  Context `{Funext} `{ExcludedMiddle} `{HasTrChoice 0 nat} {d N : nat}
+  Context `{Funext} `{HasTrChoice 0 nat} {d N : nat}
     (X : Fin N -> fvec (R := R) d) (sep : IsSeparable X) (eta : R) (heta : 0 < eta).
 
   (** With no stages, [κ₁]'s bound is [0 / a + 0]. *)
@@ -202,3 +208,5 @@ Section Examples.
     : kappa1_bound X sep eta heta 0 a = 0 * / a + 0 := idpath.
 
 End Examples.
+
+End Classical.

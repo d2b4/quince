@@ -29,6 +29,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import List FinSets FinBlocks Notations CRingTactic.
 From Quince.Combinatorics Require Import ListSum FiniteSumRing.
@@ -42,6 +43,11 @@ From Quince.DeepLearning Require Import Feedforward ReluDensity Sigmoidal Sigmoi
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 #[local] Existing Instance open_R.
 
 (** * 1. One-variable density and ridge networks *)
@@ -54,14 +60,14 @@ Definition IsUniversal1 (sigma : R -> R) : Type
        {c : R & forall x, a ≤ x -> x ≤ b
          -> Rabs (shallow sigma u w t c (fun _ => x) - f x) < eps}}}}}.
 
-Corollary sigmoidal_universal1 `{ExcludedMiddle} (sigma : R -> R) (hs : IsSigmoidal sigma)
+Corollary sigmoidal_universal1 (sigma : R -> R) (hs : IsSigmoidal sigma)
   (hb : IsBoundedFun sigma) : IsUniversal1 sigma.
 Proof. exact (sigmoidal_universal_1d_shallow sigma hs hb). Qed.
 
-Corollary logistic_universal1 `{ExcludedMiddle} : IsUniversal1 logistic.
+Corollary logistic_universal1 : IsUniversal1 logistic.
 Proof. exact logistic_universal_1d_shallow. Qed.
 
-Corollary relu_universal1 `{ExcludedMiddle} : IsUniversal1 relu.
+Corollary relu_universal1 : IsUniversal1 relu.
 Proof. exact relu_universal_1d_shallow. Qed.
 
 Lemma dot_vec_bound {n : nat} (a lo hi x : fvec (R := R) n)
@@ -196,7 +202,7 @@ Section Box.
 
   (** * 3. Density *)
 
-  Theorem universal_approximation `{ExcludedMiddle} (sigma : R -> R) (hu : IsUniversal1 sigma)
+  Theorem universal_approximation (sigma : R -> R) (hu : IsUniversal1 sigma)
     (f : box_space lo hi -> R) (cf : IsContinuous f) (eps : R) (he : 0 < eps)
     : merely {m : nat & {u : fvec (R := R) m & {W : matrix (R := R) m d & {t : fvec (R := R) m &
         {c : R & forall x : box_space lo hi, Rabs (shallow sigma u W t c x.1 - f x) < eps}}}}}.
@@ -214,23 +220,25 @@ Section Box.
     rewrite e. pose proof (Rhalf_sum eps). linarith.
   Qed.
 
-  Corollary sigmoidal_universal_approximation `{ExcludedMiddle} (sigma : R -> R)
+  Corollary sigmoidal_universal_approximation (sigma : R -> R)
     (hs : IsSigmoidal sigma) (hb : IsBoundedFun sigma)
     (f : box_space lo hi -> R) (cf : IsContinuous f) (eps : R) (he : 0 < eps)
     : merely {m : nat & {u : fvec (R := R) m & {W : matrix (R := R) m d & {t : fvec (R := R) m &
         {c : R & forall x : box_space lo hi, Rabs (shallow sigma u W t c x.1 - f x) < eps}}}}}.
   Proof. exact (universal_approximation sigma (sigmoidal_universal1 sigma hs hb) f cf eps he). Qed.
 
-  Corollary logistic_universal_approximation `{ExcludedMiddle}
+  Corollary logistic_universal_approximation
     (f : box_space lo hi -> R) (cf : IsContinuous f) (eps : R) (he : 0 < eps)
     : merely {m : nat & {u : fvec (R := R) m & {W : matrix (R := R) m d & {t : fvec (R := R) m &
         {c : R & forall x : box_space lo hi, Rabs (shallow logistic u W t c x.1 - f x) < eps}}}}}.
   Proof. exact (universal_approximation logistic logistic_universal1 f cf eps he). Qed.
 
-  Corollary relu_universal_approximation `{ExcludedMiddle}
+  Corollary relu_universal_approximation
     (f : box_space lo hi -> R) (cf : IsContinuous f) (eps : R) (he : 0 < eps)
     : merely {m : nat & {u : fvec (R := R) m & {W : matrix (R := R) m d & {t : fvec (R := R) m &
         {c : R & forall x : box_space lo hi, Rabs (shallow relu u W t c x.1 - f x) < eps}}}}}.
   Proof. exact (universal_approximation relu relu_universal1 f cf eps he). Qed.
 
 End Box.
+
+End Classical.

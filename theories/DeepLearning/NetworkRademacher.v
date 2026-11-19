@@ -37,6 +37,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import FinSets Notations CRingTactic.
 From Quince.Reals Require Import Axioms Derived Inequalities Abs AbsTriangle Pow
@@ -49,6 +50,11 @@ From Quince.Learning Require Import SignAverage RademacherSet RademacherSetOps
   RademacherContract RademacherMassart.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. The nodes of each layer *)
 
@@ -170,7 +176,7 @@ Section NetworkRademacher.
   Qed.
 
   (** Telgarsky's Theorem 14.1, for each class with [0] added. *)
-  Theorem urad_layer_class_zero `{ExcludedMiddle} (hd : (0 < d)%nat) (k : nat) (q : R)
+  Theorem urad_layer_class_zero (hd : (0 < d)%nat) (k : nat) (q : R)
     (hq : IsURad (V k) q)
     : q ≤ r * pow (2 * rho * B) k * sqrt (2 * ln (INR d + 1)).
   Proof.
@@ -207,7 +213,7 @@ Section NetworkRademacher.
   Qed.
 
   (** Telgarsky's Theorem 14.1: [URad ≤ r (2ρB)ᵏ √(2 ln (d + 1))]. *)
-  Theorem urad_layer_class `{ExcludedMiddle} (hd : (0 < d)%nat) (k : nat) (q : R)
+  Theorem urad_layer_class (hd : (0 < d)%nat) (k : nat) (q : R)
     (hq : IsURad (restrict_sample (layer_class sigma B k)) q)
     : q ≤ r * pow (2 * rho * B) k * sqrt (2 * ln (INR d + 1)).
   Proof.
@@ -236,3 +242,5 @@ Example restrict_coord `{Funext} (X : Fin 3 -> Fin 2 -> R) (sigma : R -> R) (B :
 
 Example add_zero_zero `{Funext} (V : (Fin 3 -> R) -> HProp) : add_zero V (fun _ => 0)
   := tr (inr idpath).
+
+End Classical.

@@ -32,6 +32,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Projective CRingTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Pow.
@@ -44,6 +45,11 @@ From Quince.Probability Require Import BinomialMoments UnitIntervalCuts.
 From Quince.Statistics Require Import BetaLaw Posterior.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
@@ -102,7 +108,7 @@ Qed.
 
 Section BetaBinomial.
 
-  Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat}.
+  Context `{HasTrChoice 0 nat}.
 
   (** * 3. Joint, marginal and posterior *)
 
@@ -185,7 +191,7 @@ End BetaBinomial.
 
 Section Conjugacy.
 
-  Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat}.
+  Context `{HasTrChoice 0 nat}.
 
   (** The beta family, indexed by [(a, b)] with [a, b > 0]. *)
   Definition beta_params : Type := {ab : R * R & prod (0 < fst ab) (0 < snd ab)}.
@@ -210,3 +216,5 @@ Section Conjugacy.
   Defined. (* data: the posterior's parameters *)
 
 End Conjugacy.
+
+End Classical.

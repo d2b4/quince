@@ -27,6 +27,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics ExcludedMiddle Truncations.Core Spaces.Nat.Core.
 From Quince.Hierarchy Require Import FinSets Notations OrderedSquares RangeSum
   OrderedRing OrderedField CRingTactic CFieldTactic.
@@ -40,6 +41,11 @@ From Quince.Optimization Require Import Smooth GradientDescent.
 From Quince.DeepLearning Require Import LogisticSeparable LogisticSmooth LossRisk.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Lemma 1 *)
 
@@ -55,7 +61,7 @@ Example sep_const_at `{Funext} {d N : nat} (X : Fin N -> fvec (R := R) d)
 
 Section Lemma1.
 
-  Context `{Funext} `{ExcludedMiddle} {d N : nat} (X : Fin N -> fvec (R := R) d)
+  Context `{Funext} {d N : nat} (X : Fin N -> fvec (R := R) d)
     (l dl : R -> R) (beta : R) (hb : 0 ≤ beta)
     (hd : forall u, derivable_pt_lim l u (dl u))
     (hpos : forall u, 0 < l u)
@@ -237,3 +243,5 @@ Section Lemma1.
   Qed.
 
 End Lemma1.
+
+End Classical.

@@ -32,6 +32,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types ExcludedMiddle Truncations.Core Spaces.Nat.Core.
 From Quince.Hierarchy Require Import FinSets Notations Projective CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities Abs Archimedean.
@@ -45,6 +46,11 @@ From Quince.DeepLearning Require Import Sigmoidal LogisticSeparable LogisticSmoo
   LossDescent MaxMargin MaxMarginStages TailResidual StageLogLog StageDirection.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 #[local] Existing Instance isinnerproduct_dot.
 
@@ -141,7 +147,7 @@ Proof.
   linarith.
 Qed.
 
-Lemma dlog_lip `{ExcludedMiddle} (u v : R) : Rabs (dlog u - dlog v) ≤ / 4 * Rabs (u - v).
+Lemma dlog_lip (u v : R) : Rabs (dlog u - dlog v) ≤ / 4 * Rabs (u - v).
 Proof.
   pose proof (logistic_lipschitz (- u) (- v)) as k. cbn beta.
   assert (e : - logistic (- u) - - logistic (- v) = - (logistic (- u) - logistic (- v)))
@@ -157,7 +163,7 @@ Proof. apply Rlt_le_incl, Rinv_pos. pose proof Rlt_0_1. linarith. Qed.
 
 Section Lemma1.
 
-  Context `{Funext} `{ExcludedMiddle} {d N : nat} (X : Fin N -> fvec (R := R) d)
+  Context `{Funext} {d N : nat} (X : Fin N -> fvec (R := R) d)
     (L : R) (hL : data_sq X / 4 ≤ L) (h0 : 0 < L) (w0 : fvec (R := R) d).
 
   Local Notation wt t := (gd_iter L (emp_grad X) w0 t).
@@ -204,7 +210,7 @@ End Lemma1.
 
 Section Theorem9.
 
-  Context `{Funext} `{ExcludedMiddle} {d N : nat} (X : Fin N -> fvec (R := R) d) (L : R)
+  Context `{Funext} {d N : nat} (X : Fin N -> fvec (R := R) d) (L : R)
     (w0 wh wt : fvec (R := R) d) (supp : Fin N -> Bool) (alpha : Fin N -> R)
     (hS : forall i, (supp i = true -> dot (X i) wh = 1)
                    * (supp i = false -> 1 < dot (X i) wh))
@@ -258,7 +264,7 @@ Qed.
 
 Section Theorem3.
 
-  Context `{Funext} `{ExcludedMiddle} `{HasTrChoice 0 nat} {d N : nat}
+  Context `{Funext} `{HasTrChoice 0 nat} {d N : nat}
     (X : Fin (S N) -> fvec (R := R) d) (sep : IsSeparable X)
     (L : R) (hL : data_sq X / 4 ≤ L) (hL0 : 0 < L) (w0 : fvec (R := R) d).
 
@@ -299,3 +305,5 @@ Section Theorem3.
   Qed.
 
 End Theorem3.
+
+End Classical.

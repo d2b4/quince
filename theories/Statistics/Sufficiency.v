@@ -36,6 +36,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations CRingTactic CFieldTactic.
 From Quince.Combinatorics Require Import FiniteTypes FiniteSum FiniteSumRing
@@ -44,6 +45,11 @@ From Quince.Reals Require Import Axioms Derived Order Inequalities MinMax.
 From Quince.Analysis Require Import Exp.
 From Quince.Probability Require Import FiniteSpace Conditional.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Fibres of a statistic *)
 
@@ -277,3 +283,5 @@ Proof.
   refine (exp_family_sufficient _ _ idmap A INR (fun _ => 1) (fun _ => Rlt_le_incl _ _ Rlt_0_1) _).
   intros th x. exact (Rmult_1_r _)^.
 Defined. (* data: its [q] is read off *)
+
+End Classical.

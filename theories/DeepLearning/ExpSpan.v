@@ -25,6 +25,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import List FinSets Notations CRingTactic.
 From Quince.Combinatorics Require Import ListSum FiniteTypes.
@@ -39,6 +40,11 @@ From Quince.Probability Require Import StoneWeierstrass.
 
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 #[local] Existing Instance open_R.
 
@@ -191,7 +197,7 @@ Section Box.
 
   (** * 4. Density *)
 
-  Theorem exp_span_dense `{ExcludedMiddle} (f : box_space -> R) (cf : IsContinuous f)
+  Theorem exp_span_dense (f : box_space -> R) (cf : IsContinuous f)
     : uniform_closure exp_span f.
   Proof.
     (* The compactness term is given inline: as a lemma of its own its
@@ -201,3 +207,5 @@ Section Box.
   Qed.
 
 End Box.
+
+End Classical.

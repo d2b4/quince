@@ -49,6 +49,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Spaces.Nat.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import FinSets Notations DecField RangeSum Projective CRingTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle Archimedean.
@@ -61,6 +62,11 @@ From Quince.Analysis Require Import Exp Ln IteratedLog IteratedLogRecip Iterated
 From Quince.DeepLearning Require Import LogisticSeparable StageTildes StageChecks.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. The coefficients *)
 
@@ -298,7 +304,7 @@ Qed.
 
 Section Stages.
 
-  Context `{Funext} `{ExcludedMiddle} `{HasTrChoice 0 nat} {d N : nat}
+  Context `{Funext} `{HasTrChoice 0 nat} {d N : nat}
     (X : Fin N -> fvec (R := R) d) (sep : IsSeparable X) (eta : R) (heta : 0 < eta).
 
   #[local] Existing Instance isinnerproduct_dot.
@@ -373,3 +379,5 @@ Section HExamples.
     : h_comb 1 w0 w t = w0 + (0 + scalar (/ (1 * ln t)) (w 0%nat)) := idpath.
 
 End HExamples.
+
+End Classical.

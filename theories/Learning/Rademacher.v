@@ -42,6 +42,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Notations RangeSum FinSets FinNat
   Projective CRingTactic CFieldTactic.
@@ -59,6 +60,11 @@ From Quince.Learning Require Import FiniteAgnostic SignAverage RademacherSet Rad
   RepresentativenessGhost.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance measurable_ennreal.
@@ -86,7 +92,7 @@ Proof.
 Qed.
 
 (** The functions of a sign vector on [m] places, summed. *)
-Lemma measurable_fsum_sign `{Univalence} `{ExcludedMiddle} {X : Type} `{IsSigmaAlgebra X} (m : nat)
+Lemma measurable_fsum_sign {X : Type} `{IsSigmaAlgebra X} (m : nat)
   (g : (Fin m -> Bool) -> X -> R) (hg : forall t, IsMeasurableMap (g t))
   : IsMeasurableMap (fun x => fsum (fun t => g t x)).
 Proof.
@@ -100,7 +106,7 @@ Qed.
 
 Section Complexity.
 
-  Context `{Univalence} `{ExcludedMiddle} {Z : Type} `{IsSigmaAlgebra Z}
+  Context {Z : Type} `{IsSigmaAlgebra Z}
     (loss : nat -> Z -> R) (mloss : forall i, IsMeasurableMap (loss i))
     (hloss : forall i w, (0 ≤ loss i w) * (loss i w ≤ 1)).
 
@@ -206,7 +212,7 @@ Section Complexity.
       set (b := fun j : Fin m => loss i (y (m + fin_to_nat j)%nat)).
       assert (e : signed_sum t (fun j => a j - b j) = signed_sum t a + signed_sum (sign_flip t) b).
       { rewrite (signed_sum_plus t a (fun j => - b j)), (signed_sum_neg t b). reflexivity. }
-      pose proof (sign_term_le m t y i) as ua.
+      pose proof (sign_term_le m t y i) as hua.
       pose proof (sign_term_le m (sign_flip t) (fun k => y (m + k)%nat) i) as ub.
       change (Rmax 0 (signed_sum t (fun j => a j - b j) / INR m)
               ≤ (sign_sup m t y + sign_sup m (sign_flip t) (fun k => y (m + k)%nat)) / INR m).
@@ -215,7 +221,7 @@ Section Complexity.
                                    (fst (sign_sup_unit m (sign_flip t) (fun k => y (m + k)%nat)))) pi).
       + refine (Rmult_le_compat_r _ _ _ pi _).
         pose proof (Rmax_r 0 (signed_sum t a)). pose proof (Rmax_r 0 (signed_sum (sign_flip t) b)).
-        change (Rmax 0 (signed_sum t a) ≤ sign_sup m t y) in ua.
+        change (Rmax 0 (signed_sum t a) ≤ sign_sup m t y) in hua.
         change (Rmax 0 (signed_sum (sign_flip t) b) ≤ sign_sup m (sign_flip t) (fun k => y (m + k)%nat)) in ub.
         linarith.
   Qed.
@@ -245,7 +251,7 @@ End Complexity.
 
 Section Bound.
 
-  Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} {X Z : Type} `{IsSigmaAlgebra X}
+  Context `{HasTrChoice 0 nat} {X Z : Type} `{IsSigmaAlgebra X}
     `{IsSigmaAlgebra Z} (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}
     (z : nat -> X -> Z) (mz : forall k, IsMeasurableMap (z k))
     (hi : IndependentSeq P z) (hl : IdenticalLaws P z)
@@ -333,3 +339,5 @@ Section Bound.
   Qed.
 
 End Bound.
+
+End Classical.

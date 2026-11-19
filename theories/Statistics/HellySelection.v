@@ -24,6 +24,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core
   ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations CompleteField.
@@ -36,10 +37,15 @@ From Quince.Measure Require Import RealDense.
 Local Open Scope hierarchy_scope.
 Local Open Scope type_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 (** * 1. The limit function *)
 
 Section Helly.
-  Context `{Funext} `{ExcludedMiddle}.
+  Context `{Funext}.
   Variables (F : nat -> R -> R) (M : R)
     (hm : forall n s t, s ≤ t -> F n s ≤ F n t)
     (hb : forall n t, Rabs (F n t) ≤ M).
@@ -172,7 +178,7 @@ Section Helly.
 
 End Helly.
 
-Theorem helly_selection `{Funext} `{ExcludedMiddle} (F : nat -> R -> R) (M : R)
+Theorem helly_selection `{Funext} (F : nat -> R -> R) (M : R)
   (hm : forall n s t, s ≤ t -> F n s ≤ F n t) (hb : forall n t, Rabs (F n t) ≤ M)
   : {φ : nat -> nat & increasing_index φ
       * {G : R -> R & (forall s t, s ≤ t -> G s ≤ G t)
@@ -193,7 +199,7 @@ Qed.
 
 (** For a constant sequence of constant functions, every grid limit, and
     so the limit function, is the constant. *)
-Example helly_limit_const `{Funext} `{ExcludedMiddle} (c M : R) (hc : Rabs c ≤ M) (t : R)
+Example helly_limit_const `{Funext} (c M : R) (hc : Rabs c ≤ M) (t : R)
   : helly_limit (fun _ _ => c) M (fun _ _ => hc) t = c.
 Proof.
   assert (g : forall j, helly_grid (fun _ _ => c) M (fun _ _ => hc) j = c).
@@ -203,3 +209,5 @@ Proof.
     rewrite <- (g j). exact (helly_limit_le _ _ _ t j v).
   - apply helly_limit_greatest. intros j _. rewrite (g j). exact (Rle_refl c).
 Qed.
+
+End Classical.

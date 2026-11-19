@@ -40,6 +40,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Spaces.Nat.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import FinSets Notations RangeSum Projective CRingTactic.
 From Quince.Reals Require Import Axioms Derived Inequalities Abs Archimedean.
@@ -53,6 +54,11 @@ From Quince.DeepLearning Require Import LogisticSeparable LossRisk MaxMarginStag
   StageResidual StageDecomposition.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. The later stages *)
 
@@ -72,7 +78,7 @@ Qed.
 
 Section Theorem3.
 
-  Context `{Funext} `{ExcludedMiddle} `{HasTrChoice 0 nat} {d N : nat}
+  Context `{Funext} `{HasTrChoice 0 nat} {d N : nat}
     (X : Fin N -> fvec (R := R) d) (sep : IsSeparable X) (eta : R) (heta : 0 < eta)
     (Ms : nat) (M mup mum delta : R) (hmup : 0 < mup) (hmum : 0 < mum) (hM0 : 0 ≤ M)
     (hdelta0 : 0 < delta)
@@ -154,7 +160,7 @@ End Theorem3.
 
 Section Theorem3Stop.
 
-  Context `{Funext} `{ExcludedMiddle} `{HasTrChoice 0 nat} {d N : nat}
+  Context `{Funext} `{HasTrChoice 0 nat} {d N : nat}
     (X : Fin (S N) -> fvec (R := R) d) (sep : IsSeparable X) (eta : R) (heta : 0 < eta)
     (M mup mum delta : R) (hmup : 0 < mup) (hmum : 0 < mum) (hM0 : 0 ≤ M) (hdelta0 : 0 < delta)
     (dl : R -> R) (up um : R) (hneg : forall u, dl u < 0)
@@ -187,7 +193,7 @@ End Theorem3Stop.
 
 Section Examples.
 
-  Context `{Funext} `{ExcludedMiddle} `{HasTrChoice 0 nat} {d N : nat}
+  Context `{Funext} `{HasTrChoice 0 nat} {d N : nat}
     (X : Fin N -> fvec (R := R) d) (sep : IsSeparable X).
 
   (** With one stage there are no later terms. *)
@@ -196,3 +202,5 @@ Section Examples.
   Example later_coef_one_stage : later_coef X sep 0 = 0 := idpath.
 
 End Examples.
+
+End Classical.

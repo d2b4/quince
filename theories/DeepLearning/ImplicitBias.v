@@ -27,6 +27,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Truncations.Core Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Notations CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Positivity Abs AbsTriangle
@@ -38,6 +39,11 @@ From Quince.Analysis Require Import Exp Ln.
 From Quince.Topology Require Import InnerNorm.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 #[local] Existing Instance isinnerproduct_dot.
 
@@ -214,3 +220,5 @@ Section Unit.
   Qed.
 
 End Unit.
+
+End Classical.

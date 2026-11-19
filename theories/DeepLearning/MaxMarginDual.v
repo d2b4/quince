@@ -33,6 +33,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics.
 From Quince.Hierarchy Require Import FinSets Notations CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities.
@@ -44,6 +45,11 @@ From Quince.Optimization Require Import ConeFarkas.
 From Quince.DeepLearning Require Import MaxMargin MaxMarginKKT ExpSystem.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 Section Dual.
 
@@ -224,3 +230,5 @@ Section Examples.
   Example alt_gen_last (n : Fin N) : alt_gen X wh n (inr tt) = - wh := idpath.
 
 End Examples.
+
+End Classical.

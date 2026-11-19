@@ -18,6 +18,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations RangeSum CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle.
@@ -28,6 +29,11 @@ From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation Ma
 From Quince.Statistics Require Import CramerUpper.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
@@ -53,13 +59,13 @@ Proof.
 Qed.
 
 (** The second moment about [b] under the law tilted by [e^{λ g}]. *)
-Definition tilted_spread `{Univalence} `{ExcludedMiddle} {X : Type} `{Measurable X}
+Definition tilted_spread {X : Type} `{Measurable X}
   (P : (X -> HProp) -> R) (g : X -> R) (lam b : R) : R
   := expectation P (fun x => exp (lam * g x) * ((g x - b) * (g x - b))) / mgf P g lam.
 
 Section Cramer.
 
-  Context `{Univalence} `{ExcludedMiddle} {X : Type} `{IsSigmaAlgebra X}
+  Context {X : Type} `{IsSigmaAlgebra X}
     (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}.
 
   (** Untilted, [V] is the second moment about [b]. *)
@@ -104,3 +110,5 @@ Section Cramer.
   Qed.
 
 End Cramer.
+
+End Classical.

@@ -21,6 +21,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types ExcludedMiddle.
 From Quince.Hierarchy Require Import Fin Operations Notations Subsets Projective.
 From Quince.Reals Require Import Axioms Inequalities.
@@ -34,6 +35,11 @@ From Quince.Statistics Require Import JointDensity GaussianVector MultivariateNo
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 
@@ -41,7 +47,6 @@ Local Open Scope hierarchy_scope.
 
 Section Covariance.
 
-  Context `{Univalence}.
 
   Lemma gauss_cov_orthogonal {d : nat} (Q : matrix (R := R) d d) (hQ : matrix_orthogonal Q)
     : gauss_cov Q = identity_matrix d.
@@ -60,7 +65,7 @@ End Covariance.
 
 Section Rotate.
 
-  Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} {X : Type} `{IsSigmaAlgebra X}
+  Context `{HasTrChoice 0 nat} {X : Type} `{IsSigmaAlgebra X}
     (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}
     (Z : nat -> X -> R) (hm : forall k, IsMeasurableMap (Z k)) (hi : IndependentRVSeq P Z)
     (hZ : forall k, law P (Z k) = dprob (normal_density 0 1 Rlt_0_1)).
@@ -101,3 +106,5 @@ Section Rotate.
   Qed.
 
 End Rotate.
+
+End Classical.

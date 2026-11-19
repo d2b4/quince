@@ -22,6 +22,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core.
 From Quince.Hierarchy Require Import FinSets Notations CRingTactic.
 From Quince.Reals Require Import Axioms Derived Inequalities Abs Completeness.
@@ -36,6 +37,11 @@ From Quince.Learning Require Import SignAverage RademacherSet RademacherLinear.
 From Quince.DeepLearning Require Import Feedforward.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. The complexity of a set of vector samples *)
 
@@ -163,3 +169,5 @@ Section Layer.
   Qed.
 
 End Layer.
+
+End Classical.

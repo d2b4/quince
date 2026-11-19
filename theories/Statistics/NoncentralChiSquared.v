@@ -31,6 +31,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types ExcludedMiddle.
 From Quince.Hierarchy Require Import Fin Operations Notations Subsets Projective CRingTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle.
@@ -49,6 +50,11 @@ From Quince.Statistics Require Import ProductDensity JointDensity GaussianVector
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 #[local] Existing Instance measurable_ennreal.
@@ -56,14 +62,14 @@ Local Open Scope hierarchy_scope.
 (** * 1. The law [χ²_r(λ)] *)
 
 (** [χ²_r(|m|²)] on [E]: the mass [N_r(m, I)] gives to [{x : |x|² ∈ E}]. *)
-Definition nc_chi2 `{Univalence} `{ExcludedMiddle} (r : nat) (m : Fin r -> R)
+Definition nc_chi2 (r : nat) (m : Fin r -> R)
   (E : R -> HProp) : ennreal
   := with_density (lebesgue_vec r) (fun x => std_normal_vec r (vec_shift m x))
        (preimage (fun x : Fin r -> R => dot x x) E).
 
 Section NoncentralChiSquared.
 
-  Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat}.
+  Context `{HasTrChoice 0 nat}.
 
   #[local] Existing Instance R_decpaths.
 
@@ -184,8 +190,10 @@ End NoncentralChiSquared.
 
 (** * 5. Examples *)
 
-Example nc_chi2_at `{Univalence} `{ExcludedMiddle} (r : nat) (m : Fin r -> R) (E : R -> HProp)
+Example nc_chi2_at (r : nat) (m : Fin r -> R) (E : R -> HProp)
   : nc_chi2 r m E
     = lintegral (lebesgue_vec r)
         (fun x => of_real (std_normal_vec r (vec_shift m x) * rind (preimage (fun x => dot x x) E) x))
   := idpath.
+
+End Classical.

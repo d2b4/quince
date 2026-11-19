@@ -32,6 +32,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Spaces.Nat.Core.
 From Quince.Hierarchy Require Import FinSets FinBlocks Notations CRingTactic.
 From Quince.Reals Require Import Axioms MinMax Parts Dist.
@@ -41,6 +42,11 @@ From Quince.LinearAlgebra Require Import BlockVector.
 From Quince.Tensor Require Import AffineLayer.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. ReLU and activation layers *)
 
@@ -291,3 +297,5 @@ Proof.
   rewrite (sum_kronecker n (fun k => relu (x k)) i), (sum_kronecker n (fun k => - relu (- x k)) i).
   exact (relu_sub_opp (x i)).
 Qed.
+
+End Classical.

@@ -30,6 +30,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations CRingTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle.
@@ -43,12 +44,16 @@ From Quince.Probability Require Import ProbabilityMeasure RandomVariable Lebesgu
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 
 Section CharFn.
 
-  Context `{Univalence} `{ExcludedMiddle}.
 
   (** * 1. Bounded trigonometric functions *)
 
@@ -205,7 +210,7 @@ End CharFn.
 
 Section Examples.
 
-  Context `{Univalence} `{ExcludedMiddle} (Q : (R -> HProp) -> R).
+  Context (Q : (R -> HProp) -> R).
 
   (** The parts of [φ(t)] are the expectations of [cos (t x)] and
       [sin (t x)]. *)
@@ -222,3 +227,5 @@ Section Examples.
     := idpath.
 
 End Examples.
+
+End Classical.

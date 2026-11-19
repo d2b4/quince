@@ -24,6 +24,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics.
 From Quince.Hierarchy Require Import Notations CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities.
@@ -31,6 +32,11 @@ From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Exp Ln Rpower.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** A support point with [z ≥ 0]: [(aE/τ - c a) z ≤ a/τ²] for
     [E = e^(-z)] and [c ≥ 1/(τ + 1)]. *)
@@ -267,3 +273,5 @@ Proof.
       by (rewrite eu; cring_paths).
     rewrite e in m1. linarith.
 Qed.
+
+End Classical.

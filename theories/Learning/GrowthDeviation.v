@@ -25,6 +25,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Notations FinSets FinNat CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities Abs AbsTriangle Archimedean
@@ -39,11 +40,16 @@ From Quince.Learning Require Import SignAverage SignMassart Symmetrisation
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 (** * 1. Labellings of the [2m] points *)
 
 Section Labellings.
 
-  Context `{Univalence} `{ExcludedMiddle} {Z : Type} (err : nat -> Z -> HProp).
+  Context {Z : Type} (err : nat -> Z -> HProp).
 
   (** [h_i] as a map to [Bool]: [true] on its error set. *)
   Definition err_bool (i : nat) (w : Z) : Bool
@@ -164,7 +170,7 @@ Qed.
 
 Section Sample.
 
-  Context `{Univalence} `{ExcludedMiddle} {Z : Type} (err : nat -> Z -> HProp).
+  Context {Z : Type} (err : nat -> Z -> HProp).
 
   (** For one sample [y], the signed gap averaged over the signs is at
       most [√(2 ln (2T) / m)] when the class realises at most [T]
@@ -224,3 +230,5 @@ Section Sample.
   Proof. intros c A hA. exact (INR_le _ _ (hg c A hA)). Qed.
 
 End Sample.
+
+End Classical.

@@ -23,6 +23,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import FinSets Notations CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities Abs
@@ -36,9 +37,14 @@ From Quince.Learning Require Import SignAverage.
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 Section Massart.
 
-  Context `{Funext} `{ExcludedMiddle} {I : Type} `{Finite I} (m : nat)
+  Context `{Funext} {I : Type} `{Finite I} (m : nat)
     (a : I -> Fin m -> R) (hI : (0 < fcard I)%nat).
 
   (** The largest absolute signed sum. *)
@@ -162,7 +168,7 @@ Section Massart.
 End Massart.
 
 (** With every [|a_ij| ≤ c], [E_σ max_i |Σ_j σ_j a_ij| ≤ c √(2 m ln (2N))]. *)
-Theorem sign_max_abs `{Funext} `{ExcludedMiddle} {I : Type} `{Finite I} (m : nat)
+Theorem sign_max_abs `{Funext} {I : Type} `{Finite I} (m : nat)
   (a : I -> Fin m -> R) (c : R) (hI : (0 < fcard I)%nat)
   (hc : forall i j, Rabs (a i j) ≤ c)
   : expect (sign_space m) (fun s => fmax (fun i => Rabs (signed_sum s (a i))))
@@ -211,3 +217,5 @@ Proof.
     rewrite e, (sqrt_mult_nonneg _ _ hk (Rmult_le_pos _ _ (Rlt_le_incl _ _ Rlt_0_2) hL)).
     cring_paths.
 Qed.
+
+End Classical.

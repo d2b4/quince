@@ -24,6 +24,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Spaces.Nat.Core.
 From Quince.Hierarchy Require Import List Notations CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Positivity Abs Pow Archimedean.
@@ -33,6 +34,11 @@ From Quince.DeepLearning Require Import PiecewiseLinear DepthSeparation.
 
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. The bound on one cell *)
 
@@ -214,3 +220,5 @@ Proof.
                  = (P - INR (length lL)) * kap + (P - INR (length lR)) * kap) by cring_paths.
     rewrite ee. linarith.
 Qed.
+
+End Classical.

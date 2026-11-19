@@ -18,6 +18,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics.
 From Quince.Hierarchy Require Import List Notations CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities Abs AbsTriangle Dist Parts.
@@ -28,6 +29,11 @@ From Quince.DeepLearning Require Import Feedforward PiecewiseLinear ReluPiecewis
 
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Integrability *)
 
@@ -123,3 +129,5 @@ Proof.
              (pwl_plus_app _ _ a b _ _ (pwl_scal 2 _ a b l1 h1) (pwl_scal (-1) f a b l hf))).
   rewrite Rabs_relu. assert (e : f x - 0 = f x) by cring_paths. rewrite e. cring_paths.
 Qed.
+
+End Classical.

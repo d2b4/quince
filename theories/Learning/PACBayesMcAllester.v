@@ -30,6 +30,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Notations RangeSum OrderedSquares CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities Abs MinMax Archimedean.
@@ -42,6 +43,11 @@ From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation Ma
 From Quince.Learning Require Import FiniteAgnostic PACBayesLinear.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 #[local] Existing Instance measurable_R.
 
@@ -69,12 +75,12 @@ Proof.
                 - ((mu + mu) * sum_range (fun i => p i * y i) N - mu * mu * sum_range p N)).
   { clearbody mu. rewrite !sum_range_mult_l, <- sum_range_minus, <- sum_range_minus.
     apply fold_range_ext. intros i _. cring_paths. }
-  rewrite e, sp in h0. fold mu in h0. clear - h0. linarith.
+  rewrite e, sp in h0. fold mu in h0. clear - lem ua h0. linarith.
 Qed.
 
 Section McAllester.
 
-  Context `{Univalence} `{ExcludedMiddle} {X Z : Type} `{IsSigmaAlgebra X}
+  Context {X Z : Type} `{IsSigmaAlgebra X}
     `{IsSigmaAlgebra Z} (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}
     (z : nat -> X -> Z) (mz : forall k, IsMeasurableMap (z k))
     (hi : IndependentSeq P z) (hl : IdenticalLaws P z)
@@ -269,7 +275,9 @@ Section McAllester.
         assert (e : p i * risk P z loss i - p i * emp_risk z loss i m x
                     = p i * risk_gap P z loss i m x) by (unfold risk_gap; cring_paths).
         rewrite e. exact (Rmult_le_compat_l _ _ _ (hp i hii) (Rmax_r _ _)). }
-      pose proof (Rle_abs mu) as habs. clear - hsq hd2 habs. linarith.
+      pose proof (Rle_abs mu) as habs. clear - lem ua hsq hd2 habs. linarith.
   Qed.
 
 End McAllester.
+
+End Classical.

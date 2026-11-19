@@ -30,6 +30,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Truncations.Core Spaces.Nat.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import FinSets Notations Projective.
 From Quince.Reals Require Import Axioms.
@@ -43,13 +44,18 @@ From Quince.DeepLearning Require Import LogisticSeparable LossRisk MaxMargin Max
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 #[local] Existing Instance isinnerproduct_dot.
 
 (** * 1. Theorem 3's direction *)
 
 Section Theorem3Direction.
 
-  Context `{Funext} `{ExcludedMiddle} `{HasTrChoice 0 nat} {d N : nat}
+  Context `{Funext} `{HasTrChoice 0 nat} {d N : nat}
     (X : Fin (S N) -> fvec (R := R) d) (sep : IsSeparable X) (eta : R) (heta : 0 < eta)
     (M mup mum delta : R) (hmup : 0 < mup) (hmum : 0 < mum) (hM0 : 0 ≤ M) (hdelta0 : 0 < delta)
     (dl : R -> R) (up um : R) (hneg : forall u, dl u < 0)
@@ -84,3 +90,5 @@ Section Theorem3Direction.
   Qed.
 
 End Theorem3Direction.
+
+End Classical.

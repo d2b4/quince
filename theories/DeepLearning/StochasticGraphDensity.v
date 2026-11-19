@@ -52,6 +52,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types ExcludedMiddle.
 From Quince.Hierarchy Require Import List Operations Notations Projective CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Abs.
@@ -63,9 +64,14 @@ From Quince.Tensor Require Import StochasticGraph.
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 Section StochasticGraphDensity.
 
-  Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} {X : Type} `{Measurable X}
+  Context `{HasTrChoice 0 nat} {X : Type} `{Measurable X}
     `{!IsSigmaAlgebra X} (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu}.
 
   (** * 1. Expectations as iterated integrals *)
@@ -186,7 +192,7 @@ End StochasticGraphDensity.
 
 Section Examples.
 
-  Context `{Univalence} `{ExcludedMiddle} {X : Type} `{Measurable X}
+  Context {X : Type} `{Measurable X}
     (mu : (X -> HProp) -> ennreal).
 
   Example density_expect_one (p : R -> list X -> X -> R) (t : R) (F : list X -> R)
@@ -219,3 +225,5 @@ Section Examples.
     := idpath.
 
 End Examples.
+
+End Classical.

@@ -45,6 +45,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import FinSets Notations CRingTactic.
 From Quince.Reals Require Import Axioms Order.
@@ -56,6 +57,11 @@ From Quince.LinearAlgebra Require Import DotProduct EuclideanNorm VectorSpace
 From Quince.DeepLearning Require Import QuadSystem.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. The projection onto the complement of a span *)
 
@@ -351,3 +357,5 @@ Section Examples.
   Proof. apply cproj_fix. intro i. exact (dot_zero_l x). Qed.
 
 End Examples.
+
+End Classical.

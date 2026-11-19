@@ -40,6 +40,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics ExcludedMiddle Truncations.Core Spaces.Nat.Core.
 From Quince.Hierarchy Require Import FinSets Notations OrderedSquares RangeSum CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities.
@@ -53,6 +54,11 @@ From Quince.Optimization Require Import Smooth GradientDescent.
 From Quince.DeepLearning Require Import LossRisk MaxMargin ImplicitBias ResidualSequence.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 #[local] Existing Instance isinnerproduct_dot.
 
@@ -139,7 +145,7 @@ Section Loss.
   (** For a nonnegative [L]-smooth risk [f] with gradient [∇L], the
       squared increments sum to at most [2 f(w(0))/L + ‖ŵ‖² s], with
       [s = Σ 1/k²]: eq. 34. *)
-  Lemma loss_residual_inc_sum `{ExcludedMiddle} (f : fvec (R := R) d -> R)
+  Lemma loss_residual_inc_sum (f : fvec (R := R) d -> R)
     (hf : IsSmoothVec L f (loss_grad X dl)) (f0 : forall v, 0 ≤ f v) (h0 : 0 < L)
     (hdl : forall u, dl u ≤ 0) (hwh : forall i, 0 ≤ dot (X i) wh) (s : R)
     (hs : infinite_sum (fun k => / (INR (S k) * INR (S k))) s) (T : nat)
@@ -172,7 +178,7 @@ Section Loss.
     rewrite e in k4. linarith.
   Qed.
 
-  Context `{ExcludedMiddle} (f : fvec (R := R) d -> R) (hf : IsSmoothVec L f (loss_grad X dl))
+  Context (f : fvec (R := R) d -> R) (hf : IsSmoothVec L f (loss_grad X dl))
     (f0 : forall v, 0 ≤ f v) (h0 : 0 < L) (hdl : forall u, dl u ≤ 0) (hwh : IsMaxMargin X wh).
 
   (** Theorem 9's bounded residual from eq. 27 in summable form: if
@@ -275,3 +281,5 @@ Section Points.
   Qed.
 
 End Points.
+
+End Classical.

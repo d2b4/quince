@@ -30,6 +30,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Notations RangeSum FinSets FinNat CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities Abs.
@@ -42,6 +43,11 @@ From Quince.Probability Require Import SampleSwap.
 From Quince.Learning Require Import SignAverage Symmetrisation.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance measurable_ennreal.
@@ -64,7 +70,7 @@ Qed.
 
 Section Signs.
 
-  Context `{Univalence} `{ExcludedMiddle} {Z : Type} `{IsSigmaAlgebra Z}
+  Context {Z : Type} `{IsSigmaAlgebra Z}
     (loss : nat -> Z -> R) (mloss : forall i, IsMeasurableMap (loss i))
     (hloss : forall i w, (0 ≤ loss i w) * (loss i w ≤ 1))
     (phi : R -> R) (mphi : IsMeasurableMap phi)
@@ -210,3 +216,5 @@ Section Signs.
   Qed.
 
 End Signs.
+
+End Classical.

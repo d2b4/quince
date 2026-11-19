@@ -25,6 +25,7 @@
 
     License: MIT (this repository's LICENSE). *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Subsets Projective CompleteField.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Dist Completeness.
@@ -37,12 +38,17 @@ From Quince.Probability Require Import ProbabilityMeasure RandomVariable Distrib
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 
 Section QuantileLaw.
 
-  Context `{Univalence} `{ExcludedMiddle} (G : R -> R)
+  Context (G : R -> R)
     (hm : forall s t, s ≤ t -> G s ≤ G t)
     (hr : forall t, Un_cv (fun n => G (t + / INR (S n))) (G t))
     (hlo : Un_cv (fun n => G (- INR n)) 0) (hhi : Un_cv (fun n => G (INR n)) 1).
@@ -185,3 +191,5 @@ Section QuantileLaw.
     := (distribution_function_at _ t)^ @ quantile_law_distribution t.
 
 End QuantileLaw.
+
+End Classical.

@@ -31,6 +31,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types ExcludedMiddle.
 From Quince.Hierarchy Require Import Fin Operations Notations Subsets Projective CRingTactic.
 From Quince.Reals Require Import Axioms Derived Inequalities Abs AbsTriangle Pow.
@@ -46,6 +47,11 @@ From Quince.Probability Require Import ProbabilityMeasure RandomVariable Indepen
 From Quince.Statistics Require Import ProductDensity JointDensity GaussianVector.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
@@ -168,7 +174,7 @@ End MultivariateNormal.
 
 Section MultivariateNormalLaw.
 
-  Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat}.
+  Context `{HasTrChoice 0 nat}.
 
   (** The law of [A Z + μ] is [N_d(μ, Σ)] with [Σ = A Aᵀ]. *)
   Theorem gaussian_vector_mvn {X : Type} `{IsSigmaAlgebra X} (P : (X -> HProp) -> R)
@@ -208,3 +214,5 @@ Proof.
   rewrite <- (affine_density_mvn _ _ _ inv (transport (fun M => matrix_inverse M _) e^ inv)).
   unfold affine_density. rewrite det_identity, Rabs_R1, matrix_apply_identity. cring_paths.
 Qed.
+
+End Classical.
