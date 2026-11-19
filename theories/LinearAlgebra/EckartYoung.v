@@ -39,7 +39,7 @@ From Quince.Algebra Require Import PairSums FreeModule FreeModuleRec Matrix
   MatrixRing MatrixTranspose.
 From Quince.Reals Require Import Axioms Derived Order.
 From Quince.LinearAlgebra Require Import VectorSpace DotProduct
-  EuclideanNorm Invertible Dimension RankNullity Symmetric TraceBounds
+  EuclideanNorm Dimension RankNullity Symmetric TraceBounds
   Rayleigh SVD SVDNorm.
 
 Local Open Scope hierarchy_scope.

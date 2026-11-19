@@ -48,7 +48,7 @@ From Quince.Algebra Require Import PairSums FreeModule FreeModuleRec Matrix
   MatrixRing.
 From Quince.Reals Require Import Axioms Derived Order.
 From Quince.LinearAlgebra Require Import VectorSpace DotProduct Dimension Semidefinite
-  Eigenvalues Householder Invertible SVD SVDNorm EckartYoung.
+  Eigenvalues Householder SVD SVDNorm EckartYoung.
 
 Local Open Scope hierarchy_scope.
 
