@@ -23,8 +23,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import ExcludedMiddle Types.Universe.
-From HoTT Require Import Basics Types Truncations.Core Colimits.Quotient.
+From HoTT Require Import Basics Types Truncations.Core Colimits.Quotient ExcludedMiddle.
 From Quince.Hierarchy Require Import List Operations Notations Monoid Ring
   Field OrderedRing OrderedField CRingTactic.
 From Quince.Reals Require Import Axioms Pow Sum.

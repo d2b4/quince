@@ -13,8 +13,7 @@
     see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)
 
-From HoTT Require Import ExcludedMiddle Types.Universe.
-From HoTT Require Import Basics Types.
+From HoTT Require Import Basics Types ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations.
 From Quince.Reals Require Import Axioms Ring Order.
 Local Open Scope hierarchy_scope.

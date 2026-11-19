@@ -18,8 +18,7 @@
 
     License: MIT (this repository's LICENSE). *)
 
-From HoTT Require Import ExcludedMiddle Types.Universe.
-From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
+From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Notations.
 From Quince.Reals Require Import Axioms Derived Inequalities Abs Archimedean Pow.
 From Quince.Numbers Require Import Linarith.

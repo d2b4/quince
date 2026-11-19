@@ -20,8 +20,7 @@
 
     License: MIT (this repository's LICENSE). *)
 
-From HoTT Require Import ExcludedMiddle Types.Universe.
-From HoTT Require Import Basics Types Spaces.Nat.Core.
+From HoTT Require Import Basics Types Spaces.Nat.Core ExcludedMiddle.
 From Quince.Combinatorics Require Import Factorial.
 From Quince.Hierarchy Require Import Operations Notations OrderedRing CRingTactic CFieldTactic.
 From Quince.Hierarchy Require Ring.

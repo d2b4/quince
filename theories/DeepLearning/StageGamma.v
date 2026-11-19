@@ -46,8 +46,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import ExcludedMiddle Types.Universe.
-From HoTT Require Import Basics Spaces.Nat.Core.
+From HoTT Require Import Basics Spaces.Nat.Core ExcludedMiddle Types.Universe.
 From Quince.Hierarchy Require Import Notations RangeSum CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Positivity Abs Archimedean.
 From Quince.Numbers Require Import Linarith.

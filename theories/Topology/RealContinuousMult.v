@@ -21,8 +21,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import ExcludedMiddle Types.Universe.
-From HoTT Require Import Basics.
+From HoTT Require Import Basics ExcludedMiddle Types.Universe.
 From Quince.Hierarchy Require Import Notations CFieldTactic.
 From Quince.Reals Require Import Axioms Order Inequalities Dist.
 From Quince.Analysis Require Import Continuity Reciprocal.

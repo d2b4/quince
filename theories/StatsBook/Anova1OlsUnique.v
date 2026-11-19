@@ -17,8 +17,7 @@
     the uniqueness of the stated estimates); see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)
 
-From HoTT Require Import ExcludedMiddle Types.Universe.
-From HoTT Require Import Basics Spaces.Nat.Core.
+From HoTT Require Import Basics Spaces.Nat.Core ExcludedMiddle Types.Universe.
 From Quince.Hierarchy Require Import List ListTheory Notations CRingTactic.
 From Quince.Reals Require Import Axioms Derived Order.
 From Quince.StatsBook Require Import StatsLibList MeanMinimizesSse Anova1Ols.

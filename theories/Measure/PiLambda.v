@@ -35,7 +35,6 @@
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 
-From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core Universes.TruncType ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations HPropLattice CompleteLattice Subsets.
 From Quince.Measure Require Import SigmaAlgebra FiniteMeasure DisjointDifferences.

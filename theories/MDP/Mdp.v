@@ -45,8 +45,7 @@
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 
-From HoTT Require Import ExcludedMiddle Types.Universe.
-From HoTT Require Import Basics Types Spaces.Nat.Core.
+From HoTT Require Import Basics Types Spaces.Nat.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Notations CRingTactic.
 From Quince.Combinatorics Require Import FiniteTypes.
 From Quince.Reals Require Import Axioms Inequalities Abs AbsTriangle Pow

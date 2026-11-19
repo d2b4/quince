@@ -31,8 +31,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import ExcludedMiddle Types.Universe.
-From HoTT Require Import Basics.
+From HoTT Require Import Basics ExcludedMiddle Types.Universe.
 From Quince.Hierarchy Require Import FinSets Operations Notations Monoid Group OrderedSquares CRingTactic.
 From Quince.Reals Require Import Axioms Inequalities Abs AbsTriangle Dist.
 From Quince.Combinatorics Require Import ListSum.

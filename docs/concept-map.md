@@ -151,20 +151,6 @@ deleted.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-**S26-14.** 711 files under `theories/` carry the line `From HoTT Require Import
-ExcludedMiddle Types.Universe.` while another of their `From HoTT` lines already
-imports both `ExcludedMiddle` and `Types` (which re-exports `Types.Universe`), so the
-line imports nothing; 1,277 files carry it, added by the gap "The Dedekind cuts as
-the reals" (it is in `Measure/Fubini` from step (6), `3ce66628`). `Measure/Fubini`,
-the audit's file, compiles without it under a 2G cap with `fubini`'s `About` and
-`Print Assumptions` unchanged. Found by the review of section 26 on 2026-11-19.
-
-What fixing it gains: imports that say what each file uses
-(`docs/standards/imports-and-layers.md`). What builds on it: nothing; each file is
-independent. Fix: one batch: delete the line where another `From HoTT` line names
-both `ExcludedMiddle` and `Types` (or `HoTT`), and in the other 566 files merge what
-the line adds into the file's main `From HoTT` line; the build is the check.
-
 **S26-15.** `Fourier/GaussL1` (line 49, `ismeasure_prod_lebesgue`) and
 `Fourier/GaussPlane` (line 38, `ismeasure_prod_lebesgue2`) each declare a local
 instance `IsMeasure (prod_measure lebesgue lebesgue)` by

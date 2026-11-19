@@ -20,8 +20,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import ExcludedMiddle Types.Universe.
-From HoTT Require Import Basics.
+From HoTT Require Import Basics ExcludedMiddle Types.Universe.
 From Quince.Hierarchy Require Import List ListLength FinSets Notations CRingTactic.
 From Quince.Reals Require Import Axioms Derived.
 From Quince.Combinatorics Require Import ListSum.

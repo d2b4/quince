@@ -24,8 +24,8 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import ExcludedMiddle Types.Universe.
-From HoTT Require Import Basics Types Truncations.Core Universes.HSet Spaces.Nat.Core.
+From HoTT Require Import Basics Types Truncations.Core Universes.HSet Spaces.Nat.Core
+  ExcludedMiddle.
 From Quince.Hierarchy Require Import Notations.
 From Quince.Reals Require Import Axioms Derived Inequalities Dist.
 From Quince.Analysis Require Import Sequences CauchyComplete.

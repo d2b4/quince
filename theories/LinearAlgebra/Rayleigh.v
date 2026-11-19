@@ -29,8 +29,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import ExcludedMiddle Types.Universe.
-From HoTT Require Import Basics Truncations.Core.
+From HoTT Require Import Basics Truncations.Core ExcludedMiddle Types.Universe.
 From Quince.Hierarchy Require Import Operations Notations Orders Monoid Ring
   Field OrderedRing OrderedField OrderedSquares CRingTactic.
 From Quince.Algebra Require Import Module FreeModule Matrix MatrixRing

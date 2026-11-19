@@ -39,8 +39,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import ExcludedMiddle Types.Universe.
-From HoTT Require Import Basics Truncations.Core ExcludedMiddle.
+From HoTT Require Import Basics Truncations.Core ExcludedMiddle Types.Universe.
 From Quince.Hierarchy Require Import Operations Notations Monoid Group OrderedSquares Projective CRingTactic.
 From Quince.Reals Require Import Axioms Derived Order.
 From Quince.Algebra Require Import Subgroup Module Submodule Convex.

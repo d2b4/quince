@@ -56,8 +56,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import ExcludedMiddle Types.Universe.
-From HoTT Require Import Basics Types.
+From HoTT Require Import Basics Types ExcludedMiddle.
 From Quince.Hierarchy Require Import List Operations Notations Orders CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms.
 From Quince.Combinatorics Require Import FiniteTypes FiniteSum FiniteSumRing.

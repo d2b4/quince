@@ -25,8 +25,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import ExcludedMiddle Types.Universe.
-From HoTT Require Import Basics Spaces.Nat.Core.
+From HoTT Require Import Basics Spaces.Nat.Core ExcludedMiddle Types.Universe.
 From Quince.Hierarchy Require Import List ListTheory FinSets Operations
   Notations Orders.
 From Quince.Reals Require Import Axioms.

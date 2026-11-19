@@ -31,8 +31,7 @@
     Layer: Topology.
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import ExcludedMiddle Types.Universe.
-From HoTT Require Import Basics Types Truncations.Core Colimits.Quotient.
+From HoTT Require Import Basics Types Truncations.Core Colimits.Quotient ExcludedMiddle.
 From Quince.Hierarchy Require Import Notations Subsets.
 From Quince.Reals Require Import Axioms.
 From Quince.Topology Require Import Space Compact Connected IntervalConnected

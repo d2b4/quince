@@ -29,7 +29,6 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types ExcludedMiddle Truncations.Core.
 From Quince.Hierarchy Require Import Fin Notations Subsets Projective Ring Field CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Order.

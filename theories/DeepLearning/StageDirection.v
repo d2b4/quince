@@ -30,8 +30,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import ExcludedMiddle Types.Universe.
-From HoTT Require Import Basics Truncations.Core Spaces.Nat.Core ExcludedMiddle.
+From HoTT Require Import Basics Truncations.Core Spaces.Nat.Core ExcludedMiddle Types.Universe.
 From Quince.Hierarchy Require Import FinSets Notations Projective.
 From Quince.Reals Require Import Axioms.
 From Quince.Algebra Require Import Module FreeModule.

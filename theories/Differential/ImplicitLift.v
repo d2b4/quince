@@ -25,8 +25,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import ExcludedMiddle Types.Universe.
-From HoTT Require Import Basics Types Truncations.Core.
+From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Monoid Group.
 From Quince.Reals Require Import Axioms Derived Inequalities MinMax Abs.
 From Quince.Algebra Require Import Module ModuleHom ProductRing ProductModule.

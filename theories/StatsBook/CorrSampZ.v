@@ -33,8 +33,7 @@
     the stated theorem); see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)
 
-From HoTT Require Import ExcludedMiddle Types.Universe.
-From HoTT Require Import Basics Spaces.Nat.Core.
+From HoTT Require Import Basics Spaces.Nat.Core ExcludedMiddle Types.Universe.
 From Quince.Hierarchy Require Import Notations RangeSum CFieldTactic.
 From Quince.Reals Require Import Axioms Order Inequalities Derived Archimedean.
 From Quince.Analysis Require Import Sqrt.

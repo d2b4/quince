@@ -16,7 +16,6 @@
 
     License: MIT (this repository's LICENSE). *)
 
-From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types ExcludedMiddle.
 From Quince.Hierarchy Require Import List Notations CRingTactic.
 From Quince.Reals Require Import Axioms Derived Inequalities MinMax.

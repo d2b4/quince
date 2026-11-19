@@ -26,8 +26,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import ExcludedMiddle Types.Universe.
-From HoTT Require Import Basics Spaces.Nat.Core.
+From HoTT Require Import Basics Spaces.Nat.Core ExcludedMiddle Types.Universe.
 From Quince.Hierarchy Require Import FinSets Operations Notations Monoid Ring
   OrderedRing OrderedField OrderedSquares CRingTactic.
 From Quince.Combinatorics Require Import ListSum FiniteSum FiniteSumRing.

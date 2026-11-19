@@ -22,8 +22,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import ExcludedMiddle Types.Universe.
-From HoTT Require Import Basics ExcludedMiddle.
+From HoTT Require Import Basics ExcludedMiddle Types.Universe.
 From Quince.Hierarchy Require Import Notations Monoid OrderedRing CRingTactic.
 From Quince.Reals Require Import Axioms.
 From Quince.Algebra Require Import Module FreeModule ModuleHom GroupHom.

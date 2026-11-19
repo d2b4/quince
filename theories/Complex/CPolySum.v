@@ -12,8 +12,7 @@
 
     License: MIT (this repository's LICENSE). *)
 
-From HoTT Require Import ExcludedMiddle Types.Universe.
-From HoTT Require Import Basics Colimits.Quotient Spaces.Nat.Core.
+From HoTT Require Import Basics Colimits.Quotient Spaces.Nat.Core ExcludedMiddle Types.Universe.
 From Quince.Hierarchy Require Import List Notations Ring RangeSum Power
   CRingTactic.
 From Quince.Reals Require Import Axioms Derived.

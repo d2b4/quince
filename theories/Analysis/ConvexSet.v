@@ -20,8 +20,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import ExcludedMiddle Types.Universe.
-From HoTT Require Import Basics Types Universes.TruncType Spaces.Nat.Core.
+From HoTT Require Import Basics Types Universes.TruncType Spaces.Nat.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations HPropLattice Subsets OrderedSquares CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Sum.
 From Quince.Algebra Require Import Module Convex.

@@ -23,9 +23,8 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core Truncations.Connectedness
-  Spaces.Nat.Core.
+  Spaces.Nat.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Orders.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Completeness.
 From Quince.Numbers Require Import Linarith.

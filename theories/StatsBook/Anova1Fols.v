@@ -13,8 +13,7 @@
     part 1 of the stated theorem); see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)
 
-From HoTT Require Import ExcludedMiddle Types.Universe.
-From HoTT Require Import Basics Types Spaces.Nat.Core.
+From HoTT Require Import Basics Types Spaces.Nat.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import List ListTheory Operations Notations CRingTactic.
 From Quince.Combinatorics Require Import ListSum ListSumMap ListConcat.
 From Quince.Reals Require Import Axioms Order.

@@ -28,8 +28,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import ExcludedMiddle Types.Universe.
-From HoTT Require Import Basics Truncations.Core.
+From HoTT Require Import Basics Truncations.Core ExcludedMiddle Types.Universe.
 From Quince.Hierarchy Require Import Notations Subsets CRingTactic.
 From Quince.Reals Require Import Axioms Derived Inequalities MinMax.
 From Quince.Analysis Require Import Sequences.
