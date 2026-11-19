@@ -655,6 +655,82 @@ copy, pp. 72–77 and 392–393 (text, and the rendered pp. 75, 77); step
 et al. (2021), sections 3 and 8; the statements typechecked at
 `05b6a89`.
 
+## VC dimension (b5)
+
+Continues "VC dimension (b)". Blocked on (b4), which is absent: Quince has
+no sample complexity `m_H(ε, δ)` to bound. Parts of it are a far target
+(steps 4 and 5 of the split). Short hint: statements, the block and a
+split.
+
+**Statements.** Shalev-Shwartz and Ben-David (2014), online copy,
+Theorem 6.8, pp. 72-73. Hypotheses (p. 72): `H` a class of functions from
+`X` to `{0, 1}`, the 0-1 loss, `VCdim(H) = d < ∞`. Then there are
+absolute constants `C1`, `C2` with:
+
+- F1 (Theorem 6.8, 1, p. 73). `C1 (d + log(1/δ))/ε² ≤ m^UC_H(ε, δ) ≤ C2 (d + log(1/δ))/ε²`.
+- F2 (Theorem 6.8, 2, p. 73). `C1 (d + log(1/δ))/ε² ≤ m_H(ε, δ) ≤ C2 (d + log(1/δ))/ε²`
+  (agnostic PAC).
+- F3 (Theorem 6.8, 3, p. 73). `C1 (d + log(1/δ))/ε ≤ m_H(ε, δ) ≤ C2 (d log(1/ε) + log(1/δ))/ε`
+  (realizable PAC).
+
+The book's proof is chapter 28 (pp. 392-401), and it is partial. It proves:
+
+- F2's upper bound only in the looser form (28.1) (p. 392),
+  `m_H(ε, δ) ≤ C (d log(d/ε) + ln(1/δ))/ε²`, from Theorem 26.5, Massart's
+  lemma and Sauer's lemma. The tight form needs chaining, which the book
+  calls beyond its scope (p. 392).
+- F2's lower bound, section 28.2 (pp. 393-398): 28.2.1 (p. 393) gives
+  `m(ε, δ) ≥ 0.5 log(1/(4δ))/ε²` for `ε < 1/√2`; 28.2.2 (pp. 395-398)
+  gives the `d` term, with Lemma 28.1 (p. 396).
+- F3's upper bound, section 28.3: ε-nets, Theorem 28.3 (p. 398) and
+  Theorem 28.4 (p. 401).
+
+It does not prove F3's lower bound ("left as an exercise", p. 392; chapter
+28 has no exercises section), nor F1, which the book does not treat
+separately. F1's lower bound follows from F2's, since uniform convergence
+with `m^UC(ε/2, δ)` gives agnostic learning (Corollary 4.4, p. 55:
+`m_H(ε, δ) ≤ m^UC_H(ε/2, δ)`). F1's upper bound in the tight form needs chaining.
+
+**Already in Quince.** `Learning/GrowthDeviation`, `GrowthUniform` (row
+(b3)), `VcDimension`, `SauerPolynomial`. Missing: (b4)'s `m_H(ε, δ)`,
+Rademacher complexity (a2c) (Theorem 26.5 with `|ℓ| ≤ c`, which (28.1)
+uses), VC dimension (b1b) (centred Massart), and any ε-net theory.
+
+**Obstacles.** The class is a countable sequence in Quince (`loss i`);
+F2's lower bound builds distributions over `d` shattered points, finitely
+supported, so it fits. F3's constants depend on how (b4) defines `m_H`
+(least `m`, or any `m` that works). No statement here is typechecked:
+there is no `m_H` to state it with.
+
+**Split.** All need (b4) first.
+
+1. (x1) F2 lower bound: 28.2.1 (p. 393) and 28.2.2 with Lemma 28.1
+   (pp. 395-398), with the corrected constant below. About six files.
+2. (x2) F3 upper bound: ε-nets, Theorems 28.3 (p. 398) and 28.4 (p. 401).
+3. (x3) F2 upper bound in the form (28.1) (p. 392); needs Rademacher
+   complexity (a2c) and VC dimension (b1b).
+4. (x4) F3 lower bound: far target; the book gives no proof.
+5. (x5) F1 and F2 upper bounds in the tight form `(d + log(1/δ))/ε²`:
+   far target; needs a source for chaining, which is not stored.
+
+**Faults in the source.** Checked on the rendered pp. 393, 395 and 398.
+
+1. Section 28.2 (p. 393) announces, and the heading of 28.2.2 (p. 395)
+   states, `m(ε, 1/8) ≥ 8d/ε²`. The proof ends (p. 398) with: if
+   `m < d/(512 ε²)`, then with probability at least `1/8` the excess error
+   is at least `ε`. So the proof gives `m(ε, δ) ≥ d/(512 ε²)` for
+   `δ < 1/8`, not `8d/ε²`. The theorem's `C1` absorbs it; a session should
+   state the proved constant.
+2. 28.2.1 uses `h₋(c) = −1` for a `{0, 1}`-valued class (p. 393); read the
+   labels as `{0, 1}` with `0` in place of `−1`.
+
+**Checked against.** Shalev-Shwartz and Ben-David, *Understanding Machine
+Learning* (2014), authors' online copy, pp. 72–73, 392–393, 395, 398
+(rendered pages), pp. 55, 396, 398, 401 (page text). The Quince declarations
+named were found by `git grep` at `5b0ed38c`; the statements typecheck at
+`f34319d0`, with their proofs `Admitted` unless a proof is shown, in a
+scratch file outside the repository.
+
 ## Rademacher complexity (a2b)
 
 (a1), the representativeness and its McDiarmid tail, landed on
@@ -784,6 +860,129 @@ copy, pp. 375–379 (text, and the rendered p. 378); Sonoda et al.,
 arXiv 2503.19605v5, sections 3–4 (LaTeX source, for shapes); the
 statements typechecked at `05b6a89`.
 
+## Rademacher complexity (a2b2)
+
+Continues "Rademacher complexity (a2b)". Short hint: the source's proof is
+complete and short; prerequisites (a2b) are present.
+
+**Statements.** Shalev-Shwartz and Ben-David (2014), Theorem 26.3,
+pp. 377-378, with `R` defined at (26.4)-(26.5), p. 376.
+
+- F1 (p. 377). `E_S [L_D(ERM_H(S)) − L_S(ERM_H(S))] ≤ 2 E_S R(ℓ ∘ H ∘ S)`.
+- F2 (p. 377). For any `h*` in `H`,
+  `E_S [L_D(ERM_H(S)) − L_D(h*)] ≤ 2 E_S R(ℓ ∘ H ∘ S)`.
+- F3 (p. 378, not in the row). For `h* = argmin_h L_D(h)` and
+  `δ ∈ (0, 1)`, with probability at least `1 − δ`,
+  `L_D(ERM_H(S)) − L_D(h*) ≤ 2 E R / δ`.
+
+**Proof.** p. 378: F1 from Lemma 26.2; F2 since `L_D(h*) = E L_S(h*) ≥
+E L_S(ERM_H(S))`; F3 by Markov's inequality. No gap, except that the book
+presupposes that an ERM exists and is measurable; over a countable class
+neither is automatic, so both are hypotheses (`erm`, `merm`, `herm`).
+
+**Route.**
+
+1. L1, `measurable_at_index`: glue `x ↦ f (erm x) x` over the events
+   `{erm = i}`, as `MeasurableArgmax.measurable_fin_argmax` handles
+   events of an index.
+2. Pointwise, `L_D(h_i) − L_S(h_i) ≤ rep(S)` for every `i`: `rep_of` is
+   the supremum of `rep_term = max(0, r_i − seq_risk)` (`le_sup_seq`);
+   `emp_risk z loss i m x` and `seq_risk loss i m (fun k => z k x)` are the
+   same quotient.
+3. F1: `expectation_mono`, then `Rademacher.rademacher_symmetrisation`.
+4. F2: split as F1 plus `E [L_S(erm) − L_S(h_i)] ≤ 0` (`herm`) plus
+   `E L_S(h_i) = L_D(h_i)` (`expectation_sum_range`, `risk_at`).
+   Integrability of every term from `integrable_bounded` (losses in
+   `[0, 1]`).
+5. F3, optional: `MarkovIntegral.markov` on the non-negative gap. When
+   `E R = 0` the threshold is `0` and Markov needs a positive one; either
+   assume `0 < E R` or show the gap is `0` almost surely.
+
+**Lemmas in build order.**
+
+L1. A measurable index glued over its level sets is measurable.
+
+```coq
+Lemma measurable_at_index `{Funext} {X : Type} `{IsSigmaAlgebra X} (j : X -> nat)
+  (mj : forall i, is_measurable (fun x => Build_HProp (j x = i)))
+  (f : nat -> X -> R) (mf : forall i, IsMeasurableMap (f i))
+  : IsMeasurableMap (fun x => f (j x) x).
+```
+
+L2-L4 in a section with the context of `Rademacher`'s section `Bound`
+plus the ERM:
+
+```coq
+  Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} {X Z : Type} `{IsSigmaAlgebra X}
+    `{IsSigmaAlgebra Z} (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}
+    (z : nat -> X -> Z) (mz : forall k, IsMeasurableMap (z k))
+    (hi : IndependentSeq P z) (hl : IdenticalLaws P z)
+    (loss : nat -> Z -> R) (mloss : forall i, IsMeasurableMap (loss i))
+    (hloss : forall i w, (0 ≤ loss i w) * (loss i w ≤ 1))
+    (m : nat) (hm : (0 < m)%nat)
+    (erm : X -> nat) (merm : forall i, is_measurable (fun x => Build_HProp (erm x = i)))
+    (herm : forall x i, emp_risk z loss (erm x) m x ≤ emp_risk z loss i m x).
+```
+
+L2 (F1). `E [L_D(ERM) − L_S(ERM)] ≤ 2 E R`.
+
+```coq
+  Theorem erm_rademacher_gap
+    : expectation P (fun x => risk P z loss (erm x) - emp_risk z loss (erm x) m x)
+      ≤ 2 * expectation P (emp_rad z loss m).
+```
+
+L3 (F2). `E L_D(ERM) − L_D(h_i) ≤ 2 E R`.
+
+```coq
+  Theorem erm_rademacher_excess (i : nat)
+    : expectation P (fun x => risk P z loss (erm x)) - risk P z loss i
+      ≤ 2 * expectation P (emp_rad z loss m).
+```
+
+L4 (F3, not in the row). With probability at most `δ`, the excess
+exceeds `2 E R / δ`.
+
+```coq
+  Theorem erm_rademacher_tail (i : nat) (hi_min : forall j, risk P z loss i ≤ risk P z loss j)
+    (delta : R) (hd : 0 < delta)
+    : P (fun x => Build_HProp (2 * expectation P (emp_rad z loss m) / delta
+                               < risk P z loss (erm x) - risk P z loss i))
+      ≤ delta.
+```
+
+**Already in Quince.** `Learning/Rademacher` (`emp_rad`,
+`rademacher_symmetrisation`, which bounds
+`E rep_of loss (risk P z loss) m (z · x)` by `2 E emp_rad`),
+`Representativeness` (`rep_of`, `rep_term`), `GhostSigns` (`seq_risk`),
+`FiniteAgnostic` (`risk`, `emp_risk`, `emp_sum`), `Symmetrisation`
+(`risk_at`), `MeasurableArgmax` (`measurable_fin_argmax`),
+`Measure/ExtendedSup` (`le_sup_seq`), `Probability/LebesgueExpectation`
+(`expectation`, `expectation_mono`, `expectation_plus`,
+`expectation_const`, `integrable_bounded`), `VarianceSum`
+(`expectation_sum_range`), `MarkovIntegral` (`markov`, `ge_event`),
+`Measure/Borel` (`measurable_R`). Missing: L1, and a lemma
+`E emp_risk i = risk i` (step 4).
+
+**Obstacles.** `#[local] Existing Instance measurable_R` is needed to
+state anything with `IsMeasurableMap` into `R` (`pitfalls.md`, Instance
+search: missing or wrong instances). The section needs `HasTrChoice 0
+nat` because `rademacher_symmetrisation` does; it comes from
+`Hierarchy/Projective`. `pitfalls.md`, Universes: measures and σ-algebras,
+applies to L1.
+
+**Split.** One session: (x1), L1-L3 (F1, F2), with L4 optional;
+locators Theorem 26.3, pp. 377-378.
+
+**Faults in the source.** None found.
+
+**Checked against.** Shalev-Shwartz and Ben-David, *Understanding Machine
+Learning* (2014), authors' online copy, p. 376 (page text), pp. 377–378
+(rendered pages). The Quince declarations named were found by `git grep` at
+`5b0ed38c`; the statements typecheck at `f34319d0`, with their proofs
+`Admitted` unless a proof is shown, in a scratch file outside the
+repository.
+
 ## Rademacher complexity (b)
 
 **Statements.** Shalev-Shwartz and Ben-David (2014), authors' online
@@ -899,6 +1098,121 @@ supremum in `[0, ∞]`, for (a) to reuse), `to_real_sup_le_of`,
 vectors are `fvec d` with `dot`, so no norm instance was needed.
 `sqrt_mult` wants both factors positive; with `c = 0` allowed, use
 `sqrt_mult_nonneg`. Lemma 26.6 and the centred form are not built.
+
+## Rademacher complexity (b2)
+
+Continues "Rademacher complexity (b)". Short hint: the source's proof is
+complete; (b) is present.
+
+**Statements.** Shalev-Shwartz and Ben-David (2014), Lemma 26.10, p. 382,
+with `H₂` defined at (26.14), p. 382, and `R(A)` at (26.5), p. 376.
+
+- F1 (p. 382). For vectors `x_1, …, x_m` of a Hilbert space and
+  `H₂ ∘ S = {(⟨w, x_1⟩, …, ⟨w, x_m⟩) : ‖w‖₂ ≤ 1}`,
+  `R(H₂ ∘ S) ≤ max_i ‖x_i‖₂ / √m`.
+
+**Proof.** pp. 382-383: Cauchy-Schwarz turns the supremum into
+`E ‖Σ_i σ_i x_i‖`; Jensen gives `≤ (E ‖Σ_i σ_i x_i‖²)^{1/2}`; the cross
+terms average to `0`; `Σ_i ‖x_i‖² ≤ m max_i ‖x_i‖²`. No gap. The proof uses
+no completeness, so the statements are over any real inner product space;
+this is more general than the source's Hilbert space. The bound is written
+with `c ≥ 0` and `‖x_i‖² ≤ c²`, as `linear_rademacher` does, in place of
+`max_i ‖x_i‖`.
+
+**Route.**
+
+1. L1, `signed_sum_inner`, as `signed_sum_dot`, by induction on `m` with
+   `inner_plus_r` and `inner_scalar_r`.
+2. L2, `ball_values_lub`: the supremum over the whole ball is attained.
+   Upper bound by `inner_abs_le_norm` and `ip w w ≤ 1`; least, at
+   `w = v/‖v‖` when `0 < ‖v‖`, and at `w = 0` otherwise (`Rle_lt_dec`).
+   This replaces the countable family of `rad_count`: `R(H₂ ∘ S)` is
+   `E ‖Σ_i σ_i x_i‖ / m`.
+3. L3, `sign_orthogonal_inner`, as `sign_orthogonal`, through
+   `((A + c)² + (A − c)²)/2 = A² + c²` in `ip` form.
+4. L4 from L3, `RademacherLinear.expect_sqrt_le` and
+   `Σ_i ‖x_i‖² ≤ m c²`, as in `linear_rademacher`.
+
+**Lemmas in build order.** In a section with
+
+```coq
+  Context `{Funext} {V : Type} `{Plus V, Zero V, Neg V, Scalar R V} (ip : V -> V -> R)
+    `{!IsInnerProduct V ip} (m : nat) (x : Fin m -> V).
+
+  Definition signed_vector (s : Fin m -> Bool) : V
+    := sum_fin m (fun j => scalar (rsign (s j)) (x j)).
+```
+
+L1. `Σ_j σ_j ⟨w, x_j⟩ = ⟨w, Σ_j σ_j x_j⟩`.
+
+```coq
+  Lemma signed_sum_inner (w : V) (s : Fin m -> Bool)
+    : signed_sum s (fun j => ip w (x j)) = ip w (signed_vector s).
+```
+
+L2. The values on the unit ball have least upper bound `‖Σ_j σ_j x_j‖`.
+
+```coq
+  Definition ball_values (s : Fin m -> Bool) (t : R) : HProp
+    := Build_HProp (merely {w : V & ((ip w w ≤ 1) * (t = signed_sum s (fun j => ip w (x j))))%type}).
+
+  Theorem ball_values_lub (s : Fin m -> Bool)
+    : is_lub (ball_values s) (inner_norm ip (signed_vector s)).
+```
+
+L3. `E_σ ‖Σ_j σ_j x_j‖² = Σ_j ‖x_j‖²`.
+
+```coq
+  Lemma sign_orthogonal_inner
+    : expect (sign_space m) (fun s => ip (signed_vector s) (signed_vector s))
+      = sum_fin m (fun j => ip (x j) (x j)).
+```
+
+L4 (F1). `R(H₂ ∘ S) ≤ c/√m`.
+
+```coq
+  Theorem ball_rademacher (hm : (0 < m)%nat) (c : R) (hc0 : 0 ≤ c)
+    (hx : forall j, ip (x j) (x j) ≤ c * c)
+    : expect (sign_space m) (fun s => inner_norm ip (signed_vector s)) / INR m ≤ c / sqrt (INR m).
+```
+
+A check that `signed_vector` computes, on the line (`V = R`):
+
+```coq
+Example signed_vector_one `{Funext} (a : R) (s : Fin 1 -> Bool)
+  : signed_vector (V := R) 1 (fun _ => a) s = 0 + scalar (rsign (s (inr tt))) a
+  := idpath.
+```
+
+**Already in Quince.** `Learning/RademacherLinear` (`rad_count`,
+`signed_point`, `sign_square`, `expect_sqrt_le`, `sign_orthogonal`,
+`signed_sum_dot`, `linear_rademacher`: the lemma for `fvec d` and a
+countable family of `w`), `SignAverage` (`rsign`, `signed_sum`,
+`sign_space`), `LinearAlgebra/InnerProduct` (`IsInnerProduct`,
+`inner_plus_r`, `inner_scalar_r`, `inner_cauchy_schwarz`),
+`Topology/InnerNorm` (`inner_norm`, `inner_norm_nonneg`,
+`inner_norm_square`, `inner_norm_scalar`, `inner_norm_unique`,
+`inner_abs_le_norm`, `inner_norm_R`), `Topology/Hilbert` (`IsHilbert`, not
+needed), `Analysis/Sqrt` (`sqrt_sqrt`, `sqrt_le_mono`),
+`Reals/Completeness` (`is_lub`), `Probability/Expectation` (`expect`),
+`Combinatorics/ListSum` (`sum_fin`), `Reals/Derived` (`Rle_lt_dec`).
+
+**Obstacles.** No choice or excluded middle: the supremum is attained.
+`rad_count` reads a supremum through `to_real (sup_seq …)`; L2 avoids the
+extended reals. Whether L4 should also be stated as `rad_count` of a
+countable dense family is a choice for the session; the row asks for the
+whole ball, which L2 gives.
+
+**Split.** One session: (x1), L1-L4; locator Lemma 26.10, pp. 382-383.
+
+**Faults in the source.** None found.
+
+**Checked against.** Shalev-Shwartz and Ben-David, *Understanding Machine
+Learning* (2014), authors' online copy, pp. 382–383 (rendered pages), p. 376
+(page text). The Quince declarations named were found by `git grep` at
+`5b0ed38c`; the statements typecheck at `f34319d0`, with their proofs
+`Admitted` unless a proof is shown, in a scratch file outside the
+repository.
 
 ## Online learning and bandits (a)
 
@@ -2636,3 +2950,210 @@ copy, pp. 415–417 (text, and the rendered pp. 416, 417); McAllester,
 arXiv 1307.2118v1, section 3 (LaTeX source); McAllester (1999) not
 read; step 1's repair and step 6's bound are this hint's; the
 statements typechecked at `05b6a89`.
+
+## PAC-Bayes bounds (a2)
+
+Continues "PAC-Bayes bounds". Ready: (a) is present.
+
+**Statements.** McAllester, arXiv 1307.2118v1, section 3, p. 4
+(definitions: `L(Q)`, `L̂(Q)` over a sample of size `N`, `D(Q, P)` the
+KL divergence) and Theorem 2, p. 5. Losses lie in `[0, L_max]` (section 2,
+p. 2).
+
+- F1 (Theorem 2, (2), p. 5). For `λ > 1/2` fixed before the sample, with
+  probability at least `1 − δ`, for all `Q`,
+  `L(Q) ≤ (1/(1 − 1/(2λ))) (L̂(Q) + (λ L_max/N)(D(Q, P) + ln(1/δ)))`.
+- F2 (Theorem 2, (3), p. 5). For `λ_1, …, λ_k` fixed before the sample,
+  with probability at least `1 − δ`, for all `Q`,
+  `L(Q) ≤ min_i (1/(1 − 1/(2λ_i))) (L̂(Q) + (λ_i L_max/N)(D(Q, P) + ln(k/δ)))`.
+
+Departures: a finite class of `N` hypotheses with a prior `q` and
+posteriors `p` on `{0, …, N − 1}`, as `pac_bayes_linear`; the source
+allows any rule set. The sample size is `m`, not `N`. F2 is stated for
+every `j < k` on one event, which gives the minimum.
+
+**Route.** Following McAllester, appendix A, pp. 13-14 (adapted there
+from Catoni).
+
+1. Rescale to `L_max = 1` (p. 13); L9 undoes it.
+2. L1: `e^{γx} ≤ 1 − x + x e^γ` on `[0, 1]`, `exp_chord` at `a = 0`,
+   `b = 1`.
+3. L5, (17) (p. 13): for one hypothesis,
+   `E e^{m D_γ(L̂, L)} ≤ 1`, with `D_γ(q, p) = γq − ln(1 − p + p e^γ)`.
+   `e^{m D_γ}` is `Π_k e^{γ loss(z_k)} / (1 − L + L e^γ)^m`; take the
+   product of expectations (`expectation_prod_nonneg`) and bound each
+   factor by L1 and `E loss(z_k) = L` (`risk_at`).
+4. (18)-(19) (pp. 13-14): `W = Σ_i q_i e^{m D_γ(L̂_i, L_i)}` has
+   `E W ≤ 1`; Markov's inequality gives the event `B = {1/δ ≤ W}` with
+   `P B ≤ δ`. Build `B` as `pac_bayes_linear` builds its event.
+5. (20) (p. 14) off `B`: `donsker_varadhan` with `g_i = m D_γ(L̂_i, L_i)`
+   gives `Σ_i p_i D_γ(L̂_i, L_i) ≤ (KL(p‖q) + ln(1/δ))/m`.
+6. (21) (p. 14): L3, joint convexity, gives
+   `D_γ(Σ p_i L̂_i, Σ p_i L_i) ≤ Σ p_i D_γ(L̂_i, L_i)`.
+7. Lemma 2 (p. 14), corrected (see Faults): L4, then L2, at
+   `γ = −1/λ ∈ (−2, 0)`. Its proof: `1 − p + p e^γ ≥ e^{γq − c}` gives
+   `p ≤ (1 − e^{γq − c})/(1 − e^γ)`; then `e^{γq − c} ≥ 1 + γq − c`
+   (`exp_ineq1_le`) in the numerator and `e^γ ≤ 1 + γ + γ²/2` (L2) in the
+   denominator.
+8. L6 (F1) from steps 4-7. L7 (F2): apply step 4 with `δ/k` for each `λ_j`
+   and take the union of the `k` events.
+
+**Lemmas in build order.**
+
+L0 (definition). `D_γ(q, p) = γq − ln(1 − p + p e^γ)`, with a test.
+
+```coq
+Definition bernoulli_dual (gam q p : R) : R := gam * q - ln (1 - p + p * exp gam).
+
+Example bernoulli_dual_zero (q p : R) : bernoulli_dual 0 q p = 0.
+Proof.
+  unfold bernoulli_dual. rewrite exp_0.
+  assert (e : 1 - p + p * 1 = 1) by cring_paths.
+  rewrite e, ln_1. cring_paths.
+Qed.
+```
+
+L1. `e^{γx} ≤ 1 − x + x e^γ` for `x ∈ [0, 1]`.
+
+```coq
+Lemma exp_chord01 (gam x : R) (h0 : 0 ≤ x) (h1 : x ≤ 1)
+  : exp (gam * x) ≤ 1 - x + x * exp gam.
+```
+
+L2. `e^γ ≤ 1 + γ + γ²/2` for `γ ≤ 0`; by `MeanValue.deriv_compare` twice,
+as the bandit hints do for `2 + y² ≤ e^y + e^{−y}`.
+`ExpDerivative.exp_ineq_quadratic` is weaker (`γ²/(1 − γ)`) and does not
+give Lemma 2's constant.
+
+```coq
+Lemma exp_nonpos_quadratic (gam : R) (hg : gam ≤ 0) : exp gam ≤ 1 + gam + gam * gam / 2.
+```
+
+L3. Joint convexity of `D_γ`: linear in `q`, `−ln` of an affine map in
+`p` (concavity of `ln` from `ln_le_sub1`).
+
+```coq
+Lemma bernoulli_dual_jensen (N : nat) (w : nat -> R) (hw : IsPmf N w) (gam : R)
+  (q p : nat -> R) (hp : forall i, (i < N)%nat -> (0 ≤ p i) * (p i ≤ 1))
+  : bernoulli_dual gam (sum_range (fun i => w i * q i) N) (sum_range (fun i => w i * p i) N)
+    ≤ sum_range (fun i => w i * bernoulli_dual gam (q i) (p i)) N.
+```
+
+L4. Lemma 2, corrected: for `λ > 1/2`, `D_{−1/λ}(q, p) ≤ c` gives
+`p ≤ (q + λc)/(1 − 1/(2λ))`.
+
+```coq
+Lemma bernoulli_dual_invert (lam q p c : R) (hlam : / 2 < lam)
+  (hq : 0 ≤ q) (hp0 : 0 ≤ p) (hp1 : p ≤ 1)
+  (h : bernoulli_dual (- / lam) q p ≤ c)
+  : p ≤ (q + lam * c) / (1 - / (2 * lam)).
+```
+
+L5-L7 in a section with `PACBayesLinear`'s context, with
+`#[local] Existing Instance measurable_R`:
+
+```coq
+  Context `{Univalence} `{ExcludedMiddle} {X Z : Type} `{IsSigmaAlgebra X}
+    `{IsSigmaAlgebra Z} (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}
+    (z : nat -> X -> Z) (mz : forall k, IsMeasurableMap (z k))
+    (hi : IndependentSeq P z) (hl : IdenticalLaws P z)
+    (loss : nat -> Z -> R) (mloss : forall i, IsMeasurableMap (loss i))
+    (hloss : forall i w, (0 ≤ loss i w) * (loss i w ≤ 1)).
+```
+
+L5, (17). `E e^{m D_γ(L̂_S(h_i), L_D(h_i))} ≤ 1`.
+
+```coq
+  Lemma bernoulli_dual_mgf (i m : nat) (gam : R)
+    : expectation P (fun x => exp (INR m * bernoulli_dual gam (emp_risk z loss i m x) (risk P z loss i)))
+      ≤ 1.
+```
+
+L6 (F1, `L_max = 1`).
+
+```coq
+  Theorem pac_bayes_lambda (N m : nat) (hm : (0 < m)%nat)
+    (q : nat -> R) (hq : forall i, (i < N)%nat -> 0 < q i) (sq : sum_range q N = 1)
+    (lam : R) (hlam : / 2 < lam) (delta : R) (hd : 0 < delta)
+    : {B : X -> HProp & prod (is_measurable B) (prod (P B ≤ delta)
+        (forall (x : X) (p : nat -> R), ~ B x -> IsPmf N p
+         -> sum_range (fun i => p i * risk P z loss i) N
+            ≤ (sum_range (fun i => p i * emp_risk z loss i m x) N
+               + lam / INR m * (kl_fin p q N + ln (/ delta))) / (1 - / (2 * lam))))}.
+```
+
+L7 (F2, `L_max = 1`).
+
+```coq
+  Theorem pac_bayes_lambda_union (N m k : nat) (hm : (0 < m)%nat) (hk : (0 < k)%nat)
+    (q : nat -> R) (hq : forall i, (i < N)%nat -> 0 < q i) (sq : sum_range q N = 1)
+    (lams : nat -> R) (hlam : forall j, (j < k)%nat -> / 2 < lams j) (delta : R) (hd : 0 < delta)
+    : {B : X -> HProp & prod (is_measurable B) (prod (P B ≤ delta)
+        (forall (x : X) (p : nat -> R) (j : nat), ~ B x -> IsPmf N p -> (j < k)%nat
+         -> sum_range (fun i => p i * risk P z loss i) N
+            ≤ (sum_range (fun i => p i * emp_risk z loss i m x) N
+               + lams j / INR m * (kl_fin p q N + ln (INR k / delta))) / (1 - / (2 * lams j))))}.
+```
+
+L8 (F1 for losses in `[0, L_max]`), in the same context with `lmax`,
+`hlmax : 0 < lmax` and `hloss` bounded by `lmax`: apply L6 to
+`loss / L_max`. (L7's rescaled form is the same; not stated.)
+
+```coq
+  Corollary pac_bayes_lambda_lmax (N m : nat) (hm : (0 < m)%nat)
+    (q : nat -> R) (hq : forall i, (i < N)%nat -> 0 < q i) (sq : sum_range q N = 1)
+    (lam : R) (hlam : / 2 < lam) (delta : R) (hd : 0 < delta)
+    : {B : X -> HProp & prod (is_measurable B) (prod (P B ≤ delta)
+        (forall (x : X) (p : nat -> R), ~ B x -> IsPmf N p
+         -> sum_range (fun i => p i * risk P z loss i) N
+            ≤ (sum_range (fun i => p i * emp_risk z loss i m x) N
+               + lam * lmax / INR m * (kl_fin p q N + ln (/ delta))) / (1 - / (2 * lam))))}.
+```
+
+**Already in Quince.** `Learning/PACBayesLinear` (`IsPmf`, `risk_gap`,
+`scaled_gap`, `gap_subgaussian`, `pac_bayes_linear`: the event, Markov
+and Donsker-Varadhan pattern to copy), `PACBayesMcAllester`
+(`pac_bayes_mcallester` is Shalev-Shwartz and Ben-David's Theorem 31.1,
+so the name is taken), `Probability/FiniteKL` (`kl_fin`,
+`donsker_varadhan`, `tilt_pos`), `Analysis/HoeffdingBound` (`exp_chord`),
+`Analysis/Exp` (`exp_0`, `exp_ineq1_le`, `exp_tangent`), `Analysis/Ln`
+(`ln_1`, `ln_le_sub1`, `ln_mult`, `ln_le`), `Analysis/MeanValue`
+(`deriv_compare`), `Probability/IndependentSeqNonneg`
+(`expectation_prod_nonneg`), `IndependentBlock`
+(`expectation_prod_from`), `MarkovIntegral` (`markov`), `Symmetrisation`
+(`risk_at`). Missing: L0-L8.
+
+**Obstacles.** Step 3 needs the independence of
+`x ↦ e^{γ loss_i(z_k x)}` over `k`, which `PACBayesLinear` reaches through
+Hoeffding's machinery; reuse its route to `IndependentRVSeq`. The divisor
+`1 − 1/(2λ)` is positive only for `λ > 1/2`; keep `hlam` strict. Name the
+file `Learning/PACBayesLambda` (no clash at `5b0ed38c`). `pitfalls.md`,
+Instance search: missing or wrong instances (`measurable_R`, met here)
+and Universes: measures and σ-algebras apply.
+
+**Split.**
+
+1. (x1) L0-L4: the real-number lemmas; locators (17) p. 13, (21) and
+   Lemma 2 p. 14. One session, about two files.
+2. (x2) L5-L8: the probabilistic part and F1, F2; locators Theorem 2,
+   (2) and (3), p. 5, and (17)-(20), pp. 13-14. Needs (x1).
+
+**Faults in the source.** Checked on the rendered p. 14 and in the text.
+
+1. Lemma 2 (p. 14) assumes `D_{−1/λ}(p, q) ≤ c`, but its proof starts from
+   `qγ − ln(1 − p + p e^γ) ≤ c`, which is `D_γ(q, p)`, and (21) supplies
+   `D_γ(L̂(Q), L(Q))`. The arguments are swapped in the statement. Correct
+   form: `D_{−1/λ}(q, p) ≤ c ⇒ p ≤ (q + λc)/(1 − 1/(2λ))`. Checked by hand
+   at `q = 0.1`, `c = 0.05`, `λ = 1`: the exact bound on `p` is about
+   `0.2204`, below the lemma's `0.3`.
+2. (19) (p. 14) writes `L(h, P)` for `L(h)`.
+3. The remark after (17) (p. 13) chains `≥` and then `≤`, so it shows
+   nothing; nothing later uses it.
+4. Below (3) (p. 5) the text says one can assume `1/2 ≤ λ ≤ 10`; at
+   `λ = 1/2` the factor `1/(1 − 1/(2λ))` is undefined. Use `λ > 1/2`.
+
+**Checked against.** McAllester, arXiv 1307.2118v1, pp. 2, 4 (page text),
+pp. 5, 13–14 (rendered pages). The Quince declarations named were found by
+`git grep` at `5b0ed38c`; the statements typecheck at `f34319d0`, with their
+proofs `Admitted` unless a proof is shown, in a scratch file outside the
+repository.

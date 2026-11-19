@@ -194,6 +194,140 @@ of truncations rather than one, so introduce `eps` first; `cbn` unfolds
 `Rle_of_eq` takes both sides explicitly. The file compiles in a few
 seconds.
 
+## Asymptotic notation (a2)
+
+Continues `docs/hints/18-complexity.md`'s "Asymptotic notation". Ready:
+(a) is present.
+
+**Statements.** Lehman, Leighton and Meyer (2018).
+
+- F1 (Definition 14.7.5, p. 631). For `f, g : ℝ → ℝ` with `g` nonnegative,
+  `f = O(g)` iff `limsup_{x→∞} |f(x)|/g(x) < ∞`. The limit superior is
+  footnote 6, p. 631: `limsup h(x) = lim_{x→∞} lub_{y≥x} h(y)`.
+- F2 (Lemma 14.7.6, p. 631). If `f` has a finite or infinite limit at
+  infinity, its limit and limit superior are the same.
+- F3 (Definition 14.7.9, p. 632). `f = O(g)` iff there are `c ≥ 0` and
+  `x_0` with `|f(x)| ≤ c g(x)` for all `x ≥ x_0`. The book calls it
+  equivalent (p. 632) without proof; Quince's `big_o` is F3.
+
+The book takes F2 for granted (p. 631) and proves neither F2 nor the
+equivalence. Departures: sequences `nat → ℝ`, as Quince's `big_o`;
+`|g|` in place of `g`, as `big_o`; `g` eventually nonzero (see Faults).
+"`limsup u < ∞`" is stated as `limsup_finite u`, eventual boundedness
+above, which needs no limit superior as a number: for a sequence bounded
+below (here `|f|/|g| ≥ 0`) the two agree classically. F2 is stated with a
+relational `IsLimsup`.
+
+**Route.**
+
+1. L1-L2: `limsup_finite`, `IsLimsup` (eventually `≤ l + ε`, frequently
+   `≥ l − ε`); L3: `IsLimsup u l` gives `limsup_finite u`; L4: uniqueness.
+2. L5 (F1 ⇔ F3, given `0 < |g|` eventually): divide or multiply by `|g n|`
+   under `eventually_map2` of the hypothesis and the bound.
+3. L6 (F2, finite): from `Un_cv` both halves of `IsLimsup` follow with the
+   same `N`.
+4. L7 (F2, infinite): `cv_infty u` and an eventual bound `M` meet at
+   `M + 1 < u n ≤ M`.
+5. L8-L9: the uses of Lemmas 14.7.7 and 14.7.8 (p. 632): a finite limit of
+   `|f|/|g|` gives `f = O(g)`; an infinite one gives `¬ f = O(g)`.
+
+**Lemmas in build order.**
+
+L1-L2 (definitions), with a test.
+
+```coq
+Definition limsup_finite (u : nat -> R) : HProp
+  := Build_HProp (merely {M : R & eventually (fun n => Build_HProp (u n ≤ M))}).
+
+Definition IsLimsup (u : nat -> R) (l : R) : Type
+  := forall eps : R, 0 < eps ->
+       prod (eventually (fun n => Build_HProp (u n ≤ l + eps)))
+            (forall N : nat, merely {n : nat & prod (N <= n)%nat (l - eps ≤ u n)}).
+
+Example limsup_finite_const (c : R) : limsup_finite (fun _ => c)
+  := tr (c; tr (0%nat; fun n _ => Rle_refl c)).
+```
+
+L3. A limit superior is finite.
+
+```coq
+Lemma limsup_finite_of (u : nat -> R) (l : R) : IsLimsup u l -> limsup_finite u.
+```
+
+L4. The limit superior is unique.
+
+```coq
+Lemma limsup_unique (u : nat -> R) (l l' : R) : IsLimsup u l -> IsLimsup u l' -> l = l'.
+```
+
+L5 (F1 ⇔ F3).
+
+```coq
+Theorem big_o_iff_limsup (f g : nat -> R)
+  (hg : eventually (fun n => Build_HProp (0 < Rabs (g n))))
+  : big_o f g <-> limsup_finite (fun n => Rabs (f n) / Rabs (g n)).
+```
+
+L6 (F2, finite limit).
+
+```coq
+Theorem cv_limsup (u : nat -> R) (l : R) : Un_cv u l -> IsLimsup u l.
+```
+
+L7 (F2, infinite limit).
+
+```coq
+Theorem cv_infty_limsup (u : nat -> R) : cv_infty u -> ~ limsup_finite u.
+```
+
+L8, L9.
+
+```coq
+Corollary big_o_of_cv (f g : nat -> R) (l : R)
+  (hg : eventually (fun n => Build_HProp (0 < Rabs (g n))))
+  (h : Un_cv (fun n => Rabs (f n) / Rabs (g n)) l)
+  : big_o f g.
+
+Corollary not_big_o_of_cv_infty (f g : nat -> R)
+  (hg : eventually (fun n => Build_HProp (0 < Rabs (g n))))
+  (h : cv_infty (fun n => Rabs (f n) / Rabs (g n)))
+  : ~ big_o f g.
+```
+
+**Already in Quince.** `Complexity/Asymptotic` (`big_o`, which is
+`merely {c & eventually (|f n| ≤ c |g n|)}`, `eventually_map`),
+`AsymptoticSmall` (`little_o_big_o`, `little_o_not_big_o`,
+`little_o_iff_cv`, which asks `0 < |g n|` for every `n`),
+`Topology/FilterConstructions` (`eventually`), `Analysis/Sequences`
+(`Un_cv`), `Analysis/ProductDivergent` (`cv_infty`), `Reals/Completeness`
+(`completeness`). Quince has no limit superior of a real sequence:
+Bolzano-Weierstrass (b) in section 5 (absent, with a hint) proposes
+`limsup u hb` for bounded sequences. L1-L9 do not need it; if it lands
+first, add `IsLimsup u (limsup u hb)` as a bridge rather than a second
+definition.
+
+**Obstacles.** No excluded middle: every step is an eventual bound.
+Under `nat_scope`, `*` in `{x : A & P * Q}` is the product of numbers
+(`pitfalls.md`, Notations); write `prod` as above.
+
+**Split.** One session: (x1), L1-L9; locators Definition 14.7.5 and
+Lemma 14.7.6, p. 631, Definition 14.7.9, p. 632.
+
+**Faults in the source.** Checked on the rendered pp. 631-632.
+
+1. Definition 14.7.5 (p. 631) allows `g` to vanish, but `|f(x)|/g(x)` is
+   then undefined, and Definition 14.7.9 (p. 632) is not equivalent to it:
+   `f = g = 0` satisfies 14.7.9 and leaves 14.7.5's quotient undefined.
+   Corrected: `g` positive from some point on.
+2. The proof of Lemma 14.7.8 (p. 632) computes `1/0 = ∞`; it needs `f`
+   positive from some point on for `g/f` to be defined.
+
+**Checked against.** Lehman, Leighton and Meyer, *Mathematics for Computer
+Science* (2018), pp. 631–632 (rendered pages). The Quince declarations named
+were found by `git grep` at `5b0ed38c`; the statements typecheck at
+`f34319d0`, with their proofs `Admitted` unless a proof is shown, in a
+scratch file outside the repository.
+
 ## Recurrences
 
 **Statements.**
@@ -583,6 +717,145 @@ past it every argument lies in `(1, x - 1)`; up to it
 section 18 in map order is Cost semantics and amortisation; its
 statements are under the next heading.
 
+## Recurrences (b2)
+
+Continues "Recurrences". Ready: (b) is present.
+
+**Statements.** Lehman, Leighton and Meyer (2018), 22.3.2, p. 1006.
+
+- F1. If `r` is a repeated root of the characteristic equation with
+  multiplicity `k`, then `rⁿ, n rⁿ, …, n^{k−1} rⁿ` are all solutions to the
+  recurrence `f(n) = a_1 f(n − 1) + ⋯ + a_d f(n − d)`.
+
+The book gives no proof. Departures: Quince's form
+`f(n + d) = Σ_{i<d} c_i f(n + i)` over a commutative ring, so `c_i` is the
+book's `a_{d−i}`; "multiplicity `k`" is stated as divisibility,
+`charpoly = G · (x − r)^k`.
+
+**Route.**
+
+1. A polynomial acts on sequences by shifts: `(F · f)(n) = Σ_i F_i f(n + i)`.
+   Define it on coefficient lists (`lapply`), show it respects `peq`, and
+   pass to `poly` with `Quotient_rec` (L1-L2).
+2. It is additive, `const a` multiplies, `var` shifts (L3-L5), and it is
+   multiplicative, `(F G) · f = F · (G · f)` (L6), by induction on `F`'s
+   list with `a :: F = const a + var · F`.
+3. `(x − r) · f = f(n + 1) − r f(n)` (L7) and linearity in `f` (L8).
+4. L9: `f` solves the recurrence iff `charpoly · f = 0`, from
+   `linrec_charpoly = x^d − Σ c_i x^i`.
+5. L10: `(x − r) · (nʲ rⁿ) = Σ_{l<j} C(j, l) r n^l rⁿ`, by
+   `binomial_theorem` at `a = n`, `b = 1`.
+6. L11: `(G (x − r)^k) · (nʲ rⁿ) = 0` for `j < k`, by induction on `k`
+   with L6, L8 and L10. L12 from L9 and L11.
+
+**Lemmas in build order.** In a section with
+`` `{Funext} {A : Type} `{IsCommutativeRing A} `` and
+`Local Instance shift_issemiring : IsSemiRing A := issemiring_isring.`
+
+L1-L2. The action on lists and on polynomials, with a test.
+
+```coq
+  Fixpoint lapply (p : list A) (f : nat -> A) (n : nat) : A
+    := match p with
+       | nil => 0
+       | a :: p => a * f n + lapply p f (S n)
+       end.
+
+  Lemma lapply_peq (f : nat -> A) (n : nat) (p q : list A) (h : peq p q)
+    : lapply p f n = lapply q f n.
+
+  Definition papply (F : poly (R := A)) (f : nat -> A) (n : nat) : A
+    := Quotient_rec peq A (fun p => lapply p f n) (lapply_peq f n) F.
+
+  Example papply_class (p : list A) (f : nat -> A) (n : nat)
+    : papply (pclass p) f n = lapply p f n := idpath.
+```
+
+L3-L8.
+
+```coq
+  Lemma papply_plus (F G : poly (R := A)) (f : nat -> A) (n : nat)
+    : papply (F + G) f n = papply F f n + papply G f n.
+  Lemma papply_mult (F G : poly (R := A)) (f : nat -> A) (n : nat)
+    : papply (F * G) f n = papply F (papply G f) n.
+  Lemma papply_const (a : A) (f : nat -> A) (n : nat) : papply (const a) f n = a * f n.
+  Lemma papply_var (f : nat -> A) (n : nat) : papply var f n = f (S n).
+  Lemma papply_linear_factor (r : A) (f : nat -> A) (n : nat)
+    : papply (linear_factor r) f n = f (S n) - r * f n.
+  Lemma papply_combination (F : poly (R := A)) (s t : A) (f g : nat -> A) (n : nat)
+    : papply F (fun k => s * f k + t * g k) n = s * papply F f n + t * papply F g n.
+```
+
+L9. Solutions are the kernel of the characteristic polynomial.
+
+```coq
+  Theorem linrec_papply_iff (d : nat) (c : nat -> A) (f : nat -> A)
+    : IsLinRecSolution d c f <-> forall n, papply (linrec_charpoly d c) f n = 0.
+```
+
+L10. `(n + 1)ʲ r^{n+1} − r nʲ rⁿ = Σ_{l<j} C(j, l) r n^l rⁿ`.
+
+```coq
+  Lemma linear_factor_pow_mono (r : A) (j n : nat)
+    : papply (linear_factor r) (fun k => npow (of_nat k) j * npow r k) n
+      = sum_range (fun l => of_nat (nat_choose j l) * r * (npow (of_nat n) l * npow r n)) j.
+```
+
+L11, L12 (F1).
+
+```coq
+  Theorem papply_pow_mono_zero (r : A) (k : nat) (G : poly (R := A)) (j : nat) (hj : (j < k)%nat)
+    : forall n, papply (G * npow (linear_factor r) k) (fun m => npow (of_nat m) j * npow r m) n = 0.
+
+  Theorem linrec_root_multiplicity (d : nat) (c : nat -> A) (r : A) (k : nat)
+    (G : poly (R := A)) (hG : linrec_charpoly d c = G * npow (linear_factor r) k)
+    (j : nat) (hj : (j < k)%nat)
+    : IsLinRecSolution d c (fun n => npow (of_nat n) j * npow r n).
+```
+
+Tests over `Int`: `f(n + 2) = −4 f(n) + 4 f(n + 1)`, characteristic
+polynomial `(x − 2)²`, and `n 2ⁿ` checked at `n = 1`:
+
+```coq
+Definition dr_coeff (i : nat) : Int := match i with O => - 4 | _ => 4 end.
+
+Example dr_charpoly_root : eval (linrec_charpoly 2 dr_coeff) 2 = 0 := idpath.
+
+Example dr_double_root_at_one
+  : (of_nat 3 * npow (2 : Int) 3)
+    = sum_range (fun i => dr_coeff i * (of_nat (1 + i) * npow 2 (1 + i)%nat)) 2
+  := idpath.
+```
+
+**Already in Quince.** `Complexity/LinearRecurrence` (`IsLinRecSolution`,
+`linrec_charpoly`, `eval_linrec_charpoly`, `linrec_combination`,
+`linrec_pow_iff`, `linrec_sum_roots`), `Algebra/PolyRoots`
+(`linear_factor`, `factor_theorem`), `Polynomial` (`poly`, `pclass`,
+`var`, `const`), `PolyCongruence` (`peq`), `PolyEval` (`eval`),
+`Combinatorics/Binomial` (`binomial_theorem`, `binom_term`),
+`BinomialCoefficient` (`nat_choose`), `Hierarchy/OrderedRing`
+(`of_nat`). Missing: the shift action L1-L8.
+
+**Obstacles.** `linear_factor` needs `Funext`; keep it in the section.
+`binomial_theorem` is stated over a semiring; `LinearRecurrence` uses the
+local instance `issemiring_isring`, as above. `Quotient_rec` needs the
+`peq` respect proof (L1); `srapply Quotient_ind_hprop` on a polynomial
+leaves an `IsHProp` side goal (`pitfalls.md`, Instance search: missing or
+wrong instances). See the preamble on `Check` and memory.
+
+**Split.**
+
+1. (x1) L1-L9: the shift action; about two files.
+2. (x2) L10-L12: F1; locator 22.3.2, p. 1006.
+
+**Faults in the source.** None found; the statement is given without proof.
+
+**Checked against.** Lehman, Leighton and Meyer, *Mathematics for Computer
+Science* (2018), p. 1006 (rendered pages). The Quince declarations named
+were found by `git grep` at `5b0ed38c`; the statements typecheck at
+`f34319d0`, with their proofs `Admitted` unless a proof is shown, in a
+scratch file outside the repository.
+
 ## Cost semantics and amortisation
 
 **Statements.**
@@ -923,6 +1196,152 @@ example on `Fin 2` cases each `s i` by a two-way lemma and rewrites
 0.1G, pp. 235–237 (text, and the rendered p. 237); Knuth, volume 3, and
 CLRS section 8.1 not read. The statements typechecked at `05b6a89`.
 
+## Lower bounds by counting (b2)
+
+Continues "Lower bounds by counting". Ready: (b) is present.
+
+**Statements.** Morin, *Open Data Structures* (Java), edition 0.1G;
+`log` is base 2 (1.3.1, p. 10).
+
+- F1 (Theorem 11.6, p. 238). For any integer `n ≥ 1` and any comparison
+  sorting algorithm, deterministic or randomized, the expected number of
+  comparisons on a random permutation of `{1, …, n}` is at least
+  `log(n!)` (the theorem adds `= n log n − O(n)`, which is row (c)).
+- F2 (Exercise 11.13, p. 245). A random leaf of a binary tree with `k`
+  leaves has expected height at least `log k` (p. 238 says "depth").
+- Exercise 11.12 (p. 245) is (a)'s `dtree_count`, as the row says.
+
+The proof of F1 (pp. 237-238) assumes cleaned-up trees with exactly `n!`
+leaves and reduces a randomized algorithm to deterministic ones by fixing
+its random reals. Departures: F1 is stated for the inputs, so no cleaning
+is needed; a randomized algorithm is a finite mixture of sorting trees,
+since `Complexity/` may not import `Probability/`.
+
+**Route.**
+
+1. L1-L2: leaf depths of a tree, and Kraft's equality
+   `Σ_leaves 2^{−depth} = 1` by induction (`fold_list_app`).
+2. L3: equal-weight Jensen for `ln`, from `ln_le_sub1` at `y_x / ȳ`.
+3. L4 (F2): L3 at `y = 2^{−depth}` over `Fin k`, `k` the number of
+   leaves (move the list sums to `fsum` over `Fin k`), with L2.
+4. L5: `Σ_x 2^{−depth(x)} ≤ 1` for an injective evaluation on a finite
+   `X`; induction on the tree, splitting `X` by the first answer
+   (`fsum_equiv`, `fsum_sum`); at a leaf, injectivity leaves at most one
+   input.
+5. L6: L3 and L5. L7 (F1, one tree): `X = (Fin n ≃ Fin n)`,
+   `fcard = n!` (`fcard_aut`), injectivity from `sorting_tree_inj`.
+6. L8 (F1, randomized): average L7 over the weights.
+
+**Lemmas in build order.**
+
+L1. Leaf depths, left to right, with a test.
+
+```coq
+Fixpoint dleaf_depths {Q L : Type} (t : DTree Q L) : list nat
+  := match t with
+     | dleaf _ => cons O nil
+     | dnode _ t1 t2 => app (list_map S (dleaf_depths t1)) (list_map S (dleaf_depths t2))
+     end.
+
+Example dleaf_depths_three
+  : dleaf_depths (dnode tt (dleaf 0%nat) (dnode tt (dleaf 1%nat) (dleaf 2%nat)))
+    = cons 1%nat (cons 2%nat (cons 2%nat nil))
+  := idpath.
+
+Example dleaf_kraft_three
+  : list_map (fun d => pow (/ 2) d) (dleaf_depths (dnode tt (dleaf 0%nat) (dnode tt (dleaf 1%nat) (dleaf 2%nat))))
+    = cons (pow (/ 2) 1) (cons (pow (/ 2) 2) (cons (pow (/ 2) 2) nil))
+  := idpath.
+```
+
+L2. `Σ_leaves 2^{−depth} = 1`.
+
+```coq
+Lemma dleaf_kraft {Q L : Type} (t : DTree Q L)
+  : list_sum (A := R) (list_map (fun d => pow (/ 2) d) (dleaf_depths t)) = 1.
+```
+
+L3. `(1/|X|) Σ ln y ≤ ln((1/|X|) Σ y)`.
+
+```coq
+Lemma ln_mean_le `{Funext} {X : Type} `{Finite X} (y : X -> R) (hy : forall x, 0 < y x)
+  (hX : (0 < fcard X)%nat)
+  : fsum (fun x => ln (y x)) / INR (fcard X) ≤ ln (fsum y / INR (fcard X)).
+```
+
+L4 (F2). The mean leaf depth is at least `log₂ k`.
+
+```coq
+Theorem dleaf_mean_depth {Q L : Type} (t : DTree Q L)
+  : ln (INR (length (dleaf_depths t)))
+    ≤ ln 2 * (list_sum (A := R) (list_map INR (dleaf_depths t)) / INR (length (dleaf_depths t))).
+```
+
+L5. Kraft's inequality on inputs.
+
+```coq
+Lemma dtree_kraft `{Funext} {Q L X : Type} `{Finite X} (ans : Q -> X -> Bool) (t : DTree Q L)
+  (inj : forall x y : X, deval ans t x = deval ans t y -> x = y)
+  : fsum (fun x => pow (/ 2) (ddepth ans t x)) ≤ 1.
+```
+
+L6. The mean depth over inputs is at least `log₂ |X|`.
+
+```coq
+Theorem dtree_mean_depth `{Funext} {Q L X : Type} `{Finite X} (ans : Q -> X -> Bool) (t : DTree Q L)
+  (inj : forall x y : X, deval ans t x = deval ans t y -> x = y) (hX : (0 < fcard X)%nat)
+  : ln (INR (fcard X)) ≤ ln 2 * (fsum (fun x => INR (ddepth ans t x)) / INR (fcard X)).
+```
+
+L7 (F1, one tree).
+
+```coq
+Theorem sorting_mean_bound `{Funext} (n : nat) (t : DTree (Fin n * Fin n) (Fin n -> Fin n))
+  (ht : IsSortingTree n t)
+  : ln (Rfact n) ≤ ln 2 * (fsum (fun s : Fin n <~> Fin n => INR (ddepth (cmp n) t s)) / Rfact n).
+```
+
+L8 (F1, a finite mixture of trees).
+
+```coq
+Corollary sorting_mean_bound_mixture `{Funext} (n : nat) {B : Type} `{Finite B}
+  (w : B -> R) (hw : forall b, 0 ≤ w b) (sw : fsum w = 1)
+  (t : B -> DTree (Fin n * Fin n) (Fin n -> Fin n)) (ht : forall b, IsSortingTree n (t b))
+  : ln (Rfact n)
+    ≤ ln 2 * fsum (fun b => w b * (fsum (fun s : Fin n <~> Fin n => INR (ddepth (cmp n) (t b) s)) / Rfact n)).
+```
+
+**Already in Quince.** `Complexity/DecisionTree` (`DTree`, `deval`,
+`ddepth`, `dtree_count`, `dtree_worst`), `SortingBound` (`cmp`,
+`IsSortingTree`, `sorting_tree_inj`, `sorting_lower_bound`,
+`sorting_worst_case`), `LogFactorial` (`ln_fact_theta`),
+`Combinatorics/FiniteSum` (`fsum`), `FiniteSumRing` (`fsum_const`,
+`fsum_le`), `FiniteSumTypes` (`fsum_equiv`, `fsum_sum`), `FiniteClosure`
+(`fcard_aut`), `ListSum` (`list_sum`, `fold_list_app`), `Hierarchy/List`
+(`list_map`, `app`, `length`), `Analysis/TaylorPoly` (`Rfact`),
+`Analysis/Ln` (`ln_le_sub1`, `ln_mult`, `ln_pow`, `ln_le`). Missing:
+L1-L8.
+
+**Obstacles.** `IsSortingTree` and `cmp` take `n` explicitly outside their
+section. L5's induction needs `X` split by a Boolean, finite on each
+side; decidable equality on `Bool` suffices, no excluded middle.
+
+**Split.**
+
+1. (x1) L1-L4 (F2 is L4); locator Exercise 11.13, p. 245.
+2. (x2) L5-L8 (F1); locator Theorem 11.6, p. 238. Needs (x1).
+
+**Faults in the source.** Checked on the rendered pp. 238 and 245.
+Exercise 11.13 (p. 245) asks for the expected "height" of a leaf; the
+discussion that cites it (p. 238) says "depth", which is meant. The
+remark on cleaned-up trees (pp. 237-238) is an assumption, not a fault.
+
+**Checked against.** Morin, *Open Data Structures* (Java), edition 0.1G, p.
+10 (page text), pp. 237–238, 245 (rendered pages). The Quince declarations
+named were found by `git grep` at `5b0ed38c`; the statements typecheck at
+`f34319d0`, with their proofs `Admitted` unless a proof is shown, in a
+scratch file outside the repository.
+
 ## A reasonable machine model and complexity classes
 
 **Statements.**
@@ -1154,3 +1573,206 @@ pp. 2–3 and 6 (LaTeX source and text, and the rendered p. 2); Gäher
 and Kunze (ITP 2021), pp. 5–6 and 14 (text, and the rendered p. 5);
 Balbach, AFP `Cook_Levin`, sections 2.1.4, 3.1 and 8.4 (text). The
 statements typechecked at `05b6a89`.
+
+## A reasonable machine model (a2)
+
+Continues "A reasonable machine model and complexity classes". Ready: (a)
+is present.
+
+**Statements.** Forster, Kunze and Roth, arXiv 1902.07515v1, p. 3.
+
+- F1. `n̄ = λfx. f(f(⋯(f x)⋯))` (`n` times), `true = λxy.x`,
+  `s_E = λx. true true (x 2̄ (λx.x))`.
+- F2. `s_E n̄ ≻⁴ (λy.true) (2̄(2̄ ⋯ (2̄ (λx.x))))` (`n` copies), then `O(n)`
+  steps to `(λy.true) t_n`, then one step to `true`, with
+  `‖t_n‖ ∈ Ω(2ⁿ)`.
+- F3. `‖s_E n̄‖_T ∈ Θ(n)` and `‖s_E n̄‖_S ≥ ‖(λy.true) t_n‖ ∈ Ω(2ⁿ)`.
+
+Sharper than the source, with Quince's measures: the time is exactly
+`n + 5`; `t_n` is `v_n`, where `v_0 = λx.x` and `v_{k+1} = λx. v_k (v_k x)`,
+and `‖v_n‖ = 6 · 2ⁿ − 4`.
+
+**Route.** Quince's `lstep` runs the function first and contracts only
+when the argument is an abstraction.
+
+1. L1-L3: `church`, `size_explode`, `church_tower`, `double_value`, with
+   tests through `lam_tree`.
+2. L4: `lam_tree (wk0 t) = lam_tree t`, by induction on `t`.
+3. L5: `‖v_n‖ + 4 = 6 · 2ⁿ` from `‖v_{k+1}‖ = 2 ‖v_k‖ + 4` and L4.
+4. L6: `2̄ v_k ≻ v_{k+1}`, one `lstep_beta`; the contractum is
+   `λx. v_k↑ (v_k↑ x)`, equal to `double_value (S k)` up to the renaming
+   facts `subst_wk0_any` and `subst_wk0`.
+5. L7: the four steps: `lstep_beta`; `lstep_appl` (`true true`);
+   `lstep_appr`, `lstep_appl` (`n̄ 2̄`); `lstep_appr` (the abstraction
+   applied to `λx.x`).
+6. L8: `church_tower n` reaches `v_n` in `n` steps, by `lstep_appr` under
+   `2̄` and L6.
+7. L9 (time), L10 (space): concatenate with `gpaths_of_length_concat`,
+   then one final `lstep_beta`; for space, `(λy.true) v_n` lies on the
+   path, so `path_space ≥ ‖v_n‖`; the path is unique (`space_bs_unique`).
+
+**Lemmas in build order.**
+
+L1-L3 (definitions), with tests.
+
+```coq
+Fixpoint church_body (n : nat) : Ter 2
+  := match n with
+     | O => tvar var0
+     | S k => lam_app (tvar var1) (church_body k)
+     end.
+
+Definition church (n : nat) : Ter 0 := lam_abs (lam_abs (church_body n)).
+
+Example lam_tree_church_two
+  : lam_tree (church 2) = lt_abs (lt_abs (lt_app (lt_var 1) (lt_app (lt_var 1) (lt_var 0))))
+  := idpath.
+
+Definition size_explode : Ter 0
+  := lam_abs (lam_app (lam_app (wk0 (enc_bool true)) (wk0 (enc_bool true)))
+                      (lam_app (lam_app (tvar var0) (wk0 (church 2))) (wk0 lam_id))).
+
+Example lam_tree_size_explode
+  : lam_tree size_explode
+    = lt_abs (lt_app (lt_app (lt_abs (lt_abs (lt_var 1))) (lt_abs (lt_abs (lt_var 1))))
+                     (lt_app (lt_app (lt_var 0) (lam_tree (church 2))) (lt_abs (lt_var 0))))
+  := idpath.
+
+Fixpoint church_tower (n : nat) : Ter 0
+  := match n with
+     | O => lam_id
+     | S k => lam_app (church 2) (church_tower k)
+     end.
+
+Fixpoint double_value (n : nat) : Ter 0
+  := match n with
+     | O => lam_id
+     | S k => lam_abs (lam_app (wk0 (double_value k)) (lam_app (wk0 (double_value k)) (tvar var0)))
+     end.
+
+Example tsize_double_value_two : tsize (double_value 2) = 20 := idpath.
+Example tsize_double_value_three : tsize (double_value 3) = 44 := idpath.
+```
+
+L4. Weakening keeps the de Bruijn tree.
+
+```coq
+Lemma lam_tree_wk0 {n : nat} (t : Ter 0) : lam_tree (wk0 (n := n) t) = lam_tree t.
+
+Example lam_tree_wk0_church_two : lam_tree (wk0 (n := 3) (church 2)) = lam_tree (church 2) := idpath.
+```
+
+L5. `‖v_n‖ = 6 · 2ⁿ − 4`.
+
+```coq
+Lemma tsize_double_value (n : nat) : tsize (double_value n) + 4 = 6 * nat_pow 2 n.
+```
+
+L6. `2̄ v_k ≻ v_{k+1}`.
+
+```coq
+Lemma lstep_church_two (k : nat)
+  : lstep (lam_app (church 2) (double_value k)) (double_value (S k)).
+```
+
+L7. The first four steps.
+
+```coq
+Lemma size_explode_prefix (n : nat)
+  : gpaths_of_length lstep (lam_app size_explode (church n))
+      (lam_app (lam_abs (wk0 (enc_bool true))) (church_tower n)) 4.
+```
+
+L8. The tower takes `n` steps.
+
+```coq
+Lemma church_tower_steps (n : nat) : gpaths_of_length lstep (church_tower n) (double_value n) n.
+```
+
+L9, L10 (F3).
+
+```coq
+Theorem size_explode_time (n : nat)
+  : time_bs (lam_app size_explode (church n)) (enc_bool true) (n + 5).
+
+Theorem size_explode_space (n m : nat)
+  (h : space_bs (lam_app size_explode (church n)) m (enc_bool true))
+  : tsize (double_value n) <= m.
+```
+
+**Already in Quince.** `Complexity/WeakCbv` (`lstep`, its constructors
+`lstep_beta`, `lstep_appl`, `lstep_appr`, `lam_id`, `IsAbs`),
+`WeakCbvMeasures` (`time_bs`, `time_bs_unique`, `ltsize`, `tsize`,
+`path_space`, `space_bs`, `space_bs_unique`), `ScottEncoding`
+(`enc_bool`, `wk0`, `subst_wk0`), `NPHardness` (`subst_wk0_any`),
+`TypeTheory/Binding` (`lam_app`, `lam_abs`, `var0`, `var1`, `lam_tree`,
+`rename`), `Substitution` (`inst`, `lift_sub`), `Combinatorics/GraphPaths`
+(`gpaths_of_length`, `gpaths_of_length_concat`). Missing: L1-L10.
+
+**Obstacles.** L6 and L7 state their targets with `wk0`; `inst` produces
+renamings that equal `wk0` only up to a path. Either prove the paths
+(`subst_wk0_any` and a rename-composition lemma, under `Funext`) and
+transport, or state the targets as the `inst` terms. No classical step.
+
+**Split.**
+
+1. (x1) L1-L5: terms and sizes.
+2. (x2) L6-L10: the reduction, time and space; locator p. 3. Needs (x1).
+
+**Faults in the source.** Checked on the rendered p. 3 and by the
+reduction above. The text says that the application `n̄ 2̄` reduces to a
+normal form `t_n` of size `Ω(2ⁿ)`. In the weak calculus `n̄ 2̄` reduces in one
+step to the abstraction `λx. 2̄(2̄ ⋯ (2̄ x))`, of size `O(n)`, which is
+already normal. The exponential term is the value of the tower
+`2̄(2̄ ⋯ (2̄ (λx.x)))`, as the displayed reduction on the same page has it.
+Read `t_n` as that value (`v_n` here).
+
+**Checked against.** Forster, Kunze and Roth, arXiv 1902.07515v1, p. 3
+(rendered pages). The Quince declarations named were found by `git grep` at
+`5b0ed38c`; the statements typecheck at `f34319d0`, with their proofs
+`Admitted` unless a proof is shown, in a scratch file outside the
+repository.
+
+## A reasonable machine model (b3)
+
+Continues "A reasonable machine model and complexity classes". Blocked on
+(b2), which is absent, and on a Turing machine model, which Quince does
+not have: `theories/` has no Turing machine definition at `5b0ed38c`
+(`git grep -i turing` finds only mentions in comments); the nearest
+machine model is the Minsky machines of `Logic/` (section 19). Far
+target: statements, prerequisites and a split.
+
+**Statements.** Forster, Kunze and Roth, arXiv 1902.07515v1, Theorem 2,
+p. 3. Let `Σ` be a finite alphabet with `{true, false} ⊆ Σ`,
+`f : Σ* → {true, false}`, and `T, S ∈ Ω(n)`.
+
+- F1 (Theorem 2, 1). If `f` is L-computable in time `T` and space `S`,
+  then a Turing machine computes `f` in time `O(poly(T(n)))` and space
+  `O(S(n))`.
+- F2 (Theorem 2, 2). If a Turing machine computes `f` in time `T` and
+  space `S`, then `f` is L-computable in time `O(poly(T(n)))` and space
+  `O(S(n))`.
+
+L-computability in time and space is defined on the same page; it is row
+(b2). Not typechecked: neither (b2)'s notion nor a Turing machine exists.
+The proofs are in the paper's later sections, not read here.
+
+**Already in Quince.** `Complexity/LComputable` (`IsLComputableIn`,
+`lcomputable_compose`), `ScottEncoding` (`enc_list`), `WeakCbvMeasures`
+(`time_bs`, `space_bs`). Missing: (b2), a Turing machine model with time
+and space, the simulation in both directions.
+
+**Split.**
+
+1. (x1) Row (b2) first.
+2. (x2) A Turing machine model with time and space (a new row would be
+   needed; not proposed here).
+3. (x3) F2: L simulates Turing machines.
+4. (x4) F1: Turing machines simulate L within `O(S)` space; the paper's
+   main technical part, far target.
+
+**Checked against.** Forster, Kunze and Roth, arXiv 1902.07515v1, p. 3
+(rendered pages). The Quince declarations named were found by `git grep` at
+`5b0ed38c`; the statements typecheck at `f34319d0`, with their proofs
+`Admitted` unless a proof is shown, in a scratch file outside the
+repository.
