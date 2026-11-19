@@ -151,15 +151,4 @@ deleted.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-**S26-15.** `Fourier/GaussL1` (line 49, `ismeasure_prod_lebesgue`) and
-`Fourier/GaussPlane` (line 38, `ismeasure_prod_lebesgue2`) each declare a local
-instance `IsMeasure (prod_measure lebesgue lebesgue)` by
-`ismeasure_prod_measure_sf lebesgue lebesgue exhaustion_lebesgue`, the instance
-`Measure/ShearedPlane` declares at line 60; both files import `ShearedPlane`, and
-`Measure/ShearedPlaneLimit` (line 42) reuses it by `#[local] Existing Instance
-ShearedPlane.ismeasure_prod_lebesgue`. Found by the review of section 26 on
-2026-11-19.
-
-What fixing it gains: the instance stated once. What builds on it: nothing outside
-the three files. Fix: one small batch: replace both copies by the `Existing
-Instance` line, as `ShearedPlaneLimit` has, and fix any use of the copies' names.
+None open.

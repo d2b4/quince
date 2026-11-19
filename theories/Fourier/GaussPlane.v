@@ -28,17 +28,13 @@ Local Open Scope hierarchy_scope.
 #[local] Existing Instance issigmaalgebra_R.
 #[local] Existing Instance measurable_prod.
 #[local] Existing Instance issigmaalgebra_prod.
+#[local] Existing Instance ShearedPlane.ismeasure_prod_lebesgue.
 
 Section GaussPlane.
 
   Local Notation en n := (/ INR (S n)).
 
   (** * 1. On the plane *)
-
-  Local Instance ismeasure_prod_lebesgue2 `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{HasTrChoice 0 nat} : IsMeasure
-    (prod_measure lebesgue lebesgue)
-    := ismeasure_prod_measure_sf lebesgue lebesgue exhaustion_lebesgue.
 
   Local Lemma measurable_plane_pair `{lem : ExcludedMiddle} `{ua : Univalence}
       `{HasTrChoice 0 nat} (h g : R -> R)
