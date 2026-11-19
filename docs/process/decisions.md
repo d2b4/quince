@@ -420,3 +420,45 @@ the owner in `docs/process/backlog.md`.
 
 Recorded on 2026-11-19, in the batch of step (33) of the gap "The
 Dedekind cuts as the reals".
+
+
+## 2026-11-19 (later): narrow the dissolving of sections to the classical block
+
+Relayed by another session on 2026-11-19. Narrowing the dissolving of sections in steps (33) and (34) of the foundation gap "The Dedekind cuts as the reals". The decisions of 2026-11-18 (late), item 4, and of 2026-11-19, item 2, asked for one thing: each theorem binds `` `{ExcludedMiddle} `` and `` `{Univalence} `` itself. They did not ask to move other section variables. Moving every inner section's `Context` onto each declaration, so that `About` stays unchanged, was not asked for and is to be undone.
+
+1. **The rule from now on:**
+   - **Remove only the classical block:** the `Section Classical` block, its `Context` over `lem` and `ua`, and its introductory comment.
+   - **Bind per declaration:** each declaration that the section gave `lem` or `ua` binds them itself, as now, read from `About` in the build before the change.
+   - **Inner sections stay:** inner sections and their `Context`s stay where they are.
+   - **The exception:** a `Context` moves onto its declarations only when it names a definition that takes `ExcludedMiddle` or `Univalence` (`Rinv`, completeness, the structure, `IsMeasurableMap` and the like). Then only the classical binders and that `Context` move, not the whole section.
+   - **`About` may change in argument order.** `lem` and `ua` may come after the section variables, since they are implicit. The build is the check; fix explicit `@name` uses that break.
+   - **The guard:** the check of step (19) still guards every binder.
+2. **Revert the moves of steps (33) and (34)** (`1866a540`, `30e26dd6`) in their files:
+   - restore each inner section's `Context` that they moved onto declarations, removing those variables from the declarations;
+   - restore the call sites inside sections that they made explicit;
+   - keep the `Section Classical` block removed, and keep `lem` and `ua` bound per declaration;
+   - where a later commit touched a file, keep its change.
+
+   Count with a command, before and after:
+   - files;
+   - declarations that bind section variables;
+   - call sites made explicit.
+
+   Batch it as you judge, and say in each commit message how many files are reverted and how many remain.
+3. **Unchanged:**
+   - the pause of the constructive route;
+   - the unwind of `PropExt`;
+   - the no-upkeep rule;
+   - the StatsBook and Gamma decisions;
+   - the order of work.
+
+Instructions given with it: if anything conflicts with the repository or
+with a decision that still stands, the commit message says so; a batch
+of steps like (33) or (34) in progress is stopped, what agrees with item
+1 kept and the rest reverted.
+
+Recorded on 2026-11-19, in the batch of step (35) of the gap "The
+Dedekind cuts as the reals". The batch of step (35) then in progress
+(the method of steps (33) and (34) on 199 more files) was stopped
+before it landed and reverted whole, since every file of it moved inner
+`Context`s.

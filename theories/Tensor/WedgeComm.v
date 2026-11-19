@@ -34,10 +34,12 @@ Local Open Scope hierarchy_scope.
 
 Section Exchange.
 
+  Context `{Funext} {V : Type}.
+
   (** Reading [v] through the block exchange exchanges the factors: the
       sums agree term by term after reindexing by conjugation. *)
   Lemma wedge_alt_swap `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {V : Type} {k l : nat} (a : (Fin k -> V) -> R) (b : (Fin l -> V) -> R)
+      {k l : nat} (a : (Fin k -> V) -> R) (b : (Fin l -> V) -> R)
     (v : Fin (l + k)%nat -> V)
     : wedge_alt b a (fun i => v (fin_add_swap k l i)) = wedge_alt a b v.
   Proof.
@@ -63,11 +65,13 @@ End Exchange.
 
 Section Commutativity.
 
+  Context `{Funext} {V : Type}.
+
   (** Graded commutativity, Sjamaar's Proposition 2.1: the family [v] of
       [l + k] vectors, read in [Fin (k + l)] by the order-preserving
       comparison, gives [b ∧ a = (-1)^(k l) a ∧ b]. *)
   Theorem wedge_alt_comm `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {V : Type} {k l : nat} (a : (Fin k -> V) -> R) (b : (Fin l -> V) -> R)
+      {k l : nat} (a : (Fin k -> V) -> R) (b : (Fin l -> V) -> R)
     (v : Fin (l + k)%nat -> V)
     : wedge_alt b a (fun i => v (transport Fin (nat_add_comm k l) i))
       = pow (- 1) (k * l)%nat * wedge_alt a b v.
@@ -89,9 +93,11 @@ End Commutativity.
 
 Section Examples.
 
+  Context `{Funext}.
+
   (** Two maps on single vectors anticommute. *)
   Example wedge_alt_comm_1_1 `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {V : Type} (a b : (Fin 1 -> V) -> R) (v : Fin 2 -> V)
+      {V : Type} (a b : (Fin 1 -> V) -> R) (v : Fin 2 -> V)
     : wedge_alt b a (fun i => v (transport Fin (nat_add_comm 1 1) i)) = - wedge_alt a b v.
   Proof. rewrite wedge_alt_comm. cbn. cring_paths. Qed.
 

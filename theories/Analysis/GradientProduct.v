@@ -32,21 +32,23 @@ Local Open Scope hierarchy_scope.
 
 Section GradientProduct.
 
+  Context `{Funext}.
+
   (** * 1. Pointwise equal maps and coordinates *)
 
-  Theorem grad_ext `{H : Funext} {n : nat} (f f' : fvec (R := R) n -> R) (x g : fvec n)
+  Theorem grad_ext {n : nat} (f f' : fvec (R := R) n -> R) (x g : fvec n)
     (e : forall y, f y = f' y) (hf : HasGradientAt f x g)
     : HasGradientAt f' x g.
   Proof. exact (transport (fun h => HasGradientAt h x g) (path_forall _ _ e) hf). Qed.
 
-  Theorem grad_gradient_ext `{H : Funext} {n : nat} (f : fvec (R := R) n -> R) (x g g' : fvec n)
+  Theorem grad_gradient_ext {n : nat} (f : fvec (R := R) n -> R) (x g g' : fvec n)
     (e : forall i, g i = g' i) (hf : HasGradientAt f x g)
     : HasGradientAt f x g'.
   Proof. exact (transport (HasGradientAt f x) (path_forall _ _ e) hf). Qed.
 
   (** The coordinate map [y ↦ yᵢ] has gradient [eᵢ]. *)
   Theorem grad_coord `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {n : nat} (i : Fin n) (x : fvec (R := R) n)
+      {n : nat} (i : Fin n) (x : fvec (R := R) n)
     : HasGradientAt (fun y => y i) x (fbasis n i).
   Proof.
     refine (grad_ext (dot (fbasis n i)) _ x _ (fun y => _) (grad_dot (fbasis n i) x)).
@@ -56,7 +58,7 @@ Section GradientProduct.
   (** * 2. Squares and products *)
 
   Theorem grad_square `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {n : nat} (f : fvec (R := R) n -> R) (x g : fvec n)
+      {n : nat} (f : fvec (R := R) n -> R) (x g : fvec n)
     (hf : HasGradientAt f x g)
     : HasGradientAt (fun y => f y * f y) x (scalar (2 * f x) g).
   Proof.
@@ -68,7 +70,7 @@ Section GradientProduct.
 
   (** Leibniz's rule: [∇(f g)(x) = f(x) ∇g(x) + g(x) ∇f(x)]. *)
   Theorem grad_mult `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {n : nat} (f f' : fvec (R := R) n -> R) (x g g' : fvec n)
+      {n : nat} (f f' : fvec (R := R) n -> R) (x g g' : fvec n)
     (hf : HasGradientAt f x g) (hf' : HasGradientAt f' x g')
     : HasGradientAt (fun y => f y * f' y) x (scalar (f x) g' + scalar (f' x) g).
   Proof.
@@ -88,7 +90,7 @@ Section GradientProduct.
 
   (** [∇(Σᵢ fᵢ)(x) = Σᵢ ∇fᵢ(x)], by induction on the number of terms. *)
   Theorem grad_sum_fin `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {n : nat} (k : nat) (f : Fin k -> fvec (R := R) n -> R) (x : fvec n)
+      {n : nat} (k : nat) (f : Fin k -> fvec (R := R) n -> R) (x : fvec n)
     (g : Fin k -> fvec n) (hf : forall i, HasGradientAt (f i) x (g i))
     : HasGradientAt (fun y => sum_fin k (fun i => f i y)) x (fun j => sum_fin k (fun i => g i j)).
   Proof.

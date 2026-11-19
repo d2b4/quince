@@ -80,14 +80,13 @@ Example inlist_split_head (x : nat) (l : list nat)
 
 Section Middle.
 
-  Definition inlist_mid_skip
-      {A : Type} (l1 l2 : list A) (m : A)
-      (q : A) (i : InList q (l1 ++ l2)) : InList q (l1 ++ m :: l2)
+  Context {A : Type} (l1 l2 : list A) (m : A).
+
+  Definition inlist_mid_skip (q : A) (i : InList q (l1 ++ l2)) : InList q (l1 ++ m :: l2)
     := equiv_inlist_app l1 (m :: l2) q
          (sum_rec _ inl (fun j => inr (inr j)) ((equiv_inlist_app l1 l2 q)^-1 i)).
 
-  Definition inlist_mid_cases
-      {A : Type} (l1 l2 : list A) (m : A) (q : A) (i : InList q (l1 ++ m :: l2))
+  Definition inlist_mid_cases (q : A) (i : InList q (l1 ++ m :: l2))
     : (m = q) + InList q (l1 ++ l2).
   Proof.
     destruct ((equiv_inlist_app l1 (m :: l2) q)^-1 i) as [j | [e | j]].
@@ -96,8 +95,7 @@ Section Middle.
     - exact (inr (equiv_inlist_app l1 l2 q (inr j))).
   Defined. (* data: its value is computed with *)
 
-  Lemma length_mid
-      {A : Type} (l1 l2 : list A) (m : A) : length (l1 ++ m :: l2) = S (length (l1 ++ l2)).
+  Lemma length_mid : length (l1 ++ m :: l2) = S (length (l1 ++ l2)).
   Proof.
     refine (length_app _ _ @ _ @ ap S (length_app _ _)^). exact (nat_add_succ_r _ _).
   Qed.

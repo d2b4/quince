@@ -54,6 +54,8 @@ Example taylor2_remainder_at `{lem : ExcludedMiddle} `{ua : Univalence}
 
 Section Taylor2.
 
+  Context `{fe : Funext}.
+
   Lemma quad_form_minus `{ua : Univalence} {n : nat} (A B : matrix (R := R) n n) (h : fvec n)
     : quad_form A h - quad_form B h = quad_form (fun i => A i - B i) h.
   Proof.
@@ -66,7 +68,7 @@ Section Taylor2.
   Qed.
 
   Lemma quad_form_bound `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{fe : Funext} {n : nat} (M : matrix (R := R) n n) (h : fvec n) (e : R) (pe : 0 ≤ e)
+      {n : nat} (M : matrix (R := R) n n) (h : fvec n) (e : R) (pe : 0 ≤ e)
     (hM : matrix_bound M ≤ e * e)
     : Rabs (quad_form M h) ≤ e * dot h h.
   Proof.
@@ -83,7 +85,7 @@ Section Taylor2.
   (** * 2. Along a line *)
 
   Theorem taylor2_line `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{fe : Funext} {n : nat} (f : fvec (R := R) n -> R) (x h : fvec n)
+      {n : nat} (f : fvec (R := R) n -> R) (x h : fvec n)
     (D : fvec n -> fvec n) (H : fvec n -> matrix (R := R) n n) (c eta : R)
     (hD : forall t, Rabs t ≤ 1 -> HasGradientAt f (line_point x h t) (D (line_point x h t)))
     (hH : forall t, Rabs t ≤ 1
@@ -132,7 +134,7 @@ Section Taylor2.
   (** * 3. Taylor's theorem to second order *)
 
   Theorem taylor2 `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{fe : Funext} {n : nat} (f : fvec (R := R) n -> R) (x : fvec n)
+      {n : nat} (f : fvec (R := R) n -> R) (x : fvec n)
     (D : fvec n -> fvec n) (H : fvec n -> matrix (R := R) n n) (r : R) (pr : 0 < r)
     (hD : forall k, dot k k < r -> HasGradientAt f (x + k) (D (x + k)))
     (hH : forall k, dot k k < r -> forall j, HasGradientAt (fun y => D y j) (x + k) (H (x + k) j))

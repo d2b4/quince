@@ -47,12 +47,14 @@ Local Open Scope hierarchy_scope.
 
 Section C1On.
 
+  Context `{Funext}.
+
   (** * 1. A derivative with continuous rows is [C¹] *)
 
   (** The [(i, j)] entry of a derivative's matrix is the [j]th partial of
       the [i]th coordinate. *)
   Lemma rpartial_of_deriv `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {n m : nat} (g : fvec (R := R) n -> fvec (R := R) m)
+      {n m : nat} (g : fvec (R := R) n -> fvec (R := R) m)
     (A : matrix (R := R) m n) (x : fvec (R := R) n) (hd : HasDerivativeAt g x (matrix_apply A))
     (i : Fin m) (j : Fin n)
     : rpartial (fun z => g z i) x j (A i j).
@@ -63,7 +65,7 @@ Section C1On.
   Qed.
 
   Theorem isckmapon_of_deriv `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {n m : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
+      {n m : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
     (g : fvec (R := R) n -> fvec (R := R) m) (Dg : fvec (R := R) n -> matrix (R := R) m n)
     (hd : forall x, U x -> HasDerivativeAt g x (matrix_apply (Dg x)))
     (hc : forall x, U x -> forall i, continuous_at_vec (fun z => Dg z i) x)
@@ -77,7 +79,7 @@ Section C1On.
 
   (** A diffeomorphism and its inverse are [C¹]. *)
   Corollary isc1diffeoon_isckmapon `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {n : nat} (U V : fvec (R := R) n -> HProp)
+      {n : nat} (U V : fvec (R := R) n -> HProp)
     (g h : fvec (R := R) n -> fvec n) (Dg Dh : fvec (R := R) n -> matrix (R := R) n n)
     `{!IsC1DiffeoOn U V g h Dg Dh}
     : prod (IsCkMapOn U 1 g) (IsCkMapOn V 1 h).
@@ -93,8 +95,10 @@ End C1On.
 
 Section C1OnLEM.
 
+  Context `{Funext}.
+
   Theorem deriv_of_isckmapon `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {n m : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
+      {n m : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
     (K : nat) (g : fvec (R := R) n -> fvec (R := R) m) (hg : IsCkMapOn U (S K) g)
     : merely {Dg : fvec (R := R) n -> matrix (R := R) m n
               & prod (forall x, U x -> HasDerivativeAt g x (matrix_apply (Dg x)))
@@ -112,7 +116,7 @@ Section C1OnLEM.
   (** Two [C¹] maps inverse to each other between open sets merely
       carry Jacobians making them a [C¹] diffeomorphism. *)
   Theorem isc1diffeoon_of_isckmapon `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {n : nat} (U V : fvec (R := R) n -> HProp)
+      {n : nat} (U V : fvec (R := R) n -> HProp)
     (oU : IsOpenVec U) (oV : IsOpenVec V) (g h : fvec (R := R) n -> fvec n)
     (gUV : MapsInto U V g) (hVU : MapsInto V U h)
     (hg : forall x, U x -> h (g x) = x) (gh : forall y, V y -> g (h y) = y)

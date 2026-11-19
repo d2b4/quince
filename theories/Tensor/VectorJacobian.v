@@ -113,9 +113,11 @@ Proof. apply path_forall; intro j. exact (vexpr_backward_comp e x a j). Qed.
 
 Section Jacobian.
 
+  Context `{Funext}.
+
   (** Its entries are the partial derivatives of the evaluation. *)
   Theorem vexpr_jacobian_partial `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {n m : nat} (e : vexpr n m) (x : fvec (R := R) n)
+      {n m : nat} (e : vexpr n m) (x : fvec (R := R) n)
     (i : Fin m) (j : Fin n)
     : partial (vexpr_eval e) x j i (vexpr_jacobian e x (i, (j, tt))).
   Proof.
@@ -126,7 +128,7 @@ Section Jacobian.
 
   (** So it is the Jacobian array of any derivative of the evaluation. *)
   Theorem vexpr_jacobian_unique `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {n m : nat} (e : vexpr n m) (x : fvec (R := R) n)
+      {n m : nat} (e : vexpr n m) (x : fvec (R := R) n)
     (L : fvec n -> fvec m) (hf : HasDerivativeAt (vexpr_eval e) x L)
     : vexpr_jacobian e x = jacobian_array L.
   Proof. exact (jacobian_array_unique _ x L hf _ (vexpr_jacobian_partial e x)). Qed.
@@ -134,7 +136,7 @@ Section Jacobian.
   (** The backward pass is the vector-Jacobian product with the
       Jacobian of the evaluation. *)
   Corollary vexpr_backward_jacobian `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {n m : nat} (e : vexpr n m) (x : fvec (R := R) n)
+      {n m : nat} (e : vexpr n m) (x : fvec (R := R) n)
     (L : fvec n -> fvec m) (hf : HasDerivativeAt (vexpr_eval e) x L) (a : fvec m)
     : vexpr_backward e x a = fvec_of_array (array_vjp (array_of_fvec a) (jacobian_array L)).
   Proof. rewrite <- (vexpr_jacobian_unique e x L hf). exact (vexpr_backward_vjp e x a). Qed.
@@ -142,7 +144,7 @@ Section Jacobian.
   (** * 5. The backward pass computes the gradient of [a · e] *)
 
   Theorem vexpr_backward_correct `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {n m : nat} (e : vexpr n m) (x : fvec (R := R) n)
+      {n m : nat} (e : vexpr n m) (x : fvec (R := R) n)
     (a : fvec (R := R) m)
     : HasGradientAt (fun y => dot a (vexpr_eval e y)) x (vexpr_backward e x a).
   Proof.
@@ -154,7 +156,7 @@ Section Jacobian.
 
   (** For a scalar expression, seed [1] gives the gradient. *)
   Corollary vexpr_gradient_correct `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {n : nat} (e : vexpr n 1) (x : fvec (R := R) n)
+      {n : nat} (e : vexpr n 1) (x : fvec (R := R) n)
     : HasGradientAt (fun y => vexpr_eval e y fin_last) x (vexpr_backward e x (fun _ => 1)).
   Proof.
     refine (grad_ext _ _ x _ (fun y => _) (vexpr_backward_correct e x (fun _ => 1))).
@@ -182,7 +184,7 @@ Section Jacobian.
 
   (** The forward pass is the Jacobian-vector product. *)
   Theorem vexpr_tangent_jvp `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {n m : nat} (e : vexpr n m) (x v : fvec (R := R) n)
+      {n m : nat} (e : vexpr n m) (x v : fvec (R := R) n)
     : vexpr_tangent e x v = fvec_of_array (array_jvp (vexpr_jacobian e x) (array_of_fvec v)).
   Proof.
     apply path_forall; intro i.
@@ -191,7 +193,7 @@ Section Jacobian.
 
   (** Reverse mode transposes forward mode: [⟨backward e x a, v⟩ = a · tangent e x v]. *)
   Theorem vexpr_backward_tangent `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {n m : nat} (e : vexpr n m) (x v : fvec (R := R) n)
+      {n m : nat} (e : vexpr n m) (x v : fvec (R := R) n)
     (a : fvec (R := R) m)
     : dot (vexpr_backward e x a) v = dot a (vexpr_tangent e x v).
   Proof.

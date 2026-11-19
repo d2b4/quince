@@ -37,10 +37,12 @@ Local Open Scope hierarchy_scope.
 
 Section SecondPartials.
 
+  Context `{fe : Funext}.
+
   (** * 1. Small squares *)
 
   Lemma plane_point_offset `{ua : Univalence}
-      `{fe : Funext} {n : nat} (x : fvec (R := R) n) (i j : Fin n) (a b : R)
+      {n : nat} (x : fvec (R := R) n) (i j : Fin n) (a b : R)
     : plane_point x i j a b = x + (scalar a (fbasis n i) + scalar b (fbasis n j)).
   Proof.
     apply path_forall; intro k.
@@ -63,7 +65,7 @@ Section SecondPartials.
   Qed.
 
   Lemma entry_bound `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{fe : Funext} {n : nat} (u v : fvec (R := R) n) (i : Fin n) (eta : R) (pe : 0 < eta)
+      {n : nat} (u v : fvec (R := R) n) (i : Fin n) (eta : R) (pe : 0 < eta)
     (h : dot (u - v) (u - v) < eta * eta)
     : Rabs (u i - v i) ≤ eta.
   Proof.
@@ -90,7 +92,7 @@ Section SecondPartials.
   (** * 2. The Hessian is symmetric *)
 
   Theorem hessian_symmetric `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{fe : Funext} {n : nat} (f : fvec (R := R) n -> R) (x : fvec n)
+      {n : nat} (f : fvec (R := R) n -> R) (x : fvec n)
     (D : fvec n -> fvec n) (H : fvec n -> matrix (R := R) n n) (r : R) (pr : 0 < r)
     (hD : forall k, dot k k < r -> forall j, rpartial f (x + k) j (D (x + k) j))
     (hH : forall k, dot k k < r

@@ -64,18 +64,19 @@ Fixpoint hist_mass (p : R) (t : nat) : hist t -> R :=
 
 Section Masses.
 
-  Lemma draw_mass_nonneg `{lem : ExcludedMiddle} `{ua : Univalence}
-      (p : R) (hp0 : 0 ≤ p) (hp1 : p ≤ 1) (b : Bool) : 0 ≤ draw_mass p b.
+  Context (p : R) (hp0 : 0 ≤ p) (hp1 : p ≤ 1).
+
+  Lemma draw_mass_nonneg `{lem : ExcludedMiddle} `{ua : Univalence} (b : Bool) : 0 ≤ draw_mass p b.
   Proof.
     destruct b; cbn; linarith.
   Qed.
 
   Lemma hist_mass_nonneg `{lem : ExcludedMiddle} `{ua : Univalence}
-      (p : R) (hp0 : 0 ≤ p) (hp1 : p ≤ 1) (t : nat) (w : hist t) : 0 ≤ hist_mass p t w.
+      (t : nat) (w : hist t) : 0 ≤ hist_mass p t w.
   Proof.
     induction t as [| t IH]; cbn.
     - linarith.
-    - exact (Rmult_le_pos _ _ (IH (fst w)) (draw_mass_nonneg p hp0 hp1 (snd w))).
+    - exact (Rmult_le_pos _ _ (IH (fst w)) (draw_mass_nonneg (snd w))).
   Qed.
 
 End Masses.
@@ -120,10 +121,11 @@ Qed.
 
 Section Affinity.
 
+  Context (p q : R) (hp0 : 0 ≤ p) (hp1 : p ≤ 1) (hq0 : 0 ≤ q) (hq1 : q ≤ 1).
+
   (** The square roots of the products of two histories' masses sum to
       the [t]-th power of the affinity. *)
-  Lemma hist_affinity_sum `{lem : ExcludedMiddle} `{ua : Univalence}
-      (p q : R) (hp0 : 0 ≤ p) (hp1 : p ≤ 1) (hq0 : 0 ≤ q) (hq1 : q ≤ 1) (t : nat)
+  Lemma hist_affinity_sum `{lem : ExcludedMiddle} `{ua : Univalence} (t : nat)
     : fsum (fun w : hist t => sqrt (hist_mass p t w * hist_mass q t w)) = pow (affinity p q) t.
   Proof.
     induction t as [| t IH].

@@ -53,10 +53,12 @@ Example vec_closed_ball_at `{ua : Univalence} {n : nat} (c y : fvec (R := R) n) 
 
 Section ClosedBall.
 
+  Context `{Funext}.
+
   (** * 2. Its complement is open *)
 
   Theorem isopenvec_closed_ball_compl `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {n : nat} (c : fvec (R := R) n) (r : R)
+      {n : nat} (c : fvec (R := R) n) (r : R)
     : IsOpenVec (fun y => Build_HProp (~ vec_closed_ball c r y)).
   Proof.
     intros y hy.
@@ -87,7 +89,7 @@ Section ClosedBall.
 
   (** The ball lies in the box [c ± (1 + r²)]. *)
   Lemma vec_closed_ball_box `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {n : nat} (c : fvec (R := R) n) (r : R) (x : fvec (R := R) n)
+      {n : nat} (c : fvec (R := R) n) (r : R) (x : fvec (R := R) n)
     (hx : vec_closed_ball c r x)
     : vec_box (fun i => c i - (1 + r * r)) (fun i => c i + (1 + r * r)) x.
   Proof.
@@ -97,7 +99,7 @@ Section ClosedBall.
   Qed.
 
   Theorem vec_closed_ball_compact `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {n : nat} (c : fvec (R := R) n) (r : R)
+      {n : nat} (c : fvec (R := R) n) (r : R)
     : @IsCompact _ (open_fvec n) (vec_closed_ball c r).
   Proof.
     apply (compact_of_coarser (open_metric sup_dist) (open_fvec n)).
@@ -121,9 +123,11 @@ Example vec_open_ball_at {n : nat} (c y : fvec (R := R) n) (r : R)
 
 Section OpenBall.
 
+  Context `{Funext}.
+
   (** The preimage of the half-line [s < r²] under [y ↦ |y - c|²]. *)
   Theorem isopenvec_open_ball `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {n : nat} (c : fvec (R := R) n) (r : R)
+      {n : nat} (c : fvec (R := R) n) (r : R)
     : IsOpenVec (vec_open_ball c r).
   Proof.
     intros y hy.
@@ -139,7 +143,7 @@ Section OpenBall.
   Qed.
 
   Theorem isstarshaped_open_ball `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {n : nat} (c : fvec (R := R) n) (r : R) (pr : 0 < r)
+      {n : nat} (c : fvec (R := R) n) (r : R) (pr : 0 < r)
     : IsStarShaped (vec_open_ball c r) c.
   Proof.
     split.
@@ -167,7 +171,7 @@ Section OpenBall.
 
   (** An open set holds an open ball around each of its points. *)
   Lemma open_ball_inside `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {n : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
+      {n : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
     (c : fvec (R := R) n) (uc : U c)
     : merely {r : R & prod (0 < r) (subset (vec_open_ball c r) U)}.
   Proof.

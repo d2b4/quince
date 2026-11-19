@@ -32,6 +32,8 @@ Local Open Scope hierarchy_scope.
 
 Section Weierstrass.
 
+  Context `{Funext}.
+
   (** * 1. Bounded continuous functions *)
 
   Lemma continuity_ab_abs_bound `{lem : ExcludedMiddle} `{ua : Univalence}
@@ -51,7 +53,7 @@ Section Weierstrass.
   (** * 2. The Weierstrass approximation theorem *)
 
   Theorem weierstrass_unit `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} (f : R -> R) (hc : continuous_on f 0 1) (eps : R) (he : 0 < eps)
+      (f : R -> R) (hc : continuous_on f 0 1) (eps : R) (he : 0 < eps)
     : merely {g : R -> R & (IsPolyFun g * forall x, 0 ≤ x -> x ≤ 1 -> Rabs (g x - f x) < eps)%type}.
   Proof.
     assert (e2 : 0 < eps / 2) by exact (Rmult_lt_0_compat _ _ he (Rinv_pos _ Rlt_0_2)).
@@ -82,7 +84,7 @@ Section Weierstrass.
   Qed.
 
   Theorem weierstrass `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} (a b : R) (hab : a < b) (f : R -> R) (hc : continuous_on f a b)
+      (a b : R) (hab : a < b) (f : R -> R) (hc : continuous_on f a b)
     (eps : R) (he : 0 < eps)
     : merely {g : R -> R & (IsPolyFun g * forall x, a ≤ x -> x ≤ b -> Rabs (g x - f x) < eps)%type}.
   Proof.

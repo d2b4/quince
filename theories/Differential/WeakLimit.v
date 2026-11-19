@@ -40,29 +40,28 @@ Local Open Scope type_scope.
 
 Section WeakLimit.
 
-  Definition weak_lim `{lem : ExcludedMiddle} `{ua : Univalence}
-      {V : Type} (ip : V -> V -> R) (u : nat -> V) (x : V) : Type
+  Context {V : Type} `{Plus V, Zero V, Neg V, Scalar R V} (ip : V -> V -> R)
+    `{!IsInnerProduct V ip}.
+
+  Definition weak_lim `{lem : ExcludedMiddle} `{ua : Univalence} (u : nat -> V) (x : V) : Type
     := forall z : V, Un_cv (fun n => ip z (u n)) (ip z x).
 
   (** A constant sequence converges weakly to its value. *)
-  Lemma weak_lim_const `{lem : ExcludedMiddle} `{ua : Univalence}
-      {V : Type} (ip : V -> V -> R) (x : V) : weak_lim ip (fun _ => x) x.
+  Lemma weak_lim_const `{lem : ExcludedMiddle} `{ua : Univalence} (x : V) : weak_lim (fun _ => x) x.
   Proof. intro z; exact (Un_cv_const _). Qed.
 
   (** * 2. Uniqueness and subsequences *)
 
-  Lemma weak_lim_unique `{lem : ExcludedMiddle} `{ua : Univalence}
-      {V : Type} `{H : Plus V} `{H0 : Zero V} `{H1 : Neg V} `{H2 : Scalar R V} (ip : V -> V -> R)
-      `{IsInnerProduct0 : !IsInnerProduct V ip} (u : nat -> V) (x y : V)
-    : weak_lim ip u x -> (weak_lim ip) u y -> x = y.
+  Lemma weak_lim_unique `{lem : ExcludedMiddle} `{ua : Univalence} (u : nat -> V) (x y : V)
+    : weak_lim u x -> weak_lim u y -> x = y.
   Proof.
     intros hx hy; apply (inner_ext ip); intro z.
     exact (inner_sym ip x z @ UL_sequence _ _ _ (hx z) (hy z) @ (inner_sym ip y z)^).
   Qed.
 
   Lemma weak_lim_subseq `{lem : ExcludedMiddle} `{ua : Univalence}
-      {V : Type} (ip : V -> V -> R) (u : nat -> V) (x : V) (φ : nat -> nat)
-    : increasing_index φ -> (weak_lim ip) u x -> (weak_lim ip) (fun n => u (φ n)) x.
+      (u : nat -> V) (x : V) (φ : nat -> nat)
+    : increasing_index φ -> weak_lim u x -> weak_lim (fun n => u (φ n)) x.
   Proof.
     intros hφ hx z.
     exact (Un_cv_subseq (fun n => ip z (u n)) _ φ (increasing_index_ge φ hφ) (hx z)).
@@ -70,11 +69,9 @@ Section WeakLimit.
 
   (** * 3. The norm bound *)
 
-  Lemma weak_lim_norm_le `{lem : ExcludedMiddle} `{ua : Univalence}
-      {V : Type} `{H : Plus V} `{H0 : Zero V} `{H1 : Neg V} `{H2 : Scalar R V} (ip : V -> V -> R)
-      `{IsInnerProduct0 : !IsInnerProduct V ip} (u : nat -> V) (x : V) (M : R)
+  Lemma weak_lim_norm_le `{lem : ExcludedMiddle} `{ua : Univalence} (u : nat -> V) (x : V) (M : R)
     (hb : forall n, inner_norm ip (u n) ≤ M)
-    : weak_lim ip u x -> inner_norm ip x ≤ M.
+    : weak_lim u x -> inner_norm ip x ≤ M.
   Proof.
     intro hx.
     assert (h1 : inner_norm ip x * inner_norm ip x ≤ inner_norm ip x * M).

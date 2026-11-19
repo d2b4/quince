@@ -40,8 +40,10 @@ Local Open Scope hierarchy_scope.
 
 Section Continuity.
 
+  Context `{Funext}.
+
   Lemma iscontinuous_of_continuous_at_vec `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {n : nat} (f : (Fin n -> R) -> R)
+      {n : nat} (f : (Fin n -> R) -> R)
     (hf : forall x, continuous_at_vec (fun z (_ : Fin 1) => f z) x)
     : IsContinuous f.
   Proof.
@@ -61,7 +63,7 @@ Section Continuity.
   Qed.
 
   Lemma continuous_vec_permute `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {n : nat} (e : Fin n <~> Fin n)
+      {n : nat} (e : Fin n <~> Fin n)
     : IsContinuous (fun x : Fin n -> R => fun i => x (e i)).
   Proof.
     apply (continuous_of_continuous_at sup_dist). intro x.
@@ -74,7 +76,7 @@ Section Continuity.
   (** Partials [D y j] along every place at every point, continuous in
       [y], make [f] continuous. *)
   Lemma iscontinuous_of_partials `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {n : nat} (f : (Fin n -> R) -> R)
+      {n : nat} (f : (Fin n -> R) -> R)
     (D : fvec (R := R) n -> fvec (R := R) n) (hD : forall y j, rpartial f y j (D y j))
     (hc : forall y, continuous_at_vec D y)
     : IsContinuous f.

@@ -47,10 +47,13 @@ Local Open Scope hierarchy_scope.
 
 Section SVD.
 
+  Context `{Funext} (sqrt : R -> R) (sqrt_nonneg : forall x, 0 ≤ sqrt x)
+    (sqrt_square : forall x, 0 ≤ x -> sqrt x * sqrt x = x).
+
   #[local] Existing Instance R_decpaths.
 
   Lemma orthogonal_transpose `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {n : nat} (Q : matrix (R := R) n n) (hQ : matrix_orthogonal Q)
+      {n : nat} (Q : matrix (R := R) n n) (hQ : matrix_orthogonal Q)
     : matrix_orthogonal (matrix_transpose Q).
   Proof.
     unfold matrix_orthogonal. rewrite matrix_transpose_transpose.
@@ -59,7 +62,7 @@ Section SVD.
 
   (** The converse of [orthogonal_col_dot]: orthonormal columns make an
       orthogonal matrix. *)
-  Lemma orthogonal_of_col_dot `{H : Funext} {n : nat} (Q : matrix (R := R) n n)
+  Lemma orthogonal_of_col_dot {n : nat} (Q : matrix (R := R) n n)
     (h : forall i j, dot (matrix_col Q i) (matrix_col Q j) = kronecker n i j)
     : matrix_orthogonal Q.
   Proof.
@@ -68,7 +71,7 @@ Section SVD.
 
   (** A matrix applied to [v] through the columns of an orthogonal [Q]. *)
   Lemma matrix_apply_orthonormal `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {m n : nat} (B : matrix (R := R) m n) (Q : matrix n n)
+      {m n : nat} (B : matrix (R := R) m n) (Q : matrix n n)
     (hQ : matrix_orthogonal Q) (v : fvec n)
     : matrix_apply B v
       = sum_fin n (fun k => scalar (dot v (matrix_col Q k)) (matrix_apply B (matrix_col Q k))).
@@ -84,7 +87,7 @@ Section SVD.
   Qed.
 
   Lemma orthonormal_expand `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {n : nat} (Q : matrix (R := R) n n) (hQ : matrix_orthogonal Q)
+      {n : nat} (Q : matrix (R := R) n n) (hQ : matrix_orthogonal Q)
     (v : fvec n) : v = sum_fin n (fun k => scalar (dot v (matrix_col Q k)) (matrix_col Q k)).
   Proof.
     pose proof (matrix_apply_orthonormal (identity_matrix n) Q hQ v) as e.
@@ -95,7 +98,7 @@ Section SVD.
   (** * 2. The eigenvectors of [Aᵀ A] *)
 
   Lemma gram_eigen_columns `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {m n : nat} (A : matrix (R := R) m n) (Q : matrix n n) (d : fvec n)
+      {m n : nat} (A : matrix (R := R) m n) (Q : matrix n n) (d : fvec n)
     (hQ : matrix_orthogonal Q)
     (hd : matrix_mult (matrix_transpose Q) (matrix_mult (gram A) Q) = matrix_diag d)
     (i j : Fin n)
@@ -110,7 +113,7 @@ Section SVD.
   Qed.
 
   Lemma gram_eigen_nonneg `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {m n : nat} (A : matrix (R := R) m n) (Q : matrix n n) (d : fvec n)
+      {m n : nat} (A : matrix (R := R) m n) (Q : matrix n n) (d : fvec n)
     (hQ : matrix_orthogonal Q)
     (hd : matrix_mult (matrix_transpose Q) (matrix_mult (gram A) Q) = matrix_diag d)
     (i : Fin n) : 0 ≤ d i.
@@ -139,7 +142,7 @@ Section SVD.
         * (forall i j, 0 < s i -> 0 < s j -> dot (f i) (f j) = kronecker n i j)
         * (forall v, matrix_apply A v = svd_apply e f s v))%type.
 
-  Example is_svd_empty `{H : Funext} {m : nat} (A : matrix (R := R) m 0) (e : Fin 0 -> fvec 0)
+  Example is_svd_empty {m : nat} (A : matrix (R := R) m 0) (e : Fin 0 -> fvec 0)
     (f : Fin 0 -> fvec m) (s : fvec 0) : is_svd A e f s.
   Proof.
     refine (((fun i => Empty_rec i, fun k => Empty_rec k), fun i => Empty_rec i), _).
@@ -149,8 +152,6 @@ Section SVD.
   (** The construction from any orthogonal [Q] that diagonalises
       [Aᵀ A]: [eₖ] the columns of [Q] and [sₖ = √dₖ]. *)
   Lemma svd_eigen `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} (sqrt : R -> R) (sqrt_nonneg : forall x, 0 ≤ sqrt x)
-      (sqrt_square : forall x, 0 ≤ x -> sqrt x * sqrt x = x)
       {m n : nat} (A : matrix (R := R) m n) (Q : matrix n n) (d : fvec n)
     (hQ : matrix_orthogonal Q)
     (hd : matrix_mult (matrix_transpose Q) (matrix_mult (gram A) Q) = matrix_diag d)
@@ -190,29 +191,26 @@ Section SVD.
   Qed.
 
   (** Axler, 7.70, with the zero singular values kept. *)
-  Theorem svd_sum `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} (sqrt : R -> R) (sqrt_nonneg : forall x, 0 ≤ sqrt x)
-      (sqrt_square : forall x, 0 ≤ x -> sqrt x * sqrt x = x) {m n : nat} (A : matrix (R := R) m n)
+  Theorem svd_sum `{lem : ExcludedMiddle} `{ua : Univalence} {m n : nat} (A : matrix (R := R) m n)
     : {e : Fin n -> fvec n & {f : Fin n -> fvec m & {s : fvec n & is_svd A e f s}}}.
   Proof.
     destruct (spectral_symmetric sqrt sqrt_square (gram A) (gram_symmetric A))
       as [Q [d [[hQ hd] _]]].
-    destruct (svd_eigen sqrt sqrt_nonneg sqrt_square A Q d hQ hd) as [f h].
+    destruct (svd_eigen A Q d hQ hd) as [f h].
     exact (matrix_col Q; f; _; h).
   Qed.
 
   (** The matrix form, Axler 7.80 with [E] square and orthogonal and
       the columns of [G] orthonormal where [s] is positive. *)
   Corollary svd_matrix `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} (sqrt : R -> R) (sqrt_nonneg : forall x, 0 ≤ sqrt x)
-      (sqrt_square : forall x, 0 ≤ x -> sqrt x * sqrt x = x) {m n : nat} (A : matrix (R := R) m n)
+      {m n : nat} (A : matrix (R := R) m n)
     : {E : matrix n n & {G : matrix m n & {s : fvec n &
         ((matrix_orthogonal E) * (forall k, 0 ≤ s k)
          * (forall i j, 0 < s i -> 0 < s j
               -> dot (fun a => G a i) (fun a => G a j) = kronecker n i j)
          * (A = matrix_mult G (matrix_mult (matrix_diag s) (matrix_transpose E))))%type}}}.
   Proof.
-    destruct (svd_sum sqrt sqrt_nonneg sqrt_square A) as [e [f [s [[[he hs] hf] hA]]]].
+    destruct (svd_sum A) as [e [f [s [[[he hs] hf] hA]]]].
     exists (fun a k => e k a), (fun a k => f k a), s.
     refine (((orthogonal_of_col_dot _ he, hs), hf), _).
     apply matrix_eq_of_apply; intro v.

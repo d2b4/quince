@@ -37,13 +37,15 @@ Local Open Scope list_scope.
 
 Section Tower.
 
+  Context `{Funext}.
+
   Lemma fin_one_last (i : Fin 1) : i = fin_last.
   Proof. destruct i as [[] | []]. reflexivity. Qed.
 
   (** A tower of derivatives at the points of [U] gives a smooth map
       on [U]. *)
   Theorem issmoothon_tower_on `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} (D : nat -> R -> R) (U : fvec (R := R) 1 -> HProp)
+      (D : nat -> R -> R) (U : fvec (R := R) 1 -> HProp)
     (hD : forall k y, U y -> derivable_pt_lim (D k) (y fin_last) (D (S k) (y fin_last)))
     : IsSmoothOn U (fun x => D 0%nat (x fin_last)).
   Proof.
@@ -62,8 +64,7 @@ Section Tower.
   Qed.
 
   (** A tower of derivatives gives a smooth map on [R¹]. *)
-  Theorem issmoothon_tower `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} (D : nat -> R -> R)
+  Theorem issmoothon_tower `{lem : ExcludedMiddle} `{ua : Univalence} (D : nat -> R -> R)
     (hD : forall k t, derivable_pt_lim (D k) t (D (S k) t)) (U : fvec (R := R) 1 -> HProp)
     : IsSmoothOn U (fun x => D 0%nat (x fin_last)).
   Proof. exact (issmoothon_tower_on D U (fun k y _ => hD k (y fin_last))). Qed.

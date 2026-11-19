@@ -52,8 +52,10 @@ Qed.
 
 Section Exists.
 
+  Context `{Funext}.
+
   Theorem sup_set_exists `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} (P : ennreal -> Type) : {s : ennreal & is_sup_set P s}.
+      (P : ennreal -> Type) : {s : ennreal & is_sup_set P s}.
   Proof.
     destruct (LEM (merely {a : ennreal & P a}) _) as [ne | em].
     2:{ refine (0; (fun a p => _, fun t _ => zero_le t)). elim (em (tr (a; p))). }
@@ -78,22 +80,21 @@ Section Exists.
   Qed.
 
   Definition sup_set `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} (P : ennreal -> Type) : ennreal := (sup_set_exists P).1.
+      (P : ennreal -> Type) : ennreal := (sup_set_exists P).1.
 
   Example sup_set_at `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} (P : ennreal -> Type) : sup_set P = (sup_set_exists P).1 := idpath.
+      (P : ennreal -> Type) : sup_set P = (sup_set_exists P).1 := idpath.
 
   Lemma le_sup_set `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} (P : ennreal -> Type) (a : ennreal) (p : P a) : a ≤ sup_set P.
+      (P : ennreal -> Type) (a : ennreal) (p : P a) : a ≤ sup_set P.
   Proof. exact (fst (sup_set_exists P).2 a p). Qed.
 
   Lemma sup_set_le `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} (P : ennreal -> Type) (t : ennreal) (h : forall a, P a -> a ≤ t)
+      (P : ennreal -> Type) (t : ennreal) (h : forall a, P a -> a ≤ t)
     : sup_set P ≤ t.
   Proof. exact (snd (sup_set_exists P).2 t h). Qed.
 
   Lemma sup_set_mono `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext}
       (P Q : ennreal -> Type) (h : forall a, P a -> merely {b : ennreal & (Q b * (a ≤ b))%type})
     : sup_set P ≤ sup_set Q.
   Proof.
@@ -105,29 +106,28 @@ Section Exists.
 
   (** The infimum, as the supremum of the lower bounds. *)
   Definition inf_e `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} (u : nat -> ennreal) : ennreal := sup_set (fun a => forall n, a ≤ u n).
+      (u : nat -> ennreal) : ennreal := sup_set (fun a => forall n, a ≤ u n).
 
   Example inf_e_at `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} (u : nat -> ennreal) : inf_e u = sup_set (fun a => forall n, a ≤ u n)
+      (u : nat -> ennreal) : inf_e u = sup_set (fun a => forall n, a ≤ u n)
     := idpath.
 
   Lemma inf_e_le `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} (u : nat -> ennreal) (n : nat) : inf_e u ≤ u n.
+      (u : nat -> ennreal) (n : nat) : inf_e u ≤ u n.
   Proof. exact (sup_set_le _ _ (fun a h => h n)). Qed.
 
   Lemma le_inf_e `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} (u : nat -> ennreal) (t : ennreal) (h : forall n, t ≤ u n) : t ≤ inf_e u.
+      (u : nat -> ennreal) (t : ennreal) (h : forall n, t ≤ u n) : t ≤ inf_e u.
   Proof. exact (le_sup_set _ t h). Qed.
 
   Lemma inf_e_mono `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} (u v : nat -> ennreal) (h : forall n, u n ≤ v n) : inf_e u ≤ inf_e v.
+      (u v : nat -> ennreal) (h : forall n, u n ≤ v n) : inf_e u ≤ inf_e v.
   Proof. exact (le_inf_e v _ (fun n => transitivity (inf_e_le u n) (h n))). Qed.
 
-  Definition liminf_e `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} (u : nat -> ennreal) : ennreal
+  Definition liminf_e `{lem : ExcludedMiddle} `{ua : Univalence} (u : nat -> ennreal) : ennreal
     := sup_seq (fun n => inf_e (fun k => u (k + n)%nat)).
 
-  Example liminf_e_at `{lem : ExcludedMiddle} `{ua : Univalence} `{H : Funext} (u : nat -> ennreal)
+  Example liminf_e_at `{lem : ExcludedMiddle} `{ua : Univalence} (u : nat -> ennreal)
     : liminf_e u = sup_seq (fun n => inf_e (fun k => u (k + n)%nat)) := idpath.
 
 End Exists.

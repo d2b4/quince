@@ -41,6 +41,8 @@ Local Open Scope hierarchy_scope.
 
 Section SVDNorm.
 
+  Context `{Funext}.
+
   #[local] Existing Instance R_decpaths.
 
   (** * 1. The matrix of SVD data, and its two parts *)
@@ -52,7 +54,7 @@ Section SVDNorm.
          (matrix_mult (matrix_diag s) (matrix_transpose (fun a k => e k a))).
 
   Lemma svd_mat_apply `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {m n : nat} (e : Fin n -> fvec (R := R) n) (f : Fin n -> fvec m)
+      {m n : nat} (e : Fin n -> fvec (R := R) n) (f : Fin n -> fvec m)
     (s v : fvec n) : matrix_apply (svd_mat e f s) v = svd_apply e f s v.
   Proof.
     unfold svd_mat.
@@ -78,7 +80,7 @@ Section SVDNorm.
     := svd_mat e f (svd_high j s).
 
   Lemma svd_apply_split `{ua : Univalence}
-      `{H : Funext} {m n : nat} (e : Fin n -> fvec (R := R) n) (f : Fin n -> fvec m)
+      {m n : nat} (e : Fin n -> fvec (R := R) n) (f : Fin n -> fvec m)
     (s : fvec n) (j : nat) (v : fvec n)
     : svd_apply e f s v = svd_apply e f (svd_low j s) v + svd_apply e f (svd_high j s) v.
   Proof.
@@ -87,8 +89,7 @@ Section SVDNorm.
     unfold svd_low, svd_high. destruct (dec (j < fin_to_nat k)%nat); cring_paths.
   Qed.
 
-  Lemma matrix_apply_sub `{ua : Univalence}
-      `{H : Funext} {m n : nat} (M N : matrix (R := R) m n) (v : fvec n)
+  Lemma matrix_apply_sub `{ua : Univalence} {m n : nat} (M N : matrix (R := R) m n) (v : fvec n)
     : matrix_apply (M - N) v = matrix_apply M v - matrix_apply N v.
   Proof.
     apply path_forall; intro a.
@@ -122,13 +123,13 @@ Section SVDNorm.
   Proof. unfold svd_low. destruct (dec _); [right | left]; reflexivity. Qed.
 
   Lemma is_svd_high `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {m n : nat} (A : matrix (R := R) m n) (e : Fin n -> fvec n)
+      {m n : nat} (A : matrix (R := R) m n) (e : Fin n -> fvec n)
     (f : Fin n -> fvec m) (s : fvec n) (h : is_svd A e f s) (j : nat)
     : is_svd (svd_truncate e f s j) e f (svd_high j s).
   Proof. exact (is_svd_part A _ e f s _ h (svd_high_or j s) (svd_mat_apply e f _)). Qed.
 
   Lemma is_svd_low `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {m n : nat} (A : matrix (R := R) m n) (e : Fin n -> fvec n)
+      {m n : nat} (A : matrix (R := R) m n) (e : Fin n -> fvec n)
     (f : Fin n -> fvec m) (s : fvec n) (h : is_svd A e f s) (j : nat)
     : is_svd (A - svd_truncate e f s j) e f (svd_low j s).
   Proof.
@@ -179,8 +180,7 @@ Section SVDNorm.
   Qed.
 
   (** Parseval: [|v|² = Σ ⟨v, eₖ⟩²] for an orthonormal basis [e]. *)
-  Lemma parseval `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {n : nat} (e : Fin n -> fvec (R := R) n)
+  Lemma parseval `{lem : ExcludedMiddle} `{ua : Univalence} {n : nat} (e : Fin n -> fvec (R := R) n)
     (he : forall i j, dot (e i) (e j) = kronecker n i j) (v : fvec n)
     : dot v v = sum_fin n (fun k => dot v (e k) * dot v (e k)).
   Proof.
@@ -192,15 +192,14 @@ Section SVDNorm.
 
   (** The square of the operator norm. *)
   Definition opnorm_sq `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {m n : nat} (A : matrix (R := R) m (S n)) : R := rayleigh_sup (gram A).
+      {m n : nat} (A : matrix (R := R) m (S n)) : R := rayleigh_sup (gram A).
 
-  Lemma quad_form_gram `{ua : Univalence}
-      `{H : Funext} {m n : nat} (A : matrix (R := R) m n) (v : fvec n)
+  Lemma quad_form_gram `{ua : Univalence} {m n : nat} (A : matrix (R := R) m n) (v : fvec n)
     : quad_form (gram A) v = dot (matrix_apply A v) (matrix_apply A v).
   Proof. unfold quad_form, gram. rewrite matrix_apply_mult. exact (dot_matrix_apply A v _)^. Qed.
 
   Lemma opnorm_sq_le `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {m n : nat} (A : matrix (R := R) m (S n)) (e : Fin (S n) -> fvec (S n))
+      {m n : nat} (A : matrix (R := R) m (S n)) (e : Fin (S n) -> fvec (S n))
     (f : Fin (S n) -> fvec m) (s : fvec (S n)) (h : is_svd A e f s) (c : R)
     (hc : forall k, s k * s k ≤ c) : opnorm_sq A ≤ c.
   Proof.
@@ -212,7 +211,7 @@ Section SVDNorm.
   Qed.
 
   Lemma opnorm_sq_ge `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {m n : nat} (A : matrix (R := R) m (S n)) (e : Fin (S n) -> fvec (S n))
+      {m n : nat} (A : matrix (R := R) m (S n)) (e : Fin (S n) -> fvec (S n))
     (f : Fin (S n) -> fvec m) (s : fvec (S n)) (h : is_svd A e f s) (k : Fin (S n))
     : s k * s k ≤ opnorm_sq A.
   Proof.
@@ -231,7 +230,7 @@ Section SVDNorm.
   (** Axler, 7.92, the truncation's error, squared: with [s] ascending,
       the truncation keeping the indices above [j] misses [A] by [s_j²]. *)
   Theorem svd_truncate_error `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {m n : nat} (A : matrix (R := R) m (S n))
+      {m n : nat} (A : matrix (R := R) m (S n))
     (e : Fin (S n) -> fvec (S n)) (f : Fin (S n) -> fvec m) (s : fvec (S n))
     (h : is_svd A e f s)
     (sorted : forall i j : Fin (S n), (fin_to_nat i <= fin_to_nat j)%nat -> s i ≤ s j)

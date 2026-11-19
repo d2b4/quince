@@ -54,8 +54,10 @@ Proof. intros U V oU oV. exact (isopenvec_meet U V oU oV). Qed.
 
 Section Boxes.
 
+  Context {n : nat}.
+
   (** The complement of a closed box is open. *)
-  Lemma isopenvec_box_compl `{lem : ExcludedMiddle} `{ua : Univalence} {n : nat} (a b : Fin n -> R)
+  Lemma isopenvec_box_compl `{lem : ExcludedMiddle} `{ua : Univalence} (a b : Fin n -> R)
     : IsOpenVec (fun x : fvec (R := R) n => Build_HProp (~ vec_box a b x)).
   Proof.
     intros y ny.
@@ -84,7 +86,7 @@ Section Boxes.
 
   (** Every box lies in the σ-algebra the open sets generate. *)
   Lemma generated_isopenvec_box `{lem : ExcludedMiddle} `{ua : Univalence}
-      {n : nat} (B : fvec (R := R) n -> HProp) (hB : is_vec_box B)
+      (B : fvec (R := R) n -> HProp) (hB : is_vec_box B)
     : measurable_generated (IsOpenVec (n := n)) B.
   Proof.
     pose proof (issigmaalgebra_generated (IsOpenVec (n := n))).

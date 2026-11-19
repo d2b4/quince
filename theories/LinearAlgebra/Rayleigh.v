@@ -48,6 +48,8 @@ Local Open Scope hierarchy_scope.
 
 Section Rayleigh.
 
+  Context `{Funext}.
+
   #[local] Existing Instance R_decpaths.
 
   Definition rayleigh_set `{lem : ExcludedMiddle} `{ua : Univalence}
@@ -55,7 +57,7 @@ Section Rayleigh.
     := Build_HProp (merely {v : fvec n & ((0 < dot v v) * (r = quad_form A v / dot v v))%type}).
 
   Lemma rayleigh_bound `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {n : nat} (A : matrix (R := R) n n) : bound (rayleigh_set A).
+      {n : nat} (A : matrix (R := R) n n) : bound (rayleigh_set A).
   Proof.
     apply tr. exists (1 + matrix_trace (gram A)). intros r hr.
     strip_truncations. destruct hr as [v [hs e]]. rewrite e.
@@ -74,11 +76,11 @@ Section Rayleigh.
   Qed.
 
   Definition rayleigh_sup `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {n : nat} (A : matrix (R := R) (S n) (S n)) : R
+      {n : nat} (A : matrix (R := R) (S n) (S n)) : R
     := (completeness _ (rayleigh_bound A) (rayleigh_inhabited A)).1.
 
   Lemma quad_form_le_sup `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {n : nat} (A : matrix (R := R) (S n) (S n)) (v : fvec (R := R) (S n))
+      {n : nat} (A : matrix (R := R) (S n) (S n)) (v : fvec (R := R) (S n))
     : quad_form A v ≤ rayleigh_sup A * dot v v.
   Proof.
     destruct (dec_paths (dot v v) 0) as [z | nz].
@@ -91,7 +93,7 @@ Section Rayleigh.
   Qed.
 
   Lemma rayleigh_sup_least `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {n : nat} (A : matrix (R := R) (S n) (S n)) (b : R)
+      {n : nat} (A : matrix (R := R) (S n) (S n)) (b : R)
     (hb : forall v, quad_form A v ≤ b * dot v v) : rayleigh_sup A ≤ b.
   Proof.
     apply (snd (completeness _ (rayleigh_bound A) (rayleigh_inhabited A)).2).
@@ -102,7 +104,7 @@ Section Rayleigh.
   (** * 2. The eigenvector *)
 
   Lemma quad_form_shift `{ua : Univalence}
-      `{H : Funext} {n : nat} (lam : R) (A : matrix (R := R) n n) (v : fvec n)
+      {n : nat} (lam : R) (A : matrix (R := R) n n) (v : fvec n)
     : quad_form (eigen_matrix A lam) v = lam * dot v v - quad_form A v.
   Proof.
     unfold quad_form. rewrite eigen_matrix_apply, dot_plus_r, dot_neg_r, dot_scalar_r.
@@ -110,7 +112,7 @@ Section Rayleigh.
   Qed.
 
   Lemma shift_psd `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {n : nat} (A : matrix (R := R) (S n) (S n)) (hA : matrix_symmetric A)
+      {n : nat} (A : matrix (R := R) (S n) (S n)) (hA : matrix_symmetric A)
     : matrix_psd (eigen_matrix A (rayleigh_sup A)).
   Proof.
     split.
@@ -121,7 +123,7 @@ Section Rayleigh.
   Qed.
 
   Theorem symmetric_top_eigen `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {n : nat} (A : matrix (R := R) (S n) (S n))
+      {n : nat} (A : matrix (R := R) (S n) (S n))
     (hA : matrix_symmetric A)
     : eigenvector_nonzero A (rayleigh_sup A).
   Proof.
@@ -170,7 +172,7 @@ Section Rayleigh.
   Qed.
 
   Corollary eigenvalue_le_rayleigh_sup `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {n : nat} (A : matrix (R := R) (S n) (S n))
+      {n : nat} (A : matrix (R := R) (S n) (S n))
     (mu : R) (w : fvec (R := R) (S n)) (hw : w <> 0) (e : is_eigenvector A mu w)
     : mu ≤ rayleigh_sup A.
   Proof.
@@ -183,7 +185,7 @@ Section Rayleigh.
   Qed.
 
   Corollary rayleigh_sup_attained `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {n : nat} (A : matrix (R := R) (S n) (S n))
+      {n : nat} (A : matrix (R := R) (S n) (S n))
     (hA : matrix_symmetric A)
     : {u : fvec (S n) & prod (0 < dot u u) (quad_form A u = rayleigh_sup A * dot u u)}.
   Proof.
@@ -200,10 +202,12 @@ End Rayleigh.
 
 Section Identity.
 
+  Context `{Funext}.
+
   #[local] Existing Instance R_decpaths.
 
   Example rayleigh_set_identity `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} (n : nat) : rayleigh_set (identity_matrix (R := R) (S n)) 1.
+      (n : nat) : rayleigh_set (identity_matrix (R := R) (S n)) 1.
   Proof.
     pose (e := fbasis (R := R) (S n) (inr tt)).
     assert (he : 0 < dot e e).
@@ -214,7 +218,7 @@ Section Identity.
   Qed.
 
   Example rayleigh_sup_identity `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} (n : nat) : rayleigh_sup (identity_matrix (R := R) (S n)) = 1.
+      (n : nat) : rayleigh_sup (identity_matrix (R := R) (S n)) = 1.
   Proof.
     apply (antisymmetry le).
     - apply rayleigh_sup_least; intro v. unfold quad_form.

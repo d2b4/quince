@@ -56,7 +56,9 @@ Example sel_drop_at (s : nat -> Bool) : sel_drop s 3 3 = false := idpath.
 
 Section Selections.
 
-  Lemma sel_inter_iff {X : Type} (U : nat -> X -> HProp) (s : nat -> Bool) (N : nat) (x : X)
+  Context {X : Type} (U : nat -> X -> HProp).
+
+  Lemma sel_inter_iff (s : nat -> Bool) (N : nat) (x : X)
     : sel_inter U s N x <-> (forall k, (k < N)%nat -> s k = true -> U k x).
   Proof.
     induction N as [| N IH].
@@ -110,31 +112,29 @@ Section Selections.
 
 
   Lemma sel_inter_drop `{ua : Univalence}
-      {X : Type} (U : nat -> X -> HProp)
       (s : nat -> Bool) (k N : nat) (hk : s k = true) (lt : (k < N)%nat)
     : sel_inter U s N = sel_inter U (sel_drop s k) N ⊓ U k.
   Proof.
     apply path_subset.
-    - intros x h. pose proof (fst (sel_inter_iff U s N x) h) as h'.
-      refine (snd (sel_inter_iff U (sel_drop s k) N x) (fun m l e => _), h' k lt hk).
+    - intros x h. pose proof (fst (sel_inter_iff s N x) h) as h'.
+      refine (snd (sel_inter_iff (sel_drop s k) N x) (fun m l e => _), h' k lt hk).
       destruct (dec (m = k)) as [p | ne].
       + destruct p^. exact (h' k l hk).
       + exact (h' m l ((sel_drop_ne s k m ne)^ @ e)).
-    - intros x [a b]. pose proof (fst (sel_inter_iff U (sel_drop s k) N x) a) as a'.
-      refine (snd (sel_inter_iff U s N x) (fun m l e => _)).
+    - intros x [a b]. pose proof (fst (sel_inter_iff (sel_drop s k) N x) a) as a'.
+      refine (snd (sel_inter_iff s N x) (fun m l e => _)).
       destruct (dec (m = k)) as [p | ne].
       + destruct p^. exact b.
       + exact (a' m l (sel_drop_ne s k m ne @ e)).
   Qed.
 
   Lemma sel_inter_none `{ua : Univalence}
-      {X : Type} (U : nat -> X -> HProp)
       (s : nat -> Bool) (N : nat) (h : forall k, (k < N)%nat -> s k = false)
     : sel_inter U s N = ⊤.
   Proof.
     apply path_subset.
     - intros x _. exact tt.
-    - intros x _. exact (snd (sel_inter_iff U s N x)
+    - intros x _. exact (snd (sel_inter_iff s N x)
                            (fun k l e => Empty_rec (false_ne_true ((h k l)^ @ e)))).
   Qed.
 
@@ -148,8 +148,7 @@ Section Selections.
       rewrite (IH (fun k l => h k (leq_succ_r l))), (h N (leq_refl _)). cring_paths.
   Qed.
 
-  Lemma measurable_sel_inter `{lem : ExcludedMiddle} `{ua : Univalence}
-      {X : Type} (U : nat -> X -> HProp) `{IsSigmaAlgebra X}
+  Lemma measurable_sel_inter `{lem : ExcludedMiddle} `{ua : Univalence} `{IsSigmaAlgebra X}
     (mU : forall k, is_measurable (U k)) (s : nat -> Bool) (N : nat)
     : is_measurable (sel_inter U s N).
   Proof.

@@ -53,9 +53,11 @@ Local Open Scope hierarchy_scope.
 
 Section ExpSystem.
 
+  Context `{Funext} {d N : nat} (X : Fin N -> fvec (R := R) d).
+
   (** [Σₙ aₙ xₙ] is [fvec_rec N X a]; its [j]-th coordinate is
       [Σₙ aₙ xₙⱼ]. *)
-  Lemma fvec_rec_coord {d N : nat} (X : Fin N -> fvec (R := R) d) (a : Fin N -> R) (j : Fin d)
+  Lemma fvec_rec_coord (a : Fin N -> R) (j : Fin d)
     : fvec_rec N X a j = sum_fin N (fun i => a i * X i j).
   Proof.
     exact (sum_fin_hom (fun v : fvec (R := R) d => v j) idpath (fun _ _ => idpath) N _).
@@ -63,7 +65,6 @@ Section ExpSystem.
 
   (** The left side of eq. 103, [Σₙ βₙ exp(-⟨xₙ, w⟩) xₙ]. *)
   Definition exp_comb `{lem : ExcludedMiddle} `{ua : Univalence}
-      {d N : nat} (X : Fin N -> fvec (R := R) d)
       (beta : Fin N -> R) (w : fvec (R := R) d) : fvec (R := R) d
     := fvec_rec N X (fun i => beta i * exp (- dot (X i) w)).
 
@@ -114,10 +115,9 @@ Section ExpSystem.
   Qed.
 
   Theorem exp_comb_unique `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {d N : nat} (X : Fin N -> fvec (R := R) d)
       (beta : Fin N -> R) (hb : forall i, 0 < beta i)
     (w1 w2 : fvec (R := R) d) (h1 : span X w1) (h2 : span X w2)
-    (e : exp_comb X beta w1 = (exp_comb X) beta w2)
+    (e : exp_comb beta w1 = exp_comb beta w2)
     : w1 = w2.
   Proof.
     set (v := w1 + - w2).
@@ -125,7 +125,7 @@ Section ExpSystem.
     set (t := fun i => beta i * ((exp (- dot (X i) w1) - exp (- dot (X i) w2))
                                    * (dot (X i) w1 - dot (X i) w2))).
     assert (st : sum_fin N t = 0).
-    { assert (p : dot v (exp_comb X beta w1) - dot v (exp_comb X beta w2) = sum_fin N t).
+    { assert (p : dot v (exp_comb beta w1) - dot v (exp_comb beta w2) = sum_fin N t).
       { unfold exp_comb. rewrite !(dot_comm v), !dot_fvec_rec_l, <- sum_fin_neg, <- sum_fin_plus.
         apply sum_fin_ext. intro i. unfold t, v.
         rewrite dot_plus_r, dot_neg_r. cring_paths. }

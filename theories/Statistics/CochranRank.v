@@ -63,10 +63,12 @@ Qed.
 
 Section CochranRank.
 
+  Context `{Funext}.
+
   #[local] Existing Instance R_decpaths.
 
   Theorem cochran_rank_idempotent `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {k n : nat} (A : Fin k -> matrix (R := R) n n)
+      {k n : nat} (A : Fin k -> matrix (R := R) n n)
     (hsum : forall u v, sum_fin k (fun i => A i u v) = identity_matrix n u v)
     (hr : sum_fin k (fun i => matrix_rank (A i)) = n) (j : Fin k)
     : idempotent (A j).
@@ -98,7 +100,7 @@ Section CochranRank.
 
   (** Gentle's remark after Theorem 5.12, with [A = I]. *)
   Theorem cochran_rank `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {k n : nat} (A : Fin k -> matrix (R := R) n n)
+      {k n : nat} (A : Fin k -> matrix (R := R) n n)
     (hs : forall i, matrix_symmetric (A i))
     (hsum : forall u v, sum_fin k (fun i => A i u v) = identity_matrix n u v)
     (hr : sum_fin k (fun i => matrix_rank (A i)) = n)

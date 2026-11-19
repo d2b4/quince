@@ -89,12 +89,13 @@ Qed.
 
 Section Directional.
 
-  Lemma add_scalar_zero `{ua : Univalence}
-      `{H : Funext} {n : nat} (x v : fvec (R := R) n) : x + scalar 0 v = x.
+  Context `{Funext}.
+
+  Lemma add_scalar_zero `{ua : Univalence} {n : nat} (x v : fvec (R := R) n) : x + scalar 0 v = x.
   Proof. apply path_forall; intro i. change (x i + 0 * v i = x i). cring_paths. Qed.
 
   Theorem deriv_directional `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {n m : nat} (f : fvec (R := R) n -> fvec (R := R) m) (x : fvec n)
+      {n m : nat} (f : fvec (R := R) n -> fvec (R := R) m) (x : fvec n)
     (L : fvec n -> fvec m) (hf : HasDerivativeAt f x L) (v : fvec n) (i : Fin m)
     : directional f x v i (L v i).
   Proof.
@@ -152,7 +153,7 @@ Section Directional.
   (** * 4. Uniqueness and the Jacobian *)
 
   Corollary deriv_unique `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {n m : nat} (f : fvec (R := R) n -> fvec (R := R) m) (x : fvec n)
+      {n m : nat} (f : fvec (R := R) n -> fvec (R := R) m) (x : fvec n)
     (L L' : fvec n -> fvec m) (hL : HasDerivativeAt f x L) (hL' : HasDerivativeAt f x L')
     : L = L'.
   Proof.
@@ -162,14 +163,14 @@ Section Directional.
   Qed.
 
   Corollary deriv_partial `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {n m : nat} (f : fvec (R := R) n -> fvec (R := R) m) (x : fvec n)
+      {n m : nat} (f : fvec (R := R) n -> fvec (R := R) m) (x : fvec n)
     (L : fvec n -> fvec m) (hf : HasDerivativeAt f x L) (j : Fin n) (i : Fin m)
     : partial f x j i (matrix_of_hom L i j).
   Proof. exact (deriv_directional f x L hf (fbasis n j) i). Qed.
 
   (** A derivative is the matrix of the partial derivatives. *)
   Theorem deriv_jacobian `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {n m : nat} (f : fvec (R := R) n -> fvec (R := R) m) (x : fvec n)
+      {n m : nat} (f : fvec (R := R) n -> fvec (R := R) m) (x : fvec n)
     (L : fvec n -> fvec m) (hf : HasDerivativeAt f x L) (J : matrix (R := R) m n)
     (hJ : forall i j, partial f x j i (J i j))
     : forall v, L v = matrix_apply J v.
@@ -182,7 +183,7 @@ Section Directional.
   Qed.
 
   Corollary partial_matrix_apply `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {n m : nat} (A : matrix (R := R) m n) (x : fvec n)
+      {n m : nat} (A : matrix (R := R) m n) (x : fvec n)
     (j : Fin n) (i : Fin m)
     : partial (matrix_apply A) x j i (A i j).
   Proof.

@@ -41,11 +41,13 @@ Local Open Scope hierarchy_scope.
 
 Section DyadicInf.
 
+  Context {X : Type} `{IsTopology X}
+    (u : nat -> dyadic_stage X) (gu : forall n, dyadic_stage_good n (u n))
+    (ru : forall n, dyadic_stage_refines (u n) (u (S n))).
+
   #[local] Existing Instance open_R.
 
-  Lemma dyadic_stage_iter
-      {X : Type} (u : nat -> dyadic_stage X) (ru : forall n, dyadic_stage_refines (u n) (u (S n)))
-      (j n k : nat) (x : X)
+  Lemma dyadic_stage_iter (j n k : nat) (x : X)
     : fst (u (j + n)%nat) (double_iter j k) x <-> fst (u n) k x.
   Proof.
     induction j as [| j IH]; [exact (idmap, idmap) |].
@@ -54,7 +56,6 @@ Section DyadicInf.
   Qed.
 
   Lemma dyadic_stage_mono_level `{lem : ExcludedMiddle}
-      {X : Type} {H : Open X} (u : nat -> dyadic_stage X) (gu : forall n, dyadic_stage_good n (u n))
       (n k k' : nat) (l : (k <= k')%nat) (x : X) (v : fst (u n) k x)
     : fst (u n) k' x.
   Proof.
@@ -64,25 +65,21 @@ Section DyadicInf.
 
   (** [V_r] lies in [V_r'] when [r ≤ r'], compared at a common level. *)
   Lemma dyadic_stage_mono `{lem : ExcludedMiddle} `{ua : Univalence}
-      {X : Type} {H : Open X} (u : nat -> dyadic_stage X) (gu : forall n, dyadic_stage_good n (u n))
-      (ru : forall n, dyadic_stage_refines (u n) (u (S n)))
       (k n k' m : nat) (h : dyadic k n ≤ dyadic k' m) (x : X)
     (v : fst (u n) k x)
     : fst (u m) k' x.
   Proof.
-    pose proof (snd (dyadic_stage_iter u ru m n k x) v) as va. rewrite (nat_add_comm m n) in va.
+    pose proof (snd (dyadic_stage_iter m n k x) v) as va. rewrite (nat_add_comm m n) in va.
     assert (ea : dyadic (double_iter m k) (n + m) = dyadic k n)
       by (rewrite <- (nat_add_comm m n); exact (dyadic_iter m k n)).
     pose proof (dyadic_iter n k' m) as eb.
-    apply (fst (dyadic_stage_iter u ru n m k' x)). refine (dyadic_stage_mono_level u gu _ _ _ _ x va).
+    apply (fst (dyadic_stage_iter n m k' x)). refine (dyadic_stage_mono_level _ _ _ _ x va).
     apply (dyadic_le_nat _ _ (n + m)%nat). rewrite ea, eb. exact h.
   Qed.
 
   (** The infimum of the dyadics [k / 2^n] with [x] in [V_{k/2^n}]: [fun_inf] over
       those [(k, n)], which [0] bounds below and [(2, 0)] inhabits. *)
-  Lemma dyadic_inf_spec `{lem : ExcludedMiddle} `{ua : Univalence}
-      {X : Type} {H : Open X} (u : nat -> dyadic_stage X) (gu : forall n, dyadic_stage_good n (u n))
-      (x : X)
+  Lemma dyadic_inf_spec `{lem : ExcludedMiddle} `{ua : Univalence} (x : X)
     : {c : R & (forall k n, fst (u n) k x -> c ≤ dyadic k n)
                * (forall r, (forall k n, fst (u n) k x -> r ≤ dyadic k n) -> r ≤ c)
                * (forall e, 0 < e -> merely {kn : nat * nat & fst (u (snd kn)) (fst kn) x
@@ -102,126 +99,103 @@ Section DyadicInf.
   Qed.
 
   Definition dyadic_inf `{lem : ExcludedMiddle} `{ua : Univalence}
-      {X : Type} {H : Open X} (u : nat -> dyadic_stage X) (gu : forall n, dyadic_stage_good n (u n))
-      (x : X) : R := (dyadic_inf_spec u gu x).1.
+      (x : X) : R := (dyadic_inf_spec x).1.
 
   Definition dyadic_inf_le `{lem : ExcludedMiddle} `{ua : Univalence}
-      {X : Type} {H : Open X} (u : nat -> dyadic_stage X) (gu : forall n, dyadic_stage_good n (u n))
-      (x : X) (k n : nat) (v : fst (u n) k x) : dyadic_inf u gu x ≤ dyadic k n
-    := fst (fst (dyadic_inf_spec u gu x).2) k n v.
+      (x : X) (k n : nat) (v : fst (u n) k x) : dyadic_inf x ≤ dyadic k n
+    := fst (fst (dyadic_inf_spec x).2) k n v.
 
-  Definition dyadic_inf_greatest `{lem : ExcludedMiddle} `{ua : Univalence}
-      {X : Type} {H : Open X} (u : nat -> dyadic_stage X) (gu : forall n, dyadic_stage_good n (u n))
-      (x : X) (r : R)
+  Definition dyadic_inf_greatest `{lem : ExcludedMiddle} `{ua : Univalence} (x : X) (r : R)
     (h : forall k n, fst (u n) k x -> r ≤ dyadic k n)
-    : r ≤ (dyadic_inf u gu) x
-    := snd (fst (dyadic_inf_spec u gu x).2) r h.
+    : r ≤ dyadic_inf x
+    := snd (fst (dyadic_inf_spec x).2) r h.
 
   Definition dyadic_inf_approx `{lem : ExcludedMiddle} `{ua : Univalence}
-      {X : Type} {H : Open X} (u : nat -> dyadic_stage X) (gu : forall n, dyadic_stage_good n (u n))
       (x : X) (e : R) (he : 0 < e)
     : merely {kn : nat * nat & fst (u (snd kn)) (fst kn) x
-                               * (dyadic (fst kn) (snd kn) < (dyadic_inf u gu) x + e)}%type
-    := snd (dyadic_inf_spec u gu x).2 e he.
+                               * (dyadic (fst kn) (snd kn) < dyadic_inf x + e)}%type
+    := snd (dyadic_inf_spec x).2 e he.
 
-  Lemma dyadic_inf_nonneg `{lem : ExcludedMiddle} `{ua : Univalence}
-      {X : Type} {H : Open X} (u : nat -> dyadic_stage X) (gu : forall n, dyadic_stage_good n (u n))
-      (x : X) : 0 ≤ (dyadic_inf u gu) x.
-  Proof. apply (dyadic_inf_greatest u gu). intros k n _. exact (dyadic_nonneg k n). Qed.
+  Lemma dyadic_inf_nonneg `{lem : ExcludedMiddle} `{ua : Univalence} (x : X) : 0 ≤ dyadic_inf x.
+  Proof. apply dyadic_inf_greatest. intros k n _. exact (dyadic_nonneg k n). Qed.
 
   (** [V_{(2^n + 1)/2^n}] is the whole space, for every [n]. *)
-  Lemma dyadic_inf_le_one `{lem : ExcludedMiddle} `{ua : Univalence}
-      {X : Type} {H : Open X} (u : nat -> dyadic_stage X) (gu : forall n, dyadic_stage_good n (u n))
-      (x : X) : dyadic_inf u gu x ≤ 1.
+  Lemma dyadic_inf_le_one `{lem : ExcludedMiddle} `{ua : Univalence} (x : X) : dyadic_inf x ≤ 1.
   Proof.
-    destruct (Rle_lt_dec (dyadic_inf u gu x) 1) as [le | lt]; [exact le |].
-    assert (p : 0 < (dyadic_inf u gu) x - 1) by linarith.
+    destruct (Rle_lt_dec (dyadic_inf x) 1) as [le | lt]; [exact le |].
+    assert (p : 0 < dyadic_inf x - 1) by linarith.
     pose proof (half_pow_small _ p) as h. strip_truncations. destruct h as [n hn].
-    pose proof (dyadic_inf_le u gu x _ n (snd (gu n) (S (nat_pow 2 n)) x (leq_refl _))) as l.
+    pose proof (dyadic_inf_le x _ n (snd (gu n) (S (nat_pow 2 n)) x (leq_refl _))) as l.
     rewrite dyadic_S, dyadic_pow2 in l. linarith.
   Qed.
 
   Lemma open_dyadic_inf_lt `{lem : ExcludedMiddle} `{ua : Univalence}
-      {X : Type} {H : Open X} `{H0 : !IsTopology X} (u : nat -> dyadic_stage X)
-      (gu : forall n, dyadic_stage_good n (u n))
-      (a : R) : is_open (fun x => Build_HProp (dyadic_inf u gu x < a)).
+      (a : R) : is_open (fun x => Build_HProp (dyadic_inf x < a)).
   Proof.
     refine (open_of_cover _ (fun i : {kn : nat * nat & dyadic (fst kn) (snd kn) < a}
                                => fst (u (snd i.1)) (fst i.1)) _ _ _).
     - intros i. exact (fst (fst (gu _)) _).
-    - intros [[k n] l] x v. cbn in *. pose proof (dyadic_inf_le u gu x k n v). linarith.
-    - intros x l. cbn in l. assert (p : 0 < a - (dyadic_inf u gu) x) by linarith.
-      pose proof (dyadic_inf_approx u gu x _ p) as h. strip_truncations.
+    - intros [[k n] l] x v. cbn in *. pose proof (dyadic_inf_le x k n v). linarith.
+    - intros x l. cbn in l. assert (p : 0 < a - dyadic_inf x) by linarith.
+      pose proof (dyadic_inf_approx x _ p) as h. strip_truncations.
       destruct h as [[k n] [v l']]. refine (tr (((k, n); _); v)). cbn in *. linarith.
   Qed.
 
   (** On [W_{k/2^n}] the value is at least [k / 2^n]: a point of a smaller [V_r] would lie
       in [V_{k/2^n}], which [W_{k/2^n}] misses. *)
   Lemma dyadic_inf_ge_sep `{lem : ExcludedMiddle} `{ua : Univalence}
-      {X : Type} {H : Open X} (u : nat -> dyadic_stage X) (gu : forall n, dyadic_stage_good n (u n))
-      (ru : forall n, dyadic_stage_refines (u n) (u (S n)))
-      (k n : nat) (x : X) (w : snd (u n) k x) : dyadic k n ≤ (dyadic_inf u gu) x.
+      (k n : nat) (x : X) (w : snd (u n) k x) : dyadic k n ≤ dyadic_inf x.
   Proof.
-    apply (dyadic_inf_greatest u gu). intros k' n' v'.
+    apply dyadic_inf_greatest. intros k' n' v'.
     destruct (Rle_lt_dec (dyadic k n) (dyadic k' n')) as [le | lt]; [exact le |].
-    elim (snd (fst (snd (fst (gu n)) k)) x (dyadic_stage_mono u gu ru k' n' k n (Rlt_le_incl _ _ lt) x v') w).
+    elim (snd (fst (snd (fst (gu n)) k)) x (dyadic_stage_mono k' n' k n (Rlt_le_incl _ _ lt) x v') w).
   Qed.
 
   (** Above [a ≥ 0], a point lies in some [W_{k/2^n}] with [a < k/2^n], since two
       neighbouring dyadics fit between [a] and the value. *)
   Lemma dyadic_inf_gt_sep `{lem : ExcludedMiddle} `{ua : Univalence}
-      {X : Type} {H : Open X} (u : nat -> dyadic_stage X) (gu : forall n, dyadic_stage_good n (u n))
-      (a : R) (ha : 0 ≤ a) (x : X) (l : a < (dyadic_inf u gu) x)
+      (a : R) (ha : 0 ≤ a) (x : X) (l : a < dyadic_inf x)
     : merely {kn : nat * nat & (a < dyadic (fst kn) (snd kn)) * snd (u (snd kn)) (fst kn) x}%type.
   Proof.
-    assert (p : 0 < (dyadic_inf u gu x - a) / 2) by linarith.
+    assert (p : 0 < (dyadic_inf x - a) / 2) by linarith.
     pose proof (half_pow_small _ p) as h. strip_truncations. destruct h as [n hn].
     pose proof (dyadic_above a ha n) as h. strip_truncations. destruct h as [k [l1 l2]].
     refine (tr ((k, n); (l1, _))). apply (snd (snd (fst (gu n)) k)). intros v.
-    pose proof (dyadic_inf_le u gu x (S k) n v) as l3. rewrite dyadic_S in l3. cbn in *. linarith.
+    pose proof (dyadic_inf_le x (S k) n v) as l3. rewrite dyadic_S in l3. cbn in *. linarith.
   Qed.
 
   Lemma open_dyadic_inf_gt `{lem : ExcludedMiddle} `{ua : Univalence}
-      {X : Type} {H : Open X} `{H0 : !IsTopology X} (u : nat -> dyadic_stage X)
-      (gu : forall n, dyadic_stage_good n (u n))
-      (ru : forall n, dyadic_stage_refines (u n) (u (S n)))
-      (a : R) : is_open (fun x => Build_HProp (a < (dyadic_inf u gu) x)).
+      (a : R) : is_open (fun x => Build_HProp (a < dyadic_inf x)).
   Proof.
     destruct (Rle_lt_dec 0 a) as [ha | ha].
     2: { refine (open_ext ⊤ _ (fun x _ => _) (fun _ _ => tt) open_top). cbn.
-         pose proof (dyadic_inf_nonneg u gu x). linarith. }
+         pose proof (dyadic_inf_nonneg x). linarith. }
     refine (open_of_cover _ (fun i : {kn : nat * nat & a < dyadic (fst kn) (snd kn)}
                                => snd (u (snd i.1)) (fst i.1)) _ _ _).
     - intros i. exact (fst (fst (snd (fst (gu _)) _))).
-    - intros [[k n] l] x w. cbn in *. pose proof (dyadic_inf_ge_sep u gu ru k n x w). linarith.
-    - intros x l. pose proof (dyadic_inf_gt_sep u gu a ha x l) as h. strip_truncations.
+    - intros [[k n] l] x w. cbn in *. pose proof (dyadic_inf_ge_sep k n x w). linarith.
+    - intros x l. pose proof (dyadic_inf_gt_sep a ha x l) as h. strip_truncations.
       destruct h as [kn [l1 w]]. exact (tr ((kn; l1); w)).
   Qed.
 
-  Lemma continuous_dyadic_inf `{lem : ExcludedMiddle} `{ua : Univalence}
-      {X : Type} {H : Open X} `{H0 : !IsTopology X} (u : nat -> dyadic_stage X)
-      (gu : forall n, dyadic_stage_good n (u n))
-      (ru : forall n, dyadic_stage_refines (u n) (u (S n))) : IsContinuous (dyadic_inf u gu).
-  Proof. exact (continuous_of_level_sets _ (open_dyadic_inf_lt u gu) (open_dyadic_inf_gt u gu ru)). Qed.
+  Lemma continuous_dyadic_inf `{lem : ExcludedMiddle} `{ua : Univalence} : IsContinuous dyadic_inf.
+  Proof. exact (continuous_of_level_sets _ open_dyadic_inf_lt open_dyadic_inf_gt). Qed.
 
   Lemma dyadic_inf_zero `{lem : ExcludedMiddle} `{ua : Univalence}
-      {X : Type} {H : Open X} (u : nat -> dyadic_stage X) (gu : forall n, dyadic_stage_good n (u n))
-      (x : X) (v : fst (u 0%nat) 0%nat x) : dyadic_inf u gu x = 0.
+      (x : X) (v : fst (u 0%nat) 0%nat x) : dyadic_inf x = 0.
   Proof.
-    pose proof (dyadic_inf_le u gu x 0 0 v) as l.
+    pose proof (dyadic_inf_le x 0 0 v) as l.
     assert (z : dyadic 0 0 = 0) by (unfold dyadic; cbn; cring_paths). rewrite z in l.
-    exact (Rle_antisym _ _ l (dyadic_inf_nonneg u gu x)).
+    exact (Rle_antisym _ _ l (dyadic_inf_nonneg x)).
   Qed.
 
   Lemma dyadic_inf_one `{lem : ExcludedMiddle} `{ua : Univalence}
-      {X : Type} {H : Open X} (u : nat -> dyadic_stage X) (gu : forall n, dyadic_stage_good n (u n))
-      (ru : forall n, dyadic_stage_refines (u n) (u (S n)))
-      (x : X) (nv : fst (u 0%nat) 1%nat x -> Empty) : dyadic_inf u gu x = 1.
+      (x : X) (nv : fst (u 0%nat) 1%nat x -> Empty) : dyadic_inf x = 1.
   Proof.
-    refine (Rle_antisym _ _ (dyadic_inf_le_one u gu x) (dyadic_inf_greatest u gu x 1 (fun k n v => _))).
+    refine (Rle_antisym _ _ (dyadic_inf_le_one x) (dyadic_inf_greatest x 1 (fun k n v => _))).
     pose proof (dyadic_pow2 0) as e1.
     destruct (Rle_lt_dec (dyadic k n) (dyadic 1 0)) as [le | lt].
-    - elim (nv (dyadic_stage_mono u gu ru k n 1 0 le x v)).
+    - elim (nv (dyadic_stage_mono k n 1 0 le x v)).
     - change (dyadic 1 0) with (dyadic (nat_pow 2 0) 0) in lt. rewrite e1 in lt.
       exact (Rlt_le_incl _ _ lt).
   Qed.
@@ -233,11 +207,12 @@ End DyadicInf.
 
 Section Urysohn.
 
+  Context {X : Type} `{IsTopology X} `{!IsNormal X}.
+
   #[local] Existing Instance open_R.
 
   (** Badzioch's Theorem 10.1. *)
   Theorem urysohn `{lem : ExcludedMiddle} `{ua : Univalence}
-      {X : Type} {H : Open X} `{H0 : !IsTopology X} `{IsNormal0 : !IsNormal X}
       `{HasDependentChoice (nat * dyadic_stage X)} (A B : X -> HProp)
     (cA : closed A) (cB : closed B) (disj : forall x, A x -> B x -> Empty)
     : merely {f : X -> R & IsContinuous f * (forall x, (0 ≤ f x) * (f x ≤ 1))

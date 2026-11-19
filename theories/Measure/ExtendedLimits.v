@@ -34,10 +34,12 @@ Local Open Scope hierarchy_scope.
 
 Section Limits.
 
+  Context `{Funext}.
+
   (** * 1. Suprema and terms *)
 
   Lemma lt_sup_seq `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} (w : nat -> ennreal) (a : ennreal) (h : ~ (sup_seq w ≤ a))
+      (w : nat -> ennreal) (a : ennreal) (h : ~ (sup_seq w ≤ a))
     : merely {n : nat & ~ (w n ≤ a)}.
   Proof.
     destruct (LEM (merely {n : nat & ~ (w n ≤ a)}) _) as [p | p]; [exact p |].
@@ -47,18 +49,17 @@ Section Limits.
   Qed.
 
   Lemma lt_inf_e `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} (w : nat -> ennreal) (a : ennreal) (h : ~ (inf_e w ≤ a)) (k : nat)
+      (w : nat -> ennreal) (a : ennreal) (h : ~ (inf_e w ≤ a)) (k : nat)
     : ~ (w k ≤ a).
   Proof. intros q. exact (h (transitivity (inf_e_le w k) q)). Qed.
 
   Example lt_sup_seq_const `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} (a : ennreal) (h : ~ (a ≤ 0)) : merely {n : nat & ~ ((fun _ => a) n ≤ 0)}.
+      (a : ennreal) (h : ~ (a ≤ 0)) : merely {n : nat & ~ ((fun _ => a) n ≤ 0)}.
   Proof. refine (lt_sup_seq _ 0 _). rewrite sup_seq_const. exact h. Qed.
 
   (** * 2. Lower limits of real sequences *)
 
-  Theorem of_real_le_liminf `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} (a : nat -> R) (L : R)
+  Theorem of_real_le_liminf `{lem : ExcludedMiddle} `{ua : Univalence} (a : nat -> R) (L : R)
     (h : forall eps, 0 < eps -> merely {N : nat & forall k, L - eps ≤ a (k + N)%nat})
     : of_real L ≤ liminf_e (fun n => of_real (a n)).
   Proof.
@@ -75,7 +76,7 @@ Section Limits.
   Qed.
 
   Corollary of_real_le_liminf_cv `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} (a : nat -> R) (L : R) (c : Un_cv a L)
+      (a : nat -> R) (L : R) (c : Un_cv a L)
     : of_real L ≤ liminf_e (fun n => of_real (a n)).
   Proof.
     apply of_real_le_liminf. intros eps pe.
@@ -87,7 +88,7 @@ Section Limits.
   Qed.
 
   Theorem liminf_ge_of_real `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} (a : nat -> R) (ha : forall n, 0 ≤ a n) (L : R)
+      (a : nat -> R) (ha : forall n, 0 ≤ a n) (L : R)
     (h : of_real L ≤ liminf_e (fun n => of_real (a n))) (eps : R) (pe : 0 < eps)
     : merely {N : nat & forall k, L - eps < a (k + N)%nat}.
   Proof.

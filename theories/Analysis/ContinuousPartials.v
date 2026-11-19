@@ -72,8 +72,10 @@ Qed.
 
 Section ContinuousPartials.
 
+  Context `{Funext}.
+
   Theorem continuous_partials_gradient `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {n : nat} (f : fvec (R := R) n -> R) (x : fvec n)
+      {n : nat} (f : fvec (R := R) n -> R) (x : fvec n)
     (D : fvec n -> fvec n) (r : R) (pr : 0 < r)
     (hD : forall k, dot k k < r -> forall j, rpartial f (x + k) j (D (x + k) j))
     (hc : continuous_at_vec D x)
@@ -163,7 +165,7 @@ Section ContinuousPartials.
   (** A map whose coordinates have the rows of [J] as gradients has the
       derivative [J]. *)
   Theorem deriv_of_coordinates `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {n m : nat} (f : fvec (R := R) n -> fvec (R := R) m)
+      {n m : nat} (f : fvec (R := R) n -> fvec (R := R) m)
     (x : fvec n) (J : matrix (R := R) m n)
     (hf : forall i, HasGradientAt (fun y => f y i) x (J i))
     : HasDerivativeAt f x (matrix_apply J).
@@ -208,7 +210,7 @@ Section ContinuousPartials.
       continuous at [x] give the derivative, the Jacobian of the
       partials at [x]. *)
   Corollary continuous_partials_deriv `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {n m : nat} (f : fvec (R := R) n -> fvec (R := R) m)
+      {n m : nat} (f : fvec (R := R) n -> fvec (R := R) m)
     (x : fvec n) (D : fvec n -> matrix (R := R) m n) (r : R) (pr : 0 < r)
     (hD : forall k, dot k k < r
           -> forall i j, rpartial (fun y => f y i) (x + k) j (D (x + k) i j))

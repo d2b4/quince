@@ -48,8 +48,9 @@ Qed.
 
 Section Restrict.
 
-  Lemma inlist_restrict
-      (I : nat -> R * R) (N i : nat) (p : (i <= N)%nat) : InList (I i) (list_restrict I (S N)).
+  Context (I : nat -> R * R).
+
+  Lemma inlist_restrict (N i : nat) (p : (i <= N)%nat) : InList (I i) (list_restrict I (S N)).
   Proof.
     induction N as [| N IH].
     - destruct (path_zero_leq_zero_r _ p)^. exact (inl idpath).
@@ -59,7 +60,7 @@ Section Restrict.
       + left. exact (IH q).
   Qed.
 
-  Lemma restrict_inlist (I : nat -> R * R) (N : nat) (q : R * R) (j : InList q (list_restrict I N))
+  Lemma restrict_inlist (N : nat) (q : R * R) (j : InList q (list_restrict I N))
     : merely {i : nat & I i = q}.
   Proof.
     induction N as [| N IH].
@@ -70,7 +71,7 @@ Section Restrict.
       + exact (tr (N; e)).
   Qed.
 
-  Lemma length_sum_restrict `{ua : Univalence} (I : nat -> R * R) (N : nat)
+  Lemma length_sum_restrict `{ua : Univalence} (N : nat)
     : length_sum (list_restrict I (S N)) = sum_f_R0 (interval_length I) N.
   Proof.
     induction N as [| N IH].

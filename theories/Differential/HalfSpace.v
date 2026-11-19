@@ -78,10 +78,12 @@ Example issmoothhalf_at `{lem : ExcludedMiddle} `{ua : Univalence}
 
 Section HalfSpace.
 
+  Context `{Funext}.
+
   (** ** Open subsets *)
 
   Lemma coord_sq_le_dot `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {n : nat} (k : fvec (R := R) n) (j : Fin n) : k j * k j ≤ dot k k.
+      {n : nat} (k : fvec (R := R) n) (j : Fin n) : k j * k j ≤ dot k k.
   Proof.
     pose proof (cauchy_schwarz k (fbasis n j)) as h.
     rewrite (dot_fbasis_r k j), (dot_fbasis_r (fbasis n j) j) in h.
@@ -92,7 +94,7 @@ Section HalfSpace.
 
   (** A point off the boundary has a ball inside [A]. *)
   Lemma isopenhalf_interior `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {n : nat} (A : fvec (R := R) n.+1 -> HProp) (oA : IsOpenHalf A)
+      {n : nat} (A : fvec (R := R) n.+1 -> HProp) (oA : IsOpenHalf A)
     (y : fvec (R := R) n.+1) (ay : A y) (hy : y fin_zero < 0)
     : merely {r : R & prod (0 < r) (forall k, dot k k < r -> A (y + k))}.
   Proof.
@@ -125,7 +127,7 @@ Section HalfSpace.
   Qed.
 
   Theorem issmoothhalf_idmap `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {n : nat} (A : fvec (R := R) n.+1 -> HProp)
+      {n : nat} (A : fvec (R := R) n.+1 -> HProp)
     : IsSmoothHalf A idmap.
   Proof.
     refine (issmoothhalf_restrict A (fun _ => Build_HProp Unit) isopenvec_full
@@ -134,7 +136,7 @@ Section HalfSpace.
   Qed.
 
   Lemma issmoothmapon_continuous `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {n m : nat} (W : fvec (R := R) n -> HProp) (oW : IsOpenVec W)
+      {n m : nat} (W : fvec (R := R) n -> HProp) (oW : IsOpenVec W)
     (F : fvec (R := R) n -> fvec (R := R) m) (hF : IsSmoothMapOn W F)
     (x : fvec (R := R) n) (wx : W x)
     : continuous_at_vec F x.
@@ -145,7 +147,7 @@ Section HalfSpace.
   Qed.
 
   Theorem issmoothhalf_compose `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {n m k : nat} (A : fvec (R := R) n.+1 -> HProp)
+      {n m k : nat} (A : fvec (R := R) n.+1 -> HProp)
     (B : fvec (R := R) m.+1 -> HProp) (f : fvec (R := R) n.+1 -> fvec (R := R) m.+1)
     (g : fvec (R := R) m.+1 -> fvec (R := R) k) (hAB : forall y, A y -> B (f y))
     (hf : IsSmoothHalf A f) (hg : IsSmoothHalf B g)

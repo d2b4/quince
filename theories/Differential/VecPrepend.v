@@ -18,7 +18,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Types.Universe.
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import FinSets Operations Notations Update CRingTactic.
 From Quince.Reals Require Import Axioms.
@@ -49,7 +49,9 @@ Proof. unfold fprepend. rewrite fpick_skip. reflexivity. Qed.
 
 Section Prepend.
 
-  Lemma fprepend_update `{H : Funext} {V : Type} {k : nat} (a b : V) (v : Fin k -> V)
+  Context `{Funext}.
+
+  Lemma fprepend_update {V : Type} {k : nat} (a b : V) (v : Fin k -> V)
     : fprepend a v = update (fprepend b v) fin_zero a.
   Proof.
     apply path_forall. refine (fskip_cases k fin_zero _ _ _).
@@ -60,8 +62,7 @@ Section Prepend.
 
   (** A multilinear map is linear in the first slot:
       [b (a, v) = Σₗ aₗ b (eₗ, v)]. *)
-  Lemma multilinear_fprepend `{ua : Univalence}
-      `{H : Funext} {n k : nat} (b : (Fin k.+1 -> fvec (R := R) n) -> R)
+  Lemma multilinear_fprepend `{ua : Univalence} {n k : nat} (b : (Fin k.+1 -> fvec (R := R) n) -> R)
     `{!IsMultilinear (R := R) (M := fun _ => fvec (R := R) n) b}
     (a : fvec (R := R) n) (v : Fin k -> fvec (R := R) n)
     : b (fprepend a v) = sum_fin n (fun l => a l * b (fprepend (fbasis n l) v)).
@@ -78,7 +79,7 @@ Section Prepend.
     apply sum_fin_ext; intro l. rewrite e. exact (modulehom_scalar f (a l) (fbasis n l)).
   Qed.
 
-  Lemma fprepend_plus `{ua : Univalence} `{H : Funext} {k : nat} (t u : fvec (R := R) k)
+  Lemma fprepend_plus `{ua : Univalence} {k : nat} (t u : fvec (R := R) k)
     : fprepend 0 (t + u) = fprepend 0 t + fprepend 0 u.
   Proof.
     apply path_forall. refine (fskip_cases k fin_zero _ _ _).
@@ -90,7 +91,7 @@ Section Prepend.
       rewrite !fprepend_skip. reflexivity.
   Qed.
 
-  Lemma fprepend_scalar `{ua : Univalence} `{H : Funext} {k : nat} (c : R) (t : fvec (R := R) k)
+  Lemma fprepend_scalar `{ua : Univalence} {k : nat} (c : R) (t : fvec (R := R) k)
     : fprepend 0 (scalar c t) = scalar c (fprepend 0 t).
   Proof.
     apply path_forall. refine (fskip_cases k fin_zero _ _ _).

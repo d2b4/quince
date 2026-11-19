@@ -49,8 +49,10 @@ Qed.
 
 Section Line.
 
+  Context `{Funext}.
+
   Theorem bolzano_weierstrass `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} (u : nat -> R) (M : R) (hb : forall n, Rabs (u n) ≤ M)
+      (u : nat -> R) (M : R) (hb : forall n, Rabs (u n) ≤ M)
     : {φ : nat -> nat & increasing_index φ * {l : R & Un_cv (fun k => u (φ k)) l}}.
   Proof.
     destruct (monotone_subsequence u) as [φ [hφ [g | d]]]; exists φ; split; try exact hφ.

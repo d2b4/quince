@@ -48,19 +48,18 @@ Local Open Scope hierarchy_scope.
 
 Section Potential.
 
-  Definition exp_pot `{lem : ExcludedMiddle} `{ua : Univalence}
-      {d N : nat} (X : Fin N -> fvec (R := R) d) (alpha beta : Fin N -> R) (w : fvec (R := R) d) : R
+  Context `{Funext} {d N : nat} (X : Fin N -> fvec (R := R) d)
+    (alpha beta : Fin N -> R).
+
+  Definition exp_pot `{lem : ExcludedMiddle} `{ua : Univalence} (w : fvec (R := R) d) : R
     := sum_fin N (fun i => beta i * exp (- dot (X i) w) + alpha i * dot (X i) w).
 
   Definition exp_pot_grad `{lem : ExcludedMiddle} `{ua : Univalence}
-      {d N : nat} (X : Fin N -> fvec (R := R) d) (alpha beta : Fin N -> R)
       (w : fvec (R := R) d) : fvec (R := R) d
     := fvec_rec N X (fun i => alpha i - beta i * exp (- dot (X i) w)).
 
-  Theorem exp_pot_gradient `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {d N : nat} (X : Fin N -> fvec (R := R) d) (alpha beta : Fin N -> R)
-      (w : fvec (R := R) d)
-    : HasGradientAt (exp_pot X alpha beta) w (exp_pot_grad X alpha beta w).
+  Theorem exp_pot_gradient `{lem : ExcludedMiddle} `{ua : Univalence} (w : fvec (R := R) d)
+    : HasGradientAt exp_pot w (exp_pot_grad w).
   Proof.
     assert (dphi : forall i u, derivable_pt_lim (fun y => beta i * exp (- y) + alpha i * y) u
                                  (alpha i - beta i * exp (- u))).
@@ -80,12 +79,11 @@ Section Potential.
   Qed.
 
   (** [Σ ⟨xₙ, w⟩²]. *)
-  Definition data_quad {d N : nat} (X : Fin N -> fvec (R := R) d) (w : fvec (R := R) d) : R
+  Definition data_quad (w : fvec (R := R) d) : R
     := sum_fin N (fun i => dot (X i) w * dot (X i) w).
 
-  Theorem data_quad_gradient `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {d N : nat} (X : Fin N -> fvec (R := R) d) (w : fvec (R := R) d)
-    : HasGradientAt (data_quad X) w (fvec_rec N X (fun i => 2 * dot (X i) w)).
+  Theorem data_quad_gradient `{lem : ExcludedMiddle} `{ua : Univalence} (w : fvec (R := R) d)
+    : HasGradientAt data_quad w (fvec_rec N X (fun i => 2 * dot (X i) w)).
   Proof.
     assert (dphi : forall u, derivable_pt_lim (fun y => y * y) u (2 * u)).
     { intro u.
@@ -100,10 +98,8 @@ Section Potential.
   Qed.
 
   (** The gradient is [ŵ] less the left side of eq. 103. *)
-  Lemma exp_pot_grad_split `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {d N : nat} (X : Fin N -> fvec (R := R) d) (alpha beta : Fin N -> R)
-      (w : fvec (R := R) d)
-    : exp_pot_grad X alpha beta w = fvec_rec N X alpha + - exp_comb X beta w.
+  Lemma exp_pot_grad_split `{lem : ExcludedMiddle} `{ua : Univalence} (w : fvec (R := R) d)
+    : exp_pot_grad w = fvec_rec N X alpha + - exp_comb X beta w.
   Proof.
     apply path_forall; intro j. unfold exp_pot_grad, exp_comb.
     change (fvec_rec N X (fun i => alpha i - beta i * exp (- dot (X i) w)) j

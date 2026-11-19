@@ -41,10 +41,11 @@ Example line_point_at {n : nat} (x h : fvec (R := R) n) (t : R) (k : Fin n)
 
 Section LineDerivative.
 
+  Context `{fe : Funext}.
+
   (** * 1. The derivative along a line *)
 
-  Lemma line_point_shift `{ua : Univalence}
-      `{fe : Funext} {n : nat} (x h : fvec (R := R) n) (t s : R)
+  Lemma line_point_shift `{ua : Univalence} {n : nat} (x h : fvec (R := R) n) (t s : R)
     : line_point x h t + scalar s h = line_point x h (t + s).
   Proof.
     apply path_forall; intro k.
@@ -52,7 +53,7 @@ Section LineDerivative.
   Qed.
 
   Theorem line_deriv `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{fe : Funext} {n : nat} (f : fvec (R := R) n -> R) (x h g : fvec n) (t : R)
+      {n : nat} (f : fvec (R := R) n -> R) (x h g : fvec n) (t : R)
     (hf : HasGradientAt f (line_point x h t) g)
     : derivable_pt_lim (fun s => f (line_point x h s)) t (dot g h).
   Proof.
@@ -77,7 +78,7 @@ Section LineDerivative.
 
   (** Over any finite type, through an enumeration. *)
   Lemma derivable_pt_lim_fsum `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{fe : Funext} {X : Type} `{Finite X} (F : X -> R -> R) (L : X -> R) (t : R)
+      {X : Type} `{Finite X} (F : X -> R -> R) (L : X -> R) (t : R)
     (h : forall x, derivable_pt_lim (F x) t (L x))
     : derivable_pt_lim (fun s => fsum (fun x => F x s)) t (fsum L).
   Proof.
@@ -91,7 +92,7 @@ Section LineDerivative.
   (** * 3. The gradient along a line *)
 
   Theorem line_deriv_grad `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{fe : Funext} {n : nat} (D : fvec (R := R) n -> fvec n) (H : fvec n -> matrix n n)
+      {n : nat} (D : fvec (R := R) n -> fvec n) (H : fvec n -> matrix n n)
     (x h : fvec n) (t : R)
     (hH : forall j, HasGradientAt (fun y => D y j) (line_point x h t) (H (line_point x h t) j))
     : derivable_pt_lim (fun s => dot (D (line_point x h s)) h) t

@@ -59,17 +59,17 @@ Qed.
 (** * 2. A recurrence over the naturals is bounded on [[1, N]] *)
 
 Section NatBounded.
+  Context (k : nat) (a : nat -> R) (y : nat -> nat -> nat) (gn : nat -> R) (T : nat -> R)
+    (n0 Y : nat) (m0 M0 Mg : R)
+    (ha : forall i, (i < k)%nat -> 0 < a i) (hA : 0 < sum_range a k)
+    (hg0 : forall n, (n0 < n)%nat -> 0 ≤ gn n)
+    (hgY : forall n, (n0 < n)%nat -> (n <= Y)%nat -> gn n ≤ Mg)
+    (hm0 : 0 < m0) (hbase : forall n, (1 <= n)%nat -> (n <= n0)%nat -> prod (m0 ≤ T n) (T n ≤ M0))
+    (hy : forall n i, (n0 < n)%nat -> (i < k)%nat -> prod (1 <= y i n)%nat (y i n < n)%nat)
+    (hrec : forall n, (n0 < n)%nat -> T n = sum_range (fun i => a i * T (y i n)) k + gn n).
 
   (** On [[1, j] ∩ [0, Y]], [T] lies between positive constants. *)
-  Lemma nat_recurrence_bounded `{lem : ExcludedMiddle} `{ua : Univalence}
-      (k : nat) (a : nat -> R) (y : nat -> nat -> nat) (gn : nat -> R) (T : nat -> R) (n0 Y : nat)
-      (m0 M0 Mg : R) (ha : forall i, (i < k)%nat -> 0 < a i) (hA : 0 < sum_range a k)
-      (hg0 : forall n, (n0 < n)%nat -> 0 ≤ gn n)
-      (hgY : forall n, (n0 < n)%nat -> (n <= Y)%nat -> gn n ≤ Mg) (hm0 : 0 < m0)
-      (hbase : forall n, (1 <= n)%nat -> (n <= n0)%nat -> prod (m0 ≤ T n) (T n ≤ M0))
-      (hy : forall n i, (n0 < n)%nat -> (i < k)%nat -> prod (1 <= y i n)%nat (y i n < n)%nat)
-      (hrec : forall n, (n0 < n)%nat -> T n = sum_range (fun i => a i * T (y i n)) k + gn n)
-      (j : nat)
+  Lemma nat_recurrence_bounded `{lem : ExcludedMiddle} `{ua : Univalence} (j : nat)
     : {m : R & {M : R & prod (0 < m) (forall n, (1 <= n)%nat -> (n <= j)%nat -> (n <= Y)%nat
         -> prod (m ≤ T n) (T n ≤ M))}}.
   Proof.

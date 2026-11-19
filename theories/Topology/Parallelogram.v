@@ -41,12 +41,12 @@ Ltac inner_expand ip :=
 
 Section Midpoint.
 
+  Context {V : Type} `{Plus V, Zero V, Neg V, Scalar R V} `{!IsLeftModule R V}.
+
   Definition midpoint `{lem : ExcludedMiddle} `{ua : Univalence}
-      {V : Type} `{H : Plus V} `{H2 : Scalar R V}
       (y z : V) : V := scalar (1 / 2) y + scalar (1 / 2) z.
 
   Lemma convex_midpoint `{lem : ExcludedMiddle} `{ua : Univalence}
-      {V : Type} `{H : Plus V} `{H2 : Scalar R V}
       (C : V -> HProp) (cC : IsConvex R C) (y z : V) (hy : C y) (hz : C z)
     : C (midpoint y z).
   Proof.
@@ -78,21 +78,18 @@ Qed.
 
 Section Parallelogram.
 
-  Lemma inner_minus_self `{lem : ExcludedMiddle} `{ua : Univalence}
-      {V : Type} `{H : Plus V} `{H0 : Zero V} `{H1 : Neg V} `{H2 : Scalar R V} (ip : V -> V -> R)
-      `{IsInnerProduct0 : !IsInnerProduct V ip} (u v : V)
+  Context {V : Type} `{Plus V, Zero V, Neg V, Scalar R V} (ip : V -> V -> R)
+    `{!IsInnerProduct V ip}.
+
+  Lemma inner_minus_self `{lem : ExcludedMiddle} `{ua : Univalence} (u v : V)
     : ip (u - v) (u - v) = ip u u - 2 * ip u v + ip v v.
   Proof. inner_expand ip. rewrite (inner_sym ip v u). cring_paths. Qed.
 
-  Theorem parallelogram `{lem : ExcludedMiddle} `{ua : Univalence}
-      {V : Type} `{H : Plus V} `{H0 : Zero V} `{H1 : Neg V} `{H2 : Scalar R V} (ip : V -> V -> R)
-      `{IsInnerProduct0 : !IsInnerProduct V ip} (u v : V)
+  Theorem parallelogram `{lem : ExcludedMiddle} `{ua : Univalence} (u v : V)
     : ip (u + v) (u + v) + ip (u - v) (u - v) = 2 * ip u u + 2 * ip v v.
   Proof. inner_expand ip. rewrite (inner_sym ip v u). cring_paths. Qed.
 
-  Lemma midpoint_identity `{lem : ExcludedMiddle} `{ua : Univalence}
-      {V : Type} `{H : Plus V} `{H0 : Zero V} `{H1 : Neg V} `{H2 : Scalar R V} (ip : V -> V -> R)
-      `{IsInnerProduct0 : !IsInnerProduct V ip} (x y z : V)
+  Lemma midpoint_identity `{lem : ExcludedMiddle} `{ua : Univalence} (x y z : V)
     : ip (y - z) (y - z) + 2 * 2 * ip (x - midpoint y z) (x - midpoint y z)
       = 2 * ip (x - y) (x - y) + 2 * ip (x - z) (x - z).
   Proof.

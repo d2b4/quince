@@ -27,12 +27,14 @@ Local Open Scope hierarchy_scope.
 
 Section ContinuityDet.
 
+  Context `{Funext}.
+
   (** * 1. Products *)
 
   (** A finite product of real maps continuous at [x] is continuous at
       [x]. *)
   Lemma continuous_at_vec_prod_fin `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {n k : nat} (F : Fin k -> fvec (R := R) n -> R)
+      {n k : nat} (F : Fin k -> fvec (R := R) n -> R)
     (x : fvec n) (cF : forall l, continuous_at_vec (fun z (_ : Fin 1) => F l z) x)
     : continuous_at_vec (fun z (_ : Fin 1) => prod_fin k (fun l => F l z)) x.
   Proof.
@@ -46,7 +48,7 @@ Section ContinuityDet.
 
   (** [z ↦ det (M z)] is continuous at [x] when every row of [M] is. *)
   Theorem continuous_at_vec_det `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {n m : nat} (M : fvec (R := R) m -> matrix (R := R) n n)
+      {n m : nat} (M : fvec (R := R) m -> matrix (R := R) n n)
     (x : fvec m) (cM : forall i, continuous_at_vec (fun z => M z i) x)
     : continuous_at_vec (fun z (_ : Fin 1) => det (M z)) x.
   Proof.

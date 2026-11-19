@@ -31,12 +31,14 @@ Local Open Scope hierarchy_scope.
 
 Section RealSpaceMult.
 
+  Context {X : Type} `{IsTopology X}.
+
   #[local] Existing Instance open_R.
 
   (** * 1. Composition with a map of [R] *)
 
   Lemma continuous_space_comp `{lem : ExcludedMiddle} `{ua : Univalence}
-      {X : Type} {H : Open X} `{H0 : !IsTopology X} (h : R -> R) (f : X -> R) (cf : IsContinuous f)
+      (h : R -> R) (f : X -> R) (cf : IsContinuous f)
     (ch : forall x, continuity_pt h (f x))
     : IsContinuous (fun x => h (f x)).
   Proof.
@@ -60,7 +62,7 @@ Section RealSpaceMult.
   (** * 2. Absolute values and products *)
 
   Lemma continuous_space_abs `{lem : ExcludedMiddle} `{ua : Univalence}
-      {X : Type} {H : Open X} (f : X -> R) (cf : IsContinuous f)
+      (f : X -> R) (cf : IsContinuous f)
     : IsContinuous (fun x => Rabs (f x)).
   Proof.
     pose proof (continuous_real_abs Rdist idmap continuous_idmap) as c.
@@ -68,7 +70,7 @@ Section RealSpaceMult.
   Qed.
 
   Lemma continuous_space_sq `{lem : ExcludedMiddle} `{ua : Univalence}
-      {X : Type} {H : Open X} `{H0 : !IsTopology X} (f : X -> R) (cf : IsContinuous f)
+      (f : X -> R) (cf : IsContinuous f)
     : IsContinuous (fun x => f x * f x).
   Proof.
     exact (continuous_space_comp (fun t => t * t) f cf
@@ -76,7 +78,6 @@ Section RealSpaceMult.
   Qed.
 
   Lemma continuous_space_mult `{lem : ExcludedMiddle} `{ua : Univalence}
-      {X : Type} {H : Open X} `{H0 : !IsTopology X}
       (f g : X -> R) (cf : IsContinuous f) (cg : IsContinuous g)
     : IsContinuous (fun x => f x * g x).
   Proof.
@@ -91,7 +92,6 @@ Section RealSpaceMult.
   (** * 3. Reciprocals and quotients *)
 
   Lemma continuous_space_inv `{lem : ExcludedMiddle} `{ua : Univalence}
-      {X : Type} {H : Open X} `{H0 : !IsTopology X}
       (f : X -> R) (cf : IsContinuous f) (hf : forall x, f x <> 0)
     : IsContinuous (fun x => / f x).
   Proof.
@@ -100,7 +100,6 @@ Section RealSpaceMult.
   Qed.
 
   Lemma continuous_space_div `{lem : ExcludedMiddle} `{ua : Univalence}
-      {X : Type} {H : Open X} `{H0 : !IsTopology X}
       (f g : X -> R) (cf : IsContinuous f) (cg : IsContinuous g)
     (hg : forall x, g x <> 0)
     : IsContinuous (fun x => f x / g x).

@@ -107,10 +107,12 @@ Qed.
 
 Section Sums.
 
+  Context `{Funext}.
+
   (** * 2. Suprema of sums of increasing sequences *)
 
   Lemma sup_seq_plus_le `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} (u : nat -> ennreal) (b c : ennreal) (h : forall n, u n + b ≤ c)
+      (u : nat -> ennreal) (b c : ennreal) (h : forall n, u n + b ≤ c)
     : sup_seq u + b ≤ c.
   Proof.
     destruct c as [[z hz] | []]; [| apply le_infty].
@@ -125,7 +127,7 @@ Section Sums.
   Qed.
 
   Theorem sup_seq_plus `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} (u v : nat -> ennreal) (incu : forall n, u n ≤ u (S n))
+      (u v : nat -> ennreal) (incu : forall n, u n ≤ u (S n))
     (incv : forall n, v n ≤ v (S n))
     : sup_seq (fun n => u n + v n) = sup_seq u + sup_seq v.
   Proof.
@@ -144,23 +146,23 @@ Section Sums.
   (** * 3. Countable sums *)
 
   Definition esum `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} (u : nat -> ennreal) : ennreal := sup_seq (sum_range u).
+      (u : nat -> ennreal) : ennreal := sup_seq (sum_range u).
 
   Lemma le_esum `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} (u : nat -> ennreal) (n : nat) : sum_range u n ≤ esum u.
+      (u : nat -> ennreal) (n : nat) : sum_range u n ≤ esum u.
   Proof. exact (le_sup_seq _ n). Qed.
 
   Lemma esum_le `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} (u : nat -> ennreal) (t : ennreal) (h : forall n, sum_range u n ≤ t)
+      (u : nat -> ennreal) (t : ennreal) (h : forall n, sum_range u n ≤ t)
     : esum u ≤ t.
   Proof. exact (sup_seq_le _ t h). Qed.
 
   Lemma esum_mono `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} (u v : nat -> ennreal) (h : forall n, u n ≤ v n) : esum u ≤ esum v.
+      (u v : nat -> ennreal) (h : forall n, u n ≤ v n) : esum u ≤ esum v.
   Proof. exact (sup_seq_mono _ _ (sum_range_mono u v h)). Qed.
 
   Theorem esum_plus `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} (u v : nat -> ennreal) : esum (fun n => u n + v n) = esum u + esum v.
+      (u v : nat -> ennreal) : esum (fun n => u n + v n) = esum u + esum v.
   Proof.
     unfold esum.
     refine (ap sup_seq (path_forall _ _ (fold_range_op u v)) @ _).
@@ -169,18 +171,17 @@ Section Sums.
 
   (** A sequence that vanishes from [N] on sums to its [N]-th partial sum. *)
   Theorem esum_eventually_zero `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} (u : nat -> ennreal) (N : nat)
+      (u : nat -> ennreal) (N : nat)
     (h : forall n, (N <= n)%nat -> u n = 0)
     : esum u = sum_range u N.
   Proof. exact (sup_seq_of_is_sup _ _ (is_sup_eventually_zero u N h)). Qed.
 
-  Example esum_zero `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} : esum (fun _ => 0) = 0.
+  Example esum_zero `{lem : ExcludedMiddle} `{ua : Univalence} : esum (fun _ => 0) = 0.
   Proof. exact (esum_eventually_zero _ 0 (fun _ _ => idpath)). Qed.
 
   (** A sum is its first term plus the sum of the rest. *)
   Theorem esum_shift `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} (u : nat -> ennreal) : esum u = u 0%nat + esum (fun n => u (S n)).
+      (u : nat -> ennreal) : esum u = u 0%nat + esum (fun n => u (S n)).
   Proof.
     apply sup_seq_of_is_sup. split.
     - intros [| n]; [exact (zero_le _) |].

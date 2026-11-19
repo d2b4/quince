@@ -37,8 +37,10 @@ Local Open Scope hierarchy_scope.
 
 Section FiniteSums.
 
+  Context `{Funext}.
+
   Lemma continuous_at_vec_fsum `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {X : Type} `{Finite X} {n m : nat}
+      {X : Type} `{Finite X} {n m : nat}
     (F : X -> fvec (R := R) n -> fvec (R := R) m) (x : fvec n)
     (cF : forall s, continuous_at_vec (F s) x)
     : continuous_at_vec (fun z i => fsum (fun s => F s z i)) x.
@@ -56,6 +58,8 @@ End FiniteSums.
 
 Section FormPartials.
 
+  Context `{Funext}.
+
   (** Two maps equal on [U] have the same partials at points of [U]. *)
   Lemma rpartial_unique_on `{lem : ExcludedMiddle} `{ua : Univalence}
       {n : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
@@ -69,7 +73,7 @@ Section FormPartials.
   Qed.
 
   Lemma isformon_partials `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {n k : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
+      {n k : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
     (K : nat) (w : form n k) (P : list (Fin n) -> form n k) (hw : IsFormOn U w)
     (hP : IsFormPartialsOn U K w P)
     : forall u, (length u <= K)%nat -> IsFormOn U (P u).

@@ -142,9 +142,9 @@ Qed.
 (** * 3. The generalised harmonic series *)
 
 Section General.
+  Context (b c : R) (hb : 0 ≤ b) (hc : 0 < c).
 
   Lemma genharmonic_lower `{lem : ExcludedMiddle} `{ua : Univalence}
-      (b c : R) (hb : 0 ≤ b) (hc : 0 < c)
       (k : nat) : / (b + c) * / INR (S k) ≤ / (b + c * INR (S k)).
   Proof.
     pose proof (INR_S_pos k) as p. pose proof (INR_nonneg k) as p0.
@@ -159,17 +159,17 @@ Section General.
   Qed.
 
   Theorem genharmonic_series `{lem : ExcludedMiddle} `{ua : Univalence}
-      (b c : R) (hb : 0 ≤ b) (hc : 0 < c) : cv_infty (sum_range (fun k => / (b + c * INR (S k)))).
+      : cv_infty (sum_range (fun k => / (b + c * INR (S k)))).
   Proof.
     assert (hbc : 0 < b + c) by linarith.
     refine (cv_infty_le _ _ (fun n => _) (cv_infty_scal _ _ (Rinv_pos _ hbc) harmonic_series)).
-    rewrite sum_range_mult_l. exact (sum_range_le _ _ n (fun k _ => (genharmonic_lower b c hb hc) k)).
+    rewrite sum_range_mult_l. exact (sum_range_le _ _ n (fun k _ => genharmonic_lower k)).
   Qed.
 
   (** * 4. Its squares *)
 
   Lemma genharmonic_upper `{lem : ExcludedMiddle} `{ua : Univalence}
-      (b c : R) (hb : 0 ≤ b) (hc : 0 < c) (k : nat) : / (b + c * INR (S k)) ≤ / c * / INR (S k).
+      (k : nat) : / (b + c * INR (S k)) ≤ / c * / INR (S k).
   Proof.
     pose proof (INR_S_pos k) as p. pose proof (Rmult_lt_0_compat _ _ hc p) as r.
     refine (Rle_rewrite_r _ (Rinv_le_contravar _ _ r (_ : c * INR (S k) ≤ _))).
@@ -178,7 +178,6 @@ Section General.
   Qed.
 
   Theorem genharmonic_sqr_series `{lem : ExcludedMiddle} `{ua : Univalence}
-      (b c : R) (hb : 0 ≤ b) (hc : 0 < c)
     : {l : R & infinite_sum (fun k => / ((b + c * INR (S k)) * (b + c * INR (S k)))) l}.
   Proof.
     destruct inverse_squares_summable as [s hs].
@@ -196,16 +195,15 @@ Section General.
   Qed.
 
   Theorem genharmonic_sqr_lim_0 `{lem : ExcludedMiddle} `{ua : Univalence}
-      (b c : R) (hb : 0 ≤ b) (hc : 0 < c)
     : Un_cv (fun k => / ((b + c * INR (S k)) * (b + c * INR (S k)))) 0.
-  Proof. exact (infinite_sum_cv_0 _ _ (genharmonic_sqr_series b c hb hc).2). Qed.
+  Proof. exact (infinite_sum_cv_0 _ _ genharmonic_sqr_series.2). Qed.
 
   Theorem genharmonic_lim_0 `{lem : ExcludedMiddle} `{ua : Univalence}
-      (b c : R) (hb : 0 ≤ b) (hc : 0 < c) : Un_cv (fun k => / (b + c * INR (S k))) 0.
+      : Un_cv (fun k => / (b + c * INR (S k))) 0.
   Proof.
     assert (e : / c * 0 = 0) by cring_paths.
     refine (Un_cv_squeeze (fun _ => 0) _ _ 0 (Un_cv_const 0)
-              (transport (Un_cv _) e (CV_scal (/ c) _ _ Un_cv_inv_INR)) (fun k => _) (genharmonic_upper b c hb hc)).
+              (transport (Un_cv _) e (CV_scal (/ c) _ _ Un_cv_inv_INR)) (fun k => _) genharmonic_upper).
     pose proof (Rmult_lt_0_compat _ _ hc (INR_S_pos k)).
     refine (Rlt_le_incl _ _ (Rinv_pos _ _)). linarith.
   Qed.

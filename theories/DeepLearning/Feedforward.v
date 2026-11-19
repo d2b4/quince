@@ -191,8 +191,9 @@ Qed.
 
 Section Networks.
 
-  Lemma ffnet_pre_eval `{ua : Univalence}
-      `{H : Funext} (sigma : R -> R) {n k m : nat} (W1 : matrix (R := R) k n)
+  Context `{Funext}.
+
+  Lemma ffnet_pre_eval `{ua : Univalence} (sigma : R -> R) {n k m : nat} (W1 : matrix (R := R) k n)
     (b1 : fvec (R := R) k) (N2 : ffnet k m) (x : fvec (R := R) n)
     : ffnet_eval sigma (ffnet_pre W1 b1 N2) x = ffnet_eval sigma N2 (affine W1 b1 x).
   Proof.
@@ -203,7 +204,7 @@ Section Networks.
 
   (** The composite computes the composite function. *)
   Theorem ffnet_comp_eval `{ua : Univalence}
-      `{H : Funext} (sigma : R -> R) {n k m : nat} (N1 : ffnet n k) (N2 : ffnet k m)
+      (sigma : R -> R) {n k m : nat} (N1 : ffnet n k) (N2 : ffnet k m)
     (x : fvec (R := R) n)
     : ffnet_eval sigma (ffnet_comp N1 N2) x = ffnet_eval sigma N2 (ffnet_eval sigma N1 x).
   Proof.

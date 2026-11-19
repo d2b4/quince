@@ -145,19 +145,19 @@ Qed.
 
 Section Linear.
 
+  Context `{Funext} (m d : nat) (x : Fin m -> fvec (R := R) d).
+
   (** The signed sum of the points, [Σ_j σ_j x_j]. *)
-  Definition signed_point
-      (m d : nat) (x : Fin m -> fvec (R := R) d) (s : Fin m -> Bool) : fvec (R := R) d
+  Definition signed_point (s : Fin m -> Bool) : fvec (R := R) d
     := fun k => signed_sum s (fun j => x j k).
 
   (** [E_σ ‖Σ_j σ_j x_j‖² = Σ_j ‖x_j‖²]. *)
   Lemma sign_orthogonal `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} (m d : nat) (x : Fin m -> fvec (R := R) d)
-    : expect (sign_space m) (fun s => dot (signed_point m d x s) (signed_point m d x s))
+    : expect (sign_space m) (fun s => dot (signed_point s) (signed_point s))
       = sum_fin m (fun j => dot (x j) (x j)).
   Proof.
     transitivity (expect (sign_space m)
-      (fun s => sum_fin d (fun k => (signed_point m d x) s k * (signed_point m d x) s k))).
+      (fun s => sum_fin d (fun k => signed_point s k * signed_point s k))).
     { apply ap, path_forall; intro s. exact (dot_at _ _). }
     rewrite expect_sum_fin.
     transitivity (sum_fin d (fun k => sum_fin m (fun j => x j k * x j k))).
@@ -167,10 +167,8 @@ Section Linear.
   Qed.
 
   (** [Σ_j σ_j ⟨w, x_j⟩ = ⟨w, Σ_j σ_j x_j⟩]. *)
-  Lemma signed_sum_dot `{ua : Univalence}
-      `{H : Funext} (m d : nat) (x : Fin m -> fvec (R := R) d)
-      (w : fvec (R := R) d) (s : Fin m -> Bool)
-    : signed_sum s (fun j => dot w (x j)) = dot w (signed_point m d x s).
+  Lemma signed_sum_dot `{ua : Univalence} (w : fvec (R := R) d) (s : Fin m -> Bool)
+    : signed_sum s (fun j => dot w (x j)) = dot w (signed_point s).
   Proof.
     unfold signed_sum, signed_point. rewrite dot_at.
     transitivity (sum_fin m (fun j => sum_fin d (fun k => rsign (s j) * (w k * x j k)))).
@@ -182,13 +180,12 @@ Section Linear.
 
   (** Lemma 26.10 for a sequence of predictors in the unit ball. *)
   Theorem linear_rademacher `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} (m d : nat) (x : Fin m -> fvec (R := R) d)
       (hm : (0 < m)%nat) (c : R) (hc0 : 0 ≤ c)
     (hx : forall j, dot (x j) (x j) ≤ c * c)
     (w : nat -> fvec (R := R) d) (hw : forall i, dot (w i) (w i) ≤ 1)
     : rad_count m (fun i j => dot (w i) (x j)) ≤ c / sqrt (INR m).
   Proof.
-    set (v := signed_point m d x).
+    set (v := signed_point).
     set (n := fun s => dot (v s) (v s)).
     assert (hn : forall s, 0 ≤ n s).
     { intro s. unfold n. rewrite dot_at. apply sum_fin_nonneg; intro k. exact (Rle_0_sqr _). }
@@ -211,9 +208,9 @@ Section Linear.
             ≤ sqrt (INR m) * c).
     { refine (Rle_trans _ (expect (sign_space m) (fun s => sqrt (n s))) _ _ _).
       - apply expect_le; intro s. apply to_real_sup_le_of; [exact (sqrt_pos _) |].
-        intro i. rewrite (signed_sum_dot m d x). exact (hpt s i).
+        intro i. rewrite signed_sum_dot. exact (hpt s i).
       - refine (Rle_trans _ _ _ (expect_sqrt_le (P := sign_space m) n hn) _).
-        unfold n, v. rewrite (sign_orthogonal m d x).
+        unfold n, v. rewrite sign_orthogonal.
         assert (hs0 : 0 ≤ sum_fin m (fun j => dot (x j) (x j))).
         { apply sum_fin_nonneg; intro j. rewrite dot_at.
           apply sum_fin_nonneg; intro k. exact (Rle_0_sqr _). }

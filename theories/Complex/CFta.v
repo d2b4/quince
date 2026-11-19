@@ -30,11 +30,12 @@ From Quince.Complex Require Import CDerivative CDerivativeRational CPath CPathIn
 Local Open Scope hierarchy_scope.
 
 Section Fta.
+  Context `{Funext}.
 
   (** * 1. The reciprocal of a polynomial with no root *)
 
   Lemma C_inv_eval_derivable `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} (P : poly (R := C)) (nz : forall z, eval P z <> 0)
+      (P : poly (R := C)) (nz : forall z, eval P z <> 0)
     : {f' : C -> C & forall z, C_derivable_pt_lim (fun w => / eval P w) z (f' z)}.
   Proof.
     refine (fun z => - ((C_derivable_eval P z).1 * / (eval P z * eval P z)); fun z => _).
@@ -64,7 +65,7 @@ Section Fta.
 
   (** Beck's Theorem 5.3.2. *)
   Theorem fta_estimate `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} (P : poly (R := C)) (n : nat) (hd : deg_lt P (S (S n)))
+      (P : poly (R := C)) (n : nat) (hd : deg_lt P (S (S n)))
     (hc : pcoeff P (S n) <> 0)
     : merely {z : C & eval P z = 0}.
   Proof.

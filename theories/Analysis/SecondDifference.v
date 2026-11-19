@@ -43,8 +43,10 @@ Example plane_point_at {n : nat} (x : fvec (R := R) n) (i j : Fin n) (s t : R) (
 
 Section SecondDifference.
 
+  Context `{fe : Funext}.
+
   Lemma deriv_plane_s `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{fe : Funext} {n : nat} (F : fvec (R := R) n -> R) (x : fvec n) (i j : Fin n)
+      {n : nat} (F : fvec (R := R) n -> R) (x : fvec n) (i j : Fin n)
     (s t l : R) (h : rpartial F (plane_point x i j s t) i l)
     : derivable_pt_lim (fun a => F (plane_point x i j a t)) s l.
   Proof.
@@ -57,7 +59,7 @@ Section SecondDifference.
   Qed.
 
   Lemma deriv_plane_t `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{fe : Funext} {n : nat} (F : fvec (R := R) n -> R) (x : fvec n) (i j : Fin n)
+      {n : nat} (F : fvec (R := R) n -> R) (x : fvec n) (i j : Fin n)
     (s t l : R) (h : rpartial F (plane_point x i j s t) j l)
     : derivable_pt_lim (fun b => F (plane_point x i j s b)) t l.
   Proof.
@@ -69,8 +71,7 @@ Section SecondDifference.
     cring_paths.
   Qed.
 
-  Lemma plane_point_swap `{ua : Univalence}
-      `{fe : Funext} {n : nat} (x : fvec (R := R) n) (i j : Fin n) (s t : R)
+  Lemma plane_point_swap `{ua : Univalence} {n : nat} (x : fvec (R := R) n) (i j : Fin n) (s t : R)
     : plane_point x j i t s = plane_point x i j s t.
   Proof.
     apply path_forall; intro k.
@@ -93,8 +94,7 @@ Section SecondDifference.
         - f (plane_point x i j 0 t) + f (plane_point x i j 0 0)
     := idpath.
 
-  Lemma second_difference_swap `{ua : Univalence}
-      `{fe : Funext} {n : nat} (f : fvec (R := R) n -> R) (x : fvec n)
+  Lemma second_difference_swap `{ua : Univalence} {n : nat} (f : fvec (R := R) n -> R) (x : fvec n)
     (i j : Fin n) (s t : R)
     : second_difference f x j i t s = second_difference f x i j s t.
   Proof.
@@ -105,7 +105,7 @@ Section SecondDifference.
   Qed.
 
   Theorem second_difference_bound `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{fe : Funext} {n : nat} (f : fvec (R := R) n -> R) (x : fvec n)
+      {n : nat} (f : fvec (R := R) n -> R) (x : fvec n)
     (D : fvec n -> fvec n) (H : fvec n -> matrix (R := R) n n) (i j : Fin n) (s t c eta : R)
     (hD : forall a b, Rabs a ≤ Rabs s -> Rabs b ≤ Rabs t
           -> rpartial f (plane_point x i j a b) i (D (plane_point x i j a b) i))

@@ -48,9 +48,11 @@ Qed.
 
 Section FinArgmax.
 
+  Context {X : Type} `{IsSigmaAlgebra X}.
+
   (** The arm [fin_argmax] picks is a measurable function of measurable values. *)
   Lemma measurable_fin_argmax `{lem : ExcludedMiddle} `{ua : Univalence}
-      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (n : nat) (g : Fin (S n) -> X -> R)
+      (n : nat) (g : Fin (S n) -> X -> R)
     (mg : forall j, IsMeasurableMap (g j)) (i : Fin (S n))
     : is_measurable (fun x => Build_HProp ((fin_argmax n (fun j => g j x)).1 = i)).
   Proof.

@@ -77,6 +77,8 @@ Example in_box_at `{lem : ExcludedMiddle} `{ua : Univalence} {n : nat} (x h y : 
 
 Section Increment.
 
+  Context `{Funext}.
+
   (** * 2. One variable *)
 
   Lemma mvt_bound `{lem : ExcludedMiddle} `{ua : Univalence}
@@ -135,13 +137,13 @@ Section Increment.
     := fin_snoc y 0.
 
   Lemma embed_plus `{ua : Univalence}
-      `{H : Funext} {n : nat} (u v : fvec (R := R) n) : embed (u + v) = embed u + embed v.
+      {n : nat} (u v : fvec (R := R) n) : embed (u + v) = embed u + embed v.
   Proof. apply path_forall; intros [j | []]; [reflexivity | change (0 = 0 + 0 :> R); cring_paths]. Qed.
 
-  Lemma embed_zero `{H : Funext} {n : nat} : embed (0 : fvec (R := R) n) = 0.
+  Lemma embed_zero {n : nat} : embed (0 : fvec (R := R) n) = 0.
   Proof. apply path_forall; intros [j | []]; reflexivity. Qed.
 
-  Lemma embed_scalar_basis `{ua : Univalence} `{H : Funext} {n : nat} (t : R) (j : Fin n)
+  Lemma embed_scalar_basis `{ua : Univalence} {n : nat} (t : R) (j : Fin n)
     : embed (scalar t (fbasis n j)) = scalar t (fbasis n.+1 (inl j)).
   Proof.
     apply path_forall; intros [i | []].
@@ -167,7 +169,7 @@ Section Increment.
     rewrite kronecker_refl. cring_paths.
   Qed.
 
-  Lemma split_last `{ua : Univalence} `{H : Funext} {n : nat} (x h : fvec (R := R) n.+1)
+  Lemma split_last `{ua : Univalence} {n : nat} (x h : fvec (R := R) n.+1)
     : x + h = x + embed (fun j => h (inl j)) + scalar (h (inr tt)) (fbasis n.+1 (inr tt)).
   Proof.
     apply path_forall; intros [j | []]; [exact (last_step_inl x _ _ j)^ | exact (last_step_inr x _ _)^].
@@ -176,7 +178,7 @@ Section Increment.
   (** * 4. The increment *)
 
   Theorem partial_increment `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} (n : nat) (f : fvec (R := R) n -> R) (x h c : fvec n) (eta : R)
+      (n : nat) (f : fvec (R := R) n -> R) (x h c : fvec n) (eta : R)
     (D : fvec n -> fvec n)
     (hD : forall y, in_box x h y -> forall j, rpartial f y j (D y j))
     (hb : forall y, in_box x h y -> forall j, Rabs (D y j - c j) ≤ eta)

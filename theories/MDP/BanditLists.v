@@ -36,9 +36,10 @@ Local Open Scope list_scope.
 
 Section Lists.
 
+  Context {B : Type}.
+
   (** [(Σ_l f)² ≤ |l| Σ_l f²], from [Σ_a Σ_b (f a - f b)² ≥ 0]. *)
-  Theorem list_sum_sq_le `{lem : ExcludedMiddle} `{ua : Univalence}
-      {B : Type} (l : list B) (f : B -> R)
+  Theorem list_sum_sq_le `{lem : ExcludedMiddle} `{ua : Univalence} (l : list B) (f : B -> R)
     : list_sum (list_map f l) * list_sum (list_map f l)
       ≤ INR (length l) * list_sum (list_map (fun b => f b * f b) l).
   Proof.
@@ -68,7 +69,7 @@ Section Lists.
   Qed.
 
   Lemma list_length_ge_one `{lem : ExcludedMiddle} `{ua : Univalence}
-      {B : Type} (l : list B) (ne : l <> nil) : 1 ≤ INR (length l).
+      (l : list B) (ne : l <> nil) : 1 ≤ INR (length l).
   Proof.
     destruct l as [| x l]; [destruct (ne idpath) |].
     change (1 ≤ 1 + INR (length l)). pose proof (INR_nonneg (length l)). linarith.
@@ -79,7 +80,7 @@ Section Lists.
   (** A decidable property fails on the whole list, or holds at a listed
       element where [f] is least among those where it holds. *)
   Lemma list_least `{lem : ExcludedMiddle} `{ua : Univalence}
-      {B : Type} (l : list B) (P : B -> Type) (dP : forall b, P b + (P b -> Empty))
+      (l : list B) (P : B -> Type) (dP : forall b, P b + (P b -> Empty))
     (f : B -> R)
     : (forall b, InList b l -> P b -> Empty)
       + {b : B & (InList b l * P b * (forall b', InList b' l -> P b' -> f b ≤ f b'))%type}.
@@ -106,7 +107,7 @@ Section Lists.
   Qed.
 
   Lemma list_pos_lower `{lem : ExcludedMiddle} `{ua : Univalence}
-      {B : Type} (l : list B) (g : B -> R) (h : forall b, InList b l -> 0 < g b)
+      (l : list B) (g : B -> R) (h : forall b, InList b l -> 0 < g b)
     : {ε : R & ((0 < ε) * (forall b, InList b l -> ε ≤ g b))%type}.
   Proof.
     induction l as [| x l IH].
@@ -120,7 +121,7 @@ Section Lists.
 
   (** A function on a list has a lower bound on it. *)
   Lemma list_lower `{lem : ExcludedMiddle} `{ua : Univalence}
-      {B : Type} (l : list B) (g : B -> R) : {m : R & forall b, InList b l -> m ≤ g b}.
+      (l : list B) (g : B -> R) : {m : R & forall b, InList b l -> m ≤ g b}.
   Proof.
     induction l as [| x l IH].
     - exists 0. intros b [].
@@ -131,8 +132,7 @@ Section Lists.
 
   (** A function on a list is at most [c] on it, or exceeds [c] at a
       listed element. *)
-  Lemma list_find_gt `{lem : ExcludedMiddle} `{ua : Univalence}
-      {B : Type} (l : list B) (f : B -> R) (c : R)
+  Lemma list_find_gt `{lem : ExcludedMiddle} `{ua : Univalence} (l : list B) (f : B -> R) (c : R)
     : (forall b, InList b l -> f b ≤ c) + {b : B & (InList b l * (c < f b))%type}.
   Proof.
     induction l as [| x l IH].
@@ -146,7 +146,7 @@ Section Lists.
 
   (** * 3. A common time *)
 
-  Lemma list_common_time {B : Type} (l : list B) (P : B -> nat -> Type)
+  Lemma list_common_time (l : list B) (P : B -> nat -> Type)
     (mono : forall b s t, (s <= t)%nat -> P b s -> P b t)
     (h : forall b, InList b l -> merely {t : nat & P b t})
     : merely {t : nat & forall b, InList b l -> P b t}.
@@ -180,8 +180,10 @@ Qed.
 
 Section Examples.
 
+  Context {B : Type} (b : B) (f : B -> R).
+
   (** On one element both sides are [f(b)²]. *)
-  Example list_sum_sq_one `{ua : Univalence} {B : Type} (b : B) (f : B -> R)
+  Example list_sum_sq_one `{ua : Univalence}
     : list_sum (list_map f [b]) * list_sum (list_map f [b])
       = INR (length [b]) * list_sum (list_map (fun b => f b * f b) [b]).
   Proof. rewrite INR_of_nat. cbn. cring_paths. Qed.

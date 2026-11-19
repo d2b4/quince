@@ -93,15 +93,17 @@ Example is_outer_measure_at (A : R -> HProp) (r : R)
 
 Section Relation.
 
+  Context (A : R -> HProp).
+
   Lemma outer_measure_nonneg `{lem : ExcludedMiddle} `{ua : Univalence}
-      (A : R -> HProp) (r : R) (m : is_outer_measure A r) : 0 ≤ r.
+      (r : R) (m : is_outer_measure A r) : 0 ≤ r.
   Proof.
     apply Rle_of_le_plus. intros eps pe.
     exact (outer_bound_nonneg A _ (snd m eps pe)).
   Qed.
 
   Theorem outer_measure_unique `{lem : ExcludedMiddle} `{ua : Univalence}
-      (A : R -> HProp) (r r' : R) (m : is_outer_measure A r)
+      (r r' : R) (m : is_outer_measure A r)
     (m' : is_outer_measure A r')
     : r = r'.
   Proof.
@@ -111,7 +113,7 @@ Section Relation.
   Qed.
 
   Theorem outer_measure_mono `{lem : ExcludedMiddle} `{ua : Univalence}
-      (A : R -> HProp) (B : R -> HProp) (p : subset A B) (r s : R)
+      (B : R -> HProp) (p : subset A B) (r s : R)
     (m : is_outer_measure A r) (n : is_outer_measure B s)
     : r ≤ s.
   Proof.
@@ -122,7 +124,7 @@ Section Relation.
   (** * 3. Existence, under excluded middle *)
 
   Theorem outer_measure_exists `{lem : ExcludedMiddle} `{ua : Univalence}
-      (A : R -> HProp) (b : merely {s : R & outer_bound A s})
+      (b : merely {s : R & outer_bound A s})
     : {r : R & is_outer_measure A r}.
   Proof.
     pose (E := fun x => outer_bound A (- x)).

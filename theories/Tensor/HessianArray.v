@@ -62,11 +62,13 @@ Proof. reflexivity. Qed.
 
 Section Hessian.
 
+  Context `{Funext}.
+
   (** If the coordinates of the gradient field [D] have the gradients
       [H x j] at [x], and [D] has the derivative [L] there, then the
       Jacobian array of [L] is [H x]. *)
   Theorem hessian_jacobian_array `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {n : nat} (D : fvec (R := R) n -> fvec n) (x : fvec n)
+      {n : nat} (D : fvec (R := R) n -> fvec n) (x : fvec n)
     (Hx : matrix (R := R) n n) (L : fvec n -> fvec n) (hL : HasDerivativeAt D x L)
     (hH : forall j, HasGradientAt (fun y => D y j) x (Hx j))
     : jacobian_array L = array_of_matrix Hx.
@@ -81,10 +83,12 @@ End Hessian.
 
 Section Symmetric.
 
+  Context `{fe : Funext}.
+
   (** Schwarz's theorem: with continuous second partials near [x], the
       Hessian array is fixed by exchanging its two indices. *)
   Theorem hessian_array_symmetric `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{fe : Funext} {n : nat} (f : fvec (R := R) n -> R) (x : fvec n)
+      {n : nat} (f : fvec (R := R) n -> R) (x : fvec n)
     (D : fvec n -> fvec n) (H : fvec n -> matrix (R := R) n n) (r : R) (pr : 0 < r)
     (hD : forall k, dot k k < r -> forall j, rpartial f (x + k) j (D (x + k) j))
     (hH : forall k, dot k k < r
@@ -98,7 +102,7 @@ Section Symmetric.
   (** [f (x + h) - f x - D x · h - ½ h · (H x h)] is small against
       [|h|²]. *)
   Theorem taylor2_array `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{fe : Funext} {n : nat} (f : fvec (R := R) n -> R) (x : fvec n)
+      {n : nat} (f : fvec (R := R) n -> R) (x : fvec n)
     (D : fvec n -> fvec n) (H : fvec n -> matrix (R := R) n n) (r : R) (pr : 0 < r)
     (hD : forall k, dot k k < r -> HasGradientAt f (x + k) (D (x + k)))
     (hH : forall k, dot k k < r -> forall j, HasGradientAt (fun y => D y j) (x + k) (H (x + k) j))

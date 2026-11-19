@@ -79,10 +79,12 @@ Proof. exact (fst hf, islipschitzvec_mono L L' g h0 hL (snd hf)). Qed.
 
 Section Smooth.
 
+  Context `{Funext}.
+
   (** * 2. Young's inequality for the dot product *)
 
   Lemma dot_young `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {n : nat} (c : R) (u v : fvec (R := R) n)
+      {n : nat} (c : R) (u v : fvec (R := R) n)
     : (c + c) * dot u v ≤ dot u u + c * c * dot v v.
   Proof.
     pose proof (dot_self_nonneg (scalar 1 u + scalar (- c) v)) as h.
@@ -95,7 +97,7 @@ Section Smooth.
   (** If [|u|² ≤ k² |d|²] with [k ≥ 0], then [⟨u, d⟩ ≤ k |d|²]: Young's
       inequality at [c = k] when [k > 0], and [u = 0] when [k = 0]. *)
   Lemma dot_le_of_sq `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {n : nat} (k : R) (hk : 0 ≤ k) (u d : fvec (R := R) n)
+      {n : nat} (k : R) (hk : 0 ≤ k) (u d : fvec (R := R) n)
     (h : dot u u ≤ k * k * dot d d)
     : dot u d ≤ k * dot d d.
   Proof.
@@ -113,14 +115,14 @@ Section Smooth.
 
   (** * 3. The descent lemma *)
 
-  Lemma line_point_sub `{ua : Univalence} `{H : Funext} {n : nat} (x d : fvec (R := R) n) (t : R)
+  Lemma line_point_sub `{ua : Univalence} {n : nat} (x d : fvec (R := R) n) (t : R)
     : line_point x d t - x = scalar t d.
   Proof. apply path_forall; intro i. change (x i + t * d i + - x i = t * d i). cring_paths. Qed.
 
   (** Along [x + t d], the gradient's change in the direction [d] is at
       most [L t |d|²]. *)
   Lemma gradient_increment `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {n : nat} (L : R) (hL : 0 ≤ L) (g : fvec (R := R) n -> fvec n)
+      {n : nat} (L : R) (hL : 0 ≤ L) (g : fvec (R := R) n -> fvec n)
     (hg : IsLipschitzVec L g) (x d : fvec n) (t : R) (ht : 0 ≤ t)
     : dot (g (line_point x d t)) d - dot (g x) d ≤ L * t * dot d d.
   Proof.
@@ -135,7 +137,7 @@ Section Smooth.
   Qed.
 
   Theorem descent_lemma `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {n : nat} (L : R) (hL : 0 ≤ L) (f : fvec (R := R) n -> R)
+      {n : nat} (L : R) (hL : 0 ≤ L) (f : fvec (R := R) n -> R)
     (g : fvec n -> fvec n) (hf : IsSmoothVec L f g) (x y : fvec n)
     : f y ≤ f x + dot (g x) (y - x) + L / 2 * dot (y - x) (y - x).
   Proof.

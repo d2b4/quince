@@ -139,13 +139,15 @@ Qed.
 
 Section Binomial.
 
+  Context (z w : C).
+
   (** The [n]-th coefficient of the Cauchy product of the two series. *)
   Definition Cexp_cc `{lem : ExcludedMiddle} `{ua : Univalence}
-      (z w : C) (n : nat) : C := C_cauchy_coef (Cexp_term z) (Cexp_term w) n.
+      (n : nat) : C := C_cauchy_coef (Cexp_term z) (Cexp_term w) n.
 
-  Lemma Cexp_cc_part_z `{lem : ExcludedMiddle} `{ua : Univalence} (z w : C) (n : nat)
+  Lemma Cexp_cc_part_z `{lem : ExcludedMiddle} `{ua : Univalence} (n : nat)
     : Csum (fun k => C_of_R (INR k) * (Cexp_term z k * Cexp_term w (S n - k)%nat)) (S n)
-      = z * (Cexp_cc z w) n.
+      = z * Cexp_cc n.
   Proof.
     unfold Csum. rewrite sum_range_shift.
     change (INR 0) with (0 : R).
@@ -160,10 +162,10 @@ Section Binomial.
     - cring_paths.
   Qed.
 
-  Lemma Cexp_cc_part_w `{lem : ExcludedMiddle} `{ua : Univalence} (z w : C) (n : nat)
+  Lemma Cexp_cc_part_w `{lem : ExcludedMiddle} `{ua : Univalence} (n : nat)
     : Csum (fun k => C_of_R (INR (S n - k)%nat) * (Cexp_term z k * Cexp_term w (S n - k)%nat))
         (S n)
-      = w * (Cexp_cc z w) n.
+      = w * Cexp_cc n.
   Proof.
     unfold Csum. rewrite sum_range_succ, nat_sub_cancel.
     change (INR 0) with (0 : R).
@@ -179,24 +181,24 @@ Section Binomial.
     - cring_paths.
   Qed.
 
-  Lemma Cexp_cc_rec `{lem : ExcludedMiddle} `{ua : Univalence} (z w : C) (n : nat)
-    : C_of_R (INR (S n)) * (Cexp_cc z w) (S n) = (z + w) * (Cexp_cc z w) n.
+  Lemma Cexp_cc_rec `{lem : ExcludedMiddle} `{ua : Univalence} (n : nat)
+    : C_of_R (INR (S n)) * Cexp_cc (S n) = (z + w) * Cexp_cc n.
   Proof.
     unfold Cexp_cc at 1, C_cauchy_coef, Csum. rewrite sum_range_mult_l.
-    refine (_ @ ap011 plus (Cexp_cc_part_z z w n) (Cexp_cc_part_w z w n) @ _); [| cring_paths].
+    refine (_ @ ap011 plus (Cexp_cc_part_z n) (Cexp_cc_part_w n) @ _); [| cring_paths].
     unfold Csum. rewrite <- sum_range_plus. apply sum_range_ext. intros k p.
     rewrite (INR_split (S n) k (leq_pred' p)), C_of_R_plus. cring_paths.
   Qed.
 
   (** [Σ_{k ≤ n} (zᵏ/k!) (wⁿ⁻ᵏ/(n - k)!) = (z + w)ⁿ/n!]. *)
   Theorem Cexp_cauchy_coef `{lem : ExcludedMiddle} `{ua : Univalence}
-      (z w : C) (n : nat) : Cexp_cc z w n = Cexp_term (z + w) n.
+      (n : nat) : Cexp_cc n = Cexp_term (z + w) n.
   Proof.
     induction n as [| n IH].
     - change (0 + Cexp_term z 0 * Cexp_term w 0 = Cexp_term (z + w) 0).
       rewrite !Cexp_term_0. cring_paths.
     - apply (C_of_R_cancel (INR (S n)) (INR_S_pos n)).
-      rewrite (Cexp_cc_rec z w), IH. exact (Cexp_term_S (z + w) n)^.
+      rewrite Cexp_cc_rec, IH. exact (Cexp_term_S (z + w) n)^.
   Qed.
 
 End Binomial.

@@ -41,17 +41,16 @@ Local Open Scope hierarchy_scope.
 
 Section MaxMargin.
 
-  Definition margin_set `{ua : Univalence}
-      `{H : Funext} {d N : nat} (X : Fin N -> fvec (R := R) d) (w : fvec (R := R) d) : HProp
+  Context `{Funext} {d N : nat} (X : Fin N -> fvec (R := R) d).
+
+  Definition margin_set `{ua : Univalence} (w : fvec (R := R) d) : HProp
     := Build_HProp (forall i, 1 ≤ dot (X i) w).
 
-  Example margin_set_at `{ua : Univalence}
-      `{H : Funext} {d N : nat} (X : Fin N -> fvec (R := R) d) (w : fvec (R := R) d)
-    : margin_set X w = Build_HProp (forall i, 1 ≤ dot (X i) w)
+  Example margin_set_at `{ua : Univalence} (w : fvec (R := R) d)
+    : margin_set w = Build_HProp (forall i, 1 ≤ dot (X i) w)
     := idpath.
 
-  Lemma convex_margin_set `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {d N : nat} (X : Fin N -> fvec (R := R) d) : IsConvex R (margin_set X).
+  Lemma convex_margin_set `{lem : ExcludedMiddle} `{ua : Univalence} : IsConvex R margin_set.
   Proof.
     intros x y t hx hy h0 h1 i. cbn in hx, hy |- *. rewrite dot_plus_r, !dot_scalar_r.
     pose proof (hx i) as a. pose proof (hy i) as b.
@@ -62,8 +61,7 @@ Section MaxMargin.
   Qed.
 
   Lemma closed_margin_set `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {d N : nat} (X : Fin N -> fvec (R := R) d)
-      : closed (H0 := open_V dot) (margin_set X).
+      : closed (H0 := open_V dot) margin_set.
   Proof.
     exact (closed_forall (inner_dist dot) (fun i w => Build_HProp (1 ≤ dot (X i) w))
              (fun i => closed_superlevel (inner_dist dot) _
@@ -73,8 +71,7 @@ Section MaxMargin.
   (** A separator [w*] scaled by [Σᵢ 1/⟨xᵢ, w*⟩] has every margin at
       least [1]. *)
   Lemma margin_set_inhabited `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {d N : nat} (X : Fin N -> fvec (R := R) d)
-      (sep : IsSeparable X) : {w : fvec (R := R) d & (margin_set X) w}.
+      (sep : IsSeparable X) : {w : fvec (R := R) d & margin_set w}.
   Proof.
     destruct sep as [ws hs]. set (c := sum_fin N (fun i => / dot (X i) ws)).
     exists (scalar c ws). intro i. cbn. rewrite dot_scalar_r. pose proof (hs i) as g.
@@ -86,19 +83,16 @@ Section MaxMargin.
   Qed.
 
   (** [ŵ] solves the hard-margin problem [min ‖w‖² s.t. ⟨xᵢ, w⟩ ≥ 1]. *)
-  Definition IsMaxMargin `{ua : Univalence}
-      `{H : Funext} {d N : nat} (X : Fin N -> fvec (R := R) d) (wh : fvec (R := R) d) : Type
-    := margin_set X wh * (forall w, (margin_set X) w -> dot wh wh ≤ dot w w).
+  Definition IsMaxMargin `{ua : Univalence} (wh : fvec (R := R) d) : Type
+    := margin_set wh * (forall w, margin_set w -> dot wh wh ≤ dot w w).
 
-  Example ismaxmargin_at `{ua : Univalence}
-      `{H : Funext} {d N : nat} (X : Fin N -> fvec (R := R) d) (wh : fvec (R := R) d)
-    : IsMaxMargin X wh
+  Example ismaxmargin_at `{ua : Univalence} (wh : fvec (R := R) d)
+    : IsMaxMargin wh
       = ((forall i, 1 ≤ dot (X i) wh)
          * (forall w, (forall i, 1 ≤ dot (X i) w) -> dot wh wh ≤ dot w w))%type
     := idpath.
 
-  Lemma norm_le_iff_dot `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {d : nat} (v w : fvec (R := R) d)
+  Lemma norm_le_iff_dot `{lem : ExcludedMiddle} `{ua : Univalence} (v w : fvec (R := R) d)
     : inner_norm dot v ≤ inner_norm dot w <-> dot v v ≤ dot w w.
   Proof.
     rewrite <- (inner_norm_square dot v), <- (inner_norm_square dot w). split; intro h.
@@ -106,9 +100,8 @@ Section MaxMargin.
     - exact (le_of_square_le _ _ (inner_norm_nonneg dot w) h).
   Qed.
 
-  Lemma max_margin_nearest `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {d N : nat} (X : Fin N -> fvec (R := R) d) (wh : fvec (R := R) d)
-    : IsMaxMargin X wh <-> IsNearest dot (margin_set X) 0 wh.
+  Lemma max_margin_nearest `{lem : ExcludedMiddle} `{ua : Univalence} (wh : fvec (R := R) d)
+    : IsMaxMargin wh <-> IsNearest dot margin_set 0 wh.
   Proof.
     assert (e : forall v : fvec (R := R) d, inner_dist dot 0 v = inner_norm dot v).
     { intro v. unfold inner_dist.
@@ -123,27 +116,24 @@ Section MaxMargin.
   Qed.
 
   Theorem max_margin_exists `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {d N : nat} (X : Fin N -> fvec (R := R) d)
       `{HasTrChoice 0 nat} (sep : IsSeparable X)
-    : {wh : fvec (R := R) d & (IsMaxMargin X) wh}.
+    : {wh : fvec (R := R) d & IsMaxMargin wh}.
   Proof.
-    destruct (nearest_point dot (margin_set X) (convex_margin_set X) (closed_margin_set X)
-                (tr (margin_set_inhabited X sep)) 0) as [wh hwh].
-    exact (wh; snd (max_margin_nearest X wh) hwh).
+    destruct (nearest_point dot margin_set convex_margin_set closed_margin_set
+                (tr (margin_set_inhabited sep)) 0) as [wh hwh].
+    exact (wh; snd (max_margin_nearest wh) hwh).
   Qed.
 
-  Theorem max_margin_unique `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {d N : nat} (X : Fin N -> fvec (R := R) d) (wh wh' : fvec (R := R) d)
-    : IsMaxMargin X wh -> (IsMaxMargin X) wh' -> wh = wh'.
+  Theorem max_margin_unique `{lem : ExcludedMiddle} `{ua : Univalence} (wh wh' : fvec (R := R) d)
+    : IsMaxMargin wh -> IsMaxMargin wh' -> wh = wh'.
   Proof.
-    intros h h'. exact (nearest_unique dot (margin_set X) (convex_margin_set X) 0 wh wh'
-                          (fst (max_margin_nearest X wh) h) (fst (max_margin_nearest X wh') h')).
+    intros h h'. exact (nearest_unique dot margin_set convex_margin_set 0 wh wh'
+                          (fst (max_margin_nearest wh) h) (fst (max_margin_nearest wh') h')).
   Qed.
 
   (** With one point, [ŵ ≠ 0]: [1 ≤ ⟨x, ŵ⟩² ≤ ‖x‖² ‖ŵ‖²]. *)
   Lemma max_margin_pos `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {d N : nat} (X : Fin N -> fvec (R := R) d)
-      (i0 : Fin N) (wh : fvec (R := R) d) (hwh : IsMaxMargin X wh)
+      (i0 : Fin N) (wh : fvec (R := R) d) (hwh : IsMaxMargin wh)
     : 0 < dot wh wh.
   Proof.
     set (x := X i0). pose proof (fst hwh i0 : 1 ≤ dot x wh) as h1.
@@ -160,13 +150,12 @@ Section MaxMargin.
   (** No direction has a larger margin: if every [⟨xᵢ, w⟩ ≥ γ > 0]
       then [γ² ‖ŵ‖² ≤ ‖w‖²]. *)
   Theorem max_margin_optimal `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {d N : nat} (X : Fin N -> fvec (R := R) d)
-      (wh : fvec (R := R) d) (hwh : IsMaxMargin X wh)
+      (wh : fvec (R := R) d) (hwh : IsMaxMargin wh)
     (w : fvec (R := R) d) (g : R) (hg : 0 < g) (hw : forall i, g ≤ dot (X i) w)
     : g * g * dot wh wh ≤ dot w w.
   Proof.
     assert (gi : 0 < / g) by exact (Rinv_pos _ hg).
-    assert (hm : margin_set X (scalar (/ g) w)).
+    assert (hm : margin_set (scalar (/ g) w)).
     { intro i. cbn. rewrite dot_scalar_r.
       pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ gi) (hw i)) as k.
       assert (e : / g * g = 1) by (cfield_paths; repeat split; positivity).

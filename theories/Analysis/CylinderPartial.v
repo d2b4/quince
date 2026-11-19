@@ -25,11 +25,12 @@ Local Open Scope hierarchy_scope.
 
 Section Partial.
 
+  Context `{Funext} {n : nat} (U : fvec (R := R) n -> HProp).
+
   (** For [c] with continuous partials [Dc] on the cylinder, and [Kc] its
       integral over the segment at each point of [U], the partial of [Kc] along
       [j] at [x] is the integral of [∂ⱼ c]. *)
   Theorem cylinder_partial `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {n : nat} (U : fvec (R := R) n -> HProp)
       (oU : IsOpenVec U) (c : fvec (R := R) n.+1 -> R)
     (Dc : fvec (R := R) n.+1 -> fvec (R := R) n.+1)
     (hD : forall z, cyl_over U z -> forall j, rpartial c z j (Dc z j))

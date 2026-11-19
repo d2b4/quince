@@ -46,11 +46,13 @@ Local Open Scope list_scope.
 
 Section Permute.
 
+  Context `{fe : Funext}.
+
   (** * 1. Permutations of a word *)
 
   (** After any prefix [u], the letters may be permuted. *)
   Theorem partials_perm_app_on `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{fe : Funext} {n : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
+      {n : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
     (K : nat) (f : fvec (R := R) n -> R) (P : list (Fin n) -> fvec (R := R) n -> R)
     (hP : IsIteratedPartialsOn U K f P) (hc : PartialsContinuousOn U K P)
     {l l' : list (Fin n)} (p : Permutation l l')
@@ -69,7 +71,7 @@ Section Permute.
   (** Two words that are permutations of each other have the same
       partial at each point of [U]. *)
   Corollary partials_perm_on `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{fe : Funext} {n : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
+      {n : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
     (K : nat) (f : fvec (R := R) n -> R) (P : list (Fin n) -> fvec (R := R) n -> R)
     (hP : IsIteratedPartialsOn U K f P) (hc : PartialsContinuousOn U K P)
     {l l' : list (Fin n)} (p : Permutation l l') (hl : (length l <= K)%nat)
@@ -83,7 +85,7 @@ Section Permute.
       length [k ≤ K] by [σ] leaves its partial at a point of [U]
       unchanged. *)
   Theorem partials_permute_on `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{fe : Funext} {n : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
+      {n : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
     (K : nat) (f : fvec (R := R) n -> R) (P : list (Fin n) -> fvec (R := R) n -> R)
     (hP : IsIteratedPartialsOn U K f P) (hc : PartialsContinuousOn U K P)
     (k : nat) (hk : (k <= K)%nat) (ℓ : Fin k -> Fin n) (σ : Fin k <~> Fin k)
@@ -97,7 +99,7 @@ Section Permute.
   (** * 3. Over the whole space *)
 
   Corollary partials_perm `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{fe : Funext} {n : nat} (K : nat) (f : fvec (R := R) n -> R)
+      {n : nat} (K : nat) (f : fvec (R := R) n -> R)
     (P : list (Fin n) -> fvec (R := R) n -> R) (hP : IsIteratedPartials K f P)
     (hc : PartialsContinuous K P)
     {l l' : list (Fin n)} (p : Permutation l l') (hl : (length l <= K)%nat) (y : fvec n)
@@ -108,7 +110,7 @@ Section Permute.
   Qed.
 
   Corollary partials_permute `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{fe : Funext} {n : nat} (K : nat) (f : fvec (R := R) n -> R)
+      {n : nat} (K : nat) (f : fvec (R := R) n -> R)
     (P : list (Fin n) -> fvec (R := R) n -> R) (hP : IsIteratedPartials K f P)
     (hc : PartialsContinuous K P)
     (k : nat) (hk : (k <= K)%nat) (ℓ : Fin k -> Fin n) (σ : Fin k <~> Fin k) (y : fvec n)
@@ -122,7 +124,7 @@ Section Permute.
 
   (** Exchanging the two positions of a word of length 2. *)
   Example partials_permute_two `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{fe : Funext} {n : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
+      {n : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
     (f : fvec (R := R) n -> R) (P : list (Fin n) -> fvec (R := R) n -> R)
     (hP : IsIteratedPartialsOn U 2 f P) (hc : PartialsContinuousOn U 2 P)
     (i j : Fin n) (y : fvec n) (v : U y)

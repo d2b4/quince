@@ -105,9 +105,11 @@ Qed.
 
 Section ZerosFactor.
 
+  Context `{Funext}.
+
   (** The zeros in a closed disc lie in a finite list. *)
   Theorem zeros_finite `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} (f f' : C -> C) (c w : C) (R0 r : R) (hrR : r < R0)
+      (f f' : C -> C) (c w : C) (R0 r : R) (hrR : r < R0)
     (hf : holomorphic_on (Cdisc c R0) f f') (hw : Cdisc c R0 w) (nw : f w <> 0)
     : merely {L : list C & forall z, Cmod (z - c) ≤ r -> f z = 0 -> merely (InList z L)}.
   Proof.
@@ -180,7 +182,7 @@ Section ZerosFactor.
 
   (** With no zero on the circle, the zeros inside it can be counted. *)
   Theorem zeros_factor `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} (f f' : C -> C) (c : C) (R0 r : R) (hr : 0 < r) (hrR : r < R0)
+      (f f' : C -> C) (c : C) (R0 r : R) (hr : 0 < r) (hrR : r < R0)
     (hf : holomorphic_on (Cdisc c R0) f f')
     (hcirc : forall z, Cmod (z - c) = r -> f z <> 0)
     : merely {n : nat & IsZeroCount f c r n}.
@@ -246,7 +248,7 @@ Section ZerosFactor.
 
   (** Beck, Theorem 9.3.3, on a circle. *)
   Theorem rouche_circle `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} (f f' g g' : C -> C) (c : C) (R0 r : R) (hr : 0 < r) (hrR : r < R0)
+      (f f' g g' : C -> C) (c : C) (R0 r : R) (hr : 0 < r) (hrR : r < R0)
     (hf : holomorphic_on (Cdisc c R0) f f') (hg : holomorphic_on (Cdisc c R0) g g')
     (hlt : forall z, Cmod (z - c) = r -> Cmod (g z) < Cmod (f z)) (n : nat)
     (hn : IsZeroCount f c r n)

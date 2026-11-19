@@ -246,3 +246,13 @@ is written and when to add one.
   of their own, since its first `Hint Cut` leaves no other path to them;
   check with `Set Printing Implicit. Check (lemma : statement).`
   (2026-11-19).
+- "Expected a single focused goal but 2 goals are focused" after a
+  `rewrite foo` or `apply foo`, the extra goal `Univalence` (or
+  "Unable to find an instance for the variables lem, ua"): once a
+  declaration of an inner section binds `` `{ua : Univalence} `` itself,
+  the closed section puts its section variables first, so `foo` reads
+  `forall {A} (p : Pmf A) {ua} ...`; `rewrite` and `apply` leave an
+  instance argument that follows an explicit one as a goal. Give the
+  explicit argument, `rewrite (foo _)` or `apply (foo p)`, which
+  elaborates the term and resolves the instance (2026-11-19, step (35)
+  of the gap "The Dedekind cuts as the reals").

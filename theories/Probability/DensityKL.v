@@ -92,8 +92,9 @@ Qed.
 
 Section Exponential.
 
-  Lemma exponential_kl_integrand `{lem : ExcludedMiddle} `{ua : Univalence}
-      (lam mu : R) (hl : 0 < lam) (hm : 0 < mu) (x : R)
+  Context (lam mu : R) (hl : 0 < lam) (hm : 0 < mu).
+
+  Lemma exponential_kl_integrand `{lem : ExcludedMiddle} `{ua : Univalence} (x : R)
     : kl_integrand (expo lam) (expo mu) x
       = ln (lam / mu) * expo lam x + (mu - lam) * (x * expo lam x).
   Proof.
@@ -112,11 +113,10 @@ Section Exponential.
   Qed.
 
   Theorem exponential_kl `{lem : ExcludedMiddle} `{ua : Univalence}
-      (lam mu : R) (hl : 0 < lam) (hm : 0 < mu)
     : is_kl (exponential lam hl) (exponential mu hm) (ln (lam / mu) + mu / lam - 1).
   Proof.
     refine (transport (is_kl (exponential lam hl) (exponential mu hm)) _
-              (improper_ext _ _ _ (fun x => (exponential_kl_integrand lam mu hl hm x)^)
+              (improper_ext _ _ _ (fun x => (exponential_kl_integrand x)^)
                  (improper_plus _ _ _ _ (improper_scal (ln (lam / mu)) _ _ (expo_total lam hl))
                     (improper_scal (mu - lam) _ _ (exponential_mean lam hl))))).
     cfield_paths. exact (Rlt_neq _ hl).

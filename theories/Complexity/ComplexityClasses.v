@@ -66,10 +66,11 @@ Example lam_tree_fst
 
 Section Fst.
 
+  Context `{Funext}.
+
   (** The first projection takes four steps: into the program, into the
       pair, and twice into [λab. a]. *)
-  Theorem lcomputable_fst
-      `{H : Funext} : IsLComputableIn enc_pair enc_list pair_size fst (fun _ => 4).
+  Theorem lcomputable_fst : IsLComputableIn enc_pair enc_list pair_size fst (fun _ => 4).
   Proof.
     exists lam_fst. intros [x y]. exists 4. split; [split|].
     2: exact (isabs_enc_list x). 2: exact (leq_refl 4).
@@ -112,11 +113,13 @@ Qed.
 
 Section Compose.
 
+  Context `{Funext}.
+
   (** Polynomial-time functions compose. The bounds of [f] are first
       raised to monotone polynomials, so that they may be applied to
       the bound [r_g] on the size of [g]'s results. *)
   Theorem polytime_compose `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {X Y Z : Type} {encX : X -> Ter 0} {encY : Y -> Ter 0}
+      {X Y Z : Type} {encX : X -> Ter 0} {encY : Y -> Ter 0}
     {encZ : Z -> Ter 0} {sizeX : X -> nat} {sizeY : Y -> nat} {sizeZ : Z -> nat}
     {f : Y -> Z} {g : X -> Y} (a : forall x, IsAbs (encX x))
     : IsPolyTime encY encZ sizeY sizeZ f -> IsPolyTime encX encY sizeX sizeY g
@@ -176,9 +179,10 @@ Proof. exact (tr (idmap; (polytime_id enc_list length isabs_enc_list, fun x => (
 
 Section Classes.
 
+  Context `{Funext}.
+
   (** Reductions compose (Lemma 7.3). *)
-  Theorem polyreduces_trans `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} (p q r : list Bool -> Type)
+  Theorem polyreduces_trans `{lem : ExcludedMiddle} `{ua : Univalence} (p q r : list Bool -> Type)
     : PolyReduces p q -> PolyReduces q r -> PolyReduces p r.
   Proof.
     intros hpq hqr. strip_truncations.
@@ -189,7 +193,7 @@ Section Classes.
 
   (** P is closed under reductions. *)
   Theorem inP_polyreduces `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} (p q : list Bool -> Type) : InP q -> PolyReduces p q -> InP p.
+      (p q : list Bool -> Type) : InP q -> PolyReduces p q -> InP p.
   Proof.
     intros hq hpq. strip_truncations.
     destruct hq as [f [cf hf]], hpq as [g [cg hg]].
@@ -199,7 +203,7 @@ Section Classes.
 
   (** The first projection is computable in polynomial time. *)
   Lemma polytime_fst `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} : IsPolyTime enc_pair enc_list pair_size length fst.
+      : IsPolyTime enc_pair enc_list pair_size length fst.
   Proof.
     exact (tr (fun _ => 4; (idmap; (lcomputable_fst, poly_bounded_const 4, poly_bounded_id,
                                     fun z => leq_add_r _ _)))).
@@ -208,7 +212,7 @@ Section Classes.
   (** Every problem in P is in NP: the verifier ignores the
       certificate, and the empty certificate serves. *)
   Theorem inP_inNP `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} (p : list Bool -> Type) : InP p -> InNP p.
+      (p : list Bool -> Type) : InP p -> InNP p.
   Proof.
     intro hp. strip_truncations. destruct hp as [f [cf hf]].
     refine (tr (fun x _ => p x; (fun _ => 0; (_, fun x y h => h, fun x h => (nil; (leq_refl 0, h)),
@@ -218,7 +222,7 @@ Section Classes.
 
   (** The empty string is recognised in polynomial time, by [is_nil] in
       at most five steps; so it is in NP. *)
-  Example inP_nil `{lem : ExcludedMiddle} `{ua : Univalence} `{H : Funext} : InP (fun x => x = nil).
+  Example inP_nil `{lem : ExcludedMiddle} `{ua : Univalence} : InP (fun x => x = nil).
   Proof.
     refine (tr (is_nil; (tr (fun _ => 5; (fun _ => 0; (lcomputable_is_nil, poly_bounded_const 5,
                                                       poly_bounded_const 0, fun _ => leq_refl 0))),
@@ -229,6 +233,6 @@ Section Classes.
   Qed.
 
   Example inNP_nil `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} : InNP (fun x => x = nil) := inP_inNP _ inP_nil.
+      : InNP (fun x => x = nil) := inP_inNP _ inP_nil.
 
 End Classes.

@@ -24,7 +24,9 @@ Local Open Scope hierarchy_scope.
 
 Section IntegralRel.
 
-  Lemma is_integral_ext `{H : Funext} (f g : R -> R) (a b I : R) (e : forall t, f t = g t)
+  Context `{Funext}.
+
+  Lemma is_integral_ext (f g : R -> R) (a b I : R) (e : forall t, f t = g t)
     : is_integral f a b I -> is_integral g a b I.
   Proof. exact (transport (fun h => is_integral h a b I) (path_forall _ _ e)). Qed.
 

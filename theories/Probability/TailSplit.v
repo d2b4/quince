@@ -39,9 +39,11 @@ Definition abs_exceeds `{lem : ExcludedMiddle} `{ua : Univalence}
 
 Section Bounds.
 
+  Context {X : Type}.
+
   (** [|y| ≤ ε + y² 1[|y| > ε] / ε]. *)
   Lemma abs_le_tail `{lem : ExcludedMiddle} `{ua : Univalence}
-      {X : Type} (f : X -> R) (eps : R) (he : 0 < eps) (x : X)
+      (f : X -> R) (eps : R) (he : 0 < eps) (x : X)
     : Rabs (f x) ≤ eps + / eps * (f x * f x * rind (abs_exceeds f eps) x).
   Proof.
     assert (sq : f x * f x = Rabs (f x) * Rabs (f x))

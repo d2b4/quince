@@ -55,13 +55,14 @@ Definition convex_on_at {C : R -> HProp} {f : R -> R} (hf : IsConvexOn C f) (x y
 
 Section Operations.
 
-  Definition convex_on_subset (C : R -> HProp) (D : R -> HProp) (p : subset D C) (f : R -> R)
+  Context (C : R -> HProp).
+
+  Definition convex_on_subset (D : R -> HProp) (p : subset D C) (f : R -> R)
     (hf : IsConvexOn C f)
     : IsConvexOn D f
     := fun x y t dx dy => hf x y t (p x dx) (p y dy).
 
-  Lemma convex_plus `{ua : Univalence}
-      (C : R -> HProp) (f g : R -> R) (hf : IsConvexOn C f) (hg : IsConvexOn C g)
+  Lemma convex_plus `{ua : Univalence} (f g : R -> R) (hf : IsConvexOn C f) (hg : IsConvexOn C g)
     : IsConvexOn C (fun x => f x + g x).
   Proof.
     intros x y t cx cy p q.
@@ -69,8 +70,7 @@ Section Operations.
     cring_paths.
   Qed.
 
-  Lemma convex_scal `{ua : Univalence}
-      (C : R -> HProp) (c : R) (pc : 0 ≤ c) (f : R -> R) (hf : IsConvexOn C f)
+  Lemma convex_scal `{ua : Univalence} (c : R) (pc : 0 ≤ c) (f : R -> R) (hf : IsConvexOn C f)
     : IsConvexOn C (fun x => c * f x).
   Proof.
     intros x y t cx cy p q.

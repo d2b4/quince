@@ -126,6 +126,8 @@ Defined. (* data: local_family reads its value *)
 
 Section Glue.
 
+  Context `{Funext}.
+
   (** The glued family: [local_value] on [U], [0] off it. *)
   Definition local_family `{lem : ExcludedMiddle} `{ua : Univalence}
       {n : nat} (U : fvec (R := R) n -> HProp) (f : fvec (R := R) n -> R)
@@ -169,7 +171,7 @@ Section Glue.
       order, since near each point of [U] it agrees with a family on a
       neighbourhood. *)
   Theorem issmoothon_local `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {n : nat} (U : fvec (R := R) n -> HProp) (f : fvec (R := R) n -> R)
+      {n : nat} (U : fvec (R := R) n -> HProp) (f : fvec (R := R) n -> R)
     (hloc : IsSmoothNear U f) : IsSmoothOn U f.
   Proof.
     set (G := local_family U f hloc).
@@ -198,7 +200,7 @@ Section Glue.
 
   (** The same for maps into [Rᵐ], coordinate by coordinate. *)
   Theorem issmoothmapon_local `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {n m : nat} (U : fvec (R := R) n -> HProp)
+      {n m : nat} (U : fvec (R := R) n -> HProp)
     (f : fvec (R := R) n -> fvec (R := R) m)
     (hloc : forall y, U y -> merely {V : fvec (R := R) n -> HProp
               & (IsOpenVec V * V y * subset V U * IsSmoothMapOn V f)%type})

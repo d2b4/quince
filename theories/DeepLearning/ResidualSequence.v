@@ -132,7 +132,7 @@ Section Residual.
       rewrite e2. linarith. }
     assert (s1 : forall n, sum_range (fun t => 2 * k1 t) n ≤ 2 * C1).
     { intro n. rewrite <- (sum_range_mult_l 2 k1 n). pose proof (hs1 n). linarith. }
-    pose proof (g st (2 * C1) s1 T) as b.
+    pose proof (g st _ _ (2 * C1) s1 T) as b.
     rewrite !sq in b.
     assert (e3 : sum_range (fun t => k0 t + 2 * k2 t) T
                  = sum_range k0 T + sum_range (fun t => 2 * k2 t) T)

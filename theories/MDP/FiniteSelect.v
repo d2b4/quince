@@ -35,8 +35,9 @@ Local Open Scope hierarchy_scope.
 
 Section FiniteSelect.
 
+  Context `{Funext} {Y : Type} `{Finite Y}.
+
   Lemma fsum_select `{ua : Univalence}
-      `{H : Funext} {Y : Type} `{H0 : Finite Y}
       (f : Y -> R) (y : Y) : f y = fsum (fun x => f x * point_ind y x).
   Proof.
     symmetry. refine (fsum_single _ y _ @ _).
@@ -48,8 +49,7 @@ Section FiniteSelect.
       + destruct (np idpath).
   Qed.
 
-  Lemma pmf_expect_fselect `{ua : Univalence}
-      `{H : Funext} {Y : Type} `{H0 : Finite Y} (p : Pmf Y) (f : Y -> R)
+  Lemma pmf_expect_fselect `{ua : Univalence} (p : Pmf Y) (f : Y -> R)
     : pmf_expect p f = fsum (fun x => f x * pmf_expect p (fun y => point_ind y x)).
   Proof.
     pose proof (merely_equiv_fin Y) as e. strip_truncations.

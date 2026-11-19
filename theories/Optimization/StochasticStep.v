@@ -82,10 +82,12 @@ Qed.
 
 Section StochasticStep.
 
+  Context `{Funext}.
+
   (** * 2. The squared distance after one step *)
 
   Lemma sgd_dist_identity `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {n : nat} (gam : R) (x xs u v : fvec (R := R) n)
+      {n : nat} (gam : R) (x xs u v : fvec (R := R) n)
     : dot (x - scalar gam (u + v) - xs) (x - scalar gam (u + v) - xs)
       = dot (x - xs) (x - xs)
         + (gam * gam * dot v v - (gam + gam) * dot v (x - xs))
@@ -104,7 +106,7 @@ Section StochasticStep.
 
   (** At a minimiser of an [L]-smooth function, [|g x|² ≤ 2L (f x - f xs)]. *)
   Lemma grad_sq_le `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {n : nat} (L : R) (hL : 0 < L) (f : fvec (R := R) n -> R)
+      {n : nat} (L : R) (hL : 0 < L) (f : fvec (R := R) n -> R)
     (g : fvec n -> fvec n) (hf : IsSmoothVec L f g) (xs : fvec n) (hmin : forall y, f xs ≤ f y)
     (x : fvec n)
     : dot (g x) (g x) ≤ (L + L) * (f x - f xs).
@@ -120,7 +122,7 @@ Section StochasticStep.
       [|x - xs|² + γ² |g x|² - 2γ ⟨g x, x - xs⟩ ≤ |x - xs|² - γ (f x - f xs)]
       when [2γL ≤ 1]. *)
   Lemma sgd_inner_convex `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {n : nat} (L : R) (hL : 0 < L) (f : fvec (R := R) n -> R)
+      {n : nat} (L : R) (hL : 0 < L) (f : fvec (R := R) n -> R)
     (g : fvec n -> fvec n) (hf : IsSmoothVec L f g) (hc : IsSupportedOnVec ⊤ f g)
     (xs : fvec n) (hmin : forall y, f xs ≤ f y) (gam : R) (hg0 : 0 ≤ gam)
     (hgL : gam * (L + L) ≤ 1) (x : fvec n)
@@ -151,7 +153,7 @@ Section StochasticStep.
       function: [|x - xs|² + γ² |g x|² - 2γ ⟨g x, x - xs⟩ ≤ (1 - γμ) |x - xs|²]
       when [γL ≤ 1]. *)
   Lemma sgd_inner_strongly_convex `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {n : nat} (L mu : R) (hL : 0 < L)
+      {n : nat} (L mu : R) (hL : 0 < L)
     (f : fvec (R := R) n -> R) (g : fvec n -> fvec n) (hf : IsSmoothVec L f g)
     (hs : IsStronglyConvexVec mu f g) (xs : fvec n) (hmin : forall y, f xs ≤ f y)
     (gam : R) (hg0 : 0 ≤ gam) (hgL : gam * L ≤ 1) (x : fvec n)

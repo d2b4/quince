@@ -24,7 +24,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Types.Universe.
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Spaces.Nat.Core.
 From Quince.Hierarchy Require Import FinSets FinNat FinTranspose Operations Notations Update CRingTactic.
 From Quince.Reals Require Import Axioms Pow.
@@ -95,10 +95,11 @@ Qed.
 
 Section Prepend.
 
+  Context `{Funext} {V : Type} `{Plus V} `{Scalar R V}.
+
   (** * 2. Maps with the first vector fixed *)
 
-  Lemma fprepend_update_skip
-      `{H : Funext} {V : Type} {k : nat} (a : V) (u : Fin k -> V) (i : Fin k) (x : V)
+  Lemma fprepend_update_skip {k : nat} (a : V) (u : Fin k -> V) (i : Fin k) (x : V)
     : fprepend a (update u i x) = update (fprepend a u) (fskip k fin_zero i) x.
   Proof.
     apply path_forall. refine (fskip_cases k fin_zero _ _ _).
@@ -110,9 +111,7 @@ Section Prepend.
         intro r. exact (n (fskip_inj k fin_zero i q r)).
   Qed.
 
-  Lemma multilinear_fprepend_fixed
-      `{H : Funext} {V : Type} `{H0 : Plus V} `{H1 : Scalar R V}
-      {k : nat} (b : (Fin k.+1 -> V) -> R)
+  Lemma multilinear_fprepend_fixed {k : nat} (b : (Fin k.+1 -> V) -> R)
     `{!IsMultilinear (R := R) (M := fun _ => V) b} (a : V)
     : IsMultilinear (R := R) (M := fun _ => V) (fun u : Fin k -> V => b (fprepend a u)).
   Proof.
@@ -121,8 +120,7 @@ Section Prepend.
     - intros u i r x. cbn. rewrite !fprepend_update_skip. rapply multilinear_scalar.
   Qed.
 
-  Lemma alternating_fprepend_fixed
-      {V : Type} {k : nat} (b : (Fin k.+1 -> V) -> R) `{!IsAlternating b} (a : V)
+  Lemma alternating_fprepend_fixed {k : nat} (b : (Fin k.+1 -> V) -> R) `{!IsAlternating b} (a : V)
     : IsAlternating (fun u : Fin k -> V => b (fprepend a u)).
   Proof.
     intros u p q n e.
@@ -134,9 +132,7 @@ Section Prepend.
   (** * 3. The sign of moving a vector first *)
 
   (** Sending [vᵢ] last, after the others in order. *)
-  Lemma alternating_snoc_skip `{ua : Univalence}
-      `{H : Funext} {V : Type} `{H0 : Plus V} `{H1 : Scalar R V}
-      {k : nat} (b : (Fin k.+1 -> V) -> R)
+  Lemma alternating_snoc_skip `{ua : Univalence} {k : nat} (b : (Fin k.+1 -> V) -> R)
     `{!IsMultilinear (R := R) (M := fun _ => V) b} `{!IsAlternating b}
     (v : Fin k.+1 -> V) (i : Fin k.+1)
     : b (fun y : Fin k.+1 => match y with inl j => v (fskip k i j) | inr _ => v i end)
@@ -163,9 +159,7 @@ Section Prepend.
     rewrite sign_ring_sq. cring_paths.
   Qed.
 
-  Lemma alternating_prepend_skip `{ua : Univalence}
-      `{H : Funext} {V : Type} `{H0 : Plus V} `{H1 : Scalar R V}
-      {k : nat} (b : (Fin k.+1 -> V) -> R)
+  Lemma alternating_prepend_skip `{ua : Univalence} {k : nat} (b : (Fin k.+1 -> V) -> R)
     `{!IsMultilinear (R := R) (M := fun _ => V) b} `{!IsAlternating b}
     (v : Fin k.+1 -> V) (i : Fin k.+1)
     : b (fprepend (v i) (fun q => v (fskip k i q))) = pow (- 1) (fin_to_nat i) * b v.
@@ -193,9 +187,7 @@ Section Prepend.
   Qed.
 
   (** With the signs, each of the [k + 1] terms is [b v]. *)
-  Lemma alternating_prepend_sum `{ua : Univalence}
-      `{H : Funext} {V : Type} `{H0 : Plus V} `{H1 : Scalar R V}
-      {k : nat} (b : (Fin k.+1 -> V) -> R)
+  Lemma alternating_prepend_sum `{ua : Univalence} {k : nat} (b : (Fin k.+1 -> V) -> R)
     `{!IsMultilinear (R := R) (M := fun _ => V) b} `{!IsAlternating b} (v : Fin k.+1 -> V)
     : sum_fin k.+1 (fun i => pow (- 1) (fin_to_nat i) * b (fprepend (v i) (fun q => v (fskip k i q))))
       = INR k.+1 * b v.

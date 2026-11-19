@@ -117,12 +117,12 @@ Section ReflectedAtlas.
     - exact (chart_open_preimage (IsChart := ci) _ (isopenvec_sign_part (i, b))).
     - exact (isopenvec_reflect_coord r b _ (isopenvec_sign_part (i, b))).
     - intros x [ux hx]. change (sign_part (i, b) (refl b (refl b (phi i x)))).
-      rewrite reflect_coord_reflect_coord. exact hx.
+      rewrite (reflect_coord_reflect_coord r). exact hx.
     - intros y hy. refine (chart_maps_from (IsChart := ci) _ (fst hy), _).
       change (sign_part (i, b) (phi i (psi i (refl b y)))).
       rewrite (chart_right (IsChart := ci) _ (fst hy)). exact hy.
     - intros x [ux hx]. change (psi i (refl b (refl b (phi i x))) = x).
-      rewrite reflect_coord_reflect_coord. exact (chart_left (IsChart := ci) x ux).
+      rewrite (reflect_coord_reflect_coord r). exact (chart_left (IsChart := ci) x ux).
     - intros y hy. change (refl b (phi i (psi i (refl b y))) = y).
       rewrite (chart_right (IsChart := ci) _ (fst hy)). exact (reflect_coord_reflect_coord r b y).
     - intros O oO.

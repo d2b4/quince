@@ -132,9 +132,10 @@ Proof.
     linarith.
 Qed.
 
+Context `{Funext}.
+
 (** [ln Γ (s + n + 1) - ln Γ (n + 1) - s ln n → 0], by Gauss's formula. *)
-Lemma stirling_gauss_cv `{lem : ExcludedMiddle} `{ua : Univalence}
-    `{H : Funext} (s : R) (hs : 0 < s)
+Lemma stirling_gauss_cv `{lem : ExcludedMiddle} `{ua : Univalence} (s : R) (hs : 0 < s)
   : Un_cv (fun n => ln (gamma_ext (s + INR (S n) + 1)) - ln (gamma_ext (INR (S n) + 1))
                     - s * ln (INR (S n))) 0.
 Proof.
@@ -159,8 +160,7 @@ Proof.
   rewrite el. cring_paths.
 Qed.
 
-Lemma stirling_mu_gap_cv `{lem : ExcludedMiddle} `{ua : Univalence}
-    `{H : Funext} (s : R) (hs : 0 < s)
+Lemma stirling_mu_gap_cv `{lem : ExcludedMiddle} `{ua : Univalence} (s : R) (hs : 0 < s)
   : Un_cv (fun n => stirling_mu (s + INR (S n)) - stirling_mu (INR (S n))) 0.
 Proof.
   pose proof (CV_minus _ _ _ _ (stirling_gauss_cv s hs) (stirling_ln_ratio_cv s hs)) as k.
@@ -169,7 +169,7 @@ Proof.
   unfold stirling_mu. cring_paths.
 Qed.
 
-Lemma stirling_mu_cv `{lem : ExcludedMiddle} `{ua : Univalence} `{H : Funext} (s : R) (hs : 0 < s)
+Lemma stirling_mu_cv `{lem : ExcludedMiddle} `{ua : Univalence} (s : R) (hs : 0 < s)
   : Un_cv (fun n => stirling_mu (s + INR (S n))) (ln (sqrt (2 * pi))).
 Proof.
   pose proof (CV_plus _ _ _ _ (stirling_mu_gap_cv s hs)
@@ -181,8 +181,7 @@ Qed.
 (** * 3. The theorem *)
 
 (** [0 < μ s - ln √(2π) < 1/(12 s)]. *)
-Theorem stirling_mu_bounds `{lem : ExcludedMiddle} `{ua : Univalence}
-    `{H : Funext} (s : R) (hs : 0 < s)
+Theorem stirling_mu_bounds `{lem : ExcludedMiddle} `{ua : Univalence} (s : R) (hs : 0 < s)
   : (0 < stirling_mu s - ln (sqrt (2 * pi))) * (stirling_mu s - ln (sqrt (2 * pi)) < / (12 * s)).
 Proof.
   pose proof (CV_minus _ _ _ _ (Un_cv_const (stirling_mu s)) (stirling_mu_cv s hs)) as k.
@@ -202,7 +201,7 @@ Qed.
 (** Stirling's formula with its error: [Γ (s + 1) = sˢ e⁻ˢ √(2πs) e^(θ/(12s))]
     for some [0 < θ < 1]. *)
 Theorem stirling_error `{lem : ExcludedMiddle} `{ua : Univalence}
-    `{H : Funext} (s : R) (hs : 0 < s) (hs1 : 0 < s + 1)
+    (s : R) (hs : 0 < s) (hs1 : 0 < s + 1)
   : {θ : R & prod (prod (0 < θ) (θ < 1))
                (gamma (s + 1) hs1
                 = Rpower s s * exp (- s) * sqrt (2 * pi * s) * exp (θ / (12 * s)))}.

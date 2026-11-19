@@ -30,6 +30,8 @@ Local Open Scope hierarchy_scope.
 
 Section Scaling.
 
+  Context `{Funext}.
+
   Lemma Rinv_mult_cancel `{lem : ExcludedMiddle} `{ua : Univalence}
       (c y : R) (pc : 0 < c) : c * y * / c = y.
   Proof.
@@ -38,7 +40,7 @@ Section Scaling.
   Qed.
 
   Lemma sup_seq_mult_l `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} (c : nonneg_real) (u : nat -> ennreal)
+      (c : nonneg_real) (u : nat -> ennreal)
     : sup_seq (fun n => inl c * u n) = inl c * sup_seq u.
   Proof.
     apply sup_seq_of_is_sup. split.

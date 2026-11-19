@@ -32,41 +32,38 @@ Local Open Scope hierarchy_scope.
 
 Section Auxiliary.
 
-  Definition taylor_K `{lem : ExcludedMiddle} `{ua : Univalence}
-      (D : nat -> R -> R) (n : nat) (a x : R) : R
+  Context (D : nat -> R -> R) (n : nat) (a x : R).
+
+  Definition taylor_K `{lem : ExcludedMiddle} `{ua : Univalence} : R
     := (D O x - taylor D n a x) * Rfact (S n) / pow (x - a) (S n).
 
-  Definition taylor_aux `{lem : ExcludedMiddle} `{ua : Univalence}
-      (D : nat -> R -> R) (n : nat) (a x : R) (t : R) : R
-    := D O x - taylor D n t x - (taylor_K D n a x) * pow (x - t) (S n) / Rfact (S n).
+  Definition taylor_aux `{lem : ExcludedMiddle} `{ua : Univalence} (t : R) : R
+    := D O x - taylor D n t x - taylor_K * pow (x - t) (S n) / Rfact (S n).
 
-  Lemma taylor_aux_a `{lem : ExcludedMiddle} `{ua : Univalence}
-      (D : nat -> R -> R) (n : nat) (a x : R) (hax : a < x) : taylor_aux D n a x a = 0.
+  Lemma taylor_aux_a `{lem : ExcludedMiddle} `{ua : Univalence} (hax : a < x) : taylor_aux a = 0.
   Proof.
     unfold taylor_aux, taylor_K.
     pose proof (pow_lt _ (S n) (Rlt_minus_pos _ _ hax)) as pp.
     cfield_paths. split; [exact (Rlt_neq _ pp) | exact (Rlt_neq _ (Rfact_pos _))].
   Qed.
 
-  Lemma taylor_aux_x `{lem : ExcludedMiddle} `{ua : Univalence}
-      (D : nat -> R -> R) (n : nat) (a x : R) : taylor_aux D n a x x = 0.
+  Lemma taylor_aux_x `{lem : ExcludedMiddle} `{ua : Univalence} : taylor_aux x = 0.
   Proof.
     unfold taylor_aux. rewrite taylor_centre, pow_S, (Rplus_opp_r x). cring_paths.
   Qed.
 
-  Lemma derivable_pt_lim_taylor_aux `{lem : ExcludedMiddle} `{ua : Univalence}
-      (D : nat -> R -> R) (n : nat) (a x : R) (t : R)
+  Lemma derivable_pt_lim_taylor_aux `{lem : ExcludedMiddle} `{ua : Univalence} (t : R)
     (hD : forall k, (k <= n)%nat -> derivable_pt_lim (D k) t (D (S k) t))
-    : derivable_pt_lim (taylor_aux D n a x) t
+    : derivable_pt_lim taylor_aux t
         (- (D (S n) t * pow (x - t) n / Rfact n)
-         + (taylor_K D n a x) * (INR (S n) * pow (x - t) n) / Rfact (S n)).
+         + taylor_K * (INR (S n) * pow (x - t) n) / Rfact (S n)).
   Proof.
     refine (derivable_pt_lim_value _ _ _ _ _
               (derivable_pt_lim_minus _ _ t _ _
                  (derivable_pt_lim_minus _ _ t _ _ (derivable_pt_lim_const (D O x) t)
                     (derivable_pt_lim_taylor D n x t hD))
-                 (derivable_pt_lim_ext (fun s => (taylor_K D n a x / Rfact (S n)) * pow (x - s) (S n))
-                    (fun s => (taylor_K D n a x) * pow (x - s) (S n) / Rfact (S n)) t _
+                 (derivable_pt_lim_ext (fun s => (taylor_K / Rfact (S n)) * pow (x - s) (S n))
+                    (fun s => taylor_K * pow (x - s) (S n) / Rfact (S n)) t _
                     (fun s => ltac:(cbv beta; cring_paths))
                     (derivable_pt_lim_scal _ _ t _ (derivable_pt_lim_pow_sub x t n))))).
     cring_paths.

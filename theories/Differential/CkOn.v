@@ -118,12 +118,14 @@ Proof. strip_truncations. destruct hf as [P hP]. exact (tr (P; hP K)). Qed.
 
 Section CkOn.
 
+  Context `{Funext}.
+
   (** * 2. The recursion through first partials *)
 
   (** The first partials of a [C^{K+1}] map exist and are continuous
       on [U]. *)
   Lemma partials_of_isckon `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {n : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U) (K : nat)
+      {n : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U) (K : nat)
     (f : fvec (R := R) n -> R) (hf : IsCkOn U (S K) f)
     : merely {D : Fin n -> fvec (R := R) n -> R
               & prod (forall y, U y -> forall j, rpartial f y j (D j y))
@@ -180,7 +182,7 @@ Section CkOn.
   (** And upwards: a map whose first partials exist, are continuous and
       are [Cᴷ] on [U] is [C^{K+1}] there. *)
   Theorem isckon_of_partials `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {n : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
+      {n : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
     (K : nat) (f : fvec (R := R) n -> R) (D : Fin n -> fvec (R := R) n -> R)
     (hD : forall y, U y -> forall j, rpartial f y j (D j y))
     (hc : forall y, U y -> continuous_at_vec (fun z j => D j z) y)
@@ -214,7 +216,7 @@ Section CkOn.
   (** * 3. Constants, coordinates and sums *)
 
   Lemma isckon_const `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {n : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U) (K : nat)
+      {n : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U) (K : nat)
     (c : R) : IsCkOn U K (fun _ : fvec (R := R) n => c).
   Proof.
     revert c. induction K as [| K IH]; intro c; [exact (isckon_zero U _)|].
@@ -227,7 +229,7 @@ Section CkOn.
   (** The [j]th partial of the [i]th coordinate is the constant
       [fbasis n i j]. *)
   Lemma rpartial_coord `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {n : nat} (i : Fin n) (y : fvec (R := R) n) (j : Fin n)
+      {n : nat} (i : Fin n) (y : fvec (R := R) n) (j : Fin n)
     : rpartial (fun z => z i) y j (fbasis n i j).
   Proof.
     rewrite rpartial_at.
@@ -239,7 +241,7 @@ Section CkOn.
   Qed.
 
   Lemma isckon_coord `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {n : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U) (K : nat)
+      {n : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U) (K : nat)
     (i : Fin n) : IsCkOn U K (fun y => y i).
   Proof.
     destruct K as [| K]; [exact (isckon_zero U _)|].
@@ -250,7 +252,7 @@ Section CkOn.
   Qed.
 
   Lemma isckon_plus `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {n : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U) (K : nat)
+      {n : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U) (K : nat)
     (f g : fvec (R := R) n -> R) (hf : IsCkOn U K f) (hg : IsCkOn U K g)
     : IsCkOn U K (fun y => f y + g y).
   Proof.
@@ -266,7 +268,7 @@ Section CkOn.
   Qed.
 
   Lemma isckon_sum `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {n : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U) (K : nat)
+      {n : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U) (K : nat)
     {k : nat} (F : Fin k -> fvec (R := R) n -> R) (hF : forall l, IsCkOn U K (F l))
     : IsCkOn U K (fun y => sum_fin k (fun l => F l y)).
   Proof.

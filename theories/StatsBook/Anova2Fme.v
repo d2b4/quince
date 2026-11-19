@@ -27,32 +27,26 @@ From Quince.StatsBook Require Import StatsLibRange Anova2Means Anova2Pss.
 Local Open Scope hierarchy_scope.
 
 Section TwoWayF.
+  Context (a b n : nat) (y : nat -> nat -> nat -> R).
 
   (** The mean squares: each sum of squares over its degrees of
       freedom, a - 1, b - 1 and a b (n - 1). *)
-  Definition ms_a `{lem : ExcludedMiddle} `{ua : Univalence}
-      (a b n : nat) (y : nat -> nat -> nat -> R) : R := ss_a a b n y / (INR a - 1).
-  Definition ms_b `{lem : ExcludedMiddle} `{ua : Univalence}
-      (a b n : nat) (y : nat -> nat -> nat -> R) : R := ss_b a b n y / (INR b - 1).
+  Definition ms_a `{lem : ExcludedMiddle} `{ua : Univalence} : R := ss_a a b n y / (INR a - 1).
+  Definition ms_b `{lem : ExcludedMiddle} `{ua : Univalence} : R := ss_b a b n y / (INR b - 1).
   Definition ms_res `{lem : ExcludedMiddle} `{ua : Univalence}
-      (a b n : nat) (y : nat -> nat -> nat -> R)
       : R := ss_res a b n y / (INR a * INR b * (INR n - 1)).
 
-  Definition F_a `{lem : ExcludedMiddle} `{ua : Univalence}
-      (a b n : nat) (y : nat -> nat -> nat -> R) : R := ms_a a b n y / (ms_res a b n y).
-  Definition F_b `{lem : ExcludedMiddle} `{ua : Univalence}
-      (a b n : nat) (y : nat -> nat -> nat -> R) : R := ms_b a b n y / (ms_res a b n y).
+  Definition F_a `{lem : ExcludedMiddle} `{ua : Univalence} : R := ms_a / ms_res.
+  Definition F_b `{lem : ExcludedMiddle} `{ua : Univalence} : R := ms_b / ms_res.
 
   (** The factor sums of squares in the form the F-statistics use. *)
   Lemma ss_a_balanced_form `{lem : ExcludedMiddle} `{ua : Univalence}
-      (a b n : nat) (y : nat -> nat -> nat -> R)
     : ss_a a b n y
       = INR b * INR n * sum_range (fun i => (row_mean b n y i - grand_mean a b n y)
                                             * (row_mean b n y i - grand_mean a b n y)) a.
   Proof. reflexivity. Qed.
 
   Lemma ss_b_balanced_form `{lem : ExcludedMiddle} `{ua : Univalence}
-      (a b n : nat) (y : nat -> nat -> nat -> R)
     : ss_b a b n y
       = INR a * INR n * sum_range (fun j => (col_mean a n y j - grand_mean a b n y)
                                             * (col_mean a n y j - grand_mean a b n y)) b.

@@ -64,8 +64,10 @@ Proof. destruct k; reflexivity. Qed.
 
 Section Skip.
 
+  Context `{Funext} {V : Type} `{Plus V} `{Scalar R V}.
+
   (** A map on [k.+1] vectors with the last one fixed. *)
-  Lemma snoc_update `{H : Funext} {V : Type} {k : nat} (u : Fin k -> V) (c : V) (i : Fin k) (x : V)
+  Lemma snoc_update {k : nat} (u : Fin k -> V) (c : V) (i : Fin k) (x : V)
     : (fun y : Fin k.+1 => match y with inl j => update u i x j | inr _ => c end)
       = update (fun y : Fin k.+1 => match y with inl j => u j | inr _ => c end)
           (inl i : Fin k.+1) x.
@@ -78,9 +80,7 @@ Section Skip.
         [elim (inl_ne_inr _ _ q) | reflexivity].
   Qed.
 
-  Lemma snoc_multilinear
-      `{H : Funext} {V : Type} `{H0 : Plus V} `{H1 : Scalar R V}
-      {k : nat} (b : (Fin k.+1 -> V) -> R)
+  Lemma snoc_multilinear {k : nat} (b : (Fin k.+1 -> V) -> R)
     `{!IsMultilinear (R := R) (M := fun _ => V) b} (c : V)
     : IsMultilinear (R := R) (M := fun _ => V)
         (fun u : Fin k -> V => b (fun y : Fin k.+1 => match y with inl j => u j | inr _ => c end)).
@@ -90,7 +90,7 @@ Section Skip.
     - intros u i r x. cbn. rewrite !snoc_update. rapply multilinear_scalar.
   Qed.
 
-  Lemma snoc_alternating {V : Type} {k : nat} (b : (Fin k.+1 -> V) -> R) `{!IsAlternating b} (c : V)
+  Lemma snoc_alternating {k : nat} (b : (Fin k.+1 -> V) -> R) `{!IsAlternating b} (c : V)
     : IsAlternating
         (fun u : Fin k -> V => b (fun y : Fin k.+1 => match y with inl j => u j | inr _ => c end)).
   Proof.
@@ -98,7 +98,7 @@ Section Skip.
   Qed.
 
   (** The last vector: no transposition and nothing to reorder. *)
-  Lemma tlw_skip_last `{H : Funext} {V : Type} {k : nat} (b : (Fin k -> V) -> R) (v : Fin k.+1 -> V)
+  Lemma tlw_skip_last {k : nat} (b : (Fin k -> V) -> R) (v : Fin k.+1 -> V)
     : sign_ring (fin_transpose_last_with k (inr tt))
         * b (fun j => v (fin_transpose_last_with k (inr tt) (inl j)))
       = pow (- 1) (k - fin_to_nat (inr tt : Fin k.+1))%nat * b (fun j => v (fskip k (inr tt) j)).
@@ -114,8 +114,7 @@ Section Skip.
       is reading it through [fskip k i] after a cycle of the places from
       [i] on, of sign [(-1)^(k-i)] relative to the transposition's.
       Induction on [k], with the last vector of [b] fixed. *)
-  Lemma tlw_skip `{ua : Univalence}
-      `{H : Funext} {V : Type} `{H0 : Plus V} `{H1 : Scalar R V} {k : nat} (b : (Fin k -> V) -> R)
+  Lemma tlw_skip `{ua : Univalence} {k : nat} (b : (Fin k -> V) -> R)
     `{!IsMultilinear (R := R) (M := fun _ => V) b} `{!IsAlternating b}
     (v : Fin k.+1 -> V) (i : Fin k.+1)
     : sign_ring (fin_transpose_last_with k i) * b (fun j => v (fin_transpose_last_with k i (inl j)))
@@ -160,7 +159,7 @@ Section Skip.
 
   (** [(b ∧ a)(v) = Σᵢ (-1)^(k-i) b(v without i) a(vᵢ)]. *)
   Theorem wedge_alt_one_skip `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {V : Type} `{H0 : Plus V} `{H1 : Scalar R V} {k : nat} (b : (Fin k -> V) -> R)
+      {k : nat} (b : (Fin k -> V) -> R)
     `{!IsMultilinear (R := R) (M := fun _ => V) b} `{!IsAlternating b}
     (a : (Fin 1 -> V) -> R) (v : Fin k.+1 -> V)
     : wedge_alt (k := k) (l := 1) b a v
@@ -180,8 +179,7 @@ Section Skip.
 
   (** [(a ∧ b)(v) = Σᵢ (-1)^i a(vᵢ) b(v without i)], with the places of
       [a ∧ b] read in [Fin k.+1] as [ExtDeriv.ext_deriv] reads them. *)
-  Theorem wedge_alt_one `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {V : Type} `{H0 : Plus V} `{H1 : Scalar R V} {k : nat} (b : (Fin k -> V) -> R)
+  Theorem wedge_alt_one `{lem : ExcludedMiddle} `{ua : Univalence} {k : nat} (b : (Fin k -> V) -> R)
     `{!IsMultilinear (R := R) (M := fun _ => V) b} `{!IsAlternating b}
     (a : (Fin 1 -> V) -> R) (v : Fin k.+1 -> V)
     : wedge_alt (k := 1) (l := k) a b (fun i => v (transport Fin (nat_add_comm k 1) i))

@@ -81,17 +81,19 @@ Example array_vjp_at {m n : nat} (w : tensor_array (R := R) (m :: nil))
 
 Section Jacobian.
 
+  Context `{Funext}.
+
   (** ** The entries of the Jacobian array are the partial derivatives *)
 
   Theorem jacobian_array_partial `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {n m : nat} (f : fvec (R := R) n -> fvec (R := R) m)
+      {n m : nat} (f : fvec (R := R) n -> fvec (R := R) m)
     (x : fvec n) (L : fvec n -> fvec m) (hf : HasDerivativeAt f x L) (i : Fin m) (j : Fin n)
     : partial f x j i (jacobian_array L (i, (j, tt))).
   Proof. exact (deriv_partial f x L hf j i). Qed.
 
   (** An array of partial derivatives is the Jacobian array. *)
   Theorem jacobian_array_unique `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {n m : nat} (f : fvec (R := R) n -> fvec (R := R) m)
+      {n m : nat} (f : fvec (R := R) n -> fvec (R := R) m)
     (x : fvec n) (L : fvec n -> fvec m) (hf : HasDerivativeAt f x L)
     (J : tensor_array (R := R) (m :: n :: nil)) (hJ : forall i j, partial f x j i (J (i, (j, tt))))
     : J = jacobian_array L.
@@ -103,7 +105,7 @@ Section Jacobian.
   (** * 2. The derivative is the Jacobian-vector product *)
 
   Theorem deriv_jvp `{ua : Univalence}
-      `{H : Funext} {n m : nat} (f : fvec (R := R) n -> fvec (R := R) m) (x : fvec n)
+      {n m : nat} (f : fvec (R := R) n -> fvec (R := R) m) (x : fvec n)
     (L : fvec n -> fvec m) (hf : HasDerivativeAt f x L) (v : fvec n)
     : L v = fvec_of_array (array_jvp (jacobian_array L) (array_of_fvec v)).
   Proof.
@@ -112,7 +114,7 @@ Section Jacobian.
   Qed.
 
   (** The vector-Jacobian product is the transpose applied to [w]. *)
-  Theorem array_vjp_transpose `{ua : Univalence} `{H : Funext} {m n : nat} (w : fvec (R := R) m)
+  Theorem array_vjp_transpose `{ua : Univalence} {m n : nat} (w : fvec (R := R) m)
     (J : tensor_array (R := R) (m :: n :: nil))
     : fvec_of_array (array_vjp (array_of_fvec w) J)
       = matrix_apply (matrix_transpose (matrix_of_array J)) w.
@@ -121,8 +123,7 @@ Section Jacobian.
   Qed.
 
   (** [w · (J v) = (wᵀ J) · v]. *)
-  Theorem dot_array_vjp `{ua : Univalence}
-      `{H : Funext} {m n : nat} (J : tensor_array (R := R) (m :: n :: nil))
+  Theorem dot_array_vjp `{ua : Univalence} {m n : nat} (J : tensor_array (R := R) (m :: n :: nil))
     (v : fvec (R := R) n) (w : fvec (R := R) m)
     : dot w (fvec_of_array (array_jvp J (array_of_fvec v)))
       = dot (fvec_of_array (array_vjp (array_of_fvec w) J)) v.
@@ -136,7 +137,7 @@ Section Jacobian.
   (** [J_{M ∘ L} = J_M J_L]: the contraction of the middle indices of
       [J_M ⊗ J_L]. *)
   Theorem jacobian_array_compose `{ua : Univalence}
-      `{H : Funext} {n m k : nat} (L : fvec (R := R) n -> fvec (R := R) m)
+      {n m k : nat} (L : fvec (R := R) n -> fvec (R := R) m)
     (M : fvec (R := R) m -> fvec (R := R) k) `{!IsModuleHom (R := R) M}
     : jacobian_array (fun v => M (L v))
       = array_contract_at m (n :: nil) (k :: nil) (array_outer (jacobian_array M) (jacobian_array L)).
@@ -147,7 +148,7 @@ Section Jacobian.
 
   (** The partial derivatives of [g ∘ f] are [∂ₖ gᵢ ∂ⱼ fₖ]. *)
   Theorem partial_compose_contract `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {n m k : nat} (f : fvec (R := R) n -> fvec (R := R) m)
+      {n m k : nat} (f : fvec (R := R) n -> fvec (R := R) m)
     (g : fvec (R := R) m -> fvec (R := R) k) (x : fvec n)
     (L : fvec (R := R) n -> fvec (R := R) m) (M : fvec (R := R) m -> fvec (R := R) k)
     (hf : HasDerivativeAt f x L) (hg : HasDerivativeAt g (f x) M)
@@ -166,8 +167,7 @@ Section Jacobian.
 
   (** Vector-Jacobian products compose in the reverse order:
       [wᵀ (A B) = (wᵀ A) B]. *)
-  Theorem array_vjp_compose `{ua : Univalence}
-      `{H : Funext} {k m n : nat} (w : tensor_array (R := R) (k :: nil))
+  Theorem array_vjp_compose `{ua : Univalence} {k m n : nat} (w : tensor_array (R := R) (k :: nil))
     (A : tensor_array (R := R) (k :: m :: nil)) (B : tensor_array (R := R) (m :: n :: nil))
     : array_vjp w (array_contract_at m (n :: nil) (k :: nil) (array_outer A B))
       = array_vjp (array_vjp w A) B.
@@ -192,7 +192,7 @@ Section Jacobian.
       the vector-Jacobian product of the gradient of [h] at [f x] with
       the Jacobian of [f] at [x]. *)
   Theorem grad_compose_vjp `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {n m : nat} (f : fvec (R := R) n -> fvec (R := R) m)
+      {n m : nat} (f : fvec (R := R) n -> fvec (R := R) m)
     (h : fvec (R := R) m -> R) (x : fvec n) (L : fvec n -> fvec m) (g : fvec m)
     (hf : HasDerivativeAt f x L) (hh : HasGradientAt h (f x) g)
     : HasGradientAt (fun y => h (f y)) x

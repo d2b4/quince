@@ -39,6 +39,8 @@ Qed.
 
 Section DiscCompact.
 
+  Context `{Funext}.
+
   #[local] Existing Instance open_R.
   #[local] Instance open_RR `{lem : ExcludedMiddle} `{ua : Univalence}
       : Open (R * R) := open_metric (max_dist Rdist Rdist).
@@ -73,7 +75,7 @@ Section DiscCompact.
     pose proof (fst (pair_move p q a _ hq)) as M. cbn. linarith.
   Qed.
 
-  Lemma closed_pair_disc `{lem : ExcludedMiddle} `{ua : Univalence} `{H : Funext} (c : C) (r : R)
+  Lemma closed_pair_disc `{lem : ExcludedMiddle} `{ua : Univalence} (c : C) (r : R)
     : closed (fun p : R * R => Build_HProp (Cmod (C_of_pair p - c) ≤ r)).
   Proof.
     apply (snd (open_metric_iff _ _)). intros p hp.
@@ -88,7 +90,7 @@ Section DiscCompact.
 
   (** A cover of a closed disc by balls has a finite subcover. *)
   Theorem Cdisc_cover `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} (c : C) (r : R) (I : Type) (cen : I -> C) (rad : I -> R)
+      (c : C) (r : R) (I : Type) (cen : I -> C) (rad : I -> R)
     (cov : forall z, Cmod (z - c) ≤ r -> merely {i : I & Cmod (z - cen i) < rad i})
     : merely {l : list I & forall z, Cmod (z - c) ≤ r
                            -> merely {i : I & (InList i l * (Cmod (z - cen i) < rad i))%type}}.

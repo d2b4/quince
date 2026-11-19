@@ -37,32 +37,27 @@ Local Open Scope hierarchy_scope.
 
 Section MovingEnd.
 
+  Context (lo hi : R -> R) (A : R -> Type) (ok : R -> Type) (near : R -> R -> Type).
+
   (** In the neighbourhood [d], every integral of [f] is within [eps] of [l]. *)
-  Definition near_close `{lem : ExcludedMiddle} `{ua : Univalence}
-      (lo hi : R -> R) (near : R -> R -> Type) (f : R -> R) (l eps d : R) : Type
+  Definition near_close `{lem : ExcludedMiddle} `{ua : Univalence} (f : R -> R) (l eps d : R) : Type
     := forall c (pr : Riemann_integrable f (lo c) (hi c)), near d c
        -> Rdist (RiemannInt f (lo c) (hi c) pr) l < eps.
 
-  Definition tends_integral `{lem : ExcludedMiddle} `{ua : Univalence}
-      (lo hi : R -> R) (A : R -> Type) (ok : R -> Type) (near : R -> R -> Type)
-      (f : R -> R) (l : R) : Type
+  Definition tends_integral `{lem : ExcludedMiddle} `{ua : Univalence} (f : R -> R) (l : R) : Type
     := prod (forall c, A c -> Riemann_integrable f (lo c) (hi c))
-            (forall eps, 0 < eps -> merely {d : R & prod (ok d) (near_close lo hi near f l eps d)}).
+            (forall eps, 0 < eps -> merely {d : R & prod (ok d) (near_close f l eps d)}).
 
   (** Two neighbourhoods contain a third. *)
-  Definition meets_near (ok : R -> Type) (near : R -> R -> Type) : Type
+  Definition meets_near : Type
     := forall d1 d2, ok d1 -> ok d2
        -> {d : R & prod (ok d) (forall c, near d c -> prod (near d1 c) (near d2 c))}.
 
   (** Every neighbourhood holds a point of [A]. *)
-  Definition inhabited_near
-      (A : R -> Type) (ok : R -> Type) (near : R -> R -> Type)
-      : Type := forall d, ok d -> {c : R & prod (near d c) (A c)}.
+  Definition inhabited_near : Type := forall d, ok d -> {c : R & prod (near d c) (A c)}.
 
   (** A near point whose interval is ordered lies in [A]. *)
-  Definition near_in
-      (lo hi : R -> R) (A : R -> Type) (near : R -> R -> Type)
-      : Type := forall d c, near d c -> lo c ≤ hi c -> A c.
+  Definition near_in : Type := forall d c, near d c -> lo c ≤ hi c -> A c.
 
 End MovingEnd.
 
@@ -94,8 +89,9 @@ Example near_in_unfold (lo hi : R -> R) (A : R -> Type) (near : R -> R -> Type)
 
 Section Laws.
 
+  Context {lo hi : R -> R} {A : R -> Type} {ok : R -> Type} {near : R -> R -> Type}.
+
   Lemma tends_integral_unique `{lem : ExcludedMiddle} `{ua : Univalence}
-      {lo hi : R -> R} {A : R -> Type} {ok : R -> Type} {near : R -> R -> Type}
       (hm : meets_near ok near) (hp : inhabited_near A ok near)
     (f : R -> R) (l m : R)
     : tends_integral lo hi A ok near f l -> tends_integral lo hi A ok near f m -> l = m.
@@ -112,7 +108,6 @@ Section Laws.
 
   (** The limit keeps the order of integrands ordered on every interval of [A]. *)
   Lemma tends_integral_le `{lem : ExcludedMiddle} `{ua : Univalence}
-      {lo hi : R -> R} {A : R -> Type} {ok : R -> Type} {near : R -> R -> Type}
       (hm : meets_near ok near) (hp : inhabited_near A ok near)
     (f g : R -> R) (l m : R)
     (hfg : forall c, A c -> forall y, lo c ≤ y -> y ≤ hi c -> f y ≤ g y)
@@ -132,7 +127,6 @@ Section Laws.
 (** * 3. Sums and scalars *)
 
   Lemma tends_integral_plus `{lem : ExcludedMiddle} `{ua : Univalence}
-      {lo hi : R -> R} {A : R -> Type} {ok : R -> Type} {near : R -> R -> Type}
       (hm : meets_near ok near) (hn : near_in lo hi A near)
     (f g : R -> R) (l m : R)
     : tends_integral lo hi A ok near f l -> tends_integral lo hi A ok near g m
@@ -152,7 +146,6 @@ Section Laws.
   Qed.
 
   Lemma tends_integral_scal `{lem : ExcludedMiddle} `{ua : Univalence}
-      {lo hi : R -> R} {A : R -> Type} {ok : R -> Type} {near : R -> R -> Type}
       (hn : near_in lo hi A near) (k : R) (f : R -> R) (l : R)
     : tends_integral lo hi A ok near f l
       -> tends_integral lo hi A ok near (fun y => k * f y) (k * l).

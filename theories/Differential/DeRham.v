@@ -36,23 +36,21 @@ Local Open Scope hierarchy_scope.
 
 Section Definitions.
 
-  Definition closed_form `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {n : nat} (U : fvec (R := R) n -> HProp) (k : nat) : Type
+  Context `{Funext} {n : nat} (U : fvec (R := R) n -> HProp).
+
+  Definition closed_form `{lem : ExcludedMiddle} `{ua : Univalence} (k : nat) : Type
     := {w : form n k & prod (IsSmoothFormOn U w) (IsClosedOn U w)}.
 
   Definition cohomologous `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {n : nat} (U : fvec (R := R) n -> HProp)
-      (k : nat) (a b : closed_form U k) : Type
+      (k : nat) (a b : closed_form k) : Type
     := IsExactOn U (form_sub a.1 b.1).
 
   Definition derham `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {n : nat} (U : fvec (R := R) n -> HProp)
-      (k : nat) : Type := Quotient (cohomologous U k).
+      (k : nat) : Type := Quotient (cohomologous k).
 
   (** In degree [0], cohomologous means equal on [U]. *)
-  Example cohomologous_zero `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {n : nat} (U : fvec (R := R) n -> HProp) (a b : closed_form U 0)
-    : cohomologous U 0 a b = forall x, U x -> (fun v => a.1 x v - b.1 x v) = fun _ => 0
+  Example cohomologous_zero `{lem : ExcludedMiddle} `{ua : Univalence} (a b : closed_form 0)
+    : cohomologous 0 a b = forall x, U x -> (fun v => a.1 x v - b.1 x v) = fun _ => 0
     := idpath.
 
 End Definitions.
@@ -61,8 +59,9 @@ End Definitions.
 
 Section Relation.
 
+  Context `{Funext} {n : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U).
+
   Lemma cohomologous_refl `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {n : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
       (k : nat) (a : closed_form U k) : cohomologous U k a a.
   Proof.
     refine (isexacton_ext U _ _ (fun y v _ => _) (isexacton_zero U oU)).
@@ -70,7 +69,6 @@ Section Relation.
   Qed.
 
   Lemma cohomologous_sym `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {n : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
       (k : nat) (a b : closed_form U k) (h : cohomologous U k a b)
     : cohomologous U k b a.
   Proof.
@@ -79,7 +77,6 @@ Section Relation.
   Qed.
 
   Lemma cohomologous_trans `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {n : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
       (k : nat) (a b c : closed_form U k) (h : cohomologous U k a b)
     (h' : cohomologous U k b c) : cohomologous U k a c.
   Proof.
@@ -89,26 +86,21 @@ Section Relation.
   Qed.
 
   (** The zero class. *)
-  Definition closed_zero `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {n : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
-      (k : nat) : closed_form U k
+  Definition closed_zero `{lem : ExcludedMiddle} `{ua : Univalence} (k : nat) : closed_form U k
     := ((fun _ _ => 0); (issmoothformon_zero U oU, exact_closed U oU _ (isexacton_zero U oU))).
 
   Definition derham_zero `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {n : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
-      (k : nat) : derham U k := class_of _ (closed_zero U oU k).
+      (k : nat) : derham U k := class_of _ (closed_zero k).
 
   Example closed_zero_at `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {n : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
       (k : nat) (x : fvec (R := R) n) (v : Fin k -> fvec (R := R) n)
-    : (closed_zero U oU k).1 x v = 0
+    : (closed_zero k).1 x v = 0
     := idpath.
 
   (** An exact closed form has the zero class. *)
   Theorem derham_exact `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {n : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
       {k : nat} (a : closed_form U k) (he : IsExactOn U a.1)
-    : class_of (cohomologous U k) a = (derham_zero U oU) k.
+    : class_of (cohomologous U k) a = derham_zero k.
   Proof.
     refine (qglue _). refine (isexacton_ext U _ _ (fun y v _ => _) he).
     change (a.1 y v = a.1 y v - 0). cring_paths.
@@ -130,10 +122,10 @@ Qed.
 
 Section DegreeZero.
 
+  Context `{Funext} {n : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U).
+
   (** A constant function is a closed [0]-form. *)
-  Definition closed_const `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {n : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
-      (c : R) : closed_form U 0.
+  Definition closed_const `{lem : ExcludedMiddle} `{ua : Univalence} (c : R) : closed_form U 0.
   Proof.
     refine ((fun _ _ => c); ((_, fun v => issmoothon_const U oU c), _)).
     - intros _ _. split.
@@ -147,9 +139,8 @@ Section DegreeZero.
   Defined. (* data: the form must compute, as closed_const_at shows *)
 
   Example closed_const_at `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {n : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
       (c : R) (x : fvec (R := R) n) (v : Fin 0 -> fvec (R := R) n)
-    : (closed_const U oU c).1 x v = c
+    : (closed_const c).1 x v = c
     := idpath.
 
 End DegreeZero.

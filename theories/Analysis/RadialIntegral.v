@@ -65,8 +65,11 @@ Example isstarshaped_full {n : nat} (x0 : fvec (R := R) n)
 
 Section Radial.
 
+  Context `{Funext} {n : nat} (U : fvec (R := R) n -> HProp)
+    (x0 : fvec (R := R) n) (sU : IsStarShaped U x0).
+
   Lemma continuity_pt_radial_point `{lem : ExcludedMiddle} `{ua : Univalence}
-      {n : nat} (x0 : fvec (R := R) n) (x : fvec (R := R) n) (i : Fin n) (t0 : R)
+      (x : fvec (R := R) n) (i : Fin n) (t0 : R)
     : continuity_pt (fun t => radial_point x0 x t i) t0.
   Proof.
     exact (continuity_pt_plus _ _ t0 (continuity_pt_const _ t0)
@@ -74,8 +77,7 @@ Section Radial.
   Qed.
 
   Lemma radial_continuous_on `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {n : nat} (U : fvec (R := R) n -> HProp) (x0 : fvec (R := R) n)
-      (sU : IsStarShaped U x0) (c : fvec (R := R) n -> R) (m : nat)
+      (c : fvec (R := R) n -> R) (m : nat)
     (cc : forall y, U y -> continuous_at_vec (fun z (_ : Fin 1) => c z) y)
     (x : fvec (R := R) n) (ux : U x)
     : continuous_on (fun t => pow t m * c (radial_point x0 x t)) 0 1.
@@ -83,17 +85,16 @@ Section Radial.
     intros t h0 h1.
     exact (continuity_pt_mult _ _ t (continuity_pt_npow m t)
              (continuity_pt_compose_vec c (radial_point x0 x) t
-                (fun i => (continuity_pt_radial_point x0) x i t) (cc _ (snd sU x ux t h0 h1)))).
+                (fun i => continuity_pt_radial_point x i t) (cc _ (snd sU x ux t h0 h1)))).
   Qed.
 
   Lemma radial_integrable `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {n : nat} (U : fvec (R := R) n -> HProp) (x0 : fvec (R := R) n)
-      (sU : IsStarShaped U x0) (c : fvec (R := R) n -> R) (m : nat)
+      (c : fvec (R := R) n -> R) (m : nat)
     (cc : forall y, U y -> continuous_at_vec (fun z (_ : Fin 1) => c z) y)
     (x : fvec (R := R) n) (ux : U x)
     : Riemann_integrable (fun t => pow t m * c (radial_point x0 x t)) 0 1.
   Proof.
-    refine (continuity_implies_RiemannInt _ 0 1 _ (radial_continuous_on U x0 sU c m cc x ux)).
+    refine (continuity_implies_RiemannInt _ 0 1 _ (radial_continuous_on c m cc x ux)).
     linarith.
   Qed.
 
@@ -104,8 +105,7 @@ Section Radial.
       partial of [Kc] along [j] at [x] is the radial integral of
       [∂ⱼ c] with weight [tᵐ⁺¹]. *)
   Theorem radial_partial `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {n : nat} (U : fvec (R := R) n -> HProp) (x0 : fvec (R := R) n)
-      (sU : IsStarShaped U x0) (oU : IsOpenVec U) (c : fvec (R := R) n -> R)
+      (oU : IsOpenVec U) (c : fvec (R := R) n -> R)
     (Dc : fvec (R := R) n -> fvec (R := R) n)
     (hD : forall y, U y -> forall j, rpartial c y j (Dc y j))
     (hcD : forall y, U y -> continuous_at_vec Dc y) (m : nat) (Kc : fvec (R := R) n -> R)
@@ -140,7 +140,7 @@ Section Radial.
     { intros s hs. destruct (Rabs_def2 _ _ hs) as [a b]. apply clamp_id; linarith. }
     set (F := fun s t => pow t m * c (radial_point x0 (x + scalar (cl s) (fbasis n j)) t)).
     set (g := fun s t => pow t m.+1 * Dc (radial_point x0 (x + scalar s (fbasis n j)) t) j).
-    pose proof (fun s => (radial_integrable U x0 sU) c m cc _ (uball _ (hcl s))) as pf.
+    pose proof (fun s => radial_integrable c m cc _ (uball _ (hcl s))) as pf.
     (** The slices' derivatives: the step [s eⱼ] moves the point at
         time [t] by [s t eⱼ]. *)
     assert (hd : forall t s, 0 ≤ t -> t ≤ 1 -> Rdist s 0 < rho / 2

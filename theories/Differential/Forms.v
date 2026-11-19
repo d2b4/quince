@@ -78,12 +78,14 @@ Qed.
 
 Section Wedge.
 
+  Context `{Funext}.
+
   Definition wedge `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {n k l : nat} (a : form n k) (b : form n l) : form n (l + k)%nat
+      {n k l : nat} (a : form n k) (b : form n l) : form n (l + k)%nat
     := fun x => wedge_alt (a x) (b x).
 
   Lemma isformon_wedge `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {n k l : nat} (U : fvec (R := R) n -> HProp) (a : form n k)
+      {n k l : nat} (U : fvec (R := R) n -> HProp) (a : form n k)
     (b : form n l) (ha : IsFormOn U a) (hb : IsFormOn U b)
     : IsFormOn U (wedge a b).
   Proof.
@@ -94,7 +96,7 @@ Section Wedge.
 
   (** Graded commutativity at each point, Sjamaar's Proposition 2.1. *)
   Theorem wedge_comm `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {n k l : nat} (a : form n k) (b : form n l) (x : fvec (R := R) n)
+      {n k l : nat} (a : form n k) (b : form n l) (x : fvec (R := R) n)
     (v : Fin (l + k)%nat -> fvec (R := R) n)
     : wedge b a x (fun i => v (transport Fin (nat_add_comm k l) i))
       = pow (- 1) (k * l)%nat * wedge a b x v.
@@ -102,7 +104,7 @@ Section Wedge.
 
   (** The wedge is associative at each point. *)
   Theorem wedge_assoc `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {n k l m : nat} (a : form n k) (b : form n l) (c : form n m)
+      {n k l m : nat} (a : form n k) (b : form n l) (c : form n m)
     (x : fvec (R := R) n) (v : Fin (m + (l + k))%nat -> fvec (R := R) n)
     : wedge a (wedge b c) x (fun i => v (transport Fin (nat_add_assoc m l k)^ i))
       = wedge (wedge a b) c x v.
@@ -113,6 +115,8 @@ End Wedge.
 (** * 4. Examples *)
 
 Section Examples.
+
+  Context `{Funext}.
 
   (** [dx j] reads the [j]-th coordinate of its one vector. *)
   Example dx_apply (x : fvec (R := R) 2) (v : Fin 1 -> fvec (R := R) 2)
@@ -131,7 +135,7 @@ Section Examples.
 
   (** The wedge of two [0]-forms is their product. *)
   Example wedge_zero_zero `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {n : nat} (f g : form n 0) (x : fvec (R := R) n)
+      {n : nat} (f g : form n 0) (x : fvec (R := R) n)
     (v : Fin 0 -> fvec (R := R) n)
     : wedge f g x v = f x v * g x v.
   Proof.
@@ -146,7 +150,7 @@ Section Examples.
 
   (** [dx 0 ∧ dx 1 = - (dx 1 ∧ dx 0)] after reordering the two vectors. *)
   Example wedge_dx_anticomm `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} (x : fvec (R := R) 2) (v : Fin 2 -> fvec (R := R) 2)
+      (x : fvec (R := R) 2) (v : Fin 2 -> fvec (R := R) 2)
     : wedge (dx fin_last) (dx fin_zero) x (fun i => v (transport Fin (nat_add_comm 1 1) i))
       = - wedge (dx fin_zero) (dx fin_last) x v.
   Proof. rewrite wedge_comm. cbn. cring_paths. Qed.

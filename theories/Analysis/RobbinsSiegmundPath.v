@@ -47,11 +47,12 @@ Section Path.
 
   (** * 2. The path of the Robbins-Siegmund lemma *)
 
+  Context (v z c : nat -> R) (hv : forall t, 0 ≤ v t) (hz : forall t, 0 ≤ z t)
+    (hc : forall t, 0 ≤ c t) (C : R) (hC : forall t, sum_range c t ≤ C).
+
   (** When [Σ_{k<t} c k - v t - Σ_{k<t} z k] converges, [v] converges and
       [Σ z] is finite. *)
-  Theorem rs_path `{lem : ExcludedMiddle} `{ua : Univalence}
-      (v z c : nat -> R) (hv : forall t, 0 ≤ v t) (hz : forall t, 0 ≤ z t) (hc : forall t, 0 ≤ c t)
-      (C : R) (hC : forall t, sum_range c t ≤ C) (w : R)
+  Theorem rs_path `{lem : ExcludedMiddle} `{ua : Univalence} (w : R)
     (hw : Un_cv (fun t => sum_range c t - v t - sum_range z t) w)
     : ({l : R & Un_cv v l} * {s : R & infinite_sum z s})%type.
   Proof.

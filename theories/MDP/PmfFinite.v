@@ -22,7 +22,7 @@
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 
-From HoTT Require Import Types.Universe.
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import List FinSets Notations.
 From Quince.Combinatorics Require Import FiniteTypes ListSum FiniteSum.
@@ -66,37 +66,37 @@ Qed.
 
 Section FiniteSpace.
 
-  Definition pmf_position {A : Type} (p : Pmf A) : Type := Fin (length (pmf_outcomes p)).
+  Context {A : Type} (p : Pmf A).
 
-  Definition pmf_at
-      {A : Type} (p : Pmf A) (k : pmf_position p) : R * A := list_at (pmf_outcomes p) k.
+  Definition pmf_position : Type := Fin (length (pmf_outcomes p)).
 
-  Lemma pmf_mass_sum `{ua : Univalence}
-      {A : Type} (p : Pmf A) : fsum (fun k : pmf_position p => fst (pmf_at p k)) = 1.
+  Definition pmf_at (k : pmf_position) : R * A := list_at (pmf_outcomes p) k.
+
+  Lemma pmf_mass_sum `{ua : Univalence} : fsum (fun k : pmf_position => fst (pmf_at k)) = 1.
   Proof.
     refine (fsum_fin _ _ @ _). exact (sum_fin_list_at fst _ @ pmf_sum p).
   Qed.
 
-  Definition pmf_fin_space `{ua : Univalence} {A : Type} (p : Pmf A) : FinProbSpace
-    := Build_FinProbSpace (pmf_position p) _ (fun k => fst (pmf_at p k))
-         (Build_IsFinProbMass _ _ _ (for_all_list_at _ _ (pmf_nonneg p)) (pmf_mass_sum p)).
+  Definition pmf_fin_space `{ua : Univalence} : FinProbSpace
+    := Build_FinProbSpace pmf_position _ (fun k => fst (pmf_at k))
+         (Build_IsFinProbMass _ _ _ (for_all_list_at _ _ (pmf_nonneg p)) pmf_mass_sum).
 
   Definition pmf_fin_outcome `{ua : Univalence}
-      {A : Type} (p : Pmf A) (k : fp_outcome (pmf_fin_space p)) : A := snd (pmf_at p k).
+      (k : fp_outcome pmf_fin_space) : A := snd (pmf_at k).
 
-  Theorem expect_pmf_fin_space `{ua : Univalence} {A : Type} (p : Pmf A) (f : A -> R)
-    : expect (pmf_fin_space p) (fun k => f (pmf_fin_outcome p k)) = pmf_expect p f.
+  Theorem expect_pmf_fin_space `{ua : Univalence} (f : A -> R)
+    : expect pmf_fin_space (fun k => f (pmf_fin_outcome k)) = pmf_expect p f.
   Proof.
     refine (fsum_fin _ _ @ _).
     exact (sum_fin_list_at (fun y => f (snd y) * fst y) _).
   Qed.
 
-  Corollary prob_pmf_fin_space `{ua : Univalence} {A : Type} (p : Pmf A) (b : A -> Bool)
-    : prob (pmf_fin_space p) (fun k => b (pmf_fin_outcome p k))
+  Corollary prob_pmf_fin_space `{ua : Univalence} (b : A -> Bool)
+    : prob pmf_fin_space (fun k => b (pmf_fin_outcome k))
       = pmf_expect p (fun a => if b a then 1 else 0).
   Proof.
-    refine ((expect_indicator (pmf_fin_space p) _)^ @ _).
-    exact (expect_pmf_fin_space p (fun a => if b a then 1 else 0)).
+    refine ((expect_indicator pmf_fin_space _)^ @ _).
+    exact (expect_pmf_fin_space (fun a => if b a then 1 else 0)).
   Qed.
 
 End FiniteSpace.

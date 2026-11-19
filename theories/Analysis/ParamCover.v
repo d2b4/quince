@@ -29,22 +29,23 @@ Local Open Scope hierarchy_scope.
 
 Section Tube.
 
+  Context (G : R -> R -> Type)
+    (Gmono : forall y d e, 0 < e -> e ≤ d -> G y d -> G y e).
+
   (** One radius serves on [a, x]. *)
-  Definition radius_upto (G : R -> R -> Type) (a x : R) : Type
+  Definition radius_upto (a x : R) : Type
     := merely {d : R & prod (0 < d) (forall y, a ≤ y -> y ≤ x -> G y d)}.
 
-  Definition tube_upto `{ua : Univalence} (G : R -> R -> Type) (a b : R) (x : R) : HProp
-    := Build_HProp (prod (prod (a ≤ x) (x ≤ b)) (radius_upto G a x)).
+  Definition tube_upto `{ua : Univalence} (a b : R) (x : R) : HProp
+    := Build_HProp (prod (prod (a ≤ x) (x ≤ b)) (radius_upto a x)).
 
-  Theorem tube_cover `{lem : ExcludedMiddle} `{ua : Univalence}
-      (G : R -> R -> Type) (Gmono : forall y d e, 0 < e -> e ≤ d -> G y d -> G y e)
-      (a b : R) (hab : a ≤ b)
+  Theorem tube_cover `{lem : ExcludedMiddle} `{ua : Univalence} (a b : R) (hab : a ≤ b)
     (local : forall c, a ≤ c -> c ≤ b
              -> merely {r : R & prod (0 < r)
                   {d : R & prod (0 < d) (forall y, Rdist y c < r -> G y d)}})
-    : radius_upto G a b.
+    : radius_upto a b.
   Proof.
-    set (S := tube_upto G a b).
+    set (S := tube_upto a b).
     assert (Sa : S a).
     { refine ((Rle_refl a, hab), _).
       refine (Trunc_functor (-1) _ (local a (Rle_refl a) hab)). intros [r [pr [d [pd hd]]]].

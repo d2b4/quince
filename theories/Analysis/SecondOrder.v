@@ -119,8 +119,9 @@ Qed.
 
 Section SecondOrder.
 
-  Lemma quad_form_scalar `{ua : Univalence}
-      `{fe : Funext} {n : nat} (A : matrix (R := R) n n) (t : R) (v : fvec n)
+  Context `{fe : Funext}.
+
+  Lemma quad_form_scalar `{ua : Univalence} {n : nat} (A : matrix (R := R) n n) (t : R) (v : fvec n)
     : quad_form A (scalar t v) = t * (t * quad_form A v).
   Proof.
     unfold quad_form.
@@ -134,7 +135,7 @@ Section SecondOrder.
   (** * 2. The gradient vanishes at a local minimum *)
 
   Theorem local_min_gradient `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{fe : Funext} {n : nat} (f : fvec (R := R) n -> R) (x g : fvec n)
+      {n : nat} (f : fvec (R := R) n -> R) (x g : fvec n)
     (hm : IsLocalMin f x) (hg : HasGradientAt f x g)
     : g = 0.
   Proof.
@@ -150,7 +151,7 @@ Section SecondOrder.
   (** * 3. The Hessian is positive semidefinite at a local minimum *)
 
   Theorem local_min_hessian `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{fe : Funext} {n : nat} (f : fvec (R := R) n -> R) (x : fvec n)
+      {n : nat} (f : fvec (R := R) n -> R) (x : fvec n)
     (D : fvec n -> fvec n) (H : fvec n -> matrix (R := R) n n) (r : R) (pr : 0 < r)
     (hD : forall k, dot k k < r -> HasGradientAt f (x + k) (D (x + k)))
     (hH : forall k, dot k k < r -> forall j, HasGradientAt (fun y => D y j) (x + k) (H (x + k) j))
@@ -186,7 +187,7 @@ Section SecondOrder.
   (** * 4. A positive definite Hessian gives a strict local minimum *)
 
   Theorem hessian_local_min `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{fe : Funext} {n : nat} (f : fvec (R := R) n -> R) (x : fvec n)
+      {n : nat} (f : fvec (R := R) n -> R) (x : fvec n)
     (D : fvec n -> fvec n) (H : fvec n -> matrix (R := R) n n) (r : R) (pr : 0 < r)
     (hD : forall k, dot k k < r -> HasGradientAt f (x + k) (D (x + k)))
     (hH : forall k, dot k k < r -> forall j, HasGradientAt (fun y => D y j) (x + k) (H (x + k) j))
@@ -201,7 +202,7 @@ Section SecondOrder.
   Qed.
 
   Corollary hessian_strict_min `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{fe : Funext} {n : nat} (f : fvec (R := R) n -> R) (x : fvec n)
+      {n : nat} (f : fvec (R := R) n -> R) (x : fvec n)
     (D : fvec n -> fvec n) (H : fvec n -> matrix (R := R) n n) (r : R) (pr : 0 < r)
     (hD : forall k, dot k k < r -> HasGradientAt f (x + k) (D (x + k)))
     (hH : forall k, dot k k < r -> forall j, HasGradientAt (fun y => D y j) (x + k) (H (x + k) j))

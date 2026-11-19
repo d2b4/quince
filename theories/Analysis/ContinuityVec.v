@@ -29,10 +29,12 @@ Local Open Scope hierarchy_scope.
 
 Section ContinuityVec.
 
+  Context `{Funext}.
+
   (** Continuity at [x] is local: maps equal on a ball around [x]
       are continuous at [x] together. *)
   Lemma continuous_at_vec_local `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {n m : nat} (F G : fvec (R := R) n -> fvec (R := R) m)
+      {n m : nat} (F G : fvec (R := R) n -> fvec (R := R) m)
     (x : fvec n) (r : R) (pr : 0 < r)
     (h : forall k, dot k k < r -> F (x + k) = G (x + k))
     : continuous_at_vec F x -> continuous_at_vec G x.
@@ -53,7 +55,7 @@ Section ContinuityVec.
 
   (** Constants are continuous. *)
   Lemma continuous_at_vec_const `{ua : Univalence}
-      `{H : Funext} {n m : nat} (c : fvec (R := R) m) (x : fvec (R := R) n)
+      {n m : nat} (c : fvec (R := R) m) (x : fvec (R := R) n)
     : continuous_at_vec (fun _ => c) x.
   Proof.
     intros eps pe. apply tr; exists 1; split; [exact Rlt_0_1|]. intros h _.
@@ -65,7 +67,7 @@ Section ContinuityVec.
   (** Sums of maps continuous at [x] are continuous at [x], by
       [dot (u + v) (u + v) ≤ 2 dot u u + 2 dot v v]. *)
   Lemma continuous_at_vec_plus `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {n m : nat} (F G : fvec (R := R) n -> fvec (R := R) m)
+      {n m : nat} (F G : fvec (R := R) n -> fvec (R := R) m)
     (x : fvec n) (cF : continuous_at_vec F x) (cG : continuous_at_vec G x)
     : continuous_at_vec (fun z => F z + G z) x.
   Proof.
@@ -93,7 +95,7 @@ Section ContinuityVec.
   (** A coordinate of a map continuous at [x], as a map into [R¹], is
       continuous at [x], by [vᵢ² ≤ dot v v]. *)
   Lemma continuous_at_vec_coord `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {n m : nat} (F : fvec (R := R) n -> fvec (R := R) m)
+      {n m : nat} (F : fvec (R := R) n -> fvec (R := R) m)
     (x : fvec n) (i : Fin m) (cF : continuous_at_vec F x)
     : continuous_at_vec (fun z (_ : Fin 1) => F z i) x.
   Proof.
@@ -109,7 +111,7 @@ Section ContinuityVec.
   (** [G ∘ F] is continuous at [x] when [F] is continuous at [x] and
       [G] at [F x]. *)
   Lemma continuous_at_vec_compose `{ua : Univalence}
-      `{H : Funext} {n m k : nat} (F : fvec (R := R) n -> fvec (R := R) m)
+      {n m k : nat} (F : fvec (R := R) n -> fvec (R := R) m)
     (G : fvec (R := R) m -> fvec (R := R) k) (x : fvec n)
     (cF : continuous_at_vec F x) (cG : continuous_at_vec G (F x))
     : continuous_at_vec (fun z => G (F z)) x.
@@ -126,7 +128,7 @@ Section ContinuityVec.
 
   (** Finite sums of maps continuous at [x] are continuous at [x]. *)
   Lemma continuous_at_vec_sum `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {n m k : nat} (F : Fin k -> fvec (R := R) n -> fvec (R := R) m)
+      {n m k : nat} (F : Fin k -> fvec (R := R) n -> fvec (R := R) m)
     (x : fvec n) (cF : forall l, continuous_at_vec (F l) x)
     : continuous_at_vec (fun z i => sum_fin k (fun l => F l z i)) x.
   Proof.
@@ -140,7 +142,7 @@ Section ContinuityVec.
       [W = V (x + h) - V x], the difference is [t W + (a x) W + t (V x)],
       and each part is small once [t² < 1]. *)
   Lemma continuous_at_vec_scale `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {n m : nat} (a : fvec (R := R) n -> R)
+      {n m : nat} (a : fvec (R := R) n -> R)
     (V : fvec (R := R) n -> fvec (R := R) m) (x : fvec n)
     (ca : continuous_at_vec (fun z (_ : Fin 1) => a z) x) (cV : continuous_at_vec V x)
     : continuous_at_vec (fun z i => a z * V z i) x.
@@ -199,7 +201,7 @@ Section ContinuityVec.
   (** A map whose coordinates are continuous at [x], each as a map into
       [R¹], is continuous at [x]: it is [Σₗ Fₗ eₗ]. *)
   Lemma continuous_at_vec_of_coords `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {n m : nat} (F : fvec (R := R) n -> fvec (R := R) m)
+      {n m : nat} (F : fvec (R := R) n -> fvec (R := R) m)
     (x : fvec n) (h : forall i, continuous_at_vec (fun z (_ : Fin 1) => F z i) x)
     : continuous_at_vec F x.
   Proof.

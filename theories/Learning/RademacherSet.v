@@ -42,32 +42,32 @@ Local Open Scope hierarchy_scope.
 
 Section RademacherSet.
 
+  Context `{Funext} {n : nat}.
+
   (** * 1. Flipping every sign *)
 
-  Definition sign_flip {n : nat} (s : Fin n -> Bool) : Fin n -> Bool := fun i => negb (s i).
+  Definition sign_flip (s : Fin n -> Bool) : Fin n -> Bool := fun i => negb (s i).
 
   Lemma rsign_negb `{ua : Univalence} (b : Bool) : rsign (negb b) = - rsign b.
   Proof. destruct b; cbn; cring_paths. Qed.
 
-  Lemma signed_sum_flip `{ua : Univalence} {n : nat} (s : Fin n -> Bool) (u : Fin n -> R)
+  Lemma signed_sum_flip `{ua : Univalence} (s : Fin n -> Bool) (u : Fin n -> R)
     : signed_sum (sign_flip s) u = - signed_sum s u.
   Proof.
     unfold signed_sum. rewrite <- sum_fin_neg. apply sum_fin_ext. intro i.
     unfold sign_flip. rewrite rsign_negb. cring_paths.
   Qed.
 
-  Definition equiv_sign_flip `{H : Funext} {n : nat} : (Fin n -> Bool) <~> (Fin n -> Bool)
+  Definition equiv_sign_flip : (Fin n -> Bool) <~> (Fin n -> Bool)
     := equiv_functor_forall_id (fun _ => equiv_negb).
 
-  Lemma expect_sign_flip `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {n : nat} (g : (Fin n -> Bool) -> R)
+  Lemma expect_sign_flip `{lem : ExcludedMiddle} `{ua : Univalence} (g : (Fin n -> Bool) -> R)
     : expect (sign_space n) (fun s => g (sign_flip s)) = expect (sign_space n) g.
   Proof.
     unfold expect. exact (fsum_equiv equiv_sign_flip (fun s => g s * fp_mass (sign_space n) s)).
   Qed.
 
-  Lemma expect_signed_sum `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {n : nat} (u : Fin n -> R)
+  Lemma expect_signed_sum `{lem : ExcludedMiddle} `{ua : Univalence} (u : Fin n -> R)
     : expect (sign_space n) (fun s => signed_sum s u) = 0.
   Proof.
     pose proof (expect_sign_flip (fun s => signed_sum s u)) as e. cbn beta in e.
@@ -93,17 +93,17 @@ Section RademacherSet.
   (** * 2. The complexity of a set *)
 
   (** The correlations [Σ_i σ_i u_i] of the vectors [u ∈ V] with [σ]. *)
-  Definition corr_set {n : nat} (V : (Fin n -> R) -> HProp) (s : Fin n -> Bool) : R -> HProp
+  Definition corr_set (V : (Fin n -> R) -> HProp) (s : Fin n -> Bool) : R -> HProp
     := fun t => merely {u : Fin n -> R & (V u * (t = signed_sum s u))%type}.
 
   Definition IsURad `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {n : nat} (V : (Fin n -> R) -> HProp) (r : R) : Type
+      (V : (Fin n -> R) -> HProp) (r : R) : Type
     := {S : (Fin n -> Bool) -> R & (forall s, is_lub_pred (corr_set V s) (S s))
           * (r = expect (sign_space n) S)}%type.
 
   (** A bound on each correlation bounds the complexity. *)
   Lemma urad_le_of `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {n : nat} (V : (Fin n -> R) -> HProp) (r : R) (hr : IsURad V r)
+      (V : (Fin n -> R) -> HProp) (r : R) (hr : IsURad V r)
     (G : (Fin n -> Bool) -> R) (hG : forall s u, V u -> signed_sum s u ≤ G s)
     : r ≤ expect (sign_space n) G.
   Proof.
@@ -114,7 +114,7 @@ Section RademacherSet.
 
   (** A vector of [V] for each sign vector bounds it from below. *)
   Lemma urad_ge_of `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {n : nat} (V : (Fin n -> R) -> HProp) (r : R) (hr : IsURad V r)
+      (V : (Fin n -> R) -> HProp) (r : R) (hr : IsURad V r)
     (pick : (Fin n -> Bool) -> Fin n -> R) (hp : forall s, V (pick s))
     : expect (sign_space n) (fun s => signed_sum s (pick s)) ≤ r.
   Proof.
@@ -124,8 +124,7 @@ Section RademacherSet.
 
   (** * 3. Existence, uniqueness, monotonicity *)
 
-  Theorem urad_exists `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {n : nat} (V : (Fin n -> R) -> HProp) (M : R)
+  Theorem urad_exists `{lem : ExcludedMiddle} `{ua : Univalence} (V : (Fin n -> R) -> HProp) (M : R)
     (hV : forall u, V u -> forall i, Rabs (u i) ≤ M) (h0 : merely {u : Fin n -> R & V u})
     : {r : R & IsURad V r}.
   Proof.
@@ -140,7 +139,7 @@ Section RademacherSet.
   Qed.
 
   Theorem urad_mono `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {n : nat} (V V' : (Fin n -> R) -> HProp) (h : forall u, V u -> V' u) (r r' : R)
+      (V V' : (Fin n -> R) -> HProp) (h : forall u, V u -> V' u) (r r' : R)
     (hr : IsURad V r) (hr' : IsURad V' r')
     : r ≤ r'.
   Proof.
@@ -149,7 +148,7 @@ Section RademacherSet.
   Qed.
 
   Corollary urad_unique `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {n : nat} (V : (Fin n -> R) -> HProp) (r r' : R) (hr : IsURad V r)
+      (V : (Fin n -> R) -> HProp) (r r' : R) (hr : IsURad V r)
     (hr' : IsURad V r')
     : r = r'.
   Proof.
@@ -160,7 +159,6 @@ Section RademacherSet.
 
   (** Telgarsky's Lemma 14.1 (1). *)
   Theorem urad_nonneg `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {n : nat}
       (V : (Fin n -> R) -> HProp) (h0 : merely {u : Fin n -> R & V u}) (r : R)
     (hr : IsURad V r)
     : 0 ≤ r.

@@ -54,15 +54,16 @@ Local Open Scope hierarchy_scope.
 
 Section Compare.
 
+  Context `{Funext} {n : nat}.
+
   Lemma sup_le_inner_dist `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {n : nat} (u v : fvec (R := R) n) : sup_dist u v ≤ inner_dist dot u v.
+      (u v : fvec (R := R) n) : sup_dist u v ≤ inner_dist dot u v.
   Proof.
     apply sup_dist_le; [exact (inner_norm_nonneg dot _) |].
     intro i. exact (coord_le_norm (u - v) i).
   Qed.
 
-  Lemma inner_dist_le_sup `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {n : nat} (u v : fvec (R := R) n)
+  Lemma inner_dist_le_sup `{lem : ExcludedMiddle} `{ua : Univalence} (u v : fvec (R := R) n)
     : inner_dist dot u v ≤ of_nat n * sup_dist u v.
   Proof.
     refine (Rle_trans _ _ _ (norm_le_sum_coord (u - v)) _).
@@ -71,12 +72,12 @@ Section Compare.
   Qed.
 
   Lemma inner_ball_in_sup_ball `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {n : nat} (x : fvec (R := R) n) (r : R)
+      (x : fvec (R := R) n) (r : R)
     : subset (ball (inner_dist dot) x r) (ball sup_dist x r).
   Proof. intros y h. exact (Rle_lt_trans _ _ _ (sup_le_inner_dist x y) h). Qed.
 
   Lemma sup_ball_in_inner_ball `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {n : nat} (x : fvec (R := R) n) (r : R)
+      (x : fvec (R := R) n) (r : R)
     : subset (ball sup_dist x (r / (of_nat n + 1))) (ball (inner_dist dot) x r).
   Proof.
     intros y h. cbn in h |- *.
@@ -96,7 +97,7 @@ Section Compare.
   (** * 2. The same open sets *)
 
   Theorem open_sup_iff_inner `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {n : nat} (U : fvec (R := R) n -> HProp)
+      (U : fvec (R := R) n -> HProp)
     : @is_open _ (open_metric sup_dist) U <-> @is_open _ (open_metric (inner_dist dot)) U.
   Proof.
     split; intro oU.
@@ -115,7 +116,7 @@ Section Compare.
       holds the squared ball of radius [e * e], and a squared ball of
       radius [r] holds the ball of radius [min 1 r]. *)
   Theorem isopenvec_iff_open `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {n : nat} (U : fvec (R := R) n -> HProp)
+      (U : fvec (R := R) n -> HProp)
     : IsOpenVec U <-> @is_open _ (open_metric (inner_dist dot)) U.
   Proof.
     split; intro oU.
@@ -150,7 +151,7 @@ Section Compare.
   (** A cylinder [{z | O (z i)}] over an open subset [O] of [R] is
       open. *)
   Lemma isopenvec_cylinder `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {n : nat} (i : Fin n) (O : R -> HProp) (oO : @is_open R open_R O)
+      (i : Fin n) (O : R -> HProp) (oO : @is_open R open_R O)
     : IsOpenVec (fun z : fvec (R := R) n => O (z i)).
   Proof.
     apply (snd (isopenvec_iff_open _)). apply (fst (open_sup_iff_inner _)).

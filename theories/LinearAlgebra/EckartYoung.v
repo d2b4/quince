@@ -46,12 +46,13 @@ Local Open Scope hierarchy_scope.
 
 Section EckartYoung.
 
+  Context `{Funext}.
+
   #[local] Existing Instance R_decpaths.
 
   (** * 1. Orthonormal families *)
 
-  Lemma orthonormal_lin_indep `{ua : Univalence}
-      `{H : Funext} {n k : nat} (vs : Fin k -> fvec (R := R) n)
+  Lemma orthonormal_lin_indep `{ua : Univalence} {n k : nat} (vs : Fin k -> fvec (R := R) n)
     (h : forall i j, dot (vs i) (vs j) = kronecker k i j) : lin_indep (R := R) vs.
   Proof.
     intros c hc. apply path_forall; intro i.
@@ -78,7 +79,7 @@ Section EckartYoung.
   (** * 2. The rank of the truncation *)
 
   Lemma svd_truncate_kernel `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {m n : nat} (A : matrix (R := R) m n) (e : Fin n -> fvec n)
+      {m n : nat} (A : matrix (R := R) m n) (e : Fin n -> fvec n)
     (f : Fin n -> fvec m) (s : fvec n) (h : is_svd A e f s) (j : nat) (l : Fin n)
     (hl : (fin_to_nat l <= j)%nat) : matrix_apply (svd_truncate e f s j) (e l) = 0.
   Proof.
@@ -94,7 +95,7 @@ Section EckartYoung.
 
   (** The truncation keeping the indices above [j] has rank at most [n - j]. *)
   Theorem svd_truncate_rank `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {m n : nat} (A : matrix (R := R) m (S n))
+      {m n : nat} (A : matrix (R := R) m (S n))
     (e : Fin (S n) -> fvec (S n)) (f : Fin (S n) -> fvec m) (s : fvec (S n))
     (h : is_svd A e f s) (j : Fin (S n))
     : (matrix_rank (svd_truncate e f s (fin_to_nat j)) + fin_to_nat j <= n)%nat.
@@ -118,7 +119,7 @@ Section EckartYoung.
   (** Axler, 7.92, squared: no [B] of rank at most [n - j] comes closer
       to [A] than [s_j²]. *)
   Theorem eckart_young_lower `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {m n : nat} (A : matrix (R := R) m (S n))
+      {m n : nat} (A : matrix (R := R) m (S n))
     (e : Fin (S n) -> fvec (S n)) (f : Fin (S n) -> fvec m) (s : fvec (S n))
     (h : is_svd A e f s)
     (sorted : forall i j : Fin (S n), (fin_to_nat i <= fin_to_nat j)%nat -> s i ≤ s j)

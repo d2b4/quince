@@ -103,21 +103,23 @@ Qed.
 
 Section Pieces.
 
+  Context `{Funext}.
+
   (** The [i]-th grid interval when it lies inside [U], else empty. *)
   Definition grid_piece `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} (U : R -> HProp) (i : nat) : R -> HProp
+      (U : R -> HProp) (i : nat) : R -> HProp
     := fun x => Build_HProp (grid_interval i x * subset (grid_interval i) U)%type.
 
   Example grid_piece_at `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} (U : R -> HProp) (i : nat) (x : R)
+      (U : R -> HProp) (i : nat) (x : R)
     : grid_piece U i x = Build_HProp (grid_interval i x * subset (grid_interval i) U)%type := idpath.
 
   Lemma subset_sup_grid_piece `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} (U : R -> HProp) : subset (sup (grid_piece U)) U.
+      (U : R -> HProp) : subset (sup (grid_piece U)) U.
   Proof. intros x w. strip_truncations. destruct w as [i [g s]]. exact (s x g). Qed.
 
   Theorem open_sup_grid_piece `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} (U : R -> HProp) (oU : is_open U)
+      (U : R -> HProp) (oU : is_open U)
     : subset U (sup (grid_piece U)).
   Proof.
     intros x u. pose proof (fst (open_metric_iff Rdist U) oU x u) as b.

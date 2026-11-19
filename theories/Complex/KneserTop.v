@@ -87,14 +87,13 @@ Proof.
 Defined. (* data: the witness is the index in [top_step] *)
 
 Section Scale.
+  Context (a : nat -> R) (hpos : forall i, 0 ≤ a i) (u : R) (hu : 0 < u).
 
-  Lemma term_nonneg `{ua : Univalence}
-      (a : nat -> R) (hpos : forall i, 0 ≤ a i) (u : R) (hu : 0 < u) (i : nat) : 0 ≤ a i * pow u i.
+  Lemma term_nonneg `{ua : Univalence} (i : nat) : 0 ≤ a i * pow u i.
   Proof. exact (Rmult_le_pos _ _ (hpos i) (pow_le _ _ (Rlt_le_incl _ _ hu))). Qed.
 
   (** From the top at [3 * u] to an index above [k], at [u]. *)
   Lemma top_above `{lem : ExcludedMiddle} `{ua : Univalence}
-      (a : nat -> R) (u : R)
       (k d : nat) (h : a (k + d)%nat * pow (3 * u) (k + d)%nat ≤ a k * pow (3 * u) k)
     : pow 3 d * (a (k + d)%nat * pow u (k + d)%nat) ≤ a k * pow u k.
   Proof.
@@ -106,7 +105,7 @@ Section Scale.
 
   (** From the top at [u] to an index below [k], at [3 * u]. *)
   Lemma top_below `{lem : ExcludedMiddle} `{ua : Univalence}
-      (a : nat -> R) (u : R) (i d : nat) (h : a i * pow u i ≤ a (i + d)%nat * pow u (i + d)%nat)
+      (i d : nat) (h : a i * pow u i ≤ a (i + d)%nat * pow u (i + d)%nat)
     : pow 3 d * (a i * pow (3 * u) i) ≤ a (i + d)%nat * pow (3 * u) (i + d)%nat.
   Proof.
     rewrite !pow_3_mult, pow_plus.
@@ -117,9 +116,7 @@ Section Scale.
   Qed.
 
   (** The top at [3 * u] gives a top at [u] with no larger index. *)
-  Lemma top_step `{lem : ExcludedMiddle} `{ua : Univalence}
-      (a : nat -> R) (hpos : forall i, 0 ≤ a i) (u : R) (hu : 0 < u)
-      (n k : nat) (hk : IsTop a n (3 * u) k)
+  Lemma top_step `{lem : ExcludedMiddle} `{ua : Univalence} (n k : nat) (hk : IsTop a n (3 * u) k)
     : {k' : nat & ((k' <= k)%nat * IsTop a n u k')%type}.
   Proof.
     destruct hk as [[h1 h2] B].
@@ -131,12 +128,12 @@ Section Scale.
     { exact (M i hi l). }
     destruct (leq_witness (leq_succ_l l : ((S k) <= i)%nat)) as [d e].
     refine (Rle_trans _ _ _ _ (M (S k) h1 (leq_refl _))).
-    pose proof (top_above a u (S k) d) as T.
+    pose proof (top_above (S k) d) as T.
     rewrite <- e in hn.
     specialize (T (B _ (leq_trans h1 (leq_add_r _ _)) hn)).
     cbn beta. rewrite <- e.
     refine (Rle_trans _ _ _ _ T).
-    pose proof (Rmult_le_compat_r _ _ _ (term_nonneg a hpos u hu ((S k) + d)%nat) (one_le_pow3 d)) as K.
+    pose proof (Rmult_le_compat_r _ _ _ (term_nonneg ((S k) + d)%nat) (one_le_pow3 d)) as K.
     linarith.
   Qed.
 End Scale.

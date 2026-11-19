@@ -33,12 +33,14 @@ Proof. rewrite <- INR_add. exact (ap INR (nat_add_sub_r_cancel p))^. Qed.
 
 Section Binomial.
 
-  Definition exp_cc `{lem : ExcludedMiddle} `{ua : Univalence}
-      (x y : R) (n : nat) : R := cauchy_coef (exp_term x) (exp_term y) n.
+  Context (x y : R).
 
-  Lemma exp_cc_part_x `{lem : ExcludedMiddle} `{ua : Univalence} (x y : R) (n : nat)
+  Definition exp_cc `{lem : ExcludedMiddle} `{ua : Univalence}
+      (n : nat) : R := cauchy_coef (exp_term x) (exp_term y) n.
+
+  Lemma exp_cc_part_x `{lem : ExcludedMiddle} `{ua : Univalence} (n : nat)
     : sum_f_R0 (fun k => INR k * (exp_term x k * exp_term y (S n - k)%nat)) (S n)
-      = x * (exp_cc x y) n.
+      = x * exp_cc n.
   Proof.
     refine (decomp_sum _ (S n) (leq_succ (leq_zero_l n)) @ _).
     change (nat_pred (S n)) with n. change (INR O) with (0 : R).
@@ -50,13 +52,13 @@ Section Binomial.
     cfield_paths. exact (Rlt_neq _ q).
   Qed.
 
-  Lemma exp_cc_part_y `{lem : ExcludedMiddle} `{ua : Univalence} (x y : R) (n : nat)
+  Lemma exp_cc_part_y `{lem : ExcludedMiddle} `{ua : Univalence} (n : nat)
     : sum_f_R0 (fun k => INR (S n - k)%nat * (exp_term x k * exp_term y (S n - k)%nat)) (S n)
-      = y * (exp_cc x y) n.
+      = y * exp_cc n.
   Proof.
     change (sum_f_R0 (fun k => INR (S n - k)%nat * (exp_term x k * exp_term y (S n - k)%nat)) n
             + INR (S n - S n)%nat * (exp_term x (S n) * exp_term y (S n - S n)%nat)
-            = y * (exp_cc x y) n).
+            = y * exp_cc n).
     rewrite nat_sub_cancel. change (INR O) with (0 : R).
     refine (ap (fun w => _ + w) (_ : 0 * (exp_term x (S n) * exp_term y O) = 0)
             @ Rplus_0_r _ @ _); [cring_paths |].
@@ -67,7 +69,7 @@ Section Binomial.
   Qed.
 
   Lemma exp_cc_rec `{lem : ExcludedMiddle} `{ua : Univalence}
-      (x y : R) (n : nat) : INR (S n) * (exp_cc x y) (S n) = (x + y) * (exp_cc x y) n.
+      (n : nat) : INR (S n) * exp_cc (S n) = (x + y) * exp_cc n.
   Proof.
     unfold exp_cc at 1, cauchy_coef. rewrite <- sum_f_R0_scal.
     assert (e : forall k, (k <= S n)%nat
@@ -77,20 +79,20 @@ Section Binomial.
     { intros k p.
       refine (ap (fun w => w * (exp_term x k * exp_term y (S n - k)%nat)) (INR_split (S n) k p)
               @ _). cring_paths. }
-    rewrite (sum_eq _ _ (S n) e), plus_sum, (exp_cc_part_x x y), (exp_cc_part_y x y). cring_paths.
+    rewrite (sum_eq _ _ (S n) e), plus_sum, exp_cc_part_x, exp_cc_part_y. cring_paths.
   Qed.
 
   (** * 3. The identity *)
 
   Theorem exp_cauchy_coef `{lem : ExcludedMiddle} `{ua : Univalence}
-      (x y : R) (n : nat) : exp_cc x y n = exp_term (x + y) n.
+      (n : nat) : exp_cc n = exp_term (x + y) n.
   Proof.
     induction n as [| n IH].
     - change (0 + exp_term x O * exp_term y O = exp_term (x + y) O).
       unfold exp_term, exp_coef. rewrite !Rfact_O, !pow_0.
       cfield_paths.
     - pose proof (INR_S_pos n) as q.
-      pose proof (exp_cc_rec x y n) as e. rewrite IH in e.
+      pose proof (exp_cc_rec n) as e. rewrite IH in e.
       rewrite exp_term_S.
       refine (_ @ ap (fun w => w / INR (S n)) e @ _); cfield_paths; exact (Rlt_neq _ q).
   Qed.

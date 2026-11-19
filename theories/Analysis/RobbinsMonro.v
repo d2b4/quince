@@ -44,9 +44,10 @@ Local Open Scope hierarchy_scope.
 (** * 1. The factor of one step *)
 
 Section Factor.
+  Context (A B a : R) (ha : 0 ≤ a).
 
   Lemma rm_factor_bound `{lem : ExcludedMiddle} `{ua : Univalence}
-      (A B a : R) (ha : 0 ≤ a) (q : R) (hq1 : A ≤ q) (hq2 : q ≤ B)
+      (q : R) (hq1 : A ≤ q) (hq2 : q ≤ B)
     : Rabs (1 - a * q) ≤ Rmax (1 - A * a) (B * a - 1).
   Proof.
     pose proof (Rmult_le_compat_l _ _ _ ha hq1) as h1.
@@ -58,15 +59,15 @@ Section Factor.
 
   (** One step on [r], where [f (r) = q r]. *)
   Lemma rm_step_bound `{lem : ExcludedMiddle} `{ua : Univalence}
-      (A B a : R) (ha : 0 ≤ a) (r q : R) (hq1 : A ≤ q) (hq2 : q ≤ B)
+      (r q : R) (hq1 : A ≤ q) (hq2 : q ≤ B)
     : Rabs (r - a * (q * r)) ≤ Rabs r * Rmax (1 - A * a) (B * a - 1).
   Proof.
     assert (e : r - a * (q * r) = r * (1 - a * q)) by cring_paths.
-    rewrite e, Rabs_mult. exact (Rmult_le_compat_l _ _ _ (Rabs_pos r) (rm_factor_bound A B a ha q hq1 hq2)).
+    rewrite e, Rabs_mult. exact (Rmult_le_compat_l _ _ _ (Rabs_pos r) (rm_factor_bound q hq1 hq2)).
   Qed.
 
   Lemma rm_max_left `{lem : ExcludedMiddle} `{ua : Univalence}
-      (A B a : R) (ha : 0 ≤ a) (hAB : 0 < A + B) (h : a < 2 / (A + B))
+      (hAB : 0 < A + B) (h : a < 2 / (A + B))
     : Rmax (1 - A * a) (B * a - 1) = 1 - A * a.
   Proof.
     apply Rmax_left.
@@ -77,52 +78,50 @@ Section Factor.
   Qed.
 
   Lemma rm_factor_lt_1 `{lem : ExcludedMiddle} `{ua : Univalence}
-      (A a : R) (ha : 0 ≤ a) (hA : 0 < A) (ha' : 0 < a) : 1 - A * a < 1.
+      (hA : 0 < A) (ha' : 0 < a) : 1 - A * a < 1.
   Proof. pose proof (Rmult_lt_0_compat _ _ hA ha'). linarith. Qed.
 End Factor.
 
 (** * 2. The optimal step *)
 
 Section Optimal.
+  Context (A s V : R) (hs : 0 < s).
 
   (** The mean square error after a step [a]. *)
-  Definition rm_cost
-      (A s V : R) (a : R) : R := (1 - A * a) * (1 - A * a) * (V * V) + a * a * (s * s).
+  Definition rm_cost (a : R) : R := (1 - A * a) * (1 - A * a) * (V * V) + a * a * (s * s).
 
   Definition rm_opt_step `{lem : ExcludedMiddle} `{ua : Univalence}
-      (A s V : R) : R := A * (V * V) / (s * s + A * A * (V * V)).
+      : R := A * (V * V) / (s * s + A * A * (V * V)).
 
-  Lemma rm_denom_pos `{lem : ExcludedMiddle} `{ua : Univalence}
-      (A s V : R) (hs : 0 < s) : 0 < s * s + A * A * (V * V).
+  Lemma rm_denom_pos `{lem : ExcludedMiddle} `{ua : Univalence} : 0 < s * s + A * A * (V * V).
   Proof.
     pose proof (Rmult_lt_0_compat _ _ hs hs). pose proof (Rle_0_sqr (A * V)) as k.
     assert (e : A * V * (A * V) = A * A * (V * V)) by cring_paths. rewrite e in k. linarith.
   Qed.
 
   (** The derivative [2 (1 - A a) (- A) V² + 2 a σ²] vanishes at [a₀]. *)
-  Lemma rm_opt_step_stationary `{lem : ExcludedMiddle} `{ua : Univalence} (A s V : R) (hs : 0 < s)
-    : 2 * (1 - A * (rm_opt_step A s V)) * (- A) * (V * V) + 2 * (rm_opt_step A s V) * (s * s) = 0.
-  Proof. unfold rm_opt_step. cfield_paths. exact (Rlt_neq _ (rm_denom_pos A s V hs)). Qed.
+  Lemma rm_opt_step_stationary `{lem : ExcludedMiddle} `{ua : Univalence}
+    : 2 * (1 - A * rm_opt_step) * (- A) * (V * V) + 2 * rm_opt_step * (s * s) = 0.
+  Proof. unfold rm_opt_step. cfield_paths. exact (Rlt_neq _ rm_denom_pos). Qed.
 
-  Lemma rm_cost_square `{lem : ExcludedMiddle} `{ua : Univalence} (A s V : R) (hs : 0 < s) (a : R)
-    : rm_cost A s V a = (rm_cost A s V) (rm_opt_step A s V)
-                  + (s * s + A * A * (V * V)) * ((a - (rm_opt_step A s V)) * (a - (rm_opt_step A s V))).
-  Proof. unfold rm_cost, rm_opt_step. cfield_paths. exact (Rlt_neq _ (rm_denom_pos A s V hs)). Qed.
+  Lemma rm_cost_square `{lem : ExcludedMiddle} `{ua : Univalence} (a : R)
+    : rm_cost a = rm_cost rm_opt_step
+                  + (s * s + A * A * (V * V)) * ((a - rm_opt_step) * (a - rm_opt_step)).
+  Proof. unfold rm_cost, rm_opt_step. cfield_paths. exact (Rlt_neq _ rm_denom_pos). Qed.
 
   Theorem rm_cost_min `{lem : ExcludedMiddle} `{ua : Univalence}
-      (A s V : R) (hs : 0 < s) (a : R) : rm_cost A s V (rm_opt_step A s V) ≤ (rm_cost A s V) a.
+      (a : R) : rm_cost rm_opt_step ≤ rm_cost a.
   Proof.
-    rewrite (rm_cost_square A s V hs a).
-    pose proof (Rmult_le_pos _ _ (Rlt_le_incl _ _ (rm_denom_pos A s V hs)) (Rle_0_sqr (a - (rm_opt_step A s V)))).
+    rewrite (rm_cost_square a).
+    pose proof (Rmult_le_pos _ _ (Rlt_le_incl _ _ rm_denom_pos) (Rle_0_sqr (a - rm_opt_step))).
     linarith.
   Qed.
 
   Theorem rm_cost_opt `{lem : ExcludedMiddle} `{ua : Univalence}
-      (A s V : R) (hs : 0 < s)
-      : rm_cost A s V (rm_opt_step A s V) = s * s * (V * V) / (s * s + A * V * (A * V)).
+      : rm_cost rm_opt_step = s * s * (V * V) / (s * s + A * V * (A * V)).
   Proof.
     unfold rm_cost, rm_opt_step. assert (e : A * V * (A * V) = A * A * (V * V)) by cring_paths.
-    rewrite e. cfield_paths. exact (Rlt_neq _ (rm_denom_pos A s V hs)).
+    rewrite e. cfield_paths. exact (Rlt_neq _ rm_denom_pos).
   Qed.
 End Optimal.
 

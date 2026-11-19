@@ -87,8 +87,10 @@ Example ball_bump_center `{lem : ExcludedMiddle} `{ua : Univalence}
 
 Section Bump.
 
+  Context `{Funext}.
+
   Lemma issmoothon_dot_sub `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {n : nat} (c : fvec (R := R) n)
+      {n : nat} (c : fvec (R := R) n)
     : IsSmoothOn (fun _ => Build_HProp Unit) (fun x : fvec (R := R) n => dot (x - c) (x - c)).
   Proof.
     apply (issmoothon_of_isckon _ isopenvec_full). intro K.
@@ -101,7 +103,7 @@ Section Bump.
 
   (** Michor's [h(ε² - |u(z)|²)], on [Rⁿ]. *)
   Theorem ball_bump_smooth `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {n : nat} (c : fvec (R := R) n) (r : R) (U : fvec (R := R) n -> HProp)
+      {n : nat} (c : fvec (R := R) n) (r : R) (U : fvec (R := R) n -> HProp)
     : IsSmoothOn U (ball_bump c r).
   Proof.
     apply (issmoothon_subset (fun _ => Build_HProp Unit) U (fun _ _ => tt)).

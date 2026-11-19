@@ -116,10 +116,11 @@ Proof.
 Qed.
 
 Section Kneser.
+  Context `{Funext}.
 
   (** The step when [f 0 <> 0]. *)
   Lemma kneser_step `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} (n : nat) (P : poly (R := C)) (hP : IsMonicDeg P (S n)) (c : R)
+      (n : nat) (P : poly (R := C)) (hP : IsMonicDeg P (S n)) (c : R)
       (h0 : 0 < Cmod (pcoeff P 0)) (hc : Cmod (pcoeff P 0) < c)
     : {z : C & ((pow (Cmod z) (S n) < c)
         * (Cmod (eval P z) < (1 - / pow 3 (2 * (S n * S n))%nat * / pow 3 (S n)) * c)%hierarchy)%type}.
@@ -207,7 +208,7 @@ Section Kneser.
 
   (** Geuvers, Wiedijk and Zwanenburg's Lemma 4, for degree [S n], with their
       [q = 1 - 3^(-2 (S n)^2 - S n)]. *)
-  Theorem kneser_lemma `{lem : ExcludedMiddle} `{ua : Univalence} `{H : Funext} (n : nat)
+  Theorem kneser_lemma `{lem : ExcludedMiddle} `{ua : Univalence} (n : nat)
     : {q : R & ((0 < q) * (q < 1) * (forall (P : poly (R := C)), IsMonicDeg P (S n)
         -> forall c : R, Cmod (eval P 0) < c
         -> {z : C & ((pow (Cmod z) (S n) < c) * (Cmod (eval P z) < q * c)%hierarchy)%type}))%type}.

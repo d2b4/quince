@@ -231,7 +231,7 @@ Section SignedNorm.
   Lemma expect_signed_norm
     : expect (sign_space m) (fun s => nrm (sp s)) ≤ sqrt (sum_fin m (fun i => dot (x i) (x i))).
   Proof.
-    rewrite <- sign_orthogonal.
+    rewrite <- (sign_orthogonal m p x).
     exact (expect_sqrt_le (P := sign_space m) (fun s => dot (sp s) (sp s))
              (fun s => dot_self_nonneg _)).
   Qed.

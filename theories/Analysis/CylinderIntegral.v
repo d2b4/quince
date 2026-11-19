@@ -49,15 +49,16 @@ Example cyl_over_point {n : nat} (U : fvec (R := R) n -> HProp) (x : fvec (R := 
 
 Section Basis.
 
-  Lemma fbasis_cyl_inl
-      `{H : Funext} {n : nat} (j : Fin n) : fbasis n.+1 (inl j) = cyl_point (fbasis n j) 0.
+  Context `{Funext} {n : nat}.
+
+  Lemma fbasis_cyl_inl (j : Fin n) : fbasis n.+1 (inl j) = cyl_point (fbasis n j) 0.
   Proof.
     apply path_forall; intros [l | []].
     - exact (kronecker_inl_inl l j).
     - exact (kronecker_inr_inl j).
   Qed.
 
-  Lemma fbasis_cyl_last `{H : Funext} {n : nat} : fbasis n.+1 (inr tt) = cyl_point 0 1.
+  Lemma fbasis_cyl_last : fbasis n.+1 (inr tt) = cyl_point 0 1.
   Proof.
     apply path_forall; intros [l | []].
     - exact (kronecker_inl_inr l).
@@ -65,7 +66,7 @@ Section Basis.
   Qed.
 
   Lemma isopenvec_cyl_over `{lem : ExcludedMiddle} `{ua : Univalence}
-      {n : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
+      (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
     : IsOpenVec (cyl_over U).
   Proof.
     intros z uz. refine (Trunc_functor (-1) _ (oU _ uz)). intros [r [pr hr]].
@@ -76,7 +77,7 @@ Section Basis.
     linarith.
   Qed.
 
-  Lemma cyl_point_plus `{H : Funext} {n : nat} (x k : fvec (R := R) n) (t s : R)
+  Lemma cyl_point_plus (x k : fvec (R := R) n) (t s : R)
     : cyl_point (x + k) (t + s) = cyl_point x t + cyl_point k s.
   Proof. apply path_forall; intros [l | []]; reflexivity. Qed.
 
@@ -84,8 +85,10 @@ End Basis.
 
 Section Cylinder.
 
+  Context `{Funext} {n : nat} (U : fvec (R := R) n -> HProp).
+
   Lemma continuity_pt_cyl_point `{lem : ExcludedMiddle} `{ua : Univalence}
-      {n : nat} (x : fvec (R := R) n) (i : Fin n.+1) (t0 : R)
+      (x : fvec (R := R) n) (i : Fin n.+1) (t0 : R)
     : continuity_pt (fun t => cyl_point x t i) t0.
   Proof.
     destruct i as [l | []].
@@ -93,8 +96,7 @@ Section Cylinder.
     - exact (continuity_pt_id t0).
   Qed.
 
-  Lemma cyl_integrable `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {n : nat} (U : fvec (R := R) n -> HProp) (c : fvec (R := R) n.+1 -> R)
+  Lemma cyl_integrable `{lem : ExcludedMiddle} `{ua : Univalence} (c : fvec (R := R) n.+1 -> R)
     (cc : forall z, cyl_over U z -> continuous_at_vec (fun y (_ : Fin 1) => c y) z)
     (x : fvec (R := R) n) (ux : U x)
     : Riemann_integrable (fun t => c (cyl_point x t)) 0 1.
@@ -108,8 +110,7 @@ Section Cylinder.
 
   (** For [c] continuous on the cylinder, one radius serves the whole segment
       over [x]. *)
-  Lemma cyl_uniform `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {n : nat} (U : fvec (R := R) n -> HProp) (c : fvec (R := R) n.+1 -> R)
+  Lemma cyl_uniform `{lem : ExcludedMiddle} `{ua : Univalence} (c : fvec (R := R) n.+1 -> R)
     (cc : forall z, cyl_over U z -> continuous_at_vec (fun y (_ : Fin 1) => c y) z)
     (x : fvec (R := R) n) (ux : U x) (e : R) (he : 0 < e)
     : merely {d : R & prod (0 < d) (forall k t, dot k k < d -> 0 ≤ t -> t ≤ 1
@@ -160,7 +161,6 @@ Section Cylinder.
   Qed.
 
   Theorem cylinder_integral_continuous `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {n : nat} (U : fvec (R := R) n -> HProp)
       (oU : IsOpenVec U) (c : fvec (R := R) n.+1 -> R)
     (cc : forall z, cyl_over U z -> continuous_at_vec (fun y (_ : Fin 1) => c y) z)
     (Kc : fvec (R := R) n -> R)
@@ -177,11 +177,11 @@ Section Cylinder.
       pose proof (Rmult_le_compat_l e e 1 (Rlt_le_incl _ _ pe) ltac:(unfold e; linarith)) as a.
       assert (e < eps) by (unfold e; linarith). linarith. }
     refine (Trunc_rec _ (oU x ux)). intros [r [pr hr]].
-    refine (Trunc_functor (-1) _ (cyl_uniform U c cc x ux e pe)). intros [d [pd hd]].
+    refine (Trunc_functor (-1) _ (cyl_uniform c cc x ux e pe)). intros [d [pd hd]].
     exists (Rmin r d). refine (Rmin_pos _ _ pr pd, fun k hk => _).
     assert (uk : U (x + k)) by exact (hr k (Rlt_le_trans _ _ _ hk (Rmin_l r d))).
-    pose proof (cyl_integrable U c cc _ uk) as p1.
-    pose proof (cyl_integrable U c cc _ ux) as p0.
+    pose proof (cyl_integrable c cc _ uk) as p1.
+    pose proof (cyl_integrable c cc _ ux) as p0.
     change (dot (fun _ : Fin 1 => Kc (x + k) - Kc x) (fun _ => Kc (x + k) - Kc x) < eps).
     rewrite dot_fin1.
     rewrite <- (RiemannInt_unique _ 0 1 _ p1 (hK _ uk)), <- (RiemannInt_unique _ 0 1 _ p0 (hK _ ux)).

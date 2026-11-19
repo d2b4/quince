@@ -93,24 +93,23 @@ Qed.
 
 Section Hedge.
 
+  Context (k : nat) (x : nat -> Fin k -> R).
+
   (** [S_ti], the reward of expert [i] over the first [t] rounds. *)
-  Definition cum
-      (k : nat) (x : nat -> Fin k -> R) (t : nat) (i : Fin k) : R := sum_range (fun s => x s i) t.
+  Definition cum (t : nat) (i : Fin k) : R := sum_range (fun s => x s i) t.
 
   (** [W_t = Σ_i e^{η S_ti}]. *)
-  Definition potential `{lem : ExcludedMiddle} `{ua : Univalence}
-      (k : nat) (x : nat -> Fin k -> R) (eta : R) (t : nat) : R
-    := sum_fin k (fun i => exp (eta * (cum k x) t i)).
+  Definition potential `{lem : ExcludedMiddle} `{ua : Univalence} (eta : R) (t : nat) : R
+    := sum_fin k (fun i => exp (eta * cum t i)).
 
   (** The weight Hedge puts on expert [i] in round [t]. *)
   Definition hedge_weight `{lem : ExcludedMiddle} `{ua : Univalence}
-      (k : nat) (x : nat -> Fin k -> R) (eta : R) (t : nat) (i : Fin k) : R
-    := exp (eta * (cum k x) t i) / (potential k x) eta t.
+      (eta : R) (t : nat) (i : Fin k) : R
+    := exp (eta * cum t i) / potential eta t.
 
   (** Hedge's expected reward over the first [n] rounds. *)
-  Definition hedge_reward `{lem : ExcludedMiddle} `{ua : Univalence}
-      (k : nat) (x : nat -> Fin k -> R) (eta : R) (n : nat) : R
-    := sum_range (fun t => sum_fin k (fun i => (hedge_weight k x) eta t i * x t i)) n.
+  Definition hedge_reward `{lem : ExcludedMiddle} `{ua : Univalence} (eta : R) (n : nat) : R
+    := sum_range (fun t => sum_fin k (fun i => hedge_weight eta t i * x t i)) n.
 
 End Hedge.
 
@@ -153,9 +152,11 @@ Qed.
 
 Section Regret.
 
+  Context (k : nat) (hk : (0 < k)%nat) (x : nat -> Fin k -> R)
+    (hx : forall t i, (0 ≤ x t i) * (x t i ≤ 1)).
+
   Lemma potential_pos `{lem : ExcludedMiddle} `{ua : Univalence}
-      (k : nat) (hk : (0 < k)%nat) (x : nat -> Fin k -> R)
-      (hx : forall t i, (0 ≤ x t i) * (x t i ≤ 1)) (eta : R) (t : nat) : 0 < potential k x eta t.
+      (eta : R) (t : nat) : 0 < potential k x eta t.
   Proof.
     unfold potential.
     destruct k as [| k']; [elim (Nat.Core.lt_irrefl _ hk) |].
@@ -165,32 +166,26 @@ Section Regret.
   Qed.
 
   Lemma hedge_weight_nonneg `{lem : ExcludedMiddle} `{ua : Univalence}
-      (k : nat) (hk : (0 < k)%nat) (x : nat -> Fin k -> R)
-      (hx : forall t i, (0 ≤ x t i) * (x t i ≤ 1))
       (eta : R) (t : nat) (i : Fin k) : 0 ≤ hedge_weight k x eta t i.
   Proof.
     exact (Rmult_le_pos _ _ (Rlt_le_incl _ _ (exp_pos _))
-             (Rlt_le_incl _ _ (Rinv_pos _ (potential_pos k hk x hx eta t)))).
+             (Rlt_le_incl _ _ (Rinv_pos _ (potential_pos eta t)))).
   Qed.
 
   Lemma hedge_weight_sum `{lem : ExcludedMiddle} `{ua : Univalence}
-      (k : nat) (hk : (0 < k)%nat) (x : nat -> Fin k -> R)
-      (hx : forall t i, (0 ≤ x t i) * (x t i ≤ 1))
       (eta : R) (t : nat) : sum_fin k (hedge_weight k x eta t) = 1.
   Proof.
     unfold hedge_weight. rewrite <- sum_fin_mult_r.
-    pose proof (potential_pos k hk x hx eta t) as hp. unfold potential in *.
+    pose proof (potential_pos eta t) as hp. unfold potential in *.
     cfield_paths. repeat split; positivity.
   Qed.
 
   (** [W_{t+1} = W_t Σ_i P_ti e^{η x_ti}]. *)
-  Lemma potential_step `{lem : ExcludedMiddle} `{ua : Univalence}
-      (k : nat) (hk : (0 < k)%nat) (x : nat -> Fin k -> R)
-      (hx : forall t i, (0 ≤ x t i) * (x t i ≤ 1)) (eta : R) (t : nat)
+  Lemma potential_step `{lem : ExcludedMiddle} `{ua : Univalence} (eta : R) (t : nat)
     : potential k x eta (S t)
       = potential k x eta t * sum_fin k (fun i => hedge_weight k x eta t i * exp (eta * x t i)).
   Proof.
-    pose proof (potential_pos k hk x hx eta t) as hp.
+    pose proof (potential_pos eta t) as hp.
     rewrite sum_fin_mult_l. unfold potential at 1. apply sum_fin_ext. intro i.
     unfold hedge_weight.
     assert (e : exp (eta * cum k x t.+1 i) = exp (eta * cum k x t i) * exp (eta * x t i)).
@@ -200,9 +195,7 @@ Section Regret.
   Qed.
 
   (** [ln W_n ≤ ln k + η Σ_t ⟨P_t, x_t⟩ + n η² / 8]. *)
-  Lemma ln_potential_le `{lem : ExcludedMiddle} `{ua : Univalence}
-      (k : nat) (hk : (0 < k)%nat) (x : nat -> Fin k -> R)
-      (hx : forall t i, (0 ≤ x t i) * (x t i ≤ 1)) (eta : R) (n : nat)
+  Lemma ln_potential_le `{lem : ExcludedMiddle} `{ua : Univalence} (eta : R) (n : nat)
     : ln (potential k x eta n)
       ≤ ln (INR k) + eta * hedge_reward k x eta n + INR n * (eta * eta) / (2 * 4).
   Proof.
@@ -218,16 +211,16 @@ Section Regret.
     - (* [ln W_{n+1} = ln W_n + ln Z], and Hoeffding's lemma bounds [Z]. *)
       set (P := hedge_weight k x eta n).
       set (Z := sum_fin k (fun i => P i * exp (eta * x n i))).
-      pose proof (potential_pos k hk x hx eta n) as hW. pose proof (potential_pos k hk x hx eta n.+1) as hW1.
+      pose proof (potential_pos eta n) as hW. pose proof (potential_pos eta n.+1) as hW1.
       assert (es : potential k x eta n.+1 = potential k x eta n * Z)
-        by exact (potential_step k hk x hx eta n).
+        by exact (potential_step eta n).
       assert (hZ : 0 < Z).
       { assert (e : Z = potential k x eta n.+1 / potential k x eta n).
         { rewrite es. cfield_paths. repeat split; positivity. }
         rewrite e. exact (Rmult_lt_0_compat _ _ hW1 (Rinv_pos _ hW)). }
       assert (hh : Z ≤ exp (eta * sum_fin k (fun i => P i * x n i) + eta * eta / (2 * 4)))
-        by exact (hoeffding_weights k P (x n) (hedge_weight_nonneg k hk x hx eta n)
-                    (hedge_weight_sum k hk x hx eta n) (hx n) eta).
+        by exact (hoeffding_weights k P (x n) (hedge_weight_nonneg eta n)
+                    (hedge_weight_sum eta n) (hx n) eta).
       assert (hl : ln Z ≤ eta * sum_fin k (fun i => P i * x n i) + eta * eta / (2 * 4)).
       { rewrite <- (ln_exp (eta * sum_fin k (fun i => P i * x n i) + eta * eta / (2 * 4))).
         exact (ln_le _ _ hZ hh). }
@@ -244,7 +237,7 @@ Section Regret.
 
   (** [η S_ni ≤ ln W_n]. *)
   Lemma cum_le_ln_potential `{lem : ExcludedMiddle} `{ua : Univalence}
-      (k : nat) (x : nat -> Fin k -> R) (eta : R) (n : nat) (i : Fin k)
+      (eta : R) (n : nat) (i : Fin k)
     : eta * cum k x n i ≤ ln (potential k x eta n).
   Proof.
     rewrite <- (ln_exp (eta * cum k x n i)).
@@ -256,12 +249,11 @@ Section Regret.
   (** * 4. The regret bound *)
 
   Theorem hedge_regret `{lem : ExcludedMiddle} `{ua : Univalence}
-      (k : nat) (hk : (0 < k)%nat) (x : nat -> Fin k -> R)
-      (hx : forall t i, (0 ≤ x t i) * (x t i ≤ 1)) (eta : R) (he : 0 < eta) (n : nat) (i : Fin k)
+      (eta : R) (he : 0 < eta) (n : nat) (i : Fin k)
     : cum k x n i - hedge_reward k x eta n ≤ ln (INR k) / eta + eta * INR n / (2 * 4).
   Proof.
-    pose proof (cum_le_ln_potential k x eta n i) as a.
-    pose proof (ln_potential_le k hk x hx eta n) as b.
+    pose proof (cum_le_ln_potential eta n i) as a.
+    pose proof (ln_potential_le eta n) as b.
     set (S := cum k x n i) in *. set (G := hedge_reward k x eta n) in *.
     assert (c : eta * (S - G) ≤ ln (INR k) + INR n * (eta * eta) / (2 * 4)).
     { refine (Rle_rewrite_l (x := eta * S - eta * G) _ _); [cring_paths |]. linarith. }
@@ -275,8 +267,7 @@ Section Regret.
 
   (** With [η = √(8 ln k / n)], the regret is at most [√(n ln k / 2)]. *)
   Corollary hedge_regret_tuned `{lem : ExcludedMiddle} `{ua : Univalence}
-      (k : nat) (hk : (0 < k)%nat) (x : nat -> Fin k -> R)
-      (hx : forall t i, (0 ≤ x t i) * (x t i ≤ 1)) (hk2 : (1 < k)%nat) (n : nat)
+      (hk2 : (1 < k)%nat) (n : nat)
     (hn : (0 < n)%nat) (i : Fin k)
     : cum k x n i - hedge_reward k x (sqrt (2 * 4 * ln (INR k) / INR n)) n
       ≤ sqrt (INR n * ln (INR k) / 2).
@@ -306,7 +297,7 @@ Section Regret.
       - rewrite eL. cfield_paths.
         repeat split; apply Rlt_neq; first [assumption | exact Rlt_0_2]. }
     rewrite es.
-    refine (Rle_trans _ _ _ (hedge_regret k hk x hx q hq n i) _).
+    refine (Rle_trans _ _ _ (hedge_regret q hq n i) _).
     refine (Rle_rewrite_l _ (Rle_refl _)).
     change ((q * N) / 4 = L / q + (q * N) / (2 * 4)). rewrite eL.
     cfield_paths. repeat split; apply Rlt_neq; first [assumption | exact Rlt_0_2].

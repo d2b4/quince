@@ -33,13 +33,15 @@ Local Open Scope hierarchy_scope.
 
 Section Local.
 
+  Context `{Funext} {k : nat} (delta : R).
+
   (** [X_t = y_{A_t} (T_{A_t}(t))], UCB's reward in round [t + 1]. *)
   Definition ucb_reward `{lem : ExcludedMiddle} `{ua : Univalence}
-      {k : nat} (delta : R) (y : Fin (S k) -> nat -> R) (t : nat) : R
+      (y : Fin (S k) -> nat -> R) (t : nat) : R
     := y (ucb_arm delta y t) (ucb_counts delta y t (ucb_arm delta y t)).
 
   Lemma ucb_counts_play `{lem : ExcludedMiddle} `{ua : Univalence}
-      {k : nat} (delta : R) (y : Fin (S k) -> nat -> R) (t : nat)
+      (y : Fin (S k) -> nat -> R) (t : nat)
     : ucb_counts delta y t = play_counts (fun _ => ucb_choice delta y) t.
   Proof.
     induction t as [| t IH]; [reflexivity |].
@@ -47,29 +49,29 @@ Section Local.
   Qed.
 
   Lemma ucb_reward_stack `{lem : ExcludedMiddle} `{ua : Univalence}
-      {k : nat} (delta : R) (y : Fin (S k) -> nat -> R) (t : nat)
-    : ucb_reward delta y t = stack_reward (fun _ => ucb_choice delta y) y t.
-  Proof. unfold ucb_reward, ucb_arm, stack_reward, play_arm. rewrite (ucb_counts_play delta). reflexivity. Qed.
+      (y : Fin (S k) -> nat -> R) (t : nat)
+    : ucb_reward y t = stack_reward (fun _ => ucb_choice delta y) y t.
+  Proof. unfold ucb_reward, ucb_arm, stack_reward, play_arm. rewrite ucb_counts_play. reflexivity. Qed.
 
   (** [Σ_{t<n} X_t = Σ_i Σ_{s<n} 1{s < T_i(n)} y_i s]. *)
   Lemma ucb_reward_below `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {k : nat} (delta : R) (y : Fin (S k) -> nat -> R) (n : nat)
-    : sum_range (ucb_reward delta y) n
+      (y : Fin (S k) -> nat -> R) (n : nat)
+    : sum_range (ucb_reward y) n
       = sum_fin (S k) (fun i => sum_range (fun s => ind (s < ucb_counts delta y n i)%nat * y i s) n).
   Proof.
-    rewrite (path_forall _ _ (ucb_reward_stack delta y)), stack_reward_below.
-    apply sum_fin_ext. intro i. rewrite (ucb_counts_play delta). reflexivity.
+    rewrite (path_forall _ _ (ucb_reward_stack y)), stack_reward_below.
+    apply sum_fin_ext. intro i. rewrite ucb_counts_play. reflexivity.
   Qed.
 
   (** * 2. Runs on tables that agree below the counts *)
 
   (** [y] and [y'] agree at every entry of arm [j] below [b j]. *)
-  Definition AgreeBelow {k : nat} (y y' : Fin (S k) -> nat -> R) (b : Fin (S k) -> nat) : Type
+  Definition AgreeBelow (y y' : Fin (S k) -> nat -> R) (b : Fin (S k) -> nat) : Type
     := forall j r, (r < b j)%nat -> y j r = y' j r.
 
   (** UCB's choice reads each arm's stack only below its count. *)
   Lemma ucb_choice_local `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {k : nat} (delta : R) (y y' : Fin (S k) -> nat -> R) (c : Fin (S k) -> nat)
+      (y y' : Fin (S k) -> nat -> R) (c : Fin (S k) -> nat)
     (h : AgreeBelow y y' c)
     : ucb_choice delta y c = ucb_choice delta y' c.
   Proof.
@@ -83,7 +85,7 @@ Section Local.
 
   (** While the counts stay below [b], runs on tables agreeing below [b] agree. *)
   Lemma ucb_counts_local `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {k : nat} (delta : R) (y y' : Fin (S k) -> nat -> R) (b : Fin (S k) -> nat)
+      (y y' : Fin (S k) -> nat -> R) (b : Fin (S k) -> nat)
     (h : AgreeBelow y y' b) (t : nat) (hb : forall j, (ucb_counts delta y t j <= b j)%nat)
     : ucb_counts delta y t = ucb_counts delta y' t.
   Proof.
@@ -93,15 +95,15 @@ Section Local.
       by exact (fun j => leq_trans (bump_ge _ _ j) (hb j)).
     assert (hc : AgreeBelow y y' (ucb_counts delta y t))
       by exact (fun j r lr => h j r (leq_trans lr (hb' j))).
-    rewrite <- (IH hb'), (ucb_choice_local delta _ _ _ hc). reflexivity.
+    rewrite <- (IH hb'), (ucb_choice_local _ _ _ hc). reflexivity.
   Qed.
 
   (** [s] for arm [i], [n] for the others. *)
-  Definition below_bound {k : nat} (i : Fin (S k)) (s n : nat) (j : Fin (S k)) : nat
+  Definition below_bound (i : Fin (S k)) (s n : nat) (j : Fin (S k)) : nat
     := if dec (j = i) then s else n.
 
   Lemma ucb_count_le_local `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {k : nat} (delta : R) (y y' : Fin (S k) -> nat -> R) (i : Fin (S k)) (s n : nat)
+      (y y' : Fin (S k) -> nat -> R) (i : Fin (S k)) (s n : nat)
     (h : AgreeBelow y y' (below_bound i s n)) (hs : (ucb_counts delta y n i <= s)%nat)
     : (ucb_counts delta y' n i <= s)%nat.
   Proof.
@@ -109,20 +111,20 @@ Section Local.
     { intro j. unfold below_bound. destruct (dec (j = i)) as [p | _].
       - destruct p. exact hs.
       - exact (ucb_counts_le _ _ _ _). }
-    rewrite <- (ucb_counts_local delta y y' _ h n hb). exact hs.
+    rewrite <- (ucb_counts_local y y' _ h n hb). exact hs.
   Qed.
 
   (** Whether arm [i] reads its [s]-th entry in [n] rounds depends only on
       the entries below [s] in its stack and below [n] in the others. *)
   Lemma ucb_count_gt_local `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {k : nat} (delta : R) (y y' : Fin (S k) -> nat -> R) (i : Fin (S k)) (s n : nat)
+      (y y' : Fin (S k) -> nat -> R) (i : Fin (S k)) (s n : nat)
     (h : AgreeBelow y y' (below_bound i s n))
     : (s < ucb_counts delta y n i)%nat <-> (s < ucb_counts delta y' n i)%nat.
   Proof.
     assert (h' : AgreeBelow y' y (below_bound i s n)) by exact (fun j r l => (h j r l)^).
     split; intro l; apply (fst lt_iff_not_geq); intro g.
-    - exact (snd lt_iff_not_geq l (ucb_count_le_local delta y' y i s n h' g)).
-    - exact (snd lt_iff_not_geq l (ucb_count_le_local delta y y' i s n h g)).
+    - exact (snd lt_iff_not_geq l (ucb_count_le_local y' y i s n h' g)).
+    - exact (snd lt_iff_not_geq l (ucb_count_le_local y y' i s n h g)).
   Qed.
 
 End Local.

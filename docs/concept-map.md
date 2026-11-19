@@ -423,6 +423,23 @@ compiled with `About`'s generated names changed, and 30 (29 of `Measure/`,
 `Probability/Independence`) compiled but, with fewer universes, broke
 `Fourier/PlancherelL2` and `Probability/QuotientDensity` downstream; all
 117 were restored.
+Step (35), 2026-11-19, by the owner's decision of that day (later;
+docs/process/decisions.md, "narrow the dissolving of sections"): the
+moves of steps (33) and (34) reverted in 145 of their 242 files, each
+now its version before the step with only the classical block removed
+and `lem` and `ua` bound on each declaration that took them, read from
+`About`; inner sections and their `Context`s stay, so a declaration of
+an inner section takes its section variables before `lem` and `ua`.
+Counted by re-running the step's method on each file's earlier version
+(Statistics/TDensity not countable so): before, 242 files, 1,442
+declarations binding section variables, 1,780 uses made explicit; after,
+97 files (96 counted), 603 and 888: those that failed to compile under
+the rule, most because an inner `Context` names a definition that takes
+the hypotheses (the decision's exception, not yet applied), and three
+whose callers broke (`MDP/PmfExpectation`, `PmfSeries`,
+`StationaryNorm`); three other callers fixed by giving an
+explicit argument (pitfall in `instances-missing.md`). Left: those 97
+and the 764 files with a `Section Classical`, by the new rule.
 Owner request, 2026-11-18 (docs/process/decisions.md, "split the
 reals' structure"): finish the switch first, then split `Reals/Dedekind`
 into a constructive layer (ring, strict order, apartness, Archimedean

@@ -54,6 +54,8 @@ Example hashalfjacobian_at {n m : nat} (A : fvec (R := R) n.+1 -> HProp)
 
 Section HalfJacobian.
 
+  Context `{Funext}.
+
   (** * 2. Uniqueness *)
 
   Lemma limit_le_frequent `{lem : ExcludedMiddle} `{ua : Univalence}
@@ -155,7 +157,7 @@ Section HalfJacobian.
   Qed.
 
   Theorem hashalfjacobian_unique `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {n m : nat} (A : fvec (R := R) n.+1 -> HProp)
+      {n m : nat} (A : fvec (R := R) n.+1 -> HProp)
     (oA : IsOpenHalf A) (f : fvec (R := R) n.+1 -> fvec (R := R) m) (y : fvec (R := R) n.+1)
     (ay : A y) (J J' : matrix (R := R) m n.+1)
     (hJ : HasHalfJacobian A f y J) (hJ' : HasHalfJacobian A f y J')
@@ -173,7 +175,7 @@ Section HalfJacobian.
   (** * 3. Existence and the chain rule *)
 
   Theorem hashalfjacobian_of_smooth `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {n m : nat} (A : fvec (R := R) n.+1 -> HProp)
+      {n m : nat} (A : fvec (R := R) n.+1 -> HProp)
     (f : fvec (R := R) n.+1 -> fvec (R := R) m) (hf : IsSmoothHalf A f)
     (y : fvec (R := R) n.+1) (ay : A y)
     : merely {J : matrix (R := R) m n.+1 & HasHalfJacobian A f y J}.
@@ -187,8 +189,7 @@ Section HalfJacobian.
     exact (pr, (fun k hk ak => eF _ (hr k hk) ak, hD y wy)).
   Qed.
 
-  Lemma hashalfjacobian_at_point `{ua : Univalence}
-      `{H : Funext} {n m : nat} (A : fvec (R := R) n.+1 -> HProp)
+  Lemma hashalfjacobian_at_point `{ua : Univalence} {n m : nat} (A : fvec (R := R) n.+1 -> HProp)
     (F f : fvec (R := R) n.+1 -> fvec (R := R) m) (y : fvec (R := R) n.+1) (ay : A y) (r : R)
     (pr : 0 < r) (e : forall k, dot k k < r -> A (y + k) -> F (y + k) = f (y + k))
     : F y = f y.
@@ -200,7 +201,7 @@ Section HalfJacobian.
   Qed.
 
   Theorem hashalfjacobian_compose `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {n m k : nat} (A : fvec (R := R) n.+1 -> HProp)
+      {n m k : nat} (A : fvec (R := R) n.+1 -> HProp)
     (B : fvec (R := R) m.+1 -> HProp) (f : fvec (R := R) n.+1 -> fvec (R := R) m.+1)
     (g : fvec (R := R) m.+1 -> fvec (R := R) k) (hAB : forall y, A y -> B (f y))
     (y : fvec (R := R) n.+1) (ay : A y) (J : matrix (R := R) m.+1 n.+1)

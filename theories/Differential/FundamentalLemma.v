@@ -101,31 +101,33 @@ Example clamp_inside_ab `{lem : ExcludedMiddle} `{ua : Univalence}
 
 Section Variations.
 
-  Local Definition hab0 (a b : R) (hab : a < b) : a ≤ b := Rlt_le_incl _ _ hab.
+  Context (a b : R) (hab : a < b).
+
+  Local Definition hab0 : a ≤ b := Rlt_le_incl _ _ hab.
 
   Local Definition cint `{lem : ExcludedMiddle} `{ua : Univalence}
-      (a b : R) (hab : a < b) (f : R -> R) (hf : continuous_on f a b) : Riemann_integrable f a b
-    := continuity_implies_RiemannInt f a b (hab0 a b hab) hf.
+      (f : R -> R) (hf : continuous_on f a b) : Riemann_integrable f a b
+    := continuity_implies_RiemannInt f a b hab0 hf.
 
   (** * 3. du Bois-Reymond's lemma *)
 
   Theorem du_bois_reymond `{lem : ExcludedMiddle} `{ua : Univalence}
-      (a b : R) (hab : a < b) (xi : R -> R) (hxi : continuous_on xi a b)
+      (xi : R -> R) (hxi : continuous_on xi a b)
     (h0 : forall eta deta, IsVariation a b eta deta
           -> forall pr, RiemannInt (fun x => xi x * deta x) a b pr = 0)
     : forall x, a ≤ x -> x ≤ b -> xi x = xi a.
   Proof.
-    pose proof (hab0 a b hab) as ab.
+    pose proof hab0 as ab.
     pose proof (continuity_pt_clamped xi a b ab hxi) as hxt.
-    set (C := RiemannInt xi a b (cint a b hab xi hxi) / (b - a)).
+    set (C := RiemannInt xi a b (cint xi hxi) / (b - a)).
     pose (g := fun t => xi (clamp a b t) - C).
     assert (hg : forall t, continuity_pt g t)
       by (intro t; exact (continuity_pt_minus _ _ t (hxt t) (continuity_pt_const C t))).
     assert (hm : continuous_on (fun t => xi t - C) a b)
       by (intros t t1 t2; exact (continuity_pt_minus _ _ t (hxi t t1 t2) (continuity_pt_const C t))).
     (* [ξ - C] has integral zero *)
-    assert (I0 : RiemannInt (fun t => xi t - C) a b (cint a b hab _ hm) = 0).
-    { rewrite (RiemannInt_minus xi (fun _ => C) a b (cint a b hab xi hxi) (Riemann_integrable_const C a b ab)).
+    assert (I0 : RiemannInt (fun t => xi t - C) a b (cint _ hm) = 0).
+    { rewrite (RiemannInt_minus xi (fun _ => C) a b (cint xi hxi) (Riemann_integrable_const C a b ab)).
       rewrite RiemannInt_const. unfold C.
       assert (ba : 0 < b - a) by linarith. cfield_paths. repeat split; positivity. }
     assert (pg : forall u v, u ≤ v -> Riemann_integrable g u v)
@@ -136,7 +138,7 @@ Section Variations.
     assert (hv : IsVariation a b (primitive g hg a) g).
     { refine ((fun x => derivable_pt_lim_primitive g hg a x, fun t _ _ => hg t), (primitive_a g hg a, _)).
       rewrite (primitive_le g hg a b ab (pg a b ab)).
-      rewrite (RiemannInt_ext_on g (fun t => xi t - C) a b _ (cint a b hab _ hm) gab). exact I0. }
+      rewrite (RiemannInt_ext_on g (fun t => xi t - C) a b _ (cint _ hm) gab). exact I0. }
     assert (hxg : continuous_on (fun t => xi t * g t) a b)
       by (intros t t1 t2; exact (continuity_pt_mult _ _ t (hxi t t1 t2) (hg t))).
     assert (hcm : continuous_on (fun t => C * (xi t - C)) a b)
@@ -146,13 +148,13 @@ Section Variations.
     assert (hsq : continuous_on (fun t => (xi t - C) * (xi t - C)) a b)
       by (intros t t1 t2; exact (continuity_pt_mult _ _ t (hm t t1 t2) (hm t t1 t2))).
     (* [∫ (ξ - C)² = ∫ ξ η' - C ∫ (ξ - C) = 0] *)
-    assert (I1 : RiemannInt (fun t => (xi t - C) * (xi t - C)) a b (cint a b hab _ hsq) = 0).
+    assert (I1 : RiemannInt (fun t => (xi t - C) * (xi t - C)) a b (cint _ hsq) = 0).
     { assert (E : forall t, a ≤ t -> t ≤ b
                   -> (xi t - C) * (xi t - C) = xi t * g t - C * (xi t - C)).
       { intros t t1 t2. rewrite (gab t t1 t2). cring_paths. }
-      rewrite (RiemannInt_ext_on _ _ a b _ (cint a b hab _ hd) E).
-      rewrite (RiemannInt_minus _ _ a b (cint a b hab _ hxg) (cint a b hab _ hcm)).
-      rewrite (RiemannInt_scal C _ a b (cint a b hab _ hm)), I0.
+      rewrite (RiemannInt_ext_on _ _ a b _ (cint _ hd) E).
+      rewrite (RiemannInt_minus _ _ a b (cint _ hxg) (cint _ hcm)).
+      rewrite (RiemannInt_scal C _ a b (cint _ hm)), I0.
       rewrite (h0 _ _ hv). cring_paths. }
     intros x x1 x2.
     pose proof (square_zero _ (RiemannInt_nonneg_zero _ a b hab hsq (fun t _ _ => Rle_0_sqr _)
@@ -165,18 +167,18 @@ Section Variations.
   (** * 4. The fundamental lemma *)
 
   Theorem fundamental_lemma `{lem : ExcludedMiddle} `{ua : Univalence}
-      (a b : R) (hab : a < b) (xi : R -> R) (hxi : continuous_on xi a b)
+      (xi : R -> R) (hxi : continuous_on xi a b)
     (h0 : forall eta deta, IsVariation a b eta deta
           -> forall pr, RiemannInt (fun x => xi x * eta x) a b pr = 0)
     : forall x, a ≤ x -> x ≤ b -> xi x = 0.
   Proof.
-    pose proof (hab0 a b hab) as ab.
+    pose proof hab0 as ab.
     pose proof (continuity_pt_clamped xi a b ab hxi) as hxt.
     pose (F := primitive _ hxt a).
     pose proof (derivable_pt_lim_primitive _ hxt a) as hF.
     (* [∫ F η' = - ∫ ξ η = 0], so [F] is constant on [[a, b]] *)
     assert (hD : forall x, a ≤ x -> x ≤ b -> F x = F a).
-    { refine (du_bois_reymond a b hab F (fun t _ _ => derivable_continuous_pt F t _ (hF t)) _).
+    { refine (du_bois_reymond F (fun t _ _ => derivable_continuous_pt F t _ (hF t)) _).
       intros eta deta hv pr.
       assert (ce : forall t, continuity_pt eta t)
         by (intro t; exact (derivable_continuous_pt eta t _ (fst (fst hv) t))).
@@ -185,8 +187,8 @@ Section Variations.
       assert (c2 : continuous_on (fun t => xi t * eta t) a b)
         by (intros t t1 t2; exact (continuity_pt_mult _ _ t (hxi t t1 t2) (ce t))).
       rewrite (RiemannInt_by_parts F _ eta deta a b (fun x _ _ => hF x)
-                 (fun x _ _ => fst (fst hv) x) pr (cint a b hab _ c1)).
-      rewrite (RiemannInt_ext_on _ (fun t => xi t * eta t) a b _ (cint a b hab _ c2)
+                 (fun x _ _ => fst (fst hv) x) pr (cint _ c1)).
+      rewrite (RiemannInt_ext_on _ (fun t => xi t * eta t) a b _ (cint _ c2)
                  (fun t t1 t2 => ap (fun w => xi w * eta t) (clamp_id a b t t1 t2))).
       rewrite (h0 eta deta hv), (fst (snd hv)), (snd (snd hv)). cring_paths. }
     intros x x1 x2.

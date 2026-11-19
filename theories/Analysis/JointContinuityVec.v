@@ -63,8 +63,10 @@ Example cont2_slice_snd_const `{lem : ExcludedMiddle} `{ua : Univalence}
 
 Section ComposeVec.
 
+  Context `{Funext}.
+
   Lemma cont2_compose_vec `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {n : nat} (h : fvec (R := R) n -> R) (Phi : R -> R -> fvec (R := R) n)
+      {n : nat} (h : fvec (R := R) n -> R) (Phi : R -> R -> fvec (R := R) n)
     (s0 t0 : R) (hPhi : forall i, cont2_at (fun s t => Phi s t i) s0 t0)
     (hh : continuous_at_vec (fun z (_ : Fin 1) => h z) (Phi s0 t0))
     : cont2_at (fun s t => h (Phi s t)) s0 t0.
@@ -92,7 +94,7 @@ Section ComposeVec.
 
   (** Along a path [phi] continuous at [t0], coordinate by coordinate. *)
   Lemma continuity_pt_compose_vec `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {n : nat} (h : fvec (R := R) n -> R)
+      {n : nat} (h : fvec (R := R) n -> R)
     (phi : R -> fvec (R := R) n) (t0 : R) (hphi : forall i, continuity_pt (fun t => phi t i) t0)
     (hh : continuous_at_vec (fun z (_ : Fin 1) => h z) (phi t0))
     : continuity_pt (fun t => h (phi t)) t0.

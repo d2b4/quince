@@ -39,6 +39,8 @@ Local Open Scope hierarchy_scope.
 
 Section Uniform.
 
+  Context `{Funext}.
+
   #[local] Existing Instance open_R.
 
   Lemma interval_uniform `{lem : ExcludedMiddle} `{ua : Univalence}
@@ -64,7 +66,7 @@ Section Uniform.
 
   (** [G] is uniformly continuous along the curve [(x, p x, q x)] over [[a, b]]. *)
   Lemma uniform_along `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} (G : R -> R -> R -> R) (hG : forall x u z, cont3_at G x u z)
+      (G : R -> R -> R -> R) (hG : forall x u z, cont3_at G x u z)
     (p q : R -> R) (hp : forall x, continuity_pt p x) (hq : forall x, continuity_pt q x)
     (a b eps : R) (he : 0 < eps)
     : merely {d : R & prod (0 < d) (forall x, a ≤ x -> x ≤ b -> forall h k, Rabs h < d

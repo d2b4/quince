@@ -119,9 +119,11 @@ Qed.
 
 Section Swap.
 
+  Context `{fe : Funext}.
+
   (** At the front: Schwarz's theorem on a ball inside [U]. *)
   Lemma partials_swap_front_on `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{fe : Funext} {n : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
+      {n : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
     (K : nat) (f : fvec (R := R) n -> R) (P : list (Fin n) -> fvec (R := R) n -> R)
     (hP : IsIteratedPartialsOn U K f P) (hc : PartialsContinuousOn U K P)
     (i j : Fin n) (w : list (Fin n)) (hl : (length (i :: j :: w) <= K)%nat)
@@ -139,7 +141,7 @@ Section Swap.
 
   (** Lebl's Exercise 8.6.3, for adjacent transpositions. *)
   Theorem partials_swap_on `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{fe : Funext} {n : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
+      {n : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
     (K : nat) (f : fvec (R := R) n -> R) (P : list (Fin n) -> fvec (R := R) n -> R)
     (hP : IsIteratedPartialsOn U K f P) (hc : PartialsContinuousOn U K P)
     : forall u i j w, (length (u ++ i :: j :: w) <= K)%nat
@@ -163,10 +165,12 @@ End Swap.
 
 Section Symmetric.
 
+  Context `{fe : Funext}.
+
   (** The array of partials of order [p + 2 + k ≤ K] at a point of [U]
       is fixed by the transposition of its indices [p] and [p + 1]. *)
   Theorem partials_array_at_symmetric_on `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{fe : Funext} {n : nat} (U : fvec (R := R) n -> HProp)
+      {n : nat} (U : fvec (R := R) n -> HProp)
     (oU : IsOpenVec U) (K : nat) (f : fvec (R := R) n -> R)
     (P : list (Fin n) -> fvec (R := R) n -> R) (hP : IsIteratedPartialsOn U K f P)
     (hc : PartialsContinuousOn U K P) (p k : nat) (hl : (p + S (S k) <= K)%nat)
@@ -187,7 +191,7 @@ Section Symmetric.
 
   (** At the front; at [k = 0], Lebl's Proposition 8.6.2 in array form. *)
   Corollary partials_array_symmetric_on `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{fe : Funext} {n : nat} (U : fvec (R := R) n -> HProp)
+      {n : nat} (U : fvec (R := R) n -> HProp)
     (oU : IsOpenVec U) (K : nat) (f : fvec (R := R) n -> R)
     (P : list (Fin n) -> fvec (R := R) n -> R) (hP : IsIteratedPartialsOn U K f P)
     (hc : PartialsContinuousOn U K P) (k : nat) (hl : (S (S k) <= K)%nat)
@@ -205,8 +209,10 @@ End Symmetric.
     ones on [U]. *)
 Section Full.
 
+  Context `{fe : Funext}.
+
   Theorem partials_swap `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{fe : Funext} {n : nat} (K : nat) (f : fvec (R := R) n -> R)
+      {n : nat} (K : nat) (f : fvec (R := R) n -> R)
     (P : list (Fin n) -> fvec (R := R) n -> R) (hP : IsIteratedPartials K f P)
     (hc : PartialsContinuous K P)
     : forall u i j w, (length (u ++ i :: j :: w) <= K)%nat
@@ -220,7 +226,7 @@ Section Full.
   (** The array of partials of order [p + 2 + k ≤ K] is fixed by the
       transposition of its indices [p] and [p + 1]. *)
   Theorem partials_array_at_symmetric `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{fe : Funext} {n : nat} (K : nat) (f : fvec (R := R) n -> R)
+      {n : nat} (K : nat) (f : fvec (R := R) n -> R)
     (P : list (Fin n) -> fvec (R := R) n -> R) (hP : IsIteratedPartials K f P)
     (hc : PartialsContinuous K P) (p k : nat) (hl : (p + S (S k) <= K)%nat) (y : fvec n)
     : array_transpose_at n n (shape_repeat k n) (shape_repeat p n) (partials_array_at P p k y)
@@ -234,7 +240,7 @@ Section Full.
   (** At the front: the array of partials of order [k + 2 ≤ K] is fixed
       by transposing its first two indices. *)
   Corollary partials_array_symmetric `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{fe : Funext} {n : nat} (K : nat) (f : fvec (R := R) n -> R)
+      {n : nat} (K : nat) (f : fvec (R := R) n -> R)
     (P : list (Fin n) -> fvec (R := R) n -> R) (hP : IsIteratedPartials K f P)
     (hc : PartialsContinuous K P) (k : nat) (hl : (S (S k) <= K)%nat) (y : fvec n)
     : array_transpose_at n n (shape_repeat k n) nil (partials_array P (S (S k)) y)

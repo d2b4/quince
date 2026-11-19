@@ -36,10 +36,10 @@ Local Open Scope hierarchy_scope.
 (** * 1. The averaging recursion *)
 
 Section Averaging.
+  Context (alpha f : nat -> R) (C : R) (hf : forall n, f (S n) = (1 - alpha n) * f n + alpha n * C).
 
   (** [fₙ - C = (f₀ - C) ∏ₖ₍ₙ (1 - αₖ)]. *)
   Lemma averaging_closed `{ua : Univalence}
-      (alpha f : nat -> R) (C : R) (hf : forall n, f (S n) = (1 - alpha n) * f n + alpha n * C)
       (n : nat) : f n - C = (f 0%nat - C) * prod_range (fun k => 1 - alpha k) n.
   Proof.
     induction n as [| n IH].
@@ -50,13 +50,12 @@ Section Averaging.
   Qed.
 
   Theorem averaging_cv `{lem : ExcludedMiddle} `{ua : Univalence}
-      (alpha f : nat -> R) (C : R) (hf : forall n, f (S n) = (1 - alpha n) * f n + alpha n * C)
       (h0 : forall n, 0 ≤ alpha n) (h1 : forall n, alpha n ≤ 1)
     (d : cv_infty (sum_range alpha)) : Un_cv f C.
   Proof.
     pose proof (CV_scal (f 0%nat - C) _ _ (prod_one_minus_lim_0 alpha h0 h1 d)) as q.
     intros eps he. refine (Trunc_functor (-1) _ (q eps he)). intros [N hN]. exists N. intros k hk.
-    pose proof (hN k hk) as dk. unfold Rdist in *. rewrite (averaging_closed alpha f C hf k).
+    pose proof (hN k hk) as dk. unfold Rdist in *. rewrite (averaging_closed k).
     assert (e : forall a, a - (f 0%nat - C) * 0 = a) by (intros a; cring_paths).
     rewrite e in dk. exact dk.
   Qed.
@@ -84,16 +83,17 @@ Proof.
 Qed.
 
 Section Margin.
+  Context (g : R) (hg0 : 0 < g) (hg1 : g < 1).
 
   Lemma contraction_margin_pos `{lem : ExcludedMiddle} `{ua : Univalence}
-      (g : R) (hg0 : 0 < g) (hg1 : g < 1) : 0 < contraction_margin g.
+      : 0 < contraction_margin g.
   Proof.
     exact (Rdiv_pos _ _ (ltac:(linarith) : 0 < 1 - g) (Rmult_lt_0_compat _ _ Rlt_0_2 hg0)).
   Qed.
 
   (** [γ ≤ 1/(1 + ε)]. *)
   Lemma contraction_margin_le `{lem : ExcludedMiddle} `{ua : Univalence}
-      (g : R) (hg0 : 0 < g) (hg1 : g < 1) : g ≤ / (1 + contraction_margin g).
+      : g ≤ / (1 + contraction_margin g).
   Proof.
     assert (p1 : 0 < 1 + g) by linarith.
     assert (e : / (1 + contraction_margin g) = g + g * (1 - g) / (1 + g)).

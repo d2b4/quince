@@ -77,18 +77,18 @@ Qed.
 
 Section FiniteMax.
 
+  Context {X : Type} `{Finite X}.
+
   Definition fmax_term `{lem : ExcludedMiddle} `{ua : Univalence}
-      {X : Type} (f : X -> R) (x : X) : NonNegR := (Rmax 0 (f x); Rmax_l 0 (f x)).
+      (f : X -> R) (x : X) : NonNegR := (Rmax 0 (f x); Rmax_l 0 (f x)).
 
   Definition fmax `{lem : ExcludedMiddle} `{ua : Univalence}
-      {X : Type} `{H : Finite X} (f : X -> R) : R := (fsum (fmax_term f)).1.
+      (f : X -> R) : R := (fsum (fmax_term f)).1.
 
-  Lemma fmax_nonneg `{lem : ExcludedMiddle} `{ua : Univalence}
-      {X : Type} `{H : Finite X} (f : X -> R) : 0 ≤ fmax f.
+  Lemma fmax_nonneg `{lem : ExcludedMiddle} `{ua : Univalence} (f : X -> R) : 0 ≤ fmax f.
   Proof. exact (fsum (fmax_term f)).2. Qed.
 
-  Lemma fmax_ge `{lem : ExcludedMiddle} `{ua : Univalence}
-      {X : Type} `{H : Finite X} (f : X -> R) (x : X) : f x ≤ fmax f.
+  Lemma fmax_ge `{lem : ExcludedMiddle} `{ua : Univalence} (f : X -> R) (x : X) : f x ≤ fmax f.
   Proof.
     pose proof (merely_equiv_fin X) as e. strip_truncations.
     unfold fmax. rewrite (fsum_enum _ e). unfold sum_along.
@@ -98,7 +98,6 @@ Section FiniteMax.
   Qed.
 
   Lemma fmax_le `{lem : ExcludedMiddle} `{ua : Univalence}
-      {X : Type} `{H : Finite X}
       (f : X -> R) (c : R) (hc : 0 ≤ c) (h : forall x, f x ≤ c) : fmax f ≤ c.
   Proof.
     pose proof (merely_equiv_fin X) as e. strip_truncations.
@@ -107,7 +106,7 @@ Section FiniteMax.
   Qed.
 
   Lemma fmax_ext `{lem : ExcludedMiddle} `{ua : Univalence}
-      {X : Type} `{H : Finite X} (f g : X -> R) (h : forall x, f x = g x) : fmax f = fmax g.
+      (f g : X -> R) (h : forall x, f x = g x) : fmax f = fmax g.
   Proof.
     apply Rle_antisym; apply fmax_le; try exact (fmax_nonneg _); intros x.
     - exact (transport (fun t => t ≤ _) (h x)^ (fmax_ge g x)).
@@ -115,20 +114,18 @@ Section FiniteMax.
   Qed.
 
   Lemma fmax_mono `{lem : ExcludedMiddle} `{ua : Univalence}
-      {X : Type} `{H : Finite X} (f g : X -> R) (h : forall x, f x ≤ g x) : fmax f ≤ fmax g.
+      (f g : X -> R) (h : forall x, f x ≤ g x) : fmax f ≤ fmax g.
   Proof.
     exact (fmax_le f _ (fmax_nonneg g) (fun x => Rle_trans _ _ _ (h x) (fmax_ge g x))).
   Qed.
 
-  Lemma fmax_zero `{lem : ExcludedMiddle} `{ua : Univalence}
-      {X : Type} `{H : Finite X} : fmax (fun _ => 0) = 0.
+  Lemma fmax_zero `{lem : ExcludedMiddle} `{ua : Univalence} : fmax (fun _ => 0) = 0.
   Proof.
     exact (Rle_antisym _ _ (fmax_le _ 0 (Rle_refl 0) (fun _ => Rle_refl 0)) (fmax_nonneg _)).
   Qed.
 
   (** A non-negative family whose maximum is zero vanishes. *)
   Lemma fmax_eq_0 `{lem : ExcludedMiddle} `{ua : Univalence}
-      {X : Type} `{H : Finite X}
       (f : X -> R) (hf : forall x, 0 ≤ f x) (h : fmax f = 0) (x : X) : f x = 0.
   Proof.
     exact (Rle_antisym _ _ (transport (fun t => f x ≤ t) h (fmax_ge f x)) (hf x)).

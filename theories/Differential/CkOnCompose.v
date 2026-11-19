@@ -42,9 +42,11 @@ Local Open Scope hierarchy_scope.
 
 Section Leibniz.
 
+  Context `{Funext}.
+
   (** The Leibniz rule for one partial. *)
   Lemma rpartial_mult `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {n : nat} (f g : fvec (R := R) n -> R) (y : fvec n) (j : Fin n)
+      {n : nat} (f g : fvec (R := R) n -> R) (y : fvec n) (j : Fin n)
     (l m : R) (hf : rpartial f y j l) (hg : rpartial g y j m)
     : rpartial (fun z => f z * g z) y j (l * g y + f y * m).
   Proof.
@@ -60,10 +62,12 @@ End Leibniz.
 
 Section CkOnLEM.
 
+  Context `{Funext}.
+
   (** A [C^{K+1}] map is continuous at each point of [U], as a map into
       [R¹]: its first partials are continuous there. *)
   Lemma isckon_continuous `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {n : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
+      {n : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
     (K : nat) (f : fvec (R := R) n -> R) (hf : IsCkOn U (S K) f)
     : forall y, U y -> continuous_at_vec (fun z (_ : Fin 1) => f z) y.
   Proof.
@@ -74,7 +78,7 @@ Section CkOnLEM.
   Qed.
 
   Lemma isckmapon_continuous `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {n m : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
+      {n m : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
     (K : nat) (f : fvec (R := R) n -> fvec (R := R) m) (hf : IsCkMapOn U (S K) f)
     : forall y, U y -> continuous_at_vec f y.
   Proof.
@@ -89,7 +93,7 @@ Section CkOnLEM.
   (** Products: [∂ⱼ(f g) = (∂ⱼ f) g + f (∂ⱼ g)], whose two terms are
       [Cᴷ] by the induction hypothesis. *)
   Theorem isckon_mult `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {n : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U) (K : nat)
+      {n : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U) (K : nat)
     (f g : fvec (R := R) n -> R) (hf : IsCkOn U K f) (hg : IsCkOn U K g)
     : IsCkOn U K (fun y => f y * g y).
   Proof.
@@ -119,7 +123,7 @@ Section CkOnLEM.
       partials are [Σₗ (∂ₗ g ∘ f) ∂ⱼ fₗ]; [∂ₗ g ∘ f] is [Cᴷ] by the
       induction hypothesis, [∂ⱼ fₗ] since [fₗ] is [C^{K+1}]. *)
   Theorem isckon_compose `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {n m : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
+      {n m : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
     (V : fvec (R := R) m -> HProp) (oV : IsOpenVec V) (K : nat)
     (f : fvec (R := R) n -> fvec (R := R) m) (g : fvec (R := R) m -> R)
     (hfU : MapsInto U V f) (hf : IsCkMapOn U K f) (hg : IsCkOn V K g)
@@ -151,7 +155,7 @@ Section CkOnLEM.
   Qed.
 
   Theorem isckmapon_compose `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {n m k : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
+      {n m k : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
     (V : fvec (R := R) m -> HProp) (oV : IsOpenVec V) (K : nat)
     (f : fvec (R := R) n -> fvec (R := R) m) (g : fvec (R := R) m -> fvec (R := R) k)
     (hfU : MapsInto U V f) (hf : IsCkMapOn U K f) (hg : IsCkMapOn V K g)

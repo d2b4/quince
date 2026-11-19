@@ -91,8 +91,9 @@ Qed.
 
 Section Exponential.
 
-  Lemma expo_entropy_integrand `{lem : ExcludedMiddle} `{ua : Univalence}
-      (lam : R) (hl : 0 < lam) (x : R)
+  Context (lam : R) (hl : 0 < lam).
+
+  Lemma expo_entropy_integrand `{lem : ExcludedMiddle} `{ua : Univalence} (x : R)
     : lam * (x * expo lam x) + - ln lam * expo lam x = - xlogx (expo lam x).
   Proof.
     destruct (Rle_lt_dec 0 x) as [x0 | x0].
@@ -104,9 +105,9 @@ Section Exponential.
   Qed.
 
   Theorem exponential_entropy `{lem : ExcludedMiddle} `{ua : Univalence}
-      (lam : R) (hl : 0 < lam) : is_diff_entropy (exponential lam hl) (1 - ln lam).
+      : is_diff_entropy (exponential lam hl) (1 - ln lam).
   Proof.
-    refine (transport (is_diff_entropy (exponential lam hl)) _ (improper_ext _ _ _ (expo_entropy_integrand lam hl)
+    refine (transport (is_diff_entropy (exponential lam hl)) _ (improper_ext _ _ _ expo_entropy_integrand
               (improper_plus _ _ _ _ (improper_scal lam _ _ (exponential_mean lam hl))
                  (improper_scal (- ln lam) _ _ (expo_total lam hl))))).
     cfield_paths. exact (Rlt_neq _ hl).

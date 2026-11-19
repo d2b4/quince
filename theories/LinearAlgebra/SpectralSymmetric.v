@@ -44,10 +44,12 @@ Local Open Scope hierarchy_scope.
 
 Section Spectral.
 
+  Context `{Funext} (sqrt : R -> R) (sqrt_square : forall x, 0 ≤ x -> sqrt x * sqrt x = x).
+
   #[local] Existing Instance R_decpaths.
 
   Lemma orthogonal_block_corner `{ua : Univalence}
-      `{H : Funext} {n : nat} (Q : matrix (R := R) n n) (hQ : matrix_orthogonal Q)
+      {n : nat} (Q : matrix (R := R) n n) (hQ : matrix_orthogonal Q)
     : matrix_orthogonal (block_corner Q 1).
   Proof.
     unfold matrix_orthogonal in *.
@@ -66,7 +68,7 @@ Section Spectral.
   (** An orthogonal [Q] with [Qᵀ A Q = diag d] has eigenvectors of [A]
       for its columns. *)
   Lemma orthogonal_diag_eigen `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {n : nat} (A Q : matrix (R := R) n n) (d : fvec n)
+      {n : nat} (A Q : matrix (R := R) n n) (d : fvec n)
     (hQ : matrix_orthogonal Q)
     (e : matrix_mult (matrix_transpose Q) (matrix_mult A Q) = matrix_diag d) (j : Fin n)
     : is_eigenvector A (d j) (matrix_col Q j).
@@ -86,7 +88,6 @@ Section Spectral.
   Qed.
 
   Theorem spectral_symmetric `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} (sqrt : R -> R) (sqrt_square : forall x, 0 ≤ x -> sqrt x * sqrt x = x)
       {n : nat} (A : matrix (R := R) n n) (hA : matrix_symmetric A)
     : {Q : matrix n n & {d : fvec n &
         (matrix_orthogonal Q
@@ -167,13 +168,12 @@ Section Spectral.
 
   (** The columns of [Q] are an orthonormal basis of eigenvectors. *)
   Corollary spectral_eigenbasis `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} (sqrt : R -> R) (sqrt_square : forall x, 0 ≤ x -> sqrt x * sqrt x = x)
       {n : nat} (A : matrix (R := R) n n) (hA : matrix_symmetric A)
     : {Q : matrix n n & {d : fvec n &
         ((forall i j, dot (matrix_col Q i) (matrix_col Q j) = kronecker n i j)
          * (forall j, is_eigenvector A (d j) (matrix_col Q j)))%type}}.
   Proof.
-    destruct (spectral_symmetric sqrt sqrt_square A hA) as [Q [d [[hQ hd] _]]].
+    destruct (spectral_symmetric A hA) as [Q [d [[hQ hd] _]]].
     exact (Q; (d; (orthogonal_col_dot Q hQ, orthogonal_diag_eigen A Q d hQ hd))).
   Qed.
 

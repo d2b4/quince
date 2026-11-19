@@ -62,6 +62,8 @@ Example isplvec_at `{lem : ExcludedMiddle} `{ua : Univalence}
 
 Section GradientDescentLinear.
 
+  Context `{Funext}.
+
   Lemma dot_swap_sub `{ua : Univalence} {n : nat} (u x xs : fvec (R := R) n)
     : dot u (xs - x) = - dot u (x - xs).
   Proof. rewrite !dot_plus_r, !dot_neg_r. cring_paths. Qed.
@@ -75,7 +77,7 @@ Section GradientDescentLinear.
   (** Strong convexity gives the PL inequality at [f xs] for every
       [xs]: [f x - f xs ≤ ⟨g x, x - xs⟩ - μ/2 |x - xs|² ≤ |g x|² / 2μ]. *)
   Theorem pl_of_strongly_convex `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {n : nat} (mu : R) (hmu : 0 < mu) (f : fvec (R := R) n -> R)
+      {n : nat} (mu : R) (hmu : 0 < mu) (f : fvec (R := R) n -> R)
     (g : fvec n -> fvec n) (hs : IsStronglyConvexVec mu f g) (xs : fvec n)
     : IsPLVec mu f g (f xs).
   Proof.

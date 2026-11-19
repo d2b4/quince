@@ -76,14 +76,14 @@ Qed.
 
 Section Tube.
 
+  Context {X Y : Type} `{Open X, Open Y}.
+
   (** The members of a list [l] of indices hold the tube [W × L]. *)
-  Definition tube_top_covered {X Y : Type} {I : Type} (U : I -> X * Y -> HProp) (L : Y -> HProp)
+  Definition tube_top_covered {I : Type} (U : I -> X * Y -> HProp) (L : Y -> HProp)
     (W : X -> HProp) (l : list I) : Type
     := forall x' y, W x' -> L y -> merely {i : I & (InList i l * U i (x', y))%type}.
 
-  Lemma tube_top
-      {X Y : Type} `{H : Open X} `{H0 : Open Y}
-      `{!IsTopology X} {I : Type} (U : I -> X * Y -> HProp)
+  Lemma tube_top `{!IsTopology X} {I : Type} (U : I -> X * Y -> HProp)
     (oU : forall i, @is_open (X * Y) open_prod (U i))
     (L : Y -> HProp) (cL : IsCompact L) (x : X)
     (c : forall y, L y -> merely {i : I & U i (x, y)})
@@ -106,8 +106,7 @@ Section Tube.
 
   (** * 3. Products of compact subsets *)
 
-  Theorem compact_prod_top
-      {X Y : Type} `{H : Open X} `{H0 : Open Y} `{!IsTopology X} (K : X -> HProp) (L : Y -> HProp)
+  Theorem compact_prod_top `{!IsTopology X} (K : X -> HProp) (L : Y -> HProp)
     (cK : IsCompact K) (cL : IsCompact L)
     : @IsCompact (X * Y) open_prod (prod_subset K L).
   Proof.

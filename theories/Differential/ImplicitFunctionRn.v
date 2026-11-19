@@ -52,11 +52,13 @@ Local Open Scope hierarchy_scope.
 
 Section Rn.
 
+  Context `{Funext}.
+
   #[local] Existing Instance isinnerproduct_dot.
 
   (** * 1. The implicit function theorem on Rⁿ × Rᵐ *)
 
-  Theorem implicit_function_rn `{lem : ExcludedMiddle} `{ua : Univalence} `{H : Funext} {n m : nat}
+  Theorem implicit_function_rn `{lem : ExcludedMiddle} `{ua : Univalence} {n m : nat}
     (f : fvec (R := R) n * fvec (R := R) m -> fvec (R := R) m)
     (L : fvec n * fvec m -> fvec n * fvec m -> fvec m) (C : fvec m -> fvec m)
     `{!IsModuleHom (R := R) C} (a : fvec n) (b : fvec m)
