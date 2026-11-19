@@ -33,14 +33,13 @@ Local Open Scope hierarchy_scope.
 
 Section InversionAE.
 
-  Context `{Univalence} `{ExcludedMiddle}.
-
   Local Notation en n := (/ INR (S n)).
 
   (** * 1. Each part *)
 
   (** A real [h] whose smoothing tends to [v x] at every [x] agrees with [v] almost everywhere. *)
-  Lemma ae_eq_of_smooth_cv `{HasTrChoice 0 nat} (h v : R -> R) `{!IsIntegrable lebesgue h}
+  Lemma ae_eq_of_smooth_cv `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{HasTrChoice 0 nat} (h v : R -> R) `{!IsIntegrable lebesgue h}
     (hv : forall x, Un_cv (fun n => integral lebesgue (fun s => h s * gauss_kernel (en n) (x - s)))
                       (v x))
     : ae_eq lebesgue h v.
@@ -60,18 +59,30 @@ Section InversionAE.
 
   (** * 2. Inversion and injectivity *)
 
-  Local Lemma fourier_inversion_aux `{ch1 : HasTrChoice 0 nat} `{ch2 : HasTrChoice 0 nat}
+  Local Lemma fourier_inversion_aux `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{ch1 : HasTrChoice 0 nat} `{ch2 : HasTrChoice 0 nat}
     (f : R -> C) `{!IsCIntegrable lebesgue f} `{!IsCIntegrable lebesgue (fourier_transform f)}
     : ae_eq lebesgue f
         (fun x => Cintegral lebesgue (fun t => fourier_transform f t * Cconj (fourier_char t x))).
   Proof.
-    pose proof (ae_eq_of_smooth_cv (fun y => Re (f y)) _ (smooth_cv_inverse_re f)) as ar.
-    pose proof (ae_eq_of_smooth_cv (fun y => Im (f y)) _ (smooth_cv_inverse_im f)) as ai.
+    assert (c1 : IsCIntegrable lebesgue f).
+    { split; exact (integrable_relevel _ _ (ch1 := ch1) (ch2 := choice_lift (ch := ch1))). }
+    assert (c2 : IsCIntegrable lebesgue (fourier_transform f)).
+    { split; exact (integrable_relevel _ _ (ch1 := ch1) (ch2 := choice_lift (ch := ch1))). }
+    pose proof (ae_eq_of_smooth_cv (fun y => Re (f y)) _
+                  (IsIntegrable0 := integrable_relevel _ _ (ch1 := ch1)
+                     (ch2 := choice_lift (ch := ch1)))
+                  (smooth_cv_inverse_re f (IsCIntegrable0 := c1) (IsCIntegrable1 := c2))) as ar.
+    pose proof (ae_eq_of_smooth_cv (fun y => Im (f y)) _
+                  (IsIntegrable0 := integrable_relevel _ _ (ch1 := ch1)
+                     (ch2 := choice_lift (ch := ch1)))
+                  (smooth_cv_inverse_im f (IsCIntegrable0 := c1) (IsCIntegrable1 := c2))) as ai.
     refine (ae_mono lebesgue _ _ (fun x e => _) (ae_and lebesgue _ _ ar ai)).
     exact (path_C _ _ (fst e) (snd e)).
   Qed.
 
-  Theorem fourier_inversion `{HasTrChoice 0 nat} (f : R -> C) `{!IsCIntegrable lebesgue f}
+  Theorem fourier_inversion `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{HasTrChoice 0 nat} (f : R -> C) `{!IsCIntegrable lebesgue f}
     `{!IsCIntegrable lebesgue (fourier_transform f)}
     : ae_eq lebesgue f
         (fun x => Cintegral lebesgue (fun t => fourier_transform f t * Cconj (fourier_char t x))).
@@ -80,7 +91,8 @@ Section InversionAE.
              (ch2 := choice_relevel (ch := HasTrChoice0))).
   Qed.
 
-  Corollary fourier_injective `{HasTrChoice 0 nat} (f : R -> C) `{!IsCIntegrable lebesgue f}
+  Corollary fourier_injective `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{HasTrChoice 0 nat} (f : R -> C) `{!IsCIntegrable lebesgue f}
     (h0 : forall t, fourier_transform f t = 0)
     : ae_eq lebesgue f (fun _ => 0).
   Proof.

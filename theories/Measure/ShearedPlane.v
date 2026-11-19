@@ -6,10 +6,11 @@
     These are measure-theoretic steps of the smoothing argument in [Fourier/GaussL1], which
     takes [g] to be the Gaussian; nothing here names a kernel.
 
-    Several lemmas take their own [HasTrChoice] binder, and [integrable_lift], [choice_relevel]
-    and [integral_relevel] repeat a fact at another universe level: the steps through Fubini and
-    through translation want [h], choice and the inner integral at levels that one binder cannot
-    give (pitfalls.md, Universes).
+    Several lemmas take their own [HasTrChoice] binder, and [integrable_lift],
+    [integrable_relevel], [choice_relevel], [choice_lift] and [integral_relevel] repeat a fact
+    at another universe level: the steps through Fubini and through translation want [h],
+    choice and the inner integral at levels that one binder cannot give (pitfalls.md,
+    Universes).
 
     Original, following Axler, *Measure, Integration & Real Analysis* (Springer GTM 282, 2020;
     author's PDF dated 12 June 2026), 11.74.
@@ -34,6 +35,15 @@ From Quince.Measure Require Import MeasurableMap Borel ExtendedReal ExtendedArit
   LinearChange ComplexFubini.
 
 Local Open Scope hierarchy_scope.
+
+(** The same choice, at a lower level of its family and any level of its output (pitfalls.md,
+    Universes). Moved here from [Fourier/GaussL2]. *)
+Lemma choice_lift@{a b c d e f | b <= e, a <= c, e <= c, b <= f, d <= f}
+  `{ch : HasTrChoice@{a e c} 0 nat} : HasTrChoice@{d b f} 0 nat.
+Proof.
+  intros B hB c.
+  exact (Trunc_rec (fun t => tr t) (ch B hB (fun x => Trunc_rec (fun y => tr y) (c x)))).
+Qed.
 
 (** The hypotheses the statements take once [R] is the cuts of
     Reals/Dedekind; a statement that does not use them does not take them. *)
@@ -187,6 +197,18 @@ Section ShearedPlane.
   Lemma choice_relevel `{ch : HasTrChoice 0 nat} : HasTrChoice 0 nat.
   Proof.
     intros B hB c. exact (ch B hB c).
+  Qed.
+
+  (** [integrable_lift] followed by a translation by [0]: the dilation reads the input at the
+      levels of [ch1], the translation gives the output at those of [ch2], so the input's and
+      the output's levels of [lebesgue] are independent (pitfalls.md, Universes). *)
+  Lemma integrable_relevel `{ch1 : HasTrChoice 0 nat} `{ch2 : HasTrChoice 0 nat}
+    (h : R -> R) (I : IsIntegrable lebesgue h) : IsIntegrable lebesgue h.
+  Proof.
+    pose proof (integrable_lift h I (HasTrChoice0 := ch1)) as l.
+    pose proof (integrable_translate 0 h (IsIntegrable0 := l) (HasTrChoice0 := ch2)) as t.
+    refine (integrable_ext lebesgue _ _ _ (IsIntegrable0 := t)).
+    intros x. apply ap. cring_paths.
   Qed.
 
   (** One integral at two universe levels of [lebesgue] (pitfalls.md, Universes). *)

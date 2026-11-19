@@ -658,46 +658,28 @@ maintain status columns. Pitfalls met while proving are in
   reordering those imports.
 - 2026-11-18: `Fourier/GaussL2` line 204 fails on the cuts (foundation
   gap "The Dedekind cuts as the reals", step (13)), as
-  `Measure/ShearedPlaneLimit` does: `pairing_cv` gives `pairing_aux` an
+  `Measure/ShearedPlaneLimit` did: `pairing_cv` gives `pairing_aux` an
   `IsLp` from the local notation `ll` (`islp_lift`), whose statement
   fixes `IsLp`'s last two levels at `R.u0`, where `pairing_aux`'s
   statement fixes them at `R_cut_structure.u774` and `R_cut_lt.u0`
   (and `lebesgue`'s positions 1 and 6-9 likewise). `Plancherel`,
-  `PlancherelDamped`, `PlancherelL2` and `PlancherelLimit` rest on it;
-  `GaussL1` and `InversionAE` rest on `ShearedPlaneLimit`. These seven
-  keep their sections' anonymous `` `{Univalence} `{ExcludedMiddle} ``
-  until they compile on the cuts. Step (14) found why the levels cannot
-  meet: on the cuts `Set < R.u0 < R_cut_structure.u774 = R_cut_lt.u0 <
+  `PlancherelDamped`, `PlancherelL2` and `PlancherelLimit` rest on it.
+  These five keep their sections' anonymous
+  `` `{Univalence} `{ExcludedMiddle} `` until they compile on the cuts.
+  Step (14) found why the levels cannot meet: on the cuts `Set < R.u0 < R_cut_structure.u774 = R_cut_lt.u0 <
   Rle.u0` (`Print Universes Subgraph` in a scratch file over the trial),
   so an `IsLp` whose statement was minimized to `R.u0` never equals one
   minimized to `u774`. `IsLp` made `#[universes(cumulative)]`
   (`Measure/LpIntegrable`) gave the same error: those positions are
-  invariant. Next to try: a statement of `islp_lift` (or of
-  `islp_two_of_square`) with those two levels bound explicitly and above
-  `u774`, or the source of `R.u0` in `L2Inner`'s statements.
-- 2026-11-18: `Measure/ShearedPlaneLimit` line 213 fails on the cuts
-  (foundation gap "The Dedekind cuts as the reals", step (12)); the
-  other files held back by universe pins compile since `bound` and
-  `completeness` became polymorphic. `section_cv` and `translate_mod_cv`
-  are polymorphic, but their statements fix positions 2, 7-9 of
-  `lebesgue` at `R_cut_structure.u774` and position 10 at `R_cut_lt.u0`,
-  while the theorem's `IsIntegrable0` has free levels there that
-  `integrable_lift` (`Measure/ShearedPlane`, which ties position 2 of its
-  input and output) cannot bring down. Tried at the step: the
-  hypothesis itself, `integrable_lift` with and without
-  `choice_relevel`, and the proof of `section_cv` inlined (its
-  `translate_mod_cv` call fails the same way). With `ce` proved first in
-  `plane_iterated_cv`, `section_cv` takes the theorem's own
-  `IsIntegrable0`, but then `mm`'s `integrable_plane_diff` (with or
-  without `choice_relevel`, whose statement fixes `Tr@{R_cut_structure.u774}`)
-  wants that hypothesis at a higher level: each local lemma's statement
-  fixes its own levels. `choice_relevel` cannot help: it changes only
-  the first level of `HasOChoice`, and the one that must rise is
-  `Tr`'s, which the theorem's own `HasTrChoice` binder has at
-  `R_cut_structure.u774` (its statement minimized), and choice does not
-  pass to a higher level. Next to try: give `plane_iterated_cv`'s
-  choice binder and `IsIntegrable` binders explicit universes
-  (`@{... | +}`, which minimization leaves free), and see what its
-  callers in `Fourier/` then need; under the axioms
-  `IsIntegrable` had about 100 universe parameters, on the cuts 27, so
-  the levels the file was tuned to are gone. `Fourier/` rests on it.
+  invariant. Step (15) tried, as `ShearedPlaneLimit`'s fix
+  (`integrable_relevel`, `Measure/ShearedPlane`) suggested, an `IsLp`
+  rebuilt from `lp_measurable` and `integrable_relevel` of
+  `lp_integrable`: as a lemma, its statement fixed its output's
+  `IsIntegrable` position 5 below position 21, which the rebuilt record
+  needs above it (`Cannot enforce 5570 = 5586 because 5570 < 5588 <
+  5586`); inline, as the notation `ll`, the same with
+  `integrable_relevel`'s output, whose statement ties positions 5, 21
+  and 22. Next to try: an `integrable_relevel` whose output's
+  `IsIntegrable` levels are named (`@{... | +}`), so that minimization
+  does not tie them, or a statement of `islp_lift` with those two levels
+  bound explicitly and above `u774`.

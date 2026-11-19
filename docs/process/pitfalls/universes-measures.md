@@ -45,7 +45,7 @@ is written and when to add one.
   still clash on one `integral`, prove a `Local` lemma with two binders and instantiate both with
   `choice_relevel`, as `Fourier/InversionAE`'s `fourier_inversion_aux`. A level with only lower
   bounds is fixed at them when a definition closes, so a `ch` passed on directly can be too low
-  later, and `choice_relevel` can be too tight: pass `choice_lift (ch := ch)` (`Fourier/GaussL2`);
+  later, and `choice_relevel` can be too tight: pass `choice_lift (ch := ch)` (`Measure/ShearedPlane`);
   in a statement, `let _ : HasTrChoice 0 nat := choice_lift (ch := ch) in` makes instance search
   take the lifted one. `pose proof` shows the instance a `refine` hides (2026-11-06).
 - A dilation of the `[0, ∞]` integral, "Could not find an instance for IsMeasurableMap fX", "Cannot
@@ -199,3 +199,14 @@ is written and when to add one.
   to unify; `emeasure_bot` or `emeasure_sigma_additive` on `measurable_generated F` ran the compile
   out of memory (status 137). Pass the σ-algebra explicitly, `issigmaalgebra_seq_small` or
   `@emeasure_sigma_additive _ (measurable_generated F) _ m U ...` (2026-11-13).
+- On the cuts (`Reals/Dedekind`), "The term "integrable_lift h IsIntegrable0" has type
+  "IsIntegrable@{...} lebesgue@{... R_cut_structure.u774 ...} h" while it is expected to have
+  type ...": a lemma's statement fixes `lebesgue`'s levels 2, 7 and 8 at the level of its choice's
+  truncation, and `integrable_lift` and `integrable_dilate` tie their input's to it as well, so a
+  rigid hypothesis cannot reach another lemma's. Pass `integrable_relevel h I (ch1 := ch)
+  (ch2 := choice_lift (ch := ch))` (`Measure/ShearedPlane`): the dilation reads the input at
+  `ch1`'s levels and a translation by `0` gives the output at `ch2`'s, which `choice_lift` lowers
+  to what the next lemma wants. In a monomorphic file the same lemmas clash instead on the
+  ordering of a choice level and an `IsIntegrable` level between two lemmas' fixed universes, and
+  `Constraint a = b` lines after the statements (with the proof `Admitted`) name the pair
+  (2026-11-18).

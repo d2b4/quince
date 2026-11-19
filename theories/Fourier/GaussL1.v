@@ -44,18 +44,18 @@ Local Open Scope hierarchy_scope.
 
 Section GaussL1.
 
-  Context `{Univalence} `{ExcludedMiddle}.
-
   Local Notation en n := (/ INR (S n)).
 
-  Local Instance ismeasure_prod_lebesgue `{HasTrChoice 0 nat} : IsMeasure
+  Local Instance ismeasure_prod_lebesgue `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{HasTrChoice 0 nat} : IsMeasure
     (prod_measure lebesgue lebesgue)
     := ismeasure_prod_measure_sf lebesgue lebesgue exhaustion_lebesgue.
 
   (** * 1. The limit in [L¹] *)
 
   (** [|(h ∗ K_e)(x) − h x| ≤ ∫ |h(x − e u) − h x| G(u) du]. *)
-  Lemma smooth_section_le `{HasTrChoice 0 nat} (h : R -> R) `{!IsIntegrable lebesgue h} (e x : R)
+  Lemma smooth_section_le `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{HasTrChoice 0 nat} (h : R -> R) `{!IsIntegrable lebesgue h} (e x : R)
     (he : 0 < e)
     : Rabs (integral lebesgue (fun s => h s * gauss_kernel e (x - s)) - h x)
       ≤ integral lebesgue (fun u => Rabs (h (x - e * u) * gaussian u - h x * gaussian u)).
@@ -78,7 +78,8 @@ Section GaussL1.
     exact (integral_abs_le lebesgue _).
   Qed.
 
-  Lemma integrable_smooth_real `{HasTrChoice 0 nat} (h : R -> R) `{!IsIntegrable lebesgue h} (e : R)
+  Lemma integrable_smooth_real `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{HasTrChoice 0 nat} (h : R -> R) `{!IsIntegrable lebesgue h} (e : R)
     (he : 0 < e)
     : IsIntegrable lebesgue (fun x => integral lebesgue (fun s => h s * gauss_kernel e (x - s))).
   Proof.
@@ -90,7 +91,8 @@ Section GaussL1.
              (IsIntegrable0 := il)).
   Qed.
 
-  Lemma integrable_smooth_abs `{HasTrChoice 0 nat} (h : R -> R) `{!IsIntegrable lebesgue h} (e : R)
+  Lemma integrable_smooth_abs `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{HasTrChoice 0 nat} (h : R -> R) `{!IsIntegrable lebesgue h} (e : R)
     (he : 0 < e)
     : IsIntegrable lebesgue
         (fun x => Rabs (integral lebesgue (fun s => h s * gauss_kernel e (x - s)) - h x)).
@@ -105,7 +107,8 @@ Section GaussL1.
   Qed.
 
   (** The pointwise bound, integrated in [x], is the iterated integral with [x] inside. *)
-  Local Lemma smooth_l1_le `{HasTrChoice 0 nat} (h : R -> R) `{!IsIntegrable lebesgue h} (e : R)
+  Local Lemma smooth_l1_le `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{HasTrChoice 0 nat} (h : R -> R) `{!IsIntegrable lebesgue h} (e : R)
     (he : 0 < e)
     : integral lebesgue
         (fun x => Rabs (integral lebesgue (fun s => h s * gauss_kernel e (x - s)) - h x))
@@ -121,7 +124,8 @@ Section GaussL1.
   Qed.
 
   (** The two iterated integrals of the difference agree. *)
-  Local Lemma plane_swap `{HasTrChoice 0 nat} (h : R -> R) `{!IsIntegrable lebesgue h} (e : R)
+  Local Lemma plane_swap `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{HasTrChoice 0 nat} (h : R -> R) `{!IsIntegrable lebesgue h} (e : R)
     : integral lebesgue (fun x => integral lebesgue
         (fun u => Rabs (h (x - e * u) * gaussian u - h x * gaussian u)))
       = integral lebesgue (fun u => integral lebesgue
@@ -134,7 +138,8 @@ Section GaussL1.
   Qed.
 
   (** [h ∗ K_{e_n} → h] in [L¹]. *)
-  Theorem gauss_approx_l1_real `{HasTrChoice 0 nat} (h : R -> R) `{!IsIntegrable lebesgue h}
+  Theorem gauss_approx_l1_real `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{HasTrChoice 0 nat} (h : R -> R) `{!IsIntegrable lebesgue h}
     : Un_cv (fun n => integral lebesgue
                (fun x => Rabs (integral lebesgue (fun s => h s * gauss_kernel (en n)
                  (x - s)) - h x)))
@@ -149,7 +154,8 @@ Section GaussL1.
 
   (** * 2. Complex functions *)
 
-  Local Lemma cintegrable_smooth_diff `{HasTrChoice 0 nat} (f : R -> C) `{!IsCIntegrable lebesgue f}
+  Local Lemma cintegrable_smooth_diff `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{HasTrChoice 0 nat} (f : R -> C) `{!IsCIntegrable lebesgue f}
     (e : R) (he : 0 < e)
     : IsCIntegrable lebesgue (fun x => gauss_smooth f e x - f x).
   Proof.
@@ -172,7 +178,8 @@ Section GaussL1.
   Qed.
 
   (** [f ∗ K_{e_n} → f] in [L¹]. *)
-  Theorem gauss_approx_l1 `{HasTrChoice 0 nat} (f : R -> C) `{!IsCIntegrable lebesgue f}
+  Theorem gauss_approx_l1 `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{HasTrChoice 0 nat} (f : R -> C) `{!IsCIntegrable lebesgue f}
     : Un_cv (fun n => integral lebesgue (fun x => Cmod (gauss_smooth f (en n) x - f x))) 0.
   Proof.
     pose proof (gauss_approx_l1_real (fun y => Re (f y))) as cr.

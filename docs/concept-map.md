@@ -222,7 +222,17 @@ universe pin stops as it stops `ShearedPlaneLimit`, the four
 `Plancherel` files on it, and `GaussL1` and `InversionAE` on
 `ShearedPlaneLimit` (backlog). Step (14), 2026-11-18: `Reals/Model`
 binds both per theorem, each of its four declarations using both on the
-cuts, and compiles there.
+cuts, and compiles there. Step (15), 2026-11-18:
+`Measure/ShearedPlaneLimit` compiles on the cuts, its theorem's
+`IsIntegrable` passed to `section_cv` through `integrable_relevel`
+(`Measure/ShearedPlane`: a dilation read at one choice binder's levels,
+then a translation by `0` giving the output at another's, so the
+input's and output's levels of `lebesgue` are independent), with
+`choice_lift` (moved to `Measure/ShearedPlane` from `Fourier/GaussL2`)
+lowering the choice to the level the output needs; `Fourier/GaussL1`
+and `Fourier/InversionAE` bind both per theorem (every declaration
+names `lebesgue`) and compile there, `InversionAE`'s
+`fourier_inversion_aux` passing its instances through the same lemma.
 Owner request, 2026-11-18 (docs/process/decisions.md, "split the
 reals' structure"): finish the switch first, then split `Reals/Dedekind`
 into a constructive layer (ring, strict order, apartness, Archimedean
@@ -236,9 +246,9 @@ sections. Order of what is left, by that request: finish the switch
 question in the backlog. Left: two
 `R`s cannot meet in one file, so the switch moves every file on
 `Reals/Axioms` (about 1,430) at once. Before it, the
-seven files of `Fourier/` left (backlog) are made ready, binding per theorem, and
-`Measure/ShearedPlaneLimit` compiles (backlog), each checked by the same
-trial; a `Hint Resolve` of a lemma that takes the hypotheses becomes
+five files of `Fourier/` left (`GaussL2` and the four `Plancherel` files
+on it, backlog) are made ready, binding per theorem, each checked by
+the same trial; a `Hint Resolve` of a lemma that takes the hypotheses becomes
 `Hint Extern ... simple apply` (`auto` drops it otherwise). With the
 switch, every map row's note "no `ExcludedMiddle`" (about fifty, in
 sections 2, 4, 5, 6, 14, 15, 23 and 25) is checked against its theorems'

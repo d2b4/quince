@@ -210,8 +210,8 @@ Section ShearedPlaneLimit.
     assert (ce : forall u, Un_cv (fun n => w n u) 0).
     { intros u.
       pose proof (section_cv h g ng u (HasTrChoice0 := choice_relevel (ch := HasTrChoice0))
-                    (IsIntegrable0 := integrable_lift h IsIntegrable0
-                       (HasTrChoice0 := choice_relevel (ch := HasTrChoice0)))) as sc.
+                    (IsIntegrable0 := integrable_relevel h IsIntegrable0
+                       (ch1 := HasTrChoice0) (ch2 := choice_lift (ch := HasTrChoice0)))) as sc.
       refine (transport (fun w' => Un_cv w' 0) (path_forall _ _ (fun n => _)) sc).
       exact ((integral_relevel _ (HasTrChoice0 := choice_relevel (ch := HasTrChoice0))
         (measurable_section_diff h g (integrable_measurable lebesgue (f := h)

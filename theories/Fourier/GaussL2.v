@@ -177,15 +177,6 @@ Section GaussL2.
     exact (islp_two_of_square lebesgue h).
   Qed.
 
-  (** The same choice, at a lower level of its family and any level of its output (pitfalls.md,
-      Universes). *)
-  Lemma choice_lift@{a b c d e f | b <= e, a <= c, e <= c, b <= f, d <= f}
-    `{ch : HasTrChoice@{a e c} 0 nat} : HasTrChoice@{d b f} 0 nat.
-  Proof.
-    intros B hB c.
-    exact (Trunc_rec (fun t => tr t) (ch B hB (fun x => Trunc_rec (fun y => tr y) (c x)))).
-  Qed.
-
   Local Notation cl ch := (choice_lift (ch := ch)).
   Local Notation il h I ch := (integrable_lift h I (HasTrChoice0 := cl ch)).
   Local Notation ll h I L ch := (islp_lift h I L (HasTrChoice0 := cl ch)).

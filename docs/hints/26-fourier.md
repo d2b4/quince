@@ -2580,7 +2580,7 @@ with `inner_norm` a normed module over `R`. `Algebra/Submodule.v`:
 `Fourier/PlancherelL2.v`: `L1L2`, `l1l2_class`, `l1_l2_dense`,
 `l1l2_fourier`, `fourier_part_iso`, `fourier_l2_map`, `fourier_l2_at`,
 `fourier_l2_iso`, `fourier_l2_norm`, `fourier_l2`.
-`Fourier/GaussL2.v`: `choice_lift`. `Measure/ComplexIntegral.v`:
+`Measure/ShearedPlane.v`: `choice_lift`. `Measure/ComplexIntegral.v`:
 `Cintegral_plus`, `Cintegral_scal`.
 
 Quince lacks: an extension theorem for a map that is not an isometry;
