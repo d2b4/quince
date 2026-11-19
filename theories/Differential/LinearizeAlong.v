@@ -29,6 +29,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Monoid CRingTactic.
 From Quince.Reals Require Import Axioms Derived Inequalities Abs.
@@ -42,6 +43,11 @@ From Quince.Differential Require Import FDeriv MeanValueIneq PicardMap PicardBou
   DependenceRemainder DifferentiableDependence.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. The partial derivative uniformly close along a curve *)
 
@@ -93,7 +99,7 @@ Section LinearizeAlong.
 
   (** * 3. Differentiable dependence *)
 
-  Context `{ExcludedMiddle} (hab : a ≤ b) (L : R) (L0 : 0 ≤ L) (cf : IsContinuousField f)
+  Context (hab : a ≤ b) (L : R) (L0 : 0 ≤ L) (cf : IsContinuousField f)
     (hL : forall t y z, a ≤ t -> t ≤ b -> nV (f t y - f t z) ≤ L * nV (y - z))
     (phi : V -> R -> V) (hphi : forall y, solves_ivp f a b y (phi y)) (x0 : V)
     (hU : uniform_deriv_along D (phi x0) a b).
@@ -138,3 +144,5 @@ Proof.
   rewrite (group_inv_r (op := plus) v), (inner_norm_zero dot).
   exact (Rmult_le_pos _ _ (Rlt_le_incl _ _ pk) (inner_norm_nonneg dot v)).
 Qed.
+
+End Classical.

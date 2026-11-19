@@ -16,6 +16,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders RangeSum List CRingTactic.
 From Quince.Combinatorics Require Import ListSum ListSumMap.
@@ -23,11 +24,16 @@ From Quince.Reals Require Import Axioms Derived Order Inequalities.
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 (** * The list of labels below [N] *)
 
 Section Labels.
 
-  Context `{ExcludedMiddle} {J : Type} `{IsHSet J}.
+  Context {J : Type} `{IsHSet J}.
 
   (** [1] if [i = j], else [0]. *)
   Definition label_delta (i j : J) : R
@@ -132,7 +138,7 @@ Section Labels.
 End Labels.
 
 (** The labels [0, 0] give the list [0]. *)
-Example label_list_example `{ExcludedMiddle}
+Example label_list_example
   : label_list (fun _ => Some 0%nat) 2 = cons 0%nat nil.
 Proof.
   cbn [label_list].
@@ -142,3 +148,4 @@ Proof.
   destruct (R1_neq_R0 ((Rplus_0_r 1)^ @ z)).
 Qed.
 
+End Classical.

@@ -18,6 +18,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import List FinSets Operations Notations CRingTactic.
 From Quince.Reals Require Import Axioms Derived Inequalities.
@@ -31,11 +32,16 @@ From Quince.Differential Require Import CkOn SmoothOn SmoothPlateau FormSums Clo
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 (** * 1. A Jacobian of a smooth map *)
 
 Section Jacobian.
 
-  Context `{ExcludedMiddle} `{Funext} {n m : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
+  Context `{Funext} {n m : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
     (f : fvec (R := R) n -> fvec (R := R) m) (sf : IsSmoothMapOn U f).
 
   (** The first partials of each component, with no choice. *)
@@ -88,7 +94,7 @@ Proof. apply ball_plateau_nonneg. linarith. Qed.
 Lemma unit_ramp_le_one (t : R) : unit_ramp t ≤ 1.
 Proof. apply ball_plateau_le_one. linarith. Qed.
 
-Lemma issmoothon_unit_ramp `{ExcludedMiddle} `{Funext} {n : nat} (W : fvec (R := R) n -> HProp)
+Lemma issmoothon_unit_ramp `{Funext} {n : nat} (W : fvec (R := R) n -> HProp)
   (oW : IsOpenVec W) (i : Fin n) : IsSmoothOn W (fun z => unit_ramp (z i)).
 Proof.
   refine (issmoothon_compose W oW (fun _ => Build_HProp Unit) isopenvec_full (fun z _ => z i)
@@ -99,7 +105,7 @@ Qed.
 
 Section Star.
 
-  Context `{ExcludedMiddle} `{Funext} {n : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
+  Context `{Funext} {n : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
     (x0 : fvec (R := R) n) (sU : IsStarShaped U x0).
 
   Local Notation oC := (isopenvec_cyl_over U oU).
@@ -154,3 +160,5 @@ Section Star.
   Qed.
 
 End Star.
+
+End Classical.

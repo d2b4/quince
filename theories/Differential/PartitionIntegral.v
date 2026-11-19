@@ -19,6 +19,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Universes.TruncType
   Spaces.Nat.Core.
 From Quince.Hierarchy Require Import FinSets Operations Notations Subsets Projective List CRingTactic.
@@ -33,11 +34,16 @@ From Quince.Differential Require Import Chart Atlas ManifoldForm SmoothForm Orie
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 #[local] Existing Instance measurable_R.
 
 Section PartitionIntegral.
 
-  Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} {M : Type} `{Open M} {n : nat}
+  Context `{HasTrChoice 0 nat} {M : Type} `{Open M} {n : nat}
     {I : Type} (Uc : I -> M -> HProp) (phi : I -> M -> fvec (R := R) n)
     (psi : I -> fvec (R := R) n -> M) (Vc : I -> fvec (R := R) n -> HProp)
     `{A : !IsSmoothAtlas Uc phi psi Vc}.
@@ -183,3 +189,4 @@ Section PartitionIntegral.
 
 End PartitionIntegral.
 
+End Classical.

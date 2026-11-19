@@ -22,6 +22,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import FinSets Operations Notations Orders CRingTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities.
@@ -32,6 +33,11 @@ From Quince.Analysis Require Import OpenVec Exp SmoothStep.
 From Quince.Differential Require Import CkOn SmoothOn SmoothOne SmoothLocal Atlas.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. The step's values *)
 
@@ -80,7 +86,7 @@ Example ball_bump_center {n : nat} (c : fvec (R := R) n) (r : R)
 
 Section Bump.
 
-  Context `{ExcludedMiddle} `{Funext}.
+  Context `{Funext}.
 
   Lemma issmoothon_dot_sub {n : nat} (c : fvec (R := R) n)
     : IsSmoothOn (fun _ => Build_HProp Unit) (fun x : fvec (R := R) n => dot (x - c) (x - c)).
@@ -132,3 +138,5 @@ Proof. pose proof (smooth_step_pos_inv _ hx). linarith. Qed.
 Lemma ball_bump_zero {n : nat} (c : fvec (R := R) n) (r : R) (x : fvec (R := R) n)
   (hx : r * r ≤ dot (x - c) (x - c)) : ball_bump c r x = 0.
 Proof. apply smooth_step_nonpos. linarith. Qed.
+
+End Classical.

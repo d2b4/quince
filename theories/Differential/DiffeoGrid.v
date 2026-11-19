@@ -32,6 +32,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Fin Operations Notations Orders OrderedRing OrderedField
   Subsets HPropLattice Projective CRingTactic CFieldTactic.
@@ -49,11 +50,15 @@ From Quince.Differential Require Import C1Diffeo DiffeoMeasurable DiffeoCube.
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 (** * 2. Grid cells *)
 
 Section Grid.
 
-  Context `{Univalence}.
 
   Definition grid_mesh (m : nat) : R := / INR (S m).
 
@@ -139,7 +144,7 @@ Section Grid.
   Qed.
 
   (** A cell and its cube have the same measure. *)
-  Lemma lebesgue_grid_cell `{ExcludedMiddle} `{HasTrChoice 0 nat} {n : nat} (m : nat)
+  Lemma lebesgue_grid_cell `{HasTrChoice 0 nat} {n : nat} (m : nat)
     (k : Fin n -> nat)
     : lebesgue_vec n (grid_cell m k) = lebesgue_vec n (grid_cube m k).
   Proof.
@@ -163,14 +168,19 @@ Section Grid.
 
 End Grid.
 
+End Classical.
+
 #[export] Hint Resolve grid_mesh_pos : positivity.
 
-Example positivity_grid_mesh `{Univalence} (m : nat) : 0 < grid_mesh m * grid_mesh (S m).
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
+Example positivity_grid_mesh (m : nat) : 0 < grid_mesh m * grid_mesh (S m).
 Proof. positivity. Qed.
 
 Section Diffeo.
 
-  Context `{Univalence} `{ExcludedMiddle} {n : nat} (U V : fvec (R := R) n -> HProp)
+  Context {n : nat} (U V : fvec (R := R) n -> HProp)
     (g h : fvec (R := R) n -> fvec n) (Dg Dh : fvec (R := R) n -> matrix (R := R) n n)
     `{!IsC1DiffeoOn U V g h Dg Dh}.
 
@@ -190,11 +200,11 @@ Section Diffeo.
     strip_truncations. destruct b as [r [pr hr]], b' as [r' [pr' hr']].
     pose proof (deriv_unique idmap x _ _
                   (hasderivativeat_local _ idmap x _ r pr (fun k kk => diffeo_hg _ (hr k kk)) hc)
-                  (@deriv_linear _ n n idmap ismodulehom_idmap x)) as p.
+                  (deriv_linear (n := n) (m := n) idmap (IsModuleHom0 := ismodulehom_idmap) x)) as p.
     pose proof (deriv_unique idmap (g x) _ _
                   (hasderivativeat_local _ idmap (g x) _ r' pr'
                      (fun k kk => diffeo_gh _ (hr' k kk)) hc')
-                  (@deriv_linear _ n n idmap ismodulehom_idmap (g x))) as p'.
+                  (deriv_linear (n := n) (m := n) idmap (IsModuleHom0 := ismodulehom_idmap) (g x))) as p'.
     split; apply matrix_ext_apply; intros w; rewrite matrix_apply_mult, matrix_apply_identity.
     - exact (ap10 p' w).
     - exact (ap10 p w).
@@ -264,8 +274,10 @@ End Diffeo.
 
 (** * 4. Examples *)
 
-Example grid_cell_zero `{Univalence} {n : nat} (y : fvec (R := R) n)
+Example grid_cell_zero {n : nat} (y : fvec (R := R) n)
   : grid_cell 0 (fun _ => 0%nat) y
     = Build_HProp (forall i, (INR 0 * grid_mesh 0 - INR 0 ≤ y i)
-                             * (y i < INR 0 * grid_mesh 0 - INR 0 + grid_mesh 0))
-  := idpath.
+                             * (y i < INR 0 * grid_mesh 0 - INR 0 + grid_mesh 0)).
+Proof. unfold grid_cell, vec_ico_box. apply ap, path_ishprop. Qed.
+
+End Classical.

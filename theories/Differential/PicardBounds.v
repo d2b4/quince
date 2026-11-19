@@ -29,6 +29,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics ExcludedMiddle.
 From Quince.Hierarchy Require Import FinSets Operations Notations Monoid Group
   OrderedRing OrderedField CRingTactic.
@@ -46,9 +47,14 @@ From Quince.Differential Require Import PicardMap.
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 Section PicardBounds.
 
-  Context `{Funext} `{ExcludedMiddle} {n : nat} (a b : R) (hab : a ≤ b).
+  Context `{Funext} {n : nat} (a b : R) (hab : a ≤ b).
 
   Local Notation V := (fvec (R := R) n).
   Local Notation nV := (inner_norm (dot (n := n))).
@@ -175,7 +181,7 @@ Definition solves_ivp `{Funext} {n : nat} (f : R -> fvec (R := R) n -> fvec (R :
 
 Section FixedPoint.
 
-  Context `{Funext} `{ExcludedMiddle} {n : nat} (a b : R) (hab : a ≤ b)
+  Context `{Funext} {n : nat} (a b : R) (hab : a ≤ b)
     (f : R -> fvec (R := R) n -> fvec (R := R) n) (cf : IsContinuousField f) (x0 : fvec (R := R) n).
 
   Local Notation dI := (sub_dist Rdist (closed_interval a b)).
@@ -214,3 +220,5 @@ Example solves_ivp_at `{Funext} (f : R -> fvec (R := R) 1 -> fvec (R := R) 1) (x
        * (forall (t : R) (i : Fin 1), 0 ≤ t -> t ≤ 1
           -> derivable_pt_lim (fun s => X s i) t (f t (X t) i)))%type
   := idpath.
+
+End Classical.

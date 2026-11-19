@@ -28,6 +28,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Fin Operations Notations Orders Subsets
   Projective CRingTactic.
@@ -47,11 +48,16 @@ From Quince.Differential Require Import C1Diffeo DiffeoMeasurable DetMeasurable 
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 #[local] Existing Instance measurable_R.
 
 Section MeasurableEq.
 
-  Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} {n : nat}
+  Context `{HasTrChoice 0 nat} {n : nat}
     (U V : fvec (R := R) n -> HProp) (g h : fvec (R := R) n -> fvec n)
     (Dg Dh : fvec (R := R) n -> matrix (R := R) n n) `{!IsC1DiffeoOn U V g h Dg Dh}.
 
@@ -201,7 +207,7 @@ End MeasurableEq.
     [image_measure V h (E ⊓ K) = det_measure U Dg (E ⊓ K)] fixes the
     measures' universes apart from those of their [IsMeasure]
     instances. *)
-Theorem lebesgue_vec_diffeo `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} {n : nat}
+Theorem lebesgue_vec_diffeo `{HasTrChoice 0 nat} {n : nat}
   (U V : fvec (R := R) n -> HProp) (g h : fvec (R := R) n -> fvec n)
   (Dg Dh : fvec (R := R) n -> matrix (R := R) n n) `{!IsC1DiffeoOn U V g h Dg Dh}
   (E : fvec (R := R) n -> HProp) (mE : is_measurable E) (hE : subset E U)
@@ -244,11 +250,13 @@ Qed.
 
 (** * 4. Examples *)
 
-Example image_measure_at `{Univalence} `{ExcludedMiddle} {n : nat}
+Example image_measure_at {n : nat}
   (V E : fvec (R := R) n -> HProp) (h : fvec (R := R) n -> fvec n)
   : image_measure V h E = lebesgue_vec n (V ⊓ preimage h E) := idpath.
 
-Example det_density_at `{Univalence} `{ExcludedMiddle} {n : nat}
+Example det_density_at {n : nat}
   (U : fvec (R := R) n -> HProp) (Dg : fvec (R := R) n -> matrix (R := R) n n)
   (x : fvec (R := R) n)
   : det_density U Dg x = rind U x * Rabs (det (Dg x)) := idpath.
+
+End Classical.

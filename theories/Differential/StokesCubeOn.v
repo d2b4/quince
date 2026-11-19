@@ -22,6 +22,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types ExcludedMiddle.
 From Quince.Hierarchy Require Import List FinSets FinNat Operations Notations Projective CRingTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Pow.
@@ -37,6 +38,11 @@ From Quince.Differential Require Import Forms ExtDeriv Pullback PullbackExtDeriv
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 #[local] Existing Instance open_R.
 #[local] Existing Instance BoxContinuous.open_vec.
 
@@ -44,7 +50,7 @@ Local Open Scope list_scope.
 
 Section Cube.
 
-  Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat}.
+  Context `{HasTrChoice 0 nat}.
 
   (** Sjamaar's Theorem 5.11 for one cube [c] of class [C²] on an open
       [W] containing the unit cube, mapping [W] into the open [U] where
@@ -119,7 +125,7 @@ Definition IsStokesCubeOn `{Funext} {n k : nat} (U : fvec (R := R) n -> HProp)
 
 Section Chains.
 
-  Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat}.
+  Context `{HasTrChoice 0 nat}.
 
   Theorem stokes_chain_on {n k : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
     (w : form n k) (Pw : list (Fin n) -> form n k)
@@ -151,3 +157,5 @@ Proof.
   exact ((fun _ => Build_HProp Unit); (Pc; ((isopenvec_full, fun _ _ => tt),
                                             ((fun _ _ => tt), (hPc, p))))).
 Qed.
+
+End Classical.

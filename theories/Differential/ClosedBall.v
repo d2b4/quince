@@ -26,6 +26,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import FinSets Operations Notations Orders Subsets CRingTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Dist MinMax.
@@ -40,6 +41,11 @@ From Quince.Differential Require Import CkOn CkOnCompose SmoothBump Chart.
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 (** * 1. The ball *)
 
 Definition vec_closed_ball {n : nat} (c : fvec (R := R) n) (r : R) : fvec (R := R) n -> HProp
@@ -51,7 +57,7 @@ Example vec_closed_ball_at {n : nat} (c y : fvec (R := R) n) (r : R)
 
 Section ClosedBall.
 
-  Context `{ExcludedMiddle} `{Funext}.
+  Context `{Funext}.
 
   (** * 2. Its complement is open *)
 
@@ -117,7 +123,7 @@ Example vec_open_ball_at {n : nat} (c y : fvec (R := R) n) (r : R)
 
 Section OpenBall.
 
-  Context `{ExcludedMiddle} `{Funext}.
+  Context `{Funext}.
 
   (** The preimage of the half-line [s < r²] under [y ↦ |y - c|²]. *)
   Theorem isopenvec_open_ball {n : nat} (c : fvec (R := R) n) (r : R)
@@ -179,3 +185,5 @@ Section OpenBall.
   Qed.
 
 End OpenBall.
+
+End Classical.

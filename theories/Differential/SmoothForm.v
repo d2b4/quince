@@ -26,6 +26,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import FinSets Operations Notations Subsets Monoid.
 From Quince.Reals Require Import Axioms.
@@ -40,11 +41,16 @@ From Quince.Differential Require Import CkOn SmoothOn SmoothLocal SmoothSum Form
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 (** * 1. A form on a smooth family of vectors *)
 
 (** A form whose coefficients on the basis are smooth, read along a smooth map
     and on a smooth family of vectors, is smooth: expand it over the basis. *)
-Theorem issmoothon_form_family `{ExcludedMiddle} `{Funext} {n m k : nat}
+Theorem issmoothon_form_family `{Funext} {n m k : nat}
   (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U) (V : fvec (R := R) m -> HProp) (oV : IsOpenVec V)
   (tau : fvec (R := R) n -> fvec (R := R) m) (htau : MapsInto U V tau) (stau : IsSmoothMapOn U tau)
   (w : form m k) (hw : IsFormOn V w)
@@ -66,7 +72,7 @@ Qed.
 
 Section SmoothForm.
 
-  Context `{ExcludedMiddle} `{Univalence} {M : Type} `{Open M} {n : nat} {I : Type}
+  Context {M : Type} `{Open M} {n : nat} {I : Type}
     (Uc : I -> M -> HProp) (phi : I -> M -> fvec (R := R) n) (psi : I -> fvec (R := R) n -> M)
     (Vc : I -> fvec (R := R) n -> HProp) `{A : !IsSmoothAtlas Uc phi psi Vc}.
 
@@ -237,7 +243,7 @@ End SmoothForm.
 
 Section Pullback.
 
-  Context `{ExcludedMiddle} `{Univalence} {M N : Type} `{Open M} `{Open N} {n m : nat} {I J : Type}
+  Context {M N : Type} `{Open M} `{Open N} {n m : nat} {I J : Type}
     (Uc : I -> M -> HProp) (phi : I -> M -> fvec (R := R) n) (psi : I -> fvec (R := R) n -> M)
     (Vc : I -> fvec (R := R) n -> HProp) `{AM : !IsSmoothAtlas Uc phi psi Vc}
     (Uc' : J -> N -> HProp) (phi' : J -> N -> fvec (R := R) m) (psi' : J -> fvec (R := R) m -> N)
@@ -279,3 +285,5 @@ Section Pullback.
   Qed.
 
 End Pullback.
+
+End Classical.

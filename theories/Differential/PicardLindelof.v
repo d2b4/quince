@@ -32,6 +32,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Notations OrderedRing OrderedField CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities Abs Dist MinMax.
@@ -46,9 +47,14 @@ From Quince.Differential Require Import PicardMap PicardBounds.
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 Section PicardBall.
 
-  Context `{Funext} `{ExcludedMiddle} {n : nat} (a b : R) (hab : a ≤ b).
+  Context `{Funext} {n : nat} (a b : R) (hab : a ≤ b).
 
   Local Notation V := (fvec (R := R) n).
   Local Notation nV := (inner_norm (dot (n := n))).
@@ -186,7 +192,7 @@ End PicardTime.
     in [B̄_δ (x₀)]. It differs from the theorem in three ways: [T₀] is [picard_time], smaller
     than his [min {T, δ / M}], so that [n L T₀ < 1]; [f] is continuous on all of [R × Rⁿ], his
     case [U = Rⁿ⁺¹]; and only the interval forward of [t₀] is treated. *)
-Theorem picard_lindelof `{Funext} `{ExcludedMiddle} {n : nat}
+Theorem picard_lindelof `{Funext} {n : nat}
   (f : R -> fvec (R := R) n -> fvec (R := R) n) (cf : IsContinuousField f) (t0 : R)
   (x0 : fvec (R := R) n) (T delta M L : R) (T0 : 0 < T) (delta0 : 0 < delta) (M0 : 0 ≤ M)
   (L0 : 0 ≤ L)
@@ -215,7 +221,7 @@ Qed.
 
 (** * 4. Examples *)
 
-Example picard_center_at `{Funext} `{ExcludedMiddle} {n : nat} (a b : R) (x0 : fvec (R := R) n)
+Example picard_center_at `{Funext} {n : nat} (a b : R) (x0 : fvec (R := R) n)
   (t : {s : R & closed_interval a b s})
   : picard_center a b x0 t = x0
   := idpath.
@@ -223,3 +229,5 @@ Example picard_center_at `{Funext} `{ExcludedMiddle} {n : nat} (a b : R) (x0 : f
 Example picard_time_at (T delta M L : R)
   : picard_time (n := 0) T delta M L = Rmin T (Rmin (delta / (of_nat 0 * M + 1)) (1 / (of_nat 0 * L + 1)))
   := idpath.
+
+End Classical.

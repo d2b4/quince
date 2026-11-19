@@ -21,6 +21,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core.
 From Quince.Hierarchy Require Import Operations Notations List.
 From Quince.Combinatorics Require Import ListSum ListSumMap.
@@ -28,6 +29,11 @@ From Quince.Reals Require Import Axioms.
 From Quince.Differential Require Import LabelSum ChartSum.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 Section PartitionValue.
 
@@ -119,3 +125,5 @@ Example partition_value_weights (w : R)
   : partition_value (I := Unit) (fun x _ => x) (fun f x => f * x) w ((tt, 1) :: nil)
     = 1 * w + 0
   := idpath.
+
+End Classical.

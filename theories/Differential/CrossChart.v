@@ -19,6 +19,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import FinSets Operations Notations Subsets Projective CRingTactic.
 From Quince.Reals Require Import Axioms Derived Order Abs.
@@ -34,6 +35,11 @@ From Quince.Differential Require Import CkOn CkOnCompose Forms Pullback Chart At
   C1Diffeo DiffeoIntegral ChartIntegral.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 #[local] Existing Instance measurable_R.
 
@@ -75,7 +81,7 @@ End Inverse.
 
 Section Derivative.
 
-  Context `{ExcludedMiddle} `{Univalence} {M N : Type} `{Open M} `{Open N} {n : nat} {I J : Type}
+  Context {M N : Type} `{Open M} `{Open N} {n : nat} {I J : Type}
     (Uc : I -> M -> HProp) (phi : I -> M -> fvec (R := R) n) (psi : I -> fvec (R := R) n -> M)
     (Vc : I -> fvec (R := R) n -> HProp) `{AM : !IsSmoothAtlas Uc phi psi Vc}
     (Uc' : J -> N -> HProp) (phi' : J -> N -> fvec (R := R) n) (psi' : J -> fvec (R := R) n -> N)
@@ -110,7 +116,7 @@ Section Derivative.
 End Derivative.
 
 (** On an oriented atlas, the identity preserves orientation. *)
-Example isorientationpreserving_idmap `{ExcludedMiddle} `{Univalence} {M : Type} `{Open M} {n : nat}
+Example isorientationpreserving_idmap {M : Type} `{Open M} {n : nat}
   {I : Type} (Uc : I -> M -> HProp) (phi : I -> M -> fvec (R := R) n)
   (psi : I -> fvec (R := R) n -> M) (Vc : I -> fvec (R := R) n -> HProp)
   `{A : !IsSmoothAtlas Uc phi psi Vc} (ho : IsOrientedAtlas Uc phi psi Vc)
@@ -119,7 +125,7 @@ Example isorientationpreserving_idmap `{ExcludedMiddle} `{Univalence} {M : Type}
 
 Section Cross.
 
-  Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} {M N : Type} `{Open M} `{Open N}
+  Context `{HasTrChoice 0 nat} {M N : Type} `{Open M} `{Open N}
     {n : nat} {I J : Type}
     (Uc : I -> M -> HProp) (phi : I -> M -> fvec (R := R) n) (psi : I -> fvec (R := R) n -> M)
     (Vc : I -> fvec (R := R) n -> HProp) `{AM : !IsSmoothAtlas Uc phi psi Vc}
@@ -216,3 +222,5 @@ Section Cross.
   Qed.
 
 End Cross.
+
+End Classical.

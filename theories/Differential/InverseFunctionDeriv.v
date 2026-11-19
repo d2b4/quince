@@ -31,6 +31,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Truncations.Core.
 From Quince.Hierarchy Require Import Operations Notations Monoid Group CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities MinMax Abs.
@@ -40,6 +41,11 @@ From Quince.Functional Require Import Normed NormedInstances BoundedLinear.
 From Quince.Differential Require Import FDeriv StrictDeriv InverseFunction.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 Section Telescope.
 
@@ -203,3 +209,5 @@ Example minus_telescope_R (u v w : R) : u - w = (u - v) + (v - w)
   := minus_telescope u v w.
 
 Example plus_minus_cancel_l_R (a k : R) : (a + k) - a = k := plus_minus_cancel_l a k.
+
+End Classical.

@@ -46,6 +46,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import List FinSets Operations Notations CRingTactic.
 From Quince.Reals Require Import Axioms Pow.
@@ -61,6 +62,11 @@ From Quince.Differential Require Import Forms FormPartials FormSums ExtDeriv Ext
 
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. [d] at a prepended vector *)
 
@@ -111,7 +117,7 @@ End Prepend.
 
 Section Homotopy.
 
-  Context `{ExcludedMiddle} `{Funext} {n k : nat} (U : fvec (R := R) n -> HProp)
+  Context `{Funext} {n k : nat} (U : fvec (R := R) n -> HProp)
     (oU : IsOpenVec U) (x0 : fvec (R := R) n) (sU : IsStarShaped U x0)
     (w : form n k.+1) (hw : IsFormOn U w)
     (P : list (Fin n) -> form n k.+1) (hP : IsFormPartialsOn U 1 w P).
@@ -237,3 +243,5 @@ Section Homotopy.
   Qed.
 
 End Homotopy.
+
+End Classical.

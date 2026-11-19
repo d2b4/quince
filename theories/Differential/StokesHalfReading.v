@@ -22,6 +22,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import FinSets Operations Notations Subsets List Projective CRingTactic.
 From Quince.Combinatorics Require Import ListSum.
@@ -39,6 +40,11 @@ From Quince.Differential Require Import CkOn CkOnCompose SmoothOn SmoothLocal Ch
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 #[local] Existing Instance measurable_R.
 
 Local Notation full := (fun _ : fvec (R := R) _ => Build_HProp Unit).
@@ -47,7 +53,7 @@ Local Notation full := (fun _ : fvec (R := R) _ => Build_HProp Unit).
 
 Section Readings.
 
-  Context `{ExcludedMiddle} `{Funext} {n k : nat} (A : fvec (R := R) n.+1 -> HProp).
+  Context `{Funext} {n k : nat} (A : fvec (R := R) n.+1 -> HProp).
 
   Local Notation vec := (fvec (R := R) n.+1).
 
@@ -79,7 +85,7 @@ End Readings.
 
 Section StokesReading.
 
-  Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} {n : nat}
+  Context `{HasTrChoice 0 nat} {n : nat}
     (A : fvec (R := R) n.+1 -> HProp) (oA : IsOpenHalf A).
 
   Local Notation vec := (fvec (R := R) n.+1).
@@ -470,3 +476,5 @@ Section StokesReading.
   Qed.
 
 End StokesReading.
+
+End Classical.

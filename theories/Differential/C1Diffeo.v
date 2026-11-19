@@ -26,6 +26,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core.
 From Quince.Hierarchy Require Import Operations Notations.
 From Quince.Reals Require Import Axioms.
@@ -36,6 +37,11 @@ From Quince.Analysis Require Import FrechetDerivative DirectionalDerivative VecC
   ContinuityVec.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. C¹ diffeomorphisms between open sets *)
 
@@ -54,7 +60,7 @@ Class IsC1DiffeoOn `{Funext} {n : nat} (U V : fvec (R := R) n -> HProp)
 
 Section Diffeo.
 
-  Context `{Univalence} {n : nat} (U V : fvec (R := R) n -> HProp)
+  Context {n : nat} (U V : fvec (R := R) n -> HProp)
     (g h : fvec (R := R) n -> fvec n) (Dg Dh : fvec (R := R) n -> matrix (R := R) n n)
     `{!IsC1DiffeoOn U V g h Dg Dh}.
 
@@ -69,7 +75,7 @@ Section Diffeo.
     assert (hloc : forall k, dot k k < r -> h (g (x + k)) = idmap (x + k))
       by (intros k kk; exact (diffeo_hg _ (hr k kk))).
     pose proof (deriv_unique idmap x _ _ (hasderivativeat_local _ idmap x _ r pr hloc hc)
-                  (@deriv_linear _ n n idmap ismodulehom_idmap x)) as p.
+                  (deriv_linear (n := n) (m := n) idmap (IsModuleHom0 := ismodulehom_idmap) x)) as p.
     assert (q : matrix_mult (Dh (g x)) (Dg x) = identity_matrix n).
     { apply matrix_ext_apply. intros v. rewrite matrix_apply_mult, matrix_apply_identity.
       exact (ap10 p v). }
@@ -87,13 +93,15 @@ Proof.
   assert (d : forall x : fvec (R := R) n,
              HasDerivativeAt idmap x (matrix_apply (identity_matrix n))).
   { intros x. rewrite (path_forall _ _ (@matrix_apply_identity R _ _ _ _ _ _ _ n)).
-    exact (@deriv_linear _ n n idmap ismodulehom_idmap x). }
+    exact (deriv_linear (n := n) (m := n) idmap (IsModuleHom0 := ismodulehom_idmap) x). }
   exact (Build_IsC1DiffeoOn _ _ _ _ _ _ _ _ isopenvec_full isopenvec_full
            (fun _ _ => tt) (fun _ _ => tt) (fun _ _ => idpath) (fun _ _ => idpath)
            (fun x _ => d x) (fun x _ => d x)
            (fun x _ i => continuous_at_vec_const _ x) (fun x _ i => continuous_at_vec_const _ x)).
 Qed.
 
-Example det_jacobian_idmap `{Univalence} (n : nat) (x : fvec (R := R) n)
+Example det_jacobian_idmap (n : nat) (x : fvec (R := R) n)
   : det (identity_matrix (R := R) n) * det (identity_matrix n) = 1
   := det_jacobian_inverse _ _ idmap idmap _ _ (IsC1DiffeoOn0 := isc1diffeoon_idmap n) x tt.
+
+End Classical.

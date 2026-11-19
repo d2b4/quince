@@ -30,6 +30,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Truncations.Core.
 From Quince.Hierarchy Require Import Operations Notations Monoid Group CRingTactic.
 From Quince.Reals Require Import Axioms Derived Inequalities MinMax Abs.
@@ -39,6 +40,11 @@ From Quince.Functional Require Import Normed NormedInstances BoundedLinear.
 From Quince.Differential Require Import FDeriv FDerivChain MeanValueCurve.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 Section MeanValueIneq.
 
@@ -156,3 +162,5 @@ Example mean_value_ineq_id (x y : R) : Rabs (y - x) ≤ 1 * Rabs (y - x)
   := mean_value_ineq Rabs Rabs (fun z : R => z) (fun _ v => v) x y 1
        (fun t _ _ => hasfderivat_id _)
        (fun t v _ _ => ltac:(rewrite Rmult_1_l; exact (Rle_refl _))).
+
+End Classical.

@@ -18,6 +18,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import List FinSets Operations Notations CRingTactic.
 From Quince.Reals Require Import Axioms Pow.
@@ -33,11 +34,16 @@ From Quince.Differential Require Import Forms ExtDeriv FormPartials Pullback Cha
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 (** * 1. Along the segment *)
 
 Section Segment.
 
-  Context `{ExcludedMiddle} `{Funext} {n k : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
+  Context `{Funext} {n k : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
     (eta : form n.+1 k) (he : IsSmoothFormOn (cyl_over U) eta).
 
   Local Notation D := (fun i => form_family (cyl_over U) (isopenvec_cyl_over U oU) eta (snd he) [i]).
@@ -92,7 +98,7 @@ End Segment.
 
 Section Exact.
 
-  Context `{ExcludedMiddle} `{Funext} {n : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U).
+  Context `{Funext} {n : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U).
 
   Local Notation oC := (isopenvec_cyl_over U oU).
 
@@ -200,3 +206,5 @@ Section Exact.
   Qed.
 
 End Exact.
+
+End Classical.

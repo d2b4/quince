@@ -31,6 +31,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Truncations.Core.
 From Quince.Hierarchy Require Import Operations Notations Group CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities Abs MinMax.
@@ -40,6 +41,11 @@ From Quince.Functional Require Import Normed NormedInstances BoundedLinear
   BoundedLinearSpace BoundedLinearComplete.
 From Quince.Differential Require Import OperatorInverse.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 Section InverseDeriv.
 
@@ -170,3 +176,5 @@ End InverseDeriv.
 Example inverse_center_at `{Funext} (v : R)
   : inverse_center Rabs Rabs idmap v = v
   := idpath.
+
+End Classical.

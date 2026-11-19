@@ -28,6 +28,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Fin Operations Notations Orders OrderedRing OrderedField
   Subsets HPropLattice Projective CRingTactic.
@@ -46,13 +47,18 @@ From Quince.Differential Require Import C1Diffeo DiffeoMeasurable.
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 #[local] Existing Instance open_R.
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 
 Section Diffeo.
 
-  Context `{Univalence} `{ExcludedMiddle} {n : nat} (U V : fvec (R := R) n -> HProp)
+  Context {n : nat} (U V : fvec (R := R) n -> HProp)
     (g h : fvec (R := R) n -> fvec n) (Dg Dh : fvec (R := R) n -> matrix (R := R) n n)
     `{!IsC1DiffeoOn U V g h Dg Dh}.
 
@@ -161,5 +167,8 @@ End Diffeo.
 
 (** * 2. Examples *)
 
-Example centred_cube_at `{Univalence} {n : nat} (c y : fvec (R := R) n) (r : R)
-  : centred_cube c r y = Build_HProp (forall i, (c i - r ≤ y i) * (y i ≤ c i + r)) := idpath.
+Example centred_cube_at {n : nat} (c y : fvec (R := R) n) (r : R)
+  : centred_cube c r y = Build_HProp (forall i, (c i - r ≤ y i) * (y i ≤ c i + r)).
+Proof. unfold centred_cube, vec_box. apply ap, path_ishprop. Qed.
+
+End Classical.

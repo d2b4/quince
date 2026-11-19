@@ -30,6 +30,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import List FinSets Notations Projective CRingTactic.
 From Quince.Reals Require Import Axioms Derived.
@@ -47,6 +48,11 @@ From Quince.Differential Require Import SmoothPlateau FormCutoff HalfSpace HalfE
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 #[local] Existing Instance open_R.
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
@@ -54,7 +60,7 @@ Local Open Scope list_scope.
 
 Section Chart.
 
-  Context `{Univalence} `{ExcludedMiddle} {n : nat} (Vc : fvec (R := R) n.+1 -> HProp)
+  Context {n : nat} (Vc : fvec (R := R) n.+1 -> HProp)
     (oV : IsOpenHalf Vc) (a : form n.+1 n) (Da : form n.+1 n.+1)
     (W : fvec (R := R) n.+1 -> HProp) (oW : IsOpenVec W) (F : form n.+1 n)
     (P : list (Fin n.+1) -> form n.+1 n) (hF : IsFormOn W F)
@@ -193,7 +199,7 @@ End Chart.
 
 Section OneChart.
 
-  Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat}.
+  Context `{HasTrChoice 0 nat}.
 
   (** Sjamaar's third equality, for a form supported where one extension serves. *)
   Theorem stokes_half_chart {n : nat} (Vc : fvec (R := R) n.+1 -> HProp)
@@ -229,3 +235,5 @@ Section OneChart.
   Qed.
 
 End OneChart.
+
+End Classical.

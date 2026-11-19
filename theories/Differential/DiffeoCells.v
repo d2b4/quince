@@ -27,6 +27,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import List Fin Operations Notations Orders OrderedRing OrderedField
   Subsets HPropLattice CompleteLattice RangeSum Projective.
@@ -41,6 +42,11 @@ From Quince.Differential Require Import C1Diffeo DiffeoMeasurable DiffeoGrid.
 
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Sums with one nonzero term *)
 
@@ -61,7 +67,7 @@ Qed.
 
 Section Open.
 
-  Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} {n : nat}
+  Context `{HasTrChoice 0 nat} {n : nat}
     (U V : fvec (R := R) n -> HProp) (g h : fvec (R := R) n -> fvec n)
     (Dg Dh : fvec (R := R) n -> matrix (R := R) n n) `{!IsC1DiffeoOn U V g h Dg Dh}.
 
@@ -209,14 +215,16 @@ End Open.
 
 (** * 4. Examples *)
 
-Example vec_index_cell_code_at `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} {n : nat}
+Example vec_index_cell_code_at `{HasTrChoice 0 nat} {n : nat}
   (k : Fin n -> nat) (i : Fin n)
   : vec_index n (cell_code (n := n) k) i = k i
   := (vec_index_onto n k).2 i.
 
-Example cell_step_at `{Univalence} `{ExcludedMiddle} {n : nat} (g : fvec (R := R) n -> fvec n)
+Example cell_step_at {n : nat} (g : fvec (R := R) n -> fvec n)
   (Dg Dh : fvec (R := R) n -> matrix (R := R) n n) (W : fvec (R := R) n -> HProp)
   (eta eps : R) (pe : 0 ≤ eps) (m j : nat) (y : fvec (R := R) n)
   : cell_step g Dg Dh W eta eps pe m j y
     = inl (cell_weight Dg eps pe m j) * indicator (good_cell g Dg Dh W eta eps m j) y + 0
   := idpath.
+
+End Classical.

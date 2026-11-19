@@ -27,6 +27,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import FinSets Operations Notations Subsets CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Positivity Order Inequalities.
@@ -40,9 +41,14 @@ From Quince.Differential Require Import Forms Pullback Chart Atlas SmoothMap
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 Section Orientation.
 
-  Context `{ExcludedMiddle} `{Univalence} {M : Type} `{Open M} {n : nat} {I : Type}
+  Context {M : Type} `{Open M} {n : nat} {I : Type}
     (Uc : I -> M -> HProp) (phi : I -> M -> fvec (R := R) n) (psi : I -> fvec (R := R) n -> M)
     (Vc : I -> fvec (R := R) n -> HProp) `{A : !IsSmoothAtlas Uc phi psi Vc}.
 
@@ -184,9 +190,11 @@ Section Orientation.
 End Orientation.
 
 (** The atlas of [Rⁿ] is oriented. *)
-Example isorientedatlas_id `{ExcludedMiddle} `{Univalence} (n : nat)
-  : @IsOrientedAtlas _ _ (fvec (R := R) n) (open_fvec n) n Unit (fun _ _ => Build_HProp Unit)
-      (fun _ => idmap) (fun _ => idmap) (fun _ _ => Build_HProp Unit) (issmoothatlas_id n).
+Example isorientedatlas_id (n : nat)
+  : IsOrientedAtlas (M := fvec (R := R) n) (H := open_fvec n) (n := n) (I := Unit) (fun _ _ => Build_HProp Unit)
+      (fun _ => idmap) (fun _ => idmap) (fun _ _ => Build_HProp Unit) (A := issmoothatlas_id n).
 Proof.
   intros [] [] y hy. rewrite (det_transition_self _ _ _ _ tt y tt). exact Rlt_0_1.
 Qed.
+
+End Classical.

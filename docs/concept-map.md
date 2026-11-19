@@ -178,10 +178,15 @@ arguments by name). Step (9), 2026-11-18: the 66 files of
 `Statistics/BetaLaw`, `GammaLaw`, `GaussianLinear` and `GaussianVector`,
 whose lemmas' statements fix universes at different global levels of
 `Reals/Dedekind`, as `ContinuousDense`'s do (backlog), and `MLENormal` on
-them. Left: two
+them. Step (10), 2026-11-18: the 173 files of `Differential/` on
+`Reals/` in the same section, and the trial compiles all of them on the
+cuts (fixes: two `Example`s whose `Build_HProp`s differ in the order's
+proof of being a proposition, closed by `path_ishprop`; a `transport`
+along `clamp_dist` in `StokesBoxOn` that ran out of memory, made a
+`pose proof` and a rewrite; arguments by name). Left: two
 `R`s cannot meet in one file, so the switch moves every file on
-`Reals/Axioms` (about 1,430) at once. Before it, the files of
-`Differential/` (173) and `Fourier/` (40) are made
+`Reals/Axioms` (about 1,430) at once. Before it, the 40 files of
+`Fourier/` are made
 ready the same way and checked by the same trial: `#[export] Hint`,
 `Ltac` and `Module` stay outside the section, and a `Hint Resolve` of a
 lemma that takes the hypotheses becomes `Hint Extern ... simple apply`

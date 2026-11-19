@@ -20,6 +20,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import FinSets Operations Notations Subsets CRingTactic.
 From Quince.Reals Require Import Axioms.
@@ -32,10 +33,15 @@ From Quince.Differential Require Import CkOn FormSums Chart Atlas SmoothMap Tang
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 (** * 1. The chain rule at a point *)
 
 (** [∂ₖ(g ∘ f)(x) = Σₗ ∂ₗg(f x) ∂ₖfₗ(x)], for any values of the partials. *)
-Lemma rpartial_compose_value `{ExcludedMiddle} `{Funext} {n m : nat} (U : fvec (R := R) n -> HProp)
+Lemma rpartial_compose_value `{Funext} {n m : nat} (U : fvec (R := R) n -> HProp)
   (oU : IsOpenVec U) (V : fvec (R := R) m -> HProp) (oV : IsOpenVec V)
   (f : fvec (R := R) n -> fvec (R := R) m) (g : fvec (R := R) m -> R) (hfU : MapsInto U V f)
   (hf : IsSmoothMapOn U f) (hg : IsSmoothOn V g) (x : fvec n) (u : U x) (k : Fin n)
@@ -60,7 +66,7 @@ Qed.
 
 Section ChartJacobian.
 
-  Context `{ExcludedMiddle} `{Univalence} {M N : Type} `{Open M} `{Open N} {n m : nat} {I J : Type}
+  Context {M N : Type} `{Open M} `{Open N} {n m : nat} {I J : Type}
     (Uc : I -> M -> HProp) (phi : I -> M -> fvec (R := R) n) (psi : I -> fvec (R := R) n -> M)
     (Vc : I -> fvec (R := R) n -> HProp) `{AM : !IsSmoothAtlas Uc phi psi Vc}
     (Uc' : J -> N -> HProp) (phi' : J -> N -> fvec (R := R) m) (psi' : J -> fvec (R := R) m -> N)
@@ -172,3 +178,5 @@ Section ChartJacobian.
   Qed.
 
 End ChartJacobian.
+
+End Classical.

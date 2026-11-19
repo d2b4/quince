@@ -22,6 +22,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics ExcludedMiddle.
 From Quince.Hierarchy Require Import Notations Monoid OrderedRing CRingTactic.
 From Quince.Reals Require Import Axioms.
@@ -33,9 +34,14 @@ From Quince.Differential Require Import PicardMap PicardBounds PicardDependence.
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 Section VariationalEquation.
 
-  Context `{Funext} `{ExcludedMiddle} {n : nat} (a b : R) (hab : a ≤ b).
+  Context `{Funext} {n : nat} (a b : R) (hab : a ≤ b).
 
   Local Notation V := (fvec (R := R) n).
   Local Notation nV := (inner_norm (dot (n := n))).
@@ -115,3 +121,5 @@ Proof.
   - reflexivity.
   - intros t i _ _. exact (derivable_pt_lim_const (v i) t).
 Qed.
+
+End Classical.

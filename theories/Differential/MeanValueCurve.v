@@ -29,6 +29,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Truncations.Core.
 From Quince.Hierarchy Require Import Operations Notations Monoid CompleteField CRingTactic.
 From Quince.Reals Require Import Axioms Derived Inequalities MinMax Abs
@@ -40,6 +41,11 @@ From Quince.Functional Require Import Normed NormedInstances BoundedLinear.
 From Quince.Differential Require Import FDeriv FDerivChain.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 Section MeanValueCurve.
 
@@ -176,3 +182,5 @@ Example mvi_curve_const (c t : R) (t0 : 0 ≤ t) (t1 : t ≤ 1)
   : Rabs ((fun _ : R => c) t - (fun _ : R => c) 0) ≤ 0 * t
   := mvi_curve Rabs (fun _ => c) (fun _ _ => 0) 0 (fun t _ _ => fderiv_const Rabs Rabs c t)
        (fun _ _ _ => ltac:(rewrite Rabs_R0; exact (Rle_refl _))) t t0 t1.
+
+End Classical.

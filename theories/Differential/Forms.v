@@ -31,6 +31,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Spaces.Nat.Core.
 From Quince.Hierarchy Require Import List FinSets Operations Notations CRingTactic.
 From Quince.Reals Require Import Axioms Pow.
@@ -39,6 +40,11 @@ From Quince.Tensor Require Import Multilinear Alternating IteratedPartialsOpen W
   WedgeComm WedgeAssoc.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Forms *)
 
@@ -147,3 +153,5 @@ Section Examples.
   Proof. rewrite wedge_comm. cbn. cring_paths. Qed.
 
 End Examples.
+
+End Classical.

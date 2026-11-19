@@ -27,6 +27,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Universes.TruncType
   Spaces.Nat.Core.
 From Quince.Hierarchy Require Import FinSets Operations Notations Orders Subsets RangeSum CRingTactic.
@@ -38,6 +39,11 @@ From Quince.Analysis Require Import SmoothStep InfiniteProduct.
 From Quince.Differential Require Import Atlas SmoothBump BumpCover SmoothInv LocalSum.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Least positive terms and positive products *)
 
@@ -61,7 +67,7 @@ Qed.
 
 Section BumpSum.
 
-  Context `{ExcludedMiddle} `{PropResizing} `{Univalence} {M : Type} `{IsTopology M}
+  Context `{PropResizing} {M : Type} `{IsTopology M}
     {n : nat} {I : Type}
     (Uc : I -> M -> HProp) (phi : I -> M -> fvec (R := R) n) (psi : I -> fvec (R := R) n -> M)
     (Vc : I -> fvec (R := R) n -> HProp) `{A : !IsSmoothAtlas Uc phi psi Vc}.
@@ -152,3 +158,5 @@ Section BumpSum.
   Qed.
 
 End BumpSum.
+
+End Classical.

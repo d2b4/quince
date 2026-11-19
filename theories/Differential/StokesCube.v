@@ -33,6 +33,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import List FinSets FinNat Operations Notations Projective CRingTactic.
 From Quince.Reals Require Import Axioms Derived Inequalities Dist Pow.
@@ -49,6 +50,11 @@ From Quince.Differential Require Import Forms ExtDeriv Pullback PullbackExtDeriv
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 #[local] Existing Instance open_R.
 #[local] Existing Instance BoxContinuous.open_vec.
 
@@ -62,7 +68,7 @@ Definition face_jacobian {n k : nat} (J : fvec (R := R) k.+1 -> matrix (R := R) 
   (i : Fin k.+1) (e : R) : fvec (R := R) k -> matrix (R := R) n k
   := fun t r q => J (vec_insert k i e t) r (fskip k i q).
 
-Definition cube_integral `{Univalence} `{ExcludedMiddle} {n k : nat}
+Definition cube_integral {n k : nat}
   (c : fvec (R := R) k -> fvec (R := R) n) (J : fvec (R := R) k -> matrix (R := R) n k)
   (w : form n k) : R
   := integral (lebesgue_vec k)
@@ -98,7 +104,7 @@ Section Coefficients.
 
   (** A form with continuous partials on all of [R]ⁿ has continuous
       coefficients. *)
-  Lemma iscontinuous_form_coeff `{ExcludedMiddle} {n k : nat} (w : form n k)
+  Lemma iscontinuous_form_coeff {n k : nat} (w : form n k)
     (P : list (Fin n) -> form n k) (hP : IsFormPartialsOn (fun _ => Build_HProp Unit) 1 w P)
     (v : Fin k -> fvec (R := R) n)
     : IsContinuous (fun y : Fin n -> R => w y v).
@@ -116,7 +122,7 @@ End Coefficients.
 
 Section Cube.
 
-  Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat}.
+  Context `{HasTrChoice 0 nat}.
 
   (** The integral over the unit cube of a difference on two faces. *)
   Lemma integral_face_minus {k : nat} (f : (Fin k.+1 -> R) -> R) `{!IsContinuous f}
@@ -192,3 +198,5 @@ Proof. reflexivity. Qed.
 Example face_jacobian_identity (t : fvec (R := R) 1)
   : face_jacobian (n := 2) (fun _ r q => kronecker 2 r q) (inr tt) 0 t (inr tt) (inr tt) = 0.
 Proof. exact (kronecker_inr_inl _). Qed.
+
+End Classical.

@@ -25,6 +25,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Universes.TruncType.
 From Quince.Hierarchy Require Import FinSets Operations Notations Field DecField CRingTactic.
 From Quince.Reals Require Import Axioms Derived Pow Order.
@@ -34,6 +35,11 @@ From Quince.Topology Require Import Space RealContinuous EuclideanCompact.
 From Quince.Differential Require Import CkOn SmoothOn SmoothLocal SmoothOne Chart Atlas.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. The derivatives of the reciprocal *)
 
@@ -71,7 +77,7 @@ Example pos_line_at (y : fvec (R := R) 1) : pos_line y = Build_HProp (0 < y fin_
 
 Section Smooth.
 
-  Context `{ExcludedMiddle} `{Funext}.
+  Context `{Funext}.
 
   Lemma isopenvec_pos_line : IsOpenVec pos_line.
   Proof. exact (isopenvec_cylinder fin_last _ (open_R_gt 0)). Qed.
@@ -128,3 +134,5 @@ Section Smooth.
   Qed.
 
 End Smooth.
+
+End Classical.

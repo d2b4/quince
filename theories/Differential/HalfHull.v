@@ -22,6 +22,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import FinSets Operations Notations Subsets CRingTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities.
@@ -34,9 +35,14 @@ From Quince.Differential Require Import CkOn SmoothOn Atlas SmoothPlateau HalfSp
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 Section HalfHull.
 
-  Context `{ExcludedMiddle} `{Funext} {n : nat}.
+  Context `{Funext} {n : nat}.
 
   Local Notation vec := (fvec (R := R) n.+1).
 
@@ -166,3 +172,5 @@ Section HalfHull.
   Qed.
 
 End HalfHull.
+
+End Classical.

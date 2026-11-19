@@ -22,6 +22,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Universes.TruncType.
 From Quince.Hierarchy Require Import FinSets Operations Notations Subsets List CRingTactic.
 From Quince.Combinatorics Require Import ListSum.
@@ -34,6 +35,11 @@ From Quince.Differential Require Import Chart LabelSum SmoothPlateau HalfAtlas H
   HalfForm HalfBump.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. The sweep of a list *)
 
@@ -100,7 +106,7 @@ End Sweep.
 
 Section Partition.
 
-  Context `{ExcludedMiddle} `{PropResizing} `{Univalence} {M : Type} `{IsTopology M}
+  Context `{PropResizing} {M : Type} `{IsTopology M}
     `{!IsHausdorff M} {n : nat} {I : Type}
     (Uc : I -> M -> HProp) (phi : I -> M -> fvec (R := R) n.+1)
     (psi : I -> fvec (R := R) n.+1 -> M) (Vc : I -> fvec (R := R) n.+1 -> HProp)
@@ -203,3 +209,5 @@ Section Partition.
   Qed.
 
 End Partition.
+
+End Classical.

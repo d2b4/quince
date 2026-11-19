@@ -28,6 +28,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import List FinSets Operations Notations Orders Monoid Ring
   Update CRingTactic.
@@ -45,6 +46,11 @@ From Quince.Differential Require Import Forms FormPartials ExtDeriv Pullback For
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 (** Two [fsum]s over [R] that differ only in the proof that [R] is a
     commutative monoid are equal. *)
 Local Ltac fsum_instance :=
@@ -55,7 +61,7 @@ Local Ltac fsum_instance :=
 
 Section PullbackPartials.
 
-  Context `{ExcludedMiddle} `{Funext} {n m k : nat}
+  Context `{Funext} {n m k : nat}
     (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
     (V : fvec (R := R) m -> HProp) (oV : IsOpenVec V)
     (phi : fvec (R := R) n -> fvec (R := R) m) (hphi : MapsInto U V phi)
@@ -273,3 +279,5 @@ Section PullbackPartials.
   Qed.
 
 End PullbackPartials.
+
+End Classical.

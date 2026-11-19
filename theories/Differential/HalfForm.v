@@ -22,6 +22,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import FinSets Operations Notations Update Subsets CRingTactic.
 From Quince.Reals Require Import Axioms.
@@ -33,6 +34,11 @@ From Quince.Differential Require Import CkOn SmoothOn Atlas Forms HalfJacobian H
   HalfHull.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Forms through the charts *)
 
@@ -70,7 +76,7 @@ Qed.
 
 Section HalfForm.
 
-  Context `{ExcludedMiddle} `{Funext} {M : Type} `{Open M} {n : nat} {I : Type}
+  Context `{Funext} {M : Type} `{Open M} {n : nat} {I : Type}
     (Uc : I -> M -> HProp) (phi : I -> M -> fvec (R := R) n.+1)
     (psi : I -> fvec (R := R) n.+1 -> M) (Vc : I -> fvec (R := R) n.+1 -> HProp)
     `{A : !IsHalfAtlas Uc phi psi Vc}.
@@ -219,3 +225,5 @@ Section HalfForm.
   Qed.
 
 End HalfForm.
+
+End Classical.

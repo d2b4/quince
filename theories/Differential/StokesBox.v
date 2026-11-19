@@ -37,6 +37,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import List FinSets FinNat Operations Notations Projective CRingTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Dist Pow.
@@ -52,6 +53,11 @@ From Quince.Differential Require Import Forms FormPartials ExtDeriv ExtDerivExpa
 
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 #[local] Existing Instance open_R.
 #[local] Existing Instance measurable_R.
@@ -75,7 +81,7 @@ Qed.
 
 Section Box.
 
-  Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat}.
+  Context `{HasTrChoice 0 nat}.
 
   Lemma rind_unit_cube_permute (n : nat) (e : Fin n <~> Fin n) (x : Fin n -> R)
     : rind (unit_cube n) (fun i => x (e i)) = rind (unit_cube n) x.
@@ -117,7 +123,7 @@ End Box.
 
 Section Stokes.
 
-  Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat}.
+  Context `{HasTrChoice 0 nat}.
 
   (** A continuous map is integrable on the unit cube, with a factor. *)
   Lemma integrable_unit_cube_scal (n : nat) (c : R) (f : (Fin n -> R) -> R) `{!IsContinuous f}
@@ -173,7 +179,7 @@ End Stokes.
 
 Section Cases.
 
-  Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat}.
+  Context `{HasTrChoice 0 nat}.
 
   (** For a field [F] on [R^(n+1)] with continuous [∂ᵢ Fᵢ], the integral
       of its divergence over the unit cube is the flux through the
@@ -233,3 +239,5 @@ End Cases.
 (** The origin is a corner of the unit cube. *)
 Example unit_cube_zero `{Funext} : unit_cube 2 (fun _ => 0).
 Proof. intro i. exact (Rle_refl _, Rlt_le_incl _ _ Rlt_0_1). Qed.
+
+End Classical.

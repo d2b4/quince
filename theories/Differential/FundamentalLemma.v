@@ -32,6 +32,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Notations OrderedSquares CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities Abs Dist
@@ -41,6 +42,11 @@ From Quince.Analysis Require Import Sequences Continuity Derivatives ExtremeValu
   Integral IntegralLinear IntegralContinuous IntegralPositive ImproperShift
   IntegrationRules Primitive SubstitutionOn.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Variations *)
 
@@ -96,7 +102,7 @@ Example clamp_inside_ab (xi : R -> R) (a b x : R) (ax : a ≤ x) (xb : x ≤ b)
 
 Section Variations.
 
-  Context `{ExcludedMiddle} (a b : R) (hab : a < b).
+  Context (a b : R) (hab : a < b).
 
   Local Definition hab0 : a ≤ b := Rlt_le_incl _ _ hab.
 
@@ -189,3 +195,5 @@ Section Variations.
   Qed.
 
 End Variations.
+
+End Classical.

@@ -32,6 +32,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import FinSets Operations Notations.
 From Quince.Reals Require Import Axioms.
@@ -43,6 +44,11 @@ From Quince.Analysis Require Import FrechetDerivative DirectionalDerivative Open
 From Quince.Differential Require Import CkOn C1Diffeo.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 Section C1On.
 
@@ -91,7 +97,7 @@ End C1On.
 
 Section C1OnLEM.
 
-  Context `{ExcludedMiddle} `{Funext}.
+  Context `{Funext}.
 
   Theorem deriv_of_isckmapon {n m : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
     (K : nat) (g : fvec (R := R) n -> fvec (R := R) m) (hg : IsCkMapOn U (S K) g)
@@ -131,3 +137,5 @@ End C1OnLEM.
 Example isckmapon_idmap `{Funext} (n : nat)
   : IsCkMapOn (fun _ : fvec (R := R) n => Build_HProp Unit) 1 idmap
   := fst (isc1diffeoon_isckmapon _ _ _ _ _ _ (IsC1DiffeoOn0 := isc1diffeoon_idmap n)).
+
+End Classical.

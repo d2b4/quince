@@ -19,6 +19,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import FinSets Operations Notations Subsets CRingTactic.
 From Quince.Combinatorics Require Import ListSum.
@@ -29,6 +30,11 @@ From Quince.Analysis Require Import Derivatives PartialIncrement OpenVec.
 From Quince.Differential Require Import CkOn SmoothOn Orientation.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. The reflection *)
 
@@ -41,7 +47,7 @@ Proof. destruct b; cbn; cring_paths. Qed.
 
 Section Reflect.
 
-  Context `{ExcludedMiddle} `{Funext} {n : nat} (r : Fin n).
+  Context `{Funext} {n : nat} (r : Fin n).
 
   (** The factor on coordinate [a]: the sign of [b] at [r], and [1] elsewhere. *)
   Definition flip_coord (b : Bool) (a : Fin n) : R
@@ -121,7 +127,7 @@ End Reflect.
 (** * 2. Signs *)
 
 (** A real with square [1] is the sign of some [b]. *)
-Lemma sign_of_square `{ExcludedMiddle} (a : R) (ha : a * a = 1) : {b : Bool & a = bool_sign b}.
+Lemma sign_of_square (a : R) (ha : a * a = 1) : {b : Bool & a = bool_sign b}.
 Proof.
   destruct (Rlt_trichotomy 0 a) as [[p | p] | p].
   - exists true. refine (sign_eq a 1 ha (bool_sign_sq true) _).
@@ -143,3 +149,5 @@ Proof.
     rewrite ha, hc. cring_paths. }
   rewrite e. exact (Rplus_lt_0_compat _ _ Rlt_0_1 (Rlt_minus_pos _ _ q)).
 Qed.
+
+End Classical.

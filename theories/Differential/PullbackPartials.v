@@ -25,6 +25,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import List FinSets Operations Notations Monoid Ring Update.
 From Quince.Reals Require Import Axioms.
@@ -38,6 +39,11 @@ From Quince.Differential Require Import Forms FormPartials FormSums Pullback Pul
 
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** Two [fsum]s over [R] that differ only in the proof that [R] is a
     commutative monoid are equal. *)
@@ -88,7 +94,7 @@ Section FormApply.
 
   (** A coefficient of a form of class [C¹] on an open [U] is
       continuous at each point of [U]. *)
-  Lemma continuous_at_form_coeff_on `{ExcludedMiddle} {n k : nat} (U : fvec (R := R) n -> HProp)
+  Lemma continuous_at_form_coeff_on {n k : nat} (U : fvec (R := R) n -> HProp)
     (oU : IsOpenVec U) (w : form n k) (P : list (Fin n) -> form n k)
     (hP : IsFormPartialsOn U 1 w P) (u : Fin k -> fvec (R := R) n) (y : fvec (R := R) n)
     (uy : U y)
@@ -108,7 +114,7 @@ End FormApply.
 
 Section PullbackPartials.
 
-  Context `{ExcludedMiddle} `{Funext} {n m k : nat}
+  Context `{Funext} {n m k : nat}
     (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
     (V : fvec (R := R) m -> HProp) (oV : IsOpenVec V)
     (phi : fvec (R := R) n -> fvec (R := R) m) (hphi : MapsInto U V phi)
@@ -230,3 +236,5 @@ Example pullback_partials_nil {n m k : nat} (phi : fvec (R := R) n -> fvec (R :=
   (Pw : list (Fin m) -> form m k)
   : pullback_partials phi Pphi w Pw nil = pullback phi (fun x i j => Pphi i [j] x) w.
 Proof. reflexivity. Qed.
+
+End Classical.

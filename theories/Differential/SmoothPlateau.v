@@ -19,6 +19,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types ExcludedMiddle Truncations.Core.
 From Quince.Hierarchy Require Import FinSets Notations CRingTactic.
 From Quince.Reals Require Import Axioms Derived Inequalities.
@@ -31,6 +32,11 @@ From Quince.Differential Require Import CkOn CkOnCompose SmoothOn SmoothOne Smoo
   SmoothBump SmoothInv.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. The plateau and its values *)
 
@@ -99,7 +105,7 @@ Qed.
 
 Section Smooth.
 
-  Context `{ExcludedMiddle} `{Funext}.
+  Context `{Funext}.
 
   Local Notation full := (fun _ : fvec (R := R) _ => Build_HProp Unit).
 
@@ -181,3 +187,5 @@ Section Smooth.
   Qed.
 
 End Smooth.
+
+End Classical.

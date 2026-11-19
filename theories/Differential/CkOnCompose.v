@@ -26,6 +26,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import FinSets Operations Notations CRingTactic.
 From Quince.Reals Require Import Axioms.
@@ -36,6 +37,11 @@ From Quince.Analysis Require Import Derivatives FrechetDerivative OpenVec Partia
 From Quince.Differential Require Import CkOn.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. The Leibniz rule *)
 
@@ -60,7 +66,7 @@ End Leibniz.
 
 Section CkOnLEM.
 
-  Context `{ExcludedMiddle} `{Funext}.
+  Context `{Funext}.
 
   (** A [C^{K+1}] map is continuous at each point of [U], as a map into
       [R¹]: its first partials are continuous there. *)
@@ -156,3 +162,5 @@ Section CkOnLEM.
   Proof. intro i. exact (isckon_compose U oU V oV K f (fun w => g w i) hfU hf (hg i)). Qed.
 
 End CkOnLEM.
+
+End Classical.

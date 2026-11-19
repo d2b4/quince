@@ -18,6 +18,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import List FinSets Notations CRingTactic.
 From Quince.Reals Require Import Axioms MinMax.
@@ -33,9 +34,14 @@ From Quince.Differential Require Import SmoothOn Forms ExtDeriv FormSums ChartEx
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 Section Reading.
 
-  Context `{ExcludedMiddle} `{Funext} {n k : nat}.
+  Context `{Funext} {n k : nat}.
 
   Local Notation vec := (fvec (R := R) n.+1).
 
@@ -203,7 +209,7 @@ End Reading.
 
 Section ReadingSmooth.
 
-  Context `{ExcludedMiddle} `{Funext} {n k : nat} (A : fvec (R := R) n.+1 -> HProp)
+  Context `{Funext} {n k : nat} (A : fvec (R := R) n.+1 -> HProp)
     (oA : IsOpenHalf A) (a : form n.+1 k) (ha : IsSmoothHalfReading A a).
 
   Local Notation Da := (half_ext_deriv A oA a ha).
@@ -223,3 +229,5 @@ Section ReadingSmooth.
   Qed.
 
 End ReadingSmooth.
+
+End Classical.

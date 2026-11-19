@@ -18,6 +18,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import FinSets Operations Notations Update CRingTactic.
 From Quince.Reals Require Import Axioms.
@@ -27,6 +28,11 @@ From Quince.Tensor Require Import Multilinear WedgeOne.
 From Quince.Differential Require Import VecInsert.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. The first slot *)
 
@@ -111,3 +117,5 @@ Example fprepend_second {V : Type} (a b : V) : fprepend a (fun _ : Fin 1 => b) (
 
 Example fprepend_first {V : Type} (a b : V) : fprepend a (fun _ : Fin 1 => b) fin_zero = a
   := idpath.
+
+End Classical.

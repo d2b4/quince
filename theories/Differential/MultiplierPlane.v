@@ -29,6 +29,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core.
 From Quince.Hierarchy Require Import Notations CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities Abs AbsTriangle
@@ -37,6 +38,11 @@ From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Continuity ExtremeValue IntermediateValue.
 From Quince.Differential Require Import Lagrangian.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Derivatives at the origin *)
 
@@ -277,3 +283,5 @@ Proof.
     assert (Z : pa * qb = - (pa * - qb)) by cring_paths. rewrite Z, Y. cring_paths.
   - exact (multiplier_plane_pos Psi G pa pb qa qb hP hc hmin p hG).
 Qed.
+
+End Classical.

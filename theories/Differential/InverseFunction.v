@@ -38,6 +38,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core.
 From Quince.Hierarchy Require Import Operations Notations Monoid Group CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities Abs.
@@ -48,6 +49,11 @@ From Quince.Functional Require Import Normed NormedInstances BoundedLinear NormB
 From Quince.Differential Require Import StrictDeriv OperatorInverse.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 Section InverseFunction.
 
@@ -231,3 +237,5 @@ Example ift_step_at (f : R -> R) (y x : R)
   := idpath.
 
 Example ift_radius_at (KB r : R) : ift_radius KB r = r / (2 * (KB + 1)) := idpath.
+
+End Classical.

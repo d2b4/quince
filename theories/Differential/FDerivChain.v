@@ -26,6 +26,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Truncations.Core.
 From Quince.Hierarchy Require Import Operations Notations Monoid Group CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities MinMax Abs.
@@ -35,6 +36,11 @@ From Quince.Functional Require Import Normed NormedInstances BoundedLinear.
 From Quince.Differential Require Import FDeriv.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 Section FDerivChain.
 
@@ -174,3 +180,5 @@ Section FDerivChain.
   Qed.
 
 End FDerivChain.
+
+End Classical.

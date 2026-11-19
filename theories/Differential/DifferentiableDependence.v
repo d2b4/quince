@@ -34,6 +34,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Notations OrderedRing OrderedField CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities.
@@ -47,9 +48,14 @@ From Quince.Differential Require Import PicardMap PicardBounds VariationalEquati
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 Section DifferentiableDependence.
 
-  Context `{Funext} `{ExcludedMiddle} {n : nat} (a b : R) (hab : a ≤ b).
+  Context `{Funext} {n : nat} (a b : R) (hab : a ≤ b).
 
   Local Notation V := (fvec (R := R) n).
   Local Notation nV := (inner_norm (dot (n := n))).
@@ -138,7 +144,7 @@ End DifferentiableDependence.
 
 (** The zero field: [φ y t = y] and [Ψ v t = v], so [y ↦ φ y t] has the identity as its
     derivative. *)
-Example differentiable_dependence_zero `{Funext} `{ExcludedMiddle} {n : nat} (t : R)
+Example differentiable_dependence_zero `{Funext} {n : nat} (t : R)
   (t1 : 0 ≤ t) (t2 : t ≤ 1)
   : HasDerivativeAt (fun y : fvec (R := R) n => y) 0 (fun h => h).
 Proof.
@@ -157,3 +163,5 @@ Proof.
   - intros e pe. refine (tr (1; (Rlt_0_1, fun s u _ _ _ => _))). rewrite !m0, n0.
     exact (Rmult_le_pos _ _ (Rlt_le_incl _ _ pe) (inner_norm_nonneg dot _)).
 Qed.
+
+End Classical.

@@ -25,6 +25,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import FinSets Operations Notations Subsets CRingTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Dist MinMax.
@@ -39,9 +40,14 @@ From Quince.Differential Require Import C1On Chart Atlas ChartJacobian VecPrepen
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 Section BoundaryOrientation.
 
-  Context `{ExcludedMiddle} `{Univalence} {M : Type} `{Open M} {n : nat} {I : Type}
+  Context {M : Type} `{Open M} {n : nat} {I : Type}
     (Uc : I -> M -> HProp) (phi : I -> M -> fvec (R := R) n.+1)
     (psi : I -> fvec (R := R) n.+1 -> M) (Vc : I -> fvec (R := R) n.+1 -> HProp)
     `{!IsHalfAtlas Uc phi psi Vc}.
@@ -134,7 +140,6 @@ End BoundaryOrientation.
 
 Section Examples.
 
-  Context `{ExcludedMiddle} `{Univalence}.
 
   Local Instance open_half_model_inst' (n : nat) : Open (half_model n) := open_half_model n.
 
@@ -160,3 +165,5 @@ Section Examples.
   Qed.
 
 End Examples.
+
+End Classical.

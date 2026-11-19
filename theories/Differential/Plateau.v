@@ -28,6 +28,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics ExcludedMiddle.
 From Quince.Hierarchy Require Import Notations CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities Abs.
@@ -39,18 +40,23 @@ From Quince.Measure Require Import Tent.
 From Quince.Differential Require Import FundamentalLemma.
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 (** * 1. The rising step *)
 
 (** The primitive from [c] of the tent on [[c, c + ε]]. *)
-Definition rise `{ExcludedMiddle} (c e : R) : R -> R
+Definition rise (c e : R) : R -> R
   := primitive (tent c (c + e) (e / 2)) (continuity_pt_tent c (c + e) (e / 2)) c.
 
-Example rise_at_start `{ExcludedMiddle} (c e : R) : rise c e c = 0
+Example rise_at_start (c e : R) : rise c e c = 0
   := primitive_a _ _ c.
 
 Section Rise.
 
-  Context `{ExcludedMiddle} (c e : R) (pe : 0 < e).
+  Context (c e : R) (pe : 0 < e).
 
   Local Definition pw : 0 < e / 2 := Rhalf_pos e pe.
 
@@ -141,16 +147,16 @@ End Rise.
 (** * 2. The plateau *)
 
 (** [rise x · rise (c + d - x)]: [0] outside [[c, d]]. *)
-Definition var_plateau `{ExcludedMiddle} (c d e x : R) : R := rise c e x * rise c e (c + d - x).
+Definition var_plateau (c d e x : R) : R := rise c e x * rise c e (c + d - x).
 
-Definition var_plateau_deriv `{ExcludedMiddle} (c d e x : R) : R
+Definition var_plateau_deriv (c d e x : R) : R
   := tent c (c + e) (e / 2) x * rise c e (c + d - x)
      - rise c e x * tent c (c + e) (e / 2) (c + d - x).
 
-Example plateau_at_start `{ExcludedMiddle} (c d e : R) : var_plateau c d e c = 0.
+Example plateau_at_start (c d e : R) : var_plateau c d e c = 0.
 Proof. unfold var_plateau. rewrite rise_at_start. cring_paths. Qed.
 
-Example plateau_deriv_at_start `{ExcludedMiddle} (c d e : R) (pe : 0 < e)
+Example plateau_deriv_at_start (c d e : R) (pe : 0 < e)
   : var_plateau_deriv c d e c = 0.
 Proof.
   unfold var_plateau_deriv. rewrite rise_at_start, (tent_left c e pe c (Rle_refl c)). cring_paths.
@@ -158,7 +164,7 @@ Qed.
 
 Section Plateau.
 
-  Context `{ExcludedMiddle} (c d e : R) (pe : 0 < e) (hcd : c + e ≤ d - e).
+  Context (c d e : R) (pe : 0 < e) (hcd : c + e ≤ d - e).
 
   (** The height of the plateau is [m²], with [m = rise c ε (c + ε)]. *)
   Local Notation m := (rise c e (c + e)).
@@ -270,3 +276,5 @@ Section Plateau.
   Qed.
 
 End Plateau.
+
+End Classical.

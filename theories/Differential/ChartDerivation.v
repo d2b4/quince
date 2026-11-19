@@ -22,6 +22,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import List FinSets Operations Notations CRingTactic.
 From Quince.Reals Require Import Axioms.
@@ -32,6 +33,11 @@ From Quince.Tensor Require Import IteratedPartialsOpen.
 From Quince.Differential Require Import CkOn CkOnCompose FormSums Chart Atlas Tangent.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. The partial of a smooth map, without choice *)
 
@@ -62,7 +68,7 @@ Example rpartial_value_tr `{Funext} {n : nat} (V : fvec (R := R) n -> HProp) (oV
 
 Section ChartDerivation.
 
-  Context `{ExcludedMiddle} `{Funext} {M : Type} `{Open M} {n : nat} {I : Type}
+  Context `{Funext} {M : Type} `{Open M} {n : nat} {I : Type}
     (Uc : I -> M -> HProp) (phi : I -> M -> fvec (R := R) n) (psi : I -> fvec (R := R) n -> M)
     (Vc : I -> fvec (R := R) n -> HProp) `{A : !IsSmoothAtlas Uc phi psi Vc}.
 
@@ -111,10 +117,12 @@ End ChartDerivation.
 
 (** On [Rⁿ] with its identity chart, [∂/∂xʲ] of the coordinate [xᵏ] is
     [δₖⱼ]. *)
-Example chart_derivation_coord `{ExcludedMiddle} `{Funext} (n : nat) (y : fvec (R := R) n)
+Example chart_derivation_coord `{Funext} (n : nat) (y : fvec (R := R) n)
   (j k : Fin n)
   : (chart_derivation (A := issmoothatlas_id n) (fun _ _ => Build_HProp Unit)
        (fun _ => idmap) (fun _ => idmap) (fun _ _ => Build_HProp Unit)
        tt y tt j).1 ((fun z => z k); issmoothfunction_coord n k)
     = fbasis n k j.
 Proof. apply chart_partial_eq. exact (rpartial_coord k y j). Qed.
+
+End Classical.

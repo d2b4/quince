@@ -27,6 +27,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Fin Operations Notations Orders OrderedRing OrderedField
   Subsets HPropLattice CompleteLattice Projective CRingTactic CFieldTactic.
@@ -41,6 +42,11 @@ From Quince.Differential Require Import C1Diffeo DiffeoMeasurable DiffeoGrid Dif
   DiffeoCells.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. The factor tends to one *)
 
@@ -91,7 +97,7 @@ Qed.
 
 Section Open.
 
-  Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} {n : nat}
+  Context `{HasTrChoice 0 nat} {n : nat}
     (U V : fvec (R := R) n -> HProp) (g h : fvec (R := R) n -> fvec n)
     (Dg Dh : fvec (R := R) n -> matrix (R := R) n n) `{!IsC1DiffeoOn U V g h Dg Dh}.
 
@@ -191,9 +197,11 @@ End Open.
 
 (** * 3. Examples *)
 
-Example good_from_at `{Univalence} {n : nat} (g : fvec (R := R) n -> fvec n)
+Example good_from_at {n : nat} (g : fvec (R := R) n -> fvec n)
   (Dg Dh : fvec (R := R) n -> matrix (R := R) n n) (W : fvec (R := R) n -> HProp)
   (eta eps : R) (m : nat) (y : fvec (R := R) n)
   : good_from g Dg Dh W eta eps m y
     = Build_HProp (W y * forall m', (m <= m')%nat -> sup (good_cell g Dg Dh W eta eps m') y)%type
   := idpath.
+
+End Classical.

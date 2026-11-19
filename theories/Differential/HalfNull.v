@@ -15,6 +15,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import FinSets Operations Notations Subsets Orders Projective CRingTactic.
 From Quince.Reals Require Import Axioms Order Derived Inequalities.
@@ -30,11 +31,16 @@ From Quince.Differential Require Import VecInsert VecPrepend HalfSpace HalfInter
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 #[local] Existing Instance measurable_R.
 
 Section HalfNull.
 
-  Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} {n : nat}.
+  Context `{HasTrChoice 0 nat} {n : nat}.
 
   Local Notation vec := (fvec (R := R) n.+1).
 
@@ -120,3 +126,5 @@ Section HalfNull.
   Qed.
 
 End HalfNull.
+
+End Classical.

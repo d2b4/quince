@@ -21,6 +21,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core
   Colimits.Quotient.
 From Quince.Hierarchy Require Import FinSets Operations Notations.
@@ -32,9 +33,14 @@ From Quince.Differential Require Import CkOn SmoothOn ChartJacobian Forms Pullba
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 Section Homotopy.
 
-  Context `{ExcludedMiddle} `{Funext} {n m : nat}
+  Context `{Funext} {n m : nat}
     (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
     (V : fvec (R := R) m -> HProp) (oV : IsOpenVec V)
     (h : fvec (R := R) n.+1 -> fvec (R := R) m) (hh : MapsInto (cyl_over U) V h)
@@ -102,3 +108,5 @@ Section Homotopy.
   Qed.
 
 End Homotopy.
+
+End Classical.

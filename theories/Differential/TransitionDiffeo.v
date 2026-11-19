@@ -17,6 +17,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import FinSets Operations Notations Subsets.
 From Quince.Reals Require Import Axioms.
@@ -28,9 +29,14 @@ From Quince.Differential Require Import CkOn CkOnCompose Chart Atlas SmoothMap
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 Section TransitionDiffeo.
 
-  Context `{ExcludedMiddle} `{Univalence} {M : Type} `{Open M} {n : nat} {I : Type}
+  Context {M : Type} `{Open M} {n : nat} {I : Type}
     (Uc : I -> M -> HProp) (phi : I -> M -> fvec (R := R) n) (psi : I -> fvec (R := R) n -> M)
     (Vc : I -> fvec (R := R) n -> HProp) `{A : !IsSmoothAtlas Uc phi psi Vc}.
 
@@ -89,10 +95,13 @@ Section TransitionDiffeo.
 End TransitionDiffeo.
 
 (** The one chart of [Rⁿ]: its transition is the identity, a diffeomorphism. *)
-Example isc1diffeoon_transition_id `{ExcludedMiddle} `{Univalence} (n : nat)
+Example isc1diffeoon_transition_id (n : nat)
   : IsC1DiffeoOn (n := n)
       (transition_dom (fun _ _ => Build_HProp Unit) (fun _ => idmap) (fun _ _ => Build_HProp Unit) tt tt)
       (transition_dom (fun _ _ => Build_HProp Unit) (fun _ => idmap) (fun _ _ => Build_HProp Unit) tt tt)
       (transition_map (fun _ => idmap) (fun _ => idmap) tt tt)
       (transition_map (fun _ => idmap) (fun _ => idmap) tt tt) _ _
-  := @isc1diffeoon_transition _ _ _ (open_fvec n) n Unit _ _ _ _ (issmoothatlas_id n) tt tt.
+  := isc1diffeoon_transition (M := fvec n) (H := open_fvec n) (n := n) (I := Unit) _ _ _ _
+       (A := issmoothatlas_id n) tt tt.
+
+End Classical.

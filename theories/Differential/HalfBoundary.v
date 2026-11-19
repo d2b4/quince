@@ -22,6 +22,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import FinSets Operations Notations Subsets CRingTactic.
 From Quince.Reals Require Import Axioms Derived Inequalities Abs Dist MinMax.
@@ -36,9 +37,14 @@ From Quince.Differential Require Import C1On HalfSpace HalfJacobian HalfAtlas.
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 Section Boundary.
 
-  Context `{ExcludedMiddle} `{Funext}.
+  Context `{Funext}.
 
   (** * 1. Smooth inverses preserve the boundary *)
 
@@ -168,15 +174,17 @@ End Boundary.
 
 Section Model.
 
-  Context `{ExcludedMiddle} `{Funext} (n : nat).
+  Context `{Funext} (n : nat).
 
   Example boundary_point_model (x : half_model n)
     : boundary_point (I := Unit) (fun _ (_ : half_model n) => Build_HProp Unit) (fun _ => pr1) x
       <-> x.1 fin_zero = 0.
   Proof.
-    exact (boundary_point_chart (M := half_model n) (H1 := open_half_model n)
+    exact (boundary_point_chart (M := half_model n) (H0 := open_half_model n)
              (fun _ _ => Build_HProp Unit) (fun _ => pr1) (fun _ => half_model_psi n)
              (fun _ => halfspace n) tt x tt).
   Qed.
 
 End Model.
+
+End Classical.

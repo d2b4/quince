@@ -22,6 +22,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import FinSets Operations Notations Update.
 From Quince.Reals Require Import Axioms Derived.
@@ -37,11 +38,16 @@ From Quince.Differential Require Import Forms Chart Atlas Tangent TangentMap
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 (** * 1. Forms through their readings *)
 
 Section Readings.
 
-  Context `{ExcludedMiddle} `{PropResizing} `{Univalence} {M : Type} `{IsTopology M}
+  Context `{PropResizing} {M : Type} `{IsTopology M}
     `{!IsHausdorff M} {n : nat} {I : Type}
     (Uc : I -> M -> HProp) (phi : I -> M -> fvec (R := R) n) (psi : I -> fvec (R := R) n -> M)
     (Vc : I -> fvec (R := R) n -> HProp) `{A : !IsSmoothAtlas Uc phi psi Vc}.
@@ -97,7 +103,7 @@ Qed.
 
 Section Operator.
 
-  Context `{ExcludedMiddle} `{PropResizing} `{Univalence} {M : Type} `{IsTopology M}
+  Context `{PropResizing} {M : Type} `{IsTopology M}
     `{!IsHausdorff M} {n : nat} {I : Type}
     (Uc : I -> M -> HProp) (phi : I -> M -> fvec (R := R) n) (psi : I -> fvec (R := R) n -> M)
     (Vc : I -> fvec (R := R) n -> HProp) `{A : !IsSmoothAtlas Uc phi psi Vc}.
@@ -213,10 +219,12 @@ Section Operator.
 End Operator.
 
 (** The zero form has zero integrand. *)
-Example mcyl_integrand_at `{ExcludedMiddle} `{PropResizing} `{Univalence} {M : Type} `{IsTopology M}
+Example mcyl_integrand_at `{PropResizing} {M : Type} `{IsTopology M}
   `{!IsHausdorff M} {n : nat} {I : Type}
   (Uc : I -> M -> HProp) (phi : I -> M -> fvec (R := R) n) (psi : I -> fvec (R := R) n -> M)
   (Vc : I -> fvec (R := R) n -> HProp) `{A : !IsSmoothAtlas Uc phi psi Vc} {k : nat}
   (p : M) (X : Fin k -> tangent_space psi Vc p) (t : R)
   : mcyl_integrand Uc phi psi Vc (k := k) (fun _ _ => 0) p X t = 0
   := idpath.
+
+End Classical.

@@ -21,6 +21,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import FinSets Operations Notations Subsets Update CRingTactic.
 From Quince.Reals Require Import Axioms Derived Order.
@@ -37,9 +38,14 @@ From Quince.Differential Require Import SmoothOn SmoothLocal Chart Atlas Forms P
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 Section Reading.
 
-  Context `{ExcludedMiddle} `{Univalence} {M : Type} `{Open M} {n : nat} {I : Type}
+  Context {M : Type} `{Open M} {n : nat} {I : Type}
     (Uc : I -> M -> HProp) (phi : I -> M -> fvec (R := R) n.+1)
     (psi : I -> fvec (R := R) n.+1 -> M) (Vc : I -> fvec (R := R) n.+1 -> HProp)
     `{A : !IsHalfAtlas Uc phi psi Vc}.
@@ -149,7 +155,7 @@ End Reading.
 
 Section BoundaryForm.
 
-  Context `{ExcludedMiddle} `{PropResizing} `{Univalence} {M : Type} `{IsTopology M}
+  Context `{PropResizing} {M : Type} `{IsTopology M}
     `{!IsHausdorff M} {n : nat} {I : Type}
     (Uc : I -> M -> HProp) (phi : I -> M -> fvec (R := R) n.+1)
     (psi : I -> fvec (R := R) n.+1 -> M) (Vc : I -> fvec (R := R) n.+1 -> HProp)
@@ -350,3 +356,5 @@ Section BoundaryForm.
   Qed.
 
 End BoundaryForm.
+
+End Classical.

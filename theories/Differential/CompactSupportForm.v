@@ -16,6 +16,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import List FinSets Operations Notations Projective CRingTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Dist.
@@ -30,6 +31,11 @@ From Quince.Differential Require Import Forms FormPartials ExtDeriv ExtDerivExpa
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 (** * 1. Compact support *)
 
 (** [w] vanishes off a box. *)
@@ -43,7 +49,7 @@ Example hascompactsupport_at `{Funext} {n k : nat} (w : form n k)
 
 Section CompactSupport.
 
-  Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat}.
+  Context `{HasTrChoice 0 nat}.
 
   Example hascompactsupport_zero {n k : nat} : HasCompactSupport (fun (_ : fvec (R := R) n) (_ : Fin k -> fvec (R := R) n) => 0)
     := tr (0; fun _ _ _ => idpath).
@@ -151,3 +157,5 @@ Section CompactSupport.
   Qed.
 
 End CompactSupport.
+
+End Classical.

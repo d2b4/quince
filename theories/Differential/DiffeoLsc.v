@@ -24,6 +24,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Fin Operations Notations Orders OrderedRing Subsets
   RangeSum Projective CRingTactic.
@@ -40,13 +41,18 @@ From Quince.Differential Require Import C1Diffeo DiffeoMeasurable DiffeoOpen Det
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 #[local] Existing Instance measurable_ennreal.
 
 Section Lsc.
 
-  Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} {n : nat}
+  Context `{HasTrChoice 0 nat} {n : nat}
     (U V : fvec (R := R) n -> HProp) (g h : fvec (R := R) n -> fvec n)
     (Dg Dh : fvec (R := R) n -> matrix (R := R) n n) `{!IsC1DiffeoOn U V g h Dg Dh}.
 
@@ -195,3 +201,5 @@ Section Lsc.
   Example step_weight_at (m : nat) : (step_weight m).1 = half_pow m := idpath.
 
 End Lsc.
+
+End Classical.

@@ -35,6 +35,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types ExcludedMiddle.
 From Quince.Hierarchy Require Import List ListPairs FinSets FinNat Operations Notations Projective CRingTactic.
 From Quince.Reals Require Import Axioms Pow.
@@ -46,6 +47,11 @@ From Quince.Differential Require Import Forms ExtDeriv StokesCube.
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 (** * 1. Chains and their integrals *)
 
 (** A [k]-cube in [R]ⁿ: a map on [R^k] with its Jacobian. *)
@@ -56,7 +62,6 @@ Definition cube_chain (n k : nat) : Type := list (R * singular_cube n k).
 
 Section Integral.
 
-  Context `{Univalence} `{ExcludedMiddle}.
 
   Definition chain_integral {n k : nat} (s : cube_chain n k) (w : form n k) : R
     := fold_right (fun a acc => fst a * cube_integral (snd a).1 (snd a).2 w + acc) 0 s.
@@ -99,7 +104,6 @@ Fixpoint chain_boundary {n k : nat} (s : cube_chain n k.+1) : cube_chain n k
 
 Section Boundary.
 
-  Context `{Univalence} `{ExcludedMiddle}.
 
   Lemma chain_integral_scale {n k : nat} (a : R) (s : cube_chain n k) (w : form n k)
     : chain_integral (chain_scale a s) w = a * chain_integral s w.
@@ -134,7 +138,7 @@ Definition IsStokesCube {n k : nat} (c : singular_cube n k.+1) : Type
 
 Section Chains.
 
-  Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat}.
+  Context `{HasTrChoice 0 nat}.
 
   Theorem stokes_chain {n k : nat} (w : form n k) (Pw : list (Fin n) -> form n k)
     (hw : IsFormOn (fun _ => Build_HProp Unit) w)
@@ -168,3 +172,5 @@ Example cube_boundary_path {n : nat} (c : singular_cube n 1)
     = (pow (- 1) 0, (face c.1 (inr tt) 1; face_jacobian c.2 (inr tt) 1))
       :: (- pow (- 1) 0, (face c.1 (inr tt) 0; face_jacobian c.2 (inr tt) 0)) :: nil.
 Proof. reflexivity. Qed.
+
+End Classical.

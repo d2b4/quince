@@ -26,6 +26,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Truncations.Core.
 From Quince.Hierarchy Require Import Operations Notations Monoid Group CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities MinMax Abs AbsTriangle.
@@ -35,6 +36,11 @@ From Quince.Functional Require Import Normed NormedInstances BoundedLinear Produ
 From Quince.Differential Require Import FDeriv FDerivChain.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 Lemma bilinear_remainder_step {G : Type} `{Plus G, Zero G, Neg G} `{!IsAbGroup (A := G) plus 0 neg}
   (a b c d : G) : (a + b + (c + d)) - a - (b + c) = d.
@@ -181,3 +187,5 @@ Proof.
   refine (tr (1; (Rlt_le_incl _ _ Rlt_0_1, fun u w => _))).
   rewrite Rmult_1_l, Rabs_mult. exact (Rle_refl _).
 Qed.
+
+End Classical.

@@ -28,6 +28,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics.
 From Quince.Hierarchy Require Import Operations Notations Monoid Group CRingTactic.
 From Quince.Reals Require Import Axioms Derived Inequalities Abs.
@@ -35,6 +36,11 @@ From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import Module ModuleHom.
 From Quince.Functional Require Import Normed NormedInstances BoundedLinear Neumann.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** [A] and [B] are bounded linear and inverse to each other. *)
 Definition IsInverseOp {E F : Type} `{Plus E, Scalar R E} `{Plus F, Scalar R F}
@@ -156,3 +162,5 @@ Example isinverseop_id_R : IsInverseOp Rabs Rabs idmap idmap
 Example perturb_step_at `{Funext} (c v : R)
   : perturb_step idmap idmap (fun x => c * x) v = v - c * v
   := idpath.
+
+End Classical.

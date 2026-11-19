@@ -29,6 +29,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Projective CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities Abs
@@ -42,6 +43,11 @@ From Quince.Differential Require Import WeakLimit.
 
 Local Open Scope hierarchy_scope.
 Local Open Scope type_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** Three distances below [eps / 2 / 2], [eps / 2] and [eps / 2 / 2]
     chain to one below [eps]. *)
@@ -59,7 +65,7 @@ Qed.
 
 Section WeakCompact.
 
-  Context `{Funext} `{ExcludedMiddle} `{HasTrChoice 0 nat} {V : Type}
+  Context `{Funext} `{HasTrChoice 0 nat} {V : Type}
     `{Plus V, Zero V, Neg V, Scalar R V} (ip : V -> V -> R) `{!IsHilbert V ip}
     (e : nat -> V) (he : IsDenseSeq (inner_dist ip) e) (u : nat -> V) (M : R)
     (hb : forall n, inner_norm ip (u n) ≤ M).
@@ -202,3 +208,5 @@ Section WeakCompact.
   Qed.
 
 End WeakCompact.
+
+End Classical.

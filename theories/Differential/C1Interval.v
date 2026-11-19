@@ -27,6 +27,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Monoid CRingTactic.
 From Quince.Reals Require Import Axioms Derived Inequalities Abs.
@@ -36,6 +37,11 @@ From Quince.Analysis Require Import FunctionLimits Continuity Derivatives MeanVa
 From Quince.Topology Require Import IntervalSup.
 From Quince.Functional Require Import Normed NormedInstances.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. The carrier *)
 
@@ -134,7 +140,7 @@ Section C1Interval.
 
   (** * 3. The norm *)
 
-  Context `{ExcludedMiddle} (hab : a ≤ b).
+  Context (hab : a ≤ b).
 
   Definition c1_norm (u : C1ab a b) : R
     := sup_abs (c1_fun u) a b hab
@@ -198,3 +204,5 @@ Section C1Interval.
   Proof. exact (normed_norm_zero Rabs c1_norm). Qed.
 
 End C1Interval.
+
+End Classical.

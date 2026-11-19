@@ -19,6 +19,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Universes.TruncType.
 From Quince.Hierarchy Require Import FinSets Operations Notations Subsets Projective List CRingTactic.
 From Quince.Combinatorics Require Import ListSum ListSumMap.
@@ -31,11 +32,16 @@ From Quince.Differential Require Import Chart Atlas SmoothMap ManifoldForm Manif
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 (** * 1. Through two partitions *)
 
 Section TwoPartitions.
 
-  Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} {M N : Type} `{Open M} `{Open N}
+  Context `{HasTrChoice 0 nat} {M N : Type} `{Open M} `{Open N}
     {n : nat} {I J : Type}
     (Uc : I -> M -> HProp) (phi : I -> M -> fvec (R := R) n) (psi : I -> fvec (R := R) n -> M)
     (Vc : I -> fvec (R := R) n -> HProp) `{AM : !IsSmoothAtlas Uc phi psi Vc}
@@ -122,7 +128,7 @@ End TwoPartitions.
 
 Section Invariance.
 
-  Context `{ExcludedMiddle} `{PropResizing} `{Univalence} `{HasTrChoice 0 nat} {M N : Type}
+  Context `{PropResizing} `{HasTrChoice 0 nat} {M N : Type}
     `{IsTopology M} `{IsTopology N} `{!IsHausdorff M} `{!IsHausdorff N}
     `{!IsSecondCountable M} `{!IsSecondCountable N} {n : nat} {I J : Type} `{IsHSet I} `{IsHSet J}
     (Uc : I -> M -> HProp) (phi : I -> M -> fvec (R := R) n) (psi : I -> fvec (R := R) n -> M)
@@ -179,7 +185,7 @@ End Invariance.
 (** Two oriented atlases of one smooth structure and one orientation give one integral: [w] on
     the second atlas is read on the first through the pullback along the identity. Michor's lemma
     of 10.3. *)
-Theorem manifold_integral_atlas `{ExcludedMiddle} `{PropResizing} `{Univalence} `{HasTrChoice 0 nat}
+Theorem manifold_integral_atlas `{PropResizing} `{HasTrChoice 0 nat}
   {M : Type} `{IsTopology M} `{!IsHausdorff M} `{!IsSecondCountable M} {n : nat} {I J : Type}
   `{IsHSet I} `{IsHSet J}
   (Uc : I -> M -> HProp) (phi : I -> M -> fvec (R := R) n) (psi : I -> fvec (R := R) n -> M)
@@ -201,3 +207,5 @@ Proof.
   exact (manifold_integral_pullback Uc phi psi Vc Uc' phi' psi' Vc' idmap idmap hF hG
            (fun _ => idpath) (fun _ => idpath) w hw hs hc hop hwp hsp hcp hom ho).
 Qed.
+
+End Classical.

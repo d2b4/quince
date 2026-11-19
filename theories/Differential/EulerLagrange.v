@@ -36,6 +36,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Notations CRingTactic.
 From Quince.Reals Require Import Axioms Derived Inequalities Abs Dist.
@@ -46,9 +47,14 @@ From Quince.Analysis Require Import Continuity Derivatives ExtremeValue Integral
 From Quince.Differential Require Import FundamentalLemma Lagrangian.
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 Section EulerLagrange.
 
-  Context `{ExcludedMiddle} (a b : R) (hab : a < b) (Lag Ly Lz : R -> R -> R -> R)
+  Context (a b : R) (hab : a < b) (Lag Ly Lz : R -> R -> R -> R)
     (hL : forall x u z, HasDeriv2 (Lag x) u z (Ly x u z) (Lz x u z))
     (hLc : forall x u z, cont3_at Lag x u z) (hLy : forall x u z, cont3_at Ly x u z)
     (hLz : forall x u z, cont3_at Lz x u z).
@@ -176,3 +182,5 @@ Section EulerLagrange.
   Qed.
 
 End EulerLagrange.
+
+End Classical.

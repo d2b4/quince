@@ -22,6 +22,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import Operations Notations Subsets.
 From Quince.Reals Require Import Axioms.
@@ -30,6 +31,11 @@ From Quince.Topology Require Import Space.
 From Quince.Analysis Require Import OpenVec OpenSubsets.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Charts *)
 
@@ -111,3 +117,5 @@ Defined. (* computes: the Example ischart_id_left *)
 Example ischart_id_left `{Funext} (n : nat) (x : fvec (R := R) n)
   : @chart_left _ (open_fvec n) n _ _ _ _ (ischart_id n) x tt = idpath
   := idpath.
+
+End Classical.

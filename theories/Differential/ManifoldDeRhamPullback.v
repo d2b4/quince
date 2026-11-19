@@ -20,6 +20,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core
   Colimits.Quotient.
 From Quince.Hierarchy Require Import FinSets Operations Notations CRingTactic.
@@ -31,9 +32,14 @@ From Quince.Differential Require Import Chart Atlas SmoothMap Tangent ManifoldFo
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 Section PullbackMap.
 
-  Context `{ExcludedMiddle} `{PropResizing} `{Univalence} {M N : Type} `{IsTopology M}
+  Context `{PropResizing} {M N : Type} `{IsTopology M}
     `{!IsHausdorff M} `{IsTopology N} `{!IsHausdorff N} {n m : nat} {I J : Type}
     (Uc : I -> M -> HProp) (phi : I -> M -> fvec (R := R) n) (psi : I -> fvec (R := R) n -> M)
     (Vc : I -> fvec (R := R) n -> HProp) `{AM : !IsSmoothAtlas Uc phi psi Vc}
@@ -108,7 +114,7 @@ End PullbackMap.
 
 Section Functor.
 
-  Context `{ExcludedMiddle} `{PropResizing} `{Univalence} {M N P : Type} `{IsTopology M}
+  Context `{PropResizing} {M N P : Type} `{IsTopology M}
     `{!IsHausdorff M} `{IsTopology N} `{!IsHausdorff N} `{IsTopology P} `{!IsHausdorff P}
     {n m l : nat} {I J L : Type}
     (Uc : I -> M -> HProp) (phi : I -> M -> fvec (R := R) n) (psi : I -> fvec (R := R) n -> M)
@@ -151,3 +157,5 @@ Section Functor.
   Qed.
 
 End Functor.
+
+End Classical.

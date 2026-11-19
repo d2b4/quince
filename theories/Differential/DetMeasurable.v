@@ -22,6 +22,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Fin Operations Notations Orders Subsets CRingTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle MinMax.
@@ -35,6 +36,11 @@ From Quince.Differential Require Import C1Diffeo.
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 #[local] Existing Instance measurable_ennreal.
@@ -43,7 +49,7 @@ Local Open Scope hierarchy_scope.
 
 Section DetMeasurable.
 
-  Context `{Univalence} `{ExcludedMiddle} {n : nat}
+  Context {n : nat}
     (U V : fvec (R := R) n -> HProp) (g h : fvec (R := R) n -> fvec n)
     (Dg Dh : fvec (R := R) n -> matrix (R := R) n n) `{!IsC1DiffeoOn U V g h Dg Dh}.
 
@@ -147,3 +153,5 @@ Proof.
   assert (e : (0 : R) * 0 = 0) by cring_paths. assert (e' : (1 : R) * 1 = 1) by cring_paths.
   rewrite e, e'. exact Rlt_0_1.
 Qed.
+
+End Classical.

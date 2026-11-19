@@ -22,6 +22,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import FinSets Operations Notations Subsets.
 From Quince.Reals Require Import Axioms Derived Inequalities.
@@ -34,11 +35,16 @@ From Quince.Differential Require Import CkOn SmoothOn SmoothLocal Chart Atlas Ve
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 (** * 1. The smooth atlas *)
 
 Section BoundaryAtlas.
 
-  Context `{ExcludedMiddle} `{Funext}.
+  Context `{Funext}.
 
   Lemma issmoothmapon_fprepend {k : nat} (U : fvec (R := R) k -> HProp) (oU : IsOpenVec U)
     : IsSmoothMapOn U (fun t => fprepend (0 : R) t).
@@ -127,7 +133,7 @@ End Countable.
 
 Section Boundary.
 
-  Context `{ExcludedMiddle} `{Funext} {M : Type} `{Open M} {n : nat} {I : Type}
+  Context `{Funext} {M : Type} `{Open M} {n : nat} {I : Type}
     (Uc : I -> M -> HProp) (phi : I -> M -> fvec (R := R) n.+1).
 
   Global Instance ishausdorff_boundary `{!IsHausdorff M} : IsHausdorff (boundary_space Uc phi)
@@ -149,3 +155,5 @@ Proof.
   change (fprepend (0 : R) t fin_zero ≤ 0).
   rewrite (fprepend_zero (0 : R) t). exact (Rle_refl 0).
 Qed.
+
+End Classical.

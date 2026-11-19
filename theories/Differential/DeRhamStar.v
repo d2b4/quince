@@ -24,6 +24,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core
   Colimits.Quotient.
 From Quince.Hierarchy Require Import FinSets Operations Notations CRingTactic.
@@ -36,9 +37,14 @@ From Quince.Differential Require Import Forms Pullback ClosedForms DeRham DeRham
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 Section Star.
 
-  Context `{ExcludedMiddle} `{Funext} {n : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
+  Context `{Funext} {n : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
     (x0 : fvec (R := R) n) (sU : IsStarShaped U x0).
 
   Local Notation oC := (isopenvec_cyl_over U oU).
@@ -154,6 +160,8 @@ Section Star.
 End Star.
 
 (** The whole of [Rⁿ], star-shaped about any point, has no cohomology above degree [0]. *)
-Example contr_derham_full `{ExcludedMiddle} `{Funext} {n : nat} (x0 : fvec (R := R) n) (k : nat)
+Example contr_derham_full `{Funext} {n : nat} (x0 : fvec (R := R) n) (k : nat)
   : Contr (derham (fun _ : fvec (R := R) n => Build_HProp Unit) k.+1)
   := contr_derham_star _ isopenvec_full x0 (isstarshaped_full x0) k.
+
+End Classical.

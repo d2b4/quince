@@ -34,6 +34,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import List ListSnoc FinSets Operations Notations Orders
   Monoid Ring CRingTactic.
@@ -50,6 +51,11 @@ From Quince.Differential Require Import Forms FormPartials.
 
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. The exterior derivative *)
 
@@ -152,7 +158,7 @@ End ExtDeriv.
 
 Section ExtDerivExtDeriv.
 
-  Context `{ExcludedMiddle} `{Funext}.
+  Context `{Funext}.
 
   (** [dx_l ∧ dx_j = - dx_j ∧ dx_l]. *)
   Lemma wedge_alt_dx_anti {n : nat} (l j : Fin n) (u : Fin (1 + 1)%nat -> fvec (R := R) n)
@@ -249,3 +255,5 @@ Section Examples.
   Qed.
 
 End Examples.
+
+End Classical.

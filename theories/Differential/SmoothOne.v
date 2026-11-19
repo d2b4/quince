@@ -21,6 +21,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core.
 From Quince.Hierarchy Require Import List Fin FinSets Operations Notations CRingTactic.
 From Quince.Reals Require Import Axioms.
@@ -31,6 +32,11 @@ From Quince.Differential Require Import CkOn SmoothLocal.
 
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Towers of derivatives *)
 
@@ -87,3 +93,5 @@ Example issmoothon_coord_one `{Funext} (U : fvec (R := R) 1 -> HProp)
                    | S O => derivable_pt_lim_const 1 t
                    | S (S _) => derivable_pt_lim_const 0 t
                    end) U.
+
+End Classical.

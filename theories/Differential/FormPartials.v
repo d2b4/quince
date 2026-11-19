@@ -19,6 +19,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
 From Quince.Hierarchy Require Import List FinSets Operations Notations Orders Monoid Ring
   Update.
@@ -31,6 +32,11 @@ From Quince.Tensor Require Import Multilinear Alternating.
 From Quince.Differential Require Import Forms.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Finite sums of continuous maps *)
 
@@ -102,3 +108,5 @@ Section FormPartials.
   Qed.
 
 End FormPartials.
+
+End Classical.

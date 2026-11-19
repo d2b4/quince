@@ -23,6 +23,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Universes.TruncType
   Spaces.Nat.Core.
 From Quince.Hierarchy Require Import FinSets Operations Notations Orders Subsets RangeSum
@@ -35,11 +36,16 @@ From Quince.Differential Require Import Atlas BumpCover LocalSum Partition Label
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 (** * 1. Locally summing to one over a list *)
 
 Section Cover.
 
-  Context `{ExcludedMiddle} `{PropResizing} `{Univalence} {M : Type} `{IsTopology M}
+  Context `{PropResizing} {M : Type} `{IsTopology M}
     {n : nat} {I : Type}
     (Uc : I -> M -> HProp) (phi : I -> M -> fvec (R := R) n) (psi : I -> fvec (R := R) n -> M)
     (Vc : I -> fvec (R := R) n -> HProp) `{A : !IsSmoothAtlas Uc phi psi Vc}.
@@ -176,7 +182,7 @@ Section Cover.
 End Cover.
 
 (** With every label [j], [1, 0, 0, ...] gives [φ_j = 1]. *)
-Example cover_fun_first `{ExcludedMiddle} `{PropResizing} `{Univalence} {M : Type}
+Example cover_fun_first `{PropResizing} {M : Type}
   `{IsTopology M} {J : Type} `{IsHSet J} (j : J) (z : M)
   : cover_fun (fun k _ => match k with O => 1 | S _ => 0 end) islocallysumone_first
       (fun _ => Some j) j z = 1.
@@ -189,7 +195,7 @@ Qed.
 (** Michor's Theorem 1.5: an open cover of a Hausdorff manifold with a
     countable base has a smooth partition of unity indexed by the
     cover, each [ρ_j] a bump in [W j]. *)
-Theorem smooth_partition_of_unity_cover `{ExcludedMiddle} `{PropResizing} `{Univalence}
+Theorem smooth_partition_of_unity_cover `{PropResizing}
   {M : Type} `{IsTopology M} `{!IsHausdorff M} {n : nat} {I : Type}
   (Uc : I -> M -> HProp) (phi : I -> M -> fvec (R := R) n) (psi : I -> fvec (R := R) n -> M)
   (Vc : I -> fvec (R := R) n -> HProp) `{A : !IsSmoothAtlas Uc phi psi Vc}
@@ -212,3 +218,5 @@ Proof.
                                             cover_fun_support psi Vc W rho hr a ha j),
                                   cover_fun_sum psi Vc W rho hr a ha))).
 Qed.
+
+End Classical.

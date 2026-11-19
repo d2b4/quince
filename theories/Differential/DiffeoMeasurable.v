@@ -20,6 +20,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Subsets HPropLattice.
 From Quince.Reals Require Import Axioms.
@@ -31,6 +32,11 @@ From Quince.Differential Require Import C1Diffeo.
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 #[local] Existing Instance open_R.
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
@@ -39,7 +45,7 @@ Local Open Scope hierarchy_scope.
 
 Section DiffeoMeasurable.
 
-  Context `{Univalence} `{ExcludedMiddle} {n : nat} (U V : fvec (R := R) n -> HProp)
+  Context {n : nat} (U V : fvec (R := R) n -> HProp)
     (g h : fvec (R := R) n -> fvec n) (Dg Dh : fvec (R := R) n -> matrix (R := R) n n)
     `{!IsC1DiffeoOn U V g h Dg Dh}.
 
@@ -94,9 +100,11 @@ End DiffeoMeasurable.
 
 (** * 2. Examples *)
 
-Example diffeo_ext_in `{Univalence} `{ExcludedMiddle} {n : nat} (V : fvec (R := R) n -> HProp)
+Example diffeo_ext_in {n : nat} (V : fvec (R := R) n -> HProp)
   (h : fvec n -> fvec n) (y : fvec n) (v : V y)
   : diffeo_ext V h y = h y.
 Proof.
   unfold diffeo_ext. destruct (LEM (V y) _) as [v' | nv]; [reflexivity | exact (Empty_rec (nv v))].
 Qed.
+
+End Classical.

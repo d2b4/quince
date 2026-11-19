@@ -20,6 +20,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Universes.TruncType.
 From Quince.Hierarchy Require Import FinSets Operations Notations Subsets CRingTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities.
@@ -32,10 +33,15 @@ From Quince.Differential Require Import Chart SmoothPlateau ClosedBall HalfSpace
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 (** The half-space is closed, so a closed half-ball is compact. *)
 Section HalfBallCompact.
 
-  Context `{ExcludedMiddle} `{Univalence} {n : nat}.
+  Context {n : nat}.
 
   Lemma halfspace_closed : @closed _ _ (open_fvec n.+1) (halfspace n).
   Proof.
@@ -69,7 +75,7 @@ End HalfBallCompact.
 
 Section HalfBump.
 
-  Context `{ExcludedMiddle} `{PropResizing} `{Univalence} {M : Type} `{IsTopology M}
+  Context `{PropResizing} {M : Type} `{IsTopology M}
     `{!IsHausdorff M} {n : nat} {I : Type}
     (Uc : I -> M -> HProp) (phi : I -> M -> fvec (R := R) n.+1)
     (psi : I -> fvec (R := R) n.+1 -> M) (Vc : I -> fvec (R := R) n.+1 -> HProp)
@@ -217,3 +223,5 @@ Section HalfBump.
   Qed.
 
 End HalfBump.
+
+End Classical.

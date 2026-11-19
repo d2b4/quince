@@ -26,6 +26,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import FinSets Operations Notations Monoid Group
   OrderedRing OrderedField CRingTactic CFieldTactic.
@@ -41,6 +42,11 @@ From Quince.Functional Require Import Normed NormedInstances ContinuousNormed Co
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 (** [f] is jointly continuous: near [(t, y)] its values are near [f t y]. *)
 Definition IsContinuousField `{Funext} {n : nat} (f : R -> fvec (R := R) n -> fvec (R := R) n) : Type
   := forall (t : R) (y : fvec (R := R) n) (e : R), 0 < e
@@ -50,7 +56,7 @@ Definition IsContinuousField `{Funext} {n : nat} (f : R -> fvec (R := R) n -> fv
 
 Section PicardMap.
 
-  Context `{Funext} `{ExcludedMiddle} {n : nat} (a b : R) (hab : a ≤ b).
+  Context `{Funext} {n : nat} (a b : R) (hab : a ≤ b).
 
   Local Notation V := (fvec (R := R) n).
   Local Notation nV := (inner_norm (dot (n := n))).
@@ -226,3 +232,5 @@ Proof.
   intros t y e he. refine (tr (1; (Rlt_0_1, fun s z _ _ => _))).
   rewrite (group_inv_r (op := plus)), (normed_norm_zero Rabs (inner_norm dot)). exact he.
 Qed.
+
+End Classical.

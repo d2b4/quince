@@ -22,6 +22,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import List FinSets Operations Notations Update CRingTactic.
 From Quince.Reals Require Import Axioms.
@@ -33,6 +34,11 @@ From Quince.Differential Require Import CkOn SmoothOn SmoothLocal Forms ExtDeriv
 
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Closed and exact forms *)
 
@@ -76,7 +82,7 @@ End Definitions.
 
 Section Deriv.
 
-  Context `{ExcludedMiddle} `{Funext} {n : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U).
+  Context `{Funext} {n : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U).
 
   Lemma isformderivon_partials {k : nat} (K : nat) (w : form n k) (P : list (Fin n) -> form n k)
     (hP : IsFormPartialsOn U K.+1 w P) : IsFormDerivOn U w (fun j => P [j]).
@@ -215,3 +221,5 @@ Section Deriv.
   Qed.
 
 End Deriv.
+
+End Classical.

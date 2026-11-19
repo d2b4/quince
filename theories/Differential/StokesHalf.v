@@ -20,6 +20,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import List FinSets Operations Notations Projective CRingTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Dist Pow.
@@ -36,6 +37,11 @@ From Quince.Differential Require Import Forms ExtDeriv VecInsert VecPrepend
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 #[local] Existing Instance open_R.
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
@@ -45,7 +51,7 @@ Local Open Scope list_scope.
 
 Section Stokes.
 
-  Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} {n : nat}
+  Context `{HasTrChoice 0 nat} {n : nat}
     (w : form n.+1 n) (P : list (Fin n.+1) -> form n.+1 n)
     (hw : IsFormOn (fun _ => Build_HProp Unit) w)
     (hP : IsFormPartialsOn (fun _ => Build_HProp Unit) 1 w P)
@@ -148,7 +154,7 @@ End Stokes.
 
 Section Theorems.
 
-  Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat}.
+  Context `{HasTrChoice 0 nat}.
 
   (** Sjamaar's step 1, with Michor's half-space. *)
   Theorem stokes_halfspace {n : nat} (w : form n.+1 n) (P : list (Fin n.+1) -> form n.+1 n)
@@ -178,3 +184,5 @@ Section Theorems.
   Qed.
 
 End Theorems.
+
+End Classical.

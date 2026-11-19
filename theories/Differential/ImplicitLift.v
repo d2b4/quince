@@ -25,6 +25,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core.
 From Quince.Hierarchy Require Import Operations Notations Monoid Group.
 From Quince.Reals Require Import Axioms Derived Inequalities MinMax Abs.
@@ -33,6 +34,11 @@ From Quince.Functional Require Import Normed NormedInstances BoundedLinear Produ
 From Quince.Differential Require Import FDeriv StrictDeriv InverseFunctionDeriv.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. The lift and its derivative *)
 
@@ -139,3 +145,5 @@ Example implicit_lift_at (f : R * R -> R) (x y : R) : implicit_lift f (x, y) = (
 Example lift_inverse_at (D : R * R -> R) (C : R -> R) (u z : R)
   : lift_inverse D C (u, z) = (u, C (z - D (u, 0)))
   := idpath.
+
+End Classical.

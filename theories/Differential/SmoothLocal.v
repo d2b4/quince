@@ -28,6 +28,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import List FinSets Operations Notations Orders Subsets.
 From Quince.Reals Require Import Axioms.
@@ -38,6 +39,11 @@ From Quince.Differential Require Import CkOn SmoothOn.
 
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Restriction and agreement *)
 
@@ -117,7 +123,7 @@ Defined. (* data: local_family reads its value *)
 
 Section Glue.
 
-  Context `{ExcludedMiddle} `{Funext}.
+  Context `{Funext}.
 
   (** The glued family: [local_value] on [U], [0] off it. *)
   Definition local_family {n : nat} (U : fvec (R := R) n -> HProp) (f : fvec (R := R) n -> R)
@@ -198,3 +204,5 @@ Section Glue.
   Qed.
 
 End Glue.
+
+End Classical.

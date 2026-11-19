@@ -22,6 +22,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import FinSets Operations Notations Subsets.
 From Quince.Reals Require Import Axioms Derived Inequalities.
@@ -31,6 +32,11 @@ From Quince.Topology Require Import Space Subspace.
 From Quince.Differential Require Import SmoothOn Chart HalfSpace.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Charts and atlases with boundary *)
 
@@ -115,7 +121,7 @@ Example open_half_model_at (n : nat) (V : half_model n -> HProp)
 
 Section Model.
 
-  Context `{ExcludedMiddle} `{Funext} (n : nat).
+  Context `{Funext} (n : nat).
 
   Local Instance open_half_model_inst : Open (half_model n) := open_half_model n.
 
@@ -179,3 +185,5 @@ Section Model.
     := half_model_psi_on x.1 x.2.
 
 End Model.
+
+End Classical.

@@ -27,6 +27,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Truncations.Core.
 From Quince.Hierarchy Require Import Operations Notations Monoid Group CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Positivity Order Inequalities Abs Dist.
@@ -37,6 +38,11 @@ From Quince.Functional Require Import Normed NormedInstances BoundedLinear.
 From Quince.Differential Require Import FDeriv.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. The Gâteaux derivative *)
 
@@ -172,3 +178,5 @@ Example hasgateauxat_unfold (J : R -> R) (y : R) (dJ : R -> R)
 
 Example hasgateauxat_id (x : R) : HasGateauxAt (fun y : R => y) x (fun v => v).
 Proof. exact (fderiv_gateaux Rabs _ x _ (hasfderivat_id x)). Qed.
+
+End Classical.

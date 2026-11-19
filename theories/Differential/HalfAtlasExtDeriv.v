@@ -17,6 +17,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import List FinSets Notations Subsets CRingTactic.
 From Quince.Reals Require Import Axioms.
@@ -33,9 +34,14 @@ From Quince.Differential Require Import CkOn C1On SmoothOn Atlas ExtDeriv FormSu
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 Section HalfD.
 
-  Context `{ExcludedMiddle} `{Funext} {M : Type} `{Open M} {n : nat} {I : Type}
+  Context `{Funext} {M : Type} `{Open M} {n : nat} {I : Type}
     (Uc : I -> M -> HProp) (phi : I -> M -> fvec (R := R) n.+1)
     (psi : I -> fvec (R := R) n.+1 -> M) (Vc : I -> fvec (R := R) n.+1 -> HProp)
     `{A : !IsHalfAtlas Uc phi psi Vc}.
@@ -76,7 +82,7 @@ Section HalfD.
     (hK : IsHalfSupportedIn psi Vc w K) : IsHalfSupportedIn psi Vc (half_d w hs) K.
   Proof.
     intros i y vy nk v.
-    pose proof (snd (@hchart_open_image _ _ _ (Uc i) (phi i) (psi i) (Vc i) (hatlas_chart i)
+    pose proof (snd (hchart_open_image (IsHalfChart := hatlas_chart i)
                        (fun x => Build_HProp (~ K x)) cK) y (vy, nk)) as h.
     strip_truncations. destruct h as [r [pr hr]].
     refine (half_ext_deriv_vanish (Vc i) (oV i) (w i) (hs i) y vy r pr _ v).
@@ -200,7 +206,7 @@ End HalfD.
 
 Section HalfDCompact.
 
-  Context `{ExcludedMiddle} `{PropResizing} `{Univalence} {M : Type} `{IsTopology M}
+  Context `{PropResizing} {M : Type} `{IsTopology M}
     `{!IsHausdorff M} {n : nat} {I : Type}
     (Uc : I -> M -> HProp) (phi : I -> M -> fvec (R := R) n.+1)
     (psi : I -> fvec (R := R) n.+1 -> M) (Vc : I -> fvec (R := R) n.+1 -> HProp)
@@ -217,3 +223,5 @@ Section HalfDCompact.
   Qed.
 
 End HalfDCompact.
+
+End Classical.

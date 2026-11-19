@@ -30,6 +30,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import FinSets Notations OrderedRing OrderedField CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities Abs Dist MinMax.
@@ -45,6 +46,11 @@ From Quince.Functional Require Import Normed NormedInstances ContinuousNormed
 From Quince.Differential Require Import PicardMap PicardBounds PicardLindelof.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Continuity from the coordinates *)
 
@@ -63,7 +69,7 @@ Qed.
 
 Section PicardUnique.
 
-  Context `{Funext} `{ExcludedMiddle} {n : nat} (a b : R) (hab : a ≤ b).
+  Context `{Funext} {n : nat} (a b : R) (hab : a ≤ b).
 
   Local Notation V := (fvec (R := R) n).
   Local Notation nV := (inner_norm (dot (n := n))).
@@ -205,7 +211,7 @@ End PicardUnique.
     assumed to stay in it, [T₀] is [picard_time], and [f] is continuous on all of [R × Rⁿ].
     Differential/PicardDependence's [ivp_unique_lipschitz] drops the ball for a field
     Lipschitz on all of [[a, b] × Rⁿ]. *)
-Theorem picard_lindelof_unique `{Funext} `{ExcludedMiddle} {n : nat}
+Theorem picard_lindelof_unique `{Funext} {n : nat}
   (f : R -> fvec (R := R) n -> fvec (R := R) n) (cf : IsContinuousField f) (t0 : R)
   (x0 : fvec (R := R) n) (T delta M L : R) (T0 : 0 < T) (delta0 : 0 < delta) (M0 : 0 ≤ M)
   (L0 : 0 ≤ L)
@@ -244,3 +250,5 @@ Example sol_fun_at `{Funext} {n : nat} (a b : R) (X : R -> fvec (R := R) n)
   (t : {s : R & closed_interval a b s})
   : sol_fun a b X t = X t.1
   := idpath.
+
+End Classical.

@@ -19,6 +19,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import List FinSets Operations Notations CRingTactic.
 From Quince.Reals Require Import Axioms.
@@ -32,6 +33,11 @@ From Quince.Differential Require Import CkOn SmoothOn Forms Pullback ChartExtDer
 
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. The inclusion at height [e] *)
 
@@ -88,7 +94,7 @@ End Inclusion.
 
 Section Inclusion'.
 
-  Context `{ExcludedMiddle} `{Funext} {n : nat}.
+  Context `{Funext} {n : nat}.
 
   Lemma issmoothmapon_cyl_point (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U) (e : R)
     : IsSmoothMapOn U (fun x => cyl_point x e).
@@ -126,7 +132,7 @@ Qed.
 
 Section Operator.
 
-  Context `{ExcludedMiddle} `{Funext} {n k : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
+  Context `{Funext} {n k : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
     (eta : form n.+1 k.+1) (he : IsSmoothFormOn (cyl_over U) eta).
 
   Lemma cyl_op_exists : {kap : form n k & IsCylinderOp U eta kap}.
@@ -182,3 +188,5 @@ Section Operator.
   Qed.
 
 End Operator.
+
+End Classical.

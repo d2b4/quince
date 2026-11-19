@@ -18,6 +18,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import List FinSets Operations Notations CRingTactic.
 From Quince.Reals Require Import Axioms Pow.
@@ -30,6 +31,11 @@ From Quince.Differential Require Import Forms FormPartials VecPrepend PrependAlt
 
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Integrals of forms *)
 
@@ -72,7 +78,7 @@ End IntegralForm.
 
 Section Partials.
 
-  Context `{ExcludedMiddle} `{Funext} {n k : nat} (U : fvec (R := R) n -> HProp)
+  Context `{Funext} {n k : nat} (U : fvec (R := R) n -> HProp)
     (oU : IsOpenVec U) (x0 : fvec (R := R) n) (sU : IsStarShaped U x0)
     (w : form n k.+1) (hw : IsFormOn U w)
     (P : list (Fin n) -> form n k.+1) (hP : IsFormPartialsOn U 1 w P).
@@ -140,3 +146,5 @@ Example homotopy_op_partial_integrand_at {n k : nat} (x0 : fvec (R := R) n) (w :
     = pow 0 k * (0 * P [j] (radial_point x0 x 0) (fprepend (x - x0) v)
                  + w (radial_point x0 x 0) (fprepend (fbasis n j) v))
   := idpath.
+
+End Classical.

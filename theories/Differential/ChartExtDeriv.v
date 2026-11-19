@@ -23,6 +23,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import List FinSets Operations Notations Subsets Monoid Ring.
 From Quince.Reals Require Import Axioms.
@@ -38,11 +39,16 @@ From Quince.Differential Require Import CkOn SmoothOn SmoothSum Forms
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 (** * 1. The family of partials of a smooth form *)
 
 Section FormFamily.
 
-  Context `{ExcludedMiddle} `{Funext} {n k : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
+  Context `{Funext} {n k : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
     (w : form n k) (hs : forall v, IsSmoothOn U (fun y => w y v)).
 
   (** Each coefficient's glued family, assembled over the vectors. *)
@@ -70,7 +76,7 @@ Section FormFamily.
 End FormFamily.
 
 (** [d] of a family of forms with smooth coefficients has smooth coefficients. *)
-Theorem issmoothon_ext_deriv `{ExcludedMiddle} `{Funext} {n k : nat}
+Theorem issmoothon_ext_deriv `{Funext} {n k : nat}
   (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U) (D : Fin n -> form n k)
   (hD : forall j v, IsSmoothOn U (fun y => D j y v)) (v : Fin k.+1 -> fvec (R := R) n)
   : IsSmoothOn U (fun y => ext_deriv D y v).
@@ -87,7 +93,7 @@ Qed.
 
 (** If [a = τ* b] on [U], for a smooth [τ] and its Jacobian [J], then
     [d a = τ* (d b)] on [U], for any partials of [a] and [b]. *)
-Theorem ext_deriv_of_pullback_on `{ExcludedMiddle} `{Funext} {n m k : nat}
+Theorem ext_deriv_of_pullback_on `{Funext} {n m k : nat}
   (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
   (V : fvec (R := R) m -> HProp) (oV : IsOpenVec V)
   (tau : fvec (R := R) n -> fvec (R := R) m) (htau : MapsInto U V tau)
@@ -124,7 +130,7 @@ Qed.
 
 Section ChartExtDeriv.
 
-  Context `{ExcludedMiddle} `{Univalence} {M : Type} `{Open M} {n : nat} {I : Type}
+  Context {M : Type} `{Open M} {n : nat} {I : Type}
     (Uc : I -> M -> HProp) (phi : I -> M -> fvec (R := R) n) (psi : I -> fvec (R := R) n -> M)
     (Vc : I -> fvec (R := R) n -> HProp) `{A : !IsSmoothAtlas Uc phi psi Vc}.
 
@@ -182,7 +188,7 @@ End ChartExtDeriv.
 
 Section Pullback.
 
-  Context `{ExcludedMiddle} `{Univalence} {M N : Type} `{Open M} `{Open N} {n m : nat} {I J : Type}
+  Context {M N : Type} `{Open M} `{Open N} {n m : nat} {I J : Type}
     (Uc : I -> M -> HProp) (phi : I -> M -> fvec (R := R) n) (psi : I -> fvec (R := R) n -> M)
     (Vc : I -> fvec (R := R) n -> HProp) `{AM : !IsSmoothAtlas Uc phi psi Vc}
     (Uc' : J -> N -> HProp) (phi' : J -> N -> fvec (R := R) m) (psi' : J -> fvec (R := R) m -> N)
@@ -233,7 +239,7 @@ End Pullback.
 
 Section Transition.
 
-  Context `{ExcludedMiddle} `{Univalence} {M : Type} `{Open M} {n : nat} {I : Type}
+  Context {M : Type} `{Open M} {n : nat} {I : Type}
     (Uc : I -> M -> HProp) (phi : I -> M -> fvec (R := R) n) (psi : I -> fvec (R := R) n -> M)
     (Vc : I -> fvec (R := R) n -> HProp) `{A : !IsSmoothAtlas Uc phi psi Vc}
     (hid : IsSmoothMap psi Vc Uc phi idmap).
@@ -252,3 +258,5 @@ Section Transition.
   Qed.
 
 End Transition.
+
+End Classical.

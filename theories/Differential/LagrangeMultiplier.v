@@ -35,6 +35,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Monoid Group CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities Abs.
@@ -46,6 +47,11 @@ From Quince.Differential Require Import FDeriv Gateaux Lagrangian MultiplierPlan
   ActionDerivative.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Functionals on planes *)
 
@@ -168,7 +174,7 @@ End Plane.
 
 Section Constraint.
 
-  Context `{Funext} `{ExcludedMiddle} (a b : R) (hab : a ≤ b).
+  Context `{Funext} (a b : R) (hab : a ≤ b).
 
   Local Notation nrm := (c1_norm a b hab).
 
@@ -224,3 +230,5 @@ Section Constraint.
   Qed.
 
 End Constraint.
+
+End Classical.

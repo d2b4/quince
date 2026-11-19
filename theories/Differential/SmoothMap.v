@@ -28,6 +28,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import FinSets Operations Notations Subsets.
 From Quince.Reals Require Import Axioms.
@@ -37,6 +38,11 @@ From Quince.Analysis Require Import OpenVec OpenSubsets.
 From Quince.Differential Require Import CkOn SmoothOn SmoothLocal Chart Atlas.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Smooth maps *)
 
@@ -58,7 +64,7 @@ Example issmoothmap_at {M N : Type} `{Open M} `{Open N} {n m : nat} {I J : Type}
   := idpath.
 
 (** The identity reads as the transitions. *)
-Lemma issmoothmap_idmap `{ExcludedMiddle} `{Funext} {M : Type} `{Open M} {n : nat} {I : Type}
+Lemma issmoothmap_idmap `{Funext} {M : Type} `{Open M} {n : nat} {I : Type}
   (Uc : I -> M -> HProp) (phi : I -> M -> fvec (R := R) n) (psi : I -> fvec (R := R) n -> M)
   (Vc : I -> fvec (R := R) n -> HProp) `{!IsSmoothAtlas Uc phi psi Vc}
   : IsSmoothMap psi Vc Uc phi idmap.
@@ -68,7 +74,7 @@ Proof. exact (fun V oV => oV, fun i j => atlas_smooth i j). Qed.
 
 Section Compose.
 
-  Context `{ExcludedMiddle} `{Funext} {M N P : Type} `{Open M} `{Open N} `{Open P}
+  Context `{Funext} {M N P : Type} `{Open M} `{Open N} `{Open P}
     {n m p : nat} {I J L : Type}
     (Uc : I -> M -> HProp) (phi : I -> M -> fvec (R := R) n) (psi : I -> fvec (R := R) n -> M)
     (Vc : I -> fvec (R := R) n -> HProp) `{AM : !IsSmoothAtlas Uc phi psi Vc}
@@ -148,8 +154,11 @@ End Compose.
 (** * 3. Examples *)
 
 (** The identity of [Rⁿ], with its one chart, is smooth. *)
-Example issmoothmap_idmap_fvec `{ExcludedMiddle} `{Funext} (n : nat)
+Example issmoothmap_idmap_fvec `{Funext} (n : nat)
   : @IsSmoothMap (fvec (R := R) n) (fvec (R := R) n) (open_fvec n) (open_fvec n) n n Unit Unit
       (fun _ => idmap) (fun _ _ => Build_HProp Unit) (fun _ _ => Build_HProp Unit)
       (fun _ => idmap) idmap
-  := @issmoothmap_idmap _ _ _ (open_fvec n) n Unit _ _ _ _ (issmoothatlas_id n).
+  := issmoothmap_idmap (M := fvec n) (n := n) (I := Unit) _ _ _ _
+       (IsSmoothAtlas0 := issmoothatlas_id n).
+
+End Classical.

@@ -16,6 +16,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import FinSets Operations Notations Update CRingTactic.
 From Quince.Reals Require Import Axioms.
@@ -26,6 +27,11 @@ From Quince.Tensor Require Import Multilinear Alternating AlternatingDet WedgeOn
 From Quince.Differential Require Import VecInsert VecPrepend PrependAlternating.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 Section DetFirstRow.
 
@@ -144,3 +150,5 @@ End DetFirstRow.
 Example det_first_row_one `{Funext} (A : matrix (R := R) 1 1)
   : det A = A fin_zero fin_zero * det (fun l k => A (fskip 0 fin_zero l) (fskip 0 fin_zero k))
   := det_first_row A (fun q => Empty_rec q).
+
+End Classical.

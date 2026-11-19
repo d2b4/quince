@@ -16,6 +16,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import FinSets Operations Notations.
 From Quince.Reals Require Import Axioms.
@@ -25,9 +26,14 @@ From Quince.Differential Require Import Atlas SmoothMap Tangent.
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 Section TangentMap.
 
-  Context `{ExcludedMiddle} `{Funext} {M N : Type} `{Open M} `{Open N} {n m : nat} {I J : Type}
+  Context `{Funext} {M N : Type} `{Open M} `{Open N} {n m : nat} {I J : Type}
     (Uc : I -> M -> HProp) (phi : I -> M -> fvec (R := R) n) (psi : I -> fvec (R := R) n -> M)
     (Vc : I -> fvec (R := R) n -> HProp) `{AM : !IsSmoothAtlas Uc phi psi Vc}
     (Uc' : J -> N -> HProp) (phi' : J -> N -> fvec (R := R) m) (psi' : J -> fvec (R := R) m -> N)
@@ -73,7 +79,7 @@ End TangentMap.
 
 Section Functorial.
 
-  Context `{ExcludedMiddle} `{Funext} {M N P : Type} `{Open M} `{Open N} `{Open P}
+  Context `{Funext} {M N P : Type} `{Open M} `{Open N} `{Open P}
     {n m l : nat} {I J L : Type}
     (Uc : I -> M -> HProp) (phi : I -> M -> fvec (R := R) n) (psi : I -> fvec (R := R) n -> M)
     (Vc : I -> fvec (R := R) n -> HProp) `{AM : !IsSmoothAtlas Uc phi psi Vc}
@@ -105,3 +111,5 @@ Section Functorial.
   Qed.
 
 End Functorial.
+
+End Classical.

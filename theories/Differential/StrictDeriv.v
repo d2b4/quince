@@ -20,6 +20,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Truncations.Core.
 From Quince.Hierarchy Require Import Operations Notations.
 From Quince.Reals Require Import Axioms Derived MinMax Abs.
@@ -28,6 +29,11 @@ From Quince.Functional Require Import Normed BoundedLinear.
 From Quince.Differential Require Import FDeriv MeanValueIneq.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Strict differentiability *)
 
@@ -69,3 +75,5 @@ Example isstrictat_unfold (f A : R -> R) (x0 : R)
            (forall u w, Rabs (u - x0) < d -> Rabs (w - x0) < d
             -> Rabs ((f u - A u) - (f w - A w)) ≤ eps * Rabs (u - w))}
   := idpath.
+
+End Classical.

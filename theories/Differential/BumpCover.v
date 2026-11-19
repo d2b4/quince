@@ -29,6 +29,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Universes.TruncType.
 From Quince.Hierarchy Require Import FinSets Operations Notations Orders Subsets Projective CRingTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities.
@@ -40,6 +41,11 @@ From Quince.Topology Require Import Space Base FilterLimit Compact Interior Real
 From Quince.Differential Require Import CkOn CkOnCompose Chart Atlas ChartBump ClosedBall.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** A radius whose square is below a given positive bound. *)
 Lemma small_radius (e : R) (pe : 0 < e) : {r : R & ((0 < r) * (r * r < e))%type}.
@@ -56,7 +62,7 @@ Qed.
 
 Section BumpCover.
 
-  Context `{ExcludedMiddle} `{PropResizing} `{Univalence} {M : Type} `{IsTopology M}
+  Context `{PropResizing} {M : Type} `{IsTopology M}
     `{!IsHausdorff M} {n : nat} {I : Type}
     (Uc : I -> M -> HProp) (phi : I -> M -> fvec (R := R) n) (psi : I -> fvec (R := R) n -> M)
     (Vc : I -> fvec (R := R) n -> HProp) `{A : !IsSmoothAtlas Uc phi psi Vc}.
@@ -142,3 +148,5 @@ Section BumpCover.
   Qed.
 
 End BumpCover.
+
+End Classical.

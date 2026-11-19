@@ -25,6 +25,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import FinSets Operations Notations Subsets Projective List CRingTactic.
 From Quince.Combinatorics Require Import ListSum ListSumMap.
@@ -38,11 +39,16 @@ From Quince.Differential Require Import Chart LabelSum ChartSum HalfAtlas HalfOr
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 #[local] Existing Instance measurable_R.
 
 Section HalfPartitionIntegral.
 
-  Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} {M : Type} `{Open M} {n : nat}
+  Context `{HasTrChoice 0 nat} {M : Type} `{Open M} {n : nat}
     {I : Type} (Uc : I -> M -> HProp) (phi : I -> M -> fvec (R := R) n.+1)
     (psi : I -> fvec (R := R) n.+1 -> M) (Vc : I -> fvec (R := R) n.+1 -> HProp)
     `{A : !IsHalfAtlas Uc phi psi Vc}.
@@ -262,3 +268,5 @@ Section HalfPartitionIntegral.
   Qed.
 
 End HalfPartitionIntegral.
+
+End Classical.

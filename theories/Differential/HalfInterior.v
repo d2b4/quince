@@ -22,6 +22,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import FinSets Operations Notations Subsets Projective List CRingTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle MinMax.
@@ -39,11 +40,16 @@ From Quince.Differential Require Import CkOn CkOnCompose SmoothLocal C1On C1Diff
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 #[local] Existing Instance measurable_R.
 
 Section HalfInterior.
 
-  Context `{ExcludedMiddle} `{Funext} {n : nat}.
+  Context `{Funext} {n : nat}.
 
   Local Notation vec := (fvec (R := R) n.+1).
 
@@ -165,7 +171,7 @@ End HalfInterior.
 
 Section Integrable.
 
-  Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} {n : nat}.
+  Context `{HasTrChoice 0 nat} {n : nat}.
 
   Local Notation vec := (fvec (R := R) n.+1).
 
@@ -213,7 +219,7 @@ End Integrable.
 
 Section Transitions.
 
-  Context `{ExcludedMiddle} `{Univalence} {M : Type} `{Open M} {n : nat} {I : Type}
+  Context {M : Type} `{Open M} {n : nat} {I : Type}
     (Uc : I -> M -> HProp) (phi : I -> M -> fvec (R := R) n.+1)
     (psi : I -> fvec (R := R) n.+1 -> M) (Vc : I -> fvec (R := R) n.+1 -> HProp)
     `{A : !IsHalfAtlas Uc phi psi Vc}.
@@ -260,3 +266,5 @@ Section Transitions.
   Proof. exact (tr (f; (1; (Rlt_0_1, (fun _ _ _ => idpath, d))))). Qed.
 
 End Transitions.
+
+End Classical.

@@ -24,6 +24,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Truncations.Core.
 From Quince.Hierarchy Require Import Notations CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities Abs AbsTriangle
@@ -32,6 +33,11 @@ From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Continuity Derivatives Integral ParamContinuity
   JointContinuity.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Lagrangians and actions *)
 
@@ -156,3 +162,5 @@ Proof.
            (cont2_snd 0 x) (cont2_comp u _ 0 x (cont2_snd 0 x) hu)
            (cont2_comp du _ 0 x (cont2_snd 0 x) hdu) (hF _ _ _))).
 Qed.
+
+End Classical.

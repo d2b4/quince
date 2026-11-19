@@ -25,6 +25,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Universes.TruncType
   Spaces.Nat.Core.
 From Quince.Hierarchy Require Import FinSets Operations Notations Orders Subsets RangeSum
@@ -36,9 +37,14 @@ From Quince.Differential Require Import Atlas BumpCover SmoothInv LocalSum BumpS
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 Section Partition.
 
-  Context `{ExcludedMiddle} `{PropResizing} `{Univalence} {M : Type} `{IsTopology M}
+  Context `{PropResizing} {M : Type} `{IsTopology M}
     {n : nat} {I : Type}
     (Uc : I -> M -> HProp) (phi : I -> M -> fvec (R := R) n) (psi : I -> fvec (R := R) n -> M)
     (Vc : I -> fvec (R := R) n -> HProp) `{A : !IsSmoothAtlas Uc phi psi Vc}.
@@ -103,7 +109,7 @@ Section Partition.
 End Partition.
 
 (** From [1, 0, 0, ...], the partition is [1, 0, 0, ...]. *)
-Example partition_fun_first `{ExcludedMiddle} `{PropResizing} `{Univalence} {M : Type}
+Example partition_fun_first `{PropResizing} {M : Type}
   `{IsTopology M} (hlf : IsLocallyFinite (michor_g (fun k (_ : M) => match k with O => 1 | S _ => 0 end)))
   (z : M) : partition_fun (fun k _ => match k with O => 1 | S _ => 0 end) hlf 0 z = 1.
 Proof.
@@ -122,7 +128,7 @@ Qed.
 
 Section Subordinate.
 
-  Context `{ExcludedMiddle} `{PropResizing} `{Univalence} {M : Type} `{IsTopology M}
+  Context `{PropResizing} {M : Type} `{IsTopology M}
     `{!IsHausdorff M} {n : nat} {I : Type}
     (Uc : I -> M -> HProp) (phi : I -> M -> fvec (R := R) n) (psi : I -> fvec (R := R) n -> M)
     (Vc : I -> fvec (R := R) n -> HProp) `{A : !IsSmoothAtlas Uc phi psi Vc}.
@@ -163,3 +169,5 @@ Section Subordinate.
   Qed.
 
 End Subordinate.
+
+End Classical.

@@ -32,6 +32,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Notations CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities Abs AbsTriangle
@@ -46,11 +47,16 @@ From Quince.Differential Require Import FDeriv Gateaux Lagrangian LagrangianUnif
   C1Complete.
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 (** * 1. The action and the first variation on [C¹ [a, b]] *)
 
 Section Action.
 
-  Context `{Funext} `{ExcludedMiddle} (a b : R) (hab : a ≤ b).
+  Context `{Funext} (a b : R) (hab : a ≤ b).
 
   Local Notation nrm := (c1_norm a b hab).
 
@@ -206,12 +212,12 @@ End Action.
 
 (** * 3. Examples *)
 
-Example c1_action_const `{Funext} `{ExcludedMiddle} (a b : R) (hab : a ≤ b) (c : R)
+Example c1_action_const `{Funext} (a b : R) (hab : a ≤ b) (c : R)
   (u : C1ab a b)
   : c1_action a b hab (fun _ _ _ => c) (cont3_const c) u = c * (b - a).
 Proof. exact (action_const c a b _ _ _). Qed.
 
-Example first_var_zero `{Funext} `{ExcludedMiddle} (a b : R) (hab : a ≤ b)
+Example first_var_zero `{Funext} (a b : R) (hab : a ≤ b)
   (y eta : C1ab a b)
   : first_var a b hab (fun _ _ _ => 0) (fun _ _ _ => 0) (cont3_const 0) (cont3_const 0) y eta
     = 0.
@@ -223,3 +229,5 @@ Proof.
              (fun x _ _ => continuity_pt_const 0 x)) X).
   rewrite RiemannInt_const. cring_paths.
 Qed.
+
+End Classical.

@@ -18,6 +18,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core
   Colimits.Quotient.
 From Quince.Hierarchy Require Import FinSets Operations Notations CRingTactic.
@@ -29,11 +30,16 @@ From Quince.Differential Require Import CkOn SmoothOn SmoothSum ChartJacobian Fo
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 (** * 1. The induced map *)
 
 Section PullbackMap.
 
-  Context `{ExcludedMiddle} `{Funext} {n m : nat}
+  Context `{Funext} {n m : nat}
     (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
     (V : fvec (R := R) m -> HProp) (oV : IsOpenVec V)
     (phi : fvec (R := R) n -> fvec (R := R) m) (hphi : MapsInto U V phi)
@@ -104,7 +110,7 @@ End PullbackMap.
 
 Section Classes.
 
-  Context `{ExcludedMiddle} `{Funext} {n m : nat}
+  Context `{Funext} {n m : nat}
     (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
     (V : fvec (R := R) m -> HProp) (oV : IsOpenVec V).
 
@@ -135,7 +141,7 @@ End Classes.
 
 Section Functor.
 
-  Context `{ExcludedMiddle} `{Funext} {n m p : nat}
+  Context `{Funext} {n m p : nat}
     (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
     (V : fvec (R := R) m -> HProp) (oV : IsOpenVec V)
     (W : fvec (R := R) p -> HProp) (oW : IsOpenVec W).
@@ -186,3 +192,5 @@ Section Functor.
   Qed.
 
 End Functor.
+
+End Classical.

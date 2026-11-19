@@ -33,6 +33,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import List FinSets Operations Notations CRingTactic.
 From Quince.Reals Require Import Axioms Pow.
@@ -47,6 +48,11 @@ From Quince.Differential Require Import Forms FormPartials FormSums VecPrepend P
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 (** * 1. The operator [K] *)
 
 (** [Kw] is [K w] on [U]: at each [x] of [U] and each [v], [Kw x v] is
@@ -58,7 +64,7 @@ Definition IsHomotopyOp {n k : nat} (U : fvec (R := R) n -> HProp) (x0 : fvec (R
 
 Section Operator.
 
-  Context `{ExcludedMiddle} `{Funext} {n k : nat} (U : fvec (R := R) n -> HProp)
+  Context `{Funext} {n k : nat} (U : fvec (R := R) n -> HProp)
     (oU : IsOpenVec U) (x0 : fvec (R := R) n) (sU : IsStarShaped U x0)
     (w : form n k.+1) (P : list (Fin n) -> form n k.+1) (hP : IsFormPartialsOn U 1 w P).
 
@@ -238,3 +244,5 @@ Proof.
   - intro t. cring_paths.
   - refine (RiemannInt_const 0 0 1 p @ _). change (0 * (1 - 0) = 0 :> R). cring_paths.
 Qed.
+
+End Classical.

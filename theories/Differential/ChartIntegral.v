@@ -23,6 +23,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import FinSets Operations Notations Subsets Projective CRingTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle MinMax.
@@ -39,13 +40,18 @@ From Quince.Differential Require Import CkOn CkOnCompose Chart Atlas ManifoldFor
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 #[local] Existing Instance measurable_R.
 
 (** * 1. Measurability on an open set *)
 
 Section MeasurableOn.
 
-  Context `{Univalence} `{ExcludedMiddle} {n : nat} (W : fvec (R := R) n -> HProp)
+  Context {n : nat} (W : fvec (R := R) n -> HProp)
     (oW : IsOpenVec W) (f : fvec (R := R) n -> R)
     (hf : forall x, W x -> continuous_at_vec (fun z (_ : Fin 1) => f z) x).
 
@@ -102,7 +108,7 @@ End MeasurableOn.
 
 Section ChartIntegral.
 
-  Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} {M : Type} `{Open M} {n : nat}
+  Context `{HasTrChoice 0 nat} {M : Type} `{Open M} {n : nat}
     {I : Type} (Uc : I -> M -> HProp) (phi : I -> M -> fvec (R := R) n)
     (psi : I -> fvec (R := R) n -> M) (Vc : I -> fvec (R := R) n -> HProp)
     `{A : !IsSmoothAtlas Uc phi psi Vc}.
@@ -242,3 +248,5 @@ Section ChartIntegral.
   Qed.
 
 End ChartIntegral.
+
+End Classical.

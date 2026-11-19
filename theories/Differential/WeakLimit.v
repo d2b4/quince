@@ -22,6 +22,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core.
 From Quince.Hierarchy Require Import Operations Notations.
 From Quince.Reals Require Import Axioms Derived Inequalities.
@@ -34,6 +35,11 @@ From Quince.Topology Require Import InnerNorm LinearFunctional Dense.
 
 Local Open Scope hierarchy_scope.
 Local Open Scope type_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Weak limits *)
 
@@ -98,5 +104,7 @@ Example isdenseseq_fvec0 `{Funext}
 Proof.
   intros x eps he; apply tr; exists 0%nat; unfold inner_dist.
   assert (p : x - zero = zero) by exact (path_forall _ _ (fun i : Fin 0 => match i with end)).
-  rewrite p; exact (Rlt_rewrite_l (@inner_norm_zero _ _ _ _ _ dot isinnerproduct_dot)^ he).
+  rewrite p; exact (Rlt_rewrite_l (inner_norm_zero dot (IsInnerProduct0 := isinnerproduct_dot))^ he).
 Qed.
+
+End Classical.

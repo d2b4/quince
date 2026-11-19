@@ -231,3 +231,9 @@ is written and when to add one.
   Classical`: a proof named a hypothesis `lem` or `ua`, now the
   section's variables. Rename it (`hua`, Learning/Rademacher)
   (2026-11-18).
+- An `Example ... : P x = Build_HProp (...) := idpath` that fails on the
+  cuts of Reals/Dedekind with "cannot unify": the two `Build_HProp`s carry
+  different proofs that the order is a proposition (`Rle_ishprop`
+  against `preorder_mere ...`), equal only up to a path. Prove it with
+  `unfold` of the definitions, then `apply ap, path_ishprop`
+  (Differential/DiffeoCube, DiffeoGrid, 2026-11-18).

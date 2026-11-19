@@ -16,6 +16,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import List FinSets Operations Notations.
 From Quince.Reals Require Import Axioms.
@@ -27,9 +28,14 @@ From Quince.Differential Require Import CkOn SmoothOn SmoothSum FormSums.
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 Section CylinderSmooth.
 
-  Context `{ExcludedMiddle} `{Funext} {n : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U).
+  Context `{Funext} {n : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U).
 
   Local Notation oC := (isopenvec_cyl_over U oU).
 
@@ -112,3 +118,5 @@ Section CylinderSmooth.
   Proof. exact (issmoothon_of_isckon U oU Kc (fun K => isckon_cylinder_integral K c sc Kc hK)). Qed.
 
 End CylinderSmooth.
+
+End Classical.

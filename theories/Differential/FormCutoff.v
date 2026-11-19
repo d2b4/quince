@@ -19,6 +19,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types ExcludedMiddle Truncations.Core Spaces.Nat.Core.
 From Quince.Hierarchy Require Import List FinSets Operations Notations Update CRingTactic.
 From Quince.Reals Require Import Axioms Derived Inequalities.
@@ -34,9 +35,14 @@ From Quince.Differential Require Import SmoothPlateau FormSums CkOnCompose HalfS
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 Section Cutoff.
 
-  Context `{ExcludedMiddle} `{Funext} {n k : nat} (c : fvec (R := R) n) (a b r : R)
+  Context `{Funext} {n k : nat} (c : fvec (R := R) n) (a b r : R)
     (hab : a < b) (hbr : b < r)
     (W : fvec (R := R) n -> HProp) (oW : IsOpenVec W)
     (hW : forall x, dot (x - c) (x - c) < r -> W x)
@@ -222,3 +228,5 @@ Section Cutoff.
   Qed.
 
 End Cutoff.
+
+End Classical.

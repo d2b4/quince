@@ -25,6 +25,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import FinSets Operations Notations Subsets CRingTactic.
 From Quince.Combinatorics Require Import ListSum.
@@ -37,9 +38,14 @@ From Quince.Differential Require Import CkOn SmoothOn Chart Atlas SmoothMap Char
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 Section OrientationAtlas.
 
-  Context `{ExcludedMiddle} `{Univalence} {M : Type} `{Open M} {n : nat} {I : Type}
+  Context {M : Type} `{Open M} {n : nat} {I : Type}
     (Uc : I -> M -> HProp) (phi : I -> M -> fvec (R := R) n) (psi : I -> fvec (R := R) n -> M)
     (Vc : I -> fvec (R := R) n -> HProp) `{A : !IsSmoothAtlas Uc phi psi Vc}
     (s : I -> fvec (R := R) n -> R) (hs : IsOrientation Uc phi psi Vc s) (r : Fin n).
@@ -137,7 +143,7 @@ End OrientationAtlas.
 
 (** An orientation of an atlas gives an oriented atlas for the same smooth
     structure. *)
-Theorem oriented_atlas_of_orientation `{ExcludedMiddle} `{Univalence} {M : Type} `{Open M} {n : nat}
+Theorem oriented_atlas_of_orientation {M : Type} `{Open M} {n : nat}
   {I : Type} (Uc : I -> M -> HProp) (phi : I -> M -> fvec (R := R) n)
   (psi : I -> fvec (R := R) n -> M) (Vc : I -> fvec (R := R) n -> HProp)
   `{A : !IsSmoothAtlas Uc phi psi Vc} (s : I -> fvec (R := R) n -> R)
@@ -162,9 +168,11 @@ Qed.
 
 (** The atlas of [Rⁿ⁺¹] with the constant sign: the part of sign [1] is everything,
     the part of sign [-1] is empty, and the new atlas is oriented. *)
-Example isorientedatlas_reflected_id `{ExcludedMiddle} `{Univalence} (m : nat)
+Example isorientedatlas_reflected_id (m : nat)
   : let s := fun (_ : Unit) (_ : fvec (R := R) m.+1) => (1 : R) in
     let hs := fst (@isorientation_one_iff _ _ _ (open_fvec m.+1) _ _ _ _ _ _ (issmoothatlas_id m.+1))
                 (isorientedatlas_id m.+1) in
     IsOrientedAtlas _ _ _ _ (A := reflected_atlas _ _ _ _ s hs fin_last).
 Proof. intros s hs. exact (isorientedatlas_reflected _ _ _ _ s hs fin_last). Qed.
+
+End Classical.

@@ -29,6 +29,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import FinSets Operations Notations Subsets.
 From Quince.Reals Require Import Axioms.
@@ -38,6 +39,11 @@ From Quince.Analysis Require Import OpenVec OpenSubsets.
 From Quince.Differential Require Import CkOn SmoothOn Chart.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Atlases *)
 
@@ -71,7 +77,7 @@ Qed.
 
 Section Smooth.
 
-  Context `{ExcludedMiddle} `{Funext} {M : Type} `{Open M} {n : nat} {I : Type}
+  Context `{Funext} {M : Type} `{Open M} {n : nat} {I : Type}
     (Uc : I -> M -> HProp) (phi : I -> M -> fvec (R := R) n) (psi : I -> fvec (R := R) n -> M)
     (Vc : I -> fvec (R := R) n -> HProp) `{A : !IsSmoothAtlas Uc phi psi Vc}.
 
@@ -118,7 +124,7 @@ End Smooth.
 (** * 3. Examples *)
 
 (** [Rⁿ] with the single identity chart. *)
-Definition issmoothatlas_id `{ExcludedMiddle} `{Funext} (n : nat)
+Definition issmoothatlas_id `{Funext} (n : nat)
   : @IsSmoothAtlas (fvec (R := R) n) (open_fvec n) n Unit (fun _ _ => Build_HProp Unit)
       (fun _ => idmap) (fun _ => idmap) (fun _ _ => Build_HProp Unit).
 Proof.
@@ -130,7 +136,7 @@ Proof.
 Qed.
 
 (** A coordinate is a smooth function on [Rⁿ]. *)
-Example issmoothfunction_coord `{ExcludedMiddle} `{Funext} (n : nat) (k : Fin n)
+Example issmoothfunction_coord `{Funext} (n : nat) (k : Fin n)
   : @IsSmoothFunction (fvec (R := R) n) n Unit (fun _ => idmap) (fun _ _ => Build_HProp Unit)
       (fun x => x k)
   := fun _ => issmoothon_coord _ isopenvec_full k.
@@ -145,3 +151,5 @@ Example issecondcountable_at (M : Type) `{Open M}
     = merely {B : nat -> M -> HProp
         & ((forall k, is_open (B k)) * (forall U, is_open U -> @is_open M (open_base B) U))%type}
   := idpath.
+
+End Classical.

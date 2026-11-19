@@ -22,6 +22,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import FinSets Operations Notations CRingTactic.
 From Quince.Reals Require Import Axioms.
@@ -30,6 +31,11 @@ From Quince.Topology Require Import CompactBox.
 From Quince.Tensor Require Import WedgeOne.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Sending a place last *)
 
@@ -162,3 +168,5 @@ Example funpick_zero_three
     * ((fpick_equiv 2 (inl (inl (inr tt))))^-1 (inl (inl (inr tt))) = inl (inr tt))
     * ((fpick_equiv 2 (inl (inl (inr tt))))^-1 (inl (inr tt)) = inr tt).
 Proof. repeat split. Qed.
+
+End Classical.

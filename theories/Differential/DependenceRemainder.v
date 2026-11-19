@@ -31,6 +31,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import FinSets Notations OrderedRing OrderedField CRingTactic.
 From Quince.Reals Require Import Axioms Derived Inequalities Abs AbsTriangle.
@@ -48,6 +49,11 @@ From Quince.Differential Require Import PicardMap PicardBounds PicardUnique Pica
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 (** * 1. Uniform linearization along a solution *)
 
 (** Within distance [r] of [X t], [f t] is [A t] up to [e] times the distance, for every [t] in
@@ -63,7 +69,7 @@ Definition uniformly_linearized `{Funext} {n : nat}
 
 Section DependenceRemainder.
 
-  Context `{Funext} `{ExcludedMiddle} {n : nat} (a b : R) (hab : a ≤ b).
+  Context `{Funext} {n : nat} (a b : R) (hab : a ≤ b).
 
   Local Notation V := (fvec (R := R) n).
   Local Notation nV := (inner_norm (dot (n := n))).
@@ -239,3 +245,5 @@ Example uniformly_linearized_at `{Funext} {n : nat}
   : uniformly_linearized f A X a b
     = forall e, 0 < e -> merely {r : R & prod (0 < r) (linearizes_along f A X a b e r)}
   := idpath.
+
+End Classical.

@@ -33,6 +33,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import List FinSets Operations Notations Orders.
 From Quince.Reals Require Import Axioms.
@@ -44,6 +45,11 @@ From Quince.Differential Require Import CkOn CkOnCompose.
 
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Lowering the order of a family *)
 
@@ -97,7 +103,7 @@ Example smooth_value_tr {n : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec
 
 Section SmoothOn.
 
-  Context `{ExcludedMiddle} `{Funext}.
+  Context `{Funext}.
 
   (** The glued family: [smooth_value] on [U], [0] off it. *)
   Definition smooth_family {n : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
@@ -215,3 +221,5 @@ Section SmoothOn.
   Proof. intro i. exact (issmoothon_compose U oU V oV f (fun w => g w i) hfU hf (hg i)). Qed.
 
 End SmoothOn.
+
+End Classical.

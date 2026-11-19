@@ -30,6 +30,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import List FinSets Operations Notations CRingTactic.
 From Quince.Reals Require Import Axioms Pow.
@@ -46,9 +47,14 @@ From Quince.Differential Require Import CkOn FormSums.
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 Section Hadamard.
 
-  Context `{ExcludedMiddle} `{Funext} {n : nat} (U : fvec (R := R) n -> HProp)
+  Context `{Funext} {n : nat} (U : fvec (R := R) n -> HProp)
     (oU : IsOpenVec U) (c : fvec (R := R) n) (sU : IsStarShaped U c)
     (f : fvec (R := R) n -> R) (Q : list (Fin n) -> fvec (R := R) n -> R)
     (hQ : forall K, prod (IsIteratedPartialsOn U K f Q) (PartialsContinuousOn U K Q)).
@@ -173,7 +179,7 @@ End Hadamard.
 
 (** * 4. Hadamard's lemma *)
 
-Theorem hadamard `{ExcludedMiddle} `{Funext} {n : nat} (U : fvec (R := R) n -> HProp)
+Theorem hadamard `{Funext} {n : nat} (U : fvec (R := R) n -> HProp)
   (oU : IsOpenVec U) (c : fvec (R := R) n) (sU : IsStarShaped U c) (f : fvec (R := R) n -> R)
   (hf : IsSmoothOn U f)
   : merely {g : Fin n -> fvec (R := R) n -> R
@@ -186,3 +192,5 @@ Proof.
          (hadamard_smooth U oU c sU f Q hQ, (hadamard_decomposition U oU c sU f Q hQ,
           hadamard_center U oU c sU f Q hQ))).
 Qed.
+
+End Classical.

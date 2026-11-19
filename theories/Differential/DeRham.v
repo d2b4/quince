@@ -21,6 +21,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core
   Colimits.Quotient.
 From Quince.Hierarchy Require Import FinSets Operations Notations CRingTactic.
@@ -30,6 +31,11 @@ From Quince.Analysis Require Import Derivatives OpenVec.
 From Quince.Differential Require Import SmoothOn Forms FormSums ClosedForms.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. [derham] *)
 
@@ -56,7 +62,7 @@ End Definitions.
 
 Section Relation.
 
-  Context `{ExcludedMiddle} `{Funext} {n : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U).
+  Context `{Funext} {n : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U).
 
   Lemma cohomologous_refl (k : nat) (a : closed_form U k) : cohomologous U k a a.
   Proof.
@@ -100,7 +106,7 @@ Section Relation.
 End Relation.
 
 (** Two closed forms have one class exactly when they are cohomologous. *)
-Theorem path_derham `{ExcludedMiddle} `{Univalence} {n : nat} (U : fvec (R := R) n -> HProp)
+Theorem path_derham {n : nat} (U : fvec (R := R) n -> HProp)
   (oU : IsOpenVec U) (k : nat) (a b : closed_form U k)
   : cohomologous U k a b <~> class_of (cohomologous U k) a = class_of (cohomologous U k) b.
 Proof.
@@ -112,7 +118,7 @@ Qed.
 
 Section DegreeZero.
 
-  Context `{ExcludedMiddle} `{Funext} {n : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U).
+  Context `{Funext} {n : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U).
 
   (** A constant function is a closed [0]-form. *)
   Definition closed_const (c : R) : closed_form U 0.
@@ -136,7 +142,7 @@ End DegreeZero.
 
 (** On an inhabited [U], different constants have different classes, so the
     relation does not collapse [H⁰]. *)
-Theorem derham_const_inj `{ExcludedMiddle} `{Univalence} {n : nat} (U : fvec (R := R) n -> HProp)
+Theorem derham_const_inj {n : nat} (U : fvec (R := R) n -> HProp)
   (oU : IsOpenVec U) (x : fvec (R := R) n) (ux : U x) (c d : R)
   (h : class_of (cohomologous U 0) (closed_const U oU c)
        = class_of (cohomologous U 0) (closed_const U oU d))
@@ -148,3 +154,5 @@ Proof.
   - cring_paths.
   - change (0 + d = d). cring_paths.
 Qed.
+
+End Classical.

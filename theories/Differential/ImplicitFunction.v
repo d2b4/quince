@@ -34,6 +34,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core.
 From Quince.Hierarchy Require Import Operations Notations Monoid.
 From Quince.Reals Require Import Axioms Derived MinMax Abs.
@@ -44,6 +45,11 @@ From Quince.Differential Require Import FDeriv FDerivChain StrictDeriv InverseFu
   ImplicitLift.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. The implicit function theorem *)
 
@@ -133,3 +139,5 @@ Example lift_dist_at (f : R * R -> R) (a b x : R)
   : prod_norm Rabs Rabs ((x, f (a, b)) - implicit_lift f (a, b))
     = Rmax (Rabs (x - a)) (Rabs (f (a, b) - f (a, b)))
   := idpath.
+
+End Classical.

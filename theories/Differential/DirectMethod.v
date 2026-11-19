@@ -36,6 +36,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Projective CFieldTactic.
 From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities Abs Archimedean.
@@ -47,6 +48,11 @@ From Quince.Topology Require Import InnerNorm Hilbert CompleteMetric ClosedLimit
 From Quince.Differential Require Import WeakLimit WeakCompact.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Weak lower semicontinuity and coercivity *)
 
@@ -82,7 +88,7 @@ Proof. intro M. exact (tr (M; fun x hx => hx)). Qed.
 
 Section DirectMethod.
 
-  Context `{Funext} `{ExcludedMiddle} `{HasTrChoice 0 nat} {V : Type}
+  Context `{Funext} `{HasTrChoice 0 nat} {V : Type}
     `{Plus V, Zero V, Neg V, Scalar R V} (ip : V -> V -> R) `{!IsHilbert V ip}
     (e : nat -> V) (he : IsDenseSeq (inner_dist ip) e) (J : V -> R)
     (hl : IsWeaklyLSC ip J) (hc : IsCoerciveFunctional ip J).
@@ -176,3 +182,5 @@ Section DirectMethod.
   Qed.
 
 End DirectMethod.
+
+End Classical.

@@ -27,6 +27,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import FinSets Operations Notations Subsets CRingTactic.
 From Quince.Reals Require Import Axioms Derived Dist Abs AbsTriangle Inequalities Order.
@@ -38,6 +39,11 @@ From Quince.Analysis Require Import Sequences OpenVec OpenSubsets CylinderIntegr
 From Quince.Differential Require Import CkOn SmoothOn Chart Atlas SmoothMap ClosedBall.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. The charts *)
 
@@ -66,7 +72,7 @@ Definition mcyl_ins {M : Type} (e : R) : M -> M * R := fun p => (p, e).
 
 Section Open.
 
-  Context `{ExcludedMiddle} {n : nat}.
+  Context {n : nat}.
 
   (** The square of the last coordinate is at most the square of the vector. *)
   Local Lemma last_sqr_le_dot (k : fvec (R := R) n.+1) : k (inr tt) * k (inr tt) ≤ dot k k.
@@ -97,7 +103,7 @@ End Open.
 
 Section Atlas.
 
-  Context `{ExcludedMiddle} `{PropResizing} `{Univalence} {M : Type} `{IsTopology M} {n : nat}
+  Context `{PropResizing} {M : Type} `{IsTopology M} {n : nat}
     {I : Type} (Uc : I -> M -> HProp) (phi : I -> M -> fvec (R := R) n)
     (psi : I -> fvec (R := R) n -> M) (Vc : I -> fvec (R := R) n -> HProp)
     `{A : !IsSmoothAtlas Uc phi psi Vc}.
@@ -289,3 +295,5 @@ Example mcyl_Vc_at {n : nat} {I : Type} (Vc : I -> fvec (R := R) n -> HProp) (i 
 
 Example mcyl_ins_at {M : Type} (e : R) (p : M) : mcyl_ins e p = (p, e)
   := idpath.
+
+End Classical.

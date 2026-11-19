@@ -215,3 +215,9 @@ is written and when to add one.
   `all: admit. Admitted.`, which skip the kernel: when every one passes,
   the `Qed` is the culprit (Analysis/GeometricInterpolation,
   2026-11-18).
+- A `refine (transport (fun r => _ ≤ Rabs r) _ (lemma ...))` that runs
+  out of memory on the cuts of Reals/Dedekind: the lemma's type was
+  `Rdist a b ≤ Rdist c d`, and unifying it with the goal's `Rabs` unfolded
+  the cut operations. `pose proof` the lemma, `unfold Rdist` in it,
+  rewrite the argument with an `assert` proved by `cring_paths`, and
+  `exact` it (Differential/StokesBoxOn, 2026-11-18).

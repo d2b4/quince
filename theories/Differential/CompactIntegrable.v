@@ -19,6 +19,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import FinSets Operations Notations Subsets Projective CRingTactic.
 From Quince.Reals Require Import Axioms Derived Order Abs.
@@ -35,13 +36,18 @@ From Quince.Differential Require Import CkOn CkOnCompose Chart Atlas ManifoldFor
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 #[local] Existing Instance measurable_R.
 
 (** * 1. Compact support on [Rⁿ] *)
 
 Section CompactSupport.
 
-  Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} {n : nat}.
+  Context `{HasTrChoice 0 nat} {n : nat}.
 
   (** A compact set of [IsOpenVec] is one of the Euclidean metric. *)
   Lemma compact_euclid (K : fvec (R := R) n -> HProp) (cK : @IsCompact _ (open_fvec n) K)
@@ -125,7 +131,7 @@ Qed.
 
 Section ChartTop.
 
-  Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} {M : Type} `{Open M} {n : nat}
+  Context `{HasTrChoice 0 nat} {M : Type} `{Open M} {n : nat}
     {I : Type} (Uc : I -> M -> HProp) (phi : I -> M -> fvec (R := R) n)
     (psi : I -> fvec (R := R) n -> M) (Vc : I -> fvec (R := R) n -> HProp)
     `{A : !IsSmoothAtlas Uc phi psi Vc}.
@@ -149,3 +155,5 @@ Section ChartTop.
   Qed.
 
 End ChartTop.
+
+End Classical.

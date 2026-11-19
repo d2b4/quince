@@ -21,6 +21,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Spaces.Nat.Core.
 From Quince.Hierarchy Require Import FinSets Operations Notations Monoid Ring.
 From Quince.Reals Require Import Axioms Pow.
@@ -30,6 +31,11 @@ From Quince.Tensor Require Import Multilinear Alternating WedgeOne.
 From Quince.Differential Require Import Forms ExtDeriv.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. [d] on a family of vectors *)
 
@@ -73,3 +79,5 @@ Section Expand.
   Qed.
 
 End Expand.
+
+End Classical.

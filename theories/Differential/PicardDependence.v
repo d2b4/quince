@@ -25,6 +25,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Monoid OrderedRing
   OrderedField CRingTactic.
@@ -42,9 +43,14 @@ From Quince.Differential Require Import PicardMap PicardBounds PicardUnique.
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 Section PicardDependence.
 
-  Context `{Funext} `{ExcludedMiddle} {n : nat} (a b : R) (hab : a ≤ b).
+  Context `{Funext} {n : nat} (a b : R) (hab : a ≤ b).
 
   Local Notation V := (fvec (R := R) n).
   Local Notation nV := (inner_norm (dot (n := n))).
@@ -150,7 +156,7 @@ Section PicardDependence.
 End PicardDependence.
 
 (** For [f] Lipschitz on all of [[a, b] × Rⁿ], a solution is unique on [[a, b]]. *)
-Corollary ivp_unique_lipschitz `{Funext} `{ExcludedMiddle} {n : nat} (a b : R) (hab : a ≤ b)
+Corollary ivp_unique_lipschitz `{Funext} {n : nat} (a b : R) (hab : a ≤ b)
   (f : R -> fvec (R := R) n -> fvec (R := R) n) (cf : IsContinuousField f) (L : R) (L0 : 0 ≤ L)
   (hL : forall t y z, a ≤ t -> t ≤ b
         -> inner_norm dot (f t y - f t z) ≤ L * inner_norm dot (y - z))
@@ -174,3 +180,5 @@ Example ext_dist_at_clamp `{Funext} {n : nat} (a b : R) (hab : a ≤ b)
   (x y : CMap (sub_dist Rdist (closed_interval a b)) (inner_norm (dot (n := n)))) (s : R)
   : ext_dist a b hab x y s = inner_norm dot (x (clamp_pt a b hab s) - y (clamp_pt a b hab s))
   := idpath.
+
+End Classical.

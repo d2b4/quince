@@ -21,6 +21,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import FinSets Operations Notations Subsets.
 From Quince.Reals Require Import Axioms Inequalities.
@@ -33,11 +34,16 @@ From Quince.Differential Require Import HalfSpace HalfJacobian HalfJacobianTop H
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 (** * 1. Oriented atlases with boundary *)
 
 Section OrientedHalf.
 
-  Context `{ExcludedMiddle} `{Funext} {M : Type} `{Open M} {n : nat} {I : Type}
+  Context `{Funext} {M : Type} `{Open M} {n : nat} {I : Type}
     (Uc : I -> M -> HProp) (phi : I -> M -> fvec (R := R) n.+1)
     (psi : I -> fvec (R := R) n.+1 -> M) (Vc : I -> fvec (R := R) n.+1 -> HProp)
     `{!IsHalfAtlas Uc phi psi Vc}.
@@ -102,7 +108,7 @@ End OrientedHalf.
 
 Section Model.
 
-  Context `{ExcludedMiddle} `{Funext} (n : nat).
+  Context `{Funext} (n : nat).
 
   Local Instance open_half_model_inst : Open (half_model n) := open_half_model n.
 
@@ -120,3 +126,5 @@ Section Model.
   Qed.
 
 End Model.
+
+End Classical.

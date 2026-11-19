@@ -24,6 +24,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Notations CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities Abs AbsTriangle Dist
@@ -34,11 +35,16 @@ From Quince.Topology Require Import Metric RealMetric MetricCompact CompactInter
 From Quince.Differential Require Import Lagrangian.
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 (** * 1. From local to uniform on a closed interval *)
 
 Section Uniform.
 
-  Context `{Funext} `{ExcludedMiddle}.
+  Context `{Funext}.
 
   #[local] Existing Instance open_R.
 
@@ -103,7 +109,7 @@ End Uniform.
 
 (** * 2. The increment along a segment *)
 
-Lemma increment_line `{ExcludedMiddle} (F Fu Fz : R -> R -> R)
+Lemma increment_line (F Fu Fz : R -> R -> R)
   (hF : forall u z, HasDeriv2 F u z (Fu u z) (Fz u z))
   (u z h k e : R)
   (hu : forall t, 0 ≤ t -> t ≤ 1 -> Rabs (Fu (u + t * h) (z + t * k) - Fu u z) ≤ e)
@@ -163,3 +169,5 @@ Proof.
   rewrite E1, E3 in up. rewrite E2, E4 in dn.
   apply Rabs_le; linarith.
 Qed.
+
+End Classical.

@@ -26,6 +26,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Notations CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities Abs AbsTriangle Dist
@@ -35,6 +36,11 @@ From Quince.Analysis Require Import Sequences Continuity Derivatives ExtremeValu
   Integral IntegralLinear IntegralAdditive IntegralContinuous.
 From Quince.Differential Require Import FundamentalLemma Lagrangian SecondVariation Plateau.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. The cross term *)
 
@@ -55,7 +61,7 @@ Qed.
 
 Section Legendre.
 
-  Context `{ExcludedMiddle} (a b : R) (hab : a < b) (Lag Ly Lz Lyy Lyz Lzz : R -> R -> R -> R)
+  Context (a b : R) (hab : a < b) (Lag Ly Lz Lyy Lyz Lzz : R -> R -> R -> R)
     (hL : forall x u z, HasDeriv2 (Lag x) u z (Ly x u z) (Lz x u z))
     (hLy : forall x u z, HasDeriv2 (Ly x) u z (Lyy x u z) (Lyz x u z))
     (hLz : forall x u z, HasDeriv2 (Lz x) u z (Lyz x u z) (Lzz x u z))
@@ -231,3 +237,5 @@ Section Legendre.
   Qed.
 
 End Legendre.
+
+End Classical.

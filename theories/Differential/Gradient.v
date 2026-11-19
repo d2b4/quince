@@ -29,6 +29,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types ExcludedMiddle.
 From Quince.Hierarchy Require Import FinSets Operations Notations Projective.
 From Quince.Reals Require Import Axioms Abs.
@@ -41,11 +42,16 @@ From Quince.Differential Require Import FDeriv.
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 (** * 1. The gradient in a Hilbert space *)
 
 Section Hilbert.
 
-  Context `{Funext} `{ExcludedMiddle} `{HasTrChoice 0 nat} {V : Type}
+  Context `{Funext} `{HasTrChoice 0 nat} {V : Type}
     `{Plus V, Zero V, Neg V, Scalar R V} (ip : V -> V -> R) `{!IsHilbert V ip}.
 
   (** A derivative is bounded against the norm, which is [IsBounded]. *)
@@ -100,7 +106,7 @@ Section Rn.
     exact (dual_hom_dot L (IsModuleHom0 := bounded_hom) h).
   Qed.
 
-  Corollary gradient_rn_agrees `{ExcludedMiddle} `{HasTrChoice 0 nat} {n : nat}
+  Corollary gradient_rn_agrees `{HasTrChoice 0 nat} {n : nat}
     (J : fvec (R := R) n -> R) (y : fvec n) (L : fvec n -> R)
     (hJ : HasFDerivAt (inner_norm dot) Rabs J y L)
     : gradient_rn L = gradient dot J y L hJ.
@@ -114,7 +120,7 @@ End Rn.
 
 Section L2.
 
-  Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} {X : Type} `{Measurable X}
+  Context `{HasTrChoice 0 nat} {X : Type} `{Measurable X}
     `{!IsSigmaAlgebra X} (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu}.
 
   Corollary gradient_l2 (J : Lp mu 2 -> R) (y : Lp mu 2) (L : Lp mu 2 -> R)
@@ -125,3 +131,5 @@ Section L2.
   Qed.
 
 End L2.
+
+End Classical.

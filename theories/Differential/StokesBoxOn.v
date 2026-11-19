@@ -22,6 +22,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import List FinSets FinNat Operations Notations Projective CRingTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs MinMax Dist Pow.
@@ -38,6 +39,11 @@ From Quince.Differential Require Import Forms FormPartials FormSums ExtDeriv Ext
 
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 #[local] Existing Instance open_R.
 #[local] Existing Instance measurable_R.
@@ -68,8 +74,9 @@ Section Clamp.
     refine (Rle_lt_trans _ _ _ _ hh).
     apply sum_fin_le. intro i.
     apply sq_le_of_abs_le_abs.
-    refine (transport (fun r => _ ≤ Rabs r) _ (clamp_dist 0 1 (x i + h i) (x i))).
-    change (x i + h i - x i = h i). cring_paths.
+    change (Rabs (clamp 0 1 (x i + h i) - clamp 0 1 (x i)) ≤ Rabs (h i)).
+    pose proof (clamp_dist 0 1 (x i + h i) (x i)) as d. unfold Rdist in d.
+    assert (e : x i + h i - x i = h i) by cring_paths. rewrite e in d. exact d.
   Qed.
 
   (** A map continuous at each point of the cube, composed with the
@@ -95,7 +102,6 @@ Section Clamp.
     - intro q. rewrite vec_insert_skip. exact (ct q).
   Qed.
 
-  Context `{ExcludedMiddle}.
 
   (** Under the indicator of the cube, [f] and [f ∘ cube_clamp] agree. *)
   Lemma rind_unit_cube_clamp {n : nat} (f : (Fin n -> R) -> R) (x : fvec (R := R) n)
@@ -112,7 +118,7 @@ End Clamp.
 
 Section Box.
 
-  Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat}.
+  Context `{HasTrChoice 0 nat}.
 
   (** StokesBox's [integral_unit_cube_partial] with [∂ᵢ g = h] only on
       the cube. *)
@@ -149,7 +155,7 @@ End Box.
 
 Section Stokes.
 
-  Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat}.
+  Context `{HasTrChoice 0 nat}.
 
   (** StokesBox's [stokes_unit_cube] for [w] of class [C¹] on an open
       [W] containing the cube. *)
@@ -214,3 +220,5 @@ Proof.
     apply Rlt_le_incl. refine (transport (fun r => r < 1 + 1) (Rplus_0_l 1) _).
     apply Rplus_lt_compat_r, Rlt_0_1.
 Qed.
+
+End Classical.
