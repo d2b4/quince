@@ -56,11 +56,6 @@ From Quince.Statistics Require Import RaoBlackwell DensityVersion.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance measurable_ennreal.
 
@@ -75,13 +70,15 @@ Section Sufficient.
       one [G]-measurable function is a version of every member's
       [P_θ(B | G)]: the conditional law given [G] does not depend on
       [θ], Gentle's Definition 3.3 with [G] in place of [σ(T)]. *)
-  Definition IsSufficientSigma (mu : Th -> (X -> HProp) -> ennreal) : Type
+  Definition IsSufficientSigma `{lem : ExcludedMiddle} `{ua : Univalence}
+      (mu : Th -> (X -> HProp) -> ennreal) : Type
     := forall B, is_measurable B -> merely (IsSufficientFor mu G (rind B)).
 
   (** The easy half of the factorisation criterion: densities with
       respect to a finite [ν] that are [G]-measurable make [G]
       sufficient. The common version is [E_ν(1_B | G)]. *)
-  Theorem sufficient_of_density `{HasTrChoice 0 nat} (nu : (X -> HProp) -> ennreal)
+  Theorem sufficient_of_density `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{HasTrChoice 0 nat} (nu : (X -> HProp) -> ennreal)
     `{!IsMeasure nu} (hnu : forall U, nu U <> infty) (g : Th -> X -> R)
     (mg : forall th, @IsMeasurableMap X R G _ (g th)) (g0 : forall th x, 0 ≤ g th x)
     `{forall th, IsIntegrable nu (g th)}
@@ -104,7 +101,8 @@ Section Sufficient.
 
   (** Gentle's form [dP_θ/dμ = g_θ · h], here with [h] integrable: then
       [h · μ] is the finite [ν] above. *)
-  Theorem sufficient_of_density_factor `{HasTrChoice 0 nat} (mu : (X -> HProp) -> ennreal)
+  Theorem sufficient_of_density_factor `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{HasTrChoice 0 nat} (mu : (X -> HProp) -> ennreal)
     `{!IsMeasure mu} (h : X -> R) `{!IsMeasurableMap h} (h0 : forall x, 0 ≤ h x)
     `{!IsIntegrable mu h} (g : Th -> X -> R) (mg : forall th, @IsMeasurableMap X R G _ (g th))
     (g0 : forall th x, 0 ≤ g th x) `{ig : forall th, IsIntegrable mu (fun x => g th x * h x)}
@@ -136,7 +134,8 @@ End Sufficient.
 
 (** No reduction at all: the whole σ-algebra is sufficient, each
     indicator being its own version. *)
-Example sufficient_sigma_full {X Th : Type} `{Measurable X}
+Example sufficient_sigma_full `{lem : ExcludedMiddle} `{ua : Univalence}
+    {X Th : Type} `{Measurable X}
   `{!IsSigmaAlgebra X} (mu : Th -> (X -> HProp) -> ennreal) `{forall th, IsMeasure (mu th)}
   (hfin : forall th U, mu th U <> infty)
   : IsSufficientSigma (fun U => is_measurable U) mu.
@@ -150,16 +149,16 @@ Qed.
 
 Section Converse.
 
-  Context `{HasTrChoice 0 nat} {X Th : Type} `{Measurable X}
-    `{!IsSigmaAlgebra X} (mu : Th -> (X -> HProp) -> ennreal) `{forall th, IsMeasure (mu th)}
-    (hfin : forall th U, mu th U <> infty)
-    (G : (X -> HProp) -> Type) (sG : @IsSigmaAlgebra X G) (sub : forall U, G U -> is_measurable U)
-    (th0 : Th) (dom : forall th, abs_cont (mu th) (mu th0)).
+  Context `{HasTrChoice 0 nat} {X Th : Type} `{Measurable X} `{!IsSigmaAlgebra X}
+    (mu : Th -> (X -> HProp) -> ennreal) (G : (X -> HProp) -> Type) (sG : @IsSigmaAlgebra X G)
+    (sub : forall U, G U -> is_measurable U) (th0 : Th) (dom : forall th, abs_cont (mu th) (mu th0)).
 
   (** A sufficient [G] gives every member a [G]-measurable density with
       respect to the dominating member: the factorisation with [h = 1]
       and [ν = mu θ₀]. *)
-  Theorem density_of_sufficient (suff : IsSufficientSigma G mu) (th : Th)
+  Theorem density_of_sufficient `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H0 : forall th, IsMeasure (mu th)} (hfin : forall th U, mu th U <> infty)
+      (suff : IsSufficientSigma G mu) (th : Th)
     : merely {f : X -> R & (@IsMeasurableMap X R G _ f * (forall x, 0 ≤ f x)
         * (forall B, is_measurable B -> mu th B = with_density (mu th0) f B))%type}.
   Proof.
@@ -227,5 +226,3 @@ Section Converse.
   Qed.
 
 End Converse.
-
-End Classical.

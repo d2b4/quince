@@ -39,11 +39,6 @@ From Quince.Probability Require Import ProbabilityMeasure FiniteSelection Indepe
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Mixed families *)
 
 (** Every [U k] lies in the σ-algebra [C k] generates, and in [C k]
@@ -60,8 +55,7 @@ Example mixed_family_zero {X : Type} (C : nat -> (X -> HProp) -> Type) (U : nat 
 
 Section Extend.
 
-  Context `{HasTrChoice 0 nat} {X : Type} `{IsSigmaAlgebra X}
-    (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}
+  Context `{HasTrChoice 0 nat} {X : Type} `{IsSigmaAlgebra X} (P : (X -> HProp) -> R)
     (C : nat -> (X -> HProp) -> Type) `{forall k, IsPiSystem (C k)}
     (mC : forall k V, C k V -> is_measurable V) (cT : forall k, C k ⊤).
 
@@ -87,7 +81,8 @@ Section Extend.
 
   (** * 2. Extension one index at a time *)
 
-  Lemma sel_update_congr (U : nat -> X -> HProp) (m : nat) (V : X -> HProp) (s : nat -> Bool)
+  Lemma sel_update_congr `{ua : Univalence}
+      (U : nat -> X -> HProp) (m : nat) (V : X -> HProp) (s : nat -> Bool)
     (N : nat) (hs : forall k, (k < N)%nat -> s k = true -> k <> m)
     : (sel_inter (update U m V) s N = sel_inter U s N)
       * (sel_prod (fun k => P (update U m V k)) s N = sel_prod (fun k => P (U k)) s N).
@@ -105,7 +100,8 @@ Section Extend.
     destruct (dec (k = k)) as [_ | c]; [exact (false_ne_true t) | exact (c idpath)].
   Qed.
 
-  Lemma mutual_mixed_step (m : nat)
+  Lemma mutual_mixed_step `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (m : nat)
     (IH : forall U, MixedFamily C m U -> MutuallyIndependent P U)
     (U : nat -> X -> HProp) (g : MixedFamily C m.+1 U)
     : MutuallyIndependent P U.
@@ -148,7 +144,9 @@ Section Extend.
 
   (** * 3. The generated σ-algebras *)
 
-  Theorem mutual_generated (h : forall U, (forall k, C k (U k)) -> MutuallyIndependent P U)
+  Theorem mutual_generated `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+      (h : forall U, (forall k, C k (U k)) -> MutuallyIndependent P U)
     (U : nat -> X -> HProp) (g : forall k, measurable_generated (C k) (U k))
     : MutuallyIndependent P U.
   Proof.
@@ -172,5 +170,3 @@ Section Extend.
   Qed.
 
 End Extend.
-
-End Classical.

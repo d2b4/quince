@@ -19,22 +19,17 @@ From Quince.Complex Require Import CLimit CDerivative CSegment CSegmentSplit CHa
   CGoursatVertex.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section Disc.
-  Context (f f' : C -> C) (c p : C) (r : R)
-    (hf : forall z, Cdisc c r z -> z <> p -> C_derivable_pt_lim f z (f' z))
-    (hp : C_continuous_at f p).
+  Context (f f' : C -> C) (c p : C) (r : R).
 
   Local Notation D := (Cdisc c r).
 
-  Let conv := fun a b t ha hb t0 t1 => Cdisc_convex c a b r t ha hb t0 t1.
-  Let hcD := disc_continuous f f' c p r hf hp.
+  Let conv `{lem : ExcludedMiddle} `{ua : Univalence} := fun a b t ha hb t0 t1 => Cdisc_convex c a b r t ha hb t0 t1.
+  Local Notation hcD hf hp := (disc_continuous f f' c p r hf hp).
 
-  Theorem goursat (a b e I1 I2 I3 : C) (da : D a) (db : D b) (de : D e)
+  Theorem goursat `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hf : forall z, Cdisc c r z -> z <> p -> C_derivable_pt_lim f z (f' z))
+      (hp : C_continuous_at f p) (a b e I1 I2 I3 : C) (da : D a) (db : D b) (de : D e)
     (h1 : has_segment_integral f a b I1) (h2 : has_segment_integral f b e I2)
     (h3 : has_segment_integral f e a I3) : I1 + I2 + I3 = 0.
   Proof.
@@ -52,20 +47,18 @@ Section Disc.
                (Rle_trans _ _ _ (Rmax_r _ _) (Rmax_r _ _), z0 e)
                (I1; (I2; (I3; (h1, h2, h3, idpath))))).
     - assert (dp' : D p) by exact dp.
-      pose (ex' := convex_segment_exists f D conv hcD).
+      pose (ex' := convex_segment_exists f D conv (hcD hf hp)).
       destruct (ex' p a dp' da) as [Jpa hpa]. destruct (ex' a p da dp') as [Jap hap].
       destruct (ex' p b dp' db) as [Jpb hpb]. destruct (ex' b p db dp') as [Jbp hbp].
       destruct (ex' p e dp' de) as [Jpe hpe]. destruct (ex' e p de dp') as [Jep hep].
       pose proof (vertex_zero f f' c p r hf hp a b _ _ _ dp' da db hpa h1 hbp) as T1.
       pose proof (vertex_zero f f' c p r hf hp b e _ _ _ dp' db de hpb h2 hep) as T2.
       pose proof (vertex_zero f f' c p r hf hp e a _ _ _ dp' de da hpe h3 hap) as T3.
-      pose proof (segment_reverse f D conv hcD p a _ _ dp' da hpa hap) as R1.
-      pose proof (segment_reverse f D conv hcD p b _ _ dp' db hpb hbp) as R2.
-      pose proof (segment_reverse f D conv hcD p e _ _ dp' de hpe hep) as R3.
+      pose proof (segment_reverse f D conv (hcD hf hp) p a _ _ dp' da hpa hap) as R1.
+      pose proof (segment_reverse f D conv (hcD hf hp) p b _ _ dp' db hpb hbp) as R2.
+      pose proof (segment_reverse f D conv (hcD hf hp) p e _ _ dp' de hpe hep) as R3.
       assert (e0 : I1 + I2 + I3 = (Jpa + I1 + Jbp) + (Jpb + I2 + Jep) + (Jpe + I3 + Jap)).
       { rewrite R1, R2, R3. cring_paths. }
       rewrite e0, T1, T2, T3. cring_paths.
   Qed.
 End Disc.
-
-End Classical.

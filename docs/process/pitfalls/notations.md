@@ -142,3 +142,8 @@ is written and when to add one.
   (`` `{lem} `` bound per declaration, after the section's variables) is
   not inserted. Give it as `_` in the notation's body
   (Complexity/AkraBazziPerturbed) (2026-11-19).
+- A `Let x := t.` in a section whose body names a binder moved onto the
+  declarations can be replaced by `Local Notation x := (t).`, the binder
+  then becoming the notation's parameter. Not when a proof unfolds it:
+  `unfold x` on a notation is a syntax error ("[unfold_occ] expected"),
+  as in Topology/LaxMilgram's `Let A`; keep such a `Let` (2026-11-19).

@@ -71,22 +71,22 @@ Section Centred.
       {X : Type} `{H : Finite X} (t : X -> Pmf X) {m : nat} {δ : R} {ν : Pmf X}
       (hd : doeblin t m δ ν) (hm : (1 <= m)%nat) (hδ : 0 < δ) (hδ1 : δ ≤ 1) (d : Pmf X)
       (hst : is_stationary d t) (g : X -> R) : X -> R
-    := poisson_sol t hd hm hδ hδ1 d hst (fun x => g x - pmf_expect d g) _ _
-         (centred_lower hδ hδ1 d g) (centred_upper hδ hδ1 d g) (centred_mean d g).
+    := poisson_sol t hd hm hδ hδ1 d (fun x => g x - pmf_expect d g) _ _ (centred_lower hδ hδ1 d g)
+         (centred_upper hδ hδ1 d g) (centred_mean d g) hst.
 
   Theorem poisson_centred_equation `{lem : ExcludedMiddle} `{ua : Univalence}
       {X : Type} `{H : Finite X} (t : X -> Pmf X) {m : nat} {δ : R} {ν : Pmf X}
       (hd : doeblin t m δ ν) (hm : (1 <= m)%nat) (hδ : 0 < δ) (hδ1 : δ ≤ 1) (d : Pmf X)
       (hst : is_stationary d t) (g : X -> R) (x : X)
     : poisson_centred t hd hm hδ hδ1 d hst g x - chain_expect t (poisson_centred t hd hm hδ hδ1 d hst g) x = g x - pmf_expect d g.
-  Proof. exact (poisson_equation t hd hm hδ hδ1 d hst _ _ _ _ _ _ x). Qed.
+  Proof. exact (poisson_equation t hd hm hδ hδ1 d _ _ _ _ _ _ hst x). Qed.
 
   Theorem poisson_centred_mean `{lem : ExcludedMiddle} `{ua : Univalence}
       {X : Type} `{H : Finite X} (t : X -> Pmf X) {m : nat} {δ : R} {ν : Pmf X}
       (hd : doeblin t m δ ν) (hm : (1 <= m)%nat) (hδ : 0 < δ) (hδ1 : δ ≤ 1) (d : Pmf X)
       (hst : is_stationary d t)
       (g : X -> R) : pmf_expect d (poisson_centred t hd hm hδ hδ1 d hst g) = 0.
-  Proof. exact (poisson_mean t hd hm hδ hδ1 d hst _ _ _ _ _ _). Qed.
+  Proof. exact (poisson_mean t hd hm hδ hδ1 d _ _ _ _ _ _ hst). Qed.
 
   Theorem poisson_centred_bound `{lem : ExcludedMiddle} `{ua : Univalence}
       {X : Type} `{H : Finite X} (t : X -> Pmf X) {m : nat} {δ : R} {ν : Pmf X}
@@ -94,8 +94,8 @@ Section Centred.
       (hst : is_stationary d t) (g : X -> R) (x : X)
     : Rabs (poisson_centred t hd hm hδ hδ1 d hst g x) ≤ of_nat m * (2 * centred_bound g) / δ.
   Proof.
-    pose proof (poisson_bounded t hd hm hδ hδ1 d hst _ _ _ (centred_lower hδ hδ1 d g) (centred_upper hδ hδ1 d g)
-                  (centred_mean d g) x) as h.
+    pose proof (poisson_bounded t hd hm hδ hδ1 d _ _ _ (centred_lower hδ hδ1 d g) (centred_upper hδ hδ1 d g) (centred_mean d g)
+                  hst x) as h.
     assert (e : centred_bound g - - centred_bound g = 2 * centred_bound g) by cring_paths.
     rewrite e in h. exact h.
   Qed.
@@ -110,7 +110,7 @@ Section Centred.
     (h0 : pmf_expect d h' = 0) (x : X)
     : h' x = (poisson_centred t hd hm hδ hδ1 d hst) g x.
   Proof.
-    refine (poisson_unique t hd hδ hδ1 hm d hst _ _ _ _ _ _ h' (- fsum (fun y => Rabs (h' y)))
+    refine (poisson_unique t hd hδ hδ1 hm d _ _ _ _ _ _ hst h' (- fsum (fun y => Rabs (h' y)))
               (fsum (fun y => Rabs (h' y))) _ _ he h0 x).
     - intro y. pose proof (fsum_term_le (fun z => Rabs (h' z)) (fun z => Rabs_pos _) y) as h1.
       change (Rabs (h' y) ≤ fsum (fun z => Rabs (h' z))) in h1.

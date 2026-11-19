@@ -42,53 +42,48 @@ From Quince.DeepLearning Require Import LogisticSeparable LogisticSmooth LossRis
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Lemma 1 *)
 
 (** [C = Σᵢ 1/⟨xᵢ, w*⟩] for a separator [w*]. *)
-Definition sep_const `{Funext} {d N : nat} (X : Fin N -> fvec (R := R) d)
+Definition sep_const `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{Funext} {d N : nat} (X : Fin N -> fvec (R := R) d)
   (sep : IsSeparable X) : R
   := sum_fin N (fun i => / dot (X i) sep.1).
 
-Example sep_const_at `{Funext} {d N : nat} (X : Fin N -> fvec (R := R) d)
+Example sep_const_at `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{Funext} {d N : nat} (X : Fin N -> fvec (R := R) d)
   (ws : fvec (R := R) d) (hws : forall i, 0 < dot (X i) ws)
   : sep_const X (ws; hws) = sum_fin N (fun i => / dot (X i) ws)
   := idpath.
 
 Section Lemma1.
 
-  Context `{Funext} {d N : nat} (X : Fin N -> fvec (R := R) d)
-    (l dl : R -> R) (beta : R) (hb : 0 ≤ beta)
-    (hd : forall u, derivable_pt_lim l u (dl u))
-    (hpos : forall u, 0 < l u)
-    (hneg : forall u, dl u < 0)
+  Context `{Funext} {d N : nat} (X : Fin N -> fvec (R := R) d) (l dl : R -> R) (beta : R) (hb : 0 ≤ beta)
+    (hpos : forall u, 0 < l u) (hneg : forall u, dl u < 0)
     (hlim : forall eps, 0 < eps -> merely {M : R & l M < eps})
-    (hlip : forall u v, Rabs (dl u - dl v) ≤ beta * Rabs (u - v))
     (hsup : merely {u0 : R & {d0 : R & ((0 < d0) * (forall u, u ≤ u0 -> d0 ≤ - dl u))%type}})
     (L : R) (hL : beta * data_sq X ≤ L) (h0 : 0 < L) (w0 : fvec (R := R) d).
 
   Local Notation wt t := (gd_iter L (loss_grad X dl) w0 t).
 
-  Let hsm : IsSmoothVec L (loss_risk X l) (loss_grad X dl)
-    := loss_risk_smooth X l dl beta hb hd hlip L hL.
+  Local Notation hsm hd hlip := (loss_risk_smooth X l dl beta hb hd hlip L hL : IsSmoothVec L (loss_risk X l) (loss_grad X dl)).
 
   (** [ℓ] is non-increasing, as [ℓ' < 0]. *)
-  Lemma loss_antitone (u v : R) (huv : u ≤ v) : l v ≤ l u.
+  Lemma loss_antitone `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hd : forall u, derivable_pt_lim l u (dl u)) (u v : R) (huv : u ≤ v) : l v ≤ l u.
   Proof.
     pose proof (increment_le_of_deriv l dl 0 hd (fun x => Rlt_le_incl _ _ (hneg x)) u v huv).
     linarith.
   Qed.
 
-  Lemma loss_risk_term_le (w : fvec (R := R) d) (i : Fin N) : l (dot (X i) w) ≤ loss_risk X l w.
+  Lemma loss_risk_term_le `{ua : Univalence}
+      (w : fvec (R := R) d) (i : Fin N) : l (dot (X i) w) ≤ loss_risk X l w.
   Proof. exact (sum_fin_term_le N _ (fun k => Rlt_le_incl _ _ (hpos _)) i). Qed.
 
   (** Each point's slope is controlled by the gradient:
       [ℓ'(⟨xᵢ, w⟩)² ≤ C² ‖w*‖² ‖∇L(w)‖²], [C = Σᵢ 1/⟨xᵢ, w*⟩]. *)
-  Lemma slope_sq_le (sep : IsSeparable X) (w : fvec (R := R) d) (i : Fin N)
+  Lemma slope_sq_le `{lem : ExcludedMiddle} `{ua : Univalence}
+      (sep : IsSeparable X) (w : fvec (R := R) d) (i : Fin N)
     : dl (dot (X i) w) * dl (dot (X i) w)
       ≤ sep_const X sep * sep_const X sep * dot sep.1 sep.1
         * dot (loss_grad X dl w) (loss_grad X dl w).
@@ -128,7 +123,9 @@ Section Lemma1.
 
   (** Some iterate has [‖∇L(w(t))‖² < η], as the squared gradients sum
       to at most [2 L L(w(0))]. *)
-  Theorem loss_gd_grad_small (eta : R) (he : 0 < eta)
+  Theorem loss_gd_grad_small `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hd : forall u, derivable_pt_lim l u (dl u))
+      (hlip : forall u v, Rabs (dl u - dl v) ≤ beta * Rabs (u - v)) (eta : R) (he : 0 < eta)
     : merely {t : nat & dot (loss_grad X dl (wt t)) (loss_grad X dl (wt t)) < eta}.
   Proof.
     set (G := fun t => dot (loss_grad X dl (wt t)) (loss_grad X dl (wt t))).
@@ -140,7 +137,7 @@ Section Lemma1.
         change ((1 + INR T) * eta ≤ sum_range G T + G T). linarith. }
     pose proof (archimedes (2 * L * loss_risk X l w0 / eta)) as ha. strip_truncations.
     destruct ha as [T hT]. destruct (search T) as [l' | r]; [exact (tr l')|].
-    pose proof (gd_grad_sum L h0 (loss_risk X l) (loss_grad X dl) hsm w0 T) as hs.
+    pose proof (gd_grad_sum L h0 (loss_risk X l) (loss_grad X dl) (hsm hd hlip) w0 T) as hs.
     assert (hn : 0 ≤ loss_risk X l (wt T))
       by (apply sum_fin_nonneg; intro i; exact (Rlt_le_incl _ _ (hpos _))).
     pose proof (Rmult_le_pos _ _ (Rlt_le_incl _ _ (Rmult_lt_0_compat _ _ Rlt_0_2 h0)) hn) as hn'.
@@ -153,7 +150,10 @@ Section Lemma1.
   Qed.
 
   (** Lemma 1 (1): the risk tends to [0]. *)
-  Theorem loss_gd_risk_to_zero (sep : IsSeparable X) (eps : R) (he : 0 < eps)
+  Theorem loss_gd_risk_to_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hd : forall u, derivable_pt_lim l u (dl u))
+      (hlip : forall u v, Rabs (dl u - dl v) ≤ beta * Rabs (u - v))
+      (sep : IsSeparable X) (eps : R) (he : 0 < eps)
     : merely {T : nat & forall t, (T <= t)%nat -> loss_risk X l (wt t) < eps}.
   Proof.
     (* [ℓ(M) < ε / (N + 1)], and [-ℓ' ≥ δ] below [M]. *)
@@ -170,10 +170,10 @@ Section Lemma1.
     set (eta := delta * delta / K).
     assert (heta : 0 < eta)
       by (apply Rdiv_pos; [exact (Rmult_lt_0_compat _ _ hdel hdel) | exact hK]).
-    pose proof (loss_gd_grad_small eta heta) as hg.
+    pose proof (loss_gd_grad_small hd hlip eta heta) as hg.
     revert hg. apply Trunc_rec. intros [t0 ht0]. apply tr. exists t0. intros t ht.
     refine (Rle_lt_trans _ _ _ (gd_iter_antitone L h0 (loss_risk X l) (loss_grad X dl)
-                                  hsm w0 t0 t ht) _).
+                                  (hsm hd hlip) w0 t0 t ht) _).
     set (G := dot (loss_grad X dl (wt t0)) (loss_grad X dl (wt t0))) in *.
     assert (hG : 0 ≤ G) by apply dot_self_nonneg.
     assert (hKG : K * G < delta * delta).
@@ -182,7 +182,7 @@ Section Lemma1.
       rewrite e in k. exact k. }
     (* Every margin at [t0] is above [M]. *)
     assert (hi : forall i, l (dot (X i) (wt t0)) ≤ l M).
-    { intro i. apply loss_antitone.
+    { intro i. apply (loss_antitone hd).
       destruct (Rle_lt_dec (dot (X i) (wt t0)) M) as [k | k]; [|exact (Rlt_le_incl _ _ k)].
       pose proof (hdM _ k) as k1.
       pose proof (slope_sq_le sep (wt t0) i) as k2.
@@ -203,18 +203,23 @@ Section Lemma1.
   Qed.
 
   (** Lemma 1 (3): every margin tends to [∞]. *)
-  Theorem loss_gd_margins_diverge (sep : IsSeparable X) (M : R)
+  Theorem loss_gd_margins_diverge `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hd : forall u, derivable_pt_lim l u (dl u))
+      (hlip : forall u v, Rabs (dl u - dl v) ≤ beta * Rabs (u - v)) (sep : IsSeparable X) (M : R)
     : merely {T : nat & forall t i, (T <= t)%nat -> M ≤ dot (X i) (wt t)}.
   Proof.
-    pose proof (loss_gd_risk_to_zero sep (l M) (hpos M)) as h.
+    pose proof (loss_gd_risk_to_zero hd hlip sep (l M) (hpos M)) as h.
     strip_truncations. destruct h as [T hT]. apply tr. exists T. intros t i ht.
     destruct (Rle_lt_dec M (dot (X i) (wt t))) as [k | k]; [exact k|].
-    pose proof (loss_antitone _ _ (Rlt_le_incl _ _ k)). pose proof (loss_risk_term_le (wt t) i).
+    pose proof (loss_antitone hd _ _ (Rlt_le_incl _ _ k)). pose proof (loss_risk_term_le (wt t) i).
     pose proof (hT t ht). exfalso. linarith.
   Qed.
 
   (** Lemma 1 (2): [‖w(t)‖²] tends to [∞], given one point. *)
-  Theorem loss_gd_norm_diverges (sep : IsSeparable X) (i0 : Fin N) (M : R)
+  Theorem loss_gd_norm_diverges `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hd : forall u, derivable_pt_lim l u (dl u))
+      (hlip : forall u v, Rabs (dl u - dl v) ≤ beta * Rabs (u - v))
+      (sep : IsSeparable X) (i0 : Fin N) (M : R)
     : merely {T : nat & forall t, (T <= t)%nat -> M ≤ dot (wt t) (wt t)}.
   Proof.
     set (q := dot (X i0) (X i0)).
@@ -229,7 +234,7 @@ Section Lemma1.
     set (M' := 1 + Rabs M * q).
     pose proof (Rmult_le_pos _ _ (Rabs_pos M) (Rlt_le_incl _ _ hq)) as hMq.
     assert (hM1 : 1 ≤ M') by (unfold M'; linarith).
-    pose proof (loss_gd_margins_diverge sep M') as h. strip_truncations.
+    pose proof (loss_gd_margins_diverge hd hlip sep M') as h. strip_truncations.
     destruct h as [T hT]. apply tr. exists T. intros t ht.
     pose proof (hT t i0 ht) as hm.
     pose proof (square_le _ _ (Rle_trans _ _ _ (Rlt_le_incl _ _ Rlt_0_1) hM1) hm) as k1.
@@ -243,5 +248,3 @@ Section Lemma1.
   Qed.
 
 End Lemma1.
-
-End Classical.

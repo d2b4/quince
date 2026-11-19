@@ -42,11 +42,6 @@ From Quince.Differential Require Import FDeriv StrictDeriv InverseFunction.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section Telescope.
 
   Context {G : Type} `{Plus G, Zero G, Neg G} `{!IsAbGroup (A := G) plus zero neg}.
@@ -66,22 +61,23 @@ End Telescope.
 
 Section InverseFunctionDeriv.
 
-  Context `{Funext} {E F : Type} `{Plus E, Zero E, Neg E, Scalar R E}
-    `{Plus F, Zero F, Neg F, Scalar R F} (nE : E -> R) (nF : F -> R) `{!IsBanach E nE}
-    `{!IsNormed F nF} (f : E -> F) (A : E -> F) (B : F -> E)
+  Context `{Funext} {E F : Type} `{Plus E} `{Zero E} `{Neg E} `{Scalar R E} `{Plus F} `{Zero F} `{Neg F}
+    `{Scalar R F} (nE : E -> R) (nF : F -> R) (f : E -> F) (A : E -> F) (B : F -> E)
     `{!IsBoundedLinear (K := R) nE nF A} `{!IsBoundedLinear (K := R) nF nE B}
     (hBA : forall v, B (A v) = v) (hAB : forall w, A (B w) = w) (KB : R) (hK0 : 0 ≤ KB)
-    (hK : forall w, nE (B w) ≤ KB * nF w) (x0 : E) (r : R) (pr : 0 < r)
-    (hr : forall u w, nE (u - x0) ≤ r -> nE (w - x0) ≤ r
-          -> nF ((f u - A u) - (f w - A w)) ≤ (1 / (2 * (KB + 1))) * nE (u - w)).
+    (hK : forall w, nE (B w) ≤ KB * nF w) (x0 : E) (r : R) (pr : 0 < r).
 
-  Let g : F -> E := ift_inverse nE nF f A B hBA KB hK0 hK x0 r pr hr.
-  Let s : R := ift_radius KB r.
-  Let spec := ift_inverse_spec nE nF f A B hBA hAB KB hK0 hK x0 r pr hr.
+  Local Notation g hr := (ift_inverse nE nF f A B hBA KB hK0 hK x0 r pr hr : F -> E).
+  Let s `{lem : ExcludedMiddle} `{ua : Univalence} : R := ift_radius KB r.
+  Local Notation spec hr := (ift_inverse_spec nE nF f A B hBA hAB KB hK0 hK x0 r pr hr).
 
   (** * 1. The centre and the fixed points *)
 
-  Lemma ift_inverse_center : g (f x0) = x0.
+  Lemma ift_inverse_center `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsBanach0 : !IsBanach E nE} `{IsNormed0 : !IsNormed F nF}
+      (hr : forall u w, nE (u - x0) ≤ r -> nE (w - x0) ≤ r
+          -> nF ((f u - A u) - (f w - A w)) ≤ (1 / (2 * (KB + 1))) * nE (u - w))
+      : (g hr) (f x0) = x0.
   Proof.
     assert (h0 : nF (f x0 - f x0) ≤ s).
     { rewrite (group_inv_r (op := plus) (f x0)), (normed_norm_zero Rabs nF).
@@ -89,33 +85,45 @@ Section InverseFunctionDeriv.
     assert (c0 : nE (x0 - x0) ≤ r).
     { rewrite (group_inv_r (op := plus) x0), (normed_norm_zero Rabs nE).
       exact (Rlt_le_incl _ _ pr). }
-    exact (snd (spec (f x0) h0) x0 c0 idpath)^.
+    exact (snd ((spec hr) (f x0) h0) x0 c0 idpath)^.
   Qed.
 
-  Lemma ift_inverse_fixed (y : F) (hy : nF (y - f x0) ≤ s)
-    : ift_step f A B y (g y) = g y.
-  Proof. exact (ift_step_of_fixed nF f A B hBA y (g y) (snd (fst (spec y hy)))). Qed.
+  Lemma ift_inverse_fixed `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsBanach0 : !IsBanach E nE} `{IsNormed0 : !IsNormed F nF}
+      (hr : forall u w, nE (u - x0) ≤ r -> nE (w - x0) ≤ r
+          -> nF ((f u - A u) - (f w - A w)) ≤ (1 / (2 * (KB + 1))) * nE (u - w))
+      (y : F) (hy : nF (y - f x0) ≤ s)
+    : ift_step f A B y ((g hr) y) = (g hr) y.
+  Proof. exact (ift_step_of_fixed nF f A B hBA y ((g hr) y) (snd (fst ((spec hr) y hy)))). Qed.
 
   (** * 2. The Lipschitz bound *)
 
-  Theorem inverse_function_lipschitz (y y' : F) (hy : nF (y - f x0) ≤ s)
+  Theorem inverse_function_lipschitz `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsBanach0 : !IsBanach E nE} `{IsNormed0 : !IsNormed F nF}
+      (hr : forall u w, nE (u - x0) ≤ r -> nE (w - x0) ≤ r
+          -> nF ((f u - A u) - (f w - A w)) ≤ (1 / (2 * (KB + 1))) * nE (u - w))
+      (y y' : F) (hy : nF (y - f x0) ≤ s)
     (hy' : nF (y' - f x0) ≤ s)
-    : nE (g y - g y') ≤ 2 * KB * nF (y - y').
+    : nE ((g hr) y - (g hr) y') ≤ 2 * KB * nF (y - y').
   Proof.
-    pose proof (ift_step_half nE nF f A B KB hK0 hK x0 r pr hr y (g y) (g y')
-                  (fst (fst (spec y hy))) (fst (fst (spec y' hy')))) as b1.
+    pose proof (ift_step_half nE nF f A B KB hK0 hK x0 r pr hr y ((g hr) y) ((g hr) y')
+                  (fst (fst ((spec hr) y hy))) (fst (fst ((spec hr) y' hy')))) as b1.
     pose proof (hK (y - y')) as b2.
-    rewrite <- (ift_step_shift nE nF f A B y y' (g y')) in b2.
-    pose proof (normed_minus_split Rabs nE (ift_step f A B y (g y)) (ift_step f A B y (g y'))
-                  (ift_step f A B y' (g y'))) as tri.
-    rewrite (ift_inverse_fixed y hy) in tri, b1.
-    rewrite (ift_inverse_fixed y' hy') in tri, b2.
+    rewrite <- (ift_step_shift nE nF f A B y y' ((g hr) y')) in b2.
+    pose proof (normed_minus_split Rabs nE (ift_step f A B y ((g hr) y)) (ift_step f A B y ((g hr) y'))
+                  (ift_step f A B y' ((g hr) y'))) as tri.
+    rewrite (ift_inverse_fixed hr y hy) in tri, b1.
+    rewrite (ift_inverse_fixed hr y' hy') in tri, b2.
     linarith.
   Qed.
 
   (** * 3. The derivative *)
 
-  Theorem inverse_function_deriv (hs : IsStrictAt nE nF f A x0) : HasFDerivAt nF nE g (f x0) B.
+  Theorem inverse_function_deriv `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsBanach0 : !IsBanach E nE} `{IsNormed0 : !IsNormed F nF}
+      (hr : forall u w, nE (u - x0) ≤ r -> nE (w - x0) ≤ r
+          -> nF ((f u - A u) - (f w - A w)) ≤ (1 / (2 * (KB + 1))) * nE (u - w))
+      (hs : IsStrictAt nE nF f A x0) : HasFDerivAt nF nE (g hr) (f x0) B.
   Proof.
     refine (_, fun eps pe => _).
     assert (pc : 0 < 2 * (KB * KB) + 1).
@@ -136,11 +144,11 @@ Section InverseFunctionDeriv.
     { rewrite ey. exact (Rlt_le_incl _ _ (Rlt_le_trans _ _ _ hk (Rmin_l _ _))). }
     assert (h0 : nF (f x0 - f x0) ≤ s).
     { rewrite (group_inv_r (op := plus) (f x0)), (normed_norm_zero Rabs nF). exact (Rlt_le_incl _ _ ps). }
-    pose proof (inverse_function_lipschitz y (f x0) hy h0) as lip.
-    rewrite ift_inverse_center, ey in lip.
-    unfold fremainder. fold y. rewrite ift_inverse_center.
-    set (a := g y) in *.
-    assert (fa : ift_step f A B y a = a) by exact (ift_inverse_fixed y hy).
+    pose proof (inverse_function_lipschitz hr y (f x0) hy h0) as lip.
+    rewrite (ift_inverse_center hr), ey in lip.
+    unfold fremainder. fold y. rewrite (ift_inverse_center hr).
+    set (a := (g hr) y) in *.
+    assert (fa : ift_step f A B y a = a) by exact (ift_inverse_fixed hr y hy).
     assert (f0 : ift_step f A B (f x0) x0 = x0)
       by exact (ift_step_of_fixed nF f A B hBA (f x0) x0 idpath).
     assert (sh : ift_step f A B y x0 - ift_step f A B (f x0) x0 = B k).
@@ -178,7 +186,8 @@ End InverseFunctionDeriv.
 (** The inverse function theorem with the derivative of the inverse:
     [inverse_function]'s local inverse, differentiable at [f x₀] with
     derivative [B = A⁻¹]. *)
-Theorem inverse_function_fderiv `{Funext} {E F : Type} `{Plus E, Zero E, Neg E, Scalar R E}
+Theorem inverse_function_fderiv `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{Funext} {E F : Type} `{Plus E, Zero E, Neg E, Scalar R E}
   `{Plus F, Zero F, Neg F, Scalar R F} (nE : E -> R) (nF : F -> R) `{!IsBanach E nE}
   `{!IsNormed F nF} (f : E -> F) (A : E -> F) (B : F -> E) `{!IsBoundedLinear (K := R) nE nF A}
   `{!IsBoundedLinear (K := R) nF nE B} (hBA : forall v, B (A v) = v)
@@ -205,9 +214,8 @@ Qed.
 
 (** * 4. Examples *)
 
-Example minus_telescope_R (u v w : R) : u - w = (u - v) + (v - w)
+Example minus_telescope_R `{ua : Univalence} (u v w : R) : u - w = (u - v) + (v - w)
   := minus_telescope u v w.
 
-Example plus_minus_cancel_l_R (a k : R) : (a + k) - a = k := plus_minus_cancel_l a k.
-
-End Classical.
+Example plus_minus_cancel_l_R `{ua : Univalence}
+    (a k : R) : (a + k) - a = k := plus_minus_cancel_l a k.

@@ -45,17 +45,13 @@ From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation Di
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 
 (** * 1. The step functions *)
 
-Fixpoint step_fn (g : R -> R) (s : nat -> R) (m : nat) (x : R) : R
+Fixpoint step_fn `{lem : ExcludedMiddle} `{ua : Univalence}
+    (g : R -> R) (s : nat -> R) (m : nat) (x : R) : R
   := match m with
      | O => 0
      | S k => step_fn g s k x + g (s (S k)) * (rind (ray_le (s (S k))) x - rind (ray_le (s k)) x)
@@ -71,13 +67,16 @@ Section StepFn.
   Lemma grid_le (j k : nat) : (j <= k)%nat -> s j ≤ s k.
   Proof. exact (growing_from s j (fun i _ => Rlt_le_incl _ _ (hs i)) k). Qed.
 
-  Lemma rind_ray_in (t x : R) : x ≤ t -> rind (ray_le t) x = 1.
+  Lemma rind_ray_in `{lem : ExcludedMiddle} `{ua : Univalence}
+      (t x : R) : x ≤ t -> rind (ray_le t) x = 1.
   Proof. exact (rind_in (ray_le t) x). Qed.
 
-  Lemma rind_ray_out (t x : R) : t < x -> rind (ray_le t) x = 0.
+  Lemma rind_ray_out `{lem : ExcludedMiddle} `{ua : Univalence}
+      (t x : R) : t < x -> rind (ray_le t) x = 0.
   Proof. intros h. exact (rind_out (ray_le t) x (Rlt_not_le _ _ h)). Qed.
 
-  Lemma step_fn_below (m : nat) (x : R) (hx : x ≤ s 0) : step_fn g s m x = 0.
+  Lemma step_fn_below `{lem : ExcludedMiddle} `{ua : Univalence}
+      (m : nat) (x : R) (hx : x ≤ s 0) : step_fn g s m x = 0.
   Proof.
     induction m as [| k IH]; simpl.
     - reflexivity.
@@ -86,7 +85,8 @@ Section StepFn.
       cring_paths.
   Qed.
 
-  Lemma step_fn_above (m : nat) (x : R) (hx : s m < x) : step_fn g s m x = 0.
+  Lemma step_fn_above `{lem : ExcludedMiddle} `{ua : Univalence}
+      (m : nat) (x : R) (hx : s m < x) : step_fn g s m x = 0.
   Proof.
     induction m as [| k IH]; simpl.
     - reflexivity.
@@ -96,13 +96,15 @@ Section StepFn.
       cring_paths.
   Qed.
 
-  Lemma step_fn_earlier (k : nat) (x : R) (hx : x ≤ s k) : step_fn g s (S k) x = step_fn g s k x.
+  Lemma step_fn_earlier `{lem : ExcludedMiddle} `{ua : Univalence}
+      (k : nat) (x : R) (hx : x ≤ s k) : step_fn g s (S k) x = step_fn g s k x.
   Proof.
     simpl. pose proof (hs k).
     rewrite (rind_ray_in (s (S k)) x ltac:(linarith)), (rind_ray_in (s k) x hx). cring_paths.
   Qed.
 
-  Lemma step_fn_cell (k : nat) (x : R) (h1 : s k < x) (h2 : x ≤ s (S k))
+  Lemma step_fn_cell `{lem : ExcludedMiddle} `{ua : Univalence}
+      (k : nat) (x : R) (h1 : s k < x) (h2 : x ≤ s (S k))
     : step_fn g s (S k) x = g (s (S k)).
   Proof.
     simpl. rewrite (step_fn_above k x h1), (rind_ray_in (s (S k)) x h2), (rind_ray_out (s k) x h1).
@@ -111,7 +113,8 @@ Section StepFn.
 
   (** * 3. The approximation bound *)
 
-  Theorem step_fn_close (eps c : R) (he : 0 ≤ eps) (hc : forall x, Rabs (g x) ≤ c)
+  Theorem step_fn_close `{lem : ExcludedMiddle} `{ua : Univalence}
+      (eps c : R) (he : 0 ≤ eps) (hc : forall x, Rabs (g x) ≤ c)
     (m : nat)
     (hmod : forall k x, (k < m)%nat -> s k < x -> x ≤ s (S k) -> Rdist (g x) (g (s (S k))) ≤ eps)
     (x : R)
@@ -141,12 +144,16 @@ Section StepFn.
 
   (** * 4. Expectations *)
 
-  Context (Q : (R -> HProp) -> R) `{!IsProbabilityMeasure Q}.
+  Context (Q : (R -> HProp) -> R).
 
-  Lemma integrable_ray (t : R) : IsIntegrable (pmeasure Q) (rind (ray_le t)).
+  Lemma integrable_ray `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure Q}
+      (t : R) : IsIntegrable (pmeasure Q) (rind (ray_le t)).
   Proof. exact (integrable_prind Q (ray_le t) (borel_ray_le t)). Qed.
 
-  Lemma integrable_step_fn (m : nat) : IsIntegrable (pmeasure Q) (step_fn g s m).
+  Lemma integrable_step_fn `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure Q}
+      (m : nat) : IsIntegrable (pmeasure Q) (step_fn g s m).
   Proof.
     induction m as [| k IH].
     - exact (integrable_zero _).
@@ -154,7 +161,8 @@ Section StepFn.
       exact _.
   Qed.
 
-  Lemma expectation_step_fn (k : nat)
+  Lemma expectation_step_fn `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure Q} (k : nat)
     : expectation Q (step_fn g s (S k))
       = expectation Q (step_fn g s k)
         + g (s (S k)) * (distribution_function Q (s (S k)) - distribution_function Q (s k)).
@@ -169,7 +177,9 @@ Section StepFn.
     reflexivity.
   Qed.
 
-  Theorem expectation_step_fn_close (eps c : R) (he : 0 ≤ eps) (hc : forall x, Rabs (g x) ≤ c)
+  Theorem expectation_step_fn_close `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure Q}
+      (eps c : R) (he : 0 ≤ eps) (hc : forall x, Rabs (g x) ≤ c)
     `{!IsIntegrable (pmeasure Q) g} (m : nat)
     (hmod : forall k x, (k < m)%nat -> s k < x -> x ≤ s (S k) -> Rdist (g x) (g (s (S k))) ≤ eps)
     : Rdist (expectation Q g) (expectation Q (step_fn g s m))
@@ -197,12 +207,13 @@ End StepFn.
 
 Section Convergence.
 
-  Context (g : R -> R) (s : nat -> R)
-    (Q : nat -> (R -> HProp) -> R) `{forall n, IsProbabilityMeasure (Q n)}
-    (Q0 : (R -> HProp) -> R) `{!IsProbabilityMeasure Q0}
-    (hF : forall k, Un_cv (fun n => distribution_function (Q n) (s k)) (distribution_function Q0 (s k))).
+  Context (g : R -> R) (s : nat -> R) (Q : nat -> (R -> HProp) -> R).
 
-  Theorem step_fn_conv (m : nat)
+  Theorem step_fn_conv `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{H : forall n, IsProbabilityMeasure (Q n)} (Q0 : (R -> HProp) -> R)
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure Q0}
+      (hF : forall k, Un_cv (fun n => distribution_function (Q n) (s k)) (distribution_function Q0 (s k)))
+      (m : nat)
     : Un_cv (fun n => expectation (Q n) (step_fn g s m)) (expectation Q0 (step_fn g s m)).
   Proof.
     induction m as [| k IH].
@@ -218,10 +229,9 @@ End Convergence.
 
 (** * 5. Examples *)
 
-Example step_fn_zero (g : R -> R) (s : nat -> R) (x : R) : step_fn g s 0 x = 0 := idpath.
+Example step_fn_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+    (g : R -> R) (s : nat -> R) (x : R) : step_fn g s 0 x = 0 := idpath.
 
-Example step_fn_one (g : R -> R) (s : nat -> R) (x : R)
+Example step_fn_one `{lem : ExcludedMiddle} `{ua : Univalence} (g : R -> R) (s : nat -> R) (x : R)
   : step_fn g s 1 x = 0 + g (s 1%nat) * (rind (ray_le (s 1%nat)) x - rind (ray_le (s 0%nat)) x)
   := idpath.
-
-End Classical.

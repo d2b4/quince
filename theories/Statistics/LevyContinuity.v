@@ -54,11 +54,6 @@ From Quince.Statistics Require Import CharacteristicFunction LevyUniqueness Hell
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 
@@ -68,7 +63,8 @@ Section LevyContinuity.
   (** * 1. Tails of a distribution function *)
 
   (** Below [-M], the distribution function is at most the mass beyond [M]. *)
-  Lemma left_tail_le (Q : (R -> HProp) -> R) `{!IsProbabilityMeasure Q} (M c : R)
+  Lemma left_tail_le `{lem : ExcludedMiddle} `{ua : Univalence}
+      (Q : (R -> HProp) -> R) `{!IsProbabilityMeasure Q} (M c : R)
     (hc : c < - M)
     : distribution_function Q c ≤ Q (level_gt (fun x => Rabs x) M).
   Proof.
@@ -78,7 +74,8 @@ Section LevyContinuity.
   Qed.
 
   (** Above [M], one less the distribution function is at most the mass beyond [M]. *)
-  Lemma right_tail_le (Q : (R -> HProp) -> R) `{!IsProbabilityMeasure Q} (M c : R)
+  Lemma right_tail_le `{lem : ExcludedMiddle} `{ua : Univalence}
+      (Q : (R -> HProp) -> R) `{!IsProbabilityMeasure Q} (M c : R)
     (hc : M < c)
     : 1 - distribution_function Q c ≤ Q (level_gt (fun x => Rabs x) M).
   Proof.
@@ -95,36 +92,56 @@ Section LevyContinuity.
 
   Section CdfLimit.
 
-    Context (Q : nat -> (R -> HProp) -> R) `{forall n, IsProbabilityMeasure (Q n)}
-      (ht : tight Q) (G : R -> R) (hm : forall s t, s ≤ t -> G s ≤ G t)
-      (hconv : forall t, continuity_pt G t
-                 -> Un_cv (fun k => distribution_function (Q k) t) (G t)).
+    Context (Q : nat -> (R -> HProp) -> R).
 
-    Lemma cdf_limit_ge (c t : R) (hc : continuity_pt G c) (p : c ≤ t) (b : R)
+    Lemma cdf_limit_ge `{lem : ExcludedMiddle} `{ua : Univalence}
+        (G : R -> R) (hm : forall s t, s ≤ t -> G s ≤ G t)
+        (hconv : forall t, continuity_pt G t
+                 -> Un_cv (fun k => distribution_function (Q k) t) (G t))
+        (c t : R) (hc : continuity_pt G c) (p : c ≤ t) (b : R)
       (hb : forall k, b ≤ distribution_function (Q k) c)
       : b ≤ G t.
     Proof. exact (Rle_trans _ _ _ (Un_cv_ge_const _ _ _ (hconv c hc) hb) (hm _ _ p)). Qed.
 
-    Lemma cdf_limit_le (c t : R) (hc : continuity_pt G c) (p : t ≤ c) (b : R)
+    Lemma cdf_limit_le `{lem : ExcludedMiddle} `{ua : Univalence}
+        (G : R -> R) (hm : forall s t, s ≤ t -> G s ≤ G t)
+        (hconv : forall t, continuity_pt G t
+                 -> Un_cv (fun k => distribution_function (Q k) t) (G t))
+        (c t : R) (hc : continuity_pt G c) (p : t ≤ c) (b : R)
       (hb : forall k, distribution_function (Q k) c ≤ b)
       : G t ≤ b.
     Proof. exact (Rle_trans _ _ _ (hm _ _ p) (Un_cv_le_const _ _ _ (hconv c hc) hb)). Qed.
 
-    Lemma cdf_limit_nonneg (t : R) : 0 ≤ G t.
+    Lemma cdf_limit_nonneg `{lem : ExcludedMiddle} `{ua : Univalence}
+        `{H : forall n, IsProbabilityMeasure (Q n)} (G : R -> R)
+        (hm : forall s t, s ≤ t -> G s ≤ G t)
+        (hconv : forall t, continuity_pt G t
+                 -> Un_cv (fun k => distribution_function (Q k) t) (G t))
+        (t : R) : 0 ≤ G t.
     Proof.
       destruct (monotone_continuity_point G hm (t - 1) t ltac:(linarith)) as [c [[_ q] hc]].
-      exact (cdf_limit_ge c t hc (Rlt_le_incl _ _ q) 0 (fun k => distribution_nonneg (Q k) c)).
+      exact (cdf_limit_ge G hm hconv c t hc (Rlt_le_incl _ _ q) 0 (fun k => distribution_nonneg (Q k) c)).
     Qed.
 
-    Lemma cdf_limit_le_one (t : R) : G t ≤ 1.
+    Lemma cdf_limit_le_one `{lem : ExcludedMiddle} `{ua : Univalence}
+        `{H : forall n, IsProbabilityMeasure (Q n)} (G : R -> R)
+        (hm : forall s t, s ≤ t -> G s ≤ G t)
+        (hconv : forall t, continuity_pt G t
+                 -> Un_cv (fun k => distribution_function (Q k) t) (G t))
+        (t : R) : G t ≤ 1.
     Proof.
       destruct (monotone_continuity_point G hm t (t + 1) ltac:(linarith)) as [c [[q _] hc]].
-      exact (cdf_limit_le c t hc (Rlt_le_incl _ _ q) 1 (fun k => distribution_le_one (Q k) c)).
+      exact (cdf_limit_le G hm hconv c t hc (Rlt_le_incl _ _ q) 1 (fun k => distribution_le_one (Q k) c)).
     Qed.
 
     (** No mass escapes to [-∞]: past [-(M + 1)], a continuity point
         below [-M] bounds [G] by the uniform tail. *)
-    Lemma cdf_limit_tail_neg : Un_cv (fun n => G (- INR n)) 0.
+    Lemma cdf_limit_tail_neg `{lem : ExcludedMiddle} `{ua : Univalence}
+        `{H : forall n, IsProbabilityMeasure (Q n)} (ht : tight Q) (G : R -> R)
+        (hm : forall s t, s ≤ t -> G s ≤ G t)
+        (hconv : forall t, continuity_pt G t
+                 -> Un_cv (fun k => distribution_function (Q k) t) (G t))
+        : Un_cv (fun n => G (- INR n)) 0.
     Proof.
       intros eps he. assert (he2 : 0 < eps / 2) by linarith.
       pose proof (ht _ he2) as t. strip_truncations. destruct t as [M hM].
@@ -133,15 +150,20 @@ Section LevyContinuity.
       destruct (monotone_continuity_point G hm (- INR n) (- INR n + 1) ltac:(linarith))
         as [c [[q1 q2] hc]].
       assert (hcM : c < - M) by linarith.
-      pose proof (cdf_limit_le c (- INR n) hc (Rlt_le_incl _ _ q1) (eps / 2)
+      pose proof (cdf_limit_le G hm hconv c (- INR n) hc (Rlt_le_incl _ _ q1) (eps / 2)
                     (fun k => Rlt_le_incl _ _
                                 (Rle_lt_trans _ _ _ (left_tail_le (Q k) M c hcM) (hM k)))).
-      pose proof (cdf_limit_nonneg (- INR n)).
+      pose proof (cdf_limit_nonneg G hm hconv (- INR n)).
       apply Rdist_lt_of_bounds; linarith.
     Qed.
 
     (** No mass escapes to [+∞]. *)
-    Lemma cdf_limit_tail_pos : Un_cv (fun n => G (INR n)) 1.
+    Lemma cdf_limit_tail_pos `{lem : ExcludedMiddle} `{ua : Univalence}
+        `{H : forall n, IsProbabilityMeasure (Q n)} (ht : tight Q) (G : R -> R)
+        (hm : forall s t, s ≤ t -> G s ≤ G t)
+        (hconv : forall t, continuity_pt G t
+                 -> Un_cv (fun k => distribution_function (Q k) t) (G t))
+        : Un_cv (fun n => G (INR n)) 1.
     Proof.
       intros eps he. assert (he2 : 0 < eps / 2) by linarith.
       pose proof (ht _ he2) as t. strip_truncations. destruct t as [M hM].
@@ -150,10 +172,10 @@ Section LevyContinuity.
       destruct (monotone_continuity_point G hm (INR n - 1) (INR n) ltac:(linarith))
         as [c [[q1 q2] hc]].
       assert (hcM : M < c) by linarith.
-      pose proof (cdf_limit_ge c (INR n) hc (Rlt_le_incl _ _ q2) (1 - eps / 2)
+      pose proof (cdf_limit_ge G hm hconv c (INR n) hc (Rlt_le_incl _ _ q2) (1 - eps / 2)
                     (fun k => ltac:(pose proof (Rle_lt_trans _ _ _ (right_tail_le (Q k) M c hcM)
                                                   (hM k)); linarith))).
-      pose proof (cdf_limit_le_one (INR n)).
+      pose proof (cdf_limit_le_one G hm hconv (INR n)).
       apply Rdist_lt_of_bounds; linarith.
     Qed.
 
@@ -161,7 +183,8 @@ Section LevyContinuity.
 
   (** Right-continuity in Helly's ε–δ form gives it along [t + 1/(n+1)],
       the form Statistics/QuantileLaw takes. *)
-  Lemma right_continuous_seq (G : R -> R) (hm : forall s t, s ≤ t -> G s ≤ G t)
+  Lemma right_continuous_seq `{lem : ExcludedMiddle} `{ua : Univalence}
+      (G : R -> R) (hm : forall s t, s ≤ t -> G s ≤ G t)
     (hr : forall t e, 0 < e
           -> merely {d : R & (0 < d) * forall s, t ≤ s -> s < t + d -> G s < G t + e}%type)
     (t : R)
@@ -179,7 +202,8 @@ Section LevyContinuity.
 
   (** * 3. Tight sequences have weakly convergent subsequences *)
 
-  Theorem tight_subseq `{HasTrChoice 0 nat} (Q : nat -> (R -> HProp) -> R)
+  Theorem tight_subseq `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{HasTrChoice 0 nat} (Q : nat -> (R -> HProp) -> R)
     `{forall n, IsProbabilityMeasure (Q n)} (ht : tight Q)
     : {ψ : nat -> nat & increasing_index ψ * {Q' : (R -> HProp) -> R &
         {_ : IsProbabilityMeasure Q' & weak_conv (fun k => Q (ψ k)) Q'}}}%type.
@@ -207,7 +231,8 @@ Section LevyContinuity.
 
   (** * 4. Lévy's continuity theorem *)
 
-  Theorem levy_continuity `{HasTrChoice 0 nat} (Q : nat -> (R -> HProp) -> R)
+  Theorem levy_continuity `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{HasTrChoice 0 nat} (Q : nat -> (R -> HProp) -> R)
     `{forall n, IsProbabilityMeasure (Q n)} (Q0 : (R -> HProp) -> R) `{!IsProbabilityMeasure Q0}
     (hc : forall t, Un_cv (fun n => Re (char_fn (Q n) t)) (Re (char_fn Q0 t))
                     * Un_cv (fun n => Im (char_fn (Q n) t)) (Im (char_fn Q0 t)))
@@ -232,7 +257,8 @@ Section LevyContinuity.
     pose proof (fst (weak_conv_iff_distribution _ Q') w t) as k. rewrite e in k. exact (k ct).
   Qed.
 
-  Corollary levy_continuity_iff `{HasTrChoice 0 nat} (Q : nat -> (R -> HProp) -> R)
+  Corollary levy_continuity_iff `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{HasTrChoice 0 nat} (Q : nat -> (R -> HProp) -> R)
     `{forall n, IsProbabilityMeasure (Q n)} (Q0 : (R -> HProp) -> R) `{!IsProbabilityMeasure Q0}
     : weak_conv Q Q0
       <-> (forall t, Un_cv (fun n => Re (char_fn (Q n) t)) (Re (char_fn Q0 t))
@@ -248,9 +274,7 @@ End LevyContinuity.
 (** * 5. Examples *)
 
 (** A constant sequence converges weakly to its own value. *)
-Example levy_continuity_constant `{HasTrChoice 0 nat}
+Example levy_continuity_constant `{lem : ExcludedMiddle} `{ua : Univalence} `{HasTrChoice 0 nat}
   (Q0 : (R -> HProp) -> R) `{!IsProbabilityMeasure Q0}
   : weak_conv (fun _ => Q0) Q0.
 Proof. exact (levy_continuity (fun _ => Q0) Q0 (fun t => (Un_cv_const _, Un_cv_const _))). Qed.
-
-End Classical.

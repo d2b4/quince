@@ -53,11 +53,6 @@ From Quince.Measure Require Import ExtendedArith SigmaAlgebra MeasurableMap Bore
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance measurable_ennreal.
 
@@ -65,24 +60,25 @@ Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 Section Carried.
 
-  Context {X Th : Type} `{Measurable X} `{!IsSigmaAlgebra X}
-    (nu : (X -> HProp) -> ennreal) `{!IsMeasure nu} (hnu : nu ⊤ <> infty)
-    (mu : Th -> (X -> HProp) -> ennreal) `{forall th, IsMeasure (mu th)}
-    (hfin : forall th, mu th ⊤ <> infty) (dom : forall th, abs_cont (mu th) nu).
+  Context {X Th : Type} `{Measurable X} `{!IsSigmaAlgebra X} (nu : (X -> HProp) -> ennreal)
+    (hnu : nu ⊤ <> infty) (mu : Th -> (X -> HProp) -> ennreal)
+    (dom : forall th, abs_cont (mu th) nu).
 
   (** [K] is carried by the sequence [θᵢ]: a set null for every
       [mu θᵢ] meets [K] in a [ν]-null set. *)
   Definition Carries (ths : nat -> Th) (K : X -> HProp) : Type
     := forall A, is_measurable A -> (forall i, mu (ths i) A = 0) -> nu (A ⊓ K) = 0.
 
-  Example carries_bot (ths : nat -> Th) : Carries ths ⊥.
+  Example carries_bot `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure nu} (ths : nat -> Th) : Carries ths ⊥.
   Proof.
     intros A mA _.
     exact (ap nu (path_subset _ ⊥ (fun x p => snd p) (fun x e => Empty_rec e)) @ emeasure_bot).
   Qed.
 
   (** Countable unions, with the sequences merged. *)
-  Lemma carries_sup (K : nat -> X -> HProp) (mK : forall n, is_measurable (K n))
+  Lemma carries_sup `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure nu} (K : nat -> X -> HProp) (mK : forall n, is_measurable (K n))
     (ths : nat -> nat -> Th) (c : forall n, Carries (ths n) (K n))
     : Carries (fun m => ths (fst (diag_pair m)) (snd (diag_pair m))) (sup K).
   Proof.
@@ -103,7 +99,9 @@ Section Carried.
 
   (** The support [{f_θ > 0}] of a member: carried by [θ] alone, and
       [mu θ] is null off it. *)
-  Lemma support_exists `{HasTrChoice 0 nat} (th : Th)
+  Lemma support_exists `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure nu} `{H0 : forall th, IsMeasure (mu th)}
+      (hfin : forall th, mu th ⊤ <> infty) `{HasTrChoice 0 nat} (th : Th)
     : merely {S : X -> HProp
               & (is_measurable S * Carries (fun _ => th) S * (mu th (complement S) = 0))%type}.
   Proof.
@@ -142,7 +140,8 @@ End Carried.
 
 (** A real that comes within every [1/(n+1)] of [l] from above is at
     least [l]. *)
-Lemma le_of_inv_succ_lt (l x : R) (h : forall n : nat, l - / INR (S n) < x) : l ≤ x.
+Lemma le_of_inv_succ_lt `{lem : ExcludedMiddle} `{ua : Univalence}
+    (l x : R) (h : forall n : nat, l - / INR (S n) < x) : l ≤ x.
 Proof.
   destruct (Rle_lt_dec l x) as [p | p]; [exact p |].
   assert (he : 0 < l - x) by linarith.
@@ -152,26 +151,26 @@ Qed.
 
 Section Finite.
 
-  Context `{HasTrChoice 0 nat} {X Th : Type} `{IsHSet Th}
-    `{Measurable X} `{!IsSigmaAlgebra X}
-    (nu : (X -> HProp) -> ennreal) `{!IsMeasure nu} (hnu : nu ⊤ <> infty)
-    (mu : Th -> (X -> HProp) -> ennreal) `{forall th, IsMeasure (mu th)}
-    (hfin : forall th, mu th ⊤ <> infty) (dom : forall th, abs_cont (mu th) nu)
-    (inh : merely Th).
+  Context `{HasTrChoice 0 nat} {X Th : Type} `{IsHSet Th} `{Measurable X} `{!IsSigmaAlgebra X}
+    (nu : (X -> HProp) -> ennreal) (hnu : nu ⊤ <> infty) (mu : Th -> (X -> HProp) -> ennreal)
+    (dom : forall th, abs_cont (mu th) nu) (inh : merely Th).
 
   (** The [ν]-measures of the carried sets, as reals. *)
   Local Definition carried_value (r : R) : HProp
     := Build_HProp (merely {K : X -> HProp & (is_measurable K
           * merely {ths : nat -> Th & Carries nu mu ths K} * (r = to_real (nu K)))%type}).
 
-  Example carried_value_bot (th : Th)
+  Example carried_value_bot `{ua : Univalence} `{IsMeasure0 : !IsMeasure nu} (th : Th)
     : carried_value (to_real (nu ⊥))
     := tr (⊥; (measurable_bot, tr (fun _ => th; carries_bot nu mu _), idpath)).
 
-  Lemma nu_finite (K : X -> HProp) (mK : is_measurable K) : nu K <> infty.
+  Lemma nu_finite `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure nu} (K : X -> HProp) (mK : is_measurable K) : nu K <> infty.
   Proof. exact (finite_le _ _ (emeasure_mono nu _ _ mK measurable_top (fun _ _ => tt)) hnu). Qed.
 
-  Theorem halmos_savage_finite
+  Theorem halmos_savage_finite `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure nu} `{H0 : forall th, IsMeasure (mu th)}
+      (hfin : forall th, mu th ⊤ <> infty)
     : merely {ths : nat -> Th
               & forall th U, is_measurable U -> (forall i, mu (ths i) U = 0) -> mu th U = 0}.
   Proof.
@@ -210,7 +209,7 @@ Section Finite.
       exact (to_real_mono _ _ (emeasure_mono nu _ _ (mK n) mKm (fun x k => tr (n; k)))
                (nu_finite _ mKm)). }
     apply tr. exists T. intros th U mU zU.
-    pose proof (support_exists nu hnu mu hfin dom th) as sp. strip_truncations.
+    pose proof (support_exists nu hnu mu dom hfin th) as sp. strip_truncations.
     destruct sp as [S [[mS cS] zS]].
     set (Km := sup K).
     (* [Kₘ ∪ S_θ] is carried, so its [ν]-measure is at most [l]: [ν(S_θ \ Kₘ) = 0]. *)
@@ -257,7 +256,7 @@ End Finite.
     by a σ-finite [ν] has a countable subfamily with the same null sets.
     [ν] is replaced by the finite [w · ν], [w] the weight of
     Measure/SigmaFiniteWeight, which has [ν]'s null sets. *)
-Theorem halmos_savage `{HasTrChoice 0 nat} {X Th : Type}
+Theorem halmos_savage `{lem : ExcludedMiddle} `{ua : Univalence} `{HasTrChoice 0 nat} {X Th : Type}
   `{IsHSet Th} `{Measurable X} `{!IsSigmaAlgebra X}
   (nu : (X -> HProp) -> ennreal) `{!IsMeasure nu} (em : Exhaustion nu)
   (mu : Th -> (X -> HProp) -> ennreal) `{forall th, IsMeasure (mu th)}
@@ -267,11 +266,12 @@ Theorem halmos_savage `{HasTrChoice 0 nat} {X Th : Type}
 Proof.
   pose proof (ismeasure_with_density nu (sf_weight nu em)) as mw.
   refine (halmos_savage_finite (with_density nu (sf_weight nu em)) (sf_weight_finite nu em) mu
-            hfin (fun th U mU z => dom th U mU (sf_weight_null nu em U mU z)) inh).
+            (fun th U mU z => dom th U mU (sf_weight_null nu em U mU z)) inh hfin).
 Qed.
 
 (** A one-member family is its own countable subfamily. *)
-Example halmos_savage_unit `{HasTrChoice 0 nat} {X : Type}
+Example halmos_savage_unit `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{HasTrChoice 0 nat} {X : Type}
   `{Measurable X} `{!IsSigmaAlgebra X} (nu : (X -> HProp) -> ennreal) `{!IsMeasure nu}
   (em : Exhaustion nu) (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu} (hfin : mu ⊤ <> infty)
   (dom : abs_cont mu nu)
@@ -279,5 +279,3 @@ Example halmos_savage_unit `{HasTrChoice 0 nat} {X : Type}
             & forall th U, is_measurable U -> (forall i, (fun _ : Unit => mu) (ths i) U = 0)
                            -> (fun _ : Unit => mu) th U = 0}
   := halmos_savage nu em (fun _ => mu) (fun _ => hfin) (fun _ => dom) (tr tt).
-
-End Classical.

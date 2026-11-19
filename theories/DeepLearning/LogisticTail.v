@@ -174,16 +174,16 @@ Section Lemma1.
   Theorem gd_grad_small (eta : R) (he : 0 < eta)
     : merely {t : nat & dot (emp_grad X (wt t)) (emp_grad X (wt t)) < eta}.
   Proof.
-    exact (loss_gd_grad_small X logistic_loss dlog (/ 4) quarter_nonneg logistic_loss_deriv
-             logistic_loss_pos dlog_lip dlog_sup L hL' h0 w0 eta he).
+    exact (loss_gd_grad_small X logistic_loss dlog (/ 4) quarter_nonneg logistic_loss_pos
+             dlog_sup L hL' h0 w0 logistic_loss_deriv dlog_lip eta he).
   Qed.
 
   (** Lemma 1: the risk tends to [0]. *)
   Theorem gd_loss_to_zero (sep : IsSeparable X) (eps : R) (he : 0 < eps)
     : merely {T : nat & forall t, (T <= t)%nat -> emp_loss X (wt t) < eps}.
   Proof.
-    exact (loss_gd_risk_to_zero X logistic_loss dlog (/ 4) quarter_nonneg logistic_loss_deriv
-             logistic_loss_pos dlog_neg logistic_loss_small dlog_lip dlog_sup L hL' h0 w0
+    exact (loss_gd_risk_to_zero X logistic_loss dlog (/ 4) quarter_nonneg logistic_loss_pos
+             dlog_neg logistic_loss_small dlog_sup L hL' h0 w0 logistic_loss_deriv dlog_lip
              sep eps he).
   Qed.
 
@@ -191,16 +191,16 @@ Section Lemma1.
   Theorem gd_margins_diverge (sep : IsSeparable X) (M : R)
     : merely {T : nat & forall t i, (T <= t)%nat -> M ≤ dot (X i) (wt t)}.
   Proof.
-    exact (loss_gd_margins_diverge X logistic_loss dlog (/ 4) quarter_nonneg logistic_loss_deriv
-             logistic_loss_pos dlog_neg logistic_loss_small dlog_lip dlog_sup L hL' h0 w0 sep M).
+    exact (loss_gd_margins_diverge X logistic_loss dlog (/ 4) quarter_nonneg logistic_loss_pos
+             dlog_neg logistic_loss_small dlog_sup L hL' h0 w0 logistic_loss_deriv dlog_lip sep M).
   Qed.
 
   (** Lemma 1 (2): [‖w(t)‖²] tends to [∞], given one point. *)
   Theorem gd_norm_diverges (sep : IsSeparable X) (i0 : Fin N) (M : R)
     : merely {T : nat & forall t, (T <= t)%nat -> M ≤ dot (wt t) (wt t)}.
   Proof.
-    exact (loss_gd_norm_diverges X logistic_loss dlog (/ 4) quarter_nonneg logistic_loss_deriv
-             logistic_loss_pos dlog_neg logistic_loss_small dlog_lip dlog_sup L hL' h0 w0
+    exact (loss_gd_norm_diverges X logistic_loss dlog (/ 4) quarter_nonneg logistic_loss_pos
+             dlog_neg logistic_loss_small dlog_sup L hL' h0 w0 logistic_loss_deriv dlog_lip
              sep i0 M).
   Qed.
 
