@@ -60,29 +60,22 @@ Local Open Scope hierarchy_scope.
 
 (** * 1. Lemmas the tactic applies *)
 
-(** On the cuts of Reals/Dedekind the lemmas take excluded middle
-    and univalence; the tactics and hints stay outside the sections, which
-    would close over them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
-Lemma Rplus_lt_le_0_compat (x y : R) : 0 < x -> 0 ≤ y -> 0 < x + y.
+Lemma Rplus_lt_le_0_compat `{ua : Univalence} (x y : R) : 0 < x -> 0 ≤ y -> 0 < x + y.
 Proof. exact (plus_pos_nonneg x y). Qed.
 
-Lemma Rplus_le_lt_0_compat (x y : R) : 0 ≤ x -> 0 < y -> 0 < x + y.
+Lemma Rplus_le_lt_0_compat `{ua : Univalence} (x y : R) : 0 ≤ x -> 0 < y -> 0 < x + y.
 Proof. exact (plus_nonneg_pos x y). Qed.
 
-Lemma Rle_0_1 : 0 ≤ (1 : R).
+Lemma Rle_0_1 `{ua : Univalence} : 0 ≤ (1 : R).
 Proof. exact (Rlt_le_incl _ _ Rlt_0_1). Qed.
 
 (** A nonnegative factor times a square, as [a * b * b] parses. *)
-Lemma Rmult_sqr_nonneg (a b : R) : 0 ≤ a -> 0 ≤ a * b * b.
+Lemma Rmult_sqr_nonneg `{lem : ExcludedMiddle} `{ua : Univalence} (a b : R)
+  : 0 ≤ a -> 0 ≤ a * b * b.
 Proof.
   intro h. refine (transport (fun r => 0 ≤ r) (Rmult_assoc a b b) _).
   exact (Rmult_le_pos _ _ h (Rle_0_sqr b)).
 Qed.
-
-End Classical.
 
 (** * 2. The tactic *)
 
@@ -210,46 +203,44 @@ Ltac positivity :=
 
 (** * 4. Examples *)
 
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+Example positivity_quotient `{lem : ExcludedMiddle} `{ua : Univalence}
+  (x y : R) (hx : 0 < x) (hy : 0 ≤ y)
+  : 0 < 3 * x * / (x + y).
+Proof. positivity. Qed.
 
-Section Examples.
+Example positivity_square `{lem : ExcludedMiddle} `{ua : Univalence} (w : R) : 0 ≤ w * w.
+Proof. positivity. Qed.
 
-  Context (x y z : R) (hx : 0 < x) (hy : 0 ≤ y) (n : nat)
-    (f : nat -> R) (hf : forall k, 0 ≤ f k) (u : nat -> R) (P : nat -> Type)
-    (hu : forall k, P k -> 0 < u k) (hn : P n) (hz : (0 ≤ z) * (z ≤ 1)).
+Example positivity_factor_square `{lem : ExcludedMiddle} `{ua : Univalence}
+  (y : R) (hy : 0 ≤ y) (w : R)
+  : 0 ≤ y * w * w.
+Proof. positivity. Qed.
 
-  Example positivity_quotient : 0 < 3 * x * / (x + y).
-  Proof. positivity. Qed.
+Example positivity_family `{lem : ExcludedMiddle} `{ua : Univalence} (y : R) (hy : 0 ≤ y) (n : nat)
+  (f : nat -> R) (hf : forall k, 0 ≤ f k) (w : R) : 0 ≤ y * f n + Rabs w.
+Proof. positivity. Qed.
 
-  Example positivity_square (w : R) : 0 ≤ w * w.
-  Proof. positivity. Qed.
+Example positivity_premise `{ua : Univalence} (x : R) (hx : 0 < x) (n : nat) (u : nat -> R)
+  (P : nat -> Type) (hu : forall k, P k -> 0 < u k) (hn : P n) : 0 < u n * pow x n.
+Proof. positivity. Qed.
 
-  Example positivity_factor_square (w : R) : 0 ≤ y * w * w.
-  Proof. positivity. Qed.
+Example positivity_pair `{ua : Univalence} (x z : R) (hx : 0 < x) (hz : (0 ≤ z) * (z ≤ 1))
+  : 0 ≤ z * x.
+Proof. positivity. Qed.
 
-  Example positivity_family (w : R) : 0 ≤ y * f n + Rabs w.
-  Proof. positivity. Qed.
+Example positivity_nonzero `{ua : Univalence} (x y : R) (hx : 0 < x) (hy : 0 ≤ y)
+  : x * (1 + y) <> 0.
+Proof. positivity. Qed.
 
-  Example positivity_premise : 0 < u n * pow x n.
-  Proof. positivity. Qed.
+Example positivity_min `{lem : ExcludedMiddle} `{ua : Univalence}
+  (x y : R) (hx : 0 < x) (hy : 0 ≤ y) (n : nat)
+  : 0 < Rmin x (x + y) / INR (S n).
+Proof. positivity. Qed.
 
-  Example positivity_pair : 0 ≤ z * x.
-  Proof. positivity. Qed.
+Example positivity_set `{ua : Univalence} (x y : R) (hx : 0 < x) (hy : 0 ≤ y)
+  : 0 < x * (x + y) -> Unit.
+Proof. intros _. set (w := x * (x + y)). assert (0 < w) by positivity. exact tt. Qed.
 
-  Example positivity_nonzero : x * (1 + y) <> 0.
-  Proof. positivity. Qed.
-
-  Example positivity_min : 0 < Rmin x (x + y) / INR (S n).
-  Proof. positivity. Qed.
-
-  Example positivity_set : 0 < x * (x + y) -> Unit.
-  Proof. intros _. set (w := x * (x + y)). assert (0 < w) by positivity. exact tt. Qed.
-
-  (** No sign is known for [w]. *)
-  Example positivity_unknown (w : R) : 0 < w -> Unit.
-  Proof. intros _. assert_fails (assert (0 < w) by positivity). exact tt. Qed.
-
-End Examples.
-
-End Classical.
+(** No sign is known for [w]. *)
+Example positivity_unknown (w : R) : 0 < w -> Unit.
+Proof. intros _. assert_fails (assert (0 < w) by positivity). exact tt. Qed.

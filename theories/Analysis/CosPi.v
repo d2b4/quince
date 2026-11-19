@@ -23,16 +23,11 @@ From Quince.Analysis Require Import Continuity TrigSeries TrigIdentities TrigDer
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. [cos] on [[0, π]] *)
 
 Section CosPi.
 
-  Lemma cos_pi_minus (x : R) : cos (pi - x) = - cos x.
+  Lemma cos_pi_minus `{lem : ExcludedMiddle} `{ua : Univalence} (x : R) : cos (pi - x) = - cos x.
   Proof.
     change (pi - x) with (pi + - x).
     rewrite (snd (sin_cos_plus pi (- x))), (fst (sin_cos_neg x)), (snd (sin_cos_neg x)),
@@ -40,7 +35,8 @@ Section CosPi.
     cring_paths.
   Qed.
 
-  Lemma cos_decreasing_pi (x y : R) : 0 ≤ x -> x < y -> y ≤ pi -> cos y < cos x.
+  Lemma cos_decreasing_pi `{lem : ExcludedMiddle} `{ua : Univalence}
+    (x y : R) : 0 ≤ x -> x < y -> y ≤ pi -> cos y < cos x.
   Proof.
     intros p q r. destruct pi_half_bounds as [h0 h2]. pose proof pi_half_double as hd.
     (* On [[π / 2, π]] by [cos (π - x) = - cos x]. *)
@@ -58,7 +54,8 @@ Section CosPi.
   Qed.
 
   (** Every value of [cos] is taken on [[0, π]]. *)
-  Lemma cos_value_pi (t : R) : {s : R & ((0 ≤ s) * (s ≤ pi) * (cos s = cos t))%type}.
+  Lemma cos_value_pi `{lem : ExcludedMiddle} `{ua : Univalence}
+    (t : R) : {s : R & ((0 ≤ s) * (s ≤ pi) * (cos s = cos t))%type}.
   Proof.
     pose proof pi_pos.
     pose proof (cos_le_1 t) as hi.
@@ -76,11 +73,10 @@ End CosPi.
 Section Examples.
 
   (** [cos (π - π / 2) = - cos (π / 2)], both [0]. *)
-  Example cos_pi_minus_half : cos (pi - pi / 2) = - cos (pi / 2) := cos_pi_minus (pi / 2).
+  Example cos_pi_minus_half `{lem : ExcludedMiddle} `{ua : Univalence}
+    : cos (pi - pi / 2) = - cos (pi / 2) := cos_pi_minus (pi / 2).
 
-  Example cos_pi_below_0 : cos pi < cos 0
+  Example cos_pi_below_0 `{lem : ExcludedMiddle} `{ua : Univalence} : cos pi < cos 0
     := cos_decreasing_pi 0 pi (Rle_refl _) pi_pos (Rle_refl _).
 
 End Examples.
-
-End Classical.

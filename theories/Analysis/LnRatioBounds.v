@@ -34,35 +34,32 @@ From Quince.Analysis Require Import Ln Derivatives ChainRule LnDerivative Recipr
 From Quince.Numbers Require Import Linarith.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The two gaps and their derivatives *)
 
 (** [ln (1 + t) - ln (1 - t) - 2 t]. *)
-Definition ln_ratio_lower_gap (t : R) : R := ln (1 + t) - ln (1 - t) - 2 * t.
+Definition ln_ratio_lower_gap `{lem : ExcludedMiddle} `{ua : Univalence}
+  (t : R) : R := ln (1 + t) - ln (1 - t) - 2 * t.
 
 (** [2 t + 2 t³ / (3 (1 - t²)) - (ln (1 + t) - ln (1 - t))]. *)
-Definition ln_ratio_upper_gap (t : R) : R
+Definition ln_ratio_upper_gap `{lem : ExcludedMiddle} `{ua : Univalence} (t : R) : R
   := 2 * t + 2 * (t * t * t) / (3 * (1 - t * t)) - (ln (1 + t) - ln (1 - t)).
 
-Example ln_ratio_lower_gap_0 : ln_ratio_lower_gap 0 = 0.
+Example ln_ratio_lower_gap_0 `{lem : ExcludedMiddle} `{ua : Univalence} : ln_ratio_lower_gap 0 = 0.
 Proof.
   unfold ln_ratio_lower_gap.
   assert (e1 : 1 + 0 = (1 : R)) by cring_paths. assert (e2 : 1 - 0 = (1 : R)) by cring_paths.
   rewrite e1, e2, ln_1. cring_paths.
 Qed.
 
-Example ln_ratio_upper_gap_0 : ln_ratio_upper_gap 0 = 0.
+Example ln_ratio_upper_gap_0 `{lem : ExcludedMiddle} `{ua : Univalence} : ln_ratio_upper_gap 0 = 0.
 Proof.
   unfold ln_ratio_upper_gap.
   assert (e1 : 1 + 0 = (1 : R)) by cring_paths. assert (e2 : 1 - 0 = (1 : R)) by cring_paths.
   rewrite e1, e2, ln_1. cring_paths.
 Qed.
 
-Lemma derivable_ln_ratio_lower_gap (t : R) (h0 : - (1 : R) < t) (h1 : t < 1)
+Lemma derivable_ln_ratio_lower_gap `{lem : ExcludedMiddle} `{ua : Univalence}
+  (t : R) (h0 : - (1 : R) < t) (h1 : t < 1)
   : derivable_pt_lim ln_ratio_lower_gap t (2 * (t * t) / ((1 + t) * (1 - t))).
 Proof.
   assert (hp : 0 < 1 + t) by linarith. assert (hm : 0 < 1 - t) by linarith.
@@ -81,7 +78,8 @@ Proof.
   cfield_paths. exact (Rlt_neq _ hp, Rlt_neq _ hm).
 Qed.
 
-Lemma derivable_ln_ratio_upper_gap (t : R) (h0 : - (1 : R) < t) (h1 : t < 1)
+Lemma derivable_ln_ratio_upper_gap `{lem : ExcludedMiddle} `{ua : Univalence}
+  (t : R) (h0 : - (1 : R) < t) (h1 : t < 1)
   : derivable_pt_lim ln_ratio_upper_gap t
       (4 * (t * t * (t * t)) / (3 * ((1 + t) * (1 - t) * ((1 + t) * (1 - t))))).
 Proof.
@@ -121,7 +119,8 @@ Qed.
 
 Section Bounds.
 
-  Theorem ln_ratio_lower (t : R) (h0 : 0 < t) (h1 : t < 1) : 2 * t < ln (1 + t) - ln (1 - t).
+  Theorem ln_ratio_lower `{lem : ExcludedMiddle} `{ua : Univalence}
+    (t : R) (h0 : 0 < t) (h1 : t < 1) : 2 * t < ln (1 + t) - ln (1 - t).
   Proof.
     assert (hpos : forall x, 0 < x -> x < t -> 0 < 2 * (x * x) / ((1 + x) * (1 - x))).
     { intros x p q.
@@ -135,7 +134,8 @@ Section Bounds.
     rewrite ln_ratio_lower_gap_0 in k. unfold ln_ratio_lower_gap in k. linarith.
   Qed.
 
-  Theorem ln_ratio_upper (t : R) (h0 : 0 < t) (h1 : t < 1)
+  Theorem ln_ratio_upper `{lem : ExcludedMiddle} `{ua : Univalence}
+    (t : R) (h0 : 0 < t) (h1 : t < 1)
     : ln (1 + t) - ln (1 - t) < 2 * t + 2 * (t * t * t) / (3 * (1 - t * t)).
   Proof.
     assert (hpos : forall x, 0 < x -> x < t
@@ -158,9 +158,11 @@ End Bounds.
 (** * 3. The step of Stirling's formula *)
 
 (** [g s = (s + 1/2) ln (1 + 1/s) - 1], the step of [μ]. *)
-Definition stirling_step (s : R) : R := (s + / 2) * ln (1 + / s) - 1.
+Definition stirling_step `{lem : ExcludedMiddle} `{ua : Univalence}
+  (s : R) : R := (s + / 2) * ln (1 + / s) - 1.
 
-Example stirling_step_one : stirling_step 1 = (1 + / 2) * ln 2 - 1.
+Example stirling_step_one `{lem : ExcludedMiddle} `{ua : Univalence}
+  : stirling_step 1 = (1 + / 2) * ln 2 - 1.
 Proof.
   unfold stirling_step. rewrite DecField.decfield_inv_one. reflexivity.
 Qed.
@@ -169,7 +171,7 @@ Section Step.
 
 (** At [t = 1 / (2s + 1)], [1 + 1/s = (1 + t) / (1 - t)] and
     [s + 1/2 = 1 / (2t)]. *)
-Theorem stirling_step_bounds (s : R) (hs : 0 < s)
+Theorem stirling_step_bounds `{lem : ExcludedMiddle} `{ua : Univalence} (s : R) (hs : 0 < s)
   : (0 < stirling_step s) * (stirling_step s < / (12 * s) - / (12 * (s + 1))).
 Proof.
   assert (h2s : 0 < 2 * s + 1) by linarith.
@@ -209,5 +211,3 @@ Proof.
 Qed.
 
 End Step.
-
-End Classical.

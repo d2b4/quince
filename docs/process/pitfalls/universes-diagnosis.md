@@ -170,3 +170,12 @@ is written and when to add one.
   a pin, `Set Printing Universes. About <name>.` in a scratch file:
   a named global level (`bound.u2`, `R_cut_lt.u0`) in a statement where
   the axioms had a free one is the sign.
+- **Reading which section hypotheses a declaration took, from `About`.**
+  A hypothesis the statement uses prints as a binder and one only the proof
+  uses as an arrow, in one line: `forall {lem : ExcludedMiddle}, Univalence ->
+  forall u : R, ...`. A script that reads the leading binders stops at the
+  comma and misses `ua`; the rebuilt file then fails in that proof, here at
+  `cring_paths` with "The term "1" has type "?a = ?a" while it is expected to
+  have type "Ring.IsCommutativeRing Cuts.Cut"". Read them from the first
+  `{...}` group of the `Arguments` line, which names both; ask `About` with
+  enough lines (`--lines 60`) that the line is printed (2026-11-19).

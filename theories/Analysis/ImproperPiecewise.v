@@ -30,25 +30,21 @@ From Quince.Analysis Require Import Sequences UniformContinuity Continuity Deriv
   IntegralPiecewise IntegralContinuous FTC Improper ImproperLine.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Vanishing pieces *)
 
-Lemma zero_integrable (f : R -> R) (u v : R) (uv : u ≤ v)
+Lemma zero_integrable `{lem : ExcludedMiddle} `{ua : Univalence} (f : R -> R) (u v : R) (uv : u ≤ v)
   (h : forall x, u < x -> x < v -> f x = 0) : Riemann_integrable f u v.
 Proof. exact (squeeze_integrable f u v 0 (squeezed_zero_open_le f u v uv h)). Qed.
 
-Lemma RiemannInt_zero_open (f : R -> R) (u v : R) (uv : u ≤ v)
+Lemma RiemannInt_zero_open `{lem : ExcludedMiddle} `{ua : Univalence}
+  (f : R -> R) (u v : R) (uv : u ≤ v)
   (h : forall x, u < x -> x < v -> f x = 0) (pr : Riemann_integrable f u v)
   : RiemannInt f u v pr = 0.
 Proof. exact (RiemannInt_squeeze f u v 0 pr (squeezed_zero_open_le f u v uv h)). Qed.
 
 (** * 2. The left half-line *)
 
-Lemma improper_to_unique (f : R -> R) (b l m : R)
+Lemma improper_to_unique `{lem : ExcludedMiddle} `{ua : Univalence} (f : R -> R) (b l m : R)
   : is_improper_to f b l -> is_improper_to f b m -> l = m.
 Proof.
   intros [pf hl] [_ hm]. apply cond_eq. intros eps he.
@@ -64,7 +60,8 @@ Proof.
   - exact (h2 _ pr k2).
 Qed.
 
-Lemma improper_to_zero (f : R -> R) (a : R) (h : forall x, x < a -> f x = 0)
+Lemma improper_to_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+  (f : R -> R) (a : R) (h : forall x, x < a -> f x = 0)
   : is_improper_to f a 0.
 Proof.
   refine (fun A Aa => zero_integrable f A a Aa (fun x _ h2 => h x h2), fun eps he => _).
@@ -73,7 +70,8 @@ Proof.
   exact (Rlt_rewrite_l (Rdist_eq 0)^ he).
 Qed.
 
-Theorem improper_to_shift (f : R -> R) (x y l : R) (h : is_improper_to f x l)
+Theorem improper_to_shift `{lem : ExcludedMiddle} `{ua : Univalence}
+  (f : R -> R) (x y l : R) (h : is_improper_to f x l)
   (pr : Riemann_integrable f x y)
   : is_improper_to f y (l + RiemannInt f x y pr).
 Proof.
@@ -91,7 +89,8 @@ Qed.
 
 (** * 3. The right half-line *)
 
-Theorem improper_from_agree (f g : R -> R) (a l : R) (h : forall x, a < x -> f x = g x)
+Theorem improper_from_agree `{lem : ExcludedMiddle} `{ua : Univalence}
+  (f g : R -> R) (a l : R) (h : forall x, a < x -> f x = g x)
   : is_improper_from g a l -> is_improper_from f a l.
 Proof.
   intros [pg hg].
@@ -103,7 +102,8 @@ Proof.
   exact (hB b _ hb).
 Qed.
 
-Theorem improper_from_vanish (f : R -> R) (a c : R) (h : forall x, c < x -> f x = 0)
+Theorem improper_from_vanish `{lem : ExcludedMiddle} `{ua : Univalence}
+  (f : R -> R) (a c : R) (h : forall x, c < x -> f x = 0)
   (pr : Riemann_integrable f a c)
   : is_improper_from f a (RiemannInt f a c pr).
 Proof.
@@ -121,7 +121,8 @@ Qed.
 
 Section Primitive.
 
-  Theorem improper_from_primitive (g P : R -> R) (a L : R)
+  Theorem improper_from_primitive `{lem : ExcludedMiddle} `{ua : Univalence}
+    (g P : R -> R) (a L : R)
     (pg : forall b, a ≤ b -> Riemann_integrable g a b)
     (hP : forall x, a ≤ x -> derivable_pt_lim P x (g x))
     (lim : forall eps, 0 < eps -> merely {B : R & forall b, B ≤ b -> Rdist (P b) L < eps})
@@ -138,7 +139,8 @@ End Primitive.
 
 (** * 4. Functions vanishing outside an interval *)
 
-Corollary improper_compact (f : R -> R) (a b : R) (hlo : forall x, x < a -> f x = 0)
+Corollary improper_compact `{lem : ExcludedMiddle} `{ua : Univalence}
+  (f : R -> R) (a b : R) (hlo : forall x, x < a -> f x = 0)
   (hhi : forall x, b < x -> f x = 0) (pr : Riemann_integrable f a b)
   : is_improper f (RiemannInt f a b pr).
 Proof.
@@ -148,7 +150,8 @@ Qed.
 
 Section CompactPrimitive.
 
-  Corollary improper_compact_primitive (f h P : R -> R) (a b : R) (ab : a ≤ b)
+  Corollary improper_compact_primitive `{lem : ExcludedMiddle} `{ua : Univalence}
+    (f h P : R -> R) (a b : R) (ab : a ≤ b)
     (hlo : forall x, x < a -> f x = 0) (hhi : forall x, b < x -> f x = 0)
     (e : forall x, a < x -> x < b -> f x = h x) (hc : forall x, continuity_pt h x)
     (hP : forall x, derivable_pt_lim P x (h x))
@@ -162,7 +165,6 @@ Section CompactPrimitive.
 
 End CompactPrimitive.
 
-Example zero_integrable_const (u v : R) (uv : u ≤ v) : Riemann_integrable (fun _ => 0) u v
+Example zero_integrable_const `{lem : ExcludedMiddle} `{ua : Univalence}
+  (u v : R) (uv : u ≤ v) : Riemann_integrable (fun _ => 0) u v
   := zero_integrable (fun _ => 0) u v uv (fun _ _ _ => idpath).
-
-End Classical.

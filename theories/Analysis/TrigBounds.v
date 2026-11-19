@@ -28,29 +28,25 @@ From Quince.Analysis Require Import Continuity Sqrt TrigSeries TrigIdentities Tr
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section TrigBounds.
 
   (** * 1. Bounds *)
 
-  Lemma cos_abs_le (y : R) : Rabs (cos y) ≤ 1.
+  Lemma cos_abs_le `{lem : ExcludedMiddle} `{ua : Univalence} (y : R) : Rabs (cos y) ≤ 1.
   Proof.
     rewrite <- sqrt_1. apply abs_le_sqrt.
     pose proof (sin2_cos2 y). pose proof (Rle_0_sqr (sin y)). linarith.
   Qed.
 
-  Lemma sin_abs_le (y : R) : Rabs (sin y) ≤ 1.
+  Lemma sin_abs_le `{lem : ExcludedMiddle} `{ua : Univalence} (y : R) : Rabs (sin y) ≤ 1.
   Proof.
     rewrite <- sqrt_1. apply abs_le_sqrt.
     pose proof (sin2_cos2 y). pose proof (Rle_0_sqr (cos y)). linarith.
   Qed.
 
   (** [x ↦ g (t x)] is continuous where [g] is. *)
-  Lemma continuity_pt_scale (g : R -> R) (cg : forall y, continuity_pt g y) (t x : R)
+  Lemma continuity_pt_scale `{lem : ExcludedMiddle} `{ua : Univalence}
+    (g : R -> R) (cg : forall y, continuity_pt g y) (t x : R)
     : continuity_pt (fun x => g (t * x)) x.
   Proof.
     refine (continuity_pt_comp (fun x => t * x) g x _ (cg _)).
@@ -58,24 +54,28 @@ Section TrigBounds.
              (continuity_pt_id x)).
   Qed.
 
-  Lemma continuity_pt_cos_freq (t x : R) : continuity_pt (fun y => cos (t * y)) x.
+  Lemma continuity_pt_cos_freq `{lem : ExcludedMiddle} `{ua : Univalence}
+    (t x : R) : continuity_pt (fun y => cos (t * y)) x.
   Proof. exact (continuity_pt_scale cos continuity_pt_cos t x). Qed.
 
-  Lemma continuity_pt_sin_freq (t x : R) : continuity_pt (fun y => sin (t * y)) x.
+  Lemma continuity_pt_sin_freq `{lem : ExcludedMiddle} `{ua : Univalence}
+    (t x : R) : continuity_pt (fun y => sin (t * y)) x.
   Proof. exact (continuity_pt_scale sin continuity_pt_sin t x). Qed.
 
   (** * 2. Lipschitz bounds *)
 
   (** [cos] and [sin] are 1-Lipschitz, as their derivatives are bounded
       by [1] ([abs_increment_le]). *)
-  Lemma cos_lipschitz (a b : R) : Rabs (cos a - cos b) ≤ Rabs (a - b).
+  Lemma cos_lipschitz `{lem : ExcludedMiddle} `{ua : Univalence}
+    (a b : R) : Rabs (cos a - cos b) ≤ Rabs (a - b).
   Proof.
     rewrite <- (Rmult_1_l (Rabs (a - b))).
     refine (abs_increment_le cos (fun y => - sin y) 1 derivable_pt_lim_cos _ b a).
     intro x. rewrite Rabs_Ropp. exact (sin_abs_le x).
   Qed.
 
-  Lemma sin_lipschitz (a b : R) : Rabs (sin a - sin b) ≤ Rabs (a - b).
+  Lemma sin_lipschitz `{lem : ExcludedMiddle} `{ua : Univalence}
+    (a b : R) : Rabs (sin a - sin b) ≤ Rabs (a - b).
   Proof.
     rewrite <- (Rmult_1_l (Rabs (a - b))).
     exact (abs_increment_le sin cos 1 derivable_pt_lim_sin cos_abs_le b a).
@@ -88,7 +88,7 @@ End TrigBounds.
 Section Examples.
 
   (** [|sin t| ≤ |t|], as [sin 0 = 0]. *)
-  Example sin_abs_le_abs (t : R) : Rabs (sin t) ≤ Rabs t.
+  Example sin_abs_le_abs `{lem : ExcludedMiddle} `{ua : Univalence} (t : R) : Rabs (sin t) ≤ Rabs t.
   Proof.
     pose proof (sin_lipschitz t 0) as k. rewrite sin_0 in k.
     assert (e : forall u : R, u - 0 = u) by (intro u; cring_paths).
@@ -96,5 +96,3 @@ Section Examples.
   Qed.
 
 End Examples.
-
-End Classical.

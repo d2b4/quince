@@ -380,6 +380,16 @@ has fewer universes and the same statement. `Measure/VecSigma`'s
 `@is_vec_cylinder n` became `@is_vec_cylinder _ _ n`. 1,012 files still
 hold a `Section Classical` with inner sections; in 5 of them (two inner
 sections each) the only `Context` is still the hypotheses'.
+Step (32), 2026-11-19: those 5 dissolved likewise, and both blocks of
+`Reals/Positivity`, whose Examples took the inner section's variables and
+now bind each the ones they use, in the order the section gave them: of
+62 declarations, 51 bind both hypotheses, 7 only `Univalence`, 3 only
+`ExcludedMiddle` and 1 neither; `About` before and after agrees on every
+one but 9 of `Positivity`'s Examples, which no longer take the universe
+the section's `P : nat -> Type` gave them all. 1,006 files still hold a
+`Section Classical`; in each, an inner section has a `Context` of its
+own, which, kept in the inner section, would come before the hypotheses
+in the declarations' arguments, where it now comes after.
 Owner request, 2026-11-18 (docs/process/decisions.md, "split the
 reals' structure"): finish the switch first, then split `Reals/Dedekind`
 into a constructive layer (ring, strict order, apartness, Archimedean
