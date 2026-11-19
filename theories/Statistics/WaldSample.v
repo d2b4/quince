@@ -63,12 +63,12 @@ Definition PairwiseIndependentObs {Om X : Type} `{Measurable X} (P : (Om -> HPro
 
 Section Eventually.
 
+  Context {Om : Type} `{Measurable Om} `{!IsSigmaAlgebra Om} (P : (Om -> HProp) -> R).
+
   (** Finitely many properties that each hold eventually, almost surely,
       hold together eventually, almost surely. *)
   Lemma ae_eventually_list `{lem : ExcludedMiddle} `{ua : Univalence}
-      {Om : Type} `{H : Measurable Om} `{IsSigmaAlgebra0 : !IsSigmaAlgebra Om}
-      (P : (Om -> HProp) -> R) `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
-      {I : Type} (Q : I -> Om -> nat -> Type)
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} {I : Type} (Q : I -> Om -> nat -> Type)
     (hQ : forall i, ae (pmeasure P)
                        (fun w => merely {M : nat & forall n, (M <= n)%nat -> Q i w n}))
     (l : list I)

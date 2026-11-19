@@ -130,27 +130,28 @@ Qed.
 
 Section ExpTail.
 
+  Context {X : Type} `{IsSigmaAlgebra X} (P : (X -> HProp) -> R).
+
   (** * 2. The discrete layer cake *)
 
   (** [Σ_{k<K} (e^{a (k+1) d} - e^{a k d}) 1{Z ≥ k d}]. *)
   Definition layer_sum `{lem : ExcludedMiddle} `{ua : Univalence}
-      {X : Type} (a d : R) (Z : X -> R) (K : nat) (x : X) : R
+      (a d : R) (Z : X -> R) (K : nat) (x : X) : R
     := sum_range (fun k => (exp (a * (INR (S k) * d)) - exp (a * (INR k * d)))
                            * rind (ge_event Z (INR k * d)) x) K.
 
   Example layer_sum_zero `{lem : ExcludedMiddle} `{ua : Univalence}
-      {X : Type} (a d : R) (Z : X -> R) (x : X) : layer_sum a d Z 0 x = 0
+      (a d : R) (Z : X -> R) (x : X) : layer_sum a d Z 0 x = 0
     := idpath.
 
-  Example layer_sum_one `{lem : ExcludedMiddle} `{ua : Univalence}
-      {X : Type} (a d : R) (Z : X -> R) (x : X)
+  Example layer_sum_one `{lem : ExcludedMiddle} `{ua : Univalence} (a d : R) (Z : X -> R) (x : X)
     : layer_sum a d Z 1 x
       = 0 + (exp (a * (INR 1 * d)) - exp (a * (INR 0 * d))) * rind (ge_event Z (INR 0 * d)) x
     := idpath.
 
   (** Pointwise, [e^{a min(Z, K d)} ≤ 1 + layer_sum], in two halves. *)
   Lemma layer_grid `{lem : ExcludedMiddle} `{ua : Univalence}
-      {X : Type} (a d : R) (ha : 0 ≤ a) (hd : 0 ≤ d) (Z : X -> R) (K : nat) (x : X)
+      (a d : R) (ha : 0 ≤ a) (hd : 0 ≤ d) (Z : X -> R) (K : nat) (x : X)
     : (Z x ≤ INR K * d -> exp (a * Z x) ≤ 1 + layer_sum a d Z K x)
       * (INR K * d ≤ Z x -> exp (a * (INR K * d)) ≤ 1 + layer_sum a d Z K x).
   Proof.
@@ -190,7 +191,6 @@ Section ExpTail.
   (** For [Z] in [[0, 1]] with [P(Z ≥ u) ≤ e^{-(a + 2) u}] and [a ≥ 0]:
       [E e^{a Z} ≤ 1 + a/2]. *)
   Theorem exp_tail_mgf `{lem : ExcludedMiddle} `{ua : Univalence}
-      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (P : (X -> HProp) -> R)
       `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
       (Z : X -> R) `{!IsMeasurableMap Z} (hZ : forall x, 0 ≤ Z x)
     (hZ1 : forall x, Z x ≤ 1) (a : R) (ha : 0 ≤ a)
@@ -285,7 +285,6 @@ Section ExpTail.
       [[0, 1]]: a tail [P(Y ≥ ε) ≤ e^{-2 m ε²}] gives
       [E e^{2 (m - 1) Y²} ≤ m]. *)
   Theorem exp_square_tail `{lem : ExcludedMiddle} `{ua : Univalence}
-      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (P : (X -> HProp) -> R)
       `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
       (Y : X -> R) `{!IsMeasurableMap Y} (hY : forall x, 0 ≤ Y x)
     (hY1 : forall x, Y x ≤ 1) (m : nat) (hm : (1 < m)%nat)
@@ -317,7 +316,7 @@ Section ExpTail.
       refine (Rle_trans _ _ _ hsub
                 (Rle_trans _ _ _ (ht _ (sqrt_pos u)) (Rle_rewrite_r _ (Rle_refl _)))).
       rewrite (sqrt_sqrt u hu). apply ap. unfold a. cring_paths. }
-    refine (Rle_trans _ _ _ (exp_tail_mgf P Z hZ hZ1 a ha ht') (Rle_rewrite_l _ (Rle_refl _))).
+    refine (Rle_trans _ _ _ (exp_tail_mgf Z hZ hZ1 a ha ht') (Rle_rewrite_l _ (Rle_refl _))).
     unfold a. cfield_paths. two_nonzero.
   Qed.
 

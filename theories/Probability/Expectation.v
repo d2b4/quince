@@ -22,7 +22,7 @@
 
     License: MIT (this repository's LICENSE). *)
 
-From HoTT Require Import Types.Universe.
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Spaces.Nat.Core.
 From Quince.Hierarchy Require Import FinSets Operations Notations RangeSum CRingTactic.
 From Quince.Combinatorics Require Import FiniteTypes ListSum FiniteSum

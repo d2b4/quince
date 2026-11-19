@@ -49,10 +49,11 @@ Qed.
 
 Section Unions.
 
+  Context {X : Type} `{IsSigmaAlgebra X} (P : (X -> HProp) -> R) (U : nat -> X -> HProp)
+    (mU : forall k, is_measurable (U k)).
+
   Lemma prob_union_upto_le `{lem : ExcludedMiddle} `{ua : Univalence}
-      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (P : (X -> HProp) -> R)
-      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (U : nat -> X -> HProp)
-      (mU : forall k, is_measurable (U k))
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
       (n : nat) : P (union_upto U n) ≤ sum_f_R0 (fun k => P (U k)) n.
   Proof.
     induction n as [| n IH].
@@ -64,15 +65,13 @@ Section Unions.
   (** * 3. Countable unions *)
 
   Theorem prob_sup_le `{lem : ExcludedMiddle} `{ua : Univalence}
-      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (P : (X -> HProp) -> R)
-      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (U : nat -> X -> HProp)
-      (mU : forall k, is_measurable (U k))
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
       (l : R) (hs : infinite_sum (fun k => P (U k)) l) : P (sup U) ≤ l.
   Proof.
     pose proof (measure_continuous_below P (union_upto U) (measurable_union_upto U mU)
                   (fun n x j => tr (inl j))) as c.
     rewrite path_sup_union_upto in c.
-    exact (Un_cv_le _ _ _ _ c hs (prob_union_upto_le P U mU)).
+    exact (Un_cv_le _ _ _ _ c hs prob_union_upto_le).
   Qed.
 
 End Unions.

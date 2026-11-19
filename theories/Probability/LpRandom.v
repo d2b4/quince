@@ -51,10 +51,11 @@ Qed.
 
 Section LpRandom.
 
+  Context {X : Type} `{IsSigmaAlgebra X} (P : (X -> HProp) -> R).
+
   (** * 1. The inclusion *)
 
   Theorem islp_le `{lem : ExcludedMiddle} `{ua : Univalence}
-      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (P : (X -> HProp) -> R)
       `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
       (r p : R) (hr : 0 < r) (hrp : r ≤ p) (f : X -> R)
     `{!IsLp (pmeasure P) p f}
@@ -69,18 +70,16 @@ Section LpRandom.
   Qed.
 
   Corollary integrable_of_islp `{lem : ExcludedMiddle} `{ua : Univalence}
-      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (P : (X -> HProp) -> R)
       `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
       (p : R) (hp : 1 ≤ p) (f : X -> R) `{!IsLp (pmeasure P) p f}
     : IsIntegrable (pmeasure P) f.
   Proof.
-    pose proof (islp_le P 1 p Rlt_0_1 hp f). exact (integrable_of_islp_one (pmeasure P) f).
+    pose proof (islp_le 1 p Rlt_0_1 hp f). exact (integrable_of_islp_one (pmeasure P) f).
   Qed.
 
   (** * 2. The norms increase with the exponent *)
 
   Lemma lp_norm_const `{lem : ExcludedMiddle} `{ua : Univalence}
-      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (P : (X -> HProp) -> R)
       `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
       (p : R) (hp : 0 < p) (c : R) : lp_norm (pmeasure P) p (fun _ => c) = Rabs c.
   Proof.
@@ -91,13 +90,11 @@ Section LpRandom.
   Qed.
 
   Example lp_norm_one_const `{lem : ExcludedMiddle} `{ua : Univalence}
-      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (P : (X -> HProp) -> R)
       `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
       (c : R) : lp_norm (pmeasure P) 1 (fun _ => c) = Rabs c.
-  Proof. exact (lp_norm_const P 1 Rlt_0_1 c). Qed.
+  Proof. exact (lp_norm_const 1 Rlt_0_1 c). Qed.
 
   Theorem lp_norm_le `{lem : ExcludedMiddle} `{ua : Univalence}
-      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (P : (X -> HProp) -> R)
       `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
       (r p : R) (hr : 0 < r) (hrp : r ≤ p) (f : X -> R)
     `{!IsLp (pmeasure P) p f}
@@ -126,7 +123,7 @@ Section LpRandom.
       assert (q : F x * 1 = F x) by cring_paths. rewrite q.
       exact (Rabs_pos_eq _ (power_nonneg _ _)). }
     assert (e2 : lp_norm (pmeasure P) (p / (p - r)) (fun _ : X => 1) = 1).
-    { rewrite (lp_norm_const P _ hq 1). exact Rabs_R1. }
+    { rewrite (lp_norm_const _ hq 1). exact Rabs_R1. }
     assert (e3 : lp_norm (pmeasure P) (p / r) F
                  = power (lp_integral (pmeasure P) p f) (/ (p / r))).
     { unfold lp_norm, lp_integral.
@@ -144,13 +141,12 @@ Section LpRandom.
   Qed.
 
   Corollary expectation_abs_le_lp_norm `{lem : ExcludedMiddle} `{ua : Univalence}
-      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (P : (X -> HProp) -> R)
       `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (p : R) (hp : 1 ≤ p) (f : X -> R)
     `{!IsLp (pmeasure P) p f}
     : expectation P (fun x => Rabs (f x)) ≤ lp_norm (pmeasure P) p f.
   Proof.
     refine (Rle_rewrite_l (lp_norm_one (pmeasure P) f) _).
-    exact (lp_norm_le P 1 p Rlt_0_1 hp f).
+    exact (lp_norm_le 1 p Rlt_0_1 hp f).
   Qed.
 
 End LpRandom.

@@ -92,9 +92,11 @@ Qed.
 
 Section FromMajorant.
 
+  Context {n : nat} (A a : (Fin n -> nat) -> R) (y : Fin n -> R) (hy : forall i, 0 ≤ y i) (S : R)
+    (x : Fin n -> R).
+
   Lemma mhom_majorises_le `{lem : ExcludedMiddle} `{ua : Univalence}
-      {n : nat} (A a : (Fin n -> nat) -> R) (hA : mps_majorises A a) (y : Fin n -> R)
-      (x : Fin n -> R) (hx : forall i, Rabs (x i) ≤ y i) (d : nat)
+      (hA : mps_majorises A a) (hx : forall i, Rabs (x i) ≤ y i) (d : nat)
     : mhom (fun α => Rabs (a α)) d (fun i => Rabs (x i)) ≤ mhom A d y.
   Proof.
     apply msum_le; intros α.
@@ -106,23 +108,21 @@ Section FromMajorant.
 
   (** F5: absolute convergence, with the sum of the majorant as bound. *)
   Theorem mps_majorises_cv `{lem : ExcludedMiddle} `{ua : Univalence}
-      {n : nat} (A a : (Fin n -> nat) -> R) (hA : mps_majorises A a) (y : Fin n -> R) (S : R)
-      (hS : mps_sum A y S) (x : Fin n -> R) (hx : forall i, Rabs (x i) ≤ y i)
+      (hA : mps_majorises A a) (hS : mps_sum A y S) (hx : forall i, Rabs (x i) ≤ y i)
     : {s : R & (infinite_sum (fun d => mhom (fun α => Rabs (a α)) d (fun i => Rabs (x i))) s
                 * (s ≤ S))%type}.
   Proof.
     destruct (sum_cv_compare _ _ (fun d => transport (fun t => t ≤ _)
-                (Rabs_right _ (mhom_abs_nonneg a d x))^ (mhom_majorises_le A a hA y x hx d)) _ hS) as [s hs].
+                (Rabs_right _ (mhom_abs_nonneg a d x))^ (mhom_majorises_le hA hx d)) _ hS) as [s hs].
     exists s. split; [exact hs |].
-    exact (infinite_sum_le _ _ _ _ (mhom_majorises_le A a hA y x hx) hs hS).
+    exact (infinite_sum_le _ _ _ _ (mhom_majorises_le hA hx) hs hS).
   Qed.
 
   Theorem mps_majorises_sum_le `{lem : ExcludedMiddle} `{ua : Univalence}
-      {n : nat} (A a : (Fin n -> nat) -> R) (hA : mps_majorises A a) (y : Fin n -> R) (S : R)
-      (hS : mps_sum A y S) (x : Fin n -> R) (hx : forall i, Rabs (x i) ≤ y i)
+      (hA : mps_majorises A a) (hS : mps_sum A y S) (hx : forall i, Rabs (x i) ≤ y i)
       (t : R) (ht : mps_sum a x t) : Rabs t ≤ S.
   Proof.
-    destruct (mps_majorises_cv A a hA y S hS x hx) as [s [hs le]].
+    destruct (mps_majorises_cv hA hS hx) as [s [hs le]].
     destruct (sum_cv_compare (fun d => Rabs (mhom a d x)) _
                 (fun d => transport (fun u => u ≤ _) (Rabs_Rabsolu _)^ (mhom_abs_le a d x)) s hs)
       as [l hl].
@@ -145,9 +145,11 @@ Qed.
 
 Section CoefficientBound.
 
+  Context `{Funext}.
+
   (** One term of a non-negative sum over one degree is at most the sum. *)
   Lemma msum_single_le `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} (n : nat) (F : (Fin n -> nat) -> R) (hF : forall β, 0 ≤ F β)
+      (n : nat) (F : (Fin n -> nat) -> R) (hF : forall β, 0 ≤ F β)
     (α : Fin n -> nat)
     : F α ≤ msum n (mdeg α) F.
   Proof.
@@ -165,7 +167,7 @@ Section CoefficientBound.
   (** A non-negative family whose series converges at [(s, ..., s)] to
       [K] has [A_α s^|α| ≤ K]: Gantumur's (29) read off a majorant. *)
   Theorem mps_coef_bound `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {n : nat} (A : (Fin n -> nat) -> R) (hA : forall α, 0 ≤ A α)
+      {n : nat} (A : (Fin n -> nat) -> R) (hA : forall α, 0 ≤ A α)
     (s : R) (hs : 0 ≤ s) (K : R) (hK : mps_sum A (fun _ => s) K) (α : Fin n -> nat)
     : A α * pow s (mdeg α) ≤ K.
   Proof.

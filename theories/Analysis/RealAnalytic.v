@@ -169,7 +169,7 @@ Theorem expansion_at_recentre `{lem : ExcludedMiddle} `{ua : Univalence}
   (p : Fin n -> R) (hp : sum_fin n (fun i => Rabs (p i)) < r)
   : {b : (Fin n -> nat) -> R & {s : R & expansion_at f p b s}}.
 Proof.
-  destruct (mps_recentre_cv a r M hr hM p hp) as [b hb].
+  destruct (mps_recentre_cv a r M hr p hM hp) as [b hb].
   set (k := sum_fin n (fun i => Rabs (p i))) in *.
   set (s := (r - k) / (INR n + 1)).
   assert (hn : 0 < INR n + 1) by (pose proof (INR_nonneg n); linarith).
@@ -184,7 +184,7 @@ Proof.
     change (sum_fin n (fun i => Rabs (p i))) with k in h1. clearbody k s.
     assert (hyr : sum_fin n (fun i => Rabs (Rabs (p i) + s)) < r) by linarith.
     refine (tr (_; _)). intro β.
-    pose proof (mps_recentre_bounded a r M hr hM p (fun _ => s) (fun _ => hs0) hyr b hb β)
+    pose proof (mps_recentre_bounded a r M hr p hM (fun _ => s) (fun _ => hs0) hyr b hb β)
       as hB.
     rewrite mpow_const in hB. exact hB.
   - intros h hh.

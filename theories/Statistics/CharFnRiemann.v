@@ -44,10 +44,12 @@ Local Open Scope hierarchy_scope.
 
 Section CharFnRiemann.
 
+  Context (Q : (R -> HProp) -> R).
+
   (** * 1. Expectations of Riemann sums *)
 
   Lemma integrable_riemann_cos `{lem : ExcludedMiddle} `{ua : Univalence}
-      (Q : (R -> HProp) -> R) `{IsProbabilityMeasure0 : !IsProbabilityMeasure Q} (a h : R) (n : nat)
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure Q} (a h : R) (n : nat)
     : IsIntegrable (pmeasure Q) (fun x => riemann_sum (fun t => cos (t * x)) a h n).
   Proof.
     revert a. induction n as [| n IH]; intro a.
@@ -59,7 +61,7 @@ Section CharFnRiemann.
   Qed.
 
   Lemma expectation_riemann_cos `{lem : ExcludedMiddle} `{ua : Univalence}
-      (Q : (R -> HProp) -> R) `{IsProbabilityMeasure0 : !IsProbabilityMeasure Q} (a h : R) (n : nat)
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure Q} (a h : R) (n : nat)
     : expectation Q (fun x => riemann_sum (fun t => cos (t * x)) a h n)
       = riemann_sum (fun t => Re (char_fn Q t)) a h n.
   Proof.
@@ -67,7 +69,7 @@ Section CharFnRiemann.
     - exact (expectation_const Q 0).
     - pose proof (measurable_cos_scale a).
       pose proof (integrable_scal_bounded Q h (fun x => cos (a * x)) (fun x => cos_abs_le _)).
-      pose proof (integrable_riemann_cos Q (a + h) h n).
+      pose proof (integrable_riemann_cos (a + h) h n).
       change (expectation Q (fun x => h * cos (a * x)
                                       + riemann_sum (fun t => cos (t * x)) (a + h) h n)
               = h * expectation Q (fun x => cos (a * x))
@@ -103,7 +105,7 @@ Section CharFnRiemann.
   Qed.
 
   Lemma re_char_fn_dist `{lem : ExcludedMiddle} `{ua : Univalence}
-      (Q : (R -> HProp) -> R) `{IsProbabilityMeasure0 : !IsProbabilityMeasure Q}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure Q}
       (M h s t : R) (M0 : 0 ≤ M) (hst : Rabs (s - t) ≤ h)
     : Rabs (Re (char_fn Q s) - Re (char_fn Q t))
       ≤ h * M + 2 * Q (level_gt (fun y : R => Rabs y) M).

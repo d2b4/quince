@@ -90,9 +90,10 @@ Fixpoint noise_sum (G s : nat -> R) (m k : nat) : R :=
   end.
 
 Section Unroll.
+  Context (G s V : nat -> R) (hG : forall n, 0 ≤ G n)
+    (hV : forall n, V (S n) ≤ G n * V n + s n).
 
   Lemma recursion_unroll `{ua : Univalence}
-      (G s V : nat -> R) (hG : forall n, 0 ≤ G n) (hV : forall n, V (S n) ≤ G n * V n + s n)
       (k m : nat) : V (k + m)%nat ≤ prod_seg G m k * V m + noise_sum G s m k.
   Proof.
     induction k as [| k IH] in m |- *.

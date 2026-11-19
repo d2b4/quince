@@ -256,6 +256,19 @@ is written and when to add one.
   explicit argument, `rewrite (foo _)` or `apply (foo p)`, which
   elaborates the term and resolves the instance (2026-11-19, step (35)
   of the gap "The Dedekind cuts as the reals").
+  `rewrite !(foo _)` still rewrites at several different `p` (2026-11-19,
+  step (39)).
+- "Could not find an instance for "Measurable R"" (or "Funext", or
+  UNDEFINED EVARS for `lem` and `ua`) at an inner section's `Context`
+  line once the classical block is gone, though no identifier of the
+  `Context` takes the hypotheses: the instance comes in through an
+  implicit argument, as `Measurable R` under `IsMeasurableMap` (from
+  `measurable_R`, made a local instance inside the classical block),
+  `Funext` under `IsC1DiffeoOn`, or `lem` under `Rdist`, `is_open` or
+  `continuity_pt`. A check of the `Context`'s identifiers misses it; the
+  build finds it. Move that `Context` with `lem` and `ua`, as the
+  exception of the owner's decision of 2026-11-19 (later) allows
+  (2026-11-19, step (39) of the gap "The Dedekind cuts as the reals").
 - "The term "Ω" has type "Type" while it is expected to have type
   "ExcludedMiddle"" (or an `Open X`/`Measurable R` instance not found)
   at a use `@foo _ _ X ...` written when `foo`'s first arguments were

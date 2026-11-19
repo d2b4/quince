@@ -31,9 +31,10 @@ Local Open Scope hierarchy_scope.
 
 Section TaylorLocal.
 
+  Context (l l' l'' : R -> R) (a delta M : R).
+
   (** The derivative moves by at most [M |s|] from [a] to [a + s]. *)
   Lemma derivative_local `{lem : ExcludedMiddle} `{ua : Univalence}
-      (l' l'' : R -> R) (a delta M : R)
       (hd2 : forall t, Rabs (t - a) < delta -> derivable_pt_lim l' t (l'' t))
       (hb : forall t, Rabs (t - a) < delta -> Rabs (l'' t) ≤ M)
       (s : R) (hs : Rabs s < delta) : Rabs (l' (a + s) - l' a) ≤ M * Rabs s.
@@ -50,7 +51,6 @@ Section TaylorLocal.
   Qed.
 
   Theorem taylor_local `{lem : ExcludedMiddle} `{ua : Univalence}
-      (l l' l'' : R -> R) (a delta M : R)
       (hd1 : forall t, Rabs (t - a) < delta -> derivable_pt_lim l t (l' t))
       (hd2 : forall t, Rabs (t - a) < delta -> derivable_pt_lim l' t (l'' t))
       (hb : forall t, Rabs (t - a) < delta -> Rabs (l'' t) ≤ M) (t : R) (ht : Rabs (t - a) < delta)
@@ -72,7 +72,7 @@ Section TaylorLocal.
     rewrite <- sq. apply k.
     intros u hu. exists (l' (a + u)). split.
     - apply derivable_pt_lim_shift. apply hd1. rewrite e. exact (Rle_lt_trans _ _ _ hu ht).
-    - refine (Rle_trans _ _ _ (derivative_local l' l'' a delta M hd2 hb u (Rle_lt_trans _ _ _ hu ht)) _).
+    - refine (Rle_trans _ _ _ (derivative_local hd2 hb u (Rle_lt_trans _ _ _ hu ht)) _).
       exact (Rmult_le_compat_l _ _ _ hM hu).
   Qed.
 

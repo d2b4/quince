@@ -37,56 +37,48 @@ Local Open Scope hierarchy_scope.
 
 Section ManifoldForm.
 
+  Context `{Funext} {M : Type} `{Open M} {n : nat} {I : Type} (Uc : I -> M -> HProp)
+    (phi : I -> M -> fvec (R := R) n) (psi : I -> fvec (R := R) n -> M)
+    (Vc : I -> fvec (R := R) n -> HProp).
+
   #[local] Existing Instances plus_tangent scalar_tangent.
 
   (** * 1. Forms *)
 
-  Definition manifold_form `{lem : ExcludedMiddle} `{ua : Univalence}
-      {M : Type} {n : nat} {I : Type} (psi : I -> fvec (R := R) n -> M)
-      (Vc : I -> fvec (R := R) n -> HProp) (k : nat) : Type
+  Definition manifold_form `{lem : ExcludedMiddle} `{ua : Univalence} (k : nat) : Type
     := forall p : M, (Fin k -> tangent_space psi Vc p) -> R.
 
   Definition IsManifoldForm `{lem : ExcludedMiddle} `{ua : Univalence}
-      {M : Type} {n : nat} {I : Type} (psi : I -> fvec (R := R) n -> M)
-      (Vc : I -> fvec (R := R) n -> HProp) {k : nat} (w : manifold_form psi Vc k) : Type
+      {k : nat} (w : manifold_form k) : Type
     := forall p, prod (IsMultilinear (R := R) (M := fun _ => tangent_space psi Vc p) (w p))
                       (IsAlternating (w p)).
 
   (** * 2. Sums and multiples *)
 
   Definition mform_plus `{lem : ExcludedMiddle} `{ua : Univalence}
-      {M : Type} {n : nat} {I : Type} (psi : I -> fvec (R := R) n -> M)
-      (Vc : I -> fvec (R := R) n -> HProp)
-      {k : nat} (a b : manifold_form psi Vc k) : manifold_form psi Vc k
+      {k : nat} (a b : manifold_form k) : manifold_form k
     := fun p v => a p v + b p v.
 
   (** The multiple by a function; a constant is the constant function. *)
   Definition mform_mult `{lem : ExcludedMiddle} `{ua : Univalence}
-      {M : Type} {n : nat} {I : Type} (psi : I -> fvec (R := R) n -> M)
-      (Vc : I -> fvec (R := R) n -> HProp)
-      {k : nat} (f : M -> R) (a : manifold_form psi Vc k) : manifold_form psi Vc k
+      {k : nat} (f : M -> R) (a : manifold_form k) : manifold_form k
     := fun p v => f p * a p v.
 
   Example mform_plus_at `{lem : ExcludedMiddle} `{ua : Univalence}
-      {M : Type} {n : nat} {I : Type} (psi : I -> fvec (R := R) n -> M)
-      (Vc : I -> fvec (R := R) n -> HProp) {k : nat} (a b : manifold_form psi Vc k) (p : M)
+      {k : nat} (a b : manifold_form k) (p : M)
     (v : Fin k -> tangent_space psi Vc p)
-    : mform_plus psi Vc a b p v = a p v + b p v
+    : mform_plus a b p v = a p v + b p v
     := idpath.
 
   Example mform_mult_at `{lem : ExcludedMiddle} `{ua : Univalence}
-      {M : Type} {n : nat} {I : Type} (psi : I -> fvec (R := R) n -> M)
-      (Vc : I -> fvec (R := R) n -> HProp)
-      {k : nat} (f : M -> R) (a : manifold_form psi Vc k) (p : M)
+      {k : nat} (f : M -> R) (a : manifold_form k) (p : M)
     (v : Fin k -> tangent_space psi Vc p)
-    : mform_mult psi Vc f a p v = f p * a p v
+    : mform_mult f a p v = f p * a p v
     := idpath.
 
   Lemma ismanifoldform_plus `{lem : ExcludedMiddle} `{ua : Univalence}
-      {M : Type} {n : nat} {I : Type} (psi : I -> fvec (R := R) n -> M)
-      (Vc : I -> fvec (R := R) n -> HProp)
-      {k : nat} (a b : manifold_form psi Vc k) (ha : IsManifoldForm psi Vc a)
-    (hb : IsManifoldForm psi Vc b) : IsManifoldForm psi Vc (mform_plus psi Vc a b).
+      {k : nat} (a b : manifold_form k) (ha : IsManifoldForm a)
+    (hb : IsManifoldForm b) : IsManifoldForm (mform_plus a b).
   Proof.
     intro p. destruct (ha p) as [ma aa], (hb p) as [mb ab]. split.
     - constructor.
@@ -105,9 +97,8 @@ Section ManifoldForm.
   Qed.
 
   Lemma ismanifoldform_mult `{lem : ExcludedMiddle} `{ua : Univalence}
-      {M : Type} {n : nat} {I : Type} (psi : I -> fvec (R := R) n -> M)
-      (Vc : I -> fvec (R := R) n -> HProp) {k : nat} (f : M -> R) (a : manifold_form psi Vc k)
-    (ha : IsManifoldForm psi Vc a) : IsManifoldForm psi Vc (mform_mult psi Vc f a).
+      {k : nat} (f : M -> R) (a : manifold_form k)
+    (ha : IsManifoldForm a) : IsManifoldForm (mform_mult f a).
   Proof.
     intro p. destruct (ha p) as [ma aa]. split.
     - constructor.
@@ -125,25 +116,19 @@ Section ManifoldForm.
   (** * 3. The wedge *)
 
   Definition mform_wedge `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {M : Type} {n : nat} {I : Type} (psi : I -> fvec (R := R) n -> M)
-      (Vc : I -> fvec (R := R) n -> HProp)
-      {k l : nat} (a : manifold_form psi Vc k) (b : manifold_form psi Vc l)
-    : manifold_form psi Vc (l + k)%nat
+      {k l : nat} (a : manifold_form k) (b : manifold_form l)
+    : manifold_form (l + k)%nat
     := fun p => wedge_alt (a p) (b p).
 
   Example mform_wedge_at `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {M : Type} {n : nat} {I : Type} (psi : I -> fvec (R := R) n -> M)
-      (Vc : I -> fvec (R := R) n -> HProp)
-      {k l : nat} (a : manifold_form psi Vc k) (b : manifold_form psi Vc l) (p : M)
+      {k l : nat} (a : manifold_form k) (b : manifold_form l) (p : M)
     (v : Fin (l + k)%nat -> tangent_space psi Vc p)
-    : mform_wedge psi Vc a b p v = wedge_alt (a p) (b p) v
+    : mform_wedge a b p v = wedge_alt (a p) (b p) v
     := idpath.
 
   Lemma ismanifoldform_wedge `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {M : Type} {n : nat} {I : Type} (psi : I -> fvec (R := R) n -> M)
-      (Vc : I -> fvec (R := R) n -> HProp)
-      {k l : nat} (a : manifold_form psi Vc k) (b : manifold_form psi Vc l)
-    (ha : IsManifoldForm psi Vc a) (hb : IsManifoldForm psi Vc b) : IsManifoldForm psi Vc (mform_wedge psi Vc a b).
+      {k l : nat} (a : manifold_form k) (b : manifold_form l)
+    (ha : IsManifoldForm a) (hb : IsManifoldForm b) : IsManifoldForm (mform_wedge a b).
   Proof.
     intro p. destruct (ha p) as [ma _], (hb p) as [mb _]. split.
     - exact (ismultilinear_wedge_alt (a p) (b p)).
@@ -151,41 +136,32 @@ Section ManifoldForm.
   Qed.
 
   Theorem mform_wedge_comm `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {M : Type} {n : nat} {I : Type} (psi : I -> fvec (R := R) n -> M)
-      (Vc : I -> fvec (R := R) n -> HProp)
-      {k l : nat} (a : manifold_form psi Vc k) (b : manifold_form psi Vc l) (p : M)
+      {k l : nat} (a : manifold_form k) (b : manifold_form l) (p : M)
     (v : Fin (l + k)%nat -> tangent_space psi Vc p)
-    : mform_wedge psi Vc b a p (fun i => v (transport Fin (nat_add_comm k l) i))
-      = pow (- 1) (k * l)%nat * (mform_wedge psi Vc) a b p v.
+    : mform_wedge b a p (fun i => v (transport Fin (nat_add_comm k l) i))
+      = pow (- 1) (k * l)%nat * mform_wedge a b p v.
   Proof. exact (wedge_alt_comm (a p) (b p) v). Qed.
 
   Theorem mform_wedge_assoc `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {M : Type} {n : nat} {I : Type} (psi : I -> fvec (R := R) n -> M)
-      (Vc : I -> fvec (R := R) n -> HProp)
-      {k l m : nat} (a : manifold_form psi Vc k) (b : manifold_form psi Vc l)
-    (c : manifold_form psi Vc m) (p : M) (v : Fin (m + (l + k))%nat -> tangent_space psi Vc p)
-    : mform_wedge psi Vc a (mform_wedge psi Vc b c) p (fun i => v (transport Fin (nat_add_assoc m l k)^ i))
-      = (mform_wedge psi Vc) (mform_wedge psi Vc a b) c p v.
+      {k l m : nat} (a : manifold_form k) (b : manifold_form l)
+    (c : manifold_form m) (p : M) (v : Fin (m + (l + k))%nat -> tangent_space psi Vc p)
+    : mform_wedge a (mform_wedge b c) p (fun i => v (transport Fin (nat_add_assoc m l k)^ i))
+      = mform_wedge (mform_wedge a b) c p v.
   Proof. exact (wedge_alt_assoc (a p) (b p) (c p) v). Qed.
 
   (** * 4. Functions and differentials *)
 
   (** A function is a [0]-form: the only tuple is empty. *)
   Definition mform_function `{lem : ExcludedMiddle} `{ua : Univalence}
-      {M : Type} {n : nat} {I : Type} (psi : I -> fvec (R := R) n -> M)
-      (Vc : I -> fvec (R := R) n -> HProp) (f : M -> R) : manifold_form psi Vc 0 := fun p _ => f p.
+      (f : M -> R) : manifold_form 0 := fun p _ => f p.
 
   Example mform_function_at `{lem : ExcludedMiddle} `{ua : Univalence}
-      {M : Type} {n : nat} {I : Type} (psi : I -> fvec (R := R) n -> M)
-      (Vc : I -> fvec (R := R) n -> HProp)
       (f : M -> R) (p : M) (v : Fin 0 -> tangent_space psi Vc p)
-    : mform_function psi Vc f p v = f p
+    : mform_function f p v = f p
     := idpath.
 
   Lemma ismanifoldform_function `{lem : ExcludedMiddle} `{ua : Univalence}
-      {M : Type} {n : nat} {I : Type} (psi : I -> fvec (R := R) n -> M)
-      (Vc : I -> fvec (R := R) n -> HProp)
-      (f : M -> R) : IsManifoldForm psi Vc (mform_function psi Vc f).
+      (f : M -> R) : IsManifoldForm (mform_function f).
   Proof.
     intro p. split.
     - constructor; intros v [].
@@ -194,21 +170,18 @@ Section ManifoldForm.
 
   (** [df_p(X) = X f]. *)
   Definition mform_differential `{lem : ExcludedMiddle} `{ua : Univalence}
-      {M : Type} {n : nat} {I : Type} (psi : I -> fvec (R := R) n -> M)
-      (Vc : I -> fvec (R := R) n -> HProp) (f : smooth_function psi Vc) : manifold_form psi Vc 1
+      (f : smooth_function psi Vc) : manifold_form 1
     := fun p v => (v fin_zero).1 f.
 
   Example mform_differential_at `{lem : ExcludedMiddle} `{ua : Univalence}
-      {M : Type} {n : nat} {I : Type} (psi : I -> fvec (R := R) n -> M)
-      (Vc : I -> fvec (R := R) n -> HProp) (f : smooth_function psi Vc) (p : M)
+      (f : smooth_function psi Vc) (p : M)
     (v : Fin 1 -> tangent_space psi Vc p)
-    : mform_differential psi Vc f p v = (v fin_zero).1 f
+    : mform_differential f p v = (v fin_zero).1 f
     := idpath.
 
   Lemma ismanifoldform_differential `{lem : ExcludedMiddle} `{ua : Univalence}
-      {M : Type} {n : nat} {I : Type} (psi : I -> fvec (R := R) n -> M)
-      (Vc : I -> fvec (R := R) n -> HProp) (f : smooth_function psi Vc)
-    : IsManifoldForm psi Vc (mform_differential psi Vc f).
+      (f : smooth_function psi Vc)
+    : IsManifoldForm (mform_differential f).
   Proof.
     intro p. split.
     - constructor.
@@ -221,9 +194,7 @@ Section ManifoldForm.
 
   (** A [1]-form at a point is a covector, and [df] gives Cotangent's. *)
   Definition mform_covector `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {M : Type} {n : nat} {I : Type} (psi : I -> fvec (R := R) n -> M)
-      (Vc : I -> fvec (R := R) n -> HProp)
-      (w : manifold_form psi Vc 1) (hw : IsManifoldForm psi Vc w) (p : M)
+      (w : manifold_form 1) (hw : IsManifoldForm w) (p : M)
     : cotangent_space psi Vc p.
   Proof.
     exists (fun X => w p (fun _ => X)). destruct (hw p) as [mw _].
@@ -243,18 +214,15 @@ Section ManifoldForm.
   Defined. (* computes: the Example mform_covector_at *)
 
   Example mform_covector_at `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {M : Type} {n : nat} {I : Type} (psi : I -> fvec (R := R) n -> M)
-      (Vc : I -> fvec (R := R) n -> HProp)
-      (w : manifold_form psi Vc 1) (hw : IsManifoldForm psi Vc w) (p : M)
+      (w : manifold_form 1) (hw : IsManifoldForm w) (p : M)
     (X : tangent_space psi Vc p)
-    : (mform_covector psi Vc w hw p).1 X = w p (fun _ => X)
+    : (mform_covector w hw p).1 X = w p (fun _ => X)
     := idpath.
 
   Lemma mform_covector_differential `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {M : Type} {n : nat} {I : Type} (psi : I -> fvec (R := R) n -> M)
-      (Vc : I -> fvec (R := R) n -> HProp) (f : smooth_function psi Vc) (p : M)
+      (f : smooth_function psi Vc) (p : M)
     (X : tangent_space psi Vc p)
-    : (mform_covector psi Vc _ (ismanifoldform_differential psi Vc f) p).1 X = (differential psi Vc p f).1 X.
+    : (mform_covector _ (ismanifoldform_differential f) p).1 X = (differential psi Vc p f).1 X.
   Proof. reflexivity. Qed.
 
 End ManifoldForm.

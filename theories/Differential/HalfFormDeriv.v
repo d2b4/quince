@@ -93,7 +93,7 @@ Section Reading.
          (fun c : {W : vec -> HProp & {F : form n.+1 k & IsHalfSmoothAt a A y W F}} =>
             (ext_deriv (fun j => smooth_at_partials c.2.2 [j]) y;
              fun W F P hE => ext_deriv_at _ _ y (fun j =>
-               halfextension_partials_unique A oA a y ay _ W _ F _ P
+               halfextension_partials_unique A a oA y ay _ W _ F _ P
                  (ishalfextension_smooth_at c.2.2) hE j)))
          (ha y ay).
 
@@ -153,7 +153,7 @@ Section Reading.
       rewrite (half_ext_deriv_value y ay W F _ hE).
       assert (e : ext_deriv (fun j => smooth_at_partials h [j]) y = ext_deriv (fun _ _ _ => 0) y).
       { refine (ext_deriv_at _ _ y _). intro j. apply path_forall; intro u.
-        exact (halfextension_partial_eq A oA a y ay W F _ hE j u (fun _ => 0) 0 r pr
+        exact (halfextension_partial_eq A a oA y ay W F _ hE j u (fun _ => 0) 0 r pr
                  (fun k hk ak => (hz k u hk ak)^) (derivable_pt_lim_const 0 0)). }
       exact (ap10 e v @ ext_deriv_const_zero y v).
     Qed.
@@ -179,7 +179,7 @@ Section Reading.
     destruct Ea as [[oWa wa] [[_ Pa] ea]], Eb as [[oWb wb] [[_ Pb] eb]].
     pose proof (oWa y wa) as ra. pose proof (oWb y wb) as rb. strip_truncations.
     destruct ra as [ra [pa ra']], rb as [rb [pb rb']].
-    refine (halfextension_partial_eq A oA c y ay Wc Fc _ Ec j u (fun z => Fa z u + Fb z u) _
+    refine (halfextension_partial_eq A c oA y ay Wc Fc _ Ec j u (fun z => Fa z u + Fb z u) _
               (Rmin ra rb) (Rmin_pos _ _ pa pb) (fun h hh ah => _) _).
     - pose proof (Rmin_l ra rb) as a1. pose proof (Rmin_r ra rb) as a2.
       rewrite (ea _ u (ra' h ltac:(linarith)) ah), (eb _ u (rb' h ltac:(linarith)) ah).

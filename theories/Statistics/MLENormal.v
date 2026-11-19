@@ -210,7 +210,7 @@ Section MLENormal.
         refine (Rle_trans _ _ _ (Rabs_pos _) (hM th0 _ _)).
         assert (z : th0 - th0 = 0) by cring_paths. rewrite z, Rabs_R0. exact hdelta. }
       assert (ht : Rabs (S0 n w + dl n w * D n w) ≤ dl n w * dl n w * Rs n w).
-      { pose proof (score_sum_taylor p p' th0 l2 l3 M delta hd1 hd2 hM Y n (that n w) near w) as k. rewrite (hroot n w ew) in k.
+      { pose proof (score_sum_taylor p p' th0 l2 l3 M delta Y hd1 hd2 hM n (that n w) near w) as k. rewrite (hroot n w ew) in k.
         assert (e : 0 - S0 n w - (that n w - th0) * D n w = - (S0 n w + dl n w * D n w))
           by (unfold dl; cring_paths).
         change (Rabs (0 - S0 n w - (that n w - th0) * D n w) ≤ dl n w * dl n w * Rs n w) in k.

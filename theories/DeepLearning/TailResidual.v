@@ -254,7 +254,7 @@ Section Descent.
     : merely {C : R & forall t : nat, (1 <= t)%nat ->
         norm sqrt (w t - (scalar (ln (INR t)) wh + wt)) ≤ C}.
   Proof.
-    pose proof (slope_below dl beta hneg hlip hsup (Rabs um + / mum)) as hm.
+    pose proof (slope_below dl beta hneg hsup hlip (Rabs um + / mum)) as hm.
     strip_truncations. destruct hm as [delta [hd0 hdelta]].
     set (K := sum_fin N (fun i => exp (Rabs up + ln (kw i)) + kw i * / delta)).
     pose proof (archimedes K) as hm. strip_truncations.

@@ -55,8 +55,9 @@ Proof. intro. linarith. Qed.
 
 Section Bound.
 
+  Context (f : nat -> R) (N : nat) (k : R) (k0 : 0 < k) (k1 : k < 1).
+
   Lemma ratio_iter `{lem : ExcludedMiddle} `{ua : Univalence}
-      (f : nat -> R) (N : nat) (k : R) (k0 : 0 < k)
       (h : forall n, (N <= n)%nat -> Rabs (f (S n)) ≤ k * Rabs (f n))
       (i : nat) : Rabs (f (N + i)%nat) ≤ Rabs (f N) * pow k i.
   Proof.
@@ -69,30 +70,29 @@ Section Bound.
   Qed.
 
   Definition ratio_const `{lem : ExcludedMiddle} `{ua : Univalence}
-      (f : nat -> R) (N : nat) (k : R) : R := sum_f_R0 (fun i => Rabs (f i) / pow k i) N.
+      : R := sum_f_R0 (fun i => Rabs (f i) / pow k i) N.
 
   Lemma ratio_term_nonneg `{lem : ExcludedMiddle} `{ua : Univalence}
-      (f : nat -> R) (k : R) (k0 : 0 < k) (i : nat) : 0 ≤ Rabs (f i) / pow k i.
+      (i : nat) : 0 ≤ Rabs (f i) / pow k i.
   Proof.
     exact (Rmult_le_pos _ _ (Rabs_pos _) (Rlt_le_incl _ _ (Rinv_pos _ (pow_lt k i k0)))).
   Qed.
 
   Lemma ratio_unscale `{lem : ExcludedMiddle} `{ua : Univalence}
-      (f : nat -> R) (k : R) (k0 : 0 < k) (i : nat) : Rabs (f i) = Rabs (f i) / pow k i * pow k i.
+      (i : nat) : Rabs (f i) = Rabs (f i) / pow k i * pow k i.
   Proof. pose proof (pow_lt k i k0) as pk. cfield_paths. exact (Rlt_neq _ pk). Qed.
 
   Lemma ratio_geometric_bound `{lem : ExcludedMiddle} `{ua : Univalence}
-      (f : nat -> R) (N : nat) (k : R) (k0 : 0 < k)
       (h : forall n, (N <= n)%nat -> Rabs (f (S n)) ≤ k * Rabs (f n))
-      (n : nat) : Rabs (f n) ≤ (ratio_const f N k) * pow k n.
+      (n : nat) : Rabs (f n) ≤ ratio_const * pow k n.
   Proof.
     pose proof (fun i => pow_lt k i k0) as pk.
     destruct (leq_dichotomy n N) as [nN | Nn].
-    - rewrite (ratio_unscale f k k0 n).
+    - rewrite (ratio_unscale n).
       exact (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ (pk n))
-               (sum_term_le _ (ratio_term_nonneg f k k0) N n nN)).
+               (sum_term_le _ ratio_term_nonneg N n nN)).
     - pose proof (leq_trans (leq_succ_r (leq_refl N)) Nn) as Nn'.
-      pose proof (ratio_iter f N k k0 h (n - N)%nat) as hi.
+      pose proof (ratio_iter h (n - N)%nat) as hi.
       rewrite (nat_add_sub_r_cancel Nn') in hi.
       refine (Rle_trans _ _ _ hi _).
       assert (e : Rabs (f N) * pow k (n - N)%nat = Rabs (f N) / pow k N * pow k n).
@@ -101,16 +101,15 @@ Section Bound.
         cfield_paths. exact (Rlt_neq _ (pk N)). }
       rewrite e.
       exact (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ (pk n))
-               (sum_term_le _ (ratio_term_nonneg f k k0) N N (leq_refl N))).
+               (sum_term_le _ ratio_term_nonneg N N (leq_refl N))).
   Qed.
 
   Lemma ratio_cauchy `{lem : ExcludedMiddle} `{ua : Univalence}
-      (f : nat -> R) (N : nat) (k : R) (k0 : 0 < k) (k1 : k < 1)
       (h : forall n, (N <= n)%nat -> Rabs (f (S n)) ≤ k * Rabs (f n))
       : Cauchy_crit (fun n => sum_f_R0 f n).
   Proof.
-    refine (sum_cauchy_compare f _ (ratio_geometric_bound f N k k0 h) _
-              (infinite_sum_scal (ratio_const f N k) _ _ (GP_infinite k _))).
+    refine (sum_cauchy_compare f _ (ratio_geometric_bound h) _
+              (infinite_sum_scal ratio_const _ _ (GP_infinite k _))).
     exact (Rlt_rewrite_l (Rabs_pos_eq k (Rlt_le_incl _ _ k0))^ k1).
   Qed.
 

@@ -39,10 +39,13 @@ Local Open Scope hierarchy_scope.
 
 Section ChartExtend.
 
+  Context `{PropResizing} {M : Type} `{IsTopology M} `{!IsHausdorff M} {n : nat} {I : Type}
+    (Uc : I -> M -> HProp) (phi : I -> M -> fvec (R := R) n) (psi : I -> fvec (R := R) n -> M)
+    (Vc : I -> fvec (R := R) n -> HProp).
+
   (** * 1. The extension and its values *)
 
   Definition chart_extend `{lem : ExcludedMiddle} `{ua : Univalence}
-      {M : Type} {n : nat} {I : Type} (Uc : I -> M -> HProp) (phi : I -> M -> fvec (R := R) n)
       (i : I) (c : fvec (R := R) n) (r : R) (h : fvec (R := R) n -> R)
     (z : M) : R
     := match LEM (Uc i z) _ with
@@ -51,31 +54,27 @@ Section ChartExtend.
        end.
 
   Example chart_extend_off `{lem : ExcludedMiddle} `{ua : Univalence}
-      {M : Type} {n : nat} {I : Type} (Uc : I -> M -> HProp) (phi : I -> M -> fvec (R := R) n)
       (i : I) (c : fvec (R := R) n) (r : R) (h : fvec (R := R) n -> R)
     (z : M) (nu : ~ Uc i z)
-    : chart_extend Uc phi i c r h z = 0.
+    : chart_extend i c r h z = 0.
   Proof.
     unfold chart_extend. destruct (LEM (Uc i z) _) as [u | _]; [destruct (nu u) | reflexivity].
   Qed.
 
   Lemma chart_extend_on `{lem : ExcludedMiddle} `{ua : Univalence}
-      {M : Type} {n : nat} {I : Type} (Uc : I -> M -> HProp) (phi : I -> M -> fvec (R := R) n)
       (i : I) (c : fvec (R := R) n) (r : R) (h : fvec (R := R) n -> R)
     (z : M) (u : Uc i z)
-    : chart_extend Uc phi i c r h z = ball_bump c r (phi i z) * h (phi i z).
+    : chart_extend i c r h z = ball_bump c r (phi i z) * h (phi i z).
   Proof.
     unfold chart_extend. destruct (LEM (Uc i z) _) as [_ | nu]; [reflexivity | destruct (nu u)].
   Qed.
 
   (** [0] off [ψᵢ(B̄(c, r))]. *)
   Lemma chart_extend_zero `{lem : ExcludedMiddle} `{ua : Univalence}
-      {M : Type} {H0 : Open M} {n : nat} {I : Type} (Uc : I -> M -> HProp)
-      (phi : I -> M -> fvec (R := R) n) (psi : I -> fvec (R := R) n -> M)
-      (Vc : I -> fvec (R := R) n -> HProp) `{A : !IsSmoothAtlas Uc phi psi Vc}
+      `{A : !IsSmoothAtlas Uc phi psi Vc}
       (i : I) (c : fvec (R := R) n) (r : R) (h : fvec (R := R) n -> R)
     (z : M) (hz : ~ chart_ball psi i c r z)
-    : chart_extend Uc phi i c r h z = 0.
+    : chart_extend i c r h z = 0.
   Proof.
     unfold chart_extend. destruct (LEM (Uc i z) _) as [u | _]; [|reflexivity].
     rewrite ball_bump_zero; [cring_paths|].
@@ -87,14 +86,10 @@ Section ChartExtend.
   (** * 2. Smoothness *)
 
   Theorem chart_extend_smooth `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : !PropResizing} {M : Type} {H0 : Open M} `{H1 : !IsTopology M}
-      `{IsHausdorff0 : !IsHausdorff M} {n : nat} {I : Type} (Uc : I -> M -> HProp)
-      (phi : I -> M -> fvec (R := R) n) (psi : I -> fvec (R := R) n -> M)
-      (Vc : I -> fvec (R := R) n -> HProp) `{A : !IsSmoothAtlas Uc phi psi Vc}
-      (i : I) (c : fvec (R := R) n) (r : R)
+      `{A : !IsSmoothAtlas Uc phi psi Vc} (i : I) (c : fvec (R := R) n) (r : R)
     (W : fvec (R := R) n -> HProp) (oW : IsOpenVec W) (sW : subset W (Vc i))
     (sB : subset (vec_closed_ball c r) W) (h : fvec (R := R) n -> R) (hh : IsSmoothOn W h)
-    : IsSmoothFunction psi Vc (chart_extend Uc phi i c r h).
+    : IsSmoothFunction psi Vc (chart_extend i c r h).
   Proof.
     pose proof (fun y k => sW y (sB y k)) as sBV.
     intro j. apply issmoothon_local. intros y vy.
@@ -106,7 +101,7 @@ Section ChartExtend.
         rewrite (chart_right (IsChart := atlas_chart i) y' (sBV y' k)). exact (sB y' k). }
       refine (tr (_; (oV, (vy, (chart_ball_sub Uc phi psi Vc i c r sBV _ b, wy)),
                       fun z hz => fst hz, _))).
-      refine (issmoothon_ext _ _ _ (fun z hz => (chart_extend_on Uc phi i c r h _ (fst (snd hz)))^) _).
+      refine (issmoothon_ext _ _ _ (fun z hz => (chart_extend_on i c r h _ (fst (snd hz)))^) _).
       refine (issmoothon_compose _ oV _ oW (fun z => phi i (psi j z))
                 (fun y => ball_bump c r y * h y) (fun z hz => snd (snd hz)) _
                 (issmoothon_mult W oW _ _ (ball_bump_smooth c r W) hh)).
@@ -116,7 +111,7 @@ Section ChartExtend.
                     (complement (chart_ball psi i c r))
                     (chart_ball_closed Uc phi psi Vc i c r sBV)) as oV.
       refine (tr (_; (oV, (vy, nb), fun z hz => fst hz, _))).
-      exact (issmoothon_ext _ _ _ (fun z hz => (chart_extend_zero Uc phi psi Vc i c r h _ (snd hz))^)
+      exact (issmoothon_ext _ _ _ (fun z hz => (chart_extend_zero i c r h _ (snd hz))^)
                (issmoothon_const _ oV 0)).
   Qed.
 

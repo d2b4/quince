@@ -72,12 +72,14 @@ Example stop_value_zero `{ua : Univalence}
 
 Section LocalSum.
 
+  Context `{Funext} {M : Type} `{IsTopology M} {n : nat} {I : Type} (Uc : I -> M -> HProp)
+    (phi : I -> M -> fvec (R := R) n) (psi : I -> fvec (R := R) n -> M)
+    (Vc : I -> fvec (R := R) n -> HProp).
+
   (** * 2. Smoothness is local on a manifold *)
 
   Theorem issmoothfunction_local `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : !Funext} {M : Type} {H0 : Open M} {n : nat} {I : Type} (Uc : I -> M -> HProp)
-      (phi : I -> M -> fvec (R := R) n) (psi : I -> fvec (R := R) n -> M)
-      (Vc : I -> fvec (R := R) n -> HProp) `{A : !IsSmoothAtlas Uc phi psi Vc} (f : M -> R)
+      `{A : !IsSmoothAtlas Uc phi psi Vc} (f : M -> R)
     (hf : forall x, merely {O : M -> HProp & {g : M -> R
            & (is_open O * O x * IsSmoothFunction psi Vc g * (forall y, O y -> f y = g y))%type}})
     : IsSmoothFunction psi Vc f.
@@ -93,9 +95,7 @@ Section LocalSum.
   (** * 3. Finite sums and products *)
 
   Lemma issmoothfunction_sum_range `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : !Funext} {M : Type} {H0 : Open M} {n : nat} {I : Type} (Uc : I -> M -> HProp)
-      (phi : I -> M -> fvec (R := R) n) (psi : I -> fvec (R := R) n -> M)
-      (Vc : I -> fvec (R := R) n -> HProp) `{A : !IsSmoothAtlas Uc phi psi Vc}
+      `{A : !IsSmoothAtlas Uc phi psi Vc}
       (f : nat -> M -> R) (hf : forall m, IsSmoothFunction psi Vc (f m))
     (N : nat) : IsSmoothFunction psi Vc (fun x => sum_range (fun m => f m x) N).
   Proof.
@@ -105,9 +105,7 @@ Section LocalSum.
   Qed.
 
   Lemma issmoothfunction_prod_range `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : !Funext} {M : Type} {H0 : Open M} {n : nat} {I : Type} (Uc : I -> M -> HProp)
-      (phi : I -> M -> fvec (R := R) n) (psi : I -> fvec (R := R) n -> M)
-      (Vc : I -> fvec (R := R) n -> HProp) `{A : !IsSmoothAtlas Uc phi psi Vc}
+      `{A : !IsSmoothAtlas Uc phi psi Vc}
       (f : nat -> M -> R) (hf : forall m, IsSmoothFunction psi Vc (f m))
     (N : nat) : IsSmoothFunction psi Vc (fun x => prod_range (fun m => f m x) N).
   Proof.
@@ -119,16 +117,14 @@ Section LocalSum.
   (** * 4. Locally finite sums *)
 
   (** Near each point, all but the first [N] terms vanish. *)
-  Definition IsLocallyFinite {M : Type} {H0 : Open M} (f : nat -> M -> R) : Type
+  Definition IsLocallyFinite (f : nat -> M -> R) : Type
     := forall x, merely {O : M -> HProp & {N : nat
          & (is_open O * O x * (forall m y, O y -> (N <= m)%nat -> f m y = 0))%type}}.
 
-  Example islocallyfinite_zero
-      {M : Type} {H0 : Open M} `{H1 : !IsTopology M} : IsLocallyFinite (fun _ _ => 0)
+  Example islocallyfinite_zero : IsLocallyFinite (fun _ _ => 0)
     := fun x => tr (⊤; (0%nat; (open_top, tt, fun _ _ _ _ => idpath))).
 
-  Definition lf_sum `{ua : Univalence}
-      {M : Type} {H0 : Open M} (f : nat -> M -> R) (hf : IsLocallyFinite f) (x : M) : R.
+  Definition lf_sum `{ua : Univalence} (f : nat -> M -> R) (hf : IsLocallyFinite f) (x : M) : R.
   Proof.
     refine (Trunc_rec (A := {O : M -> HProp & {N : nat & _}})
               (fun h => stop_value_at (fun m => f m x) h.2.1 _) (hf x)).1.
@@ -138,7 +134,6 @@ Section LocalSum.
   (** On a neighbourhood where the terms from [N] on vanish, the sum is
       the first [N] terms'. *)
   Lemma lf_sum_eq `{ua : Univalence}
-      {M : Type} {H0 : Open M}
       (f : nat -> M -> R) (hf : IsLocallyFinite f) (O : M -> HProp) (N : nat)
     (hz : forall m y, O y -> (N <= m)%nat -> f m y = 0) (y : M) (oy : O y)
     : lf_sum f hf y = sum_range (fun m => f m y) N.
@@ -147,23 +142,18 @@ Section LocalSum.
     exact (ap pr1 (path_ishprop _ (stop_value_at (fun m => f m y) N (fun m hm => hz m y oy hm)))).
   Qed.
 
-  Example lf_sum_zero `{ua : Univalence}
-      {M : Type} {H0 : Open M} `{H1 : !IsTopology M}
-      (x : M) : lf_sum (fun _ _ => 0) islocallyfinite_zero x = 0
+  Example lf_sum_zero `{ua : Univalence} (x : M) : lf_sum (fun _ _ => 0) islocallyfinite_zero x = 0
     := idpath.
 
   Theorem issmoothfunction_lf_sum `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : !Funext} {M : Type} {H0 : Open M} {n : nat} {I : Type} (Uc : I -> M -> HProp)
-      (phi : I -> M -> fvec (R := R) n) (psi : I -> fvec (R := R) n -> M)
-      (Vc : I -> fvec (R := R) n -> HProp) `{A : !IsSmoothAtlas Uc phi psi Vc}
-      (f : nat -> M -> R) (hf : IsLocallyFinite f)
+      `{A : !IsSmoothAtlas Uc phi psi Vc} (f : nat -> M -> R) (hf : IsLocallyFinite f)
     (hs : forall m, IsSmoothFunction psi Vc (f m))
     : IsSmoothFunction psi Vc (lf_sum f hf).
   Proof.
-    apply (issmoothfunction_local Uc phi psi Vc). intro x. pose proof (hf x) as h. strip_truncations.
+    apply issmoothfunction_local. intro x. pose proof (hf x) as h. strip_truncations.
     destruct h as [O [N [[oO ox] hz]]].
     exact (tr (O; (fun y => sum_range (fun m => f m y) N;
-                   (oO, ox, (issmoothfunction_sum_range Uc phi psi Vc) f hs N, lf_sum_eq f hf O N hz)))).
+                   (oO, ox, issmoothfunction_sum_range f hs N, lf_sum_eq f hf O N hz)))).
   Qed.
 
 End LocalSum.

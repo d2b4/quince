@@ -115,8 +115,10 @@ End Sample.
 
 Section Bounds.
 
+  Context {X : Type} (f : nat -> X -> R) (n : nat) (x : X).
+
   Lemma sample_freq_mono `{lem : ExcludedMiddle} `{ua : Univalence}
-      {X : Type} (f : nat -> X -> R) (n : nat) (x : X) (B C : R -> HProp) (h : forall y, B y -> C y)
+      (B C : R -> HProp) (h : forall y, B y -> C y)
     : sample_freq B f n x ≤ sample_freq C f n x.
   Proof.
     apply Rmult_le_compat_r; [exact (Rlt_le_incl _ _ (Rinv_pos _ (INR_S_pos n))) |].
@@ -124,14 +126,14 @@ Section Bounds.
   Qed.
 
   Lemma sample_freq_nonneg `{lem : ExcludedMiddle} `{ua : Univalence}
-      {X : Type} (f : nat -> X -> R) (n : nat) (x : X) (B : R -> HProp) : 0 ≤ sample_freq B f n x.
+      (B : R -> HProp) : 0 ≤ sample_freq B f n x.
   Proof.
     apply Rmult_le_pos; [| exact (Rlt_le_incl _ _ (Rinv_pos _ (INR_S_pos n)))].
     apply sum_range_nonneg. intros k _. exact (rind_nonneg _ _).
   Qed.
 
   Lemma sample_freq_le_one `{lem : ExcludedMiddle} `{ua : Univalence}
-      {X : Type} (f : nat -> X -> R) (n : nat) (x : X) (B : R -> HProp) : sample_freq B f n x ≤ 1.
+      (B : R -> HProp) : sample_freq B f n x ≤ 1.
   Proof.
     pose proof (sum_range_le (fun k => rind B (f k x)) (fun _ => 1) (S n)
                   (fun k _ => rind_le_one _ _)) as s.
@@ -142,14 +144,12 @@ Section Bounds.
   Qed.
 
   Lemma ecdf_mono `{lem : ExcludedMiddle} `{ua : Univalence}
-      {X : Type} (f : nat -> X -> R) (n : nat) (x : X)
       (s t : R) (p : s ≤ t) : ecdf f n s x ≤ ecdf f n t x.
-  Proof. exact (sample_freq_mono f n x _ _ (fun y q => Rle_trans _ _ _ q p)). Qed.
+  Proof. exact (sample_freq_mono _ _ (fun y q => Rle_trans _ _ _ q p)). Qed.
 
   Lemma ecdf_le_left `{lem : ExcludedMiddle} `{ua : Univalence}
-      {X : Type} (f : nat -> X -> R) (n : nat) (x : X)
       (s t : R) (p : s < t) : ecdf f n s x ≤ ecdf_left f n t x.
-  Proof. exact (sample_freq_mono f n x _ _ (fun y q => Rle_lt_trans _ _ _ q p)). Qed.
+  Proof. exact (sample_freq_mono _ _ (fun y q => Rle_lt_trans _ _ _ q p)). Qed.
 
 End Bounds.
 

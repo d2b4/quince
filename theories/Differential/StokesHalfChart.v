@@ -93,7 +93,7 @@ Section Chart.
     : P' (j :: nil) x v = 0.
   Proof.
     pose proof (far_open c s x hs) as h. strip_truncations. destruct h as [t [pt ht]].
-    exact (halfextension_partial_eq Vc oV a x vx W' F' P' hE j v (fun _ => 0) 0 t pt
+    exact (halfextension_partial_eq Vc a oV x vx W' F' P' hE j v (fun _ => 0) 0 t pt
              (fun k hk ak => (hsupp _ v ak (ht k hk))^) (derivable_pt_lim_const 0 _)).
   Qed.
 
@@ -151,7 +151,7 @@ Section Chart.
         cring_paths.
       + exact (cut_partials_far c a0 b0 F P Q hQ x fx j nil v).
     - assert (wx : W x) by (apply hW; linarith).
-      rewrite (ishalfextderiv_value Vc oV a Da hDa x vx W F P ((oW, wx), ((hF, hP), hFa))).
+      rewrite (ishalfextderiv_value Vc a oV Da hDa x vx W F P ((oW, wx), ((hF, hP), hFa))).
       refine (ap (fun f => f bas) (ext_deriv_at _ _ x (fun j => path_forall _ _ (fun v => _)))).
       exact (cut_partials_near c a0 b0 hab F P Q hQ x h j nil v).
   Qed.

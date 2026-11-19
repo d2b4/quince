@@ -92,22 +92,21 @@ Qed.
 
 Section BorelCantelli.
 
-  Lemma measurable_tail_sup
-      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (U : nat -> X -> HProp)
-      (mU : forall k, is_measurable (U k)) (m : nat) : is_measurable (sup (fun k => U (m + k)%nat)).
+  Context {X : Type} `{IsSigmaAlgebra X} (P : (X -> HProp) -> R) (U : nat -> X -> HProp)
+    (mU : forall k, is_measurable (U k)).
+
+  Lemma measurable_tail_sup (m : nat) : is_measurable (sup (fun k => U (m + k)%nat)).
   Proof. exact (measurable_sup _ (fun k => mU _)). Qed.
 
   Lemma measurable_limsup `{lem : ExcludedMiddle} `{ua : Univalence}
-      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (U : nat -> X -> HProp)
-      (mU : forall k, is_measurable (U k)) : is_measurable (limsup_event U).
-  Proof. exact (measurable_inf_seq _ (measurable_tail_sup U mU)). Qed.
+      : is_measurable (limsup_event U).
+  Proof. exact (measurable_inf_seq _ measurable_tail_sup). Qed.
 
   (** * 3. The first lemma *)
 
   Theorem borel_cantelli_1 `{lem : ExcludedMiddle} `{ua : Univalence}
-      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (P : (X -> HProp) -> R)
-      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (U : nat -> X -> HProp)
-      (mU : forall k, is_measurable (U k)) (l : R) (hs : infinite_sum (fun k => P (U k)) l)
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+      (l : R) (hs : infinite_sum (fun k => P (U k)) l)
     : P (limsup_event U) = 0.
   Proof.
     set (p := fun k => P (U k)) in *.
@@ -122,21 +121,19 @@ Section BorelCantelli.
       change (fun k => P (U (m + k)%nat)) with (fun k => p (m + k)%nat). cring_paths. }
     assert (bnd : forall m, P (limsup_event U) ≤ l - sum_range p m).
     { intro m. refine (Rle_trans _ _ _ _ (prob_sup_le P _ (fun k => mU _) _ (tail m))).
-      refine (measure_mono P _ _ (measurable_limsup U mU) (measurable_tail_sup U mU m) _).
+      refine (measure_mono P _ _ measurable_limsup (measurable_tail_sup m) _).
       intros x w. exact (w m). }
     assert (cv : Un_cv (fun m => l - sum_range p m) (l - l))
       by exact (CV_minus _ _ _ _ (Un_cv_const l) (Un_cv_unshift_S _ _ hs)).
     apply Rle_antisym.
     - exact (Rle_rewrite_r (Rplus_opp_r l) (Un_cv_le _ _ _ _ (Un_cv_const _) cv bnd)).
-    - exact (measure_nonneg _ (measurable_limsup U mU)).
+    - exact (measure_nonneg _ measurable_limsup).
   Qed.
 
   (** * 4. The second lemma *)
 
   Lemma tail_compl_null `{lem : ExcludedMiddle} `{ua : Univalence}
-      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (P : (X -> HProp) -> R)
-      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (U : nat -> X -> HProp)
-      (mU : forall k, is_measurable (U k)) (h : MutuallyIndependent P U)
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (h : MutuallyIndependent P U)
     (hd : forall M : R, merely {n : nat & M ≤ sum_f_R0 (fun k => P (U k)) n}) (m : nat)
     : P (inf_seq (fun k => complement (U (m + k)%nat))) = 0.
   Proof.
@@ -172,9 +169,7 @@ Section BorelCantelli.
   Qed.
 
   Theorem borel_cantelli_2 `{lem : ExcludedMiddle} `{ua : Univalence}
-      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (P : (X -> HProp) -> R)
-      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (U : nat -> X -> HProp)
-      (mU : forall k, is_measurable (U k)) (h : MutuallyIndependent P U)
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (h : MutuallyIndependent P U)
     (hd : forall M : R, merely {n : nat & M ≤ sum_f_R0 (fun k => P (U k)) n})
     : P (limsup_event U) = 1.
   Proof.
@@ -185,8 +180,8 @@ Section BorelCantelli.
       - intros k u. exact (w (tr (k; u))).
       - intro s. strip_truncations. destruct s as [k u]. exact (w k u). }
     assert (one : forall m, P (V m) = 1).
-    { intro m. pose proof (prob_compl P (V m) (measurable_tail_sup U mU m)) as c.
-      rewrite cV, (tail_compl_null P U mU h hd m) in c.
+    { intro m. pose proof (prob_compl P (V m) (measurable_tail_sup m)) as c.
+      rewrite cV, (tail_compl_null h hd m) in c.
       set (a := P (V m)) in *. clearbody a.
       assert (e : (0 : R) + a = 1 - a + a) by exact (ap (fun w => w + a) c).
       assert (e1 : a = 0 + a) by cring_paths. assert (e2 : 1 - a + a = 1) by cring_paths.
@@ -194,7 +189,7 @@ Section BorelCantelli.
     assert (dec : forall n, subset (V (S n)) (V n)).
     { intros n x w. strip_truncations. destruct w as [k u].
       exact (tr (S k; transport (fun j => U j x) (nat_add_succ_r n k)^ u)). }
-    pose proof (measure_continuous_above P V (measurable_tail_sup U mU) dec) as c.
+    pose proof (measure_continuous_above P V measurable_tail_sup dec) as c.
     exact (UL_sequence _ _ _ c (Un_cv_ext _ _ _ (fun n => (one n)^) (Un_cv_const 1))).
   Qed.
 

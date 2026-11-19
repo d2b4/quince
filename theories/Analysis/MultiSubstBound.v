@@ -29,15 +29,16 @@ Local Open Scope hierarchy_scope.
 
 Section Bounded.
 
+  Context `{Funext} {N n : nat} (a A : (Fin N -> nat) -> R) (g G : Fin N -> (Fin n -> nat) -> R)
+    (hG0 : forall i δ, (mdeg δ < 1)%nat -> G i δ = 0) (s : R) (hs : 0 ≤ s) (θ : R) (hθ0 : 0 ≤ θ)
+    (hθ1 : θ < 1) (ρ : Fin N -> R) (SA : R).
+
   (** Under G3's hypotheses at [y = (s, …, s)], the coefficients of
       [a ∘ g] satisfy [|(a ∘ g)_γ| (θ s)^|γ| ≤ Σ_e (A)_e(ρ)]: the
       composite [A ∘ G] sums at [(θ s, …, θ s)] to at most that. *)
   Lemma mps_subst_coef_le `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {N n : nat} (a A : (Fin N -> nat) -> R) (hA : mps_majorises A a)
-      (g G : Fin N -> (Fin n -> nat) -> R) (hG : forall i, mps_majorises (G i) (g i))
-      (hG0 : forall i δ, (mdeg δ < 1)%nat -> G i δ = 0) (s : R) (hs : 0 ≤ s) (θ : R) (hθ0 : 0 ≤ θ)
-      (hθ1 : θ < 1) (ρ : Fin N -> R) (hρ : forall i, mps_sum (G i) (fun _ => s) (ρ i)) (SA : R)
-      (hSA : mps_sum A ρ SA) (γ : Fin n -> nat)
+      (hA : mps_majorises A a) (hG : forall i, mps_majorises (G i) (g i))
+      (hρ : forall i, mps_sum (G i) (fun _ => s) (ρ i)) (hSA : mps_sum A ρ SA) (γ : Fin n -> nat)
     : Rabs (mps_subst N n a g γ) * pow (θ * s) (mdeg γ) ≤ SA.
   Proof.
     pose proof (fun j : Fin n => hs) as hy.
@@ -66,7 +67,7 @@ Section Bounded.
     { intros i. pose proof (mps_subst_inner_le G G hGG hG0 _ hy θ hθ0 hθ1 ρ hρ _ hx i _ (hU i)).
       pose proof (Rmult_le_compat_r _ _ _ (ρ0 i) (Rlt_le_incl _ _ hθ1)). linarith. }
     pose proof (mps_coef_bound _ AG0 (θ * s) θs L hK γ) as B.
-    pose proof (mps_majorises_sum_le A A hAA ρ SA hSA U hUρ L hL) as BL.
+    pose proof (mps_majorises_sum_le A A ρ SA U hAA hSA hUρ L hL) as BL.
     pose proof (Rle_abs L) as BL2.
     pose proof (Rmult_le_compat_r _ _ _ (pow_le _ (mdeg γ) θs)
                   (mps_subst_le N n a A hA g G γ (fun i δ _ => hG i δ))) as C.
@@ -75,11 +76,9 @@ Section Bounded.
 
   (** Lemma 8, second half: [a ∘ g] is bounded at radius [θ s]. *)
   Theorem mps_subst_bounded `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {N n : nat} (a A : (Fin N -> nat) -> R) (hA : mps_majorises A a)
-      (g G : Fin N -> (Fin n -> nat) -> R) (hG : forall i, mps_majorises (G i) (g i))
-      (hG0 : forall i δ, (mdeg δ < 1)%nat -> G i δ = 0) (s : R) (hs : 0 ≤ s) (θ : R) (hθ0 : 0 ≤ θ)
-      (hθ1 : θ < 1) (ρ : Fin N -> R) (hρ : forall i, mps_sum (G i) (fun _ => s) (ρ i)) (SA : R)
-      (hSA : mps_sum A ρ SA) : mps_bounded (mps_subst N n a g) (θ * s).
-  Proof. exact (tr (SA; (mps_subst_coef_le a A hA g G hG hG0 s hs θ hθ0 hθ1 ρ hρ SA hSA))). Qed.
+      (hA : mps_majorises A a) (hG : forall i, mps_majorises (G i) (g i))
+      (hρ : forall i, mps_sum (G i) (fun _ => s) (ρ i)) (hSA : mps_sum A ρ SA)
+      : mps_bounded (mps_subst N n a g) (θ * s).
+  Proof. exact (tr (SA; (mps_subst_coef_le hA hG hρ hSA))). Qed.
 
 End Bounded.

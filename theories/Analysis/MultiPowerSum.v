@@ -98,9 +98,11 @@ Qed.
 
 Section Pow.
 
+  Context {n : nat} (a : (Fin n -> nat) -> R) (x : Fin n -> R) (U A' : R).
+
   (** [a^k] sums to [U^k], absolutely. *)
   Lemma mps_pow_sum `{lem : ExcludedMiddle} `{ua : Univalence}
-      {n : nat} (a : (Fin n -> nat) -> R) (x : Fin n -> R) (U A' : R) (hU : mps_sum a x U)
+      (hU : mps_sum a x U)
       (hA' : infinite_sum (fun d => mhom (fun α => Rabs (a α)) d (fun i => Rabs (x i))) A')
       (k : nat)
     : mps_sum (mps_pow a k) x (pow U k)

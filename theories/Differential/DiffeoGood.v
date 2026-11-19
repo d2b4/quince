@@ -43,6 +43,8 @@ Local Open Scope hierarchy_scope.
 
 Section Near.
 
+  Context `{Funext}.
+
   (** A vector whose coordinates are small is short. *)
   Lemma dot_lt_of_coord_le `{lem : ExcludedMiddle} `{ua : Univalence}
       {n : nat} (eps : R) (pe : 0 < eps)
@@ -71,7 +73,7 @@ Section Near.
   (** Continuity at [x], read coordinate by coordinate on a cube about
       [x]. *)
   Lemma continuous_at_vec_coord_lt `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {n m : nat} (F : fvec (R := R) n -> fvec (R := R) m)
+      {n m : nat} (F : fvec (R := R) n -> fvec (R := R) m)
     (x : fvec n) (cF : continuous_at_vec F x) (s : R) (ps : 0 < s)
     : merely {d : R & prod (0 < d)
         (forall z, (forall i, Rabs (z i - x i) ≤ d) -> forall j, Rabs (F z j - F x j) < s)}.

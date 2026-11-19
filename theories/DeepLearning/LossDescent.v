@@ -115,7 +115,7 @@ Section Lemma1.
     assert (hn : 0 ≤ - dl (dot (X i) w)) by (pose proof (hneg (dot (X i) w)); linarith).
     pose proof (square_le _ _ hn hi) as k.
     pose proof (cauchy_schwarz ws (loss_grad X dl w)) as cs.
-    rewrite dot_loss_grad in cs.
+    rewrite (dot_loss_grad _) in cs.
     assert (eA : sum_fin N (fun k => dl (dot (X k) w) * dot ws (X k)) = - A).
     { unfold A. rewrite <- sum_fin_neg. apply sum_fin_ext. intro j. cring_paths. }
     rewrite eA in cs.
@@ -161,7 +161,7 @@ Section Lemma1.
     assert (hN1 : 0 < of_nat N + 1) by (pose proof Rlt_0_1; linarith).
     pose proof (hlim (eps / (of_nat N + 1)) (Rdiv_pos _ _ he hN1)) as hM.
     revert hM. apply Trunc_rec. intros [M hM].
-    pose proof (slope_below dl beta hneg hlip hsup M) as hs.
+    pose proof (slope_below dl beta hneg hsup hlip M) as hs.
     revert hs. apply Trunc_rec. intros [delta [hdel hdM]].
     set (C := sep_const X sep). set (K := 1 + C * C * dot sep.1 sep.1).
     assert (hK0 : 0 ≤ C * C * dot sep.1 sep.1).

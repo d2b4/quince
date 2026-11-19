@@ -43,11 +43,11 @@ Local Open Scope hierarchy_scope.
 (** * 1. A function at most [1] *)
 
 Section Level.
+  Context {X : Type} `{IsSigmaAlgebra X} (nu : (X -> HProp) -> ennreal).
 
   (** A function at most [1] integrates to at most the mass where it
       exceeds [t], plus [t] times the whole mass. *)
   Lemma lintegral_le_level `{lem : ExcludedMiddle} `{ua : Univalence}
-      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (nu : (X -> HProp) -> ennreal)
       `{IsMeasure0 : !IsMeasure nu}
       (g : X -> ennreal) `{!IsMeasurableMap g} (hg : forall x, g x ≤ 1)
     (t : nonneg_real)
@@ -76,11 +76,10 @@ End Level.
 (** * 2. The masses of the sections *)
 
 Section Sections.
+  Context {A : Type} `{IsSigmaAlgebra A} (mu : nat -> (A -> HProp) -> ennreal) (c : nat -> A).
 
   Lemma measurable_seq_cyl_mass_section `{lem : ExcludedMiddle} `{ua : Univalence}
-      {A : Type} {H : Measurable A} `{H0 : !IsSigmaAlgebra A} (mu : nat -> (A -> HProp) -> ennreal)
-      (c : nat -> A) (hmu : forall k, IsMassOne (mu k))
-      (E : (nat -> A) -> HProp) (cE : is_seq_cylinder E)
+      (hmu : forall k, IsMassOne (mu k)) (E : (nat -> A) -> HProp) (cE : is_seq_cylinder E)
     : IsMeasurableMap (fun x => seq_cyl_mass (seq_tail mu) c (seq_section E x)).
   Proof.
     destruct cE as [mE rE]. strip_truncations. destruct rE as [n hE].
@@ -98,9 +97,7 @@ Section Sections.
   Qed.
 
   Lemma seq_cyl_mass_le_one `{lem : ExcludedMiddle} `{ua : Univalence}
-      {A : Type} {H : Measurable A} `{H0 : !IsSigmaAlgebra A} (mu : nat -> (A -> HProp) -> ennreal)
-      (c : nat -> A) (hmu : forall k, IsMassOne (mu k))
-      (E : (nat -> A) -> HProp) (cE : is_seq_cylinder E)
+      (hmu : forall k, IsMassOne (mu k)) (E : (nat -> A) -> HProp) (cE : is_seq_cylinder E)
     : seq_cyl_mass mu c E ≤ 1.
   Proof.
     rewrite <- (seq_cyl_mass_top mu c hmu).
@@ -111,12 +108,12 @@ End Sections.
 (** * 3. One coordinate *)
 
 Section Step.
+  Context {A : Type} `{IsSigmaAlgebra A} (mu : nat -> (A -> HProp) -> ennreal) (c : nat -> A).
 
   (** If a decreasing sequence of cylinders keeps mass at least [2d],
       some first coordinate leaves every section mass at least [d]. *)
   Theorem seq_cyl_step `{lem : ExcludedMiddle} `{ua : Univalence}
-      {A : Type} {H : Measurable A} `{H0 : !IsSigmaAlgebra A} (mu : nat -> (A -> HProp) -> ennreal)
-      (c : nat -> A) (hmu : forall k, IsMassOne (mu k))
+      (hmu : forall k, IsMassOne (mu k))
       (D : nat -> (nat -> A) -> HProp) (cD : forall N, is_seq_cylinder (D N))
     (dec : forall N, subset (D (S N)) (D N)) (d : R) (pd : 0 < d)
     (h : forall N, of_real (d + d) ≤ seq_cyl_mass mu c (D N))

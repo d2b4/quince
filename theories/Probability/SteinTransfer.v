@@ -37,12 +37,13 @@ Local Open Scope hierarchy_scope.
 
 Section Transfer.
 
+  Context {X : Type} `{IsSigmaAlgebra X} (P : (X -> HProp) -> R).
+
   (** * 1. From the step to the bound *)
 
   (** A bound on [|E g' (W) - E [W g (W)]|] for every [g] with the
       Stein solution's bounds bounds [|E h (W) - c|]. *)
   Theorem stein_transfer `{lem : ExcludedMiddle} `{ua : Univalence}
-      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (P : (X -> HProp) -> R)
       `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
       (W : X -> R) `{!IsMeasurableMap W} `{!IsIntegrable (pmeasure P) W}
     (h h' : R -> R) (hd : forall x, derivable_pt_lim h x (h' x))

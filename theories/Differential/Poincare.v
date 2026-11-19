@@ -67,9 +67,11 @@ Local Open Scope list_scope.
 
 Section Prepend.
 
+  Context `{Funext} {n : nat}.
+
   (** [d D y (a, v) = Σⱼ aⱼ D j y v - Σᵢ (-1)ⁱ Σⱼ vᵢⱼ D j y (a, v without i)]. *)
   Lemma ext_deriv_prepend `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {n : nat} {k : nat} (U : fvec (R := R) n -> HProp) (D : Fin n -> form n k.+1)
+      {k : nat} (U : fvec (R := R) n -> HProp) (D : Fin n -> form n k.+1)
     (hD : forall j, IsFormOn U (D j)) (y : fvec (R := R) n) (uy : U y) (a : fvec (R := R) n)
     (v : Fin k.+1 -> fvec (R := R) n)
     : ext_deriv D y (fprepend a v)
@@ -96,8 +98,7 @@ Section Prepend.
   Qed.
 
   (** [Σᵢ (-1)ⁱ Σⱼ vᵢⱼ b (eⱼ, v without i) = (k + 1) b v]. *)
-  Lemma prepend_basis_sum `{ua : Univalence}
-      `{H : Funext} {n : nat} {k : nat} (b : (Fin k.+1 -> fvec (R := R) n) -> R)
+  Lemma prepend_basis_sum `{ua : Univalence} {k : nat} (b : (Fin k.+1 -> fvec (R := R) n) -> R)
     `{!IsMultilinear (R := R) (M := fun _ => fvec (R := R) n) b} `{!IsAlternating b}
     (v : Fin k.+1 -> fvec (R := R) n)
     : sum_fin k.+1 (fun i => pow (-1) (fin_to_nat i)
@@ -112,12 +113,13 @@ End Prepend.
 
 Section Homotopy.
 
+  Context `{Funext} {n k : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U) (x0 : fvec (R := R) n)
+    (sU : IsStarShaped U x0) (w : form n k.+1) (hw : IsFormOn U w) (P : list (Fin n) -> form n k.+1).
+
   (** * 2. The derivative along the ray *)
 
   Lemma radial_power_deriv `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {n k : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
-      (x0 : fvec (R := R) n) (sU : IsStarShaped U x0) (w : form n k.+1)
-      (P : list (Fin n) -> form n k.+1) (hP : IsFormPartialsOn U 1 w P)
+      (hP : IsFormPartialsOn U 1 w P)
       (x : fvec (R := R) n) (ux : U x) (v : Fin k.+1 -> fvec (R := R) n)
     (t : R) (h0 : 0 ≤ t) (h1 : t ≤ 1)
     : derivable_pt_lim (fun s => pow s k.+1 * w (radial_point x0 x s) v) t
@@ -142,10 +144,7 @@ Section Homotopy.
 
   (** [d (K w) + K (d w) = w] on [U], for any [Q] giving [K w]'s partials. *)
   Theorem homotopy_formula `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {n k : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
-      (x0 : fvec (R := R) n) (sU : IsStarShaped U x0) (w : form n k.+1) (hw : IsFormOn U w)
-      (P : list (Fin n) -> form n k.+1) (hP : IsFormPartialsOn U 1 w P)
-      (Kw : form n k) (hK : IsHomotopyOp U x0 w Kw)
+      (hP : IsFormPartialsOn U 1 w P) (Kw : form n k) (hK : IsHomotopyOp U x0 w Kw)
     (Q : Fin n -> form n k)
     (hQ : forall x, U x -> forall v j, rpartial (fun y => Kw y v) x j (Q j x v))
     (Kdw : form n k.+1) (hKd : IsHomotopyOp U x0 (ext_deriv (fun j => P [j])) Kdw)
@@ -184,7 +183,7 @@ Section Homotopy.
          rewrite e1, pow_1_l, pow_S. cring_paths. }
     clear hS pS hA pA pB inner pI hK hKd.
     intros t h0 h1.
-    refine (transport (derivable_pt_lim _ t) _ (radial_power_deriv U oU x0 sU w P hP x ux v t h0 h1)).
+    refine (transport (derivable_pt_lim _ t) _ (radial_power_deriv hP x ux v t h0 h1)).
     pose proof (snd sU x ux t h0 h1) as ut.
     set (y := radial_point x0 x t) in *.
     rewrite (ext_deriv_prepend U (fun j => P [j]) (fun j => isformon_partials U oU 1 w P hw hP [j] _)
@@ -214,10 +213,7 @@ Section Homotopy.
   (** For a closed [(k+1)]-form on [U], [w = d η] with [η = K w], [d η]
       computed from [η]'s partials [Q]; [η] is not stated to be a form
       or of class [C¹]. *)
-  Theorem poincare_lemma `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {n k : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
-      (x0 : fvec (R := R) n) (sU : IsStarShaped U x0) (w : form n k.+1) (hw : IsFormOn U w)
-      (P : list (Fin n) -> form n k.+1) (hP : IsFormPartialsOn U 1 w P)
+  Theorem poincare_lemma `{lem : ExcludedMiddle} `{ua : Univalence} (hP : IsFormPartialsOn U 1 w P)
     (closed : forall x, U x -> ext_deriv (fun j => P [j]) x = fun _ => 0)
     : {eta : form n k & {Q : Fin n -> form n k
         & prod (forall x, U x -> forall v j, rpartial (fun y => eta y v) x j (Q j x v))
@@ -239,7 +235,7 @@ Section Homotopy.
                 is_integral_zero).
       intros t h0 h1. cbn beta. rewrite (closed _ (snd sU x ux t h0 h1)). cring_paths. }
     intros x ux. apply path_forall; intro v.
-    pose proof (homotopy_formula U oU x0 sU w hw P hP Kw hK Q dK (fun _ _ => 0) hKd x ux v) as e.
+    pose proof (homotopy_formula hP Kw hK Q dK (fun _ _ => 0) hKd x ux v) as e.
     rewrite <- e. cring_paths.
   Qed.
 

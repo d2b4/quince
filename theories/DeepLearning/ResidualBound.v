@@ -101,7 +101,7 @@ Section Loss.
     (v : fvec (R := R) d)
     : dot wh (loss_grad X dl v) ≤ 0.
   Proof.
-    rewrite dot_loss_grad.
+    rewrite (dot_loss_grad _).
     assert (k : 0 ≤ sum_fin N (fun i => - dl (dot (X i) v) * dot wh (X i))).
     { apply sum_fin_nonneg. intro i. rewrite (dot_comm wh (X i)).
       apply Rmult_le_pos; [pose proof (hdl (dot (X i) v)); linarith | exact (hwh i)]. }
@@ -274,7 +274,7 @@ Section Points.
       = sum_fin N (fun i => - / L * dl (dot (X i) (w (S t))) * dot (X i) (r t)
           + - (ln (INR (S (S t))) - ln (INR (S t))) * (beta i * dot (X i) (r t))).
   Proof.
-    rewrite loss_residual_step, dot_plus_l, !dot_scalar_l, (dot_comm _ (r t)), dot_loss_grad,
+    rewrite loss_residual_step, dot_plus_l, !dot_scalar_l, (dot_comm _ (r t)), (dot_loss_grad _),
       (ap (fun u => dot u (r t)) hb : dot wh (r t) = _), dot_fvec_rec_l, sum_fin_plus, <- !sum_fin_mult_l.
     assert (e : sum_fin N (fun i => - / L * dl (dot (X i) (w (S t))) * dot (X i) (r t))
                 = - / L * sum_fin N (fun i => dl (dot (X i) (w (S t))) * dot (r t) (X i))).

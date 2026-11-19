@@ -61,9 +61,10 @@ Qed.
 
 Section Reindex.
 
+  Context {X : Type} (P : (X -> HProp) -> R) (Z : nat -> X -> R).
+
   Theorem independent_seq_reindex `{lem : ExcludedMiddle} `{ua : Univalence}
-      {X : Type} (P : (X -> HProp) -> R) (Z : nat -> X -> R) (hi : IndependentRVSeq P Z)
-      (σ τ : nat -> nat) (hστ : forall k, τ (σ k) = k)
+      (hi : IndependentRVSeq P Z) (σ τ : nat -> nat) (hστ : forall k, τ (σ k) = k)
     : IndependentRVSeq P (fun k => Z (σ k)).
   Proof.
     intros B mB s N.
@@ -95,8 +96,7 @@ Section Reindex.
 
   (** With excluded middle, an injective [σ] has a left inverse. *)
   Corollary independent_seq_inj `{lem : ExcludedMiddle} `{ua : Univalence}
-      {X : Type} (P : (X -> HProp) -> R) (Z : nat -> X -> R) (hi : IndependentRVSeq P Z)
-      (σ : nat -> nat)
+      (hi : IndependentRVSeq P Z) (σ : nat -> nat)
     (inj : forall k k', σ k = σ k' -> k = k')
     : IndependentRVSeq P (fun k => Z (σ k)).
   Proof.
@@ -107,7 +107,7 @@ Section Reindex.
                        | inl w => w.1
                        | inr _ => O
                        end).
-    refine (independent_seq_reindex P Z hi σ τ _).
+    refine (independent_seq_reindex hi σ τ _).
     intros k. unfold τ. destruct (LEM {k' : nat & σ k' = σ k} (hp (σ k))) as [[k' p] | nw].
     - exact (inj _ _ p).
     - destruct (nw (k; idpath)).

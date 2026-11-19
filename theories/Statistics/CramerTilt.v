@@ -60,9 +60,10 @@ Definition tilted_spread `{lem : ExcludedMiddle} `{ua : Univalence} {X : Type} `
 
 Section Cramer.
 
+  Context {X : Type} `{IsSigmaAlgebra X} (P : (X -> HProp) -> R).
+
   (** Untilted, [V] is the second moment about [b]. *)
   Example tilted_spread_zero `{lem : ExcludedMiddle} `{ua : Univalence}
-      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (P : (X -> HProp) -> R)
       `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (g : X -> R) (b : R)
     : tilted_spread P g 0 b = expectation P (fun x => (g x - b) * (g x - b)).
   Proof.
@@ -74,7 +75,6 @@ Section Cramer.
   Qed.
 
   Lemma integrable_exp_square `{lem : ExcludedMiddle} `{ua : Univalence}
-      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (P : (X -> HProp) -> R)
       `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (g : X -> R) `{!IsMeasurableMap g}
     (hexp : forall lam, IsIntegrable (pmeasure P) (fun x => exp (lam * g x))) (lam b : R)
     : IsIntegrable (pmeasure P) (fun x => exp (lam * g x) * ((g x - b) * (g x - b))).

@@ -496,6 +496,31 @@ not rewritten (a moved binder in a nested section 57, a `Local
 Notation` or `Let` naming a moved variable 44, a `Record` or `Class`
 taking the hypotheses 20, a section variable not matched to `About` 15,
 other 11) and 91 had no binder flagged.
+Step (39), 2026-11-19, the decision's item 2 on the 97 files step (35)
+left: each file's version before step (33) or (34) (with the later
+caller fixes in three of them), transformed as in step (38), and where
+an inner `Context` still failed at its own line for want of an instance
+that takes the hypotheses (`Measurable R` under `IsMeasurableMap`,
+`Funext` under `IsC1DiffeoOn`, `lem` under `Rdist`, `is_open`,
+`continuity_pt`, `cont3_at`, `ln`), that whole `Context` moved too. 67
+files rewritten (`Differential/` 20, `Probability/` 16, `Analysis/` 11,
+others 20): 202 binder groups moved, 264 declarations take them, 302
+uses given them; of the files' declarations 483 bind both hypotheses, 76
+only `Univalence`, 2 only `ExcludedMiddle`, 63 neither. 26 more files
+come out of the same transformation with their present text unchanged:
+every inner `Context` in them names such a definition, so the move of
+step (33) or (34) is what the exception asks. 18 uses in 11 other files
+given an explicit argument (`rewrite (dot_loss_grad _)`,
+`(pmf_expect_sum_range _)`, `(chain_expect_minus _)`; pitfall in
+`instances-missing.md`). Counted by step (35)'s method: before, 96 files
+counted, 603 declarations binding section variables, 888 uses made
+explicit; after, 4 files left as steps (33) and (34) made them, 35 and
+27 (`MDP/PmfExpectation` and `MDP/PmfVariance`, whose lemmas, once
+bound per declaration, leave an instance goal at `rewrite` in a chain of
+unchanged `MDP/` callers; `MDP/TsitsiklisLemma3` and
+`Differential/DeRhamPullback`, whose own later sections call a moved
+lemma in the old order), and the 26 files the exception keeps, 128 and
+235 (25 counted; `Statistics/TDensity` is not countable so).
 Owner request, 2026-11-18 (docs/process/decisions.md, "split the
 reals' structure"): finish the switch first, then split `Reals/Dedekind`
 into a constructive layer (ring, strict order, apartness, Archimedean

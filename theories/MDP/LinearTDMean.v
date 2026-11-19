@@ -88,7 +88,7 @@ Section TDMean.
     rewrite <- (feat_minus θ θ' s).
     assert (e : chain_expect t (Φ (fun i => θ i - θ' i)) s
                 = chain_expect t (Φ θ) s - chain_expect t (Φ θ') s).
-    { rewrite <- chain_expect_minus. apply pmf_expect_ext. intro x. exact (feat_minus θ θ' x)^. }
+    { rewrite <- (chain_expect_minus _). apply pmf_expect_ext. intro x. exact (feat_minus θ θ' x)^. }
     rewrite e. cring_paths.
   Qed.
 

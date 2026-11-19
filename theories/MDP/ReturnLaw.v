@@ -105,7 +105,7 @@ Proof.
   - rewrite return_mean_0. reflexivity.
   - rewrite return_mean_succ,
       (pmf_expect_ext _ _ _ (fun y => ap (fun v => reward s (σ s) y + γ * v) (IH y))).
-    rewrite pmf_expect_plus, pmf_expect_scal, pmf_expect_sum_range, sum_range_shift.
+    rewrite pmf_expect_plus, pmf_expect_scal, (pmf_expect_sum_range _), sum_range_shift.
     rewrite sum_range_mult_l, expt_reward_0, pow_0.
     refine (ap011 plus _ _).
     + unfold step_reward. cring_paths.

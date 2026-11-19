@@ -42,8 +42,9 @@ Qed.
 
 Section NullEvents.
 
+  Context {X : Type} `{IsSigmaAlgebra X} (P : (X -> HProp) -> R).
+
   Lemma limsup_null_bounded `{lem : ExcludedMiddle} `{ua : Univalence}
-      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (P : (X -> HProp) -> R)
       `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
       (U : nat -> X -> HProp) (mU : forall k, is_measurable (U k))
     (B : R) (hB : forall N, sum_range (fun k => P (U k)) N ≤ B)
@@ -55,7 +56,6 @@ Section NullEvents.
   Qed.
 
   Lemma null_join `{lem : ExcludedMiddle} `{ua : Univalence}
-      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (P : (X -> HProp) -> R)
       `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
       (U V : X -> HProp) (mU : is_measurable U) (mV : is_measurable V)
     (pU : P U = 0) (pV : P V = 0)
@@ -71,7 +71,6 @@ Section NullEvents.
   Qed.
 
   Lemma null_sup `{lem : ExcludedMiddle} `{ua : Univalence}
-      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (P : (X -> HProp) -> R)
       `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
       (U : nat -> X -> HProp) (mU : forall n, is_measurable (U n))
     (pU : forall n, P (U n) = 0)
@@ -87,7 +86,7 @@ Section NullEvents.
   Qed.
 
   Lemma eventually_not `{lem : ExcludedMiddle} `{ua : Univalence}
-      {X : Type} (U : nat -> X -> HProp) (x : X) (hx : ~ limsup_event U x)
+      (U : nat -> X -> HProp) (x : X) (hx : ~ limsup_event U x)
     : merely {m : nat & forall k, (m <= k)%nat -> ~ U k x}.
   Proof.
     destruct (LEM (merely {m : nat & ~ sup (fun k => U (m + k)%nat) x}) _) as [w | nw].
@@ -105,20 +104,17 @@ Section NullEvents.
       everywhere for [pmeasure P]; the null event of such a statement
       has probability zero. *)
   Definition ae_pmeasure_intro `{lem : ExcludedMiddle} `{ua : Univalence}
-      {X : Type} {H : Measurable X} (P : (X -> HProp) -> R)
       (Q : X -> Type) (N : X -> HProp) (mN : is_measurable N)
     (pN : P N = 0) (h : forall x, ~ N x -> Q x)
     : ae (pmeasure P) Q
     := Build_ae (pmeasure P) N mN (ap of_real pN @ of_real_zero) h.
 
   Example ae_pmeasure_intro_null `{lem : ExcludedMiddle} `{ua : Univalence}
-      {X : Type} {H : Measurable X} (P : (X -> HProp) -> R)
       (Q : X -> Type) (N : X -> HProp) (mN : is_measurable N)
     (pN : P N = 0) (h : forall x, ~ N x -> Q x)
-    : ae_null (ae_pmeasure_intro P Q N mN pN h) = N := idpath.
+    : ae_null (ae_pmeasure_intro Q N mN pN h) = N := idpath.
 
   Lemma ae_pmeasure_null `{lem : ExcludedMiddle} `{ua : Univalence}
-      {X : Type} {H : Measurable X} (P : (X -> HProp) -> R)
       `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
       (Q : X -> Type) (a : ae (pmeasure P) Q) : P (ae_null a) = 0.
   Proof.

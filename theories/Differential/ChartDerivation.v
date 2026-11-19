@@ -66,63 +66,52 @@ Example rpartial_value_tr `{lem : ExcludedMiddle} `{ua : Univalence}
 
 Section ChartDerivation.
 
+  Context `{Funext} {M : Type} `{Open M} {n : nat} {I : Type} (Uc : I -> M -> HProp)
+    (phi : I -> M -> fvec (R := R) n) (psi : I -> fvec (R := R) n -> M)
+    (Vc : I -> fvec (R := R) n -> HProp).
+
   (** The [j]-th partial of [f ∘ ψᵢ] at a point [y] of [Vcᵢ]. *)
   Definition chart_partial `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {M : Type} `{H0 : Open M} {n : nat} {I : Type} (Uc : I -> M -> HProp)
-      (phi : I -> M -> fvec (R := R) n) (psi : I -> fvec (R := R) n -> M)
-      (Vc : I -> fvec (R := R) n -> HProp) `{A : !IsSmoothAtlas Uc phi psi Vc}
-      (f : smooth_function psi Vc) (i : I) (y : fvec (R := R) n)
+      `{A : !IsSmoothAtlas Uc phi psi Vc} (f : smooth_function psi Vc) (i : I) (y : fvec (R := R) n)
     (v : Vc i y) (j : Fin n) : R
     := (rpartial_value (Vc i) (atlas_open_cod Uc phi psi Vc i) _ (f.2 i) y v j).1.
 
   Lemma chart_partial_spec `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {M : Type} `{H0 : Open M} {n : nat} {I : Type} (Uc : I -> M -> HProp)
-      (phi : I -> M -> fvec (R := R) n) (psi : I -> fvec (R := R) n -> M)
-      (Vc : I -> fvec (R := R) n -> HProp) `{A : !IsSmoothAtlas Uc phi psi Vc}
-      (f : smooth_function psi Vc) (i : I) (y : fvec (R := R) n)
-    (v : Vc i y) (j : Fin n) : rpartial (fun z => f.1 (psi i z)) y j (chart_partial Uc phi psi Vc f i y v j).
+      `{A : !IsSmoothAtlas Uc phi psi Vc} (f : smooth_function psi Vc) (i : I) (y : fvec (R := R) n)
+    (v : Vc i y) (j : Fin n) : rpartial (fun z => f.1 (psi i z)) y j (chart_partial f i y v j).
   Proof. exact (rpartial_value (Vc i) (atlas_open_cod Uc phi psi Vc i) _ (f.2 i) y v j).2. Qed.
 
   Lemma chart_partial_eq `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {M : Type} `{H0 : Open M} {n : nat} {I : Type} (Uc : I -> M -> HProp)
-      (phi : I -> M -> fvec (R := R) n) (psi : I -> fvec (R := R) n -> M)
-      (Vc : I -> fvec (R := R) n -> HProp) `{A : !IsSmoothAtlas Uc phi psi Vc}
-      (f : smooth_function psi Vc) (i : I) (y : fvec (R := R) n)
+      `{A : !IsSmoothAtlas Uc phi psi Vc} (f : smooth_function psi Vc) (i : I) (y : fvec (R := R) n)
     (v : Vc i y) (j : Fin n) (l : R) (hl : rpartial (fun z => f.1 (psi i z)) y j l)
-    : chart_partial Uc phi psi Vc f i y v j = l.
-  Proof. exact (uniqueness_limite _ _ _ _ (chart_partial_spec Uc phi psi Vc f i y v j) hl). Qed.
+    : chart_partial f i y v j = l.
+  Proof. exact (uniqueness_limite _ _ _ _ (chart_partial_spec f i y v j) hl). Qed.
 
   (** * 2. Chart derivations *)
 
   (** Michor's [∂/∂uʲ|ₚ]. *)
   Definition chart_derivation `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {M : Type} `{H0 : Open M} {n : nat} {I : Type} (Uc : I -> M -> HProp)
-      (phi : I -> M -> fvec (R := R) n) (psi : I -> fvec (R := R) n -> M)
-      (Vc : I -> fvec (R := R) n -> HProp) `{A : !IsSmoothAtlas Uc phi psi Vc}
-      (i : I) (p : M) (u : Uc i p) (j : Fin n)
+      `{A : !IsSmoothAtlas Uc phi psi Vc} (i : I) (p : M) (u : Uc i p) (j : Fin n)
     : tangent_space psi Vc p.
   Proof.
     pose proof (chart_maps_to (IsChart := atlas_chart i) p u) as v.
-    exists (fun f => (chart_partial Uc phi psi Vc) f i (phi i p) v j). split.
-    - intros f g a b hfg. apply (chart_partial_eq Uc phi psi Vc).
+    exists (fun f => chart_partial f i (phi i p) v j). split.
+    - intros f g a b hfg. apply chart_partial_eq.
       exact (derivable_pt_lim_plus _ _ _ _ _
-               (derivable_pt_lim_scal a _ _ _ (chart_partial_spec Uc phi psi Vc f i (phi i p) v j))
-               (derivable_pt_lim_scal b _ _ _ (chart_partial_spec Uc phi psi Vc g i (phi i p) v j))).
-    - intros f g hfg. apply (chart_partial_eq Uc phi psi Vc).
-      pose proof (rpartial_mult _ _ _ j _ _ (chart_partial_spec Uc phi psi Vc f i (phi i p) v j)
-                    (chart_partial_spec Uc phi psi Vc g i (phi i p) v j)) as h.
+               (derivable_pt_lim_scal a _ _ _ (chart_partial_spec f i (phi i p) v j))
+               (derivable_pt_lim_scal b _ _ _ (chart_partial_spec g i (phi i p) v j))).
+    - intros f g hfg. apply chart_partial_eq.
+      pose proof (rpartial_mult _ _ _ j _ _ (chart_partial_spec f i (phi i p) v j)
+                    (chart_partial_spec g i (phi i p) v j)) as h.
       cbn beta in h. rewrite (chart_left (IsChart := atlas_chart i) p u) in h.
       refine (transport (rpartial _ _ j) _ h). cring_paths.
   Defined. (* computes: the Example chart_derivation_at *)
 
   Example chart_derivation_at `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {M : Type} `{H0 : Open M} {n : nat} {I : Type} (Uc : I -> M -> HProp)
-      (phi : I -> M -> fvec (R := R) n) (psi : I -> fvec (R := R) n -> M)
-      (Vc : I -> fvec (R := R) n -> HProp) `{A : !IsSmoothAtlas Uc phi psi Vc}
-      (i : I) (p : M) (u : Uc i p) (j : Fin n)
+      `{A : !IsSmoothAtlas Uc phi psi Vc} (i : I) (p : M) (u : Uc i p) (j : Fin n)
     (f : smooth_function psi Vc)
-    : (chart_derivation Uc phi psi Vc i p u j).1 f
-      = (chart_partial Uc phi psi Vc) f i (phi i p) (chart_maps_to (IsChart := atlas_chart i) p u) j
+    : (chart_derivation i p u j).1 f
+      = chart_partial f i (phi i p) (chart_maps_to (IsChart := atlas_chart i) p u) j
     := idpath.
 
 End ChartDerivation.

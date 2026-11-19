@@ -52,9 +52,9 @@ Local Open Scope hierarchy_scope.
 (** * 1. The clamp to [[0, 1]] *)
 
 Section Clamp.
+  Context {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}.
 
   Lemma measurable_unit_clamp `{lem : ExcludedMiddle} `{ua : Univalence}
-      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
       (f : X -> R) `{!IsMeasurableMap f}
     : IsMeasurableMap (fun x => clamp 0 1 (f x)).
   Proof. unfold clamp. exact _. Qed.
@@ -63,9 +63,10 @@ End Clamp.
 (** * 2. The second moment of the noise *)
 
 Section Moment.
+  Context {X : Type} `{IsSigmaAlgebra X} (P : (X -> HProp) -> R) (G : (X -> HProp) -> Type)
+    (sG : @IsSigmaAlgebra X G) (sub : forall U, G U -> is_measurable U).
 
   Lemma integrable_square_bounded `{lem : ExcludedMiddle} `{ua : Univalence}
-      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (P : (X -> HProp) -> R)
       `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
       (b : X -> R) `{!IsMeasurableMap b} (hb : forall x, Rabs (b x) ≤ 1)
     : IsIntegrable (pmeasure P) (fun x => b x * b x).
@@ -78,9 +79,7 @@ Section Moment.
 
   (** [E (w b)² ≤ c E b²] for [b] in [[-1, 1]] measurable over [G] and [E[w² | G] ≤ c]. *)
   Theorem noise_moment_bound `{lem : ExcludedMiddle} `{ua : Univalence}
-      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (P : (X -> HProp) -> R)
-      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (G : (X -> HProp) -> Type)
-      (sG : @IsSigmaAlgebra X G) (sub : forall U, G U -> is_measurable U)
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
       (w b : X -> R) `{!IsMeasurableMap w} (mb : @IsMeasurableMap X R G _ b)
     (hb : forall x, Rabs (b x) ≤ 1) (c : nonneg_real) (g : X -> ennreal)
     (hg : is_cond_exp_pos (pmeasure P) G (fun x => of_real (w x * w x)) g)
@@ -89,7 +88,7 @@ Section Moment.
       ≤ c.1 * integral (pmeasure P) (fun x => b x * b x).
   Proof.
     assert (mb' : IsMeasurableMap b) by exact (fun V mV => sub _ (mb V mV)).
-    pose proof (integrable_square_bounded P b hb) as ib.
+    pose proof (integrable_square_bounded b hb) as ib.
     rewrite (integral_nonneg_eq _ _ (fun x => Rle_0_sqr (w x * b x))),
       (integral_nonneg_eq _ _ (fun x => Rle_0_sqr (b x))).
     assert (e : forall x, of_real (w x * b x * (w x * b x))

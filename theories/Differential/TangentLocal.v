@@ -33,13 +33,13 @@ Local Open Scope hierarchy_scope.
 
 Section Local.
 
+  Context `{PropResizing} {M : Type} `{IsTopology M} `{!IsHausdorff M} {n : nat} {I : Type}
+    (Uc : I -> M -> HProp) (phi : I -> M -> fvec (R := R) n) (psi : I -> fvec (R := R) n -> M)
+    (Vc : I -> fvec (R := R) n -> HProp).
+
   (** [0] near [p] gives [X f = 0]. *)
   Theorem derivation_zero_near `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : !PropResizing} {M : Type} {H0 : Open M} `{H1 : !IsTopology M}
-      `{IsHausdorff0 : !IsHausdorff M} {n : nat} {I : Type} (Uc : I -> M -> HProp)
-      (phi : I -> M -> fvec (R := R) n) (psi : I -> fvec (R := R) n -> M)
-      (Vc : I -> fvec (R := R) n -> HProp) `{A : !IsSmoothAtlas Uc phi psi Vc}
-      (p : M) (X : tangent_space psi Vc p)
+      `{A : !IsSmoothAtlas Uc phi psi Vc} (p : M) (X : tangent_space psi Vc p)
     (f : smooth_function psi Vc) (O : M -> HProp) (oO : is_open O) (op : O p)
     (hf : forall z, O z -> f.1 z = 0)
     : X.1 f = 0.
@@ -62,11 +62,7 @@ Section Local.
 
   (** Equal near [p] gives equal values of [X]. *)
   Theorem derivation_local `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : !PropResizing} {M : Type} {H0 : Open M} `{H1 : !IsTopology M}
-      `{IsHausdorff0 : !IsHausdorff M} {n : nat} {I : Type} (Uc : I -> M -> HProp)
-      (phi : I -> M -> fvec (R := R) n) (psi : I -> fvec (R := R) n -> M)
-      (Vc : I -> fvec (R := R) n -> HProp) `{A : !IsSmoothAtlas Uc phi psi Vc}
-      (p : M) (X : tangent_space psi Vc p)
+      `{A : !IsSmoothAtlas Uc phi psi Vc} (p : M) (X : tangent_space psi Vc p)
     (f g : smooth_function psi Vc) (O : M -> HProp) (oO : is_open O) (op : O p)
     (h : forall z, O z -> f.1 z = g.1 z)
     : X.1 f = X.1 g.
@@ -76,7 +72,7 @@ Section Local.
                   (issmoothfunction_mult Uc phi psi Vc _ _ (smooth_const Uc phi psi Vc (- 1)).2 g.2))
       as hd.
     pose proof (fst X.2 f g 1 (- 1) hd) as e.
-    rewrite (derivation_zero_near Uc phi psi Vc p X (_; hd) O oO op) in e.
+    rewrite (derivation_zero_near p X (_; hd) O oO op) in e.
     - transitivity (X.1 g + (1 * X.1 f + - 1 * X.1 g)); [cring_paths | rewrite <- e; cring_paths].
     - intros z oz. cbn. rewrite (h z oz). cring_paths.
   Qed.

@@ -56,11 +56,12 @@ Local Open Scope hierarchy_scope.
 (** * 1. The comparison sequence *)
 
 Section Comparison.
+  Context (Y alpha beta : nat -> R) (b D : R)
+    (hY0 : Y 0%nat = D) (ha1 : forall t, alpha t ≤ 1)
+    (hY : forall t, Y (S t) = (1 - alpha t) * Y t + beta t * (b * D)).
 
   (** For [β ≤ α] and [bD ≥ 0], [Y] lies below its closed form for [β = α]. *)
   Lemma comparison_le `{lem : ExcludedMiddle} `{ua : Univalence}
-      (Y alpha beta : nat -> R) (b D : R) (hY0 : Y 0%nat = D) (ha1 : forall t, alpha t ≤ 1)
-      (hY : forall t, Y (S t) = (1 - alpha t) * Y t + beta t * (b * D))
       (hba : forall t, beta t ≤ alpha t) (hbD : 0 ≤ b * D) (t : nat)
     : Y t - b * D ≤ (D - b * D) * prod_range (fun k => 1 - alpha k) t.
   Proof.
@@ -79,10 +80,7 @@ Section Comparison.
   Qed.
 
   (** For [β = α] it is the closed form. *)
-  Lemma comparison_closed `{ua : Univalence}
-      (Y alpha beta : nat -> R) (b D : R) (hY0 : Y 0%nat = D)
-      (hY : forall t, Y (S t) = (1 - alpha t) * Y t + beta t * (b * D))
-      (hba : forall t, beta t = alpha t) (t : nat)
+  Lemma comparison_closed `{ua : Univalence} (hba : forall t, beta t = alpha t) (t : nat)
     : Y t = (D - b * D) * prod_range (fun k => 1 - alpha k) t + b * D.
   Proof.
     induction t as [| t IH].
@@ -91,22 +89,18 @@ Section Comparison.
   Qed.
 
   Theorem comparison_lim `{lem : ExcludedMiddle} `{ua : Univalence}
-      (Y alpha beta : nat -> R) (b D : R) (hY0 : Y 0%nat = D) (ha1 : forall t, alpha t ≤ 1)
-      (hY : forall t, Y (S t) = (1 - alpha t) * Y t + beta t * (b * D))
       (hba : forall t, beta t = alpha t) (ha0 : forall t, 0 ≤ alpha t)
     (hdiv : cv_infty (sum_range alpha))
     : Un_cv Y (b * D).
   Proof.
     assert (e : (D - b * D) * 0 + b * D = b * D) by cring_paths.
     refine (transport (Un_cv Y) e _).
-    refine (Un_cv_ext _ _ _ (fun t => (comparison_closed Y alpha beta b D hY0 hY hba t)^) _).
+    refine (Un_cv_ext _ _ _ (fun t => (comparison_closed hba t)^) _).
     exact (CV_plus _ _ _ _ (CV_scal _ _ _ (prod_one_minus_lim_0 alpha ha0 ha1 hdiv)) (Un_cv_const _)).
   Qed.
 
   (** For [β ≤ α], [Y] is eventually below [bD + ε]. *)
   Theorem comparison_eventually `{lem : ExcludedMiddle} `{ua : Univalence}
-      (Y alpha beta : nat -> R) (b D : R) (hY0 : Y 0%nat = D) (ha1 : forall t, alpha t ≤ 1)
-      (hY : forall t, Y (S t) = (1 - alpha t) * Y t + beta t * (b * D))
       (hba : forall t, beta t ≤ alpha t) (hbD : 0 ≤ b * D)
     (ha0 : forall t, 0 ≤ alpha t) (hdiv : cv_infty (sum_range alpha)) (eps : R) (he : 0 < eps)
     : merely {N : nat & forall t, (N <= t)%nat -> Y t < b * D + eps}.
@@ -116,7 +110,7 @@ Section Comparison.
     assert (e0 : (D - b * D) * 0 = 0) by cring_paths.
     pose proof (hN t ht) as h. rewrite e0, Rdist_0_r in h.
     pose proof (Rle_abs ((D - b * D) * prod_range (fun k => 1 - alpha k) t)).
-    pose proof (comparison_le Y alpha beta b D hY0 ha1 hY hba hbD t). linarith.
+    pose proof (comparison_le hba hbD t). linarith.
   Qed.
 End Comparison.
 
@@ -131,13 +125,14 @@ Proof.
 Qed.
 
 Section Sandwich.
+  Context (x Y W alpha beta w : nat -> R) (b D : R) (hY0 : Y 0%nat = D) (hW0 : W 0%nat = 0)
+    (ha1 : forall t, alpha t ≤ 1) (hW : forall t, W (S t) = (1 - alpha t) * W t + beta t * w t)
+    (hY : forall t, Y (S t) = (1 - alpha t) * Y t + beta t * (b * D)).
 
   (** * 2. The sandwich *)
 
   Lemma sandwich_upper `{lem : ExcludedMiddle} `{ua : Univalence}
-      (x Y W alpha beta w : nat -> R) (b D : R) (hY0 : Y 0%nat = D) (hW0 : W 0%nat = 0)
-      (ha1 : forall t, alpha t ≤ 1) (hW : forall t, W (S t) = (1 - alpha t) * W t + beta t * w t)
-      (hY : forall t, Y (S t) = (1 - alpha t) * Y t + beta t * (b * D)) (hx0 : Rabs (x 0%nat) ≤ D)
+      (hx0 : Rabs (x 0%nat) ≤ D)
       (hup : forall t, x (S t) ≤ (1 - alpha t) * x t + beta t * (b * D + w t))
     (t : nat)
     : x t ≤ Y t + W t.
@@ -153,9 +148,7 @@ Section Sandwich.
   Qed.
 
   Lemma sandwich_lower `{lem : ExcludedMiddle} `{ua : Univalence}
-      (x Y W alpha beta w : nat -> R) (b D : R) (hY0 : Y 0%nat = D) (hW0 : W 0%nat = 0)
-      (ha1 : forall t, alpha t ≤ 1) (hW : forall t, W (S t) = (1 - alpha t) * W t + beta t * w t)
-      (hY : forall t, Y (S t) = (1 - alpha t) * Y t + beta t * (b * D)) (hx0 : Rabs (x 0%nat) ≤ D)
+      (hx0 : Rabs (x 0%nat) ≤ D)
       (hlo : forall t, (1 - alpha t) * x t + beta t * (- (b * D) + w t) ≤ x (S t))
     (t : nat)
     : - Y t + W t ≤ x t.
@@ -170,15 +163,12 @@ Section Sandwich.
       rewrite e. linarith.
   Qed.
 
-  Lemma sandwich_abs `{lem : ExcludedMiddle} `{ua : Univalence}
-      (x Y W alpha beta w : nat -> R) (b D : R) (hY0 : Y 0%nat = D) (hW0 : W 0%nat = 0)
-      (ha1 : forall t, alpha t ≤ 1) (hW : forall t, W (S t) = (1 - alpha t) * W t + beta t * w t)
-      (hY : forall t, Y (S t) = (1 - alpha t) * Y t + beta t * (b * D)) (hx0 : Rabs (x 0%nat) ≤ D)
+  Lemma sandwich_abs `{lem : ExcludedMiddle} `{ua : Univalence} (hx0 : Rabs (x 0%nat) ≤ D)
     (hup : forall t, x (S t) ≤ (1 - alpha t) * x t + beta t * (b * D + w t))
     (hlo : forall t, (1 - alpha t) * x t + beta t * (- (b * D) + w t) ≤ x (S t)) (t : nat)
     : Rabs (x t) ≤ Rabs (W t) + Y t.
   Proof.
-    pose proof (sandwich_upper x Y W alpha beta w b D hY0 hW0 ha1 hW hY hx0 hup t). pose proof (sandwich_lower x Y W alpha beta w b D hY0 hW0 ha1 hW hY hx0 hlo t).
+    pose proof (sandwich_upper hx0 hup t). pose proof (sandwich_lower hx0 hlo t).
     assert (h : Rabs (x t - W t) ≤ Y t) by (apply Rabs_le; linarith).
     pose proof (Rabs_triang (x t - W t) (W t)) as tr.
     assert (e : x t - W t + W t = x t) by cring_paths. rewrite e in tr. linarith.
@@ -187,10 +177,7 @@ Section Sandwich.
   (** * 3. The eventual bound *)
 
   Theorem sandwich_eventually `{lem : ExcludedMiddle} `{ua : Univalence}
-      (x Y W alpha beta w : nat -> R) (b D : R) (hY0 : Y 0%nat = D) (hW0 : W 0%nat = 0)
-      (ha1 : forall t, alpha t ≤ 1) (hW : forall t, W (S t) = (1 - alpha t) * W t + beta t * w t)
-      (hY : forall t, Y (S t) = (1 - alpha t) * Y t + beta t * (b * D)) (hx0 : Rabs (x 0%nat) ≤ D)
-      (ha0 : forall t, 0 ≤ alpha t) (hba : forall t, beta t ≤ alpha t)
+      (hx0 : Rabs (x 0%nat) ≤ D) (ha0 : forall t, 0 ≤ alpha t) (hba : forall t, beta t ≤ alpha t)
     (hdiv : cv_infty (sum_range alpha))
     (hup : forall t, x (S t) ≤ (1 - alpha t) * x t + beta t * (b * D + w t))
     (hlo : forall t, (1 - alpha t) * x t + beta t * (- (b * D) + w t) ≤ x (S t))
@@ -206,7 +193,7 @@ Section Sandwich.
     exists (N1 + N2)%nat. intros t ht.
     pose proof (h1 t (leq_trans (leq_add_r N1 N2) ht)).
     pose proof (h2 t (leq_trans (leq_add_l N2 N1) ht)).
-    pose proof (sandwich_abs x Y W alpha beta w b D hY0 hW0 ha1 hW hY hx0 hup hlo t).
+    pose proof (sandwich_abs hx0 hup hlo t).
     assert (e : b * (1 + 2 * eps) * D = b * eps * D + (b * D + b * eps * D)) by cring_paths.
     rewrite e. linarith.
   Qed.
@@ -215,15 +202,14 @@ End Sandwich.
 (** * 4. Almost surely *)
 
 Section AlmostSurely.
+  Context {X : Type} `{Measurable X} `{!IsSigmaAlgebra X} (mu : (X -> HProp) -> ennreal)
+    (x Y W alpha beta w : nat -> X -> R) (b : R) (D : X -> R) (hY0 : forall z, Y 0%nat z = D z)
+    (hW0 : forall z, W 0%nat z = 0)
+    (hW : forall t z, W (S t) z = (1 - alpha t z) * W t z + beta t z * w t z)
+    (hY : forall t z, Y (S t) z = (1 - alpha t z) * Y t z + beta t z * (b * D z)).
 
   Theorem sandwich_eventually_ae `{lem : ExcludedMiddle} `{ua : Univalence}
-      {X : Type} `{H : Measurable X} `{IsSigmaAlgebra0 : !IsSigmaAlgebra X}
-      (mu : (X -> HProp) -> ennreal) `{IsMeasure0 : !IsMeasure mu}
-      (x Y W alpha beta w : nat -> X -> R) (b : R) (D : X -> R) (hY0 : forall z, Y 0%nat z = D z)
-      (hW0 : forall z, W 0%nat z = 0)
-      (hW : forall t z, W (S t) z = (1 - alpha t z) * W t z + beta t z * w t z)
-      (hY : forall t z, Y (S t) z = (1 - alpha t z) * Y t z + beta t z * (b * D z))
-      (ha0 : forall t, ae mu (fun z => 0 ≤ alpha t z))
+      `{IsMeasure0 : !IsMeasure mu} (ha0 : forall t, ae mu (fun z => 0 ≤ alpha t z))
     (ha1 : forall t, ae mu (fun z => alpha t z ≤ 1))
     (hba : forall t, ae mu (fun z => beta t z ≤ alpha t z))
     (hdiv : ae mu (fun z => cv_infty (sum_range (fun t => alpha t z))))

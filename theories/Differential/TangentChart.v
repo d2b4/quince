@@ -47,15 +47,15 @@ Local Open Scope hierarchy_scope.
 
 Section TangentChart.
 
+  Context `{PropResizing} {M : Type} `{IsTopology M} `{!IsHausdorff M} {n : nat} {I : Type}
+    (Uc : I -> M -> HProp) (phi : I -> M -> fvec (R := R) n) (psi : I -> fvec (R := R) n -> M)
+    (Vc : I -> fvec (R := R) n -> HProp).
+
   (** * 1. The extended coordinates *)
 
   (** [Yⱼ z = b(φᵢ z) (φᵢ(z)ⱼ - cⱼ)] on [Ucᵢ], [0] off it. *)
   Definition chart_coord `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : !PropResizing} {M : Type} {H0 : Open M} `{H1 : !IsTopology M}
-      `{IsHausdorff0 : !IsHausdorff M} {n : nat} {I : Type} (Uc : I -> M -> HProp)
-      (phi : I -> M -> fvec (R := R) n) (psi : I -> fvec (R := R) n -> M)
-      (Vc : I -> fvec (R := R) n -> HProp) `{A : !IsSmoothAtlas Uc phi psi Vc}
-      (i : I) (c : fvec (R := R) n) (r : R)
+      `{A : !IsSmoothAtlas Uc phi psi Vc} (i : I) (c : fvec (R := R) n) (r : R)
     (sB : subset (vec_closed_ball c r) (Vc i)) (j : Fin n) : smooth_function psi Vc
     := (chart_extend Uc phi i c r (fun y => y j - c j);
         chart_extend_smooth Uc phi psi Vc i c r (Vc i) (atlas_open_cod Uc phi psi Vc i)
@@ -65,23 +65,15 @@ Section TangentChart.
              (issmoothon_const _ (atlas_open_cod Uc phi psi Vc i) (- c j)))).
 
   Example chart_coord_at `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : !PropResizing} {M : Type} {H0 : Open M} `{H1 : !IsTopology M}
-      `{IsHausdorff0 : !IsHausdorff M} {n : nat} {I : Type} (Uc : I -> M -> HProp)
-      (phi : I -> M -> fvec (R := R) n) (psi : I -> fvec (R := R) n -> M)
-      (Vc : I -> fvec (R := R) n -> HProp) `{A : !IsSmoothAtlas Uc phi psi Vc}
-      (i : I) (c : fvec (R := R) n) (r : R)
+      `{A : !IsSmoothAtlas Uc phi psi Vc} (i : I) (c : fvec (R := R) n) (r : R)
     (sB : subset (vec_closed_ball c r) (Vc i)) (j : Fin n) (z : M)
-    : (chart_coord Uc phi psi Vc i c r sB j).1 z = chart_extend Uc phi i c r (fun y => y j - c j) z
+    : (chart_coord i c r sB j).1 z = chart_extend Uc phi i c r (fun y => y j - c j) z
     := idpath.
 
   Lemma chart_coord_center `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : !PropResizing} {M : Type} {H0 : Open M} `{H1 : !IsTopology M}
-      `{IsHausdorff0 : !IsHausdorff M} {n : nat} {I : Type} (Uc : I -> M -> HProp)
-      (phi : I -> M -> fvec (R := R) n) (psi : I -> fvec (R := R) n -> M)
-      (Vc : I -> fvec (R := R) n -> HProp) `{A : !IsSmoothAtlas Uc phi psi Vc}
-      (i : I) (p : M) (u : Uc i p) (r : R)
+      `{A : !IsSmoothAtlas Uc phi psi Vc} (i : I) (p : M) (u : Uc i p) (r : R)
     (sB : subset (vec_closed_ball (phi i p) r) (Vc i)) (j : Fin n)
-    : (chart_coord Uc phi psi Vc i (phi i p) r sB j).1 p = 0.
+    : (chart_coord i (phi i p) r sB j).1 p = 0.
   Proof.
     change (chart_extend Uc phi i (phi i p) r (fun y => y j - phi i p j) p = 0).
     rewrite (chart_extend_on Uc phi i _ r _ p u). cring_paths.
@@ -92,10 +84,7 @@ Section TangentChart.
   (** From [f ∘ ψᵢ = f(p) + Σⱼ (yⱼ - cⱼ) gⱼ] on [B(c, r)]:
       [β² f = β² f(p) + Σⱼ Yⱼ Gⱼ] at every point of [M]. *)
   Lemma chart_expand_identity `{lem : ExcludedMiddle} `{ua : Univalence}
-      {M : Type} {H0 : Open M} {n : nat} {I : Type} (Uc : I -> M -> HProp)
-      (phi : I -> M -> fvec (R := R) n) (psi : I -> fvec (R := R) n -> M)
-      (Vc : I -> fvec (R := R) n -> HProp) `{A : !IsSmoothAtlas Uc phi psi Vc}
-      (i : I) (p : M) (u : Uc i p) (r rho : R)
+      `{A : !IsSmoothAtlas Uc phi psi Vc} (i : I) (p : M) (u : Uc i p) (r rho : R)
     (hrho : rho * rho < r * r) (sV : subset (vec_open_ball (phi i p) r) (Vc i))
     (f : M -> R) (g : Fin n -> fvec (R := R) n -> R)
     (hdec : forall y, vec_open_ball (phi i p) r y
@@ -133,17 +122,13 @@ Section TangentChart.
 
   (** [β(p) X f = Σⱼ ∂ⱼ(f ∘ ψᵢ)(φᵢ p) X(Yⱼ)]. *)
   Theorem derivation_chart_expand `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : !PropResizing} {M : Type} {H0 : Open M} `{H1 : !IsTopology M}
-      `{IsHausdorff0 : !IsHausdorff M} {n : nat} {I : Type} (Uc : I -> M -> HProp)
-      (phi : I -> M -> fvec (R := R) n) (psi : I -> fvec (R := R) n -> M)
-      (Vc : I -> fvec (R := R) n -> HProp) `{A : !IsSmoothAtlas Uc phi psi Vc}
-      (i : I) (p : M) (u : Uc i p) (r rho : R) (pr : 0 < r)
+      `{A : !IsSmoothAtlas Uc phi psi Vc} (i : I) (p : M) (u : Uc i p) (r rho : R) (pr : 0 < r)
     (prho : 0 < rho) (hrho : rho * rho < r * r) (sV : subset (vec_open_ball (phi i p) r) (Vc i))
     (X : tangent_space psi Vc p) (f : smooth_function psi Vc)
     : ball_bump (phi i p) rho (phi i p) * X.1 f
       = sum_fin n (fun j => chart_partial Uc phi psi Vc f i (phi i p)
                               (chart_maps_to (IsChart := atlas_chart i) p u) j
-                            * X.1 (chart_coord Uc phi psi Vc i (phi i p) rho
+                            * X.1 (chart_coord i (phi i p) rho
                                      (fun y k => sV y (closed_ball_sub_open_ball _ rho r hrho y k))
                                      j)).
   Proof.
@@ -158,7 +143,7 @@ Section TangentChart.
     (** The smooth functions of the identity. *)
     set (bb := (chart_bump Uc phi i c rho; chart_bump_smooth Uc phi psi Vc i c rho sB)
                : smooth_function psi Vc).
-    set (Y := chart_coord Uc phi psi Vc i c rho sB).
+    set (Y := chart_coord i c rho sB).
     set (G := fun j => (chart_extend Uc phi i c rho (g j);
                         chart_extend_smooth Uc phi psi Vc i c rho _ (isopenvec_open_ball c r) sV
                           (closed_ball_sub_open_ball c rho r hrho) (g j) (hg j))
@@ -182,7 +167,7 @@ Section TangentChart.
                : smooth_function psi Vc).
     assert (eLR : X.1 L = X.1 Rt).
     { apply (ap X.1). apply path_smooth_function. intro z.
-      refine (chart_expand_identity Uc phi psi Vc i p u r rho hrho sV f.1 g _ z).
+      refine (chart_expand_identity i p u r rho hrho sV f.1 g _ z).
       intros y hy. refine (hdec y hy @ _). apply (ap (fun v => v + _)).
       exact (ap f.1 lp). }
     (** Leibniz's rule on both sides. *)
@@ -201,7 +186,7 @@ Section TangentChart.
                                             vp j
                                          * X.1 (Y j)).
     { intro j. refine (snd X.2 (Y j) (G j) (YG j).2 @ _).
-      rewrite (chart_coord_center Uc phi psi Vc i p u rho sB j).
+      rewrite (chart_coord_center i p u rho sB j).
       change ((G j).1 p) with (chart_extend Uc phi i c rho (g j) p).
       rewrite (chart_extend_on Uc phi i c rho _ p u).
       rewrite (chart_partial_eq Uc phi psi Vc f i c _ j (g j c) (hc j)).

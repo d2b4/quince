@@ -63,17 +63,18 @@ Qed.
 
 Section BumpSum.
 
+  Context `{PropResizing} {M : Type} `{IsTopology M} {n : nat} {I : Type} (Uc : I -> M -> HProp)
+    (phi : I -> M -> fvec (R := R) n) (psi : I -> fvec (R := R) n -> M)
+    (Vc : I -> fvec (R := R) n -> HProp).
+
   (** * 2. Michor's [gₖ] *)
 
   Definition michor_g `{lem : ExcludedMiddle} `{ua : Univalence}
-      {M : Type} (f : nat -> M -> R) (k : nat) (z : M) : R
+      (f : nat -> M -> R) (k : nat) (z : M) : R
     := smooth_step (f k z) * prod_range (fun i => smooth_step (/ INR (S k) - f i z)) k.
 
   Lemma issmoothfunction_csub `{lem : ExcludedMiddle} `{ua : Univalence}
-      {M : Type} {H0 : Open M} {n : nat} {I : Type} (Uc : I -> M -> HProp)
-      (phi : I -> M -> fvec (R := R) n) (psi : I -> fvec (R := R) n -> M)
-      (Vc : I -> fvec (R := R) n -> HProp) `{A : !IsSmoothAtlas Uc phi psi Vc}
-      (c : R) (f : M -> R) (hf : IsSmoothFunction psi Vc f)
+      `{A : !IsSmoothAtlas Uc phi psi Vc} (c : R) (f : M -> R) (hf : IsSmoothFunction psi Vc f)
     : IsSmoothFunction psi Vc (fun z => c - f z).
   Proof.
     refine (transport (IsSmoothFunction psi Vc) (path_forall _ _ (fun z => _))
@@ -84,26 +85,24 @@ Section BumpSum.
   Qed.
 
   Lemma michor_g_smooth `{lem : ExcludedMiddle} `{ua : Univalence}
-      {M : Type} {H0 : Open M} {n : nat} {I : Type} (Uc : I -> M -> HProp)
-      (phi : I -> M -> fvec (R := R) n) (psi : I -> fvec (R := R) n -> M)
-      (Vc : I -> fvec (R := R) n -> HProp) `{A : !IsSmoothAtlas Uc phi psi Vc}
+      `{A : !IsSmoothAtlas Uc phi psi Vc}
       (f : nat -> M -> R) (hf : forall k, IsSmoothFunction psi Vc (f k))
     (k : nat) : IsSmoothFunction psi Vc (michor_g f k).
   Proof.
     exact (issmoothfunction_mult Uc phi psi Vc _ _ (issmoothfunction_step Uc phi psi Vc _ (hf k))
              (issmoothfunction_prod_range Uc phi psi Vc _
-                (fun i => issmoothfunction_step Uc phi psi Vc _ (issmoothfunction_csub Uc phi psi Vc _ _ (hf i))) k)).
+                (fun i => issmoothfunction_step Uc phi psi Vc _ (issmoothfunction_csub _ _ (hf i))) k)).
   Qed.
 
   Lemma michor_g_nonneg `{lem : ExcludedMiddle} `{ua : Univalence}
-      {M : Type} (f : nat -> M -> R) (k : nat) (z : M) : 0 ≤ michor_g f k z.
+      (f : nat -> M -> R) (k : nat) (z : M) : 0 ≤ michor_g f k z.
   Proof.
     exact (Rmult_le_pos _ _ (smooth_step_nonneg _)
              (prod_range_nonneg _ (fun i => smooth_step_nonneg _) k)).
   Qed.
 
   Lemma michor_g_pos `{lem : ExcludedMiddle} `{ua : Univalence}
-      {M : Type} (f : nat -> M -> R) (k : nat) (z : M) (hk : 0 < f k z)
+      (f : nat -> M -> R) (k : nat) (z : M) (hk : 0 < f k z)
     (h0 : forall i, (i < k)%nat -> f i z = 0) : 0 < michor_g f k z.
   Proof.
     refine (Rmult_lt_0_compat _ _ (smooth_step_pos _ hk) (prod_range_pos_lt _ k _)).
@@ -112,12 +111,12 @@ Section BumpSum.
   Qed.
 
   Lemma michor_g_off `{lem : ExcludedMiddle} `{ua : Univalence}
-      {M : Type} (f : nat -> M -> R) (k : nat) (z : M) (h : f k z ≤ 0)
+      (f : nat -> M -> R) (k : nat) (z : M) (h : f k z ≤ 0)
     : michor_g f k z = 0.
   Proof. unfold michor_g. rewrite (smooth_step_nonpos _ h). cring_paths. Qed.
 
   Lemma michor_g_late `{lem : ExcludedMiddle} `{ua : Univalence}
-      {M : Type} (f : nat -> M -> R) (k : nat) (z : M) (i : nat) (hi : (i < k)%nat)
+      (f : nat -> M -> R) (k : nat) (z : M) (i : nat) (hi : (i < k)%nat)
     (hle : / INR (S k) ≤ f i z) : michor_g f k z = 0.
   Proof.
     assert (hn : / INR (S k) - f i z ≤ 0) by linarith.
@@ -125,15 +124,13 @@ Section BumpSum.
   Qed.
 
   Example michor_g_zero `{lem : ExcludedMiddle} `{ua : Univalence}
-      {M : Type} (k : nat) (z : M) : michor_g (fun _ _ => 0) k z = 0.
+      (k : nat) (z : M) : michor_g (fun _ _ => 0) k z = 0.
   Proof. exact (michor_g_off _ k z (Rle_refl 0)). Qed.
 
   (** * 3. Local finiteness and a positive sum *)
 
   Theorem michor_g_locally_finite `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : !PropResizing} {M : Type} {H0 : Open M} `{H1 : !IsTopology M} {n : nat} {I : Type}
-      (Uc : I -> M -> HProp) (phi : I -> M -> fvec (R := R) n) (psi : I -> fvec (R := R) n -> M)
-      (Vc : I -> fvec (R := R) n -> HProp) `{A : !IsSmoothAtlas Uc phi psi Vc}
+      `{A : !IsSmoothAtlas Uc phi psi Vc}
       (f : nat -> M -> R) (hf : forall k, IsSmoothFunction psi Vc (f k))
     (cov : forall x, merely {k : nat & 0 < f k x})
     : IsLocallyFinite (michor_g f).
@@ -149,7 +146,7 @@ Section BumpSum.
   Qed.
 
   Theorem michor_sum_pos `{lem : ExcludedMiddle} `{ua : Univalence}
-      {M : Type} {H0 : Open M} (f : nat -> M -> R) (hf0 : forall k z, 0 ≤ f k z)
+      (f : nat -> M -> R) (hf0 : forall k z, 0 ≤ f k z)
     (cov : forall x, merely {k : nat & 0 < f k x}) (hlf : IsLocallyFinite (michor_g f)) (x : M)
     : 0 < lf_sum (michor_g f) hlf x.
   Proof.

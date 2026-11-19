@@ -45,11 +45,12 @@ Local Open Scope hierarchy_scope.
 
 Section SlutskyLaw.
 
+  Context {X : Type} `{IsSigmaAlgebra X} (P : (X -> HProp) -> R).
+
   (** * 1. The product at law level *)
 
   (** Multipliers tending to [1] in probability keep a limit law. *)
   Theorem weak_conv_mult_one `{lem : ExcludedMiddle} `{ua : Univalence}
-      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (P : (X -> HProp) -> R)
       `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
       (f g : nat -> X -> R) `{forall n, IsMeasurableMap (f n)}
     `{forall n, IsMeasurableMap (g n)} (Q0 : (R -> HProp) -> R) `{!IsProbabilityMeasure Q0}
@@ -80,7 +81,6 @@ Section SlutskyLaw.
 
   (** Convergence off a null event implies convergence in probability. *)
   Theorem converges_in_probability_of_as `{lem : ExcludedMiddle} `{ua : Univalence}
-      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (P : (X -> HProp) -> R)
       `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
       (f : nat -> X -> R) `{forall n, IsMeasurableMap (f n)}
     (f0 : X -> R) `{!IsMeasurableMap f0} (cv : ae (pmeasure P) (fun x => Un_cv (fun n => f n x) (f0 x)))

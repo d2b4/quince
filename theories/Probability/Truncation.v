@@ -163,8 +163,9 @@ Section Truncation.
 
   (** * 2. Truncating a random variable *)
 
+  Context {X : Type} `{IsSigmaAlgebra X} (P : (X -> HProp) -> R).
+
   Lemma tail_prob_sum `{lem : ExcludedMiddle} `{ua : Univalence}
-      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (P : (X -> HProp) -> R)
       `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
       (h : X -> R) `{!IsMeasurableMap h} `{!IsIntegrable (pmeasure P) h}
     (h0 : forall x, 0 ≤ h x) (N : nat)
@@ -183,7 +184,6 @@ Section Truncation.
   Qed.
 
   Lemma truncated_square_sum `{lem : ExcludedMiddle} `{ua : Univalence}
-      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (P : (X -> HProp) -> R)
       `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
       (h : X -> R) `{!IsMeasurableMap h} `{!IsIntegrable (pmeasure P) h}
     (h0 : forall x, 0 ≤ h x) (M : nat)
@@ -233,7 +233,6 @@ Section Truncation.
   Qed.
 
   Theorem truncated_mean_cv `{lem : ExcludedMiddle} `{ua : Univalence}
-      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (P : (X -> HProp) -> R)
       `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
       (h : X -> R) `{!IsMeasurableMap h} `{!IsIntegrable (pmeasure P) h}
     (h0 : forall x, 0 ≤ h x)

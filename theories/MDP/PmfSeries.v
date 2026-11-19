@@ -40,7 +40,9 @@ Local Open Scope list_scope.
 
 Section Sums.
 
-  Lemma pmf_expect_sum_range `{ua : Univalence} {A : Type} (p : Pmf A) (f : nat -> A -> R) (k : nat)
+  Context {A : Type} (p : Pmf A).
+
+  Lemma pmf_expect_sum_range `{ua : Univalence} (f : nat -> A -> R) (k : nat)
     : pmf_expect p (fun a => sum_range (fun n => f n a) k)
       = sum_range (fun n => pmf_expect p (f n)) k.
   Proof.
@@ -48,13 +50,12 @@ Section Sums.
     exact (pmf_expect_plus p _ _ @ ap (fun t => t + _) IH).
   Qed.
 
-  Theorem pmf_expect_sum `{ua : Univalence} {A : Type} (p : Pmf A) (f : nat -> A -> R) (N : nat)
+  Theorem pmf_expect_sum `{ua : Univalence} (f : nat -> A -> R) (N : nat)
     : pmf_expect p (fun a => sum_f_R0 (fun n => f n a) N)
       = sum_f_R0 (fun n => pmf_expect p (f n)) N.
-  Proof. exact (pmf_expect_sum_range p f (S N)). Qed.
+  Proof. exact (pmf_expect_sum_range f (S N)). Qed.
 
-  Theorem pmf_expect_list_sum `{ua : Univalence}
-      {A : Type} (p : Pmf A) {B : Type} (f : B -> A -> R) (l : list B)
+  Theorem pmf_expect_list_sum `{ua : Univalence} {B : Type} (f : B -> A -> R) (l : list B)
     : pmf_expect p (fun a => list_sum (list_map (fun b => f b a) l))
       = list_sum (list_map (fun b => pmf_expect p (f b)) l).
   Proof.
@@ -77,23 +78,25 @@ Qed.
 
 Section Limits.
 
+  Context {A : Type} (p : Pmf A).
+
   Theorem pmf_expect_limit `{lem : ExcludedMiddle} `{ua : Univalence}
-      {A : Type} (p : Pmf A) (g : nat -> A -> R) (L : A -> R)
+      (g : nat -> A -> R) (L : A -> R)
     (h : forall a, Un_cv (fun n => g n a) (L a))
     : Un_cv (fun n => pmf_expect p (g n)) (pmf_expect p L).
   Proof. exact (outcome_expect_limit g L h _). Qed.
 
   Theorem pmf_expect_series `{lem : ExcludedMiddle} `{ua : Univalence}
-      {A : Type} (p : Pmf A) (f : nat -> A -> R) (L : A -> R)
+      (f : nat -> A -> R) (L : A -> R)
     (h : forall a, infinite_sum (fun n => f n a) (L a))
     : infinite_sum (fun n => pmf_expect p (f n)) (pmf_expect p L).
   Proof.
     refine (Un_cv_ext _ _ _ (pmf_expect_sum p f) _).
-    exact (pmf_expect_limit p (fun N a => sum_f_R0 (fun n => f n a) N) L h).
+    exact (pmf_expect_limit (fun N a => sum_f_R0 (fun n => f n a) N) L h).
   Qed.
 
   Theorem pmf_expect_series_exists `{lem : ExcludedMiddle} `{ua : Univalence}
-      {A : Type} (p : Pmf A) (f : nat -> A -> R) (l : R)
+      (f : nat -> A -> R) (l : R)
     (h : infinite_sum (fun n => pmf_expect p (fun a => Rabs (f n a))) l)
     : {s : R & infinite_sum (fun n => pmf_expect p (f n)) s}.
   Proof. exact (sum_cv_compare _ _ (fun n => pmf_expect_abs p (f n)) l h). Qed.

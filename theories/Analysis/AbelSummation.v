@@ -76,12 +76,12 @@ Qed.
 (** * 3. Weighted Cauchy sums *)
 
 Section Weighted.
+  Context (d w : nat -> R) (hw0 : forall j, 0 ≤ w j) (hw : forall j, w (S j) ≤ w j)
+    (hw1 : forall j, w j ≤ 1).
 
   (** From an index [m] where the partial sums of [d] vary by at most [η],
       those of [d w] vary by at most [η]. *)
-  Lemma weighted_tail `{lem : ExcludedMiddle} `{ua : Univalence}
-      (d w : nat -> R) (hw0 : forall j, 0 ≤ w j) (hw : forall j, w (S j) ≤ w j)
-      (hw1 : forall j, w j ≤ 1) (eta : R) (m : nat)
+  Lemma weighted_tail `{lem : ExcludedMiddle} `{ua : Univalence} (eta : R) (m : nat)
     (h : forall i, Rabs (sum_range d (i + m) - sum_range d m) ≤ eta) (i : nat)
     : Rdist (sum_range (fun j => d j * w j) (i + m)) (sum_range (fun j => d j * w j) m) ≤ eta.
   Proof.
@@ -103,16 +103,14 @@ Section Weighted.
   Qed.
 
   Theorem weighted_cauchy `{lem : ExcludedMiddle} `{ua : Univalence}
-      (d w : nat -> R) (hw0 : forall j, 0 ≤ w j) (hw : forall j, w (S j) ≤ w j)
-      (hw1 : forall j, w j ≤ 1) (hd : Cauchy_crit (sum_range d))
-      : Cauchy_crit (sum_range (fun j => d j * w j)).
+      (hd : Cauchy_crit (sum_range d)) : Cauchy_crit (sum_range (fun j => d j * w j)).
   Proof.
     intros e he. pose proof (Rhalf_pos _ (Rhalf_pos e he)) as he4.
     refine (Trunc_functor (-1) _ (hd _ he4)). intros [N hN]. exists N. intros n m hn hm.
     assert (t : forall k, (N <= k)%nat
                 -> Rdist (sum_range (fun j => d j * w j) k) (sum_range (fun j => d j * w j) N) ≤ e / 2 / 2).
     { intros k hk. rewrite <- (nat_add_sub_l_cancel hk).
-      refine (weighted_tail d w hw0 hw hw1 _ N (fun i => Rlt_le_incl _ _ (hN (i + N)%nat N (leq_add_l N i) (leq_refl N))) _). }
+      refine (weighted_tail _ N (fun i => Rlt_le_incl _ _ (hN (i + N)%nat N (leq_add_l N i) (leq_refl N))) _). }
     refine (Rle_lt_trans _ _ _ (Rdist_tri _ _ (sum_range (fun j => d j * w j) N)) _).
     rewrite (Rdist_sym _ (sum_range (fun j => d j * w j) m)).
     pose proof (t n hn). pose proof (t m hm). pose proof (Rhalf_sum e). pose proof (Rhalf_sum (e / 2)).

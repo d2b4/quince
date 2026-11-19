@@ -136,14 +136,16 @@ Qed.
 
 Section ScoreTaylor.
 
+  Context {X : Type} (p p' : R -> X -> R) (th0 : R) (l2 l3 : R -> X -> R) (M : X -> R) (delta : R)
+    {Om : Type} (Y : nat -> Om -> X).
+
   (** Near [θ₀], the score sum is within [(θ - θ₀)² Σ M(Y k)] of its
       tangent line at [θ₀]. *)
   Lemma score_sum_taylor `{lem : ExcludedMiddle} `{ua : Univalence}
-      {X : Type} (p p' : R -> X -> R) (th0 : R) (l2 l3 : R -> X -> R) (M : X -> R) (delta : R)
       (hd1 : forall th x, Rabs (th - th0) < delta -> derivable_pt_lim (fun s => score p p' s x) th (l2 th x))
       (hd2 : forall th x, Rabs (th - th0) < delta -> derivable_pt_lim (fun s => l2 s x) th (l3 th x))
-      (hM : forall th x, Rabs (th - th0) < delta -> Rabs (l3 th x) ≤ M x) {Om : Type}
-      (Y : nat -> Om -> X) (n : nat) (th : R) (ht : Rabs (th - th0) < delta) (w : Om)
+      (hM : forall th x, Rabs (th - th0) < delta -> Rabs (l3 th x) ≤ M x)
+      (n : nat) (th : R) (ht : Rabs (th - th0) < delta) (w : Om)
     : Rabs (sum_range (fun k => score p p' th (Y k w)) (S n)
             - sum_range (fun k => score p p' th0 (Y k w)) (S n)
             - (th - th0) * sum_range (fun k => l2 th0 (Y k w)) (S n))

@@ -61,9 +61,9 @@ Lemma clip_factor_pos `{lem : ExcludedMiddle} `{ua : Univalence}
 Proof. exact (Rinv_pos _ (Rlt_le_trans _ _ _ Rlt_0_1 (Rmax_r _ _))). Qed.
 
 Section Clip.
+  Context (n : nat) (C : R) (hC : 0 < C).
 
   Lemma clip_factor_of_le `{lem : ExcludedMiddle} `{ua : Univalence}
-      (n : nat) (C : R) (hC : 0 < C)
       (v : Fin n -> R) (h : vmax_abs n v ≤ C) : clip_factor n C v = 1.
   Proof.
     unfold clip_factor. refine (ap (fun t => / t) (Rmax_right _ _ _) @ decfield_inv_one).
@@ -72,7 +72,6 @@ Section Clip.
   Qed.
 
   Lemma clip_factor_of_gt `{lem : ExcludedMiddle} `{ua : Univalence}
-      (n : nat) (C : R) (hC : 0 < C)
       (v : Fin n -> R) (h : C < vmax_abs n v) : clip_factor n C v = C / vmax_abs n v.
   Proof.
     pose proof (Rlt_trans _ _ _ hC h) as hv.
@@ -84,7 +83,6 @@ Section Clip.
   Qed.
 
   Lemma vmax_abs_clip `{lem : ExcludedMiddle} `{ua : Univalence}
-      (n : nat) (C : R)
       (v : Fin n -> R) : vmax_abs n (clip n C v) = clip_factor n C v * vmax_abs n v.
   Proof.
     unfold clip. rewrite vmax_abs_scale.
@@ -92,31 +90,29 @@ Section Clip.
   Qed.
 
   Lemma clip_le `{lem : ExcludedMiddle} `{ua : Univalence}
-      (n : nat) (C : R) (hC : 0 < C) (v : Fin n -> R) : vmax_abs n (clip n C v) ≤ C.
+      (v : Fin n -> R) : vmax_abs n (clip n C v) ≤ C.
   Proof.
-    rewrite (vmax_abs_clip n C). destruct (Rle_lt_dec (vmax_abs n v) C) as [h | h].
-    - rewrite (clip_factor_of_le n C hC v h). rewrite Rmult_1_l. exact h.
-    - rewrite (clip_factor_of_gt n C hC v h).
+    rewrite vmax_abs_clip. destruct (Rle_lt_dec (vmax_abs n v) C) as [h | h].
+    - rewrite (clip_factor_of_le v h). rewrite Rmult_1_l. exact h.
+    - rewrite (clip_factor_of_gt v h).
       assert (e : C / vmax_abs n v * vmax_abs n v = C).
       { cfield_paths. repeat split; first [positivity | apply Rlt_neq; assumption | apply Rlt_neq; linarith]. }
       rewrite e. exact (Rle_refl C).
   Qed.
 
   Lemma clip_of_le `{lem : ExcludedMiddle} `{ua : Univalence}
-      (n : nat) (C : R) (hC : 0 < C)
       (v : Fin n -> R) (h : vmax_abs n v ≤ C) (i : Fin n) : clip n C v i = v i.
-  Proof. unfold clip. rewrite (clip_factor_of_le n C hC v h). exact (Rmult_1_l _). Qed.
+  Proof. unfold clip. rewrite (clip_factor_of_le v h). exact (Rmult_1_l _). Qed.
 
   Lemma clip_of_gt `{lem : ExcludedMiddle} `{ua : Univalence}
-      (n : nat) (C : R) (hC : 0 < C) (v : Fin n -> R) (h : C < vmax_abs n v) (i : Fin n)
+      (v : Fin n -> R) (h : C < vmax_abs n v) (i : Fin n)
     : clip n C v i = C / vmax_abs n v * v i.
-  Proof. unfold clip. rewrite (clip_factor_of_gt n C hC v h). reflexivity. Qed.
+  Proof. unfold clip. rewrite (clip_factor_of_gt v h). reflexivity. Qed.
 
   Lemma vmax_abs_clip_of_gt `{lem : ExcludedMiddle} `{ua : Univalence}
-      (n : nat) (C : R) (hC : 0 < C)
       (v : Fin n -> R) (h : C < vmax_abs n v) : vmax_abs n (clip n C v) = C.
   Proof.
-    rewrite (vmax_abs_clip n C), (clip_factor_of_gt n C hC v h).
+    rewrite vmax_abs_clip, (clip_factor_of_gt v h).
     cfield_paths. repeat split; first [positivity | apply Rlt_neq; assumption | apply Rlt_neq; linarith].
   Qed.
 End Clip.

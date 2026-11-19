@@ -161,17 +161,18 @@ Proof. exact (tr (0; tt), interval_preconnected ⊤ (fun _ _ _ _ _ _ _ => tt)). 
 
 Section PathConnected.
 
+  Context {X : Type} `{Open X}.
+
   Definition is_path `{lem : ExcludedMiddle} `{ua : Univalence}
-      {X : Type} `{H : Open X} (S : X -> HProp) (x y : X) (g : R -> X) : Type
+      (S : X -> HProp) (x y : X) (g : R -> X) : Type
     := IsContinuous g * (g 0 = x) * (g 1 = y) * (forall t, 0 ≤ t -> t ≤ 1 -> S (g t)).
 
-  Definition IsPathConnected `{lem : ExcludedMiddle} `{ua : Univalence}
-      {X : Type} `{H : Open X} (S : X -> HProp) : Type
+  Definition IsPathConnected `{lem : ExcludedMiddle} `{ua : Univalence} (S : X -> HProp) : Type
     := merely {x : X & S x}
        * (forall x y, S x -> S y -> merely {g : R -> X & is_path S x y g}).
 
   Theorem path_connected_connected `{lem : ExcludedMiddle} `{ua : Univalence}
-      {X : Type} `{H : Open X} (S : X -> HProp) (p : IsPathConnected S) : IsConnectedSubset S.
+      (S : X -> HProp) (p : IsPathConnected S) : IsConnectedSubset S.
   Proof.
     refine (fst p, _). intros U V oU oV cov disj x y sx sy u v.
     pose proof (snd p x y sx sy) as g. strip_truncations.

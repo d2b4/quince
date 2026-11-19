@@ -54,17 +54,17 @@ Local Open Scope hierarchy_scope.
 
 Section Slutsky.
 
+  Context {X : Type} `{IsSigmaAlgebra X} (P : (X -> HProp) -> R).
+
   (** * 1. Tightness *)
 
   Lemma measurable_abs_gt `{lem : ExcludedMiddle} `{ua : Univalence}
-      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X}
       (a : X -> R) (ma : IsMeasurableMap a) (M : R)
     : is_measurable (level_gt (fun x => Rabs (a x)) M).
   Proof. exact (measurable_real_gt _ (IsMeasurableMap0 := measurable_real_abs a) M). Qed.
 
   (** [|a| > M] puts [a] below [u1] or above [u2] when [- M ≤ u1] and [u2 ≤ M]. *)
   Lemma prob_abs_gt_le `{lem : ExcludedMiddle} `{ua : Univalence}
-      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (P : (X -> HProp) -> R)
       `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
       (a : X -> R) (ma : IsMeasurableMap a) (M u1 u2 : R)
     (h1 : - M ≤ u1) (h2 : u2 ≤ M)
@@ -86,7 +86,6 @@ Section Slutsky.
 
   (** Tightness needs the limit only as a law [Q0] on the reals. *)
   Theorem tight_of_weak_conv `{lem : ExcludedMiddle} `{ua : Univalence}
-      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (P : (X -> HProp) -> R)
       `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
       (f : nat -> X -> R) `{forall n, IsMeasurableMap (f n)}
     (Q0 : (R -> HProp) -> R) `{!IsProbabilityMeasure Q0}
@@ -116,23 +115,21 @@ Section Slutsky.
     change (distribution_function (law P (f n)) u2)
       with (P (fun x => Build_HProp (f n x ≤ u2))) in e2.
     assert (q : - Rmax (- u1) u2 ≤ u1) by linarith.
-    pose proof (prob_abs_gt_le P (f n) _ (Rmax (- u1) u2) u1 u2 q m2).
+    pose proof (prob_abs_gt_le (f n) _ (Rmax (- u1) u2) u1 u2 q m2).
     linarith.
   Qed.
 
   Corollary tight_of_converges_in_distribution `{lem : ExcludedMiddle} `{ua : Univalence}
-      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (P : (X -> HProp) -> R)
       `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} (f : nat -> X -> R)
     `{forall n, IsMeasurableMap (f n)} (f0 : X -> R) `{!IsMeasurableMap f0}
     (w : converges_in_distribution P f f0) (eps : R) (he : 0 < eps)
     : merely {M : R & prod (0 < M)
         {N : nat & forall n, (N <= n)%nat -> P (level_gt (fun x => Rabs (f n x)) M) < eps}}.
-  Proof. exact (tight_of_weak_conv P f (law P f0) w eps he). Qed.
+  Proof. exact (tight_of_weak_conv f (law P f0) w eps he). Qed.
 
   (** * 2. The sum *)
 
   Theorem slutsky_plus `{lem : ExcludedMiddle} `{ua : Univalence}
-      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (P : (X -> HProp) -> R)
       `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
       (f g : nat -> X -> R) `{forall n, IsMeasurableMap (f n)}
     `{forall n, IsMeasurableMap (g n)} (f0 : X -> R) `{!IsMeasurableMap f0} (c : R)
@@ -157,7 +154,6 @@ Section Slutsky.
 
   (** [|a c - a b| > eta] needs [|a| > M] or [|b - c| > eta / M]. *)
   Lemma prob_mult_far `{lem : ExcludedMiddle} `{ua : Univalence}
-      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (P : (X -> HProp) -> R)
       `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
       (a b : X -> R) (ma : IsMeasurableMap a) (mb : IsMeasurableMap b)
     (c M eta : R) (pM : 0 < M)
@@ -185,7 +181,6 @@ Section Slutsky.
   Qed.
 
   Theorem slutsky_mult `{lem : ExcludedMiddle} `{ua : Univalence}
-      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (P : (X -> HProp) -> R)
       `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
       (f g : nat -> X -> R) `{forall n, IsMeasurableMap (f n)}
     `{forall n, IsMeasurableMap (g n)} (f0 : X -> R) `{!IsMeasurableMap f0} (c : R)
@@ -202,13 +197,13 @@ Section Slutsky.
     refine (converges_in_distribution_of_close P (fun n x => f n x * c) _ _ w' _).
     intros eta he eps pe.
     assert (pe2 : 0 < eps / 2) by linarith.
-    refine (Trunc_rec _ (tight_of_converges_in_distribution P f f0 w _ pe2)).
+    refine (Trunc_rec _ (tight_of_converges_in_distribution f f0 w _ pe2)).
     intros [M [pM [N0 k0]]].
     refine (Trunc_rec _ (pg (eta / M) (Rdiv_pos _ _ he pM) _ pe2)). intros [N1 k1].
     refine (tr (nat_max N0 N1; fun n hn => _)).
     pose proof (k0 n (leq_trans (leq_nat_max_l N0 N1) hn)).
     destruct (Rdist_lt_bounds _ _ _ (k1 n (leq_trans (leq_nat_max_r N0 N1) hn))) as [_ e1].
-    pose proof (prob_mult_far P (f n) (g n) _ _ c M eta pM).
+    pose proof (prob_mult_far (f n) (g n) _ _ c M eta pM).
     pose proof (measure_nonneg (mu := P) _ (measurable_far _ _ (measurable_real_mult (f n) (fun _ => c)
                   (IsMeasurableMap1 := measurable_real_const c)) (measurable_real_mult (f n) (g n)) eta)).
     apply Rdist_lt_of_bounds; linarith.

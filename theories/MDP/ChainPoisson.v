@@ -94,7 +94,7 @@ Section Solution.
                    (poisson_sol s - g s)).
     { refine (Un_cv_ext (fun N => poisson_partial t g (S N) s - g s) _ _ (fun N => _)
                 (CV_minus _ _ _ _ (Un_cv_shift_S _ _ (poisson_cv s)) (Un_cv_const _))).
-      unfold poisson_partial. rewrite pmf_expect_sum_range.
+      unfold poisson_partial. rewrite (pmf_expect_sum_range _).
       rewrite <- (nat_add_1 N), sum_range_add_tail.
       change (sum_range (fun n => chain_iter t n g s) 1) with (0 + g s).
       transitivity (sum_range (fun i => chain_iter t (i + 1) g s) N); [cring_paths |].
@@ -110,7 +110,7 @@ Section Solution.
     pose proof (pmf_expect_limit d (fun N x => poisson_partial t g N x) poisson_sol
                   poisson_cv) as h.
     refine (UL_sequence _ _ _ h (Un_cv_ext (fun _ => 0) _ _ (fun N => _) (Un_cv_const 0))).
-    unfold poisson_partial. rewrite pmf_expect_sum_range.
+    unfold poisson_partial. rewrite (pmf_expect_sum_range _).
     transitivity (sum_range (fun _ : nat => (0 : R)) N).
     - rewrite sum_range_const. cring_paths.
     - apply fold_range_ext. intros n _. exact (stationary_iter t d hst n g @ hg0)^.
@@ -158,7 +158,7 @@ Section Uniqueness.
   Proof.
     set (w := fun x => h1 x - h2 x).
     assert (hw : forall x, chain_expect t w x = w x).
-    { intro x. unfold w. rewrite chain_expect_minus.
+    { intro x. unfold w. rewrite (chain_expect_minus _).
       assert (c1 : chain_expect t h1 x = h1 x - g x) by (rewrite <- (he1 x); cring_paths).
       assert (c2 : chain_expect t h2 x = h2 x - g x) by (rewrite <- (he2 x); cring_paths).
       rewrite c1, c2. cring_paths. }

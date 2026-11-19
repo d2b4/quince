@@ -57,28 +57,23 @@ Proof. unfold ind. destruct (dec A) as [a | _]; [elim (n a) | reflexivity]. Qed.
 
 Section Policy.
 
+  Context {X : Type} (k : nat) (arm : nat -> Fin (S k)) (f : nat -> X -> R) (m : nat).
+
   (** [μ̂_i]: arm [i]'s mean reward in the first [m (k + 1)] rounds. *)
-  Definition explore_mean `{lem : ExcludedMiddle} `{ua : Univalence}
-      {X : Type} (k : nat) (arm : nat -> Fin (S k)) (f : nat -> X -> R) (m : nat)
-      (i : Fin (S k)) (x : X) : R
+  Definition explore_mean `{lem : ExcludedMiddle} `{ua : Univalence} (i : Fin (S k)) (x : X) : R
     := sum_range (fun t => ind (arm t = i) * f t x) (m * S k)%nat / INR m.
 
   (** The commit rule [fin_argmax]: ties go to the arm it lists last. *)
   Definition commit `{lem : ExcludedMiddle} `{ua : Univalence}
-      {X : Type} (k : nat) (arm : nat -> Fin (S k)) (f : nat -> X -> R) (m : nat)
-      (x : X) : Fin (S k) := (fin_argmax k (fun i => (explore_mean k arm f m) i x)).1.
+      (x : X) : Fin (S k) := (fin_argmax k (fun i => explore_mean i x)).1.
 
   (** ETC with commit rule [c]: the schedule, then [c]. *)
-  Definition etc_action
-      {X : Type} (k : nat) (arm : nat -> Fin (S k)) (m : nat)
-      (c : X -> Fin (S k)) (t : nat) (x : X) : Fin (S k)
+  Definition etc_action (c : X -> Fin (S k)) (t : nat) (x : X) : Fin (S k)
     := if dec (t < m * S k)%nat then arm t else c x.
 
   (** [T_i(n)], the number of the first [n] rounds that play arm [i]. *)
-  Definition etc_count
-      {X : Type} (k : nat) (arm : nat -> Fin (S k)) (m : nat)
-      (c : X -> Fin (S k)) (n : nat) (i : Fin (S k)) (x : X) : R
-    := sum_range (fun t => ind (etc_action k arm m c t x = i)) n.
+  Definition etc_count (c : X -> Fin (S k)) (n : nat) (i : Fin (S k)) (x : X) : R
+    := sum_range (fun t => ind (etc_action c t x = i)) n.
 
 End Policy.
 

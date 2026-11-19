@@ -47,8 +47,10 @@ Local Open Scope hierarchy_scope.
 
 Section Residual.
 
+  Context `{Funext} {d : nat}.
+
   (** [‖b‖² = ‖b - a‖² + 2 ⟨b - a, a⟩ + ‖a‖²]: eq. 30. *)
-  Lemma dot_sq_step `{ua : Univalence} `{H : Funext} {d : nat} (a b : fvec (R := R) d)
+  Lemma dot_sq_step `{ua : Univalence} (a b : fvec (R := R) d)
     : dot b b = dot (b - a) (b - a) + 2 * dot (b - a) a + dot a a.
   Proof.
     assert (k : forall u, dot (u + a) (u + a) = dot u u + 2 * dot u a + dot a a)
@@ -59,8 +61,7 @@ Section Residual.
   Qed.
 
   (** Eq. 30 summed over [t < T]. *)
-  Lemma residual_sq_sum `{ua : Univalence}
-      `{H : Funext} {d : nat} (r : nat -> fvec (R := R) d) (T : nat)
+  Lemma residual_sq_sum `{ua : Univalence} (r : nat -> fvec (R := R) d) (T : nat)
     : dot (r T) (r T)
       = dot (r 0%nat) (r 0%nat) + sum_range (fun t => dot (r (S t) - r t) (r (S t) - r t)) T
         + 2 * sum_range (fun t => dot (r (S t) - r t) (r t)) T.
@@ -75,7 +76,7 @@ Section Residual.
       [⟨r(t+1) - r(t), r(t)⟩ ≤ f(t)] with [Σ_{t<T} f(t) ≤ F], then
       [‖r(T)‖² ≤ ‖r(0)‖² + C₀ + 2F]. *)
   Lemma residual_sq_le `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {d : nat} (r : nat -> fvec (R := R) d) (C0 F : R) (f : nat -> R)
+      (r : nat -> fvec (R := R) d) (C0 F : R) (f : nat -> R)
     (hinc : forall T, sum_range (fun t => dot (r (S t) - r t) (r (S t) - r t)) T ≤ C0)
     (hin : forall t, dot (r (S t) - r t) (r t) ≤ f t)
     (hf : forall T, sum_range f T ≤ F) (T : nat)
@@ -88,7 +89,7 @@ Section Residual.
 
   (** [‖v‖ ≤ 1 + C] when [‖v‖² ≤ C], as [x ≤ 1 + x²]. *)
   Lemma norm_le_of_sq_le `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {d : nat} (v : fvec (R := R) d) (C : R) (h : dot v v ≤ C)
+      (v : fvec (R := R) d) (C : R) (h : dot v v ≤ C)
     : norm sqrt v ≤ 1 + C.
   Proof.
     change (inner_norm dot v ≤ 1 + C).
@@ -108,7 +109,7 @@ Section Residual.
       Lemma 15 ([discrete_gronwall]) with [φ = ‖r‖], [h = 2κ₁] and
       [z = ‖r(t+1) - r(t)‖² + 2κ₂]. *)
   Lemma residual_sq_le_kappa `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {d : nat} (r : nat -> fvec (R := R) d) (k1 k2 : nat -> R) (C0 C1 C2 : R)
+      (r : nat -> fvec (R := R) d) (k1 k2 : nat -> R) (C0 C1 C2 : R)
     (hk1 : forall t, 0 ≤ k1 t) (hk2 : forall t, 0 ≤ k2 t)
     (hinc : forall T, sum_range (fun t => dot (r (S t) - r t) (r (S t) - r t)) T ≤ C0)
     (hs1 : forall T, sum_range k1 T ≤ C1) (hs2 : forall T, sum_range k2 T ≤ C2)
@@ -148,7 +149,7 @@ Section Residual.
   (** The same hypotheses bound [‖r(t)‖]: Theorem 13's bounded
       residual from Lemma 14's form. *)
   Lemma residual_bounded_kappa `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {d : nat} (r : nat -> fvec (R := R) d) (k1 k2 : nat -> R) (C0 C1 C2 : R)
+      (r : nat -> fvec (R := R) d) (k1 k2 : nat -> R) (C0 C1 C2 : R)
     (hk1 : forall t, 0 ≤ k1 t) (hk2 : forall t, 0 ≤ k2 t)
     (hinc : forall T, sum_range (fun t => dot (r (S t) - r t) (r (S t) - r t)) T ≤ C0)
     (hs1 : forall T, sum_range k1 T ≤ C1) (hs2 : forall T, sum_range k2 T ≤ C2)
@@ -164,7 +165,7 @@ Section Residual.
       [f ≥ 0]: then [‖r(T)‖²] is at most the squares up to [t₁] plus
       the bound from [t₁]. *)
   Lemma residual_sq_le_from `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {d : nat} (r : nat -> fvec (R := R) d) (t1 : nat) (C0 F : R)
+      (r : nat -> fvec (R := R) d) (t1 : nat) (C0 F : R)
     (f : nat -> R) (f0 : forall t, 0 ≤ f t)
     (hinc : forall T, sum_range (fun t => dot (r (S t) - r t) (r (S t) - r t)) T ≤ C0)
     (hin : forall t, (t1 <= t)%nat -> dot (r (S t) - r t) (r t) ≤ f t)

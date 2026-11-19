@@ -60,15 +60,15 @@ Local Open Scope hierarchy_scope.
 (** * 1. [T] bounded on a compact *)
 
 Section Bounded.
+  Context (k : nat) (a : nat -> R) (y : nat -> R -> R) (g T : R -> R) (x0 m0 M0 Mg Y : R)
+    (ha : forall i, (i < k)%nat -> 0 < a i) (hA : 0 < sum_range a k)
+    (hg0 : forall x, 1 ≤ x -> 0 ≤ g x) (hgY : forall x, 1 ≤ x -> x ≤ Y -> g x ≤ Mg)
+    (hm0 : 0 < m0) (hbase : forall x, 1 ≤ x -> x ≤ x0 -> prod (m0 ≤ T x) (T x ≤ M0))
+    (hy : forall x i, x0 < x -> (i < k)%nat -> prod (1 ≤ y i x) (y i x ≤ x - 1))
+    (hrec : forall x, x0 < x -> T x = sum_range (fun i => a i * T (y i x)) k + g x).
 
   (** On [[1, x₀ + n] ∩ (-∞, Y]], [T] lies between positive constants. *)
-  Lemma recurrence_bounded `{lem : ExcludedMiddle} `{ua : Univalence}
-      (k : nat) (a : nat -> R) (y : nat -> R -> R) (g T : R -> R) (x0 m0 M0 Mg Y : R)
-      (ha : forall i, (i < k)%nat -> 0 < a i) (hA : 0 < sum_range a k)
-      (hg0 : forall x, 1 ≤ x -> 0 ≤ g x) (hgY : forall x, 1 ≤ x -> x ≤ Y -> g x ≤ Mg) (hm0 : 0 < m0)
-      (hbase : forall x, 1 ≤ x -> x ≤ x0 -> prod (m0 ≤ T x) (T x ≤ M0))
-      (hy : forall x i, x0 < x -> (i < k)%nat -> prod (1 ≤ y i x) (y i x ≤ x - 1))
-      (hrec : forall x, x0 < x -> T x = sum_range (fun i => a i * T (y i x)) k + g x) (n : nat)
+  Lemma recurrence_bounded `{lem : ExcludedMiddle} `{ua : Univalence} (n : nat)
     : {m : R & {M : R & prod (0 < m) (forall x, 1 ≤ x -> x ≤ x0 + INR n -> x ≤ Y
         -> prod (m ≤ T x) (T x ≤ M))}}.
   Proof.

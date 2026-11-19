@@ -307,7 +307,7 @@ Section Points.
     set (u := fun i => dot (X i) (gd_iter L (loss_grad X dl) w0 t)).
     set (g := fun i => - dl (u i) * dot (X i) r).
     unfold grad_part. fold r.
-    rewrite dot_plus_l, dot_neg_l, dot_scalar_l, dot_comm, dot_loss_grad,
+    rewrite dot_plus_l, dot_neg_l, dot_scalar_l, dot_comm, (dot_loss_grad _),
       (q_lin_points (INR t) ht r), hL.
     transitivity (eta * sum_fin N g
                   - eta * sum_range (fun m => sum_fin N (fun i =>

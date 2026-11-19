@@ -132,62 +132,48 @@ Qed.
 
 Section ChartExtDeriv.
 
+  Context {M : Type} `{Open M} {n : nat} {I : Type} (Uc : I -> M -> HProp)
+    (phi : I -> M -> fvec (R := R) n) (psi : I -> fvec (R := R) n -> M)
+    (Vc : I -> fvec (R := R) n -> HProp).
+
   (** The partials of the reading of a smooth form. *)
   Definition chart_partials `{lem : ExcludedMiddle} `{ua : Univalence}
-      {M : Type} `{H : Open M} {n : nat} {I : Type} (Uc : I -> M -> HProp)
-      (phi : I -> M -> fvec (R := R) n) (psi : I -> fvec (R := R) n -> M)
-      (Vc : I -> fvec (R := R) n -> HProp) `{A : !IsSmoothAtlas Uc phi psi Vc}
-      {k : nat} (w : manifold_form psi Vc k)
+      `{A : !IsSmoothAtlas Uc phi psi Vc} {k : nat} (w : manifold_form psi Vc k)
     (hs : IsSmoothForm Uc phi psi Vc w) (i : I) : list (Fin n) -> form n k
     := form_family (Vc i) (atlas_open_cod Uc phi psi Vc i) (chart_form Uc phi psi Vc w i) (hs i).
 
   Lemma isformpartialson_chart_partials `{lem : ExcludedMiddle} `{ua : Univalence}
-      {M : Type} `{H : Open M} {n : nat} {I : Type} (Uc : I -> M -> HProp)
-      (phi : I -> M -> fvec (R := R) n) (psi : I -> fvec (R := R) n -> M)
-      (Vc : I -> fvec (R := R) n -> HProp) `{A : !IsSmoothAtlas Uc phi psi Vc}
-      {k : nat} (w : manifold_form psi Vc k)
+      `{A : !IsSmoothAtlas Uc phi psi Vc} {k : nat} (w : manifold_form psi Vc k)
     (hs : IsSmoothForm Uc phi psi Vc w) (i : I) (K : nat)
-    : IsFormPartialsOn (Vc i) K (chart_form Uc phi psi Vc w i) (chart_partials Uc phi psi Vc w hs i).
+    : IsFormPartialsOn (Vc i) K (chart_form Uc phi psi Vc w i) (chart_partials w hs i).
   Proof. exact (isformpartialson_form_family _ _ _ _ K). Qed.
 
   (** Sjamaar's [(dα)ᵢ = dαᵢ]. *)
   Definition chart_ext_deriv `{lem : ExcludedMiddle} `{ua : Univalence}
-      {M : Type} `{H : Open M} {n : nat} {I : Type} (Uc : I -> M -> HProp)
-      (phi : I -> M -> fvec (R := R) n) (psi : I -> fvec (R := R) n -> M)
-      (Vc : I -> fvec (R := R) n -> HProp) `{A : !IsSmoothAtlas Uc phi psi Vc}
-      {k : nat} (w : manifold_form psi Vc k)
+      `{A : !IsSmoothAtlas Uc phi psi Vc} {k : nat} (w : manifold_form psi Vc k)
     (hs : IsSmoothForm Uc phi psi Vc w) (i : I) : form n k.+1
-    := ext_deriv (fun j => (chart_partials Uc phi psi Vc) w hs i [j]).
+    := ext_deriv (fun j => chart_partials w hs i [j]).
 
   Example chart_ext_deriv_at `{lem : ExcludedMiddle} `{ua : Univalence}
-      {M : Type} `{H : Open M} {n : nat} {I : Type} (Uc : I -> M -> HProp)
-      (phi : I -> M -> fvec (R := R) n) (psi : I -> fvec (R := R) n -> M)
-      (Vc : I -> fvec (R := R) n -> HProp) `{A : !IsSmoothAtlas Uc phi psi Vc}
-      {k : nat} (w : manifold_form psi Vc k)
+      `{A : !IsSmoothAtlas Uc phi psi Vc} {k : nat} (w : manifold_form psi Vc k)
     (hs : IsSmoothForm Uc phi psi Vc w) (i : I) (y : fvec (R := R) n)
-    : chart_ext_deriv Uc phi psi Vc w hs i y = ext_deriv (fun j => (chart_partials Uc phi psi Vc) w hs i [j]) y
+    : chart_ext_deriv w hs i y = ext_deriv (fun j => chart_partials w hs i [j]) y
     := idpath.
 
   Theorem isformon_chart_ext_deriv `{lem : ExcludedMiddle} `{ua : Univalence}
-      {M : Type} `{H : Open M} {n : nat} {I : Type} (Uc : I -> M -> HProp)
-      (phi : I -> M -> fvec (R := R) n) (psi : I -> fvec (R := R) n -> M)
-      (Vc : I -> fvec (R := R) n -> HProp) `{A : !IsSmoothAtlas Uc phi psi Vc}
-      {k : nat} (w : manifold_form psi Vc k)
+      `{A : !IsSmoothAtlas Uc phi psi Vc} {k : nat} (w : manifold_form psi Vc k)
     (hw : IsManifoldForm psi Vc w) (hs : IsSmoothForm Uc phi psi Vc w) (i : I)
-    : IsFormOn (Vc i) (chart_ext_deriv Uc phi psi Vc w hs i).
+    : IsFormOn (Vc i) (chart_ext_deriv w hs i).
   Proof.
     exact (isformon_ext_deriv_partials (Vc i) (atlas_open_cod Uc phi psi Vc i) _ _
              (isformon_chart_form Uc phi psi Vc w hw i)
-             (isformpartialson_chart_partials Uc phi psi Vc w hs i 1)).
+             (isformpartialson_chart_partials w hs i 1)).
   Qed.
 
   Theorem issmoothon_chart_ext_deriv `{lem : ExcludedMiddle} `{ua : Univalence}
-      {M : Type} `{H : Open M} {n : nat} {I : Type} (Uc : I -> M -> HProp)
-      (phi : I -> M -> fvec (R := R) n) (psi : I -> fvec (R := R) n -> M)
-      (Vc : I -> fvec (R := R) n -> HProp) `{A : !IsSmoothAtlas Uc phi psi Vc}
-      {k : nat} (w : manifold_form psi Vc k)
+      `{A : !IsSmoothAtlas Uc phi psi Vc} {k : nat} (w : manifold_form psi Vc k)
     (hs : IsSmoothForm Uc phi psi Vc w) (i : I) (v : Fin k.+1 -> fvec (R := R) n)
-    : IsSmoothOn (Vc i) (fun y => (chart_ext_deriv Uc phi psi Vc) w hs i y v).
+    : IsSmoothOn (Vc i) (fun y => chart_ext_deriv w hs i y v).
   Proof.
     refine (issmoothon_ext_deriv (Vc i) (atlas_open_cod Uc phi psi Vc i) _ _ v).
     intros j u. exact (issmoothon_form_family_partial _ _ _ _ j u).
@@ -195,15 +181,12 @@ Section ChartExtDeriv.
 
   (** The partial of the reading along [j] at a point of the image. *)
   Lemma rpartial_chart_partials `{lem : ExcludedMiddle} `{ua : Univalence}
-      {M : Type} `{H : Open M} {n : nat} {I : Type} (Uc : I -> M -> HProp)
-      (phi : I -> M -> fvec (R := R) n) (psi : I -> fvec (R := R) n -> M)
-      (Vc : I -> fvec (R := R) n -> HProp) `{A : !IsSmoothAtlas Uc phi psi Vc}
-      {k : nat} (w : manifold_form psi Vc k)
+      `{A : !IsSmoothAtlas Uc phi psi Vc} {k : nat} (w : manifold_form psi Vc k)
     (hs : IsSmoothForm Uc phi psi Vc w) (i : I) (y : fvec (R := R) n) (hy : Vc i y)
     (v : Fin k -> fvec (R := R) n) (j : Fin n)
-    : rpartial (fun z => chart_form Uc phi psi Vc w i z v) y j (chart_partials Uc phi psi Vc w hs i [j] y v).
+    : rpartial (fun z => chart_form Uc phi psi Vc w i z v) y j (chart_partials w hs i [j] y v).
   Proof.
-    destruct (isformpartialson_chart_partials Uc phi psi Vc w hs i 1 v) as [[h0 hp] _].
+    destruct (isformpartialson_chart_partials w hs i 1 v) as [[h0 hp] _].
     exact (rpartial_eq_on (Vc i) (atlas_open_cod Uc phi psi Vc i) _ _ y hy j _ h0
              (hp nil (leq_refl _) y hy j)).
   Qed.
@@ -214,14 +197,15 @@ End ChartExtDeriv.
 
 Section Pullback.
 
+  Context {M N : Type} `{Open M} `{Open N} {n m : nat} {I J : Type} (Uc : I -> M -> HProp)
+    (phi : I -> M -> fvec (R := R) n) (psi : I -> fvec (R := R) n -> M)
+    (Vc : I -> fvec (R := R) n -> HProp) (Uc' : J -> N -> HProp) (phi' : J -> N -> fvec (R := R) m)
+    (psi' : J -> fvec (R := R) m -> N) (Vc' : J -> fvec (R := R) m -> HProp) (F : M -> N).
+
   (** A form that reads as the pullback of [w] along [F] on the domain of the
       reading has [d] the pullback of [d w]. *)
   Theorem chart_ext_deriv_read `{lem : ExcludedMiddle} `{ua : Univalence}
-      {M N : Type} `{H : Open M} `{H0 : Open N} {n m : nat} {I J : Type} (Uc : I -> M -> HProp)
-      (phi : I -> M -> fvec (R := R) n) (psi : I -> fvec (R := R) n -> M)
-      (Vc : I -> fvec (R := R) n -> HProp) `{AM : !IsSmoothAtlas Uc phi psi Vc}
-      (Uc' : J -> N -> HProp) (phi' : J -> N -> fvec (R := R) m) (psi' : J -> fvec (R := R) m -> N)
-      (Vc' : J -> fvec (R := R) m -> HProp) `{AN : !IsSmoothAtlas Uc' phi' psi' Vc'} (F : M -> N)
+      `{AM : !IsSmoothAtlas Uc phi psi Vc} `{AN : !IsSmoothAtlas Uc' phi' psi' Vc'}
       (hF : IsSmoothMap psi Vc Uc' phi' F) {k : nat} (w : manifold_form psi' Vc' k)
     (hw : IsManifoldForm psi' Vc' w) (hs : IsSmoothForm Uc' phi' psi' Vc' w)
     (a : manifold_form psi Vc k) (ha : IsSmoothForm Uc phi psi Vc a) (i : I) (j : J)
@@ -248,11 +232,7 @@ Section Pullback.
 
   (** [d] of the reading of [F* w] is the pullback of [d] of the reading of [w]. *)
   Theorem chart_ext_deriv_pullback `{lem : ExcludedMiddle} `{ua : Univalence}
-      {M N : Type} `{H : Open M} `{H0 : Open N} {n m : nat} {I J : Type} (Uc : I -> M -> HProp)
-      (phi : I -> M -> fvec (R := R) n) (psi : I -> fvec (R := R) n -> M)
-      (Vc : I -> fvec (R := R) n -> HProp) `{AM : !IsSmoothAtlas Uc phi psi Vc}
-      (Uc' : J -> N -> HProp) (phi' : J -> N -> fvec (R := R) m) (psi' : J -> fvec (R := R) m -> N)
-      (Vc' : J -> fvec (R := R) m -> HProp) `{AN : !IsSmoothAtlas Uc' phi' psi' Vc'} (F : M -> N)
+      `{AM : !IsSmoothAtlas Uc phi psi Vc} `{AN : !IsSmoothAtlas Uc' phi' psi' Vc'}
       (hF : IsSmoothMap psi Vc Uc' phi' F) {k : nat} (w : manifold_form psi' Vc' k)
     (hw : IsManifoldForm psi' Vc' w) (hs : IsSmoothForm Uc' phi' psi' Vc' w)
     (hp : IsSmoothForm Uc phi psi Vc (mform_pullback Uc phi psi Vc Uc' phi' psi' Vc' F hF w))
@@ -262,7 +242,7 @@ Section Pullback.
           (read_jacobian Uc phi psi Vc Uc' phi' psi' Vc' F hF i j)
           (chart_ext_deriv Uc' phi' psi' Vc' w hs j) y.
   Proof.
-    exact (chart_ext_deriv_read Uc phi psi Vc Uc' phi' psi' Vc' F hF w hw hs _ hp i j
+    exact (chart_ext_deriv_read hF w hw hs _ hp i j
              (chart_form_pullback Uc phi psi Vc Uc' phi' psi' Vc' F hF w i j) y hy).
   Qed.
 
@@ -270,12 +250,14 @@ End Pullback.
 
 Section Transition.
 
+  Context {M : Type} `{Open M} {n : nat} {I : Type} (Uc : I -> M -> HProp)
+    (phi : I -> M -> fvec (R := R) n) (psi : I -> fvec (R := R) n -> M)
+    (Vc : I -> fvec (R := R) n -> HProp).
+
   (** Sjamaar's check that [(dα)ⱼ = (ψᵢ⁻¹ ∘ ψⱼ)* (dα)ᵢ]. *)
   Theorem chart_ext_deriv_transition `{lem : ExcludedMiddle} `{ua : Univalence}
-      {M : Type} `{H : Open M} {n : nat} {I : Type} (Uc : I -> M -> HProp)
-      (phi : I -> M -> fvec (R := R) n) (psi : I -> fvec (R := R) n -> M)
-      (Vc : I -> fvec (R := R) n -> HProp) `{A : !IsSmoothAtlas Uc phi psi Vc}
-      (hid : IsSmoothMap psi Vc Uc phi idmap) {k : nat} (w : manifold_form psi Vc k)
+      `{A : !IsSmoothAtlas Uc phi psi Vc} (hid : IsSmoothMap psi Vc Uc phi idmap)
+      {k : nat} (w : manifold_form psi Vc k)
     (hw : IsManifoldForm psi Vc w) (hs : IsSmoothForm Uc phi psi Vc w) (i j : I)
     (y : fvec (R := R) n) (hy : read_dom psi Vc Uc idmap i j y)
     : chart_ext_deriv Uc phi psi Vc w hs i y

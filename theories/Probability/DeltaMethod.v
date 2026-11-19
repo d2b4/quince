@@ -78,12 +78,13 @@ Qed.
 
 Section Delta.
 
+  Context {X : Type} `{IsSigmaAlgebra X} (P : (X -> HProp) -> R).
+
   (** * 2. Consistency of a scaled estimator *)
 
   (** If [r n (T n - θ)] converges in law and [r n → ∞], then [T n → θ]
       in probability. *)
   Lemma converges_in_probability_of_scaled `{lem : ExcludedMiddle} `{ua : Univalence}
-      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (P : (X -> HProp) -> R)
       `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
       (T : nat -> X -> R) `{forall n, IsMeasurableMap (T n)}
     (theta : R) (r : nat -> R) (hr : forall M, merely {N : nat & forall n, (N <= n)%nat -> M ≤ r n})
@@ -117,7 +118,6 @@ Section Delta.
   (** * 3. The remainder is small in probability *)
 
   Lemma delta_remainder `{lem : ExcludedMiddle} `{ua : Univalence}
-      {X : Type} {H : Measurable X} `{H0 : !IsSigmaAlgebra X} (P : (X -> HProp) -> R)
       `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
       (T : nat -> X -> R) `{forall n, IsMeasurableMap (T n)}
     (theta : R) (r : nat -> R) (hr : forall M, merely {N : nat & forall n, (N <= n)%nat -> M ≤ r n})
@@ -135,7 +135,7 @@ Section Delta.
     refine (Trunc_rec _ (derivative_remainder g theta d hd (eta / M) (Rdiv_pos _ _ he pM))).
     intros [delta [pd hdel]].
     assert (pd2 : 0 < delta / 2) by linarith.
-    refine (Trunc_rec _ (converges_in_probability_of_scaled P T theta r hr Q0 w _ pd2 _ pe2)).
+    refine (Trunc_rec _ (converges_in_probability_of_scaled T theta r hr Q0 w _ pd2 _ pe2)).
     intros [N2 k2].
     refine (Trunc_rec _ (hr 0)). intros [K k3].
     refine (tr (nat_max (nat_max N1 N2) K; fun n hn => _)).
