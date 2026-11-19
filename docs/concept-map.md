@@ -142,8 +142,8 @@ had two). Step (4), 2026-11-18: the kernel too unfolded them first, at a
 `Reals/Dedekind` makes it unfold them last; with two more steps fixed
 (`ExpBounds`, `IteratedLogTerm`) the trial compiles all 242 files of
 `LinearAlgebra/` and `Analysis/` on `Reals/`. Opaque operations, equal to
-the cuts' by a path, would end the hunt for such steps at the cost of
-their computing: an owner's call (backlog). Step (5), 2026-11-18: the
+the cuts' by a path, were the owner's call; he took them on 2026-11-18
+(step (11)). Step (5), 2026-11-18: the
 52 files of `Topology/`, 60 of `Complex/`, 13 of `Functional/`, 25 of
 `Tensor/` and 22 of `Complexity/` on `Reals/` in the same section, and
 the trial compiles all of them on the cuts (fixes: `clear - lem ua`,
@@ -183,11 +183,22 @@ them. Step (10), 2026-11-18: the 173 files of `Differential/` on
 cuts (fixes: two `Example`s whose `Build_HProp`s differ in the order's
 proof of being a proposition, closed by `path_ishprop`; a `transport`
 along `clamp_dist` in `StokesBoxOn` that ran out of memory, made a
-`pose proof` and a rewrite; arguments by name). Left: two
+`pose proof` and a rewrite; arguments by name). Step (11), 2026-11-18,
+by the owner's decision of that day (docs/process/decisions.md):
+`R0`, `R1`, `Rplus`, `Rmult` and `Ropp` are opaque constants, read off
+an opaque pair with its path to the cuts' operations (`path_R0` ...
+`path_Ropp`), and the structure is carried along it; `Rinv` is
+unchanged, since it takes excluded middle. The trial over every ready
+file (3,230) compiles on the cuts, `Statistics/MLENormal` with an
+instance given by hand. Opacity did not remove the out-of-memory
+elaboration of `Analysis/PowLimit` (backlog). Not yet: whether the
+`Section Classical` of steps (1)-(10) meets the decision's rule on
+sections, a question for the owner (backlog); `Fourier/` waits for it.
+Left: two
 `R`s cannot meet in one file, so the switch moves every file on
 `Reals/Axioms` (about 1,430) at once. Before it, the 40 files of
 `Fourier/` are made
-ready the same way and checked by the same trial: `#[export] Hint`,
+ready, as the owner's answer on sections allows, and checked by the same trial: `#[export] Hint`,
 `Ltac` and `Module` stay outside the section, and a `Hint Resolve` of a
 lemma that takes the hypotheses becomes `Hint Extern ... simple apply`
 (`auto` drops it otherwise). Done when the audit lists no axiom

@@ -640,17 +640,27 @@ maintain status columns. Pitfalls met while proving are in
   use (Facts 20, 25, Theorem 34, pp. 11-13), was not read: both its
   publisher and the Saarland repository refused the download behind a bot
   check. Read it, check those numbers and pages, and cite it in the header.
-- 2026-11-18: decision for the owner on the Dedekind-cut reals (concept
-  map, "Open foundation gaps"). On the cuts, an elaboration over `R`
-  whose first unification fails goes on unfolding the cut operations
-  and can run out of memory, where the axioms failed at once; in the
-  trials of steps (3) and (4), `Analysis/PowLimit` hit it twice (the
-  kernel's case, at a `Qed`, `Strategy 1000` now meets). Either each such step
-  gets its unknowns given by hand, directory by directory (about 1,400
-  files), or `R0` … `Rinv` become opaque constants with paths to the
-  cuts' operations and the structure is carried along them, as `Rlt`
-  already is, so that they stop computing. The second is close to the
-  sealing the owner rejected for `R`; `R` itself would stay `Cut`.
+- 2026-11-18: question for the owner on the Dedekind-cut reals
+  (docs/process/decisions.md, 2026-11-18). His decision says no
+  `Context` binds `ExcludedMiddle` across a whole file and a section
+  that binds it holds only theorems that use it; steps (1)-(10) of the
+  gap put about 1,400 files' statements in a `Section Classical` with
+  `` Context `{lem : ExcludedMiddle} `{ua : Univalence} ``. Rocq gives
+  the variable only to the theorems that use it, so no theorem takes it
+  needlessly; but the wording forbids the section. Either it stands (the
+  sections are allowed as they are), or each file's statements that use
+  `lem` move into their own sections, or take `` `{ExcludedMiddle} ``
+  one by one. `Fourier/` waits for the answer.
+- 2026-11-18: opacity of the operations of `Reals/Dedekind` (step (11))
+  did not remove the out-of-memory elaboration it was meant to remove.
+  `Analysis/PowLimit`'s step `refine (transport (fun w => Un_cv _ w) _
+  (CV_scal (/ h) _ 0 Un_cv_inv_INR))`, before its fix of step (3), runs
+  out of 4 GB in about 22 s on the cuts, with `R0` ... `Ropp` opaque, and
+  also with `Rinv` made opaque in a scratch trial. The trace
+  (`Set Debug "unification"`) stops at `Un_cv (fun n => / ?r * (fun n0 =>
+  / INR n0.+1) n) ?y` against `Un_cv (fun n => / h / INR n.+1) 0`; what
+  it unfolds after that was not found. Such steps still get their
+  unknowns by hand.
 - 2026-11-17: `Combinatorics/SparseCipher`'s `cipher_mul_digits` builds, inside its
   proof, the digit family that `Combinatorics/CipherCross` defines as `cipher_cross`, and
   repeats the induction of `cipher_mul_cross`. It could follow from `cipher_mul_cross`,

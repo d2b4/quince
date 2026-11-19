@@ -86,11 +86,47 @@ Local Ltac structure_operation n :=
   | 8 => lazymatch t with context [@IsArchimedeanField _ _ _ _ _ _ _ _ ?x8] => exact x8 end
   end.
 
-Definition R0 : R := ltac:(structure_operation 3).
-Definition R1 : R := ltac:(structure_operation 4).
-Definition Rplus : R -> R -> R := ltac:(structure_operation 1).
-Definition Rmult : R -> R -> R := ltac:(structure_operation 2).
-Definition Ropp : R -> R := ltac:(structure_operation 5).
+Definition R_cut0 : R := ltac:(structure_operation 3).
+Definition R_cut1 : R := ltac:(structure_operation 4).
+Definition R_cut_plus : R -> R -> R := ltac:(structure_operation 1).
+Definition R_cut_mult : R -> R -> R := ltac:(structure_operation 2).
+Definition R_cut_opp : R -> R := ltac:(structure_operation 5).
+
+(** The cuts' operations, in the order of [IsArchimedeanField]'s
+    parameters. *)
+Definition R_operations_type : Type
+  := (R -> R -> R) * (R -> R -> R) * R * R * (R -> R).
+
+Definition R_cut_operations : R_operations_type
+  := (R_cut_plus, R_cut_mult, R_cut0, R_cut1, R_cut_opp).
+
+(** The operations of [R] are opaque constants, each with a path to the
+    cuts' operation it stands for (the owner's decision of 2026-11-18,
+    docs/process/decisions.md): they are read off this opaque pair, so
+    they do not unfold, and an elaboration over [R] whose first
+    unification fails fails at once, as it did on the axioms of
+    Reals/Axioms, instead of reducing a cut. No axiom is declared, and
+    nothing here takes excluded middle. A proof that needs the cuts'
+    definition rewrites along [path_R0] ... [path_Ropp]. *)
+Lemma R_operations : sig (fun ops : R_operations_type => ops = R_cut_operations).
+Proof. exact (R_cut_operations; idpath). Qed.
+
+Definition Rplus : R -> R -> R := fst (fst (fst (fst R_operations.1))).
+Definition Rmult : R -> R -> R := snd (fst (fst (fst R_operations.1))).
+Definition R0 : R := snd (fst (fst R_operations.1)).
+Definition R1 : R := snd (fst R_operations.1).
+Definition Ropp : R -> R := snd R_operations.1.
+
+Definition path_Rplus : Rplus = R_cut_plus
+  := ap (fun ops : R_operations_type => fst (fst (fst (fst ops)))) R_operations.2.
+Definition path_Rmult : Rmult = R_cut_mult
+  := ap (fun ops : R_operations_type => snd (fst (fst (fst ops)))) R_operations.2.
+Definition path_R0 : R0 = R_cut0
+  := ap (fun ops : R_operations_type => snd (fst (fst ops))) R_operations.2.
+Definition path_R1 : R1 = R_cut1
+  := ap (fun ops : R_operations_type => snd (fst ops)) R_operations.2.
+Definition path_Ropp : Ropp = R_cut_opp
+  := ap (fun ops : R_operations_type => snd ops) R_operations.2.
 
 (** The strict order of [R] is the cuts' order [R_cut_lt] wrapped in a
     record, and the structure is carried to it along univalence. The
@@ -117,11 +153,21 @@ Definition path_Rlt `{Univalence} : R_cut_lt = Rlt
   := path_forall _ _ (fun x => path_forall _ _ (fun y =>
        path_universe_uncurried (equiv_Rlt x y))).
 
+(** The cuts' structure carried along the path of the operations, then
+    along [path_Rlt]; the inverse stays the cuts', which takes excluded
+    middle. *)
+Definition R_structure_operations `{ExcludedMiddle} `{Univalence}
+  : @IsArchimedeanField R Rplus Rmult R0 R1 Ropp _ lt_or_eq R_cut_lt
+  := transport (fun ops : R_operations_type =>
+                  @IsArchimedeanField R (fst (fst (fst (fst ops)))) (snd (fst (fst (fst ops))))
+                    (snd (fst (fst ops))) (snd (fst ops)) (snd ops) _ lt_or_eq R_cut_lt)
+       R_operations.2^ R_cut_structure.
+
 Definition R_structure_open `{ExcludedMiddle} `{Univalence}
-  : @IsArchimedeanField R _ _ _ _ _ _ (@lt_or_eq R Rlt) Rlt
+  : @IsArchimedeanField R Rplus Rmult R0 R1 Ropp _ (@lt_or_eq R Rlt) Rlt
   := transport (fun L : R -> R -> Type =>
-                  @IsArchimedeanField R _ _ _ _ _ _ (@lt_or_eq R L) L)
-       path_Rlt R_cut_structure.
+                  @IsArchimedeanField R Rplus Rmult R0 R1 Ropp _ (@lt_or_eq R L) L)
+       path_Rlt R_structure_operations.
 
 (** The same structure, opaque, as the axiom it replaces was: the
     operations are read off its type and compute, while its proofs and
@@ -155,7 +201,9 @@ Definition Rle (x y : R) : Type := (Rlt x y) + (x = y).
 
 #[export] Instance R_le : Le R := Rle.
 
-Example Rplus_unfold (x y : R) : x + y = plus (A := Cut) x y := idpath.
+(** The sum of [R] is the cuts' sum, along its path, not by unfolding. *)
+Example Rplus_cut (x y : R) : x + y = plus (A := Cut) x y
+  := ap10 (ap10 path_Rplus x) y.
 
 Example Rle_refl_zero : (0 : R) ≤ 0 := inr idpath.
 

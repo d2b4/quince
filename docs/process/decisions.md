@@ -61,3 +61,52 @@ and use the tactic in new proofs"; rewriting old proofs is optional.
 Taken as the open foundation gap "A `positivity` tactic" in the
 concept map, before the remaining layers of the `Prop` migration, since
 `positivity` closes the `t <> 0` goals `cfield_paths` leaves.
+
+## 2026-11-18: the cut operations opaque, with paths
+
+Relayed by another session, on the question of the backlog line of
+2026-11-18 about elaboration over the Dedekind-cut reals: take the
+second option. `R0` … `Rinv` become opaque constants, each with a path
+to the cut operation it stands for, and the structure is carried along
+those paths, as `Rlt` already is. `R` stays `Cut`.
+
+- Why this does not reopen the sealing. The owner's words: "What I
+  didn't want was hiding the assumptions behind axioms." On 2026-11-16
+  he rejected the cuts sealed behind a module with today's axiom
+  signature and a global `ExcludedMiddle`. An opaque constant with a
+  path to its definition hides no assumption: it declares no axiom, the
+  path states what the constant is, and excluded middle stays a
+  hypothesis wherever it is needed.
+- What to keep. `audit/allowed-axioms.txt` gains nothing. A file that
+  needs the cut operation's definition rewrites along the path, and
+  says so.
+- Excluded middle is never a global hypothesis (owner, 2026-11-18:
+  "Let's make sure also that it's not a global hypothesis"). There is
+  no global instance of `ExcludedMiddle`. No `Context` or `Hypothesis`
+  binds it across a whole file or library, and no opaque constant or
+  path depends on it. Each theorem that needs it takes it as its own
+  hypothesis; one that does not, does not. If a section binds it, the
+  section holds only theorems that use it.
+- Measure as you go. Record the effect on memory and compile time in
+  the step's commit message, in particular for `Analysis/PowLimit`. If
+  opacity breaks more proofs than giving the unknowns by hand would
+  fix, say so in the backlog and wait for the owner.
+- Anything that conflicts with the repository, or with a decision
+  still standing, is said in the commit message.
+
+Two conflicts, found on the day it arrived (step (11) of the gap's
+commit message says how each was met):
+
+- `Rinv` with `Rinv 0 = 0` decides the order, so the cuts' inverse
+  takes excluded middle and univalence. An opaque `Rinv` would be an
+  opaque constant that depends on excluded middle. `Rinv` stays as it
+  was, a transparent definition taking both as hypotheses.
+- Steps (1)–(10) of the gap put each file's statements in a
+  `Section Classical` with `` Context `{lem : ExcludedMiddle}
+  `{ua : Univalence} ``. Rocq gives a section variable only to the
+  declarations that use it, so after the section each theorem takes
+  excluded middle exactly when it uses it, as the decision asks; but the
+  section binds it across the whole file and holds theorems that do not
+  use it, which the decision's wording forbids. The backlog has the
+  question for the owner; until it is answered, `Fourier/` is not put in
+  such a section.

@@ -152,7 +152,8 @@ Section MLENormal.
     assert (cA : converges_in_probability P (fun n w => - D n w * / (c n * c n)) (fun _ => 1)).
     { pose proof (sample_average_cv mu (p th0) hq P Y hpw hident hlaw (l2 th0)) as cv.
       assert (mA : forall n, IsMeasurableMap (fun w => - D n w * / (c n * c n)))
-        by (intro n; exact (measurable_real_mult (fun w => - D n w) (fun _ => / (c n * c n)))).
+        by (intro n; exact (measurable_real_mult (fun w => - D n w) (fun _ => / (c n * c n))
+                              (IsMeasurableMap0 := measurable_real_opp (D n) (IsMeasurableMap0 := mD n)))).
       refine (converges_in_probability_of_as P _ (fun _ => 1) (ae_mono _ _ _ _ cv)). intros w cw.
       pose proof (CV_mult _ _ _ _ cw (Un_cv_const (- / I))) as k. cbv beta in k.
       change (Un_cv (fun n => D n w * / INR (S n) * - / I) (model_expect mu p th0 (l2 th0) * - / I)) in k.
@@ -177,7 +178,8 @@ Section MLENormal.
         by exact (prob_join_cv P _ _ (fun n => measurable_compl _ (mE n)) (fun n => measurable_far _ _ _ _ _)
                     (prob_compl_cv P E mE pE) (hc _ hdh)).
       assert (mA : forall n, IsMeasurableMap (fun w => - D n w * / (c n * c n)))
-        by (intro n; exact (measurable_real_mult (fun w => - D n w) (fun _ => / (c n * c n)))).
+        by (intro n; exact (measurable_real_mult (fun w => - D n w) (fun _ => / (c n * c n))
+                              (IsMeasurableMap0 := measurable_real_opp (D n) (IsMeasurableMap0 := mD n)))).
       assert (mR' : forall n, IsMeasurableMap (fun w => Rs n w * / (c n * c n)))
         by (intro n; exact (measurable_real_mult (Rs n) (fun _ => / (c n * c n)))).
       assert (mA1 : forall n, IsMeasurableMap (fun w => Rdist (- D n w * / (c n * c n)) 1))

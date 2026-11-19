@@ -62,3 +62,8 @@ search, check the entry on records at a product's structure below.
 - Killed at 120 s on a record of two equations at `prod A B`'s ring structure given as
   `{| f := path_prod' ... |}`: not a looping search. `constructor; apply path_prod; cbn`,
   then one `exact` per component (2026-10-22).
+- On the cuts of Reals/Dedekind, instance search for `IsMeasurableMap (fun w
+  => - D n w)`, `D` a `set` local definition, ran out of memory, with the
+  operations opaque. Give the instance: `(IsMeasurableMap0 :=
+  measurable_real_opp (D n) (IsMeasurableMap0 := mD n))`
+  (Statistics/MLENormal, 2026-11-18).
