@@ -311,6 +311,11 @@ and `Rpos_inverse`, with at most `Univalence`; from them
 new `Rmult_eq_reg_l`, and `AbsTriangle.sqr_lt_compat` and
 `lt_of_sqr_lt` are constructive. Theorems taking excluded middle
 2,537 → 2,536; counts in the plan's section "Piece 1, second part".
+Step (24), 2026-11-19: piece 3's measurement
+(`lem_conclusions.py --divisors`): of the 407 statements that apply
+`R_inv`, 128 divide only by evidently positive divisors, and 7 of them
+name no other classical definition. Pieces 2–4 gain little before
+piece 0; the owner is asked (backlog, 2026-11-19).
 Owner request, 2026-11-18 (docs/process/decisions.md, "split the
 reals' structure"): finish the switch first, then split `Reals/Dedekind`
 into a constructive layer (ring, strict order, apartness, Archimedean

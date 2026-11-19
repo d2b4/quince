@@ -83,6 +83,33 @@ def cases():
             "  kind: theorems (statement uses it / proof only)",
             "  eq R: 2 (1 / 1)", "  lt R: 1 (1 / 0)", "  other A.b: 1 (1 / 0)"])
 
+    one = f"(@Operations.one {R} Dedekind.R_one)"
+    two = f"(@Operations.plus {R} Dedekind.R_plus {one} {one})"
+    inv = f"@Operations.inv {R} (@Dedekind.R_inv lem ua)"
+    yield ("the first term is a group or a word",
+           [c.first_term(" (a (b)) c)"), c.first_term("L) x")], ["(a (b))", "L"])
+    yield ("the divisors follow each R_inv division",
+           c.divisors(f"{BINDERS} @Overture.paths {R} (@Operations.mult {R} Dedekind.R_mult x "
+                      f"({inv} {two})) ({inv} L)"),
+           [two, "L"])
+    yield ("evidently positive divisors: numerals, successors, and what they build",
+           [c.evident_sign(two), c.evident_sign("(Dedekind.INR (Overture.S n))"),
+            c.evident_sign("(Dedekind.INR n)"),
+            c.evident_sign(f"(@Operations.plus {R} Dedekind.R_plus {one} (Dedekind.INR n))"),
+            c.evident_sign(f"(@Operations.mult {R} Dedekind.R_mult {two} (Dedekind.INR n))"),
+            c.evident_sign(f"(Pow.pow {two} n)"), c.evident_sign("L")],
+           ["pos", "pos", "nonneg", "pos", "nonneg", "pos", None])
+    yield ("a summary of the divisions names the theorems R_inv alone holds",
+           c.divisor_summary(["A.a", "A.b", "A.c"],
+                             [f"{BINDERS} @Overture.paths {R} ({inv} {two}) x",
+                              f"{BINDERS} @Overture.paths {R} ({inv} {two}) (@Abs.Rabs lem ua x)",
+                              f"{BINDERS} @Overture.paths {R} ({inv} x) x"]),
+           ["lem_conclusions: 3 statements apply Dedekind.R_inv; 3 divisions, "
+            "2 by an evidently positive divisor",
+            "  theorems dividing only by such divisors: 2, 1 of them naming no other "
+            "classical definition:",
+            "    A.a"])
+
 
 def main():
     failed = 0

@@ -107,7 +107,8 @@ says so and the owner is asked before the next.
    415 statements divide by a numeral or a successor (`x / 2`,
    `/ INR (S n)`), which an apart inverse covers with a proof the
    statement need not mention. Cost: each such statement restated, or a
-   constant per denominator.
+   constant per denominator. Measured 2026-11-19: see "Piece 3, the
+   measurement" below; it frees at most 7 statements before piece 0.
 4. **`linarith` without trichotomy on a stable goal**, for the 197
    theorems whose proof alone uses excluded middle (38 with a stable
    conclusion): a lemma `stable_trichotomy` and the tactic around it
@@ -261,6 +262,37 @@ and `Rle_0_sqr`, `Positivity.Rmult_sqr_nonneg` (each needs `0 ≤ x * x`
 or `x <> 0 -> 0 < x * x`), and `Rle_of_lt_plus` and `Rle_of_le_plus`
 (their hypothesis gives only `~ (y < x)`, from which "`<` or `=`"
 cannot be decided). All five wait for piece 0. Piece 1 is done.
+
+## Piece 3, the measurement (2026-11-19, at `f457b527`)
+
+Command: `python3 scripts/lem_conclusions.py --divisors` (after
+`make verify`). It reads each division `inv d` at `R_inv` in the
+statements that apply `R_inv`, and calls `d` evidently positive when it
+is `1`, `INR (S _)`, or a sum, product or power built from them (with
+`0` and `INR _` as non-negative summands and factors).
+
+- 407 statements apply `R_inv`, with 759 divisions; 261 divide by an
+  evidently positive divisor. The largest other kind is `1 - γ`, the
+  discount factor (163 divisions, in 49 theorems, 47 of them in MDP),
+  positive by a hypothesis `γ < 1` the statement would have to pass to
+  the inverse.
+- 128 theorems divide only by evidently positive divisors (170 when
+  `1 - γ` is allowed too), but only 7 of them (8) name no other
+  classical definition: `HarmonicSeries.harmonic_series`,
+  `SecondOrder.hessian_local_min`, `KneserMain.kneser_main` and
+  `kneser_main_exact`, `Smooth.descent_lemma`, `BernVarrange.bern_var_range`
+  and `BinVarrange.bin_var_range`. The others also name
+  `measurable_R` (36), `exp` (32), `IsProbabilityMeasure` (26), `Rabs`
+  (19), `Un_cv` (18) and others.
+
+So piece 3 alone frees at most 7 statements, and their proofs may still
+use excluded middle; the 128 are freed only with `Rabs` and the
+definitions on it (pieces 0 and 2) and the measures (piece 5). Piece 4
+under today's `Rle` is bounded by the theorems with a stable conclusion
+other than `le R` whose proof alone uses excluded middle: 9 (`eq R` 8,
+`eq fun R` 1, `neg` 0); with a stable `Rle`, 29. Every remaining piece
+therefore gains little before piece 0, which waits for the owner; the
+backlog asks the owner (2026-11-19).
 
 ## Weaker principles (not asked now)
 

@@ -24,8 +24,21 @@ functions into the reals) is stable with funext; `lt R`, `sum`
 product or `iff` is stable when each side is, and is counted under its
 first positive or unknown side otherwise.
 
+With --divisors (piece 3 of the plan, division by an apart element):
+every division `@Operations.inv Dedekind.R (@Dedekind.R_inv lem ua) d`
+in the statements that apply `R_inv`, sorted by whether its divisor `d`
+is evidently positive: `1`, `INR (S _)`, and sums, products and powers
+built from them (with `0` and `INR _` as non-negative summands and
+factors), which an inverse of a positive element covers with no
+excluded middle. It counts the theorems that divide only by such
+divisors, and lists those whose statement names no other classical
+definition.
+
 Usage: lem_conclusions.py [ROOT]   (prints the counts; with --list,
-                                    each theorem and its kind)
+                                    each theorem and its kind; with
+                                    --heads, the classical definitions
+                                    statements apply; with --divisors,
+                                    the divisions)
 Standard library only.
 """
 
@@ -159,6 +172,81 @@ def lem_heads(ty):
             if not m.group(2)}
 
 
+DIVISION = "@Operations.inv Dedekind.R (@Dedekind.R_inv "
+INV_HEAD = "Dedekind.R_inv"
+
+
+def first_term(text):
+    """The first term of text: a parenthesised group, or a word."""
+    text = text.lstrip()
+    if text.startswith("("):
+        depth = 0
+        for i, ch in enumerate(text):
+            depth += ch == "("
+            depth -= ch == ")"
+            if depth == 0:
+                return text[:i + 1]
+        return text
+    m = re.match(r"[^\s()]+", text)
+    return m.group(0) if m else ""
+
+
+def divisors(ty):
+    """The divisors of ty: the term after each `R_inv` division."""
+    return [first_term(ty[ty.index(")", m.end()) + 1:])
+            for m in re.finditer(re.escape(DIVISION), ty)]
+
+
+def evident_sign(term):
+    """'pos' or 'nonneg' when term is evidently so by its shape (the
+    module docstring, --divisors), else None."""
+    words = split_top(unparen(term))
+    if not words:
+        return None
+    head = words[0].lstrip("@")
+    if head == "Operations.one":
+        return "pos"
+    if head == "Operations.zero":
+        return "nonneg"
+    if head == "Dedekind.INR":
+        arg = split_top(unparen(words[1])) if len(words) > 1 else []
+        return "pos" if arg and arg[0].lstrip("@") in ("Overture.S", "S") else "nonneg"
+    if head in ("Operations.plus", "Operations.mult") and len(words) == 5:
+        signs = [evident_sign(words[3]), evident_sign(words[4])]
+        if None in signs:
+            return None
+        if head == "Operations.plus":
+            return "pos" if "pos" in signs else "nonneg"
+        return "pos" if signs == ["pos", "pos"] else "nonneg"
+    if head == "Pow.pow" and len(words) == 3:
+        return evident_sign(words[1])
+    return None
+
+
+def divisor_summary(names, types):
+    """Lines counting the divisions of the statements that apply
+    `R_inv`, and naming the theorems freed by an inverse of a positive
+    element alone."""
+    with_inv = [(n, t) for n, t in zip(names, types) if INV_HEAD in lem_heads(t)]
+    total = positive = 0
+    only_pos, alone = [], []
+    for n, t in with_inv:
+        ds = divisors(t)
+        pos = [evident_sign(d) == "pos" for d in ds]
+        total += len(ds)
+        positive += sum(pos)
+        if ds and all(pos):
+            only_pos.append(n)
+            if lem_heads(t) == {INV_HEAD}:
+                alone.append(n)
+    lines = [f"lem_conclusions: {len(with_inv)} statements apply {INV_HEAD}; {total} divisions, "
+             f"{positive} by an evidently positive divisor",
+             f"  theorems dividing only by such divisors: {len(only_pos)}, "
+             f"{len(alone)} of them naming no other classical definition:"]
+    lines.extend(f"    {n}" for n in alone)
+    return lines
+
+
 def check_text(modules):
     parts = [HEADER]
     for module, names in modules:
@@ -215,7 +303,7 @@ def run_checks(root, modules):
 
 def main(argv):
     listing = "--list" in argv
-    argv = [a for a in argv if a not in ("--list", "--heads")]
+    argv = [a for a in argv if a not in ("--list", "--heads", "--divisors")]
     root = os.path.abspath(argv[0] if argv else os.path.join(os.path.dirname(__file__), ".."))
     modules = lem_theorems(root)
     names = [f"{m}.{n}" for m, ns in modules for n in ns]
@@ -229,6 +317,9 @@ def main(argv):
         print(f"lem_conclusions: the classical definitions statements apply, by theorems")
         for h, v in heads.most_common(40):
             print(f"  {h}: {v}")
+        return 0
+    if "--divisors" in sys.argv:
+        print("\n".join(divisor_summary(names, types)))
         return 0
     if listing:
         for n, k, st in zip(names, kinds, stated):

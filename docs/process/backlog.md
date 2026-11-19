@@ -50,6 +50,17 @@ maintain status columns. Pitfalls met while proving are in
   univalence 2,821; heads unchanged. Piece 1 is done; the five lemmas
   of `Reals/` left (`Rsqr_pos`, `Rle_0_sqr`, `Rmult_sqr_nonneg`,
   `Rle_of_lt_plus`, `Rle_of_le_plus`) wait for piece 0.
+- 2026-11-19: for the owner, the route waits for piece 0
+  (`docs/plans/reals-constructive-route.md`, "Piece 3, the
+  measurement"). Piece 1 is done; piece 2 (`Rabs`, `Rmax`, `Rmin`)
+  needs the stable `Rle`; piece 3 (division by a positive element)
+  frees at most 7 of the 407 statements that apply `R_inv`
+  (`python3 scripts/lem_conclusions.py --divisors`), since the others
+  also name `Rabs`, `exp` or a measure; piece 4 under today's `Rle` is
+  bounded by 9 theorems. Question: answer the three questions of the
+  stable-`Rle` trial (the line above), or say which piece to take
+  without it. Until then a session takes the next item of
+  `selecting-sources.md` after this gap.
 - 2026-11-19: for the owner, the stable `Rle` trial (piece 0 of
   `docs/plans/reals-constructive-route.md`, its section "Piece 0: the
   trial"). `Rle := cut_le` broke 95 of the 1,433 files over
