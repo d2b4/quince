@@ -38,23 +38,16 @@ From Quince.Analysis Require Import Exp Sequences LimitAlgebra LimitOrder Series
   DermanSacksCore.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Dividing by the products *)
 
 Section Divide.
   Context (a b c delta zeta : nat -> R) (ha0 : forall n, 0 ≤ a n) (hb0 : forall n, 0 ≤ b n)
-    (hc0 : forall n, 0 ≤ c n) (hz0 : forall n, 0 ≤ zeta n) (ha : Un_cv a 0)
-    (lb : R) (hb : infinite_sum b lb) (ld : R) (hdl : infinite_sum delta ld)
-    (hc : cv_infty (sum_range c))
-    (hrec : forall n, zeta (S n) ≤ Rmax (a n) ((1 + b n) * zeta n + delta n - c n)).
+    (hc0 : forall n, 0 ≤ c n) (hz0 : forall n, 0 ≤ zeta n) (lb : R) (ld : R)
+    (hc : cv_infty (sum_range c)).
 
   Local Notation P := (prod_range (fun k => 1 + b k)).
 
-  Lemma prod_ge_1 (n : nat) : 1 ≤ P n.
+  Lemma prod_ge_1 `{lem : ExcludedMiddle} `{ua : Univalence} (n : nat) : 1 ≤ P n.
   Proof.
     induction n as [| n IH]; [exact (Rle_refl _) |].
     assert (q : 1 ≤ 1 + b n) by (pose proof (hb0 n); linarith).
@@ -62,10 +55,10 @@ Section Divide.
     refine (Rle_rewrite_l _ (mult_le_both _ _ _ _ z z IH q)). cring_paths.
   Qed.
 
-  Lemma prod_pos (n : nat) : 0 < P n.
+  Lemma prod_pos `{lem : ExcludedMiddle} `{ua : Univalence} (n : nat) : 0 < P n.
   Proof. exact (Rlt_le_trans _ _ _ Rlt_0_1 (prod_ge_1 n)). Qed.
 
-  Lemma prod_incr (n : nat) : P n ≤ P (S n).
+  Lemma prod_incr `{lem : ExcludedMiddle} `{ua : Univalence} (n : nat) : P n ≤ P (S n).
   Proof.
     change (P n ≤ P n * (1 + b n)). pose proof (hb0 n).
     refine (Rle_rewrite_l _ (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ (prod_pos n)) (_ : 1 ≤ 1 + b n))).
@@ -76,19 +69,21 @@ Section Divide.
   (** The weights [/ Pₙ₊₁], non-increasing in [[exp (- Σ b), 1]]. *)
   Local Notation w n := (/ P (S n)).
 
-  Lemma weight_nonneg (n : nat) : 0 ≤ w n.
+  Lemma weight_nonneg `{lem : ExcludedMiddle} `{ua : Univalence} (n : nat) : 0 ≤ w n.
   Proof. exact (Rlt_le_incl _ _ (Rinv_pos _ (prod_pos _))). Qed.
 
-  Lemma weight_le_1 (n : nat) : w n ≤ 1.
+  Lemma weight_le_1 `{lem : ExcludedMiddle} `{ua : Univalence} (n : nat) : w n ≤ 1.
   Proof.
     refine (Rle_rewrite_r _ (Rinv_le_contravar _ _ Rlt_0_1 (prod_ge_1 (S n)))).
     cfield_paths.
   Qed.
 
-  Lemma weight_ge (n : nat) : / exp lb ≤ w n.
+  Lemma weight_ge `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hb : infinite_sum b lb) (n : nat) : / exp lb ≤ w n.
   Proof. exact (Rinv_le_contravar _ _ (prod_pos _) (prod_one_plus_bounded b hb0 lb hb (S n))). Qed.
 
-  Lemma divided_rec (n : nat)
+  Lemma divided_rec `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hrec : forall n, zeta (S n) ≤ Rmax (a n) ((1 + b n) * zeta n + delta n - c n)) (n : nat)
     : zeta (S n) / P (S n) ≤ Rmax (a n * w n) (zeta n / P n + delta n * w n - c n * w n).
   Proof.
     refine (Rle_trans _ _ _ (Rmult_le_compat_r _ _ _ (weight_nonneg n) (hrec n)) _).
@@ -98,28 +93,34 @@ Section Divide.
     apply ap. cfield_paths. split; refine (Rlt_neq _ _); [exact (prod_pos n) | exact q].
   Qed.
 
-  Theorem divided_lim_0 : Un_cv (fun n => zeta n / P n) 0.
+  Theorem divided_lim_0 `{lem : ExcludedMiddle} `{ua : Univalence}
+      (ha : Un_cv a 0) (hb : infinite_sum b lb) (hdl : infinite_sum delta ld)
+      (hrec : forall n, zeta (S n) ≤ Rmax (a n) ((1 + b n) * zeta n + delta n - c n))
+      : Un_cv (fun n => zeta n / P n) 0.
   Proof.
     refine (core_lim_0 (fun n => a n * w n) (fun n => delta n * w n) (fun n => c n * w n) _
               (fun n => Rmult_le_pos _ _ (hc0 n) (weight_nonneg n))
               (fun n => Rmult_le_pos _ _ (hz0 n) (Rlt_le_incl _ _ (Rinv_pos _ (prod_pos n))))
-              _ _ _ divided_rec).
+              _ _ _ (divided_rec hrec)).
+    - refine (cv_infty_le _ _ (fun n => _) (cv_infty_scal _ _ (Rinv_pos _ (exp_pos lb)) hc)).
+      rewrite sum_range_mult_l. refine (sum_range_le _ _ n (fun i _ => _)).
+      rewrite (Rmult_comm (/ exp lb)). exact (Rmult_le_compat_l _ _ _ (hc0 i) (weight_ge hb i)).
     - refine (Un_cv_squeeze (fun _ => 0) _ a 0 (Un_cv_const 0) ha
                 (fun n => Rmult_le_pos _ _ (ha0 n) (weight_nonneg n)) (fun n => _)).
       refine (Rle_rewrite_r _ (Rmult_le_compat_l _ _ _ (ha0 n) (weight_le_1 n))). cring_paths.
     - refine (weighted_cauchy delta (fun n => w n) weight_nonneg
                 (fun n => Rinv_le_contravar _ _ (prod_pos _) (prod_incr _)) weight_le_1 _).
       exact (cv_cauchy _ _ (Un_cv_unshift_S _ _ hdl)).
-    - refine (cv_infty_le _ _ (fun n => _) (cv_infty_scal _ _ (Rinv_pos _ (exp_pos lb)) hc)).
-      rewrite sum_range_mult_l. refine (sum_range_le _ _ n (fun i _ => _)).
-      rewrite (Rmult_comm (/ exp lb)). exact (Rmult_le_compat_l _ _ _ (hc0 i) (weight_ge i)).
   Qed.
 
-  Theorem derman_sacks_0 : Un_cv zeta 0.
+  Theorem derman_sacks_0 `{lem : ExcludedMiddle} `{ua : Univalence}
+      (ha : Un_cv a 0) (hb : infinite_sum b lb) (hdl : infinite_sum delta ld)
+      (hrec : forall n, zeta (S n) ≤ Rmax (a n) ((1 + b n) * zeta n + delta n - c n))
+      : Un_cv zeta 0.
   Proof.
     assert (e : exp lb * 0 = 0) by cring_paths.
     refine (Un_cv_squeeze (fun _ => 0) _ (fun n => exp lb * (zeta n / P n)) 0 (Un_cv_const 0)
-              (transport (Un_cv _) e (CV_scal _ _ _ divided_lim_0)) hz0 (fun n => _)).
+              (transport (Un_cv _) e (CV_scal _ _ _ (divided_lim_0 ha hb hdl hrec))) hz0 (fun n => _)).
     pose proof (Rmult_le_pos _ _ (hz0 n) (Rlt_le_incl _ _ (Rinv_pos _ (prod_pos n)))) as q.
     refine (Rle_rewrite_l _ (Rmult_le_compat_r _ _ _ q (prod_one_plus_bounded b hb0 lb hb n))).
     cfield_paths. exact (Rlt_neq _ (prod_pos n)).
@@ -129,7 +130,8 @@ End Divide.
 (** * 2. From some index on *)
 
 (** The lemma of Derman and Sacks. *)
-Theorem derman_sacks (a b c delta zeta : nat -> R) (ha0 : forall n, 0 ≤ a n)
+Theorem derman_sacks `{lem : ExcludedMiddle} `{ua : Univalence}
+    (a b c delta zeta : nat -> R) (ha0 : forall n, 0 ≤ a n)
   (hb0 : forall n, 0 ≤ b n) (hc0 : forall n, 0 ≤ c n) (hz0 : forall n, 0 ≤ zeta n)
   (ha : Un_cv a 0) (lb : R) (hb : infinite_sum b lb) (ld : R) (hdl : infinite_sum delta ld)
   (hc : cv_infty (sum_range c)) (N0 : nat)
@@ -138,14 +140,12 @@ Theorem derman_sacks (a b c delta zeta : nat -> R) (ha0 : forall n, 0 ≤ a n)
 Proof.
   refine (Un_cv_unshift _ _ N0 (derman_sacks_0 (fun n => a (n + N0)%nat) (fun n => b (n + N0)%nat)
             (fun n => c (n + N0)%nat) (fun n => delta (n + N0)%nat) (fun n => zeta (n + N0)%nat)
-            (fun n => ha0 _) (fun n => hb0 _) (fun n => hc0 _) (fun n => hz0 _) (Un_cv_shift _ _ N0 ha)
-            _ (infinite_sum_tail b lb hb N0) _ (infinite_sum_tail delta ld hdl N0)
-            (cv_infty_shift_r c N0 hc) (fun n => hrec _ (leq_add_l N0 n)))).
+            (fun n => ha0 _) (fun n => hb0 _) (fun n => hc0 _) (fun n => hz0 _) _
+            _ (cv_infty_shift_r c N0 hc) (Un_cv_shift _ _ N0 ha) (infinite_sum_tail b lb hb N0)
+            (infinite_sum_tail delta ld hdl N0) (fun n => hrec _ (leq_add_l N0 n)))).
 Qed.
 
 (** * 3. Examples *)
 
-Example prod_two_twos : prod_range (fun k => 1 + (fun _ => 1) k) 2 = 4.
+Example prod_two_twos `{ua : Univalence} : prod_range (fun k => 1 + (fun _ => 1) k) 2 = 4.
 Proof. cbn. cring_paths. Qed.
-
-End Classical.

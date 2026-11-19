@@ -132,3 +132,13 @@ is written and when to add one.
   name from `Reals/Dedekind`: write what the notation abbreviates,
   `@CompleteField.is_upper_bound_pred R R_le` (MDP/SoftmaxVanish)
   (2026-11-18).
+
+## Implicit arguments under a notation variable
+
+- "The term `hp` has type `...` while it is expected to have type
+  `ExcludedMiddle`", from a notation `steps ... f := (f k a b ... hp ...)`
+  whose head `f` is a notation variable: the term put in for `f` is
+  applied by position, and an implicit argument after explicit ones
+  (`` `{lem} `` bound per declaration, after the section's variables) is
+  not inserted. Give it as `_` in the notation's body
+  (Complexity/AkraBazziPerturbed) (2026-11-19).

@@ -71,8 +71,8 @@ Section Perturbed.
     (hbase : forall x, x1 ≤ x -> x ≤ x0 -> prod (m0 ≤ T x) (T x ≤ M0))
     (hrec : forall x, x0 < x -> T x = sum_range (fun i => a i * T (b i * x + h i x)) k + g x).
 
-  Local Notation steps hp hg hint hG hwin hphi h4a h4b f := (f k a b h p g T G phi x0 x1 beta beta' c1 c2 m0 M0 ha hp hg0
-    hc1 hc2 hbeta hbb hbeta' hg hint hG hx1 hx1b hx01 hwin hphi h4a h4b hm0 hbase hrec)
+  Local Notation steps hp hg hint hG hwin hphi h4a h4b f := (f k a b h p g T G phi x0 x1 beta beta' c1 c2 m0 M0 ha hg0
+    hc1 hc2 hbeta hbb hbeta' hx1 hx1b hx01 hm0 hbase hrec _ _ hp hg hint hG hwin hphi h4a h4b)
     (only parsing).
 
   (** * The theorem *)

@@ -44,20 +44,15 @@ From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation In
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 #[local] Existing Instance measurable_ennreal.
 #[local] Existing Instance measurable_prod.
 #[local] Existing Instance issigmaalgebra_prod.
 
-#[local] Instance measurable_fst_RR
+#[local] Instance measurable_fst_RR `{lem : ExcludedMiddle} `{ua : Univalence}
   : @IsMeasurableMap (R * R) R _ _ fst := measurable_fst.
-#[local] Instance measurable_snd_RR
+#[local] Instance measurable_snd_RR `{lem : ExcludedMiddle} `{ua : Univalence}
   : @IsMeasurableMap (R * R) R _ _ snd := measurable_snd.
 
 (** * 1. Tonelli *)
@@ -67,7 +62,8 @@ Section SwapMap.
   Context `{HasTrChoice 0 nat}.
 
   (** Tonelli on the integrand [f_X(g(v) w) f_Y(v) g(v) 1_B(w)]. *)
-  Lemma swap_quotient_map (g fX fY : R -> R) `{!IsMeasurableMap fY}
+  Lemma swap_quotient_map `{lem : ExcludedMiddle} `{ua : Univalence}
+      (g fX fY : R -> R) `{!IsMeasurableMap fY}
     (mgp : IsMeasurableMap (fun p : R * R => g (fst p)))
     (mXp : IsMeasurableMap (fun p : R * R => fX (g (fst p) * snd p)))
     (hfX : forall x, 0 ≤ fX x) (hn : forall v, 0 ≤ fY v * g v)
@@ -116,24 +112,25 @@ End SwapMap.
 
 Section QuotientMap.
 
-  Context `{HasTrChoice 0 nat} {Ω : Type} `{IsSigmaAlgebra Ω}
-    (P : (Ω -> HProp) -> R) `{!IsProbabilityMeasure P}
-    (X Y : Ω -> R) `{!IsMeasurableMap X} `{!IsMeasurableMap Y} (hi : IndependentRV P X Y)
-    (g : R -> R) `{!IsMeasurableMap g} (hg : forall v, 0 < v -> 0 < g v)
-    (mgp : IsMeasurableMap (fun p : R * R => g (fst p)))
-    (fX fY : R -> R) `{!IsMeasurableMap fX} `{!IsMeasurableMap fY}
-    (mXp : IsMeasurableMap (fun p : R * R => fX (g (fst p) * snd p)))
-    (hfX : forall x, 0 ≤ fX x) (hfY : forall v, 0 ≤ fY v) (hY0 : forall v, v ≤ 0 -> fY v = 0)
-    (lX : forall E, is_measurable E -> pmeasure P (preimage X E) = with_density lebesgue fX E)
-    (lY : forall E, is_measurable E -> pmeasure P (preimage Y E) = with_density lebesgue fY E).
+  Context `{HasTrChoice 0 nat} {Ω : Type} `{IsSigmaAlgebra Ω} (P : (Ω -> HProp) -> R) (X Y : Ω -> R)
+    (g : R -> R) (hg : forall v, 0 < v -> 0 < g v) (fX fY : R -> R) (hfX : forall x, 0 ≤ fX x)
+    (hfY : forall v, 0 ≤ fY v) (hY0 : forall v, v ≤ 0 -> fY v = 0).
 
   Local Notation mu := (pmeasure P).
 
   (** [w ↦ ∫ f_X(w g(v)) f_Y(v) g(v) dv], in [[0, ∞]]. *)
-  Definition quot_map_dens_e (w : R) : ennreal
+  Definition quot_map_dens_e `{lem : ExcludedMiddle} `{ua : Univalence} (w : R) : ennreal
     := lintegral lebesgue (fun v => of_real (fX (w * g v) * fY v * g v)).
 
-  Theorem quotient_map_law (B : R -> HProp) (mB : is_measurable B)
+  Theorem quotient_map_law `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} `{IsMeasurableMap0 : !IsMeasurableMap X}
+      `{IsMeasurableMap1 : !IsMeasurableMap Y} (hi : IndependentRV P X Y)
+      `{IsMeasurableMap2 : !IsMeasurableMap g} (mgp : IsMeasurableMap (fun p : R * R => g (fst p)))
+      `{IsMeasurableMap3 : !IsMeasurableMap fX} `{IsMeasurableMap4 : !IsMeasurableMap fY}
+      (mXp : IsMeasurableMap (fun p : R * R => fX (g (fst p) * snd p)))
+      (lX : forall E, is_measurable E -> pmeasure P (preimage X E) = with_density lebesgue fX E)
+      (lY : forall E, is_measurable E -> pmeasure P (preimage Y E) = with_density lebesgue fY E)
+      (B : R -> HProp) (mB : is_measurable B)
     : mu (preimage (fun x => X x / g (Y x)) B)
       = lintegral lebesgue (fun w => of_real (rind B w) * quot_map_dens_e w).
   Proof.
@@ -176,11 +173,19 @@ Section QuotientMap.
 
   (** Where [w ↦ ∫ f_X(w g(v)) f_Y(v) g(v) dv] is a real function [q], it
       is a density of [X/g(Y)]. *)
-  Corollary quotient_map_density (q : R -> R) (hq : forall w, quot_map_dens_e w = of_real (q w))
+  Corollary quotient_map_density `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} `{IsMeasurableMap0 : !IsMeasurableMap X}
+      `{IsMeasurableMap1 : !IsMeasurableMap Y} (hi : IndependentRV P X Y)
+      `{IsMeasurableMap2 : !IsMeasurableMap g} (mgp : IsMeasurableMap (fun p : R * R => g (fst p)))
+      `{IsMeasurableMap3 : !IsMeasurableMap fX} `{IsMeasurableMap4 : !IsMeasurableMap fY}
+      (mXp : IsMeasurableMap (fun p : R * R => fX (g (fst p) * snd p)))
+      (lX : forall E, is_measurable E -> pmeasure P (preimage X E) = with_density lebesgue fX E)
+      (lY : forall E, is_measurable E -> pmeasure P (preimage Y E) = with_density lebesgue fY E)
+      (q : R -> R) (hq : forall w, quot_map_dens_e w = of_real (q w))
     (B : R -> HProp) (mB : is_measurable B)
     : mu (preimage (fun x => X x / g (Y x)) B) = with_density lebesgue q B.
   Proof.
-    rewrite (quotient_map_law B mB), with_density_at. apply lintegral_ext. intros w.
+    rewrite (quotient_map_law hi mgp mXp lX lY B mB), with_density_at. apply lintegral_ext. intros w.
     rewrite hq, (of_real_mult_nonneg _ _ (rind_nonneg B w)). apply ap. apply Rmult_comm.
   Qed.
 
@@ -188,9 +193,8 @@ End QuotientMap.
 
 (** * 3. Examples *)
 
-Example quot_map_dens_e_at `{HasTrChoice 0 nat} (g fX fY : R -> R)
+Example quot_map_dens_e_at `{lem : ExcludedMiddle} `{ua : Univalence}
+    `{HasTrChoice 0 nat} (g fX fY : R -> R)
   (w : R)
   : quot_map_dens_e g fX fY w = lintegral lebesgue (fun v => of_real (fX (w * g v) * fY v * g v))
   := idpath.
-
-End Classical.

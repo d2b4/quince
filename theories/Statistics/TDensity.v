@@ -201,11 +201,11 @@ Proof.
   { pose proof (measurable_real_mult (X := R * R) (fun p => sqrt (fst p / INR nu)) snd
                   (IsMeasurableMap1 := measurable_snd)).
     exact (measurable_compose (fun p : R * R => sqrt (fst p / INR nu) * snd p) std_normal). }
-  exact (quotient_map_density P Z V hi (fun v => sqrt (v / INR nu))
-           (fun v hv => sqrt_lt_pos _ (Rdiv_pos _ _ hv pn)) mgp std_normal (chi2_dens nu hnu)
-           (IsMeasurableMap4 := measurable_gamma_dens _ _ hnu) mXp
+  exact (quotient_map_density P Z V (fun v => sqrt (v / INR nu))
+           (fun v hv => sqrt_lt_pos _ (Rdiv_pos _ _ hv pn)) std_normal (chi2_dens nu hnu)
            (fun x => Rlt_le_incl _ _ (std_normal_pos x)) (gamma_dens_nonneg _ _ hnu inv_two_pos)
-           (gamma_dens_nonpos _ _ hnu inv_two_pos) lZ lV _ (t_quot nu hnu) B mB).
+           (gamma_dens_nonpos _ _ hnu inv_two_pos) hi mgp
+           (IsMeasurableMap4 := measurable_gamma_dens _ _ hnu) mXp lZ lV _ (t_quot nu hnu) B mB).
 Qed.
 
 (** * 3. Examples *)

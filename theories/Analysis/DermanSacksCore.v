@@ -37,21 +37,18 @@ From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences CauchyComplete ProductDivergent.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. Maxima *)
 
-Lemma Rmax_sub_le (x y t : R) : Rmax x y - t ≤ Rmax (x - t) (y - t).
+Lemma Rmax_sub_le `{lem : ExcludedMiddle} `{ua : Univalence}
+    (x y t : R) : Rmax x y - t ≤ Rmax (x - t) (y - t).
 Proof.
   pose proof (Rmax_l (x - t) (y - t)). pose proof (Rmax_r (x - t) (y - t)).
   assert (h : Rmax x y ≤ Rmax (x - t) (y - t) + t) by (apply Rmax_lub; linarith). linarith.
 Qed.
 
 (** Lowering the second argument by [t ≥ 0] lowers the maximum by at most [t]. *)
-Lemma Rmax_sub_nonneg (p x t : R) (ht : 0 ≤ t) : Rmax p x - t ≤ Rmax p (x - t).
+Lemma Rmax_sub_nonneg `{lem : ExcludedMiddle} `{ua : Univalence}
+    (p x t : R) (ht : 0 ≤ t) : Rmax p x - t ≤ Rmax p (x - t).
 Proof.
   pose proof (Rmax_l p (x - t)). pose proof (Rmax_r p (x - t)).
   assert (h : Rmax p x ≤ Rmax p (x - t) + t) by (apply Rmax_lub; linarith). linarith.
@@ -61,15 +58,16 @@ Qed.
 
 Section Core.
   Context (alpha d e xi : nat -> R) (he : forall n, 0 ≤ e n) (hxi : forall n, 0 ≤ xi n)
-    (ha : Un_cv alpha 0) (hd : Cauchy_crit (sum_range d)) (hE : cv_infty (sum_range e))
-    (hrec : forall n, xi (S n) ≤ Rmax (alpha n) (xi n + d n - e n)).
+    (hE : cv_infty (sum_range e)).
 
   Local Notation Sd := (sum_range d).
   Local Notation Se := (sum_range e).
 
   (** Shifted by the partial sums of [d] from [k], [ξ] stays below the larger of [p] and
       [ξ k] minus the sums of [e] from [k]. *)
-  Lemma core_invariant (p : R) (k : nat) (hp : forall j, alpha (j + k)%nat - (Sd (S j + k) - Sd k) ≤ p)
+  Lemma core_invariant `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hrec : forall n, xi (S n) ≤ Rmax (alpha n) (xi n + d n - e n))
+      (p : R) (k : nat) (hp : forall j, alpha (j + k)%nat - (Sd (S j + k) - Sd k) ≤ p)
     (j : nat)
     : xi (j + k)%nat - (Sd (j + k) - Sd k) ≤ Rmax p (xi k - (Se (j + k) - Se k)).
   Proof.
@@ -97,17 +95,21 @@ Section Core.
   Qed.
 
   (** Below [p] at the start's offsets, and with the sums of [e] past [ξ k], [ξ] is small. *)
-  Lemma core_small (eps p : R) (k n : nat) (hk : (k <= n)%nat) (hp0 : 0 ≤ p)
+  Lemma core_small `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hrec : forall n, xi (S n) ≤ Rmax (alpha n) (xi n + d n - e n))
+      (eps p : R) (k n : nat) (hk : (k <= n)%nat) (hp0 : 0 ≤ p)
     (hp : forall j, alpha (j + k)%nat - (Sd (S j + k) - Sd k) ≤ p)
     (hS : Rabs (Sd n - Sd k) < eps - p) (hE' : xi k + Se k < Se n)
     : xi n < eps.
   Proof.
-    pose proof (core_invariant p k hp (n - k)) as h. rewrite (nat_add_sub_l_cancel hk) in h.
+    pose proof (core_invariant hrec p k hp (n - k)) as h. rewrite (nat_add_sub_l_cancel hk) in h.
     assert (m : Rmax p (xi k - (Se n - Se k)) ≤ p) by (apply Rmax_lub; [exact (Rle_refl _) | linarith]).
     pose proof (Rle_abs (Sd n - Sd k)). linarith.
   Qed.
 
-  Theorem core_lim_0 : Un_cv xi 0.
+  Theorem core_lim_0 `{lem : ExcludedMiddle} `{ua : Univalence}
+      (ha : Un_cv alpha 0) (hd : Cauchy_crit (sum_range d))
+      (hrec : forall n, xi (S n) ≤ Rmax (alpha n) (xi n + d n - e n)) : Un_cv xi 0.
   Proof.
     intros eps heps. pose proof (Rhalf_pos _ heps) as h2. pose proof (Rhalf_pos _ h2) as h4.
     pose proof (Rhalf_sum eps). pose proof (Rhalf_sum (eps / 2)).
@@ -116,7 +118,7 @@ Section Core.
     set (k := (K1 + K2)%nat).
     refine (Trunc_functor (-1) _ (hE (xi k + Se k))). intros [N hN]. exists (N + k)%nat.
     intros n hn. rewrite Rdist_0_r, (Rabs_pos_eq _ (hxi n)).
-    refine (core_small eps (eps / 2 + eps / 2 / 2) k n (leq_trans (leq_add_l k N) hn) _ (fun j => _) _
+    refine (core_small hrec eps (eps / 2 + eps / 2 / 2) k n (leq_trans (leq_add_l k N) hn) _ (fun j => _) _
               (hN n (leq_trans (leq_add_r N k) hn))).
     - linarith.
     - pose proof (hK1 (j + k)%nat (leq_trans (leq_add_r K1 K2) (leq_add_l k j))) as a1.
@@ -133,7 +135,5 @@ End Core.
 
 (** * 3. Examples *)
 
-Example Rmax_sub_two : Rmax 3 1 - 2 ≤ Rmax 3 (1 - 2).
+Example Rmax_sub_two `{lem : ExcludedMiddle} `{ua : Univalence} : Rmax 3 1 - 2 ≤ Rmax 3 (1 - 2).
 Proof. exact (Rmax_sub_nonneg 3 1 2 (Rlt_le_incl _ _ Rlt_0_2)). Qed.
-
-End Classical.

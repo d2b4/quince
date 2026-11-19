@@ -122,13 +122,13 @@ Section Eventually.
       exact (h0 (t + N)%nat i, h1 (t + N)%nat i (leq_add_l N t)). }
     pose proof (jaakkola_unbounded P (fun t => F (t + N)%nat) (fun t => x (t + N)%nat) (fun t => alpha (t + N)%nat)
                   (fun t => beta (t + N)%nat) (fun t => w (t + N)%nat) (fun t => Fd (t + N)%nat) g A hg0 hg1 hA
-                  (hw := fun t => hw (t + N)%nat) (fun i => mx i N) (fun i t => ma i (t + N)%nat)
-                  (fun i t => mb i (t + N)%nat) (fun t => mF (t + N)%nat) (fun t => mw (t + N)%nat) ha01
+                  (fun t => hrec (t + N)%nat) (hw := fun t => hw (t + N)%nat) (fun i => mx i N)
+                  (fun i t => ma i (t + N)%nat) (fun i t => mb i (t + N)%nat) (fun t => mF (t + N)%nat) (fun t => mw (t + N)%nat)
+                  ha01
                   (ae_mono _ _ _ (fun z h t i => h (t + N)%nat i) hb0)
                   (ae_mono _ _ _ (fun z h t i => h (t + N)%nat i) hba)
-                  (ae_mono _ _ _ (fun z h i => cv_infty_shift_r _ N (h i)) ha)
-                  (fun t => hce (t + N)%nat) (fun t => hv (t + N)%nat)
-                  (ae_mono _ _ _ (fun z h t i => h (t + N)%nat i) hF) (fun t => hrec (t + N)%nat) eps hT) as h.
+                  (ae_mono _ _ _ (fun z h i => cv_infty_shift_r _ N (h i)) ha) (fun t => hce (t + N)%nat)
+                  (fun t => hv (t + N)%nat) (ae_mono _ _ _ (fun z h t i => h (t + N)%nat i) hF) eps hT) as h.
     refine (ae_mono _ _ _ _ h). intros z hz i. exact (Un_cv_unshift (fun t => x t i z) 0 N (hz i)).
   Qed.
 

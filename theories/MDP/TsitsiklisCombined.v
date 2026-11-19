@@ -123,7 +123,7 @@ Section Combined.
     exact (tsitsiklis_theorem3_le P F x alpha beta w Fd
              (fun t i z => A + B * (runmax (fun s => vmax_abs n (fun j => x s j z)) t
                                     * runmax (fun s => vmax_abs n (fun j => x s j z)) t)) C
-             ma mb mw (fun i => moment_bound_adapted F x alpha beta w Fd A B mx0 ma mb mF mw hrec)
+             ma mb mw (fun i => moment_bound_adapted F x alpha beta w Fd A B hrec mx0 ma mb mF mw)
              ha01 hb0 hba ha hC hce hv (fun i => moment_bound_bounded P x A B hA hB (combined_bounded P F x alpha beta w Fd rho A B C hr0 hr1 hA hB mx0 ma mb mF mw ha01 hb0 hba ha hC hce hv hF hrec))
              (combined_bounded P F x alpha beta w Fd rho A B C hr0 hr1 hA hB mx0 ma mb mF mw ha01 hb0 hba ha hC hce hv hF hrec) hrec rho hr0 hr1 hF).
   Qed.
@@ -248,7 +248,7 @@ Section Fixed.
     exact (tsitsiklis_theorem3_fixed_le P F x alpha w Fd C ma mw ha01 ha hC hce (fixed_bounded P F x alpha w Fd xs rho A B C hr0 hr1 hA hB mx0 ma mF mw ha01 ha hC hce hv hF hrec) xs
              (fun t i z => A + B * (runmax (fun s => vmax_abs n (fun j => x s j z)) t
                                     * runmax (fun s => vmax_abs n (fun j => x s j z)) t))
-             (fun i => moment_bound_adapted F x alpha alpha w Fd A B mx0 ma ma mF mw (hrec_ab x alpha w Fd hrec))
+             (fun i => moment_bound_adapted F x alpha alpha w Fd A B (hrec_ab x alpha w Fd hrec) mx0 ma ma mF mw)
              hv (fun i => moment_bound_bounded P x A B hA hB (fixed_bounded P F x alpha w Fd xs rho A B C hr0 hr1 hA hB mx0 ma mF mw ha01 ha hC hce hv hF hrec)) hrec rho hr0 hr1 hF).
   Qed.
 
@@ -280,7 +280,7 @@ Section Fixed.
     exact (tsitsiklis_theorem3_fixed_max_abs P F x alpha w Fd C ma mw ha01 ha hC hce (fixed_bounded P F x alpha w Fd xs rho A B C hr0 hr1 hA hB mx0 ma mF mw ha01 ha hC hce hv hF hrec) xs
              (fun t i z => A + B * (runmax (fun s => vmax_abs n (fun j => x s j z)) t
                                     * runmax (fun s => vmax_abs n (fun j => x s j z)) t))
-             (fun i => moment_bound_adapted F x alpha alpha w Fd A B mx0 ma ma mF mw (hrec_ab x alpha w Fd hrec))
+             (fun i => moment_bound_adapted F x alpha alpha w Fd A B (hrec_ab x alpha w Fd hrec) mx0 ma ma mF mw)
              hv (fun i => moment_bound_bounded P x A B hA hB (fixed_bounded P F x alpha w Fd xs rho A B C hr0 hr1 hA hB mx0 ma mF mw ha01 ha hC hce hv hF hrec)) hrec rho hr0 hr1 hF).
   Qed.
 End Fixed.

@@ -596,6 +596,19 @@ rewrite does not settle in `MDP/OptimalVarianceBound`, `RuleLossBound`
 and `SampleBudgetPolicyIteration`, a `Context` naming a section
 declaration, a section variable not matched). Left: 178 files with a
 `Section Classical`.
+Step (44), 2026-11-19, the seven files step (41) put back for their
+callers, rewritten as in step (43): six rewritten
+(`Analysis/DermanSacks`, `DermanSacksCore`,
+`Complexity/AkraBazziPerturbedSteps`, `Probability/QuotientMap`,
+`MDP/JaakkolaUnbounded`, `TsitsiklisMomentBound`), 47 binder groups
+moved; their callers fixed by hand in four files (the `Local Notation
+steps` of `Complexity/AkraBazziPerturbed` given the new order and `_` for
+the hypotheses, bullets after a `refine` reordered in
+`Analysis/DermanSacks`, calls reordered in `Statistics/TDensity`,
+`MDP/JaakkolaEventually` and `TsitsiklisCombined`).
+`MDP/DvoretzkyExtended` is left: two of its `Context`s have the same
+binders, and the script cannot tell which an error names. Left: 172
+files with a `Section Classical`.
 Owner request, 2026-11-18 (docs/process/decisions.md, "split the
 reals' structure"): finish the switch first, then split `Reals/Dedekind`
 into a constructive layer (ring, strict order, apartness, Archimedean

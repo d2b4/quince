@@ -39,25 +39,12 @@ From Quince.MDP Require Import DvoretzkyL2 TsitsiklisScale TsitsiklisNorm Tsitsi
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 
 Section Moment.
-  Context `{HasTrChoice 0 nat} {X : Type} `{IsSigmaAlgebra X}
-    (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}
+  Context `{HasTrChoice 0 nat} {X : Type} `{IsSigmaAlgebra X} (P : (X -> HProp) -> R)
     (F : nat -> (X -> HProp) -> Type) `{!IsFiltration F}.
-  Context {n : nat} (x alpha beta w Fd : nat -> Fin n -> X -> R) (rho A B : R)
-    (hA : 0 ≤ A) (hB : 0 ≤ B)
-    (mx0 : forall i, @IsMeasurableMap X R (F 0%nat) _ (x 0%nat i))
-    (ma : forall i, IsAdapted F (fun t => alpha t i))
-    (mb : forall i, IsAdapted F (fun t => beta t i))
-    (mF : forall t i, @IsMeasurableMap X R (F (S t)) _ (Fd t i))
-    (mw : forall t i, @IsMeasurableMap X R (F (S t)) _ (w t i))
-    (hbd : ae (pmeasure P) (fun z => merely {c : R & forall t i, Rabs (x t i z) ≤ c}))
+  Context {n : nat} (x alpha beta w Fd : nat -> Fin n -> X -> R) (rho A B : R) (hA : 0 ≤ A) (hB : 0 ≤ B)
     (hrec : forall t i z, x (S t) i z = (1 - alpha t i z) * x t i z + beta t i z * (Fd t i z + w t i z)).
 
   Local Notation M := (fun t z => runmax (fun s => vmax_abs n (fun j => x s j z)) t).
@@ -66,7 +53,13 @@ Section Moment.
 
   (** Upstream's bound [A + B Mₜ²] on the conditional second moments, [Mₜ] the running maximum
       of the norms, is adapted and bounded almost surely, so theorem 3 applies with it. *)
-  Lemma moment_bound_adapted : IsAdapted F (fun t z => A + B * (M t z * M t z)).
+  Lemma moment_bound_adapted `{lem : ExcludedMiddle} `{ua : Univalence}
+      (mx0 : forall i, @IsMeasurableMap X R (F 0%nat) _ (x 0%nat i))
+      (ma : forall i, IsAdapted F (fun t => alpha t i))
+      (mb : forall i, IsAdapted F (fun t => beta t i))
+      (mF : forall t i, @IsMeasurableMap X R (F (S t)) _ (Fd t i))
+      (mw : forall t i, @IsMeasurableMap X R (F (S t)) _ (w t i))
+      : IsAdapted F (fun t z => A + B * (M t z * M t z)).
   Proof.
     pose proof (runmax_adapted F (fun t z => vmax_abs n (fun j => x t j z))
                   (fun t => measurable_vmax_abs (H := F t) n (fun j z => x t j z)
@@ -77,7 +70,8 @@ Section Moment.
                 (IsMeasurableMap0 := measurable_real_mult (H := F t) _ _))).
   Qed.
 
-  Lemma moment_bound_bounded
+  Lemma moment_bound_bounded `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hbd : ae (pmeasure P) (fun z => merely {c : R & forall t i, Rabs (x t i z) ≤ c}))
     : ae (pmeasure P) (fun z => merely {b : R & forall t, A + B * (M t z * M t z) ≤ b}).
   Proof.
     refine (ae_mono _ _ _ _ hbd). intros z hz. refine (Trunc_functor (-1) _ hz). intros [c hc].
@@ -94,7 +88,15 @@ Section Moment.
   (** * 2. Theorem 3 with the bound *)
 
   (** Theorem 3 with the conditional second moments at most [A + B Mₜ²]. *)
-  Theorem tsitsiklis_theorem3_moment (C : R) (hr0 : 0 < rho) (hr1 : rho < 1)
+  Theorem tsitsiklis_theorem3_moment `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+      (mx0 : forall i, @IsMeasurableMap X R (F 0%nat) _ (x 0%nat i))
+      (ma : forall i, IsAdapted F (fun t => alpha t i))
+      (mb : forall i, IsAdapted F (fun t => beta t i))
+      (mF : forall t i, @IsMeasurableMap X R (F (S t)) _ (Fd t i))
+      (mw : forall t i, @IsMeasurableMap X R (F (S t)) _ (w t i))
+      (hbd : ae (pmeasure P) (fun z => merely {c : R & forall t i, Rabs (x t i z) ≤ c}))
+      (C : R) (hr0 : 0 < rho) (hr1 : rho < 1)
     `{hw : forall t i, IsLp (pmeasure P) 2 (w t i)}
     (ha01 : ae (pmeasure P) (fun z => forall t i, (0 ≤ alpha t i z) * (alpha t i z ≤ 1)))
     (hb0 : ae (pmeasure P) (fun z => forall t i, 0 ≤ beta t i z))
@@ -110,9 +112,7 @@ Section Moment.
     : ae (pmeasure P) (fun z => forall i, Un_cv (fun t => x t i z) 0).
   Proof.
     exact (tsitsiklis_theorem3 P F x alpha beta w Fd (fun t i z => A + B * (M t z * M t z)) rho C hr0 hr1
-             ma mb mw (fun i => moment_bound_adapted) ha01 hb0 hba ha hC hce hv
-             (fun i => moment_bound_bounded) hF hbd hrec).
+             ma mb mw (fun i => (moment_bound_adapted mx0 ma mb mF mw)) ha01 hb0 hba ha hC hce hv
+             (fun i => (moment_bound_bounded hbd)) hF hbd hrec).
   Qed.
 End Moment.
-
-End Classical.
