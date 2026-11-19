@@ -16,6 +16,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations BoundedLattice HPropLattice Subsets.
 From Quince.Reals Require Import Axioms.
@@ -23,6 +24,11 @@ From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel.
 From Quince.Probability Require Import FiniteSelection ProbabilityMeasure Independence.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 #[local] Existing Instance measurable_R.
 
@@ -40,7 +46,7 @@ Qed.
 
 (** * 2. Independence along equal laws *)
 
-Theorem independent_of_law `{Univalence} `{ExcludedMiddle} {X W : Type} `{IsSigmaAlgebra W}
+Theorem independent_of_law {X W : Type} `{IsSigmaAlgebra W}
   (P : (X -> HProp) -> R) (V V' : X -> W)
   (hl : forall E, is_measurable E -> P (preimage V E) = P (preimage V' E))
   (g : nat -> W -> R) (mg : forall k, IsMeasurableMap (g k))
@@ -56,8 +62,10 @@ Proof.
 Qed.
 
 (** A random element has its own law. *)
-Example independent_of_law_refl `{Univalence} `{ExcludedMiddle} {X W : Type}
+Example independent_of_law_refl {X W : Type}
   `{IsSigmaAlgebra W} (P : (X -> HProp) -> R) (V : X -> W) (g : nat -> W -> R)
   (mg : forall k, IsMeasurableMap (g k)) (h : IndependentRVSeq P (fun k x => g k (V x)))
   : IndependentRVSeq P (fun k x => g k (V x))
   := independent_of_law P V V (fun _ _ => idpath) g mg h.
+
+End Classical.

@@ -38,6 +38,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Subsets Projective.
 From Quince.Reals Require Import Axioms.
@@ -49,6 +50,11 @@ From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation In
   IndependentSelection.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
@@ -65,7 +71,7 @@ Local Open Scope hierarchy_scope.
     through a generated σ-algebra of [Z] does, and no choice is used. *)
 Section PairLaw.
 
-  Context `{Univalence} `{ExcludedMiddle} {Z S T : Type} `{IsSigmaAlgebra Z} `{IsSigmaAlgebra S}
+  Context {Z S T : Type} `{IsSigmaAlgebra Z} `{IsSigmaAlgebra S}
     `{IsSigmaAlgebra T} (m : (Z -> HProp) -> ennreal) `{!IsMeasure m} (h : Z -> S * T)
     (mh : forall U V, is_measurable U -> is_measurable V -> is_measurable (preimage h (rect U V)))
     (ls : (S -> HProp) -> ennreal) `{!IsMeasure ls} (hls : forall U, is_measurable U -> ls U <> infty)
@@ -97,8 +103,9 @@ Section PairLaw.
     : law_measurable (rect U V).
   Proof. exact (mh U V mU mV, measurable_rect U V mU mV). Qed.
 
-  Definition ismeasure_law : @IsMeasure (S * T) law_measurable (epushforward h m)
-    := @ismeasure_epushforward Z (S * T) _ law_measurable h (fun E mE => fst mE) m _.
+  Definition ismeasure_law : IsMeasure (X := (S * T)) (H := law_measurable) (epushforward h m)
+    := ismeasure_epushforward (X := Z) (Y := S * T) (H0 := law_measurable) h
+       (IsMeasurableMap0 := fun E mE => fst mE) m (IsMeasure0 := _).
 
   (** [h] is measurable for the product σ-algebra read above
       [law_measurable], through it. *)
@@ -119,7 +126,7 @@ End PairLaw.
 
 Section Freezing.
 
-  Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} {X : Type} `{IsSigmaAlgebra X}
+  Context `{HasTrChoice 0 nat} {X : Type} `{IsSigmaAlgebra X}
     (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}
     {Z : Type} `{IsSigmaAlgebra Z}
     (f : nat -> X -> Z) (hm : forall k, IsMeasurableMap (f k)) (hi : IndependentSeq P f)
@@ -269,3 +276,5 @@ Section Freezing.
   Proof. exact ((freeze phi mphi iphi)^ @ freeze_r phi mphi iphi). Qed.
 
 End Freezing.
+
+End Classical.

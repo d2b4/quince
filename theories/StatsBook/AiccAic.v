@@ -11,12 +11,18 @@
     the stated theorem); see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import Operations Notations CRingTactic.
 From HoTT Require Import Spaces.Nat.Core.
 From Quince.Reals Require Import Axioms Order Inequalities.
 From Quince.Analysis Require Import Sequences LimitAlgebra LimitOrder.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** The correction term for k parameters. *)
 Definition aicc_correction (k : nat) : R := 2 * INR k * (INR k + 1).
@@ -50,3 +56,5 @@ Proof.
                (CV_scal (aicc_correction k) _ _ (Un_cv_inv_INR_offset k))) as H.
   refine (transport (Un_cv (aicc_seq aic k)) _ H). cring_paths.
 Qed.
+
+End Classical.

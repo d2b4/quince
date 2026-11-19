@@ -15,6 +15,7 @@
     part 2 of the stated theorem); see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics.
 From Quince.Hierarchy Require Import List Notations CRingTactic.
 From Quince.Combinatorics Require Import ListSum ListSumMap ListConcat.
@@ -22,6 +23,11 @@ From Quince.Reals Require Import Axioms.
 From Quince.StatsBook Require Import StatsLibList Anova1Fols.
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** P375's estimate of the grand mean `μ`: the mean of all values. *)
 Definition mu_hat (groups : list (list R)) : R := overall_mean groups.
@@ -86,3 +92,5 @@ Qed.
 Corollary anova1_f_ols_eq_repara (groups : list (list R))
   : F_stat_ols groups = F_stat_repara groups.
 Proof. exact ((anova1_f_eq_ols groups)^ @ anova1_f_eq_repara groups). Qed.
+
+End Classical.

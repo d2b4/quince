@@ -39,6 +39,7 @@
     the stated theorem); see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Spaces.Nat.Core.
 From Quince.Hierarchy Require Import List Notations CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Order Inequalities Derived.
@@ -46,6 +47,11 @@ From Quince.StatsBook Require Import StatsLibList StatsLibRatios FstatRsq
   MeanMinimizesSse.
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. The F-statistic and the total sum of squares *)
 
@@ -125,3 +131,5 @@ Proof.
   intros hT hR hnp hp. rewrite fstat_cmp_const.
   exact (rsq_fstat_ss (tss y) RSS (INR (length y)) p hT hR hnp hp).
 Qed.
+
+End Classical.

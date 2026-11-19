@@ -14,11 +14,17 @@
     an identity in the stated theorem); see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import Operations Notations CFieldTactic.
 From Quince.Reals Require Import Axioms Order Inequalities.
 From Quince.Analysis Require Import Exp Ln.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 Theorem bma_lme : forall p1 p2 LME_1 LME_2 pm_1 pm_2 : R,
   0 < exp LME_1 * pm_1 + exp LME_2 * pm_2 ->
@@ -29,3 +35,5 @@ Theorem bma_lme : forall p1 p2 LME_1 LME_2 pm_1 pm_2 : R,
 Proof.
   intros. cfield_lra.
 Qed.
+
+End Classical.

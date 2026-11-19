@@ -31,6 +31,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle MinMax Dist.
@@ -42,6 +43,11 @@ From Quince.Probability Require Import ProbabilityMeasure RandomVariable Lebesgu
   ConvergenceInProbability Slutsky.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
@@ -76,7 +82,7 @@ Qed.
 
 Section Delta.
 
-  Context `{Univalence} `{ExcludedMiddle} {X : Type} `{IsSigmaAlgebra X}
+  Context {X : Type} `{IsSigmaAlgebra X}
     (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}.
 
   (** * 2. Consistency of a scaled estimator *)
@@ -180,7 +186,7 @@ End Delta.
 
 (** * 4. The delta method *)
 
-Theorem delta_method `{Univalence} `{ExcludedMiddle} {X : Type} `{IsSigmaAlgebra X}
+Theorem delta_method {X : Type} `{IsSigmaAlgebra X}
   (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}
   (T : nat -> X -> R) `{forall n, IsMeasurableMap (T n)}
   (theta : R) (r : nat -> R) (hr : forall M, merely {N : nat & forall n, (N <= n)%nat -> M ≤ r n})
@@ -207,3 +213,5 @@ Proof.
                (fun y => bk _))).
   cbn beta. exact (expectation_law P _ (fun y => k (d * y)) @ (expectation_law P _ k)^).
 Qed.
+
+End Classical.

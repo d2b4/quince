@@ -24,6 +24,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import FinSets Operations Notations
   HPropLattice CRingTactic.
@@ -35,6 +36,11 @@ From Quince.Probability Require Import ProbabilityMeasure FiniteSpace Expectatio
   LebesgueExpectation.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 #[local] Existing Instance measurable_R.
 
@@ -72,7 +78,7 @@ Section FiniteSums.
     exact (isfinitemeasure_sum_fin _ (fun k => m (e^-1 k)) (fun k => hm _)).
   Qed.
 
-  Context `{Univalence} `{ExcludedMiddle} (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu}.
+  Context (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu}.
 
   Lemma integrable_fsum {I : Type} `{Finite I} (h : I -> X -> R)
     (hi : forall i, IsIntegrable mu (h i))
@@ -107,7 +113,7 @@ End FiniteSums.
 
 Section FiniteSpace.
 
-  Context `{Univalence} `{ExcludedMiddle} (S : FinProbSpace).
+  Context (S : FinProbSpace).
 
   #[local] Instance measurable_outcome : Measurable (fp_outcome S)
     := measurable_discrete (fp_outcome S).
@@ -188,3 +194,5 @@ Section FiniteSpace.
   Qed.
 
 End FiniteSpace.
+
+End Classical.

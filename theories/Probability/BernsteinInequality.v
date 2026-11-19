@@ -25,6 +25,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations HPropLattice Subsets RangeSum CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle
@@ -37,6 +38,11 @@ From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation In
   MarkovIntegral SubGaussian IndependentBlock.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
@@ -57,7 +63,7 @@ Qed.
 
 Section Bernstein.
 
-  Context `{Univalence} `{ExcludedMiddle} {X : Type} `{IsSigmaAlgebra X}
+  Context {X : Type} `{IsSigmaAlgebra X}
     (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}.
 
   (** * 1. The moment generating function of one bounded variable *)
@@ -229,3 +235,5 @@ Section Bernstein.
   Qed.
 
 End Bernstein.
+
+End Classical.

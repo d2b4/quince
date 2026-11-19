@@ -17,11 +17,17 @@
 
     License: MIT (this repository's LICENSE). *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Spaces.Nat.Core.
 From Quince.Hierarchy Require Import FinSets Operations Notations CFieldTactic.
 From Quince.Reals Require Import Axioms Order Inequalities Abs.
 From Quince.Probability Require Import FiniteSpace Expectation Markov BinomialMoments.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 Section WeakLaw.
 
@@ -71,3 +77,5 @@ Section WeakLaw.
   Qed.
 
 End WeakLaw.
+
+End Classical.

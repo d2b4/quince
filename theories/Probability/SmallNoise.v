@@ -24,6 +24,7 @@
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Subsets
  RangeSum OrderedSquares CFieldTactic.
@@ -38,12 +39,17 @@ From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation Ma
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 #[local] Existing Instance measurable_R.
 
 (** * 1. The events *)
 
 Section Noise.
-  Context `{Univalence} `{ExcludedMiddle} {X : Type} `{IsSigmaAlgebra X}
+  Context {X : Type} `{IsSigmaAlgebra X}
     (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}
     (Y : nat -> X -> R) `{hY : forall n, IsLp (pmeasure P) 2 (Y n)}
     (l : R) (hs : infinite_sum (fun n => l2_inner (pmeasure P) (Y n) (Y n)) l).
@@ -94,3 +100,5 @@ Section Noise.
       exact (mult_le_both _ _ _ _ a0 a0 (Rlt_le_incl _ _ c) (Rlt_le_incl _ _ c)).
   Qed.
 End Noise.
+
+End Classical.

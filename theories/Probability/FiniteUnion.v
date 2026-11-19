@@ -19,6 +19,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import FinSets Operations Notations
   HPropLattice Subsets.
@@ -28,9 +29,14 @@ From Quince.Measure Require Import SigmaAlgebra FiniteMeasure MeasureMonotone.
 From Quince.Probability Require Import ProbabilityMeasure FiniteSpace.
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 Section FiniteUnion.
 
-  Context `{Univalence} `{ExcludedMiddle} {X : Type} `{IsSigmaAlgebra X}
+  Context {X : Type} `{IsSigmaAlgebra X}
     (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}.
 
   (** * 1. Unions over [Fin n] *)
@@ -105,8 +111,10 @@ End FiniteUnion.
 
 (** * 3. Examples *)
 
-Example prob_sup_fin_one `{Univalence} `{ExcludedMiddle} {X : Type} `{IsSigmaAlgebra X}
+Example prob_sup_fin_one {X : Type} `{IsSigmaAlgebra X}
   (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P} (U : Fin 1 -> X -> HProp)
   (mU : forall k, is_measurable (U k))
   : P (sup U) ≤ 0 + P (U (inr tt)).
 Proof. exact (prob_sup_fin_le P 1 U mU). Qed.
+
+End Classical.

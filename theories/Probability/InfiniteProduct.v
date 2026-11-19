@@ -33,6 +33,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Notations Projective DependentChoice.
 From Quince.Measure Require Import SigmaAlgebra SigmaGenerated ExtendedReal Measure SetAlgebra
@@ -41,12 +42,17 @@ From Quince.Probability Require Import SequenceProduct SequenceCylinder Sequence
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 #[local] Existing Instance measurable_seq_small.
 
 (** * 1. The σ-algebra the cylinders generate *)
 
 Section Generated.
-  Context `{Univalence} `{ExcludedMiddle} {A : Type} `{IsSigmaAlgebra A}.
+  Context {A : Type} `{IsSigmaAlgebra A}.
 
   (** A set of [SequenceSigma]'s generators, [{w : w k ∈ U}], is a cylinder. *)
   Lemma seq_cylinder_of_cylinder (V : (nat -> A) -> HProp) (cV : is_cylinder V)
@@ -72,13 +78,13 @@ End Generated.
 
 (** * 2. The product *)
 
-Definition seq_infinite_prod `{Univalence} `{ExcludedMiddle} {A : Type} `{Measurable A}
+Definition seq_infinite_prod {A : Type} `{Measurable A}
   (mu : nat -> (A -> HProp) -> ennreal) (c : nat -> A)
   : ((nat -> A) -> HProp) -> ennreal
   := hk_outer is_seq_cylinder (seq_cyl_mass mu c).
 
 Section Product.
-  Context `{Univalence} `{ExcludedMiddle} {A : Type} `{IsSigmaAlgebra A}
+  Context {A : Type} `{IsSigmaAlgebra A}
     `{HasTrChoice 0 nat} `{HasDependentChoice (nat * (A * (nat -> (nat -> A) -> HProp)))}
     (mu : nat -> (A -> HProp) -> ennreal) (c : nat -> A) (hmu : forall k, IsMassOne (mu k)).
 
@@ -95,7 +101,7 @@ Section Product.
     snapply Build_IsMeasure.
     - refine (seq_infinite_prod_cylinder ⊥ setalg_bot @ _). exact (seq_cyl_mass_bot mu c hmu).
     - intros U mU dU.
-      exact (@emeasure_sigma_additive _ (measurable_generated is_seq_cylinder) _ m U
+      exact (emeasure_sigma_additive (H := measurable_generated is_seq_cylinder) (IsMeasure := m) U
                (fun n => fst (measurable_seq_small_generated (U n)) (mU n)) dU).
   Qed.
 
@@ -130,13 +136,15 @@ End Product.
 
 (** * 3. Examples *)
 
-Example seq_infinite_prod_at `{Univalence} `{ExcludedMiddle} {A : Type} `{Measurable A}
+Example seq_infinite_prod_at {A : Type} `{Measurable A}
   (mu : nat -> (A -> HProp) -> ennreal) (c : nat -> A)
   : seq_infinite_prod mu c = hk_outer is_seq_cylinder (seq_cyl_mass mu c) := idpath.
 
-Example seq_infinite_prod_one `{Univalence} `{ExcludedMiddle} {A : Type} `{IsSigmaAlgebra A}
+Example seq_infinite_prod_one {A : Type} `{IsSigmaAlgebra A}
   `{HasTrChoice 0 nat} `{HasDependentChoice (nat * (A * (nat -> (nat -> A) -> HProp)))}
   (mu : nat -> (A -> HProp) -> ennreal) (c : nat -> A) (hmu : forall k, IsMassOne (mu k))
   (B : nat -> A -> HProp) (mB : forall i, is_measurable (B i))
   : seq_infinite_prod mu c (seq_rect B 1) = mu 0%nat (B 0%nat) * 1
   := seq_infinite_prod_rect mu c hmu B mB 1.
+
+End Classical.

@@ -35,6 +35,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders Projective.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Dist MinMax.
@@ -48,12 +49,16 @@ From Quince.Probability Require Import ProbabilityMeasure RandomVariable Lebesgu
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 
 Section SmoothWeak.
 
-  Context `{Univalence} `{ExcludedMiddle}.
 
   (** * 1. Smooth tests *)
 
@@ -140,7 +145,7 @@ End SmoothWeak.
 
 Section CentralLimitWeak.
 
-  Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} {X : Type} `{IsSigmaAlgebra X}
+  Context `{HasTrChoice 0 nat} {X : Type} `{IsSigmaAlgebra X}
     (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}
     (f : nat -> X -> R) (hm : forall k, IsMeasurableMap (f k)) (hi : IndependentRVSeq P f)
     (beta : R)
@@ -171,13 +176,15 @@ Section CentralLimitWeak.
                 = (fun m => expectation P (fun x => h (normalized_sum f (S m) x)))).
     { apply path_forall. intro m. exact (expectation_law P _ h). }
     rewrite e.
-    exact (central_limit P f hm hi beta hint1 hint2 hint3 hmean hvar hbeta h h' hd Hb Hd hb hb1 c hN).
+    exact (central_limit (HasTrChoice0 := HasTrChoice0) P f hm hi beta hint1 hint2 hint3 hmean hvar hbeta h h' hd Hb Hd hb hb1 c hN).
   Qed.
 
 End CentralLimitWeak.
 
 (** * 5. Examples *)
 
-Example smooth_weak_const `{Univalence} `{ExcludedMiddle} (Q0 : (R -> HProp) -> R)
+Example smooth_weak_const (Q0 : (R -> HProp) -> R)
   `{!IsProbabilityMeasure Q0} : smooth_weak (fun _ => Q0) Q0.
 Proof. exact (smooth_weak_of_weak_conv _ _ (weak_conv_const Q0)). Qed.
+
+End Classical.

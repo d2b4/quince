@@ -22,6 +22,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle
   Colimits.Quotient.
 From Quince.Hierarchy Require Import FinSets FinNat FinInduction FinSeq
@@ -36,18 +37,23 @@ From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation In
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 #[local] Existing Instance measurable_R.
 
 Section Independent.
 
-  Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} {X : Type} `{IsSigmaAlgebra X}
+  Context `{HasTrChoice 0 nat} {X : Type} `{IsSigmaAlgebra X}
     (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}
     (G : (X -> HProp) -> Type) (sG : @IsSigmaAlgebra X G) (sub : forall U, G U -> is_measurable U).
 
   Local Notation mu := (pmeasure P).
 
   (** Stated once, so that instance search does not take [sG] for the σ-algebra of [X]. *)
-  #[local] Instance ismeasure_mu : IsMeasure mu := @ismeasure_pmeasure X _ _ P _.
+  #[local] Instance ismeasure_mu : IsMeasure mu := ismeasure_pmeasure (X := X) P.
 
   Local Notation hfin := (fun U => of_real_ne_infty (P U)).
   Local Notation E := (cond_exp mu G sG sub).
@@ -99,11 +105,11 @@ Section Independent.
     - exact (snd (l2_sub_iff mu G _) (tr (lpf_const mu hfin (P B); (measurable_real_const (H := G) (P B), idpath)))).
     - intros A gA. pose proof (sub A gA) as mA.
       change (integral mu (fun x => P B * rind A x) = integral mu (fun x => rind B x * rind A x)).
-      pose proof (@measurable_rind _ _ X H1 H2 A mA) as mrA.
-      rewrite (@integral_scal _ _ X H1 H2 mu _ (P B) (rind A) mrA).
+      pose proof (@measurable_rind _ _ X H H0 A mA) as mrA.
+      rewrite (@integral_scal _ _ X H H0 mu _ (P B) (rind A) mrA).
       rewrite (ap (integral mu) (path_forall _ _ (rind_meet B A))).
-      rewrite (@integral_rind _ _ X H1 H2 mu _ A mA),
-        (@integral_rind _ _ X H1 H2 mu _ (B ⊓ A) (measurable_meet _ _ mB mA)).
+      rewrite (@integral_rind _ _ X H H0 mu _ A mA),
+        (@integral_rind _ _ X H H0 mu _ (B ⊓ A) (measurable_meet _ _ mB mA)).
       change (P B * to_real (of_real (P A)) = to_real (of_real (P (B ⊓ A)))).
       rewrite (to_real_of_real _ (measure_nonneg A mA)),
         (to_real_of_real _ (measure_nonneg _ (measurable_meet _ _ mB mA))).
@@ -162,3 +168,5 @@ Section Independent.
   Qed.
 
 End Independent.
+
+End Classical.

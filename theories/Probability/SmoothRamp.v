@@ -28,6 +28,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core Universes.TruncType ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Dist MinMax.
@@ -37,6 +38,11 @@ From Quince.Measure Require Import IndicatorReal Borel.
 From Quince.Probability Require Import Ramp.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. The ramp's increments *)
 
@@ -254,7 +260,7 @@ Proof. rewrite (Rabs_right _ (smooth_ramp_nonneg a b x)). exact (smooth_ramp_le_
 
 Section Indicators.
 
-  Context `{ExcludedMiddle} (a b : R) (hab : a < b).
+  Context (a b : R) (hab : a < b).
 
   Lemma rind_le_smooth_ramp (x : R) : rind (ray_le a) x ≤ smooth_ramp a b x.
   Proof.
@@ -287,3 +293,5 @@ Proof.
   unfold smooth_ramp_deriv. rewrite (ramp_left 0 1 Rlt_0_1 (- (1 : R)) ltac:(linarith)).
   cring_paths.
 Qed.
+
+End Classical.

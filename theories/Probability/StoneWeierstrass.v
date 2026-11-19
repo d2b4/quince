@@ -36,6 +36,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core Universes.TruncType
   ExcludedMiddle.
 From Quince.Hierarchy Require Import List ListTheory Operations Notations
@@ -48,6 +49,11 @@ From Quince.Probability Require Import ClosureLattice.
 
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Finite maxima and minima of functions *)
 
@@ -103,7 +109,7 @@ End ListExtrema.
 
 Section StoneWeierstrass.
 
-  Context `{Funext} `{ExcludedMiddle} {X : Type} (d : X -> X -> R) `{!IsMetric d}.
+  Context `{Funext} {X : Type} (d : X -> X -> R) `{!IsMetric d}.
 
   #[local] Instance open_X' : Open X := open_metric d.
   #[local] Existing Instance open_R.
@@ -188,3 +194,5 @@ Example list_fmax_cons {X I : Type} (h : I -> X -> R) (b : X -> R) (i : I) (t : 
 
 Example list_fmin_cons {X I : Type} (h : I -> X -> R) (b : X -> R) (i : I) (t : X)
   : list_fmin h b [i] t = Rmin (h i t) (b t) := idpath.
+
+End Classical.

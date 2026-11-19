@@ -17,12 +17,18 @@
     the stated theorem); see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics.
 From Quince.Hierarchy Require Import Operations Notations CFieldTactic.
 From Quince.Reals Require Import Axioms Order Inequalities.
 From Quince.Analysis Require Import Exp Rpower.
 From Quince.StatsBook Require Import RsqMll.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 Theorem fstat_mll (RSS RSS0 n p p0 : R) :
   0 < n -> 0 < RSS -> 0 < RSS0 -> 0 < n - p -> 0 < p - p0 ->
@@ -31,3 +37,5 @@ Theorem fstat_mll (RSS RSS0 n p p0 : R) :
 Proof.
   intros hn hR hR0 H1 H2. rewrite (rpower_exp_dmll n RSS RSS0 hn hR hR0). cfield_lra.
 Qed.
+
+End Classical.

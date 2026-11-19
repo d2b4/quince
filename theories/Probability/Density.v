@@ -20,11 +20,17 @@
 
     License: MIT (this repository's LICENSE). *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import Operations Notations CRingTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities.
 From Quince.Analysis Require Import DarbouxSums Integral ImproperLine ImproperPiecewise.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Densities *)
 
@@ -106,3 +112,5 @@ Proof.
   intros [m h] [m' h']. destruct (expectation_unique d _ _ _ m m').
   exact (expectation_unique d _ _ _ h h').
 Qed.
+
+End Classical.

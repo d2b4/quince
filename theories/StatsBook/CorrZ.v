@@ -15,11 +15,17 @@
     the population analogue of the stated theorem); see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import Operations Notations CFieldTactic.
 From Quince.Reals Require Import Axioms Order Inequalities.
 From Quince.StatsBook Require Import StatsLibCov.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** E[z_X z_Y] after expanding (X - mu_X)(Y - mu_Y) by linearity of E,
     with mu_X = E[X] and mu_Y = E[Y]. *)
@@ -36,3 +42,5 @@ Theorem corr_z : forall E_XY E_X E_Y sigma_X sigma_Y : R,
 Proof.
   intros. unfold E_zXzY, correlation, cov. cfield_lra.
 Qed.
+
+End Classical.

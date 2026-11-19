@@ -22,6 +22,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations CRingTactic.
 From Quince.Reals Require Import Axioms Derived Inequalities Abs Dist Archimedean
@@ -34,6 +35,11 @@ From Quince.Measure Require Import SigmaAlgebra FiniteMeasure MeasureMonotone Me
 From Quince.Probability Require Import ProbabilityMeasure DistributionFunction.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
@@ -53,7 +59,7 @@ Proof. exact (borel_open _ (open_R_lt t)). Qed.
 
 Section Left.
 
-  Context `{Univalence} `{ExcludedMiddle} (Q : (R -> HProp) -> R) `{!IsProbabilityMeasure Q}.
+  Context (Q : (R -> HProp) -> R) `{!IsProbabilityMeasure Q}.
 
   Local Notation F := (distribution_function Q).
 
@@ -91,7 +97,7 @@ End Left.
 
 Section Quantile.
 
-  Context `{Univalence} `{ExcludedMiddle} (Q : (R -> HProp) -> R) `{!IsProbabilityMeasure Q}.
+  Context (Q : (R -> HProp) -> R) `{!IsProbabilityMeasure Q}.
 
   Local Notation F := (distribution_function Q).
   Local Notation L := (left_distribution Q).
@@ -159,3 +165,5 @@ Example ray_lt_at (t y : R) : ray_lt t y = Build_HProp (y < t) := idpath.
 
 Example left_distribution_at (Q : (R -> HProp) -> R) (t : R)
   : left_distribution Q t = Q (fun y => Build_HProp (y < t)) := idpath.
+
+End Classical.

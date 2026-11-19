@@ -12,6 +12,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations CRingTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Archimedean.
@@ -21,9 +22,13 @@ From Quince.Measure Require Import IndicatorReal LebesgueIntervals LebesgueRiema
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 Section UnitIntervalCuts.
 
-  Context `{ExcludedMiddle}.
 
   (** The cuts are [[uend n, 1 - uend n)], with [uend n = 1/(n+3)]. *)
   Definition uend (n : nat) : R := / INR (S (S (S n))).
@@ -126,3 +131,5 @@ Section UnitIntervalCuts.
 
 
 End UnitIntervalCuts.
+
+End Classical.

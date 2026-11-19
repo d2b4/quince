@@ -20,6 +20,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Universes.TruncType ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations BoundedLattice HPropLattice Subsets Update CRingTactic.
 From Quince.Reals Require Import Axioms.
@@ -27,6 +28,11 @@ From Quince.Measure Require Import SigmaAlgebra FiniteMeasure MeasureMonotone.
 From Quince.Probability Require Import FiniteSelection ProbabilityMeasure Independence.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** The events [U 0, ..., U n], intersected, and the product of [p 0, ..., p n]. *)
 Fixpoint inter_upto {X : Type} (U : nat -> X -> HProp) (n : nat) : X -> HProp
@@ -42,7 +48,7 @@ Example prod_upto_two (p : nat -> R) : prod_upto p 2 = p 0%nat * p 1%nat * p 2%n
 
 Section Complements.
 
-  Context `{Univalence} `{ExcludedMiddle} {X : Type} `{IsSigmaAlgebra X}
+  Context {X : Type} `{IsSigmaAlgebra X}
     (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}.
 
   (** * 1. Shifted sequences *)
@@ -188,3 +194,5 @@ Section Complements.
   Qed.
 
 End Complements.
+
+End Classical.

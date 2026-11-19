@@ -31,6 +31,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations HPropLattice Subsets Projective CRingTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities.
@@ -43,22 +44,27 @@ From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation In
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 #[local] Existing Instance measurable_ennreal.
 #[local] Existing Instance measurable_prod.
 #[local] Existing Instance issigmaalgebra_prod.
 
-#[local] Instance measurable_fst_RR `{Univalence} `{ExcludedMiddle}
+#[local] Instance measurable_fst_RR
   : @IsMeasurableMap (R * R) R _ _ fst := measurable_fst.
-#[local] Instance measurable_snd_RR `{Univalence} `{ExcludedMiddle}
+#[local] Instance measurable_snd_RR
   : @IsMeasurableMap (R * R) R _ _ snd := measurable_snd.
 
 (** * 1. Tonelli *)
 
 Section SwapMap.
 
-  Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat}.
+  Context `{HasTrChoice 0 nat}.
 
   (** Tonelli on the integrand [f_X(g(v) w) f_Y(v) g(v) 1_B(w)]. *)
   Lemma swap_quotient_map (g fX fY : R -> R) `{!IsMeasurableMap fY}
@@ -84,7 +90,9 @@ Section SwapMap.
       exact (measurable_mult_indicator
                (fun p => of_real (fX (g (fst p) * snd p) * (fY (fst p) * g (fst p))))
                (fun p : R * R => B (snd p)) mS). }
-    refine (tonelli lebesgue exhaustion_lebesgue lebesgue exhaustion_lebesgue F
+    pose proof ismeasure_lebesgue.
+    refine (tonelli (HasTrChoice0 := HasTrChoice0) lebesgue exhaustion_lebesgue lebesgue
+              exhaustion_lebesgue F
               (IsMeasurableMap0 := mF) @ _).
     apply lintegral_ext. intros w.
     destruct (LEM (B w) _) as [b | nb].
@@ -108,7 +116,7 @@ End SwapMap.
 
 Section QuotientMap.
 
-  Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} {Ω : Type} `{IsSigmaAlgebra Ω}
+  Context `{HasTrChoice 0 nat} {Ω : Type} `{IsSigmaAlgebra Ω}
     (P : (Ω -> HProp) -> R) `{!IsProbabilityMeasure P}
     (X Y : Ω -> R) `{!IsMeasurableMap X} `{!IsMeasurableMap Y} (hi : IndependentRV P X Y)
     (g : R -> R) `{!IsMeasurableMap g} (hg : forall v, 0 < v -> 0 < g v)
@@ -180,7 +188,9 @@ End QuotientMap.
 
 (** * 3. Examples *)
 
-Example quot_map_dens_e_at `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} (g fX fY : R -> R)
+Example quot_map_dens_e_at `{HasTrChoice 0 nat} (g fX fY : R -> R)
   (w : R)
   : quot_map_dens_e g fX fY w = lintegral lebesgue (fun v => of_real (fX (w * g v) * fY v * g v))
   := idpath.
+
+End Classical.

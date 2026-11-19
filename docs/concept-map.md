@@ -158,11 +158,17 @@ cuts (fixes: `HasTrChoice0` given by name to the Tonelli and Fubini
 lemmas, a `transport` in `SimpleRep`, arguments by name). Not yet:
 `ContinuousDense`, whose two lemmas fix universes of `lebesgue` at two
 global levels of Reals/Dedekind (backlog), and the four files of
-`Measure/` and 12 of `Fourier/` on it. Left: two
+`Measure/` and 12 of `Fourier/` on it. Step (7), 2026-11-18: the 110
+files of `StatsBook/` and the 140 of `Probability/` on `Reals/` in the
+same section, and the trial compiles all of them on the cuts (fixes:
+`HasTrChoice0` by name and `pose proof ismeasure_lebesgue` before the
+Tonelli and limit theorems, `linarith` for an `assumption` the cuts'
+universes defeat, `DensityMeasure.integral_piece_cv` through
+`lebesgue_riemann` rather than a lemma that fixes `lebesgue`'s universes,
+arguments by name). Left: two
 `R`s cannot meet in one file, so the switch moves every file on
 `Reals/Axioms` (about 1,430) at once. Before it, the files of
-`Differential/` (173), `MDP/` (165), `Probability/`
-(140), `StatsBook/` (110), `Statistics/` (66), `DeepLearning/` (65),
+`Differential/` (173), `MDP/` (165), `Statistics/` (66), `DeepLearning/` (65),
 `Learning/` (41), `Fourier/` (40) and `Optimization/` (13) are made
 ready the same way and checked by the same trial: `#[export] Hint`,
 `Ltac` and `Module` stay outside the section, and a `Hint Resolve` of a

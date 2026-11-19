@@ -24,6 +24,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Subsets
  RangeSum.
@@ -38,13 +39,18 @@ From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation In
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 #[local] Existing Instance measurable_ennreal.
 
 (** * 1. Measurability of products *)
 
-Lemma measurable_prod_range `{Univalence} `{ExcludedMiddle} {X : Type} `{IsSigmaAlgebra X}
+Lemma measurable_prod_range {X : Type} `{IsSigmaAlgebra X}
   (g : nat -> X -> R) (hm : forall k, IsMeasurableMap (g k)) (N : nat)
   : IsMeasurableMap (fun x => prod_range (fun k => g k x) N).
 Proof.
@@ -56,7 +62,7 @@ Qed.
 
 Section NonNeg.
 
-  Context `{Univalence} `{ExcludedMiddle} {X : Type} `{IsSigmaAlgebra X}
+  Context {X : Type} `{IsSigmaAlgebra X}
     (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}
     (g : nat -> X -> R) (hm : forall k, IsMeasurableMap (g k)) (hi : IndependentRVSeq P g)
     (hint : forall k, IsIntegrable (pmeasure P) (g k)) (N : nat)
@@ -131,7 +137,7 @@ End NonNeg.
 
 Section NonNegProduct.
 
-  Context `{Univalence} `{ExcludedMiddle} {X : Type} `{IsSigmaAlgebra X}
+  Context {X : Type} `{IsSigmaAlgebra X}
     (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P} (N : nat).
 
   Lemma expectation_prod_nonneg (g : nat -> X -> R) (hm : forall k, IsMeasurableMap (g k))
@@ -155,3 +161,5 @@ Section NonNegProduct.
                                   (fun k lt => expectation_nonneg P _ (hpos k lt)))).
   Qed.
 End NonNegProduct.
+
+End Classical.

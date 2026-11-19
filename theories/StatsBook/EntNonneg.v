@@ -10,13 +10,21 @@
     the stated theorem); see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Notations.
 From Quince.Reals Require Import Axioms Derived.
 From Quince.StatsBook Require Import StatsLibEntropy EntZero.
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 Theorem ent_nonneg (f : nat -> R) (n : nat)
   : (forall i, (i <= n)%nat -> 0 < f i) -> (forall i, (i <= n)%nat -> f i ≤ 1)
     -> 0 ≤ H_disc f n.
 Proof. intros Hpos. exact (ent_nonneg0 f n (fun i Hi => Rlt_le_incl _ _ (Hpos i Hi))). Qed.
+
+End Classical.

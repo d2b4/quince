@@ -11,6 +11,7 @@
     the stated theorem); see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations CRingTactic.
 From Quince.Reals Require Import Axioms.
@@ -18,5 +19,12 @@ From Quince.Analysis Require Import Exp Ln.
 From Quince.StatsBook Require Import StatsLibBern.
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 Theorem bern_ent (p : R) : H_bern p = - (p * ln p + (1 - p) * ln (1 - p)).
 Proof. unfold H_bern. rewrite bern_pmf_0, bern_pmf_1. cring_paths. Qed.
+
+End Classical.

@@ -27,6 +27,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations BoundedLattice HPropLattice Subsets Update
   Projective CRingTactic.
@@ -38,6 +39,11 @@ From Quince.Probability Require Import ProbabilityMeasure FiniteSelection Indepe
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 (** * 1. The block events *)
 
 (** The events [∩ z k⁻¹(A k)] over [k < n], for measurable [A]. *)
@@ -46,13 +52,13 @@ Definition block_event {X Z : Type} `{Measurable Z} (z : nat -> X -> Z) (n : nat
   := {A : nat -> Z -> HProp & ((forall k, is_measurable (A k))
         * (U = sel_inter (fun k => preimage (z k) (A k)) (fun _ => true) n))%type}.
 
-Example block_event_zero `{Univalence} {X Z : Type} `{IsSigmaAlgebra Z} (z : nat -> X -> Z)
+Example block_event_zero {X Z : Type} `{IsSigmaAlgebra Z} (z : nat -> X -> Z)
   : block_event z 0 ⊤
   := ((fun _ => ⊤); ((fun _ => measurable_top), idpath)).
 
 Section Block.
 
-  Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} {X Z : Type} `{IsSigmaAlgebra X}
+  Context `{HasTrChoice 0 nat} {X Z : Type} `{IsSigmaAlgebra X}
     `{IsSigmaAlgebra Z} (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}
     (z : nat -> X -> Z) (mz : forall k, IsMeasurableMap (z k)) (hi : IndependentSeq P z)
     (n : nat).
@@ -136,3 +142,5 @@ Section Block.
   Qed.
 
 End Block.
+
+End Classical.

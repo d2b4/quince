@@ -23,6 +23,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core Universes.TruncType ExcludedMiddle
   Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations HPropLattice CompleteLattice Subsets CRingTactic.
@@ -31,6 +32,11 @@ From Quince.Analysis Require Import Sequences.
 From Quince.Measure Require Import SigmaAlgebra FiniteMeasure MeasureMonotone.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Probability measures and probability spaces *)
 
@@ -50,7 +56,7 @@ Record ProbabilitySpace := {
 Section Laws.
 
   Context {X : Type} `{IsSigmaAlgebra X} (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}
-    `{Univalence} `{ExcludedMiddle}.
+.
 
   Lemma probability_nonneg (U : X -> HProp) (mU : is_measurable U) : 0 ≤ P U.
   Proof. exact (measure_nonneg U mU). Qed.
@@ -107,7 +113,7 @@ Qed.
 
 Section Dirac.
 
-  Context `{ExcludedMiddle} {X : Type} (x0 : X).
+  Context {X : Type} (x0 : X).
 
   Definition dirac (U : X -> HProp) : R
     := match LEM (U x0) _ with inl _ => 1 | inr _ => 0 end.
@@ -179,3 +185,5 @@ Section Dirac.
 End Dirac.
 
 Example prob_top_at (S : ProbabilitySpace) : pspace_prob S ⊤ = 1 := probability_top.
+
+End Classical.

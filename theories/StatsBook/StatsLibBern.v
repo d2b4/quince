@@ -10,11 +10,17 @@
     the stated theorem); see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations CRingTactic.
 From Quince.Reals Require Import Axioms Order Pow.
 From Quince.Analysis Require Import Exp Ln.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** E[X] = sum over x in {0, 1} of x P(X = x). *)
 Definition E_bern (p : R) : R := 0 * (1 - p) + 1 * p.
@@ -43,3 +49,5 @@ Proof. unfold bern_pmf. rewrite pow_0, pow_1. cring_paths. Qed.
 
 Lemma bern_pmf_1 (p : R) : bern_pmf p 1%nat = p.
 Proof. unfold bern_pmf. rewrite pow_1, pow_0. cring_paths. Qed.
+
+End Classical.

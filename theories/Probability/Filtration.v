@@ -30,6 +30,7 @@
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations HPropLattice Subsets.
 From Quince.Reals Require Import Axioms.
@@ -37,11 +38,16 @@ From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel MeasurableRe
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 #[local] Existing Instance measurable_R.
 
 Section Filtration.
 
-  Context `{Univalence} `{ExcludedMiddle} {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}.
+  Context {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}.
 
   (** * 1. Filtrations and adapted processes *)
 
@@ -90,7 +96,7 @@ Example stop_gt_one {X : Type} (x : X) : stop_gt (fun _ => 1%nat) 0 x := leq_ref
 
 Section StoppingTime.
 
-  Context `{Univalence} `{ExcludedMiddle} {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
+  Context {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
     (F : nat -> (X -> HProp) -> Type) `{!IsFiltration F}.
 
   Class IsStoppingTime (tau : X -> nat) := stopping_le : forall n, F n (stop_le tau n).
@@ -123,7 +129,7 @@ End StoppingTime.
 
 Section StoppingTimes.
 
-  Context `{Univalence} `{ExcludedMiddle} {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
+  Context {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
     (F : nat -> (X -> HProp) -> Type) `{!IsFiltration F}.
 
   Global Instance isstoppingtime_const (k : nat) : IsStoppingTime F (fun _ => k).
@@ -153,3 +159,5 @@ Section StoppingTimes.
   Qed.
 
 End StoppingTimes.
+
+End Classical.

@@ -12,11 +12,19 @@
     a fact about the stated theorem's mass function); see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations CRingTactic.
 From Quince.Reals Require Import Axioms Order.
 From Quince.StatsBook Require Import StatsLibBern.
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 Theorem bern_pmf_sum (p : R) : bern_pmf p 0%nat + bern_pmf p 1%nat = 1.
 Proof. rewrite bern_pmf_0, bern_pmf_1. cring_paths. Qed.
+
+End Classical.

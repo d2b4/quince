@@ -22,6 +22,7 @@
 
     License: MIT (this repository's LICENSE). *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
 From Quince.Hierarchy Require Import FinSets Operations Notations Orders
   Monoid Ring CRingTactic CFieldTactic.
@@ -29,6 +30,11 @@ From Quince.Combinatorics Require Import FiniteTypes ListSum FinSumPermute
   FiniteSum FiniteSumRing.
 From Quince.Reals Require Import Axioms Derived Order Inequalities.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Sums of reals over a finite type *)
 
@@ -144,3 +150,5 @@ Example uniform_space_mass (n : nat) (k : Fin (S n)) : fp_mass (uniform_space n)
 
 Example uniform_space_is_mass (n : nat) : IsFinProbMass (Fin (S n)) (fun _ => / INR (S n))
   := fp_is_mass (uniform_space n).
+
+End Classical.

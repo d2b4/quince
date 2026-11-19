@@ -18,6 +18,7 @@
     the stated theorem's algebra); see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Spaces.Nat.Core.
 From Quince.Hierarchy Require Import List ListTheory Operations Notations CRingTactic CFieldTactic.
 From Quince.Combinatorics Require Import ListSum ListSumMap ListMap2.
@@ -25,6 +26,11 @@ From Quince.Reals Require Import Axioms Order Inequalities.
 From Quince.StatsBook Require Import StatsLibList.
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** The variance of a linear combination of independent observations of
     variance sigma^2, taken as the definition sigma^2 sum w_i^2. *)
@@ -110,3 +116,5 @@ Section OLSVariance.
     cfield_lra.
   Qed.
 End OLSVariance.
+
+End Classical.

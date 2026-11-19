@@ -19,6 +19,7 @@
 
     License: MIT (this repository's LICENSE). *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Orders CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle.
@@ -26,6 +27,11 @@ From Quince.Measure Require Import IndicatorReal.
 From Quince.Analysis Require Import Derivatives DerivativeBound.
 From Quince.Numbers Require Import Linarith.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. The event [|f| > ε] *)
 
@@ -37,7 +43,7 @@ Definition abs_exceeds {X : Type} (f : X -> R) (eps : R) : X -> HProp
 
 Section Bounds.
 
-  Context `{ExcludedMiddle} {X : Type}.
+  Context {X : Type}.
 
   (** [|y| ≤ ε + y² 1[|y| > ε] / ε]. *)
   Lemma abs_le_tail (f : X -> R) (eps : R) (he : 0 < eps) (x : X)
@@ -105,7 +111,9 @@ End Bounds.
 (** * 3. Examples *)
 
 (** The zero variable never exceeds a level [ε ≥ 0]. *)
-Example rind_exceeds_zero `{ExcludedMiddle} {X : Type} (eps : R) (he : 0 ≤ eps) (x : X)
+Example rind_exceeds_zero {X : Type} (eps : R) (he : 0 ≤ eps) (x : X)
   : rind (abs_exceeds (fun _ : X => 0) eps) x = 0.
 Proof. apply rind_out. intro a. change (eps < Rabs 0) in a. rewrite Rabs_R0 in a.
   exact (Rlt_not_le _ _ a he). Qed.
+
+End Classical.

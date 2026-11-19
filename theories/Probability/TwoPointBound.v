@@ -35,6 +35,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import Operations Notations CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Pow.
@@ -43,6 +44,11 @@ From Quince.Analysis Require Import Exp Sqrt ExpPolyDecay ProductBounds.
 From Quince.Combinatorics Require Import FiniteTypes FiniteSum FiniteSumRing.
 From Quince.Probability Require Import FiniteSpace BernoulliHistory.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. A weighted mean bounds a square root *)
 
@@ -269,3 +275,5 @@ Example two_point_rate_equal (p : R) : two_point_rate p p = (p - p) * (p - p) * 
 
 Example miss_zero_history (f : hist 0 -> R) (c ε : R)
   : miss f c ε tt = (if Rle_lt_dec (Rabs (c - f tt)) ε then false else true) := idpath.
+
+End Classical.

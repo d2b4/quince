@@ -16,10 +16,16 @@
     see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import Operations Notations CRingTactic.
 From Quince.Reals Require Import Axioms Order.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** Part 2: Counterexample with dependent Bernoulli RVs.
     Joint: P(0,0)=1/2, P(0,1)=0, P(1,0)=0, P(1,1)=1/2.
@@ -71,3 +77,5 @@ Proof.
     + exact (ap (fun w => w + neg (1 : R)) H2eq1).
     + cring_paths.
 Qed.
+
+End Classical.

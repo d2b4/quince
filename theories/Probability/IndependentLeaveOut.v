@@ -40,6 +40,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations HPropLattice Subsets RangeSum Projective CRingTactic.
 From Quince.Reals Require Import Axioms Abs.
@@ -50,6 +51,11 @@ From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation Fi
   Independence IndependentProduct IndependentSelection.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
@@ -89,7 +95,7 @@ Qed.
 
 Section LeaveOut.
 
-  Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} {X : Type} `{IsSigmaAlgebra X}
+  Context `{HasTrChoice 0 nat} {X : Type} `{IsSigmaAlgebra X}
     (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}
     (f : nat -> X -> R) (hm : forall k, IsMeasurableMap (f k)) (hi : IndependentRVSeq P f)
     (n i : nat).
@@ -168,7 +174,7 @@ End LeaveOut.
 
 Section Moments.
 
-  Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} {X : Type} `{IsSigmaAlgebra X}
+  Context `{HasTrChoice 0 nat} {X : Type} `{IsSigmaAlgebra X}
     (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}.
 
   (** For a bounded continuous [u], [E [u (Sᵢ) Xᵢ] = E u (Sᵢ) E Xᵢ]
@@ -231,3 +237,5 @@ Example all_but_at : all_but 2 2 = false := idpath.
 Example leave_out_sum_two {X : Type} (f : nat -> X -> R) (x : X)
   : leave_out_sum f 2 0 x = 0 + 0 + f 1%nat x
   := idpath.
+
+End Classical.

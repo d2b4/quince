@@ -37,6 +37,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Fin FinNat Operations Notations Lattice BoundedLattice HPropLattice
   Subsets Update Projective.
@@ -47,6 +48,11 @@ From Quince.Probability Require Import ProbabilityMeasure FiniteSelection Indepe
   IndependentSample IndependentGenerated FibreSelection.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
@@ -61,7 +67,7 @@ Definition group_event {X : Type} (Z : nat -> X -> R) (c : nat -> nat) (n i : na
         * (U = sel_inter (fun j => preimage (Z j) (A j)) (fibre_sel c i) n))%type}.
 
 (** With no coordinates, the one event of a label is [⊤]. *)
-Example group_event_none `{Funext} `{ExcludedMiddle} {X : Type} (Z : nat -> X -> R)
+Example group_event_none `{Funext} {X : Type} (Z : nat -> X -> R)
   (c : nat -> nat) (i : nat)
   : group_event Z c 0 i ⊤
   := ((fun _ => ⊤); ((fun _ => measurable_top), idpath)).
@@ -76,7 +82,7 @@ Example group_vec_at {X : Type} (Z : nat -> X -> R) (x : X)
   : group_vec Z (fun _ => 0%nat) 1 0 x (inr tt) = Z 0%nat x
   := idpath.
 
-Lemma sel_inter_top `{Univalence} {X : Type} (s : nat -> Bool) (N : nat)
+Lemma sel_inter_top {X : Type} (s : nat -> Bool) (N : nat)
   : sel_inter (fun _ => (⊤ : X -> HProp)) s N = ⊤.
 Proof.
   induction N as [| N IH]; [reflexivity |].
@@ -85,7 +91,7 @@ Qed.
 
 Section Group.
 
-  Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} {X : Type} `{IsSigmaAlgebra X}
+  Context `{HasTrChoice 0 nat} {X : Type} `{IsSigmaAlgebra X}
     (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}
     (Z : nat -> X -> R) (mz : forall k, IsMeasurableMap (Z k)) (hi : IndependentRVSeq P Z)
     (c : nat -> nat) (n : nat).
@@ -196,3 +202,5 @@ Section Group.
   Qed.
 
 End Group.
+
+End Classical.

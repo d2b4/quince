@@ -27,6 +27,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Subsets CRingTactic.
 From Quince.Reals Require Import Axioms Derived Abs.
@@ -41,6 +42,11 @@ Local Open Scope hierarchy_scope.
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 (** * 1. The expectation *)
 
 Definition pmeasure {X : Type} (P : (X -> HProp) -> R) : (X -> HProp) -> ennreal
@@ -54,17 +60,17 @@ Global Instance ismeasure_pmeasure {X : Type} `{IsSigmaAlgebra X} (P : (X -> HPr
   : IsMeasure (pmeasure P)
   := ismeasure_of_finite P.
 
-Definition expectation `{Univalence} `{ExcludedMiddle} {X : Type} `{Measurable X}
+Definition expectation {X : Type} `{Measurable X}
   (P : (X -> HProp) -> R) (f : X -> R) : R
   := integral (pmeasure P) f.
 
-Example expectation_at `{Univalence} `{ExcludedMiddle} {X : Type} `{Measurable X}
+Example expectation_at {X : Type} `{Measurable X}
   (P : (X -> HProp) -> R) (f : X -> R)
   : expectation P f = integral (fun U => of_real (P U)) f := idpath.
 
 Section Expectation.
 
-  Context `{Univalence} `{ExcludedMiddle} {X : Type} `{IsSigmaAlgebra X}
+  Context {X : Type} `{IsSigmaAlgebra X}
     (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}.
 
   (** * 2. Linearity and monotonicity *)
@@ -150,11 +156,16 @@ Section Expectation.
 
 End Expectation.
 
+End Classical.
+
 (** [apply] leaves the instance [IsProbabilityMeasure P] as a goal. *)
 #[export] Hint Extern 1 (le zero (expectation _ _)) =>
   apply expectation_nonneg; [exact _ | intro; cbn beta; positivity] : positivity.
 
-Example positivity_expectation `{Univalence} `{ExcludedMiddle} {X : Type} `{IsSigmaAlgebra X}
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
+Example positivity_expectation {X : Type} `{IsSigmaAlgebra X}
   (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P} (f : X -> R)
   : 0 ≤ expectation P (fun x => f x * f x).
 Proof. positivity. Qed.
@@ -163,7 +174,7 @@ Proof. positivity. Qed.
 
 Section Law.
 
-  Context `{Univalence} `{ExcludedMiddle} {X : Type} `{IsSigmaAlgebra X}
+  Context {X : Type} `{IsSigmaAlgebra X}
     (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P} (f : X -> R) `{!IsMeasurableMap f}.
 
   (** The law of [f], read in [[0, ∞]], is the image of [pmeasure P]. *)
@@ -186,3 +197,5 @@ Section Law.
   Proof. exact (integrable_of_pushforward f (pmeasure P) g). Qed.
 
 End Law.
+
+End Classical.

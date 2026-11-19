@@ -13,11 +13,17 @@
     a step of the stated theorem's proof); see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import Operations Notations CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Order Inequalities.
 From Quince.Analysis Require Import Exp Ln.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** The log-odds (logit) of a probability. *)
 Definition log_odds (p : R) : R := ln (p / (1 - p)).
@@ -36,3 +42,5 @@ Proof.
   assert (Hone : 0 < 1 - p + p). { refine (Rlt_rewrite_r _ Rlt_0_1). cring_paths. }
   unfold log_odds. rewrite (exp_ln _ Hq). cfield_lra.
 Qed.
+
+End Classical.

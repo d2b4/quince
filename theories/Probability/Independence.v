@@ -21,6 +21,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core Universes.TruncType ExcludedMiddle
   Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Lattice BoundedLattice HPropLattice Subsets CRingTactic.
@@ -29,6 +30,11 @@ From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel FiniteMeasur
 From Quince.Probability Require Import FiniteSelection ProbabilityMeasure RandomVariable.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 #[local] Existing Instance measurable_R.
 
@@ -52,7 +58,7 @@ Example mutuallyindependent_at {X : Type} (P : (X -> HProp) -> R) (U : nat -> X 
 
 Section Events.
 
-  Context `{Univalence} `{ExcludedMiddle} {X : Type} `{IsSigmaAlgebra X}
+  Context {X : Type} `{IsSigmaAlgebra X}
     (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}.
 
   Lemma independent_sym (U V : X -> HProp) (h : IndependentEvents P U V)
@@ -141,7 +147,7 @@ Example independentrvseq_at {X : Type} (P : (X -> HProp) -> R) (f : nat -> X -> 
 
 Section RandomVariables.
 
-  Context `{Univalence} `{ExcludedMiddle} {X : Type} `{IsSigmaAlgebra X}
+  Context {X : Type} `{IsSigmaAlgebra X}
     (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}.
 
   Theorem independent_seq_pair (f : nat -> X -> R) (h : IndependentRVSeq P f) (i j : nat)
@@ -172,3 +178,5 @@ Section RandomVariables.
   Proof. intros A mA. exact (hi (fun k => preimage (h k) (A k)) (fun k => hh k _ (mA k))). Qed.
 
 End RandomVariables.
+
+End Classical.

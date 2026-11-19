@@ -22,6 +22,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core Universes.TruncType ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Orders
  HPropLattice CRingTactic.
@@ -31,6 +32,11 @@ From Quince.Analysis Require Import FunctionLimits Continuity.
 From Quince.Measure Require Import IndicatorReal Borel.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. The ramp *)
 
@@ -78,7 +84,7 @@ End Ramp.
 
 Section Indicators.
 
-  Context `{ExcludedMiddle} (a b : R) (hab : a < b).
+  Context (a b : R) (hab : a < b).
 
   Lemma rind_le_ramp (x : R) : rind (ray_le a) x ≤ ramp a b x.
   Proof.
@@ -101,3 +107,5 @@ End Indicators.
 Example ramp_at (a b x : R) : ramp a b x = clamp 0 1 (/ (b - a) * (b - x)) := idpath.
 
 Example ramp_zero_one_at_zero : ramp 0 1 0 = 1 := ramp_left 0 1 Rlt_0_1 0 (Rle_refl 0).
+
+End Classical.

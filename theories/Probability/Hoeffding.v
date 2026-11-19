@@ -28,6 +28,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations HPropLattice Subsets
  RangeSum CRingTactic CFieldTactic.
@@ -40,20 +41,25 @@ From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation In
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 (** The centred sum [Σ_{k < n} (f k - E f k)]. *)
-Definition centred_sum `{Univalence} `{ExcludedMiddle} {X : Type} `{Measurable X}
+Definition centred_sum {X : Type} `{Measurable X}
   (P : (X -> HProp) -> R) (f : nat -> X -> R) (n : nat) (x : X) : R
   := sum_range (fun k => f k x - expectation P (f k)) n.
 
-Example centred_sum_zero `{Univalence} `{ExcludedMiddle} {X : Type} `{Measurable X}
+Example centred_sum_zero {X : Type} `{Measurable X}
   (P : (X -> HProp) -> R) (f : nat -> X -> R) (x : X)
   : centred_sum P f 0 x = 0 := idpath.
 
 Section Hoeffding.
 
-  Context `{Univalence} `{ExcludedMiddle} {X : Type} `{IsSigmaAlgebra X}
+  Context {X : Type} `{IsSigmaAlgebra X}
     (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}.
 
   (** * 1. Sums of independent sub-Gaussian variables *)
@@ -167,3 +173,5 @@ Section Hoeffding.
   Qed.
 
 End Hoeffding.
+
+End Classical.

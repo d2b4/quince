@@ -13,11 +13,17 @@
     the stated theorem in terms of moments); see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import Operations Notations CRingTactic.
 From Quince.Reals Require Import Axioms Order.
 From Quince.StatsBook Require Import StatsLibCov.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 Theorem var_sum : forall E_X2 E_X E_Y2 E_Y E_XY : R,
   variance (E_X2 + 2 * E_XY + E_Y2) (E_X + E_Y) =
@@ -25,3 +31,5 @@ Theorem var_sum : forall E_X2 E_X E_Y2 E_Y E_XY : R,
 Proof.
   intros ? ? ? ? ?. unfold variance, cov. cring_paths.
 Qed.
+
+End Classical.

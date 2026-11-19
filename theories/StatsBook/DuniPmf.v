@@ -16,12 +16,18 @@
     see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations CRingTactic CFieldTactic.
 From Quince.Hierarchy Require Import RangeSum.
 From Quince.Reals Require Import Axioms Order Inequalities Sum.
 From Quince.StatsBook Require Import StatsLibPMF.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** The mass function: every outcome in {0, ..., n} has mass 1 / (n + 1). *)
 Definition duni_pmf (n : nat) (_ : nat) : R := 1 / INR (S n).
@@ -56,3 +62,5 @@ Proof.
   refine (sum_eq _ (fun i => (1 / INR (S n) * INR i)%hierarchy) n (fun i _ => _) @ _); [cring_paths |].
   rewrite sum_f_R0_scal, sum_f_R0_INR. change (INR (S n)) with (1 + INR n). cfield_lra.
 Qed.
+
+End Classical.

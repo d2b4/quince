@@ -23,6 +23,7 @@
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders CRingTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities.
@@ -30,6 +31,11 @@ From Quince.Numbers Require Import Linarith.
 From Quince.Probability Require Import Upcrossings Oscillation.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 Section UpcrossingCount.
 
@@ -93,7 +99,7 @@ Section UpcrossingCount.
     destruct IH as [m e]. exact (S m; ap S e).
   Qed.
 
-  Theorem upc_count_unbounded `{ExcludedMiddle} (c : crosses_often y a b) (k : nat)
+  Theorem upc_count_unbounded (c : crosses_often y a b) (k : nat)
     : merely {n : nat & INR k ≤ upc_count a b y n}.
   Proof.
     induction k as [| k IH]; [exact (tr (O; Rle_refl 0)) |].
@@ -106,7 +112,7 @@ Section UpcrossingCount.
 
   (** * 3. A bounded count *)
 
-  Corollary not_crosses_often `{ExcludedMiddle} (c : R) (hc : forall n, upc_count a b y n ≤ c)
+  Corollary not_crosses_often (c : R) (hc : forall n, upc_count a b y n ≤ c)
     : ~ crosses_often y a b.
   Proof.
     intros co. pose proof (archimedes c) as t. strip_truncations. destruct t as [k hk].
@@ -115,3 +121,5 @@ Section UpcrossingCount.
   Qed.
 
 End UpcrossingCount.
+
+End Classical.

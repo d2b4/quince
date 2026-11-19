@@ -22,6 +22,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core Universes.TruncType ExcludedMiddle
   Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations HPropLattice Subsets Projective.
@@ -32,13 +33,18 @@ From Quince.Probability Require Import FiniteSelection ProbabilityMeasure Lebesg
   Independence IndependentSample FiniteCylinders.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 #[local] Existing Instance measurable_R.
 
 (** * 1. Permuting the first places of an independent sample *)
 
 Section Exchange.
 
-  Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} {X Z : Type} `{IsSigmaAlgebra X}
+  Context `{HasTrChoice 0 nat} {X Z : Type} `{IsSigmaAlgebra X}
     `{IsSigmaAlgebra Z} (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}
     (z : nat -> X -> Z) (mz : forall k, IsMeasurableMap (z k))
     (hi : IndependentSeq P z) (hl : IdenticalLaws P z).
@@ -137,3 +143,5 @@ Section Exchange.
   Qed.
 
 End Exchange.
+
+End Classical.

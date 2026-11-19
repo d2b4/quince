@@ -27,6 +27,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders Subsets CRingTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Dist MinMax.
@@ -39,12 +40,17 @@ From Quince.Probability Require Import ProbabilityMeasure RandomVariable Lebesgu
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 
 Section SlutskyLaw.
 
-  Context `{Univalence} `{ExcludedMiddle} {X : Type} `{IsSigmaAlgebra X}
+  Context {X : Type} `{IsSigmaAlgebra X}
     (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}.
 
   (** * 1. The product at law level *)
@@ -126,7 +132,7 @@ End SlutskyLaw.
 (** * 3. Examples *)
 
 (** A constant sequence converges in probability to its value. *)
-Example converges_in_probability_const `{Univalence} `{ExcludedMiddle} {X : Type}
+Example converges_in_probability_const {X : Type}
   `{IsSigmaAlgebra X} (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P} (f0 : X -> R)
   `{!IsMeasurableMap f0}
   : converges_in_probability P (fun _ => f0) f0.
@@ -136,3 +142,5 @@ Proof.
   intros x _ eps pe. apply tr. exists O. intros n _. unfold Rdist.
   assert (z : f0 x - f0 x = 0) by cring_paths. rewrite z, Rabs_R0. exact pe.
 Qed.
+
+End Classical.

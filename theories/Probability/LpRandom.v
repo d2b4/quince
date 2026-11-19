@@ -25,6 +25,7 @@
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Orders CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs.
@@ -35,6 +36,11 @@ From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal
 From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 #[local] Existing Instance measurable_R.
 
@@ -49,7 +55,7 @@ Qed.
 
 Section LpRandom.
 
-  Context `{Univalence} `{ExcludedMiddle} {X : Type} `{IsSigmaAlgebra X}
+  Context {X : Type} `{IsSigmaAlgebra X}
     (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}.
 
   (** * 1. The inclusion *)
@@ -138,3 +144,5 @@ Section LpRandom.
   Qed.
 
 End LpRandom.
+
+End Classical.

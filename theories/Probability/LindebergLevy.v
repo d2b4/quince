@@ -24,6 +24,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Orders RangeSum Projective CRingTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities.
@@ -35,6 +36,11 @@ From Quince.Probability Require Import ProbabilityMeasure RandomVariable Lebesgu
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 
@@ -42,7 +48,7 @@ Local Open Scope hierarchy_scope.
 
 Section InLaw.
 
-  Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} {X : Type} `{IsSigmaAlgebra X}
+  Context `{HasTrChoice 0 nat} {X : Type} `{IsSigmaAlgebra X}
     (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}.
 
   #[local] Existing Instance measurable_std_normal_density.
@@ -70,13 +76,13 @@ Section InLaw.
                 = (fun m => expectation P (fun x => h (row_sum (F m) (len m) x)))).
     { apply path_forall. intro m. exact (expectation_law P _ h). }
     rewrite e.
-    exact (lindeberg_clt P F len hm hi hint1 hint2 hmean hvar hL h h' hd Hb Hd hb hb1 c hN).
+    exact (lindeberg_clt (HasTrChoice0 := HasTrChoice0) P F len hm hi hint1 hint2 hmean hvar hL h h' hd Hb Hd hb hb1 c hN).
   Qed.
 
 End InLaw.
 
 (** [x ↦ g x / a / b] is measurable. *)
-Lemma measurable_div_div `{Univalence} `{ExcludedMiddle} {X : Type} `{IsSigmaAlgebra X}
+Lemma measurable_div_div {X : Type} `{IsSigmaAlgebra X}
   (g : X -> R) `{!IsMeasurableMap g} (a b : R)
   : IsMeasurableMap (fun x => g x / a / b).
 Proof.
@@ -86,7 +92,7 @@ Qed.
 
 Section Levy.
 
-  Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} {X : Type} `{IsSigmaAlgebra X}
+  Context `{HasTrChoice 0 nat} {X : Type} `{IsSigmaAlgebra X}
     (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}.
 
   (** The Lindeberg–Lévy theorem: for i.i.d. [f k] with mean [0] and
@@ -174,3 +180,5 @@ Section Levy.
   Qed.
 
 End Levy.
+
+End Classical.

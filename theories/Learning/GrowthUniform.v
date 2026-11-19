@@ -55,7 +55,7 @@ Section Deviation.
     (err : nat -> Z -> HProp) (merr : forall i, is_measurable (err i)).
 
   Local Notation mu := (pmeasure P).
-  #[local] Instance ismeasure_dev : IsMeasure mu := @ismeasure_pmeasure X _ _ P _.
+  #[local] Instance ismeasure_dev : IsMeasure mu := ismeasure_pmeasure (X := X) P.
 
   Local Notation risk01 := (risk P z (loss01 err)).
   Local Notation emp01 := (emp_risk z (loss01 err)).

@@ -25,6 +25,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations HPropLattice RangeSum CFieldTactic CRingTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle.
@@ -37,10 +38,15 @@ From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation Ma
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 #[local] Existing Instance measurable_R.
 Section Azuma.
 
-  Context `{Univalence} `{ExcludedMiddle} {X : Type} `{IsSigmaAlgebra X}
+  Context {X : Type} `{IsSigmaAlgebra X}
     (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}
     (F : nat -> (X -> HProp) -> Type) `{!IsFiltration F}
     (Y : nat -> X -> R) `{!IsMartingale (pmeasure P) F Y}.
@@ -137,7 +143,7 @@ Section Azuma.
         { apply path_forall. intros x. unfold W, increment. rewrite <- exp_plus. apply ap.
           cring_paths. }
         rewrite q.
-        pose proof (measurable_exp_scal (H1 := F n) (H2 := filtration_sigma n) lam
+        pose proof (measurable_exp_scal (H := F n) (H0 := filtration_sigma n) lam
                       (fun x => Y n x - Y 0 x) (IsMeasurableMap0 := measurable_diff n)) as mW.
         pose proof (cond_hoeffding P (F n) (filtration_sigma n) (filtration_sub n) (increment n)
                       (a n) (b n) (hab n) (hd n) (increment_sets n) W mW
@@ -220,3 +226,5 @@ Section Azuma.
   Qed.
 
 End Azuma.
+
+End Classical.

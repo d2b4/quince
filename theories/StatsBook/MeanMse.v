@@ -14,11 +14,17 @@
     the stated theorem in terms of moments); see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import Operations Notations CRingTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities.
 From Quince.StatsBook Require Import StatsLibCov.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** The mean squared error of the constant c: E[(X - c)^2] expanded. *)
 Definition mse_at (E_X2 E_X c : R) : R := E_X2 - 2 * c * E_X + c * c.
@@ -41,3 +47,5 @@ Proof.
             (Rplus_le_compat_l (variance E_X2 E_X) 0 _ (Rle_0_sqr (c - E_X)))).
   cring_paths.
 Qed.
+
+End Classical.

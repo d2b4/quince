@@ -29,6 +29,7 @@
 
     License: MIT (this repository's LICENSE). *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Orders CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle Dist MinMax.
@@ -38,9 +39,13 @@ From Quince.Probability Require Import Density NormalDensity NormalTail SteinBou
 From Quince.Numbers Require Import Linarith.
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 Section SteinSolution.
 
-  Context `{ExcludedMiddle}.
 
   (** * 1. Integrals from the limits of a primitive *)
 
@@ -212,3 +217,5 @@ Section SteinSolution.
     : stein_d2 h c h' f w = f w + w * stein_d1 h c f w + h' w := idpath.
 
 End SteinSolution.
+
+End Classical.

@@ -17,11 +17,17 @@
     see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import Operations Notations.
 From Quince.Reals Require Import Axioms Order.
 From Quince.StatsBook Require Import CmiMcde.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** The algebra is that of [CmiMcde], the continuous case. *)
 Theorem dmi_mce : forall MI H_X H_Y H_XgY H_YgX H_XY : R,
@@ -30,3 +36,5 @@ Theorem dmi_mce : forall MI H_X H_Y H_XgY H_YgX H_XY : R,
   H_XY = H_X + H_YgX ->
   (MI = H_X - H_XgY) * (MI = H_Y - H_YgX).
 Proof. exact cmi_mcde. Qed.
+
+End Classical.

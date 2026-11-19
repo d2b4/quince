@@ -16,6 +16,7 @@
     an identity behind the stated theorem); see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Spaces.Nat.Core.
 From Quince.Hierarchy Require Import List ListTheory Operations Notations.
 From Quince.Combinatorics Require Import ListSum ListSumMap ListConcat.
@@ -23,6 +24,11 @@ From Quince.Reals Require Import Axioms Order Inequalities.
 From Quince.StatsBook Require Import StatsLibList.
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** Each group's sum of squares about a constant decomposes about its
     mean. *)
@@ -45,3 +51,5 @@ Proof.
            (fun g => INR (length g) * (overall_mean groups - mean g)
                      * (overall_mean groups - mean g)) groups).
 Qed.
+
+End Classical.

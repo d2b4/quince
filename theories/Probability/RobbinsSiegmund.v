@@ -30,6 +30,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Subsets
  RangeSum CRingTactic.
@@ -44,13 +45,18 @@ From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation Va
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 #[local] Existing Instance measurable_R.
 
 (** * 1. The submartingale *)
 
 Section RobbinsSiegmund.
 
-  Context `{Univalence} `{ExcludedMiddle} {X : Type} `{IsSigmaAlgebra X}
+  Context {X : Type} `{IsSigmaAlgebra X}
     (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}
     (F : nat -> (X -> HProp) -> Type) `{!IsFiltration F}
     (V Z : nat -> X -> R) `{!IsProcess (pmeasure P) F V} `{!IsProcess (pmeasure P) F Z}
@@ -182,3 +188,5 @@ Section RobbinsSiegmund.
   Qed.
 
 End RobbinsSiegmund.
+
+End Classical.

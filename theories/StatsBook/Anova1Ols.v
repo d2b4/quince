@@ -13,6 +13,7 @@
     the stated theorem's minimising property, not uniqueness); see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Spaces.Nat.Core.
 From Quince.Hierarchy Require Import List ListTheory Operations Notations.
 From Quince.Combinatorics Require Import ListSum.
@@ -20,6 +21,11 @@ From Quince.Reals Require Import Axioms Derived Order Inequalities.
 From Quince.StatsBook Require Import StatsLibList MeanMinimizesSse.
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** The residual sum of squares of the groups about their parameters,
     paired by Hierarchy/List's [list_map2]; unequal lengths truncate. *)
@@ -45,3 +51,5 @@ Proof.
     exact (Rplus_le_compat _ _ _ _ (mean_minimizes_sse g mu (Hpos g (inl idpath)))
              (IH mus (path_nat_succ _ _ Hlen) (fun g' i => Hpos g' (inr i)))).
 Qed.
+
+End Classical.

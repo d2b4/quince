@@ -21,6 +21,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core Universes.TruncType ExcludedMiddle
   Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations HPropLattice CompleteLattice Subsets CRingTactic.
@@ -31,6 +32,11 @@ From Quince.Measure Require Import SigmaAlgebra FiniteMeasure MeasureMonotone Me
 From Quince.Probability Require Import ProbabilityMeasure RandomVariable.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
@@ -47,7 +53,7 @@ Example distribution_function_law {X : Type} (P : (X -> HProp) -> R) (f : X -> R
 
 Section Distribution.
 
-  Context `{Univalence} `{ExcludedMiddle} (Q : (R -> HProp) -> R) `{!IsProbabilityMeasure Q}.
+  Context (Q : (R -> HProp) -> R) `{!IsProbabilityMeasure Q}.
 
   Let F := distribution_function Q.
 
@@ -116,3 +122,5 @@ Section Distribution.
   Qed.
 
 End Distribution.
+
+End Classical.

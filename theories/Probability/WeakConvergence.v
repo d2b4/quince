@@ -32,6 +32,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice.
 From Quince.Reals Require Import Axioms Abs.
@@ -42,23 +43,27 @@ From Quince.Probability Require Import ProbabilityMeasure RandomVariable Lebesgu
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 
 (** * 1. Weak convergence and convergence in distribution *)
 
-Definition weak_conv `{Univalence} `{ExcludedMiddle} (Q : nat -> (R -> HProp) -> R)
+Definition weak_conv (Q : nat -> (R -> HProp) -> R)
   (Q0 : (R -> HProp) -> R) : Type
   := forall g : R -> R, (forall x, continuity_pt g x) -> forall c : R, (forall x, Rabs (g x) ≤ c)
      -> Un_cv (fun n => expectation (Q n) g) (expectation Q0 g).
 
-Definition converges_in_distribution `{Univalence} `{ExcludedMiddle} {X : Type} `{Measurable X}
+Definition converges_in_distribution {X : Type} `{Measurable X}
   (P : (X -> HProp) -> R) (f : nat -> X -> R) (f0 : X -> R) : Type
   := weak_conv (fun n => law P (f n)) (law P f0).
 
 Section Weak.
 
-  Context `{Univalence} `{ExcludedMiddle}.
 
   (** A continuous function on the reals is Borel measurable. *)
   Definition measurable_continuous_R (g : R -> R) (cg : forall x, continuity_pt g x)
@@ -109,16 +114,18 @@ End Weak.
 
 (** * 4. Examples *)
 
-Example weak_conv_at `{Univalence} `{ExcludedMiddle} (Q : nat -> (R -> HProp) -> R)
+Example weak_conv_at (Q : nat -> (R -> HProp) -> R)
   (Q0 : (R -> HProp) -> R)
   : weak_conv Q Q0
     = forall g : R -> R, (forall x, continuity_pt g x) -> forall c : R, (forall x, Rabs (g x) ≤ c)
       -> Un_cv (fun n => expectation (Q n) g) (expectation Q0 g)
   := idpath.
 
-Example converges_in_distribution_self `{Univalence} `{ExcludedMiddle} {X : Type}
+Example converges_in_distribution_self {X : Type}
   `{IsSigmaAlgebra X} (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P} (f0 : X -> R)
   `{!IsMeasurableMap f0}
   : converges_in_distribution P (fun _ => f0) f0
   := converges_in_distribution_of_pointwise P (fun _ => f0) f0
        (fun x => Un_cv_const (f0 x)).
+
+End Classical.

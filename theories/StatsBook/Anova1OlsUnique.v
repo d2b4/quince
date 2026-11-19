@@ -17,12 +17,18 @@
     the uniqueness of the stated estimates); see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Spaces.Nat.Core.
 From Quince.Hierarchy Require Import List ListTheory Notations CRingTactic.
 From Quince.Reals Require Import Axioms Derived Order.
 From Quince.StatsBook Require Import StatsLibList MeanMinimizesSse Anova1Ols.
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** The residual sum of squares at parameters other than the group
     means is never equal to its value at the means. *)
@@ -72,3 +78,5 @@ Proof.
   - apply Hmin. unfold optimal_mus. exact (length_list_map _ _)^.
   - exact (anova1_ols_minimizes_rss groups mus Hlen Hpos).
 Qed.
+
+End Classical.

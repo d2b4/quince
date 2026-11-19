@@ -33,6 +33,7 @@
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice OrderedSquares CRingTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle MinMax.
@@ -46,12 +47,17 @@ From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation.
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 #[local] Existing Instance measurable_R.
 
 (** * 1. The clamp to [[0, 1]] *)
 
 Section Clamp.
-  Context `{Univalence} `{ExcludedMiddle} {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}.
+  Context {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}.
 
   Lemma measurable_unit_clamp (f : X -> R) `{!IsMeasurableMap f}
     : IsMeasurableMap (fun x => clamp 0 1 (f x)).
@@ -61,7 +67,7 @@ End Clamp.
 (** * 2. The second moment of the noise *)
 
 Section Moment.
-  Context `{Univalence} `{ExcludedMiddle} {X : Type} `{IsSigmaAlgebra X}
+  Context {X : Type} `{IsSigmaAlgebra X}
     (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}
     (G : (X -> HProp) -> Type) (sG : @IsSigmaAlgebra X G) (sub : forall U, G U -> is_measurable U).
 
@@ -112,3 +118,5 @@ Proof. apply clamp_above; linarith. Qed.
 (** Below [0] the clamp is [0]. *)
 Example unit_clamp_neg_one : clamp 0 1 (- (1 : R)) = 0.
 Proof. apply clamp_below. linarith. Qed.
+
+End Classical.

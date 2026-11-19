@@ -20,6 +20,7 @@
 
     License: MIT (this repository's LICENSE). *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities.
@@ -27,6 +28,11 @@ From Quince.Analysis Require Import Exp Ln ImproperExp Integral IntegralPiecewis
   ImproperPiecewise.
 From Quince.Probability Require Import Density UniformDensity ExponentialDensity.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. The integrand and the entropy *)
 
@@ -89,7 +95,7 @@ Qed.
 
 Section Exponential.
 
-  Context `{ExcludedMiddle} (lam : R) (hl : 0 < lam).
+  Context (lam : R) (hl : 0 < lam).
 
   Lemma expo_entropy_integrand (x : R)
     : lam * (x * expo lam x) + - ln lam * expo lam x = - xlogx (expo lam x).
@@ -111,3 +117,5 @@ Section Exponential.
   Qed.
 
 End Exponential.
+
+End Classical.

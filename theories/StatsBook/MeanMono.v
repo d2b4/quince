@@ -15,10 +15,16 @@
     see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import Operations Notations CRingTactic.
 From Quince.Reals Require Import Axioms Derived Order.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 Theorem mean_mono : forall E_X E_Y E_YmX : R,
   E_YmX = E_Y - E_X ->
@@ -32,3 +38,5 @@ Proof.
   refine (transport (fun w => _ ≤ w) _ H1).
   cring_paths.
 Qed.
+
+End Classical.

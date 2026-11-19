@@ -146,3 +146,11 @@ is written and when to add one.
   `bound.u2` (the predicates of `bound`) in the other, and two global
   levels do not unify. A constraint between them in Reals/Dedekind does
   not help (backlog, 2026-11-18, Measure/ContinuousDense).
+  Where the fixed lemma only rewrites, use the lemma it was proved from
+  in its place, whose universes are still free at the call:
+  `Probability/DensityMeasure`'s `integral_piece_cv` calls
+  `lebesgue_riemann` where it called `lebesgue_riemann_sym`. Likewise an
+  instance in the context can be passed over by search
+  (`HasTrChoice 0 nat`, `IsMeasure lebesgue`): give it by name or
+  `pose proof` it; and `ltac:(assumption)` can fail where `linarith`
+  finds the hypothesis (Probability/WeakConverse) (2026-11-18).

@@ -254,7 +254,7 @@ Section Bound.
     (m : nat) (hm : (0 < m)%nat).
 
   Local Notation mu := (pmeasure P).
-  #[local] Instance ismeasure_rad : IsMeasure mu := @ismeasure_pmeasure X _ _ P _.
+  #[local] Instance ismeasure_rad : IsMeasure mu := ismeasure_pmeasure (X := X) P.
   #[local] Instance issigmaalgebra_seq_bound : @IsSigmaAlgebra (nat -> Z) measurable_seq
     := issigmaalgebra_generated _.
   #[local] Instance measurable_seq_rad_at : IsMeasurableMap (seq_rad loss m) := measurable_seq_rad loss mloss m.

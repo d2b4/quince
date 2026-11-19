@@ -22,6 +22,7 @@
 
     License: MIT (this repository's LICENSE). *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Spaces.Nat.Core.
 From Quince.Hierarchy Require Import FinSets Operations Notations RangeSum CRingTactic.
 From Quince.Combinatorics Require Import FiniteTypes ListSum FiniteSum
@@ -29,6 +30,11 @@ From Quince.Combinatorics Require Import FiniteTypes ListSum FiniteSum
 From Quince.Reals Require Import Axioms Derived Order Inequalities Sum.
 From Quince.Probability Require Import FiniteSpace.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Expectation and its laws *)
 
@@ -95,3 +101,5 @@ Theorem expect_pmf_space (n : nat) (p : nat -> R) (hp : forall i, 0 ≤ p i)
   (hs : sum_f_R0 p n = 1) (g : nat -> R)
   : expect (pmf_space n p hp hs) (fun k => g (fin_to_nat k)) = sum_f_R0 (fun i => g i * p i) n.
 Proof. exact (fsum_fin (S n) _ @ sum_fin_range (fun i => g i * p i) (S n)). Qed.
+
+End Classical.

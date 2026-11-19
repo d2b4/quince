@@ -25,6 +25,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Subsets CFieldTactic CRingTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs.
@@ -36,16 +37,21 @@ From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation Ma
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 #[local] Existing Instance measurable_R.
 
 (** * 1. Sub-Gaussian random variables *)
 
-Definition SubGaussian `{Univalence} `{ExcludedMiddle} {X : Type} `{Measurable X}
+Definition SubGaussian {X : Type} `{Measurable X}
   (P : (X -> HProp) -> R) (f : X -> R) (s2 : R) : Type
   := forall lam : R, IsIntegrable (pmeasure P) (fun x => exp (lam * f x))
        * (expectation P (fun x => exp (lam * f x)) ≤ exp (lam * lam * s2 / 2)).
 
-Example subgaussian_at `{Univalence} `{ExcludedMiddle} {X : Type} `{Measurable X}
+Example subgaussian_at {X : Type} `{Measurable X}
   (P : (X -> HProp) -> R) (f : X -> R) (s2 : R)
   : SubGaussian P f s2
     = forall lam, IsIntegrable (pmeasure P) (fun x => exp (lam * f x))
@@ -54,7 +60,7 @@ Example subgaussian_at `{Univalence} `{ExcludedMiddle} {X : Type} `{Measurable X
 
 Section SubGaussian.
 
-  Context `{Univalence} `{ExcludedMiddle} {X : Type} `{IsSigmaAlgebra X}
+  Context {X : Type} `{IsSigmaAlgebra X}
     (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}.
 
   Global Instance measurable_exp_scal (lam : R) (f : X -> R) `{!IsMeasurableMap f}
@@ -197,3 +203,5 @@ Section SubGaussian.
   Qed.
 
 End SubGaussian.
+
+End Classical.

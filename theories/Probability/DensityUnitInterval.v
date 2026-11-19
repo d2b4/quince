@@ -29,6 +29,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Projective CRingTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities MinMax Archimedean.
@@ -44,12 +45,17 @@ From Quince.Probability Require Import UnitIntervalCuts.
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 
 Section DensityUnitInterval.
 
-  Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat}.
+  Context `{HasTrChoice 0 nat}.
 
   Context (g : R -> R) (hn : forall x, 0 < x -> x < 1 -> 0 ≤ g x)
     (hc : forall x, 0 < x -> x < 1 -> continuity_pt g x).
@@ -157,3 +163,5 @@ Section DensityUnitInterval.
   Qed.
 
 End DensityUnitInterval.
+
+End Classical.

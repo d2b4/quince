@@ -23,6 +23,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations BoundedLattice HPropLattice Subsets
   Projective.
@@ -32,6 +33,11 @@ From Quince.Probability Require Import FiniteSelection Independence FibreSelecti
   IndependentGroup.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
@@ -60,7 +66,7 @@ Qed.
 
 Section Reindex.
 
-  Context `{Univalence} {X : Type} (P : (X -> HProp) -> R) (Z : nat -> X -> R)
+  Context {X : Type} (P : (X -> HProp) -> R) (Z : nat -> X -> R)
     (hi : IndependentRVSeq P Z).
 
   Theorem independent_seq_reindex (σ τ : nat -> nat) (hστ : forall k, τ (σ k) = k)
@@ -94,7 +100,7 @@ Section Reindex.
   Qed.
 
   (** With excluded middle, an injective [σ] has a left inverse. *)
-  Corollary independent_seq_inj `{ExcludedMiddle} (σ : nat -> nat)
+  Corollary independent_seq_inj (σ : nat -> nat)
     (inj : forall k k', σ k = σ k' -> k = k')
     : IndependentRVSeq P (fun k => Z (σ k)).
   Proof.
@@ -112,3 +118,5 @@ Section Reindex.
   Qed.
 
 End Reindex.
+
+End Classical.

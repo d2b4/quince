@@ -23,6 +23,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Subsets Projective CRingTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Dist Archimedean.
@@ -37,12 +38,17 @@ From Quince.Probability Require Import ProbabilityMeasure Density LebesgueExpect
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 
 Section DensityMeasure.
 
-  Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat}.
+  Context `{HasTrChoice 0 nat}.
 
   (** * 1. Pieces on symmetric intervals *)
 
@@ -83,7 +89,9 @@ Section DensityMeasure.
   Lemma integral_piece_cv (h : R -> R) `{!IsMeasurableMap h} (l : R) (hl : is_improper h l)
     : Un_cv (fun n => integral lebesgue (piece h (- INR n) (INR n))) l.
   Proof.
-    refine (Un_cv_ext _ _ _ (lebesgue_riemann_sym h (fst hl)) _).
+    (* [lebesgue_riemann_sym]'s statement fixes the universes of
+       [lebesgue] apart from this one's on the cuts; its proof does not. *)
+    refine (Un_cv_ext _ _ _ (fun n => lebesgue_riemann h (locally_bounded_riemann h (fst hl)) _ _ _) _).
     exact (improper_sym_cv h l hl (fun n => fst hl _ _ (sym_le n))).
   Qed.
 
@@ -173,3 +181,5 @@ Section DensityMeasure.
   Qed.
 
 End DensityMeasure.
+
+End Classical.

@@ -15,11 +15,17 @@
     the stated theorem for probabilities as real numbers); see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import Operations Notations CFieldTactic.
 From Quince.Reals Require Import Axioms Order.
 From Quince.StatsBook Require Import StatsLibRatios.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 Theorem prob_ind_A : forall P_A P_B P_AB : R,
   P_AB = P_A * P_B ->
@@ -38,3 +44,5 @@ Proof.
   intros ? ? ? H H0. unfold cond_prob. rewrite H. cfield_paths.
   exact H0.
 Qed.
+
+End Classical.

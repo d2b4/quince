@@ -14,11 +14,17 @@
     a step of the stated theorem's proof); see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import Operations Notations CRingTactic.
 From Quince.Reals Require Import Axioms Order.
 From Quince.StatsBook Require Import StatsLibCov.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** Model:
     - E_CovXYZ = E[Cov(X,Y|Z)]
@@ -35,3 +41,5 @@ Theorem cov_tot : forall E_XY E_X E_Y E_CovXYZ E_EXYZ_EYZZ E_EXZ E_EYZ : R,
 Proof.
   intros. unfold cov. rewrite X, X0, X1. cring_paths.
 Qed.
+
+End Classical.

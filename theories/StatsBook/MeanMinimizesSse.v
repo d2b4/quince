@@ -13,6 +13,7 @@
     LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Spaces.Nat.Core.
 From Quince.Hierarchy Require Import List ListTheory Operations Notations CRingTactic.
 From Quince.Combinatorics Require Import ListSum.
@@ -20,6 +21,11 @@ From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
 From Quince.StatsBook Require Import StatsLibList.
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 Theorem mean_minimizes_sse (l : list R) (c : R)
   : (0 < length l)%nat -> sse (mean l) l ≤ sse c l.
@@ -47,3 +53,5 @@ Proof.
   pose proof (OrderedSquares.square_zero _ Hsq) as Hz.
   refine ((_ @ ap (fun s => s + mean g) Hz) @ _); cring_paths.
 Qed.
+
+End Classical.

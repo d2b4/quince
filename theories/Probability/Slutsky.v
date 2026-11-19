@@ -35,6 +35,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders
  HPropLattice CRingTactic CFieldTactic.
@@ -48,12 +49,17 @@ From Quince.Probability Require Import ProbabilityMeasure RandomVariable Distrib
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 
 Section Slutsky.
 
-  Context `{Univalence} `{ExcludedMiddle} {X : Type} `{IsSigmaAlgebra X}
+  Context {X : Type} `{IsSigmaAlgebra X}
     (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}.
 
   (** * 1. Tightness *)
@@ -203,10 +209,12 @@ End Slutsky.
 
 (** Multipliers tending to one in probability keep the limit, as in a
     studentised statistic whose variance estimate is consistent. *)
-Example slutsky_mult_one `{Univalence} `{ExcludedMiddle} {X : Type} `{IsSigmaAlgebra X}
+Example slutsky_mult_one {X : Type} `{IsSigmaAlgebra X}
   (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P} (f g : nat -> X -> R)
   `{forall n, IsMeasurableMap (f n)} `{forall n, IsMeasurableMap (g n)}
   (f0 : X -> R) `{!IsMeasurableMap f0}
   (w : converges_in_distribution P f f0) (pg : converges_in_probability P g (fun _ => 1))
   : converges_in_distribution P (fun n x => f n x * g n x) (fun x => f0 x * 1)
   := slutsky_mult P f g f0 1 w pg.
+
+End Classical.

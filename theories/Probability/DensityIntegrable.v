@@ -23,6 +23,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Projective.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs.
@@ -35,12 +36,17 @@ From Quince.Probability Require Import Density LebesgueExpectation DensityMeasur
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 
 Section DensityIntegrable.
 
-  Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat}.
+  Context `{HasTrChoice 0 nat}.
 
   (** * 1. The Lebesgue integral of an improper integral *)
 
@@ -84,7 +90,7 @@ End DensityIntegrable.
 (** * 3. Examples *)
 
 (** The density itself is integrable under its own law. *)
-Example integrable_dprob_one `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat}
+Example integrable_dprob_one `{HasTrChoice 0 nat}
   (dd : Density) `{!IsMeasurableMap (dens dd)}
   : IsIntegrable (pmeasure (dprob dd)) (fun _ => 1).
 Proof.
@@ -92,3 +98,5 @@ Proof.
   refine (transport (fun f => is_improper f 1) _ (dens_total dd)).
   apply path_forall. intros x. exact (Rmult_1_l _)^.
 Qed.
+
+End Classical.

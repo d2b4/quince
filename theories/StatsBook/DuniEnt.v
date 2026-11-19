@@ -11,12 +11,18 @@
     the stated theorem); see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics.
 From Quince.Hierarchy Require Import Notations CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Order Inequalities Sum.
 From Quince.Analysis Require Import Ln.
 From Quince.StatsBook Require Import StatsLibEntropy DuniPmf.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** ln (1 / (n + 1)) = - ln (n + 1). *)
 Lemma ln_duni_pmf (n k : nat) : ln (duni_pmf n k) = - ln (INR (S n)).
@@ -41,3 +47,5 @@ Proof.
              (fun i _ => ap (fun w => duni_pmf n i * w) (ln_duni_pmf n i))).
   rewrite sum_cte. unfold duni_pmf. cfield_lra.
 Qed.
+
+End Classical.

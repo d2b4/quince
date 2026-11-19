@@ -14,11 +14,17 @@
     the stated theorem's algebra, in terms of moments); see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import Operations Notations CRingTactic.
 From Quince.Reals Require Import Axioms Order.
 From Quince.StatsBook Require Import StatsLibCov.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** Model: E_VarYX = E[Var(Y|X)], E_EYX2 = E[E[Y|X]^2], E_EYX = E[E[Y|X]].
     Hypotheses, from the tower property: E[Y] = E_EYX and
@@ -30,3 +36,5 @@ Theorem var_tot : forall E_Y2 E_Y E_VarYX E_EYX2 E_EYX : R,
 Proof.
   intros. unfold variance. rewrite X, X0. cring_paths.
 Qed.
+
+End Classical.

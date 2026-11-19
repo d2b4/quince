@@ -24,6 +24,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Subsets Projective DependentChoice
   RangeSum.
@@ -35,6 +36,11 @@ From Quince.Probability Require Import SequenceProduct InfiniteProduct InfiniteP
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 #[local] Existing Instance measurable_seq_small.
 #[local] Existing Instance measurable_ennreal.
 #[local] Existing Instance measurable_R.
@@ -42,7 +48,7 @@ Local Open Scope hierarchy_scope.
 (** * 1. Products of measurable maps *)
 
 Section Measurability.
-  Context `{Univalence} `{ExcludedMiddle} {T : Type} `{IsSigmaAlgebra T}
+  Context {T : Type} `{IsSigmaAlgebra T}
     {A : Type} `{IsSigmaAlgebra A}.
 
   (** A finite product of measurable maps into [ennreal] is measurable. *)
@@ -118,7 +124,7 @@ Section Measurability.
 End Measurability.
 
 (** The i.i.d. case, [P_t^∞ = P_t ⊗ P_t ⊗ …]. *)
-Corollary measurable_seq_iid_prod `{Univalence} `{ExcludedMiddle} {T : Type} `{IsSigmaAlgebra T}
+Corollary measurable_seq_iid_prod {T : Type} `{IsSigmaAlgebra T}
   {A : Type} `{IsSigmaAlgebra A} `{HasTrChoice 0 nat}
   `{HasDependentChoice (nat * (A * (nat -> (nat -> A) -> HProp)))}
   (P : T -> (A -> HProp) -> ennreal) (hP : forall t, IsMassOne (P t))
@@ -132,9 +138,11 @@ Qed.
 (** * 3. Examples *)
 
 (** The whole space is in the λ-system. *)
-Example prod_measurable_in_top `{Univalence} `{ExcludedMiddle} {T : Type} `{IsSigmaAlgebra T}
+Example prod_measurable_in_top {T : Type} `{IsSigmaAlgebra T}
   {A : Type} `{IsSigmaAlgebra A} `{HasTrChoice 0 nat}
   `{HasDependentChoice (nat * (A * (nat -> (nat -> A) -> HProp)))}
   (P : T -> nat -> (A -> HProp) -> ennreal) (hP : forall t k, IsMassOne (P t k)) (c : nat -> A)
   : prod_measurable_in P c ⊤
   := lambda_top (IsLambdaSystem := islambdasystem_prod_measurable_in P hP c).
+
+End Classical.

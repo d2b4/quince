@@ -7,10 +7,16 @@
     the stated theorem); see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import Operations Notations.
 From Quince.Reals Require Import Axioms.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** Covariance via partition: Cov(X,Y) = E[XY] - E[X]*E[Y]. *)
 Definition cov (E_XY E_X E_Y : R) : R :=
@@ -28,3 +34,5 @@ Definition var_centered (E_X2 E_X : R) : R :=
 (** Correlation coefficient: rho(X,Y) = Cov(X,Y) / (sigma_X * sigma_Y). *)
 Definition correlation (Cov_XY sigma_X sigma_Y : R) : R :=
   Cov_XY / (sigma_X * sigma_Y).
+
+End Classical.

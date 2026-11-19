@@ -23,6 +23,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core Universes.TruncType ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Orders
  HPropLattice Subsets CRingTactic CFieldTactic.
@@ -35,9 +36,14 @@ From Quince.Probability Require Import Weierstrass.
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 (** * 1. The absolute value by polynomials *)
 
-Lemma abs_polyfun_approx `{Funext} `{ExcludedMiddle} (M e : R) (p : 0 < e)
+Lemma abs_polyfun_approx `{Funext} (M e : R) (p : 0 < e)
   : merely {q : R -> R & (IsPolyFun q * forall t, Rabs t ≤ M -> Rabs (q t - Rabs t) < e)%type}.
 Proof.
   assert (cabs : forall t, continuity_pt Rabs t).
@@ -74,7 +80,7 @@ Qed.
 
 Section Lattice.
 
-  Context `{Funext} `{ExcludedMiddle} {X : Type} (d : X -> X -> R) `{!IsMetric d}.
+  Context `{Funext} {X : Type} (d : X -> X -> R) `{!IsMetric d}.
 
   #[local] Instance open_X_lattice : Open X := open_metric d.
   #[local] Existing Instance open_R.
@@ -125,3 +131,5 @@ Section Lattice.
   Qed.
 
 End Lattice.
+
+End Classical.

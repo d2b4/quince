@@ -32,6 +32,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations RangeSum Subsets NatSeq DependentChoice CRingTactic.
 From Quince.Reals Require Import Axioms Derived Inequalities.
@@ -42,6 +43,11 @@ From Quince.Measure Require Import SigmaAlgebra ExtendedReal ExtendedArith Exten
 From Quince.Probability Require Import SequenceProduct SequenceCylinder SequenceStep.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 #[local] Existing Instance measurable_seq_small.
 
@@ -84,7 +90,7 @@ Proof.
 Qed.
 
 Section Choice.
-  Context `{Univalence} `{ExcludedMiddle} {A : Type} `{IsSigmaAlgebra A}
+  Context {A : Type} `{IsSigmaAlgebra A}
     (mu : nat -> (A -> HProp) -> ennreal) (c : nat -> A) (hmu : forall k, IsMassOne (mu k)).
 
   Lemma ismassone_seq_shift (k j : nat) : IsMassOne (seq_shift k mu j).
@@ -168,7 +174,7 @@ End Choice.
 (** * 2. A pre-measure *)
 
 Section PreMeasure.
-  Context `{Univalence} `{ExcludedMiddle} {A : Type} `{IsSigmaAlgebra A}
+  Context {A : Type} `{IsSigmaAlgebra A}
     (mu : nat -> (A -> HProp) -> ennreal) (c : nat -> A) (hmu : forall k, IsMassOne (mu k)).
 
   Lemma seq_cyl_mass_bot : seq_cyl_mass mu c ⊥ = 0.
@@ -197,7 +203,7 @@ Section PreMeasure.
   Context `{HasDependentChoice (nat * (A * (nat -> (nat -> A) -> HProp)))}.
 
   Global Instance ispremeasure_seq_cyl_mass
-    : IsPreMeasure (@is_seq_cylinder _ _ A _) (seq_cyl_mass mu c).
+    : IsPreMeasure (is_seq_cylinder (A := A)) (seq_cyl_mass mu c).
   Proof.
     snapply Build_IsPreMeasure; [exact seq_cyl_mass_bot |].
     intros E cE dE cU.
@@ -255,9 +261,11 @@ Example seq_splice_zero {A : Type} (w v : nat -> A) : seq_splice 0 w v = v := id
 
 Example seq_shift_one {X : Type} (u : nat -> X) : seq_shift 1 u = seq_tail u := idpath.
 
-Example seq_stage_zero `{Univalence} `{ExcludedMiddle} {A : Type} `{IsSigmaAlgebra A}
+Example seq_stage_zero {A : Type} `{IsSigmaAlgebra A}
   (mu : nat -> (A -> HProp) -> ennreal) (c : nat -> A) (d : R) (E : nat -> (nat -> A) -> HProp)
   : seq_stage mu c d 0 E
     = Build_HProp (((forall N, is_seq_cylinder (E N)) * (forall N, subset (E (S N)) (E N)))
                    * (forall N, of_real (d * 1) ≤ seq_cyl_mass mu c (E N)))%type
   := idpath.
+
+End Classical.

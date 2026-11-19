@@ -29,6 +29,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Orders Subsets DecField CRingTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Archimedean Abs AbsTriangle Dist
@@ -41,6 +42,11 @@ From Quince.Probability Require Import ProbabilityMeasure ConvergenceInProbabili
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 
@@ -49,7 +55,7 @@ Definition inv_clip (h : R) : R := / Rmax h (/ 2).
 
 (** [|/ max h ½ - 1| ≤ 2 |h - 1|]: for [h ≥ ½], [|1/h - 1| = |1 - h| / h];
     below, [|2 - 1| = 1 < 2 |h - 1|]. *)
-Lemma inv_clip_dist `{ExcludedMiddle} (h : R) : Rdist (inv_clip h) 1 ≤ 2 * Rdist h 1.
+Lemma inv_clip_dist (h : R) : Rdist (inv_clip h) 1 ≤ 2 * Rdist h 1.
 Proof.
   assert (h2 : 0 < / 2) by exact (Rinv_pos _ Rlt_0_2).
   assert (i2 : / / 2 = 2) by exact (Rinv_involutive_pos _ Rlt_0_2).
@@ -72,7 +78,7 @@ Qed.
 
 Section ProbabilityAlgebra.
 
-  Context `{Univalence} `{ExcludedMiddle} {X : Type} `{IsSigmaAlgebra X}
+  Context {X : Type} `{IsSigmaAlgebra X}
     (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}.
 
   (** * 1. Events of vanishing probability *)
@@ -219,3 +225,5 @@ Proof.
   - exact (decfield_inv_one (A := R)).
   - pose proof (Rhalf_sum 1). pose proof (Rinv_pos _ Rlt_0_2). linarith.
 Qed.
+
+End Classical.

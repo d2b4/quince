@@ -29,6 +29,7 @@
 
     License: MIT (this repository's LICENSE). *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders RangeSum Projective CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle Archimedean.
@@ -38,6 +39,11 @@ From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation In
   VarianceSum IndependentLeaveOut SteinRow.
 From Quince.Numbers Require Import Linarith.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
@@ -50,7 +56,7 @@ Definition normalized_sum {X : Type} (f : nat -> X -> R) (n : nat) (x : X) : R
 
 Section SteinStep.
 
-  Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} {X : Type} `{IsSigmaAlgebra X}
+  Context `{HasTrChoice 0 nat} {X : Type} `{IsSigmaAlgebra X}
     (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}
     (f : nat -> X -> R) (hm : forall k, IsMeasurableMap (f k)) (hi : IndependentRVSeq P f)
     (beta : R)
@@ -223,3 +229,5 @@ Example normalized_sum_one {X : Type} (f : nat -> X -> R) (x : X)
 Example normalized_sum_two {X : Type} (f : nat -> X -> R) (x : X)
   : normalized_sum f 2 x = (0 + f 0%nat x + f 1%nat x) / sqrt (INR 2)
   := idpath.
+
+End Classical.

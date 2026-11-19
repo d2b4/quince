@@ -10,11 +10,17 @@
     the stated theorem); see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import Operations Notations CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Order Inequalities.
 From Quince.Analysis Require Import Exp Ln.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** With equal priors and p(m1|y) + p(m2|y) = 1, the posterior odds
     p(m1|y) / p(m2|y) = BF give p(m1|y) = BF / (BF + 1). The two-model
@@ -45,3 +51,5 @@ Proof.
   intros P_m1 P_m2 LBF Hsum Hodds.
   exact (pmp_bf_equal_priors P_m1 P_m2 (exp LBF) Hsum Hodds (exp_pos LBF)).
 Qed.
+
+End Classical.

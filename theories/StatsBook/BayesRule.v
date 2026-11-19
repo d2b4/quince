@@ -13,11 +13,17 @@
     the stated theorem); see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import Operations Notations CFieldTactic.
 From Quince.Reals Require Import Axioms Order.
 From Quince.StatsBook Require Import StatsLibRatios.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** Bayes' theorem: P(A|B) = P(B|A) * P(A) / P(B). *)
 Theorem bayes_rule : forall (P_AB P_A P_B : R),
@@ -27,3 +33,5 @@ Proof.
   intros P_AB P_A P_B HA HB.
   unfold cond_prob. cfield_lra.
 Qed.
+
+End Classical.

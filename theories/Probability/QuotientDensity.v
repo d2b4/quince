@@ -39,6 +39,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations HPropLattice Subsets Projective CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs.
@@ -52,22 +53,27 @@ From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation In
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 #[local] Existing Instance measurable_ennreal.
 #[local] Existing Instance measurable_prod.
 #[local] Existing Instance issigmaalgebra_prod.
 
-#[local] Instance measurable_fst_R `{Univalence} `{ExcludedMiddle}
+#[local] Instance measurable_fst_R
   : @IsMeasurableMap (R * R) R _ _ fst := measurable_fst.
-#[local] Instance measurable_snd_R `{Univalence} `{ExcludedMiddle}
+#[local] Instance measurable_snd_R
   : @IsMeasurableMap (R * R) R _ _ snd := measurable_snd.
 
 (** * 1. Dilating the integral, and Tonelli *)
 
 Section Undilate.
 
-  Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat}.
+  Context `{HasTrChoice 0 nat}.
 
   (** Dilating by [v > 0]:
       [c ∫ f_X(x) 1_B(x/v) dx = ∫ f_X(vw) c v 1_B(w) dw]. *)
@@ -126,7 +132,9 @@ Section Undilate.
       exact (measurable_mult_indicator
                (fun p => of_real (fX (fst p * snd p) * (fY (fst p) * fst p)))
                (fun p : R * R => B (snd p)) mS). }
-    refine (tonelli lebesgue exhaustion_lebesgue lebesgue exhaustion_lebesgue F
+    pose proof ismeasure_lebesgue.
+    refine (tonelli (HasTrChoice0 := HasTrChoice0) lebesgue exhaustion_lebesgue lebesgue
+              exhaustion_lebesgue F
               (IsMeasurableMap0 := mF) @ _).
     apply lintegral_ext. intros w.
     destruct (LEM (B w) _) as [b | nb].
@@ -150,7 +158,7 @@ End Undilate.
 
 Section QuotientLaw.
 
-  Context `{Univalence} `{ExcludedMiddle} {Ω : Type} `{IsSigmaAlgebra Ω}
+  Context {Ω : Type} `{IsSigmaAlgebra Ω}
     (P : (Ω -> HProp) -> R) `{!IsProbabilityMeasure P}
     (X Y : Ω -> R) `{!IsMeasurableMap X} `{!IsMeasurableMap Y} (hi : IndependentRV P X Y).
 
@@ -198,7 +206,7 @@ End QuotientLaw.
 
 Section Quotient.
 
-  Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} {Ω : Type} `{IsSigmaAlgebra Ω}
+  Context `{HasTrChoice 0 nat} {Ω : Type} `{IsSigmaAlgebra Ω}
     (P : (Ω -> HProp) -> R) `{!IsProbabilityMeasure P}
     (X Y : Ω -> R) `{!IsMeasurableMap X} `{!IsMeasurableMap Y} (hi : IndependentRV P X Y)
     (fX fY : R -> R) `{!IsMeasurableMap fX} `{!IsMeasurableMap fY}
@@ -265,10 +273,12 @@ End Quotient.
 
 Example quot_set_at (B : R -> HProp) (v x : R) : quot_set B (v, x) = B (x / v) := idpath.
 
-Example quot_pair_at `{Univalence} `{ExcludedMiddle} {Ω : Type} (X Y : Ω -> R) (x : Ω)
+Example quot_pair_at {Ω : Type} (X Y : Ω -> R) (x : Ω)
   : quot_pair X Y x = (Y x, X x) := idpath.
 
-Example quot_dens_e_at `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} (fX fY : R -> R)
+Example quot_dens_e_at `{HasTrChoice 0 nat} (fX fY : R -> R)
   (w : R)
   : quot_dens_e fX fY w = lintegral lebesgue (fun v => of_real (fX (w * v) * fY v * v))
   := idpath.
+
+End Classical.

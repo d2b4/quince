@@ -25,6 +25,7 @@
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Subsets.
 From Quince.Reals Require Import Axioms Order Inequalities Abs.
@@ -34,6 +35,11 @@ From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal
 From Quince.Probability Require Import Filtration.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 #[local] Existing Instance measurable_R.
 
@@ -54,7 +60,7 @@ Lemma below_all {X : Type} (B : nat -> X -> R) (k : R) (x : X) (h : forall n, B 
 Proof. induction t as [| t IH]; [exact (h O) | exact (IH, h (S t))]. Qed.
 
 Section Events.
-  Context `{Univalence} `{ExcludedMiddle} {X : Type} `{IsSigmaAlgebra X}
+  Context {X : Type} `{IsSigmaAlgebra X}
     (F : nat -> (X -> HProp) -> Type) `{!IsFiltration F} (B : nat -> X -> R) (mB : IsAdapted F B).
 
   Lemma below_mem (k : R) (t : nat) : F t (below B k t).
@@ -85,3 +91,5 @@ Example below_zero {X : Type} (B : nat -> X -> R) (k : R) (x : X)
 
 Example below_succ {X : Type} (B : nat -> X -> R) (k : R) (t : nat)
   : below B k (S t) = below B k t ⊓ preimage (B (S t)) (ray_le k) := idpath.
+
+End Classical.

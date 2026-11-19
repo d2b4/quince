@@ -14,12 +14,18 @@
     a partition form of the stated theorem); see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Spaces.Nat.Core.
 From Quince.Hierarchy Require Import List ListTheory Operations Notations CFieldTactic.
 From Quince.Combinatorics Require Import ListSum ListSumMap ListMap2.
 From Quince.Reals Require Import Axioms Order.
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** The joint probabilities P(B|A_j) P(A_j); unequal lengths truncate. *)
 Definition joints (likelihoods priors : list R) : list R
@@ -59,3 +65,5 @@ Proof.
   rewrite (list_map_id idmap _ (fun _ _ => idpath)).
   unfold evidence, joints in *. cfield_lra.
 Qed.
+
+End Classical.

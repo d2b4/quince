@@ -45,6 +45,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations BoundedLattice HPropLattice Subsets RangeSum
   Projective Update CRingTactic.
@@ -55,6 +56,11 @@ From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation Fi
   Independence.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
@@ -82,7 +88,7 @@ Lemma sel_with_at (s : nat -> Bool) (n j : nat) : sel_with s n j j = true.
 Proof. unfold sel_with. destruct (dec (j = j)) as [_ | q]; [reflexivity | destruct (q idpath)]. Qed.
 
 (** With [j] left out again, it selects the events [s] does below [n]. *)
-Lemma sel_with_drop `{Univalence} {X : Type} (U : nat -> X -> HProp) (s : nat -> Bool)
+Lemma sel_with_drop {X : Type} (U : nat -> X -> HProp) (s : nat -> Bool)
   (n j N : nat) (hj : LeavesOut s n j) (le : (n <= N)%nat)
   : sel_inter U (sel_drop (sel_with s n j) j) N = sel_inter U s n.
 Proof.
@@ -108,14 +114,14 @@ Definition select_event {X Z : Type} `{Measurable Z} (f : nat -> X -> Z) (s : na
   := {A : nat -> Z -> HProp & ((forall k, is_measurable (A k))
         * (U = sel_inter (fun k => preimage (f k) (A k)) s n))%type}.
 
-Example select_event_zero `{Univalence} {X Z : Type} `{IsSigmaAlgebra Z} (f : nat -> X -> Z)
+Example select_event_zero {X Z : Type} `{IsSigmaAlgebra Z} (f : nat -> X -> Z)
   (s : nat -> Bool)
   : select_event f s 0 ⊤
   := ((fun _ => ⊤); ((fun _ => measurable_top), idpath)).
 
 Section Selection.
 
-  Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} {X : Type} `{IsSigmaAlgebra X}
+  Context `{HasTrChoice 0 nat} {X : Type} `{IsSigmaAlgebra X}
     (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P} {Z : Type} `{IsSigmaAlgebra Z}
     (f : nat -> X -> Z) (hm : forall k, IsMeasurableMap (f k)) (hi : IndependentSeq P f)
     (s : nat -> Bool) (n : nat).
@@ -201,7 +207,7 @@ End Selection.
 (** * 5. Blocks *)
 
 (** The terms before [n], as a block, against [f n]. *)
-Corollary generated_block_independent `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat}
+Corollary generated_block_independent `{HasTrChoice 0 nat}
   {X : Type} `{IsSigmaAlgebra X} (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}
   {Z : Type} `{IsSigmaAlgebra Z}
   (f : nat -> X -> Z) (hm : forall k, IsMeasurableMap (f k)) (hi : IndependentSeq P f)
@@ -212,3 +218,5 @@ Proof.
   exact (generated_select_independent P f hm hi (fun _ => true) n n
            (leaves_out_ge _ n n (leq_refl n)) B mB U g).
 Qed.
+
+End Classical.

@@ -21,6 +21,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import List Operations Notations Orders
   HPropLattice Subsets CRingTactic.
@@ -38,6 +39,11 @@ From Quince.Probability Require Import ProbabilityMeasure RandomVariable Indepen
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 #[local] Existing Instance measurable_ennreal.
@@ -46,7 +52,7 @@ Local Open Scope list_scope.
 
 Section General.
 
-  Context `{Univalence} `{ExcludedMiddle} {X : Type} `{IsSigmaAlgebra X}
+  Context {X : Type} `{IsSigmaAlgebra X}
     (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}.
 
   Lemma Rabs_Rmax_pos_le (t : R) : Rabs (Rmax t 0) ≤ Rabs t.
@@ -152,3 +158,5 @@ Section General.
   Qed.
 
 End General.
+
+End Classical.

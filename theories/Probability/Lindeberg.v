@@ -30,6 +30,7 @@
 
     License: MIT (this repository's LICENSE). *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Orders RangeSum Projective CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Dist.
@@ -40,6 +41,11 @@ From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation In
 From Quince.Numbers Require Import Linarith.
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 
@@ -47,7 +53,7 @@ Local Open Scope hierarchy_scope.
 
 Section Lindeberg.
 
-  Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} {X : Type} `{IsSigmaAlgebra X}
+  Context `{HasTrChoice 0 nat} {X : Type} `{IsSigmaAlgebra X}
     (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}
     (F : nat -> nat -> X -> R) (len : nat -> nat)
     (hm : forall m k, IsMeasurableMap (F m k)) (hi : forall m, IndependentRVSeq P (F m))
@@ -109,3 +115,5 @@ Section Lindeberg.
   Qed.
 
 End Lindeberg.
+
+End Classical.

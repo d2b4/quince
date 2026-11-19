@@ -29,6 +29,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Lattice BoundedLattice HPropLattice Subsets Update
   Projective.
@@ -37,6 +38,11 @@ From Quince.Measure Require Import SigmaAlgebra FiniteMeasure PiLambda SigmaGene
 From Quince.Probability Require Import ProbabilityMeasure FiniteSelection Independence.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Mixed families *)
 
@@ -54,7 +60,7 @@ Example mixed_family_zero {X : Type} (C : nat -> (X -> HProp) -> Type) (U : nat 
 
 Section Extend.
 
-  Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} {X : Type} `{IsSigmaAlgebra X}
+  Context `{HasTrChoice 0 nat} {X : Type} `{IsSigmaAlgebra X}
     (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}
     (C : nat -> (X -> HProp) -> Type) `{forall k, IsPiSystem (C k)}
     (mC : forall k V, C k V -> is_measurable V) (cT : forall k, C k ⊤).
@@ -166,3 +172,5 @@ Section Extend.
   Qed.
 
 End Extend.
+
+End Classical.

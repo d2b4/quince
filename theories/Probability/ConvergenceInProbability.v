@@ -30,6 +30,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders
  HPropLattice.
@@ -42,6 +43,11 @@ From Quince.Probability Require Import ProbabilityMeasure RandomVariable Distrib
   WeakConvergence WeakDistribution WeakConverse.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
@@ -58,7 +64,7 @@ Definition converges_in_probability {X : Type} `{Measurable X} (P : (X -> HProp)
 
 Section Close.
 
-  Context `{Univalence} `{ExcludedMiddle} {X : Type} `{IsSigmaAlgebra X}
+  Context {X : Type} `{IsSigmaAlgebra X}
     (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}.
 
   Global Instance measurable_real_dist (f h : X -> R) `{!IsMeasurableMap f} `{!IsMeasurableMap h}
@@ -178,9 +184,11 @@ End Close.
 
 (** * 3. Examples *)
 
-Example close_in_probability_at `{Univalence} `{ExcludedMiddle} {X : Type} `{Measurable X}
+Example close_in_probability_at {X : Type} `{Measurable X}
   (P : (X -> HProp) -> R) (f : nat -> X -> R) (f0 : X -> R)
   : converges_in_probability P f f0
     = forall eta, 0 < eta
       -> Un_cv (fun n => P (fun x => Build_HProp (eta < Rdist (f n x) (f0 x)))) 0
   := idpath.
+
+End Classical.

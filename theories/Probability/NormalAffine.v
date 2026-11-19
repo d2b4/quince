@@ -18,6 +18,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Projective CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs.
@@ -28,12 +29,17 @@ From Quince.Probability Require Import Density NormalDensity DensityMeasure Lebe
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 
 (** * 1. The density at an affine point *)
 
-Lemma normal_affine_at `{ExcludedMiddle} (m s : R) (hs : 0 < s) (y : R)
+Lemma normal_affine_at (m s : R) (hs : 0 < s) (y : R)
   : normal m s (m + s * y) = / s * normal 0 1 y.
 Proof.
   unfold normal, normal_scale.
@@ -43,7 +49,7 @@ Proof.
   rewrite e. cfield_paths; repeat split; apply Rlt_neq; assumption.
 Qed.
 
-Example normal_affine_at_0 `{ExcludedMiddle} (m s : R) (hs : 0 < s)
+Example normal_affine_at_0 (m s : R) (hs : 0 < s)
   : normal m s (m + s * 0) = / s * normal 0 1 0
   := normal_affine_at m s hs 0.
 
@@ -51,12 +57,12 @@ Example normal_affine_at_0 `{ExcludedMiddle} (m s : R) (hs : 0 < s)
 
 Section Affine.
 
-  Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat}.
+  Context `{HasTrChoice 0 nat}.
 
   (** Every normal density is continuous, so Borel measurable. *)
   #[export] Instance measurable_normal_density (m s : R) (hs : 0 < s)
     : IsMeasurableMap (dens (normal_density m s hs))
-    := @borel_continuous_R _ _ (iscontinuous_of_pt _ (continuity_normal m s hs)).
+    := borel_continuous_R _ (IsContinuous0 := iscontinuous_of_pt _ (continuity_normal m s hs)).
 
   (** [E_{N(m, s²)} g = E_{N(0, 1)} g(m + s ·)]. *)
   Theorem expectation_normal_affine (m s : R) (hs : 0 < s) (g : R -> R) `{!IsMeasurableMap g}
@@ -96,3 +102,5 @@ Section Affine.
     := expectation_normal_affine 0 1 Rlt_0_1 g.
 
 End Affine.
+
+End Classical.

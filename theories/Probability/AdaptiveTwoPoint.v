@@ -35,6 +35,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import Operations Notations CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs.
@@ -44,6 +45,11 @@ From Quince.Combinatorics Require Import FiniteTypes FiniteSum FiniteSumTypes Fi
 From Quince.Probability Require Import FiniteSpace BernoulliHistory TwoPointBound
   MassTwoPoint AdaptiveHistory.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. The affinity of two models' records *)
 
@@ -216,3 +222,5 @@ Example chi_cost_zero {Z : Type} (q0 q1 : Z -> R) (sel : sampler Z)
 
 Example log_ratio_one {Z : Type} (q0 q1 : Z -> R) (sel : sampler Z)
   : log_ratio q0 q1 sel 1%nat (tt, true) = 0 + ln (q1 (sel 0%nat tt) / q0 (sel 0%nat tt)) := idpath.
+
+End Classical.

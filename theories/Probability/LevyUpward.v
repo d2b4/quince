@@ -35,6 +35,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Notations.
 From Quince.Reals Require Import Axioms Abs.
@@ -45,6 +46,11 @@ From Quince.Measure Require Import SigmaAlgebra SigmaGenerated MeasurableMap Bor
 From Quince.Probability Require Import Filtration Martingale UniformIntegrable UniformIntegrableL1.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 #[local] Existing Instance measurable_R.
 
@@ -60,7 +66,7 @@ Example filtration_union_at {X : Type} (F : nat -> (X -> HProp) -> Type) (V : X 
 Section Measurable.
 
   (** The σ-algebra in use is [F∞]. *)
-  Context `{Univalence} `{ExcludedMiddle} {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
+  Context {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
     (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu} (hfin : forall U, mu U <> infty)
     (F : nat -> (X -> HProp) -> Type) `{!IsFiltration F}
     (hgen : forall U, is_measurable U -> measurable_generated (filtration_union F) U)
@@ -95,7 +101,7 @@ Section Measurable.
                            (hgh n)) as hK.
     destruct (unif_martingale_closed mu hfin F g _ hK) as [L [[[iL c] l] cl]].
     assert (e : ae_eq mu L h).
-    { refine (ae_eq_of_sets mu H1 IsSigmaAlgebra0 (fun _ u => u) L h _ _ _). intros A mA.
+    { refine (ae_eq_of_sets mu H IsSigmaAlgebra0 (fun _ u => u) L h _ _ _). intros A mA.
       refine (set_int_agree_generated mu L h (filtration_union F) (fun V v => _) (fun V v => _)
                 _ A (hgen A mA)).
       - revert v. apply Trunc_rec. intros [n v]. exact (filtration_sub n V v).
@@ -114,7 +120,7 @@ End Measurable.
 
 Section Upward.
 
-  Context `{Univalence} `{ExcludedMiddle} {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
+  Context {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
     (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu} (hfin : forall U, mu U <> infty)
     (F : nat -> (X -> HProp) -> Type) `{!IsFiltration F}
     (Finf : (X -> HProp) -> Type) (sinf : @IsSigmaAlgebra X Finf)
@@ -128,11 +134,11 @@ Section Upward.
     (hh : forall A, Finf A -> sint mu A h = sint mu A f).
 
   (** The measure and the filtration over [F∞]. *)
-  Local Definition mu_inf : @IsMeasure X Finf mu
+  Local Definition mu_inf : IsMeasure (X := X) (H := Finf) mu
     := ismeasure_of_sub_sigma (H := Finf) _ subinf mu _.
 
   Local Definition filt_inf : @IsFiltration X Finf F
-    := Build_IsFiltration (H1 := Finf) F filtration_sigma hinc filtration_succ.
+    := Build_IsFiltration (H := Finf) F filtration_sigma hinc filtration_succ.
 
   Local Definition mg_inf (n : nat) : @IsMeasurableMap X R Finf _ (g n)
     := fun V mV => hinc n _ (mg n V mV).
@@ -142,28 +148,31 @@ Section Upward.
        * Un_cv (fun n => integral mu (fun x => Rabs (g n x - h x))) 0)%type.
   Proof.
     pose proof mu_inf as mi.
-    pose proof (fun n => @integrable_of_sub _ _ X Finf sinf H1 IsSigmaAlgebra0 subinf mu IsMeasure0
+    pose proof (fun n => @integrable_of_sub _ _ X Finf sinf H IsSigmaAlgebra0 subinf mu IsMeasure0
                            (g n) (mg_inf n) (ig n)) as ig'.
-    pose proof (@integrable_of_sub _ _ X Finf sinf H1 IsSigmaAlgebra0 subinf mu IsMeasure0 h mh _)
+    pose proof (@integrable_of_sub _ _ X Finf sinf H IsSigmaAlgebra0 subinf mu IsMeasure0 h mh _)
       as ih'.
     (** Integrals of functions measurable for [F∞] are the same over [F∞]. *)
     assert (sint_inf : forall (k : X -> R) (mk : @IsMeasurableMap X R Finf _ k) A (a : Finf A),
                @sint _ _ X Finf mu A k = sint mu A k).
     { intros k mk A a. unfold sint. pose proof (@measurable_rind _ _ X Finf sinf A a) as mr.
-      exact (@integral_sub _ _ X Finf sinf H1 IsSigmaAlgebra0 subinf mu IsMeasure0 _
+      exact (@integral_sub _ _ X Finf sinf H IsSigmaAlgebra0 subinf mu IsMeasure0 _
                (@measurable_real_mult _ _ X Finf sinf _ _ mk mr))^. }
     assert (hgh : forall n A, F n A -> @sint _ _ X Finf mu A (g n) = @sint _ _ X Finf mu A h).
     { intros n A a. rewrite (sint_inf _ (mg_inf n) A (hinc n A a)), (sint_inf h mh A (hinc n A a)).
       exact (hg n A a @ (hh A (hinc n A a))^). }
-    destruct (@levy_upward_measurable _ _ X Finf sinf mu mi hfin F filt_inf hgen g mg ig' h ih' hgh)
+    destruct (levy_upward_measurable (H := Finf) (IsSigmaAlgebra0 := sinf) mu (IsMeasure0 := mi) hfin F
+               (IsFiltration0 := filt_inf) hgen g mg ig' h (IsIntegrable0 := ih') hgh)
       as [c l].
     refine (_, _).
     - exact (Build_ae mu (ae_null c) (subinf _ (ae_measurable c)) (ae_zero c) (ae_holds c)).
     - refine (Un_cv_ext _ _ _ (fun n => _) l). pose proof (mg_inf n) as mn.
-      exact (@integral_sub _ _ X Finf sinf H1 IsSigmaAlgebra0 subinf mu IsMeasure0 _
+      exact (@integral_sub _ _ X Finf sinf H IsSigmaAlgebra0 subinf mu IsMeasure0 _
                (@measurable_real_abs _ _ X Finf sinf _
                   (@measurable_real_plus _ _ X Finf sinf _ _ mn
                      (@measurable_real_opp _ _ X Finf sinf _ mh))))^.
   Qed.
 
 End Upward.
+
+End Classical.

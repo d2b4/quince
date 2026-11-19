@@ -26,11 +26,17 @@
 
     License: MIT (this repository's LICENSE). *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Spaces.Nat.Core.
 From Quince.Hierarchy Require Import FinSets Operations Notations CRingTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Sum.
 From Quince.Probability Require Import FiniteSpace Expectation.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 Section Binomial.
 
@@ -179,3 +185,5 @@ Section Binomial.
   Proof. exact (expect_pmf_space n (binp n) (binp_nonneg n) (binp_sum n) g). Qed.
 
 End Binomial.
+
+End Classical.

@@ -37,6 +37,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Projective CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle.
@@ -50,6 +51,11 @@ From Quince.Probability Require Import ProbabilityMeasure Density LebesgueExpect
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 
@@ -57,7 +63,6 @@ Local Open Scope hierarchy_scope.
 
 Section GaussianODE.
 
-  Context `{ExcludedMiddle}.
 
   (** A solution of [y' = - t y] is [y(0) e^{-t²/2}]. *)
   Lemma gaussian_ode (y : R -> R) (hd : forall t, derivable_pt_lim y t (- (t * y t))) (t : R)
@@ -86,7 +91,7 @@ End GaussianODE.
 
 Section NormalTrig.
 
-  Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat}.
+  Context `{HasTrChoice 0 nat}.
 
   #[local] Instance measurable_std_normal_density
     : IsMeasurableMap (dens (normal_density 0 1 Rlt_0_1))
@@ -307,3 +312,5 @@ Section NormalTrig.
     := normal_expect_cos 1.
 
 End NormalTrig.
+
+End Classical.

@@ -11,6 +11,7 @@
     the stated theorem); see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Spaces.Nat.Core.
 From Quince.Hierarchy Require Import List ListTheory Operations Notations
   Monoid Ring OrderedRing RangeSum.
@@ -18,6 +19,11 @@ From Quince.Combinatorics Require Import ListSum.
 From Quince.Reals Require Import Axioms Order Inequalities.
 From Quince.StatsBook Require Import StatsLibList.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. The mean and the sum of squared errors of a range *)
 
@@ -128,3 +134,5 @@ Proof.
   refine (_ @ (sum_range_mult_r (sum_range q b) p a)^). apply fold_range_ext. intros i _.
   exact (sum_range_mult_l (p i) q b)^.
 Qed.
+
+End Classical.

@@ -22,6 +22,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders
  HPropLattice Subsets RangeSum OrderedSquares CRingTactic CFieldTactic.
@@ -37,11 +38,16 @@ From Quince.Probability Require Import ProbabilityMeasure RandomVariable Indepen
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 Section EtemadiBounds.
 
-  Context `{Univalence} `{ExcludedMiddle} {X : Type} `{IsSigmaAlgebra X}
+  Context {X : Type} `{IsSigmaAlgebra X}
     (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}.
 
   Lemma variance_le_square (g : X -> R) `{!IsMeasurableMap g}
@@ -86,8 +92,9 @@ Section EtemadiBounds.
     (i j : nat) (ij : i <> j)
     : IndependentRV P (cut i) (cut j).
   Proof.
-    exact (@independent_compose _ P (f i) (f j) (hind i j ij) (truncate _) (truncate _)
-             (measurable_truncate _) (measurable_truncate _)).
+    exact (independent_compose P (f i) (f j) (hind i j ij) (truncate _) (truncate _)
+             (IsMeasurableMap0 := measurable_truncate _)
+             (IsMeasurableMap1 := measurable_truncate _)).
   Qed.
 
   (** By the common law, the truncated moments are those of [f₀]. *)
@@ -221,3 +228,5 @@ Section EtemadiBounds.
   Qed.
 
 End EtemadiBounds.
+
+End Classical.

@@ -19,11 +19,17 @@
     the statistics of the stated theorem, defined); see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations RangeSum.
 From Quince.Reals Require Import Axioms Order.
 From Quince.StatsBook Require Import StatsLibRange Anova2Means Anova2Pss.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 Section TwoWayF.
   Context (a b n : nat) (y : nat -> nat -> nat -> R).
@@ -58,3 +64,5 @@ Example F_b_unfold (a b n : nat) (y : nat -> nat -> nat -> R)
   : F_b a b n y = ms_b a b n y / ms_res a b n y := idpath.
 Example ms_res_unfold (a b n : nat) (y : nat -> nat -> nat -> R)
   : ms_res a b n y = ss_res a b n y / (INR a * INR b * (INR n - 1)) := idpath.
+
+End Classical.

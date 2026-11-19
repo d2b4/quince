@@ -30,6 +30,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import Operations Notations CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs.
@@ -39,6 +40,11 @@ From Quince.Combinatorics Require Import FiniteTypes FiniteClosure FiniteSum Fin
   FiniteSumRing FiniteProduct.
 From Quince.Probability Require Import FiniteSpace BernoulliHistory TwoPointBound PairHistory.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** The side conditions of [cfield_paths] here, where [4] reads as [2 * 2]. *)
 Local Ltac nonzero := repeat split; apply Rlt_neq; linarith.
@@ -199,3 +205,5 @@ End PairAverage.
 
 Example mass_max_no_draws (p0 p1 : R)
   : mass_max p0 p1 0 tt = (if Rle_lt_dec 1 1 then 1 else 1) := idpath.
+
+End Classical.

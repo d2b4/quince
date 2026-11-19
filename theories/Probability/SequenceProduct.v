@@ -32,6 +32,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Notations HPropLattice Subsets NatSeq.
 From Quince.Topology Require Import DistSet.
@@ -41,6 +42,11 @@ From Quince.Measure Require Import SigmaAlgebra MeasurableMap SigmaGenerated Ext
 From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 #[local] Existing Instance measurable_prod.
 #[local] Existing Instance issigmaalgebra_prod.
@@ -59,7 +65,7 @@ Definition seq_section {A : Type} (E : (nat -> A) -> HProp) (x : A) : (nat -> A)
     universe above the product σ-algebra on [A * (nat -> A)], which lies
     above the one on [nat -> A], so no statement proved by induction on
     the number of factors could use both. *)
-Definition measurable_seq_small `{Funext} `{ExcludedMiddle} {A : Type} `{Measurable A}
+Definition measurable_seq_small `{Funext} {A : Type} `{Measurable A}
   : Measurable (nat -> A)
   := fun E => resize_hprop
                 (@Build_HProp (measurable_generated is_cylinder E)
@@ -68,7 +74,7 @@ Definition measurable_seq_small `{Funext} `{ExcludedMiddle} {A : Type} `{Measura
 #[local] Existing Instance measurable_seq_small.
 
 Section Small.
-  Context `{Univalence} `{ExcludedMiddle} {A : Type} `{IsSigmaAlgebra A}.
+  Context {A : Type} `{IsSigmaAlgebra A}.
 
   Lemma measurable_seq_small_iff (E : (nat -> A) -> HProp)
     : measurable_seq_small E <-> measurable_generated is_cylinder E.
@@ -108,7 +114,7 @@ End Small.
     at another universe instance of the resized σ-algebra. Outside a
     section: a section variable would fix the universes of both sides,
     and the change of instance is their point. *)
-Lemma measurable_seq_small_change `{Univalence} `{ExcludedMiddle} {A : Type} `{IsSigmaAlgebra A}
+Lemma measurable_seq_small_change {A : Type} `{IsSigmaAlgebra A}
   (E : (nat -> A) -> HProp) (h : measurable_seq_small E)
   : measurable_seq_small E.
 Proof.
@@ -117,9 +123,9 @@ Proof.
   exact (measurable_seq_small_coord k U mU).
 Qed.
 
-Lemma ismeasure_seq_change `{Univalence} `{ExcludedMiddle} {A : Type} `{IsSigmaAlgebra A}
-  (mu : ((nat -> A) -> HProp) -> ennreal) (h : @IsMeasure _ measurable_seq_small mu)
-  : @IsMeasure _ measurable_seq_small mu.
+Lemma ismeasure_seq_change {A : Type} `{IsSigmaAlgebra A}
+  (mu : ((nat -> A) -> HProp) -> ennreal) (h : IsMeasure (H := measurable_seq_small) mu)
+  : IsMeasure (H := measurable_seq_small) mu.
 Proof.
   snapply Build_IsMeasure.
   - exact emeasure_bot.
@@ -128,7 +134,7 @@ Proof.
 Qed.
 
 Section Cons.
-  Context `{Univalence} `{ExcludedMiddle} {A : Type} `{IsSigmaAlgebra A}.
+  Context {A : Type} `{IsSigmaAlgebra A}.
 
   Global Instance measurable_seq_cons
     : IsMeasurableMap (fun p : A * (nat -> A) => seq_cons (fst p) (snd p)).
@@ -141,14 +147,14 @@ End Cons.
 
 (** * 2. The finite products *)
 
-Fixpoint seq_prod `{Univalence} `{ExcludedMiddle} {A : Type} `{Measurable A} (n : nat)
+Fixpoint seq_prod {A : Type} `{Measurable A} (n : nat)
   (mu : nat -> (A -> HProp) -> ennreal) (c : nat -> A) (E : (nat -> A) -> HProp) : ennreal
   := match n with
      | 0%nat => pmeasure (dirac c) E
      | S n => lintegral (mu 0%nat) (fun x => seq_prod n (seq_tail mu) c (seq_section E x))
      end.
 
-Example seq_prod_succ `{Univalence} `{ExcludedMiddle} {A : Type} `{Measurable A} (n : nat)
+Example seq_prod_succ {A : Type} `{Measurable A} (n : nat)
   (mu : nat -> (A -> HProp) -> ennreal) (c : nat -> A) (E : (nat -> A) -> HProp)
   : seq_prod (S n) mu c E
     = lintegral (mu 0%nat) (fun x => seq_prod n (seq_tail mu) c (seq_section E x))
@@ -159,7 +165,7 @@ Definition IsMassOne {X : Type} `{Measurable X} (mu : (X -> HProp) -> ennreal) :
   := IsMeasure mu * (mu ⊤ = 1).
 
 Section Products.
-  Context `{Univalence} `{ExcludedMiddle} {A : Type} `{IsSigmaAlgebra A}.
+  Context {A : Type} `{IsSigmaAlgebra A}.
 
   Lemma mass_one_finite {X : Type} `{IsSigmaAlgebra X} (nu : (X -> HProp) -> ennreal)
     (hnu : IsMassOne nu) (V : X -> HProp) (mV : is_measurable V)
@@ -264,7 +270,7 @@ Proof.
 Qed.
 
 Section Rectangles.
-  Context `{Univalence} `{ExcludedMiddle} {A : Type} `{IsSigmaAlgebra A}.
+  Context {A : Type} `{IsSigmaAlgebra A}.
 
   Lemma measurable_seq_tail : IsMeasurableMap (@seq_tail A).
   Proof.
@@ -315,7 +321,7 @@ Proof.
 Qed.
 
 Section Consistency.
-  Context `{Univalence} `{ExcludedMiddle} {A : Type} `{IsSigmaAlgebra A}.
+  Context {A : Type} `{IsSigmaAlgebra A}.
 
   (** On a set that reads only the coordinates below [n], every finite
       product with [m ≥ n] factors takes the value of the one with [n]. *)
@@ -351,16 +357,16 @@ End Consistency.
 Example seq_section_at {A : Type} (E : (nat -> A) -> HProp) (x : A) (w : nat -> A)
   : seq_section E x w = E (seq_cons x w) := idpath.
 
-Example seq_prod_zero `{Univalence} `{ExcludedMiddle} {A : Type} `{Measurable A}
+Example seq_prod_zero {A : Type} `{Measurable A}
   (mu : nat -> (A -> HProp) -> ennreal) (c : nat -> A) (E : (nat -> A) -> HProp)
   : seq_prod 0%nat mu c E = pmeasure (dirac c) E := idpath.
 
-Example measurable_seq_small_cylinder `{Univalence} `{ExcludedMiddle} {A : Type}
+Example measurable_seq_small_cylinder {A : Type}
   `{IsSigmaAlgebra A} (k : nat) (U : A -> HProp) (mU : is_measurable U)
   : measurable_seq_small (fun w : nat -> A => U (w k))
   := measurable_seq_small_coord k U mU.
 
-Example ismassone_point_mass `{Univalence} `{ExcludedMiddle} {A : Type} `{IsSigmaAlgebra A}
+Example ismassone_point_mass {A : Type} `{IsSigmaAlgebra A}
   (mu : nat -> (A -> HProp) -> ennreal) (hmu : forall k, IsMassOne (mu k)) (c : nat -> A)
   : IsMassOne (pmeasure (dirac c))
   := ismassone_seq_prod 0%nat mu c hmu.
@@ -375,8 +381,10 @@ Example reads_below_coord {A : Type} (U : A -> HProp) (k : nat)
   : reads_below (S k) (fun w : nat -> A => U (w k)).
 Proof. intros w w' h u. exact (transport U (h k (leq_refl _)) u). Qed.
 
-Example seq_prod_rect_one `{Univalence} `{ExcludedMiddle} {A : Type} `{IsSigmaAlgebra A}
+Example seq_prod_rect_one {A : Type} `{IsSigmaAlgebra A}
   (mu : nat -> (A -> HProp) -> ennreal) (c : nat -> A) (hmu : forall k, IsMassOne (mu k))
   (B : nat -> A -> HProp) (mB : forall i, is_measurable (B i))
   : seq_prod 1 mu c (seq_rect B 1) = mu 0%nat (B 0%nat) * 1
   := seq_prod_rect 1 mu c hmu B mB.
+
+End Classical.

@@ -15,6 +15,7 @@
     the stated theorem); see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Monoid Ring RangeSum
  Power CRingTactic.
@@ -22,6 +23,11 @@ From Quince.Combinatorics Require Import BinomialCoefficient Binomial.
 From Quince.Reals Require Import Axioms Order Inequalities Sum Pow.
 From Quince.StatsBook Require Import StatsLibPMF.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 #[local] Instance iscommutativemonoid_mult_R : IsCommutativeMonoid (A := R) mult one
   := iscommutativemonoid_mult_iscommutativering.
@@ -142,3 +148,5 @@ Proof.
   { rewrite <- E_disc_add. apply E_disc_ext. intros i _. cring_paths. }
   rewrite Hsplit, bin_EXX1, bin_mean. cring_paths.
 Qed.
+
+End Classical.

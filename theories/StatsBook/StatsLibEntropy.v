@@ -15,11 +15,17 @@
     the stated theorem); see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Notations CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Sum.
 From Quince.Analysis Require Import Ln.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Entropy, divergence, cross-entropy *)
 
@@ -55,3 +61,5 @@ Proof.
   rewrite (ln_div _ _ Hp Hq).
   refine (Rle_rewrite_r _ (Rle_rewrite_l _ H)); [cring_paths | cfield_lra].
 Qed.
+
+End Classical.

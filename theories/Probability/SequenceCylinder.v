@@ -25,6 +25,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Notations Orders Subsets NatSeq.
 From Quince.Measure Require Import SigmaAlgebra ExtendedReal ExtendedSupSet Measure Integral
@@ -32,6 +33,11 @@ From Quince.Measure Require Import SigmaAlgebra ExtendedReal ExtendedSupSet Meas
 From Quince.Probability Require Import SequenceProduct.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 #[local] Existing Instance measurable_seq_small.
 
@@ -52,16 +58,16 @@ Proof.
 Qed.
 
 (** A measurable set of sequences reading only finitely many coordinates. *)
-Definition is_seq_cylinder `{Funext} `{ExcludedMiddle} {A : Type} `{Measurable A}
+Definition is_seq_cylinder `{Funext} {A : Type} `{Measurable A}
   (E : (nat -> A) -> HProp) : Type
   := measurable_seq_small E * merely {n : nat & reads_below n E}.
 
 (** * 2. The algebra of cylinders *)
 
 Section Algebra.
-  Context `{Univalence} `{ExcludedMiddle} {A : Type} `{IsSigmaAlgebra A}.
+  Context {A : Type} `{IsSigmaAlgebra A}.
 
-  Global Instance issetalgebra_seq_cylinder : IsSetAlgebra (@is_seq_cylinder _ _ A _).
+  Global Instance issetalgebra_seq_cylinder : IsSetAlgebra (is_seq_cylinder (A := A)).
   Proof.
     snapply Build_IsSetAlgebra.
     - intros U. pose proof (@measurable_hprop _ _ issigmaalgebra_seq_small U). exact _.
@@ -103,12 +109,12 @@ End Algebra.
 (** * 3. The mass of a cylinder *)
 
 (** The value of the finite products with enough factors. *)
-Definition seq_cyl_mass `{Univalence} `{ExcludedMiddle} {A : Type} `{Measurable A}
+Definition seq_cyl_mass {A : Type} `{Measurable A}
   (mu : nat -> (A -> HProp) -> ennreal) (c : nat -> A) (E : (nat -> A) -> HProp) : ennreal
   := sup_set (fun a => merely {n : nat & (reads_below n E * (a = seq_prod n mu c E))%type}).
 
 Section Mass.
-  Context `{Univalence} `{ExcludedMiddle} {A : Type} `{IsSigmaAlgebra A}
+  Context {A : Type} `{IsSigmaAlgebra A}
     (mu : nat -> (A -> HProp) -> ennreal) (c : nat -> A) (hmu : forall k, IsMassOne (mu k)).
 
   Theorem seq_cyl_mass_eq (n : nat) (E : (nat -> A) -> HProp) (hE : reads_below n E)
@@ -170,7 +176,7 @@ End Mass.
 
 (** The mass of a cylinder is the integral of the masses of its sections
     at the first coordinate, under the shifted measures. *)
-Theorem seq_cyl_mass_section `{Univalence} `{ExcludedMiddle} {A : Type} `{IsSigmaAlgebra A}
+Theorem seq_cyl_mass_section {A : Type} `{IsSigmaAlgebra A}
   (mu : nat -> (A -> HProp) -> ennreal) (c : nat -> A) (hmu : forall k, IsMassOne (mu k))
   (n : nat) (E : (nat -> A) -> HProp) (hE : reads_below n E)
   : seq_cyl_mass mu c E
@@ -184,13 +190,15 @@ Qed.
 
 (** * 4. Examples *)
 
-Example is_seq_cylinder_at `{Funext} `{ExcludedMiddle} {A : Type} `{Measurable A}
+Example is_seq_cylinder_at `{Funext} {A : Type} `{Measurable A}
   (E : (nat -> A) -> HProp)
   : is_seq_cylinder E = (measurable_seq_small E * merely {n : nat & reads_below n E})%type
   := idpath.
 
-Example seq_cyl_mass_coord `{Univalence} `{ExcludedMiddle} {A : Type} `{IsSigmaAlgebra A}
+Example seq_cyl_mass_coord {A : Type} `{IsSigmaAlgebra A}
   (mu : nat -> (A -> HProp) -> ennreal) (c : nat -> A) (hmu : forall k, IsMassOne (mu k))
   (B : nat -> A -> HProp) (mB : forall i, is_measurable (B i))
   : seq_cyl_mass mu c (seq_rect B 1) = mu 0%nat (B 0%nat) * 1
   := seq_cyl_mass_rect mu c hmu B mB 1.
+
+End Classical.

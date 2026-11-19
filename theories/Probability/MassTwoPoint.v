@@ -26,6 +26,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import Operations Notations CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities.
@@ -34,6 +35,11 @@ From Quince.Analysis Require Import Exp Ln Sqrt.
 From Quince.Combinatorics Require Import FiniteTypes FiniteSum FiniteSumRing.
 From Quince.Probability Require Import BernoulliHistory TwoPointBound.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. The two-point bound for two finite laws *)
 
@@ -136,3 +142,5 @@ Example chi2_value (p q : R) : chi2 p q = (q - p) * (q - p) / (q * (1 - q)) := i
 
 (** Equal draws diverge by nothing. *)
 Example chi2_half : chi2 (/ 2) (/ 2) = 0 := chi2_same (/ 2).
+
+End Classical.

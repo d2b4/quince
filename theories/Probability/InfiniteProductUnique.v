@@ -22,6 +22,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Notations Subsets Projective DependentChoice.
 From Quince.Measure Require Import SigmaAlgebra SigmaGenerated ExtendedReal IntegralScaling
@@ -29,6 +30,11 @@ From Quince.Measure Require Import SigmaAlgebra SigmaGenerated ExtendedReal Inte
 From Quince.Probability Require Import SequenceProduct InfiniteProduct.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 #[local] Existing Instance measurable_seq_small.
 
@@ -76,7 +82,7 @@ Definition seq_point {A : Type} (k : nat) (U : A -> HProp) (i : nat) : A -> HPro
      end.
 
 Section Rectangles.
-  Context `{Univalence} `{ExcludedMiddle} {A : Type} `{IsSigmaAlgebra A}.
+  Context {A : Type} `{IsSigmaAlgebra A}.
 
   Global Instance ispisystem_seq_rect : IsPiSystem (@is_seq_rect A _).
   Proof.
@@ -118,7 +124,7 @@ End Rectangles.
 (** * 2. Uniqueness *)
 
 Section Unique.
-  Context `{Univalence} `{ExcludedMiddle} {A : Type} `{IsSigmaAlgebra A}
+  Context {A : Type} `{IsSigmaAlgebra A}
     `{HasTrChoice 0 nat} `{HasDependentChoice (nat * (A * (nat -> (nat -> A) -> HProp)))}
     (mu : nat -> (A -> HProp) -> ennreal) (c : nat -> A) (hmu : forall k, IsMassOne (mu k)).
 
@@ -170,3 +176,5 @@ Example seq_point_at {A : Type} (U : A -> HProp) : seq_point 1 U 1 = U := idpath
 Example is_seq_rect_of {A : Type} `{Measurable A} (B : nat -> A -> HProp)
   (mB : forall i, is_measurable (B i)) (n : nat)
   : is_seq_rect (seq_rect B n) := (n; (B; (mB, idpath))).
+
+End Classical.

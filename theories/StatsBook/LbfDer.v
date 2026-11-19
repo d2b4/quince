@@ -15,12 +15,18 @@
     see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import Operations Notations.
 From Quince.Reals Require Import Axioms Order Inequalities.
 From Quince.StatsBook Require Import StatsLibRatios.
 From Quince.Analysis Require Import Exp Ln.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** P137's proof reduces the posterior odds
     p(m1|y) / p(m2|y) = BF * (p(m1) / p(m2)) with equal priors to
@@ -32,3 +38,5 @@ Theorem lbf_der : forall py_m1 py_m2 : R,
 Proof.
   intros py_m1 py_m2 H1 H2. exact (ln_div py_m1 py_m2 H1 H2).
 Qed.
+
+End Classical.

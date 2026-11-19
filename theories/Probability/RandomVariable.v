@@ -17,6 +17,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics.
 From Quince.Hierarchy Require Import Operations Notations.
 From Quince.Reals Require Import Axioms.
@@ -24,6 +25,11 @@ From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel FiniteMeasur
 From Quince.Probability Require Import ProbabilityMeasure.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
@@ -46,3 +52,5 @@ Proof.
 Qed.
 
 Example law_idmap (P : (R -> HProp) -> R) : law P idmap = P := idpath.
+
+End Classical.

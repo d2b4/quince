@@ -58,7 +58,7 @@ Section Average.
     := issigmaalgebra_generated _.
 
   Local Notation mu := (pmeasure P).
-  #[local] Instance ismeasure_avg : IsMeasure mu := @ismeasure_pmeasure X _ _ P _.
+  #[local] Instance ismeasure_avg : IsMeasure mu := ismeasure_pmeasure (X := X) P.
 
   (** [ghost_dev] is the ghost gap of the sample read through [|·|]. *)
   Example ghost_dev_seq (m : nat) (x : X) : ghost_dev z loss m x = seq_gap loss Rabs m (fun k => z k x)

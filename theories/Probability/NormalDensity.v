@@ -21,6 +21,7 @@
 
     License: MIT (this repository's LICENSE). *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities.
@@ -30,9 +31,14 @@ From Quince.Probability Require Import Density.
 From Quince.Reals Require Import Positivity.
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 Section Normal.
 
-  Context `{ExcludedMiddle} (mu sigma : R) (hs : 0 < sigma).
+  Context (mu sigma : R) (hs : 0 < sigma).
 
   (** * 1. The density *)
 
@@ -179,7 +185,6 @@ End Normal.
 
 Section Standard.
 
-  Context `{ExcludedMiddle}.
 
   Definition std_normal (x : R) : R := normal 0 1 x.
 
@@ -219,7 +224,17 @@ Section Standard.
 
 End Standard.
 
-#[export] Hint Resolve std_normal_pos : positivity.
+End Classical.
 
-Example positivity_std_normal `{ExcludedMiddle} (x : R) : std_normal x * std_normal (- x) <> 0.
+(** [std_normal_pos] takes excluded middle and univalence once [R] is
+    the cuts, which its conclusion does not determine, so [auto] would
+    drop a [Hint Resolve] of it. *)
+#[export] Hint Extern 1 (lt zero (std_normal _)) => simple apply std_normal_pos : positivity.
+
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
+Example positivity_std_normal (x : R) : std_normal x * std_normal (- x) <> 0.
 Proof. positivity. Qed.
+
+End Classical.

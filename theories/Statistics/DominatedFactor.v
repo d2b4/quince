@@ -99,7 +99,7 @@ Section Clamp.
         pose proof (Rmult_le_compat_r (rind A x) _ _ (rind_nonneg A x) (rind_le_one B x)) as q.
         rewrite Rmult_1_l in q. exact q. }
       linarith. }
-    pose proof (measurable_unit_clamp (H1 := G) (IsSigmaAlgebra0 := sG) k (IsMeasurableMap0 := mk))
+    pose proof (measurable_unit_clamp (H := G) (IsSigmaAlgebra0 := sG) k (IsMeasurableMap0 := mk))
       as mc.
     assert (mcX : IsMeasurableMap (fun x => clamp 0 1 (k x)))
       by (intros V mV; exact (sub _ (mc V mV))).

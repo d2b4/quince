@@ -19,12 +19,18 @@
 
     License: MIT (this repository's LICENSE). *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import Operations Notations CRingTactic CFieldTactic.
 From Quince.Combinatorics Require Import FiniteTypes FiniteSum.
 From Quince.Reals Require Import Axioms Derived Order Inequalities.
 From Quince.Probability Require Import FiniteSpace.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 Section Conditional.
 
@@ -102,3 +108,5 @@ Section Conditional.
   Qed.
 
 End Conditional.
+
+End Classical.

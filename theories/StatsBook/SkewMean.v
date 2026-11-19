@@ -14,10 +14,16 @@
     the stated theorem in terms of moments); see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import Operations Notations CRingTactic.
 From Quince.Reals Require Import Axioms Order.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** Centered skewness after expanding (X-mu)^3 and applying linearity:
     E[X^3] - 3*E[X^2]*mu + 3*E[X]*mu^2 - mu^3,
@@ -35,3 +41,5 @@ Proof.
   intros. unfold skew_centered, skew_partition.
   apply (ap (fun x => x / (sigma * sigma * sigma))). cring_paths.
 Qed.
+
+End Classical.

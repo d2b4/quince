@@ -34,6 +34,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders
  HPropLattice CRingTactic CFieldTactic.
@@ -47,12 +48,16 @@ From Quince.Probability Require Import ProbabilityMeasure RandomVariable Lebesgu
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 
 Section WeakConverse.
 
-  Context `{Univalence} `{ExcludedMiddle}.
 
   (** * 1. A grid of continuity points *)
 
@@ -202,11 +207,11 @@ Section WeakConverse.
     pose proof (h3 m (leq_trans (leq_nat_max_l M3 _) hm)) as B2.
     pose proof (distribution_le_one (Q m) (s n)). pose proof (distribution_nonneg (Q m) (s 0%nat)).
     (* The four tail terms. *)
-    pose proof (scaled_small c (distribution_function (Q m) (s 0%nat)) e hc ltac:(assumption)
+    pose proof (scaled_small c (distribution_function (Q m) (s 0%nat)) e hc ltac:(linarith)
                   ltac:(unfold X in *; linarith)).
     pose proof (scaled_small c (1 - distribution_function (Q m) (s n)) e hc ltac:(linarith)
                   ltac:(unfold X in *; linarith)).
-    pose proof (scaled_small c (distribution_function Q0 (s 0%nat)) e hc ltac:(assumption)
+    pose proof (scaled_small c (distribution_function Q0 (s 0%nat)) e hc ltac:(linarith)
                   ltac:(unfold X in *; linarith)).
     pose proof (scaled_small c (1 - distribution_function Q0 (s n)) e hc ltac:(linarith)
                   ltac:(unfold X in *; linarith)).
@@ -241,7 +246,7 @@ End WeakConverse.
 
 (** * 4. Examples *)
 
-Example grid_first_cell `{Univalence} `{ExcludedMiddle} (Q0 : (R -> HProp) -> R)
+Example grid_first_cell (Q0 : (R -> HProp) -> R)
   `{!IsProbabilityMeasure Q0}
   : (0 < continuity_grid Q0 0 1 Rlt_0_1 0) * (continuity_grid Q0 0 1 Rlt_0_1 0 < / 2).
 Proof.
@@ -249,7 +254,9 @@ Proof.
   split; linarith.
 Qed.
 
-Example weak_conv_const `{Univalence} `{ExcludedMiddle} (Q0 : (R -> HProp) -> R)
+Example weak_conv_const (Q0 : (R -> HProp) -> R)
   `{!IsProbabilityMeasure Q0}
   : weak_conv (fun _ => Q0) Q0
   := distribution_weak_conv (fun _ => Q0) Q0 (fun t _ => Un_cv_const _).
+
+End Classical.

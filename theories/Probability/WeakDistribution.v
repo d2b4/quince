@@ -28,6 +28,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders
  HPropLattice.
@@ -40,12 +41,16 @@ From Quince.Probability Require Import ProbabilityMeasure RandomVariable Lebesgu
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 
 Section WeakDistribution.
 
-  Context `{Univalence} `{ExcludedMiddle}.
 
   (** * 1. Ramps against the distribution function *)
 
@@ -120,3 +125,5 @@ End WeakDistribution.
 
 Example ramp_left_unit : ramp 0 1 (- (1 : R)) = 1.
 Proof. apply (ramp_left 0 1 Rlt_0_1). linarith. Qed.
+
+End Classical.

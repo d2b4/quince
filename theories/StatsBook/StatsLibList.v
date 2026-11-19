@@ -10,6 +10,7 @@
     the stated theorem); see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Spaces.Nat.Core.
 From Quince.Hierarchy Require Import List ListTheory Operations Notations
   Monoid Ring OrderedRing CRingTactic CFieldTactic.
@@ -17,6 +18,11 @@ From Quince.Combinatorics Require Import ListSum ListSumMap ListConcat.
 From Quince.Reals Require Import Axioms Order Inequalities Archimedean.
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. The mean and the sum of squared errors *)
 
@@ -101,3 +107,5 @@ Example overall_mean_nil : overall_mean nil = 0 / 0 := idpath.
 Example total_ss_nil : total_ss nil = 0 := idpath.
 Example within_ss_nil : within_ss nil = 0 := idpath.
 Example between_ss_nil : between_ss nil = 0 := idpath.
+
+End Classical.

@@ -32,6 +32,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders
  HPropLattice CRingTactic.
@@ -44,12 +45,17 @@ From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation Di
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 
 (** * 1. The step functions *)
 
-Fixpoint step_fn `{ExcludedMiddle} (g : R -> R) (s : nat -> R) (m : nat) (x : R) : R
+Fixpoint step_fn (g : R -> R) (s : nat -> R) (m : nat) (x : R) : R
   := match m with
      | O => 0
      | S k => step_fn g s k x + g (s (S k)) * (rind (ray_le (s (S k))) x - rind (ray_le (s k)) x)
@@ -57,7 +63,7 @@ Fixpoint step_fn `{ExcludedMiddle} (g : R -> R) (s : nat -> R) (m : nat) (x : R)
 
 Section StepFn.
 
-  Context `{Univalence} `{ExcludedMiddle} (g : R -> R) (s : nat -> R)
+  Context (g : R -> R) (s : nat -> R)
     (hs : forall k, s k < s (S k)).
 
   (** * 2. Their values *)
@@ -191,7 +197,7 @@ End StepFn.
 
 Section Convergence.
 
-  Context `{Univalence} `{ExcludedMiddle} (g : R -> R) (s : nat -> R)
+  Context (g : R -> R) (s : nat -> R)
     (Q : nat -> (R -> HProp) -> R) `{forall n, IsProbabilityMeasure (Q n)}
     (Q0 : (R -> HProp) -> R) `{!IsProbabilityMeasure Q0}
     (hF : forall k, Un_cv (fun n => distribution_function (Q n) (s k)) (distribution_function Q0 (s k))).
@@ -212,8 +218,10 @@ End Convergence.
 
 (** * 5. Examples *)
 
-Example step_fn_zero `{ExcludedMiddle} (g : R -> R) (s : nat -> R) (x : R) : step_fn g s 0 x = 0 := idpath.
+Example step_fn_zero (g : R -> R) (s : nat -> R) (x : R) : step_fn g s 0 x = 0 := idpath.
 
-Example step_fn_one `{ExcludedMiddle} (g : R -> R) (s : nat -> R) (x : R)
+Example step_fn_one (g : R -> R) (s : nat -> R) (x : R)
   : step_fn g s 1 x = 0 + g (s 1%nat) * (rind (ray_le (s 1%nat)) x - rind (ray_le (s 0%nat)) x)
   := idpath.
+
+End Classical.

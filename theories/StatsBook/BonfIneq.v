@@ -11,10 +11,16 @@
     the stated theorem); see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import Operations Notations CRingTactic.
 From Quince.Reals Require Import Axioms Derived Order.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 Theorem bonf_ineq : forall P_A P_B P_AB P_AuB : R,
   P_AuB = P_A + P_B - P_AB ->
@@ -31,3 +37,5 @@ Proof.
   exact (transport (fun y => P_A + P_B - 1 ≤ y) Hr
            (transport (fun x => x ≤ 1 + (P_AB - 1)) Hl H3)).
 Qed.
+
+End Classical.

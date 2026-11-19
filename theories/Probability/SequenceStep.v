@@ -22,6 +22,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import List Notations Orders Subsets NatSeq.
 From Quince.Reals Require Import Axioms Derived Inequalities.
@@ -34,6 +35,11 @@ From Quince.Probability Require Import SequenceProduct SequenceCylinder.
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 #[local] Existing Instance measurable_seq_small.
 #[local] Existing Instance measurable_prod.
 #[local] Existing Instance issigmaalgebra_prod.
@@ -42,7 +48,7 @@ Local Open Scope hierarchy_scope.
 (** * 1. A function at most [1] *)
 
 Section Level.
-  Context `{Univalence} `{ExcludedMiddle} {X : Type} `{IsSigmaAlgebra X}
+  Context {X : Type} `{IsSigmaAlgebra X}
     (nu : (X -> HProp) -> ennreal) `{!IsMeasure nu}.
 
   (** A function at most [1] integrates to at most the mass where it
@@ -74,7 +80,7 @@ End Level.
 (** * 2. The masses of the sections *)
 
 Section Sections.
-  Context `{Univalence} `{ExcludedMiddle} {A : Type} `{IsSigmaAlgebra A}
+  Context {A : Type} `{IsSigmaAlgebra A}
     (mu : nat -> (A -> HProp) -> ennreal) (c : nat -> A) (hmu : forall k, IsMassOne (mu k)).
 
   Lemma measurable_seq_cyl_mass_section (E : (nat -> A) -> HProp) (cE : is_seq_cylinder E)
@@ -105,7 +111,7 @@ End Sections.
 (** * 3. One coordinate *)
 
 Section Step.
-  Context `{Univalence} `{ExcludedMiddle} {A : Type} `{IsSigmaAlgebra A}
+  Context {A : Type} `{IsSigmaAlgebra A}
     (mu : nat -> (A -> HProp) -> ennreal) (c : nat -> A) (hmu : forall k, IsMassOne (mu k)).
 
   (** If a decreasing sequence of cylinders keeps mass at least [2d],
@@ -160,3 +166,5 @@ Section Step.
       rewrite z in lim. destruct (Rlt_not_le _ _ pd lim).
   Qed.
 End Step.
+
+End Classical.

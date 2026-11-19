@@ -27,6 +27,7 @@
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders CRingTactic.
 From Quince.Reals Require Import Axioms Order.
@@ -37,11 +38,16 @@ From Quince.Probability Require Import Filtration Martingale StoppedProcess.
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 #[local] Existing Instance measurable_R.
 
 Section OptionalStopping.
 
-  Context `{Univalence} `{ExcludedMiddle} {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
+  Context {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
     (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu}
     (F : nat -> (X -> HProp) -> Type) `{!IsFiltration F}
     (tau : X -> nat) `{!IsStoppingTime F tau} (N : nat) (hN : forall x, (tau x <= N)%nat).
@@ -119,3 +125,5 @@ Section OptionalStopping.
   Qed.
 
 End OptionalStopping.
+
+End Classical.

@@ -18,6 +18,7 @@
 
     License: MIT (this repository's LICENSE). *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Ring CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities.
@@ -25,6 +26,11 @@ From Quince.Analysis Require Import Continuity Derivatives Integral IntegralAddi
   IntegralPiecewise ImproperLine ImproperPiecewise.
 From Quince.Probability Require Import Density.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 Section Uniform.
 
@@ -140,7 +146,6 @@ Section Uniform.
 
   (** * 3. Mean and variance *)
 
-  Context `{ExcludedMiddle}.
 
   Definition unif_mean : R := (a + b) / 2.
 
@@ -195,3 +200,5 @@ Section Uniform.
   Qed.
 
 End Uniform.
+
+End Classical.

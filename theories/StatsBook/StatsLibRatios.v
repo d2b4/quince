@@ -12,10 +12,16 @@
     the stated theorem); see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import Operations Notations.
 From Quince.Reals Require Import Axioms.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** Conditional probability: P(A|B) = P(A ∩ B) / P(B). *)
 Definition cond_prob (P_AB P_B : R) : R := P_AB / P_B.
@@ -31,3 +37,5 @@ Example bayes_factor_unfold (a b : R) : bayes_factor a b = a / b := idpath.
 Definition rsq (TSS RSS : R) : R := 1 - RSS / TSS.
 
 Example rsq_unfold (t r : R) : rsq t r = 1 - r / t := idpath.
+
+End Classical.

@@ -23,6 +23,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice CRingTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle.
@@ -33,20 +34,25 @@ From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation.
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 #[local] Existing Instance measurable_R.
 
-Definition variance `{Univalence} `{ExcludedMiddle} {X : Type} `{Measurable X}
+Definition variance {X : Type} `{Measurable X}
   (P : (X -> HProp) -> R) (f : X -> R) : R
   := expectation P (fun x => (f x - expectation P f) * (f x - expectation P f)).
 
-Example variance_at `{Univalence} `{ExcludedMiddle} {X : Type} `{Measurable X}
+Example variance_at {X : Type} `{Measurable X}
   (P : (X -> HProp) -> R) (f : X -> R)
   : variance P f = expectation P (fun x => (f x - expectation P f) * (f x - expectation P f))
   := idpath.
 
 Section Markov.
 
-  Context `{Univalence} `{ExcludedMiddle} {X : Type} `{IsSigmaAlgebra X}
+  Context {X : Type} `{IsSigmaAlgebra X}
     (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}.
 
   (** * 1. Markov's inequality *)
@@ -138,3 +144,5 @@ Section Markov.
   Qed.
 
 End Markov.
+
+End Classical.

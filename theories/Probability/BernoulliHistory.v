@@ -25,6 +25,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import Operations Notations CRingTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Pow.
@@ -34,6 +35,11 @@ From Quince.Combinatorics Require Import FiniteTypes FiniteClosure FiniteSum
   FiniteSumRing FiniteSumTypes.
 From Quince.Probability Require Import FiniteSpace.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Histories and their masses *)
 
@@ -160,3 +166,5 @@ Example hist_space_outcome (p : R) (hp0 : 0 ≤ p) (hp1 : p ≤ 1)
   : fp_outcome (hist_space p hp0 hp1 2) = ((Unit * Bool) * Bool)%type := idpath.
 
 Example affinity_self_zero : affinity 0 0 = sqrt (0 * 0) + sqrt ((1 - 0) * (1 - 0)) := idpath.
+
+End Classical.

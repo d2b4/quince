@@ -14,6 +14,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders
  HPropLattice Subsets RangeSum CRingTactic.
@@ -27,7 +28,12 @@ From Quince.Probability Require Import ProbabilityMeasure BorelCantelli UnionBou
 
 Local Open Scope hierarchy_scope.
 
-Lemma summable_bounded `{ExcludedMiddle} (p : nat -> R) (hp : forall k, 0 ≤ p k) (B : R)
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
+Lemma summable_bounded (p : nat -> R) (hp : forall k, 0 ≤ p k) (B : R)
   (hB : forall N, sum_range p N ≤ B)
   : {l : R & infinite_sum p l}.
 Proof.
@@ -40,7 +46,7 @@ Qed.
 
 Section NullEvents.
 
-  Context `{Univalence} `{ExcludedMiddle} {X : Type} `{IsSigmaAlgebra X}
+  Context {X : Type} `{IsSigmaAlgebra X}
     (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}.
 
   Lemma limsup_null_bounded (U : nat -> X -> HProp) (mU : forall k, is_measurable (U k))
@@ -110,3 +116,5 @@ Section NullEvents.
   Qed.
 
 End NullEvents.
+
+End Classical.

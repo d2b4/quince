@@ -23,6 +23,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations HPropLattice Subsets RangeSum CRingTactic.
 From Quince.Reals Require Import Axioms Derived Order.
@@ -32,6 +33,11 @@ From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation In
   FiniteSelection.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 #[local] Existing Instance measurable_R.
 
 (** * 1. Samples *)
@@ -99,7 +105,7 @@ End Sample.
     has the expectation it has at the first: the laws agree as measures
     on [Z], so by the change of variables and [integral_agree] the
     integrals do. *)
-Lemma expectation_identical `{Univalence} `{ExcludedMiddle} {X Z : Type} `{IsSigmaAlgebra X}
+Lemma expectation_identical {X Z : Type} `{IsSigmaAlgebra X}
   `{IsSigmaAlgebra Z} (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}
   (z : nat -> X -> Z) (mz : forall k, IsMeasurableMap (z k)) (hl : IdenticalLaws P z)
   (g : Z -> R) (mg : IsMeasurableMap g) (k : nat)
@@ -116,7 +122,7 @@ Qed.
 
 Section PointMass.
 
-  Context `{ExcludedMiddle} {X : Type} (x0 : X).
+  Context {X : Type} (x0 : X).
 
   (** A point mass is multiplicative on intersections: both sides are
       [1] when [x0] lies in both sets and [0] otherwise. *)
@@ -152,3 +158,5 @@ Section PointMass.
     := fun A _ => dirac_mutually_independent (fun k => preimage (z k) (A k)).
 
 End PointMass.
+
+End Classical.

@@ -123,7 +123,7 @@ Section Symmetrisation.
   Local Notation mu := (pmeasure P).
 
   (** Stated once, so that instance search does not take a sub-σ-algebra for the σ-algebra of [X]. *)
-  #[local] Instance ismeasure_mu : IsMeasure mu := @ismeasure_pmeasure X _ _ P _.
+  #[local] Instance ismeasure_mu : IsMeasure mu := ismeasure_pmeasure (X := X) P.
 
   (** * 3. The ghost risk and the two deviations *)
 

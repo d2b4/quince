@@ -13,10 +13,16 @@
     the stated theorem); see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import Operations Notations CFieldTactic.
 From Quince.Reals Require Import Axioms Order Inequalities.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 Definition wald_mean (gamma alpha : R) : R := alpha / gamma.
 
@@ -45,3 +51,5 @@ Section Wald.
     unfold wald_mean, wald_var in *. cfield_lra.
   Qed.
 End Wald.
+
+End Classical.

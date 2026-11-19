@@ -28,6 +28,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core.
 From Quince.Hierarchy Require Import FinSets Operations Notations Monoid Ring OrderedSquares CRingTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs.
@@ -37,6 +38,11 @@ From Quince.Combinatorics Require Import FiniteTypes FiniteClosure ListSum Finit
   FiniteSumRing FiniteProduct.
 From Quince.Probability Require Import FiniteSpace BernoulliHistory.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Products of real numbers *)
 
@@ -171,3 +177,4 @@ Example pair_space_outcome `{Funext} {Z : Type} `{Finite Z} (t : Z -> nat) (p0 p
   (hp00 : 0 ≤ p0) (hp01 : p0 ≤ 1) (hp10 : 0 ≤ p1) (hp11 : p1 ≤ 1) (m : Z -> Bool)
   : fp_outcome (pair_space t p0 p1 hp00 hp01 hp10 hp11 m) = pair_hist t := idpath.
 
+End Classical.

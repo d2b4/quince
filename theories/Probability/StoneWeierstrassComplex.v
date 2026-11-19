@@ -41,6 +41,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core Universes.TruncType
   ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Subsets CRingTactic CFieldTactic.
@@ -52,6 +53,11 @@ From Quince.Topology Require Import Space Metric RealMetric Compact RealContinuo
 From Quince.Probability Require Import StoneWeierstrass.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Complex function algebras *)
 
@@ -185,7 +191,7 @@ End RealMembers.
 
 Section StoneWeierstrassComplex.
 
-  Context `{Funext} `{ExcludedMiddle} {X : Type} (d : X -> X -> R) `{!IsMetric d}.
+  Context `{Funext} {X : Type} (d : X -> X -> R) `{!IsMetric d}.
 
   #[local] Instance open_Xs : Open X := open_metric d.
   #[local] Existing Instance open_R.
@@ -247,3 +253,5 @@ Proof. split; intros; exact tt. Defined. (* data: an instance whose fields are c
 
 Example is_self_adjoint_all {X : Type} : is_self_adjoint (fun _ : X -> C => Build_HProp Unit)
   := fun _ _ => tt.
+
+End Classical.

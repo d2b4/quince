@@ -24,6 +24,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders RangeSum Projective CRingTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle Dist
@@ -36,6 +37,11 @@ From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation In
 
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 
@@ -43,7 +49,7 @@ Local Open Scope hierarchy_scope.
 
 Section Identical.
 
-  Context `{Univalence} `{ExcludedMiddle} {X : Type} `{IsSigmaAlgebra X}
+  Context {X : Type} `{IsSigmaAlgebra X}
     (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}
     (f : nat -> X -> R) (hm : forall k, IsMeasurableMap (f k)) (hl : IdenticalLaws P f).
 
@@ -64,12 +70,12 @@ End Identical.
 (** * 2. Lindeberg's condition for i.i.d. summands *)
 
 (** [(y / c)² 1[|y / c| > ε]], the Lindeberg integrand at [y / c]. *)
-Definition scaled_tail `{ExcludedMiddle} (c eps y : R) : R
+Definition scaled_tail (c eps y : R) : R
   := y / c * (y / c) * rind (abs_exceeds idmap eps) (y / c).
 
 Section Iid.
 
-  Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} {X : Type} `{IsSigmaAlgebra X}
+  Context `{HasTrChoice 0 nat} {X : Type} `{IsSigmaAlgebra X}
     (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}
     (f : nat -> X -> R) (hm : forall k, IsMeasurableMap (f k)) (hl : IdenticalLaws P f)
     `{!IsIntegrable (pmeasure P) (fun x => f 0%nat x * f 0%nat x)}.
@@ -156,10 +162,12 @@ End Iid.
 (** * 3. Examples *)
 
 (** The Lindeberg integrand vanishes at [0]. *)
-Example scaled_tail_zero `{ExcludedMiddle} (c eps : R) : scaled_tail c eps 0 = 0.
+Example scaled_tail_zero (c eps : R) : scaled_tail c eps 0 = 0.
 Proof. unfold scaled_tail. cring_paths. Qed.
 
 (** It is [(y / c)²] on the tail [|y / c| > ε]. *)
-Example scaled_tail_in `{ExcludedMiddle} (c eps y : R) (h : eps < Rabs (y / c))
+Example scaled_tail_in (c eps y : R) (h : eps < Rabs (y / c))
   : scaled_tail c eps y = y / c * (y / c).
 Proof. unfold scaled_tail. rewrite (rind_in (abs_exceeds idmap eps) (y / c) h). cring_paths. Qed.
+
+End Classical.

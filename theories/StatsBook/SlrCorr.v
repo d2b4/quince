@@ -14,10 +14,16 @@
     the stated theorem's algebra); see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import Operations Notations CFieldTactic.
 From Quince.Reals Require Import Axioms Order.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 Theorem slr_corr : forall (r_xy s_x s_y s_xy beta1_hat : R),
   0 < s_x -> 0 < s_y ->
@@ -28,3 +34,5 @@ Proof.
   intros r_xy s_x s_y s_xy beta1_hat Hsx Hsy Hbeta Hsxy.
   rewrite Hbeta, Hsxy. cfield_lra.
 Qed.
+
+End Classical.

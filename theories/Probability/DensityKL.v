@@ -21,12 +21,18 @@
 
     License: MIT (this repository's LICENSE). *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities.
 From Quince.Analysis Require Import Exp Ln ImproperExp ImproperLine ImproperAlgebra.
 From Quince.Probability Require Import Density ExponentialDensity.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. The divergence *)
 
@@ -88,7 +94,7 @@ Qed.
 
 Section Exponential.
 
-  Context `{ExcludedMiddle} (lam mu : R) (hl : 0 < lam) (hm : 0 < mu).
+  Context (lam mu : R) (hl : 0 < lam) (hm : 0 < mu).
 
   Lemma exponential_kl_integrand (x : R)
     : kl_integrand (expo lam) (expo mu) x
@@ -119,3 +125,5 @@ Section Exponential.
   Qed.
 
 End Exponential.
+
+End Classical.

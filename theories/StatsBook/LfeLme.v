@@ -15,11 +15,17 @@
     see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import Operations Notations.
 From Quince.Reals Require Import Axioms Order Inequalities.
 From Quince.Analysis Require Import Exp Ln.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 Theorem lfe_lme : forall py_1 py_2 p1 p2 LME_1 LME_2 : R,
   py_1 = exp LME_1 -> py_2 = exp LME_2 ->
@@ -29,3 +35,5 @@ Proof.
   intros py_1 py_2 p1 p2 LME_1 LME_2 H1 H2 _.
   exact (ap011 (fun a b => ln (a * p1 + b * p2)) H1 H2).
 Qed.
+
+End Classical.

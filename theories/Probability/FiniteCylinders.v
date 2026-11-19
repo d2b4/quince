@@ -18,6 +18,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Universes.TruncType ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import FinSets FinNat Operations Notations HPropLattice Subsets.
 From Quince.Reals Require Import Axioms Derived Order.
@@ -28,6 +29,11 @@ From Quince.Measure Require Import SigmaAlgebra SigmaGenerated MeasurableMap PiL
 From Quince.Probability Require Import FiniteSelection.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Products reindexed by an involution *)
 
@@ -89,7 +95,7 @@ Qed.
 
 Section Cylinders.
 
-  Context `{Univalence} `{ExcludedMiddle} {Z : Type} `{IsSigmaAlgebra Z}.
+  Context {Z : Type} `{IsSigmaAlgebra Z}.
 
   #[local] Existing Instance measurable_seq.
   #[local] Instance issigmaalgebra_seq : IsSigmaAlgebra (nat -> Z) := issigmaalgebra_generated _.
@@ -165,3 +171,5 @@ Section Cylinders.
   Qed.
 
 End Cylinders.
+
+End Classical.

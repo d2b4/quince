@@ -17,12 +17,18 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Universes.TruncType ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations HPropLattice Subsets CRingTactic.
 From Quince.Reals Require Import Axioms.
 From Quince.Measure Require Import SigmaAlgebra.
 
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Finite selections *)
 
@@ -108,7 +114,6 @@ Section Selections.
         cring_paths.
   Qed.
 
-  Context `{Univalence}.
 
   Lemma sel_inter_drop (s : nat -> Bool) (k N : nat) (hk : s k = true) (lt : (k < N)%nat)
     : sel_inter U s N = sel_inter U (sel_drop s k) N ⊓ U k.
@@ -145,7 +150,7 @@ Section Selections.
       rewrite (IH (fun k l => h k (leq_succ_r l))), (h N (leq_refl _)). cring_paths.
   Qed.
 
-  Lemma measurable_sel_inter `{IsSigmaAlgebra X} `{ExcludedMiddle}
+  Lemma measurable_sel_inter `{IsSigmaAlgebra X}
     (mU : forall k, is_measurable (U k)) (s : nat -> Bool) (N : nat)
     : is_measurable (sel_inter U s N).
   Proof.
@@ -168,7 +173,7 @@ Section Selections.
 
 End Selections.
 
-Lemma sel_inter_congr `{Univalence} {X : Type} (U V : nat -> X -> HProp) (s : nat -> Bool)
+Lemma sel_inter_congr {X : Type} (U V : nat -> X -> HProp) (s : nat -> Bool)
   (N : nat) (h : forall k, (k < N)%nat -> s k = true -> U k = V k)
   : sel_inter U s N = sel_inter V s N.
 Proof.
@@ -180,7 +185,7 @@ Proof.
                              (fst (sel_inter_iff V s N x) a k l e))).
 Qed.
 
-Lemma sel_inter_meet `{Univalence} {X : Type} (U V : nat -> X -> HProp) (s : nat -> Bool) (n : nat)
+Lemma sel_inter_meet {X : Type} (U V : nat -> X -> HProp) (s : nat -> Bool) (n : nat)
   : sel_inter U s n ⊓ sel_inter V s n = sel_inter (fun k => U k ⊓ V k) s n.
 Proof.
   apply path_subset; intros x a.
@@ -190,3 +195,5 @@ Proof.
     + apply (snd (sel_inter_iff U s n x)). intros k lt e. exact (fst (w k lt e)).
     + apply (snd (sel_inter_iff V s n x)). intros k lt e. exact (snd (w k lt e)).
 Qed.
+
+End Classical.

@@ -10,11 +10,17 @@
     the stated theorem); see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations CRingTactic.
 From Quince.Reals Require Import Axioms Order Inequalities.
 From Quince.StatsBook Require Import StatsLibPMF StatsLibBin StatsLibBern BernVar BernVarrange.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 Theorem bin_var_range (n : nat) (p : R)
   : (0 ≤ p) * (p ≤ 1)
@@ -27,3 +33,5 @@ Proof.
   - exact (Rmult_le_pos _ _ (INR_nonneg n) Hlo).
   - exact (Rmult_le_compat_l _ _ _ (INR_nonneg n) Hhi).
 Qed.
+
+End Classical.

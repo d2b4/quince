@@ -71,7 +71,7 @@ Section AlphaBeta.
   Local Notation Ys := (fun n x => w n x * beta n x).
 
   Lemma measurable_clamp (n : nat) : @IsMeasurableMap X R (F n) _ (fun x => clamp 0 1 (beta n x)).
-  Proof. exact (measurable_unit_clamp (H1 := F n) (beta n) (IsMeasurableMap0 := mb n)). Qed.
+  Proof. exact (measurable_unit_clamp (H := F n) (beta n) (IsMeasurableMap0 := mb n)). Qed.
 
   Local Instance measurable_beta (n : nat) : IsMeasurableMap (beta n)
     := fun V mV => filtration_sub n _ (mb n V mV).

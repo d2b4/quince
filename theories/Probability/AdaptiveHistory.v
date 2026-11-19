@@ -27,6 +27,7 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import Operations Notations CRingTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities.
@@ -34,6 +35,11 @@ From Quince.Numbers Require Import Linarith.
 From Quince.Combinatorics Require Import FiniteTypes FiniteSum FiniteSumTypes FiniteSumRing.
 From Quince.Probability Require Import FiniteSpace BernoulliHistory.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** * 1. Algorithms and the law of their records *)
 
@@ -149,3 +155,5 @@ Example adapt_mass_one {Z : Type} (q : Z -> R) (sel : sampler Z)
 Example visits_one_bool (sel : sampler Bool)
   : visits sel (sel 0%nat tt) 1%nat (tt, false) = 0 + 1.
 Proof. cbn. destruct (sel 0%nat tt); reflexivity. Qed.
+
+End Classical.

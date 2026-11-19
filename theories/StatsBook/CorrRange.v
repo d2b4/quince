@@ -14,10 +14,16 @@
     a step of the stated theorem's proof); see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import Operations Notations CRingTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 Theorem corr_range : forall rho : R,
   0 ≤ 2 + 2 * rho ->
@@ -52,3 +58,5 @@ Proof.
         rewrite <- pA. rewrite <- pB. exact Ha. }
       exact (Empty_rec (Rlt_not_le (2 - 2 * rho) 0 Ha' H2)).
 Qed.
+
+End Classical.

@@ -23,6 +23,7 @@
 
     License: MIT (this repository's LICENSE). *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Orders CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle Dist MinMax.
@@ -31,9 +32,13 @@ From Quince.Probability Require Import NormalDensity NormalTail.
 From Quince.Numbers Require Import Linarith.
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 Section SteinBounded.
 
-  Context `{ExcludedMiddle}.
 
   (** * 1. Bounded functions times the density *)
 
@@ -117,7 +122,7 @@ Section SteinBounded.
 End SteinBounded.
 
 (** The bound at a constant solution [g = 0], [k = 0]. *)
-Example bounded_solution_zero `{ExcludedMiddle} (w : R)
+Example bounded_solution_zero (w : R)
   : Rabs ((fun _ : R => 0) w) * (1 + Rabs w) ≤ 2 * 0.
 Proof.
   refine (bounded_solution (fun _ => 0) (fun _ => 0) 0 0 _ _ _ w).
@@ -125,3 +130,5 @@ Proof.
   - intros v. refine (limit_value _ _ _ _ _ (derivable_pt_lim_const 0 v)). cring_paths.
   - intros v. rewrite Rabs_R0. apply Rle_refl.
 Qed.
+
+End Classical.

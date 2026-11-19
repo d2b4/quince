@@ -11,6 +11,7 @@
 
     License: MIT (this repository's LICENSE). *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics Types ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Order Inequalities.
@@ -19,9 +20,14 @@ From Quince.Analysis Require Import Exp Ln Sqrt Pi GaussianDerivative GaussianTa
 From Quince.Probability Require Import Density DiffEntropy NormalDensity.
 Local Open Scope hierarchy_scope.
 
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
+
 Section NormalEntropy.
 
-  Context `{ExcludedMiddle} (mu sigma : R) (hs : 0 < sigma).
+  Context (mu sigma : R) (hs : 0 < sigma).
 
   Lemma normal_entropy_integrand (x : R)
     : - xlogx (normal mu sigma x)
@@ -65,3 +71,5 @@ Section NormalEntropy.
   Qed.
 
 End NormalEntropy.
+
+End Classical.

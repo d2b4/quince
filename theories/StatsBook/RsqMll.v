@@ -23,11 +23,17 @@
     the stated theorem); see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)
 
+From HoTT Require Import ExcludedMiddle Types.Universe.
 From HoTT Require Import Basics.
 From Quince.Hierarchy Require Import Operations Notations CRingTactic CFieldTactic.
 From Quince.Reals Require Import Axioms Order Inequalities.
 From Quince.Analysis Require Import Exp Ln Rpower Pi.
 Local Open Scope hierarchy_scope.
+
+(** The hypotheses the statements take once [R] is the cuts of
+    Reals/Dedekind; a statement that does not use them does not take them. *)
+Section Classical.
+Context `{lem : ExcludedMiddle} `{ua : Univalence}.
 
 (** The maximum log-likelihood of a linear regression with [n]
     observations and residual sum of squares [RSS]. *)
@@ -71,3 +77,5 @@ Theorem rsq_mll (n RSS TSS : R) : 0 < n -> 0 < RSS -> 0 < TSS ->
 Proof.
   intros hn hR hT. rewrite (rpower_exp_dmll_neg n RSS TSS hn hR hT). reflexivity.
 Qed.
+
+End Classical.
