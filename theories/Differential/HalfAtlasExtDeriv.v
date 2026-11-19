@@ -34,17 +34,11 @@ From Quince.Differential Require Import CkOn C1On SmoothOn Atlas ExtDeriv FormSu
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 Section HalfD.
 
-  Context `{Funext} {M : Type} `{Open M} {n : nat} {I : Type}
-    (Uc : I -> M -> HProp) (phi : I -> M -> fvec (R := R) n.+1)
-    (psi : I -> fvec (R := R) n.+1 -> M) (Vc : I -> fvec (R := R) n.+1 -> HProp)
-    `{A : !IsHalfAtlas Uc phi psi Vc}.
+  Context `{Funext} {M : Type} `{Open M} {n : nat} {I : Type} (Uc : I -> M -> HProp)
+    (phi : I -> M -> fvec (R := R) n.+1) (psi : I -> fvec (R := R) n.+1 -> M)
+    (Vc : I -> fvec (R := R) n.+1 -> HProp).
 
   Local Notation vec := (fvec (R := R) n.+1).
   Local Notation dom := (half_transition_dom Uc psi Vc).
@@ -54,20 +48,27 @@ Section HalfD.
   (** * 1. The derivative on an atlas with boundary *)
 
   (** Michor's [d], chart by chart. *)
-  Definition half_d {k : nat} (w : half_form (I := I) (n := n) k) (hs : IsSmoothHalfForm Vc w)
+  Definition half_d `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{A : !IsHalfAtlas Uc phi psi Vc}
+      {k : nat} (w : half_form (I := I) (n := n) k) (hs : IsSmoothHalfForm Vc w)
     : half_form (I := I) (n := n) k.+1
     := fun i => half_ext_deriv (Vc i) (oV i) (w i) (hs i).
 
-  Example half_d_at {k : nat} (w : half_form (I := I) (n := n) k) (hs : IsSmoothHalfForm Vc w) (i : I)
+  Example half_d_at `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{A : !IsHalfAtlas Uc phi psi Vc}
+      {k : nat} (w : half_form (I := I) (n := n) k) (hs : IsSmoothHalfForm Vc w) (i : I)
     : half_d w hs i = half_ext_deriv (Vc i) (oV i) (w i) (hs i)
     := idpath.
 
-  Theorem issmoothhalfform_half_d {k : nat} (w : half_form (I := I) (n := n) k)
+  Theorem issmoothhalfform_half_d `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{A : !IsHalfAtlas Uc phi psi Vc} {k : nat} (w : half_form (I := I) (n := n) k)
     (hs : IsSmoothHalfForm Vc w) : IsSmoothHalfForm Vc (half_d w hs).
   Proof. exact (fun i => issmoothhalfreading_half_ext_deriv (Vc i) (w i) (oV i) (hs i)). Qed.
 
   (** [d (a + b) = d a + d b], on each chart's image. *)
-  Theorem half_d_plus {k : nat} (a b c : half_form (I := I) (n := n) k) (ha : IsSmoothHalfForm Vc a)
+  Theorem half_d_plus `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{A : !IsHalfAtlas Uc phi psi Vc}
+      {k : nat} (a b c : half_form (I := I) (n := n) k) (ha : IsSmoothHalfForm Vc a)
     (hb : IsSmoothHalfForm Vc b) (hc : IsSmoothHalfForm Vc c)
     (e : forall i y v, Vc i y -> c i y v = a i y v + b i y v) (i : I) (y : vec) (vy : Vc i y)
     (v : Fin k.+1 -> vec)
@@ -77,7 +78,8 @@ Section HalfD.
   Qed.
 
   (** [d w] vanishes off a closed set off which [w] does. *)
-  Theorem ishalfsupportedin_half_d {k : nat} (w : half_form (I := I) (n := n) k)
+  Theorem ishalfsupportedin_half_d `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{A : !IsHalfAtlas Uc phi psi Vc} {k : nat} (w : half_form (I := I) (n := n) k)
     (hs : IsSmoothHalfForm Vc w) (K : M -> HProp) (cK : closed K)
     (hK : IsHalfSupportedIn psi Vc w K) : IsHalfSupportedIn psi Vc (half_d w hs) K.
   Proof.
@@ -94,11 +96,11 @@ Section HalfD.
 
   Section Transition.
 
-    Context {k : nat} (w : half_form (I := I) (n := n) k) (hw : IsHalfForm Uc phi psi Vc w)
-      (hs : IsSmoothHalfForm Vc w) (i j : I).
+    Context {k : nat} (w : half_form (I := I) (n := n) k) (hw : IsHalfForm Uc phi psi Vc w) (i j : I).
 
     (** The derivative of [G], read from its family of partials, where [G] is smooth. *)
-    Local Lemma half_jacobian_of_family (U : vec -> HProp) (oU : IsOpenVec U) (G : vec -> vec)
+    Local Lemma half_jacobian_of_family `{lem : ExcludedMiddle} `{ua : Univalence}
+        (U : vec -> HProp) (oU : IsOpenVec U) (G : vec -> vec)
       (sG : IsSmoothMapOn U G) (P : Fin n.+1 -> list (Fin n.+1) -> vec -> R)
       (hP : forall l, prod (IsIteratedPartialsOn U 2 (fun z => G z l) (P l))
                            (PartialsContinuousOn U 2 (P l)))
@@ -119,7 +121,9 @@ Section HalfD.
 
     (** [ω_α = u_αβ^* ω_β] gives [d ω_α = u_αβ^* d ω_β]: near [y], the reading in [i] is the
         pullback along an extension [G] of the transition of an extension of the reading in [j]. *)
-    Theorem half_d_transition (y : vec) (hy : dom i j y) (J : matrix (R := R) n.+1 n.+1)
+    Theorem half_d_transition `{lem : ExcludedMiddle} `{ua : Univalence}
+        `{A : !IsHalfAtlas Uc phi psi Vc} (hs : IsSmoothHalfForm Vc w)
+        (y : vec) (hy : dom i j y) (J : matrix (R := R) n.+1 n.+1)
       (hJ : HasHalfJacobian (dom i j) (tau i j) y J) (v : Fin k.+1 -> vec)
       : half_d w hs i y v = half_d w hs j (tau i j y) (fun a => matrix_apply J (v a)).
     Proof.
@@ -194,26 +198,26 @@ Section HalfD.
 
   End Transition.
 
-  Theorem ishalfform_half_d {k : nat} (w : half_form (I := I) (n := n) k)
+  Theorem ishalfform_half_d `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{A : !IsHalfAtlas Uc phi psi Vc} {k : nat} (w : half_form (I := I) (n := n) k)
     (hw : IsHalfForm Uc phi psi Vc w) (hs : IsSmoothHalfForm Vc w)
     : IsHalfForm Uc phi psi Vc (half_d w hs).
   Proof.
     refine (fun i => isformon_half_ext_deriv (Vc i) (w i) (oV i) (hs i), _).
-    intros i j y hy J hJ v. exact (half_d_transition w hw hs i j y hy J hJ v).
+    intros i j y hy J hJ v. exact (half_d_transition w hw i j hs y hy J hJ v).
   Qed.
 
 End HalfD.
 
 Section HalfDCompact.
 
-  Context `{PropResizing} {M : Type} `{IsTopology M}
-    `{!IsHausdorff M} {n : nat} {I : Type}
-    (Uc : I -> M -> HProp) (phi : I -> M -> fvec (R := R) n.+1)
-    (psi : I -> fvec (R := R) n.+1 -> M) (Vc : I -> fvec (R := R) n.+1 -> HProp)
-    `{A : !IsHalfAtlas Uc phi psi Vc}.
+  Context `{PropResizing} {M : Type} `{IsTopology M} `{!IsHausdorff M} {n : nat} {I : Type}
+    (Uc : I -> M -> HProp) (phi : I -> M -> fvec (R := R) n.+1) (psi : I -> fvec (R := R) n.+1 -> M)
+    (Vc : I -> fvec (R := R) n.+1 -> HProp).
 
   (** Michor's "[dω] again has compact support". *)
-  Theorem iscompactlysupported_half_d {k : nat} (w : half_form (I := I) (n := n) k)
+  Theorem iscompactlysupported_half_d `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{A : !IsHalfAtlas Uc phi psi Vc} {k : nat} (w : half_form (I := I) (n := n) k)
     (hs : IsSmoothHalfForm Vc w) (hc : IsCompactlySupportedHalf psi Vc w)
     : IsCompactlySupportedHalf psi Vc (half_d Uc phi psi Vc w hs).
   Proof.
@@ -223,5 +227,3 @@ Section HalfDCompact.
   Qed.
 
 End HalfDCompact.
-
-End Classical.

@@ -627,6 +627,10 @@ Step (51), 2026-11-19: nine more (`Differential/Hadamard`, `SmoothMap`,
 `MDP/BanditPotential`, `BanditRegretWeight`, `Probability/DoobProcess`),
 with the calls in 12 other files given the new order. Left: 92 files
 with a `Section Classical`.
+Step (52), 2026-11-19: six more (`Differential/StokesHalfReading`,
+`HalfAtlasExtDeriv`, `ManifoldCylinderOp`, `SecondVariation`,
+`Measure/CondExpOrder`, `LpTelescope`), with the calls in 2 other
+files given the new order. Left: 86 files with a `Section Classical`.
 Owner request, 2026-11-18 (docs/process/decisions.md, "split the
 reals' structure"): finish the switch first, then split `Reals/Dedekind`
 into a constructive layer (ring, strict order, apartness, Archimedean

@@ -87,7 +87,7 @@ Section L1Subsequence.
       { apply path_forall. intros x. rewrite rg. exact (Rabs_pos_eq _ (Rabs_pos _)). }
       rewrite r. exact (Rlt_le_incl _ _ (bd k)). }
     pose (c := ae_cauchy mu 1 (Rle_refl 1) P (fun k => pow (1 / 2) k)
-                 (fun k => 2 * pow (1 / 2) k) he geometric_tail).
+                 (fun k => 2 * pow (1 / 2) k) geometric_tail he).
     refine (phi; (inc, ae_mono mu _ _ _ c)).
     intros x cx eps heps.
     pose proof (cx eps heps) as h.

@@ -125,7 +125,7 @@ Section Cauchy.
     { intros k.
       exact (Rlt_le_incl _ _ ((idx k).2 (M (S k)) (M k) (leq_trans (hM k) (hMS k)) (hM k))). }
     destruct (lp_telescope_limit mu p hp (fun k => F (M k)) (hF := fun k => hF (M k))
-                (fun k => pow (1 / 2) k) (fun k => 2 * pow (1 / 2) k) he geometric_tail)
+                (fun k => pow (1 / 2) k) (fun k => 2 * pow (1 / 2) k) geometric_tail he)
       as [G [iG bG]].
     refine (G; (iG; _)). intros eps heps.
     pose proof (Rhalf_pos _ (Rhalf_pos _ heps)) as h4.

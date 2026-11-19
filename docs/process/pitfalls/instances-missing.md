@@ -307,3 +307,12 @@ is written and when to add one.
   (MDP/ChainCondExp, Statistics/QuantileLaw, Measure/CondExpPosFactor,
   2026-11-19, step (49)). A binder whose type is a class
   (`mg : IsMeasurableMap g`) needs nothing: search fills it from context.
+- "Attempt to save an incomplete proof (the proof term is not
+  complete)" at `Qed`, or `cring_paths` failing with "The term "1" has
+  type `List.cons ... = List.cons ...`", after `refine (tr (g k; ...))`
+  or `refine (g he; ...)` where `g` now binds a moved class binder
+  (`` `{IsMeasure0 : !IsMeasure mu} ``): the instance is left a shelved
+  evar, and two copies of `g he x` differ in it. Give it by name,
+  `lpf_neg_part (IsMeasure0 := IsMeasure0) k`, `tlim (IsMeasure0 :=
+  IsMeasure0) (hF := hF) he` (Measure/CondExpOrder, LpTelescope,
+  2026-11-19, step (52)).

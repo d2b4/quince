@@ -51,11 +51,6 @@ From Quince.Analysis Require Import Sequences Continuity Derivatives ExtremeValu
 From Quince.Differential Require Import FundamentalLemma Lagrangian.
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 (** * 1. The second variation's integrand *)
 
 (** [L_yy η² + 2 L_yz η η' + L_zz η'²] along [y] with derivative [dy]. *)
@@ -65,14 +60,14 @@ Definition second_var_integrand (Lyy Lyz Lzz : R -> R -> R -> R) (y dy eta deta 
      + Lzz x (y x) (dy x) * (deta x * deta x).
 
 (** For [L = z²] it is [2 η'²]. *)
-Example second_var_integrand_sq (y dy eta deta : R -> R) (x : R)
+Example second_var_integrand_sq `{ua : Univalence} (y dy eta deta : R -> R) (x : R)
   : second_var_integrand (fun _ _ _ => 0) (fun _ _ _ => 0) (fun _ _ _ => 2) y dy eta deta x
     = 2 * (deta x * deta x).
 Proof. unfold second_var_integrand. cring_paths. Qed.
 
 (** * 2. A second-derivative test *)
 
-Lemma second_deriv_min (f df : R -> R) (q d : R)
+Lemma second_deriv_min `{lem : ExcludedMiddle} `{ua : Univalence} (f df : R -> R) (q d : R)
   (hf : forall s, derivable_pt_lim f s (df s)) (hq : derivable_pt_lim df 0 q) (pd : 0 < d)
   (hmin : forall s, Rabs s < d -> f 0 ≤ f s)
   : 0 ≤ q.
@@ -118,7 +113,7 @@ Proof.
 Qed.
 
 (** For [f = s²], with [f' = 2 s] and [q = 2]. *)
-Example second_deriv_min_sq : (0 : R) ≤ 2.
+Example second_deriv_min_sq `{lem : ExcludedMiddle} `{ua : Univalence} : (0 : R) ≤ 2.
 Proof.
   refine (second_deriv_min (fun s => s * s) (fun s => 2 * s) 2 1 _ _ Rlt_0_1 _).
   - intro s. refine (transport (derivable_pt_lim _ s) _
@@ -134,20 +129,13 @@ Qed.
 
 Section SecondVariation.
 
-  Context (a b : R) (hab : a < b) (Lag Ly Lz Lyy Lyz Lzz : R -> R -> R -> R)
-    (hL : forall x u z, HasDeriv2 (Lag x) u z (Ly x u z) (Lz x u z))
-    (hLy : forall x u z, HasDeriv2 (Ly x) u z (Lyy x u z) (Lyz x u z))
-    (hLz : forall x u z, HasDeriv2 (Lz x) u z (Lyz x u z) (Lzz x u z))
-    (cL : forall x u z, cont3_at Lag x u z) (cLy : forall x u z, cont3_at Ly x u z)
-    (cLz : forall x u z, cont3_at Lz x u z) (cLyy : forall x u z, cont3_at Lyy x u z)
-    (cLyz : forall x u z, cont3_at Lyz x u z) (cLzz : forall x u z, cont3_at Lzz x u z).
+  Context (a b : R) (hab : a < b) (Lag Ly Lz Lyy Lyz Lzz : R -> R -> R -> R).
 
   (** * 3. The first variation at every point, and its derivative *)
 
   Section Along.
 
-    Context (y dy : R -> R) (hy : forall x, derivable_pt_lim y x (dy x))
-      (hdy : continuous_on dy a b) (eta deta : R -> R) (he : IsVariation a b eta deta).
+    Context (y dy : R -> R) (eta deta : R -> R).
 
     (** The integrand of the first variation along [y + s η]. *)
     Local Definition fv (s x : R) : R
@@ -161,57 +149,80 @@ Section SecondVariation.
          + (Lyz x (y x + s * eta x) (dy x + s * deta x) * eta x
             + Lzz x (y x + s * eta x) (dy x + s * deta x) * deta x) * deta x.
 
-    Local Definition ce (x : R) : continuity_pt eta x
+    Local Definition ce `{lem : ExcludedMiddle} `{ua : Univalence}
+        (he : IsVariation a b eta deta) (x : R) : continuity_pt eta x
       := derivable_continuous_pt eta x _ (fst (fst he) x).
 
-    Local Definition cy (x : R) : continuity_pt y x := derivable_continuous_pt y x _ (hy x).
+    Local Definition cy `{lem : ExcludedMiddle} `{ua : Univalence}
+        (hy : forall x, derivable_pt_lim y x (dy x))
+        (x : R) : continuity_pt y x := derivable_continuous_pt y x _ (hy x).
 
-    Local Lemma cont2_fv (t x : R) (x1 : a ≤ x) (x2 : x ≤ b) : cont2_at fv t x.
+    Local Lemma cont2_fv `{lem : ExcludedMiddle} `{ua : Univalence}
+        (cLy : forall x u z, cont3_at Ly x u z) (cLz : forall x u z, cont3_at Lz x u z)
+        (hy : forall x, derivable_pt_lim y x (dy x)) (hdy : continuous_on dy a b)
+        (he : IsVariation a b eta deta) (t x : R) (x1 : a ≤ x) (x2 : x ≤ b) : cont2_at fv t x.
     Proof.
       pose proof (snd (fst he) x x1 x2) as cd.
       refine (cont2_plus _ _ t x (cont2_mult _ _ t x _ _) (cont2_mult _ _ t x _ _)).
-      - exact (cont2_along Ly cLy y dy eta deta t x (cy x) (hdy x x1 x2) (ce x) cd).
-      - exact (cont2_comp eta _ t x (cont2_snd t x) (ce x)).
-      - exact (cont2_along Lz cLz y dy eta deta t x (cy x) (hdy x x1 x2) (ce x) cd).
+      - exact (cont2_along Ly cLy y dy eta deta t x (cy hy x) (hdy x x1 x2) (ce he x) cd).
+      - exact (cont2_comp eta _ t x (cont2_snd t x) (ce he x)).
+      - exact (cont2_along Lz cLz y dy eta deta t x (cy hy x) (hdy x x1 x2) (ce he x) cd).
       - exact (cont2_comp deta _ t x (cont2_snd t x) cd).
     Qed.
 
-    Local Lemma cont2_fv' (t x : R) (x1 : a ≤ x) (x2 : x ≤ b) : cont2_at fv' t x.
+    Local Lemma cont2_fv' `{lem : ExcludedMiddle} `{ua : Univalence}
+        (cLyy : forall x u z, cont3_at Lyy x u z) (cLyz : forall x u z, cont3_at Lyz x u z)
+        (cLzz : forall x u z, cont3_at Lzz x u z) (hy : forall x, derivable_pt_lim y x (dy x))
+        (hdy : continuous_on dy a b) (he : IsVariation a b eta deta)
+        (t x : R) (x1 : a ≤ x) (x2 : x ≤ b) : cont2_at fv' t x.
     Proof.
       pose proof (snd (fst he) x x1 x2) as cd.
-      pose proof (cont2_comp eta _ t x (cont2_snd t x) (ce x)) as E.
+      pose proof (cont2_comp eta _ t x (cont2_snd t x) (ce he x)) as E.
       pose proof (cont2_comp deta _ t x (cont2_snd t x) cd) as D.
-      pose proof (cont2_along Lyy cLyy y dy eta deta t x (cy x) (hdy x x1 x2) (ce x) cd) as A1.
-      pose proof (cont2_along Lyz cLyz y dy eta deta t x (cy x) (hdy x x1 x2) (ce x) cd) as A2.
-      pose proof (cont2_along Lzz cLzz y dy eta deta t x (cy x) (hdy x x1 x2) (ce x) cd) as A3.
+      pose proof (cont2_along Lyy cLyy y dy eta deta t x (cy hy x) (hdy x x1 x2) (ce he x) cd) as A1.
+      pose proof (cont2_along Lyz cLyz y dy eta deta t x (cy hy x) (hdy x x1 x2) (ce he x) cd) as A2.
+      pose proof (cont2_along Lzz cLzz y dy eta deta t x (cy hy x) (hdy x x1 x2) (ce he x) cd) as A3.
       refine (cont2_plus _ _ t x (cont2_mult _ _ t x _ E) (cont2_mult _ _ t x _ D)).
       - exact (cont2_plus _ _ t x (cont2_mult _ _ t x A1 E) (cont2_mult _ _ t x A2 D)).
       - exact (cont2_plus _ _ t x (cont2_mult _ _ t x A2 E) (cont2_mult _ _ t x A3 D)).
     Qed.
 
     (** Every slice of the first variation's integrand is integrable. *)
-    Definition fv_integrable (s : R) : Riemann_integrable (fv s) a b
+    Definition fv_integrable `{lem : ExcludedMiddle} `{ua : Univalence}
+        (cLy : forall x u z, cont3_at Ly x u z) (cLz : forall x u z, cont3_at Lz x u z)
+        (hy : forall x, derivable_pt_lim y x (dy x)) (hdy : continuous_on dy a b)
+        (he : IsVariation a b eta deta) (s : R) : Riemann_integrable (fv s) a b
       := continuity_implies_RiemannInt _ a b (Rlt_le_incl _ _ hab)
-           (fun x x1 x2 => cont2_slice _ s x (cont2_fv s x x1 x2)).
+           (fun x x1 x2 => cont2_slice _ s x (cont2_fv cLy cLz hy hdy he s x x1 x2)).
 
-    Theorem first_variation_at
+    Theorem first_variation_at `{lem : ExcludedMiddle} `{ua : Univalence}
+        (hL : forall x u z, HasDeriv2 (Lag x) u z (Ly x u z) (Lz x u z))
+        (cLy : forall x u z, cont3_at Ly x u z) (cLz : forall x u z, cont3_at Lz x u z)
+        (hy : forall x, derivable_pt_lim y x (dy x)) (hdy : continuous_on dy a b)
+        (he : IsVariation a b eta deta)
       (pr : forall s, Riemann_integrable
               (fun x => Lag x (y x + s * eta x) (dy x + s * deta x)) a b)
       (s0 : R)
       : derivable_pt_lim
           (fun s => action Lag a b (fun x => y x + s * eta x) (fun x => dy x + s * deta x) (pr s))
-          s0 (RiemannInt (fv s0) a b (fv_integrable s0)).
+          s0 (RiemannInt (fv s0) a b (fv_integrable cLy cLz hy hdy he s0)).
     Proof.
       exact (param_derivative (fun s x => Lag x (y x + s * eta x) (dy x + s * deta x)) fv a b s0 1
                (Rlt_le_incl _ _ hab) Rlt_0_1
                (fun x t _ _ _ => deriv2_line (Lag x) (y x) (dy x) (eta x) (deta x) t _ _
                                    (hL x _ _))
-               (fun x x1 x2 => cont2_fv s0 x x1 x2) pr (fv_integrable s0)).
+               (fun x x1 x2 => (cont2_fv cLy cLz hy hdy he) s0 x x1 x2) pr (fv_integrable cLy cLz hy hdy he s0)).
     Qed.
 
-    Theorem first_variation_deriv
+    Theorem first_variation_deriv `{lem : ExcludedMiddle} `{ua : Univalence}
+        (hLy : forall x u z, HasDeriv2 (Ly x) u z (Lyy x u z) (Lyz x u z))
+        (hLz : forall x u z, HasDeriv2 (Lz x) u z (Lyz x u z) (Lzz x u z))
+        (cLy : forall x u z, cont3_at Ly x u z) (cLz : forall x u z, cont3_at Lz x u z)
+        (cLyy : forall x u z, cont3_at Lyy x u z) (cLyz : forall x u z, cont3_at Lyz x u z)
+        (cLzz : forall x u z, cont3_at Lzz x u z) (hy : forall x, derivable_pt_lim y x (dy x))
+        (hdy : continuous_on dy a b) (he : IsVariation a b eta deta)
       (p2 : Riemann_integrable (second_var_integrand Lyy Lyz Lzz y dy eta deta) a b)
-      : derivable_pt_lim (fun s => RiemannInt (fv s) a b (fv_integrable s)) 0
+      : derivable_pt_lim (fun s => RiemannInt (fv s) a b (fv_integrable cLy cLz hy hdy he s)) 0
           (RiemannInt (second_var_integrand Lyy Lyz Lzz y dy eta deta) a b p2).
     Proof.
       assert (hd : forall x t, derivable_pt_lim (fun s => fv s x) t (fv' t x)).
@@ -225,10 +236,10 @@ Section SecondVariation.
         refine (transport (derivable_pt_lim _ t) _ (derivable_pt_lim_plus _ _ t _ _ D1 D2)).
         unfold fv'. cring_paths. }
       pose (pg := continuity_implies_RiemannInt (fv' 0) a b (Rlt_le_incl _ _ hab)
-                    (fun x x1 x2 => cont2_slice _ 0 x (cont2_fv' 0 x x1 x2))).
+                    (fun x x1 x2 => cont2_slice _ 0 x (cont2_fv' cLyy cLyz cLzz hy hdy he 0 x x1 x2))).
       pose proof (param_derivative fv fv' a b 0 1 (Rlt_le_incl _ _ hab) Rlt_0_1
-                    (fun x t _ _ _ => hd x t) (fun x x1 x2 => cont2_fv' 0 x x1 x2)
-                    fv_integrable pg) as D.
+                    (fun x t _ _ _ => hd x t) (fun x x1 x2 => (cont2_fv' cLyy cLyz cLzz hy hdy he) 0 x x1 x2)
+                    (fv_integrable cLy cLz hy hdy he) pg) as D.
       refine (transport _ _ D).
       apply RiemannInt_ext. intro x. unfold fv', second_var_integrand.
       assert (e1 : y x + 0 * eta x = y x) by cring_paths.
@@ -240,7 +251,14 @@ Section SecondVariation.
 
   (** * 4. The second variation at a minimum *)
 
-  Theorem second_variation_nonneg (y dy : R -> R) (hy : forall x, derivable_pt_lim y x (dy x))
+  Theorem second_variation_nonneg `{lem : ExcludedMiddle} `{ua : Univalence}
+      (hL : forall x u z, HasDeriv2 (Lag x) u z (Ly x u z) (Lz x u z))
+      (hLy : forall x u z, HasDeriv2 (Ly x) u z (Lyy x u z) (Lyz x u z))
+      (hLz : forall x u z, HasDeriv2 (Lz x) u z (Lyz x u z) (Lzz x u z))
+      (cL : forall x u z, cont3_at Lag x u z) (cLy : forall x u z, cont3_at Ly x u z)
+      (cLz : forall x u z, cont3_at Lz x u z) (cLyy : forall x u z, cont3_at Lyy x u z)
+      (cLyz : forall x u z, cont3_at Lyz x u z) (cLzz : forall x u z, cont3_at Lzz x u z)
+      (y dy : R -> R) (hy : forall x, derivable_pt_lim y x (dy x))
     (hdy : continuous_on dy a b)
     (hmin : forall eta deta, IsVariation a b eta deta
             -> merely {d : R & prod (0 < d) (forall s, Rabs s < d -> forall p0 p1,
@@ -256,8 +274,8 @@ Section SecondVariation.
                   (fun x x1 x2 => cont2_slice _ s x (cont2_along Lag cL y dy eta deta s x (cyx x)
                                    (hdy x x1 x2) (cex x) (snd (fst he) x x1 x2)))).
     refine (Trunc_rec _ (hmin eta deta he)). intros [d [pd hd]].
-    refine (second_deriv_min _ _ _ d (first_variation_at y dy hy hdy eta deta he pr)
-              (first_variation_deriv y dy hy hdy eta deta he p2) pd (fun s hs => _)).
+    refine (second_deriv_min _ _ _ d (first_variation_at y dy eta deta hL cLy cLz hy hdy he pr)
+              (first_variation_deriv y dy eta deta hLy hLz cLy cLz cLyy cLyz cLzz hy hdy he p2) pd (fun s hs => _)).
     pose (p0 := continuity_implies_RiemannInt (fun x => Lag x (y x) (dy x)) a b ab
                   (fun x x1 x2 => continuity_along Lag cL y dy x (cyx x) (hdy x x1 x2))).
     refine (Rle_rewrite_l _ (hd s hs p0 (pr s))).
@@ -268,5 +286,3 @@ Section SecondVariation.
   Qed.
 
 End SecondVariation.
-
-End Classical.

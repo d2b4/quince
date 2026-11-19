@@ -42,20 +42,15 @@ From Quince.Measure Require Import ExtendedArith SigmaAlgebra MeasurableMap Bore
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance measurable_ennreal.
 
 Section LpTelescope.
 
-  Context {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
-    (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu} (p : R) (hp : 1 ≤ p).
+  Context {X : Type} `{Measurable X} `{!IsSigmaAlgebra X} (mu : (X -> HProp) -> ennreal) (p : R)
+    (hp : 1 ≤ p).
 
-  Let hp0 : 0 < p.
+  Let hp0 `{lem : ExcludedMiddle} `{ua : Univalence} : 0 < p.
   Proof. pose proof Rlt_0_1. linarith. Qed.
 
   (** * 1. Telescoping sequences *)
@@ -68,11 +63,14 @@ Section LpTelescope.
 
     Example gap_at (k : nat) (x : X) : gap k x = F (S k) x - F k x := idpath.
 
-    Definition tail (k K : nat) : X -> R := abs_sum (fun j => gap (j + k)%nat) K.
+    Definition tail `{lem : ExcludedMiddle} `{ua : Univalence}
+        (k K : nat) : X -> R := abs_sum (fun j => gap (j + k)%nat) K.
 
-    Example tail_zero (k : nat) (x : X) : tail k 0 x = 0 := idpath.
+    Example tail_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+        (k : nat) (x : X) : tail k 0 x = 0 := idpath.
 
-    Lemma tail_bound (k K : nat) (x : X) : Rabs (F (K + k)%nat x - F k x) ≤ tail k K x.
+    Lemma tail_bound `{lem : ExcludedMiddle} `{ua : Univalence}
+        (k K : nat) (x : X) : Rabs (F (K + k)%nat x - F k x) ≤ tail k K x.
     Proof.
       induction K as [| K IH].
       - assert (e : F k x - F k x = 0) by cring_paths. rewrite e, Rabs_R0. exact (Rle_refl 0).
@@ -82,7 +80,8 @@ Section LpTelescope.
         rewrite e. refine (Rle_trans _ _ _ (Rabs_triang _ _) _). linarith.
     Qed.
 
-    Lemma tail_split (n K : nat) (x : X) : tail 0 (K + n) x = tail 0 n x + tail n K x.
+    Lemma tail_split `{lem : ExcludedMiddle} `{ua : Univalence}
+        (n K : nat) (x : X) : tail 0 (K + n) x = tail 0 n x + tail n K x.
     Proof.
       induction K as [| K IH].
       - change (tail 0 n x = tail 0 n x + 0). cring_paths.
@@ -91,7 +90,8 @@ Section LpTelescope.
         rewrite IH, (nat_add_zero_r (K + n)). cring_paths.
     Qed.
 
-    Lemma tail_dist (n m : nat) (x : X) : Rdist (F n x) (F m x) ≤ Rdist (tail 0 n x) (tail 0 m x).
+    Lemma tail_dist `{lem : ExcludedMiddle} `{ua : Univalence}
+        (n m : nat) (x : X) : Rdist (F n x) (F m x) ≤ Rdist (tail 0 n x) (tail 0 m x).
     Proof.
       assert (side : forall n K, Rdist (F n x) (F (K + n)%nat x)
                                  ≤ Rdist (tail 0 n x) (tail 0 (K + n)%nat x)).
@@ -111,18 +111,21 @@ Section LpTelescope.
 
   Section Limit.
 
-    Context (F : nat -> X -> R) `{hF : forall n, IsLp mu p (F n)} (e B : nat -> R)
-      (he : forall k, lp_norm mu p (gap F k) ≤ e k)
+    Context (F : nat -> X -> R) (e B : nat -> R)
       (hB : forall k K, sum_range (fun j => e (j + k)%nat) K ≤ B k).
 
-    Let hgap (k : nat) : IsLp mu p (gap F k) := islp_minus mu p hp (F (S k)) (F k).
+    Let hgap `{lem : ExcludedMiddle} `{ua : Univalence} `{IsMeasure0 : !IsMeasure mu}
+        `{hF : forall n, IsLp mu p (F n)} (k : nat) : IsLp mu p (gap F k) := islp_minus mu p hp (F (S k)) (F k).
 
-    Let mF (n : nat) : IsMeasurableMap (F n) := _.
+    Let mF `{lem : ExcludedMiddle} `{ua : Univalence} `{IsMeasure0 : !IsMeasure mu}
+        `{hF : forall n, IsLp mu p (F n)} (n : nat) : IsMeasurableMap (F n) := _.
 
     Lemma B_nonneg (k : nat) : 0 ≤ B k.
     Proof. exact (hB k 0%nat). Qed.
 
-    Lemma tail_lintegral (k K : nat)
+    Lemma tail_lintegral `{lem : ExcludedMiddle} `{ua : Univalence}
+        `{IsMeasure0 : !IsMeasure mu} `{hF : forall n, IsLp mu p (F n)}
+        (he : forall k, lp_norm mu p (gap F k) ≤ e k) (k K : nat)
       : IsMeasurableMap (tail F k K)
         * (lintegral mu (fun x => of_real (power (Rabs (tail F k K x)) p))
            ≤ of_real (power (B k) p)).
@@ -133,44 +136,54 @@ Section LpTelescope.
       exact (Rle_trans _ _ _ (sum_range_le _ _ K (fun j _ => he (j + k)%nat)) (hB k K)).
     Qed.
 
-    Definition tail_pow (k K : nat) (x : X) : ennreal
+    Definition tail_pow `{lem : ExcludedMiddle} `{ua : Univalence} (k K : nat) (x : X) : ennreal
       := of_real (power (Rabs (tail F k K x)) p).
 
-    Definition tail_sup (k : nat) (x : X) : ennreal := sup_seq (fun K => tail_pow k K x).
+    Definition tail_sup `{lem : ExcludedMiddle} `{ua : Univalence}
+        (k : nat) (x : X) : ennreal := sup_seq (fun K => tail_pow k K x).
 
-    Example tail_sup_at (k : nat) (x : X)
+    Example tail_sup_at `{lem : ExcludedMiddle} `{ua : Univalence} (k : nat) (x : X)
       : tail_sup k x = sup_seq (fun K => of_real (power (Rabs (tail F k K x)) p)) := idpath.
 
-    Lemma measurable_tail_pow (k K : nat) : IsMeasurableMap (tail_pow k K).
+    Lemma measurable_tail_pow `{lem : ExcludedMiddle} `{ua : Univalence}
+        `{IsMeasure0 : !IsMeasure mu} `{hF : forall n, IsLp mu p (F n)}
+        (he : forall k, lp_norm mu p (gap F k) ≤ e k) (k K : nat) : IsMeasurableMap (tail_pow k K).
     Proof.
-      pose proof (fst (tail_lintegral k K)). pose proof (measurable_power p hp0 (tail F k K)).
+      pose proof (fst (tail_lintegral he k K)). pose proof (measurable_power p hp0 (tail F k K)).
       exact _.
     Qed.
 
-    Lemma tail_pow_mono (k K : nat) (x : X) : tail_pow k K x ≤ tail_pow k (S K) x.
+    Lemma tail_pow_mono `{lem : ExcludedMiddle} `{ua : Univalence}
+        (k K : nat) (x : X) : tail_pow k K x ≤ tail_pow k (S K) x.
     Proof.
       apply of_real_le. apply power_le_base; [linarith |].
       rewrite !(Rabs_pos_eq _ (abs_sum_nonneg _ _ _)). exact (abs_sum_le_succ _ K x).
     Qed.
 
-    Lemma lintegral_tail_sup (k : nat) : lintegral mu (tail_sup k) ≤ of_real (power (B k) p).
+    Lemma lintegral_tail_sup `{lem : ExcludedMiddle} `{ua : Univalence}
+        `{IsMeasure0 : !IsMeasure mu} `{hF : forall n, IsLp mu p (F n)}
+        (he : forall k, lp_norm mu p (gap F k) ≤ e k)
+        (k : nat) : lintegral mu (tail_sup k) ≤ of_real (power (B k) p).
     Proof.
       unfold tail_sup.
-      rewrite (lintegral_sup_seq mu (fun K => tail_pow k K) (measurable_tail_pow k) (tail_pow_mono k)).
-      apply sup_seq_le. intros K. exact (snd (tail_lintegral k K)).
+      rewrite (lintegral_sup_seq mu (fun K => tail_pow k K) (measurable_tail_pow he k) (tail_pow_mono k)).
+      apply sup_seq_le. intros K. exact (snd (tail_lintegral he k K)).
     Qed.
 
-    Lemma ae_tail_finite : ae mu (fun x => tail_sup 0 x <> infty).
+    Lemma ae_tail_finite `{lem : ExcludedMiddle} `{ua : Univalence}
+        `{IsMeasure0 : !IsMeasure mu} `{hF : forall n, IsLp mu p (F n)}
+        (he : forall k, lp_norm mu p (gap F k) ≤ e k) : ae mu (fun x => tail_sup 0 x <> infty).
     Proof.
-      pose proof (measurable_sup_seq (fun K => tail_pow 0 K) (measurable_tail_pow 0)).
+      pose proof (measurable_sup_seq (fun K => tail_pow 0 K) (measurable_tail_pow he 0)).
       refine (ae_finite_of_lintegral mu (tail_sup 0) _). intros q.
-      pose proof (lintegral_tail_sup 0) as l. rewrite q in l.
+      pose proof (lintegral_tail_sup he 0) as l. rewrite q in l.
       rewrite (of_real_fin _ (power_nonneg (B 0) p)) in l. exact l.
     Qed.
 
     (** Where [sup_K T₀,Kᵖ] is finite, the partial sums [T₀,K x] are
         bounded and increasing, so they converge, and [Fₙ x] is Cauchy. *)
-    Lemma cauchy_of_tail_finite (x : X) (h : tail_sup 0 x <> infty) : Cauchy_crit (fun n => F n x).
+    Lemma cauchy_of_tail_finite `{lem : ExcludedMiddle} `{ua : Univalence}
+        (x : X) (h : tail_sup 0 x <> infty) : Cauchy_crit (fun n => F n x).
     Proof.
       assert (b : {s : R & forall K, tail F 0 K x ≤ s}).
       { revert h. unfold tail_sup. generalize (le_sup_seq (fun K => tail_pow 0 K x)).
@@ -179,7 +192,7 @@ Section LpTelescope.
         refine (s + 1; fun K => _).
         pose proof (fst (of_real_le_iff _ (s; hs)) (le K)) as w. cbn in w.
         rewrite (Rabs_pos_eq _ (abs_sum_nonneg _ _ _)) in w. change (power (tail F 0 K x) p ≤ s) in w.
-        clear le h hB he hgap mF. pose proof Rlt_0_1.
+        clear le h hB hgap mF. pose proof Rlt_0_1.
         destruct (Rle_lt_dec (tail F 0 K x) 1) as [l1 | l1]; [linarith |].
         pose proof (power_ge_self (tail F 0 K x) p (Rlt_le_incl _ _ l1) hp). linarith. }
       destruct b as [s hs].
@@ -190,17 +203,28 @@ Section LpTelescope.
       exact (cauchy_compare _ _ (fun n m => tail_dist F n m x) (cv_cauchy _ _ cv)).
     Qed.
 
-    Definition ae_cauchy : ae mu (fun x => Cauchy_crit (fun n => F n x))
-      := ae_mono mu _ _ cauchy_of_tail_finite ae_tail_finite.
+    Definition ae_cauchy `{lem : ExcludedMiddle} `{ua : Univalence}
+        `{IsMeasure0 : !IsMeasure mu} `{hF : forall n, IsLp mu p (F n)}
+        (he : forall k, lp_norm mu p (gap F k) ≤ e k)
+        : ae mu (fun x => Cauchy_crit (fun n => F n x))
+      := ae_mono mu _ _ cauchy_of_tail_finite (ae_tail_finite he).
 
-    Definition tlim : X -> R := ae_lim mu F ae_cauchy.
+    Definition tlim `{lem : ExcludedMiddle} `{ua : Univalence}
+        `{IsMeasure0 : !IsMeasure mu} `{hF : forall n, IsLp mu p (F n)}
+        (he : forall k, lp_norm mu p (gap F k) ≤ e k) : X -> R := ae_lim mu F (ae_cauchy he).
 
-    Example tlim_def : tlim = ae_lim mu F ae_cauchy := idpath.
+    Example tlim_def `{lem : ExcludedMiddle} `{ua : Univalence}
+        `{IsMeasure0 : !IsMeasure mu} `{hF : forall n, IsLp mu p (F n)}
+        (he : forall k, lp_norm mu p (gap F k) ≤ e k)
+        : tlim he = ae_lim mu F (ae_cauchy he) := idpath.
 
-    Lemma tlim_bound (k : nat) (x : X) (nx : ~ ae_null ae_cauchy x)
-      : of_real (power (Rabs (tlim x - F k x)) p) ≤ tail_sup k x.
+    Lemma tlim_bound `{lem : ExcludedMiddle} `{ua : Univalence}
+        `{IsMeasure0 : !IsMeasure mu} `{hF : forall n, IsLp mu p (F n)}
+        (he : forall k, lp_norm mu p (gap F k) ≤ e k)
+        (k : nat) (x : X) (nx : ~ ae_null (ae_cauchy he) x)
+      : of_real (power (Rabs (tlim he x - F k x)) p) ≤ tail_sup k x.
     Proof.
-      pose proof (ae_lim_cv mu F ae_cauchy x nx) as cv.
+      pose proof (ae_lim_cv mu F (ae_cauchy he) x nx) as cv.
       unfold tail_sup. generalize (le_sup_seq (fun K => tail_pow k K x)).
       destruct (sup_seq (fun K => tail_pow k K x)) as [[s hs] | []]; intros le;
         [| exact (le_infty _)].
@@ -211,34 +235,36 @@ Section LpTelescope.
         rewrite (power_cancel_inv s p hs hp0).
         pose proof (fst (of_real_le_iff _ (s; hs)) (le K)) as w. cbn in w.
         rewrite (Rabs_pos_eq _ (abs_sum_nonneg _ _ _)) in w. exact w. }
-      assert (cvk : Un_cv (fun K => Rabs (F (K + k)%nat x - F k x)) (Rabs (tlim x - F k x))).
+      assert (cvk : Un_cv (fun K => Rabs (F (K + k)%nat x - F k x)) (Rabs (tlim he x - F k x))).
       { exact (cv_cvabs _ _ (CV_minus _ _ _ _ (Un_cv_shift _ _ k cv) (Un_cv_const (F k x)))). }
       pose proof (Un_cv_le_const _ _ _ cvk ht) as w.
       refine (Rle_trans _ _ _ (power_le_base _ _ p (Rlt_le_incl _ _ hp0) w) _).
       rewrite (power_cancel_inv s p hs hp0). exact (Rle_refl s).
     Qed.
 
-    Lemma tlim_minus (k : nat)
-      : {_ : IsLp mu p (fun x => tlim x - F k x) & lp_norm mu p (fun x => tlim x - F k x) ≤ B k}.
+    Lemma tlim_minus `{lem : ExcludedMiddle} `{ua : Univalence}
+        `{IsMeasure0 : !IsMeasure mu} `{hF : forall n, IsLp mu p (F n)}
+        (he : forall k, lp_norm mu p (gap F k) ≤ e k) (k : nat)
+      : {_ : IsLp mu p (fun x => (tlim he) x - F k x) & lp_norm mu p (fun x => (tlim he) x - F k x) ≤ B k}.
     Proof.
       refine (lp_norm_le_of_lintegral mu p hp _ _ (B_nonneg k) _).
-      refine (transitivity (lintegral_ae_le mu _ (tail_sup k) _) (lintegral_tail_sup k)).
-      exact (Build_ae mu (ae_null ae_cauchy) (ae_measurable ae_cauchy) (ae_zero ae_cauchy)
-               (tlim_bound k)).
+      refine (transitivity (lintegral_ae_le mu _ (tail_sup k) _) (lintegral_tail_sup he k)).
+      exact (Build_ae mu (ae_null (ae_cauchy he)) (ae_measurable (ae_cauchy he)) (ae_zero (ae_cauchy he))
+               (tlim_bound he k)).
     Qed.
 
     (** The Riesz-Fischer theorem for a telescoping sequence. *)
-    Theorem lp_telescope_limit
+    Theorem lp_telescope_limit `{lem : ExcludedMiddle} `{ua : Univalence}
+        `{IsMeasure0 : !IsMeasure mu} `{hF : forall n, IsLp mu p (F n)}
+        (he : forall k, lp_norm mu p (gap F k) ≤ e k)
       : {G : X -> R & {_ : IsLp mu p G & forall k, lp_norm mu p (fun x => G x - F k x) ≤ B k}}.
     Proof.
-      refine (tlim; (_; fun k => (tlim_minus k).2)).
-      pose proof (tlim_minus 0).1.
-      pose proof (islp_plus mu p hp (fun x => tlim x - F 0%nat x) (F 0%nat)) as i.
+      refine (tlim (IsMeasure0 := IsMeasure0) (hF := hF) he; (_; fun k => (tlim_minus he k).2)).
+      pose proof (tlim_minus he 0).1.
+      pose proof (islp_plus mu p hp (fun x => (tlim he) x - F 0%nat x) (F 0%nat)) as i.
       refine (islp_ext mu p _ _ _ (IsLp0 := i)). intros x. cring_paths.
     Qed.
 
   End Limit.
 
 End LpTelescope.
-
-End Classical.

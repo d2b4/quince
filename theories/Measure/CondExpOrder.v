@@ -40,24 +40,20 @@ From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 
 Section CondExpOrder.
 
-  Context `{HasTrChoice 0 nat} {X : Type} `{Measurable X}
-    `{!IsSigmaAlgebra X} (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu}
-    (G : (X -> HProp) -> Type) (sG : @IsSigmaAlgebra X G) (sub : forall U, G U -> is_measurable U).
+  Context `{HasTrChoice 0 nat} {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
+    (mu : (X -> HProp) -> ennreal) (G : (X -> HProp) -> Type) (sG : @IsSigmaAlgebra X G)
+    (sub : forall U, G U -> is_measurable U).
 
   Local Notation E := (cond_exp mu G sG sub).
 
   (** * 1. Negative parts in [L²] *)
 
-  Global Instance islp_neg_part (f : X -> R) `{!IsLp mu 2 f}
+  Global Instance islp_neg_part `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu} (f : X -> R) `{!IsLp mu 2 f}
     : IsLp mu 2 (fun x => neg_part (f x)).
   Proof.
     assert (e : (fun x => neg_part (f x)) = fun x => / 2 * (Rabs (f x) - f x))
@@ -65,17 +61,21 @@ Section CondExpOrder.
     rewrite e. pose proof (islp_minus mu 2 one_le_two (fun x => Rabs (f x)) f). exact _.
   Qed.
 
-  Definition lpf_neg_part (f : LpFun mu 2) : LpFun mu 2
+  Definition lpf_neg_part `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu} (f : LpFun mu 2) : LpFun mu 2
     := Build_LpFun mu 2 (fun x => neg_part (f x)) _.
 
-  Example lpf_neg_part_at (f : LpFun mu 2) (x : X) : lpf_neg_part f x = neg_part (f x) := idpath.
+  Example lpf_neg_part_at `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu}
+      (f : LpFun mu 2) (x : X) : lpf_neg_part f x = neg_part (f x) := idpath.
 
-  Lemma l2_sub_neg_part (f : LpFun mu 2) (h : l2_sub mu G (lp_class mu 2 f))
+  Lemma l2_sub_neg_part `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu} (f : LpFun mu 2) (h : l2_sub mu G (lp_class mu 2 f))
     : l2_sub mu G (lp_class mu 2 (lpf_neg_part f)).
   Proof.
     apply (snd (l2_sub_iff mu G _)). apply (fst (l2_sub_iff mu G _)) in h.
     strip_truncations. destruct h as [k [mk ek]].
-    refine (tr (lpf_neg_part k; (_, _))).
+    refine (tr (lpf_neg_part (IsMeasure0 := IsMeasure0) k; (_, _))).
     - pose proof (measurable_real_opp (H := G) k). pose proof (measurable_real_const (H := G) 0).
       exact (measurable_real_max (H := G) (fun x => - k x) (fun _ => 0)).
     - apply lp_class_eq. refine (ae_mono mu _ _ _ (ae_eq_of_lp_class mu 2 one_le_two _ _ ek)). intros x q.
@@ -84,7 +84,8 @@ Section CondExpOrder.
 
   (** * 2. Non-negativity and monotonicity *)
 
-  Theorem cond_exp_nonneg (f g : LpFun mu 2) (hf : ae mu (fun x => 0 ≤ f x))
+  Theorem cond_exp_nonneg `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu} (f g : LpFun mu 2) (hf : ae mu (fun x => 0 ≤ f x))
     (hg : lp_class mu 2 g = E (lp_class mu 2 f))
     : ae mu (fun x => 0 ≤ g x).
   Proof.
@@ -112,7 +113,8 @@ Section CondExpOrder.
     assert (r : - g x ≤ 0) by (rewrite q; exact (Rle_refl 0)). linarith.
   Qed.
 
-  Theorem cond_exp_mono (f f' g g' : LpFun mu 2) (h : ae mu (fun x => f x ≤ f' x))
+  Theorem cond_exp_mono `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu} (f f' g g' : LpFun mu 2) (h : ae mu (fun x => f x ≤ f' x))
     (hg : lp_class mu 2 g = E (lp_class mu 2 f)) (hg' : lp_class mu 2 g' = E (lp_class mu 2 f'))
     : ae mu (fun x => g x ≤ g' x).
   Proof.
@@ -127,11 +129,15 @@ Section CondExpOrder.
     refine (ae_mono mu _ _ _ (cond_exp_nonneg F D hF hD)). intros x q. cbn in q. linarith.
   Qed.
 
-  Definition lpf_abs (f : LpFun mu 2) : LpFun mu 2 := Build_LpFun mu 2 (fun x => Rabs (f x)) _.
+  Definition lpf_abs `{lem : ExcludedMiddle} `{ua : Univalence}
+      (f : LpFun mu 2) : LpFun mu 2 := Build_LpFun mu 2 (fun x => Rabs (f x)) _.
 
-  Example lpf_abs_at (f : LpFun mu 2) (x : X) : lpf_abs f x = Rabs (f x) := idpath.
+  Example lpf_abs_at `{lem : ExcludedMiddle} `{ua : Univalence}
+      (f : LpFun mu 2) (x : X) : lpf_abs f x = Rabs (f x) := idpath.
 
-  Theorem cond_exp_abs (f g k : LpFun mu 2) (hg : lp_class mu 2 g = E (lp_class mu 2 f))
+  Theorem cond_exp_abs `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu}
+      (f g k : LpFun mu 2) (hg : lp_class mu 2 g = E (lp_class mu 2 f))
     (hk : lp_class mu 2 k = E (lp_class mu 2 (lpf_abs f)))
     : ae mu (fun x => Rabs (g x) ≤ k x).
   Proof.
@@ -148,7 +154,8 @@ Section CondExpOrder.
 
   (** * 3. Self-adjointness *)
 
-  Theorem cond_exp_self_adjoint (u v : Lp mu 2) : l2_qinner mu (E u) v = l2_qinner mu u (E v).
+  Theorem cond_exp_self_adjoint `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsMeasure0 : !IsMeasure mu} (u v : Lp mu 2) : l2_qinner mu (E u) v = l2_qinner mu u (E v).
   Proof.
     rewrite (cond_exp_inner mu G sG sub u (E v) (cond_exp_mem mu G sG sub v)).
     rewrite (inner_sym (l2_qinner mu) (E u) v), (inner_sym (l2_qinner mu) (E u) (E v)).
@@ -156,5 +163,3 @@ Section CondExpOrder.
   Qed.
 
 End CondExpOrder.
-
-End Classical.

@@ -40,11 +40,6 @@ From Quince.Differential Require Import CkOn CkOnCompose SmoothOn SmoothLocal Ch
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 
 Local Notation full := (fun _ : fvec (R := R) _ => Build_HProp Unit).
@@ -57,7 +52,8 @@ Section Readings.
 
   Local Notation vec := (fvec (R := R) n.+1).
 
-  Lemma issmoothhalfreading_plus (a b : form n.+1 k) (ha : IsSmoothHalfReading A a)
+  Lemma issmoothhalfreading_plus `{lem : ExcludedMiddle} `{ua : Univalence}
+      (a b : form n.+1 k) (ha : IsSmoothHalfReading A a)
     (hb : IsSmoothHalfReading A b) : IsSmoothHalfReading A (fun y v => a y v + b y v).
   Proof.
     intros y ay. pose proof (ha y ay) as c1. pose proof (hb y ay) as c2. strip_truncations.
@@ -70,7 +66,8 @@ Section Readings.
     - intros z v [wz wz'] az. rewrite (eF z v wz az), (eF' z v wz' az). reflexivity.
   Qed.
 
-  Lemma issmoothhalfreading_scale (f : vec -> R) (hf : IsSmoothOn full f) (a : form n.+1 k)
+  Lemma issmoothhalfreading_scale `{lem : ExcludedMiddle} `{ua : Univalence}
+      (f : vec -> R) (hf : IsSmoothOn full f) (a : form n.+1 k)
     (ha : IsSmoothHalfReading A a) : IsSmoothHalfReading A (fun y v => f y * a y v).
   Proof.
     intros y ay. refine (Trunc_functor (-1) _ (ha y ay)).
@@ -85,8 +82,7 @@ End Readings.
 
 Section StokesReading.
 
-  Context `{HasTrChoice 0 nat} {n : nat}
-    (A : fvec (R := R) n.+1 -> HProp) (oA : IsOpenHalf A).
+  Context `{HasTrChoice 0 nat} {n : nat} (A : fvec (R := R) n.+1 -> HProp).
 
   Local Notation vec := (fvec (R := R) n.+1).
   Local Notation slice := (fun t : fvec (R := R) n => A (fprepend 0 t)).
@@ -95,13 +91,15 @@ Section StokesReading.
 
   (** * 2. The statement in one chart *)
 
-  Definition StokesReading (a : form n.+1 n) (ha : IsSmoothHalfReading A a) : Type
+  Definition StokesReading `{lem : ExcludedMiddle} `{ua : Univalence}
+      (oA : IsOpenHalf A) (a : form n.+1 n) (ha : IsSmoothHalfReading A a) : Type
     := integral (lebesgue_vec n.+1)
          (fun x => rind (half_interior A) x * half_ext_deriv A oA a ha x etop)
        = integral (lebesgue_vec n) (fun t => rind slice t * a (fprepend 0 t) ebdy).
 
-  Example stokesreading_at (a : form n.+1 n) (ha : IsSmoothHalfReading A a)
-    : StokesReading a ha
+  Example stokesreading_at `{lem : ExcludedMiddle} `{ua : Univalence}
+      (oA : IsOpenHalf A) (a : form n.+1 n) (ha : IsSmoothHalfReading A a)
+    : StokesReading oA a ha
       = (integral (lebesgue_vec n.+1)
            (fun x => rind (half_interior A) x * half_ext_deriv A oA a ha x etop)
          = integral (lebesgue_vec n) (fun t => rind slice t * a (fprepend 0 t) ebdy))
@@ -111,11 +109,12 @@ Section StokesReading.
 
   Section Integrability.
 
-    Context (C : vec -> HProp) (cC : @IsCompact _ (open_fvec n.+1) C) (sC : subset C A)
-      (a : form n.+1 n) (ha : IsSmoothHalfReading A a)
+    Context (C : vec -> HProp) (cC : @IsCompact _ (open_fvec n.+1) C) (sC : subset C A) (a : form n.+1 n)
       (hz : forall x v, A x -> ~ C x -> a x v = 0).
 
-    Lemma half_ext_deriv_off_compact (x : vec) (ax : A x) (nc : ~ C x) (v : Fin n.+1 -> vec)
+    Lemma half_ext_deriv_off_compact `{lem : ExcludedMiddle} `{ua : Univalence}
+        (oA : IsOpenHalf A) (ha : IsSmoothHalfReading A a)
+        (x : vec) (ax : A x) (nc : ~ C x) (v : Fin n.+1 -> vec)
       : half_ext_deriv A oA a ha x v = 0.
     Proof.
       pose proof (fst (fst (heine_borel_euclid n.+1 C) (compact_euclid C cC))) as cl.
@@ -125,19 +124,21 @@ Section StokesReading.
                (fun h u hh ah => hz _ u ah (hr h hh)) v).
     Qed.
 
-    Lemma integrable_stokes_lhs
+    Lemma integrable_stokes_lhs `{lem : ExcludedMiddle} `{ua : Univalence}
+        (oA : IsOpenHalf A) (ha : IsSmoothHalfReading A a)
       : IsIntegrable (lebesgue_vec n.+1)
           (fun x => rind (half_interior A) x * half_ext_deriv A oA a ha x etop).
     Proof.
       refine (integrable_half_compact A oA _ _ C cC sC
-                (fun x ax nc => half_ext_deriv_off_compact x ax nc etop)).
+                (fun x ax nc => (half_ext_deriv_off_compact oA ha) x ax nc etop)).
       intros y ay. refine (Trunc_functor (-1) _ (issmoothhalfreading_half_ext_deriv A a oA ha y ay)).
       intros [W [F [[oW wy] [[_ sF] eF]]]].
       exact (W; (fun z => F z etop; ((oW, wy), (sF etop, fun z wz az => eF z etop wz az)))).
     Qed.
 
     (** The part of [C] on the boundary, as a set of [Rⁿ]. *)
-    Lemma compact_slice : @IsCompact _ (open_fvec n) (fun t => C (fprepend 0 t)).
+    Lemma compact_slice `{lem : ExcludedMiddle} `{ua : Univalence}
+        : @IsCompact _ (open_fvec n) (fun t => C (fprepend 0 t)).
     Proof.
       assert (ch : @closed _ _ (open_fvec n.+1) (fun x : vec => Build_HProp (x fin_zero = 0))).
       { intros x nx.
@@ -161,7 +162,8 @@ Section StokesReading.
         change (C (fprepend 0 (fdrop x))). rewrite e. exact kx.
     Qed.
 
-    Lemma integrable_stokes_rhs
+    Lemma integrable_stokes_rhs `{lem : ExcludedMiddle} `{ua : Univalence}
+        (oA : IsOpenHalf A) (ha : IsSmoothHalfReading A a)
       : IsIntegrable (lebesgue_vec n) (fun t => rind slice t * a (fprepend 0 t) ebdy).
     Proof.
       pose proof (isopenhalf_slice A oA) as oS.
@@ -182,18 +184,19 @@ Section StokesReading.
 
   (** * 4. Additivity *)
 
-  Theorem stokes_reading_plus (C : vec -> HProp) (cC : @IsCompact _ (open_fvec n.+1) C)
+  Theorem stokes_reading_plus `{lem : ExcludedMiddle} `{ua : Univalence}
+      (oA : IsOpenHalf A) (C : vec -> HProp) (cC : @IsCompact _ (open_fvec n.+1) C)
     (sC : subset C A) (a b c : form n.+1 n) (ha : IsSmoothHalfReading A a)
     (hb : IsSmoothHalfReading A b) (hc : IsSmoothHalfReading A c)
     (za : forall x v, A x -> ~ C x -> a x v = 0) (zb : forall x v, A x -> ~ C x -> b x v = 0)
     (e : forall y v, A y -> c y v = a y v + b y v)
-    (sa : StokesReading a ha) (sb : StokesReading b hb)
-    : StokesReading c hc.
+    (sa : StokesReading oA a ha) (sb : StokesReading oA b hb)
+    : StokesReading oA c hc.
   Proof.
-    pose proof (integrable_stokes_lhs C cC sC a ha za) as ia.
-    pose proof (integrable_stokes_lhs C cC sC b hb zb) as ib.
-    pose proof (integrable_stokes_rhs C cC sC a ha za) as ja.
-    pose proof (integrable_stokes_rhs C cC sC b hb zb) as jb.
+    pose proof (integrable_stokes_lhs C cC sC a za oA ha) as ia.
+    pose proof (integrable_stokes_lhs C cC sC b zb oA hb) as ib.
+    pose proof (integrable_stokes_rhs C cC sC a za oA ha) as ja.
+    pose proof (integrable_stokes_rhs C cC sC b zb oA hb) as jb.
     unfold StokesReading in *.
     refine (_ @ integral_plus (lebesgue_vec n.+1) _ _ @ ap011 plus sa sb
               @ (integral_plus (lebesgue_vec n) _ _)^ @ _).
@@ -208,8 +211,9 @@ Section StokesReading.
   Qed.
 
   (** A reading that vanishes on [A] has both sides [0]. *)
-  Lemma stokes_reading_zero (a : form n.+1 n) (ha : IsSmoothHalfReading A a)
-    (hz : forall x v, A x -> a x v = 0) : StokesReading a ha.
+  Lemma stokes_reading_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+      (oA : IsOpenHalf A) (a : form n.+1 n) (ha : IsSmoothHalfReading A a)
+    (hz : forall x v, A x -> a x v = 0) : StokesReading oA a ha.
   Proof.
     unfold StokesReading.
     assert (e1 : (fun x => rind (half_interior A) x * half_ext_deriv A oA a ha x etop) = fun _ => 0).
@@ -225,28 +229,30 @@ Section StokesReading.
   Qed.
 
   (** Two readings that agree on [A] have the same statement. *)
-  Lemma stokes_reading_ext (C : vec -> HProp) (cC : @IsCompact _ (open_fvec n.+1) C)
+  Lemma stokes_reading_ext `{lem : ExcludedMiddle} `{ua : Univalence}
+      (oA : IsOpenHalf A) (C : vec -> HProp) (cC : @IsCompact _ (open_fvec n.+1) C)
     (sC : subset C A) (a b : form n.+1 n) (ha : IsSmoothHalfReading A a)
     (hb : IsSmoothHalfReading A b) (zb : forall x v, A x -> ~ C x -> b x v = 0)
-    (e : forall y v, A y -> a y v = b y v) (sb : StokesReading b hb)
-    : StokesReading a ha.
+    (e : forall y v, A y -> a y v = b y v) (sb : StokesReading oA b hb)
+    : StokesReading oA a ha.
   Proof.
     assert (h0 : IsSmoothHalfReading (k := n) A (fun _ _ => 0)) by exact (issmoothhalfreading_zero A).
-    refine (stokes_reading_plus C cC sC b (fun _ _ => 0) a hb h0 ha zb (fun _ _ _ _ => idpath)
-              (fun y v ay => e y v ay @ _) sb (stokes_reading_zero _ h0 (fun _ _ _ => idpath))).
+    refine (stokes_reading_plus oA C cC sC b (fun _ _ => 0) a hb h0 ha zb (fun _ _ _ _ => idpath)
+              (fun y v ay => e y v ay @ _) sb (stokes_reading_zero oA _ h0 (fun _ _ _ => idpath))).
     cring_paths.
   Qed.
 
   (** * 5. One ball *)
 
-  Theorem stokes_reading_ball (a : form n.+1 n) (ha : IsSmoothHalfReading A a)
+  Theorem stokes_reading_ball `{lem : ExcludedMiddle} `{ua : Univalence}
+      (oA : IsOpenHalf A) (a : form n.+1 n) (ha : IsSmoothHalfReading A a)
     (W : vec -> HProp) (oW : IsOpenVec W) (F : form n.+1 n) (hF : IsFormOn W F)
     (sF : forall v, IsSmoothOn W (fun y => F y v)) (hFa : forall z v, W z -> A z -> F z v = a z v)
     (c : vec) (s r : R) (hsr : s < r)
     (hW : forall x, dot (x - c) (x - c) < r -> W x)
     (hV : forall x, dot (x - c) (x - c) < r -> halfspace n x -> A x)
     (hsupp : forall x v, A x -> s < dot (x - c) (x - c) -> a x v = 0)
-    : StokesReading a ha.
+    : StokesReading oA a ha.
   Proof.
     unfold StokesReading.
     rewrite <- (integral_half_interior A (fst oA)).
@@ -260,7 +266,8 @@ Section StokesReading.
   (** A ball whose half lies in [A], with one extension of [a] on it. The cover is indexed by the
       centre and radius alone, and [LEM] says whether such an extension exists, so its index stays
       in the small universe that the compactness of [C] in [integrable_stokes_lhs] has. *)
-  Local Definition BallData (a : form n.+1 n) (d : vec * R) : Type
+  Local Definition BallData `{lem : ExcludedMiddle} `{ua : Univalence}
+      (a : form n.+1 n) (d : vec * R) : Type
     := {W : vec -> HProp & {F : form n.+1 n
          & prod (prod (0 < snd d) (IsOpenVec W))
              (prod (prod (IsFormOn W F) (forall v, IsSmoothOn W (fun y => F y v)))
@@ -268,53 +275,61 @@ Section StokesReading.
                    (prod (forall x, dot (x - fst d) (x - fst d) < snd d -> W x)
                       (forall x, dot (x - fst d) (x - fst d) < snd d -> halfspace n x -> A x))))}}.
 
-  Local Definition ball_set (a : form n.+1 n) (d : vec * R) : vec -> HProp
+  Local Definition ball_set `{lem : ExcludedMiddle} `{ua : Univalence}
+      (a : form n.+1 n) (d : vec * R) : vec -> HProp
     := match LEM (merely (BallData a d)) _ with
        | inl _ => near_set (fst d) (snd d / 4)
        | inr _ => fun _ => Build_HProp Empty
        end.
 
-  Local Definition ball_g (a : form n.+1 n) (d : vec * R) : vec -> R
+  Local Definition ball_g `{lem : ExcludedMiddle} `{ua : Univalence}
+      (a : form n.+1 n) (d : vec * R) : vec -> R
     := match LEM (merely (BallData a d)) _ with
        | inl _ => ball_plateau (fst d) (snd d / 4) (snd d / 2)
        | inr _ => fun _ => 0
        end.
 
-  Local Lemma ball_set_open (a : form n.+1 n) (d : vec * R) : IsOpenVec (ball_set a d).
+  Local Lemma ball_set_open `{lem : ExcludedMiddle} `{ua : Univalence}
+      (a : form n.+1 n) (d : vec * R) : IsOpenVec (ball_set a d).
   Proof.
     unfold ball_set. destruct (LEM (merely (BallData a d)) _) as [_ | _].
     - exact (near_open _ _).
     - intros x e. destruct e.
   Qed.
 
-  Local Lemma ball_g_has (a : form n.+1 n) (d : vec * R) (p : merely (BallData a d))
+  Local Lemma ball_g_has `{lem : ExcludedMiddle} `{ua : Univalence}
+      (a : form n.+1 n) (d : vec * R) (p : merely (BallData a d))
     : ball_g a d = ball_plateau (fst d) (snd d / 4) (snd d / 2).
   Proof.
     unfold ball_g. destruct (LEM (merely (BallData a d)) _) as [_ | np];
       [reflexivity | destruct (np p)].
   Qed.
 
-  Local Lemma ball_g_hasnot (a : form n.+1 n) (d : vec * R) (np : ~ merely (BallData a d))
+  Local Lemma ball_g_hasnot `{lem : ExcludedMiddle} `{ua : Univalence}
+      (a : form n.+1 n) (d : vec * R) (np : ~ merely (BallData a d))
     : ball_g a d = fun _ => 0.
   Proof.
     unfold ball_g. destruct (LEM (merely (BallData a d)) _) as [p | _];
       [destruct (np p) | reflexivity].
   Qed.
 
-  Local Lemma ball_lt (a : form n.+1 n) (d : vec * R) (p : merely (BallData a d))
+  Local Lemma ball_lt `{lem : ExcludedMiddle} `{ua : Univalence}
+      (a : form n.+1 n) (d : vec * R) (p : merely (BallData a d))
     : snd d / 4 < snd d / 2.
   Proof.
     strip_truncations. pose proof (fst (fst p.2.2)) as q. linarith.
   Qed.
 
-  Local Lemma ball_g_smooth (a : form n.+1 n) (d : vec * R) : IsSmoothOn full (ball_g a d).
+  Local Lemma ball_g_smooth `{lem : ExcludedMiddle} `{ua : Univalence}
+      (a : form n.+1 n) (d : vec * R) : IsSmoothOn full (ball_g a d).
   Proof.
     destruct (LEM (merely (BallData a d)) _) as [p | np].
     - rewrite (ball_g_has a d p). exact (ball_plateau_smooth _ _ _ (ball_lt a d p)).
     - rewrite (ball_g_hasnot a d np). exact (issmoothon_const _ isopenvec_full 0).
   Qed.
 
-  Local Lemma ball_g_one (a : form n.+1 n) (d : vec * R) (y : vec) (u : ball_set a d y)
+  Local Lemma ball_g_one `{lem : ExcludedMiddle} `{ua : Univalence}
+      (a : form n.+1 n) (d : vec * R) (y : vec) (u : ball_set a d y)
     : ball_g a d y = 1.
   Proof.
     unfold ball_set in u. destruct (LEM (merely (BallData a d)) _) as [p | _]; [| destruct u].
@@ -322,7 +337,8 @@ Section StokesReading.
     exact (ball_plateau_one _ _ _ (ball_lt a d p) y (Rlt_le_incl _ _ u)).
   Qed.
 
-  Local Lemma ball_exists (a : form n.+1 n) (ha : IsSmoothHalfReading A a) (x : vec) (ax : A x)
+  Local Lemma ball_exists `{lem : ExcludedMiddle} `{ua : Univalence}
+      (oA : IsOpenHalf A) (a : form n.+1 n) (ha : IsSmoothHalfReading A a) (x : vec) (ax : A x)
     : merely {d : vec * R & ball_set a d x}.
   Proof.
     pose proof (ha x ax) as c0. pose proof (snd oA x ax) as c1. strip_truncations.
@@ -348,11 +364,12 @@ Section StokesReading.
   Qed.
 
   (** A cut-off with a factor from a ball's plateau reduces to that ball. *)
-  Local Lemma stokes_reading_factor (a : form n.+1 n) (ha : IsSmoothHalfReading A a) (d : vec * R)
+  Local Lemma stokes_reading_factor `{lem : ExcludedMiddle} `{ua : Univalence}
+      (oA : IsOpenHalf A) (a : form n.+1 n) (ha : IsSmoothHalfReading A a) (d : vec * R)
     (hd : BallData a d) (h : vec -> R) (hh : IsSmoothOn full h)
     (hm : IsSmoothHalfReading A
             (fun y v => h y * ball_plateau (fst d) (snd d / 4) (snd d / 2) y * a y v))
-    : StokesReading _ hm.
+    : StokesReading oA _ hm.
   Proof.
     destruct d as [c r], hd as [W [F [[pr oW] [[fF sF] [eF [hW hV]]]]]].
     change (0 < r) in pr.
@@ -360,7 +377,7 @@ Section StokesReading.
     { exact (issmoothon_mult _ isopenvec_full _ _ hh
                (ball_plateau_smooth c (r / 4) (r / 2) ltac:(linarith))). }
     pose proof (issmoothon_subset _ W (fun _ _ => tt) _ sg) as sgW.
-    refine (stokes_reading_ball _ hm W oW (fun z v => h z * ball_plateau c (r / 4) (r / 2) z * F z v)
+    refine (stokes_reading_ball oA _ hm W oW (fun z v => h z * ball_plateau c (r / 4) (r / 2) z * F z v)
               (isformon_scale W _ F fF) (fun v => issmoothon_mult W oW _ _ sgW (sF v)) _ c (r / 2) r
               ltac:(linarith) hW hV _).
     - intros z v wz az. rewrite (eF z v wz az). reflexivity.
@@ -369,7 +386,8 @@ Section StokesReading.
       rewrite (ball_plateau_zero c (r / 4) (r / 2) x (Rlt_le_incl _ _ hx)). cring_paths.
   Qed.
 
-  Local Lemma ball_g_one_minus (a : form n.+1 n) (d : vec * R)
+  Local Lemma ball_g_one_minus `{lem : ExcludedMiddle} `{ua : Univalence}
+      (a : form n.+1 n) (d : vec * R)
     : IsSmoothOn full (fun z => 1 - ball_g a d z).
   Proof.
     refine (issmoothon_ext _ (fun z => 1 + (- 1) * ball_g a d z) _ (fun z _ => _) _).
@@ -381,35 +399,40 @@ Section StokesReading.
 
   Section Multiples.
 
-    Context (a : form n.+1 n) (ha : IsSmoothHalfReading A a) (C : vec -> HProp)
-      (cC : @IsCompact _ (open_fvec n.+1) C) (sC : subset C A)
+    Context (a : form n.+1 n) (C : vec -> HProp) (cC : @IsCompact _ (open_fvec n.+1) C) (sC : subset C A)
       (hz : forall x v, A x -> ~ C x -> a x v = 0).
 
     (** The statement for every multiple of [a] by [f], whichever proof of smoothness is given. *)
-    Local Definition Multiple (f : vec -> R) : Type
+    Local Definition Multiple `{lem : ExcludedMiddle} `{ua : Univalence}
+        (oA : IsOpenHalf A) (f : vec -> R) : Type
       := forall hm : IsSmoothHalfReading A (fun y v => f y * a y v),
-           StokesReading (fun y v => f y * a y v) hm.
+           (StokesReading oA) (fun y v => f y * a y v) hm.
 
-    Local Lemma multiple_plus (f g : vec -> R) (sf : IsSmoothOn full f) (sg : IsSmoothOn full g)
-      (mf : Multiple f) (mg : Multiple g) : Multiple (fun y => f y + g y).
+    Local Lemma multiple_plus `{lem : ExcludedMiddle} `{ua : Univalence}
+        (oA : IsOpenHalf A) (ha : IsSmoothHalfReading A a)
+        (f g : vec -> R) (sf : IsSmoothOn full f) (sg : IsSmoothOn full g)
+      (mf : Multiple oA f) (mg : Multiple oA g) : Multiple oA (fun y => f y + g y).
     Proof.
       intro hm.
       pose proof (issmoothhalfreading_scale A f sf a ha) as hb1.
       pose proof (issmoothhalfreading_scale A g sg a ha) as hb2.
-      refine (stokes_reading_plus C cC sC _ _ _ hb1 hb2 hm _ _ _ (mf hb1) (mg hb2)).
+      refine (stokes_reading_plus oA C cC sC _ _ _ hb1 hb2 hm _ _ _ (mf hb1) (mg hb2)).
       - intros x v ax nc. rewrite (hz x v ax nc). cring_paths.
       - intros x v ax nc. rewrite (hz x v ax nc). cring_paths.
       - intros y v _. change ((f y + g y) * a y v = f y * a y v + g y * a y v). cring_paths.
     Qed.
 
-    Local Lemma multiple_zero : Multiple (fun _ => 0).
+    Local Lemma multiple_zero `{lem : ExcludedMiddle} `{ua : Univalence}
+        (oA : IsOpenHalf A) : Multiple oA (fun _ => 0).
     Proof.
-      intro hm. refine (stokes_reading_zero _ hm _).
+      intro hm. refine (stokes_reading_zero oA _ hm _).
       intros x v _. change (0 * a x v = 0). cring_paths.
     Qed.
 
-    Local Lemma multiple_factor (d : vec * R) (h : vec -> R) (hh : IsSmoothOn full h)
-      : Multiple (fun y => h y * ball_g a d y).
+    Local Lemma multiple_factor `{lem : ExcludedMiddle} `{ua : Univalence}
+        (oA : IsOpenHalf A) (ha : IsSmoothHalfReading A a)
+        (d : vec * R) (h : vec -> R) (hh : IsSmoothOn full h)
+      : Multiple oA (fun y => h y * ball_g a d y).
     Proof.
       intro hm.
       destruct (LEM (merely (BallData a d)) _) as [p | np].
@@ -417,21 +440,23 @@ Section StokesReading.
         { exact (issmoothon_mult _ isopenvec_full _ _ hh
                    (ball_plateau_smooth _ _ _ (ball_lt a d p))). }
         pose proof (issmoothhalfreading_scale A _ sm a ha) as hm'.
-        assert (st : StokesReading _ hm').
-        { exact (@Trunc_rec (-1) _ _ _ (fun q => stokes_reading_factor a ha d q h hh hm') p). }
-        refine (stokes_reading_ext C cC sC _ _ hm hm' _ _ st).
+        assert (st : StokesReading oA _ hm').
+        { exact (@Trunc_rec (-1) _ _ _ (fun q => (stokes_reading_factor oA) a ha d q h hh hm') p). }
+        refine (stokes_reading_ext oA C cC sC _ _ hm hm' _ _ st).
         + intros x v ax nc. rewrite (hz x v ax nc). cring_paths.
         + intros y v _. rewrite (ball_g_has a d p). reflexivity.
-      - refine (stokes_reading_zero _ hm _). intros x v _.
+      - refine (stokes_reading_zero oA _ hm _). intros x v _.
         rewrite (ball_g_hasnot a d np). cring_paths.
     Qed.
 
     (** [a] is the multiple by [f] where [f] is [1] on [C]. *)
-    Local Lemma multiple_final (f : vec -> R) (sf : IsSmoothOn full f) (mf : Multiple f)
-      (h1 : forall y, C y -> f y = 1) : StokesReading a ha.
+    Local Lemma multiple_final `{lem : ExcludedMiddle} `{ua : Univalence}
+        (oA : IsOpenHalf A) (ha : IsSmoothHalfReading A a)
+        (f : vec -> R) (sf : IsSmoothOn full f) (mf : Multiple oA f)
+      (h1 : forall y, C y -> f y = 1) : StokesReading oA a ha.
     Proof.
       pose proof (issmoothhalfreading_scale A f sf a ha) as hm.
-      refine (stokes_reading_ext C cC sC a _ ha hm _ _ (mf hm)).
+      refine (stokes_reading_ext oA C cC sC a _ ha hm _ _ (mf hm)).
       - intros x v ax nc. rewrite (hz x v ax nc). cring_paths.
       - intros y v ay. destruct (LEM (C y) _) as [ky | ny].
         + rewrite (h1 y ky). cring_paths.
@@ -440,12 +465,13 @@ Section StokesReading.
 
   End Multiples.
 
-  Theorem stokes_half_reading (a : form n.+1 n) (ha : IsSmoothHalfReading A a)
+  Theorem stokes_half_reading `{lem : ExcludedMiddle} `{ua : Univalence}
+      (oA : IsOpenHalf A) (a : form n.+1 n) (ha : IsSmoothHalfReading A a)
     (C : vec -> HProp) (cC : @IsCompact _ (open_fvec n.+1) C) (sC : subset C A)
     (hz : forall x v, A x -> ~ C x -> a x v = 0)
-    : StokesReading a ha.
+    : StokesReading oA a ha.
   Proof.
-    assert (cov : covers (ball_set a) C) by exact (fun x kx => ball_exists a ha x (sC x kx)).
+    assert (cov : covers (ball_set a) C) by exact (fun x kx => (ball_exists oA) a ha x (sC x kx)).
     pose proof (cC (vec * R) (ball_set a) (ball_set_open a) cov) as hl'.
     strip_truncations. destruct hl' as [l hl].
     pose (lab := fun _ : vec * R => tt).
@@ -453,9 +479,9 @@ Section StokesReading.
     (* The sum over a part of [T], as a multiple of [a]. *)
     pose (S := fun (T' : list (Unit * (vec -> R))) (y : vec) => list_sum (list_map (fun e => snd e y) T')).
     assert (key : forall T' : list (Unit * (vec -> R)), (forall e, InList e T' -> InList e T)
-              -> prod (IsSmoothOn full (S T')) (Multiple a (S T'))).
+              -> prod (IsSmoothOn full (S T')) (Multiple a oA (S T'))).
     { induction T' as [| e T' IH]; intro sub.
-      - exact (issmoothon_const _ isopenvec_full 0, multiple_zero a).
+      - exact (issmoothon_const _ isopenvec_full 0, multiple_zero a oA).
       - destruct (IH (fun e' ie => sub e' (inr ie))) as [sT' mT'].
         destruct (half_sweep_term lab (ball_g a) (fun h => IsSmoothOn full h) (fun _ => 1)
                     (issmoothon_const _ isopenvec_full 1)
@@ -464,17 +490,15 @@ Section StokesReading.
         assert (sg : IsSmoothOn full (fun z => h' z * ball_g a d z)).
         { exact (issmoothon_mult _ isopenvec_full _ _ ph' (ball_g_smooth a d)). }
         assert (se : IsSmoothOn full (snd e)) by (rewrite ee; exact sg).
-        assert (me : Multiple a (snd e))
-          by (rewrite ee; exact (multiple_factor a ha C cC sC hz d h' ph')).
+        assert (me : Multiple a oA (snd e))
+          by (rewrite ee; exact (multiple_factor a C cC sC hz oA ha d h' ph')).
         exact (issmoothon_plus _ isopenvec_full _ _ se sT',
-               multiple_plus a ha C cC sC hz (snd e) (S T') se sT' me mT'). }
+               multiple_plus a C cC sC hz oA ha (snd e) (S T') se sT' me mT'). }
     destruct (key T (fun _ i => i)) as [sT mT].
-    refine (multiple_final a ha C cC sC hz (S T) sT mT _).
+    refine (multiple_final a C cC sC hz oA ha (S T) sT mT _).
     intros y ky.
     pose proof (hl y ky) as c. strip_truncations. destruct c as [d [id ud]].
     exact (half_sweep_sum lab (ball_g a) (fun _ => 1) l y d id (ball_g_one a d y ud)).
   Qed.
 
 End StokesReading.
-
-End Classical.
