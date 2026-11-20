@@ -59,13 +59,11 @@ Definition gauss_cov {d : nat} (A : matrix (R := R) d d) : matrix (R := R) d d
 (** Gentle's density of [N_d(μ, Σ)], [1 / ((2π)^{d/2} |Σ|^{1/2})
     e^{-(x-μ)ᵀ S (x-μ)/2}], [S] standing for [Σ⁻¹]. *)
 Definition mvn_density `{lem : ExcludedMiddle} `{ua : Univalence}
-    `{Funext} {d : nat} (Sigma S : matrix (R := R) d d)
+    {d : nat} (Sigma S : matrix (R := R) d d)
   (mu x : Fin d -> R) : R
   := / sqrt (pow (2 * pi) d * det Sigma) * exp (- quad_form S (vec_shift mu x) / 2).
 
 Section MultivariateNormal.
-
-  Context `{Funext}.
 
   (** * 2. The product of standard normal densities *)
 
@@ -199,14 +197,14 @@ Example gauss_cov_at {d : nat} (A : matrix (R := R) d d) (i j : Fin d)
   : gauss_cov A i j = sum_fin d (fun k => A i k * A j k) := idpath.
 
 Example mvn_density_at `{lem : ExcludedMiddle} `{ua : Univalence}
-    `{Funext} {d : nat} (Sigma S : matrix (R := R) d d) (mu x : Fin d -> R)
+    {d : nat} (Sigma S : matrix (R := R) d d) (mu x : Fin d -> R)
   : mvn_density Sigma S mu x
     = / sqrt (pow (2 * pi) d * det Sigma) * exp (- quad_form S (vec_shift mu x) / 2)
   := idpath.
 
 (** With [A = B = I], [N_d(μ, I)] has the density [φ_d(x - μ)]. *)
 Example mvn_density_identity `{lem : ExcludedMiddle} `{ua : Univalence}
-    `{Funext} {d : nat} (mu x : Fin d -> R)
+    {d : nat} (mu x : Fin d -> R)
   : mvn_density (gauss_cov (identity_matrix d)) (identity_matrix d) mu x
     = std_normal_vec d (vec_shift mu x).
 Proof.

@@ -45,9 +45,9 @@ Definition open_sub {X : Type} `{Open X} (A : X -> HProp) : Open {x : X & A x}
 
 Section Subspace.
 
-  Context `{Funext} {X : Type} `{IsTopology X} (A : X -> HProp).
+  Context {X : Type} `{IsTopology X} (A : X -> HProp).
 
-  Global Instance istopology_sub : @IsTopology {x : X & A x} (open_sub A).
+  Global Instance istopology_sub `{Funext} : @IsTopology {x : X & A x} (open_sub A).
   Proof.
     snapply Build_IsTopology.
     - intros V. unfold is_open, open_sub. exact _.

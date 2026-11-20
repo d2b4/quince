@@ -87,7 +87,7 @@ Definition measurable_ereal `{lem : ExcludedMiddle} `{ua : Univalence}
 #[local] Existing Instance measurable_ereal.
 
 Definition issigmaalgebra_ereal `{lem : ExcludedMiddle} `{ua : Univalence}
-    `{Funext} : IsSigmaAlgebra ereal
+    : IsSigmaAlgebra ereal
   := issigmaalgebra_image efin.
 
 Global Instance measurable_efin `{lem : ExcludedMiddle} `{ua : Univalence}

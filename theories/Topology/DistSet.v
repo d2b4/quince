@@ -170,7 +170,7 @@ Section DistSet.
   #[local] Existing Instance open_R.
 
   Lemma continuous_dist_set `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{Funext} (A : X -> HProp) (ne : merely {a : X & A a})
+      (A : X -> HProp) (ne : merely {a : X & A a})
     : IsContinuous (dist_set A ne).
   Proof.
     apply (snd (continuous_real_iff d _)). intros x e he. refine (tr (e; (he, fun y b => _))).
@@ -180,7 +180,7 @@ Section DistSet.
   (** * 4. Zero exactly on a closed subset *)
 
   Lemma dist_set_pos `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{Funext} (A : X -> HProp) (ne : merely {a : X & A a}) (cA : closed A)
+      (A : X -> HProp) (ne : merely {a : X & A a}) (cA : closed A)
     (x : X) (nx : ~ A x)
     : 0 < dist_set A ne x.
   Proof.
@@ -192,7 +192,7 @@ Section DistSet.
   Qed.
 
   Lemma dist_set_zero_iff `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{Funext} (A : X -> HProp) (ne : merely {a : X & A a})
+      (A : X -> HProp) (ne : merely {a : X & A a})
     (cA : closed A) (x : X)
     : dist_set A ne x = 0 <-> A x.
   Proof.

@@ -67,7 +67,7 @@ Definition vec_generated `{lem : ExcludedMiddle} `{ua : Univalence}
     which lies above the one on [Fin n -> R], and no statement proved by
     induction on [n] could use both. *)
 Global Instance measurable_vec `{lem : ExcludedMiddle} `{ua : Univalence}
-  `{Funext} (n : nat) : Measurable (Fin n -> R)
+  (n : nat) : Measurable (Fin n -> R)
   := fun E => resize_hprop
                 (@Build_HProp (vec_generated n E)
                    (@measurable_hprop _ _ (issigmaalgebra_generated is_vec_cylinder) E)).

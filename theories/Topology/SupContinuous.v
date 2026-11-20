@@ -39,8 +39,6 @@ Local Open Scope hierarchy_scope.
 
 Section Continuity.
 
-  Context `{Funext}.
-
   Lemma iscontinuous_of_continuous_at_vec `{lem : ExcludedMiddle} `{ua : Univalence}
       {n : nat} (f : (Fin n -> R) -> R)
     (hf : forall x, continuous_at_vec (fun z (_ : Fin 1) => f z) x)
@@ -89,6 +87,6 @@ Section Continuity.
 End Continuity.
 
 (** The identity map is continuous at every point. *)
-Example continuous_vec_permute_id `{lem : ExcludedMiddle} `{ua : Univalence} `{Funext} (n : nat)
+Example continuous_vec_permute_id `{lem : ExcludedMiddle} `{ua : Univalence} (n : nat)
   : IsContinuous (fun x : Fin n -> R => fun i => x (equiv_idmap (Fin n) i))
   := continuous_vec_permute (equiv_idmap (Fin n)).

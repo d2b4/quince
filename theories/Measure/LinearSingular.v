@@ -157,7 +157,7 @@ End Hyperplanes.
 (** * 3. Images under a singular matrix *)
 
 Lemma nonzero_coord `{lem : ExcludedMiddle} `{ua : Univalence}
-    `{Funext} (n : nat) (v : Fin n -> R) (hv : v <> 0)
+    (n : nat) (v : Fin n -> R) (hv : v <> 0)
   : merely {l : Fin n & v l <> 0}.
 Proof.
   destruct (LEM (merely {l : Fin n & v l <> 0}) _) as [w | w]; [exact w |].
@@ -169,7 +169,7 @@ Qed.
 (** A singular [T] maps into the hyperplane [a · y = 0] of a non-zero
     vector [a] of the kernel of [Tᵀ]. *)
 Lemma singular_hyperplane `{lem : ExcludedMiddle} `{ua : Univalence}
-    `{Funext} (n : nat) (T : matrix (R := R) n n)
+    (n : nat) (T : matrix (R := R) n n)
   (d : det T = 0)
   : {a : Fin n -> R
      & prod (merely {l : Fin n & a l <> 0}) (forall x, affine_hyperplane n a 0 (matrix_apply T x))}.

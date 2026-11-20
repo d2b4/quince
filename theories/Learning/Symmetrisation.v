@@ -52,7 +52,7 @@ Local Open Scope hierarchy_scope.
 
 (** A real supremum of terms in [[0, c]] bounds each term, and is at most [c]. *)
 Lemma to_real_sup_ub `{lem : ExcludedMiddle} `{ua : Univalence}
-    `{Funext} (u : nat -> R) (c : R) (hu : forall i, 0 ≤ u i)
+    (u : nat -> R) (c : R) (hu : forall i, 0 ≤ u i)
   (hc : forall i, u i ≤ c) (i : nat)
   : u i ≤ to_real (sup_seq (fun i => of_real (u i))).
 Proof.
@@ -63,7 +63,7 @@ Proof.
 Qed.
 
 Lemma to_real_sup_le `{lem : ExcludedMiddle} `{ua : Univalence}
-    `{Funext} (u : nat -> R) (c : R) (hc0 : 0 ≤ c)
+    (u : nat -> R) (c : R) (hc0 : 0 ≤ c)
   (hc : forall i, u i ≤ c)
   : to_real (sup_seq (fun i => of_real (u i))) ≤ c.
 Proof.

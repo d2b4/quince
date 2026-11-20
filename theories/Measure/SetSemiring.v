@@ -134,12 +134,12 @@ End Split.
     the sum of their values. *)
 Definition SigmaSubadditive `{lem : ExcludedMiddle} `{ua : Univalence}
     {X : Type} (C : (X -> HProp) -> Type)
-  (mu0 : (X -> HProp) -> ennreal) `{Funext} : Type
+  (mu0 : (X -> HProp) -> ennreal) : Type
   := forall F : nat -> X -> HProp, (forall n, C (F n)) -> C (sup F)
      -> mu0 (sup F) ≤ esum (fun n => mu0 (F n)).
 
 (** The zero function is countably subadditive on any family. *)
-Example sigma_subadditive_zero `{lem : ExcludedMiddle} `{ua : Univalence} `{Funext} {X : Type}
+Example sigma_subadditive_zero `{lem : ExcludedMiddle} `{ua : Univalence} {X : Type}
   (C : (X -> HProp) -> Type)
   : SigmaSubadditive C (fun _ => 0)
   := fun _ _ _ => zero_le _.

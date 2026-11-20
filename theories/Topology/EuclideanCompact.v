@@ -53,7 +53,7 @@ Local Open Scope hierarchy_scope.
 
 Section Compare.
 
-  Context `{Funext} {n : nat}.
+  Context {n : nat}.
 
   Lemma sup_le_inner_dist `{lem : ExcludedMiddle} `{ua : Univalence}
       (u v : fvec (R := R) n) : sup_dist u v ≤ inner_dist dot u v.
@@ -173,7 +173,7 @@ Proof. intros I U oU c. exact (cK I U (fun i => h _ (oU i)) c). Qed.
 (** * 4. Heine-Borel for the Euclidean metric *)
 
 Theorem heine_borel_euclid `{lem : ExcludedMiddle} `{ua : Univalence}
-    `{Funext} (n : nat) (K : fvec (R := R) n -> HProp)
+    (n : nat) (K : fvec (R := R) n -> HProp)
   : @IsCompact _ (open_metric (inner_dist dot)) K
     <-> @closed _ _ (open_metric (inner_dist dot)) K
         * merely {M : R & subset K (ball (inner_dist dot) (fun _ => 0) M)}.
@@ -192,6 +192,6 @@ Qed.
 (** * 5. Examples *)
 
 Example open_sup_ball `{lem : ExcludedMiddle} `{ua : Univalence}
-    `{Funext} (n : nat) (x : fvec (R := R) n) (r : R)
+    (n : nat) (x : fvec (R := R) n) (r : R)
   : @is_open _ (open_metric (inner_dist dot)) (ball sup_dist x r)
   := fst (open_sup_iff_inner _) (open_ball sup_dist x r).

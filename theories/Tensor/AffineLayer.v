@@ -66,8 +66,6 @@ Example affine_weights_map_at {m n : nat} (x : fvec (R := R) n)
 
 Section Layer.
 
-  Context `{Funext}.
-
   (** Two affine maps compose to one: [W₂ (W₁ x + b₁) + b₂ = (W₂ W₁) x + (W₂ b₁ + b₂)]. *)
   Lemma affine_affine `{ua : Univalence}
       {n k m : nat} (W1 : matrix (R := R) k n) (b1 : fvec (R := R) k)
@@ -182,7 +180,7 @@ Section Layer.
   Proof. exact (affine_grad_weights W b x _ _ (vexpr_gradient_correct e _)). Qed.
 
   (** The descent step on the weights: [Wᵢⱼ - η δᵢ xⱼ]. *)
-  Corollary affine_descent_step {m n : nat} (W : tensor_array (R := R) (m :: n :: nil))
+  Corollary affine_descent_step `{Funext} {m n : nat} (W : tensor_array (R := R) (m :: n :: nil))
     (delta : fvec (R := R) m) (x : fvec (R := R) n) (eta : R)
     : matrix_of_array (array_unflat (array_flat W
         - scalar eta (array_flat (array_outer (array_of_fvec delta) (array_of_fvec x)))))

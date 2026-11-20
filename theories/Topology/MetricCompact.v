@@ -115,7 +115,7 @@ Section MetricCompact.
       ball around [x] that misses [K]. *)
 
   Theorem compact_closed `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{Funext} (K : X -> HProp) (cK : IsCompact K) : closed K.
+      (K : X -> HProp) (cK : IsCompact K) : closed K.
   Proof.
     apply (snd (open_metric_iff d (complement K))). intros x nk.
     assert (ne : forall j : {y : X & K y}, x <> j.1).

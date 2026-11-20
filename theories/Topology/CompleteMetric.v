@@ -95,7 +95,7 @@ Section Complete.
   Qed.
 
   Global Instance ishprop_lim `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{Funext} (u : nat -> X) : IsHProp {x : X & is_lim u eventually x}.
+      (u : nat -> X) : IsHProp {x : X & is_lim u eventually x}.
   Proof.
     apply hprop_allpath. intros [x lx] [y ly].
     apply path_sigma_hprop. exact (lim_unique u x y lx ly).
@@ -107,7 +107,7 @@ Section Complete.
     := complete : forall u : nat -> X, IsCauchy u -> merely {x : X & is_lim u eventually x}.
 
   Definition lim_complete `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{Funext} `{!IsComplete} (u : nat -> X) (c : IsCauchy u)
+      `{!IsComplete} (u : nat -> X) (c : IsCauchy u)
     : {x : X & is_lim u eventually x}
     := Trunc_rec idmap (complete u c).
 

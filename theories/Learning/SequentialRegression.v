@@ -58,7 +58,7 @@ Local Open Scope hierarchy_scope.
 #[local] Existing Instance isinnerproduct_dot.
 
 Section Forgetting.
-  Context `{Funext} `{lem : ExcludedMiddle} `{ua : Univalence} {d : nat}.
+  Context `{lem : ExcludedMiddle} `{ua : Univalence} {d : nat}.
 
   (** * 1. Null spaces and solutions *)
 
@@ -284,10 +284,10 @@ Section Forgetting.
 End Forgetting.
 
 (** The null space and the solutions, unfolded. *)
-Example null_space_at `{Funext} `{lem : ExcludedMiddle} `{ua : Univalence} {r d : nat}
+Example null_space_at `{lem : ExcludedMiddle} `{ua : Univalence} {r d : nat}
   (X : matrix (R := R) r d) (w : fvec d)
   : null_space X w = Build_HProp (matrix_apply X w = 0) := idpath.
 
-Example solution_set_at `{Funext} `{lem : ExcludedMiddle} `{ua : Univalence} {r d : nat}
+Example solution_set_at `{lem : ExcludedMiddle} `{ua : Univalence} {r d : nat}
   (X : matrix (R := R) r d) (y : fvec r) (w : fvec d)
   : solution_set X y w = Build_HProp (matrix_apply X w = y) := idpath.

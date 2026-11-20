@@ -122,7 +122,7 @@ End Approx.
 
 Section Exists.
 
-  Context `{Funext} `{HasTrChoice 0 nat} {V : Type} `{Plus V} `{Zero V} `{Neg V} `{Scalar R V}
+  Context `{HasTrChoice 0 nat} {V : Type} `{Plus V} `{Zero V} `{Neg V} `{Scalar R V}
     (ip : V -> V -> R).
 
   #[local] Instance open_V `{lem : ExcludedMiddle} `{ua : Univalence}

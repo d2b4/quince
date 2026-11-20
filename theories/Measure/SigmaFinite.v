@@ -43,7 +43,7 @@ Proof.
 Qed.
 
 Lemma sup_seq_mult_r `{lem : ExcludedMiddle} `{ua : Univalence}
-    `{Funext} (u : nat -> ennreal) (c : ennreal)
+    (u : nat -> ennreal) (c : ennreal)
   : sup_seq (fun k => u k * c) = sup_seq u * c.
 Proof.
   destruct c as [c | []].

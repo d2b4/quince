@@ -2,7 +2,7 @@
     type [X], the distance [sup_dist f g] between [f, g : X -> R] is the
     maximum over [X] of [|f x - g x|] (Analysis/FiniteMax's [fmax]). It
     bounds each coordinate distance and is the least non-negative bound
-    of them; it is a metric under [Funext], and a complete one: a
+    of them; it is a metric, and a complete one: a
     sequence Cauchy for it is Cauchy in each coordinate, its coordinate
     limits form a function, and the sequence tends to it uniformly.
     Example: over [Fin 1] it is the distance of the two values.
@@ -59,7 +59,7 @@ Section SupMetric.
   (** * 2. The metric *)
 
   Global Instance ismetric_sup_dist `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{Funext} : IsMetric sup_dist.
+      : IsMetric sup_dist.
   Proof.
     split.
     - intros f. exact (fmax_ext _ _ (fun x => Rdist_eq (f x)) @ fmax_zero).
@@ -83,7 +83,7 @@ Section SupMetric.
   Qed.
 
   Global Instance iscomplete_sup_dist `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{Funext} : IsComplete sup_dist.
+      : IsComplete sup_dist.
   Proof.
     intros u c.
     pose (l := fun x => lim_complete Rdist (fun m => u m x) (iscauchy_coord_sup u c x)).

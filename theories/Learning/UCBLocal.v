@@ -32,7 +32,7 @@ Local Open Scope hierarchy_scope.
 
 Section Local.
 
-  Context `{Funext} {k : nat} (delta : R).
+  Context {k : nat} (delta : R).
 
   (** [X_t = y_{A_t} (T_{A_t}(t))], UCB's reward in round [t + 1]. *)
   Definition ucb_reward `{lem : ExcludedMiddle} `{ua : Univalence}

@@ -54,7 +54,7 @@ Local Open Scope hierarchy_scope.
 
 Section Complement.
 
-  Context `{Funext} {V : Type} `{Plus V, Zero V, Neg V, Scalar R V} (ip : V -> V -> R)
+  Context {V : Type} `{Plus V, Zero V, Neg V, Scalar R V} (ip : V -> V -> R)
     `{!IsInnerProduct V ip}.
 
   Definition orthogonal_complement `{ua : Univalence} (M : V -> HProp) : V -> HProp
@@ -128,27 +128,27 @@ Section Projection.
       : Open V := open_metric (inner_dist ip).
 
   Definition ortho_proj `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} `{HasTrChoice0 : HasTrChoice 0 nat} {V : Type} `{H0 : Plus V} `{H1 : Zero V}
+      `{HasTrChoice0 : HasTrChoice 0 nat} {V : Type} `{H0 : Plus V} `{H1 : Zero V}
       `{H2 : Neg V} `{H3 : Scalar R V} (ip : V -> V -> R) `{IsHilbert0 : !IsHilbert V ip}
       (M : V -> HProp) `{IsSubmodule0 : !IsSubmodule (R := R) M} (kM : closed M) (x : V) : V
     := (nearest_point ip M (submodule_convex R M) kM (tr ((0 : V); subgroup_unit M)) x).1.
 
   Lemma ortho_proj_nearest `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} `{HasTrChoice0 : HasTrChoice 0 nat} {V : Type} `{H0 : Plus V} `{H1 : Zero V}
+      `{HasTrChoice0 : HasTrChoice 0 nat} {V : Type} `{H0 : Plus V} `{H1 : Zero V}
       `{H2 : Neg V} `{H3 : Scalar R V} (ip : V -> V -> R) `{IsHilbert0 : !IsHilbert V ip}
       (M : V -> HProp) `{IsSubmodule0 : !IsSubmodule (R := R) M} (kM : closed M)
       (x : V) : IsNearest ip M x (ortho_proj ip M kM x).
   Proof. exact (nearest_point ip M (submodule_convex R M) kM (tr ((0 : V); subgroup_unit M)) x).2. Qed.
 
   Lemma ortho_proj_mem `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} `{HasTrChoice0 : HasTrChoice 0 nat} {V : Type} `{H0 : Plus V} `{H1 : Zero V}
+      `{HasTrChoice0 : HasTrChoice 0 nat} {V : Type} `{H0 : Plus V} `{H1 : Zero V}
       `{H2 : Neg V} `{H3 : Scalar R V} (ip : V -> V -> R) `{IsHilbert0 : !IsHilbert V ip}
       (M : V -> HProp) `{IsSubmodule0 : !IsSubmodule (R := R) M} (kM : closed M)
       (x : V) : M (ortho_proj ip M kM x).
   Proof. exact (fst (ortho_proj_nearest ip M kM x)). Qed.
 
   Lemma ortho_proj_perp `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} `{HasTrChoice0 : HasTrChoice 0 nat} {V : Type} `{H0 : Plus V} `{H1 : Zero V}
+      `{HasTrChoice0 : HasTrChoice 0 nat} {V : Type} `{H0 : Plus V} `{H1 : Zero V}
       `{H2 : Neg V} `{H3 : Scalar R V} (ip : V -> V -> R) `{IsHilbert0 : !IsHilbert V ip}
       (M : V -> HProp) `{IsSubmodule0 : !IsSubmodule (R := R) M} (kM : closed M)
       (x : V) : orthogonal_complement ip M (x - (ortho_proj ip M kM) x).
@@ -156,7 +156,7 @@ Section Projection.
 
   (** [ortho_proj x] is the one point [y] of [M] with [x - y] orthogonal to [M]. *)
   Lemma ortho_proj_unique `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} `{HasTrChoice0 : HasTrChoice 0 nat} {V : Type} `{H0 : Plus V} `{H1 : Zero V}
+      `{HasTrChoice0 : HasTrChoice 0 nat} {V : Type} `{H0 : Plus V} `{H1 : Zero V}
       `{H2 : Neg V} `{H3 : Scalar R V} (ip : V -> V -> R) `{IsHilbert0 : !IsHilbert V ip}
       (M : V -> HProp) `{IsSubmodule0 : !IsSubmodule (R := R) M} (kM : closed M)
       (x y : V) (my : M y) (p : orthogonal_complement ip M (x - y))
@@ -167,7 +167,7 @@ Section Projection.
   Qed.
 
   Theorem orthogonal_decomposition `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} `{HasTrChoice0 : HasTrChoice 0 nat} {V : Type} `{H0 : Plus V} `{H1 : Zero V}
+      `{HasTrChoice0 : HasTrChoice 0 nat} {V : Type} `{H0 : Plus V} `{H1 : Zero V}
       `{H2 : Neg V} `{H3 : Scalar R V} (ip : V -> V -> R) `{IsHilbert0 : !IsHilbert V ip}
       (M : V -> HProp) `{IsSubmodule0 : !IsSubmodule (R := R) M} (kM : closed M) (x : V)
     : prod (prod (M (ortho_proj ip M kM x)) (orthogonal_complement ip M (x - (ortho_proj ip M kM) x)))
@@ -175,7 +175,7 @@ Section Projection.
   Proof. exact ((ortho_proj_mem ip M kM x, (ortho_proj_perp ip M kM) x), abgroup_op_inv_cancel (op := plus) _ x). Qed.
 
   Lemma ortho_proj_of_mem `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} `{HasTrChoice0 : HasTrChoice 0 nat} {V : Type} `{H0 : Plus V} `{H1 : Zero V}
+      `{HasTrChoice0 : HasTrChoice 0 nat} {V : Type} `{H0 : Plus V} `{H1 : Zero V}
       `{H2 : Neg V} `{H3 : Scalar R V} (ip : V -> V -> R) `{IsHilbert0 : !IsHilbert V ip}
       (M : V -> HProp) `{IsSubmodule0 : !IsSubmodule (R := R) M} (kM : closed M)
       (x : V) (mx : M x) : ortho_proj ip M kM x = x.
@@ -185,13 +185,13 @@ Section Projection.
   Qed.
 
   Example ortho_proj_zero `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} `{HasTrChoice0 : HasTrChoice 0 nat} {V : Type} `{H0 : Plus V} `{H1 : Zero V}
+      `{HasTrChoice0 : HasTrChoice 0 nat} {V : Type} `{H0 : Plus V} `{H1 : Zero V}
       `{H2 : Neg V} `{H3 : Scalar R V} (ip : V -> V -> R) `{IsHilbert0 : !IsHilbert V ip}
       (M : V -> HProp) `{IsSubmodule0 : !IsSubmodule (R := R) M} (kM : closed M)
       : ortho_proj ip M kM 0 = 0 := ortho_proj_of_mem ip M kM 0 (subgroup_unit M).
 
   Lemma ortho_proj_idem `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} `{HasTrChoice0 : HasTrChoice 0 nat} {V : Type} `{H0 : Plus V} `{H1 : Zero V}
+      `{HasTrChoice0 : HasTrChoice 0 nat} {V : Type} `{H0 : Plus V} `{H1 : Zero V}
       `{H2 : Neg V} `{H3 : Scalar R V} (ip : V -> V -> R) `{IsHilbert0 : !IsHilbert V ip}
       (M : V -> HProp) `{IsSubmodule0 : !IsSubmodule (R := R) M} (kM : closed M)
       (x : V) : ortho_proj ip M kM (ortho_proj ip M kM x) = (ortho_proj ip M kM) x.
@@ -200,7 +200,7 @@ Section Projection.
   (** * 5. Linearity *)
 
   Theorem ortho_proj_plus `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} `{HasTrChoice0 : HasTrChoice 0 nat} {V : Type} `{H0 : Plus V} `{H1 : Zero V}
+      `{HasTrChoice0 : HasTrChoice 0 nat} {V : Type} `{H0 : Plus V} `{H1 : Zero V}
       `{H2 : Neg V} `{H3 : Scalar R V} (ip : V -> V -> R) `{IsHilbert0 : !IsHilbert V ip}
       (M : V -> HProp) `{IsSubmodule0 : !IsSubmodule (R := R) M} (kM : closed M)
       (x x' : V) : ortho_proj ip M kM (x + x') = (ortho_proj ip M kM) x + (ortho_proj ip M kM) x'.
@@ -216,7 +216,7 @@ Section Projection.
   Qed.
 
   Theorem ortho_proj_scalar `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} `{HasTrChoice0 : HasTrChoice 0 nat} {V : Type} `{H0 : Plus V} `{H1 : Zero V}
+      `{HasTrChoice0 : HasTrChoice 0 nat} {V : Type} `{H0 : Plus V} `{H1 : Zero V}
       `{H2 : Neg V} `{H3 : Scalar R V} (ip : V -> V -> R) `{IsHilbert0 : !IsHilbert V ip}
       (M : V -> HProp) `{IsSubmodule0 : !IsSubmodule (R := R) M} (kM : closed M)
       (c : R) (x : V) : ortho_proj ip M kM (scalar c x) = scalar c (ortho_proj ip M kM x).
@@ -232,7 +232,7 @@ Section Projection.
   (** * 6. Pythagoras *)
 
   Theorem ortho_proj_pythagoras `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} `{HasTrChoice0 : HasTrChoice 0 nat} {V : Type} `{H0 : Plus V} `{H1 : Zero V}
+      `{HasTrChoice0 : HasTrChoice 0 nat} {V : Type} `{H0 : Plus V} `{H1 : Zero V}
       `{H2 : Neg V} `{H3 : Scalar R V} (ip : V -> V -> R) `{IsHilbert0 : !IsHilbert V ip}
       (M : V -> HProp) `{IsSubmodule0 : !IsSubmodule (R := R) M} (kM : closed M) (x : V)
     : ip x x = ip (ortho_proj ip M kM x) (ortho_proj ip M kM x) + ip (x - (ortho_proj ip M kM) x) (x - (ortho_proj ip M kM) x).
@@ -245,7 +245,7 @@ Section Projection.
   Qed.
 
   Corollary ortho_proj_norm_le `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} `{HasTrChoice0 : HasTrChoice 0 nat} {V : Type} `{H0 : Plus V} `{H1 : Zero V}
+      `{HasTrChoice0 : HasTrChoice 0 nat} {V : Type} `{H0 : Plus V} `{H1 : Zero V}
       `{H2 : Neg V} `{H3 : Scalar R V} (ip : V -> V -> R) `{IsHilbert0 : !IsHilbert V ip}
       (M : V -> HProp) `{IsSubmodule0 : !IsSubmodule (R := R) M} (kM : closed M)
       (x : V) : inner_norm ip (ortho_proj ip M kM x) ≤ inner_norm ip x.

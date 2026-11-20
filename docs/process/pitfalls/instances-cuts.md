@@ -155,3 +155,22 @@ themselves. The other instance traps are in
   reports the next tactic rather than "Could not find an instance". Give
   the declaration its own `` `{Funext} ``, as `Analysis/PolyFun`'s
   `polyfun_pow` (2026-11-20).
+- No error, but a declaration takes `Univalence` that took only
+  `Funext`, after removing `` `{Funext} `` from a section that binds
+  `` Context `{Univalence} `` partway through (S15-18): the declarations
+  after the second `Context` that used only `Funext` now draw it from
+  `ua`. End the section at the second `Context` and open another, so
+  the first part keeps its `` `{Funext} `` and the second binds only
+  `Univalence`, as `Topology/TopAdjunction` did (2026-11-20).
+- "UNDEFINED EVARS: ?X == [...] |- Funext] (parameter H of closed)" on
+  a section `Context` (S15-18): a `Context` hypothesis's type (`cA :
+  closed A`) needs `Funext`, and the section's `` `{Funext} `` is gone
+  while its declarations bind `ua` themselves. When every declaration of
+  the section binds `ua`, move `` `{ua : Univalence} `` into the
+  section's `Context` ahead of the hypothesis and drop it from the
+  declarations; only the order of implicit arguments changes, as in
+  `Topology/MetricUrysohn`'s section `Disjoint` (2026-11-20).
+- "The term "n" has type "nat" while it is expected to have type ..."
+  at an `@f _ _ n` after dropping `f`'s `Funext` (S15-18): an explicit
+  application lists one placeholder too many. Remove one `_`, as
+  `Measure/VecBoxUnique`'s `@is_vec_box _ n` (2026-11-20).

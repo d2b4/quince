@@ -46,7 +46,7 @@ Local Open Scope hierarchy_scope.
 
 Section Operator.
 
-  Context `{Funext} `{HasTrChoice 0 nat} {V : Type}
+  Context `{HasTrChoice 0 nat} {V : Type}
     `{Plus V, Zero V, Neg V, Scalar R V} (ip : V -> V -> R)
     (a : V -> V -> R) `{!IsBilinear (R := R) a} (m : R).
 
@@ -150,7 +150,7 @@ Qed.
 
 Section LaxMilgram.
 
-  Context `{Funext} `{HasTrChoice 0 nat} {V : Type}
+  Context `{HasTrChoice 0 nat} {V : Type}
     `{Plus V, Zero V, Neg V, Scalar R V} (ip : V -> V -> R)
     (a : V -> V -> R) `{!IsBilinear (R := R) a} (m : R).
 

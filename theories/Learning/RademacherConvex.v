@@ -185,7 +185,7 @@ End TwoPoint.
 
 Section ConvexRad.
 
-  Context `{Funext} {n : nat}.
+  Context {n : nat}.
 
   (** The values [G (Σ_i σ_i u_i)] for [u ∈ V]. *)
   Definition gcorr_set (G : R -> R) (V : (Fin n -> R) -> HProp) (s : Fin n -> Bool)

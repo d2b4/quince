@@ -45,7 +45,7 @@ Local Open Scope hierarchy_scope.
 
 (** A finite supremum of a set containing [0] is approached within any [ε]. *)
 Lemma sup_set_approx `{lem : ExcludedMiddle} `{ua : Univalence}
-    `{Funext} (P : ennreal -> Type) (p0 : P 0)
+    (P : ennreal -> Type) (p0 : P 0)
   (fb : sup_set P <> infty) (eps : R) (pe : 0 < eps)
   : merely {a : ennreal & (P a * (sup_set P ≤ a + of_real eps))%type}.
 Proof.

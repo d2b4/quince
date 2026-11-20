@@ -93,7 +93,7 @@ Section Labellings.
 
   (** Any bound at least [2^n] bounds the growth on [n] points. *)
   Example growth_bound_all `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{Funext} (n : nat) (T : R) (hT : INR (npatterns n (fun _ => true)) ≤ T)
+      (n : nat) (T : R) (hT : INR (npatterns n (fun _ => true)) ≤ T)
     : GrowthBound n T.
   Proof.
     intros c A hA. refine (Rle_trans _ _ _ (INR_le _ _ _) hT).

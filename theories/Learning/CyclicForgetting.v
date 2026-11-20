@@ -67,7 +67,7 @@ Proof.
 Qed.
 
 Section Cycles.
-  Context `{Funext} {d : nat} (P : nat -> fvec (R := R) d -> fvec (R := R) d) (T : nat)
+  Context {d : nat} (P : nat -> fvec (R := R) d -> fvec (R := R) d) (T : nat)
     (tau : nat -> nat) (hc : forall c m, (m < T)%nat -> tau (m + c * T)%nat = m).
 
   Lemma proj_chain_tail (c m : nat) (hm : (m <= T)%nat) (u x : fvec d)
@@ -105,7 +105,7 @@ End Cycles.
 (** * 2. Theorem 11 *)
 
 Section Forgetting.
-  Context `{Funext} `{lem : ExcludedMiddle} `{ua : Univalence} {d : nat}
+  Context `{lem : ExcludedMiddle} `{ua : Univalence} {d : nat}
     {r : nat -> nat} (X : forall m, matrix (R := R) (r m) d)
     (P : nat -> fvec d -> fvec d)
     (hP : forall m u, IsNearest dot (null_space (X m)) u (P m u)).

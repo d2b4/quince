@@ -118,8 +118,6 @@ Qed.
 
 Section Swap.
 
-  Context `{fe : Funext}.
-
   (** At the front: Schwarz's theorem on a ball inside [U]. *)
   Lemma partials_swap_front_on `{lem : ExcludedMiddle} `{ua : Univalence}
       {n : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
@@ -164,8 +162,6 @@ End Swap.
 
 Section Symmetric.
 
-  Context `{fe : Funext}.
-
   (** The array of partials of order [p + 2 + k ≤ K] at a point of [U]
       is fixed by the transposition of its indices [p] and [p + 1]. *)
   Theorem partials_array_at_symmetric_on `{lem : ExcludedMiddle} `{ua : Univalence}
@@ -207,8 +203,6 @@ End Symmetric.
     whole space, at which Tensor/IteratedPartials' hypotheses are the
     ones on [U]. *)
 Section Full.
-
-  Context `{fe : Funext}.
 
   Theorem partials_swap `{lem : ExcludedMiddle} `{ua : Univalence}
       {n : nat} (K : nat) (f : fvec (R := R) n -> R)

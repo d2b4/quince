@@ -62,7 +62,7 @@ Defined. (* computes: [list_argmin_single] reads the point it picks *)
 
 Section CompactMin.
 
-  Context `{Funext} {X : Type} (d : X -> X -> R) `{!IsMetric d}.
+  Context {X : Type} (d : X -> X -> R) `{!IsMetric d}.
 
   #[local] Instance open_X : Open X := open_metric d.
   #[local] Existing Instance open_R.
@@ -117,7 +117,7 @@ End CompactMin.
 #[local] Existing Instance isinnerproduct_dot.
 
 Theorem continuous_of_gradient `{lem : ExcludedMiddle} `{ua : Univalence}
-    `{Funext} {n : nat} (f : fvec (R := R) n -> R)
+    {n : nat} (f : fvec (R := R) n -> R)
   (D : fvec (R := R) n -> fvec (R := R) n) (hD : forall x, HasGradientAt f x (D x))
   : @IsContinuous _ _ (open_metric (inner_dist dot)) open_R f.
 Proof.

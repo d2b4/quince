@@ -50,7 +50,7 @@ Local Open Scope hierarchy_scope.
 
 Section Unique.
 
-  Context `{Funext} {V : Type} `{Plus V, Zero V, Neg V, Scalar R V} (ip : V -> V -> R)
+  Context {V : Type} `{Plus V, Zero V, Neg V, Scalar R V} (ip : V -> V -> R)
     `{!IsInnerProduct V ip}.
 
   Global Instance ishprop_representing `{lem : ExcludedMiddle} `{ua : Univalence} (f : V -> R)
@@ -67,7 +67,7 @@ End Unique.
 
 Section Representer.
 
-  Context `{Funext} {V : Type} `{Plus V, Zero V, Neg V, Scalar R V} (ip : V -> V -> R)
+  Context {V : Type} `{Plus V, Zero V, Neg V, Scalar R V} (ip : V -> V -> R)
     `{!IsInnerProduct V ip}.
 
   (** A functional with no value merely apart from [0] is [ip 0]. *)
@@ -125,7 +125,7 @@ Section Riesz.
   (** The kernel's orthogonal vector: [x0] less its projection onto the
       kernel is orthogonal to the kernel and has the value of [x0]. *)
   Lemma kernel_perp `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} `{HasTrChoice0 : HasTrChoice 0 nat} {V : Type} `{H0 : Plus V} `{H1 : Zero V}
+      `{HasTrChoice0 : HasTrChoice 0 nat} {V : Type} `{H0 : Plus V} `{H1 : Zero V}
       `{H2 : Neg V} `{H3 : Scalar R V} (ip : V -> V -> R) `{IsHilbert0 : !IsHilbert V ip}
       (f : V -> R) `{!IsModuleHom (R := R) f} (bf : IsBounded ip f) (x0 : V)
     : let w := x0 - ortho_proj ip (kernel_hprop f) (closed_kernel ip f bf) x0 in
@@ -139,7 +139,7 @@ Section Riesz.
   Qed.
 
   Theorem riesz `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} `{HasTrChoice0 : HasTrChoice 0 nat} {V : Type} `{H0 : Plus V} `{H1 : Zero V}
+      `{HasTrChoice0 : HasTrChoice 0 nat} {V : Type} `{H0 : Plus V} `{H1 : Zero V}
       `{H2 : Neg V} `{H3 : Scalar R V} (ip : V -> V -> R) `{IsHilbert0 : !IsHilbert V ip}
       (f : V -> R) `{!IsModuleHom (R := R) f} (bf : IsBounded ip f)
     : {z : V & forall x : V, f x = ip z x}.
@@ -154,7 +154,7 @@ Section Riesz.
   Qed.
 
   Example riesz_inner `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} `{HasTrChoice0 : HasTrChoice 0 nat} {V : Type} `{H0 : Plus V} `{H1 : Zero V}
+      `{HasTrChoice0 : HasTrChoice 0 nat} {V : Type} `{H0 : Plus V} `{H1 : Zero V}
       `{H2 : Neg V} `{H3 : Scalar R V} (ip : V -> V -> R) `{IsHilbert0 : !IsHilbert V ip}
       (z : V) : (riesz ip (ip z) (isbounded_inner ip z)).1 = z.
   Proof.
@@ -164,14 +164,14 @@ Section Riesz.
   (** * 4. The norm of the representing vector *)
 
   Lemma riesz_self `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} `{HasTrChoice0 : HasTrChoice 0 nat} {V : Type} `{H0 : Plus V} `{H1 : Zero V}
+      `{HasTrChoice0 : HasTrChoice 0 nat} {V : Type} `{H0 : Plus V} `{H1 : Zero V}
       `{H2 : Neg V} `{H3 : Scalar R V} (ip : V -> V -> R) `{IsHilbert0 : !IsHilbert V ip}
       (f : V -> R) `{IsModuleHom0 : !IsModuleHom (R := R) f} (bf : IsBounded ip f)
       : f (riesz ip f bf).1 = ip (riesz ip f bf).1 (riesz ip f bf).1.
   Proof. exact ((riesz ip f bf).2 _). Qed.
 
   Lemma riesz_bound `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} `{HasTrChoice0 : HasTrChoice 0 nat} {V : Type} `{H0 : Plus V} `{H1 : Zero V}
+      `{HasTrChoice0 : HasTrChoice 0 nat} {V : Type} `{H0 : Plus V} `{H1 : Zero V}
       `{H2 : Neg V} `{H3 : Scalar R V} (ip : V -> V -> R) `{IsHilbert0 : !IsHilbert V ip}
       (f : V -> R) `{IsModuleHom0 : !IsModuleHom (R := R) f} (bf : IsBounded ip f)
       (x : V) : Rabs (f x) ≤ inner_norm ip (riesz ip f bf).1 * inner_norm ip x.

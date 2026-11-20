@@ -29,8 +29,6 @@ Local Open Scope hierarchy_scope.
 
 Section Scaling.
 
-  Context `{Funext}.
-
   Lemma Rinv_mult_cancel `{lem : ExcludedMiddle} `{ua : Univalence}
       (c y : R) (pc : 0 < c) : c * y * / c = y.
   Proof.

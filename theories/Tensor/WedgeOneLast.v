@@ -36,8 +36,6 @@ Local Open Scope hierarchy_scope.
 
 Section Signs.
 
-  Context `{Funext}.
-
   (** [t +E 1] is [PermExtend]'s extension of [t] to the low block. *)
   Lemma sign_ring_extend `{ua : Univalence} {k : nat} (t : perm (Fin k))
     : sign_ring (R := R) (t +E 1 : perm (Fin k.+1)) = sign_ring t.
@@ -47,7 +45,7 @@ Section Signs.
     rewrite e. exact (sign_ring_perm_ext_r 1 k t).
   Qed.
 
-  Lemma sign_ring_tlw_last (k : nat)
+  Lemma sign_ring_tlw_last `{Funext} (k : nat)
     : sign_ring (R := R) (fin_transpose_last_with k (inr tt)) = 1.
   Proof.
     assert (e : fin_transpose_last_with k (inr tt) = perm_id)
@@ -55,7 +53,7 @@ Section Signs.
     rewrite e. unfold sign_ring. rewrite sign_id. reflexivity.
   Qed.
 
-  Lemma sign_ring_tlw_inl (k : nat) (i : Fin k)
+  Lemma sign_ring_tlw_inl `{Funext} (k : nat) (i : Fin k)
     : sign_ring (R := R) (fin_transpose_last_with k (inl i)) = - 1.
   Proof.
     assert (e : fin_transpose_last_with k (inl i)
@@ -70,7 +68,7 @@ End Signs.
 
 Section Transposition.
 
-  Context `{Funext} {V : Type} `{Plus V} `{Scalar R V}.
+  Context {V : Type} `{Plus V} `{Scalar R V}.
 
   (** [b ∧ a] reads [b] on the [k] low places and [a] on the last. *)
   Lemma wedge_alt_one_last `{lem : ExcludedMiddle} `{ua : Univalence}

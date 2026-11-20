@@ -70,7 +70,7 @@ Qed.
 
 Section Right.
 
-  Context `{Funext} {V : Type} {k l m : nat}
+  Context {V : Type} {k l m : nat}
     (a : (Fin k -> V) -> R) (b : (Fin l -> V) -> R) (c : (Fin m -> V) -> R).
 
   (** The three blocks of [Fin (m + (l + k))], low to high. *)
@@ -133,7 +133,7 @@ End Right.
 
 Section Left.
 
-  Context `{Funext} {V : Type} {k l m : nat}
+  Context {V : Type} {k l m : nat}
     (a : (Fin k -> V) -> R) (b : (Fin l -> V) -> R) (c : (Fin m -> V) -> R).
 
   (** The three blocks of [Fin ((m + l) + k)], low to high. *)
@@ -197,7 +197,7 @@ End Left.
 
 Section Assoc.
 
-  Context `{Funext} {V : Type} {k l m : nat}.
+  Context {V : Type} {k l m : nat}.
 
   (** The order-preserving comparison of [(m + l) + k] with [m + (l + k)]
       carries each block of the left bracketing to the same block of the
@@ -261,7 +261,7 @@ End Assoc.
 
 Section Examples.
 
-  Context `{Funext} {V : Type}.
+  Context {V : Type}.
 
   (** At the identity, the full term of either bracketing is the product
       of the three factors. *)

@@ -41,7 +41,7 @@ Local Open Scope hierarchy_scope.
 
 Section RademacherSetOps.
 
-  Context `{Funext} {n : nat}.
+  Context {n : nat}.
 
   (** * 1. Images of a set *)
 
@@ -206,7 +206,7 @@ Example image_set_member `{Funext} {n : nat} (f : (Fin n -> R) -> Fin n -> R)
 
 (** The empty combination puts [0] in every hull of radius [B ≥ 0]. *)
 Example l1_hull_zero `{lem : ExcludedMiddle} `{ua : Univalence}
-    `{Funext} {n : nat} (B : R) (hB : 0 ≤ B) (V : (Fin n -> R) -> HProp)
+    {n : nat} (B : R) (hB : 0 ≤ B) (V : (Fin n -> R) -> HProp)
   : l1_hull B V (fun _ => 0).
 Proof.
   refine (tr (0%nat; (Empty_rec; (Empty_rec; ((_, Empty_ind _), idpath))))).

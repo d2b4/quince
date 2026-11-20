@@ -49,8 +49,6 @@ Example repeat_vec_at {n : nat} (k : nat) (v : fvec (R := R) n) (l : Fin k)
 
 Section IteratedDirectional.
 
-  Context `{fe : Funext}.
-
   (** * 1. Combinations of arrays under a derivative *)
 
   (** When every entry of a family of arrays has a derivative, the

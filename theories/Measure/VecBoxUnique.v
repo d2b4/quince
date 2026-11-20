@@ -49,7 +49,7 @@ Local Open Scope hierarchy_scope.
 (** * 1. Boxes, a π-system *)
 
 (** A box with ordered ends, or the empty set. *)
-Definition is_vec_box `{ua : Univalence} `{Funext} {n : nat} (E : (Fin n -> R) -> HProp) : Type
+Definition is_vec_box `{ua : Univalence} {n : nat} (E : (Fin n -> R) -> HProp) : Type
   := ({a : Fin n -> R & {b : Fin n -> R & ((forall i, a i ≤ b i) * (vec_box a b = E))%type}}
       + (E = ⊥))%type.
 
@@ -90,7 +90,7 @@ Section VecBoxUnique.
   Qed.
 
   Global Instance ispisystem_vec_box `{lem : ExcludedMiddle} `{ua : Univalence}
-      (n : nat) : IsPiSystem (@is_vec_box _ _ n).
+      (n : nat) : IsPiSystem (@is_vec_box _ n).
   Proof.
     intros U V cU cV.
     destruct cU as [[a [b [_ p]]] | p]; [| rewrite p;
@@ -142,18 +142,18 @@ Section VecBoxUnique.
   Local Definition box_generated `{lem : ExcludedMiddle} `{ua : Univalence}
       (n : nat) : Measurable (Fin n -> R)
     := fun E => resize_hprop
-                  (@Build_HProp (measurable_generated (@is_vec_box _ _ n) E)
-                     (@measurable_hprop _ _ (issigmaalgebra_generated (@is_vec_box _ _ n)) E)).
+                  (@Build_HProp (measurable_generated (@is_vec_box _ n) E)
+                     (@measurable_hprop _ _ (issigmaalgebra_generated (@is_vec_box _ n)) E)).
 
   Local Lemma box_generated_iff `{lem : ExcludedMiddle} `{ua : Univalence}
       (n : nat) (E : (Fin n -> R) -> HProp)
-    : box_generated n E <-> measurable_generated (@is_vec_box _ _ n) E.
+    : box_generated n E <-> measurable_generated (@is_vec_box _ n) E.
   Proof. exact (resize_hprop_iff _). Qed.
 
   Local Definition issigmaalgebra_box_generated `{lem : ExcludedMiddle} `{ua : Univalence} (n : nat)
     : @IsSigmaAlgebra (Fin n -> R) (box_generated n).
   Proof.
-    pose (G := issigmaalgebra_generated (@is_vec_box _ _ n)).
+    pose (G := issigmaalgebra_generated (@is_vec_box _ n)).
     snapply Build_IsSigmaAlgebra.
     - intros U. exact (trunctype_istrunc (resize_hprop _)).
     - exact (snd (box_generated_iff n _) (@measurable_bot _ _ G)).
@@ -182,7 +182,7 @@ Section VecBoxUnique.
       differ where [lebesgue_vec] is a measure. *)
   Theorem generated_vec_box `{lem : ExcludedMiddle} `{ua : Univalence}
       (n : nat) (E : (Fin n -> R) -> HProp) (mE : vec_generated n E)
-    : measurable_generated (@is_vec_box _ _ n) E.
+    : measurable_generated (@is_vec_box _ n) E.
   Proof.
     pose proof (issigmaalgebra_box_generated n).
     apply (fst (box_generated_iff n E)).
@@ -209,7 +209,7 @@ Section VecBoxUnique.
     assert (agree : forall U, is_vec_box U -> lebesgue_vec n U = rho U).
     { intros U [[a [b [h p]]] | p]; [destruct p; exact (hbox a b h)^ |].
       rewrite p. exact (emeasure_bot @ emeasure_bot^). }
-    exact (measure_unique_sf (@is_vec_box _ _ n) (measurable_is_vec_box n)
+    exact (measure_unique_sf (@is_vec_box _ n) (measurable_is_vec_box n)
              (fun U mU => generated_vec_box n U (fst (measurable_vec_iff n U) mU))
              (lebesgue_vec n) rho (exh_set ex) cT (exh_increasing ex) (exh_cover ex)
              (exh_finite ex) agree E mE)^.

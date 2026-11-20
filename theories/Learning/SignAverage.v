@@ -73,7 +73,7 @@ Example equiv_sign_ext_last `{Funext} (t : Fin 2 -> Bool)
   := idpath.
 
 (** A sum over sign vectors on [m + 1] coordinates, by the last sign. *)
-Lemma fsum_sign_succ `{ua : Univalence} `{Funext} (m : nat) (g : (Fin (S m) -> Bool) -> R)
+Lemma fsum_sign_succ `{ua : Univalence} (m : nat) (g : (Fin (S m) -> Bool) -> R)
   : fsum g = fsum (fun t : Fin m -> Bool => g (sign_ext t true) + g (sign_ext t false)).
 Proof.
   refine ((fsum_equiv (equiv_sign_ext m) g)^ @ _).
@@ -91,7 +91,7 @@ Proof.
   exact (pow_le _ m (Rlt_le_incl _ _ (Rinv_pos _ Rlt_0_2))).
 Qed.
 
-Lemma sign_mass_sum `{lem : ExcludedMiddle} `{ua : Univalence} `{Funext} (m : nat)
+Lemma sign_mass_sum `{lem : ExcludedMiddle} `{ua : Univalence} (m : nat)
   : fsum (fun _ : Fin m -> Bool => sign_mass m) = 1.
 Proof.
   induction m as [| m IH].
@@ -101,18 +101,18 @@ Proof.
 Qed.
 
 (** The uniform signs on [m] coordinates. *)
-Definition sign_space `{lem : ExcludedMiddle} `{ua : Univalence} `{Funext} (m : nat) : FinProbSpace
+Definition sign_space `{lem : ExcludedMiddle} `{ua : Univalence} (m : nat) : FinProbSpace
   := Build_FinProbSpace (Fin m -> Bool) _ (fun _ => sign_mass m)
        {| fin_mass_nonneg := fun _ => sign_mass_nonneg m ;
           fin_mass_sum := sign_mass_sum m |}.
 
-Example sign_space_mass `{lem : ExcludedMiddle} `{ua : Univalence} `{Funext} (s : Fin 3 -> Bool)
+Example sign_space_mass `{lem : ExcludedMiddle} `{ua : Univalence} (s : Fin 3 -> Bool)
   : fp_mass (sign_space 3) s = sign_mass 3
   := idpath.
 
 (** An average over [m + 1] signs averages over the last sign. *)
 Lemma expect_sign_succ `{lem : ExcludedMiddle} `{ua : Univalence}
-  `{Funext} (m : nat) (g : (Fin (S m) -> Bool) -> R)
+  (m : nat) (g : (Fin (S m) -> Bool) -> R)
   : expect (sign_space (S m)) g
     = expect (sign_space m) (fun t => (g (sign_ext t true) + g (sign_ext t false)) / 2).
 Proof.
@@ -139,7 +139,7 @@ Qed.
 
 (** [E_σ e^{λ Σ_j σ_j a_j} ≤ e^{λ² Σ_j a_j² / 2}]. *)
 Lemma sign_mgf `{lem : ExcludedMiddle} `{ua : Univalence}
-  `{Funext} (m : nat) (a : Fin m -> R) (lam : R)
+  (m : nat) (a : Fin m -> R) (lam : R)
   : expect (sign_space m) (fun s => exp (lam * signed_sum s a))
     ≤ exp (lam * lam * sum_fin m (fun j => a j * a j) / 2).
 Proof.

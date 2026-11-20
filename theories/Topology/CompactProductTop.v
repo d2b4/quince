@@ -185,7 +185,7 @@ Example fin_prod_two (X : Fin 2 -> Type)
 (** The product of two closed intervals of [R] is compact in the product
     topology: [compact_prod_top] applies to Topology's compact sets at
     their own universes. *)
-Example compact_square `{lem : ExcludedMiddle} `{ua : Univalence} `{Funext} (a b c d : R)
+Example compact_square `{lem : ExcludedMiddle} `{ua : Univalence} (a b c d : R)
   : @IsCompact (R * R) (@open_prod R R open_R open_R)
       (prod_subset (closed_interval a b) (closed_interval c d))
   := @compact_prod_top R R open_R open_R (istopology_metric Rdist) _ _

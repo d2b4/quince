@@ -43,8 +43,6 @@ Local Open Scope hierarchy_scope.
 
 Section Series.
 
-  Context `{Funext}.
-
   Lemma sup_seq_zero `{lem : ExcludedMiddle} `{ua : Univalence}
       : sup_seq (fun _ : nat => 0 : ennreal) = 0.
   Proof. apply le_zero_eq. apply sup_seq_le. intros _. exact (zero_le 0). Qed.
@@ -96,11 +94,11 @@ End Series.
 (** * 2. The sum of a sequence of measures *)
 
 Definition measure_sum `{lem : ExcludedMiddle} `{ua : Univalence}
-    `{Funext} {X : Type} (m : nat -> (X -> HProp) -> ennreal)
+    {X : Type} (m : nat -> (X -> HProp) -> ennreal)
   (U : X -> HProp) : ennreal
   := esum (fun i => m i U).
 
-Lemma srep_integral_measure_sum `{lem : ExcludedMiddle} `{ua : Univalence} `{Funext} {X : Type}
+Lemma srep_integral_measure_sum `{lem : ExcludedMiddle} `{ua : Univalence} {X : Type}
   (m : nat -> (X -> HProp) -> ennreal) (l : srep X)
   : srep_integral (measure_sum m) l = esum (fun i => srep_integral (m i) l).
 Proof.
@@ -223,6 +221,6 @@ Example measure_sum_bot `{lem : ExcludedMiddle} `{ua : Univalence} {X : Type} `{
   := emeasure_bot (mu := measure_sum m).
 
 Example measure_sum_zero `{lem : ExcludedMiddle} `{ua : Univalence}
-    `{Funext} {X : Type} (U : X -> HProp)
+    {X : Type} (U : X -> HProp)
   : measure_sum (fun _ _ => 0) U = 0
   := esum_zero.

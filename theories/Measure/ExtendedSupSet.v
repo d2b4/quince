@@ -40,7 +40,7 @@ Lemma sup_set_unique `{ua : Univalence} (P : ennreal -> Type) (s s' : ennreal) (
   (h' : is_sup_set P s') : s = s'.
 Proof. exact (antisymmetry _ _ _ (snd h s' (fst h')) (snd h' s (fst h))). Qed.
 
-Global Instance ishprop_sup_set `{ua : Univalence} `{Funext} (P : ennreal -> Type)
+Global Instance ishprop_sup_set `{ua : Univalence} (P : ennreal -> Type)
   : IsHProp {s : ennreal & is_sup_set P s}.
 Proof.
   apply hprop_allpath. intros [s h] [s' h'].
@@ -50,8 +50,6 @@ Qed.
 (** * 2. Suprema exist, under excluded middle *)
 
 Section Exists.
-
-  Context `{Funext}.
 
   Theorem sup_set_exists `{lem : ExcludedMiddle} `{ua : Univalence}
       (P : ennreal -> Type) : {s : ennreal & is_sup_set P s}.

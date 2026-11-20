@@ -139,8 +139,6 @@ End ExtendSign.
 
 Section PermCount.
 
-  Context `{Funext}.
-
   Lemma fsum_perm_const `{ua : Univalence} (n : nat) (c : R)
     : fsum (fun _ : perm (Fin n) => c) = Rfact n * c.
   Proof.

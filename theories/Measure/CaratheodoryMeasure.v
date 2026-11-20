@@ -148,6 +148,6 @@ Section CaratheodoryTheorem.
 End CaratheodoryTheorem.
 
 (** For the zero outer measure every subset is measurable. *)
-Example caratheodory_zero `{ua : Univalence} `{Funext} {X : Type} (E : X -> HProp)
+Example caratheodory_zero `{ua : Univalence} {X : Type} (E : X -> HProp)
   : caratheodory (fun _ : X -> HProp => 0 : ennreal) E
   := fun A => (ennreal_plus_zero_l 0)^.

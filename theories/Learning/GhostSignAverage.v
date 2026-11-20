@@ -44,13 +44,13 @@ Local Open Scope hierarchy_scope.
 
 Section Average.
 
-  Context `{Funext} `{HasTrChoice 0 nat} {X Z : Type} `{IsSigmaAlgebra X} `{IsSigmaAlgebra Z}
+  Context `{HasTrChoice 0 nat} {X Z : Type} `{IsSigmaAlgebra X} `{IsSigmaAlgebra Z}
     (P : (X -> HProp) -> R) (z : nat -> X -> Z) (mz : forall k, IsMeasurableMap (z k))
     (hi : IndependentSeq P z) (hl : IdenticalLaws P z) (loss : nat -> Z -> R)
     (hloss : forall i w, (0 ≤ loss i w) * (loss i w ≤ 1)) (phi : R -> R).
 
   #[local] Existing Instance measurable_seq.
-  #[local] Instance issigmaalgebra_seq_x : @IsSigmaAlgebra (nat -> Z) measurable_seq
+  #[local] Instance issigmaalgebra_seq_x `{Funext} : @IsSigmaAlgebra (nat -> Z) measurable_seq
     := issigmaalgebra_generated _.
 
   Local Notation mu := (pmeasure P).

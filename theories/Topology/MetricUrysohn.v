@@ -33,7 +33,7 @@ Local Open Scope hierarchy_scope.
 
 Section MetricUrysohn.
 
-  Context `{Funext} {X : Type} (d : X -> X -> R) `{!IsMetric d}.
+  Context {X : Type} (d : X -> X -> R) `{!IsMetric d}.
 
   #[local] Instance open_X : Open X := open_metric d.
   #[local] Existing Instance open_R.
@@ -80,13 +80,13 @@ Section MetricUrysohn.
 
   Section Disjoint.
 
-    Context (A B : X -> HProp) (cA : closed A) (cB : closed B)
+    Context `{ua : Univalence} (A B : X -> HProp) (cA : closed A) (cB : closed B)
       (disj : forall x, A x -> B x -> Empty).
 
     Local Notation dA := (dist_or_one A).
     Local Notation dB := (dist_or_one B).
 
-    Lemma urysohn_denom_pos `{lem : ExcludedMiddle} `{ua : Univalence} (x : X) : 0 < dA x + dB x.
+    Lemma urysohn_denom_pos `{lem : ExcludedMiddle} (x : X) : 0 < dA x + dB x.
     Proof.
       pose proof (dist_or_one_nonneg A x). pose proof (dist_or_one_nonneg B x).
       destruct (Rle_lt_dec (dA x + dB x) 0) as [le | lt]; [| exact lt].
@@ -95,10 +95,10 @@ Section MetricUrysohn.
       elim (disj x (fst (dist_or_one_zero_iff A cA x) za) (fst (dist_or_one_zero_iff B cB x) zb)).
     Qed.
 
-    Local Lemma denom_ne `{lem : ExcludedMiddle} `{ua : Univalence} (x : X) : dA x + dB x <> 0.
+    Local Lemma denom_ne `{lem : ExcludedMiddle} (x : X) : dA x + dB x <> 0.
     Proof. exact (Rlt_neq _ (urysohn_denom_pos x)). Qed.
 
-    Lemma continuous_urysohn_fun `{lem : ExcludedMiddle} `{ua : Univalence}
+    Lemma continuous_urysohn_fun `{lem : ExcludedMiddle}
         : IsContinuous (urysohn_fun A B).
     Proof.
       apply (continuous_space_div (H0 := istopology_metric d)).
@@ -109,15 +109,15 @@ Section MetricUrysohn.
     Qed.
 
     (** [f x (dA x + dB x) = dA x], and [(1 - f x) (dA x + dB x) = dB x]. *)
-    Local Lemma urysohn_mult `{lem : ExcludedMiddle} `{ua : Univalence}
+    Local Lemma urysohn_mult `{lem : ExcludedMiddle}
         (x : X) : urysohn_fun A B x * (dA x + dB x) = dA x.
     Proof. unfold urysohn_fun. cfield_paths. exact (denom_ne x). Qed.
 
-    Local Lemma urysohn_one_minus `{lem : ExcludedMiddle} `{ua : Univalence}
+    Local Lemma urysohn_one_minus `{lem : ExcludedMiddle}
         (x : X) : (1 - urysohn_fun A B x) * (dA x + dB x) = dB x.
     Proof. unfold urysohn_fun. cfield_paths. exact (denom_ne x). Qed.
 
-    Lemma urysohn_fun_bounds `{lem : ExcludedMiddle} `{ua : Univalence}
+    Lemma urysohn_fun_bounds `{lem : ExcludedMiddle}
         (x : X) : (0 ≤ urysohn_fun A B x) * (urysohn_fun A B x ≤ 1).
     Proof.
       pose proof (urysohn_denom_pos x) as p. pose proof (urysohn_mult x) as m.
@@ -130,7 +130,7 @@ Section MetricUrysohn.
         linarith.
     Qed.
 
-    Lemma urysohn_fun_zero_iff `{lem : ExcludedMiddle} `{ua : Univalence}
+    Lemma urysohn_fun_zero_iff `{lem : ExcludedMiddle}
         (x : X) : urysohn_fun A B x = 0 <-> A x.
     Proof.
       refine (iff_compose _ (dist_or_one_zero_iff A cA x)). split.
@@ -138,7 +138,7 @@ Section MetricUrysohn.
       - intro z. unfold urysohn_fun. rewrite z. cring_paths.
     Qed.
 
-    Lemma urysohn_fun_one_iff `{lem : ExcludedMiddle} `{ua : Univalence}
+    Lemma urysohn_fun_one_iff `{lem : ExcludedMiddle}
         (x : X) : urysohn_fun A B x = 1 <-> B x.
     Proof.
       refine (iff_compose _ (dist_or_one_zero_iff B cB x)). split.
@@ -167,7 +167,7 @@ Section MetricUrysohn.
 End MetricUrysohn.
 
 (** On [R], the Urysohn function of [{0}] and [{1}] is [|x| / (|x| + |x - 1|)]. *)
-Example urysohn_fun_R `{lem : ExcludedMiddle} `{ua : Univalence} `{Funext} (x : R)
+Example urysohn_fun_R `{lem : ExcludedMiddle} `{ua : Univalence} (x : R)
   : urysohn_fun Rdist (fun y => Build_HProp (y = 0)) (fun y => Build_HProp (y = 1)) x
     = Rdist x 0 / (Rdist x 0 + Rdist x 1).
 Proof.

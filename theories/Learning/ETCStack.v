@@ -107,7 +107,7 @@ Qed.
 
 Section Explore.
 
-  Context `{Funext} {X : Type} {k : nat} (arm : nat -> Fin (S k)) (m : nat) (Z : nat -> X -> R)
+  Context {X : Type} {k : nat} (arm : nat -> Fin (S k)) (m : nat) (Z : nat -> X -> R)
     (enc : Fin (S k) -> nat -> nat).
 
   (** The schedule's reward in round [t + 1]: the next entry of [arm t]'s stack. *)

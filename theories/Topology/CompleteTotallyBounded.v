@@ -53,7 +53,7 @@ Local Open Scope list_scope.
 
 Section Stages.
 
-  Context `{Funext} {X : Type} (d : X -> X -> R) `{!IsMetric d}.
+  Context {X : Type} (d : X -> X -> R) `{!IsMetric d}.
   Context (K : X -> HProp) (u : nat -> X) (hu : forall n, K (u n)) (net : nat -> list X)
     (net_in : forall k y, InList y (net k) -> K y).
 
@@ -147,7 +147,7 @@ End Stages.
 
 Section CompleteTotallyBounded.
 
-  Context `{Funext} {X : Type} (d : X -> X -> R) `{!IsMetric d}.
+  Context {X : Type} (d : X -> X -> R) `{!IsMetric d}.
 
   #[local] Instance open_X : Open X := open_metric d.
 
@@ -198,7 +198,7 @@ End CompleteTotallyBounded.
 
 (** Stage [0] holds every index. *)
 Example stage_zero `{lem : ExcludedMiddle} `{ua : Univalence}
-    `{Funext} {X : Type} (d : X -> X -> R) `{!IsMetric d}
+    {X : Type} (d : X -> X -> R) `{!IsMetric d}
   (K : X -> HProp) (u : nat -> X) (hu : forall n, K (u n)) (net : nat -> list X)
   (net_cov : forall k x, K x -> merely {y : X & (InList y (net k) * (d y x < / INR (S k)))%type})
   (n : nat)
@@ -206,7 +206,7 @@ Example stage_zero `{lem : ExcludedMiddle} `{ua : Univalence}
 
 (** Stage [1] keeps the indices within [1] of the first center. *)
 Example stage_one `{lem : ExcludedMiddle} `{ua : Univalence}
-    `{Funext} {X : Type} (d : X -> X -> R) `{!IsMetric d}
+    {X : Type} (d : X -> X -> R) `{!IsMetric d}
   (K : X -> HProp) (u : nat -> X) (hu : forall n, K (u n)) (net : nat -> list X)
   (net_cov : forall k x, K x -> merely {y : X & (InList y (net k) * (d y x < / INR (S k)))%type})
   (n : nat)

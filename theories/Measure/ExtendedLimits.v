@@ -33,8 +33,6 @@ Local Open Scope hierarchy_scope.
 
 Section Limits.
 
-  Context `{Funext}.
-
   (** * 1. Suprema and terms *)
 
   Lemma lt_sup_seq `{lem : ExcludedMiddle} `{ua : Univalence}

@@ -40,7 +40,7 @@ Local Open Scope hierarchy_scope.
 
 Section RealContinuous.
 
-  Context `{Funext} {X : Type} (d : X -> X -> R) `{!IsMetric d}.
+  Context {X : Type} (d : X -> X -> R) `{!IsMetric d}.
 
   #[local] Instance open_X : Open X := open_metric d.
   #[local] Existing Instance open_R.
@@ -210,14 +210,14 @@ End RealContinuous.
 #[local] Existing Instance open_R.
 
 Lemma open_R_gt `{lem : ExcludedMiddle} `{ua : Univalence}
-    `{Funext} (r : R) : is_open (fun y : R => Build_HProp (r < y)).
+    (r : R) : is_open (fun y : R => Build_HProp (r < y)).
 Proof.
   exact (open_lt Rdist (fun _ => r) idmap
            (continuous_const (IsTopology0 := istopology_metric Rdist) r) continuous_idmap).
 Qed.
 
 Lemma open_R_lt `{lem : ExcludedMiddle} `{ua : Univalence}
-    `{Funext} (r : R) : is_open (fun y : R => Build_HProp (y < r)).
+    (r : R) : is_open (fun y : R => Build_HProp (y < r)).
 Proof.
   exact (open_lt Rdist idmap (fun _ => r) continuous_idmap
            (continuous_const (IsTopology0 := istopology_metric Rdist) r)).

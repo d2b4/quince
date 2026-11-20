@@ -42,13 +42,13 @@ Local Open Scope hierarchy_scope.
 
 (** [R(A) = (1/m) E_σ max_i Σ_j σ_j a_ij], the maximum taken with [0]. *)
 Definition rad_fin `{lem : ExcludedMiddle} `{ua : Univalence}
-    `{Funext} {I : Type} `{Finite I} (m : nat) (a : I -> Fin m -> R) : R
+    {I : Type} `{Finite I} (m : nat) (a : I -> Fin m -> R) : R
   := expect (sign_space m) (fun s => fmax (fun i => signed_sum s (a i))) / INR m.
 
 (** One vector [(1)] on one coordinate: the signed sum is [1] or [-1],
     the maximum with [0] is [1] or [0], and its average is [1/2]. *)
 Example rad_fin_one `{lem : ExcludedMiddle} `{ua : Univalence}
-    `{Funext} : rad_fin 1 (fun (_ : Fin 1) _ => 1) = / 2.
+    : rad_fin 1 (fun (_ : Fin 1) _ => 1) = / 2.
 Proof.
   unfold rad_fin. rewrite expect_sign_succ.
   assert (e1 : forall t : Fin 0 -> Bool,
@@ -108,7 +108,7 @@ Qed.
 
 Section Massart.
 
-  Context `{Funext} {I : Type} `{Finite I} (m : nat)
+  Context {I : Type} `{Finite I} (m : nat)
     (a : I -> Fin m -> R).
 
   (** The largest signed sum, taken with [0]. *)

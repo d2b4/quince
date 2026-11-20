@@ -63,10 +63,10 @@ Proof. destruct k; reflexivity. Qed.
 
 Section Skip.
 
-  Context `{Funext} {V : Type} `{Plus V} `{Scalar R V}.
+  Context {V : Type} `{Plus V} `{Scalar R V}.
 
   (** A map on [k.+1] vectors with the last one fixed. *)
-  Lemma snoc_update {k : nat} (u : Fin k -> V) (c : V) (i : Fin k) (x : V)
+  Lemma snoc_update `{Funext} {k : nat} (u : Fin k -> V) (c : V) (i : Fin k) (x : V)
     : (fun y : Fin k.+1 => match y with inl j => update u i x j | inr _ => c end)
       = update (fun y : Fin k.+1 => match y with inl j => u j | inr _ => c end)
           (inl i : Fin k.+1) x.
@@ -79,7 +79,7 @@ Section Skip.
         [elim (inl_ne_inr _ _ q) | reflexivity].
   Qed.
 
-  Lemma snoc_multilinear {k : nat} (b : (Fin k.+1 -> V) -> R)
+  Lemma snoc_multilinear `{Funext} {k : nat} (b : (Fin k.+1 -> V) -> R)
     `{!IsMultilinear (R := R) (M := fun _ => V) b} (c : V)
     : IsMultilinear (R := R) (M := fun _ => V)
         (fun u : Fin k -> V => b (fun y : Fin k.+1 => match y with inl j => u j | inr _ => c end)).
@@ -97,7 +97,7 @@ Section Skip.
   Qed.
 
   (** The last vector: no transposition and nothing to reorder. *)
-  Lemma tlw_skip_last {k : nat} (b : (Fin k -> V) -> R) (v : Fin k.+1 -> V)
+  Lemma tlw_skip_last `{Funext} {k : nat} (b : (Fin k -> V) -> R) (v : Fin k.+1 -> V)
     : sign_ring (fin_transpose_last_with k (inr tt))
         * b (fun j => v (fin_transpose_last_with k (inr tt) (inl j)))
       = pow (- 1) (k - fin_to_nat (inr tt : Fin k.+1))%nat * b (fun j => v (fskip k (inr tt) j)).

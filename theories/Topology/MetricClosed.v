@@ -10,8 +10,9 @@
     closed ([closed_iff]).
 
     These hold in any topological space, but [Space]'s [open_ext]
-    needs [Univalence]; the metric proofs need only [Funext] and, for
-    the intersections and implications, [ExcludedMiddle].
+    needs [Univalence]; the metric proofs take [Univalence] too, through
+    the reals, and, for the intersections and implications,
+    [ExcludedMiddle].
 
     Original, for Lemma 17 of Soudry, Hoffer, Nacson, Gunasekar and
     Srebro, arXiv 1710.10345v7 (DeepLearning/ExpSystemExists); split
@@ -36,7 +37,7 @@ Local Open Scope hierarchy_scope.
 
 Section MetricClosed.
 
-  Context `{Funext} {X : Type} (d : X -> X -> R) `{!IsMetric d}.
+  Context {X : Type} (d : X -> X -> R) `{!IsMetric d}.
 
   #[local] Instance open_X : Open X := open_metric d.
   #[local] Existing Instance open_R.
@@ -151,10 +152,10 @@ End MetricClosed.
 
 (** * 3. Examples *)
 
-Example closed_sublevel_R `{lem : ExcludedMiddle} `{ua : Univalence} `{Funext} (c : R)
+Example closed_sublevel_R `{lem : ExcludedMiddle} `{ua : Univalence} (c : R)
   : closed (H0 := open_R) (fun x : R => Build_HProp (x ≤ c))
   := closed_sublevel Rdist idmap continuous_idmap c.
 
-Example closed_superlevel_R `{lem : ExcludedMiddle} `{ua : Univalence} `{Funext} (c : R)
+Example closed_superlevel_R `{lem : ExcludedMiddle} `{ua : Univalence} (c : R)
   : closed (H0 := open_R) (fun x : R => Build_HProp (c ≤ x))
   := closed_superlevel Rdist idmap continuous_idmap c.

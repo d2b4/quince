@@ -55,7 +55,7 @@ Local Open Scope hierarchy_scope.
 (** * 1. Upper triangular matrices on [(y, t)] *)
 
 Lemma upper_apply_snoc `{lem : ExcludedMiddle} `{ua : Univalence}
-  `{Funext} (n : nat) (U : matrix (R := R) n.+1 n.+1)
+  (n : nat) (U : matrix (R := R) n.+1 n.+1)
   (u : is_upper_triangular U) (y : Fin n -> R) (t : R)
   : matrix_apply U (vec_snoc (y, t))
     = vec_snoc (fun i => matrix_apply (matrix_top U) y i + U (inl i) (inr tt) * t,
@@ -67,13 +67,13 @@ Proof.
 Qed.
 
 Example upper_apply_snoc_last `{lem : ExcludedMiddle} `{ua : Univalence}
-  `{Funext} (n : nat) (U : matrix (R := R) n.+1 n.+1)
+  (n : nat) (U : matrix (R := R) n.+1 n.+1)
   (u : is_upper_triangular U) (y : Fin n -> R) (t : R)
   : matrix_apply U (vec_snoc (y, t)) (inr tt) = U (inr tt) (inr tt) * t
   := ap10 (upper_apply_snoc n U u y t) (inr tt).
 
 Lemma det_upper_snoc `{ua : Univalence}
-  `{Funext} (n : nat) (U : matrix (R := R) n.+1 n.+1) (u : is_upper_triangular U)
+  (n : nat) (U : matrix (R := R) n.+1 n.+1) (u : is_upper_triangular U)
   : det U = det (matrix_top U) * U (inr tt) (inr tt).
 Proof.
   rewrite (det_upper_triangular U u), (det_upper_triangular _ (is_upper_triangular_top U u)).

@@ -75,12 +75,12 @@ Qed.
 (** * 2. Clearings *)
 
 Lemma matrix_apply_clear `{ua : Univalence}
-  `{Funext} {m : nat} (c : Fin m -> R) (k : Fin m) (v : Fin m -> R)
+  {m : nat} (c : Fin m -> R) (k : Fin m) (v : Fin m -> R)
   : matrix_apply (clear_matrix c k) v = clear_map c k v.
 Proof. exact (matrix_of_hom_apply (clear_map c k) v)^. Qed.
 
 Lemma clear_last_upper `{ua : Univalence}
-  `{Funext} (n : nat) (c : Fin n.+1 -> R) (h : c fin_last = 0)
+  (n : nat) (c : Fin n.+1 -> R) (h : c fin_last = 0)
   : is_upper_triangular (clear_matrix c fin_last) * diagonal_nonzero (clear_matrix c fin_last).
 Proof.
   split.
@@ -126,7 +126,7 @@ Qed.
 (** * 3. Products of switches and clearings *)
 
 Lemma abs_det_switch_or_clear `{lem : ExcludedMiddle} `{ua : Univalence}
-  `{Funext} (n : nat) (M : matrix (R := R) n n) (a : is_switch_or_clear M)
+  (n : nat) (M : matrix (R := R) n n) (a : is_switch_or_clear M)
   : Rabs (det M) = 1.
 Proof.
   destruct a as [[r1 [r2 q]] | [c [k [hc q]]]]; destruct q^.
@@ -137,7 +137,7 @@ Proof.
 Qed.
 
 Lemma abs_det_product `{lem : ExcludedMiddle} `{ua : Univalence}
-  `{Funext} (n : nat) (l : list (matrix (R := R) n n)) (al : all_switch_or_clear l)
+  (n : nat) (l : list (matrix (R := R) n n)) (al : all_switch_or_clear l)
   : Rabs (det (matrix_product l)) = 1.
 Proof.
   induction l as [|M l IH].

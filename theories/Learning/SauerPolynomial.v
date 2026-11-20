@@ -99,7 +99,7 @@ Qed.
 
 (** The second bound of Lemma 6.10, for [0 < d <= m]. *)
 Theorem growth_of_vcdim_pow `{lem : ExcludedMiddle} `{ua : Univalence}
-  `{Funext} {I D : Type} (h : I -> D -> Bool)
+  {I D : Type} (h : I -> D -> Bool)
   (d : nat) (hv : VCdimLe h d) (m : nat) (hd : (0 < d)%nat) (hm : (d <= m)%nat)
   (c : Fin m -> D) (A : (Fin m -> Bool) -> Bool)
   (hA : forall u, A u = true -> realised h c u)

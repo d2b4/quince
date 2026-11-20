@@ -44,9 +44,9 @@ Class IsFunctionAlgebra {X : Type} (A : (X -> R) -> HProp) := {
 
 Section FunctionAlgebra.
 
-  Context `{Funext} {X : Type} (A : (X -> R) -> HProp) `{!IsFunctionAlgebra A}.
+  Context {X : Type} (A : (X -> R) -> HProp) `{!IsFunctionAlgebra A}.
 
-  Lemma falg_ext (f g : X -> R) (e : forall x, f x = g x) : A f -> A g.
+  Lemma falg_ext `{Funext} (f g : X -> R) (e : forall x, f x = g x) : A f -> A g.
   Proof. exact (transport A (path_forall f g e)). Qed.
 
   Lemma falg_scal (c : R) (f : X -> R) : A f -> A (fun x => c * f x).
@@ -165,7 +165,7 @@ End FunctionAlgebra.
 (** * 5. Examples *)
 
 Example uniform_closure_at `{lem : ExcludedMiddle} `{ua : Univalence}
-    `{Funext} {X : Type} (A : (X -> R) -> HProp) (f : X -> R)
+    {X : Type} (A : (X -> R) -> HProp) (f : X -> R)
   : uniform_closure A f
     = Build_HProp (forall e : R, 0 < e
                    -> merely {g : X -> R & (A g * forall x, Rabs (g x - f x) < e)%type})

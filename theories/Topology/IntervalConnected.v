@@ -196,7 +196,7 @@ Example real_segment_zero `{lem : ExcludedMiddle} `{ua : Univalence} (x y : R)
   := idpath.
 
 Theorem interval_path_connected `{lem : ExcludedMiddle} `{ua : Univalence}
-    `{Funext} (S : R -> HProp) (hS : is_interval S)
+    (S : R -> HProp) (hS : is_interval S)
   (i : merely {x : R & S x})
   : IsPathConnected S.
 Proof.

@@ -38,7 +38,7 @@ Local Open Scope hierarchy_scope.
 
 Section Massart.
 
-  Context `{Funext} {I : Type} `{Finite I} (m : nat)
+  Context {I : Type} `{Finite I} (m : nat)
     (a : I -> Fin m -> R) (hI : (0 < fcard I)%nat).
 
   (** The largest absolute signed sum. *)
@@ -163,7 +163,7 @@ End Massart.
 
 (** With every [|a_ij| ≤ c], [E_σ max_i |Σ_j σ_j a_ij| ≤ c √(2 m ln (2N))]. *)
 Theorem sign_max_abs `{lem : ExcludedMiddle} `{ua : Univalence}
-    `{Funext} {I : Type} `{Finite I} (m : nat)
+    {I : Type} `{Finite I} (m : nat)
   (a : I -> Fin m -> R) (c : R) (hI : (0 < fcard I)%nat)
   (hc : forall i j, Rabs (a i j) ≤ c)
   : expect (sign_space m) (fun s => fmax (fun i => Rabs (signed_sum s (a i))))

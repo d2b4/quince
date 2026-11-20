@@ -41,7 +41,7 @@ Local Open Scope hierarchy_scope.
 
 Section RademacherSet.
 
-  Context `{Funext} {n : nat}.
+  Context {n : nat}.
 
   (** * 1. Flipping every sign *)
 
@@ -57,7 +57,7 @@ Section RademacherSet.
     unfold sign_flip. rewrite rsign_negb. cring_paths.
   Qed.
 
-  Definition equiv_sign_flip : (Fin n -> Bool) <~> (Fin n -> Bool)
+  Definition equiv_sign_flip `{Funext} : (Fin n -> Bool) <~> (Fin n -> Bool)
     := equiv_functor_forall_id (fun _ => equiv_negb).
 
   Lemma expect_sign_flip `{lem : ExcludedMiddle} `{ua : Univalence} (g : (Fin n -> Bool) -> R)
@@ -183,7 +183,7 @@ Example corr_set_member `{Funext} {n : nat} (V : (Fin n -> R) -> HProp) (u : Fin
 
 (** One vector has complexity [0]. *)
 Example urad_singleton `{lem : ExcludedMiddle} `{ua : Univalence}
-    `{Funext} {n : nat} (u : Fin n -> R)
+    {n : nat} (u : Fin n -> R)
   : IsURad (fun v => merely (v = u)) 0.
 Proof.
   refine ((fun s => signed_sum s u); (fun s => (_, _), (expect_signed_sum u)^)).

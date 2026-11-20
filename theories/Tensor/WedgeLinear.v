@@ -51,7 +51,7 @@ Proof. exact (transport_fin_compose p q (p' @ q') i @ transport_pp Fin p' q' i).
 
 Section WedgeLinear.
 
-  Context `{Funext} {V : Type}.
+  Context {V : Type}.
 
   Lemma wedge_alt_plus_r `{lem : ExcludedMiddle} `{ua : Univalence}
       {k l : nat} (a : (Fin k -> V) -> R) (b c : (Fin l -> V) -> R)
@@ -111,7 +111,7 @@ End WedgeLinear.
 
 Section Closure.
 
-  Context `{Funext} {V : Type} `{Plus V} `{Scalar R V}.
+  Context {V : Type} `{Plus V} `{Scalar R V}.
 
   Global Instance ismultilinear_fn_plus `{ua : Univalence} {m : nat} (f g : (Fin m -> V) -> R)
     `{!IsMultilinear (R := R) (M := fun _ => V) f}

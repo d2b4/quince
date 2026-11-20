@@ -70,14 +70,14 @@ Definition borel_continuous `{Funext} {X Y : Type} `{Open X, Open Y} (f : X -> Y
 Definition measurable_R `{lem : ExcludedMiddle} `{ua : Univalence} : Measurable R := borel R.
 
 Definition issigmaalgebra_R `{lem : ExcludedMiddle} `{ua : Univalence}
-  `{Funext} : @IsSigmaAlgebra R measurable_R := issigmaalgebra_borel R.
+  : @IsSigmaAlgebra R measurable_R := issigmaalgebra_borel R.
 
 Definition borel_continuous_R `{lem : ExcludedMiddle} `{ua : Univalence}
-  `{Funext} (g : R -> R) `{!IsContinuous g}
+  (g : R -> R) `{!IsContinuous g}
   : @IsMeasurableMap R R measurable_R measurable_R g
   := borel_continuous g.
 
-Lemma borel_closed_interval `{lem : ExcludedMiddle} `{ua : Univalence} `{Funext} (a b : R)
+Lemma borel_closed_interval `{lem : ExcludedMiddle} `{ua : Univalence} (a b : R)
   : borel R (closed_interval a b).
 Proof. exact (borel_closed _ (closed_closed_interval a b)). Qed.
 
@@ -86,9 +86,9 @@ Definition ray_le `{ua : Univalence} (t : R) : R -> HProp := fun x => Build_HPro
 Example ray_le_at `{ua : Univalence} (t x : R) : ray_le t x = Build_HProp (x ≤ t) := idpath.
 
 Lemma closed_ray_le `{lem : ExcludedMiddle} `{ua : Univalence}
-  `{Funext} (t : R) : closed (ray_le t).
+  (t : R) : closed (ray_le t).
 Proof. exact (closed_sublevel Rdist idmap continuous_idmap t). Qed.
 
 Lemma borel_ray_le `{lem : ExcludedMiddle} `{ua : Univalence}
-  `{Funext} (t : R) : measurable_R (ray_le t).
+  (t : R) : measurable_R (ray_le t).
 Proof. exact (borel_closed _ (closed_ray_le t)). Qed.

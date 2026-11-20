@@ -44,23 +44,23 @@ Local Open Scope hierarchy_scope.
 
 Section RademacherContract.
 
-  Context `{Funext} {n : nat}.
+  Context {n : nat}.
 
   (** * 1. Flipping one sign *)
 
   (** The sign vector [s] with its sign at [k] flipped. *)
-  Definition equiv_flip_at (k : Fin n) : (Fin n -> Bool) <~> (Fin n -> Bool)
+  Definition equiv_flip_at `{Funext} (k : Fin n) : (Fin n -> Bool) <~> (Fin n -> Bool)
     := equiv_functor_forall_id
          (fun i => match dec_paths i k with inl _ => equiv_negb | inr _ => equiv_idmap end).
 
-  Lemma flip_at_at (k : Fin n) (s : Fin n -> Bool) : equiv_flip_at k s k = negb (s k).
+  Lemma flip_at_at `{Funext} (k : Fin n) (s : Fin n -> Bool) : equiv_flip_at k s k = negb (s k).
   Proof.
     change ((match dec_paths k k with inl _ => equiv_negb | inr _ => equiv_idmap end
              : Bool <~> Bool) (s k) = negb (s k)).
     destruct (dec_paths k k) as [_ | ne]; [reflexivity | elim (ne idpath)].
   Qed.
 
-  Lemma flip_at_ne (k i : Fin n) (s : Fin n -> Bool) (h : i <> k)
+  Lemma flip_at_ne `{Funext} (k i : Fin n) (s : Fin n -> Bool) (h : i <> k)
     : equiv_flip_at k s i = s i.
   Proof.
     change ((match dec_paths i k with inl _ => equiv_negb | inr _ => equiv_idmap end
@@ -83,7 +83,7 @@ Section RademacherContract.
     : signed_sum s u = rsign (s k) * u k + signed_rest k s u.
   Proof. exact (sum_fin_pick n _ k). Qed.
 
-  Lemma signed_rest_flip (k : Fin n) (s : Fin n -> Bool) (u : Fin n -> R)
+  Lemma signed_rest_flip `{Funext} (k : Fin n) (s : Fin n -> Bool) (u : Fin n -> R)
     : signed_rest k (equiv_flip_at k s) u = signed_rest k s u.
   Proof.
     apply sum_fin_rest_ext. intros i h. rewrite (flip_at_ne k i s h). reflexivity.

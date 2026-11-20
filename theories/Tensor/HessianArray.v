@@ -61,8 +61,6 @@ Proof. reflexivity. Qed.
 
 Section Hessian.
 
-  Context `{Funext}.
-
   (** If the coordinates of the gradient field [D] have the gradients
       [H x j] at [x], and [D] has the derivative [L] there, then the
       Jacobian array of [L] is [H x]. *)
@@ -81,8 +79,6 @@ End Hessian.
 (** * 3. The Hessian array is symmetric *)
 
 Section Symmetric.
-
-  Context `{fe : Funext}.
 
   (** Schwarz's theorem: with continuous second partials near [x], the
       Hessian array is fixed by exchanging its two indices. *)

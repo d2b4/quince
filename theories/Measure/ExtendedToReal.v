@@ -78,7 +78,7 @@ End RealValue.
 (** * 2. Finite measures from measures with finite values *)
 
 Lemma isfinitemeasure_to_real_measurable `{lem : ExcludedMiddle} `{ua : Univalence}
-    `{Funext} {X : Type} `{IsSigmaAlgebra X}
+    {X : Type} `{IsSigmaAlgebra X}
   (nu : (X -> HProp) -> ennreal) `{!IsMeasure nu} (hfin : forall U, is_measurable U -> nu U <> infty)
   : IsFiniteMeasure (fun U => to_real (nu U)).
 Proof.
@@ -101,7 +101,7 @@ Proof.
 Qed.
 
 Lemma isfinitemeasure_to_real `{lem : ExcludedMiddle} `{ua : Univalence}
-    `{Funext} {X : Type} `{IsSigmaAlgebra X}
+    {X : Type} `{IsSigmaAlgebra X}
   (nu : (X -> HProp) -> ennreal) `{!IsMeasure nu} (hfin : forall U, nu U <> infty)
   : IsFiniteMeasure (fun U => to_real (nu U)).
 Proof. exact (isfinitemeasure_to_real_measurable nu (fun U _ => hfin U)). Qed.

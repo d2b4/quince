@@ -96,8 +96,6 @@ Section Functional.
 
   (** * 2. Bounded functionals are continuous *)
 
-  Context `{Funext}.
-
   #[local] Instance open_V `{lem : ExcludedMiddle} `{ua : Univalence}
       : Open V := open_metric (inner_dist ip).
   #[local] Existing Instance open_R.

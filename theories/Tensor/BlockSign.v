@@ -32,8 +32,6 @@ Local Open Scope hierarchy_scope.
 
 Section Exchange.
 
-  Context `{Funext}.
-
   (** The places of [Fin (k + l)] carried to [Fin (l + k)] with the two
       blocks exchanged: the [l] low places go to the high ones, in order,
       and the [k] high places to the low ones. *)
@@ -56,7 +54,7 @@ Section Exchange.
 
   (** Conjugating by an equivalence between two finite types of the same
       size keeps the sign. *)
-  Definition equiv_conj {X Y : Type} (G : X <~> Y) : (X <~> X) <~> (Y <~> Y).
+  Definition equiv_conj `{Funext} {X Y : Type} (G : X <~> Y) : (X <~> X) <~> (Y <~> Y).
   Proof.
     refine (equiv_adjointify (fun t => G oE t oE G^-1) (fun s => G^-1 oE s oE G) _ _);
       intro t; apply path_equiv; apply path_forall; intro x; cbn.
@@ -125,8 +123,6 @@ Section Block.
     - destruct a; exact (Empty_rec (false_ne_true h)).
     - destruct a as [| a]; [reflexivity | exact (IH a h)].
   Qed.
-
-  Context `{Funext}.
 
   (** The block exchange read back in [Fin (k + l)] by the
       order-preserving comparison of [k + l] with [l + k]. *)
@@ -229,7 +225,7 @@ Section Examples.
   Example fin_add_swap_2_1_top : fin_to_nat (fin_add_swap 2 1 fin_last) = 1%nat := idpath.
 
   (** Conjugation, computed. *)
-  Example equiv_conj_swap_id
+  Example equiv_conj_swap_id `{Funext}
     : fin_to_nat (equiv_conj (fin_add_swap 2 1) perm_id fin_zero) = 0%nat := idpath.
 
   (** Exchanging blocks of sizes [1] and [1] is a transposition, odd;

@@ -2,8 +2,8 @@
     Reals/Dist is a metric, and [open_R], the topology it generates, is
     the topology of [R] in this file. Section 5's notions agree with
     the topological ones: a sequence converges to [l] in the sense of
-    [Un_cv] exactly when it tends to [l] along [eventually], and, under
-    Funext, a function is continuous at [x0] in the sense of
+    [Un_cv] exactly when it tends to [l] along [eventually], and a
+    function is continuous at [x0] in the sense of
     [continuity_pt] exactly when it is continuous there as a map of
     spaces, and it is continuous at every point exactly when the
     preimage of every open is open.
@@ -66,7 +66,7 @@ Qed.
 (** * 3. Continuity *)
 
 Lemma continuity_pt_iff `{lem : ExcludedMiddle} `{ua : Univalence}
-  `{Funext} (f : R -> R) (x0 : R) : continuity_pt f x0 <-> continuous_at f x0.
+  (f : R -> R) (x0 : R) : continuity_pt f x0 <-> continuous_at f x0.
 Proof.
   refine (iff_compose _ (iff_inverse (continuous_at_metric_iff Rdist Rdist f x0))).
   split.
@@ -81,7 +81,7 @@ Proof.
 Qed.
 
 Lemma continuity_iff `{lem : ExcludedMiddle} `{ua : Univalence}
-  `{Funext} (f : R -> R) : (forall x, continuity_pt f x) <-> IsContinuous f.
+  (f : R -> R) : (forall x, continuity_pt f x) <-> IsContinuous f.
 Proof.
   refine (iff_compose _ (iff_inverse (continuous_metric_iff Rdist f))).
   split.
@@ -95,7 +95,7 @@ Qed.
     section 5's algebra of continuous functions. *)
 
 Example continuous_affine `{lem : ExcludedMiddle} `{ua : Univalence}
-  `{Funext} : IsContinuous (fun x : R => 2 * x + 1).
+  : IsContinuous (fun x : R => 2 * x + 1).
 Proof.
   apply continuity_iff. intro x.
   exact (continuity_pt_plus (fun x => 2 * x) (fun _ => 1) x

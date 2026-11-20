@@ -154,8 +154,6 @@ Qed.
 
 Section Gradient.
 
-  Context `{Funext}.
-
   Corollary sexpr_backward_scalar `{lem : ExcludedMiddle} `{ua : Univalence}
     {n : nat} (e : sexpr n) (x : fvec (R := R) n) (a : R)
     : sexpr_backward e x a = scalar a (sexpr_gradient e x).

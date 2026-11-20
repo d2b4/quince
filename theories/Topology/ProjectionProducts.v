@@ -55,7 +55,7 @@ Local Open Scope hierarchy_scope.
 #[local] Existing Instance isinnerproduct_dot.
 
 Section Products.
-  Context `{Funext} `{lem : ExcludedMiddle} `{ua : Univalence} {d : nat}.
+  Context `{lem : ExcludedMiddle} `{ua : Univalence} {d : nat}.
 
   (** * 1. A sum of vectors *)
 

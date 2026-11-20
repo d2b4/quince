@@ -52,7 +52,7 @@ Class IsHilbert `{lem : ExcludedMiddle} `{ua : Univalence}
 
 Section Rn.
 
-  Context `{Funext} {n : nat}.
+  Context {n : nat}.
 
   (** * 2. The dot product *)
 
@@ -124,6 +124,6 @@ Section Rn.
 
 End Rn.
 
-Example ishilbert_plane `{lem : ExcludedMiddle} `{ua : Univalence} `{Funext}
+Example ishilbert_plane `{lem : ExcludedMiddle} `{ua : Univalence}
   : IsHilbert (fvec (R := R) 2) dot := _.
 

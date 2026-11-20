@@ -102,8 +102,6 @@ Qed.
 
 Section Pieces.
 
-  Context `{Funext}.
-
   (** The [i]-th grid interval when it lies inside [U], else empty. *)
   Definition grid_piece `{lem : ExcludedMiddle} `{ua : Univalence}
       (U : R -> HProp) (i : nat) : R -> HProp

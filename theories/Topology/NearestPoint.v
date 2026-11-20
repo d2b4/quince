@@ -39,7 +39,7 @@ Local Open Scope hierarchy_scope.
 
 Section Nearest.
 
-  Context `{Funext} {V : Type} `{Plus V, Zero V, Neg V, Scalar R V} (ip : V -> V -> R)
+  Context {V : Type} `{Plus V, Zero V, Neg V, Scalar R V} (ip : V -> V -> R)
     `{!IsInnerProduct V ip}.
 
   Definition IsNearest `{lem : ExcludedMiddle} `{ua : Univalence} (C : V -> HProp) (x y : V) : Type

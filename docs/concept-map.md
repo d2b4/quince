@@ -144,12 +144,10 @@ IDs are stable ([reviewing.md](process/reviewing.md)).
   section's `` Context `{Funext} `` and the declaration's own
   `` `{ua : Univalence} ``, which the cuts brought to every result over
   `R`. Coq-HoTT's instance `Univalence_implies_Funext` gives the first
-  from the second. `MDP/`, `Differential/`, `DeepLearning/` and `Analysis/` are
-  done; a grep finds 171 files elsewhere with a `Funext` in a section
-  `Context` that also name `Univalence`, most in `Topology/` (28),
-  `Tensor/` (23), `Learning/` (13), `Measure/` (12) and `Algebra/` (12),
-  and more that bind `` `{Funext} `` beside `ua` in a declaration's own
-  binders.
+  from the second. The script `scripts/s15_18_funext.py` (its
+  `rewrite --dry-run`) fits 67 files left, with 117 `Funext` binders,
+  most in `Complex/` (13), `Probability/` (11), `Statistics/` (9),
+  `Optimization/` (9) and `LinearAlgebra/` (9).
 - Every statement over them carries a needless hypothesis, and a caller
   must supply both; each new file copies the pattern.
 - *Fix, one batch per directory,* as the `MDP/` batch did: remove `Funext` from the section `Context`s, and from the

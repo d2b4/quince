@@ -80,8 +80,6 @@ Example array_vjp_at {m n : nat} (w : tensor_array (R := R) (m :: nil))
 
 Section Jacobian.
 
-  Context `{Funext}.
-
   (** ** The entries of the Jacobian array are the partial derivatives *)
 
   Theorem jacobian_array_partial `{lem : ExcludedMiddle} `{ua : Univalence}

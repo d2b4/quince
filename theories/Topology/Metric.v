@@ -140,7 +140,7 @@ Section Metric.
     := idpath.
 
   Definition istopology_metric `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{Funext} : @IsTopology X open_metric
+      : @IsTopology X open_metric
     := istopology_base balls.
 
   (** A subset is open exactly when each of its points is the centre

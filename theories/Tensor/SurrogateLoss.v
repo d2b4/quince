@@ -47,7 +47,7 @@ Local Open Scope list_scope.
 
 Section SurrogateLoss.
 
-  Context `{Funext} {X : Type} `{Finite X}.
+  Context {X : Type} `{Finite X}.
 
   (** * 1. The surrogate loss *)
 
@@ -124,7 +124,7 @@ End SurrogateLoss.
 
 Section Examples.
 
-  Context `{Funext} {X : Type} `{Finite X}.
+  Context {X : Type} `{Finite X}.
 
   Example graph_log_score_one `{lem : ExcludedMiddle} `{ua : Univalence}
       (p : list X -> X -> R) (x : X)

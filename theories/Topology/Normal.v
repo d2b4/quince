@@ -12,7 +12,7 @@
     [M] in between ([normal_interpolate], Badzioch's Lemma 10.3 applied
     to the closed complement of [W]), and disjoint closed sets give the
     first separation ([normal_start]). Metric spaces are normal
-    ([isnormal_metric], under [Funext] and [ExcludedMiddle]), by the
+    ([isnormal_metric], under [ExcludedMiddle]), by the
     metric Urysohn function.
 
     Original, following Badzioch, MTH 427/527 Introduction to Topology I
@@ -127,7 +127,7 @@ End Separates.
 (** Badzioch's 9.14: the metric Urysohn function of the two complements is below [1/2] on
     one and above it on the other. *)
 Global Instance isnormal_metric `{lem : ExcludedMiddle} `{ua : Univalence}
-    `{Funext} {X : Type} (d : X -> X -> R)
+    {X : Type} (d : X -> X -> R)
   `{!IsMetric d}
   : @IsNormal X (open_metric d).
 Proof.
@@ -154,4 +154,4 @@ Qed.
 
 (** The real line is normal. *)
 Example isnormal_R `{lem : ExcludedMiddle} `{ua : Univalence}
-    `{Funext} : @IsNormal R open_R := isnormal_metric Rdist.
+    : @IsNormal R open_R := isnormal_metric Rdist.

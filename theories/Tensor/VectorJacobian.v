@@ -105,14 +105,12 @@ Example vexpr_jacobian_at `{lem : ExcludedMiddle} `{ua : Univalence}
   := idpath.
 
 Theorem vexpr_backward_vjp `{lem : ExcludedMiddle} `{ua : Univalence}
-    `{Funext} {n m : nat} (e : vexpr n m) (x : fvec (R := R) n)
+    {n m : nat} (e : vexpr n m) (x : fvec (R := R) n)
   (a : fvec (R := R) m)
   : vexpr_backward e x a = fvec_of_array (array_vjp (array_of_fvec a) (vexpr_jacobian e x)).
 Proof. apply path_forall; intro j. exact (vexpr_backward_comp e x a j). Qed.
 
 Section Jacobian.
-
-  Context `{Funext}.
 
   (** Its entries are the partial derivatives of the evaluation. *)
   Theorem vexpr_jacobian_partial `{lem : ExcludedMiddle} `{ua : Univalence}

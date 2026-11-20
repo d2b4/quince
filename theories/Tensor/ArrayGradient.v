@@ -61,13 +61,11 @@ Example array_flat_at {s : shape} (a : tensor_array (R := R) s) (k : Fin (shape_
 
 Section Flat.
 
-  Context `{Funext}.
-
-  Theorem array_unflat_flat {s : shape} (a : tensor_array (R := R) s)
+  Theorem array_unflat_flat `{Funext} {s : shape} (a : tensor_array (R := R) s)
     : array_unflat (array_flat a) = a.
   Proof. apply path_forall; intro ix. exact (ap a (eissect (equiv_idx_fin s) ix)). Qed.
 
-  Theorem array_flat_unflat {s : shape} (theta : fvec (R := R) (shape_size s))
+  Theorem array_flat_unflat `{Funext} {s : shape} (theta : fvec (R := R) (shape_size s))
     : array_flat (array_unflat theta) = theta.
   Proof. apply path_forall; intro k. exact (ap theta (eisretr (equiv_idx_fin s) k)). Qed.
 
@@ -88,7 +86,7 @@ Section Flat.
   Qed.
 
   (** A gradient of the flattened map, read entrywise, is the gradient. *)
-  Theorem array_grad_of_flat {s : shape} (f : tensor_array (R := R) s -> R)
+  Theorem array_grad_of_flat `{Funext} {s : shape} (f : tensor_array (R := R) s -> R)
     (a G : tensor_array (R := R) s) (g : fvec (R := R) (shape_size s))
     (hg : HasGradientAt (fun theta => f (array_unflat theta)) (array_flat a) g)
     (e : forall ix, g (equiv_idx_fin s ix) = G ix)
@@ -100,7 +98,7 @@ Section Flat.
 
   (** A descent step on the flattened parameters is the step taken
       entrywise on the array. *)
-  Theorem array_descent_step {s : shape} (a G : tensor_array (R := R) s) (eta : R)
+  Theorem array_descent_step `{Funext} {s : shape} (a G : tensor_array (R := R) s) (eta : R)
     : array_unflat (array_flat a - scalar eta (array_flat G))
       = (fun ix => a ix - eta * G ix).
   Proof.

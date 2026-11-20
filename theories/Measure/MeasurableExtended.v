@@ -48,7 +48,7 @@ Definition measurable_ennreal `{ua : Univalence}
     : Measurable ennreal := measurable_generated is_ray_e.
 
 Definition issigmaalgebra_ennreal `{ua : Univalence}
-    `{Funext} : @IsSigmaAlgebra ennreal measurable_ennreal
+    : @IsSigmaAlgebra ennreal measurable_ennreal
   := issigmaalgebra_generated is_ray_e.
 
 Example measurable_ennreal_ray `{ua : Univalence} (t : nonneg_real)

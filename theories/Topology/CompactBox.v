@@ -61,8 +61,6 @@ Qed.
 
 Section Box.
 
-  Context `{Funext}.
-
   #[local] Existing Instance open_R.
   #[local] Instance open_vec `{lem : ExcludedMiddle} `{ua : Univalence}
       (n : nat) : Open (Fin n -> R) := open_metric sup_dist.
@@ -143,7 +141,7 @@ End Box.
 
 (** * 5. Examples *)
 
-Example vec_box_at `{ua : Univalence} `{Funext} (n : nat) (a b x : Fin n -> R)
+Example vec_box_at `{ua : Univalence} (n : nat) (a b x : Fin n -> R)
   : vec_box a b x = Build_HProp (forall i, (a i ≤ x i) * (x i ≤ b i))
   := idpath.
 

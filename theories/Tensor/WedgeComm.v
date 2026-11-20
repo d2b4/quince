@@ -33,7 +33,7 @@ Local Open Scope hierarchy_scope.
 
 Section Exchange.
 
-  Context `{Funext} {V : Type}.
+  Context {V : Type}.
 
   (** Reading [v] through the block exchange exchanges the factors: the
       sums agree term by term after reindexing by conjugation. *)
@@ -64,7 +64,7 @@ End Exchange.
 
 Section Commutativity.
 
-  Context `{Funext} {V : Type}.
+  Context {V : Type}.
 
   (** Graded commutativity, Sjamaar's Proposition 2.1: the family [v] of
       [l + k] vectors, read in [Fin (k + l)] by the order-preserving
@@ -91,8 +91,6 @@ End Commutativity.
 (** * 3. Examples *)
 
 Section Examples.
-
-  Context `{Funext}.
 
   (** Two maps on single vectors anticommute. *)
   Example wedge_alt_comm_1_1 `{lem : ExcludedMiddle} `{ua : Univalence}

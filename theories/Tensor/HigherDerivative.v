@@ -47,8 +47,6 @@ Example derivative_form_one {n : nat} (P : list (Fin n) -> fvec (R := R) n -> R)
 
 Section DerivativeForm.
 
-  Context `{Funext}.
-
   Global Instance ismultilinear_derivative_form `{ua : Univalence} {n : nat}
     (P : list (Fin n) -> fvec (R := R) n -> R) (k : nat) (y : fvec n)
     : IsMultilinear (R := R) (M := fun _ => fvec (R := R) n) (derivative_form P k y)
@@ -81,8 +79,6 @@ End DerivativeForm.
 (** * 3. Symmetry *)
 
 Section Symmetry.
-
-  Context `{fe : Funext}.
 
   (** With continuous partials of order at most [K], the derivative
       form of order [p + 2 + k ≤ K] is unchanged by exchanging the

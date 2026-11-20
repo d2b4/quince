@@ -49,8 +49,6 @@ Definition dilate (c : R) (A : R -> HProp) : R -> HProp
 
 Section Translate.
 
-  Context `{Funext}.
-
   (** If every outer bound [s] of [A] gives the bound [k s] of [B], then
       [|B| ≤ k |A|]. *)
   Lemma lebesgue_outer_le_mult `{lem : ExcludedMiddle} `{ua : Univalence}

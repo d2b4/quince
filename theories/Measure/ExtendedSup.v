@@ -49,7 +49,7 @@ Lemma sup_unique `{ua : Univalence}
 Proof. exact (antisymmetry _ _ _ (snd h s' (fst h')) (snd h' s (fst h))). Qed.
 
 Global Instance ishprop_sup `{ua : Univalence}
-    `{Funext} (u : nat -> ennreal) : IsHProp {s : ennreal & is_sup u s}.
+    (u : nat -> ennreal) : IsHProp {s : ennreal & is_sup u s}.
 Proof.
   apply hprop_allpath. intros [s h] [s' h'].
   refine (path_sigma_hprop (s; h) (s'; h') (sup_unique u s s' h h')).
@@ -87,8 +87,6 @@ Proof. destruct a as [x | []]; [exact (transport (fun t => 0 ≤ t) v x.2) | des
 (** * 2. Suprema exist, under excluded middle *)
 
 Section Exists.
-
-  Context `{Funext}.
 
   Theorem sup_exists `{lem : ExcludedMiddle} `{ua : Univalence}
       (u : nat -> ennreal) : {s : ennreal & is_sup u s}.

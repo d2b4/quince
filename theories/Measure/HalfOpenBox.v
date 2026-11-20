@@ -39,8 +39,6 @@ Local Open Scope hierarchy_scope.
 
 Section Boxes.
 
-  Context `{Funext}.
-
   Definition vec_ico_box `{ua : Univalence} {n : nat} (a b : Fin n -> R) : (Fin n -> R) -> HProp
     := fun x => Build_HProp (forall i, (a i ≤ x i) * (x i < b i)).
 
@@ -102,5 +100,5 @@ End HalfOpenBox.
 
 (** * 3. Examples *)
 
-Example vec_ico_box_at `{ua : Univalence} `{Funext} {n : nat} (a b x : Fin n -> R)
+Example vec_ico_box_at `{ua : Univalence} {n : nat} (a b x : Fin n -> R)
   : vec_ico_box a b x = Build_HProp (forall i, (a i ≤ x i) * (x i < b i)) := idpath.

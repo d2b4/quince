@@ -2,7 +2,7 @@
     metric space tends to [x] along a prefilter [F] exactly when, for
     each positive [e], [F] holds of the points sent within [e] of [x];
     along [eventually] this is the epsilon-[N] definition of the limit
-    of a sequence. Under Funext, a map between metric spaces is
+    of a sequence. A map between metric spaces is
     continuous at [x] exactly when it is continuous there in the
     epsilon-delta sense. A
     map out of a metric space is continuous as soon as it is continuous
@@ -62,7 +62,7 @@ End Limits.
 
 Section ContinuousAt.
 
-  Context `{Funext} {X Y : Type} (dX : X -> X -> R) `{!IsMetric dX} (dY : Y -> Y -> R)
+  Context {X Y : Type} (dX : X -> X -> R) `{!IsMetric dX} (dY : Y -> Y -> R)
     `{!IsMetric dY}.
 
   #[local] Instance open_X' : Open X := open_metric dX.

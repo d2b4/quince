@@ -140,7 +140,7 @@ Section Regret.
     set (c := fun t => (a t - b t) / INR m).
     set (g := fun t x => c t * (f t x - mu (arm t))).
     assert (mh : forall t, IsMeasurableMap (fun y : R => c t * (y - mu (arm t)))).
-    { intro t. pose proof (issigmaalgebra_R (H := _)) as sR.
+    { intro t. pose proof issigmaalgebra_R as sR.
       apply measurable_real_scal. apply measurable_real_plus;
         [exact measurable_idmap | exact (measurable_real_const _)]. }
     assert (mg : forall t, IsMeasurableMap (g t)).

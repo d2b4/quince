@@ -67,7 +67,7 @@ Local Open Scope list_scope.
 
 Section StochasticGraph.
 
-  Context `{Funext} {X : Type} `{Finite X}.
+  Context {X : Type} `{Finite X}.
 
   (** * 1. Graphs, expectations and distributions *)
 
@@ -189,7 +189,7 @@ End StochasticGraph.
 
 Section Examples.
 
-  Context `{Funext} {X : Type} `{Finite X}.
+  Context {X : Type} `{Finite X}.
 
   Example graph_expect_one `{ua : Univalence} (p : R -> list X -> X -> R) (t : R) (F : list X -> R)
     : graph_expect p t 1 nil F = fsum (fun x => p t nil x * F (x :: nil))

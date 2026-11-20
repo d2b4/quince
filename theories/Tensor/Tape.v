@@ -55,8 +55,6 @@ Inductive tape `{lem : ExcludedMiddle} `{ua : Univalence} (k : nat) : Type :=
 
 Section Tape.
 
-  Context `{Funext}.
-
   (** * 2. The gradient through an appended coordinate *)
 
   (** [v ↦ fin_snoc v (g · v)] is linear. *)

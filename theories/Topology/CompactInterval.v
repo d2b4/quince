@@ -115,14 +115,14 @@ Section HeineBorel.
   (** * 3. Consequences *)
 
   Corollary closed_closed_interval `{lem : ExcludedMiddle} `{ua : Univalence}
-    `{Funext} (a b : R) : closed (closed_interval a b).
+    (a b : R) : closed (closed_interval a b).
   Proof. exact (compact_closed Rdist _ (compact_interval a b)). Qed.
 
   (** The boundedness theorem again, now from compactness, by
       [RealContinuous.continuous_bounded_on] at [[a, b]]. *)
 
   Theorem continuous_bounded_interval `{lem : ExcludedMiddle} `{ua : Univalence}
-    `{Funext} (f : R -> R)
+    (f : R -> R)
     (cf : forall x, continuity_pt f x) (a b : R)
     : merely {M : R & forall x, a ≤ x -> x ≤ b -> Rabs (f x) < M}.
   Proof.

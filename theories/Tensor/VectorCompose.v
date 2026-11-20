@@ -38,8 +38,6 @@ Local Open Scope hierarchy_scope.
 
 Section Linearity.
 
-  Context `{Funext}.
-
   (** The backward pass is additive in its seed and vanishes at [0]. *)
   Theorem vexpr_backward_plus `{lem : ExcludedMiddle} `{ua : Univalence}
       {n m : nat} (e : vexpr n m) (x : fvec (R := R) n)
@@ -89,8 +87,6 @@ Example vexpr_subst_at `{lem : ExcludedMiddle} `{ua : Univalence}
   := idpath.
 
 Section Composition.
-
-  Context `{Funext}.
 
   Theorem vexpr_eval_subst `{lem : ExcludedMiddle} `{ua : Univalence}
       {n k m : nat} (e : vexpr k m) (u : vexpr n k) (x : fvec (R := R) n)

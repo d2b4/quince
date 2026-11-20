@@ -45,13 +45,13 @@ Local Open Scope hierarchy_scope.
 
 (** [R = (1/m) E_σ sup_i Σ_j σ_j a_ij], the supremum taken with [0]. *)
 Definition rad_count `{lem : ExcludedMiddle} `{ua : Univalence}
-    `{Funext} (m : nat) (a : nat -> Fin m -> R) : R
+    (m : nat) (a : nat -> Fin m -> R) : R
   := expect (sign_space m)
        (fun s => to_real (sup_seq (fun i => of_real (signed_sum s (a i))))) / INR m.
 
 (** The supremum of terms at most [c ≥ 0], read back, is at most [c]. *)
 Lemma to_real_sup_le_of `{lem : ExcludedMiddle} `{ua : Univalence}
-    `{Funext} (u : nat -> R) (c : R) (hc0 : 0 ≤ c)
+    (u : nat -> R) (c : R) (hc0 : 0 ≤ c)
   (hc : forall i, u i ≤ c)
   : to_real (sup_seq (fun i => of_real (u i))) ≤ c.
 Proof.
@@ -63,7 +63,7 @@ Qed.
 (** The class of the constant [1] on one point: as for [rad_fin_one],
     the supremum is [1] or [0], and its average is [1/2]. *)
 Example rad_count_one `{lem : ExcludedMiddle} `{ua : Univalence}
-    `{Funext} : rad_count 1 (fun _ _ => 1) = / 2.
+    : rad_count 1 (fun _ _ => 1) = / 2.
 Proof.
   unfold rad_count. rewrite expect_sign_succ.
   assert (e1 : forall t : Fin 0 -> Bool,
@@ -100,7 +100,7 @@ Proof.
 Qed.
 
 (** [E_σ (Σ_j σ_j y_j)² = Σ_j y_j²]: the cross terms average to [0]. *)
-Lemma sign_square `{lem : ExcludedMiddle} `{ua : Univalence} `{Funext} (m : nat) (y : Fin m -> R)
+Lemma sign_square `{lem : ExcludedMiddle} `{ua : Univalence} (m : nat) (y : Fin m -> R)
   : expect (sign_space m) (fun s => signed_sum s y * signed_sum s y)
     = sum_fin m (fun j => y j * y j).
 Proof.
@@ -144,7 +144,7 @@ Qed.
 
 Section Linear.
 
-  Context `{Funext} (m d : nat) (x : Fin m -> fvec (R := R) d).
+  Context (m d : nat) (x : Fin m -> fvec (R := R) d).
 
   (** The signed sum of the points, [Σ_j σ_j x_j]. *)
   Definition signed_point (s : Fin m -> Bool) : fvec (R := R) d

@@ -35,23 +35,23 @@ Local Open Scope list_scope.
 
 Section OrderTopology.
 
-  Context `{Funext} {X : Type} `{Lt X} `{!is_mere_relation X lt}.
+  Context {X : Type} `{Lt X} `{!is_mere_relation X lt}.
 
   (** * 1. Boxes, and their meets *)
 
   Definition box_bounds (ls us : list X) (x : X) : Type
     := ((forall a, InList a ls -> a < x) * (forall b, InList b us -> x < b))%type.
 
-  Definition box (bounds : list X * list X) : X -> HProp
+  Definition box `{Funext} (bounds : list X * list X) : X -> HProp
     := fun x => Build_HProp (box_bounds (fst bounds) (snd bounds) x).
 
-  Example box_at (ls us : list X) (x : X) : box (ls, us) x = Build_HProp (box_bounds ls us x)
+  Example box_at `{Funext} (ls us : list X) (x : X) : box (ls, us) x = Build_HProp (box_bounds ls us x)
     := idpath.
 
-  Lemma box_nil (x : X) : box (nil, nil) x.
+  Lemma box_nil `{Funext} (x : X) : box (nil, nil) x.
   Proof. split; intros ? []. Qed.
 
-  Lemma box_app (j k : list X * list X) (x : X)
+  Lemma box_app `{Funext} (j k : list X * list X) (x : X)
     : box j x * box k x <-> box (fst j ++ fst k, snd j ++ snd k) x.
   Proof.
     split.
@@ -67,7 +67,7 @@ Section OrderTopology.
       + intros b i. exact (u b (equiv_inlist_app _ _ b (inr i))).
   Qed.
 
-  Global Instance isbase_box : IsBase box.
+  Global Instance isbase_box `{Funext} : IsBase box.
   Proof.
     split.
     - intro x. exact (tr ((nil, nil); box_nil x)).
@@ -78,11 +78,11 @@ Section OrderTopology.
 
   (** * 2. The order topology *)
 
-  Definition open_order : Open X := open_base box.
+  Definition open_order `{Funext} : Open X := open_base box.
 
-  Definition istopology_order : @IsTopology X open_order := istopology_base box.
+  Definition istopology_order `{Funext} : @IsTopology X open_order := istopology_base box.
 
-  Definition order_space : TopologicalSpace
+  Definition order_space `{Funext} : TopologicalSpace
     := Build_TopologicalSpace X open_order istopology_order.
 
   (** * 3. Rays and intervals are open *)
@@ -94,7 +94,7 @@ Section OrderTopology.
   Example interval_at (a b x : X) : interval a b x = Build_HProp ((a < x) * (x < b))%type
     := idpath.
 
-  Lemma box_single_up (a x : X) : a < x <-> box ([a], nil) x.
+  Lemma box_single_up `{Funext} (a x : X) : a < x <-> box ([a], nil) x.
   Proof.
     split.
     - intro p. split.
@@ -103,7 +103,7 @@ Section OrderTopology.
     - intros [l _]. exact (l a (inl idpath)).
   Qed.
 
-  Lemma box_single_down (b x : X) : x < b <-> box (nil, [b]) x.
+  Lemma box_single_down `{Funext} (b x : X) : x < b <-> box (nil, [b]) x.
   Proof.
     split.
     - intro p. split.
@@ -112,7 +112,7 @@ Section OrderTopology.
     - intros [_ u]. exact (u b (inl idpath)).
   Qed.
 
-  Lemma box_interval (a b x : X) : ((a < x) * (x < b))%type <-> box ([a], [b]) x.
+  Lemma box_interval `{Funext} (a b x : X) : ((a < x) * (x < b))%type <-> box ([a], [b]) x.
   Proof.
     split.
     - intros [p q]. split.
@@ -121,19 +121,19 @@ Section OrderTopology.
     - intros [l u]. exact (l a (inl idpath), u b (inl idpath)).
   Qed.
 
-  Theorem open_ray_up (a : X) : @is_open X open_order (ray_up a).
+  Theorem open_ray_up `{Funext} (a : X) : @is_open X open_order (ray_up a).
   Proof.
     intros x p. refine (tr (([a], nil); (fst (box_single_up a x) p, fun y w => _))).
     exact (snd (box_single_up a y) w).
   Qed.
 
-  Theorem open_ray_down (b : X) : @is_open X open_order (ray_down b).
+  Theorem open_ray_down `{Funext} (b : X) : @is_open X open_order (ray_down b).
   Proof.
     intros x p. refine (tr ((nil, [b]); (fst (box_single_down b x) p, fun y w => _))).
     exact (snd (box_single_down b y) w).
   Qed.
 
-  Theorem open_interval (a b : X) : @is_open X open_order (interval a b).
+  Theorem open_interval `{Funext} (a b : X) : @is_open X open_order (interval a b).
   Proof.
     intros x p. refine (tr (([a], [b]); (fst (box_interval a b x) p, fun y w => _))).
     exact (snd (box_interval a b y) w).

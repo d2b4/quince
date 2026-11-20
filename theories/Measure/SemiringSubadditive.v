@@ -50,7 +50,7 @@ Local Open Scope hierarchy_scope.
 (** * 1. Sums of finite sums *)
 
 Lemma esum_sum_range `{lem : ExcludedMiddle} `{ua : Univalence}
-    `{Funext} (u : nat -> nat -> ennreal) (N : nat)
+    (u : nat -> nat -> ennreal) (N : nat)
   : esum (fun j => sum_range (fun k => u k j) N) = sum_range (fun k => esum (u k)) N.
 Proof.
   induction N as [| N IH]; [exact esum_zero |].

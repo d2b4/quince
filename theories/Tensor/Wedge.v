@@ -42,7 +42,7 @@ Local Open Scope hierarchy_scope.
 
 Section WedgeAlt.
 
-  Context `{Funext} {V : Type}.
+  Context {V : Type}.
 
   (** [a] reads the [k] low places, [equiv_fin_add l k (inr i)], and [b]
       the [l] high ones. *)
@@ -54,7 +54,7 @@ Section WedgeAlt.
            sign_ring s * (a (fun i => v (s (equiv_fin_add l k (inr i))))
                           * b (fun j => v (s (equiv_fin_add l k (inl j)))))).
 
-  Definition equiv_perm_op_l {n : nat} (s : perm (Fin n)) : perm (Fin n) <~> perm (Fin n).
+  Definition equiv_perm_op_l `{Funext} {n : nat} (s : perm (Fin n)) : perm (Fin n) <~> perm (Fin n).
   Proof.
     refine (equiv_adjointify (perm_op s) (perm_op (perm_inv s)) _ _);
       intro t; apply path_perm; intro x.
@@ -110,12 +110,12 @@ End WedgeAlt.
 
 Section Multilinearity.
 
-  Context `{Funext} {V : Type} `{Plus V} `{Scalar R V}.
+  Context {V : Type} `{Plus V} `{Scalar R V}.
 
   (** Updating a family at [h i0] and reading it through an injective [h]
       updates the read family at [i0]; reading it outside the image of
       [h] sees no update. *)
-  Lemma update_compose {m N : nat} (h : Fin m -> Fin N)
+  Lemma update_compose `{Funext} {m N : nat} (h : Fin m -> Fin N)
     (hinj : forall i j, h i = h j -> i = j) (v : Fin N -> V) (i0 : Fin m) (y : V)
     : (fun i => update v (h i0) y (h i)) = update (fun i => v (h i)) i0 y.
   Proof.
@@ -125,7 +125,7 @@ Section Multilinearity.
     - rewrite !update_other; [reflexivity | exact n | exact (fun p => n (hinj _ _ p))].
   Qed.
 
-  Lemma update_compose_out {m N : nat} (h : Fin m -> Fin N) (v : Fin N -> V) (x : Fin N)
+  Lemma update_compose_out `{Funext} {m N : nat} (h : Fin m -> Fin N) (v : Fin N -> V) (x : Fin N)
     (y : V) (nx : forall i, x <> h i)
     : (fun i => update v x y (h i)) = fun i => v (h i).
   Proof. apply path_forall. intro i. exact (update_other _ _ _ _ _ (nx i)). Qed.
@@ -204,8 +204,6 @@ End Multilinearity.
 
 Section Examples.
 
-  Context `{Funext}.
-
   (** The wedge of two maps on empty families is their product. *)
   Example wedge_alt_zero_zero `{lem : ExcludedMiddle} `{ua : Univalence}
       {V : Type} (x y : R) (v : Fin 0 -> V)
@@ -220,7 +218,7 @@ Section Examples.
 
   (** Left composition by a transposition, computed. *)
   (** Left composition and conjugation, computed. *)
-  Example equiv_perm_op_l_swap
+  Example equiv_perm_op_l_swap `{Funext}
     : fin_to_nat (equiv_perm_op_l (swap (X := Fin 3) fin_zero fin_last) perm_id fin_zero)
       = 2%nat := idpath.
 

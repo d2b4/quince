@@ -91,6 +91,10 @@ Section Discrete.
   Example indiscrete_functor_fmor (X Y : HSet) (f : X -> Y) (x : X)
     : cmap (@fmor _ _ indiscrete_functor X Y f) x = f x := idpath.
 
+End Discrete.
+
+Section Indiscrete.
+
   Context `{Univalence}.
 
   Definition cmap_to_indiscrete (X : SetSpace) : ContinuousMap X (indiscrete_setspace (setspace_hset X))
@@ -105,7 +109,7 @@ Section Discrete.
     - intros X Y f. apply path_continuous_map; reflexivity.
   Defined. (* data: its value is computed with *)
 
-  Definition indiscrete_counit
+  Definition indiscrete_counit `{Funext}
     : NatTrans (functor_compose indiscrete_functor forget_top) (functor_identity hset_precategory).
   Proof.
     snapply Build_NatTrans.
@@ -124,4 +128,4 @@ Section Discrete.
     (g : ContinuousMap X (indiscrete_setspace Y)) (x : X)
     : adj_left forget_indiscrete_adjunction (c := X) (d := Y) g x = g x := idpath.
 
-End Discrete.
+End Indiscrete.

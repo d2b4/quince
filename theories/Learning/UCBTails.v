@@ -65,7 +65,7 @@ Section Bounds.
     { intro u. unfold g. apply measurable_real_plus;
         [exact (mrw j u) | exact (measurable_real_const _)]. }
     assert (mh : forall u : nat, IsMeasurableMap (fun y : R => y - mu j)).
-    { intro u. pose proof (issigmaalgebra_R (H := _)) as sR.
+    { intro u. pose proof issigmaalgebra_R as sR.
       apply measurable_real_plus; [exact measurable_idmap | exact (measurable_real_const _)]. }
     assert (ig : IndependentRVSeq P g)
       by exact (independent_seq_compose P (rw j) (hind j) (fun u y => y - mu j) mh).

@@ -47,9 +47,9 @@ Example open_base_at {X J : Type} (B : J -> X -> HProp) (U : X -> HProp)
 
 Section Generated.
 
-  Context `{Funext} {X J : Type} (B : J -> X -> HProp).
+  Context {X J : Type} (B : J -> X -> HProp).
 
-  Definition istopology_base `{!IsBase B} : @IsTopology X (open_base B).
+  Definition istopology_base `{Funext} `{!IsBase B} : @IsTopology X (open_base B).
   Proof.
     snapply Build_IsTopology.
     - intro U. unfold is_open, open_base. exact _.

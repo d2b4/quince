@@ -131,7 +131,7 @@ Section Baire.
       radius that is not positive is related to anything, so that the
       relation is entire, and the radii stay positive from [e] on. *)
   Theorem baire `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{Funext} `{!IsComplete d} `{HasDependentChoice (nat * (X * R))}
+      `{!IsComplete d} `{HasDependentChoice (nat * (X * R))}
     (G : nat -> X -> HProp) (oG : forall n, is_open (G n)) (dG : forall n, IsDense d (G n))
     : IsDense d (fun y => Build_HProp (forall n, G n y)).
   Proof.
@@ -167,7 +167,7 @@ Section Baire.
   Qed.
 
   Corollary baire_nonempty `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{Funext} `{!IsComplete d} `{HasDependentChoice (nat * (X * R))}
+      `{!IsComplete d} `{HasDependentChoice (nat * (X * R))}
     (h : merely X)
     (G : nat -> X -> HProp) (oG : forall n, is_open (G n)) (dG : forall n, IsDense d (G n))
     : merely {y : X & forall n, G n y}.
@@ -191,7 +191,7 @@ Section Baire.
 
   (** Axler's (a): an inhabited complete metric space is not covered by
       countably many closed sets with empty interior. *)
-  Theorem baire_closed `{lem : ExcludedMiddle} `{ua : Univalence} `{Funext} `{!IsComplete d}
+  Theorem baire_closed `{lem : ExcludedMiddle} `{ua : Univalence} `{!IsComplete d}
     `{HasDependentChoice (nat * (X * R))} (h : merely X)
     (F : nat -> X -> HProp) (cF : forall n, closed (F n)) (iF : forall n, empty_interior d (F n))
     : ~ (forall x, merely {n : nat & F n x}).

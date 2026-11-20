@@ -38,7 +38,7 @@ Local Open Scope list_scope.
 (** * 1. Open intervals are open *)
 
 Lemma open_open_interval `{lem : ExcludedMiddle} `{ua : Univalence}
-    `{Funext} (c d : R) : is_open (open_interval c d).
+    (c d : R) : is_open (open_interval c d).
 Proof.
   pose proof (istopology_metric Rdist). exact (open_meet _ _ (open_R_gt c) (open_R_lt d)).
 Qed.
@@ -104,7 +104,7 @@ Proof.
 Qed.
 
 Theorem outer_measure_interval `{lem : ExcludedMiddle} `{ua : Univalence}
-    `{Funext} (a b : R) (p : a ≤ b)
+    (a b : R) (p : a ≤ b)
   : is_outer_measure (closed_interval a b) (b - a).
 Proof.
   split.

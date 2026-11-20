@@ -52,7 +52,7 @@ Local Open Scope list_scope.
 
 Section SurrogateBackprop.
 
-  Context `{Funext} {X : Type} `{Finite X}.
+  Context {X : Type} `{Finite X}.
 
   (** * 1. The surrogate as an expression, and its backward pass *)
 
@@ -160,7 +160,7 @@ End SurrogateBackprop.
 
 Section Examples.
 
-  Context `{Funext} {X : Type} `{Finite X}.
+  Context {X : Type} `{Finite X}.
 
   Example surrogate_param_at : surrogate_param = inr tt := idpath.
 

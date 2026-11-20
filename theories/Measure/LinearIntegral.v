@@ -44,12 +44,12 @@ Local Open Scope hierarchy_scope.
 (** * 1. The determinant of an invertible matrix *)
 
 Lemma det_inverse_mult `{ua : Univalence}
-  `{Funext} {n : nat} (A B : matrix (R := R) n n) (inv : matrix_inverse A B)
+  {n : nat} (A B : matrix (R := R) n n) (inv : matrix_inverse A B)
   : det A * det B = 1.
 Proof. rewrite <- det_mult, (fst inv). exact (det_identity n). Qed.
 
 Lemma abs_det_invertible_pos `{lem : ExcludedMiddle} `{ua : Univalence}
-  `{Funext} {n : nat} (A B : matrix (R := R) n n)
+  {n : nat} (A B : matrix (R := R) n n)
   (inv : matrix_inverse A B) : 0 < Rabs (det A).
 Proof.
   apply Rabs_pos_lt. intros q. pose proof (det_inverse_mult A B inv) as p. rewrite q in p.

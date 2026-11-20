@@ -188,7 +188,7 @@ Section Contraction.
 
   (** * 4. The Banach fixed-point theorem *)
 
-  Context `{Funext} `{!IsComplete d}.
+  Context `{!IsComplete d}.
 
   Theorem banach_fixed_point `{lem : ExcludedMiddle} `{ua : Univalence}
       (h : merely X) : {x : X & f x = x}.
@@ -231,7 +231,7 @@ Proof.
       rewrite (Rabs_pos_eq (/ 2) (Rlt_le_incl _ _ (Rinv_pos 2 Rlt_0_2))). cring_paths.
 Qed.
 
-Example banach_half_plus_one `{lem : ExcludedMiddle} `{ua : Univalence} `{Funext}
+Example banach_half_plus_one `{lem : ExcludedMiddle} `{ua : Univalence}
   : (banach_fixed_point Rdist (1 / 2) half_plus_one (tr 0)).1 = 2.
 Proof.
   apply (fixed_point_unique Rdist (1 / 2) half_plus_one).

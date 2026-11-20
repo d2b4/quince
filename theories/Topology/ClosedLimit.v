@@ -54,13 +54,13 @@ Proof. exact (Rinv_le_contravar _ _ (INR_S_pos m) (INR_le (S m) (S n) (leq_succ 
 
 Section Closed.
 
-  Context `{Funext} {X : Type} (d : X -> X -> R) `{!IsMetric d}.
+  Context {X : Type} (d : X -> X -> R) `{!IsMetric d}.
 
   #[local] Instance open_X : Open X := open_metric d.
 
   (** * 2. Closed subsets contain their limits *)
 
-  Lemma closed_lim `{lem : ExcludedMiddle}
+  Lemma closed_lim `{Funext} `{lem : ExcludedMiddle}
       (K : X -> HProp) (kK : closed K) (u : nat -> X) (hu : forall n, K (u n))
     (y : X) (l : is_lim u eventually y)
     : K y.

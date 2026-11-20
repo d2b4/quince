@@ -50,7 +50,7 @@ Section Additivity.
   Context {X : Type} `{IsSigmaAlgebra X} (mu : (X -> HProp) -> ennreal).
 
   Lemma emeasure_sigma_esum `{lem : ExcludedMiddle} `{ua : Univalence}
-    `{IsMeasure0 : !IsMeasure mu} `{Funext}
+    `{IsMeasure0 : !IsMeasure mu}
     (U : nat -> X -> HProp)
     (mU : forall n, is_measurable (U n)) (d : Disjoint U)
     : mu (sup U) = esum (fun n => mu (U n)).

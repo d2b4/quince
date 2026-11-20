@@ -99,8 +99,6 @@ Qed.
 
 Section Mgf.
 
-  Context `{Funext}.
-
   (** The bounded-differences inequality in its exponential form. *)
   Theorem sign_bounded_mgf `{lem : ExcludedMiddle} `{ua : Univalence} (m : nat)
     : forall (Z : (Fin m -> Bool) -> R) (c : Fin m -> R) (lam : R),
@@ -190,7 +188,7 @@ Proof. intros k s s' _. exact (rsign_sub_abs _ _). Qed.
 
 Section SignedNorm.
 
-  Context `{Funext} {m p : nat} (x : Fin m -> fvec (R := R) p).
+  Context {m p : nat} (x : Fin m -> fvec (R := R) p).
 
   Local Notation nrm := (inner_norm (dot (n := p))).
   Local Notation sp := (signed_point m p x).
@@ -242,7 +240,7 @@ End SignedNorm.
 
 Section Tail.
 
-  Context `{Funext} {m p : nat} (x : Fin m -> fvec (R := R) p).
+  Context {m p : nat} (x : Fin m -> fvec (R := R) p).
 
   Local Notation nrm := (inner_norm (dot (n := p))).
   Local Notation sp := (signed_point m p x).

@@ -31,7 +31,7 @@ Local Open Scope hierarchy_scope.
 
 Section IsometricExtension.
 
-  Context `{Funext} {D X Y : Type} (dX : X -> X -> R) (dY : Y -> Y -> R)
+  Context {D X Y : Type} (dX : X -> X -> R) (dY : Y -> Y -> R)
     `{!IsMetric dX} `{!IsMetric dY}
     (i : D -> X) (F : D -> Y) (iso : forall a b, dY (F a) (F b) = dX (i a) (i b)).
 
@@ -196,7 +196,7 @@ End IsometricExtension.
 
 (** The extension of the identity is the identity. *)
 Example isometric_extension_id `{lem : ExcludedMiddle} `{ua : Univalence}
-    `{Funext} {X : Type} (d : X -> X -> R) `{!IsMetric d}
+    {X : Type} (d : X -> X -> R) `{!IsMetric d}
   `{HasTrChoice 0 nat} `{!IsComplete d} (u : X)
   : isometric_extension_map d d idmap idmap (fun _ _ => idpath)
       (fun v e p => tr (v; Rlt_rewrite_l (dist_self _)^ p)) u = u

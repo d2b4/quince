@@ -106,8 +106,6 @@ Qed.
 
 Section Sums.
 
-  Context `{Funext}.
-
   (** * 2. Suprema of sums of increasing sequences *)
 
   Lemma sup_seq_plus_le `{lem : ExcludedMiddle} `{ua : Univalence}
@@ -270,7 +268,7 @@ Proof.
 Qed.
 
 Corollary esum_of_real `{lem : ExcludedMiddle} `{ua : Univalence}
-    `{Funext} (a : nat -> R) (ha : forall n, 0 ≤ a n)
+    (a : nat -> R) (ha : forall n, 0 ≤ a n)
   (l : R) (c : Un_cv (sum_f_R0 a) l)
   : esum (fun n => of_real (a n)) = of_real l.
 Proof. exact (sup_seq_of_is_sup _ _ (is_sup_of_real a ha l c)). Qed.

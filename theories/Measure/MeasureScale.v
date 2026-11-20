@@ -28,7 +28,7 @@ Local Open Scope hierarchy_scope.
 (** * 1. Scaled measures *)
 
 Lemma ismeasure_scale `{lem : ExcludedMiddle} `{ua : Univalence}
-  `{Funext} {X : Type} `{Measurable X}
+  {X : Type} `{Measurable X}
   (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu} (c : ennreal) (hc : c <> infty)
   : IsMeasure (fun A => c * mu A).
 Proof.
@@ -46,7 +46,7 @@ Qed.
 
 Example of_real_one_at `{lem : ExcludedMiddle} `{ua : Univalence} : of_real 1 = 1 := of_real_one.
 
-Example scale_bot `{lem : ExcludedMiddle} `{ua : Univalence} `{Funext} {X : Type} `{Measurable X}
+Example scale_bot `{lem : ExcludedMiddle} `{ua : Univalence} {X : Type} `{Measurable X}
   (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu} (c : ennreal) (hc : c <> infty)
   : (fun A => c * mu A) ⊥ = 0
   := emeasure_bot (IsMeasure := ismeasure_scale mu c hc).

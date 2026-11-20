@@ -45,8 +45,6 @@ Local Open Scope list_scope.
 
 Section Permute.
 
-  Context `{fe : Funext}.
-
   (** * 1. Permutations of a word *)
 
   (** After any prefix [u], the letters may be permuted. *)

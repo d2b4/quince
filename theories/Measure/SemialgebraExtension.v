@@ -60,7 +60,7 @@ Definition FinitelyAdditive `{ua : Univalence} {X : Type} (C : (X -> HProp) -> T
 
 (** Durrett's (ii): [μ S ≤ Σᵢ μ(Sᵢ)] when [S] is a countable disjoint union of members [Sᵢ]. *)
 Definition DisjointSubadditive `{lem : ExcludedMiddle} `{ua : Univalence}
-  `{Funext} {X : Type} (C : (X -> HProp) -> Type)
+  {X : Type} (C : (X -> HProp) -> Type)
   (mu : (X -> HProp) -> ennreal) : Type
   := forall (S : X -> HProp) (D : nat -> X -> HProp),
      C S -> (forall n, C (D n)) -> Disjoint D -> (forall x, sup D x <-> S x)
@@ -74,7 +74,7 @@ Proof.
   exact ((ennreal_plus_zero_l 0)^ @ ap (fun w => w + 0) IH).
 Qed.
 
-Example disjoint_subadditive_zero `{lem : ExcludedMiddle} `{ua : Univalence} `{Funext} {X : Type}
+Example disjoint_subadditive_zero `{lem : ExcludedMiddle} `{ua : Univalence} {X : Type}
   : DisjointSubadditive (fun _ : X -> HProp => Unit) (fun _ => 0).
 Proof. intros S D _ _ _ _. exact (zero_le _). Qed.
 

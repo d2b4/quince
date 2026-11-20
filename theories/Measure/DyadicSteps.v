@@ -231,7 +231,7 @@ Proof.
 Qed.
 
 (** [a] is the supremum of its dyadic steps, in [ennreal]. *)
-Theorem le_sup_dyadic_step `{lem : ExcludedMiddle} `{ua : Univalence} `{Funext} (a : R) (ha : 0 ≤ a)
+Theorem le_sup_dyadic_step `{lem : ExcludedMiddle} `{ua : Univalence} (a : R) (ha : 0 ≤ a)
   : of_real a ≤ sup_seq (fun m => of_real (dyadic_step m a)).
 Proof.
   apply le_of_frac. intros k.

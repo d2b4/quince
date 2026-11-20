@@ -140,8 +140,8 @@ Section ProductUnique.
       rewrite htop. exact (mult_ne_infty _ _ (hmu _ measurable_top) (hnu _ measurable_top)). }
     assert (fprod : forall U, M U -> prod_measure mu nu U <> infty)
       by (intros U mU; exact (prod_measure_finite U (Msub U mU))).
-    pose proof (isfinitemeasure_to_real_measurable (X := X * Y) (H0 := M) (H1 := sM) rho (IsMeasure0 := irho) frho).
-    pose proof (isfinitemeasure_to_real_measurable (X := X * Y) (H0 := M) (H1 := sM) _ (IsMeasure0 := ip) fprod).
+    pose proof (isfinitemeasure_to_real_measurable (X := X * Y) (H := M) (H0 := sM) rho (IsMeasure0 := irho) frho).
+    pose proof (isfinitemeasure_to_real_measurable (X := X * Y) (H := M) (H0 := sM) _ (IsMeasure0 := ip) fprod).
     assert (mC : forall V : X * Y -> HProp, is_rectangle V -> M V).
     { intros V [A [B [mA [mB p]]]]. destruct p. exact (Mrect A B mA mB). }
     assert (hC : forall V : X * Y -> HProp,

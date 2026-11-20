@@ -50,8 +50,6 @@ Example ennreal_finite_at (x y : R) (hx : 0 ≤ x) (hy : 0 ≤ y) (p : x ≤ y)
 
 Section Subadditive.
 
-  Context `{Funext}.
-
   Lemma lebesgue_outer_le_fin `{lem : ExcludedMiddle} `{ua : Univalence}
       (A : R -> HProp) (T : R) (hT : 0 ≤ T)
     (h : forall eps, 0 < eps -> outer_bound A (T + eps))

@@ -75,7 +75,7 @@ Section Metric.
 
   (** * 3. CompactProduct's [compact_prod], again *)
   Corollary compact_prod_max `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{Funext} (K : X -> HProp) (L : Y -> HProp)
+      (K : X -> HProp) (L : Y -> HProp)
     (cK : IsCompact K) (cL : IsCompact L)
     : @IsCompact (X * Y) (open_metric (max_dist dX dY)) (prod_subset K L).
   Proof.

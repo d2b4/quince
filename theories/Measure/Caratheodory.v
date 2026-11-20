@@ -83,10 +83,10 @@ Section Outer.
 
   (** * 3. Carathéodory measurability *)
 
-  Definition caratheodory `{ua : Univalence} `{Funext} : Measurable X
+  Definition caratheodory `{ua : Univalence} : Measurable X
     := fun E => forall A : X -> HProp, nu A = nu (A ⊓ E) + nu (A ⊓ complement E).
 
-  Example caratheodory_at `{ua : Univalence} `{Funext} (E : X -> HProp)
+  Example caratheodory_at `{ua : Univalence} (E : X -> HProp)
     : caratheodory E = forall A : X -> HProp, nu A = nu (A ⊓ E) + nu (A ⊓ complement E)
     := idpath.
 
