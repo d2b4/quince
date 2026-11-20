@@ -11,7 +11,8 @@
     variable (Lemma 3.3). The bound [n ≤ 8|A|] of Lemma 3.3 is not
     kept, nor are the interval of Definition 3.2's item (2) and the
     parameter [a] of Lemma 3.3: the odd and even variables of
-    [DioElem] need no interval. Satisfiability is the truncated
+    [DioElem] need no interval; [DioElemIntervalRep] proves Lemma 3.3
+    with all three. Satisfiability is the truncated
     [hexists] in [drep], [df_elem] and [drel_elem].
 
     Original, following Larchey-Wendling and Forster, "Hilbert's tenth
