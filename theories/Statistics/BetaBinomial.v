@@ -87,10 +87,6 @@ Proof. exact (INR_pos _ (nat_choose_add_pos k m)). Qed.
 
 (** * 2. The beta kernel times the likelihood *)
 
-Lemma pos_plus_INR `{lem : ExcludedMiddle} `{ua : Univalence}
-    (a : R) (ha : 0 < a) (k : nat) : 0 < a + INR k.
-Proof. pose proof (INR_nonneg k). linarith. Qed.
-
 Lemma beta_integrand_binomial `{lem : ExcludedMiddle} `{ua : Univalence}
     (a b th : R) (k m : nat) (h0 : 0 < th) (h1 : th < 1)
   : beta_integrand a b th * (pow th k * pow (1 - th) m)
@@ -112,21 +108,21 @@ Section BetaBinomial.
   Definition beta_binomial_mass `{lem : ExcludedMiddle} `{ua : Univalence}
       (a b : R) (ha : 0 < a) (hb : 0 < b) (k m : nat) : R
     := INR (nat_choose (k + m) k)
-       * beta (a + INR k) (b + INR m) (pos_plus_INR a ha k) (pos_plus_INR b hb m)
+       * beta (a + INR k) (b + INR m) (Rplus_INR_pos a ha k) (Rplus_INR_pos b hb m)
        / beta a b ha hb.
 
   Example beta_binomial_mass_at `{lem : ExcludedMiddle} `{ua : Univalence}
       (a b : R) (ha : 0 < a) (hb : 0 < b) (k m : nat)
     : beta_binomial_mass a b ha hb k m
       = INR (nat_choose (k + m) k)
-        * beta (a + INR k) (b + INR m) (pos_plus_INR a ha k) (pos_plus_INR b hb m)
+        * beta (a + INR k) (b + INR m) (Rplus_INR_pos a ha k) (Rplus_INR_pos b hb m)
         * / beta a b ha hb
     := idpath.
 
   Context (a b : R) (ha : 0 < a) (hb : 0 < b) (k m : nat).
 
-  Local Notation ha' := (pos_plus_INR a ha k).
-  Local Notation hb' := (pos_plus_INR b hb m).
+  Local Notation ha' := (Rplus_INR_pos a ha k).
+  Local Notation hb' := (Rplus_INR_pos b hb m).
 
   Lemma beta_binomial_mass_pos `{lem : ExcludedMiddle} `{ua : Univalence}
       : 0 < beta_binomial_mass a b ha hb k m.
@@ -212,7 +208,7 @@ Section Conjugacy.
       : is_conjugate beta_family binomial_lik.
   Proof.
     intros [[a b] [ha hb]] [k m] _.
-    exists ((a + INR k, b + INR m); (pos_plus_INR a ha k, pos_plus_INR b hb m)).
+    exists ((a + INR k, b + INR m); (Rplus_INR_pos a ha k, Rplus_INR_pos b hb m)).
     exact (posterior_beta_binomial a b ha hb k m).
   Defined. (* data: the posterior's parameters *)
 

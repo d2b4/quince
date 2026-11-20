@@ -94,10 +94,6 @@ Qed.
 
 (** * 2. The gamma density times the likelihood *)
 
-Lemma pos_plus_INR' `{lem : ExcludedMiddle} `{ua : Univalence}
-    (a : R) (ha : 0 < a) (k : nat) : 0 < a + INR k.
-Proof. pose proof (INR_nonneg k). linarith. Qed.
-
 Section GammaPoisson.
 
 
@@ -105,20 +101,20 @@ Section GammaPoisson.
   Definition gamma_poisson_const `{lem : ExcludedMiddle} `{ua : Univalence}
       (a b : R) (ha : 0 < a) (n : nat) (x : nat -> nat) : R
     := sample_const n x * Rpower b a * gamma (a + INR (sample_total n x))
-         (pos_plus_INR' a ha _) * / gamma a ha * / Rpower (b + INR n) (a + INR (sample_total n x)).
+         (Rplus_INR_pos a ha _) * / gamma a ha * / Rpower (b + INR n) (a + INR (sample_total n x)).
 
   Example gamma_poisson_const_at `{lem : ExcludedMiddle} `{ua : Univalence}
       (a b : R) (ha : 0 < a) (n : nat) (x : nat -> nat)
     : gamma_poisson_const a b ha n x
-      = sample_const n x * Rpower b a * gamma (a + INR (sample_total n x)) (pos_plus_INR' a ha _)
+      = sample_const n x * Rpower b a * gamma (a + INR (sample_total n x)) (Rplus_INR_pos a ha _)
         * / gamma a ha * / Rpower (b + INR n) (a + INR (sample_total n x))
     := idpath.
 
   Context (a b : R) (ha : 0 < a) (hb : 0 < b) (n : nat) (x : nat -> nat).
 
   Local Notation t := (sample_total n x).
-  Local Notation ha' := (pos_plus_INR' a ha t).
-  Local Notation hb' := (pos_plus_INR' b hb n).
+  Local Notation ha' := (Rplus_INR_pos a ha t).
+  Local Notation hb' := (Rplus_INR_pos b hb n).
 
   Lemma gamma_poisson_const_pos `{lem : ExcludedMiddle} `{ua : Univalence}
       : 0 < gamma_poisson_const a b ha n x.
@@ -211,7 +207,7 @@ Section Conjugacy.
   Proof.
     intros [[a b] [ha hb]] [n x] _.
     exists ((a + INR (sample_total n x), b + INR n);
-            (pos_plus_INR' a ha _, pos_plus_INR' b hb n)).
+            (Rplus_INR_pos a ha _, Rplus_INR_pos b hb n)).
     exact (posterior_gamma_poisson a b ha hb n x).
   Defined. (* data: the posterior's parameters *)
 

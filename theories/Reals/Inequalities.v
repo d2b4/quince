@@ -203,6 +203,10 @@ Proof. exact (Rle_lt_trans _ _ _ (Rplus_le_compat_r x y z H1) (Rplus_lt_compat_l
 Lemma Rplus_lt_compat `{ua : Univalence} (x y z w : R) (H1 : x < y) (H2 : z < w) : x + z < y + w.
 Proof. exact (Rlt_trans _ _ _ (Rplus_lt_compat_r x y z H1) (Rplus_lt_compat_l y z w H2)). Qed.
 
+(** A positive real plus a natural is positive. *)
+Lemma Rplus_INR_pos `{ua : Univalence} (a : R) (ha : 0 < a) (k : nat) : 0 < a + INR k.
+Proof. exact (Rlt_rewrite_l (Rplus_0_l 0) (Rplus_lt_le_compat 0 a 0 (INR k) ha (INR_nonneg k))). Qed.
+
 Lemma Rmult_le_pos `{ua : Univalence} (x y : R) : 0 ≤ x -> 0 ≤ y -> 0 ≤ x * y.
 Proof.
   intros Hx Hy. refine (Rle_rewrite_l _ (Rmult_le_compat_l x 0 y Hx Hy)). cring_paths.
