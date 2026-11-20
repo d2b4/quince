@@ -12,11 +12,11 @@
     Any algebra morphism [g : L → A] satisfies [ιₙ · g = aₙ] by
     induction on [n], so it is that arrow.
 
-    Upstream obtains [α] as the inverse of an isomorphism between two
-    colimits of the mapped chain and proves the algebra law through it;
-    here [α] is the colimit arrow itself and neither the law nor
-    uniqueness needs its inverse. That [α] is an isomorphism is then
-    Lambek's lemma.
+    Upstream's [α] is the same colimit arrow, packaged as an
+    isomorphism since [L] with the shifted legs is also a colimit of the
+    mapped chain, and its proofs of the algebra law and of uniqueness go
+    through the inverse; here neither needs the inverse. That [α] is an
+    isomorphism is then Lambek's lemma.
 
     Translated from UniMath CategoryTheory.Chains.Adamek
     ([colimAlgIsInitial]); Anders Mörtberg and Benedikt Ahrens; into the

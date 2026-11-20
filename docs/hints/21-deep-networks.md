@@ -2474,6 +2474,23 @@ End Attention.
 definitions, steps 1–4. (b) is a short batch over it, or part of the
 same one.
 
+**Landed (2026-11-20), (a).** `DeepLearning/LinearAttention` follows
+steps 1–4 with these differences:
+
+- Steps 1 and 2 go by induction on `T`, through
+  `matrix_apply_mat_plus`, `_scalar`, `_neg`, `_zero` (`W ↦ W q` is
+  linear in the matrix) and `matrix_apply_outer`
+  (`(a bᵀ) q = ⟨b, q⟩ a`), not by swapping sums.
+- The real numbers' ring instances need `Univalence` in the section's
+  context; without it `sum_fin_plus` finds no `IsCommutativeMonoid`.
+- `sq_loss_grad` is `grad_scal (/ 2)` of `grad_sq`, then
+  `affine_grad_weights` with `b := - v`, then `array_of_matrix_outer`.
+- (26)–(29) are all on p. 12 of Wang, Shi and Fox; the `½` is from
+  their loss (8), p. 6.
+
+For (b), `ttt_weight` at `W0 = 0` reduces each summand by
+`matrix_apply_mat_zero`; then `outer_sum_attn`.
+
 **Checked against.** Irie et al. pp. 2–3, Sun et al. p. 10, Wang, Shi
 and Fox pp. 12–13 (text extracted from the PDFs); the statements
 typechecked at `1d100d5`, with proofs `Admitted`.

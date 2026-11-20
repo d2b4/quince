@@ -323,3 +323,8 @@ is written and when to add one.
   `lpf_neg_part (IsMeasure0 := IsMeasure0) k`, `tlim (IsMeasure0 :=
   IsMeasure0) (hF := hF) he` (Measure/CondExpOrder, LpTelescope,
   2026-11-19, step (52)).
+- "Could not find an instance for `IsCommutativeMonoid plus 0`", or UNDEFINED EVARS for
+  `Zero R`, `One R`, `Neg R` and `IsRing R` from `sum_fin_plus` or `ring_distr_r`, in a
+  section over only `` `{Funext} ``: the reals' ring instances take `Univalence`. Add
+  `` `{ua : Univalence} `` to the section's `Context` (DeepLearning/LinearAttention,
+  2026-11-20).
