@@ -29,7 +29,7 @@ Local Open Scope hierarchy_scope.
 
 Section SmoothSum.
 
-  Context `{Funext} {n : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U).
+  Context {n : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U).
 
   (** * 1. Finite sums and products *)
 

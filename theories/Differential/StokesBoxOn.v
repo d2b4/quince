@@ -52,8 +52,6 @@ Definition cube_clamp `{lem : ExcludedMiddle} `{ua : Univalence}
 
 Section Clamp.
 
-  Context `{Funext}.
-
   Lemma cube_clamp_in `{lem : ExcludedMiddle} `{ua : Univalence}
       (n : nat) (x : fvec (R := R) n) : unit_cube n (cube_clamp n x).
   Proof. intro i. exact (clamp_lo _ _ _, clamp_hi _ _ _ (Rlt_le_incl _ _ Rlt_0_1)). Qed.
@@ -212,7 +210,7 @@ End Stokes.
 (** * 4. Examples *)
 
 (** The clamp sends [2] to [1] and [-1] to [0]. *)
-Example cube_clamp_one `{lem : ExcludedMiddle} `{ua : Univalence} `{Funext}
+Example cube_clamp_one `{lem : ExcludedMiddle} `{ua : Univalence}
   : cube_clamp 2 (fun i => match i with inr _ => 1 + 1 | inl _ => - 1 end)
     = fun i => match i with inr _ => 1 | inl _ => 0 end.
 Proof.

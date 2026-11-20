@@ -53,8 +53,6 @@ Example hashalfjacobian_at {n m : nat} (A : fvec (R := R) n.+1 -> HProp)
 
 Section HalfJacobian.
 
-  Context `{Funext}.
-
   (** * 2. Uniqueness *)
 
   Lemma limit_le_frequent `{lem : ExcludedMiddle} `{ua : Univalence}

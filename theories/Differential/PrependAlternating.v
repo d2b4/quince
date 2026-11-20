@@ -94,11 +94,11 @@ Qed.
 
 Section Prepend.
 
-  Context `{Funext} {V : Type} `{Plus V} `{Scalar R V}.
+  Context {V : Type} `{Plus V} `{Scalar R V}.
 
   (** * 2. Maps with the first vector fixed *)
 
-  Lemma fprepend_update_skip {k : nat} (a : V) (u : Fin k -> V) (i : Fin k) (x : V)
+  Lemma fprepend_update_skip `{Funext} {k : nat} (a : V) (u : Fin k -> V) (i : Fin k) (x : V)
     : fprepend a (update u i x) = update (fprepend a u) (fskip k fin_zero i) x.
   Proof.
     apply path_forall. refine (fskip_cases k fin_zero _ _ _).
@@ -110,7 +110,7 @@ Section Prepend.
         intro r. exact (n (fskip_inj k fin_zero i q r)).
   Qed.
 
-  Lemma multilinear_fprepend_fixed {k : nat} (b : (Fin k.+1 -> V) -> R)
+  Lemma multilinear_fprepend_fixed `{Funext} {k : nat} (b : (Fin k.+1 -> V) -> R)
     `{!IsMultilinear (R := R) (M := fun _ => V) b} (a : V)
     : IsMultilinear (R := R) (M := fun _ => V) (fun u : Fin k -> V => b (fprepend a u)).
   Proof.

@@ -73,7 +73,7 @@ Section PartitionValue.
 
   (** * 2. The value every partition gives *)
 
-  Context `{Funext} (P : F -> list (I * B) -> Type).
+  Context (P : F -> list (I * B) -> Type).
 
   Definition PartitionValue (w : F) : Type
     := {v : R & forall t, P w t -> partition_value w t = v}.

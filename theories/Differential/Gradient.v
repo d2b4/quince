@@ -11,10 +11,9 @@
     [L] on the standard basis ([gradient_rn], [gradient_rn_spec]), and it
     agrees with [gradient] where both are defined ([gradient_rn_agrees]).
 
-    The Hilbert-space sections take excluded middle and countable choice
-    ([HasTrChoice 0 nat]) from Topology/Riesz, and [L² (μ)] also takes
-    univalence from Measure/L2Hilbert; the [Rⁿ] section takes only
-    [Funext].
+    Every result takes excluded middle and, through the reals,
+    univalence. The Hilbert-space sections also take countable choice
+    ([HasTrChoice 0 nat]) from Topology/Riesz.
 
     Original; the statement is step 4 of the route for the calculus of
     variations (b) in docs/hints/23-calculus.md, section 12's Riesz
@@ -47,7 +46,7 @@ Section Hilbert.
 
   (** A derivative is bounded against the norm, which is [IsBounded]. *)
   Theorem gradient_riesz `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} `{HasTrChoice0 : HasTrChoice 0 nat} {V : Type} `{H0 : Plus V} `{H1 : Zero V}
+      `{HasTrChoice0 : HasTrChoice 0 nat} {V : Type} `{H0 : Plus V} `{H1 : Zero V}
       `{H2 : Neg V} `{H3 : Scalar R V} (ip : V -> V -> R) `{IsHilbert0 : !IsHilbert V ip}
       (J : V -> R) (y : V) (L : V -> R)
     (hJ : HasFDerivAt (inner_norm ip) Rabs J y L)
@@ -58,14 +57,14 @@ Section Hilbert.
   Qed.
 
   Definition gradient `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} `{HasTrChoice0 : HasTrChoice 0 nat} {V : Type} `{H0 : Plus V} `{H1 : Zero V}
+      `{HasTrChoice0 : HasTrChoice 0 nat} {V : Type} `{H0 : Plus V} `{H1 : Zero V}
       `{H2 : Neg V} `{H3 : Scalar R V} (ip : V -> V -> R) `{IsHilbert0 : !IsHilbert V ip}
       (J : V -> R) (y : V) (L : V -> R)
     (hJ : HasFDerivAt (inner_norm ip) Rabs J y L) : V
     := (gradient_riesz ip J y L hJ).1.
 
   Lemma gradient_spec `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} `{HasTrChoice0 : HasTrChoice 0 nat} {V : Type} `{H0 : Plus V} `{H1 : Zero V}
+      `{HasTrChoice0 : HasTrChoice 0 nat} {V : Type} `{H0 : Plus V} `{H1 : Zero V}
       `{H2 : Neg V} `{H3 : Scalar R V} (ip : V -> V -> R) `{IsHilbert0 : !IsHilbert V ip}
       (J : V -> R) (y : V) (L : V -> R)
     (hJ : HasFDerivAt (inner_norm ip) Rabs J y L) (h : V)
@@ -76,7 +75,7 @@ Section Hilbert.
 
   (** Any vector representing [L] is the gradient. *)
   Theorem gradient_unique `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} `{HasTrChoice0 : HasTrChoice 0 nat} {V : Type} `{H0 : Plus V} `{H1 : Zero V}
+      `{HasTrChoice0 : HasTrChoice 0 nat} {V : Type} `{H0 : Plus V} `{H1 : Zero V}
       `{H2 : Neg V} `{H3 : Scalar R V} (ip : V -> V -> R) `{IsHilbert0 : !IsHilbert V ip}
       (J : V -> R) (y : V) (L : V -> R)
     (hJ : HasFDerivAt (inner_norm ip) Rabs J y L) (g : V) (hg : forall h, L h = ip g h)
@@ -91,8 +90,6 @@ End Hilbert.
 (** * 2. The gradient on Rⁿ *)
 
 Section Rn.
-
-  Context `{Funext}.
 
   Definition gradient_rn {n : nat} (L : fvec (R := R) n -> R) : fvec (R := R) n
     := fun j => L (fbasis n j).

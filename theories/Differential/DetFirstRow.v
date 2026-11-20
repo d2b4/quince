@@ -29,11 +29,9 @@ Local Open Scope hierarchy_scope.
 
 Section DetFirstRow.
 
-  Context `{Funext}.
-
   (** * 1. Rows after the first starting with [0] *)
 
-  Lemma fprepend_basis {k : nat} (q : Fin k)
+  Lemma fprepend_basis `{Funext} {k : nat} (q : Fin k)
     : fprepend 0 (fbasis k q) = fbasis k.+1 (fskip k fin_zero q).
   Proof.
     apply path_forall. refine (fskip_cases k fin_zero _ _ _).
@@ -46,7 +44,7 @@ Section DetFirstRow.
         exact (kronecker_neq _ _ _ (fun e => ne (fskip_inj k fin_zero r q e)))^.
   Qed.
 
-  Lemma map_update {V W : Type} {k : nat} (g : V -> W) (v : Fin k -> V) (i : Fin k) (x : V)
+  Lemma map_update `{Funext} {V W : Type} {k : nat} (g : V -> W) (v : Fin k -> V) (i : Fin k) (x : V)
     : (fun q => g (update (X := fun _ => V) v i x q))
       = update (X := fun _ => W) (fun q => g (v q)) i (g x).
   Proof.
@@ -142,6 +140,6 @@ End DetFirstRow.
 (** The hypothesis on the first row cannot be dropped: [(1 1; 1 1)] has first
     entry [1] and rest [1], and determinant [0]. In dimension [1] there is
     nothing after the first entry. *)
-Example det_first_row_one `{ua : Univalence} `{Funext} (A : matrix (R := R) 1 1)
+Example det_first_row_one `{ua : Univalence} (A : matrix (R := R) 1 1)
   : det A = A fin_zero fin_zero * det (fun l k => A (fskip 0 fin_zero l) (fskip 0 fin_zero k))
   := det_first_row A (fun q => Empty_rec q).

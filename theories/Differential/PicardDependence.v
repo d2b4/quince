@@ -44,7 +44,7 @@ Local Open Scope hierarchy_scope.
 
 Section PicardDependence.
 
-  Context `{Funext} {n : nat} (a b : R) (hab : a ≤ b).
+  Context {n : nat} (a b : R) (hab : a ≤ b).
 
   Local Notation V := (fvec (R := R) n).
   Local Notation nV := (inner_norm (dot (n := n))).
@@ -163,7 +163,7 @@ End PicardDependence.
 
 (** For [f] Lipschitz on all of [[a, b] × Rⁿ], a solution is unique on [[a, b]]. *)
 Corollary ivp_unique_lipschitz `{lem : ExcludedMiddle} `{ua : Univalence}
-    `{Funext} {n : nat} (a b : R) (hab : a ≤ b)
+    {n : nat} (a b : R) (hab : a ≤ b)
   (f : R -> fvec (R := R) n -> fvec (R := R) n) (cf : IsContinuousField f) (L : R) (L0 : 0 ≤ L)
   (hL : forall t y z, a ≤ t -> t ≤ b
         -> inner_norm dot (f t y - f t z) ≤ L * inner_norm dot (y - z))
@@ -184,7 +184,7 @@ Qed.
 (** * 4. Examples *)
 
 Example ext_dist_at_clamp `{lem : ExcludedMiddle} `{ua : Univalence}
-    `{Funext} {n : nat} (a b : R) (hab : a ≤ b)
+    {n : nat} (a b : R) (hab : a ≤ b)
   (x y : CMap (sub_dist Rdist (closed_interval a b)) (inner_norm (dot (n := n)))) (s : R)
   : ext_dist a b hab x y s = inner_norm dot (x (clamp_pt a b hab s) - y (clamp_pt a b hab s))
   := idpath.

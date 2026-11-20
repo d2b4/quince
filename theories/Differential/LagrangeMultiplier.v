@@ -176,7 +176,7 @@ End Plane.
 
 Section Constraint.
 
-  Context `{Funext} (a b : R) (hab : a ≤ b).
+  Context (a b : R) (hab : a ≤ b).
 
   Local Notation nrm := (c1_norm a b hab).
 

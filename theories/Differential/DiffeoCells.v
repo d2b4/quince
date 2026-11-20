@@ -45,7 +45,7 @@ Local Open Scope list_scope.
 (** * 1. Sums with one nonzero term *)
 
 (** A sum of terms all zero but the [j0]-th is at most that term. *)
-Lemma sum_range_single_le `{ua : Univalence} `{Funext} (u : nat -> ennreal) (j0 : nat)
+Lemma sum_range_single_le `{ua : Univalence} (u : nat -> ennreal) (j0 : nat)
   (hu : forall j, j <> j0 -> u j = 0) (N : nat)
   : ((N <= j0)%nat -> sum_range u N = 0) * (sum_range u N ≤ u j0).
 Proof.

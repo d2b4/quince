@@ -48,9 +48,7 @@ Proof. unfold fprepend. rewrite fpick_skip. reflexivity. Qed.
 
 Section Prepend.
 
-  Context `{Funext}.
-
-  Lemma fprepend_update {V : Type} {k : nat} (a b : V) (v : Fin k -> V)
+  Lemma fprepend_update `{Funext} {V : Type} {k : nat} (a b : V) (v : Fin k -> V)
     : fprepend a v = update (fprepend b v) fin_zero a.
   Proof.
     apply path_forall. refine (fskip_cases k fin_zero _ _ _).

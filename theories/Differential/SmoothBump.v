@@ -86,8 +86,6 @@ Example ball_bump_center `{lem : ExcludedMiddle} `{ua : Univalence}
 
 Section Bump.
 
-  Context `{Funext}.
-
   Lemma issmoothon_dot_sub `{lem : ExcludedMiddle} `{ua : Univalence}
       {n : nat} (c : fvec (R := R) n)
     : IsSmoothOn (fun _ => Build_HProp Unit) (fun x : fvec (R := R) n => dot (x - c) (x - c)).

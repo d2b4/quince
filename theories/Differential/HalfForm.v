@@ -38,7 +38,7 @@ Local Open Scope hierarchy_scope.
 
 (** A pointwise multiple of a form on [U] is a form on [U]. *)
 Lemma isformon_scale `{ua : Univalence}
-    `{Funext} {n k : nat} (U : fvec (R := R) n -> HProp) (c : fvec (R := R) n -> R)
+    {n k : nat} (U : fvec (R := R) n -> HProp) (c : fvec (R := R) n -> R)
   (w : form n k) (hw : IsFormOn U w) : IsFormOn U (fun y v => c y * w y v).
 Proof.
   intros y uy. destruct (hw y uy) as [hm ha]. split.
@@ -52,7 +52,7 @@ Proof.
 Qed.
 
 Lemma isformon_sum `{ua : Univalence}
-    `{Funext} {n k : nat} (U : fvec (R := R) n -> HProp) (a b : form n k)
+    {n k : nat} (U : fvec (R := R) n -> HProp) (a b : form n k)
   (ha : IsFormOn U a) (hb : IsFormOn U b) : IsFormOn U (fun y v => a y v + b y v).
 Proof.
   intros y uy. destruct (ha y uy) as [ma aa], (hb y uy) as [mb ab]. split.
@@ -72,7 +72,7 @@ Qed.
 
 Section HalfForm.
 
-  Context `{Funext} {M : Type} `{Open M} {n : nat} {I : Type} (Uc : I -> M -> HProp)
+  Context {M : Type} `{Open M} {n : nat} {I : Type} (Uc : I -> M -> HProp)
     (phi : I -> M -> fvec (R := R) n.+1) (psi : I -> fvec (R := R) n.+1 -> M)
     (Vc : I -> fvec (R := R) n.+1 -> HProp).
 

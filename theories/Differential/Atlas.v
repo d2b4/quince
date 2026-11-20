@@ -73,7 +73,7 @@ Qed.
 
 Section Smooth.
 
-  Context `{Funext} {M : Type} `{Open M} {n : nat} {I : Type}
+  Context {M : Type} `{Open M} {n : nat} {I : Type}
     (Uc : I -> M -> HProp) (phi : I -> M -> fvec (R := R) n) (psi : I -> fvec (R := R) n -> M)
     (Vc : I -> fvec (R := R) n -> HProp).
 
@@ -133,7 +133,7 @@ End Smooth.
 (** * 3. Examples *)
 
 (** [Rⁿ] with the single identity chart. *)
-Definition issmoothatlas_id `{lem : ExcludedMiddle} `{ua : Univalence} `{Funext} (n : nat)
+Definition issmoothatlas_id `{lem : ExcludedMiddle} `{ua : Univalence} (n : nat)
   : @IsSmoothAtlas _ _ (fvec (R := R) n) (open_fvec n) n Unit (fun _ _ => Build_HProp Unit)
       (fun _ => idmap) (fun _ => idmap) (fun _ _ => Build_HProp Unit).
 Proof.
@@ -145,7 +145,7 @@ Proof.
 Qed.
 
 (** A coordinate is a smooth function on [Rⁿ]. *)
-Example issmoothfunction_coord `{lem : ExcludedMiddle} `{ua : Univalence} `{Funext}
+Example issmoothfunction_coord `{lem : ExcludedMiddle} `{ua : Univalence}
   (n : nat) (k : Fin n)
   : @IsSmoothFunction (fvec (R := R) n) n Unit (fun _ => idmap) (fun _ _ => Build_HProp Unit)
       _ _ (fun x => x k)

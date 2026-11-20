@@ -49,11 +49,9 @@ Definition pullback {n m k : nat} (phi : fvec (R := R) n -> fvec (R := R) m)
 
 Section Forms.
 
-  Context `{Funext}.
-
   (** Updating a family, then applying [g] to each entry, updates the
       image family. *)
-  Lemma update_map {X Y : Type} {k : nat} (g : X -> Y) (v : Fin k -> X) (a : Fin k) (p : X)
+  Lemma update_map `{Funext} {X Y : Type} {k : nat} (g : X -> Y) (v : Fin k -> X) (a : Fin k) (p : X)
     : (fun i => g (update (X := fun _ => X) v a p i))
       = update (X := fun _ => Y) (fun i => g (v i)) a (g p).
   Proof.
@@ -65,7 +63,7 @@ Section Forms.
 
   (** A multilinear map read through a linear map in every place is
       multilinear. *)
-  Lemma ismultilinear_map_hom {k p q : nat} (f : (Fin k -> fvec (R := R) q) -> R)
+  Lemma ismultilinear_map_hom `{Funext} {k p q : nat} (f : (Fin k -> fvec (R := R) q) -> R)
     `{!IsMultilinear (R := R) (M := fun _ => fvec (R := R) q) f}
     (g : fvec (R := R) p -> fvec (R := R) q) `{!IsModuleHom (R := R) g}
     : IsMultilinear (R := R) (M := fun _ => fvec (R := R) p) (fun v => f (fun i => g (v i))).
@@ -158,8 +156,6 @@ End Forms.
 
 Section Examples.
 
-  Context `{Funext}.
-
   (** Along the identity, with the identity matrix, nothing changes. *)
   Example pullback_id `{ua : Univalence} {n k : nat} (w : form n k)
     : pullback (fun x => x) (fun _ => identity_matrix n) w = w.
@@ -169,7 +165,7 @@ Section Examples.
   Qed.
 
   (** A [0]-form pulls back to its composite with [φ]. *)
-  Example pullback_zero_form {n m : nat} (phi : fvec (R := R) n -> fvec (R := R) m)
+  Example pullback_zero_form `{Funext} {n m : nat} (phi : fvec (R := R) n -> fvec (R := R) m)
     (J : fvec (R := R) n -> matrix (R := R) m n) (f : form m 0) (x : fvec (R := R) n)
     (v : Fin 0 -> fvec (R := R) n)
     : pullback phi J f x v = f (phi x) (fun i => Empty_rec i).

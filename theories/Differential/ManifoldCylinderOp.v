@@ -91,7 +91,7 @@ End Readings.
 
 (** Being the integral is a proposition, so one value is a proposition too. *)
 Lemma ishprop_is_integral `{ua : Univalence}
-    `{Funext} (f : R -> R) (a b r : R) : IsHProp (is_integral f a b r).
+    (f : R -> R) (a b r : R) : IsHProp (is_integral f a b r).
 Proof.
   pose proof (Rle_ishprop : forall x y : R, IsHProp (x ≤ y)) as hl.
   unfold is_integral. exact _.

@@ -37,7 +37,7 @@ Local Open Scope hierarchy_scope.
 
 Section OrientedHalf.
 
-  Context `{Funext} {M : Type} `{Open M} {n : nat} {I : Type} (Uc : I -> M -> HProp)
+  Context {M : Type} `{Open M} {n : nat} {I : Type} (Uc : I -> M -> HProp)
     (phi : I -> M -> fvec (R := R) n.+1) (psi : I -> fvec (R := R) n.+1 -> M)
     (Vc : I -> fvec (R := R) n.+1 -> HProp).
 
@@ -107,7 +107,7 @@ End OrientedHalf.
 
 Section Model.
 
-  Context `{Funext} (n : nat).
+  Context (n : nat).
 
   Local Instance open_half_model_inst `{ua : Univalence} : Open (half_model n) := open_half_model n.
 

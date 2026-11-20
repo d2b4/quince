@@ -107,10 +107,11 @@ IDs are stable ([reviewing.md](process/reviewing.md)).
   section's `` Context `{Funext} `` and the declaration's own
   `` `{ua : Univalence} ``, which the cuts brought to every result over
   `R`. Coq-HoTT's instance `Univalence_implies_Funext` gives the first
-  from the second. `MDP/` is done; a grep finds about 290 files elsewhere
-  with a `Funext` in a section `Context` and declarations binding `ua`,
-  most in `Differential/` (86), `DeepLearning/` (50), `Analysis/` (29),
-  `Tensor/` (23) and `Topology/` (22).
+  from the second. `MDP/` and `Differential/` are done; a grep finds
+  about 200 files elsewhere with a `Funext` in a section `Context` and
+  declarations binding `ua`, most in `DeepLearning/` (50), `Analysis/`
+  (29), `Tensor/` (23) and `Topology/` (22), and more that bind
+  `` `{Funext} `` beside `ua` in a declaration's own binders.
 - Every statement over them carries a needless hypothesis, and a caller
   must supply both; each new file copies the pattern.
 - *Fix, one batch per directory,* as the `MDP/` batch did: remove `Funext` from the section `Context`s, and from the
@@ -118,7 +119,9 @@ IDs are stable ([reviewing.md](process/reviewing.md)).
   declarations that use it and bind no `ua`, found by the build (a
   `Context` hypothesis that needs it moves onto the declarations that use
   it). `About` of every declaration of the directory, before and after,
-  may differ only by the dropped binder.
+  may differ only by the dropped binder (and the automatic names `H`,
+  `H0`, ... of the binders after it, so a caller's `(H0 := ...)` may need
+  renaming).
 
 **S15-19: map rows and headers on `Funext` and `Univalence` that the files no longer match.**
 - Section 15's rows Markov decision processes (a), (b1), (b3) and (c)

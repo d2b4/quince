@@ -145,8 +145,6 @@ Section InverseDeriv.
 
   (** * 2. The operator-norm form *)
 
-  Context `{Funext}.
-
   Local Notation L := (BoundedLinear R nE nF).
   Local Notation nL := (bl_norm nE nF).
 
@@ -173,6 +171,6 @@ End InverseDeriv.
 
 (** * 3. Examples *)
 
-Example inverse_center_at `{lem : ExcludedMiddle} `{ua : Univalence} `{Funext} (v : R)
+Example inverse_center_at `{lem : ExcludedMiddle} `{ua : Univalence} (v : R)
   : inverse_center Rabs Rabs idmap v = v
   := idpath.

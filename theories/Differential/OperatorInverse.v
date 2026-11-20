@@ -123,12 +123,12 @@ Section Inverse.
     Qed.
 
     Definition perturb_inv `{lem : ExcludedMiddle} `{ua : Univalence}
-        `{IsNormed1 : !IsNormed F nF} `{H7 : Funext} `{IsBanach0 : !IsBanach E nE} (w : F) : E
+        `{IsNormed1 : !IsNormed F nF} `{IsBanach0 : !IsBanach E nE} (w : F) : E
       := neumann_inv nE perturb_step (c * KB) (Rmult_le_pos _ _ hc0 hK0) hcK perturb_step_le
            (B w).
 
     Theorem invertible_open `{lem : ExcludedMiddle} `{ua : Univalence}
-        `{IsNormed0 : !IsNormed E nE} `{IsNormed1 : !IsNormed F nF} `{H7 : Funext}
+        `{IsNormed0 : !IsNormed E nE} `{IsNormed1 : !IsNormed F nF}
         `{IsBanach0 : !IsBanach E nE}
       : prod (IsInverseOp nE nF C perturb_inv)
           (forall w, (1 - c * KB) * nE (perturb_inv w) ≤ KB * nF w).

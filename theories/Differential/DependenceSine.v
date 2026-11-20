@@ -53,8 +53,6 @@ Definition sine_deriv `{lem : ExcludedMiddle} `{ua : Univalence}
 
 Section DependenceSine.
 
-  Context `{Funext}.
-
   Local Notation V := (fvec (R := R) 1).
   Local Notation nV := (inner_norm (dot (n := 1))).
 
@@ -187,7 +185,7 @@ Example sine_time_at `{lem : ExcludedMiddle} `{ua : Univalence}
   : sine_time = Rmin 1 (Rmin (1 / (of_nat 1 * 1 + 1)) (1 / (of_nat 1 * 1 + 1))) := idpath.
 
 (** Every [sine_picard y] starts at [y]. *)
-Example sine_picard_start `{lem : ExcludedMiddle} `{ua : Univalence} `{Funext} (y : fvec (R := R) 1)
+Example sine_picard_start `{lem : ExcludedMiddle} `{ua : Univalence} (y : fvec (R := R) 1)
   : sine_picard y 0 = y.
 Proof.
   exact (fst (fst (picard_lindelof sine_field iscontinuousfield_sine 0 y 1 1 1 1 Rlt_0_1 Rlt_0_1
@@ -197,7 +195,7 @@ Proof.
 Qed.
 
 (** At [t = 0] the derivative is the identity. *)
-Example sine_dependence_0 `{lem : ExcludedMiddle} `{ua : Univalence} `{Funext}
+Example sine_dependence_0 `{lem : ExcludedMiddle} `{ua : Univalence}
   : HasDerivativeAt (fun y => sine_sol y 0) 0 (fun h => scalar (exp 0) h)
   := sine_dependence 0 (Rle_refl 0)
        (Rlt_le_incl _ _ (picard_time_pos (n := 1) 1 1 1 1 Rlt_0_1 Rlt_0_1

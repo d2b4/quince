@@ -51,7 +51,7 @@ Section Jacobian.
     := idpath.
 
   Lemma smooth_jacobian_spec `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {n m : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
+      {n m : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
       (f : fvec (R := R) n -> fvec (R := R) m) (sf : IsSmoothMapOn U f)
       (y : fvec (R := R) n) (uy : U y) (l : Fin m) (j : Fin n)
     : rpartial (fun z => f z l) y j (smooth_jacobian U oU f sf y l j).
@@ -97,7 +97,7 @@ Lemma unit_ramp_le_one `{lem : ExcludedMiddle} `{ua : Univalence} (t : R) : unit
 Proof. apply ball_plateau_le_one. linarith. Qed.
 
 Lemma issmoothon_unit_ramp `{lem : ExcludedMiddle} `{ua : Univalence}
-    `{Funext} {n : nat} (W : fvec (R := R) n -> HProp)
+    {n : nat} (W : fvec (R := R) n -> HProp)
   (oW : IsOpenVec W) (i : Fin n) : IsSmoothOn W (fun z => unit_ramp (z i)).
 Proof.
   refine (issmoothon_compose W oW (fun _ => Build_HProp Unit) isopenvec_full (fun z _ => z i)
@@ -108,7 +108,7 @@ Qed.
 
 Section Star.
 
-  Context `{Funext} {n : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
+  Context {n : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
     (x0 : fvec (R := R) n) (sU : IsStarShaped U x0).
 
   Local Notation oC := (isopenvec_cyl_over U oU).

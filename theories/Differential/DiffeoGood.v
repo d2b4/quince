@@ -42,8 +42,6 @@ Local Open Scope hierarchy_scope.
 
 Section Near.
 
-  Context `{Funext}.
-
   (** A vector whose coordinates are small is short. *)
   Lemma dot_lt_of_coord_le `{lem : ExcludedMiddle} `{ua : Univalence}
       {n : nat} (eps : R) (pe : 0 < eps)

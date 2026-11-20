@@ -43,7 +43,7 @@ Local Open Scope hierarchy_scope.
 
 (** [f] is jointly continuous: near [(t, y)] its values are near [f t y]. *)
 Definition IsContinuousField `{lem : ExcludedMiddle} `{ua : Univalence}
-    `{Funext} {n : nat} (f : R -> fvec (R := R) n -> fvec (R := R) n) : Type
+    {n : nat} (f : R -> fvec (R := R) n -> fvec (R := R) n) : Type
   := forall (t : R) (y : fvec (R := R) n) (e : R), 0 < e
      -> merely {r : R & (0 < r) * (forall (s : R) (z : fvec (R := R) n), Rdist t s < r
                                      -> inner_norm dot (y - z) < r
@@ -51,7 +51,7 @@ Definition IsContinuousField `{lem : ExcludedMiddle} `{ua : Univalence}
 
 Section PicardMap.
 
-  Context `{Funext} {n : nat} (a b : R) (hab : a ≤ b).
+  Context {n : nat} (a b : R) (hab : a ≤ b).
 
   Local Notation V := (fvec (R := R) n).
   Local Notation nV := (inner_norm (dot (n := n))).
@@ -233,12 +233,12 @@ End PicardMap.
 
 (** * 4. Examples *)
 
-Example clamp_pt_at `{lem : ExcludedMiddle} `{ua : Univalence} `{Funext} (s : R)
+Example clamp_pt_at `{lem : ExcludedMiddle} `{ua : Univalence} (s : R)
   : (clamp_pt 0 1 (Rlt_le_incl _ _ Rlt_0_1) s).1 = clamp 0 1 s
   := idpath.
 
 (** The zero field is continuous. *)
-Example iscontinuousfield_zero `{lem : ExcludedMiddle} `{ua : Univalence} `{Funext} {n : nat}
+Example iscontinuousfield_zero `{lem : ExcludedMiddle} `{ua : Univalence} {n : nat}
   : IsContinuousField (n := n) (fun _ _ => 0).
 Proof.
   intros t y e he. refine (tr (1; (Rlt_0_1, fun s z _ _ => _))).

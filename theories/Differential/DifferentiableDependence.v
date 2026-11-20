@@ -49,7 +49,7 @@ Local Open Scope hierarchy_scope.
 
 Section DifferentiableDependence.
 
-  Context `{Funext} {n : nat} (a b : R) (hab : a ≤ b).
+  Context {n : nat} (a b : R) (hab : a ≤ b).
 
   Local Notation V := (fvec (R := R) n).
   Local Notation nV := (inner_norm (dot (n := n))).
@@ -143,7 +143,7 @@ End DifferentiableDependence.
 (** The zero field: [φ y t = y] and [Ψ v t = v], so [y ↦ φ y t] has the identity as its
     derivative. *)
 Example differentiable_dependence_zero `{lem : ExcludedMiddle} `{ua : Univalence}
-    `{Funext} {n : nat} (t : R)
+    {n : nat} (t : R)
   (t1 : 0 ≤ t) (t2 : t ≤ 1)
   : HasDerivativeAt (fun y : fvec (R := R) n => y) 0 (fun h => h).
 Proof.

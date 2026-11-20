@@ -48,7 +48,7 @@ Local Open Scope hierarchy_scope.
 
 Section PicardBounds.
 
-  Context `{Funext} {n : nat} (a b : R) (hab : a ≤ b).
+  Context {n : nat} (a b : R) (hab : a ≤ b).
 
   Local Notation V := (fvec (R := R) n).
   Local Notation nV := (inner_norm (dot (n := n))).
@@ -188,14 +188,14 @@ End PicardBounds.
 
 (** [X' = f (t, X)] on [[a, b]], with two-sided derivatives, and [X a = x₀]. *)
 Definition solves_ivp `{lem : ExcludedMiddle} `{ua : Univalence}
-    `{Funext} {n : nat} (f : R -> fvec (R := R) n -> fvec (R := R) n)
+    {n : nat} (f : R -> fvec (R := R) n -> fvec (R := R) n)
   (a b : R) (x0 : fvec (R := R) n) (X : R -> fvec (R := R) n) : Type
   := (X a = x0)
      * (forall (t : R) (i : Fin n), a ≤ t -> t ≤ b -> derivable_pt_lim (fun s => X s i) t (f t (X t) i)).
 
 Section FixedPoint.
 
-  Context `{Funext} {n : nat} (a b : R) (hab : a ≤ b) (f : R -> fvec (R := R) n -> fvec (R := R) n)
+  Context {n : nat} (a b : R) (hab : a ≤ b) (f : R -> fvec (R := R) n -> fvec (R := R) n)
     (x0 : fvec (R := R) n).
 
   Local Notation dI := (sub_dist Rdist (closed_interval a b)).
@@ -232,7 +232,7 @@ End FixedPoint.
 (** * 4. Examples *)
 
 Example solves_ivp_at `{lem : ExcludedMiddle} `{ua : Univalence}
-    `{Funext} (f : R -> fvec (R := R) 1 -> fvec (R := R) 1) (x0 : fvec 1)
+    (f : R -> fvec (R := R) 1 -> fvec (R := R) 1) (x0 : fvec 1)
   (X : R -> fvec 1)
   : solves_ivp f 0 1 x0 X
     = ((X 0 = x0)

@@ -35,8 +35,6 @@ Local Open Scope hierarchy_scope.
 
 Section Expand.
 
-  Context `{Funext}.
-
   Theorem ext_deriv_expand `{lem : ExcludedMiddle} `{ua : Univalence}
       {n k : nat} (U : fvec (R := R) n -> HProp) (D : Fin n -> form n k)
     (hD : forall j, IsFormOn U (D j)) (x : fvec (R := R) n) (ux : U x)

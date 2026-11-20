@@ -55,7 +55,7 @@ Local Ltac fsum_instance :=
 
 Section PullbackPartials.
 
-  Context `{Funext} {n m k : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
+  Context {n m k : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
     (V : fvec (R := R) m -> HProp) (oV : IsOpenVec V) (phi : fvec (R := R) n -> fvec (R := R) m)
     (hphi : MapsInto U V phi) (Pphi : Fin m -> list (Fin n) -> fvec (R := R) n -> R) (w : form m k)
     (Pw : list (Fin m) -> form m k) (hw : IsFormOn V w).

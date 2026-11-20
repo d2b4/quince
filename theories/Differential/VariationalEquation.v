@@ -35,7 +35,7 @@ Local Open Scope hierarchy_scope.
 
 Section VariationalEquation.
 
-  Context `{Funext} {n : nat} (a b : R) (hab : a ≤ b).
+  Context {n : nat} (a b : R) (hab : a ≤ b).
 
   Local Notation V := (fvec (R := R) n).
   Local Notation nV := (inner_norm (dot (n := n))).
@@ -122,7 +122,7 @@ End VariationalEquation.
 
 (** The zero field: its solutions are the constants, and [Ψ v t = v]. *)
 Example variational_zero_const `{lem : ExcludedMiddle} `{ua : Univalence}
-    `{Funext} {n : nat} (a b : R) (v : fvec (R := R) n)
+    {n : nat} (a b : R) (v : fvec (R := R) n)
   : solves_ivp (fun _ (y : fvec (R := R) n) => 0) a b v (fun _ => v).
 Proof.
   split.

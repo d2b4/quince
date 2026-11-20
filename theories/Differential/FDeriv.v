@@ -11,8 +11,9 @@
     bounded linear maps, sums and scalar multiples are differentiable.
     FDerivChain has continuity and the chain rule.
 
-    The results take [ExcludedMiddle] but no choice. [Funext] enters only through
-    [fderiv_unique], whose conclusion is an equality of functions.
+    The results take [ExcludedMiddle] and, through the reals, [Univalence], but no
+    choice. The [Funext] of [fderiv_unique], whose conclusion is an equality of
+    functions, comes from [Univalence].
 
     Original; C.-L. Wang, *Banach Calculus*, lecture notes, National Taiwan
     University (dated 2012-04-26), section 2.1, p. 4, its definition,
@@ -138,7 +139,7 @@ Section FDeriv.
 
   Lemma fderiv_unique `{lem : ExcludedMiddle} `{ua : Univalence}
       `{IsNormed0 : !IsNormed E nE} `{IsNormed1 : !IsNormed F nF}
-      `{Funext} (f : E -> F) (x : E) (L L' : E -> F)
+      (f : E -> F) (x : E) (L L' : E -> F)
     (hL : HasFDerivAt nE nF f x L) (hL' : HasFDerivAt nE nF f x L') : L = L'.
   Proof.
     destruct hL as [lL sL], hL' as [lL' sL'].

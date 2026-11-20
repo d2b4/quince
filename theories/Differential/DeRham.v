@@ -35,7 +35,7 @@ Local Open Scope hierarchy_scope.
 
 Section Definitions.
 
-  Context `{Funext} {n : nat} (U : fvec (R := R) n -> HProp).
+  Context {n : nat} (U : fvec (R := R) n -> HProp).
 
   Definition closed_form `{lem : ExcludedMiddle} `{ua : Univalence} (k : nat) : Type
     := {w : form n k & prod (IsSmoothFormOn U w) (IsClosedOn U w)}.
@@ -58,7 +58,7 @@ End Definitions.
 
 Section Relation.
 
-  Context `{Funext} {n : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U).
+  Context {n : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U).
 
   Lemma cohomologous_refl `{lem : ExcludedMiddle} `{ua : Univalence}
       (k : nat) (a : closed_form U k) : cohomologous U k a a.
@@ -121,7 +121,7 @@ Qed.
 
 Section DegreeZero.
 
-  Context `{Funext} {n : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U).
+  Context {n : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U).
 
   (** A constant function is a closed [0]-form. *)
   Definition closed_const `{lem : ExcludedMiddle} `{ua : Univalence} (c : R) : closed_form U 0.

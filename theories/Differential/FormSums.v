@@ -37,8 +37,6 @@ Local Open Scope hierarchy_scope.
 
 Section Sums.
 
-  Context `{Funext}.
-
   (** The product rule for [k] factors. *)
   Lemma derivable_pt_lim_prod_fin `{lem : ExcludedMiddle} `{ua : Univalence}
       {k : nat} (f : Fin k -> R -> R) (d : Fin k -> R) (t : R)

@@ -55,8 +55,6 @@ Local Open Scope list_scope.
 
 Section ExtDeriv.
 
-  Context `{Funext}.
-
   (** [d w = Σⱼ dxⱼ ∧ D j], for [D j] the partial of [w] along [j]. *)
   Definition ext_deriv `{lem : ExcludedMiddle} `{ua : Univalence}
       {n k : nat} (D : Fin n -> form n k) : form n k.+1
@@ -159,8 +157,6 @@ End ExtDeriv.
 
 Section ExtDerivExtDeriv.
 
-  Context `{Funext}.
-
   (** [dx_l ∧ dx_j = - dx_j ∧ dx_l]. *)
   Lemma wedge_alt_dx_anti `{lem : ExcludedMiddle} `{ua : Univalence}
       {n : nat} (l j : Fin n) (u : Fin (1 + 1)%nat -> fvec (R := R) n)
@@ -237,8 +233,6 @@ End ExtDerivExtDeriv.
 (** * 4. Examples *)
 
 Section Examples.
-
-  Context `{Funext}.
 
   (** On [0]-forms, [d f = Σⱼ Dⱼ f · dxⱼ]. *)
   Example ext_deriv_zero_form `{lem : ExcludedMiddle} `{ua : Univalence}

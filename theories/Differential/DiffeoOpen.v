@@ -67,7 +67,7 @@ Qed.
 (** What every factor [1 + x C] with [0 < x ≤ 1] keeps above, [b] stays
     above. *)
 Lemma ennreal_le_of_factor `{lem : ExcludedMiddle} `{ua : Univalence}
-    `{Funext} (a b : ennreal) (C : R) (pC : 0 ≤ C)
+    (a b : ennreal) (C : R) (pC : 0 ≤ C)
   (h : forall x, 0 < x -> x ≤ 1 -> a ≤ of_real (1 + x * C) * b)
   : a ≤ b.
 Proof.

@@ -36,7 +36,7 @@ Local Open Scope list_scope.
 
 Section Cutoff.
 
-  Context `{Funext} {n k : nat} (c : fvec (R := R) n) (a b r : R) (hab : a < b) (hbr : b < r)
+  Context {n k : nat} (c : fvec (R := R) n) (a b r : R) (hab : a < b) (hbr : b < r)
     (W : fvec (R := R) n -> HProp) (oW : IsOpenVec W)
     (hW : forall x, dot (x - c) (x - c) < r -> W x) (F : form n k) (P : list (Fin n) -> form n k)
     (hF : IsFormOn W F) (Q : list (Fin n) -> fvec (R := R) n -> R)

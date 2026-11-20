@@ -37,7 +37,7 @@ Local Open Scope list_scope.
 
 Section Inclusion.
 
-  Context `{Funext} {n : nat}.
+  Context {n : nat}.
 
   (** The Jacobian of [x ↦ (x, e)], the same at every height. *)
   Definition cyl_jacobian : matrix (R := R) n.+1 n
@@ -90,7 +90,7 @@ End Inclusion.
 
 Section Inclusion'.
 
-  Context `{Funext} {n : nat}.
+  Context {n : nat}.
 
   Lemma issmoothmapon_cyl_point `{lem : ExcludedMiddle} `{ua : Univalence}
       (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U) (e : R)
@@ -120,7 +120,7 @@ Definition IsCylinderOp `{Funext} {n k : nat} (U : fvec (R := R) n -> HProp) (et
 
 (** [κ] sends the zero form to the zero form. *)
 Example iscylinderop_zero `{lem : ExcludedMiddle} `{ua : Univalence}
-    `{Funext} {n k : nat} (U : fvec (R := R) n -> HProp)
+    {n k : nat} (U : fvec (R := R) n -> HProp)
   : IsCylinderOp (k := k) U (fun _ _ => 0) (fun _ _ => 0).
 Proof.
   intros x ux v. assert (h01 : (0 : R) ≤ 1) by linarith.
@@ -130,7 +130,7 @@ Qed.
 
 Section Operator.
 
-  Context `{Funext} {n k : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U) (eta : form n.+1 k.+1).
+  Context {n k : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U) (eta : form n.+1 k.+1).
 
   Lemma cyl_op_exists `{lem : ExcludedMiddle} `{ua : Univalence}
       (he : IsSmoothFormOn (cyl_over U) eta) : {kap : form n k & IsCylinderOp U eta kap}.

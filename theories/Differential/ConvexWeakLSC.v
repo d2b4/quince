@@ -62,7 +62,7 @@ Section ConvexWeakLSC.
          functionals *)
 
   Theorem convex_continuous_weakly_lsc `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} `{HasTrChoice0 : HasTrChoice 0 nat} {V : Type} `{H0 : Plus V} `{H1 : Zero V}
+      `{HasTrChoice0 : HasTrChoice 0 nat} {V : Type} `{H0 : Plus V} `{H1 : Zero V}
       `{H2 : Neg V} `{H3 : Scalar R V} (ip : V -> V -> R) `{IsHilbert0 : !IsHilbert V ip}
       (J : V -> R) (hconv : IsConvexFun R ⊤ J)
       (hcont : forall x : V, continuous_real_at (inner_dist ip) J x) : IsWeaklyLSC ip J.
@@ -108,7 +108,7 @@ Section ConvexWeakLSC.
   (** With [direct_method]: a convex continuous coercive functional on
       a separable Hilbert space has a minimiser. *)
   Theorem convex_direct_method `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} `{HasTrChoice0 : HasTrChoice 0 nat} {V : Type} `{H0 : Plus V} `{H1 : Zero V}
+      `{HasTrChoice0 : HasTrChoice 0 nat} {V : Type} `{H0 : Plus V} `{H1 : Zero V}
       `{H2 : Neg V} `{H3 : Scalar R V} (ip : V -> V -> R) `{IsHilbert0 : !IsHilbert V ip}
       (J : V -> R) (hconv : IsConvexFun R ⊤ J)
       (hcont : forall x : V, continuous_real_at (inner_dist ip) J x)

@@ -143,6 +143,6 @@ End Box.
 
 (** * 3. Examples *)
 
-Example unit_cube_is_box `{ua : Univalence} `{Funext} (n : nat)
+Example unit_cube_is_box `{ua : Univalence} (n : nat)
   : unit_cube n = vec_box (fun _ => 0) (fun _ => 1)
   := idpath.

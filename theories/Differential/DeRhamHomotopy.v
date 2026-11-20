@@ -34,7 +34,7 @@ Local Open Scope hierarchy_scope.
 
 Section Homotopy.
 
-  Context `{Funext} {n m : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
+  Context {n m : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
     (V : fvec (R := R) m -> HProp) (oV : IsOpenVec V) (h : fvec (R := R) n.+1 -> fvec (R := R) m)
     (hh : MapsInto (cyl_over U) V h) (Jh : fvec (R := R) n.+1 -> matrix (R := R) m n.+1).
 

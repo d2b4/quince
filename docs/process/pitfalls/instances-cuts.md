@@ -136,3 +136,8 @@ themselves. The other instance traps are in
   over a count of finite functions) moves onto the declarations that use
   it. A sed over binders leaves trailing spaces that `check_standards`
   fails on (2026-11-20).
+- "Wrong argument name H0 (possible names: M H n I lem ua ...)" after
+  dropping a declaration's `` `{H : Funext} `` (S15-18): the binders
+  after it that Rocq named automatically (`H0`, `H1`, ...) shift down by
+  one. Rename the caller's `(H0 := ...)` to the name the error lists, as
+  `Differential/HalfBoundary`'s `boundary_point_model` did (2026-11-20).

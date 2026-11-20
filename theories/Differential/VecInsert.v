@@ -130,7 +130,7 @@ Proof. reflexivity. Qed.
 
 (** A step [u] along [eᵢ] moves the inserted coordinate. *)
 Lemma vec_insert_shift `{ua : Univalence}
-  `{Funext} (k : nat) (i : Fin k.+1) (s u : R) (t : Fin k -> R)
+  (k : nat) (i : Fin k.+1) (s u : R) (t : Fin k -> R)
   : vec_insert k i s t + scalar u (fbasis k.+1 i) = vec_insert k i (s + u) t.
 Proof.
   apply path_forall. intro j. change (vec_insert k i s t j + u * kronecker k.+1 j i

@@ -49,13 +49,13 @@ Section FormFamily.
     := fun u y v => smooth_family U oU (fun z => w z v) (issmoothon_isckon U _ (hs v)) u y.
 
   Theorem isformpartialson_form_family `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {n k : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U) (w : form n k)
+      {n k : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U) (w : form n k)
       (hs : forall v, IsSmoothOn U (fun y => w y v))
       (K : nat) : IsFormPartialsOn U K w (form_family U oU w hs).
   Proof. intro v. exact (smooth_family_spec U oU _ _ K). Qed.
 
   Example form_family_nil `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {n k : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U) (w : form n k)
+      {n k : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U) (w : form n k)
       (hs : forall v, IsSmoothOn U (fun y => w y v))
       (y : fvec (R := R) n) (uy : U y) (v : Fin k -> fvec (R := R) n)
     : form_family U oU w hs nil y v = w y v
@@ -63,7 +63,7 @@ Section FormFamily.
 
   (** The first partials have smooth coefficients. *)
   Theorem issmoothon_form_family_partial `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {n k : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U) (w : form n k)
+      {n k : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U) (w : form n k)
       (hs : forall v, IsSmoothOn U (fun y => w y v)) (j : Fin n) (v : Fin k -> fvec (R := R) n)
     : IsSmoothOn U (fun y => (form_family U oU w hs) [j] y v).
   Proof.
@@ -77,7 +77,7 @@ Section FormFamily.
 End FormFamily.
 
 (** [d] of a family of forms with smooth coefficients has smooth coefficients. *)
-Theorem issmoothon_ext_deriv `{lem : ExcludedMiddle} `{ua : Univalence} `{Funext} {n k : nat}
+Theorem issmoothon_ext_deriv `{lem : ExcludedMiddle} `{ua : Univalence} {n k : nat}
   (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U) (D : Fin n -> form n k)
   (hD : forall j v, IsSmoothOn U (fun y => D j y v)) (v : Fin k.+1 -> fvec (R := R) n)
   : IsSmoothOn U (fun y => ext_deriv D y v).
@@ -94,7 +94,7 @@ Qed.
 
 (** If [a = τ* b] on [U], for a smooth [τ] and its Jacobian [J], then
     [d a = τ* (d b)] on [U], for any partials of [a] and [b]. *)
-Theorem ext_deriv_of_pullback_on `{lem : ExcludedMiddle} `{ua : Univalence} `{Funext} {n m k : nat}
+Theorem ext_deriv_of_pullback_on `{lem : ExcludedMiddle} `{ua : Univalence} {n m k : nat}
   (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
   (V : fvec (R := R) m -> HProp) (oV : IsOpenVec V)
   (tau : fvec (R := R) n -> fvec (R := R) m) (htau : MapsInto U V tau)

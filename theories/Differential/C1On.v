@@ -46,8 +46,6 @@ Local Open Scope hierarchy_scope.
 
 Section C1On.
 
-  Context `{Funext}.
-
   (** * 1. A derivative with continuous rows is [C¹] *)
 
   (** The [(i, j)] entry of a derivative's matrix is the [j]th partial of
@@ -94,8 +92,6 @@ End C1On.
 
 Section C1OnLEM.
 
-  Context `{Funext}.
-
   Theorem deriv_of_isckmapon `{lem : ExcludedMiddle} `{ua : Univalence}
       {n m : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
     (K : nat) (g : fvec (R := R) n -> fvec (R := R) m) (hg : IsCkMapOn U (S K) g)
@@ -133,6 +129,6 @@ End C1OnLEM.
 
 (** * 3. Examples *)
 
-Example isckmapon_idmap `{lem : ExcludedMiddle} `{ua : Univalence} `{Funext} (n : nat)
+Example isckmapon_idmap `{lem : ExcludedMiddle} `{ua : Univalence} (n : nat)
   : IsCkMapOn (fun _ : fvec (R := R) n => Build_HProp Unit) 1 idmap
   := fst (isc1diffeoon_isckmapon _ _ _ _ _ _ (IsC1DiffeoOn0 := isc1diffeoon_idmap n)).

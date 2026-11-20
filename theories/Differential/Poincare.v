@@ -66,7 +66,7 @@ Local Open Scope list_scope.
 
 Section Prepend.
 
-  Context `{Funext} {n : nat}.
+  Context {n : nat}.
 
   (** [d D y (a, v) = Σⱼ aⱼ D j y v - Σᵢ (-1)ⁱ Σⱼ vᵢⱼ D j y (a, v without i)]. *)
   Lemma ext_deriv_prepend `{lem : ExcludedMiddle} `{ua : Univalence}
@@ -112,7 +112,7 @@ End Prepend.
 
 Section Homotopy.
 
-  Context `{Funext} {n k : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U) (x0 : fvec (R := R) n)
+  Context {n k : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U) (x0 : fvec (R := R) n)
     (sU : IsStarShaped U x0) (w : form n k.+1) (hw : IsFormOn U w) (P : list (Fin n) -> form n k.+1).
 
   (** * 2. The derivative along the ray *)

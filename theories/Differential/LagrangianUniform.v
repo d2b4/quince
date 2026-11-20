@@ -38,8 +38,6 @@ Local Open Scope hierarchy_scope.
 
 Section Uniform.
 
-  Context `{Funext}.
-
   #[local] Existing Instance open_R.
 
   Lemma interval_uniform `{lem : ExcludedMiddle} `{ua : Univalence}

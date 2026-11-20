@@ -45,7 +45,7 @@ Local Open Scope hierarchy_scope.
 
 (** * 1. The partial derivative uniformly close along a curve *)
 
-Definition uniform_deriv_along `{lem : ExcludedMiddle} `{ua : Univalence} `{Funext} {n : nat}
+Definition uniform_deriv_along `{lem : ExcludedMiddle} `{ua : Univalence} {n : nat}
   (D : R -> fvec (R := R) n -> fvec (R := R) n -> fvec (R := R) n) (X : R -> fvec (R := R) n)
   (a b : R) : Type
   := forall k, 0 < k
@@ -55,7 +55,7 @@ Definition uniform_deriv_along `{lem : ExcludedMiddle} `{ua : Univalence} `{Fune
 
 Section LinearizeAlong.
 
-  Context `{Funext} {n : nat} (a b : R).
+  Context {n : nat} (a b : R).
 
   Local Notation V := (fvec (R := R) n).
   Local Notation nV := (inner_norm (dot (n := n))).
@@ -121,7 +121,7 @@ End LinearizeAlong.
 
 (** * 4. Examples *)
 
-Example uniform_deriv_along_at `{lem : ExcludedMiddle} `{ua : Univalence} `{Funext} {n : nat}
+Example uniform_deriv_along_at `{lem : ExcludedMiddle} `{ua : Univalence} {n : nat}
   (D : R -> fvec (R := R) n -> fvec (R := R) n -> fvec (R := R) n) (X : R -> fvec (R := R) n)
   (a b : R)
   : uniform_deriv_along D X a b
@@ -134,7 +134,7 @@ Example uniform_deriv_along_at `{lem : ExcludedMiddle} `{ua : Univalence} `{Fune
 (** A derivative constant in [z], as for the field [f (t, u) = u], is uniformly close along
     every curve. *)
 Example uniform_deriv_along_const `{lem : ExcludedMiddle} `{ua : Univalence}
-    `{Funext} {n : nat} (X : R -> fvec (R := R) n) (a b : R)
+    {n : nat} (X : R -> fvec (R := R) n) (a b : R)
   : uniform_deriv_along (fun _ _ v => v) X a b.
 Proof.
   intros k pk. refine (tr (1; (Rlt_0_1, fun t z v _ _ _ => _))).

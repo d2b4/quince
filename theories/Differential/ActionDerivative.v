@@ -50,7 +50,7 @@ Local Open Scope hierarchy_scope.
 
 Section Action.
 
-  Context `{Funext} (a b : R) (hab : a ≤ b).
+  Context (a b : R) (hab : a ≤ b).
 
   Local Notation nrm := (c1_norm a b hab).
 
@@ -224,12 +224,12 @@ End Action.
 (** * 3. Examples *)
 
 Example c1_action_const `{lem : ExcludedMiddle} `{ua : Univalence}
-    `{Funext} (a b : R) (hab : a ≤ b) (c : R)
+    (a b : R) (hab : a ≤ b) (c : R)
   (u : C1ab a b)
   : c1_action a b hab (fun _ _ _ => c) (cont3_const c) u = c * (b - a).
 Proof. exact (action_const c a b _ _ _). Qed.
 
-Example first_var_zero `{lem : ExcludedMiddle} `{ua : Univalence} `{Funext} (a b : R) (hab : a ≤ b)
+Example first_var_zero `{lem : ExcludedMiddle} `{ua : Univalence} (a b : R) (hab : a ≤ b)
   (y eta : C1ab a b)
   : first_var a b hab (fun _ _ _ => 0) (fun _ _ _ => 0) (cont3_const 0) (cont3_const 0) y eta
     = 0.

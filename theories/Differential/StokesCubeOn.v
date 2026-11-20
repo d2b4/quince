@@ -110,7 +110,7 @@ End Cube.
     cube, mapping [W] into [U], whose Jacobian is read from its
     partials. *)
 Definition IsStokesCubeOn `{lem : ExcludedMiddle} `{ua : Univalence}
-    `{Funext} {n k : nat} (U : fvec (R := R) n -> HProp)
+    {n k : nat} (U : fvec (R := R) n -> HProp)
   (c : singular_cube n k.+1) : Type
   := {W : fvec (R := R) k.+1 -> HProp & {Pc : Fin n -> list (Fin k.+1) -> fvec (R := R) k.+1 -> R
       & prod (prod (IsOpenVec W) (forall y, unit_cube k.+1 y -> W y))
@@ -147,7 +147,7 @@ End Chains.
 (** On all of [R]ⁿ, with [W] all of [R^(k+1)], the data of
     StokesChain's [IsStokesCube] give that of [IsStokesCubeOn]. *)
 Example isstokescubeon_full `{lem : ExcludedMiddle} `{ua : Univalence}
-    `{Funext} {n k : nat} (c : singular_cube n k.+1)
+    {n k : nat} (c : singular_cube n k.+1)
   (hc : IsStokesCube c)
   : IsStokesCubeOn (fun _ => Build_HProp Unit) c.
 Proof.

@@ -77,8 +77,6 @@ Example issmoothhalf_at `{lem : ExcludedMiddle} `{ua : Univalence}
 
 Section HalfSpace.
 
-  Context `{Funext}.
-
   (** ** Open subsets *)
 
   Lemma coord_sq_le_dot `{lem : ExcludedMiddle} `{ua : Univalence}

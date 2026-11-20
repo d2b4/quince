@@ -44,7 +44,7 @@ Local Open Scope hierarchy_scope.
 
 (** A form whose coefficients on the basis are smooth, read along a smooth map
     and on a smooth family of vectors, is smooth: expand it over the basis. *)
-Theorem issmoothon_form_family `{lem : ExcludedMiddle} `{ua : Univalence} `{Funext} {n m k : nat}
+Theorem issmoothon_form_family `{lem : ExcludedMiddle} `{ua : Univalence} {n m k : nat}
   (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U) (V : fvec (R := R) m -> HProp) (oV : IsOpenVec V)
   (tau : fvec (R := R) n -> fvec (R := R) m) (htau : MapsInto U V tau) (stau : IsSmoothMapOn U tau)
   (w : form m k) (hw : IsFormOn V w)

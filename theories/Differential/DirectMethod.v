@@ -89,7 +89,7 @@ Section DirectMethod.
   (** A sequence in a sublevel set has a subsequence and a point at
       which [J] is at most the values along it, up to any [eps]. *)
   Lemma sublevel_cluster `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} `{HasTrChoice0 : HasTrChoice 0 nat} {V : Type} `{H0 : Plus V} `{H1 : Zero V}
+      `{HasTrChoice0 : HasTrChoice 0 nat} {V : Type} `{H0 : Plus V} `{H1 : Zero V}
       `{H2 : Neg V} `{H3 : Scalar R V} (ip : V -> V -> R) `{IsHilbert0 : !IsHilbert V ip}
       (e : nat -> V) (he : IsDenseSeq (inner_dist ip) e) (J : V -> R) (hl : IsWeaklyLSC ip J)
       (hc : IsCoerciveFunctional ip J) (u : nat -> V) (t : R) (hu : forall n, J (u n) ≤ t)
@@ -109,7 +109,7 @@ Section DirectMethod.
       the sublevel set of [J x₀], and at a cluster point [x],
       [J x - 1 ≤ J (u (φ j)) < -j] for all large [j]. *)
   Lemma coercive_bounded_below `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} `{HasTrChoice0 : HasTrChoice 0 nat} {V : Type} `{H0 : Plus V} `{H1 : Zero V}
+      `{HasTrChoice0 : HasTrChoice 0 nat} {V : Type} `{H0 : Plus V} `{H1 : Zero V}
       `{H2 : Neg V} `{H3 : Scalar R V} (ip : V -> V -> R) `{IsHilbert0 : !IsHilbert V ip}
       (e : nat -> V) (he : IsDenseSeq (inner_dist ip) e) (J : V -> R) (hl : IsWeaklyLSC ip J)
       (hc : IsCoerciveFunctional ip J) (x0 : V) : merely {m : R & forall x, m ≤ J x}.
@@ -149,7 +149,7 @@ Section DirectMethod.
       with [eps = (J x - m)/2], [J x - eps ≤ J (u (φ j)) < m + eps] for
       large [j]. *)
   Theorem direct_method `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} `{HasTrChoice0 : HasTrChoice 0 nat} {V : Type} `{H0 : Plus V} `{H1 : Zero V}
+      `{HasTrChoice0 : HasTrChoice 0 nat} {V : Type} `{H0 : Plus V} `{H1 : Zero V}
       `{H2 : Neg V} `{H3 : Scalar R V} (ip : V -> V -> R) `{IsHilbert0 : !IsHilbert V ip}
       (e : nat -> V) (he : IsDenseSeq (inner_dist ip) e) (J : V -> R) (hl : IsWeaklyLSC ip J)
       (hc : IsCoerciveFunctional ip J) (x0 : V) : merely {x : V & forall z, J x ≤ J z}.

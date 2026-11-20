@@ -37,7 +37,7 @@ Local Open Scope list_scope.
 
 Section Segment.
 
-  Context `{Funext} {n k : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U) (eta : form n.+1 k).
+  Context {n k : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U) (eta : form n.+1 k).
 
   Local Notation D he := (fun i => form_family (cyl_over U) (isopenvec_cyl_over U oU) eta (snd he) [i]).
 
@@ -97,7 +97,7 @@ End Segment.
 
 Section Exact.
 
-  Context `{Funext} {n : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U).
+  Context {n : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U).
 
   Local Notation oC := (isopenvec_cyl_over U oU).
 

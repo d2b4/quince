@@ -36,8 +36,6 @@ Local Open Scope list_scope.
 
 Section Tower.
 
-  Context `{Funext}.
-
   Lemma fin_one_last (i : Fin 1) : i = fin_last.
   Proof. destruct i as [[] | []]. reflexivity. Qed.
 
@@ -73,7 +71,7 @@ End Tower.
 (** * 2. The smooth step *)
 
 Theorem smooth_step_smooth `{lem : ExcludedMiddle} `{ua : Univalence}
-    `{Funext} (U : fvec (R := R) 1 -> HProp)
+    (U : fvec (R := R) 1 -> HProp)
   : IsSmoothOn U (fun x => smooth_step (x fin_last)).
 Proof.
   refine (issmoothon_ext U _ _ (fun y _ => (smooth_step_deriv (y fin_last))^)
@@ -82,7 +80,7 @@ Qed.
 
 (** The coordinate of [R¹] is smooth, by the tower [t, 1, 0, 0, …]. *)
 Example issmoothon_coord_one `{lem : ExcludedMiddle} `{ua : Univalence}
-    `{Funext} (U : fvec (R := R) 1 -> HProp)
+    (U : fvec (R := R) 1 -> HProp)
   : IsSmoothOn U (fun x => x fin_last)
   := issmoothon_tower (fun k => match k with O => idmap | S O => fun _ => 1 | _ => fun _ => 0 end)
        (fun k t => match k with

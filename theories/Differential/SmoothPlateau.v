@@ -106,8 +106,6 @@ Qed.
 
 Section Smooth.
 
-  Context `{Funext}.
-
   Local Notation full := (fun _ : fvec (R := R) _ => Build_HProp Unit).
 
   Lemma issmoothon_step_of `{lem : ExcludedMiddle} `{ua : Univalence}

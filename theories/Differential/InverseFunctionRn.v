@@ -45,8 +45,6 @@ Local Open Scope hierarchy_scope.
 
 Section Rn.
 
-  Context `{Funext}.
-
   #[local] Existing Instance isinnerproduct_dot.
 
   (** * 1. Squared distances and distances *)

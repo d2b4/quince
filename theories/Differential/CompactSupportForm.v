@@ -33,10 +33,10 @@ Local Open Scope list_scope.
 (** * 1. Compact support *)
 
 (** [w] vanishes off a box. *)
-Definition HasCompactSupport `{ua : Univalence} `{Funext} {n k : nat} (w : form n k) : Type
+Definition HasCompactSupport `{ua : Univalence} {n k : nat} (w : form n k) : Type
   := merely {r : R & forall x, (vec_box (fun _ => - r) (fun _ => r) x -> Empty) -> forall v, w x v = 0}.
 
-Example hascompactsupport_at `{ua : Univalence} `{Funext} {n k : nat} (w : form n k)
+Example hascompactsupport_at `{ua : Univalence} {n k : nat} (w : form n k)
   : HasCompactSupport w
     = merely {r : R & forall x, (vec_box (fun _ => - r) (fun _ => r) x -> Empty) -> forall v, w x v = 0}
   := idpath.

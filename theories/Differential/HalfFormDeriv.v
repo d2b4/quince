@@ -35,7 +35,7 @@ Local Open Scope list_scope.
 
 Section Reading.
 
-  Context `{Funext} {n k : nat}.
+  Context {n k : nat}.
 
   Local Notation vec := (fvec (R := R) n.+1).
 
@@ -219,7 +219,7 @@ End Reading.
 
 Section ReadingSmooth.
 
-  Context `{Funext} {n k : nat} (A : fvec (R := R) n.+1 -> HProp) (a : form n.+1 k).
+  Context {n k : nat} (A : fvec (R := R) n.+1 -> HProp) (a : form n.+1 k).
 
   Local Notation Da oA ha := (half_ext_deriv A oA a ha).
 

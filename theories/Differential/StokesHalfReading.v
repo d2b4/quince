@@ -47,7 +47,7 @@ Local Notation full := (fun _ : fvec (R := R) _ => Build_HProp Unit).
 
 Section Readings.
 
-  Context `{Funext} {n k : nat} (A : fvec (R := R) n.+1 -> HProp).
+  Context {n k : nat} (A : fvec (R := R) n.+1 -> HProp).
 
   Local Notation vec := (fvec (R := R) n.+1).
 

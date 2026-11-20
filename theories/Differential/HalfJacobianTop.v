@@ -34,8 +34,6 @@ Local Open Scope hierarchy_scope.
 
 Section TopRow.
 
-  Context `{Funext}.
-
   (** * 1. A derivative with a maximum from the left *)
 
   Lemma deriv_nonneg_left_max `{lem : ExcludedMiddle} `{ua : Univalence}

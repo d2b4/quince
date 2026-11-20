@@ -38,7 +38,7 @@ Local Open Scope hierarchy_scope.
 
 Section Star.
 
-  Context `{Funext} {n : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
+  Context {n : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
     (x0 : fvec (R := R) n) (sU : IsStarShaped U x0).
 
   Local Notation oC := (isopenvec_cyl_over U oU).
@@ -162,6 +162,6 @@ End Star.
 
 (** The whole of [Rⁿ], star-shaped about any point, has no cohomology above degree [0]. *)
 Example contr_derham_full `{lem : ExcludedMiddle} `{ua : Univalence}
-    `{Funext} {n : nat} (x0 : fvec (R := R) n) (k : nat)
+    {n : nat} (x0 : fvec (R := R) n) (k : nat)
   : Contr (derham (fun _ : fvec (R := R) n => Build_HProp Unit) k.+1)
   := contr_derham_star _ isopenvec_full x0 (isstarshaped_full x0) k.

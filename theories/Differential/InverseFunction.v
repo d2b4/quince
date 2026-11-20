@@ -192,7 +192,7 @@ Section InverseFunction.
       `{IsNormed0 : !IsNormed E nE} `{IsNormed1 : !IsNormed F nF}
       (hr : forall u w, nE (u - x0) ≤ r -> nE (w - x0) ≤ r
           -> nF ((f u - A u) - (f w - A w)) ≤ (1 / (2 * (KB + 1))) * nE (u - w))
-      `{H7 : Funext} `{IsBanach0 : !IsBanach E nE} (y : F) (hy : nF (y - f x0) ≤ ift_radius)
+      `{IsBanach0 : !IsBanach E nE} (y : F) (hy : nF (y - f x0) ≤ ift_radius)
     : {p : cball nE x0 r & (ift_ball_step hr) y hy p = p}
     := banach_fixed_point (cball_dist nE x0 r) (1 / 2) (ift_ball_step hr y hy)
          (tr (cball_center nE x0 r (Rlt_le_incl _ _ pr))).
@@ -201,7 +201,7 @@ Section InverseFunction.
       `{IsNormed0 : !IsNormed E nE} `{IsNormed1 : !IsNormed F nF}
       (hr : forall u w, nE (u - x0) ≤ r -> nE (w - x0) ≤ r
           -> nF ((f u - A u) - (f w - A w)) ≤ (1 / (2 * (KB + 1))) * nE (u - w))
-      `{H7 : Funext} `{IsBanach0 : !IsBanach E nE} (y : F) : E
+      `{IsBanach0 : !IsBanach E nE} (y : F) : E
     := match Rle_lt_dec (nF (y - f x0)) ift_radius with
        | inl hy => (ift_fixed hr y hy).1.1
        | inr _ => x0
@@ -211,7 +211,7 @@ Section InverseFunction.
       `{IsNormed0 : !IsNormed E nE} `{IsNormed1 : !IsNormed F nF}
       (hr : forall u w, nE (u - x0) ≤ r -> nE (w - x0) ≤ r
           -> nF ((f u - A u) - (f w - A w)) ≤ (1 / (2 * (KB + 1))) * nE (u - w))
-      `{H7 : Funext} `{IsBanach0 : !IsBanach E nE} (y : F) (hy : nF (y - f x0) ≤ ift_radius)
+      `{IsBanach0 : !IsBanach E nE} (y : F) (hy : nF (y - f x0) ≤ ift_radius)
     : prod (prod (nE (ift_inverse hr y - x0) ≤ r) (f (ift_inverse hr y) = y))
         (forall x, nE (x - x0) ≤ r -> f x = y -> x = (ift_inverse hr) y).
   Proof.
@@ -231,7 +231,7 @@ End InverseFunction.
 (** With [r] halved, the closed ball sits inside the open ball of strict
     differentiability. *)
 Theorem inverse_function `{lem : ExcludedMiddle} `{ua : Univalence}
-    `{Funext} {E F : Type} `{Plus E, Zero E, Neg E, Scalar R E}
+    {E F : Type} `{Plus E, Zero E, Neg E, Scalar R E}
   `{Plus F, Zero F, Neg F, Scalar R F} (nE : E -> R) (nF : F -> R) `{!IsBanach E nE}
   `{!IsNormed F nF} (f : E -> F) (A : E -> F) (B : F -> E) `{!IsBoundedLinear (K := R) nE nF A}
   `{!IsBoundedLinear (K := R) nF nE B} (hBA : forall v, B (A v) = v)

@@ -126,7 +126,7 @@ Example open_half_model_at `{ua : Univalence} (n : nat) (V : half_model n -> HPr
 
 Section Model.
 
-  Context `{Funext} (n : nat).
+  Context (n : nat).
 
   Local Instance open_half_model_inst `{ua : Univalence} : Open (half_model n) := open_half_model n.
 

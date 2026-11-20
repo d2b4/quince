@@ -59,14 +59,14 @@ Example ishalfextension_at `{lem : ExcludedMiddle} `{ua : Univalence}
 
 (** [Da y] is [d F] at [y] for an extension of [a] at each [y] of [A]. *)
 Definition IsHalfExtDeriv `{lem : ExcludedMiddle} `{ua : Univalence}
-    `{Funext} {n k : nat} (A : fvec (R := R) n.+1 -> HProp) (a : form n.+1 k)
+    {n k : nat} (A : fvec (R := R) n.+1 -> HProp) (a : form n.+1 k)
   (Da : form n.+1 k.+1) : Type
   := forall y, A y -> merely {W : fvec (R := R) n.+1 -> HProp & {F : form n.+1 k
        & {P : list (Fin n.+1) -> form n.+1 k
           & prod (IsHalfExtension A a y W F P) (Da y = ext_deriv (fun j => P (j :: nil)) y)}}}.
 
 Example ishalfextderiv_at `{lem : ExcludedMiddle} `{ua : Univalence}
-    `{Funext} {n k : nat} (A : fvec (R := R) n.+1 -> HProp) (a : form n.+1 k)
+    {n k : nat} (A : fvec (R := R) n.+1 -> HProp) (a : form n.+1 k)
   (Da : form n.+1 k.+1)
   : IsHalfExtDeriv A a Da
     = forall y, A y -> merely {W : fvec (R := R) n.+1 -> HProp & {F : form n.+1 k
@@ -76,7 +76,7 @@ Example ishalfextderiv_at `{lem : ExcludedMiddle} `{ua : Univalence}
 
 Section Unique.
 
-  Context `{Funext} {n k : nat} (A : fvec (R := R) n.+1 -> HProp) (a : form n.+1 k).
+  Context {n k : nat} (A : fvec (R := R) n.+1 -> HProp) (a : form n.+1 k).
 
   (** * 2. The partials do not depend on the extension *)
 

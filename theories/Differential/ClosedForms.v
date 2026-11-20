@@ -38,7 +38,7 @@ Local Open Scope list_scope.
 
 Section Definitions.
 
-  Context `{Funext} {n : nat} (U : fvec (R := R) n -> HProp).
+  Context {n : nat} (U : fvec (R := R) n -> HProp).
 
   Definition form_sub {k : nat} (a b : form n k) : form n k := fun x v => a x v - b x v.
 
@@ -80,7 +80,7 @@ End Definitions.
 
 Section Deriv.
 
-  Context `{Funext} {n : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U).
+  Context {n : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U).
 
   Lemma isformderivon_partials `{lem : ExcludedMiddle} `{ua : Univalence}
       {k : nat} (K : nat) (w : form n k) (P : list (Fin n) -> form n k)

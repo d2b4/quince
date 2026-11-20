@@ -53,18 +53,18 @@ Local Open Scope hierarchy_scope.
 (** Within distance [r] of [X t], [f t] is [A t] up to [e] times the distance, for every [t] in
     [[a, b]]. *)
 Definition linearizes_along `{lem : ExcludedMiddle} `{ua : Univalence}
-    `{Funext} {n : nat} (f A : R -> fvec (R := R) n -> fvec (R := R) n)
+    {n : nat} (f A : R -> fvec (R := R) n -> fvec (R := R) n)
   (X : R -> fvec (R := R) n) (a b e r : R) : Type
   := forall t u, a ≤ t -> t ≤ b -> inner_norm dot (u - X t) ≤ r
      -> inner_norm dot (f t u - f t (X t) - A t (u - X t)) ≤ e * inner_norm dot (u - X t).
 
-Definition uniformly_linearized `{lem : ExcludedMiddle} `{ua : Univalence} `{Funext} {n : nat}
+Definition uniformly_linearized `{lem : ExcludedMiddle} `{ua : Univalence} {n : nat}
   (f A : R -> fvec (R := R) n -> fvec (R := R) n) (X : R -> fvec (R := R) n) (a b : R) : Type
   := forall e, 0 < e -> merely {r : R & prod (0 < r) (linearizes_along f A X a b e r)}.
 
 Section DependenceRemainder.
 
-  Context `{Funext} {n : nat} (a b : R) (hab : a ≤ b).
+  Context {n : nat} (a b : R) (hab : a ≤ b).
 
   Local Notation V := (fvec (R := R) n).
   Local Notation nV := (inner_norm (dot (n := n))).
@@ -252,14 +252,14 @@ End DependenceRemainder.
 (** * 4. Examples *)
 
 Example linearizes_along_at `{lem : ExcludedMiddle} `{ua : Univalence}
-    `{Funext} {n : nat} (f A : R -> fvec (R := R) n -> fvec (R := R) n)
+    {n : nat} (f A : R -> fvec (R := R) n -> fvec (R := R) n)
   (X : R -> fvec (R := R) n) (a b e r : R)
   : linearizes_along f A X a b e r
     = forall t u, a ≤ t -> t ≤ b -> inner_norm dot (u - X t) ≤ r
       -> inner_norm dot (f t u - f t (X t) - A t (u - X t)) ≤ e * inner_norm dot (u - X t)
   := idpath.
 
-Example uniformly_linearized_at `{lem : ExcludedMiddle} `{ua : Univalence} `{Funext} {n : nat}
+Example uniformly_linearized_at `{lem : ExcludedMiddle} `{ua : Univalence} {n : nat}
   (f A : R -> fvec (R := R) n -> fvec (R := R) n) (X : R -> fvec (R := R) n) (a b : R)
   : uniformly_linearized f A X a b
     = forall e, 0 < e -> merely {r : R & prod (0 < r) (linearizes_along f A X a b e r)}

@@ -42,12 +42,10 @@ Example fdrop_at {k : nat} (x : fvec (R := R) k.+1) (q : Fin k)
 
 Section Surgery.
 
-  Context `{Funext}.
-
-  Lemma fdrop_prepend {k : nat} (a : R) (t : fvec (R := R) k) : fdrop (fprepend a t) = t.
+  Lemma fdrop_prepend `{Funext} {k : nat} (a : R) (t : fvec (R := R) k) : fdrop (fprepend a t) = t.
   Proof. apply path_forall; intro q. exact (fprepend_skip a t q). Qed.
 
-  Lemma fprepend_fdrop {k : nat} (x : fvec (R := R) k.+1) : fprepend (x fin_zero) (fdrop x) = x.
+  Lemma fprepend_fdrop `{Funext} {k : nat} (x : fvec (R := R) k.+1) : fprepend (x fin_zero) (fdrop x) = x.
   Proof.
     apply path_forall. refine (fskip_cases k fin_zero _ _ _).
     - exact (fprepend_zero _ _).
@@ -55,7 +53,7 @@ Section Surgery.
   Qed.
 
   (** A point with [x₀ = 0] is the slice point of its last coordinates. *)
-  Lemma fprepend_zero_fdrop {k : nat} (x : fvec (R := R) k.+1) (h : x fin_zero = 0)
+  Lemma fprepend_zero_fdrop `{Funext} {k : nat} (x : fvec (R := R) k.+1) (h : x fin_zero = 0)
     : fprepend 0 (fdrop x) = x.
   Proof. rewrite <- h. exact (fprepend_fdrop x). Qed.
 
@@ -195,7 +193,7 @@ Section Chart.
 
   (** At a boundary point in the chart, [φ] has [x₀ = 0]. *)
   Lemma boundary_phi_slice `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {M : Type} `{H0 : Open M} {n : nat} {I : Type} (Uc : I -> M -> HProp)
+      {M : Type} `{H0 : Open M} {n : nat} {I : Type} (Uc : I -> M -> HProp)
       (phi : I -> M -> fvec (R := R) n.+1) (psi : I -> fvec (R := R) n.+1 -> M)
       (Vc : I -> fvec (R := R) n.+1 -> HProp) `{IsHalfAtlas0 : !IsHalfAtlas Uc phi psi Vc}
       (c : boundary_index Uc phi) (p : boundary_space Uc phi) (u : boundary_dom Uc phi c p)
@@ -205,7 +203,7 @@ Section Chart.
   Qed.
 
   Global Instance ischart_boundary `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {M : Type} `{H0 : Open M} {n : nat} {I : Type} (Uc : I -> M -> HProp)
+      {M : Type} `{H0 : Open M} {n : nat} {I : Type} (Uc : I -> M -> HProp)
       (phi : I -> M -> fvec (R := R) n.+1) (psi : I -> fvec (R := R) n.+1 -> M)
       (Vc : I -> fvec (R := R) n.+1 -> HProp) `{IsHalfAtlas0 : !IsHalfAtlas Uc phi psi Vc}
       (c : boundary_index Uc phi)

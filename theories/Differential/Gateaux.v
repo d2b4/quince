@@ -9,8 +9,9 @@
     [deriv_local_min]; so a Fréchet derivative is zero at a local extremum of [J]
     ([fderiv_local_min], [fderiv_local_max]).
 
-    The results take [ExcludedMiddle] but no choice. [Funext] enters only through [gateaux_unique],
-    whose conclusion is an equality of functions.
+    The results take [ExcludedMiddle] and, through the reals, [Univalence], but no choice. The
+    [Funext] of [gateaux_unique], whose conclusion is an equality of functions, comes from
+    [Univalence].
 
     Original; D. Liberzon, *Calculus of Variations and Optimal Control Theory*, the author's
     preliminary copy of the Princeton book, 1.3.2, p. 16 (the first variation as the derivative
@@ -54,7 +55,7 @@ Section Gateaux.
   Proof. rewrite (scalar_zero_l h). exact (monoid_unit_r y). Qed.
 
   Lemma gateaux_unique `{lem : ExcludedMiddle} `{ua : Univalence}
-      {E : Type} `{H : Plus E} `{H2 : Scalar R E} `{Funext} (J : E -> R) (y : E) (dJ dJ' : E -> R)
+      {E : Type} `{H : Plus E} `{H2 : Scalar R E} (J : E -> R) (y : E) (dJ dJ' : E -> R)
     (hJ : HasGateauxAt J y dJ) (hJ' : HasGateauxAt J y dJ')
     : dJ = dJ'.
   Proof.

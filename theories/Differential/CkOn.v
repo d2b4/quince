@@ -117,8 +117,6 @@ Proof. strip_truncations. destruct hf as [P hP]. exact (tr (P; hP K)). Qed.
 
 Section CkOn.
 
-  Context `{Funext}.
-
   (** * 2. The recursion through first partials *)
 
   (** The first partials of a [C^{K+1}] map exist and are continuous

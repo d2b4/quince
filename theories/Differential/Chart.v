@@ -93,7 +93,7 @@ End Charts.
 (** [Rⁿ] with its open sets [IsOpenVec], and the identity chart on it. *)
 Definition open_fvec (n : nat) : Open (fvec (R := R) n) := fun U => IsOpenVec U.
 
-Definition ischart_id `{lem : ExcludedMiddle} `{ua : Univalence} `{Funext} (n : nat)
+Definition ischart_id `{lem : ExcludedMiddle} `{ua : Univalence} (n : nat)
   : @IsChart (fvec (R := R) n) (open_fvec n) n (fun _ => Build_HProp Unit) idmap idmap
       (fun _ => Build_HProp Unit).
 Proof.
@@ -109,6 +109,6 @@ Proof.
 Defined. (* computes: the Example ischart_id_left *)
 
 Example ischart_id_left `{lem : ExcludedMiddle} `{ua : Univalence}
-    `{Funext} (n : nat) (x : fvec (R := R) n)
+    (n : nat) (x : fvec (R := R) n)
   : @chart_left _ (open_fvec n) n _ _ _ _ (ischart_id n) x tt = idpath
   := idpath.

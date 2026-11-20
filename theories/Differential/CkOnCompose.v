@@ -41,8 +41,6 @@ Local Open Scope hierarchy_scope.
 
 Section Leibniz.
 
-  Context `{Funext}.
-
   (** The Leibniz rule for one partial. *)
   Lemma rpartial_mult `{lem : ExcludedMiddle} `{ua : Univalence}
       {n : nat} (f g : fvec (R := R) n -> R) (y : fvec n) (j : Fin n)
@@ -60,8 +58,6 @@ End Leibniz.
 (** * 2. Products and composition *)
 
 Section CkOnLEM.
-
-  Context `{Funext}.
 
   (** A [C^{K+1}] map is continuous at each point of [U], as a map into
       [R¹]: its first partials are continuous there. *)

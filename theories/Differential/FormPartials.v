@@ -36,8 +36,6 @@ Local Open Scope hierarchy_scope.
 
 Section FiniteSums.
 
-  Context `{Funext}.
-
   Lemma continuous_at_vec_fsum `{lem : ExcludedMiddle} `{ua : Univalence}
       {X : Type} `{Finite X} {n m : nat}
     (F : X -> fvec (R := R) n -> fvec (R := R) m) (x : fvec n)
@@ -56,8 +54,6 @@ End FiniteSums.
 (** * 2. The partials of a form are forms *)
 
 Section FormPartials.
-
-  Context `{Funext}.
 
   (** Two maps equal on [U] have the same partials at points of [U]. *)
   Lemma rpartial_unique_on `{lem : ExcludedMiddle} `{ua : Univalence}

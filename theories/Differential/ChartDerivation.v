@@ -36,7 +36,7 @@ Local Open Scope hierarchy_scope.
 (** * 1. The partial of a smooth map, without choice *)
 
 Global Instance ishprop_rpartial_value `{lem : ExcludedMiddle} `{ua : Univalence}
-    `{Funext} {n : nat} (g : fvec (R := R) n -> R)
+    {n : nat} (g : fvec (R := R) n -> R)
   (y : fvec (R := R) n) (j : Fin n) : IsHProp {l : R & rpartial g y j l}.
 Proof.
   apply hprop_allpath. intros [l hl] [l' hl']. apply path_sigma_hprop.
@@ -45,7 +45,7 @@ Qed.
 
 (** A smooth map on an open [V] has its partials at the points of [V]. *)
 Definition rpartial_value `{lem : ExcludedMiddle} `{ua : Univalence}
-    `{Funext} {n : nat} (V : fvec (R := R) n -> HProp) (oV : IsOpenVec V)
+    {n : nat} (V : fvec (R := R) n -> HProp) (oV : IsOpenVec V)
   (g : fvec (R := R) n -> R) (hg : IsSmoothOn V g) (y : fvec (R := R) n) (v : V y) (j : Fin n)
   : {l : R & rpartial g y j l}.
 Proof.
@@ -56,7 +56,7 @@ Defined. (* computes: the Example rpartial_value_tr *)
 
 (** A family given outright gives its own first partial. *)
 Example rpartial_value_tr `{lem : ExcludedMiddle} `{ua : Univalence}
-    `{Funext} {n : nat} (V : fvec (R := R) n -> HProp) (oV : IsOpenVec V)
+    {n : nat} (V : fvec (R := R) n -> HProp) (oV : IsOpenVec V)
   (g : fvec (R := R) n -> R) (P : list (Fin n) -> fvec (R := R) n -> R)
   (hP : forall K, prod (IsIteratedPartialsOn V K g P) (PartialsContinuousOn V K P))
   (y : fvec (R := R) n) (v : V y) (j : Fin n)
@@ -65,7 +65,7 @@ Example rpartial_value_tr `{lem : ExcludedMiddle} `{ua : Univalence}
 
 Section ChartDerivation.
 
-  Context `{Funext} {M : Type} `{Open M} {n : nat} {I : Type} (Uc : I -> M -> HProp)
+  Context {M : Type} `{Open M} {n : nat} {I : Type} (Uc : I -> M -> HProp)
     (phi : I -> M -> fvec (R := R) n) (psi : I -> fvec (R := R) n -> M)
     (Vc : I -> fvec (R := R) n -> HProp).
 
@@ -120,7 +120,7 @@ End ChartDerivation.
 (** On [Rⁿ] with its identity chart, [∂/∂xʲ] of the coordinate [xᵏ] is
     [δₖⱼ]. *)
 Example chart_derivation_coord `{lem : ExcludedMiddle} `{ua : Univalence}
-    `{Funext} (n : nat) (y : fvec (R := R) n)
+    (n : nat) (y : fvec (R := R) n)
   (j k : Fin n)
   : (chart_derivation (A := issmoothatlas_id n) (fun _ _ => Build_HProp Unit)
        (fun _ => idmap) (fun _ => idmap) (fun _ _ => Build_HProp Unit)

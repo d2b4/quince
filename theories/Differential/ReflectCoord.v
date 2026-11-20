@@ -41,7 +41,7 @@ Proof. destruct b; cbn; cring_paths. Qed.
 
 Section Reflect.
 
-  Context `{Funext} {n : nat} (r : Fin n).
+  Context {n : nat} (r : Fin n).
 
   (** The factor on coordinate [a]: the sign of [b] at [r], and [1] elsewhere. *)
   Definition flip_coord (b : Bool) (a : Fin n) : R

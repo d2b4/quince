@@ -95,7 +95,7 @@ Example weak_lim_line `{lem : ExcludedMiddle} `{ua : Univalence}
 Proof. exact (weak_lim_const _ _). Qed.
 
 (** In [R]⁰ the zero sequence is dense, since every vector is zero. *)
-Example isdenseseq_fvec0 `{lem : ExcludedMiddle} `{ua : Univalence} `{Funext}
+Example isdenseseq_fvec0 `{lem : ExcludedMiddle} `{ua : Univalence}
   : IsDenseSeq (inner_dist (V := fvec 0) dot) (fun _ => zero).
 Proof.
   intros x eps he; apply tr; exists 0%nat; unfold inner_dist.

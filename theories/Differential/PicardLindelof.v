@@ -48,7 +48,7 @@ Local Open Scope hierarchy_scope.
 
 Section PicardBall.
 
-  Context `{lem : ExcludedMiddle} `{ua : Univalence} `{Funext} {n : nat} (a b : R) (hab : a ≤ b).
+  Context `{lem : ExcludedMiddle} `{ua : Univalence} {n : nat} (a b : R) (hab : a ≤ b).
 
   Local Notation V := (fvec (R := R) n).
   Local Notation nV := (inner_norm (dot (n := n))).
@@ -187,7 +187,7 @@ End PicardTime.
     in [B̄_δ (x₀)]. It differs from the theorem in three ways: [T₀] is [picard_time], smaller
     than his [min {T, δ / M}], so that [n L T₀ < 1]; [f] is continuous on all of [R × Rⁿ], his
     case [U = Rⁿ⁺¹]; and only the interval forward of [t₀] is treated. *)
-Theorem picard_lindelof `{lem : ExcludedMiddle} `{ua : Univalence} `{Funext} {n : nat}
+Theorem picard_lindelof `{lem : ExcludedMiddle} `{ua : Univalence} {n : nat}
   (f : R -> fvec (R := R) n -> fvec (R := R) n) (cf : IsContinuousField f) (t0 : R)
   (x0 : fvec (R := R) n) (T delta M L : R) (T0 : 0 < T) (delta0 : 0 < delta) (M0 : 0 ≤ M)
   (L0 : 0 ≤ L)
@@ -217,7 +217,7 @@ Qed.
 (** * 4. Examples *)
 
 Example picard_center_at `{lem : ExcludedMiddle} `{ua : Univalence}
-    `{Funext} {n : nat} (a b : R) (x0 : fvec (R := R) n)
+    {n : nat} (a b : R) (x0 : fvec (R := R) n)
   (t : {s : R & closed_interval a b s})
   : picard_center a b x0 t = x0
   := idpath.

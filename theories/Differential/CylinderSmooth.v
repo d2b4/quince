@@ -29,7 +29,7 @@ Local Open Scope list_scope.
 
 Section CylinderSmooth.
 
-  Context `{Funext} {n : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U).
+  Context {n : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U).
 
   Local Notation oC := (isopenvec_cyl_over U oU).
 

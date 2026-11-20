@@ -36,7 +36,7 @@ Local Open Scope hierarchy_scope.
 
 Section HalfHull.
 
-  Context `{Funext} {n : nat}.
+  Context {n : nat}.
 
   Local Notation vec := (fvec (R := R) n.+1).
 

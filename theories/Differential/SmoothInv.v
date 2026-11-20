@@ -75,8 +75,6 @@ Example pos_line_at (y : fvec (R := R) 1) : pos_line y = Build_HProp (0 < y fin_
 
 Section Smooth.
 
-  Context `{Funext}.
-
   Lemma isopenvec_pos_line `{lem : ExcludedMiddle} `{ua : Univalence} : IsOpenVec pos_line.
   Proof. exact (isopenvec_cylinder fin_last _ (open_R_gt 0)). Qed.
 

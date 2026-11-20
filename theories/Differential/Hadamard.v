@@ -48,7 +48,7 @@ Local Open Scope list_scope.
 
 Section Hadamard.
 
-  Context `{Funext} {n : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U) (c : fvec (R := R) n)
+  Context {n : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U) (c : fvec (R := R) n)
     (sU : IsStarShaped U c) (f : fvec (R := R) n -> R) (Q : list (Fin n) -> fvec (R := R) n -> R).
 
   (** * 1. Continuity of the family *)
@@ -189,7 +189,7 @@ End Hadamard.
 (** * 4. Hadamard's lemma *)
 
 Theorem hadamard `{lem : ExcludedMiddle} `{ua : Univalence}
-    `{Funext} {n : nat} (U : fvec (R := R) n -> HProp)
+    {n : nat} (U : fvec (R := R) n -> HProp)
   (oU : IsOpenVec U) (c : fvec (R := R) n) (sU : IsStarShaped U c) (f : fvec (R := R) n -> R)
   (hf : IsSmoothOn U f)
   : merely {g : Fin n -> fvec (R := R) n -> R

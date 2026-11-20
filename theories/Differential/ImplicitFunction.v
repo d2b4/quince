@@ -48,7 +48,7 @@ Local Open Scope hierarchy_scope.
 (** * 1. The implicit function theorem *)
 
 Theorem implicit_function `{lem : ExcludedMiddle} `{ua : Univalence}
-  `{Funext} {E F G : Type} `{Plus E, Zero E, Neg E, Scalar R E}
+  {E F G : Type} `{Plus E, Zero E, Neg E, Scalar R E}
   `{Plus F, Zero F, Neg F, Scalar R F} `{Plus G, Zero G, Neg G, Scalar R G} (nE : E -> R)
   (nF : F -> R) (nG : G -> R) `{!IsBanach E nE} `{!IsBanach F nF} `{!IsNormed G nG}
   (f : E * F -> G) (D : E * F -> G) (C : G -> F)
@@ -104,7 +104,7 @@ Qed.
 (** With derivatives [L z] near [(a, b)] tending to [D], as the hint's
     statement has it; [strict_of_deriv] gives the strictness. *)
 Corollary implicit_function_of_deriv `{lem : ExcludedMiddle} `{ua : Univalence}
-  `{Funext} {E F G : Type} `{Plus E, Zero E, Neg E, Scalar R E}
+  {E F G : Type} `{Plus E, Zero E, Neg E, Scalar R E}
   `{Plus F, Zero F, Neg F, Scalar R F} `{Plus G, Zero G, Neg G, Scalar R G} (nE : E -> R)
   (nF : F -> R) (nG : G -> R) `{!IsBanach E nE} `{!IsBanach F nF} `{!IsNormed G nG}
   (f : E * F -> G) (L : E * F -> E * F -> G) (D : E * F -> G) (C : G -> F)

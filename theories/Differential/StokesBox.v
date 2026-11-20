@@ -61,12 +61,12 @@ Local Open Scope list_scope.
 (** * 1. The partial along one place *)
 
 Definition unit_cube `{ua : Univalence}
-    `{Funext} (n : nat) : (Fin n -> R) -> HProp := vec_box (fun _ => 0) (fun _ => 1).
+    (n : nat) : (Fin n -> R) -> HProp := vec_box (fun _ => 0) (fun _ => 1).
 
 (** The converse of Analysis/ChainRule's [derivable_pt_lim_shift] at
     [0]. *)
 Lemma derivable_pt_lim_unshift `{lem : ExcludedMiddle} `{ua : Univalence}
-    `{Funext} (G : R -> R) (s l : R)
+    (G : R -> R) (s l : R)
   (h : derivable_pt_lim (fun u => G (s + u)) 0 l) : derivable_pt_lim G s l.
 Proof.
   refine (transport (fun F => limit_pt F 0 l) (path_forall _ _ (fun u => _)) h).
@@ -239,5 +239,5 @@ End Cases.
 (** * 4. Examples *)
 
 (** The origin is a corner of the unit cube. *)
-Example unit_cube_zero `{ua : Univalence} `{Funext} : unit_cube 2 (fun _ => 0).
+Example unit_cube_zero `{ua : Univalence} : unit_cube 2 (fun _ => 0).
 Proof. intro i. exact (Rle_refl _, Rlt_le_incl _ _ Rlt_0_1). Qed.

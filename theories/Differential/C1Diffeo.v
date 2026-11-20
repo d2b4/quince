@@ -80,7 +80,7 @@ End Diffeo.
 
 (** * 3. Examples *)
 
-Definition isc1diffeoon_idmap `{lem : ExcludedMiddle} `{ua : Univalence} `{Funext} (n : nat)
+Definition isc1diffeoon_idmap `{lem : ExcludedMiddle} `{ua : Univalence} (n : nat)
   : IsC1DiffeoOn (n := n) (fun _ => Build_HProp Unit) (fun _ => Build_HProp Unit) idmap idmap
       (fun _ => identity_matrix n) (fun _ => identity_matrix n).
 Proof.

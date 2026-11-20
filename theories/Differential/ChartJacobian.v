@@ -36,7 +36,7 @@ Local Open Scope hierarchy_scope.
 
 (** [∂ₖ(g ∘ f)(x) = Σₗ ∂ₗg(f x) ∂ₖfₗ(x)], for any values of the partials. *)
 Lemma rpartial_compose_value `{lem : ExcludedMiddle} `{ua : Univalence}
-    `{Funext} {n m : nat} (U : fvec (R := R) n -> HProp)
+    {n m : nat} (U : fvec (R := R) n -> HProp)
   (oU : IsOpenVec U) (V : fvec (R := R) m -> HProp) (oV : IsOpenVec V)
   (f : fvec (R := R) n -> fvec (R := R) m) (g : fvec (R := R) m -> R) (hfU : MapsInto U V f)
   (hf : IsSmoothMapOn U f) (hg : IsSmoothOn V g) (x : fvec n) (u : U x) (k : Fin n)

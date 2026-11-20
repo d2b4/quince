@@ -61,7 +61,7 @@ Example issmoothmap_at `{lem : ExcludedMiddle} `{ua : Univalence}
 
 (** The identity reads as the transitions. *)
 Lemma issmoothmap_idmap `{lem : ExcludedMiddle} `{ua : Univalence}
-    `{Funext} {M : Type} `{Open M} {n : nat} {I : Type}
+    {M : Type} `{Open M} {n : nat} {I : Type}
   (Uc : I -> M -> HProp) (phi : I -> M -> fvec (R := R) n) (psi : I -> fvec (R := R) n -> M)
   (Vc : I -> fvec (R := R) n -> HProp) `{!IsSmoothAtlas Uc phi psi Vc}
   : IsSmoothMap psi Vc Uc phi idmap.
@@ -71,7 +71,7 @@ Proof. exact (fun V oV => oV, fun i j => atlas_smooth i j). Qed.
 
 Section Compose.
 
-  Context `{Funext} {M N P : Type} `{Open M} `{Open N} `{Open P} {n m p : nat} {I J L : Type}
+  Context {M N P : Type} `{Open M} `{Open N} `{Open P} {n m p : nat} {I J L : Type}
     (Uc : I -> M -> HProp) (phi : I -> M -> fvec (R := R) n) (psi : I -> fvec (R := R) n -> M)
     (Vc : I -> fvec (R := R) n -> HProp) (Uc' : J -> N -> HProp) (phi' : J -> N -> fvec (R := R) m)
     (psi' : J -> fvec (R := R) m -> N) (Vc' : J -> fvec (R := R) m -> HProp).
@@ -156,7 +156,7 @@ End Compose.
 (** * 3. Examples *)
 
 (** The identity of [Rⁿ], with its one chart, is smooth. *)
-Example issmoothmap_idmap_fvec `{lem : ExcludedMiddle} `{ua : Univalence} `{Funext} (n : nat)
+Example issmoothmap_idmap_fvec `{lem : ExcludedMiddle} `{ua : Univalence} (n : nat)
   : @IsSmoothMap _ _ (fvec (R := R) n) (fvec (R := R) n) (open_fvec n) (open_fvec n) n n Unit Unit
       (fun _ => idmap) (fun _ _ => Build_HProp Unit) (fun _ _ => Build_HProp Unit)
       (fun _ => idmap) idmap

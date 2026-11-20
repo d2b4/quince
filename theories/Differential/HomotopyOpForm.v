@@ -35,7 +35,7 @@ Local Open Scope list_scope.
 
 Section IntegralForm.
 
-  Context `{Funext} {n k : nat}.
+  Context {n k : nat}.
 
   (** [I u = ∫₀¹ F t u dt], with each [F t] multilinear and alternating
       on [[0, 1]], is multilinear and alternating. *)
@@ -73,7 +73,7 @@ End IntegralForm.
 
 Section Partials.
 
-  Context `{Funext} {n k : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U) (x0 : fvec (R := R) n)
+  Context {n k : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U) (x0 : fvec (R := R) n)
     (sU : IsStarShaped U x0) (w : form n k.+1) (hw : IsFormOn U w) (P : list (Fin n) -> form n k.+1).
 
   (** The integrand of [K w]'s partial along [j] at [x]. *)

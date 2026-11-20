@@ -125,8 +125,6 @@ Defined. (* data: local_family reads its value *)
 
 Section Glue.
 
-  Context `{Funext}.
-
   (** The glued family: [local_value] on [U], [0] off it. *)
   Definition local_family `{lem : ExcludedMiddle} `{ua : Univalence}
       {n : nat} (U : fvec (R := R) n -> HProp) (f : fvec (R := R) n -> R)

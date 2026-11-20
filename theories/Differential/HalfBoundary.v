@@ -38,8 +38,6 @@ Local Open Scope hierarchy_scope.
 
 Section Boundary.
 
-  Context `{Funext}.
-
   (** * 1. Smooth inverses preserve the boundary *)
 
   Lemma hashalfjacobian_identity `{lem : ExcludedMiddle} `{ua : Univalence}
@@ -173,13 +171,13 @@ End Boundary.
 
 Section Model.
 
-  Context `{Funext} (n : nat).
+  Context (n : nat).
 
   Example boundary_point_model `{lem : ExcludedMiddle} `{ua : Univalence} (x : half_model n)
     : boundary_point (I := Unit) (fun _ (_ : half_model n) => Build_HProp Unit) (fun _ => pr1) x
       <-> x.1 fin_zero = 0.
   Proof.
-    exact (boundary_point_chart (M := half_model n) (H0 := open_half_model n)
+    exact (boundary_point_chart (M := half_model n) (H := open_half_model n)
              (fun _ _ => Build_HProp Unit) (fun _ => pr1) (fun _ => half_model_psi n)
              (fun _ => halfspace n) tt x tt).
   Qed.

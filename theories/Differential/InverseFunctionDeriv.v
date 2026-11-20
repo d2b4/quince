@@ -60,7 +60,7 @@ End Telescope.
 
 Section InverseFunctionDeriv.
 
-  Context `{Funext} {E F : Type} `{Plus E} `{Zero E} `{Neg E} `{Scalar R E} `{Plus F} `{Zero F} `{Neg F}
+  Context {E F : Type} `{Plus E} `{Zero E} `{Neg E} `{Scalar R E} `{Plus F} `{Zero F} `{Neg F}
     `{Scalar R F} (nE : E -> R) (nF : F -> R) (f : E -> F) (A : E -> F) (B : F -> E)
     `{!IsBoundedLinear (K := R) nE nF A} `{!IsBoundedLinear (K := R) nF nE B}
     (hBA : forall v, B (A v) = v) (hAB : forall w, A (B w) = w) (KB : R) (hK0 : 0 ≤ KB)
@@ -186,7 +186,7 @@ End InverseFunctionDeriv.
     [inverse_function]'s local inverse, differentiable at [f x₀] with
     derivative [B = A⁻¹]. *)
 Theorem inverse_function_fderiv `{lem : ExcludedMiddle} `{ua : Univalence}
-    `{Funext} {E F : Type} `{Plus E, Zero E, Neg E, Scalar R E}
+    {E F : Type} `{Plus E, Zero E, Neg E, Scalar R E}
   `{Plus F, Zero F, Neg F, Scalar R F} (nE : E -> R) (nF : F -> R) `{!IsBanach E nE}
   `{!IsNormed F nF} (f : E -> F) (A : E -> F) (B : F -> E) `{!IsBoundedLinear (K := R) nE nF A}
   `{!IsBoundedLinear (K := R) nF nE B} (hBA : forall v, B (A v) = v)

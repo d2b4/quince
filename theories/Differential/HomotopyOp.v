@@ -58,7 +58,7 @@ Definition IsHomotopyOp {n k : nat} (U : fvec (R := R) n -> HProp) (x0 : fvec (R
 
 Section Operator.
 
-  Context `{Funext} {n k : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U) (x0 : fvec (R := R) n)
+  Context {n k : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U) (x0 : fvec (R := R) n)
     (sU : IsStarShaped U x0) (w : form n k.+1) (P : list (Fin n) -> form n k.+1).
 
   (** The first partials of [w] are continuous on [U]. *)
@@ -233,7 +233,7 @@ Example ishomotopyop_at {n k : nat} (U : fvec (R := R) n -> HProp) (x0 : fvec (R
 
 (** [K] sends the zero form to the zero form. *)
 Example ishomotopyop_zero `{lem : ExcludedMiddle} `{ua : Univalence}
-    `{Funext} {n k : nat} (U : fvec (R := R) n -> HProp)
+    {n k : nat} (U : fvec (R := R) n -> HProp)
   (x0 : fvec (R := R) n)
   : IsHomotopyOp (k := k) U x0 (fun _ _ => 0) (fun _ _ => 0).
 Proof.

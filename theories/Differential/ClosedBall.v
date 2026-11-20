@@ -52,8 +52,6 @@ Example vec_closed_ball_at `{ua : Univalence} {n : nat} (c y : fvec (R := R) n) 
 
 Section ClosedBall.
 
-  Context `{Funext}.
-
   (** * 2. Its complement is open *)
 
   Theorem isopenvec_closed_ball_compl `{lem : ExcludedMiddle} `{ua : Univalence}
@@ -121,8 +119,6 @@ Example vec_open_ball_at {n : nat} (c y : fvec (R := R) n) (r : R)
   := idpath.
 
 Section OpenBall.
-
-  Context `{Funext}.
 
   (** The preimage of the half-line [s < r²] under [y ↦ |y - c|²]. *)
   Theorem isopenvec_open_ball `{lem : ExcludedMiddle} `{ua : Univalence}

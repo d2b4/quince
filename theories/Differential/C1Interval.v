@@ -59,7 +59,7 @@ Example isc1ab_zero `{lem : ExcludedMiddle} `{ua : Univalence}
 
 Section C1Interval.
 
-  Context `{Funext} (a b : R).
+  Context (a b : R).
 
   Global Instance ishprop_isc1ab `{lem : ExcludedMiddle} `{ua : Univalence}
       (f df : R -> R) : IsHProp (IsC1ab a b f df).

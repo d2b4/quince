@@ -77,8 +77,6 @@ Qed.
 
 Section Wedge.
 
-  Context `{Funext}.
-
   Definition wedge `{lem : ExcludedMiddle} `{ua : Univalence}
       {n k l : nat} (a : form n k) (b : form n l) : form n (l + k)%nat
     := fun x => wedge_alt (a x) (b x).
@@ -114,8 +112,6 @@ End Wedge.
 (** * 4. Examples *)
 
 Section Examples.
-
-  Context `{Funext}.
 
   (** [dx j] reads the [j]-th coordinate of its one vector. *)
   Example dx_apply (x : fvec (R := R) 2) (v : Fin 1 -> fvec (R := R) 2)

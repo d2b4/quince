@@ -34,8 +34,6 @@ Local Open Scope hierarchy_scope.
 
 Section Agreement.
 
-  Context `{Funext}.
-
   #[local] Existing Instance isinnerproduct_dot.
 
   Global Instance isnormed_dot `{lem : ExcludedMiddle} `{ua : Univalence}

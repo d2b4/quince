@@ -38,8 +38,6 @@ Local Open Scope hierarchy_scope.
 
 Section BoundaryAtlas.
 
-  Context `{Funext}.
-
   Lemma issmoothmapon_fprepend `{lem : ExcludedMiddle} `{ua : Univalence}
       {k : nat} (U : fvec (R := R) k -> HProp) (oU : IsOpenVec U)
     : IsSmoothMapOn U (fun t => fprepend (0 : R) t).
@@ -142,7 +140,7 @@ End Boundary.
 
 (** * 3. The half-space *)
 
-Example boundary_cod_model `{ua : Univalence} `{Funext} (n : nat)
+Example boundary_cod_model `{ua : Univalence} (n : nat)
   (c : boundary_index (I := Unit) (fun _ (_ : half_model n) => Build_HProp Unit) (fun _ => pr1))
   (t : fvec (R := R) n)
   : boundary_cod (fun _ (_ : half_model n) => Build_HProp Unit) (fun _ => pr1) (fun _ => halfspace n) c t.

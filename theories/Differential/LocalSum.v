@@ -71,7 +71,7 @@ Example stop_value_zero `{ua : Univalence}
 
 Section LocalSum.
 
-  Context `{Funext} {M : Type} `{IsTopology M} {n : nat} {I : Type} (Uc : I -> M -> HProp)
+  Context {M : Type} `{IsTopology M} {n : nat} {I : Type} (Uc : I -> M -> HProp)
     (phi : I -> M -> fvec (R := R) n) (psi : I -> fvec (R := R) n -> M)
     (Vc : I -> fvec (R := R) n -> HProp).
 

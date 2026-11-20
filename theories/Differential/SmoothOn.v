@@ -103,8 +103,6 @@ Example smooth_value_tr `{lem : ExcludedMiddle} `{ua : Univalence}
 
 Section SmoothOn.
 
-  Context `{Funext}.
-
   (** The glued family: [smooth_value] on [U], [0] off it. *)
   Definition smooth_family `{lem : ExcludedMiddle} `{ua : Univalence}
       {n : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)

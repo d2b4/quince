@@ -102,19 +102,19 @@ Section WeakCompact.
   Qed.
 
   Definition weak_index `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {V : Type} `{H0 : Plus V} `{H1 : Zero V} `{H2 : Neg V} `{H3 : Scalar R V}
+      {V : Type} `{H0 : Plus V} `{H1 : Zero V} `{H2 : Neg V} `{H3 : Scalar R V}
       (ip : V -> V -> R) `{IsHilbert0 : !IsHilbert V ip} (e : nat -> V) (u : nat -> V) (M : R)
       (hb : forall n, inner_norm ip (u n) ≤ M) : nat -> nat
     := (diagonal_subsequence (inner_scaled ip e u) M (inner_scaled_bound ip e u M hb)).1.
 
   Lemma weak_index_increasing `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {V : Type} `{H0 : Plus V} `{H1 : Zero V} `{H2 : Neg V} `{H3 : Scalar R V}
+      {V : Type} `{H0 : Plus V} `{H1 : Zero V} `{H2 : Neg V} `{H3 : Scalar R V}
       (ip : V -> V -> R) `{IsHilbert0 : !IsHilbert V ip} (e : nat -> V) (u : nat -> V) (M : R)
       (hb : forall n, inner_norm ip (u n) ≤ M) : increasing_index (weak_index ip e u M hb).
   Proof. exact (fst (diagonal_subsequence _ _ (inner_scaled_bound ip e u M hb)).2). Qed.
 
   Lemma weak_index_cv `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {V : Type} `{H0 : Plus V} `{H1 : Zero V} `{H2 : Neg V} `{H3 : Scalar R V}
+      {V : Type} `{H0 : Plus V} `{H1 : Zero V} `{H2 : Neg V} `{H3 : Scalar R V}
       (ip : V -> V -> R) `{IsHilbert0 : !IsHilbert V ip} (e : nat -> V) (u : nat -> V) (M : R)
       (hb : forall n, inner_norm ip (u n) ≤ M) (k : nat)
     : {l : R & Un_cv (fun j => ip (e k) (u (weak_index ip e u M hb j))) l}.
@@ -141,7 +141,7 @@ Section WeakCompact.
       [⟨z, u n⟩] stays within [eps / 2 / 2] of [⟨e k, u n⟩], which is
       Cauchy along the index. *)
   Lemma weak_cauchy `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {V : Type} `{H0 : Plus V} `{H1 : Zero V} `{H2 : Neg V} `{H3 : Scalar R V}
+      {V : Type} `{H0 : Plus V} `{H1 : Zero V} `{H2 : Neg V} `{H3 : Scalar R V}
       (ip : V -> V -> R) `{IsHilbert0 : !IsHilbert V ip} (e : nat -> V)
       (he : IsDenseSeq (inner_dist ip) e) (u : nat -> V) (M : R)
       (hb : forall n, inner_norm ip (u n) ≤ M)
@@ -175,14 +175,14 @@ Section WeakCompact.
   (** * 3. The limit functional *)
 
   Definition weak_value `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {V : Type} `{H0 : Plus V} `{H1 : Zero V} `{H2 : Neg V} `{H3 : Scalar R V}
+      {V : Type} `{H0 : Plus V} `{H1 : Zero V} `{H2 : Neg V} `{H3 : Scalar R V}
       (ip : V -> V -> R) `{IsHilbert0 : !IsHilbert V ip} (e : nat -> V)
       (he : IsDenseSeq (inner_dist ip) e) (u : nat -> V) (M : R)
       (hb : forall n, inner_norm ip (u n) ≤ M)
       (z : V) : R := (R_complete _ (weak_cauchy ip e he u M hb z)).1.
 
   Example weak_value_cv `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {V : Type} `{H0 : Plus V} `{H1 : Zero V} `{H2 : Neg V} `{H3 : Scalar R V}
+      {V : Type} `{H0 : Plus V} `{H1 : Zero V} `{H2 : Neg V} `{H3 : Scalar R V}
       (ip : V -> V -> R) `{IsHilbert0 : !IsHilbert V ip} (e : nat -> V)
       (he : IsDenseSeq (inner_dist ip) e) (u : nat -> V) (M : R)
       (hb : forall n, inner_norm ip (u n) ≤ M) (z : V)
@@ -191,7 +191,7 @@ Section WeakCompact.
 
   (** Limits of sums and of scalar multiples. *)
   Global Instance ismodulehom_weak_value `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {V : Type} `{H0 : Plus V} `{H1 : Zero V} `{H2 : Neg V} `{H3 : Scalar R V}
+      {V : Type} `{H0 : Plus V} `{H1 : Zero V} `{H2 : Neg V} `{H3 : Scalar R V}
       (ip : V -> V -> R) `{IsHilbert0 : !IsHilbert V ip} (e : nat -> V)
       (he : IsDenseSeq (inner_dist ip) e) (u : nat -> V) (M : R)
       (hb : forall n, inner_norm ip (u n) ≤ M) : IsModuleHom (R := R) (weak_value ip e he u M hb).
@@ -209,7 +209,7 @@ Section WeakCompact.
 
   (** [|lim ⟨z, u n⟩| ≤ M ‖z‖], since every [|⟨z, u n⟩| ≤ ‖z‖ M]. *)
   Lemma isbounded_weak_value `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} {V : Type} `{H0 : Plus V} `{H1 : Zero V} `{H2 : Neg V} `{H3 : Scalar R V}
+      {V : Type} `{H0 : Plus V} `{H1 : Zero V} `{H2 : Neg V} `{H3 : Scalar R V}
       (ip : V -> V -> R) `{IsHilbert0 : !IsHilbert V ip} (e : nat -> V)
       (he : IsDenseSeq (inner_dist ip) e) (u : nat -> V) (M : R)
       (hb : forall n, inner_norm ip (u n) ≤ M) : IsBounded ip (weak_value ip e he u M hb).
@@ -226,7 +226,7 @@ Section WeakCompact.
   (** * 4. Weak compactness *)
 
   Theorem weak_compact `{lem : ExcludedMiddle} `{ua : Univalence}
-      `{H : Funext} `{HasTrChoice0 : HasTrChoice 0 nat} {V : Type} `{H0 : Plus V} `{H1 : Zero V}
+      `{HasTrChoice0 : HasTrChoice 0 nat} {V : Type} `{H0 : Plus V} `{H1 : Zero V}
       `{H2 : Neg V} `{H3 : Scalar R V} (ip : V -> V -> R) `{IsHilbert0 : !IsHilbert V ip}
       (e : nat -> V) (he : IsDenseSeq (inner_dist ip) e) (u : nat -> V) (M : R)
       (hb : forall n, inner_norm ip (u n) ≤ M)

@@ -27,7 +27,7 @@ Local Open Scope hierarchy_scope.
 
 Section TangentMap.
 
-  Context `{Funext} {M N : Type} `{Open M} `{Open N} {n m : nat} {I J : Type} (Uc : I -> M -> HProp)
+  Context {M N : Type} `{Open M} `{Open N} {n m : nat} {I J : Type} (Uc : I -> M -> HProp)
     (phi : I -> M -> fvec (R := R) n) (psi : I -> fvec (R := R) n -> M)
     (Vc : I -> fvec (R := R) n -> HProp) (Uc' : J -> N -> HProp) (phi' : J -> N -> fvec (R := R) m)
     (psi' : J -> fvec (R := R) m -> N) (Vc' : J -> fvec (R := R) m -> HProp) (F : M -> N).
@@ -85,7 +85,7 @@ End TangentMap.
 
 Section Functorial.
 
-  Context `{Funext} {M N P : Type} `{Open M} `{Open N} `{Open P} {n m l : nat} {I J L : Type}
+  Context {M N P : Type} `{Open M} `{Open N} `{Open P} {n m l : nat} {I J L : Type}
     (Uc : I -> M -> HProp) (phi : I -> M -> fvec (R := R) n) (psi : I -> fvec (R := R) n -> M)
     (Vc : I -> fvec (R := R) n -> HProp) (Uc' : J -> N -> HProp) (phi' : J -> N -> fvec (R := R) m)
     (psi' : J -> fvec (R := R) m -> N) (Vc' : J -> fvec (R := R) m -> HProp)

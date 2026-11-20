@@ -69,7 +69,7 @@ Definition cube_integral `{lem : ExcludedMiddle} `{ua : Univalence} {n k : nat}
        (fun t => rind (unit_cube k) t * pullback c J w t (fun q => fbasis k q)).
 
 Lemma pullback_face `{ua : Univalence}
-    `{Funext} {n k : nat} (c : fvec (R := R) k.+1 -> fvec (R := R) n)
+    {n k : nat} (c : fvec (R := R) k.+1 -> fvec (R := R) n)
   (J : fvec (R := R) k.+1 -> matrix (R := R) n k.+1) (w : form n k) (i : Fin k.+1) (e : R)
   (t : fvec (R := R) k)
   : pullback (face c i e) (face_jacobian J i e) w t (fun q => fbasis k q)
@@ -82,8 +82,6 @@ Qed.
 (** * 2. Continuous coefficients *)
 
 Section Coefficients.
-
-  Context `{Funext}.
 
   Lemma continuous_vec_insert `{lem : ExcludedMiddle} `{ua : Univalence}
       (k : nat) (i : Fin k.+1) (e : R)

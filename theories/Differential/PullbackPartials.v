@@ -49,8 +49,6 @@ Local Ltac fsum_instance :=
 
 Section FormApply.
 
-  Context `{Funext}.
-
   (** [θ (f z) (X z)] is continuous at [y] in an open [U] when [f] maps
       [U] into a set [V] on which [θ] is multilinear, [f] and the
       entries of [X] are continuous at [y], and the coefficients of [θ]
@@ -110,7 +108,7 @@ End FormApply.
 
 Section PullbackPartials.
 
-  Context `{Funext} {n m k : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
+  Context {n m k : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
     (V : fvec (R := R) m -> HProp) (oV : IsOpenVec V) (phi : fvec (R := R) n -> fvec (R := R) m)
     (hphi : MapsInto U V phi) (Pphi : Fin m -> list (Fin n) -> fvec (R := R) n -> R) (w : form m k)
     (Pw : list (Fin m) -> form m k) (hw : IsFormOn V w).
