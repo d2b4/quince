@@ -122,6 +122,19 @@ is written and when to add one.
   passed over by search (`HasTrChoice 0 nat`, `IsMeasure lebesgue`): give
   it by name or `pose proof` it; and `ltac:(assumption)` can fail where
   `linarith` finds the hypothesis (2026-11-18).
+- "Cannot enforce Set = ... because Set < R_cut_structure.u774 <= ..."
+  when a cuts' structure (`isconstructivereals_cut`,
+  `isconstructiveorderedfield_cut`) is asked for at `R` with `R`'s `<`
+  (`R_cut_lt`, `Rlt`) or `≤`: those live above `Set`, and the cuts' proof
+  ties the order's universe to the cut's, which is `Set` at `R`. No
+  transport along a path of relations helps. Instantiate the cuts'
+  structure at `R` with the cuts' own relations (`lt_cut`, `le_cut`, ...)
+  and carry it to `R`'s by Numbers/ConstructiveTransfer, as
+  Reals/ConstructiveStructure does. An agreement lemma whose statement
+  names a cut operation at `R` (`cut_recip_Rinv`) gets its universes
+  fixed against `R`'s, and `exact` of it then fails with "cannot unify
+  cut_recip x a and recip_cut x a". Prove that goal inline, or state the
+  lemma over `R` alone (2026-11-20).
 
 ## Slow sections
 
