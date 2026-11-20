@@ -153,4 +153,13 @@ deleted.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-None open.
+**S13-23.** `Measure/ShearedPlaneLimit` imports eleven modules it does not use:
+`ExtendedReal`, `ExtendedArith`, `ExtendedSeries`, `Measure`, `Integral`,
+`IntegralAdditive`, `IntegralScaling`, `IntegralDilate`, `ProductSigmaFinite`,
+`Tonelli` and `LinearChange`. The file was split from `ShearedPlane` (S13-21's fix)
+with `ShearedPlane`'s import line before S13-22's fix pruned that file's. Without all
+eleven at once it compiles, and its declarations' printed terms name no constant of
+any of them (no instance of theirs is used either). Gains eleven fewer modules in its
+subtree. Built on: `Fourier/GaussL1`. Fix, one batch: remove the eleven from its
+`Require Import` line, then build the whole library and add any import a file further
+up then needs.
