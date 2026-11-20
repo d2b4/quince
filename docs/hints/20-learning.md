@@ -2175,6 +2175,14 @@ statements typechecked at `1d100d5`, with proofs `Admitted`.
 
 ## Online convex optimisation (b)
 
+Present since 2026-11-20 as `Learning/OnlineStronglyConvex`, in a real
+inner product space `V` with `ip` as (a) is, not `fvec n` with `dot`.
+`osd_strongly_convex_sharp` keeps the last term,
+`Σ_{i<T} μ_i ‖x_T - u‖²/2`, and its induction carries it; Theorem 4.7
+drops it. The corollary writes the step as `/ (INR s.+1 * mu)` and asks
+`T <> 0`. `osd_const` relates `osd` to (a)'s `ogd`. The plan below is
+the route record.
+
 **Statements.** Orabona, *Online Learning: A Modern Introduction Using
 Convex Optimization*, arXiv 1912.13213v10 (2026); pages are the printed
 ones, twelve less than the PDF's:
