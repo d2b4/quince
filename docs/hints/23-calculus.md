@@ -3165,6 +3165,27 @@ file has a Picard row.
 - (g2a3) L28–L37: reflection, uniqueness among all solutions, F1. Theorem 2.2
   p. 38; (2.18) p. 37. Two files.
 
+**Landed (g2a1), 2026-11-20.** Map rows (g2a1)–(g2a3) follow this split.
+`Topology/ContractionIter`: `banach_fixed_point_iter`,
+`fixed_point_unique_iter`, `ishprop_fixed_point_iter` (L1–L3), with the
+contraction `hc` a section variable. `Analysis/PowerIncrement`: L4 as
+`exp_term_small c : merely {m & exp_term c m < 1}` (the series' terms tend to
+`0`, `Series.infinite_sum_cv_0`), and in place of integrating `|s - t₀|ᵐ`,
+`abs_increment_le_pow`: `|F'(s)| ≤ A |s - t₀|ᵐ` between `t₀` and `t` gives
+`|F t - F t₀| ≤ A |t - t₀|ᵐ⁺¹ / (m + 1)`, from `increment_le_deriv`
+(`IncrementBound.increment_le_const` on `F - G`). `Differential/PicardGlobal`:
+`solves_ivp_on` (L5), `picard_from x = picard ... (x₀ - P x t₀) ... x` (so
+continuity comes free), `picard_from_step`, `picard_from_iter_le`
+(`‖Kᵐ x t - Kᵐ y t‖ ≤ exp_term (n L |t - t₀|) m ‖x - y‖`, the factor `n`
+kept), `picard_from_iter_contraction`, `picard_from_fixed_point`,
+`picard_from_fixed_solves`, `picard_global` (all `Qed`, as
+`PicardLindelof.picard_lindelof` is). Departures: L6, the sharp bound, is not
+proved; it moves to (g2a2), where Teschl's `T₀ = min {T, δ/M}` needs it.
+For (g4): a field Lipschitz on `R × Rⁿ` has solutions on every `[-T, T]` by
+`picard_global`, but gluing them into one flow needs uniqueness backward of
+`t₀` as well; `ivp_unique_lipschitz` is forward only, so (g4) needs the
+reflection of (g2a3)'s L28 (or a backward copy of `ivp_unique_lipschitz`).
+
 **Faults in the source.**
 
 - (2.31), p. 41: `T₀ = min(T, M/δ)` should read `T₀ = min(T, δ/M)`. With `M`
