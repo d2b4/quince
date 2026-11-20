@@ -1502,8 +1502,14 @@ file outside the repository.
 
 ## Cauchy's theorem for a disc (b2)
 
-The disc instance is ready now; the star-shaped instance and the winding
-criterion wait for (a3).
+Landed 2026-11-20 as one batch, in `Complex/CPathFormula` (lemmas 1 to 4) and
+`Complex/CWindingArc` (lemmas 5 to 8). Where the files depart from this hint:
+`C_convex` does not exist, so lemma 8 proves `C_star_shaped_half_right`, star-shaped
+about each of its points, in place of `C_convex_half_right`; `Ccircle_period` serves
+`winding_circle_notch_closed` (the notch path is closed), not the notch theorem;
+helpers `slope_split`, `slope_split_0`, `two_pi_i_cancel`, `Ccircle_in_disc`,
+`Ccircle_arc_C1` and `holomorphic_inv_sub` were added. The machine tests below were
+not run.
 
 **Statements.**
 
@@ -1778,6 +1784,10 @@ declarations and two lemmas of Holomorphic functions (b2), which are short
 enough to build here if (b2) has not landed. The part "along any
 positively oriented simple closed path about the centre" is stated with
 the path's integral of `1 / (z − c)` as a hypothesis (see "Obstacles").
+
+Cauchy's theorem for a disc (b2) has landed (2026-11-20): `Complex/CPathFormula`'s
+`closed_path_inv_npow` is L6 below, and `coefficient_winding_disc` is L7 for one `k`
+with the coefficient of a small circle about the point; use them in place of L6 and L7.
 
 **Statements.**
 
