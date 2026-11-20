@@ -308,6 +308,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Probability/LevyUpward.v` | original over `Probability/UniformIntegrableL1`, `Measure/SetIntegralAgree` and `SubSigma`; Durrett, *Probability: Theory and Examples*, 5th edition (version of January 11, 2019), Theorem 4.6.8, p. 247; Mathlib at `56a00585`, `Probability/Martingale/Convergence.lean`, `tendsto_ae_condExp`, `tendsto_eLpNorm_condExp`, for the statements [241] |
 | `theories/Learning/OnlineGradientDescent.v` | original over `Topology/NearestPoint` (`inner_of_nearest`) and `Analysis/SquareSums`; Orabona, arXiv 1912.13213v10, Proposition 2.11, Lemma 2.12, Theorem 2.13, (2.1), Lemma 2.31 [244] |
 | `theories/Learning/OnlineStronglyConvex.v` | original over `Learning/OnlineGradientDescent` (`ogd_one_step`) and `Analysis/HarmonicSeries` (`harmonic_ln_upper`); Orabona, arXiv 1912.13213v10, Theorem 4.7 (p. 37), Corollary 4.8 (p. 38), with `‖g_t‖ ≤ L` in place of Lipschitz losses [212] |
+| `theories/Learning/OnlineToBatch.v` | original over `Probability/Freezing` (`freeze_expectation`), `Probability/VarianceSum` and `Optimization/ConvexVec`; Orabona, arXiv 1912.13213v10, Theorem 3.1 and its proof (pp. 24-25), for a deterministic learner, `F` convex and the comparator anywhere [244] |
 
 Notes:
 

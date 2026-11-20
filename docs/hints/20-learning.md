@@ -2288,6 +2288,12 @@ at `25c3dc2`, with proofs `Admitted`.
 
 ## Online-to-batch conversion (a)
 
+Present since 2026-11-20 as `Learning/OnlineToBatch`, as planned below,
+with three departures: the average is a definition, `vec_average`;
+`convex_vec_average_mem` also puts it in `C`; and `online_to_batch`
+drops `cu`, since `u ∈ C` is never used. The plan below is the route
+record.
+
 **Statements.** Orabona, *Online Learning: A Modern Introduction Using
 Convex Optimization*, arXiv 1912.13213v10 (2026), Theorem 3.1,
 pp. 24–25 (printed pages). Let `F(x) = E f(x, ξ)` with `f` convex and
