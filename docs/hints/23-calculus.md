@@ -3360,7 +3360,7 @@ Tests, by hand in exact arithmetic, on `[0, T]`. (a) `α = 1`, `β = 1`,
   (`exp_plus`, `exp_le`); `Analysis/IntegralLinear` (`RiemannInt_scal`,
   `RiemannInt_le`) for steps 2 and 3.
 
-Missing: L1–L7.
+Missing: none (landed; see below).
 
 **Obstacles.**
 
@@ -3389,6 +3389,17 @@ Systems*, pp. 42–43, 48 (rendered pages). The Quince declarations named were
 found by `git grep` at `a2c0a23c`; the statements typecheck at `f34319d0`,
 with their proofs `Admitted` unless a proof is shown, in a scratch file
 outside the repository.
+
+**Landed (g3a1)** 2026-11-20, in `Analysis/GronwallGeneral`
+(`derivable_pt_lim_exp_shift`, `gronwall_kernel`, `gronwall_kernel_diag`,
+`gronwall_kernel_continuous`, `gronwall_general_integral`, `gronwall_general`,
+`gronwall_monotone`, example `gronwall_monotone_const`). Departures: L4–L5 are
+replaced by one lemma, `gronwall_general_integral`
+(`∫ₐᵗ β ψ ≤ ∫ₐᵗ gronwall_kernel α t`), proved for a fixed `t` from
+`s ↦ e^{B t - B s} ∫ₐˢ β ψ - ∫ₐˢ gronwall_kernel α t`, so no `gronwall_weight`, no
+`RiemannInt_scal` and no division by `e^{-B t}` are needed. L7 is proved the same
+way, from `s ↦ ∫ₐˢ gronwall_kernel α t + α t e^{B t - B s}`, which decreases on
+`[a, t]`. Statements as L1–L3, L6, L7.
 
 ## Dependence on initial data (g3a2)
 
