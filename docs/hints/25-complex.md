@@ -2989,7 +2989,14 @@ turns its lemmas into Rocq. Notation: `x − a` is the polynomial
 by a script kept outside this repository. "Beck" is Beck et al.,
 edition 1.6, cited by printed page.
 
-Ready: (b3) is present, and the route needs nothing else.
+Landed 2026-11-20 in `Algebra/PolyLinearProduct` (lemmas 1 to 4) and
+`Complex/CFactor` (lemmas 5 and 6). Where the files depart from this hint:
+`linear_prod` is a `Fixpoint` with the factor on the left, not `list_prod` of a
+mapped list; lemma 4 is the type `poly_top F` with `ishprop_poly_top`,
+`poly_top_search` (down from a bound as a value) and `poly_top_nonzero`;
+`linear_factorization` takes the root supplier as an argument; F3,
+`C_factorization_roots`, is a pair of implications; `eval_linear_prod_cons` and
+`eval_linear_prod_root` were added.
 
 **Statements.**
 
