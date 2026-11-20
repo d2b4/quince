@@ -2526,6 +2526,22 @@ End AdamCounterexample.
 **Split.** One batch: `Learning/AdamCounterexample`. Theorem 2 (any
 `β₁ < √β₂`) and Theorem 3 (the stochastic setting) would be later rows.
 
+**Landed (2026-11-20)** in three files: `Learning/AdamStep` (`adam0`,
+the one-step bounds, `inv_sqrt_sum`), `AdamCycle` (the induction) and
+`AdamCounterexample` (the regret). They depart from the plan above in
+three places:
+
+- The projection is `clamp (-1) 1` of `Reals/Clamp`, not a new `clip1`.
+- `hg` reads `g (S (3 * c))` and `g (S (S (3 * c)))`. Those indices
+  meet `sum_range_succ` without nat rewriting. The sum over cycles is
+  by induction on `c` with `3 * S c = S (S (S (3 * c)))`, not by
+  `sum_range_blocks`, so the file does not import `MDP/`.
+- Route step 2 fails at `c = 0`: `1/√(3c+3) ≥ 1/√(2(3c+1))` is false
+  there (the source's (6) has the same gap). The steps are instead
+  compared by `inv_sqrt_sum`, `1/√A + 1/√B ≥ 1/√K` when `A + B ≤ 8K`.
+  For `c ≥ 1` its hypothesis follows from `v ≤ C²`. For `c = 0` it
+  follows from `v_0 = 0`, `v_2 = (1 - β₂)(2 - β₂)` and `β₂ < 1/4`.
+
 **Checked against.** Reddi, Kale and Kumar, arXiv 1904.09237v1, pp. 2–4
 and 10–11 (text extracted from the PDF); the arithmetic of step 2 and
 the case `C = 2` checked here; the statements typechecked at
