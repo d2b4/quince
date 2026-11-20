@@ -47,7 +47,7 @@
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations CRingTactic.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle Dist
-  MinMax Archimedean.
+  MinMax Clamp Archimedean.
 From Quince.Analysis Require Import Ln LnDerivative Continuity FunctionLimits Sequences
   LimitAlgebra.
 From Quince.Numbers Require Import Linarith.

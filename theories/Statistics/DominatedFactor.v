@@ -45,7 +45,7 @@
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Subsets RangeSum
   Projective CRingTactic.
-From Quince.Reals Require Import Axioms Derived Order Inequalities Abs MinMax.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs MinMax Clamp.
 From Quince.Numbers Require Import Linarith.
 From Quince.Measure Require Import ExtendedArith SigmaAlgebra MeasurableMap Borel ExtendedReal
   ExtendedSeries Measure MeasurableReal MeasurableExtended AlmostEverywhere Integral Integrable

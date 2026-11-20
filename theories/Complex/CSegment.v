@@ -20,7 +20,7 @@
 
 From HoTT Require Import Basics ExcludedMiddle Types.Universe.
 From Quince.Hierarchy Require Import Notations CRingTactic.
-From Quince.Reals Require Import Axioms Derived Inequalities Abs MinMax.
+From Quince.Reals Require Import Axioms Derived Inequalities Abs MinMax Clamp.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Continuity Derivatives ChainRule Primitive Complex
   ComplexModulus.

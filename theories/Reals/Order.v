@@ -2,7 +2,7 @@
 
     [Rle] is defined transparently as (Rlt x y) + (x = y), so every
     order lemma here is proved from the laws Axioms.v re-exports from
-    Reals/Dedekind.
+    Reals/Laws.
 
     This file provides:
     - Non-zero from strict inequality; a path as an inequality

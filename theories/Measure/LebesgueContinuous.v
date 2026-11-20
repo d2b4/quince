@@ -25,7 +25,7 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Orders Projective CRingTactic.
-From Quince.Reals Require Import Axioms Derived Order Inequalities Abs MinMax.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs MinMax Clamp.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Continuity ExtremeValue Integral IntegralContinuous
   ImproperShift SubstitutionOn.

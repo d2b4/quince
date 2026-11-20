@@ -34,7 +34,7 @@
 
 From HoTT Require Import Basics Spaces.Nat.Core ExcludedMiddle Types.Universe.
 From Quince.Hierarchy Require Import FinSets FinBlocks Notations CRingTactic.
-From Quince.Reals Require Import Axioms MinMax Parts Dist.
+From Quince.Reals Require Import Axioms MinMax Clamp Parts Dist.
 From Quince.Combinatorics Require Import ListSum.
 From Quince.Algebra Require Import FreeModule Matrix MatrixRing.
 From Quince.LinearAlgebra Require Import BlockVector.

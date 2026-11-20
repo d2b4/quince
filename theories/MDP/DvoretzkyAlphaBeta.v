@@ -34,7 +34,7 @@
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Colimits.Quotient.
 From Quince.Hierarchy Require Import Operations Notations RangeSum Projective CRingTactic.
 From Quince.Reals Require Import Axioms Derived Inequalities Abs
-  AbsTriangle MinMax.
+  AbsTriangle MinMax Clamp.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences Series AbsoluteSeries ProductDivergent.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel

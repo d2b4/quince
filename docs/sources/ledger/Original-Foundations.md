@@ -93,17 +93,18 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Numbers/Linarith.v` | original [45] |
 | `theories/Numbers/LinarithTests.v` | original [46] |
 | `theories/Experiments/SpecEquiv.v` | original (on the cuts of `Reals/Dedekind` since 2026-11-18) |
-| `theories/Reals/Axioms.v` | original [47]; since 2026-11-18 a re-export of `Reals/Dedekind`, no axiom |
+| `theories/Reals/Axioms.v` | original [47]; since 2026-11-18 a re-export of `Reals/Dedekind`, no axiom; since 2026-11-19 of `Reals/Dedekind`, `Reals/Structure` and `Reals/Laws` (known defect S2-21) |
 | `theories/Reals/Derived.v` | original (the derived ring and order laws, `Rle` a proposition; split from `Reals/Axioms` on 2026-10-23, known defect S2-11) |
 | `theories/Reals/Order.v` | original (decidable paths and non-zero from order are the ordered-field lemmas at `R`; its `Req` lemmas and tactics deleted 2026-11-17) |
 | `theories/Reals/Inequalities.v` | original [48] |
 | `theories/Reals/Pow.v` | original [49] |
 | `theories/Reals/MinMax.v` | original [50] |
+| `theories/Reals/Clamp.v` | original over `Reals/MinMax`: `clamp lo hi y` with its bounds, fixed points, monotonicity and distances, and `Rmax_dist`, `Rmin_dist`; sections 6 and 7 of `Reals/MinMax` until 2026-11-19 (known defect S2-21) |
 | `theories/Reals/Parts.v` | original [71] |
 | `theories/Reals/Abs.v` | original (`Rabs` by the sign; Stdlib `Rbasic_fun` names) |
 | `theories/Reals/AbsTriangle.v` | original (the triangle inequalities; Stdlib `Rbasic_fun` names) |
 | `theories/Reals/Dist.v` | original (`Rdist x y := Rabs (x - y)`; Stdlib `Rfunctions` names; two half steps, `Rdist_halves`, since S5-7) |
-| `theories/Reals/Completeness.v` | original [51]; since 2026-11-18 a re-export of `Reals/Dedekind`, no axiom |
+| `theories/Reals/Completeness.v` | original [51]; since 2026-11-18 a re-export of `Reals/Dedekind`, no axiom; since 2026-11-19 `completeness` proved here, as the least upper bound of `cuts_model`, moved from section 4 of `Reals/Dedekind`, and a re-export of `Reals/Axioms` (known defect S2-21) |
 | `theories/Reals/Archimedean.v` | original (the terms `/ INR (S n)` eventually below any positive `eps`; Stdlib `RIneq`, `Rlimit` names; `INR_le_inv`, `INR_mul_nat` and `INR_nat_pow` moved in by the fix of S18-3, 2026-10-30; `INR_lt_inv` moved in from `Analysis/NatRound` by the fix of S5-20, 2026-10-31) |
 | `theories/Reals/Ring.v` | original (decidable paths, right distributivity and the left inverse; until 2026-11-17 Stdlib `ring` and `field` for `R` through `Req`, axiom-free since 2026-10-17 by decidable cases) |
 | `theories/Reals/Positivity.v` | original; the tactic `positivity`, after Mathlib's (owner request 2026-11-17, `docs/process/decisions.md`) |
@@ -536,7 +537,9 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Hierarchy/CompleteField.v` | original [141] |
 | `theories/Reals/Model.v` | original [142] |
 | `theories/Numbers/CutsModel.v` | original [143] |
-| `theories/Reals/Dedekind.v` | original over `Numbers/CutsModel`: the names of `Reals/Axioms` and `Reals/Completeness` at `R := Cut` (every universe `Set`; monomorphic, the operations read off the structure since step (2); since step (3) the strict order a record around the cuts' order, the structure carried to it by univalence and opaque; since step (4) the operations unfolded last by the kernel, `Strategy 1000`), the inverse, the structure and `completeness` under `ExcludedMiddle` and `Univalence` as instance arguments; step (1) of the foundation gap "The Dedekind cuts as the reals", 2026-11-18 |
+| `theories/Reals/Dedekind.v` | original over `Numbers/CutsModel`: the names of `Reals/Axioms` and `Reals/Completeness` at `R := Cut` (every universe `Set`; monomorphic, the operations read off the structure since step (2); since step (3) the strict order a record around the cuts' order, the structure carried to it by univalence and opaque; since step (4) the operations unfolded last by the kernel, `Strategy 1000`), the inverse, the structure and `completeness` under `ExcludedMiddle` and `Univalence` as instance arguments; step (1) of the foundation gap "The Dedekind cuts as the reals", 2026-11-18; on 2026-11-19 split by subject into this file (the type and its operations), `Reals/Structure`, `Reals/Laws` and `Reals/Completeness` (known defect S2-21) |
+| `theories/Reals/Structure.v` | original over `Reals/Dedekind`: the hierarchy's instances at `R` and the `Hint Cut` list; section 2 of `Reals/Dedekind` until 2026-11-19 (known defect S2-21) |
+| `theories/Reals/Laws.v` | original over `Reals/Structure`: the laws of Rocq Stdlib's `Raxioms` (statements, shape only) at `R`; section 3 of `Reals/Dedekind` until 2026-11-19 (known defect S2-21) |
 | `theories/Numbers/OfQConstructive.v` | original over `Numbers/OfQ` [144] |
 | `theories/Numbers/ConstructiveReals.v` | original over `Numbers/OfQConstructive` [145] |
 | `theories/Numbers/ApproxIVTSteps.v` | original [146] |
@@ -684,7 +687,7 @@ Notes:
 47. (until 2026-11-18, when the file became a re-export of `Reals/Dedekind`: since 2026-10-17 one structure axiom, `IsArchimedeanField R`, and eight for the type and operations; the laws of Stdlib's `Raxioms.v` are projections under Stdlib's names, not all under its statements: `Rplus_assoc` and `Rmult_assoc` reversed, `Rinv_l` in `Rinv_r`'s form, `archimed` as `archimedes`, `Rlt_asym` in `Reals/Inequalities`, no `Rrepr` lemmas; the header said "name and statement" until 2026-11-11)
 48. (positivity and cancellation lemmas, opposites, two-sided addition (with `Rplus_le_lt_compat` since S5-7) and right multiplication, the non-negative square, after Stdlib's RIneq names; since 2026-10-19 the statements that `Hierarchy/OrderedRing`, `OrderedField` and `OrderedSquares` prove generically are those lemmas at `R`)
 49. (since 2026-10-17 a facade: `pow` is `Hierarchy/Power`'s `npow` at `R`, its laws projections, `pow_1`, `pow_lt`, `pow_le`, `pow_incr`, `pow_R1_Rle` under Rocq Stdlib `Rfunctions` names, `pow_0`, `pow_plus`, `pow_1_l`, `pow_mult_distrib`, `pow_abs` Stdlib's `pow_O`, `pow_add`, `pow1`, `Rpow_mult_distr`, `RPow_abs` renamed, `pow_mult` with the iterated exponents swapped; Bernoulli's inequality)
-50. (`Rmax`, `Rmin` as `Hierarchy/DecidablePseudoOrder`'s `dec_max`, `dec_min` at `R`, with `R`'s lattice order and lattice as instances; Stdlib `Rbasic_fun` names; `clamp lo hi y` with its bounds, fixed points and monotonicity (since S5-6))
+50. (`Rmax`, `Rmin` as `Hierarchy/DecidablePseudoOrder`'s `dec_max`, `dec_min` at `R`, with `R`'s lattice order and lattice as instances; Stdlib `Rbasic_fun` names; `clamp lo hi y` with its bounds, fixed points and monotonicity (since S5-6), moved to `Reals/Clamp` on 2026-11-19 (known defect S2-21))
 51. (until 2026-11-18, when the file became a re-export of `Reals/Dedekind`: one axiom, `completeness`, Stdlib `Raxioms` shape over `R -> HProp` with truncated boundedness and inhabitation; `is_upper_bound` and `is_lub` abbreviate `Hierarchy/CompleteField`'s predicates at `R` since 2026-10-22)
 52. (integer divisibility is `Combinatorics/NatDivides`' divisibility on absolute values, decidable by computation; statement list from Stdlib `Zdivide_dec`, `Z.divide_antisym`, `Zdivide_bounds`)
 53. (Bézout from the kernel's `nat_bezout`, computing; Gauss's lemma; statement list from Stdlib `Zis_gcd_bezout`, `rel_prime_bezout`, `Gauss`; Stdlib's `rel_prime_mult` is not proved)

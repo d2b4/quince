@@ -79,7 +79,7 @@ Qed.
 Lemma Rmult_lt_0_compat `{ua : Univalence} (x y : R) : 0 < x -> 0 < y -> 0 < x * y.
 Proof. exact (strict_ordered_ring_mult_pos x y). Qed.
 
-(** From the sign of a positive product (Reals/Dedekind's
+(** From the sign of a positive product (Reals/Laws'
     [Rmult_pos_apart]), not by trichotomy. *)
 Lemma Rmult_lt_reg_l `{ua : Univalence} (x y z : R) : 0 < x -> x * y < x * z -> y < z.
 Proof.
@@ -92,7 +92,7 @@ Proof.
   - exact (lt_of_sub_pos _ _ q).
 Qed.
 
-(** By the inverse of a positive real (Reals/Dedekind's [Rpos_inverse]),
+(** By the inverse of a positive real (Reals/Laws' [Rpos_inverse]),
     not [Rinv], which takes excluded middle. *)
 Lemma Rmult_eq_reg_l `{ua : Univalence} (x y z : R) : 0 < x -> x * y = x * z -> y = z.
 Proof.

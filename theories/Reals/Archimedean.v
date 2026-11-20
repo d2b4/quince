@@ -7,7 +7,7 @@
     Original. The statements follow Rocq Stdlib's RIneq.v and
     Rlimit.v in name where a name exists there; nothing is copied,
     the proofs are written against Axioms.v, whose [archimedes] is
-    Reals/Dedekind's, from the Archimedean property of the cuts.
+    Reals/Laws', from the Archimedean property of the cuts.
 
     Contents:
     1. [INR] is monotone, reflects order, and keeps products and powers

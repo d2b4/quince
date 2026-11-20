@@ -9,7 +9,7 @@
 
     A ramp is continuous because [clamp] is ([continuity_pt_clamp]).
 
-    Original over Reals MinMax, Analysis Continuity and Measure
+    Original over Reals MinMax and Clamp, Analysis Continuity and Measure
     IndicatorReal; the ramps are the textbook approximations of the
     indicator of a half-line by continuous functions.
 
@@ -25,7 +25,7 @@
 From HoTT Require Import Basics Types Truncations.Core Universes.TruncType ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Orders
  HPropLattice CRingTactic.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities MinMax.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities MinMax Clamp.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import FunctionLimits Continuity.
 From Quince.Measure Require Import IndicatorReal Borel.

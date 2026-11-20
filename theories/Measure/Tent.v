@@ -22,7 +22,8 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Orders Subsets Projective List CRingTactic.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle MinMax.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle
+  MinMax Clamp.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Continuity.
 From Quince.Measure Require Import ExtendedReal ExtendedSeries SigmaAlgebra Borel Measure IntervalLength

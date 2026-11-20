@@ -33,7 +33,7 @@ From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Colimits.Q
   Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Notations RangeSum OrderedSquares
   Projective.
-From Quince.Reals Require Import Axioms Derived Inequalities Abs MinMax.
+From Quince.Reals Require Import Axioms Derived Inequalities Abs MinMax Clamp.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences Series ProductDivergent.
 From Quince.Measure Require Import SigmaAlgebra Borel ExtendedReal

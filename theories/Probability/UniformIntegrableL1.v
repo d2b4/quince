@@ -38,7 +38,7 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Notations Orders Subsets CRingTactic CFieldTactic.
-From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle MinMax
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle MinMax Clamp
   Dist Archimedean.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences LimitAlgebra LimitOrder.

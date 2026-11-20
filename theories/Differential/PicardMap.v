@@ -3,7 +3,7 @@
     [R], with the Euclidean norm on [Rⁿ].
 
     A point [x] of the space extends to all of [R] by [ext x s = x (clamp a b s)]
-    (Reals/MinMax's [clamp]), constant outside [[a, b]] and continuous since [clamp] is
+    (Reals/Clamp's [clamp]), constant outside [[a, b]] and continuous since [clamp] is
     [1]-Lipschitz. For a jointly continuous field [f] ([IsContinuousField]) the integrand
     [s ↦ f s (ext x s)] is continuous, in norm and in each coordinate, so section 5's
     [primitive] integrates it coordinatewise from [a]. Its norm is bounded on [[a, b]] by the
@@ -29,7 +29,7 @@
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import FinSets Operations Notations Monoid Group
   OrderedRing OrderedField CRingTactic CFieldTactic.
-From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities Abs Dist MinMax.
+From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities Abs Dist MinMax Clamp.
 From Quince.Numbers Require Import Linarith.
 From Quince.Combinatorics Require Import FiniteSumRing.
 From Quince.Algebra Require Import Module FreeModule.

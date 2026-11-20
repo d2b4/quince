@@ -241,7 +241,7 @@ is written and when to add one.
   count, or `Print Assumptions` naming `ExcludedMiddle.LEM`): with an
   `ExcludedMiddle` in context, instance search reached the strictly
   ordered ring and its parts through `archimedean_field_ordered_field
-  R_archimedean_field`. `Reals/Dedekind` cuts that path and gives the
+  R_archimedean_field`. `Reals/Structure` cuts that path and gives the
   constructive monoids, group, order laws and `Rle_ishprop` as instances
   of their own, since its first `Hint Cut` leaves no other path to them;
   check with `Set Printing Implicit. Check (lemma : statement).`

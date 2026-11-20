@@ -25,7 +25,7 @@
 
 From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import Operations Notations CRingTactic.
-From Quince.Reals Require Import Dedekind.
+From Quince.Reals Require Import Dedekind Structure.
 Local Open Scope hierarchy_scope.
 
 (** * The two specifications *)

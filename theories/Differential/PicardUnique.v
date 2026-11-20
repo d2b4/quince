@@ -32,7 +32,7 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import FinSets Notations OrderedRing OrderedField CRingTactic CFieldTactic.
-From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities Abs Dist MinMax.
+From Quince.Reals Require Import Axioms Positivity Derived Order Inequalities Abs Dist MinMax Clamp.
 From Quince.Numbers Require Import Linarith.
 From Quince.Combinatorics Require Import FiniteSumRing FiniteTypes.
 From Quince.Algebra Require Import FreeModule.

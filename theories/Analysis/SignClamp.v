@@ -1,5 +1,5 @@
 (** The clamped sign and Dvoretzky's recursion along one path. The
-    clamp of [u] to [[-1, 1]] (Reals/MinMax) is the sign of [u] where
+    clamp of [u] to [[-1, 1]] (Reals/Clamp) is the sign of [u] where
     [|u| ≥ 1]. If [0 < a], [|y| ≤ a] and
     [|t| ≤ max (al, (1 + b) x - g)], then with [A = max (a, al)] and [s]
     the clamp of [t / a], [|t + y| ≤ max (2 A, (1 + b) x + y s - g)]:
@@ -31,7 +31,8 @@
 
 From HoTT Require Import Basics Truncations.Core Spaces.Nat.Core ExcludedMiddle Types.Universe.
 From Quince.Hierarchy Require Import Operations Notations RangeSum CRingTactic CFieldTactic.
-From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle Dist MinMax.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle Dist
+  MinMax Clamp.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences LimitAlgebra LimitOrder Series ProductDivergent
   DermanSacks PowLimit.

@@ -49,7 +49,7 @@ From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Colimits.Q
 From Quince.Hierarchy Require Import Notations RangeSum OrderedSquares
   Projective CRingTactic.
 From Quince.Reals Require Import Axioms Derived Inequalities Abs
-  AbsTriangle MinMax.
+  AbsTriangle MinMax Clamp.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences Series ProductDivergent
   SeriesThresholds SignClamp.

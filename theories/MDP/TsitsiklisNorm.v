@@ -24,7 +24,7 @@ From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import FinSets Notations CRingTactic.
 From Quince.Combinatorics Require Import FiniteTypes.
 From Quince.Reals Require Import Axioms Derived Inequalities Abs
-  AbsTriangle MinMax.
+  AbsTriangle MinMax Clamp.
 From Quince.Topology Require Import Space RealMetric.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Continuity Pi FiniteMax.

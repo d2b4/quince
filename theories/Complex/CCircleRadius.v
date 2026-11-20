@@ -23,7 +23,7 @@
 
 From HoTT Require Import Basics ExcludedMiddle Types.Universe.
 From Quince.Hierarchy Require Import List Notations Field DecField CRingTactic.
-From Quince.Reals Require Import Axioms Derived Inequalities MinMax Dist.
+From Quince.Reals Require Import Axioms Derived Inequalities MinMax Clamp Dist.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Derivatives MeanValue Integral IntegralContinuous
   ParamContinuity ParamDerivative JointContinuityVec IntegralRel TrigSeries Pi Complex.

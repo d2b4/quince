@@ -1,5 +1,5 @@
 (** A clamp to [[0, 1]] and the second moment of a noise term scaled by
-    a bounded factor. The clamp [max 0 (min 1 y)] of Reals/MinMax is [y]
+    a bounded factor. The clamp [max 0 (min 1 y)] of Reals/Clamp is [y]
     on [[0, 1]], so
     a random variable in [[0, 1]] almost surely equals its clamp almost
     surely, which is in [[0, 1]] everywhere. For [b] in [[-1, 1]]
@@ -35,7 +35,7 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice OrderedSquares CRingTactic.
-From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle MinMax.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs AbsTriangle MinMax Clamp.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import InfiniteProduct.
 From Quince.Measure Require Import ExtendedArith SigmaAlgebra MeasurableMap Borel

@@ -106,9 +106,10 @@ middle takes the kernel's `ExcludedMiddle` as its own hypothesis, and
 one that does not, does not; no global instance of it, and no module
 sealing `R` behind a signature.
 
-*State.* `Reals/Dedekind` defines `R` and every name `Reals/Axioms` and
-`Reals/Completeness` gave; those two files declare nothing and re-export
-it, and `audit/allowed-axioms.txt` lists only the kernel's axioms
+*State.* `Reals/Dedekind`, `Reals/Structure`, `Reals/Laws` and
+`Reals/Completeness` define `R` and every name `Reals/Axioms` and
+`Reals/Completeness` gave; `Reals/Axioms` declares nothing and re-exports
+the first three, and `audit/allowed-axioms.txt` lists only the kernel's axioms
 (`docs/standards/proofs.md`, "Axioms"). Its structure is split: the ring,
 the strict order, the ordered ring and `archimedes` take at most
 `Univalence`; `Rinv`, the decidable, ordered and Archimedean field,
@@ -139,20 +140,4 @@ deleted.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-**S2-21: two `Reals/` files over the line guideline that split by
-subject.**
-- `Reals/Dedekind` has 562 lines in four sections: the type and its
-  operations (lines 64–277), the structure's parts and the `Hint Cut`
-  list (278–402), the laws of `Raxioms.v` (403–505) and completeness
-  (506–562).
-- `Reals/MinMax` has 299 lines; its sections 6 and 7, on clamping to an
-  interval (lines 203–283), are a subject of their own.
-- *Gain:* files a session can read by subject. Every file over `R`
-  loads `Reals/Dedekind`, through `Reals/Axioms`.
-- *Fix (one batch):* split `Reals/Dedekind` by its sections, with
-  `Reals/Axioms` and `Reals/Completeness` re-exporting the parts. For
-  example, completeness could go into `Reals/Completeness` if no file
-  that imports only `Reals/Axioms` uses it. Move clamping out of
-  `Reals/MinMax` into a file of its own, imported by the files that use
-  `clamp`.
-
+None open.
