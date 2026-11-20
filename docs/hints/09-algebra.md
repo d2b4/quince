@@ -1833,7 +1833,13 @@ statements above: `isringhom_weil_map` takes `Funext`; `weil_spec_nilpotent`
 needs neither `Funext` nor `weil_nu_prod_zero`, through
 `weil_spec_prod`, which writes `m + 1` coordinates of a point as the image
 of a product of basis vectors; `weil_nu_prod_zero` is proved by
-linearity in one factor at a time (`weil_nu_prod_slot`). (2) W5, W6 and the
+linearity in one factor at a time (`weil_nu_prod_slot`). (2) was split
+on 2026-11-19: W5 and W6 landed as row (b1) in
+`Algebra/WeilPresentation.v`, with `weil_relator_eval` and the
+conversions `weil_spec_of_sol`, `weil_sol_of_spec`; the isomorphism's maps
+are `weil_pres_to` and `weil_pres_from`, and `isweilpresentation_weil_pres`
+needs no `Funext`, its nilpotency being `weil_spec_nilpotent` at the
+presented ring's generators. W7's truncated constants are row (b2). (2) W5, W6 and the
 truncated polynomials: proposed `Algebra/WeilPresentation.v`; Kock
 p. 63, Myers p. 31. (3) W8, after "Finitely presented algebras": Kock
 p. 62 and III.1, p. 131.

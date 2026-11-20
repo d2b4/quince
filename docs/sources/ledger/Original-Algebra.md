@@ -280,6 +280,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Algebra/WeilStructure.v` | original over `Algebra/FreeModule` and `Combinatorics/FiniteSumRing`; the product on `Aʳ` by structure constants, Weil structures, nilpotency of `r + 1`-fold products from that of basis vectors, base change of the constants, the zero constants; following Kock, *Synthetic Differential Geometry*, 2nd ed. (2006), I.16, pp. 61–62, (16.1), (16.2) |
 | `theories/Algebra/WeilAlgebra.v` | original over `Algebra/WeilStructure`; the Weil algebra `A × Aʳ` as a commutative ring under `Funext`, inclusion, augmentation, generators, decomposition, base change along a ring homomorphism; following Kock, 2nd ed. (2006), I.16, pp. 61–62 (`R ⊗ W := (Rⁿ, μ_R)`) |
 | `theories/Algebra/WeilAlgebraRec.v` | original over `Algebra/WeilAlgebra`; points over a ring homomorphism, the homomorphism a point gives and its uniqueness, nilpotency of a point's coordinates, the points of the zero constants; following Kock, 2nd ed. (2006), I.16, (16.3), pp. 62–63, without the unit coordinate |
+| `theories/Algebra/WeilPresentation.v` | original over `Algebra/RingPresentation` and `WeilAlgebraRec`; the presentation of a Weil algebra by `r` generators and `r · r` relations, its solutions the points, its ring isomorphic to the algebra by the two universal properties; Weil presentations and their augmentation; following Kock, 2nd ed. (2006), I.16, p. 63, without the unit generator, and Myers, arXiv 2205.15887v1, Definition 4.1.1 and Lemma 4.1.3, p. 31 |
 
 Notes:
 
