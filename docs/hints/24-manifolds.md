@@ -3163,7 +3163,22 @@ Quince lacks the following:
   equal pointwise to a combination or product, whatever its smoothness
   proof) and `vector_field_leibniz2`; L2's zero Example closes by
   `cring_paths`, and `vector_field_bracket_self` is added.
-- (b): L7–L9 and L12, following 3.5–3.6, p. 23.
+- (b): L7–L9 and L12, following 3.5–3.6, p. 23. Landed 2026-11-20 in
+  `Differential/IntegralCurve` and `IntegralCurveExists`, over three new
+  files: `CurveChain` (the chain rule along a curve, by Hadamard's lemma),
+  `LipschitzC1` (a `C¹` map is Lipschitz on a ball, which is then a
+  `PicardLocal` open region) and `ChartField` (the chart field
+  `Fⱼ = (X Yⱼ − (yⱼ − cⱼ) X β) / β`, smooth on the ball, with
+  `X f = Σⱼ Fⱼ ∂ⱼ(f ∘ ψ)`). Departures from route step 2: existence uses
+  `picard_lindelof_local`, two-sided, so no reversal; uniqueness reads both
+  curves in a chart at a meeting point (`chart_of_integral_curve`, by the
+  quotient rule on `Yⱼ / β`) and uses `ivp_agree_near`, then
+  `interval_induction` both ways, closing by a bump in one of two
+  Hausdorff-separating open sets. The obstacle on continuity did not arise:
+  positivity of a smooth function persists along an integral curve
+  (`integral_curve_pos`), which is all the proof needs. `ishset_atlas`
+  shows a manifold with an atlas is a set. L8 is `integral_curve_unique`
+  in a section with the curves as context, L9 `integral_curve_exists`.
 - (c): L10–L11, following 3.7, pp. 24–25. Needs section 23's (g4); the
   backward half of a flow uses (b)'s reversal.
 - (d): L13, following 3.7, pp. 24–25, and 3.12–3.13, pp. 27–28. Needs

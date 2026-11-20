@@ -62,3 +62,11 @@ is written and when to add one.
   hypothesis in the context, so the section gave the lemma each of them.
   When such a hypothesis leaves a `Context`, bind it on the lemma as well,
   or the lemma loses a binder its callers pass (2026-11-19).
+- `linarith: no certificate` on a goal that is plainly linear, where a
+  vector difference appears both in a hypothesis from a lemma about
+  `fvec n` and in one built from a matrix row (`matrix n n` is
+  `Fin n -> fvec n`, so its rows elaborate `plus` at `forall _ : Fin n, R`):
+  the two `dot (u - v) (u - v)` are different atoms, though convertible.
+  `Set Printing All` shows the type arguments. Close the step with
+  `exact`/`refine` on the lemma, which unifies up to conversion, as
+  `LipschitzC1.rows_bounded_near` does (2026-11-20).
