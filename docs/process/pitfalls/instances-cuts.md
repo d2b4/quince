@@ -126,3 +126,13 @@ themselves. The other instance traps are in
   of their own, since its first `Hint Cut` leaves no other path to them;
   check with `Set Printing Implicit. Check (lemma : statement).`
   (2026-11-19).
+- "Could not find an instance for "Finite DecRule"", "Funext", or
+  "Cannot infer the implicit parameter DecidablePaths of dec_paths" after
+  removing a section's `` `{Funext} `` because its declarations bind
+  `ua` (S15-18): a `Definition`, `Fixpoint`, `Instance` or `Example` of
+  the section that binds no `ua` used it, often through `finite_forall`
+  or the decidable paths of a finite type. Give that declaration its own
+  `` `{Funext} ``; a `Context` hypothesis that needs it (`hK : 0 < K`
+  over a count of finite functions) moves onto the declarations that use
+  it. A sed over binders leaves trailing spaces that `check_standards`
+  fails on (2026-11-20).
