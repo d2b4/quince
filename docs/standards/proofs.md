@@ -150,9 +150,39 @@ that needs the definition rewrites along the path, and says so. `Rinv`
 stays transparent because `Rinv 0 = 0` decides the order, so an opaque
 `Rinv` would be an opaque constant depending on excluded middle. `Rle`
 is "`<` or `=`". Through `Rabs`, `Rinv`, `Rle` and `linarith`, nearly
-every theorem of analysis takes excluded middle, and that is accepted:
-the constructive route is paused
-([the plan](../plans/reals-constructive-route.md) has its measurements).
+every theorem of analysis takes excluded middle.
+
+**Analysis over the reals is classical by design, with constructive
+islands** (owner, 2026-11-20; its sources are classical). Analysis,
+measure and probability are stated at the one type `R`, under the
+Stdlib's names, never over `RealsModel` or another abstract type of
+reals. `Rle` stays "`<` or `=`". Excluded middle and choice stay
+hypotheses of the theorems that need them, and no class is added for
+LPO, WLPO, LLPO or Markov's principle. `Univalence` stays on the reals,
+and automation stays classical. The constructive results are the
+"Reals, constructive" rows of `Numbers/`; the audit's excluded-middle
+count is a report, not a goal. So no batch changes the definition of
+`Rle`, `Rabs`, `Rmax`, `Rmin`, `Rinv`, `Rpower` or `power`, re-proves a
+classical theorem to lower the count, adds a constructive `linarith`,
+or narrows `Univalence`. The constructive route is closed
+([the plan](../plans/reals-constructive-route.md) keeps its
+measurements and says what would reopen it).
+
+**Total operations keep their values off the domain** (owner,
+2026-11-20), and a statement relies on these only on purpose:
+
+- `/ 0 = 0` (`Rinv`), so `x / 0 = 0`;
+- `sqrt x = 0` for `x ≤ 0` (`Analysis/Sqrt`);
+- `ln x = 0` for `x ≤ 0` (`Analysis/LnModel`, `lns_nonpos`);
+- `tan x = 0` where `cos x = 0`, `tan` being `sin x / cos x`;
+- `Rpower x y = 1` for `x ≤ 0` (the Stdlib's `Rpower`, `exp (y ln x)`);
+- `power b e = 0` for `b ≤ 0` (FormalML's `power`, `Analysis/RealPower`);
+- in `ennreal`, `0 · ∞ = ∞ · 0 = 0`; in `ereal`, `ediff ∞ ∞ = 0`
+  (`Measure/ExtendedReal`, `ExtendedRealLine`).
+
+A statement whose base may be zero uses `power`, not `Rpower`. Where the
+source has a side condition, the statement has it too, or the header
+says the convention is meant.
 
 **The assumption audit.** `make verify` runs
 `scripts/check_assumptions.py`, which prints the assumptions of every

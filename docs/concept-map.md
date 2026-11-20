@@ -116,6 +116,17 @@ provenance line, or the notes as well, into every header. That
 waits on the owner's answer to the question of 2026-11-20 in the
 backlog, and until then this gap is blocked.
 
+**The audit reports choice, and splits `Univalence`** (owner,
+2026-11-20).
+
+*Goal.* `make verify`'s summary gains a line counting the audited
+theorems whose type binds a choice class (`HasTrChoice`,
+`HasDependentChoice`), and splits the `Univalence` count into theorems
+over the reals and the rest. A report only: no failure condition and no
+sweep. One batch, changing `scripts/check_assumptions.py` and its test.
+
+*What is left.* All of it.
+
 ## Known defects, in the order the process takes them
 
 IDs are stable ([reviewing.md](process/reviewing.md)).

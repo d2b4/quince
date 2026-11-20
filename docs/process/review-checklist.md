@@ -16,6 +16,10 @@ and its reason are in the file named.
   of the cited proof. Check it in the source, read for this commit, not
   recalled; "following Theorem X" for a file that proves part of Theorem
   X is an overstatement.
+- Where the source has a side condition, the statement has it too, or the
+  header says that a total operation's value off its domain is meant
+  ([proofs.md](../standards/proofs.md), "Total operations keep their
+  values off the domain").
 - No `Admitted` without the `TODO: stuck` marker, and every marked stub
   has a backlog entry ([proofs.md](../standards/proofs.md)).
 - No new `Axiom`, and no change to `audit/allowed-axioms.txt` without

@@ -8,9 +8,16 @@ how many theorems it frees, measured as the work goes. It is step (20)
 of the foundation gap "The Dedekind cuts as the reals"
 ([concept map](../concept-map.md), "Open foundation gaps").
 
-**Paused after piece 1** (owner, 2026-11-19,
-[decisions.md](../process/decisions.md), "pause the constructive
-route"). Analysis stays classical, with excluded middle stated per
+**Closed** (owner, 2026-11-20): analysis over the reals is classical
+by design, with constructive islands
+([proofs.md](../standards/proofs.md), "Analysis over the reals is
+classical by design"). The measurements below are kept. The route
+reopens only on a new fact: a mapped subject whose sources are
+constructive analysis over `R`; a reader outside the project who asks;
+or a change in Coq-HoTT that removes a measured cost.
+
+**Paused after piece 1** (owner, 2026-11-19), before it was closed.
+Analysis stays classical, with excluded middle stated per
 theorem, and `Rle` stays "`<` or `=`", so the trial's three questions
 (piece 0) need no answer. The measurements that decided it: `Rabs` and
 `Rinv` together free at most 94 theorems directly; division by a

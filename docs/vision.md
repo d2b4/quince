@@ -98,7 +98,10 @@ It also keeps classical reasoning in view. The library is constructive
 unless a theorem assumes otherwise: excluded middle and choice are
 hypotheses of the theorems that need them, and so are univalence,
 function extensionality and propositional resizing, so a reader sees in
-a statement what it rests on. Where a subject is developed from axioms,
+a statement what it rests on. Analysis over the real numbers is
+classical by design: its sources are classical, so its theorems take
+excluded middle and choice as hypotheses, and constructive results live
+in the number systems built for them. Where a subject is developed from axioms,
 [standards/proofs.md](standards/proofs.md) lists them. These assumptions
 are audited, so a session cannot quietly add to them: `make verify`
 checks the axioms under every `Theorem`, `Corollary` and `Proposition`, fails when one rests on an
