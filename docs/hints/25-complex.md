@@ -1254,8 +1254,12 @@ says a proof compiled, in a scratch file outside the repository.
 
 ## Cauchy's theorem for a disc (a3)
 
-Ready: every step is over row (a). The chain was proved in a scratch file down
-to five easy leaves.
+Landed in `Complex/CStarTube` and `CStarPrimitive`, by the route below. Departures:
+`star_triangle` also returns the disc about `z` inside `U`, which
+`star_integral_derivable` needs for `star_integral_spec` at `w`; the far case of
+`star_tube` is its own lemma, `star_rescale`; `C_star_shaped_disc` needs no
+`0 < r`. `CDiscPrimitive.disc_integral_derivable` still does lemma 5's argument
+inline.
 
 **Statements.**
 
