@@ -32,7 +32,7 @@ From HoTT Require Import Pointed.Core Pointed.Loops Pointed.pEquiv.
 From HoTT Require Import Truncations.Core.
 From Quince.Hierarchy Require Import PointedTrunc.
 From Quince.SyntheticHomotopy Require Import PointedTruncLoops.
-From Quince.Hierarchy Require Import Monoid AlgebraStructures.
+From Quince.Hierarchy Require Import AlgebraStructures.
 From Quince.Algebra Require Import GroupHom SubgroupFactor.
 From Quince.SyntheticHomotopy Require Import ClassifyingSpaceFunctor ClassifyingSpaceHSpace
   PointedSusp LoopsFunctor Pi1 HomotopyGroup PiSpheres EMSpace EMSpaceFunctor.

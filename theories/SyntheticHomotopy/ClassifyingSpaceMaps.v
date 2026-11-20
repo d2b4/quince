@@ -34,7 +34,7 @@
 From HoTT Require Import Basics Types HFiber Pointed.Core.
 From HoTT Require Import Truncations.Core Truncations.SeparatedTrunc Truncations.Connectedness.
 From HoTT Require Import Universes.HSet Colimits.Quotient.
-From Quince.Hierarchy Require Import Monoid AlgebraStructures.
+From Quince.Hierarchy Require Import AlgebraStructures.
 From Quince.Algebra Require Import GroupHom NormalClosure.
 From Quince.SyntheticHomotopy Require Import ClassifyingSpace ClassifyingSpaceLoops
   ClassifyingSpaceFunctor ClassifyingSpaceHom ClassifyingSpaceRec2.

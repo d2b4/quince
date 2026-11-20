@@ -28,7 +28,7 @@
 
 From HoTT Require Import Basics Types Pointed.Core Pointed.Loops.
 From HoTT Require Import Truncations.Core.
-From Quince.Hierarchy Require Import Monoid AlgebraStructures.
+From Quince.Hierarchy Require Import AlgebraStructures.
 From Quince.Algebra Require Import GroupHom OoGroup.
 From Quince.SyntheticHomotopy Require Import ClassifyingSpace.
 

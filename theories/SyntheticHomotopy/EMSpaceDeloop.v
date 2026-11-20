@@ -37,7 +37,7 @@ From HoTT Require Import Modalities.ReflectiveSubuniverse Modalities.Descent.
 From Quince.Hierarchy Require Import Suspension.
 From Quince.SyntheticHomotopy Require Import SuspensionFunctor.
 From Quince.Hierarchy Require Import PointedTrunc.
-From Quince.Hierarchy Require Import Monoid AlgebraStructures.
+From Quince.Hierarchy Require Import AlgebraStructures.
 From Quince.Algebra Require Import GroupHom.
 From Quince.SyntheticHomotopy Require Import ClassifyingSpaceAdjoint ClassifyingSpaceHSpace
   PointedSusp LoopSuspAdjoint LoopsFunctor HomotopyGroup WhiteheadsPrinciple

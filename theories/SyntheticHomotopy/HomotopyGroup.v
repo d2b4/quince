@@ -32,8 +32,8 @@
 From HoTT Require Import Basics Types Pointed.Core Pointed.Loops
   Truncations.Core.
 From Quince.Hierarchy Require Import PointedTrunc.
-From Quince.Hierarchy Require Import Operations Notations Monoid AlgebraStructures.
-From Quince.Algebra Require Import GroupHom OoGroup.
+From Quince.Hierarchy Require Import Monoid AlgebraStructures.
+From Quince.Algebra Require Import GroupHom.
 From Quince.SyntheticHomotopy Require Import LoopsFunctor Pi1.
 
 Local Open Scope pointed_scope.

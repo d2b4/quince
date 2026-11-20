@@ -38,7 +38,7 @@ From Quince.Hierarchy Require Import Suspension.
 From Quince.SyntheticHomotopy Require Import SuspensionFunctor.
 From Quince.Hierarchy Require Import PointedTrunc.
 From Quince.SyntheticHomotopy Require Import PointedTruncLoops.
-From Quince.Hierarchy Require Import Operations Notations Monoid AlgebraStructures.
+From Quince.Hierarchy Require Import Monoid AlgebraStructures.
 From Quince.Algebra Require Import GroupHom SubgroupFactor.
 From Quince.SyntheticHomotopy Require Import ClassifyingSpace ClassifyingSpaceLoops
   ClassifyingSpaceHSpace PointedSusp HSpace HSpaceCoherent Hopf LoopsFunctor Pi1

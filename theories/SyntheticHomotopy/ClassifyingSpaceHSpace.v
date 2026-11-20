@@ -25,7 +25,7 @@
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
 From HoTT Require Import Basics Types Pointed.Core Truncations.Core.
-From Quince.Hierarchy Require Import Operations Notations Monoid AlgebraStructures.
+From Quince.Hierarchy Require Import Monoid AlgebraStructures.
 From Quince.Algebra Require Import GroupHom.
 From Quince.SyntheticHomotopy Require Import ClassifyingSpace ClassifyingSpaceFunctor
   ClassifyingSpaceRec2 HSpace.

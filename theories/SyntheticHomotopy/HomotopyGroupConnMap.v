@@ -33,7 +33,7 @@ From HoTT Require Import Basics Types HFiber Pointed.Core Pointed.Loops.
 From HoTT Require Import Truncations.Core Truncations.Connectedness Truncations.SeparatedTrunc.
 From HoTT Require Import Modalities.ReflectiveSubuniverse Modalities.Modality Universes.HSet.
 From Quince.Hierarchy Require Import PointedTrunc.
-From Quince.Hierarchy Require Import Monoid AlgebraStructures.
+From Quince.Hierarchy Require Import AlgebraStructures.
 From Quince.Algebra Require Import GroupHom SubgroupFactor.
 From Quince.SyntheticHomotopy Require Import LoopsFunctor Pi1 HomotopyGroup
   WhiteheadsPrinciple.

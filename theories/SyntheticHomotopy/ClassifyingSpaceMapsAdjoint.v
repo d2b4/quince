@@ -25,7 +25,7 @@
 
 From HoTT Require Import Basics Types Pointed.Core Pointed.pEquiv Pointed.Loops.
 From HoTT Require Import Truncations.Core Truncations.Connectedness Colimits.Quotient.
-From Quince.Hierarchy Require Import Monoid AlgebraStructures.
+From Quince.Hierarchy Require Import AlgebraStructures.
 From Quince.Algebra Require Import GroupHom Subgroup Centralizer KernelImage SubgroupFactor.
 From Quince.SyntheticHomotopy Require Import ClassifyingSpace ClassifyingSpaceFunctor
   ClassifyingSpaceMaps ClassifyingSpaceMapsPi1 ClassifyingSpaceAdjoint Pi1 PiSpheres.

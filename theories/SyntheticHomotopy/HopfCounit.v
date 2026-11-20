@@ -32,7 +32,7 @@ From HoTT Require Import Truncations.Core Truncations.Connectedness.
 From Quince.Hierarchy Require Import Suspension.
 From Quince.SyntheticHomotopy Require Import SuspensionFunctor.
 From Quince.Hierarchy Require Import PointedTrunc.
-From Quince.Hierarchy Require Import Operations Notations PointedFiber.
+From Quince.Hierarchy Require Import Operations PointedFiber.
 From Quince.SyntheticHomotopy Require Import HSpace HSpaceHomotopy PointedSusp JoinCore JoinTrunc
   JoinSusp Hopf.
 
