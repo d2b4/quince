@@ -2,14 +2,21 @@
 
 A fix batch removes one known defect, every instance of its class
 across the library, keeping every statement it does not mean to change.
-The steps common to every batch are in the [README](README.md).
+The steps common to every batch are in the [README](README.md). When
+one rewrite fixes many files, [mechanical-change.md](mechanical-change.md)
+applies too. A cosmetic defect in a widely imported file is not a batch
+of its own: "Cosmetic findings" in [reviewing.md](../reviewing.md) says
+when it is fixed.
 
 ## Read
 
 1. The defect's entry under "Known defects" in
    [concept-map.md](../../concept-map.md): what is wrong, the files, the
    fix sized to one batch.
-2. "Fixing a finding" in [reviewing.md](../reviewing.md).
+2. "Fixing a finding" and "Cosmetic findings" in
+   [reviewing.md](../reviewing.md). When the entry says an earlier
+   review recorded the same kind of finding, also "From a finding to a
+   rule" in [the process README](../README.md).
 3. The standard the defect breaks, and the layer table of
    [imports-and-layers.md](../../standards/imports-and-layers.md) for any
    declaration that moves or import that is added; a moved declaration

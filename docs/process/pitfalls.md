@@ -4,10 +4,7 @@ Traps met while proving, grouped by tool, one file per tool under
 [pitfalls/](pitfalls/). Each entry is one trap. It starts with what a
 session would search for, the tactic or command and the exact error
 text; then the fix; then one date, the last time the trap was met. A
-file is named only when the fix depends on it. The backlog keeps work,
-blocked items and decisions; a pitfall goes here (owner decision,
-2026-10-21). Remove an entry when the tool is fixed so that the trap is
-gone.
+file is named only when the fix depends on it.
 
 **Do not read them at the start.** When a step fails, search by the
 error text or the tactic: `grep -rn '<error words>' docs/process/pitfalls/`.
@@ -16,14 +13,22 @@ Hints and the backlog cite a section by its heading, as
 
 **Search before adding.** Before writing an entry, search the files for
 the tactic and for the error message. If an entry matches, extend it
-and update its date instead of adding another; otherwise add it to the
-file of its tool. Each review consolidates one section by these rules
-([reviewing.md](reviewing.md)). A new tool gets a new file and a row
-here; `git add` it before `make verify`.
+and update its date; do not add another. Otherwise add it to the file
+of its tool. A new tool gets a new file and a row here; `git add` it
+before `make verify`.
 
-The sections were one file until 2026-11-11, when it had 1,231 lines
-(restructuring of 2026-11-07, part 2); `git show 1d996b83:docs/process/pitfalls.md`
-has its last version.
+**What does not belong here.** Open work, a blocked row or a tool
+defect goes to the [backlog](backlog.md), and a pitfall never goes
+there (owner, 2026-10-21): a pitfall does not land, so it would never
+leave. A trap that holds for the
+whole library, whatever the tool, is a rule: put it in the standard
+where it applies, with its reason, so that it is read before the
+mistake and not searched for after it.
+
+**Entries leave.** Remove an entry when the tool is fixed so that the
+trap is gone, or when a standard or a script check now prevents it.
+Each review consolidates one file by the rules in
+[reviewing.md](reviewing.md), "Consolidating pitfalls".
 
 | Section | File |
 | --- | --- |

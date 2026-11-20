@@ -1,9 +1,53 @@
 # Backlog
 
-Open work, dated when added. Remove a line when it lands; do not
-maintain status columns. Pitfalls met while proving are in
-[pitfalls.md](pitfalls.md), not here.
+Open work, dated when added. Remove a line when it lands or is
+answered; do not maintain status columns. Search this file for the row
+or file in hand; it is not read whole.
 
+Not here: a trap met while proving goes to the
+[pitfalls](pitfalls.md); what a batch did goes in its commit message;
+owner-approved work placed ahead of new rows goes under "Open
+foundation gaps" in the concept map, where selection finds it.
+
+## Questions for the owner
+
+One line per question, with the options and what each costs. A session
+that writes one takes the next item of the selection order and does not
+wait. The answer arrives relayed and is recorded by
+[decisions.md](decisions.md), "When a decision arrives"; the batch that
+folds it removes the line.
+
+- 2026-10-23: section 32's row "Excluded middle" is blocked. Coq-HoTT's
+  `ExcludedMiddle` declares `Monomorphic Axiom ExcludedMiddle : Type0`
+  and `Axiom LEM`; re-proving the module in a Quince file declares an
+  `Axiom` outside `AXIOM_FILES` (scripts/check_standards.py) and moves
+  two names of audit/allowed-axioms.txt, and 874 files import the
+  kernel's module (347 on 2026-10-23; recounted by the section 32
+  reviews of 2026-11-12 and 2026-11-15). Either the owner allows that file (and the
+  audit names), or the row becomes a class with a `LEM` field and no
+  axiom, which changes the interface; until then the selection rule
+  passes over it.
+- 2026-10-23: section 32's Suspensions (b4b2) is blocked by the layer
+  table: `Hierarchy/BAutClassifying` (`FiberSeq`, `classify_fiberseq`)
+  and `Algebra/AbSESPullbackComplex`, `AbSESSixTermExt`,
+  `AbSESPullbackExact`, `AbSESPullbackFiberSeq` (`IsComplex`, `cxfib`,
+  `IsExact`, `purely`, `FiberSeq`) still import the kernel's
+  `Homotopy/ExactSequence` and `Modalities/Identity`, and neither
+  `Hierarchy/` nor `Algebra/` may import `SyntheticHomotopy/`, where
+  Quince's re-proofs live. A fix moves the loop-free part
+  (`IdentityModality`, `IsComplex`, `cxfib`, `pfib_cxfib`, `IsExact`
+  and its equivalence lemmas, `FiberSeq`, `classify_fiberseq`) into
+  `Hierarchy/` beside `PointedFiber` and `ObjectClassifier`, leaving
+  the loop and truncation lemmas in `SyntheticHomotopy/`; it needs a
+  plan of its own (or an owner decision on the layer table).
+
+## Open work
+
+- 2026-11-18: optional (owner, 2026-11-18, the split request, item 6):
+  the out-of-memory instance searches of `Statistics/MLENormal`,
+  `BetaLaw` and `GammaLaw` may come from search unfolding the
+  transparent `Rinv`; `#[export] Typeclasses Opaque Rinv` in
+  `Reals/Dedekind` may stop them. Try it when a batch touches them.
 - 2026-11-18: `Analysis/Sequences.nat_add_1` and
   `Algebra/CauchyTuples.nat_add_one_r` state the same `n + 1 = S n`
   (`Core.nat_add n 1 = n.+1`), found while fixing S9-15; for the next
@@ -134,16 +178,6 @@ maintain status columns. Pitfalls met while proving are in
   `verify.py` passed in 522, 537 and 560 s: within 10 s of that bound.
   On 2026-11-16, after one new leaf file each in `TypeTheory/`,
   `verify.py` passed in 531 and 547 s.
-- 2026-10-23: section 32's row "Excluded middle" is blocked. Coq-HoTT's
-  `ExcludedMiddle` declares `Monomorphic Axiom ExcludedMiddle : Type0`
-  and `Axiom LEM`; re-proving the module in a Quince file declares an
-  `Axiom` outside `AXIOM_FILES` (scripts/check_standards.py) and moves
-  two names of audit/allowed-axioms.txt, and 874 files import the
-  kernel's module (347 on 2026-10-23; recounted by the section 32
-  reviews of 2026-11-12 and 2026-11-15). Either the owner allows that file (and the
-  audit names), or the row becomes a class with a `LEM` field and no
-  axiom, which changes the interface; until then the selection rule
-  passes over it.
 - 2026-10-23: `SyntheticHomotopy/QuasiIdempotent`'s header cites
   Lurie's Higher Algebra, Lemma 7.3.5.14, from Coq-HoTT's comment in
   `Idempotents`; the work was not in the library, so neither the
@@ -180,19 +214,6 @@ maintain status columns. Pitfalls met while proving are in
   `SyntheticHomotopy/Bouquet`, with two discs attached along
   `a⁵ b⁻³` and `b³ (ab)⁻²`, as pushouts of the kernel) and its
   initiality would make the result unconditional.
-- 2026-10-23: section 32's Suspensions (b4b2) is blocked by the layer
-  table: `Hierarchy/BAutClassifying` (`FiberSeq`, `classify_fiberseq`)
-  and `Algebra/AbSESPullbackComplex`, `AbSESSixTermExt`,
-  `AbSESPullbackExact`, `AbSESPullbackFiberSeq` (`IsComplex`, `cxfib`,
-  `IsExact`, `purely`, `FiberSeq`) still import the kernel's
-  `Homotopy/ExactSequence` and `Modalities/Identity`, and neither
-  `Hierarchy/` nor `Algebra/` may import `SyntheticHomotopy/`, where
-  Quince's re-proofs live. A fix moves the loop-free part
-  (`IdentityModality`, `IsComplex`, `cxfib`, `pfib_cxfib`, `IsExact`
-  and its equivalence lemmas, `FiberSeq`, `classify_fiberseq`) into
-  `Hierarchy/` beside `PointedFiber` and `ObjectClassifier`, leaving
-  the loop and truncation lemmas in `SyntheticHomotopy/`; it needs a
-  plan of its own (or an owner decision on the layer table).
 - 2026-10-23: `scripts/check_standards.py`'s duplicate-name check reads
   a comment line that begins with a declaration keyword as a
   declaration: `Lemma A.2, printed p. 172` in a header and `Theorem
@@ -373,10 +394,6 @@ maintain status columns. Pitfalls met while proving are in
   `Optimization/Smooth`'s header and ledger note 8, which cite its
   Lemma 1.2.3 (S14-9, 2026-11-11).
 - 2026-11-08: Derman and Sacks, "On Dvoretzky's stochastic approximation theorem", Ann. Math. Statist. 30, 1959, was not read for `MDP/DvoretzkyExtended` and map row (a4b): Project Euclid served only an HTML interstitial. Read it and check the attribution.
-- 2026-11-11: the candidates' sort (batch 106) proposed five rows that open
-  new topics; they are listed under "Proposed rows, for the owner" in
-  `docs/sources/citation-sweep.md` and wait for the owner's approval
-  before they enter the map.
 - 2026-11-11: map row Sufficiency (b4c) in `docs/concept-map/22-statistics.md`
   states Gentle's exercise on p. 222 of *Theory of Statistics* from its
   candidate line; whether it needs a dominated family was not read, since

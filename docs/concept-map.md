@@ -20,9 +20,8 @@ not blocked for want of a checkout.
 
 A row naming FormalML is re-proved: FormalML's proofs are classical and
 built on Coquelicot, so a session restates them over Quince's reals and
-hierarchy, with `ExcludedMiddle` as a section hypothesis where they need
-it. Its license gate and ledger section are done by the first batch
-that reads it.
+hierarchy, with `ExcludedMiddle` bound where they need it
+([proofs.md](standards/proofs.md), "What a theorem may assume").
 
 A row's Sources cell names the node's upstream sources and the Quince
 files it landed in. It does not list declarations: the files hold them,
@@ -96,7 +95,45 @@ reading lists of sections 22–32, with proof ideas, are under
 
 ## Open foundation gaps, taken after defects and before new nodes
 
-None open.
+**The audit's run time** (owner, 2026-11-18).
+
+*Goal.* `make verify` finishes inside `scripts/verify.py`'s bound after
+a change to one file, and a timeout loses no finished work.
+
+*State.* The assumption audit is one dune action over twelve shards
+(`audit/dune`), rerun whole after any change under `theories/`; it
+takes most of the bound (backlog, 2026-11-06 and 2026-11-12).
+
+*What is left.* A plain `make build` skips the audit
+(`@@theories/default`). Each shard gets its own rule, still built one
+at a time (`audit/dune` explains the memory limit), so a timeout keeps
+the shards that finished. Shards are cut on a stable key, so a new
+theorem file does not shift every boundary.
+
+**One checks batch** (owner, 2026-11-18).
+
+*Goal.* The checks catch what the review of 2026-11-18 found they miss.
+
+*What is left.* Each with a fixture in the checks' tests:
+`scripts/check_standards.py` catches `Monomorphic Axiom`, `Parameter`,
+`Conjecture` and multi-line Stdlib imports;
+`scripts/check_assumptions.py` also audits `Corollary` and
+`Proposition`; the concept map's State cells are validated; and
+`Stdlib` is removed from `theories/dune` if the build allows it.
+
+**The source ledger generated from the headers** (owner, 2026-11-19; a
+gap by the owner's answer of 2026-11-20).
+
+*Goal.* Each header is the single source of its file's provenance
+(source, pinned commit, license and kind), and a script in `make
+verify` generates the ledger from the headers or checks it against
+them, so that a rename or a move costs no ledger edit. No row of the
+ledger's licensing content is lost.
+
+*What is left.* A trial in a scratch copy first: can every row be read
+from, or moved into, its header, and which rows carry what a header has
+no place for? Land it if mechanical, in one or two batches; otherwise
+what does not fit goes to the owner.
 
 ## Known defects, in the order the process takes them
 

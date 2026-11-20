@@ -1,20 +1,26 @@
 # File layout
 
 **One subject per file, usually 50 to 150 lines and about 250 at
-most.** The 250 is a guideline: `scripts/check_standards.py` warns about
-a longer file but does not fail. Split by concept, not by line count:
-definitions in one file, the lemmas about them in the next. A file over
-250 lines that is still one subject stays whole; never compress code,
-join lines or drop comments to get under the guideline. Dan Blick made
-the limit a guideline on 2026-10-18; until then the script failed on a
-longer file.
+most.** The 250 is a guideline (owner, 2026-10-18):
+`scripts/check_standards.py` warns about a longer file and never fails
+on one, and a review raises a file that would split by subject. Split
+by concept, not by line count: definitions in one file, the lemmas
+about them in the next. A file over 250 lines that is still one subject
+stays whole; never compress code, join lines or drop comments to get
+under the guideline.
 
 **Line 1 is a docstring.** Every `.v` file starts with `(** ... *)`
 stating, in this order:
 
 1. What the file defines or proves, in one sentence.
-2. The source: the upstream library, module, and author when known,
-   or the word `Original`. For StatProofBook, the proof ID and slug
+2. The source: the upstream library, module, and author when known.
+   When no upstream formal proof was adapted, a new header says
+   "Written here, following" and the work whose statements the file
+   follows, which credits that work (owner, 2026-11-20). Older headers
+   say `Original` for the same thing, which does not mean the result is
+   new; they are not swept, and the ledger's port kind stays
+   `original`. For StatProofBook, the
+   proof ID and slug
    (for example `P104 (var-mean)`). A theorem, definition or proof
    taken from a book or paper names the work's edition or version and
    the locator that was read (section, theorem or page), since a
@@ -24,23 +30,50 @@ stating, in this order:
    An edition or locator not read from the work itself is marked as
    from memory. Existing headers are not swept: a header gets the
    edition when a session next edits its file or a review reaches it.
+   The citation is stated as the source states it, or names each
+   difference ([review-checklist.md](../process/review-checklist.md)).
 3. The layer (the `theories/` subdirectory).
 4. A `License:` line naming the file's license and where its notice is
-   kept, per [licensing.md](licensing.md).
+   kept, per [licensing.md](licensing.md):
+   - no upstream proof adapted:
+     `License: MIT (this repository's LICENSE). Written here.`, or
+     `Original.` in an older header;
+   - UniMath: the line points at the verbatim notice in
+     `docs/sources/licenses/`;
+   - StatProofBook: the line says CC BY-SA 4.0 and points at the
+     directory `LICENSE`, and the source line gives the proof ID, slug,
+     title, author, date and page URL;
+   - Coq-HoTT: a file whose proof follows a Coq-HoTT construction says
+     so in the line, and the notice is kept in `docs/sources/licenses/`;
+   - an Apache-2.0 source: the three header items of
+     [licensing.md](licensing.md).
 
-A header states facts about its own file only (owner, 2026-11-19,
-[decisions.md](../process/decisions.md)): not which files import or
-re-export it, which file it was folded from beyond provenance, where
-else the same content lives, or which check reads it; and no count a
-script could compute. A batch that edits a file removes such references
-from it; there is no sweep.
+The header and the file's ledger row say where the file came from, and
+must agree. What a row holds, and which ledger file it goes in, is in
+the index [`docs/sources/ledger.md`](../sources/ledger.md).
 
-`scripts/check_standards.py` checks items 3 and 4 (since 2026-10-21
-for item 3): the header has a line `Layer: <Dir>`, naming the file's
-subdirectory of `theories/` (any layer for a file directly under it).
-Headers carried a `Dependencies:` line until 2026-11-06, when the owner
-dropped it: it repeated the imports directly below it, and had drifted
-from them. The imports are the record of what a file depends on.
+`scripts/check_standards.py` checks items 3 and 4: the header has a
+line `Layer: <Dir>`, naming the file's subdirectory of `theories/` (any
+layer for a file directly under it).
+
+**Facts about this file only** (owner, 2026-11-19). The owner's reason:
+too much effort went into "trivial bookkeeping updates", and things
+should be written so that they "do not require maintenance as other
+parts of the codebase change".
+
+- A header says what the file proves, where its content comes from, and
+  its layer. It does not say which files import or re-export it, which
+  file it was folded from beyond provenance, where else the same
+  content lives, or which check reads it.
+- A header has no `Dependencies:` line (owner, 2026-11-06): the imports
+  below it are the record of what the file depends on, and a copy
+  drifts.
+- A derivable fact (who imports a file; a count of entries, lines or
+  theorems; a list of paths the tree determines) is computed by a
+  script, not written by hand, here or in any document. If a count
+  matters, a script reports it.
+- A batch that edits a file removes such references from it. There is
+  no sweep.
 
 Example:
 

@@ -13,9 +13,11 @@ a proof take the main name plus a suffix: `var_mean_expand`.
 **Definitions** are `snake_case` nouns: `variance`, `gpaths_of_length`.
 Records and classes are `PascalCase`: `SpecA`, `IsDirected`.
 
-**Hypothesis names** in sections follow Coq-HoTT: `` `{Funext} ``,
-`` `{Univalence} ``, `{X : Type}`, `(R : Relation X)`. Ask for `Funext`
-or `Univalence` only in the section that uses it, not at file level.
+**Hypothesis names** follow Coq-HoTT: `` `{Funext} ``,
+`` `{Univalence} ``, `{X : Type}`, `(R : Relation X)`; a named binder
+for the classical hypotheses is `` `{lem : ExcludedMiddle} `` and
+`` `{ua : Univalence} ``. Where each is bound is in
+[proofs.md](proofs.md), "What a theorem may assume".
 
 **Notation** stays inside a declared scope (`hierarchy_scope` for the
 operation classes, `dcpo_scope` in order theory)
@@ -27,9 +29,9 @@ it or uses the generic lemma it instantiates; it does not prove a copy.
 Two distinct notions that share a name are listed, with why they
 differ, in `scripts/duplicate_names.txt`, and `scripts/check_standards.py`
 fails on any other name declared in two files. Declarations marked
-`Local` or `#[local]` are file-private and not checked. (Since
-2026-10-20: 49 of the first 64 known-defect fixes removed a duplicate,
-and one lemma was re-proved in a new file hours after it was merged.)
+`Local` or `#[local]` are file-private and not checked. The check
+exists because most of the early known-defect fixes removed a duplicate,
+and one lemma was re-proved in a new file hours after it was merged.
 
 **Why:** a reader should be able to guess the lemma name from the
 statement, and the file name from the source identifier, without a

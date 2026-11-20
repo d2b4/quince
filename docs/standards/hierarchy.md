@@ -81,9 +81,9 @@ inference is the intended interface. Instances introduced for one file
 are `Local Instance` with a name, so a proof can pass `@lemma A inst`
 when inference fails.
 
-**`Funext` and `Univalence` are section hypotheses.** They appear in the
-`Context` of the section that uses them and nowhere above it. A
-structure definition never requires them; a theorem about it may.
+**A structure definition never requires `Funext`, `Univalence` or
+`ExcludedMiddle`;** a theorem about it may. Where a theorem binds them
+is in [proofs.md](proofs.md), "What a theorem may assume".
 
 **Sigma types are not packaging.** `{f : A -> B & is_monotone f}` is
 acceptable as the carrier of a subobject once, at the point where a
@@ -114,18 +114,17 @@ are the form in which results compose: a theorem proved for `IsLattice
 A` applies to every lattice-shaped thing in the tree, including ones
 defined later. A bundled record proves the theorem for the record only.
 The first day of automated porting produced a bundled `Record Lattice`
-with its own carrier and laws; nothing proved about it applies to any
-other order in the library. That file was the first migration this
-standard asked for; it was refounded on 2026-10-17 as the lattice
+with its own carrier and laws; nothing proved about it applied to any
+other order in the library, and it had to be refounded as the lattice
 classes in `theories/Hierarchy/`.
 
-**Checked by:** `scripts/check_standards.py`, since 2026-10-21, for
+**Checked by:** `scripts/check_standards.py`, for
 duplicate structures: two `Class`, `Record` or `Structure`
 declarations with two or more braced fields fail when their parameters
 and field types coincide, up to the names of parameters and fields,
 unless `scripts/duplicate_structures.txt` lists each with why they
 differ. A single-field class is an operation class and is not
-compared. Also since 2026-10-21, for packed carriers: a `Class`
+compared. Also for packed carriers: a `Class`
 with a field that is a type (`Type`, `Set`, `HSet`) fails, and so
 does a `Record` or `Structure` with such a field beside a law field
 of its own, one whose conclusion relates two terms by `=`, `<>`, an

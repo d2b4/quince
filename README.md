@@ -41,8 +41,7 @@ and `make verify` checks them. Among them:
   middle takes it as a hypothesis. No file declares an axiom: the real
   numbers are the Dedekind cuts (`theories/Reals/Dedekind.v`). Today
   their inverse, order decision and completeness take excluded middle
-  and univalence, so most theorems over the reals take both; work to
-  take them only where used is under way.
+  and univalence, so most theorems over the reals take both.
 
 ## How the library is developed
 

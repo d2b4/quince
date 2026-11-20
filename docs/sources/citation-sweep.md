@@ -1,7 +1,6 @@
 # Citation sweep
 
-The owner's decision of 2026-11-07 (`docs/process/selecting-sources.md`,
-item 0): check that every formal statement matches the numbered result its
+The owner's decision of 2026-11-07: check that every formal statement matches the numbered result its
 header, docstring or ledger row cites, or that the citation names each
 difference. The check is the one in `docs/process/review-checklist.md`.
 Each file gets one row, with one verdict:
@@ -358,8 +357,9 @@ prerequisite of the last two.
 The 453 candidates recorded after batch 106 were sorted section by
 section, in map order, one sweep batch between every two other batches,
 with the same `Sort:` marks, until batch 221. Since the owner's decision
-of 2026-11-13 the rest are sorted on demand: item 0 of
-[selecting-sources.md](../process/selecting-sources.md) says when. Rows added are marked "(candidates' sort,
+of 2026-11-13 the rest are sorted on demand: "Candidates are sorted on
+demand" in [selecting-sources.md](../process/selecting-sources.md) says
+when. Rows added are marked "(candidates' sort,
 2026-11-13)" or the date of their batch.
 
 | Batch | Sections | Row added | In an existing row | Present | Dropped | Proposed |
@@ -433,8 +433,8 @@ that the batch did not check against the library
 (item 0, part (ii), of `docs/process/selecting-sources.md` until
 2026-11-13). One line each: locator, statement, the map node it would
 extend, under its source's heading. A sorted candidate ends with a
-`Sort:` mark; the rest are sorted on demand, as item 0 of
-`selecting-sources.md` now says.
+`Sort:` mark; the rest are sorted on demand, as "Candidates are sorted
+on demand" in `selecting-sources.md` says.
 
 | Section | Files | Candidates | File |
 | --- | --- | --- | --- |
