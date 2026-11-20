@@ -2932,6 +2932,26 @@ Theorem du_linear_rate (lam eta : R) (hl : 0 < lam) (he : 0 < eta) (W0 : matrix 
 4.1, after Gaussian vectors and matrix concentration exist; (c) the
 neural tangent kernel limit of Jacot et al., a far target.
 
+**Landed (a), 2026-11-20.** The split is in the map: (a) present in
+`DeepLearning/OverparamCore`, `OverparamStep` and `OverparamRate`; (b)
+and the kernel limit absent. Departures from the shapes above:
+- Names carry `du_`: `relu_gate` is the indicator, `du_gram W` an
+  `n × n` matrix with factor `du_scale * du_scale`, which is `1/m` for
+  `m > 0` (`du_scale_sq`). `gram_psd` is taken by
+  `LinearAlgebra/Semidefinite`; the theorem is `du_gram_psd`, through
+  `du_gram_quad` (a sum over neurons of `quad_form_gram` of the gated
+  inputs `du_gated`) in place of `gram_feature`.
+- `du_pred_step_flips` has no factor `2`: linearizing ReLU at `z` errs
+  by `(𝕀{z' ≥ 0} - 𝕀{z ≥ 0}) z'` (`relu_linear_error`).
+- `kernel_step_contract` takes `H` as a matrix with `quad_form` and
+  `matrix_apply`, the step as `r' = r - η H r + e`, and
+  `‖e‖² ≤ (ηλ/16)² ‖r‖²`; `du_linear_rate` assumes the three bounds at
+  every step and needs no `aᵣ² = 1`.
+- (b) still needs Gaussian vectors in `R`ᵈ, Lemma 3.2's
+  `λ_min(H(k)) ≥ λ₀/2` near initialisation, Lemma 4.1 and Corollary
+  4.1; from them, `du_gate_stable` and `du_pred_step_flips` give the
+  flip error that `du_linear_rate` asks for.
+
 **Checked against.** Du et al., arXiv 1810.02054v2, model (1)–(4)
 (p. 2, text), Assumption 3.1 (p. 4, text), Theorems 3.1–3.2 (p. 5,
 text), Theorem 4.1, Condition 4.1, Corollary 4.1 and Lemma 4.1 (p. 8,
