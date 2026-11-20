@@ -315,7 +315,8 @@ from `path_deriv g t m` and `C_derivable_pt_lim F (g t) l`.
 `Analysis/ComplexModulus.v`: `Cconj`, `Cconj_mult`, `Cmult_conj`,
 `Cmod_sq`, `Cmod_mult`, `Cmod_1`, `Cmod_Ci`.
 `Hierarchy/DecField.v`: `decfield_mult_nonzero`. `Analysis/TrigSeries.v`
-has `cos` and `sin` with no `ExcludedMiddle`, so nothing here needs it.
+has `cos` and `sin`, which on the cuts take `ExcludedMiddle`, as
+everything here does.
 No definition of an angle was found in `theories/` (searched for
 declarations named `angle`).
 
@@ -345,7 +346,7 @@ The forms to prove:
 - F1. If `Σ a_k (z − c)ᵏ` sums to `f z` at every `z` of the disc of
   radius `R₀` about `c`, then some `f'` sums the derived series at every
   point of that disc and is the derivative of `f` on it. No bound on the
-  coefficients is a hypothesis, and no `ExcludedMiddle`.
+  coefficients is a hypothesis.
 - F2. `ρ` is the radius of `Σ |a_k| xᵏ` exactly when it is the radius of
   the derived series, in `Radius`'s sense (`is_radius`); and the terms of
   one are bounded at every radius exactly when the other's are (`R = ∞`).
@@ -379,7 +380,8 @@ series is indexed from `0`.
 4. L4, L5 (F2): with L3 and `C_ps_deriv_bounded`. An upper bound `u` of
    the derived series' radii bounds every radius `r` of `a`: decide
    `r ≤ u` by `Rle_lt_dec`; if `u < r` the midpoint is a radius of the
-   derived series above `u`. So no `ExcludedMiddle` enters.
+   derived series above `u`. So `ExcludedMiddle` enters only through
+   `Rle_lt_dec`, which takes it on the cuts.
 5. L6: `ps_entire` from L3. L7 (F3): `C_radius_inside_at` and
    `C_sum_cv_abs` sum the series inside `ρ`, `C_disc_values` gives `f`,
    then L2 and L4.
@@ -661,8 +663,7 @@ found.
   `IntegrationRules.RiemannInt_substitution` and
   `SubstitutionOn.RiemannInt_subst_on_rev` need `ExcludedMiddle` and a
   continuous integrand, and the integrand of a piecewise C¹ path may jump
-  at a break point. Reflecting Darboux sums has no such limit and needs
-  no `ExcludedMiddle`.
+  at a break point. Reflecting Darboux sums has no such limit.
 - `a + b − b` is not `a` by computation, so L4 transports along two
   `cring_paths` equations.
 
@@ -1348,8 +1349,7 @@ holomorphic, `C_slope_holomorphic`).
    ```
 
 3. An open set star-shaped about `c` holds every point within some `d > 0` of
-   the segment from `c` to `z`, for each `z` in it. Proved in a scratch file,
-   with no `ExcludedMiddle`.
+   the segment from `c` to `z`, for each `z` in it. Proved in a scratch file.
 
    ```coq
    Lemma star_tube (U : C -> Type) (c : C) (hopen : C_open U) (hstar : C_star_shaped U c)
@@ -2064,7 +2064,8 @@ Liouville (a) landed as `Complex/CPsIdentity` and `CLiouville`: `C_ps_identity`,
 `C_ps_unique`, `C_radial_seq`, `liouville`. It departs from this hint's step 2: no
 case split and no `g_k`. The first coefficient is zero by continuity of the sum at the
 centre, and the series is then divided by `z - c` once (`C_ps_shift_sum`), so
-`C_ps_identity` takes no `ExcludedMiddle` and decides nothing.
+`C_ps_identity` decides nothing itself; on the cuts it takes
+`ExcludedMiddle` through the lemmas it uses.
 
 Liouville (b) landed as `Analysis/IntegralPositive`, `Complex/CIdentityDisc` and
 `CMaxModulus`. It departs from the route below in three places. Step 3 uses a finite
@@ -2999,8 +3000,7 @@ The forms to prove:
 
 Departure. Beck's paragraph has no statement with a number; F1–F3 are
 this hint's. F1 takes the degree as data and returns a list as a value,
-with no `ExcludedMiddle` while `R` is `Reals/Axioms` (on the cuts,
-`KneserFta`'s decisions take it); the leading coefficient is `pcoeff P n`. The
+under `ExcludedMiddle`, which `KneserFta`'s decisions in `R` take; the leading coefficient is `pcoeff P n`. The
 constant polynomials, `n = 0`, are included.
 
 **Route.**
@@ -3056,8 +3056,8 @@ lemma 2's claim on the top coefficient.
 
 **Already in Quince.**
 
-- `Complex/KneserFta.v`, with `Funext` and, while `R` is `Reals/Axioms`,
-  no `ExcludedMiddle` (on the cuts its decisions take it): `fta`
+- `Complex/KneserFta.v`, under `Funext` and `ExcludedMiddle` (its
+  decisions in `R` take it): `fta`
   (for `deg_lt P (S (S n))` and `pcoeff P (S n) <> 0`, a root as a
   value, `{z : C & eval P z = 0}`), `fta_monic`, `fta_nonconstant`
   (the same from one nonzero coefficient past the constant),

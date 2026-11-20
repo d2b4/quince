@@ -1653,8 +1653,8 @@ distributive law fails although both sides agree on `2`. So L4 needs
   route above avoids it: Shannon's expansion holds in any distributive
   lattice. Only L14 (`R` distributive) splits cases, on
   `ordered_field_trichotomy` (a field of `IsOrderedField`,
-  `Hierarchy/OrderedRing.v`, which `R` gets from its axioms in
-  `Reals/Axioms`), not on `ExcludedMiddle`.
+  `Hierarchy/OrderedRing.v`), which on the cuts `R` has only under
+  `ExcludedMiddle`.
 - Top versus Set. Continuity of `max` and `min` is not needed. The paper
   itself notes that the generated subcategory is the same in **Set**.
   State F1 in sets (`hset_precategory`) and do not import Topology.

@@ -19,7 +19,10 @@ is written and when to add one.
   write `card X`, or `\|`, for `|X|`. Keep a sweep note in a map row to a
   few words, the detail in the ledger note. `git add` new documents and
   files, then run `python3 scripts/check_standards.py` alone, which
-  reports every check's failures in one run (2026-11-12).
+  reports every check's failures in one run. A rewording that lengthens
+  many map rows ("no X" to "under X", a clause added) pushes some past
+  500: count each edited row with `len()` before `make verify`
+  (2026-11-19).
 - `(layer Optimization) imports from Quince.Combinatorics`: an
   `Optimization` file cannot reach `ListSum.sum_fin`; write a sum over
   `Fin K` as `dot`, which is `sum_fin K (fun i => u i * v i)` by

@@ -185,7 +185,7 @@ Notes:
 96. (`is_lim_seq'_uniform_almost`, `is_lim_seq'_uniform_is_lim_almost`, `uniform_converge_sq`, `uniform_converge_sum_sq`, `uniform_converge_sum_sq_le_1`, lines 1-296 read)
 97. (over any measure; the index `N` given rather than merely existing, since `ae` carries its null set; the limit of the partial sums any function, not `Lim_seq`; distances by `Rdist`)
 98. (`gamma_eps_le`, `lemma3_gamma_eps_le`, `lemma3_helper_iter_conv`, `_conv1`, `_conv2`, `lemma3_lim_eps`, lines 728-772 and 847-954 read)
-99. (one statement for `0 ≤ αₙ ≤ 1` through `Analysis/ProductDivergent`, so no case on some `αₙ = 1` and no `ExcludedMiddle`; the margin `(1 - γ)/(2γ)` a definition)
+99. (one statement for `0 ≤ αₙ ≤ 1` through `Analysis/ProductDivergent`, so no case on some `αₙ = 1`; on the cuts under `ExcludedMiddle`; the margin `(1 - γ)/(2γ)` a definition)
 100. (`xm1_exp2`, `prod_pow_m1_le`, `_alt`, `lim_seq_prod_pow_m1_le1`, `_alt`, `lemma3_plim_Rabs`, `lemma3_plim0`, `_plim1`, `_plim`, `_plim_pos`, lines 955-1168 and 1789-1831 read), QLearn/lim_add (lines 1-343 read)
 101. (bounds uniform in the length of the product by the Weierstrass product inequality, in place of the limit of the infinite product and the limit at 0 of `exp (c y/(1 - y))`; no filters or function limits; the exponential bounds for `y ≤ 1/2`)
 

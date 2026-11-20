@@ -1729,7 +1729,7 @@ import `StatsBook/`.
 - `Finite X` does not give `DecidablePaths X` by instance search here;
   the section asks for both.
 - The backward direction divides by a fibre sum; branch on
-  `0 < Σ h` by the decidable order of `R`, no `ExcludedMiddle`.
+  `0 < Σ h` by the order of `R`, which on the cuts takes `ExcludedMiddle`.
 - An example to pin the definition: `n` Bernoulli trials,
   `X = Fin n -> Bool`, the number of successes sufficient.
 

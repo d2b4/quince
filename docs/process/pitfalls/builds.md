@@ -94,3 +94,8 @@ is written and when to add one.
   (`0`, minus, `Rabs`, the order go through `R_structure`).
   Bind the hypotheses the message names at the start of that
   section's `Context` (2026-11-19).
+- A commit message written with `cat > msg <<EOF` loses every backticked
+  span (`{lem: command not found`), since an unquoted heredoc runs
+  command substitution; the commit is already made, and a pushed one
+  cannot be amended. Quote the delimiter (`<<'EOF'`) and add the plan
+  with a second command, or write the message with Python (2026-11-19).

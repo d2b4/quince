@@ -863,8 +863,8 @@ Theorem depth_separation_l1 (w L k : nat)
   zeros of every pair of points (`pair_zeros`), which grows
   quadratically; the depth count needs the successor-only list
   `succ_zeros`. A batch for this row first proves `pwl_relu_comp` again
-  with `succ_zeros`, where `next_knot` chooses by `Rle_lt_dec` and needs
-  no `ExcludedMiddle`: on a knot-free `[x, y]` with a sign change, the
+  with `succ_zeros`, where `next_knot` chooses by `Rle_lt_dec` (which on the
+  cuts takes `ExcludedMiddle`): on a knot-free `[x, y]` with a sign change, the
   point `list_min_such` gives for `y ≤ k` is the successor of the one
   `list_max_such` gives for `k ≤ x` (`PiecewiseLinear`, as
   `pwl_relu_comp` uses them), since no point of the
@@ -933,7 +933,7 @@ hypothesis taking the ends as equations (`x = c + j d`, `y = x + d`)
 so that no integrability proof is transported. `Triangle.tri_cell` gives
 `Δᵏ` inside a cell (`x 2ᵏ = 2j + s` gives `s`, `2j + 1 + s` gives `1 - s`),
 with `2j + s ≤ 2ᵏ` in place of `2j + 1 ≤ 2ᵏ` so that the induction
-covers `x = 1`. Integrability is discharged with no `ExcludedMiddle`:
+covers `x = 1`. Integrability is discharged without a case on the knots:
 `PwlIntegral.pwl_integrable` splits a piecewise-linear function at its
 knots, and `|f| = 2 relu f - f` keeps it piecewise linear
 (`depth_separation_integrable`).
@@ -1951,7 +1951,8 @@ solution for each `k ∈ S_m`.
 
 **Landed (c3c3b2)** 2026-11-01: `DeepLearning/MaxMarginDual` and
 `MaxMarginStage`, for points `X : Fin N -> fvec d`, all constrained.
-`dual_pos_alternative` decides `S_m` without `ExcludedMiddle`:
+`dual_pos_alternative` decides `S_m` by Farkas's lemma (on the cuts under
+`ExcludedMiddle`, through the order of `R`):
 `cone_alternative` on the support points other than `n` and `-ŵ`
 (`alt_gen : Fin N.+1 -> _`, using `Fin N.+1 = Fin N + Unit`), target
 `-xₙ`; the solution branch gives `(α⁰ + eₙ + β)/(1 + s)`, with no case

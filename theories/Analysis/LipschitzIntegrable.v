@@ -1,4 +1,4 @@
-(** Integrability from a uniform modulus, without [ExcludedMiddle]. If
+(** Integrability from a uniform modulus, under [ExcludedMiddle]. If
     [f] is uniformly continuous on [a, b], given as data rather than by
     Heine-Cantor, then the equal pieces of IntegralContinuous squeeze
     its upper and lower sums together, so [f] is Darboux integrable on

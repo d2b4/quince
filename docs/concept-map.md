@@ -96,49 +96,7 @@ reading lists of sections 22–32, with proof ideas, are under
 
 ## Open foundation gaps, taken after defects and before new nodes
 
-**The Dedekind cuts as the reals** (owner, 2026-11-16; the decisions
-on it are in [decisions.md](process/decisions.md), 2026-11-16 to
-2026-11-19).
-
-*Goal.* `R` is the type of Dedekind cuts (`Numbers/Cuts`), a
-definition, with no axiom of the reals. A theorem that needs excluded
-middle takes the kernel's `ExcludedMiddle` as its own hypothesis, and
-one that does not, does not; no global instance of it, and no module
-sealing `R` behind a signature.
-
-*State.* `Reals/Dedekind`, `Reals/Structure`, `Reals/Laws` and
-`Reals/Completeness` define `R` and every name `Reals/Axioms` and
-`Reals/Completeness` gave; `Reals/Axioms` declares nothing and re-exports
-the first three, and `audit/allowed-axioms.txt` lists only the kernel's axioms
-(`docs/standards/proofs.md`, "Axioms"). Its structure is split: the ring,
-the strict order, the ordered ring and `archimedes` take at most
-`Univalence`; `Rinv`, the decidable, ordered and Archimedean field,
-`Rlt_trichotomy` and `completeness` take both hypotheses.
-`scripts/check_assumptions.py` fails a theorem that takes
-`ExcludedMiddle` without using it, unless `audit/lem-exceptions.txt`
-lists it. The constructive route,
-[reals-constructive-route.md](plans/reals-constructive-route.md), is
-paused after its piece 1, and `Rle` stays "`<` or `=`" (owner,
-2026-11-19). No file has a `Section Classical` block any more: each
-declaration outside an inner section binds `lem` and `ua` itself, and an
-inner section whose `Context` needs them binds them at the start of that
-`Context` (decision of 2026-11-19 (night)). The traps of that work are in the pitfalls, under
-instance search, notations, universes, unification and rewriting.
-
-*What is left.*
-
-1. The same note outside the map: the lines of `docs/hints/`, of the
-   ledger files under `docs/sources/ledger/` and of file headers under
-   `theories/` that say a result over `R` takes no `ExcludedMiddle`
-   or holds while `R` is `Reals/Axioms` (`grep -rnE
-   '(no|without) .ExcludedMiddle|while .R. is'` over those three
-   places), each checked
-   against its theorems' bindings on the cuts and reworded where it is
-   false, as the map rows were on 2026-11-19.
-
-*Done when* it is: then this entry and the gap's sentence in
-item 3 of [selecting-sources.md](process/selecting-sources.md) are
-deleted.
+None open.
 
 ## Known defects, in the order the process takes them
 

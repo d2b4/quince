@@ -595,7 +595,7 @@ not read the hypotheses off `About`).
    `[u, m]` if `K (m − u) ≤ ‖g m − g u‖`, else `[m, v]`. The triangle
    inequality shows the kept half again satisfies
    `K (length) ≤ ‖g (right) − g (left)‖`. `Rle_lt_dec` decides the
-   choice, so the intervals are data and no `ExcludedMiddle` enters. The
+   choice, so the intervals are data (under `ExcludedMiddle` on the cuts). The
    step follows `Analysis/MonotoneContinuity`'s `halve_step` and
    `nested`.
 3. (R3) The `k`-th interval `[a k, b k]` has length `half_pow k`. Its
@@ -686,10 +686,10 @@ theories or in another section's map.
 
 **Obstacles.**
 
-- No `ExcludedMiddle` and no choice: the bisection decides by
-  `Rle_lt_dec`, and `c` is data. The proof is constructive relative to
-  `R`'s decidable order, which `standards/proofs.md` says is of LPO
-  strength.
+- No choice: the bisection decides by `Rle_lt_dec`, and `c` is data.
+  Over the axioms the proof was constructive relative to `R`'s decidable
+  order, of LPO strength; on the cuts that decision takes
+  `ExcludedMiddle`.
 - Wang's `f` is on an open `U`; Quince's maps are total (row (a4) is
   absent), and the derivative at the ends of the segment is two-sided,
   as in (b1).

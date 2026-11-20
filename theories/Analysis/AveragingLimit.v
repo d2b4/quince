@@ -12,7 +12,7 @@
     [lemma3_lim_eps]; lines 728-772 and 847-954; the module names no
     author; IBM's FormalML project).
     Changes: one statement for [0 ≤ αₙ ≤ 1], so no case on whether some
-    [αₙ = 1] and no [ExcludedMiddle]; the margin a definition rather than
+    [αₙ = 1]; the margin a definition rather than
     an existential; [lemma3_gamma_eps_le] the margin of
     [γ + (1 - γ)/2].
 

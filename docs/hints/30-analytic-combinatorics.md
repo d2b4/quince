@@ -59,9 +59,10 @@ Facts about Quince at `e7e53031` that the first six hints share.
 Three more facts shape the last four hints.
 
   `Reals/Completeness.completeness` gives a least upper bound, as data,
-  for every bounded inhabited predicate, with no `ExcludedMiddle`. So a
-  supremum such as a radius of convergence exists constructively.
-  `ExcludedMiddle` enters when a proof *uses* a least upper bound from
+  for every bounded inhabited predicate; on the cuts it takes
+  `ExcludedMiddle`, as every decision of their order does. So a supremum
+  such as a radius of convergence exists as data, under it.
+  `ExcludedMiddle` enters again when a proof *uses* a least upper bound from
   below (`Analysis/IntervalCover.lub_approx`) or turns "not eventually"
   into "infinitely often" (`Combinatorics/InfinitelyOften.infinitely_of_not_eventually`).
 - **No real `lim sup` and no real `n`-th root exist.** Section 5's row
@@ -1263,14 +1264,13 @@ Departures in what Quince should prove, all deliberate:
 
 **Route.**
 
-1. Upper half, no `ExcludedMiddle`: from `ps_bounded a r` with `0 < r`,
+1. Upper half (on the cuts every step here takes `ExcludedMiddle`): from `ps_bounded a r` with `0 < r`,
    `coef_bound` gives `|aₙ| ≤ M / rⁿ`; for `s > 1/r` the ratio `(rs)ⁿ`
    exceeds `M` eventually, by `pow_bernoulli` and the Archimedean
    property, so eventually `|aₙ| < sⁿ`.
-2. Upper half from the radius: given `s > 1/ρ`, `lub_approx` (the one
-   use of `ExcludedMiddle`) gives `r` in `radius_set a` with
+2. Upper half from the radius: given `s > 1/ρ`, `lub_approx` gives `r` in `radius_set a` with
    `1/s < r ≤ ρ`; apply step 1.
-3. Lower half, the kernel without `ExcludedMiddle`: if eventually
+3. Lower half, the kernel: if eventually
    `|aₙ| ≤ sⁿ` with `0 ≤ s` and `sρ < 1`, pick `r > ρ` with `rs ≤ 1`; then
    `|aₙ| rⁿ ≤ 1` from some `N` on, the first `N` terms are bounded by
    their sum, so `ps_bounded a r`, so `r ≤ ρ` by the upper-bound half of
@@ -1325,8 +1325,8 @@ The book's Note IV.14 argues the lower half by convergence of
 - `Analysis/Radius.v`: `ps_bounded a r` (a bound `M` with
   `|aₙ| rⁿ ≤ M` for all `n`, under `merely`), `radius_set`,
   `is_radius a ρ := is_lub (radius_set a) ρ`, `radius_exists`,
-  `radius_nonneg`, `radius_outside` (no `ExcludedMiddle`),
-  `radius_inside` (under `ExcludedMiddle`).
+  `radius_nonneg`, `radius_outside`, `radius_inside`, all under
+  `ExcludedMiddle`.
 - `Analysis/PowerSeriesTerms.v`: `coef_bound`, which is
   `|aₖ| ≤ M / rᵏ` from `|aₙ| rⁿ ≤ M` and `0 < r`.
 - `Analysis/IntervalCover.v`: `lub_approx` (under `ExcludedMiddle`): a

@@ -1007,8 +1007,9 @@ in place of its induction.
 
 The forms below depart from Lebl I in two ways. Sequences are indexed from
 `0`. And `lim sup` is defined as `inf {a_n}`, Proposition 2.3.2 (ii), not
-as `lim a_n`: the infimum exists with no `ExcludedMiddle`, while the
-limit of the decreasing sequence `a_n` is `growing_cv`, which takes it.
+as `lim a_n`: over the axioms the infimum existed with no `ExcludedMiddle`,
+while the limit of the decreasing sequence `a_n` is `growing_cv`, which
+takes it; on the cuts `completeness` takes it too.
 L19 states that the two agree.
 
 **Route.**
@@ -1024,13 +1025,13 @@ L19 states that the two agree.
    `liminf u = − limsup (− u)`. So every statement about `lim inf` is the
    one about `lim sup` at `− u`, and only the `lim sup` half is proved by
    hand.
-4. The order facts need no `ExcludedMiddle`. `limsup u` is below every
+4. The order facts. `limsup u` is below every
    `sup_tail u n` and above every lower bound of them (L9). From these:
    `limsup u ≤ c` when `u k ≤ c` from some index on, and `c ≤ limsup u`
    when `c ≤ u k` for some `k` beyond every index (L10); F1 (iii), since
    `inf_tail u n ≤ u (max n m) ≤ sup_tail u m` (L11); F3, since
    `sup_tail x n ≤ sup_tail y n` (L12).
-5. F5 a) and F4 b), also with no `ExcludedMiddle`. First
+5. F5 a) and F4 b). First
    `sup_tail (x + y) n ≤ sup_tail x n + sup_tail y n` (L13). Then for all
    `n` and `m`, with `p = max n m`,
    `limsup (x + y) ≤ sup_tail x p + sup_tail y p ≤ sup_tail x n + sup_tail y m`;
@@ -1176,7 +1177,7 @@ Theorem liminf_plus_strict
     < liminf (fun n => pow (- (1 : R)) n + pow (- (1 : R)) (S n)) hxy.
 ```
 
-L17, not asked by the row and with no `ExcludedMiddle`: a convergent
+L17, not asked by the row: a convergent
 sequence has its limit as `lim sup` (one direction of Lebl I,
 Proposition 2.3.5, p. 76), by L10 at `l + ε` and at `l − ε`.
 
@@ -1261,10 +1262,10 @@ Quince lacks all of L1–L23. `git grep` at `2c4ebfcd` finds no real
 - A constructive form of F2 without `ExcludedMiddle` is L10 read
   backwards: only "not eventually below" and "not eventually without"
   hold. The step from there to an index is the same one that
-  `growing_cv` takes `ExcludedMiddle` for. `docs/standards/proofs.md`
-  notes that `R`'s decidable order already implies the limited principle
-  of omniscience, which is the strength needed here; Quince's files keep
-  the `ExcludedMiddle` hypothesis all the same, and so should this row.
+  `growing_cv` takes `ExcludedMiddle` for. Over the axioms `R`'s
+  decidable order already implied the limited principle of omniscience,
+  which is the strength needed here; on the cuts deciding the order takes
+  `ExcludedMiddle`, and this row's files take it as their hypothesis.
 - Layers. `Analysis/` may not import `Topology/`, so L21–L23 go in
   `Topology/`, where `cluster_subseq` is. Re-running the search inside
   `Analysis/` would copy `close_index`.
@@ -2252,7 +2253,7 @@ all six numbers `1` gives `0 ≤ 0` (the proved example); lemma 3 without
 `midpoint_convex_of_convex`, `midpoint_convex_plus`, `convex_mid`,
 `IsWeaklyLogConvexOn`, `weakly_log_convex_of_log_convex`,
 `weakly_log_convex_mult`. `Analysis/IncrementBound`:
-`increment_ge_const`, `increment_le_const` (no `ExcludedMiddle`).
+`increment_ge_const`, `increment_le_const`.
 `Analysis/Continuity`: `continuity_pt`, `continuity_seq`,
 `continuity_pt_of_near_lipschitz`, `continuity_pt_comp`.
 `Analysis/NatRound`: `floor_nat`, `floor_nat_le`, `floor_nat_lt`.
@@ -2261,9 +2262,9 @@ all six numbers `1` gives `0 ≤ 0` (the proved example); lemma 3 without
 `derivable_pt_lim_ln`, `continuity_ln`. `Analysis/ExpDerivative`:
 `continuity_exp`. `Analysis/LimitOrder`: `Un_cv_le`.
 
-**Obstacles.** None classical: no `ExcludedMiddle` is needed, since
-`increment_ge_const` replaces the mean value theorem and the order on
-`R` is decidable. A derivative at a point of `C` is two-sided
+**Obstacles.** `increment_ge_const` replaces the mean value theorem; on
+the cuts it, like every decision of the order on `R`, takes
+`ExcludedMiddle`. A derivative at a point of `C` is two-sided
 (`derivable_pt_lim`), so on a closed `C` the hypotheses of lemmas 6 and
 7 ask for it at the end points too.
 
@@ -2346,7 +2347,7 @@ is `√(x₀ x₁) ≤ (x₀ + x₁) / 2`.
 **Already in Quince.** `Analysis/LogConvexWeak`: `IsMidpointConvexOn`,
 `midpoint_convex_id`, `convex_mid`, `midpoint_half`.
 `Analysis/ConvexSet`: `convex_combination`. `Analysis/Young`:
-`convex_exp` (no `ExcludedMiddle`), and `power_amgm`, the weighted
+`convex_exp`, and `power_amgm`, the weighted
 inequality for two numbers. `Analysis/Ln`: `ln_le`, `ln_exp`, `exp_ln`,
 `ln_mult`. `Analysis/InfiniteProduct`: `ln_prod_range`,
 `prod_range_pos`. `Hierarchy/RangeSum`: `sum_range`, `prod_range`.
@@ -2356,7 +2357,8 @@ weighted form for a convex `f`; `Analysis/` may not import
 does not give S1. `git grep` finds no inequality of means for `n`
 numbers.
 
-**Obstacles.** None classical; no `ExcludedMiddle`. The induction is on
+**Obstacles.** `ExcludedMiddle` only through the lemmas named above,
+which take it on the cuts. The induction is on
 the number of points, not on a list: keep `x : nat → R` and split
 `sum_range x (S (S (n + n)))` into two halves by `sum_range` lemmas
 (`pitfalls.md`, Other tactics: cbn, rewrite, change and apply, on
@@ -2514,7 +2516,7 @@ second complex derivative, and is not in the row).
 
 1. `γ`. The terms `1/n − ln (1 + 1/n)` lie between `0` and
    `1/n − 1/(n + 1)` (`ln_succ_lower`), so `sum_cv_compare` against
-   `telescope_infinite_sum` gives the sum, with no `ExcludedMiddle`.
+   `telescope_infinite_sum` gives the sum.
    The partial sums are `H_{n+1} − ln (n + 2)`, which gives S3's
    limit.
 2. `ln Γ` as a limit of differentiable functions. By `gauss_formula`
@@ -2694,7 +2696,7 @@ to `2 · 10⁵` terms, agrees with `ψ` to `5` places.
   function's derivative at interior points of `[lo, hi]`).
 - `Analysis/InverseSquares`: `inverse_squares_summable`,
   `telescope_infinite_sum`, `inverse_square_le`.
-  `Analysis/AbsoluteSeries`: `sum_cv_compare` (no `ExcludedMiddle`).
+  `Analysis/AbsoluteSeries`: `sum_cv_compare`.
   `Analysis/HarmonicSeries`: `ln_succ_lower`, `ln_succ_step`,
   `harmonic_ln`, with the harmonic sum written
   `sum_range (fun k => / INR (S k)) n`.
@@ -3093,7 +3095,8 @@ present.
 
 **Obstacles.**
 
-- None classical: no `ExcludedMiddle`. L5 takes `Funext`, as every
+- `ExcludedMiddle` through `Cmod` and the lemmas above, which take it on
+  the cuts. L5 takes `Funext`, as every
   statement about `poly` over `C` in `Complex/CPolyBound` does.
 - Layers. The statements typecheck with imports from `Analysis/` and
   `Algebra/` only, but L4's proof wants `C_cv_plus` and `C_cv_scal`,
@@ -3187,11 +3190,11 @@ present.
 
 **Obstacles.**
 
-- `ExcludedMiddle` enters only at L5 and L6, inherited from
-  `Cexp_Ci_pi`: the values `cos π = −1` and `sin π = 0` are proved in
-  `Analysis/Tan` under it. L1–L4 take none.
+- `ExcludedMiddle` enters at L5 and L6 through `Cexp_Ci_pi`: the values
+  `cos π = −1` and `sin π = 0` are proved in `Analysis/Tan` under it. On
+  the cuts L1–L4 take it too, through `Cmod` and `Cexp_Ci`.
 - A by-product worth a line in the file's header: step 3 gives
-  `cos² t + sin² t = 1` with no `ExcludedMiddle`, at `z = i t`.
+  `cos² t + sin² t = 1`, at `z = i t`.
 - Name. `Cexp_neg` reads "`Cexp` of a negative", as `Cmod_neg` and
   `exp_Ropp` do. `Cexp_inv` would read "`Cexp` of an inverse".
 
@@ -3260,7 +3263,7 @@ outside which it diverges.
 7. F1 and F2 over `R` with the root sequence (L8–L10): steps 2 and 6;
    for `L = 0`, L5 holds at every `r`. Over `C` at `a = Cmod ∘ c`,
    rewriting `Rabs (Cmod _)` by `Rabs_pos_eq` (L11, L12).
-8. Convergence inside, with no `ExcludedMiddle` (L13): for
+8. Convergence inside (L13): for
    `|z − z₀| < 1 / L` take `r` between, bounded by L5, and apply
    `C_abel_abs_at`. Divergence outside and the case `R = ∞` are
    `C_radius_outside_at` and `C_ps_entire_abs` applied to L11 and L12;

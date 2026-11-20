@@ -784,7 +784,8 @@ unit vectors, and so a self-adjoint compact `T` has `±‖T‖` as an
 eigenvalue; 10.102, p. 327, is 7B.19 again, and 10.106, p. 329, the
 spectral theorem for compact self-adjoint operators.
 
-**Route.** Over `R`, no compactness, no `ExcludedMiddle`.
+**Route.** Over `R`, no compactness; `ExcludedMiddle` through
+`completeness` and `R_decpaths`, which take it on the cuts.
 
 1. Bounds over any ordered field. Row by row, `cauchy_schwarz` gives
    `|C w|² ≤ tr(Cᵀ C) |w|²` (`dot_apply_le_trace`); so an invertible

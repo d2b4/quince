@@ -189,7 +189,7 @@ Qed.
 
 (** * 5. The exponential *)
 
-(** [exp] is convex by its tangent lines, without [ExcludedMiddle]
+(** [exp] is convex by its tangent lines
     (Analysis/Young's [convex_exp]); the second-order condition gives
     it again, from [exp' = exp > 0]. *)
 Example convex_exp_second `{lem : ExcludedMiddle} `{ua : Univalence} : IsConvexOn ⊤ exp

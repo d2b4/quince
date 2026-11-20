@@ -2553,7 +2553,7 @@ here for every `n ≥ 1`: its proof (p. 34) uses only `n ≥ 1`.
    `‖u‖² = ‖P u‖² + ‖u - P u‖²`. All three follow from
    `nearest_subspace_iff` and `orthogonal_decomposition_unique`, as
    `Topology/OrthoProjection` proves them for `ortho_proj`; the given
-   `P m` needs no `ExcludedMiddle` or choice.
+   `P m` needs no choice (the lemmas take `ExcludedMiddle` on the cuts).
 3. `fit_step`, (5): `p := wstar + P (w - wstar)` solves `X p = X wstar`,
    and `w - p = (w - wstar) - P (w - wstar)` is orthogonal to the null
    space, which contains `z - p` for every solution `z`; so
