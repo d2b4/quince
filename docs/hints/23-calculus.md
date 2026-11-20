@@ -2749,8 +2749,8 @@ Three facts shape all six hints.
   higher-derivatives row.
 
 Order of work: (g2a) and (g3a1) and (g3a2) have every prerequisite in Quince;
-(g3b3) needs only (g2a)'s first sub-node (g2a1); (g3b4) is blocked and (g3b5)
-is blocked behind it. No row here has a complete proof in its source that a
+(g3b3) needs only (g2a)'s first sub-node (g2a1); (g3b4) is split, its (g3b4a)
+landed, and (g3b5) waits behind it. No row here has a complete proof in its source that a
 session could simply follow: Teschl leaves (2.36) and (2.38) as exercises
 (Problems 2.11 and 2.12, p. 48) and the uniqueness in Theorem 2.2 to a later
 theorem, so every row gets a full hint (short for the two blocked rows).
@@ -3696,8 +3696,9 @@ scratch file outside the repository.
 ## Dependence on initial data (g3b4)
 
 Continues "Picard–Lindelöf in `C [a, b]`" (its "Landed (g3b2a)" note).
-Blocked on Teschl's Theorem 2.9, which no row holds ((g2a), (g3a2), (g3b2b) and
-(g3b3) are present): the row's "needs" clause misses it. The split below carries Theorem 2.9 as the sub-node (g3b4a).
+Teschl's Theorem 2.9 is the map's row (g3b4a), landed in
+`Differential/DependenceTwoSided` and `FlowLocal` (`flow_local`, L6 below);
+(g3b4b) to (g3b4e) are left, and L5 moved to (g3b4b), which uses it.
 
 **Statements.**
 
@@ -3722,8 +3723,8 @@ Blocked on Teschl's Theorem 2.9, which no row holds ((g2a), (g3a2), (g3b2b) and
 The Quince form: `f` as the map `field_map f` of `Rⁿ⁺¹` (time last), `C¹` as
 `IsCkMapOn U 1` on an open `U` (`IsOpenVec`), the flow as the map `flow_map φ`
 of `Rⁿ⁺²` (`x`, then `s`, then `t`), and `I × I × B` as `flow_box`, open as in
-Teschl. F2 is stated on closed `I`, `B`, with `I` a quarter of Teschl's (see
-Faults), and with Teschl's constants (no `n`, through (g2a1)'s L6).
+Teschl. F2 is stated on closed `I`, `B`, with `I` chosen so that `φ` exists on
+`I × I × B` (see Faults), and with Teschl's constants (no `n`, through (g2a1)'s L6).
 
 **Route** (blocked row: the plan, not its steps).
 
@@ -3770,8 +3771,9 @@ Definition flow_box (t0 eps : R) (x0 : V) (rho : R) (w : fvec (R := R) n.+2) : H
                   * (nV ((fun i => w (inl (inl i))) - x0) < rho))%type.
 ```
 
-L5–L6. (g3b4a): (g2a)'s open regions from `IsOpenVec`, and F2 with the
-corrected `I` (here `[t₀ - ε, t₀ + ε]`, every `s, t ∈ I`).
+L5 ((g3b4b)): (g2a)'s open regions from `IsOpenVec`. L6 ((g3b4a), landed as
+`FlowLocal.flow_local`): F2 with the corrected `I` (here `[t₀ - ε, t₀ + ε]`,
+every `s, t ∈ I`).
 
 ```coq
 Lemma isopenregion_of_isopenvec (U : fvec (R := R) n.+1 -> HProp) (oU : IsOpenVec U)
@@ -3825,7 +3827,7 @@ Test of (2.44), by hand: on `R`, `f (x) = x` (`L = 1`), `φ (t, s, x) = x e^{t -
   `Analysis/OpenVec.IsOpenVec`, `Differential/MeanValueIneq.lipschitz_near`,
   `Differential/FDerivEuclid.fderiv_iff_deriv`.
 
-Missing: a row for Theorem 2.9, and all of L1–L7.
+Missing: L1–L5 and L7.
 
 **Obstacles.**
 
@@ -3841,8 +3843,11 @@ Missing: a row for Theorem 2.9, and all of L1–L7.
 
 **Split.**
 
-- (g3b4a) L5–L6: Teschl's Theorem 2.9 and (2.44), pp. 44–45. Needs (g2a).
-- (g3b4b) `C¹` gives the hypotheses of (g2a) and of `LinearizeAlong`:
+- (g3b4a) L6: Teschl's Theorem 2.9 and (2.44), pp. 44–45. Landed: `flow_local`,
+  with `ε = min {δ, δ/(4M)}`, `ρ = δ/2` on a box `[t₀ - δ, t₀ + δ] × B̄_δ(x₀)`
+  inside `U`, and (2.44) as `flow_estimate`, through (2.43) from `s'`
+  (`dependence_two_sided`) in place of Teschl's Gronwall step.
+- (g3b4b) L5, and `C¹` gives the hypotheses of (g2a) and of `LinearizeAlong`:
   Problem 2.5, pp. 38–39; (2.52), p. 47.
 - (g3b4c) The derivative in `x` of the local flow, two-sided: proof of
   Theorem 2.10, pp. 46–47. Needs (g3b3).
