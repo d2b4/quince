@@ -307,6 +307,13 @@ is written and when to add one.
   (MDP/ChainCondExp, Statistics/QuantileLaw, Measure/CondExpPosFactor,
   2026-11-19, step (49)). A binder whose type is a class
   (`mg : IsMeasurableMap g`) needs nothing: search fills it from context.
+- "UNDEFINED EVARS" listing every class argument of a statement (`lem`,
+  `ua`, `IsMeasure0`, `Mult R`, ...) when one instance in it, here the
+  `IsLp` of `l2_class (pmeasure P) (Ys n)`, comes from a `Global
+  Instance` that now takes moved non-class binders: give that one by
+  name in the statement, `l2_class (pmeasure P) (Ys n) (IsLp0 :=
+  islp_noise mb hb0 hb1 n)`, and the rest resolve (MDP/DvoretzkyAlphaBeta
+  `noise_cond_exp`, 2026-11-19, step (70)).
 - "Attempt to save an incomplete proof (the proof term is not
   complete)" at `Qed`, or `cring_paths` failing with "The term "1" has
   type `List.cons ... = List.cons ...`", after `refine (tr (g k; ...))`

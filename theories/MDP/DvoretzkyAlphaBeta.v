@@ -45,85 +45,95 @@ From Quince.MDP Require Import DvoretzkyL2 DvoretzkyAS DvoretzkyExtended.
 
 Local Open Scope hierarchy_scope.
 
-(** The hypotheses the statements take once [R] is the cuts of
-    Reals/Dedekind; a statement that does not use them does not take them. *)
-Section Classical.
-Context `{lem : ExcludedMiddle} `{ua : Univalence}.
-
 #[local] Existing Instance measurable_R.
 
 (** * 1. The noise *)
 
 Section AlphaBeta.
   Context `{HasTrChoice 0 nat} {X : Type} `{IsSigmaAlgebra X}
-    (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}
+    (P : (X -> HProp) -> R)
     (F : nat -> (X -> HProp) -> Type) `{!IsFiltration F}.
-  Context (W w alpha beta : nat -> X -> R) `{hw : forall n, IsLp (pmeasure P) 2 (w n)}
-    (mW : IsAdapted F W) (ma : IsAdapted F alpha) (mb : IsAdapted F beta)
-    (ha0 : forall n, ae (pmeasure P) (fun x => 0 ≤ alpha n x))
-    (ha1 : forall n, ae (pmeasure P) (fun x => alpha n x ≤ 1))
-    (hb0 : forall n, ae (pmeasure P) (fun x => 0 ≤ beta n x))
-    (hb1 : forall n, ae (pmeasure P) (fun x => beta n x ≤ 1))
-    (hce : forall n, cond_exp (pmeasure P) (F n) (filtration_sigma n) (filtration_sub n)
-                       (l2_class (pmeasure P) (w n)) = zero_l2 (pmeasure P))
-    (c : nonneg_real)
-    (hv : forall n, {g : X -> ennreal
-                     & prod (is_cond_exp_pos (pmeasure P) (F n) (fun x => of_real (w n x * w n x)) g)
-                         (ae (pmeasure P) (fun x => g x ≤ inl c))})
-    (ha : ae (pmeasure P) (fun x => cv_infty (sum_range (fun n => alpha n x))))
+  Context (W w alpha beta : nat -> X -> R) (c : nonneg_real)
     (hrec : forall n x, W (S n) x = (1 - alpha n x) * W n x + w n x * beta n x).
 
   Local Notation Ys := (fun n x => w n x * beta n x).
 
-  Lemma measurable_clamp (n : nat) : @IsMeasurableMap X R (F n) _ (fun x => clamp 0 1 (beta n x)).
+  Lemma measurable_clamp `{lem : ExcludedMiddle} `{ua : Univalence}
+      (mb : IsAdapted F beta) (n : nat)
+    : @IsMeasurableMap X R (F n) _ (fun x => clamp 0 1 (beta n x)).
   Proof. exact (measurable_unit_clamp (H := F n) (beta n) (IsMeasurableMap0 := mb n)). Qed.
 
-  Local Instance measurable_beta (n : nat) : IsMeasurableMap (beta n)
+  Local Instance measurable_beta `{lem : ExcludedMiddle} `{ua : Univalence}
+      (mb : IsAdapted F beta) (n : nat) : IsMeasurableMap (beta n)
     := fun V mV => filtration_sub n _ (mb n V mV).
 
-  Lemma clamp_ae (n : nat) : ae (pmeasure P) (fun x => clamp 0 1 (beta n x) = beta n x).
+  Lemma clamp_ae `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P}
+      (hb0 : forall n, ae (pmeasure P) (fun x => 0 ≤ beta n x))
+      (hb1 : forall n, ae (pmeasure P) (fun x => beta n x ≤ 1)) (n : nat)
+    : ae (pmeasure P) (fun x => clamp 0 1 (beta n x) = beta n x).
   Proof.
     exact (ae_mono (pmeasure P) _ _ (fun x w => clamp_id 0 1 _ (fst w) (snd w))
              (ae_and (pmeasure P) _ _ (hb0 n) (hb1 n))).
   Qed.
 
-  Lemma abs_mult_clamp (y u : R) : Rabs (y * clamp 0 1 u) ≤ Rabs y.
+  Lemma abs_mult_clamp `{lem : ExcludedMiddle} `{ua : Univalence}
+      (y u : R) : Rabs (y * clamp 0 1 u) ≤ Rabs y.
   Proof.
     rewrite Rabs_mult.
     exact (Rle_rewrite_r (Rmult_1_r _) (Rmult_le_compat_l _ _ _ (Rabs_pos _) (unit_clamp_abs u))).
   Qed.
 
-  Global Instance islp_noise (n : nat) : IsLp (pmeasure P) 2 (Ys n).
+  Global Instance islp_noise `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} `{hw : forall n, IsLp (pmeasure P) 2 (w n)}
+      (mb : IsAdapted F beta)
+      (hb0 : forall n, ae (pmeasure P) (fun x => 0 ≤ beta n x))
+      (hb1 : forall n, ae (pmeasure P) (fun x => beta n x ≤ 1)) (n : nat)
+    : IsLp (pmeasure P) 2 (Ys n).
   Proof.
-    pose proof (measurable_of_sub (F n) (filtration_sub n) _ (measurable_clamp n)).
+    pose proof (measurable_of_sub (F n) (filtration_sub n) _ (measurable_clamp mb n)).
     pose proof (islp_two_dominated (pmeasure P) (fun x => w n x * clamp 0 1 (beta n x)) (w n)
                   (fun x => abs_mult_clamp _ _)).
+    pose proof (measurable_beta mb n).
     refine (islp_ae_eq (pmeasure P) 2 ltac:(linarith) (fun x => w n x * clamp 0 1 (beta n x)) _ _).
-    exact (ae_mono (pmeasure P) _ _ (fun x e => ap (mult (w n x)) e) (clamp_ae n)).
+    exact (ae_mono (pmeasure P) _ _ (fun x e => ap (mult (w n x)) e) (clamp_ae hb0 hb1 n)).
   Qed.
 
-  Lemma noise_cond_exp (n : nat)
+  Lemma noise_cond_exp `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} `{hw : forall n, IsLp (pmeasure P) 2 (w n)}
+      (mb : IsAdapted F beta)
+      (hb0 : forall n, ae (pmeasure P) (fun x => 0 ≤ beta n x))
+      (hb1 : forall n, ae (pmeasure P) (fun x => beta n x ≤ 1))
+      (hce : forall n, cond_exp (pmeasure P) (F n) (filtration_sigma n) (filtration_sub n)
+                         (l2_class (pmeasure P) (w n)) = zero_l2 (pmeasure P)) (n : nat)
     : cond_exp (pmeasure P) (F n) (filtration_sigma n) (filtration_sub n)
-        (l2_class (pmeasure P) (Ys n)) = zero_l2 (pmeasure P).
+        (l2_class (pmeasure P) (Ys n) (IsLp0 := islp_noise mb hb0 hb1 n)) = zero_l2 (pmeasure P).
   Proof.
     pose (phi := fun x => clamp 0 1 (beta n x)).
     pose proof (cond_exp_factor (pmeasure P) (F n) (filtration_sigma n) (filtration_sub n) phi
-                  1 (measurable_clamp n) (fun x => unit_clamp_abs _) (l2_class (pmeasure P) (w n))) as q.
-    assert (e : l2_class (pmeasure P) (Ys n)
-                = l2_factor (pmeasure P) (F n) (filtration_sub n) phi 1 (measurable_clamp n)
+                  1 (measurable_clamp mb n) (fun x => unit_clamp_abs _) (l2_class (pmeasure P) (w n))) as q.
+    assert (e : l2_class (pmeasure P) (Ys n) (IsLp0 := islp_noise mb hb0 hb1 n)
+                = l2_factor (pmeasure P) (F n) (filtration_sub n) phi 1 (measurable_clamp mb n)
                     (fun x => unit_clamp_abs _) (l2_class (pmeasure P) (w n))).
     { apply lp_class_eq.
-      exact (ae_mono (pmeasure P) _ _ (fun x e => ap (mult (w n x)) e^ @ Rmult_comm _ _) (clamp_ae n)). }
+      exact (ae_mono (pmeasure P) _ _ (fun x e => ap (mult (w n x)) e^ @ Rmult_comm _ _) (clamp_ae hb0 hb1 n)). }
     rewrite e, q, (hce n). apply lp_class_eq.
     refine (ae_of_all (pmeasure P) _ (fun x => _)). cbn. unfold phi. cring_paths.
   Qed.
 
-  Lemma noise_moment (n : nat)
+  Lemma noise_moment `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} `{hw : forall n, IsLp (pmeasure P) 2 (w n)}
+      (mb : IsAdapted F beta)
+      (hb0 : forall n, ae (pmeasure P) (fun x => 0 ≤ beta n x))
+      (hb1 : forall n, ae (pmeasure P) (fun x => beta n x ≤ 1))
+      (hv : forall n, {g : X -> ennreal
+                       & prod (is_cond_exp_pos (pmeasure P) (F n) (fun x => of_real (w n x * w n x)) g)
+                           (ae (pmeasure P) (fun x => g x ≤ inl c))}) (n : nat)
     : l2_inner (pmeasure P) (Ys n) (Ys n) ≤ c.1 * expectation P (fun x => beta n x * beta n x).
   Proof.
     destruct (hv n) as [g [hg hc]].
     pose proof (noise_moment_bound P (F n) (filtration_sigma n) (filtration_sub n) (w n)
-                  (fun x => clamp 0 1 (beta n x)) (measurable_clamp n) (fun x => unit_clamp_abs _) c g hg hc)
+                  (fun x => clamp 0 1 (beta n x)) (measurable_clamp mb n) (fun x => unit_clamp_abs _) c g hg hc)
       as q.
     unfold l2_inner, expectation.
     rewrite (integral_ae_eq (pmeasure P) (fun x => w n x * beta n x * (w n x * beta n x))
@@ -131,13 +141,15 @@ Section AlphaBeta.
       (integral_ae_eq (pmeasure P) (fun x => beta n x * beta n x)
          (fun x => clamp 0 1 (beta n x) * clamp 0 1 (beta n x))).
     - exact q.
-    - exact (ae_mono (pmeasure P) _ _ (fun x e => ap (fun t => t * t) e^) (clamp_ae n)).
-    - exact (ae_mono (pmeasure P) _ _ (fun x e => ap (fun t => w n x * t * (w n x * t)) e^) (clamp_ae n)).
+    - exact (ae_mono (pmeasure P) _ _ (fun x e => ap (fun t => t * t) e^) (clamp_ae hb0 hb1 n)).
+    - exact (ae_mono (pmeasure P) _ _ (fun x e => ap (fun t => w n x * t * (w n x * t)) e^) (clamp_ae hb0 hb1 n)).
   Qed.
 
   (** * 2. Dvoretzky's theorem with step sizes *)
 
-  Lemma step_adapted : IsAdapted F (fun n x => (1 - alpha n x) * W n x).
+  Lemma step_adapted `{lem : ExcludedMiddle} `{ua : Univalence} (mW : IsAdapted F W)
+      (ma : IsAdapted F alpha)
+    : IsAdapted F (fun n x => (1 - alpha n x) * W n x).
   Proof.
     intros n. pose proof (ma n) as m1. pose proof (mW n) as m2.
     exact (measurable_real_mult (H := F n) _ _
@@ -146,7 +158,8 @@ Section AlphaBeta.
                 (IsMeasurableMap1 := measurable_real_opp (H := F n) _))).
   Qed.
 
-  Lemma step_bound (n : nat)
+  Lemma step_bound `{lem : ExcludedMiddle} `{ua : Univalence}
+      (ha1 : forall n, ae (pmeasure P) (fun x => alpha n x ≤ 1)) (n : nat)
     : ae (pmeasure P) (fun x => Rabs ((1 - alpha n x) * W n x)
                                 ≤ Rmax 0 ((1 + 0 - alpha n x) * Rabs (W n x))).
   Proof.
@@ -157,22 +170,35 @@ Section AlphaBeta.
   Qed.
 
   (** With [Σ E βₙ²] convergent. *)
-  Theorem dvoretzky_alpha_beta_sum (lb : R)
+  Theorem dvoretzky_alpha_beta_sum `{lem : ExcludedMiddle} `{ua : Univalence}
+      `{IsProbabilityMeasure0 : !IsProbabilityMeasure P} `{hw : forall n, IsLp (pmeasure P) 2 (w n)}
+      (mW : IsAdapted F W)
+      (ma : IsAdapted F alpha)
+      (mb : IsAdapted F beta)
+      (ha0 : forall n, ae (pmeasure P) (fun x => 0 ≤ alpha n x))
+      (ha1 : forall n, ae (pmeasure P) (fun x => alpha n x ≤ 1))
+      (hb0 : forall n, ae (pmeasure P) (fun x => 0 ≤ beta n x))
+      (hb1 : forall n, ae (pmeasure P) (fun x => beta n x ≤ 1))
+      (hce : forall n, cond_exp (pmeasure P) (F n) (filtration_sigma n) (filtration_sub n)
+                         (l2_class (pmeasure P) (w n)) = zero_l2 (pmeasure P))
+      (hv : forall n, {g : X -> ennreal
+                       & prod (is_cond_exp_pos (pmeasure P) (F n) (fun x => of_real (w n x * w n x)) g)
+                           (ae (pmeasure P) (fun x => g x ≤ inl c))})
+      (ha : ae (pmeasure P) (fun x => cv_infty (sum_range (fun n => alpha n x))))
+      (lb : R)
     (hsb : infinite_sum (fun n => expectation P (fun x => beta n x * beta n x)) lb)
     : ae (pmeasure P) (fun x => Un_cv (fun n => W n x) 0).
   Proof.
     pose proof (sum_cv_compare (fun n => l2_inner (pmeasure P) (Ys n) (Ys n))
                   (fun n => c.1 * expectation P (fun x => beta n x * beta n x))
                   (fun n => Rle_rewrite_l (Rabs_pos_eq _ (l2_inner_self_nonneg (pmeasure P) (Ys n)))^
-                              (noise_moment n))
+                              (noise_moment mb hb0 hb1 hv n))
                   (c.1 * lb) (infinite_sum_scal c.1 _ lb hsb)) as [l hs].
-    exact (dvoretzky_scaled_ae P F W (fun n x => (1 - alpha n x) * W n x) Ys hrec l (hY := islp_noise)
-             mW step_adapted noise_cond_exp hs (fun _ _ => 0) (fun _ _ => 0) alpha
+    exact (dvoretzky_scaled_ae P F W (fun n x => (1 - alpha n x) * W n x) Ys hrec l (hY := islp_noise mb hb0 hb1)
+             mW (step_adapted mW ma) (noise_cond_exp mb hb0 hb1 hce) hs (fun _ _ => 0) (fun _ _ => 0) alpha
              (fun n => ae_of_all (pmeasure P) _ (fun x => Rle_refl 0))
-             (fun n => ae_of_all (pmeasure P) _ (fun x => Rle_refl 0)) ha0 step_bound
+             (fun n => ae_of_all (pmeasure P) _ (fun x => Rle_refl 0)) ha0 (step_bound ha1)
              (ae_of_all (pmeasure P) _ (fun x => Un_cv_const 0))
              (ae_of_all (pmeasure P) _ (fun x => (0; infinite_sum_zero))) ha).
   Qed.
 End AlphaBeta.
-
-End Classical.

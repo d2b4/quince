@@ -107,7 +107,7 @@ Section Lemma1.
       (ha : ae (pmeasure P) (fun x => cv_infty (sum_range (fun n => alpha n x)))) (A : R)
     (hA : ae (pmeasure P) (fun x => forall N, sum_range (fun n => beta n x * beta n x) N ≤ A))
     : ae (pmeasure P) (fun x => Un_cv (fun n => W n x) 0).
-  Proof. exact (dvoretzky_alpha_beta P F W w alpha beta (mW m0 mw ma mb) ma mb ha0 ha1 hb0 hb1 hce c hv ha hrec A hA). Qed.
+  Proof. exact (dvoretzky_alpha_beta P F W w alpha beta c hrec (mW m0 mw ma mb) ma mb ha0 ha1 hb0 hb1 hce hv ha A hA). Qed.
 
   (** With the tails of [Σ βₙ²] from [N] on bounded almost surely. *)
   Theorem tsitsiklis_lemma1_uniform `{lem : ExcludedMiddle} `{ua : Univalence}
@@ -129,7 +129,7 @@ Section Lemma1.
                                               ≤ eps))
     : ae (pmeasure P) (fun x => Un_cv (fun n => W n x) 0).
   Proof.
-    exact (dvoretzky_alpha_beta_uniform P F W w alpha beta (mW m0 mw ma mb) ma mb ha0 ha1 hb0 hb1 hce c hv ha hrec
+    exact (dvoretzky_alpha_beta_uniform P F W w alpha beta c hrec (mW m0 mw ma mb) ma mb ha0 ha1 hb0 hb1 hce hv ha
              eps N hT).
   Qed.
 End Lemma1.
