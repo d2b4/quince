@@ -102,4 +102,41 @@ None open.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-None open.
+**S15-18: `Funext` bound beside `Univalence`, which gives it.**
+- 306 declarations in 72 files of `MDP/` take both a `Funext` and a
+  `Univalence` hypothesis (`About`, over every declaration of the
+  directory), as `BellmanPolicy.bellman_fixed_unique` does: a section's
+  `` Context `{Funext} `` and the declaration's own `` `{ua : Univalence} ``,
+  which the cuts brought to every result over `R`. Coq-HoTT's instance
+  `Univalence_implies_Funext` gives the first from the second. A grep
+  finds about 360 files library-wide with a `Funext` in a section
+  `Context` and declarations binding `ua`, most in `Differential/` (86),
+  `MDP/` (67), `DeepLearning/` (50), `Analysis/` (29), `Tensor/` (23) and
+  `Topology/` (22).
+- Every statement over them carries a needless hypothesis, and a caller
+  must supply both; each new file copies the pattern.
+- *Fix:* per file, remove `Funext` from the section `Context`s and give
+  `` `{Funext} `` to the declarations that use it and bind no `ua`;
+  `About` may change only by the dropped binder, and callers that pass
+  arguments by position are fixed by name. `BellmanPolicy` compiles with
+  its `` Context `{Funext} `` (line 89) deleted. Too many files for one
+  batch: one batch per directory, `MDP/` first, each by script, then the
+  build.
+
+**S15-19: map rows and headers on `Funext` and `Univalence` that the files no longer match.**
+- Section 15's rows Markov decision processes (a), (b1), (b3) and (c)
+  say some results are "also under `Funext`" (or "under `ExcludedMiddle`
+  and `Funext`"), and the headers of `MDP/BellmanPolicy`, `BellmanOptimal`
+  and `QValues` say "under [Funext]"; every theorem of those files takes
+  `Univalence`. Of the section's 84 present rows, 57 name `ExcludedMiddle`
+  (or, for mass functions (a), "no `ExcludedMiddle`") and not
+  `Univalence` while their files' theorems bind it, and 21 others
+  name it. Section 5's `MultiIdentity` "(under `Funext`)" and "with
+  `Funext` for Gauss's formula" are of the same kind.
+- Nothing builds on the notes; the fix gains rows that say what the files
+  take, after S15-18 or before it.
+- *Fix (one batch):* add to the map's preamble that results over the reals
+  take `Univalence` through the cuts, so that a row names the other
+  classes; delete the `Funext` and `Univalence` clauses of section 15's
+  and section 5's rows that it covers, and the three headers' `[Funext]`
+  sentences, checking each against `About` of the files' theorems.

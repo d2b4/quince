@@ -425,7 +425,7 @@ maintain status columns. Pitfalls met while proving are in
   definition), run from a file that only `Require`s the module, byte for byte
   the same; build each file there before its dependents. The `.glob` check
   alone let 18 removals through that changed which instance a statement used
-  (pitfall of this date in `instances-missing.md`). About 1 s a compile; the
+  (the import-removal pitfall in `instances-missing.md`). About 1 s a compile; the
   whole of `MDP/` took under an hour. A review that finds this elsewhere can
   size its fix by directory. Section 32's files are done too (S32-3, batch
   128): of the 264 removals that compiled, 3 changed a transparent

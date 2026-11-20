@@ -33,6 +33,7 @@ has its last version.
 | Universes: diagnosis and sections | [universes-diagnosis.md](pitfalls/universes-diagnosis.md) |
 | Universes: measures and σ-algebras | [universes-measures.md](pitfalls/universes-measures.md) |
 | Instance search: missing or wrong instances | [instances-missing.md](pitfalls/instances-missing.md) |
+| Instance search: missing or wrong instances, on the cuts | [instances-cuts.md](pitfalls/instances-cuts.md) |
 | Instance search: searches that do not end | [instances-looping.md](pitfalls/instances-looping.md) |
 | Wild categories | [wild-categories.md](pitfalls/wild-categories.md) |
 | rocq-mcp | [rocq-mcp.md](pitfalls/rocq-mcp.md) |

@@ -1,7 +1,9 @@
 # Pitfalls: Instance search: missing or wrong instances
 
 Part of the [pitfalls](../pitfalls.md), whose index says how an entry
-is written and when to add one.
+is written and when to add one. Traps that come from the reals being
+Dedekind cuts, whose structure takes `ExcludedMiddle` and `Univalence`,
+are in [instances-cuts.md](instances-cuts.md).
 
 - `modulehom_plus (A t) (hA t)` fails, "has type IsModuleHom (A t) while it
   is expected to have type V": the `IsModuleHom` argument of `modulehom_plus`,
@@ -82,7 +84,7 @@ is written and when to add one.
   it is expected to have type @is_measurable X HM N". Bind it as `(M' : (X -> HProp) ->
   Type)`, which is not a class, and write `@IsSigmaAlgebra X M'`, `@IsMeasure X M' nu`;
   `IsHProp (M' E)` then needs `@measurable_hprop X M' _ E` before `strip_truncations`
-  (`Measure/CompletionUnique`, 2026-11-14).
+  (2026-11-14).
 - `update U k V` at a constant family has type `forall j, (fun _ => R) j`,
   "Could not find an instance for "Measurable (forall j : nat, (fun _ : nat
   => R) j)"", and `apply update_other` fails to unify. Cast `(update (fst p)
@@ -168,163 +170,3 @@ is written and when to add one.
   and then fails against the intended type ("has type ... `@inv R` ...
   while it is expected to have type ... `reals_carrier ?r`"). Annotate a
   numeral, `/ (0 : R) = 0` (2026-11-18).
-- A file's statements put in a section over `` `{ExcludedMiddle} `{Univalence} ``
-  (the Dedekind-cut reals, Reals/Dedekind): `#[export] Hint` there fails
-  with "This command does not support the export attribute in sections",
-  and an `Ltac` defined there is gone after `End`, so a later use fails
-  with "The reference ... was not found". Close the section around them.
-  A `Hint Resolve` of a lemma that takes the two hypotheses is dropped by
-  `auto` ("No applicable tactic" from the tactic using the database),
-  since its conclusion does not determine them: write
-  `Hint Extern 1 (<conclusion pattern>) => simple apply <lemma>`, as
-  Reals/Positivity does. On the cuts, a top-level `Arguments c {f X e} _`
-  after the section fails with "Flag "rename" expected to rename lem
-  into f", since `c` now takes `lem` first: write it inside the section
-  as `#[global] Arguments c {f X e} _`, which holds after `End` with the
-  hypotheses in front where `c` uses them (Complex/CTriangle). Other
-  failures of the trial: a named binder `` `{em : ExcludedMiddle} `` gives
-  "has type @P em ua … while it is expected to have type @P lem ua …"
-  (drop it for the section's); `Axioms.archimedes`, qualified, is not
-  found once `Reals/Axioms` only re-exports `Reals/Dedekind` (write it
-  unqualified); `@lemma _ _ inst _ y` shifts once the lemma takes `lem`
-  and `ua` (give the instance by name, `(IsMetric0 := inst)`); and a
-  `refine` that left a `Decidable (… < …)` goal for `Rle_lt_dec` gets it
-  from `lem` by search, leaving no goal for the next tactic
-  (Topology/SeqCompact) (2026-11-18).
-- Dropping an anonymous `` `{Univalence} `` or `` `{ExcludedMiddle} ``
-  binder for the section's named `lem` and `ua` renames the anonymous
-  binders after it (`(H1 := m)` gives "Wrong argument name H1 (possible
-  names: lem ua X H ...)": write `(H := m)`), and moves the two to the
-  front (`@lemma X Y _ _ _ _` gives "The term "X" has type "Type" while
-  it is expected to have type "ExcludedMiddle""). Every file that calls
-  the lemma so breaks too, in directories not yet in a section: grep
-  them for `(H1 := ` and for `@` calls of the moved lemmas, and give
-  arguments by name, `(measurable_fst (X := A) (Y := B))`, rather than by
-  position, which moves again on the cuts. A file-level
-  `#[local] Existing Instance` inside the section is lost where the
-  section closes around a `Hint`: put it before `Section Classical`
-  (Measure/IndicatorReal). On the cuts, an instance in the context,
-  `` `{HasTrChoice 0 nat} ``, is not found for `tonelli_r` ("Could not find
-  an instance for "HasTrChoice 0 nat""; its universe differs): give it,
-  `(HasTrChoice0 := HasTrChoice0)`, and `pose proof` the `IsMeasure`
-  instances first (Measure/LinearChange, IteratedVecOrder,
-  IteratedVecSplit); and `exact` of a lemma whose predicate lives at the
-  universe of `Rle` fails ("Unable to unify "H (preimage g (ray_e t))""):
-  `refine (transport is_measurable _ h)` and `path_subset`
-  (Measure/SimpleRep) (2026-11-18).
-- `clear - h1 h2` before `linarith` over `R` in a section over
-  `ExcludedMiddle` and `Univalence` clears the two hypotheses, and
-  `linarith` then finds no `IsOrderedField R`. Keep them, `clear - lem ua
-  h1 h2` (Analysis/GeometricInterpolation): a lemma takes a section
-  variable only if its proof term uses it, so before the switch it
-  still takes neither. Dropping the clear instead ran out of memory
-  (2026-11-18).
-- On the cuts, `rewrite <- (fsum_zero (X := X))` before `fsum_le`
-  fails with "Could not find an instance for ... `Operations.Plus R`,
-  `IsCommutativeMonoid0`": the rewrite leaves the sum's instances to
-  search, which does not find them for the cuts. `apply fsum_nonneg`
-  states it at once (MDP/LinearTDSample). A bare `clear.` in a section
-  over `ExcludedMiddle` and `Univalence` clears `lem` and `ua`, and the
-  `cring_paths` after it ran out of memory on the cuts: write `clear -
-  lem ua` (MDP/PolicyGradient) (2026-11-18).
-- "ua is already used" after a file's statements move into `Section
-  Classical`: a proof named a hypothesis `lem` or `ua`, now the
-  section's variables. Rename it (`hua`, Learning/Rademacher)
-  (2026-11-18).
-- An `Example ... : P x = Build_HProp (...) := idpath` that fails on the
-  cuts of Reals/Dedekind with "cannot unify": the two `Build_HProp`s carry
-  different proofs that the order is a proposition (`Rle_ishprop`
-  against `preorder_mere ...`), equal only up to a path. Prove it with
-  `unfold` of the definitions, then `apply ap, path_ishprop`
-  (Differential/DiffeoCube, DiffeoGrid, 2026-11-18).
-- A lemma over `R` takes `ExcludedMiddle` it does not need (the audit's
-  count, or `Print Assumptions` naming `ExcludedMiddle.LEM`): with an
-  `ExcludedMiddle` in context, instance search reached the strictly
-  ordered ring and its parts through `archimedean_field_ordered_field
-  R_archimedean_field`. `Reals/Structure` cuts that path and gives the
-  constructive monoids, group, order laws and `Rle_ishprop` as instances
-  of their own, since its first `Hint Cut` leaves no other path to them;
-  check with `Set Printing Implicit. Check (lemma : statement).`
-  (2026-11-19).
-- "Expected a single focused goal but 2 goals are focused" after a
-  `rewrite foo` or `apply foo`, the extra goal `Univalence` (or
-  "Unable to find an instance for the variables lem, ua"): once a
-  declaration of an inner section binds `` `{ua : Univalence} `` itself,
-  the closed section puts its section variables first, so `foo` reads
-  `forall {A} (p : Pmf A) {ua} ...`; `rewrite` and `apply` leave an
-  instance argument that follows an explicit one as a goal. Give the
-  explicit argument, `rewrite (foo _)` or `apply (foo p)`, which
-  elaborates the term and resolves the instance (2026-11-19, step (35)
-  of the gap "The Dedekind cuts as the reals").
-  `rewrite !(foo _)` still rewrites at several different `p` (2026-11-19,
-  step (39)).
-- "Could not find an instance for "Measurable R"" (or "Funext", or
-  UNDEFINED EVARS for `lem` and `ua`) at an inner section's `Context`
-  line once the classical block is gone, though no identifier of the
-  `Context` takes the hypotheses: the instance comes in through an
-  implicit argument, as `Measurable R` under `IsMeasurableMap` (from
-  `measurable_R`, made a local instance inside the classical block),
-  `Funext` under `IsC1DiffeoOn`, or `lem` under `Rdist`, `is_open` or
-  `continuity_pt`. A check of the `Context`'s identifiers misses it; the
-  build finds it. Move that `Context` with `lem` and `ua`, as the
-  exception of the owner's decision of 2026-11-19 (later) allows
-  (2026-11-19, step (39) of the gap "The Dedekind cuts as the reals").
-- "The term "Ω" has type "Type" while it is expected to have type
-  "ExcludedMiddle"" (or an `Open X`/`Measurable R` instance not found)
-  at a use `@foo _ _ X ...` written when `foo`'s first arguments were
-  `lem` and `ua`: once `foo` lies in an inner section and binds them
-  itself, the section variables come first, so the use becomes
-  `@foo X ... _ _`. Reorder the leading arguments to `About`'s
-  `Arguments` line; a file that many such uses depend on can instead be
-  left for a later step (2026-11-19, step (36) of the gap "The Dedekind
-  cuts as the reals").
-- "Unexpected explicit argument" at a named argument
-  `(IsMeasurableMap0 := ...)`, or "The term ... has type
-  "IsMeasurableMap ... -> ..." while it is expected to have type
-  "?y = ?z"", at a call written `(foo g h) phi`: the parentheses close
-  the application, so the instance binder after `phi` is neither inserted
-  nor reachable by name. Write `foo g h phi` (Differential/DiffeoIntegral,
-  2026-11-19, step (47) of the gap "The Dedekind cuts as the reals").
-- A `Local Instance` of a section whose `Context` hypotheses (`hg`,
-  `hrho`) moved onto the declarations takes them as explicit arguments,
-  and instance search can no longer find it for the declarations after
-  it ("Could not find an instance for "IsMeasurableMap ..."", as in
-  Measure/IteratedIntegrable). Such a file keeps its `Context` for now
-  (2026-11-19, step (47)).
-- "Flag "rename" expected to rename lem into c" (or `lem` and `ua` made
-  explicit, "The term "nE v" has type "R" while it is expected to have
-  type "ExcludedMiddle"") at an `Arguments op_norm {K E F _ _ _ _} nE nF
-  A {_} c hc h.` written after the section: once the declaration binds
-  `lem` and `ua` itself they come after the section's variables, so the
-  list needs `{lem ua}` there, also on a line that ends before them
-  (Functional/OperatorNorm, BoundedLinearSpace, 2026-11-19, step (48)).
-- The same error, or "The following term contains unresolved implicit
-  arguments" at a `Definition` whose body leaves an instance as `_`,
-  when a `Local Instance` now takes a moved binder that is not a class
-  (`hs : forall k x, F k ...`, `hg : is_cond_exp_pos ...`): in a proof,
-  `pose proof (inst hg).` before the step puts it where instance search
-  looks; in a term, `let i := inst hg in ...` does the same
-  (MDP/ChainCondExp, Statistics/QuantileLaw, Measure/CondExpPosFactor,
-  2026-11-19, step (49)). A binder whose type is a class
-  (`mg : IsMeasurableMap g`) needs nothing: search fills it from context.
-- "UNDEFINED EVARS" listing every class argument of a statement (`lem`,
-  `ua`, `IsMeasure0`, `Mult R`, ...) when one instance in it, here the
-  `IsLp` of `l2_class (pmeasure P) (Ys n)`, comes from a `Global
-  Instance` that now takes moved non-class binders: give that one by
-  name in the statement, `l2_class (pmeasure P) (Ys n) (IsLp0 :=
-  islp_noise mb hb0 hb1 n)`, and the rest resolve (MDP/DvoretzkyAlphaBeta
-  `noise_cond_exp`, 2026-11-19, step (70)).
-- "Attempt to save an incomplete proof (the proof term is not
-  complete)" at `Qed`, or `cring_paths` failing with "The term "1" has
-  type `List.cons ... = List.cons ...`", after `refine (tr (g k; ...))`
-  or `refine (g he; ...)` where `g` now binds a moved class binder
-  (`` `{IsMeasure0 : !IsMeasure mu} ``): the instance is left a shelved
-  evar, and two copies of `g he x` differ in it. Give it by name,
-  `lpf_neg_part (IsMeasure0 := IsMeasure0) k`, `tlim (IsMeasure0 :=
-  IsMeasure0) (hF := hF) he` (Measure/CondExpOrder, LpTelescope,
-  2026-11-19, step (52)).
-- "Could not find an instance for `IsCommutativeMonoid plus 0`", or UNDEFINED EVARS for
-  `Zero R`, `One R`, `Neg R` and `IsRing R` from `sum_fin_plus` or `ring_distr_r`, in a
-  section over only `` `{Funext} ``: the reals' ring instances take `Univalence`. Add
-  `` `{ua : Univalence} `` to the section's `Context` (DeepLearning/LinearAttention,
-  2026-11-20).
