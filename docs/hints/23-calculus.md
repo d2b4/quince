@@ -1535,6 +1535,22 @@ and `P_b` into `L^{m_b}(E, F)`; `Differential/FDerivBilinear` has the
 bilinear case; an untried route is to build the term's map from
 bilinear ones, applying `Q` to one block at a time through `bml_curry`.
 
+**Landed (d2b1), split 2026-11-20.** (d2b) became (d2b1), the
+composite, (d2b2), the product rule in operator norm above, and
+(d2b3), the formula. `Functional/BoundedMultilinearPartition` has
+`list_fam` (a list as a `Fin (length l)` family, the head last),
+`ml_part_comp p Q P vs = Q (b ↦ P b (vs ∘ list_fam (sp_blocks p b)))`,
+`ismultilinear_part_comp` (under `Funext`, through
+`restrict_update_in`/`_out`: updating `vs` at `i` updates exactly the
+block `sp_block_of p i`), `prod_fin_part` (the product over blocks of
+the products over each block is the product over `Fin n`, by induction
+on `p`) and `part_comp_le`. `prod_fin` of a pointwise product splits by
+`@sum_fin_plus R mult one iscommutativemonoid_mult_iscommutativering`
+(the instance is not found by search; it needs `Hierarchy/Ring`).
+`bml_le` needs `Functional/NormedInstances` for `IsAbsValue Rabs`. The
+bundled `BoundedMultilinear` of the composite is not built; (d2b2)
+can build it from these two lemmas with `bml_norm_least`.
+
 **Checked against.** Hardy (2006), arXiv source, the introduction,
 Propositions 1–2 (section 2) and the proof of Proposition 1 (section 3); the Banach-space restatement and the
 inductive encoding are this hint's; the statements typechecked at

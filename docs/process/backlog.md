@@ -62,6 +62,11 @@ folds it removes the line.
 
 ## Open work
 
+- 2026-11-20: section 21's "Over-parametrised gradient descent (b)" and
+  "The neural tangent kernel" are blocked: (b) needs Gaussian vectors
+  in `R`ᵈ and matrix concentration for the Gram matrix at
+  initialisation, the kernel row needs Gaussian process limits, and no
+  map row holds either. Split them, or add the probability rows first.
 - 2026-11-20: after S15-18, some of the about 200 places in the map's
   sections, the ledger and `theories/` headers that say a result is
   "under `Funext`" may describe a file whose declarations now take
