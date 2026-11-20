@@ -55,12 +55,14 @@ For one file from an already-selected source.
    `docs/sources/ledger/` that the index `docs/sources/ledger.md`
    names: the upstream line count and one of `mechanical` (import and
    tactic renames only), `adapted` (new helper lemmas, same proof
-   shape), or `reproved` (different proof). These show how much
+   shape), `reproved` (different proof), or `original` (no upstream
+   proof). These show how much
    adaptation each source needed. A row records no Quince line count,
    because every refactor would make it stale.
 
-8. **Verify, check, commit.** Run `python3 scripts/verify.py` in the
-   foreground, then go through the
+8. **Verify, check, commit.** `git add` every new file first, since
+   `check_standards` reads `git ls-files`. Run
+   `python3 scripts/verify.py` in the foreground, then go through the
    [review checklist](review-checklist.md), then commit the `.v` file,
    the ledger row, and the concept map's state change together. Do not
    background `make verify` and poll its log. After a change low in the

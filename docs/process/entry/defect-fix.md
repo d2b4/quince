@@ -6,7 +6,8 @@ The steps common to every batch are in the [README](README.md). When
 one rewrite fixes many files, [mechanical-change.md](mechanical-change.md)
 applies too. A cosmetic defect in a widely imported file is not a batch
 of its own: "Cosmetic findings" in [reviewing.md](../reviewing.md) says
-when it is fixed.
+when it is fixed, and that a batch fixing waiting cosmetic entries fixes
+only those entries, not their class across the library.
 
 ## Read
 

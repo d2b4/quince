@@ -102,7 +102,9 @@ a change to one file, and a timeout loses no finished work.
 
 *State.* The assumption audit is one dune action over twelve shards
 (`audit/dune`), rerun whole after any change under `theories/`; it
-takes most of the bound (backlog, 2026-11-06 and 2026-11-12).
+takes most of the bound: about 500 s of 570 after one new leaf file,
+and the twelve shards timed alone took 616 s (2026-11-14). The
+measurements are in `git log -p -- docs/process/backlog.md`.
 
 *What is left.* A plain `make build` skips the audit
 (`@@theories/default`). Each shard gets its own rule, still built one
@@ -150,17 +152,19 @@ IDs are stable ([reviewing.md](process/reviewing.md)).
   `Optimization/` (9) and `LinearAlgebra/` (9).
 - Every statement over them carries a needless hypothesis, and a caller
   must supply both; each new file copies the pattern.
-- *Fix, one batch per directory,* as the `MDP/` batch did: remove `Funext` from the section `Context`s, and from the
-  binders of declarations that bind `ua`; give `` `{Funext} `` to the
-  declarations that use it and bind no `ua`, found by the build (a
-  `Context` hypothesis that needs it moves onto the declarations that use
-  it). `About` of every declaration of the directory, before and after,
-  may differ only by the dropped binder (and the automatic names `H`,
-  `H0`, ... of the binders after it, so a caller's `(H0 := ...)` may need
-  renaming). Where a `Context` binds `ua` beside `Funext`, a declaration
-  that used only `Funext` would take `ua` instead: it keeps its own
-  `` `{Funext} ``, found by comparing which declarations bind
-  `Univalence` before and after.
+- *Fix:* a mechanical change ([entry/mechanical-change.md](process/entry/mechanical-change.md)):
+  the count over every remaining file came before the first batch under
+  that rule, which allows two (owner, 2026-11-20), so the 67 files left
+  go in one batch, which deletes the script. The script's docstring
+  gives the steps: `rewrite` removes `Funext` from the section
+  `Context`s whose section names `Univalence` and from the binders of
+  declarations that bind it; `funext-only` and `give` give
+  `` `{Funext} `` to the declarations that took it without
+  `Univalence`; the build finds the rest, with their kinds in
+  [instances-cuts.md](process/pitfalls/instances-cuts.md); `compare`
+  sorts `About` before and after, where only the dropped binder, binder
+  names and binder order may differ, and no declaration may come to take
+  `Univalence`.
 
 **S15-19: map rows and headers on `Funext` and `Univalence` that the files no longer match.**
 - Section 15's rows Markov decision processes (a), (b1), (b3) and (c)

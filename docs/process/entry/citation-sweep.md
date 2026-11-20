@@ -35,11 +35,14 @@ a trivial restatement of a present result); or proposed. A row added is
 absent, beside the row it extends, and marked "(candidates' sort,
 date)". A row that opens a topic no map row holds is proposed instead:
 it waits for the owner's approval, listed in
-[citation-sweep.md](../../sources/citation-sweep.md).
+[citation-sweep.md](../../sources/citation-sweep.md) and under
+"Questions for the owner" in [backlog.md](../backlog.md), which the
+owner reads (owner, 2026-11-20, morning).
 
 ## Leave behind
 
 - A `Sort:` mark on each candidate sorted.
-- The new absent rows, and the proposed ones listed for the owner.
+- The new absent rows, and the proposed ones listed for the owner, in
+  both places.
 - A row in the table of "The second candidates' sort", with its counts
   and the number of candidates that remain.

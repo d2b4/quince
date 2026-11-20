@@ -27,7 +27,9 @@ limits:
 - **Not while three or more known defects are open:** those are fixed
   first. An entry marked `Waits:` is not counted ("Cosmetic findings"
   below).
-- **At most one batch in six is a review.**
+- **At most one batch in six is a review,** so that looking for
+  defects never takes more than a sixth of the batches that grow the
+  library.
 
 `git log --format=%s` answers all of it, so nothing records the count.
 
@@ -263,3 +265,10 @@ importers and three entries counted across files, are the owner's
   waits. That batch deletes the entry and cites its ID in the message.
 - **Three waiting entries** are fixed together in one defect-fix
   batch, with one `make verify` run.
+- **Only the entries.** A batch that fixes waiting entries fixes those
+  entries and no other instance of their class across the library: the
+  rule exists to bound rebuilds, and a sweep would rebuild every
+  importer of every file it touches. A library-wide sweep of a cosmetic
+  class is a mechanical change, under
+  [entry/mechanical-change.md](entry/mechanical-change.md) (owner,
+  2026-11-20, morning).

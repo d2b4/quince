@@ -55,7 +55,7 @@ except `StatsBook/`.
 
 | Layer (directory) | May import from |
 | --- | --- |
-| `Hierarchy/` | HoTT |
+| `Hierarchy/` | HoTT, `Hierarchy/` (its own files, as every layer imports its own) |
 | `Reals/` | HoTT, `Hierarchy/`, `Combinatorics/`, `Numbers/`, `Reals/` |
 | `Combinatorics/` | HoTT, `Hierarchy/`, `Combinatorics/` |
 | `Numbers/` | HoTT, `Hierarchy/`, `Combinatorics/`, `Numbers/` |

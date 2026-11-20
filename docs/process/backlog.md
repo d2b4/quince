@@ -40,6 +40,13 @@ folds it removes the line.
   `Hierarchy/` beside `PointedFiber` and `ObjectClassifier`, leaving
   the loop and truncation lemmas in `SyntheticHomotopy/`; it needs a
   plan of its own (or an owner decision on the layer table).
+- 2026-11-20: the owner's fixes of 2026-11-20 (morning), item 6, ask
+  `imports-and-layers.md` for one clause on why `scripts/check_standards.py`
+  does not check `StatsBook/`'s row. No reason is recorded: the line came
+  with the table in `7d00f734` (2026-10-17) without one, and every
+  `StatsBook/` file imports only within its row today. Either the owner
+  gives the reason, or `StatsBook` joins `LAYER_IMPORTS` (one line and a
+  test fixture, run by `make verify`) and the exception goes.
 
 ## Open work
 
@@ -47,44 +54,12 @@ folds it removes the line.
   the out-of-memory instance searches of `Statistics/MLENormal`,
   `BetaLaw` and `GammaLaw` may come from search unfolding the
   transparent `Rinv`; `#[export] Typeclasses Opaque Rinv` in
-  `Reals/Dedekind` may stop them. Try it when a batch touches them.
+  `Reals/Structure`, beside the `Hint Cut` list, may stop them. Try it
+  when a batch touches them.
 - 2026-11-18: `Analysis/Sequences.nat_add_1` and
   `Algebra/CauchyTuples.nat_add_one_r` state the same `n + 1 = S n`
   (`Core.nat_add n 1 = n.+1`), found while fixing S9-15; for the next
   review of section 5 or 9 to record as a duplicate.
-- 2026-11-18: counts of the split of `Reals/Dedekind` (step (18) of the
-  gap "The Dedekind cuts as the reals"), for the owner. Command:
-  `make verify` (or `OPAM_SWITCH=$PWD python3 scripts/check_assumptions.py`
-  after a build), whose summary counts the audited theorems (`Theorem`
-  only) resting on each axiom group: `lem` is `ExcludedMiddle` or `LEM`,
-  `univalence` is `Univalence` and its axioms. Of 4,425 audited
-  theorems, before the split (at `dfb6fa59`) 2,655 took excluded middle
-  and 2,821 univalence; after it, 2,577 and 2,821. So the split freed
-  78 theorems, about 3%, as the review of 2026-11-18 estimated (93–98%
-  keep it): a theorem in a `Section Classical` of steps (1)–(10) keeps
-  excluded middle when its proof reaches any classical instance
-  (`linarith`, `Rle` lemmas through the ordered field, `Rinv`,
-  `Rabs`/`Rmax`/`Rmin` by trichotomy), and the per-theorem binders of
-  `Fourier/` keep it where used (the check of item 3 of the split
-  request, step (19), found every one of them using it). The
-  constructive route's counts, by the kind of conclusion and by the
-  definitions statements name, are in
-  `docs/plans/reals-constructive-route.md` (step (20)), with the
-  command `python3 scripts/lem_conclusions.py`; record both after each
-  piece of that plan lands.
-- 2026-11-19: counts after piece 1's first part (the instance path;
-  `docs/plans/reals-constructive-route.md`, "Piece 1, first part").
-  Commands: `make verify`, `python3 scripts/lem_conclusions.py` and
-  `--heads`. Theorems taking excluded middle 2,577 → 2,537, using it
-  2,575 → 2,537 (`audit/lem-exceptions.txt` now empty); univalence
-  2,821. Statement uses it 2,327, proof only 210; stable conclusions
-  925. Heads: `R_inv` 407, `Rabs` 406, `measurable_R` 394. After the
-  second part (the cancellation lemmas, same commands): 2,536 take and
-  use it; statement 2,327, proof only 209; stable conclusions 924;
-  univalence 2,821; heads unchanged. Piece 1 is done; the five lemmas
-  of `Reals/` left (`Rsqr_pos`, `Rle_0_sqr`, `Rmult_sqr_nonneg`,
-  `Rle_of_lt_plus`, `Rle_of_le_plus`) stay classical: the route is
-  paused (owner, 2026-11-19).
 - 2026-10-22: the rocq MCP server's `rocq_start` by theorem fails for a
   theorem inside a `Section` whose `Context` it uses ("The reference X
   was not found"), and by position returned no goals in
@@ -93,18 +68,6 @@ folds it removes the line.
   batch fell back to `dune build` and its error messages. Find whether
   the server replays the section context, and note the workaround in
   AGENTS.md.
-- 2026-10-23: owner decision of 2026-10-23, the kernel line (relayed
-  by another session): the kernel is the closed core of Coq-HoTT and
-  what the core does not use is re-proved. Scheduled 2026-10-23 as
-  section 32 of the map, with the rule, method and counts in
-  `docs/standards/kernel.md` ("The closed core") and the list in
-  `scripts/kernel_outside_core.txt`; it supersedes, for the modules
-  that list names, part (3) of the 2026-10-22 decision below ("the
-  rest of the line stays"). Its two questions for the owner, on
-  the private-inductive seeds and on `Utf8`, were answered by the
-  owner's decision of 2026-10-23 on the seeds (`HIT/Interval` leaves
-  the seeds, the other four stay, `Utf8` is exempt), which landed on
-  2026-10-23 as S0-2 (`kernel.md`, "The closed core").
 - 2026-10-22: `Combinatorics/Forests` defines `IsAcyclic` as every
   edge a bridge, Mathlib's `isAcyclic_iff_forall_isBridge` form. Prove
   it equivalent to having no cycle, as Mathlib defines it, over the
@@ -145,39 +108,6 @@ folds it removes the line.
   rows appended to sections 5, 6, 7, 11, 12 and 13. Their chapter and
   section numbers not marked † in `docs/literature/` are from memory:
   check each against the work before a file header cites it.
-- 2026-11-06: a plain `dune build -j3 --display short` ran `rocq
-  audit/Assumptions.out`, though `audit/dune` says a plain build skips the
-  audit. Stopped by `timeout`, it starts again from its first part, so two
-  bounded runs of 570 s and 280 s made no progress on it; `scripts/verify.py`
-  then finished in 442 s. Not yet found why the rule runs.
-  `dune build -j3 @@theories/default` builds only the library, skipping the
-  audit: on 2026-11-06 it rebuilt all of `theories/` in five runs of up to
-  590 s under the 6 GB cap, where the plain build and `-j8` were killed.
-  Again 2026-11-07, after header edits in eight files: `verify.py` timed out
-  twice in the audit; `dune build -j8 audit/Assumptions.out` alone took
-  7 min 27 s, then `verify.py` passed in 12 s; after a header edit in one
-  file, 8 min 24 s; after header edits in four, 9 min 48 s, within 12 s of
-  a 590 s bound; after header edits in eight files (batch 51), `make` timed
-  out at 500 s in the audit, then `@@theories/default` took 2 min 39 s and
-  the audit alone 8 min 21 s. A comment edit reruns the whole audit.
-  Again 2026-11-14, after one new leaf file (`Measure/IteratedVecOrder`):
-  `verify.py` timed out twice and `dune build -j8 audit/Assumptions.out`
-  alone twice at 580 s, each shard taking about 100 s (shards 6 and 7
-  timed alone, the new theorems 2 s), with the machine mostly idle;
-  `timeout 1800 dune build -j1 audit/Assumptions.out` in the background
-  took 11 min 38 s and exited 0, then `verify.py` passed in 16 s.
-  Again 2026-11-14, after `Analysis/LineDerivative` gained an import and a
-  lemma: `verify.py` timed out twice and `dune build -j8` once at 540 s, each
-  time in the audit only; the twelve shards timed alone, one after another,
-  took 9, 27, 36, 115, 53, 10, 100, 81, 32, 67, 16 and 70 s, 616 s in all,
-  so no shard hangs and the sum alone passes the bound. The
-  background `-j1` build of the audit, then `verify.py`, as above. The
-  audit no longer fits `verify.py`'s 570 s bound: split the action or
-  run only the shards whose modules changed.
-  On 2026-11-15, after one new leaf file each in `TypeTheory/`,
-  `verify.py` passed in 522, 537 and 560 s: within 10 s of that bound.
-  On 2026-11-16, after one new leaf file each in `TypeTheory/`,
-  `verify.py` passed in 531 and 547 s.
 - 2026-10-23: `SyntheticHomotopy/QuasiIdempotent`'s header cites
   Lurie's Higher Algebra, Lemma 7.3.5.14, from Coq-HoTT's comment in
   `Idempotents`; the work was not in the library, so neither the
@@ -416,20 +346,6 @@ folds it removes the line.
   Bohr–Mollerup, which has no complex form, and continuation from the
   reals needs `Γ` holomorphic on `Re s > 0` ((b4a2), landed 2026-11-19). By the owner's
   decision of 2026-11-19 it stays blocked until (b4b) lands.
-- 2026-11-12: `scripts/verify.py` took 526 s of its 570 s bound in batch
-  118, after header-only edits to 17 `theories/Numbers/` files (batch
-  117's run, after new Analysis files, took about 490 s). Most of it is
-  the rebuild of everything above `Numbers/`; a run that touches a file
-  low in the tree will soon time out once and need the documented
-  second run. Measure where the time goes, or raise the bound inside
-  the Bash tool's ten minutes.
-  Again 2026-11-15: a run adding only one new leaf file
-  (`TypeTheory/CwFGlueUnit.v`) timed out at 570 s; the second run
-  passed in 13 s. Runs that day took 458-544 s with no low-tree edit.
-  Again 2026-11-15 (fix of S15-17): edits to four leaf-level `MDP/` and
-  `Analysis/` files; the first run timed out at 570 s and the second
-  still took 556 s, so the second run is not always a quick finish; a
-  review run with no `.v` edit took 13 s.
 - 2026-11-12: needless imports outside `MDP/` are untested. Batch 120 (S15-16)
   removed 1111 of the 1129 Quince imports that the 159 `MDP/` files compile
   without. Every file had some, and `Hierarchy/Operations` (142 files),
@@ -470,25 +386,6 @@ folds it removes the line.
   imports (`Types`, `Spaces.Nat.Core`, `Truncations.Core`) the `.glob`
   never references, 23 landed and 5 were needed (`strip_truncations`,
   instances, a computing `Example`).
-- 2026-11-12: `python3 scripts/verify.py` took about 500 s twice in batches
-  122-123, after each file it builds had already been built one at a time
-  with `dune build theories/Numbers/<File>.vo`; the only other edits were to
-  `Numbers/ConstructiveReals` and `Numbers/BookOrderedField`, which few files
-  load. porting-workflow.md says about 7 s on a built tree. The cause was not
-  looked for: check whether verify's `dune build -j8` rebuilds what the
-  per-file builds made, or whether other compiles on the machine slow it.
-  Batch 124 measured part of it: after comment-only header edits to 41 files
-  low in the tree (`OrderTheory/`, `Hierarchy/CompleteLattice`), `dune build
-  -j3` timed out at 570 s twice; the third run printed only the twelve `rocq
-  audit/Assumptions.out` actions and exited 0, and `scripts/verify.py` then
-  took 12.5 s. So a plain `dune build` does run the assumption audit, which
-  `audit/dune`'s comment says it skips, and the audit reruns, all twelve
-  shards in sequence, after any change to `theories/`; a run that times out
-  during it loses the audit's work. Check why the empty `default` alias in
-  `audit/dune` does not keep it out, and time the audit alone. In batch
-  125 verify took 525 s when the only file to build was one new leaf,
-  `Numbers/ApproxIVTUnit` (built beforehand in seconds), so the audit
-  alone takes about 500 s of the 570 s bound.
 - 2026-11-12: the citation sweep of section 5 (batch 130) marked 14 files
   source unread, their books closed and not in the library: Spivak,
   *Calculus on Manifolds*, chapter 2 (theorems 2-2, 2-3, 2-7, 2-8, problem

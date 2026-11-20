@@ -50,23 +50,39 @@ The owner's rule (2026-11-19):
 ## Guard rails
 
 These come from the review of the refactor of 2026-11-19 (owner,
-2026-11-20).
+2026-11-20), and the gates of a sibling repository's rule for the same
+work (owner, 2026-11-20, morning). They apply to a change of more than
+about twenty files, callers included.
 
 1. **Say what the change buys.** Before the first batch, the plan in
-   "Current batch" says whether the change alters what Rocq checks (a
-   statement, the arguments `About` prints, the axioms, an audited
-   count) or only the source text. A source-only rule applies to new
-   and touched files, with no sweep, unless the owner asks for the
-   sweep knowing the file count.
+   "Current batch" says whether the change alters what Rocq checks or
+   only the source text. The test is whether a theorem's statement,
+   hypotheses or axioms change, or an audited count; a change whose
+   only effect on `About` is argument order or implicit status is
+   source text, since the classical refactor would otherwise have passed
+   by changing argument order alone (owner, 2026-11-20, morning). A
+   source-only rule applies to new and touched files, with no sweep,
+   unless the owner asks for the sweep knowing the file count.
 2. **Count first.** Run the script over every file without committing,
    and put in the plan how many files it fits, how many it skips and
    why, and how many call sites change. The number of files a rule fits
    decides its cost.
-3. **Two readings.** When a rule or a request can be met in two ways
-   that change different numbers of declarations, land a trial of at
-   most twenty files in the smaller way, write the question for the
-   owner, and take other work until it is answered.
-4. **One count towards reviews.** A mechanical change counts once
+3. **Pause on a missing count or many skips.** When a request gives no
+   count, or when more than 20% of the files are skipped or reverted,
+   write the question under "Questions for the owner" in the backlog
+   and take other work until it is answered: either means the rule
+   fits the library worse than the request assumed.
+4. **Two readings.** When a rule or a request can be met in two ways
+   that change different numbers of files, land a trial of at most
+   twenty files in the smaller way, write the question for the owner,
+   and take other work until it is answered.
+5. **`About` as a check, not a constraint.** Comparing `About` before
+   and after is allowed, as a cheap scripted check that a change is only
+   what it says. No rule requires another `About` difference, such as
+   argument order or implicit status, to be avoided or reworked unless
+   the owner asked for it; such a difference passes (owner, 2026-11-20,
+   morning, second).
+6. **One count towards reviews.** A mechanical change counts once
    towards reviews and audits, however many commits it takes, so that
    its batches do not bring reviews of files it did not change
    ([reviewing.md](../reviewing.md), "When a review is due").
