@@ -3078,6 +3078,14 @@ L9. Existence (F3).
 
 L10. The maximal flow (F4, first half).
 
+(2026-11-20: not used as written. Real-valued `alpha` and `omega` cannot
+be satisfied by a complete field: for the zero field, integral curves
+through `p` exist on every `(−n, n)`, so `omega p ≥ n` for all `n`.
+`Differential/MaximalFlow` takes the domain as a predicate,
+`flow_domain p t`, merely an integral curve through `p` at `0` on an
+interval containing `t`, and `mflow` total, `p` off it; L11 is
+`mflow_add`.)
+
 ```coq
   Definition IsMaximalFlow (X : VF) (alpha omega : M -> R) (Fl : R -> M -> M) : Type
     := forall p, prod (prod (alpha p < 0) (0 < omega p))
