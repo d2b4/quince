@@ -871,9 +871,11 @@ proof that compiled and which are `Admitted`.
 
 ## Presented commutative rings
 
-Ready after "Polynomials over a commutative ring (c)". Every statement
-of this row is proved in scratch files,
-except `rpres_trunc_sol_iff`, which is `Admitted`.
+Landed 2026-11-19: P1 to P5 in `Algebra/RingPresentation.v`;
+`rpres_free`, `rpres_free_equiv`, `rpres_trunc` and
+`rpres_trunc_sol_iff` (now proved, by `ringhom_npow` and
+`mpoly_eval_var`) in `Algebra/RingPresentationFree.v`. `rpres_eval` and
+`IsSQC` were left to section 29's row (e).
 
 **Statements.**
 
