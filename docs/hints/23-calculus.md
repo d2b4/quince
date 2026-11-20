@@ -1325,6 +1325,16 @@ Appending `h` by `add_tail`/`snoc_rep`, a tail-recursive sum, makes the
 shifted constants definitionally equal. `taylor_sum D x h m` is
 `taylor_curve` at `t = 1`, coefficients `tcoef i t = tⁱ / i!`.
 
+**Landed (c4)** (2026-11-20), `Differential/TaylorIntegral`. Step 6 took
+one integration, not `n` by parts: for `gₖ (t) = D k (x + t h) (h, …, h)`
+(`tower_line`), section 5's `Analysis/TaylorPoly.taylor g n t 1` has
+derivative `gₙ₊₁ (t) (1 - t)ⁿ / n!` in `t` (`derivable_pt_lim_taylor`),
+and `Analysis/FTC.FTC_Riemann` integrates it over `[0, 1]`.
+`derivable_pt_lim_of_fderiv` turns a Fréchet derivative `r ↦ r c` of a
+map `R → R` into section 5's `derivable_pt_lim`. The integrand's
+integrability is a hypothesis (`pr`), since a tower has no continuity of
+its derivatives. Exercise 11's bound is not stated.
+
 **Split.** (c1) bounded multilinear maps (section 27 (b)), towers,
 `derivtower_one`, `derivtower_shift`; (c2) Schwarz and the symmetry of
 order `k`; (c3) Taylor with the little-o remainder; (c4) the integral
