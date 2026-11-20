@@ -139,14 +139,6 @@ deleted.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-**S2-20: imports the files do not use.**
-- `Reals/Dedekind` imports `Hierarchy/OrderedField` and
-  `Numbers/CutsField`; `Reals/Positivity` imports `Hierarchy/OrderedRing`.
-- Each file compiles with that import removed, and its printed terms
-  (`Set Printing All`) name no constant of the module.
-- *Fix (one batch):* drop the three imports, and add them to any file
-  further up that relied on them; the build is the check.
-
 **S2-21: two `Reals/` files over the line guideline that split by
 subject.**
 - `Reals/Dedekind` has 562 lines in four sections: the type and its

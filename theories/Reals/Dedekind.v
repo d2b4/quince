@@ -50,9 +50,9 @@
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From HoTT Require Import Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders Monoid Ring Field
-  OrderedRing OrderedField CompleteField LtOrEqOrderedRing.
+  OrderedRing CompleteField LtOrEqOrderedRing.
 From Quince.Numbers Require Import Rationals Cuts CutsOrder CutsOrderAlg CutsRing CutsApart
-  CutsMinMax CutsApartRing CutsConstructiveField CutsField CutsModel.
+  CutsMinMax CutsApartRing CutsConstructiveField CutsModel.
 Local Open Scope hierarchy_scope.
 
 (** Every constant of this file is monomorphic, as the axioms of

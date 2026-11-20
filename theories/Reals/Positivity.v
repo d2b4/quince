@@ -54,7 +54,7 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations OrderedRing OrderedField.
+From Quince.Hierarchy Require Import Operations Notations OrderedField.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs MinMax Pow.
 Local Open Scope hierarchy_scope.
 
