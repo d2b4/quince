@@ -1825,7 +1825,15 @@ Tested (a script in exact integer arithmetic, kept outside the repository; all p
   `k : CommutativeRing`. Use `Build_CommutativeRing R _ _ _ _ _ _`.
 
 **Split.** Three sub-nodes. (1) W1 to W4 and W7's zero constants:
-proposed `Algebra/WeilAlgebra.v`; Kock pp. 61–62. (2) W5, W6 and the
+landed 2026-11-19 as map row (a), in three files rather than one:
+`Algebra/WeilStructure.v` (W1, `isweilstructure_map`, the zero
+constants), `WeilAlgebra.v` (W2, `weil_map`) and `WeilAlgebraRec.v`
+(W3, `weil_zero_spec_iff`); Kock pp. 61–63. Departures from the
+statements above: `isringhom_weil_map` takes `Funext`; `weil_spec_nilpotent`
+needs neither `Funext` nor `weil_nu_prod_zero`, through
+`weil_spec_prod`, which writes `m + 1` coordinates of a point as the image
+of a product of basis vectors; `weil_nu_prod_zero` is proved by
+linearity in one factor at a time (`weil_nu_prod_slot`). (2) W5, W6 and the
 truncated polynomials: proposed `Algebra/WeilPresentation.v`; Kock
 p. 63, Myers p. 31. (3) W8, after "Finitely presented algebras": Kock
 p. 62 and III.1, p. 131.
