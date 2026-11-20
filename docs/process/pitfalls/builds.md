@@ -9,20 +9,20 @@ is written and when to add one.
   `Topology/Base`): the rebuild of most of the library is only slow, and dune keeps what it
   built. Run `verify.py` once more; a second 124 is not yet a hang. If it repeats, run
   `timeout 560 opam exec --switch=. -- dune build -j8` as its own command until it exits 0,
-  then `verify.py`. If no `.vo` appears, `ps` may show a `rocqworker ... -l AssumptionsN.v`
+  then `verify.py`. If no `.vo` appears, `ps` may show a `rocqworker ... -l AssumptionsD.v`
   child of this session's dune: the theories are built and the audit is running, so run
   `verify.py`, which finishes it. A change under `Numbers/` cost one 124 and then 7 minutes
   (2026-11-19).
-- `verify.py` times out twice with the last log line `rocq audit/Assumptions.out`: the
-  audit is one action and restarts after a timeout. Time one shard alone; if it finishes,
-  run `timeout 1800 opam exec --switch=. -- dune build -j1 audit/Assumptions.out` in the
-  background with the Bash tool's own `timeout` at 1900000 too (its background default of
-  10 minutes stops it otherwise, whatever `timeout(1)` says), wait for its notice, then run
-  `verify.py`. Make every edit under `theories/` before that build: any later one, even a
-  dropped import in a leaf file, reruns the whole audit (2026-11-15).
-- `_build/default/audit/Assumptions.out` with an old mtime after a change: dune's shared
-  cache hard-links an identical output. Ask `dune build -j1 audit/Assumptions.out`, not the
-  mtime (2026-10-30).
+- Before 2026-11-20 the audit was one action, restarted whole after a timeout, and a plain
+  `dune build` ran it too, since the root had no `dune` file and its default alias was
+  every target. Now each top-level directory of `theories/` is a shard with its own rule
+  (`audit/dune`), a plain build skips them, and a timeout keeps the shards that finished:
+  `verify.py` once more finishes the rest. One shard alone is
+  `opam exec --switch=. -- dune build -j1 audit/AssumptionsD.out`; the 28 took 230 s in
+  all, TypeTheory the longest at 52 s (2026-11-20).
+- `_build/default/audit/AssumptionsD.out` with an old mtime after a change: dune's shared
+  cache hard-links an identical output. Ask `dune build -j1 audit/AssumptionsD.out`, not
+  the mtime (2026-10-30).
 - "Command got signal KILL" on `theories/dune` (or `audit/dune`) has three causes.
   - From `dune build theories/<Dir>/<File>.vo` on a new file whose dependencies are built:
     a hang in that file, stopped by the memory cap. Do not rerun it; compile truncated
@@ -31,8 +31,9 @@ is written and when to add one.
     "Instance search: searches that do not end") (2026-11-07).
   - In a capped session, with the rocq server's `pet` grown (2 GB after a few `rocq_start`s):
     it counts against the cap. Stop this session's `pet` by its PID before `make verify`;
-    the server starts a new one. If an audit part grows past the cap, raise `SHARDS` in
-    `scripts/check_assumptions.py` and name the new files in `audit/dune` (2026-10-30).
+    the server starts a new one. If one audit shard grows past the cap, split its
+    directory's key in `shards` of `scripts/check_assumptions.py` (2026-10-30; the largest
+    shard took 1.4 GB on 2026-11-20).
   - From `verify.py` or `dune build -j3` to `-j8` while many targets rebuild at once, beside
     another repository's build: `memory.events` under the session's cgroup shows
     `oom_kill`. `make build`, and so `verify.py`, falls back to `-j3` by itself; if that is

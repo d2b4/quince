@@ -1,13 +1,23 @@
 #!/usr/bin/env python3
 """The assumption audit (standards: proofs.md, "Axioms").
 
-Every `Theorem` declared in theories/ is audited. audit/dune generates
-audit/Assumptions0.v to Assumptions11.v in the build, together one
-`Print Assumptions` for each Theorem in file order (this script with
---generate), and loads them one after another against the compiled
-theories, each by its own `rocq repl`: one repl over the whole library
-peaked near 5.9 GB, over the 6 GB cap of a capped session, and one
-over a twelfth of the modules at about 2.2 GB (2026-10-30). The check builds the output and fails
+Every `Theorem` declared in theories/ is audited, one shard per
+top-level directory of theories/ (owner, 2026-11-18: a timeout keeps the
+shards that finished, and a new file shifts no boundary). For each
+directory D that declares a Theorem, audit/dune.inc, which this script
+generates (--dune) and checks, has two rules. The first (this script
+with --generate) writes audit/AssumptionsD.v, one `Print Assumptions`
+for each Theorem of D in file order, and audit/AssumptionsD.deps, the
+`.vo` files those modules require, directly or not, as dune resolved
+the imports in theories/.Quince.theory.d. The second loads the first
+against the compiled theories by `rocq repl`, in dune's sandbox (user
+rules are sandboxed from dune 3.23, and cannot opt out), and writes
+audit/AssumptionsD.out. Its dependencies are the files the `.deps` file
+lists, so a change reruns only the shards that load the changed file.
+The shards are built one at a time (`-j1`, and a shared lock): one repl
+over the whole library peaked near 5.9 GB, over the 6 GB cap of a capped
+session (2026-10-30), and the largest directory shard, TypeTheory, at
+1.4 GB in 52 s; the 28 shards took 230 s in all (2026-11-20). The check builds the outputs and fails
 when an audited theorem rests on an assumption that
 audit/allowed-axioms.txt does not list: an `Admitted` reached, or an
 axiom outside the trust base. The allowlist changes only when the trust
@@ -31,8 +41,9 @@ last line, on stdout, counts the theorems checked. Standard library
 only.
 
 Usage: check_assumptions.py [ROOT]
-       check_assumptions.py --generate THEORIES   (the audit files, in the
-                                                   current directory)
+       check_assumptions.py --generate THEORIES D   (D's audit and .deps files,
+                                                     in the current directory)
+       check_assumptions.py --dune [ROOT]           (audit/dune.inc, on stdout)
 """
 
 import os
@@ -40,7 +51,9 @@ import re
 import subprocess
 import sys
 
-AUDIT_OUT = os.path.join("audit", "Assumptions.out")
+import importers
+
+DUNE_INC = os.path.join("audit", "dune.inc")
 ALLOWED = os.path.join("audit", "allowed-axioms.txt")
 LEM_EXCEPTIONS = os.path.join("audit", "lem-exceptions.txt")
 
@@ -48,9 +61,6 @@ LEM_EXCEPTIONS = os.path.join("audit", "lem-exceptions.txt")
 # an instance of it reaches.
 LEM_CLASS = "ExcludedMiddle.ExcludedMiddle"
 LEM_AXIOM = "ExcludedMiddle.LEM"
-
-# The number of audit files; audit/dune names each of them.
-SHARDS = 12
 
 # Axioms that travel together; the summary counts the theorems resting
 # on any member of each group. Names are as Print Assumptions
@@ -69,8 +79,8 @@ GROUPS = [
 ]
 
 AUDIT_HEADER = """\
-(** One part of the assumption audit: one [Print Assumptions] for every
-    [Theorem] of some modules of [theories/], in file order. Generated
+(** One shard of the assumption audit: one [Print Assumptions] for every
+    [Theorem] of one directory of [theories/], in file order. Generated
     in the build by [scripts/check_assumptions.py --generate]; never
     committed. *)
 """
@@ -107,11 +117,12 @@ def strip_comments(text):
     return "".join(out)
 
 
-def theorems_of(theories):
+def theorems_of(theories, sub=None):
     """[(module, [theorem names])] for the files under the directory
-    theories that declare a Theorem, sorted by path."""
+    theories (under its subdirectory sub, if given) that declare a
+    Theorem, sorted by path."""
     found = []
-    for d, _, names in os.walk(theories):
+    for d, _, names in os.walk(os.path.join(theories, sub) if sub else theories):
         for name in names:
             if not name.endswith(".v"):
                 continue
@@ -132,11 +143,63 @@ def audit_text(modules):
     return "".join(parts)
 
 
-def shards(modules, k=SHARDS):
-    """modules cut into k consecutive runs of nearly equal length, so
-    that the outputs read in turn follow file order."""
-    n = len(modules)
-    return [modules[i * n // k:(i + 1) * n // k] for i in range(k)]
+def shards(modules):
+    """[(D, modules)]: the (module, theorem names) pairs grouped by the
+    module's top-level directory D, in order, so that the outputs read
+    in turn follow file order."""
+    groups = {}
+    for module, names in modules:
+        groups.setdefault(module.partition(".")[0], []).append((module, names))
+    return list(groups.items())
+
+
+def required_vo(theory_deps, modules):
+    """The `.vo` files, as paths from audit/, that loading the modules
+    reads from theories/: their own and every one they require, directly
+    or not, sorted."""
+    direct = importers.parse_deps(theory_deps)
+    found = {m.replace(".", "/") for m in modules}
+    todo = list(found)
+    while todo:
+        for dep in direct.get(todo.pop(), ()):
+            if dep not in found:
+                found.add(dep)
+                todo.append(dep)
+    return [f"../theories/{p}.vo" for p in sorted(found)]
+
+
+def out_path(key):
+    return os.path.join("audit", f"Assumptions{key}.out")
+
+
+def dune_inc(keys):
+    """The text of audit/dune.inc: the two rules of each shard."""
+    parts = [";; Generated by scripts/check_assumptions.py --dune, which checks it;\n"
+             ";; do not edit. One shard of the assumption audit per directory.\n"]
+    for k in keys:
+        parts.append(f"""
+(rule
+ (targets Assumptions{k}.v Assumptions{k}.deps)
+ (deps
+  %{{workspace_root}}/scripts/check_assumptions.py
+  %{{workspace_root}}/scripts/importers.py
+  %{{workspace_root}}/theories/.Quince.theory.d
+  (glob_files_rec %{{workspace_root}}/theories/{k}/*.v))
+ (action
+  (run python3 %{{workspace_root}}/scripts/check_assumptions.py --generate %{{workspace_root}}/theories {k})))
+
+(rule
+ (target Assumptions{k}.out)
+ (deps
+  Assumptions{k}.v
+  %{{read-lines:Assumptions{k}.deps}})
+ (locks audit)
+ (action
+  (with-stdout-to
+   %{{target}}
+   (run rocq repl -q -batch -noinit -indices-matter -R %{{workspace_root}}/theories Quince -l Assumptions{k}.v))))
+""")
+    return "".join(parts)
 
 
 def parse_output(text):
@@ -221,29 +284,74 @@ def check(theorems, blocks, allowed):
             for t, b in zip(theorems, blocks) if b - allowed]
 
 
-def build_output(root):
-    cmd = ["dune", "build", "-j1", AUDIT_OUT]
+def run_dune(root, args):
+    cmd = ["dune"] + args
     switch = os.environ.get("OPAM_SWITCH", root)
     if os.path.isdir(os.path.join(switch, "_opam")):
         cmd = ["opam", "exec", f"--switch={switch}", "--"] + cmd
     subprocess.run(cmd, cwd=root, check=True)
-    with open(os.path.join(root, "_build", "default", AUDIT_OUT), encoding="utf-8") as h:
-        return h.read()
+
+
+def read_output(root, keys):
+    """The shards' outputs, read in turn."""
+    parts = []
+    for k in keys:
+        with open(os.path.join(root, "_build", "default", out_path(k)), encoding="utf-8") as h:
+            parts.append(h.read())
+    return "".join(parts)
+
+
+def build_output(root, keys):
+    """The shards built one at a time, and their outputs read in turn.
+    A shard that finished is kept if a later one is stopped."""
+    run_dune(root, ["build", "-j1"] + [out_path(k) for k in keys])
+    return read_output(root, keys)
+
+
+def check_shards(root, modules):
+    """The failure messages: a theorem with no shard, and an
+    audit/dune.inc that is not the one --dune generates."""
+    failures = [f"assumptions: theories/{m.replace('.', '/')}.v declares a Theorem but is "
+                f"in no directory, so no audit shard takes it; move it into one"
+                for m, _ in modules if "." not in m]
+    with open(os.path.join(root, DUNE_INC), encoding="utf-8") as h:
+        if h.read() != dune_inc([k for k, _ in shards(m for m in modules if "." in m[0])]):
+            failures.append(f"assumptions: {DUNE_INC} does not name the directories that "
+                            f"declare a Theorem; run python3 scripts/check_assumptions.py "
+                            f"--dune > {DUNE_INC}")
+    return failures
 
 
 def main(argv):
     if argv[:1] == ["--generate"]:
-        for i, part in enumerate(shards(theorems_of(argv[1]))):
-            with open(f"Assumptions{i}.v", "w", encoding="utf-8") as h:
-                h.write(audit_text(part))
+        theories, key = argv[1], argv[2]
+        modules = theorems_of(theories, key)
+        with open(f"Assumptions{key}.v", "w", encoding="utf-8") as h:
+            h.write(audit_text(modules))
+        with open(os.path.join(theories, os.path.basename(importers.DEPS_FILE)), encoding="utf-8") as h:
+            vo = required_vo(h.read(), [m for m, _ in modules])
+        with open(f"Assumptions{key}.deps", "w", encoding="utf-8") as h:
+            h.write("".join(f"{v}\n" for v in vo))
         return 0
+    write_dune = argv[:1] == ["--dune"]
+    if write_dune:
+        argv = argv[1:]
     root = os.path.abspath(argv[0] if argv else os.path.join(os.path.dirname(__file__), ".."))
     modules = theorems_of(os.path.join(root, "theories"))
+    keys = [k for k, _ in shards(m for m in modules if "." in m[0])]
+    if write_dune:
+        sys.stdout.write(dune_inc(keys))
+        return 0
+    failures = check_shards(root, modules)
+    for f in failures:
+        print(f, file=sys.stderr)
+    if failures:
+        return 1
     theorems = [f"Quince.{m}.{n}" for m, names in modules for n in names]
-    blocks = parse_output(build_output(root))
+    blocks = parse_output(build_output(root, keys))
     if len(blocks) != len(theorems):
-        print(f"assumptions: {AUDIT_OUT} has {len(blocks)} results for {len(theorems)} theorems",
-              file=sys.stderr)
+        print(f"assumptions: the audit outputs have {len(blocks)} results for "
+              f"{len(theorems)} theorems", file=sys.stderr)
         return 1
     print("assumptions: theorems resting on each axiom group")
     print("\n".join(summary(blocks)))

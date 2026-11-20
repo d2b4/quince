@@ -1,50 +1,17 @@
-; The assumption audit (scripts/check_assumptions.py). The first rule
-; generates Assumptions0.v to Assumptions11.v from the Theorems of
-; theories/, so they are never stale and never committed; the second
-; loads them in turn against the compiled theories and writes what their
-; Print Assumptions commands print. Dune reruns each only when its inputs
-; change. Loading with rocq repl writes no .vo or .glob beside the file.
-; The files are loaded one after another, each by its own rocq repl, in
-; one action: one repl over every module needed about 5.9 GB, and
-; separate rules would run in parallel (2026-10-30). The script's SHARDS
-; is the number of files named here.
+; The assumption audit (scripts/check_assumptions.py), one shard per
+; top-level directory D of theories/. Each shard has its own two rules,
+; in dune.inc, which the script generates and checks. The first writes
+; AssumptionsD.v from D's sources, so it is never stale and never
+; committed, and AssumptionsD.deps, the .vo files its modules require;
+; the second loads AssumptionsD.v by rocq repl against those .vo files
+; and writes what its Print Assumptions commands print. Dune reruns a
+; shard only when a file it loads changes, and keeps the shards that
+; finished when a later one is stopped. The rules run in dune's sandbox,
+; so the repl writes nothing beside the file. The shards share a lock,
+; so they run one at a time even under -j8: one repl over every module
+; needed about 5.9 GB (2026-10-30).
 
-; A plain dune build skips the audit: the output is built only when
-; scripts/check_assumptions.py asks for it.
-(rule
- (alias default)
- (action
-  (progn)))
+; A plain dune build skips the audit (the rule in the root's dune file):
+; the outputs are built only when scripts/check_assumptions.py asks.
 
-(rule
- (targets
-  Assumptions0.v Assumptions1.v Assumptions2.v Assumptions3.v Assumptions4.v Assumptions5.v
-  Assumptions6.v Assumptions7.v Assumptions8.v Assumptions9.v Assumptions10.v Assumptions11.v)
- (deps
-  %{workspace_root}/scripts/check_assumptions.py
-  (glob_files_rec %{workspace_root}/theories/*.v))
- (action
-  (run python3 %{workspace_root}/scripts/check_assumptions.py --generate %{workspace_root}/theories)))
-
-(rule
- (target Assumptions.out)
- (deps
-  Assumptions0.v Assumptions1.v Assumptions2.v Assumptions3.v Assumptions4.v Assumptions5.v
-  Assumptions6.v Assumptions7.v Assumptions8.v Assumptions9.v Assumptions10.v Assumptions11.v
-  (glob_files_rec %{workspace_root}/theories/*.vo))
- (action
-  (with-stdout-to
-   %{target}
-   (progn
-    (run rocq repl -q -batch -noinit -indices-matter -R %{workspace_root}/theories Quince -l Assumptions0.v)
-    (run rocq repl -q -batch -noinit -indices-matter -R %{workspace_root}/theories Quince -l Assumptions1.v)
-    (run rocq repl -q -batch -noinit -indices-matter -R %{workspace_root}/theories Quince -l Assumptions2.v)
-    (run rocq repl -q -batch -noinit -indices-matter -R %{workspace_root}/theories Quince -l Assumptions3.v)
-    (run rocq repl -q -batch -noinit -indices-matter -R %{workspace_root}/theories Quince -l Assumptions4.v)
-    (run rocq repl -q -batch -noinit -indices-matter -R %{workspace_root}/theories Quince -l Assumptions5.v)
-    (run rocq repl -q -batch -noinit -indices-matter -R %{workspace_root}/theories Quince -l Assumptions6.v)
-    (run rocq repl -q -batch -noinit -indices-matter -R %{workspace_root}/theories Quince -l Assumptions7.v)
-    (run rocq repl -q -batch -noinit -indices-matter -R %{workspace_root}/theories Quince -l Assumptions8.v)
-    (run rocq repl -q -batch -noinit -indices-matter -R %{workspace_root}/theories Quince -l Assumptions9.v)
-    (run rocq repl -q -batch -noinit -indices-matter -R %{workspace_root}/theories Quince -l Assumptions10.v)
-    (run rocq repl -q -batch -noinit -indices-matter -R %{workspace_root}/theories Quince -l Assumptions11.v)))))
+(include dune.inc)

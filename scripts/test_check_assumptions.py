@@ -8,6 +8,7 @@ Standard library only.
 
 import os
 import sys
+import tempfile
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import check_assumptions as c  # noqa: E402
@@ -100,11 +101,31 @@ def cases():
     yield ("every unused binder listed passes",
            c.check_lem(lem_theorems, lem_blocks,
                        {"Quince.A.unused": "r", "Quince.A.unused_listed": "r"}), [])
-    mods = [(f"M{i}", ["t"]) for i in range(25)]
-    yield ("the shards keep every module once, in order",
-           [m for part in c.shards(mods) for m in part], mods)
-    yield ("the shards are nearly equal",
-           sorted({len(part) for part in c.shards(mods)}), [2, 3])
+    mods = [("A.M", ["t"]), ("A.N.O", ["u"]), ("AB.M", ["v"]), ("B.M", ["w"])]
+    yield ("the shards are the top-level directories, in order",
+           [(k, [m for m, _ in part]) for k, part in c.shards(mods)],
+           [("A", ["A.M", "A.N.O"]), ("AB", ["AB.M"]), ("B", ["B.M"])])
+    direct = ("A/M.vo A/M.glob: A/M.v /x/HoTT/Basics.vo C/P.vo\n"
+              "C/P.vo C/P.glob: C/P.v C/Q.vo\nC/Q.vo: C/Q.v\nC/R.vo: C/R.v\n")
+    yield ("a shard depends on what its modules require, directly or not",
+           c.required_vo(direct, ["A.M"]),
+           ["../theories/A/M.vo", "../theories/C/P.vo", "../theories/C/Q.vo"])
+    yield ("each shard has its two rules",
+           [line for line in c.dune_inc(["A"]).splitlines() if "target" in line],
+           [" (targets AssumptionsA.v AssumptionsA.deps)", " (target AssumptionsA.out)",
+            "   %{target}"])
+    with tempfile.TemporaryDirectory() as root:
+        os.mkdir(os.path.join(root, "audit"))
+        with open(os.path.join(root, c.DUNE_INC), "w", encoding="utf-8") as h:
+            h.write(c.dune_inc(["A"]))
+        yield ("a dune.inc naming each directory passes",
+               c.check_shards(root, [("A.M", ["t"])]), [])
+        yield ("a new directory, and a theorem in no directory, fail",
+               c.check_shards(root, [("A.M", ["t"]), ("B.M", ["u"]), ("Top", ["v"])]),
+               ["assumptions: theories/Top.v declares a Theorem but is in no directory, "
+                "so no audit shard takes it; move it into one",
+                "assumptions: audit/dune.inc does not name the directories that declare a "
+                "Theorem; run python3 scripts/check_assumptions.py --dune > audit/dune.inc"])
 
 
 def main():

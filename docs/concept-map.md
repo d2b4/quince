@@ -100,23 +100,6 @@ reading lists of sections 22–32, with proof ideas, are under
 
 ## Open foundation gaps, taken after defects and before new nodes
 
-**The audit's run time** (owner, 2026-11-18).
-
-*Goal.* `make verify` finishes inside `scripts/verify.py`'s bound after
-a change to one file, and a timeout loses no finished work.
-
-*State.* The assumption audit is one dune action over twelve shards
-(`audit/dune`), rerun whole after any change under `theories/`; it
-takes most of the bound: about 500 s of 570 after one new leaf file,
-and the twelve shards timed alone took 616 s (2026-11-14). The
-measurements are in `git log -p -- docs/process/backlog.md`.
-
-*What is left.* A plain `make build` skips the audit
-(`@@theories/default`). Each shard gets its own rule, still built one
-at a time (`audit/dune` explains the memory limit), so a timeout keeps
-the shards that finished. Shards are cut on a stable key, so a new
-theorem file does not shift every boundary.
-
 **One checks batch** (owner, 2026-11-18).
 
 *Goal.* The checks catch what the review of 2026-11-18 found they miss.

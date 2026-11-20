@@ -1,0 +1,10 @@
+; A plain `dune build`, and so `make build`, builds the theories only.
+; Without this rule the root's default alias is every target of the
+; tree, the assumption audit's shards (audit/dune) among them, which
+; scripts/check_assumptions.py builds one at a time after the theories.
+(rule
+ (alias default)
+ (deps
+  (alias_rec theories/default))
+ (action
+  (progn)))

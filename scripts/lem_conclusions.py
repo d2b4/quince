@@ -273,8 +273,8 @@ def lem_theorems(root):
     """[(module, [theorem names])] of the audited theorems that reach
     ExcludedMiddle.LEM, in file order."""
     modules = audit.theorems_of(os.path.join(root, "theories"))
-    with open(os.path.join(root, "_build", "default", audit.AUDIT_OUT), encoding="utf-8") as h:
-        blocks = audit.parse_output(h.read())
+    keys = [k for k, _ in audit.shards(modules)]
+    blocks = audit.parse_output(audit.read_output(root, keys))
     flat = [(m, n) for m, names in modules for n in names]
     if len(flat) != len(blocks):
         sys.exit("lem_conclusions: the audit output is stale; run make verify first")
@@ -289,7 +289,7 @@ def run_checks(root, modules):
     types = []
     switch = os.environ.get("OPAM_SWITCH", root)
     with tempfile.TemporaryDirectory() as d:
-        for i, part in enumerate(audit.shards(modules)):
+        for i, (_, part) in enumerate(audit.shards(modules)):
             path = os.path.join(d, f"Check{i}.v")
             with open(path, "w", encoding="utf-8") as h:
                 h.write(check_text(part))
