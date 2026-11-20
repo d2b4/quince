@@ -41,7 +41,7 @@ is written and when to add one.
   scopes it had as a section variable: `hQ (length w).+1`, `hQ 0` and
   `hQ 1` with `hQ : forall K, ...` read `.+1` as `trunc_index` and the
   numerals as the field's; write `hQ ((length w).+1)%nat` and `hQ 0%nat`
-  (Differential/Hadamard, 2026-11-19, step (51)).
+  (2026-11-19).
 - A numeral alone on a side of `=`: it reads as `idpath` ("a term of type
   `?a = ?a`" expected to be `R`), or, with `Analysis/Complex` imported, an
   equation between numerals alone such as `assert (z : 2 * 1 = 2) by
@@ -91,10 +91,6 @@ is written and when to add one.
   (S n; u)` and `cube (S n)`. In a `match` pattern, "Unknown constructor:
   Datatypes.S": HoTT's `nat` is not Stdlib's, so that path does not name
   it. Name the variable otherwise, or write `n.+1` (2026-11-17).
-- `measurable_bot` or `measurable_join` with `Measure/Borel` imported are
-  Borel's lemmas about the generated σ-algebra: write
-  `SigmaAlgebra.measurable_join _ _ mU mV` and `@SigmaAlgebra.measurable_bot
-  R _ _` (2026-10-24).
 
 ## Local Notation
 
@@ -118,6 +114,20 @@ is written and when to add one.
   variable stands both under `≤`, which gives it `hierarchy_scope`, and as a
   bare lambda body, which has no scope. Mark the bare use, `(fun _ =>
   a%hierarchy)` (2026-11-12).
+- "The term `hp` has type `...` while it is expected to have type
+  `ExcludedMiddle`", from a notation `steps ... f := (f k a b ... hp ...)`
+  whose head `f` is a notation variable: the term put in for `f` is
+  applied by position, and an implicit argument after explicit ones
+  (`` `{lem} `` bound per declaration, after the section's variables) is
+  not inserted. Give it as `_` in the notation's body (2026-11-19).
+- A section's binder moved onto its declarations, under a `Let` or a
+  `Local Notation` that names it. A `Let x := t.` can become `Local
+  Notation x := (t).` with the binder as the notation's parameter, but not
+  when a proof unfolds it: `unfold x` on a notation is a syntax error
+  ("[unfold_occ] expected"), so keep such a `Let`. A `Local Notation x :=
+  (t)` whose body names the moved binder fails with "The reference hp was
+  not found": give the notation the binders as parameters, `Local Notation
+  x hf hp := (t)`, and write each use `(x hf hp)` (2026-11-19).
 
 ## Printing
 
@@ -132,29 +142,7 @@ is written and when to add one.
   environment" in a file importing one whose statements were moved into
   `Section Classical`: a `Notation` without `Local` at the top of a
   section ends with it. Close the section before the notation and open
-  it again after (MDP/SoftmaxRate). A qualified `Completeness.is_upper_bound`
-  is not found on the cuts, where `Reals/Completeness` re-exports the
-  name from `Reals/Dedekind`: write what the notation abbreviates,
-  `@CompleteField.is_upper_bound_pred R R_le` (MDP/SoftmaxVanish)
+  it again after. A qualified `Completeness.is_upper_bound` is not found
+  on the cuts, where `Reals/Completeness` makes the name a notation:
+  write what it abbreviates, `@CompleteField.is_upper_bound_pred R R_le`
   (2026-11-18).
-
-## Implicit arguments under a notation variable
-
-- "The term `hp` has type `...` while it is expected to have type
-  `ExcludedMiddle`", from a notation `steps ... f := (f k a b ... hp ...)`
-  whose head `f` is a notation variable: the term put in for `f` is
-  applied by position, and an implicit argument after explicit ones
-  (`` `{lem} `` bound per declaration, after the section's variables) is
-  not inserted. Give it as `_` in the notation's body
-  (Complexity/AkraBazziPerturbed) (2026-11-19).
-- A `Let x := t.` in a section whose body names a binder moved onto the
-  declarations can be replaced by `Local Notation x := (t).`, the binder
-  then becoming the notation's parameter. Not when a proof unfolds it:
-  `unfold x` on a notation is a syntax error ("[unfold_occ] expected"),
-  as in Topology/LaxMilgram's `Let A`; keep such a `Let` (2026-11-19).
-- An existing `Local Notation x := (t)` (or a `Let x := t` that the
-  rewrite turned into `t hf hp` by adding moved arguments) whose body
-  names a moved binder fails with "The reference hp was not found":
-  give the notation the binders as parameters, `Local Notation x hf hp
-  := (t)`, and write each use `(x hf hp)` (MDP/TsitsiklisBeta,
-  Complex/CGoursatVertex, 2026-11-19, step (47)).

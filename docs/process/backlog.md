@@ -41,18 +41,17 @@ folds it removes the line.
   `ExcludedMiddle` declares `Monomorphic Axiom ExcludedMiddle : Type0`
   and `Axiom LEM`; re-proving the module in a Quince file declares an
   `Axiom` outside `AXIOM_FILES` (scripts/check_standards.py) and moves
-  two names of audit/allowed-axioms.txt, and 874 files import the
-  kernel's module (347 on 2026-10-23; recounted by the section 32
-  reviews of 2026-11-12 and 2026-11-15). Either the owner allows that file (and the
-  audit names), or the row becomes a class with a `LEM` field and no
+  two names of audit/allowed-axioms.txt, and every file that imports
+  the kernel's module would switch to it. Either the owner allows that file (and the audit
+  names), or the row becomes a class with a `LEM` field and no
   axiom, which changes the interface; until then the selection rule
   passes over it.
 - 2026-10-23: section 32's Suspensions (b4b2) is blocked by the layer
-  table: `Hierarchy/BAutClassifying` (`FiberSeq`, `classify_fiberseq`)
-  and `Algebra/AbSESPullbackComplex`, `AbSESSixTermExt`,
-  `AbSESPullbackExact`, `AbSESPullbackFiberSeq` (`IsComplex`, `cxfib`,
-  `IsExact`, `purely`, `FiberSeq`) still import the kernel's
-  `Homotopy/ExactSequence` and `Modalities/Identity`, and neither
+  table: files of `Hierarchy/` and `Algebra/` (`git grep -lE
+  'Homotopy.ExactSequence|Modalities.Identity' theories/Hierarchy
+  theories/Algebra`) still import the kernel's `Homotopy/ExactSequence`
+  or `Modalities/Identity`, for `FiberSeq`, `classify_fiberseq`,
+  `IsComplex`, `cxfib`, `IsExact` and `purely`, and neither
   `Hierarchy/` nor `Algebra/` may import `SyntheticHomotopy/`, where
   Quince's re-proofs live. A fix moves the loop-free part
   (`IdentityModality`, `IsComplex`, `cxfib`, `pfib_cxfib`, `IsExact`

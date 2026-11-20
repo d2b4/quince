@@ -112,7 +112,7 @@ ledger's licensing content is lost.
 *What is left.* The trial found that every row's licensing content
 can be checked against its header, and `scripts/check_standards.py`
 now does that. Generating the ledger from the headers would put a
-provenance line, or the notes as well, into all 3,331 headers. That
+provenance line, or the notes as well, into every header. That
 waits on the owner's answer to the question of 2026-11-20 in the
 backlog, and until then this gap is blocked.
 
