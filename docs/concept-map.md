@@ -120,14 +120,4 @@ backlog, and until then this gap is blocked.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-**S1-15. Two files are named by no map row.** `Hierarchy/FinOffset`
-(an index from its number, and the embedding of `Fin a` into `Fin b` at
-an offset) and `Hierarchy/LtOrEqOrderedRing` (a constructive ordered
-field as a strictly ordered ring under "`<` or `=`") appear in no
-Sources cell, though a row names the files its node landed in.
-*Gain:* the map lists every file, so a session finds them from the row.
-*Builds on it:* nothing; a map edit. *Fix:* add `FinOffset` to section
-32's Finite types (a) row and `LtOrEqOrderedRing` to section 1's
-Ordered algebra row, and check that every other file under `theories/`
-is named by some row, by a short loop over `git ls-files`.
-
+None open.
