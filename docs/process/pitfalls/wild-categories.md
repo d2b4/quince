@@ -14,9 +14,13 @@ is written and when to add one.
   b') p f' g'`, build pairs of the total category with `exist`, and
   composites of displayed 2-cells from the last factor back. After
   writing such a class, `Set Printing All` and look for a constant
-  function as a `Hom` (2026-10-22).
+  function as a `Hom`. A definition standing for a hom-type, as `elt P
+  B := hom P B`, also hides from `Search` the lemmas stated with it:
+  make it a notation (2026-10-22).
 - Over `wild_op A`, `Is2Graph`, `CatId`, `Is1Cat`, `HasEquivs`, or `Hom
-  (wild_op A)` not found, or a search over 120 s: pass by name,
+  (wild_op A)` not found, or a search over 120 s (or over 2 GB, as an
+  `Example` about `cat_pb_pr1` over `Type` that needed its `CatPullback`
+  and `IsHSet` instances named): pass by name,
   `@opyoneda_isinj (wild_op A) _ (is2graph_op (A := A)) (catid_op (A :=
   A)) ...`, give `NatEquiv`'s instances and build with `snapply
   Build_NatEquiv` in a proof. Give `(x := x)` and a lemma's objects;
@@ -41,10 +45,6 @@ is written and when to add one.
   postponed constraint escapes `first` without `solve_constraints`.
   Match the composite in Ltac and give the law's arguments, as
   `WildBinProductsMonoidal`'s `redex` does (2026-10-22).
-- `Search` missing lemmas whose statements use a definition standing for
-  a hom-type, as `elt P B := hom P B`: make it a notation (2026-10-22).
-- An `Example` about `cat_pb_pr1` over `Type`, over 2 GB and killed: name
-  the `CatPullback` and `IsHSet` instances (2026-10-22).
 - A field projection with one explicit argument too many, as `cmo_comm F
   I`, hanging instead of failing: under `Timeout`, `Check` reports the
   illegal application; read a law's arguments with `About` (2026-10-22).

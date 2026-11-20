@@ -120,4 +120,20 @@ backlog, and until then this gap is blocked.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-None open.
+**S4-26: imports a file does not use.**
+- `Analysis/RealsUncountable` imports `Reals/Order` and
+  `Reals/Inequalities`, and uses no name of either; neither declares an
+  instance, a notation or a hint. A scratch copy without both compiles.
+- No file imports `Analysis/RealsUncountable`, so the fix rebuilds one
+  file; it gains imports that say what the file uses.
+- *Fix (one batch):* drop `Order` and `Inequalities` from its
+  `From Quince.Reals Require Import` line; build the library.
+
+**S4-27: an import `Reals/Pow` does not use.**
+- `Reals/Pow` imports `Reals/Order` and uses no name of it; a scratch
+  copy without it compiles.
+- 1,261 files import `Reals/Pow`, so the edit rebuilds them all for no
+  change of statement.
+- *Fix:* Waits: `Reals/Pow`. Drop `Order` from its `From Quince.Reals
+  Require Import` line in the next batch that edits the file, and
+  build the library.
